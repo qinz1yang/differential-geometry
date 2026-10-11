@@ -46,20 +46,20 @@ theorem boundaryCompleteFlow_radial_small
     (y v : E) (hunit : G.inner y v v = 1) :
     ∃ r : ℝ, 0 < r ∧ ∀ {t : ℝ}, 0 ≤ t → t < r →
       riemannianEDistOf G y (boundaryPoleFlowFamily G y v t) = ENNReal.ofReal t := by
-  letI : RiemannianBundle (fun x : E => TangentSpace 𝓘(ℝ, E) x) := ⟨G.toRiemannianMetric⟩
-  letI : IsContinuousRiemannianBundle E (fun x : E => TangentSpace 𝓘(ℝ, E) x) :=
+  let : RiemannianBundle (fun x : E => TangentSpace 𝓘(ℝ, E) x) := ⟨G.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle E (fun x : E => TangentSpace 𝓘(ℝ, E) x) :=
     ⟨⟨G.inner, G.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  letI : T2Space E := inferInstance
-  letI : SigmaCompactSpace E := inferInstance
-  letI : TopologicalSpace.MetrizableSpace E :=
+  let : T2Space E := inferInstance
+  let : SigmaCompactSpace E := inferInstance
+  let : TopologicalSpace.MetrizableSpace E :=
     Manifold.metrizableSpace (I := 𝓘(ℝ, E)) (M := E)
-  letI : T3Space E := inferInstance
-  letI : PseudoEMetricSpace E :=
+  let : T3Space E := inferInstance
+  let : PseudoEMetricSpace E :=
     (DifferentialGeometry.inducedEMetricSpace (I := 𝓘(ℝ, E)) G).toPseudoEMetricSpace
-  letI : UniformSpace E := ‹PseudoEMetricSpace E›.toUniformSpace
+  let : UniformSpace E := ‹PseudoEMetricSpace E›.toUniformSpace
   have hcompleteE : CompleteSpace E := hcomplete.complete
-  letI : CompleteSpace E := hcompleteE
-  letI : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨by intro x z; rfl⟩
+  let : CompleteSpace E := hcompleteE
+  let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨by intro x z; rfl⟩
   let hEnorm : IsMetricNorm G := isMetricNorm_of_riemannianBundle (I := 𝓘(ℝ, E)) G
   obtain ⟨r, hr, hradial⟩ := radial_riemannianEDist_eq_of_small
     (I := 𝓘(ℝ, E)) G hEnorm y
