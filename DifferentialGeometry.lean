@@ -18542,7 +18542,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RoundReservedWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialRoundFiniteDegree
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.Checks.AxiomAudit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.Checks.CertificateExamples
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.Checks.ConnectedSumExamples
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.Checks.MetricAndSeamExamples
@@ -18700,7 +18699,6 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CylinderIncompressibility
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Checks.DeclarationAudit
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 import DifferentialGeometry.Geometry.Metric.Approximation.StripChart
 import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
@@ -24372,7 +24370,6 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThreshold
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryShiftedJacobiIndexV2
 import DifferentialGeometry.Geometry.Collapse.GraphThresholdDisjEND0
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GeometrizationEND0
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GeometrizationEND0Consumer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawLiftAlongUL
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.RawLiftAlongULConsumer
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ClosedThresholdUL
@@ -26156,8 +26153,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapSeamScal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPhysicalScalarGluePortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPhysicalScalarGlue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.TerminalScalarRay_P6L
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.PortAuditC11C2
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Checks.DeclarationAuditC11C2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceBoundedThreshold_P6L
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceChainBuffers2_P6L
@@ -26172,8 +26167,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffR
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutoffRecordC11X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecksC11X
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.ExtContractG2ConsumerC11X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.PortAuditC11C
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Checks.DeclarationAuditC11C
 
 -- chapter 8 (gc/liao/ch8-20261006): root registration #31
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone4_P6L
@@ -26443,8 +26436,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Smo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualitySurgeryPortC11P
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualitySurgery
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.SmallVol.WideAlignC11V3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.PortAuditC11C3
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Checks.DeclarationAuditC11C3
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectionGoodP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6ClosureKRouteP6M
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.AdapterAgeStatic_P6M
@@ -27378,7 +27369,6 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862Step866Uns
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroLevelSelect_S33
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueLocalKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroPointwiseAssemblyK_S43
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OpenCoreAxioms
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.OuterThinAmbient_S35
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.MicroGlueAssembly
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.R3AssemblyV2_O44
@@ -27403,9 +27393,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TraceSnoc_S140
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThinAlternativesVolume_S27
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.VolumeBridgeLateAlign_S10
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ZTAssembly_S96
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.TransferIsotopyAudit_CX3
 import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CloseTransition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.ThickLimitAudit_CX6
 
 -- chapter 8 (gc/liao/ch8-20261006): root registration #44
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.MGLAdmission
