@@ -11,12 +11,33 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Manifold
 open DifferentialGeometry.PDE.RicciFlow.StandardCap
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
+
+private def chooseDependentFamily
+    {α : Type*} {β : Type*} {γ : β → Type*}
+    {p : α → Prop} {q : (a : α) → (b : β) → γ b → Prop}
+    (h : ∃ a, p a ∧ ∀ b, ∃ c, q a b c) :
+    Σ a, {s : ∀ b, γ b // p a ∧ ∀ b, q a b (s b)} := by
+  classical
+  exact ⟨h.choose, ⟨fun b => (h.choose_spec.2 b).choose,
+    h.choose_spec.1, fun b => (h.choose_spec.2 b).choose_spec⟩⟩
+
+private theorem terminal_data_transport
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+    (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
+    (hG : E.incoming = G) (hL : HEq E.terminal L)
+    {F : (G : P.IncomingSlab a s) → G.TerminalLimitMetric → Prop}
+    (h : F E.incoming E.terminal) : F G L := by
+  cases hG
+  have ht := eq_of_heq hL
+  cases ht
+  exact h
 
 variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
@@ -34,6 +55,7 @@ local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
   (fun i => _root_.Topology.IsEmbedding.injective
     (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
+private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance : LocallyPathConnectedSpace M :=
   originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
 local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
@@ -221,64 +243,6 @@ theorem exists_presentedStaticCap_neck_heq_of_finiteMetricEvent (hD : 0 < D) :
   intro e he
   exact ⟨he.1, fun b => (he.2 b).imp fun S h => ⟨h.1, h.2.1, h.2.2.1⟩⟩
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-end
-
-end
-
-section
-
-set_option autoImplicit false
-noncomputable section
-open Set Function TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-universe u
-
-private theorem terminal_data_transport
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
-    (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
-    (hG : E.incoming = G) (hL : HEq E.terminal L)
-    {F : (G : P.IncomingSlab a s) → G.TerminalLimitMetric → Prop}
-    (h : F E.incoming E.terminal) : F G L := by
-  cases hG
-  have ht := eq_of_heq hL
-  cases ht
-  exact h
-
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
-  {ι : Type} [Fintype ι] {precision : ι → ℝ}
-  (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
-  (f : ∀ i : ι, bufferedCylinder (precision i) → M)
-  (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
-  (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
-  (R : Set (ConnectedComponents (cutCore f)))
-  (o : SmoothOrientation ThreeModel M)
-  (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
-
-local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
-  (fun i => _root_.Topology.IsEmbedding.injective
-    (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
-private local instance : LocallyPathConnectedSpace M :=
-  originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
-local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-local notation "Bidx" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
-
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
-
-variable {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
-
 theorem exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent_terminal (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -418,6 +382,8 @@ theorem exists_presentedStaticCap_neck_heq_of_finiteMetricEvent_terminal (hD : 0
   obtain ⟨S, hδS, hkS, hNS, _⟩ := hS b
   exact ⟨S, hδS, hkS, hNS⟩
 
+/-- Choose the presented static cap family of a finite metric event, retaining the boundary labels,
+original neck data and window equations. -/
 def finitePresentedStaticCaps (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -485,9 +451,10 @@ def finitePresentedStaticCaps (hD : 0 < D) :
   let hex := exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent
     hδ hδ1 f hf hdisj hs R o hnontrivial hD oQ oRet oDisc E A B a hboundary hB
     hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
-  exact ⟨hex.choose, ⟨fun b => (hex.choose_spec.2 b).choose,
-    hex.choose_spec.1, fun b => (hex.choose_spec.2 b).choose_spec⟩⟩
+  exact chooseDependentFamily hex
 
+/-- Choose the presented static cap family using the specified incoming slab and terminal metric,
+retaining the boundary labels, original neck data and window equations. -/
 def finitePresentedStaticCapsOfTerminal (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -558,9 +525,7 @@ def finitePresentedStaticCapsOfTerminal (hD : 0 < D) :
   let hex := exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent_terminal
     hδ hδ1 f hf hdisj hs R o hnontrivial hD oQ oRet oDisc G L E A B a hboundary hB
     hDisc hCap htrace hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
-  exact ⟨hex.choose, ⟨fun b => (hex.choose_spec.2 b).choose,
-    hex.choose_spec.1, fun b => (hex.choose_spec.2 b).choose_spec⟩⟩
-
+  exact chooseDependentFamily hex
 
 private theorem cap_output_of_trace_heq
     {P₁ P₂ P₃ P₄ P₃' P₄' : OrientedThreeStage.{u}}
@@ -690,56 +655,6 @@ theorem finite_presented_static_cap_inclusion_cap_terminal (hD : 0 < D) :
   exact finite_presented_static_cap_inclusion_cap (fixed := fixed) (D := D) (m := m) (ε := ε)
     hδ hδ1 f hf hdisj hs R o hnontrivial hD oQ oRet oDisc E B a hboundary hDisc hCap htrace
 
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-end
-
-end
-
-section
-
-set_option autoImplicit false
-noncomputable section
-open Set Function TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-universe u
-
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
-  {ι : Type} [Fintype ι] {precision : ι → ℝ}
-  (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
-  (f : ∀ i : ι, bufferedCylinder (precision i) → M)
-  (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
-  (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
-  (R : Set (ConnectedComponents (cutCore f)))
-  (o : SmoothOrientation ThreeModel M)
-  (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
-
-local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
-  (fun i => _root_.Topology.IsEmbedding.injective
-    (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : LocallyPathConnectedSpace M :=
-  originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
-local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-local notation "Bidx" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
-
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
-
-variable {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
-
 theorem exists_metricCutCapEvent_presentedStaticCap_neck_heq (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -823,55 +738,6 @@ theorem exists_metricCutCapEvent_presentedStaticCap_neck_heq (hD : 0 < D) :
     hnontrivial hD oQ oRet oDisc G L E A (fun b => (B b).toHomeomorph) a hboundary hB
     hDisc hCap htrace hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-end
-
-end
-
-section
-
-section
-
-set_option autoImplicit false
-noncomputable section
-open Set Function TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-universe u
-
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
-  {ι : Type} [Fintype ι] {precision : ι → ℝ}
-  (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
-  (f : ∀ i : ι, bufferedCylinder (precision i) → M)
-  (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
-  (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
-  (R : Set (ConnectedComponents (cutCore f)))
-  (o : SmoothOrientation ThreeModel M)
-  (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
-
-local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
-  (fun i => _root_.Topology.IsEmbedding.injective
-    (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
-private local instance : LocallyPathConnectedSpace M :=
-  originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
-local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-local notation "Bidx" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
-
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
-
-variable {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
-
 theorem exists_presentedStaticCap_of_finiteMetricEvent (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -931,51 +797,6 @@ theorem exists_presentedStaticCap_of_finiteMetricEvent (hD : 0 < D) :
     hB hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   obtain ⟨S, _, _, _⟩ := hcap b
   exact ⟨S⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-end
-end
-
-section
-
-set_option autoImplicit false
-noncomputable section
-open Set Function TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-universe u
-
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
-  {ι : Type} [Fintype ι] {precision : ι → ℝ}
-  (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
-  (f : ∀ i : ι, bufferedCylinder (precision i) → M)
-  (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
-  (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
-  (R : Set (ConnectedComponents (cutCore f)))
-  (o : SmoothOrientation ThreeModel M)
-  (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
-
-local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
-  (fun i => _root_.Topology.IsEmbedding.injective
-    (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
-private local instance : LocallyPathConnectedSpace M :=
-  originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
-local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-local notation "Bidx" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
-
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
-
-variable {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
 
 theorem exists_presentedStaticCap_of_finiteMetricEvent_terminal (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
@@ -1039,53 +860,6 @@ theorem exists_presentedStaticCap_of_finiteMetricEvent_terminal (hD : 0 < D) :
     hB hDisc hCap htrace hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
   obtain ⟨S, _, _, _⟩ := hcap b
   exact ⟨S⟩
-
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-end
-end
-
-section
-
-set_option autoImplicit false
-noncomputable section
-open Set Function TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-universe u
-
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
-  {ι : Type} [Fintype ι] {precision : ι → ℝ}
-  (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
-  (f : ∀ i : ι, bufferedCylinder (precision i) → M)
-  (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
-  (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
-  (R : Set (ConnectedComponents (cutCore f)))
-  (o : SmoothOrientation ThreeModel M)
-  (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
-
-local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
-  (fun i => _root_.Topology.IsEmbedding.injective
-    (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : LocallyPathConnectedSpace M :=
-  originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
-local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-local notation "Bidx" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
-
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
-
-variable {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
 
 theorem exists_metricCutCapEvent_presentedStaticCap (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
@@ -1158,8 +932,7 @@ theorem exists_metricCutCapEvent_presentedStaticCap (hD : 0 < D) :
   exact ⟨S⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-end
-end
 
+end
 
 end
