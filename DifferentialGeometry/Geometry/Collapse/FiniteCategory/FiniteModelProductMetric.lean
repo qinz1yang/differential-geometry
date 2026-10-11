@@ -156,14 +156,18 @@ theorem exists_finite_model_product_metric
                     dist (toLp 2 p) (toLp 2 q)))) := by
   have hne : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) :=
     ⟨by rw [finrank_euclideanSpace_fin]; omega⟩
-  obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hRiem, hconn, hGH, hpt, hexh, hconv, hdist, hcov,
-      hsecG, W, m, w, hWp, hWc, hzW, e, he, hcoord, -, hZ, -, -, -, hΨ, hΨs, -, -⟩ :=
+  obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hRiem, hlimit⟩ :=
     exists_finite_model_exact_splitting n K hn hK hr hv A hA g hmetric p hvol hcurv hη hL hsec Φ hδ
   let := mN
   let := cN
+  refine ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hRiem, ?_⟩
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))))))) hlimit
+  intro hsplit
+  obtain ⟨W, m, w, hWp, hWc, hzW, e, he, hcoord, hregular⟩ := hsplit
   let := m
-  have hR2 := finiteLimit_productMetric K hK G hRiem e
-  exact ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hRiem, hconn, hGH, hpt, hexh, hconv, hdist, hcov,
-    hsecG, W, m, w, hWp, hWc, hzW, e, he, hcoord, hZ, hΨ, hΨs, hR2⟩
+  obtain ⟨-, hZ, -, -, -, hΨ, hΨs, -, -⟩ := hregular
+  refine ⟨W, m, w, hWp, hWc, hzW, e, he, hcoord, hZ, hΨ, hΨs, ?_⟩
+  exact finiteLimit_productMetric K hK G hRiem e
 
 end DifferentialGeometry.Geometry.Collapse.FiniteCategory

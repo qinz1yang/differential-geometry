@@ -409,7 +409,7 @@ theorem hgapJ8_loc_of_producers_q0kD_P6HA {P : OrientedThreeStage.{u}} {g : P.Me
       (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJ8_P6WR2 at h
-    simp only [eq_true hpos, dite_true] at h
+    rw [dite_eq_left hpos] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
@@ -441,14 +441,17 @@ theorem hgapJ8_loc_of_producers_q0kD_P6HA {P : OrientedThreeStage.{u}} {g : P.Me
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
+    have hrc : 0 < q.recenterConstant :=
+      lt_of_lt_of_le (show (0 : ℝ) < 4 from by norm_num) q.recenterConstant_ge_four
     obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
-      (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
+      (hδq.eventually (ge_mem_nhds
+        (show (0 : ℝ) < 1 / (2 * q.recenterConstant) from
+          div_pos (by norm_num) (mul_pos (by norm_num) hrc))))
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
     have h := hTδ τ hτ
-    rw [le_div_iff₀ (by positivity)] at h
-    nlinarith
+    rw [le_div_iff₀ (mul_pos (show (0 : ℝ) < 2 from by norm_num) hrc)] at h
+    nlinarith only [h]
   have hscW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale =
         ((records (ind n) i).static b).neck.scale :=
