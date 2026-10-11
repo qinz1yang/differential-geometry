@@ -98,9 +98,9 @@ theorem ObservedHistory.footprint_lt_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime'
     hLv0 hdv hdrift hfin
   have hlt : Lc / Real.sqrt R < (L + 1) / Real.sqrt R := by
     rw [div_lt_div_iff_of_pos_right hsR]
-    have : Lc / Real.sqrt R ≤ L / Real.sqrt R := by linarith
+    have : Lc / Real.sqrt R ≤ L / Real.sqrt R := by linarith only [hLc, hℓ]
     rw [div_le_div_iff_of_pos_right hsR] at this
-    linarith
+    linarith only [this]
   intro s hs
   calc _ ≤ riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
           (seedTrace.point (H.activeStage σ) (H.activeStage_mono has)
@@ -180,7 +180,7 @@ theorem pickedBallFootprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥
   have hq : 0 < q := hR.trans_le hRq
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hsq : Real.sqrt R ≤ Real.sqrt q := Real.sqrt_le_sqrt hRq
-  have hvτ : v - τ ≤ β / q := by linarith
+  have hvτ : v - τ ≤ β / q := by linarith only [hτ1]
   have hRadq : Rad / Real.sqrt q ≤ Rad / Real.sqrt R :=
     div_le_div_of_nonneg_left hRad0 hsR hsq
   have hz' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) w z <
@@ -206,12 +206,11 @@ theorem pickedBallFootprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥
   have hbud' : (Ctime' : ℝ) * (Λ * q) * (v - τ) ≤ 1 / 2 := by
     have hCM : (0 : ℝ) ≤ Ctime' * (Λ * q) := mul_nonneg Ctime'.coe_nonneg (by positivity)
     exact (mul_le_mul_of_nonneg_left hvτ hCM).trans hbud
-  have hMτ' : 1 ≤ 2 * (Λ * q) * τ := by
-    have := mul_le_mul_of_nonneg_left hτ1 (by positivity : (0 : ℝ) ≤ 2 * (Λ * q))
-    linarith
+  have hMτ' : 1 ≤ 2 * (Λ * q) * τ :=
+    hMτ.trans (mul_le_mul_of_nonneg_left hτ1 (by positivity : (0 : ℝ) ≤ 2 * (Λ * q)))
   have hdrift' : (Lw + Rad) / Real.sqrt R + (8 / ℓ) * (v - τ) < Lc / Real.sqrt R := by
     have := mul_le_mul_of_nonneg_left hvτ (div_nonneg (by norm_num : (0 : ℝ) ≤ 8) hℓ.le)
-    linarith
+    exact (add_le_add le_rfl this).trans_lt hdrift
   exact K.toHistory.footprint_lt_of_witness_P6DL haT hsT has hsmall hclock seedTrace ha₀ hpin y
     hR hgood j h1 h2 z hτ3 hτ2 hv2 (haβ.trans hτ1) hvσ (hLβ.trans hτ1) (by positivity) hCgM hC2
     (hpick z hz) hbud' hℓ hℓM hℓr hKℓ hKr hKC hMτ' hLc hLc0 (add_nonneg hLw0 hRad0) hdv hdrift'
@@ -369,9 +368,9 @@ theorem ObservedHistory.hdistL_small_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   intro τ hτ1 hτ2 hτ3 z hz
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hTR : 0 ≤ T / R := div_nonneg hT hR.le
-  have hM2 : Mb ≤ 2 * C2' * Mb := by nlinarith
+  have hM2 : Mb ≤ 2 * C2' * Mb := by nlinarith only [hC2, hMb]
   have hLcL : ENNReal.ofReal (Lc / Real.sqrt R) ≤ ENNReal.ofReal (L / Real.sqrt R) :=
-    ENNReal.ofReal_le_ofReal (by linarith)
+    ENNReal.ofReal_le_ofReal (by linarith only [hLc, hℓ])
   have hGp : riemannianEDistOf ((H.event j).incoming.flow.base.metric t)
       (seedTrace.point j.castSucc h1 h2) p' + ENNReal.ofReal ρ ≤
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
@@ -380,12 +379,12 @@ theorem ObservedHistory.hdistL_small_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
     (le_self_add.trans hp'.le).trans (add_le_add le_rfl hLcL)
   have hzt : (H.event j).incoming.flow.scalar t z ≤ 2 * C2' * Mb :=
     H.scalar_ball_of_hgood_P6DL haT hsT has seedTrace y hgood j ht1 ht2
-      (haT'.trans (by linarith)) htσ (hLT.trans (by linarith)) h1 h2 p' hMb hCgM hC2 hp hρ hρM
+      (haT'.trans (by linarith only [hTR])) htσ (hLT.trans (by linarith only [hTR])) h1 h2 p' hMb hCgM hC2 hp hρ hρM
       hGp z hz
   have hz' : riemannianEDistOf ((H.event j).incoming.flow.base.metric t) p' z <
       ENNReal.ofReal ρ := hz
   have hd8 : (8 / ℓ) * (t - τ) ≤ (8 / ℓ) * (T / R) :=
-    mul_le_mul_of_nonneg_left (by linarith) (div_nonneg (by norm_num) hℓ.le)
+    mul_le_mul_of_nonneg_left (by linarith only [hτ1]) (div_nonneg (by norm_num) hℓ.le)
   have hmargin : riemannianEDistOf ((H.event j).incoming.flow.base.metric t)
         (seedTrace.point j.castSucc h1 h2) z + ENNReal.ofReal ((8 / ℓ) * (t - τ)) <
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
@@ -397,10 +396,10 @@ theorem ObservedHistory.hdistL_small_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   have hbud' : (Ctime' : ℝ) * (2 * C2' * Mb) * (t - τ) ≤ 1 / 2 := by
     have hCM : (0 : ℝ) ≤ Ctime' * (2 * C2' * Mb) :=
       mul_nonneg Ctime'.coe_nonneg (by positivity)
-    exact (mul_le_mul_of_nonneg_left (by linarith) hCM).trans hbud
-  have hMτ' : 1 ≤ 2 * (2 * C2' * Mb) * τ := by
-    have := mul_le_mul_of_nonneg_left hτ1 (by positivity : (0 : ℝ) ≤ 2 * (2 * C2' * Mb))
-    linarith
+    exact (mul_le_mul_of_nonneg_left (by linarith only [hτ1]) hCM).trans hbud
+  have hMτ' : 1 ≤ 2 * (2 * C2' * Mb) * τ :=
+    hMτ.trans (mul_le_mul_of_nonneg_left hτ1
+      (by positivity : (0 : ℝ) ≤ 2 * (2 * C2' * Mb)))
   have hdist := H.hdistL_of_witness_P6DL haT hsT has hsmall hclock seedTrace ha₀ hpin y hR hgood
     j h1 h2 z hτ3 hτ2 ht2 (haT'.trans hτ1) htσ (hLT.trans hτ1) (by positivity) (hCgM.trans hM2)
     hC2 hzt hbud' hℓ hℓM hℓr hKℓ hKr hKC hMτ' hLc hLc0 hmargin τ ⟨le_rfl, hτ2⟩

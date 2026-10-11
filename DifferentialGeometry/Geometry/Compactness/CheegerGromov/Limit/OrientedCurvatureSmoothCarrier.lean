@@ -293,20 +293,64 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
                 IsRiemannianManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n)))
                   (Topology.Manifold.SmoothCarrier 𝒜))) := by
   have hK1 : 1 ≤ K := by omega
-  dsimp only
   obtain ⟨a, C, ha, hC, hmain⟩ :=
     exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_nonnegative_sectional_curvature.{u}
       n K hn hK hr hv A hA
   refine ⟨a, C, ha, hC, ?_⟩
-  intro P hcomplete hconn o hvol hcurv η L hη hL hsec
-  obtain ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
-    τ, g, ψ, hcover, b, hsign, horient, hposψ, h1, h2, h3, h4, h5, h6, h7, h8, h9, hM, G,
-    ⟨hGb, hRiem⟩, huniq⟩ := hmain P hcomplete hconn o hvol hcurv η L hη hL hsec
-  exact ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
-    τ, g, ψ, hcover, b, hsign, horient, hposψ, h1, h2, h3, h4, h5, h6, h7, h8, h9, hM, G, hGb,
-    hRiem, huniq,
+  intro P hcomplete hconn _ o hvol hcurv η L hη hL hsec
+  refine Exists.imp (fun φ hφData => ?_)
+    (hmain P hcomplete hconn o hvol hcurv η L hη hL hsec)
+  refine Exists.imp (fun X hXData => ?_) hφData
+  refine Exists.imp (fun m hmData => ?_) hXData
+  let : MetricSpace X := m
+  refine And.imp_right (fun hProperData => ?_) hmData
+  refine And.imp_right (fun hCompleteData => ?_) hProperData
+  refine And.imp_right (fun hPathConnectedData => ?_) hCompleteData
+  refine And.imp_right (fun hConnectedData => ?_) hPathConnectedData
+  refine And.imp_right (fun hpData => ?_) hConnectedData
+  refine Exists.imp (fun p hGHData => ?_) hpData
+  refine And.imp_right (fun hLengthData => ?_) hGHData
+  refine And.imp_right (fun hSegmentData => ?_) hLengthData
+  refine And.imp_right (fun hνData => ?_) hSegmentData
+  refine Exists.imp (fun ν hRData => ?_) hνData
+  refine Exists.imp (fun R hεData => ?_) hRData
+  refine Exists.imp (fun ε hFData => ?_) hεData
+  refine Exists.imp (fun F hνMonoData => ?_) hFData
+  refine And.imp_right (fun hRTendstoData => ?_) hνMonoData
+  refine And.imp_right (fun hεTendstoData => ?_) hRTendstoData
+  refine And.imp_right (fun hqData => ?_) hεTendstoData
+  refine Exists.imp (fun q hzData => ?_) hqData
+  refine Exists.imp (fun z hΦData => ?_) hzData
+  refine Exists.imp (fun Φ hτData => ?_) hΦData
+  refine Exists.imp (fun τ hgData => ?_) hτData
+  refine Exists.imp (fun g hψData => ?_) hgData
+  refine Exists.imp (fun ψ hCoverData => ?_) hψData
+  refine Exists.imp (fun hcover hbData => ?_) hCoverData
+  let := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover
+    (fun j => (ψ j).symm) hcover
+  refine Exists.imp (fun b hSignData => ?_) hbData
+  refine And.imp_right (fun hOrientationData => ?_) hSignData
+  refine And.imp_right (fun hPosData => ?_) hOrientationData
+  have hposψ := hPosData.1
+  refine And.imp_right (fun hBasepointData => ?_) hPosData
+  refine And.imp_right (fun hBaseChartData => ?_) hBasepointData
+  refine And.imp_right (fun hτMonoData => ?_) hBaseChartData
+  refine And.imp_right (fun hBallCoverData => ?_) hτMonoData
+  refine And.imp_right (fun hChartData => ?_) hBallCoverData
+  refine And.imp_right (fun hMetricData => ?_) hChartData
+  refine And.imp_right (fun hTransitionData => ?_) hMetricData
+  have h7 := hTransitionData.1
+  refine And.imp_right (fun hTransformData => ?_) hTransitionData
+  refine And.imp_right (fun hRegularityData => ?_) hTransformData
+  refine And.imp_right (fun hManifoldData => ?_) hRegularityData
+  refine Exists.imp (fun hM hUniqueMetricData => ?_) hManifoldData
+  let := hM
+  let : IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 1 X :=
+    IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK1)
+  refine Exists.imp (fun G hGData => ?_) hUniqueMetricData
+  exact ⟨hGData.1.1, hGData.1.2, hGData.2,
     Topology.Manifold.SmoothCarrier.exists_of_contDiff_atlas_oriented hK1 ψ hcover
       (fun j d => (h7 j d).1) hM finrank_euclideanSpace_fin hposψ (stdEuclideanOrientation n)
-      G hRiem⟩
+      G hGData.1.2⟩
 
 end DifferentialGeometry.CheegerGromovCompactness
