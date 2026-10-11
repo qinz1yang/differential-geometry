@@ -3,26 +3,14 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePrese
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCoordinates
 
 /-!
-# FinitePresentedStaticCapC11X（S-CH11-EXT1，extension of 已跟踪 `FinitePresentedStaticCap`）
+# Finite presented static caps with radial coordinates
 
-astra（`chapter11-astra` @ a73e4bdbfd）在 `Topology/FinitePresentedStaticCap.lean` 里对
-`exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent{,_terminal}` 与
-`finitePresentedStaticCaps{,OfTerminal}` 做了加强：结论多一个
-`S.witness.HasRadialCoordinates` 合取，并新增 `…_hasRadialCoordinates` 两个定理。
-W8 的宿主文件保持不变（不替换已跟踪文件）；本文件逐字抄写 donor 的新增声明 / 加强声明，
-证明体不改。规则：
+The radial-coordinate declarations are attributed in the original source to
+astra (`chapter11-astra` @ a73e4bdbfd).
 
-* 新名字（W8 没有）原样保留：`…_coordinates_of_finiteMetricEvent{,_terminal}`、
-  `finitePresentedStaticCaps_hasRadialCoordinates`、
-  `finitePresentedStaticCapsOfTerminal_hasRadialCoordinates`；
-* donor 里 **body 被改写**的两个 `def`（它们选出的 cap family 现在来自带 radial 的 `hex`）
-  改名 `finitePresentedStaticCaps_C11X` / `finitePresentedStaticCapsOfTerminal_C11X`，W8 的
-  同名旧 `def` 保留（两版并存；`…_hasRadialCoordinates` 说的是 `_C11X` 版选出的 family）。
-* 宿主私有的 `terminal_data_transport` 用 `open private` 取得，不重复声明。
-* **唯一一处非逐字改动**：两个 `_C11X` def 的末尾 `fun b => by obtain ⟨hδS, hkS, hNS, _, hwindow⟩ :=
-  (hex.choose_spec.2 b).choose_spec; exact ⟨hδS, hkS, hNS, hwindow⟩` 改成同义的 term 模式投影
-  `⟨….choose_spec.1, ….choose_spec.2.1, ….choose_spec.2.2.1, ….choose_spec.2.2.2.2⟩`
-  （同一个 statement、同一个选择；donor 的 tactic 写法在树内 elaboration > 1000 s，term 写法两个 def 共 ≈ 3.5 min）。
+The `_C11X` families select caps from the existence theorem that includes radial
+coordinates. They retain the boundary labels, original neck data and window
+equations; the companion theorems expose radial coordinates for those exact caps.
 -/
 
 open private terminal_data_transport from
@@ -44,6 +32,19 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
+private def chooseDependentFamilyWithRetainedProperties
+    {α : Type*} {β : Type*} {γ : β → Type*}
+    {p : α → Prop} {q₁ q₂ q₃ q₄ q₅ : (a : α) → (b : β) → γ b → Prop}
+    (h : ∃ a, p a ∧ ∀ b, ∃ c,
+      q₁ a b c ∧ q₂ a b c ∧ q₃ a b c ∧ q₄ a b c ∧ q₅ a b c) :
+    Σ a, {s : ∀ b, γ b // p a ∧ ∀ b,
+      q₁ a b (s b) ∧ q₂ a b (s b) ∧ q₃ a b (s b) ∧ q₅ a b (s b)} := by
+  classical
+  exact ⟨h.choose, ⟨fun b => (h.choose_spec.2 b).choose,
+    h.choose_spec.1, fun b =>
+      ⟨(h.choose_spec.2 b).choose_spec.1, (h.choose_spec.2 b).choose_spec.2.1,
+        (h.choose_spec.2 b).choose_spec.2.2.1, (h.choose_spec.2 b).choose_spec.2.2.2.2⟩⟩⟩
+
 variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
   {ι : Type} [Fintype ι] {precision : ι → ℝ}
@@ -60,6 +61,7 @@ local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
   (fun i => _root_.Topology.IsEmbedding.injective
     (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
+private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 private local instance : LocallyPathConnectedSpace M :=
   originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
 local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
@@ -185,54 +187,6 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetric
   · exact (w b').toStaticCapWitness_hasRadialCoordinates hD
 
 
-end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-end
-
-end
-
-section
-
-set_option autoImplicit false
-noncomputable section
-open Set Function TopologicalSpace Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Neck
-open DifferentialGeometry.Topology.ThreeManifold.Surgery
-open DifferentialGeometry.Topology.Manifold
-open DifferentialGeometry.PDE.RicciFlow.StandardCap
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
-universe u
-
-
-variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
-  [hSmooth : IsManifold ThreeModel ∞ M] [CompactSpace M]
-  {ι : Type} [Fintype ι] {precision : ι → ℝ}
-  (hδ : ∀ i, 0 < precision i) (hδ1 : ∀ i, precision i < 1)
-  (f : ∀ i : ι, bufferedCylinder (precision i) → M)
-  (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
-  (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-  (hs : ∀ i, IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ (f i))
-  (R : Set (ConnectedComponents (cutCore f)))
-  (o : SmoothOrientation ThreeModel M)
-  (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
-
-local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
-  (fun i => _root_.Topology.IsEmbedding.injective
-    (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
-private local instance : LocallyPathConnectedSpace M :=
-  originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
-local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
-local notation "Bidx" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
-
-attribute [local instance] threeBallChartedSpace threeBall_isManifold
-
-variable {t₀ t₁ : ℝ} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
-
 theorem exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetricEvent_terminal (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -304,6 +258,9 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetric
     hnontrivial hD oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace
 
 
+/-- Choose the presented static cap family of a finite metric event, retaining the boundary labels,
+original neck data and window equations. `finitePresentedStaticCaps_hasRadialCoordinates` supplies
+radial coordinates for these same selected caps. -/
 def finitePresentedStaticCaps_C11X (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -371,10 +328,7 @@ def finitePresentedStaticCaps_C11X (hD : 0 < D) :
   let hex := exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetricEvent
     hδ hδ1 f hf hdisj hs R o hnontrivial hD oQ oRet oDisc E A B a hboundary hB
     hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
-  exact ⟨hex.choose, ⟨fun b => (hex.choose_spec.2 b).choose,
-    hex.choose_spec.1, fun b =>
-      ⟨(hex.choose_spec.2 b).choose_spec.1, (hex.choose_spec.2 b).choose_spec.2.1,
-        (hex.choose_spec.2 b).choose_spec.2.2.1, (hex.choose_spec.2 b).choose_spec.2.2.2.2⟩⟩⟩
+  exact chooseDependentFamilyWithRetainedProperties hex
 
 
 /-- The radial companion belongs to the exact family selected above. No second
@@ -443,6 +397,10 @@ theorem finitePresentedStaticCaps_hasRadialCoordinates (hD : 0 < D) :
   exact fun b => (hex.choose_spec.2 b).choose_spec.2.2.2.1
 
 
+/-- Choose the presented static cap family using the specified incoming slab and terminal metric,
+retaining the boundary labels, original neck data and window equations.
+`finitePresentedStaticCapsOfTerminal_hasRadialCoordinates` supplies radial coordinates for the same
+selected caps. -/
 def finitePresentedStaticCapsOfTerminal_C11X (hD : 0 < D) :
     letI : ChartedSpace ThreeSpace Q :=
       finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
@@ -513,10 +471,7 @@ def finitePresentedStaticCapsOfTerminal_C11X (hD : 0 < D) :
   let hex := exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetricEvent_terminal
     hδ hδ1 f hf hdisj hs R o hnontrivial hD oQ oRet oDisc G L E A B a hboundary hB
     hDisc hCap htrace hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
-  exact ⟨hex.choose, ⟨fun b => (hex.choose_spec.2 b).choose,
-    hex.choose_spec.1, fun b =>
-      ⟨(hex.choose_spec.2 b).choose_spec.1, (hex.choose_spec.2 b).choose_spec.2.1,
-        (hex.choose_spec.2 b).choose_spec.2.2.1, (hex.choose_spec.2 b).choose_spec.2.2.2.2⟩⟩⟩
+  exact chooseDependentFamilyWithRetainedProperties hex
 
 
 /-- The radial companion belongs to the exact family selected above. No second
