@@ -119,14 +119,14 @@ theorem injective_cutMap_CPC2 (hext : G.externalCount = 0)
   have hr : Function.LeftInverse (pieceRetraction_CPC2 (G := G) i z) v := fun p => by
     apply Subtype.ext
     change (if p.val ∈ (G.components.piece i : Set G.cutCarrier.Carrier) then p.val else z.val) = p.val
-    exact if_pos p.2
+    exact ite_eq_left p.2
   have hcl : IsClopen (G.components.piece i : Set G.cutCarrier.Carrier) :=
     ⟨G.components.closed i, (G.components.piece i).isOpen⟩
   have hsurj : Function.Surjective (FundamentalGroup.map v z) :=
     surjective_fundamentalGroup_map_of_clopen v (pieceRetraction_CPC2 (G := G) i z) hr _ hcl
       (fun y hy => by
         change (if y ∈ (G.components.piece i : Set G.cutCarrier.Carrier) then y else z.val) = y
-        exact if_pos hy) z hi
+        exact ite_eq_left hy) z hi
   exact injective_fundamentalGroup_map_of_comp v (cutMapC_CPC2 G) z hsurj
     (injective_pieceMap_CPC2 hext hports i z)
 
