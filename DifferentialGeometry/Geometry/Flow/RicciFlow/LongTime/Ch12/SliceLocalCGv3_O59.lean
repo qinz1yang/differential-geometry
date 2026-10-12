@@ -92,11 +92,11 @@ theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
   set a := (riemannianEDistOf h (Φ O) (Φ x)).toReal with ha_def
   have ha0 : 0 ≤ a := ENNReal.toReal_nonneg
   have hsq1 : Real.sqrt (1 + ε) ≤ 1 + ε := by
-    calc Real.sqrt (1 + ε) ≤ Real.sqrt ((1 + ε) ^ 2) := Real.sqrt_le_sqrt (by nlinarith)
+    calc Real.sqrt (1 + ε) ≤ Real.sqrt ((1 + ε) ^ 2) := Real.sqrt_le_sqrt (by nlinarith only [hε0])
       _ = 1 + ε := Real.sqrt_sq (by linarith)
   have hsq2 : 1 - ε ≤ Real.sqrt (1 - ε) := by
     calc 1 - ε = Real.sqrt ((1 - ε) ^ 2) := (Real.sqrt_sq (by linarith)).symm
-      _ ≤ Real.sqrt (1 - ε) := Real.sqrt_le_sqrt (by nlinarith)
+      _ ≤ Real.sqrt (1 - ε) := Real.sqrt_le_sqrt (by nlinarith only [hε0, hε1])
   have hau : a ≤ Real.sqrt (1 + ε) * d := by
     have := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin) hU
     rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at this
@@ -117,7 +117,7 @@ theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
       have h1 := (hmet z (hsub' hz) v).1
       rw [div_pow, one_pow, hc_def, Real.sq_sqrt (by linarith), one_div_mul_eq_div,
         le_div_iff₀ (by linarith)]
-      linarith
+      nlinarith only [h1]
     have hO : O ∈ riemannianBallOf gL O η := by
       change riemannianEDistOf gL O O < ENNReal.ofReal η
       rw [riemannianEDistOf_self]
@@ -135,10 +135,13 @@ theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
     have := ENNReal.toReal_mono ENNReal.ofReal_ne_top hz
     rwa [ENNReal.toReal_ofReal (by positivity)] at this
   have hac : a / c < R := by
-    have h1 : a ≤ (1 + ε) * D := by nlinarith
-    have h2 : (1 + ε) * D < c * R := by nlinarith
+    have h1 : a ≤ (1 + ε) * D :=
+      hau.trans ((mul_le_mul_of_nonneg_right hsq1 hd0).trans
+        (mul_le_mul_of_nonneg_left hD (by linarith only [hε0])))
+    have h2 : (1 + ε) * D < c * R :=
+      hDR.trans_le (mul_le_mul_of_nonneg_right hsq2 hR0.le)
     rw [div_lt_iff₀ hc0]
-    linarith
+    simpa only [mul_comm c R] using h1.trans_lt h2
   have hlow : c * d ≤ a := by
     have hle : d ≤ a / c := by
       apply le_of_forall_pos_le_add
@@ -154,9 +157,14 @@ theorem dist_two_sided_O59 (gL : SmoothRiemannianMetric ThreeModel LM)
       rw [hexp] at this
       linarith [min_le_left δ (R - a / c)]
     rwa [le_div_iff₀ hc0, mul_comm] at hle
+  have hεd : ε * d ≤ ε * D := mul_le_mul_of_nonneg_left hD hε0.le
+  have hau' : a ≤ (1 + ε) * d :=
+    hau.trans (mul_le_mul_of_nonneg_right hsq1 hd0)
+  have hal : (1 - ε) * d ≤ a :=
+    (mul_le_mul_of_nonneg_right hsq2 hd0).trans hlow
   refine ⟨hfinh, abs_sub_le_iff.mpr ⟨?_, ?_⟩⟩
-  · nlinarith
-  · nlinarith
+  · nlinarith only [hau', hεd]
+  · nlinarith only [hal, hεd]
 
 /-- The supremum radius of a compact set inside an open ball. -/
 theorem exists_radius_of_compact_O59 (gL : SmoothRiemannianMetric ThreeModel LM) (x₀ : LM)
@@ -438,8 +446,10 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       have hv1 := hv.2
       have hw1 := hw.2
       norm_num at hv0 hw0 hv1 hw1
-      have hprod := mul_le_mul hv1 hw1 hw0 (by linarith [hpos v])
-      nlinarith [hpos v, hpos w]
+      have hprod := mul_le_mul hv1 hw1 hw0 (mul_nonneg (by norm_num) (hpos v))
+      have hprodη := mul_le_mul_of_nonneg_left hprod hη.le
+      have hsqη := mul_nonneg hη.le hsq
+      nlinarith only [hs, hprodη, hsqη]
     have h0 : 0 ≤ metricRm04StandardAt L.metric x v w w v := by
       apply le_of_forall_pos_le_add
       intro δ hδ
@@ -448,9 +458,9 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       have h1 := hge _ hη
       have h2 : 4 * (δ / (4 * (P + 1))) * P ≤ δ := by
         rw [show 4 * (δ / (4 * (P + 1))) * P = δ * (P / (P + 1)) by field_simp]
-        have : P / (P + 1) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
-        nlinarith
-      linarith
+        have hratio : P / (P + 1) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left hratio hδ.le
+      linarith only [h1, h2]
     rw [zero_mul]
     exact h0
   · -- SCB

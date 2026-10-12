@@ -2303,270 +2303,57 @@ private lemma orbit_spatial_mem_projection
     by_contra h
     have hts : q ∈ tsupport χs := subset_closure (by simpa [Function.support] using h)
     exact hq ⟨q, hts, rfl⟩
-  have hχs_Acl : ∀ y : M, y ∈ A → y ∈ closure (Set.compl A) → ∀ s : ℝ, χs (y, s) = 0 := by
-    intro y hyA hycl s
-    by_contra hne
-    have hcont : ContinuousAt (fun z : M => χs (z, s)) y := by
-      exact (hχs_sm.continuous.comp (continuous_id.prodMk continuous_const)).continuousAt
-    have hU : {z : M | χs (z, s) ≠ 0} ∈ nhds y := by
-      exact hcont.preimage_mem_nhds (isOpen_compl_singleton.mem_nhds hne)
-    rcases (mem_closure_iff_nhds.mp hycl) {z : M | χs (z, s) ≠ 0} hU with ⟨z, hzU, hzA⟩
-    exact hzU (hχs_out (z, s) hzA)
-  have hfrontier_orbit : ∀ (y : M) (t₀ : ℝ), y ∈ A → y ∈ closure (Set.compl A) →
-      ∀ t : ℝ, (curveAt Vsusp hcomplete (y, t₀) t).1 = y := by
-    intro y t₀ hyA hycl t
+  have hχs_closure_out : ∀ y : M, y ∈ closure (Set.compl A) → ∀ s : ℝ, χs (y, s) = 0 := by
+    intro y hy s
+    have hclosed : IsClosed {z : M | χs (z, s) = 0} :=
+      isClosed_eq (hχs_sm.continuous.comp (continuous_id.prodMk continuous_const)) continuous_const
+    have hsub : Set.compl A ⊆ {z : M | χs (z, s) = 0} := by
+      intro z hz
+      exact hχs_out (z, s) hz
+    exact hclosed.closure_subset (closure_mono hsub hy)
+  have houtside_orbit : ∀ (y : M) (s₀ t : ℝ), y ∈ closure (Set.compl A) →
+      (curveAt Vsusp hcomplete (y, s₀) t).1 = y := by
+    intro y s₀ t hy
     rcases exists_scalar_flow_smooth_cutoff (I := I) (ρ := ρ) (χt := χt)
-      hρ_sm hχt_sm hχt_support y t₀ with ⟨τ, hτ0, hτIs⟩
+      hρ_sm hχt_sm hχt_support y s₀ with ⟨τ, hτ0, hτIs⟩
     let c : ℝ → M × ℝ := fun u => (y, τ u)
     have hcIs : IsMIntegralCurve c Vsusp := by
       exact pairFlow_aux_curve_integral (I := I) (Vsusp := Vsusp) (hVsusp := hVsusp)
-        (τ := τ) (hτIs := hτIs) (hχs := fun s => hχs_Acl y hyA hycl s)
-    have heq : curveAt Vsusp hcomplete (y, t₀) = c := by
+        (τ := τ) (hτIs := hτIs) (hχs := fun s => hχs_closure_out y hy s)
+    have heq : curveAt Vsusp hcomplete (y, s₀) = c := by
       exact isMIntegralCurve_eq_of_contMDiff (t₀ := 0)
-        (I := I.prod 𝓘(ℝ, ℝ)) (v := Vsusp) (γ := curveAt Vsusp hcomplete (y, t₀)) (γ' := c)
+        (I := I.prod 𝓘(ℝ, ℝ)) (v := Vsusp) (γ := curveAt Vsusp hcomplete (y, s₀)) (γ' := c)
         (hv := hVsuspsec.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞))
         (fun t => BoundarylessManifold.isInteriorPoint (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ)
-          (x := curveAt Vsusp hcomplete (y, t₀) t))
-        (curveAt_integralCurve Vsusp hcomplete (y, t₀)) hcIs
+          (x := curveAt Vsusp hcomplete (y, s₀) t))
+        (curveAt_integralCurve Vsusp hcomplete (y, s₀)) hcIs
         (by
           dsimp [c]
-          rw [hτ0, curveAt_zero Vsusp hcomplete (y, t₀)])
-    change (curveAt Vsusp hcomplete (y, t₀) t).1 = y
+          rw [hτ0, curveAt_zero Vsusp hcomplete (y, s₀)])
+    change (curveAt Vsusp hcomplete (y, s₀) t).1 = y
     simpa [c] using congrArg Prod.fst (congrFun heq t)
-  have hA_inv_fwd : ∀ t : ℝ, t ∈ Set.Icc 0 1 →
-      (curveAt Vsusp hcomplete (x₀, s₀) t).1 ∈ A := by
-    intro t ht
+  have hinvariant : ∀ t : ℝ, (curveAt Vsusp hcomplete (x₀, s₀) t).1 ∈ closure A := by
+    intro t
     by_contra hnot
-    have ht0 : 0 < t := by
-      rcases lt_or_eq_of_le ht.1 with hlt | heq
-      · exact hlt
-      · exfalso
-        exact hnot (by
-          rw [heq.symm]
-          rw [curveAt_zero Vsusp hcomplete (x₀, s₀)]
-          simpa [A] using hx₀)
-    have hcont : Continuous (fun u : ℝ => (curveAt Vsusp hcomplete (x₀, s₀) u).1) := by
-      have hγc : Continuous (curveAt Vsusp hcomplete (x₀, s₀)) :=
-        continuous_iff_continuousAt.mpr (fun u =>
-          (curveAt_integralCurve Vsusp hcomplete (x₀, s₀) u).continuousAt)
-      exact continuous_fst.comp hγc
-    have hcompl_open : IsOpen (Set.compl A) := hAcl.isOpen_compl
-    have hpre : {u : ℝ | (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∉ A} ∈ nhds t :=
-      hcont.continuousAt.preimage_mem_nhds (hcompl_open.mem_nhds hnot)
-    rcases Metric.mem_nhds_iff.mp hpre with ⟨δ, hδ, hball⟩
-    let u₁ : ℝ := t - min (δ / 2) (t / 2)
-    let m : ℝ := min (δ / 2) (t / 2)
-    have hmin_lt : m < t := by
-      dsimp [m]
-      exact lt_of_le_of_lt (min_le_right (δ / 2) (t / 2)) (by linarith)
-    have hmin_pos : 0 < m := by
-      dsimp [m]
-      exact lt_min (half_pos hδ) (half_pos ht0)
-    have hu₁ : 0 < u₁ ∧ u₁ < t := by
-      constructor
-      · dsimp [u₁]
-        linarith [hmin_lt]
-      · dsimp [u₁]
-        linarith [hmin_pos]
-    have hu₁S : (curveAt Vsusp hcomplete (x₀, s₀) u₁).1 ∉ A := by
-      apply hball
-      rw [Metric.mem_ball, Real.dist_eq]
-      rw [abs_of_neg (sub_neg.mpr hu₁.2)]
-      dsimp [u₁]
-      have hminle : min (δ / 2) (t / 2) ≤ δ / 2 := min_le_left (δ / 2) (t / 2)
-      nlinarith [hδ]
-    let S : Set ℝ := {u : ℝ | u ∈ Set.Ioo 0 t ∧ (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∉ A}
-    have hSne : S.Nonempty := ⟨u₁, ⟨hu₁, hu₁S⟩⟩
-    have hSbdd : BddBelow S := ⟨0, by intro u hu; exact le_of_lt hu.1.1⟩
-    let t₀ : ℝ := sInf S
-    have ht₀ge : 0 ≤ t₀ := le_csInf hSne (by intro u hu; exact le_of_lt hu.1.1)
-    have ht₀lt : t₀ < t := by
-      have hle : t₀ ≤ u₁ := csInf_le hSbdd ⟨hu₁, hu₁S⟩
-      linarith
-    have hx_in_A_below : ∀ u : ℝ, u ∈ Set.Ico 0 t₀ →
-        (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∈ A := by
-      intro u hu
-      by_cases hu0 : u = 0
-      · exact (by
-          rw [hu0]
-          rw [curveAt_zero Vsusp hcomplete (x₀, s₀)]
-          simpa [A] using hx₀)
-      · have hpos : 0 < u := lt_of_le_of_ne hu.1 (by intro h; exact hu0 h.symm)
-        by_contra hnotA
-        have huS : u ∈ S := ⟨⟨hpos, lt_of_lt_of_le hu.2 (le_of_lt ht₀lt)⟩, hnotA⟩
-        have hle₀ : t₀ ≤ u := csInf_le hSbdd huS
-        exact (not_lt_of_ge hle₀) hu.2
-    have hx_t₀ : (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 ∈ A := by
-      by_cases ht₀eq : t₀ = 0
-      · exact (by
-          rw [ht₀eq]
-          rw [curveAt_zero Vsusp hcomplete (x₀, s₀)]
-          simpa [A] using hx₀)
-      · have hcl : t₀ ∈ closure (Set.Ico 0 t₀) := by
-          rw [closure_Ico (by intro h; exact ht₀eq h.symm)]
-          exact ⟨ht₀ge, le_rfl⟩
-        have hlim : Tendsto (fun u : ℝ => (curveAt Vsusp hcomplete (x₀, s₀) u).1)
-            (nhdsWithin t₀ (Set.Ico 0 t₀)) (nhds ((curveAt Vsusp hcomplete (x₀, s₀) t₀).1)) :=
-          hcont.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ico 0 t₀) (a := t₀))
-        have hxIco : ∀ᶠ u in nhdsWithin t₀ (Set.Ico 0 t₀),
-            (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∈ A := by
-          rw [Filter.eventually_iff_exists_mem]
-          exact ⟨Set.Ico 0 t₀, self_mem_nhdsWithin,
-            by intro u hu; exact hx_in_A_below u hu⟩
-        have hne : (nhdsWithin t₀ (Set.Ico 0 t₀)).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hcl
-        let _ := hne
-        exact hAcl.mem_of_tendsto hlim hxIco
-    have hx_t₀_cl : (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 ∈ closure (Set.compl A) := by
-      have hclS : t₀ ∈ closure S := csInf_mem_closure hSne hSbdd
-      have hlim : Tendsto (fun u : ℝ => (curveAt Vsusp hcomplete (x₀, s₀) u).1)
-          (nhdsWithin t₀ S) (nhds ((curveAt Vsusp hcomplete (x₀, s₀) t₀).1)) :=
-        hcont.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := S) (a := t₀))
-      have hxS : ∀ᶠ u in nhdsWithin t₀ S, (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∈ Set.compl A := by
-        rw [Filter.eventually_iff_exists_mem]
-        exact ⟨S, self_mem_nhdsWithin, by intro u hu; exact hu.2⟩
-      have hne : (nhdsWithin t₀ S).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hclS
-      let _ := hne
-      have hxScl : ∀ᶠ u in nhdsWithin t₀ S,
-          (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∈ closure (Set.compl A) :=
-        hxS.mono (by intro u hu; exact subset_closure hu)
-      exact isClosed_closure.mem_of_tendsto hlim hxScl
-    have hyorbit : ∀ u : ℝ,
-        (curveAt Vsusp hcomplete (curveAt Vsusp hcomplete (x₀, s₀) t₀) u).1 =
-          (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 :=
-      hfrontier_orbit (curveAt Vsusp hcomplete (x₀, s₀) t₀).1
-        (curveAt Vsusp hcomplete (x₀, s₀) t₀).2 hx_t₀ hx_t₀_cl
-    have hgrp : curveAt Vsusp hcomplete (curveAt Vsusp hcomplete (x₀, s₀) t₀) (t - t₀) =
-        curveAt Vsusp hcomplete (x₀, s₀) t := by
+    have hnotA : (curveAt Vsusp hcomplete (x₀, s₀) t).1 ∉ A :=
+      fun h => hnot (subset_closure h)
+    have hfix : (curveAt Vsusp hcomplete
+        (curveAt Vsusp hcomplete (x₀, s₀) t) (-t)).1 =
+          (curveAt Vsusp hcomplete (x₀, s₀) t).1 :=
+      houtside_orbit (curveAt Vsusp hcomplete (x₀, s₀) t).1
+        (curveAt Vsusp hcomplete (x₀, s₀) t).2 (-t) (subset_closure hnotA)
+    have hback : curveAt Vsusp hcomplete
+        (curveAt Vsusp hcomplete (x₀, s₀) t) (-t) = (x₀, s₀) := by
       have hadd := curveAt_add Vsusp (hVsuspsec.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞))
-        hcomplete (x₀, s₀) t₀ (t - t₀)
-      rw [add_sub_cancel] at hadd
+        hcomplete (x₀, s₀) t (-t)
+      rw [add_neg_cancel, curveAt_zero Vsusp hcomplete (x₀, s₀)] at hadd
       exact hadd.symm
-    have hx_t : (curveAt Vsusp hcomplete (x₀, s₀) t).1 = (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 := by
-      calc
-        (curveAt Vsusp hcomplete (x₀, s₀) t).1 =
-            (curveAt Vsusp hcomplete (curveAt Vsusp hcomplete (x₀, s₀) t₀) (t - t₀)).1 := by
-              rw [hgrp]
-        _ = (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 := hyorbit (t - t₀)
-    rw [hx_t] at hnot
-    exact hnot hx_t₀
-  have hA_inv_back : ∀ t : ℝ, t ∈ Set.Icc (-1) 0 →
-      (curveAt Vsusp hcomplete (x₀, s₀) t).1 ∈ A := by
-    intro t ht
-    by_contra hnot
-    have ht0 : t < 0 := by
-      rcases lt_or_eq_of_le ht.2 with hlt | heq
-      · exact hlt
-      · exfalso
-        exact hnot (by
-          rw [heq]
-          rw [curveAt_zero Vsusp hcomplete (x₀, s₀)]
-          simpa [A] using hx₀)
-    have hcont : Continuous (fun u : ℝ => (curveAt Vsusp hcomplete (x₀, s₀) u).1) := by
-      have hγc : Continuous (curveAt Vsusp hcomplete (x₀, s₀)) :=
-        continuous_iff_continuousAt.mpr (fun u =>
-          (curveAt_integralCurve Vsusp hcomplete (x₀, s₀) u).continuousAt)
-      exact continuous_fst.comp hγc
-    have hcompl_open : IsOpen (Set.compl A) := hAcl.isOpen_compl
-    have hpre : {u : ℝ | (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∉ A} ∈ nhds t :=
-      hcont.continuousAt.preimage_mem_nhds (hcompl_open.mem_nhds hnot)
-    rcases Metric.mem_nhds_iff.mp hpre with ⟨δ, hδ, hball⟩
-    let u₁ : ℝ := t + min (δ / 2) ((-t) / 2)
-    let m : ℝ := min (δ / 2) ((-t) / 2)
-    have hmin_lt : m < -t := by
-      dsimp [m]
-      exact lt_of_le_of_lt (min_le_right (δ / 2) ((-t) / 2)) (by linarith)
-    have hmin_pos : 0 < m := by
-      dsimp [m]
-      exact lt_min (half_pos hδ) (half_pos (neg_pos.mpr ht0))
-    have hu₁ : t < u₁ ∧ u₁ < 0 := by
-      constructor
-      · dsimp [u₁]
-        linarith [hmin_pos]
-      · dsimp [u₁]
-        linarith [hmin_lt]
-    have hu₁S : (curveAt Vsusp hcomplete (x₀, s₀) u₁).1 ∉ A := by
-      apply hball
-      rw [Metric.mem_ball, Real.dist_eq]
-      rw [abs_of_pos (sub_pos.mpr hu₁.1)]
-      dsimp [u₁]
-      have hminle : min (δ / 2) ((-t) / 2) ≤ δ / 2 := min_le_left (δ / 2) ((-t) / 2)
-      nlinarith [hδ]
-    let S : Set ℝ := {u : ℝ | u ∈ Set.Ioo t 0 ∧ (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∉ A}
-    have hSne : S.Nonempty := ⟨u₁, ⟨hu₁, hu₁S⟩⟩
-    have hSbdd : BddAbove S := ⟨0, by intro u hu; exact le_of_lt hu.1.2⟩
-    let t₀ : ℝ := sSup S
-    have ht₀le : t₀ ≤ 0 := csSup_le hSne (by intro u hu; exact le_of_lt hu.1.2)
-    have ht₀gt : t < t₀ := by
-      have hge : u₁ ≤ t₀ := le_csSup hSbdd ⟨hu₁, hu₁S⟩
-      linarith
-    have hx_in_A_above : ∀ u : ℝ, u ∈ Set.Ioc t₀ 0 →
-        (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∈ A := by
-      intro u hu
-      by_cases hu0 : u = 0
-      · exact (by
-          rw [hu0]
-          rw [curveAt_zero Vsusp hcomplete (x₀, s₀)]
-          simpa [A] using hx₀)
-      · have hneg : u < 0 := lt_of_le_of_ne hu.2 (by intro h; exact hu0 h)
-        by_contra hnotA
-        have huS : u ∈ S := ⟨⟨lt_of_lt_of_le ht₀gt (le_of_lt hu.1), hneg⟩, hnotA⟩
-        have hle₀ : u ≤ t₀ := le_csSup hSbdd huS
-        exact (not_lt_of_ge hle₀) hu.1
-    have hx_t₀ : (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 ∈ A := by
-      by_cases ht₀eq : t₀ = 0
-      · exact (by
-          rw [ht₀eq]
-          rw [curveAt_zero Vsusp hcomplete (x₀, s₀)]
-          simpa [A] using hx₀)
-      · have ht₀ne : t₀ ≠ 0 := ht₀eq
-        have hcl : t₀ ∈ closure (Set.Ioc t₀ 0) := by
-          rw [closure_Ioc ht₀ne]
-          exact ⟨le_rfl, ht₀le⟩
-        have hlim : Tendsto (fun u : ℝ => (curveAt Vsusp hcomplete (x₀, s₀) u).1)
-            (nhdsWithin t₀ (Set.Ioc t₀ 0)) (nhds ((curveAt Vsusp hcomplete (x₀, s₀) t₀).1)) :=
-          hcont.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioc t₀ 0) (a := t₀))
-        have hxIoc : ∀ᶠ u in nhdsWithin t₀ (Set.Ioc t₀ 0),
-            (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∈ A := by
-          rw [Filter.eventually_iff_exists_mem]
-          exact ⟨Set.Ioc t₀ 0, self_mem_nhdsWithin,
-            by intro u hu; exact hx_in_A_above u hu⟩
-        have hne : (nhdsWithin t₀ (Set.Ioc t₀ 0)).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hcl
-        let _ := hne
-        exact hAcl.mem_of_tendsto hlim hxIoc
-    have hx_t₀_cl : (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 ∈ closure (Set.compl A) := by
-      have hclS : t₀ ∈ closure S := csSup_mem_closure hSne hSbdd
-      have hlim : Tendsto (fun u : ℝ => (curveAt Vsusp hcomplete (x₀, s₀) u).1)
-          (nhdsWithin t₀ S) (nhds ((curveAt Vsusp hcomplete (x₀, s₀) t₀).1)) :=
-        hcont.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := S) (a := t₀))
-      have hxS : ∀ᶠ u in nhdsWithin t₀ S, (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∈ Set.compl A := by
-        rw [Filter.eventually_iff_exists_mem]
-        exact ⟨S, self_mem_nhdsWithin, by intro u hu; exact hu.2⟩
-      have hne : (nhdsWithin t₀ S).NeBot := mem_closure_iff_nhdsWithin_neBot.mp hclS
-      let _ := hne
-      have hxScl : ∀ᶠ u in nhdsWithin t₀ S,
-          (curveAt Vsusp hcomplete (x₀, s₀) u).1 ∈ closure (Set.compl A) :=
-        hxS.mono (by intro u hu; exact subset_closure hu)
-      exact isClosed_closure.mem_of_tendsto hlim hxScl
-    have hyorbit : ∀ u : ℝ,
-        (curveAt Vsusp hcomplete (curveAt Vsusp hcomplete (x₀, s₀) t₀) u).1 =
-          (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 :=
-      hfrontier_orbit (curveAt Vsusp hcomplete (x₀, s₀) t₀).1
-        (curveAt Vsusp hcomplete (x₀, s₀) t₀).2 hx_t₀ hx_t₀_cl
-    have hgrp : curveAt Vsusp hcomplete (curveAt Vsusp hcomplete (x₀, s₀) t₀) (t - t₀) =
-        curveAt Vsusp hcomplete (x₀, s₀) t := by
-      have hadd := curveAt_add Vsusp (hVsuspsec.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞))
-        hcomplete (x₀, s₀) t₀ (t - t₀)
-      rw [add_sub_cancel] at hadd
-      exact hadd.symm
-    have hx_t : (curveAt Vsusp hcomplete (x₀, s₀) t).1 = (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 := by
-      calc
-        (curveAt Vsusp hcomplete (x₀, s₀) t).1 =
-            (curveAt Vsusp hcomplete (curveAt Vsusp hcomplete (x₀, s₀) t₀) (t - t₀)).1 := by
-              rw [hgrp]
-        _ = (curveAt Vsusp hcomplete (x₀, s₀) t₀).1 := hyorbit (t - t₀)
-    rw [hx_t] at hnot
-    exact hnot hx_t₀
-  exact ⟨hA_inv_fwd, hA_inv_back⟩
+    rw [hback] at hfix
+    apply hnot
+    rw [← hfix]
+    exact subset_closure hx₀
+  exact ⟨fun t _ => hAcl.closure_subset (hinvariant t),
+    fun t _ => hAcl.closure_subset (hinvariant t)⟩
 
 theorem exists_relDiffeomorph_sublevel_of_regularFamily
     (I : ModelWithCorners ℝ (MorseModel (m + 1)) H) [I.Boundaryless]
@@ -2812,79 +2599,24 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     exact suspensionSection_smul2_contMDiff (I := I) (W := w) (α := χs)
       (β := fun q : M × ℝ => ρ q * χt q.2) hwsec hχs_sm hβ_sm
   have hVsuspsupp : IsCompact (tsupport Vsusp) := by
-    have hsub : Function.support Vsusp ⊆ Function.support (fun q : M × ℝ => χs q • w q.1 q.2) ∪
-        Function.support (fun q : M × ℝ => ρ q * χt q.2) := by
+    have hsub : Function.support Vsusp ⊆ tsupport χs ∪ tsupport ρ := by
       intro q hq
-      by_cases hsp : (χs q • w q.1 q.2) = 0
+      by_cases hχs0 : χs q = 0
       · right
-        by_contra htime0
-        have htime0' : ρ q * χt q.2 = 0 := not_not.mp htime0
-        exact hq (by
+        exact subset_closure (by
+          intro hρ0
+          have hsp : χs q • w q.1 q.2 = 0 := by
+            rw [hχs0, zero_smul]
+          have htime0 : ρ q * χt q.2 = 0 := by
+            rw [hρ0, zero_mul]
+          apply hq
           dsimp [Vsusp]
-          exact Prod.ext hsp htime0')
+          exact Prod.ext hsp htime0)
       · left
-        exact hsp
-    have hswsub : Function.support (fun q : M × ℝ => χs q • w q.1 q.2) ⊆ Function.support χs := by
-      intro q hq
-      by_contra hχ0
-      have hχ0' : χs q = 0 := not_not.mp hχ0
-      exact hq (by
-        dsimp
-        exact hχ0' ▸ zero_smul ℝ (w q.1 q.2))
-    have hsw : tsupport (fun q : M × ℝ => χs q • w q.1 q.2) ⊆ tsupport χs := by
-      exact closure_mono hswsub
-    have hρt_ts : tsupport (fun q : M × ℝ => ρ q * χt q.2) ⊆
-        tsupport ρ ∩ ((Set.univ : Set M) ×ˢ tsupport χt) := by
-      have hsub1 : Function.support (fun q : M × ℝ => ρ q * χt q.2) ⊆ Function.support ρ := by
-        intro q hq
-        by_contra hρ0
-        have hρ0' : ρ q = 0 := not_not.mp hρ0
-        exact hq (by dsimp; rw [hρ0']; norm_num)
-      have hsub2 : Function.support (fun q : M × ℝ => ρ q * χt q.2) ⊆
-          (Set.univ : Set M) ×ˢ Function.support χt := by
-        intro q hq
-        constructor
-        · trivial
-        · by_contra hχ0
-          have hχ0' : χt q.2 = 0 := not_not.mp hχ0
-          exact hq (by dsimp; rw [hχ0']; norm_num)
-      have hcl1 : closure (Function.support (fun q : M × ℝ => ρ q * χt q.2)) ⊆ tsupport ρ := by
-        exact closure_mono hsub1
-      have hcl2 : closure (Function.support (fun q : M × ℝ => ρ q * χt q.2)) ⊆
-          (Set.univ : Set M) ×ˢ tsupport χt := by
-        have hmono : closure (Function.support (fun q : M × ℝ => ρ q * χt q.2)) ⊆
-            closure ((Set.univ : Set M) ×ˢ Function.support χt) :=
-          closure_mono hsub2
-        have hclm : closure ((Set.univ : Set M) ×ˢ Function.support χt) =
-            (Set.univ : Set M) ×ˢ closure (Function.support χt) := by
-          rw [closure_prod_eq]
-          simp
-        rw [hclm] at hmono
-        exact hmono
-      exact subset_inter hcl1 hcl2
-    have hts : tsupport Vsusp ⊆ tsupport χs ∪
-        (tsupport ρ ∩ ((Set.univ : Set M) ×ˢ tsupport χt)) := by
-      calc
-        tsupport Vsusp = closure (Function.support Vsusp) := rfl
-        _ ⊆ closure (Function.support (fun q : M × ℝ => χs q • w q.1 q.2) ∪
-            Function.support (fun q : M × ℝ => ρ q * χt q.2)) := closure_mono hsub
-        _ = closure (Function.support (fun q : M × ℝ => χs q • w q.1 q.2)) ∪
-            closure (Function.support (fun q : M × ℝ => ρ q * χt q.2)) := by rw [closure_union]
-        _ ⊆ tsupport (fun q : M × ℝ => χs q • w q.1 q.2) ∪
-            (tsupport ρ ∩ ((Set.univ : Set M) ×ˢ tsupport χt)) := by
-          exact union_subset_union subset_rfl hρt_ts
-        _ ⊆ tsupport χs ∪ (tsupport ρ ∩ ((Set.univ : Set M) ×ˢ tsupport χt)) := by
-          exact union_subset_union_left
-            (tsupport ρ ∩ ((Set.univ : Set M) ×ˢ tsupport χt)) hsw
-    have htsupp2 : IsCompact (tsupport ρ ∩ ((Set.univ : Set M) ×ˢ tsupport χt)) := by
-      have hpre : ((Set.univ : Set M) ×ˢ tsupport χt) = Prod.snd ⁻¹' tsupport χt := by
-        ext q
-        simp
-      have hcl : IsClosed (tsupport ρ ∩ ((Set.univ : Set M) ×ˢ tsupport χt)) := by
-        rw [hpre]
-        exact (isClosed_tsupport ρ).inter (IsClosed.preimage continuous_snd (isClosed_tsupport χt))
-      exact hρ_support.of_isClosed_subset hcl (by intro q hq; exact hq.1)
-    exact (hχs_support.union htsupp2).of_isClosed_subset (isClosed_tsupport Vsusp) hts
+        exact subset_closure hχs0
+    have hts : tsupport Vsusp ⊆ tsupport χs ∪ tsupport ρ :=
+      closure_minimal hsub ((isClosed_tsupport χs).union (isClosed_tsupport ρ))
+    exact (hχs_support.union hρ_support).of_isClosed_subset (isClosed_tsupport Vsusp) hts
   have hcomplete : ∀ p : M × ℝ, ∃ γ : ℝ → M × ℝ, γ 0 = p ∧ IsMIntegralCurve γ Vsusp :=
     exists_globalIntegralCurve_of_compactSupport Vsusp hVsuspsec hVsuspsupp
   have hflowsm : ContMDiff (𝓘(ℝ, ℝ).prod (I.prod 𝓘(ℝ, ℝ))) (I.prod 𝓘(ℝ, ℝ)) (↑(⊤ : ℕ∞) : WithTop ℕ∞)

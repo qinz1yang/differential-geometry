@@ -111,7 +111,7 @@ theorem hPCGuarded_filter_of_hgood_fresh_P6GW
   set θw : ℝ := 1 / (2 * (Ctime : ℝ) * Cg) with hθwdef
   have hθw0 : 0 < θw := by positivity
   have hθ1 : 2 * (Ctime : ℝ) * Cg * θw = 1 := mul_one_div_cancel (by positivity)
-  have hbud : (Ctime : ℝ) * Cg * θw ≤ 1 / 2 := by linarith
+  have hbud : (Ctime : ℝ) * Cg * θw ≤ 1 / 2 := by linarith only [hθ1]
   set Cw : ℝ := max (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2 ^ 2) with hCwdef
   have hC1 : 1 ≤ Cw := (le_max_left _ _).trans (le_max_left _ _)
   have hΛC : 6 * Cg ≤ Cw := (le_max_right _ _).trans (le_max_left _ _)
@@ -119,10 +119,10 @@ theorem hPCGuarded_filter_of_hgood_fresh_P6GW
     have hl2 : 0 < localPropagationRadius C2 ^ 2 := by positivity
     have h := (le_max_right (max 1 (6 * Cg)) (2 * Cg / localPropagationRadius C2 ^ 2))
     rw [← hCwdef, div_le_iff₀ hl2] at h
-    linarith
+    simpa only [mul_comm] using h
   have hlp : 0 ≤ 2 * (localPropagationRadius C2 / Real.sqrt (2 * Cg)) := by positivity
-  have hT1 : 0 < -σ₁ + θ₀ := by linarith
-  have hT2 : 0 < -σ₁ + θw := by linarith
+  have hT1 : 0 < -σ₁ + θ₀ := add_pos (neg_pos.mpr hσ₁) hθ₀
+  have hT2 : 0 < -σ₁ + θw := add_pos (neg_pos.mpr hσ₁) hθw0
   filter_upwards [hl (hwin (-σ₁ + θ₀) hT1), hl (hwin (-σ₁ + θw) hT2),
     hl (hL.eventually_ge_atTop (max 1 (-σ₁ + θ₀))), hl (hL.eventually_ge_atTop (max 1 (-σ₁ + θw))),
     hl (hL.eventually_ge_atTop (4 * Dc + 32 * θ₀)), hl (hL.eventually_ge_atTop (4 * Dc + 2 *
@@ -136,25 +136,26 @@ theorem hPCGuarded_filter_of_hgood_fresh_P6GW
     hl (hwinF (-σ₁ + θ₀) hT1), hl hdσ, hdl] with n ha1 ha2 hL1 hL2 hL3 hL4 hL5 hRrn hRσn hR1 hwF
     hdσn hdln
   have hRn := hRpos n
-  have hTL : -σ₁ + θ₀ ≤ L n ^ 2 := by
-    have e1 := le_max_left 1 (-σ₁ + θ₀)
-    have e2 := le_max_right 1 (-σ₁ + θ₀)
-    nlinarith
-  have hTLw : -σ₁ + θw ≤ L n ^ 2 := by
-    have e1 := le_max_left 1 (-σ₁ + θw)
-    have e2 := le_max_right 1 (-σ₁ + θw)
-    nlinarith
+  have hLone : 1 ≤ L n := (le_max_left 1 (-σ₁ + θ₀)).trans hL1
+  have hLL : L n ≤ L n ^ 2 := by
+    simpa only [pow_two, mul_one] using
+      (mul_le_mul_of_nonneg_left hLone (zero_le_one.trans hLone))
+  have hTL : -σ₁ + θ₀ ≤ L n ^ 2 :=
+    ((le_max_right 1 (-σ₁ + θ₀)).trans hL1).trans hLL
+  have hTLw : -σ₁ + θw ≤ L n ^ 2 :=
+    ((le_max_right 1 (-σ₁ + θw)).trans hL2).trans hLL
   have hs1 : 1 ≤ Real.sqrt (R n) := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]
     exact Real.sqrt_le_sqrt hR1
   have hX : 8 * θ₀ / (1 * Real.sqrt (R n)) ≤ 8 * θ₀ := by
     rw [one_mul]
     exact div_le_self (by positivity) hs1
-  have hLR : 4 * (Dc + 8 * θ₀ / (1 * Real.sqrt (R n))) ≤ 3 * L n := by linarith
+  have hLR : 4 * (Dc + 8 * θ₀ / (1 * Real.sqrt (R n))) ≤ 3 * L n := by
+    linarith only [hX, hL3, hDc, hθ₀]
   have hRθ : R n * ((-σ₁ + θw) / R n) = -σ₁ + θw := by field_simp [hRn.ne']
   have hlatew : 1 ≤ R n * ((σ n : ℝ) - (-σ₁ + θw) / R n) := by
     rw [mul_sub, hRθ]
-    linarith
+    linarith only [hRσn]
   have hq : Cg * R n ≤ Cq * R n := mul_le_mul_of_nonneg_right hCq hRn.le
   let O : ∀ j' : Fin (K n).eventCount, ((K n).stage j'.castSucc).Carrier := fun j' =>
     if h : (K n).toHistory.activeStage (aSeed n) ≤ j'.castSucc ∧
@@ -170,8 +171,9 @@ theorem hPCGuarded_filter_of_hgood_fresh_P6GW
     (fun x hx v hav hvs hvT tr => hdln x hx v hav hvs
       (by rw [neg_div, sub_neg_eq_add] at hvT; exact hvT) tr)
     O hO hC20 ha₁ (hpin n) (Lc := L n / 2 + 2 * Dc) (θw := θw) (Λ := Cg) (Cw := Cw) hθw0.le
-    (by linarith) hTLw ha2 hlatew hCg le_rfl hq hbud (le_of_eq hθ1.symm) hC1 hΛC hρC hRrn
-    (by linarith) (by linarith) hCt (hW n) (hTκ n) (htime n) (hsmall n) (hvol n) (hnr n)
+    (by linarith only []) hTLw ha2 hlatew hCg le_rfl hq hbud (le_of_eq hθ1.symm) hC1 hΛC hρC hRrn
+    (by linarith only [hL5, hDc]) (by linarith only [hL4]) hCt (hW n) (hTκ n) (htime n)
+    (hsmall n) (hvol n) (hnr n)
     (hclock n) hwF (hρ n) hκ hdσn
 
 end FilterPC
@@ -334,7 +336,7 @@ theorem ObservedHistory.hsliceR_lateHI_core_pickedCenter_hgood_guarded_P6GW
   rcases le_or_gt 0 (Dd + Rad) with hDc | hDc
   · exact hPCGuarded_filter_of_hgood_fresh_P6GW (Cg := Cgg) (Ctime := Ctg) hgood hCgg hCtg0 hCgq
       hCtg hC2 hC20 hRpos hRlim hRσ hL hwin ha₁ hpin hsmall hclock hRr hW hTκ htime hvol hnr hwinF
-      hρ hκ.le hdσ hl (by linarith) hθ₀ hDc hdl
+      hρ hκ.le hdσ hl (lt_of_le_of_lt h12 hσ₂) hθ₀ hDc hdl
   · exact Eventually.of_forall fun n =>
       (pickedCenterNeighborhood_of_nonpos_P6PS (K n) (σ n) (y n) hDc.le).guarded_P6GW Ctime
 

@@ -106,66 +106,7 @@ theorem connTraceUTrace
       (frame := coordinateFrameAt (I := I) x)
       (hframe := coordinateFrameAt_isLocalFrame_one (I := I) x)
       (x := x) (d := d) (hzero d)
-  calc
-    (∑ i : CoordinateIdx (𝕜 := Real) E,
-      ∑ j : CoordinateIdx (𝕜 := Real) E,
-        gInvDeriv d i j *
-          componentRS (I := I)
-            (coordinateFrameAtBasis (I := I) x
-              (coordinateFrameAt_mem (I := I) x))
-            (A x) (fun _ : Fin 1 => d)
-            (fun q : Fin 2 => if q = 0 then i else j))
-        =
-      ∑ i : CoordinateIdx (𝕜 := Real) E,
-        ∑ j : CoordinateIdx (𝕜 := Real) E,
-          mvfderiv (I := I)
-              (fun y : M =>
-                inverseMetricFlatModelInChartComponent (I := I) g x i j
-                  (extChartAt I x y))
-              x (coordinateFrameAt (I := I) x d x) *
-            Acomp i j := by
-        refine Finset.sum_congr rfl fun i _ => ?_
-        refine Finset.sum_congr rfl fun j _ => ?_
-        rw [hginvDeriv d i j]
-    _ =
-      -∑ i : CoordinateIdx (𝕜 := Real) E,
-        ∑ j : CoordinateIdx (𝕜 := Real) E,
-          inverseMetricFlatModelInChartComponent (I := I) g x i j
-              (extChartAt I x x) *
-            ((∑ a : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame cov
-                (coordinateFrameAt (I := I) x)
-                (coordinateFrameAt_isLocalFrame_one (I := I) x) x d i a *
-                Acomp a j) +
-             (∑ a : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame cov
-                (coordinateFrameAt (I := I) x)
-                (coordinateFrameAt_isLocalFrame_one (I := I) x) x d j a *
-                Acomp i a)) := by
-        simpa [Acomp] using hcancel
-    _ =
-      -∑ i : CoordinateIdx (𝕜 := Real) E,
-        ∑ j : CoordinateIdx (𝕜 := Real) E,
-          inverseMetricFlatModelInChartComponent (I := I) g x i j
-              (extChartAt I x x) *
-            ((∑ a : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame cov
-                (coordinateFrameAt (I := I) x)
-                (coordinateFrameAt_isLocalFrame_one (I := I) x) x d i a *
-                componentRS (I := I)
-                  (coordinateFrameAtBasis (I := I) x
-                    (coordinateFrameAt_mem (I := I) x))
-                  (A x) (fun _ : Fin 1 => d)
-                  (fun q : Fin 2 => if q = 0 then a else j)) +
-             (∑ a : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame cov
-                (coordinateFrameAt (I := I) x)
-                (coordinateFrameAt_isLocalFrame_one (I := I) x) x d j a *
-                componentRS (I := I)
-                  (coordinateFrameAtBasis (I := I) x
-                    (coordinateFrameAt_mem (I := I) x))
-                  (A x) (fun _ : Fin 1 => d)
-                  (fun q : Fin 2 => if q = 0 then i else a))) := rfl
+  simpa only [hginvDeriv, Acomp] using hcancel
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -268,10 +209,8 @@ theorem connTraceATrace
     traceNablaAlg (A := Acomp) (dA := componentDeriv)
       (nablaA := fun d k i j => nablaChristoffelVariation x d k i j)
       (Gamma := Gamma)
-      (by simpa [Acomp, Gamma] using hNabla)
-      (by simpa [Gamma] using hGamma)
-      i j
-  simpa [Acomp, Gamma] using h
+      hNabla hGamma i j
+  exact h
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -595,46 +534,10 @@ theorem connTraceRaw_eq_gamma
     (U := U) (dU := dU) (A := Acomp) (dA := dA)
     (nablaA := fun d k i j => nablaChristoffelVariation x d k i j)
     (Gamma := Gamma)
-    (by
-      intro d
-      have h := hUtrace d
-      simpa [U, Acomp, Gamma, gInvFun_center, compFun_center] using h)
-    (by
-      intro i j
-      have h := hAtrace i j
-      simpa [Acomp, Gamma] using h)
+    hUtrace hAtrace
   rw [hprod]
-  rw [show
-      (∑ p : CoordinateIdx (𝕜 := Real) E,
-        ∑ i : CoordinateIdx (𝕜 := Real) E,
-          ∑ j : CoordinateIdx (𝕜 := Real) E,
-            (mvfderiv (I := I) (gInvFun (I := I) g x i j) x
-                  (coordinateFrameAt (I := I) x p x) *
-                compFun (I := I) A x p i j x +
-              gInvFun (I := I) g x i j x *
-                mvfderiv (I := I) (compFun (I := I) A x p i j) x
-                  (coordinateFrameAt (I := I) x p x))) +
-        (∑ p : CoordinateIdx (𝕜 := Real) E,
-          (∑ i : CoordinateIdx (𝕜 := Real) E,
-            ∑ j : CoordinateIdx (𝕜 := Real) E,
-              gInvFun (I := I) g x i j x * compFun (I := I) A x p i j x) *
-            (∑ a : CoordinateIdx (𝕜 := Real) E,
-              christoffelSymbolInFrame cov
-                (coordinateFrameAt (I := I) x)
-                (coordinateFrameAt_isLocalFrame_one (I := I) x) x p a a)) =
-        (∑ d : CoordinateIdx (𝕜 := Real) E,
-          ∑ i : CoordinateIdx (𝕜 := Real) E,
-            ∑ j : CoordinateIdx (𝕜 := Real) E,
-              (dU d i j * Acomp d i j + U i j * dA d d i j)) +
-          (∑ d : CoordinateIdx (𝕜 := Real) E,
-            (∑ i : CoordinateIdx (𝕜 := Real) E,
-              ∑ j : CoordinateIdx (𝕜 := Real) E, U i j * Acomp d i j) *
-              (∑ a : CoordinateIdx (𝕜 := Real) E, Gamma d a a)) from by
-      simp only [hdU, hdA, hU, hAcomp, hGammaDef, compFun_center]]
-  rw [hraw]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [hU]
-  rfl
+  simpa only [hdU, hdA, hU, hAcomp, hGammaDef, compFun_center,
+    gInvFun_center, gammaRawDivergenceTrace] using hraw
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -159,7 +159,8 @@ theorem hpi03_discrete_of_step_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric
     le_mul_of_one_le_left hTpos.le (one_le_pow₀ one_le_two)
   have hpow : ∀ i j : ℕ, i ≤ j → 2 ^ i * T ≤ 2 ^ j * T := fun i j hij =>
     mul_le_mul_of_nonneg_right (pow_le_pow_right₀ one_le_two hij) hTpos.le
-  have hdouble : ∀ j : ℕ, 2 ^ (j + 1) * T = 2 * (2 ^ j * T) := fun j => by ring
+  have hdouble : ∀ j : ℕ, 2 ^ (j + 1) * T = 2 * (2 ^ j * T) := fun j => by
+    rw [pow_succ, mul_comm (2 ^ j : ℝ) 2, mul_assoc]
   let ν : ℕ → ℕ := fun j => Nat.findGreatest (fun n => Th n ≤ 2 ^ j * T) j
   have h0 : ∀ j : ℕ, Th 0 ≤ 2 ^ j * T := fun j => hThT.trans (hTle j)
   have hthr : ∀ j : ℕ, Th (ν j) ≤ 2 ^ j * T := fun j =>
@@ -194,8 +195,11 @@ theorem hpi03_discrete_of_step_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric
   have hSj := fun j : ℕ =>
     hS (ν j) (2 ^ j * T) (2 ^ (j + 1) * T) (htj j) (hthr j) (hdouble j) (st j).1 (st j).2
   have hρmono : Monotone (fun j => (ν j : ℝ) + 1) := fun i j hij => by
-    dsimp only
-    linarith [(Nat.cast_le (α := ℝ)).2 (hνmono hij)]
+    calc
+      (ν i : ℝ) + 1 = 1 + (ν i : ℝ) := add_comm (ν i : ℝ) (1 : ℝ)
+      _ ≤ 1 + (ν j : ℝ) :=
+        add_le_add_right ((Nat.cast_le (α := ℝ)).2 (hνmono hij)) (1 : ℝ)
+      _ = (ν j : ℝ) + 1 := add_comm (1 : ℝ) (ν j : ℝ)
   refine ⟨T, hTpos,
     fun j => fS (ν j) (2 ^ j * T) (2 ^ (j + 1) * T) (htj j) (hthr j) (hdouble j) (st j).1 (st j).2,
     fun j => ES (ν j) (2 ^ j * T) (2 ^ (j + 1) * T) (htj j) (hthr j) (hdouble j) (st j).1 (st j).2,
@@ -211,7 +215,15 @@ theorem hpi03_discrete_of_step_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric
   have hnn : (0 : ℝ) ≤ ν j := Nat.cast_nonneg _
   have hsub : riemannianBallOf H.metric H.basepoint (2 * ((ν j : ℝ) + 1)) ⊆
       riemannianBallOf H.metric H.basepoint (4 * ((ν (j + 1) : ℝ) + 1)) :=
-    riemannianBallOf_mono _ _ (by linarith)
+    riemannianBallOf_mono _ _
+      ((mul_le_mul_of_nonneg_right (by norm_num : (2 : ℝ) ≤ 4)
+        (add_nonneg hnn zero_le_one)).trans
+        (mul_le_mul_of_nonneg_left (by
+          calc
+            (ν j : ℝ) + 1 = 1 + (ν j : ℝ) := add_comm (ν j : ℝ) (1 : ℝ)
+            _ ≤ 1 + (ν (j + 1) : ℝ) := add_le_add_right hle (1 : ℝ)
+            _ = (ν (j + 1) : ℝ) + 1 := add_comm (1 : ℝ) (ν (j + 1) : ℝ))
+          (by norm_num : (0 : ℝ) ≤ 4)))
   have e1 := (hSj j).2.2.2.2.2.2.2.2.1 h1 p hp
   have e2 := (hSj (j + 1)).2.1 h2 p (hsub hp)
   refine e1.trans ?_

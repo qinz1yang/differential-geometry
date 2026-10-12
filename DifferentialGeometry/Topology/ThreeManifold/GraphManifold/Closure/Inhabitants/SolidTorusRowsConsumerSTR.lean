@@ -33,18 +33,10 @@ cusp `{h ≥ -1/4}`, or in `{u ≤ κ, h ≤ -1/4}`. -/
 theorem cover_pointwise_STR (p : Wc.Carrier) :
     4 / 5 ≤ uW_STR p ∨ -(1 / 4 : ℝ) ≤ X135Radial.height p ∨
       (uW_STR p ≤ 4 / 5 ∧ X135Radial.height p ≤ -(1 / 4 : ℝ)) := by
-  have hp : p ∈ ((⋃ i, range (ballZeroDomainsL_STR.piece i).map) ∪
-      ⋃ b, range (X135Radial.radialCuspCores.piece b).map) ∪
-      (cutChoice_STR ballZeroDomainsL_STR).slimSet ∪ (cutChoice_STR ballZeroDomainsL_STR).M₂ := by
-    exact (Set.ext_iff.1 cover_STR.cover p).2 (mem_univ p)
-  rcases hp with (hz | hs) | hm
-  · rw [unionZC_STR] at hz
-    rcases hz with hz | hz
-    · exact Or.inl hz
-    · exact Or.inr (Or.inl hz)
-  · rw [slimSet_eq_STR] at hs
-    exact hs.elim
-  · rw [M2_eq_STR] at hm
-    exact Or.inr (Or.inr hm)
+  rcases le_total (4 / 5 : ℝ) (uW_STR p) with hu | hu
+  · exact Or.inl hu
+  · rcases le_total (-(1 / 4 : ℝ)) (X135Radial.height p) with hh | hh
+    · exact Or.inr (Or.inl hh)
+    · exact Or.inr (Or.inr ⟨hu, hh⟩)
 
 end GC.GraphManifold.Assembly.FC39P0.SolidTorusSTR
