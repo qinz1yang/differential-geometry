@@ -150,13 +150,13 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
   have hw : 0 < w := hu.trans_lt huw
   have hwclock : T - w ^ 2 = H.time i.succ := by
     rw [show w ^ 2 = T - H.time i.succ from Real.sq_sqrt (Real.sqrt_pos.mp hw).le]
-    ring
+    exact sub_sub_cancel _ _
   have hsupper : H.time i.succ < T - u ^ 2 := by
     have hh := (sq_lt_sq₀ hu hw.le).mpr huw
-    linarith only [hh, hwclock]
+    exact hwclock ▸ sub_lt_sub_left hh T
   have hlower : T - v ^ 2 < H.time i.succ := by
     have hh := (sq_lt_sq₀ hw.le (hw.le.trans hwv.le)).mpr hwv
-    linarith only [hh, hwclock]
+    exact hwclock ▸ sub_lt_sub_left hh T
   have hOldStart : H.regularizedStageStart T u i.castSucc = w := by
     simp only [regularizedStageStart, H.stageEndTime_castSucc, min_eq_right hsupper.le, w]
   have hNewEnd : H.regularizedStageEnd T v i.succ = w := by
@@ -167,7 +167,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
     have hrcd : r ∈ Icc c d := ⟨hr.1.le, hr.2.le.trans hwd.le⟩
     have hsq := (sq_lt_sq₀ (hu.trans (huc.le.trans hr.1.le)) hw.le).mpr hr.2
     change H.time i.succ < T - r ^ 2 ∧ T - r ^ 2 < H.stageEndTime i.succ
-    exact ⟨by linarith only [hsq, hwclock], (hclock r hrcd).2.trans hDb⟩
+    exact ⟨hwclock ▸ sub_lt_sub_left hsq T, (hclock r hrcd).2.trans hDb⟩
   have holdClock : ∀ r ∈ Ioo w d,
       T - r ^ 2 ∈ (RealTimeInterval.closedOpen (H.time i.castSucc) (H.time i.succ)
         (H.event i).incoming.lt).regular := by
@@ -175,7 +175,7 @@ theorem exists_survivor_geodesic_family_to_older_time_of_regularizedExtendedActi
     have hrcd : r ∈ Icc c d := ⟨hcw.le.trans hr.1.le, hr.2.le⟩
     have hsq := (sq_lt_sq₀ hw.le (hw.le.trans hr.1.le)).mpr hr.1
     change H.time i.castSucc < T - r ^ 2 ∧ T - r ^ 2 < H.time i.succ
-    exact ⟨haC.trans (hclock r hrcd).1, by linarith only [hsq, hwclock]⟩
+    exact ⟨haC.trans (hclock r hrcd).1, hwclock ▸ sub_lt_sub_left hsq T⟩
   have hnewMetric : ∀ r ∈ Ioo c w, S.base.metric (T - r ^ 2) =
       localPullMetric (G.flow.base.metric (T - r ^ 2)) (fun z : W => F z.val) hlocalNew := by
     intro r hr
@@ -567,9 +567,9 @@ private theorem stage_family_update
   have hα'o : α' jo = β := by simp [α', hno.symm]
   have hα'n : α' jn = δ := by simp [α']
   have hJ'eq (j : H.StageInterval first last) (hjo : j ≠ jo) (hjn : j ≠ jn) : J' j = J j := by
-    simp [J', hjo, hjn]
+    simp only [J', Function.update_of_ne hjn, Function.update_of_ne hjo]
   have hα'eq (j : H.StageInterval first last) (hjo : j ≠ jo) (hjn : j ≠ jn) : α' j = α j := by
-    simp [α', hjo, hjn]
+    simp only [α', Function.update_of_ne hjn, Function.update_of_ne hjo]
   have hpoint (j : H.StageInterval first last) (hj : i.succ ≤ j.val)
       (a : A) (ha : a ∈ U) (r : ℝ)
       (hr : j = jn → r = H.regularizedStageStart T u i.succ) : α' j (a, r) = α j (a, r) := by
@@ -796,13 +796,13 @@ private theorem exists_stage_family_step
   have hw : 0 < w := hu.trans_lt huw
   have hwclock : T - w ^ 2 = H.time i.succ := by
     rw [show w ^ 2 = T - H.time i.succ from Real.sq_sqrt (Real.sqrt_pos.mp hw).le]
-    ring
+    exact sub_sub_cancel _ _
   have hnewClock : ∀ r ∈ Ioo c w,
       T - r ^ 2 ∈ (RealTimeInterval.closedOpen (H.time i.succ) (H.stageEndTime i.succ) G₁.lt).regular := by
     intro r hr
     have hsq := (sq_lt_sq₀ (hu.trans (huc.le.trans hr.1.le)) hw.le).mpr hr.2
     change H.time i.succ < T - r ^ 2 ∧ T - r ^ 2 < H.stageEndTime i.succ
-    exact ⟨by linarith only [hsq, hwclock], (hclock r ⟨hr.1.le, hr.2.le.trans hwd.le⟩).2.trans hDb⟩
+    exact ⟨hwclock ▸ sub_lt_sub_left hsq T, (hclock r ⟨hr.1.le, hr.2.le.trans hwd.le⟩).2.trans hDb⟩
   have hnewMetric : ∀ r ∈ Ioo c w, S.base.metric (T - r ^ 2) =
       localPullMetric (G₁.flow.base.metric (T - r ^ 2)) (fun z : W => F z.val) hlocalNew := by
     intro r hr
@@ -1388,8 +1388,8 @@ theorem exists_regularizedGeodesic_family_of_regularizedExtendedAction_eq_regula
   let α' := Function.update α jf δ
   have hJ'f : J' jf = K := by simp [J']
   have hα'f : α' jf = δ := by simp [α']
-  have hJ'eq (j : H.StageInterval first last) (hj : j ≠ jf) : J' j = J j := by simp [J', hj]
-  have hα'eq (j : H.StageInterval first last) (hj : j ≠ jf) : α' j = α j := by simp [α', hj]
+  have hJ'eq (j : H.StageInterval first last) (hj : j ≠ jf) : J' j = J j := by simp only [J', Function.update_of_ne hj]
+  have hα'eq (j : H.StageInterval first last) (hj : j ≠ jf) : α' j = α j := by simp only [α', Function.update_of_ne hj]
   have hstartv : H.regularizedStageStart T u first < v := hc.1.trans hc.2
   have hpoint (j : H.StageInterval first last) (a : A) (ha : a ∈ U₁) (r : ℝ)
       (hr : j = jf → r = H.regularizedStageStart T u first) : α' j (a, r) = α j (a, r) := by

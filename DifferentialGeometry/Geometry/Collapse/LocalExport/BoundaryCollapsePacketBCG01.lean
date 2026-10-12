@@ -245,10 +245,20 @@ theorem bcg01_boundary_support_lists_BCG1
   obtain ⟨hw', hw'c⟩ := lpa01_volume_bounds_BDRY5 hΛ hw hwc
   have hβsq : 0 < β 1 ^ 2 / 1000 := by positivity
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  filter_upwards [hev, hnR.eventually_ge_atTop 3,
-    hnR.eventually_ge_atTop (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹,
-    hnR.eventually_ge_atTop (300 * V + 1), hnR.eventually_ge_atTop (1 / (16 * (β 1 ^ 2 / 1000))),
-    hnR.eventually_ge_atTop (6408 / 16)] with n hn hn3 hnw hn300 hnβ hn6408
+  have htail : ∀ᶠ n : ℕ in atTop,
+      (3 : ℝ) ≤ (n : ℝ) ∧
+      ((w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹ : ℝ) ≤ (n : ℝ) ∧
+      (300 * V + 1 : ℝ) ≤ (n : ℝ) ∧
+      (1 / (16 * (β 1 ^ 2 / 1000)) : ℝ) ≤ (n : ℝ) ∧
+      (6408 / 16 : ℝ) ≤ (n : ℝ) := by
+    filter_upwards [hnR.eventually_ge_atTop (3 : ℝ),
+      hnR.eventually_ge_atTop ((w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹ : ℝ),
+      hnR.eventually_ge_atTop (300 * V + 1 : ℝ),
+      hnR.eventually_ge_atTop (1 / (16 * (β 1 ^ 2 / 1000)) : ℝ),
+      hnR.eventually_ge_atTop (6408 / 16 : ℝ)] with n hn3 hnw hn300 hnβ hn6408
+    exact ⟨hn3, hnw, hn300, hnβ, hn6408⟩
+  filter_upwards [hev, htail] with n hn htail
+  rcases htail with ⟨hn3, hnw, hn300, hnβ, hn6408⟩
   have hn1 : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ n by linarith only [hn3])
   have hn0 : (0 : ℝ) < n := by linarith only [hn3]
   have hK2 : 2 ≤ K := le_trans (by norm_num) hK

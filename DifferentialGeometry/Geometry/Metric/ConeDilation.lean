@@ -73,8 +73,7 @@ private theorem radial_translation_smooth_of_complete
       rw [hdist (f s) (e.map_target (hradial z.2 hxW s hs))
         (f v) (e.map_target (hradial z.2 hxW v hv)), hfeq s hs, hfeq v hv,
         Metric.coneDistance_same_direction]
-      congr 1
-      ring
+      rw [add_sub_add_left_eq_sub]
     have hsegment := eqOn_intrinsicGeodesic_of_metric_segment g hEnorm f hδ hfdist hz.1
     have hgradient := gradient_radius_eq_radial_velocity_of_coneDistance
       g hmetric e hpositive hdist hz.2.2
@@ -177,12 +176,14 @@ private theorem dilation_smooth_near_one
   have hΩ : IsOpen Ω := hF.continuousOn.isOpen_inter_preimage (isOpen_Ioi.prod hU)
     (isOpen_Ioo.prod hU)
   have hpΩ : (1, p) ∈ Ω := by
-    refine ⟨⟨by norm_num, hpU⟩, ?_⟩
+    refine ⟨⟨by change (0 : ℝ) < 1; exact zero_lt_one, hpU⟩, ?_⟩
     change ((1 - 1) * (e p).1, p) ∈ Ioo (-δ) δ ×ˢ U
     simpa only [sub_self, zero_mul, mem_prod, mem_Ioo, neg_lt_zero] using ⟨⟨hδ, hδ⟩, hpU⟩
   have hformula (z : ℝ × M) : (e (F z).2).1 + (F z).1 = z.1 * (e z.2).1 := by
     dsimp only [F]
-    ring
+    rw [sub_mul, one_mul]
+    exact (add_comm (e z.2).1 (z.1 * (e z.2).1 - (e z.2).1)).trans
+      (sub_add_cancel (z.1 * (e z.2).1) (e z.2).1)
   refine ⟨Ω, hΩ, hpΩ, fun z hz => ⟨hz.1.1, hsub hz.1.2⟩, ?_, ?_⟩
   · intro z hz
     have h := hmaps hz.2

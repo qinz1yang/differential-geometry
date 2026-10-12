@@ -97,7 +97,7 @@ private theorem chartKin_param
     rw [hhalf]
     exact (mul_le_mul_of_nonneg_left hb (by norm_num)).trans (by
       have hC0 := NNReal.coe_nonneg C
-      linarith)
+      linarith only [hC0])
   have hCLim : ∀ᵐ r ∂timeMeasure L, ‖ALim r‖ ≤ (C : Real) := by
     filter_upwards [ae_restrict_mem measurableSet_Icc] with r hr
     dsimp only [ALim]
@@ -108,7 +108,7 @@ private theorem chartKin_param
     rw [hhalf]
     exact (mul_le_mul_of_nonneg_left hb (by norm_num)).trans (by
       have hC0 := NNReal.coe_nonneg C
-      linarith)
+      linarith only [hC0])
   have hpairUniform : TendstoUniformly
       (fun n (r : Icc (0 : Real) L) ↦
         (tau n r.1, (v n).toFun r.1))
@@ -149,7 +149,7 @@ private theorem chartKin_param
     have hscaled : (1 / 2 : Real) *
         ‖chartGramOp (I := I) G p (tau n r, (v n).toFun r) -
           chartGramOp (I := I) G p (tauLim r, vLim.toFun r)‖ < delta := by
-      linarith
+      linarith only [hraw']
     dsimp only [A, ALim]
     rw [← smul_sub, norm_smul]
     have hhalf : ‖(1 / 2 : Real)‖ = (1 / 2 : Real) := by norm_num
@@ -286,7 +286,7 @@ private theorem lAction_head_param
   have htauLim : ContinuousOn tauLim (Icc (0 : Real) (c - a)) :=
     (continuous_const.sub ((continuous_const.add continuous_id).pow 2)).continuousOn
   have hshift (r : Icc (0 : Real) (c - a)) : a + r.1 ∈ Icc a c :=
-    ⟨by linarith [r.2.1], by linarith [r.2.2]⟩
+    ⟨by linarith only [r.2.1], by linarith only [r.2.2]⟩
   have htauJ (n : Nat) (r : Icc (0 : Real) (c - a)) : tau n r.1 ∈ J := by
     exact hJn n (a + r.1) (hshift r)
   have htauLimJ (r : Icc (0 : Real) (c - a)) : tauLim r.1 ∈ J := by
@@ -315,7 +315,11 @@ private theorem lAction_head_param
   have htEnd : t (0 : Fin 1).succ = c := rfl
   have htmono : Monotone t := by
     intro i j hij
-    fin_cases i <;> fin_cases j <;> simp_all [t]
+    fin_cases i <;> fin_cases j
+    · exact le_rfl
+    · exact hac
+    · exact False.elim ((by decide : ¬ ((1 : Fin 2) ≤ 0)) hij)
+    · exact le_rfl
   have hact (n : Nat) : lRegularizedAction S (Rn n) (alpha n) a c =
       (∫ r in (0 : Real)..(c - a), (1 / 2 : Real) * inner Real
         (chartGramOp (I := I) S.family p
@@ -699,7 +703,7 @@ theorem lCost_lt_param
     have hball := hRn.eventually (Metric.ball_mem_nhds R heta)
     filter_upwards [hball] with n hn
     rw [Real.dist_eq, abs_lt] at hn
-    exact ⟨by linarith [hn.1], by linarith [hn.2]⟩
+    exact ⟨by linarith only [hn.1], by linarith only [hn.2]⟩
   let J : Set Real := (fun q : Real × Real ↦ q.1 - q.2 ^ 2) ''
     (KT ×ˢ Icc (0 : Real) b)
   have hJc : IsCompact J :=
@@ -713,7 +717,7 @@ theorem lCost_lt_param
     rw [Real.dist_eq]
     have hdist : |r.1 - R| ≤ eta := by
       rw [abs_le]
-      exact ⟨by linarith [hr.1.1], by linarith [hr.1.2]⟩
+      exact ⟨by linarith only [hr.1.1], by linarith only [hr.1.2]⟩
     simpa only [sub_sub_sub_cancel_right] using hdist.trans_lt (half_lt_self hepsilon)
   obtain ⟨N, hN⟩ := eventually_atTop.1 (hqSource.and (hvK.and hRnKT))
   let q' : Nat → M := fun n ↦ q (n + N)
@@ -734,7 +738,7 @@ theorem lCost_lt_param
   have hJlim (s : Real) (hs : s ∈ Icc (0 : Real) b) :
       R - s ^ 2 ∈ J := by
     refine ⟨(R, s), ⟨?_, hs⟩, rfl⟩
-    exact ⟨by linarith [heta], by linarith [heta]⟩
+    exact ⟨by linarith only [heta], by linarith only [heta]⟩
   let beta : Nat → Real → M := fun n s ↦
     (extChartAt I x).symm ((u₀ + timeH1.rampDown c (z' n)).toFun s)
   have hheadLim : Tendsto
@@ -934,8 +938,8 @@ theorem lCost_lt_param
     rw [lCost_eq_regularity (I := I) S (Rn' n) (q' n) y tau htau.le]
     have htimeN : Icc (Rn' n - tau) (Rn' n) ⊆ D.carrier := by
       intro r hr
-      have hnonneg : 0 ≤ Rn' n - r := by linarith [hr.2]
-      have hle : Rn' n - r ≤ tau := by linarith [hr.1]
+      have hnonneg : 0 ≤ Rn' n - r := by linarith only [hr.2]
+      have hle : Rn' n - r ≤ tau := by linarith only [hr.1]
       have hsqrt : Real.sqrt (Rn' n - r) ∈ Icc (0 : Real) b := by
         refine ⟨Real.sqrt_nonneg _, ?_⟩
         simpa only [b] using Real.sqrt_le_sqrt hle
@@ -951,7 +955,7 @@ theorem lCost_lt_param
         calc
           s ^ 2 ≤ b ^ 2 := (sq_le_sq₀ hs.1 hb.le).2 hs.2
           _ = tau := by simp only [b, Real.sq_sqrt htau.le]
-      exact ⟨by linarith, by nlinarith [sq_nonneg s]⟩
+      exact ⟨by linarith only [hsq], by linarith only [sq_nonneg s]⟩
     exact lt_of_le_of_lt
       (lRegularizedCostC1_le (I := I) S hS (Rn' n) (Rn' n - tau) (Rn' n)
         0 b hb.le htimeN hbackN (q' n) y (delta k) (hdelta k)
