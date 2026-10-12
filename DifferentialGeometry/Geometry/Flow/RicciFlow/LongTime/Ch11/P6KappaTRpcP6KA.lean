@@ -1098,13 +1098,11 @@ theorem hkappaL_of_pc_of_TR_P6KA {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage τ) τ) zz b) := by
   intro T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvol hTn2 hnrS seedTrace σ y R
     hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ i hi
-  obtain ⟨ρ, hρ, hev⟩ := hpc T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2
-    hnrS seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ i hi
-  refine ⟨ρ, hρ, ?_⟩
-  filter_upwards [hev, hTR T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y
-    R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi] with k hk htk
-  intro p' q hq hcross
-  filter_upwards [hk p' q hq hcross, htk p' q hq hcross] with t h1 h2
-  exact h1 h2
+  refine Exists.imp (fun _ρ => And.imp_right (fun hev => ?_))
+    (hpc T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm hvol hTn2
+      hnrS seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ i hi)
+  exact (hev.and (hTR T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y
+    R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi)).mono
+    fun _ h p' q hq hcross => (h.2 p' q hq hcross).mp (h.1 p' q hq hcross)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

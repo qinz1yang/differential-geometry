@@ -599,7 +599,9 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       (extChartAt I p).symm ((u n).toFun (shift s)) = alpha n s.1 := by
     rw [hRep n (shift s).2]
     change (extChartAt I p).symm (extChartAt I p (alpha n (a + (shift s : ℝ)))) = _
-    rw [show a + (shift s : ℝ) = s.1 by dsimp [shift]; ring]
+    rw [show a + (shift s : ℝ) = s.1 by
+      change a + (s.1 - a) = s.1
+      exact (add_comm _ _).trans (sub_add_cancel _ _)]
     exact (extChartAt I p).left_inv (by
       rw [extChartAt_source]
       exact hChart n s.2)
@@ -607,7 +609,9 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       (extChartAt I p).symm (uLim.toFun (shift s)) = alphaLim s.1 := by
     rw [hLimRep (shift s).2]
     change (extChartAt I p).symm (extChartAt I p (alphaLim (a + (shift s : ℝ)))) = _
-    rw [show a + (shift s : ℝ) = s.1 by dsimp [shift]; ring]
+    rw [show a + (shift s : ℝ) = s.1 by
+      change a + (s.1 - a) = s.1
+      exact (add_comm _ _).trans (sub_add_cancel _ _)]
     exact (extChartAt I p).left_inv (by
       rw [extChartAt_source]
       exact hLimChart s.2)
@@ -696,7 +700,13 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
   have hTau : MapsTo tau (Icc (0 : Real) len) (Icc beta psi) := by
     intro r hr
     apply hBack
-    exact ⟨le_add_of_nonneg_right hr.1, by dsimp only [len] at hr; linarith [hr.2]⟩
+    refine ⟨le_add_of_nonneg_right hr.1, ?_⟩
+    calc
+      a + r = r + a := add_comm _ _
+      _ ≤ (b - a) + a := by
+        simpa only [len, add_comm a r, add_comm a (b - a)] using
+          (add_le_add_right hr.2 a)
+      _ = b := sub_add_cancel b a
   have hTime : Icc beta psi ⊆ X.D.carrier :=
     fun _ ht ↦ X.D.regular_subset (hReg ht)
   have hDiff (n : Nat) : ∀ᵐ r ∂timeMeasure len,
@@ -784,9 +794,12 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       have hrcc : r ∈ Icc (0 : Real) len := ⟨hr.1.le, hr.2.le⟩
       have hsab : r + a ∈ Icc a b := by
         constructor
-        · linarith [hrcc.1]
-        · dsimp only [len] at hrcc
-          linarith [hrcc.2]
+        · exact le_add_of_nonneg_left hrcc.1
+        · calc
+            r + a ≤ (b - a) + a := by
+              simpa only [len, add_comm a r, add_comm a (b - a)] using
+                (add_le_add_right hrcc.2 a)
+            _ = b := sub_add_cancel b a
       have hGrowAt := hn ⟨r + a, hsab⟩
       have hSource := bf.grow_subset (co.φ n) hGrowAt
       have hChi : bf.chi (co.φ n) (alpha n (r + a)) = 1 :=
