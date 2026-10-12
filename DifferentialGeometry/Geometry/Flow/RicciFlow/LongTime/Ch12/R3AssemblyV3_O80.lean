@@ -18,6 +18,35 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace GC.LongTime.Ch12
 
+private theorem snoc_good_O80 {Y : Type u} (Single : Y → Prop) (PD : Y → Y → Prop)
+    {n : ℕ} (fam : Fin n → Y) (y : Y)
+    (hg : (∀ i, Single (fam i)) ∧ ∀ i j, i ≠ j → PD (fam i) (fam j))
+    (hy : Single y) (hnew : ∀ i, PD (fam i) y) (hnew_symm : ∀ i, PD y (fam i)) :
+    (∀ i, Single (Fin.snoc (α := fun _ => Y) fam y i)) ∧
+      ∀ i j, i ≠ j →
+        PD (Fin.snoc (α := fun _ => Y) fam y i) (Fin.snoc (α := fun _ => Y) fam y j) := by
+  constructor
+  · intro i
+    induction i using Fin.lastCases with
+    | last => rw [Fin.snoc_last]; exact hy
+    | cast j => rw [Fin.snoc_castSucc]; exact hg.1 j
+  · intro i j hij
+    induction i using Fin.lastCases with
+    | last =>
+      induction j using Fin.lastCases with
+      | last => exact absurd rfl hij
+      | cast j =>
+        rw [Fin.snoc_last, Fin.snoc_castSucc]
+        exact hnew_symm j
+    | cast i =>
+      induction j using Fin.lastCases with
+      | last =>
+        rw [Fin.snoc_last, Fin.snoc_castSucc]
+        exact hnew i
+      | cast j =>
+        rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
+        exact hg.2 i j (fun h => hij (congrArg Fin.castSucc h))
+
 /-- R3 (S114 text) with the slack hone premise `IsWThickSequence_S13 S (Kth * wstar)`; greedy step at a stabilised level. -/
 theorem exists_disjoint_family_of_steps_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : GC.Interface.RawSurgery P g) (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
@@ -457,25 +486,11 @@ theorem exists_disjoint_family_of_steps_O80 {P : OrientedThreeStage.{u}} {g : P.
         obtain ⟨T', hT'⟩ := cesc i
         exact ⟨T', fun t hn hi hT hmem => hT' t hn hi hT
           (Set.image_mono (riemannianBallOf_mono _ _ (le_max_left _ _)) hmem)⟩)
-    refine ⟨⟨H, sH, αn, Ωn, mapH⟩, fun i => ?_, fun i j hij => ?_⟩
-    · induction i using Fin.lastCases with
-      | last => rw [Fin.snoc_last]; exact ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
-      | cast j => rw [Fin.snoc_castSucc]; exact hg.1 j
-    · induction i using Fin.lastCases with
-      | last =>
-        induction j using Fin.lastCases with
-        | last => exact absurd rfl hij
-        | cast j =>
-          rw [Fin.snoc_last, Fin.snoc_castSucc]
-          exact ⟨Td, fun t h h' hT => (hTd t j h' h hT).symm⟩
-      | cast i =>
-        induction j using Fin.lastCases with
-        | last =>
-          rw [Fin.snoc_last, Fin.snoc_castSucc]
-          exact ⟨Td, fun t h h' hT => hTd t i h h' hT⟩
-        | cast j =>
-          rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
-          exact hg.2 i j (fun h => hij (congrArg Fin.castSucc h))
+    refine ⟨⟨H, sH, αn, Ωn, mapH⟩, ?_⟩
+    exact snoc_good_O80 Single PD fam ⟨H, sH, αn, Ωn, mapH⟩ hg
+      ⟨hsH, n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
+      (fun i => ⟨Td, fun t h h' hT => hTd t i h h' hT⟩)
+      (fun i => ⟨Td, fun t h h' hT => (hTd t i h' h hT).symm⟩)
   obtain ⟨n, fam, hg, hDn, -⟩ := hpi05_select_O21 good Done hv0 hV0
     (fun n fam hg => hvol n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
       (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) ⟨fun i => (hg.1 i).1, fun i => (hg.1 i).2.1, fun i => (hg.1 i).2.2.1, fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1⟩ (disj n fam hg))

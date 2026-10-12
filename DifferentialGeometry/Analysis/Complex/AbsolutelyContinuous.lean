@@ -25,7 +25,7 @@ private theorem diameter_ball_coordinates {l u y : ℝ} {z : ℂ}
   change |z.im - y| < (u - l) / 2 at hi
   refine ⟨?_, hi⟩
   have hh := abs_lt.mp hr
-  constructor <;> linarith [hh.1, hh.2]
+  constructor <;> linarith only [hh.1, hh.2]
 
 private theorem exists_mesh {ι : Type*} (s : Finset ι) (l : ι → ℝ)
     (hl : ∀ i ∈ s, 0 < l i) {δ : ℝ} (hδ : 0 < δ) :
@@ -36,10 +36,10 @@ private theorem exists_mesh {ι : Type*} (s : Finset ι) (l : ι → ℝ)
       refine ⟨min δ 1 / 2, by positivity, ?_, ?_, by simp⟩
       · have h := min_le_left δ 1
         have hp : 0 < min δ 1 := lt_min hδ zero_lt_one
-        linarith
+        linarith only [h, hp]
       · have h := min_le_right δ 1
         have hp : 0 < min δ 1 := lt_min hδ zero_lt_one
-        linarith
+        linarith only [h, hp]
   | @insert i s his ih =>
       obtain ⟨ε, hε, hεδ, hε1, hεl⟩ := ih (fun j hj => hl j (Finset.mem_insert_of_mem hj))
       refine ⟨min ε (l i), lt_min hε (hl i (Finset.mem_insert_self _ _)),
@@ -73,7 +73,7 @@ private theorem comparable_horizontal_oscillation_le
   have hpos (i : ι) (hi : i ∈ s) : 0 < radii i := by
     have hh := (hgap i hi).1
     dsimp [radii]
-    linarith
+    linarith only [hε, hh]
   have hballs : (s : Set ι).PairwiseDisjoint (fun i => Metric.ball (centers i) (radii i)) := by
     intro i hi j hj hij
     apply Set.disjoint_left.mpr
@@ -88,24 +88,24 @@ private theorem comparable_horizontal_oscillation_le
     have hlength := (hgap i hi).2
     change (a - 1 ≤ z.re ∧ z.re ≤ b + 1) ∧ (y - ε ≤ z.im ∧ z.im ≤ y + ε)
     constructor
-    · constructor <;> linarith [hl i hi, hu i hi, hr.1, hr.2]
-    · constructor <;> linarith [him'.1, him'.2]
+    · constructor <;> linarith only [hl i hi, hu i hi, hr.1, hr.2]
+    · constructor <;> linarith only [hε, hlength, him'.1, him'.2]
   have hleft (i : ι) (hi : i ∈ s) : (⟨l i, y⟩ : ℂ) ∈ Metric.closedBall (centers i) (radii i) := by
     rw [Metric.mem_closedBall]
     change dist (⟨l i, y⟩ : ℂ) (⟨(l i + u i) / 2, y⟩ : ℂ) ≤ radii i
     rw [horizontal_dist]
     have hh := (hgap i hi).1
-    rw [abs_of_nonpos (by linarith)]
+    rw [abs_of_nonpos (by linarith only [hε, hh])]
     dsimp [radii]
-    linarith
+    linarith only []
   have hright (i : ι) (hi : i ∈ s) : (⟨u i, y⟩ : ℂ) ∈ Metric.closedBall (centers i) (radii i) := by
     rw [Metric.mem_closedBall]
     change dist (⟨u i, y⟩ : ℂ) (⟨(l i + u i) / 2, y⟩ : ℂ) ≤ radii i
     rw [horizontal_dist]
     have hh := (hgap i hi).1
-    rw [abs_of_nonneg (by linarith)]
+    rw [abs_of_nonneg (by linarith only [hε, hh])]
     dsimp [radii]
-    linarith
+    linarith only []
   have hpack := h.sum_sq_dist_apply_le_volume_image s centers
     (fun i => (⟨l i, y⟩ : ℂ)) (fun i => (⟨u i, y⟩ : ℂ)) radii hK
     hballs hcontains hleft hright (fun i hi => hdisks _ _ (hpos i hi))
@@ -122,7 +122,7 @@ private theorem comparable_horizontal_oscillation_le
   have hcount : (s.card : ℝ) * ε ≤ 2 * ∑ i ∈ s, (u i - l i) := by
     have hh := Finset.sum_le_sum (s := s) (fun i hi => (hgap i hi).1)
     simp only [Finset.sum_const, nsmul_eq_mul] at hh
-    linarith
+    linarith only [hh]
   have hcs : (∑ i ∈ s, osc i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, osc i ^ 2 := by
     simpa only [one_mul, one_pow, Finset.sum_const, nsmul_eq_mul, mul_one] using
       Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) osc
@@ -168,7 +168,7 @@ private theorem sq_sum_dist_horizontal_le_of_image_strip_bound
     have hmax : (P.2 i).1 ≤ u i := le_max_left _ _
     have hmax' : (P.2 i).2 ≤ u i := le_max_right _ _
     have hh := le_of_not_gt hi
-    linarith
+    linarith only [hmin, hmin', hmax, hmax', hh]
   have hsumLength : ∑ i ∈ S, (u i - l i) =
       ∑ i ∈ Finset.range P.1, dist (P.2 i).1 (P.2 i).2 := by
     rw [Finset.sum_filter]
@@ -202,21 +202,23 @@ private theorem sq_sum_dist_horizontal_le_of_image_strip_bound
     have hhi : (n i : ℝ) ≤ (u i - l i) / ε + 1 :=
       (Nat.ceil_lt_add_one (div_nonneg (sub_nonneg.mpr (hmem hi).2.le) hε.le)).le
     have h1 : 1 ≤ (u i - l i) / ε := (le_div_iff₀ hε).mpr (by simpa using hεlength i hi)
-    have hhigh : (n i : ℝ) ≤ 2 * ((u i - l i) / ε) := by linarith
+    have hhigh : (n i : ℝ) ≤ 2 * ((u i - l i) / ε) := by linarith only [hhi, h1]
     have hmul : (n i : ℝ) * ε ≤ 2 * (u i - l i) :=
       (le_div_iff₀ hε).mp (by simpa only [mul_div_assoc] using hhigh)
     have hlow := (div_le_iff₀ hε).mp hlo
     have heq := hnΔ i hi
-    constructor <;> nlinarith
+    constructor
+    · nlinarith only [hmul, heq, hnreal i hi]
+    · nlinarith only [hlow, heq, hnreal i hi]
   have hΔpos (i : ℕ) (hi : i ∈ S) : 0 < Δ i := lt_of_lt_of_le (by positivity) (hΔ i hi).1
   have hp0 (i : ℕ) : p i 0 = l i := by simp [p]
-  have hpn (i : ℕ) (hi : i ∈ S) : p i (n i) = u i := by dsimp [p]; linarith [hnΔ i hi]
+  have hpn (i : ℕ) (hi : i ∈ S) : p i (n i) = u i := by dsimp [p]; linarith only [hnΔ i hi]
   have hpdiff (i j : ℕ) : p i (j + 1) - p i j = Δ i := by dsimp [p]; push_cast; ring
   have hpbetween (i j : ℕ) (hi : i ∈ S) (hj : j ≤ n i) : p i j ∈ Set.Icc (l i) (u i) := by
     have hmul := mul_le_mul_of_nonneg_right (show (j : ℝ) ≤ n i by exact_mod_cast hj) (hΔpos i hi).le
     have hnonneg : 0 ≤ (j : ℝ) * Δ i := mul_nonneg (Nat.cast_nonneg j) (hΔpos i hi).le
     dsimp [p]
-    constructor <;> linarith [hnΔ i hi]
+    constructor <;> linarith only [hmul, hnonneg, hnΔ i hi]
   let T : Finset (Σ _ : ℕ, ℕ) := S.sigma (fun i => Finset.range (n i))
   let A (v : Σ _ : ℕ, ℕ) := p v.1 v.2
   let B (v : Σ _ : ℕ, ℕ) := p v.1 (v.2 + 1)
@@ -248,15 +250,15 @@ private theorem sq_sum_dist_horizontal_le_of_image_strip_bound
             (show ((v.2 + 1 : ℕ) : ℝ) ≤ w.2 by exact_mod_cast hj) (hΔpos w.1 hwi).le
           dsimp [A, B, p]
           rw [hparent]
-          linarith
-        linarith [hzv.2, hzw.1]
+          linarith only [hm]
+        linarith only [hle, hzv.2, hzw.1]
       · have hle : B w ≤ A v := by
           have hm := mul_le_mul_of_nonneg_right
             (show ((w.2 + 1 : ℕ) : ℝ) ≤ v.2 by exact_mod_cast hj) (hΔpos v.1 hvi).le
           dsimp [A, B, p]
           rw [← hparent]
-          linarith
-        linarith [hzw.2, hzv.1]
+          linarith only [hm]
+        linarith only [hle, hzw.2, hzv.1]
     · have hold := hP.2 (hmem hvi).1 (hmem hwi).1 hparent
       change Disjoint (Set.Ioc (l v.1) (u v.1)) (Set.Ioc (l w.1) (u w.1)) at hold
       apply hold.mono
@@ -313,13 +315,13 @@ theorem ae_absolutelyContinuousOnInterval_horizontal
       (min (y - c) (d - y)) hab hN hδ hstrip P hP
     have hlength0 : 0 ≤ ∑ i ∈ Finset.range P.1, dist (P.2 i).1 (P.2 i).2 :=
       Finset.sum_nonneg (fun _ _ => dist_nonneg)
-    have hscaled := mul_lt_mul_of_pos_left hlength (by linarith : 0 < Q + 1)
+    have hscaled := mul_lt_mul_of_pos_left hlength (by linarith only [hQ] : 0 < Q + 1)
     have hcancel : (Q + 1) * (τ ^ 2 / (Q + 1)) = τ ^ 2 := by field_simp
     rw [hcancel] at hscaled
     change (∑ i ∈ Finset.range P.1,
       dist (h (⟨(P.2 i).1, y⟩ : ℂ)) (h (⟨(P.2 i).2, y⟩ : ℂ))) ^ 2 ≤
       Q * ∑ i ∈ Finset.range P.1, dist (P.2 i).1 (P.2 i).2 at hsq
-    nlinarith
+    nlinarith only [hQ, hτ, hlength0, hsq, hscaled]
   rcases le_total a b with hab | hba
   · exact hordered a b hab
   · filter_upwards [hordered b a hba] with y hy

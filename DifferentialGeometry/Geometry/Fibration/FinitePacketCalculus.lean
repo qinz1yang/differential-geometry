@@ -45,7 +45,12 @@ theorem finite_scaled_packet_c1 {ι : Type*} [Fintype ι]
         ((1 + (C + 1) * L₁ + (2 * L₁ + (C + 1) * L₂) / s₀ * L) * ε) := by
   dsimp only
   let c := (1 + (C + 1) * L₁ + (2 * L₁ + (C + 1) * L₂) / s₀ * L) * ε
-  have hc : 0 ≤ c := by dsimp [c]; positivity
+  have hC₁ : 0 ≤ C + 1 := add_nonneg hC zero_le_one
+  have hnum : 0 ≤ 2 * L₁ + (C + 1) * L₂ :=
+    add_nonneg (mul_nonneg zero_le_two hL₁) (mul_nonneg hC₁ hL₂)
+  have hc : 0 ≤ c :=
+    mul_nonneg (add_nonneg (add_nonneg zero_le_one (mul_nonneg hC₁ hL₁))
+      (mul_nonneg (div_nonneg hnum hs₀.le) hL)) hε
   have hblock (j : ι) := scaledCutoffBlock_c1_comp_sub_le (hφ j)
     (hs₀.trans_le (hs j)) hC hL₁ hL₂ (hvalue j) (hsupport j) (hfirst j) (hsecond j)
     (hU j) (hV j) hε hL (hclose j) (hDclose j) (hDV j)
@@ -54,7 +59,7 @@ theorem finite_scaled_packet_c1 {ι : Type*} [Fintype ι]
     apply mul_le_mul_of_nonneg_right _ hε
     apply add_le_add_right _ _
     apply mul_le_mul_of_nonneg_right _ hL
-    exact div_le_div_of_nonneg_left (by positivity) hs₀ (hs j)
+    exact div_le_div_of_nonneg_left hnum hs₀ (hs j)
   have hdiff (U₀ : ι → V → E) (hU₀ : ∀ j, DifferentiableAt ℝ (U₀ j) x) :
       DifferentiableAt ℝ (fun y => WithLp.toLp 2
         (fun j => scaledCutoffBlock (s j) (φ j) (U₀ j y))) x := by
@@ -104,11 +109,12 @@ theorem finite_packet_freeze_actual_scale (ρ : V → ℝ) {Λ : NNReal}
   have hclose : |ρ x - 1| ≤ L * Λ := by
     have hh := hρ.dist_le_mul x p
     rw [Real.dist_eq, hp] at hh
-    exact hh.trans (by nlinarith [NNReal.coe_nonneg Λ, mem_ball.mp hx])
+    exact hh.trans ((mul_le_mul_of_nonneg_left (mem_ball.mp hx).le
+      (NNReal.coe_nonneg Λ)).trans_eq (mul_comm _ _))
   have hd := norm_fderiv_le_of_lipschitz ℝ hρ (x₀ := x)
   refine ⟨hclose, ⟨?_, ?_⟩, ?_, ?_⟩
-  · linarith [(abs_le.mp hclose).1]
-  · linarith [(abs_le.mp hclose).2]
+  · linarith only [hsmall, (abs_le.mp hclose).1]
+  · linarith only [hsmall, (abs_le.mp hclose).2]
   · exact freeze_scale_product_c1_le hρd hF hclose hd hvalue hDF
   · exact freeze_scale_quotient_c1_le hρd hu hsmall hclose hd huvalue hDu
 
@@ -159,10 +165,11 @@ private theorem finite_packet_active_derivative_bounds {f : ∀ i, E → F i}
     · intro v i hi
       rw [hfirsteq, hfirstzero i hi]
       rfl
-  · apply (fderiv ℝ (fderiv ℝ W) x).opNorm_le_bound (by positivity)
+  · apply (fderiv ℝ (fderiv ℝ W) x).opNorm_le_bound
+      (mul_nonneg (Real.sqrt_nonneg _) hB)
     intro v
     have h := (fderiv ℝ (fderiv ℝ W) x v).norm_le_sqrt_active_blocks s
-      (B := B * ‖v‖) (by positivity)
+      (B := B * ‖v‖) (mul_nonneg hB (norm_nonneg v))
       (fun w i hi => by
         rw [hsecondeq]
         exact ((fderiv ℝ (fderiv ℝ (f i)) x).le_opNorm₂ v w).trans

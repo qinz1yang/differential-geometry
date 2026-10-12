@@ -70,11 +70,12 @@ theorem bcf02_pieces_actual_RM1 {Bs : BoundaryGaf02BasesV2 C.toChain}
       Kc.remainder ∩ frontier Kc.M₂ =
         frontier Kc.M₂ \ relInterior_BIF (frontier Kc.M₂) Kc.horizontalFace ∧
       Kc.remainder = Bs.source 0 ∩ C.toChain.stageMap 0 ⁻¹' (C.toChain.stageMap 0 '' Kc.remainder) ∧
-      ∀ p ∈ Kc.verticalFace ∩ Kc.horizontalFace, ∃! ℓ, er.faceFun ℓ (C.toChain.stageMap 1 p) = 0 :=
-  Kc.bcf02_pieces_of_rest_BC2 er (Kc.remainder_subset_source_BC2 Z hΔ hΛ hμ hσc hσs hσs1 hγ34 hLΛ)
+      ∀ p ∈ Kc.verticalFace ∩ Kc.horizontalFace, ∃! ℓ, er.faceFun ℓ (C.toChain.stageMap 1 p) = 0 := by
+  have hX1 : Kc.remainder ⊆ Bs.source 0 :=
+    Kc.remainder_subset_source_BC2 Z hΔ hΛ hμ hσc hσs hσs1 hγ34 hLΛ
+  exact Kc.bcf02_pieces_of_rest_BC2 er hX1
     (C.verticalFace_subset_remainder_RM1 WF Kc er) (C.remainder_inter_frontier_subset_RM1 WF Kc er)
-    (Kc.remainder_saturated_actual_RM1 WF Z
-      (Kc.remainder_subset_source_BC2 Z hΔ hΛ hμ hσc hσs hσs1 hγ34 hLΛ))
+    (Kc.remainder_saturated_actual_RM1 WF Z hX1)
 
 /-- **The rim conjunction `hV ∧ hF ∧ hsat` for every v2b decomposition** (the `hrim` of the V32
 heads), produced: the labelled edge restriction of `Kc` is the G4 producer's. -/
@@ -125,7 +126,9 @@ theorem boundary_rows_of_actual_decomposition74_V32_RM1
   exact C.boundary_rows_of_actual_decomposition74_V32_OBDg hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε
     hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs
     hσs1 hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0
-    (C.rim3_actual_RM1 hrd hrd4 hrdc hprem hθ (by linarith) hΛ hμ hσc hσs hσs1 (by linarith) hLΛ)
+    (C.rim3_actual_RM1 hrd hrd4 hrdc hprem hθ
+      (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hΔ) hΛ hμ hσc hσs hσs1
+      (le_trans hγ (by norm_num : (1 : ℝ) / 2 ≤ 3 / 4)) hLΛ)
 
 include C in
 /-- **G8 (separated branch) with `hrim` produced**: the register numerics are the only
@@ -152,7 +155,9 @@ theorem boundary_graphPresentation_V32_A4_RM1
   exact C.boundary_graphPresentation_V32_A4_OBDg hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε hγc
     hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs
     hσs1 hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0
-    (C.rim3_actual_RM1 hrd hrd4 hrdc hprem hθ (by linarith) hΛ hμ hσc hσs hσs1 (by linarith) hLΛ)
+    (C.rim3_actual_RM1 hrd hrd4 hrdc hprem hθ
+      (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hΔ) hΛ hμ hσc hσs hσs1
+      (le_trans hγ (by norm_num : (1 : ℝ) / 2 ≤ 3 / 4)) hLΛ)
 
 include C in
 /-- **§R final shape on V2b / V32 with NO non-register input**: the decomposition with its V32
@@ -183,7 +188,9 @@ theorem boundary_strongCertificate_V32_A4_RM1
   exact C.boundary_strongCertificate_V32_A4_OBDg hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε hγc
     hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs
     hσs1 hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0
-    (C.rim3_actual_RM1 hrd hrd4 hrdc hprem hθ (by linarith) hΛ hμ hσc hσs hσs1 (by linarith) hLΛ)
+    (C.rim3_actual_RM1 hrd hrd4 hrdc hprem hθ
+      (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hΔ) hΛ hμ hσc hσs hσs1
+      (le_trans hγ (by norm_num : (1 : ℝ) / 2 ≤ 3 / 4)) hLΛ)
 
 end BoundaryGaf02ChainE
 

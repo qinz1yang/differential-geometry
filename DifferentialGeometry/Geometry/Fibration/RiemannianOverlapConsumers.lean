@@ -135,8 +135,8 @@ theorem centered_affine_c1_of_long_short_tests {k m : ℕ}
       (mvfderiv I F x) (mvfderiv I G x) hαF (ht.1.trans ht.2) ht.1 hβ hδ hE
       (hDF x hx) (hDG x hx) x (halign x hx)
     intro a
-    obtain ⟨y, z, w, hw, _hz, hℓ, hza, hlong, hshort, htF, htG⟩ := htests x hx a
-    exact ⟨w, hw.1, y, z, dist x y, hℓ, hza, hlong, hshort, htF, htG⟩
+    obtain ⟨y, z, w, hw⟩ := htests x hx a
+    exact ⟨w, hw.1.1, y, z, dist x y, hw.2.2⟩
   have hh := centered_affine_c1_of_mfderiv_bound g hmetric F G A p hL
     (c := 2 * Real.sqrt (k * (4 * ε + ε ^ 2))) (by positivity) hF hG hd
   dsimp only at hh ⊢

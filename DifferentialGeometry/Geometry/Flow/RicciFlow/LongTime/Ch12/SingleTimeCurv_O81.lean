@@ -312,35 +312,36 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
     DifferentialGeometry.Geometry.Curvature.exists_pos_bound_intrinsic_curvature_derivative_of_metric_error
       (I := 𝓡 3) (M := Hm.Carrier) 0 (1 / 2) 1 (by norm_num)
   set Cs : ℝ := 1 + C0 with hCs
-  have hCs1 : 1 ≤ Cs := by linarith
-  have hCle : C0 ≤ Cs := by linarith
+  have hCs1 : 1 ≤ Cs := by linarith only [hCpos0, hCs]
+  have hCle : C0 ≤ Cs := by linarith only [hCs]
   refine ⟨min 1 (1 / Cs), lt_min one_pos (by positivity),
     fun F s hs δ U φ hsm hf hU hck hδ hacc1 y hy q hq => ?_⟩
   have hnpos : 0 < δ⁻¹ := inv_pos.mpr hδ
   have hn : (10000 : ℝ) ≤ δ⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hδ]
     simpa using hacc1
-  have hacc : δ ≤ 1 / 2 := by linarith
-  have hyd : y ∈ U := hU (riemannianBallOf_mono _ _ (by linarith) hy)
+  have hfour : (4 : ℝ) ≤ δ⁻¹ := by linarith only [hn]
+  have hacc : δ ≤ 1 / 2 := by linarith only [hacc1]
+  have hyd : y ∈ U := hU (riemannianBallOf_mono _ _ (by linarith only [hnpos]) hy)
   -- first exit
   have hsource : riemannianClosedBallOf Hm.metric y 4 ⊆ (U : Set _) :=
-    fun z hz => hU (closedBall_subset_buffer_single_O81 hδ y hy (by linarith) hz)
+    fun z hz => hU (closedBall_subset_buffer_single_O81 hδ y hy hfour hz)
   have hlow4 : ∀ x ∈ riemannianClosedBallOf Hm.metric y 4, ∀ v : TangentSpace (𝓡 3) x,
       Hm.metric.inner x v v ≤ (2 : ℝ) ^ 2 *
         (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s)).inner (φ x)
           (mfderiv (𝓡 3) (𝓡 3) φ x v) (mfderiv (𝓡 3) (𝓡 3) φ x v) := by
     intro x hx v
     have hlo := metric_lower_single_O81 hs hck x
-      (closedBall_subset_buffer_single_O81 hδ y hy (by linarith) hx) v
+      (closedBall_subset_buffer_single_O81 hδ y hy hfour hx) v
     have hnn := metric_inner_self_nonneg Hm.metric x v
-    nlinarith
+    nlinarith only [hlo, hnn, hacc]
   have hcap := ambient_ball_subset_image_single_O81 hsm hf
     (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
     y hyd (R := 4) (L := 2) (by norm_num) (by norm_num) hsource hlow4
   have hc1 : min 1 (1 / Cs) ≤ 4 / 2 := (min_le_left _ _).trans (by norm_num)
   obtain ⟨z, hz4, rfl⟩ := hcap (riemannianBallOf_mono _ _ hc1 hq)
   have hz2 : z ∈ riemannianBallOf Hm.metric Hm.basepoint (2 * δ⁻¹) :=
-    closedBall_subset_buffer_single_O81 hδ y hy (by linarith) hz4
+    closedBall_subset_buffer_single_O81 hδ y hy hfour hz4
   obtain ⟨q', hq', hiff⟩ := curvature_bridge_single_O81 hsm hf hU hck
     (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
     (fun w => by
@@ -380,10 +381,11 @@ theorem hLow_single_O81 (Hm : FiniteVolumeHyperbolicModel.{u}) :
   have hc0 : 0 < min 1 (1 / Cs) := lt_min one_pos (by positivity)
   have hc1' : min 1 (1 / Cs) ≤ 1 := min_le_left _ _
   have hc2 : min 1 (1 / Cs) ≤ 1 / Cs := min_le_right _ _
-  have hsq : (min 1 (1 / Cs)) ^ 2 ≤ 1 / Cs := by nlinarith
+  have hsq : (min 1 (1 / Cs)) ^ 2 ≤ 1 / Cs := by
+    nlinarith only [hc0, hc1', hc2]
   have hinv : Cs ≤ ((min 1 (1 / Cs)) ^ 2)⁻¹ := by
-    rw [le_inv_comm₀ (by linarith) (by positivity)]
+    rw [le_inv_comm₀ (by linarith only [hCs1]) (pow_pos hc0 2)]
     simpa [one_div] using hsq
-  linarith [hCle]
+  exact neg_le_neg (hCle.trans hinv)
 
 end GC.LongTime.Ch12

@@ -25,6 +25,37 @@ namespace GC.LongTime.Ch12
 
 universe u
 
+private lemma hTS_scale_age_S137 {K K₁ c₀ θ τ : ℝ}
+    (hK₁ : K₁ = K + K / (c₀ * θ)) (hK : 0 < K) (hc₀ : 0 < c₀)
+    (hθ : 0 < θ) (hτ : 0 < τ) (hτ1 : 9 * K₁ * τ < 1) :
+    9 * K * τ ≤ c₀ * θ := by
+  have hu : 0 ≤ 9 * K * τ := by positivity
+  have hv : 0 < c₀ * θ := mul_pos hc₀ hθ
+  have h9 : 9 * K₁ * τ = 9 * K * τ + 9 * K * τ / (c₀ * θ) := by
+    rw [hK₁]; field_simp
+  have h10 : 9 * K * τ / (c₀ * θ) < 1 := by linarith only [h9, hτ1, hu]
+  exact ((div_lt_one hv).mp h10).le
+
+private lemma hTS_window_age_S137 {K θ τ α ρ R : ℝ}
+    (hθ : 0 < θ) (hτ : 0 < τ) (hα : 0 < α) (hα1 : α ≤ 1)
+    (hρ : 0 < ρ) (hρR : ρ ≤ R) (hR : 0 < R)
+    (hαK : α ≤ 9 * K * θ / R ^ 2) (hτK : 9 * K * τ < 1) :
+    τ * (α * ρ) ^ 2 ≤ θ := by
+  have hρsq : ρ ^ 2 ≤ R ^ 2 := by gcongr
+  have hαsq : α ^ 2 ≤ α := by
+    simpa only [pow_two, mul_one] using (mul_le_mul_of_nonneg_left hα1 hα.le)
+  have hαR : α * R ^ 2 ≤ 9 * K * θ := (le_div_iff₀ (by positivity)).mp hαK
+  have hA : α ^ 2 * R ^ 2 ≤ 9 * K * θ :=
+    (mul_le_mul_of_nonneg_right hαsq (sq_nonneg R)).trans hαR
+  have hB : (α * ρ) ^ 2 ≤ 9 * K * θ := by
+    calc (α * ρ) ^ 2 = α ^ 2 * ρ ^ 2 := by ring
+      _ ≤ α ^ 2 * R ^ 2 := mul_le_mul_of_nonneg_left hρsq (sq_nonneg α)
+      _ ≤ 9 * K * θ := hA
+  calc τ * (α * ρ) ^ 2 ≤ τ * (9 * K * θ) := mul_le_mul_of_nonneg_left hB hτ.le
+    _ = (9 * K * τ) * θ := by ring
+    _ ≤ 1 * θ := mul_le_mul_of_nonneg_right hτK.le hθ.le
+    _ = θ := one_mul θ
+
 theorem hbarP_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g}
     (s : RegularSlice F.observation) {T₀ θ Dc r τ K c₀ : ℝ} {pp : CutoffParameters}
     (records : ∀ i : Fin (sliceHistoryR_O3 F s).eventCount,
@@ -109,12 +140,10 @@ theorem hbarP_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface
         ((sliceHistoryR_O3 F s).toHistory.event j).RegularCrossing x.val z' →
         U ⊆ interior (range ((sliceHistoryR_O3 F s).toHistory.event j).oldOutput) := by
   intro j B htube ht U hUb hU hs x z' hz' hc
-  have hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ := by
-    have h1 := ht.1
-    linarith only [h1, hT₀, hτr]
-  have hage : s.time - (sliceHistoryR_O3 F s).time j.succ < τ * r ^ 2 := by
-    have h1 := ht.1
-    linarith only [h1]
+  have hj : T₀ - θ ≤ (sliceHistoryR_O3 F s).time j.succ :=
+    (sub_le_sub hT₀ hτr).trans ht.1.le
+  have hage : s.time - (sliceHistoryR_O3 F s).time j.succ < τ * r ^ 2 :=
+    sub_lt_comm.mp ht.1
   exact barrier_event_S113 (records j hj) (hFront j hj) hr hτ hc₀ hτK hD hacc (hscale j hj)
     (fun b x hx hb hs' => hshift j hj B htube b x hx hb hs' hage) hage
     (fun ⟨b, w', hw', he, hag⟩ => hno ⟨j, hj, Fin.le_last _, B, b, w', he.symm, hw', hag⟩)
@@ -206,7 +235,7 @@ theorem hbar_tower_S137
         ((sliceTowerHistory_CX2 s).activeStage_time_le v)
     have hlv : restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) l ≤ v := by
       change l.val ≤ v.val
-      linarith only [hl, ht.1, hv1]
+      exact hl.trans (ht.1.le.trans hv1)
     exact seed_trace_ball_bound_of_restriction_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s)
       (hat := hlt) A hbd v hlv hvs q hq
   exact hbarP j B htube ht U hUb hU hs x z hz hc
@@ -388,36 +417,17 @@ theorem hTS_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.R
   have hτ1 : 9 * K₁ * τ < 1 := by
     have := Real.add_one_le_exp (9 * K₁ * τ)
     linarith only [this, hexp]
-  have hτK : 9 * K₀S * τ ≤ c₀ * θ := by
-    have hu : 0 ≤ 9 * K₀S * τ := by positivity
-    have hv : 0 < c₀ * θ := by positivity
-    have h9 : 9 * K₁ * τ = 9 * K₀S * τ + 9 * K₀S * τ / (c₀ * θ) := by
-      rw [hK₁]; field_simp
-    have h10 : 9 * K₀S * τ / (c₀ * θ) < 1 := by linarith only [h9, hτ1, hu]
-    have := (div_lt_one hv).mp h10
-    exact this.le
+  have hτK : 9 * K₀S * τ ≤ c₀ * θ :=
+    hTS_scale_age_S137 hK₁ hK₀S hc₀ hθ hτ hτ1
   have hτ9 : 9 * K₀S * τ ≤ 1 := by
     have : 9 * K₀S * τ ≤ 9 * K₁ * τ := by gcongr
     linarith only [this, hτ1]
   have hexp0 : Real.exp (9 * K₀S * τ) < 2 :=
     lt_of_le_of_lt (Real.exp_le_exp.mpr (by gcongr)) hexp
-  have hτr : τ * (θ' * ρ) ^ 2 ≤ θ := by
-    have hθ'1 : θ' ≤ 1 := hθ'₂.trans ((min_le_right _ _).trans (min_le_left _ _))
-    have hθ'9 : θ' ≤ 9 * K₁ * θ / R ^ 2 :=
-      hθ'₂.trans ((min_le_right _ _).trans (min_le_right _ _))
-    have hRR : ρ ^ 2 ≤ R ^ 2 := by gcongr
-    have hθ'sq : θ' ^ 2 ≤ θ' := by nlinarith only [hθ', hθ'1]
-    have hA : θ' ^ 2 * R ^ 2 ≤ 9 * K₁ * θ := by
-      have h1' : θ' * R ^ 2 ≤ 9 * K₁ * θ := (le_div_iff₀ (by positivity)).mp hθ'9
-      nlinarith only [h1', hθ'sq, sq_nonneg R]
-    have hB : (θ' * ρ) ^ 2 ≤ 9 * K₁ * θ := by
-      calc (θ' * ρ) ^ 2 = θ' ^ 2 * ρ ^ 2 := by ring
-        _ ≤ θ' ^ 2 * R ^ 2 := by gcongr
-        _ ≤ 9 * K₁ * θ := hA
-    calc τ * (θ' * ρ) ^ 2 ≤ τ * (9 * K₁ * θ) := by gcongr
-      _ = (9 * K₁ * τ) * θ := by ring
-      _ ≤ 1 * θ := by gcongr
-      _ = θ := one_mul θ
+  have hτr : τ * (θ' * ρ) ^ 2 ≤ θ :=
+    hTS_window_age_S137 hθ hτ hθ'
+      (hθ'₂.trans ((min_le_right _ _).trans (min_le_left _ _))) hρ hρR hRpos
+      (hθ'₂.trans ((min_le_right _ _).trans (min_le_right _ _))) hτ1
   -- endpoint identification: the tower-restricted endpoint is `q`
   have hqe : restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q' = q :=
     eq_of_heq ((restrictPoint_heq_CX2 _ _ _ q').trans hq')
