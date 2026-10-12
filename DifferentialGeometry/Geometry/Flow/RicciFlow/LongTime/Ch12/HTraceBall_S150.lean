@@ -27,6 +27,61 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : GC.Interface.RawSurgery P g} {δ : ℝ → ℝ}
 
+private lemma hTrace_S150_window_bounds
+    {Cb C0 θ c₀ τG τ₁ τ₂ θ' ρ R L : ℝ}
+    (hCbp : 0 < Cb) (hC0p : 0 < C0) (hτGp : 0 < τG)
+    (hτG1 : τG ≤ 1 / (16 * Cb * C0))
+    (hτG2 : τG ≤ c₀ * θ / (8 * C0))
+    (hτ₁ : 0 < τ₁) (hτ₂ : 0 < τ₂)
+    (hτ₁G : τ₁ ≤ τG) (hτ₂G : τ₂ ≤ τG)
+    (hRpos : 0 < R) (hρ : 0 < ρ) (hρR : ρ ≤ R)
+    (hθ' : 0 < θ') (hθ'1 : θ' ≤ 1)
+    (hθ'R : θ' ≤ θ / ((τ₁ + τ₂) * R ^ 2))
+    (hL : L = (τ₁ + τ₂) * (θ' * ρ) ^ 2) :
+    0 ≤ L ∧ L ≤ θ ∧ 2 * Cb * L ≤ ρ ^ 2 / (4 * C0) ∧
+      L * (4 * C0 / ρ ^ 2) ≤ c₀ * θ := by
+  have hτ12 : 0 < τ₁ + τ₂ := add_pos hτ₁ hτ₂
+  have hL0 : 0 ≤ L := by rw [hL]; positivity
+  have hθ'sq : θ' ^ 2 ≤ θ' := by nlinarith only [hθ', hθ'1]
+  have hρ2 : ρ ^ 2 ≤ R ^ 2 := by gcongr
+  have hLle : L ≤ 2 * τG * ρ ^ 2 := by
+    have h1' : (θ' * ρ) ^ 2 ≤ ρ ^ 2 := by
+      calc (θ' * ρ) ^ 2 = θ' ^ 2 * ρ ^ 2 := by ring
+        _ ≤ 1 * ρ ^ 2 := by gcongr; nlinarith only [hθ'sq, hθ'1]
+        _ = ρ ^ 2 := one_mul _
+    calc L ≤ (2 * τG) * ρ ^ 2 := by
+          rw [hL]
+          apply mul_le_mul (by linarith only [hτ₁G, hτ₂G]) h1'
+            (by positivity) (by positivity)
+      _ = 2 * τG * ρ ^ 2 := rfl
+  have hLθ : L ≤ θ := by
+    have h3 : θ' * ((τ₁ + τ₂) * R ^ 2) ≤ θ :=
+      (le_div_iff₀ (by positivity)).mp hθ'R
+    calc L = (τ₁ + τ₂) * (θ' ^ 2 * ρ ^ 2) := by rw [hL]; ring
+      _ ≤ (τ₁ + τ₂) * (θ' * R ^ 2) := by gcongr
+      _ = θ' * ((τ₁ + τ₂) * R ^ 2) := by ring
+      _ ≤ θ := h3
+  have hLb : 2 * Cb * L ≤ ρ ^ 2 / (4 * C0) := by
+    have hρ2p : 0 < ρ ^ 2 := by positivity
+    have h3 : 4 * Cb * τG ≤ 1 / (4 * C0) := by
+      have : 4 * Cb * τG ≤ 4 * Cb * (1 / (16 * Cb * C0)) := by gcongr
+      refine this.trans (le_of_eq ?_)
+      field_simp; ring
+    calc 2 * Cb * L ≤ 2 * Cb * (2 * τG * ρ ^ 2) := by gcongr
+      _ = (4 * Cb * τG) * ρ ^ 2 := by ring
+      _ ≤ (1 / (4 * C0)) * ρ ^ 2 := by gcongr
+      _ = ρ ^ 2 / (4 * C0) := by ring
+  have hLc : L * (4 * C0 / ρ ^ 2) ≤ c₀ * θ := by
+    have hρ2p : 0 < ρ ^ 2 := by positivity
+    have h3 : 8 * τG * C0 ≤ c₀ * θ := by
+      have : 8 * τG * C0 ≤ 8 * (c₀ * θ / (8 * C0)) * C0 := by gcongr
+      refine this.trans (le_of_eq ?_)
+      field_simp
+    calc L * (4 * C0 / ρ ^ 2) ≤ (2 * τG * ρ ^ 2) * (4 * C0 / ρ ^ 2) := by gcongr
+      _ = 8 * τG * C0 := by field_simp; ring
+      _ ≤ c₀ * θ := h3
+  exact ⟨hL0, hLθ, hLb, hLc⟩
+
 theorem hTrace_S150
     (Hp : GC.LongTime.AnalyticSurgeryProfile F δ) {Ctime : ℝ≥0} (hP2 : P2_O2 Hp Ctime)
     (hCapWin : ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
@@ -146,17 +201,19 @@ theorem hTrace_S150
   obtain ⟨K', τB, hK', hτB, hB1⟩ := hBall w hw Λ hΛ θ Dcap C0 hθ hC0 hDcap
   obtain ⟨Tc, εc, hεc, hCW⟩ := hCapWin θ Dcap hDcap
   obtain ⟨ε₀', c₀, hε₀', hc₀, hscaleR⟩ := hscale_of_record_S105.{u}
-  obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius_O13 Hp Λ 1 (by linarith) one_pos
+  obtain ⟨T₁, hT₁, hmic⟩ := micro_scale_le_neckRadius_O13 Hp Λ 1 (lt_of_lt_of_le one_pos hΛ) one_pos
   have hte := StandardCap.transitionEnd_pos
-  have hD3 : 3 < Dcap := by linarith
+  have hD3 : 3 < Dcap := by linarith only [hte, hDcap]
   set C0' : ℝ := max C0 1 with hC0'
   have hC0'1 : 1 ≤ C0' := le_max_right _ _
-  have hC0'p : 0 < C0' := by linarith
+  have hC0'p : 0 < C0' := lt_of_lt_of_le one_pos hC0'1
   have hC0C0' : C0 ≤ C0' := le_max_left _ _
   set Cb : ℝ := (Ctime : ℝ) + 1 with hCb
-  have hCbp : 0 < Cb := by positivity
+  have hCbp : 0 < Cb := add_pos_of_nonneg_of_pos Ctime.property one_pos
   set τG : ℝ := min (1 / (16 * Cb * C0')) (c₀ * θ / (8 * C0')) with hτG
-  have hτGp : 0 < τG := lt_min (by positivity) (by positivity)
+  have hτGp : 0 < τG :=
+    lt_min (div_pos one_pos (mul_pos (mul_pos (by norm_num) hCbp) hC0'p))
+      (div_pos (mul_pos hc₀ hθ) (mul_pos (by norm_num) hC0'p))
   have hτG1 : τG ≤ 1 / (16 * Cb * C0') := min_le_left _ _
   have hτG2 : τG ≤ c₀ * θ / (8 * C0') := min_le_right _ _
   refine ⟨K', min τB τG, hK', lt_min hτB hτGp, ?_⟩
@@ -168,10 +225,11 @@ theorem hTrace_S150
   obtain ⟨bF, TFB, θB, εB, hbF, hTFB, hθB, hεB, hmainB⟩ := hB1 τ₁ τ₂ hτ₁ hτ₁B hτ₂ hτ₂B
   set R : ℝ := max (Hp.parameters.neckRadius 0) 1 with hR
   have hRpos : 0 < R := lt_max_of_lt_right one_pos
-  have hτ12 : 0 < τ₁ + τ₂ := by positivity
+  have hτ12 : 0 < τ₁ + τ₂ := add_pos hτ₁ hτ₂
   refine ⟨bF, max (max (max (max Tc T₁) θ) TFB) 1, min θB (min 1 (θ / ((τ₁ + τ₂) * R ^ 2))),
     min (min εB εc) ε₀', hbF, lt_max_of_lt_right one_pos,
-    lt_min hθB (lt_min one_pos (by positivity)), lt_min (lt_min hεB hεc) hε₀', ?_⟩
+    lt_min hθB (lt_min one_pos (div_pos hθ (mul_pos hτ12 (pow_pos hRpos 2)))),
+    lt_min (lt_min hεB hεc) hε₀', ?_⟩
   intro s hs T₀ hT₀a hT₀b pp records h1 h2 h3 h4 hmr hacc hord hlink p ρ hρ hρb hev hnn hsec hvol
     hRb q hq hnc θ' hθ' hθ'₁ q' hq'
   have hdest : ∀ x : ℝ, max (max (max (max Tc T₁) θ) TFB) 1 ≤ x →
@@ -189,54 +247,19 @@ theorem hTrace_S150
   obtain ⟨hθ'B, hθ'C⟩ := le_min_iff.mp hθ'₁
   obtain ⟨hθ'1, hθ'R⟩ := le_min_iff.mp hθ'C
   have hρN : ρ ≤ Hp.parameters.neckRadius s.time := by
-    have h0 := hmic s hsT₁ ρ hev
-    linarith only [h0]
+    simpa only [one_mul] using hmic s hsT₁ ρ hev
   have hρR : ρ ≤ R := by
     have h2 : Hp.parameters.neckRadius s.time ≤ Hp.parameters.neckRadius 0 :=
       Hp.radius_antitone (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr s.positive.le) s.positive.le
     have h3 : Hp.parameters.neckRadius 0 ≤ R := le_max_left _ _
-    linarith only [hρN, h2, h3]
+    exact hρN.trans (h2.trans h3)
   -- the window length `L = (τ₁+τ₂)(θ'ρ)²`
   set L : ℝ := (τ₁ + τ₂) * (θ' * ρ) ^ 2 with hL
-  have hL0 : 0 ≤ L := by positivity
-  have hθ'sq : θ' ^ 2 ≤ θ' := by nlinarith only [hθ', hθ'1]
-  have hρ2 : ρ ^ 2 ≤ R ^ 2 := by gcongr
-  have hLle : L ≤ 2 * τG * ρ ^ 2 := by
-    have h1' : (θ' * ρ) ^ 2 ≤ ρ ^ 2 := by
-      calc (θ' * ρ) ^ 2 = θ' ^ 2 * ρ ^ 2 := by ring
-        _ ≤ 1 * ρ ^ 2 := by gcongr; nlinarith only [hθ'sq, hθ'1]
-        _ = ρ ^ 2 := one_mul _
-    calc L ≤ (2 * τG) * ρ ^ 2 := by
-          rw [hL]; apply mul_le_mul (by linarith) h1' (by positivity) (by positivity)
-      _ = 2 * τG * ρ ^ 2 := rfl
-  have hLθ : L ≤ θ := by
-    have h3 : θ' * ((τ₁ + τ₂) * R ^ 2) ≤ θ := (le_div_iff₀ (by positivity)).mp hθ'R
-    calc L = (τ₁ + τ₂) * (θ' ^ 2 * ρ ^ 2) := by rw [hL]; ring
-      _ ≤ (τ₁ + τ₂) * (θ' * R ^ 2) := by gcongr
-      _ = θ' * ((τ₁ + τ₂) * R ^ 2) := by ring
-      _ ≤ θ := h3
+  obtain ⟨hL0, hLθ, hLb, hLc⟩ :=
+    hTrace_S150_window_bounds hCbp hC0'p hτGp hτG1 hτG2 hτ₁ hτ₂ hτ₁G hτ₂G
+      hRpos hρ hρR hθ' hθ'1 hθ'R hL
   have hLs : L ≤ s.time := hLθ.trans hsθ
-  have hLy : T₀ - θ ≤ s.time - L := by linarith only [hT₀b, hLθ]
-  have hLb : 2 * ((Ctime : ℝ) + 1) * L ≤ ρ ^ 2 / (4 * C0') := by
-    have hρ2p : 0 < ρ ^ 2 := by positivity
-    have h3 : 4 * Cb * τG ≤ 1 / (4 * C0') := by
-      have : 4 * Cb * τG ≤ 4 * Cb * (1 / (16 * Cb * C0')) := by gcongr
-      refine this.trans (le_of_eq ?_)
-      field_simp; ring
-    calc 2 * ((Ctime : ℝ) + 1) * L ≤ 2 * Cb * (2 * τG * ρ ^ 2) := by
-          rw [← hCb]; gcongr
-      _ = (4 * Cb * τG) * ρ ^ 2 := by ring
-      _ ≤ (1 / (4 * C0')) * ρ ^ 2 := by gcongr
-      _ = ρ ^ 2 / (4 * C0') := by ring
-  have hLc : L * (4 * C0' / ρ ^ 2) ≤ c₀ * θ := by
-    have hρ2p : 0 < ρ ^ 2 := by positivity
-    have h3 : 8 * τG * C0' ≤ c₀ * θ := by
-      have : 8 * τG * C0' ≤ 8 * (c₀ * θ / (8 * C0')) * C0' := by gcongr
-      refine this.trans (le_of_eq ?_)
-      field_simp
-    calc L * (4 * C0' / ρ ^ 2) ≤ (2 * τG * ρ ^ 2) * (4 * C0' / ρ ^ 2) := by gcongr
-      _ = 8 * τG * C0' := by field_simp; ring
-      _ ≤ c₀ * θ := h3
+  have hLy : T₀ - θ ≤ s.time - L := sub_le_sub hT₀b hLθ
   have hqe : restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q' = q :=
     eq_of_heq ((restrictPoint_heq_CX2 _ _ _ q').trans hq')
   subst hqe
@@ -245,7 +268,7 @@ theorem hTrace_S150
     have hq0 := hq
     change riemannianEDistOf _ _ _ < ENNReal.ofReal ρ at hq0
     change riemannianEDistOf _ _ _ < ENNReal.ofReal (2 * ρ)
-    exact lt_of_lt_of_le hq0 (ENNReal.ofReal_le_ofReal (by linarith))
+    exact lt_of_lt_of_le hq0 (ENNReal.ofReal_le_ofReal (by linarith only [hρ]))
   have hx0 : metricScalarAt ((sliceTowerHistory_CX2 s).stageMetric
       ((sliceTowerHistory_CX2 s).activeStage (sliceTowerTime_CX2 s)) (sliceTowerTime_CX2 s))
       (restrictPoint_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) (sliceTop_S8 s) q') ≤
@@ -280,8 +303,9 @@ theorem hTrace_S150
     (c₀ := c₀) (ρ := ρ) (L := L) (C0 := C0') pp records hc₀ hC0'1 hρ hρN hL0 hLs hLy hLb hLc hcap
     hscale _ hx0 hnc'
   let a' : Icc (0 : ℝ) s.history.horizon :=
-    ⟨s.time - L, by linarith, (sub_le_self _ hL0).trans (sliceTop_S8 s).property.2⟩
-  have hat' : a' ≤ sliceTop_S8 s := show s.time - L ≤ s.time by linarith
+    ⟨s.time - L, sub_nonneg.mpr hLs,
+      (sub_le_self _ hL0).trans (sliceTop_S8 s).property.2⟩
+  have hat' : a' ≤ sliceTop_S8 s := show s.time - L ≤ s.time from sub_le_self _ hL0
   have hae : a = restrictTime_CX2 (sliceTowerHistory_CX2 s) (sliceTowerTime_CX2 s) a' :=
     Subtype.ext ha
   subst hae

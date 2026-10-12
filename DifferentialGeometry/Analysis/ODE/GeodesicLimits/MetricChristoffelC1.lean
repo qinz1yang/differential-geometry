@@ -34,6 +34,58 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContinuousDualEquiv E]
 
 omit [FiniteDimensional ℝ E] [ContinuousDualEquiv E] in
+private theorem mapCPConvergenceOn_one_prodMk
+    {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {K : Set E} {f : ℕ → E → F} {fInf : E → F}
+    {g : ℕ → E → G} {gInf : E → G}
+    (hf : ∀ i, ∀ x ∈ K, DifferentiableAt ℝ (f i) x)
+    (hfInf : ∀ x ∈ K, DifferentiableAt ℝ fInf x)
+    (hg : ∀ i, ∀ x ∈ K, DifferentiableAt ℝ (g i) x)
+    (hgInf : ∀ x ∈ K, DifferentiableAt ℝ gInf x)
+    (hconvf : MapCPConvergenceOn K 1 f fInf)
+    (hconvg : MapCPConvergenceOn K 1 g gInf) :
+    MapCPConvergenceOn K 1 (fun i x => (f i x, g i x))
+      (fun x => (fInf x, gInf x)) := by
+  have h0 := forall_norm_sub_le_of_mapCPConvergenceOn_one hconvf hf hfInf
+  have h1 := forall_norm_sub_le_of_mapCPConvergenceOn_one hconvg hg hgInf
+  have hpair : ∀ {c : E → F} {d : E → G} {x : E},
+      DifferentiableAt ℝ c x → DifferentiableAt ℝ d x →
+      HasFDerivAt (fun y => (c y, d y))
+        ((fderiv ℝ c x).prod (fderiv ℝ d x)) x := fun hc hd =>
+    hc.hasFDerivAt.prodMk hd.hasFDerivAt
+  refine mapCPConvergenceOn_one_of_forall_norm_sub_le
+    (Eventually.of_forall fun i x hx =>
+      (hpair (hf i x hx) (hg i x hx)).differentiableAt)
+    (fun x hx => (hpair (hfInf x hx) (hgInf x hx)).differentiableAt) ?_ ?_
+  · intro ε hε
+    filter_upwards [h0 ε hε, h1 ε hε] with i hi0 hi1 x hx
+    rw [Prod.mk_sub_mk, Prod.norm_mk]
+    exact max_le (hi0 x hx).1 (hi1 x hx).1
+  · intro ε hε
+    filter_upwards [h0 ε hε, h1 ε hε] with i hi0 hi1 x hx
+    rw [(hpair (hf i x hx) (hg i x hx)).fderiv,
+      (hpair (hfInf x hx) (hgInf x hx)).fderiv]
+    refine ContinuousLinearMap.opNorm_le_bound _ hε.le fun v => ?_
+    have e1 := (fderiv ℝ (f i) x - fderiv ℝ fInf x).le_opNorm v
+    have e2 := (fderiv ℝ (g i) x - fderiv ℝ gInf x).le_opNorm v
+    rw [sub_apply] at e1 e2
+    rw [sub_apply, ContinuousLinearMap.prod_apply,
+      ContinuousLinearMap.prod_apply, Prod.mk_sub_mk, Prod.norm_mk]
+    exact max_le (e1.trans (mul_le_mul_of_nonneg_right (hi0 x hx).2 (norm_nonneg _)))
+      (e2.trans (mul_le_mul_of_nonneg_right (hi1 x hx).2 (norm_nonneg _)))
+
+private theorem mapCPConvergenceOn_const_family
+    {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (K : Set F) (p : ℕ) (f : F → G) :
+    MapCPConvergenceOn K p (fun (_ : ℕ) x => f x) f := by
+  intro ε hε
+  refine ⟨0, fun k _ r _ x _ => ?_⟩
+  simp only [mapDerivNorm, sub_self, iteratedFDeriv_fun_zero, Pi.zero_apply]
+  exact (le_of_eq ContinuousMultilinearMap.opNorm_zero).trans hε.le
+
+omit [FiniteDimensional ℝ E] [ContinuousDualEquiv E] in
 /-- Order-one convergence of the first jets `x ↦ (b x, Db x)` from order-two convergence. -/
 theorem mapCPConvergenceOn_jet_of_C2 {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
@@ -46,33 +98,10 @@ theorem mapCPConvergenceOn_jet_of_C2 {U : Set E} (hU : IsOpen U)
     ⟨(hc.contDiffAt (hU.mem_nhds (hKU hx))).differentiableAt (by norm_num),
       ((hc.fderiv_of_isOpen hU (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)).contDiffAt
         (hU.mem_nhds (hKU hx))).differentiableAt one_ne_zero⟩
-  have h0 := forall_norm_sub_le_of_mapCPConvergenceOn_one (hconv.mono_order (by norm_num))
+  exact mapCPConvergenceOn_one_prodMk
     (fun i x hx => (hd (hb i) x hx).1) (fun x hx => (hd hbInf x hx).1)
-  have h1 := forall_norm_sub_le_of_mapCPConvergenceOn_one
-    (finite_fderiv_convergence hU hKU 1 hb hbInf hconv)
     (fun i x hx => (hd (hb i) x hx).2) (fun x hx => (hd hbInf x hx).2)
-  have hpair : ∀ {c : E → E →L[ℝ] E →L[ℝ] ℝ}, ContDiffOn ℝ 2 c U → ∀ x ∈ K,
-      HasFDerivAt (fun y => (c y, fderiv ℝ c y))
-        ((fderiv ℝ c x).prod (fderiv ℝ (fderiv ℝ c) x)) x := fun hc x hx =>
-    (hd hc x hx).1.hasFDerivAt.prodMk (hd hc x hx).2.hasFDerivAt
-  refine mapCPConvergenceOn_one_of_forall_norm_sub_le
-    (Eventually.of_forall fun i x hx => (hpair (hb i) x hx).differentiableAt)
-    (fun x hx => (hpair hbInf x hx).differentiableAt) ?_ ?_
-  · intro ε hε
-    filter_upwards [h0 ε hε, h1 ε hε] with i hi0 hi1 x hx
-    rw [Prod.mk_sub_mk, Prod.norm_mk]
-    exact max_le (hi0 x hx).1 (hi1 x hx).1
-  · intro ε hε
-    filter_upwards [h0 ε hε, h1 ε hε] with i hi0 hi1 x hx
-    rw [(hpair (hb i) x hx).fderiv, (hpair hbInf x hx).fderiv]
-    refine ContinuousLinearMap.opNorm_le_bound _ hε.le fun v => ?_
-    have e1 := (fderiv ℝ (b i) x - fderiv ℝ bInf x).le_opNorm v
-    have e2 := (fderiv ℝ (fderiv ℝ (b i)) x - fderiv ℝ (fderiv ℝ bInf) x).le_opNorm v
-    rw [sub_apply] at e1 e2
-    rw [sub_apply, ContinuousLinearMap.prod_apply,
-      ContinuousLinearMap.prod_apply, Prod.mk_sub_mk, Prod.norm_mk]
-    exact max_le (e1.trans (mul_le_mul_of_nonneg_right (hi0 x hx).2 (norm_nonneg _)))
-      (e2.trans (mul_le_mul_of_nonneg_right (hi1 x hx).2 (norm_nonneg _)))
+    (hconv.mono_order (by norm_num)) (finite_fderiv_convergence hU hKU 1 hb hbInf hconv)
 
 omit [FiniteDimensional ℝ E] in
 /-- `raisedKoszulOp` along `C^n` families of coercive forms and `3`-tensors, over an arbitrary
@@ -140,10 +169,8 @@ theorem mapCPConvergenceOn_raisedKoszulOp_of_C2 {U : Set E} (hU : IsOpen U)
   have hconst : ∀ S, IsCompact S → S ⊆ V → MapCPConvergenceOn S 1
       (fun (_ : ℕ) (p : (E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) =>
         raisedKoszulOp p.1 p.2)
-      (fun p => raisedKoszulOp p.1 p.2) := fun S _ _ ε hε =>
-    ⟨0, fun k _ r _ x _ => by
-      simp only [mapDerivNorm, sub_self, iteratedFDeriv_fun_zero, Pi.zero_apply]
-      exact (le_of_eq ContinuousMultilinearMap.opNorm_zero).trans hε.le⟩
+      (fun p => raisedKoszulOp p.1 p.2) := fun S _ _ =>
+    mapCPConvergenceOn_const_family S 1 (fun p => raisedKoszulOp p.1 p.2)
   have hmap : MapsTo (fun x => (bInf x, fderiv ℝ bInf x)) U V := fun x hx => hco x hx
   have hmapk : ∀ i, MapsTo (fun x => (b i x, fderiv ℝ (b i) x)) U V := fun i x hx => hbco i x hx
   have hjetconv := mapCPConvergenceOn_jet_of_C2 hU hb hbInf hKU hconv

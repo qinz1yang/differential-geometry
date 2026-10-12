@@ -166,18 +166,18 @@ theorem hstepW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (le_max_left _ _).trans ((le_max_left _ _).trans (le_max_right _ _)),
       (le_max_right _ _).trans ((le_max_left _ _).trans (le_max_right _ _)), ?_⟩
     have := (le_max_right (max R₁ Rt) (a / 4)).trans (le_max_right (max R (2 * R₂ + 2)) _)
-    linarith
+    linarith only [this]
   obtain ⟨k', hkk', hmk', hk₁k', hktk'⟩ : ∃ k' : ℕ, k ≤ k' ∧ m ≤ k' ∧ k₁ ≤ k' ∧ kt ≤ k' :=
     ⟨max (max k m) (max k₁ kt), (le_max_left _ _).trans (le_max_left _ _),
       (le_max_right _ _).trans (le_max_left _ _),
       (le_max_left _ _).trans (le_max_right _ _), (le_max_right _ _).trans (le_max_right _ _)⟩
-  refine ⟨ε', R', k', hε'0, by linarith, hε'ε, hRR', hkk', max (max Tt (T₁ / 2)) (Tβ / 2), ?_⟩
+  refine ⟨ε', R', k', hε'0, lt_of_lt_of_le hR hRR', hε'ε, hRR', hkk', max (max Tt (T₁ / 2)) (Tβ / 2), ?_⟩
   intro t t₂ ht hTe ht₂ f hf
   have hTt' : Tt ≤ t := (le_max_left _ _).trans ((le_max_left _ _).trans hTe)
   have hT₁' : T₁ ≤ t₂ := by
-    have := (le_max_right Tt (T₁ / 2)).trans ((le_max_left _ (Tβ / 2)).trans hTe); linarith
+    have := (le_max_right Tt (T₁ / 2)).trans ((le_max_left _ (Tβ / 2)).trans hTe); linarith only [this, ht₂]
   have hTβ' : Tβ ≤ t₂ := by
-    have := (le_max_right (max Tt (T₁ / 2)) (Tβ / 2)).trans hTe; linarith
+    have := (le_max_right (max Tt (T₁ / 2)) (Tβ / 2)).trans hTe; linarith only [this, ht₂]
   have hβc := hTβ t₂ hTβ'
   have hβ0 : 0 < βw t₂ := hβw t₂
   have hβδ : βw t₂ ≤ δ := (lt_of_lt_of_le hβc (min_le_left _ _)).le
@@ -187,19 +187,19 @@ theorem hstepW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [one_div] at h1
     exact (lt_inv_comm₀ hL hβ0).2 h1
   have hmβ : (m : ℝ) ≤ (βw t₂)⁻¹ := by
-    have := (le_max_left (m : ℝ) (2 * R₂ + 2)).trans (le_max_left _ ρ); linarith
+    have := (le_max_left (m : ℝ) (2 * R₂ + 2)).trans (le_max_left _ ρ); linarith only [this, hLβ]
   have h2Rβ : 2 * R₂ + 2 ≤ (βw t₂)⁻¹ := by
-    have := (le_max_right (m : ℝ) (2 * R₂ + 2)).trans (le_max_left _ ρ); linarith
+    have := (le_max_right (m : ℝ) (2 * R₂ + 2)).trans (le_max_left _ ρ); linarith only [this, hLβ]
   have hρβ : ρ ≤ (βw t₂)⁻¹ := by
-    have := le_max_right (max (m : ℝ) (2 * R₂ + 2)) ρ; linarith
+    have := le_max_right (max (m : ℝ) (2 * R₂ + 2)) ρ; linarith only [this, hLβ]
   have hmceil : m ≤ ⌈(βw t₂)⁻¹⌉₊ := by exact_mod_cast hmβ.trans (Nat.le_ceil _)
-  have ht₂0 : 0 < t₂ := by linarith
+  have ht₂0 : 0 < t₂ := by linarith only [ht, ht₂]
   have hpos : 0 < t₂⁻¹ := inv_pos.2 ht₂0
-  have h1 : t₂ ∈ Icc t t₂ := ⟨by linarith, le_rfl⟩
+  have h1 : t₂ ∈ Icc t t₂ := ⟨by linarith only [ht, ht₂], le_rfl⟩
   obtain ⟨hqs, hqi, hqe⟩ := hf t₂ h1
   obtain ⟨φ, U', y₀, hU'b, hφs, hφe, hφg, hφy⟩ := hanc t₂ hT₁' (f t₂ h1) R' hR₁R' hqs hqi
     (fun k'' hk p hp => (hqe k'' (hk.trans hk₁k') p hp).trans_le hε'1)
-  have hR'0 : 0 ≤ R' := by linarith
+  have hR'0 : 0 ≤ R' := hR.le.trans hRR'
   obtain ⟨hqsU, hqemb⟩ := smoothedMap_embedding_S72 H (postMetric F.observation t₂) t₂⁻¹
     (f t₂ h1) id R' hR'0 contMDiff_id Function.bijective_id (fun p _ => rfl)
     (fun p _ => by
@@ -210,14 +210,14 @@ theorem hstepW_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hcore (scaleMetric t₂⁻¹ hpos (postMetric F.observation t₂))
       ⟨riemannianBallOf H.metric H.basepoint R', isOpen_riemannianBallOf_S61 H R'⟩ U' (f t₂ h1) φ y₀
       (riemannianBallOf_mono _ _ hR₂R')
-      ((riemannianBallOf_mono _ _ (by linarith)).trans hU'b)
+      ((riemannianBallOf_mono _ _ (by linarith only [h2Rβ])).trans hU'b)
       hqsU hqemb hφs hφe hφy.symm
       (fun j hj p hp => by
         rw [← ckErr_eq_scale_O19]
-        exact (hqe j (hj.trans hmk') p (riemannianBallOf_mono _ _ (by linarith) hp)).trans_le hε'δ)
+        exact (hqe j (hj.trans hmk') p (riemannianBallOf_mono _ _ (by linarith only [hR₂R', hR'0]) hp)).trans_le hε'δ)
       (fun j hj p hp => by
         rw [← ckErr_eq_scale_O19]
-        exact (hφg j (hj.trans hmceil) p (riemannianBallOf_mono _ _ (by linarith) hp)).trans_le hβδ)
+        exact (hφg j (hj.trans hmceil) p (riemannianBallOf_mono _ _ (by linarith only [h2Rβ]) hp)).trans_le hβδ)
   have hβi : 0 < (βw t₂)⁻¹ := inv_pos.2 hβ0
   obtain ⟨U, hU1, hU2, hU3, hU4⟩ := step_good_O54 H (postMetric F.observation t₂) t₂⁻¹ hpos e he
     he' hiso φ U' y₀ hβ0 hρ.le (by linarith) hey hU'b hφs hφe hφg
