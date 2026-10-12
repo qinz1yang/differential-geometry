@@ -205,43 +205,54 @@ theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))) := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ :=
-    lc88_boundary_collapse_packet_req_BCUSP1_IDX2 hσs hσs1 K hK A hA
-  refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hR⟩ := hR βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hR⟩ := hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5
-    i6 i7 i8 => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, hR⟩ := hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3
-    i4 i5 i6 i7 i8
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 => ?_⟩
-  obtain ⟨w₀, hw₀, hR⟩ := hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5
-  refine ⟨w₀, hw₀, fun w hw hww hwc b hb l1 l2 l3 l4 => ?_⟩
-  obtain ⟨b₀, hb₀, hR⟩ := hR w hw hww hwc b hb l1 l2 l3 l4
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 βd εN hβd hεN => ?_⟩
-  obtain ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', hR⟩ := hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 βd εN hβd
-    hεN
-  refine ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', fun T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W _ g B
-    hcoll hder => ?_⟩
-  obtain ⟨V, hTV, δ, hδ, hδδ', hev⟩ := hR T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B hcoll
-    hder
-  refine ⟨V, hTV, δ, hδ, hδδ', ?_⟩
-  have hw' : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
-  filter_upwards [hev] with n hn
-  obtain ⟨P, hP, hratio, ρ, hρpos, hsm, hlip, hlc, hcol, hcert, hrest⟩ := hn
-  have h1000 := cuspTolerance_le_thousandth_BCUSP1 (β 1) βd εN
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
-  refine ⟨P, hP, hratio, ρ, hρpos, hsm, hlip, hlc, hcol, hcert, ?_, ?_, ?_, ?_, hrest⟩
+  refine Exists.imp (fun δS => And.imp_right (fun hR => ?_))
+    (lc88_boundary_collapse_packet_req_BCUSP1_IDX2 hσs hσs1 K hK A hA)
+  refine Exists.imp (fun a₂ => And.imp_right (fun hR γ hγ hγ1 => ?_)) hR
+  refine Exists.imp (fun β₀ => And.imp_right (And.imp_right
+    (fun hR βc γc hβc hβγ hγc hγc1 => ?_))) (hR γ hγ hγ1)
+  refine Exists.imp (fun σ₀ => And.imp_right (fun hR => ?_))
+    (hR βc γc hβc hβγ hγc hγc1)
+  refine Exists.imp (fun Δ₀ => And.imp_right
+    (fun hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_)) hR
+  refine Exists.imp (fun τ₀ => And.imp_right (fun hR => ?_))
+    (hR β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ)
+  refine Exists.imp (fun bc₀ => And.imp_right
+    (fun hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5 i6 i7 i8 => ?_)) hR
+  refine Exists.imp (fun a₀ => Exists.imp (fun b₁ => And.imp_right (And.imp_right
+    (fun hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 => ?_))))
+    (hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5 i6 i7 i8)
+  refine Exists.imp (fun w₀ => And.imp_right
+    (fun hR w hw hww hwc b hb l1 l2 l3 l4 => ?_)) (hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5)
+  refine Exists.imp (fun b₀ => And.imp_right
+    (fun hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 βd εN hβd hεN => ?_))
+    (hR w hw hww hwc b hb l1 l2 l3 l4)
+  have h1000 := cuspTolerance_le_thousandth_BCUSP1 (β 1) βd εN
+  refine Exists.imp (fun εr => Exists.imp (fun δ' => Exists.imp (fun Λ' =>
+    And.imp_right (And.imp_right (And.imp_right (And.imp_right
+      (fun hR T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W _ g B hcoll hder => ?_)))))))
+    (hR β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 βd εN hβd hεN)
+  refine Exists.imp (fun V => And.imp_right (fun hR => ?_))
+    (hR T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B hcoll hder)
+  refine Exists.imp (fun δ => And.imp_right (And.imp_right (fun hev => ?_))) hR
+  filter_upwards [hev] with n hn
+  refine Exists.imp (fun P hP => ?_) hn
+  have hratio := hP.2.1
+  refine And.imp_right (And.imp_right (fun hR => ?_)) hP
+  refine Exists.imp (fun ρ hR => ?_) hR
+  refine Exists.imp (fun hρpos hR => ?_) hR
+  have hlip := hR.2.1
+  have hcert := hR.2.2.2.2.1
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (fun hrest => ?_))))) hR
+  refine ⟨?_, ?_, ?_, ?_, hrest⟩
   · -- B3
     intro L γd hL hβγ hγ1 hcond i q₀ hz2 hz98 h5 h95
     have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
     have hz96 : q₀.2.val 0 ≤ 96 := by
       have h := abs_lt.mp (P.height_contract i q₀ hq₀ hz2 hz98).1
-      linarith
-    have hrL : 0 < βd ^ 3 / (2000 * (1 + L)) := div_pos (pow_pos hβd 3) (by linarith)
+      linarith only [h.1, h95, h1000]
+    have hrL : 0 < βd ^ 3 / (2000 * (1 + L)) := div_pos (pow_pos hβd 3) (by linarith only [hL])
     have hρL : ρ ((P.cusp.collar i).toFun q₀) ≤ βd ^ 3 / (2000 * (1 + L)) :=
       (hcert _ hrL hcond i q₀ hz96).le
     exact (P.cusp_splitting_BCUSP1 hK1 h1000 i βd γd L (ρ ((P.cusp.collar i).toFun q₀)) q₀
@@ -254,7 +265,7 @@ theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
     have hN := cuspTolerance_le_norm_BCUSP1 (β 1) βd εN
     have hg := Real.sqrt_nonneg ((g n).inner ((P.cusp.collar i).toFun p) u u)
     refine (hNH.2.1 u).trans (mul_le_mul_of_nonneg_right ?_ hg)
-    linarith
+    linarith only [hN, hratio]
   · -- B4, Taylor
     intro H hH hcond i pa p hpa h19 h91 a c x₀ ℓ hℓ hℓH hc hgeo hspeed hpc
     have hR := hρpos ((P.cusp.collar i).toFun pa)
@@ -277,7 +288,7 @@ theorem lc88_boundary_collapse_packet_cusp_BCUSP1_IDX2
     have hrH := cuspPhysicalScale_mul_H_BCUSP1 hβd hL hH hϑ hc₃
     have hrT := cuspPhysicalScale_taylor_BCUSP1 hβd hL hH hϑ hc₃
     have hrE := cuspPhysicalScale_eps_BCUSP1 hβd hL hH hϑ hc₃
-    have hA : 0 < 12 * L + 1000 := by linarith
+    have hA : 0 < 12 * L + 1000 := by linarith only [hL]
     have h1 : ρ ((P.cusp.collar i).toFun q) * H ≤ cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ * H :=
       mul_le_mul_of_nonneg_right h.le hH.le
     have h2 : 2 * ρ ((P.cusp.collar i).toFun q) * (12 * L + 1000) ≤

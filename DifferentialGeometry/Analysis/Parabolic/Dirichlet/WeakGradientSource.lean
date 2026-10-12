@@ -308,6 +308,14 @@ private theorem ae_divergence_source_of_weak_derivatives
     simp only [hwp]
   exact hFdivFormula
 
+private theorem weak_gradient_source_integral_arithmetic
+    {l s b c m e d r f : ℝ}
+    (hcomm : l = s + b + c) (hsplit : s = m + e)
+    (hdiv : e = -d) (hlower : b = -r) (hsource : f = d + r - c) :
+    l = m - f := by
+  rw [hcomm, hsplit, hdiv, hlower, hsource]
+  ring
+
 theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_formula
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -524,7 +532,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
       simp only [f, sub_mul, add_mul]
       rw [integral_sub hsumint (hint _ hCorr), integral_add (hint _ (Lp.memLp Fdiv)) (hint _ (Lp.memLp Flower))]
     change (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) = _
-    linarith [hb, hsum', hdiv', hlower, hFeq]
+    exact weak_gradient_source_integral_arithmetic hb hsum' hdiv' hlower hFeq
   choose F hFormula hF using hex
   exact ⟨R, H, F, hR, hH, hHsym, hFormula, hF⟩
 
@@ -618,7 +626,7 @@ theorem IsWeakEvolutionSolution.weak_gradient_source_eq
     have h := hF φ hφ hφc hφs
     simp only [hHeq] at h
     have h' := hF' k φ hφ hφc hφs
-    linarith
+    exact sub_right_inj.mp (h.symm.trans h')
   simpa only [hReq, hHeq, hFeq] using hformula k
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet
