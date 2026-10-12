@@ -46,11 +46,8 @@ private lemma euclidPartial_sq_le_fderiv_sq
     (fderiv ℝ f y).le_opNorm em
   have h_abs : |euclidPartial (E := E) m f y| ≤ ‖fderiv ℝ f y‖ := by
     rw [h_value]
-    have h := h_opNorm
-    rw [h_norm_em, mul_one] at h
-    have : ‖fderiv ℝ f y em‖ = |fderiv ℝ f y em| := rfl
-    rw [this] at h
-    exact h
+    change ‖fderiv ℝ f y em‖ ≤ ‖fderiv ℝ f y‖
+    simpa only [h_norm_em, mul_one] using h_opNorm
   have h_sq : (euclidPartial (E := E) m f y) ^ 2 =
       |euclidPartial (E := E) m f y| ^ 2 := (sq_abs _).symm
   rw [h_sq]
@@ -675,11 +672,16 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
             exact mul_le_mul_of_nonneg_left h_cs h_nn
       _ = (cardI : ℝ) * (cardJ : ℝ) * B0 ^ 2 * S_raw := by ring
   have h_S_iter_le_BigSum : S_iter ≤ BigSum := by
-    rw [hBigSum_eq]; linarith [hS_fd_nn, hS_raw_nn]
+    rw [hBigSum_eq]
+    exact (le_add_of_nonneg_right hS_fd_nn : S_iter ≤ S_iter + S_fd).trans
+      (le_add_of_nonneg_right hS_raw_nn)
   have h_S_fd_le_BigSum : S_fd ≤ BigSum := by
-    rw [hBigSum_eq]; linarith [hS_iter_nn, hS_raw_nn]
+    rw [hBigSum_eq]
+    exact (le_add_of_nonneg_left hS_iter_nn : S_fd ≤ S_iter + S_fd).trans
+      (le_add_of_nonneg_right hS_raw_nn)
   have h_S_raw_le_BigSum : S_raw ≤ BigSum := by
-    rw [hBigSum_eq]; linarith [hS_iter_nn, hS_fd_nn]
+    rw [hBigSum_eq]
+    exact le_add_of_nonneg_left (add_nonneg hS_iter_nn hS_fd_nn)
   have h_Block2_BigSum : Block2 ^ 2 ≤ (n : ℝ) ^ 4 * B2 ^ 2 * BigSum := by
     have h_nn : 0 ≤ (n : ℝ) ^ 4 * B2 ^ 2 :=
       mul_nonneg (pow_nonneg (Nat.cast_nonneg n) 4) (sq_nonneg B2)
@@ -714,7 +716,7 @@ theorem rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
       (cardI : ℝ) * (cardJ : ℝ) * (n : ℝ) ^ 2 * B1 ^ 2 * BigSum +
       (cardI : ℝ) * (cardJ : ℝ) * B0 ^ 2 * BigSum := by ring
     rw [h_expand]
-    linarith
+    exact add_le_add (add_le_add h_Block2_BigSum h_Block1_BigSum) h_Block0_BigSum
   have h_final : lhs ^ 2 ≤
       3 * ((n : ℝ) ^ 4 * B2 ^ 2 +
         (cardI : ℝ) * (cardJ : ℝ) * (n : ℝ) ^ 2 * B1 ^ 2 +

@@ -62,11 +62,11 @@ theorem cfs24_kernel_CFSB (O : Cfs15StageOutput k Kj ε cw S T r P) (Q : Submodu
     ∀ (ψ : H → ℝ) (z : H), Q.starProjection z ∈ ball x (r x) → J z = 0 →
       J (adjustmentMap Q (fun y => Q.starProjection (O.ambient y)) ψ z) = 0 := by
   obtain ⟨h1, h2, h3, -, -⟩ := O.linear_kernel_BLOC hx J hZL
-  have hrx := O.radius_pos x hx
-  have hε := O.eps_pos
-  have h38 : 3 * ε⁻¹ * r x ≤ 8 * ε⁻¹ * r x := by
-    have : 0 < ε⁻¹ * r x := by positivity
-    nlinarith
+  have h38 : 3 * ε⁻¹ * r x ≤ 8 * ε⁻¹ * r x :=
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (by norm_num : (3 : ℝ) ≤ 8)
+        (inv_nonneg.mpr (le_of_lt O.eps_pos)))
+      (le_of_lt (O.radius_pos x hx))
   have hP : ∀ z ∈ ball x (r x), J (Q.starProjection (O.ambient z)) = 0 :=
     fun z hz => hJQ _ (h3 z hz)
   refine ⟨h1, fun w hw => h2 ⟨hw.1, ball_subset_ball h38 hw.2⟩, hP, fun ψ z hz hJz => ?_⟩

@@ -213,17 +213,16 @@ theorem hTRs_of_res_gate_TJ :
             ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
             ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
               (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
-  obtain ⟨ε₀, hε₀, hdrv⟩ := hTR_of_driver_gate_TJ.{u}
-  refine ⟨ε₀, hε₀, ?_⟩
+  refine Exists.imp (fun ε₀ => And.imp_right (fun hdrv => ?_))
+    hTR_of_driver_gate_TJ.{u}
   intro P g εP6 hle hεP6' hpk
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol ε C1 C2 Ctime
     hε hC1 hC2 hCt pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
   have hJ10 := hpk hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol hε hC1
     hC2 hCt pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
   have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
-    have := StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
-    linarith
+    linarith only [StandardCap.transitionEnd_pos]
   have hεs : ε ≤ εStrong_C12X.{u} := by rw [hε]; exact hs
   have hcw : εStrong_C12X.{u} ≤ crossingWindowNeckAccuracy.{u} := by
     unfold εStrong_C12X
@@ -275,18 +274,19 @@ theorem hTRs_of_res_gate_TJ :
   have hsep := conj1_of_recent_ceil_HTP (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) F records
     (fun x hx => (hpq x hx).2) hantiq hδ hrec
   refine ⟨hsep, fun Aseed hA T r hT hr => ?_⟩
-  obtain ⟨Kt, hKt, hfr'⟩ := hdrv F records hcan (hpacc ▸ hacc.trans (hle Γ Γf)) (hpord ▸ hord)
-    (hprad ▸ hte.trans_le hrad) hε0 (hεs.trans hcw) (hεs.trans hcn) (hεs.trans hcone) hC2' q₀
-    hanti hδ₀ recQ hrecQ hfineK hTD hsupA hsep₀ hJ10
-    Aseed hA T r hT hr
-  refine ⟨Kt, hKt, ?_⟩
+  refine Exists.imp (fun Kt => And.imp_right (fun hfr' => ?_))
+    (hdrv F records hcan (hpacc ▸ hacc.trans (hle Γ Γf)) (hpord ▸ hord)
+      (hprad ▸ hte.trans_le hrad) hε0 (hεs.trans hcw) (hεs.trans hcn) (hεs.trans hcone) hC2' q₀
+      hanti hδ₀ recQ hrecQ hfineK hTD hsupA hsep₀ hJ10
+      Aseed hA T r hT hr)
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvolG h2G hnrG seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ hceil i hi
   refine hfr' ind c hc Tn pT hTc aSeed haT hclock hone hsm hvolG h2G ?_ seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ ?_ i hi
   · intro k x hx1 hx2
-    have hxpos : 0 < x := by linarith [h2G k]
-    have h0 : 0 ≤ 4 * (c k * x) / 3 := by have := hc k; positivity
+    have hxpos : 0 < x := by linarith only [h2G k, hx1]
+    have h0 : 0 ≤ 4 * (c k * x) / 3 :=
+      div_nonneg (mul_nonneg (by norm_num) (mul_nonneg (hc k).le hxpos.le)) (by norm_num)
     rw [hdq _ h0]
     exact hnrG k x hx1 hx2
   · intro k

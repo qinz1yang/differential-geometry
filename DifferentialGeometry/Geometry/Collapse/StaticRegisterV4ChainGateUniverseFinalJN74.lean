@@ -58,7 +58,7 @@ theorem pbr02_certificate_final_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
                   ∃ g' : SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier,
                     SectionalBoundedBelow g' 0)) :=
   pbr02_certificate_atDR_FCW K hK A hA Wseq gseq hf hg
-    (closed_rowsAt_all_final_JN74 K (by omega))
+    (closed_rowsAt_all_final_JN74 K (Nat.le_trans (by decide : 5 ≤ 10) hK))
 
 /-- **The per-sequence closed binding on the same-source head**: on every closed standing sequence
 there is a tail `n` (the head's actual `n_good`) on which every member has a closed strong
@@ -72,7 +72,7 @@ theorem closedSeq_final_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hseq : ∀ m, (∀ p, curvatureRadius (g m) p ≠ ⊤) ∧
       closedCollapseHypotheses (W m) (g m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ N : ℕ, ∀ m : ℕ, N ≤ m → ∃ Dc : ClosedDecompositionCertificate (W m), Dc.cert.RimProduct :=
-  closedSeq_atDR_FCW K hK A hA (closed_rowsAt_all_final_JN74 K (by omega)) W g hseq
+  closedSeq_atDR_FCW K hK A hA (closed_rowsAt_all_final_JN74 K (Nat.le_trans (by decide : 5 ≤ 10) hK)) W g hseq
 
 /-- **PBR03, the closed static threshold, on the same-source head** (B:10277–10333, the
 nonnegative branch included, form (b)): there is `w₀ < ω₃` such that every closed connected member
@@ -89,7 +89,7 @@ theorem pbr03_threshold_final_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
         Nonempty (RawGraphPresentation W) ∨
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             SectionalBoundedBelow g' 0) :=
-  pbr03_threshold_atDR_FCW K hK A hA (closed_rowsAt_all_final_JN74 K (by omega))
+  pbr03_threshold_atDR_FCW K hK A hA (closed_rowsAt_all_final_JN74 K (Nat.le_trans (by decide : 5 ≤ 10) hK))
 
 /-- **FC44's closed binding on the same-source head** (B:9998–10024, B:10336): ONE strategy `T`
 (the head's), the register inhabited, the validity record, and at EVERY register `R` the stage part
@@ -153,7 +153,7 @@ theorem fc44_closed_binding_final_FCW (hK : 10 ≤ K) (A : ℝ → ℝ)
                 ∃ Rw : FC39RowsV2 (Wseq m) (BoundaryTori.empty (Wseq m)),
                   ClosedRowsLinkAtU74 S B (S.goodCut_OCL B N.strategy_below N.eps_lt) Rw :=
   fc44_closed_binding_atDR_FCW K hK A hA Wseq gseq hf hg
-    (closed_rowsAt_all_final_JN74 K (by omega))
+    (closed_rowsAt_all_final_JN74 K (Nat.le_trans (by decide : 5 ≤ 10) hK))
 
 end Gate
 

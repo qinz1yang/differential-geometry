@@ -177,21 +177,11 @@ theorem ratio_chain_CFSB (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (10000
       have : σ * ρ (sel x) / (5 / 3) = σ * (3 / 5 * ρ (sel x)) := by ring
       linarith
     exact le_of_mul_le_mul_left h6 hσ
-  have h7 := gafCloud_preimage_ratio_GAF4 L Z hΔ hΛ hsmall st sel hsel x hx p
-    (by rw [gafStageQ_starProjection_globalMap]; exact hpx)
-  have hsel' : ∀ w ∈ gafCloudEnlarged L Z st,
-      cgpProjMap L Z (gafStageTags L Z st) (Function.update sel y q w) = w := by
-    intro w hw
-    by_cases hwy : w = y
-    · subst hwy
-      rw [Function.update_self]
-      exact hqy
-    · rw [Function.update_of_ne hwy]
-      exact hsel w hw
-  have h8 := gafCloud_preimage_ratio_GAF4 L Z hΔ hΛ hsmall st (Function.update sel y q) hsel' y hy
-    (sel y) (by rw [gafStageQ_starProjection_globalMap]; exact hsel y hyT)
-  rw [Function.update_self] at h8
-  nlinarith
+  have h7 := (gafCloudEnlarged_two_preimages_CFSB L Z hΔ hΛ hsmall st x hxT p (sel x)
+    hpx (hsel x hxT)).1
+  have h8 := (gafCloudEnlarged_two_preimages_CFSB L Z hΔ hΛ hsmall st y hyT (sel y) q
+    (hsel y hyT) hqy).1
+  linarith only [h5, h7, h8]
 
 /-- The whole retained block of `π_st𝓔⁰(q)` vanishes where the cutoff vanishes. -/
 theorem projMap_block_eq_zero_CFSB (st : Fin 3) (i : CGPMarkerIndex L) (q : X)
@@ -286,55 +276,47 @@ theorem cfs28_row_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3) {p : 
     · have hu0 : u ∈ gafCloud P.toLocalChartFamily P.zero 0 := hu
       change w ∈ C.toChain.plane 0 u at hw
       rw [C.plane_eq.1] at hw
-      have hdef : C.planes₀.plane u = stagePlane_PLN C.planes₀.model C.planes₀.prune
-          C.planes₀.coord (C.planes₀.ref ⟨u, hu0⟩) (C.planes₀.pre ⟨u, hu0⟩) := by
-        simp only [StagePlaneData_PLN.plane, hu0, ↓reduceDIte]
-      rw [hdef] at hw
-      obtain ⟨h, rfl⟩ := hw
       obtain ⟨hb, -, hpu⟩ := C.planes₀.pre_spec ⟨u, hu0⟩
       have hle := hcore _ hpu (.inl (C.planes₀.ref ⟨u, hu0⟩)) hb
-      refine block_fderiv_eq_zero_of_zero_CFSB _ _ (fun v => ?_) _ h
-      change _ ≤ 1 / 2 * ρ (C.planes₀.ref ⟨u, hu0⟩).1 at hle
-      exact C.planes₀.small_block_zero _ i (by linarith) v
+      have hker := C.planes₀.small_block_plane hu0 i (by
+        change _ ≤ 1 / 2 * ρ (C.planes₀.ref ⟨u, hu0⟩).1 at hle
+        linarith only [hle])
+      have hzero := hker hw
+      change blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        (cgpMarkerTag P.toLocalChartFamily P.zero i) w = 0 at hzero
+      rw [blockProjCLM_apply_PLN] at hzero
+      exact hzero
     · have hu0 : u ∈ gafCloud P.toLocalChartFamily P.zero 1 := hu
       change w ∈ C.toChain.plane 1 u at hw
       rw [C.plane_eq.2.1] at hw
-      have hdef : C.planes₁.plane u = stagePlane_PLN C.planes₁.model C.planes₁.prune
-          C.planes₁.coord (C.planes₁.ref ⟨u, hu0⟩) (C.planes₁.pre ⟨u, hu0⟩) := by
-        simp only [StagePlaneData_PLN.plane, hu0, ↓reduceDIte]
-      rw [hdef] at hw
-      obtain ⟨h, rfl⟩ := hw
       obtain ⟨hb, -, -, hpu⟩ := C.planes₁.pre_spec ⟨u, hu0⟩
       have hle := hcore _ hpu (.inr (.inr (C.planes₁.ref ⟨u, hu0⟩))) hb
-      refine block_fderiv_eq_zero_of_zero_CFSB _ _ (fun v => ?_) _ h
-      rw [Function.comp_apply, C.planes₁.prune_eq, C.planes₁.model_eq,
-        ContinuousLinearMap.id_apply]
-      exact egpModel_smallBlock_CFSB P.toLocalChartFamily P.zero hΔ0 hΛ hLΛ _ _ _ i
-        (by
-          change _ ≤ 1 / 2 * ρ (C.planes₁.ref ⟨u, hu0⟩).1 at hle
-          have := hρ (C.planes₁.ref ⟨u, hu0⟩).1
-          linarith) v
+      have hker := C.planes₁.small_block_plane hΔ0 hΛ hLΛ hu0 i (by
+        change _ ≤ 1 / 2 * ρ (C.planes₁.ref ⟨u, hu0⟩).1 at hle
+        have hra := hρ (C.planes₁.ref ⟨u, hu0⟩).1
+        linarith only [hle, hra])
+      have hzero := hker hw
+      change blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        (cgpMarkerTag P.toLocalChartFamily P.zero i) w = 0 at hzero
+      rw [blockProjCLM_apply_PLN] at hzero
+      exact hzero
     · have hu0 : u ∈ gafCloud P.toLocalChartFamily P.zero 2 := hu
       change w ∈ C.toChain.plane 2 u at hw
       rw [C.plane_eq.2.2] at hw
-      have hdef : C.planes₂.plane u = stagePlane_PLN C.planes₂.model C.planes₂.prune
-          C.planes₂.coord (C.planes₂.ref ⟨u, hu0⟩) (C.planes₂.pre ⟨u, hu0⟩) := by
-        simp only [StagePlaneData_PLN.plane, hu0, ↓reduceDIte]
-      rw [hdef] at hw
-      obtain ⟨h, rfl⟩ := hw
       obtain ⟨hb, -, hpu⟩ := C.planes₂.pre_spec ⟨u, hu0⟩
       have hle := hcore _ hpu (.inr (.inl (C.planes₂.ref ⟨u, hu0⟩))) (by
         change _ ∈ ball (C.planes₂.ref ⟨u, hu0⟩).1 (1000000 * Δ * ρ (C.planes₂.ref ⟨u, hu0⟩).1)
         convert hb using 2
         norm_num)
-      refine block_fderiv_eq_zero_of_zero_CFSB _ _ (fun v => ?_) _ h
-      rw [Function.comp_apply, C.planes₂.prune_eq, C.planes₂.model_eq,
-        ContinuousLinearMap.id_apply]
-      exact sgpFull_smallBlock_CFSB P.toLocalChartFamily P.zero hΔ0 hΛ hLΛ _ _ _ _ _ i
-        (by
-          change _ ≤ 1 / 2 * ρ (C.planes₂.ref ⟨u, hu0⟩).1 at hle
-          have := hρ (C.planes₂.ref ⟨u, hu0⟩).1
-          linarith) v
+      have hker := C.planes₂.small_block_plane hΔ0 hΛ hLΛ hu0 i (by
+        change _ ≤ 1 / 2 * ρ (C.planes₂.ref ⟨u, hu0⟩).1 at hle
+        have hra := hρ (C.planes₂.ref ⟨u, hu0⟩).1
+        linarith only [hle, hra])
+      have hzero := hker hw
+      change blockProjCLM_PLN (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        (cgpMarkerTag P.toLocalChartFamily P.zero i) w = 0 at hzero
+      rw [blockProjCLM_apply_PLN] at hzero
+      exact hzero
 
 end Gaf02ChainE
 

@@ -265,7 +265,8 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_Cg_HFT
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
   subst hKF
   subst hKh
-  have hR : ∀ n, 0 < R n := fun n => lt_of_lt_of_le (by positivity) (hRn1 n)
+  have hR : ∀ n, 0 < R n := fun n =>
+    lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) (hRn1 n)
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRn1 (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hordE : ∀ᶠ n in atTop, 2 ≤ (q n).modelOrder :=
@@ -274,20 +275,21 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_Cg_HFT
     obtain ⟨N, hN⟩ := exists_nat_gt (StandardCap.transitionEnd + 10)
     filter_upwards [eventually_ge_atTop N] with n hn
     have hNn : (N : ℝ) ≤ n := by exact_mod_cast hn
-    linarith [hrad n]
+    linarith only [hN, hNn, hrad n]
   have hacc_ev : ∀ ε₀ : ℝ, 0 < ε₀ → ∀ᶠ n in atTop, (q n).modelAccuracy ≤ ε₀ := by
     intro ε₀ hε₀
     obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε₀
     filter_upwards [eventually_ge_atTop N] with n hn
     have hNn : (N : ℝ) + 1 ≤ (n : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right hn 1
     have h1 : 1 / ((n : ℝ) + 1) ≤ 1 / ((N : ℝ) + 1) :=
-      one_div_le_one_div_of_le (by positivity) hNn
-    linarith [hacc n]
+      one_div_le_one_div_of_le
+        (add_pos_of_nonneg_of_pos (Nat.cast_nonneg N) zero_lt_one) hNn
+    exact (hacc n).trans (h1.trans hN.le)
   have hT₀' : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (ts n : ℝ) - B / R n := by
     intro B
     filter_upwards [hT₀ (max B 1) (lt_of_lt_of_le one_pos (le_max_right B 1))] with n hn
     have hBR : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left B 1) (hR n).le
-    linarith
+    exact hn.trans (sub_le_sub_left hBR (ts n : ℝ))
   obtain ⟨ε₁, hε₁, hQC⟩ := hdistQC_anyPos_eventually_P6DP4C2.{u}
   have hdistQC := hQC (fun n => (F.tower.history (ind n)).rescale_P6N (c n) (hc n)) ts ys R r
     (fun n => L n / 4) Tn aSeed haT hsT has p seedTrace hhalf htime
@@ -296,7 +298,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_Cg_HFT
     (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records_P6HI F records ind c hc n) q T₀
     recordsK (Filter.Eventually.of_forall hcanK) (hacc_ev ε₁ hε₁) hordE hradE hsep hT₀
   have hb := ObservedHistory.hbcadC_final_of_guarded2_HF (Cg := Cg)
-    (pF := fun n => pF.rescale_P6N (c n) (hc n)) (p := q) (Q := Q) hεle hκU hphi (by linarith)
+    (pF := fun n => pF.rescale_P6N (c n) (hc n)) (p := q) (Q := Q) hεle hκU hphi (by linarith only [hCg])
     hG (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF _ rfl ts ys R hR hRn1 hT₀' Tn aSeed haT
     hsT has p seedTrace L hL hwin ρV hρV hdistQC hC2 r hgood hroom hdistσ hκR hκRF
@@ -547,7 +549,7 @@ theorem forall_subseq_depthExtendable_of_guarded2_Cg_HFT
   subst hKh
   have hφn : ∀ n, n ≤ φ n := hφ.id_le
   have hφt : Tendsto φ atTop atTop := hφ.tendsto_atTop
-  obtain ⟨ψ, hψ, hD⟩ := exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_Cg_HFT hCg
+  exact exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2_Cg_HFT hCg
     (Q := fun n => Q (φ n)) (G := fun n => G (φ n)) (a₀ := fun n => a₀ (φ n))
     F (fun n => ind (φ n)) (fun n => c (φ n)) (fun n => hc (φ n)) _ rfl _
     (fun n => ts (φ n)) (fun n => ys (φ n)) (fun n => R (φ n))
@@ -581,7 +583,6 @@ theorem forall_subseq_depthExtendable_of_guarded2_Cg_HFT
     (hφt.eventually hκRF) hrX (fun n => hsmallX (φ n)) (fun n => hclockX (φ n))
     (fun n => hRa (φ n)) (fun n => T₀X (φ n)) (fun n => hT₀X (φ n)) (fun n => hOldX (φ n))
     (fun n => hdfin (φ n))
-  exact ⟨ψ, hψ, fun T hT => hD T hT⟩
 
 /-- consumer：J8 取 `Cg := 8` 时两件孪生可实例化。 -/
 example : True := by

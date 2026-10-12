@@ -65,17 +65,32 @@ namespace ClosedRegisterV4
 
 variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
 
+private lemma qe_le_thousandth_of_theta_bounds_RNUM {q θ : ℝ}
+    (hq : q < θ ^ 2 / 10 ^ 8) (hθ : θ < 1 / 100) (hθ0 : 0 < θ) :
+    q ≤ 1 / 1000 := by
+  have hsq : θ ^ 2 / 10 ^ 8 ≤ 1 / 1000 := by
+    rw [div_le_iff₀ (by norm_num)]
+    nlinarith only [hθ, hθ0]
+  exact hq.le.trans hsq
+
+private lemma b_mul_le_of_scaled_cap_RNUM {b b' Δ : ℝ}
+    (hΔ : 0 < Δ) (hb : b < 1 / 10 ^ 5 * b')
+    (hb' : b' ≤ 1 / (10 ^ 6 * Δ)) : b * (1000 * Δ) ≤ 1 := by
+  have hb2 : b < 1 / 10 ^ 5 * (1 / (10 ^ 6 * Δ)) :=
+    hb.trans_le (mul_le_mul_of_nonneg_left hb' (by norm_num))
+  have e : 1 / 10 ^ 5 * (1 / (10 ^ 6 * Δ)) * (1000 * Δ) = 1 / 10 ^ 8 := by
+    field_simp [ne_of_gt hΔ]
+    norm_num
+  have h := mul_lt_mul_of_pos_right hb2 (by positivity : 0 < 1000 * Δ)
+  rw [e] at h
+  exact h.le.trans (by norm_num)
+
 /-- `σ_c = q_e ≤ 1/1000` at every register (PR14: `q_e < θ_e²/10⁸`, `θ_e < 1/100`). -/
 theorem qe_le_thousandth_RNUM (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
     R.later.err.co.qe ≤ 1 / 1000 := by
-  have h1 : R.later.err.co.qe < R.later.circle.θe ^ 2 / 10 ^ 8 :=
-    R.later.qe_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
-  have h2 := R.later.θe_lt_hundredth_VAL6
-  have h3 := R.later.θe_pos
-  have h4 : R.later.circle.θe ^ 2 / 10 ^ 8 ≤ 1 / 1000 := by
-    rw [div_le_iff₀ (by norm_num)]
-    nlinarith
-  linarith
+  exact qe_le_thousandth_of_theta_bounds_RNUM
+    (R.later.qe_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _)))
+    R.later.θe_lt_hundredth_VAL6 R.later.θe_pos
 
 /-- `b · (1000 Δ) ≤ 1` at a register below the complete strategy (LFR29.1's cap:
 `b < 10⁻⁵ b'`, `b' < W(Δ, τ) ≤ 1/(10⁶ Δ)`). -/
@@ -83,30 +98,23 @@ theorem b_mul_le_RNUM
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
     R.later.split.b * (1000 * R.later.excl.Δ) ≤ 1 := by
-  obtain ⟨-, hlf, -, -⟩ := hT.complete_caps_V4C
-  obtain ⟨⟨-, hb'W, -, -⟩, -, -, -, hb⟩ := R.lfr29_numeric_of_below_V4C hlf
-  have hΔ := R.later.Δ_pos_VAL6
+  have hlf := hT.complete_caps_V4C.2.1
+  have hnum := R.lfr29_numeric_of_below_V4C hlf
+  have hb'W := hnum.1.2.1
+  have hb := hnum.2.2.2.2
   have hW : lfr29WV4C R.later.excl.Δ R.later.err.bd.τ ≤ 1 / (10 ^ 6 * R.later.excl.Δ) :=
     (min_le_left _ _).trans (min_le_right _ _)
   have hb1 : R.later.split.b < 1 / 10 ^ 5 * R.later.err.wk.b' :=
     hb.trans_le (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans (min_le_left _ _))
       (by norm_num))
-  have hb2 : R.later.split.b < 1 / 10 ^ 5 * (1 / (10 ^ 6 * R.later.excl.Δ)) :=
-    hb1.trans_le (mul_le_mul_of_nonneg_left (hb'W.le.trans hW) (by norm_num))
-  have e : 1 / 10 ^ 5 * (1 / (10 ^ 6 * R.later.excl.Δ)) * (1000 * R.later.excl.Δ) =
-      1 / 10 ^ 8 := by
-    field_simp
-    norm_num
-  have h := mul_lt_mul_of_pos_right hb2 (by positivity : 0 < 1000 * R.later.excl.Δ)
-  rw [e] at h
-  linarith
+  exact b_mul_le_of_scaled_cap_RNUM R.later.Δ_pos_VAL6 hb1 (hb'W.le.trans hW)
 
 /-- `β₂ ≤ 10⁻⁷` at a register below the complete strategy (Gram request). -/
 theorem beta_two_le_RNUM
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) : R.β 2 ≤ 1 / 10000000 := by
-  obtain ⟨-, -, hgram, -⟩ := hT.complete_caps_V4C
-  obtain ⟨-, -, -, h⟩ := R.gram_request_of_below_V4C hgram
+  have hgram := hT.complete_caps_V4C.2.2.1
+  have h := (R.gram_request_of_below_V4C hgram).2.2.2
   norm_num at h ⊢
   exact h
 
@@ -115,9 +123,12 @@ theorem gamma_add_beta_lt_RNUM
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
     R.later.circle.γ + R.β 2 < 1 / 10 := by
-  obtain ⟨-, -, hgram, -⟩ := hT.complete_caps_V4C
-  obtain ⟨hγ0, hγ1, h2, -⟩ := R.gram_request_of_below_V4C hgram
-  linarith
+  have hgram := hT.complete_caps_V4C.2.2.1
+  have hnum := R.gram_request_of_below_V4C hgram
+  have hγ0 := hnum.1
+  have hγ1 := hnum.2.1
+  have h2 := hnum.2.2.1
+  linarith only [hγ0, hγ1, h2]
 
 end ClosedRegisterV4
 
