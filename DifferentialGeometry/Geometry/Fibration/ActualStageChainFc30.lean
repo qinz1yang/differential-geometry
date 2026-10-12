@@ -123,17 +123,37 @@ theorem fc30_row_chain_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∀ st, IsOpen (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (S st * ρ (C.sel st x))) ∧
       ContDiffOn ℝ ∞ (C.slot st).map
         (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (S st * ρ (C.sel st x))) := by
-  obtain ⟨⟨a1, a2, a3, a4, a5⟩, ⟨b1, b2, b3, b4, b5⟩, c1, c2, c3, c4, c5⟩ := C.cutoff_bindings
-  refine ⟨⟨a1, a2, a3, fun p hp => ⟨a4 p hp, ?_⟩, a5⟩,
-    ⟨isOpen_lt continuous_const (gafScaleMarker P.toLocalChartFamily P.zero).continuous, b1, b2,
-      b3, fun p hp => ⟨b4 p hp, ?_⟩, b5⟩,
-    ⟨c1, c2, c3, fun p hp => ⟨c4 p hp, ?_⟩, c5⟩, C.tube_open_smooth_G47⟩
-  · obtain ⟨hx, hb⟩ := (C.stage_input_mem_tube p).1 hp
-    exact mem_biUnion hx hb
-  · obtain ⟨hx, hb⟩ := (C.stage_input_mem_tube p).2.1 hp
-    exact mem_biUnion hx hb
-  · obtain ⟨hx, hb⟩ := (C.stage_input_mem_tube p).2.2 hp
-    exact mem_biUnion hx hb
+  have bindings := C.cutoff_bindings
+  refine ⟨?_, ⟨isOpen_lt continuous_const
+    (gafScaleMarker P.toLocalChartFamily P.zero).continuous, ?_⟩, ?_,
+    C.tube_open_smooth_G47⟩
+  · refine And.imp_right ?_ bindings.1
+    intro tail
+    refine And.imp_right ?_ tail
+    intro tail
+    refine And.imp_right ?_ tail
+    intro tail
+    refine ⟨fun p hp => ⟨tail.1 p hp, ?_⟩, tail.2⟩
+    have ht := (C.stage_input_mem_tube p).1 hp
+    exact mem_biUnion ht.1 ht.2
+  · refine And.imp_right ?_ bindings.2.1
+    intro tail
+    refine And.imp_right ?_ tail
+    intro tail
+    refine And.imp_right ?_ tail
+    intro tail
+    refine ⟨fun p hp => ⟨tail.1 p hp, ?_⟩, tail.2⟩
+    have ht := (C.stage_input_mem_tube p).2.1 hp
+    exact mem_biUnion ht.1 ht.2
+  · refine And.imp_right ?_ bindings.2.2
+    intro tail
+    refine And.imp_right ?_ tail
+    intro tail
+    refine And.imp_right ?_ tail
+    intro tail
+    refine ⟨fun p hp => ⟨tail.1 p hp, ?_⟩, tail.2⟩
+    have ht := (C.stage_input_mem_tube p).2.2 hp
+    exact mem_biUnion ht.1 ht.2
 
 end Gaf02Chain
 
@@ -156,20 +176,18 @@ theorem fc30_final_family_chain_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 
         ∃ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
           (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.g₂ p) ∈
             ball x (S 2 * ρ (C.sel 2 x))) := by
-  obtain ⟨-, ⟨-, -, -, -, h2, h2d⟩, ⟨-, -, -, h3, h3d⟩, -⟩ := C.fc30_row_chain_G47
+  have bindings := C.cutoff_bindings
   have ht : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
-  have e1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • C.g₁ p =
-      C.g₁ p := by
-    rw [sub_self, zero_smul, zero_add, one_smul]
-  have e2 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • C.g₂ p =
-      C.g₂ p := by
-    rw [sub_self, zero_smul, zero_add, one_smul]
   refine ⟨?_, ?_, fun hp => ?_, fun hp => ?_⟩
-  · have h := (h2d p 1 ht).2
-    rwa [e1] at h
-  · have h := h3d p 1 ht
-    rwa [e2] at h
-  · simpa only [mem_iUnion, exists_prop] using (h2 p hp).2
-  · simpa only [mem_iUnion, exists_prop] using (h3 p hp).2
+  · simpa only [sub_self, zero_smul, zero_add, one_smul] using
+      (bindings.2.1.2.2.2.2 p 1 ht).2
+  · simpa only [sub_self, zero_smul, zero_add, one_smul] using
+      bindings.2.2.2.2.2.2 p 1 ht
+  · have h := (C.stage_input_mem_tube p).2.1 hp
+    exact ⟨(gafStageQ P.toLocalChartFamily P.zero 1).starProjection
+      (cgpGlobalMap P.toLocalChartFamily P.zero p), h.1, h.2⟩
+  · have h := (C.stage_input_mem_tube p).2.2 hp
+    exact ⟨(gafStageQ P.toLocalChartFamily P.zero 2).starProjection
+      (cgpGlobalMap P.toLocalChartFamily P.zero p), h.1, h.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

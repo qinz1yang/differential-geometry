@@ -207,9 +207,16 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_source_dual
                 (hΩ₀Ω.trans (subset_closure.trans hΩs)) j v p.2 ∂ν := by
   intro μ ν ρ σ r A U V
   classical
-  obtain ⟨R, H, F, hR, hH, hHsym, hF, hfixed⟩ :=
-    hu.exists_lp_weak_gradient_equation_fixed_density hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
-  refine ⟨R, H, F, hR, hH, hHsym, hF, hfixed, ?_⟩
+  refine Exists.imp ?_
+    (hu.exists_lp_weak_gradient_equation_fixed_density hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω)
+  intro R hRH
+  refine Exists.imp ?_ hRH
+  intro H hHF
+  refine Exists.imp ?_ hHF
+  intro F hprops
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))) hprops
+  intro hfixed
+  refine ⟨hfixed, ?_⟩
   intro C Q B
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
@@ -363,11 +370,20 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
                 (hΩ₀Ω.trans (subset_closure.trans hΩs)) j v p.2 ∂ν := by
   intro μ ν ρ σ r A U V
   classical
-  obtain ⟨R, H, F, hR, hH, hHsym, hF, hfixed, hsource⟩ :=
-    hu.exists_lp_cutoff_gradient_source_dual hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω hη
-  refine ⟨R, H, F, hR, hH, hHsym, hF, hfixed, ?_⟩
+  refine Exists.imp ?_
+    (hu.exists_lp_cutoff_gradient_source_dual hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω hη)
+  intro R hRH
+  refine Exists.imp ?_ hRH
+  intro H hHF
+  refine Exists.imp ?_ hHF
+  intro F hprops
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))) hprops
+  intro hfixed_source
+  refine ⟨hfixed_source.1, ?_⟩
   intro C Q B
-  obtain ⟨hQ, hB, hdual⟩ := hsource
+  refine And.imp_right (And.imp_right ?_) hfixed_source.2
+  intro hdual
+  have hfixed := hfixed_source.1
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
     subset_closure.trans (hΩs.trans (image_mono interior_subset))
@@ -415,7 +431,7 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
       (0, EuclideanSpace.single j 1)) ∞ ν :=
     hlift _ (((hηall.div hrall hrne).fderiv_of_isOpen (m := (⊤ : ℕ∞)) (D.regular_isOpen.prod hΩ)
       (by simp)).clm_apply contDiffOn_const).continuousOn
-  refine ⟨hQ, hB, ?_, ?_⟩
+  refine ⟨?_, hdual⟩
   · intro k φ hφ hφc hφs
     let : IsFiniteMeasure (volume.restrict Ω₀) := by
       refine ⟨?_⟩
@@ -478,6 +494,5 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
       simp only [P, B, Finset.sum_mul]
       rw [Finset.sum_comm]
     simpa only [hQeq, hBeq] using he
-  · exact hdual
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

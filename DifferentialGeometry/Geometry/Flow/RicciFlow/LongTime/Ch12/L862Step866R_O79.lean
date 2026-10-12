@@ -192,7 +192,7 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
               (κ * r) (τ₂ * r ^ 2) (K * (r ^ 2)⁻¹))) := by
   intro ε hε hε2
   have hω : 0 < euclideanUnitBallVolume 3 := euclideanUnitBallVolume_pos 3
-  have hw : 0 < (1 - ε) * euclideanUnitBallVolume 3 := mul_pos (by linarith) hω
+  have hw : 0 < (1 - ε) * euclideanUnitBallVolume 3 := mul_pos (by linarith only [hε2]) hω
   obtain ⟨τ₈₂, M, hτ₈₂, hτ₈₂1, hM, hvolR, himpR⟩ := hKL82R _ hw
   obtain ⟨θ, hθ, hθ4, hsel⟩ := child_select_O57.{u} hw hε
   obtain ⟨Phi, hPhi, hpinch⟩ := pinching_prefix_O37 Hp
@@ -200,8 +200,8 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
   have hθ2 : θ ^ 2 ≤ 1 / 16 := by
     have := pow_le_pow_left₀ hθ.le hθ4 2
     norm_num at this ⊢
-    linarith
-  refine ⟨θ, min (τ₈₂ / 2 / 8) (Real.log 2 / (36 * M)), hθ, by linarith,
+    exact this
+  refine ⟨θ, min (τ₈₂ / 2 / 8) (Real.log 2 / (36 * M)), hθ, by linarith only [hθ4],
     lt_min (by positivity) (by positivity), ?_⟩
   intro τ₁ τ₂ hτ₁ hτ₁6 hτ₂ hτ₂6
   obtain ⟨hτ₁D, -⟩ := le_min_iff.mp hτ₁6
@@ -211,17 +211,17 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
   refine ⟨max (max 200 (2 * M)) (max (10 / τ₁) (10 / τ₂)), hK6, fun K hKK => ?_⟩
   have hK : 0 < K := lt_of_lt_of_le hK6 hKK
   have hMK : M ≤ K :=
-    le_trans (by linarith) (((le_max_right 200 (2 * M)).trans (le_max_left _ _)).trans hKK)
+    le_trans (by linarith only [hM]) (((le_max_right 200 (2 * M)).trans (le_max_left _ _)).trans hKK)
   refine ⟨1 / 40, by norm_num, fun κ hκ hκb => ?_⟩
   obtain ⟨σc, ℓc, wst, hσc, hσc1, hℓc, hℓcτ, hwst, hSeed1⟩ :=
     hSeed ε K κ τ₁ τ₂ hε hε2 hK hκ hτ₁ hτ₂
-  have hθ1 : θ ≤ 1 := by linarith
+  have hθ1 : θ ≤ 1 := by linarith only [hθ4]
   obtain ⟨Bu, c, C₀, b₀, T₀, -, hc, hcℓ, hC₀, hb₀, -, hU1⟩ :=
     hUR (σc * θ) (ℓc * θ ^ 2) wst (mul_pos hσc hθ) ((mul_le_of_le_one_right hσc.le hθ1).trans hσc1)
       (by positivity) hwst
   have hcτ₁ : c ≤ τ₁ := hcℓ.trans
-    ((mul_le_of_le_one_right hℓc.le (by nlinarith)).trans hℓcτ)
-  refine ⟨C₀, τ₁ + τ₂ + 2, hC₀, by linarith, fun C hC Λ hΛ => ?_⟩
+    ((mul_le_of_le_one_right hℓc.le (by linarith only [hθ2])).trans hℓcτ)
+  refine ⟨C₀, τ₁ + τ₂ + 2, hC₀, by linarith only, fun C hC Λ hΛ => ?_⟩
   refine ⟨min b₀ (1 / 2), lt_min hb₀ (by norm_num), fun b hb hb6 => ?_⟩
   obtain ⟨hba, hbb⟩ : b ≤ b₀ ∧ b ≤ 1 / 2 := le_min_iff.mp hb6
   refine ⟨T₀, fun T hT0 => ?_⟩
@@ -234,13 +234,13 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
     have hb2 : b ^ 2 ≤ 1 / 4 := by
       have := pow_le_pow_left₀ hb.le hbb 2
       norm_num at this ⊢
-      linarith
+      exact this
     have hb2u : b ^ 2 * u ≤ 1 / 4 * u := mul_le_mul_of_nonneg_right hb2 hu0
-    linarith
-  have hru : r ^ 2 < u := by linarith [hreg.1]
-  have hΛ2 : 2 ≤ Λ := by linarith
+    linarith only [h1, hb2u]
+  have hru : r ^ 2 < u := by linarith only [hr2u, hreg.1]
+  have hΛ2 : 2 ≤ Λ := by linarith only [hΛ, hτ₁, hτ₂]
   have hΛr : 2 * r ^ 2 ≤ Λ * r ^ 2 := mul_le_mul_of_nonneg_right hΛ2 hr2.le
-  have hΛr0 : 0 ≤ Λ * r ^ 2 := by linarith
+  have hΛr0 : 0 ≤ Λ * r ^ 2 := by linarith only [hΛr, hr2]
   have hfin : (F.observation.eventTimes ∩ Ioc 0 (u : ℝ)).Finite := by
     rw [F.observation.eventTimes_inter u hu0]
     exact ObservedHistory.eventTimes_finite _
@@ -250,8 +250,8 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
         ((sliceTowerHistory_CX2 s).activeStage u) u) x (r / 4) :=
     (ENNReal.ofReal_le_ofReal (by
       have : 0 ≤ (1 - ε) * euclideanUnitBallVolume 3 * (r / 4) ^ 3 := by positivity
-      linarith)).trans
-      (hvol x (mem_ball_self_O12 _ x hr) (r / 4) (by positivity) (by linarith))
+      linarith only [this])).trans
+      (hvol x (mem_ball_self_O12 _ x hr) (r / 4) (by positivity) (by linarith only [hr]))
   -- depth reach on `Reg_O77` (τ' := τ₈₂) to the fixed depth `D := τ₈₂/2`
   obtain ⟨a, hau, X, ha, hReg⟩ :=
     @depth_reach_R_O77 ((1 - ε) * euclideanUnitBallVolume 3) τ₈₂ hτ₈₂ hτ₈₂1
@@ -271,13 +271,13 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
             mul_le_mul_of_nonneg_left hθ2 hΛr0
           have e : Λ * (θ * r) ^ 2 = Λ * r ^ 2 * θ ^ 2 := by ring
           rw [e]
-          linarith
+          linarith only [h1, hlow, hΛr, hΛr0]
         have hθu : θ * Real.sqrt u ≤ Real.sqrt a := by
           have e : Real.sqrt (θ ^ 2 * u) = θ * Real.sqrt u := by
             rw [Real.sqrt_mul (sq_nonneg θ), Real.sqrt_sq hθ.le]
           rw [← e]
           apply Real.sqrt_le_sqrt
-          linarith [mul_le_mul_of_nonneg_right hθ2 hu0]
+          linarith only [mul_le_mul_of_nonneg_right hθ2 hu0, hlow, hr2u, hu0]
         have hbs : θ * r ≤ b * Real.sqrt a :=
           calc θ * r ≤ θ * (b * Real.sqrt u) := mul_le_mul_of_nonneg_left hrb hθ.le
             _ = b * (θ * Real.sqrt u) := by ring
@@ -292,38 +292,46 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
           have hcr : c * r ^ 2 ≤ τ₁ * r ^ 2 := mul_le_mul_of_nonneg_right hcτ₁ hr2.le
           have hau' : (a : ℝ) ≤ u := hau
           have hΛτ : (τ₁ + 1) * r ^ 2 ≤ Λ * r ^ 2 :=
-            mul_le_mul_of_nonneg_right (by linarith) hr2.le
+            mul_le_mul_of_nonneg_right (by linarith only [hΛ, hτ₂]) hr2.le
           have hi1 := hi.1
           have hi' : (F.tower.history m).time i.succ ∈ Icc ((u : ℝ) - Λ * r ^ 2) u :=
-            ⟨by linarith, hi.2.trans hau'⟩
+            ⟨by linarith only [hi1, hlow, hcr, hΛτ], hi.2.trans hau'⟩
           have hn := (Hp.records m i).nominal_pos h
           have hg := hguard m i hi' h
           have hCn := mul_le_mul_of_nonneg_right hC hn.le
-          linarith
-        obtain ⟨ae, haa, Z, hae, hReg', -⟩ :=
-          hU1 s u (hT0.trans hTu) hus x r hr
+          exact hCn.trans hg
+        exact Exists.imp
+          (fun (ae : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon) => Exists.imp
+            (fun (haa : ae ≤ a) => Exists.imp
+              (fun (_Z : BackwardPointTrace (sliceTowerHistory_CX2 s)
+                  ((sliceTowerHistory_CX2 s).activeStage ae) ((sliceTowerHistory_CX2 s).activeStage a)
+                  ((sliceTowerHistory_CX2 s).activeStage_mono haa)
+                  (X.point ((sliceTowerHistory_CX2 s).activeStage a) le_rfl
+                    ((sliceTowerHistory_CX2 s).activeStage_mono hau))) =>
+                And.imp_right And.left)))
+          (hU1 s u (hT0.trans hTu) hus x r hr
             (hrb.trans (mul_le_mul_of_nonneg_right hba (Real.sqrt_nonneg _))) a hau X hlow hcut
-            hRegA y (riemannianBallOf_mono _ _ (by linarith) hy)
+            hRegA y (riemannianBallOf_mono _ _ (by linarith only [hr]) hy)
             ⟨a', ha', Y, by rw [ha'eq]; ring, fun w haw hwa => by
-              rw [mul_assoc σc θ r]; exact hY w haw hwa⟩
-        exact ⟨ae, haa, Z, hae, hReg'⟩) (τ₈₂ / 2) (by positivity) (by linarith)
+              rw [mul_assoc σc θ r]; exact hY w haw hwa⟩))
+      (τ₈₂ / 2) (by positivity) (by linarith only [hτ₈₂])
   -- regional KL82: the improved region `[u − D r²/2, u] × B(X v, r/4)`
   have himp := himpR (sliceTowerHistory_CX2 s) u x r a hau X hr ha hReg hvolr
   have hDr : 0 ≤ τ₈₂ / 2 * r ^ 2 / 2 := by positivity
-  have ha₁0 : (a : ℝ) ≤ (u : ℝ) - τ₈₂ / 2 * r ^ 2 / 2 := by rw [ha]; linarith
+  have ha₁0 : (a : ℝ) ≤ (u : ℝ) - τ₈₂ / 2 * r ^ 2 / 2 := by rw [ha]; linarith only [hDr]
   let a₁ : Icc (0 : ℝ) (sliceTowerHistory_CX2 s).horizon :=
     ⟨(u : ℝ) - τ₈₂ / 2 * r ^ 2 / 2, a.2.1.trans ha₁0, (sub_le_self _ hDr).trans u.2.2⟩
   have haa₁ : a ≤ a₁ := ha₁0
   have ha₁u : a₁ ≤ u := show (u : ℝ) - τ₈₂ / 2 * r ^ 2 / 2 ≤ u from sub_le_self _ hDr
   have hlog : 36 * M * τ₂ ≤ Real.log 2 := by
     have h1 := (le_div_iff₀ (by positivity : (0 : ℝ) < 36 * M)).mp hτ₂M
-    linarith
+    linarith only [h1]
   have hwin1 : (a₁ : ℝ) + (τ₁ + τ₂) * r ^ 2 ≤ u := by
     have h1 : τ₁ * r ^ 2 ≤ τ₈₂ / 2 / 8 * r ^ 2 := mul_le_mul_of_nonneg_right hτ₁D hr2.le
     have h2 : τ₂ * r ^ 2 ≤ τ₈₂ / 2 / 8 * r ^ 2 := mul_le_mul_of_nonneg_right hτ₂D hr2.le
     have h3 : 0 ≤ τ₈₂ * r ^ 2 := by positivity
     change (u : ℝ) - τ₈₂ / 2 * r ^ 2 / 2 + (τ₁ + τ₂) * r ^ 2 ≤ u
-    nlinarith
+    nlinarith only [h1, h2, h3]
   exact good_of_improved_R_O79 (sliceTowerHistory_CX2 s) ha₁u
     (X.restrictFirst ((sliceTowerHistory_CX2 s).activeStage_mono haa₁)
       ((sliceTowerHistory_CX2 s).activeStage_mono ha₁u))
@@ -332,6 +340,6 @@ theorem step866_v3_of_contracts_R_O79 {P : OrientedThreeStage.{u}} {g : P.Metric
     (fun i hf hl => by
       obtain ⟨_, _, hball, _⟩ := hReg.2.2 i
         (((sliceTowerHistory_CX2 s).activeStage_mono haa₁).trans hf) hl
-      exact (riemannianBallOf_mono _ _ (by linarith) ).trans hball)
+      exact (riemannianBallOf_mono _ _ (by linarith only [hr]) ).trans hball)
 
 end GC.LongTime.Ch12

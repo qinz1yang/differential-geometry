@@ -70,16 +70,18 @@ theorem fdc04_row_at_OCL_FD4 (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) 
       (S.goodCut_D₃_bdry_OCL B hT hεr) hK (S.goodCut_hcpt_OCL B hT hεr Htail)) ∧
     CutCoverFacts74 (S.closedStagesAt_OCL B hT hεr A (S.zsp02SmoothExit74 hεr)).A
       (S.closedStagesAt_OCL B hT hεr A (S.zsp02SmoothExit74 hεr)).cut :=
+  let hE := R.edpE_numerics_RGC hT hNb hcw
+  let hSlim := S.chain.slimDomains_spec_OCL hεr
   ⟨S.chain.fdc04_row_FD4 A hεr R.two_le_Δ_EDP23
-      (R.edpE_numerics_RGC hT hNb hcw).2.2.1 (R.edpE_numerics_RGC hT hNb hcw).2.2.2.1
-      (R.edpE_numerics_RGC hT hNb hcw).2.2.2.2.1 (R.edpE_numerics_RGC hT hNb hcw).2.2.2.2.2.1
+      hE.2.2.1 hE.2.2.2.1
+      hE.2.2.2.2.1 hE.2.2.2.2.2.1
       R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le R.qe_le_thousandth_OCL (R.b_mul_le_OCL hT)
-      (R.edpE_numerics_RGC hT hNb hcw).2.2.2.2.2.2.1
-      (R.edpE_numerics_RGC hT hNb hcw).2.2.2.2.2.2.2.1
-      (R.edpE_numerics_RGC hT hNb hcw).2.2.2.2.2.2.2.2
+      hE.2.2.2.2.2.2.1
+      hE.2.2.2.2.2.2.2.1
+      hE.2.2.2.2.2.2.2.2
       (S.chain.slimK₃_OCL hεr) (S.chain.slimD₃_OCL hεr)
-      (S.chain.slimDomains_spec_OCL hεr).1 (S.chain.slimDomains_spec_OCL hεr).2.1
-      (S.chain.slimDomains_spec_OCL hεr).2.2.1 (S.goodCut_D₃_reg_OCL B hT hεr)
+      hSlim.1 hSlim.2.1
+      hSlim.2.2.1 (S.goodCut_D₃_reg_OCL B hT hεr)
       (S.goodCut_D₃_bdry_OCL B hT hεr) hK (S.goodCut_hcpt_OCL B hT hεr Htail),
     S.cover_at_OCL B hT hεr A (S.zsp02SmoothExit74 hεr)
       (S.goodCut_edgeSet_eq_OCL B hT hεr hNb hcw)⟩

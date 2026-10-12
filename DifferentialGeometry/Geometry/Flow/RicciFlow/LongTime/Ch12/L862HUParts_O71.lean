@@ -155,7 +155,7 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hexp : Real.exp (9 * KY * τ) < 2 := by
     have e : 9 * KY * τ = Real.log 2 / 2 := by rw [hτdef]; field_simp; ring
     rw [e]
-    calc Real.exp (Real.log 2 / 2) < Real.exp (Real.log 2) := Real.exp_lt_exp.mpr (by linarith)
+    calc Real.exp (Real.log 2 / 2) < Real.exp (Real.log 2) := Real.exp_lt_exp.mpr (by linarith only [hlog])
       _ = 2 := Real.exp_log (by norm_num)
   have hM : 0 < 16 * max B 1 := by positivity
   set c : ℝ := min ℓ (min (min (25 * τ / 4) (1 / (16 * max B 1))) 1) with hcdef
@@ -171,7 +171,7 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
           mul_le_mul_of_nonneg_left hcM hM.le
       _ = 1 := by field_simp
   refine ⟨B, c, 2 * B + 2, min b₁ (1 / 2), max (max T₁ 1) (2 * Trc), hB, hc0, hcℓ,
-    (by linarith), lt_min hb₁ (by norm_num),
+    (by linarith only [hB]), lt_min hb₁ (by norm_num),
     lt_of_lt_of_le one_pos ((le_max_right _ _).trans (le_max_left _ _)), ?_⟩
   intro s N u hTu hus x r hr hrb a hau X hua hbud hRmX hbarX hsecX y hy hseed
   obtain ⟨a', ha', Y, ha'eq, hstrip⟩ := hseed
@@ -184,13 +184,13 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1 : r ≤ 1 / 2 * Real.sqrt u :=
       le_trans hrb (mul_le_mul_of_nonneg_right (min_le_right _ _) (Real.sqrt_nonneg _))
     have h2 := pow_le_pow_left₀ hr.le h1 2
-    nlinarith [hsq]
+    nlinarith only [h2, hsq]
   have hcr : c * r ^ 2 ≤ r ^ 2 := by
     have := mul_le_mul_of_nonneg_right hc1 hr2.le
-    linarith
+    linarith only [this]
   have hae0 : 0 ≤ (a : ℝ) - c * r ^ 2 := by
     have : (u : ℝ) - r ^ 2 ≤ a := hua
-    linarith
+    linarith only [hu0, hr2u, hcr, this]
   let ae : Icc (0 : ℝ) N.horizon :=
     ⟨(a : ℝ) - c * r ^ 2, hae0, (sub_le_self _ (by positivity)).trans a.2.2⟩
   have haeval : (ae : ℝ) = a - c * r ^ 2 := rfl
@@ -199,7 +199,7 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     change (a' : ℝ) ≤ (a : ℝ) - c * r ^ 2
     rw [ha'eq]
     have := mul_le_mul_of_nonneg_right hcℓ hr2.le
-    linarith
+    linarith only [this]
   -- the 84.1 big-ball bound on the seed strip
   have hBigY := hBigI s u (((le_max_left T₁ 1).trans (le_max_left _ _)).trans hTu) hus r hr
     hrb1 a hau hua y a' ha' Y ha'eq hstrip
@@ -208,9 +208,9 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     change Trc ≤ (a : ℝ) - c * r ^ 2
     have h1 : 2 * Trc ≤ (u : ℝ) := (le_max_right _ _).trans hTu
     have : (u : ℝ) - r ^ 2 ≤ a := hua
-    linarith
+    linarith only [h1, this, hr2u, hcr]
   have hbarY := strip_barrier_slice_O70 Hp hscale hrcT s (B := B) (C₀ := 2 * B + 2) (r := r)
-    (ρ := 50 * r) (by positivity) hr (by nlinarith) ha'e haa hTrc
+    (ρ := 50 * r) (by positivity) hr (by nlinarith only [hB, sq_nonneg B]) ha'e haa hTrc
     (fun m i hi h => hbud m i hi h) Y (fun w haw hwa q hq => (hBigY w haw hwa q hq).2.1)
   -- the seed family on [ae, a] is an S130 family at radius 5r/2
   let Yae := traceRestrict_O30 Y (N.activeStage_mono ha'e) (N.activeStage_mono haa)
@@ -221,7 +221,7 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1 := mul_le_mul_of_nonneg_right hcτ hr2.le
     have e : τ * (5 * r / 2) ^ 2 = 25 * τ / 4 * r ^ 2 := by ring
     rw [e]
-    linarith
+    linarith only [h1]
   have htb := traces_to_bottom_O71 N haa (by positivity) hKY0 hexp hwin Yae
     (fun v hav hvt q hq => by
       rw [e20] at hq
@@ -239,19 +239,19 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (Y.point (N.activeStage a) (N.activeStage_mono (ha'e.trans haa))
         (N.activeStage_mono (le_refl a))) _ < _
     rw [hYa, riemannianEDistOf_comm]
-    exact lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal (by linarith))
+    exact lt_of_lt_of_le hy (ENNReal.ofReal_le_ofReal (by linarith only [hr.le]))
   let Z := Classical.choice (htb a haa (le_refl a) _ hxa)
   -- distance bootstrap: d_v(Y v, Z v) < 3r/2 on [ae, a]
   have hdist := boot_O71 N ha'e haa (le_refl a) ha' Y (ρ := 5 * r) (d := r / 2) hr hc0 hcB
-    (by rw [haeval]; linarith)
+    (by rw [haeval]; linarith only [])
     (fun v hav hva q hq => (hBigY v hav hva q
-      (lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal (by linarith)))).1)
+      (lt_of_lt_of_le hq (ENNReal.ofReal_le_ofReal (by linarith only [hr.le])))).1)
     (fun v hev hvt z hz => htb v hev hvt z (by rw [show (2 : ℝ) * (5 * r / 2) = 5 * r by ring]; exact hz))
     Z
     (by
       rw [hYa, riemannianEDistOf_comm]
       exact hy)
-    (by linarith)
+    (by linarith only [hr])
   have hin : ∀ (v : Icc (0 : ℝ) N.horizon) (hav : ae ≤ v) (hva : v ≤ a) {β : ℝ}, 0 ≤ β →
       β ≤ 20 * r →
       riemannianBallOf (N.stageMetric (N.activeStage v) v)
@@ -260,7 +260,8 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (Y.point (N.activeStage v) (N.activeStage_mono (ha'e.trans hav))
           (N.activeStage_mono hva)) (50 * r) := by
     intro v hav hva β hβ0 hβ
-    exact ball_subset_O71 N v (by positivity) hβ0 (hdist v hav hva) (by linarith)
+    exact ball_subset_O71 N v (by positivity) hβ0 (hdist v hav hva)
+      (by linarith only [hβ, hr.le])
   -- output-metric inclusion at the events of the new strip (output metric = stage metric at the
   -- event time, `activeStage (time i.succ) = i.succ`)
   have hout : ∀ (i : Fin N.eventCount) (hf : N.activeStage ae ≤ i.castSucc)
@@ -308,10 +309,10 @@ theorem hU_of_parts_O71 {P : OrientedThreeStage.{u}} {g : P.Metric}
     rcases le_total v a with hva | hav'
     · rw [BackwardPointTrace.concat_point_of_le X Z _ _ _ (N.activeStage_mono hva)] at hq
       exact (hBigY v (ha'e.trans hav) hva q
-        (hin v hav hva hr.le (by linarith) hq)).2.2
+        (hin v hav hva hr.le (by linarith only [hr.le]) hq)).2.2
     · rw [BackwardPointTrace.concat_point_of_ge X Z _ _ _ (N.activeStage_mono hav')] at hq
       exact hsecX v hav' hvu q hq
   · intro v hav hva q hq
-    exact (hBigY v (ha'e.trans hav) hva q (hin v hav hva hr.le (by linarith) hq)).2.1
+    exact (hBigY v (ha'e.trans hav) hva q (hin v hav hva hr.le (by linarith only [hr.le]) hq)).2.1
 
 end GC.LongTime.Ch12

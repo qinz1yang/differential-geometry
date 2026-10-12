@@ -148,7 +148,11 @@ theorem fdc03_hint_given_FCW {cadj : ℝ}
       have h := hyV
       rw [Ĉ.toChain.vertical_eq_FDC] at h
       exact h
-    exact ⟨hyT, j, lt_of_lt_of_eq (by linarith [hρ j.1]) hj1.symm,
+    exact ⟨hyT, j, lt_of_lt_of_eq
+      (calc
+        9 / 10 * ρ j.1 < 1 * ρ j.1 :=
+          mul_lt_mul_of_pos_right (by norm_num) (hρ j.1)
+        _ = ρ j.1 := one_mul _) hj1.symm,
       lt_of_lt_of_eq hj2 (congrArg (fun t => 4 * Δ * t) hj1.symm)⟩
   · rcases lt_or_eq_of_le hT with hlt | hT4
     · exact hlt

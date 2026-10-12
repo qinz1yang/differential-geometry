@@ -185,10 +185,9 @@ theorem A13b_fixed_scale_local_flow_limit
     intro k n
     by_cases htr : (H n).isTracedRegion (t n) (y n) (((k + 3 : ℕ) : ℝ) / Real.sqrt (lam n))
         (τ k / lam n) (K k * lam n)
-    · obtain ⟨Wk, g, hg⟩ :=
-        ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion (H n) (t n) (y n) (hlam n)
-          (hτ k) htr
-      exact ⟨Wk, g, fun _ => hg⟩
+    · exact Exists.imp (fun _ hWk => Exists.imp (fun _ hg _ => hg) hWk)
+        (ObservedHistory.exists_isScaledSurvivorData_of_isTracedRegion (H n) (t n) (y n)
+          (hlam n) (hτ k) htr)
     · exact ⟨⊤, fun _ => (X.obj n).metric.restrictOpen ⊤, fun hh => absurd hh htr⟩
   choose W h hWh using hex
   have hsurv (k : ℕ) : ∀ᶠ n in atTop,
@@ -225,18 +224,15 @@ theorem A13b_fixed_scale_local_flow_limit
       riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint ((k + 1 : ℕ) : ℝ) ⊆
         W k n := by
     intro k
-    filter_upwards [hsurv k] with n hn
-    exact hsubW k n hn (by push_cast; linarith)
+    exact (hsurv k).mono fun n hn => hsubW k n hn (by push_cast; linarith only [])
   have hsolτ : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
       SolutionOn (I := ThreeModel) (M := W k n)
         (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))) := by
     intro k
-    filter_upwards [hsurv k] with n hn
-    exact hn.2.1 (τ k) (hτ k).le le_rfl
+    exact (hsurv k).mono fun n hn => hn.2.1 (τ k) (hτ k).le le_rfl
   have hzero : ∀ k : ℕ, ∀ᶠ n in atTop, h k n 0 = (X.obj n).metric.restrictOpen (W k n) := by
     intro k
-    filter_upwards [hsurv k] with n hn
-    exact hn.2.2.1
+    exact (hsurv k).mono fun n hn => hn.2.2.1
   -- `hjets`: L1′ at every centre of `B̄(y n, k + 1)`, radius `1`
   have hjets : ∀ k m : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop,
       ∀ s ∈ Icc (-(τ k / 2)) 0, ∀ x : W k n,
@@ -246,16 +242,17 @@ theorem A13b_fixed_scale_local_flow_limit
     intro k m
     obtain ⟨B, hB0, hB⟩ := exists_half_window_curvDerivNorm_bound_on_ball.{u} (K := K k) (hτ k)
       (Nat.cast_nonneg (k + 1))
-    refine ⟨B m, hB0 m, ?_⟩
-    filter_upwards [hsurv k] with n hn s hs x hx
+    refine ⟨B m, hB0 m, (hsurv k).mono ?_⟩
+    intro n hn s hs x hx
     exact hB (X.obj n).metric (W k n) (h k n) (X.obj n).basepoint (hn.2.1 (τ k) (hτ k).le le_rfl)
-      hn.2.2.1 hn.2.2.2.1 (hsubW k n hn (by push_cast; linarith)) m s hs x hx
+      hn.2.2.1 hn.2.2.2.1 (hsubW k n hn (by push_cast; linarith only [])) m s hs x hx
   -- compatibility on the whole common window
   have hcompatτ : ∀ k l : ℕ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-τ k) 0, s ∈ Icc (-τ l) 0 →
       (h k n s).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
         (h l n s).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n) := by
     intro k l
-    filter_upwards [hsurv k, hsurv l] with n hk hl s hsk hsl
+    refine ((hsurv k).and (hsurv l)).mono ?_
+    rintro n ⟨hk, hl⟩ s hsk hsl
     obtain ⟨a₁, hat₁, ha₁, f₁, hf₁, -, hc₁, hl₁, hp₁⟩ := hk.2.2.2.2.2
     obtain ⟨a₂, hat₂, ha₂, f₂, hf₂, -, hc₂, hl₂, hp₂⟩ := hl.2.2.2.2.2
     have hv₁ := ObservedHistory.mem_Icc_of_mem_window (hlam n) ha₁ hsk
@@ -280,13 +277,13 @@ theorem A13b_fixed_scale_local_flow_limit
       (h k n s).restrictOpenOfSubset (inf_le_left : W k n ⊓ W l n ≤ W k n) =
         (h l n s).restrictOpenOfSubset (inf_le_right : W k n ⊓ W l n ≤ W l n) := by
     intro k l
-    filter_upwards [hcompatτ k l] with n hn s hsk hsl
-    exact hn s ⟨(neg_le_neg (hcτ k).le).trans hsk.1, hsk.2⟩
-      ⟨(neg_le_neg (hcτ l).le).trans hsl.1, hsl.2⟩
-  refine ⟨W, h, fun k => ?_, hjets, hcompatτ,
+    exact (hcompatτ k l).mono fun n hn s hsk hsl =>
+      hn s ⟨(neg_le_neg (hcτ k).le).trans hsk.1, hsk.2⟩
+        ⟨(neg_le_neg (hcτ l).le).trans hsl.1, hsl.2⟩
+  refine ⟨W, h, fun k => (hsurv k).mono ?_, hjets, hcompatτ,
     exists_pointed_local_flow_limits_of_local_solutions X hcompact hvolX τ (fun k => τ k / 2) hc
       hcτ W h hball hsolτ hzero hjets hcompat⟩
-  filter_upwards [hsurv k] with n hn
+  intro n hn
   exact ⟨hWset k n hn, hn.2.1 (τ k) (hτ k).le le_rfl, hn.2.2.1, hn.2.2.2.1, hn.2.2.2.2.1,
     hn.2.2.2.2.2⟩
 

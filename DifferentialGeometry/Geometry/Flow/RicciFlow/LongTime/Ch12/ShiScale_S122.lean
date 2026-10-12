@@ -184,6 +184,24 @@ theorem ricTower_normSq_le_S122 (g : SmoothRiemannianMetric (𝓡 3) X) (s : ℕ
   have hc : 0 ≤ curvDerivNormSq s g y := normSq0S_nonneg _ _ _ _
   exact (Real.sqrt_le_sqrt_iff (by positivity)).1 h
 
+private theorem mul_pow_le_of_time_doubling_S122
+    {t r a c B K : ℝ} (n : ℕ) (ht : 0 < t)
+    (hr : r ∈ Icc t (2 * t)) (hK : 0 ≤ K) (hc : 0 ≤ c)
+    (ha : a ≤ K * c) (hB : t ^ n * c ≤ B) :
+    a * r ^ n ≤ K * 2 ^ n * B := by
+  have hr0 : 0 ≤ r := ht.le.trans hr.1
+  have hrp : r ^ n ≤ 2 ^ n * t ^ n := by
+    rw [← mul_pow]
+    exact pow_le_pow_left₀ hr0 hr.2 n
+  calc a * r ^ n ≤ K * c * r ^ n :=
+      mul_le_mul_of_nonneg_right ha (pow_nonneg hr0 n)
+    _ ≤ K * c * (2 ^ n * t ^ n) :=
+      mul_le_mul_of_nonneg_left hrp (mul_nonneg hK hc)
+    _ = K * 2 ^ n * (t ^ n * c) := by ring
+    _ ≤ K * 2 ^ n * B :=
+      mul_le_mul_of_nonneg_left hB
+        (mul_nonneg hK (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) n))
+
 theorem ricTower_le_of_scaled_S122 {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M := X) D)
     {t : ℝ} (ht : 0 < t) (hz : t ∈ D.carrier) (s : ℕ) (B : ℝ) (y : X)
     (hB : ∀ τ ∈ Icc (0 : ℝ) 1,
@@ -192,26 +210,21 @@ theorem ricTower_le_of_scaled_S122 {D : RealTimeInterval} (S' : SolutionOn (I :=
     normSq0S (S'.base.metric r) y (2 + s)
         (ricCovTower (S'.base.metric r) (S'.base.metric r) s y) * r ^ (2 + s) ≤
       3 ^ (s + 4) * 2 ^ (2 + s) * B := by
-  have hr0 : 0 < r := ht.trans_le hr.1
   have hτ : (r - t) / t ∈ Icc (0 : ℝ) 1 :=
     ⟨div_nonneg (sub_nonneg.2 hr.1) ht.le, (div_le_one ht).2 (by linarith [hr.2])⟩
-  have hrt : t + (r - t) / t * t = r := by field_simp; ring
+  have hrt : t + (r - t) / t * t = r := by
+    rw [div_mul_cancel₀ _ (ne_of_gt ht)]
+    ring
   have h1 := hB _ hτ
   rw [nablaK_scaled_S122 S' ht hz s _ y, hrt] at h1
-  have hc : nablaKRm04NormSqIntrinsic S' s r y = curvDerivNormSq s (S'.base.metric r) y :=
-    (curvNormSq_eq S' s r y).symm
-  have hn : 0 ≤ nablaKRm04NormSqIntrinsic S' s r y := nablaKRm04NormSqIntrinsic_nonneg S' s r y
-  have hrp : r ^ (2 + s) ≤ 2 ^ (2 + s) * t ^ (2 + s) := by
-    rw [← mul_pow]; exact pow_le_pow_left₀ hr0.le (by linarith [hr.2]) _
-  calc normSq0S (S'.base.metric r) y (2 + s)
-        (ricCovTower (S'.base.metric r) (S'.base.metric r) s y) * r ^ (2 + s)
-      ≤ 3 ^ (s + 4) * nablaKRm04NormSqIntrinsic S' s r y * r ^ (2 + s) := by
-        apply mul_le_mul_of_nonneg_right _ (by positivity)
-        rw [hc]; exact ricTower_normSq_le_S122 _ s y
-    _ ≤ 3 ^ (s + 4) * nablaKRm04NormSqIntrinsic S' s r y * (2 ^ (2 + s) * t ^ (2 + s)) :=
-        mul_le_mul_of_nonneg_left hrp (by positivity)
-    _ = 3 ^ (s + 4) * 2 ^ (2 + s) * (t ^ (2 + s) * nablaKRm04NormSqIntrinsic S' s r y) := by ring
-    _ ≤ 3 ^ (s + 4) * 2 ^ (2 + s) * B := mul_le_mul_of_nonneg_left h1 (by positivity)
+  have hric : normSq0S (S'.base.metric r) y (2 + s)
+      (ricCovTower (S'.base.metric r) (S'.base.metric r) s y) ≤
+      3 ^ (s + 4) * nablaKRm04NormSqIntrinsic S' s r y := by
+    rw [(curvNormSq_eq S' s r y).symm]
+    exact ricTower_normSq_le_S122 _ s y
+  exact mul_pow_le_of_time_doubling_S122 (2 + s) ht hr
+    (pow_nonneg (by norm_num : (0 : ℝ) ≤ 3) (s + 4))
+    (nablaKRm04NormSqIntrinsic_nonneg S' s r y) hric h1
 
 end Scale
 

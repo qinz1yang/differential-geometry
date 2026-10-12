@@ -41,6 +41,12 @@ open GC.LongTime.Ch11 (p6CoarseCH2_CH2 one_le_p6CoarseCH2_CH2 p6CoarseC_le_p6Coa
 
 
 
+private lemma scaled_seed_window_time_nonneg_TH {c t x : ℝ}
+    (hc : 0 < c) (ht : 2 < t) (hx : t - 1 ^ 2 / 2 ≤ x) :
+    0 ≤ 4 * (c * x) / 3 := by
+  have hxpos : 0 < x := by linarith
+  positivity
+
 /-- **hTRs 槽（conj1 带天花板）无 hnot 前提（`_TH`，INTEGRATION-ONLY 于 G1/G2）**：见模块文档。 -/
 theorem hTRs_of_res_gate_TH :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
@@ -178,8 +184,8 @@ theorem hTRs_of_res_gate_TH :
             ∀ (tt : Icc (0 : ℝ) (Kh k).horizon), (tt : ℝ) = t →
             ∀ y' : ((Kh k).stageAt tt).Carrier, HEq y' p' →
               (Kh k).isTracedRegion tt y' (r / Real.sqrt (R k)) (T / R k) (Kt * R k) := by
-  obtain ⟨ε₀, hε₀, hdrv⟩ := hTR_of_driver_gate_TH.{u}
-  refine ⟨ε₀, hε₀, ?_⟩
+  refine Exists.imp (fun ε₀ => And.imp_right (fun hdrv => ?_))
+    hTR_of_driver_gate_TH.{u}
   intro P g εP6 hle hεP6'
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord hcol ε C1 C2 Ctime
     hε hC1 hC2 hCt pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
@@ -238,18 +244,18 @@ theorem hTRs_of_res_gate_TH :
   have hsep := conj1_of_recent_ceil_HTP (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) F records
     (fun x hx => (hpq x hx).2) hantiq hδ hrec
   refine ⟨hsep, fun Aseed hA T r hT hr => ?_⟩
-  obtain ⟨Kt, hKt, hfr'⟩ := hdrv F records hcan (hpacc ▸ hacc.trans (hle Γ Γf)) (hpord ▸ hord)
-    (hprad ▸ hte.trans_le hrad) hε0 (hεs.trans hcw) (hεs.trans hcn) (hεs.trans hcone) hC2' q₀
-    hanti hδ₀ recQ hrecQ hfineK hTD hsupA hsep₀
-    Aseed hA T r hT hr
-  refine ⟨Kt, hKt, ?_⟩
+  refine Exists.imp (fun Kt => And.imp_right (fun hfr' => ?_))
+    (hdrv F records hcan (hpacc ▸ hacc.trans (hle Γ Γf)) (hpord ▸ hord)
+      (hprad ▸ hte.trans_le hrad) hε0 (hεs.trans hcw) (hεs.trans hcn) (hεs.trans hcone) hC2' q₀
+      hanti hδ₀ recQ hrecQ hfineK hTD hsupA hsep₀
+      Aseed hA T r hT hr)
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvolG h2G hnrG seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ hceil i hi
   refine hfr' ind c hc Tn pT hTc aSeed haT hclock hone hsm hvolG h2G ?_ seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdσ ?_ i hi
   · intro k x hx1 hx2
-    have hxpos : 0 < x := by linarith [h2G k]
-    have h0 : 0 ≤ 4 * (c k * x) / 3 := by have := hc k; positivity
+    have h0 : 0 ≤ 4 * (c k * x) / 3 :=
+      scaled_seed_window_time_nonneg_TH (hc k) (h2G k) hx1
     rw [hdq _ h0]
     exact hnrG k x hx1 hx2
   · intro k

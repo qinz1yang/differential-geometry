@@ -23,8 +23,8 @@ theorem scaleMetric_inv_roundSphereShrinkerMetric
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   simp only [scaleMetric_inner, roundSphereShrinkerMetric]
-  rw [div_pow, Real.sq_sqrt hsigma.le]
-  ring
+  rw [div_pow, Real.sq_sqrt hsigma.le, div_eq_mul_inv, mul_assoc]
+  exact mul_left_comm _ _ _
 
 theorem roundSphereShrinkerRadius_three_div_sqrt {sigma : ℝ} :
     roundSphereShrinkerRadius 3 / Real.sqrt sigma = 2 / Real.sqrt sigma := by
@@ -88,8 +88,7 @@ private theorem cylinderDilation_pullbackMetric {sigma : ℝ} (hsigma : 0 < sigm
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   simp only [scaleMetric_inner, SmoothRiemannianMetric.prod_inner_mfderiv]
-  have hs := ne_of_gt hsigma
-  field_simp
+  rw [mul_add, ← mul_assoc, inv_mul_cancel₀ hsigma.ne', one_mul]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H]
@@ -115,9 +114,9 @@ theorem solitonModelCovering_roundThreeSphere_unscaled_metric
   have hm := solitonModelCovering_metric hcover x v w
   simp only [roundThreeSphereShrinkerMetric, roundSphereShrinkerMetric,
     scaleMetric_inner, roundSphereShrinkerRadius_three] at hm
-  rw [localPullMetric_inner, scaleMetric_inner, div_pow, Real.sq_sqrt hsigma.le]
-  field_simp
-  nlinarith [hm]
+  rw [localPullMetric_inner, scaleMetric_inner, div_pow, Real.sq_sqrt hsigma.le,
+    div_eq_mul_inv, mul_comm ((2 : ℝ) ^ 2) sigma⁻¹, mul_assoc, hm,
+    ← mul_assoc, inv_mul_cancel₀ hsigma.ne', one_mul]
 
 theorem solitonModelCovering_roundThreeCylinder_unscaled_metric
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
@@ -142,8 +141,8 @@ theorem solitonModelCovering_roundThreeCylinder_unscaled_metric
     intro x v w
     have hm := solitonModelCovering_metric hcover x v w
     rw [scaleMetric_inner] at hm
-    rw [localPullMetric_inner, scaleMetric_inner, hm]
-    field_simp
+    rw [localPullMetric_inner, scaleMetric_inner, hm, ← mul_assoc,
+      inv_mul_cancel₀ hsigma.ne', one_mul]
   have hcomp : localPullMetric g (cover ∘ cylinderDilation hsigma)
       (isLocalDiffeomorph_comp (solitonModelCovering_isLocalDiffeomorph hcover)
         (cylinderDilation hsigma).isLocalDiffeomorph) =
