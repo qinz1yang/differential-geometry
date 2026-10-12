@@ -21,6 +21,7 @@ open DifferentialGeometry.Topology
 
 universe u
 
+/-- Existence of a surjective integer-linear functional on the third integral homology group. -/
 def HasTopHomologyDegreeFunctional (M : Type u) [TopologicalSpace M] : Prop :=
   ∃ φ : IntegralHomology M 3 →ₗ[ℤ] ℤ, Function.Surjective φ
 
@@ -50,16 +51,10 @@ theorem hasTopHomologyDegreeFunctional_of_punctured_subsingleton_two (x₀ : M)
     (localIntegralHomologyEquivInt (M := M) x₀).surjective.comp
       (absoluteToRelative_surjective_of_subsingleton_punctured x₀ h₂)⟩
 
-omit [IsManifold ThreeModel ∞ M] in
-theorem hasTopHomologyDegreeFunctional_iff_nontrivial_of_punctured_subsingleton_three
-    (x₀ : M) (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3)) :
-    HasTopHomologyDegreeFunctional M ↔ Nontrivial (IntegralHomology M 3) := by
-  have hf : Function.Injective
-      ((localIntegralHomologyEquivInt (M := M) x₀).toLinearMap.comp
-        (absoluteToRelative M ({x₀}ᶜ) 3).hom) :=
-    (localIntegralHomologyEquivInt (M := M) x₀).injective.comp
-      ((subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
-        x₀).mp h₃)
+private theorem exists_surjective_intLinearMap_iff_nontrivial_of_injective
+    {A : Type u} [AddCommGroup A] [Module ℤ A]
+    (f : A →ₗ[ℤ] ℤ) (hf : Function.Injective f) :
+    (∃ φ : A →ₗ[ℤ] ℤ, Function.Surjective φ) ↔ Nontrivial A := by
   constructor
   · rintro ⟨φ, hφ⟩
     obtain ⟨a, ha⟩ := hφ 1
@@ -71,10 +66,41 @@ theorem hasTopHomologyDegreeFunctional_iff_nontrivial_of_punctured_subsingleton_
     obtain ⟨a, b, hab⟩ := h
     obtain ⟨e⟩ :=
       DifferentialGeometry.Algebra.Module.nonempty_linearEquiv_int_of_injective_of_exists_ne_zero
-        ((localIntegralHomologyEquivInt (M := M) x₀).toLinearMap.comp
-          (absoluteToRelative M ({x₀}ᶜ) 3).hom) hf
-        ⟨a - b, fun h0 => hab (sub_eq_zero.mp h0)⟩
-    exact HasTopHomologyDegreeFunctional.of_linearEquiv e
+        f hf ⟨a - b, fun h0 => hab (sub_eq_zero.mp h0)⟩
+    exact ⟨e.toLinearMap, e.surjective⟩
+
+private theorem nonempty_intLinearEquiv_iff_exists_ne_zero_generator_of_injective
+    {A : Type u} [AddCommGroup A] [Module ℤ A]
+    (f : A →ₗ[ℤ] ℤ) (hf : Function.Injective f) :
+    Nonempty (A ≃ₗ[ℤ] ℤ) ↔
+      ∃ z : A, z ≠ 0 ∧ Function.Bijective (fun k : ℤ => k • z) := by
+  constructor
+  · rintro ⟨e⟩
+    refine ⟨e.symm 1, fun h0 => ?_, ?_⟩
+    · have hone : (1 : ℤ) = 0 := by rw [← e.apply_symm_apply 1, h0, map_zero]
+      exact one_ne_zero hone
+    · have hmap : ∀ k : ℤ, e (k • e.symm 1) = k := by
+        intro k
+        rw [map_zsmul, e.apply_symm_apply 1, smul_eq_mul, mul_one]
+      constructor
+      · intro a b hab
+        exact (hmap a).symm.trans ((congrArg e hab).trans (hmap b))
+      · intro a
+        exact ⟨e a, e.injective (hmap (e a))⟩
+  · rintro ⟨z, hz, -⟩
+    exact DifferentialGeometry.Algebra.Module.nonempty_linearEquiv_int_of_injective_of_exists_ne_zero
+      f hf ⟨z, hz⟩
+
+omit [IsManifold ThreeModel ∞ M] in
+theorem hasTopHomologyDegreeFunctional_iff_nontrivial_of_punctured_subsingleton_three
+    (x₀ : M) (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3)) :
+    HasTopHomologyDegreeFunctional M ↔ Nontrivial (IntegralHomology M 3) := by
+  exact exists_surjective_intLinearMap_iff_nontrivial_of_injective
+    ((localIntegralHomologyEquivInt (M := M) x₀).toLinearMap.comp
+      (absoluteToRelative M ({x₀}ᶜ) 3).hom)
+    ((localIntegralHomologyEquivInt (M := M) x₀).injective.comp
+      ((subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
+        x₀).mp h₃))
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem nonempty_linearEquiv_int_iff_hasTopHomologyDegreeFunctional
@@ -144,24 +170,12 @@ theorem nonempty_linearEquiv_int_iff_exists_ne_zero_generator (x₀ : M)
     (h₃ : Subsingleton (IntegralHomology ({x₀}ᶜ : Set M) 3)) :
     Nonempty (IntegralHomology M 3 ≃ₗ[ℤ] ℤ) ↔
       ∃ z : IntegralHomology M 3, z ≠ 0 ∧ Function.Bijective (fun k : ℤ => k • z) := by
-  have hf : Function.Injective
-      ((localIntegralHomologyEquivInt (M := M) x₀).toLinearMap.comp
-        (absoluteToRelative M ({x₀}ᶜ) 3).hom) :=
-    (localIntegralHomologyEquivInt (M := M) x₀).injective.comp
+  exact nonempty_intLinearEquiv_iff_exists_ne_zero_generator_of_injective
+    ((localIntegralHomologyEquivInt (M := M) x₀).toLinearMap.comp
+      (absoluteToRelative M ({x₀}ᶜ) 3).hom)
+    ((localIntegralHomologyEquivInt (M := M) x₀).injective.comp
       ((subsingleton_integralHomology_compl_singleton_three_iff_injective_absoluteToRelative
-        x₀).mp h₃)
-  constructor
-  · rintro ⟨e⟩
-    refine ⟨e.symm 1, fun h0 => ?_, ?_⟩
-    · have hone : (1 : ℤ) = 0 := by rw [← e.apply_symm_apply 1, h0, map_zero]
-      exact one_ne_zero hone
-    · refine (isUnit_apply_iff_bijective_zsmul e (e.symm 1)).mp ?_
-      rw [e.apply_symm_apply 1]
-      exact isUnit_one
-  · rintro ⟨z, hz, -⟩
-    exact DifferentialGeometry.Algebra.Module.nonempty_linearEquiv_int_of_injective_of_exists_ne_zero
-      ((localIntegralHomologyEquivInt (M := M) x₀).toLinearMap.comp
-        (absoluteToRelative M ({x₀}ᶜ) 3).hom) hf ⟨z, hz⟩
+        x₀).mp h₃))
 
 omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem exists_ne_zero_topHomologyClass_of_isSphereHurewiczIsomorphism
@@ -213,10 +227,14 @@ theorem not_forall_hasTopHomologyDegreeFunctional_of_subsingleton :
   fun h => not_hasTopHomologyDegreeFunctional_threeSpace
     (h ThreeSpace subsingleton_integralHomology_three_threeSpace)
 
+/-- The input asserting that every compact connected Hausdorff smooth three-manifold admits a
+surjective integer-linear functional on its third integral homology group. -/
 def ClosedThreeManifoldTopHomologyDegreeInput : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     [T2Space M] [CompactSpace M] [ConnectedSpace M], HasTopHomologyDegreeFunctional M
 
+/-- Noncompact three-manifold top-homology vanishing together with the degree-functional
+input for compact connected Hausdorff smooth three-manifolds. -/
 def ClosedThreeManifoldInfiniteCyclicTopHomologyFrontier : Prop :=
   noncompactThreeManifoldTopHomologyVanishing.{u} ∧
     ClosedThreeManifoldTopHomologyDegreeInput.{u}
