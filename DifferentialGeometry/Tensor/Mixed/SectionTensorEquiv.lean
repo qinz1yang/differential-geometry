@@ -197,57 +197,63 @@ private theorem multilinearTrivTransition {s : ℕ} (x₀ x : B)
         (fun _ => Φ.symm.toContinuousLinearMap)).toLinearMap := by
   apply LinearMap.ext
   intro M
-  simp only [LinearMap.coe_comp, Function.comp_apply]
+  apply ContinuousMultilinearMap.ext
+  intro v
   have hx_ms : x ∈ (trivializationAt
       (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
       (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x) x₀).baseSet := hx
-  set T : ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜 :=
-    (ContinuousMultilinearMap.compContinuousLinearMapL
-      (𝕜 := 𝕜) (E := fun _ : Fin s => F) (E₁ := fun _ : Fin s => F) (F := 𝕜)
-      (fun _ => Φ.symm.toContinuousLinearMap)) M with hT_def
-  have key : (Bundle.continuousMultilinearMap.continuousLinearEquivAt
-      (𝕜 := 𝕜) (F := F) (E := E) s x).symm M =
-      (trivializationAt
-        (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
-        (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x) x₀).symmL 𝕜 x T := by
-    apply ContinuousMultilinearMap.ext
-    intro v
-    rw [Bundle.continuousMultilinearMap.triv_symmL_eq_compContinuousLinearMap x₀ x hx]
-    simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-    change M (fun i => (trivializationAt F E x).continuousLinearMapAt 𝕜 x (v i)) =
-      T (fun i => (trivializationAt F E x₀).continuousLinearMapAt 𝕜 x (v i))
-    rw [hT_def]
-    change M (fun i => (trivializationAt F E x).continuousLinearMapAt 𝕜 x (v i)) =
-      ((ContinuousMultilinearMap.compContinuousLinearMapL
-        (fun _ : Fin s => Φ.symm.toContinuousLinearMap)) M)
-        (fun i => (trivializationAt F E x₀).continuousLinearMapAt 𝕜 x (v i))
-    rw [ContinuousMultilinearMap.compContinuousLinearMapL_apply,
-      ContinuousMultilinearMap.compContinuousLinearMap_apply]
-    congr 1
-    funext i
-    rw [hΦ]
-    simp only [ContinuousLinearEquiv.symm_trans_apply,
-      ContinuousLinearEquiv.symm_symm, ContinuousLinearEquiv.coe_coe,
-      Trivialization.coe_continuousLinearEquivAt_eq _
-        (mem_baseSet_trivializationAt F E x)]
-    congr 1
-    rw [← Trivialization.coe_continuousLinearEquivAt_eq _ hx]
-    exact (((trivializationAt F E x₀).continuousLinearEquivAt
-      𝕜 x hx).symm_apply_apply (v i)).symm
-  change (trivializationAt
+  change ((trivializationAt
       (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
       (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)
-      x₀).continuousLinearMapAt 𝕜 x
+      x₀).linearMapAt 𝕜 x
       ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
-        (𝕜 := 𝕜) (F := F) (E := E) s x).symm M) =
-    (ContinuousMultilinearMap.compContinuousLinearMapL
-      (𝕜 := 𝕜) (E := fun _ : Fin s => F) (E₁ := fun _ : Fin s => F) (F := 𝕜)
-      (fun _ => Φ.symm.toContinuousLinearMap)) M
-  rw [key]
-  exact (trivializationAt
-    (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
-    (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)
-    x₀).continuousLinearMapAt_symmL hx_ms T
+        (𝕜 := 𝕜) (F := F) (E := E) s x).symm M)) v = _
+  rw [Trivialization.coe_linearMapAt_of_mem _ hx_ms]
+  change M (fun i => (trivializationAt F E x).continuousLinearMapAt 𝕜 x
+      ((trivializationAt F E x₀).symmL 𝕜 x (v i))) =
+    M (fun i => Φ.symm (v i))
+  congr 1
+  funext i
+  rw [hΦ]
+  simp only [ContinuousLinearEquiv.symm_trans_apply,
+    ContinuousLinearEquiv.symm_symm,
+    Trivialization.coe_continuousLinearEquivAt_eq _
+      (mem_baseSet_trivializationAt F E x)]
+  rw [Trivialization.symm_continuousLinearEquivAt_eq _ hx]
+
+omit [CompleteSpace 𝕜] in
+private theorem multilinearSymmTrivTransition {r : ℕ} (x₀ x : B)
+    (hx : x ∈ (trivializationAt F E x₀).baseSet)
+    (Φ : F ≃L[𝕜] F)
+    (hΦ_def : Φ =
+      ((trivializationAt F E x).continuousLinearEquivAt 𝕜 x
+        (mem_baseSet_trivializationAt F E x)).symm.trans
+        ((trivializationAt F E x₀).continuousLinearEquivAt 𝕜 x hx))
+    (M : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜) :
+    (trivializationAt
+    (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
+    (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x)
+    x₀).symmL 𝕜 x M =
+  (Bundle.continuousMultilinearMap.continuousLinearEquivAt
+    (𝕜 := 𝕜) (F := F) (E := E) r x).symm
+    ((ContinuousMultilinearMap.compContinuousLinearMapL
+      (fun _ : Fin r => Φ.toContinuousLinearMap)) M) := by
+  rw [Bundle.continuousMultilinearMap.triv_symmL_eq_compContinuousLinearMap
+    (𝕜 := 𝕜) (F := F) (E := E) x₀ x hx]
+  apply ContinuousMultilinearMap.ext
+  intro w
+  change M (fun i => (trivializationAt F E x₀).continuousLinearMapAt 𝕜 x (w i)) =
+    M (fun i => Φ ((trivializationAt F E x).continuousLinearMapAt 𝕜 x (w i)))
+  congr 1
+  funext i
+  rw [hΦ_def]
+  simp only [ContinuousLinearEquiv.trans_apply,
+    Trivialization.coe_continuousLinearEquivAt_eq _ hx]
+  congr 1
+  rw [← Trivialization.coe_continuousLinearEquivAt_eq _
+    (mem_baseSet_trivializationAt F E x)]
+  exact (((trivializationAt F E x).continuousLinearEquivAt 𝕜 x
+    (mem_baseSet_trivializationAt F E x)).symm_apply_apply (w i)).symm
 
 private theorem dualTensorTrivializationAt_eq {r s : ℕ} (x₀ : B) :
     (trivializationAt
@@ -401,8 +407,6 @@ theorem mixedToTensor_triv_eq_bundle {r s : ℕ} (x₀ x : B)
       (mem_baseSet_trivializationAt F E x)).symm.trans
       ((trivializationAt F E x₀).continuousLinearEquivAt 𝕜 x hx) with hΦ_def
   have hLHS := mixedToTensorTrivTransition x₀ x hx T Φ hΦ_def
-  have hx_ms : x ∈ (trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
-      (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x) x₀).baseSet := hx
   have hRHS : (trivializationAt
         (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜]
          ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
@@ -421,77 +425,43 @@ theorem mixedToTensor_triv_eq_bundle {r s : ℕ} (x₀ x : B)
             (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x) x₀).continuousLinearMapAt 𝕜 x).comp
           (T.comp ((trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
             (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x) x₀).symmL 𝕜 x)) = _
-    apply ContinuousLinearMap.ext; intro M
-    apply ContinuousMultilinearMap.ext; intro v
-    have hmlr_symmL : ((trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
-          (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x) x₀).symmL 𝕜 x M :
-          Bundle.continuousMultilinearMap 𝕜 r F E x) =
-        M.compContinuousLinearMap
-          (fun _ : Fin r => (trivializationAt F E x₀).continuousLinearMapAt 𝕜 x) :=
-      Bundle.continuousMultilinearMap.triv_symmL_eq_compContinuousLinearMap
-        (𝕜 := 𝕜) (F := F) (E := E) x₀ x hx M
-    have hmls_cLMA : ∀ (N : Bundle.continuousMultilinearMap 𝕜 s F E x),
-        ((trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
-            (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x) x₀).continuousLinearMapAt 𝕜 x N :
-          ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) =
-        N.compContinuousLinearMap
-          (fun _ : Fin s => (trivializationAt F E x₀).symmL 𝕜 x) := by
-      intro N
-      change (trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
-          (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x) x₀).linearMapAt 𝕜 x N = _
-      rw [Trivialization.coe_linearMapAt_of_mem _ hx_ms]
-      rfl
-    simp only [ContinuousLinearMap.comp_apply]
-    rw [hmlr_symmL, hmls_cLMA]
-    simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-    simp only [ContinuousMultilinearMap.compContinuousLinearMapL_apply,
-      ContinuousMultilinearMap.compContinuousLinearMap_apply,
-      ContinuousLinearEquiv.coe_coe]
-    change _ =
-      (Bundle.continuousMultilinearMap.continuousLinearEquivAt
-          (𝕜 := 𝕜) (F := F) (E := E) s x
-        (T ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
+    apply ContinuousLinearMap.ext
+    intro M
+    have h_input := multilinearSymmTrivTransition x₀ x hx Φ hΦ_def M
+    let N : Bundle.continuousMultilinearMap 𝕜 s F E x :=
+      T ((trivializationAt
+        (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
+        (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x)
+        x₀).symmL 𝕜 x M)
+    have h_output := congrArg
+      (fun f : ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜 →ₗ[𝕜]
+          ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜 =>
+        f ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
+          (𝕜 := 𝕜) (F := F) (E := E) s x) N))
+      (multilinearTrivTransition (s := s) x₀ x hx Φ hΦ_def)
+    change (trivializationAt
+        (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
+        (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)
+        x₀).continuousLinearMapAt 𝕜 x
+        ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
+          (𝕜 := 𝕜) (F := F) (E := E) s x).symm
+          ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
+            (𝕜 := 𝕜) (F := F) (E := E) s x) N)) = _ at h_output
+    rw [ContinuousLinearEquiv.symm_apply_apply] at h_output
+    change (trivializationAt
+        (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
+        (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)
+        x₀).continuousLinearMapAt 𝕜 x N =
+      (ContinuousMultilinearMap.compContinuousLinearMapL
+        (fun _ : Fin s => Φ.symm.toContinuousLinearMap))
+        ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
+          (𝕜 := 𝕜) (F := F) (E := E) s x)
+          (T ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
             (𝕜 := 𝕜) (F := F) (E := E) r x).symm
-          (M.compContinuousLinearMap (fun _ : Fin r => Φ.toContinuousLinearMap)))))
-        (fun i => Φ.symm.toContinuousLinearMap (v i))
-    change _ =
-      (T ((M.compContinuousLinearMap (fun _ : Fin r => Φ.toContinuousLinearMap)
-          ).compContinuousLinearMap
-          (fun _ : Fin r => (trivializationAt F E x).continuousLinearMapAt 𝕜 x)
-        )).compContinuousLinearMap
-          (fun _ : Fin s => (trivializationAt F E x).symmL 𝕜 x) (fun i => Φ.symm (v i))
-    simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-    have h_arg : M.compContinuousLinearMap
-          (fun _ : Fin r => (trivializationAt F E x₀).continuousLinearMapAt 𝕜 x) =
-        (M.compContinuousLinearMap
-          (fun _ : Fin r => Φ.toContinuousLinearMap)).compContinuousLinearMap
-          (fun _ : Fin r => (trivializationAt F E x).continuousLinearMapAt 𝕜 x) := by
-      apply ContinuousMultilinearMap.ext; intro w
-      simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-      congr 1
-      funext i
-      rw [hΦ_def]
-      simp only [ContinuousLinearEquiv.trans_apply, ContinuousLinearEquiv.coe_coe,
-        Trivialization.coe_continuousLinearEquivAt_eq _ hx]
-      congr 1
-      have h_sym_eq : ((trivializationAt F E x).continuousLinearEquivAt 𝕜 x
-          (mem_baseSet_trivializationAt F E x)).symm
-          ((trivializationAt F E x).continuousLinearMapAt 𝕜 x (w i)) =
-        (trivializationAt F E x).symmL 𝕜 x
-          ((trivializationAt F E x).continuousLinearMapAt 𝕜 x (w i)) := by
-        rw [Trivialization.symm_continuousLinearEquivAt_eq _
-          (mem_baseSet_trivializationAt F E x)]
-      rw [h_sym_eq, Trivialization.symmL_continuousLinearMapAt _
-        (mem_baseSet_trivializationAt F E x)]
-    have h_vec : (fun i : Fin s => (trivializationAt F E x₀).symmL 𝕜 x (v i)) =
-        (fun i : Fin s => (trivializationAt F E x).symmL 𝕜 x (Φ.symm (v i))) := by
-      funext i
-      rw [hΦ_def]
-      simp only [ContinuousLinearEquiv.symm_trans_apply, ContinuousLinearEquiv.symm_symm,
-        Trivialization.coe_continuousLinearEquivAt_eq _ (mem_baseSet_trivializationAt F E x)]
-      rw [Trivialization.symmL_continuousLinearMapAt _ (mem_baseSet_trivializationAt F E x)]
-      rw [Trivialization.symm_continuousLinearEquivAt_eq _ hx]
-    rw [h_arg, h_vec]
+            ((ContinuousMultilinearMap.compContinuousLinearMapL
+              (fun _ : Fin r => Φ.toContinuousLinearMap)) M))))
+    rw [← h_input]
+    exact h_output
   rw [hLHS, hRHS]
   exact (ContinuousMultilinearMap.multilinearHomEquivDualMultilinearTensor_naturality
     r s Φ ((Bundle.continuousMultilinearMap.mixedContinuousLinearEquivAt

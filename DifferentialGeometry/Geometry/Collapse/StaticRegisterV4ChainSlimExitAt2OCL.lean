@@ -91,7 +91,9 @@ theorem slimExitOf2_rel2_OCL :
               range ((S.chain.slimD₃_OCL hεr).loop j)) ∧
             ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
               S.chain.slimMap_ZSP35 (M.ψ.symm y) = (S.chain.slimD₃_OCL hεr).loop j t)) :=
-  Classical.choose_spec (S.exists_slimExit_rel2_OCL B hT hεr zero P hK)
+  by
+    unfold slimExitOf2_OCL
+    exact Classical.choose_spec (S.exists_slimExit_rel2_OCL B hT hεr zero P hK)
 
 end At
 

@@ -81,7 +81,7 @@ theorem exists_center_defect_lt_of_survivors_CX8
   obtain ⟨r, hr, -, hrb, hrK, -⟩ :=
     ObservedHistory.exists_small_volume_radius (r := 0) (R' := b / 32) (C := K) (K := 0)
       (by positivity) hK.le le_rfl
-  have hrb' : r ≤ b / 32 := by linarith
+  have hrb' : r ≤ b / 32 := by simpa only [zero_add] using hrb
   obtain ⟨κ, hκ, hvol⟩ := seed_volume_on_open_ball_CX8.{u} v hv
   have hcompact : ∀ᶠ n in atTop,
       IsCompact (riemannianClosedBallOf (X.obj n).metric (X.obj n).basepoint b) := by
@@ -92,7 +92,8 @@ theorem exists_center_defect_lt_of_survivors_CX8
     apply FILL910.isCompact_riemannianClosedBallOf_restrictOpen_of_subset
     intro x hx
     rw [hW]
-    exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by linarith))
+    exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2
+      (by linarith only [hb]))
   have hvol' : ∀ᶠ n in atTop, ∀ x ∈ riemannianClosedBallOf
       (X.obj n).metric (X.obj n).basepoint r,
       ENNReal.ofReal (κ * r ^ Module.finrank ℝ ThreeSpace) ≤
@@ -104,13 +105,14 @@ theorem exists_center_defect_lt_of_survivors_CX8
     change ENNReal.ofReal (κ * r ^ Module.finrank ℝ ThreeSpace) ≤ ballVolume (h n 0) x r
     rw [hzero] at hx ⊢
     simpa using hvol _ (S.slices n).normalizedMetric (S.point n) hb hba
-      (hseed n).1 (hseed n).2 (W n) (hW n) (hp n) r hr (by linarith) x hx
+      (hseed n).1 (hseed n).2 (W n) (hW n) (hp n) r hr
+      (by linarith only [hrb', hb]) x hx
   obtain ⟨φ, hφ, Q, top, charts, hman, hT2, hsecond, gQ, V, q, Φ, G,
       hV, hq, hsource, hbase, -, -, -, -, L, hLS, hmetricL, -, ρ, hρ, g, hgzero, hgsol, hconv⟩ :=
     exists_local_flow_limit_of_curvature_bound_and_volume_lower_bound X
       (fun n => flowOn_O7 (h n) θ hθ.le) hsol hconn
       (R := b) (r := r) (a := r) (κ := κ) (K := K)
-      hr.le hr (by linarith) hκ hK hrK (by linarith : -θ < 0)
+      hr.le hr (by linarith only [hrb', hb]) hκ hK hrK (neg_neg_of_pos hθ)
       (fun _ hs => hs) (fun _ hs => hs) (fun _ => rfl) hcompact
       (Eventually.of_forall fun n s hs x _ => hcurv n s hs x) hvol'
   let : TopologicalSpace Q := top
@@ -146,15 +148,16 @@ theorem exists_center_defect_lt_of_survivors_CX8
     exact hmetricL n s x v w
   have hhalf : 0 < θ / 2 := half_pos hθ
   have hsub : Icc (-(θ / 2)) 0 ⊆ Icc (-θ) 0 :=
-    fun _ hs => ⟨by linarith [hs.1], hs.2⟩
+    fun _ hs => ⟨by linarith only [hs.1, hθ], hs.2⟩
   simp only [add_zero, neg_div] at hgsol hconv
   have hgsol' : IsSolutionOn (flowOn_O7 g (θ / 2) hhalf.le) := by
     exact isSolutionOn_timeRestrict hgsol
-      (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
-      (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
+      (fun s hs => ⟨by linarith only [hs.1], hs.2⟩)
+      (fun s hs => ⟨by linarith only [hs.1], hs.2⟩)
   have hLS' : ∀ n, IsSolutionOn (flowOn_O7 (fun s => (L (ρ n)).base.metric s) (θ / 2) hhalf.le) := by
     intro n
-    exact isSolutionOn_timeRestrict (hLS (ρ n)) hsub (fun _ hs => ⟨by linarith [hs.1], hs.2⟩)
+    exact isSolutionOn_timeRestrict (hLS (ρ n)) hsub
+      (fun _ hs => ⟨by linarith only [hs.1, hθ], hs.2⟩)
   have hcurv' : ∀ n, ∀ s ∈ Icc (-(θ / 2)) 0, ∀ x : V,
       curvDerivNormSq 0 ((L (ρ n)).base.metric s) x ≤ K ^ 2 := by
     intro n s hs x
@@ -177,8 +180,10 @@ theorem exists_center_defect_lt_of_survivors_CX8
     refine ⟨Y, m, k ∘ f (ρ n), isLocalDiffeomorph_comp hk (hf (ρ n)),
       hinj.comp (hfinj (ρ n)), ?_, hlow, hdef⟩
     rw [hpull, hm, localPullMetric_scaleMetric, localPullMetric_comp]
-  have hev := eventually_defect_lt_of_realized_limit_CX8 Hp g
-    (fun n s => (L (ρ n)).base.metric s) hhalf (by linarith) hK.le hgsol' hLS' hcurv'
+  have hev : ∀ᶠ n in atTop, sSup (defectSet_O5 ((L (ρ n)).base.metric 0) ⟨q, hq⟩) < ε :=
+    eventually_defect_lt_of_realized_limit_CX8 Hp g
+    (fun n s => (L (ρ n)).base.metric s) hhalf
+    (by linarith only [hθ1, hθ]) hK.le hgsol' hLS' hcurv'
     (fun A hA ε hε => by simpa only [hgzero] using hconv A hA 2 ε hε)
     (fun n => (S.slices (φ (ρ n))).time) (fun n => (S.slices (φ (ρ n))).positive)
     (S.times_tendsto.comp (hφ.comp hρ).tendsto_atTop) hreal' ⟨q, hq⟩ ε hε

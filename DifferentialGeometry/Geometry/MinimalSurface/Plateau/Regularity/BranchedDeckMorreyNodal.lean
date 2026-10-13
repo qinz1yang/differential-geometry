@@ -421,7 +421,6 @@ theorem IsMorreyDisk.exists_branched_deck_nodal_chart_of_not_injective
     DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_graph_hessian_bound
       hq hγ hd3 ha
   have hm : 1 ≤ m := hpositive hbranch
-  dsimp only at hrest
   obtain ⟨r, δ, hr, _hδ, hsub, hchart, hreg, _hcenter, _hgap, _hcover, _hcard,
     ρ, hρ, hρr, eRoot, hesource, he, hea, hederiv, heC1, heiC1,
     heSmooth, heiSmooth, _hepower, hheight, N, hNN, hN, hsplit, hgraphs, _hgraphHessian⟩ := hrest
@@ -430,7 +429,8 @@ theorem IsMorreyDisk.exists_branched_deck_nodal_chart_of_not_injective
       Complex.reCLM.comp (ContinuousLinearMap.mul ℝ ℂ (B a i)))
   have hL (v : ℂ) : L v = (chartModelBasis E).equivFunL.symm
       (fun i => (2 : ℝ) * (v * B a i).re) := by
-    simp [L, smul_eq_mul, mul_comm]
+    exact congrArg (chartModelBasis E).equivFunL.symm (funext fun i =>
+      congrArg (fun z : ℂ => (2 : ℝ) * z.re) (mul_comm (B a i) v))
   refine ⟨m, B, eRoot, N, L, hm, hB, hBne, hfactor, ?_⟩
   let U : ℂ → M := diskExtension q
   let p := U a

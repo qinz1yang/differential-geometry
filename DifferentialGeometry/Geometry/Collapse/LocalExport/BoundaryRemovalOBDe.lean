@@ -93,14 +93,13 @@ include C in
 theorem frontier_slim_relInt_OBDe (zc : BoundaryZeroCuspExit74b C.toChain dec) {x : W.Carrier}
     (hxf : x ∈ frontier C.toChain.M₁_BIFc) (hxs : x ∈ dec.slim.piece) :
     x ∈ relInt C.toChain.M₁_BIFc dec.slim.piece := by
-  have hM1c : IsClosed C.toChain.M₁_BIFc := by
-    rw [← C.regionM1_eq_OBD zc]
-    exact isClosed_regionM1_GSAFE zc.zero zc.cusp
+  have hM1c : IsClosed C.toChain.M₁_BIFc :=
+    (C.regionM1_eq_OBD zc) ▸ isClosed_regionM1_GSAFE zc.zero zc.cusp
   have hxX : x ∈ dec.bases.source 2 := hxs.1
   have hfx := dec.slim.faces_subset ⟨x, ⟨hxf, hxX⟩, rfl⟩
   exact relInt_slimPiece_of_faces_OBDe (f := C.toChain.stageMap 2)
     (C.contMDiff_stageMap_OBD 2).continuous (dec.bases.isOpen_source 2 (by decide))
-    (fun y hy => by rw [← dec.bases.image_eq 2]; exact ⟨y, hy, rfl⟩)
+    (fun y hy => (dec.bases.image_eq 2) ▸ ⟨y, hy, rfl⟩)
     (dec.zero.slimSource_inter_preimage_BIF) hxX (hM1c.frontier_subset hxf) hfx
 
 include C in
@@ -116,9 +115,8 @@ theorem hKR_OBDe (geom : BoundaryGeometricExports74b C.toChain dec)
   have hM1 : regionM1 P.stageGeometry.zero P.stageGeometry.cusp = C.toChain.M₁_BIFc :=
     C.regionM1_eq_OBD zc
   have hS : P.cut.slimSet = dec.slim.piece := C.cut_slimSet_eq_OBD P
-  rw [hM1, hS]
-  rw [hS] at hxs
-  refine C.frontier_slim_relInt_OBDe zc ?_ hxs
+  refine (congrArg₂ relInt hM1 hS).symm ▸
+    C.frontier_slim_relInt_OBDe zc ?_ (hS ▸ hxs)
   rw [geom.frontierM₁]
   rcases F with ⟨i, Fm⟩ | ⟨b, Fb⟩
   · obtain ⟨σ, hσ⟩ := zc.zero_link

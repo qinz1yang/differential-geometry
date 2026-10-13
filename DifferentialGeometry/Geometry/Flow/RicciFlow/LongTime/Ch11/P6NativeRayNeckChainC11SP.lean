@@ -445,9 +445,10 @@ theorem native_hnzero_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric
         (∀ i, r i < q.neckRadius (t i)) →
         Tendsto (fun i => r i / q.neckRadius (t i)) atTop (𝓝 0) →
         Tendsto (fun i => r i / Real.sqrt (t i : ℝ)) atTop (𝓝 0) →
-      False :=
-  native_hnzero_of_flowRay_C11SP P g
-    (hflowNRay_of_NJseg_C11SP P g (native_NJslot_of_SL1_C11SP P g hSL1 hBorn))
+      False := by
+  apply native_hnzero_of_flowRay_C11SP P g
+  apply hflowNRay_of_NJseg_C11SP P g
+  exact native_NJslot_of_SL1_C11SP P g hSL1 hBorn
 
 /-- **G5c（PROVISIONAL[hSL1, hBorn]）**：hspine 合同经 SPINE-B G8 + SPINE-C（无 `hneckRay`）。 -/
 theorem hspineTwoLevelTime_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -576,9 +577,10 @@ theorem hspineTwoLevelTime_of_SL1seg_C11SP (P : OrientedThreeStage.{u}) (g : P.M
         ∀ w ∈ riemannianClosedBallOf
             (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) y R,
           curvDerivNorm k (scaleMetric Q hQ (H.stageMetric (H.activeStage t) t)) w ≤ J) :
-    HSpineTwoLevelTime_C11G7B.{u} P g :=
-  hspineTwoLevelTime_of_hnreg_C11SP P g
-    (native_hnreg_of_hnzero_C11SP P g (native_hnzero_of_SL1seg_C11SP P g hSL1 hBorn))
+    HSpineTwoLevelTime_C11G7B.{u} P g := by
+  apply hspineTwoLevelTime_of_hnreg_C11SP P g
+  apply native_hnreg_of_hnzero_C11SP P g
+  exact native_hnzero_of_SL1seg_C11SP P g hSL1 hBorn
 
 
 end GC.LongTime.Ch11
