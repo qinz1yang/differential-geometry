@@ -183,7 +183,7 @@ theorem localFaces_corner_STR (c : rows_STR.circle.Base) (hV : phiVert_STR c = 0
       rw [hkk]
       have e : 2 * (vOf_STR c 0 * w 0 + vOf_STR c 1 * w 1) = a := by
         rw [hw0, hw1]
-        field_simp
+        rw [mul_comm (vOf_STR c 1), div_mul_cancel₀ _ hv1]
         ring
       exact (hdV.trans e).trans ha
     · have hkk : k = kB := Subtype.ext (Finset.mem_singleton.mp hk)

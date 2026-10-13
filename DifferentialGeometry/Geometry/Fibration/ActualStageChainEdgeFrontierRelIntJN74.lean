@@ -255,12 +255,14 @@ theorem frontier_inter_cutM3_JN74
     frontier (edgeM2_EFE C K₃) ∩ C.toGaf02ChainE.cutM3_R74 K₃.carrier =
       frontier (edgeM2_EFE C K₃) \ Subtype.val '' interior
         (Subtype.val ⁻¹' (C.edgeHorizontalDisks_JN74 K₃) : Set (frontier (edgeM2_EFE C K₃))) := by
-  ext x
+  apply Set.ext
+  intro x
+  have hfrontier := mem_relInt_frontier_iff_JN74 (C := C) A hεr hΔ2 hc hϑ
+    hε0 hε hγc hγc1 hβc1 hD hKs hKF hDreg hdD (x := x)
   constructor
   · rintro ⟨hxF, hx3⟩
     refine ⟨hxF, fun hrel => ?_⟩
-    obtain ⟨⟨-, x', hx'T, hx'x⟩, hlt⟩ := (mem_relInt_frontier_iff_JN74 (C := C) A hεr hΔ2 hc hϑ
-      hε0 hε hγc hγc1 hβc1 hD hKs hKF hDreg hdD).mp hrel
+    obtain ⟨⟨-, x', hx'T, hx'x⟩, hlt⟩ := hfrontier.mp hrel
     have hxE : x ∈ C.toGaf02ChainE.cutEdgeSet_R74 K₃.carrier :=
       ⟨hx3.1, hx'x ▸ C.mem_edgeRegion_of_source_JN74 x'.2 hx'T⟩
     exact hx3.2 (C.mem_relInt_of_lt_JN74 hΔ2 K₃ hxE hlt)
@@ -270,8 +272,7 @@ theorem frontier_inter_cutM3_JN74
     obtain ⟨hxE, hlt⟩ := (mem_relInt_iff_JN74 (C := C) A hεr hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hD hKs
       hKF hDreg hdD).mp hrel
     obtain ⟨hT, hsrc⟩ := C.cutEdgeSet_height_le_JN74 hΔ2 K₃ hxE
-    exact (mem_relInt_frontier_iff_JN74 (C := C) A hεr hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hD hKs hKF
-      hDreg hdD).mpr ⟨⟨hxF, ⟨x, hsrc⟩, hT, rfl⟩, hlt⟩
+    exact hfrontier.mpr ⟨⟨hxF, ⟨x, hsrc⟩, hT, rfl⟩, hlt⟩
 
 end FrontierRelInt
 

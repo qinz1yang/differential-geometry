@@ -205,24 +205,24 @@ theorem exists_slimD3Arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
           t ∈ Icc (0 : ℝ) 1))) (dec.slim.arc_disjoint hkk)
   refine ⟨_, γ, ?_, ?_, fun i b => ?_, hnotface⟩
   · intro i j hij
-    rw [himg, himg]
-    exact hdisjp _ _ (fun h => hij (eqv.injective h))
+    exact Set.disjoint_left.2 fun y hi hj =>
+      Set.disjoint_left.1 (hdisjp _ _ (fun h => hij (eqv.injective h)))
+        ((himg i) ▸ hi) ((himg j) ▸ hj)
   · ext y
     constructor
     · intro hy
       obtain ⟨i, hi⟩ := mem_iUnion.1 hy
-      rw [himg] at hi
+      have hi := (himg i) ▸ hi
       obtain ⟨t, ht, rfl⟩ := hi
       have hmem : t ∈ Icc (0 : ℝ) 1 ∩ dec.slim.arc (eqv i).1 ⁻¹'
-          dec.bases.slimBaseDomain_BIFc := by
-        rw [hdec]
-        exact mem_iUnion.2 ⟨(eqv i).2, ht⟩
+          dec.bases.slimBaseDomain_BIFc :=
+        (hdec (eqv i).1).symm ▸ mem_iUnion.2 ⟨(eqv i).2, ht⟩
       exact ⟨mem_iUnion.2 ⟨(eqv i).1, t, hmem.1, rfl⟩, hmem.2⟩
     · rintro ⟨hyK, hyD⟩
       obtain ⟨k, t, ht, rfl⟩ := mem_iUnion.1 hyK
       have hmem : t ∈ Icc (0 : ℝ) 1 ∩ dec.slim.arc k ⁻¹' dec.bases.slimBaseDomain_BIFc :=
         ⟨ht, hyD⟩
-      rw [hdec] at hmem
+      have hmem := hdec k ▸ hmem
       obtain ⟨a, ha⟩ := mem_iUnion.1 hmem
       refine mem_iUnion.2 ⟨eqv.symm ⟨k, a⟩, ?_⟩
       rw [himg, Equiv.apply_symm_apply]
@@ -232,17 +232,15 @@ theorem exists_slimD3Arcs_OBDd (dec : BoundaryActualDecompositionV2b C.toChain)
     · have h0 : (γ i).toFun ((iccEnd false : Icc (0 : ℝ) 1) : ℝ) =
           dec.slim.arc (eqv i).1 (s (eqv i).1 (eqv i).2) :=
         subArc_zero_OBDd (arcE (eqv i).1) (hle _ _).1 (hle _ _).2.1 (hle _ _).2.2
-      rw [h0]
       rcases hends.1 with h | h
-      · exact Or.inr ⟨(eqv i).1, false, by rw [h]; rfl⟩
-      · exact Or.inl (hfrontier h)
+      · exact Or.inr ⟨(eqv i).1, false, h0.trans (congrArg (dec.slim.arc (eqv i).1) h)⟩
+      · exact Or.inl (h0.symm ▸ hfrontier h)
     · have h1 : (γ i).toFun ((iccEnd true : Icc (0 : ℝ) 1) : ℝ) =
           dec.slim.arc (eqv i).1 (e (eqv i).1 (eqv i).2) :=
         subArc_one_OBDd (arcE (eqv i).1) (hle _ _).1 (hle _ _).2.1 (hle _ _).2.2
-      rw [h1]
       rcases hends.2 with h | h
-      · exact Or.inr ⟨(eqv i).1, true, by rw [h]; rfl⟩
-      · exact Or.inl (hfrontier h)
+      · exact Or.inr ⟨(eqv i).1, true, h1.trans (congrArg (dec.slim.arc (eqv i).1) h)⟩
+      · exact Or.inl (h1.symm ▸ hfrontier h)
 
 end BoundaryGaf02ChainE
 

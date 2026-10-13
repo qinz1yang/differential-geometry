@@ -252,7 +252,7 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
   have hv2 : ‖posPart c.d.hk y‖ ^ 2 ≤ k.ν ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hy.2.2 2
   have hu2 : uq c.d.hk c.hkq y ^ 2 = 4 * k.δ ^ 2 := by
     have : (c.σ * uq c.d.hk c.hkq y) ^ 2 = uq c.d.hk c.hkq y ^ 2 := by
-      rw [mul_pow]; nlinarith
+      rw [mul_pow, pow_two c.σ, hσ2, one_mul]
     rw [← this, hu]; ring
   have hneg2 : ‖negPart c.d.hk y‖ ^ 2 = 4 * k.δ ^ 2 := by
     rw [norm_negPart_sq c.d.hk c.hkq, hu2]
@@ -263,9 +263,11 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
   obtain ⟨t₁, ht₁, hft, hstay, -⟩ := exists_exit_mem_leftTube (D := c.D) c.hfs c.hq c.hε (y := y)
     (by nlinarith) (by
       intro h
-      have := congrArg (fun z => ‖z‖ ^ 2) h
-      simp only [norm_zero] at this
-      rw [hneg2] at this; nlinarith)
+      have hzero := congrArg (fun z => ‖z‖ ^ 2) h
+      simp only [norm_zero, zero_pow two_ne_zero] at hzero
+      rw [hneg2] at hzero
+      have hpos : 0 < 4 * k.δ ^ 2 := by positivity
+      exact hpos.ne' hzero)
     (by
       rw [morseNormalForm_split, hneg2]
       nlinarith [sq_nonneg ‖posPart c.d.hk y‖])
@@ -302,9 +304,10 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
     exact h
   have hne : ∀ s ∈ Icc 0 t₁, uq c.d.hk c.hkq (γ s) ≠ 0 := by
     intro s hs h0
-    have := hu_ge s hs
-    rw [norm_negPart_sq c.d.hk c.hkq, h0] at this
-    nlinarith
+    have hbound := hu_ge s hs
+    rw [norm_negPart_sq c.d.hk c.hkq, h0, zero_pow two_ne_zero] at hbound
+    have hpos : 0 < 4 * k.δ ^ 2 := by positivity
+    exact (not_le_of_gt hpos) hbound
   have hsign : ∀ s ∈ Icc 0 t₁, c.σ * uq c.d.hk c.hkq (γ s) < 0 := by
     intro s hs
     have hstay' : ∀ u ∈ uIcc 0 s, c.D.flow u x ∈ c.qBall := by
@@ -318,11 +321,18 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
     have hprod := c.uq_sign_const hstay' hne'
     have hx0 : c.d.χ.symm x = y := by rw [hxdef, c.chart_q_symm_eq' hsq]
     rw [hx0] at hprod
-    have hneg : c.σ * uq c.d.hk c.hkq y < 0 := by rw [hu]; linarith
+    have hneg : c.σ * uq c.d.hk c.hkq y < 0 := by
+      rw [hu]
+      exact neg_lt_zero.mpr (mul_pos (by norm_num) hδ)
     have e : (c.σ * uq c.d.hk c.hkq (γ s)) * (c.σ * uq c.d.hk c.hkq y) =
         uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s x)) * uq c.d.hk c.hkq y := by
       change (c.σ * uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s x))) * (c.σ * uq c.d.hk c.hkq y) = _
-      linear_combination (uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s x)) * uq c.d.hk c.hkq y) * hσ2
+      calc
+        (c.σ * uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s x))) *
+            (c.σ * uq c.d.hk c.hkq y) =
+          c.σ ^ 2 * (uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s x)) *
+            uq c.d.hk c.hkq y) := by ring
+        _ = _ := by rw [pow_two c.σ, hσ2, one_mul]
     have hpos : 0 < (c.σ * uq c.d.hk c.hkq (γ s)) * (c.σ * uq c.d.hk c.hkq y) := by
       rw [e]; exact hprod
     exact neg_of_mul_pos_left hpos hneg.le
@@ -332,11 +342,16 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
     have h2 := hu_ge s hs
     rw [norm_negPart_sq c.d.hk c.hkq] at h2
     have h3 : (2 * k.δ) ^ 2 ≤ (c.σ * uq c.d.hk c.hkq (γ s)) ^ 2 := by
-      rw [mul_pow]; nlinarith
+      calc
+        (2 * k.δ) ^ 2 = 4 * k.δ ^ 2 := by ring
+        _ ≤ uq c.d.hk c.hkq (γ s) ^ 2 := h2
+        _ = (c.σ * uq c.d.hk c.hkq (γ s)) ^ 2 := by
+          rw [mul_pow, pow_two c.σ, hσ2, one_mul]
     have h4 : 2 * k.δ ≤ |c.σ * uq c.d.hk c.hkq (γ s)| := by
-      rw [← sq_le_sq₀ (by linarith) (abs_nonneg _), sq_abs]; exact h3
+      rw [← sq_le_sq₀ (mul_nonneg (by norm_num) hδ.le) (abs_nonneg _), sq_abs]
+      exact h3
     rw [abs_of_neg h1] at h4
-    linarith
+    simpa only [neg_neg] using neg_le_neg h4
   set z' := c.D.flow t₁ x with hz'def
   have hz'γ : c.d.χ (γ t₁) = z' := hχγ t₁ (right_mem_Icc.2 ht₁)
   have hγt₁R : morseNorm n (γ t₁) ≤ c.d.R :=
@@ -369,14 +384,14 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
         rw [← hy'x, c.d.χ.left_inv (c.d.hball (k.qSupportRegion_subset_ball hy'))]
       have := hsign' s hs
       rw [h1] at this
-      linarith [hy'.2.2]
+      linarith only [this, hy'.2.2, hδ]
     · exact hseg_basin s hs (hk.closedFlowTube_subset_basin hS)
   have hΦ₁ : k.cancellationFlow t₁ x = z' :=
     k.cancellationFlow_eq_flow_of_avoid (fun s hs => havoid₁ s (Ico_subset_Icc_self hs)) t₁ (right_mem_Icc.2 ht₁)
   have hΦ₂ : k.cancellationFlow hk.T₂ z' = c.D.flow hk.T₂ z' :=
     k.cancellationFlow_eq_flow_of_avoid (fun s hs => havoid₂ s (Ico_subset_Icc_self hs)) hk.T₂
       (right_mem_Icc.2 hk.hT₂)
-  refine ⟨t₁ + hk.T₂, by linarith [hk.hT₂], ?_⟩
+  refine ⟨t₁ + hk.T₂, add_nonneg ht₁ hk.hT₂, ?_⟩
   rw [k.cancellationFlow_add, hΦ₁, hΦ₂]
   exact hfT₂.le
 

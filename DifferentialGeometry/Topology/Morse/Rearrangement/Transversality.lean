@@ -1890,20 +1890,20 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   have hsupp : 2 * η + 18 * ρ ^ 2 / η < (D.chart p hp).R ^ 2 := by
     rw [hρdef, hηdef]
     have : 18 * ε ^ 2 / (8 * ε) = 9 * ε / 4 := by field_simp; ring
-    rw [this]; linarith
-  have hηrm : η ≤ D.rm p hp ^ 2 := by rw [hηdef]; linarith
-  have hr₀η : 4 * (D.chart p hp).r₀ ^ 2 < η := by rw [hηdef]; linarith
-  have hεη : ε ≤ η / 2 := by rw [hηdef]; linarith
-  have hr₀ε : (D.chart p hp).r₀ ^ 2 ≤ 8 * ε := by linarith
+    rw [this]; linarith only [hε, hrmp, hrmpR]
+  have hηrm : η ≤ D.rm p hp ^ 2 := by rw [hηdef]; linarith only [hε, hrmp]
+  have hr₀η : 4 * (D.chart p hp).r₀ ^ 2 < η := by rw [hηdef]; linarith only [hr₀p]
+  have hεη : ε ≤ η / 2 := by rw [hηdef]; linarith only [hε]
+  have hr₀ε : (D.chart p hp).r₀ ^ 2 ≤ 8 * ε := by linarith only [hr₀p, hε]
   have hB : 2 * η + ρ ^ 2 / ε < D.rm p hp ^ 2 := by
     rw [hρdef, hηdef]
     have : ε ^ 2 / ε = ε := by field_simp
-    rw [this]; linarith
-  have hεq : 2 * ε ≤ (D.chart q hq).R ^ 2 := by linarith
-  have hεp : 2 * ε ≤ (D.chart p hp).R ^ 2 := by linarith
+    rw [this]; linarith only [hε, hrmp, hrmpR]
+  have hεq : 2 * ε ≤ (D.chart q hq).R ^ 2 := by linarith only [hε, hrmq, hrmqR]
+  have hεp : 2 * ε ≤ (D.chart p hp).R ^ 2 := by linarith only [hε, hrmp, hrmpR]
   have hηc : f p + η < c := by rw [hηdef]; exact hc
   have hlevη : ∀ y, f y ∈ Icc (f p + η) (f q - ε) → ∀ p' hp', y ∉ D.smallBall p' hp' :=
-    fun y hy => hlev y ⟨by rw [hηdef] at hy; linarith [hy.1], hy.2⟩
+    fun y hy => hlev y ⟨by rw [hηdef] at hy; linarith only [hy.1, hε], hy.2⟩
   have hlt : (D.chart q hq).k < (D.chart p hp).k := by
     rw [← (D.chart q hq).hkidx, ← (D.chart p hp).hkidx]; exact hidx
   obtain ⟨z, hzρ, hzF⟩ := exists_sard_z (D := D) (p := p) (hq := hq) (ε := ε) (c := c) (η := η)
@@ -1943,8 +1943,8 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   obtain ⟨r', hr', hr'p, hr'q, hr'ε, hr'δ⟩ := exists_small_radius hr₀p0 hr₀q0 hε
     (show 0 < 2 * ε * δ by positivity)
   have hr₁ : 0 < r' / 2 := by positivity
-  have hle₁ : r' / 2 ≤ (Dt.chart p hp).r₀ := by rw [hDtchart]; linarith
-  have hle₂ : r' / 2 ≤ (Dt.chart q hq).r₀ := by rw [hDtchart]; linarith
+  have hle₁ : r' / 2 ≤ (Dt.chart p hp).r₀ := by rw [hDtchart]; linarith only [hr', hr'p]
+  have hle₂ : r' / 2 ≤ (Dt.chart q hq).r₀ := by rw [hDtchart]; linarith only [hr', hr'q]
   obtain ⟨D', hD'⟩ : ∃ D' : GradientLikeStrip I f a b crit,
     shrink₂ (D := Dt) hf hp hq hpq' hr₁ hle₁ hr₁ hle₂ = D' := ⟨_, rfl⟩
   have hχ : ∀ p' hp', (D'.chart p' hp').χ = (Dt.chart p' hp').χ := fun p' hp' => by
@@ -1964,8 +1964,8 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
     fun p' hp' h1 h2 => by rw [← hD']; exact shrink₂_r₀_of_ne _ _ _ _ _ _ _ _ hp' h1 h2
   have hsmall : ∀ p' hp', D'.smallBall p' hp' ⊆ Dt.smallBall p' hp' := fun p' hp' => by
     rw [← hD']; exact smallBall_shrink₂_subset _ _ _ _ _ _ _ _ p' hp'
-  have hεp' : (Dt.chart p hp).r₀ ^ 2 < 4 * ε := by rw [hDtchart]; linarith
-  have hεq' : (Dt.chart q hq).r₀ ^ 2 < 4 * ε := by rw [hDtchart]; linarith
+  have hεp' : (Dt.chart p hp).r₀ ^ 2 < 4 * ε := by rw [hDtchart]; linarith only [hr₀p, hε]
+  have hεq' : (Dt.chart q hq).r₀ ^ 2 < 4 * ε := by rw [hDtchart]; linarith only [hr₀q, hε]
   have hV : ∀ x, f p + ε / 2 ≤ f x → f x ≤ f q - ε / 2 → D'.V x = Dt.V x := fun x hx1 hx2 => by
     rw [← hD']; exact shrink₂_V_eq _ _ _ _ _ _ _ _ hεp' hεq' hx1 hx2
   have hV_out : ∀ x, x ∉ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' →
@@ -1983,27 +1983,30 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   have hUo := isOpen_between (M := M) hf.continuous (f p + ε / 2) (f q - ε / 2)
   have hV' : ∀ x ∈ {x : M | f p + ε / 2 < f x ∧ f x < f q - ε / 2}, Dt.V x = D'.V x :=
     fun x hx => (hV x hx.1.le hx.2.le).symm
-  have hcab : c ∈ Icc a b := ⟨by linarith, by linarith⟩
+  have hcab : c ∈ Icc a b := ⟨by linarith only [hpa, hc, hε],
+    by linarith only [hqb, hcq, hε]⟩
   have hunitL : ∀ y, f y ∈ uIcc (f q - ε) c → ∀ p' hp', y ∉ Dt.smallBall p' hp' := by
     intro y hy p' hp'
     rw [uIcc_of_ge hcq.le] at hy
     rw [hDtsmall]
-    exact hlev y ⟨by linarith [hy.1], hy.2⟩ p' hp'
+    exact hlev y ⟨by linarith only [hy.1, hc, hε], hy.2⟩ p' hp'
   have hunitR : ∀ y, f y ∈ uIcc (f p + ε) c → ∀ p' hp', y ∉ Dt.smallBall p' hp' := by
     intro y hy p' hp'
-    rw [uIcc_of_le (by linarith)] at hy
+    rw [uIcc_of_le (by linarith only [hc, hε])] at hy
     rw [hDtsmall]
-    exact hlev y ⟨hy.1, by linarith [hy.2]⟩ p' hp'
+    exact hlev y ⟨hy.1, by linarith only [hy.2, hcq]⟩ p' hp'
   have hUL : ∀ y, f y ∈ uIcc (f q - ε) c → y ∈ {x : M | f p + ε / 2 < f x ∧ f x < f q - ε / 2} := by
     intro y hy
     rw [uIcc_of_ge hcq.le] at hy
-    exact ⟨by linarith [hy.1], by linarith [hy.2]⟩
+    exact ⟨by linarith only [hy.1, hc, hε], by linarith only [hy.2, hε]⟩
   have hUR : ∀ y, f y ∈ uIcc (f p + ε) c → y ∈ {x : M | f p + ε / 2 < f x ∧ f x < f q - ε / 2} := by
     intro y hy
-    rw [uIcc_of_le (by linarith)] at hy
-    exact ⟨by linarith [hy.1], by linarith [hy.2]⟩
-  have hℓL : f q - ε ∈ Icc a b := ⟨by linarith, by linarith⟩
-  have hℓR : f p + ε ∈ Icc a b := ⟨by linarith, by linarith⟩
+    rw [uIcc_of_le (by linarith only [hc, hε])] at hy
+    exact ⟨by linarith only [hy.1, hε], by linarith only [hy.2, hcq, hε]⟩
+  have hℓL : f q - ε ∈ Icc a b := ⟨by linarith only [hpa, hc, hcq, hε],
+    by linarith only [hqb, hε]⟩
+  have hℓR : f p + ε ∈ Icc a b := ⟨by linarith only [hpa, hε],
+    by linarith only [hc, hcq, hqb, hε]⟩
   have hleftD' : D'.leftSphere q hq ε c = Dt.leftSphere q hq ε c := by
     unfold leftSphere
     rw [hχ q hq, leftModelSphere_eq (hk q hq)]
@@ -2026,25 +2029,25 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
     rw [hχ p hp, rightTube_eq hp (hk p hp)]
     exact flow_image_eq_of_agree_levels hf hℓR hcab hunitR hUo hV' hUR fun x hx => by
       obtain ⟨y, hy, rfl⟩ := hx
-      rw [hlevel_tube p hp y ?_ (by rw [hDtchart]; linarith)]
+      rw [hlevel_tube p hp y ?_ (by rw [hDtchart]; linarith only [hrmpR, hrmp, hε])]
       · exact hy.1
       · have h1 := ModelField.nf_sub_eq (Dt.chart p hp).hk (f p) y
         rw [hy.1] at h1
         rw [morseNorm_sq_eq_negPart_add_posPart (Dt.chart p hp).hk]
-        linarith [hy.2]
+        linarith only [h1, hy.2, hδε]
   have htubeD'L : D'.flow (f q - ε - c) '' ((D'.chart q hq).χ '' D'.leftTube q hq ε δ) =
       Dt.flow (f q - ε - c) '' ((Dt.chart q hq).χ '' Dt.leftTube q hq ε δ) := by
     rw [hχ q hq, leftTube_eq hq (hk q hq)]
     exact flow_image_eq_of_agree_levels hf hℓL hcab hunitL hUo hV' hUL fun x hx => by
       obtain ⟨y, hy, rfl⟩ := hx
-      rw [hlevel_tube q hq y ?_ (by rw [hDtchart]; linarith)]
+      rw [hlevel_tube q hq y ?_ (by rw [hDtchart]; linarith only [hrmqR, hrmq])]
       · exact hy.1
       · have h1 := ModelField.nf_sub_eq (Dt.chart q hq).hk (f q) y
         rw [hy.1] at h1
         rw [morseNorm_sq_eq_negPart_add_posPart (Dt.chart q hq).hk]
-        linarith [hy.2]
+        linarith only [h1, hy.2, hδε]
   have hnocommon := nocommon_of_agree (D := Dt) (D' := D') hf hp hq hpq' hχ hk hsmall hε hr' hr'ε
-    hr'δ (by rw [hrm, hDtrmp2]; linarith) (by rw [hrm, hDtrmq2]; exact hrmq) hV (by linarith) hcq
+    hr'δ (by rw [hrm, hDtrmp2]; linarith only [hε]) (by rw [hrm, hDtrmq2]; exact hrmq) hV (by linarith only [hc, hε]) hcq
     (fun y hy p' hp' => by rw [hDtsmall]; exact hlev y hy p' hp') htube
   refine ⟨D', fun p' hp' => ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_, r', hr', ?_, ?_, hr'ε,
     hnocommon, δ, hδ, hδε, hr'δ, ?_⟩
@@ -2054,9 +2057,9 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   · rw [hR', hDtchart]
   · intro p' hp'
     by_cases h1 : p' = p
-    · subst h1; rw [hr₀p']; linarith
+    · subst h1; rw [hr₀p']; linarith only [hr', hr'p]
     · by_cases h2 : p' = q
-      · subst h2; rw [hr₀q']; linarith
+      · subst h2; rw [hr₀q']; linarith only [hr', hr'q]
       · rw [hr₀' p' hp' h1 h2, hDtchart]
   · rw [hrm, hDtrmp2]
   · intro p' hp' h
@@ -2066,12 +2069,12 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   · intro x hx hxp hxq
     rw [hV_half x hxp hxq]
     rcases hx with hx | hx
-    · exact hDtV_le x (by rw [hηdef]; linarith)
+    · exact hDtV_le x (by rw [hηdef]; linarith only [hx])
     · exact hDtV_ge x (by rw [hηdef]; exact hx)
   · rw [hleftD', hleft]
   · rw [hrightD', hleftD']; exact hsep
-  · rw [hr₀p']; linarith
-  · rw [hr₀q']; linarith
+  · rw [hr₀p']; linarith only [hr']
+  · rw [hr₀q']; linarith only [hr']
   · rw [htubeD', htubeD'L]; exact htube
 
 end GradientLikeStrip
