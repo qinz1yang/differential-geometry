@@ -469,10 +469,11 @@ theorem drvResE_DT_Cg_DC_of_DJ4_T0X
   have hslabT : ∀ n (i : Fin (K n).eventCount),
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime
         ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
-        (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i => by
-    have h := hslab0 n i
-    beta_reduce at h
-    rwa [hQe n, hTc n] at h
+        (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i =>
+    Eq.mp (congrArg₂
+      (fun Q t => ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime Q
+        (min ((K n).time i.succ) t))
+      (hQe n) (hTc n)) (hslab0 n i)
   have hfinK : ∀ n, riemannianEDistOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n))
       ((seedTrace n).point ((K n).toHistory.activeStage (σ n))

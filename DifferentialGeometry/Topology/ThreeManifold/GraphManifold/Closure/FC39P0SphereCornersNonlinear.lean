@@ -76,7 +76,8 @@ theorem not_linear_height_cycleRimChart (lam : ℝ) :
     exact heq
   have h1 := hval 1 (by norm_num)
   have h2 := hval (-1) (by norm_num)
-  linarith
+  have hsum := congrArg₂ (fun a b : ℝ => a + b) h1 h2
+  norm_num at hsum
 
 /-- The south polar disk handle of the S³ edge layer. -/
 def sphereSouthHandle_CIRCB : Fin sphereEdgeLayer.handleCount :=

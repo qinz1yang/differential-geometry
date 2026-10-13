@@ -463,9 +463,9 @@ theorem hgapJF_loc_of_producers_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 
   obtain ⟨Cb, Rn, ζ, δ₀, m₀, hCbb, hζb, hδb, hRnb, hm₀b, hmain⟩ := hG9 Ctime₀
   refine ⟨Cb, Rn, ζ, δ₀, m₀, hCbb, hζb, hδb, hRnb, hm₀b, ?_⟩
   intro P g F q C1 C2 Ctime hC1 hC2 hCt hanti hδq records hP5L hTD a₀ ha₀ hHI
-  refine ⟨Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records Cb Rn ζ δ₀ m₀
-    hCbb (fun n => (hζb n).1) (fun n => (hδb n).1) ha₀ (fun _ => 0) hP5L hδq hanti),
-    fun {T₀ Qt} hT₀' hJ11F hJ15F hOpenFJ => ?_⟩
+  have hdiag := diagonalPack_nom_CXKN (H := F.tower.history) records Cb Rn ζ δ₀ m₀
+    hCbb (fun n => (hζb n).1) (fun n => (hδb n).1) ha₀ (fun _ => 0) hP5L hδq hanti
+  refine ⟨Classical.choose hdiag, fun {T₀ Qt} hT₀' hJ11F hJ15F hOpenFJ => ?_⟩
   obtain ⟨Phi, hPhi, hphi⟩ :=
     Perelman.exists_admissiblePinchingFunction_phiAlmostNonnegative_of_fixedHamiltonIveyRegion.{u}
       (a₀ := 1) one_pos
@@ -478,9 +478,7 @@ theorem hgapJF_loc_of_producers_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 
     hroom hball hdistσ hfin hlt
   -- D-7：records / J4 / J5 / J8 取 KNOM 的一次 `choose_spec`（固定档 ζ = δ₀ = 1/(n+1)、Rn = n+1、m₀ = n+2）
   obtain ⟨p, recordsK, hcan, hδo, hacco, hrado, hordo, -, hJ8, -, -, -⟩ :=
-    Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      Cb Rn ζ δ₀ m₀ hCbb
-      (fun n => (hζb n).1) (fun n => (hδb n).1) ha₀ (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
+    Classical.choose_spec hdiag T₀ hT₀' ind
   have hδ : ∀ n (i : Fin (Ho n).eventCount), T₀ n ≤ (Ho n).time i.succ →
       q.delta ((Ho n).time i.succ) ≤ 1 / ((n : ℝ) + 1) :=
     fun n i hi => (hδo n i hi).trans (hδb n).2
@@ -493,17 +491,30 @@ theorem hgapJF_loc_of_producers_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 
       max (((n : ℝ) + 1) / c n) (max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹) ≤
       ((recordsK n i hi).static b).neck.scale := fun n i hi b =>
     (mul_le_mul_of_nonneg_right (le_max_left _ _)
-      (le_trans (by have := hc n; positivity) (le_max_left _ _))).trans (hJ6' n i hi b)
+      (le_trans (div_nonneg (add_nonneg (Nat.cast_nonneg n) zero_le_one) (hc n).le)
+        (le_max_left _ _))).trans (hJ6' n i hi b)
   have hQs : ∀ n : ℕ, 0 < c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹ :=
-    fun n => mul_pos (hc n) (lt_of_lt_of_le (by have := hc n; positivity) (le_max_left _ _))
+    fun n => mul_pos (hc n) (lt_of_lt_of_le
+      (div_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) (hc n))
+      (le_max_left _ _))
   have hbirthK : ∀ n i hi b, c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹ ≤
       Cb n * (((Ho n).recordsKRescale_P6X3 (hc n) (recordsK n) i hi).static b).neck.scale := by
     intro n i hi b
     have h := (Ho n).hscaleK_rescale_P6X3 (hc n) (recordsK n) (hJ6' n) i hi b
     refine qs_le_birth_of_tail_P6HN (hCbb n).1 (le_max_right ((n : ℝ) + 1) _) (hQs n).le ?_
     exact (mul_le_mul_of_nonneg_left (le_max_right _ _)
-      (le_trans zero_le_one (le_trans (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])
+      (le_trans zero_le_one (le_trans (le_add_of_nonneg_left (Nat.cast_nonneg n))
         (le_max_left _ _)))).trans h
+  have hslabT := fun n => (Ho n).eventSlabsDerivT_rescale_P6KT (hc n)
+    (GC.LongTime.Ch11.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
+      ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
+      (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n)
+  have hfinalT := fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale_P6KT (hc n)
+    (tK := (Tno n : ℝ))
+    (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
+      (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
+        (fun t ht => q.neckRadius_pos t ht)
+        (le_max_right (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹) ht0 htK.le) hK') hK
   have hCWS := hmain hC1 hC2 hCt (K := K) (Tn := fun n => (Tn n : ℝ)) σ y hfin
     (fun n => hsT n) (Q := fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
     (T₀ := fun n => max 1 (T₀ n / c n)) (p := fun n => (p n).rescale_P6N (c n) (hc n))
@@ -513,15 +524,8 @@ theorem hgapJF_loc_of_producers_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 
     (fun n => (Ho n).hHI_rescale_P6X3 (hc n) (hHI (ind n)))
     (fun n => (Ho n).hcanK_rescale_P6X3 (hc n) (recordsK n) (hcan n))
     (fun n => (Ho n).hδF_rescale_P6X3 (hc n) (hδo n)) hacco hrado hordo hQs
-    (fun n => (Ho n).eventSlabsDerivT_rescale_P6KT (hc n)
-      (GC.LongTime.Ch11.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
-        ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
-        (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n))
-    (fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale_P6KT (hc n)
-      (tK := (Tno n : ℝ))
-      (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
-        (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
-          (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK)
+    hslabT
+    hfinalT
     hbirthK (fun n => (Ho n).hbirthA_rescale_P6X3 (hc n) (recordsK n) (hJ8 n)) hsel
   obtain ⟨κd, hκd, hvolO⟩ :=
     hJ11F A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
@@ -544,11 +548,9 @@ theorem hgapJF_loc_of_producers_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 
     intro T hT
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
-    exact ⟨0 + (v : ℝ), by linarith [h1 n], hpin n v x⟩
-  have hR1 : ∀ n, 1 ≤ R n := fun n => by
-    have := hRr n
-    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+    exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv), hpin n v x⟩
+  have hR1 : ∀ n, 1 ≤ R n :=
+    fun n => (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -556,8 +558,8 @@ theorem hgapJF_loc_of_producers_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
@@ -574,16 +576,9 @@ theorem hgapJF_loc_of_producers_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 
       (hHI (ind n)) (le_max_left _ _) i,
     fun n hK => (Ho n).phiAlmostNonnegative_finalSlab_rescale_P6WR2 hphi (hc n) (records (ind n))
       ha₀ (hHI (ind n)) (le_max_left _ _) hK,
-    fun n => (Ho n).eventSlabsDerivT_rescale_P6KT (hc n)
-      (GC.LongTime.Ch11.hslabKT_of_supply_P6KT2 hTD le_rfl hanti (fun t ht => q.neckRadius_pos t ht)
-        ind (fun n => max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹)
-        (fun n => (Tno n : ℝ)) (fun _ => le_max_right _ _) n),
-    fun n hK => (Ho n).derivativeBoundBefore_finalSlab_min_rescale_P6KT (hc n)
-      (tK := (Tno n : ℝ))
-      (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
-        (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
-          (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
-    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
+    hslabT,
+    hfinalT,
+    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n), mul_comm]; exact hT₀l n),
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 

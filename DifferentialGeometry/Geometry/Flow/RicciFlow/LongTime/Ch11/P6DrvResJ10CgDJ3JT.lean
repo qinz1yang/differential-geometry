@@ -411,29 +411,63 @@ theorem drvResE_Cg_DC_of_DJ3_JT
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, r₀, w, hr₀, hw, hvol, Phi, hPhi,
-    hPhiK, κU, phi, hκU, hphi, Q, a₀K, ha₀K, hHI, hδ, hscale, hbirth, hpinchK, hJ3, hT₀X,
-    hrest⟩ :=
+  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hpayload⟩ :=
     h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  have hslabT : ∀ n (i : Fin (K n).eventCount),
-      ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
-        (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i =>
-    OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono_JP _
-      (hrest.1 n i (Fin.castSucc_lt_last i)) le_rfl le_rfl (min_le_left _ _)
-  have hfinK : ∀ n, riemannianEDistOf ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (σ n)) (σ n))
-      ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
-        ((K n).toHistory.activeStage_mono (has n)) ((K n).toHistory.activeStage_mono (hsT n)))
-      (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
-  have hhalf := ObservedHistory.hhalf_of_room_one_A6K σ Tn R L hRpos hroom
-  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) hC2
-    hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ hphi
-    hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
-    hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos_JT ha₀ hc ha₀K) hT₀X hJ3
-  exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
-    hvol, Phi, hPhi, hPhiK, κU, phi, hκU, hphi, Q, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
+  have hblk : J10Blk_JT K σ y R := by
+    obtain ⟨_, _, hvolume⟩ := hpayload
+    obtain ⟨_, hPhi⟩ := hvolume.2.2.2
+    obtain ⟨_, phi, hkernel⟩ := hPhi.2.2
+    obtain ⟨Q, a₀K, ha₀K, hHI, hδ, hscale, hbirth, hpinchK, hJ3, hT₀X, hrest⟩ :=
+      hkernel.2.2
+    have hslabT : ∀ n (i : Fin (K n).eventCount),
+        ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime (Q n)
+          (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i =>
+      OrientedThreeStage.IncomingSlab.DerivativeBoundBefore.mono_JP _
+        (hrest.1 n i (Fin.castSucc_lt_last i)) le_rfl le_rfl (min_le_left _ _)
+    have hfinK : ∀ n, riemannianEDistOf ((K n).toHistory.stageMetric
+        ((K n).toHistory.activeStage (σ n)) (σ n))
+        ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+          ((K n).toHistory.activeStage_mono (has n)) ((K n).toHistory.activeStage_mono (hsT n)))
+        (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
+    have hhalf := ObservedHistory.hhalf_of_room_one_A6K σ Tn R L hRpos hroom
+    exact j10Blk_of_tail_JT (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) hC2
+      hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ hkernel.2.1
+      hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
+      hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos_JT ha₀ hc ha₀K) hT₀X hJ3
+  obtain ⟨Cst, hsurv, hext⟩ := hblk
+  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, ?_⟩
+  refine Exists.imp (fun r₀ => ?_) hpayload
+  intro hr₀
+  refine Exists.imp (fun w => ?_) hr₀
+  intro hw
+  refine And.imp_right ?_ hw
+  intro hw'
+  refine And.imp_right ?_ hw'
+  intro hvolume
+  refine And.imp_right ?_ hvolume
+  intro hPhi
+  refine Exists.imp (fun Phi => ?_) hPhi
+  intro hPhi'
+  refine And.imp_right ?_ hPhi'
+  intro hPhiK
+  refine And.imp_right ?_ hPhiK
+  intro hkernel
+  refine Exists.imp (fun κU => ?_) hkernel
+  intro hκU
+  refine Exists.imp (fun phi => ?_) hκU
+  intro hphi
+  refine And.imp_right ?_ hphi
+  intro hphi'
+  refine And.imp_right ?_ hphi'
+  intro hcore
+  refine Exists.imp (fun Q => ?_) hcore
+  intro hQ
+  refine Exists.imp (fun a₀K => ?_) hQ
+  intro htail
+  exact ⟨htail.2.1, htail.2.2.1, htail.2.2.2.1, htail.2.2.2.2.1,
+    htail.2.2.2.2.2.1, htail.2.2.2.2.2.2.2.2⟩
 
 /-- **`DrvResE_DT_Cg_DJ3_JT → DrvResE_DT_Cg_DC`（`_JT`，PROVED）**：同 `drvResE_DT_of_DJ3_JT`。 -/
 theorem drvResE_DT_Cg_DC_of_DJ3_JT
@@ -448,38 +482,71 @@ theorem drvResE_DT_Cg_DC_of_DJ3_JT
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, r₀, w, hr₀, hw, hvol, Phi, hPhi,
-    hPhiK, κU, phi, hκU, hphi, a₀K, ha₀K, hHI, hδ, hscale, hbirth, hpinchK, hJ3, hT₀X, hrest⟩ :=
+  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hpayload⟩ :=
     h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  obtain ⟨hslab0, -⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
-    q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
-    (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
-  have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
-    mul_div_cancel_left₀ _ (hc n).ne'
-  have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
-      ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
-    (RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)).symm
-  have hslabT : ∀ n (i : Fin (K n).eventCount),
-      ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime
-        ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
-        (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i => by
-    have h := hslab0 n i
-    beta_reduce at h
-    rwa [hQe n, hTc n] at h
-  have hfinK : ∀ n, riemannianEDistOf ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (σ n)) (σ n))
-      ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
-        ((K n).toHistory.activeStage_mono (has n)) ((K n).toHistory.activeStage_mono (hsT n)))
-      (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
-  have hhalf := ObservedHistory.hhalf_of_room_one_A6K σ Tn R L hRpos hroom
-  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) hC2
-    hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ hphi
-    hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
-    hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos_JT ha₀ hc ha₀K) hT₀X hJ3
-  exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
-    hvol, Phi, hPhi, hPhiK, κU, phi, hκU, hphi, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
+  have hblk : J10Blk_JT K σ y R := by
+    obtain ⟨_, _, hvolume⟩ := hpayload
+    obtain ⟨_, hPhi⟩ := hvolume.2.2.2
+    obtain ⟨_, phi, hkernel⟩ := hPhi.2.2
+    obtain ⟨a₀K, ha₀K, hHI, hδ, hscale, hbirth, hpinchK, hJ3, hT₀X, hrest⟩ :=
+      hkernel.2.2
+    obtain ⟨hslab0, -⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
+      q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
+      (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
+    have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
+      mul_div_cancel_left₀ _ (hc n).ne'
+    have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
+        ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
+      (RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)).symm
+    have hslabT : ∀ n (i : Fin (K n).eventCount),
+        ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime
+          ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
+          (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i => by
+      have h := hslab0 n i
+      beta_reduce at h
+      rwa [hQe n, hTc n] at h
+    have hfinK : ∀ n, riemannianEDistOf ((K n).toHistory.stageMetric
+        ((K n).toHistory.activeStage (σ n)) (σ n))
+        ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+          ((K n).toHistory.activeStage_mono (has n)) ((K n).toHistory.activeStage_mono (hsT n)))
+        (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
+    have hhalf := ObservedHistory.hhalf_of_room_one_A6K σ Tn R L hRpos hroom
+    exact j10Blk_of_tail_JT (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) hC2
+      hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ hkernel.2.1
+      hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
+      hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos_JT ha₀ hc ha₀K) hT₀X hJ3
+  obtain ⟨Cst, hsurv, hext⟩ := hblk
+  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, ?_⟩
+  refine Exists.imp (fun r₀ => ?_) hpayload
+  intro hr₀
+  refine Exists.imp (fun w => ?_) hr₀
+  intro hw
+  refine And.imp_right ?_ hw
+  intro hw'
+  refine And.imp_right ?_ hw'
+  intro hvolume
+  refine And.imp_right ?_ hvolume
+  intro hPhi
+  refine Exists.imp (fun Phi => ?_) hPhi
+  intro hPhi'
+  refine And.imp_right ?_ hPhi'
+  intro hPhiK
+  refine And.imp_right ?_ hPhiK
+  intro hkernel
+  refine Exists.imp (fun κU => ?_) hkernel
+  intro hκU
+  refine Exists.imp (fun phi => ?_) hκU
+  intro hphi
+  refine And.imp_right ?_ hphi
+  intro hphi'
+  refine And.imp_right ?_ hphi'
+  intro hcore
+  refine Exists.imp (fun a₀K => ?_) hcore
+  intro htail
+  exact ⟨htail.2.1, htail.2.2.1, htail.2.2.2.1, htail.2.2.2.2.1,
+    htail.2.2.2.2.2.1, htail.2.2.2.2.2.2.2.2⟩
 
 /-- **桥孪生（`_JT`）**：`hDrvJ_of_drvRes_Cg_DC_DJ2_JP` 陈述逐字，`hres` 换 `_DJ3_JT` 版 + 引擎级 `ha₀`。 -/
 theorem hDrvJ_of_drvRes_Cg_DC_DJ3_JT {Cg : ℝ} (hCg : 4 ≤ Cg)
