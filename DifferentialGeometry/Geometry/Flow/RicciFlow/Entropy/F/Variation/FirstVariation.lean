@@ -31,10 +31,8 @@ theorem fFunctionalFirstVariationFormula_of_pointwise_identity [MeasurableSpace 
     FFunctionalFirstVariationFormula weightedMeasure firstVariation scalarCurvature
       lapPotential gradPotentialNormSq potentialVariation metricVariationTrace
       metricVariationRicciHess := by
-  unfold FFunctionalFirstVariationFormula
-  rw [hfirst]
-  apply integral_congr_ae
-  exact Filter.Eventually.of_forall hpoint
+  exact hfirst.trans
+    (congrArg (fun f : M -> Real => ∫ x, f x ∂weightedMeasure) (funext hpoint))
 
 theorem fFunctionalFirstVariation_eq_integral_of_formula
     [MeasurableSpace M]
@@ -58,8 +56,7 @@ theorem fFunctionalFirstVariation_eq_integral_of_formula
           gradPotentialNormSq potentialVariation metricVariationTrace
           metricVariationRicciHess x
         ∂weightedMeasure := by
-  rw [fFunctionalFirstVariation_eq_of_hasFirstVariationAt hderiv]
-  exact hformula
+  exact (fFunctionalFirstVariation_eq_of_hasFirstVariationAt hderiv).trans hformula
 
 end
 
