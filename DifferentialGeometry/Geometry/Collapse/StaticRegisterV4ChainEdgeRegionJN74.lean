@@ -92,35 +92,39 @@ theorem cut_edgeSet_inter_M₃_eq_vertical_JN74 (A : SmoothStageBases74 S)
         (S.closedStagesAt_OCL B hT hεr A zero).cut F).vertical := by
   have hE := S.goodCut_edgeSet_eq_OCL B hT hεr hNb hcw
   have hES := S.edgeSet_at_OCL B hT hεr A zero hE
-  rw [hES, S.cut_M₃_at_JN74 B hT hεr A zero hNb hcw,
+  have hM3 := S.cut_M₃_at_JN74 B hT hεr A zero hNb hcw
+  have hheight := (S.closedStagesAt_OCL B hT hεr A zero).edge_height
+  have hlevel := (S.closedStagesAt_OCL B hT hεr A zero).edge_level
+  generalize hP : S.closedStagesAt_OCL B hT hεr A zero = P at F hES hM3 hheight hlevel ⊢
+  rw [hES, hM3,
     ← image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective,
     S.goodCut_edgeSet_inter_M₃_JN74 B hT hεr A hNb hcw]
   ext y
   constructor
   · rintro ⟨x, ⟨hxE, hxH⟩, rfl⟩
-    have hy : M.ψ x ∈ (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSet := by
+    have hy : M.ψ x ∈ P.cut.edgeSet := by
       rw [hES]
       exact ⟨x, hxE, rfl⟩
     obtain ⟨hpar, hproj, hhgt⟩ := hy
-    have hsrc : M.ψ x ∈ (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource :=
-      (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSet_subset_edgeSource ⟨hpar, hproj, hhgt⟩
+    have hsrc : M.ψ x ∈ P.cut.edgeSource :=
+      P.cut.edgeSet_subset_edgeSource ⟨hpar, hproj, hhgt⟩
     refine ⟨⟨M.ψ x, hsrc⟩, ⟨hproj, ?_⟩, rfl⟩
-    change (S.closedStagesAt_OCL B hT hεr A zero).A.edge.height ⟨M.ψ x, hpar⟩ =
-      (S.closedStagesAt_OCL B hT hεr A zero).A.edge.level
-    rw [(S.closedStagesAt_OCL B hT hεr A zero).edge_level,
-      (S.closedStagesAt_OCL B hT hεr A zero).edge_height ⟨M.ψ x, hpar⟩, M.ψ.symm_apply_apply]
+    change P.A.edge.height ⟨M.ψ x, hpar⟩ =
+      P.A.edge.level
+    rw [hlevel,
+      hheight ⟨M.ψ x, hpar⟩, M.ψ.symm_apply_apply]
     exact hxH
   · rintro ⟨⟨y, hsrc⟩, ⟨hproj, hh⟩, rfl⟩
-    have hy : y ∈ (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSet := by
-      refine ⟨(S.closedStagesAt_OCL B hT hεr A zero).A.edge.restrictParent_le _ hsrc, hproj, ?_⟩
+    have hy : y ∈ P.cut.edgeSet := by
+      refine ⟨P.A.edge.restrictParent_le _ hsrc, hproj, ?_⟩
       exact le_of_eq hh
     rw [hES] at hy
     obtain ⟨x, hxE, rfl⟩ := hy
     refine ⟨x, ⟨hxE, ?_⟩, rfl⟩
-    have h2 := (S.closedStagesAt_OCL B hT hεr A zero).edge_height
-      ⟨M.ψ x, (S.closedStagesAt_OCL B hT hεr A zero).A.edge.restrictParent_le _ hsrc⟩
+    have h2 := hheight
+      ⟨M.ψ x, P.A.edge.restrictParent_le _ hsrc⟩
     rw [M.ψ.symm_apply_apply] at h2
-    rw [← h2, ← (S.closedStagesAt_OCL B hT hεr A zero).edge_level]
+    rw [← h2, ← hlevel]
     exact hh
 
 /-- **The rim facts of the produced stage geometry from the three remaining primitives**

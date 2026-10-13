@@ -260,7 +260,7 @@ theorem hdistL_large_win_gate_HCTD :
         ENNReal.ofReal ((L k / 2 + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((Aseed + 3) * 1) :=
     (hdσ.and (hL.eventually_ge_atTop 0)).mono fun k hk =>
       le_trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal
-        (div_le_div_of_nonneg_right (by linarith [hk.2]) (Real.sqrt_nonneg _)))) hk.1
+        (div_le_div_of_nonneg_right (by linarith only [hk.2]) (Real.sqrt_nonneg _)))) hk.1
   have hgood2 : ∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
       (σ k : ℝ) - (L k / 2) ^ (2 : ℕ) / R k ≤ (v : ℝ) →
       ∀ z : ((Kh k).stageAt v).Carrier,
@@ -276,19 +276,19 @@ theorem hdistL_large_win_gate_HCTD :
     intro k v hav hvs hvL z hz hRz
     refine hgood k v hav hvs ?_ z (hz.trans (add_le_add le_rfl ?_)) hRz
     · have h1 : (L k / 2) ^ (2 : ℕ) / R k ≤ L k ^ (2 : ℕ) / R k :=
-        div_le_div_of_nonneg_right (by have := sq_nonneg (L k); linarith) (hRpos k).le
-      linarith
+        div_le_div_of_nonneg_right (by linarith only [sq_nonneg (L k)]) (hRpos k).le
+      linarith only [hvL, h1]
     · rcases le_total 0 (L k) with h0 | h0
       · exact ENNReal.ofReal_le_ofReal
-          (div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
+          (div_le_div_of_nonneg_right (by linarith only [h0]) (Real.sqrt_nonneg _))
       · rw [ENNReal.ofReal_of_nonpos
-          (div_nonpos_of_nonpos_of_nonneg (by linarith) (Real.sqrt_nonneg _))]
+          (div_nonpos_of_nonpos_of_nonneg (by linarith only [h0]) (Real.sqrt_nonneg _))]
         exact zero_le
   have hb := betaStar_P6BB (Ctime := Ctime) (Cball := fun r => 9 * Ktr r 1)
     (Cgrid := fun r T => 9 * Ktr r T)
   have hstay := hST (Cball := fun r => 9 * Ktr r 1) (Cgrid := fun r T => 9 * Ktr r T)
     (β := fun r T => gridStep_P6BB Ctime (fun r => 9 * Ktr r 1) (fun r T => 9 * Ktr r T) r T)
-    (by linarith) hDm hacc hm hδlim hb.1 hb.2 hfamT (hballT_of_tracedRegion_gate_HCTD hK hTR)
+    (by linarith only [hC2]) hDm hacc hm hδlim hb.1 hb.2 hfamT (hballT_of_tracedRegion_gate_HCTD hK hTR)
     (hgridTr_of_tracedRegion_gate_HCTD hK hTR) T r hT hr ind c hc Tn pT hTc aSeed haT hclock hone
       hsm hvolG h2G hnrG
     seedTrace σ y R hsT has (fun k => L k / 2) hRdef hRpos hRr hL2 hsel hgood2 haS hTnS hroom
@@ -301,7 +301,7 @@ theorem hdistL_large_win_gate_HCTD :
   have hQ1 : (1 : ℝ) ≤ Q := hQ ▸ le_max_right _ _
   have hQ4 : (4 : ℝ) ≤ Q := hQ ▸ (le_max_right _ _).trans (le_max_left _ _)
   have hQ9 : 9 * Ktr r T ≤ Q := hQ ▸ (le_max_left _ _).trans (le_max_left _ _)
-  filter_upwards [hstay, htr, hfinE, haS (2 * T) (by linarith),
+  filter_upwards [hstay, htr, hfinE, haS (2 * T) (by linarith only [hT]),
     hL.eventually_ge_atTop (16 * Real.sqrt (cDist_P6DL2 C2 Q) + 2 + 2 * T),
     hradii.eventually_ge_atTop (8 * T * Real.sqrt (cDist_P6DL2 C2 Q))]
     with k hstk htrk hfk haSk hLk hRk
@@ -313,13 +313,13 @@ theorem hdistL_large_win_gate_HCTD :
   have hR1 : (1 : ℝ) ≤ R k := by
     have h0 := hRr k
     have h00 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    linarith
+    linarith only [h0, h00]
   have hTR0 : 0 < T / R k := div_pos hT hRk0
   have e2 : 2 * T / R k = T / R k + T / R k := by ring
   have hsc0 := Real.sqrt_nonneg (cDist_P6DL2 C2 Q)
   filter_upwards [hstk p' q hq hcross, htrk p' q hq hcross,
     Ioo_mem_nhdsLT (show max ((Kh k).time (i k).castSucc) ((σ k : ℝ) - T / R k) <
-      (Kh k).time (i k).succ from max_lt hcs (by linarith))] with t hst htr' hti
+      (Kh k).time (i k).succ from max_lt hcs (by linarith only [hσ', hTR0]))] with t hst htr' hti
   intro τ hτ1 hτ2 hτ3 z hz
   have ht1 : (Kh k).time (i k).castSucc < t := lt_of_le_of_lt (le_max_left _ _) hti.1
   have htσ0 : (σ k : ℝ) - T / R k < t := lt_of_le_of_lt (le_max_right _ _) hti.1
@@ -331,7 +331,7 @@ theorem hdistL_large_win_gate_HCTD :
     (Kh k).activeStage_eq_of_mem_slab_P6F3 (i k) tt ht1.le hti.2
   have htσ : tt ≤ σ k := by
     change t ≤ (σ k : ℝ)
-    linarith [hti.2]
+    linarith only [hti.2, hσ']
   obtain ⟨y', hy'⟩ := (Kh k).exists_heq_stageAt_P6JW he p'
   obtain ⟨z', hz'⟩ := (Kh k).exists_heq_stageAt_P6JW he z
   have hzy : z' ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage tt) tt) y'
@@ -344,7 +344,7 @@ theorem hdistL_large_win_gate_HCTD :
   have ha₁eq' : (a₁ : ℝ) = t - T / R k := ha₁eq
   have haSa₁ : aSeed k ≤ a₁ := by
     change (aSeed k : ℝ) ≤ a₁
-    linarith
+    linarith only [haSk, htσ0, ha₁eq', e2]
   have hP : ∀ zc : ((Kh k).stage (i k).castSucc).Carrier, HEq z' zc →
       zc ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
         (r / Real.sqrt (R k)) := by
@@ -372,7 +372,7 @@ theorem hdistL_large_win_gate_HCTD :
         (lt_of_le_of_lt hs.2 hti.2)
     have ha₁s : a₁ ≤ sI := by
       change (a₁ : ℝ) ≤ s
-      linarith [hs.1]
+      linarith only [ha₁eq', hτ1, hs.1]
     have hst' : sI ≤ tt := by
       change s ≤ t
       exact hs.2
@@ -394,36 +394,41 @@ theorem hdistL_large_win_gate_HCTD :
   -- 数值（E1）（E2）
   have hE1 : 8 * T * Real.sqrt (cDist_P6DL2 C2 Q) ≤ Real.sqrt (R k) := by
     have := Real.sqrt_nonneg (R k)
-    linarith
-  have hE2 : 16 * Real.sqrt (cDist_P6DL2 C2 Q) + 2 ≤ L k := by linarith
+    linarith only [hRk, this]
+  have hE2 : 16 * Real.sqrt (cDist_P6DL2 C2 Q) + 2 ≤ L k := by
+    linarith only [hLk, hT]
   obtain ⟨ℓ, K, h, hℓ, hℓM, hℓr, hKℓ, hKr, hKC, hh, hbud, hLc, hLs, hdrift⟩ :=
     large_numerics_P6DL2 Ctime hC2 hQ1 hR1 hT hE1 hE2
   have hLk1 : 1 ≤ L k := by
     have := Real.sqrt_nonneg (cDist_P6DL2 C2 Q)
-    linarith
-  have haτ : (aSeed k : ℝ) ≤ τ := by linarith
+    linarith only [this, hLk, hT]
+  have haτ : (aSeed k : ℝ) ≤ τ := by
+    linarith only [haSk, htσ0, hτ1, e2]
   have hLτ : (σ k : ℝ) - L k ^ 2 / R k ≤ τ := by
     have h2T : 2 * T ≤ L k ^ 2 := by
-      calc 2 * T ≤ L k := by linarith
+      calc 2 * T ≤ L k := by
+             linarith only [hLk, Real.sqrt_nonneg (cDist_P6DL2 C2 Q)]
         _ = 1 * L k := (one_mul _).symm
-        _ ≤ L k * L k := mul_le_mul_of_nonneg_right hLk1 (by linarith)
+        _ ≤ L k * L k := mul_le_mul_of_nonneg_right hLk1 (zero_le_one.trans hLk1)
         _ = L k ^ 2 := (sq _).symm
     have : 2 * T / R k ≤ L k ^ 2 / R k := div_le_div_of_nonneg_right h2T hRk0.le
     have e : 2 * T / R k = T / R k + T / R k := by ring
-    linarith
+    linarith only [this, htσ0, hτ1, e]
   have hMτ : 1 ≤ 2 * (Q * R k) * τ := by
     have hQR : 1 ≤ Q * R k := one_le_mul_of_one_le_of_one_le hQ1 hR1
     have hτ1' : 1 ≤ τ := (hone k).trans haτ
-    have := mul_le_mul hQR hτ1' zero_le_one (by linarith)
-    linarith
+    have := mul_le_mul hQR hτ1' zero_le_one (zero_le_one.trans hQR)
+    linarith only [this]
   have hmain := (Kh k).hdistL_large_single_P6DL2 (haT k) (hsT k) (has k) (hsm k) (hclock k)
     (seedTrace k) (ha₀ k) (hpin k) (y k) hRk0 (hgood k) (i k) h1 h2 z (τ₀ := τ) (t := t) hτ3 hti.2
-    haτ (by linarith [hti.2]) hLτ (by positivity) (mul_le_mul_of_nonneg_right hQ4 hRk0.le) hC2
+    haτ (by linarith only [hτ2, hti.2, hσ']) hLτ (by positivity)
+    (mul_le_mul_of_nonneg_right hQ4 hRk0.le) hC2
     (fun s hs => (hpt s hs).1) hh hbud hℓ hℓM hℓr hKℓ hKr hKC hMτ hLc (by linarith)
     (by linarith) hLs hfk (fun s hs => (hpt s hs).2) τ ⟨le_rfl, hτ2⟩
   refine hmain.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
   have hc8 : (0 : ℝ) ≤ 8 / ℓ := div_nonneg (by norm_num) hℓ.le
-  calc 8 / ℓ * (t - τ) ≤ 8 / ℓ * (T / R k) := mul_le_mul_of_nonneg_left (by linarith) hc8
+  calc 8 / ℓ * (t - τ) ≤ 8 / ℓ * (T / R k) :=
+         mul_le_mul_of_nonneg_left (by linarith only [hτ1]) hc8
     _ ≤ 1 := hdrift
 
 /-- **G4b 槽（`_DLW`，PROVISIONAL[`hTRs`]）**：顶层 `hdistLA` 槽逐字（εP6 ≤ ε₀）。 -/
@@ -655,7 +660,7 @@ theorem hdistLA_win_of_TRs_gate_HCTD :
   have hte : StandardCap.transitionEnd + 10 < capWindowRadius_C11E + 1 := by
     have := StandardCap.transitionEnd_pos
     unfold capWindowRadius_C11E
-    linarith
+    linarith only [this]
   intro Aseed hA T r hT hr ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm hvolG h2G hnrG
     seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii hdist hceil
     i hi

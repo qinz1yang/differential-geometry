@@ -478,11 +478,11 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
     intro T hT
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
-    exact ⟨0 + (v : ℝ), by linarith [h1 n], hpin n v x⟩
+    exact ⟨0 + (v : ℝ), by linarith only [h1 n, hn, hv], hpin n v x⟩
   have hR1 : ∀ n, 1 ≤ R n := fun n => by
     have := hRr n
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+    linarith only [hRr n, this]
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -490,8 +490,8 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by linarith only [hR1 n]
+      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith only [hR1 n])
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
@@ -513,7 +513,7 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
     change 2 * (1 : ℝ) ^ 2 < (Tno n : ℝ) / c n
     rw [lt_div_iff₀ hcn]
     change 2 * (1 : ℝ) ^ 2 * (r n ^ 2) < (Tno n : ℝ)
-    linarith
+    linarith only [h2]
   have hdistC := hdistC_final_of_scaleK_P6FQ (K := K) σ y R hfin hRpos (fun n => (hlt n).le) Tn
     aSeed haT hsT has pT seedTrace L hL hroom htimeT hsm hclock hwin
     (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) (fun n => div_pos ha₀ (hc n))
@@ -521,7 +521,7 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
     (fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n))
     (fun n => (Ho n).hcanK_rescale_P6X3 (hc n) (recordsK n) (hcan n)) hacc hrad hord
     (fun n => (Ho n).hscaleK_rescale_P6X3 (hc n) (recordsK n) (hJ6 n)) hRQ
-    (fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]))
+    (fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith only [hT₀l n]))
   refine ⟨Ctime₀, Phi, fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale_P6N (c n) (hc n),
     fun n => q.rescale_P6N (c n) (hc n), fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n),
@@ -544,7 +544,7 @@ theorem hgapJF_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric
       (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
         (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
-    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
+    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith only [hT₀l n]),
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
@@ -1003,11 +1003,11 @@ theorem hgapJF8_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metri
     intro T hT
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
-    exact ⟨0 + (v : ℝ), by linarith [h1 n], hpin n v x⟩
+    exact ⟨0 + (v : ℝ), by linarith only [h1 n, hn, hv], hpin n v x⟩
   have hR1 : ∀ n, 1 ≤ R n := fun n => by
     have := hRr n
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+    linarith only [hRr n, this]
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -1015,8 +1015,8 @@ theorem hgapJF8_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metri
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by linarith only [hR1 n]
+      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith only [hR1 n])
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
@@ -1038,7 +1038,7 @@ theorem hgapJF8_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metri
     change 2 * (1 : ℝ) ^ 2 < (Tno n : ℝ) / c n
     rw [lt_div_iff₀ hcn]
     change 2 * (1 : ℝ) ^ 2 * (r n ^ 2) < (Tno n : ℝ)
-    linarith
+    linarith only [h2]
   have hdistC := hdistC_final_of_scaleK_P6FQ (K := K) σ y R hfin hRpos (fun n => (hlt n).le) Tn
     aSeed haT hsT has pT seedTrace L hL hroom htimeT hsm hclock hwin
     (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) (fun n => div_pos ha₀ (hc n))
@@ -1046,7 +1046,7 @@ theorem hgapJF8_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metri
     (fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n))
     (fun n => (Ho n).hcanK_rescale_P6X3 (hc n) (recordsK n) (hcan n)) hacc hrad hord
     (fun n => (Ho n).hscaleK_rescale_P6X3 (hc n) (recordsK n) (hJ6 n)) hRQ
-    (fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]))
+    (fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith only [hT₀l n]))
   refine ⟨Ctime₀, Phi, fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale_P6N (c n) (hc n),
     fun n => q.rescale_P6N (c n) (hc n), fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n),
@@ -1069,7 +1069,7 @@ theorem hgapJF8_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metri
       (fun hK' => GC.LongTime.Ch11.finalSlabDerivT_of_supply_P6KT hTD le_rfl (ind n)
         (fun _ ht0 htK => GC.LongTime.Ch11.ceil_of_antitone_P6KT2 hanti
           (fun t ht => q.neckRadius_pos t ht) (le_max_right _ _) ht0 htK.le) hK') hK,
-    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
+    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith only [hT₀l n]),
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
