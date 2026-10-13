@@ -102,13 +102,18 @@ private theorem mvfderiv_conjugation_one_apply
       (LinearIsometryEquiv.groupLieAlgebraEquiv U : W →L[ℝ] W) (A w) -
         A ((LinearIsometryEquiv.groupLieAlgebraEquiv U : W →L[ℝ] W) w) := by
   let O := 𝓘(ℝ, skewAdjoint.submodule ℝ (W →L[ℝ] W))
-  have hbase := (LinearIsometryEquiv.contMDiff_toContinuousLinearMap (E := W) (n := 1)
-    (1 : W ≃ₗᵢ[ℝ] W)).mdifferentiableAt (by simp)
+  have hbase : MDifferentiableAt O 𝓘(ℝ, W →L[ℝ] W)
+      (fun g : W ≃ₗᵢ[ℝ] W => (g : W →L[ℝ] W)) 1 :=
+    LinearIsometryEquiv.hasMFDerivAt_toContinuousLinearMap_one.mdifferentiableAt
   have hi : ContMDiff O 𝓘(ℝ, W →L[ℝ] W) 1
       (fun g : W ≃ₗᵢ[ℝ] W => (g.symm : W →L[ℝ] W)) :=
     LinearIsometryEquiv.contMDiff_iff.mp contMDiff_id.inv
-  have hw := (hi.clm_apply (contMDiff_const (c := w)) 1).mdifferentiableAt (by simp)
-  have hAw := (mdifferentiableAt_const (c := (A : W →L[ℝ] W))).clm_apply hw
+  have hw : MDifferentiableAt O 𝓘(ℝ, W)
+      (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 :=
+    (hi.clm_apply (contMDiff_const (c := w)) 1).mdifferentiableAt (by simp)
+  have hAw : MDifferentiableAt O 𝓘(ℝ, W)
+      (fun g : W ≃ₗᵢ[ℝ] W => A (g.symm w)) 1 :=
+    (mdifferentiableAt_const (c := (A : W →L[ℝ] W))).clm_apply hw
   have hAwder := congrArg (fun D => D U)
     ((mdifferentiableAt_const (c := (A : W →L[ℝ] W))).mvfderiv_clm_apply hw)
   simp only [mvfderiv_const, ContinuousLinearMap.comp_zero, add_zero,

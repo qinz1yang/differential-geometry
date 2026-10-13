@@ -770,13 +770,20 @@ def FinalBody0Exp_P6KF (ε C : ℝ) : Prop :=
 theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     (hB' : FinalPrefixBodyExp_P6KF.{u} ε C) :
     FinalRingsBodyExp_P6KF.{u} ε C := by
-  intro C1' C2' Ctime' hC1 hC2 hCt Ctime phi hphi K t htl htK G hG Q T₀ p pF recordsK recordsF yG a₀
+  intro C1' C2' Ctime' hC1 hC2 hCt Ctime phi hphi K t htl htK G hG
+  have hGeq : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
+      ((htl n).trans (htK n)) le_rfl := funext hG
+  subst G
+  let G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
+    ((htl n).trans (htK n)) le_rfl
+  intro Q T₀ p pF recordsK recordsF yG a₀
     hHI hcanK hδF hacc hrad
-    hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos
+    hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh
+  subst hKh
+  intro σ y R hσ hyG hRn hRpos
     κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg _hCg hgood hwin hdistQ
     _κ _Aκ hκ _r _ρV hρV hroom hdistσ hκR hclosG hκRF hclosGF hanchor0 hbcadC hclock hsmall hhalf
     ha₀ hDmX hT₀X hRa hsepX hfinX hsel
-  subst hKh
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon :=
     fun n => (htl n).trans (htK n)
   have hC2' : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
@@ -898,8 +905,6 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
   obtain ⟨hwit, hderivK⟩ := hwit_hderiv_of_selection_Cg_P6M3 (fun n => (K n).toHistory) Tn aSeed σ
     haT hsT has pT seedTrace y R L hRpos hL hgood hwin hdist
-  obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
-      ((htl n).trans (htK n)) le_rfl := funext hG
   -- E 帧（final 截断 history；J10GEN2A final prefix_full 原式）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
@@ -1014,11 +1019,18 @@ theorem finalBody_noJ10_coarse_P6KF :
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     FinalRingsBodyExp_P6KF.{u} ε (p6CoarseC_C11GT6.{u} ε) := by
   intro ε hε h11 hεW hεX hεN hεcone
-  obtain ⟨hC, hdec⟩ := Classical.choose_spec
+  have hspec := Classical.choose_spec
     ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε h11)
-  rw [p6CoarseC_eq_C11GT6.{u} ⟨hε, h11⟩]
-  exact @hcloseF_rings_noJ10_exp_P6KF.{u} epsW_CXOU2.{u} ε hε h11 hεW hεX hεN hεcone _ hC
-    (hdec ε hε hεW)
+  exact @Eq.mpr
+    (FinalRingsBodyExp_P6KF.{u} ε (p6CoarseC_C11GT6.{u} ε))
+    (FinalRingsBodyExp_P6KF.{u} ε (Classical.choose
+      ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε h11)))
+    (congrArg (FinalRingsBodyExp_P6KF.{u} ε)
+      (p6CoarseC_eq_C11GT6.{u} ⟨hε, h11⟩))
+    (@hcloseF_rings_noJ10_exp_P6KF.{u} epsW_CXOU2.{u} ε hε h11 hεW hεX hεN hεcone
+      (Classical.choose
+        ((Classical.choose_spec ancientWitness_decoupled_P6P.{u}).2 ε hε h11))
+      hspec.1 (hspec.2 ε hε hεW))
 
 /-- consumer（接线见证）。 -/
 example := @finalBody_noJ10_coarse_P6KF.{u}

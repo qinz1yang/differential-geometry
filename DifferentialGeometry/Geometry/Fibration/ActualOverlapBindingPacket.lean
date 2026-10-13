@@ -136,14 +136,15 @@ theorem fc23_circle_tests_RFC
   have hrj2 : 99 / 100 * ρ i < ρ j := by rwa [lt_div_iff₀ hri] at hs1
   obtain ⟨y, hD1, hD2, hyi, hlift⟩ := circle_reference_lift_KA4 P hi hx hβ ξ hξ
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
-  have hDpos : 0 < dist x y := by linarith
-  have hxy : x ≠ y := fun h => by rw [h, dist_self] at hDpos; exact lt_irrefl _ hDpos
+  have hDpos : 0 < dist x y := by linarith only [hri, hD1]
+  have hxy : x ≠ y := dist_pos.mp hDpos
   obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
-  have hyy : y' = y := dist_le_zero.mp (by linarith)
-  rw [hyy] at hgy
-  refine ⟨y, w₀, hw₀, hgy, hD1, hD2, hlift, by rw [mem_ball]; linarith,
-    by rw [mem_ball]; linarith, ?_, by linarith, by linarith, by rw [mem_ball]; linarith⟩
+  have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
+  have hgy : ScaledGeodesicReaches_RFC g hmetric x w₀ y := hyy ▸ hgy
+  refine ⟨y, w₀, hw₀, hgy, hD1, hD2, hlift, by rw [mem_ball]; linarith only [hxi, hri],
+    by rw [mem_ball]; linarith, ?_, by linarith only [hD1, hri],
+    by linarith only [hD1, hrj1, hri], by rw [mem_ball]; linarith⟩
   rw [mem_ball]
   have := dist_triangle y i j
   rw [dist_comm i j] at this
@@ -176,46 +177,55 @@ theorem fc23_edge_tests_RFC
   have hbpos : 0 < b := by
     obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split_KA3 P.toLocalChartFamily hj
     exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ f
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hbinv : 1000 * Δ ≤ b⁻¹ := by
     rw [le_inv_comm₀ (by positivity) hbpos]
     rwa [one_div] at hb
   have hb1 : b ≤ 1 / 1000 := hb.trans (by
-    rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith)
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith only [hΔ])
+  have hΔj : 3 * ρ j ≤ Δ * ρ j := mul_le_mul_of_nonneg_right hΔ hrj.le
+  have hbj : b * ρ j ≤ (1 / 1000) * ρ j := mul_le_mul_of_nonneg_right hb1 hrj.le
   have hxjd : dist x j < (14 * Δ + 4 * 10) * ρ j := mem_ball.mp hxj
   obtain ⟨y, hdxy, hlift, hyj⟩ := edge_lift_KA4 P.toLocalChartFamily hj (t := 200 * Δ) hxjd
-    (by positivity) (by linarith)
+    (by positivity) (by linarith only [hΔ, hb1, hbinv])
   have hD1 : (200 * Δ - 3 * b) * ρ j ≤ dist x y := by
-    have h' : 200 * Δ - 3 * b ≤ (ρ j)⁻¹ * dist x y := by linarith [(abs_le.mp hdxy).1]
+    have h' : 200 * Δ - 3 * b ≤ (ρ j)⁻¹ * dist x y := by
+      linarith only [(abs_le.mp hdxy).1]
     have := (le_inv_mul_iff₀ hrj).mp h'
-    linarith
+    linarith only [this]
   have hD2 : dist x y ≤ (200 * Δ + 3 * b) * ρ j := by
-    have h' : (ρ j)⁻¹ * dist x y ≤ 200 * Δ + 3 * b := by linarith [(abs_le.mp hdxy).2]
+    have h' : (ρ j)⁻¹ * dist x y ≤ 200 * Δ + 3 * b := by
+      linarith only [(abs_le.mp hdxy).2]
     have := (inv_mul_le_iff₀ hrj).mp h'
-    linarith
-  have hDpos : 0 < dist x y := lt_of_lt_of_le (by nlinarith) hD1
-  have hxy : x ≠ y := fun h => by rw [h, dist_self] at hDpos; exact lt_irrefl _ hDpos
-  have ht : 400 * ρ i < (200 * Δ - 3 * b) * ρ j := by nlinarith
-  have h400 : 400 * ρ i ≤ dist x y := by linarith
+    linarith only [this]
+  have ht : 400 * ρ i < (200 * Δ - 3 * b) * ρ j := by
+    linarith only [hΔj, hbj, hrj2, hri]
+  have hDpos : 0 < dist x y := lt_of_lt_of_le (by positivity) (ht.le.trans hD1)
+  have hxy : x ≠ y := dist_pos.mp hDpos
+  have h400 : 400 * ρ i ≤ dist x y := ht.le.trans hD1
   obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
   obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (by positivity) h400
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
-  have hyy : y' = y := dist_le_zero.mp (by linarith)
-  rw [hyy] at hgy
-  have hx100 : x ∈ ball j (100 * Δ * ρ j) := by rw [mem_ball]; nlinarith
+  have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
+  have hgy : ScaledGeodesicReaches_RFC g hmetric x w₀ y := hyy ▸ hgy
+  have hx100 : x ∈ ball j (100 * Δ * ρ j) := by
+    rw [mem_ball]
+    linarith only [hxjd, hΔj, hrj]
   have hy1000 : y ∈ ball j (1000 * Δ * ρ j) := by
     rw [mem_ball]
-    have h' : (ρ j)⁻¹ * dist y j < 1000 * Δ := by linarith
+    have h' : (ρ j)⁻¹ * dist y j < 1000 * Δ := by
+      linarith only [hyj, hΔ, hb1]
     have := (inv_mul_lt_iff₀ hrj).mp h'
-    linarith
+    linarith only [this]
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
   have hzi : z ∈ ball i (410 * ρ i) := by
     rw [mem_ball]
     have := dist_triangle z x i
     rw [dist_comm z x] at this
-    linarith
-  refine ⟨y, w₀, hw₀, hgy, hx100, hy1000, by nlinarith, hD1, hD2, hlift,
-    by rw [mem_ball]; linarith, by linarith, ht, z, hxz, hzy, hzi, hgz⟩
+    linarith only [this, hxz, hxi]
+  refine ⟨y, w₀, hw₀, hgy, hx100, hy1000, by linarith only [hD1, hΔj, hbj, hrj],
+    hD1, hD2, hlift, by rw [mem_ball]; linarith only [hxi, hri],
+    by linarith only [hri], ht, z, hxz, hzy, hzi, hgz⟩
 
 /-- **FC23 item 2, slim chart (FC22 route)**: at `x ∈ D_i` for a listed slim chart `j` (ratio in
 `(.99, 1.01)`, `x ∈ B(j, (.91L + 40)ρ(j))`, `L = 10⁶Δ`, `Δ ≥ 1`, `0 < σ_s ≤ 1/12`,
@@ -248,52 +258,62 @@ theorem fc23_slim_tests_RFC
     let Sj := P.slim.centre j hj
     let _ := Sj.instZ
     exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ Sj.split
-  have hΔ0 : 0 < Δ := by linarith
-  have hL : (1000000 : ℝ) ≤ 10 ^ 6 * Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hL : (1000000 : ℝ) ≤ 10 ^ 6 * Δ := by linarith only [hΔ]
   have hbinv : 100 * (10 ^ 6 * Δ) ≤ (β 1)⁻¹ := by
     rw [le_inv_comm₀ (by positivity) hbpos]
     rwa [one_div] at hb
   have hb1 : β 1 ≤ 1 / 1000 := hb.trans (by
-    rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith)
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith only [hL])
+  have hLj : 1000000 * ρ j ≤ (10 ^ 6 * Δ) * ρ j :=
+    mul_le_mul_of_nonneg_right hL hrj.le
+  have hbj : β 1 * ρ j ≤ (1 / 1000) * ρ j := mul_le_mul_of_nonneg_right hb1 hrj.le
   have hxjd : dist x j < (91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j := mem_ball.mp hxj
   obtain ⟨y, hdxy, hlift, hyj⟩ := slim_lift_KA5 P.toLocalChartFamily hj
-    (t := 10 * (10 ^ 6 * Δ)) hxjd (by positivity) (by linarith)
+    (t := 10 * (10 ^ 6 * Δ)) hxjd (by positivity) (by linarith only [hL, hb1, hbinv])
   have hD1 : (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y := by
     have h' : 10 * (10 ^ 6 * Δ) - 3 * β 1 ≤ (ρ j)⁻¹ * dist x y := by
-      linarith [(abs_le.mp hdxy).1]
+      linarith only [(abs_le.mp hdxy).1]
     have := (le_inv_mul_iff₀ hrj).mp h'
-    linarith
+    linarith only [this]
   have hD2 : dist x y ≤ (10 * (10 ^ 6 * Δ) + 3 * β 1) * ρ j := by
     have h' : (ρ j)⁻¹ * dist x y ≤ 10 * (10 ^ 6 * Δ) + 3 * β 1 := by
-      linarith [(abs_le.mp hdxy).2]
+      linarith only [(abs_le.mp hdxy).2]
     have := (inv_mul_le_iff₀ hrj).mp h'
-    linarith
-  have ht : 400 * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j := by nlinarith
+    linarith only [this]
+  have ht : 400 * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j := by
+    linarith only [hLj, hbj, hrj2, hri]
   have hDpos : 0 < dist x y := lt_of_lt_of_le (by positivity) (ht.le.trans hD1)
-  have hxy : x ≠ y := fun h => by rw [h, dist_self] at hDpos; exact lt_irrefl _ hDpos
-  have h400 : 400 * ρ i ≤ dist x y := by linarith
+  have hxy : x ≠ y := dist_pos.mp hDpos
+  have h400 : 400 * ρ i ≤ dist x y := ht.le.trans hD1
   obtain ⟨w₀, hw₀, hseg⟩ := exists_scaled_minimizing_seg_KA4 g hmetric hxy
   obtain ⟨z, hxz, hzy, hgz⟩ := hseg (400 * ρ i) (by positivity) h400
   obtain ⟨y', -, hy'y, hgy⟩ := hseg (dist x y) dist_nonneg le_rfl
-  have hyy : y' = y := dist_le_zero.mp (by linarith)
-  rw [hyy] at hgy
-  have hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by rw [mem_ball]; nlinarith
+  have hyy : y' = y := dist_le_zero.mp (by linarith only [hy'y])
+  have hgy : ScaledGeodesicReaches_RFC g hmetric x w₀ y := hyy ▸ hgy
+  have hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by
+    rw [mem_ball]
+    linarith only [hxjd, hLj, hrj]
   have hyL : y ∈ ball j (10 ^ 6 * Δ / σs * ρ j) := by
     rw [mem_ball]
     have h12 : 12 * (10 ^ 6 * Δ) ≤ 10 ^ 6 * Δ / σs := by
       rw [le_div_iff₀ hσs]
-      nlinarith
-    have h' : (ρ j)⁻¹ * dist y j < 10 ^ 6 * Δ / σs := by linarith
+      have hσL : (10 ^ 6 * Δ) * σs ≤ (10 ^ 6 * Δ) * (1 / 12) :=
+        mul_le_mul_of_nonneg_left hσs12 (by positivity)
+      linarith only [hσL]
+    have h' : (ρ j)⁻¹ * dist y j < 10 ^ 6 * Δ / σs := by
+      linarith only [hyj, h12, hL, hb1]
     have := (inv_mul_lt_iff₀ hrj).mp h'
-    linarith
+    linarith only [this]
   have hxi : dist x i < 10 * ρ i := mem_ball.mp hx
   have hzi : z ∈ ball i (410 * ρ i) := by
     rw [mem_ball]
     have := dist_triangle z x i
     rw [dist_comm z x] at this
-    linarith
-  refine ⟨y, w₀, hw₀, hgy, hxL, hyL, by nlinarith, hD1, hD2, hlift,
-    by rw [mem_ball]; linarith, by linarith, ht, z, hxz, hzy, hzi, hgz⟩
+    linarith only [this, hxz, hxi]
+  refine ⟨y, w₀, hw₀, hgy, hxL, hyL, by linarith only [hD1, hLj, hbj, hrj],
+    hD1, hD2, hlift, by rw [mem_ball]; linarith only [hxi, hri],
+    by linarith only [hri], ht, z, hxz, hzy, hzi, hgz⟩
 
 /-- **FC23 items 1–2 at the two-stratum base** (`found:fibration-original-binding`, B:1505–1538) on
 `LocalChartPackets`, with FC07's ranges and the TCP03 bounds `Δ ≥ 3`, `b ≤ 1/(1000Δ)`,
@@ -378,18 +398,20 @@ theorem fc23_items12_circle_RFC
         400 * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ∧
         ∃ z : X, dist x z = 400 * ρ i ∧ dist z y = dist x y - 400 * ρ i ∧
           z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches_RFC g hmetric x w₀ z) := by
-  have hΔ1 : 1 ≤ Δ := by linarith
+  have hΔ1 : 1 ≤ Δ := by linarith only [hΔ]
   have hγ := circle_quality_nonneg_KA4 P hi
   have h1 := tcp01_row P hΛ hΔ1 hμ hτ hLΛ hLmax he hT hγ hi
-  obtain ⟨-, hC, hS, hE, -, -⟩ := fc07_input_packet P hΛ hΔ1 hμ hτ hLΛ hLmax he hT i
+  have hpacket := fc07_input_packet P hΛ hΔ1 hμ hτ hLΛ hLmax he hT i
   refine ⟨h1, fun j hj hmeet x hx => ?_, fun j hj hmeet x hx => ?_, fun j hj hmeet x hx => ?_⟩
-  · obtain ⟨-, hd, hsub, hsub', -⟩ := hC j hj hmeet
-    refine ⟨hsub' (hsub hx), fun ξ hξ => ?_⟩
-    exact fc23_circle_tests_RFC P hi (h1.2.1 j hj hmeet).1 (by linarith only [hd]) hx hβ2 ξ hξ
-  · obtain ⟨-, -, hsub, -, -⟩ := hE j hj hmeet
-    exact fc23_edge_tests_RFC P hj (h1.2.2.2.1 j hj hmeet).1 hx (hsub hx) hΔ hb
-  · obtain ⟨-, -, -, hsub, -, -⟩ := hS j hj hmeet
-    exact fc23_slim_tests_RFC P hj (h1.2.2.1 j hj hmeet).1 hx (hsub hx) hΔ1 hσs hσs12 hβ1
+  · have hC := hpacket.2.1 j hj hmeet
+    refine ⟨hC.2.2.2.1 (hC.2.2.1 hx), fun ξ hξ => ?_⟩
+    exact fc23_circle_tests_RFC P hi (h1.2.1 j hj hmeet).1
+      (by linarith only [hC.2.1]) hx hβ2 ξ hξ
+  · have hE := hpacket.2.2.2.1 j hj hmeet
+    exact fc23_edge_tests_RFC P hj (h1.2.2.2.1 j hj hmeet).1 hx (hE.2.2.1 hx) hΔ hb
+  · have hS := hpacket.2.2.1 j hj hmeet
+    exact fc23_slim_tests_RFC P hj (h1.2.2.1 j hj hmeet).1 hx (hS.2.2.2.1 hx)
+      hΔ1 hσs hσs12 hβ1
 
 /-- **Consumer: FC22's length data from FC23 item 2** (edge charts): at every circle centre, every
 listed edge chart and every `x ∈ D_i` admit a long length `ℓ = d(x, y)` and the short length
@@ -405,9 +427,9 @@ theorem fc23_edge_short_long_RFC
     {x : X} (hx : x ∈ ball i (10 * ρ i)) :
     ∃ y : X, 0 < 400 * ρ i ∧ 400 * ρ i < (200 * Δ - 3 * b) * ρ j ∧
       (200 * Δ - 3 * b) * ρ j ≤ dist x y := by
-  obtain ⟨-, -, hE, -⟩ := fc23_items12_circle_RFC P hΛ hΔ hμ hτ hLΛ hLmax he hT hb hβ1 hσs
-    hσs12 hβ2 hi
-  obtain ⟨y, -, -, -, -, -, -, hD1, -, -, -, -, ht, -⟩ := hE j hj hmeet x hx
-  exact ⟨y, mul_pos (by norm_num) (hρ i), ht, hD1⟩
+  have hE := (fc23_items12_circle_RFC P hΛ hΔ hμ hτ hLΛ hLmax he hT hb hβ1 hσs
+    hσs12 hβ2 hi).2.2.1 j hj hmeet x hx
+  exact hE.imp fun y hy => hy.elim fun _ h =>
+    ⟨mul_pos (by norm_num) (hρ i), h.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
 end DifferentialGeometry.Geometry.Collapse

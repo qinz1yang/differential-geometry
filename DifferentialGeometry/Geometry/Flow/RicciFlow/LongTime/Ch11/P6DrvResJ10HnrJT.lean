@@ -32,6 +32,13 @@ universe u
 
 open ObservedHistory (DepthExtendable)
 
+private theorem j10ResE3_transport_JT {ι : Sort _} {X : ι → Sort _}
+    (P : ∀ i, X i → Prop) {i j : ι} {x : X i} {y : X j}
+    (hij : i = j) (hxy : HEq x y) (hx : P i x) : P j y := by
+  cases hij
+  cases hxy
+  exact hx
+
 /-- **序列形 hnot ⇒ 逐点形（`_JT`，PROVED）**：`J10ResE2_DJ` / HNOTRES 的 `∀ j : ∀ n, …` 形 + `hev` ⇒
 `J10ResE3_JT`（`Function.update` 把给定 `jn` 拼进 `hev` 选出的序列，`yG` 经 activeStage cast 重建）。 -/
 theorem j10ResE3_of_seq_JT {K : ℕ → RetainedCoreHistory.{u}}
@@ -85,38 +92,22 @@ theorem j10ResE3_of_seq_JT {K : ℕ → RetainedCoreHistory.{u}}
   let yG' : ∀ m, ((K m).stage (j m).castSucc).Carrier := fun m =>
     cast (congrArg (fun s => ((K m).stage s).Carrier) (hact m)) (yK m)
   have hyG' : ∀ m, HEq (yK m) (yG' m) := fun m => (cast_heq _ _).symm
-  have key : ∀ (j₁ : Fin (K n).eventCount) (y₁ : ((K n).stage j₁.castSucc).Carrier),
-      j₁ = jn → HEq y₁ yG → (
-        ¬ ∃ (i : Fin ((K n).prefixAt j₁.castSucc).eventCount)
-          (hi : T₀K n ≤ ((K n).prefixAt j₁.castSucc).time i.succ)
-          (hl : i.succ ≤ Fin.last ((K n).prefixAt j₁.castSucc).eventCount)
-          (A : BackwardPointTrace ((K n).prefixAt j₁.castSucc).toHistory i.succ
-            (Fin.last ((K n).prefixAt j₁.castSucc).eventCount) hl y₁)
-          (b : (((K n).prefixAt j₁.castSucc).toHistory.event i).RetainedBoundaryIndex)
-          (x : standardCapWindow (qK n).modelRadius),
-          A.point i.succ le_rfl hl =
-              (((K n).prefixLateRecords_P6N j₁.castSucc (recordsK n) i hi).static b).window x ∧
-            ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
-            (σ n : ℝ) - ((K n).prefixAt j₁.castSucc).time i.succ ≤
-              (1 - 1 / ((n : ℝ) + 2)) * ((((K n).prefixLateRecords_P6N j₁.castSucc (recordsK n) i
-                hi).static b).neck.scale)⁻¹) →
-        ¬ ∃ (i : Fin ((K n).prefixAt jn.castSucc).eventCount)
-          (hi : T₀K n ≤ ((K n).prefixAt jn.castSucc).time i.succ)
-          (hl : i.succ ≤ Fin.last ((K n).prefixAt jn.castSucc).eventCount)
-          (A : BackwardPointTrace ((K n).prefixAt jn.castSucc).toHistory i.succ
-            (Fin.last ((K n).prefixAt jn.castSucc).eventCount) hl yG)
-          (b : (((K n).prefixAt jn.castSucc).toHistory.event i).RetainedBoundaryIndex)
-          (x : standardCapWindow (qK n).modelRadius),
-          A.point i.succ le_rfl hl =
-              (((K n).prefixLateRecords_P6N jn.castSucc (recordsK n) i hi).static b).window x ∧
-            ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
-            (σ n : ℝ) - ((K n).prefixAt jn.castSucc).time i.succ ≤
-              (1 - 1 / ((n : ℝ) + 2)) * ((((K n).prefixLateRecords_P6N jn.castSucc (recordsK n) i
-                hi).static b).neck.scale)⁻¹ := by
-    rintro j₁ y₁ rfl h hP
-    obtain rfl := eq_of_heq h
-    exact hP
-  exact key (j n) (yG' n) hjn ((hyG' n).symm.trans hyG) (hseq j hjt' htj' yG' hyG' n)
+  exact j10ResE3_transport_JT
+    (fun (j₁ : Fin (K n).eventCount) (y₁ : ((K n).stage j₁.castSucc).Carrier) =>
+      ¬ ∃ (i : Fin ((K n).prefixAt j₁.castSucc).eventCount)
+        (hi : T₀K n ≤ ((K n).prefixAt j₁.castSucc).time i.succ)
+        (hl : i.succ ≤ Fin.last ((K n).prefixAt j₁.castSucc).eventCount)
+        (A : BackwardPointTrace ((K n).prefixAt j₁.castSucc).toHistory i.succ
+          (Fin.last ((K n).prefixAt j₁.castSucc).eventCount) hl y₁)
+        (b : (((K n).prefixAt j₁.castSucc).toHistory.event i).RetainedBoundaryIndex)
+        (x : standardCapWindow (qK n).modelRadius),
+        A.point i.succ le_rfl hl =
+            (((K n).prefixLateRecords_P6N j₁.castSucc (recordsK n) i hi).static b).window x ∧
+          ‖x.val‖ < ((n : ℝ) + 1) + 1 ∧
+          (σ n : ℝ) - ((K n).prefixAt j₁.castSucc).time i.succ ≤
+            (1 - 1 / ((n : ℝ) + 2)) * ((((K n).prefixLateRecords_P6N j₁.castSucc (recordsK n) i
+              hi).static b).neck.scale)⁻¹)
+    hjn ((hyG' n).symm.trans hyG) (hseq j hjt' htj' yG' hyG' n)
 
 /-- **`DrvResE_DJ3_JT` 的档参数化孪生（`_JT`，逐字缩写 def，非合同 Prop）**：HNOTRES `_HNR` 同款四改
 （预给 `Nf ζ Rn δ₀ m₀`、records 档换序列、birth 因子 `max (n+1) (Nf n)`、`1 ≤ a₀K·scale` ∀ n），

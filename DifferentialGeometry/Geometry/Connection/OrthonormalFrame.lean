@@ -31,6 +31,23 @@ def coframeConnectionForm (cov : CovariantDerivative I F V)
       ((cov.connectionForm e (b p)).comp (mfderiv IP I b p))
   exact -((ContinuousLinearMap.compL ℝ F F F B).comp C)
 
+private theorem contMDiffAt_coframe_coord {b : P → M}
+    (q : ∀ z, V (b z) ≃ₗᵢ[ℝ] F) {p : P}
+    (hq : ∀ w : F, ContMDiffAt IP (I.prod 𝓘(ℝ, F)) 1
+      (fun z => (⟨b z, (q z).symm w⟩ : TotalSpace F V)) p)
+    (e : Trivialization F (π F V)) [MemTrivializationAtlas e]
+    (he : b p ∈ e.baseSet) :
+    ContMDiffAt IP 𝓘(ℝ, F →L[ℝ] F) 1
+      (fun z => (e.continuousLinearMapAt ℝ (b z)).comp
+        (q z).symm.toContinuousLinearEquiv.toContinuousLinearMap) p := by
+  apply contMDiffAt_clm_of_pointwise
+  intro w
+  have h := (e.contMDiffAt_iff (IB := I)
+    (e.mem_source.mpr he)).mp (hq w)
+  apply h.2.congr_of_eventuallyEq
+  filter_upwards [h.1.continuousAt.preimage_mem_nhds (e.open_baseSet.mem_nhds he)] with z hz
+  exact e.continuousLinearMapAt_apply_of_mem ℝ hz ((q z).symm w)
+
 private theorem mdifferentiableAt_coframe_coord {b : P → M}
     (q : ∀ z, V (b z) ≃ₗᵢ[ℝ] F) {p : P}
     (hq : ∀ w : F, ContMDiffAt IP (I.prod 𝓘(ℝ, F)) 1
@@ -40,13 +57,7 @@ private theorem mdifferentiableAt_coframe_coord {b : P → M}
     MDifferentiableAt IP 𝓘(ℝ, F →L[ℝ] F)
       (fun z => (e.continuousLinearMapAt ℝ (b z)).comp
         (q z).symm.toContinuousLinearEquiv.toContinuousLinearMap) p := by
-  apply (contMDiffAt_clm_of_pointwise (n := 1) ?_).mdifferentiableAt (by simp)
-  intro w
-  have h := (e.contMDiffAt_iff (IB := I)
-    (e.mem_source.mpr he)).mp (hq w)
-  apply h.2.congr_of_eventuallyEq
-  filter_upwards [h.1.continuousAt.preimage_mem_nhds (e.open_baseSet.mem_nhds he)] with z hz
-  exact e.continuousLinearMapAt_apply_of_mem ℝ hz ((q z).symm w)
+  exact (contMDiffAt_coframe_coord q hq e he).mdifferentiableAt (by simp)
 
 theorem coframeConnectionForm_apply (cov : CovariantDerivative I F V)
     {b : P → M} (q : ∀ z, V (b z) ≃ₗᵢ[ℝ] F) {p : P}
@@ -104,6 +115,44 @@ theorem coframeConnectionForm_comp_apply (cov : CovariantDerivative I F V)
   exact congrArg (fun L => L U) (mfderiv_comp x
     ((hq w).mdifferentiableAt (by simp)) (hf.mdifferentiableAt (by simp)))
 
+private theorem mdifferentiableAt_inverse_coframe_apply
+    (q : ∀ y, V y ≃ₗᵢ[ℝ] F) {x : M}
+    (e : Trivialization F (π F V)) [MemTrivializationAtlas e]
+    (he : x ∈ e.baseSet)
+    (hA : ContMDiffAt I 𝓘(ℝ, F →L[ℝ] F) 1
+      (fun y => (e.continuousLinearMapAt ℝ y).comp
+        (q y).symm.toContinuousLinearEquiv.toContinuousLinearMap) x)
+    {Z : ∀ y, V y}
+    (hz : MDifferentiableAt I 𝓘(ℝ, F)
+      (fun y => e.continuousLinearMapAt ℝ y (Z y)) x) :
+    MDifferentiableAt I 𝓘(ℝ, F) (fun y => q y (Z y)) x := by
+  let A : M → F →L[ℝ] F := fun y =>
+    (e.continuousLinearMapAt ℝ y).comp (q y).symm.toContinuousLinearEquiv.toContinuousLinearMap
+  have hA : ContMDiffAt I 𝓘(ℝ, F →L[ℝ] F) 1 A x := hA
+  have hinv : (A x).IsInvertible := by
+    refine ⟨(q x).symm.toContinuousLinearEquiv.trans (e.continuousLinearEquivAt ℝ x he), ?_⟩
+    apply ContinuousLinearMap.ext
+    intro w
+    change e.continuousLinearEquivAt ℝ x he ((q x).symm w) =
+      e.continuousLinearMapAt ℝ x ((q x).symm w)
+    rw [e.coe_continuousLinearEquivAt_eq]
+  have hAi := hinv.contDiffAt_map_inverse.comp_contMDiffAt hA
+  have hh := (hAi.mdifferentiableAt (by simp)).clm_apply hz
+  apply hh.congr_of_eventuallyEq
+  filter_upwards [e.open_baseSet.mem_nhds he] with y hy
+  have hAe : A y = ((q y).symm.toContinuousLinearEquiv.trans
+      (e.continuousLinearEquivAt ℝ y hy)).toContinuousLinearMap := by
+    apply ContinuousLinearMap.ext
+    intro w
+    change e.continuousLinearMapAt ℝ y ((q y).symm w) =
+      e.continuousLinearEquivAt ℝ y hy ((q y).symm w)
+    rw [e.coe_continuousLinearEquivAt_eq]
+  dsimp only [Function.comp_def]
+  rw [hAe, ContinuousLinearMap.inverse_equiv]
+  change q y (Z y) = q y ((e.continuousLinearEquivAt ℝ y hy).symm
+    (e.continuousLinearMapAt ℝ y (Z y)))
+  rw [e.symm_continuousLinearEquivAt_eq, e.symmL_continuousLinearMapAt hy]
+
 theorem coframe_covariantDerivative
     (cov : CovariantDerivative I F V)
     (q : ∀ x, V x ≃ₗᵢ[ℝ] F) {x : M}
@@ -119,41 +168,14 @@ theorem coframe_covariantDerivative
   let A : M → F →L[ℝ] F := fun y =>
     (e.continuousLinearMapAt ℝ y).comp (q y).symm.toContinuousLinearEquiv.toContinuousLinearMap
   have hA : ContMDiffAt I 𝓘(ℝ, F →L[ℝ] F) 1 A x := by
-    apply contMDiffAt_clm_of_pointwise
-    intro w
-    have h := (e.contMDiffAt_iff (IB := I) (e.mem_source.mpr he)).mp (hq w)
-    apply h.2.congr_of_eventuallyEq
-    filter_upwards [e.open_baseSet.mem_nhds he] with y hy
-    exact e.continuousLinearMapAt_apply_of_mem ℝ hy ((q y).symm w)
-  have hinv : (A x).IsInvertible := by
-    refine ⟨(q x).symm.toContinuousLinearEquiv.trans (e.continuousLinearEquivAt ℝ x he), ?_⟩
-    apply ContinuousLinearMap.ext
-    intro w
-    change e.continuousLinearEquivAt ℝ x he ((q x).symm w) =
-      e.continuousLinearMapAt ℝ x ((q x).symm w)
-    rw [e.coe_continuousLinearEquivAt_eq]
-  have hAi := hinv.contDiffAt_map_inverse.comp_contMDiffAt hA
+    exact contMDiffAt_coframe_coord (IP := I) (b := fun y => y) q hq e he
   have hz : MDifferentiableAt I 𝓘(ℝ, F)
       (fun y => e.continuousLinearMapAt ℝ y (Z y)) x := by
     apply ((e.mdifferentiableAt_section_iff I Z he).mp hZ).congr_of_eventuallyEq
     filter_upwards [e.open_baseSet.mem_nhds he] with y hy
     exact e.continuousLinearMapAt_apply_of_mem ℝ hy (Z y)
-  have hqZ : MDifferentiableAt I 𝓘(ℝ, F) (fun y => q y (Z y)) x := by
-    have hh := (hAi.mdifferentiableAt (by simp)).clm_apply hz
-    apply hh.congr_of_eventuallyEq
-    filter_upwards [e.open_baseSet.mem_nhds he] with y hy
-    have hAe : A y = ((q y).symm.toContinuousLinearEquiv.trans
-        (e.continuousLinearEquivAt ℝ y hy)).toContinuousLinearMap := by
-      apply ContinuousLinearMap.ext
-      intro w
-      change e.continuousLinearMapAt ℝ y ((q y).symm w) =
-        e.continuousLinearEquivAt ℝ y hy ((q y).symm w)
-      rw [e.coe_continuousLinearEquivAt_eq]
-    dsimp only [Function.comp_def]
-    rw [hAe, ContinuousLinearMap.inverse_equiv]
-    change q y (Z y) = q y ((e.continuousLinearEquivAt ℝ y hy).symm
-      (e.continuousLinearMapAt ℝ y (Z y)))
-    rw [e.symm_continuousLinearEquivAt_eq, e.symmL_continuousLinearMapAt hy]
+  have hqZ : MDifferentiableAt I 𝓘(ℝ, F) (fun y => q y (Z y)) x :=
+    mdifferentiableAt_inverse_coframe_apply q e he hA hz
   have hA := hA.mdifferentiableAt (by simp)
   have hd := congrArg (fun L => L X) (hA.mvfderiv_clm_apply hqZ)
   have hwder := congrArg (fun L => L X)

@@ -358,7 +358,7 @@ theorem gaf02_chainEJA_row_beta3_GAFC (Kj : ℕ) {β₃ cadj : ℝ} (hβ₃ : 0 
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 hb3 f15 f16 f17 f18 f19 f20 f21 f22 f23 f24 f25 f26
     f27 f28 f29 f30 f31 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 m1 m2 m3 m4 m5 m6 m7 m8 hεr0 x₀
-  have h13 : 3 * (β₃ / 3) ≤ β 3 := by rw [hb3]; linarith
+  have h13 : 3 * (β₃ / 3) ≤ β 3 := by rw [hb3]; exact le_of_eq (by ring)
   have h14 : β 3 < 1 := by rw [hb3]; exact hβ₃1
   exact hrow' P f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 f11 f12 h13 h14 f15 f16 f17 f18 f19 f20 f21 f22 f23
     f24 f25 f26 f27 f28 f29 f30 f31 d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 m1 m2 m3 m4 m5 m6 m7 m8 hεr0

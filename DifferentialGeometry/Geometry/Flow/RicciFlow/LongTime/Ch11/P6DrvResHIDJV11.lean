@@ -231,19 +231,53 @@ def DrvResE3_DT_Cg_V11 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Inter
                     ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale
 
-/-- **E3 ⇒ E2（`_V11`，PROVED）**。 -/
-theorem drvResE2_DT_of_E3_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    {T₀ Qt : ℕ → ℝ} {a₀ : ℝ} (h : DrvResE3_DT_V11 F q records ε C1 C2 Ctime T₀ Qt a₀) :
-    DrvResE2_DT F q records ε C1 C2 Ctime T₀ Qt a₀ := by
-  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
-    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, hrest⟩ :=
-    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
-      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
+/-- The J10 bridge depends only on the rescaled histories and their cutoff records. -/
+private theorem drvSlots_K_of_J10_resE_V11
+    (K : ℕ → RetainedCoreHistory.{u})
+    (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
+    (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ)
+    (qK : ℕ → CutoffParameters) (T₀K : ℕ → ℝ)
+    (recK : ∀ n (i : Fin (K n).eventCount), T₀K n ≤ (K n).time i.succ →
+      GeometricCutoffRecord (K n).toHistory i (qK n))
+    (hsep : ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
+      ∀ (i : Fin (K n).eventCount) (hi : T₀K n ≤ (K n).time i.succ) b,
+        (σ n : ℝ) - T / R n < (K n).time i.succ →
+        2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) <
+          ((recK n i hi).static b).neck.scale)
+    (hcanK : ∀ n i hi b, ((recK n i hi).static b).hasCanonicalWindow)
+    (hacc : ∀ n : ℕ, (qK n).modelAccuracy ≤ 1 / ((n : ℝ) + 1))
+    (hord : ∀ n : ℕ, n + 2 ≤ (qK n).modelOrder)
+    (hJ : J10ResE_RX_HSX K σ y R qK T₀K)
+    (hev : ∀ n, ∃ j : Fin (K n).eventCount, (K n).time j.castSucc < (σ n : ℝ) ∧
+      (σ n : ℝ) < (K n).time j.succ)
+    (hRdef : ∀ n, R n =
+      metricScalarAt ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
+        (y n))
+    (hRpos : ∀ n, 0 < R n) (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) :
+    ∃ (Cst : ℝ≥0),
+    (∀ A T Q : ℝ, 0 < A → 0 < T → 2 ≤ Q → 4 * (Cst : ℝ) * Q * T ≤ 1 →
+      ∃ Cbound : ℝ, 0 ≤ Cbound ∧ ∀ᶠ n in atTop,
+        (∀ z ∈ riemannianBallOf (((K n).toHistory).stageMetric (((K n).toHistory).activeStage (σ n)) (σ n)) (y n)
+            (A / Real.sqrt (R n)),
+          metricScalarAt (((K n).toHistory).stageMetric (((K n).toHistory).activeStage (σ n)) (σ n)) z ≤ Q * R n) →
+        ((K n).toHistory).isTracedRegion (σ n) (y n) (A / Real.sqrt (R n)) (T / R n) (Cbound * R n)) ∧
+    (∀ σs : ℕ → ℕ, StrictMono σs → ∀ Tstar M : ℝ, 0 < Tstar → 0 ≤ M →
+      (∀ T : ℝ, 0 < T → T < Tstar → DepthExtendable (fun n => (K n).toHistory) σ y R σs T) →
+      (∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
+      ∀ x ∈ riemannianBallOf (((K (σs i)).toHistory).stageMetric
+          (((K (σs i)).toHistory).activeStage (σ (σs i))) (σ (σs i))) (y (σs i))
+          (A / Real.sqrt (R (σs i))),
+      ∀ (w : Icc (0 : ℝ) ((K (σs i)).toHistory).horizon),
+        (w : ℝ) = σ (σs i) - T' / R (σs i) →
+      ∀ (hwt : w ≤ σ (σs i))
+        (Bt : BackwardPointTrace ((K (σs i)).toHistory) (((K (σs i)).toHistory).activeStage w)
+          (((K (σs i)).toHistory).activeStage (σ (σs i)))
+          (((K (σs i)).toHistory).activeStage_mono hwt) x),
+        metricScalarAt (((K (σs i)).toHistory).stageMetric (((K (σs i)).toHistory).activeStage w) w)
+          (Bt.point (((K (σs i)).toHistory).activeStage w) le_rfl
+            (((K (σs i)).toHistory).activeStage_mono hwt)) ≤
+          M * R (σs i)) →
+      DepthExtendable (fun n => (K n).toHistory) σ y R σs (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1)))) := by
   choose j hjt htj using hev
   have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
     activeStage_eq_of_mem_slab_HSX (K n) (j n) (σ n) (hjt n).le (htj n)
@@ -271,6 +305,7 @@ theorem drvResE2_DT_of_E3_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
     aSeed_e, haT_e, hsT_e, has_e, pT_e, seedTrace_e, L_e, hL_e, hgood_e, hwin_e, r_e, hC2_e,
     hr_e, hsmall_e, hclock_e, a₀X_e, ha₀X_e, hpinX_e, hRa_e, hT₀X_e,
     hOldX_e, hDmX_e, hfinX_e, -⟩ := hJ j hjt htj yG hyG ys hys
+  clear hJ
   have hscalE := ObservedHistory.scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
@@ -308,6 +343,25 @@ theorem drvResE2_DT_of_E3_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
     K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
+  exact ⟨Cst, hsurv, hext⟩
+
+/-- **E3 ⇒ E2（`_V11`，PROVED）**。 -/
+theorem drvResE2_DT_of_E3_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
+    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {T₀ Qt : ℕ → ℝ} {a₀ : ℝ} (h : DrvResE3_DT_V11 F q records ε C1 C2 Ctime T₀ Qt a₀) :
+    DrvResE2_DT F q records ε C1 C2 Ctime T₀ Qt a₀ := by
+  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
+    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+    hball hdistσ hev hlt
+  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, hrest⟩ :=
+    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+      hball hdistσ hev hlt
+  clear h
+  obtain ⟨Cst, hsurv, hext⟩ :=
+    drvSlots_K_of_J10_resE_V11 K σ y R qK T₀K recK hsep hcanK hacc hord hJ hev
+      hRdef hRpos hRr
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hrest⟩
 
 /-- **E3 ⇒ E2（Cg，`_V11`，PROVED）**。 -/
@@ -324,70 +378,10 @@ theorem drvResE2_DT_Cg_of_E3_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
     h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  choose j hjt htj using hev
-  have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
-    activeStage_eq_of_mem_slab_HSX (K n) (j n) (σ n) (hjt n).le (htj n)
-  let yG : ∀ n, ((K n).stage (j n).castSucc).Carrier := fun n =>
-    cast (congrArg (fun m => ((K n).stage m).Carrier) (hact n)) (y n)
-  have hyG : ∀ n, HEq (y n) (yG n) := fun n => (cast_heq _ _).symm
-  let Hs : ℕ → ObservedHistory.{u} := fun n =>
-    ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory
-  let ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon := fun n =>
-    ((K n).prefixAt (j n).castSucc).extendAtTime ((K n).prefixAt_time_last _)
-      ((K n).toHistory.event (j n)).incoming ((K n).event_initial (j n)) (hjt n) (htj n)
-  have hσ' : ∀ n, (ts n : ℝ) = σ n := fun _ => rfl
-  have hidx : ∀ n, Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ (j n).castSucc.isLt))
-      ((Hs n).activeStage (ts n)) = (K n).toHistory.activeStage (σ n) := fun n =>
-    Fin.ext ((K n).eventPrefix_activeStage_val (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n))
-  let ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier := fun n =>
-    cast (congrArg (fun m => ((K n).stage m).Carrier) (hidx n)).symm (y n)
-  have hysK : ∀ n, HEq (ys n) (y n) := fun n => cast_heq _ _
-  have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
-  have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory :=
-    fun _ => rfl
-  obtain ⟨Ctime_e, phi_e, hphi_e, D_e, θcap_e, qcan_e, T₀_e, p_e, pF_e, δb_e, records_e, recordsF_e,
-    a₀_e, hHI_e, hcan_e, hδF_e, hqcan_e, hpar_e, hscale_e, hbirthA_e, hθcap_e, hpinch_e,
-    hslab_e, hderG_e, hnot_e, hT₀_e, hRt_e, eps_e, C1'_e, C2'_e, Cg_e, Ctime'_e, Tn_e,
-    aSeed_e, haT_e, hsT_e, has_e, pT_e, seedTrace_e, L_e, hL_e, hgood_e, hwin_e, r_e, hC2_e,
-    hr_e, hsmall_e, hclock_e, a₀X_e, ha₀X_e, hpinX_e, hRa_e, hT₀X_e,
-    hOldX_e, hDmX_e, hfinX_e, -⟩ := hJ j hjt htj yG hyG ys hys
-  have hscalE := ObservedHistory.scal_of_extendAt_P6D2
-    (H := fun n => (K n).prefixAt (j n).castSucc)
-    (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
-    (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
-    Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
-    HEq.rfl hys (fun _ => rfl)
-  have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
-    fun n => (hRdef n).trans ((ObservedHistory.scalar_eq_of_eventPrefix_P6JGH (K n) (j n) (hjt n)
-      (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
-  have hRlim : Tendsto R atTop atTop :=
-    tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
-  have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep_HSX hr_e
-    K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT_HSX
-    (H := fun n => (K n).prefixAt (j n).castSucc)
-    (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
-    (t := fun n => (σ n : ℝ)) (y := yG)
-    (Ctime := Ctime_e) (phi := phi_e) (hphi := hphi_e) (D := D_e) (θcap := θcap_e) (qcan := qcan_e)
-    (T₀ := T₀_e) (p := p_e) (pF := pF_e) (δb := δb_e) (records := records_e)
-    (recordsF := recordsF_e) (a₀ := a₀_e) (hHI := hHI_e) (hcan := hcan_e) (hδF := hδF_e)
-    (hqcan := hqcan_e) (hpar := hpar_e) (hscale := hscale_e) (hbirthA := hbirthA_e)
-    (hθcap := hθcap_e) (hpinch := hpinch_e) (hslab := hslab_e) (hderG := hderG_e) (hnot := hnot_e)
-    (hT₀ := hT₀_e) (hRt := hRt_e) (eps := eps_e) (C1' := C1'_e) (C2' := C2'_e) (Cg := Cg_e)
-    (Ctime' := Ctime'_e) (Tn := Tn_e) (aSeed := aSeed_e) (haT := haT_e) (hsT := hsT_e)
-    (has := has_e) (pT := pT_e) (seedTrace := seedTrace_e) (L := L_e) (hL := hL_e)
-    (hgood := hgood_e) (hwin := hwin_e) (r := r_e) (hC2 := hC2_e) (hr := hr_e) (hsmall := hsmall_e)
-    (hclock := hclock_e) (a₀X := a₀X_e) (ha₀X := ha₀X_e) (hpinX := hpinX_e) (hRa := hRa_e)
-    (qX := qK) (T₀X := T₀K) (hT₀X := hT₀X_e)
-    (recordsX := fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recK n))
-    (hOldX := hOldX_e)
-    (hcanX := fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recK n) (hcanK n))
-    (hDmX := hDmX_e) (haccX := hacc) (hmX := fun n => (Nat.le_add_left 2 n).trans (hord n))
-    (hsepT := hsepT_b)
-    (hfinX := hfinX_e)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
-    Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
-    K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
+  clear h
+  obtain ⟨Cst, hsurv, hext⟩ :=
+    drvSlots_K_of_J10_resE_V11 K σ y R qK T₀K recK hsep hcanK hacc hord hJ hev
+      hRdef hRpos hRr
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hrest⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
