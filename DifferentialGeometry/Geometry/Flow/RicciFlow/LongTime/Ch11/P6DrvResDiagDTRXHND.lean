@@ -282,11 +282,14 @@ theorem drvDTRX_HNO_at_seq_HND
   have hX := RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε'
   have e1 : GC.LongTime.Ch11.csSeq_CH2.{u} ε =
       Classical.choose (Classical.choose_spec hX) := by
-    unfold GC.LongTime.Ch11.csSeq_CH2; rw [dite_eq_left ⟨hε, hε'⟩]
+    unfold GC.LongTime.Ch11.csSeq_CH2
+    exact dite_eq_left ⟨hε, hε'⟩
   have e2 : GC.LongTime.Ch11.ctSeq_CH2.{u} ε = Classical.choose hX := by
-    unfold GC.LongTime.Ch11.ctSeq_CH2; rw [dite_eq_left ⟨hε, hε'⟩]
-  rw [e1] at hC1 hC2
-  rw [e2] at hCt
+    unfold GC.LongTime.Ch11.ctSeq_CH2
+    exact dite_eq_left ⟨hε, hε'⟩
+  have hC1 : Classical.choose (Classical.choose_spec hX) ≤ C1 := e1 ▸ hC1
+  have hC2 : Classical.choose (Classical.choose_spec hX) ≤ C2 := e1 ▸ hC2
+  have hCt : Classical.choose hX ≤ Ctime := e2 ▸ hCt
   obtain ⟨-, -, hall⟩ := Classical.choose_spec (Classical.choose_spec hX)
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
     hall Ctd (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one_HNF
@@ -363,10 +366,11 @@ theorem drvDTRX_HNO_of_HNR_HND {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       DrvResE_DT_RX_HSX_HNO F q records ε C1 C2 Ctime T₀ Qt := by
   have hX := RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε'
   have e2 : GC.LongTime.Ch11.ctSeq_CH2.{u} ε = Classical.choose hX := by
-    unfold GC.LongTime.Ch11.ctSeq_CH2; rw [dite_eq_left ⟨hε, hε'⟩]
+    unfold GC.LongTime.Ch11.ctSeq_CH2
+    exact dite_eq_left ⟨hε, hε'⟩
   refine ⟨GC.LongTime.Ch11.ctSeq_CH2.{u} ε, GC.LongTime.Ch11.csSeq_CH2.{u} ε, ?_,
     GC.LongTime.Ch11.one_le_csSeq_CH2.{u} ε, fun hanti hder h1 h2 h3 h => ?_⟩
-  · rw [e2]; exact (Classical.choose_spec (Classical.choose_spec hX)).1
+  · exact e2.symm ▸ (Classical.choose_spec (Classical.choose_spec hX)).1
   · exact drvDTRX_HNO_at_seq_HND hε hε' hanti hder h1 h2 h3 h
 
 /-- **对齐 `J10ResE2_DJ`（`_HND`，PROVED）**：`DrvResE_DT_RX_HSX_HNO` 的 `hnot` 合取与 J10PAY

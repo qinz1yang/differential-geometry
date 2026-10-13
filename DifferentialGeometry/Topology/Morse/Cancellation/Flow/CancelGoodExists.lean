@@ -333,17 +333,23 @@ theorem G6_arith {ε r₀ ε₂ η δ' τ δ uB νm : ℝ} (hε : 0 < ε)
     (hδ : 4 * δ ^ 2 < 21 * (2 * ε - r₀ ^ 2) / 64) :
     4 * δ ^ 2 < 3 * ε - (1 + 2 * τ ^ 2) * uB ^ 2 - 2 * νm ^ 2 := by
   have hr0 : 0 ≤ r₀ ^ 2 := sq_nonneg _
-  have hpos : 0 < 2 * ε₂ - η := by rw [hε₂]; linarith
+  have hpos : 0 < 2 * ε₂ - η := by
+    rw [hε₂]
+    linarith only [hε, hη, hr0]
   have h3 : δ' ^ 2 * (2 * ε₂ + δ' ^ 2) ≤ δ' ^ 2 * (3 * ε) :=
-    mul_le_mul_of_nonneg_left (by rw [hε₂]; linarith) (sq_nonneg _)
+    mul_le_mul_of_nonneg_left (by
+      rw [hε₂]
+      linarith only [hε, hδ'1, hη, hη0]) (sq_nonneg _)
   have h4 : δ' ^ 2 * (384 * ε) ≤ 21 * (2 * ε - r₀ ^ 2) * (2 * ε₂ - η) :=
     (le_div_iff₀ (by positivity)).1 hδ'2
   have h1 : νm ^ 2 ≤ 21 * (2 * ε - r₀ ^ 2) / 128 := by
-    rw [hν, div_le_iff₀ hpos]; nlinarith
+    rw [hν, div_le_iff₀ hpos]
+    nlinarith only [h3, h4]
   have huB0 : 0 ≤ uB ^ 2 := sq_nonneg _
-  have h2 : (1 + 2 * τ ^ 2) * uB ^ 2 ≤ (3 / 2) * uB ^ 2 := by nlinarith
+  have h2 : (1 + 2 * τ ^ 2) * uB ^ 2 ≤ (3 / 2) * uB ^ 2 :=
+    mul_le_mul_of_nonneg_right (by linarith only [hτ]) huB0
   subst hε₂
-  linarith [h1, h2, hδ, hη, huB]
+  linarith only [h1, h2, hδ, hη, huB]
 
 theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hε := c.hε
@@ -362,23 +368,27 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hδ''δ₀ : δ'' ≤ δ₀ := (min_le_left _ _).trans (min_le_right _ _)
   have hδ''δ₀' : δ'' ≤ δ₀' := (min_le_right _ _).trans (min_le_left _ _)
   have hδ''s : δ'' ≤ Real.sqrt c.ε / 2 := (min_le_right _ _).trans (min_le_right _ _)
-  have hδ''ε : δ'' ^ 2 < c.ε := by nlinarith
+  have hδ''ε : δ'' ^ 2 < c.ε := by
+    nlinarith only [hsε, hsε2, hδ''0, hδ''s, hε]
   set cG6 := 21 * (2 * c.ε - c.d.r₀ ^ 2) * (2 * c.ε₂ - c.η) / (384 * c.ε) with hcG6def
   have hcG6 : 0 < cG6 := by
     have : 0 < 2 * c.ε - c.d.r₀ ^ 2 := by linarith
     positivity
   set δ' := min (δ'' / 2) (Real.sqrt cG6 / 2) with hδ'def
   have hδ'0 : 0 < δ' := lt_min (by positivity) (by positivity)
-  have hδ'δ'' : δ' < δ'' := (min_le_left _ _).trans_lt (by linarith)
-  have hδ'ε : δ' ^ 2 < c.ε := by nlinarith
+  have hδ'δ'' : δ' < δ'' :=
+    (min_le_left _ _).trans_lt (by linarith only [hδ''0])
+  have hδ'ε : δ' ^ 2 < c.ε := by
+    nlinarith only [hδ'0, hδ'δ'', hδ''0, hδ''ε]
   have hδ'16 : δ' ^ 2 ≤ c.ε / 16 := by
-    have : δ' ≤ Real.sqrt c.ε / 4 := (min_le_left _ _).trans (by linarith)
-    nlinarith
-  have hδ'8 : 8 * δ' ^ 2 ≤ c.ε := by linarith
+    have : δ' ≤ Real.sqrt c.ε / 4 :=
+      (min_le_left _ _).trans (by linarith only [hδ''s])
+    nlinarith only [hsε, hsε2, hδ'0, this]
+  have hδ'8 : 8 * δ' ^ 2 ≤ c.ε := by linarith only [hδ'16, hε]
   have hδ'G6 : δ' ^ 2 ≤ cG6 := by
     have h1 : δ' ≤ Real.sqrt cG6 / 2 := min_le_right _ _
     have h2 := Real.sq_sqrt hcG6.le
-    nlinarith [Real.sqrt_nonneg cG6]
+    nlinarith only [h1, h2, Real.sqrt_nonneg cG6, hδ'0]
   have hδ'δ₀' : δ' < δ₀' := hδ'δ''.trans_le hδ''δ₀'
   obtain ⟨r, hr, hball⟩ := c.exists_cone_ball hδ'0
   set τ := min (1 / 2) (r / (4 * c.ρA)) with hτdef
@@ -387,10 +397,10 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hδa : 0 < δa := lt_min (by positivity) (by positivity)
   have hτ1 : τ ^ 2 ≤ 1 / 4 := by
     have : τ ≤ 1 / 2 := min_le_left _ _
-    nlinarith
+    nlinarith only [hτ, this]
   have hδaδ' : 2 * δa < δ' := by
     have : δa ≤ δ' / 3 := min_le_left _ _
-    linarith
+    linarith only [this, hδ'0]
   have hsmall : 2 * c.ρA ^ 2 * τ ^ 2 + 4 * δa ^ 2 < r ^ 2 := by
     have h1 : τ ≤ r / (4 * c.ρA) := min_le_right _ _
     have h2 : δa ≤ r / 8 := min_le_right _ _
@@ -399,7 +409,7 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
     have h5 : 2 * c.ρA ^ 2 * (r / (4 * c.ρA)) ^ 2 = r ^ 2 / 8 := by field_simp; ring
     have h6 : 2 * c.ρA ^ 2 * τ ^ 2 ≤ r ^ 2 / 8 := by
       rw [← h5]; exact mul_le_mul_of_nonneg_left h3 (by positivity)
-    nlinarith
+    nlinarith only [h4, h6, sq_pos_of_pos hr]
   have hdB' : ∀ y : Fin n → ℝ, morseNorm n y ^ 2 < 3 * c.ε → c.e.χ y ∈ c.orientedChartTube →
       0 < ‖c.ζ (c.e.χ y)‖ → ‖c.ζ (c.e.χ y)‖ < δ' → axialDefectDeriv c.e₁ y (c.pTransverseField y) < 0 :=
     fun y hy hx hζ0 hζδ => hdB y hy hx hζ0 (hζδ.trans hδ'δ₀')
@@ -426,10 +436,10 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hδm : δ ≤ mζ / 2 := (min_le_left _ _).trans (min_le_right _ _)
   have hδR6 : δ ≤ Real.sqrt R6 / 4 := (min_le_right _ _).trans (min_le_left _ _)
   have hδρ : δ ≤ ρ₁ ^ 2 / (4 * νmax) := (min_le_right _ _).trans (min_le_right _ _)
-  have hδδ' : 2 * δ < δ' := by linarith
+  have hδδ' : 2 * δ < δ' := by linarith only [hδδa, hδaδ']
   have hsmall' : 2 * c.ρA ^ 2 * τ ^ 2 + 4 * δ ^ 2 < r ^ 2 := by
     have : δ ^ 2 ≤ δa ^ 2 := pow_le_pow_left₀ hδ0.le hδδa 2
-    linarith
+    linarith only [this, hsmall]
   let k : c.CancelConsts := ⟨δ, δ', τ, hδ0, hδδ', hδ'ε, hτ, hτ1, hdB',
     fun y h1 h2 h3 h4 => c.cone_of_ball hr hball hsmall' y h1 h2 h3 h4⟩
   have hKsub : k.perturbationSupportRegion ⊆ k₁.perturbationSupportRegion := c.perturbationSupportRegion_antitone (k := k) (k' := k₁) hδδa rfl rfl
@@ -441,9 +451,9 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   · intro y h1 h2 h3 hT
     by_cases hζ : ‖c.ζ (c.e.χ y)‖ ≤ δ'
     · have := hζmin₁ y h1 h2 h3 hT hζ
-      linarith
+      linarith only [this, hδm]
     · push Not at hζ
-      linarith
+      exact (hδδ'.trans hζ).le
   · change 4 * δ ^ 2 < 3 * c.ε - (1 + 2 * τ ^ 2) * c.uB ^ 2 - 2 * k.νm ^ 2
     have hδ4 : 4 * δ ^ 2 < R6 := by
       have h1 : δ ^ 2 ≤ (Real.sqrt R6 / 4) ^ 2 := pow_le_pow_left₀ hδ0.le hδR6 2
@@ -456,7 +466,7 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
     · have h1 : c.η ≤ (c.ε₂ - c.d.r₀ ^ 2 / 2) / 2 := by
         unfold η; exact div_le_div_of_nonneg_right (min_le_right _ _) (by norm_num)
       have h2 : c.ε₂ - c.d.r₀ ^ 2 / 2 = (2 * c.ε - c.d.r₀ ^ 2) / 4 := by unfold ε₂; ring
-      linarith
+      linarith only [h1, h2]
     · rw [k.νm_sq]
       change δ' ^ 2 * (2 * c.ε₂ + δ' ^ 2) / (2 * c.ε₂ - c.η) = _
       rfl
@@ -468,15 +478,15 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
       rw [k.ν_sq, hνmax2]
       have : δ ^ 2 ≤ δa ^ 2 := pow_le_pow_left₀ hδ0.le hδδa 2
       change k₁.νm ^ 2 + τ ^ 2 * c.uB ^ 2 + 2 * δ ^ 2 ≤ k₁.νm ^ 2 + τ ^ 2 * c.uB ^ 2 + 2 * δa ^ 2
-      linarith
+      linarith only [this]
     have h1 : δ ^ 2 ≤ (ρ₁ ^ 2 / (4 * νmax)) ^ 2 := pow_le_pow_left₀ hδ0.le hδρ 2
     have h2 : (ρ₁ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2 = ρ₁ ^ 4 / 16 := by
       field_simp; ring
     have h3 : 16 * δ ^ 2 * k.ν ^ 2 ≤ 16 * ((ρ₁ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2) := by
       have := mul_le_mul h1 hν2 (sq_nonneg _) (sq_nonneg _)
-      linarith
+      linarith only [this]
     rw [h2] at h3
-    linarith
+    linarith only [h3]
 
 end IndexZeroCancellingPair
 

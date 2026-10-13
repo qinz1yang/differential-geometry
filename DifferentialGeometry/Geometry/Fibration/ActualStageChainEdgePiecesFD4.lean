@@ -133,6 +133,49 @@ theorem fdc04_cover_FD4
       (C.edgeM2_EFE K₃) (C.edgeM3_FD4 K₃ Δ) rfl rfl rfl hSM hreg hcollar hAM
   exact ⟨hcpt, hM₃c.isCompact, hM₂, hAM₃, hcov, h1, h2, h3, h4, h5, h6⟩
 
+private theorem componentFamilies_cover_FD4
+    {Y : Type*} [TopologicalSpace Y] {B : Set Y} {ι κ : Type*}
+    (e : (ι ⊕ κ) ≃ ActualComponent B) :
+    B = (⋃ i, (e (Sum.inl i)).1) ∪ ⋃ j, (e (Sum.inr j)).1 := by
+  ext p
+  constructor
+  · intro hp
+    obtain ⟨s, hs⟩ := e.surjective (ActualComponent.of hp)
+    have hps : p ∈ (e s).1 := by
+      rw [hs]
+      exact mem_connectedComponentIn hp
+    rcases s with i | j
+    · exact Or.inl (mem_iUnion.mpr ⟨i, hps⟩)
+    · exact Or.inr (mem_iUnion.mpr ⟨j, hps⟩)
+  · rintro (hp | hp)
+    · obtain ⟨i, hi⟩ := mem_iUnion.mp hp
+      exact (e (Sum.inl i)).subset hi
+    · obtain ⟨j, hj⟩ := mem_iUnion.mp hp
+      exact (e (Sum.inr j)).subset hj
+
+private theorem image_family_cover_FD4
+    {α β γ : Type*} {ι κ : Type*}
+    (f : α → β) (p : α → γ) (q : α → Prop) {B : Set γ}
+    (Ba : ι → Set γ) (Bc : κ → Set γ)
+    (hB : B = (⋃ i, Ba i) ∪ ⋃ j, Bc j) :
+    f '' {x | p x ∈ B ∧ q x} =
+      (⋃ i, f '' {x | p x ∈ Ba i ∧ q x}) ∪
+        ⋃ j, f '' {x | p x ∈ Bc j ∧ q x} := by
+  ext y
+  constructor
+  · rintro ⟨x, ⟨hx, hxq⟩, rfl⟩
+    have hx' : p x ∈ (⋃ i, Ba i) ∪ ⋃ j, Bc j := hB ▸ hx
+    rcases hx' with hx' | hx'
+    · obtain ⟨i, hi⟩ := mem_iUnion.mp hx'
+      exact Or.inl (mem_iUnion.mpr ⟨i, x, ⟨hi, hxq⟩, rfl⟩)
+    · obtain ⟨j, hj⟩ := mem_iUnion.mp hx'
+      exact Or.inr (mem_iUnion.mpr ⟨j, x, ⟨hj, hxq⟩, rfl⟩)
+  · rintro (hy | hy)
+    · obtain ⟨i, x, ⟨hxB, hxq⟩, rfl⟩ := mem_iUnion.mp hy
+      exact ⟨x, ⟨hB.symm ▸ Or.inl (mem_iUnion.mpr ⟨i, hxB⟩), hxq⟩, rfl⟩
+    · obtain ⟨j, x, ⟨hxB, hxq⟩, rfl⟩ := mem_iUnion.mp hy
+      exact ⟨x, ⟨hB.symm ▸ Or.inr (mem_iUnion.mpr ⟨j, hxB⟩), hxq⟩, rfl⟩
+
 /-- **The edge pieces** (see the module docstring): the finitely many compact components of
 `C₂ = f₂(M^edge)` and the compact pieces of `M^edge` over them. -/
 theorem edge_pieces_FD4
@@ -176,12 +219,18 @@ theorem edge_pieces_FD4
         Disjoint (C.edgePieceOver_FD4 Δ (Ba i)) (C.edgePieceOver_FD4 Δ (Bc j))) := by
   let _ := A.edgeChartedSpace1
   have _ : IsManifold (𝓡 1) ∞ (C.toChain.finalBase_BAS 1) := A.edge_isManifold1.1
-  have hE1 := C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
-    hKs hKF hDreg hdD hcpt
-  have hbun := C.edgeBundleData_EFE A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
-  obtain ⟨m, l, e, a, cc, -, ha, hra, hcc, hrc, -⟩ :=
-    C.edge_components_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
-      hDreg hdD hcpt
+  have hsat : C.edgeA_FD4 K₃ Δ = Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x ∈
+      C.edgeC2_EFE K₃ ∧ C.edgeHeight_EFE x ≤ 4 * Δ} :=
+    (C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+      hKs hKF hDreg hdD hcpt).2.1
+  have hpieceCompact : ∀ B : Set C.edgeBaseOpens_EFE,
+      IsCompact B → IsCompact (C.edgePieceOver_FD4 Δ B) :=
+    (C.edgeBundleData_EFE A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1).2.2.2.1
+  refine Exists.imp (fun m hm => ?_)
+    (C.edge_components_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
+      hDreg hdD hcpt)
+  refine Exists.imp (fun l hl => ?_) hm
+  obtain ⟨e, a, cc, -, ha, hra, hcc, hrc, -⟩ := hl
   have hBa : ∀ i, IsCompact (e (Sum.inl i)).1 := fun i => by
     rw [← hra i]
     exact isCompact_range (ha i).isEmbedding.continuous
@@ -190,49 +239,20 @@ theorem edge_pieces_FD4
     exact isCompact_range (hcc j).isEmbedding.continuous
   have hdisj : ∀ s s', s ≠ s' → Disjoint (e s).1 (e s').1 := fun s s' h =>
     ActualComponent.disjoint_of_ne (fun h' => h (e.injective h'))
-  have hunion : C.edgeC2_EFE K₃ = (⋃ i, (e (Sum.inl i)).1) ∪ ⋃ j, (e (Sum.inr j)).1 := by
-    ext p
-    constructor
-    · intro hp
-      obtain ⟨s, hs⟩ := e.surjective (ActualComponent.of hp)
-      have hps : p ∈ (e s).1 := by
-        rw [hs]
-        exact mem_connectedComponentIn hp
-      rcases s with i | j
-      · exact Or.inl (mem_iUnion.mpr ⟨i, hps⟩)
-      · exact Or.inr (mem_iUnion.mpr ⟨j, hps⟩)
-    · rintro (hp | hp)
-      · obtain ⟨i, hi⟩ := mem_iUnion.mp hp
-        exact (e (Sum.inl i)).subset hi
-      · obtain ⟨j, hj⟩ := mem_iUnion.mp hp
-        exact (e (Sum.inr j)).subset hj
-  refine ⟨m, l, fun i => (e (Sum.inl i)).1, fun j => (e (Sum.inr j)).1, hBa, hBc,
+  have hunion : C.edgeC2_EFE K₃ = (⋃ i, (e (Sum.inl i)).1) ∪ ⋃ j, (e (Sum.inr j)).1 :=
+    componentFamilies_cover_FD4 e
+  refine ⟨fun i => (e (Sum.inl i)).1, fun j => (e (Sum.inr j)).1, hBa, hBc,
     fun i i' h => hdisj _ _ (fun h' => h (Sum.inl_injective h')),
     fun j j' h => hdisj _ _ (fun h' => h (Sum.inr_injective h')),
     fun i j => hdisj _ _ (fun h' => Sum.inl_ne_inr h'), hunion,
-    fun i => hbun.2.2.2.1 _ (hBa i), fun j => hbun.2.2.2.1 _ (hBc j), ?_,
+    fun i => hpieceCompact _ (hBa i), fun j => hpieceCompact _ (hBc j), ?_,
     fun i i' h => C.edgePieceOver_disjoint_FD4 (hdisj _ _ (fun h' => h (Sum.inl_injective h'))),
     fun j j' h => C.edgePieceOver_disjoint_FD4 (hdisj _ _ (fun h' => h (Sum.inr_injective h'))),
     fun i j => C.edgePieceOver_disjoint_FD4 (hdisj _ _ (fun h' => Sum.inl_ne_inr h'))⟩
-  -- `M^edge` is the union of the pieces (saturation of E1)
-  have hsat : C.edgeA_FD4 K₃ Δ = Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x ∈
-      C.edgeC2_EFE K₃ ∧ C.edgeHeight_EFE x ≤ 4 * Δ} := hE1.2.1
-  rw [hsat]
-  ext y
-  constructor
-  · rintro ⟨x, ⟨hx, hxT⟩, rfl⟩
-    have hx' : C.edgeProj_EFE x ∈ (⋃ i, (e (Sum.inl i)).1) ∪ ⋃ j, (e (Sum.inr j)).1 :=
-      hunion ▸ hx
-    rcases hx' with hx' | hx'
-    · obtain ⟨i, hi⟩ := mem_iUnion.mp hx'
-      exact Or.inl (mem_iUnion.mpr ⟨i, x, ⟨hi, hxT⟩, rfl⟩)
-    · obtain ⟨j, hj⟩ := mem_iUnion.mp hx'
-      exact Or.inr (mem_iUnion.mpr ⟨j, x, ⟨hj, hxT⟩, rfl⟩)
-  · rintro (hy | hy)
-    · obtain ⟨i, x, ⟨hxB, hxT⟩, rfl⟩ := mem_iUnion.mp hy
-      exact ⟨x, ⟨hunion ▸ Or.inl (mem_iUnion.mpr ⟨i, hxB⟩), hxT⟩, rfl⟩
-    · obtain ⟨j, x, ⟨hxB, hxT⟩, rfl⟩ := mem_iUnion.mp hy
-      exact ⟨x, ⟨hunion ▸ Or.inr (mem_iUnion.mpr ⟨j, hxB⟩), hxT⟩, rfl⟩
+  exact hsat.trans (image_family_cover_FD4
+    (Subtype.val : C.edgeSource_EFE → X) C.edgeProj_EFE
+    (fun x => C.edgeHeight_EFE x ≤ 4 * Δ)
+    (fun i => (e (Sum.inl i)).1) (fun j => (e (Sum.inr j)).1) hunion)
 
 end Pieces
 

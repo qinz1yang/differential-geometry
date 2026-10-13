@@ -94,8 +94,7 @@ theorem mfderiv_loopCover_FXC2 (ℓ : ℝ) (x : sphereCylinder) (v : TangentSpac
   have := mfderiv_prodMap (I := 𝓡 2) (I' := 𝓘(ℝ, ℝ)) (J := 𝓡 2) (J' := 𝓘(ℝ, ℝ))
     (p := x) h1 h2
   change mfderiv IC IC (Prod.map id (circleCover_FXC2 ℓ)) x v = _
-  rw [this]
-  simp [mfderiv_id]
+  rw [this, mfderiv_id]
   rfl
 
 theorem circleCover_inner_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ) (t : ℝ) (a b : TangentSpace 𝓘(ℝ, ℝ) t) :
@@ -200,14 +199,14 @@ theorem cyl_lineCoordinate_FXC2 (x : sphereCylinder) :
     have hsq := sq_le_sq₀ (abs_nonneg (x.2 - t)) dist_nonneg |>.2 hl
     rw [sq_abs] at hsq
     dsimp [a, b, c]
-    nlinarith
+    nlinarith only [hs, hsq]
   by_contra hne
   have hn : 2 * (b - a) ≠ 0 := by
     dsimp [a, b]
     exact mul_ne_zero (by norm_num) (sub_ne_zero.mpr hne)
   have hb := hh ((c - a ^ 2 + 1) / (2 * (b - a)))
   rw [mul_div_cancel₀ _ hn] at hb
-  linarith
+  linarith only [hb]
 
 theorem cyl_dist_line_FXC2 (z : S2) (t t' : ℝ) :
     dist ((z, t) : sphereCylinder) (z, t') = |t - t'| := by
@@ -240,9 +239,8 @@ theorem cyl_sq_dist_FXC2 (x y : sphereCylinder) :
   simp only [sub_self, zero_add] at h
   have h0 : dist ((x.1, (0 : ℝ)) : sphereCylinder) (y.1, 0) = sphereDist_FXC2 x.1 y.1 :=
     cyl_dist_slice_FXC2 x.1 y.1 0
-  have hxy : dist ((x.1, x.2) : sphereCylinder) (y.1, y.2) = dist x y := rfl
   rw [h0] at h
-  nlinarith [h, hxy]
+  simpa only [sub_zero, pow_two, zero_mul] using h
 
 theorem coe_eq_coe_iff_FXC2 {a b : ℝ} :
     ((a : ℝ) : AddCircle (1 : ℝ)) = ((b : ℝ) : AddCircle (1 : ℝ)) ↔ ∃ n : ℤ, b = a + n := by
@@ -302,13 +300,16 @@ theorem sq_le_sq_sub_int_FXC2 (ℓ u : ℝ) (hℓ : 0 < ℓ) (hu : |u| ≤ ℓ /
         have : (1 : ℤ) ≤ |n| := Int.one_le_abs hn
         exact_mod_cast this
       have h2 : |(n : ℝ) * ℓ| = |(n : ℝ)| * ℓ := by rw [abs_mul, abs_of_pos hℓ]
-      have h3 : ℓ ≤ |(n : ℝ) * ℓ| := by rw [h2]; nlinarith
+      have h3 : ℓ ≤ |(n : ℝ) * ℓ| := by
+        rw [h2]
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hn1 hℓ.le
       have h4 : |(n : ℝ) * ℓ| ≤ |u - n * ℓ| + |u| := by
-        have := abs_sub_abs_le_abs_sub ((n : ℝ) * ℓ) u
-        have h5 : |(n : ℝ) * ℓ - u| = |u - n * ℓ| := abs_sub_comm _ _
-        linarith [abs_sub_abs_le_abs_sub ((n : ℝ) * ℓ) u]
-      linarith
-  nlinarith [abs_nonneg u, sq_abs u, sq_abs (u - n * ℓ), sq_nonneg (|u| - |u - n * ℓ|)]
+        have ha := abs_sub_abs_le_abs_sub ((n : ℝ) * ℓ) u
+        rw [abs_sub_comm ((n : ℝ) * ℓ) u] at ha
+        linarith only [ha]
+      linarith only [hu, h3, h4]
+  simpa only [sq_abs] using
+    (sq_le_sq₀ (abs_nonneg u) (abs_nonneg (u - n * ℓ))).2 h1
 
 theorem loopDist_eq_cyl_of_close_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder)
     (hxy : |x.2 - y.2| ≤ ℓ / 2) :
@@ -326,11 +327,20 @@ theorem loopDist_eq_cyl_of_close_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ) (x y : sphere
       have hsq := sq_le_sq_sub_int_FXC2 ℓ (x.2 - y.2) hℓ hxy (-n)
       rw [← h1] at hs
       have h6 : (x.2 - x'.2) ^ 2 = (x.2 - y.2 - ((-n : ℤ) : ℝ) * ℓ) ^ 2 := by
-        have : x'.2 = y.2 - n * ℓ := by linarith
+        have : x'.2 = y.2 - n * ℓ := by linarith only [hn]
         rw [this]
         push_cast
         ring
-      have h7 : dist x y ^ 2 ≤ dist x x' ^ 2 := by nlinarith
+      have h7 : dist x y ^ 2 ≤ dist x x' ^ 2 := by
+        rw [hs, hs', h6]
+        calc
+          (x.2 - y.2) ^ 2 + sphereDist_FXC2 x.1 x'.1 ^ 2 =
+              sphereDist_FXC2 x.1 x'.1 ^ 2 + (x.2 - y.2) ^ 2 := add_comm _ _
+          _ ≤ sphereDist_FXC2 x.1 x'.1 ^ 2 +
+              (x.2 - y.2 - ((-n : ℤ) : ℝ) * ℓ) ^ 2 :=
+            add_le_add_right hsq (sphereDist_FXC2 x.1 x'.1 ^ 2)
+          _ = (x.2 - y.2 - ((-n : ℤ) : ℝ) * ℓ) ^ 2 +
+              sphereDist_FXC2 x.1 x'.1 ^ 2 := add_comm _ _
       exact le_of_sq_le_sq h7 dist_nonneg)
   have hne := riemannianEDistOf_ne_top (loopMetric_FXC2 ℓ hℓ) (loopCover_FXC2 ℓ x)
     (loopCover_FXC2 ℓ y)
