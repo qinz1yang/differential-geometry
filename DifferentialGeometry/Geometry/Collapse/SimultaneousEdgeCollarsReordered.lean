@@ -45,6 +45,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
+private theorem preserve_conjunction_tail {P Q R : Prop} (h : P ∧ Q) (f : Q → R) :
+    P ∧ R :=
+  ⟨h.1, f h.2⟩
+
 /-- **The edge bracket on LPA04's tail, blueprint parameter order.** See the module docstring. -/
 theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
     (hdim : Module.finrank ℝ E = 3) :
@@ -341,9 +345,45 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
   filter_upwards [hG3 T V hT hTΛ hTV X g hmetric α hα hstand,
     hα.eventually_gt_atTop (2 * (10000 * Δ + κ₀⁻¹)), hα.eventually_gt_atTop (2 * b⁻¹)]
     with i hi hακ hαb
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, hzero, hmod, hrank, htri, hcirc, J, hJfin, hJS,
-    hJdisj, hJcov, hJmult, Js, Je, hJsfin, hJsS, hJsdisj, hJscov, hJsmult, hJefin, hJeE, hJedisj,
-    hJecovE, hns, hJemult, hcov, hzeroFam⟩ := hi
+  obtain ⟨ρ, hρpos, hρdata⟩ := hi
+  have hρsm := hρdata.1
+  have hρlip := hρdata.2.1
+  have hsecL := hρdata.2.2.2.1
+  refine ⟨ρ, hρpos, ?_⟩
+  refine preserve_conjunction_tail hρdata fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    ?_
+  obtain ⟨J, hJdata⟩ := htail
+  refine ⟨J, ?_⟩
+  refine preserve_conjunction_tail hJdata fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    ?_
+  obtain ⟨Js, Je, hJsedata⟩ := htail
+  have hJefin := hJsedata.2.2.2.2.2.1
+  have hJeE := hJsedata.2.2.2.2.2.2.1
+  refine ⟨Js, Je, ?_⟩
+  refine preserve_conjunction_tail hJsedata fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    preserve_conjunction_tail htail fun htail =>
+    ?_
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κ₀ / ρ p) ^ 2) := by
     intro p _ z hz
@@ -368,11 +408,8 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
     have he : -((b⁻¹ * ρ p) ^ 2)⁻¹ = -(b / ρ p) ^ 2 := by
       rw [mul_pow, mul_inv, inv_pow, inv_inv, div_pow, div_eq_mul_inv, ← inv_pow]
     rwa [he] at h
-  refine ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, hzero, hmod, hrank, htri, hcirc, J, hJfin, hJS,
-    hJdisj, hJcov, hJmult, Js, Je, hJsfin, hJsS, hJsdisj, hJscov, hJsmult, hJefin, hJeE, hJedisj,
-    hJecovE, hns, hJemult, ?_, hcov, hzeroFam⟩
-  exact hC σc ε μ τ b s b' s' Λ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hb hbc hsource hΛ.le hlam
+  exact ⟨hC σc ε μ τ b s b' s' Λ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hb hbc hsource hΛ.le hlam
     hbudget hΛ44 hend hb'd hs'd hb'e hs'e hsb' hss' hbs (X i) (g i) (hmetric i) ρ hρpos Je hJefin
-    hJeE hsecκ hsecb hρlip hρsm
+    hJeE hsecκ hsecb hρlip hρsm, htail⟩
 
 end DifferentialGeometry.Geometry.Collapse

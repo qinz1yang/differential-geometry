@@ -57,6 +57,32 @@ theorem norm_inv_smul_blockVector_le_GAFC {κ : Type*} [Fintype κ] (t : κ) {R 
     nlinarith [norm_nonneg y, norm_nonneg (blockVectorCLM (V := fun _ : κ => ℝ²) t)]
   exact mul_le_mul_of_nonneg_left h3 (inv_pos.mpr hR).le
 
+private theorem inv_smul_proj_planeAxis_GAFC {R : ℝ} (hR : R ≠ 0) (t : ℝ) :
+    EuclideanSpace.proj (0 : Fin 2) (R⁻¹ • (R • planeAxis t)) = t := by
+  rw [smul_smul, inv_mul_cancel₀ hR, one_smul, proj_planeAxis_EDPE]
+
+section Calculus
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+private theorem abs_mvfderiv_comp_sub_le_GAFC (ℓ : F →L[ℝ] ℝ)
+    {f f₀ : M → F} {η : M → ℝ} {p : M} (W : TangentSpace I p) {a b : ℝ}
+    (hf : MDifferentiableAt I 𝓘(ℝ, F) f p)
+    (hf₀ : MDifferentiableAt I 𝓘(ℝ, F) f₀ p)
+    (hη : (fun y => ℓ (f₀ y)) =ᶠ[𝓝 p] η)
+    (hℓ : ∀ v : F, |ℓ v| ≤ a * ‖v‖) (ha : 0 ≤ a)
+    (hder : ‖mvfderiv I f p W - mvfderiv I f₀ p W‖ ≤ b) :
+    |mvfderiv I (fun y => ℓ (f y)) p W - mvfderiv I η p W| ≤ a * b := by
+  have h₁ := mvfderiv_clm_comp_apply_EDPE ℓ hf W
+  have h₂ := mvfderiv_clm_comp_apply_EDPE ℓ hf₀ W
+  rw [h₁, ← mvfderiv_congr_EDPE hη, h₂, ← map_sub]
+  exact (hℓ _).trans (mul_le_mul_of_nonneg_left hder ha)
+
+end Calculus
+
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -193,7 +219,9 @@ theorem gaf07_slim_derivative_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   have hF := C.globalMap_smooth_EDPE
   have hcont : ContinuousOn (P.slim.centre i.1 hj).coord (ball i.1 (10 ^ 6 * Δ * ρ i.1)) :=
     (P.slim.centre i.1 hj).contMDiffOn_coord.continuousOn
-  have hball : ball i.1 (1000000 * Δ * ρ i.1) = ball i.1 (10 ^ 6 * Δ * ρ i.1) := by norm_num
+  have hball : ball i.1 (1000000 * Δ * ρ i.1) = ball i.1 (10 ^ 6 * Δ * ρ i.1) :=
+    congrArg (fun r : ℝ => ball i.1 (r * Δ * ρ i.1))
+      (by norm_num : (1000000 : ℝ) = 10 ^ 6)
   have hO : IsOpen (ball i.1 (10 ^ 6 * Δ * ρ i.1) ∩
       (P.slim.centre i.1 hj).coord ⁻¹' {t : ℝ | |t| < 8 * (10 ^ 5 * Δ)}) :=
     hcont.isOpen_inter_preimage isOpen_ball (isOpen_lt continuous_abs continuous_const)
@@ -201,23 +229,23 @@ theorem gaf07_slim_derivative_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
       (P.slim.centre i.1 hj).coord := by
     filter_upwards [hO.mem_nhds ⟨hball ▸ hpi, hη⟩] with y hy
     obtain ⟨-, hu, -, -⟩ := C.slim_full_block_G47 i (hball ▸ hy.1) (le_of_lt hy.2)
-    rw [hℓ, ContinuousLinearMap.comp_apply, smul_apply, hu, smul_smul,
-      inv_mul_cancel₀ hri.ne', one_smul, proj_planeAxis_EDPE]
-  have h1 := mvfderiv_clm_comp_apply_EDPE ℓ ((hE p).mdifferentiableAt (by simp)) W
-  have h2 := mvfderiv_clm_comp_apply_EDPE ℓ ((hF p).mdifferentiableAt (by simp)) W
-  rw [(C.gaf07_slim_smooth_GAFC i).1, h1, ← mvfderiv_congr_EDPE hev, h2, ← map_sub,
-    sqrt_inv_sq_mul_FC19 hri]
+    change EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
+      blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+        (.inr (.inl i)) (cgpGlobalMap P.toLocalChartFamily P.zero y)) = _
+    exact (congrArg (fun v : ℝ² => EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ • v)) hu).trans
+      (inv_smul_proj_planeAxis_GAFC hri.ne' _)
   have hpr : ∀ v : ℝ², |EuclideanSpace.proj (0 : Fin 2) v| ≤ ‖v‖ := fun v => by
     simpa using PiLp.norm_apply_le v (0 : Fin 2)
-  calc |ℓ (mvfderiv 𝓘(ℝ, E3) C.E p W -
-        mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p W)|
-      ≤ (ρ i.1)⁻¹ * ‖mvfderiv 𝓘(ℝ, E3) C.E p W -
-        mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) p W‖ := by
-        rw [hℓ, ContinuousLinearMap.comp_apply, smul_apply]
-        exact (hpr _).trans (norm_inv_smul_blockVector_le_GAFC _ hri _)
-    _ ≤ (ρ i.1)⁻¹ * (H * Real.sqrt (g.inner p W W)) :=
-        mul_le_mul_of_nonneg_left (hder p W) (inv_pos.mpr hri).le
-    _ = H * ((ρ i.1)⁻¹ * Real.sqrt (g.inner p W W)) := by ring
+  have hℓbound : ∀ v, |ℓ v| ≤ (ρ i.1)⁻¹ * ‖v‖ := by
+    intro v
+    rw [hℓ, ContinuousLinearMap.comp_apply, smul_apply]
+    exact (hpr _).trans (norm_inv_smul_blockVector_le_GAFC _ hri _)
+  rw [(C.gaf07_slim_smooth_GAFC i).1]
+  refine (abs_mvfderiv_comp_sub_le_GAFC ℓ W
+    ((hE p).mdifferentiableAt (by simp)) ((hF p).mdifferentiableAt (by simp))
+    hev hℓbound (inv_pos.mpr hri).le (hder p W)).trans_eq ?_
+  rw [sqrt_inv_sq_mul_FC19 hri]
+  exact mul_left_comm _ _ _
 
 /-- **GAF07's value comparison, slim stage, on the AXIS** (B:6118): on
 `Y_i = {|η_i| < 5·10⁵Δ} ∩ B(c_i, 10⁶Δρ(c_i))`, `|g_i − η_i| < 1/800` for the real axis coordinate

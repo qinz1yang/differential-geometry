@@ -38,6 +38,41 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 section Binding
 
+private theorem bindingB_delta_pos {β₂ Δ : ℝ} (hβ₂ : 0 < β₂) (hΔ : 100 / β₂ < Δ) :
+    0 < Δ :=
+  lt_trans (div_pos (by norm_num) hβ₂) hΔ
+
+private theorem bindingB_sigma_lt_one {σ : ℝ}
+    (hση : σ ≤ threeSplittingExclusionThreshold.{0, 0}) : σ < 1 :=
+  hση.trans_lt (threeSplittingExclusionThreshold_lt.trans (by norm_num))
+
+private theorem bindingB_scaled_volume_pos {w Λ : ℝ} (hw : 0 < w) (hΛ : 0 < Λ) :
+    0 < w / (2 * (1 + 2 / Λ) ^ 3) := by
+  positivity
+
+private theorem bindingB_volume_pos {w Λ : ℝ}
+    (hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3)) :
+    0 < w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
+  div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
+
+private theorem bindingB_numerical_bounds {Lm Lbig Δ n : ℝ} (hLmb : Lm ≤ Lbig)
+    (hn8 : 8 * Lbig ≤ n) (hn2300 : 2300 * Δ ≤ n) (hn16 : 16 ≤ n) (hΔpos : 0 < Δ) :
+    8 * Lm ≤ n ∧ 8 ≤ n ∧ 13 * Δ ≤ 10 * n ∧ 23 * Δ ≤ 15 * n := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · linarith only [hLmb, hn8]
+  · linarith only [hn16]
+  · linarith only [hn2300, hΔpos]
+  · linarith only [hn2300, hΔpos]
+
+private theorem bindingB_ofReal_5_lt_10 : ENNReal.ofReal (5 : ℝ) < ENNReal.ofReal 10 :=
+  (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 10)).mpr (by norm_num)
+
+private theorem bindingB_ofReal_10_lt_20 : ENNReal.ofReal (10 : ℝ) < ENNReal.ofReal 20 :=
+  (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 20)).mpr (by norm_num)
+
+private theorem bindingB_ofReal_20_lt_35 : ENNReal.ofReal (20 : ℝ) < ENNReal.ofReal 35 :=
+  (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 35)).mpr (by norm_num)
+
 /-- **Binding of the enriched regional kernel to `(W°, d_ĝ)`** (review 51; twin of
 `exists_interior_chartFamilyEA_BDRY5`). The kernel `exists_regional_chartFamilyEAB_BCG2` on the
 interior carrier `W°` with the ORIGINAL scale `ρ ∘ val`, the regions `U₁ = {D > 10}`,
@@ -204,7 +239,7 @@ theorem exists_interior_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
   specialize h βc γc hβc hβγ hγc hγc1
   rcases h with ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  have hΔpos : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
+  have hΔpos : 0 < Δ := bindingB_delta_pos hβ₂ hΔ
   specialize h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
   rcases h with ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
@@ -213,12 +248,12 @@ theorem exists_interior_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   rcases h with ⟨a₀, b₁, ha₀, hb₁, h⟩
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
-  have hσ1 : σ < 1 := hση.trans_lt (threeSplittingExclusionThreshold_lt.trans (by norm_num))
+  have hσ1 : σ < 1 := bindingB_sigma_lt_one hση
   obtain ⟨w₀, hw₀, -, Lm, hLm, hmodel⟩ := model_completion_BDRY5.{0} hσ hσ1
   refine ⟨w₀, hw₀, fun w hw hww => ?_⟩
-  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := by positivity
+  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := bindingB_scaled_volume_pos hw hΛ
   have hv : 0 < w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
-    div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
+    bindingB_volume_pos hw'
   specialize h σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 _ hv
     (fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
       (w / (2 * (1 + 2 / Λ) ^ 3)))
@@ -239,23 +274,24 @@ theorem exists_interior_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
   have hL₀b : L₀ ≤ Lbig := (le_max_left _ _).trans hLbig
   have hLmb : Lm ≤ Lbig := (le_max_right _ _).trans hLbig
   have hLbig0 : 0 ≤ Lbig := hL₀.le.trans hL₀b
-  have hnLm : 8 * Lm ≤ n := by linarith only [hLmb, hn8]
-  have hn8' : (8 : ℝ) ≤ n := by linarith only [hn16]
+  have hnumBounds := bindingB_numerical_bounds hLmb hn8 hn2300 hn16 hΔpos
+  have hnLm : 8 * Lm ≤ n := hnumBounds.1
+  have hn8' : (8 : ℝ) ≤ n := hnumBounds.2.1
   have hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p := fun p => (hdata p).2.2.2
   have hpos5 : ∀ q : W.pieceInterior ⊤, ENNReal.ofReal 10 < distanceToBoundary W g q →
       ENNReal.ofReal 5 < distanceToBoundary W g q := fun q hq =>
-    lt_trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 10)).mpr
-      (by norm_num : (5 : ℝ) < 10)) hq
+    lt_trans bindingB_ofReal_5_lt_10 hq
   have hpt := fun (q : W.pieceInterior ⊤) (hq : ENNReal.ofReal 10 < distanceToBoundary W g q) =>
     regional_point_data_BDRY5 W g ĝ heq q (hpos5 q hq) (hρ q)
       (Aprof := fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
         (w / (2 * (1 + 2 / Λ) ^ 3)))
       (hbcp q ((zero_le).trans_lt (hpos5 q hq))) (hdata q).1 (hdata q).2.1 (hdata q).2.2.1 hn8 hn8'
-  have hΔn : 13 * Δ ≤ 10 * n := by linarith only [hn2300, hΔpos]
-  have hΔn' : 23 * Δ ≤ 15 * n := by linarith only [hn2300, hΔpos]
-  obtain ⟨L, hL⟩ := h Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
+  have hΔn : 13 * Δ ≤ 10 * n := hnumBounds.2.2.1
+  have hΔn' : 23 * Δ ≤ 15 * n := hnumBounds.2.2.2
+  refine ⟨hcN, ?_⟩
+  exact h Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
     (fun x => ρ x) (fun x => hρ x) (contMDiff_comp_val_BDRY5 W hρsm)
     (lipschitzWith_comp_val_completion_BDRY5 W g ĝ hle hlip)
     {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
@@ -266,21 +302,18 @@ theorem exists_interior_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
       ENNReal.ofReal 10 ≤ distanceToBoundary W g x from le_of_lt hx)
     (fun x (hx : ENNReal.ofReal 20 ≤ distanceToBoundary W g x) => show
       ENNReal.ofReal 10 < distanceToBoundary W g x from lt_of_lt_of_le
-        ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 20)).mpr
-          (by norm_num : (10 : ℝ) < 20)) hx)
+        bindingB_ofReal_10_lt_20 hx)
     (margin_completion_BDRY5 W g ĝ hle ρ hρ hΔpos.le hΔn hbcp)
     {x | ENNReal.ofReal 20 < distanceToBoundary W g x}
     {x | ENNReal.ofReal 35 ≤ distanceToBoundary W g x}
     (fun x (hx : ENNReal.ofReal 35 ≤ distanceToBoundary W g x) => show
       ENNReal.ofReal 20 < distanceToBoundary W g x from lt_of_lt_of_le
-        ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 35)).mpr
-          (by norm_num : (20 : ℝ) < 35)) hx)
+        bindingB_ofReal_20_lt_35 hx)
     (margin_level_completion_BCG2 W g ĝ hle ρ hρ hΔn' hbcp)
     (ball_subset_level_completion_BCG2 W g ĝ hle ρ hρ hn2300 hbcp)
     (fun p hp => hmodel W g ĝ hcomp heq ρ hρ hbcp hnLm hn16 hw hww hfirst
       (fun q => (hdata q).2.1) p (hpos5 p hp))
     (fun p hp => (hpt p hp).1) (fun p hp => (hpt p hp).2.1) (fun p hp => (hpt p hp).2.2)
-  exact ⟨hcN, L, hL⟩
 
 end Binding
 

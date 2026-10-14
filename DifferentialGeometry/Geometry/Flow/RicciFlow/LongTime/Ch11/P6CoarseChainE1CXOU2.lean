@@ -418,7 +418,8 @@ theorem canonicalLateCore_of_jointD_gap_CXOU2 :
                   C * ((Kh n).event j').incoming.flow.scalar v w) := by
   obtain ⟨c₀, hc₀, hall⟩ := hnotK_of_diagonal_cws_P6SN.{u}
   choose Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hRn hm₀ hdiag using hall
-  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
+  refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, ?_⟩
+  refine ⟨hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro ε C1 C2 Ctime P g F q Ctime₀ T₀ Qt hgap
     A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -428,6 +429,7 @@ theorem canonicalLateCore_of_jointD_gap_CXOU2 :
     hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
       σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
       hdistσ hev hlt
+  clear hgap
   obtain ⟨jc, yGc, hjtc, htjc, hyGc, hscc⟩ :=
     RetainedCoreHistory.eventInterior_data_P6X (K := K) σ y hev
   have hcr : ∀ n, c n = r n ^ 2 := fun _ => rfl
@@ -533,6 +535,7 @@ theorem canonicalLateCore_of_jointD_gap_CXOU2 :
     (fun n i hi b => hcanK n i _ b) (fun n i hi => hδF n i ((hT₀g_ge n).trans hi)) hacc hrad hord
     hslabK (fun n i hi b => hbirth n i _ b) (fun n i hi b => hbirthA n i _ b) (yG := yGc)
     (R := fun n => R n / c n) hRO hsepAll
+  clear hdiag
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -565,31 +568,32 @@ theorem canonicalLateCore_of_jointD_gap_CXOU2 :
     rw [hcTn n]
   have hσev : ∀ n, ∃ e : Fin (Kh n).eventCount, (Kh n).activeStage (σ n) = e.castSucc :=
     fun n => (hev n).imp fun j hj => (Kh n).activeStage_eq_castSucc_C11G j (σ n) hj.1.le hj.2
-  refine ⟨p, pF, Qs, T₀g, fun n i hi => recordsK n i ((hT₀g_ge n).trans hi), fun _ => a₀, hT₀',
-    ⟨recordsF⟩, fun _ => ha₀, hHI, fun n i hi b => hcanK n i _ b,
+  refine ⟨p, pF, Qs, T₀g, fun n i hi => recordsK n i ((hT₀g_ge n).trans hi), fun _ => a₀, ?_⟩
+  refine ⟨hT₀', ⟨recordsF⟩, fun _ => ha₀, hHI, fun n i hi b => hcanK n i _ b,
     fun n i hi => (hδF n i ((hT₀g_ge n).trans hi)).trans (hδ₀ Ctime₀ n).2,
     fun n => (hacc n).trans (hζ Ctime₀ n).2, fun n => (hRn Ctime₀ n).trans (hrad n),
     fun n => (hm₀ Ctime₀ n).trans (hord n), fun n i hi b => hscaleK n i _ b,
-    Eventually.of_forall fun n i hi b => hbirthA n i _ b, hslabK, hQs, ?_,
-    ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) hc σ y R hRpos hO⟩,
-    hdistC_rescaled_P6CK (Ho := Ho) hc (fun n i hi => recordsK n i ((hT₀g_ge n).trans hi))
+    Eventually.of_forall fun n i hi b => hbirthA n i _ b, hslabK, hQs, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, hκg, hscalU⟩
+  · intro n j' yG' hy h1' h2' hcw
+    obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
+    have hj : jc n = j' := event_eq_of_mem_P6CK (K n).toHistory (hjtc n) (htjc n) h1' h2'
+    subst hj
+    obtain rfl := eq_of_heq ((hyGc n).symm.trans hy)
+    refine hnotKo n ⟨i, hi, hl, A', b, x, hA', hx, ?_⟩
+    exact time_conv_P6CK (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
+  · exact ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) hc σ y R hRpos hO⟩
+  · exact hdistC_rescaled_P6CK (Ho := Ho) hc
+      (fun n i hi => recordsK n i ((hT₀g_ge n).trans hi))
       recordsF (fun _ => ha₀) hHI (fun n i hi b => hcanK n i _ b)
       (fun n => (hacc n).trans (hζ Ctime₀ n).2) (fun n => (hRn Ctime₀ n).trans (hrad n))
       (fun n => (hm₀ Ctime₀ n).trans (hord n)) σ y R hRpos hev Tn aSeed haT hsT has pT seedTrace
       L hL hroom htime' hsm hclock (fun n => hRr n) hT₀' hQρ hTno hδK
       (fun ε hε => (hsmO ε hε).imp fun T hT => ⟨hT.1, fun τ hτ n i hti hi h =>
-        hT.2 τ hτ n i hti _ h⟩),
-    ObservedHistory.hdistW_of_firstExit_P6DW Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
-      (fun _ => 1) hL hsm hclock hRr1 hwin le_rfl
-      (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) ha₀ (hHI n)) hσev hscalW,
-    hκg, hscalU⟩
-  intro n j' yG' hy h1' h2' hcw
-  obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
-  have hj : jc n = j' := event_eq_of_mem_P6CK (K n).toHistory (hjtc n) (htjc n) h1' h2'
-  subst hj
-  obtain rfl := eq_of_heq ((hyGc n).symm.trans hy)
-  refine hnotKo n ⟨i, hi, hl, A', b, x, hA', hx, ?_⟩
-  exact time_conv_P6CK (hc n) ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
+        hT.2 τ hτ n i hti _ h⟩)
+  · exact ObservedHistory.hdistW_of_firstExit_P6DW Kh Tn aSeed σ haT hsT has pT seedTrace y R L
+      hRpos (fun _ => 1) hL hsm hclock hRr1 hwin le_rfl
+      (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) ha₀ (hHI n)) hσev hscalW
 
 end ObservedHistory
 

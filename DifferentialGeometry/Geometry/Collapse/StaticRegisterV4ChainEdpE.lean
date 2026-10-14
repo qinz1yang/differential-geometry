@@ -49,7 +49,7 @@ theorem collar_le_RGC
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
     0 < R.later.circle.γc ∧ R.later.circle.γc < 1 / 100 ∧ R.later.circle.βc < 1 / 100000 := by
-  obtain ⟨-, -, hg, -⟩ := hT.complete_caps_V4C
+  have hg := hT.complete_caps_V4C.2.2.1
   have hγc : R.later.circle.γc < 1 / 100 := by
     have h1 := R.later.γc_lt.trans_le (hg.circleUp_le _ _ _ _ _)
     exact h1.trans_le (min_le_right _ _)
@@ -57,26 +57,24 @@ theorem collar_le_RGC
   have h6 := R.later.β₂_lt_audit_VAL6
   refine ⟨R.later.γc_pos, hγc, ?_⟩
   norm_num at h6 ⊢
-  linarith
+  linarith only [h3, h6]
 
 /-- `ε < γc/2000 < 1` at a register below the complete strategy (the scale budget). -/
 theorem eps_lt_RGC
     (hT : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)))
     (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) :
     R.later.err.co.ε < R.later.circle.γc / 2000 ∧ R.later.err.co.ε < 1 := by
-  obtain ⟨-, -, -, hrows⟩ := hT.complete_caps_V4C
+  have hrows := hT.complete_caps_V4C.2.2.2
   have hsc : ClosedStrategyBelowV4 T (scaleStrategyV4 (earlyDataSharedV4 K)) :=
     hrows.trans_VAL6 ((ClosedThresholdsV4.inf_below_left_VAL6 _ _).trans_VAL6
       (ClosedThresholdsV4.inf_below_left_VAL6 _ _))
-  obtain ⟨-, -, -, hb, -, -⟩ := closedScaleBudgetV4_of_below_VAL6 hsc R
-  have hΔΛ : 0 ≤ 300 * R.later.excl.Δ * R.later.scale.Λ := by
-    have := R.later.Λ_pos
-    have := R.later.Δ_pos_VAL6
-    positivity
+  have hb := (closedScaleBudgetV4_of_below_VAL6 hsc R).2.2.2.1
+  have hΔΛ : 0 ≤ 300 * R.later.excl.Δ * R.later.scale.Λ :=
+    mul_nonneg (mul_nonneg (by norm_num) R.later.Δ_pos_VAL6.le) R.later.Λ_pos.le
   have hsq := Real.sqrt_nonneg (504000 / R.later.excl.Δ + 3780 * R.later.err.bd.τ)
   have hε := R.later.ε_pos
-  obtain ⟨-, hγc, -⟩ := R.collar_le_RGC hT
-  constructor <;> linarith
+  have hγc := (collar_le_RGC (K := K) (T := T) hT R).2.1
+  constructor <;> linarith only [hb, hΔΛ, hsq, hε, hγc]
 
 /-- **EDP-E's nine numeric hypotheses at the register** (see the module header). -/
 theorem edpE_numerics_RGC
@@ -91,10 +89,11 @@ theorem edpE_numerics_RGC
           R.later.scale.Λ * R.later.excl.Δ < 1 / 1000000 ∧
       0 ≤ R.later.err.co.ε ∧ R.later.err.co.ε < 1 ∧ 0 < R.later.circle.γc ∧
       R.later.circle.γc ≤ 1 / 100 ∧ R.later.circle.βc ≤ 1 / 100000 := by
-  obtain ⟨hγ0, hγ1, hβc⟩ := R.collar_le_RGC hT
+  have hcollar := collar_le_RGC (K := K) (T := T) hT R
   exact ⟨stageCwAt_nonneg_V4C R.stage 0, R.stage.sig_zero_le_RGC,
-    R.stage.c_two_bounds_RGC.2.2.1, R.chain_scale_small_RGC hNb hcw, R.later.ε_pos.le,
-    (R.eps_lt_RGC hT).2, hγ0, hγ1.le, hβc.le⟩
+    R.stage.c_two_bounds_RGC.2.2.1,
+    chain_scale_small_RGC (K := K) (T := T) hNb hcw R, R.later.ε_pos.le,
+    (eps_lt_RGC (K := K) (T := T) hT R).2, hcollar.1, hcollar.2.1.le, hcollar.2.2.le⟩
 
 end ClosedRegisterV4
 
@@ -127,7 +126,6 @@ theorem rim_rank_RGC
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := R.edpE_numerics_RGC hT hNb hcw
   have hrank := S.chain.toChain.edge_vertical_rank_EDPE (L := S.F.family.toLocalChartPacketsC14)
     h1 h2 h3 h4 h5 h6 h7 h8 h9 hj
-  dsimp only at hrank
   rw [S.height_fun_RGC] at hT4 ⊢
   exact (hrank p hp hη ht hg hT4).2.2.2.1
 

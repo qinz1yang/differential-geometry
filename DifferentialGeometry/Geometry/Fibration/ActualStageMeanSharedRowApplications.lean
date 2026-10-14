@@ -63,6 +63,16 @@ local instance instMetricCC14SMS_GAFS4 {X : Type} [MetricSpace X] [ChartedSpace 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
+private theorem shared_budget_radius_bound_GAFS4 {ξ sg : ℝ} (hξ : 0 < ξ)
+    (hsg : sg ≤ ξ / 640) : 128 * ξ⁻¹ * sg ≤ 1 / 5 := by
+  calc
+    128 * ξ⁻¹ * sg ≤ 128 * ξ⁻¹ * (ξ / 640) :=
+      mul_le_mul_of_nonneg_left hsg
+        (mul_nonneg (by norm_num) (inv_nonneg.mpr (le_of_lt hξ)))
+    _ = 1 / 5 := by
+      rw [← mul_div_assoc, mul_assoc, inv_mul_cancel₀ (ne_of_gt hξ), mul_one]
+      norm_num
+
 /-- **GAF01 on the shared modulus, actual stage clouds.** For the jet order `K`, the moduli `θ, Ξ`
 such that for every stage `st` and quality `0 < Γ < θ_st` (`0 < Ξ_st(Γ) ≤ 1`,
 `Cfs15ModulusAtV2 k_st K (5/3) Ξ_st Γ` and `Γ((80B + 31)Ξ_st(Γ)⁻¹ + 2) < 1`) there is `c_w ≥ 0`
@@ -154,20 +164,26 @@ theorem gaf01_row_nearest_shared_GAFS4 (K : ℕ) :
           (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
-  obtain ⟨θ, Ξ, hnear, hchoice⟩ := gaf01_row_nearest_shared_abstract_GAFS4 K
+  let shared := gaf01_row_nearest_shared_abstract_GAFS4 K
+  let θ := Classical.choose shared
+  let Ξ := Classical.choose (Classical.choose_spec shared)
+  have hshared := Classical.choose_spec (Classical.choose_spec shared)
+  have hnear := hshared.1
+  have hchoice := hshared.2
   refine ⟨θ, Ξ, fun st => ⟨(hnear st).1, (hnear st).2.1, fun Γ hΓ hθΓ => ?_⟩, hchoice⟩
   have hst := (hnear st).2.2 Γ hΓ hθΓ
-  obtain ⟨hΞ, hΞ1, hat, hint, cw, hcw, habs⟩ := hst
+  have hΞ := hst.1
+  have hΞ1 := hst.2.1
+  have hat := hst.2.2.1
+  have hint := hst.2.2.2.1
+  let cw := Classical.choose hst.2.2.2.2
+  have hcw := (Classical.choose_spec hst.2.2.2.2).1
+  have habs := (Classical.choose_spec hst.2.2.2.2).2
   refine ⟨hΞ, hΞ1, hat, hint, cw, hcw, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud
-  have hmo : 128 * (Ξ st Γ)⁻¹ * sg ≤ 1 / 5 := by
-    have h1 : 128 * (Ξ st Γ)⁻¹ * sg ≤ 128 * (Ξ st Γ)⁻¹ * (Ξ st Γ / 640) :=
-      mul_le_mul_of_nonneg_left hsgΞ (by positivity)
-    have h2 : 128 * (Ξ st Γ)⁻¹ * (Ξ st Γ / 640) = 1 / 5 := by
-      field_simp
-      norm_num
-    linarith
+  have hmo : 128 * (Ξ st Γ)⁻¹ * sg ≤ 1 / 5 :=
+    shared_budget_radius_bound_GAFS4 hΞ hsgΞ
   have hin := cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg
     hmo
   have hR := Classical.choose_spec (Classical.choose_spec hin.2.2.1)
@@ -289,22 +305,33 @@ theorem gaf01_row_nearest_shared_budget_GAFS4 (K : ℕ) :
           (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
-  obtain ⟨θ, Ξ, hnear, hchoice⟩ := gaf01_row_nearest_shared_GAFS4 K
-  obtain ⟨cwb, hcwb⟩ := nb_cw_stage_selection_GAFS3
+  let shared := gaf01_row_nearest_shared_GAFS4 K
+  let θ := Classical.choose shared
+  let Ξ := Classical.choose (Classical.choose_spec shared)
+  have hshared := Classical.choose_spec (Classical.choose_spec shared)
+  have hnear := hshared.1
+  have hchoice := hshared.2
+  let budgets := nb_cw_stage_selection_GAFS3
+  let cwb := Classical.choose budgets
+  have hcwb := Classical.choose_spec budgets
   refine ⟨θ, Ξ, cwb, fun st => ⟨(hnear st).1, (hnear st).2.1, fun Γ hΓ hθΓ => ?_⟩, hchoice⟩
-  obtain ⟨hΞ, hΞ1, hat, hint, cw, hcw, hrow⟩ := (hnear st).2.2 Γ hΓ hθΓ
+  have hst := (hnear st).2.2 Γ hΓ hθΓ
+  have hΞ := hst.1
+  have hΞ1 := hst.2.1
+  have hat := hst.2.2.1
+  have hint := hst.2.2.2.1
+  let cw := Classical.choose hst.2.2.2.2
+  have hcw := (Classical.choose_spec hst.2.2.2.2).1
+  have hrow := (Classical.choose_spec hst.2.2.2.2).2
   have hbb : 1 ≤ (Ξ st Γ)⁻¹ := (one_le_inv₀ hΞ).mpr hΞ1
-  obtain ⟨hcwb0, hbud⟩ := hcwb st (Ξ st Γ)⁻¹ hbb
+  have hbudget := hcwb st (Ξ st Γ)⁻¹ hbb
+  have hcwb0 := hbudget.1
+  have hbud := hbudget.2
   refine ⟨hΞ, hΞ1, hat, hint, hcwb0, cw, hcw, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud
-  have hmo : 128 * (Ξ st Γ)⁻¹ * sg ≤ 1 / 5 := by
-    have h1 : 128 * (Ξ st Γ)⁻¹ * sg ≤ 128 * (Ξ st Γ)⁻¹ * (Ξ st Γ / 640) :=
-      mul_le_mul_of_nonneg_left hsgΞ (by positivity)
-    have h2 : 128 * (Ξ st Γ)⁻¹ * (Ξ st Γ / 640) = 1 / 5 := by
-      field_simp
-      norm_num
-    linarith
+  have hmo : 128 * (Ξ st Γ)⁻¹ * sg ≤ 1 / 5 :=
+    shared_budget_radius_bound_GAFS4 hΞ hsgΞ
   exact ⟨hrow X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
       hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud,
     hbud X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P

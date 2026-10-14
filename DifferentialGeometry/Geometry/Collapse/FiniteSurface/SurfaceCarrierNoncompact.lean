@@ -232,10 +232,8 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
   have hinner : ∀ (x : S) (v w : TangentSpace (𝓡 2) x),
       κ.inner x v w = (inducedMetric G hk hnorm e).inner (Φ.toHomeomorph x)
         (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v)
-        (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x w) := by
-    intro x v w
-    rw [hκ, inducedMetricNat_inner G hk hnorm e]
-    rfl
+        (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x w) :=
+    fun x v w => hκ x v w
   -- completeness, connectedness, distances
   have hcZ : CompleteSpace ZE := completeSpace_splittingFactor e
   have hconnZ : ConnectedSpace Z := connectedSpace_splittingFactor e
@@ -259,7 +257,15 @@ theorem surfaceFactor_smoothCarrier_noncompact {N W : Type u} [MetricSpace N] [C
   have hiso : ∀ (x : S) (v : TangentSpace (𝓡 2) x),
       ‖mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v‖ₑ = ‖v‖ₑ := by
     intro x v
-    rw [enorm_tangent_eq_sqrt_inner (inducedMetric G hk hnorm e), hnormS, hinner]
+    calc
+      ‖mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v‖ₑ =
+          ENNReal.ofReal (Real.sqrt ((inducedMetric G hk hnorm e).inner
+            (Φ.toHomeomorph x) (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v)
+            (mfderiv (𝓡 2) 𝓘(ℝ, P) Φ.toHomeomorph x v))) :=
+        enorm_tangent_eq_sqrt_inner (inducedMetric G hk hnorm e) _ _
+      _ = ENNReal.ofReal (Real.sqrt (κ.inner x v v)) :=
+        congrArg (fun a : ℝ => ENNReal.ofReal (Real.sqrt a)) (hinner x v v).symm
+      _ = ‖v‖ₑ := (hnormS x v).symm
   have h1 : (1 : ℕ∞ω) ≤ ((k + 2 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 1 ≤ k + 2 by omega)
   have hRS : IsRiemannianManifold (𝓡 2) S :=
     isRiemannianManifold_of_enorm_mfderiv_eq_cross Φ.toHomeomorph Φ.toHomeomorph.symm

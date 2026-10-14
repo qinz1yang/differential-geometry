@@ -597,6 +597,69 @@ theorem
     hQWlim hcompactW hθ₂ (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).1)
     (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).2)
 
+private theorem puncturedCone_radius_bounds_C11KX {c R Q d delta : ℝ}
+    (hc : 0 < c) (hR : R ≤ Real.sqrt c / 8) (hQ : 2 ≤ Q)
+    (hd0 : 0 ≤ d) (hlower : c ≤ Q * d ^ 2)
+    (hd : d < delta / 2) (hdelta : 0 < delta) :
+    4 * R / Real.sqrt Q < d ∧ d + 4 * R / Real.sqrt Q ≤ delta := by
+  have hQpos : 0 < Q := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hQ
+  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQpos
+  have hdpos : 0 < d := by
+    rcases hd0.lt_or_eq with hlt | heq
+    · exact hlt
+    · rw [← heq] at hlower
+      simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero] at hlower
+      exact (not_le_of_gt hc hlower).elim
+  have hcd : Real.sqrt c ≤ Real.sqrt Q * d := by
+    rw [← Real.sqrt_sq hdpos.le, ← Real.sqrt_mul hQpos.le]
+    exact Real.sqrt_le_sqrt hlower
+  have hrad : 4 * R / Real.sqrt Q ≤ d / 2 := by
+    rw [div_le_iff₀ hsQ]
+    nlinarith only [hR, hcd]
+  exact ⟨by linarith only [hrad, hdpos], by linarith only [hrad, hd, hdelta]⟩
+
+private theorem scalar_ratio_bounds_C11KX {R A : ℝ} (hR : 0 < R)
+    (h : A / R ∈ Ioo (1 / 2 : ℝ) 2) : R / 2 ≤ A ∧ A ≤ 2 * R := by
+  have hl := (lt_div_iff₀ hR).mp h.1
+  have hu := (div_lt_iff₀ hR).mp h.2
+  exact ⟨by linarith only [hl], hu.le⟩
+
+private theorem rescaledCone_distance_bounds_C11KX {A R d c B : ℝ}
+    (hA : 0 < A) (hd : 0 ≤ d) (hlower : c ≤ R * d ^ 2)
+    (hupper : R * d ^ 2 ≤ B) (hcmp : R / 2 ≤ A ∧ A ≤ 2 * R) :
+    Real.sqrt (c / 2) ≤ d / (1 / Real.sqrt A) ∧
+      d / (1 / Real.sqrt A) < Real.sqrt (max 1 (2 * B)) + 1 := by
+  rw [one_div, div_inv_eq_mul, mul_comm d]
+  have hsq : (Real.sqrt A * d) ^ 2 = A * d ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt hA.le]
+  have hz : 0 ≤ Real.sqrt A * d := mul_nonneg (Real.sqrt_nonneg _) hd
+  constructor
+  · have hlow : c / 2 ≤ (Real.sqrt A * d) ^ 2 := by
+      rw [hsq]
+      have := mul_le_mul_of_nonneg_right hcmp.1 (sq_nonneg d)
+      nlinarith only [this, hlower]
+    calc Real.sqrt (c / 2) ≤ Real.sqrt ((Real.sqrt A * d) ^ 2) := Real.sqrt_le_sqrt hlow
+      _ = Real.sqrt A * d := Real.sqrt_sq hz
+  · have hup : (Real.sqrt A * d) ^ 2 ≤ max 1 (2 * B) := by
+      rw [hsq]
+      have := mul_le_mul_of_nonneg_right hcmp.2 (sq_nonneg d)
+      exact (by nlinarith only [this, hupper] : A * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
+    have := Real.le_sqrt_of_sq_le hup
+    linarith only [this]
+
+private theorem secLower_zero_of_nonnegative_operator_C11KX {M : Type*}
+    [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric ThreeModel M)
+    (hnonneg : ∀ z : M, metricAlgebraicCurvatureTensorAt g z ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)) : SecLower g 0 univ := by
+  intro z _ v w
+  have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
+    g z (by simp [ThreeSpace])).mp (hnonneg z) v w
+  have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
+    funext i
+    fin_cases i <;> rfl
+  simpa only [zero_mul, metricRm04StandardAt_apply, hslots] using h
+
 open RetainedCoreHistory in
 /-- **Age_β 副本（`_C11KX`）** of `_window_P6WA`：`_P6L`（接口 #14 核心形）；原
 `final_slab_punctured_cone_end_exclusion_of_trace_chains`（TC:493）。
@@ -710,7 +773,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
     (tendsto_iff_dist_tendsto_zero).mp hx
   let R₀ := min 1 (Real.sqrt c / 8)
   have hsc : 0 < Real.sqrt c := Real.sqrt_pos.mpr hc
-  have hR₀ : 0 < R₀ := lt_min one_pos (by positivity)
+  have hR₀ : 0 < R₀ := lt_min one_pos (div_pos hsc (by norm_num))
   have hev : ∀ᶠ n in atTop, 2 ≤ metricScalarAt Pl.metric (xW n : Pl.M) ∧
       c ≤ metricScalarAt Pl.metric (xW n : Pl.M) * dist (xW n : UniformSpace.Completion W) qW ^ 2 ∧
       metricScalarAt Pl.metric (xW n : Pl.M) * dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B ∧
@@ -725,38 +788,22 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
       (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)))) := by
     intro n
     obtain ⟨h1, h2, _, h4⟩ := hN' n
-    have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) := by linarith only [h1]
-    have hsR := Real.sqrt_pos.mpr hRn
-    have hdn : 0 < dist (xW' n : UniformSpace.Completion W) qW := by
-      rcases (dist_nonneg (x := (xW' n : UniformSpace.Completion W)) (y := qW)).lt_or_eq
-        with hlt | heq
-      · exact hlt
-      · exfalso
-        change c ≤ metricScalarAt Pl.metric (xW' n : Pl.M) *
-          dist (xW' n : UniformSpace.Completion W) qW ^ 2 at h2
-        rw [← heq] at h2
-        simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero] at h2
-        linarith only [hc, h2]
-    have hcd : Real.sqrt c ≤ Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)) *
-        dist (xW' n : UniformSpace.Completion W) qW := by
-      rw [← Real.sqrt_sq hdn.le, ← Real.sqrt_mul hRn.le]
-      exact Real.sqrt_le_sqrt h2
-    have hrad : 4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)) ≤
-        dist (xW' n : UniformSpace.Completion W) qW / 2 := by
-      rw [div_le_iff₀ hsR]
-      have hR8 : R₀ ≤ Real.sqrt c / 8 := min_le_right _ _
-      nlinarith only [hR8, hcd]
+    have hsR : 0 < Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)) :=
+      Real.sqrt_pos.mpr (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) h1)
+    have hbounds := puncturedCone_radius_bounds_C11KX hc
+      (min_le_right (1 : ℝ) (Real.sqrt c / 8)) h1
+      (dist_nonneg (x := (xW' n : UniformSpace.Completion W)) (y := qW)) h2 h4 hdelta
     have hball : riemannianClosedBallOf (Pl.metric.restrictOpen W) (xW' n)
         (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M))) =
           Metric.closedBall (xW' n)
             (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M))) := by
       ext z
       change edist (xW' n) z ≤ ENNReal.ofReal _ ↔ dist z (xW' n) ≤ _
-      rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
+      rw [edist_dist, ENNReal.ofReal_le_ofReal_iff
+        (div_nonneg (mul_nonneg (by norm_num) hR₀.le) hsR.le), dist_comm]
     rw [hball]
-    have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture_C11KX hK hcover (xW' n) (by linarith only [hrad, hdn])
-      (by linarith only [hrad, h4', hdelta])
+    exact isCompact_closedBall_of_lt_dist_puncture_C11KX hK hcover (xW' n)
+      hbounds.1 hbounds.2
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
@@ -766,20 +813,18 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
       hinit hs Ctime q hq U a hderiv hfinal x hQ hqQ hQa hPhi hpinch hpinchFinal σ hκ
       hσ₀ hσQ htested hW hf Pl F M hcanonical W xW' hR₀ (fun n => (hN' n).1) hQW' hcompactW
       hθ₂ (fun m => htrace (m + N)) (fun m => hxWU (m + N))
+  clear htrace hxWU hcanonical M F hf hW htested hσQ hpinchFinal hpinch hPhi hQa hqQ
+    hQ hfinal hderiv hq hs hinit hC3 hκ hσ₀
+  clear x U A H time Ctime q a σ Phi κ σ₀ eps C1 C2 f
   let _ : PseudoMetricSpace V := (P₂.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
   let S : SolutionOn (I := ThreeModel) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (by linarith only [htau])) := { base.metric := g }
+      (RealTimeInterval.closed (-tau) 0 (neg_nonpos.mpr htau.le)) := { base.metric := g }
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ := by
-    intro t ht z _ v w
-    have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
-      (g t) z (by simp [ThreeSpace])).mp (hnonneg t ht z) v w
-    have hslots : (fun i => ![v, w, w, v] i) = vec4 (I := ThreeModel) v w w v := by
-      funext i
-      fin_cases i <;> rfl
-    simpa only [S, zero_mul, metricRm04StandardAt_apply, hslots] using h
+    intro t ht
+    exact secLower_zero_of_nonnegative_operator_C11KX (g t) (hnonneg t ht)
   have hmetric0 : ∀ a b : V, edist a b = riemannianEDistOf (S.base.metric 0) a b := by
     intro a b
     change edist a b = riemannianEDistOf (g 0) a b
@@ -789,17 +834,16 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
   have hscalar0 : metricScalarAt (S.base.metric 0) p ≠ 0 := by
     change metricScalarAt (g 0) p ≠ 0
     rw [hgb, metricScalarAt_restrictOpen, hbase₂]
-    norm_num
+    exact one_ne_zero
   have hRj : Tendsto (fun n => metricScalarAt Pl.metric (xW' (j n) : Pl.M)) atTop atTop :=
     hQW'.comp hj.tendsto_atTop
   have hcmp : ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW' (j n) : Pl.M) / 2 ≤ A₂ n ∧
       A₂ n ≤ 2 * metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by
     filter_upwards [hratio.eventually (Ioo_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1)
       (by norm_num : (1 : ℝ) < 2))] with n hn
-    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by linarith only [(hN' (j n)).1]
-    have hl := (lt_div_iff₀ hRpos).mp hn.1
-    have hu := (div_lt_iff₀ hRpos).mp hn.2
-    exact ⟨by linarith only [hl], hu.le⟩
+    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) :=
+      lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) (hN' (j n)).1
+    exact scalar_ratio_bounds_C11KX hRpos hn
   have hAtop : Tendsto A₂ atTop atTop :=
     tendsto_atTop_mono' atTop (hcmp.mono fun _ h => h.1)
       (hRj.atTop_div_const (by norm_num : (0 : ℝ) < 2))
@@ -817,12 +861,14 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
         Metric.closedBall (xW' (j n)) (r / 4 * rho n) := by
     have hscale : r / 4 = Real.sqrt (A₂ n) * (r / 4 * rho n) := by
       dsimp only [rho]
-      field_simp [(Real.sqrt_pos.mpr (hA₂ n)).ne']
+      rw [one_div, mul_left_comm, mul_inv_cancel₀ (Real.sqrt_pos.mpr (hA₂ n)).ne',
+        mul_one]
     conv_lhs => rw [hscale]
     rw [riemannianClosedBallOf_scaleMetric]
     ext z
     change edist (xW' (j n)) z ≤ ENNReal.ofReal (r / 4 * rho n) ↔ dist z (xW' (j n)) ≤ _
-    rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by have := hrho n; positivity), dist_comm]
+    rw [edist_dist, ENNReal.ofReal_le_ofReal_iff
+      (mul_nonneg (div_nonneg hr.le (by norm_num)) (hrho n).le), dist_comm]
   have hdistH (n : ℕ) (a b : W) : (riemannianEDistOf
       (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W)) a b).toReal = dist a b / rho n := by
     rw [edistOf_scale, ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
@@ -840,30 +886,8 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
     (Real.sqrt_pos.mpr (half_pos hc)) (hballP ▸ hcpt)
   · filter_upwards [hcmp] with n hn
     obtain ⟨_, h2, h3, _⟩ := hN' (j n)
-    set d := dist ((xW' (j n) : W) : UniformSpace.Completion W) qW
-    have hd0 : 0 ≤ d := dist_nonneg
-    have hdiv : d / rho n = Real.sqrt (A₂ n) * d := by
-      dsimp only [rho]
-      rw [one_div, div_inv_eq_mul, mul_comm]
-    have hsq : (Real.sqrt (A₂ n) * d) ^ 2 = A₂ n * d ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt (hA₂ n).le]
-    have hz : 0 ≤ Real.sqrt (A₂ n) * d := mul_nonneg (Real.sqrt_nonneg _) hd0
-    change c ≤ metricScalarAt Pl.metric (xW' (j n) : Pl.M) * d ^ 2 at h2
-    change metricScalarAt Pl.metric (xW' (j n) : Pl.M) * d ^ 2 ≤ B at h3
-    rw [hdiv]
-    constructor
-    · have hlow : c / 2 ≤ (Real.sqrt (A₂ n) * d) ^ 2 := by
-        rw [hsq]
-        have := mul_le_mul_of_nonneg_right hn.1 (sq_nonneg d)
-        nlinarith only [this, h2]
-      calc Real.sqrt (c / 2) ≤ Real.sqrt ((Real.sqrt (A₂ n) * d) ^ 2) := Real.sqrt_le_sqrt hlow
-        _ = Real.sqrt (A₂ n) * d := Real.sqrt_sq hz
-    · have hup : (Real.sqrt (A₂ n) * d) ^ 2 ≤ max 1 (2 * B) := by
-        rw [hsq]
-        have := mul_le_mul_of_nonneg_right hn.2 (sq_nonneg d)
-        exact (by nlinarith only [this, h3] : A₂ n * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
-      have := Real.le_sqrt_of_sq_le hup
-      linarith only [this]
+    have hb := rescaledCone_distance_bounds_C11KX (hA₂ n) dist_nonneg h2 h3 hn
+    exact ⟨hb.1, hb.2.le⟩
   · filter_upwards [hcap] with n hn
     rw [← hballH n, ← hballP]
     exact hn.2

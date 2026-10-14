@@ -188,14 +188,21 @@ theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets_reordered
   filter_upwards [h T V hT hTΛ hTV X g hmetric α hα hstand,
     eventually_simultaneous_analytic_data hdim g hmetric hα hstand K A hA hder hΛ hw hwc,
     hα.eventually_gt_atTop (2 * (β 1)⁻¹)] with i hi han hαβ
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, -, -, -, -, -, -, -, -, -, -, -, Js, Je, hJsfin, hJsS,
-    hJsdisj, hJscov, hJsmult, hJefin, hJeE, -, hJecovE, -, -, hcollar, -⟩ := hi
-  obtain ⟨-, -, -, hdata⟩ := han
-  obtain ⟨F, hF0, hFL, hF⟩ := hcollar
-  refine ⟨ρ, hρpos, hρsm, hρlip, hρb, fun p => hdata p (ρ p) (hρpos p) (hρb p).2.le, Js, hJsfin,
-    hJsS, hJsdisj, hJscov, hJsmult, fun j hj => ?_, Je, hJefin, hJeE, hJecovE, F, hF0, hFL,
+  obtain ⟨ρ, hρpos, hρ⟩ := hi
+  have hρb := hρ.2.2.1
+  have hsecL := hρ.2.2.2.1
+  obtain ⟨_, hJ⟩ := hρ.2.2.2.2.2.2.2.2.2
+  obtain ⟨Js, Je, hJs⟩ := hJ.2.2.2.2.2
+  have hJsS := hJs.2.1
+  have hJe := hJs.2.2.2.2.2
+  have hdata := han.2.2.2
+  obtain ⟨F, hF0, hFL, hF⟩ := hJe.2.2.2.2.2.2.1
+  refine ⟨ρ, hρpos, hρ.1, hρ.2.1, hρb,
+    fun p => hdata p (ρ p) (hρpos p) (hρb p).2.le, Js, hJs.1,
+    hJsS, hJs.2.2.1, hJs.2.2.2.1, hJs.2.2.2.2.1, fun j hj => ?_,
+    Je, hJe.1, hJe.2.1, hJe.2.2.2.1, F, hF0, hFL,
     fun p hp => ?_⟩
-  · obtain ⟨-, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
+  · obtain ⟨Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := (hJsS hj).2
     have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := by
       norm_num only
       exact fun y y' => (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans hdiam.le
@@ -208,7 +215,7 @@ theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets_reordered
       rwa [he] at hs
     exact ⟨Z, mZ, z, hD, αs,
       hslimc (β 1) hβ1 hβ1s (X i) (g i) (hmetric i) (ρ j) (hρpos j) j Z z hD αs hsecj⟩
-  obtain ⟨-, Y, mY, q, Fp, Qn, -, hall⟩ := hF p hp
+  obtain ⟨Y, mY, q, Fp, Qn, -, hall⟩ := (hF p hp).2
   obtain ⟨⟨f, O, -, hCO, hfs, hfp, hfL, hfv, hft⟩, hallf⟩ := hall
   let mR : MetricSpace (X i) := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
   exact ⟨f, hfp, (hallf f (hfs.mono (ball_subset_closedBall.trans hCO)) hfL

@@ -61,6 +61,17 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uP
 
+private theorem traceEnergy_sum_transport
+    {A B : Type*} [Fintype A] [Fintype B] (e : A ≃ B)
+    {f : B → ℝ} {g : A → ℝ} (h : ∀ a, f (e a) = g a) :
+    (∑ b, f b) = ∑ a, g a :=
+  (e.sum_comp f).symm.trans (Finset.sum_congr rfl (fun a _ => h a))
+
+private theorem traceEnergy_icc_transport
+    {q : Set ℝ → Prop} {a b c d : ℝ}
+    (ha : a = c) (hb : b = d) (h : q (Icc c d)) : q (Icc a b) :=
+  (congrArg₂ (fun x y : ℝ => q (Icc x y)) ha hb).mpr h
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 /-- The same actual-history cost support has the original-history weighted
@@ -303,8 +314,7 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
     hfix hjoinOld hjoinNew hjoinTail hcenterO hcenterOld hcenterNew hcenterTail
     Bframe hexp basis hON haCut hupperCut hloCut hboundsCut Pframe hLag hHam
     hregFrame halphaFrame hP hDP hONframe hindexInt hscalarJoin hlagJoin hfield hvelocityT action
-  obtain ⟨Jclock, U, psi, F, hsupport, hAction, hFD, hgradient, hclock, hhessian,
-      hlap, hray⟩ :=
+  have hjets0 :=
     H.exists_smooth_collar_cost_support_with_jets first last hle hv hupper hpast Bfloor hscalar
       gamma lo hi hbounds hiv hprefixAC hInt hattain W FC DO DS DT SO SS ST hold hnew
       j e s hs hslo hshi hsnew hsold hstail hsv alphaO alphaS alphaT
@@ -313,8 +323,13 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
       V hV h0 KO KS KT hKO hKS hKT hregO hregS hregT
       hfix hjoinOld hjoinNew hjoinTail hcenterO hcenterOld hcenterNew hcenterTail
       Bframe hexp basis hON
+  obtain ⟨Jclock, U, psi, F, hjets⟩ := hjets0
+  obtain ⟨hsupport, hAction, hFD, hgradient, hclock, hhessian, hlap, hray⟩ := hjets
   refine ⟨Jclock, U, psi, F, hsupport, hAction, hFD, hgradient, hclock, hhessian,
     hlap, hray, ?_⟩
+  clear hsupport hAction hFD hgradient hclock hhessian hray
+    hscalar hv hupper hprefixAC hattain hmetric hjoin hvelocity hfirst hcross
+    hV h0 hKO hKT hregO hregT hfix hjoinOld hjoinNew hjoinTail hexp hON
   have hg (i : Fin (2 * N + 2)) : g (Q.symm i) = f i :=
     Equiv.piCongrLeft'_symm_apply_apply _ _ _ _
   have hOrdinary (k : Fin (N + 1)) : ordinary (j k) = g (.inl k) :=
@@ -323,9 +338,8 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
     Equiv.piCongrLeft'_symm_apply_apply _ _ _ _
   have htailQ : Q (.inr (.inr 0)) = Fin.last (2 * N + 1) :=
     (interleavedPieceEquiv_values N).2.2
-  have htailIndex : Q.symm (Fin.last (2 * N + 1)) = (.inr (.inr 0) : Tag) := by
-    rw [← htailQ]
-    exact Q.symm_apply_apply _
+  have htailIndex : Q.symm (Fin.last (2 * N + 1)) = (.inr (.inr 0) : Tag) :=
+    (congrArg Q.symm htailQ).symm.trans (Q.symm_apply_apply _)
   have hav : s 0 < v := by
     rw [← hsv]
     exact hs (by change 0 < 2 * N + 2; omega)
@@ -339,9 +353,13 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
   obtain ⟨_hmap, hSmooth, hCenters, _hSplit⟩ := hmap f
   have hSurv (i : Eevent) :
       ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (survivor i) := by
-    obtain ⟨k, rfl⟩ := e.surjective i
-    rw [hSurvivor]
-    exact (hSmooth hf).2.1 k
+    have hsurv : ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8
+        (survivor (e (e.symm i))) := by
+      rw [hSurvivor]
+      exact (hSmooth hf).2.1 (e.symm i)
+    exact (congrArg (fun x : Eevent =>
+      ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (survivor x))
+      (e.apply_symm_apply i)).mp hsurv
   have hSurv1 (i : Eevent) :
       ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (fun r => survivor i (0, r)) :=
     ((hSurv i).comp (contMDiff_const.prodMk contMDiff_id)).of_le (by norm_num)
@@ -372,8 +390,8 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
         weight r * lRegularizedLagrangian (SO x) T (fun t => ordinary x (0, t)) r) =
       ∑ k : Fin (N + 1), ∫ r in lo (j k)..hi (j k),
         weight r * lRegularizedLagrangian (SO (j k)) T (fun t => g (.inl k) (0, t)) r := by
-    rw [← j.sum_comp (fun x => ∫ r in lo x..hi x,
-      weight r * lRegularizedLagrangian (SO x) T (fun t => ordinary x (0, t)) r)]
+    apply traceEnergy_sum_transport j
+    intro k
     simp only [hOrdinary]
   have hSurvSum :
       (∑ i : Eevent, ∫ r in hi (jn i)..lo (jo i),
@@ -381,8 +399,8 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
       ∑ k : Fin N, ∫ r in hi (jn (e k))..lo (jo (e k)),
         weight r * lRegularizedLagrangian (SS (e k)) T
           (fun t => g (.inr (.inl k)) (0, t)) r := by
-    rw [← e.sum_comp (fun i => ∫ r in hi (jn i)..lo (jo i),
-      weight r * lRegularizedLagrangian (SS i) T (fun t => survivor i (0, t)) r)]
+    apply traceEnergy_sum_transport e
+    intro k
     simp only [hSurvivor]
   have hslo' : ∀ k, s (Q (.inl k)).castSucc = lo (j k) := hslo
   have hshi' : ∀ k, s (Q (.inl k)).succ = hi (j k) := hshi
@@ -393,9 +411,9 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
   have hsum : (∑ i : Fin (2 * N + 2), ∫ r in (a i)..(b i),
       weight r * lRegularizedLagrangian (S i) T (fun t => f i (0, t)) r) =
         ∑ k : Tag, Aweight k := by
-    rw [← Q.symm.sum_comp Aweight]
-    apply Finset.sum_congr rfl
-    intro i _
+    symm
+    apply traceEnergy_sum_transport Q.symm
+    intro i
     simp only [Aweight, Q.apply_symm_apply, hg]
     rfl
   have hsplit := hsum.trans (Fintype.sum_sum_type Aweight)
@@ -440,22 +458,22 @@ theorem exists_smooth_collar_cost_support_with_trace_energy
   have hgeoTag (k : Tag) : IsLRegularizedGeodesicOn (S0 k) T (alpha0 k)
       (Icc (s (Q k).castSucc) (s (Q k).succ)) := by
     rcases k with k | (k | k)
-    · have h := hgeoO (j k)
-      rw [← hslo' k, ← hshi' k] at h
-      exact h
-    · have h := hgeoS (e k)
-      rw [← hsnew' k, ← hsold' k] at h
-      exact h
-    · fin_cases k
-      have h := hgeoT
+    · exact traceEnergy_icc_transport
+        (q := fun A => IsLRegularizedGeodesicOn (SO (j k)) T (alphaO (j k)) A)
+        (hslo' k) (hshi' k) (hgeoO (j k))
+    · exact traceEnergy_icc_transport
+        (q := fun A => IsLRegularizedGeodesicOn (SS (e k)) T (alphaS (e k)) A)
+        (hsnew' k) (hsold' k) (hgeoS (e k))
+    · have hk : k = 0 := Subsingleton.elim k 0
+      subst k
       have e1 : s (Q (.inr (.inr 0))).castSucc = hi jf := by
         rw [htailQ]
         exact hstail
       have e2 : s (Q (.inr (.inr 0))).succ = v := by
         rw [htailQ, Fin.succ_last]
         exact hsv
-      rw [← e1, ← e2] at h
-      exact h
+      exact traceEnergy_icc_transport
+        (q := fun A => IsLRegularizedGeodesicOn ST T alphaT A) e1 e2 hgeoT
   have hgeoAlpha (i : Fin (2 * N + 2)) :
       IsLRegularizedGeodesicOn (S i) T (alpha i) (Ioo (a i) (b i)) := by
     have hc : IsLRegularizedGeodesicOn (S i) T (alpha i) (Icc (a i) (b i)) := by

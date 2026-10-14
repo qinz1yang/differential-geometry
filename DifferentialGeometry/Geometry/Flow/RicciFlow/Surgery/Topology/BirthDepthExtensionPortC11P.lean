@@ -183,7 +183,8 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
   obtain ⟨K₀, hK₀, hev3⟩ :=
     exists_eventually_isTracedRegion_at_birth_of_scalar_le_along_traces
       hphi hinit hrec hq hbirth hpar hscale hθcap hpinch hlast hder hnot
-      (A := A) (T := Tg) (Q := 9 * K₁ + 4 * (M + 1)) hA hTg0 (by linarith)
+      (A := A) (T := Tg) (Q := 9 * K₁ + 4 * (M + 1)) hA hTg0
+      (by linarith only [hK₁, hM])
   have hRt := tendsto_scale_mul_birth_time_atTop_of_initialIdentification
     (records := records) hinit hq hbirth hne
   refine ⟨K₀, hK₀, ?_⟩
@@ -224,10 +225,10 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
           (A₁.point ((H n).toHistory.activeStage v) ((H n).toHistory.activeStage_mono hva)
             ((H n).toHistory.activeStage_mono hvt)))) ≤
         K₁ * R n :=
-      (Real.sqrt_le_sqrt hnorm).trans (Real.sqrt_sq (by positivity)).le
+      (Real.sqrt_le_sqrt hnorm).trans (Real.sqrt_sq (mul_nonneg hK₁ hR.le)).le
     rw [hfin] at hsc
     refine (le_of_eq (congrArg _ hpt)).trans ((le_abs_self _).trans (hsc.trans ?_))
-    nlinarith
+    nlinarith only [hsq, hR.le, mul_nonneg hK₁ hR.le, mul_nonneg hM hR.le]
   · have hva' : v < a := lt_of_not_ge hva
     have hwa : w ≤ a := hwv.trans hva'.le
     have hanchor := h2 x hx a ha hat'
@@ -252,15 +253,16 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
         calc
           2 * (Ctime : ℝ) * (M + 1) * (Tg - T') ≤
               2 * (Ctime : ℝ) * (M + 1) * (2 * Δ) :=
-            mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+            mul_le_mul_of_nonneg_left (by linarith only [hgap, hΔ0]) (by positivity)
           _ = 4 * (Ctime : ℝ) * (M + 1) * Δ := by ring
       exact (e2.trans_eq e1).trans (e3.trans hCΔ)
     have hstep := (H n).scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
       (Ctime := Ctime) (qcan := q n) (M := 2 * (M + 1) * R n)
       hwa hat' B (hder n) hd.1 hd.2 (by positivity)
-      (by nlinarith [(hq n).2, mul_nonneg hM hR.le])
-      (hanchor.trans (by nlinarith [mul_nonneg hM hR.le])) htime v hwv hva'.le
-    exact hstep.trans (by nlinarith)
+      (by nlinarith only [(hq n).2, hR.le, mul_nonneg hM hR.le])
+      (hanchor.trans (by nlinarith only [hR.le, mul_nonneg hM hR.le])) htime v hwv hva'.le
+    exact hstep.trans
+      (by nlinarith only [hR.le, mul_nonneg hK₁ hR.le, mul_nonneg hM hR.le])
 
 
 include hphi hinit hrec hq hbirth hne hpar hscale hθcap hpinch hlast hnot in

@@ -425,22 +425,22 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   -- parameters
   set a := g.inner x uInf X with ha
   set m := -a - c with hm
-  have hmpos : 0 < m := by have := hc uInf huInf; rw [hm]; linarith
+  have hmpos : 0 < m := sub_pos.mpr (hc uInf huInf)
   set NX := g.inner x X X with hNX
   have hNX0 : 0 ≤ NX := finite_inner_self_nonneg g x X
   set δ : ℝ := m / (4 * (NX + 1)) with hδ
   have hδpos : 0 < δ := by positivity
   have hδNX : δ * NX ≤ m / 4 := by
     rw [hδ, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith
+    nlinarith only [hmpos]
   set κ : ℝ := 1 + min 1 (m * δ / (4 * (1 + |a| * δ))) with hκ
   have hκ1 : 1 < κ := by
     rw [hκ]; have : 0 < min 1 (m * δ / (4 * (1 + |a| * δ))) := lt_min one_pos (by positivity)
-    linarith
-  have hκ2 : κ ≤ 2 := by rw [hκ]; linarith [min_le_left 1 (m * δ / (4 * (1 + |a| * δ)))]
+    linarith only [this]
+  have hκ2 : κ ≤ 2 := by rw [hκ]; linarith only [min_le_left 1 (m * δ / (4 * (1 + |a| * δ)))]
   have hκa : (κ - 1) * (1 + |a| * δ) ≤ m * δ / 4 := by
     have h1 : κ - 1 ≤ m * δ / (4 * (1 + |a| * δ)) := by
-      rw [hκ]; linarith [min_le_right 1 (m * δ / (4 * (1 + |a| * δ)))]
+      rw [hκ]; linarith only [min_le_right 1 (m * δ / (4 * (1 + |a| * δ)))]
     have h2 : 0 < 1 + |a| * δ := by positivity
     calc (κ - 1) * (1 + |a| * δ) ≤ m * δ / (4 * (1 + |a| * δ)) * (1 + |a| * δ) :=
           mul_le_mul_of_nonneg_right h1 h2.le
@@ -458,8 +458,8 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
     have h2 : CN * (m / (16 * (CN + 1)) + m / (16 * (CN + 1))) = m / 8 * (CN / (CN + 1)) := by
       field_simp; ring
     rw [h2]
-    have h3 : CN / (CN + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
-    nlinarith
+    have h3 : CN / (CN + 1) ≤ 1 := by rw [div_le_one (by positivity)]; linarith only
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left h3 (by positivity : 0 ≤ m / 8)
   obtain ⟨ρ, hρ, hρt, hK1⟩ := exists_ball_dist_chart_symm_le_finite g hnorm x hκ1
   obtain ⟨W, hW, δ₂, hδ₂, hexp⟩ :=
     exists_nhds_chart_geodesicFlow_expansion g hr1 (⟨x, uInf⟩ : TangentBundle I M) hε₂pos
@@ -484,11 +484,11 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
       g.inner x (ũ (ψ n)) (ũ (ψ n)) < 1 + η ∧ g.inner x (ũ (ψ n)) X < a + η ∧
       ‖ũ (ψ n)‖ < ‖uInf‖ + 1 := by
     refine (ht'ψ.eventually hlo).and ((ht'ψ.eventually (Iio_mem_nhds ht₀pos)).and
-      ((hdlim.eventually (Ioi_mem_nhds (show d / 2 < d by linarith))).and
+      ((hdlim.eventually (Ioi_mem_nhds (show d / 2 < d by linarith only [hdpos]))).and
       ((hplim.eventually hW).and
-      ((hin1.eventually (Iio_mem_nhds (show g.inner x uInf uInf < 1 + η by rw [hu1]; linarith))).and
-      ((hin2.eventually (Iio_mem_nhds (show a < a + η by linarith))).and
-      (hnm.eventually (Iio_mem_nhds (show ‖uInf‖ < ‖uInf‖ + 1 by linarith))))))))
+      ((hin1.eventually (Iio_mem_nhds (show g.inner x uInf uInf < 1 + η by rw [hu1]; linarith only [hηpos]))).and
+      ((hin2.eventually (Iio_mem_nhds (show a < a + η by linarith only [hηpos]))).and
+      (hnm.eventually (Iio_mem_nhds (show ‖uInf‖ < ‖uInf‖ + 1 by linarith only))))))))
   obtain ⟨n, hlon, htn, hdn, hWn, hg1, hg2, hun⟩ := hev.exists
   rw [hγ0] at hlon
   simp only [sub_zero] at hlon
@@ -499,11 +499,12 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   have hspos : 0 < s := by positivity
   have hsδ : s * δ = τ := by rw [hs]; field_simp
   have hsle : s < min δ₂ (min (d / 2) (ρ / (2 * L))) := by
-    rw [hs, div_lt_iff₀ hδpos]; linarith [min_le_left (δ * min δ₂ (min (d / 2) (ρ / (2 * L))))
-      (ρ / (2 * L))]
+    rw [hs, div_lt_iff₀ hδpos]
+    calc τ < δ * min δ₂ (min (d / 2) (ρ / (2 * L))) := htn.trans_le (min_le_left _ _)
+      _ = min δ₂ (min (d / 2) (ρ / (2 * L))) * δ := mul_comm _ _
   have hsδ₂ : s ≤ δ₂ := (hsle.trans_le (min_le_left _ _)).le
-  have hsd : s ≤ Metric.infDist (y n) S := by
-    have := hsle.trans_le ((min_le_right _ _).trans (min_le_left _ _)); linarith
+  have hsd : s ≤ Metric.infDist (y n) S :=
+    (hsle.trans_le ((min_le_right _ _).trans (min_le_left _ _))).le.trans hdn.le
   have hsρ : s < ρ / (2 * L) := hsle.trans_le ((min_le_right _ _).trans (min_le_right _ _))
   have hτρ : τ < ρ / (2 * L) := htn.trans_le (min_le_right _ _)
   obtain ⟨hdom, hcsrc0, hexps⟩ := hexp _ hWn s ⟨hspos.le, hsδ₂⟩
@@ -536,16 +537,16 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
           s * (‖X‖ + ε₁ + 1) + τ * (‖uInf‖ + 1 + ε₂ + 1) := by rw [hL]; ring
       have p1 : 0 ≤ s * (‖X‖ + ε₁ + 1) := by positivity
       have p2 : 0 ≤ τ * (‖uInf‖ + 1 + ε₂ + 1) := by positivity
-      linarith
+      linarith only [e, p1, p2]
     have h5 : s * L < ρ / 2 := by
       have := mul_lt_mul_of_pos_right hsρ hLpos
       have e : ρ / (2 * L) * L = ρ / 2 := by field_simp
-      linarith
+      rwa [e] at this
     have h6 : τ * L < ρ / 2 := by
       have := mul_lt_mul_of_pos_right hτρ hLpos
       have e : ρ / (2 * L) * L = ρ / 2 := by field_simp
-      linarith
-    linarith
+      rwa [e] at this
+    linarith only [h3, h4, h5, h6]
   have hdist : dist x cs ≤ κ * N (φ x - φ cs) := by
     have h := hK1 _ hball0 _ hball2
     rwa [φ.left_inv (by rw [hφ, extChartAt_source]; exact mem_chart_source H x),
@@ -570,7 +571,7 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
     exact this
   have key := firstVariation_lower_arith hspos hτpos hδpos hsδ hA hκ1 hκ2 hκa hδNX hNX0
     hηpos.le hηδ hCNε hmpos (e₁ := ε₁) (e₂ := ε₂)
-  have hκ0 : 0 ≤ κ := by linarith
+  have hκ0 : 0 ≤ κ := zero_le_one.trans hκ1.le
   have h5 := mul_le_mul_of_nonneg_left hNdiff hκ0
   have hcsS := (infDist_expMap_smul_le_finite g hr hnorm (hu (ψ n)) ⟨hspos.le, hsd⟩).1
   have htri := Metric.infDist_le_infDist_add_dist (x := x) (y := cs) (s := S)
@@ -581,7 +582,7 @@ theorem eventually_le_infDist_sub_finite_of_eq [CompleteSpace M]
   have hcm : τ * c = -(τ * (a + m)) := by rw [hm]; ring
   change τ * c ≤ Metric.infDist (y n) S - d
   rw [hcm]
-  linarith
+  linarith only [key, h5, hdist, hcsS, htri]
 
 omit [NeZero (Module.finrank ℝ E)] in
 /-- **CM3.c, upper half** (first variation, Dini form). For every minimizing direction `u` at

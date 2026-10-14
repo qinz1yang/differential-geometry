@@ -222,7 +222,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
   set Λ := Real.sqrt ((1 + 1) ^ (2 + p)) * (1 + 1 * D * ((p : ℝ) + 1)) with hΛ_def
   have hΛ0 : 0 ≤ Λ := by positivity
   have hsk : s ∈ Icc (-c k) 0 := ⟨hk.le, hs⟩
-  have h0k : (0 : ℝ) ∈ Icc (-c k) 0 := ⟨by linarith, le_rfl⟩
+  have h0k : (0 : ℝ) ∈ Icc (-c k) 0 := ⟨by linarith only [hk, hs], le_rfl⟩
   let _ : LocallyCompactSpace (V k) := ChartedSpace.locallyCompactSpace ThreeSpace (V k)
   obtain ⟨u, hu, hKu, hcl⟩ := exists_isOpen_superset_and_isCompact_closure hK
   have hconvAt : ∀ {t : ℝ}, t ∈ Icc (-c k) 0 → MetricCInfConvergenceOnCompacts
@@ -249,7 +249,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
     (show (1 : ℝ) < 3 / 2 by norm_num)
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   set δ' := min (s + c k) (η / (2 * (Λ * L' + 1))) with hδ'_def
-  have hδ' : 0 < δ' := lt_min (by linarith) (by positivity)
+  have hδ' : 0 < δ' := lt_min (by linarith only [hk]) (by positivity)
   have hσlim := Metric.tendsto_nhds.mp (hσ.comp hfψ) δ' hδ'
   obtain ⟨j₀, hj₀⟩ := eventually_atTop.mp
     ((hψ.tendsto_atTop.eventually (eventually_ge_atTop (N k))).and
@@ -262,7 +262,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
     rwa [Function.comp_apply, Real.dist_eq] at h1
   have hσI : σ (f (ψ i)) ∈ Icc (-c k) 0 := by
     have h1 := (abs_lt.mp (hσd.trans_le (min_le_left _ _))).1
-    exact ⟨by linarith, (hσs _).trans hs⟩
+    exact ⟨by linarith only [h1], (hσs _).trans hs⟩
   refine ⟨hi, hσI, ?_⟩
   have hmemV : ∀ y : V k,
       (y : P.M) ∈ riemannianClosedBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2) := by
@@ -283,7 +283,7 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
     have h1 := himg ⟨y, hmemV y, rfl⟩
     have hb : F.map (ψ i) P.basepoint = (X.obj (f (ψ i))).basepoint := F.basepoint_map (ψ i)
     rw [hb] at h1
-    exact riemannianClosedBallOf_mono _ _ (by push_cast; linarith) h1
+    exact riemannianClosedBallOf_mono _ _ (by push_cast; linarith only [show (0 : ℝ) ≤ (k : ℝ) by positivity]) h1
   have hZ : ∀ x ∈ u, ∀ q : ℕ, q ≤ p → metricDerivNorm q (P.metric.restrictOpen (V k))
       (localPullMetric (h k (f (ψ i)) 0) (φ k (ψ i) hi) (hφ k (ψ i) hi))
       (localPullMetric (h k (f (ψ i)) 0) (φ k (ψ i) hi) (hφ k (ψ i) hi)) x ≤ 1 / 2 := by
@@ -311,12 +311,12 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
       · simp [hv]
       · exact (Z.pos x v hv).le
     norm_num
-    constructor <;> linarith [hb.1, hb.2]
+    constructor <;> linarith only [hb.1, hb.2, hnn]
   have hcov : ∀ x ∈ u, ∀ q : ℕ, 1 ≤ q → q ≤ p → metricCovDerivNorm q g₁ Z x ≤ 1 := by
     intro x hx q hq1 hqp
     obtain ⟨q', rfl⟩ := Nat.exists_eq_add_of_le' hq1
     rw [← metricDerivNorm_succ_self_reference]
-    linarith [hZ x hx _ hqp]
+    exact (hZ x hx _ hqp).trans (by norm_num)
   have hlipK : ∀ r : ℕ, r ≤ p → metricDerivNormSupOn K r A B Z ≤ L' * |σi - s| := by
     intro r hr
     refine metricDerivNormSupOn_le_of_forall K r _ _ _ _ (by positivity) fun a ha x _ => ?_
@@ -333,10 +333,10 @@ theorem tendsto_metricDerivNormSupOn_localPull_shifted_of_time_lipschitz_on_wind
     rw [lt_div_iff₀ hpos] at hlt
     have h1 := mul_le_mul_of_nonneg_right
       (le_add_of_nonneg_right zero_le_one : Λ * L' ≤ Λ * L' + 1) (abs_nonneg (σi - s))
-    nlinarith
+    nlinarith only [hlt, h1]
   refine lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K p _ _ _
     (Λ * (L' * |σi - s|) + metricDerivNormSupOn K p B ((G s).restrictOpen (V k)) g₁)
-    (by positivity) fun a ha x hx => ?_) (by linarith)
+    (by positivity) fun a ha x hx => ?_) (by simpa only [add_halves] using add_lt_add hsmall hS2)
   exact (metricDerivNorm_triangle a A B _ g₁ x).trans (add_le_add
     ((derivNorm_le_sup hK ha A B g₁ hx).trans hswapK) (derivNorm_le_sup hK ha B _ g₁ hx))
 

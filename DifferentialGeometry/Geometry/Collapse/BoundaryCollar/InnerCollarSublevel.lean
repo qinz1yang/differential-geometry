@@ -427,9 +427,9 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
   -- a lower bound for `dz(V)` on the collar `z ≤ s₀`
   set A₀ : Set W.Carrier := e.toFun '' {p : CuspHalfSpace | 0 ≤ p.2.val 0 ∧ p.2.val 0 ≤ s₀}
     with hA₀
-  have hA₀c : IsCompact A₀ := e.isCompact_image_band (by norm_num [cuspDepth]; linarith)
+  have hA₀c : IsCompact A₀ := e.isCompact_image_band (by norm_num [cuspDepth]; linarith only [hs₀1])
   have hA₀sub : A₀ ⊆ e.toFun '' cuspDomain := image_mono fun p hp =>
-    cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]; linarith) hp.2
+    cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]; linarith only [hs₀1]) hp.2
   obtain ⟨y_m, hy_m, hmin⟩ := hA₀c.exists_isMinOn ⟨_, ⟨(t₀, halfZero), ⟨le_rfl, hs₀.le⟩, rfl⟩⟩
     (hGzc.mono hA₀sub)
   set m : ℝ := Gz y_m with hm
@@ -452,7 +452,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     with hA₁
   have hA₁c : IsCompact A₁ := e.isCompact_image_band (by norm_num [cuspDepth])
   have hA₁ne : A₁.Nonempty := ⟨_, ⟨(t₀, halfSpaceOneLift s₀),
-    ⟨(hlift s₀ hs₀.le).ge, (hlift s₀ hs₀.le).le.trans (by linarith)⟩, rfl⟩⟩
+    ⟨(hlift s₀ hs₀.le).ge, (hlift s₀ hs₀.le).le.trans (by linarith only [hs₀1])⟩, rfl⟩⟩
   obtain ⟨y_ρ, hy_ρ, hminρ⟩ := hA₁c.exists_isMinOn hA₁ne hρ.continuous.continuousOn
   set mρ : ℝ := ρ y_ρ with hmρdef
   have hmρ : 0 < mρ := by
@@ -460,7 +460,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     have hpd : p ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hp.2
     have hnb : ¬ W.model.IsBoundaryPoint (e.toFun p) := fun hb => by
       have h0 := (e.boundary_preimage hpd).mp hb
-      linarith [hp.1]
+      linarith only [hs₀, hp.1, h0]
     rcases (hρ0 (e.toFun p)).lt_or_eq with h | h
     · exact h
     · exact absurd ((hρiff _).mp h.symm) hnb
@@ -468,7 +468,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     fun p h1 h2 => hminρ ⟨p, ⟨h1, h2⟩, rfl⟩
   set τ₂ : ℝ := mρ / 2 with hτ₂
   set τ₁ : ℝ := mρ / 4 with hτ₁
-  have hτ₁₂ : τ₁ < τ₂ := by rw [hτ₁, hτ₂]; linarith
+  have hτ₁₂ : τ₁ < τ₂ := by rw [hτ₁, hτ₂]; linarith only [hmρ]
   have hτ₁0 : 0 < τ₁ := by rw [hτ₁]; positivity
   -- a collar on which `ρ < τ₁`
   obtain ⟨σ₀, hσ₀, -, hσ₀ρ⟩ := e.exists_collar_subset (O := {y | ρ y < τ₁})
@@ -484,7 +484,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
   -- the approximation parameter
   set μ : ℝ := min (min (1 / 2) ε) (m / (2 * (1 + Cv))) with hμ
   have hμ0 : 0 < μ := lt_min (lt_min (by norm_num) hε) (by positivity)
-  have hδ1 : 1 ≤ 1 + |δ| := by linarith [abs_nonneg δ]
+  have hδ1 : 1 ≤ 1 + |δ| := by linarith only [abs_nonneg δ]
   set ε' : ℝ := μ / (1 + |δ|) with hε'
   have hε'0 : 0 < ε' := div_pos hμ0 (by positivity)
   have hε'μ : ε' * (1 + |δ|) = μ := div_mul_cancel₀ μ (by positivity)
@@ -497,8 +497,8 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
       mul_le_mul_of_nonneg_right (hε'le.trans h1) hCv0
     have h3 : m / (2 * (1 + Cv)) * Cv < m := by
       rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-      nlinarith
-    linarith
+      nlinarith only [hm0, hCv0]
+    exact h2.trans_lt h3
   -- `η`: the `C²` approximation of `ζ` on `σ ≤ z ≤ 98`
   set S₁ : Set CuspHalfSpace := {p | σ / 2 < p.2.val 0 ∧ p.2.val 0 < 99} with hS₁
   have hS₁d : S₁ ⊆ cuspDomain := fun p hp => by
@@ -513,7 +513,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     rintro _ ⟨p, hp, rfl⟩
     refine (W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mpr fun hb => ?_
     have h0 := (e.boundary_preimage (hS₁d hp)).mp hb
-    linarith [hp.1, half_pos hσ]
+    linarith only [hp.1, half_pos hσ, h0]
   have hζ2 : ContMDiffOn W.model 𝓘(ℝ, ℝ) 2 ζ (e.toFun '' S₁) := by
     rintro _ ⟨p, hp, rfl⟩
     have h := e.contMDiffAt_height_of_pos (hS₁d hp) ((half_pos hσ).trans hp.1)
@@ -522,7 +522,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
     e.isCompact_image_band (by norm_num [cuspDepth])
   have hBhU : e.toFun '' {p : CuspHalfSpace | σ ≤ p.2.val 0 ∧ p.2.val 0 ≤ 98} ⊆
       e.toFun '' S₁ :=
-    image_mono fun p hp => ⟨by linarith [hp.1, half_lt_self hσ], by linarith [hp.2]⟩
+    image_mono fun p hp => ⟨(half_lt_self hσ).trans_le hp.1, hp.2.trans_lt (by norm_num)⟩
   obtain ⟨η, hη, hηB⟩ := exists_smooth_approx_C2_on_compact g hUo hUi hζ2 hBhc hBhU hε'0
   have hηb : ∀ p : CuspHalfSpace, σ ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       |η (e.toFun p) - ζ (e.toFun p)| < ε' ∧
@@ -555,7 +555,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
   have hηV : ∀ p : CuspHalfSpace, σ ≤ p.2.val 0 → p.2.val 0 ≤ s₀ →
       0 < (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) η (e.toFun p) (V (e.toFun p))) := by
     intro p h1 h2
-    have h98 : p.2.val 0 ≤ 98 := by linarith
+    have h98 : p.2.val 0 ≤ 98 := h2.trans (hs₀1.trans (by norm_num))
     rw [hsplit p (hdom p h98)]
     have hb := (hηb p h1 h98).2.1 (V (e.toFun p))
     have hGp := hGzm p h2
@@ -563,7 +563,7 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
       mul_le_mul_of_nonneg_left (hCv _) hε'0.le
     have habs := neg_abs_le (mvfderiv W.model (fun y => η y - ζ y) (e.toFun p) (V (e.toFun p)))
     change 0 < Gz (e.toFun p) + _
-    linarith
+    linarith only [hb, hGp, hV', habs, hε'm]
   -- `η` is regular on `σ ≤ z ≤ 98` (vertical direction)
   have hηreg : ∀ p : CuspHalfSpace, σ ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       mfderiv W.model 𝓘(ℝ, ℝ) η (e.toFun p) ≠ 0 := by
@@ -586,19 +586,19 @@ theorem CuspEmbedding.exists_innerCollar_data (e : CuspEmbedding W g K δ X) (hK
           (mfderiv halfCollarModel W.model e.toFun p v₀) ≤ 1 + |δ| := by
         have h := e.pullback_inner_le_one_add_mul hpd v₀
         rw [hH, mul_one] at h
-        linarith [le_abs_self δ]
-      exact (Real.sqrt_le_sqrt h1).trans (Real.sqrt_le_iff.mpr ⟨by linarith, by nlinarith⟩)
+        linarith only [h, le_abs_self δ]
+      exact (Real.sqrt_le_sqrt h1).trans (Real.sqrt_le_iff.mpr ⟨by linarith only [hδ1], by nlinarith only [hδ1]⟩)
     have hb' := hb.trans (mul_le_mul_of_nonneg_left hg hε'0.le)
     rw [hε'μ] at hb'
     have habs := neg_abs_le (mvfderiv W.model (fun y => η y - ζ y) (e.toFun p)
       (mfderiv halfCollarModel W.model e.toFun p v₀))
     change (show ℝ from mfderiv W.model 𝓘(ℝ, ℝ) ζ (e.toFun p)
       (mfderiv halfCollarModel W.model e.toFun p v₀)) = 1 at hz1
-    linarith
+    linarith only [hs, hb', habs, hz1, hμhalf]
   refine ⟨ρ, η, V, s₀, σ, τ₁, τ₂, c, ε', hρ, hη, hσ, hσs₀, hs₀1, hτ₁0, hτ₁₂, hε'0,
     hε'μ.le.trans hμε, fun x hx => (hρiff x).mpr (hXb x hx), hσρ,
-    fun p h1 h2 => (by rw [hτ₂]; linarith : τ₂ < mρ).trans_le (hρA₁ p h1 h2),
-    fun y => by rw [hc]; linarith [hρle y], hηz, fun p hp => hρV _ (hs₀Ω p hp).1, hηV,
+    fun p h1 h2 => (by rw [hτ₂]; linarith only [hmρ] : τ₂ < mρ).trans_le (hρA₁ p h1 h2),
+    fun y => by rw [hc]; linarith only [hρle y], hηz, fun p hp => hρV _ (hs₀Ω p hp).1, hηV,
     hηreg, hηb⟩
 
 /-- **E6(i).** A smooth height `F` with exact level `X`, regular on the sublevel `{F ≤ 90}`,

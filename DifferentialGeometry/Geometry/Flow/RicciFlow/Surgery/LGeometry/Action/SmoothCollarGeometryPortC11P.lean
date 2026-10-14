@@ -39,6 +39,17 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u uP
 
+private theorem smoothCollar_tailIndex_lt (n : ℕ) : 2 * n + 1 < 2 * n + 3 := by
+  omega
+
+private theorem smoothCollar_newIndex_lt {n : ℕ} (k : Fin n) :
+    2 * k.val + 1 < 2 * n + 3 := by
+  omega
+
+private theorem smoothCollar_oldIndex_lt {n : ℕ} (k : Fin n) :
+    2 * k.val + 2 < 2 * n + 3 := by
+  omega
+
 /-- Produce the actual smooth collar geometry of the original attained curve.
 The survivor representatives and positive reserve precede the prefix cutoff.
 The resulting interleaved joins retain the physical metrics and original
@@ -294,15 +305,23 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
   intro J E jo jn jf jl N
   have hres0 := H.exists_physical_collar_reserve_of_attained_action first last hle hv
     hupper hpast hscalar gamma hgammaAC hgammaInt hgammaNodes hmin hC1Atv hcross
-  obtain ⟨DT, ST, b, lowT, highT, alphaT, hST, hmetricT, hb0, hbv, hmb,
-      hlowT, hhighT, hregT, hsmT, hgeoT, hcenterT, hGermT, hvalueT, hvelocityT,
-      hactionT, hres1⟩ := hres0
-  obtain ⟨C, D, hCs, hsD, W, FC, SS, hold, hnew, c0, d0, eta, hraw, hres2⟩ := hres1
-  obtain ⟨j, e, c, d, a0, hj0, hjLast, hjEvent, ha0, ha0b, hcollar, hstart, hend,
-      hpositive, hpieces⟩ := hres2
-  choose _hw0 _hwv _hC _hD _hSource hSS _hCross hmetricOld hmetricNew
-    _hmetricEvent _hc00 _hc0w _hwd0 _hd0v _hnewClip _holdClip hrawPhysical
-    hACeta _hC1eta hGeoeta hProjNew hProjOld hInteta _hActioneta using id hraw
+  obtain ⟨DT, ST, b, lowT, highT, alphaT, htailData1⟩ := hres0
+  obtain ⟨hST, hmetricT, hb0, hbv, hmb, hlowT, hhighT, hregT, htailData2⟩ := htailData1
+  obtain ⟨hsmT, hgeoT, hcenterT, hGermT, hvalueT, hvelocityT, hactionT, hres1⟩ := htailData2
+  obtain ⟨C, D, hCs, hsD, W, FC, SS, hcollarData⟩ := hres1
+  obtain ⟨hold, hnew, c0, d0, eta, hraw, hres2⟩ := hcollarData
+  obtain ⟨j, e, c, d, a0, hreserveData1⟩ := hres2
+  obtain ⟨hj0, hjLast, hjEvent, ha0, ha0b, hreserveData2⟩ := hreserveData1
+  obtain ⟨hcollar, hstart, hend, hpositive, hpieces⟩ := hreserveData2
+  have hSS := fun i : E => (hraw i).2.2.2.2.2.1
+  have hmetricOld := fun i : E => (hraw i).2.2.2.2.2.2.2.1
+  have hmetricNew := fun i : E => (hraw i).2.2.2.2.2.2.2.2.1
+  have hrawPhysical := fun i : E => (hraw i).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hACeta := fun i : E => (hraw i).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hGeoeta := fun i : E => (hraw i).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hProjNew := fun i : E => (hraw i).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hProjOld := fun i : E => (hraw i).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hInteta := fun i : E => (hraw i).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hsurvivorCut (i : E) : 0 ≤ c i ∧
       c i < Real.sqrt (T - H.time i.val.succ) ∧
       Real.sqrt (T - H.time i.val.succ) < d i ∧ Icc (c i) (d i) ⊆ Ioo (c0 i) (d0 i) := by
@@ -312,17 +331,24 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
     gamma T C D hCs hsD W FC SS hold hnew c0 d0 c d eta hSS hmetricOld hmetricNew
     hACeta hInteta hGeoeta hProjNew hProjOld hsurvivorCut hrawPhysical
   obtain ⟨lowS, highS, alphaS, hsurvivorData⟩ := hsurv0
-  have hsurvivorData' := hsurvivorData
-  rcases hsurvivorData' with ⟨hmarginS, hregS, hsmS, _hGermEta, hgeoS,
-    hcenterNew, hcenterOld, hGermNew, hGermOld, _hLagEta, _hIntS, _hActionS, _hWeightedS⟩
+  have hmarginS := hsurvivorData.1
+  have hregS := hsurvivorData.2.1
+  have hsmS := hsurvivorData.2.2.1
+  have hgeoS := hsurvivorData.2.2.2.2.1
+  have hGermNew := hsurvivorData.2.2.2.2.2.2.2.1
+  have hGermOld := hsurvivorData.2.2.2.2.2.2.2.2.1
   refine ⟨DT, ST, b, lowT, highT, alphaT, hST, hmetricT, hb0, hbv, hmb,
     hlowT, hhighT, hregT, hsmT, hgeoT, hcenterT, hGermT, hvalueT, hvelocityT,
-    hactionT, C, D, hCs, hsD, W, FC, SS, hold, hnew, c0, d0, eta, hraw,
-    j, e, c, d, a0, hj0, hjLast, hjEvent, ha0, ha0b, hcollar, hstart, hend,
-    hpositive, lowS, highS, alphaS, hsurvivorData, ?_⟩
+    hactionT, ?_⟩
+  refine ⟨C, D, hCs, hsD, W, FC, SS, hold, hnew, c0, d0, eta, hraw, ?_⟩
+  refine ⟨j, e, c, d, a0, hj0, hjLast, hjEvent, ha0, ha0b, hcollar, hstart,
+    hend, hpositive, ?_⟩
+  refine ⟨lowS, highS, alphaS, hsurvivorData, ?_⟩
   intro a ha
-  obtain ⟨lo, hi, s, hs, hs0, hsv, hsb, hsO, hsS, hlo, hhi, hjoin, hgap,
-      hupperCut, hboundsCut, hprefixAC⟩ := hpieces a ha
+  have hpieceData0 := hpieces a ha
+  obtain ⟨lo, hi, s, hpieceData1⟩ := hpieceData0
+  obtain ⟨hs, hs0, hsv, hsb, hsO, hsS, hpieceData2⟩ := hpieceData1
+  obtain ⟨hlo, hhi, hjoin, hgap, hupperCut, hboundsCut, hprefixAC⟩ := hpieceData2
   have hupperClosed : T ∈ Icc (H.time last) (H.stageEndTime last) :=
     ⟨hupper.1.le, hupper.2⟩
   have hscalarClock : ∀ x : J,
@@ -335,11 +361,16 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
     hupperClosed hpast hscalarClock gamma hgammaAC hgammaInt hgammaNodes hmin last le_rfl
     lo hi (fun x => ⟨(hgap x).1, (hgap x).2.1.le, (hgap x).2.2⟩)
   obtain ⟨DO, SO, alphaO, lowO, highO, hordinaryData⟩ := hord0
-  have hordinaryData' := hordinaryData
-  rcases hordinaryData' with ⟨hSO, hmetricO, hsmO, hGermO, _hcenterO, hgeoO,
-    hmarginO, hregO, _hLagO, _hActionO, _hWeightedO⟩
+  have hSO := hordinaryData.1
+  have hmetricO := hordinaryData.2.1
+  have hsmO := hordinaryData.2.2.1
+  have hGermO := hordinaryData.2.2.2.1
+  have hgeoO := hordinaryData.2.2.2.2.2.1
+  have hmarginO := hordinaryData.2.2.2.2.2.2.1
+  have hregO := hordinaryData.2.2.2.2.2.2.2.1
   refine ⟨lo, hi, s, hs, hs0, hsv, hsb, hsO, hsS, hlo, hhi, hjoin, hgap,
-    hupperCut, hboundsCut, hprefixAC, DO, SO, alphaO, lowO, highO, hordinaryData, ?_⟩
+    hupperCut, hboundsCut, hprefixAC, ?_⟩
+  refine ⟨DO, SO, alphaO, lowO, highO, hordinaryData, ?_⟩
   intro DS Tag M0 D0 S0 alpha0 Q M Dpiece S alpha lowFlat highFlat
   have hbounds (x : J) : H.regularizedStageStart T 0 x.val ≤ lo x ∧ lo x ≤ hi x ∧
       hi x ≤ H.regularizedStageEnd T v x.val :=
@@ -372,7 +403,7 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
   have hjo (k : Fin N) : j k.succ = jo (e k) := (hjEvent k).2
   have hc (i : E) : 0 ≤ hi (jn i) :=
     (Real.sqrt_nonneg _).trans ((hbounds (jn i)).1.trans (hbounds (jn i)).2.1)
-  choose Fn0 Fo0 hEqN0 hEqO0 hgeomN0 hgeomO0 using fun i : E =>
+  have hjoins0 := fun i : E =>
     H.exists_smooth_survivor_directed_joins i.val
       ((H.time_strictMono.monotone i.property.2).trans hupperClosed.1) (hc i)
       (hstrict i).1 (hstrict i).2 (W i) (FC i) (SS i) (SO (jn i)) (SO (jo i))
@@ -384,6 +415,7 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
       (hGermNew' i) (hGermOld' i)
       (hGermO (jn i) _ ⟨(hbounds (jn i)).2.1, le_rfl⟩)
       (hGermO (jo i) _ ⟨le_rfl, (hbounds (jo i)).2.1⟩)
+  choose Fn0 Fo0 hEqN0 hEqO0 hgeomN0 hgeomO0 using hjoins0
   have hN (i : E) (x : J) (hx : x = jn i) (r : ℝ) (hr : r = hi (jn i)) :
       ∃ F : PartialDiffeomorph ThreeModel ThreeModel (W i) (H.stage x.val).Carrier ∞,
         EqOn (fun z : W i => cast (congrArg (fun x : J => (H.stage x.val).Carrier) hx.symm)
@@ -426,23 +458,25 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
     subst x
     subst r
     exact ⟨Fo0 i, hEqO0 i, hgeomO0 i⟩
-  choose Fn hEqn hgeomNew using fun k : Fin N => hN (e k) (j k.castSucc) (hjn k)
+  have hnewJoins := fun k : Fin N => hN (e k) (j k.castSucc) (hjn k)
     (s (interleavedPieceEquiv N (.inr (.inl k))).castSucc) (hSL k)
-  choose Fo hEqo hgeomOld using fun k : Fin N => hO (e k) (j k.succ) (hjo k)
+  choose Fn hEqn hgeomNew using hnewJoins
+  have holdJoins := fun k : Fin N => hO (e k) (j k.succ) (hjo k)
     (s (interleavedPieceEquiv N (.inr (.inl k))).succ) (hSR k)
+  choose Fo hEqo hgeomOld using holdJoins
   have htail : alphaO jf =ᶠ[𝓝 (hi jf)] alphaT :=
     (hGermO jf (hi jf) ⟨(hbounds jf).2.1, le_rfl⟩).trans (by
       have h := hGermT.symm
       rw [← hhi] at h
       exact h)
   have hTL : s (Fin.last (2 * N + 1)).castSucc = hi jf := hsb.trans hhi.symm
-  have hTLlit : s ⟨2 * N + 1, by omega⟩ = hi jf := hTL
+  have hTLlit : s ⟨2 * N + 1, smoothCollar_tailIndex_lt N⟩ = hi jf := hTL
   let newProjection (k : Fin N) (z : W (e k)) : (H.stage (j k.castSucc).val).Carrier :=
     cast (congrArg (fun x : J => (H.stage x.val).Carrier) (hjn k).symm) (FC (e k) z.val)
   let oldProjection (k : Fin N) (z : W (e k)) : (H.stage (j k.succ).val).Carrier :=
     cast (congrArg (fun x : J => (H.stage x.val).Carrier) (hjo k).symm) z.val.val
   have hjfirst : (j (Fin.last N)).val = first := congrArg Subtype.val hjLast
-  obtain ⟨Phi, hPhi, _, _, _, hcompat⟩ := H.exists_interleaved_actual_joins first last
+  have hinterleavedJoins := H.exists_interleaved_actual_joins first last
     j e hjfirst (fun k => W (e k)) (fun k => DO (j k)) (fun k => DS (e k)) DT
     (fun k => SO (j k)) (fun k => SS (e k)) ST (hmetricO (j (Fin.last N))) hmetricT
     (fun k => alphaO (j k)) (fun k => alphaS (e k)) alphaT T s Fn Fo
@@ -453,6 +487,7 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
       rw [eq_of_heq heq]
       rw [← hTLlit] at htail
       exact htail) hgeomNew hgeomOld
+  obtain ⟨Phi, hPhi, _, _, _, hcompat⟩ := hinterleavedJoins
   have hqTail : Q (.inr (.inr 0)) = Fin.last (2 * N + 1) :=
     (interleavedPieceEquiv_values N).2.2
   let low0 : Tag → ℝ := Sum.elim (fun k => lowO (j k))
@@ -475,7 +510,8 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
     · change lowS (e k) < s (Q (.inr (.inl k))).castSucc
       rw [hSL, (hjoin (e k)).1]
       exact (hmarginS (e k)).1
-    · fin_cases k
+    · have hk : k = 0 := Subsingleton.elim _ _
+      subst k
       change lowT < s (Q (.inr (.inr 0))).castSucc
       rw [hqTail, hTL, hhi]
       exact hlowT
@@ -485,7 +521,8 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
     · change s (Q (.inr (.inl k))).succ < highS (e k)
       rw [hSR, (hjoin (e k)).2]
       exact (hmarginS (e k)).2
-    · fin_cases k
+    · have hk : k = 0 := Subsingleton.elim _ _
+      subst k
       change s (Q (.inr (.inr 0))).succ < highT
       rw [hqTail, Fin.succ_last, hsv]
       exact hhighT
@@ -503,7 +540,8 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
     · intro r hr
       rw [hSL, hSR, (hjoin (e k)).1, (hjoin (e k)).2] at hr
       exact hgeoS (e k) r hr
-    · fin_cases k
+    · have hk : k = 0 := Subsingleton.elim _ _
+      subst k
       change IsLRegularizedGeodesicOn ST T alphaT
         (Icc (s (Q (.inr (.inr 0))).castSucc) (s (Q (.inr (.inr 0))).succ))
       rw [hqTail, hTL, hhi, Fin.succ_last, hsv]
@@ -532,36 +570,36 @@ theorem exists_smooth_physical_collar_geometry_of_attained_action
     have hSeq (k) : survivor (e k) = g (.inr (.inl k)) :=
       Equiv.piCongrLeft'_symm_apply_apply _ _ _ _
     change (∀ k : Fin N,
-      newProjection k (g0 (.inr (.inl k)) 0 (s ⟨2 * k.val + 1, by omega⟩)) =
-        g0 (.inl k.castSucc) 0 (s ⟨2 * k.val + 1, by omega⟩)) at hN
+      newProjection k (g0 (.inr (.inl k)) 0 (s ⟨2 * k.val + 1, smoothCollar_newIndex_lt k⟩)) =
+        g0 (.inl k.castSucc) 0 (s ⟨2 * k.val + 1, smoothCollar_newIndex_lt k⟩)) at hN
     change (∀ k : Fin N,
-      oldProjection k (g0 (.inr (.inl k)) 0 (s ⟨2 * k.val + 2, by omega⟩)) =
-        g0 (.inl k.succ) 0 (s ⟨2 * k.val + 2, by omega⟩)) at hO
-    change HEq (g0 (.inl (Fin.last N)) 0 (s ⟨2 * N + 1, by omega⟩))
-      (g0 (.inr (.inr 0)) 0 (s ⟨2 * N + 1, by omega⟩)) at hT
+      oldProjection k (g0 (.inr (.inl k)) 0 (s ⟨2 * k.val + 2, smoothCollar_oldIndex_lt k⟩)) =
+        g0 (.inl k.succ) 0 (s ⟨2 * k.val + 2, smoothCollar_oldIndex_lt k⟩)) at hO
+    change HEq (g0 (.inl (Fin.last N)) 0 (s ⟨2 * N + 1, smoothCollar_tailIndex_lt N⟩))
+      (g0 (.inr (.inr 0)) 0 (s ⟨2 * N + 1, smoothCollar_tailIndex_lt N⟩)) at hT
     simp only [hg0] at hN hO hT
     refine ⟨?_, ?_, ?_⟩
     · intro i
       obtain ⟨k, rfl⟩ := e.surjective i
       have hh := (heq_of_eq (hN k)).symm.trans (cast_heq _ _)
-      change HEq (g (.inl k.castSucc) (z, s ⟨2 * k.val + 1, by omega⟩))
-        (FC (e k) (g (.inr (.inl k)) (z, s ⟨2 * k.val + 1, by omega⟩)).val) at hh
-      have hc : s ⟨2 * k.val + 1, by omega⟩ = hi (jn (e k)) := hSL k
+      change HEq (g (.inl k.castSucc) (z, s ⟨2 * k.val + 1, smoothCollar_newIndex_lt k⟩))
+        (FC (e k) (g (.inr (.inl k)) (z, s ⟨2 * k.val + 1, smoothCollar_newIndex_lt k⟩)).val) at hh
+      have hc : s ⟨2 * k.val + 1, smoothCollar_newIndex_lt k⟩ = hi (jn (e k)) := hSL k
       rw [hc, ← hOeq, ← hSeq] at hh
       exact eq_of_heq ((congr_arg_heq
         (fun x => ordinary x (z, hi (jn (e k)))) (hjn k).symm).trans hh)
     · intro i
       obtain ⟨k, rfl⟩ := e.surjective i
       have hh := (heq_of_eq (hO k)).symm.trans (cast_heq _ _)
-      change HEq (g (.inl k.succ) (z, s ⟨2 * k.val + 2, by omega⟩))
-        ((g (.inr (.inl k)) (z, s ⟨2 * k.val + 2, by omega⟩)).val.val) at hh
-      have hc : s ⟨2 * k.val + 2, by omega⟩ = lo (jo (e k)) := hSR k
+      change HEq (g (.inl k.succ) (z, s ⟨2 * k.val + 2, smoothCollar_oldIndex_lt k⟩))
+        ((g (.inr (.inl k)) (z, s ⟨2 * k.val + 2, smoothCollar_oldIndex_lt k⟩)).val.val) at hh
+      have hc : s ⟨2 * k.val + 2, smoothCollar_oldIndex_lt k⟩ = lo (jo (e k)) := hSR k
       rw [hc, ← hOeq, ← hSeq] at hh
       exact eq_of_heq ((congr_arg_heq
         (fun x => ordinary x (z, lo (jo (e k)))) (hjo k).symm).trans hh)
     · have hh := hT
-      change HEq (g (.inl (Fin.last N)) (z, s ⟨2 * N + 1, by omega⟩))
-        (tail (z, s ⟨2 * N + 1, by omega⟩)) at hh
+      change HEq (g (.inl (Fin.last N)) (z, s ⟨2 * N + 1, smoothCollar_tailIndex_lt N⟩))
+        (tail (z, s ⟨2 * N + 1, smoothCollar_tailIndex_lt N⟩)) at hh
       rw [hTLlit, ← hOeq] at hh
       exact eq_of_heq ((congr_arg_heq
         (fun x => ordinary x (z, hi jf)) hjLast.symm).trans hh)

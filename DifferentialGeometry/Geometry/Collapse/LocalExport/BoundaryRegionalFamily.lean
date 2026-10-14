@@ -77,7 +77,7 @@ theorem regional_sectional_forms_BDRY4 {X : Type} [MetricSpace X] [ChartedSpace 
     (∀ z ∈ ball p (b⁻¹ * r), SectionalBoundedBelowAt g z (-(b / r) ^ 2)) ∧
     (∀ y ∈ ball p (4 * (1 + 2 * 2000000 + 1 / 3) * Δ * r),
       SectionalBoundedBelowAt g y (-((4 * (1 + 2 * 2000000 + 1 / 3) * Δ * r) ^ 2)⁻¹)) := by
-  have hΔpos : 0 < Δ := by linarith
+  have hΔpos : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hκi : 0 < κ⁻¹ := inv_pos.mpr hκ
   have hbi : 0 < b⁻¹ := inv_pos.mpr hb
   have hβ1i : 0 < β₁⁻¹ := inv_pos.mpr hβ₁
@@ -86,38 +86,69 @@ theorem regional_sectional_forms_BDRY4 {X : Type} [MetricSpace X] [ChartedSpace 
   have hc2Δ : 0 < 4 * (1 + 2 * 2000000 + 1 / 3) * Δ := by positivity
   have h4Δ : 0 < 10000 * Δ := by positivity
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · refine sectional_ball_of_buffer_BDRY4 g (hbuf β₂⁻¹ hβ2i (by linarith)) le_rfl (le_of_eq ?_)
-    field_simp
+  · refine sectional_ball_of_buffer_BDRY4 g (hbuf β₂⁻¹ hβ2i (le_add_of_nonneg_left (by positivity))) le_rfl (le_of_eq ?_)
+    simp only [mul_pow, mul_inv_rev, inv_pow, inv_inv, mul_comm]
   · refine sectional_ball_of_buffer_BDRY4 g (hbuf (3 * 2000000 + 2 / 3) (by norm_num)
-      (by linarith)) le_rfl ?_
+      (by
+      calc
+        (3 * 2000000 + 2 / 3) ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ := le_add_of_nonneg_right hc1Δ.le
+        _ ≤ _ := le_add_of_nonneg_right hc2Δ.le
+        _ ≤ _ := le_add_of_nonneg_right (add_pos h4Δ hκi).le
+        _ ≤ _ := le_add_of_nonneg_right hbi.le
+        _ ≤ _ := le_add_of_nonneg_right hβ1i.le
+        _ ≤ _ := le_add_of_nonneg_right hβ2i.le)) le_rfl ?_
     rw [neg_le_neg_iff]
     apply inv_anti₀ (by positivity)
     apply pow_le_pow_left₀ (by positivity)
-    nlinarith
-  · refine sectional_ball_of_buffer_BDRY4 g (hbuf β₁⁻¹ hβ1i (by linarith)) le_rfl (le_of_eq ?_)
-    field_simp
-  · have h := hbuf ((3 * 2000000 + 2 / 3) * Δ) hc1Δ (by linarith)
+    exact mul_le_mul_of_nonneg_right (by norm_num) hr.le
+  · refine sectional_ball_of_buffer_BDRY4 g (hbuf β₁⁻¹ hβ1i (by
+      calc
+        β₁⁻¹ ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ + 4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) + b⁻¹ + β₁⁻¹ := le_add_of_nonneg_left (by positivity)
+        _ ≤ _ := le_add_of_nonneg_right hβ2i.le)) le_rfl (le_of_eq ?_)
+    simp only [div_eq_mul_inv, mul_pow, mul_inv_rev, inv_pow, inv_inv, mul_comm]
+  · have h := hbuf ((3 * 2000000 + 2 / 3) * Δ) hc1Δ (by
+      calc
+        (3 * 2000000 + 2 / 3) * Δ ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ := le_add_of_nonneg_left (by norm_num)
+        _ ≤ _ := le_add_of_nonneg_right hc2Δ.le
+        _ ≤ _ := le_add_of_nonneg_right (add_pos h4Δ hκi).le
+        _ ≤ _ := le_add_of_nonneg_right hbi.le
+        _ ≤ _ := le_add_of_nonneg_right hβ1i.le
+        _ ≤ _ := le_add_of_nonneg_right hβ2i.le)
     rw [mul_assoc] at h
     refine sectional_ball_of_buffer_BDRY4 g h le_rfl ?_
     rw [neg_le_neg_iff]
     apply inv_anti₀ (by positivity)
     apply pow_le_pow_left₀ (by positivity)
-    have hΔρ := mul_pos hΔpos hr
-    nlinarith
+    exact mul_le_mul_of_nonneg_right (by norm_num) (mul_pos hΔpos hr).le
   · refine sectional_ball_of_buffer_BDRY4 g (hbuf (10000 * Δ + κ⁻¹) (by positivity)
-      (by linarith)) ?_ ?_
+      (by
+      calc
+        (10000 * Δ + κ⁻¹) ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ + 4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) := le_add_of_nonneg_left (by positivity)
+        _ ≤ _ := le_add_of_nonneg_right hbi.le
+        _ ≤ _ := le_add_of_nonneg_right hβ1i.le
+        _ ≤ _ := le_add_of_nonneg_right hβ2i.le)) ?_ ?_
     · rw [add_mul, mul_assoc]
-      linarith [mul_pos hκi hr]
+      exact le_add_of_nonneg_right (mul_pos hκi hr).le
     · rw [neg_le_neg_iff]
       have hκρ : (κ / r) ^ 2 = ((r / κ) ^ 2)⁻¹ := by rw [← inv_pow, inv_div]
       rw [hκρ]
       apply inv_anti₀ (by positivity)
       apply pow_le_pow_left₀ (by positivity)
       rw [div_eq_inv_mul]
-      exact mul_le_mul_of_nonneg_right (by linarith) hr.le
-  · refine sectional_ball_of_buffer_BDRY4 g (hbuf b⁻¹ hbi (by linarith)) le_rfl (le_of_eq ?_)
-    field_simp
-  · exact hbuf _ hc2Δ (by linarith)
+      exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_left h4Δ.le) hr.le
+  · refine sectional_ball_of_buffer_BDRY4 g (hbuf b⁻¹ hbi (by
+      calc
+        b⁻¹ ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ + 4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) + b⁻¹ := le_add_of_nonneg_left (by positivity)
+        _ ≤ _ := le_add_of_nonneg_right hβ1i.le
+        _ ≤ _ := le_add_of_nonneg_right hβ2i.le)) le_rfl (le_of_eq ?_)
+    simp only [div_eq_mul_inv, mul_pow, mul_inv_rev, inv_pow, inv_inv, mul_comm]
+  · exact hbuf _ hc2Δ (by
+      calc
+        4 * (1 + 2 * 2000000 + 1 / 3) * Δ ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ + 4 * (1 + 2 * 2000000 + 1 / 3) * Δ := le_add_of_nonneg_left (by positivity)
+        _ ≤ _ := le_add_of_nonneg_right (add_pos h4Δ hκi).le
+        _ ≤ _ := le_add_of_nonneg_right hbi.le
+        _ ≤ _ := le_add_of_nonneg_right hβ1i.le
+        _ ≤ _ := le_add_of_nonneg_right hβ2i.le)
 
 /-- **The shared regionalised kernel: `ChartFamilyEOn` with circle adapted packets on a complete
 carrier.** See the module docstring. -/
@@ -177,9 +208,11 @@ theorem exists_regional_chartFamilyEA_BDRY4
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hE⟩ := exists_regional_edgeFamily_BDRY4 hβc hβγ hγc hγc1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  have hΔpos : 0 < Δ := by linarith
+    have hβ₂lt : β₂ < 1 := hβ₂small.trans (by norm_num)
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr
+      (mul_lt_of_lt_one_right (by norm_num) hβ₂lt)
+    exact (show (1 : ℝ) ≤ 100 by norm_num).trans (h100.trans hΔ).le
+  have hΔpos : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, hE⟩ := hE β₂ Δ hβ₂ hβ₂small hΔ hΔ₀Δ
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
@@ -201,12 +234,10 @@ theorem exists_regional_chartFamilyEA_BDRY4
     hβ2pos (fun L hL hLL => hsecL p hp L hL (hLL.trans hL₀))
   have hβ1L : (β 1)⁻¹ ≤ Lbig := by
     refine le_trans ?_ hL₀
-    have h1 : 0 < (3 * 2000000 + 2 / 3) * Δ := by positivity
-    have h2 : 0 < 4 * (1 + 2 * 2000000 + 1 / 3) * Δ := by positivity
-    have h3 : 0 < 10000 * Δ + κ₀⁻¹ := by positivity
-    have h4 : 0 < b⁻¹ := inv_pos.mpr hb
-    have h5 : 0 < (β 2)⁻¹ := inv_pos.mpr hβ2pos
-    linarith only [h1, h2, h3, h4, h5]
+    calc
+      (β 1)⁻¹ ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ + 4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ₀⁻¹) + b⁻¹ + (β 1)⁻¹ :=
+        le_add_of_nonneg_left (by positivity)
+      _ ≤ _ := le_add_of_nonneg_right (inv_pos.mpr hβ2pos).le
   -- the circle half
   have hΛ2 : Λ * 2000000 ≤ 1 / 100 := by
     have h := mul_le_mul_of_nonneg_right hΔ1 (by positivity : (0 : ℝ) ≤ Λ * 2000000)
@@ -243,11 +274,11 @@ theorem exists_regional_chartFamilyEA_BDRY4
     rcases Nat.lt_or_ge (scaledSplittingRank.{0, 0} ρ hρpos β x) 1 with h0 | h1
     · left
       change scaledSplittingRank.{0, 0} ρ hρpos β x = 0
-      omega
+      exact Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ h0)
     rcases Nat.lt_or_ge (scaledSplittingRank.{0, 0} ρ hρpos β x) 2 with h1' | h2
     · have hZ1 : x ∈ scaledSplittingStratum.{0, 0} ρ hρpos β 1 := by
         change scaledSplittingRank.{0, 0} ρ hρpos β x = 1
-        omega
+        exact le_antisymm (Nat.le_of_lt_succ h1') h1
       by_cases hsl : (∃ (Z : Type) (mZ : MetricSpace Z) (z : Z), letI := mZ
           Bornology.IsBounded (univ : Set Z) ∧ diam (univ : Set Z) < 1000 * Δ ∧
           Nonempty (@KleinerLottApprox X (WithLp 2 (ℝ × Z))
@@ -257,7 +288,7 @@ theorem exists_regional_chartFamilyEA_BDRY4
       · exact Or.inr (Or.inr (Or.inr (edge.covers_nonslim x ⟨hx, hZ1⟩ hsl)))
     · have hZ2 : x ∈ scaledSplittingStratum.{0, 0} ρ hρpos β 2 := by
         change scaledSplittingRank.{0, 0} ρ hρpos β x = 2
-        omega
+        exact le_antisymm hrank h2
       obtain ⟨j, hj, hsub⟩ := circle.covers x ⟨hx1, hZ2⟩
       exact Or.inr (Or.inl ⟨j, hj, hsub (mem_ball_self (hρpos x))⟩)
   exact ⟨{ contMDiff_scale := hρsm

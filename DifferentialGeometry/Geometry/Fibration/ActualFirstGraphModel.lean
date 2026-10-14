@@ -329,13 +329,18 @@ theorem tcp_network_block_bounds_KA6 {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ :
   set n : ℝ := (Fintype.card ι : ℝ) with hn
   have hn0 : 0 ≤ n := Nat.cast_nonneg _
   set NB : ℝ := fc07ActiveBound with hNB
+  have hNB1 : 1 ≤ NB := hN1
+  have hnNB : n + 1 ≤ NB + 1 := add_le_add hcard (le_refl 1)
   have hK : 10 * (n + 1) ^ 2 * tcpProfileBound ^ 3 ≤ tcpNetworkK := by
     rw [tcpNetworkK]
     have h3 : 0 ≤ tcpProfileBound ^ 3 := by positivity
-    have h2 : (n + 1) ^ 2 ≤ (NB + 1) ^ 2 := pow_le_pow_left₀ (by linarith) (by linarith) 2
-    nlinarith
+    have h2 : (n + 1) ^ 2 ≤ (NB + 1) ^ 2 :=
+      pow_le_pow_left₀ (add_nonneg hn0 zero_le_one) hnNB 2
+    exact mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left h2 (by norm_num)) h3
   have hK0 : 0 ≤ 10 * (n + 1) ^ 2 * tcpProfileBound ^ 3 := by positivity
-  have hsq : Real.sqrt (n + 1) ≤ Real.sqrt (NB + 1) := Real.sqrt_le_sqrt (by linarith)
+  have hsq : Real.sqrt (n + 1) ≤ Real.sqrt (NB + 1) :=
+    Real.sqrt_le_sqrt hnNB
   have hsq0 : 0 ≤ Real.sqrt (n + 1) := Real.sqrt_nonneg _
   set BW : ℝ := Real.sqrt (NB + 1) * (2 + 20 * tcpNetworkK) +
     24 * Real.sqrt (NB + 1) * tcpNetworkK with hBW
@@ -346,24 +351,27 @@ theorem tcp_network_block_bounds_KA6 {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ :
     refine (tcpNetwork_bounds hΔ s hs y).1.trans ?_
     have : Real.sqrt (n + 1) * (2 + 20 * (10 * (n + 1) ^ 2 * tcpProfileBound ^ 3)) ≤
         Real.sqrt (NB + 1) * (2 + 20 * tcpNetworkK) :=
-      mul_le_mul hsq (by linarith) (by positivity) (Real.sqrt_nonneg _)
+      mul_le_mul hsq
+        (add_le_add (le_refl 2)
+          (mul_le_mul_of_nonneg_left hK (by norm_num : (0 : ℝ) ≤ 20)))
+        (by positivity) (Real.sqrt_nonneg _)
     have h0 : 0 ≤ 24 * Real.sqrt (NB + 1) * tcpNetworkK := by positivity
-    linarith
+    exact this.trans (le_add_of_nonneg_right h0)
   have hW2 : ∀ y, ‖fderiv ℝ (fderiv ℝ (tcpNetwork Δ s)) y‖ ≤ BW := by
     intro y
     refine (tcpNetwork_bounds hΔ s hs y).2.trans ?_
-    have hΔ0 : 0 < Δ := by linarith
+    have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
     have h1 : 24 * Real.sqrt (n + 1) * (10 * (n + 1) ^ 2 * tcpProfileBound ^ 3) / Δ ≤
         24 * Real.sqrt (n + 1) * (10 * (n + 1) ^ 2 * tcpProfileBound ^ 3) := by
       rw [div_le_iff₀ hΔ0]
       have : 0 ≤ 24 * Real.sqrt (n + 1) * (10 * (n + 1) ^ 2 * tcpProfileBound ^ 3) := by
         positivity
-      nlinarith
+      exact le_mul_of_one_le_right this hΔ
     have h2 : 24 * Real.sqrt (n + 1) * (10 * (n + 1) ^ 2 * tcpProfileBound ^ 3) ≤
         24 * Real.sqrt (NB + 1) * tcpNetworkK :=
-      mul_le_mul (by linarith) hK hK0 (by positivity)
+      mul_le_mul (mul_le_mul_of_nonneg_left hsq (by norm_num)) hK hK0 (by positivity)
     have h0 : 0 ≤ Real.sqrt (NB + 1) * (2 + 20 * tcpNetworkK) := by positivity
-    linarith
+    exact h1.trans (h2.trans (le_add_of_nonneg_left h0))
   have hcardO : (Fintype.card (Option ι) : ℝ) = n + 1 := by
     rw [Fintype.card_option]
     push_cast
@@ -371,17 +379,18 @@ theorem tcp_network_block_bounds_KA6 {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ :
   have hM : ‖tcpEdgeRows A‖ ≤ 2 * Real.sqrt (NB + 1) := by
     refine (norm_tcpEdgeRows_le A (by norm_num) hA).trans ?_
     rw [hcardO]
-    nlinarith
+    exact (mul_le_mul_of_nonneg_right hsq (by norm_num)).trans_eq
+      (mul_comm (Real.sqrt (NB + 1)) 2)
   have hc0 : 0 ≤ 2 * Real.sqrt (NB + 1) := by positivity
   have haff := affine_comp_bounds_KA6 ((contDiff_tcpNetwork Δ s).of_le (by simp)) hBW0 hW1 hW2
     (tcpEdgeRows A) hM u₀
   set c : ℝ := 2 * Real.sqrt (NB + 1) with hc
-  have hsqN : Real.sqrt (NB + 1) ^ 2 = NB + 1 := Real.sq_sqrt (by linarith)
+  have hsqN : Real.sqrt (NB + 1) ^ 2 = NB + 1 := Real.sq_sqrt (by linarith only [hNB1])
   have hsqle : Real.sqrt (NB + 1) ≤ NB + 1 := by
-    rw [Real.sqrt_le_left (by linarith)]
-    nlinarith
+    rw [Real.sqrt_le_left (by linarith only [hNB1])]
+    nlinarith only [hNB1]
   have hcB : c * BW ≤ 4 * (NB + 1) * BW :=
-    mul_le_mul_of_nonneg_right (by rw [hc]; linarith) hBW0
+    mul_le_mul_of_nonneg_right (by rw [hc]; linarith only [hsqle, hNB1]) hBW0
   have hc2B : c ^ 2 * BW = 4 * (NB + 1) * BW := by
     rw [hc, mul_pow, hsqN]
     ring
@@ -396,9 +405,8 @@ theorem tcp_network_block_bounds_KA6 {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ :
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun x => by
         rw [one_mul]
         exact PiLp.norm_apply_le x o
-    nlinarith [norm_blockLift_le_KC3, norm_nonneg blockLift_KC3,
-      norm_nonneg (PiLp.proj 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) o :
-        PiLp 2 (fun _ : Option ι => WithLp 2 (ℝ × ℝ)) →L[ℝ] WithLp 2 (ℝ × ℝ))]
+    exact (mul_le_mul norm_blockLift_le_KC3 hp (norm_nonneg _) zero_le_one).trans_eq
+      (one_mul (1 : ℝ))
   have hWc : ContDiff ℝ 2 (fun a => tcpNetwork Δ s (tcpEdgeRows A a + u₀)) :=
     ((contDiff_tcpNetwork Δ s).of_le (by simp)).comp ((tcpEdgeRows A).contDiff.add contDiff_const)
   rw [hcomp]

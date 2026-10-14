@@ -245,6 +245,11 @@ theorem exists_closedGeodesic_of_slice_dim_one
     intro Q τ
     have h := g.geodesicFlow_smul_eq hr1 Q (-1) τ (hmem Q _)
     rwa [neg_one_mul] at h
+  have habs_unit : ∀ ε : ℝ, ε * ε = 1 → |ε| = 1 := by
+    intro ε hε
+    have h := congrArg abs hε
+    rw [abs_mul, abs_one] at h
+    nlinarith only [h, abs_nonneg ε]
   have hSclosed : IsClosed S := hSc.isClosed
   -- local structure at every point of `S`
   choose! W hWT hW1 Δ hΔ harcS harcdist U hUo hyU hUS using
@@ -311,14 +316,15 @@ theorem exists_closedGeodesic_of_slice_dim_one
     refine ⟨δ' / 2, half_pos hδ', fun t' ht' => ?_⟩
     rw [mem_ball, Real.dist_eq] at ht'
     have ht'S : γ t' ∈ S := by
-      have h := hS' (t' - t) ⟨by linarith [(abs_lt.1 ht').1], by linarith [(abs_lt.1 ht').2]⟩
+      have h := hS' (t' - t) ⟨by linarith only [hδ', (abs_lt.1 ht').1],
+        by linarith only [hδ', (abs_lt.1 ht').2]⟩
       rwa [add_sub_cancel] at h
     refine ⟨ht'S, ?_⟩
     apply snd_mem_sliceTangent_of_eventually g hr1 _ (fun τ => hmem _ τ)
     filter_upwards [Ioo_mem_nhdsGT (half_pos hδ')] with τ hτ
     rw [hshift]
-    have h := hS' (t' - t + τ) ⟨by linarith [(abs_lt.1 ht').1, hτ.1],
-      by linarith [(abs_lt.1 ht').2, hτ.2]⟩
+    have h := hS' (t' - t + τ) ⟨by linarith only [hδ', (abs_lt.1 ht').1, hτ.1],
+      by linarith only [(abs_lt.1 ht').2, hτ.2]⟩
     rwa [show t + (t' - t + τ) = t' + τ by ring] at h
   have hAclosed : IsClosed A := by
     apply isClosed_of_closure_subset
@@ -344,19 +350,17 @@ theorem exists_closedGeodesic_of_slice_dim_one
       rw [← harcdist y hy₁ s hs, hσs]
       calc dist y (γ t) ≤ |t - t₁| := hlip t₁ t
         _ < Δ y / 2 := htball
-    have hε1 : |ε| = 1 := by
-      have h := congrArg abs hε
-      rw [abs_mul, abs_one] at h
-      nlinarith [abs_nonneg ε]
+    have hε1 : |ε| = 1 := habs_unit ε hε
     refine ⟨hy₁, ?_⟩
     apply snd_mem_sliceTangent_of_eventually g hr1 _ (fun τ => hmem _ τ)
     have hev : ∀ᶠ τ in 𝓝 (0 : ℝ), s + ε * (t₁ - t + τ) ∈ Ioo (-Δ y) (Δ y) := by
-      have hc : Continuous fun τ : ℝ => s + ε * (t₁ - t + τ) := by continuity
+      have hc : Continuous fun τ : ℝ => s + ε * (t₁ - t + τ) :=
+        continuous_const.add (continuous_const.mul (continuous_const.add continuous_id))
       apply hc.continuousAt.preimage_mem_nhds
       apply isOpen_Ioo.mem_nhds
       have h1 : |ε * (t₁ - t + 0)| < Δ y / 2 := by
         rw [abs_mul, hε1, one_mul, add_zero, abs_sub_comm]; exact htball
-      constructor <;> linarith [abs_lt.1 hsabs, abs_lt.1 h1]
+      constructor <;> linarith only [abs_lt.1 hsabs, abs_lt.1 h1]
     filter_upwards [hev.filter_mono nhdsWithin_le_nhds] with τ hτ
     rw [hshift, show t₁ + τ = t + (t₁ - t + τ) by ring, ← hshift, hγσ]
     exact harcS y hy₁ _ hτ
@@ -376,15 +380,12 @@ theorem exists_closedGeodesic_of_slice_dim_one
     intro t y hy htU
     obtain ⟨s₀, hs₀, ε, hε, hγσ⟩ := hmatch y hy (g.geodesicFlow p t) htU (hA t).1 (hA t).2 (hunit t)
     refine ⟨s₀, hs₀, fun s hs => ⟨t + ε * (s - s₀), ?_, ?_⟩⟩
-    · have hε1 : |ε| = 1 := by
-        have h := congrArg abs hε
-        rw [abs_mul, abs_one] at h
-        nlinarith [abs_nonneg ε]
+    · have hε1 : |ε| = 1 := habs_unit ε hε
       rw [add_sub_cancel_left, abs_mul, hε1, one_mul]
       have h1 := abs_lt.1 (show |s| < Δ y from abs_lt.2 hs)
       have h2 := abs_lt.1 (show |s₀| < Δ y from abs_lt.2 hs₀)
       rw [abs_lt]
-      constructor <;> linarith
+      constructor <;> linarith only [h1, h2]
     · rw [← hshift, hγσ, ← mul_assoc, hε, one_mul, add_sub_cancel]
   /- Claim 2: `S` is the range of `γ` -/
   have hloc_range : ∀ t : ℝ, ∀ z ∈ U (γ t) ∩ S, ∃ t', |t' - t| < 2 * Δ (γ t) ∧ γ t' = z := by
@@ -456,7 +457,7 @@ theorem exists_closedGeodesic_of_slice_dim_one
     have h1 := hterm t₀ ht₀F
     have h2 := abs_lt.1 ht'
     have h3 := le_abs_self t₀
-    linarith
+    linarith only [h1, h2.2, h3]
   set T₀ : ℝ := N - t' with hT₀def
   have hT₀ : 0 < T₀ := sub_pos.2 ht'N
   have hγT₀ : γ T₀ = γ 0 := by
@@ -469,15 +470,13 @@ theorem exists_closedGeodesic_of_slice_dim_one
   obtain ⟨ρ₀, hρ₀, hinj⟩ := exists_pos_injOn_proj_geodesicFlow g hr hnorm hp1 0
   have hlow : ∀ τ : ℝ, 0 < τ → τ < ρ₀ → γ τ ≠ γ 0 := by
     intro τ hτ0 hτρ heq
-    have h := hinj ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ heq
-    linarith
+    have h := hinj ⟨by linarith only [hρ₀, hτ0], by linarith only [hτρ]⟩
+      ⟨by linarith only [hρ₀], by linarith only [hρ₀]⟩ heq
+    linarith only [h, hτ0]
   set Tset : Set ℝ := {τ | ρ₀ ≤ τ ∧ γ τ = γ 0} with hTsetdef
   have hTcl : IsClosed Tset :=
     (isClosed_le continuous_const continuous_id).inter (isClosed_eq hγc continuous_const)
-  have hT₀ρ : ρ₀ ≤ T₀ := by
-    by_contra hlt
-    push Not at hlt
-    exact hlow T₀ hT₀ hlt hγT₀
+  have hT₀ρ : ρ₀ ≤ T₀ := le_of_not_gt (fun hlt => hlow T₀ hT₀ hlt hγT₀)
   have hTne : Tset.Nonempty := ⟨T₀, hT₀ρ, hγT₀⟩
   have hTbdd : BddBelow Tset := ⟨ρ₀, fun τ hτ => hτ.1⟩
   set ℓ : ℝ := sInf Tset with hℓdef
@@ -499,7 +498,7 @@ theorem exists_closedGeodesic_of_slice_dim_one
     · exact hlow _ hT'0 hρ' hγT'
     · have h3 := csInf_le hTbdd (show t₂ - t₁ ∈ Tset from ⟨hρ', hγT'⟩)
       rw [← hℓdef] at h3
-      linarith
+      linarith only [h3, h0, h2ℓ]
   intro t₁ ht₁ t₂ ht₂ heq
   by_contra hne
   rcases lt_or_gt_of_ne hne with h | h

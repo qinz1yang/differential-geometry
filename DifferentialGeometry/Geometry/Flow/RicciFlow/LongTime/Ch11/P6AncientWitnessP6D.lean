@@ -63,6 +63,59 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
+private theorem scalar_time_control_of_closedPrefix_canonicalWitness
+    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) {ε C R : ℝ}
+    (hR : 0 < R) {y : (H.stageAt t).Carrier}
+    (hscal : metricScalarAt (H.stageMetric (H.activeStage t) t) y = R)
+    (k : ℕ) (W : Opens (H.stageAt t).Carrier) (hy : y ∈ W)
+    (h : ℝ → SmoothRiemannianMetric ThreeModel W)
+    (hid : ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0,
+      (t : ℝ) + s / R ∈ H.stageDomain (H.activeStage t) →
+      h s = scaleMetric R hR
+        ((H.stageMetric (H.activeStage t) ((t : ℝ) + s / R)).restrictOpen W))
+    (K : CanonicalWitness ({ base.metric := h } : SolutionOn (I := ThreeModel) (M := W)
+      (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0
+        (neg_nonpos.mpr (Nat.cast_nonneg _)))) ε C C ⟨y, hy⟩ 0)
+    (hlt : H.time (H.activeStage t) < t) :
+    |derivWithin (fun v => metricScalarAt (H.stageMetric (H.activeStage t) v) y)
+      (Iic (t : ℝ)) t| ≤ C * R ^ 2 := by
+  let S := (H.closedPrefixAt t hlt).flow
+  have hdom : ∀ τ ∈ Icc (H.time (H.activeStage t)) (t : ℝ),
+      τ ∈ H.stageDomain (H.activeStage t) := by
+    intro τ hτ
+    rcases hτ.1.eq_or_lt with he | hlo
+    · rw [← he]
+      exact H.time_mem_stageDomain _
+    rcases hτ.2.eq_or_lt with he | hhi
+    · rw [he]
+      exact H.activeStage_mem t
+    exact H.mem_stageDomain_of_mem_Ioo ⟨hlo, hhi.trans_le
+      (H.le_stageEndTime_of_mem_stageDomain (H.activeStage_mem t))⟩
+  have hfun : (fun v => S.scalar v y) =
+      fun v => metricScalarAt (H.stageMetric (H.activeStage t) v) y := by
+    funext v
+    change metricScalarAt (S.base.metric v) y = _
+    rw [H.closedPrefixAt_metric]
+  have hSR : S.scalar t y = R := by
+    rw [congrFun hfun t]
+    exact hscal
+  have hidS : ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, (t : ℝ) + s / R ∈
+      (RealTimeInterval.closed _ _ (H.closedPrefixAt t hlt).lt.le).carrier →
+      h s = scaleMetric R hR ((S.base.metric ((t : ℝ) + s / R)).restrictOpen W) := by
+    intro s hs hsD
+    rw [H.closedPrefixAt_metric]
+    exact hid s hs (hdom _ hsD)
+  have hηs : Icc ((t : ℝ) - ((t : ℝ) - H.time (H.activeStage t))) t ⊆
+      (RealTimeInterval.closed _ _ (H.closedPrefixAt t hlt).lt.le).carrier :=
+    fun τ hτ => ⟨by simpa only [sub_sub_cancel] using hτ.1, hτ.2⟩
+  have key :=
+    (Perelman.CanonicalNeighborhood.FiniteHorn.scalar_derivative_bounds_of_local_canonicalWitness S
+    (H.closedPrefixAt t hlt).equation hR (sub_pos.mpr hlt)
+    (by positivity : (0 : ℝ) < ((k + 2 : ℕ) : ℝ)) hSR hηs W hy h hidS
+    (neg_nonpos.mpr (Nat.cast_nonneg _)) K).1
+  rw [hfun, hSR] at key
+  exact key
+
 /-- **P6 / L8 装配（`_P6D`）**：局部前提（traced regions、基点种子体积、trace-local κ / pinching /
 witness / 时间导数）⇒ (i) 子列的局部古代极限是 `κ/250/30³`-ancient κ-solution（基点 `R = 1`）；
 (ii) 另一子列上坏点 `(t, y)` **eventually 满足完整 `HasSpatialCanonicalTimeControl`**
@@ -180,7 +233,7 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D :
     filter_upwards [hblock k] with n hn
     refine ⟨hn.1, ?_⟩
     have hdom0 : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
-      simpa using (H n).activeStage_mem (t n)
+      simpa only [zero_div, add_zero] using (H n).activeStage_mem (t n)
     have hm := hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0
     rw [zero_div, add_zero] at hm
     rw [hm]
@@ -243,16 +296,9 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D :
   have hbaseP : metricScalarAt P.metric P.basepoint = 1 := by
     refine metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv ?_ ?_
     · intro k
-      filter_upwards [hblock k] with n hn z
-      have hdom0 : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
-        simpa using (H n).activeStage_mem (t n)
-      rw [hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0, zero_div, add_zero,
-        metricScalarAt_scaleMetric, metricScalarAt_restrictOpen]
-      exact (metricScalarAt_scaleMetric (R n) (hR n) _ _).symm
-    · intro n
-      change metricScalarAt (scaleMetric (R n) (hR n)
-        ((H n).stageMetric ((H n).activeStage (t n)) (t n))) (y n) = 1
-      rw [metricScalarAt_scaleMetric, hscal n, inv_mul_cancel₀ (hR n).ne']
+      filter_upwards [hend k] with n hn z
+      rw [hn.2, metricScalarAt_restrictOpen]
+    · exact hbaseX
   obtain ⟨o⟩ := haveI := hconn
     nonempty_tangentOrientationSection_of_pointedConvergence F
       (fun n => ((H n).stageAt (t n)).orientation) hV hVF
@@ -268,7 +314,7 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D :
   -- 空间部分：照 `CrossingAncientLimitSpatialC11X:226`
   have hdom0 : (t (f (ψ i)) : ℝ) + 0 / R (f (ψ i)) ∈
       (H (f (ψ i))).stageDomain ((H (f (ψ i))).activeStage (t (f (ψ i)))) := by
-    simpa using (H (f (ψ i))).activeStage_mem (t (f (ψ i)))
+    simpa only [zero_div, add_zero] using (H (f (ψ i))).activeStage_mem (t (f (ψ i)))
   have hh0 := hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0
   rw [zero_div, add_zero] at hh0
   have hball : riemannianClosedBallOf
@@ -286,45 +332,10 @@ theorem exists_eventually_hasSpatialCanonicalTimeControl_of_traced_seed_P6D :
   unfold HasSpatialCanonicalTimeControl
   refine ⟨⟨Wt, hWt⟩, fun hlt _ => ?_⟩
   -- 时间部分（D-9.2）：`K.time_derivative` 经 private `:447` 拉回 `closedPrefixAt` 流的中心点
-  set m : ℕ := f (ψ i) with hm
-  let S := ((H m).closedPrefixAt (t m) hlt).flow
-  have hdom : ∀ τ ∈ Icc ((H m).time ((H m).activeStage (t m))) (t m : ℝ),
-      τ ∈ (H m).stageDomain ((H m).activeStage (t m)) := by
-    intro τ hτ
-    rcases hτ.1.eq_or_lt with he | hlo
-    · rw [← he]
-      exact (H m).time_mem_stageDomain _
-    rcases hτ.2.eq_or_lt with he | hhi
-    · rw [he]
-      exact (H m).activeStage_mem (t m)
-    exact (H m).mem_stageDomain_of_mem_Ioo ⟨hlo, hhi.trans_le
-      ((H m).le_stageEndTime_of_mem_stageDomain ((H m).activeStage_mem (t m)))⟩
-  have hfun : (fun v => S.scalar v (y m)) =
-      fun v => metricScalarAt ((H m).stageMetric ((H m).activeStage (t m)) v) (y m) := by
-    funext v
-    change metricScalarAt (S.base.metric v) (y m) = _
-    rw [(H m).closedPrefixAt_metric]
-  have hSR : S.scalar (t m) (y m) = R m := by
-    rw [congrFun hfun (t m)]
-    exact hscal m
-  have hid : ∀ s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0, (t m : ℝ) + s / R m ∈
-      (RealTimeInterval.closed _ _ ((H m).closedPrefixAt (t m) hlt).lt.le).carrier →
-      h k m s = scaleMetric (R m) (hR m)
-        ((S.base.metric ((t m : ℝ) + s / R m)).restrictOpen (W k m)) := by
-    intro s hs hsD
-    rw [(H m).closedPrefixAt_metric]
-    exact hn.2.2.1 s hs (hdom _ hsD)
-  have hηs : Icc ((t m : ℝ) - ((t m : ℝ) - (H m).time ((H m).activeStage (t m)))) (t m) ⊆
-      (RealTimeInterval.closed _ _ ((H m).closedPrefixAt (t m) hlt).lt.le).carrier :=
-    fun τ hτ => ⟨by simpa only [sub_sub_cancel] using hτ.1, hτ.2⟩
-  have key :=
-    (Perelman.CanonicalNeighborhood.FiniteHorn.scalar_derivative_bounds_of_local_canonicalWitness S
-    ((H m).closedPrefixAt (t m) hlt).equation (hR m) (sub_pos.mpr hlt)
-    (by positivity : (0 : ℝ) < ((k + 2 : ℕ) : ℝ)) hSR hηs (W k m) hy (h k m) hid
-    (neg_nonpos.mpr (Nat.cast_nonneg _)) K).1
-  rw [hfun, hSR] at key
   rw [Real.coe_toNNReal C (zero_le_one.trans hC), hscal]
-  exact key
+  exact scalar_time_control_of_closedPrefix_canonicalWitness
+    (H (f (ψ i))) (t (f (ψ i))) (hR (f (ψ i))) (hscal (f (ψ i))) k
+    (W k (f (ψ i))) hy (h k (f (ψ i))) hn.2.2.1 K hlt
 
 /-- consumer：同一组局部前提下，坏点序列不可能处处违反 time-controlled canonical 条件
 （P6 反证的收口形：point selection 返回 `¬ HasSpatialCanonicalTimeControl`）。 -/

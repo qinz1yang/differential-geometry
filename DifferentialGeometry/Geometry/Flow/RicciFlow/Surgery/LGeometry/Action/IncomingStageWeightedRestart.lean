@@ -67,6 +67,86 @@ private theorem antitoneOn_Icc_of_right_usc_and_guarded_entry_strips
     exact hstrips a had haSmall
       ⟨hax.2.le, hx.2⟩ ⟨hax.2.le.trans hxy, hy.2⟩ hxy
 
+private theorem weighted_restart_sq_lt_sq (k w : ℝ) (hk : 0 < k) (hkw : k < w) :
+    k ^ 2 < w ^ 2 := by
+  have hsq := mul_pos (sub_pos.mpr hkw) (add_pos (hk.trans hkw) hk)
+  have heq : (w - k) * (w + k) = w ^ 2 - k ^ 2 := by ring
+  rw [heq] at hsq
+  exact sub_pos.mp hsq
+
+private theorem weighted_restart_guard_lt (C r : ℝ) (hr : 0 < r) :
+    2 * r < 2 * r * (Real.exp (C / 2 + 32 / Real.sqrt 2) + 1) *
+      Real.exp (-C / 2 - 32 / Real.sqrt 2) := by
+  let D : ℝ := Real.exp (C / 2 + 32 / Real.sqrt 2) + 1
+  let guard : ℝ := 2 * r * D * Real.exp (-C / 2 - 32 / Real.sqrt 2)
+  have hcancelGuard : Real.exp (C / 2 + 32 / Real.sqrt 2) *
+      Real.exp (-C / 2 - 32 / Real.sqrt 2) = 1 := by
+    rw [← Real.exp_add,
+      show (C / 2 + 32 / Real.sqrt 2) + (-C / 2 - 32 / Real.sqrt 2) = 0 by ring,
+      Real.exp_zero]
+  have hguard : 2 * r < guard := by
+    have hformula : guard = 2 * r + 2 * r * Real.exp (-C / 2 - 32 / Real.sqrt 2) := by
+      dsimp only [guard, D]
+      calc
+        2 * r * (Real.exp (C / 2 + 32 / Real.sqrt 2) + 1) *
+            Real.exp (-C / 2 - 32 / Real.sqrt 2) =
+            2 * r * (Real.exp (C / 2 + 32 / Real.sqrt 2) *
+              Real.exp (-C / 2 - 32 / Real.sqrt 2)) +
+              2 * r * Real.exp (-C / 2 - 32 / Real.sqrt 2) := by ring
+        _ = 2 * r + 2 * r * Real.exp (-C / 2 - 32 / Real.sqrt 2) := by
+          rw [hcancelGuard, mul_one]
+    rw [hformula]
+    exact lt_add_of_pos_right _ (mul_pos (mul_pos (by norm_num) hr) (Real.exp_pos _))
+  exact hguard
+
+private theorem weighted_restart_growth_bounds_of_antitone
+    (C r k b : ℝ) (m : ℝ → ℝ) (hk : 0 < k) (hkb : k < b)
+    (hfanti : AntitoneOn
+      (fun w : ℝ => Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w) (Icc k b))
+    (hclosed : Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * m k / k ≤ 2 * r) :
+    ∀ w ∈ Icc k b,
+      m w ≤ Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) *
+        (w / k) * m k ∧
+      m w ≤ 2 * r * w * Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) := by
+  classical
+  let f : ℝ → ℝ := fun w =>
+    Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w
+  intro w hw
+  have hw0 : 0 < w := hk.trans_le hw.1
+  have hh := hfanti ⟨le_rfl, hkb.le⟩ hw hw.1
+  constructor
+  · change Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w ≤
+      Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * m k / k at hh
+    have hmul := (div_le_div_iff₀ hw0 hk).mp hh
+    have hexp : Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) *
+        Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) =
+        Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) := by
+      rw [← Real.exp_add]
+      congr 1
+      ring
+    apply le_of_mul_le_mul_right ?_
+      (mul_pos (Real.exp_pos (-C * w ^ 2 / r ^ 2 - 32 * w / r)) hk)
+    calc
+      m w * (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * k) =
+          (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w) * k := by ring
+      _ ≤ (Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * m k) * w := hmul
+      _ = (Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) * (w / k) * m k) *
+          (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * k) := by
+        rw [← hexp]
+        field_simp [hk.ne']
+  · have hbound : f w ≤ 2 * r := hh.trans hclosed
+    have hscaled : Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w ≤ 2 * r * w :=
+      (div_le_iff₀ hw0).mp hbound
+    have hcancel : Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) *
+        Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) = 1 := by
+      rw [← Real.exp_add, show (C * w ^ 2 / r ^ 2 + 32 * w / r) +
+        (-C * w ^ 2 / r ^ 2 - 32 * w / r) = 0 by ring, Real.exp_zero]
+    have hmul := mul_le_mul_of_nonneg_left hscaled
+      (Real.exp_pos (C * w ^ 2 / r ^ 2 + 32 * w / r)).le
+    have hm : m w ≤ Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) * (2 * r * w) := by
+      simpa only [← mul_assoc, hcancel, one_mul] using hmul
+    simpa only [mul_comm] using hm
+
 private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
     (a₀ : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)
     (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
@@ -256,9 +336,8 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
       m w ≤ 2 * r * w * Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r)) := by
   classical
   intro C D nodeA nodeE nodeR nodeQ nodeRho hnode hfit M m f hclosed
-  have hkhalf : k ^ 2 < r ^ 2 / 2 := by
-    have hsq := mul_pos (sub_pos.mpr hkb) (add_pos (hk.trans hkb) hk)
-    nlinarith only [hsq, hbhalf]
+  have hkhalf : k ^ 2 < r ^ 2 / 2 :=
+    (weighted_restart_sq_lt_sq k b hk hkb).trans_le hbhalf
   obtain ⟨hfiniteK, hmkpos, hright, husc⟩ :=
     H.traced_physical_weighted_minimum_right_control_of_event_window_data
       parameters records a₀ ha₀ hfixed hscalar t p x r A k hr hk hkhalf hT
@@ -272,24 +351,7 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
   have hfiniteEntry (a : ℝ) (ha : a ∈ Ioo k d) : M a ≠ ⊤ :=
     (hnear a ⟨ha.1, ha.2.trans_le (min_le_left _ _)⟩).2.2.2.1
   let guard : ℝ := 2 * r * D * Real.exp (-C / 2 - 32 / Real.sqrt 2)
-  have hcancelGuard : Real.exp (C / 2 + 32 / Real.sqrt 2) *
-      Real.exp (-C / 2 - 32 / Real.sqrt 2) = 1 := by
-    rw [← Real.exp_add,
-      show (C / 2 + 32 / Real.sqrt 2) + (-C / 2 - 32 / Real.sqrt 2) = 0 by ring,
-      Real.exp_zero]
-  have hguard : 2 * r < guard := by
-    have hformula : guard = 2 * r + 2 * r * Real.exp (-C / 2 - 32 / Real.sqrt 2) := by
-      dsimp only [guard, D]
-      calc
-        2 * r * (Real.exp (C / 2 + 32 / Real.sqrt 2) + 1) *
-            Real.exp (-C / 2 - 32 / Real.sqrt 2) =
-            2 * r * (Real.exp (C / 2 + 32 / Real.sqrt 2) *
-              Real.exp (-C / 2 - 32 / Real.sqrt 2)) +
-              2 * r * Real.exp (-C / 2 - 32 / Real.sqrt 2) := by ring
-        _ = 2 * r + 2 * r * Real.exp (-C / 2 - 32 / Real.sqrt 2) := by
-          rw [hcancelGuard, mul_one]
-    rw [hformula]
-    exact lt_add_of_pos_right _ (mul_pos (mul_pos (by norm_num) hr) (Real.exp_pos _))
+  have hguard : 2 * r < guard := weighted_restart_guard_lt C r hr
   have hgap : f k < guard := hclosed.trans_lt hguard
   have hstrip (a : ℝ) (ha : a ∈ Ioo k d) (hsmall : f a < guard) :
       (∀ w ∈ Icc a b, M w ≠ ⊤ ∧ 0 ≤ m w ∧ m w < 2 * r * w * D) ∧
@@ -302,11 +364,13 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
       have hw0 : 0 < w := ha0.trans_le hw.1
       have hwb : w ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ hw0.le hw.2 2
       have hkw : k < w := ha.1.trans_le hw.1
-      have hkwSq := mul_pos (sub_pos.mpr hkw) (add_pos hw0 hk)
+      have hkwSq : k ^ 2 < w ^ 2 := weighted_restart_sq_lt_sq k w hk hkw
       rw [H.stageEndTime_castSucc]
       constructor
-      · linarith only [hclockEnd, hwb]
-      · nlinarith only [hevent, hkwSq]
+      · exact hclockEnd.trans_le (sub_le_sub_left hwb t.val)
+      · calc
+          t.val - w ^ 2 < t.val - k ^ 2 := sub_lt_sub_left hkwSq t.val
+          _ = H.time eventIndex.succ := hevent
     have hentry : WithTop.map
         (fun value : ℝ => Real.exp (-C * a ^ 2 / r ^ 2 - 32 * a / r) * value / a) (M a) <
         (guard : WithTop ℝ) := by
@@ -335,42 +399,8 @@ private theorem traced_weighted_minimum_restarts_on_fixed_incoming_stage
       have haw : a ≤ w := (ha.2.trans_le (min_le_right _ _)).le
       have hs := (hstrip a had hsmall).1 w ⟨haw, hw.2⟩
       exact ⟨hs.1, hs.2.1⟩
-  refine ⟨hall, hfanti, ?_⟩
-  intro w hw
-  have hw0 : 0 < w := hk.trans_le hw.1
-  have hh := hfanti ⟨le_rfl, hkb.le⟩ hw hw.1
-  constructor
-  · change Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w / w ≤
-      Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * m k / k at hh
-    have hmul := (div_le_div_iff₀ hw0 hk).mp hh
-    have hexp : Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) *
-        Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) =
-        Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) := by
-      rw [← Real.exp_add]
-      congr 1
-      ring
-    apply le_of_mul_le_mul_right ?_
-      (mul_pos (Real.exp_pos (-C * w ^ 2 / r ^ 2 - 32 * w / r)) hk)
-    calc
-      m w * (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * k) =
-          (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w) * k := by ring
-      _ ≤ (Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * m k) * w := hmul
-      _ = (Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) * (w / k) * m k) *
-          (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * k) := by
-        rw [← hexp]
-        field_simp [hk.ne']
-  · have hbound : f w ≤ 2 * r := hh.trans hclosed
-    have hscaled : Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w ≤ 2 * r * w :=
-      (div_le_iff₀ hw0).mp hbound
-    have hcancel : Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) *
-        Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) = 1 := by
-      rw [← Real.exp_add, show (C * w ^ 2 / r ^ 2 + 32 * w / r) +
-        (-C * w ^ 2 / r ^ 2 - 32 * w / r) = 0 by ring, Real.exp_zero]
-    have hmul := mul_le_mul_of_nonneg_left hscaled
-      (Real.exp_pos (C * w ^ 2 / r ^ 2 + 32 * w / r)).le
-    have hm : m w ≤ Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) * (2 * r * w) := by
-      simpa only [← mul_assoc, hcancel, one_mul] using hmul
-    simpa only [mul_comm] using hm
+  exact ⟨hall, hfanti,
+    weighted_restart_growth_bounds_of_antitone C r k b m hk hkb hfanti hclosed⟩
 
 theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
     (a₀ c : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)

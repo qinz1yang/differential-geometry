@@ -132,6 +132,17 @@ private theorem universalDeepContinuation :
   · exact key _ _ _ G qcan t₀ hq hpG ht₀
       (H.isKappaNoncollapsed_of_terminalNoncollapsedBefore hH.2.1 G hG.2 hκ hnc)
 
+private theorem exists_strictMono_threshold_subsequence (f : ℕ → ℝ) (c : ℝ) :
+    ∃ σ : ℕ → ℕ, StrictMono σ ∧
+      ((∀ i, c ≤ f (σ i)) ∨ ∀ i, f (σ i) < c) := by
+  classical
+  rcases frequently_or_distrib.mp (Frequently.of_forall (f := atTop) fun n =>
+      em (c ≤ f n)) with h | h
+  · obtain ⟨σ, hσ, hP⟩ := extraction_of_frequently_atTop h
+    exact ⟨σ, hσ, Or.inl hP⟩
+  · obtain ⟨σ, hσ, hP⟩ := extraction_of_frequently_atTop h
+    exact ⟨σ, hσ, Or.inr fun i => not_le.mp (hP i)⟩
+
 private theorem universalCrossingContinuation :
   ∃ εbar : ℝ, 0 < εbar ∧
   ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ εbar →
@@ -199,7 +210,7 @@ private theorem universalCrossingContinuation :
   have hεWN : ε ≤ crossingWindowNeckAccuracy.{u} :=
     hεbar.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
   obtain ⟨C, τ₀, hC1, hτ₀, hX5⟩ := hX5 ε hε hε11 hεW
-  have hC0 : (0 : ℝ) ≤ C := by linarith
+  have hC0 : (0 : ℝ) ≤ C := zero_le_one.trans hC1
   refine ⟨C, C, τ₀, max ⟨C, hC0⟩ CsS, ⟨C, hC0⟩, hC1, hC1, hτ₀, ?_⟩
   intro P₀ g₀
   have hsliceC := hsliceC P₀ g₀
@@ -208,17 +219,21 @@ private theorem universalCrossingContinuation :
   have hCC : C ≤ (Ctime : ℝ) := NNReal.coe_le_coe.mpr ((le_max_left _ _).trans hCtle)
   have hCsS : CsS ≤ Ctime := (le_max_right _ _).trans hCtle
   have hCg : C ≤ (Cgrad : ℝ) := NNReal.coe_le_coe.mpr hCgle
-  have hCtpos : 0 < Ctime := NNReal.coe_pos.mp (by linarith)
+  have hCtpos : 0 < Ctime := NNReal.coe_pos.mp (zero_lt_one.trans_le (hC1.trans hCC))
   obtain ⟨Rs, qsS, ms, -, hsliceQ⟩ := hsliceC Ctime hCsS
+  have hnatOnePos : ∀ n : ℕ, 0 < (n : ℝ) + 1 := fun n =>
+    add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos
+  have hnatTwoPos : ∀ n : ℕ, 0 < (n : ℝ) + 2 := fun n =>
+    add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) two_pos
   by_contra hneg
   push Not at hneg
   choose qcan hqcan hneg using fun n : ℕ =>
     hneg (max ((n : ℝ) + 1) Rs) (1 - 1 / ((n : ℝ) + 2)) (max ((n : ℝ) + 1) qsS) (max (n + 2) ms)
-      (lt_max_of_lt_left (by positivity)) (by
-        have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
-        linarith) (lt_max_of_lt_left (by positivity))
+      (lt_max_of_lt_left (hnatOnePos n))
+      (sub_lt_self 1 (div_pos one_pos (hnatTwoPos n)))
+      (lt_max_of_lt_left (hnatOnePos n))
   have hq0 : ∀ n : ℕ, 0 < qcan n := fun n =>
-    (lt_max_of_lt_left (by positivity)).trans_le (hqcan n)
+    (lt_max_of_lt_left (hnatOnePos n)).trans_le (hqcan n)
   choose δs ρs εs hδs hρs hεs hslice using fun n : ℕ =>
     hsliceQ (qcan n) ((le_max_right _ _).trans (hqcan n))
   have hpack : ∀ n : ℕ, ∃ (H : RetainedCoreHistory.{u}) (s : ℝ)
@@ -267,13 +282,13 @@ private theorem universalCrossingContinuation :
                 Real.sqrt ((G.flow.base.metric t).inner y v v)) := by
     intro n
     have hsq : (0 : ℝ) < 1 / (2 * (((n : ℝ) + 1) * qcan n)) :=
-      div_pos one_pos (mul_pos two_pos (mul_pos (by positivity) (hq0 n)))
+      div_pos one_pos (mul_pos two_pos (mul_pos (hnatOnePos n) (hq0 n)))
     obtain ⟨qs, hqs1, hqs2, p₀, δb, ρb, hacc, hrad, hord, hδb, hρb, H, hH, p, records, hrec,
         hpinch, hfail⟩ :=
       hneg n (min (1 / ((n : ℝ) + 1)) (δs n))
         (min (Real.sqrt (1 / (2 * (((n : ℝ) + 1) * qcan n)))) (ρs n))
-        (min (1 / ((n : ℝ) + 1)) (εs n)) (lt_min (by positivity) (hδs n))
-        (lt_min (Real.sqrt_pos.mpr hsq) (hρs n)) (lt_min (by positivity) (hεs n))
+        (min (1 / ((n : ℝ) + 1)) (εs n)) (lt_min (div_pos one_pos (hnatOnePos n)) (hδs n))
+        (lt_min (Real.sqrt_pos.mpr hsq) (hρs n)) (lt_min (div_pos one_pos (hnatOnePos n)) (hεs n))
     have hT := hslice n p₀ δb ρb (hacc.trans (min_le_right _ _)) ((le_max_right _ _).trans hrad)
       ((le_max_right _ _).trans hord) (hδb.trans (min_le_right _ _))
       (hρb.trans (min_le_right _ _)) H hH.1 hH.2.2.2.2 p records hrec
@@ -302,7 +317,7 @@ private theorem universalCrossingContinuation :
         H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec, hqn, hparn,
         fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le
           (H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec) hH.2.2.2.2
-          (mul_pos (by positivity) (hq0 n)) hρb (min_le_left _ _) i b,
+          (mul_pos (hnatOnePos n) (hq0 n)) hρb (min_le_left _ _) i b,
         ⟨H.eventSlabsPinched_prefixAt j.castSucc hpinch, hpinch j⟩,
         ⟨H.eventSlabsCanonical_prefixAt j.castSucc hcan,
           H.eventSlabsDerivative_prefixAt j.castSucc hder,
@@ -319,14 +334,14 @@ private theorem universalCrossingContinuation :
           hstart hdb (fun ⟨η, hη, hb⟩ => hfail η hη hb)
       exact ⟨H, s, G, p, p₀, records, δb, ρb, qs, t₀, η, t, y, hH, hG, hrec, hqn, hparn,
         fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
-          (mul_pos (by positivity) (hq0 n)) hρb (min_le_left _ _) i b,
+          (mul_pos (hnatOnePos n) (hq0 n)) hρb (min_le_left _ _) i b,
         ⟨hpinch, hpG⟩, ⟨hcan, hder, hgrad, hspat, hncL⟩, ⟨ht₀, hcb, hdb, hgb, hsb, hnc⟩, hsliver,
         hbad, hclause⟩
   choose H s G p p₀ records δb ρb qs t₀ η t y hH hG hrec hq hpar hscale hpinch hslabs hbefore
     hsliver hbad hclause using hpack
   have hts : ∀ n, t n < s n := fun n => (hbad n).2.2.1.trans (hsliver n).2.1
   have hRpos : ∀ n, 0 < (G n).flow.scalar (t n) (y n) := fun n =>
-    (lt_of_lt_of_le (by positivity) (hq n).1).trans (hbad n).2.2.2.1
+    (lt_of_lt_of_le (hnatOnePos n) (hq n).1).trans (hbad n).2.2.2.1
   have hR := RetainedCoreHistory.tendsto_scalar_at_bad_point_atTop hq hbad
   have hRt := RetainedCoreHistory.tendsto_scalar_mul_time_atTop_of_inCutoffClass (B := fun _ => B)
     hH G (fun n => (hG n).2) y (fun n => ⟨(hbad n).1.le, hts n⟩) hR
@@ -334,7 +349,7 @@ private theorem universalCrossingContinuation :
     have hup : ∀ n, (G n).flow.scalar (t n) (y n) * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
       intro n
       have h1 := ((hsliver n).2.2.2.1 (t n) ⟨(hbad n).2.1, (hbad n).2.2.1.le⟩ (y n)).1
-      have hgap : t n - t₀ n ≤ η n := by linarith [(hbad n).2.2.1]
+      have hgap : t n - t₀ n ≤ η n := by linarith only [(hbad n).2.2.1]
       exact (mul_le_mul_of_nonneg_left hgap (hRpos n).le).trans h1
     have hlow : ∀ n, 0 ≤ (G n).flow.scalar (t n) (y n) * (t n - t₀ n) := fun n =>
       mul_nonneg (hRpos n).le (sub_nonneg.mpr (hbad n).2.1)
@@ -351,9 +366,10 @@ private theorem universalCrossingContinuation :
     cast (congrArg (fun k => ((H n).stage k).Carrier) (hlast n).symm) (y n)
   have hŷ : ∀ n, HEq (ŷ n) (y n) := fun n => cast_heq _ _
   have htime : ∀ n, (K n).toHistory.time ((K n).toHistory.activeStage (τ n)) =
-      (H n).time (Fin.last (H n).eventCount) := fun n => by rw [hlast n]; rfl
+      (H n).time (Fin.last (H n).eventCount) := fun n =>
+    congrArg (H n).time (hlast n)
   have hlt : ∀ n, (K n).toHistory.time ((K n).toHistory.activeStage (τ n)) < (τ n : ℝ) :=
-    fun n => by rw [htime n]; exact (hbad n).1
+    fun n => (htime n).trans_lt (hbad n).1
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n) = (G n).flow.scalar (t n) (y n) :=
     fun n => RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
@@ -366,13 +382,9 @@ private theorem universalCrossingContinuation :
           (t (σ₀ i) - (H (σ₀ i)).time (Fin.last (H (σ₀ i)).eventCount))) ∨
         ∀ i, (G (σ₀ i)).flow.scalar (t (σ₀ i)) (y (σ₀ i)) *
           (t (σ₀ i) - (H (σ₀ i)).time (Fin.last (H (σ₀ i)).eventCount)) < τ₀) := by
-    rcases frequently_or_distrib.mp (Frequently.of_forall (f := atTop) fun n =>
-        em (τ₀ ≤ (G n).flow.scalar (t n) (y n) *
-          (t n - (H n).time (Fin.last (H n).eventCount)))) with h | h
-    · obtain ⟨σ₀, hσ₀, hP⟩ := extraction_of_frequently_atTop h
-      exact ⟨σ₀, hσ₀, Or.inl hP⟩
-    · obtain ⟨σ₀, hσ₀, hP⟩ := extraction_of_frequently_atTop h
-      exact ⟨σ₀, hσ₀, Or.inr fun i => not_le.mp (hP i)⟩
+    exact exists_strictMono_threshold_subsequence
+      (fun n => (G n).flow.scalar (t n) (y n) *
+        (t n - (H n).time (Fin.last (H n).eventCount))) τ₀
   obtain ⟨ψ, hψ, hdich⟩ := exists_strictMono_maximal_depth
     (fun σ T => ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
       (fun n => (G n).flow.scalar (t n) (y n)) σ T)
@@ -396,7 +408,13 @@ private theorem universalCrossingContinuation :
         ∀ m, (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) *
           ((τ (σ m) : ℝ) - (K (σ m)).toHistory.time
             ((K (σ m)).toHistory.activeStage (τ (σ m)))) < τ₀ := by
-      refine hmode.imp (fun h m => ?_) (fun h m => ?_) <;> rw [htime] <;> exact h m
+      refine hmode.imp (fun h m => ?_) (fun h m => ?_)
+      · exact (h m).trans_eq (congrArg
+          (fun a : ℝ => (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) * (t (σ m) - a))
+          (htime (σ m))).symm
+      · exact (congrArg
+          (fun a : ℝ => (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) * (t (σ m) - a))
+          (htime (σ m))).trans_lt (h m)
     obtain ⟨ψ₃, hψ₃, hev⟩ := hX5 (fun m => (K (σ m)).toHistory) (fun m => τ (σ m))
       (fun m => ŷ (σ m)) (fun m => (G (σ m)).flow.scalar (t (σ m)) (y (σ m)))
       (fun m => hRpos (σ m)) (fun m => hscal (σ m)) (hR.comp hσ.tendsto_atTop)
@@ -411,7 +429,7 @@ private theorem universalCrossingContinuation :
       (C1s := C1s) (C2s := C2s) (Cs := Cs) (Cq := 2) (Ctime := 2 * Ctime)
       (qs := fun m => qs (σ m)) (qcan := fun m => 2 * qcan (σ m))
       (fun m => (hq (σ m)).2.2.trans
-        (mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (by linarith)))
+        (mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (zero_le_one.trans hCs)))
       (fun m => mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (by norm_num))
       (fun m v hv hvk p hpq => (H (σ m)).exists_spatialCanonicalWitness_extendAt_of_before
         (hH (σ m)).2.1 (G (σ m)) (hG (σ m)).2 (hbad (σ m)).1 (hts (σ m)) (hslabs (σ m)).2.2.2.1
@@ -435,7 +453,10 @@ private theorem universalCrossingContinuation :
       RetainedCoreHistory.exists_subseq_windowAnchorBound_of_depthExtendable hε hεcone hκ hphi hCs
         hH hG hrec hq hpar hscale hpinch hslabs hbefore hsliver hbad hεWN hσ hT ŷ hŷ hall
     refine hmax ψ₂ hψ₂ (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1)))
-      (lt_add_of_pos_right _ (by positivity)) ?_
+      (lt_add_of_pos_right _ (div_pos one_pos
+        (mul_pos (mul_pos (by norm_num : (0 : ℝ) < 32)
+          (add_pos (NNReal.coe_pos.mpr hCtpos) one_pos))
+          (add_pos_of_nonneg_of_pos hM one_pos)))) ?_
     exact depthExtendable_add_of_windowAnchorBound hphi (fun n => (hH n).1) (fun n => (hH n).2.1)
       (fun n => (hG n).2) hrec (fun n => (hq n).1) hpar hscale (fun _ => le_rfl) hpinch
       (fun n => (hslabs n).2.1) (fun n => (hbad n).1) hts

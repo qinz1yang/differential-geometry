@@ -249,9 +249,11 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs
   obtain ⟨a₂, ha₂, h⟩ := eventually_simultaneous_local_cover_with_edge_coordinates.{uE, uH, u, 0}
     (E := E) (H := H) (I := I) hdim
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
+  specialize h γ hγ hγ1
+  rcases h with ⟨β₀, hβ₀, hβ₀a, h⟩
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
+  specialize h βc γc hβc hβγ hγc hγc1
+  rcases h with ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
     have h100 : 100 < 100 / β₂ :=
@@ -259,11 +261,13 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs
     linarith only [h100, hΔ]
   obtain ⟨βs₀, hβs₀, hslimc⟩ :=
     exists_slimChart_at_centre.{uE, uH, u, 0} (E := E) (H := H) (I := I) hΔ1 hσs hσs1
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  specialize h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  rcases h with ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+  specialize h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e
+  rcases h with ⟨a₀, b₁, ha₀, hb₁, h⟩
   refine ⟨a₀, b₁, ha₀, hb₁, fun b hb hbs hbc hbb₁ hsource => ?_⟩
   have hb'pos : 0 < b' := by linarith only [hs, hsb']
   have hb'Δ : b' * (1000000 * Δ) < 1 := by
@@ -278,20 +282,36 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs
   have hbinv : 300 * Δ + 2 < b⁻¹ := by
     rw [lt_inv_comm₀ (by positivity) hb, inv_eq_one_div, lt_div_iff₀ (by positivity)]
     exact hkey
-  obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource
+  specialize h b hb hbs hbc hbb₁ hsource
+  rcases h with ⟨b₀, hb₀, h⟩
   refine ⟨min b₀ βs₀, lt_min hb₀ hβs₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   have hβ1s : β 1 < βs₀ := hβ1b.trans_le (min_le_right _ _)
-  obtain ⟨εz, δ', Λ', hεz, hδ', hΛ', h⟩ :=
-    h β hβ2 hβ1 (hβ1b.trans_le (min_le_left _ _)) hβone hβ3 ζ hβζ hζone
+  specialize h β hβ2 hβ1 (hβ1b.trans_le (min_le_left _ _)) hβone hβ3 ζ hβζ hζone
+  rcases h with ⟨εz, δ', Λ', hεz, hδ', hΛ', h⟩
   refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
+  specialize h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
+  rcases h with ⟨w₀, hw₀, h⟩
   refine ⟨w₀, hw₀, fun w hw hww hwc T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand K A hA hder =>
     ?_⟩
   filter_upwards [h w hw hww hwc T V hT hTΛ hTV X g hmetric α hα hstand,
     eventually_simultaneous_analytic_data hdim g hmetric hα hstand K A hA hder hΛ hw hwc,
     hα.eventually_gt_atTop (2 * (β 1)⁻¹)] with i hi han hαβ
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, -, -, -, -, -, -, -, -, -, -, -, Js, Je, hJsfin, hJsS,
-    hJsdisj, hJscov, hJsmult, hJefin, hJeE, -, hJecovE, -, -, hcollar, -⟩ := hi
+  rcases hi with ⟨ρ, hρpos, hρdata⟩
+  have hρsm := hρdata.1
+  have hρlip := hρdata.2.1
+  have hρb := hρdata.2.2.1
+  have hsecL := hρdata.2.2.2.1
+  rcases hρdata.2.2.2.2.2.2.2.2.2 with ⟨J, hJ⟩
+  rcases hJ.2.2.2.2.2 with ⟨Js, Je, hfamilies⟩
+  have hJsfin := hfamilies.1
+  have hJsS := hfamilies.2.1
+  have hJsdisj := hfamilies.2.2.1
+  have hJscov := hfamilies.2.2.2.1
+  have hJsmult := hfamilies.2.2.2.2.1
+  have hJefin := hfamilies.2.2.2.2.2.1
+  have hJeE := hfamilies.2.2.2.2.2.2.1
+  have hJecovE := hfamilies.2.2.2.2.2.2.2.2.1
+  have hcollar := hfamilies.2.2.2.2.2.2.2.2.2.2.2.1
   obtain ⟨-, -, -, hdata⟩ := han
   obtain ⟨F, hF0, hFL, hF⟩ := hcollar
   refine ⟨ρ, hρpos, hρsm, hρlip, hρb, fun p => hdata p (ρ p) (hρpos p) (hρb p).2.le, Js, hJsfin,

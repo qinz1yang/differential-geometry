@@ -258,13 +258,15 @@ theorem fc27_edge_test_pp_of_planes_PLN {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ �
                 (cgpMarkerTag P.toLocalChartFamily P.zero a) :
                   BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := exists_edgeStagePlanes_PLN hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
+  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := @exists_edgeStagePlanes_PLN Δ β₂ Γ Sg eg
+    hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
-  intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
+  intro X mX cX iX kX g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
-  obtain ⟨A⟩ := h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
-    hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
-  exact A.to_edge_test_pp
+  obtain ⟨A⟩ := @h X mX cX iX kX g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+    εr e T V vs ζ Λz P hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
+  exact @EdgeStagePlanes_PLN.to_edge_test_pp X mX cX iX kX g hmetric ρ hρ Λ β Δ σs K
+    σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P Γ Sg eg A
 
 /-- **The present slim test from the producer** (`fc27_slim_test_pp_C14_GAF4`'s statement verbatim;
 witness `A.plane` of `exists_slimStagePlanes_PLN` through `to_slim_test_pp`). -/

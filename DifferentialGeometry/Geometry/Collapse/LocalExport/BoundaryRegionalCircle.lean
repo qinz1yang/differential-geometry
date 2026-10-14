@@ -248,6 +248,9 @@ theorem exists_regional_circleFamily_BDRY4 :
       (hmodel j (hJS hj).1) Y a F (hsec1 j (hJS hj).1)
     exact ⟨c, ζc, h1, h2, h3, h4, h5, Y, mY, a, F, h6, h7, h8⟩
   choose cc ζc hcc using hcdata
+  let cutoff : X → X → ℝ := fun j => if hj : j ∈ J then ζc j hj else 0
+  have hcutoff : ∀ j (hj : j ∈ J), cutoff j = ζc j hj := fun j hj => dite_eq_left hj
+  simp_rw [← hcutoff] at hcc
   let circle : CircleFamilyOn 𝓘(ℝ, E3) X ρ hρpos β U₁ U₂ :=
     { centres := J
       finite_centres := hJfin
@@ -256,20 +259,19 @@ theorem exists_regional_circleFamily_BDRY4 :
       covers := hJcov
       chart := cc
       chart_center := fun j hj => (hcc j hj).1.1
-      cutoff := fun j => if hj : j ∈ J then ζc j hj else 0
-      contMDiff_cutoff := fun j hj => by rw [dite_eq_left hj]; exact (hcc j hj).2.1
-      cutoff_mem_Icc := fun j hj => by rw [dite_eq_left hj]; exact (hcc j hj).2.2.1
-      cutoff_eq_one := fun j hj => by rw [dite_eq_left hj]; exact (hcc j hj).1.2.1
-      coord_lt_of_cutoff_ne_zero := fun j hj => by rw [dite_eq_left hj]; exact (hcc j hj).1.2.2.1
-      tsupport_subset_domain := fun j hj => by rw [dite_eq_left hj]; exact (hcc j hj).1.2.2.2.1
-      plateau := fun j hj => by rw [dite_eq_left hj]; exact (hcc j hj).2.2.2.1
-      tsupport_subset_ball := fun j hj => by rw [dite_eq_left hj]; exact (hcc j hj).2.2.2.2.1
+      cutoff := cutoff
+      contMDiff_cutoff := fun j hj => (hcc j hj).2.1
+      cutoff_mem_Icc := fun j hj => (hcc j hj).2.2.1
+      cutoff_eq_one := fun j hj => (hcc j hj).1.2.1
+      coord_lt_of_cutoff_ne_zero := fun j hj => (hcc j hj).1.2.2.1
+      tsupport_subset_domain := fun j hj => (hcc j hj).1.2.2.2.1
+      plateau := fun j hj => (hcc j hj).2.2.2.1
+      tsupport_subset_ball := fun j hj => (hcc j hj).2.2.2.2.1
       multiplicity := fun x => by
         refine le_trans ?_ (hJmult x)
-        have hsub : J ∩ {j | x ∈ tsupport (if hj : j ∈ J then ζc j hj else 0)} ⊆
+        have hsub : J ∩ {j | x ∈ tsupport (cutoff j)} ⊆
             J ∩ {j | x ∈ ball j (2000000 * ρ j)} := by
           rintro j ⟨hj, hx⟩
-          rw [mem_ofPred_eq, dite_eq_left hj] at hx
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
           exact mul_le_mul_of_nonneg_right (by norm_num) (le_of_lt (hρpos j))
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
@@ -282,8 +284,7 @@ theorem exists_regional_circleFamily_BDRY4 :
       adapted := (hFc j hj).1
       lipschitz := (hFc j hj).2.1
       test := (hFc j hj).2.2 }⟩⟩
-  change (if hj' : j ∈ J then ζc j hj' else 0) = _
-  rw [dite_eq_left hj]
+  change cutoff j = _
   exact (hcc j hj).1.2.2.2.2
 
 /-- **Consumer: the regional circle centres.** Every centre of the regional circle family lies in

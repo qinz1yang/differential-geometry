@@ -190,9 +190,27 @@ theorem emptyChain_numbers_BIF :
           (1 + emptyChainXi_BIF 2) * emptyChainSg_BIF 1) * 0 * (0 + emptyChainSg_BIF 1) +
         emptyChainXi_BIF 2 * (0 + emptyChainSg_BIF 1) + (fun _ : Fin 3 => (0 : ℝ)) 2 +
         2 * emptyChainSg_BIF 1) < emptyChainSg_BIF 2 := by
+  have h0 : emptyChainSg_BIF 0 = (1 : ℝ) / 100000000 := rfl
+  have h1 : emptyChainSg_BIF 1 = (1 : ℝ) / 10000000 := rfl
+  have h2 : emptyChainSg_BIF 2 = (1 : ℝ) / 1000000 := rfl
   refine ⟨fun j => ?_, ?_⟩
-  · fin_cases j <;> norm_num [emptyChainXi_BIF, emptyChainSg_BIF]
-  · norm_num [emptyChainXi_BIF, emptyChainSg_BIF]
+  · fin_cases j
+    · change
+        0 < (1 : ℝ) / 10 ∧ 0 < (1 : ℝ) / 100000000 ∧
+          128 * ((1 : ℝ) / 10)⁻¹ * ((1 : ℝ) / 100000000) ≤ 1 / 5 ∧ 0 ≤ (0 : ℝ) ∧
+          (1 : ℝ) / 100000000 ≤ ((1 : ℝ) / 10) / 10000 ∧ 0 ≤ (0 : ℝ)
+      norm_num only [and_true, true_and]
+    · change
+        0 < (1 : ℝ) / 10 ∧ 0 < (1 : ℝ) / 10000000 ∧
+          128 * ((1 : ℝ) / 10)⁻¹ * ((1 : ℝ) / 10000000) ≤ 1 / 5 ∧ 0 ≤ (0 : ℝ) ∧
+          (1 : ℝ) / 10000000 ≤ ((1 : ℝ) / 10) / 10000 ∧ 0 ≤ (0 : ℝ)
+      norm_num only [and_true, true_and]
+    · change
+        0 < (1 : ℝ) / 10 ∧ 0 < (1 : ℝ) / 1000000 ∧
+          128 * ((1 : ℝ) / 10)⁻¹ * ((1 : ℝ) / 1000000) ≤ 1 / 5 ∧ 0 ≤ (0 : ℝ) ∧
+          (1 : ℝ) / 1000000 ≤ ((1 : ℝ) / 10) / 10000 ∧ 0 ≤ (0 : ℝ)
+      norm_num only [and_true, true_and]
+  · norm_num only [emptyChainXi_BIF, h0, h1, h2, and_true, true_and]
 
 variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
     Λz θ W g δn n B oM}

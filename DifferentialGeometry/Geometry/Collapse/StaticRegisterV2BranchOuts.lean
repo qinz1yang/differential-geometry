@@ -351,8 +351,8 @@ theorem egp07_row_C14_out_VAL3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
         Egp07OutV2 P Γ Sg eg := by
-  have h := egp07_row_C14 hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
-  exact h
+  delta Egp07OutV2
+  exact egp07_row_C14 hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
 
 /-- **Verbatim check**: `sgp06_row_C14` concludes the `Out` above. -/
 theorem sgp06_row_C14_out_VAL3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)

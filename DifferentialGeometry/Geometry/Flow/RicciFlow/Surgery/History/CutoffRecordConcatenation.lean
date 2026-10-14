@@ -451,11 +451,11 @@ theorem AffineEventPrefix.incoming_metric_heq
     (j : Fin n.val) (t : ℝ) :
     HEq ((J.coreEvent ⟨offset + j.val, by have := A.count_eq; omega⟩).incoming.flow.base.metric t)
       ((K.coreEvent (j.castLE (by omega))).incoming.flow.base.metric (t - c)) := by
-  have hmetric := retained_event_incoming_heq
+  exact retained_event_incoming_heq
+    (E := J.coreEvent ⟨offset + j.val, by have := A.count_eq; omega⟩)
+    (E' := translate_retained_event (K.coreEvent (j.castLE (by omega))) c)
     (A.stage_eq j.castSucc) (A.stage_eq j.succ)
     (A.time_eq j.castSucc) (A.time_eq j.succ) (A.event_heq j) t
-  exact hmetric.trans (heq_of_eq
-    ((K.coreEvent (j.castLE (by omega))).incoming.timeTranslate_metric c t))
 
 def AffineEventPrefix.eventIndex
     {K J : RetainedCoreHistory.{u}} {c : ℝ} {offset : ℕ}

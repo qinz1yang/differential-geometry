@@ -118,8 +118,8 @@ private theorem regularizedDensity_historyLExp_le_of_scalar_lower
   apply Real.exp_le_exp.mpr
   have hdiv : -A / (2 * v) ≤ C * v ^ 2 / 3 := by
     apply (div_le_iff₀ (by positivity : 0 < 2 * v)).mpr
-    nlinarith
-  linarith
+    nlinarith only [hAlow]
+  linarith only [hdiv]
 
 private theorem exists_mem_historyLExpDomain_eqOn_of_commonFlow
     {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) {T v : ℝ} (hv : 0 < v)
@@ -173,7 +173,7 @@ private theorem exp_density_exponent_le {C v : ℝ} (hv : 0 < v) (hC : C * v ^ 2
   rw [Real.rpow_def_of_pos h4, hv3, ← Real.exp_add, ← Real.exp_sub, Real.log_pow]
   apply Real.exp_le_exp.mpr
   push_cast
-  linarith
+  linarith only [hC]
 
 theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
@@ -196,7 +196,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
             (riemannianBallOf (H.stageMetric (H.activeStage t) t) p r) := by
   obtain ⟨σ₀, hσ₀, hσ₀1, hG6⟩ :=
     exists_pos_lRegularizedCurve_mem_ball_of_parabolic_rm_bound.{u, 0, 0} (I := ThreeModel) R
-  refine ⟨σ₀ / 2, by positivity, by linarith, ?_⟩
+  refine ⟨σ₀ / 2, by positivity, by linarith only [hσ₀1], ?_⟩
   intro H t p r B hball ht hfloor
   have hr : 0 < r := hball.1
   set v : ℝ := σ₀ / 2 * r with hvdef
@@ -204,8 +204,10 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
   set last := H.activeStage t
   intro hle
   have hv : 0 < v := by positivity
-  have hvr : v ≤ r / 2 := by rw [hvdef]; nlinarith
-  have hv2 : v ^ 2 < r ^ 2 := by nlinarith
+  have hvr : v ≤ r / 2 := by
+    rw [hvdef]
+    linarith only [mul_le_mul_of_nonneg_right hσ₀1 hr.le]
+  have hv2 : v ^ 2 < r ^ 2 := by nlinarith only [hv, hr, hvr]
   obtain ⟨a, hat, ha, t₁, htt₁, U, hU, f, hf, hinj, hcross, hfx, S, hS, hSmetric, hRm, hSt, pU,
     K, hpU, hKimg, hK, -, -⟩ :=
     H.exists_common_flow_past_time_of_parabolicallyRmControlledBall t p r hball ht
@@ -215,7 +217,8 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
   have ha0 : (0 : ℝ) ≤ t - r ^ 2 := ha ▸ a.2.1
   have hproj : ((projIcc 0 H.horizon H.horizon_nonneg (t - v ^ 2) : Icc (0 : ℝ) H.horizon) : ℝ) =
       t - v ^ 2 := by
-    rw [projIcc_of_mem _ ⟨by linarith, by linarith [t.2.2, sq_nonneg v]⟩]
+    rw [projIcc_of_mem _ ⟨by linarith only [ha0, hv2],
+      by linarith only [t.2.2, sq_nonneg v]⟩]
   have hlower : (t : ℝ) - v ^ 2 ∈ H.stageDomain first := by
     have h := H.activeStage_mem (projIcc 0 H.horizon H.horizon_nonneg (t - v ^ 2))
     rwa [hproj] at h
@@ -224,7 +227,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     rw [sq, mul_zero, sub_zero]
     exact ⟨H.time_le_of_mem_stageDomain hupper, H.le_stageEndTime_of_mem_stageDomain hupper⟩
   have haf : H.activeStage a ≤ first :=
-    H.activeStage_mono (show (a : ℝ) ≤ _ by rw [hproj, ha]; linarith)
+    H.activeStage_mono (show (a : ℝ) ≤ _ by rw [hproj, ha]; linarith only [hv2])
   let f' : (j : H.StageInterval first last) → U → (H.stage j.val).Carrier :=
     fun j => f ⟨j.val, haf.trans j.2.1, j.2.2⟩
   have hf' : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f' j) := fun j => hf _
@@ -236,7 +239,8 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
   have hreg : ∀ s ∈ Icc 0 v, (t : ℝ) - s ^ 2 ∈
       (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
     fun s hs => show (t : ℝ) - s ^ 2 ∈ Ioo (a : ℝ) t₁ from
-      ⟨by rw [ha]; nlinarith [hs.1, hs.2], by nlinarith [sq_nonneg s]⟩
+      ⟨by rw [ha]; linarith only [hv2, pow_le_pow_left₀ hs.1 hs.2 2],
+        by linarith only [htt₁, sq_nonneg s]⟩
   have hsbound : ∀ j : H.StageInterval first last,
       ∀ s ∈ Ioo (H.regularizedStageStart t 0 j.val) (H.regularizedStageEnd t v j.val),
         0 < s ∧ s < v := fun j s hs => by
@@ -248,7 +252,8 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
           localPullMetric (H.stageMetric j.val (t - s ^ 2)) (f' j) (hf' j) := fun j s hs => by
     obtain ⟨hs0, hsv⟩ := hsbound j s hs
     exact hSmetric ⟨j.val, haf.trans j.2.1, j.2.2⟩ (t - s ^ 2)
-      ⟨by rw [ha]; nlinarith, by nlinarith [sq_nonneg s]⟩
+      ⟨by rw [ha]; linarith only [hv2, pow_le_pow_left₀ hs0.le hsv.le 2],
+        by linarith only [htt₁, sq_nonneg s]⟩
       (H.mapsTo_regularizedStage_Ioo t 0 v j.val hs)
   have hfv : f' ⟨last, hle, le_rfl⟩ = Subtype.val := funext hfx
   have hZ : ∀ Z : TangentSpace ThreeModel pU,
@@ -257,10 +262,11 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     exact mfderiv_subtype_val_apply (I := ThreeModel) U pU Z
   have hregG6 : Ioo ((t : ℝ) - (r / 2) ^ 2) (t : ℝ) ⊆
       (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
-    fun s hs => show s ∈ Ioo (a : ℝ) t₁ from ⟨by rw [ha]; nlinarith [hs.1], hs.2.trans htt₁⟩
+    fun s hs => show s ∈ Ioo (a : ℝ) t₁ from
+      ⟨by rw [ha]; nlinarith only [pow_pos hr 2, hs.1], hs.2.trans htt₁⟩
   have htreg : (t : ℝ) ∈
       (RealTimeInterval.closed a.val t₁ ((show (a : ℝ) ≤ t from hat).trans htt₁.le)).regular :=
-    show (t : ℝ) ∈ Ioo (a : ℝ) t₁ from ⟨by rw [ha]; nlinarith, htt₁⟩
+    show (t : ℝ) ∈ Ioo (a : ℝ) t₁ from ⟨by rw [ha]; linarith only [pow_pos hr 2], htt₁⟩
   have hcpt : IsCompact {y : U | riemannianEDistOf (S.base.metric t) pU y ≤
       ENNReal.ofReal (r / 2 / 2)} := by
     refine hK.of_isClosed_subset
@@ -272,7 +278,7 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
             riemannianEDistOf_le_restrictOpen _ U pU y
         _ = riemannianEDistOf (S.base.metric t) pU y := by rw [hSt]
         _ ≤ ENNReal.ofReal (r / 2 / 2) := hy
-        _ ≤ ENNReal.ofReal (r / 2) := ENNReal.ofReal_le_ofReal (by linarith)
+        _ ≤ ENNReal.ofReal (r / 2) := ENNReal.ofReal_le_ofReal (by linarith only [hr])
     have hmem : (y : (H.stageAt t).Carrier) ∈ Subtype.val '' K := by
       rw [hKimg]
       exact hd
@@ -282,14 +288,14 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
       riemannianEDistOf (S.base.metric t) pU y < ENNReal.ofReal (r / 2) →
         (r / 2) ^ 4 * FlowMetricBall.rmNormSq S τ y ≤ 1 := by
     intro τ hτ y _
-    have h := hRm τ ⟨by rw [ha]; nlinarith [hτ.1], hτ.2⟩ y
+    have h := hRm τ ⟨by rw [ha]; nlinarith only [pow_pos hr 2, hτ.1], hτ.2⟩ y
     have hn := Tensor0SBundle.normSq0S_nonneg (S.base.metric τ) y 4 (S.base.rm04 τ y)
     unfold FlowMetricBall.rmNormSq
     have he : (r / 2) ^ 4 * Tensor0SBundle.normSq0S (S.base.metric τ) y 4 (S.base.rm04 τ y) =
         (r ^ 4 * Tensor0SBundle.normSq0S (S.base.metric τ) y 4 (S.base.rm04 τ y)) / 16 := by
       ring
     rw [he]
-    linarith [mul_nonneg (pow_nonneg hr.le 4) hn]
+    linarith only [h, mul_nonneg (pow_nonneg hr.le 4) hn]
   have hfin : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
     rw [finrank_euclideanSpace_fin]
     norm_num
@@ -297,8 +303,8 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
   have hCv : C * v ^ 2 / 3 ≤ 9 := by
     have : C * v ^ 2 ≤ 9 := by
       rw [hCdef, hfin, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-      nlinarith
-    linarith
+      nlinarith only [hv2]
+    linarith only [this]
   set c : ℝ≥0∞ := ENNReal.ofReal ((4 * Real.pi) ^ (-(3 : ℝ) / 2) * Real.exp 9 / v ^ 3) with hc
   have hpt : ∀ q ∈ H.historyLExp hle t v (pU : (H.stageAt t).Carrier) '' (Subtype.val ⁻¹'
       (H.historyMinDomain hle t B v (pU : (H.stageAt t).Carrier) ∩
@@ -333,7 +339,9 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
           ← hmetric' j s hs]
         have hbound := scalar_abs_le_div_sq_of_rm_bound (S.base.metric (t - s ^ 2))
           (lRegularizedCurve S t pU Z s) hr.ne'
-          (hRm (t - s ^ 2) ⟨by rw [ha]; nlinarith, by nlinarith [sq_nonneg s]⟩ _)
+          (hRm (t - s ^ 2)
+            ⟨by rw [ha]; linarith only [hv2, pow_le_pow_left₀ hs0.le hsv.le 2],
+              by linarith only [sq_nonneg s]⟩ _)
         exact (abs_le.mp hbound).1
       · exact ENNReal.ofReal_le_ofReal (exp_density_exponent_le hv hCv)
     · exact himg.symm
@@ -345,8 +353,9 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
     fun s hs => show s ∈ Ioo (a : ℝ) t₁ from ⟨by rw [ha]; exact hs.1, hs.2.trans htt₁⟩
   have hvol8 := riemannianVolumeMeasure_le_exp_cube_mul_of_parabolic_rmNormSq_le hS hr hslab
     hreg8 MeasurableSet.univ (fun u hu y _ => hRm u ⟨by rw [ha]; exact hu.1, hu.2⟩ y)
-    (subset_refl univ) (s := (t : ℝ) - v ^ 2) ⟨by linarith, by linarith [sq_nonneg v]⟩
-    ⟨by linarith [sq_nonneg r], le_rfl⟩
+    (subset_refl univ) (s := (t : ℝ) - v ^ 2)
+    ⟨by linarith only [hv2], by linarith only [sq_nonneg v]⟩
+    ⟨by linarith only [sq_nonneg r], le_rfl⟩
   have hmet : ∀ (x : U) (w₁ w₂ : TangentSpace ThreeModel x),
       (S.base.metric ((t : ℝ) - v ^ 2)).inner x w₁ w₂ =
         (H.stageMetric first ((t : ℝ) - v ^ 2)).inner (f' ⟨first, le_rfl, hle⟩ x)
@@ -354,7 +363,8 @@ theorem exists_lintegral_image_historyMinDomain_core_le (R : ℝ) :
           (mfderiv ThreeModel ThreeModel (f' ⟨first, le_rfl, hle⟩) x w₂) := by
     intro x w₁ w₂
     rw [hSmetric ⟨first, haf, hle⟩ ((t : ℝ) - v ^ 2)
-      ⟨by rw [ha]; linarith, by linarith [sq_nonneg v]⟩ hlower, localPullMetric_inner]
+      ⟨by rw [ha]; linarith only [hv2], by linarith only [htt₁, sq_nonneg v]⟩ hlower,
+      localPullMetric_inner]
   have hiso := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
     (S.base.metric ((t : ℝ) - v ^ 2)) (H.stageMetric first ((t : ℝ) - v ^ 2))
     (f' ⟨first, le_rfl, hle⟩) (hf' _) (hinj' _) hmet MeasurableSet.univ

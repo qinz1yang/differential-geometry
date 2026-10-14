@@ -105,19 +105,18 @@ theorem Gaf02Chain.edge_height_EH_EDPE
         |mvfderiv 𝓘(ℝ, E3) Tq p W - mvfderiv 𝓘(ℝ, E3) t p W| < 50 * (c 2 + κ * Δ) := by
   intro κ t A Tq
   obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order_EDPE
-  obtain ⟨hnum, -⟩ := C.numbers
-  have hS0 : 0 < S 0 := (hnum 0).2.1
+  have hc2 : 0 < c 2 := lt_trans hc0 (lt_trans hc01 hc12)
   obtain ⟨hC100, hsd⟩ := C.edp01_GAF8 hcw hSΞ
   have hκ : 0 ≤ κ := by
     have : 0 ≤ 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) := by
-      linarith
+      linarith only [hC100]
     exact mul_nonneg this hΛ
   have hΛκ : Λ ≤ κ := by
     have h := mul_le_mul_of_nonneg_right hC100 hΛ
     change Λ ≤ 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ
-    linarith
+    linarith only [h, hΛ]
   have hrj := hρ j
   -- the normalized inputs at a band point
   have inputs : ∀ p ∈ ball j (100 * Δ * ρ j), |L.edge.coord j p| < 5 * Δ → 3 / 10 * Δ ≤ t p →
@@ -132,37 +131,38 @@ theorem Gaf02Chain.edge_height_EH_EDPE
     have hrp := hρ p
     have hsp := (C.scale_pos p).2
     have hq := scale_ratio_ball_EDPE L.toLocalChartPackets hΛ hp
-    have hz := edgeMarker_eq_one_EDPE L.toLocalChartPackets hΔ0 hj hp (by linarith) ht3
-      (by linarith)
+    have hz := edgeMarker_eq_one_EDPE L.toLocalChartPackets hΔ0 hj hp
+      (by linarith only [hη, hΔ0]) ht3 (by linarith only [ht5, hΔ0])
     have hAv := (C.heightAxis_value_EDPE p).1
     rw [hz, one_mul] at hAv
     have htp : t p = L.edge.smoothing p / ρ p := rfl
     have hFt : L.edge.smoothing p / ρ j / (ρ p / ρ j) = t p := by
       rw [htp]
-      field_simp
+      field_simp [hrj.ne', hrp.ne']
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, hFt⟩
     · have := (abs_le.mp hq).1
-      nlinarith
+      nlinarith only [this, hLΛ]
     · have h := (hsd p).2.1
       rw [← sub_div, abs_div, abs_of_pos hrj, div_le_iff₀ hrj]
       calc |C.scale p - ρ p| ≤ κ * ρ p := h
-        _ = κ * (ρ p / ρ j) * ρ j := by field_simp
+        _ = κ * (ρ p / ρ j) * ρ j := by field_simp [hrj.ne']
     · rw [← sub_div, abs_div, abs_of_pos hrj, div_lt_iff₀ hrj]
       calc |A p - L.edge.smoothing p| < c 2 * ρ p := hAv
-        _ = c 2 * (ρ p / ρ j) * ρ j := by field_simp
+        _ = c 2 * (ρ p / ρ j) * ρ j := by field_simp [hrj.ne']
     · rw [hFt, htp]
       exact div_nonneg (L.edge.smoothing_nonneg p) hrp.le
     · rw [hFt]
       exact ht5
     · change A p / ρ j / (C.scale p / ρ j) = A p / C.scale p
-      field_simp
+      field_simp [hrj.ne', hsp.ne']
   have hϑ' : κ * Δ < 1 / 1000000 := hϑ
-  refine ⟨by linarith, fun p hp hη ht3 ht5 => ?_, fun p hp hη ht3 ht5 W hW => ?_⟩
+  refine ⟨by linarith only [hc, hϑ'], fun p hp hη ht3 ht5 => ?_,
+    fun p hp hη ht3 ht5 W hW => ?_⟩
   · obtain ⟨hq, hS, hB, ht0, ht, hT, hFt⟩ := inputs p hp hη ht3 ht5
     have h := EdgeDisk.edgeHeight_quotient_value_lt hq hS hB ht0 ht hΔ hκ hϑ'
     rw [hT, hFt] at h
     have : 0 ≤ κ * Δ := mul_nonneg hκ hΔ0.le
-    linarith
+    linarith only [h, this, hc2]
   · obtain ⟨hq, hS, hB, ht0, ht, hT, hFt⟩ := inputs p hp hη ht3.le ht5
     have hrp := hρ p
     have hsp := (C.scale_pos p).2
@@ -170,20 +170,21 @@ theorem Gaf02Chain.edge_height_EH_EDPE
     obtain ⟨Hd, hHd, -, -, hband, -⟩ := C.final_derivative_EDPE
     have hgW : g.inner p W W = ρ j ^ 2 := by
       have hr2 : 0 < ρ j ^ 2 := by positivity
-      field_simp at hW
-      linarith
+      field_simp [hrj.ne'] at hW
+      linarith only [hW]
     have hsqrt : Real.sqrt (g.inner p W W) = ρ j := by rw [hgW, Real.sqrt_sq hrj.le]
     have hAd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) A p := (hAsm p).mdifferentiableAt (by simp)
     have hsd' : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) C.scale p :=
       (hssm p).mdifferentiableAt (by simp)
     have htd : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ t p :=
-      L.edge.contMDiffAt_height_of_collar hj hp (by linarith) (by linarith) (by linarith)
+      L.edge.contMDiffAt_height_of_collar hj hp (by linarith only [hη, hΔ0])
+        (by linarith only [ht3, hΔ0]) (by linarith only [ht5, hΔ0])
     have hρd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ρ p :=
       (L.contMDiff_scale p).mdifferentiableAt (by simp)
     have hFfun : L.edge.smoothing = fun y => t y * ρ y := funext fun y => by
       have := hρ y
       change L.edge.smoothing y = L.edge.smoothing y / ρ y * ρ y
-      field_simp
+      field_simp [(hρ y).ne']
     have hFd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) L.edge.smoothing p := by
       rw [hFfun]
       exact (htd.mdifferentiableAt (by simp)).mul hρd
@@ -204,12 +205,13 @@ theorem Gaf02Chain.edge_height_EH_EDPE
     have hjF : j ∈ L.edge.finite_centres.toFinset := (Set.Finite.mem_toFinset _).mpr hj
     have b3 : |mvfderiv 𝓘(ℝ, E3) A p W - mvfderiv 𝓘(ℝ, E3) L.edge.smoothing p W| ≤
         Hd * ρ j := by
-      have h := hband ⟨j, hjF⟩ p hp (by linarith) ht3 (by linarith) W
+      have h := hband ⟨j, hjF⟩ p hp (by linarith only [hη, hΔ0]) ht3
+        (by linarith only [ht5, hΔ0]) W
       rw [hsqrt] at h
       exact h
     have b4 : |mvfderiv 𝓘(ℝ, E3) L.edge.smoothing p W| ≤ (1 + ε) * ρ j := by
       have h := Geodesic.abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf g hmetric
-        (by linarith) L.edge.lipschitz_smoothing hFd W
+        (by linarith only [hε0]) L.edge.lipschitz_smoothing hFd W
       rw [hsqrt] at h
       exact h
     have k := EdgeDisk.edgeHeight_quotient_deriv_lt (V := ℝ)
@@ -226,12 +228,12 @@ theorem Gaf02Chain.edge_height_EH_EDPE
             (mvfderiv 𝓘(ℝ, E3) ρ p W / ρ j) =
           mvfderiv 𝓘(ℝ, E3) Tq p W - mvfderiv 𝓘(ℝ, E3) t p W := by
         rw [hdT, hdt]
-        field_simp
+        field_simp [hrj.ne', hrp.ne', hsp.ne']
         ring
       simp only [smul_eq_mul] at k
       rw [heq] at k
       have : 0 ≤ κ * Δ := mul_nonneg hκ hΔ0.le
-      linarith
+      linarith only [k, this, hc2]
     · rw [Real.norm_eq_abs, abs_div, abs_of_pos hrj, div_le_iff₀ hrj]
       exact b1
     · rw [Real.norm_eq_abs, abs_div, abs_of_pos hrj, div_le_iff₀ hrj]
@@ -239,7 +241,7 @@ theorem Gaf02Chain.edge_height_EH_EDPE
     · rw [Real.norm_eq_abs, ← sub_div, abs_div, abs_of_pos hrj, div_lt_iff₀ hrj]
       exact lt_of_le_of_lt b3 (mul_lt_mul_of_pos_right hHd hrj)
     · rw [Real.norm_eq_abs, abs_div, abs_of_pos hrj, div_lt_iff₀ hrj]
-      exact lt_of_le_of_lt b4 (mul_lt_mul_of_pos_right (by linarith) hrj)
+      exact lt_of_le_of_lt b4 (mul_lt_mul_of_pos_right (by linarith only [hε]) hrj)
 
 
 /-- A vector of `ℝ²` is bounded by the sum of its two coordinates. -/

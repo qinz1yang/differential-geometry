@@ -115,9 +115,9 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
     refine ⟨⟨by rw [hwY]; linarith, h0, h1, ?_⟩, ?_⟩
     · unfold wallTwo
       rw [hwY]
-      nlinarith
+      nlinarith only [hY1, sq_nonneg (w.re - 1 / 4)]
     · rw [one_tenth_lt_norm_iff, hwY]
-      nlinarith
+      nlinarith only [hY1, sq_nonneg (w.re - 1 / 4)]
   rcases le_or_gt (37 / 100) z.im with hzi | hzi
   · refine ⟨vSeg z.re z.im Y ∪ hSeg Y z.re (1 / 4),
       (isPreconnected_vSeg _ _ _).union _ (end_mem_vSeg _ _ _ hYz) (left_mem_hSeg _ _ _)
@@ -129,14 +129,14 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
         refine ⟨by linarith, by rw [hre]; exact hx0, by rw [hre]; exact hx1, ?_⟩
         unfold wallTwo
         rw [hre]
-        nlinarith
+        nlinarith only [hw, hy, h1]
       · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
         exact (htop w him (le_trans (le_min hx0 (by norm_num)) h1)
           (le_trans h2 (max_le hx1 (by norm_num)))).1
     · rintro w (hwv | hwh)
       · obtain ⟨hre, h1, h2⟩ := mem_vSeg hwv
         rw [one_tenth_lt_norm_iff, hre]
-        nlinarith
+        nlinarith only [hout, hzi, h1]
       · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
         exact (htop w him (le_trans (le_min hx0 (by norm_num)) h1)
           (le_trans h2 (max_le hx1 (by norm_num)))).2
@@ -156,12 +156,12 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
           refine ⟨by rw [him]; exact hy, h1, by linarith, ?_⟩
           unfold wallTwo
           rw [him]
-          nlinarith
+          nlinarith only [hw, h2, hzr]
         · obtain ⟨hre, h1, h2⟩ := mem_vSeg hwv
           refine ⟨by linarith, by rw [hre], by rw [hre]; norm_num, ?_⟩
           unfold wallTwo
           rw [hre]
-          nlinarith
+          nlinarith only [sq_nonneg w.im]
         · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
           exact (htop w him (le_trans (by norm_num) h1) (le_trans h2 (by norm_num))).1
       · rintro w (hwh | hwv | hwh)
@@ -169,10 +169,10 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
           rw [min_eq_right hx0] at h1
           rw [max_eq_left hx0] at h2
           rw [one_tenth_lt_norm_iff, him]
-          nlinarith
+          nlinarith only [hout, h2, hzr]
         · obtain ⟨hre, h1, h2⟩ := mem_vSeg hwv
           rw [one_tenth_lt_norm_iff, hre]
-          nlinarith
+          nlinarith only [sq_nonneg (w.im - 37 / 100)]
         · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
           exact (htop w him (le_trans (by norm_num) h1) (le_trans h2 (by norm_num))).2
     · refine ⟨hSeg z.im z.re (1 / 2) ∪ (vSeg (1 / 2) z.im Y ∪ hSeg Y (1 / 2) (1 / 4)), ?_,
@@ -190,12 +190,12 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
           refine ⟨by rw [him]; exact hy, by linarith, h2, ?_⟩
           unfold wallTwo
           rw [him]
-          nlinarith
+          nlinarith only [hw, h1, hzr]
         · obtain ⟨hre, h1, h2⟩ := mem_vSeg hwv
           refine ⟨by linarith, by rw [hre]; norm_num, by rw [hre], ?_⟩
           unfold wallTwo
           rw [hre]
-          nlinarith
+          nlinarith only [sq_nonneg w.im]
         · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
           exact (htop w him (le_trans (by norm_num) h1) (le_trans h2 (by norm_num))).1
       · rintro w (hwh | hwv | hwh)
@@ -203,10 +203,10 @@ theorem exists_isPreconnected_path_top {z : ℂ} (hz : z ∈ triangleSet)
           rw [min_eq_left hx1] at h1
           rw [max_eq_right hx1] at h2
           rw [one_tenth_lt_norm_iff, him]
-          nlinarith
+          nlinarith only [hout, h1, hzr]
         · obtain ⟨hre, h1, h2⟩ := mem_vSeg hwv
           rw [one_tenth_lt_norm_iff, hre]
-          nlinarith
+          nlinarith only [sq_nonneg (w.im - 37 / 100)]
         · obtain ⟨him, h1, h2⟩ := mem_hSeg hwh
           exact (htop w him (le_trans (by norm_num) h1) (le_trans h2 (by norm_num))).2
 

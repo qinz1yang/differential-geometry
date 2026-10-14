@@ -276,47 +276,62 @@ theorem riemannianEDistOf_completion_eq_BDRY1
     (fun z hz v => interiorInclusion_symm_isometric_of_eq_BDRY1 W g ĝ heq (h5 z hz) v v) hx' hy'
   rwa [hΦ, interiorInclusion_symm_val_BDRY1 W x, interiorInclusion_symm_val_BDRY1 W y] at h
 
+private theorem riemannianEDistOf_val_eq_of_mem_quarterBall_BDRY1
+    (x : W.pieceInterior ⊤) {s : ℝ}
+    (hsd : ENNReal.ofReal s ≤ distanceToBoundary W g x) {y z : W.pieceInterior ⊤}
+    (hy : y.val ∈ riemannianBallOf g x.val (s / 4))
+    (hz : z.val ∈ riemannianBallOf g x.val (s / 4)) :
+    riemannianEDistOf g y.val z.val = riemannianEDistOf (pieceInteriorMetric W g ⊤) y z := by
+  set Φ := (interiorInclusion_BDRY1 W).symm with hΦ
+  have hsource : riemannianBallOf g x.val s ⊆ Φ.source := fun w hw =>
+    mem_interiorInclusion_target_BDRY1 W (riemannianBallOf_subset_interior W g hsd hw)
+  have h := riemannianEDistOf_map_eq_of_isometricOn g (pieceInteriorMetric W g ⊤) Φ hsource
+    (fun w hw v => (interiorInclusion_symm_isometric_BDRY1 W g w (hsource hw) v v).symm)
+    hy hz
+  rw [hΦ, interiorInclusion_symm_val_BDRY1 W y, interiorInclusion_symm_val_BDRY1 W z] at h
+  exact h.symm
+
+private theorem riemannianEDistOf_val_le_of_local_BDRY1
+    [ConnectedSpace (W.pieceInterior ⊤)]
+    (gI : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
+    (hlocal : ∀ x : W.pieceInterior ⊤, ∃ U ∈ 𝓝 x, ∀ y z : W.pieceInterior ⊤,
+      y ∈ U → z ∈ U → riemannianEDistOf g y.val z.val ≤ riemannianEDistOf gI y z)
+    (a b : W.pieceInterior ⊤) :
+    riemannianEDistOf g a.val b.val ≤ riemannianEDistOf gI a b := by
+  have hloc : ∀ x : W.pieceInterior ⊤, ∃ U ∈ 𝓝 x, ∀ (a b : ℝ) (γ : ℝ → W.pieceInterior ⊤),
+      a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
+      riemannianCurveVariation gI γ a b ≠ ⊤ →
+      riemannianCurveVariation g (Subtype.val ∘ γ) a b ≤
+        (1 : ℝ≥0) * riemannianCurveVariation gI γ a b := by
+    intro x
+    obtain ⟨U, hU, hdist⟩ := hlocal x
+    refine ⟨U, hU, fun a b γ _ _ hγ _ => ?_⟩
+    rw [ENNReal.coe_one, one_mul]
+    unfold riemannianCurveVariation
+    refine iSup_mono fun p => Finset.sum_le_sum fun i _ => ?_
+    exact hdist _ _ (hγ (p.2.2.2 (i + 1))) (hγ (p.2.2.2 i))
+  have h := riemannianEDistOf_comp_le_of_local_riemannianCurveVariation
+    gI g Subtype.val 1 hloc a b
+  simpa only [ENNReal.coe_one, one_mul] using h
+
 /-- The inclusion `(W°, g°) → (W, g)` does not increase distances. -/
 theorem riemannianEDistOf_val_le_pieceInterior_BDRY1 [ConnectedSpace W.Carrier]
     (a b : W.pieceInterior ⊤) :
     riemannianEDistOf g a.val b.val ≤ riemannianEDistOf (pieceInteriorMetric W g ⊤) a b := by
   have := connectedSpace_pieceInterior_top_BDRY1 W
-  set Φ := (interiorInclusion_BDRY1 W).symm with hΦ
-  have hloc : ∀ x : W.pieceInterior ⊤, ∃ U ∈ 𝓝 x, ∀ (a b : ℝ) (γ : ℝ → W.pieceInterior ⊤),
-      a ≤ b → ContinuousOn γ (Icc a b) → MapsTo γ (Icc a b) U →
-      riemannianCurveVariation (pieceInteriorMetric W g ⊤) γ a b ≠ ⊤ →
-      riemannianCurveVariation g (Subtype.val ∘ γ) a b ≤
-        (1 : ℝ≥0) * riemannianCurveVariation (pieceInteriorMetric W g ⊤) γ a b := by
-    intro x
-    obtain ⟨s, hs, hsd⟩ := exists_pos_ofReal_le_distanceToBoundary_BDRY1 W g x
-    have hsource : riemannianBallOf g x.val s ⊆ Φ.source := fun z hz =>
-      mem_interiorInclusion_target_BDRY1 W (riemannianBallOf_subset_interior W g hsd hz)
-    have hdist : ∀ y z : W.pieceInterior ⊤, y.val ∈ riemannianBallOf g x.val (s / 4) →
-        z.val ∈ riemannianBallOf g x.val (s / 4) →
-        riemannianEDistOf g y.val z.val = riemannianEDistOf (pieceInteriorMetric W g ⊤) y z := by
-      intro y z hy hz
-      have h := riemannianEDistOf_map_eq_of_isometricOn g (pieceInteriorMetric W g ⊤) Φ hsource
-        (fun w hw v => (interiorInclusion_symm_isometric_BDRY1 W g w (hsource hw) v v).symm)
-        hy hz
-      rw [hΦ, interiorInclusion_symm_val_BDRY1 W y, interiorInclusion_symm_val_BDRY1 W z] at h
-      exact h.symm
-    have hU : IsOpen (Subtype.val ⁻¹' riemannianBallOf g x.val (s / 4) :
-        Set (W.pieceInterior ⊤)) :=
-      (isOpen_lt (continuous_riemannianEDist g x.val) continuous_const).preimage
-        continuous_subtype_val
-    have hxU : x ∈ (Subtype.val ⁻¹' riemannianBallOf g x.val (s / 4) :
-        Set (W.pieceInterior ⊤)) := by
-      change riemannianEDistOf g x.val x.val < ENNReal.ofReal (s / 4)
-      rw [riemannianEDistOf_self]
-      exact ENNReal.ofReal_pos.mpr (by linarith)
-    refine ⟨_, hU.mem_nhds hxU, fun a b γ _ _ hγ _ => ?_⟩
-    rw [ENNReal.coe_one, one_mul]
-    unfold riemannianCurveVariation
-    refine iSup_mono fun p => Finset.sum_le_sum fun i _ => le_of_eq ?_
-    exact hdist _ _ (hγ (p.2.2.2 (i + 1))) (hγ (p.2.2.2 i))
-  have h := riemannianEDistOf_comp_le_of_local_riemannianCurveVariation
-    (pieceInteriorMetric W g ⊤) g Subtype.val 1 hloc a b
-  simpa only [ENNReal.coe_one, one_mul] using h
+  refine riemannianEDistOf_val_le_of_local_BDRY1 W g (pieceInteriorMetric W g ⊤) ?_ a b
+  intro x
+  obtain ⟨s, hs, hsd⟩ := exists_pos_ofReal_le_distanceToBoundary_BDRY1 W g x
+  let U : Set (W.pieceInterior ⊤) := Subtype.val ⁻¹' riemannianBallOf g x.val (s / 4)
+  have hU : IsOpen U :=
+    (isOpen_lt (continuous_riemannianEDist g x.val) continuous_const).preimage
+      continuous_subtype_val
+  have hxU : x ∈ U := by
+    change riemannianEDistOf g x.val x.val < ENNReal.ofReal (s / 4)
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr (div_pos hs (by norm_num))
+  refine ⟨U, hU.mem_nhds hxU, fun y z hy hz => ?_⟩
+  exact (riemannianEDistOf_val_eq_of_mem_quarterBall_BDRY1 W g x hsd hy hz).le
 
 /-- **Global comparison.** For a metric `ĝ ≥ g°` on `W°`, the inclusion `(W°, ĝ) → (W, g)` does not
 increase distances. -/

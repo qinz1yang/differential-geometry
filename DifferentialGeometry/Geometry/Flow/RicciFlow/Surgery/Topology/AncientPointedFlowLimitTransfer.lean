@@ -1225,8 +1225,8 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
   set C2' := max C2 1 with hC2'_def
   have hC2' : 1 ≤ C2' := le_max_right _ _
   have hC2le : C2 ≤ C2' := le_max_left _ _
-  have ha : 0 < a := by linarith [le_max_right q 1]
-  have hqa : q < a / 4 := by linarith [le_max_left q 1]
+  have ha : 0 < a := by linarith only [hxq, le_max_right q 1]
+  have hqa : q < a / 4 := by linarith only [hxq, le_max_left q 1]
   obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hgs := hcomplete s hs
   obtain ⟨R, δ, ε, hR, hδ, hε, hεa, hcore⟩ :=
@@ -1249,7 +1249,7 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
     refine ⟨?_, hs⟩
     have : (k₂ : ℝ) ≤ k := by exact_mod_cast (le_max_right k₁ k₂).trans hk
     push_cast
-    linarith
+    linarith only [hk₂, this]
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   let seq : ∀ k, ℕ → SmoothRiemannianMetric I3 (V k) := fun k i =>
     if hi : N k ≤ ψ i then localPullMetric (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi)
@@ -1292,7 +1292,8 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
       filter_upwards [hwhole k hk] with i ⟨hi, hbound⟩
       rw [hseq_eq k i hi, metricScalarAt_localPull, metricScalarAt_localPull]
       exact hbound ⟨y, hyk⟩ hcomp
-    have h4 : C2' * a ≤ 4 * C2' * a := by nlinarith
+    have h4 : C2' * a ≤ 4 * C2' * a :=
+      mul_le_mul_of_nonneg_right (by linarith only [hC2']) ha.le
     exact hle.trans h4
   push Not at hwhole
   obtain ⟨k, hk, hfreq⟩ := hwhole
@@ -1332,21 +1333,22 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
     have h1 := himg.2 ⟨x, hxball, rfl⟩
     have hb : F.map (ψ i) P.basepoint = (X.obj (f (ψ i))).basepoint := F.basepoint_map (ψ i)
     rw [hb] at h1
-    exact riemannianClosedBallOf_mono _ _ (by linarith) h1
+    exact riemannianClosedBallOf_mono _ _ (by linarith only [hkr]) h1
   have hzpos : a / 2 < metricScalarAt (h k (f (ψ i)) s) (φ k (ψ i) hi xk) := by
     have h1 := hsc xk hxself
     rw [Real.dist_eq, hseq, metricScalarAt_localPull, metricScalarAt_restrictOpen] at h1
     have h2 := (abs_lt.mp h1).2
     have h3 : metricScalarAt (G s) x = a := rfl
-    linarith
-  have hzq : q < metricScalarAt (h k (f (ψ i)) s) (φ k (ψ i) hi xk) := by linarith
+    linarith only [h2, h3, hεa, ha]
+  have hzq : q < metricScalarAt (h k (f (ψ i)) s) (φ k (ψ i) hi xk) := by
+    linarith only [hzpos, hqa, ha]
   have halt := hWi s (hs_k k hk) hsE _ hzball hzq
   have hcases := hcore (G s) hgs (V k) (h k (f (ψ i)) s) (φ k (ψ i) hi) (hφ k (ψ i) hi)
     (hinj k (ψ i) hi) xk rfl (hball_k k hk)
     (fun y hy v => by
       have h1 := ((hq2 y hy v).1)
       rw [hseq] at h1
-      linarith)
+      linarith only [h1])
     (fun y hy r hr => by
       have h1 := hj y hy r hr
       rw [hseq] at h1
@@ -1364,7 +1366,8 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
       ((isPreconnected_connectedComponent.image _
         (hφ k (ψ i) hi).contMDiff.continuous.continuousOn).subset_connectedComponent
           ⟨xk, mem_connectedComponent, rfl⟩) ⟨y, hy, rfl⟩
-    have hz0 : 0 ≤ metricScalarAt (h k (f (ψ i)) s) (φ k (ψ i) hi xk) := by linarith
+    have hz0 : 0 ≤ metricScalarAt (h k (f (ψ i)) s) (φ k (ψ i) hi xk) :=
+      ((half_pos ha).trans hzpos).le
     exact (hdomb _ hy').trans (mul_le_mul_of_nonneg_right hC2le hz0)
 
 end PointedWitnessTransferMain

@@ -291,12 +291,15 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
       ε C1 C2 C1s C2s Cs τmin Cbirth Ctime Cgrad hε hstr analytic
       (K.stage (Fin.last K.eventCount)) (K.initialMetric (Fin.last K.eventCount))
   obtain ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew, QbirthNew, QallNew,
-    hDReserve, hAccuracyReserve, hOrderReserve, hRadiusReserve, hStrongNew,
+    hprepared⟩ := prepareNew (Bfuture - K.time (Fin.last K.eventCount)) hfuture
+  refine ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew,
+    QzeroNew, QbirthNew, QallNew, ?_⟩
+  obtain ⟨hDReserve, hAccuracyReserve, hOrderReserve, hRadiusReserve, hStrongNew,
     hfixedNew, hrcNew, hδNew, hρNew, hεNew, hεNew11, hκNewClass, hκNew,
     hqNew, hqsNew, hqsNewC, hQbirthNew, hQallNew, hQallNewPos,
-    hcapNew, hrecNew, newExtension, newControl⟩ :=
-    prepareNew (Bfuture - K.time (Fin.last K.eventCount)) hfuture
+    hcapNew, hrecNew, newExtension, newControl⟩ := hprepared
   obtain ⟨r, hr, hrR, hQallr⟩ := exists_canonical_radius_below hR hQallNewPos
+  refine ⟨r, ?_⟩
   obtain ⟨κJ, hκJ, make⟩ := exists_ready_two_overlap_geometric_extension_with_native_certificate
     certificate
     fixed recenter ε hε P g H IH pH recordsH hfixedH hrcH hcapH hcontrolH hwinH
@@ -306,21 +309,31 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
     c offset Aold hHhor hKB Bfuture hBfuture pNew δNew ρNew κNew r
     hfixedNew hrcNew hδNew hρNew hκNew hr hcapNew
     (fun V IV pV records hVB hclass => (newControl V IV pV records hVB hclass).1)
-  refine ⟨pNew, δNew, ρNew, εNew, κNewClass, κNew, qNew, qsNew,
-    QzeroNew, QbirthNew, QallNew, r, κJ,
-    hDReserve, hAccuracyReserve, hOrderReserve, hRadiusReserve, hStrongNew, hfixedNew, hrcNew,
-    hδNew, hρNew, hεNew, hεNew11, hκNewClass, hκNew, hqNew, hqsNew, hqsNewC,
-    hQzeroNew, hQbirthNew, hQallNew, hQallNewPos, hr, hrR, hQallr, hκJ,
-    hcapNew, hrecNew, zeroNew, newExtension, newControl, ?_⟩
+  refine ⟨κJ, ?_⟩
+  refine ⟨hDReserve, hAccuracyReserve, hOrderReserve, hRadiusReserve, hStrongNew, ?_⟩
+  refine ⟨hfixedNew, hrcNew, hδNew, hρNew, hεNew, hεNew11,
+    hκNewClass, hκNew, hqNew, ?_⟩
+  refine ⟨hqsNew, hqsNewC, hQzeroNew, hQbirthNew, hQallNew, hQallNewPos,
+    hr, hrR, hQallr, hκJ, ?_⟩
+  refine ⟨hcapNew, hrecNew, zeroNew, newExtension, newControl, ?_⟩
   intro δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
-  obtain ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
-    hDNew, hmNew, haccNew, Kplus, IKplus, AK, IoldK, joinedK,
-    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hIL, hLB, hKplusB, hJB,
+  obtain ⟨L, IL, pF, native, hfineData⟩ :=
+    make δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
+  refine ⟨L, IL, pF, native, ?_⟩
+  obtain ⟨hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
+    hDNew, hmNew, haccNew, hmake⟩ := hfineData
+  refine ⟨hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
+    hDNew, hmNew, haccNew, ?_⟩
+  dsimp only at hmake ⊢
+  obtain ⟨Kplus, IKplus, AK, IoldK, joinedK,
+    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hgeometry⟩ := hmake
+  refine ⟨Kplus, IKplus, AK, IoldK, joinedK,
+    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, ?_⟩
+  obtain ⟨hIL, hLB, hKplusB, hJB,
     hIKplus, hIJ, hcertificateL, hcontrolL, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
     hncL, hncKplus, hncJ, hfixedFine, hrcFine, haccFine, hradFine, horderFine,
     hfine, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ,
-    hOldK, hOldH, hTailK, hTailH, hsame⟩ :=
-    make δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
+    hOldK, hOldH, hTailK, hTailH, hsame⟩ := hgeometry
   have hLFuture : L.horizon ≤ Bfuture - K.time (Fin.last K.eventCount) :=
     hLB.trans_le (sub_le_sub_right hBfuture.le _)
   obtain ⟨_, hestL, hbirthL⟩ := newControl L IL _ _ hLFuture hclassNew
@@ -328,13 +341,13 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
     oldControl Kplus IKplus _ joinedK hKplusB.le hclassKplus
   have hqsBirthOld : qsOld ≤ QbirthOld :=
     (le_max_right qOld qsOld).trans ((le_max_right 1 (max qOld qsOld)).trans hQbirthOld)
-  refine ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
-    hDNew, hmNew, haccNew, Kplus, IKplus, AK, IoldK, joinedK,
-    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hIL, hLB, hKplusB, hJB,
-    hIKplus, hIJ, hcertificateL, hcontrolL, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
-    hncL, hncKplus, hncJ, hfixedFine, hrcFine, haccFine, hradFine, horderFine,
-    hfine, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ,
-    hOldK, hOldH, hTailK, hTailH, hsame, hestKplus, hbirthKplus, hestL, hbirthL, ?_⟩
+  refine ⟨hIL, hLB, hKplusB, hJB, hIKplus, hIJ, ?_⟩
+  refine ⟨hcertificateL, hcontrolL, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
+    hncL, hncKplus, hncJ, ?_⟩
+  refine ⟨hfixedFine, hrcFine, haccFine, hradFine, horderFine, hfine, ?_⟩
+  refine ⟨hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ,
+    hOldK, hOldH, hTailK, hTailH, hsame, ?_⟩
+  refine ⟨hestKplus, hbirthKplus, hestL, hbirthL, ?_⟩
   intro T hbuffer t hbt x hx
   exact exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_birth
     AK AJ hKhor hJhor hfinalKplus hfinalJ hestKplus hqsBirthOld hbirthKplus

@@ -86,45 +86,54 @@ theorem isPreconnected_upperDisc {S : Set ℂ} (hS : ∀ c ∈ S, c.im = 0 ∧ �
         have hnt : ‖(t : ℂ) * u‖ = t * ‖u‖ := by
           rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]
         have hlo : 5 / 2 ≤ t * ‖u‖ := by rwa [div_le_iff₀ hu0] at ht1
-        have hhi : t * ‖u‖ ≤ ‖u‖ := by nlinarith
-        refine ⟨by rw [hnt]; linarith, ?_, fun c hc => ?_⟩
+        have hhi : t * ‖u‖ ≤ ‖u‖ := by
+          calc t * ‖u‖ ≤ 1 * ‖u‖ := mul_le_mul_of_nonneg_right ht2 hu0.le
+            _ = ‖u‖ := one_mul _
+        refine ⟨by rw [hnt]; exact lt_of_le_of_lt hhi hn3, ?_, fun c hc => ?_⟩
         · simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
-          positivity
+          exact mul_pos ht0 him
         · have h2 := norm_sub_norm_le ((t : ℂ) * u) c
           rw [hnt] at h2
-          linarith [(hS c hc).2]
+          linarith only [hlo, h2, (hS c hc).2]
       · exact arcSet_subset hS hw
     · rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity)]
       field_simp
     · simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
       positivity
-  · have hre : |u.re| < 5 / 2 := by
-      have := Complex.abs_re_le_norm u
-      linarith
+  · have hre : |u.re| < 5 / 2 :=
+      lt_of_le_of_lt (Complex.abs_re_le_norm u) hsmall
     have hq : 0 < 25 / 4 - u.re ^ 2 := by
       have := sq_lt_sq' (abs_lt.1 hre).1 (abs_lt.1 hre).2
-      nlinarith
+      nlinarith only [this]
     set T := Real.sqrt (25 / 4 - u.re ^ 2)
     have hT2 : T ^ 2 = 25 / 4 - u.re ^ 2 := Real.sq_sqrt hq.le
     have hT0 : 0 < T := Real.sqrt_pos.2 hq
     have hnu : ‖u‖ ^ 2 = u.re ^ 2 + u.im ^ 2 := by
       rw [Complex.sq_norm, Complex.normSq_apply]
       ring
-    have hiT : u.im < T := by nlinarith
+    have hnsmall : ‖u‖ ^ 2 < (5 / 2 : ℝ) ^ 2 :=
+      (sq_lt_sq₀ (norm_nonneg u) (by norm_num)).2 hsmall
+    have hiT : u.im < T :=
+      (sq_lt_sq₀ him.le hT0.le).1 (by nlinarith only [hnu, hT2, hnsmall])
     let seg := (fun t : ℝ => (u.re : ℂ) + (t : ℂ) * I) '' Set.Icc u.im T
     have hend : (u.re : ℂ) + (T : ℂ) * I ∈ arcSet := by
       apply mem_arcSet
       · have : ‖(u.re : ℂ) + (T : ℂ) * I‖ ^ 2 = (5 / 2) ^ 2 := by
           rw [Complex.sq_norm, Complex.normSq_apply]
           simp
-          nlinarith
+          nlinarith only [hT2]
         exact (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).1 this
       · simpa using hT0
     refine ⟨seg ∪ arcSet, ?_, Or.inr hbase, Or.inl ⟨u.im, ⟨le_rfl, hiT.le⟩, ?_⟩,
       (isPreconnected_Icc.image _ (by fun_prop)).union _ ⟨T, ⟨hiT.le, le_rfl⟩, rfl⟩ hend
         isPreconnected_arcSet⟩
     · rintro w (⟨t, ⟨ht1, ht2⟩, rfl⟩ | hw)
-      · have hw2 : ∀ c : ℂ, ‖(u.re : ℂ) + (t : ℂ) * I - c‖ ^ 2 =
+      · have ht0 : 0 < t := lt_of_lt_of_le him ht1
+        have htsq_lo : u.im ^ 2 ≤ t ^ 2 := by
+          simpa only [pow_two] using mul_le_mul ht1 ht1 him.le ht0.le
+        have htsq_hi : t ^ 2 ≤ T ^ 2 := by
+          simpa only [pow_two] using mul_le_mul ht2 ht2 ht0.le hT0.le
+        have hw2 : ∀ c : ℂ, ‖(u.re : ℂ) + (t : ℂ) * I - c‖ ^ 2 =
             (u.re - c.re) ^ 2 + (t - c.im) ^ 2 := by
           intro c
           rw [Complex.sq_norm, Complex.normSq_apply]
@@ -138,18 +147,21 @@ theorem isPreconnected_upperDisc {S : Set ℂ} (hS : ∀ c ∈ S, c.im = 0 ∧ �
         refine ⟨?_, ?_, fun c hc => ?_⟩
         · have h0 := hw2 0
           simp only [Complex.zero_re, Complex.zero_im, sub_zero] at h0
-          have : ‖(u.re : ℂ) + (t : ℂ) * I‖ ^ 2 < 3 ^ 2 := by nlinarith
+          have : ‖(u.re : ℂ) + (t : ℂ) * I‖ ^ 2 < 3 ^ 2 := by
+            nlinarith only [h0, hT2, htsq_hi]
           exact (sq_lt_sq₀ (norm_nonneg _) (by norm_num)).1 this
         · simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re,
             Complex.I_re, Complex.I_im, mul_zero, mul_one, zero_add]
-          linarith
+          simpa only [add_zero] using ht0
         · obtain ⟨hci, -⟩ := hS c hc
           have h0 := hw2 c
           have h1 := hu2 c
           have h3 := hholes c hc
-          have h3' : (1 / 2) ^ 2 < ‖u - c‖ ^ 2 := by nlinarith [norm_nonneg (u - c)]
+          have h3' : (1 / 2) ^ 2 < ‖u - c‖ ^ 2 :=
+            (sq_lt_sq₀ (by norm_num) (norm_nonneg _)).2 h3
           rw [hci] at h0 h1
-          have : (1 / 2) ^ 2 < ‖(u.re : ℂ) + (t : ℂ) * I - c‖ ^ 2 := by nlinarith
+          have : (1 / 2) ^ 2 < ‖(u.re : ℂ) + (t : ℂ) * I - c‖ ^ 2 := by
+            nlinarith only [h0, h1, htsq_lo, h3']
           exact (sq_lt_sq₀ (by norm_num) (norm_nonneg _)).1 this
       · exact arcSet_subset hS hw
     · exact Complex.re_add_im u

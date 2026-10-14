@@ -138,26 +138,75 @@ theorem exists_physical_cost_upper_support_of_attained_action
   let basis : Module.Basis (Fin (Module.finrank ℝ ThreeSpace)) ℝ P :=
     Pi.basisFun ℝ (Fin (Module.finrank ℝ ThreeSpace))
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  obtain ⟨DT, ST, b, lowT, highT, alphaT, hST, hmetricT, _hb0, hbv, _hmb,
-      hlowT, hhighT, hregT, _hsmT, hgeoT, hcenterT, _hGermT, hvalueT, hvelocityT,
-      _hactionT, C, D, hCs, hsD, W, FC, SS, hold, hnew, _c0, _d0, _lift, hraw,
-      j, e, c, d, a0, hj0, _hjLast, _hjEvent, ha0, _ha0b, hcollar, _hstart, _hend,
-      _hpositive, lowS, highS, alphaS, hsurvivorData, hpieces⟩ :=
+  have hGeometryPacket :=
     H.exists_smooth_physical_collar_geometry_of_attained_action first last hle hv hupper hpast
       hscalar gamma hgammaAC hgammaInt hgammaNodes hmin hC1Atv hcross
-  choose _hw0 _hwv _hC _hD _hSource hSS hCross hmetricOld hmetricNew
-    _hmetricEvent _hc00 _hc0w _hwd0 _hd0v _hnewClip _holdClip hrawPhysical
-    _hACeta _hC1eta _hGeoeta _hProjNew _hProjOld _hInteta _hActioneta using hraw
-  rcases hsurvivorData with ⟨hmarginS, hregS, _hsmS, _hGermEta, hgeoS,
-    hcenterNew, hcenterOld, _hGermNew, _hGermOld, _hLagEta, _hIntS, _hActionS, _hWeightedS⟩
-  obtain ⟨aCut, haCut, haReserve, _haV, _hupperCut, hReceive⟩ :=
+  obtain ⟨DT, ST, b, lowT, highT, alphaT, hTailFacts⟩ := hGeometryPacket
+  have hST := hTailFacts.1
+  have hmetricT := hTailFacts.2.1
+  have hbv := hTailFacts.2.2.2.1
+  have hlowT := hTailFacts.2.2.2.2.2.1
+  have hhighT := hTailFacts.2.2.2.2.2.2.1
+  have hregT := hTailFacts.2.2.2.2.2.2.2.1
+  have hgeoT := hTailFacts.2.2.2.2.2.2.2.2.2.1
+  have hcenterT := hTailFacts.2.2.2.2.2.2.2.2.2.2.1
+  have hvalueT := hTailFacts.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hvelocityT := hTailFacts.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hCollarPacket := hTailFacts.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  clear hTailFacts
+  obtain ⟨C, D, hCs, hsD, W, FC, SS, hold, hnew, _c0, _d0, _lift,
+      hraw, hReservePacket⟩ := hCollarPacket
+  obtain ⟨j, e, c, d, a0, hReserveFacts⟩ := hReservePacket
+  have hj0 := hReserveFacts.1
+  have ha0 := hReserveFacts.2.2.2.1
+  have hcollar := hReserveFacts.2.2.2.2.2.1
+  have hSurvivorPacket := hReserveFacts.2.2.2.2.2.2.2.2.2
+  obtain ⟨lowS, highS, alphaS, hsurvivorData, hpieces⟩ := hSurvivorPacket
+  clear hReserveFacts
+  have hSS := fun i : E => (hraw i).2.2.2.2.2.1
+  have hCross := fun i : E => (hraw i).2.2.2.2.2.2.1
+  have hmetricOld := fun i : E => (hraw i).2.2.2.2.2.2.2.1
+  have hmetricNew := fun i : E => (hraw i).2.2.2.2.2.2.2.2.1
+  have hrawPhysical := fun i : E => (hraw i).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  clear hraw
+  have hmarginS := hsurvivorData.1
+  have hregS := hsurvivorData.2.1
+  have hgeoS := hsurvivorData.2.2.2.2.1
+  have hcenterNew := hsurvivorData.2.2.2.2.2.1
+  have hcenterOld := hsurvivorData.2.2.2.2.2.2.1
+  clear hsurvivorData
+  have hCostPacket :=
     H.exists_smooth_physical_collar_cost_support (P := P) first last hle hv hupper hpast
       B hscalar gamma hgammaInt hmin (rho := a0) (eta := etaError) ha0 hetaError
-  obtain ⟨lo, hi, s, hs, hs0, hsv, hsb, hsO, hsS, hlo, hhi, hjoin, hgap,
-      _hupperCut, hboundsCut, hprefixAC, DO, SO, alphaO, lowO, highO,
-      hordinaryData, hgeometry⟩ := hpieces aCut ⟨haCut, haReserve⟩
-  rcases hordinaryData with ⟨hSO, hmetricO, _hsmO, hGermO, hcenterO, hgeoO,
-    hmarginO, hregO, _hLagO, _hActionO, _hWeightedO⟩
+  obtain ⟨aCut, hCostFacts⟩ := hCostPacket
+  have haCut := hCostFacts.1
+  have haReserve := hCostFacts.2.1
+  have hReceive := hCostFacts.2.2.2.2
+  clear hCostFacts
+  have hPiecePacket := hpieces aCut ⟨haCut, haReserve⟩
+  obtain ⟨lo, hi, s, hPartitionFacts⟩ := hPiecePacket
+  have hs := hPartitionFacts.1
+  have hs0 := hPartitionFacts.2.1
+  have hsv := hPartitionFacts.2.2.1
+  have hsb := hPartitionFacts.2.2.2.1
+  have hsO := hPartitionFacts.2.2.2.2.1
+  have hsS := hPartitionFacts.2.2.2.2.2.1
+  have hlo := hPartitionFacts.2.2.2.2.2.2.1
+  have hhi := hPartitionFacts.2.2.2.2.2.2.2.1
+  have hjoin := hPartitionFacts.2.2.2.2.2.2.2.2.1
+  have hgap := hPartitionFacts.2.2.2.2.2.2.2.2.2.1
+  have hboundsCut := hPartitionFacts.2.2.2.2.2.2.2.2.2.2.2.1
+  have hprefixAC := hPartitionFacts.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hOrdinaryPacket := hPartitionFacts.2.2.2.2.2.2.2.2.2.2.2.2.2
+  clear hPartitionFacts
+  obtain ⟨DO, SO, alphaO, lowO, highO, hordinaryData, hgeometry⟩ := hOrdinaryPacket
+  have hSO := hordinaryData.1
+  have hmetricO := hordinaryData.2.1
+  have hcenterO := hordinaryData.2.2.2.2.1
+  have hgeoO := hordinaryData.2.2.2.2.2.1
+  have hmarginO := hordinaryData.2.2.2.2.2.2.1
+  have hregO := hordinaryData.2.2.2.2.2.2.2.1
+  clear hordinaryData
   let DS : E → RealTimeInterval := fun i =>
     RealTimeInterval.closed (C i) (D i) ((hCs i).trans (hsD i)).le
   let Tag := Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)
@@ -182,15 +231,33 @@ theorem exists_physical_cost_upper_support_of_attained_action
       (Sum.elim (fun k => highS (e k)) (fun _ => highT)) (Q.symm i)
   obtain ⟨hS, hsmFlat, hmarginFlat, hregFlat, hgeoFlat, Phi, hPhi, hcompat⟩ := hgeometry
   have hsPos : 0 < s 0 := by simpa only [hs0] using haCut
-  obtain ⟨_terminalBasis, Pframe, OmegaFrame, Bframe, f, _hBasisON, _hBasisSum,
-      hOmegaFrame, _hPSmooth, hAdapted, _hPfinal, _hPjoin, hONframe,
-      hLag, hHam, hregFrame, hP, hindexInt, hscalarJoin, hlagJoin,
-      hf, hcenter, hfield, hfirst, hjoins, hexp, hON⟩ :=
+  have hVariationPacket :=
     exists_compatible_joint_variation_of_smooth_geodesic_pieces
       (n := 2 * N + 1) S hS T alpha hsmFlat s hs hsPos lowFlat highFlat
       (fun i => (hmarginFlat i).1) (fun i => (hmarginFlat i).2) hregFlat hgeoFlat Phi
       (fun i => (hPhi i).1) (fun i => (hPhi i).2.1)
       (fun i => (hPhi i).2.2.2.1) (fun i => (hPhi i).2.2.2.2.1)
+  obtain ⟨_terminalBasis, Pframe, OmegaFrame, Bframe, f, hFramePacket⟩ := hVariationPacket
+  have hOmegaFrame := hFramePacket.2.2.1
+  have hAdapted := hFramePacket.2.2.2.2.1
+  have hONframe := hFramePacket.2.2.2.2.2.2.2.1
+  have hLag := hFramePacket.2.2.2.2.2.2.2.2.1
+  have hHam := hFramePacket.2.2.2.2.2.2.2.2.2.1
+  have hregFrame := hFramePacket.2.2.2.2.2.2.2.2.2.2.1
+  have hP := hFramePacket.2.2.2.2.2.2.2.2.2.2.2.1
+  have hindexInt := hFramePacket.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hscalarJoin := hFramePacket.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hlagJoin := hFramePacket.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hJointPacket := hFramePacket.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  clear hFramePacket
+  have hf := hJointPacket.1
+  have hcenter := hJointPacket.2.1
+  have hfield := hJointPacket.2.2.1
+  have hfirst := hJointPacket.2.2.2.1
+  have hjoins := hJointPacket.2.2.2.2.1
+  have hexp := hJointPacket.2.2.2.2.2.1
+  have hON := hJointPacket.2.2.2.2.2.2
+  clear hJointPacket
   let g := (Equiv.piCongrLeft' (fun k => P × ℝ → M0 k) Q).symm f
   let ordinary : (x : J) → P × ℝ → (H.stage x.val).Carrier :=
     (Equiv.piCongrLeft' (fun x : J => P × ℝ → (H.stage x.val).Carrier) j.symm).symm
@@ -397,7 +464,7 @@ theorem exists_physical_cost_upper_support_of_attained_action
     rw [hhi]
     exact ⟨isOpen_Ioo, isPreconnected_Ioo, ⟨hlowT, hbv.trans hhighT⟩,
       ⟨hlowT.trans hbv, hhighT⟩⟩
-  obtain ⟨Jclock, U, psi, F, hsupport, _hAction, hjets⟩ :=
+  have hReceivedPacket :=
     hReceive lo hi hbounds (by simpa only [hhi] using hbv)
       (by simpa only [hlo] using hprefixAC)
       W FC DO DS DT SO SS ST hold hnew j e s hs hs0 hOL hOR hSL hSR hTL hsv
@@ -423,9 +490,22 @@ theorem exists_physical_cost_upper_support_of_attained_action
       (fun i k l => hONframe i (s i.succ) (right_mem_Icc.mpr
         (hs.monotone i.castSucc_le_succ)) k l)
       hindexInt' hscalarJoin hlagJoin hfield' hvelocityT
-  obtain ⟨_hJ, _hvJ, _hJKT, _hJtimes, _hActionSmooth, hU, hqU, _hpsiSmooth,
-      hFSmooth, _hpsiCenter, hFvalue, hcostF, hsupportNear⟩ := hsupport
-  obtain ⟨hgradient, hclock, _htraceExact, htraceApprox, hphysicalSupport⟩ := hjets
+  obtain ⟨Jclock, U, psi, F, hReceivedFacts⟩ := hReceivedPacket
+  have hsupport := hReceivedFacts.1
+  have hjets := hReceivedFacts.2.2
+  clear hReceivedFacts
+  have hU := hsupport.2.2.2.2.2.1
+  have hqU := hsupport.2.2.2.2.2.2.1
+  have hFSmooth := hsupport.2.2.2.2.2.2.2.2.1
+  have hFvalue := hsupport.2.2.2.2.2.2.2.2.2.2.1
+  have hcostF := hsupport.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsupportNear := hsupport.2.2.2.2.2.2.2.2.2.2.2.2
+  clear hsupport
+  have hgradient := hjets.1
+  have hclock := hjets.2.1
+  have htraceApprox := hjets.2.2.2.1
+  have hphysicalSupport := hjets.2.2.2.2
+  clear hjets
   exact ⟨U, F, hU, hqU, hFSmooth, hFvalue, hcostF,
     (fun z hz => (hsupportNear z hz).2.2.2.2), hgradient, hclock, htraceApprox,
     hphysicalSupport⟩

@@ -215,6 +215,7 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrier
   obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := lpa02_uniform_joint_zero_witnesses_withCarrier g hmetric hα
     hstand K hK A hA hder hΛ hw hwc (ε := min (min εa ε₄) (1 / 64)) (δ' := min δa δ₄) (e := e)
     (T := T) hεpos (min_le_right _ _) (lt_min hδa hδ₄) he he1
+  clear hα hstand hA hder
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   filter_upwards [hW] with i hi ρ hρ hρc hρw
   rcases isEmpty_or_nonempty (X i) with hX | ⟨⟨p₀⟩⟩
@@ -235,8 +236,11 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrier
       fun c => (hX.false c).elim⟩
   have instConn_LPA02 : ConnectedSpace (X i) :=
     connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
-  choose s hsI hs N mN cN hMN G q hprop hconn hRiem hsecG hfour hseg C mC o hRCD hCp hcone Ns tNs
-    cNs hNs hhom u hbuf hKL hη hball hcases using fun p => hi p (ρ p) (hρ p) (hρw p)
+  choose s hsI hs hmodels using fun p => hi p (ρ p) (hρ p) (hρw p)
+  choose N mN cN hMN G q hprop hconn hRiem hsecG hfour hseg hcones using hmodels
+  choose C mC o hRCD hCp hcone hsmooth using hcones
+  choose Ns tNs cNs hNs hhom u hbuf hKL hη hball hcases using hsmooth
+  clear hi
   -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
@@ -251,12 +255,8 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrier
   have hclose : ∀ p x, |η p x - (r p)⁻¹ * dist x p| < e := by
     intro p x
     have h := (hηs p).2.2.1 x
-    have heq : |η p x - (r p)⁻¹ * dist x p| = |η p x - @Metric.infDist (X i)
-        ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace x {p}| := by
-      rw [@Metric.infDist_singleton (X i)
-        ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace]
-      rfl
-    rw [heq]
+    rw [@Metric.infDist_singleton (X i)
+      ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace] at h
     exact h
   -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)
@@ -268,10 +268,12 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrier
     (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some) (fun _ => δ) η r ρ hρc
     hρ hT ((mul_le_mul_of_nonneg_left (le_max_left _ _) (by norm_num)).trans hTΛ) hTV hlower
     hupper
+  clear hAl
   obtain ⟨hshell, hcover, hcoord, hend⟩ := himp fun j _ => ⟨hbuf j, (hmod j).2.2.1,
     (hmod j).2.2.2.1, (hmod j).2.2.2.2, hδδ'.trans_le (min_le_left _ _), hKL j, (hrad j).1,
     fun x y => ((hrad j).2 x y).trans (mul_le_mul_of_nonneg_right ((min_le_left _ _).trans (min_le_left _ _))
       (mul_nonneg (inv_nonneg.mpr (hr j).le) dist_nonneg))⟩
+  clear himp
   -- LPA06's zero cutoffs on the same selection
   obtain ⟨L, hL0, hcut, hcutdisj⟩ := selected_zero_cutoffs (I := I3) (g i) J r hr hdisj η O
     hεpos.le he1 (fun j _ => @LipschitzWith.continuous (X i) ℝ

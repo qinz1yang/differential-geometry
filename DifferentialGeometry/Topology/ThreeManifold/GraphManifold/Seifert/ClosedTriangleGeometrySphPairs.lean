@@ -449,6 +449,107 @@ theorem conj_rotOne_of_wallTwo {z : ℂ} (hT : z ∈ (𝒦).σ.triangle) (hw : (
   rw [hω]
   linear_combination (exp (-(((𝒦).σ.θ₁ : ℂ) * I))) * hreal.symm - conj R * hEE
 
+private theorem liftM_eq_liftP_of_wallZero {x x' : ModelCoordinates}
+    (hT : planeOf x ∈ (𝒦).σ.triangle) (h0' : planeOf x ≠ 0)
+    (h2 : planeOf x ≠ (𝒦).σ.vertexTwo) (hwi : (𝒦).σ.wallSide 0 (planeOf x) = 0)
+    (hpx' : planeOf x' = planeOf x) : (𝒦).liftM x' = (𝒦).liftP x' := by
+  have hV : planeOf x' ∈ (𝒦).D.V 0 := by
+    rw [hpx']; exact (𝒦).D.foldWall_diff_subset_V 0 ⟨⟨hT, hwi⟩, h0'⟩
+  have hre : ((𝒦).D.f (planeOf x')).re < -(3 / 2) := by
+    rw [hpx']; exact ((𝒦).D.re_f_wallZero ⟨hT, hwi⟩ h0' h2).2
+  have hsl : 1 + conj (𝒦).σ.vertexTwo * planeOf x' ∈ slitPlane := by
+    obtain ⟨r, hr0, -, hrz⟩ := (𝒦).σ.eq_real_of_wallZero hT hwi
+    rw [hpx', hrz, conj_vertexTwo_sph, CompactShape.vertexTwo_eq_real]
+    refine mem_slitPlane_iff.2 (Or.inl ?_)
+    simp only [add_re, one_re, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero]
+    have := (𝒦).σ.sideTanTwo_pos
+    positivity
+  exact (𝒦).liftM_eq_liftP hV hre hsl
+
+private theorem foldRel_TC_wallOne {x : ModelCoordinates}
+    (hT : planeOf x ∈ (𝒦).σ.triangle) (h0' : planeOf x ≠ 0)
+    (h1 : planeOf x ≠ (𝒦).σ.vertexOne) (hwi : (𝒦).σ.wallSide 1 (planeOf x) = 0) :
+    ∃ x₁ : ModelCoordinates, ℛ (hopfParam x) (hopfParam x₁) ∧
+      conj (planeOf x₁) = planeOf x := by
+  set z := planeOf x with hz
+  have hcov := L.cover ⟨hT, h0'⟩
+  simp only [mem_union] at hcov
+  have hr1 : (𝒦).σ.refl 1 z = z := (𝒦).σ.refl_eq_self (i := 1) (mem_univ _) hwi
+  have hS3 : conj (planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift x)) = z := by
+    rw [(𝒦).conj_planeOf_screwZero, ← hz, hr1]
+  have hre := ((𝒦).D.re_f_wallOne ⟨hT, hwi⟩ h0' h1).1
+  rcases hcov with ((hm | hd) | hd) | hd
+  · rcases hm with ((hm | hm) | hm) | hm
+    · exact absurd hwi (hm.2 1).ne'
+    · have := (L.patchZero_spec _ hm).2.1; linarith only [this, hre]
+    · exact ⟨_, foldRel_screwThree_patchOne C hc h3 hχ D L hm, hS3⟩
+    · have := (L.patchTwo_spec _ hm).2.2.1; linarith only [this, hre]
+  · exact ⟨_, foldRel_screwThree_discOne C hc h3 hχ D L hd, hS3⟩
+  · have hf2 := (L.f_of_mem_discTwo hd).2
+    have := L.re_apexTwo_lt hd
+    rw [← hf2] at this
+    linarith only [this, hre]
+  · exact ⟨_, foldRel_screwThree C hc h3 hχ D L hd, hS3⟩
+
+private theorem foldRel_TC_wallTwo {x : ModelCoordinates}
+    (hT : planeOf x ∈ (𝒦).σ.triangle) (h0' : planeOf x ≠ 0)
+    (h1 : planeOf x ≠ (𝒦).σ.vertexOne) (h2 : planeOf x ≠ (𝒦).σ.vertexTwo)
+    (hwi : (𝒦).σ.wallSide 2 (planeOf x) = 0) (him : ((𝒦).D.f (planeOf x)).im = 0) :
+    ∃ x₁ : ModelCoordinates, ℛ (hopfParam x) (hopfParam x₁) ∧
+      conj (planeOf x₁) = planeOf x := by
+  set z := planeOf x with hz
+  have hcov := L.cover ⟨hT, h0'⟩
+  simp only [mem_union] at hcov
+  have hV2 : z ∈ (𝒦).D.V 2 := (𝒦).D.foldWall_diff_subset_V 2 ⟨⟨hT, hwi⟩, h0'⟩
+  have hr2 : (𝒦).σ.refl 2 z = z :=
+    (𝒦).σ.refl_eq_self ((𝒦).D.V_subset_reflChart 2 hV2) hwi
+  obtain ⟨hre1, hre2⟩ := (𝒦).D.re_f_wallTwo ⟨hT, hwi⟩ h1 h2
+  have hS2 : conj (planeOf (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
+      ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) x)) = z := by
+    rw [screwTwoInv_mem_conjMain C hc h3 hχ D x, ← hz, hr2]
+  rcases hcov with ((hm | hd) | hd) | hd
+  · rcases hm with ((hm | hm) | hm) | hm
+    · exact absurd hwi (hm.2 2).ne'
+    · have := (L.patchZero_spec _ hm).2.1; linarith only [this, hre1]
+    · have := (L.patchOne_spec _ hm).2.1; linarith only [this, hre2]
+    · exact ⟨_, foldRel_screwTwoInv_patchTwo C hc h3 hχ D L hm, hS2⟩
+  · have hd1 := screwChart_mem_discOne C hc h3 hχ D L hd
+    refine ⟨_, (foldRel_screwOne C hc h3 hχ D L hd).trans
+      (foldRel_screwThree_discOne C hc h3 hχ D L hd1), ?_⟩
+    rw [(𝒦).conj_planeOf_screwZero]
+    have hp1 : planeOf (screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁)
+        (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁) x) = (𝒦).σ.refl 1 z := by
+      apply rotOne_injOn C hc h3 hχ D hd1.1 (L.refl_one_mem_discOne hd).1
+      rw [rotOne_screwChart_one C hc h3 hχ D L hd, rotOne_refl_one_sph (𝒦).hσ,
+        conj_rotOne_of_wallTwo C hc h3 hχ D hT hwi]
+    rw [hp1, refl_one_refl_one C hc h3 hχ D]
+  · have hx1 : planeOf (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
+        ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) x) ∈ L.discTwo := by
+      have := L.conj_mem_discTwo hd
+      rw [← hS2, conj_conj] at this
+      exact this
+    have hr := foldRel_screwTwo C hc h3 hχ D L hx1
+    have e1 : (2 * Real.pi / (𝒦).σ.p₂ : ℝ) = -(-2 * Real.pi / (𝒦).σ.p₂) := by ring
+    have e2 : ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂ : ℝ) = -(-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) := by ring
+    have hback : hopfParam (screwChart (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂)
+        (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
+          ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) x)) = hopfParam x := by
+      have hden1 := L.discTwo_den _ hd (2 * Real.pi / (𝒦).σ.p₂)
+      have hden2 := L.discTwo_den _ hx1 (-2 * Real.pi / (𝒦).σ.p₂)
+      rw [e1, e2] at hx1 hden2 ⊢
+      rw [e1] at hden1
+      refine hopfParam_screwChart_neg hd.1 ?_ hx1.1 ?_
+      · rw [planeOf_screwDiffeomorph, planeOf_centred]; exact hden1
+      · rw [planeOf_screwDiffeomorph, planeOf_centred]; exact hden2
+    rw [hback] at hr
+    exact ⟨_, hr.symm, hS2⟩
+  · have hn3 := L.norm_f_of_discThree hd h0'
+    have hreal : (𝒦).D.f z = (((𝒦).D.f z).re : ℂ) :=
+      Complex.ext (by simp) (by simp [him])
+    rw [hreal, Complex.norm_real, Real.norm_eq_abs] at hn3
+    have := abs_lt.2 ⟨hre1, hre2⟩
+    linarith only [this, hn3]
+
 theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
     (h0' : planeOf x ≠ 0) (h1 : planeOf x ≠ (𝒦).σ.vertexOne) (h2 : planeOf x ≠ (𝒦).σ.vertexTwo)
     (hT' : conj (planeOf x') ∈ (𝒦).σ.triangle) (h0'' : conj (planeOf x') ≠ 0)
@@ -487,94 +588,20 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
       h1' h2' ?_)
     rw [map_eq_of_foldRel C hc h3 hχ D L hr]
     exact h₀
-  have hcov := L.cover ⟨hT, h0'⟩
-  simp only [mem_union] at hcov
   fin_cases i
   · change (𝒦).σ.wallSide 0 z = 0 at hwi
     have hcz : conj z = z := Complex.conj_eq_iff_im.mpr hwi
     have hpx' : planeOf x' = z := by
       have := congrArg conj hx'z
       rwa [Complex.conj_conj, hcz] at this
-    have hV : planeOf x' ∈ (𝒦).D.V 0 := by
-      rw [hpx']; exact (𝒦).D.foldWall_diff_subset_V 0 ⟨⟨hT, hwi⟩, h0'⟩
-    have hre : ((𝒦).D.f (planeOf x')).re < -(3 / 2) := by
-      rw [hpx']; exact ((𝒦).D.re_f_wallZero ⟨hT, hwi⟩ h0' h2).2
-    have hsl : 1 + conj (𝒦).σ.vertexTwo * planeOf x' ∈ slitPlane := by
-      obtain ⟨r, hr0, -, hrz⟩ := (𝒦).σ.eq_real_of_wallZero hT hwi
-      rw [hpx', hrz, conj_vertexTwo_sph, CompactShape.vertexTwo_eq_real]
-      refine mem_slitPlane_iff.2 (Or.inl ?_)
-      simp only [add_re, one_re, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero]
-      have := (𝒦).σ.sideTanTwo_pos
-      positivity
-    rw [(𝒦).liftM_eq_liftP hV hre hsl] at hL
+    rw [liftM_eq_liftP_of_wallZero C hc h3 hχ D hT h0' h2 hwi hpx'] at hL
     exact foldRel_of_liftP_eq C hc h3 hχ D L hx hT h0' (hpx' ▸ hT) (hpx' ▸ h0') hL
   · change (𝒦).σ.wallSide 1 z = 0 at hwi
-    have hr1 : (𝒦).σ.refl 1 z = z := (𝒦).σ.refl_eq_self (i := 1) (mem_univ _) hwi
-    have hS3 : conj (planeOf (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift x)) = z := by
-      rw [(𝒦).conj_planeOf_screwZero, ← hz, hr1]
-    have hre := ((𝒦).D.re_f_wallOne ⟨hT, hwi⟩ h0' h1).1
-    rcases hcov with ((hm | hd) | hd) | hd
-    · rcases hm with ((hm | hm) | hm) | hm
-      · exact absurd hwi (hm.2 1).ne'
-      · have := (L.patchZero_spec _ hm).2.1; linarith only [this, hre]
-      · exact finish _ (foldRel_screwThree_patchOne C hc h3 hχ D L hm) hS3
-      · have := (L.patchTwo_spec _ hm).2.2.1; linarith only [this, hre]
-    · exact finish _ (foldRel_screwThree_discOne C hc h3 hχ D L hd) hS3
-    · have hf2 := (L.f_of_mem_discTwo hd).2
-      have := L.re_apexTwo_lt hd
-      rw [← hf2] at this
-      linarith only [this, hre]
-    · exact finish _ (foldRel_screwThree C hc h3 hχ D L hd) hS3
+    obtain ⟨x₁, hr, hp⟩ := foldRel_TC_wallOne C hc h3 hχ D L hT h0' h1 hwi
+    exact finish x₁ hr hp
   · change (𝒦).σ.wallSide 2 z = 0 at hwi
-    have hV2 : z ∈ (𝒦).D.V 2 := (𝒦).D.foldWall_diff_subset_V 2 ⟨⟨hT, hwi⟩, h0'⟩
-    have hr2 : (𝒦).σ.refl 2 z = z :=
-      (𝒦).σ.refl_eq_self ((𝒦).D.V_subset_reflChart 2 hV2) hwi
-    obtain ⟨hre1, hre2⟩ := (𝒦).D.re_f_wallTwo ⟨hT, hwi⟩ h1 h2
-    have hS2 : conj (planeOf (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
-        ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) x)) = z := by
-      rw [screwTwoInv_mem_conjMain C hc h3 hχ D x, ← hz, hr2]
-    rcases hcov with ((hm | hd) | hd) | hd
-    · rcases hm with ((hm | hm) | hm) | hm
-      · exact absurd hwi (hm.2 2).ne'
-      · have := (L.patchZero_spec _ hm).2.1; linarith only [this, hre1]
-      · have := (L.patchOne_spec _ hm).2.1; linarith only [this, hre2]
-      · exact finish _ (foldRel_screwTwoInv_patchTwo C hc h3 hχ D L hm) hS2
-    · have hd1 := screwChart_mem_discOne C hc h3 hχ D L hd
-      refine finish _ ((foldRel_screwOne C hc h3 hχ D L hd).trans
-        (foldRel_screwThree_discOne C hc h3 hχ D L hd1)) ?_
-      rw [(𝒦).conj_planeOf_screwZero]
-      have hp1 : planeOf (screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁)
-          (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁) x) = (𝒦).σ.refl 1 z := by
-        apply rotOne_injOn C hc h3 hχ D hd1.1 (L.refl_one_mem_discOne hd).1
-        rw [rotOne_screwChart_one C hc h3 hχ D L hd, rotOne_refl_one_sph (𝒦).hσ,
-          conj_rotOne_of_wallTwo C hc h3 hχ D hT hwi]
-      rw [hp1, refl_one_refl_one C hc h3 hχ D]
-    · have hx1 : planeOf (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
-          ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) x) ∈ L.discTwo := by
-        have := L.conj_mem_discTwo hd
-        rw [← hS2, conj_conj] at this
-        exact this
-      have hr := foldRel_screwTwo C hc h3 hχ D L hx1
-      have e1 : (2 * Real.pi / (𝒦).σ.p₂ : ℝ) = -(-2 * Real.pi / (𝒦).σ.p₂) := by ring
-      have e2 : ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂ : ℝ) = -(-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) := by ring
-      have hback : hopfParam (screwChart (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂)
-          (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) (screwChart (𝒦).σ.vertexTwo (2 * Real.pi / (𝒦).σ.p₂)
-            ((𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂) x)) = hopfParam x := by
-        have hden1 := L.discTwo_den _ hd (2 * Real.pi / (𝒦).σ.p₂)
-        have hden2 := L.discTwo_den _ hx1 (-2 * Real.pi / (𝒦).σ.p₂)
-        rw [e1, e2] at hx1 hden2 ⊢
-        rw [e1] at hden1
-        refine hopfParam_screwChart_neg hd.1 ?_ hx1.1 ?_
-        · rw [planeOf_screwDiffeomorph, planeOf_centred]; exact hden1
-        · rw [planeOf_screwDiffeomorph, planeOf_centred]; exact hden2
-      rw [hback] at hr
-      exact finish _ hr.symm hS2
-    · have hn3 := L.norm_f_of_discThree hd h0'
-      have hreal : (𝒦).D.f z = (((𝒦).D.f z).re : ℂ) :=
-        Complex.ext (by simp) (by simp [him])
-      rw [hreal, Complex.norm_real, Real.norm_eq_abs] at hn3
-      have := abs_lt.2 ⟨hre1, hre2⟩
-      linarith only [this, hn3]
+    obtain ⟨x₁, hr, hp⟩ := foldRel_TC_wallTwo C hc h3 hχ D L hT h0' h1 h2 hwi him
+    exact finish x₁ hr hp
 
 theorem sphFoldMap_regular {x : ModelCoordinates}
     (hx : (planeOf x ∈ (𝒦).σ.triangle ∧ planeOf x ≠ 0 ∧ planeOf x ≠ (𝒦).σ.vertexOne ∧

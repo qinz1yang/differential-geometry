@@ -79,9 +79,7 @@ theorem exists_rawFibreExcision
   obtain ⟨K, ι, ΓK, O, hK⟩ :=
     CircleFibration.exists_fibreExcisionWithBoundary G.cutCarrier φ h3
   obtain ⟨hι, hrange, hbij, hpositive, hΓKs, hΓKb, hΓK, hbK, hKrest⟩ := hK.2
-  have hOs := hKrest.2.1
-  have hO := hKrest.2.2.1
-  have hOt := hKrest.2.2.2
+  obtain ⟨_, hOs, hO, hOt⟩ := hKrest
   have ho := rawExcision_positive ι hbij hpositive
   obtain ⟨D, ⟨H⟩, hc, hm⟩ := G.exists_rawFibreComponents i β hβ φ hsource htarget
     htube.2.2.2.2 K ι hι hrange O hOs hO
@@ -92,7 +90,7 @@ theorem exists_rawFibreExcision
     intro p hp
     change ‖p.1.down‖ ≤ 1 at hp
     change ‖p.1.down‖ ≤ 2
-    linarith
+    exact le_trans hp (by norm_num)
   have hleft (j : Fin G.pairing.count) :
       (shrinkHalfCollar hδ (G.pairing.leftCollar j)).target ⊆ O.source := by
     rw [hOs]
@@ -105,30 +103,33 @@ theorem exists_rawFibreExcision
     exact fun h => haR j hx (hunit h)
   obtain ⟨L, η, ΓL, O_L, hLkind, hη, hLrange, hηbij, hηpositive, hΓLs, hΓLb, hΓL,
     hbL, hLrest⟩ := G.exists_rawFibreAmbient φ h3 hI
-  have hO_Ls := hLrest.2.1
-  have hO_L := hLrest.2.2.1
-  obtain ⟨ρ, hρ⟩ := hLrest.2.2.2.2 K ι hι.isEmbedding hrange
+  obtain ⟨_, hO_Ls, hO_L, _, hcomparison⟩ := hLrest
+  obtain ⟨ρ, hρ⟩ := hcomparison K ι hι.isEmbedding hrange
   have hηo := rawExcision_positive η hηbij hηpositive
-  let R := G.fibreExcisionRawPresentation i φ h3 hI hUi K ι hι hrange hbij ho
+  let R : RawGraphPresentation L := G.fibreExcisionRawPresentation i φ h3 hI hUi K ι hι hrange hbij ho
     ΓK hΓKs hΓKb hΓK hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR
     L η hη hηbij hηo ΓL hΓLs hΓLb hΓL hbL O_L hO_Ls hO_L ρ hρ
   have hcR : R.components.count = G.components.count := hc
   have hpR : R.pairing.count = G.pairing.count := rfl
   have heR : R.externalCount = 1 := rfl
-  refine ⟨φ, h3, hI, L, η, R, hUi, hLkind, hη, hLrange, hηbij, hηpositive,
-    hcR, hpR, heR, δ, hδ, hδ1, ?_, ?_, ?_, ?_, ?_⟩
-  · intro j
-    rfl
-  · intro j
-    rfl
-  · intro j
-    rfl
-  · intro j p hp
+  have hmatching (j : Fin G.pairing.count) :
+      R.pairing.matching (Fin.cast hpR.symm j) = G.pairing.matching j := rfl
+  have hleftPiece (j : Fin G.pairing.count) :
+      R.leftPiece (Fin.cast hpR.symm j) = Fin.cast hcR.symm (G.leftPiece j) := rfl
+  have hrightPiece (j : Fin G.pairing.count) :
+      R.rightPiece (Fin.cast hpR.symm j) = Fin.cast hcR.symm (G.rightPiece j) := rfl
+  have hseam (j : Fin G.pairing.count) (p : Torus × ℝ) (hp : p ∈ signedCollarSource) :
+      η (R.seam (Fin.cast hpR.symm j) p) = G.seam j (p.1, δ * p.2) := by
     change η (G.fibreRetainedSeam L O_L hδ j p) = G.seam j (p.1, δ * p.2)
     exact G.fibreRetainedSeam_ambient φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
       hO_Ls η hO_L j p hp
-  · intro p hp
+  have hexternal (p : Torus × EuclideanHalfSpace 1) (hp : p ∈ halfCollarSource) :
+      η (R.external.collar (Fin.cast heR.symm (0 : Fin 1)) p) =
+        G.transportRegularFibreTube φ h3 hI
+          (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2) := by
     change η (ΓL p) = _
     exact hΓL p hp
+  exact ⟨φ, h3, hI, L, η, R, hUi, hLkind, hη, hLrange, hηbij, hηpositive,
+    hcR, hpR, heR, δ, hδ, hδ1, hmatching, hleftPiece, hrightPiece, hseam, hexternal⟩
 
 end GC.GraphManifold.RawGraphPresentation

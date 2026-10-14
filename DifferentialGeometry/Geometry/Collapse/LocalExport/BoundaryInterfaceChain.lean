@@ -143,9 +143,7 @@ def map : BoundaryStageSlot_BIF D st Kj Ξ sg cw →
 theorem stageCloud_eq_empty_of_inactive (hc : Φ.stageCore st = ∅)
     (he : Φ.stageEnlargement st = ∅) :
     Φ.stageCloud st = ∅ ∧ Φ.stageCloudEnlarged st = ∅ := by
-  refine ⟨?_, ?_⟩
-  · simp [BoundaryInteriorSlots_BIF.stageCloud, hc]
-  · simp [BoundaryInteriorSlots_BIF.stageCloudEnlarged, he]
+  exact ⟨Set.image_eq_empty.mpr hc, Set.image_eq_empty.mpr he⟩
 
 end BoundaryStageSlot_BIF
 

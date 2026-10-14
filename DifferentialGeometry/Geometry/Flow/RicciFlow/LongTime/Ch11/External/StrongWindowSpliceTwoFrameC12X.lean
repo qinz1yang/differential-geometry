@@ -142,7 +142,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       t₀ - θ * r ^ 2 ≤ t₀ + τt / q - (S.scalar (t₀ + τt / q) (Ψ u))⁻¹ →
       Nonempty (StrongNeck S ε (Ψ u) (t₀ + τt / q)) := by
   obtain ⟨δ₂, hδ₂, p₂, hG⟩ := exists_strongNeck_of_cyl2_close_C12X.{u} hε hε11 hμ
-  have h1Θ : 0 < 1 - Θ := by linarith
+  have h1Θ : 0 < 1 - Θ := by linarith only [hΘ]
   set K : ℝ := (1 - Θ)⁻¹ with hKdef
   have hK0 : 0 < K := inv_pos.mpr h1Θ
   set η : ℝ := min (1 / 8) (δ₂ / (2 ^ p₂ * (4 * K + 8))) with hηdef
@@ -157,14 +157,14 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
     hscal hwin hreg hθd
   set t := t₀ + τt / q with htdef
   set R := S.scalar t (Ψ u) with hRdef
-  have h1τ : 0 < 1 - τt := by linarith [hτt.2]
-  have hinvτ1 : 1 ≤ (1 - τt)⁻¹ := one_le_inv₀ h1τ |>.mpr (by linarith [hτt.1])
-  have hinvτK : (1 - τt)⁻¹ ≤ K := inv_anti₀ h1Θ (by linarith [hτt.2])
+  have h1τ : 0 < 1 - τt := by linarith only [hτt.2, hΘ]
+  have hinvτ1 : 1 ≤ (1 - τt)⁻¹ := one_le_inv₀ h1τ |>.mpr (by linarith only [hτt.1])
+  have hinvτK : (1 - τt)⁻¹ ≤ K := inv_anti₀ h1Θ (by linarith only [hτt.2])
   set κ := q⁻¹ * R with hκdef
   have hsc := abs_le.mp hscal
-  have hκlo : 7 / 8 ≤ κ := by linarith [hsc.1]
-  have hκhi : κ ≤ K + 1 := by linarith [hsc.2]
-  have hκ : 0 < κ := by linarith
+  have hκlo : 7 / 8 ≤ κ := by linarith only [hsc.1, hinvτ1, hη8]
+  have hκhi : κ ≤ K + 1 := by linarith only [hsc.2, hinvτK, hη8]
+  have hκ : 0 < κ := by linarith only [hκlo]
   have hRq : R = κ * q := by rw [hκdef]; field_simp
   -- the stretch `λ = κ^{-1/2}`
   set lam : ℝ := (Real.sqrt κ)⁻¹ with hlamdef
@@ -177,7 +177,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
     rw [hlamdef, inv_le_comm₀ hsq (by norm_num)]
     rw [show (2 : ℝ)⁻¹ = Real.sqrt (1 / 4) by
       rw [show (1 / 4 : ℝ) = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]; norm_num]
-    exact Real.sqrt_le_sqrt (by linarith)
+    exact Real.sqrt_le_sqrt (by linarith only [hκlo])
   set uc : ℝ := ((u : neckBuffer δ) : NeckCylinder).2 with hucdef
   have hWA : ∀ z : spatialNeckBuffer ε, ∃ h : s16hAffine_C12X uc lam hlam z.val ∈ neckBuffer δ,
       (⟨s16hAffine_C12X uc lam hlam z.val, h⟩ : neckBuffer δ) ∈ W := by
@@ -187,7 +187,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
     change -ε⁻¹ - 1 < z.val.2 ∧ z.val.2 < ε⁻¹ + 1 at hz
     change |uc + lam * z.val.2 - uc| ≤ 2 * (ε⁻¹ + 1)
     rw [add_sub_cancel_left, abs_mul, abs_of_pos hlam0]
-    have hza : |z.val.2| ≤ ε⁻¹ + 1 := abs_le.mpr ⟨by linarith [hz.1], hz.2.le⟩
+    have hza : |z.val.2| ≤ ε⁻¹ + 1 := abs_le.mpr ⟨by linarith only [hz.1], hz.2.le⟩
     exact mul_le_mul hlam_le hza (abs_nonneg _) (by norm_num)
   have hbandA : ∀ x : spatialNeckBuffer ε,
       |((affineInto_C12X ε δ uc lam hlam W hWA x : neckBuffer δ) : NeckCylinder).2 - uc| ≤
@@ -197,7 +197,7 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
     change -ε⁻¹ - 1 < z.val.2 ∧ z.val.2 < ε⁻¹ + 1 at hz
     change |uc + lam * z.val.2 - uc| ≤ 2 * (ε⁻¹ + 1)
     rw [add_sub_cancel_left, abs_mul, abs_of_pos hlam0]
-    have hza : |z.val.2| ≤ ε⁻¹ + 1 := abs_le.mpr ⟨by linarith [hz.1], hz.2.le⟩
+    have hza : |z.val.2| ≤ ε⁻¹ + 1 := abs_le.mpr ⟨by linarith only [hz.1], hz.2.le⟩
     exact mul_le_mul hlam_le hza (abs_nonneg _) (by norm_num)
   let A := affineInto_C12X ε δ uc lam hlam W hWA
   have hAloc : IsLocalDiffeomorph SpatialNeckCylinderModel NeckCylinderModel ∞ A :=
@@ -229,14 +229,14 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
     rw [heq, abs_mul, abs_of_pos h1τ]
     have h1 : |(1 - τt)⁻¹ - κ| ≤ η := by rw [abs_sub_comm]; exact hscal
     calc (1 - τt) * |(1 - τt)⁻¹ - κ| ≤ 1 * |(1 - τt)⁻¹ - κ| :=
-          mul_le_mul_of_nonneg_right (by linarith [hτt.1]) (abs_nonneg _)
+          mul_le_mul_of_nonneg_right (by linarith only [hτt.1]) (abs_nonneg _)
       _ ≤ η := by rw [one_mul]; exact h1
   have hfac : ∀ κ' : ℝ, 1 / 2 ≤ κ' → ∀ m ≤ p₂, Real.sqrt (κ'⁻¹ ^ m) * η < δ₂ := by
     intro κ' hκ' m hm
-    have hκ'0 : 0 < κ' := by linarith
+    have hκ'0 : 0 < κ' := by linarith only [hκ']
     have hinv : κ'⁻¹ ≤ 2 := by
       rw [inv_le_comm₀ hκ'0 (by norm_num)]
-      linarith
+      linarith only [hκ']
     have hpow : κ'⁻¹ ^ m ≤ 2 ^ p₂ :=
       (pow_le_pow_left₀ (inv_nonneg.mpr hκ'0.le) hinv m).trans
         (pow_le_pow_right₀ (by norm_num) hm)
@@ -244,13 +244,13 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
     have hsqrt : Real.sqrt (κ'⁻¹ ^ m) ≤ 2 ^ p₂ := by
       rw [Real.sqrt_le_left (by positivity)]
       calc κ'⁻¹ ^ m ≤ 2 ^ p₂ := hpow
-        _ ≤ (2 ^ p₂) ^ 2 := by nlinarith [h2p]
+        _ ≤ (2 ^ p₂) ^ 2 := by nlinarith only [h2p]
     have hpos : 0 < 2 ^ p₂ * (4 * K + 8) := by positivity
     calc Real.sqrt (κ'⁻¹ ^ m) * η ≤ 2 ^ p₂ * η := mul_le_mul_of_nonneg_right hsqrt hη.le
       _ < η * (2 ^ p₂ * (4 * K + 8)) := by
           have h2 : (0 : ℝ) < 2 ^ p₂ * η := by positivity
-          have h3 : (0 : ℝ) < 4 * K + 7 := by linarith
-          nlinarith [mul_pos h2 h3]
+          have h3 : (0 : ℝ) < 4 * K + 7 := by linarith only [hK0]
+          nlinarith only [mul_pos h2 h3]
       _ ≤ δ₂ := hηδ
   let e : ℝ → ℝ := fun s => if t + s / R < t₀ then 1 - κ * (1 - τt) - κ * (q * r ^ 2 - 1)
     else 1 - κ * (1 - τt)
@@ -271,14 +271,14 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       have hr2 : 0 < r ^ 2 := pow_pos hr 2
       have hsR : -R⁻¹ ≤ s / R := by
         rw [div_eq_mul_inv]
-        nlinarith [hs.1, inv_pos.mpr hR0]
+        nlinarith only [hs.1, inv_pos.mpr hR0]
       have hv : v ∈ Icc (-θ) 0 := by
         constructor
         · rw [hvdef, le_div_iff₀ hr2]
-          linarith [hθd, hsR]
+          linarith only [hθd, hsR, htdef, hRdef]
         · rw [hvdef]
-          exact (div_neg_of_neg_of_pos (by linarith) hr2).le
-      have hv1 : v < 1 := by linarith [hv.2]
+          exact (div_neg_of_neg_of_pos (by linarith only [hp]) hr2).le
+      have hv1 : v < 1 := by linarith only [hv.2]
       have hT' : t + s / R = t₀ + r ^ 2 * v := by
         rw [hvdef]
         field_simp
@@ -291,8 +291,8 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       have hid := strongNeckNormalizedMetric_eq_affine_C12X S Ψ hΨ f hf (fun _ => rfl) (Ψ u) t
         hQ (inv_pos.mpr hr2) hκf hRκ hT'
       have hσ' : 1 - κf * (1 - v) < 1 := by
-        have h := mul_pos hκf (show (0 : ℝ) < 1 - v by linarith [hv.2])
-        linarith
+        have h := mul_pos hκf (show (0 : ℝ) < 1 - v by linarith only [hv.2])
+        linarith only [h]
       have hc' : 0 < κf * lam ^ 2 := by positivity
       have hcyl := localPull_affine_cylFam_C12X (hW := hWA) hκf hv1 hσ' hc'
       have hse : s + e s = 1 - κf * (1 - v) := by
@@ -307,12 +307,12 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
         rw [this, hlam2, mul_one]
       rw [hse, hcs]
       have hκfge : 1 / 2 ≤ κf := by
-        have hq2 : 7 / 8 ≤ q * r ^ 2 := by linarith [(abs_le.mp hqr).1, hη8]
+        have hq2 : 7 / 8 ≤ q * r ^ 2 := by linarith only [(abs_le.mp hqr).1, hη8]
         have hprod : (7 / 8 : ℝ) * (7 / 8) ≤ κ * (q * r ^ 2) :=
           mul_le_mul hκlo hq2 (by norm_num) hκ.le
         have heqκ : κf = κ * (q * r ^ 2) := by rw [hκfdef, hRq]; ring
         rw [heqκ]
-        linarith
+        linarith only [hprod]
       have hcl := s16h_frame_close (hW := hWA) _ _ hκf _ _ hid hcyl.symm m x
         (hpre v hv m (hm.trans le_rfl) (A x) (hbandA x))
       exact hcl.trans_lt (hfac κf hκfge m hm)
@@ -322,15 +322,15 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       have hτ : τ ∈ Icc 0 τt := by
         constructor
         · rw [hτdef]
-          exact mul_nonneg hq.le (by linarith)
+          exact mul_nonneg hq.le (by linarith only [hp])
         · rw [hτdef, htdef]
           have : q * (t₀ + τt / q + s / R - t₀) = τt + q * (s / R) := by
             field_simp
             ring
           rw [this]
           have hneg : q * (s / R) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq.le hsR0
-          linarith
-      have hτ1 : τ < 1 := by linarith [hτ.2, hτt.2]
+          linarith only [hneg]
+      have hτ1 : τ < 1 := by linarith only [hτ.2, hτt.2, hΘ]
       have hT' : t + s / R = t₀ + τ / q := by
         rw [hτdef]
         field_simp
@@ -338,8 +338,8 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       have hid := strongNeckNormalizedMetric_eq_affine_C12X S Ψ hΨ f hf (fun _ => rfl) (Ψ u) t
         hQ hq hκ hRq hT'
       have hσ' : 1 - κ * (1 - τ) < 1 := by
-        have h := mul_pos hκ (show (0 : ℝ) < 1 - τ by linarith)
-        linarith
+        have h := mul_pos hκ (show (0 : ℝ) < 1 - τ by linarith only [hτ1])
+        linarith only [h]
       have hc' : 0 < κ * lam ^ 2 := by positivity
       have hcyl := localPull_affine_cylFam_C12X (hW := hWA) hκ hτ1 hσ' hc'
       have hse : s + e s = 1 - κ * (1 - τ) := by
@@ -353,6 +353,6 @@ theorem exists_strongNeck_of_two_frames_C12X {ε μ Θ : ℝ} (hε : 0 < ε) (h�
       rw [hse, hcs]
       have hcl := s16h_frame_close (hW := hWA) _ _ hκ _ _ hid hcyl.symm m x
         (hpost τ hτ m (hm.trans le_rfl) (A x) (hbandA x))
-      exact hcl.trans_lt (hfac κ (by linarith) m hm)
+      exact hcl.trans_lt (hfac κ (by linarith only [hκlo]) m hm)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

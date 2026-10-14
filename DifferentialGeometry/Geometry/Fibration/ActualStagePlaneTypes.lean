@@ -515,11 +515,18 @@ theorem EdgeStagePlanes_PLN.to_edge_test_pp (A : EdgeStagePlanes_PLN P Γ sg eg)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
-  by
-    refine ⟨A.plane, A.dimension, A.cloudy, ?_, A.small_pp⟩
-    intro x hx
-    exact ⟨(A.ref ⟨x, hx⟩).1, (Set.Finite.mem_toFinset _).mp (A.ref ⟨x, hx⟩).2,
-      A.normal x hx⟩
+  let hnormal :
+      ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1, ∃ i ∈ P.edge.centres,
+        ∀ q : X,
+          cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) q = x →
+          egpNormalSpec_PLN P eg (A.plane x) i q :=
+    fun x hx =>
+      let i := A.ref ⟨x, hx⟩
+      Exists.intro i.1 (And.intro
+        ((Set.Finite.mem_toFinset P.toLocalChartFamily.edge.finite_centres).mp i.2)
+        (A.normal x hx))
+  Exists.intro A.plane
+    (And.intro A.dimension (And.intro A.cloudy (And.intro hnormal A.small_pp)))
 
 /-- **Forgetful exit to the present slim test** (`fc27_slim_test_pp_GAF4`'s conclusion, witness
 `A.plane`, rank reference `A.ref x`). -/

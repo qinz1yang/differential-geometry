@@ -166,7 +166,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
       prism (b x, σ * (c * μ x)) ∉ P ∧ (prism (b x, σ * (c * μ x)) ∈ V ↔ ε = -1) := by
     intro x hx hμ
     refine hfree x hx (c * μ x) ⟨mul_pos hc hμ, ?_⟩
-    nlinarith [mul_le_mul_of_nonneg_left (hμ01 x hx).2 hc.le]
+    linarith only [hc, mul_le_mul_of_nonneg_left (hμ01 x hx).2 hc.le]
   have hLC : ∀ y ∈ L, y ∈ Tm ∨ y ∈ P → y ∈ C := by
     rintro _ ⟨x, hx, rfl⟩ hy
     change prism (b x, σ * (c * μ x)) ∈ C
@@ -235,7 +235,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
       (Epl ×ˢ Icc (-1 : ℝ) 1) (Δ ×ˢ Icc (-1 : ℝ) 1) := by
     rintro ⟨x, t⟩ ⟨hx, ht⟩
     refine ⟨hbm hx, ?_⟩
-    rcases hσ with h | h <;> rw [h] <;> constructor <;> linarith [ht.1, ht.2]
+    rcases hσ with h | h <;> rw [h] <;> constructor <;> linarith only [ht.1, ht.2]
   have hGc : ContinuousOn G (Epl ×ˢ Icc (-1 : ℝ) 1) :=
     hPrc.comp ((hbc.comp continuous_fst.continuousOn fun w hw => hw.1).prodMk
       (continuous_const.mul continuous_snd).continuousOn) hGmaps
@@ -251,14 +251,14 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
   set K₀ : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
     (interior Epl ×ˢ Ioi (0 : ℝ)) ∩ (fun z => c * μ z.1 - z.2) ⁻¹' Ioi 0 with hK₀def
   have hKsub : K ⊆ Epl ×ˢ Icc (-1 : ℝ) 1 := fun z hz =>
-    ⟨hz.1.1, by linarith [hz.1.2.1], hz.1.2.2⟩
+    ⟨hz.1.1, by linarith only [hz.1.2.1], hz.1.2.2⟩
   have hK₀K : K₀ ⊆ K := by
     rintro z ⟨⟨hz1, hz2⟩, hz3⟩
     have hz2' : 0 < z.2 := hz2
     have hz3' : 0 < c * μ z.1 - z.2 := hz3
     have hμ1 := (hμ01 z.1 (interior_subset hz1)).2
-    refine ⟨⟨interior_subset hz1, hz2'.le, ?_⟩, show 0 ≤ c * μ z.1 - z.2 by linarith⟩
-    nlinarith [mul_le_mul_of_nonneg_left hμ1 hc.le]
+    refine ⟨⟨interior_subset hz1, hz2'.le, ?_⟩, show 0 ≤ c * μ z.1 - z.2 from hz3'.le⟩
+    linarith only [hz3', hc1, mul_le_mul_of_nonneg_left hμ1 hc.le]
   have hfμ : ContinuousOn (fun z : EuclideanSpace ℝ (Fin 2) × ℝ => c * μ z.1 - z.2)
       (Epl ×ˢ univ) :=
     (continuousOn_const.mul (hμc.comp continuous_fst.continuousOn fun w hw => hw.1)).sub
@@ -296,7 +296,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
           by_contra hne
           exact hnot ⟨⟨hxi, ht⟩, show 0 < c * μ x - t by
             rcases (sub_nonneg.mp ht1).lt_or_eq with h | h
-            · linarith
+            · exact sub_pos.mpr h
             · exact absurd h hne⟩
         exact Or.inr ⟨x, hx, by rw [htc]⟩
       · rw [← ht, hG0 x hx]
@@ -305,7 +305,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
       have ht' : t = 0 := by
         have := hμfr x hxf
         rw [this, mul_zero] at ht1
-        linarith
+        linarith only [ht0, ht1]
       rw [ht', hG0 x hx]
       exact Or.inl (hβBh x hx)
   have hBhL : (D ∪ Ah) ∩ L = C := by
@@ -327,8 +327,8 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
   obtain ⟨x₀, hx₀⟩ := IsPLBall.interior_nonempty (n := 1) ⟨f, hf⟩
   have hμx₀ := hμpos x₀ hx₀
   have hK₀ne : (x₀, c * μ x₀ / 2) ∈ K₀ :=
-    ⟨⟨hx₀, show (0 : ℝ) < c * μ x₀ / 2 by have := mul_pos hc hμx₀; linarith⟩,
-      show (0 : ℝ) < c * μ x₀ - c * μ x₀ / 2 by have := mul_pos hc hμx₀; linarith⟩
+    ⟨⟨hx₀, show (0 : ℝ) < c * μ x₀ / 2 by have := mul_pos hc hμx₀; linarith only [this]⟩,
+      show (0 : ℝ) < c * μ x₀ - c * μ x₀ / 2 by have := mul_pos hc hμx₀; linarith only [this]⟩
   have hSlT : Sl ⊆ T := by
     refine hSl.subset_of_disjoint_interior_frontier hTc.isClosed
       (disjoint_interior_frontier.mono_right (hfrT.trans hSlf.symm.subset)) ?_
@@ -340,8 +340,8 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
   have hGfree : ∀ z ∈ K, 0 < z.2 → G z ∉ Tm ∧ G z ∉ P ∧ (G z ∈ V ↔ ε = -1) := by
     rintro ⟨x, t⟩ hz ht
     have hμ1 := (hμ01 x hz.1.1).2
-    have ht1 : t ≤ c * μ x := by linarith [show 0 ≤ c * μ x - t from hz.2]
-    exact hfree x hz.1.1 t ⟨ht, by nlinarith [mul_le_mul_of_nonneg_left hμ1 hc.le]⟩
+    have ht1 : t ≤ c * μ x := sub_nonneg.mp hz.2
+    exact hfree x hz.1.1 t ⟨ht, by linarith only [ht1, hc, mul_le_mul_of_nonneg_left hμ1 hc.le]⟩
   have hTP : T ∩ P = Ah := by
     apply Subset.antisymm
     · rintro _ ⟨⟨⟨x, t⟩, hz, rfl⟩, hyP⟩
@@ -388,17 +388,17 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
   set R₀ : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
     (interior Epl ×ˢ Ioi (0 : ℝ)) ∩ (fun z => 2 * (c * μ z.1) - z.2) ⁻¹' Ioi 0 with hR₀def
   have hcμle : ∀ x ∈ Epl, c * μ x ≤ c := fun x hx => by
-    nlinarith [mul_le_mul_of_nonneg_left (hμ01 x hx).2 hc.le]
+    linarith only [hc, mul_le_mul_of_nonneg_left (hμ01 x hx).2 hc.le]
   have hcμ0 : ∀ x ∈ Epl, 0 ≤ c * μ x := fun x hx => mul_nonneg hc.le (hμ01 x hx).1
   have hK₂sub : K₂ ⊆ Epl ×ˢ Icc (-1 : ℝ) 1 := fun z hz =>
-    ⟨hz.1.1, by linarith [hz.1.2.1], hz.1.2.2⟩
+    ⟨hz.1.1, by linarith only [hz.1.2.1], hz.1.2.2⟩
   have hR₀K₂ : R₀ ⊆ K₂ := by
     rintro z ⟨⟨hz1, hz2⟩, hz3⟩
     have hz2' : 0 < z.2 := hz2
     have hz3' : 0 < 2 * (c * μ z.1) - z.2 := hz3
     have := hcμle z.1 (interior_subset hz1)
-    exact ⟨⟨interior_subset hz1, hz2'.le, by linarith⟩,
-      show 0 ≤ 2 * (c * μ z.1) - z.2 by linarith⟩
+    exact ⟨⟨interior_subset hz1, hz2'.le, by linarith only [hz3', this, hc1]⟩,
+      show 0 ≤ 2 * (c * μ z.1) - z.2 from hz3'.le⟩
   have hfμ2 : ContinuousOn (fun z : EuclideanSpace ℝ (Fin 2) × ℝ => 2 * (c * μ z.1) - z.2)
       (Epl ×ˢ univ) :=
     (continuousOn_const.mul (continuousOn_const.mul
@@ -420,8 +420,8 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
     rintro _ ⟨z, hz, rfl⟩
     exact hGO z (hK₂sub (hR₀K₂ hz))
   have hLrK₂ : ∀ x ∈ Epl, (x, 2 * (c * μ x)) ∈ K₂ := fun x hx =>
-    ⟨⟨hx, by linarith [hcμ0 x hx], by linarith [hcμle x hx]⟩,
-      show (0 : ℝ) ≤ 2 * (c * μ x) - 2 * (c * μ x) by linarith⟩
+    ⟨⟨hx, by linarith only [hcμ0 x hx], by linarith only [hcμle x hx, hc1]⟩,
+      show (0 : ℝ) ≤ 2 * (c * μ x) - 2 * (c * μ x) from sub_nonneg.mpr le_rfl⟩
   have hLrO : Lr ⊆ O := by
     rintro _ ⟨x, hx, rfl⟩
     exact hGO _ (hK₂sub (hLrK₂ x hx))
@@ -434,9 +434,9 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
         by_contra hxi
         have hμ := hμfr x ⟨subset_closure hz.1.1, hxi⟩
         rw [hμ, mul_zero] at ht1
-        linarith
+        linarith only [ht, ht1]
       have hμp := mul_pos hc (hμpos x hxi)
-      exact Or.inl ⟨(x, t), ⟨⟨hxi, ht⟩, show 0 < 2 * (c * μ x) - t by linarith⟩, rfl⟩
+      exact Or.inl ⟨(x, t), ⟨⟨hxi, ht⟩, show 0 < 2 * (c * μ x) - t by linarith only [hμp, ht1]⟩, rfl⟩
     · refine Or.inr ?_
       rw [← ht, hG0 x hz.1.1]
       exact hβBh x hz.1.1
@@ -458,12 +458,12 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
     · exact Or.inr ⟨x, hx, by rw [htt]⟩
     exfalso
     have ht0' : 0 < t := lt_of_le_of_ne ht0 (Ne.symm htz)
-    have ht1' : 0 < 2 * (c * μ x) - t := lt_of_le_of_ne ht1 (fun h => htt (by linarith))
+    have ht1' : 0 < 2 * (c * μ x) - t := lt_of_le_of_ne ht1 (fun h => htt (by linarith only [h]))
     refine hR ⟨⟨?_, ht0'⟩, ht1'⟩
     by_contra hxi
     have hμ := hμfr x ⟨subset_closure hx, hxi⟩
     rw [hμ] at ht1'
-    linarith
+    linarith only [ht0', ht1']
   set Ginv := Function.invFunOn G K₂ with hGinvdef
   have hGiK₂ : InjOn G K₂ := hGi.mono hK₂sub
   have hGinvc : ContinuousOn Ginv (G '' K₂) :=
@@ -486,8 +486,9 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
     have ht1 : 0 ≤ 2 * (c * μ x) - t := hz.2
     have h1 := hcμ0 x hx
     have h2 := hcμle x hx
-    exact ⟨⟨hx, show 0 ≤ c * μ x + t / 2 by linarith, show c * μ x + t / 2 ≤ 1 by linarith⟩,
-      show 0 ≤ 2 * (c * μ x) - (c * μ x + t / 2) by linarith⟩
+    exact ⟨⟨hx, show 0 ≤ c * μ x + t / 2 by linarith only [h1, ht0],
+      show c * μ x + t / 2 ≤ 1 by linarith only [ht1, h2, hc1]⟩,
+      show 0 ≤ 2 * (c * μ x) - (c * μ x + t / 2) by linarith only [ht1]⟩
   set g : E3 → E3 := fun y => G (ψ (Ginv y)) with hgdef
   have hgc' : ContinuousOn g (G '' K₂) :=
     (hGc.mono hK₂sub).comp (hψc.comp hGinvc hGinvm) (hψm.comp hGinvm)
@@ -510,8 +511,8 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
       have ht' : 0 < t := ht
       have ht2' : 0 < 2 * (c * μ x) - t := ht2
       have h1 := hcμ0 x (interior_subset hx)
-      exact ⟨⟨hx, show 0 < c * μ x + t / 2 by linarith⟩,
-        show 0 < 2 * (c * μ x) - (c * μ x + t / 2) by linarith⟩
+      exact ⟨⟨hx, show 0 < c * μ x + t / 2 by linarith only [h1, ht']⟩,
+        show 0 < 2 * (c * μ x) - (c * μ x + t / 2) by linarith only [ht2']⟩
     · change G (ψ (x, t)) = G (ψ (Ginv (G (x, t))))
       rw [hGinv _ (hR₀K₂ hz)]
   have hgT : ∀ y ∈ R, g y ∉ T := by
@@ -523,13 +524,13 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj h'
     have ht' : 0 < t := hz.1.2
     have ht1 : 0 ≤ c * μ x' - (c * μ x' + t / 2) := hz'.2
-    linarith
+    linarith only [ht', ht1]
   have hRfree : ∀ y ∈ R, y ∉ Tm ∧ y ∉ P ∧ (y ∈ V ↔ ε = -1) := by
     rintro _ ⟨⟨x, t⟩, ⟨⟨hx, ht⟩, ht2⟩, rfl⟩
     have ht' : 0 < t := ht
     have ht2' : 0 < 2 * (c * μ x) - t := ht2
     have := hcμle x (interior_subset hx)
-    exact hfree x (interior_subset hx) t ⟨ht', by linarith⟩
+    exact hfree x (interior_subset hx) t ⟨ht', by linarith only [this, ht2']⟩
   have hRP : Disjoint R P := Set.disjoint_left.mpr fun y hy => (hRfree y hy).2.1
   have hRVF : Disjoint R (frontier V ∪ F) := by
     refine Set.disjoint_left.mpr fun y hy hyVF => (hRfree y hy).1 ?_
@@ -550,9 +551,9 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
       · rintro ⟨⟨hx, ht⟩, ht2⟩
         have ht' : 0 < t := ht
         have ht2' : 0 < 2 * (c * μ x) - t := ht2
-        have hpos : 0 < 2 * (c * μ x) := by linarith
+        have hpos : 0 < 2 * (c * μ x) := ht'.trans (sub_pos.mp ht2')
         refine ⟨(x, t / (2 * (c * μ x))), ⟨hx, div_pos ht' hpos,
-          (div_lt_one hpos).mpr (by linarith)⟩, ?_⟩
+          (div_lt_one hpos).mpr (sub_pos.mp ht2')⟩, ?_⟩
         change (x, t / (2 * (c * μ x)) * (2 * (c * μ x))) = (x, t)
         rw [div_mul_cancel₀ _ hpos.ne']
       · rintro ⟨⟨x', s'⟩, ⟨hx', hs0, hs1⟩, heq⟩
@@ -560,10 +561,10 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
         obtain ⟨rfl, rfl⟩ := Prod.mk.inj h'
         have hpos : 0 < 2 * (c * μ x') := by
           have := mul_pos hc (hμpos x' hx')
-          linarith
+          linarith only [this]
         refine ⟨⟨hx', show 0 < s' * (2 * (c * μ x')) from mul_pos hs0 hpos⟩, ?_⟩
         change 0 < 2 * (c * μ x') - s' * (2 * (c * μ x'))
-        nlinarith [mul_pos (sub_pos.mpr hs1) hpos]
+        nlinarith only [mul_pos (sub_pos.mpr hs1) hpos]
     have hR₀c : IsPreconnected R₀ := by
       rw [heq]
       refine ((IsPLBall.isConnected_interior_of_finrank (n := 1) (by simp)
@@ -637,10 +638,10 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
     obtain ⟨δ, hδ, hδU⟩ := Metric.mem_nhds_iff.mp hpre
     set t₁ := min (δ / 2) (c * μ xp / 2) with ht₁def
     have hcμ : 0 < c * μ xp := mul_pos hc hμxp
-    have ht₁ : 0 < t₁ := lt_min (by linarith) (by linarith)
-    have ht₁δ : t₁ < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
-    have ht₁c : t₁ < c * μ xp := lt_of_le_of_lt (min_le_right _ _) (by linarith)
-    have hzK₀ : (xp, t₁) ∈ K₀ := ⟨⟨hxpi, ht₁⟩, show 0 < c * μ xp - t₁ by linarith⟩
+    have ht₁ : 0 < t₁ := lt_min (by linarith only [hδ]) (by linarith only [hcμ])
+    have ht₁δ : t₁ < δ := lt_of_le_of_lt (min_le_left _ _) (by linarith only [hδ])
+    have ht₁c : t₁ < c * μ xp := lt_of_le_of_lt (min_le_right _ _) (by linarith only [hcμ])
+    have hzK₀ : (xp, t₁) ∈ K₀ := ⟨⟨hxpi, ht₁⟩, show 0 < c * μ xp - t₁ from sub_pos.mpr ht₁c⟩
     have hy₁T : G (xp, t₁) ∈ interior T := hGK₀T ⟨_, hzK₀, rfl⟩
     have hy₁U : G (xp, t₁) ∈ U₂ := hδU (by
       rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos ht₁]
@@ -665,7 +666,7 @@ theorem exists_compressionSide {P V D E E' F O : Set E3} {q : (Fin 3 → ℝ) �
       (hTball.isConnected_interior_of_finrank hdim3).isPreconnected
     have hYc : IsClosed Y := hY.isPolyhedron.isClosed
     have hy₁R : G (xp, t₁) ∈ R := ⟨(xp, t₁), ⟨⟨hxpi, ht₁⟩, show 0 < 2 * (c * μ xp) - t₁ by
-      linarith⟩, rfl⟩
+      linarith only [ht₁c, hcμ]⟩, rfl⟩
     refine ⟨fun hdis => ?_, fun hsub => ?_, fun hdis => ?_, fun hsub => ?_⟩
     · have hy₁Y := hpocket hdis _ hy₁U hv hw
       exact subset_interior_of_isPreconnected_of_disjoint_frontier hTconn (hYf ▸ hintTDE)

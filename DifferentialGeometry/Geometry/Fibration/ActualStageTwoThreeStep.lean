@@ -291,16 +291,17 @@ theorem gaf02_stageTwo_step_GAF6
           Ξ * (gafDerivativeBound + H₀) + eg + 2 * H₀) * Real.sqrt (g.inner p w w) := by
   intro p
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
-    have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
-    rw [h']
+    rw [mul_comm Λ (1000000 * Δ)]
     exact hLΛ.le.trans (by norm_num)
   have hpert : ∀ q, ‖f q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤
       4 * gafKappa / 5 * ρ q := fun q =>
     (hprior q).trans (mul_le_mul_of_nonneg_right hEκ (hρ q).le)
-  have hcut := gaf02_stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
+  have hcut_range : ∀ z, gafStageTwoCutoff P.toLocalChartFamily P.zero z ∈ Icc (0 : ℝ) 1 :=
+    (gaf02_stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM).2.1
   have hpt := gaf02_stageTwo_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert
     hZM p
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith only [hσs1]⟩ hσc hγc
+  have hσs_one : σs ≤ 1 := hσs1.trans (by norm_num)
+  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, hσs_one⟩ hσc hγc
     hεr
   have hF : ∀ q, MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
@@ -308,14 +309,15 @@ theorem gaf02_stageTwo_step_GAF6
     (hder.1 q).mdifferentiableAt (by simp)
   have hnormal := gafStage_two_normal_GAF6 P.toLocalChartFamily P.zero hF plane P.edge.centres
     hrank p
-  have hval := gafStage_step_value_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel hsel plane
-    Pst _ hcut.2.1 hΞ hsg hE0 hE hPst f p hpt.1 (hprior p)
-  have hdv := gafStage_step_deriv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel hsel plane
-    Pst _ hcut.2.1 hΞ hsg hE0 hE gafCutoffConstant_nonneg
-    (zero_le_one.trans one_le_gafDerivativeBound) hH₀ heg hPst hPd f p hpt.1 (hprior p) (hf p)
-    (fun _ => hpt.2) (fun w => Real.sqrt (g.inner p w w)) (fun w => Real.sqrt_nonneg _)
-    (fun w => hder.2 p w) hnormal (fun w => hpriorD p w)
-  exact ⟨hval, hdv.1, hdv.2⟩
+  refine ⟨?_, ?_⟩
+  · exact gafStage_step_value_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel hsel plane
+      Pst (gafStageTwoCutoff P.toLocalChartFamily P.zero) hcut_range hΞ hsg hE0 hE hPst f p
+      hpt.1 (hprior p)
+  · exact gafStage_step_deriv_GAF5 P.toLocalChartFamily P.zero hΔ hΛ hsmall 1 sel hsel plane
+      Pst (gafStageTwoCutoff P.toLocalChartFamily P.zero) hcut_range hΞ hsg hE0 hE
+      gafCutoffConstant_nonneg (zero_le_one.trans one_le_gafDerivativeBound) hH₀ heg hPst hPd
+      f p hpt.1 (hprior p) (hf p) (fun _ => hpt.2) (fun w => Real.sqrt (g.inner p w w))
+      (fun w => Real.sqrt_nonneg _) (hder.2 p) hnormal (hpriorD p)
 
 /-- **GAF02's third stage step on the actual data.** After a map `f` with GAF01's prior errors
 and CFS31's (ZM) for the slim family, with CFS22's slim cutoff `ψ₃`, a stage projection `P₃` with

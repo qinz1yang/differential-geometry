@@ -169,8 +169,9 @@ private theorem prospective_slab_metric_inner
           j.castSucc hf (j.castSucc_lt_succ.le.trans hl) (Phi y).val.val) x v)
         (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first last hle
           j.castSucc hf (j.castSucc_lt_succ.le.trans hl) (Phi y).val.val) x w) := by
-  erw [localPullMetric_inner, scaleMetric_inner, hGt,
-    SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner,
+  rw [localPullMetric_inner, scaleMetric_inner, hGt,
+    SmoothRiemannianMetric.restrictOpen_inner]
+  erw [SmoothRiemannianMetric.restrictOpen_inner,
     H.backwardSurvivorSlabMetric_before first last hle j hf hl ht,
     localPullMetric_inner]
   let psi : M → H.backwardSurvivorDomain first last hle := fun y => (Phi y).val.val
@@ -203,10 +204,11 @@ private theorem prospective_final_metric_inner
           last hle le_rfl (Phi y).val.val) x v)
         (mfderiv I ThreeModel (fun y => H.backwardSurvivorMap first last hle
           last hle le_rfl (Phi y).val.val) x w) := by
-  erw [localPullMetric_inner, scaleMetric_inner, hGt,
+  rw [localPullMetric_inner, scaleMetric_inner, hGt,
     H.backwardSurvivorIncomingMetric_before first last hle J L ht]
+  rw [SmoothRiemannianMetric.restrictOpen_inner]
   erw [SmoothRiemannianMetric.restrictOpen_inner,
-    SmoothRiemannianMetric.restrictOpen_inner, SmoothRiemannianMetric.restrictOpen_inner]
+    SmoothRiemannianMetric.restrictOpen_inner]
   have he : H.backwardSurvivorMap first last hle last hle le_rfl =
       Subtype.val := by
     funext z
@@ -326,8 +328,8 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
       HEq N' N ∧ ∃ B : IncomingBackwardNeck (H.appendEvent E.incoming.lt E hinit)
         (Fin.last H.eventCount) N' (Real.sqrt N.scale⁻¹),
         B.metric = S.base.metric ∧ B.timeDifferenceJet = Z := by
-  let J := H.appendEvent E.incoming.lt E hinit
-  let r := Real.sqrt N.scale⁻¹
+  let J : ObservedHistory.{u} := H.appendEvent E.incoming.lt E hinit
+  let r : ℝ := Real.sqrt N.scale⁻¹
   have hrsq : r ^ 2 = N.scale⁻¹ := Real.sq_sqrt (inv_nonneg.mpr N.scale_pos.le)
   have htime : J.time (Fin.last H.eventCount).succ = s :=
     H.appendEvent_time_last E.incoming.lt E hinit
@@ -337,8 +339,11 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
     H.appendEvent_time_castSucc E.incoming.lt E hinit j
   have htimeCastSucc (j : Fin H.eventCount) : J.time j.castSucc.succ = H.time j.succ :=
     htimeOld j.succ
-  have hevent := appendEvent_event_last_heq H E hinit
-  obtain ⟨N', hneck⟩ := exists_neck_heq (hstage (Fin.last H.eventCount)).symm
+  have hevent : HEq (J.event (Fin.last H.eventCount)) E :=
+    appendEvent_event_last_heq H E hinit
+  obtain ⟨N', hneck⟩ := exists_neck_heq
+    (E := E) (F := J.event (Fin.last H.eventCount))
+    (hstage (Fin.last H.eventCount)).symm
     (H.extendStage_last Q E.outputMetric).symm
     (htimeOld (Fin.last H.eventCount)).symm htime.symm hevent.symm N
   refine ⟨N', hneck, ?_⟩
@@ -378,7 +383,9 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
     B.metric = S.base.metric ∧ B.timeDifferenceJet = Z
   refine ⟨{
     radius_pos := Real.sqrt_pos.mpr (inv_pos.mpr N.scale_pos)
-    left_nonneg := by erw [htime, hrsq]; exact (H.time_nonneg first).trans hstart
+    left_nonneg := (congrArg (fun t : ℝ => 0 ≤ t)
+      (congrArg₂ (fun a b : ℝ => a - b) htime hrsq)).mpr
+        ((H.time_nonneg first).trans hstart)
     stageChart := chart
     stageChart_smooth := ?_
     terminal_chart := ?_
@@ -391,11 +398,12 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
     parabolic_closeness := hclose
     metric_smooth := ?_ }, rfl, rfl⟩
   · intro j hj ha
-    apply castStageMap_smooth
-    exact (H.backwardSurvivorMap_isSmoothEmbedding first (Fin.last H.eventCount) hle j
-      (hf j ha) (Fin.le_last j)).comp hΨ (by decide)
+    exact castStageMap_smooth (hstage j).symm (baseChart j (hf j ha))
+      ((H.backwardSurvivorMap_isSmoothEmbedding first (Fin.last H.eventCount) hle j
+        (hf j ha) (Fin.le_last j)).comp hΨ (by decide))
   · intro ha
-    apply neck_chart_transport (hstage (Fin.last H.eventCount)).symm
+    apply neck_chart_transport (E := E) (F := J.event (Fin.last H.eventCount))
+      (N := N) (N' := N') (hstage (Fin.last H.eventCount)).symm
       (H.extendStage_last Q E.outputMetric).symm
       (htimeOld (Fin.last H.eventCount)).symm htime.symm hevent.symm hneck.symm
     intro x
@@ -405,45 +413,57 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
     exact congrArg Subtype.val (congrFun hmap x)
   · intro j hj next ha hn
     let j₀ : Fin H.eventCount := ⟨j.val, hj⟩
-    exact crossing_transport (hstage j₀.castSucc).symm (hstage j₀.succ).symm
+    exact crossing_transport (E := H.event j₀) (F := J.event j₀.castSucc)
+      (hstage j₀.castSucc).symm (hstage j₀.succ).symm
       (htimeOld j₀.castSucc).symm (htimeOld j₀.succ).symm
       (appendEvent_event_castSucc_heq H E hinit j₀).symm
       (baseChart j₀.castSucc (hf j ha)) (baseChart j₀.succ (hf next hn))
       (fun x => H.backwardSurvivorMap_crossing first (Fin.last H.eventCount) hle j₀
         (hf j ha) (Fin.le_last j₀.succ) (Ψ x))
-  · exact neck_normalizedMetric_eq (hstage (Fin.last H.eventCount)).symm
+  · exact neck_normalizedMetric_eq (E := E) (F := J.event (Fin.last H.eventCount))
+      (N := N) (N' := N') (hstage (Fin.last H.eventCount)).symm
       (H.extendStage_last Q E.outputMetric).symm
       (htimeOld (Fin.last H.eventCount)).symm htime.symm hevent.symm hneck.symm
   · intro j hj ha v hv htlo hthi x V W
     have hnormalized : s + r ^ 2 * v = s + v / N.scale := by
       rw [hrsq, div_eq_mul_inv, mul_comm]
     have hscale : (r ^ 2)⁻¹ = N.scale := by rw [hrsq, inv_inv]
-    erw [htime, hnormalized] at htlo hthi ⊢
+    have htimeNormalized : J.time (Fin.last H.eventCount).succ + r ^ 2 * v =
+        s + v / N.scale :=
+      (congrArg (fun t : ℝ => t + r ^ 2 * v) htime).trans hnormalized
+    replace htlo := (congrArg (fun t : ℝ => J.time j.castSucc ≤ t)
+      htimeNormalized).mp htlo
+    replace hthi := (congrArg (fun t : ℝ => t < J.time j.succ)
+      htimeNormalized).mp hthi
+    refine Eq.trans ?_ (congrArg (fun t : ℝ => (r ^ 2)⁻¹ *
+      ((J.event j).incoming.flow.base.metric t).inner (chart j hj ha x)
+        (mfderiv NeckCylinderModel ThreeModel (chart j hj ha) x V)
+        (mfderiv NeckCylinderModel ThreeModel (chart j hj ha) x W))
+      htimeNormalized).symm
     rw [hmetric v hv, hscale]
     rcases Fin.eq_castSucc_or_eq_last j with ⟨j₀, rfl⟩ | rfl
-    · have hlo : H.time j₀.castSucc ≤ s + v / N.scale := by
-        erw [htimeOld] at htlo
-        exact htlo
-      have hhi : s + v / N.scale < H.time j₀.succ := by
-        erw [htimeCastSucc] at hthi
-        exact hthi
+    · have hlo : H.time j₀.castSucc ≤ s + v / N.scale :=
+        (congrArg (fun t : ℝ => t ≤ s + v / N.scale) (htimeOld j₀.castSucc)).mp htlo
+      have hhi : s + v / N.scale < H.time j₀.succ :=
+        (congrArg (fun t : ℝ => s + v / N.scale < t) (htimeCastSucc j₀)).mp hthi
       have hm := H.prospective_slab_metric_inner first (Fin.last H.eventCount) hle
         E.incoming K G N.scale N.scale_pos Φ hΦ j₀ (hf j₀.castSucc ha) (Fin.le_last j₀.succ)
         hhi (hslabs j₀ _ _ _ ⟨hlo, hhi.le⟩) x V W
-      have hc := metric_transport (hstage j₀.castSucc).symm (hstage j₀.succ).symm
+      have hc := metric_transport (E := H.event j₀) (F := J.event j₀.castSucc)
+        (hstage j₀.castSucc).symm (hstage j₀.succ).symm
         (htimeOld j₀.castSucc).symm (htimeOld j₀.succ).symm
         (appendEvent_event_castSucc_heq H E hinit j₀).symm
         (baseChart j₀.castSucc (hf j₀.castSucc ha)) (s + v / N.scale) x V W
       exact hm.trans (congrArg (N.scale * ·) hc.symm)
-    · have hlo : H.time (Fin.last H.eventCount) ≤ s + v / N.scale := by
-        erw [htimeOld] at htlo
-        exact htlo
-      have hhi : s + v / N.scale < s := by
-        erw [htime] at hthi
-        exact hthi
+    · have hlo : H.time (Fin.last H.eventCount) ≤ s + v / N.scale :=
+        (congrArg (fun t : ℝ => t ≤ s + v / N.scale)
+          (htimeOld (Fin.last H.eventCount))).mp htlo
+      have hhi : s + v / N.scale < s :=
+        (congrArg (fun t : ℝ => s + v / N.scale < t) htime).mp hthi
       have hm := H.prospective_final_metric_inner first (Fin.last H.eventCount) hle
         E.incoming E.terminal K G N.scale N.scale_pos Φ hΦ hhi (hlast _ ⟨hlo, hhi.le⟩) x V W
-      have hc := metric_transport (hstage (Fin.last H.eventCount)).symm
+      have hc := metric_transport (E := E) (F := J.event (Fin.last H.eventCount))
+        (hstage (Fin.last H.eventCount)).symm
         (H.extendStage_last Q E.outputMetric).symm
         (htimeOld (Fin.last H.eventCount)).symm htime.symm hevent.symm
         (baseChart (Fin.last H.eventCount) (hf (Fin.last H.eventCount) ha))

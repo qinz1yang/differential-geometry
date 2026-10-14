@@ -289,6 +289,19 @@ section Inhabitant
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
+private theorem augmentedModel_apply_inr_of_mem_BAUGCv3 {ι κ F : Type*}
+    (Φint : F → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
+    (Φb : κ → F → ℝ × ℝ) (z : F) (i : κ) (hi : i ∈ J) :
+    augmentedModel_BAUGC Φint J Φb z (Sum.inr i) = planeBlockEmbed_BAUGA (Φb i z) := by
+  simp only [augmentedModel_apply_inr_BAUGC, augmentedBlocks_of_mem_BAUGC _ hi]
+
+private theorem augmentedModel_apply_inr_of_notMem_BAUGCv3 {ι κ F : Type*}
+    (Φint : F → BlockSpace (fun _ : ι => ℝ²)) (J : Set κ)
+    (Φb : κ → F → ℝ × ℝ) (z : F) (i : κ) (hi : i ∉ J) :
+    augmentedModel_BAUGC Φint J Φb z (Sum.inr i) = 0 := by
+  simp only [augmentedModel_apply_inr_BAUGC, augmentedBlocks_of_notMem_BAUGC _ hi,
+    Pi.zero_apply, map_zero]
+
 /-- **Inhabitant** (every supply, every stage, every coordinate and row family — in particular the
 stored ones of `S`): a parameter slot (scale tag kept, empty stage cores) and a stage table whose
 stored model is the augmented (BM) model of the rows on the whole lists, with the enhanced-plane
@@ -308,6 +321,9 @@ theorem exists_boundaryEnhancedPlaneSpecV3_BAUGC (st : Fin 3) {E : Type} [Normed
       cutoff := fun _ _ => 0 }
   have hE : ∀ x, x ∉ Φ₀.stageCloud st := fun x ⟨p, hp, _⟩ => Set.notMem_empty p hp
   have hE' : ∀ x, x ∉ Φ₀.stageCloudEnlarged st := fun x ⟨p, hp, _⟩ => Set.notMem_empty p hp
+  have hcloud_subset : Φ₀.stageCore st ⊆ Φ₀.stageEnlargement st := subset_refl _
+  refine ⟨Φ₀, ?_⟩
+  clear_value Φ₀
   let R₀ : BoundaryStageReferences_BIF Φ₀ st E eta row :=
     { planes :=
         { rpre := fun x => (hE' x.1 x.2).elim
@@ -321,17 +337,22 @@ theorem exists_boundaryEnhancedPlaneSpecV3_BAUGC (st : Fin 3) {E : Type} [Normed
       coord_eq := fun _ _ => rfl
       rpre_spec := fun x => (hE' x.1 x.2).elim
       pre_spec := fun x => (hE x.1 x.2).elim
-      model_listed := fun a _ i hi z => by
-        simp only [augmentedModel_apply_inr_BAUGC, augmentedBlocks_of_mem_BAUGC _ hi]
-        rfl
-      model_unlisted := fun a _ i hi z => by
-        simp only [augmentedModel_apply_inr_BAUGC, augmentedBlocks_of_notMem_BAUGC _ hi,
-          Pi.zero_apply, map_zero]
+      model_listed := fun a _ i hi z =>
+        augmentedModel_apply_inr_of_mem_BAUGCv3 (ι := S.IntTag_BAUGA) 0
+          (S.boundaryList_BIF st a)
+          (bmBlocks_BAUGC (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a)) z i hi
+      model_unlisted := fun a _ i hi z =>
+        augmentedModel_apply_inr_of_notMem_BAUGCv3 (ι := S.IntTag_BAUGA) 0
+          (S.boundaryList_BIF st a)
+          (bmBlocks_BAUGC (fun i => S.packet.height i a) (S.rho a) (row a) (eta a a)) z i hi
       prune_boundary := fun _ _ _ => rfl }
-  refine ⟨Φ₀, R₀, ?_, fun _ => rfl⟩
+  refine ⟨R₀, ?_, fun _ => rfl⟩
+  have hprune_slot : ∀ a v (i : Fin S.packet.cusp.count),
+      R₀.planes.prune a v (Sum.inr i) = v (Sum.inr i) := fun _ _ _ => rfl
+  clear_value R₀
   exact
-    { prune_slot := fun _ _ _ => rfl
-      cloud_subset := subset_refl _
+    { prune_slot := hprune_slot
+      cloud_subset := hcloud_subset
       radius_mcb := fun _ _ _ _ _ x hx => (hE' x hx).elim
       preimage_comparable := fun x hx => (hE' x hx).elim
       dimension := fun x hx => (hE x hx).elim

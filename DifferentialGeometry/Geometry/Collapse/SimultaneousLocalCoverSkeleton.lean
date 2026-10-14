@@ -340,10 +340,16 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
       hβζ hζone
   refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  have hΔpos : 0 < Δ := by linarith
-  have hΛs : Λ * 2000000 ≤ 1 / 100 := by nlinarith
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
+  have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num) hΔ1
+  have hΛs : Λ * 2000000 ≤ 1 / 100 := by
+    calc
+      Λ * 2000000 = 1 * (Λ * 2000000) := (one_mul _).symm
+      _ ≤ Δ * (Λ * 2000000) :=
+        mul_le_mul_of_nonneg_right hΔ1 (mul_nonneg hΛ.le (by norm_num))
+      _ = Δ * Λ * 2000000 := (mul_assoc _ _ _).symm
+      _ ≤ 1 / 100 := hΛΔ
   obtain ⟨w₀, hw₀, hS2⟩ := hS2 β (by rw [hβ2]; exact hβ₂) (by rw [hβ2]; exact hβ₂β₀) hβ3 σ hσ
     hσa hση Λ hΛ hΛs
   refine ⟨w₀, hw₀, fun w hw hww hwc T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand => ?_⟩
@@ -435,7 +441,10 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
   · intro x
     have hbudget : ((Real.toNNReal Λ : NNReal) : ℝ) * (2000000 * Δ) ≤ 1 / 4 := by
       rw [Real.coe_toNNReal _ hΛ.le]
-      nlinarith
+      calc
+        Λ * (2000000 * Δ) = Δ * Λ * 2000000 := by ring
+        _ ≤ 1 / 100 := hΛΔ
+        _ ≤ 1 / 4 := by norm_num
     exact ncard_disjoint_family_balls_le (g i) hEnorm hdim hρlip hρpos hΔpos hbudget hJefin
       hJedisj (fun j _ => hsecL _ (by positivity) hαe j) x
   · intro x
@@ -459,7 +468,7 @@ theorem eventually_simultaneous_local_cover (hdim : Module.finrank ℝ E = 3) :
       have hsp : 0 < r p / ρ p := div_pos ((mul_pos hT hρp).trans_le (hlower p)) hρp
       have hrp : r p / ρ p * ρ p = r p := div_mul_cancel₀ _ hρp.ne'
       have hsV : r p / ρ p ≤ V := (div_le_iff₀ hρp).mpr (hupper p)
-      have h := hzero (r p / ρ p) hsp (by linarith) p y (by rw [hrp]; exact hy)
+      have h := hzero (r p / ρ p) hsp (by linarith only [hsV, hαV]) p y (by rw [hrp]; exact hy)
       rwa [hrp] at h
     obtain ⟨J₀, hfin, hdisj, -, -, himp⟩ := hZ (X i) (g i) (hmetric i) r ρ hρsm.continuous
       hρpos hT hTΛ hTV hlower hupper hsec N C n₀ o H δ η O he

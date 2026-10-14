@@ -162,7 +162,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
     intro R' ε' B' hR' hε' hB'
     by_cases hlt : R' + ε' < R
     · exact RetainedCoreHistory.traced_buffer_of_chain_traces_P6L H time A x hQ U Rad hU hθ D hD
-        htime htrace R' ε' B' hR' hε' (by linarith) hB'
+        htime htrace R' ε' B' hR' hε' (by linarith only [hlt, hRRad]) hB'
     · exfalso
       apply hB
       refine ⟨B', hB'.mono fun i hi y hy => ?_⟩
@@ -172,7 +172,6 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
     RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer_rad_P6L
     H time A hinit hs Ctime Cgrad q hq U hderiv hfinal hgradient x hQ hqQ Rad hU hbuf
     ⟨R, hR, hRRad, hB⟩ Phi hPhi hpinch hpinchFinal κ σ₀ σ hκ hσ₀ hσQ htested
-  dsimp only at hL1
   obtain ⟨rho, hrho, hrhoRad, ind, hind, z, f, hf, r, hr, hrlim, Pl, F₀, M, _, hcan, hradial,
       hcompact, hcapture, hmetric, hfinite, hdist, hescape⟩ := hL1
   let F := PointedRiemannianConvergenceMaps.liftTargetOpen
@@ -196,7 +195,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
     (fun i => hqQ (ind i)) halpha (by norm_num) heps
     (fun i => hW (ind i)) hrho f hf r (fun n => (hr n).1) hrlim Pl F M hcan hradial hcompact
     hcapture (fun ε hε => (hmetric ε hε).mono fun n hn y hy v => (hn y hy v).1)
-    (fun n => z (f n)) hfinite hdist hescape (Rad := rho + 1) (by linarith) (fun i y hy => by
+    (fun n => z (f n)) hfinite hdist hescape (Rad := rho + 1) (by linarith only [hrho]) (fun i y hy => by
       have hQi : 0 < (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val :=
         zero_lt_one.trans_le (hQ (ind i))
       have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
@@ -205,7 +204,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
         Real.sqrt_pos.mpr hQi
       have hs2 : Real.sqrt ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) ≤
           Real.sqrt (2 * (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) :=
-        Real.sqrt_le_sqrt (by linarith)
+        Real.sqrt_le_sqrt (by linarith only [hQi])
       have hs2pos := hsQ.trans_le hs2
       have h1 : Real.sqrt ((A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) *
           (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
@@ -216,7 +215,8 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_P6L
       refine (A (ind i)).eventually_moving_ball_subset_of_terminal_ball_P6L (U (ind i)) y.val
         (by positivity) ?_
       exact (A (ind i)).ball_subset_of_scaled_dist_lt_P6L hQi (x (ind i)) y (U (ind i))
-        (by linarith) (by positivity) hy (by nlinarith) (hU (ind i)))
+        (by linarith only [hrho, hrhoRad]) (by positivity) hy
+        (by nlinarith only [h1, hlpr', hrhoRad]) (hU (ind i)))
   have hsec := metricRm04StandardAt_nonneg_of_normalized_terminal_pinching
     (fun i => (H (ind i)).stage (Fin.last (H (ind i)).eventCount))
     (fun i => (H (ind i)).time (Fin.last (H (ind i)).eventCount)) (fun i => time (ind i))

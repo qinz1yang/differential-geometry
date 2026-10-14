@@ -2434,34 +2434,27 @@ theorem sphereCutRetainedTori_exhaust (c : SphereCutSignedCollars W)
       (sphereCutRetainedTori c hs hd E havoid).image ∪
         ⋃ i : Fin 2, range (fun z => sphereCutFullCollar c hs hd 0
           (sphereCutBoundarySide i) (z, halfZero)) := by
-  ext x
+  apply Set.ext
+  intro x
   constructor
   · intro hx
     rcases (sphereCutCarrier_boundary_iff c hs hd x).mp hx with hold | hnew
-    · change sphereCutFold c x ∈ W.model.boundary W.Carrier at hold
-      rw [hE] at hold
-      obtain ⟨i, t, ht⟩ := mem_iUnion.mp hold
-      have hp : (t, halfZero) ∈ halfCollarSource := by change (0 : ℝ) < 1; norm_num
-      let y := sphereCutRetainedCollar c hs hd E i (t, halfZero)
+    · have hfold : sphereCutFold c x ∈ E.image := hE.subset hold
+      obtain ⟨i, t, ht⟩ := mem_iUnion.mp hfold
+      have hp : (t, halfZero) ∈ halfCollarSource := by
+        change (0 : ℝ) < 1
+        exact zero_lt_one
+      have hoff : E.collar i (t, halfZero) ∉ sphereCutAmbientZero c :=
+        sphereCutOldPoint_offZero c hs E havoid i ((E.source_eq i).symm.subset hp)
+      let y : SphereCutSpace c := sphereCutRetainedCollar c hs hd E i (t, halfZero)
       have hy : sphereCutFold c y = E.collar i (t, halfZero) :=
-        sphereCutRetainedCollar_fold c hs hd E havoid i _ hp
+        sphereCutRetainedCollar_fold c hs hd E havoid i (t, halfZero) hp
       have hxoff : x ∈ sphereCutOffZero c := by
-        intro hz
-        obtain ⟨j, z, hzj⟩ := mem_iUnion.mp hz
-        have hzS : (z, (0 : ℝ)) ∈ (c j).source := by
-          rw [hs j]
-          exact ⟨mem_univ _, by norm_num, by norm_num⟩
-        have hi := hI j ((c j).map_source hzS)
-        have hb : W.model.IsBoundaryPoint (c j (z, 0)) := by
-          change c j (z, 0) = sphereCutFold c x at hzj
-          rw [hzj]
-          rw [← hE] at hold
-          exact hold
-        exact (W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp hi hb
+        change sphereCutFold c x ∉ sphereCutAmbientZero c
+        exact ht ▸ hoff
       have hyoff : y ∈ sphereCutOffZero c := by
         change sphereCutFold c y ∉ sphereCutAmbientZero c
-        rw [hy]
-        exact sphereCutOldPoint_offZero c hs E havoid i ((E.source_eq i).symm.subset hp)
+        exact hy.symm ▸ hoff
       have hyx : y = x := sphereCutFold_injOn_offZero c hs hd hyoff hxoff (hy.trans ht)
       exact Or.inl (mem_iUnion.mpr ⟨i, t, hyx⟩)
     · obtain ⟨j, hj⟩ := mem_iUnion.mp hnew

@@ -189,65 +189,53 @@ theorem ancientWitness_decoupled_P6P :
     intro x v w
     rfl
   -- 局部化：pinching 只在 survivor maps 的 backward trace 点上用（照 P6B M8）
-  have hpinchW : ∀ k : ℕ, ∀ᶠ n in atTop, ∀ q ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0,
-      ∀ x : W k n, curvatureOperatorLowerBoundAt (h k n q) x
-        (metricAlgebraicCurvatureTensorAt (h k n q) x)
-        (Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) := by
-    intro k
-    filter_upwards [hblock k, hpinch ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ))
-      (by positivity) (hθ k)] with n hn hpn q hq x
-    obtain ⟨hWset, -, -, ⟨a, hat, ha, fs, hfs, -, hcs, hls, hp⟩, -⟩ := hn
-    have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by have := hq.1; push_cast at this ⊢; linarith only [this], hq.2⟩
-    have hv := ObservedHistory.mem_Icc_of_mem_window (hR n) ha hqθ
-    let v : Icc (0 : ℝ) (H n).horizon :=
-      ⟨(t n : ℝ) + q / R n, a.2.1.trans hv.1, hv.2.trans (t n).2.2⟩
-    have hav : a ≤ v := hv.1
-    have hvt : v ≤ t n := hv.2
-    let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
-      ⟨(H n).activeStage v, (H n).activeStage_mono hav, (H n).activeStage_mono hvt⟩
-    have hq' := hp q hqθ j ((H n).activeStage_mem v)
-    -- the actual backward trace of `x` carried by the survivor maps
-    let tr0 : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
-        ((H n).activeStage_mono hat) x.val :=
-      { point := fun i hi hl => fs ⟨i, hi, hl⟩ x
-        endpoint_eq := hls x
-        crossing := fun i hi hl => hcs i hi hl x }
-    let tr := tr0.restrictFirst ((H n).activeStage_mono hav) ((H n).activeStage_mono hvt)
-    have hxW : (x : ((H n).stageAt (t n)).Carrier) ∈
-        riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
-          (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n)) := by
-      have hx := x.property
-      change (x : (X.obj n).M) ∈ (W k n : Set (X.obj n).M) at hx
-      rw [hWset] at hx
-      change (x : ((H n).stageAt (t n)).Carrier) ∈
-        riemannianBallOf (scaleMetric (R n) (hR n)
-          ((H n).stageMetric ((H n).activeStage (t n)) (t n))) (y n) ((k + 3 : ℕ) : ℝ) at hx
-      rwa [ObservedHistory.riemannianBallOf_scaleMetric_eq] at hx
-    have hav' : (t n : ℝ) - 2 * ((k + 2 : ℕ) : ℝ) / R n ≤ v := by rw [← ha]; exact hav
-    have hpt := hpn x hxW v hvt hav' tr
-    have htrpt : tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt) =
-        fs j x := rfl
-    rw [htrpt] at hpt
-    have hpull := (curvatureOperatorLowerBoundAt_localPullMetric_iff _ (fs j) (hfs j) x _).mpr
-      hpt
-    rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
-      metricScalarAt_localPull]
-    unfold Perelman.rescalePinchingFunction
-    simp only [mul_inv_cancel_left₀ (hR n).ne']
-    exact hpull
   obtain ⟨hcone, hcomplete⟩ := ancient_pointed_flow_limit_curvatureOperator_nonnegative_and_complete
-    hf hPc hconn hV hG0 hG hψ hconv hRlim hPhi hpinchW
-  have hbaseP : metricScalarAt P.metric P.basepoint = 1 := by
-    refine metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv ?_ ?_
-    · intro k
-      filter_upwards [hblock k] with n hn z
-      have hdom0 : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
-        simpa only [zero_div, add_zero] using (H n).activeStage_mem (t n)
-      rw [hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0, zero_div, add_zero,
-        metricScalarAt_scaleMetric, metricScalarAt_restrictOpen]
-      exact (metricScalarAt_scaleMetric (R n) (hR n) _ _).symm
-    · exact hbaseX
+    hf hPc hconn hV hG0 hG hψ hconv hRlim hPhi (by
+      intro k
+      filter_upwards [hblock k, hpinch ((k + 3 : ℕ) : ℝ) (2 * ((k + 2 : ℕ) : ℝ))
+        (by positivity) (hθ k)] with n hn hpn q hq x
+      obtain ⟨hWset, -, -, ⟨a, hat, ha, fs, hfs, -, hcs, hls, hp⟩, -⟩ := hn
+      have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
+        ⟨by have := hq.1; push_cast at this ⊢; linarith only [this], hq.2⟩
+      have hv := ObservedHistory.mem_Icc_of_mem_window (hR n) ha hqθ
+      let v : Icc (0 : ℝ) (H n).horizon :=
+        ⟨(t n : ℝ) + q / R n, a.2.1.trans hv.1, hv.2.trans (t n).2.2⟩
+      have hav : a ≤ v := hv.1
+      have hvt : v ≤ t n := hv.2
+      let j : (H n).StageInterval ((H n).activeStage a) ((H n).activeStage (t n)) :=
+        ⟨(H n).activeStage v, (H n).activeStage_mono hav, (H n).activeStage_mono hvt⟩
+      have hq' := hp q hqθ j ((H n).activeStage_mem v)
+      -- the actual backward trace of `x` carried by the survivor maps
+      let tr0 : BackwardPointTrace (H n) ((H n).activeStage a) ((H n).activeStage (t n))
+          ((H n).activeStage_mono hat) x.val :=
+        { point := fun i hi hl => fs ⟨i, hi, hl⟩ x
+          endpoint_eq := hls x
+          crossing := fun i hi hl => hcs i hi hl x }
+      let tr := tr0.restrictFirst ((H n).activeStage_mono hav) ((H n).activeStage_mono hvt)
+      have hxW : (x : ((H n).stageAt (t n)).Carrier) ∈
+          riemannianBallOf ((H n).stageMetric ((H n).activeStage (t n)) (t n)) (y n)
+            (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n)) := by
+        have hx := x.property
+        change (x : (X.obj n).M) ∈ (W k n : Set (X.obj n).M) at hx
+        rw [hWset] at hx
+        change (x : ((H n).stageAt (t n)).Carrier) ∈
+          riemannianBallOf (scaleMetric (R n) (hR n)
+            ((H n).stageMetric ((H n).activeStage (t n)) (t n))) (y n) ((k + 3 : ℕ) : ℝ) at hx
+        rwa [ObservedHistory.riemannianBallOf_scaleMetric_eq] at hx
+      have hav' : (t n : ℝ) - 2 * ((k + 2 : ℕ) : ℝ) / R n ≤ v := by rw [← ha]; exact hav
+      have hpt := hpn x hxW v hvt hav' tr
+      have hpull := (curvatureOperatorLowerBoundAt_localPullMetric_iff _ (fs j) (hfs j) x _).mpr
+        hpt
+      rw [hq', curvatureOperatorLowerBoundAt_scaleMetric_iff, metricScalarAt_scaleMetric,
+        metricScalarAt_localPull]
+      unfold Perelman.rescalePinchingFunction
+      simp only [mul_inv_cancel_left₀ (hR n).ne']
+      exact hpull)
+  have hbaseP := metricScalarAt_basepoint_eq_of_local_flow_limit hf F hV hφF hG0 hψ hconv
+    (by
+      intro k
+      filter_upwards [hend k] with n hn z
+      rw [hn.2, metricScalarAt_restrictOpen]) hbaseX
   obtain ⟨o⟩ := haveI := hconn
     nonempty_tangentOrientationSection_of_pointedConvergence F
       (fun n => ((H n).stageAt (t n)).orientation) hV hVF
@@ -281,7 +269,7 @@ theorem ancientWitness_decoupled_P6P :
   unfold HasSpatialCanonicalTimeControl
   refine ⟨⟨Wt, hWt⟩, fun hlt _ => ?_⟩
   -- 时间部分（D-9.2）：`K.time_derivative` 经 private `:447` 拉回 `closedPrefixAt` 流的中心点
-  set m : ℕ := f (ψ i) with hm
+  let m : ℕ := f (ψ i)
   let S := ((H m).closedPrefixAt (t m) hlt).flow
   have hdom : ∀ τ ∈ Icc ((H m).time ((H m).activeStage (t m))) (t m : ℝ),
       τ ∈ (H m).stageDomain ((H m).activeStage (t m)) := by

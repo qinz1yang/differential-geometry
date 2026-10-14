@@ -86,6 +86,30 @@ theorem four_family_cover_of_rank_le_two_BCG2 {X : Type} [mX : MetricSpace X]
     obtain ⟨j, hj, hsub⟩ := circle.covers x ⟨hx1, hZ2⟩
     exact Or.inr (Or.inl ⟨j, hj, hsub (mem_ball_self (hρ x))⟩)
 
+/-- The chosen buffer radius is positive and dominates the two derivative radii. -/
+private theorem regional_buffer_radius_bounds_BCG2 {Δ κ b β₁ β₂ : ℝ}
+    (hΔ : 0 < Δ) (hκ : 0 < κ) (hb : 0 < b) (hβ₁ : 0 < β₁) (hβ₂ : 0 < β₂) :
+    0 < (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ +
+        4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) + b⁻¹ + β₁⁻¹ + β₂⁻¹ ∧
+      b⁻¹ ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ +
+        4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) + b⁻¹ + β₁⁻¹ + β₂⁻¹ ∧
+      β₁⁻¹ ≤ (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ +
+        4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) + b⁻¹ + β₁⁻¹ + β₂⁻¹ := by
+  have hbase : 0 < (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ +
+      4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) := by positivity
+  have hbi : 0 < b⁻¹ := inv_pos.mpr hb
+  have hβ1i : 0 < β₁⁻¹ := inv_pos.mpr hβ₁
+  have hβ2i : 0 < β₂⁻¹ := inv_pos.mpr hβ₂
+  have htail : (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ +
+      4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) + b⁻¹ + β₁⁻¹ ≤
+      (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ +
+        4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) + b⁻¹ + β₁⁻¹ + β₂⁻¹ :=
+    le_add_of_nonneg_right hβ2i.le
+  refine ⟨add_pos (add_pos (add_pos hbase hbi) hβ1i) hβ2i, ?_, ?_⟩
+  · exact ((le_add_of_nonneg_left hbase.le).trans
+      (le_add_of_nonneg_right hβ1i.le)).trans htail
+  · exact (le_add_of_nonneg_left (add_pos hbase hbi).le).trans htail
+
 /-- **The enriched regional kernel** (review 51; twin of `exists_regional_chartFamilyEA_BDRY4`).
 Prefix = the kernel's, with `σs, vs` after `b` (immediately before `∃ b₀`). On the carrier, besides
 `(U₁, U₂, Kc)` and its margin: revised edge regions `Ue₂ ⊆ Ue₁` with their margin
@@ -222,11 +246,14 @@ theorem exists_regional_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) :
             ∃ j ∈ E.centres, dist x j < 2 * Δ * ρ j := by
   classical
   obtain ⟨a₂, ha₂, hC⟩ := exists_regional_circleFamily_residual_BE1
-  refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
+  refine ⟨a₂, ha₂, ?_⟩
+  intro γ hγ hγ1
   obtain ⟨β₀, hβ₀, hβ₀a, hC⟩ := hC γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
+  refine ⟨β₀, hβ₀, hβ₀a, ?_⟩
+  intro βc γc hβc hβγ hγc hγc1
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hE⟩ := exists_regional_edgeDiskFamily_BE1 hβc hβγ hγc hγc1 K hK
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
+  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, ?_⟩
+  intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
   have hΔ1 : 1 ≤ Δ := by
     have hβ₂lt : β₂ < 1 := hβ₂small.trans (by norm_num)
     have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr
@@ -234,42 +261,32 @@ theorem exists_regional_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) :
     exact (show (1 : ℝ) ≤ 100 by norm_num).trans (h100.trans hΔ).le
   have hΔpos : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, hE⟩ := hE β₂ Δ hβ₂ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
-    hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
+  refine ⟨τ₀, hτ₀, bc₀, hbc₀, ?_⟩
+  intro σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
+    hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   obtain ⟨a₀, b₁, ha₀, hb₁, hE⟩ := hE σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b'
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 v hv Aprof
-    => ?_⟩
+  refine ⟨a₀, b₁, ha₀, hb₁, ?_⟩
+  intro σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 v hv Aprof
   obtain ⟨bd₀, hbd₀, hE⟩ := hE Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 v hv Aprof
-  refine ⟨bd₀, hbd₀, fun b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs => ?_⟩
+  refine ⟨bd₀, hbd₀, ?_⟩
+  intro b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs
   obtain ⟨b₀e, hb₀e, hE⟩ := hE b hb hbs hbc hbb₁ hsource hbd
   obtain ⟨βS, hβS, hS⟩ := exists_regional_slimFamily_vs_BCG2 hΔ1 hσs hσs1 hvs K hK hv Aprof
-  refine ⟨min b₀e βS, lt_min hb₀e hβS, fun β hβ2 hβ1 hβ1b hβ3 Lmax => ?_⟩
+  refine ⟨min b₀e βS, lt_min hb₀e hβS, ?_⟩
+  intro β hβ2 hβ1 hβ1b hβ3 Lmax
   have hβ1e : β 1 < b₀e := hβ1b.trans_le (min_le_left _ _)
   have hβ1S : β 1 < βS := hβ1b.trans_le (min_le_right _ _)
   have hβ2pos : 0 < β 2 := by rw [hβ2]; exact hβ₂
+  have hLbounds := regional_buffer_radius_bounds_BCG2 hΔpos hκ₀ hb hβ1 hβ2pos
   refine ⟨(3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ + 4 * (1 + 2 * 2000000 + 1 / 3) * Δ +
-      (10000 * Δ + κ₀⁻¹) + b⁻¹ + (β 1)⁻¹ + (β 2)⁻¹, by positivity,
-    fun Lbig hL₀ hLmax X mX _ _ _ _ _ _ g hmetric o ρ hρpos hρsm hρlip U₁ U₂ Kc hKc hU₁ hU₂
-    hmargin Ue₁ Ue₂ hUe hmarginE hdomE hmodel hsecL hvol hder => ?_⟩
+      (10000 * Δ + κ₀⁻¹) + b⁻¹ + (β 1)⁻¹ + (β 2)⁻¹, hLbounds.1, ?_⟩
+  intro Lbig hL₀ hLmax X mX _ _ _ _ _ _ g hmetric o ρ hρpos hρsm hρlip U₁ U₂ Kc hKc hU₁ hU₂
+    hmargin Ue₁ Ue₂ hUe hmarginE hdomE hmodel hsecL hvol hder
   have hforms := fun p (hp : p ∈ U₁) => regional_sectional_forms_BDRY4 g (hρpos p) hΔ1 hκ₀ hb hβ1
     hβ2pos (fun L hL hLL => hsecL p hp L hL (hLL.trans hL₀))
-  have hβ1L : (β 1)⁻¹ ≤ Lbig := by
-    refine le_trans ?_ hL₀
-    have h1 : 0 < (3 * 2000000 + 2 / 3) * Δ := by positivity
-    have h2 : 0 < 4 * (1 + 2 * 2000000 + 1 / 3) * Δ := by positivity
-    have h3 : 0 < 10000 * Δ + κ₀⁻¹ := by positivity
-    have h4 : 0 < b⁻¹ := inv_pos.mpr hb
-    have h5 : 0 < (β 2)⁻¹ := inv_pos.mpr hβ2pos
-    linarith only [h1, h2, h3, h4, h5]
-  have hbL : b⁻¹ ≤ Lbig := by
-    refine le_trans ?_ hL₀
-    have h1 : 0 < (3 * 2000000 + 2 / 3) * Δ := by positivity
-    have h2 : 0 < 4 * (1 + 2 * 2000000 + 1 / 3) * Δ := by positivity
-    have h3 : 0 < 10000 * Δ + κ₀⁻¹ := by positivity
-    have h4 : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-    have h5 : 0 < (β 2)⁻¹ := inv_pos.mpr hβ2pos
-    linarith only [h1, h2, h3, h4, h5]
+  have hβ1L : (β 1)⁻¹ ≤ Lbig := hLbounds.2.2.trans hL₀
+  have hbL : b⁻¹ ≤ Lbig := hLbounds.2.1.trans hL₀
   have hderb : ∀ p ∈ U₁, ∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R :=
@@ -290,13 +307,14 @@ theorem exists_regional_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) :
   obtain ⟨slim, hslimcv⟩ := hS X g hmetric o ρ hρpos hΛ.le hρlip hΛΔ β hβ1 hβ1S U₁ U₂ Kc hKc hU₁
     (fun p hp => (hforms p hp).2.2.1) hvol hder' (fun p hp => (hforms p hp).2.2.2.1)
   -- the edge half
-  obtain ⟨edge, hcoarse, -, -⟩ := hE X g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1e hσa₀ U₁ U₂ Kc hKc
+  have hEdgeOn := hE X g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1e hσa₀
+  obtain ⟨edge, hcoarse, -, -⟩ := hEdgeOn U₁ U₂ Kc hKc
     hU₁ hU₂ hmargin (fun p hp => hmodel p (hU₂ hp)) (fun p hp => (hforms p hp).2.2.2.2.1)
     (fun p hp => (hforms p hp).2.2.2.2.2.1) (fun p hp => (hforms p hp).2.2.2.2.2.2) hvol hderb
   -- the revised edge half: the SAME threshold chain, called on `(Ue₁, Ue₂)`
   have hUe1 : Ue₁ ⊆ U₁ := fun a ha =>
     hdomE a ha (mem_ball_self (mul_pos (mul_pos (by norm_num) hΔpos) (hρpos a)))
-  obtain ⟨edgeB, hcoarseB, hdiskB, hsecB⟩ := hE X g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1e hσa₀
+  obtain ⟨edgeB, hcoarseB, hdiskB, hsecB⟩ := hEdgeOn
     Ue₁ Ue₂ Kc hKc (hUe1.trans hU₁) hUe hmarginE (fun p hp => hmodel p (hUe1 (hUe hp)))
     (fun p hp => (hforms p (hUe1 hp)).2.2.2.2.1) (fun p hp => (hforms p (hUe1 hp)).2.2.2.2.2.1)
     (fun p hp => (hforms p (hUe1 hp)).2.2.2.2.2.2) (fun p hp => hvol p (hUe1 hp))

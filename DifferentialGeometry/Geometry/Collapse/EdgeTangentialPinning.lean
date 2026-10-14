@@ -244,14 +244,14 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
     rw [le_inv_comm₀ (by positivity) hb]
     exact hb300.le.trans (by rw [one_div])
   have hbone : b ≤ 1 / 10 := by
-    have h10 : (10 : ℝ) ≤ b⁻¹ := by linarith
+    have h10 : (10 : ℝ) ≤ b⁻¹ := by linarith only [hbinv, hΔ]
     have h := mul_le_mul_of_nonneg_left h10 hb.le
     rw [mul_inv_cancel₀ hb.ne'] at h
-    linarith
+    linarith only [h]
   have hd (x z : M) : (riemannianEDist I x z).toReal = dist x z := by
     rw [← IsRiemannianManifold.out, edist_dist, ENNReal.toReal_ofReal dist_nonneg]
   have hyp : dist y p < 16 * Δ := hy
-  have hyball : y ∈ ball p b⁻¹ := mem_ball.mpr (by linarith)
+  have hyball : y ∈ ball p b⁻¹ := mem_ball.mpr (by linarith only [hyp, hbinv, hΔ])
   -- the splitting at `y`
   have hrad := (abs_le.mp (α.radial_error y hyball)).2
   have hfy0 := WithLp.dist_fst_le (α.toFun y) (WithLp.toLp 2 ((0 : ℝ), y₀))
@@ -263,14 +263,15 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
   have hbuffer : |(α.toFun y).fst + T₀| + dist (α.toFun y).snd y₀ + 3 * b < b⁻¹ := by
     have := abs_add_le (α.toFun y).fst T₀
     rw [abs_of_pos hT₀pos] at this
-    linarith
+    linarith only [this, hfy0, hsy0, hrad, hyp, hT₀, hbone, hbinv, hΔ]
   obtain ⟨l, hlp, hlimg, -⟩ := α.exists_product_lift_radius _ _ hbuffer
   set tgt : WithLp 2 (ℝ × Y) := WithLp.toLp 2 ((α.toFun y).fst + T₀, (α.toFun y).snd)
   have hlp' : dist l p < 232 * Δ + 5 * b := by
     have := abs_add_le (α.toFun y).fst T₀
     rw [abs_of_pos hT₀pos] at this
-    linarith
-  have hlball : l ∈ ball p b⁻¹ := mem_ball.mpr (by linarith)
+    linarith only [hlp, this, hfy0, hsy0, hrad, hyp, hT₀]
+  have hlball : l ∈ ball p b⁻¹ :=
+    mem_ball.mpr (by linarith only [hlp', hbone, hbinv, hΔ])
   have htgt : dist (α.toFun y) tgt = T₀ := by
     rw [WithLp.prod_dist_eq_sqrt_sq_add_sq]
     change Real.sqrt (dist (α.toFun y).fst ((α.toFun y).fst + T₀) ^ 2 +
@@ -282,57 +283,65 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
     have h2 := dist_triangle (α.toFun y) tgt (α.toFun l)
     have h3 := dist_triangle (α.toFun y) (α.toFun l) tgt
     rw [dist_comm tgt (α.toFun l)] at h2
-    rw [abs_lt]; constructor <;> linarith
+    rw [abs_lt]
+    constructor <;> linarith only [h1.1, h1.2, h2, h3, hlimg, htgt]
   have hul : T₀ - 2 * b ≤ (α.toFun l).fst - (α.toFun y).fst := by
     have h := (WithLp.dist_fst_le (α.toFun l) tgt).trans_lt hlimg
     simp only [tgt, WithLp.toLp_fst, Real.dist_eq] at h
-    linarith [(abs_lt.mp h).1]
-  have hdyl : 0 < dist y l := by linarith [(abs_lt.mp hyl).1]
+    linarith only [(abs_lt.mp h).1]
+  have hdyl : 0 < dist y l := by
+    linarith only [(abs_lt.mp hyl).1, hT₀, hbΔ, hΔ]
   set eb : ℝ := 5 * b / T₀ with heb
   have heb0 : 0 ≤ eb := by positivity
   have hebT : eb * T₀ = 5 * b := by rw [heb]; field_simp
   have hebη : eb ≤ η₀ / 4 := by
     rw [heb, div_le_iff₀ hT₀pos, hT₀]
-    linarith
+    linarith only [hbη]
   have hslope : 1 - eb ≤ ((α.toFun l).fst - (α.toFun y).fst) / dist y l := by
     rw [le_div_iff₀ hdyl]
-    have heb1 : 0 ≤ 1 - eb := by linarith
-    have hup : dist y l < T₀ + 3 * b := by linarith [(abs_lt.mp hyl).2]
-    linarith [mul_le_mul_of_nonneg_left hup.le heb1, mul_nonneg hb.le heb0]
+    have heb1 : 0 ≤ 1 - eb := by linarith only [hebη, hη₀one]
+    have hup : dist y l < T₀ + 3 * b := by linarith only [(abs_lt.mp hyl).2]
+    linarith only [hul, hebT, mul_le_mul_of_nonneg_left hup.le heb1,
+      mul_nonneg hb.le heb0]
   -- the LFR19 test toward `l₊` and the Riesz step
   obtain ⟨wP, hwP, hwPl⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm y l
     (by rw [hd]; exact hdyl)
   rw [hd] at hwPl
-  have htP := abs_lt.mp (htest y (mem_ball.mpr (by linarith)) l (mem_ball.mpr (by linarith))
-    (by linarith [(abs_lt.mp hyl).1]) wP hwP hwPl)
-  have hsatP : 1 - (σ + eb) ≤ mvfderiv (I := I) f y wP := by linarith [htP.1]
+  have htP := abs_lt.mp (htest y (mem_ball.mpr (by linarith only [hyp, hΔ]))
+    l (mem_ball.mpr (by linarith only [hlp', hbΔ, hΔ]))
+    (by linarith only [(abs_lt.mp hyl).1, hT₀, hbΔ, hΔ]) wP hwP hwPl)
+  have hsatP : 1 - (σ + eb) ≤ mvfderiv (I := I) f y wP := by
+    linarith only [htP.1, hslope]
   have hunit : ∀ w : TangentSpace I y, g.inner y w w = 1 →
       |mvfderiv (I := I) f y w| ≤ 1 + σ := fun w hw =>
     DifferentialGeometry.Geometry.Comparison.abs_mvfderiv_le_of_lipschitzOn g hEnorm
       isOpen_univ (mem_univ y) hfy (fun x _ z _ => by
         have h := hflip.dist_le_mul x z
-        rwa [Real.dist_eq, Real.coe_toNNReal _ (by linarith)] at h) w hw
+        rwa [Real.dist_eq, Real.coe_toNNReal _ (by linarith only [hσ])] at h) w hw
   have hR := abs_sub_le_of_direction_saturation g hEnorm (α := σ) (ε := σ + eb)
-    (by linarith) (by linarith) (abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit) hwP hsatP X
+    (by linarith only [hσ, heb0]) (by linarith only [hσ, heb0])
+    (abs_mvfderiv_le_mul_sqrt_of_unit g hEnorm hunit) hwP hsatP X
   -- the scale-`Δ/100` product anchor at `y`
   have h4 : (4 * b)⁻¹ = b⁻¹ / 4 := by rw [mul_inv]; ring
-  obtain ⟨α', hα'⟩ := exists_recentered_product_approx α y (δ := 4 * b) (by linarith)
-    (by linarith) (by rw [h4]; linarith)
+  obtain ⟨α', hα'⟩ := exists_recentered_product_approx α y (δ := 4 * b)
+    (by linarith only [hb]) (by linarith only [hbone])
+    (by rw [h4]; linarith only [hyp, hbinv, hbone, hΔ])
   have hsec' : ∀ z ∈ ball y (4 * b)⁻¹, SectionalBoundedBelowAt g z (-(4 * b) ^ 2) := by
     intro z hz
     refine SectionalBoundedBelowAt.mono (hsec z ?_) ?_
     · have ht := dist_triangle z y p
       have hz' : dist z y < (4 * b)⁻¹ := hz
       rw [h4] at hz'
-      exact mem_ball.mpr (by linarith)
-    · linarith [sq_nonneg b, show (4 * b) ^ 2 = 16 * b ^ 2 by ring]
-  obtain ⟨A, hAaway, -, -, htestA⟩ := hA (4 * b) (by positivity) (by linarith) E H I M g hEnorm
+      exact mem_ball.mpr (by linarith only [ht, hz', hyp, hbinv, hΔ])
+    · linarith only [sq_nonneg b, show (4 * b) ^ 2 = 16 * b ^ 2 by ring]
+  obtain ⟨A, hAaway, -, -, htestA⟩ := hA (4 * b) (by positivity)
+    (by linarith only [hbβ]) E H I M g hEnorm
     Y y (α.toFun y).snd α' hsec'
   have hyA : 0 < dist y A := by
     have h := hAaway
     rw [mem_ball, not_lt] at h
     rw [dist_comm]
-    linarith [show 0 < 2 * (Δ / 100) by positivity]
+    linarith only [h, show 0 < 2 * (Δ / 100) by positivity]
   obtain ⟨U, hU, hUA⟩ := exists_unit_intrinsic_vector_of_pos_distance g hEnorm y A
     (by rw [hd]; exact hyA)
   rw [hd] at hUA
@@ -340,19 +349,20 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
   have hcoord (z : M) : (α'.toFun z).fst - (α'.toFun y).fst =
       (α.toFun z).fst - (α.toFun y).fst := by
     rw [hα', hα']; ring
-  have htUa := abs_lt.mp (htestA y hyy a (mem_ball.mpr (by rw [dist_comm]; linarith))
-    (by linarith) U v hU hv hUA hva)
+  have htUa := abs_lt.mp (htestA y hyy a (mem_ball.mpr (by
+      rw [dist_comm]; linarith only [ha2, hΔ]))
+    (by linarith only [ha1, hΔ]) U v hU hv hUA hva)
   have htUl := abs_lt.mp (htestA y hyy l (mem_ball.mpr (by
-      rw [dist_comm]; linarith [(abs_lt.mp hyl).2]))
-    (by linarith [(abs_lt.mp hyl).1]) U wP hU hwP hUA hwPl)
+      rw [dist_comm]; linarith only [(abs_lt.mp hyl).2, hT₀, hbΔ, hΔ]))
+    (by linarith only [(abs_lt.mp hyl).1, hT₀, hbΔ, hΔ]) U wP hU hwP hUA hwPl)
   rw [hcoord] at htUa htUl
-  have hya : 0 < dist y a := by linarith
+  have hya : 0 < dist y a := by linarith only [ha1, hΔ]
   have hratio : 1 - θ ≤ ((α.toFun a).fst - (α.toFun y).fst) / dist y a := by
     rw [le_div_iff₀ hya]; exact hD
-  have hUv : 1 - (θ + τ) ≤ g.inner y U v := by linarith [htUa.1]
+  have hUv : 1 - (θ + τ) ≤ g.inner y U v := by linarith only [htUa.1, hratio]
   have hUw : 1 - (eb + τ) ≤ g.inner y wP U := by
     rw [g.symm]
-    linarith [htUl.1]
+    linarith only [htUl.1, hslope]
   have h2 := abs_inner_sub_inner_le_of_inner_ge g hEnorm hwP hU hUw X
   have h3 := abs_inner_sub_inner_le_of_inner_ge g hEnorm hU hv hUv X
   -- the numerical choice

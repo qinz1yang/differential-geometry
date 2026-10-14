@@ -279,11 +279,14 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
     exact h
   have hcpt : ∀ m : ℝ, 0 < m → m < 5 →
       IsCompact (riemannianClosedBallOf D.terminal.metric N.center (m * A / sq)) :=
-    fun m hm0 hm5 => P.isCompact_riemannianClosedBallOf_of_scalar_le c hc hxc (by positivity)
-      (div_lt_div_of_pos_right (by nlinarith) hsq) hbd
+    by
+      intro m hm0 hm5
+      have hrlt : m * A / sq < 5 * A / sq :=
+        div_lt_div_of_pos_right (mul_lt_mul_of_pos_right hm5 hA) hsq
+      exact P.isCompact_riemannianClosedBallOf_of_scalar_le c hc hxc (by positivity) hrlt hbd
   obtain ⟨U, V, hU, hV, hUV, hcov, y, hyU, z, hzV, hy, hz⟩ :=
     hsides P (hε.trans (min_le_left _ _)) c hc e N hδ hk hcenter hfs (r := 2 * A / sq)
-      (by positivity)
+      (div_pos (mul_pos (by norm_num) hA) hsq)
       (hcpt 2 (by norm_num) (by norm_num)) hbase
   have hεpos : 0 < ε := P.epsilon_pos
   have hεm : ε ≤ neckModelTolerance (1 / 504) / 2 := hε.trans (min_le_right _ _)
@@ -292,18 +295,18 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
   have hneck := D.terminal.eventually_exists_spatialNeck_of_normalizedNeck N hα (by norm_num)
     (hδ.trans hεm) hkm
   have hball := D.terminal.eventually_riemannianBallOf_subset_image_closedBall N.center
-    (by positivity) (hcpt (19 / 4) (by norm_num) (by norm_num))
+    (div_pos (mul_pos (by norm_num) hA) hsq) (hcpt (19 / 4) (by norm_num) (by norm_num))
   have hlow := D.terminal.eventually_riemannianBallOf_subset_image_closedBall N.center
-    (by positivity) (hcpt (7 / 4) (by norm_num) (by norm_num))
+    (div_pos (mul_pos (by norm_num) hA) hsq) (hcpt (7 / 4) (by norm_num) (by norm_num))
   have hlt23 : ENNReal.ofReal (2 * A / sq) < ENNReal.ofReal (3 * A / sq) :=
-    (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-      (div_lt_div_of_pos_right (by linarith) hsq)
+    (ENNReal.ofReal_lt_ofReal_iff (div_pos (mul_pos (by norm_num) hA) hsq)).mpr
+      (div_lt_div_of_pos_right (by linarith only [hA]) hsq)
   have hupy := D.terminal.eventually_riemannianEDistOf_lt N.center y (hy ▸ hlt23)
   have hupz := D.terminal.eventually_riemannianEDistOf_lt N.center z (hz ▸ hlt23)
   have hscal : ∀ᶠ τ in 𝓝[<] D.endTime,
       |metricScalarAt (D.slab.flow.base.metric τ) N.center.val - q| < q / 10 := by
     have h := Metric.tendsto_nhds.mp (D.terminal.tendsto_metricScalarAt N.center) (q / 10)
-      (by positivity)
+      (div_pos hq (by norm_num))
     filter_upwards [h] with τ hτ
     rwa [Real.dist_eq] at hτ
   filter_upwards [hneck, hball, hlow, hupy, hupz, hscal, self_mem_nhdsWithin]
@@ -315,24 +318,26 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
   have hRτq : Rτ = metricScalarAt gτ N.center.val := rfl
   rw [← hRτq] at hs
   have hs1 := abs_lt.mp hs
-  have hRpos : 0 < Rτ := by linarith [hs1.1]
+  have hRpos : 0 < Rτ := by linarith only [hq, hs1.1]
   set sR := Real.sqrt Rτ with hsR
   have hsR : 0 < sR := Real.sqrt_pos.mpr hRpos
   have hsRlo : 9 / 10 * sq ≤ sR :=
-    (Real.le_sqrt (by positivity) hRpos.le).mpr (by nlinarith [hs1.1])
+    (Real.le_sqrt (mul_nonneg (by norm_num) hsq.le) hRpos.le).mpr
+      (by nlinarith only [hq, hsq2, hs1.1])
   have hsRhi : sR ≤ 4 / 3 * sq :=
-    Real.sqrt_le_iff.mpr ⟨by positivity, by nlinarith [hs1.2]⟩
+    Real.sqrt_le_iff.mpr ⟨mul_nonneg (by norm_num) hsq.le,
+      by nlinarith only [hq, hsq2, hs1.2]⟩
   have hr19 : 4 * A / sR ≤ 16 * (19 / 4 * A / sq) / 17 := by
     rw [show 16 * (19 / 4 * A / sq) / 17 = 76 * A / (17 * sq) by field_simp; ring,
-      div_le_div_iff₀ hsR (by positivity)]
-    nlinarith
+      div_le_div_iff₀ hsR (mul_pos (by norm_num) hsq)]
+    linarith only [mul_le_mul_of_nonneg_left hsRlo hA.le, mul_nonneg hA.le hsq.le]
   have hr7 : A / sR ≤ 16 * (7 / 4 * A / sq) / 17 := by
     rw [show 16 * (7 / 4 * A / sq) / 17 = 28 * A / (17 * sq) by field_simp; ring,
-      div_le_div_iff₀ hsR (by positivity)]
-    nlinarith
+      div_le_div_iff₀ hsR (mul_pos (by norm_num) hsq)]
+    linarith only [mul_le_mul_of_nonneg_left hsRlo hA.le, mul_nonneg hA.le hsq.le]
   have hr3 : 3 * A / sq ≤ 4 * A / sR := by
     rw [div_le_div_iff₀ hsq hsR]
-    nlinarith
+    linarith only [mul_le_mul_of_nonneg_left hsRhi hA.le]
   have hcover : riemannianBallOf gτ N.center.val (4 * A / sR) \
       nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ Subtype.val '' U ∪ Subtype.val '' V := by
     rintro w ⟨hwB, hwS⟩
@@ -357,8 +362,8 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice_of_frontier_scalar_lt
     obtain ⟨w', hw', hww⟩ := hb7 hmem
     rw [Subtype.val_injective hww] at hw'
     change riemannianEDistOf D.terminal.metric N.center w ≤ _ at hw'
-    rw [hw, ENNReal.ofReal_le_ofReal_iff (by positivity)] at hw'
-    exact absurd hw' (not_le.mpr (div_lt_div_of_pos_right (by linarith) hsq))
+    rw [hw, ENNReal.ofReal_le_ofReal_iff (div_pos (mul_pos (by norm_num) hA) hsq).le] at hw'
+    exact absurd hw' (not_le.mpr (div_lt_div_of_pos_right (by linarith only [hA]) hsq))
   have hup3 : ENNReal.ofReal (3 * A / sq) ≤ ENNReal.ofReal (4 * A / sR) :=
     ENNReal.ofReal_le_ofReal hr3
   exact hthr D.stage D.startTime D.endTime D.slab N.center.val τ hτ hQτ hwin hpinch hnc nk

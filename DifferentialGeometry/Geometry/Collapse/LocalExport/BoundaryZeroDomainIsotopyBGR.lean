@@ -407,6 +407,16 @@ def zspFace_ZSP35_BGR (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc
     ((f p (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 =
       2 / 5 * (f p (.inr (.inr (.inr (.inl k))))).snd}
 
+private theorem zsp_blend_bounds_ZSP35_BGR {a b t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) :
+    min a b ≤ a + t * (b - a) ∧ a + t * (b - a) ≤ max a b := by
+  constructor
+  · have hleft := mul_nonneg (sub_nonneg.mpr h1) (sub_nonneg.mpr (min_le_left a b))
+    have hright := mul_nonneg h0 (sub_nonneg.mpr (min_le_right a b))
+    nlinarith only [hleft, hright]
+  · have hleft := mul_nonneg (sub_nonneg.mpr h1) (sub_nonneg.mpr (le_max_left a b))
+    have hright := mul_nonneg h0 (sub_nonneg.mpr (le_max_right a b))
+    nlinarith only [hleft, hright]
+
 /-- **The two ends of (ZH)** (B:6466–6472): with (ZE) (`δ₀ < 1/1000`) and `e < 1/40`, the sublevel
 and level of `h₁ = ψ(η_k) + χ(η_k)(q − η_k)` at `.4` are exactly ZSP02's domain `Z_k` and its face
 set (ZF). -/
@@ -449,15 +459,15 @@ theorem zsp_sublevel_eq_ZSP35_BGR
       have : 0 < ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
           (((f z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 -
             2 / 5 * (f z (.inr (.inr (.inr (.inl k))))).snd) :=
-        mul_pos (inv_pos.mpr hR) (by linarith)
-      linarith
+        mul_pos (inv_pos.mpr hR) (sub_pos.mpr hc)
+      linarith only [h, this]
     · intro h
-      exact mul_nonpos_of_nonneg_of_nonpos (inv_pos.mpr hR).le (by linarith)
+      exact mul_nonpos_of_nonneg_of_nonpos (inv_pos.mpr hR).le (sub_nonpos.mpr h)
   have hqeq : ∀ z, zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 = 2 / 5 ↔
       ((f z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 =
         2 / 5 * (f z (.inr (.inr (.inr (.inl k))))).snd := fun z => by
     rw [← sub_eq_zero, hq z, mul_eq_zero, sub_eq_zero]
-    simp [hR.ne']
+    simp only [inv_ne_zero hR.ne', false_or]
   have hvband : ∀ z, (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∈
       Icc (3 / 10 : ℝ) (4 / 5) →
         (1 - δ₀) * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius <
@@ -467,13 +477,13 @@ theorem zsp_sublevel_eq_ZSP35_BGR
       cgpGlobalMap_BAUGP L Z z (.inr (.inr (.inr (.inl k)))))
     rw [WithLp.sub_snd, hF2, hone z hb, mul_one] at hc2
     have := (abs_lt.mp (hc2.trans_lt (hZE z))).1
-    linarith
+    linarith only [this]
   have hball : ∀ z, z ∈ ball (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
       (35 / 100 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) ↔
       ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
         dist z (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center < 35 / 100 := fun z => by
     rw [mem_ball, inv_mul_lt_iff₀ hR]
-    constructor <;> intro h <;> linarith
+    simpa only [mul_comm]
   -- the domain
   have hdom : ∀ z, zspPsi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
       zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
@@ -486,62 +496,68 @@ theorem zsp_sublevel_eq_ZSP35_BGR
     rw [zspDomain_ZSP35_BGR, mem_union, hball z]
     simp only [mem_ofPred_eq]
     by_cases hA : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 3 / 10
-    · rw [zspPsi_eq_low_ZSP35 hA.le, zspChi_eq_zero_ZSP35 (Or.inl (by linarith)), zero_mul,
+    · rw [zspPsi_eq_low_ZSP35 hA.le, zspChi_eq_zero_ZSP35 (Or.inl (by linarith only [hA])), zero_mul,
         add_zero]
-      exact ⟨fun _ => Or.inl (by linarith), fun _ => by norm_num⟩
+      exact ⟨fun _ => Or.inl (by linarith only [hd.1, he, hA]), fun _ => by norm_num⟩
     by_cases hB : 1 / 2 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z
-    · rw [zspPsi_eq_high_ZSP35 hB.le, zspChi_eq_zero_ZSP35 (Or.inr (by linarith)), zero_mul,
+    · rw [zspPsi_eq_high_ZSP35 hB.le, zspChi_eq_zero_ZSP35 (Or.inr (by linarith only [hB])), zero_mul,
         add_zero]
       refine ⟨fun h => by norm_num at h, ?_⟩
       rintro (h | ⟨hv, hu⟩)
-      · linarith
+      · linarith only [h, hd.2, he, hB]
       · have := (hrad z hv).2.1 (by rw [h45]; exact hu)
-        linarith
+        linarith only [this, hB]
     push Not at hA hB
     by_cases hC : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 381 / 1000
     · obtain ⟨-, hv, hu⟩ := hann z hA hC
       rw [h45] at hu
-      refine ⟨fun _ => Or.inr ⟨by linarith, hu.le⟩, fun _ => ?_⟩
+      refine ⟨fun _ => Or.inr ⟨by linarith only [hv, hR], hu.le⟩, fun _ => ?_⟩
       have hqlt : zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 < 2 / 5 := by
         have := (hqle z).mpr hu.le
         rcases this.lt_or_eq with h | h
         · exact h
         · exact absurd ((hqeq z).mp h) hu.ne
       by_cases h31 : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 31 / 100
-      · rw [zspChi_eq_zero_ZSP35 (Or.inl (by linarith)), zero_mul, add_zero]
-        exact zspPsi_le_iff_ZSP35.mpr (by linarith)
+      · rw [zspChi_eq_zero_ZSP35 (Or.inl (by linarith only [h31])), zero_mul, add_zero]
+        exact zspPsi_le_iff_ZSP35.mpr (by linarith only [hC])
       · push Not at h31
-        rw [zspPsi_eq_self_ZSP35 h31 (by linarith)]
-        nlinarith only [hC, c0, c1, hqlt]
+        rw [zspPsi_eq_self_ZSP35 h31 (by linarith only [hC])]
+        exact (zsp_blend_bounds_ZSP35_BGR
+          (a := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
+          (b := zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5) c0 c1).2.trans
+          (max_le (by linarith only [hC]) hqlt.le)
     push Not at hC
-    have hv := hvband z ⟨hA, by linarith⟩
-    have hclose := zsp_q_close_ZSP35_BGR L Z k f hZE (p := z) ⟨hA, by linarith⟩
+    have hv := hvband z ⟨hA, by linarith only [hB]⟩
+    have hclose := zsp_q_close_ZSP35_BGR L Z k f hZE (p := z) ⟨hA, by linarith only [hB]⟩
     have hnb : ¬ ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
         dist z (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center < 35 / 100 := by
       intro h
-      linarith
+      linarith only [hd.2, he, hC, h]
     have hv9 : 9 / 10 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius ≤
         (f z (.inr (.inr (.inr (.inl k))))).snd := by nlinarith only [hR, hδ₀, hv]
     rw [or_iff_right hnb, and_iff_right hv9, ← hqle z]
     by_cases hD : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 46 / 100
-    · rw [zspPsi_eq_self_ZSP35 (by linarith) (by linarith), zspChi_eq_one_ZSP35 (by linarith) hD,
+    · rw [zspPsi_eq_self_ZSP35 (by linarith only [hC]) (by linarith only [hD]),
+        zspChi_eq_one_ZSP35 (by linarith only [hC]) hD,
         one_mul, add_sub_cancel]
     · push Not at hD
       have hq4 : 2 / 5 < zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5 := by
         have := (abs_lt.mp hclose).1
-        linarith
-      refine ⟨fun h => ?_, fun h => by linarith⟩
+        linarith only [this, hδ₀, hD]
+      refine ⟨fun h => ?_, fun h => False.elim ((not_le.mpr hq4) h)⟩
       by_cases h49 : (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 49 / 100
-      · rw [zspPsi_eq_self_ZSP35 (by linarith) h49] at h
-        by_cases hχ : zspChi_ZSP35 ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) ≤
-            1 / 2
-        · nlinarith only [h, hD, hq4, c0, c1, hχ]
-        · push Not at hχ
-          nlinarith only [h, hD, hq4, c0, c1, hχ]
+      · rw [zspPsi_eq_self_ZSP35 (by linarith only [hC]) h49] at h
+        have hlow := (zsp_blend_bounds_ZSP35_BGR
+          (a := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
+          (b := zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5) c0 c1).1
+        have hη4 : (2 / 5 : ℝ) < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z := by
+          linarith only [hD]
+        have hgt := (lt_min hη4 hq4).trans_le hlow
+        exact False.elim ((not_le.mpr hgt) h)
       · push Not at h49
-        rw [zspChi_eq_zero_ZSP35 (Or.inr (by linarith)), zero_mul, add_zero,
+        rw [zspChi_eq_zero_ZSP35 (Or.inr (by linarith only [h49])), zero_mul, add_zero,
           zspPsi_le_iff_ZSP35] at h
-        linarith
+        linarith only [h, h49]
   refine ⟨Set.ext hdom, Set.ext fun z => ?_⟩
   simp only [mem_ofPred_eq, zspFace_ZSP35_BGR]
   constructor
@@ -549,18 +565,18 @@ theorem zsp_sublevel_eq_ZSP35_BGR
     have hloc := zsp_level_location_ZSP35
       (η := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)
       (q := zspQCLM_ZSP35_BGR L Z k (f z) + 2 / 5) (τ := 1) ⟨zero_le_one, le_rfl⟩ (fun h1 h2 => by
-        have := zsp_q_close_ZSP35_BGR L Z k f hZE (p := z) ⟨by linarith, by linarith⟩
-        linarith) (by rw [one_mul]; exact h)
+        have := zsp_q_close_ZSP35_BGR L Z k f hZE (p := z) ⟨by linarith only [h1], by linarith only [h2]⟩
+        linarith only [this, hδ₀]) (by rw [one_mul]; exact h)
     obtain ⟨hl1, hl2⟩ := abs_lt.mp hloc
-    rw [zspPsi_eq_self_ZSP35 (by linarith) (by linarith), zspChi_eq_one_ZSP35 (by linarith)
-      (by linarith), one_mul, add_sub_cancel] at h
-    have hv := hvband z ⟨by linarith, by linarith⟩
+    rw [zspPsi_eq_self_ZSP35 (by linarith only [hl1]) (by linarith only [hl2]),
+      zspChi_eq_one_ZSP35 (by linarith only [hl1]) (by linarith only [hl2]), one_mul, add_sub_cancel] at h
+    have hv := hvband z ⟨by linarith only [hl1], by linarith only [hl2]⟩
     exact ⟨by nlinarith only [hR, hδ₀, hv], (hqeq z).mp h⟩
   · rintro ⟨hv, hu⟩
     have hloc := (hrad z hv).2.2 (by rw [h45]; exact hu)
     obtain ⟨hl1, hl2⟩ := abs_lt.mp hloc
-    rw [zspPsi_eq_self_ZSP35 (by linarith) (by linarith), zspChi_eq_one_ZSP35 (by linarith)
-      (by linarith), one_mul, add_sub_cancel]
+    rw [zspPsi_eq_self_ZSP35 (by linarith only [hl1]) (by linarith only [hl2]),
+      zspChi_eq_one_ZSP35 (by linarith only [hl1]) (by linarith only [hl2]), one_mul, add_sub_cancel]
     exact (hqeq z).mpr hu
 
 /-- On the band (cutoff one), (ZE) keeps the adjusted marker above `(1 − δ₀)R_k`. -/

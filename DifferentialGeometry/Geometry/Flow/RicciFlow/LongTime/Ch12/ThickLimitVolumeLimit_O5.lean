@@ -124,6 +124,30 @@ theorem defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M)
         mul_le_mul_of_nonneg_left hle (by positivity)
     _ = sSup (defectSet_O5 g p) * g.inner p V V := by rw [hinv]; ring
 
+omit [SigmaCompactSpace M] in
+private theorem scaled_defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M)
+    (V : TangentSpace ThreeModel p) (τ t s : ℝ) (hτ : τ = t * s)
+    (hτpos : 0 < τ) (ht : 0 < t) (hs : 0 < s) (ε : ℝ)
+    (hD : sSup (defectSet_O5
+      (scaleMetric τ⁻¹ (inv_pos.mpr hτpos) g) p) ≤ ε) :
+    |2 * ricciTensor (scaleMetric t⁻¹ (inv_pos.mpr ht) g) p V V +
+      s⁻¹ * (scaleMetric t⁻¹ (inv_pos.mpr ht) g).inner p V V| ≤
+      ε * (s⁻¹ * (scaleMetric t⁻¹ (inv_pos.mpr ht) g).inner p V V) := by
+  subst τ
+  let g₁ := scaleMetric t⁻¹ (inv_pos.mpr ht) g
+  let g₂ := scaleMetric (t * s)⁻¹ (inv_pos.mpr (mul_pos ht hs)) g
+  have hq := defect_quad_le_O5 g₂ p V
+  have hnorm : g₂.inner p V V = s⁻¹ * g₁.inner p V V := by
+    dsimp only [g₁, g₂]
+    rw [scaleMetric_inner, scaleMetric_inner, mul_inv]
+    ring
+  have hric : ricciTensor g₂ p V V = ricciTensor g₁ p V V := by
+    dsimp only [g₁, g₂]
+    rw [ricciTensor_scaleMetric, ricciTensor_scaleMetric]
+  rw [hnorm, hric] at hq
+  exact hq.trans (mul_le_mul_of_nonneg_right hD
+    (mul_nonneg (inv_pos.mpr hs).le (metric_inner_self_nonneg g₁ p V)))
+
 end Static
 
 /-- Polarisation: symmetric continuous bilinear forms with proportional quadratic forms are
@@ -137,6 +161,36 @@ theorem bilin_eq_of_quad_eq_O5 {V : Type*} [NormedAddCommGroup V] [NormedSpace �
   simp only [map_add, add_apply] at h1
   rw [hA w v, hB w v] at h1
   linarith
+
+private theorem epsilon_mul_div_lt_O5 (B e : ℝ) (hB : 0 ≤ B) (he : 0 < e) :
+    e / (B + 1) * B < e := by
+  rw [div_mul_eq_mul_div, div_lt_iff₀ (add_pos_of_nonneg_of_pos hB zero_lt_one)]
+  nlinarith only [he]
+
+private theorem ricci_scalar_of_defect_limit_O5 (a b : ℕ → ℝ) (A B s : ℝ)
+    (hB : 0 ≤ s⁻¹ * B) (ha : Tendsto a atTop (𝓝 A)) (hb : Tendsto b atTop (𝓝 B))
+    (hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop,
+      |2 * a k + s⁻¹ * b k| ≤ ε * (s⁻¹ * b k)) :
+    A = -(2 * s)⁻¹ * B := by
+  have hlim : ∀ ε : ℝ, 0 < ε → |2 * A + s⁻¹ * B| ≤ ε * (s⁻¹ * B) := by
+    intro ε hε
+    have ht : Tendsto (fun k => ε * (s⁻¹ * b k) - |2 * a k + s⁻¹ * b k|) atTop
+        (𝓝 (ε * (s⁻¹ * B) - |2 * A + s⁻¹ * B|)) :=
+      (tendsto_const_nhds.mul (tendsto_const_nhds.mul hb)).sub
+        (((tendsto_const_nhds.mul ha).add (tendsto_const_nhds.mul hb)).abs)
+    have h0 := ge_of_tendsto ht ((hineq ε hε).mono fun k hk => sub_nonneg.mpr hk)
+    exact sub_nonneg.mp h0
+  have hzero : 2 * A + s⁻¹ * B = 0 := by
+    have hle : |2 * A + s⁻¹ * B| ≤ 0 := by
+      apply le_of_forall_pos_lt_add
+      intro e he
+      have h1 := hlim (e / (s⁻¹ * B + 1))
+        (div_pos he (add_pos_of_nonneg_of_pos hB zero_lt_one))
+      have h2 := epsilon_mul_div_lt_O5 (s⁻¹ * B) e hB he
+      simpa only [zero_add] using lt_of_le_of_lt h1 h2
+    exact abs_nonpos_iff.mp hle
+  rw [mul_inv]
+  linarith only [hzero]
 
 /-! ### The actual limit at time `s` as a pointed sequence / pointed manifold -/
 
@@ -186,7 +240,8 @@ theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : 
     ∀ v w : TangentSpace ThreeModel x,
       ricciTensor (Q.metric s) x v w = -(2 * s)⁻¹ * (Q.metric s).inner x v w := by
   have hs0 : 0 < s := Q.interval_pos hs
-  apply bilin_eq_of_quad_eq_O5 _ _ _ (ricciTensor_symm (Q.metric s) x) ((Q.metric s).symm x)
+  apply bilin_eq_of_quad_eq_O5 (ricciTensor (Q.metric s) x) ((Q.metric s).inner x)
+    (-(2 * s)⁻¹) (ricciTensor_symm (Q.metric s) x) ((Q.metric s).symm x)
   intro v
   -- the actual quantities
   let a : ℕ → ℝ := fun k => ricciTensor ((Q.seqAt_O5 s hs).obj (id k)).metric (Φ.map k x)
@@ -206,58 +261,25 @@ theorem ricci_point_of_defect_O5 (Q : ActualUnscathedParabolicLimit_S13 F) (s : 
     intro e he
     obtain ⟨k0, hk0⟩ :=
       PDE.RicciFlow.Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
-        C href {x} isCompact_singleton (e / (B + 1)) (by positivity)
+        C href {x} isCompact_singleton (e / (B + 1))
+          (div_pos he (add_pos_of_nonneg_of_pos hB0 zero_lt_one))
     refine ⟨k0, fun k hk => ?_⟩
     have h1 := (hk0 k hk).2 x (mem_singleton x) v
     rw [Real.dist_eq]
     calc |b k - B| ≤ e / (B + 1) * B := h1
-      _ < e := by
-        rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]; nlinarith
+      _ < e := epsilon_mul_div_lt_O5 B e hB0 he
   -- the defect inequality on the actual slices
   have hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, |2 * a k + s⁻¹ * b k| ≤ ε * (s⁻¹ * b k) := by
     intro ε hε
     filter_upwards [hdef ε hε] with k hk
     set sl := Q.slice k s hs
     set V := mfderiv ThreeModel ThreeModel (Φ.map k) x v
-    have hq := defect_quad_le_O5 sl.normalizedMetric (Φ.map k x) V
-    have hbk : 0 ≤ b k := metric_inner_self_nonneg _ _ _
-    have hnorm : sl.normalizedMetric.inner (Φ.map k x) V V = s⁻¹ * b k := by
-      change (scaleMetric sl.time⁻¹ (inv_pos.mpr sl.positive) sl.metric).inner (Φ.map k x) V V =
-        s⁻¹ * (scaleMetric (Q.times k)⁻¹ (inv_pos.mpr (Q.times_pos k)) sl.metric).inner (Φ.map k x) V V
-      rw [scaleMetric_inner, scaleMetric_inner, Q.slice_time k s hs, mul_inv]
-      ring
-    have hric : ricciTensor sl.normalizedMetric (Φ.map k x) V V = a k := by
-      change ricciTensor (scaleMetric sl.time⁻¹ (inv_pos.mpr sl.positive) sl.metric) (Φ.map k x) V V =
-        ricciTensor (scaleMetric (Q.times k)⁻¹ (inv_pos.mpr (Q.times_pos k)) sl.metric) (Φ.map k x) V V
-      rw [ricciTensor_scaleMetric, ricciTensor_scaleMetric]
-    rw [hnorm, hric] at hq
     have hD : sSup (defectSet_O5 sl.normalizedMetric (Φ.map k x)) < ε := hk
-    calc |2 * a k + s⁻¹ * b k| ≤ sSup (defectSet_O5 sl.normalizedMetric (Φ.map k x)) *
-          (s⁻¹ * b k) := hq
-      _ ≤ ε * (s⁻¹ * b k) :=
-          mul_le_mul_of_nonneg_right hD.le (mul_nonneg (inv_pos.mpr hs0).le hbk)
+    exact scaled_defect_quad_le_O5 sl.metric (Φ.map k x) V sl.time (Q.times k) s
+      (Q.slice_time k s hs) sl.positive (Q.times_pos k) hs0 ε hD.le
   -- pass to the limit
-  have hlim : ∀ ε : ℝ, 0 < ε → |2 * A + s⁻¹ * B| ≤ ε * (s⁻¹ * B) := by
-    intro ε hε
-    have ht : Tendsto (fun k => ε * (s⁻¹ * b k) - |2 * a k + s⁻¹ * b k|) atTop
-        (𝓝 (ε * (s⁻¹ * B) - |2 * A + s⁻¹ * B|)) :=
-      (tendsto_const_nhds.mul (tendsto_const_nhds.mul hb)).sub
-        (((tendsto_const_nhds.mul ha).add (tendsto_const_nhds.mul hb)).abs)
-    have h0 := ge_of_tendsto ht ((hineq ε hε).mono fun k hk => sub_nonneg.mpr hk)
-    linarith
-  have hzero : 2 * A + s⁻¹ * B = 0 := by
-    have hle : |2 * A + s⁻¹ * B| ≤ 0 := by
-      apply le_of_forall_pos_lt_add
-      intro e he
-      have hsB : 0 ≤ s⁻¹ * B := mul_nonneg (inv_pos.mpr hs0).le hB0
-      have := hlim (e / (s⁻¹ * B + 1)) (by positivity)
-      have h2 : e / (s⁻¹ * B + 1) * (s⁻¹ * B) < e := by
-        rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]; nlinarith
-      linarith
-    exact abs_nonpos_iff.mp hle
-  have : A = -(2 * s)⁻¹ * B := by
-    rw [mul_inv]; linarith
-  exact this
+  exact ricci_scalar_of_defect_limit_O5 a b A B s
+    (mul_nonneg (inv_pos.mpr hs0).le hB0) ha hb hineq
 
 /-- **LTF01b (canonical form).** For an actual unscathed parabolic limit `Q` whose convergence at
 time `s` is canonical, the centre statement C1 (`hcenter`) and the input V1a (`hseed`: a seed of

@@ -94,21 +94,32 @@ theorem fc27_first_of_tcp06_GAF4
         hausdorffEDist (gafCloudEnlarged L Z 0 ∩ ball x (sg * ρ (sel x) / Γ))
           ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : CGPTag L Z => ℝ²))) ∩
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x))) := by
-  rw [gafCloud_zero_GAF4, gafStageQ_zero_GAF4]
-  refine ⟨fun x hx => ⟨hdim x hx, le_top⟩, fun sel hsel x hx => ?_⟩
-  rw [gafCloudEnlarged_zero_GAF4] at hsel ⊢
-  have hx8 : x ∈ cgpGlobalMap L Z '' fc04Set L Z 8 :=
-    image_mono (fc04Set_mono L Z (by norm_num)) hx
-  have hF : cgpGlobalMap L Z (sel x) = x := by
-    rw [← cgpProjMap_univ_GAF L Z]
-    exact hsel x hx8
-  have hr : scaleRadius (cgpScaleTag L Z) sg x = sg * ρ (sel x) := by
-    have h0 := (fc04_first_cloud_scale L Z (L' := 0) hsg (by norm_num)).1 (sel x)
-    rw [hF] at h0
-    exact h0
-  have h := hcs x hx
-  rw [hr] at h
-  exact h
+  constructor
+  · intro x hx
+    rw [gafCloud_zero_GAF4] at hx
+    refine ⟨hdim x hx, ?_⟩
+    rw [gafStageQ_zero_GAF4]
+    exact le_top
+  · intro sel hsel x hx
+    rw [gafCloud_zero_GAF4] at hx
+    have hx8 : x ∈ cgpGlobalMap L Z '' fc04Set L Z 8 :=
+      image_mono (fc04Set_mono L Z (by norm_num)) hx
+    have hxE : x ∈ gafCloudEnlarged L Z 0 := by
+      rw [gafCloudEnlarged_zero_GAF4]
+      exact hx8
+    have hF : cgpGlobalMap L Z (sel x) = x := by
+      rw [← cgpProjMap_univ_GAF L Z]
+      exact hsel x hxE
+    have hr : scaleRadius (cgpScaleTag L Z) sg x = sg * ρ (sel x) := by
+      have h0 : scaleRadius (cgpScaleTag L Z) sg (cgpGlobalMap L Z (sel x)) =
+          sg * ρ (sel x) :=
+        (fc04_first_cloud_scale L Z (L' := 0) hsg (by norm_num)).1 (sel x)
+      rw [hF] at h0
+      exact h0
+    rw [gafCloudEnlarged_zero_GAF4]
+    have h := hcs x hx
+    rw [hr] at h
+    exact h
 
 end Model
 

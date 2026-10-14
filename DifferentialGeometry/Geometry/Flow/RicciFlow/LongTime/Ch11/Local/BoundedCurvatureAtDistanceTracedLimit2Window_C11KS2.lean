@@ -72,6 +72,41 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_C11KS2 {P : OrientedTh
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
+private theorem propagation_radius_bounds_C11KS2 (Cgrad : ℝ≥0) {Q R₀ Rad : ℝ}
+    (hQ : 0 < Q) (hR₀ : 0 < R₀) (hR₀Rad : R₀ + 2 ≤ Rad) :
+    Real.sqrt Q *
+        (2 * (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+          Real.sqrt (2 * Q)))) ≤ Rad ∧
+      0 < 2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+        Real.sqrt (2 * Q)) := by
+  have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
+  have hlpr' := Perelman.CanonicalNeighborhood.localPropagationRadius_le Cgrad.coe_nonneg
+  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have hs2 : Real.sqrt Q ≤ Real.sqrt (2 * Q) :=
+    Real.sqrt_le_sqrt (by linarith only [hQ])
+  have h1 := div_le_div_of_nonneg_left hlpr.le hsQ hs2
+  have h2 : Real.sqrt Q *
+      (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad / Real.sqrt Q) =
+      Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
+    mul_div_cancel₀ _ hsQ.ne'
+  have h3 := mul_le_mul_of_nonneg_left h1 hsQ.le
+  constructor
+  · linarith only [hlpr', h3, h2, hR₀, hR₀Rad]
+  · have : 0 < Real.sqrt (2 * Q) := hsQ.trans_le hs2
+    positivity
+
+private theorem temporal_buffer_budget_C11KS2 (Ctime : ℝ≥0) {Amax θ : ℝ}
+    (hAmax : 1 ≤ Amax) (hθ : 0 < θ)
+    (hθbudget : θ * (6 * ((Ctime : ℝ) + 1) * Amax) ≤ 1) :
+    6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 := by
+  linarith only [hθbudget, mul_nonneg (zero_le_one.trans hAmax) hθ.le]
+
+private theorem scalar_buffer_bound_C11KS2 {B Amax Q S : ℝ}
+    (hQ : 0 < Q) (hAmax : 1 ≤ Amax) (hBA : B ≤ Amax) (hb : S ≤ B * Q) :
+    S ≤ 2 * (Amax * Q) := by
+  linarith only [hb, mul_le_mul_of_nonneg_right hBA hQ.le,
+    mul_nonneg (zero_le_one.trans hAmax) hQ.le]
+
 /-- **`TL2:73` 的 Age_β 形（`_rad_age_C11KS2`）**：`…_rad_window_P6WB` 副本，第一层假设换 Age_β，
 叶子换 F1 / F2 的 Age 版（buffer 截短在叶子里）。其余逐字。 -/
 theorem
@@ -197,28 +232,7 @@ theorem
       (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val))) ⊆ U i := by
     intro i
-    have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
-    have hlpr' := Perelman.CanonicalNeighborhood.localPropagationRadius_le Cgrad.coe_nonneg
-    have hsQ : 0 < Real.sqrt ((A i).flow.scalar (time i) (x i).val) :=
-      Real.sqrt_pos.mpr (hQpos i)
-    have hs2 : Real.sqrt ((A i).flow.scalar (time i) (x i).val) ≤
-        Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) :=
-      Real.sqrt_le_sqrt (by linarith only [hQpos i])
-    have h1 := div_le_div_of_nonneg_left hlpr.le hsQ hs2
-    have h2 : Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
-        (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-          Real.sqrt ((A i).flow.scalar (time i) (x i).val)) =
-        Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
-      mul_div_cancel₀ _ hsQ.ne'
-    have h3 := mul_le_mul_of_nonneg_left h1 hsQ.le
-    have hrad : Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
-        (2 * (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-          Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)))) ≤ Rad := by
-      nlinarith only [hlpr', h3, h2, hR₀, hR₀Rad]
-    have hρ : 0 < 2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-        Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) := by
-      have : 0 < Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) := hsQ.trans_le hs2
-      positivity
+    obtain ⟨hrad, hρ⟩ := propagation_radius_bounds_C11KS2 Cgrad (hQpos i) hR₀ hR₀Rad
     exact (A i).eventually_moving_ball_subset_of_terminal_ball_P6L (U i) (x i).val hρ
       (endpoint_ball_subset_of_scaled_limit_ball_C11KS2 (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
@@ -276,18 +290,15 @@ theorem
     have hθθ₀ : θ ≤ θ₀ := min_le_left _ _
     have hθbudget : θ * (6 * ((Ctime : ℝ) + 1) * Amax) ≤ 1 :=
       (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
-    have hbudget : 6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 := by
-      have hC : (0 : ℝ) ≤ Ctime := Ctime.coe_nonneg
-      nlinarith only [hθbudget, mul_nonneg (zero_le_one.trans hAmax) hθ.le]
+    have hbudget : 6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 :=
+      temporal_buffer_budget_C11KS2 Ctime hAmax hθ hθbudget
     refine ⟨r, Amax, θ, hr, hRr, hAmax, hθ, hbudget, ?_⟩
     filter_upwards [hB, htr] with i hi hti
     obtain ⟨first, hfirst, htrf⟩ := hti
     refine ⟨hi.1, ?_, first, htrf, ?_⟩
     · intro y hy
       have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
-      have hQi := hQpos i
-      nlinarith only [hb, mul_le_mul_of_nonneg_right hBA hQi.le,
-        mul_nonneg (zero_le_one.trans hAmax) hQi.le]
+      exact scalar_buffer_bound_C11KS2 (hQpos i) hAmax hBA hb
     · have hdiv : θ / (A i).flow.scalar (time i) (x i).val ≤
           θ₀ / (A i).flow.scalar (time i) (x i).val :=
         div_le_div_of_nonneg_right hθθ₀ (hQpos i).le
@@ -326,7 +337,6 @@ theorem
     (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) (fun i => hUrho (ind i)) hbufR
     (fun i => σ (ind i)) hκ hσ₀ (fun i => hσQ (ind i)) (fun i => htested (ind i))
   refine ⟨rho, hrho, by linarith only [hrhoR, hR₀Rad], ind, hind, z, ?_⟩
-  dsimp only
   have hconv :=
     ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces_age_C11KS2
       Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
@@ -344,7 +354,6 @@ theorem
         filter_upwards [hb] with i hi
         obtain ⟨first, htrace, hstart⟩ := hi.2.2
         exact ⟨hi.1, hi.2.1, first, Fin.le_last first, htrace, hstart⟩) hvol
-  dsimp only at hconv
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric⟩ := hconv
   have hscalarOne : metricScalarAt P.metric P.basepoint = 1 :=

@@ -82,6 +82,34 @@ private theorem endpoint_ball_subset_of_scaled_limit_ball_P6L {P : OrientedThree
         (ENNReal.ofReal_mul (Real.sqrt_nonneg Q)).symm
     _ ≤ ENNReal.ofReal Rad := ENNReal.ofReal_le_ofReal hr
 
+private theorem scaled_propagation_radius_le_P6L (Cgrad : ℝ≥0) {Q R Rad : ℝ}
+    (hQ : 0 < Q) (hR : 0 < R) (hRad : R + 2 ≤ Rad) :
+    Real.sqrt Q *
+      (2 * (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
+        Real.sqrt (2 * Q)))) ≤ Rad := by
+  have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
+  have hlpr' := Perelman.CanonicalNeighborhood.localPropagationRadius_le Cgrad.coe_nonneg
+  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
+  have hs2 : Real.sqrt Q ≤ Real.sqrt (2 * Q) :=
+    Real.sqrt_le_sqrt (by linarith only [hQ])
+  have h1 := div_le_div_of_nonneg_left hlpr.le hsQ hs2
+  have h2 : Real.sqrt Q *
+      (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad / Real.sqrt Q) =
+      Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
+    mul_div_cancel₀ _ hsQ.ne'
+  have h3 := mul_le_mul_of_nonneg_left h1 hsQ.le
+  nlinarith only [h3, h2, hlpr', hR, hRad]
+
+private theorem backward_trace_budget_P6L {C A θ : ℝ} (hA : 0 ≤ A) (hθ : 0 ≤ θ)
+    (hbudget : θ * (6 * (C + 1) * A) ≤ 1) : 6 * C * (A * θ) ≤ 1 := by
+  calc
+    6 * C * (A * θ) ≤ 6 * (C + 1) * (A * θ) :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) (by norm_num))
+        (mul_nonneg hA hθ)
+    _ = θ * (6 * (C + 1) * A) := by ring
+    _ ≤ 1 := hbudget
+
 /-- **`_P6L`（L6-A 接口，合同表 #10）**：原
 `RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_traced_buffer`
 （`TracedLimit:47`）。改动见文件头；结论逐字。 -/
@@ -205,27 +233,14 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val))) ⊆ U i := by
     intro i
     have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
-    have hlpr' := Perelman.CanonicalNeighborhood.localPropagationRadius_le Cgrad.coe_nonneg
-    have hsQ : 0 < Real.sqrt ((A i).flow.scalar (time i) (x i).val) :=
-      Real.sqrt_pos.mpr (hQpos i)
-    have hs2 : Real.sqrt ((A i).flow.scalar (time i) (x i).val) ≤
-        Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) :=
-      Real.sqrt_le_sqrt (by linarith only [hQpos i])
-    have h1 := div_le_div_of_nonneg_left hlpr.le hsQ hs2
-    have h2 : Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
-        (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-          Real.sqrt ((A i).flow.scalar (time i) (x i).val)) =
-        Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad :=
-      mul_div_cancel₀ _ hsQ.ne'
-    have h3 := mul_le_mul_of_nonneg_left h1 hsQ.le
     have hrad : Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
         (2 * (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-          Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)))) ≤ Rad := by
-      nlinarith only [h3, h2, hlpr', hR₀, hR₀Rad]
+          Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)))) ≤ Rad :=
+      scaled_propagation_radius_le_P6L Cgrad (hQpos i) hR₀ hR₀Rad
     have hρ : 0 < 2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
-        Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) := by
-      have : 0 < Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) := hsQ.trans_le hs2
-      positivity
+        Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) :=
+      mul_pos (by norm_num) (div_pos hlpr
+        (Real.sqrt_pos.mpr (mul_pos (by norm_num) (hQpos i))))
     exact (A i).eventually_moving_ball_subset_of_terminal_ball_P6L (U i) (x i).val hρ
       (endpoint_ball_subset_of_scaled_limit_ball_P6L (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
@@ -244,7 +259,8 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
   have hUrho : ∀ i, ∀ y ∈ riemannianBallOf
       (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
         (L i).metric) (x i) rho, y.val ∈ U i :=
-    fun i y hy => hU i y (DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith only [hrhoR, hR₀Rad]) hy)
+    fun i y hy => hU i y (DifferentialGeometry.riemannianBallOf_mono _ _
+      (hrhoR.trans ((le_add_of_nonneg_right (by norm_num : (0 : ℝ) ≤ 2)).trans hR₀Rad)) hy)
   have hbuf : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
       0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
       ∀ᶠ i in atTop,
@@ -266,23 +282,29 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     let r := (rho - R) / 2
     have hr : 0 < r := half_pos (sub_pos.mpr hRrho)
     have hRr : R + r < rho := by dsimp [r]; linarith only [hRrho]
-    obtain ⟨B, hB⟩ := hinner (R + r) (by positivity) hRr
+    have hRrpos : 0 < R + r := add_pos hR hr
+    obtain ⟨B, hB⟩ := hinner (R + r) hRrpos hRr
     let Amax := max 1 B
     have hAmax : 1 ≤ Amax := le_max_left _ _
     have hBA : B ≤ Amax := le_max_right _ _
-    obtain ⟨B', hB'⟩ := hinner (R + r + r / 2) (by positivity) (by dsimp only [r]; linarith only [hRrho])
-    obtain ⟨θ₀, hθ₀, htr⟩ := htrace (R + r) (r / 2) (max 1 B') (by positivity) (by positivity)
+    have hrhalf : 0 < r / 2 := half_pos hr
+    obtain ⟨B', hB'⟩ := hinner (R + r + r / 2) (add_pos hRrpos hrhalf)
+      (by dsimp only [r]; linarith only [hRrho])
+    obtain ⟨θ₀, hθ₀, htr⟩ := htrace (R + r) (r / 2) (max 1 B') hRrpos hrhalf
       (hB'.mono fun i hi y hy => by
         have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
         exact hb.trans (mul_le_mul_of_nonneg_right (le_max_right 1 B') (hQpos i).le))
     let θ := min θ₀ (1 / (6 * ((Ctime : ℝ) + 1) * Amax))
-    have hθ : 0 < θ := lt_min hθ₀ (by positivity)
+    have hdenom : 0 < 6 * ((Ctime : ℝ) + 1) * Amax :=
+      mul_pos (mul_pos (by norm_num)
+        (add_pos_of_nonneg_of_pos Ctime.coe_nonneg zero_lt_one))
+        (zero_lt_one.trans_le hAmax)
+    have hθ : 0 < θ := lt_min hθ₀ (one_div_pos.mpr hdenom)
     have hθθ₀ : θ ≤ θ₀ := min_le_left _ _
     have hθbudget : θ * (6 * ((Ctime : ℝ) + 1) * Amax) ≤ 1 :=
-      (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
-    have hbudget : 6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 := by
-      have hC : (0 : ℝ) ≤ Ctime := Ctime.coe_nonneg
-      nlinarith only [hC, hθbudget, mul_nonneg (zero_le_one.trans hAmax) hθ.le]
+      (le_div_iff₀ hdenom).mp (min_le_right _ _)
+    have hbudget : 6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 :=
+      backward_trace_budget_P6L (zero_le_one.trans hAmax) hθ.le hθbudget
     refine ⟨r, Amax, θ, hr, hRr, hAmax, hθ, hbudget, ?_⟩
     filter_upwards [hB, htr] with i hi hti
     obtain ⟨first, hfirst, htrf⟩ := hti
@@ -329,7 +351,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) (fun i => hUrho (ind i)) hbufR
     (fun i => σ (ind i)) hκ hσ₀ (fun i => hσQ (ind i)) (fun i => htested (ind i))
   refine ⟨rho, hrho, ind, hind, z, ?_⟩
-  dsimp only
+  intro X
   have hconv :=
     ObservedHistory.exists_terminal_pointed_convergence_of_buffered_backward_traces_P6L
       Phi hPhi (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
@@ -346,7 +368,6 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
         filter_upwards [hb] with i hi
         obtain ⟨first, htrace, hstart⟩ := hi.2.2
         exact ⟨hi.1, hi.2.1, first, Fin.le_last first, htrace, hstart⟩) hvol
-  dsimp only at hconv
   obtain ⟨f, hf, r, hr, hrlim, P, F, M, hcanonicalDomain, hradial, hcompact, hcapture,
       hmetric⟩ := hconv
   have hscalarOne : metricScalarAt P.metric P.basepoint = 1 :=

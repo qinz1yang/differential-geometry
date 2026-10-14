@@ -147,7 +147,7 @@ theorem eventually_edgeSourceSlab_core_section
     ∀ᶠ i in atTop, ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → M i, Continuous sec ∧
       ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ),
         f i (sec a) = a ∧ F i (sec a) / ρ i (sec a) < Δ / 100 ∧ dist (sec a) (j i q) < 10 * Δ := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hr2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast hk
   have hK2 : 2 ≤ k + 2 := by omega
   have _ : CompleteSpace N := complete_of_proper
@@ -186,14 +186,16 @@ theorem eventually_edgeSourceSlab_core_section
     have hyq : dist y q ≤ 210 * Δ := by
       have := dist_triangle y x q
       rw [dist_comm y x, hxy] at this
-      linarith
-    have hx3 : x ∈ ball q (300 * Δ) := mem_ball.mpr (by linarith)
-    have hy3 : y ∈ ball q (300 * Δ) := mem_ball.mpr (by linarith)
+      linarith only [this, hxq, hℓdef]
+    have hx3 : x ∈ ball q (300 * Δ) := mem_ball.mpr (by linarith only [hxq, hΔ0])
+    have hy3 : y ∈ ball q (300 * Δ) := mem_ball.mpr (by linarith only [hyq, hΔ0])
     have hq3 : q ∈ ball q (300 * Δ) := mem_ball_self (by positivity)
     have h1 := abs_lt.mp (hi x hx3 q hq3)
     have h2 := abs_lt.mp (hi y hy3 q hq3)
     have h3 := abs_lt.mp (hi x hx3 y hy3)
-    refine ⟨mem_ball.mpr (by linarith), mem_ball.mpr (by linarith), by linarith⟩
+    refine ⟨mem_ball.mpr (by linarith only [h1.2, hxq, hΔ0]),
+      mem_ball.mpr (by linarith only [h2.2, hyq, hΔ0]), ?_⟩
+    linarith only [h3.1, hxy, hℓdef, hΔ0]
   have hfsm : ∀ᶠ i in atTop, ∀ x ∈ C, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (f i) (j i x) := by
     filter_upwards [hball3] with i hi x hx
     have hO := hOfb i (ball_subset_closedBall (hi x hx).1)
@@ -219,8 +221,8 @@ theorem eventually_edgeSourceSlab_core_section
     simp only [← hQU] at h
     exact h
   have hhgt := eventually_abs_height_sub_axisDist_le (fun i => (j i : N → M i)) q hdist e heq
-    hΔ0 hτ.le (by linarith) Q hQp hQdist hheight hcoord (21 * Real.sqrt τ)
-    (by have := Real.sqrt_pos.mpr hτ; linarith)
+    hΔ0 hτ.le (by linarith only [hτ1]) Q hQp hQdist hheight hcoord (21 * Real.sqrt τ)
+    (by have := Real.sqrt_pos.mpr hτ; linarith only [this])
   have hsqτ : Real.sqrt τ ≤ 1 / 10 ^ 4 := by
     refine Real.sqrt_le_iff.mpr ⟨by norm_num, ?_⟩
     have h1 : (1 / 10 ^ 4 : ℝ) ^ 2 = 1 / 10 ^ 8 := by norm_num
@@ -236,18 +238,20 @@ theorem eventually_edgeSourceSlab_core_section
     refine (hflip i).continuous.comp_continuousOn ?_
     refine ((j i).contMDiffOn_toFun.continuousOn.mono hsrc).comp hγc.continuousOn ?_
     intro s hs
-    exact hγC s ⟨by linarith [hs.1], by linarith [hs.2]⟩
+    exact hγC s ⟨by linarith only [hs.1, hΔ0], by linarith only [hs.2, hΔ0]⟩
   have hφmono : StrictMonoOn φ (Icc (-(9 * Δ)) (9 * Δ)) := by
     have hjd : ∀ s ∈ Icc (-(9 * Δ)) (9 * Δ),
         MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => f i (j i y)) (γ s) := by
       intro s hs
-      have hs' : γ s ∈ C := hγC s ⟨by linarith [hs.1], by linarith [hs.2]⟩
+      have hs' : γ s ∈ C := hγC s
+        ⟨by linarith only [hs.1, hΔ0], by linarith only [hs.2, hΔ0]⟩
       have hr0 : ((k + 2 : ℕ) : WithTop ℕ∞) ≠ 0 := by exact_mod_cast (show k + 2 ≠ 0 by omega)
       exact (hsm _ hs').comp (γ s) ((j i).mdifferentiableAt hr0 (hsrc hs'))
     exact strictMonoOn_comp_splitting_line G hr2 hGnorm e hℓ V hVdir (f := fun y => f i (j i y))
       w₀ hjd (fun s hs => by
-        have := hp (γ s) (hγC s ⟨by linarith [hs.1], by linarith [hs.2]⟩)
-        linarith)
+        have := hp (γ s) (hγC s
+          ⟨by linarith only [hs.1, hΔ0], by linarith only [hs.2, hΔ0]⟩)
+        linarith only [this])
   have hval : ∀ s ∈ Icc (-(10 * Δ)) (10 * Δ), |φ s - s| < Δ / 100 := by
     intro s hs
     have hx := hγC s hs
@@ -256,34 +260,39 @@ theorem eventually_edgeSourceSlab_core_section
     rw [Real.dist_eq, hγfst] at h2
     have hμΔ : μ * Δ ≤ Δ / 10000 := by
       have := mul_le_mul_of_nonneg_right hμ1 hΔ0.le
-      linarith
+      linarith only [this]
     have h3 := abs_sub_lt_iff.mp h2
     have h4 := abs_sub_lt_iff.mp h1
     rw [abs_sub_lt_iff]
-    constructor <;> linarith [h3.1, h3.2, h4.1, h4.2]
+    constructor <;> linarith only [h3.1, h3.2, h4.1, h4.2, hμΔ, hΔ0]
   have hlo : φ (-(9 * Δ)) < -(17 / 2 * Δ) := by
-    have := (abs_sub_lt_iff.mp (hval (-(9 * Δ)) ⟨by linarith, by linarith⟩)).1
-    linarith
+    have := (abs_sub_lt_iff.mp (hval (-(9 * Δ))
+      ⟨by linarith only [hΔ0], by linarith only [hΔ0]⟩)).1
+    linarith only [this, hΔ0]
   have hhi : 17 / 2 * Δ < φ (9 * Δ) := by
-    have := (abs_sub_lt_iff.mp (hval (9 * Δ) ⟨by linarith, by linarith⟩)).2
-    linarith
+    have := (abs_sub_lt_iff.mp (hval (9 * Δ)
+      ⟨by linarith only [hΔ0], by linarith only [hΔ0]⟩)).2
+    linarith only [this, hΔ0]
   obtain ⟨hinv, hinvc, hinvp⟩ := exists_continuous_inverse_of_strictMonoOn (by positivity) hφc
     hφmono hlo hhi
   have hseg : ∀ a, hinv a ∈ Icc (-(10 * Δ)) (10 * Δ) := fun a =>
-    ⟨by linarith [(hinvp a).1.1], by linarith [(hinvp a).1.2]⟩
+    ⟨by linarith only [(hinvp a).1.1, hΔ0], by linarith only [(hinvp a).1.2, hΔ0]⟩
   refine ⟨fun a => j i (γ (hinv a)), ?_, fun a => ⟨(hinvp a).2, ?_, ?_⟩⟩
   · refine (j i).contMDiffOn_toFun.continuousOn.comp_continuous (hγc.comp hinvc) ?_
     exact fun a => hsrc (hγC _ (hseg a))
   · -- the edge quotient on the core line
     set y := j i (γ (hinv a)) with hydef
     have hx := hγC _ (hseg a)
-    have hxq : γ (hinv a) ∈ ball q (100 * Δ) := mem_ball.mpr (by linarith [hCq _ hx])
+    have hxq : γ (hinv a) ∈ ball q (100 * Δ) :=
+      mem_ball.mpr (by linarith only [hCq _ hx, hΔ0])
     have hq100 : q ∈ ball q (100 * Δ) := mem_ball_self (by positivity)
     have hyq : dist y (j i q) < 10 * Δ + Δ / 1000 := by
       have := (abs_lt.mp (hdi _ hxq q hq100)).2
-      linarith [hCq _ hx]
-    have hy70 : y ∈ ball (j i q) (70 * Δ) := mem_ball.mpr (by linarith)
-    have hdb := (abs_le.mp (coarseBorder_abs_infDist_sub_height_le hΔ0 (by linarith) (hQp i)
+      linarith only [this, hCq _ hx]
+    have hy70 : y ∈ ball (j i q) (70 * Δ) :=
+      mem_ball.mpr (by linarith only [hyq, hΔ0])
+    have hdb := (abs_le.mp (coarseBorder_abs_infDist_sub_height_le hΔ0
+      (by linarith only [hτ1]) (hQp i)
       (hQdist i) (hheight i) (hpE i) (hborder i) (hbordercover i) hy70)).2
     have hht := (abs_le.mp (hh _ hxq)).2
     rw [hγsnd, dist_self, sub_zero] at hht
@@ -292,26 +301,27 @@ theorem eventually_edgeSourceSlab_core_section
       have h1 := (hρ i).dist_le_mul y (j i q)
       rw [Real.dist_eq, hρp i] at h1
       have h2 : (Λ : ℝ) * dist y (j i q) ≤ Λ * (11 * Δ) :=
-        mul_le_mul_of_nonneg_left (by linarith) Λ.coe_nonneg
+        mul_le_mul_of_nonneg_left (by linarith only [hyq, hΔ0]) Λ.coe_nonneg
       have h3 := (abs_le.mp h1).1
-      linarith
+      linarith only [h3, h2, hΛ]
     have hsq : 21 * Real.sqrt τ * Δ ≤ 21 / 10 ^ 4 * Δ := by
       have := mul_le_mul_of_nonneg_right hsqτ hΔ0.le
-      linarith
+      linarith only [this]
     have hτΔ : τ * Δ ≤ Δ / 10 ^ 8 := by
       have := mul_le_mul_of_nonneg_right hτ1 hΔ0.le
-      linarith
+      linarith only [this]
     have hμΔ : μ * Δ ≤ Δ / 10 ^ 4 := by
       have := mul_le_mul_of_nonneg_right hμ1 hΔ0.le
-      linarith
-    rw [div_lt_iff₀ (by linarith)]
-    nlinarith
+      linarith only [this]
+    rw [div_lt_iff₀ (by linarith only [hρy])]
+    nlinarith only [hFy, hdb, hht, hρy, hsq, hτΔ, hμΔ, hΔ0]
   · have hx := hγC _ (hseg a)
-    have hxq : γ (hinv a) ∈ ball q (100 * Δ) := mem_ball.mpr (by linarith [hCq _ hx])
+    have hxq : γ (hinv a) ∈ ball q (100 * Δ) :=
+      mem_ball.mpr (by linarith only [hCq _ hx, hΔ0])
     have hq100 : q ∈ ball q (100 * Δ) := mem_ball_self (by positivity)
     have h1 := (abs_lt.mp (hdi _ hxq q hq100)).2
     rw [hγq] at h1
     have h2 : |hinv a| < 9 * Δ := abs_lt.mpr ⟨(hinvp a).1.1, (hinvp a).1.2⟩
-    linarith
+    linarith only [h1, h2, hΔ0]
 
 end DifferentialGeometry.Geometry.Collapse

@@ -111,38 +111,62 @@ theorem eventually_edge_coordinates_with_analytic_data_reordered (hdim : Module.
                 (fun x => edgeCoordinateProfile (f x.val / Δ) *
                   edgeHeightProfile (F x.val / ρ p / (Δ * (ρ x.val / ρ p)))) 0) 1
                 (ball p (3 * Δ))) := by
-  obtain ⟨a₂, ha₂, h⟩ :=
-    eventually_simultaneous_local_cover_with_edge_coordinates_reordered.{uE, uH, u, 0}
-    (E := E) (H := H) (I := I) hdim
-  refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
-    hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+  rcases eventually_simultaneous_local_cover_with_edge_coordinates_reordered.{uE, uH, u, 0}
+    (E := E) (H := H) (I := I) hdim with ⟨a₂, ha₂, h⟩
+  refine ⟨a₂, ha₂, ?_⟩
+  intro γ hγ hγ1
+  specialize h γ hγ hγ1
+  rcases h with ⟨β₀, hβ₀, hβ₀a, h⟩
+  refine ⟨β₀, hβ₀, hβ₀a, ?_⟩
+  intro βc γc hβc hβγ hγc hγc1
+  specialize h βc γc hβc hβγ hγc hγc1
+  rcases h with ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩
+  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, ?_⟩
+  intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  specialize h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  rcases h with ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩
+  refine ⟨τ₀, hτ₀, bc₀, hbc₀, ?_⟩
+  intro σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
-  refine ⟨w₀, hw₀, fun w hw hww hwc b hb hbs hbc hbb₁ hsource => ?_⟩
-  obtain ⟨b₀, hb₀, h⟩ := h w hw hww hwc b hb hbs hbc hbb₁ hsource
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
-  obtain ⟨εz, δ', Λ', hεz, hδ', hΛ', h⟩ := h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
-  refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand hder =>
-    ?_⟩
-  filter_upwards [h T V hT hTΛ hTV X g hmetric α hα hstand,
+  specialize h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+    hssmall hsb' hss' hb'd hs'd hb'e hs'e
+  rcases h with ⟨a₀, b₁, ha₀, hb₁, h⟩
+  refine ⟨a₀, b₁, ha₀, hb₁, ?_⟩
+  intro σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
+  specialize h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
+  rcases h with ⟨w₀, hw₀, h⟩
+  refine ⟨w₀, hw₀, ?_⟩
+  intro w hw hww hwc b hb hbs hbc hbb₁ hsource
+  specialize h w hw hww hwc b hb hbs hbc hbb₁ hsource
+  rcases h with ⟨b₀, hb₀, h⟩
+  refine ⟨b₀, hb₀, ?_⟩
+  intro β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
+  specialize h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
+  rcases h with ⟨εz, δ', Λ', hεz, hδ', hΛ', h⟩
+  refine ⟨εz, δ', Λ', hεz, hδ', hΛ', ?_⟩
+  intro T V hT hTΛ hTV X mX cX manX compX g hmetric α hα hstand hder
+  specialize h T V hT hTΛ hTV X g hmetric α hα hstand
+  filter_upwards [h,
     eventually_simultaneous_analytic_data hdim g hmetric hα hstand K A hA hder hΛ hw hwc] with i hi
     han
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, -, -, -, -, -, -, -, -, -, -, -, -, -, Je, -, -, -, -, -,
-    hJefin, hJeE, -, hJecovE, -, -, hcollar, -⟩ := hi
-  obtain ⟨-, -, -, hdata⟩ := han
-  obtain ⟨F, hF0, hFL, hF⟩ := hcollar
+  clear h
+  rcases hi with ⟨ρ, hρpos, hρsm, hρlip, hρb, hrest⟩
+  replace hrest := hrest.2.2.2.2.2.2
+  rcases hrest with ⟨J, hJ⟩
+  replace hJ := hJ.2.2.2.2.2
+  rcases hJ with ⟨Js, Je, hJe⟩
+  replace hJe := hJe.2.2.2.2.2
+  have hJefin := hJe.1
+  have hJeE := hJe.2.1
+  have hJecovE := hJe.2.2.2.1
+  have hcollar := hJe.2.2.2.2.2.2.1
+  clear hJe
+  rcases han with ⟨_, _, _, hdata⟩
+  rcases hcollar with ⟨F, hF0, hFL, hF⟩
   refine ⟨ρ, hρpos, hρsm, hρlip, hρb, fun p => hdata p (ρ p) (hρpos p) (hρb p).2.le, Je, hJefin,
     hJeE, hJecovE, F, hF0, hFL, fun p hp => ?_⟩
-  obtain ⟨-, Y, mY, q, Fp, Qn, -, hall⟩ := hF p hp
-  obtain ⟨⟨f, O, -, hCO, hfs, hfp, hfL, hfv, hft⟩, hallf⟩ := hall
+  rcases hF p hp with ⟨-, Y, mY, q, Fp, Qn, -, hall⟩
+  rcases hall with ⟨⟨f, O, -, hCO, hfs, hfp, hfL, hfv, hft⟩, hallf⟩
   let mR : MetricSpace (X i) := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
   exact ⟨f, hfp, (hallf f (hfs.mono (ball_subset_closedBall.trans hCO)) hfL
     (fun x hx => (hfv x hx).le) hft).1⟩

@@ -298,13 +298,21 @@ private theorem exists_uniform_oriented_metricCutCapEvent_volume_debit_with_cap_
         ∀ b : Bidx, S / 2 ≤
           metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) := by
   classical
-  obtain ⟨C, hC, A, hA, hsmall, hfactory⟩ :=
+  choose C hC A hA hsmall hfactory using
     exists_uniform_metricCutCapEvent_volume_bound_C12X.{u} c δrec hc hδrec hrec
-  choose δV hδV hhalf hdebit using exists_finiteFullPreparedMetric_volume_debit A hA
+  let debitFactory := exists_finiteFullPreparedMetric_volume_debit A hA
+  let δV := debitFactory.choose
+  have hδV := debitFactory.choose_spec.1
+  have hhalf := debitFactory.choose_spec.2.1
+  have hdebit := @debitFactory.choose_spec.2.2
   refine ⟨C, hC, A, hA, hsmall, ?_⟩
   intro D hD m ε hε δcap hδcap
-  choose δ₀ hδ₀ hquarter hδ₀rec hmake using
-    hfactory D hD m ε hε (min δV δcap) (lt_min hδV hδcap)
+  let eventFactory := hfactory D hD m ε hε (min δV δcap) (lt_min hδV hδcap)
+  let δ₀ := eventFactory.choose
+  have hδ₀ := eventFactory.choose_spec.1
+  have hquarter := eventFactory.choose_spec.2.1
+  have hδ₀rec := eventFactory.choose_spec.2.2.1
+  have hmake := @eventFactory.choose_spec.2.2.2
   let margin := Real.pi / (8 * (riemannianVolumeMeasure (𝓡 3) ThreeSpace metric
     {x | ‖x‖ ≤ transitionEnd}).toReal + 1)
   have hmargin : 0 < margin := div_pos Real.pi_pos (by positivity)
@@ -375,8 +383,10 @@ private theorem exists_uniform_oriented_metricCutCapEvent_volume_debit_with_cap_
       (OrientedThreeStage.ofSmoothOrientation Ret oRet).Carrier E.outputMetric univ +
         (Nat.card ι : ℝ≥0∞) * ENNReal.ofReal (S ^ (-3 / 2 : ℝ)) ≤
       riemannianVolumeMeasure ThreeModel G.terminalRegularOpen L.metric K := by
-    rw [hOutput]
-    convert hfactoryDebit using 1 <;> congr 1
+    have hvolume := congrArg
+      (fun g : SmoothRiemannianMetric ThreeModel Ret =>
+        riemannianVolumeMeasure ThreeModel Ret g univ) hOutput
+    exact (add_le_add hvolume.le le_rfl).trans hfactoryDebit
   have hIndex : E.transition.trace.tubes.Index = ι :=
     congrArg TubeSystem.Index htubes
   have hfinal := volume_add_real_card_debit_le hIndex

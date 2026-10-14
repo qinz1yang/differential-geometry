@@ -203,6 +203,57 @@ theorem exists_dihedralEndPositiveLift (q : dihedralEndCarrier) :
 def dihedralEndDomain (L : ℝ) : Set dihedralEndCarrier := {q | dihedralEndHeight q < L / 2}
 theorem dihedralEndDomain_open (L : ℝ) : IsOpen (dihedralEndDomain L) :=
   isOpen_lt dihedralEndHeight_continuous continuous_const
+private theorem dihedralEndRawMap_height_bounds (L : ℝ) (hL : 0 < L) (b : Bool)
+    (x : ℝ) (hx : |x| < L / 2) :
+    (if b then (1 / 2 : ℝ) else 0) - 1 / 4 <
+        (if b then L - x else x) / (2 * L) ∧
+      (if b then L - x else x) / (2 * L) <
+        (if b then (1 / 2 : ℝ) else 0) + 1 / 4 := by
+  have hden : 0 < 2 * L := by linarith only [hL]
+  obtain ⟨hxlo, hxhi⟩ := abs_lt.mp hx
+  cases b <;> simp only [Bool.false_eq_true, ↓reduceIte]
+  · constructor
+    · apply (lt_div_iff₀ hden).mpr
+      linarith only [hxlo]
+    · apply (div_lt_iff₀ hden).mpr
+      linarith only [hxhi]
+  · constructor
+    · apply (lt_div_iff₀ hden).mpr
+      linarith only [hxhi]
+    · apply (div_lt_iff₀ hden).mpr
+      linarith only [hxlo]
+private theorem dihedralEndRawMap_integer_eq (n k : ℤ)
+    (hlo : (k : ℝ) - 1 < n) (hhi : (n : ℝ) < k + 1) : n = k := by
+  have hlo' : k - 1 < n := by exact_mod_cast hlo
+  have hhi' : n < k + 1 := by exact_mod_cast hhi
+  omega
+private theorem dihedralEndRawMap_height_eq (L : ℝ) (hL : 0 < L) (b : Bool)
+    (x y : ℝ) (hx : |x| < L / 2) (hy : |y| < L / 2) (n : ℤ)
+    (heq : (if b then L - x else x) / (2 * L) + (n : ℝ) =
+      (if b then L - y else y) / (2 * L)) : x = y := by
+  have hxB := dihedralEndRawMap_height_bounds L hL b x hx
+  have hyB := dihedralEndRawMap_height_bounds L hL b y hy
+  have hn0 : n = 0 := dihedralEndRawMap_integer_eq n 0
+    (by simp only [Int.cast_zero]; linarith only [hxB.2, hyB.1, heq])
+    (by simp only [Int.cast_zero]; linarith only [hxB.1, hyB.2, heq])
+  rw [hn0, Int.cast_zero, add_zero] at heq
+  cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] at heq <;>
+    field_simp [ne_of_gt hL] at heq <;> linarith only [heq]
+private theorem dihedralEndRawMap_height_neg (L : ℝ) (hL : 0 < L) (b : Bool)
+    (x y : ℝ) (hx : |x| < L / 2) (hy : |y| < L / 2) (n : ℤ)
+    (heq : (n : ℝ) - ((if b then L - x else x) / (2 * L)) =
+      (if b then L - y else y) / (2 * L)) : x = -y := by
+  have hxB := dihedralEndRawMap_height_bounds L hL b x hx
+  have hyB := dihedralEndRawMap_height_bounds L hL b y hy
+  have hk : ((if b then 1 else 0 : ℤ) : ℝ) =
+      2 * (if b then (1 / 2 : ℝ) else 0) := by
+    cases b <;> norm_num
+  have hnval : n = (if b then 1 else 0) := dihedralEndRawMap_integer_eq n _
+    (by linarith only [hxB.1, hyB.1, heq, hk])
+    (by linarith only [hxB.2, hyB.2, heq, hk])
+  rw [hnval] at heq
+  cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, Int.cast_zero, Int.cast_one] at heq <;>
+    field_simp [ne_of_gt hL] at heq <;> linarith only [heq]
 private theorem dihedralEndRawMap_fibre (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (p q : sphereCylinder) (hp : |p.2| < L / 2) (hq : |q.2| < L / 2)
@@ -214,60 +265,20 @@ private theorem dihedralEndRawMap_fibre (L : ℝ) (hL : 0 < L) (b : Bool)
     (if b then L - q.2 else q.2) / (2 * L))
   rw [dihedralEndRawMap_formula, dihedralEndRawMap_formula] at heq
   obtain ⟨γ, hγ, hact⟩ := (dihedralStandardPresentation.fibres P Q).mp heq
-  have hp' := abs_lt.mp hp
-  have hq' := abs_lt.mp hq
   obtain ⟨n, hn | hn⟩ := dihedralStandard_integer_normalForm hγ
   · have hc := (hn P).symm.trans hact
-    have ht := congrArg Prod.snd hc
-    have hnlo : (-1 : ℝ) < n := by
-      dsimp [P, Q] at ht
-      cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] at ht <;>
-        field_simp at ht <;> nlinarith [hp'.1, hp'.2, hq'.1, hq'.2]
-    have hnhi : (n : ℝ) < 1 := by
-      dsimp [P, Q] at ht
-      cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] at ht <;>
-        field_simp at ht <;> nlinarith [hp'.1, hp'.2, hq'.1, hq'.2]
-    have hlo : (-1 : ℤ) < n := by exact_mod_cast hnlo
-    have hhi : n < 1 := by exact_mod_cast hnhi
-    have hn0 : n = 0 := by omega
-    subst n
+    have hheight : p.2 = q.2 :=
+      dihedralEndRawMap_height_eq L hL b p.2 q.2 hp hq n (congrArg Prod.snd hc)
     apply cylinderDiagonalQuotientMap_eq_iff.mpr
     left
     apply Prod.ext
     · apply (sphereDiffeo (n := 2) A).injective
       change (sphereDiffeo (n := 2) A) p.1 = (sphereDiffeo (n := 2) A) q.1
       exact congrArg Prod.fst hc
-    · dsimp [P, Q] at ht
-      cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, Int.cast_zero, add_zero] at ht <;>
-        field_simp at ht <;> linarith
+    · exact hheight
   · have hc := (hn P).symm.trans hact
-    have ht := congrArg Prod.snd hc
-    have hnval : n = (if b then 1 else 0) := by
-      cases b
-      · have hnlo : (-1 : ℝ) < n := by
-          dsimp [P, Q] at ht
-          field_simp at ht
-          nlinarith [hp'.1, hp'.2, hq'.1, hq'.2]
-        have hnhi : (n : ℝ) < 1 := by
-          dsimp [P, Q] at ht
-          field_simp at ht
-          nlinarith [hp'.1, hp'.2, hq'.1, hq'.2]
-        have hlo : (-1 : ℤ) < n := by exact_mod_cast hnlo
-        have hhi : n < 1 := by exact_mod_cast hnhi
-        simp only [Bool.false_eq_true, ↓reduceIte]
-        omega
-      · have hnlo : (0 : ℝ) < n := by
-          dsimp [P, Q] at ht
-          field_simp at ht
-          nlinarith [hp'.1, hp'.2, hq'.1, hq'.2]
-        have hnhi : (n : ℝ) < 2 := by
-          dsimp [P, Q] at ht
-          field_simp at ht
-          nlinarith [hp'.1, hp'.2, hq'.1, hq'.2]
-        have hlo : (0 : ℤ) < n := by exact_mod_cast hnlo
-        have hhi : n < 2 := by exact_mod_cast hnhi
-        simp only [↓reduceIte]
-        omega
+    have hheight : p.2 = -q.2 :=
+      dihedralEndRawMap_height_neg L hL b p.2 q.2 hp hq n (congrArg Prod.snd hc)
     apply cylinderDiagonalQuotientMap_eq_iff.mpr
     right
     rw [cylinderDiagonalDiffeomorph_apply]
@@ -278,11 +289,7 @@ private theorem dihedralEndRawMap_fibre (L : ℝ) (hL : 0 < L) (b : Bool)
       have hs : -(sphereDiffeo (n := 2) A) p.1 = (sphereDiffeo (n := 2) A) q.1 :=
         congrArg Prod.fst hc
       simpa only [neg_neg] using congrArg Neg.neg hs
-    · change p.2 = -q.2
-      rw [hnval] at ht
-      dsimp [P, Q] at ht
-      cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, Int.cast_zero, Int.cast_one] at ht <;>
-        field_simp at ht <;> linarith
+    · exact hheight
 theorem dihedralEndMap_injOn (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :
     Set.InjOn (dihedralEndMap.{u} L hL b A) (dihedralEndDomain L) := by

@@ -21,11 +21,27 @@ theorem Section34SeamMarkedBandFilling.exists_enlargement_with_exact_sheet_inter
         (frontier (Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)) ×ˢ Icc (0 : ℝ) 1) ∧
       u '' V ∩ (As ∩ Bs) = J₀ ∪ J₁ := by
   have hDF := h.toFaceAlignedBandFilling.face_annuli_and_intersection.2.2
-  obtain ⟨P, u, R, g, a, A₀, A₁, δ₀, δ₁, hP, hu, hcell, hRfin, -, hRP, -, -, -, -, -, -,
-    hfirst, hsecond, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
-    C, f, α, β, -, -, -, c, L, W, ρ, H,
-    hbase, hH, hHends, -, -, hsupport, hc, -, -, -, -, -, -, -, -, hWP, -, hρ,
-    hzero, -, -, hread, hfull, -⟩ := h
+  obtain ⟨P, u, R, g, a, A₀, A₁, δ₀, δ₁, hcore⟩ := h
+  have hP := hcore.1
+  have hu := hcore.2.1
+  have hcell := hcore.2.2.1
+  have hRfin := hcore.2.2.2.1
+  have hRP := hcore.2.2.2.2.2.1
+  have hfirst := hcore.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsecond := hcore.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨C, f, α, β, hseams⟩ := hcore.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨c, L, W, ρ, H, hcollar⟩ := hseams.2.2.2
+  have hbase := hcollar.1
+  have hH := hcollar.2.1
+  have hHends := hcollar.2.2.1
+  have hsupport := hcollar.2.2.2.2.2.1
+  have hc := hcollar.2.2.2.2.2.2.1
+  have hWP := hcollar.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hρ := hcollar.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hzero := hcollar.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hread := hcollar.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hfull := hcollar.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  clear hcore hseams hcollar
   let _ : Finite R.faces := hRfin.to_subtype
   have hdis : Disjoint ((u ∘ ρ) '' (frontier R.space ×ˢ Ioc (0 : ℝ) c)) (As ∩ Bs) :=
     section34_positive_collar_disjoint_sheet_intersection α β

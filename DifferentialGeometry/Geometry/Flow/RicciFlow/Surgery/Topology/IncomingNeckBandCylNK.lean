@@ -72,10 +72,12 @@ theorem real_aux_NK (a b W U p : ℝ) (hb : 0 ≤ b) (hW : 2 * a ≤ W) (hU : 2 
     (hcs : p ^ 2 ≤ a * b) (hp : U = p) (hU0 : 0 ≤ U) (hW0 : 0 ≤ W) : U ≤ W / 4 := by
   subst hp
   have h1 : (2 * a) * (2 * b) ≤ W * U := mul_le_mul hW hU (by positivity) hW0
-  have h4 : 4 * U ^ 2 ≤ W * U := by nlinarith
+  have h4 : 4 * U ^ 2 ≤ W * U := by nlinarith only [h1, hcs]
   rcases hU0.eq_or_lt with h0 | hpos
   · rw [← h0]; positivity
-  · nlinarith
+  · by_contra hn
+    have hmul : 0 < (4 * U - W) * U := mul_pos (by linarith only [hn]) hpos
+    nlinarith only [h4, hmul]
 
 /-- 收缩圆柱（限制到 `neckBuffer δ`）的 Ricci 算子范数 `≤ 1/2`（`v ≤ 0`）。 -/
 theorem ricciSharp_shrinkingCylinder_norm_le_NK {δ v : ℝ} (hv : v ≤ 0) (x : neckBuffer δ)
@@ -106,16 +108,21 @@ theorem ricciSharp_shrinkingCylinder_norm_le_NK {δ v : ℝ} (hv : v ≤ 0) (x :
     x.1.1 u.1
   have hW0 : 0 ≤ gRef.inner x w w := metric_inner_self_nonneg gRef x w
   have hU0 : 0 ≤ gRef.inner x u u := metric_inner_self_nonneg gRef x u
+  have hcoeff : (2 : ℝ) ≤ 2 * (1 - v) := by linarith only [hv]
   have hW : 2 * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 w.1 w.1 ≤
       gRef.inner x w w := by
-    rw [hinner]; nlinarith [mul_self_nonneg w.2]
+    rw [hinner]
+    exact (mul_le_mul_of_nonneg_right hcoeff ha).trans
+      (le_add_of_nonneg_right (mul_self_nonneg w.2))
   have hU : 2 * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 u.1 u.1 ≤
       gRef.inner x u u := by
-    rw [hinner]; nlinarith [mul_self_nonneg u.2]
+    rw [hinner]
+    exact (mul_le_mul_of_nonneg_right hcoeff hb).trans
+      (le_add_of_nonneg_right (mul_self_nonneg u.2))
   have hle := real_aux_NK _ _ _ _ _ hb hW hU hcs hUdef hU0 hW0
   rw [Real.sqrt_le_left (by positivity)]
   rw [mul_pow, Real.sq_sqrt hW0]
-  linarith
+  linarith only [hle]
 
 /-- 圆柱侧的 band 估计（带余量）：`v ∈ [-1/2, 0]` 的 backward metric 在 `|z| ≤ δ⁻¹` 上
 `R ≥ 3/5`、`(dz w)² ≤ 2 g(w,w)`。 -/
@@ -128,17 +135,16 @@ theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (
           2 * (B.metric v).inner x w w := by
   obtain ⟨η, hη, hbound⟩ := B.derivNorm_le_NK hk
   intro v hv x hx
-  have hv' : v ∈ Icc (-1 : ℝ) 0 := ⟨by linarith [hv.1], hv.2⟩
+  have hv' : v ∈ Icc (-1 : ℝ) 0 := ⟨by linarith only [hv.1], hv.2⟩
   have hv1 : v < 1 := hv.2.trans_lt zero_lt_one
   set gRef := (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) v).restrictOpen
     (neckBuffer δ) with hgRef
   have hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m (B.metric v) gRef gRef x ≤ η :=
     fun m hm => hbound v hv' x hx m hm
-  have hη0 : 0 ≤ η := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
-  have hηs : η ≤ 1 / 40000 := by linarith
+  have hηs : η ≤ 1 / 40000 := hη.le.trans hδ
   refine ⟨?_, fun w => ?_⟩
   · have h := abs_scalar_curvature_sub_le_of_small_metric_derivatives (B.metric v) gRef x η
-      (by linarith) hsmall (1 / 2)
+      (by linarith only [hηs]) hsmall (1 / 2)
       (fun w => ricciSharp_shrinkingCylinder_norm_le_NK hv.2 x w)
     have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
     rw [hdim] at h
@@ -147,22 +153,23 @@ theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (
       exact PDE.RicciFlow.shrinkingCylinderMetric_scalar hv1 x.1
     rw [hR] at h
     have h23 : (2 : ℝ) / 3 ≤ (1 - v)⁻¹ := by
-      rw [le_inv_comm₀ (by norm_num) (by linarith)]
+      rw [le_inv_comm₀ (by norm_num) (sub_pos.mpr hv1)]
       norm_num
-      linarith [hv.1]
+      linarith only [hv.1]
     have hfrac : (3 : ℝ) * ((240 * 3 * η + η * (1 / 2)) / (1 - η)) ≤ 3 / 50 := by
-      rw [← mul_div_assoc, div_le_iff₀ (by linarith)]
-      nlinarith
+      rw [← mul_div_assoc, div_le_iff₀ (by linarith only [hηs])]
+      linarith only [hηs]
     have := (abs_le.mp h).1
     push_cast at this
-    linarith
+    linarith only [this, h23, hfrac]
   · have h0 := hsmall 0 (by norm_num)
     have hcmp := (Geometry.Metric.sqrt_inner_comparison_of_metric_difference (B.metric v) gRef x
-      η (by linarith) h0 w).1
+      η (by linarith only [hηs]) h0 w).1
     have hA : 0 ≤ gRef.inner x w w := metric_inner_self_nonneg _ _ _
     have hB' : 0 ≤ (B.metric v).inner x w w := metric_inner_self_nonneg _ _ _
     have hsq := pow_le_pow_left₀ (by positivity) hcmp 2
-    rw [mul_pow, Real.sq_sqrt (by linarith), Real.sq_sqrt hA, Real.sq_sqrt hB'] at hsq
+    rw [mul_pow, Real.sq_sqrt (by linarith only [hηs]), Real.sq_sqrt hA,
+      Real.sq_sqrt hB'] at hsq
     have hinner : gRef.inner x w w =
         2 * (1 - v) * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 w.1 w.1 +
           w.2 * w.2 := PDE.RicciFlow.shrinkingCylinderMetric_inner hv1 x.1 w w
@@ -170,8 +177,10 @@ theorem IncomingBackwardNeck.band_cyl_NK (B : IncomingBackwardNeck H i neck r) (
       x.1.1 w.1
     have hlow : w.2 ^ 2 ≤ gRef.inner x w w := by
       rw [hinner]
-      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 2 * (1 - v)) hround]
+      nlinarith only [mul_nonneg (by linarith only [hv.2] : (0 : ℝ) ≤ 2 * (1 - v)) hround]
+    have hhalf : (1 / 2 : ℝ) * gRef.inner x w w ≤ (B.metric v).inner x w w :=
+      (mul_le_mul_of_nonneg_right (by linarith only [hηs]) hA).trans hsq
     rw [mfderiv_height_apply_NK]
-    nlinarith [sq_nonneg w.2]
+    linarith only [hlow, hhalf]
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

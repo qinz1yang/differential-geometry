@@ -681,7 +681,8 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
     intro q
     apply D.level_strictMono.monotone
     rw [Fin.le_def]
-    have hm : 1 < D.m + 1 := by have := q.1.1.1.2; omega
+    have hm : 1 < D.m + 1 :=
+      Nat.succ_lt_succ ((Nat.zero_le _).trans_lt q.1.1.1.2)
     simp only [Fin.val_one', Nat.mod_eq_of_lt hm]
     exact (hcutlev q).1
   have hpos : ∀ q : QIdx D lcs, ∀ t s, -1 < s → s < 1 →
@@ -689,11 +690,14 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
     intro q t s h1 h2
     have hb : |lam * s| < 1 := by
       rw [abs_mul, abs_of_pos hlam0]
-      have : |s| < 1 := abs_lt.mpr ⟨h1, h2⟩
-      nlinarith [abs_nonneg s]
+      calc
+        lam * |s| < lam * 1 := mul_lt_mul_of_pos_left (abs_lt.mpr ⟨h1, h2⟩) hlam0
+        _ ≤ 1 := by simpa only [mul_one] using hlam1
     rw [hbcf _ _ t _ (abs_lt.mp hb).1 (abs_lt.mp hb).2]
-    have := hlev1 q
-    nlinarith [mul_pos hκ hlam0]
+    have hs : -(D.κ * lam) < D.κ * (lam * s) := by
+      simpa only [mul_neg_one, mul_assoc] using
+        mul_lt_mul_of_pos_left h1 (mul_pos hκ hlam0)
+    linarith only [hlamb, hκ, hlev1 q, hs]
   have hcut_eq : ∀ q q' : QIdx D lcs,
       (range ((lcs q.1.1).gam q.1.2) ∩ range ((lcs q'.1.1).gam q'.1.2)).Nonempty → q = q' := by
     intro q q' h
@@ -708,13 +712,12 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
     exact mem_range_self t
   have hlevgap : ∀ a b : Fin (D.m + 1), a < b → 2 * (D.κ * lam) < D.level b - D.level a := by
     intro a b hab
-    have ha : a.val < D.m := by have := b.2; omega
+    have ha : a.val < D.m := (Fin.lt_def.mp hab).trans_le (Nat.le_of_lt_succ b.2)
     have h1 := hlamg ⟨a.val, ha⟩
     have e1 : (⟨a.val, ha⟩ : Fin D.m).castSucc = a := Fin.ext rfl
-    have e2 : (⟨a.val, ha⟩ : Fin D.m).succ ≤ b := by rw [Fin.le_def]; simp; omega
+    have e2 : (⟨a.val, ha⟩ : Fin D.m).succ ≤ b := Nat.succ_le_of_lt (Fin.lt_def.mp hab)
     rw [e1] at h1
-    have := D.level_strictMono.monotone e2
-    linarith
+    exact h1.trans_le (sub_le_sub_right (D.level_strictMono.monotone e2) _)
   have hshrink : ∀ (q : QIdx D lcs) (y : B.Carrier), y ∈ (bc q.1.1 q.1.2).target →
       |((bc q.1.1 q.1.2).symm y).2| < lam →
         |D.f y - D.level (qLvl D lcs q.1.1 q.1.2)| < D.κ * lam := by
@@ -776,12 +779,12 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
       have h1 := hlev1 q
       intro h0
       rw [h0, abs_lt] at h
-      linarith [h.1, h.2]
+      linarith only [h.1, h1, hgap, hk]
     · apply key
       have h := (pk c.1).cc_f c.2 y hy
       have h0 : D.level 0 ≤ D.level c.1.1.castSucc := D.level_strictMono.monotone (Fin.zero_le _)
       intro h'
-      linarith [h.1]
+      linarith only [h.1, h0, hκ, h']
   have hdisj : Pairwise fun c d => Disjoint (cut c).target (cut d).target := by
     have hk : D.κ * lam ≤ D.κ := mul_le_of_le_one_right hκ.le hlam1
     have hLI : ∀ (q : QIdx D lcs) (c : Σ π : PIdx D, Fin (pk π).nic) (y : D.core.Carrier),
@@ -792,10 +795,10 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
       rw [abs_lt] at h1
       rcases le_or_gt (qLvl D lcs q.1.1 q.1.2) c.1.1.castSucc with h | h
       · have := D.level_strictMono.monotone h
-        linarith [h1.2, h2.1]
+        linarith only [h1.2, h2.1, hk, this]
       · have h' : c.1.1.succ ≤ qLvl D lcs q.1.1 q.1.2 := Fin.castSucc_lt_iff_succ_le.mp h
         have := D.level_strictMono.monotone h'
-        linarith [h1.1, h2.2]
+        linarith only [h1.1, h2.2, hk, this]
     rintro (q | c) (q' | c') hne <;> rw [Set.disjoint_left] <;> intro y hy hy'
     · by_cases hL : qLvl D lcs q.1.1 q.1.2 = qLvl D lcs q'.1.1 q'.1.2
       · have hp := (bc q.1.1 q.1.2).map_target hy.1
@@ -816,9 +819,9 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
         rw [abs_lt] at h1 h2
         rcases lt_or_gt_of_ne hL with h | h
         · have := hlevgap _ _ h
-          linarith
+          linarith only [h1.2, h2.1, this]
         · have := hlevgap _ _ h
-          linarith
+          linarith only [h1.1, h2.2, this]
     · exact hLI q c' y hy hy'
     · exact hLI q' c y hy' hy
     · obtain ⟨π, c₁⟩ := c
@@ -835,9 +838,9 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
         · exact hπ (pIdx_eq_of_pK_meet D ⟨_, hK, hK'⟩ hii)
         · rcases lt_or_gt_of_ne hii with hlt | hgt
           · have := D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hlt)
-            linarith [hf.2, hf'.1]
+            linarith only [hf.2, hf'.1, this, hκ]
           · have := D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hgt)
-            linarith [hf.1, hf'.2]
+            linarith only [hf.1, hf'.2, this, hκ]
   have hcov : ⋃ J, range (incl J) = univ := by
     refine Set.eq_univ_of_forall fun y => ?_
     have hy0 : D.level 0 ≤ D.f y.val := y.2
@@ -910,14 +913,14 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
         refine (hσ t s hs hs1).trans ?_
         rw [(hUb q).1, (hUb q).2, hbelow1 q]
         simp only [↓reduceIte, Bool.false_eq_true]
-        rw [hcutval q (σ t) (-s) (by linarith) (by linarith)]
-        ring_nf
+        rw [hcutval q (σ t) (-s) (by linarith only [hs1]) (by linarith only [hs])]
+        simp only [neg_one_mul, mul_neg]
       · obtain ⟨σ, hσ⟩ := (pk q.1.1).ext_collar q.1.2
         refine ⟨σ, fun t s hs hs1 => Subtype.ext ?_⟩
         refine (hσ t s hs hs1).trans ?_
         rw [(hUq q).1, (hUq q).2, q.2.1]
         simp only [Bool.false_eq_true, ↓reduceIte, one_mul]
-        rw [hcutval q (σ t) s (by linarith) hs1]
+        rw [hcutval q (σ t) s (by linarith only [hs]) hs1]
     · exact (pk c.1).ics_collar c.2 b
   have hbotOf : ∀ r : Σ π : PIdx D, Fin (lcs π).k, (∀ q b, port q b ≠ r) →
       (lcs r.1).lev r.2 = false ∧ r.1.1.val = 0 := by
@@ -1009,17 +1012,17 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
         · have hle : D.level π.1.succ ≤ D.level π'.1.castSucc :=
             D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hlt)
           have hfa : D.f (incl ⟨π', a'⟩ x').val = D.level π'.1.castSucc := by
-            rw [← hy']; linarith [hfy.2, hfy'.1]
-          have h0 : π'.1.val ≠ 0 := by
-            have := Fin.lt_def.mp hlt; omega
+            rw [← hy']; linarith only [hfy.2, hfy'.1, hle]
+          have h0 : π'.1.val ≠ 0 :=
+            Nat.ne_of_gt ((Nat.zero_le _).trans_lt (Fin.lt_def.mp hlt))
           obtain ⟨c, t, hc⟩ := hlow ⟨π', a'⟩ x' hfa h0
           exact ⟨c, t, h.trans hc⟩
         · have hle : D.level π'.1.succ ≤ D.level π.1.castSucc :=
             D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hgt)
           have hfa : D.f (incl ⟨π, a⟩ x).val = D.level π.1.castSucc := by
-            linarith [hfy.1, hfy'.2]
-          have h0 : π.1.val ≠ 0 := by
-            have := Fin.lt_def.mp hgt; omega
+            linarith only [hfy.1, hfy'.2, hle]
+          have h0 : π.1.val ≠ 0 :=
+            Nat.ne_of_gt ((Nat.zero_le _).trans_lt (Fin.lt_def.mp hgt))
           exact hlow ⟨π, a⟩ x hfa h0
   obtain ⟨P, hPcut, hPside⟩ := exists_planarDecomposition_of_finite (S := D.core) cut hcs hint
     hdisj piece incl (fun J => (pk J.1).emb J.2) hcov cutSide hcsinj hcscol hbside hov
@@ -1034,7 +1037,7 @@ theorem exists_planarDecomposition_of_packs (hgap : D.κ < D.level 1 - D.level 0
       have h := (pk c'.1).cc_f c'.2 y hy
       have h0 : D.level 0 ≤ D.level c'.1.1.castSucc :=
         D.level_strictMono.monotone (Fin.zero_le _)
-      linarith [h.1]
+      linarith only [h.1, h0, hκ]
   · obtain ⟨J, l', hns', heq⟩ := hPside j l hns
     obtain ⟨l'', hps, hlev, h0⟩ := hunhit J l' hns'
     refine ⟨(lcs J.1).gam l'' 1, hbl J.1 l'' ⟨hlev, h0⟩, ?_⟩

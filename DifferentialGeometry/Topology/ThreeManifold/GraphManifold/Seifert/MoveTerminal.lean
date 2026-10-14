@@ -1050,6 +1050,21 @@ end FlipGluing
 
 section Swap
 
+private theorem orientation_reverse_trans {A B C D : Type*}
+    [AddCommGroup A] [Module ℝ A] [AddCommGroup B] [Module ℝ B]
+    [AddCommGroup C] [Module ℝ C] [AddCommGroup D] [Module ℝ D]
+    (L : A ≃ₗ[ℝ] B) (R : A ≃ₗ[ℝ] C) (S : D ≃ₗ[ℝ] A)
+    (oL : Orientation ℝ B (Fin 3)) (oR : Orientation ℝ C (Fin 3))
+    (h : Orientation.map (Fin 3) L.symm oL = -Orientation.map (Fin 3) R.symm oR) :
+    Orientation.map (Fin 3) (S.trans R).symm oR =
+      -Orientation.map (Fin 3) (S.trans L).symm oL := by
+  have hswap : Orientation.map (Fin 3) R.symm oR =
+      -Orientation.map (Fin 3) L.symm oL :=
+    (neg_neg _).symm.trans (congrArg Neg.neg h).symm
+  rw [LinearEquiv.trans_symm, LinearEquiv.trans_symm,
+    orientation_map_trans_fin_three, orientation_map_trans_fin_three]
+  exact (congrArg (Orientation.map (Fin 3) S.symm) hswap).trans (Orientation.map_neg _ _)
+
 theorem reversesBoundaryOrientation_swap {C : CompactCarrier.{u}}
     (l r : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hl : l.source = halfCollarSource) (hr : r.source = halfCollarSource)
@@ -1058,73 +1073,38 @@ theorem reversesBoundaryOrientation_swap {C : CompactCarrier.{u}}
     ReversesBoundaryOrientation C r (fun p => l (φ.symm p.1, p.2)) := by
   intro t
   obtain ⟨L, R, hL, hR, ho⟩ := h (φ.symm t)
-  let Φ : (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
-      (Torus × EuclideanHalfSpace 1) :=
-    φ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
   let Ψ : (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
       (Torus × EuclideanHalfSpace 1) :=
     φ.symm.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
-  have hΦ : Φ (φ.symm t, halfZero) = (t, halfZero) := Prod.ext (φ.apply_symm_apply t) rfl
-  have hΨ : Ψ (t, halfZero) = (φ.symm t, halfZero) := rfl
+  have hΨinv : Ψ.symm (φ.symm t, halfZero) = (t, halfZero) :=
+    Prod.ext (φ.apply_symm_apply t) rfl
   have hrd : MDifferentiableAt halfCollarModel C.model r (t, halfZero) :=
     r.mdifferentiableAt (by simp) (by rw [hr]; exact zero_mem_halfCollarSource t)
   have hld : MDifferentiableAt halfCollarModel C.model l (φ.symm t, halfZero) :=
     l.mdifferentiableAt (by simp) (by rw [hl]; exact zero_mem_halfCollarSource _)
-  let A := (Φ.mfderivToContinuousLinearEquiv (by simp) (φ.symm t, halfZero)).toLinearEquiv
-  let B := (Ψ.mfderivToContinuousLinearEquiv (by simp) (t, halfZero)).toLinearEquiv
-  have hAB : ∀ v, A (B v) = v := by
-    intro v
-    have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel)
-      (I'' := halfCollarModel) (t, halfZero) (Φ.mdifferentiable (by simp) (Ψ (t, halfZero)))
-      (Ψ.mdifferentiable (by simp) (t, halfZero))
-    have hid : (Φ ∘ Ψ) = id := funext fun p => Prod.ext (φ.apply_symm_apply p.1) rfl
-    rw [hid, mfderiv_id] at hc
-    exact (congrArg (fun F => F v) hc).symm
-  have hRv : ∀ w, R w = mfderiv halfCollarModel C.model r (t, halfZero) (A w) := by
-    intro w
-    rw [hR w]
-    have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel) (I'' := C.model)
-      (φ.symm t, halfZero) (hΦ ▸ hrd) (Φ.mdifferentiable (by simp) (φ.symm t, halfZero))
-    have he : (fun p : Torus × EuclideanHalfSpace 1 => r (φ p.1, p.2)) = r ∘ Φ := rfl
-    rw [he, hc]
-    change mfderiv halfCollarModel C.model r (Φ (φ.symm t, halfZero))
-        (mfderiv halfCollarModel halfCollarModel Φ (φ.symm t, halfZero) w) = _
-    rw [hΦ]
-    rfl
-  have hR'v : ∀ v, L (B v) = mfderiv halfCollarModel C.model
-      (fun p : Torus × EuclideanHalfSpace 1 => l (φ.symm p.1, p.2)) (t, halfZero) v := by
-    intro v
-    have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel) (I'' := C.model)
-      (t, halfZero) hld (Ψ.mdifferentiable (by simp) (t, halfZero))
-    have he : (fun p : Torus × EuclideanHalfSpace 1 => l (φ.symm p.1, p.2)) = l ∘ Ψ := rfl
-    rw [he, hc]
-    exact hL (B v)
-  refine ⟨A.symm.trans R, B.trans L, fun v => ?_, fun v => hR'v v, ?_⟩
-  · change R (A.symm v) = _
-    rw [hRv]
-    exact congrArg _ (A.apply_symm_apply v)
-  · have hBA : ∀ v, B.symm v = A v := fun v => by
-      have e := hAB (B.symm v)
-      rw [LinearEquiv.apply_symm_apply] at e
-      exact e.symm
-    have e1 : (A.symm.trans R).symm = R.symm.trans A := LinearEquiv.ext fun _ => rfl
-    have e2 : (B.trans L).symm = L.symm.trans A := LinearEquiv.ext fun v => hBA (L.symm v)
-    have hp : r (φ (φ.symm t), halfZero) = r (t, halfZero) := by rw [φ.apply_symm_apply]
-    have ho' := ho
-    beta_reduce at ho'
-    rw [hp] at ho'
-    have k1 : Orientation.map (Fin 3) R.symm (C.orientation.orientation (r (t, halfZero))) =
-        -Orientation.map (Fin 3) L.symm (C.orientation.orientation (l (φ.symm t, halfZero))) :=
-      ((neg_neg _).symm.trans (congrArg Neg.neg ho').symm)
-    have s1 := (congrArg (fun e => Orientation.map (Fin 3) e
-      (C.orientation.orientation (r (t, halfZero)))) e1).trans
-      (orientation_map_trans_fin_three R.symm A (C.orientation.orientation (r (t, halfZero))))
-    have s3 := (congrArg (fun e => Orientation.map (Fin 3) e
-      (C.orientation.orientation (l (φ.symm t, halfZero)))) e2).trans
-      (orientation_map_trans_fin_three L.symm A
-        (C.orientation.orientation (l (φ.symm t, halfZero))))
-    exact s1.trans ((congrArg (Orientation.map (Fin 3) A) k1).trans
-      ((Orientation.map_neg _ _).trans (congrArg Neg.neg s3.symm)))
+  have hRd : MDifferentiableAt halfCollarModel C.model
+      (fun p : Torus × EuclideanHalfSpace 1 => r (φ p.1, p.2)) (φ.symm t, halfZero) := by
+    change MDifferentiableAt halfCollarModel C.model (r ∘ Ψ.symm) (φ.symm t, halfZero)
+    exact (hΨinv ▸ hrd).comp _ (Ψ.symm.mdifferentiable (by simp) _)
+  let B : TangentSpace halfCollarModel (t, halfZero) ≃ₗ[ℝ]
+      TangentSpace halfCollarModel (φ.symm t, halfZero) :=
+    (Ψ.mfderivToContinuousLinearEquiv (by simp) (t, halfZero)).toLinearEquiv
+  have hΨd : MDifferentiableAt halfCollarModel halfCollarModel Ψ (t, halfZero) :=
+    Ψ.mdifferentiable (by simp) (t, halfZero)
+  refine ⟨B.trans R, B.trans L, fun v => ?_, fun v => ?_, ?_⟩
+  · have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel) (I'' := C.model)
+      (t, halfZero) hRd hΨd
+    have he : ((fun p : Torus × EuclideanHalfSpace 1 => r (φ p.1, p.2)) ∘ Ψ) = r :=
+      funext fun p => congrArg r (Prod.ext (φ.apply_symm_apply p.1) rfl)
+    rw [he] at hc
+    exact (hR (B v)).trans (congrArg (fun F => F v) hc).symm
+  · have hc := mfderiv_comp (I := halfCollarModel) (I' := halfCollarModel) (I'' := C.model)
+      (t, halfZero) hld hΨd
+    exact (hL (B v)).trans (congrArg (fun F => F v) hc).symm
+  · have hp : r (φ (φ.symm t), halfZero) = r (t, halfZero) := by rw [φ.apply_symm_apply]
+    beta_reduce at ho
+    rw [hp] at ho
+    exact orientation_reverse_trans L R B _ _ ho
 
 end Swap
 

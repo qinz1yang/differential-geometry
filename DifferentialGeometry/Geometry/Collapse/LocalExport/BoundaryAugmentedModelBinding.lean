@@ -349,27 +349,40 @@ theorem bcg03_model_errors_slim_edge_BCG8b (W : CompactCarrier.{0}) [ConnectedSp
   intro _ U₁ U₂ Ue₁ Ue₂ F
   let instM_BCG8b : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
+  have hCslim : 950000 * Δ ≤ 95 / 100 * (1000000 * Δ) := by
+    norm_num [← mul_assoc]
+  have hC20 : 20 * Δ ≤ 950000 * Δ :=
+    mul_le_mul_of_nonneg_right (by norm_num : (20 : ℝ) ≤ 950000) hΔ0.le
+  have hσs2 : 1 + σs ≤ 2 := by
+    calc
+      1 + σs ≤ 1 + 1 := add_le_add (show (1 : ℝ) ≤ 1 from le_rfl) hσs1
+      _ = 2 := by norm_num
+  have hσc2 : 1 + σc ≤ 2 := by
+    calc
+      1 + σc ≤ 1 + 1 := add_le_add (show (1 : ℝ) ≤ 1 from le_rfl) hσc1
+      _ = 2 := by norm_num
   refine ⟨fun j hj hcons bb hbb a θ ha hval hdiff => ?_,
     fun j hj hcons bb hbb a θ ha hval hdiff => ?_⟩
   · refine bcg03_model_errors_reference_BCG8b W g P hεB ρ hρ hΛ hΔ hβ₁ hlip hcol hΛΔ hreq
-      (C := 950000 * Δ) (by linarith only [hΔ]) hK₀ hP hP2 ĝ j hcons bb hbb _ a θ ha hval hdiff
+      (C := 950000 * Δ) hCslim hK₀ hP hP2 ĝ j hcons bb hbb (F.slim.centre j hj).coord_BCG2
+      a θ ha hval hdiff
       (fun x hx u => ?_)
-    have hx' : dist x j < 10 ^ 6 * Δ * ρ j := by
-      have h1 : 950000 * Δ * ρ j ≤ 10 ^ 6 * Δ * ρ j := by nlinarith only [hΔ0, hρ j]
-      linarith only [hx, h1]
+    have hx' : dist x j < 10 ^ 6 * Δ * ρ j :=
+      lt_of_lt_of_le hx (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (by norm_num : (950000 : ℝ) ≤ 10 ^ 6) hΔ0.le) (hρ j).le)
     have h := abs_mvfderiv_slim_coord_le_BCG8b (F.slim.centre j hj) hσs hx' u
     have hN := Real.sqrt_nonneg
       ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner x u u)
-    nlinarith only [h, hN, hσs1]
+    exact h.trans (mul_le_mul_of_nonneg_right hσs2 hN)
   · refine bcg03_model_errors_reference_BCG8b W g P hεB ρ hρ hΛ hΔ hβ₁ hlip hcol hΛΔ hreq
-      (C := 20 * Δ) (by linarith only [hΔ]) (by linarith only [hK₀, hΔ]) hP hP2 ĝ j hcons bb hbb
-      _ a θ ha hval hdiff (fun x hx u => ?_)
-    have hx' : dist x j < 100 * Δ * ρ j := by
-      have h1 : 20 * Δ * ρ j ≤ 100 * Δ * ρ j := by nlinarith only [hΔ0, hρ j]
-      linarith only [hx, h1]
+      (C := 20 * Δ) (hC20.trans hCslim) (hC20.trans hK₀) hP hP2 ĝ j hcons bb hbb
+      (F.edgeB.coord_BCG1 j hj) a θ ha hval hdiff (fun x hx u => ?_)
+    have hx' : dist x j < 100 * Δ * ρ j :=
+      lt_of_lt_of_le hx (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (by norm_num : (20 : ℝ) ≤ 100) hΔ0.le) (hρ j).le)
     have h := abs_mvfderiv_edge_coord_le_BCG8b F.edgeB hj hσc hx' u
     have hN := Real.sqrt_nonneg
       ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner x u u)
-    nlinarith only [h, hN, hσc1]
+    exact h.trans (mul_le_mul_of_nonneg_right hσc2 hN)
 
 end DifferentialGeometry.Geometry.Collapse

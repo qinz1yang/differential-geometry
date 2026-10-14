@@ -638,8 +638,8 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
   intro η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hC1 hC2 hCt C1 C2 Ctime hC2' P g F q Ctime₀ T₀
     Qt hgap
-  refine false_of_jointPrefixN_eventRerun8_P6R8B hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2' Ctime₀ T₀
-    Qt ?_
+  refine false_of_jointPrefixN_eventRerun8_P6R8B (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (F := F) (q := q) hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2' Ctime₀ T₀ Qt ?_
   clear hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2'
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -649,6 +649,7 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
     hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
       σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
       hdistσ hev hlt
+  clear hgap hsel hgood hwin' hroomT hradii hball hdistσ hlt hQR hvolo hsmallo
   obtain ⟨jc, yGc, hjtc, htjc, hyGc, hscc⟩ :=
     RetainedCoreHistory.eventInterior_data_P6X (K := K) σ y hev
   have hcr : ∀ n, c n = r n ^ 2 := fun _ => rfl
@@ -658,20 +659,19 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
   have hjtO : ∀ n, (Ho n).time (jc n).castSucc < c n * σ n := fun n => by
     have h := hjtc n
     change (Ho n).time (jc n).castSucc / c n < σ n at h
-    rw [div_lt_iff₀ (hc n)] at h
-    exact h.trans_eq (mul_comm (σ n : ℝ) (c n))
+    exact ((div_lt_iff₀ (hc n)).mp h).trans_eq (mul_comm (σ n : ℝ) (c n))
   have htjO : ∀ n, c n * σ n < (Ho n).time (jc n).succ := fun n => by
     have h := htjc n
     change (σ n : ℝ) < (Ho n).time (jc n).succ / c n at h
-    rw [lt_div_iff₀ (hc n)] at h
-    exact (mul_comm (c n) (σ n : ℝ)).trans_lt h
+    exact (mul_comm (c n) (σ n : ℝ)).trans_lt ((lt_div_iff₀ (hc n)).mp h)
   have hRO : ∀ n, R n / c n =
       ((Ho n).toHistory.event (jc n)).incoming.flow.scalar (c n * σ n) (yGc n) := fun n => by
     have e : ((K n).toHistory.event (jc n)).incoming.flow.scalar (σ n) (yGc n) =
         c n * ((Ho n).toHistory.event (jc n)).incoming.flow.scalar (c n * σ n) (yGc n) :=
       RetainedCoreHistory.rescale_scalar_P6N ((Ho n).toHistory.event (jc n)).incoming (c n) (hc n)
         (σ n) (yGc n)
-    rw [(hRdef n).trans (hscc n), e, mul_div_cancel_left₀ _ (hc n).ne']
+    exact (congrArg (fun z : ℝ => z / c n) (((hRdef n).trans (hscc n)).trans e)).trans
+      (mul_div_cancel_left₀ _ (hc n).ne')
   have hhalfO : ∀ n, (Tno n : ℝ) - r n ^ 2 / 2 ≤ c n * σ n := fun n => by
     have h0 : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
     have h1' := hroom n
@@ -689,13 +689,15 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
     rw [hcTn n, div_pow, Real.sq_sqrt (hc n).le, inv_div] at h
     rw [div_le_iff₀ (hc n)]
     calc R n ≤ c n / q.neckRadius (Tno n) ^ 2 := h
-      _ = (q.neckRadius (Tno n) ^ 2)⁻¹ * c n := by ring
+      _ = (q.neckRadius (Tno n) ^ 2)⁻¹ * c n :=
+        (div_eq_mul_inv _ _).trans (mul_comm _ _)
   have hδO : ∀ᶠ n in atTop, ∀ (i : Fin (Ho n).eventCount),
       (Ho n).time i.succ ∈ Icc ((Tno n : ℝ) / 2) (Tno n) →
       (p n).recenterConstant * (p n).delta ((Ho n).time i.succ) ≤ 1 / 2 := by
     obtain ⟨Tδ, hTδ⟩ := hδK
     filter_upwards [hTnoT.eventually_ge_atTop (2 * Tδ)] with n hn i hi
-    exact hTδ n _ (by linarith only [hi.1, hn])
+    exact hTδ n _ (((le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).2
+      ((mul_comm Tδ 2).trans_le hn)).trans hi.1)
   have hsmO' : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ (i : Fin (Ho n).eventCount),
       (Ho n).time i.succ ∈ Icc ((Tno n : ℝ) / 2) (Tno n) →
       ∀ (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) h,
@@ -746,13 +748,15 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
         exact (le_max_right _ _).trans h
       have h2 : (Ho n).time i.succ ≤ (Ho n).time (jc n).castSucc :=
         (Ho n).toHistory.time_strictMono.monotone hl
-      linarith only [h1, h2, hjtO n]
+      exact (not_lt_of_ge
+        ((le_add_of_nonneg_right zero_le_one).trans (h1.trans h2))) (hjtO n)
     · exact hN n (not_lt.mp hn) i _ b hl ht
   have hnotKo := hdiag Ctime₀ (K := Ho) (j := jc) (t := fun n => c n * σ n) hjtO htjO (Q := Qs)
     (T₀ := T₀g) (recordsK := fun n i hi => recordsK n i ((hT₀g_ge n).trans hi)) recordsF hHI
     (fun n i hi b => hcanK n i _ b) (fun n i hi => hδF n i ((hT₀g_ge n).trans hi)) hacc hrad hord
     hslabK (fun n i hi b => hbirth n i _ b) (fun n i hi b => hbirthA n i _ b) (yG := yGc)
     (R := fun n => R n / c n) hRO hsepAll
+  clear hdiag
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -803,6 +807,7 @@ theorem false_of_jointPrefixV_eventRerun8_P6R8B :
       (fun _ => 1) hL hsm hclock hRr1 hwin le_rfl
       (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) ha₀ (hHI n)) hσev hscalW,
     hκg, hscalU⟩
+  clear * - hnotKo hc recordsK hT₀g_ge hyGc hjtc htjc
   intro n j' yG' hy h1' h2' hcw
   obtain ⟨i, hi, hl, A', b, x, hA', hx, ht⟩ := hcw
   have hj : jc n = j' := event_eq_of_mem_P6CK (K n).toHistory (hjtc n) (htjc n) h1' h2'

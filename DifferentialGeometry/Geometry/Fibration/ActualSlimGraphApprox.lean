@@ -668,12 +668,13 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)‖ ≤
         4 * sgpBlockBound * θ * ν * sgpTagWeight Q.toLocalChartFamily Z i t := by
   classical
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hri := hρ i.1
   have hB := one_le_sgpBlockBound
-  have hκ : 0 ≤ 4 * sgpBlockBound * θ := by positivity
-  have hκν : 0 ≤ 4 * sgpBlockBound * θ * ν := by positivity
-  have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := by positivity
+  have hκ : 0 ≤ 4 * sgpBlockBound * θ :=
+    mul_nonneg (mul_nonneg (by norm_num) (zero_le_one.trans hB)) hθ0
+  have hκν : 0 ≤ 4 * sgpBlockBound * θ * ν := mul_nonneg hκ hν
+  have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := mul_pos (by norm_num) hΔ0
   set Fq := blockMap (cgpRadius Q.toLocalChartFamily Z) (sgpQ3Cutoff Q.toLocalChartFamily Z)
     (cgpCoord Q.toLocalChartFamily Z) with hFq
   -- `|σ dη_i(w)| ≤ 2ν` for a sign of size at most one
@@ -717,21 +718,24 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
       subst hji
       rw [hfull]
       have hw : sgpTagWeight Q.toLocalChartFamily Z j (.inr (.inl j)) = 1 := by
-        simp [sgpTagWeight]
+        simp only [sgpTagWeight, eq_self, true_or, ite_true]
       rw [hw, mul_one, mul_one]
       have hss : ρ j.1 / ρ j.1 = 1 := div_self hri.ne'
       have ha8 : |1 * (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x + 0| ≤
-          8 * (10 ^ 5 * Δ) := by rw [one_mul, add_zero]; linarith
+          8 * (10 ^ 5 * Δ) := by
+        simpa only [one_mul, add_zero, mul_assoc] using hη
       obtain ⟨h1, h2⟩ := sgp04_slim_tag_SGP4 Q Z hΔ j j hxL (by rw [hss]; norm_num)
         (σ := 1) (c := 0) (θ := 0)
         (a := (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x)
         (dη := mvfderiv 𝓘(ℝ, E3) (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord
           x w) zero_le_one w hν
-        (by rw [hss]; simp) (by rw [hss]; simp) (hdv 1 (by norm_num))
+        (by rw [hss]; simp only [one_mul, add_zero, sub_self, abs_zero, le_refl])
+        (by rw [hss]; simp only [one_mul, sub_self, abs_zero, zero_mul, le_refl])
+        (hdv 1 (by norm_num))
       have hmodel : sgpSlimModelBlock Q.toLocalChartFamily j sgn c j =
           fun y => sgpBlockEmbed (WithLp.toLp 2 (y, (1 : ℝ))) := by
         funext y
-        simp [sgpSlimModelBlock, sgpBlockEmbed_apply]
+        simp only [sgpSlimModelBlock, eq_self, ite_true, sgpBlockEmbed_apply]
       rw [hss] at h1 h2
       have hW : sgpModelBlock (10 ^ 5 * Δ) 1
           (1 * (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x + 0) =
@@ -758,11 +762,12 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord x w)
       rw [fderiv_ownScalar_apply_SGP4] at hd
       rw [hmodel, hd]
-      exact ⟨h1.trans (by nlinarith), h2.trans (by nlinarith)⟩
+      exact ⟨h1.trans (by simpa only [mul_zero] using hκ),
+        h2.trans (by simpa only [mul_zero, zero_mul] using hκν)⟩
     rw [hfull]
     by_cases hjl : j.1 ∈ sgpSlimList Q.slim i.1
     · have hw : sgpTagWeight Q.toLocalChartFamily Z i (.inr (.inl j)) = 1 := by
-        simp [sgpTagWeight, hjl]
+        simp only [sgpTagWeight, hjl, or_true, ite_true]
       rw [hw, mul_one, mul_one]
       have hs := (sgpSlimList_bounds Q.toLocalChartFamily hΔ0 hΛ hLΛ hjl).2.1
       have hWd : Differentiable ℝ (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1)) :=
@@ -770,7 +775,7 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
       have hmodel : sgpSlimModelBlock Q.toLocalChartFamily i sgn c j = fun y =>
           sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (sgn j.1 * y + c j.1)) := by
         funext y
-        simp [sgpSlimModelBlock, hji, hjl]
+        simp only [sgpSlimModelBlock, ite_eq_right hji, ite_eq_left hjl]
       have hd := fderiv_isometry_comp_apply_SGP4 sgpBlockEmbed
         (G := fun y => sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (sgn j.1 * y + c j.1))
         (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
@@ -802,7 +807,7 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
         exact hjl ⟨hj, x, hx, hxD⟩
       refine hnull _ hx ?_
       funext y
-      simp [sgpFullTag, sgpSlimModelBlock, hji, hjl]
+      simp only [sgpFullTag, sgpSlimModelBlock, ite_eq_right hji, ite_eq_right hjl]
   · exact hnull _ (hempty _ rfl) rfl
   · -- zero tags
     have hk := (Set.Finite.mem_toFinset _).mp k.2
@@ -811,7 +816,7 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
     rw [hfull]
     by_cases hm : sgpZeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k.1 hk
     · have hw : sgpTagWeight Q.toLocalChartFamily Z i (.inr (.inr (.inr (.inl k)))) = 1 := by
-        simp [sgpTagWeight, hm]
+        simp only [sgpTagWeight, ite_eq_left hm]
       rw [hw, mul_one, mul_one]
       obtain ⟨hs0, hrad, hv, hder⟩ := hzero k.1 hk hm
       have hWd : Differentiable ℝ (zeroModelBlock ((Z.zero k.1 hk).radius / ρ i.1)) :=
@@ -820,7 +825,7 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
           sgpBlockEmbed (zeroModelBlock ((Z.zero k.1 hk).radius / ρ i.1)
             (zsgn k.1 * y + zc k.1)) := by
         funext y
-        simp [sgpZeroModelBlock, hm]
+        simp only [sgpZeroModelBlock, ite_eq_left hm]
       have hd := fderiv_isometry_comp_apply_SGP4 sgpBlockEmbed
         (G := fun y => zeroModelBlock ((Z.zero k.1 hk).radius / ρ i.1) (zsgn k.1 * y + zc k.1))
         (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
@@ -835,7 +840,7 @@ theorem sgp04_tag_bounds_SGP4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 
         exact hm ⟨x, hx, hxD⟩
       refine hnull _ hx ?_
       funext y
-      simp [sgpFullTag, sgpZeroModelBlock, hm]
+      simp only [sgpFullTag, sgpZeroModelBlock, ite_eq_right hm]
   · exact hnull _ (hempty _ rfl) rfl
 
 /-- **(SG) assembled** (kernel of SGP04's row): under the per-tag inputs of

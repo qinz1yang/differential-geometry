@@ -218,15 +218,19 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
             (((cylFam_C12X τ).restrictOpen (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen
               Sv.U) ⟨w, hw⟩ < η) →
       H.toHistory.HistoryStrongNeckFull_C12X k Gk ε y t := by
-  have hμ : 0 < (θ - 1) / 2 := by linarith
+  have hμ : 0 < (θ - 1) / 2 := by linarith only [hθ]
   obtain ⟨η₂, hη₂, p₂, hTF⟩ := exists_strongNeck_of_two_frames_C12X.{u} hε hε11 hμ hθ₀
-  have hθ0 : 0 < θ := by linarith
+  have hθ0 : 0 < θ := by linarith only [hθ]
   set ϑ : ℝ := (θ - 1) / (4 * θ) with hϑdef
-  have hϑ0 : 0 < ϑ := div_pos (by linarith) (by linarith)
+  have hϑ0 : 0 < ϑ := div_pos (by linarith only [hθ]) (by linarith only [hθ0])
   have hϑθ : (θ + 1) / 2 ≤ θ * (1 - ϑ) ^ 2 := by
-    have h1 : 1 - 2 * ϑ ≤ (1 - ϑ) ^ 2 := by nlinarith [sq_nonneg ϑ]
-    have h2 : θ * (1 - 2 * ϑ) = (θ + 1) / 2 := by rw [hϑdef]; field_simp; ring
-    nlinarith
+    have h1 : 1 - 2 * ϑ ≤ (1 - ϑ) ^ 2 := by nlinarith only [sq_nonneg ϑ]
+    have h2 : θ * (1 - 2 * ϑ) = (θ + 1) / 2 := by
+      rw [hϑdef]
+      field_simp [hθ0.ne']
+      ring
+    rw [← h2]
+    exact mul_le_mul_of_nonneg_left h1 hθ0.le
   set η : ℝ := min η₂ (min ϑ (1 / 8)) with hηdef
   have hη : 0 < η := lt_min hη₂ (lt_min hϑ0 (by norm_num))
   have hηη₂ : η ≤ η₂ := min_le_left _ _
@@ -247,26 +251,30 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
     ((records d.j).delta_le _).trans ((hδfam d.j).trans hδb)
   have hδαη : (records d.j).delta d.b.1.1 ≤ η / 5000 := hδα1.trans (min_le_left _ _)
   have hδαinv : 4 * (3 + 2 * ε⁻¹) ≤ ((records d.j).delta d.b.1.1)⁻¹ := by
-    rw [le_inv_comm₀ (by positivity) hδα0]
+    rw [le_inv_comm₀ (mul_pos (by norm_num) (by linarith only [hε0])) hδα0]
     simpa [one_div] using hδα1.trans (min_le_right _ _)
   have hk2 : max p₂ 2 + 6 ≤ (records d.j).order d.b.1.1 := by
     have h1 := (records d.j).order_lower d.b.1.1
     have h2 : max p₂ 2 ≤ pp.modelOrder := hord ▸ hp
-    omega
+    exact (Nat.add_le_add_right h2 6).trans ((Nat.le_max_left _ _).trans h1)
+  have horder : max p₂ 2 ≤ (records d.j).order d.b.1.1 :=
+    (Nat.le_add_right _ _).trans hk2
   have hqr : |d.scale * ((records d.j).nominalRadius ⟨d.b.1.1⟩) ^ 2 - 1| ≤ η :=
-    ((records d.j).abs_static_scale_mul_sub_le_C12X d.b D (by omega) (by linarith)).trans
+    ((records d.j).abs_static_scale_mul_sub_le_C12X d.b D
+      ((Nat.le_max_right p₂ 2).trans horder) (by linarith only [hδαη, hη8])).trans
       (s16h_err_le hη8 hδα0 hδαη)
   have hq0 : 0 < d.scale := d.scale_pos
   have hτt : d.scale * (t - H.time d.j.succ) ∈ Icc 0 θ₀ := by
     have hjk : H.time d.j.succ ≤ H.time k := H.time_strictMono.monotone d.hl
-    refine ⟨mul_nonneg hq0.le (by linarith [ht.1]), ?_⟩
+    refine ⟨mul_nonneg hq0.le (sub_nonneg.mpr (hjk.trans ht.1.le)), ?_⟩
     have h1 := mul_le_mul_of_nonneg_left hT hq0.le
     rwa [mul_comm θ₀, ← mul_assoc, mul_inv_cancel₀ hq0.ne', one_mul] at h1
   have htt : H.time d.j.succ + d.scale * (t - H.time d.j.succ) / d.scale = t := by
-    field_simp; ring
+    field_simp [hq0.ne']; ring
   have hRS : P.flow.scalar t (Sv.Ψ u) = Gk.flow.scalar t y := by
     rw [P.scalar_eq ⟨ht.1.le, ht.2⟩, hyu]
-  have hϑ1 : ϑ ≤ 1 := (div_le_one (by linarith)).mpr (by linarith)
+  have hϑ1 : ϑ ≤ 1 :=
+    (div_le_one (by linarith only [hθ0])).mpr (by linarith only [hθ0])
   obtain ⟨hR, hw1, hw2, hw3, hw4⟩ := s16h_window (tf := H.time Sv.first) hθ hϑθ
     hϑ1 hηϑ hη8 hq0 hθ₀ hτt Sv.time_first
     (H.time_strictMono.monotone d.hl |>.trans ht.1.le) hqr hscal
@@ -279,18 +287,24 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
         lt_of_lt_of_eq hys.2 (by rw [(records d.j).recenter_delta d.b])
       rw [mul_inv] at h1
       have h2 : pp.recenterConstant⁻¹ ≤ 1 / 4 := by
-        rw [inv_le_comm₀ (by linarith) (by norm_num)]; norm_num; linarith
-      nlinarith [inv_pos.mpr hδα0]
+        rw [inv_le_comm₀ (by linarith only [hΛ]) (by norm_num)]
+        norm_num
+        linarith only [hΛ]
+      calc
+        ys.1.2 < pp.recenterConstant⁻¹ * ((records d.j).delta d.b.1.1)⁻¹ := h1
+        _ ≤ (1 / 4) * ((records d.j).delta d.b.1.1)⁻¹ :=
+          mul_le_mul_of_nonneg_right h2 (inv_pos.mpr hδα0).le
+        _ = ((records d.j).delta d.b.1.1)⁻¹ / 4 := by ring
     rw [hu]
     change |(if d.b.1.2 then 1 else -1) * (1 + ys.1.2)| ≤ _
-    split_ifs <;> rw [abs_le] <;> constructor <;> linarith [hys.1]
+    split_ifs <;> rw [abs_le] <;> constructor <;> linarith only [hys.1, hys2]
   have hbandc : ∀ x : NeckCylinder,
       |x.2 - ((u : neckBuffer ((records d.j).delta d.b.1.1)) : NeckCylinder).2| ≤
         2 * (ε⁻¹ + 1) → |x.2| ≤ ((records d.j).delta d.b.1.1)⁻¹ := by
     intro x hx
     have h1 := abs_sub_abs_le_abs_sub x.2
       ((u : neckBuffer ((records d.j).delta d.b.1.1)) : NeckCylinder).2
-    linarith
+    linarith only [h1, huc, hx, hδαinv, hε0]
   obtain ⟨ηD, hηD, hDcl⟩ := D.derivNorm_le_C12X
   refine (hTF P.flow P.sol Sv.U Sv.Ψ Sv.Ψ_diffeo Sv.Ψ_injective (H.time d.j.succ)
     ((records d.j).nominalRadius ⟨d.b.1.1⟩) d.scale (d.scale * (t - H.time d.j.succ)) θ
@@ -302,7 +316,7 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
     intro x hx
     have hxb : x ∈ neckBuffer ((records d.j).delta d.b.1.1) := by
       have h := abs_le.mp (hbandc x hx)
-      constructor <;> linarith
+      constructor <;> linarith only [h.1, h.2]
     obtain ⟨hw, -⟩ := hpost 0 ⟨le_rfl, hτt.1⟩ ⟨x, hxb⟩ hx
     exact ⟨hxb, hw⟩
   case pre =>
@@ -313,20 +327,20 @@ theorem RetainedCoreHistory.far_full_of_splice_C12X {ε : ℝ} (hε : 0 < ε) (h
     rw [hmp, HGI.metricDerivNorm_restrictOpen]
     have hwc : (w : neckBuffer ((records d.j).delta d.b.1.1)) ∈
         neckClosedTest ((records d.j).delta d.b.1.1) := abs_le.mp (hbandc _ hw)
-    have := hDcl v hv _ hwc m (by omega)
-    have hηDη : ηD ≤ η₂ := by linarith
+    have := hDcl v hv _ hwc m (hm.trans ((Nat.le_max_left p₂ 2).trans horder))
+    have hηDη : ηD ≤ η₂ := by linarith only [hηD, hδαη, hηη₂, hη]
     exact this.trans hηDη
   case post =>
     intro τ hτ m hm w hw
     obtain ⟨hw', h⟩ := hpost τ hτ w.1 hw
-    exact (h m (by omega)).le.trans hηη₂
+    exact (h m (hm.trans (Nat.le_max_left p₂ 2))).le.trans hηη₂
   case car =>
     rw [htt, hRS]
     intro σ hσ
-    exact ⟨by linarith [hσ.1], lt_of_le_of_lt hσ.2 ht.2⟩
+    exact ⟨hw3.trans hσ.1, lt_of_le_of_lt hσ.2 ht.2⟩
   case reg =>
     rw [htt, hRS]
     intro σ hσ
-    exact ⟨by linarith [hσ.1], lt_trans hσ.2 ht.2⟩
+    exact ⟨lt_of_le_of_lt hw3 hσ.1, lt_trans hσ.2 ht.2⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

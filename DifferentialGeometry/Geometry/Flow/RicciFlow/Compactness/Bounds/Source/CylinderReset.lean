@@ -46,8 +46,8 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel (neckBuffer δ).isOpen)
   let R := (PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) b).restrictOpen (neckBuffer δ)
   let p : neckBuffer δ := ⟨(Geometry.Neck.spherePoint, 0), by
-    have := inv_pos.mpr hδ
-    constructor <;> linarith⟩
+    have hδinv := inv_pos.mpr hδ
+    constructor <;> linarith only [hδinv]⟩
   let F : ℕ → PointedFlowData NeckCylinderModel D := fun n => {
     M := neckBuffer δ
     topology := inferInstance
@@ -72,7 +72,7 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
       rw [hmodel] at hc
       exact hc
     have hbound := (eventually_riemannNorm_le_on_backward_interval_of_rescaling_tendsto_atTop
-      F (fun _ => id) (C := C) (inv_le_one_of_one_le₀ (by linarith : 1 ≤ 1 - b))
+      F (fun _ => id) (C := C) (inv_le_one_of_one_le₀ (by linarith only [hb] : 1 ≤ 1 - b))
       (by simp [Module.finrank_prod]) hslab hscalarConv hq (hderiv K hK) hPhi hQ hpinch).2
     filter_upwards [hbound] with n hn t ht x hx
     have hb := hn x hx t ht
@@ -80,7 +80,8 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
       normSq0S_nonneg _ _ _ _
     have hs := Real.sq_sqrt hnonneg
     change Real.sqrt (curvDerivNormSq 0 ((S n).base.metric t) x) ≤ 12 * Real.sqrt 3 at hb
-    nlinarith [Real.sqrt_nonneg (curvDerivNormSq 0 ((S n).base.metric t) x)]
+    nlinarith only [hs, hb,
+      Real.sqrt_nonneg (curvDerivNormSq 0 ((S n).base.metric t) x)]
   refine ⟨hzero, ?_⟩
   intro K hK
   have ha : b - (12 * ((C : ℝ) + 1))⁻¹ < b :=
@@ -95,13 +96,13 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
     obtain ⟨j, hj⟩ := hconv A hA η hη
     refine ⟨j, fun n hn => ?_⟩
     apply lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall A 0 _ _ _
-      (ε / 2) (by positivity) ?_) (by linarith)
+      (ε / 2) (by positivity) ?_) (by linarith only [hε])
     intro m hm x hx
     have hm0 : m = 0 := Nat.eq_zero_of_le_zero hm
     subst m
     have hsource : metricDerivNorm 0 ((S n).base.metric b) R
         (roundCylinderMetric.restrictOpen (neckBuffer δ)) x ≤ η :=
-      (derivNorm_le_sup hA (by omega : 0 ≤ 2) _ _ _ hx).trans (hj n hn).le
+      (derivNorm_le_sup hA (Nat.zero_le 2) _ _ _ hx).trans (hj n hn).le
     have htarget := hnorm ((S n).base.metric b) R 0 le_rfl x hx
     simp only [Nat.zero_add, Finset.sum_range_one] at htarget
     have hscaled : L * η ≤ ε / 2 := by
@@ -109,7 +110,7 @@ theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
         dsimp only [η]
         field_simp
       rw [← hcancel]
-      exact mul_le_mul_of_nonneg_right (by linarith) hη.le
+      exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hη.le
     exact htarget.trans ((mul_le_mul_of_nonneg_left hsource hL).trans hscaled)
   have hc := exists_eventually_curvDerivNorm_on_compact_of_terminal_convergence S hS R ha
     hslab hreg hterminal

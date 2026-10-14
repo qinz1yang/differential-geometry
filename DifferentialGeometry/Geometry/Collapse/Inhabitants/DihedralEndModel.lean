@@ -171,6 +171,29 @@ local instance dihedralEndMetrizable : TopologicalSpace.MetrizableSpace dihedral
   Manifold.metrizableSpace (𝓡 3) dihedralEndCarrier
 open Set GC.MetricGeometry DifferentialGeometry.Geometry.Comparison.Toponogov
 open scoped ENNReal
+private theorem dihedralEndCone_package_of_metric
+    (g : SmoothRiemannianMetric (𝓡 3) dihedralEndCarrier)
+    (hg : DifferentialGeometry.RiemannianMetricComplete g)
+    (hsec : ∀ x : dihedralEndCarrier, SectionalBoundedBelowAt g x 0)
+    (p : dihedralEndCarrier) :
+    let modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace g
+    ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
+      ProperSpace C ∧ CompleteSpace C ∧
+      (∀ a b : C, ∃ f : Set.Icc (0 : ℝ) 1 → C, Continuous f ∧
+        f ⟨0, by norm_num⟩ = a ∧ f ⟨1, by norm_num⟩ = b ∧
+        ∀ s t, dist (f s) (f t) = dist a b * dist s t) ∧
+      fourPointComparison 0 (Set.univ : Set C) ∧
+      dimH (Set.univ : Set C) ≤ dimH (Set.univ : Set dihedralEndCarrier) ∧
+      ∀ δ : ℝ, 0 < δ → δ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
+        Nonempty (@KleinerLottApprox dihedralEndCarrier C (modelMetric.rescale R⁻¹ (inv_pos.mpr hR))
+          mC p o δ) := by
+  let modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace g
+  let modelComplete : CompleteSpace dihedralEndCarrier :=
+    riemannianMetricComplete_iff_inducedMetricSpace.mp hg
+  exact exists_cone_at_infinity_package_of_sectional_nonneg
+    (M := dihedralEndCarrier) (I := 𝓡 3) (mM := modelMetric)
+    g (inducedMetricSpace_hmetric g) hsec p
+
 theorem exists_dihedralEndCone (ε : ℝ) (hε : 0 < ε) (p : dihedralEndCarrier) :
     let modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
     ∃ (C : Type) (mC : MetricSpace C) (o : C), Nonempty (RadialConeData o) ∧
@@ -183,14 +206,8 @@ theorem exists_dihedralEndCone (ε : ℝ) (hε : 0 < ε) (p : dihedralEndCarrier
       ∀ δ : ℝ, 0 < δ → δ < 1 → ∃ R₀ : ℝ, ∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R →
         Nonempty (@KleinerLottApprox dihedralEndCarrier C (modelMetric.rescale R⁻¹ (inv_pos.mpr hR))
           mC p o δ) := by
-  let modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
-  let modelComplete : CompleteSpace dihedralEndCarrier :=
-    riemannianMetricComplete_iff_inducedMetricSpace.mp (dihedralEndMetric_complete ε hε)
-  exact exists_cone_at_infinity_package_of_sectional_nonneg
-    (M := dihedralEndCarrier) (I := 𝓡 3) (mM := modelMetric)
-    (dihedralEndMetric ε hε)
-    (inducedMetricSpace_hmetric (dihedralEndMetric ε hε))
-    (dihedralEndMetric_sectional_nonneg ε hε) p
+  exact dihedralEndCone_package_of_metric (dihedralEndMetric ε hε)
+    (dihedralEndMetric_complete ε hε) (dihedralEndMetric_sectional_nonneg ε hε) p
 
 open Bundle DifferentialGeometry.Topology.VectorBundle
 

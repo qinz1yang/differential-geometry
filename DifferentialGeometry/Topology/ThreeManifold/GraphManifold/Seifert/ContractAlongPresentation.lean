@@ -896,10 +896,13 @@ theorem restrictAlong_boundary_formula
           ⋃ j, (T.restrictAlongGluing S K hK).block j) := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
-  rw [← T.restrictAlongBoundaryTori_image_eq_boundary_sdiff S K hK]
-  ext q
-  change (modelWithCornersEuclideanHalfSpace 3).IsBoundaryPoint q ↔ _
-  exact T.restrictAlong_isBoundaryPoint_iff S K hK hext q
+  have hb : (modelWithCornersEuclideanHalfSpace 3).boundary
+      (T.restrictAlongPairing S K hK).QuotientSpace =
+      (T.restrictAlongPairing S K hK).quotientMap ''
+        (T.restrictAlongBoundaryTori S K).image :=
+    Set.ext (fun q => T.restrictAlong_isBoundaryPoint_iff S K hK hext q)
+  exact hb.trans (congrArg (Set.image (T.restrictAlongPairing S K hK).quotientMap)
+    (T.restrictAlongBoundaryTori_image_eq_boundary_sdiff S K hK))
 
 structure AlongPieceGeometry (W : CompactCarrier.{u}) where
   Carrier : Type u

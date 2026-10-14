@@ -114,17 +114,9 @@ theorem selected_of_pureClassN_P6X2 {P : OrientedThreeStage.{u}} {g : P.Metric}
       False := by
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel
     hgood hwin hwin' hroom hradii
-  have key : ∀ φ : ℕ → ℕ, StrictMono φ →
-      ((∀ k, ∃ j : Fin (Kh (φ k)).eventCount, (Kh (φ k)).time j.castSucc < (σ (φ k) : ℝ) ∧
-          (σ (φ k) : ℝ) < (Kh (φ k)).time j.succ) ∧ ∀ k : ℕ, (k : ℝ) + 1 < R (φ k)) ∨
-        (∀ k, (Kh (φ k)).time (Fin.last (Kh (φ k)).eventCount) < (σ (φ k) : ℝ) ∧
-          (σ (φ k) : ℝ) < (Kh (φ k)).horizon) ∨
-        (∀ k, ¬ ∃ W : SpatialCanonicalWitness ((Kh (φ k)).stageMetric
-            ((Kh (φ k)).activeStage (σ (φ k))) (σ (φ k))) ε C1 C2 (y (φ k)),
-          W.capTubeHasNeckChart ε) → False := by
-    intro φ hφ hcls
-    have hφt := hφ.tendsto_atTop
-    exact hPN' (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
+  have key (φ : ℕ → ℕ) (hφ : StrictMono φ) :=
+    let hφt := hφ.tendsto_atTop
+    hPN' (fun k => ind (φ k)) (fun k => c (φ k)) (fun k => hc (φ k)) (fun k => Tn (φ k))
       (fun k => pT (φ k))
       (fun k => (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hTc (φ k)))
       (fun k => aSeed (φ k)) (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k))
@@ -134,7 +126,7 @@ theorem selected_of_pureClassN_P6X2 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (fun k => (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k)))
       (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
       (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
-      (hroom.comp hφt) (hradii.comp hφt) hcls
+      (hroom.comp hφt) (hradii.comp hφt)
   have hpos := exists_strictMono_interior_or_boundary_P6S (Kh := Kh) σ y hsel
   obtain ⟨ψ, hψ, hcls⟩ := hpos
   rcases hcls with hev | hfin | hbd
@@ -144,7 +136,7 @@ theorem selected_of_pureClassN_P6X2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1' : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
     have h2 := hRr (ψ (k + 1))
     push_cast at h1'
-    linarith
+    linarith only [h1', h2]
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 
@@ -580,10 +572,13 @@ theorem hPN_of_pureClass_lateHI_P6X2 :
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F hgap hrest
-  refine selected_of_pureClassN_P6X2 fun ind c hc Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT
-    has L hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii hcls => ?_
+  refine selected_of_pureClassN_P6X2 (P := P) (g := g) (F := F)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) ?_
+  intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef hRpos hRr hL
+    hsel hgood hwin hwin' hroom hradii hcls
   rcases hcls with ⟨hev, hlt⟩ | hcls'
-  · exact hB' hC1 hC2 hCt hgap ind c hc Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L
+  · exact hB' (C1' := C1) (C2' := C2) (Ctime' := Ctime) hC1 hC2 hCt
+      (P := P) (g := g) (F := F) hgap ind c hc Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L
       hRdef hRpos hRr hL hsel hgood hwin hwin' hroom hradii hev hlt
   · exact hrest ind c hc Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef hRpos hRr
       hL hsel hgood hwin hwin' hroom hradii hcls'

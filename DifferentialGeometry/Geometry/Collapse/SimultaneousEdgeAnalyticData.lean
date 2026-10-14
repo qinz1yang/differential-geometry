@@ -118,39 +118,54 @@ theorem eventually_edge_coordinates_with_analytic_data (hdim : Module.finrank �
                 (fun x => edgeCoordinateProfile (f x.val / Δ) *
                   edgeHeightProfile (F x.val / ρ p / (Δ * (ρ x.val / ρ p)))) 0) 1
                 (ball p (3 * Δ))) := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_simultaneous_local_cover_with_edge_coordinates.{uE, uH, u, 0}
+  obtain ⟨a₂, ha₂⟩ := eventually_simultaneous_local_cover_with_edge_coordinates.{uE, uH, u, 0}
     (E := E) (H := H) (I := I) hdim
-  refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+  refine ⟨a₂, ha₂.1, fun γ hγ hγ1 => ?_⟩
+  obtain ⟨β₀, hβ₀⟩ := ha₂.2 γ hγ hγ1
+  clear ha₂
+  refine ⟨β₀, hβ₀.1, hβ₀.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
+  obtain ⟨σ₀, hσ₀⟩ := hβ₀.2.2 βc γc hβc hβγ hγc hγc1
+  clear hβ₀
+  obtain ⟨Δ₀, hΔ₀⟩ := hσ₀.2
+  refine ⟨σ₀, hσ₀.1, Δ₀, hΔ₀.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
+  obtain ⟨τ₀, hτ₀⟩ := hΔ₀.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  clear hσ₀ hΔ₀
+  obtain ⟨bc₀, hbc₀⟩ := hτ₀.2
+  refine ⟨τ₀, hτ₀.1, bc₀, hbc₀.1, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+  obtain ⟨a₀, b₁, hab⟩ := hbc₀.2 σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e
-  refine ⟨a₀, b₁, ha₀, hb₁, fun b hb hbs hbc hbb₁ hsource => ?_⟩
-  obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
-  obtain ⟨εz, δ', Λ', hεz, hδ', hΛ', h⟩ := h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
-  refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
-  refine ⟨w₀, hw₀, fun w hw hww hwc T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand K A hA hder =>
+  clear hτ₀ hbc₀
+  refine ⟨a₀, b₁, hab.1, hab.2.1, fun b hb hbs hbc hbb₁ hsource => ?_⟩
+  obtain ⟨b₀, hb₀⟩ := hab.2.2 b hb hbs hbc hbb₁ hsource
+  clear hab
+  refine ⟨b₀, hb₀.1, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
+  obtain ⟨εz, δ', Λ', hz⟩ := hb₀.2 β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
+  clear hb₀
+  refine ⟨εz, δ', Λ', hz.1, hz.2.1, hz.2.2.1,
+    fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
+  obtain ⟨w₀, hw₀⟩ := hz.2.2.2 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
+  clear hz
+  refine ⟨w₀, hw₀.1, fun w hw hww hwc T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand K A hA hder =>
     ?_⟩
-  filter_upwards [h w hw hww hwc T V hT hTΛ hTV X g hmetric α hα hstand,
+  filter_upwards [hw₀.2 w hw hww hwc T V hT hTΛ hTV X g hmetric α hα hstand,
     eventually_simultaneous_analytic_data hdim g hmetric hα hstand K A hA hder hΛ hw hwc] with i hi
     han
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, -, -, -, -, -, -, -, -, -, -, -, -, -, Je, -, -, -, -, -,
-    hJefin, hJeE, -, hJecovE, -, -, hcollar, -⟩ := hi
-  obtain ⟨-, -, -, hdata⟩ := han
-  obtain ⟨F, hF0, hFL, hF⟩ := hcollar
-  refine ⟨ρ, hρpos, hρsm, hρlip, hρb, fun p => hdata p (ρ p) (hρpos p) (hρb p).2.le, Je, hJefin,
-    hJeE, hJecovE, F, hF0, hFL, fun p hp => ?_⟩
-  obtain ⟨-, Y, mY, q, Fp, Qn, -, hall⟩ := hF p hp
-  obtain ⟨⟨f, O, -, hCO, hfs, hfp, hfL, hfv, hft⟩, hallf⟩ := hall
+  clear hw₀
+  obtain ⟨ρ, hρpos, hρ⟩ := hi
+  have hρb := hρ.2.2.1
+  obtain ⟨J, hJ⟩ := hρ.2.2.2.2.2.2.2.2.2
+  obtain ⟨Js, Je, hJe⟩ := hJ.2.2.2.2.2
+  obtain ⟨F, hF⟩ := hJe.2.2.2.2.2.2.2.2.2.2.2.1
+  refine ⟨ρ, hρpos, hρ.1, hρ.2.1, hρb,
+    fun p => han.2.2.2 p (ρ p) (hρpos p) (hρb p).2.le, Je,
+    hJe.2.2.2.2.2.1, hJe.2.2.2.2.2.2.1, hJe.2.2.2.2.2.2.2.2.1,
+    F, hF.1, hF.2.1, fun p hp => ?_⟩
+  obtain ⟨Y, mY, q, Fp, Qn, hpacket⟩ := (hF.2.2 p hp).2
+  obtain ⟨f, O, hf⟩ := hpacket.2.1
   let mR : MetricSpace (X i) := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-  exact ⟨f, hfp, (hallf f (hfs.mono (ball_subset_closedBall.trans hCO)) hfL
-    (fun x hx => (hfv x hx).le) hft).1⟩
+  exact ⟨f, hf.2.2.2.1,
+    (hpacket.2.2 f (hf.2.2.1.mono (ball_subset_closedBall.trans hf.2.1)) hf.2.2.2.2.1
+      (fun x hx => (hf.2.2.2.2.2.1 x hx).le) hf.2.2.2.2.2.2).1⟩
 
 end DifferentialGeometry.Geometry.Collapse

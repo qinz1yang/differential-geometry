@@ -246,6 +246,10 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro K hK A hA Λ w hΛ hw hwc ε δ' e T hε hε1 hδ' he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder ĝ
     hcomp heq
+  have hK2 : 2 ≤ K := (by decide : (2 : ℕ) ≤ 10).trans hK
+  have hK3 : 3 ≤ K := (by decide : (3 : ℕ) ≤ 10).trans hK
+  have hKm : 2 ≤ K - 1 :=
+    (by decide : (2 : ℕ) ≤ 9).trans (Nat.sub_le_sub_right hK 1)
   have instNZ_BDRY3 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   let instM_BDRY3 : ∀ n, MetricSpace ((W n).pieceInterior ⊤) := fun n => inducedMetricSpace (ĝ n)
@@ -253,8 +257,14 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
     completeSpace_completion_BDRY2 (W n) (ĝ n) (hcomp n)
   have hw'0 : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hw'c : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < euclideanThreeUnitBallVolume := by
-    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by have := inv_pos.mpr hΛ; linarith
-    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith [one_le_pow₀ (n := 3) h1]
+    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ :=
+      le_add_of_nonneg_right (mul_pos (by norm_num : (0 : ℝ) < 2) (inv_pos.mpr hΛ)).le
+    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
+      have hpow : 1 ≤ (1 + 2 * Λ⁻¹) ^ 3 := one_le_pow₀ (n := 3) h1
+      calc
+        1 ≤ 2 * (1 : ℝ) := by norm_num
+        _ ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 :=
+          mul_le_mul_of_nonneg_left hpow (by norm_num)
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   obtain ⟨δ, hδ0, hδ1', hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
@@ -294,9 +304,10 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
       intro a ha z
       -- LPA02, first paragraph, on the completed interiors (G11)
       obtain ⟨hmetric', hv0, hvol', hcurv', hη, hL, hsec'⟩ :=
-        hseqH K (by omega) A hA hw'0 hw'c hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder ĝ
+        hseqH K hK2 A hA hw'0 hw'c hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder ĝ
           heq a ha (fun j => (z j).1.1) (fun j => (z j).2.1) (fun j => (z j).1.2)
           (fun j => (z j).2.2.1) (fun j => (z j).2.2.2)
+      clear hseqH hbuf
       -- LFR49 (T0′) on the rescaled complete σ-compact sources
       obtain ⟨k, hk, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, _, _, _, -, -, Ns,
           tNs, cNs, hNs, hhom, R₃, h3⟩ :=
@@ -312,7 +323,7 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
           (fun j => (z j).1.1) hvol' hcurv' _ _ hη hL hsec'
       -- LFR59: the cone of the SAME model, with its properness
       obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=
-        exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
+        exists_finite_cone_package_of_limit hK3 G hRiem hsecG q
       -- the model clauses: four-point comparison and segments
       let instRB_BDRY3 : RiemannianBundle (fun x : N => TangentSpace I3 x) :=
         ⟨G.toRiemannianMetric⟩
@@ -322,7 +333,7 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
         intro x u
         rw [← ofReal_norm, norm_eq_sqrt_real_inner]
         rfl
-      have hn : (2 : ℕ∞ω) ≤ ((K - 1 : ℕ) : ℕ∞ω) := by exact_mod_cast (show 2 ≤ K - 1 by omega)
+      have hn : (2 : ℕ∞ω) ≤ ((K - 1 : ℕ) : ℕ∞ω) := by exact_mod_cast hKm
       have hfour : fourPointComparison 0 (univ : Set N) :=
         DifferentialGeometry.Geometry.FiniteComparison.fourPointComparison_zero_univ_finite G hn
           hGnorm hsecG
@@ -367,26 +378,35 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2_IDX :
         dist x (z (k j)).1.1 < ρ' * (max (max R₀ R₃) T * (z (k j)).1.2)
       rw [inv_mul_lt_iff₀ (z (k j)).2.2.1]
       have hcomm : (z (k j)).1.2 * (ρ' * max (max R₀ R₃) T) =
-          ρ' * (max (max R₀ R₃) T * (z (k j)).1.2) := by ring
+          ρ' * (max (max R₀ R₃) T * (z (k j)).1.2) :=
+        (mul_left_comm (z (k j)).1.2 ρ' (max (max R₀ R₃) T)).trans
+          (congrArg (fun t : ℝ => ρ' * t) (mul_comm (z (k j)).1.2 (max (max R₀ R₃) T)))
       rw [hcomm])
+  clear hseqH
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   filter_upwards [eventually_gt_atTop α₀, hnR.eventually_ge_atTop 3,
     hnR.eventually_ge_atTop (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹,
     hnR.eventually_gt_atTop (3200 * V)] with n hnα hn3 hnw hnV
   intro p hp r hr hrv
-  obtain ⟨s, hsI, hs, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o,
-      ⟨Hc⟩, hCp, hcone, Ns, tNs, cNs, hNs, hhom, ⟨φ⟩, h3⟩ := hGC n hnα ⟨(p, r), hp, hr, hrv⟩
-  have hn0 : (0 : ℝ) < n := by linarith
-  have hbuf' := hbuf (W n) (g n) K _ (by omega) (boundaryCounterexampleRatio_pos hδ₀
+  obtain ⟨s, hsI, hs, N, mN, cN, hMN, G, q, hmodel⟩ := hGC n hnα ⟨(p, r), hp, hr, hrv⟩
+  have hn0 : (0 : ℝ) < n := (by norm_num : (0 : ℝ) < 3).trans_le hn3
+  have hbuf' := hbuf (W n) (g n) K _ hK2 (boundaryCounterexampleRatio_pos hδ₀
       (Nat.le_add_left 1 n)).le
     ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA (ĝ n) (heq n) hn3 (boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n)
-    ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p hp hr hrv hs (by linarith [hsI.2])
-  exact ⟨s, hsI, hs, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o,
-    ⟨Hc⟩, hCp, hcone, Ns, tNs, cNs, hNs, hhom, hbuf', ⟨φ⟩,
+    ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p hp hr hrv hs
+      (lt_of_le_of_lt (mul_le_mul_of_nonneg_left hsI.2 (by norm_num : (0 : ℝ) ≤ 3200)) hnV)
+  refine ⟨s, hsI, hs, N, mN, cN, hMN, G, q, hmodel.1, hmodel.2.1, hmodel.2.2.1,
+    hmodel.2.2.2.1, hmodel.2.2.2.2.1, hmodel.2.2.2.2.2.1, ?_⟩
+  obtain ⟨C, mC, o, hC⟩ := hmodel.2.2.2.2.2.2
+  obtain ⟨Ns, tNs, cNs, hNs, hhom, hloc⟩ := hC.2.2.2
+  obtain ⟨Hc⟩ := hC.1
+  obtain ⟨φ⟩ := hloc.1
+  letI : ProperSpace C := hC.2.1
+  exact ⟨C, mC, o, hC.1, hC.2.1, hC.2.2.1, Ns, tNs, cNs, hNs, hhom, hbuf', hloc.1,
     exists_buffered_radial_cutoff_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
-      (mul_pos hs hr) φ Hc hbuf' hε hε1 hδr he he1, h3⟩
+      (mul_pos hs hr) φ Hc hbuf' hε hε1 hδr he he1, hloc.2⟩
 
 end DifferentialGeometry.Geometry.Collapse
 

@@ -1664,13 +1664,13 @@ variable {E F H H' M N : Type*}
 theorem mfderiv_comp_diffeomorph_symm_bijective {f : M → N} (Φ : P ≃ₘ⟮K, I⟯ M)
     (hf : ContMDiff I J ∞ f) (q : P) (hb : Bijective (mfderiv I J f (Φ q))) :
     Bijective (mfderiv K J (f ∘ Φ) q) := by
-  obtain ⟨e, he⟩ := Φ.isInvertible_mfderiv (x := q) (by simp)
-  have hΦ : Bijective (mfderiv K I Φ q) := by
-    rw [← he, ContinuousLinearEquiv.coe_coe]
-    exact e.bijective
-  rw [mfderiv_comp q (hf.mdifferentiableAt (by simp)) (Φ.contMDiff.mdifferentiableAt (by simp)),
-    ContinuousLinearMap.coe_comp]
-  exact hb.comp hΦ
+  have hΦ : Bijective (mfderiv K I Φ q) :=
+    (Φ.isInvertible_mfderiv (x := q) (by simp)).bijective
+  have hcomp : mfderiv K J (f ∘ Φ) q =
+      (mfderiv I J f (Φ q)).comp (mfderiv K I Φ q) :=
+    mfderiv_comp q (hf.mdifferentiableAt (by simp))
+      (Φ.contMDiff.mdifferentiableAt (by simp))
+  exact hcomp.symm ▸ hb.comp hΦ
 
 end DiffeoComp
 

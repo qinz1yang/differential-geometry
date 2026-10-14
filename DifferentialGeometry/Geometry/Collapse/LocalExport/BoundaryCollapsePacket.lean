@@ -217,30 +217,48 @@ theorem lc88_boundary_collapse_packet_BDRY1
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))) := by
-  obtain ⟨δ2, hδ2, a₂, ha₂, hT2⟩ :=
-    eventually_nonempty_boundaryLocalPackets_BDRY1 hσs hσs1 K hK A hA
-  obtain ⟨δP, hδP, hpair⟩ := bsa06_pair_BDRY2.{0}
-  obtain ⟨δC, hδC, hcurv⟩ := bsa04_row.{0}
+  have hT2row := eventually_nonempty_boundaryLocalPackets_BDRY1 hσs hσs1 K hK A hA
+  rcases hT2row with ⟨δ2, hδ2, a₂, ha₂, hT2⟩
+  have hPairRow := bsa06_pair_BDRY2.{0}
+  rcases hPairRow with ⟨δP, hδP, hpair⟩
+  have hCurvRow := bsa04_row.{0}
+  rcases hCurvRow with ⟨δC, hδC, hcurv⟩
   refine ⟨min δ2 (min δP δC), lt_min hδ2 (lt_min hδP hδC), a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, hT2⟩ := hT2 γ hγ hγ1
+  have hT2step := hT2 γ hγ hγ1
+  clear hT2
+  rcases hT2step with ⟨β₀, hβ₀, hβ₀a, hT2γ⟩
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hT2⟩ := hT2 βc γc hβc hβγ hγc hγc1
+  have hT2step := hT2γ βc γc hβc hβγ hγc hγc1
+  clear hT2γ
+  rcases hT2step with ⟨σ₀, hσ₀, Δ₀, hΔ₀, hT2c⟩
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hT2⟩ := hT2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  have hT2step := hT2c β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  clear hT2c
+  rcases hT2step with ⟨τ₀, hτ₀, bc₀, hbc₀, hT2Δ⟩
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3 i4 i5
     i6 i7 i8 => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, hT2⟩ := hT2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3
+  have hT2step := hT2Δ σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 s b' s' i1 i2 i3
     i4 i5 i6 i7 i8
+  clear hT2Δ
+  rcases hT2step with ⟨a₀, b₁, ha₀, hb₁, hT2τ⟩
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 => ?_⟩
-  obtain ⟨w₀, hw₀, hT2⟩ := hT2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5
+  have hT2step := hT2τ σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5
+  clear hT2τ
+  rcases hT2step with ⟨w₀, hw₀, hT2Λ⟩
   refine ⟨w₀, hw₀, fun w hw hww hwc b hb l1 l2 l3 l4 => ?_⟩
-  obtain ⟨b₀, hb₀, hT2⟩ := hT2 w hw hww hwc b hb l1 l2 l3 l4
+  have hT2step := hT2Λ w hw hww hwc b hb l1 l2 l3 l4
+  clear hT2Λ
+  rcases hT2step with ⟨b₀, hb₀, hT2w⟩
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2 εB hεB hεB1 hεBβ => ?_⟩
-  obtain ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', hT2⟩ := hT2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2
+  have hT2step := hT2w β hβ2 hβ1 hβ1b hβ11 hβ3 ζ hζ1 hζ2
+  clear hT2w
+  rcases hT2step with ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', hT2β⟩
   refine ⟨εr, δ', Λ', hεr, hεr1, hδ', hΛ', fun T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W _ g B
     hcoll hder => ?_⟩
-  obtain ⟨V, hTV, δ, hδ, hδδ', hev⟩ := hT2 T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀
+  have hT2step := hT2β T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀
     (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder
+  clear hT2β
+  rcases hT2step with ⟨V, hTV, δ, hδ, hδδ', hev⟩
   refine ⟨V, hTV, δ, hδ, hδδ', ?_⟩
   have hV0 : 0 ≤ V := hT.le.trans hTV
   obtain ⟨hw', hw'c⟩ := lpa01_volume_bounds_BDRY5 hΛ hw hwc
@@ -308,15 +326,13 @@ theorem lc88_boundary_collapse_packet_BDRY1
     have hRpos : 0 < (F.zero.zero z hz).radius := (F.zero.zero z hz).radius_pos
     have hR5 := ofReal_radius_add_five_le_BDRY5 (W n) (g n) ρ hρpos hbcp h300 z.val hz10 hR
     obtain ⟨y, hyball, hy0⟩ := F.zero.meets_stratum z hz
-    have hyg : y.val ∈ riemannianBallOf (g n) z.val (F.zero.zero z hz).radius := by
-      rw [← hzball z hz]
-      exact ⟨y, hyball, rfl⟩
+    have hyg : y.val ∈ riemannianBallOf (g n) z.val (F.zero.zero z hz).radius :=
+      (hzball z hz).le ⟨y, hyball, rfl⟩
     have hy5 : ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) y :=
       ofReal_five_lt_distanceToBoundary_BDRY1 (W n) (g n) hRpos.le hR5 hyg
     have hyW : @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
-        y.val = 0 := by
-      rw [← hrank y hy5]
-      exact hy0
+        y.val = 0 :=
+      (hrank y hy5).symm.trans hy0
     exact P.zeroBall_disjoint_enlargedCollar_96 i ρ hρpos β ζ 0 hβ1 hζ1 hζ2 le_rfl hδβ hεBβ
       (hsmall i) z.val _ V n hV0 h300 hR (hscale z.val) hz10 ⟨y.val, hyg, hyW⟩
   refine ⟨P, hP, ρ, hρpos, hsm, hlip, hlc, hcolP, hconn, ĝ, O, hO, hKO, heqO, hle, hcN, F, hrank,

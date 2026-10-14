@@ -552,31 +552,35 @@ theorem canonicalLateCore_of_jointP_P6CK :
     have hB1 : B / R n ≤ max B 1 / R n :=
       div_le_div_of_nonneg_right (le_max_left _ _) (hRpos n).le
     have hLB : max B 1 / R n ≤ L n / R n := div_le_div_of_nonneg_right hLn (hRpos n).le
-    have h2 : (aSeed n : ℝ) ≤ (σ n : ℝ) - B / R n := hn.trans (by linarith)
+    have h2 : (aSeed n : ℝ) ≤ (σ n : ℝ) - B / R n :=
+      hn.trans (sub_le_sub_left hB1 _)
     refine max_le ((h1 n).trans h2) ?_
     rw [div_le_iff₀ (hc n)]
     refine max_le ?_ ?_
     · calc T₀ n ≤ c n * (aSeed n : ℝ) := hT₀l n
         _ ≤ c n * ((σ n : ℝ) - B / R n) := mul_le_mul_of_nonneg_left h2 (hc n).le
         _ = ((σ n : ℝ) - B / R n) * c n := mul_comm _ _
-    · have h3 : (σ n : ℝ) - L n / R n ≤ (σ n : ℝ) - B / R n := by linarith
+    · have h3 : (σ n : ℝ) - L n / R n ≤ (σ n : ℝ) - B / R n :=
+        sub_le_sub_left (hB1.trans hLB) _
       exact (mul_le_mul_of_nonneg_left h3 (hc n).le).trans_eq (mul_comm _ _)
   have htime' : ∀ n, 2 * (1 : ℝ) ^ 2 < (Tn n : ℝ) := fun n => by
     rw [one_pow, mul_one]
     change 2 < (Tno n : ℝ) / r n ^ 2
     rw [lt_div_iff₀ (hc n)]
-    linarith [htime n]
+    exact htime n
   have hTno : Tendsto (fun n => c n * (Tn n : ℝ)) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
     rw [(Ho n).mul_rescaleTime_P6X (hc n) (Tno n)]
     exact hlate n
-  exact ⟨p, pF, Qs, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK,
-    hbirthA, hslabK, hQs, hcwpL, hκd,
-    hdistC_rescaled_P6CK (Ho := Ho) hc recordsK recordsF ha₀ hHI hcanK hacc hrad hord σ y R
+  have hdistC :=
+    hdistC_rescaled_P6CK (Ho := Ho) (c := c) (q := q)
+      (T₀ := fun n => max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)))
+      (p := p) (pF := pF) (a₀ := a₀) hc recordsK recordsF ha₀ hHI hcanK hacc hrad hord σ y R
       hRpos hev Tn aSeed haT hsT has pT seedTrace L hL hroom htime' hsm hclock (fun n => hRr n)
-      hT₀' hQρ hTno hδK hsmO,
-    hscalW, hκg, hscalU⟩
+      hT₀' hQρ hTno hδK hsmO
+  exact ⟨p, pF, Qs, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK,
+    hbirthA, hslabK, hQs, hcwpL, hκd, hdistC, hscalW, hκg, hscalU⟩
 
 end ObservedHistory
 

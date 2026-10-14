@@ -113,9 +113,9 @@ theorem exists_compactNonnegativeType_of_diffeomorph
   let P : ConnectedClosedOrientedManifold.{0} 3 := { Carrier := Nc, orientation := O }
   refine ⟨P, isCompactNonnegativeType_of_finite_metric P hn G hG, Φ, fun x => ?_⟩
   change _ = O.orientation (Φ x)
-  rw [hO]
-  dsimp only
-  rw [Φ.symm_apply_apply]
+  have hOrientation := (congrFun hO (Φ x)).symm
+  rw [Φ.symm_apply_apply] at hOrientation
+  exact hOrientation
 
 /-- **Closed model, LFR53 type.** `A` is the whole source `M`, the compact model `Nc` is globally
 diffeomorphic to `M`, and `M` with its orientation is orientation-preservingly diffeomorphic to a

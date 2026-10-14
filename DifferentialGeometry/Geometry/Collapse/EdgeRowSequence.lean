@@ -473,7 +473,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
                   Θ' (⟨R y, hR⟩, ⟨f i y, hy⟩) = y) ∧
         ∀ y : {y : O // f i y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ (F i) (ρ i) y},
           (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔ edgeRowHeight Δ (F i) (ρ i) y = 4 * Δ := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hr2 : (2 : ℕ∞) ≤ (k : ℕ∞) := by exact_mod_cast (show 2 ≤ k by omega)
   have hK2 : 2 ≤ k + 2 := by omega
   -- numerical facts
@@ -493,24 +493,24 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
       have h5 : (20 : ℝ) / 10 ^ 15 + 1 / 10 ^ 30 < 1 / 16000000000000 := by norm_num
       have h6 : 20 * Real.sqrt τ ≤ 20 / 10 ^ 15 := by
         have := mul_le_mul_of_nonneg_left hsqτ (by norm_num : (0 : ℝ) ≤ 20)
-        linarith [show (20 : ℝ) * (1 / 10 ^ 15) = 20 / 10 ^ 15 by ring]
-      linarith
-    linarith
-  have hh21 : 20 * Real.sqrt τ < 21 * Real.sqrt τ := by linarith
+        linarith only [this, show (20 : ℝ) * (1 / 10 ^ 15) = 20 / 10 ^ 15 by ring]
+      linarith only [hτ1, h5, h6]
+    linarith only [h1]
+  have hh21 : 20 * Real.sqrt τ < 21 * Real.sqrt τ := by linarith only [hsqτ0]
   -- the model cylinders on `N`
   set Cyl : Set N := {x | |(e x).fst| ≤ 6 * Δ ∧ dist (e x).snd w₀ ≤ 9 * Δ} with hCyldef
   set Cyl5 : Set N := {x | |(e x).fst| ≤ 5 * Δ ∧ dist (e x).snd w₀ ≤ 5 * Δ} with hCyl5def
   have hfstc : Continuous fun x : N => (e x).fst := (lipschitzWith_heightCoord e).continuous
   have hradc : Continuous fun x : N => dist (e x).snd w₀ := (lipschitzWith_axisDist e w₀).continuous
   have hCylq : ∀ x ∈ Cyl, dist x q ≤ 15 * Δ := fun x hx =>
-    (dist_le_abs_fst_add_axisDist e heq x).trans (by linarith [hx.1, hx.2])
+    (dist_le_abs_fst_add_axisDist e heq x).trans (by linarith only [hx.1, hx.2])
   have hCyl : IsCompact Cyl := by
     refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
     · exact (isClosed_le (continuous_abs.comp hfstc) continuous_const).inter
         (isClosed_le hradc continuous_const)
     · exact (isBounded_closedBall (x := q) (r := 15 * Δ)).subset fun x hx =>
         mem_closedBall.mpr (hCylq x hx)
-  have hCyl5sub : Cyl5 ⊆ Cyl := fun x hx => ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hCyl5sub : Cyl5 ⊆ Cyl := fun x hx => ⟨by linarith only [hx.1, hΔ0], by linarith only [hx.2, hΔ0]⟩
   have hCyl5 : IsCompact Cyl5 := by
     refine hCyl.of_isClosed_subset ?_ hCyl5sub
     exact (isClosed_le (continuous_abs.comp hfstc) continuous_const).inter
@@ -522,7 +522,7 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
       exact (abs_lt.mpr ⟨hx.1.1, hx.1.2⟩).le
     · rw [hΘrad]
       have := mul_lt_mul_of_pos_left hx.2 hΔ0
-      linarith
+      linarith only [this]
   have hcyl5 : ∀ x ∈ Cyl5, Θ.symm x ∈ edgeModelCylinder s₀ Δ := by
     intro x hx
     have hx' : x = Θ (Θ.symm x) := (Θ.apply_symm_apply x).symm
@@ -530,11 +530,12 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
     have h2 := hx.2
     rw [hx', hΘfst] at h1
     rw [hx', hΘrad] at h2
-    refine ⟨⟨by linarith [(abs_le.mp h1).1], by linarith [(abs_le.mp h1).2]⟩, ?_⟩
+    refine ⟨⟨by linarith only [(abs_le.mp h1).1, hΔ0],
+      by linarith only [(abs_le.mp h1).2, hΔ0]⟩, ?_⟩
     by_contra hcon
     push Not at hcon
     have := mul_le_mul_of_nonneg_left hcon hΔ0.le
-    linarith
+    linarith only [this, h2, hΔ0]
   -- the first coordinate of `Q` converges to `t`
   have hcoord : TendstoUniformlyOn (fun i x => (Q i (j i x)).fst) (fun x => (e x).fst) atTop
       (closedBall q (100 * Δ)) := by
@@ -558,20 +559,22 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
       have h := dist_le_abs_fst_add_axisDist e heq y
       rw [hey] at h
       have h1 : |(e x).fst + ℓ| ≤ 206 * Δ :=
-        (abs_add_le _ _).trans (by rw [abs_of_pos hℓ]; linarith [hx.1])
+        (abs_add_le _ _).trans (by rw [abs_of_pos hℓ]; linarith only [hx.1, hℓdef])
       have h2 := hx.2
       change dist y q ≤ |(e x).fst + ℓ| + dist (e x).snd w₀ at h
-      linarith
+      linarith only [h, h1, h2]
     have hxy : dist x y = ℓ := by
       rw [hydef, dist_vertical_shift e ℓ x, abs_of_pos hℓ]
     have hxq := hCylq x hx
-    have hx3 : x ∈ ball q (300 * Δ) := mem_ball.mpr (by linarith)
-    have hy3 : y ∈ ball q (300 * Δ) := mem_ball.mpr (by linarith)
+    have hx3 : x ∈ ball q (300 * Δ) := mem_ball.mpr (by linarith only [hxq, hΔ0])
+    have hy3 : y ∈ ball q (300 * Δ) := mem_ball.mpr (by linarith only [hyq, hΔ0])
     have hq3 : q ∈ ball q (300 * Δ) := mem_ball_self (by positivity)
     have h1 := abs_lt.mp (hi x hx3 q hq3)
     have h2 := abs_lt.mp (hi y hy3 q hq3)
     have h3 := abs_lt.mp (hi x hx3 y hy3)
-    refine ⟨mem_ball.mpr (by linarith), mem_ball.mpr (by linarith), by linarith⟩
+    refine ⟨mem_ball.mpr (by linarith only [h1.2, hxq, hΔ0]),
+      mem_ball.mpr (by linarith only [h2.2, hyq, hΔ0]),
+      by linarith only [h3.1, hxy, hℓdef, hΔ0]⟩
   have hfsm : ∀ᶠ i in atTop, ∀ x ∈ Cyl, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (f i) (j i x) := by
     filter_upwards [hball3] with i hi x hx
     have hO := hOfb i (ball_subset_closedBall (hi x hx).1)
@@ -592,16 +595,16 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
     q j hexh hconv hdist hcover e hℓ hσ hCyl V hVdir hVcont f U hflip hfsm h19 hU hσ1
   ------------------------------------------------------------------ (LFR28.2), (LFR28.4)
   have hhgt := eventually_abs_height_sub_axisDist_le (fun i => (j i : N → M i)) q hdist e heq
-    hΔ0 hτ.le (by linarith) Q hQp hQdist hheight hcoord
+    hΔ0 hτ.le (by linarith only [hτ1]) Q hQp hQdist hheight hcoord
   have hh0 : 0 < 20 * Real.sqrt τ := by positivity
-  have hh1 : 20 * Real.sqrt τ < 1 / 100 := by linarith
-  have hlam : 100 * Δ * (Λ : ℝ) < 1 / 100 := by linarith
+  have hh1 : 20 * Real.sqrt τ < 1 / 100 := by linarith only [hsqτ]
+  have hlam : 100 * Δ * (Λ : ℝ) < 1 / 100 := by linarith only [hΛ]
   have h284 := eventually_abs_mvfderiv_edgeQuotient_comp_sub_model_le hr2 G hGnorm hGsec g hmetric
-    hK2 q j hexh hconv hdist hcover e heq hΔ0 hτ.le (by linarith) hκs hκsΔ hh0 hh1 Q A hQp
+    hK2 q j hexh hconv hdist hcover e heq hΔ0 hτ.le (by linarith only [hτ1]) hκs hκsΔ hh0 hh1 Q A hQp
     hQdist hheight hQcover hpA hborder hbordercover hsec hhgt hAc F ρ hε hρ hρp hlam hρs OF hOF
     hCO hFs hFgrad hquot (fun y => Δ * FS (Θ.symm y).2) hGgrad (1 / 10 ^ 5) hc (1 / 10 ^ 5)
     (by norm_num)
-  have hcore := eventually_mem_edgeSmoothingCore q j hdist e heq hΔ0 (by linarith : τ ≤ 1 / 4) hh1
+  have hcore := eventually_mem_edgeSmoothingCore q j hdist e heq hΔ0 (by linarith only [hτ1] : τ ≤ 1 / 4) hh1
     Q A hQp hQdist hheight hpA hborder hbordercover hhgt
   ------------------------------------------------------------------ (LFR28.5) and B5
   let Ω : TopologicalSpace.Opens N :=
@@ -610,12 +613,12 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
     rintro _ ⟨x, hx, rfl⟩
     exact hcylN x hx
   have hI5 := eventually_edgeValueComparison (fun i => (j i : N → M i)) q hdist e heq hΔ0 hμ.le
-    hτ.le (by linarith) (by norm_num : (0 : ℝ) ≤ 1 / 10 ^ 8) (by norm_num) hh21
-    (by linarith) hΛ Q A F f ρ (fun y => Δ * FS (Θ.symm y).2) hQp hQdist hheight hcoord hpA
+    hτ.le (by linarith only [hτ1]) (by norm_num : (0 : ℝ) ≤ 1 / 10 ^ 8) (by norm_num) hh21
+    (by linarith only [hμ1, hτ1, hsqτ]) hΛ Q A F f ρ (fun y => Δ * FS (Θ.symm y).2) hQp hQdist hheight hcoord hpA
     hborder hbordercover hF hfQ hGval hρ hρp Ω hΩ
   have hB5 := eventually_edgeSourceSlab_mem_image (fun i => (j i : N → M i)) q hdist hcover e heq
-    hΔ0 (by linarith : μ ≤ 1 / 1000) hτ.le (by linarith) (by norm_num : (1 / 10 ^ 8 : ℝ) ≤ 1 / 1000)
-    hh21 (by linarith) hΛ Q A F f ρ hQp hQdist hheight hcoord hpA hborder hbordercover
+    hΔ0 (by linarith only [hμ1] : μ ≤ 1 / 1000) hτ.le (by linarith only [hτ1]) (by norm_num : (1 / 10 ^ 8 : ℝ) ≤ 1 / 1000)
+    hh21 (by linarith only [hsqτ]) hΛ Q A F f ρ hQp hQdist hheight hcoord hpA hborder hbordercover
     (fun i x => (hF i x).le) (fun i x hx => (hfQ i x hx).le) hρ hρp
   ------------------------------------------------------------------ one late index
   have hGNΘ : ∀ x : ℝ × S, edgeSublevelProfile (Δ * FS (Θ.symm (Θ x)).2 / Δ) = h x.2 := by
@@ -623,7 +626,8 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
     rw [Θ.symm_apply_apply, mul_div_cancel_left₀ _ hΔ0.ne', hhdef]
     rfl
   have hc0 : 0 ≤ ε + 100 * Δ * Λ + εN + 1 / 10 ^ 5 + 1 / 10 ^ 5 := by positivity
-  have hc1 : ε + 100 * Δ * Λ + εN + 1 / 10 ^ 5 + 1 / 10 ^ 5 ≤ 1 / 1000 := by linarith
+  have hc1 : ε + 100 * Δ * Λ + εN + 1 / 10 ^ 5 + 1 / 10 ^ 5 ≤ 1 / 1000 := by
+    linarith only [hbudget]
   filter_upwards [hexh Cyl hCyl, h283, h284, hcore, hI5, hB5] with i hsrc h3i h4i hci hvi hbi
   have _ : ProperSpace (M i) := Manifold.properSpace_of_isRiemannianManifold 𝓘(ℝ, E3)
   have hρpos : ∀ y ∈ ball (j i q) (100 * Δ), 0 < ρ i y := by
@@ -633,9 +637,9 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
     have h2 : (Λ : ℝ) * dist y (j i q) ≤ Λ * (100 * Δ) :=
       mul_le_mul_of_nonneg_left (mem_ball.mp hy).le Λ.coe_nonneg
     have h3 := (abs_le.mp h1).1
-    linarith
+    linarith only [h3, h2, hlam]
   refine edgeRowSlab_disk_bundle_of_limit_estimates G e heq hΔ0 hhdef hW hW9 hh h4 hb hrange hQ κ
-    (by omega) Θ hΘfst hΘrad hpull V hΘV hGN hdir (μ := μ) (by linarith) hGval (j i) (A i) (F i)
+    (by omega) Θ hΘfst hΘrad hpull V hΘV hGN hdir (μ := μ) (by linarith only [hμ1]) hGval (j i) (A i) (F i)
     (f i) (ρ i) (OF i) (hOF i) (hFs i) (hHs i)
     (fun x hx => ((hρs i x hx).contMDiffAt (isOpen_ball.mem_nhds hx)).continuousAt) (Of i)
     (hOf i) (hOfb i) (hfs i) hc0 hc1 hsrc (fun x h1 h2 Z => h3i x ⟨h1, h2⟩ Z)
@@ -643,13 +647,13 @@ theorem eventually_edgeSourceSlab_disk_bundle_of_model
   · have hcx := hci x ht hr1 hr2
     have hj100 : j i x ∈ ball (j i q) (100 * Δ) := by
       have := mem_closedBall.mp hcx.1
-      exact mem_ball.mpr (by linarith)
+      exact mem_ball.mpr (by linarith only [this, hΔ0])
     exact ⟨hCO i hcx, hj100, hρpos _ hj100, h4i x ht hr1 hr2⟩
   · obtain ⟨h1, h2, h3, -, h5, h6⟩ := hvi ⟨Θ x, x, hx, rfl⟩
     simp only [hΘfst] at h5 h6
     rw [hGNΘ] at h6
     rw [Θ.symm_apply_apply] at h3
-    exact ⟨h1, by linarith, h3, h5, h6⟩
+    exact ⟨h1, by linarith only [h2, hΔ0], h3, h5, h6⟩
   · obtain ⟨x, -, hxy, ht, hr⟩ := hbi y hy hfy hη
     exact ⟨x, hxy, ht, hr⟩
 

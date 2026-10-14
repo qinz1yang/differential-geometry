@@ -126,15 +126,16 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
       ∀ r : ℝ, 0 < r → r ≤ 1 / 100 →
         lm ^ 3 * F (r / lp) ≤ (ballVolume g q r).toReal ∧
           (ballVolume g q r).toReal ≤ lp ^ 3 * F (r / lm) := by
-  have hδ1 : δ < 1 := by linarith
+  have hδ1 : δ < 1 := by linarith only [hδ]
   set m := Real.sqrt (1 - δ) with hm
-  have hm2 : 1 / 2 ≤ m := Real.le_sqrt_of_sq_le (by nlinarith)
-  have hmpos : 0 < m := by linarith
+  have hm2 : 1 / 2 ≤ m := Real.le_sqrt_of_sq_le (by nlinarith only [hδ])
+  have hmpos : 0 < m := by linarith only [hm2]
   have hb₀m : (1 / 100) / m ≤ 2 / 100 := by
     rw [div_le_iff₀ hmpos]
-    nlinarith
+    linarith only [hm2]
   obtain ⟨i, x, z₁, hz₁0, hz₁, hxq⟩ :=
-    B.exists_collar_coordinate hδ1 (by norm_num) (by rw [cuspDepth]; linarith) hq
+    B.exists_collar_coordinate hδ1 (by norm_num)
+      (by rw [cuspDepth, ← hm]; linarith only [hb₀m]) hq
   refine ⟨i, x, z₁, hz₁0, hz₁, hxq, ?_⟩
   intro F lm lp r hr hr1
   set e := B.collar i with he
@@ -153,36 +154,44 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
   have hp₁d : p₁ ∈ cuspDomain := by
     change p₁.2.val 0 < cuspDepth
     rw [hp₁z, cuspDepth]
-    linarith
+    linarith only [hz₁2]
   -- the constants
-  have hlp2 : lp ^ 2 = 1 + δ := Real.sq_sqrt (by linarith)
-  have hlp1 : 1 ≤ lp := Real.le_sqrt_of_sq_le (by linarith)
+  have hlp2 : lp ^ 2 = 1 + δ := Real.sq_sqrt (by linarith only [hδ0])
+  have hlp1 : 1 ≤ lp := Real.le_sqrt_of_sq_le (by linarith only [hδ0])
   have hexp : Real.sqrt (Real.exp (-(4 / 100))) = Real.exp (-(4 / 100) / 2) :=
     (Real.exp_half _).symm
   have hlm : lm = m * Real.exp (-(4 / 100) / 2) := by
     change Real.sqrt ((1 - δ) * Real.exp (-(4 / 100))) = _
-    rw [Real.sqrt_mul (by linarith), hexp]
+    rw [Real.sqrt_mul (sub_nonneg.mpr hδ1.le), hexp]
   have hexp2 : 1 / 2 ≤ Real.exp (-(4 / 100) / 2) := by
     have := Real.add_one_le_exp (-(4 / 100) / 2)
-    linarith
+    linarith only [this]
   have hlm4 : 1 / 4 ≤ lm := by
     rw [hlm]
-    nlinarith
-  have hlmpos : 0 < lm := by linarith
+    calc
+      (1 / 4 : ℝ) = (1 / 2) * (1 / 2) := by norm_num
+      _ ≤ m * Real.exp (-(4 / 100) / 2) :=
+        mul_le_mul hm2 hexp2 (by norm_num) hmpos.le
+  have hlmpos : 0 < lm := by linarith only [hlm4]
   have hlm_le_m : lm ≤ m := by
     rw [hlm]
     have : Real.exp (-(4 / 100) / 2) ≤ 1 := Real.exp_le_one_iff.mpr (by norm_num)
-    nlinarith
+    exact mul_le_of_le_one_right hmpos.le this
   have hlm2 : lm ^ 2 = (1 - δ) * Real.exp (-(4 / 100)) :=
-    Real.sq_sqrt (mul_nonneg (by linarith) (Real.exp_pos _).le)
+    Real.sq_sqrt (mul_nonneg (sub_nonneg.mpr hδ1.le) (Real.exp_pos _).le)
   have hlm3 : lm ^ 3 ≤ (1 - δ) ^ ((3 : ℝ) / 2) * Real.exp (-(4 / 100)) := by
-    rw [rpow_three_halves_eq (by linarith : (0 : ℝ) < 1 - δ), ← hm]
+    rw [rpow_three_halves_eq (sub_pos.mpr hδ1), ← hm]
     have h3 : lm ^ 3 = lm ^ 2 * lm := by ring
     rw [h3, hlm2]
-    have hpos : 0 ≤ (1 - δ) * Real.exp (-(4 / 100)) := mul_nonneg (by linarith) (Real.exp_pos _).le
-    nlinarith [mul_le_mul_of_nonneg_left hlm_le_m hpos]
+    have hpos : 0 ≤ (1 - δ) * Real.exp (-(4 / 100)) :=
+      mul_nonneg (sub_nonneg.mpr hδ1.le) (Real.exp_pos _).le
+    calc
+      (1 - δ) * Real.exp (-(4 / 100)) * lm
+          ≤ (1 - δ) * Real.exp (-(4 / 100)) * m :=
+        mul_le_mul_of_nonneg_left hlm_le_m hpos
+      _ = (1 - δ) * m * Real.exp (-(4 / 100)) := by ring
   have hlp3 : (1 + δ) ^ ((3 : ℝ) / 2) = lp ^ 3 := by
-    rw [rpow_three_halves_eq (by linarith : (0 : ℝ) < 1 + δ)]
+    rw [rpow_three_halves_eq (by linarith only [hδ0] : (0 : ℝ) < 1 + δ)]
     change (1 + δ) * lp = lp ^ 3
     rw [← hlp2]
     ring
@@ -190,8 +199,9 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
   have hEheight : ∀ ρ, 0 ≤ ρ → ∀ p ∈ E ρ, p.2 < z₁ + ρ := by
     intro ρ hρ p hp
     have h2 : (p.2 - z₁) ^ 2 < ρ ^ 2 := by
-      nlinarith [hp.2, sq_nonneg (riemannianEDistOf gT x p.1).toReal]
-    linarith [(abs_lt_of_sq_lt_sq' h2 hρ).2]
+      exact lt_of_le_of_lt
+        (le_add_of_nonneg_right (sq_nonneg (riemannianEDistOf gT x p.1).toReal)) hp.2
+    linarith only [(abs_lt_of_sq_lt_sq' h2 hρ).2]
   have hLz : ∀ p : Torus × ℝ, 0 ≤ p.2 → (L p).2.val 0 = p.2 := by
     intro p hp
     change max p.2 0 = p.2
@@ -203,20 +213,20 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
     refine ⟨hp.1, ?_⟩
     have := hEheight ρ hρ p hp
     rw [cuspDepth]
-    linarith
-  have hrlp0 : 0 ≤ r / lp := div_nonneg hr.le (by linarith)
+    linarith only [this, hz₁2, hρ1]
+  have hrlp0 : 0 ≤ r / lp := div_nonneg hr.le (by linarith only [hlp1])
   have hrlp : r / lp ≤ r := div_le_self hr.le hlp1
   have hrlm0 : 0 ≤ r / lm := div_nonneg hr.le hlmpos.le
   have hrlm : r / lm ≤ 4 / 100 := by
     rw [div_le_iff₀ hlmpos]
-    nlinarith
+    linarith only [hr1, hlm4]
   -- inner inclusion: `e(E_{r/λ₊}) ⊆ B(q, r)`
   have hin1 : e.toFun '' (L '' E (r / lp)) ⊆ riemannianBallOf g q r := by
     rintro _ ⟨_, ⟨p, hp, rfl⟩, rfl⟩
     have hLd : L p ∈ cuspDomain := by
       change (L p).2.val 0 < cuspDepth
       rw [hLz p hp.1]
-      exact (hEd (r / lp) hrlp0 (by linarith) p hp).2
+      exact (hEd (r / lp) hrlp0 (by linarith only [hrlp, hr1]) p hp).2
     have hQ : (p₁.2.val 0 - (L p).2.val 0) ^ 2 +
         (riemannianEDistOf e.cusp.torusMetric p₁.1 (L p).1).toReal ^ 2 <
           (r / Real.sqrt (1 + δ)) ^ 2 := by
@@ -225,7 +235,7 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
       have hsq : (z₁ - p.2) ^ 2 = (p.2 - z₁) ^ 2 := by ring
       rw [hsq]
       exact h
-    have := e.image_subset_ball_flat (by linarith) hp₁d hr ⟨L p, ⟨hLd, hQ⟩, rfl⟩
+    have := e.image_subset_ball_flat (by linarith only [hδ0]) hp₁d hr ⟨L p, ⟨hLd, hQ⟩, rfl⟩
     rw [← hxq]
     exact this
   -- outer inclusion: `B(q, r) ⊆ e(E_{r/λ₋})`
@@ -237,10 +247,10 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
       rw [hxq]
       refine hy'.trans_le (ENNReal.ofReal_le_ofReal ?_)
       rw [← hm]
-      nlinarith
+      linarith only [hr1, hm2]
     obtain ⟨p', hp'd, -, hp'y, hlow⟩ := e.exists_preimage_frozen_le_riemannianEDistOf
       (z₀ := 0) (a := 4 / 100) (by rw [cuspDepth]; norm_num)
-      (by rw [hp₁z, sub_zero, abs_of_nonneg hz₁0]; linarith) hd
+      (by rw [hp₁z, sub_zero, abs_of_nonneg hz₁0]; linarith only [hz₁2]) hd
     rw [hxq] at hlow
     have hlow' := hlow.trans_lt hy'
     rw [ENNReal.ofReal_lt_ofReal_iff hr, neg_zero, Real.exp_zero, one_mul, hp₁z, ← hm,
@@ -264,12 +274,12 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
       (riemannianBallOf g q r) := rfl
   have hVtop : ballVolume g q r ≠ ⊤ := by rw [hV]; exact measure_ne_top _ _
   have hlow := (e.volume_transfer hδ0 hδ1 (hEm (r / lp))
-    (hEd (r / lp) hrlp0 (by linarith))).1
+    (hEd (r / lp) hrlp0 (by linarith only [hrlp, hr1]))).1
   have hup := (e.volume_transfer hδ0 hδ1 (hEm (r / lm))
-    (hEd (r / lm) hrlm0 (by linarith))).2
+    (hEd (r / lm) hrlm0 (by linarith only [hrlm]))).2
   have hHlow := exp_mul_flat_le_cuspMeasure gT (hEm (r / lp)) (h := 4 / 100) fun p hp => by
     have := hEheight (r / lp) hrlp0 p hp
-    linarith
+    linarith only [this, hz₁2, hrlp, hr1]
   have hHup := cuspMeasure_le_flat gT (hEm (r / lm)) fun p hp => hp.1
   have hFtop : ∀ ρ, μ₀ (E ρ) ≠ ⊤ := fun ρ => halfEllipsoid_measure_ne_top gT x z₁ ρ
   constructor
@@ -277,23 +287,27 @@ theorem NearlyCuspidalBoundary.ball_sandwich (B : NearlyCuspidalBoundary W g K �
     have hENN : ENNReal.ofReal (lm ^ 3) * μ₀ (E (r / lp)) ≤ ballVolume g q r := by
       calc ENNReal.ofReal (lm ^ 3) * μ₀ (E (r / lp))
           ≤ ENNReal.ofReal ((1 - δ) ^ ((3 : ℝ) / 2) * Real.exp (-(4 / 100))) *
-            μ₀ (E (r / lp)) := by gcongr
+            μ₀ (E (r / lp)) :=
+              mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hlm3) zero_le
         _ = ENNReal.ofReal ((1 - δ) ^ ((3 : ℝ) / 2)) *
             (ENNReal.ofReal (Real.exp (-(4 / 100))) * μ₀ (E (r / lp))) := by
-          rw [ENNReal.ofReal_mul (Real.rpow_nonneg (by linarith) _), mul_assoc]
-        _ ≤ ENNReal.ofReal ((1 - δ) ^ ((3 : ℝ) / 2)) * μH (E (r / lp)) := by gcongr
+          rw [ENNReal.ofReal_mul (Real.rpow_nonneg (sub_nonneg.mpr hδ1.le) _), mul_assoc]
+        _ ≤ ENNReal.ofReal ((1 - δ) ^ ((3 : ℝ) / 2)) * μH (E (r / lp)) :=
+          mul_le_mul_of_nonneg_left hHlow zero_le
         _ ≤ riemannianVolumeMeasure W.model W.Carrier g (e.toFun '' (L '' E (r / lp))) := hlow
         _ ≤ ballVolume g q r := by rw [hV]; exact measure_mono hin1
     have := ENNReal.toReal_mono hVtop hENN
-    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)] at this
+    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg hlmpos.le 3)] at this
   · -- upper bound
     have hENN : ballVolume g q r ≤ ENNReal.ofReal (lp ^ 3) * μ₀ (E (r / lm)) := by
       calc ballVolume g q r
           ≤ riemannianVolumeMeasure W.model W.Carrier g (e.toFun '' (L '' E (r / lm))) := by
             rw [hV]; exact measure_mono hin2
         _ ≤ ENNReal.ofReal ((1 + δ) ^ ((3 : ℝ) / 2)) * μH (E (r / lm)) := hup
-        _ ≤ ENNReal.ofReal (lp ^ 3) * μ₀ (E (r / lm)) := by rw [hlp3]; gcongr
+        _ ≤ ENNReal.ofReal (lp ^ 3) * μ₀ (E (r / lm)) := by
+          rw [hlp3]
+          exact mul_le_mul_of_nonneg_left hHup zero_le
     have := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hFtop _)) hENN
-    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)] at this
+    rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg (by linarith only [hlp1]) 3)] at this
 
 end DifferentialGeometry.Geometry.Collapse

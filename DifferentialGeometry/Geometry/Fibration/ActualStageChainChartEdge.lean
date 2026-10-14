@@ -639,7 +639,9 @@ theorem edge_assemble_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c 
   obtain ⟨-, hS0, -⟩ := C.numbers.1 1
   obtain ⟨hεos, heos, -⟩ := R.os 1
   have hc1 := C.c_le_BAS 1
-  exact cgp07_of_cfs15_BAS (ℓ := Δ) (M := X) O (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+  exact cgp07_of_cfs15_BAS
+    (M := X) (R := ρ j.1) (ℓ := Δ) (Ω := gafGraphOmega_BAS) (e := eg 1)
+    (Sg := S 1) (c := c 1) O (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     (norm_edgeAxis_le_BAS j) (gafEdgeMarker P.toLocalChartFamily P.zero j) (norm_blockMarkerCLM_le _)
     (hρ j.1) one_le_gafGraphOmega_BAS hS0 heos.le hεos.le (R.eps_lt_margin_BAS 1).2
     (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn cc) hΦd hΦb

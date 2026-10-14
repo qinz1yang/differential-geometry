@@ -44,6 +44,38 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
+/-- Transfer the chain scale estimates to the constant fixed by the register. -/
+private theorem register_chainEJA_scale_bounds {K : ℕ}
+    {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
+    (R : ClosedRegisterV4 (earlyDataSharedV4 K) T) {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) {δ εr Λz : ℝ}
+    (F : ClosedFamilyInstanceC14DV4 K R M δ εr Λz)
+    (C : Gaf02ChainEJA F.family.toLocalChartPacketsC14 K
+      (fun j => (earlyDataSharedV4 K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
+      R.stage.e R.stage.c (stageCwAt_V4C R.stage) (registerCadj_RGC K))
+    (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C) :
+    ∀ p : M.X,
+      MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) C.toChain.scale p ∧
+      |C.toChain.scale p - F.ρ p| ≤
+        closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ * F.ρ p ∧
+      (∀ v : TangentSpace 𝓘(ℝ, E3) p, |mvfderiv 𝓘(ℝ, E3) C.toChain.scale p v| ≤
+        closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ *
+          Real.sqrt (M.gX.inner p v v)) ∧
+      0 < C.toChain.scale p := by
+  obtain ⟨-, hed⟩ := C.toChain.edp01_GAF8 (stageCwAt_nonneg_V4C R.stage 0)
+    R.stage.sig_zero_le_RGC
+  have hdom := R.stage.chain_scaleConstant_le_RGC hNb hcw
+  have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
+  intro p
+  obtain ⟨hdiff, hval, hder, hpos⟩ := hed p
+  have hρp := F.ρ_pos p
+  exact ⟨hdiff,
+    hval.trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hΛ) hρp.le),
+    fun v => (hder v).trans
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hΛ)
+        (Real.sqrt_nonneg _)), hpos⟩
+
 /-- **Register V4 yields the enhanced chain with (JA)** (G6, see the module header): every
 conclusion of `exists_closed_complete_V4C` at a strategy refining `closedStrategyCompleteV4C`, and
 on every member of every register's tail, at the same instance of the final family, for every base
@@ -139,37 +171,29 @@ theorem register_yields_chainEJA_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       fun _ _ _ _ hεr hΛz _ _ F => closedRowOuts_of_below_VAL6 hC hrows F hεr hΛz⟩
   have hNb : T.Nb = maxNb_V4C := hTU.Nb_eq
   have hcw : T.cw = maxCw_V4C := hTU.cw_eq
-  refine ⟨T, hv, hTU, hfam, hNb, hcw, fun R => ⟨?_, ?_⟩⟩
-  · obtain ⟨-, hst, hCρ⟩ := R.scaleConstant_maxNb_V4C hNb hcw
-    have hCeq := (R.scaleConstant_maxNb_V4C hNb hcw).1
-    refine ⟨R.later.three_mul_βc_lt_β₂_VAL6, R.β₂_lt_γc_of_below_VAL6 hb,
+  exact ⟨T, hv, hTU, hfam, hNb, hcw, fun R => ⟨by
+    obtain ⟨hCeq, hst, hCρ⟩ := R.scaleConstant_maxNb_V4C hNb hcw
+    exact ⟨R.later.three_mul_βc_lt_β₂_VAL6, R.β₂_lt_γc_of_below_VAL6 hb,
       R.three_mul_β₂_lt_δ_of_below_V4C hraw, R.lfr29_numeric_of_below_V4C hlfr,
-      R.gram_request_of_below_V4C hgram, hst, ?_⟩
-    rw [hCeq]
-    exact hCρ
-  · obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam
+      R.gram_request_of_below_V4C hgram, hst, by
+        rw [hCeq]
+        exact hCρ⟩, by
+    obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam
     obtain ⟨hεr0, -, hεrε₀, -, -, hΛz, δc, hδc0, hδc, ht⟩ := hF R
-    refine ⟨εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
+    exact ⟨εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
       R.later.split.β₁, δ'F R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁, ΛzF R.stage R.later.circle R.later.excl R.later.err
-      R.later.scale R.later.split.b R.later.split.β₁, δc, hδc0, hδc, fun m hm => ?_⟩
-    obtain ⟨M, ⟨F⟩, -, -⟩ := ht m hm
-    have hcount := F.wholeSupportCounts_CNTb hN hrows.below_partialRows_CNTb
-    refine ⟨M, F, F.tcp02_raw_buffer_V4C hraw, (F.gram_V4C hgram).1,
-      fun p => F.volume_exit_V4C hv.toPartialClosedThresholdValidityV4 p, hcount.1, hcount.2.1,
-      fun j hj => F.edge_maps_V4C hlfr j hj, fun x₀ => ?_⟩
-    obtain ⟨C, hCx⟩ := hchain T hbU' R F.family.toLocalChartPacketsC14 hεr0.le hεrε₀ hΛz x₀
-    obtain ⟨-, hed⟩ := C.toChain.edp01_GAF8 (stageCwAt_nonneg_V4C R.stage 0)
-      R.stage.sig_zero_le_RGC
-    have hdom := R.stage.chain_scaleConstant_le_RGC hNb hcw
-    have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
-    obtain ⟨-, -, hc5, hβ⟩ := R.stage.c_two_bounds_RGC
-    refine ⟨C, hCx, hc5, hβ, fun p => ?_⟩
-    obtain ⟨hdiff, hval, hder, hpos⟩ := hed p
-    have hρp := F.ρ_pos p
-    refine ⟨hdiff, hval.trans ?_, fun v => (hder v).trans ?_, hpos⟩
-    · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hΛ) hρp.le
-    · exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hΛ) (Real.sqrt_nonneg _)
+      R.later.scale R.later.split.b R.later.split.β₁, δc, hδc0, hδc, fun m hm => by
+        obtain ⟨M, ⟨F⟩, -, -⟩ := ht m hm
+        have hcount := F.wholeSupportCounts_CNTb hN hrows.below_partialRows_CNTb
+        exact ⟨M, F, F.tcp02_raw_buffer_V4C hraw, (F.gram_V4C hgram).1,
+          fun p => F.volume_exit_V4C hv.toPartialClosedThresholdValidityV4 p,
+          hcount.1, hcount.2.1, fun j hj => F.edge_maps_V4C hlfr j hj,
+          fun x₀ => by
+            obtain ⟨C, hCx⟩ :=
+              hchain T hbU' R F.family.toLocalChartPacketsC14 hεr0.le hεrε₀ hΛz x₀
+            obtain ⟨-, -, hc5, hβ⟩ := R.stage.c_two_bounds_RGC
+            exact ⟨C, hCx, hc5, hβ, register_chainEJA_scale_bounds R M F C hNb hcw⟩⟩⟩⟩⟩
 
 
 end DifferentialGeometry.Geometry.Collapse

@@ -45,6 +45,37 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
+private theorem common_scaffold_distance_scalars_append
+    (H : RetainedCoreHistory.{u}) {Q : OrientedThreeStage.{u}} {s : ℝ}
+    (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+      (H.time (Fin.last H.eventCount)) s)
+    (hi : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      H.initialMetric (Fin.last H.eventCount))
+    (Cdist : ℝ≥0)
+    (hDistanceOld : ∀ i : Fin H.eventCount,
+      (H.toHistory.event i).HasUniformDistanceScalar Cdist)
+    (hDistanceE : E.toMetricCutCapEvent.HasUniformDistanceScalar Cdist) :
+    ∀ i : Fin (H.appendEvent E.incoming.lt E hi).eventCount,
+      MetricCutCapEvent.HasUniformDistanceScalar
+        ((H.appendEvent E.incoming.lt E hi).toHistory.event i) Cdist := by
+  classical
+  intro i
+  cases i using Fin.lastCases with
+  | last =>
+    change MetricCutCapEvent.HasUniformDistanceScalar
+      (H.extendCoreEventFamily E (Fin.last H.eventCount)).toMetricCutCapEvent Cdist
+    rw [H.extendCoreEventFamily_toMetricCutCapEvent,
+      ObservedHistory.extendEventFamily_last, ObservedHistory.extendEventFamilyLast]
+    exact (MetricCutCapEvent.transport_samePresentation _ _ _ _
+      E.toMetricCutCapEvent).symm.hasUniformDistanceScalar hDistanceE
+  | cast i =>
+    change MetricCutCapEvent.HasUniformDistanceScalar
+      (H.extendCoreEventFamily E i.castSucc).toMetricCutCapEvent Cdist
+    rw [H.extendCoreEventFamily_toMetricCutCapEvent,
+      ObservedHistory.extendEventFamily_castSucc, ObservedHistory.extendEventFamilyCast]
+    exact (MetricCutCapEvent.transport_samePresentation _ _ _ _
+      (H.toHistory.event i)).symm.hasUniformDistanceScalar (hDistanceOld i)
+
 /-- One scaffold precedes every initial metric; for each finite horizon the
 noncollapse radius and coefficient are chosen before the requested quality
 packet. The actual constructed history and selected records retain all bounds. -/
@@ -89,7 +120,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
   obtain ⟨εregbar, hεregbar, hregular⟩ := exists_regular_observation_noncollapsed P g
   let εbar : ℝ := min εcanbar εregbar
   have hεbar : 0 < εbar := lt_min hεcanbar hεregbar
-  have hΛ : 0 < Λ := by linarith only [hΛfour.1]
+  have hΛ : 0 < Λ := (by norm_num : (0 : ℝ) < 4).trans_le hΛfour.1
   have hstepB := hstep P g B εbar hB hεbar
   obtain ⟨_, _, _, _, q₀, _, δ₀, ρ₀, ε₀, D₀, m₀, Ctime, _, _, _, -, -, -, -, hq₀, -, hδ₀, hρ₀,
     hε₀, _, -, -, hcl₀⟩ := hcn B (min (1 / 22) εbar) Λ hB (lt_min (by norm_num) hεbar)
@@ -100,7 +131,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     -, hτ, hδ₁, hρ₁, hε₁, -, hκ, ha₀, hcl₁⟩ := hcn B ε Λ hB hε hε'
       (hεbarε.trans (min_le_left _ _)) hΛ
   obtain ⟨δR, ρR, εR, DR, mR, κR, hδR, hρR, hεR, _, hκR, hNCR⟩ :=
-    hregular (B + 1) ε Λ (by linarith only [hB]) hε hε'
+    hregular (B + 1) ε Λ (hB.trans (lt_add_one B)) hε hε'
       (hεbarε.trans (min_le_right _ _)) hΛ
   refine ⟨ε, κR, hε, hε', hκR, ?_⟩
   intro δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
@@ -141,7 +172,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
       H.NoncollapsedBefore κR ε H.horizon := by
     intro H A p records hHB hfamily
     exact hNCR p₀ δbound ρbound haccR hDR hmR hδRle hρRle hΛle
-      H A p records (by linarith only [hHB]) hfamily
+      H A p records (hHB.trans_lt (lt_add_one B)) hfamily
   have step : ∀ (H : RetainedCoreHistory.{u})
         (A : InitialIdentification P g H.toHistory) (p : CutoffParameters)
         (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
@@ -224,7 +255,13 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
         (G.gradientBoundBefore_of_threshold_le (le_max_right _ _) hgradG)
         (fun y t ht hR hτ => hcanG y t ht ((le_max_right _ _).trans_lt hR) hτ)
         (G.spatiallyCanonicalBefore_of_threshold_le (le_max_right _ _) hspatG) hncG
+    let E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
+        (H.time (Fin.last H.eventCount)) s := E
+    have hinitE : E.incoming.flow.base.metric (H.time (Fin.last H.eventCount)) =
+        H.initialMetric (Fin.last H.eventCount) := hinitE
     obtain ⟨new, hwinNew, hcoordinatesNew, hdeepNew, hδnew, hρnew⟩ := hrecord
+    let new : GeometricCutoffRecord (H.appendEvent E.incoming.lt E hinitE).toHistory
+        (Fin.last H.eventCount) q := new
     have hsingE : E.incoming.SingularEndpoint := hEG.symm ▸ hsing
     have hfuture : H.horizon < s := actual_singular_event_after_horizon H E hinitE hsingE
     obtain ⟨A', hA⟩ := marked_singular_event_extension H A E hinitE hsingE
@@ -232,57 +269,53 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
       H.exists_isCanonicalCutoffRecordFamily_appendEvent_spliceAfter E.incoming.lt E hinitE
         hfuture old hold new ⟨hqf, hqD, hqm, hqε, hqc⟩
         (fun b => (hwinNew b).hasCanonicalWindow) hδnew hρnew
-    have hradial : ∀ i b, ((records i).static b).witness.HasRadialCoordinates := by
-      intro i
-      cases i using Fin.lastCases with
-      | last =>
-        exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
-          rfl rfl rfl rfl HEq.rfl
-          (hold.1.trans hqf.symm) (hold.2.1.trans hqD.symm)
-          (hold.2.2.1.trans hqm.symm) (hold.2.2.2.1.trans hqε.symm)
-          new.static (records (Fin.last H.eventCount)).static hNewStatic hcoordinatesNew
-      | cast i =>
-        have hE : HEq ((H.appendEvent E.incoming.lt E hinitE).toHistory.event i.castSucc)
-            (H.toHistory.event i) := by
-          change HEq ((H.extendCoreEventFamily E i.castSucc).toMetricCutCapEvent)
-            (H.toHistory.event i)
-          exact (heq_of_eq (H.extendCoreEventFamily_toMetricCutCapEvent E i.castSucc)).trans
-            (H.toHistory.appendEvent_event_castSucc_heq
-              E.incoming.lt E.toMetricCutCapEvent hinitE i)
-        exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
-          (H.appendEvent_stage_castSucc E.incoming.lt E hinitE i.castSucc)
-          (H.appendEvent_stage_castSucc E.incoming.lt E hinitE i.succ)
-          (H.appendEvent_time_castSucc E.incoming.lt E hinitE i.castSucc)
-          (H.appendEvent_time_castSucc E.incoming.lt E hinitE i.succ) hE
-          rfl rfl rfl rfl (old i).static (records i.castSucc).static
-          (hOld i).2.2.2.2 (fun b => (hcoordinatesOld i b).1)
-    have hlinked : ∀ i b, ((records i).static b).hasLinkedCanonicalWindow_C12X := by
-      intro i
-      cases i using Fin.lastCases with
-      | last =>
-        exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq_C11SL
-          rfl rfl rfl rfl HEq.rfl
-          (hold.1.trans hqf.symm) (hold.2.1.trans hqD.symm)
-          (hold.2.2.1.trans hqm.symm) (hold.2.2.2.1.trans hqε.symm)
-          new.static (records (Fin.last H.eventCount)).static hNewStatic hwinNew
-      | cast i =>
-        have hE : HEq ((H.appendEvent E.incoming.lt E hinitE).toHistory.event i.castSucc)
-            (H.toHistory.event i) := by
-          change HEq ((H.extendCoreEventFamily E i.castSucc).toMetricCutCapEvent)
-            (H.toHistory.event i)
-          exact (heq_of_eq (H.extendCoreEventFamily_toMetricCutCapEvent E i.castSucc)).trans
-            (H.toHistory.appendEvent_event_castSucc_heq
-              E.incoming.lt E.toMetricCutCapEvent hinitE i)
-        exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq_C11SL
-          (H.appendEvent_stage_castSucc E.incoming.lt E hinitE i.castSucc)
-          (H.appendEvent_stage_castSucc E.incoming.lt E hinitE i.succ)
-          (H.appendEvent_time_castSucc E.incoming.lt E hinitE i.castSucc)
-          (H.appendEvent_time_castSucc E.incoming.lt E hinitE i.succ) hE
-          rfl rfl rfl rfl (old i).static (records i.castSucc).static
-          (hOld i).2.2.2.2 (fun b => (hcoordinatesOld i b).2)
+    have hE (i : Fin H.eventCount) : HEq ((H.appendEvent E.incoming.lt E hinitE).toHistory.event i.castSucc)
+        (H.toHistory.event i) := by
+      change HEq ((H.extendCoreEventFamily E i.castSucc).toMetricCutCapEvent)
+        (H.toHistory.event i)
+      exact (heq_of_eq (H.extendCoreEventFamily_toMetricCutCapEvent E i.castSucc)).trans
+        (H.toHistory.appendEvent_event_castSucc_heq
+          E.incoming.lt E.toMetricCutCapEvent hinitE i)
     have hcoordinates : ∀ i b, ((records i).static b).witness.HasRadialCoordinates ∧
-        ((records i).static b).hasLinkedCanonicalWindow_C12X :=
-      fun i b => ⟨hradial i b, hlinked i b⟩
+        ((records i).static b).hasLinkedCanonicalWindow_C12X := by
+      intro i
+      cases i using Fin.lastCases with
+      | last =>
+        intro b
+        constructor
+        · exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
+            rfl rfl rfl rfl HEq.rfl
+            (hold.1.trans hqf.symm) (hold.2.1.trans hqD.symm)
+            (hold.2.2.1.trans hqm.symm) (hold.2.2.2.1.trans hqε.symm)
+            new.static (records (Fin.last H.eventCount)).static hNewStatic hcoordinatesNew b
+        · exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq_C11SL
+            rfl rfl rfl rfl HEq.rfl
+            (hold.1.trans hqf.symm) (hold.2.1.trans hqD.symm)
+            (hold.2.2.1.trans hqm.symm) (hold.2.2.2.1.trans hqε.symm)
+            new.static (records (Fin.last H.eventCount)).static hNewStatic hwinNew b
+      | cast i =>
+        have hstage₀ := H.appendEvent_stage_castSucc E.incoming.lt E hinitE i.castSucc
+        have hstage₁ := H.appendEvent_stage_castSucc E.incoming.lt E hinitE i.succ
+        have htime₀ := H.appendEvent_time_castSucc E.incoming.lt E hinitE i.castSucc
+        have htime₁ := H.appendEvent_time_castSucc E.incoming.lt E hinitE i.succ
+        intro b
+        constructor
+        · exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
+            hstage₀
+            hstage₁
+            htime₀
+            htime₁ (hE i)
+            rfl rfl rfl rfl (old i).static (records i.castSucc).static
+            (hOld i).2.2.2.2 (fun b => (hcoordinatesOld i b).1) b
+        · exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_family_heq_C11SL
+            hstage₀
+            hstage₁
+            htime₀
+            htime₁ (hE i)
+            rfl rfl rfl rfl (old i).static (records i.castSucc).static
+            (hOld i).2.2.2.2 (fun b => (hcoordinatesOld i b).2) b
+    have hradial : ∀ i b, ((records i).static b).witness.HasRadialCoordinates :=
+      fun i b => (hcoordinates i b).1
     have hdeep : RecordHypFar_C12X (5 / 4) (H.appendEvent E.incoming.lt E hinitE) records :=
       RecordHypFar_C12X.appendEvent_family_C12X H E.incoming.lt E hinitE old new records hOld
         hNewNominal hNewDelta hNewOrder hNewNeck hdeepOld.1 hdeepNew hradial
@@ -334,7 +367,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     have hb := K.toHistory.eventCount_le_card_initial_add_volume_bound_of_fixedHamiltonIveyRegion
       records ha hfixedK hlowerK hv hKB hdebit
     rw [observation_initial_budget_eq hA.1 v (3 / a) B] at hb
-    exact_mod_cast hb.trans (Nat.le_ceil budget)
+    exact (Nat.cast_le (α := ℝ)).mp (hb.trans (Nat.le_ceil budget))
   have hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
         (K.time (Fin.last K.eventCount)) s), s ≤ B →
@@ -351,25 +384,8 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     obtain ⟨Q, E, hi, A', q, _, records', hEG, _, hAA', _, _, _, _, hclass', hcoordinates',
       hdeep', _, _, _, _, _, _, hDistanceE, hbfr, hdiscard, hdebitE⟩ :=
       step K A p records hKB hclass hcoordinates hdeep s G hs hG hsing
-    have hDistanceAppend : ∀ i : Fin (K.appendEvent E.incoming.lt E hi).eventCount,
-        MetricCutCapEvent.HasUniformDistanceScalar
-          ((K.appendEvent E.incoming.lt E hi).toHistory.event i) Cdist := by
-      intro i
-      cases i using Fin.lastCases with
-      | last =>
-        change MetricCutCapEvent.HasUniformDistanceScalar
-          (K.extendCoreEventFamily E (Fin.last K.eventCount)).toMetricCutCapEvent Cdist
-        rw [K.extendCoreEventFamily_toMetricCutCapEvent,
-          ObservedHistory.extendEventFamily_last, ObservedHistory.extendEventFamilyLast]
-        exact (MetricCutCapEvent.transport_samePresentation _ _ _ _
-          E.toMetricCutCapEvent).symm.hasUniformDistanceScalar hDistanceE
-      | cast i =>
-        change MetricCutCapEvent.HasUniformDistanceScalar
-          (K.extendCoreEventFamily E i.castSucc).toMetricCutCapEvent Cdist
-        rw [K.extendCoreEventFamily_toMetricCutCapEvent,
-          ObservedHistory.extendEventFamily_castSucc, ObservedHistory.extendEventFamilyCast]
-        exact (MetricCutCapEvent.transport_samePresentation _ _ _ _
-          (K.toHistory.event i)).symm.hasUniformDistanceScalar (hDistanceOld i)
+    have hDistanceAppend :=
+      common_scaffold_distance_scalars_append K E hi Cdist hDistanceOld hDistanceE
     have hcontrolE : SurgeryEventControl E := ⟨hEG.symm ▸ hsing, hbfr, hdiscard⟩
     refine ⟨Q, E, hi, hEG, hs, A', hA.trans hAA', p.spliceAfter q K.horizon, records',
       hDistanceAppend, history_control_append K hcontrol E hi hcontrolE, hclass', hcoordinates',

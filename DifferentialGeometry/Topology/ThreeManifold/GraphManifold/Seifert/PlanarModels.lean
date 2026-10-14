@@ -157,13 +157,14 @@ theorem planarFunction_nonpos_iff {k : ℕ} (hk : k = 2 ∨ k = 3) (z : ℂ) :
       rw [not_and_or, not_le, not_le] at hc
       rcases hc with hc | hc
       · have : 0 < (‖z‖ ^ 2 - 3 ^ 2) * (‖z‖ ^ 2 - (1 / 2) ^ 2) :=
-          mul_pos (by nlinarith) (by nlinarith)
-        linarith
+          mul_pos (by nlinarith only [h0, hc]) (by nlinarith only [h0, hc])
+        exact (not_lt_of_ge h) this
       · have : 0 < (‖z‖ ^ 2 - 3 ^ 2) * (‖z‖ ^ 2 - (1 / 2) ^ 2) :=
-          mul_pos_of_neg_of_neg (by nlinarith) (by nlinarith)
-        linarith
+          mul_pos_of_neg_of_neg (by nlinarith only [h0, hc]) (by nlinarith only [h0, hc])
+        exact (not_lt_of_ge h) this
     · rintro ⟨h1, h2⟩
-      exact mul_nonpos_iff.mpr (Or.inr ⟨by nlinarith, by nlinarith⟩)
+      exact mul_nonpos_iff.mpr
+        (Or.inr ⟨by nlinarith only [h0, h1], by nlinarith only [h0, h2]⟩)
   · rw [mem_planarModel_three, planarFunction_three]
     have hb := norm_sub_real_bounds z (3 / 2)
     have hc := norm_sub_real_bounds z (-(3 / 2))
@@ -179,19 +180,31 @@ theorem planarFunction_nonpos_iff {k : ℕ} (hk : k = 2 ∨ k = 3) (z : ℂ) :
     · intro h
       refine ⟨?_, ?_, ?_⟩
       · by_contra ha
+        have hb_large : 1 / 2 < b := by linarith only [hb.1, ha]
+        have hc_large : 1 / 2 < c := by linarith only [hc.1, ha]
         have : 0 < (a ^ 2 - 3 ^ 2) * ((b ^ 2 - (1 / 2) ^ 2) * (c ^ 2 - (1 / 2) ^ 2)) :=
-          mul_pos (by nlinarith) (mul_pos (by nlinarith) (by nlinarith))
-        linarith
+          mul_pos (by nlinarith only [h0, ha])
+            (mul_pos (by nlinarith only [hb0, hb_large]) (by nlinarith only [hc0, hc_large]))
+        exact (not_lt_of_ge h) this
       · by_contra hb'
+        have ha_small : a < 3 := by linarith only [hb.1, hb']
+        have hc_large : 1 / 2 < c := by linarith only [h3, hb']
         have : 0 < (a ^ 2 - 3 ^ 2) * ((b ^ 2 - (1 / 2) ^ 2) * (c ^ 2 - (1 / 2) ^ 2)) :=
-          mul_pos_of_neg_of_neg (by nlinarith) (mul_neg_of_neg_of_pos (by nlinarith) (by nlinarith))
-        linarith
+          mul_pos_of_neg_of_neg (by nlinarith only [h0, ha_small])
+            (mul_neg_of_neg_of_pos (by nlinarith only [hb0, hb'])
+              (by nlinarith only [hc0, hc_large]))
+        exact (not_lt_of_ge h) this
       · by_contra hc'
+        have ha_small : a < 3 := by linarith only [hc.1, hc']
+        have hb_large : 1 / 2 < b := by linarith only [h3, hc']
         have : 0 < (a ^ 2 - 3 ^ 2) * ((b ^ 2 - (1 / 2) ^ 2) * (c ^ 2 - (1 / 2) ^ 2)) :=
-          mul_pos_of_neg_of_neg (by nlinarith) (mul_neg_of_pos_of_neg (by nlinarith) (by nlinarith))
-        linarith
+          mul_pos_of_neg_of_neg (by nlinarith only [h0, ha_small])
+            (mul_neg_of_pos_of_neg (by nlinarith only [hb0, hb_large])
+              (by nlinarith only [hc0, hc']))
+        exact (not_lt_of_ge h) this
     · rintro ⟨h1, h2, h3⟩
-      exact mul_nonpos_iff.mpr (Or.inr ⟨by nlinarith, mul_nonneg (by nlinarith) (by nlinarith)⟩)
+      exact mul_nonpos_iff.mpr (Or.inr ⟨by nlinarith only [h0, h1],
+        mul_nonneg (by nlinarith only [hb0, h2]) (by nlinarith only [hc0, h3])⟩)
 
 theorem sq_sub_sq_eq_zero_iff {a ρ : ℝ} (ha : 0 ≤ a) (hρ : 0 ≤ ρ) :
     a ^ 2 - ρ ^ 2 = 0 ↔ a = ρ := by
@@ -556,18 +569,18 @@ theorem planarCollarFormula_mem {k : ℕ} (hk : k = 2 ∨ k = 3) (j : Fin k) (t 
   by_cases hj : j.val = 0
   · simp only [planarSign, planarRadius, hj, ↓reduceIte] at hn
     rw [planarCenter_zero hj, Complex.ofReal_zero, sub_zero] at hn
-    refine ⟨by linarith, fun j' hj' => ?_⟩
-    have := (norm_sub_real_bounds p (planarCenter k j')).1
-    have := abs_planarCenter_le k j'
-    linarith
+    refine ⟨by linarith only [hn, hs0], fun j' hj' => ?_⟩
+    have hbound := (norm_sub_real_bounds p (planarCenter k j')).1
+    have hcenter := abs_planarCenter_le k j'
+    linarith only [hn, hs1, hbound, hcenter]
   · simp only [planarSign, planarRadius, hj, ↓reduceIte, one_mul] at hn
-    refine ⟨by linarith [hb.1, hb.2], fun j' hj' => ?_⟩
+    refine ⟨by linarith only [hb.1, hcj, hn, hs1], fun j' hj' => ?_⟩
     by_cases hjj : j = j'
     · subst hjj
-      linarith
-    · have := two_le_abs_planarCenter_sub hk hj hj' hjj
-      have := le_norm_sub_planarCenter p (planarCenter k j) (planarCenter k j')
-      linarith
+      linarith only [hn, hs0]
+    · have hsep := two_le_abs_planarCenter_sub hk hj hj' hjj
+      have hbound := le_norm_sub_planarCenter p (planarCenter k j) (planarCenter k j')
+      linarith only [hsep, hbound, hn, hs1]
 
 theorem halfSpaceOneLift_coord (h : EuclideanHalfSpace 1) :
     Manifold.halfSpaceOneLift (h.val 0) = h := by
@@ -598,8 +611,8 @@ theorem planarCollarMap_val {k : ℕ} (hk : k = 2 ∨ k = 3) (j : Fin k)
     {p : Circle × EuclideanHalfSpace 1} (hp : p ∈ circleCollarSource) :
     (planarCollarMap.{u} k hk j p).val.down = planarCollarFormula k j ((p.1 : ℂ), p.2.val 0) := by
   have hp' : p.2.val 0 < 1 := hp
-  change planarCollarFormula k j ((p.1 : ℂ), min (p.2.val 0) 1) = _
-  rw [min_eq_left hp'.le]
+  exact congrArg (fun s : ℝ => planarCollarFormula k j ((p.1 : ℂ), s))
+    (min_eq_left hp'.le)
 
 def planarCollar (k : ℕ) (hk : k = 2 ∨ k = 3) (j : Fin k) :
     PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × EuclideanHalfSpace 1)

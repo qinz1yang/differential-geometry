@@ -327,7 +327,8 @@ theorem planeAxis_apply (t : ℝ) : planeAxis t = t • EuclideanSpace.single (0
   rfl
 
 theorem norm_planeAxis (t : ℝ) : ‖planeAxis t‖ = |t| := by
-  have h1 : ‖EuclideanSpace.single (0 : Fin 2) (1 : ℝ)‖ = 1 := by simp
+  have h1 : ‖EuclideanSpace.single (0 : Fin 2) (1 : ℝ)‖ = 1 := by
+    rw [PiLp.norm_single, norm_one]
   rw [planeAxis_apply, norm_smul, h1, mul_one, Real.norm_eq_abs]
 
 /-- The `E'` height profile `h(u) = χ_{1/5,3/10}(u) (1 − χ_{8,9}(u))` of CGP01 (for `χ = χ_E`). -/

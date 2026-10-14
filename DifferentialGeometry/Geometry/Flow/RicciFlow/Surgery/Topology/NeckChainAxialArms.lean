@@ -276,11 +276,11 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
   have heps1 : eps < 1 / 11 := (nk 0).eps_small
   set sQ := Real.sqrt (metricScalarAt g (c i₀)) with hsQdef
   have hsQ : 0 < sQ := Real.sqrt_pos.mpr (nk i₀).Q_pos
-  have hsm : 0 < Real.sqrt (1 - eps) := Real.sqrt_pos.mpr (by linarith)
+  have hsm : 0 < Real.sqrt (1 - eps) := Real.sqrt_pos.mpr (by linarith only [heps1])
   have hsp : Real.sqrt (1 + eps) ≤ 3 / 2 := by
-    have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + eps by linarith)
-    nlinarith [Real.sqrt_nonneg (1 + eps)]
-  have hD : 0 < D := by linarith
+    have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + eps by linarith only [heps0])
+    nlinarith only [h2, heps1, Real.sqrt_nonneg (1 + eps)]
+  have hD : 0 < D := by linarith only [hLD, hL]
   set δ := 14 / (Real.sqrt (1 - eps) * L) with hδdef
   have hδ0 : 0 ≤ δ := by positivity
   let ell' : ℕ → ℝ := fun k => metricDistance g (c k) (c (k + 1))
@@ -314,12 +314,13 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
     have h2 := (hstepb k hk).2.2
     have h3 : sQ * ell' k ≤ 2 * Real.sqrt (metricScalarAt g (c k)) *
         (Real.sqrt (1 + eps) * L / Real.sqrt (metricScalarAt g (c k))) :=
-      mul_le_mul hle h2 (hell0 k hk) (by linarith)
+      mul_le_mul hle h2 (hell0 k hk) (by linarith only [hQk])
     have h4 : 2 * Real.sqrt (metricScalarAt g (c k)) *
         (Real.sqrt (1 + eps) * L / Real.sqrt (metricScalarAt g (c k))) =
         2 * Real.sqrt (1 + eps) * L := by
       field_simp
-    nlinarith
+    rw [h4] at h3
+    nlinarith only [h3, hsp, hLD, hL]
   have hfin0 : ∀ k ≤ m, riemannianEDistOf g (c 0) (c k) ≠ ⊤ := by
     intro k
     induction k with
@@ -346,7 +347,7 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
       have ht := chain_dist_triangle g (hfin a b (by omega) (by omega))
         (hstepb b (by omega)).1
       have := ih (by omega)
-      linarith
+      linarith only [ht, this]
   have hexp : ∃ k, i₀ ≤ k ∧ k ≤ m ∧ D ≤ sQ * metricDistance g (c i₀) (c k) :=
     ⟨m, hi₀, le_rfl, hhigh⟩
   obtain ⟨kp, ⟨hkp1, hkp2, hkp3⟩, hkpmin⟩ :
@@ -356,7 +357,7 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
   have hkp0 : i₀ < kp := by
     rcases eq_or_lt_of_le hkp1 with h | h
     · rw [← h, chain_dist_self, mul_zero] at hkp3
-      linarith
+      linarith only [hkp3, hD]
     · exact h
   obtain ⟨q, rfl⟩ : ∃ q, kp = q + 1 := ⟨kp - 1, by omega⟩
   have hq : sQ * metricDistance g (c i₀) (c q) < D := by
@@ -365,8 +366,9 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
     exact h (by omega) (by omega)
   have hkpup : sQ * metricDistance g (c i₀) (c (q + 1)) ≤ 2 * D := by
     have ht := chain_dist_triangle g (hfin i₀ q hi₀ (by omega)) (hstepb q (by omega)).1
-    have := hbig q (by omega)
-    nlinarith
+    have hb := hbig q (by omega)
+    have hs := mul_le_mul_of_nonneg_left ht hsQ.le
+    linarith only [hs, hq, hb]
   have hexm : ∃ j, j ≤ i₀ ∧ D ≤ sQ * metricDistance g (c i₀) (c (i₀ - j)) :=
     ⟨i₀, le_rfl, by rw [Nat.sub_self]; exact hlow⟩
   obtain ⟨jm, ⟨hjm1, hjm2⟩, hjmmin⟩ :
@@ -376,7 +378,7 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
   have hjm0 : jm ≠ 0 := by
     rintro rfl
     rw [Nat.sub_zero, chain_dist_self, mul_zero] at hjm2
-    linarith
+    linarith only [hjm2, hD]
   obtain ⟨q', rfl⟩ : ∃ q', jm = q' + 1 := ⟨jm - 1, by omega⟩
   set km := i₀ - (q' + 1) with hkm
   have hkm1 : i₀ - q' = km + 1 := by omega
@@ -389,16 +391,17 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
     have ht := chain_dist_triangle g (hfin i₀ (km + 1) hi₀ (by omega))
       (chain_edist_comm_ne_top g (hstepb km (by omega)).1)
     rw [chain_dist_comm g (c (km + 1))] at ht
-    have := hbig km (by omega)
-    nlinarith
+    have hb := hbig km (by omega)
+    have hs := mul_le_mul_of_nonneg_left ht hsQ.le
+    linarith only [hs, hq', hb]
   have hne_p : c i₀ ≠ c (q + 1) := by
     intro h
     rw [← h, chain_dist_self, mul_zero] at hkp3
-    linarith
+    linarith only [hkp3, hD]
   have hne_m : c i₀ ≠ c km := by
     intro h
     rw [← h, chain_dist_self, mul_zero] at hjm2
-    linarith
+    linarith only [hjm2, hD]
   obtain ⟨ap, hlenp, hendp⟩ :=
     exists_chain_minimizingArm g hg hne_p (hfin i₀ (q + 1) hi₀ hkp2)
   obtain ⟨am, hlenm, hendm⟩ :=
@@ -416,7 +419,7 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
     calc ∑ j ∈ Finset.Ico (km + 1) (q + 1), 2 * e j
         ≤ ∑ j ∈ Finset.Ico km (q + 1), 2 * e j :=
           Finset.sum_le_sum_of_subset_of_nonneg (Finset.Ico_subset_Ico_left (by omega))
-            (fun j _ _ => by linarith [he j])
+            (fun j _ _ => mul_nonneg (by norm_num) (he j))
       _ ≤ ∑ j ∈ Finset.Ico km (q + 1), δ * ell' j :=
           Finset.sum_le_sum fun j hj => heδ j (by
             have := (Finset.mem_Ico.mp hj).2
@@ -429,17 +432,18 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
   set u := metricDistance g (c i₀) (c (q + 1)) with hu
   set v := metricDistance g (c i₀) (c km) with hv
   set w := metricDistance g (c km) (c (q + 1)) with hw
-  have hT : (1 - δ) * ∑ j ∈ Finset.Ico km (q + 1), ell' j ≤ w := by linarith
+  have hT : (1 - δ) * ∑ j ∈ Finset.Ico km (q + 1), ell' j ≤ w := by
+    linarith only [hlow', hsube]
   have hupos : 0 < u := by
     by_contra h
     have : u = 0 := le_antisymm (not_lt.mp h) ENNReal.toReal_nonneg
     rw [this, mul_zero] at hkp3
-    linarith
+    linarith only [hkp3, hD]
   have hvpos : 0 < v := by
     by_contra h
     have : v = 0 := le_antisymm (not_lt.mp h) ENNReal.toReal_nonneg
     rw [this, mul_zero] at hjm2
-    linarith
+    linarith only [hjm2, hD]
   refine ⟨![ap, am], ![ap.length, am.length], ?_, ?_, ?_⟩
   · intro j
     fin_cases j
@@ -458,16 +462,17 @@ theorem exists_minimizingArms_of_neckNecklace {g : SmoothRiemannianMetric I3 M}
     rw [hendp, hendm, hlenp, hlenm, chain_dist_comm g (c (q + 1))]
     rcases le_or_gt δ 1 with hδ1 | hδ1
     · have hum : u ≤ 2 * v := by
-        have : sQ * u ≤ sQ * (2 * v) := by nlinarith
+        have : sQ * u ≤ sQ * (2 * v) := by linarith only [hkpup, hjm2]
         exact le_of_mul_le_mul_left this hsQ
       have hvm : v ≤ 2 * u := by
-        have : sQ * v ≤ sQ * (2 * u) := by nlinarith
+        have : sQ * v ≤ sQ * (2 * u) := by linarith only [hkmup, hkp3]
         exact le_of_mul_le_mul_left this hsQ
       refine necklace_angle_cosine hupos hvpos hum hvm hδ0 hδ1 ?_
       have h1 : (1 - δ) * (u + v) ≤ (1 - δ) * ∑ j ∈ Finset.Ico km (q + 1), ell' j :=
-        mul_le_mul_of_nonneg_left (by linarith) (by linarith)
-      linarith
-    · rw [Real.arccos_eq_zero.mpr (by linarith)]
+        mul_le_mul_of_nonneg_left (by linarith only [hupm, hupp, hsplit])
+          (by linarith only [hδ1])
+      exact h1.trans hT
+    · rw [Real.arccos_eq_zero.mpr (by linarith only [hδ1])]
       exact Real.arccos_nonneg _
 
 theorem exists_minimizingArms_of_strongNeckNecklace {J : RealTimeInterval}

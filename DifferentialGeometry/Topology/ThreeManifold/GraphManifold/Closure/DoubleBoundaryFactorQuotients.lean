@@ -276,36 +276,54 @@ private theorem doubleCut_cross {x : C0.Carrier ⊕ X0.Carrier}
     {y : C1.Carrier ⊕ X1.Carrier} :
     leftCut x = rightCut y ↔ ∃ z : ClosureSphere.{u},
       x = Sum.inr (z0 z) ∧ y = Sum.inr (z1 z) := by
+  let first : C0.Carrier ⊕ W.Carrier → N.Carrier := fun p =>
+    eFirst ((boundaryPortPairing C0 W hC0 hW Γ0 EW f0 hrFirst).quotientMap p)
+  let second : N.Carrier ⊕ C1.Carrier → Q.Carrier := fun p =>
+    eSecond ((boundaryPortPairing N C1 hN hC1 EN Γ1 g hrSecond).quotientMap p)
+  have hfirstRight (w v : W.Carrier) :
+      first (Sum.inr w) = first (Sum.inr v) ↔ w = v :=
+    eFirst.injective.eq_iff.trans
+      (doublePort_right (C := C0) (D := W) (hC := hC0) (hD := hW)
+        (E := Γ0) (F := EW) (f := f0) (hf := hrFirst) (x := w) (y := v))
+  have hfirstCross (k : C0.Carrier) (w : W.Carrier) :
+      first (Sum.inl k) = first (Sum.inr w) ↔
+        ∃ t : Torus, k = Γ0.torusMap 0 t ∧ w = EW.torusMap 0 (f0 t) :=
+    eFirst.injective.eq_iff.trans
+      (doublePort_cross (C := C0) (D := W) (hC := hC0) (hD := hW)
+        (E := Γ0) (F := EW) (f := f0) (hf := hrFirst) (x := k) (y := w))
+  have hsecondLeft (a b : N.Carrier) :
+      second (Sum.inl a) = second (Sum.inl b) ↔ a = b :=
+    eSecond.injective.eq_iff.trans
+      (doublePort_left (C := N) (D := C1) (hC := hN) (hD := hC1)
+        (E := EN) (F := Γ1) (f := g) (hf := hrSecond) (x := a) (y := b))
+  have hsecondCross (a : N.Carrier) (k : C1.Carrier) :
+      second (Sum.inl a) = second (Sum.inr k) ↔
+        ∃ t : Torus, a = EN.torusMap 0 t ∧ k = Γ1.torusMap 0 (g t) :=
+    eSecond.injective.eq_iff.trans
+      (doublePort_cross (C := N) (D := C1) (hC := hN) (hD := hC1)
+        (E := EN) (F := Γ1) (f := g) (hf := hrSecond) (x := a) (y := k))
+  have hport (t : Torus) :
+      EN.torusMap 0 t = first (Sum.inr (EW.torusMap 1 t)) := hENzero t
+  change second (Sum.inl (first (Sum.map id u0 x))) =
+    Sum.elim (fun k => second (Sum.inr k))
+      (fun y => second (Sum.inl (first (Sum.inr (u1 y))))) y ↔ _
   cases x with
   | inl k =>
     cases y with
     | inl l =>
       constructor
       · intro he
-        obtain ⟨t, ht, htl⟩ := (doublePort_cross (hC := hN) (hD := hC1) (E := EN) (F := Γ1)
-          (f := g) (hf := hrSecond) (x := _) (y := l)).mp
-          (eSecond.injective he)
-        have hi :
-            (boundaryPortPairing C0 W hC0 hW Γ0 EW f0 hrFirst).quotientMap (Sum.inl k) =
-              (boundaryPortPairing C0 W hC0 hW Γ0 EW f0 hrFirst).quotientMap
-                (Sum.inr (EW.torusMap 1 t)) := eFirst.injective (ht.trans (hENzero t))
-        obtain ⟨v, hvk, hvw⟩ := (doublePort_cross (hC := hC0) (hD := hW) (E := Γ0) (F := EW)
-          (f := f0) (hf := hrFirst) (x := k) (y := _)).mp hi
+        obtain ⟨t, ht, _⟩ := (hsecondCross (first (Sum.inl k)) l).mp he
+        obtain ⟨v, _, hvw⟩ :=
+          (hfirstCross k (EW.torusMap 1 t)).mp (ht.trans (hport t))
         exact False.elim (hx1 t ⟨F0.torusMap 0 (f0 v), (hp0 (f0 v)).trans hvw.symm⟩)
       · rintro ⟨z, hx, hy⟩
         exact False.elim (Sum.inl_ne_inr hx)
     | inr y =>
       constructor
       · intro he
-        have hi :
-            (boundaryPortPairing C0 W hC0 hW Γ0 EW f0 hrFirst).quotientMap (Sum.inl k) =
-              (boundaryPortPairing C0 W hC0 hW Γ0 EW f0 hrFirst).quotientMap
-                (Sum.inr (u1 y)) := by
-          apply eFirst.injective
-          exact (doublePort_left (hC := hN) (hD := hC1) (E := EN) (F := Γ1)
-          (f := g) (hf := hrSecond) (x := _) (y := _)).mp (eSecond.injective he)
-        obtain ⟨t, htk, hty⟩ := (doublePort_cross (hC := hC0) (hD := hW) (E := Γ0) (F := EW)
-          (f := f0) (hf := hrFirst) (x := k) (y := _)).mp hi
+        obtain ⟨t, _, hty⟩ := (hfirstCross k (u1 y)).mp
+          ((hsecondLeft (first (Sum.inl k)) (first (Sum.inr (u1 y)))).mp he)
         exact False.elim (hx0 (f0 t) ⟨y, hty⟩)
       · rintro ⟨z, hx, hy⟩
         exact False.elim (Sum.inl_ne_inr hx)
@@ -314,27 +332,19 @@ private theorem doubleCut_cross {x : C0.Carrier ⊕ X0.Carrier}
     | inl l =>
       constructor
       · intro he
-        obtain ⟨t, ht, htl⟩ := (doublePort_cross (hC := hN) (hD := hC1) (E := EN) (F := Γ1)
-          (f := g) (hf := hrSecond) (x := _) (y := l)).mp
-          (eSecond.injective he)
-        have hw : u0 x = EW.torusMap 1 t := by
-          apply (doublePort_right (hC := hC0) (hD := hW) (E := Γ0) (F := EW)
-          (f := f0) (hf := hrFirst) (x := _) (y := _)).mp
-          exact eFirst.injective (ht.trans (hENzero t))
+        obtain ⟨t, ht, _⟩ := (hsecondCross (first (Sum.inr (u0 x))) l).mp he
+        have hw : u0 x = EW.torusMap 1 t :=
+          (hfirstRight (u0 x) (EW.torusMap 1 t)).mp (ht.trans (hport t))
         exact False.elim (hx1 t ⟨x, hw⟩)
       · rintro ⟨z, hx, hy⟩
         exact False.elim (Sum.inl_ne_inr hy)
     | inr y =>
-      change eSecond ((boundaryPortPairing N C1 hN hC1 EN Γ1 g hrSecond).quotientMap
-        (Sum.inl (eFirst
-          ((boundaryPortPairing C0 W hC0 hW Γ0 EW f0 hrFirst).quotientMap (Sum.inr (u0 x)))))) =
-        eSecond ((boundaryPortPairing N C1 hN hC1 EN Γ1 g hrSecond).quotientMap
-          (Sum.inl (eFirst
-            ((boundaryPortPairing C0 W hC0 hW Γ0 EW f0 hrFirst).quotientMap
-              (Sum.inr (u1 y)))))) ↔ _
-      erw [eSecond.injective.eq_iff, doublePort_left, eFirst.injective.eq_iff,
-        doublePort_right, hcross]
-      simp only [Sum.inr.injEq]
+      refine ((hsecondLeft _ _).trans ((hfirstRight _ _).trans (hcross x y))).trans ?_
+      constructor
+      · rintro ⟨z, hx, hy⟩
+        exact ⟨z, congrArg Sum.inr hx, congrArg Sum.inr hy⟩
+      · rintro ⟨z, hx, hy⟩
+        exact ⟨z, Sum.inr.inj hx, Sum.inr.inj hy⟩
 
 variable (C0) (C1) (W) (X0) (X1) (N) (hC0) (hC1)
   (hW) (hX0) (hX1) (hN) (Γ0) (Γ1) (ΓR) (hΓ1)

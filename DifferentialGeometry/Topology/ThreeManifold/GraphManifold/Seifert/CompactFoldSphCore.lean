@@ -995,7 +995,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
       (∀ z ∈ U, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → 0 < (fderiv ℝ F z).det) ∧
       (∀ z, r ≤ ‖σ.rotTwo z - c‖ → F z = σ.sphPreFold z) ∧
       InjOn F (σ.triangle \ {0}) ∧ MapsTo F (σ.triangle \ {0}) basePlusSeven := by
-  have hr0 : 0 < r := by linarith
+  have hr0 : 0 < r := hδ.trans hδr
   have hdisc : ∀ ζ, ‖ζ - c‖ < r + δ → σ.sphChartTwo ζ ∈ σ.triangle ∧
       (∀ i, 0 < σ.wallSide i (σ.sphChartTwo ζ)) ∧ σ.sphChartTwo ζ ≠ 0 ∧
       σ.sphChartTwo ζ ≠ σ.vertexOne ∧ σ.sphChartTwo ζ ≠ σ.vertexTwo ∧
@@ -1038,8 +1038,9 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
   have hsph : ∀ q ∈ sphere c r, ‖q - c‖ = r ∧ ContinuousAt E' q ∧ E' q ∈ openHalfSeven := by
     intro q hq
     have hq' : ‖q - c‖ = r := by rwa [mem_sphere_iff_norm] at hq
-    obtain ⟨hT, hp, h0, -⟩ := hdisc q (by linarith)
-    exact ⟨hq', (hE'sm q (by linarith) (by linarith)).continuousAt,
+    obtain ⟨hT, hp, h0, -⟩ := hdisc q (by linarith only [hq', hδ])
+    exact ⟨hq', (hE'sm q (by linarith only [hq', hδ])
+      (by linarith only [hq', hδ])).continuousAt,
       norm_sphPreFold_lt hs hT h0, im_sphPreFold_pos hs hT hp⟩
   have ht0 : 0 ≤ σ.sphTOneTwo := (tOneTwo_pos_sph hs).le
   set ζ₃ := σ.rotTwo 0 with hζ₃
@@ -1053,12 +1054,16 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     obtain ⟨hT, hd⟩ := mem_triangle_sphChartTwo hs hζ.1
     have hr := rotTwo_sphChartTwo hs hd
     have h0 : σ.sphChartTwo ζ ≠ 0 := fun h => hζ.2.1 (by rw [← hr, h])
-    exact ⟨hT, h0, hr, hcover _ hT h0 (by rw [hr]; linarith [hζ.2.2]), hd⟩
+    exact ⟨hT, h0, hr, hcover _ hT h0 (by
+      rw [hr]
+      exact (sub_le_self r hδ.le).trans hζ.2.2.le), hd⟩
   have hE'O : ContinuousOn E' O := fun ζ hζ => by
     obtain ⟨-, -, -, hg, hd⟩ := hOmem ζ hζ
     exact ((hGsm _ hg).continuousAt.comp
       (contDiffAt_sphChartTwo hd).continuousAt).continuousWithinAt
-  obtain ⟨hcT, hcp, -, -, -, -, hcr⟩ := hdisc c (by rw [sub_self, norm_zero]; linarith)
+  obtain ⟨hcT, hcp, -, -, -, -, hcr⟩ := hdisc c (by
+    rw [sub_self, norm_zero]
+    exact add_pos hr0 hδ)
   have hcR : c ∈ σ.sphChartRegion := by
     rw [← hcr]
     exact chartRegion_of_mem_triangle_sph hs hcT
@@ -1079,37 +1084,39 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
   set ρ₂ := r + δ / 2 with hρ₂
   have hnear : ∀ ζ : ℂ, ‖ζ - c‖ ≤ ρ₂ → r < ‖ζ - c‖ → ζ ∈ O := by
     intro ζ h1 h2
-    obtain ⟨hT, -, h0, -, -, -, hr⟩ := hdisc ζ (by linarith)
+    obtain ⟨hT, -, h0, -, -, -, hr⟩ := hdisc ζ (by linarith only [h1, hρ₂, hδ])
     refine ⟨by rw [← hr]; exact chartRegion_of_mem_triangle_sph hs hT, fun h => h0 ?_, h2⟩
     rw [h]
     exact hψ3
   have hOc : IsPreconnected O := by
-    have hρ₂r : r < ρ₂ := by linarith
+    have hρ₂r : r < ρ₂ := by linarith only [hρ₂, hδ]
     have hCsub : sphere c ρ₂ ⊆ O := fun w hw => by
       have : ‖w - c‖ = ρ₂ := by rwa [mem_sphere_iff_norm] at hw
       exact hnear w this.le (by rw [this]; exact hρ₂r)
     have hCc : IsPreconnected (sphere c ρ₂) :=
       isPreconnected_sphere (by rw [Complex.rank_real_complex]; norm_num) c ρ₂
-    have hρ₂0 : 0 < ρ₂ := by linarith
+    have hρ₂0 : 0 < ρ₂ := hr0.trans hρ₂r
     have hx₀ : c + (ρ₂ : ℂ) ∈ sphere c ρ₂ := by
       rw [mem_sphere_iff_norm, add_sub_cancel_left, Complex.norm_real, Real.norm_eq_abs,
         abs_of_pos hρ₂0]
     refine isPreconnected_of_forall (c + (ρ₂ : ℂ)) fun ζ hζ => ?_
     obtain ⟨hζR, hζ3, hζr⟩ := hζ
     set d := ‖ζ - c‖ with hd
-    have hd0 : 0 < d := by linarith
+    have hd0 : 0 < d := hr0.trans hζr
     set g : ℝ → ℂ := fun s => c + (s : ℂ) * (ζ - c) with hg
     have hk : ρ₂ / d * d = ρ₂ := div_mul_cancel₀ _ hd0.ne'
     have hsr : ∀ s ∈ uIcc 1 (ρ₂ / d), 0 ≤ s ∧ r < s * d ∧ (1 < s → s * d ≤ ρ₂) := by
       intro s hs'
       rcases mem_uIcc.1 hs' with ⟨h1, h2⟩ | ⟨h1, h2⟩
-      · refine ⟨by linarith, by nlinarith, fun _ => ?_⟩
-        nlinarith
+      · refine ⟨zero_le_one.trans h1, ?_, fun _ => ?_⟩
+        · exact hζr.trans_le (by
+            simpa only [one_mul] using mul_le_mul_of_nonneg_right h1 hd0.le)
+        · exact (mul_le_mul_of_nonneg_right h2 hd0.le).trans_eq hk
       · have h0 : 0 ≤ ρ₂ / d := div_nonneg hρ₂0.le hd0.le
-        refine ⟨by linarith, ?_, fun h => absurd h (not_lt.2 h2)⟩
-        have := mul_le_mul_of_nonneg_right h1 hd0.le
-        rw [hk] at this
-        linarith
+        refine ⟨h0.trans h1, ?_, fun h => absurd h (not_lt.2 h2)⟩
+        have hlo := mul_le_mul_of_nonneg_right h1 hd0.le
+        rw [hk] at hlo
+        exact hρ₂r.trans_le hlo
     have hsegsub : g '' uIcc 1 (ρ₂ / d) ⊆ O := by
       rintro _ ⟨s, hs', rfl⟩
       obtain ⟨hs0, hlo, hhi⟩ := hsr s hs'
@@ -1121,9 +1128,9 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
           have e := sphChartSideZero_segment (σ := σ) c ζ s
           change σ.sphChartSideZero (c + (s : ℂ) * (ζ - c)) = _ at e
           rw [show c + (s : ℂ) * (ζ - c) = ζ₃ from h3, hζ₃0] at e
-          have := mul_pos (sub_pos.2 hs1) hc0
-          have := mul_nonneg hs0 hζR.2.1
-          linarith
+          have hpos := mul_pos (sub_pos.2 hs1) hc0
+          have hnonneg := mul_nonneg hs0 hζR.2.1
+          linarith only [e, hpos, hnonneg]
         · change c + (s : ℂ) * (ζ - c) ≠ ζ₃
           rw [hs1, ofReal_one, one_mul, add_sub_cancel]
           exact hζ3
@@ -1145,7 +1152,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
   have hM7 : M < 7 / 2 := (hsph qmax hqmax).2.2.1
   have hog := (sphParams hs).2.2.2.2.2.2.2.1
   set s₀ := min (min 1 (7 / 2 - M)) σ.sphOuterGermRadius with hs₀
-  have hs₀0 : 0 < s₀ := lt_min (lt_min one_pos (by linarith)) hog
+  have hs₀0 : 0 < s₀ := lt_min (lt_min one_pos (sub_pos.2 hM7)) hog
   have hs₀1 : s₀ ≤ 1 := (min_le_left _ _).trans (min_le_left _ _)
   have hs₀M : s₀ ≤ 7 / 2 - M := (min_le_left _ _).trans (min_le_right _ _)
   have hs₀g : s₀ ≤ σ.sphOuterGermRadius := min_le_right _ _
@@ -1160,50 +1167,54 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
   have hkη : k ≤ η / (2 * L) := (min_le_right _ _).trans (min_le_left _ _)
   have hkδ : k ≤ δ / (2 * (r + δ)) := (min_le_right _ _).trans (min_le_right _ _)
   set ζt := ζ₃ + (k : ℂ) * (c - ζ₃) with hζt
-  have hζtR : ζt ∈ σ.sphChartRegion := segment_mem_sphChartRegion ht0 hζ₃R hcR hk0.le (by linarith)
+  have hζtR : ζt ∈ σ.sphChartRegion :=
+    segment_mem_sphChartRegion ht0 hζ₃R hcR hk0.le (by linarith only [hk1])
   have hζt3 : ζt ≠ ζ₃ := by
     intro h
     have e := sphChartSideZero_segment (σ := σ) ζ₃ c k
     rw [← hζt, h, hζ₃0] at e
-    have := mul_pos hk0 hc0
-    linarith
+    have hpos := mul_pos hk0 hc0
+    linarith only [e, hpos]
   have hζtc : r < ‖ζt - c‖ := by
     have e : ζt - c = ((1 - k : ℝ) : ℂ) * (ζ₃ - c) := by
       rw [hζt]
       push_cast
       ring
-    rw [e, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
-    have hrδ : 0 < r + δ := by linarith
-    have hk' : k * (2 * (r + δ)) ≤ δ := by
-      rw [le_div_iff₀ (by positivity)] at hkδ
-      exact hkδ
-    nlinarith
+    have h1k : 0 < 1 - k := by linarith only [hk1]
+    rw [e, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos h1k]
+    have hrδ : 0 < r + δ := add_pos hr0 hδ
+    have hk' : k * (2 * (r + δ)) ≤ δ :=
+      (le_div_iff₀ (mul_pos (by norm_num) hrδ)).1 hkδ
+    have hlo : r < (1 - k) * (r + δ) := by nlinarith only [hk', hδ]
+    exact hlo.trans_le (mul_le_mul_of_nonneg_left hζ₃far h1k.le)
   have hζtO : ζt ∈ O := ⟨hζtR, hζt3, hζtc⟩
   obtain ⟨hztT, hzt0, -, -, -⟩ := hOmem ζt hζtO
   have hztn : ‖σ.sphChartTwo ζt‖ < s₀ := by
     have hdist : dist ζt ζ₃ < η := by
       rw [dist_eq_norm, hζt, add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_eq_abs,
         abs_of_pos hk0]
-      have hcz : ‖c - ζ₃‖ < L := by rw [hL]; linarith
+      have hcz : ‖c - ζ₃‖ < L := by rw [hL]; linarith only []
       have h1 : k * ‖c - ζ₃‖ ≤ k * L := mul_le_mul_of_nonneg_left hcz.le hk0.le
       have h2 : k * L ≤ η / 2 := by
-        rw [le_div_iff₀ (by positivity)] at hkη
-        nlinarith
-      linarith
+        rw [le_div_iff₀ (mul_pos (by norm_num) hL0)] at hkη
+        linarith only [hkη]
+      linarith only [h1, h2, hη]
     have := hηb hdist
     rwa [dist_eq_norm, hψ3, sub_zero] at this
   have hztpow : ‖σ.sphChartTwo ζt‖ ^ σ.p₃ ≤ ‖σ.sphChartTwo ζt‖ :=
-    pow_le_of_le_one (norm_nonneg _) (by linarith) (by have := σ.two_le_p₃; omega)
+    pow_le_of_le_one (norm_nonneg _) (hztn.le.trans hs₀1)
+      (by have := σ.two_le_p₃; omega)
   have hEzt : E' ζt = compactOuterGerm σ.p₃ (σ.sphChartTwo ζt) :=
-    sphPreFold_eq_outerGerm_of_mem hs hztT hzt0 (by linarith)
+    sphPreFold_eq_outerGerm_of_mem hs hztT hzt0 (hztn.trans_le hs₀g)
   have hnE : M < ‖E' ζt‖ := by
-    rw [hEzt, norm_compactOuterGerm hzt0 (by linarith)]
-    linarith
+    rw [hEzt, norm_compactOuterGerm hzt0
+      (hztpow.trans (hztn.le.trans (hs₀1.trans (by norm_num))))]
+    linarith only [hztpow, hztn, hs₀M, hM7]
   set u₀ := E' ζt with hu₀
   have hu0 : u₀ ≠ 0 := by
     intro h
     rw [h, norm_zero] at hnE
-    linarith [norm_nonneg (E' qmax)]
+    exact (not_lt_of_ge (norm_nonneg (E' qmax))) hnE
   set S := E' '' O ∪ (fun t : ℝ => (t : ℂ) * u₀) '' Ici 1 with hSdef
   have hSc : IsPreconnected S :=
     (hOc.image E' hE'O).union u₀ ⟨ζt, hζtO, rfl⟩ ⟨1, mem_Ici.2 le_rfl, by simp⟩
@@ -1215,7 +1226,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     rintro v (⟨x, hx, hxv⟩ | hv) ⟨q, hq, hqv⟩
     · obtain ⟨hxT, hx0, hxr, -⟩ := hOmem x hx
       have hq' : ‖q - c‖ = r := (hsph q hq).1
-      obtain ⟨hqT, -, hq0, -, -, -, hqr⟩ := hdisc q (by linarith)
+      obtain ⟨hqT, -, hq0, -, -, -, hqr⟩ := hdisc q (by linarith only [hq', hδ])
       have := hinj ⟨hxT, hx0⟩ ⟨hqT, hq0⟩ (hxv.trans hqv.symm)
       have hxq : x = q := by rw [← hxr, ← hqr, this]
       have h2 := hx.2.2
@@ -1224,14 +1235,16 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     · have h1 := norm_ray_ge hv
       have h2 : ‖E' q‖ ≤ M := hmax hq
       rw [hqv] at h2
-      linarith
+      exact (not_lt_of_ge (h1.trans h2)) hnE
   set z₀ : ℂ := c + ((r + δ / 2 : ℝ) : ℂ) with hz₀
   have hz₀n : ‖z₀ - c‖ = r + δ / 2 := by
-    rw [hz₀, add_sub_cancel_left, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
+    rw [hz₀, add_sub_cancel_left, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos (by linarith only [hr0, hδ])]
   have hout : ∃ z₀, r < ‖z₀ - c‖ ∧ ‖z₀ - c‖ < r + δ ∧ ∃ S : Set ℂ, IsPreconnected S ∧
       E' z₀ ∈ S ∧ Disjoint S (E' '' sphere c r) ∧ ¬ Bornology.IsBounded S :=
-    ⟨z₀, by rw [hz₀n]; linarith, by rw [hz₀n]; linarith, S, hSc,
-      Or.inl ⟨z₀, hnear z₀ (by rw [hz₀n]) (by rw [hz₀n]; linarith), rfl⟩, hSd, hSb⟩
+    ⟨z₀, by rw [hz₀n]; linarith only [hδ], by rw [hz₀n]; linarith only [hδ], S, hSc,
+      Or.inl ⟨z₀, hnear z₀ (by rw [hz₀n]) (by rw [hz₀n]; linarith only [hδ]), rfl⟩,
+      hSd, hSb⟩
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
     exists_core_replacement hδ hδr hE' hdet hinjA hout
   have hQE : Q =ᶠ[𝓝 qmax] E' := Filter.eventually_of_mem (hVo.mem_nhds (hsV hqmax)) hQV
@@ -1239,7 +1252,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     have hq := (hsph qmax hqmax).1
     refine det_pos_of_ne_zero hQs hQd (u₀ := qmax) ?_
     rw [hQE.fderiv_eq]
-    exact hE'det qmax (by linarith) (by linarith)
+    exact hE'det qmax (by linarith only [hq, hδ]) (by linarith only [hq, hδ])
   have hQball : Q '' ball c r ⊆ openHalfSeven := by
     rintro _ ⟨w, hw, rfl⟩
     by_contra hcon
@@ -1291,7 +1304,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
     rcases lt_trichotomy ‖σ.rotTwo z - c‖ r with h | h | h
     · exact Or.inl ⟨hv2, Or.inr (by rwa [mem_ball, dist_eq_norm])⟩
     · exact Or.inl ⟨hv2, Or.inl (hsV (by rwa [mem_sphere_iff_norm]))⟩
-    · exact Or.inr ⟨hcover z hzT hz0 (by linarith), h⟩
+    · exact Or.inr ⟨hcover z hzT hz0 (by linarith only [h, hδ]), h⟩
   · intro z h0 hg h
     exact ⟨Or.inr ⟨hg, h⟩, h0⟩
   · intro z hz
@@ -1336,7 +1349,7 @@ theorem exists_sphFoldCore_of {c : ℂ} {r δ : ℝ} (hδ : 0 < δ) (hδr : δ <
         rw [hEb] at hab
         have := hQi hab
         rw [this] at hna
-        linarith
+        exact (not_lt_of_ge heq.le) hna
     intro z hz z' hz' heq
     by_cases h1 : ‖σ.rotTwo z - c‖ < r <;> by_cases h2 : ‖σ.rotTwo z' - c‖ < r
     · rw [hFQ z h1, hFQ z' h2] at heq

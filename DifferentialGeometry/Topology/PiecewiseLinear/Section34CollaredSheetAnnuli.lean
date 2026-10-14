@@ -49,6 +49,26 @@ theorem collar_union_trace_eq_radial_bands
         exact ⟨⟨ρ (x, 2 * r), Or.inr (hW.subset
           (mem_image_of_mem ρ ⟨hx, ht.1.le, ht.2⟩)), heq⟩, hyA⟩
 
+private theorem section34_pair_subset_union
+    {M : Type*} (J₀ J₁ : Set M) (k : Fin 2) : ![J₀, J₁] k ⊆ J₀ ∪ J₁ := by
+  fin_cases k
+  · exact subset_union_left
+  · exact subset_union_right
+
+private theorem cylinder_level_image_eq_radial_level_image
+    {M : Type*} (v : (ℝ × ℝ) × ℝ → M) (q : ℝ → ℝ × ℝ) (r : ℝ) :
+    v '' ({q r} ×ˢ Icc (0 : ℝ) 1) =
+      (fun z : ℝ × ℝ => v (q z.1, z.2)) '' ({r} ×ˢ Icc (0 : ℝ) 1) := by
+  apply Subset.antisymm
+  · rintro _ ⟨⟨p, t⟩, ⟨hp, ht⟩, rfl⟩
+    change p = q r at hp
+    subst p
+    exact ⟨(r, t), ⟨rfl, ht⟩, rfl⟩
+  · rintro _ ⟨⟨a, t⟩, ⟨ha, ht⟩, rfl⟩
+    change a = r at ha
+    subst a
+    exact ⟨(q r, t), ⟨rfl, ht⟩, rfl⟩
+
 theorem Section34SeamMarkedBandFilling.exists_enlargement_with_individual_sheet_traces
     {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -72,68 +92,75 @@ theorem Section34SeamMarkedBandFilling.exists_enlargement_with_individual_sheet_
       u '' V ∩ Bs = D ∪ ⋃ k,
         (fun z : ℝ × ℝ => u (f k ((0, if β k then -z.1 else z.1), z.2))) ''
           (Icc (0 : ℝ) (c / 2) ×ˢ Icc (0 : ℝ) 1) := by
-  have hseams := h.toFaceAlignedBandFilling.seams_subset_faces
-  obtain ⟨P, u, R, g, a, A₀, A₁, δ₀, δ₁, hP, hu, hcell, hRfin, -, hRP, -, -, -, -, -, -,
-    hfirst, hsecond, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
-    C, f, α, β, hCdis, -, hfamily, c, L, W, ρ, H,
-    -, hH, hHends, -, -, hsupport, hc, hc1, -, -, -, -, -, -, -, hWP, -, hρ,
-    hzero, -, -, -, -, hlevels, -⟩ := h
+  have hseams : J₀ ∪ J₁ ⊆ D ∩ F := h.toFaceAlignedBandFilling.seams_subset_faces
+  obtain ⟨P, u, R, g, a, A₀, A₁, δ₀, δ₁, hfilling⟩ := h
+  have hP := hfilling.1
+  have hu := hfilling.2.1
+  have hcell := hfilling.2.2.1
+  have hRfin := hfilling.2.2.2.1
+  have hRP := hfilling.2.2.2.2.2.1
+  have hfirst := hfilling.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsecond := hfilling.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨C, f, α, β, hsheets⟩ := hfilling.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hCdis := hsheets.1
+  have hfamily := hsheets.2.2.1
+  obtain ⟨c, L, W, ρ, H, hcollar⟩ := hsheets.2.2.2
+  have hH := hcollar.2.1
+  have hHends := hcollar.2.2.1
+  have hsupport := hcollar.2.2.2.2.2.1
+  have hc := hcollar.2.2.2.2.2.2.1
+  have hc1 := hcollar.2.2.2.2.2.2.2.1
+  have hWP := hcollar.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hρ := hcollar.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hzero := hcollar.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hlevels := hcollar.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   let _ : Finite R.faces := hRfin.to_subtype
   let v₀ := fun (k : Fin 2) (z : ℝ × ℝ) => u (f k ((if α k then -z.1 else z.1, 0), z.2))
   let v₁ := fun (k : Fin 2) (z : ℝ × ℝ) => u (f k ((0, if β k then -z.1 else z.1), z.2))
+  have haxis (k : Fin 2) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      u (f k ((0, 0), t)) ∈ D ∩ F := by
+    have hz : u (f k (0, t)) ∈ ![J₀, J₁] k :=
+      (hfamily k).2.2.2.2.1.subset ⟨f k (0, t), ⟨(0, t), ⟨rfl, ht⟩, rfl⟩, rfl⟩
+    exact hseams (section34_pair_subset_union J₀ J₁ k hz)
   have haxis₀ (k : Fin 2) : v₀ k '' ({0} ×ˢ Icc (0 : ℝ) 1) ⊆ F := by
     rintro y ⟨⟨r, t⟩, ⟨hr, ht⟩, rfl⟩
     change r = 0 at hr
     subst r
-    have hz : u (f k (0, t)) ∈ ![J₀, J₁] k :=
-      (hfamily k).2.2.2.2.1.subset ⟨f k (0, t), ⟨(0, t), ⟨rfl, ht⟩, rfl⟩, rfl⟩
-    have hmem : u (f k (0, t)) ∈ J₀ ∪ J₁ := by
-      fin_cases k
-      · exact Or.inl hz
-      · exact Or.inr hz
-    have hm := (hseams hmem).2
-    change u (f k ((0, 0), t)) ∈ F at hm
-    simpa [v₀] using hm
+    simpa only [v₀, neg_zero, ite_self] using (haxis k t ht).2
   have haxis₁ (k : Fin 2) : v₁ k '' ({0} ×ˢ Icc (0 : ℝ) 1) ⊆ D := by
     rintro y ⟨⟨r, t⟩, ⟨hr, ht⟩, rfl⟩
     change r = 0 at hr
     subst r
-    have hz : u (f k (0, t)) ∈ ![J₀, J₁] k :=
-      (hfamily k).2.2.2.2.1.subset ⟨f k (0, t), ⟨(0, t), ⟨rfl, ht⟩, rfl⟩, rfl⟩
-    have hmem : u (f k (0, t)) ∈ J₀ ∪ J₁ := by
-      fin_cases k
-      · exact Or.inl hz
-      · exact Or.inr hz
-    have hm := (hseams hmem).1
-    change u (f k ((0, 0), t)) ∈ D at hm
-    simpa [v₁] using hm
+    simpa only [v₁, neg_zero, ite_self] using (haxis k t ht).1
   have hlevel₀ (t : ℝ) (ht : t ∈ Ioc (0 : ℝ) c) :
       (u ∘ ρ) '' (frontier R.space ×ˢ {t}) ∩ As =
         ⋃ k, v₀ k '' ({t / 2} ×ˢ Icc (0 : ℝ) 1) := by
     rw [(hlevels t ht).1]
     apply iUnion_congr
     intro k
-    ext y
-    simp only [mem_image, Prod.exists, mem_prod, mem_singleton_iff]
-    simp [v₀, neg_div]
+    simpa only [v₀, Function.comp_apply, neg_div] using
+      cylinder_level_image_eq_radial_level_image (u ∘ f k)
+        (fun r => (if α k then -r else r, 0)) (t / 2)
   have hlevel₁ (t : ℝ) (ht : t ∈ Ioc (0 : ℝ) c) :
       (u ∘ ρ) '' (frontier R.space ×ˢ {t}) ∩ Bs =
         ⋃ k, v₁ k '' ({t / 2} ×ˢ Icc (0 : ℝ) 1) := by
     rw [(hlevels t ht).2]
     apply iUnion_congr
     intro k
-    ext y
-    simp only [mem_image, Prod.exists, mem_prod, mem_singleton_iff]
-    simp [v₁, neg_div]
+    simpa only [v₁, Function.comp_apply, neg_div] using
+      cylinder_level_image_eq_radial_level_image (u ∘ f k)
+        (fun r => (0, if β k then -r else r)) (t / 2)
+  have hfront : frontier R.space ⊆ R.space :=
+    (isPolyhedron_space R).isClosed.frontier_subset
   refine ⟨P, R.space ∪ W, u, H, c, C, f, α, β, hP, hu, hcell,
     union_subset hRP (hWP.trans interior_subset), hsupport, hc, hc1, hH, hHends,
     hCdis, ?_, ?_, ?_⟩
   · intro k
     exact ⟨(hfamily k).2.2.1, (hfamily k).2.1.trans interior_subset,
       (hfamily k).2.2.2.1, (hfamily k).2.2.2.2.1⟩
-  · exact collar_union_trace_eq_radial_bands (isPolyhedron_space R).isClosed.frontier_subset
+  · exact collar_union_trace_eq_radial_bands hfront
       hρ.image_eq hzero (inter_comm _ _ ▸ hfirst) haxis₀ hlevel₀
-  · exact collar_union_trace_eq_radial_bands (isPolyhedron_space R).isClosed.frontier_subset
+  · exact collar_union_trace_eq_radial_bands hfront
       hρ.image_eq hzero (inter_comm _ _ ▸ hsecond) haxis₁ hlevel₁
 
 end DifferentialGeometry.Topology.PiecewiseLinear

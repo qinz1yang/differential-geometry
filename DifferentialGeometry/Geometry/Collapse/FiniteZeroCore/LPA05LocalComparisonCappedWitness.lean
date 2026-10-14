@@ -187,7 +187,7 @@ theorem lpa05_selected_zero_packets_capped_WIT
   intro T hT hTΛ e he he1 X mX _ _ _ g hmetric α hα hstand K hK A hA hder Λ w hΛ hw hwc
   obtain ⟨V, hTV, δ, hδ0, hδδ', hW⟩ := lpa02_uniform_joint_zero_witnesses g hmetric hα hstand K
     hK A hA hder hΛ hw hwc (ε := min (min εa ε₄) (cap / 2)) (δ' := min δa δ₄) (e := e) (T := T)
-    hεpos (by linarith [hε4]) (lt_min hδa hδ₄) he he1
+    hεpos (by linarith only [hε4]) (lt_min hδa hδ₄) he he1
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   filter_upwards [hW] with i hi
   refine ⟨hi, ?_⟩
@@ -212,8 +212,22 @@ theorem lpa05_selected_zero_packets_capped_WIT
   have instConn_LPA02 : ConnectedSpace (X i) :=
     connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
   choose s hsI hs hWs using fun p => hi p (ρ p) (hρ p) (hρw p)
-  choose N mN cN hMN G q hprop hconn hRiem hsecG hfour hseg C mC o hRCD hCp hcone Ns tNs
-    cNs hNs hhom hbuf hKL hη hball using fun p => hWs p
+  choose N mN cN hMN G q hN using fun p => hWs p
+  have hprop := fun p => (hN p).1
+  have hconn := fun p => (hN p).2.1
+  have hRiem := fun p => (hN p).2.2.1
+  have hsecG := fun p => (hN p).2.2.2.1
+  have hfour := fun p => (hN p).2.2.2.2.1
+  have hseg := fun p => (hN p).2.2.2.2.2.1
+  choose C mC o hC using fun p => (hN p).2.2.2.2.2.2
+  have hRCD := fun p => (hC p).1
+  have hCp := fun p => (hC p).2.1
+  have hcone := fun p => (hC p).2.2.1
+  choose Ns tNs cNs hNs hhom hNsSpec using fun p => (hC p).2.2.2
+  have hbuf := fun p => (hNsSpec p).1
+  have hKL := fun p => (hNsSpec p).2.1
+  have hη := fun p => (hNsSpec p).2.2.1
+  have hball := fun p => (hNsSpec p).2.2.2
   -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)
@@ -227,12 +241,8 @@ theorem lpa05_selected_zero_packets_capped_WIT
   have hclose : ∀ p x, |η p x - (r p)⁻¹ * dist x p| < e := by
     intro p x
     have h := (hηs p).2.2.1 x
-    have heq : |η p x - (r p)⁻¹ * dist x p| = |η p x - @Metric.infDist (X i)
-        ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace x {p}| := by
-      rw [@Metric.infDist_singleton (X i)
-        ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace]
-      rfl
-    rw [heq]
+    rw [@Metric.infDist_singleton (X i)
+      ((mX i).rescale (r p)⁻¹ (inv_pos.mpr (hr p))).toPseudoMetricSpace] at h
     exact h
   -- the models: the smooth `Ns` with the pulled-back limit metric
   let mNs : ∀ p, MetricSpace (Ns p) := fun p => @homeomorphComapMetric _ _ (tNs p) (mN p) (hhom p)

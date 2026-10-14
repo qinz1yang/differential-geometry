@@ -127,6 +127,10 @@ theorem stage_projection_of_nearest_GAF3 (Q : Submodule ℝ H) (S : Set H) (r : 
 
 end Generic
 
+private theorem le_one_eighth_of_lt_one_fortieth_GAF3 {e : ℝ} (he : e < 1 / 40) :
+    e ≤ 1 / 8 :=
+  he.le.trans (by norm_num)
+
 /-- **Consumer: GAF02's slim stage projection.** With GAF01's moduli `θ, Ξ` (with nearest maps): for
 every `0 < Γ < min(1, θ₂)` and (CP) with `Σ ≤ Ξ₂(Γ)/640`, on the final family with the slim test's
 hypotheses and `μ, τ ≤ 1/100`, for every selection of preimages over `S̃₃` there are planes (FC27's
@@ -190,7 +194,7 @@ theorem gaf02_slim_stage_projection_GAF3 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 �
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
   obtain ⟨plane, hdimQ, hcloud, -⟩ := hP
   have ha := hmain X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P hΛ hΔ hμ hτ (by linarith only [he]) hLΛ sel hsel sg hsg hsgΞ plane (fun x hx => (hdimQ x hx).1)
+    P hΛ hΔ hμ hτ (le_one_eighth_of_lt_one_fortieth_GAF3 he) hLΛ sel hsel sg hsg hsgΞ plane (fun x hx => (hdimQ x hx).1)
     (hcloud sel hsel)
   obtain ⟨a, hsm, hpt⟩ := ha
   have hproj := stage_projection_of_nearest_GAF3 (gafStageQ P.toLocalChartFamily P.zero 2)

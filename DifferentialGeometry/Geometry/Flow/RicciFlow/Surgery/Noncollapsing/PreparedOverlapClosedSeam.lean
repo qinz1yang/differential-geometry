@@ -465,13 +465,14 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
     rw [hHhor, hJB]
     exact add_lt_add_of_lt_of_le hKB le_rfl
   let T : Icc (0 : ℝ) J.horizon :=
-    ⟨(H.horizon + J.horizon) / 2, by linarith [H.horizon_nonneg], by linarith⟩
+    ⟨(H.horizon + J.horizon) / 2,
+      by linarith only [H.horizon_nonneg, hHJ], by linarith only [hHJ]⟩
   have hHT : H.horizon < (T : ℝ) := by
     change H.horizon < (H.horizon + J.horizon) / 2
-    linarith
+    linarith only [hHJ]
   have hbuffer : (T : ℝ) < J.horizon := by
     change (H.horizon + J.horizon) / 2 < J.horizon
-    linarith
+    linarith only [hHJ]
   refine ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
     hDNew, hmNew, haccNew, Kplus, IKplus, AK, IoldK, joinedK,
     J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hIL, hLB, hKplusB, hJB,

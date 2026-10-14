@@ -838,7 +838,7 @@ theorem image_hypRegionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
   have hκ : 0 < compactProfileSlope * L.e := by unfold compactProfileSlope; positivity
   rcases lt_or_ge ‖z‖ L.b₃ with hlt | hge
   · have h3 : 3 ≤ ‖hypPreFold σ L z‖ := hn ▸ three_le_hypOuterRadial (tauThree_lt_one (σ := σ))
-      (norm_nonneg z) hz1 (by linarith)
+      (norm_nonneg z) hz1 (hlt.trans hb₃)
     have a := norm_sub_norm_le (hypPreFold σ L z) (3 / 2)
     have b := norm_sub_norm_le (hypPreFold σ L z) (-(3 / 2))
     rw [sub_neg_eq_add] at b
@@ -848,7 +848,9 @@ theorem image_hypRegionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
       norm_num
     rw [norm_neg, n32] at b
     rw [n32] at a
-    constructor <;> linarith
+    constructor
+    · linarith only [hκ, h3, a]
+    · linarith only [hκ, h3, b]
   · have h1 := ne_vertexOne_of_canon h hp c0
     have h2 := ne_vertexTwo_of_canon h hp c1
     have d13 := mem_domOneThree h hT h0 h1
@@ -860,13 +862,15 @@ theorem image_hypRegionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
     have a0 : 0 < angleZeroAtThree σ z ∧ angleZeroAtThree σ z ≤ Real.pi :=
       negHalfArg_mem_Ioc' hpos0 (hyp_im_bridgeZero_nonneg (hT.2 0))
     have hord := angleOneAtThree_le_angleZeroAtThree h d13 d03 hpos1 hpos0 (hT.2 1) (hT.2 0)
-    have hM : 0 < modThree σ z := by linarith [(modThree_mem h hz1).1]
+    have hM : 0 < modThree σ z := by linarith only [(modThree_mem h hz1).1]
     set ν := nuThree σ 1 L.e z with hν
     have hν0 : 0 ≤ ν := coneStep_nonneg _ _ _
     have hν1 : ν ≤ 1 := coneStep_le_one _ _ _
     set Θ := (1 - ν) * angleZeroAtThree σ z + ν * angleOneAtThree σ z with hΘ
-    have hΘ1 : angleOneAtThree σ z ≤ Θ := by nlinarith
-    have hΘ0 : Θ ≤ angleZeroAtThree σ z := by nlinarith
+    have hΘ1 : angleOneAtThree σ z ≤ Θ := by
+      nlinarith only [hΘ, mul_nonneg (sub_nonneg.2 hν1) (sub_nonneg.2 hord)]
+    have hΘ0 : Θ ≤ angleZeroAtThree σ z := by
+      nlinarith only [hΘ, mul_nonneg hν0 (sub_nonneg.2 hord)]
     have hC : hypPreFold σ L z = (modThree σ z : ℂ) * exp ((Θ : ℂ) * I) := by
       rw [hypPreFold_regionThree h hp hz', cornerThree, angleCornerThree,
         hypOuterRadial_of_ge hab₃ hge, coneStep_eq_one hab₃ hge, ← modThree_eq_radial]
@@ -884,23 +888,22 @@ theorem image_hypRegionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
     rw [← hB0, c32', sub_neg_eq_add, (norm_bridgeZero h d03).2] at r0
     rw [← hC, c32] at q1
     rw [← hC, c32', sub_neg_eq_add] at q0
-    have cA := Real.cos_le_cos_of_nonneg_of_le_pi a1.1 (by linarith) hΘ1
-    have cB := Real.cos_le_cos_of_nonneg_of_le_pi (by linarith) a0.2 hΘ0
+    have cA := Real.cos_le_cos_of_nonneg_of_le_pi a1.1 (hΘ0.trans a0.2) hΘ1
+    have cB := Real.cos_le_cos_of_nonneg_of_le_pi (a1.1.trans hΘ1) a0.2 hΘ0
     have m1 : 3 / 2 - compactProfileSlope * L.e ≤ modOne σ z := by
       unfold modOne compactProfileSlope
-      linarith
+      linarith only [c0]
     have m2 : 3 / 2 - compactProfileSlope * L.e ≤ modTwo σ z := by
       unfold modTwo compactProfileSlope
-      linarith
-    have hk : compactProfileSlope * L.e < 3 / 2 := by
-      have := (hyp_e_lt h hp).1
-      have := tauOne_lt_one (σ := σ)
-      unfold compactProfileSlope
-      linarith
+      linarith only [c1]
     have p1 := mul_le_mul_of_nonneg_left cA hM.le
     have p0 := mul_le_mul_of_nonneg_left cB hM.le
-    have s1 : modOne σ z ^ 2 ≤ ‖hypPreFold σ L z - 3 / 2‖ ^ 2 := by rw [q1, r1]; linarith
-    have s0 : modTwo σ z ^ 2 ≤ ‖hypPreFold σ L z + 3 / 2‖ ^ 2 := by rw [q0, r0]; linarith
+    have s1 : modOne σ z ^ 2 ≤ ‖hypPreFold σ L z - 3 / 2‖ ^ 2 := by
+      rw [q1, r1]
+      linarith only [p1]
+    have s0 : modTwo σ z ^ 2 ≤ ‖hypPreFold σ L z + 3 / 2‖ ^ 2 := by
+      rw [q0, r0]
+      linarith only [p0]
     exact ⟨m1.trans (le_of_pow_le_pow_left₀ two_ne_zero (norm_nonneg _) s1),
       m2.trans (le_of_pow_le_pow_left₀ two_ne_zero (norm_nonneg _) s0)⟩
 

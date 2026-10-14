@@ -451,17 +451,15 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_P6L
     rw [hd, zero_sub, abs_neg, abs_of_nonneg ht.1]
     exact (ENNReal.ofReal_lt_ofReal_iff (hrho.trans hRad)).mpr (ht.2.trans_lt hn)
   let _ : EMetricSpace limit.M := limit.emetricSpace
-  obtain ⟨φ, g, hφ, hg, hbase, hconv, hstay, hscalar, hescape, hmissing, hblowup⟩ :=
-    exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_P6L
+  refine ⟨κ, hκ, A, ell, y, γ, hA, hAlim, helllim, hell, hy, hlength, hshort,
+    hends, hγ, hbelow, hbound, hmin, ?_⟩
+  exact exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_P6L
       P a s G L Q hQ q qbar hq C U hgradient basepoint limit (σ ∘ κ) (hσ.comp hκ)
       maps' (Mconv.compSubseq κ hκ) hcanonical' hrho (r ∘ κ) ell
       (fun n => hr (κ n)) (fun n => (hell n).le) (hrconv.comp hκ.tendsto_atTop) helllim
       (fun n => htarget (κ n))
       (fun ε hε => hκ.tendsto_atTop.eventually (hlower ε hε)) hcompact hradial
       γ (fun n => (hγ n).of_le (by simp)) (fun n => (hends n).1) hmin hhigh' hU'
-  exact ⟨κ, hκ, A, ell, y, γ, hA, hAlim, helllim, hell, hy, hlength, hshort,
-    hends, hγ, hbelow, hbound, hmin, φ, g, hφ, hg, hbase, hconv, hstay, hscalar,
-    hescape, hmissing, hblowup⟩
 
 /-- consumer：原 `TSR:24` 的全局形（carrier 全局 `hgradient`）由 `_P6L` 版（`U n = univ`）推出。 -/
 example (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)

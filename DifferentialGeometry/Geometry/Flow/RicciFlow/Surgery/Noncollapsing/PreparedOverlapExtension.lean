@@ -1010,25 +1010,32 @@ theorem exists_prepared_two_overlap_extension
     hεNew, hεNew11, hκNewClass, hκJ, extendNew, newControl, ?_⟩
   intro δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
   obtain ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
-    hDNew, hmNew, haccNew, Kplus, IKplus, AK, IoldK, joinedK,
-    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hIL, hLB, hKplusB, hJB,
+    hDNew, hmNew, haccNew, geometry⟩ :=
+    makeGeometry δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
+  refine ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
+    hDNew, hmNew, haccNew, ?_⟩
+  dsimp only at geometry ⊢
+  obtain ⟨Kplus, IKplus, AK, IoldK, joinedK,
+    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, properties⟩ := geometry
+  refine ⟨Kplus, IKplus, AK, IoldK, joinedK,
+    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, ?_⟩
+  obtain ⟨hIL, hLB, hKplusB, hJB,
     hIKplus, hIJ, hcontrolL, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
     hncL, hncKplus, hncJ, hfixedFine, hrcFine, haccFine, hradFine, horderFine,
     hfine, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ, hOldK, hOldH, hTailK, hTailH,
-    hsame⟩ := makeGeometry δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
+    hsame⟩ := properties
   have hLFuture : L.horizon ≤ Bfuture - a :=
     hLB.trans_le (sub_le_sub_right hBfuture.le a)
-  have hestL := (newControl L IL _ _ hLFuture hclassNew).2
-  have hestKplus := (oldControl Kplus IKplus _ joinedK hKplusB.le hclassKplus).2
-  refine ⟨L, IL, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
-    hDNew, hmNew, haccNew, Kplus, IKplus, AK, IoldK, joinedK,
-    J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hIL, hLB, hKplusB, hJB,
+  have hestL : NativeEstimates L ε C1 C2 C1s C2s qNew qsNew τmin Ctime Cgrad :=
+    (newControl L IL _ _ hLFuture hclassNew).2
+  have hestKplus : NativeEstimates Kplus ε C1 C2 C1s C2s qOld qsOld τmin Ctime Cgrad :=
+    (oldControl Kplus IKplus _ joinedK hKplusB.le hclassKplus).2
+  refine ⟨hIL, hLB, hKplusB, hJB,
     hIKplus, hIJ, hcontrolL, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
     hncL, hncKplus, hncJ, hestKplus, hestL, hfixedFine, hrcFine,
     haccFine, hradFine, horderFine, hfine, hfinalKplus, hfinalJ,
     hpastK, hpastH, hwinJ, hOldK, hOldH, hTailK, hTailH, hsame, ?_⟩
   intro T hbuffer hHT
-  dsimp only
   intro hbirth x hx
   refine ⟨IJ.restrict_isPrefixOf T, ?_⟩
   exact exists_spatialCanonicalWitness_on_buffered_same_tail_observation

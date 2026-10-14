@@ -534,8 +534,16 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
       one_pos hradial hcompact hupper Phi hPhi (fun n j _ => hderiv n j) hfinal
       (fun n j _ => hpinch n j) hpinchFinal hbuffer' V hVc
   obtain ⟨N, hN⟩ := eventually_atTop.mp hev
-  choose first hle Ψ hΨ hFv gflow S hsource _ _ _ hstart _ _ hS hzero hmetric hslabs hlast _
-    hcurv using fun j : ℕ => hN (j + N) (Nat.le_add_left N j)
+  choose first hle Ψ hΨ hFv gflow S hproperties using
+    fun j : ℕ => hN (j + N) (Nat.le_add_left N j)
+  have hsource (j : ℕ) := (hproperties j).1
+  have hstart (j : ℕ) := (hproperties j).2.2.2.2.1
+  have hS (j : ℕ) := (hproperties j).2.2.2.2.2.2.2.1
+  have hzero (j : ℕ) := (hproperties j).2.2.2.2.2.2.2.2.1
+  have hmetric (j : ℕ) := (hproperties j).2.2.2.2.2.2.2.2.2.1
+  have hslabs (j : ℕ) := (hproperties j).2.2.2.2.2.2.2.2.2.2.1
+  have hlast (j : ℕ) := (hproperties j).2.2.2.2.2.2.2.2.2.2.2.1
+  have hcurv (j : ℕ) := (hproperties j).2.2.2.2.2.2.2.2.2.2.2.2.2
   have hsh : StrictMono (fun j : ℕ => j + N) := fun a b h => Nat.add_lt_add_right h N
   let F₃ := F.compSubseq (fun j => j + N) hsh
   let M₃ := M.compSubseq (fun j => j + N) hsh
