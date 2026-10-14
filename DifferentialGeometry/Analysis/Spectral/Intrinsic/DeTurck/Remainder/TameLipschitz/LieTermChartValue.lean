@@ -5139,25 +5139,9 @@ theorem realizedDeTurckLie_covariantJet_symmAbsorbed_permutations
           DeTurckCoefficients.chartLieDeTurckComp (I := I)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s) =
       unitModel (I := I) (M := M) g₀ 2 Wbase x v := by
-    calc (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 1)) j *
-          deriv (fun s : ℝ =>
-            DeTurckCoefficients.chartLieDeTurckComp (I := I)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s)
-        = ∑ j : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 1)) j *
-              deriv (fun s : ℝ =>
-                DeTurckCoefficients.chartLieDeTurckComp (I := I)
-                  (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j (extChartAt I x x)) s :=
-          Finset.sum_comm
-      _ = ∑ j : Fin (Module.finrank ℝ E), ∑ i : Fin (Module.finrank ℝ E),
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 0)) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (v 1)) j *
-              unitModel (I := I) (M := M) g₀ 2 Wbase x
-                ![(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i, (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j] := by
-          refine Finset.sum_congr rfl (fun j _ => Finset.sum_congr rfl (fun i _ => ?_))
-          rw [hcomp i j]
-      _ = unitModel (I := I) (M := M) g₀ 2 Wbase x v :=
-          unitModel_basis_expand_two (I := I) (M := M) g₀ Wbase x v
+    rw [Finset.sum_comm]
+    simp_rw [hcomp]
+    exact unitModel_basis_expand_two (I := I) (M := M) g₀ Wbase x v
   rw [hexpand]
   have habs0 := symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 0 (T - T')
     (deTurckLieCoeffField (I := I) (M := M) g₀
@@ -5203,10 +5187,21 @@ theorem realizedDeTurckLie_covariantJet_covariant_identity
                 + operatorFieldApply (I := I) (M := M) g₀ 4 2 (Φ₂L s)
                   (iteratedCovGrad (I := I) g₀ 0 2 2 (T - T'))) x v := by
   classical
-  obtain ⟨_, _, _, hj0, hj1, hj2, hident⟩ :=
+  obtain ⟨σ'₀, σ'₁, σ'₂, hj0, hj1, hj2, hident⟩ :=
     realizedDeTurckLie_covariantJet_symmAbsorbed_permutations (I := I) g₀ g_bg T T'
       hδ_lt hδ hδ'_lt hδ'
-  exact ⟨_, _, _, hj0, hj1, hj2, hident⟩
+  exact ⟨(fun s => symmAbsorbedCoeff (I := I) (M := M) g₀ 0
+      (deTurckLieCoeffField (I := I) (M := M) g₀
+          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg
+        + lieCorrectionZeroField (I := I) (M := M) g₀
+          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) σ'₀),
+    (fun s => symmAbsorbedCoeff (I := I) (M := M) g₀ 1
+      (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
+        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) σ'₁),
+    (fun s => symmAbsorbedCoeff (I := I) (M := M) g₀ 2
+      (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀
+        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)) σ'₂),
+    hj0, hj1, hj2, hident⟩
 
 end
 

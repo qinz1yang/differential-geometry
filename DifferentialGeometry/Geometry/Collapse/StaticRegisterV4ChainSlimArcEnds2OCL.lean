@@ -52,9 +52,9 @@ theorem exists_freeEnd2_OCL (φ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
   have hmem : ∀ y, y ∈ φ '' U ↔ φ.symm y ∈ U := fun y => by
     constructor
     · rintro ⟨x, hx, rfl⟩
-      simpa using hx
+      simpa only [φ.symm_apply_apply] using hx
     · intro hy
-      exact ⟨φ.symm y, hy, by simp⟩
+      exact ⟨φ.symm y, hy, φ.apply_symm_apply y⟩
   refine ⟨⟨φ '' U, hnear⟩, ?_, ?_, ?_, ?_, ?_⟩
   · intro y _
     have : BoundarylessManifold W.model W.Carrier :=
@@ -76,20 +76,20 @@ theorem exists_freeEnd2_OCL (φ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
     constructor
     · rintro ⟨x, hx, rfl⟩
       have hx' : x ∈ {x | x ∈ U ∧ h x = 0} := hlev ▸ hx
-      exact ⟨⟨x, hx'.1, rfl⟩, by simpa using hx'.2⟩
+      exact ⟨⟨x, hx'.1, rfl⟩, by simpa only [Function.comp_apply, φ.symm_apply_apply] using hx'.2⟩
     · rintro ⟨hy, hy0⟩
       have hyU := (hmem y).1 hy
-      refine ⟨φ.symm y, hlev ▸ ⟨hyU, hy0⟩, by simp⟩
+      refine ⟨φ.symm y, hlev ▸ ⟨hyU, hy0⟩, φ.apply_symm_apply y⟩
   · ext y
     constructor
     · rintro ⟨⟨x, hxA, rfl⟩, hy⟩
-      have hxU : x ∈ U := by simpa using (hmem _).1 hy
+      have hxU : x ∈ U := by simpa only [φ.symm_apply_apply] using (hmem _).1 hy
       have : x ∈ {x | x ∈ U ∧ h x ≤ 0} := hside ▸ ⟨hxA, hxU⟩
-      exact ⟨hy, by simpa using this.2⟩
+      exact ⟨hy, by simpa only [Function.comp_apply, φ.symm_apply_apply] using this.2⟩
     · rintro ⟨hy, hy0⟩
       have hyU := (hmem y).1 hy
       have : φ.symm y ∈ A ∩ U := hside ▸ ⟨hyU, hy0⟩
-      exact ⟨⟨φ.symm y, this.1, by simp⟩, hy⟩
+      exact ⟨⟨φ.symm y, this.1, φ.apply_symm_apply y⟩, hy⟩
 
 end Free
 

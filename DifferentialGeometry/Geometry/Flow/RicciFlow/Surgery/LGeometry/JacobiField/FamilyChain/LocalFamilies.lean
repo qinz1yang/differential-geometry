@@ -187,91 +187,108 @@ theorem familyPiece_of_window {fst : Fin (H.eventCount + 1)} (hfst : first ≤ f
   have hε0 : 0 < ε := lt_min hδ hx0
   set e := min (min δ (w - v)) (min v ((T - v ^ 2 - H.time fst) / (4 * v))) / 2 with he
   have he0 : 0 < e := by
-    have : 0 < (T - v ^ 2 - H.time fst) / (4 * v) := div_pos (by linarith) (by positivity)
-    have h1 : 0 < min δ (w - v) := lt_min hδ (by linarith)
+    have : 0 < (T - v ^ 2 - H.time fst) / (4 * v) := div_pos (sub_pos.mpr hvf) (mul_pos (by norm_num) hv)
+    have h1 : 0 < min δ (w - v) := lt_min hδ (sub_pos.mpr hvw)
     have h2 : 0 < min v ((T - v ^ 2 - H.time fst) / (4 * v)) := lt_min hv this
-    positivity
+    exact half_pos (lt_min h1 h2)
   have heδ : e < δ := by
-    have := min_le_left (min δ (w - v)) (min v ((T - v ^ 2 - H.time fst) / (4 * v)))
-    have := min_le_left δ (w - v)
-    linarith
+    have hmin := (min_le_left (min δ (w - v))
+      (min v ((T - v ^ 2 - H.time fst) / (4 * v)))).trans (min_le_left δ (w - v))
+    linarith only [he, he0, hmin]
   have he2 : e ≤ δ / 2 := by
-    have := min_le_left (min δ (w - v)) (min v ((T - v ^ 2 - H.time fst) / (4 * v)))
-    have := min_le_left δ (w - v)
-    linarith
+    have hmin := (min_le_left (min δ (w - v))
+      (min v ((T - v ^ 2 - H.time fst) / (4 * v)))).trans (min_le_left δ (w - v))
+    linarith only [he, he0, hmin]
   have hew : e < w - v := by
-    have := min_le_left (min δ (w - v)) (min v ((T - v ^ 2 - H.time fst) / (4 * v)))
-    have := min_le_right δ (w - v)
-    linarith
+    have hmin := (min_le_left (min δ (w - v))
+      (min v ((T - v ^ 2 - H.time fst) / (4 * v)))).trans (min_le_right δ (w - v))
+    linarith only [he, he0, hmin]
   have hest : e ≤ min v ((T - v ^ 2 - H.time fst) / (4 * v)) := by
-    have := min_le_right (min δ (w - v)) (min v ((T - v ^ 2 - H.time fst) / (4 * v)))
-    have : 0 ≤ min v ((T - v ^ 2 - H.time fst) / (4 * v)) := (lt_min hv (div_pos (by linarith)
-      (by positivity))).le
-    linarith
+    have hmin := min_le_right (min δ (w - v))
+      (min v ((T - v ^ 2 - H.time fst) / (4 * v)))
+    have hnonneg : 0 ≤ min v ((T - v ^ 2 - H.time fst) / (4 * v)) :=
+      (lt_min hv (div_pos (sub_pos.mpr hvf) (mul_pos (by norm_num) hv))).le
+    linarith only [he, hmin, hnonneg]
   set a' := x - ε / 2 with ha'
   set b' := y + e with hb'
   have hεδ : ε ≤ δ := min_le_left _ _
   have hεx : ε ≤ x := min_le_right _ _
-  have ha'K : a' ∈ K := hIoo ⟨by linarith, by linarith⟩
-  have hb'K : b' ∈ K := hIoo ⟨by linarith, by linarith⟩
-  have ha'0 : 0 < a' := by linarith
+  have ha'K : a' ∈ K := hIoo ⟨by linarith only [ha', hεδ, hε0, hδ],
+    by linarith only [ha', hxy, hε0, hδ]⟩
+  have hb'K : b' ∈ K := hIoo ⟨by linarith only [hb', hxy, hδ, he0],
+    by linarith only [hb', heδ]⟩
+  have ha'0 : 0 < a' := by linarith only [ha', hεx, hx0]
   have hWa : W.a < a' := (hKW ha'K).1
   have hWb : b' < W.b := (hKW hb'K).2
-  have hab' : a' < b' := by linarith
+  have hab' : a' < b' := by linarith only [ha', hb', hxy, hε0, he0]
   have hTh : T ≤ H.horizon := (H.le_stageEndTime_of_mem_stageDomain hT).trans
     (H.stageEndTime_le_horizon last)
-  obtain ⟨lo', hlo'm, hfst'⟩ := exists_stage_of_le (b := b') hT hvf (by linarith) (by linarith) hv
+  obtain ⟨lo', hlo'm, hfst'⟩ := exists_stage_of_le (b := b') hT hvf
+    (by linarith only [hb', hx0, hxy, he0]) (by linarith only [hb', hyv, hest]) hv
   have hmem : T - a' ^ 2 ∈ Icc (0 : ℝ) H.horizon := by
     have hvT : 0 ≤ T - v ^ 2 := (H.time_nonneg fst).trans hvf.le
-    have : a' ^ 2 ≤ v ^ 2 := pow_le_pow_left₀ ha'0.le (by linarith) 2
-    constructor <;> nlinarith
+    have hpow : a' ^ 2 ≤ v ^ 2 :=
+      pow_le_pow_left₀ ha'0.le (by linarith only [ha', hε0, hxy, hyv]) 2
+    exact ⟨by linarith only [hvT, hpow], (sub_le_self _ (sq_nonneg a')).trans hTh⟩
   have hhi'm := H.activeStage_mem ⟨_, hmem⟩
   have hW0 := W.nonneg
-  have h1 : lo ≤ lo' := LWindowChain.le_of_mem_stageDomain' W.lower hlo'm (by nlinarith)
+  have hb'0 : 0 < b' := by linarith only [hb', hx0, hxy, he0]
+  have h1 : lo ≤ lo' := LWindowChain.le_of_mem_stageDomain' W.lower hlo'm
+    (sub_le_sub_left (pow_le_pow_left₀ hb'0.le hWb.le 2) T)
   have h2 : H.activeStage ⟨_, hmem⟩ ≤ hi :=
-    LWindowChain.le_of_mem_stageDomain' hhi'm W.upper (by nlinarith)
+    LWindowChain.le_of_mem_stageDomain' hhi'm W.upper
+      (sub_le_sub_left (pow_le_pow_left₀ W.nonneg hWa.le 2) T)
   have h3 : lo' ≤ H.activeStage ⟨_, hmem⟩ :=
-    LWindowChain.le_of_mem_stageDomain' hlo'm hhi'm (by nlinarith)
+    LWindowChain.le_of_mem_stageDomain' hlo'm hhi'm
+      (sub_le_sub_left (pow_le_pow_left₀ ha'0.le hab'.le 2) T)
   let W' := W.restrict h1 h2 h3 hWa.le hab' hWb.le hhi'm hlo'm
   set r := ε / 4 with hr
-  have hr0 : 0 < r := by positivity
-  have hsubK : Ioo (a' - r) (b' + r) ⊆ K := fun s hs => hIoo ⟨by linarith [hs.1], by
-    linarith [hs.2]⟩
+  have hr0 : 0 < r := div_pos hε0 (by norm_num)
+  have hsubK : Ioo (a' - r) (b' + r) ⊆ K := fun s hs => hIoo ⟨by linarith only [ha', hr, hεδ, hδ, hs.1],
+    by linarith only [hb', hr, he2, hεδ, hδ, hs.2]⟩
   have hβZ : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel ∞ (fun s => β (Z₀.1, s)) K :=
     hβ.comp (contMDiff_const.prodMk contMDiff_id).contMDiffOn fun s hs => ⟨hZ₀V, hs⟩
   obtain ⟨γ, hγ, hγeq⟩ := LWindowChain.exists_contMDiff_eqOn hab'.le hr0 (hβZ.mono hsubK)
   have hcont : ∀ s ∈ K, ContinuousAt (fun s => β (Z₀.1, s)) s := fun s hs =>
     (hβZ s hs).continuousWithinAt.continuousAt (hK.mem_nhds hs)
   refine ⟨lo', H.activeStage ⟨_, hmem⟩, hfst', h2.trans hhi, W', γ, V, K ∩ Ioo a' b', β, hγ,
-    ⟨a' - r / 2, b' + r / 2, by linarith, by linarith, ?_⟩,
-    Icc_subset_Icc (by change a' ≤ x; linarith) (by change y ≤ b'; linarith),
-    fun _ => by change a' < x; linarith, fun _ => by change y < b'; linarith, ?_, ?_, ?_, hV,
-    hZ₀V, hK.inter isOpen_Ioo, fun s hs => ⟨hsub hs, by linarith [hs.1], by linarith [hs.2]⟩,
+    ⟨a' - r / 2, b' + r / 2, by linarith only [ha', hε0, hr0],
+      by linarith only [hb', he0, hr0], ?_⟩,
+    Icc_subset_Icc (by change a' ≤ x; linarith only [ha', hε0])
+      (by change y ≤ b'; linarith only [hb', he0]),
+    fun _ => by change a' < x; linarith only [ha', hε0],
+    fun _ => by change y < b'; linarith only [hb', he0], ?_, ?_, ?_, hV,
+    hZ₀V, hK.inter isOpen_Ioo, fun s hs => ⟨hsub hs, by linarith only [ha', hε0, hs.1],
+      by linarith only [hb', he0, hs.2]⟩,
     fun s hs => hs.1.2, hβ.mono (prod_mono subset_rfl inter_subset_left),
-    fun Z hZ s hs => hgeo Z hZ s hs.1, fun s hs => (hγeq ⟨by linarith [hs.2.1],
-      by linarith [hs.2.2]⟩).symm, ⟨hVdom, fun Z hZ j s hs => ?_⟩, fun h => absurd h hx0.ne'⟩
+    fun Z hZ s hs => hgeo Z hZ s hs.1, fun s hs => (hγeq ⟨by linarith only [hr0, hs.2.1],
+      by linarith only [hr0, hs.2.2]⟩).symm, ⟨hVdom, fun Z hZ j s hs => ?_⟩, fun h => absurd h hx0.ne'⟩
   · have hg : IsLRegularizedGeodesicOn W.S T (fun s => β (Z₀.1, s))
         (Ioo (a' - r / 2) (b' + r / 2)) := fun s hs =>
-      hgeo Z₀.1 hZ₀V s (hsubK ⟨by linarith [hs.1], by linarith [hs.2]⟩)
+      hgeo Z₀.1 hZ₀V s (hsubK ⟨by linarith only [hr0, hs.1], by linarith only [hr0, hs.2]⟩)
     exact hg.congr_of_eventuallyEq fun s hs =>
       Filter.eventually_of_mem (isOpen_Ioo.mem_nhds hs) fun t ht => hγeq ht
   · intro j t ht
     have htab : t ∈ Icc a' b' := W'.piece_subset j ht
-    have htK : t ∈ K := hIoo ⟨by linarith [htab.1], by linarith [htab.2]⟩
-    have hγt : γ t = β (Z₀.1, t) := hγeq ⟨by linarith [htab.1], by linarith [htab.2]⟩
+    have htK : t ∈ K := hIoo ⟨by linarith only [ha', hεδ, hδ, htab.1],
+      by linarith only [hb', heδ, htab.2]⟩
+    have hγt : γ t = β (Z₀.1, t) := hγeq ⟨by linarith only [hr0, htab.1], by linarith only [hr0, htab.2]⟩
     change W.f ⟨j.val, h1.trans j.property.1, j.property.2.trans h2⟩ (γ t) = _
     rw [hγt]
     refine (historyLCurve_eq_of_family Z₀ hlo hhi W hK hcont (hrep Z₀.1 hZ₀V)
-      ⟨j.val, h1.trans j.property.1, j.property.2.trans h2⟩ htK (hKW htK) (by linarith [htab.2])
+      ⟨j.val, h1.trans j.property.1, j.property.2.trans h2⟩ htK (hKW htK) (by linarith only [htab.2, hb', hew, hyv])
       ⟨(regularizedStageStart_le_of_le W.nonneg hWa.le j.val).trans ht.1,
-        ht.2.trans (regularizedStageEnd_le_of_le (by linarith) hWb.le j.val)⟩).symm
+        ht.2.trans (regularizedStageEnd_le_of_le hb'0.le hWb.le j.val)⟩).symm
   · intro j hj
-    exact LWindowChain.le_of_mem_stageDomain' hlo'm hj (by nlinarith)
+    exact LWindowChain.le_of_mem_stageDomain' hlo'm hj
+      (sub_le_sub_left (pow_le_pow_left₀ (hx0.le.trans hxy.le)
+        (by linarith only [hb', he0]) 2) T)
   · intro j hj
-    exact LWindowChain.le_of_mem_stageDomain' hj hhi'm (by nlinarith)
+    exact LWindowChain.le_of_mem_stageDomain' hj hhi'm
+      (sub_le_sub_left (pow_le_pow_left₀ ha'0.le (by linarith only [ha', hε0]) 2) T)
   · exact hrep Z hZ ⟨j.val, h1.trans j.property.1, j.property.2.trans h2⟩ s ⟨hs.1.1,
       (regularizedStageStart_le_of_le W.nonneg hWa.le j.val).trans_lt hs.2.1,
-      hs.2.2.trans_le (regularizedStageEnd_le_of_le (by linarith) hWb.le j.val)⟩
+      hs.2.2.trans_le (regularizedStageEnd_le_of_le hb'0.le hWb.le j.val)⟩
 
 theorem exists_base_cover {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
     (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
@@ -289,23 +306,25 @@ theorem exists_base_cover {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
   have hyc : y < c₁ := (hO (right_mem_Icc.2 hxy.le)).2
   set e := min (c₁ - y) (min v ((T - v ^ 2 - H.time fst) / (4 * v))) / 2 with he
   have hst0 : 0 < min v ((T - v ^ 2 - H.time fst) / (4 * v)) :=
-    lt_min hv (div_pos (by linarith) (by positivity))
+    lt_min hv (div_pos (sub_pos.mpr hvf) (mul_pos (by norm_num) hv))
   have he0 : 0 < e := by
     have : 0 < min (c₁ - y) (min v ((T - v ^ 2 - H.time fst) / (4 * v))) :=
-      lt_min (by linarith) hst0
-    positivity
+      lt_min (sub_pos.mpr hyc) hst0
+    exact half_pos this
   have hec : e < c₁ - y := by
-    have := min_le_left (c₁ - y) (min v ((T - v ^ 2 - H.time fst) / (4 * v)))
-    linarith
+    have hmin := min_le_left (c₁ - y) (min v ((T - v ^ 2 - H.time fst) / (4 * v)))
+    linarith only [he, he0, hmin]
   have hest : e ≤ min v ((T - v ^ 2 - H.time fst) / (4 * v)) := by
-    have := min_le_right (c₁ - y) (min v ((T - v ^ 2 - H.time fst) / (4 * v)))
-    linarith
+    have hmin := min_le_right (c₁ - y) (min v ((T - v ^ 2 - H.time fst) / (4 * v)))
+    linarith only [he, hst0, hmin]
   set b' := y + e with hb'
-  have hb'0 : 0 < b' := by linarith
-  have hb'c : b' < c₁ := by linarith
-  obtain ⟨lo', hlo'm, hfst'⟩ := exists_stage_of_le (b := b') hT hvf hb'0.le (by linarith) hv
-  have h1 : lo₀ ≤ lo' := LWindowChain.le_of_mem_stageDomain' W₀.lower hlo'm (by nlinarith)
-  have h3 : lo' ≤ last := LWindowChain.le_of_mem_stageDomain' hlo'm hT (by nlinarith)
+  have hb'0 : 0 < b' := by linarith only [hb', hx0, hxy, he0]
+  have hb'c : b' < c₁ := by linarith only [hb', hec]
+  obtain ⟨lo', hlo'm, hfst'⟩ := exists_stage_of_le (b := b') hT hvf hb'0.le
+    (by linarith only [hb', hyv, hest]) hv
+  have h1 : lo₀ ≤ lo' := LWindowChain.le_of_mem_stageDomain' W₀.lower hlo'm
+    (sub_le_sub_left (pow_le_pow_left₀ hb'0.le (hb'c.trans hc₁b).le 2) T)
+  have h3 : lo' ≤ last := LWindowChain.le_of_mem_stageDomain' hlo'm hT (sub_le_self _ (sq_nonneg b'))
   let W' := W₀.restrict h1 le_rfl h3 ha₀.le hb'0 (hb'c.trans hc₁b).le (by simpa using hT) hlo'm
   obtain ⟨-, δ, hδ, -, -, -, hIoo⟩ := exists_bump_eq_one hK hb'0.le
     (fun s hs => hIccK ⟨hs.1, hs.2.trans (hb'c.trans hc₁b).le⟩)
@@ -314,26 +333,30 @@ theorem exists_base_cover {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
   obtain ⟨γ, hγ, hγeq⟩ := LWindowChain.exists_contMDiff_eqOn hb'0.le hδ (hβZ.mono hIoo)
   have hsub' : Icc (0 : ℝ) b' ⊆ Icc 0 c₁ := Icc_subset_Icc le_rfl hb'c.le
   refine ⟨lo', last, hfst', le_rfl, W', γ, V, K ∩ Ioo (0 - δ / 2) b', β₀, hγ,
-    ⟨0 - δ / 2, b' + δ / 2, by linarith, by linarith, ?_⟩,
-    Icc_subset_Icc (by change 0 ≤ x; linarith) (by change y ≤ b'; linarith),
-    fun h => by change 0 < x; exact h, fun _ => by change y < b'; linarith, ?_,
-    fun j hj => LWindowChain.le_of_mem_stageDomain' hlo'm hj (by nlinarith),
-    fun j hj => LWindowChain.le_of_mem_stageDomain' hj hT (by nlinarith), hV, hZ₀V,
+    ⟨0 - δ / 2, b' + δ / 2, by linarith only [hδ, hx0],
+      by linarith only [hb', he0, hδ], ?_⟩,
+    Icc_subset_Icc (by change 0 ≤ x; exact hx0)
+      (by change y ≤ b'; linarith only [hb', he0]),
+    fun h => by change 0 < x; exact h, fun _ => by change y < b'; linarith only [hb', he0], ?_,
+    fun j hj => LWindowChain.le_of_mem_stageDomain' hlo'm hj
+      (sub_le_sub_left (pow_le_pow_left₀ (hx0.trans hxy.le)
+        (by linarith only [hb', he0]) 2) T),
+    fun j hj => LWindowChain.le_of_mem_stageDomain' hj hT (sub_le_self _ (sq_nonneg x)), hV, hZ₀V,
     hK.inter isOpen_Ioo,
-    fun s hs => ⟨hIccK ⟨hx0.trans hs.1, hs.2.trans (by linarith [hb'c, hc₁b])⟩,
-      by linarith [hs.1], by linarith [hs.2]⟩,
+    fun s hs => ⟨hIccK ⟨hx0.trans hs.1, hs.2.trans (by linarith only [hb', he0, hb'c, hc₁b])⟩,
+      by linarith only [hx0, hδ, hs.1], by linarith only [hb', he0, hs.2]⟩,
     fun s hs => ⟨hs.2, hs.1.2.2⟩, hβ₀.mono (prod_mono subset_rfl inter_subset_left),
     fun Z hZ s hs => hgeo Z hZ s hs.1,
-    fun s hs => (hγeq ⟨by linarith [hs.2.1], by linarith [hs.2.2]⟩).symm, ⟨hVdom, ?_⟩,
+    fun s hs => (hγeq ⟨by linarith only [hδ, hs.2.1], by linarith only [hδ, hs.2.2]⟩).symm, ⟨hVdom, ?_⟩,
     fun _ => ⟨xb, L, hL, fun Z hZ s hs => hlreg Z hZ s hs.1⟩⟩
   · have hg : IsLRegularizedGeodesicOn W₀.S T (fun s => β₀ (Z₀.1, s))
         (Ioo (0 - δ / 2) (b' + δ / 2)) := fun s hs =>
-      hgeo Z₀.1 hZ₀V s (hIoo ⟨by linarith [hs.1], by linarith [hs.2]⟩)
+      hgeo Z₀.1 hZ₀V s (hIoo ⟨by linarith only [hδ, hs.1], by linarith only [hδ, hs.2]⟩)
     exact hg.congr_of_eventuallyEq fun s hs =>
       Filter.eventually_of_mem (isOpen_Ioo.mem_nhds hs) fun t ht => hγeq ht
   · intro j t ht
     have htab : t ∈ Icc (0 : ℝ) b' := W'.piece_subset j ht
-    have hγt : γ t = β₀ (Z₀.1, t) := hγeq ⟨by linarith [htab.1], by linarith [htab.2]⟩
+    have hγt : γ t = β₀ (Z₀.1, t) := hγeq ⟨by linarith only [hδ, htab.1], by linarith only [hδ, htab.2]⟩
     change W₀.f ⟨j.val, h1.trans j.property.1, j.property.2⟩ (γ t) = _
     rw [hγt]
     exact (hrep Z₀.1 hZ₀V ⟨j.val, hlo₀.trans (h1.trans j.property.1), j.property.2⟩

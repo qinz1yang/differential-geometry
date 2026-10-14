@@ -76,7 +76,7 @@ theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hwm1 : wm ≤ 1 := by
     have h1 : w' ≤ 2 / c₀ ^ 3 := hw'le.trans (min_le_left _ _)
     rw [le_div_iff₀ (by positivity)] at h1
-    rw [hwm]; linarith
+    rw [hwm]; linarith only [h1]
   have hBV : ENNReal.ofReal wm ≤ ballVolume H.metric y 4 := by
     rw [hwm, ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2)]
     exact ENNReal.div_le_of_le_mul' h2
@@ -88,7 +88,7 @@ theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h1 : w' ≤ 1 / (2 * C' + 1) := hw'le.trans (min_le_right _ _)
     rw [hu, ← one_div, le_div_iff₀ hw']
     rw [le_div_iff₀ (by positivity)] at h1
-    linarith
+    simpa only [mul_comm] using h1
   have hsplit : 1 / wm = (2 / c₀ ^ 3) * (u / Kc) * Kc := by
     rw [hwm, hu]; field_simp
   have hlogsplit : Real.log (1 / wm) =
@@ -98,15 +98,16 @@ theorem hpi07_thick_transfer_O27 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hlu : Real.log (u / Kc) ≤ u / Kc - 1 := Real.log_le_sub_one_of_pos (by positivity)
   have hCu : C₁ * (u / Kc) ≤ u / 2 := by
     rw [mul_div_assoc', div_le_div_iff₀ hKc0 (by norm_num)]
-    nlinarith
+    nlinarith only [hu0, hKc]
   have hfin : C₀ + C₁ * Real.log (1 / wm) < u := by
     rw [hlogsplit]
     have e1 : C₁ * Real.log (2 / c₀ ^ 3) ≤ C₁ * |Real.log (2 / c₀ ^ 3)| :=
       mul_le_mul_of_nonneg_left (le_abs_self _) hC₁
     have e2 : C₁ * Real.log Kc ≤ C₁ * |Real.log Kc| := mul_le_mul_of_nonneg_left (le_abs_self _) hC₁
     have e3 : C₁ * Real.log (u / Kc) ≤ C₁ * (u / Kc) := by
-      nlinarith [mul_le_mul_of_nonneg_left hlu hC₁]
-    nlinarith
+      exact (mul_le_mul_of_nonneg_left hlu hC₁).trans
+        (mul_le_mul_of_nonneg_left (sub_le_self _ zero_le_one) hC₁)
+    nlinarith only [e1, e2, e3, hCu, hu2, hC']
   change riemannianEDistOf H.metric H.basepoint y < ENNReal.ofReal u
   exact hd.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hu0).2 hfin)
 

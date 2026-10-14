@@ -160,7 +160,7 @@ theorem guard_cone_flow_exclusion_C11SP
       (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)))) := by
     intro n
     obtain ⟨h1, h2, _, h4⟩ := hN' n
-    have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) := by linarith
+    have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) := by linarith only [h1]
     have hsR := Real.sqrt_pos.mpr hRn
     have hdn : 0 < dist (xW' n : UniformSpace.Completion W) qW := by
       rcases (dist_nonneg (x := (xW' n : UniformSpace.Completion W)) (y := qW)).lt_or_eq
@@ -171,7 +171,7 @@ theorem guard_cone_flow_exclusion_C11SP
           dist (xW' n : UniformSpace.Completion W) qW ^ 2 at h2
         rw [← heq] at h2
         simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero] at h2
-        linarith
+        linarith only [hc, h2]
     have hcd : Real.sqrt c ≤ Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)) *
         dist (xW' n : UniformSpace.Completion W) qW := by
       rw [← Real.sqrt_sq hdn.le, ← Real.sqrt_mul hRn.le]
@@ -180,7 +180,7 @@ theorem guard_cone_flow_exclusion_C11SP
         dist (xW' n : UniformSpace.Completion W) qW / 2 := by
       rw [div_le_iff₀ hsR]
       have hR8 : R₀ ≤ Real.sqrt c / 8 := min_le_right _ _
-      nlinarith
+      linarith only [hR8, hcd]
     have hball : riemannianClosedBallOf (Pl.metric.restrictOpen W) (xW' n)
         (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M))) =
           Metric.closedBall (xW' n)
@@ -190,8 +190,8 @@ theorem guard_cone_flow_exclusion_C11SP
       rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture_C11SP hK hcover (xW' n) (by linarith)
-      (by linarith)
+    exact isCompact_closedBall_of_lt_dist_puncture_C11SP hK hcover (xW' n)
+      (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdelta])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
@@ -202,7 +202,7 @@ theorem guard_cone_flow_exclusion_C11SP
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
   let S : SolutionOn (I := ThreeModel) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (by linarith)) := { base.metric := g }
+      (RealTimeInterval.closed (-tau) 0 (by linarith only [htau])) := { base.metric := g }
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
@@ -227,10 +227,11 @@ theorem guard_cone_flow_exclusion_C11SP
       A₂ n ≤ 2 * metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by
     filter_upwards [hratio.eventually (Ioo_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1)
       (by norm_num : (1 : ℝ) < 2))] with n hn
-    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by linarith [(hN' (j n)).1]
+    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by
+      linarith only [(hN' (j n)).1]
     have hl := (lt_div_iff₀ hRpos).mp hn.1
     have hu := (div_lt_iff₀ hRpos).mp hn.2
-    exact ⟨by linarith, hu.le⟩
+    exact ⟨by linarith only [hl], hu.le⟩
   have hAtop : Tendsto A₂ atTop atTop :=
     tendsto_atTop_mono' atTop (hcmp.mono fun _ h => h.1)
       (hRj.atTop_div_const (by norm_num : (0 : ℝ) < 2))
@@ -286,15 +287,15 @@ theorem guard_cone_flow_exclusion_C11SP
     · have hlow : c / 2 ≤ (Real.sqrt (A₂ n) * d) ^ 2 := by
         rw [hsq]
         have := mul_le_mul_of_nonneg_right hn.1 (sq_nonneg d)
-        nlinarith
+        linarith only [h2, this]
       calc Real.sqrt (c / 2) ≤ Real.sqrt ((Real.sqrt (A₂ n) * d) ^ 2) := Real.sqrt_le_sqrt hlow
         _ = Real.sqrt (A₂ n) * d := Real.sqrt_sq hz
     · have hup : (Real.sqrt (A₂ n) * d) ^ 2 ≤ max 1 (2 * B) := by
         rw [hsq]
         have := mul_le_mul_of_nonneg_right hn.2 (sq_nonneg d)
-        exact (by nlinarith : A₂ n * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
+        exact (by linarith only [h3, this] : A₂ n * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
       have := Real.le_sqrt_of_sq_le hup
-      linarith
+      linarith only [this]
   · filter_upwards [hcap] with n hn
     rw [← hballH n, ← hballP]
     exact hn.2

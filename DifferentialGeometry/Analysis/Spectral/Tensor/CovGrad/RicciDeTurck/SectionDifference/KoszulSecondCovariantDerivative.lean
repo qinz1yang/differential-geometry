@@ -976,6 +976,13 @@ private lemma covGradEval_mdifferentiableAt
   rw [hfun] at hscalar
   exact hscalar
 
+private lemma koszulSecondCovGrad_algebra
+    (p q r a b c d e f g h i : ℝ) :
+    (1 / 2 : ℝ) * ((p + a + b + c) + (q + d + e + f) - (r + g + h + i))
+        - (1 / 2 : ℝ) * (c + f - g) =
+      (1 / 2 : ℝ) * (p + q - r) + (1 / 2 : ℝ) * (a + b + d + e - h - i) := by
+  ring
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
     (g₀ g₁ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
@@ -1126,7 +1133,7 @@ theorem koszulCovGradCovec_covDeriv_eq_secondCovGrad
   have ht3 : (Fin.cons (X x) (Fin.cons ζ (Fin.cons (Z x) ![Y x])) : Fin 4 → TangentSpace I x) =
       ![X x, ζ, Z x, Y x] := by funext k; fin_cases k <;> rfl
   rw [ht1, ht2, ht3]
-  ring
+  exact koszulSecondCovGrad_algebra _ _ _ _ _ _ _ _ _ _ _ _
 
 end TensorSpectral
 end Parabolic

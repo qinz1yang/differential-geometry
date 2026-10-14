@@ -582,6 +582,44 @@ theorem pieceAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ
   rw [hdef, riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 2 _ ρ n x]
   exact hfold
 
+private lemma l1SixTermBound {α : Type*} [Add α] [Sub α]
+    (F : α → ℝ)
+    (hadd : ∀ X Y, F (X + Y) ≤ 2 * F X + 2 * F Y)
+    (hsub : ∀ X Y, F (X - Y) ≤ 2 * F X + 2 * F Y)
+    (b : ℝ) (X1 X2 X3 X4 X5 X6 : α)
+    (h1 : F X1 ≤ b) (h2 : F X2 ≤ b) (h3 : F X3 ≤ b)
+    (h4 : F X4 ≤ b) (h5 : F X5 ≤ b) (h6 : F X6 ≤ b) :
+    F (X1 + X2 - X3 - X4 - X5 - X6) ≤ 94 * b := by
+  have h12 : F (X1 + X2) ≤ 4 * b := by
+    have h := hadd X1 X2
+    linarith only [h, h1, h2]
+  have h123 : F (X1 + X2 - X3) ≤ 10 * b := by
+    have h := hsub (X1 + X2) X3
+    linarith only [h, h12, h3]
+  have h1234 : F (X1 + X2 - X3 - X4) ≤ 22 * b := by
+    have h := hsub (X1 + X2 - X3) X4
+    linarith only [h, h123, h4]
+  have h12345 : F (X1 + X2 - X3 - X4 - X5) ≤ 46 * b := by
+    have h := hsub (X1 + X2 - X3 - X4) X5
+    linarith only [h, h1234, h5]
+  have h := hsub (X1 + X2 - X3 - X4 - X5) X6
+  linarith only [h, h12345, h6]
+
+private lemma l1FourGroupBound {α : Type*} [Add α]
+    (F : α → ℝ)
+    (hadd : ∀ X Y, F (X + Y) ≤ 2 * F X + 2 * F Y)
+    (b : ℝ) (A B C D : α)
+    (hA : F A ≤ b) (hB : F B ≤ 94 * b) (hC : F C ≤ 94 * b)
+    (hD : F D ≤ b) : F (A + B + C + D) ≤ 1138 * b := by
+  have hAB : F (A + B) ≤ 190 * b := by
+    have h := hadd A B
+    linarith only [h, hA, hB]
+  have hABC : F (A + B + C) ≤ 568 * b := by
+    have h := hadd (A + B) C
+    linarith only [h, hAB, hC]
+  have h := hadd (A + B + C) D
+  linarith only [h, hABC, hD]
+
 theorem lieA1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} :
@@ -751,25 +789,17 @@ theorem lieA1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannian
   have hC5b : F C5 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
   have hC6b : F C6 ≤ Kpc n * bW := hpiece _ _ _ hΨcd
   have hDb : F D ≤ Kpc n * bW := hpiece _ _ _ hΨcd
-  have e1 := hFadd B1 B2
-  have e2 := hFsub (B1 + B2) B3
-  have e3 := hFsub (B1 + B2 - B3) B4
-  have e4 := hFsub (B1 + B2 - B3 - B4) B5
-  have e5 := hFsub (B1 + B2 - B3 - B4 - B5) B6
-  have f1 := hFadd C1 C2
-  have f2 := hFsub (C1 + C2) C3
-  have f3 := hFsub (C1 + C2 - C3) C4
-  have f4 := hFsub (C1 + C2 - C3 - C4) C5
-  have f5 := hFsub (C1 + C2 - C3 - C4 - C5) C6
-  have g1 := hFadd A (B1 + B2 - B3 - B4 - B5 - B6)
-  have g2 := hFadd (A + (B1 + B2 - B3 - B4 - B5 - B6))
-    (C1 + C2 - C3 - C4 - C5 - C6)
-  have g3 := hFadd (A + (B1 + B2 - B3 - B4 - B5 - B6) +
-    (C1 + C2 - C3 - C4 - C5 - C6)) D
+  have hBsum : F (B1 + B2 - B3 - B4 - B5 - B6) ≤ 94 * (Kpc n * bW) :=
+    l1SixTermBound F hFadd hFsub (Kpc n * bW) B1 B2 B3 B4 B5 B6
+      hB1b hB2b hB3b hB4b hB5b hB6b
+  have hCsum : F (C1 + C2 - C3 - C4 - C5 - C6) ≤ 94 * (Kpc n * bW) :=
+    l1SixTermBound F hFadd hFsub (Kpc n * bW) C1 C2 C3 C4 C5 C6
+      hC1b hC2b hC3b hC4b hC5b hC6b
   have hsum : F (A + (B1 + B2 - B3 - B4 - B5 - B6) +
-      (C1 + C2 - C3 - C4 - C5 - C6) + D) ≤ 1138 * (Kpc n * bW) := by
-    linarith [hAb, hB1b, hB2b, hB3b, hB4b, hB5b, hB6b,
-      hC1b, hC2b, hC3b, hC4b, hC5b, hC6b, hDb]
+      (C1 + C2 - C3 - C4 - C5 - C6) + D) ≤ 1138 * (Kpc n * bW) :=
+    l1FourGroupBound F hFadd (Kpc n * bW) A
+      (B1 + B2 - B3 - B4 - B5 - B6) (C1 + C2 - C3 - C4 - C5 - C6) D
+      hAb hBsum hCsum hDb
   have hexp : deTurckLieFirstOrderCoeff (I := I) (M := M) g₀ g₁ g_bg =
       A + (B1 + B2 - B3 - B4 - B5 - B6) + (C1 + C2 - C3 - C4 - C5 - C6) + D :=
     deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (I := I) (M := M) g₀ g₁ g_bg

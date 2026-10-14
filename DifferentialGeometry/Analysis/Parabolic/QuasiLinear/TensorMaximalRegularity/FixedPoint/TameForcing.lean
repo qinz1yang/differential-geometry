@@ -547,7 +547,8 @@ theorem partial_solution_tame
           ‖gforce‖ ≤ R / 4 := by
   classical
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
-  have ha12 : (a : ℝ) + 1 ≤ (a : ℝ) + 2 := by linarith
+  have ha12 : (a : ℝ) + 1 ≤ (a : ℝ) + 2 :=
+    add_le_add (le_refl (a : ℝ)) (by norm_num : (1 : ℝ) ≤ 2)
   let J := tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
     ha12
   let hz := zero_mem_lowerState (I := I) (M := M) g₀ a hR.le
@@ -559,10 +560,10 @@ theorem partial_solution_tame
     exact hu
   set ρ : ℝ := R / 4 with hρdef
   have hρ : 0 < ρ := by rw [hρdef]; positivity
-  have h2ρR : 2 * ρ ≤ R := by rw [hρdef]; nlinarith [hR]
+  have h2ρR : 2 * ρ ≤ R := by rw [hρdef]; linarith only [hR]
   set T₀ : ℝ := min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
     ((ρ / (2 * (D + 1))) ^ 2)) with hT₀def
-  have hD1 : 0 < D + 1 := by linarith
+  have hD1 : 0 < D + 1 := by linarith only [hD]
   have hT₀ : 0 < T₀ := by
     refine lt_min one_pos (lt_min (by positivity) ?_)
     positivity
@@ -574,14 +575,12 @@ theorem partial_solution_tame
     le_trans hTT₀ (le_trans (min_le_right _ _) (min_le_left _ _))
   have hTstay : T ≤ (ρ / (2 * (D + 1))) ^ 2 :=
     le_trans hTT₀ (le_trans (min_le_right _ _) (min_le_right _ _))
-  have h1T : (1 : ℝ) + T ≤ 2 := by linarith
+  have h1T : (1 : ℝ) + T ≤ 2 := by linarith only [hT1]
   have hsqrt1T : Real.sqrt (1 + T) ≤ 2 := by
-    have hsq : Real.sqrt (1 + T) ≤ 1 + T := by
-      calc
-        Real.sqrt (1 + T) ≤ Real.sqrt ((1 + T) ^ 2) :=
-          Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (1 + T)])
-        _ = 1 + T := Real.sqrt_sq (by linarith)
-    linarith
+    calc
+      Real.sqrt (1 + T) ≤ Real.sqrt 4 :=
+        Real.sqrt_le_sqrt (h1T.trans (by norm_num))
+      _ = 2 := by norm_num
   set Λ : ℝ :=
       (A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
         2 * (C : ℝ) * ρ * Real.sqrt (1 + T) * (1 + T) with hΛdef
@@ -609,11 +608,10 @@ theorem partial_solution_tame
         field_simp
         ring
       _ ≤ 1 / 4 := by
-        have hfrac : (B : ℝ) / ((B : ℝ) + 1) ≤ 1 := by
-          rw [div_le_one (by positivity)]
-          linarith [B.coe_nonneg]
-        nlinarith [hfrac,
-          div_nonneg B.coe_nonneg (by positivity : (0 : ℝ) ≤ (B : ℝ) + 1)]
+        have hfrac : (B : ℝ) / ((B : ℝ) + 1) ≤ 1 :=
+          (div_le_one (by positivity)).2 (le_add_of_nonneg_right zero_le_one)
+        simpa only [one_mul] using
+          mul_le_mul_of_nonneg_right hfrac (by norm_num : (0 : ℝ) ≤ 1 / 4)
   have harm3 :
       2 * (C : ℝ) * ρ * Real.sqrt (1 + T) * (1 + T) ≤ 1 / 8 := by
     calc
@@ -623,8 +621,10 @@ theorem partial_solution_tame
       _ = 2 * ((C : ℝ) * R) := by rw [hρdef]; ring
       _ ≤ 2 * (1 / 16 : ℝ) := mul_le_mul_of_nonneg_left hsmallC (by positivity)
       _ = 1 / 8 := by norm_num
-  have hΛle : Λ ≤ 1 / 2 := by rw [hΛdef]; linarith
-  have hΛlt : Λ < 1 := by linarith
+  have hΛle : Λ ≤ 1 / 2 := by
+    rw [hΛdef]
+    linarith only [harm1, harm2, harm3]
+  have hΛlt : Λ < 1 := lt_of_le_of_lt hΛle (by norm_num)
   set z₀ : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := 0 with hz₀
   set ρt := recenteredBallRetraction z₀ ρ with hρtdef
   have hρt_mem : ∀ F, ρt F ∈ Metric.closedBall z₀ ρ := fun F =>
@@ -696,7 +696,7 @@ theorem partial_solution_tame
             norm_maximalRegularityDuhamelSolutionField_zero_le (I := I) (M := M) (g₀ := g₀)
               hT (ρt G)
         _ ≤ (1 + T) * ρ :=
-          mul_le_mul_of_nonneg_left (hρt_norm G) (by linarith)
+          mul_le_mul_of_nonneg_left (hρt_norm G) (add_nonneg zero_le_one hT.le)
     have hfield_sub : field F - field F' =
         maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
           (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
@@ -806,7 +806,9 @@ theorem partial_solution_tame
               (by simpa only [S] using htpoint)
               (mul_nonneg C.coe_nonneg (by positivity))
           _ = ((C : ℝ) * S) * ‖field F t‖ +
-                ((C : ℝ) * S) * ‖field F' t‖ := by ring
+                ((C : ℝ) * S) * ‖field F' t‖ := by
+            rw [mul_add, add_mul]
+            ac_rfl
       calc
         ‖Nfun u - Nfun u'‖ ≤
             ((A : ℝ) * R * ‖(field F - field F') t‖ +
@@ -825,9 +827,7 @@ theorem partial_solution_tame
                   (field F - field F')) t‖) +
               (((C : ℝ) * S) * ‖field F t‖ +
                 ((C : ℝ) * S) * ‖field F' t‖) :=
-          by
-            apply add_le_add_right
-            exact hthird
+          add_le_add le_rfl hthird
         _ = (A : ℝ) * R * ‖(field F - field F') t‖ +
               (B : ℝ) *
                 ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
@@ -925,7 +925,7 @@ theorem partial_solution_tame
       Real.sqrt T * D ≤ (ρ / (2 * (D + 1))) * D :=
         mul_le_mul_of_nonneg_right hsqrtTstay hD
       _ ≤ (ρ / (2 * (D + 1))) * (D + 1) :=
-        mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+        mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) (by positivity)
       _ = ρ / 2 := by field_simp
   have hΨ0' : ‖Ψ z₀‖ ≤ ρ / 2 :=
     hΨ0.trans ((mul_le_mul_of_nonneg_left hzero (Real.sqrt_nonneg T)).trans hsqrtTD)
@@ -1025,7 +1025,8 @@ theorem tameMap_dist_le
       ((A : ℝ) * R * (1 + T) + (B : ℝ) * (2 * Real.sqrt T) +
           2 * (C : ℝ) * ρ * Real.sqrt (1 + T) * (1 + T)) * ‖F - F'‖ := by
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
-  have ha12 : (a : ℝ) + 1 ≤ (a : ℝ) + 2 := by linarith
+  have ha12 : (a : ℝ) + 1 ≤ (a : ℝ) + 2 :=
+    add_le_add (le_refl (a : ℝ)) (by norm_num : (1 : ℝ) ≤ 2)
   set hz := zero_mem_lowerState (I := I) (M := M) g₀ a hR with hzdef
   set fld : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T →
       timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) T :=
@@ -1053,7 +1054,7 @@ theorem tameMap_dist_le
     calc
       ‖fld G‖ ≤ (1 + T) * ‖G‖ :=
         norm_maximalRegularityDuhamelSolutionField_zero_le (I := I) (M := M) (g₀ := g₀) hT G
-      _ ≤ (1 + T) * ρ := mul_le_mul_of_nonneg_left hG (by linarith)
+      _ ≤ (1 + T) * ρ := mul_le_mul_of_nonneg_left hG (add_nonneg zero_le_one hT.le)
   have hfield_sub : fld F - fld F' = fld (F - F') := by
     rw [hflddef]
     dsimp only
@@ -1142,7 +1143,9 @@ theorem tameMap_dist_le
             (C : ℝ) * (‖fld F t‖ + ‖fld F' t‖) * Sq :=
           mul_le_mul_of_nonneg_left (by simpa only [hSqdef] using htpoint)
             (mul_nonneg C.coe_nonneg (by positivity))
-        _ = ((C : ℝ) * Sq) * ‖fld F t‖ + ((C : ℝ) * Sq) * ‖fld F' t‖ := by ring
+        _ = ((C : ℝ) * Sq) * ‖fld F t‖ + ((C : ℝ) * Sq) * ‖fld F' t‖ := by
+          rw [mul_add, add_mul]
+          ac_rfl
     calc
       ‖Nfun u - Nfun u'‖ ≤
           ((A : ℝ) * R * ‖(fld F - fld F') t‖ +
@@ -1157,7 +1160,7 @@ theorem tameMap_dist_le
               ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
                 ha12 (fld F - fld F')) t‖) +
             (((C : ℝ) * Sq) * ‖fld F t‖ + ((C : ℝ) * Sq) * ‖fld F' t‖) :=
-        add_le_add_right hthird _
+        add_le_add le_rfl hthird
       _ = (A : ℝ) * R * ‖(fld F - fld F') t‖ +
             (B : ℝ) *
               ‖(timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)

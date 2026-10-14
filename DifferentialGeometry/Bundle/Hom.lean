@@ -604,10 +604,15 @@ theorem ContMDiffWithinAt.clm_bundle_eval
       (fun p => (⟨b p, ContinuousLinearMap.apply 𝕜 (U₂ (b p)) (σ p)⟩ :
         TotalSpace ((F₁ →L[𝕜] F₂) →L[𝕜] F₂)
           (fun x => (U₁ x →L[𝕜] U₂ x) →L[𝕜] U₂ x))) s p₀ := by
-  have hb := ((contMDiffWithinAt_totalSpace (F := F₁)).mp hσ).1
-  have hi := hb.clm_bundle_id (F₁ := F₁ →L[𝕜] F₂) (U₁ := fun x => U₁ x →L[𝕜] U₂ x)
-  have hf := hi.clm_bundle_flip (F₁ := F₁ →L[𝕜] F₂) (F₂ := F₁) (F₃ := F₂)
+  have hb : ContMDiffWithinAt J I n b s p₀ :=
+    ((contMDiffWithinAt_totalSpace (F := F₁)).mp hσ).1
+  have hi := ContMDiffWithinAt.clm_bundle_id
+    (F₁ := F₁ →L[𝕜] F₂) (U₁ := fun x => U₁ x →L[𝕜] U₂ x)
+    (b := b) hb
+  have hf := ContMDiffWithinAt.clm_bundle_flip
+    (F₁ := F₁ →L[𝕜] F₂) (F₂ := F₁) (F₃ := F₂)
     (U₁ := fun x => U₁ x →L[𝕜] U₂ x) (U₂ := U₁) (U₃ := U₂)
+    (b := b) (φ := fun p => ContinuousLinearMap.id 𝕜 (U₁ (b p) →L[𝕜] U₂ (b p))) hi
   exact hf.clm_bundle_apply (F₁ := F₁) (F₂ := (F₁ →L[𝕜] F₂) →L[𝕜] F₂)
     (E₁ := U₁) (E₂ := fun x => (U₁ x →L[𝕜] U₂ x) →L[𝕜] U₂ x) hσ
 
@@ -649,10 +654,15 @@ theorem MDifferentiableWithinAt.clm_bundle_eval
       (fun p => (⟨b p, ContinuousLinearMap.apply 𝕜 (U₂ (b p)) (σ p)⟩ :
         TotalSpace ((F₁ →L[𝕜] F₂) →L[𝕜] F₂)
           (fun x => (U₁ x →L[𝕜] U₂ x) →L[𝕜] U₂ x))) s p₀ := by
-  have hb := ((mdifferentiableWithinAt_totalSpace (F := F₁) I _).mp hσ).1
-  have hi := hb.clm_bundle_id (F₁ := F₁ →L[𝕜] F₂) (U₁ := fun x => U₁ x →L[𝕜] U₂ x)
-  have hf := hi.clm_bundle_flip (F₁ := F₁ →L[𝕜] F₂) (F₂ := F₁) (F₃ := F₂)
+  have hb : MDifferentiableWithinAt J I b s p₀ :=
+    ((mdifferentiableWithinAt_totalSpace (F := F₁) I _).mp hσ).1
+  have hi := MDifferentiableWithinAt.clm_bundle_id
+    (F₁ := F₁ →L[𝕜] F₂) (U₁ := fun x => U₁ x →L[𝕜] U₂ x)
+    (b := b) hb
+  have hf := MDifferentiableWithinAt.clm_bundle_flip
+    (F₁ := F₁ →L[𝕜] F₂) (F₂ := F₁) (F₃ := F₂)
     (U₁ := fun x => U₁ x →L[𝕜] U₂ x) (U₂ := U₁) (U₃ := U₂)
+    (b := b) (φ := fun p => ContinuousLinearMap.id 𝕜 (U₁ (b p) →L[𝕜] U₂ (b p))) hi
   exact hf.clm_bundle_apply (F₁ := F₁) (F₂ := (F₁ →L[𝕜] F₂) →L[𝕜] F₂)
     (E₁ := U₁) (E₂ := fun x => (U₁ x →L[𝕜] U₂ x) →L[𝕜] U₂ x) hσ
 

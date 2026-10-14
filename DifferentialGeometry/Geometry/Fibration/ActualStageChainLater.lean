@@ -328,8 +328,13 @@ def finalBase_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
 theorem finalBase_inter_circle_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     C.finalBase_BAS 0 ∩ markedCondition_BPRE (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1 =
-      C.Θ_BAS 0 '' C.circlePatch_BAS j :=
-  theta_image_inter_marked_BPRE (C.slot 0).zeroSet (gafCircleVector P) (gafCircleMarker P)
+      C.Θ_BAS 0 '' C.circlePatch_BAS j := by
+  change C.Θ_BAS 0 '' (⋃ k, markedPatch_BPRE (C.slot 0).zeroSet
+      (gafCircleVector P k) (gafCircleMarker P k) (ρ k.1) 1) ∩
+      markedCondition_BPRE (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1 =
+    C.Θ_BAS 0 '' markedPatch_BPRE (C.slot 0).zeroSet
+      (gafCircleVector P j) (gafCircleMarker P j) (ρ j.1) 1
+  exact theta_image_inter_marked_BPRE (C.slot 0).zeroSet (gafCircleVector P) (gafCircleMarker P)
     (fun k => ρ k.1) (fun _ => 1) (C.Θ_BAS 0)
     (fun k w _ => C.theta_retains_circle_BAS k w) j
 
@@ -338,8 +343,16 @@ theorem finalBase_inter_edge_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (j : P.edge.finite_centres.toFinset) :
     C.finalBase_BAS 1 ∩ markedCondition_BPRE (axisCoordCLM_BAS.comp (gafEdgeVector
         P.toLocalChartFamily P.zero j)) (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ =
-      C.Θ_BAS 1 '' C.edgePatch_BAS j :=
-  theta_image_inter_marked_BPRE (C.slot 1).zeroSet
+      C.Θ_BAS 1 '' C.edgePatch_BAS j := by
+  change C.Θ_BAS 1 '' (⋃ k, markedPatch_BPRE (C.slot 1).zeroSet
+      (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero k))
+      (gafEdgeMarker P.toLocalChartFamily P.zero k) (ρ k.1) Δ) ∩
+      markedCondition_BPRE (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+        (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ =
+    C.Θ_BAS 1 '' markedPatch_BPRE (C.slot 1).zeroSet
+      (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+      (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ
+  exact theta_image_inter_marked_BPRE (C.slot 1).zeroSet
     (fun k => axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero k))
     (gafEdgeMarker P.toLocalChartFamily P.zero) (fun k => ρ k.1) (fun _ => Δ) (C.Θ_BAS 1)
     (fun k w _ => ⟨by rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,

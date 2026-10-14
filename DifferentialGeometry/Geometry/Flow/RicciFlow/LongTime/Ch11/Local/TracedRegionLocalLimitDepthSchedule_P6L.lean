@@ -536,9 +536,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     filter_upwards [hsurv k] with n hn s hs x
     exact ObservedHistory.metricScalarAt_le_of_curvDerivNormSq_zero_le (h k n s) x
       (hn.2.2.2.1 s hs x)
-  obtain ⟨f, hf, P, F, hCd, hPc, hconn, hballF, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, hG,
-    hGcompat, ψ, hψ, hconv⟩ :=
-    exists_pointed_local_flow_limits_of_local_solutions X hcompact hvolX τ
+  have hlimits := exists_pointed_local_flow_limits_of_local_solutions X hcompact hvolX τ
       (fun k => ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k) hc hcτ W h hball hsolτ hzero hjets
       hcompat
   -- 局部化：输出 `hnc`（block 与 `hncW`）由 trace-local κ 给出（P6B M8 单步）
@@ -576,8 +574,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
           Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
             (riemannianBallOf (h k n σ) z r) :=
     fun k σ hσ _ => (hncB k).mono fun _ hn => hn σ hσ
-  refine ⟨W, h, fun k => ?_, hlipW, hscalW, hlowW, hpinchW, hncW, f, hf, P, F, hCd, hPc, hconn,
-    hballF, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, hG, hGcompat, ψ, hψ, hconv⟩
+  refine ⟨W, h, fun k => ?_, hlipW, hscalW, hlowW, hpinchW, hncW, hlimits⟩
   filter_upwards [hsurv k, hncB k] with n hn hnc
   exact ⟨hWset k n hn, hn.2.1 (τ k) (hτ k).le le_rfl, fun s hs hdom => hn.2.2.2.2.1 s hs hdom,
     hn.2.2.2.2.2, hnc⟩

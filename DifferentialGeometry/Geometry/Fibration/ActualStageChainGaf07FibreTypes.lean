@@ -202,8 +202,8 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
   set cc := P.slim.centre i.1 hj with hcc
   have hri := hρ i.1
   obtain ⟨-, hΔ1, -⟩ := C.std
-  have hΔ0 : (0 : ℝ) < Δ := by linarith
-  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
+  have hΔ0 : (0 : ℝ) < Δ := by linarith only [hΔ1]
+  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ1]
   obtain ⟨H, hH0, hH, hgauge⟩ := C.gaf07_slim_gauge_GAFC hc
   have hgsm := (C.gaf07_slim_smooth_GAFC i).2
   set Yi := gaf07SlimY_GAFC P i with hYi
@@ -218,17 +218,17 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
     refine ⟨?_, hη⟩
     rw [inv_mul_lt_iff₀ hri] at hx
     change dist x i.1 < 1000000 * Δ * ρ i.1
-    linarith
+    linarith only [hx]
   have hYmem' : ∀ x ∈ gaf07SlimY_GAFC P i, (ρ i.1)⁻¹ * dist x i.1 < 10 ^ 6 * Δ := by
     intro x hx
     have hx' : dist x i.1 < 1000000 * Δ * ρ i.1 := hx.1
     rw [inv_mul_lt_iff₀ hri]
-    linarith
+    linarith only [hx']
   have hYball : ∀ x ∈ gaf07SlimY_GAFC P i, x ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) :=
     fun x hx => hball ▸ hx.1
   have hcoordsm := cc.contMDiffOn_coord
   set ηc := cc.coord with hηc
-  have hr : 5 * (10 ^ 5 * Δ) ≤ 905 * 10 ^ 3 * Δ := by nlinarith
+  have hr : 5 * (10 ^ 5 * Δ) ≤ 905 * 10 ^ 3 * Δ := by nlinarith only [hΔ0]
   have key0 := cc.gaf07_slim_fibre_standard_type_SSTD hK hΔ1 oM hr
   have hηd : ∀ y ∈ Yi, MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ηc y := fun y hy =>
     ((hcoordsm.contMDiffAt (isOpen_ball.mem_nhds (hball ▸ hy.1))).mdifferentiableAt (by simp))
@@ -252,7 +252,7 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
   let kR : CompleteSpace X :=
     (mX.rescale_completeSpace_iff (ρ i.1)⁻¹ (inv_pos.mpr hri)).mpr hMc
   have hcoordeq : ηc = P'.coord := rfl
-  let a' : lineBallOpens (5 * (10 ^ 5 * Δ)) := ⟨a, mem_lineBallOpens_iff.mpr (by linarith)⟩
+  let a' : lineBallOpens (5 * (10 ^ 5 * Δ)) := ⟨a, mem_lineBallOpens_iff.mpr (by linarith only [ha, hΔ0])⟩
   have hSl : ∀ y : realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
       P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ)), y.1 ∈ Yi := by
     intro y
@@ -272,7 +272,7 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
   have hh : ContMDiff (𝓘(ℝ, E3).prod 𝓘(ℝ)) 𝓘(ℝ, ℝ) ∞ h := contMDiff_straightLine hηS hgS
   have h0 : ∀ y, h (y, 0) = P'.coord y.1 := fun y => by
     simp only [h, sub_zero, one_smul, zero_smul, add_zero]
-  have hcK : H * (4 / 3) < 1 := by linarith
+  have hcK : H * (4 / 3) < 1 := by linarith only [hH]
   have hDS : ∀ (y : realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
       P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ))) (v : E3),
       ‖(show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) gi y.1) v -
@@ -307,13 +307,13 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
         |P'.coord y.1| ≤ 401 / 100 * (10 ^ 5 * Δ)} := by
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
     convert P'.toSlimChart.isCompact_closedSlab_FPRE (a := 401 / 100 * (10 ^ 5 * Δ))
-      (by nlinarith) using 1
+      (by nlinarith only [hΔ0]) using 1
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
       exact ⟨(mem_realSlabOpens_iff.mp y.2).1, hy⟩
     · rintro ⟨hx, hxa⟩
-      exact ⟨⟨x, mem_realSlabOpens_iff.mpr ⟨hx, by nlinarith⟩⟩, hxa, rfl⟩
+      exact ⟨⟨x, mem_realSlabOpens_iff.mpr ⟨hx, by nlinarith only [hxa, hΔ0]⟩⟩, hxa, rfl⟩
   have hloc : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a'.1 → y ∈ {y : realSlabOpens
       (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord P'.lipschitz.continuous.continuousOn
         (5 * (10 ^ 5 * Δ)) | |P'.coord y.1| ≤ 401 / 100 * (10 ^ 5 * Δ)} := by

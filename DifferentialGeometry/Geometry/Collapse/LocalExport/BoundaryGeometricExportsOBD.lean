@@ -222,7 +222,7 @@ theorem boundaryGeometricExports74b_of_rows_OBD
       cusp := C.bcg06_coreSpec_on_chain_BGR hrd hrd4 hrdc hprem hθ
       cuspProduct := C.bcg06_product_embedding_on_chain_OCX hrd hrd4 hrdc hprem hθ
       cuspCollar := C.cuspCollar_of_product_OBD hrd hrd4 hrdc hprem hθ
-      diskRim := C.wholeDiskBoundary_eq_wholeCircleFiber_OF1 h3βc (by linarith) hγ hγ34
+      diskRim := C.wholeDiskBoundary_eq_wholeCircleFiber_OF1 h3βc (by linarith only [hβ2]) hγ hγ34
         C.validity.c_two_lt_E4 hC dec.fibres
       buffer := C.toChain.M₁_subset_buffer_BGR _
       frontierM₁ := C.frontier_M₁_BGR dec.zero hrd hrd4 hrdc hprem hθ

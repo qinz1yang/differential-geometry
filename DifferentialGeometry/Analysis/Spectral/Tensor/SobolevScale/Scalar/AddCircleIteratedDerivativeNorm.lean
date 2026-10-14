@@ -215,6 +215,39 @@ private theorem tendsto_of_fixed_graph_estimate
   ContinuousLinearMap.tendsto_of_tendsto_apply_of_norm_le_max
     J D (fun _ : P => D) x₀ x hC hb tendsto_const_nhds hJ hD
 
+private theorem tendstoUniformlyOn_of_fixed_graph_estimate
+    {X Y Z P Q : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {l : Filter P} {s : Set Q} (J : X →L[ℝ] Y) (D : X →L[ℝ] Z)
+    (x₀ : Q → X) (x : P → Q → X) {C : ℝ} (hC : 0 ≤ C)
+    (hb : ∀ v, ‖v‖ ≤ C * max ‖J v‖ ‖D v‖)
+    (hJ : TendstoUniformlyOn (fun p q => J (x p q)) (fun q => J (x₀ q)) l s)
+    (hD : TendstoUniformlyOn (fun p q => D (x p q)) (fun q => D (x₀ q)) l s) :
+    TendstoUniformlyOn x x₀ l s := by
+  apply Metric.tendstoUniformlyOn_iff.mpr
+  intro ε hε
+  have hC1 : 0 < C + 1 := add_pos_of_nonneg_of_pos hC zero_lt_one
+  have hδ : 0 < ε / (C + 1) := div_pos hε hC1
+  filter_upwards [Metric.tendstoUniformlyOn_iff.mp hJ _ hδ,
+    Metric.tendstoUniformlyOn_iff.mp hD _ hδ] with p hp hq
+  intro q hqmem
+  have hj : ‖J (x₀ q - x p q)‖ < ε / (C + 1) := by
+    simpa only [map_sub, dist_eq_norm] using hp q hqmem
+  have hd : ‖D (x₀ q - x p q)‖ < ε / (C + 1) := by
+    simpa only [map_sub, dist_eq_norm] using hq q hqmem
+  have hmax : max ‖J (x₀ q - x p q)‖ ‖D (x₀ q - x p q)‖ < ε / (C + 1) :=
+    max_lt hj hd
+  have hnonneg : 0 ≤ max ‖J (x₀ q - x p q)‖ ‖D (x₀ q - x p q)‖ :=
+    le_trans (norm_nonneg _) (le_max_left _ _)
+  have hsmall : (C + 1) * max ‖J (x₀ q - x p q)‖ ‖D (x₀ q - x p q)‖ < ε := by
+    calc
+      _ < (C + 1) * (ε / (C + 1)) := mul_lt_mul_of_pos_left hmax hC1
+      _ = ε := mul_div_cancel₀ ε hC1.ne'
+  rw [dist_eq_norm]
+  exact (hb (x₀ q - x p q)).trans_lt
+    ((mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hnonneg).trans_lt
+      hsmall)
+
 theorem tendsto_timeL2_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
     {ι P : Type*} [Fintype ι] {l : Filter P}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n m : ℕ) (T : ℝ)
@@ -256,39 +289,11 @@ theorem tendstoUniformlyOn_of_tensorHsInclusion_of_iteratedParameterDerivativeHs
         iteratedParameterDerivativeHs g (n + 2) m)) (W₀ x)) l s) :
     TendstoUniformlyOn W W₀ l s := by
   let _ := Fintype.ofFinite ι
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by exact_mod_cast (show n + 1 + m ≤ n + 2 + m by omega) :
-        ((n + 1 + m : ℕ) : ℝ) ≤ ((n + 2 + m : ℕ) : ℝ)))
-  let D := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    iteratedParameterDerivativeHs g (n + 2) m)
+  let J := inclusionPi (ι := ι) g (show n + 1 + m ≤ n + 2 + m by omega)
+  let D := derivativePi (ι := ι) g (n + 2) m
   obtain ⟨C, hC, hbound⟩ :=
     exists_norm_piLp_le_max_of_iteratedParameterDerivativeHs (ι := ι) g n m
-  change TendstoUniformlyOn (fun p x => J (W p x)) (fun x => J (W₀ x)) l s at hJ
-  change TendstoUniformlyOn (fun p x => D (W p x)) (fun x => D (W₀ x)) l s at hD
-  apply Metric.tendstoUniformlyOn_iff.mpr
-  intro ε hε
-  have hC1 : 0 < C + 1 := by linarith
-  have hδ : 0 < ε / (C + 1) := div_pos hε hC1
-  filter_upwards [Metric.tendstoUniformlyOn_iff.mp hJ _ hδ,
-    Metric.tendstoUniformlyOn_iff.mp hD _ hδ] with p hp hq
-  intro x hx
-  have hj : ‖J (W₀ x - W p x)‖ < ε / (C + 1) := by
-    simpa only [map_sub, dist_eq_norm] using hp x hx
-  have hd : ‖D (W₀ x - W p x)‖ < ε / (C + 1) := by
-    simpa only [map_sub, dist_eq_norm] using hq x hx
-  have hmax : max ‖J (W₀ x - W p x)‖ ‖D (W₀ x - W p x)‖ < ε / (C + 1) :=
-    max_lt hj hd
-  have hnonneg : 0 ≤ max ‖J (W₀ x - W p x)‖ ‖D (W₀ x - W p x)‖ :=
-    le_trans (norm_nonneg _) (le_max_left _ _)
-  have hsmall :
-      (C + 1) * max ‖J (W₀ x - W p x)‖ ‖D (W₀ x - W p x)‖ < ε := by
-    calc
-      _ < (C + 1) * (ε / (C + 1)) := mul_lt_mul_of_pos_left hmax hC1
-      _ = ε := mul_div_cancel₀ ε hC1.ne'
-  rw [dist_eq_norm]
-  exact (hbound (W₀ x - W p x)).trans_lt
-    ((mul_le_mul_of_nonneg_right (by linarith : C ≤ C + 1) hnonneg).trans_lt hsmall)
+  exact tendstoUniformlyOn_of_fixed_graph_estimate J D W₀ W hC hbound hJ hD
 
 
 end AddCircle

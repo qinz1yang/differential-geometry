@@ -245,7 +245,7 @@ theorem circle_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hs2 : ρ p ≤ 5 * ρ j.1 / 4 := hs.2
   have hb := cgpGlobalMap_markerBlock_GAF2 P.toLocalChartFamily P.zero (.inl j) p
   rw [hcut', mul_one] at hb
-  have hZ := C.plat_mem_zeroSet_BAS (st := 0) (p := p) ⟨j, hp, by linarith⟩
+  have hZ := C.plat_mem_zeroSet_BAS (st := 0) (p := p) ⟨j, hp, by linarith only [hη]⟩
   have herr := C.stageMap_error_BAS 0 p
   rw [gafStageQ_zero_starProjection_BAS] at herr
   have hc := C.c_le_BAS 0
@@ -256,7 +256,8 @@ theorem circle_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       P.zero => ℝ²) _)
     (C.stageMap_BAS 0) (cgpGlobalMap P.toLocalChartFamily P.zero)
     (cgpCoord P.toLocalChartFamily P.zero (.inl j)) ρ (hρ j.1) hc0.le hZ hb.1 hb.2
-    (by linarith) herr.le (by linarith) (by linarith) (by linarith)
+    (by linarith only [hη]) herr.le (by linarith only [hs2])
+    (by linarith only [hc]) (by linarith only [hc])
 
 /-- **Threshold-5 membership, edge stage**: a point `p` of FC33's `U₂` in chart `j`
 (`p ∈ B(c_j, 100Δρ_j)`, `|η_j(p)| < 5Δ`, `t(p) < 5Δ`) has `f₂(p) ∈ V_j⁰`. -/
@@ -265,12 +266,12 @@ theorem edge_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (hη : |P.edge.coord j.1 p| < 5 * Δ) (ht : cgpHeight P.toLocalChartFamily p < 5 * Δ) :
     C.stageMap_BAS 1 p ∈ C.edgePatch_BAS j := by
   obtain ⟨hΛ, hΔ, -⟩ := C.std
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hj : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
   have hcut : P.edge.cutoff j.1 p = 1 :=
-    P.edge.cutoff_eq_one_of_le hΔ0 hj hp (by linarith) (by
+    P.edge.cutoff_eq_one_of_le hΔ0 hj hp (by linarith only [hη, hΔ]) (by
       have : cgpHeight P.toLocalChartFamily p = P.edge.smoothing p / ρ p := rfl
-      linarith)
+      linarith only [ht, hΔ, this])
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inr j)) p = 1 := hcut
   have htag : cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr j)) ∈
       gafStageTags P.toLocalChartFamily P.zero 1 := by
@@ -281,7 +282,8 @@ theorem edge_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hs2 : ρ p ≤ 5 * ρ j.1 / 4 := hs.2
   have hb := markerBlock_projMap_BAS P.toLocalChartFamily P.zero htag axisCoordCLM_BAS p
   rw [hcut', mul_one] at hb
-  have hZ := C.plat_mem_zeroSet_BAS (st := 1) (p := p) ⟨j, hp, by linarith, by linarith⟩
+  have hZ := C.plat_mem_zeroSet_BAS (st := 1) (p := p)
+    ⟨j, hp, by linarith only [hη, hΔ], by linarith only [ht, hΔ]⟩
   have herr := C.stageMap_error_BAS 1 p
   have hc := C.c_le_BAS 1
   have hc0 := C.c_pos_BAS 1
@@ -307,7 +309,8 @@ theorem edge_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     (C.stageMap_BAS 1) (fun q => (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero q))
     (fun q => P.edge.coord j.1 q) ρ (hρ j.1) hc0.le hZ hb1 hb.2
-    (by rw [Real.norm_eq_abs]; exact hη) herr.le (by linarith) (by linarith) (by linarith)
+    (by rw [Real.norm_eq_abs]; exact hη) herr.le (by linarith only [hs2])
+    (by linarith only [hc]) (by linarith only [hc, hΔ])
 
 /-- **Threshold-5 membership, slim stage**: a point `p` of FC33's `U₃` in chart `j`
 (`p ∈ B(c_j, 10⁶Δρ_j)`, `|η_j(p)| < 5·10⁵Δ`) has `f₃(p) ∈ V_j⁰`. -/
@@ -323,7 +326,7 @@ theorem slim_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hcut : P.slim.cutoff j.1 p = 1 := by
     unfold SlimFamily.cutoff
     rw [dite_eq_left hj]
-    exact (P.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le hp' (by linarith)
+    exact (P.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le hp' (by linarith only [hη, hΔ])
   have hcut' : cgpMarkerCutoff P.toLocalChartFamily (.inr (.inl j)) p = 1 := hcut
   have htag : cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl j)) ∈
       gafStageTags P.toLocalChartFamily P.zero 2 := by
@@ -334,7 +337,8 @@ theorem slim_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   have hs2 : ρ p ≤ 5 * ρ j.1 / 4 := hs.2
   have hb := markerBlock_projMap_BAS P.toLocalChartFamily P.zero htag axisCoordCLM_BAS p
   rw [hcut', mul_one] at hb
-  have hZ := C.plat_mem_zeroSet_BAS (st := 2) (p := p) ⟨j, hp, by linarith⟩
+  have hZ := C.plat_mem_zeroSet_BAS (st := 2) (p := p)
+    ⟨j, hp, by linarith only [hη, hΔ]⟩
   have herr := C.stageMap_error_BAS 2 p
   have hc := C.c_le_BAS 2
   have hc0 := C.c_pos_BAS 2
@@ -357,13 +361,14 @@ theorem slim_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
       nlinarith [norm_nonneg axisCoordCLM_BAS, norm_nonneg (blockVectorCLM
         (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero))])
-  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by linarith
+  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by linarith only [hΔ]
   exact mem_markedPatch_of_full_marker_BPRE _ _ hu (gafSlimMarker P.toLocalChartFamily P.zero j)
     (norm_blockMarkerCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) _)
     (C.stageMap_BAS 2) (fun q => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (cgpGlobalMap P.toLocalChartFamily P.zero q))
     (fun q => (P.slim.centre j.1 hj).coord q) ρ (hρ j.1) hc0.le hZ hb1 hb.2
-    (by rw [Real.norm_eq_abs]; exact hη) herr.le (by linarith) (by linarith) (by linarith)
+    (by rw [Real.norm_eq_abs]; exact hη) herr.le (by linarith only [hs2])
+    (by linarith only [hc]) (by linarith only [hc, hΔ])
 
 end Gaf02Chain
 

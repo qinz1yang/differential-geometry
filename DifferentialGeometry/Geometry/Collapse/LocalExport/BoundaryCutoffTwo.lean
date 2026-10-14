@@ -360,8 +360,8 @@ theorem cutoffTwo_binding_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
           ((1 - t) • S.boundaryOriginalMap p + t • f p)‖ ≤ bcut / S.rho p := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hΔ : 0 < Δ := by linarith
-  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
+  have hΔ : 0 < Δ := zero_lt_one.trans_le hΔ1
+  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by linarith only [hΔ1]
   have hψ : (actualSlotsV2_BAUGD S).cutoff 2 = S.cutoffTwo_BAUGD :=
     (actualSlotsV2_cutoff_BAUGD S).2.2
   have hpert' : ∀ p, ‖f p - S.boundaryOriginalMap p‖ ≤
@@ -371,7 +371,8 @@ theorem cutoffTwo_binding_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     have := min_le_right (1 / (1000 * ((edgeCount_BAUGP2 : ℝ) + 1) * cgpProfileBound ^ 2))
       (1 / (1000 * ((slimCount_BAUGP2 : ℝ) + 1) * cgpProfileBound ^ 2))
     unfold cutoffKappa_BAUGP2
-    linarith
+    exact div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_left this (by norm_num)) (by norm_num)
   obtain ⟨h1, h2, h3, h4, h5⟩ := cfs22_row lc87EdgeTransition_contDiff
     (fun _ ht => lc87EdgeTransition_eq_zero ht) (fun _ ht => lc87EdgeTransition_eq_one ht)
     lc87EdgeTransition_mem_Icc cgpProfileBound_spec.1 abs_deriv_lc87EdgeTransition_le_cgp

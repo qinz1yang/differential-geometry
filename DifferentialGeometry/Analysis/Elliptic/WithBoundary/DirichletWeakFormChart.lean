@@ -697,9 +697,8 @@ private theorem dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm
         (hφ j) (hφc j) (hφs j)).symm
   apply tendsto_nhds_unique
     (((dirichletWeakFormCompl h X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol u).continuous.tendsto _).comp ht)
-  convert ((continuous_dirichletChartWeakForm q h α hΩ hΩc hΩs X a u).tendsto _).comp ht using 1
-  funext j
-  exact hseq j
+  exact (((continuous_dirichletChartWeakForm q h α hΩ hΩc hΩs X a u).tendsto _).comp ht).congr'
+    (Eventually.of_forall fun j => (hseq j).symm)
 
 
 theorem dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_chart
@@ -729,7 +728,8 @@ theorem dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_c
         (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * ψ z) -
           (∫ z in Ω, ρ z * U z * (a * ψ z)) := by
   intro e ρ A B U D w
-  rw [dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm]
+  refine (dirichletWeakFormCompl_chartPullback_eq_dirichletChartWeakForm h α hΩ hΩc hΩs
+    X a Bx hX hCg hequiv Cv hCv0 hCvtop hvol u hψ hψs).trans ?_
   let R := (chartRestrictionLp q α hΩ.measurableSet hΩc
     (hΩs.trans (image_mono interior_subset)) 2).comp (H1ComplDirichletToLp q)
   have hRu : (R u : EuStd → ℝ) =ᵐ[volume.restrict Ω] U :=
@@ -741,16 +741,20 @@ theorem dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_c
   change -(∑ i, ∑ j, ∫ z in Ω, D i u z * (ρ z * A i j z) * D j w z) +
     (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * R w z) -
       (∫ z in Ω, R u z * (ρ z * a) * R w z) = _
-  congr 1
-  · congr 1
+  have hB : (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * R w z) =
+      (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * ψ z) := by
     apply Finset.sum_congr rfl
     intro i _
     apply integral_congr_ae
     filter_upwards [hRw] with z hz
     rw [hz]
-  · apply integral_congr_ae
+  have hmass : (∫ z in Ω, R u z * (ρ z * a) * R w z) =
+      (∫ z in Ω, ρ z * U z * (a * ψ z)) := by
+    apply integral_congr_ae
     filter_upwards [hRu, hRw] with z hzu hzw
     rw [hzu, hzw]
     ring
+  exact congrArg₂ (fun b m : ℝ =>
+    -(∑ i, ∑ j, ∫ z in Ω, D i u z * (ρ z * A i j z) * D j w z) + b - m) hB hmass
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

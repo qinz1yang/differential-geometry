@@ -875,20 +875,50 @@ theorem NormalSingularCellData.exists_cross_reglued_cell_fields_of_boundaryBranc
       ∃ (x y : M) (σ : Path x y) (ω : Path y x) (e : loopCircle ≃ₜ frontier G.domain),
         ∀ θ, ⇑G (e θ) = pathToCircle (σ.trans ω) θ := by
   obtain ⟨A, C, U₁, U₂, U₃, P, Q, P', Q', A', _, _, _, _, _, _, _, _, g, f₁, f₂, h, f₃, H, G,
-    -, -, hAC, hcover, hg, hcompat, -, -, -, -, -, hdomains, hinter₁₂, hinter₂₃,
-    hdisjoint₁₃, hP, hQ, hHdomain, hf₁, hf₂, hf₁seam, hf₂seam, hH₁, hH₂,
-    hA'def, -, hA'seam, -, -, hP', hQ', hGdomain, hh, hf₃, hhseam, hf₃seam, hGH, hG₃,
-    -, -, -, -, -, -, -, -, -,
-    hGimage, hbranch, x, y, σ, ω, e, -, -, hboundaryParam, -⟩ :=
-    hD.exists_cross_reglued_cell_of_boundaryBranch hc
-  exact ⟨G, hGimage, hbranch,
-    hD.doublePointSet_crossReglued_eq hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
-      hdisjoint₁₃ hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃ hbranch,
-    hD.locallyInjective_crossReglued hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
+    hdata⟩ := hD.exists_cross_reglued_cell_of_boundaryBranch hc
+  have hbranchData := hdata.2.2
+  have hAC := hbranchData.1
+  have hcover := hbranchData.2.1
+  have hg := hbranchData.2.2.1
+  have hcompat := hbranchData.2.2.2.1
+  have hdomainData := hbranchData.2.2.2.2.2.2.2.2.2
+  have hdomains := hdomainData.1
+  have hinter₁₂ := hdomainData.2.1
+  have hinter₂₃ := hdomainData.2.2.1
+  have hdisjoint₁₃ := hdomainData.2.2.2.1
+  have hP := hdomainData.2.2.2.2.1
+  have hQ := hdomainData.2.2.2.2.2.1
+  have hHdomain := hdomainData.2.2.2.2.2.2.1
+  have hfirstGlueData := hdomainData.2.2.2.2.2.2.2
+  have hf₁ := hfirstGlueData.1
+  have hf₂ := hfirstGlueData.2.1
+  have hf₁seam := hfirstGlueData.2.2.1
+  have hf₂seam := hfirstGlueData.2.2.2.1
+  have hH₁ := hfirstGlueData.2.2.2.2.1
+  have hH₂ := hfirstGlueData.2.2.2.2.2.1
+  have hA'def := hfirstGlueData.2.2.2.2.2.2.1
+  have hA'seam := hfirstGlueData.2.2.2.2.2.2.2.2.1
+  have hsecondGlueData := hfirstGlueData.2.2.2.2.2.2.2.2.2.2.2
+  have hP' := hsecondGlueData.1
+  have hQ' := hsecondGlueData.2.1
+  have hGdomain := hsecondGlueData.2.2.1
+  have hh := hsecondGlueData.2.2.2.1
+  have hf₃ := hsecondGlueData.2.2.2.2.1
+  have hhseam := hsecondGlueData.2.2.2.2.2.1
+  have hf₃seam := hsecondGlueData.2.2.2.2.2.2.1
+  have hGH := hsecondGlueData.2.2.2.2.2.2.2.1
+  have hG₃ := hsecondGlueData.2.2.2.2.2.2.2.2.1
+  have hboundaryData := hsecondGlueData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨x, y, σ, ω, e, hboundary⟩ := hboundaryData.2.2
+  refine ⟨G, hboundaryData.1, hboundaryData.2.1, ?_, ?_, ?_,
+    x, y, σ, ω, e, hboundary.2.2.1⟩
+  · exact hD.doublePointSet_crossReglued_eq hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
+      hdisjoint₁₃ hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃
+      hboundaryData.2.1
+  · exact hD.locallyInjective_crossReglued hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
       hdisjoint₁₃ hP hQ hHdomain hf₁ hf₂ hf₁seam hf₂seam hH₁ hH₂ hA'def hA'seam hP' hQ'
-      hGdomain hh hf₃ hhseam hf₃seam hGH hG₃,
-    hD.fiber_le_two_crossReglued hAC hg hcompat hdomains hinter₁₂ hinter₂₃ hdisjoint₁₃
-      hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃,
-    x, y, σ, ω, e, hboundaryParam⟩
+      hGdomain hh hf₃ hhseam hf₃seam hGH hG₃
+  · exact hD.fiber_le_two_crossReglued hAC hg hcompat hdomains hinter₁₂ hinter₂₃ hdisjoint₁₃
+      hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -95,10 +95,10 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   have hΘc0 : 0 < Θc := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
   obtain ⟨Pb, Creset, Cb, -, -, hCb, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} Θc Ctime hΘc0 hΘc1
-  have hDc : 0 < Dw + L + 3 := by linarith
+  have hDc : 0 < Dw + L + 3 := by linarith only [hDw, hL]
   obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ :=
     hbridge (Dw + L + 3) εc 1 hDc hεc one_pos (max r 2)
-  refine ⟨R, m, by linarith, fun qcan hqcan => ?_⟩
+  refine ⟨R, m, by linarith only [hR, hL], fun qcan hqcan => ?_⟩
   set ρmax := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) with hρdef
   have hρmax : 0 < ρmax := lt_min (Real.sqrt_pos.mpr (by positivity))
     (Real.sqrt_pos.mpr (by positivity))
@@ -118,9 +118,9 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   obtain ⟨hbirth, haq⟩ := hrec.birth_scale_bounds hΛδ d.j d.b hqcan hCb ha₀ hρb hρ₁ hρ₂
   have hbirth1 : qcan ≤ Cb * d.scale := by
     change qcan ≤ Cb * ((records d.j).static d.b).neck.scale
-    linarith
+    linarith only [hbirth, hqcan]
   have hθΘ : θw ≤ Θc := le_max_left _ _
-  have hxD' : ‖d.x.val‖ < Dw + L + 3 + 1 := by linarith [d.hnorm]
+  have hxD' : ‖d.x.val‖ < Dw + L + 3 + 1 := by linarith only [d.hnorm, hL]
   obtain ⟨G, L', hG, -, hL', -, -, -, -, -, -, hDD, z, hzx, hy, Ξ, -, hΞwin, hΞmark, hΞ, gflow,
       S, hS1, hS2, -, -, hS5, -, -, Q, -, hclose⟩ :=
     hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θw hqcan hθΘ hHI1 hHI2 k s
@@ -128,7 +128,7 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   set q := d.scale with hqdef
   have hjk : H.time d.j.succ ≤ H.time k := H.time_strictMono.monotone d.hl
   set T := q * (t - H.time d.j.succ) with hTdef
-  have hT0 : 0 ≤ T := mul_nonneg hq.le (by linarith)
+  have hT0 : 0 ≤ T := mul_nonneg hq.le (by linarith only [hjk, hkt])
   have hTθ : T ≤ θ₀ := by
     have h1 := mul_le_mul_of_nonneg_left hT hq.le
     rwa [mul_comm θ₀, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
@@ -137,10 +137,11 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   have htT : H.time d.j.succ + T / q = t := by
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
-  have hxD₁ : D₁ ≤ ‖d.x.val‖ := by linarith [le_max_left D₁ (standardCapL + L + 2)]
+  have hxD₁ : D₁ ≤ ‖d.x.val‖ := by
+    linarith only [hfar, le_max_left D₁ (standardCapL + L + 2)]
   have hxbig : standardCapL + L + 2 + 1 ≤ ‖d.x.val‖ := by
-    linarith [le_max_right D₁ (standardCapL + L + 2)]
-  have hfit : ‖d.x.val‖ + L + 1 ≤ Dw + L + 3 + 1 := by linarith [d.hnorm]
+    linarith only [hfar, le_max_right D₁ (standardCapL + L + 2)]
+  have hfit : ‖d.x.val‖ + L + 1 ≤ Dw + L + 3 + 1 := by linarith only [d.hnorm]
   have hΞ' := H.isLocalDiffeomorph_incoming_val_C12X d.hl hΞ
   obtain ⟨P'⟩ := H.toHistory.nonempty_survivorNeckPackage_C12X Gk d.j.succ d.hl hGk
   have hSw : ∀ τ ∈ Icc 0 T, S.base.metric τ = localPullMetric (scaleMetric q hq
@@ -154,14 +155,14 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
     have h2 := (hcl (S.base.metric T) fun i hi v => (hclose T hTmem).1 i hi v).2 hxw
     have hz : (⟨d.x.val, hxw⟩ : standardCapWindow (Dw + L + 3)) = z := Subtype.ext hzx.symm
     have hST := H.capWindow_flow_metric_eq Gk d.hl hΞ hq hG hL' hS2 hS5 T hTmem
-      (by rw [htT]; linarith)
+      (by rw [htT]; linarith only [hkt])
     rw [htT] at hST
     have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
     have hRS : metricScalarAt (S.base.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
       rw [hST, metricScalarAt_localPullMetric_scaleMetric, hyz]
       rfl
     rw [hz, hRS] at h2
-    linarith
+    linarith only [h2, hη]
   refine ⟨hscal, fun τ hτ w hw => ?_⟩
   have hσ2 : (if d.b.1.2 then (1 : ℝ) else -1) ^ 2 = 1 := by split_ifs <;> norm_num
   have hσabs : |(if d.b.1.2 then (1 : ℝ) else -1)| = 1 := by split_ifs <;> norm_num

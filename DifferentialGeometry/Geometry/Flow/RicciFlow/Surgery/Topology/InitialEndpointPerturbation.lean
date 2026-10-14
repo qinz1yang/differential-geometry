@@ -81,29 +81,29 @@ private theorem tail_replacement_budget {L a₂ aγ D d ρ l Δ T B K b c : ℝ}
   have hM : X ≤ L + (2 * B / 3) * (T * b) + 2 * B * (T * b) := by
     have h1 : 2 * T * B * Δ ≤ 2 * B * (T * b) := by
       have hT0 : 0 ≤ T := by rw [← hb2]; positivity
-      nlinarith [mul_le_mul_of_nonneg_left hΔb (by positivity : 0 ≤ 2 * T * B)]
+      linarith only [mul_le_mul_of_nonneg_left hΔb (by positivity : 0 ≤ 2 * T * B)]
     have h2 : (2 * B / 3) * c ^ 3 ≤ (2 * B / 3) * (T * b) := by
       rw [hTb]; exact mul_le_mul_of_nonneg_left hc3 (by positivity)
-    nlinarith
+    linarith only [htail, hhead, h1, h2, hX]
   have hd2 : d ^ 2 ≤ 2 * D ^ 2 + 2 * ρ ^ 2 := by
-    have := pow_le_pow_left₀ hd hdD 2
-    nlinarith [sq_nonneg (D - ρ)]
+    have hpow := pow_le_pow_left₀ hd hdD 2
+    nlinarith only [hpow, sq_nonneg (D - ρ)]
   have hkin : l * d ^ 2 / (2 * Δ) ≤ 2 * l ^ 2 * X + l * b := by
     rw [hX, div_le_iff₀ (by positivity : 0 < 2 * Δ)]
     have hρb : l * (2 * ρ ^ 2) ≤ l * (2 * (Δ * b)) := by
-      exact mul_le_mul_of_nonneg_left (by linarith) hl0.le
+      exact mul_le_mul_of_nonneg_left (by linarith only [hρ]) hl0.le
     have heq : 2 * l ^ 2 * (D ^ 2 / (2 * l * Δ)) * (2 * Δ) = l * (2 * D ^ 2) := by
       field_simp
-    nlinarith [mul_le_mul_of_nonneg_left hd2 hl0.le]
+    linarith only [hρb, heq, mul_le_mul_of_nonneg_left hd2 hl0.le]
   have hcube : (2 * (9 * K) / 3) * (b ^ 3 - c ^ 3) ≤ 6 * K * (T * b) := by
     rw [hTb]
-    have : 0 ≤ c ^ 3 := by positivity
-    nlinarith
+    linarith only [mul_nonneg hK (pow_nonneg hc 3)]
   have hTB : 2 * T * B * Δ ≤ 2 * B * (T * b) := by
     have hT0 : 0 ≤ T := by rw [← hb2]; positivity
-    nlinarith [mul_le_mul_of_nonneg_left hΔb (by positivity : 0 ≤ 2 * T * B)]
+    linarith only [mul_le_mul_of_nonneg_left hΔb (by positivity : 0 ≤ 2 * T * B)]
   have hl2 : 0 ≤ 2 * l ^ 2 := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left hM hl2]
+  linarith only [hconn, hkin, hcube, htail, hX, hX0, hTB,
+    mul_le_mul_of_nonneg_left hM hl2]
 
 namespace ObservedHistory
 
@@ -266,13 +266,14 @@ theorem OrientedThreeStage.IncomingSlab.metric_inner_le_exp_of_curvature_bound {
   have hbd := metric_inner_exp_bounds_of_curvature_bound G.flow G.equation hcarrier hregular x
     (fun r hr => hRm r hr x) hτ ⟨le_rfl, hθ.le⟩ w
   rw [hdim, Real.sqrt_sq hK, sub_zero, abs_of_nonneg hτ.1] at hbd
-  have hexp : 2 * (3 : ℝ) ^ 2 * K * τ ≤ 18 * K * θ := by nlinarith [hτ.2]
+  have hexp : 2 * (3 : ℝ) ^ 2 * K * τ ≤ 18 * K * θ := by
+    linarith only [mul_le_mul_of_nonneg_left hτ.2 hK]
   have hnn := metric_inner_self_nonneg (G.flow.base.metric 0) x w
   constructor
   · refine le_trans ?_ hbd.1
     apply mul_le_mul_of_nonneg_right _ hnn
     rw [← Real.exp_neg]
-    exact Real.exp_le_exp.mpr (by linarith)
+    exact Real.exp_le_exp.mpr (by linarith only [hexp])
   · refine hbd.2.trans ?_
     apply mul_le_mul_of_nonneg_right _ hnn
     exact Real.exp_le_exp.mpr hexp
@@ -290,7 +291,7 @@ theorem OrientedThreeStage.IncomingSlab.scalar_le_of_curvature_bound {K τ : ℝ
   change metricScalarAt (G.flow.base.metric τ) x ≤ 9 * K
   have hdim' : (Module.finrank ℝ (TangentSpace ThreeModel x) : ℝ) = 3 := hdim
   rw [hdim'] at hh
-  nlinarith [le_abs_self (metricScalarAt (G.flow.base.metric τ) x)]
+  linarith only [hh, hn, le_abs_self (metricScalarAt (G.flow.base.metric τ) x)]
 
 theorem OrientedThreeStage.IncomingSlab.intervalIntegrable_lRegularizedLagrangian_of_contMDiff
     (T c b : ℝ) (hcb : c ≤ b) (γ : ℝ → P.Carrier) (hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ)
@@ -357,11 +358,11 @@ theorem regularizedCost_le_of_initial_tail_replacement
   have hclockIcc (s : ℝ) (hs : s ∈ Icc c b) : T - s ^ 2 ∈ Icc 0 θ := by
     have h1 := pow_le_pow_left₀ hc0 hs.1 2
     have h2 := pow_le_pow_left₀ (hc0.trans hs.1) hs.2 2
-    constructor <;> linarith
+    constructor <;> linarith only [h1, h2, hb2, hc2]
   have hclockIoo (s : ℝ) (hs : s ∈ Ioo c b) : T - s ^ 2 ∈ Ioo 0 θ := by
     have h1 := (sq_lt_sq₀ hc0 (hc0.trans hs.1.le)).mpr hs.1
     have h2 := (sq_lt_sq₀ (hc0.trans hs.1.le) hb.le).mpr hs.2
-    constructor <;> linarith
+    constructor <;> linarith only [h1, h2, hb2, hc2]
   have hlag (γ : ℝ → (H.stage 0).Carrier) (s : ℝ) (hs : s ∈ Ioo c b) :
       H.stageRegularizedLagrangian 0 T γ s = Perelman.lRegularizedLagrangian G.flow T γ s := by
     have hτ := hclockIoo s hs
@@ -393,16 +394,16 @@ theorem regularizedCost_le_of_initial_tail_replacement
         have hτ := hclockIoo s hs
         have hR := hscalar 0 (T - s ^ 2) (hmid _ hτ.1 hτ.2) (α₀ s)
         rw [hGstage (T - s ^ 2) ⟨hτ.1, hτ.2.trans hθe⟩] at hR
-        have hs2 : s ^ 2 ≤ T := by linarith [hτ.1]
+        have hs2 : s ^ 2 ≤ T := by linarith only [hτ.1]
         change -(2 * T * B) ≤ 2 * s ^ 2 * metricScalarAt (G.flow.base.metric (T - s ^ 2)) (α₀ s)
-        nlinarith [mul_le_mul_of_nonneg_left hR (by positivity : 0 ≤ 2 * s ^ 2),
+        linarith only [mul_le_mul_of_nonneg_left hR (by positivity : 0 ≤ 2 * s ^ 2),
           mul_le_mul_of_nonneg_right hs2 (by positivity : 0 ≤ 2 * B)])
       hLagG
   rw [← ha₂G, ← hDdef, ← hΔdef] at htailG
   have htail : D ^ 2 / (2 * l * Δ) - 2 * T * B * Δ ≤ a₂ := by
     have heq : l⁻¹ * D ^ 2 / (2 * Δ) = D ^ 2 / (2 * l * Δ) := by
       field_simp
-    linarith [htailG, heq]
+    linarith only [htailG, heq]
   have hDfin : riemannianEDistOf (H.initialMetric 0) (α₀ c) (α₀ b) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top
       (edistOf_le_budget (H.initialMetric 0) hcb.le hα₀
@@ -461,10 +462,10 @@ theorem regularizedCost_le_of_initial_tail_replacement
   have hbudget := tail_replacement_budget (L := L) (a₂ := a₂)
     (aγ := Perelman.lRegularizedAction G.flow T γ c b) (D := D)
     (d := (riemannianEDistOf (H.initialMetric 0) x q).toReal) (ρ := ρ) (l := l) (Δ := Δ)
-    (T := T) (B := B) (K := K) (b := b) (c := c) hl hB hK hΔ (by rw [hΔdef]; linarith) hc0
-    hcb.le hb2 hd0 hdD hρ htail (by rw [hLx]; linarith) hγact
+    (T := T) (B := B) (K := K) (b := b) (c := c) hl hB hK hΔ (by rw [hΔdef]; linarith only [hc0]) hc0
+    hcb.le hb2 hd0 hdD hρ htail (by rw [hLx]; linarith only [hhead]) hγact
   rw [hLx] at hbudget ⊢
-  linarith
+  linarith only [hbudget]
 
 end ObservedHistory
 

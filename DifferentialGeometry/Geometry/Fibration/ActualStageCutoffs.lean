@@ -241,8 +241,8 @@ theorem gaf02_stageTwo_cutoff
         ‖fderiv ℝ (gafStageTwoCutoff P.toLocalChartFamily P.zero)
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • f p)‖ ≤
             gafCutoffConstant / ρ p) := by
-  have hΔ0 : 0 < Δ := by linarith
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hζU : ∀ (j : P.edge.finite_centres.toFinset) p, p ∉ ball j.1 (100 * Δ * ρ j.1) →
       P.edge.cutoff j.1 p = 0 := by
     intro j p hp
@@ -257,7 +257,7 @@ theorem gaf02_stageTwo_cutoff
     obtain ⟨-, -, h3, -⟩ := P.edge.mem_of_cutoff_ne_zero hΔ0 hpos.ne'
     change 3 * ρ j.1 / 4 ≤ ρ p at h1
     change ρ p ≤ 5 * ρ j.1 / 4 at h2
-    refine ⟨by linarith, by linarith, ?_⟩
+    refine ⟨by linarith only [h1], by linarith only [h2], ?_⟩
     rw [norm_planeAxis]
     exact h3.le
   have hedge : ∀ (j : P.edge.finite_centres.toFinset) p, p ∈ ball j.1 (100 * Δ * ρ j.1) →
@@ -323,9 +323,9 @@ theorem gaf02_stageThree_cutoff
         ‖fderiv ℝ (gafStageThreeCutoff P.toLocalChartFamily P.zero)
           ((1 - t) • cgpGlobalMap P.toLocalChartFamily P.zero p + t • f p)‖ ≤
             gafCutoffConstant / ρ p) := by
-  have hΔ0 : 0 < Δ := by linarith
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
-  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
+  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
   have hζI : ∀ (j : P.slim.finite_centres.toFinset) p, P.slim.cutoff j.1 p ∈ Icc (0 : ℝ) 1 := by
     intro j p
     have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -350,9 +350,9 @@ theorem gaf02_stageThree_cutoff
       rw [← slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
       exact hpos
     have h3 := (P.slim.centre j.1 hj).abs_coord_le_of_mem_tsupport (subset_tsupport _ hpos'.ne')
-    refine ⟨by linarith, by linarith, ?_⟩
+    refine ⟨by linarith only [h1], by linarith only [h2], ?_⟩
     rw [norm_planeAxis]
-    linarith
+    linarith only [h3, hΔ]
   have hplateau : ∀ (j : P.slim.finite_centres.toFinset) p, p ∈ ball j.1 (1000000 * Δ * ρ j.1) →
       ‖planeAxis ((P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p)‖ <
         6 * (10 ^ 5 * Δ) → P.slim.cutoff j.1 p = 1 := by
@@ -360,7 +360,7 @@ theorem gaf02_stageThree_cutoff
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     rw [norm_planeAxis] at hη
     rw [slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hj]
-    refine (P.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le ?_ (by linarith)
+    refine (P.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le ?_ (by linarith only [hη, hΔ])
     convert hp using 2
     norm_num
   have hkappa : gafKappa = 1 / (1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2) := rfl

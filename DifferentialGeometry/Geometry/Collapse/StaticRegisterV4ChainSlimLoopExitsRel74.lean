@@ -77,25 +77,24 @@ theorem slim_loop_exit_rel74
           ∀ y ∈ l.region.O, ∀ t : ℝ,
             l.p y = Circle.exp (2 * Real.pi * t) ↔ C.slimMap_ZSP35 (φ.symm y) = D.loop j t)) := by
   obtain ⟨hOo, hOc, p, hp, hsub, hrel, hF⟩ := C.slim_loop_circle_ZSP35 hK D j
+  have hrelW : ∀ y ∈ φ '' (C.slimMap_ZSP35 ⁻¹' range (D.loop j)), ∀ t : ℝ,
+      p (φ.symm y) = Circle.exp (2 * Real.pi * t) ↔
+        C.slimMap_ZSP35 (φ.symm y) = D.loop j t := by
+    rintro y ⟨x, hx, rfl⟩ t
+    simpa only [φ.symm_apply_apply] using hrel x hx t
   rcases hF with ⟨F₀, hr⟩ | ⟨F₀, hr⟩
   · have hconn := isPreconnected_of_circleSubmersion74 hOo hOc hp hsub (by
       rw [← hr]
       exact isPreconnected_range F₀.isSmoothEmbedding.contMDiff.continuous)
-    refine ⟨.sphereLoop (SphereLoopExit74.ofDiffeo74 φ hW hOo hOc hconn hp hsub
-      F₀.isSmoothEmbedding hr), range_sphereLoopPiece74 _, Or.inl ⟨_, rfl, rfl, ?_⟩⟩
-    rintro y ⟨x, hx, rfl⟩ t
-    change p (φ.symm (φ x)) = _ ↔ _
-    rw [φ.symm_apply_apply]
-    exact hrel x hx t
+    let l : SphereLoopExit74 W := SphereLoopExit74.ofDiffeo74 φ hW hOo hOc hconn hp hsub
+      F₀.isSmoothEmbedding hr
+    exact ⟨.sphereLoop l, range_sphereLoopPiece74 l, Or.inl ⟨l, rfl, rfl, hrelW⟩⟩
   · have hconn := isPreconnected_of_circleSubmersion74 hOo hOc hp hsub (by
       rw [← hr]
       exact isPreconnected_range F₀.isSmoothEmbedding.contMDiff.continuous)
-    refine ⟨.torusLoop (TorusLoopExit74.ofDiffeo74 φ hW hOo hOc hconn hp hsub
-      F₀.isSmoothEmbedding hr), range_torusLoopPiece74 _, Or.inr ⟨_, rfl, rfl, ?_⟩⟩
-    rintro y ⟨x, hx, rfl⟩ t
-    change p (φ.symm (φ x)) = _ ↔ _
-    rw [φ.symm_apply_apply]
-    exact hrel x hx t
+    let l : TorusLoopExit74 W := TorusLoopExit74.ofDiffeo74 φ hW hOo hOc hconn hp hsub
+      F₀.isSmoothEmbedding hr
+    exact ⟨.torusLoop l, range_torusLoopPiece74 l, Or.inr ⟨l, rfl, rfl, hrelW⟩⟩
 
 end Gaf02ChainEJA
 

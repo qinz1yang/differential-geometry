@@ -228,9 +228,11 @@ theorem exists_regional_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) :
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hE⟩ := exists_regional_edgeDiskFamily_BE1 hβc hβγ hγc hγc1 K hK
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  have hΔpos : 0 < Δ := by linarith
+    have hβ₂lt : β₂ < 1 := hβ₂small.trans (by norm_num)
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr
+      (mul_lt_of_lt_one_right (by norm_num) hβ₂lt)
+    exact (show (1 : ℝ) ≤ 100 by norm_num).trans (h100.trans hΔ).le
+  have hΔpos : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, hE⟩ := hE β₂ Δ hβ₂ hβ₂small hΔ hΔ₀Δ
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
     hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩

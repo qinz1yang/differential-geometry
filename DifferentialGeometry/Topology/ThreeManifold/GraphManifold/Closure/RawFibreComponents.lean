@@ -229,6 +229,13 @@ theorem exists_rawFibreComponents :
         (hsource := hsource) (hUi := hUi) K ι hι O hOs hO j hji
       have := G.components.connected j
       exact e.symm.surjective.connectedSpace e.symm.continuous
+  have hF (j : Fin G.components.count) : CircleFibration K (G.rawFibrePreimagePiece K ι hι j) := by
+    by_cases hji : j = i
+    · subst j
+      exact Hselected
+    · exact (G.fibration j).ofDiffeomorph
+        (G.rawFibreUnselectedDiffeomorph (i := i) (β := β) (hβ := hβ) (φ := φ)
+          (hsource := hsource) (hUi := hUi) K ι hι O hOs hO j hji)
   let D : K.Components :=
     { count := G.components.count
       count_pos := G.components.count_pos
@@ -253,13 +260,6 @@ theorem exists_rawFibreComponents :
           exact mem_iUnion.mpr ⟨j, hj⟩
       interior_connected := fun j => rawFibreInteriorConnected K
         (G.rawFibrePreimagePiece K ι hι j) (hc j) }
-  have hF (j : Fin G.components.count) : CircleFibration K (D.piece j) := by
-    by_cases hji : j = i
-    · subst j
-      exact Hselected
-    · exact (G.fibration j).ofDiffeomorph
-        (G.rawFibreUnselectedDiffeomorph (i := i) (β := β) (hβ := hβ) (φ := φ)
-          (hsource := hsource) (hUi := hUi) K ι hι O hOs hO j hji)
   exact ⟨D, ⟨hF⟩, rfl, fun j x => Iff.rfl⟩
 
 end GC.GraphManifold.RawGraphPresentation

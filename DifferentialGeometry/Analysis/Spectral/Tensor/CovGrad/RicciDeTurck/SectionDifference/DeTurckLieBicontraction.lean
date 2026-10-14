@@ -1003,38 +1003,37 @@ omit [SigmaCompactSpace M] in
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem exists_ricciOrderZeroDeTurckLieCoeff (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
-    ∃ R_Lie : SmoothCcTensor g₀ 2 2,
-      ∀ (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x),
-        unitModel (I := I) (M := M) g₀ 2
-            (operatorFieldApply (I := I) (M := M) g₀ 2 2 R_Lie W) x v =
-          (- ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-              unitModel (I := I) (M := M) g₀ 2 W x
-                  (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
-                    else smoothOrthoFrame (I := I) g₁ x b x) *
-                (g₁.inner x
-                    (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                      (smoothExtensionTangent (I := I) x (v 0))
-                      (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                      (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x)
-                        (v 1)
-                  + g₁.inner x
-                    (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                      (smoothExtensionTangent (I := I) x (v 1))
-                      (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                      (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x)
-                        (v 0)))
-            + (unitModel (I := I) (M := M) g₀ 2 W x
-                  (fun j => if j = 0 then
-                    deTurckVFCovDeriv (I := I) g₁ g_bg
-                      (smoothExtensionTangent (I := I) x (v 0)) x
-                    else v 1)
-                + unitModel (I := I) (M := M) g₀ 2 W x
-                  (fun j => if j = 0 then v 0
-                    else deTurckVFCovDeriv (I := I) g₁ g_bg
-                      (smoothExtensionTangent (I := I) x (v 1)) x)) := by
+private theorem deTurckLieCoeffField_operatorFieldApplication_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+    (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x) :
+    unitModel (I := I) (M := M) g₀ 2
+        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+          (deTurckLieCoeffField (I := I) (M := M) g₀ g₁ g_bg) W)
+        x v =
+      (- ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+          unitModel (I := I) (M := M) g₀ 2 W x
+              (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
+                else smoothOrthoFrame (I := I) g₁ x b x) *
+            (g₁.inner x
+                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
+                  (smoothExtensionTangent (I := I) x (v 0))
+                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
+                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x) (v 1)
+              + g₁.inner x
+                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
+                  (smoothExtensionTangent (I := I) x (v 1))
+                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
+                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x)
+                    (v 0)))
+        + (unitModel (I := I) (M := M) g₀ 2 W x
+              (fun j => if j = 0 then
+                deTurckVFCovDeriv (I := I) g₁ g_bg
+                  (smoothExtensionTangent (I := I) x (v 0)) x
+                else v 1)
+            + unitModel (I := I) (M := M) g₀ 2 W x
+              (fun j => if j = 0 then v 0
+                else deTurckVFCovDeriv (I := I) g₁ g_bg
+                  (smoothExtensionTangent (I := I) x (v 1)) x)) := by
   classical
-  refine ⟨deTurckLieCoeffField (I := I) (M := M) g₀ g₁ g_bg, fun W x v => ?_⟩
   rw [unitModel, operatorFieldApplication_toSection]
   rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         (deTurckLieCoeffField (I := I) (M := M) g₀ g₁ g_bg).toSection x).comp
@@ -1124,6 +1123,42 @@ theorem exists_ricciOrderZeroDeTurckLieCoeff (g₀ g₁ g_bg : SmoothRiemannianM
       · simp; rfl
       · simp; rfl
 
+omit [I.Boundaryless] in
+omit [SigmaCompactSpace M] in
+theorem exists_ricciOrderZeroDeTurckLieCoeff (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
+    ∃ R_Lie : SmoothCcTensor g₀ 2 2,
+      ∀ (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x),
+        unitModel (I := I) (M := M) g₀ 2
+            (operatorFieldApply (I := I) (M := M) g₀ 2 2 R_Lie W) x v =
+          (- ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+              unitModel (I := I) (M := M) g₀ 2 W x
+                  (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
+                    else smoothOrthoFrame (I := I) g₁ x b x) *
+                (g₁.inner x
+                    (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
+                      (smoothExtensionTangent (I := I) x (v 0))
+                      (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
+                      (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x)
+                        (v 1)
+                  + g₁.inner x
+                    (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
+                      (smoothExtensionTangent (I := I) x (v 1))
+                      (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
+                      (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x)
+                        (v 0)))
+            + (unitModel (I := I) (M := M) g₀ 2 W x
+                  (fun j => if j = 0 then
+                    deTurckVFCovDeriv (I := I) g₁ g_bg
+                      (smoothExtensionTangent (I := I) x (v 0)) x
+                    else v 1)
+                + unitModel (I := I) (M := M) g₀ 2 W x
+                  (fun j => if j = 0 then v 0
+                    else deTurckVFCovDeriv (I := I) g₁ g_bg
+                      (smoothExtensionTangent (I := I) x (v 1)) x)) := by
+  exact ⟨deTurckLieCoeffField (I := I) (M := M) g₀ g₁ g_bg,
+    fun W x v => deTurckLieCoeffField_operatorFieldApplication_eq (I := I) (M := M)
+      g₀ g₁ g_bg W x v⟩
+
 noncomputable def ricciOrderZeroDeTurckLieCoeff (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 2 2 :=
   deTurckLieCoeffField (I := I) (M := M) g₀ g₁ g_bg
@@ -1169,94 +1204,8 @@ theorem ricciOrderZeroDeTurckLieCoeff_operatorFieldApplication_eq (g₀ g₁ g_b
               (fun j => if j = 0 then v 0
                 else deTurckVFCovDeriv (I := I) g₁ g_bg
                   (smoothExtensionTangent (I := I) x (v 1)) x)) := by
-  rw [unitModel, operatorFieldApplication_toSection]
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroDeTurckLieCoeff (I := I) (M := M) g₀ g₁ g_bg).toSection x).comp
-        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x))
-        (unitTensor (I := I) (M := M) x) =
-      (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroDeTurckLieCoeff (I := I) (M := M) g₀ g₁ g_bg).toSection x)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [ricciOrderZeroDeTurckLieCoeff_toSection]
-  rw [show (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (deTurckLieFib (I := I) g₁ g_bg x)))
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) =
-      deTurckLieFib (I := I) g₁ g_bg x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  set D : Tensor0SSpace 2 I x :=
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-      (unitTensor (I := I) (M := M) x) with hD_def
-  let vModel : Fin 2 → E := fun i => v i
-  rw [deTurckLieFib, add_apply, Tensor0SSpace.toModel_add]
-  change Tensor0SSpace.toModel
-      (connectionDifferenceCovDerivBiContrFib (I := I) g₁ g_bg x D) vModel +
-    Tensor0SSpace.toModel
-      (deTurckLieCovariantDerivativeInsertionFib (I := I) g₁ g_bg x D) vModel = _
-  congr 1
-  · rw [connectionDifferenceCovDerivBiContrFib, deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel, neg_one_mul]
-    rw [show (- ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          unitModel (I := I) (M := M) g₀ 2 W x
-              (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
-                else smoothOrthoFrame (I := I) g₁ x b x) *
-            (g₁.inner x
-                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                  (smoothExtensionTangent (I := I) x (v 0))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x) (v 1)
-              + g₁.inner x
-                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                  (smoothExtensionTangent (I := I) x (v 1))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x)
-                    (v 0))) =
-        - ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-          unitModel (I := I) (M := M) g₀ 2 W x
-              (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
-                else smoothOrthoFrame (I := I) g₁ x b x) *
-            (g₁.inner x
-                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                  (smoothExtensionTangent (I := I) x (v 0))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x) (v 1)
-              + g₁.inner x
-                (deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg
-                  (smoothExtensionTangent (I := I) x (v 1))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x a x))
-                  (smoothExtensionTangent (I := I) x (smoothOrthoFrame (I := I) g₁ x b x)) x) (v 0))
-                    from rfl]
-    refine congrArg (fun t => -t) ?_
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    refine Finset.sum_congr rfl (fun b _ => ?_)
-    rw [deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend, deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend, mul_comm]
-    congr 1
-    rw [unitModel]
-    congr 1
-    funext j
-    fin_cases j <;> simp <;> rfl
-  · rw [deTurckLieCovariantDerivativeInsertionFib_toModel]
-    rw [tangentLinearMapToModel_apply, tangentLinearMapToModel_apply,
-      tangentSpaceModelContinuousLinearEquiv_symm_apply,
-      tangentSpaceModelContinuousLinearEquiv_symm_apply,
-      deTurckVectorFieldCovariantDerivativeEndomorphism_apply,
-      deTurckVectorFieldCovariantDerivativeEndomorphism_apply,
-      tangentSpaceModelContinuousLinearEquiv_apply,
-      tangentSpaceModelContinuousLinearEquiv_apply]
-    congr 1
-    · rw [unitModel]
-      congr 1
-      funext j
-      fin_cases j
-      · simp; rfl
-      · simp; rfl
-    · rw [unitModel]
-      congr 1
-      funext j
-      fin_cases j
-      · simp; rfl
-      · simp; rfl
+  exact deTurckLieCoeffField_operatorFieldApplication_eq (I := I) (M := M)
+    g₀ g₁ g_bg W x v
 
 noncomputable def symmAbsorbedOrder0DeTurckLieCoeff (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 2 2 :=

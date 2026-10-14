@@ -166,14 +166,14 @@ theorem tcp05_centre_scale_GAF5
             eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) ∧
       ∀ a h, fderiv ℝ Φ a h (cgpScaleTag P.toLocalChartFamily P.zero) = 0 := by
   have hri := hρ i
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hθ0' := hθ0.le
-  have hΔΛs : 100 * Δ * Λ ≤ 1 / 100 := by linarith [mul_nonneg hΔ0.le hΛ]
-  have he8 : e ≤ 1 / 8 := by linarith
-  have hT20 : (20 : ℝ) ≤ T := by linarith
+  have hΔΛs : 100 * Δ * Λ ≤ 1 / 100 := by linarith only [hLΛ]
+  have he8 : e ≤ 1 / 8 := by linarith only [he]
+  have hT20 : (20 : ℝ) ≤ T := by linarith only [hT, hΔ]
   have hΛ20 : Λ ≤ 1 / 20 := by
     have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
-    linarith [mul_nonneg hΔ0.le hΛ]
+    linarith only [hΛΔ, hLΛ]
   obtain ⟨hcnt, hcirc, hslim, hedge, -, hzero⟩ :=
     fc07_input_packet P.toLocalChartPacketsD.toLocalChartPackets hΛ hΔ hμ hτ hLΛ hLmax he hT i
   have hγ : 0 ≤ γ := circle_quality_nonneg_KA4 P.toLocalChartPacketsD.toLocalChartPackets hi
@@ -216,11 +216,13 @@ theorem tcp05_centre_scale_GAF5
     have hib : i ∈ ball k.1 (P.zero.zero k.1 hk).radius := by
       rw [mem_ball, dist_comm]
       have := (P.zero.zero k.1 hk).radius_pos
-      linarith
+      linarith only [hsh, this]
     have h := LocalChartPacketsR.zero_ratio_of_meets P hT20 hΛ20 hk
       ⟨i, hib, mem_ball_self (by positivity)⟩
-    have : (1 : ℝ) ≤ T / 20 := by rw [le_div_iff₀ (by norm_num)]; linarith
-    linarith
+    have : (1 : ℝ) ≤ T / 20 := by
+      rw [le_div_iff₀ (by norm_num)]
+      simpa only [one_mul] using hT20
+    exact this.trans h
   refine ⟨tcpModelGraph P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ,
     contDiff_tcpModelGraph _ _ _ _ _ _ _ _ _ _ _,
     fun j hj a => tcpModelGraph_own _ _ _ _ _ _ _ _ _ _ _ j hj a, fun a => ?_, fun x hxi h8 => ?_,
@@ -307,13 +309,13 @@ theorem tcp05_centre_scale_GAF5
       refine ⟨hr, norm_edge_row_le_KA7 hr.1 _
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco),
         hsm.contMDiffAt (isOpen_ball.mem_nhds hx),
-        (edge_conv_KA7 hr.1 _ _ (hTC x hx).1).trans (by linarith), fun w => ?_⟩
+        (edge_conv_KA7 hr.1 _ _ (hTC x hx).1).trans (by linarith only [hθ0']), fun w => ?_⟩
       refine (edge_deriv_conv_KA7 hr.1 _ _ ((hTC x hx).2 w)).trans (le_of_eq ?_)
       ring
     · -- the height input
       obtain ⟨h1, h2, h3⟩ := hτx x hx
-      refine ⟨h1, hBτ.trans one_le_two, h2.trans (by linarith), fun w => (h3 w).trans ?_⟩
-      exact mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
+      refine ⟨h1, hBτ.trans one_le_two, h2.trans (by linarith only [hθ0']), fun w => (h3 w).trans ?_⟩
+      exact mul_le_mul_of_nonneg_right (by linarith only [hθ0']) (Real.sqrt_nonneg _)
 
 end Centre
 
@@ -391,8 +393,8 @@ theorem tcp05_row_scale_GAF5 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) 
   obtain ⟨hθ0, hθ1⟩ := tcp05_theta_KA7 heg heg1
   set θ := eg / (100 * tcpGraphConst ^ 2) with hθdef
   have hθ21 : θ ^ 2 / 1000 ≤ 1 := by
-    have h1 : θ ^ 2 ≤ 1 := by nlinarith
-    linarith
+    have h1 : θ ^ 2 ≤ 1 := by nlinarith only [hθ0, hθ1]
+    linarith only [h1]
   obtain ⟨σ1, hσ1, hσ11, η21, hη21, γ01, hγ01, hcirc⟩ := tcp03_circle_row hθ0 hθ1 hν hν1
   obtain ⟨σ2, hσ2, -, γ02, hγ02, hslim⟩ := tcp03_slim_row hθ0 hθ1 hν hν1
   obtain ⟨σ3, hσ3, -, γ03, hγ03, hedge⟩ := tcp03_edge_row hθ0 hθ1 hν hν1
@@ -412,8 +414,8 @@ theorem tcp05_row_scale_GAF5 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) 
   refine ⟨σ, hσ0, hσle1.trans hσ11, η₂, γ₀, ηc, θ, lt_min hη21 (lt_min hη24 hη25),
     lt_min hγ01 (lt_min hγ02 (lt_min hγ03 (lt_min hγ04 hγ05))), hηc, hθ0, hθ1,
     fun Δ hΔ => ?_⟩
-  obtain ⟨η12, hη12, hslimΔ⟩ := hslim Δ (by linarith)
-  obtain ⟨η13, hη13, hedgeΔ⟩ := hedge Δ (by linarith)
+  obtain ⟨η12, hη12, hslimΔ⟩ := hslim Δ (by linarith only [hΔ])
+  obtain ⟨η13, hη13, hedgeΔ⟩ := hedge Δ (by linarith only [hΔ])
   refine ⟨min η12 (min η13 η14), lt_min hη12 (lt_min hη13 hη14), ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hμ hτ hLΛ hLmax he hT hε hε1 hσc0 hσcθ hμΔ hν3 hβ3 h3β2 hβ2 hγ hγc hγcγ hβc hb hβ1 hσs

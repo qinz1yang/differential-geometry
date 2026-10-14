@@ -999,18 +999,14 @@ theorem ricciDeTurckTopOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetri
       g T 0 hdelta hdeltaZ hsSmall y v w
     simpa only [gm, P, convexPerturbation, smul_zero, zero_add] using hpath
   have hsabs : |s| ≤ 1 := by
-    rw [abs_le]
-    constructor <;> linarith [hs.1, hs.2]
+    rw [abs_of_nonneg hs.1]
+    exact hs.2
   have hs2 : s ^ 2 ≤ 1 := by
-    have hprod : 0 ≤ (1 - s) * (1 + s) :=
-      mul_nonneg (sub_nonneg.mpr hs.2) (by linarith [hs.1])
-    nlinarith
+    simpa only [one_pow] using pow_le_pow_left₀ hs.1 hs.2 2
   have hPraw := gFibreOpBound_ccTensorBilinSymm_smul
     (I := I) (M := M) g s T hdelta
   have hrad : |s| * delta ≤ delta := by
-    have hprod : 0 ≤ (1 - |s|) * delta :=
-      mul_nonneg (sub_nonneg.mpr hsabs) hdelta0
-    nlinarith
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hsabs hdelta0
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta := by
     exact edge_bound_mono (I := I) (M := M) g P hrad
@@ -1097,7 +1093,7 @@ theorem ricciDeTurckTopOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetri
     rw [riemannTopOrderPairingAdjoint]
     rw [hQ0, hQ1, hQ2, hQ3, hNsmul, heq]
     norm_num
-    linarith
+    linarith only [hdiff]
   have hriem : N (riemannTopOrderPairingFamilyAdjoint (I := I) (M := M) g T hdelta hdeltaZ
       qA qB s) ≤ 4 * B := by
     let KA := riemannTopOrderPairingAdjoint (I := I) (M := M) g gm T qA
@@ -1112,8 +1108,12 @@ theorem ricciDeTurckTopOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetri
           (mul_le_mul_of_nonneg_left (hkernel qB) (by norm_num))
         _ = 16 * B := by ring
     rw [riemannTopOrderPairingFamilyAdjoint, hgm, hKA, hKB, hNsmul, hNsmul]
-    norm_num
-    nlinarith
+    calc
+      _ ≤ s ^ 2 * ((1 / 2 : Real) ^ 2 * (16 * B)) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hab (sq_nonneg _)) (sq_nonneg s)
+      _ = s ^ 2 * (4 * B) := by ring
+      _ ≤ 4 * B := mul_le_of_le_one_left (mul_nonneg (by norm_num) hB0) hs2
   have hlieTerm : ∀ i : Fin 3,
       N (epsilon i • ((1 / 2 : Real) •
         (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (q i) +
@@ -1134,12 +1134,16 @@ theorem ricciDeTurckTopOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetri
     have heps2 : (epsilon i) ^ 2 ≤ 1 := by
       have hi := (abs_le.mp (hepsilon i))
       have hprod : 0 ≤ (1 - epsilon i) * (1 + epsilon i) :=
-        mul_nonneg (sub_nonneg.mpr hi.2) (by linarith [hi.1])
-      nlinarith
+        mul_nonneg (sub_nonneg.mpr hi.2) (by linarith only [hi.1])
+      nlinarith only [hprod]
     change N (epsilon i • ((1 / 2 : Real) • (QA + QB))) ≤ B
     rw [hNsmul, hNsmul]
-    norm_num
-    nlinarith
+    calc
+      _ ≤ (epsilon i) ^ 2 * ((1 / 2 : Real) ^ 2 * (4 * B)) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hab (sq_nonneg _)) (sq_nonneg _)
+      _ = (epsilon i) ^ 2 * B := by ring
+      _ ≤ B := mul_le_of_le_one_left hB0 heps2
   have hlie : N (deTurckLieTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ
       q epsilon s) ≤ 10 * B := by
     have hlieTermPath := hlieTerm
@@ -1199,8 +1203,8 @@ theorem ricciDeTurckTopOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetri
         _ = 10 * B := by ring
     rw [deTurckLieTopOrderPairingAdjoint, Fin.sum_univ_three]
     rw [hL0, hL1, hL2, hNsmul]
-    exact (mul_le_mul_of_nonneg_left h012 (sq_nonneg s)).trans (by
-      nlinarith)
+    exact (mul_le_mul_of_nonneg_left h012 (sq_nonneg s)).trans
+      (mul_le_of_le_one_left (mul_nonneg (by norm_num) hB0) hs2)
   have htop : N (ricciDeTurckTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ
       qA qB q epsilon s) ≤ 52 * B := by
     rw [ricciDeTurckTopOrderPairingAdjoint]
@@ -1266,18 +1270,14 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
       g T 0 hdelta hdeltaZ hsSmall y v w
     simpa only [gm, P, convexPerturbation, smul_zero, zero_add] using hpath
   have hsabs : |s| ≤ 1 := by
-    rw [abs_le]
-    constructor <;> linarith [hs.1, hs.2]
+    rw [abs_of_nonneg hs.1]
+    exact hs.2
   have hs2 : s ^ 2 ≤ 1 := by
-    have hprod : 0 ≤ (1 - s) * (1 + s) :=
-      mul_nonneg (sub_nonneg.mpr hs.2) (by linarith [hs.1])
-    nlinarith
+    simpa only [one_pow] using pow_le_pow_left₀ hs.1 hs.2 2
   have hPraw := gFibreOpBound_ccTensorBilinSymm_smul
     (I := I) (M := M) g s T hdelta
   have hrad : |s| * delta ≤ delta := by
-    have hprod : 0 ≤ (1 - |s|) * delta :=
-      mul_nonneg (sub_nonneg.mpr hsabs) hdelta0
-    nlinarith
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hsabs hdelta0
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta := by
     exact edge_bound_mono (I := I) (M := M) g P hrad
@@ -1366,7 +1366,7 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
     rw [riemannTopOrderPairingAdjoint]
     rw [hQ0, hQ1, hQ2, hQ3, hNsmul, heq]
     norm_num
-    linarith
+    linarith only [hdiff]
   have hriem : N (riemannTopOrderPairingFamilyAdjoint (I := I) (M := M) g T hdelta hdeltaZ
       qA qB s) ≤ 4 * B := by
     let KA := riemannTopOrderPairingAdjoint (I := I) (M := M) g gm T qA
@@ -1381,8 +1381,12 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
           (mul_le_mul_of_nonneg_left (hkernel qB) (by norm_num))
         _ = 16 * B := by ring
     rw [riemannTopOrderPairingFamilyAdjoint, hgm, hKA, hKB, hNsmul, hNsmul]
-    norm_num
-    nlinarith
+    calc
+      _ ≤ s ^ 2 * ((1 / 2 : Real) ^ 2 * (16 * B)) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hab (sq_nonneg _)) (sq_nonneg s)
+      _ = s ^ 2 * (4 * B) := by ring
+      _ ≤ 4 * B := mul_le_of_le_one_left (mul_nonneg (by norm_num) hB0) hs2
   have hlieTerm : ∀ i : Fin 3,
       N (epsilon i • ((1 / 2 : Real) •
         (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (q i) +
@@ -1403,12 +1407,16 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
     have heps2 : (epsilon i) ^ 2 ≤ 1 := by
       have hi := (abs_le.mp (hepsilon i))
       have hprod : 0 ≤ (1 - epsilon i) * (1 + epsilon i) :=
-        mul_nonneg (sub_nonneg.mpr hi.2) (by linarith [hi.1])
-      nlinarith
+        mul_nonneg (sub_nonneg.mpr hi.2) (by linarith only [hi.1])
+      nlinarith only [hprod]
     change N (epsilon i • ((1 / 2 : Real) • (QA + QB))) ≤ B
     rw [hNsmul, hNsmul]
-    norm_num
-    nlinarith
+    calc
+      _ ≤ (epsilon i) ^ 2 * ((1 / 2 : Real) ^ 2 * (4 * B)) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hab (sq_nonneg _)) (sq_nonneg _)
+      _ = (epsilon i) ^ 2 * B := by ring
+      _ ≤ B := mul_le_of_le_one_left hB0 heps2
   have hlie : N (deTurckLieTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ
       q epsilon s) ≤ 10 * B := by
     have hlieTermPath := hlieTerm
@@ -1468,8 +1476,8 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
         _ = 10 * B := by ring
     rw [deTurckLieTopOrderPairingAdjoint, Fin.sum_univ_three]
     rw [hL0, hL1, hL2, hNsmul]
-    exact (mul_le_mul_of_nonneg_left h012 (sq_nonneg s)).trans (by
-      nlinarith)
+    exact (mul_le_mul_of_nonneg_left h012 (sq_nonneg s)).trans
+      (mul_le_of_le_one_left (mul_nonneg (by norm_num) hB0) hs2)
   have htop : N (ricciDeTurckTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ
       qA qB q epsilon s) ≤ 52 * B := by
     rw [ricciDeTurckTopOrderPairingAdjoint]

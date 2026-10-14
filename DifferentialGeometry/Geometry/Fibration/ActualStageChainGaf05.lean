@@ -116,7 +116,8 @@ theorem gaf05_first_plateau_G47 {vs ζ Λz : ℝ}
     exact hxb
   have h7 : ‖cgpCircleCoord P.toLocalChartFamily i.1 ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 7 :=
       by
-    have h6 : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 := by linarith
+    have h6 : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 :=
+      hη.le.trans (by norm_num)
     exact h6
   have hslot := (C.gaf04_first_G47 A x₀ hsel hplane hSΞ i hpi h7).2
   have hv := hslot _ hxb'
@@ -173,8 +174,8 @@ theorem gaf05_edge_plateau_G47 {vs ζ Λz : ℝ}
     rw [← gafStageQ_starProjection_globalMap]
     exact hxb
   have hslot := (C.gaf04_edge_G47 A x₀ hsel hplane hSΞ i hpi
-      (by linarith [abs_nonneg (P.edge.coord i.1 p)]) (by linarith [abs_nonneg (P.edge.coord i.1
-          p)])).2
+      (by linarith only [hη, abs_nonneg (P.edge.coord i.1 p)])
+      (by linarith only [hη, ht, abs_nonneg (P.edge.coord i.1 p)])).2
   have hv := hslot _ hxb'
   have hJQ : ∀ y, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) ((gafStageQ P.toLocalChartFamily
@@ -227,7 +228,7 @@ theorem gaf05_slim_plateau_G47 {vs ζ Λz : ℝ}
     rw [← gafStageQ_starProjection_globalMap]
     exact hxb
   have hslot := (C.gaf04_slim_G47 A x₀ hsel hplane hSΞ i (by convert hpi using 2; norm_num)
-      (by linarith [abs_nonneg ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
+      (by linarith only [hη, abs_nonneg ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord
           p)])).2
   have hv := hslot _ hxb'
   have hJQ : ∀ y, blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)

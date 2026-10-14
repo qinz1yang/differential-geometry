@@ -73,7 +73,9 @@ theorem closed_rows_gate3_OCL (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz)
     ∃ Rw : FC39RowsV2 W (BoundaryTori.empty W),
       ClosedRowsLinkAtU74 S B (S.goodCut_OCL B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate2_OCL B hT hNb hcw hεr A zero X _ cf faces rims hdesc hrank
+  S.closed_rows_gate2_OCL B hT hNb hcw hεr A zero X
+    (S.edgeCutFactsAt2_OCL B hT hεr A zero hNb hcw Htail rank_two)
+    cf faces rims hdesc hrank
 
 end ClosedChainEZRowsSource_RGC
 

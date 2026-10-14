@@ -44,6 +44,64 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
+private theorem edgeClause_seven_le_eight {d x : ℝ} (hd : 0 < d) (hx : x ≤ 7 * d) :
+    x ≤ 8 * d := by
+  linarith only [hd, hx]
+
+private theorem edgeClause_lambda_bounds {d l : ℝ}
+    (h : 1000000 * d * l < 1 / 100000) :
+    l * (100 * d) ≤ 1 / 200 ∧ l * (20 * d) ≤ 1 / 4 := by
+  constructor <;> linarith only [h]
+
+private theorem edgeClause_small_radius {rq ra : ℝ} (ha : 0 < ra)
+    (hq : rq ≤ 5 * ra / 4) : rq / 5 ≤ 99 / 100 * ra := by
+  linarith only [ha, hq]
+
+private theorem edgeClause_radius_chain {rp rx ry rq : ℝ}
+    (hm : 3 / 5 * rx ≤ ry) (hp : 3 / 5 * rp ≤ rx) (hq : 3 / 5 * ry ≤ rq) :
+    27 / 125 * rp ≤ rq := by
+  linarith only [hm, hp, hq]
+
+private theorem edgeClause_zero_radius {r rp rq : ℝ} (hr : 0 < r)
+    (hp : 200 * r < rp) (hq : 27 / 125 * rp ≤ rq) : 20 * r < rq := by
+  linarith only [hr, hp, hq]
+
+private theorem edgeClause_zero_reference {r rp rq ra : ℝ} (hr : 0 < r)
+    (hp : 200 * r < rp) (hq : 27 / 125 * rp ≤ rq) (ha : rq ≤ 5 / 4 * ra) :
+    80 / 3 * r < ra := by
+  linarith only [hr, hp, hq, ha]
+
+private theorem edgeClause_zero_meeting_absurd {rz ra r : ℝ}
+    (hz : rz ≤ 20 * r) (ha : 3 / 4 * ra ≤ rz) (hr : 80 / 3 * r < ra) : False := by
+  linarith only [hz, ha, hr]
+
+private theorem edgeClause_window_bounds {ec sig rx ry dy dx d : ℝ}
+    (hec : 0 < ec) (hrx : 0 < rx) (hdy : dy ≤ 80 * ec⁻¹ * (sig * ry))
+    (hdx : dx < 8 * ec⁻¹ * (sig * rx)) (hdx0 : 0 ≤ dx) (htri : d ≤ dy + dx) :
+    0 < sig ∧ d ≤ 88 * ec⁻¹ * max (sig * ry) (sig * rx) := by
+  have heci : 0 < ec⁻¹ := inv_pos.mpr hec
+  constructor
+  · by_contra hneg
+    have hprod : sig * rx ≤ 0 :=
+      mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) hrx.le
+    have hrad : 8 * ec⁻¹ * (sig * rx) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by norm_num) heci.le) hprod
+    linarith only [hdx, hdx0, hrad]
+  · have hy : 80 * ec⁻¹ * (sig * ry) ≤
+        80 * ec⁻¹ * max (sig * ry) (sig * rx) :=
+      mul_le_mul_of_nonneg_left (le_max_left _ _) (mul_nonneg (by norm_num) heci.le)
+    have hx : 8 * ec⁻¹ * (sig * rx) ≤
+        8 * ec⁻¹ * max (sig * ry) (sig * rx) :=
+      mul_le_mul_of_nonneg_left (le_max_right _ _) (mul_nonneg (by norm_num) heci.le)
+    linarith only [hdy, hdx, htri, hy, hx]
+
+private theorem edgeClause_window_scale {ec sig : ℝ} (hec : 0 < ec)
+    (hsig : sig ≤ ec / 10000) : 88 * ec⁻¹ * sig ≤ 1 / 5 := by
+  have h : ec⁻¹ * sig ≤ 1 / 10000 := by
+    rw [inv_mul_le_iff₀ hec]
+    linarith only [hsig]
+  linarith only [h]
+
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -87,7 +145,7 @@ theorem edge_pp_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * 
       (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p₀.val))
     (m : S.MarkerIdx_BAUGC) (hm : S.rho (S.markerCentre_BAUGC m) < S.rho q / 5) (u v : ℝ) :
     ((fderiv ℝ (S.edgeModelOf_BPE a sgn c) u v) (S.markerTag_BAUGC m)).snd = 0 := by
-  have hΔ : 0 < Δ := by linarith only [hΔ1]
+  have hΔ : 0 < Δ := zero_lt_one.trans_le hΔ1
   have hra := S.rho_pos a.1
   have hcp := S.edge_cutoff_eq_one_BPE hΔ a hd hη ht
   have hpos : 0 < S.edgeMarker_BAUGD a
@@ -96,7 +154,7 @@ theorem edge_pp_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * 
     exact hra
   have hqa := (S.edge_marker_scale_BPE hΛ hΔ1 hΛΔ hV hβ1 hb a q hpos).2
   have hsmall : S.rho (S.markerCentre_BAUGC m) ≤ 99 / 100 * S.rho a.1 := by
-    have h1 : S.rho q.val / 5 ≤ 99 / 100 * S.rho a.1 := by linarith only [hqa, hra]
+    have h1 : S.rho q.val / 5 ≤ 99 / 100 * S.rho a.1 := edgeClause_small_radius hra hqa
     exact (hm.trans_le h1).le
   have h0 := S.edge_small_block_BPE hΔ hΛ hΛΔ a sgn c m hsmall
   rw [fderiv_block_eq_zero_of_block_zero_BPS (S.edgeModelOf_BPE a sgn c) _ h0 u v]
@@ -137,15 +195,15 @@ theorem edge_full_marker_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   let _ := S.completion.complete
   intro i p hpd hpη hpt a sgn c q ry rx y hqd hqη hqt hqy hry hrx hmeet hTG
   subst hqy
-  have hΔ : 0 < Δ := by linarith only [hΔ1]
+  have hΔ : 0 < Δ := zero_lt_one.trans_le hΔ1
   have hri := S.rho_pos i.1
   have hra := S.rho_pos a.1
-  have hcp := S.edge_cutoff_eq_one_BPE hΔ i hpd (by linarith only [hpη, hΔ])
-    (by linarith only [hpt, hΔ])
-  have hp8 := S.stageProj_mem_stageCloudEnlarged_one_BPE i hpd (by linarith only [hpη, hΔ])
-    (by linarith only [hpt, hΔ])
-  have hq8 := S.stageProj_mem_stageCloudEnlarged_one_BPE a hqd (by linarith only [hqη, hΔ])
-    (by linarith only [hqt, hΔ])
+  have hcp := S.edge_cutoff_eq_one_BPE hΔ i hpd (edgeClause_seven_le_eight hΔ hpη)
+    (edgeClause_seven_le_eight hΔ hpt)
+  have hp8 := S.stageProj_mem_stageCloudEnlarged_one_BPE i hpd (edgeClause_seven_le_eight hΔ hpη)
+    (edgeClause_seven_le_eight hΔ hpt)
+  have hq8 := S.stageProj_mem_stageCloudEnlarged_one_BPE a hqd (edgeClause_seven_le_eight hΔ hqη)
+    (edgeClause_seven_le_eight hΔ hqt)
   -- (FD): the contributor is within `ρ_i/50`
   have hFD : dist ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))
       ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p.val)) < S.rho i.1 / 50 := by
@@ -192,11 +250,11 @@ theorem edge_full_marker_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     norm_num at hζ
   have hqi := S.edge_dist_lt_of_cutoff_ne_zero_BPE hΔ i hcq0
   have hcq := S.edge_cutoff_eq_one_BPE hΔ i hqi (by linarith only [hv, hΔ])
-    (by linarith only [hqt, hΔ])
+    (edgeClause_seven_le_eight hΔ hqt)
   refine ⟨?_, fun v => ?_⟩
   · rw [S.markerCLM_edge_BPE i, S.edgeMarker_stageOne_BPE i q, hcq, mul_one]
   -- the plateau of the model block
-  have hC : Λ * (100 * Δ) ≤ 1 / 200 := by linarith only [hΛΔ]
+  have hC : Λ * (100 * Δ) ≤ 1 / 200 := (edgeClause_lambda_bounds hΛΔ).1
   have hratio := ratio_ge_of_common_point_PLN (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ hra hri hqd hqi hC hC
   have hs : 99 / 100 ≤ S.rho i.1 / S.rho a.1 := by rw [le_div_iff₀ hra]; exact hratio
@@ -254,17 +312,18 @@ theorem not_zeroMeets_edge_BPE (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 /
   let _ := S.family.instMetricC
   rintro ⟨hk, z, hz, hza⟩
   have h1 := zero_cutoff_ratio_BPS S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he hk hz
-  have hk4 : Λ * (20 * Δ) ≤ 1 / 4 := by linarith only [hΛΔ]
+  have hk4 : Λ * (20 * Δ) ≤ 1 / 4 := (edgeClause_lambda_bounds hΛΔ).2
   have h2 := (scale_mem_of_dist_lt_KC (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ (S.rho_pos a.1) (mem_ball.mp hza) hk4).1
   have h3 : 20 * (S.family.zero.zero k.1 hk).radius / T =
       20 * (S.zeroRadius_BAUGC k / T) := by
     change 20 * (S.family.zero.zero k.1 hk).radius / T =
       20 * ((S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / T)
-    ring
+    exact mul_div_assoc _ _ _
   change S.rho z.val ≤ 20 * (S.family.zero.zero k.1 hk).radius / T at h1
   change 3 / 4 * S.rho a.1 ≤ S.rho z.val at h2
-  linarith only [h1, h2, h3, hρa]
+  rw [h3] at h1
+  exact edgeClause_zero_meeting_absurd h1 h2 hρa
 
 /-- **(ZB*-int) at one window** (closed `zero_chain_PLN` + `EdgeStagePlanes_PLN.zero_block`): for a
 zero centre `k`, a preimage `p` of a point of `S₁` with `ρ(p) > 200R_k/T`, a cloud point `f(q)`
@@ -306,7 +365,7 @@ theorem edge_zero_block_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   let _ := S.family.instMetricC
   intro k p hp hρp a sgn c q ry rx y hqd hqη hqt hqy hry hrx hmeet
   subst hqy
-  have hΔ : 0 < Δ := by linarith only [hΔ1]
+  have hΔ : 0 < Δ := zero_lt_one.trans_le hΔ1
   have hT0 : 0 < T := by linarith only [hT, hΔ]
   have hR := (S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   have hRk : 0 < S.zeroRadius_BAUGC k := hR
@@ -314,49 +373,29 @@ theorem edge_zero_block_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hp8 : (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p.val) ∈
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 1 :=
     actualSlotsV2_stageCloud_subset_BAUGD S hΔ.le 1 hp
-  have hq8 := S.stageProj_mem_stageCloudEnlarged_one_BPE a hqd (by linarith only [hqη, hΔ])
-    (by linarith only [hqt, hΔ])
+  have hq8 := S.stageProj_mem_stageCloudEnlarged_one_BPE a hqd (edgeClause_seven_le_eight hΔ hqη)
+    (edgeClause_seven_le_eight hΔ hqt)
   have hrx8 : (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap rx.val) ∈
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 1 := by rw [hrx]; exact hp8
   have hry8 : (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap ry.val) ∈
       (actualSlotsV2_BAUGD S).stageCloudEnlarged 1 := by rw [hry]; exact hq8
   -- the window radius is positive, the window distance is `≤ 88ε⁻¹·max`
   obtain ⟨z, hz1, hz2⟩ := hmeet
-  have hεi : 0 < εc⁻¹ := inv_pos.mpr hε
   have hrxp := S.rho_pos rx.val
-  have hryp := S.rho_pos ry.val
   have h1 := mem_closedBall.mp hz1
   have h2 := mem_ball.mp hz2
-  have hσ : 0 < σ' := by
-    by_contra hneg
-    replace hneg := not_lt.mp hneg
-    have h3 : σ' * S.rho rx.val ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hneg hrxp.le
-    have h4 : 8 * εc⁻¹ * (σ' * S.rho rx.val) ≤ 0 := by
-      have := mul_nonneg (by linarith only [hεi] : (0 : ℝ) ≤ 8 * εc⁻¹) (neg_nonneg.mpr h3)
-      linarith only [this]
-    linarith only [dist_nonneg (x := z) (y := (actualSlotsV2_BAUGD S).stageProj 1
-      (S.boundaryOriginalMap p.val)), h2, h4]
+  have hwindow := edgeClause_window_bounds hε hrxp h1 h2
+    (dist_nonneg (x := z) (y := (actualSlotsV2_BAUGD S).stageProj 1
+      (S.boundaryOriginalMap p.val)))
+    (dist_triangle_left ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))
+      ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p.val)) z)
+  have hσ : 0 < σ' := hwindow.1
   have hd : dist ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap ry.val))
       ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap rx.val)) ≤
       88 * εc⁻¹ * max (σ' * S.rho ry.val) (σ' * S.rho rx.val) := by
     rw [hry, hrx]
-    have h3 := dist_triangle_left ((actualSlotsV2_BAUGD S).stageProj 1
-      (S.boundaryOriginalMap q.val)) ((actualSlotsV2_BAUGD S).stageProj 1
-      (S.boundaryOriginalMap p.val)) z
-    have hm1 : σ' * S.rho ry.val ≤ max (σ' * S.rho ry.val) (σ' * S.rho rx.val) := le_max_left _ _
-    have hm2 : σ' * S.rho rx.val ≤ max (σ' * S.rho ry.val) (σ' * S.rho rx.val) := le_max_right _ _
-    have h5 : 80 * εc⁻¹ * (σ' * S.rho ry.val) ≤
-        80 * εc⁻¹ * max (σ' * S.rho ry.val) (σ' * S.rho rx.val) :=
-      mul_le_mul_of_nonneg_left hm1 (by linarith only [hεi])
-    have h6 : 8 * εc⁻¹ * (σ' * S.rho rx.val) ≤
-        8 * εc⁻¹ * max (σ' * S.rho ry.val) (σ' * S.rho rx.val) :=
-      mul_le_mul_of_nonneg_left hm2 (by linarith only [hεi])
-    linarith only [h1, h2, h3, h5, h6]
-  have hLs : 88 * εc⁻¹ * σ' ≤ 1 / 5 := by
-    have h7 : εc⁻¹ * σ' ≤ 1 / 10000 := by
-      rw [inv_mul_le_iff₀ hε]
-      linarith only [hσε]
-    linarith only [h7]
+    exact hwindow.2
+  have hLs : 88 * εc⁻¹ * σ' ≤ 1 / 5 := edgeClause_window_scale hε hσε
   -- CFS07 (MCb) and the two preimage ratios: `ρ(q) ≥ (27/125)ρ(p)`
   have hm := (S.edge_scale_ratio_BPE hΛ hΔ1 hΛΔ hV hβ1 hb hσ.le (by positivity) hLs hrx8 hry8
     hd).1
@@ -364,29 +403,20 @@ theorem edge_zero_block_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (by norm_num) hp8 hrx8 (by rw [hrx, dist_self]; simp)).1
   have hpr2 := (S.edge_scale_ratio_BPE hΛ hΔ1 hΛΔ hV hβ1 hb (σ := 0) (L' := 0) le_rfl le_rfl
     (by norm_num) hry8 hq8 (by rw [hry, dist_self]; simp)).1
-  have hρq : 27 / 125 * S.rho p.val ≤ S.rho q.val := by
-    have hrp := S.rho_pos p.val
-    nlinarith only [hm, hpr1, hpr2, hrp, hrxp, hryp]
+  have hρq : 27 / 125 * S.rho p.val ≤ S.rho q.val := edgeClause_radius_chain hm hpr1 hpr2
   have hρq20 : 20 * S.zeroRadius_BAUGC k / T < S.rho q.val := by
-    have h8 : 20 * S.zeroRadius_BAUGC k / T < 27 / 125 * (200 * S.zeroRadius_BAUGC k / T) := by
-      have := div_pos hRk hT0
-      rw [mul_div_assoc, mul_div_assoc]
-      nlinarith only [this]
-    have h9 : 27 / 125 * (200 * S.zeroRadius_BAUGC k / T) < 27 / 125 * S.rho p.val :=
-      mul_lt_mul_of_pos_left hρp (by norm_num)
-    linarith only [h8, h9, hρq]
+    rw [mul_div_assoc]
+    exact edgeClause_zero_radius (div_pos hRk hT0) (by rwa [mul_div_assoc] at hρp) hρq
   refine ⟨?_, fun v => ?_⟩
   · rw [S.zeroBlockCLM_stageOne_BPE k q]
     exact S.interiorMapOn_zero_eq_zero_BPS hT0 he k hρq20
   -- the zero support misses `D_a`: the model's zero block vanishes
   have hqa := (scale_mem_of_dist_lt_KC (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
-    S.family.lipschitz_scale hΛ hra hqd (by linarith only [hΛΔ])).2
+    S.family.lipschitz_scale hΛ hra hqd ((edgeClause_lambda_bounds hΛΔ).1.trans
+      (by norm_num))).2
   change S.rho q.val ≤ 5 / 4 * S.rho a.1 at hqa
   have hρa : 80 / 3 * (S.zeroRadius_BAUGC k / T) < S.rho a.1 := by
-    have h10 : 200 * S.zeroRadius_BAUGC k / T = 200 * (S.zeroRadius_BAUGC k / T) := by ring
-    have h11 : 27 / 125 * (200 * S.zeroRadius_BAUGC k / T) < S.rho q.val :=
-      lt_of_lt_of_le (mul_lt_mul_of_pos_left hρp (by norm_num)) hρq
-    linarith only [h11, hqa, h10, div_pos hRk hT0]
+    exact edgeClause_zero_reference (div_pos hRk hT0) (by rwa [mul_div_assoc] at hρp) hρq hqa
   have habs := S.not_zeroMeets_edge_BPE hΛ hΛΔ hT0 he a k hρa
   refine fderiv_block_eq_zero_of_block_zero_BPS (S.edgeModelOf_BPE a sgn c) _ (fun w => ?_) _ v
   exact S.edgeModelOf_zero_eq_zero_BPE a sgn c k habs w

@@ -1054,12 +1054,12 @@ theorem lChartAction_weak_euler_lagrange_of_spatial_derivatives
     intro r hr
     exact (hV₀ ⟨r, hr, rfl⟩).trans (le_max_left V₀ 0)
   let scale : Real := δ / (V + 1)
-  have hden : 0 < V + 1 := by linarith
+  have hden : 0 < V + 1 := by linarith only [hV0]
   have hscale : 0 < scale := div_pos hδ hden
   have hscaleV : scale * V ≤ δ := by
     calc
       scale * V ≤ scale * (V + 1) := by
-        exact mul_le_mul_of_nonneg_left (by linarith) hscale.le
+        exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) hscale.le
       _ = δ := by
         dsimp only [scale]
         field_simp
@@ -1083,7 +1083,10 @@ theorem lChartAction_weak_euler_lagrange_of_spatial_derivatives
         simpa only [Real.norm_eq_abs] using hc
       rw [norm_mul]
       simp only [Real.norm_eq_abs, abs_of_pos hscale]
-      nlinarith [abs_nonneg q.1]
+      calc
+        |q.1| * scale ≤ 1 * scale :=
+          mul_le_mul_of_nonneg_right hcabs hscale.le
+        _ = scale := one_mul scale
     calc
       ‖q.1 * scale‖ * ‖v.toFun q.2‖ ≤ scale * V := by
         exact mul_le_mul hs (hV q.2 hq.2) (norm_nonneg _) hscale.le
@@ -1120,7 +1123,7 @@ theorem lChartAction_weak_euler_lagrange_of_spatial_derivatives
             (chartGramOp (I := I) S.family p
               (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
             (w.deriv r)) 0 := by
-    with_unfolding_all exact hline
+    exact hline
   rw [hline'.deriv] at hzero
   have hd : ⇑w.deriv =ᵐ[timeMeasure L]
       fun r ↦ scale • v.deriv r := by
@@ -1157,7 +1160,7 @@ theorem lChartAction_weak_euler_lagrange_of_spatial_derivatives
     rw [show w = scale • v from rfl,
       timeH1.toFun_smul scale v hr', hdr]
     simp only [real_inner_smul_right]
-    ring
+    exact (mul_add scale _ _).symm
   rw [hscaled] at hzero
   exact (mul_eq_zero.mp hzero).resolve_left hscale.ne'
 

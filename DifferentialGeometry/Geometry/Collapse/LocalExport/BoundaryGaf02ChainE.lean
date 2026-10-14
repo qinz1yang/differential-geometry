@@ -130,7 +130,7 @@ theorem exists_boundaryGaf02ChainE_mk_BAUGD (Kj : ℕ) {cadj : ℝ} (hcadj : 0 <
     (hcw cw hcw0).1, fun p v => S.toBoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le_BDFB
       hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax he40 hT hσs hσc hγc hεr
       DP.toBoundaryAugmentedData.separated p v⟩, fun st => ⟨(hj st).1 ▸ (hO st).some, ?_⟩⟩
-  rw [hC]
+  exact congrFun hC st
 
 /-- **Inhabitant of the enhanced chain** (consumer of A2-mk v3; empty stage families, all slots
 active): A2-mk's numbers, and for every supply with the uniform register block, the separated

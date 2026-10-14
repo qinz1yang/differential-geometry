@@ -295,7 +295,7 @@ theorem exists_sobolevConst_riemannianFiberNormSq_covGrad_T_le_sq (g₀ : Smooth
   have hnn : (0 : ℝ) ≤ ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
       Tensor0SBundle.TensorRSSpace 0 (2 + 1) I x)‖ :=
     norm_nonneg _
-  nlinarith [h0', hb, hnn, mul_nonneg hCsob_nn hR]
+  nlinarith only [h0', hb, hnn, mul_nonneg hCsob_nn hR]
 
 
 theorem koszul_residual_uniform_bound_on_metric_path
@@ -349,7 +349,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     intro y v w
     have hraw := convexPerturbation_gFibreOpBound_abs (I := I) g₀ T 0 hδ hδZ s y v w
     have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 - s), abs_of_nonneg hs0]
+      rw [abs_of_nonneg (sub_nonneg.mpr hs1), abs_of_nonneg hs0]
       ring
     rwa [heq] at hraw
   have htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -420,8 +420,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
     rw [SmoothCcTensor.toSection_smul]; rfl]
   rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 2 x]
   have hss : 0 ≤ s * s := mul_nonneg hs0 hs0
-  have hs2 : s * s ≤ 1 := by nlinarith
-  have hsq1 : ((2 : ℝ) * (s * s)) ^ 2 ≤ 4 := by nlinarith [hss, hs2]
+  have hs2 : s * s ≤ 1 := by nlinarith only [hs0, hs1]
+  have hsq1 : ((2 : ℝ) * (s * s)) ^ 2 ≤ 4 := by nlinarith only [hss, hs2]
   have hcomp : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
@@ -971,7 +971,7 @@ theorem exists_sobolevConst_riemannianFiberNormSq_T_le_sq (g₀ : SmoothRiemanni
     riemannianFiberNormSq_eq_bundle_norm_sq (I := I) (M := M) g₀ 0 2 x (T.toSection x)
   have hnn : (0 : ℝ) ≤ ‖(T.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x)‖ :=
     norm_nonneg _
-  nlinarith [h0', hb, hnn, mul_nonneg hCsob_nn hR]
+  nlinarith only [h0', hb, hnn, mul_nonneg hCsob_nn hR]
 
 
 theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianFiberNormSq_uniformBound
@@ -1028,7 +1028,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
     intro y v w
     have hraw := convexPerturbation_gFibreOpBound_abs (I := I) g₀ T 0 hδ hδZ s y v w
     have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 - s), abs_of_nonneg hs0]
+      rw [abs_of_nonneg (sub_nonneg.mpr hs1), abs_of_nonneg hs0]
       ring
     rwa [heq] at hraw
   have hfield : ricciContractionRemainderField (I := I) (M := M) g₀
@@ -1067,7 +1067,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
                 palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))).toSection x) from by
     rw [SmoothCcTensor.toSection_smul]; rfl]
   rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 2 x]
-  have hsq1 : ((-(1 / 2) : ℝ) * s) ^ 2 ≤ 1 := by nlinarith
+  have hsq1 : ((-(1 / 2) : ℝ) * s) ^ 2 ≤ 1 := by nlinarith only [hs0, hs1]
   have hcomp : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
@@ -1282,7 +1282,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
       have hWB' : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
           ((palatiniRicciContractionWeightB (I := I) (M := M) g₀ T).toSection x) ≤
           KD4 * (KsR * (Csob * R) ^ 2) := hWB
-      linarith
+      linarith only [hadd, hWA', hWB']
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
           ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2

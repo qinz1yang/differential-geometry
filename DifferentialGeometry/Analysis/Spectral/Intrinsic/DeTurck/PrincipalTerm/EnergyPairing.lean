@@ -928,7 +928,7 @@ private theorem deTurckTerm_residual_ibp_zero
       (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun =
     tensorL2Inner (I := I) (M := M) g₀ 0 2 u₀.toFun
       (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun := rfl
-  linarith [hgreen, hY]
+  linarith only [hgreen, hY]
 
 theorem edgeTerm_ibp (g₀ g₁ : SmoothRiemannianMetric I M)
     (u₀ : SmoothCcTensor g₀ 0 2) :
@@ -2850,7 +2850,7 @@ private theorem termStep_pairing_diff_abs_le (g₀ g₁ : SmoothRiemannianMetric
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ (2 + (m + 1))
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
         (iteratedCovGrad (I := I) g₀ 0 2 (m + 1 + 1) u₀)).toFun := by
-    linarith [hDir, hsplit1, hMainSplit, hsplitP, hPσ]
+    linarith only [hDir, hsplit1, hMainSplit, hsplitP, hPσ]
   rw [hEq]
   have hA2 : |tensorL2Inner (I := I) (M := M) g₀ 0 (2 + m + 1)
       (oneMinusConnLapSmoothIter (I := I) g₀ 0 (2 + m + 1) k
@@ -3096,7 +3096,7 @@ private theorem oneMinusConnLapIter_dirichletSlotForm_add_termPrincipalSlotPairi
             (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))
           (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun) +
     ∑ μ ∈ Finset.range n, (H μ - H (μ + 1)) := by
-    linarith [hbase, hH0, hPSP, htele]
+    linarith only [hbase, hH0, hPSP, htele]
   rw [hgoal_eq]
   have hstepb : ∀ μ ∈ Finset.range n, |H μ - H (μ + 1)| ≤
       Cs μ * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
@@ -3191,7 +3191,7 @@ private theorem oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le_jetProd
       |tensorL2Inner (I := I) (M := M) g₀ 0 2
         (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
         (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun| := neg_le_abs _
-  linarith [h₁u, h₂u, habs1, habs2, hgreen]
+  linarith only [h₁u, h₂u, habs1, habs2, hgreen]
 
 private theorem exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jetBound_core
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
@@ -3240,7 +3240,7 @@ private theorem exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jet
     refine le_trans (hres u₀) ?_
     rw [hsum]
     have : C * (Jn * (Jn + X)) = C * Jn ^ 2 + C * (Jn * X) := by ring
-    linarith [this.le, this.ge]
+    exact this.le
   have hX_toL2 : X = ‖SmoothCcTensor.toL2 (iteratedCovGrad (I := I) g₀ 0 2 (n + 1) u₀)‖ := by
     rw [hX_def, SmoothCcTensor.norm_toL2]
   have hX_sq_le : X ^ 2 ≤ Mtop ^ 2 + Cgap * Mlow ^ 2 := by
@@ -3253,8 +3253,8 @@ private theorem exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jet
   have hA : (C + C ^ 2) * Jn ^ 2 ≤ (C + C ^ 2) * (Cjet ^ 2 * Mlow ^ 2) :=
     mul_le_mul_of_nonneg_left hJn_sq_le (by positivity)
   have hB : (1 / 4 : ℝ) * X ^ 2 ≤ (1 / 4) * (Mtop ^ 2 + Cgap * Mlow ^ 2) := by
-    linarith [hX_sq_le]
-  nlinarith only [hres_u, hyoung, hA, hB]
+    exact mul_le_mul_of_nonneg_left hX_sq_le (by norm_num)
+  linarith only [hres_u, hyoung, hA, hB]
 
 private theorem oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
@@ -3459,7 +3459,7 @@ private theorem oneMinusConnLapIter_l2Inner_deTurckPrincipalCometricTerm_le
             ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((n : ℕ) : ℝ) + 1) u₀‖ ^ 2 +
           (δ / (1 - δ)) * Cgap *
             ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2 := by ring
-  nlinarith [hstep, hr, hMnp_nn]
+  linarith only [hstep, hr]
 
 theorem deTurckPrincipalCometricTerm_spectralPairing_tsum_le
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :
@@ -3498,7 +3498,7 @@ theorem deTurckPrincipalCometricTerm_spectralPairing_tsum_le
             Clower * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((n : ℕ) : ℝ) u₀‖ ^ 2) := by
     ring
   rw [hgoal]
-  linarith [hb]
+  exact mul_le_mul_of_nonneg_left hb (by norm_num)
 
 theorem two_mul_inner_smoothCcToTensorHs_deTurckPrincipalCometricTerm_le
     (g₀ : SmoothRiemannianMetric I M) (n : ℕ) :

@@ -735,7 +735,7 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
   have hc₁0 : 0 ≤ c₁ := by rw [hc₁eq]; positivity
   have hρR : ρ ≤ R := by
     rw [hR, hx]
-    exact Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg h])
+    exact Real.le_sqrt_of_sq_le (by nlinarith only [sq_nonneg h])
   have hRRt : R ≤ Rt := sqrt_le_ballCutSq x
   have hρc : ρ * c₁ ≤ R := by
     rw [hc₁eq]
@@ -743,14 +743,15 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
     rw [this]
     have h1 : ρ ^ 2 / R ≤ R := by
       rw [div_le_iff₀ hRpos]
-      nlinarith
+      nlinarith only [hρR, hρ, hRpos]
     have h2 : 0 ≤ ρ ^ 2 / R := by positivity
-    nlinarith
+    calc
+      bc * (ρ ^ 2 / R) ≤ 1 * (ρ ^ 2 / R) := mul_le_mul_of_nonneg_right hbc1 h2
+      _ ≤ R := by simpa only [one_mul] using h1
   have ha'pos : 0 < a' := by
     rw [ha']
     have : 0 < 2 * D - 2 * ρ * c₁ := by
-      have := ballHeightAbs_pos h
-      nlinarith
+      nlinarith only [hρc, hRRt, ballHeightAbs_pos h, hD]
     positivity
   set X := deriv (Real.smoothAbs (ε / 4)) (2 * ρ / ballDen (ρ ^ 2) h -
     (1 + (ballCutSq (ρ ^ 2 + h ^ 2) - 1))) with hX
@@ -758,37 +759,40 @@ theorem hasDerivAt_ballRadius (hε : 0 < ε) (hε' : ε ≤ 1 / 8) {ρ : ℝ} (h
     (1 + (ballCutSq (ρ ^ 2 + h ^ 2) - 1))))
   rw [← hX] at hXb
   rcases lt_or_eq_of_le hXb.2 with hX1 | hX1
-  · nlinarith [mul_nonneg hc₁0 (show 0 ≤ 1 + X by linarith)]
+  · have hapos : 0 < a' * (1 - X) := mul_pos ha'pos (sub_pos.mpr hX1)
+    have hcpos : 0 ≤ c₁ * (1 + X) :=
+      mul_nonneg hc₁0 (by linarith only [hXb.1])
+    nlinarith only [hapos, hcpos]
   · -- exact zone: the cut radius moves
     have hzone : ε / 4 ≤ 2 * ρ / ballDen (ρ ^ 2) h - (1 + (ballCutSq (ρ ^ 2 + h ^ 2) - 1)) := by
       by_contra hlt
       have := deriv_smoothAbs_lt_one (show 0 < ε / 4 by positivity) (not_le.mp hlt)
       rw [← hX] at this
-      linarith
+      linarith only [this, hX1]
     have hRtc : ballCutCentre ≤ Rt := ballCutSq_ge x
     have hDRt : Rt ≤ D := by
       have := ballHeightAbs_pos h
-      linarith
+      linarith only [this, hD]
     have h2ρ : Rt * D < 2 * ρ := by
       have hdiv : Rt < 2 * ρ / D := by
         have : ε / 4 > 0 := by positivity
         change ε / 4 ≤ 2 * ρ / D - (1 + (Rt - 1)) at hzone
-        linarith
+        linarith only [this, hzone]
       rwa [lt_div_iff₀ hDpos] at hdiv
     have hρbig : 9 / 200 < ρ := by
       have : ballCutCentre * ballCutCentre ≤ Rt * D :=
         mul_le_mul hRtc (hRtc.trans hDRt) ballCutCentre_pos.le (hRtc.trans' ballCutCentre_pos.le)
       norm_num [ballCutCentre] at this
-      linarith
+      linarith only [this, h2ρ]
     have hbcpos : 0 < bc := by
       have := neg_one_lt_deriv_smoothAbs ballCutWidth_pos (show -ballCutWidth < R - ballCutCentre by
         norm_num [ballCutWidth, ballCutCentre]
-        linarith)
+        linarith only [hρbig, hρR])
       rw [hbc]
-      linarith
+      linarith only [this]
     have hc₁pos : 0 < c₁ := by rw [hc₁eq]; positivity
     rw [hX1]
-    linarith
+    linarith only [hc₁pos]
 
 theorem ballRadius_strictMonoOn (hε : 0 < ε) (hε' : ε ≤ 1 / 8) (h : ℝ) :
     StrictMonoOn (fun ρ => ballRadius ε ρ h) (Ici 0) := by

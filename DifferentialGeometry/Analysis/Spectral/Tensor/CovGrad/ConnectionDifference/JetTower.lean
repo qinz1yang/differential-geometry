@@ -2120,7 +2120,10 @@ theorem norm_iteratedCovGrad_two_ccTensor02Symm_le
         Tensor0SBundle.TensorRSSpace 0 4 I x)‖ := norm_nonneg _
     have hnn2 : (0 : ℝ) ≤ ‖((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
         Tensor0SBundle.TensorRSSpace 0 4 I x)‖ := norm_nonneg _
-    nlinarith only [hfib, hnn1, hnn2]
+    have hsquares (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+        (heq : a ^ 2 = b ^ 2) : a = b := by
+      nlinarith only [heq, ha, hb]
+    exact hsquares _ _ hnn1 hnn2 hfib
   rw [htoSec, norm_smul]
   have habs : ‖(1 / 2 : ℝ)‖ = 1 / 2 := by
     rw [Real.norm_eq_abs]; norm_num
@@ -2131,8 +2134,9 @@ theorem norm_iteratedCovGrad_two_ccTensor02Symm_le
     ((iteratedCovGrad (I := I) g₀ 0 2 2 Tsw).toSection x :
       Tensor0SBundle.TensorRSSpace 0 4 I x)
   rw [hsw_norm] at htri
-  nlinarith only [htri, norm_nonneg ((iteratedCovGrad (I := I) g₀ 0 2 2 T).toSection x :
-    Tensor0SBundle.TensorRSSpace 0 4 I x)]
+  have hhalf (a b : ℝ) (h : b ≤ a + a) : (1 / 2 : ℝ) * b ≤ a := by
+    linarith only [h]
+  exact hhalf _ _ htri
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_g1inner_eq_half_secondCovGrad_sub_connectionDifferenceSq
@@ -2183,7 +2187,12 @@ theorem covDerivConnectionDifference_g1inner_eq_half_secondCovGrad_sub_connectio
         (Y x) ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)) ζ]
   rw [connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm (I := I) g₀ g₁ T hg₁ x
         ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x (X x)) (Z x) ζ]
-  ring
+  have hcancel (a b c d e f p q r : ℝ) :
+      p + (1 / 2 : ℝ) * (a + b + c + d - e - f) - q
+          - (1 / 2 : ℝ) * (a + d - e)
+          - (1 / 2 : ℝ) * (b + c - f) - r = p - q - r := by
+    ring
+  exact hcancel _ _ _ _ _ _ _ _ _
 
 end TensorSpectral
 end Parabolic

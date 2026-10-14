@@ -929,9 +929,10 @@ theorem outerRawRetraction_factorsThrough
     Function.FactorsThrough (outerRawRetraction n φ) (outerAdjunctionMk n φ) := by
   intro z w hzw
   apply adjunctionLower_injective n φ
-  rw [← outerPush_one_eq_lower_outerRawRetraction n φ z,
-    ← outerPush_one_eq_lower_outerRawRetraction n φ w]
-  exact congrArg (fun q : outer n φ => outerPush n φ (1, (q : CellAdjunctionSpace n φ))) hzw
+  exact (outerPush_one_eq_lower_outerRawRetraction n φ z).symm.trans
+    ((congrArg (fun q : outer n φ =>
+      outerPush n φ (1, (q : CellAdjunctionSpace n φ))) hzw).trans
+        (outerPush_one_eq_lower_outerRawRetraction n φ w))
 
 noncomputable def outerAdjunctionMkContinuousMap
     {X : Type u} [TopologicalSpace X] (n : ℕ) (φ : CellBoundary n → X) :
@@ -984,29 +985,25 @@ noncomputable def outerLower {X : Type u} [TopologicalSpace X] (n : ℕ)
   let z : rawOuter n φ := ⟨Sum.inr x, by
     change (1 / 3 : ℝ) < 1
     norm_num⟩
-  have hcomp := ContinuousMap.congr_fun
-    (outerRetraction_comp_outerAdjunctionMk n φ hφ)
-    z
-  change outerRetraction n φ hφ (outerAdjunctionMk n φ z) =
-    outerRawRetraction n φ z at hcomp
-  have hlower : outerLower n φ x = outerAdjunctionMk n φ z := by
-    apply Subtype.ext
-    rfl
-  rw [hlower, hcomp]
-  exact outerRawRetraction_inr n φ x z.2
+  have hcomp : outerRetraction n φ hφ (outerAdjunctionMk n φ z) =
+      outerRawRetraction n φ z :=
+    ContinuousMap.congr_fun (outerRetraction_comp_outerAdjunctionMk n φ hφ) z
+  exact hcomp.trans (outerRawRetraction_inr n φ x z.2)
 
 theorem outerPush_one_eq_lower_outerRetraction
     {X : Type u} [TopologicalSpace X] (n : ℕ) (φ : CellBoundary n → X)
     (hφ : Continuous φ) (q : outer n φ) :
     outerPush n φ (1, (q : CellAdjunctionSpace n φ)) =
       adjunctionLower φ (outerRetraction n φ hφ q) := by
-  obtain ⟨z, rfl⟩ := (isQuotientMap_outerAdjunctionMk n φ).surjective q
-  have hcomp := ContinuousMap.congr_fun
-    (outerRetraction_comp_outerAdjunctionMk n φ hφ) z
-  change outerRetraction n φ hφ (outerAdjunctionMk n φ z) =
-    outerRawRetraction n φ z at hcomp
-  rw [hcomp]
-  exact outerPush_one_eq_lower_outerRawRetraction n φ z
+  obtain ⟨z, hz⟩ := (isQuotientMap_outerAdjunctionMk n φ).surjective q
+  have hcomp : outerRetraction n φ hφ (outerAdjunctionMk n φ z) =
+      outerRawRetraction n φ z :=
+    ContinuousMap.congr_fun (outerRetraction_comp_outerAdjunctionMk n φ hφ) z
+  exact (congrArg (fun p : outer n φ =>
+    outerPush n φ (1, (p : CellAdjunctionSpace n φ))) hz).symm.trans
+      ((outerPush_one_eq_lower_outerRawRetraction n φ z).trans
+        (congrArg (adjunctionLower φ)
+          (hcomp.symm.trans (congrArg (outerRetraction n φ hφ) hz))))
 
 noncomputable def outerHomotopyEquiv
     {X : Type u} [TopologicalSpace X] (n : ℕ) (φ : CellBoundary n → X)

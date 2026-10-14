@@ -632,9 +632,9 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     · exact (min_le_left _ _).trans (min_le_right _ _)
   set R := 1 + 2 * ε + δ / 2 with hRdef
   set r₀ := 1 + 2 * ε + δ / 4 with hr₀def
-  have hR2 : R < 2 := by rw [hRdef]; linarith
-  have hr₀R : r₀ < R := by rw [hRdef, hr₀def]; linarith
-  have hr₀pos : 0 < r₀ := by rw [hr₀def]; linarith
+  have hR2 : R < 2 := by rw [hRdef]; linarith only [hε', hδq]
+  have hr₀R : r₀ < R := by rw [hRdef, hr₀def]; linarith only [hδpos]
+  have hr₀pos : 0 < r₀ := by rw [hr₀def]; linarith only [hε, hδpos]
   have hkey : ∀ b (x : EuclideanSpace ℝ (Fin 2)), ‖x‖ ≤ R → (x, (0 : ℝ)) ∈ Ω b := fun b x hx =>
     hthick b (mem_thickening_ballSideBox hε.le hδpos hx)
   -- the germs of the two caps
@@ -653,7 +653,7 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
   set a := (4 - r₀ ^ 2) / (r₀ ^ 2 + 4) with hadef
   have ha1 : -1 < a := stereoHeight_gt_neg_one r₀
   have ha2 : a < 1 := stereoHeight_lt_one hr₀pos
-  have ha0 : 0 < a := stereoHeight_pos hr₀pos.le (by linarith)
+  have ha0 : 0 < a := stereoHeight_pos hr₀pos.le (by linarith only [hr₀R, hR2])
   let φ₀ := (DifferentialGeometry.Topology.Handle.stereoChart northPole).symm
   let φ₁ := (DifferentialGeometry.Topology.Handle.stereoChart southPole).symm
   have hφ₀src : closedBall (0 : EuclideanSpace ℝ (Fin 2)) R ⊆ φ₀.source := by
@@ -670,7 +670,8 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
       (φ₀ x : EuclideanSpace ℝ (Fin 3)) ∈ (F false).source := by
     intro x hx
     have hxR : ‖x‖ ≤ R := mem_closedBall_zero_iff.mp hx
-    refine (hFsrc false _).mpr ⟨mem_capSource_false_stereoNorth_symm (by linarith), ?_⟩
+    refine (hFsrc false _).mpr
+      ⟨mem_capSource_false_stereoNorth_symm (by linarith only [hxR, hR2]), ?_⟩
     change capMap false ((DifferentialGeometry.Topology.Handle.stereoChart northPole).symm x :
       EuclideanSpace ℝ (Fin 3)) ∈ Ω false
     rw [capMap_false_stereoNorth_symm]
@@ -679,7 +680,8 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
       (φ₁ x : EuclideanSpace ℝ (Fin 3)) ∈ (F true).source := by
     intro x hx
     have hxR : ‖x‖ ≤ R := mem_closedBall_zero_iff.mp hx
-    refine (hFsrc true _).mpr ⟨mem_capSource_true_stereoSouth_symm (by linarith), ?_⟩
+    refine (hFsrc true _).mpr
+      ⟨mem_capSource_true_stereoSouth_symm (by linarith only [hxR, hR2]), ?_⟩
     obtain ⟨h2, h1⟩ := capMap_true_stereoSouth_symm x
     have heq : capMap true ((DifferentialGeometry.Topology.Handle.stereoChart southPole).symm x :
         EuclideanSpace ℝ (Fin 3)) = ((capMap true ((DifferentialGeometry.Topology.Handle.stereoChart
@@ -699,7 +701,7 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     obtain ⟨-, hq⟩ := (hFsrc b p).mp hp2
     have hq0 : (capMap b p).2 ≤ 0 := by
       rw [capMap_snd]
-      linarith [mem_closedBall_zero_iff.mp hp1]
+      exact sub_nonpos.mpr (mem_closedBall_zero_iff.mp hp1)
     obtain ⟨y, hy, -⟩ := hG2 b _ hq hq0
     rw [hFapp, hy]
     exact mem_closedBall_zero_iff.mpr y.2
@@ -720,9 +722,10 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
       EuclideanSpace ℝ (Fin 3)), _⟫_ℝ < a
     rw [inner_stereoSouth_symm_south]
     have h1 : (0 : ℝ) < ‖x‖ ^ 2 + 4 := by positivity
-    have h2 : ‖x‖ ^ 2 < 4 := by nlinarith [norm_nonneg x]
-    have h3 : (‖x‖ ^ 2 - 4) / (‖x‖ ^ 2 + 4) < 0 := div_neg_of_neg_of_pos (by linarith) h1
-    linarith
+    have h2 : ‖x‖ ^ 2 < 4 := by nlinarith only [norm_nonneg x, hxR, hR2]
+    have h3 : (‖x‖ ^ 2 - 4) / (‖x‖ ^ 2 + 4) < 0 :=
+      div_neg_of_neg_of_pos (by linarith only [h2]) h1
+    linarith only [h3, ha0]
   -- the end-disk points read in the cell
   have hcell : ∀ b p, p ∈ (F b).source → p ∈ sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 →
       ∃ y : ClosedCell 3, F b p = y.val ∧ ballCell B e y ∈ (N b).target := by
@@ -822,7 +825,7 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
       (LinearEquiv.ofBijective _ hbij).isUnit_det'.ne_zero
     have hs := hsign y₀ y₁ hy₀ hy₁
     have hsq := sq_pos_of_ne_zero hd
-    nlinarith
+    nlinarith only [hs, hsq]
   set K₁ : Set (EuclideanSpace ℝ (Fin 3)) := Subtype.val '' {θ : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 |
       a ≤ ⟪(θ : EuclideanSpace ℝ (Fin 3)),
         ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) : EuclideanSpace ℝ (Fin 3))⟫_ℝ}
@@ -836,7 +839,8 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     exact ⟨θ, ⟨x, mem_ball_zero_iff.mpr (lt_of_le_of_lt hx hr₀R), hxθ⟩, rfl⟩
   obtain ⟨D, ⟨V₀, hV₀o, hσV₀, hV₀F, hDV₀⟩, ⟨V₁, hV₁o, hKV₁, hV₁F, hDV₁⟩⟩ :=
     DifferentialGeometry.Topology.Handle.exists_closedCell_diffeomorph_eqOn_two_boundary_disks
-      (F false) (F true) φ₀ φ₁ (R := R) (by rw [hRdef]; linarith) hφ₀src hφ₁src hF₀ hF₁
+      (F false) (F true) φ₀ φ₁ (R := R)
+      (by rw [hRdef]; linarith only [hε, hδpos]) hφ₀src hφ₁src hF₀ hF₁
       (hbd false) (hbd true) (hsd false) (hsd true) southPole ha1 ha2 hcap hφ₁cap hdisj' hori
       hK₁c hK₁φ
   -- the compression
@@ -855,19 +859,19 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
   have hδc1 : δc ≤ δ₁ := (min_le_left _ _).trans (min_le_right _ _)
   have hδcε : δc ≤ ε := min_le_right _ _
   set a' := (2 * ε - δc / 2) / δc with ha'def
-  have ha' : 0 ≤ a' := div_nonneg (by linarith) hδc.le
+  have ha' : 0 ≤ a' := div_nonneg (by linarith only [hε, hδcε]) hδc.le
   have hla' : δc * (1 / 2 + a') = 2 * ε := by
     rw [ha'def]
     field_simp
     ring
-  have hla : δc * (1 / 2 + a') ≤ 3 / 4 := by rw [hla']; linarith
+  have hla : δc * (1 / 2 + a') ≤ 3 / 4 := by rw [hla']; linarith only [hε']
   have hc2 : -(δc / 2) ≤ compress δc ha' (-(2 * ε)) := by
     rw [compress_eq_add hδc ha' (by rw [neg_mul, hla'])]
     have : δc * a' = 2 * ε - δc / 2 := by
       rw [ha'def]
       field_simp
     rw [this]
-    linarith
+    linarith only []
   let Tℝ := radialCompressDiffeo hδc ha' hla
   let T := DifferentialGeometry.Topology.Handle.closedCellDiffeomorphOfImageEq Tℝ
     (radialCompressDiffeo_image_closedBall hδc ha' hla)
@@ -894,7 +898,7 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
     have hxn1 : ‖(x : EuclideanSpace ℝ (Fin 3))‖ ≤ 1 := x.2
     have hxn2 : 1 - 2 * ε < ‖(x : EuclideanSpace ℝ (Fin 3))‖ := hx.1
     have hthk := radialCompress_mem_thickening_cap hε' hδc ha' hla
-      (show 1 + 2 * ε ≤ r₀ by rw [hr₀def]; linarith) hδc hc2 hx
+      (show 1 + 2 * ε ≤ r₀ by rw [hr₀def]; linarith only [hδpos]) hδc hc2 hx
     -- `T x` lies in the open set where `D` is the germ
     have hgerm : (T x : EuclideanSpace ℝ (Fin 3)) ∈ (F b).source ∧
         ((D (T x) : ClosedCell 3) : EuclideanSpace ℝ (Fin 3)) = F b (T x) := by
@@ -912,13 +916,13 @@ theorem PieceEmbedding.exists_ballReparam_eq_necks {W : CompactCarrier.{u}} (B :
         ((capMap b (x : EuclideanSpace ℝ (Fin 3))).1,
           compress δc ha' (capMap b (x : EuclideanSpace ℝ (Fin 3))).2) := by
       rw [hTval]
-      exact capMap_radialCompressDiffeo hδc ha' hla b (by linarith)
+      exact capMap_radialCompressDiffeo hδc ha' hla b (by linarith only [hε', hxn2])
     obtain ⟨-, hq⟩ := (hFsrc b _).mp hTs
     rw [hcapT] at hq
     have hq0 : (((capMap b (x : EuclideanSpace ℝ (Fin 3))).1,
         compress δc ha' (capMap b (x : EuclideanSpace ℝ (Fin 3))).2) :
           EuclideanSpace ℝ (Fin 2) × ℝ).2 ≤ 0 :=
-      compress_nonpos hδc ha' (by rw [capMap_snd]; linarith)
+      compress_nonpos hδc ha' (by rw [capMap_snd]; exact sub_nonpos.mpr hxn1)
     obtain ⟨y, hy, hBy⟩ := hG2 b _ hq hq0
     have hDy : D (T x) = y := by
       apply Subtype.ext

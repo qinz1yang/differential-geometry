@@ -241,7 +241,7 @@ private theorem wAlphaB_jetL2_perOrder
   have e2 : ΛCd 0 * (∑ l ∈ Finset.range (i + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 1 l (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2) ≤
       ΛCd 0 * FO i := mul_le_mul_of_nonneg_left (hOsum i (by omega)) (hΛCd_nn 0)
-  linarith [e1, e2]
+  exact add_le_add e1 e2
 
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem
@@ -268,7 +268,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_fiber_norm_
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs x
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+  have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδP : gFibreOpBound (I := I) (M := M) g₀
@@ -279,7 +279,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_fiber_norm_
     have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
     have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
     have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
+    exact le_trans (add_le_add e1 e2) (le_of_eq e3)
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
         g₀.inner y v w +
@@ -328,7 +328,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_fiber_norm_
       have h1 : ((1 - s) * δ' + s * δ) * Real.sqrt (g₀.inner x v v) < 0 :=
         mul_neg_of_neg_of_pos hδc' hsqrt_pos
       exact mul_neg_of_neg_of_pos h1 hsqrt_pos
-    linarith [le_trans habs_nn hbound]
+    exact (not_le_of_gt hrhs_neg) (le_trans habs_nn hbound)
   have htr := deTurckVectorFieldCovariantDerivativeEndomorphismInsert_iteratedCovGrad_fiber_norm_sq_eq_lowered (I := I) (M := M) g₀
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg 0 x
   have h0 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x
@@ -385,13 +385,13 @@ theorem connectionDifferenceDeTurckVectorFieldInsertDiff_metricPerturbationPath_
   obtain ⟨Fbg, hFbg_nn, hgenbg⟩ :=
     wAlphaB_jetL2_perOrder (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
   refine ⟨fun i => 2 * (F0 i + Fbg i),
-    fun i => by have := hF0_nn i; have := hFbg_nn i; linarith, ?_⟩
+    fun i => mul_nonneg (by norm_num) (add_nonneg (hF0_nn i) (hFbg_nn i)), ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i hi s hs
   by_cases hMne : Nonempty M
   · obtain ⟨x₀⟩ := hMne
     have hs0 : (0 : ℝ) ≤ s := hs.1
     have hs1 : s ≤ 1 := hs.2
-    have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+    have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
     have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
     have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
     have hδP : gFibreOpBound (I := I) (M := M) g₀
@@ -402,7 +402,7 @@ theorem connectionDifferenceDeTurckVectorFieldInsertDiff_metricPerturbationPath_
       have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
       have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
       have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-      linarith [e1, e2, e3]
+      exact le_trans (add_le_add e1 e2) (le_of_eq e3)
     have htie : ∀ (y : M) (v w : TangentSpace I y),
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
           g₀.inner y v w +
@@ -451,7 +451,7 @@ theorem connectionDifferenceDeTurckVectorFieldInsertDiff_metricPerturbationPath_
         have h1 : ((1 - s) * δ' + s * δ) * Real.sqrt (g₀.inner x₀ v v) < 0 :=
           mul_neg_of_neg_of_pos hδc' hsqrt_pos
         exact mul_neg_of_neg_of_pos h1 hsqrt_pos
-      linarith [le_trans habs_nn hbound]
+      exact (not_le_of_gt hrhs_neg) (le_trans habs_nn hbound)
     have hB0 := hgen0 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
       (convexPerturbation (I := I) g₀ T T' s) htie hδP_le hδP0 hδP hPball i hi
     have hBbg := hgenbg (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -545,8 +545,8 @@ private lemma jetL2_sum_lowShift
       intro y hy; rw [Finset.mem_range] at hy ⊢; omega
     have hss : ∑ j ∈ Finset.range (i + q), w j ≤ ∑ j ∈ Finset.range (a + q), w j :=
       Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hw j)
-    linarith
-  linarith [hA, hB]
+    exact add_le_add (le_refl 1) hss
+  exact add_le_add hB hA
 
 private lemma engineRem_le_grid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
     ∑ k ∈ Finset.range j,
@@ -666,7 +666,9 @@ private theorem exists_riemannianFiberNormSq_connectionDifference_topsep
           Combinatorics.antidiagonalTupleGridCount (j - k) *
             Combinatorics.antidiagonalTupleGridCount (k + 1)) *
           Combinatorics.antidiagonalTupleGridWindow b (j + 2))) := by
-          linarith [hhead, hrem2]
+          exact add_le_add
+            (mul_le_mul_of_nonneg_left hhead (by norm_num))
+            (mul_le_mul_of_nonneg_left hrem2 (by norm_num))
     _ = (2 * Kt0) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (j + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (j + 1) P).toSection x) +
         (2 * Kc0 j * (∑ k ∈ Finset.range j,
@@ -732,7 +734,7 @@ private theorem connectionDifference_L2_topsep
             nlinarith only [norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j P), hb, hR]
         _ = ((k : ℝ) + 1) * R ^ 2 := by
             rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
-    exact mul_le_mul_of_nonneg_left (by linarith [hsum]) (hK_nn k)
+    exact mul_le_mul_of_nonneg_left (add_le_add (le_refl 1) hsum) (hK_nn k)
   have hwin_int : MeasureTheory.Integrable (fun x => Combinatorics.antidiagonalTupleGridWindow
       (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
         ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (n + 2))
@@ -788,7 +790,7 @@ private theorem connectionDifference_L2_topsep
     _ ≤ Ktop_pt * ‖iteratedCovGrad (I := I) g₀ 0 2 (n + 1) P‖ ^ 2
         + Kc_pt n * ∑ k ∈ Finset.range (n + 2), K k * (1 + ((k : ℝ) + 1) * R ^ 2) := by
         have hmul := mul_le_mul_of_nonneg_left hwin_bd (hKc_pt_nn n)
-        linarith [hmul]
+        exact add_le_add (le_refl _) hmul
 
 private theorem wXi_L2_topsep
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -822,12 +824,9 @@ private theorem wXi_L2_topsep
         ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g_bg)‖ := by
     rw [metricLoweredConnectionDifference, iteratedCovGrad_sub]
     exact norm_sub_le _ _
-  nlinarith only [htri, hA,
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)),
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)),
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g_bg)),
-    sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ -
-      ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g_bg)‖)]
+  have hsq := sq_le_two_add _ _ _ _ _
+    (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) htri hA (le_refl _)
+  simpa only [mul_add, mul_assoc, add_assoc] using hsq
 
 private theorem wOmega_L2_topsep
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1024,7 +1023,7 @@ private theorem wOmega_L2_topsep
         rw [Finset.sum_range_succ' (fun i => A i * ∑ l ∈ Finset.range (n + 1 - i), B l) n]
         have h0 : 0 ≤ A 0 * ∑ l ∈ Finset.range (n + 1 - 0), B l :=
           mul_nonneg (hA_nn 0) (Finset.sum_nonneg fun l _ => hB_nn l)
-        linarith
+        exact le_add_of_nonneg_right h0
       calc ∑ k ∈ Finset.range n,
               riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + (n - k)) x
                   ((iteratedCovGrad (I := I) g₀ 3 1 (n - k)
@@ -1035,9 +1034,9 @@ private theorem wOmega_L2_topsep
             ≤ ∑ k ∈ Finset.range n, A (n - k) * ∑ l ∈ Finset.range (n + 1 - (n - k)), B l := hstep1
           _ = ∑ k ∈ Finset.range n, A (k + 1) * ∑ l ∈ Finset.range (n + 1 - (k + 1)), B l := hstep2
           _ ≤ ∑ i ∈ Finset.range (n + 1), A i * ∑ l ∈ Finset.range (n + 1 - i), B l := hstep3
-    nlinarith only [hcorner, hlower,
-      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (3 + n) x
-        ((iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)).toSection x)]
+    simpa only [mul_assoc] using add_le_add
+      (mul_le_mul_of_nonneg_left hcorner (show (0 : ℝ) ≤ 2 by norm_num))
+      (mul_le_mul_of_nonneg_left hlower (show (0 : ℝ) ≤ 2 by norm_num))
   have hbridge := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ 0 (1 + n)
     (iteratedCovGrad (I := I) g₀ 0 1 n (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg))
     (fun x => (2 * ΛClow 0) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + n) x
@@ -1080,7 +1079,7 @@ private theorem wOmega_L2_topsep
     have e2 : ΛCsup ^ 2 * (∑ l ∈ Finset.range (n + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 3 l (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2) ≤
         ΛCsup ^ 2 * FX n := mul_le_mul_of_nonneg_left (hXsum n hn) (sq_nonneg ΛCsup)
-    linarith [e1, e2]
+    exact add_le_add e1 e2
   have htop := hxi g₁ P htie hδ_le hδ0 hδ hPball n hn
   have hc1 : (2 * ΛClow 0) *
         ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2 ≤
@@ -1106,7 +1105,7 @@ private theorem wOmega_L2_topsep
       2 * ((n : ℝ) * operatorFieldApplicationGdiag (E := E) n) * (CT n * (ΛX 0 * FC n + ΛCsup ^ 2 * FX n)) := by
     exact mul_le_mul_of_nonneg_left hgrid_ballU
       (mul_nonneg (by norm_num) (mul_nonneg (Nat.cast_nonneg n) (operatorFieldApplicationGdiag_nonneg (E := E) n)))
-  linarith [hbridge, hc1, hc2]
+  simpa only [add_assoc] using le_trans hbridge (add_le_add hc1 hc2)
 
 private theorem wAlpha_L2_topsep
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1231,7 +1230,7 @@ private theorem wAlpha_L2_topsep
     have e2 : ΛCd 0 * (∑ l ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 1 l (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2) ≤
         ΛCd 0 * FO i := mul_le_mul_of_nonneg_left (hOsum i (by omega)) (hΛCd_nn 0)
-    linarith [e1, e2]
+    exact add_le_add e1 e2
   have hAi : ‖iteratedCovGrad (I := I) g₀ 0 2 i (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g₀ g₁ g_bg)‖ ^ 2 ≤
       Ktop_om * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P‖ ^ 2 + Com (i + 1) := by
     rw [deTurckVectorFieldCovariantDerivativeLoweredBase_iteratedCovGrad_norm_eq_succ (I := I) (M := M) g₀ g₁ g_bg i]
@@ -1241,12 +1240,9 @@ private theorem wAlpha_L2_topsep
         ‖iteratedCovGrad (I := I) g₀ 0 2 i (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)‖ := by
     rw [deTurckVectorFieldCovariantDerivativeLowered, iteratedCovGrad_add]
     exact norm_add_le _ _
-  nlinarith only [htri, hAi, hBi,
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 i (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g₀ g₁ g_bg)),
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 i (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)),
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 i (deTurckVectorFieldCovariantDerivativeLowered (I := I) (M := M) g₀ g₁ g_bg)),
-    sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 i (deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g₀ g₁ g_bg)‖ -
-      ‖iteratedCovGrad (I := I) g₀ 0 2 i (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)‖)]
+  have hsq := sq_le_two_add _ _ _ _ _
+    (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) htri hAi hBi
+  simpa only [mul_add, mul_assoc, add_assoc] using hsq
 
 end DeTurckLieCovariantDerivativeInsertionTopOrder
 

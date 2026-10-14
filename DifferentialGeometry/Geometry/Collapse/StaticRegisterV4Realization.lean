@@ -204,10 +204,9 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     if hc : C1 γ then β₀ γ hc else 1
   have B0_pos : ∀ (γ : ℝ), 0 < B0 γ := fun γ => by
     by_cases hc : C1 γ
-    · rw [show B0 γ = β₀ γ hc from dite_eq_left hc]
-      exact hβ₀ γ hc
-    · rw [show B0 γ = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show B0 γ = β₀ γ hc from
+        dite_eq_left hc).symm ▸ hβ₀ γ hc
+    · exact (show B0 γ = 1 from dite_eq_right hc).symm ▸ one_pos
   let C2 : ℝ → ℝ → ℝ → Prop := fun γ βc γc =>
     C1 γ ∧ (0 < βc ∧ βc < γc / 1000 ∧ 0 < γc ∧ γc < 1 / 100)
   have hP2 : ∀ (γ βc γc : ℝ) (hc : C2 γ βc γc), _ := fun γ βc γc hc =>
@@ -217,18 +216,16 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     if hc : C2 γ βc γc then σ₀ γ βc γc hc else 1
   have S0_pos : ∀ (γ βc γc : ℝ), 0 < S0 γ βc γc := fun γ βc γc => by
     by_cases hc : C2 γ βc γc
-    · rw [show S0 γ βc γc = σ₀ γ βc γc hc from dite_eq_left hc]
-      exact hσ₀ γ βc γc hc
-    · rw [show S0 γ βc γc = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show S0 γ βc γc = σ₀ γ βc γc hc from
+        dite_eq_left hc).symm ▸ hσ₀ γ βc γc hc
+    · exact (show S0 γ βc γc = 1 from dite_eq_right hc).symm ▸ one_pos
   let D0 : ℝ → ℝ → ℝ → ℝ := fun γ βc γc =>
     if hc : C2 γ βc γc then Δ₀ γ βc γc hc else 1
   have D0_pos : ∀ (γ βc γc : ℝ), 0 < D0 γ βc γc := fun γ βc γc => by
     by_cases hc : C2 γ βc γc
-    · rw [show D0 γ βc γc = Δ₀ γ βc γc hc from dite_eq_left hc]
-      exact hΔ₀ γ βc γc hc
-    · rw [show D0 γ βc γc = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show D0 γ βc γc = Δ₀ γ βc γc hc from
+        dite_eq_left hc).symm ▸ hΔ₀ γ βc γc hc
+    · exact (show D0 γ βc γc = 1 from dite_eq_right hc).symm ▸ one_pos
   let C3 : ℝ → ℝ → ℝ → ℝ → ℝ → Prop := fun γ βc γc β₂ Δ =>
     C2 γ βc γc ∧ (0 < β₂ ∧ β₂ ≤ B0 γ ∧ β₂ < 1 / 100 ∧ 100 / β₂ < Δ ∧ D0 γ βc γc ≤ Δ)
   have hP3 : ∀ (γ βc γc β₂ Δ : ℝ) (hc : C3 γ βc γc β₂ Δ), _ := fun γ βc γc β₂ Δ hc =>
@@ -239,18 +236,16 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     if hc : C3 γ βc γc β₂ Δ then τ₀ γ βc γc β₂ Δ hc else 1
   have T0_pos : ∀ (γ βc γc β₂ Δ : ℝ), 0 < T0 γ βc γc β₂ Δ := fun γ βc γc β₂ Δ => by
     by_cases hc : C3 γ βc γc β₂ Δ
-    · rw [show T0 γ βc γc β₂ Δ = τ₀ γ βc γc β₂ Δ hc from dite_eq_left hc]
-      exact hτ₀ γ βc γc β₂ Δ hc
-    · rw [show T0 γ βc γc β₂ Δ = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show T0 γ βc γc β₂ Δ = τ₀ γ βc γc β₂ Δ hc from
+        dite_eq_left hc).symm ▸ hτ₀ γ βc γc β₂ Δ hc
+    · exact (show T0 γ βc γc β₂ Δ = 1 from dite_eq_right hc).symm ▸ one_pos
   let BC : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun γ βc γc β₂ Δ =>
     if hc : C3 γ βc γc β₂ Δ then bc₀ γ βc γc β₂ Δ hc else 1
   have BC_pos : ∀ (γ βc γc β₂ Δ : ℝ), 0 < BC γ βc γc β₂ Δ := fun γ βc γc β₂ Δ => by
     by_cases hc : C3 γ βc γc β₂ Δ
-    · rw [show BC γ βc γc β₂ Δ = bc₀ γ βc γc β₂ Δ hc from dite_eq_left hc]
-      exact hbc₀ γ βc γc β₂ Δ hc
-    · rw [show BC γ βc γc β₂ Δ = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show BC γ βc γc β₂ Δ = bc₀ γ βc γc β₂ Δ hc from
+        dite_eq_left hc).symm ▸ hbc₀ γ βc γc β₂ Δ hc
+    · exact (show BC γ βc γc β₂ Δ = 1 from dite_eq_right hc).symm ▸ one_pos
   let C4 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop := fun γ βc γc β₂ Δ σc ε μ τ s b' s'
       =>
     C3 γ βc γc β₂ Δ ∧ (0 < σc ∧ σc ≤ S0 γ βc γc ∧ σc < 1 ∧ 0 < ε ∧ ε < 1 / 100 ∧ 0 < μ ∧ μ ≤ 1 /
@@ -271,21 +266,17 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   have A0_pos : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' : ℝ), 0 < A0 γ βc γc β₂ Δ σc ε μ τ s b' s' := fun γ
       βc γc β₂ Δ σc ε μ τ s b' s' => by
     by_cases hc : C4 γ βc γc β₂ Δ σc ε μ τ s b' s'
-    · rw [show A0 γ βc γc β₂ Δ σc ε μ τ s b' s' = a₀ γ βc γc β₂ Δ σc ε μ τ s b' s' hc from
-        dite_eq_left hc]
-      exact ha₀ γ βc γc β₂ Δ σc ε μ τ s b' s' hc
-    · rw [show A0 γ βc γc β₂ Δ σc ε μ τ s b' s' = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show A0 γ βc γc β₂ Δ σc ε μ τ s b' s' = a₀ γ βc γc β₂ Δ σc ε μ τ s b' s' hc from
+        dite_eq_left hc).symm ▸ ha₀ γ βc γc β₂ Δ σc ε μ τ s b' s' hc
+    · exact (show A0 γ βc γc β₂ Δ σc ε μ τ s b' s' = 1 from dite_eq_right hc).symm ▸ one_pos
   let B1 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' =>
     if hc : C4 γ βc γc β₂ Δ σc ε μ τ s b' s' then b₁ γ βc γc β₂ Δ σc ε μ τ s b' s' hc else 1
   have B1_pos : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' : ℝ), 0 < B1 γ βc γc β₂ Δ σc ε μ τ s b' s' := fun γ
       βc γc β₂ Δ σc ε μ τ s b' s' => by
     by_cases hc : C4 γ βc γc β₂ Δ σc ε μ τ s b' s'
-    · rw [show B1 γ βc γc β₂ Δ σc ε μ τ s b' s' = b₁ γ βc γc β₂ Δ σc ε μ τ s b' s' hc from
-        dite_eq_left hc]
-      exact hb₁ γ βc γc β₂ Δ σc ε μ τ s b' s' hc
-    · rw [show B1 γ βc γc β₂ Δ σc ε μ τ s b' s' = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show B1 γ βc γc β₂ Δ σc ε μ τ s b' s' = b₁ γ βc γc β₂ Δ σc ε μ τ s b' s' hc from
+        dite_eq_left hc).symm ▸ hb₁ γ βc γc β₂ Δ σc ε μ τ s b' s' hc
+    · exact (show B1 γ βc γc β₂ Δ σc ε μ τ s b' s' = 1 from dite_eq_right hc).symm ▸ one_pos
   let C5 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop := fun γ βc γc β₂ Δ σc ε μ τ
       s b' s' σ Λ =>
     C4 γ βc γc β₂ Δ σc ε μ τ s b' s' ∧ (0 < σ ∧ σ ≤ a₂ ∧ σ ≤ threeSplittingExclusionThreshold.{0, 0}
@@ -304,11 +295,9 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   have W0_pos : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ : ℝ), 0 < W0 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ
       := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ => by
     by_cases hc : C5 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ
-    · rw [show W0 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ = w₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ hc from
-        dite_eq_left hc]
-      exact hw₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ hc
-    · rw [show W0 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show W0 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ = w₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ hc from
+        dite_eq_left hc).symm ▸ hw₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ hc
+    · exact (show W0 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ = 1 from dite_eq_right hc).symm ▸ one_pos
   let C6 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop := fun γ βc γc β₂ Δ σc ε
       μ τ s b' s' σ Λ w =>
     C5 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ ∧ (0 < w ∧ w < W0 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ ∧ w < 4
@@ -325,11 +314,10 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   have BD_pos : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w : ℝ), 0 < BD γ βc γc β₂ Δ σc ε μ τ s b' s' σ
       Λ w := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w => by
     by_cases hc : C6 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w
-    · rw [show BD γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w = bd₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w hc
-        from dite_eq_left hc]
-      exact hbd₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w hc
-    · rw [show BD γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show BD γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w = bd₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w hc
+        from
+        dite_eq_left hc).symm ▸ hbd₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w hc
+    · exact (show BD γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w = 1 from dite_eq_right hc).symm ▸ one_pos
   let C7 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop := fun γ βc
       γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs =>
     C6 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w ∧ (0 < b ∧ b < s / 100000 ∧ b < BC γ βc γc β₂ Δ ∧ b < B1
@@ -349,11 +337,10 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   have BZ_pos : ∀ (γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs : ℝ), 0 < BZ γ βc γc β₂ Δ σc ε μ τ s
       b' s' σ Λ w b σs vs := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs => by
     by_cases hc : C7 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs
-    · rw [show BZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs = b₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ
-        w b σs vs hc from dite_eq_left hc]
-      exact hb₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs hc
-    · rw [show BZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show BZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs = b₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ
+        w b σs vs hc from
+        dite_eq_left hc).symm ▸ hb₀ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs hc
+    · exact (show BZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs = 1 from dite_eq_right hc).symm ▸ one_pos
   let C8 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ → ℝ →
       Prop := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap =>
     C7 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs ∧ (β 2 = β₂ ∧ 0 < β 1 ∧ β 1 < BZ γ βc γc β₂ Δ σc
@@ -374,11 +361,10 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w
       b σs vs β ζ cap => by
     by_cases hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap
-    · rw [show ER γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = εr γ βc γc β₂ Δ σc ε μ τ s
-        b' s' σ Λ w b σs vs β ζ cap hc from dite_eq_left hc]
-      exact hεr γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc
-    · rw [show ER γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show ER γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = εr γ βc γc β₂ Δ σc ε μ τ s
+        b' s' σ Λ w b σs vs β ζ cap hc from
+        dite_eq_left hc).symm ▸ hεr γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc
+    · exact (show ER γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = 1 from dite_eq_right hc).symm ▸ one_pos
   let DP : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ → ℝ →
       ℝ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap =>
     if hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap then δ' γ βc γc β₂ Δ σc ε μ τ s
@@ -387,11 +373,10 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w
       b σs vs β ζ cap => by
     by_cases hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap
-    · rw [show DP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = δ' γ βc γc β₂ Δ σc ε μ τ s
-        b' s' σ Λ w b σs vs β ζ cap hc from dite_eq_left hc]
-      exact hδ' γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc
-    · rw [show DP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show DP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = δ' γ βc γc β₂ Δ σc ε μ τ s
+        b' s' σ Λ w b σs vs β ζ cap hc from
+        dite_eq_left hc).symm ▸ hδ' γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc
+    · exact (show DP γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = 1 from dite_eq_right hc).symm ▸ one_pos
   let LZ : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ → ℝ →
       ℝ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap =>
     if hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap then Λ' γ βc γc β₂ Δ σc ε μ τ s
@@ -400,11 +385,10 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w
       b σs vs β ζ cap => by
     by_cases hc : C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap
-    · rw [show LZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = Λ' γ βc γc β₂ Δ σc ε μ τ s
-        b' s' σ Λ w b σs vs β ζ cap hc from dite_eq_left hc]
-      exact hΛ' γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc
-    · rw [show LZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show LZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = Λ' γ βc γc β₂ Δ σc ε μ τ s
+        b' s' σ Λ w b σs vs β ζ cap hc from
+        dite_eq_left hc).symm ▸ hΛ' γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap hc
+    · exact (show LZ γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap = 1 from dite_eq_right hc).symm ▸ one_pos
   let C9 : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ → ℝ →
       ℝ → ℝ → Prop := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e =>
     C8 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap ∧ (0 < T ∧ 20 * LZ γ βc γc β₂ Δ σc ε μ τ
@@ -423,10 +407,9 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
   let WL : ℝ → ℝ → ℝ := fun σ Λ => if hc : 0 < σ ∧ σ < 1 ∧ 0 < Λ then wL σ Λ hc else 1
   have WL_pos : ∀ σ Λ : ℝ, 0 < WL σ Λ := fun σ Λ => by
     by_cases hc : 0 < σ ∧ σ < 1 ∧ 0 < Λ
-    · rw [show WL σ Λ = wL σ Λ hc from dite_eq_left hc]
-      exact hwL σ Λ hc
-    · rw [show WL σ Λ = 1 from dite_eq_right hc]
-      exact one_pos
+    · exact (show WL σ Λ = wL σ Λ hc from
+        dite_eq_left hc).symm ▸ hwL σ Λ hc
+    · exact (show WL σ Λ = 1 from dite_eq_right hc).symm ▸ one_pos
   let VV : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (ℕ → ℝ) → ℝ → ℝ →
       ℝ → ℝ → ℝ := fun γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e =>
     if hc : C9 γ βc γc β₂ Δ σc ε μ τ s b' s' σ Λ w b σs vs β ζ cap T e then V γ βc γc β₂ Δ σc ε μ τ
@@ -620,7 +603,7 @@ theorem exists_closed_realization_C14D_VAL6 (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       (min_le_left _ _))))).le,
     (hσlt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       (min_le_right _ _))))).le⟩,
-    R.later.Λ_pos, by linarith [R.later.regScale_two],
+    R.later.Λ_pos, by linarith only [R.later.regScale_two],
     by
       have h := R.later.regScale_L
       unfold closedLongLength at h

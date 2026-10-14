@@ -61,11 +61,12 @@ theorem rank_eq_src_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ
   obtain ⟨-, hΔ, -⟩ := C.std
   fin_cases st
   · obtain ⟨j, q, rfl, hd, hη⟩ := C.circle_source_loc_BBP hp
-    exact C.stage_rank_eq_circle_BBP hβ2 hγ j hd (by linarith)
+    exact C.stage_rank_eq_circle_BBP hβ2 hγ j hd (by linarith only [hη])
   · obtain ⟨j, q, rfl, hd, hη, ht⟩ := C.edge_source_loc_BBP hp
-    exact C.stage_rank_eq_edge_BBP hσ hb j hd (by linarith) (by linarith)
+    exact C.stage_rank_eq_edge_BBP hσ hb j hd (by linarith only [hη, hΔ])
+      (by linarith only [ht, hΔ])
   · obtain ⟨j, q, rfl, hd, hη⟩ := C.slim_source_loc_BBP hp
-    exact C.stage_rank_eq_slim_BBP j hd (by linarith)
+    exact C.stage_rank_eq_slim_BBP j hd (by linarith only [hη, hΔ])
 
 include C in
 /-- **The BASES core** of the boundary chain (G11, without the later-embedding clause): sources

@@ -44,12 +44,12 @@ theorem earlyDataSharedV4_bcut_ge_RGC (K : ℕ) :
   have hPP : cgpProfileBound ≤ (earlyDataSharedV4 K).P :=
     (le_max_left _ _).trans (le_max_right _ _)
   have h4 : cgpProfileBound ^ 4 ≤ (earlyDataSharedV4 K).P ^ 4 :=
-    pow_le_pow_left₀ (by linarith) hPP 4
+    pow_le_pow_left₀ (by linarith only [hP1]) hPP 4
   have hN : (earlyDataSharedV4 K).N = gafMultiplicity := rfl
   rw [gafCutoffConstant, ClosedEarlyData.bcut, hN]
   have hpos : (0 : ℝ) ≤ 10 ^ 4 * ((gafMultiplicity : ℝ) + 1) ^ 2 := by positivity
   have := mul_le_mul_of_nonneg_left h4 hpos
-  linarith
+  linarith only [this]
 
 /-- `L₀ ≥ L_gaf`. -/
 theorem earlyDataSharedV4_L₀_ge_RGC (K : ℕ) : gafDerivativeBound ≤ (earlyDataSharedV4 K).L₀ :=
@@ -61,7 +61,7 @@ theorem earlyDataSharedV4_κ_le_RGC (K : ℕ) : (earlyDataSharedV4 K).κ ≤ gaf
   have hPP : cgpProfileBound ≤ (earlyDataSharedV4 K).P :=
     (le_max_left _ _).trans (le_max_right _ _)
   have h2 : cgpProfileBound ^ 2 ≤ (earlyDataSharedV4 K).P ^ 2 :=
-    pow_le_pow_left₀ (by linarith) hPP 2
+    pow_le_pow_left₀ (by linarith only [hP1]) hPP 2
   have hN : (earlyDataSharedV4 K).N = gafMultiplicity := rfl
   rw [gafKappa, ClosedEarlyData.κ, hN]
   have hpos : (0 : ℝ) < 1000 * ((gafMultiplicity : ℝ) + 1) * cgpProfileBound ^ 2 := by
@@ -85,41 +85,44 @@ theorem chain_stage_step_RGC {bc L₀ gc L c₀ c₁ Ξ S e Γ : ℝ} (hbc : 0 �
   set A : ℝ := 16 * (1 + bc) * (1 + L₀) with hA
   set y : ℝ := c₁ / A with hy
   have hA16 : 16 ≤ A := by
-    have h1 : 1 ≤ (1 + bc) * (1 + L₀) := by nlinarith
+    have h1 : 1 ≤ (1 + bc) * (1 + L₀) := by nlinarith only [hbc, hL₀]
     rw [hA]
-    nlinarith
-  have hApos : 0 < A := by linarith
+    nlinarith only [h1]
+  have hApos : 0 < A := by linarith only [hA16]
   have hc₁ : c₁ = A * y := by rw [hy]; field_simp
   have hy0 : 0 < y := lt_of_le_of_lt hΞ hΞc
   have hc₁pos : 0 < c₁ := by rw [hc₁]; positivity
   -- the factor `X = (5/3)ΞΣ + (1+Ξ)c₀ ≤ 2y`
   have hΞS : Ξ * S ≤ y * (1 / 2) := mul_le_mul hΞc.le hS1 hS hy0.le
   have h1Ξ : (1 + Ξ) * c₀ ≤ (11 / 10) * y :=
-    mul_le_mul (by linarith) hc₀c hc₀ (by norm_num)
-  have hX : 5 / 3 * Ξ * S + (1 + Ξ) * c₀ ≤ 2 * y := by nlinarith
+    mul_le_mul (by linarith only [hΞ1]) hc₀c hc₀ (by norm_num)
+  have hX : 5 / 3 * Ξ * S + (1 + Ξ) * c₀ ≤ 2 * y := by
+    nlinarith only [hΞS, h1Ξ, hy0]
   have hX0 : 0 ≤ 5 / 3 * Ξ * S + (1 + Ξ) * c₀ := by positivity
   -- `gc (L + c₀) ≤ bc (L₀ + 1)`
   have hgL : gc * (L + c₀) ≤ bc * (L₀ + 1) :=
-    mul_le_mul hgcb (by linarith) (by linarith) hbc
+    mul_le_mul hgcb (by linarith only [hLL, hc₀1]) (by linarith only [hL, hc₀]) hbc
   have hgL0 : 0 ≤ gc * (L + c₀) := by positivity
   have hXg : (5 / 3 * Ξ * S + (1 + Ξ) * c₀) * gc * (L + c₀) ≤ 2 * y * (bc * (L₀ + 1)) := by
     rw [mul_assoc]
-    exact mul_le_mul hX hgL hgL0 (by linarith)
+    exact mul_le_mul hX hgL hgL0 (by linarith only [hy0])
   have hbL : 2 * y * (bc * (L₀ + 1)) ≤ c₁ / 8 := by
     rw [hc₁, hA]
-    have : bc * (L₀ + 1) ≤ (1 + bc) * (1 + L₀) := by nlinarith
-    nlinarith
+    have : bc * (L₀ + 1) ≤ (1 + bc) * (1 + L₀) := by nlinarith only [hL₀]
+    nlinarith only [mul_le_mul_of_nonneg_left this hy0.le]
   have hΞL : Ξ * (L + c₀) ≤ y * (L₀ + 1) :=
-    mul_le_mul hΞc.le (by linarith) (by linarith) hy0.le
+    mul_le_mul hΞc.le (by linarith only [hLL, hc₀1]) (by linarith only [hL, hc₀]) hy0.le
   have hyL : y * (L₀ + 1) ≤ c₁ / 16 := by
     rw [hc₁, hA]
-    have : (L₀ + 1) ≤ (1 + bc) * (1 + L₀) := by nlinarith
-    nlinarith
-  have hΓS : Γ * S ≤ c₁ / 16 * (1 / 2) := mul_le_mul hΓc hS1 hS (by linarith)
+    have : (L₀ + 1) ≤ (1 + bc) * (1 + L₀) := by nlinarith only [hbc, hL₀]
+    nlinarith only [mul_le_mul_of_nonneg_left this hy0.le]
+  have hΓS : Γ * S ≤ c₁ / 16 * (1 / 2) :=
+    mul_le_mul hΓc hS1 hS (by linarith only [hc₁pos])
   have hy16 : y ≤ c₁ / 16 := by
     rw [hc₁]
-    nlinarith
-  refine ⟨by linarith, by linarith⟩
+    nlinarith only [hA16, hy0]
+  refine ⟨by linarith only [hc₀c, hX, hy16, hc₁pos],
+    by linarith only [hXg, hbL, hΞL, hyL, he, hΓS, hc₀c, hy16, hc₁pos]⟩
 
 /-- **The first stage of GAF01's reverse choice**: with `ε < c/A`, `Σ ≤ 1/2`, `e < ΓΣ/100`,
 `Γ ≤ c/16`: `(5/3)εΣ < c` and the derivative budget `(5/3)εΣ b_gaf L_gaf + εL_gaf + e < c`. -/
@@ -131,10 +134,10 @@ theorem chain_stage_zero_RGC {bc L₀ gc L c Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (
   set A : ℝ := 16 * (1 + bc) * (1 + L₀) with hA
   set y : ℝ := c / A with hy
   have hA16 : 16 ≤ A := by
-    have h1 : 1 ≤ (1 + bc) * (1 + L₀) := by nlinarith
+    have h1 : 1 ≤ (1 + bc) * (1 + L₀) := by nlinarith only [hbc, hL₀]
     rw [hA]
-    nlinarith
-  have hApos : 0 < A := by linarith
+    nlinarith only [h1]
+  have hApos : 0 < A := by linarith only [hA16]
   have hc : c = A * y := by rw [hy]; field_simp
   have hy0 : 0 < y := lt_of_le_of_lt hΞ hΞc
   have hcpos : 0 < c := by rw [hc]; positivity
@@ -143,21 +146,24 @@ theorem chain_stage_zero_RGC {bc L₀ gc L c Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (
   have hgL0 : 0 ≤ gc * L := by positivity
   have hXg : 5 / 3 * Ξ * S * gc * L ≤ 5 / 3 * (y * (1 / 2)) * (bc * L₀) := by
     have h := mul_le_mul hΞS hgL hgL0 (by positivity)
-    nlinarith
+    nlinarith only [h]
   have hbL : 5 / 3 * (y * (1 / 2)) * (bc * L₀) ≤ c / 16 := by
     rw [hc, hA]
-    have : bc * L₀ ≤ (1 + bc) * (1 + L₀) := by nlinarith
-    nlinarith
+    have : bc * L₀ ≤ (1 + bc) * (1 + L₀) := by nlinarith only [hbc, hL₀]
+    nlinarith only [mul_le_mul_of_nonneg_left this hy0.le,
+      mul_nonneg hy0.le (mul_nonneg hbc hL₀)]
   have hΞL : Ξ * L ≤ y * L₀ := mul_le_mul hΞc.le hLL hL hy0.le
   have hyL : y * L₀ ≤ c / 16 := by
     rw [hc, hA]
-    have : L₀ ≤ (1 + bc) * (1 + L₀) := by nlinarith
-    nlinarith
-  have hΓS : Γ * S ≤ c / 16 * (1 / 2) := mul_le_mul hΓc hS1 hS (by linarith)
+    have : L₀ ≤ (1 + bc) * (1 + L₀) := by nlinarith only [hbc, hL₀]
+    nlinarith only [mul_le_mul_of_nonneg_left this hy0.le]
+  have hΓS : Γ * S ≤ c / 16 * (1 / 2) :=
+    mul_le_mul hΓc hS1 hS (by linarith only [hcpos])
   have hy16 : y ≤ c / 16 := by
     rw [hc]
-    nlinarith
-  refine ⟨by linarith, by linarith⟩
+    nlinarith only [hA16, hy0]
+  refine ⟨by linarith only [hΞS, hy16, hcpos],
+    by linarith only [hXg, hbL, hΞL, hyL, he, hΓS, hcpos]⟩
 
 /-! ### The register's stage values satisfy the chain's `numbers` -/
 
@@ -249,9 +255,9 @@ theorem chain_numbers_RGC :
   have hc1p := st.c_pos 1
   have k0 := chain_stage_zero_RGC hbc hL₀ hgc hb hLg hL hΞ0p.le hΞ0c hS0p.le hS01.le hΓ0p.le
     hΓ0c he0
-  have k1 := chain_stage_step_RGC hbc hL₀ hgc hb hLg hL hc0p.le (by linarith) hc01 hΞ1p.le hΞ1c
+  have k1 := chain_stage_step_RGC hbc hL₀ hgc hb hLg hL hc0p.le (by linarith only [hc0]) hc01 hΞ1p.le hΞ1c
     hΞ11.le hS1p.le hS11.le hΓ1c he1
-  have k2 := chain_stage_step_RGC hbc hL₀ hgc hb hLg hL hc1p.le (by linarith) hc12 hΞ2p.le hΞ2c
+  have k2 := chain_stage_step_RGC hbc hL₀ hgc hb hLg hL hc1p.le (by linarith only [hc1]) hc12 hΞ2p.le hΞ2c
     hΞ21.le hS2p.le hS21.le hΓ2c he2
   have hmo : ∀ j, 128 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ * st.Sig j ≤ 1 / 5 := fun j => by
     obtain ⟨hΞp, -, -, -, -, hSΞ, -⟩ := st.stage_bounds_RGC j
@@ -262,9 +268,10 @@ theorem chain_numbers_RGC :
     have h2 : 128 * ((earlyDataSharedV4 K).Ξ j (st.Γ j))⁻¹ *
         ((earlyDataSharedV4 K).Ξ j (st.Γ j) / 10000) = 128 / 10000 := by
       field_simp
-    linarith
+    linarith only [h1, h2]
   exact ⟨fun j => ⟨(st.stage_bounds_RGC j).1, st.Sig_pos j, hmo j, (st.e_pos j).le⟩, k0.1, hc0,
-    k0.2, hc0κ.trans (by linarith), hc0S, k1.1, hc1, k1.2, hc1κ.trans (by linarith), hc1S, k2.1,
+    k0.2, hc0κ.trans (by linarith only [hκ]), hc0S, k1.1, hc1, k1.2,
+    hc1κ.trans (by linarith only [hκ]), hc1S, k2.1,
     hc2.le, k2.2⟩
 
 /-- **FC27's three test ranges and CFS15's modulus at the register's stage values**: `Γ_j < 1`,
@@ -284,7 +291,7 @@ theorem chain_ranges_RGC (j : Fin 3) :
     · exact hc0
     · exact hc1
     · exact hc2.le
-  exact ⟨hΓp, by linarith, hSp, hSΓ, hSC, hep, he1, heΓ, heS,
+  exact ⟨hΓp, by linarith only [hΓc, hcj], hSp, hSΓ, hSC, hep, he1, heΓ, heS,
     (earlyDataSharedV4_fields_VAL6 K).2.2.2.2.2.2.1 st j,
     (earlyDataSharedV4_stage_mean_VAL6 st j).1⟩
 
@@ -302,7 +309,7 @@ theorem one_le_stageNbAt_zero_RGC {D : ClosedEarlyData} (st : ClosedStage D) :
   unfold stageNbAt_V4C
   have hb := st.one_le_stageBufferAt_V4C 0
   have h1 : (1 : ℝ) ≤ (1 + 2 * (5 / 3) * 165 * stageBufferAt_V4C st 0) ^ gafStageDim 0 :=
-    one_le_pow₀ (by linarith)
+    one_le_pow₀ (by linarith only [hb])
   exact h1.trans (Nat.le_ceil _)
 
 /-- **Domination of EDP01's chain constant by the register's `C_ρ`** (D66-5; derived at the stage,
@@ -325,7 +332,7 @@ theorem ClosedStage.chain_scaleConstant_le_RGC {K : ℕ}
   have hn1 := one_le_stageNbAt_zero_RGC st
   have hmc : 0 ≤ maxCw_V4C st := maxCw_nonneg_V4C st
   have hprod : 1 * stageCwAt_V4C st 0 ≤ maxNb_V4C st * maxCw_V4C st :=
-    mul_le_mul (hn1.trans hnm) hcm hcw0 (by linarith)
+    mul_le_mul (hn1.trans hnm) hcm hcw0 (by linarith only [hn1, hnm])
   have hdiv : 1 * stageCwAt_V4C st 0 / st.Sig 0 ≤ maxNb_V4C st * maxCw_V4C st / st.Sig 0 :=
     div_le_div_of_nonneg_right hprod hS.le
   have hb := earlyDataSharedV4_bcut_ge_RGC K
@@ -333,12 +340,15 @@ theorem ClosedStage.chain_scaleConstant_le_RGC {K : ℕ}
   have hLg := one_le_gafDerivativeBound
   have hgc := gafCutoffConstant_nonneg
   have h1 : 1 + gafCutoffConstant + 1 * stageCwAt_V4C st 0 / st.Sig 0 ≤
-      1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0 := by linarith
+      1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0 :=
+    by linarith only [hb, hdiv]
   have h0 : 0 ≤ 1 + gafCutoffConstant + 1 * stageCwAt_V4C st 0 / st.Sig 0 := by
-    have : 0 ≤ 1 * stageCwAt_V4C st 0 / st.Sig 0 := div_nonneg (by linarith) hS.le
-    linarith
-  have h2 : 100 * (gafDerivativeBound + 1) ≤ 100 * ((earlyDataSharedV4 K).L₀ + 1) := by linarith
-  exact mul_le_mul h2 h1 h0 (by linarith)
+    have : 0 ≤ 1 * stageCwAt_V4C st 0 / st.Sig 0 :=
+      div_nonneg (by linarith only [hcw0]) hS.le
+    linarith only [hgc, this]
+  have h2 : 100 * (gafDerivativeBound + 1) ≤ 100 * ((earlyDataSharedV4 K).L₀ + 1) :=
+    by linarith only [hL]
+  exact mul_le_mul h2 h1 h0 (by linarith only [hLg, hL])
 
 /-- The stage radii increase: `Σ₀ < Σ₁ < Σ₂` (from `Σ_j < Γ_j/200`, `Γ_j ≤ c_j/16`,
 `c_j ≤ 3Σ_{j+1}/10`). -/
@@ -349,7 +359,9 @@ theorem ClosedStage.sig_lt_RGC {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K)
   obtain ⟨-, -, -, -, -, -, hS1, -, -, -, -, -, -, hΓ1, -⟩ := st.stage_bounds_RGC 1
   have h1 := st.Sig_pos 1
   have h2 := st.Sig_pos 2
-  constructor <;> linarith
+  constructor
+  · linarith only [hS0, hΓ0, hc0S, h1]
+  · linarith only [hS1, hΓ1, hc1S, h2]
 
 /-- **Domination of every stage output's (SMV) constant by the register's `C_ρ`** (D66-5): the
 native output of stage `j` (`ClosedStage.stageOutput_RGC`, weight constant `c_w^{(j)}`, radius
@@ -376,8 +388,8 @@ theorem ClosedStage.smv_le_scaleConstant_RGC {K : ℕ}
   have hn1 := one_le_stageNbAt_zero_RGC st
   have hmc : 0 ≤ maxCw_V4C st := maxCw_nonneg_V4C st
   have hprod : stageCwAt_V4C st j ≤ maxNb_V4C st * maxCw_V4C st := by
-    have := mul_le_mul (hn1.trans hnm) hcm hcwj (by linarith)
-    linarith
+    have := mul_le_mul (hn1.trans hnm) hcm hcwj (by linarith only [hn1, hnm])
+    linarith only [this]
   have hd1 : stageCwAt_V4C st j / st.Sig j ≤ stageCwAt_V4C st j / st.Sig 0 :=
     div_le_div_of_nonneg_left hcwj hS0 hS0j
   have hd2 : stageCwAt_V4C st j / st.Sig 0 ≤ maxNb_V4C st * maxCw_V4C st / st.Sig 0 :=
@@ -395,13 +407,13 @@ theorem ClosedStage.smv_le_scaleConstant_RGC {K : ℕ}
     have : 2 * (1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0) ≤
         ((earlyDataSharedV4 K).L₀ + 1) *
           (1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0) :=
-      mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+      mul_le_mul_of_nonneg_right (by linarith only [hL]) (by linarith only [hb, hq])
     have e : 100 * ((earlyDataSharedV4 K).L₀ + 1) *
         (1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0) / 100 =
         ((earlyDataSharedV4 K).L₀ + 1) *
           (1 + (earlyDataSharedV4 K).bcut + maxNb_V4C st * maxCw_V4C st / st.Sig 0) := by ring
     rw [e]
-    linarith
-  linarith
+    linarith only [this, hb]
+  linarith only [hd1, hd2, hX]
 
 end DifferentialGeometry.Geometry.Collapse

@@ -441,18 +441,18 @@ theorem NormalSingularCellData.exists_cross_reglued_cell_crossing_of_boundaryBra
     -, -, -, -, -, -, -, -, -,
     hGimage, hbranch, x, y, σ, ω, e, -, -, hboundaryParam, -⟩ :=
     hD.exists_cross_reglued_cell_of_boundaryBranch hc
-  exact ⟨G, hGimage, hbranch,
-    hD.doublePointSet_crossReglued_eq hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
-      hdisjoint₁₃ hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃ hbranch,
-    hD.locallyInjective_crossReglued hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
+  refine ⟨G, hGimage, hbranch, ?_, ?_, ?_, ?_, ?_⟩
+  · exact hD.doublePointSet_crossReglued_eq hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
+      hdisjoint₁₃ hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃ hbranch
+  · exact hD.locallyInjective_crossReglued hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
       hdisjoint₁₃ hP hQ hHdomain hf₁ hf₂ hf₁seam hf₂seam hH₁ hH₂ hA'def hA'seam hP' hQ'
-      hGdomain hh hf₃ hhseam hf₃seam hGH hG₃,
-    hD.fiber_le_two_crossReglued hAC hg hcompat hdomains hinter₁₂ hinter₂₃ hdisjoint₁₃
-      hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃,
-    hD.crossing_crossReglued_of_notMem_branchCarrier hAC hcover hg hcompat hdomains hinter₁₂
-      hinter₂₃ hdisjoint₁₃ hP hQ hHdomain hf₁ hf₂ hf₁seam hf₂seam hH₁ hH₂ hA'def hP' hQ'
-      hGdomain hh hf₃ hhseam hf₃seam hGH hG₃ hbranch,
-    x, y, σ, ω, e, hboundaryParam⟩
+      hGdomain hh hf₃ hhseam hf₃seam hGH hG₃
+  · exact hD.fiber_le_two_crossReglued hAC hg hcompat hdomains hinter₁₂ hinter₂₃ hdisjoint₁₃
+      hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃
+  · exact hD.crossing_crossReglued_of_notMem_branchCarrier hAC hcover hg hcompat hdomains
+      hinter₁₂ hinter₂₃ hdisjoint₁₃ hP hQ hHdomain hf₁ hf₂ hf₁seam hf₂seam hH₁ hH₂ hA'def
+      hP' hQ' hGdomain hh hf₃ hhseam hf₃seam hGH hG₃ hbranch
+  · exact ⟨x, y, σ, ω, e, hboundaryParam⟩
 
 theorem NormalSingularCellData.exists_cross_reglued_cell_crossing_outside_of_boundaryBranch
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]

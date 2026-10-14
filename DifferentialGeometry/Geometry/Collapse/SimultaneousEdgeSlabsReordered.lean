@@ -46,17 +46,18 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 theorem edge_quality_lt_one_and_inv_bound {Δ b b' s : ℝ} (hΔ1 : 1 ≤ Δ) (hb : 0 < b)
     (hbs : b < s / 100000) (hsb' : s < b' / 100000) (hb'd : b' < 1 / (1000000 * Δ)) :
     b < 1 ∧ 300 * Δ + 2 < b⁻¹ := by
-  have hb'pos : 0 < b' := by linarith
+  have hb'pos : 0 < b' := by linarith only [hb, hbs, hsb']
   have hb'Δ : b' * (1000000 * Δ) < 1 := by
     rw [lt_div_iff₀ (by positivity)] at hb'd
-    linarith
-  have hbb' : b < b' / 10000000000 := by linarith
+    exact hb'd
+  have hbb' : b < b' / 10000000000 := by linarith only [hbs, hsb']
   have hkey : b * (300 * Δ + 2) < 1 := by
-    nlinarith [mul_lt_mul_of_pos_right hbb' (show 0 < 302 * Δ by positivity)]
-  have hb1 : b < 1 := by nlinarith
+    nlinarith only [hΔ1, hb, hb'pos, hb'Δ,
+      mul_lt_mul_of_pos_right hbb' (show 0 < 302 * Δ by positivity)]
+  have hb1 : b < 1 := by nlinarith only [hkey, hΔ1, hb]
   refine ⟨hb1, ?_⟩
   rw [lt_inv_comm₀ (by positivity) hb, inv_eq_one_div, lt_div_iff₀ (by positivity)]
-  linarith
+  linarith only [hkey]
 
 /-- **The slim packets and the regular actual edge slabs on ONE tail, blueprint order.** -/
 theorem eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered
@@ -203,8 +204,9 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
+    have h100 : 100 < 100 / β₂ :=
+      (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
   obtain ⟨βs₀, hβs₀, hslimc⟩ :=
     exists_slimChart_at_centre.{uE, uH, u, 0} (E := E) (H := H) (I := I) hΔ1 hσs hσs1
   obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
@@ -235,7 +237,8 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered
     fun p hp => ?_⟩
   · obtain ⟨-, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
     have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := fun y y' =>
-      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith)
+      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans
+        (by linarith only [hdiam])
     have hsecj : ∀ x ∈ ball j ((β 1)⁻¹ * ρ j),
         SectionalBoundedBelowAt (g i) x (-(β 1 / ρ j) ^ 2) := by
       intro x hx

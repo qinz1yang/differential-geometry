@@ -1722,11 +1722,12 @@ theorem contractAlong_eq_contract_of_all
       (T.contractAlong S K hK hext hk hconn).externalCount =
         (T.contract S hext hk hconn').externalCount := by
   constructor
-  · rw [T.contractAlong_components_count S K hK hext hk hconn,
-      T.contract_components_count S hext hk hconn']
+  · exact (T.contractAlong_components_count S K hK hext hk hconn).trans
+      (T.contract_components_count S hext hk hconn').symm
   · constructor
-    · rw [T.contractAlong_pairing_count S K hK hext hk hconn,
-        T.contract_pairing_count S hext hk hconn', hAll]
+    · exact (T.contractAlong_pairing_count S K hK hext hk hconn).trans
+        ((congrArg (fun L : Finset (Fin T.pairing.count) => T.pairing.count - L.card)
+          hAll).trans (T.contract_pairing_count S hext hk hconn').symm)
     · rfl
 
 end ContractAlong

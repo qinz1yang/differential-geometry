@@ -1470,18 +1470,11 @@ theorem exists_ode_Ico_of_rm04
     exists_ode_Ico_of_rm04_launch (I := I) (Idx := Fin (Module.finrank ℝ E)) g p
   refine ⟨r, hr, ?_⟩
   intro x w hx hw K Vb b hK hVb hb hlaunch hRm h0
-  have hbasis :
-      ∀ t : Real, t ∈ Ioo (0 : Real) b →
-        ∃ basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ
-            (TangentSpace I (radialCurve (I := I) g p x t)),
-          ∀ i j,
-            g.inner (radialCurve (I := I) g p x t) (basis i) (basis j) =
-              if i = j then (1 : Real) else 0 := by
-    intro t _ht
-    exact exists_gON_tangentBasis_E (I := I) g (radialCurve (I := I) g p x t)
-  choose basis hON using hbasis
-  exact hODE x w hx hw hK hVb hb hlaunch basis
-    (fun t ht i j => hON t ht i j) hRm h0
+  exact hODE x w hx hw hK hVb hb hlaunch
+    (fun t _ht => Classical.choose
+      (exists_gON_tangentBasis_E (I := I) g (radialCurve (I := I) g p x t)))
+    (fun t _ht => Classical.choose_spec
+      (exists_gON_tangentBasis_E (I := I) g (radialCurve (I := I) g p x t))) hRm h0
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1523,18 +1516,10 @@ theorem exists_ode_Ico_of_rm04_norm
   intro x w hx hw K R Vb b hK hVb hb hlaunch hKbound hRm h0
   refine hODE x w hx hw hK hVb hb hlaunch ?_ h0
   intro t ht
-  set C : Real := Real.sqrt ((Fintype.card (Fin 1 -> Fin (Module.finrank ℝ E)) : Real))
-    with hC_def
-  set A : Real := Real.sqrt (Tensor0SBundle.normSq0S (I := I) g
-    (radialCurve (I := I) g p x t) 4
-    (DifferentialGeometry.Geometry.Curvature.metricRm04At
-      (I := I) (M := M) g (radialCurve (I := I) g p x t))) with hA_def
-  have hCnn : 0 ≤ C := by rw [hC_def]; exact Real.sqrt_nonneg _
-  have hVsq : 0 ≤ Vb ^ 2 := sq_nonneg Vb
-  have hA_le_R : A ≤ R := by rw [hA_def]; exact hRm t ht
-  have hmul : C * A * Vb ^ 2 ≤ C * R * Vb ^ 2 := by
-    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hA_le_R hCnn) hVsq
-  exact le_trans hmul hKbound
+  exact le_trans
+    (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (hRm t ht) (Real.sqrt_nonneg _))
+      (sq_nonneg Vb)) hKbound
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1703,7 +1688,8 @@ theorem exists_radial_jacobi_regularity_and_second_derivative_bound
   have hw₀ : ‖w‖ < r₀ := lt_of_lt_of_le hw (min_le_left _ _)
   have hx₁ : ‖x‖ < r₁ := lt_of_lt_of_le hx (min_le_right _ _)
   have hw₁ : ‖w‖ < r₁ := lt_of_lt_of_le hw (min_le_right _ _)
-  exact ⟨(hdiff x w hx₀ hw₀ hb).1, (hdiff x w hx₀ hw₀ hb).2,
+  have hregularity := hdiff x w hx₀ hw₀ hb
+  exact ⟨hregularity.1, hregularity.2,
     hODE x w hx₁ hw₁ hK hVb hb hlaunch hKbound hRm⟩
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -1745,16 +1731,10 @@ theorem exists_rm04_basis
     exists_radial_jacobi_regularity_and_second_derivative_bound (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b hK hVb hb hsmall hlaunch hKbound hRm
-  refine ⟨?_, ?_, ?_⟩
-  · intro k
-    exact (hdata x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) hx (hsmall k)
-      hK hVb hb hlaunch hKbound hRm).1
-  · intro k
-    exact (hdata x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) hx (hsmall k)
-      hK hVb hb hlaunch hKbound hRm).2.1
-  · intro k
-    exact (hdata x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) hx (hsmall k)
-      hK hVb hb hlaunch hKbound hRm).2.2
+  have hbound := fun k : Fin (Module.finrank ℝ E) =>
+    hdata x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) hx (hsmall k)
+      hK hVb hb hlaunch hKbound hRm
+  exact ⟨fun k => (hbound k).1, fun k => (hbound k).2.1, fun k => (hbound k).2.2⟩
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_rm04_pack

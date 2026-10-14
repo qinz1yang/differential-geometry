@@ -893,9 +893,9 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_n
   filter_upwards [hsliver.eventually (gt_mem_nhds (show (0 : ℝ) < -s by linarith))] with n hn
   have h1 : t n - t₀ n < -s / R n := by
     rw [lt_div_iff₀ (hR n)]
-    linarith
-  have h2 : s / R n = -(-s / R n) := by ring
-  linarith
+    simpa only [mul_comm] using hn
+  rw [neg_div] at h1
+  linarith only [h1]
 
 theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_isTracedRegion
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
@@ -1005,13 +1005,11 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_i
     exists_ancient_pointed_flow_limit_of_isTracedRegion_of_admissible_times H t y R hR hRlim
       htraced hκ hρ (A := fun n v => v ≤ t n)
       (fun s hs => Eventually.of_forall fun n => by
-        have : s / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hs.le (hR n).le
-        linarith)
+        exact add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hs.le (hR n).le))
       (fun n v p r hv _ hr hpc => hnc n v p r hv hr hpc) hPhi hpinch
   refine ⟨W, h, fun k => (hk k).mono fun n hn => ⟨hn.1, hn.2.1, hn.2.2.1, hn.2.2.2.1,
     fun σ hσ => hn.2.2.2.2 σ hσ ?_⟩, hlip, hscal, hlow, f, hf, P, F, hCd, hPc, hconn, hballF, V,
     N, hV, hVF, φ, hφ, hφF, G, hG0, hG, ψ, hψ, hconv⟩
-  have : σ / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hσ.2 (hR n).le
-  linarith
+  exact add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hσ.2 (hR n).le)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

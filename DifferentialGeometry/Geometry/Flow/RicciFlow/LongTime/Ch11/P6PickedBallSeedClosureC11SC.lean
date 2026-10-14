@@ -63,9 +63,9 @@ theorem le_two_mul_of_abs_inv_max_sub_le_C11SC {M R Rt Δ : ℝ} {C : ℝ≥0} (
   have hlow := (abs_le.mp hrec).1
   have hhalf : C * Δ ≤ (2 * M)⁻¹ := by
     rw [inv_eq_one_div, le_div_iff₀ (by positivity : 0 < 2 * M)]
-    nlinarith
+    nlinarith only [htime]
   have htwo : M⁻¹ = 2 * (2 * M)⁻¹ := by field_simp
-  have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith
+  have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith only [hlow, hhalf, htwo]
   exact (le_max_right M R).trans
     ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
 
@@ -83,7 +83,7 @@ theorem ObservedHistory.scalar_le_two_mul_of_derivativeBound_C11SC (H : Observed
   have hd := hL.dist_le_mul s ⟨hs1, hsv⟩ v ⟨hs1.trans hsv, le_rfl⟩
   have hsv' : |s - v| = v - s := by
     rw [abs_sub_comm]
-    exact abs_of_nonneg (by linarith)
+    exact abs_of_nonneg (sub_nonneg.mpr hsv)
   rw [Real.dist_eq, Real.dist_eq, hsv'] at hd
   exact le_two_mul_of_abs_inv_max_sub_le_C11SC hM hy hd hbud
 
@@ -118,24 +118,25 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     le_trans (by positivity) (le_max_right _ _)
   have hKr0 : 0 ≤ Kr := by positivity
   have hΛq : 0 < Λ * q := mul_pos hΛ hq
-  have hCq : 0 < C * q := mul_pos (by linarith) hq
+  have hCq : 0 < C * q := mul_pos (zero_lt_one.trans_le hC1) hq
   have hsq : 0 < Real.sqrt q := Real.sqrt_pos.2 hq
   -- 时间：`q (v − s) ≤ β`
   have hqvs : q * (v - s) ≤ β := by
-    have hvs : v - s ≤ β / q := by linarith
+    have hvs : v - s ≤ β / q := by linarith only [hs1]
     have h := mul_le_mul_of_nonneg_left hvs hq.le
     rwa [mul_div_cancel₀ _ hq.ne'] at h
   have hs0' : 0 < s := by
     by_contra hneg
     have hle := not_lt.mp hneg
-    nlinarith
+    nlinarith only [hq, hqs, hle]
   -- (2) ODE：`Ω × [s, v]` 上 `R ≤ 2Λq`
   have hode : ∀ y ∈ riemannianBallOf ((H.event j).incoming.flow.base.metric v) w
       (A / Real.sqrt q), ∀ r ∈ Icc s v, (H.event j).incoming.flow.scalar r y ≤ 2 * (Λ * q) := by
     intro y hy r hr
     refine H.scalar_le_two_mul_of_derivativeBound_C11SC j hder hΛq hqcan hv2
       (hs0.le.trans hr.1) hr.2 ?_ y (htop y hy)
-    have hvr : q * (v - r) ≤ β := by nlinarith [hr.1]
+    have hvr : q * (v - r) ≤ β :=
+      (mul_le_mul_of_nonneg_left (sub_le_sub_left hr.1 v) hq.le).trans hqvs
     have hCt : (0 : ℝ) ≤ Ctime := Ctime.coe_nonneg
     calc (Ctime : ℝ) * (Λ * q) * (v - r) = Ctime * Λ * (q * (v - r)) := by ring
       _ ≤ Ctime * Λ * β := mul_le_mul_of_nonneg_left hvr (by positivity)
@@ -156,7 +157,7 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     have hsc : metricScalarAt ((H.event j).incoming.flow.base.metric r) y ≤ (2 * Λ) * q := by
       have h := hode y hy r hr
       change (H.event j).incoming.flow.scalar r y ≤ (2 * Λ) * q
-      linarith
+      simpa only [mul_assoc] using h
     have hqr : 1 ≤ q * r := hqs.trans (mul_le_mul_of_nonneg_left hr.1 hq.le)
     have h := sqrt_rmNormSq_le_of_HI_scalar_C11G _ y ha₀ hr0 hq hqr (by positivity) hfix hsc
     have h' : Real.sqrt (normSq0S ((H.event j).incoming.flow.base.metric r) y 4
@@ -167,7 +168,7 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
       (metricRm04At ((H.event j).incoming.flow.base.metric r) y)
     · rw [← Real.sq_sqrt h0]
       exact pow_le_pow_left₀ hN h' 2
-    · nlinarith [sq_nonneg (Kr * q)]
+    · exact (lt_of_not_ge h0).le.trans (sq_nonneg (Kr * q))
   -- (4) 度量比较 `g(v) ≤ e^{18 Kr β} g(s)` 于 `Ω`
   have hnext : ∀ i : Fin H.eventCount, j.castSucc = i.castSucc → v < H.time i.succ := by
     intro i hi
@@ -187,10 +188,10 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     rw [ObservedHistory.stageMetric_castSucc_apply,
       ObservedHistory.stageMetric_castSucc_apply] at h
     refine h.trans (mul_le_mul_of_nonneg_right ?_ (metric_inner_self_nonneg _ _ _))
-    rw [hexp, Real.sqrt_sq (mul_nonneg hKr0 hq.le), abs_of_nonneg (by linarith)]
+    rw [hexp, Real.sqrt_sq (mul_nonneg hKr0 hq.le), abs_of_nonneg (by linarith only [hsv])]
     apply Real.exp_le_exp.2
     have h18 := mul_le_mul_of_nonneg_left hqvs (by positivity : (0 : ℝ) ≤ 18 * Kr)
-    nlinarith
+    nlinarith only [h18]
   -- (4′) first-exit 球包含：`B_s(x, ℓ) ⊆ B_v(x, e^{9Krβ} ℓ) ⊆ Ω`
   have hr0 : 0 < Rad / Real.sqrt q :=
     ENNReal.ofReal_pos.mp (lt_of_le_of_lt (zero_le (α := ENNReal)) hxw)
@@ -198,7 +199,7 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
     have := Real.sqrt_pos.2 hCq
     positivity
   have hℓq : 1 / Real.sqrt (C * q) ≤ 1 / Real.sqrt q :=
-    one_div_le_one_div_of_le hsq (Real.sqrt_le_sqrt (by nlinarith))
+    one_div_le_one_div_of_le hsq (Real.sqrt_le_sqrt (by nlinarith only [hC1, hq]))
   have hsqe : Real.sqrt (Real.exp (9 * Kr * β) ^ 2) = Real.exp (9 * Kr * β) :=
     Real.sqrt_sq (Real.exp_pos _).le
   have hΩ : riemannianBallOf ((H.event j).incoming.flow.base.metric v) x
@@ -221,7 +222,7 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
           (Rad + Real.exp (9 * Kr * β)) / Real.sqrt q := by ring
       have h3 : (Rad + Real.exp (9 * Kr * β)) / Real.sqrt q ≤ A / Real.sqrt q :=
         div_le_div_of_nonneg_right hrad hsq.le
-      linarith
+      linarith only [h1, h2, h3]
     calc riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w y
         ≤ riemannianEDistOf ((H.event j).incoming.flow.base.metric v) w x +
           riemannianEDistOf ((H.event j).incoming.flow.base.metric v) x y :=
@@ -239,7 +240,7 @@ theorem ObservedHistory.windowScal_of_pickedTop_C11SC (H : ObservedHistory.{u})
   -- (5) `R(s, z) ≤ 2Λq ≤ Cq`
   have hzs := hode z hzΩ s ⟨le_rfl, hsv⟩
   have hCq' := mul_le_mul_of_nonneg_right hΛC hq.le
-  linarith
+  linarith only [hzs, hCq']
 
 end WindowScal
 
@@ -293,12 +294,12 @@ theorem pickedBallWindowSeedAll_of_firstExit_C11SC (K : RetainedCoreHistory.{u})
     have hpos : 0 < v - β / (K.toHistory.event j).incoming.flow.scalar v w := by
       by_contra hneg
       have hle := not_lt.mp hneg
-      nlinarith
+      nlinarith only [hR, hlate, hle]
     have h1' : R * (v - β / (K.toHistory.event j).incoming.flow.scalar v w) ≤ R * s :=
       mul_le_mul_of_nonneg_left hs hR.le
     have h2' : R * s ≤ (K.toHistory.event j).incoming.flow.scalar v w * s :=
       mul_le_mul_of_nonneg_right hRq (hpos.le.trans hs)
-    linarith
+    exact hlate.trans (h1'.trans h2')
   exact K.toHistory.seed_closure_firstExit_P6L4 haT hsmall hclock seedTrace ha₀ hpin j h1 h2 w x
     hdσ ENNReal.toReal_nonneg hR hRq hC1 hRr hL hwv hx hwin hv'v hv'1 hv2 (hav.trans hwin)
     hvT (hlate' v' hwin)

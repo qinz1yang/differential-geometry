@@ -265,12 +265,17 @@ theorem circle_row_cgp_BPC {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (h
           ∀ u v, blockMarkerCLM (cgpScaleTag_BAUGP S.family.toLocalPacketsOnB S.family.zero)
             (fderiv ℝ (tcpPrunedModel_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1
               Bτ cτ) u v) = 0 := by
-  have hrt := tcp05_row_table_PLN_BAUGP heg heg1 hν hν1
-  obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, hrow⟩ := hrt
-  refine ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, fun Δ hΔ => ?_⟩
-  have hrΔ := hrow Δ hΔ
-  obtain ⟨η₁, hη₁, hrowΔ⟩ := hrΔ
-  refine ⟨η₁, hη₁, ?_⟩
+  refine (tcp05_row_table_PLN_BAUGP heg heg1 hν hν1).elim fun σ hσ => ?_
+  refine ⟨σ, hσ.1, hσ.2.1, ?_⟩
+  refine hσ.2.2.elim fun η₂ hη₂ => ?_
+  refine hη₂.elim fun γ₀ hγ₀ => ?_
+  refine hγ₀.elim fun ηc hηc => ?_
+  refine hηc.elim fun θt hθt => ?_
+  refine ⟨η₂, γ₀, ηc, θt, hθt.1, hθt.2.1, hθt.2.2.1,
+    hθt.2.2.2.1, hθt.2.2.2.2.1, fun Δ hΔ => ?_⟩
+  refine (hθt.2.2.2.2.2 Δ hΔ).elim fun η₁ hη₁ => ?_
+  refine ⟨η₁, hη₁.1, ?_⟩
+  have hrowΔ := @hη₁.2
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
     h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
     h26 h27 h28 h29 h30 h31 a
@@ -334,12 +339,17 @@ theorem circle_row_supply_BPC {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100)
               eg * Real.sqrt ((S.rho a.1)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
         ∀ u v : ℝ², ((fderiv ℝ (S.circleModelOf_BPC a Ac cc A1 c1 Bτ cτ) u v)
           S.scaleTag_BAUGA).snd = 0 := by
-  have hc := circle_row_cgp_BPC heg heg1 hν hν1
-  obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, hrow⟩ := hc
-  refine ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, fun Δ hΔ => ?_⟩
-  have hrΔ := hrow Δ hΔ
-  obtain ⟨η₁, hη₁, hrowΔ⟩ := hrΔ
-  refine ⟨η₁, hη₁, ?_⟩
+  refine (circle_row_cgp_BPC heg heg1 hν hν1).elim fun σ hσ => ?_
+  refine ⟨σ, hσ.1, hσ.2.1, ?_⟩
+  refine hσ.2.2.elim fun η₂ hη₂ => ?_
+  refine hη₂.elim fun γ₀ hγ₀ => ?_
+  refine hγ₀.elim fun ηc hηc => ?_
+  refine hηc.elim fun θt hθt => ?_
+  refine ⟨η₂, γ₀, ηc, θt, hθt.1, hθt.2.1, hθt.2.2.1,
+    hθt.2.2.2.1, hθt.2.2.2.2.1, fun Δ hΔ => ?_⟩
+  refine (hθt.2.2.2.2.2 Δ hΔ).elim fun η₁ hη₁ => ?_
+  refine ⟨η₁, hη₁.1, ?_⟩
+  have hrowΔ := @hη₁.2
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
     h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
     h26 h27 h28 h29 h30 h31 a

@@ -933,6 +933,25 @@ private theorem norm_sq_le_of_norm_le_mul_sqrt {V : Type*} [SeminormedAddCommGro
   have h2 := pow_le_pow_left₀ (norm_nonneg v) h 2
   rwa [mul_pow, hSw_sq] at h2
 
+private theorem norm_firstOrder_piece_sum_le {V : Type*} [SeminormedAddCommGroup V]
+    {z c₁ b₁ c₂ c₃ c₄ c₅ c₆ b₂ c₇ c₈ c₉ c₁₀ c₁₁ : V} {C B Z : ℝ}
+    (hc₁ : ‖c₁‖ ≤ C) (hb₁ : ‖b₁‖ ≤ B) (hc₂ : ‖c₂‖ ≤ C)
+    (hc₃ : ‖c₃‖ ≤ C) (hc₄ : ‖c₄‖ ≤ C) (hc₅ : ‖c₅‖ ≤ C)
+    (hc₆ : ‖c₆‖ ≤ C) (hb₂ : ‖b₂‖ ≤ B) (hc₇ : ‖c₇‖ ≤ C)
+    (hc₈ : ‖c₈‖ ≤ C) (hc₉ : ‖c₉‖ ≤ C) (hc₁₀ : ‖c₁₀‖ ≤ C)
+    (hz : ‖z‖ ≤ Z) (hc₁₁ : ‖c₁₁‖ ≤ C) :
+    ‖z + (c₁ + b₁ - c₂ - c₃ - c₄ - c₅)
+      + (c₆ + b₂ - c₇ - c₈ - c₉ - c₁₀) + c₁₁‖ ≤ 11 * C + 2 * B + Z := by
+  have hblock₁ := DifferentialGeometry.Analysis.norm_add_sub_sub_sub_sub_le c₁ b₁ c₂ c₃ c₄ c₅
+  have hblock₂ := DifferentialGeometry.Analysis.norm_add_sub_sub_sub_sub_le c₆ b₂ c₇ c₈ c₉ c₁₀
+  have htri₁ := norm_add_le
+    (z + (c₁ + b₁ - c₂ - c₃ - c₄ - c₅) + (c₆ + b₂ - c₇ - c₈ - c₉ - c₁₀)) c₁₁
+  have htri₂ := norm_add_le
+    (z + (c₁ + b₁ - c₂ - c₃ - c₄ - c₅)) (c₆ + b₂ - c₇ - c₈ - c₉ - c₁₀)
+  have htri₃ := norm_add_le z (c₁ + b₁ - c₂ - c₃ - c₄ - c₅)
+  linarith only [hblock₁, hblock₂, htri₁, htri₂, htri₃,
+    hc₁, hb₁, hc₂, hc₃, hc₄, hc₅, hc₆, hb₂, hc₇, hc₈, hc₉, hc₁₀, hz, hc₁₁]
+
 theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_allOrder_tameEnvelope
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -1007,166 +1026,26 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_allOrder_tameEnvelope
   rw [deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (I := I) (M := M) g₀ g₁ g_bg]
   simp only [iteratedCovGrad_add, iteratedCovGrad_sub]
   refine norm_sq_le_of_norm_le_mul_sqrt hSw_sq (by positivity) ?_
-  have hsqrtPc_nn : 0 ≤ Real.sqrt (Pc i) := Real.sqrt_nonneg _
-  have hsqrtPb_nn : 0 ≤ Real.sqrt (Pb i) := Real.sqrt_nonneg _
-  have hblock1 := DifferentialGeometry.Analysis.norm_add_sub_sub_sub_sub_le
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-        (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-  have hblock2 := DifferentialGeometry.Analysis.norm_add_sub_sub_sub_sub_le
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-        (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-  have htri1 := norm_add_le
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
-          (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ g_bg))
-      + (iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        + iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-            (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
-            (connectionDifferenceSection (I := I) g₁ g₀)))
-      + (iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        + iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-            (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
-            (connectionDifferenceSection (I := I) g₁ g₀))))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
-        (connectionDifferenceSection (I := I) g₁ g₀)))
-  have htri2 := norm_add_le
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
-          (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ g_bg))
-      + (iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        + iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-            (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
-            (connectionDifferenceSection (I := I) g₁ g₀))
-        - iteratedCovGrad (I := I) g₀ 3 2 i
-          (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
-            (connectionDifferenceSection (I := I) g₁ g₀))))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-          (connectionDifferenceSection (I := I) g₁ g₀))
-      + iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-          (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg))
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
-          (connectionDifferenceSection (I := I) g₁ g₀))
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
-          (connectionDifferenceSection (I := I) g₁ g₀))
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
-          (connectionDifferenceSection (I := I) g₁ g₀))
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
-          (connectionDifferenceSection (I := I) g₁ g₀)))
-  have htri3 := norm_add_le
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-      (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC lieFirstOrderRhoSlot0
-        (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g₀ g₁ g_bg)))
-    (iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-          (connectionDifferenceSection (I := I) g₁ g₀))
-      + iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-          (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg))
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
-          (connectionDifferenceSection (I := I) g₁ g₀))
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
-          (connectionDifferenceSection (I := I) g₁ g₀))
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
-          (connectionDifferenceSection (I := I) g₁ g₀))
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaF (Equiv.refl (Fin 3))
-          (connectionDifferenceSection (I := I) g₁ g₀)))
-  have h1 := hcd lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-  have h2 := hpb lieFirstOrderSigmaA (Equiv.refl (Fin 3))
-  have h3 := hcd lieFirstOrderSigmaC (Equiv.refl (Fin 3))
-  have h4 := hcd lieFirstOrderSigmaD lieFirstOrderRhoSlot0
-  have h5 := hcd (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
-  have h6 := hcd lieFirstOrderSigmaF (Equiv.refl (Fin 3))
-  have h7 := hcd lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-  have h8 := hpb lieFirstOrderSigmaASwap (Equiv.refl (Fin 3))
-  have h9 := hcd lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
-  have h10 := hcd lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
-  have h11 := hcd lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
-  have h12 := hcd lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3))
-  have h13 := hbg lieFirstOrderSigmaC lieFirstOrderRhoSlot0
-  have h14 := hcd (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0
-  linarith [htri1, htri2, htri3, hblock1, hblock2]
+  calc
+    _ ≤ 11 * (Real.sqrt (Pc i) * Sw) + 2 * (Real.sqrt (Pb i) * Sw)
+        + Real.sqrt (Pbg i) * Sw :=
+      norm_firstOrder_piece_sum_le
+        (hcd lieFirstOrderSigmaA (Equiv.refl (Fin 3)))
+        (hpb lieFirstOrderSigmaA (Equiv.refl (Fin 3)))
+        (hcd lieFirstOrderSigmaC (Equiv.refl (Fin 3)))
+        (hcd lieFirstOrderSigmaD lieFirstOrderRhoSlot0)
+        (hcd (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1)
+        (hcd lieFirstOrderSigmaF (Equiv.refl (Fin 3)))
+        (hcd lieFirstOrderSigmaASwap (Equiv.refl (Fin 3)))
+        (hpb lieFirstOrderSigmaASwap (Equiv.refl (Fin 3)))
+        (hcd lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3)))
+        (hcd lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0)
+        (hcd lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1)
+        (hcd lieFirstOrderSigmaFSwap (Equiv.refl (Fin 3)))
+        (hbg lieFirstOrderSigmaC lieFirstOrderRhoSlot0)
+        (hcd (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot0)
+    _ = (11 * Real.sqrt (Pc i) + 2 * Real.sqrt (Pb i) + Real.sqrt (Pbg i)) * Sw := by
+      ring
 
 theorem linearizedRicciFirstOrderCorrectionField_allOrder_tameEnvelope_interface
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

@@ -192,8 +192,11 @@ theorem gaf04_first_G47 {vs ζ Λz : ℝ}
   have hr : 0 < ρ (C.sel 0 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
       P.toLocalChartFamily P.zero 0) p)) := hρ _
   have hself := hFM _ hx ⟨_, mem_closedBall_self (by positivity), mem_ball_self (by positivity)⟩
-  rw [← marker_starProjection_orth_ker_G47, hloc, marker_starProjection_orth_ker_G47]
-  exact hself.1
+  let v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
+    blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (cgpMarkerTag P.toLocalChartFamily P.zero (.inl i))
+  exact (marker_starProjection_orth_ker_G47 v ((C.slot 0).map z)).symm.trans
+    ((congrArg v hloc).trans ((marker_starProjection_orth_ker_G47 v _).trans hself.1))
 
 /-- **GAF04 on the chain, edge stage: `p ∈ B(c_i, 100Δρ(c_i))`, `|η_i(p)| ≤ 7Δ`, `t(p) ≤ 7Δ`**
 (B:5896), as a consumer of the
@@ -273,8 +276,11 @@ theorem gaf04_edge_G47 {vs ζ Λz : ℝ}
   have hr : 0 < ρ (C.sel 1 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
       P.toLocalChartFamily P.zero 1) p)) := hρ _
   have hself := hFM _ hx ⟨_, mem_closedBall_self (by positivity), mem_ball_self (by positivity)⟩
-  rw [← marker_starProjection_orth_ker_G47, hloc, marker_starProjection_orth_ker_G47]
-  exact hself.1
+  let v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
+    blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i)))
+  exact (marker_starProjection_orth_ker_G47 v ((C.slot 1).map z)).symm.trans
+    ((congrArg v hloc).trans ((marker_starProjection_orth_ker_G47 v _).trans hself.1))
 
 /-- **GAF04 on the chain, slim stage: `p ∈ B(c_i, 10⁶Δρ(c_i))`, `|η_i(p)| ≤ 7·10⁵Δ`** (B:5896), as
 a consumer of the
@@ -354,8 +360,11 @@ theorem gaf04_slim_G47 {vs ζ Λz : ℝ}
   have hr : 0 < ρ (C.sel 2 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
       P.toLocalChartFamily P.zero 2) p)) := hρ _
   have hself := hFM _ hx ⟨_, mem_closedBall_self (by positivity), mem_ball_self (by positivity)⟩
-  rw [← marker_starProjection_orth_ker_G47, hloc, marker_starProjection_orth_ker_G47]
-  exact hself.1
+  let v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
+    blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i)))
+  exact (marker_starProjection_orth_ker_G47 v ((C.slot 2).map z)).symm.trans
+    ((congrArg v hloc).trans ((marker_starProjection_orth_ker_G47 v _).trans hself.1))
 
 end Gaf02Chain
 

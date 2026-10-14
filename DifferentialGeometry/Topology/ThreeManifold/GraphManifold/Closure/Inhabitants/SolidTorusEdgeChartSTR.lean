@@ -63,26 +63,26 @@ theorem zOf_qOf_STR {r : ℝ} (hr : 0 < r) (Z : ℝ) : zOf_STR (qOf_STR r Z) = Z
   field_simp
 
 theorem qOf_zOf_STR {q : ℂ} (hq : q.re < ‖q‖) : qOf_STR ‖q‖ (zOf_STR q) = q := by
-  have hpos : 0 < ‖q‖ - q.re := sub_pos.mpr hq
-  have hr : 0 < ‖q‖ := by
-    have h1 := Complex.abs_re_le_norm q
-    have h2 := neg_abs_le q.re
-    linarith
+  have hd : ‖q‖ - q.re ≠ 0 := (sub_pos.mpr hq).ne'
+  have hr : ‖q‖ ≠ 0 := by
+    intro hn
+    have hq0 : q = 0 := norm_eq_zero.mp hn
+    simp [hq0] at hq
   have hsq : ‖q‖ ^ 2 = q.re ^ 2 + q.im ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]; ring
   have hZ : zOf_STR q ^ 2 + 1 = 2 * ‖q‖ / (‖q‖ - q.re) := by
     rw [zOf_STR]
-    field_simp
-    nlinarith [hsq]
+    field_simp [hd]
+    linear_combination -hsq
   have hZ2 : zOf_STR q ^ 2 - 1 = 2 * q.re / (‖q‖ - q.re) := by
     rw [zOf_STR]
-    field_simp
-    nlinarith [hsq]
+    field_simp [hd]
+    linear_combination -hsq
   apply Complex.ext
   · rw [qOf_re_STR, hZ, hZ2]
-    field_simp
+    field_simp [hd, hr]
   · rw [qOf_im_STR, hZ, zOf_STR]
-    field_simp
+    field_simp [hd, hr]
 
 
 /-! ## The edge handle coordinates -/

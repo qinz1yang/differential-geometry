@@ -164,8 +164,8 @@ theorem tubeFibre_injOn {e : ℤ} (he : e = 1 ∨ e = -1) {s s' : Bool} {h h' : 
     rcases hc with rfl | rfl <;> rcases hc' with rfl | rfl <;>
       rcases hmb with hm0 | hm0 | hm0 <;>
       first
-        | exact ⟨rfl, by linarith⟩
-        | (exfalso; linarith)
+        | exact ⟨rfl, by linarith only [hcm, hm0, ha.1, ha.2, ha'.1, ha'.2, hpi]⟩
+        | (exfalso; linarith only [hcm, hm0, ha.1, ha.2, ha'.1, ha'.2, hpi])
   have hcases : ∀ t : Bool, ((e : ℝ) * (if t then 1 else -1) = 1 ∨
       (e : ℝ) * (if t then 1 else -1) = -1) := by
     intro t

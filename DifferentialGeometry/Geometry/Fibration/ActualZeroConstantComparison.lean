@@ -435,24 +435,26 @@ theorem tcp03_zero_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
   let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
   have hri := hρ i
   have hγ0 := circle_quality_nonneg_KA4 P' hi
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
-  have hθ21 : θ ^ 2 < 1 := by nlinarith
-  have hζ1 : ζ ≤ 1 / 1000 := by linarith
-  have hβ1000 : β 2 ≤ 1 / 1000 := by linarith
-  have hE1 : θ ^ 2 / 2000 ≤ 1 := by linarith
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
+  have hθ21 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
+  have hζ1 : ζ ≤ 1 / 1000 := by linarith only [hζθ, hθ21]
+  have hβ1000 : β 2 ≤ 1 / 1000 := by linarith only [hβ2, hθ21]
+  have hE1 : θ ^ 2 / 2000 ≤ 1 := by linarith only [hθ21]
   obtain ⟨A, hA, hTR⟩ := hzero P hΛ hΔ hLΛ he hT hν3 hβ3 hβ2σ hβ1 hσL i hi k hk hmeet
   have hin := tcp01_zero_lc73_inputs_ZERO P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hΛz i hk hmeet
   obtain ⟨-, -, hΛi⟩ := hin i (mem_ball_self (by positivity))
   refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
   · have hv := zero_value_comparison_KA5 P hγ0 hi hk hx A hA
-      (hTR x (by have := mem_ball.mp hx; linarith))
+      (hTR x ((mem_ball.mp hx).trans (mul_lt_mul_of_pos_right (by norm_num) hri)))
     have hxi : (ρ i)⁻¹ * dist x i < 10 := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
     have hxi0 : 0 ≤ (ρ i)⁻¹ * dist x i := by positivity
     have hεt : εr * ((ρ i)⁻¹ * dist x i) ≤ θ / 10 := by
-      rcases le_or_gt 0 εr with h0 | h0
-      · nlinarith
-      · nlinarith
-    linarith
+      calc
+        εr * ((ρ i)⁻¹ * dist x i) ≤ (θ / 100) * ((ρ i)⁻¹ * dist x i) :=
+          mul_le_mul_of_nonneg_right hεr hxi0
+        _ ≤ (θ / 100) * 10 := mul_le_mul_of_nonneg_left hxi.le (by positivity)
+        _ = θ / 10 := by ring
+    linarith only [hv, hεt, hγ, hθ2, hθ]
   · obtain ⟨h1, h2, -⟩ := hin x hx
     have hd := zero_derivative_comparison_KA5 P hi hk hx h1 h2 hΛi hζ hζ1 hβ1000 hE1 A hA hTR w
     have hβ0 : 0 ≤ β 2 := by
@@ -462,11 +464,13 @@ theorem tcp03_zero_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
         Ai.split).le
     set ε' := γ + ζ + θ ^ 2 / 2000 + β 2 with hε'
     have hε0 : 0 ≤ ε' := by positivity
-    have hbud := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0 (by linarith)
+    have hbud := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0
+      (by dsimp [ε']; linarith only [hγ, hζθ, hβ2, sq_nonneg θ])
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
-      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith
-      have := Real.sqrt_le_sqrt this
-      linarith
+      have hbase : 0 ≤ 4 * ε' + ε' ^ 2 :=
+        add_nonneg (mul_nonneg (by norm_num) hε0) (sq_nonneg _)
+      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by linarith only [hbase]
+      exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt this) (by norm_num)
     exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hbud) (Real.sqrt_nonneg _))
 
 end DifferentialGeometry.Geometry.Collapse

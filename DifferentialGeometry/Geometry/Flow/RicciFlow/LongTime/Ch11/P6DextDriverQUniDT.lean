@@ -373,11 +373,9 @@ theorem hDrvJ_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
   choose j hjt htj using hev
   have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k =>
     lt_of_lt_of_le (htj k) ((Kh k).time_le_horizon_at _)
-  have hA0 : (0 : ℝ) < A := by linarith
+  have hA0 : (0 : ℝ) < A := by linarith only [hA]
   have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k => by
-    have := hRr k
-    have : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
-    linarith
+    linarith only [hRr k, (Nat.cast_nonneg k : (0 : ℝ) ≤ (k : ℝ))]
   -- hanchor0 ⇐ RECUP（FRESH 经 rescale adapter）
   have hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
       ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
@@ -385,13 +383,13 @@ theorem hDrvJ_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
           (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory := by
     intro Aseed hAs
-    obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith)
+    obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith only [hAs])
     exact ⟨κ, hκ, Tf, GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup⟩
   have hanc := hanchor0_hPN_frame_RU hεle hC2 hanti hder T₀ hsupA hphi hθ₀ records hfine hA ind
     Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef
     hRpos hRr hL hgood hwin hwin' hRρ hball hdistσ hpinchK0' j hjt htj (hsepρ j hjt htj)
   -- hkappaC ⇐ J11STAY（Aseed := A + 3）
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3 + 7) (by linarith)
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3 + 7) (by linarith only [hA])
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
     hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
@@ -400,17 +398,17 @@ theorem hDrvJ_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
     filter_upwards [eventually_ge_atTop N] with k hkN
     have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
-      (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
+      (by linarith only [hN, h1', hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
   have hdσ' : ∀ᶠ k in atTop,
       riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
           ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
             ((Kh k).activeStage_mono (hsT k))) (y k) +
         ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((A + 3 + 3) * 1) :=
-    hdistσ.mono fun k hk => hk.trans (ENNReal.ofReal_le_ofReal (by linarith))
+    hdistσ.mono fun k hk => hk.trans (ENNReal.ofReal_le_ofReal (by linarith only))
   have hkap := ObservedHistory.hkappaC_driver_of_drv_J11S (Cg := 4) (haT := haT) hC2 K hclock h1
     hsm seedTrace σ y R hsT has L hRpos hRr hL hgood hσH
     (fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
-    qK T₀K recK hsep hT₀K hcanK hacc hrad hord (by linarith : (0 : ℝ) < A + 3)
+    qK T₀K recK hsep hT₀K hcanK hacc hrad hord (by linarith only [hA] : (0 : ℝ) < A + 3)
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
     hsupK hTf (fun k => by simpa using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2)
@@ -419,12 +417,11 @@ theorem hDrvJ_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hRr2 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
-    simpa using hRlim
+    simpa only [one_pow, mul_one] using hRlim
   have hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - (fun _ : ℕ => (1 : ℝ)) n ^ 2 / 2 ≤ (σ n : ℝ) :=
     (hwin' 1 one_pos).mono fun n hn => by
-      have := div_pos one_pos (hRpos n)
       change (Tn n : ℝ) - 1 ^ 2 / 2 ≤ (σ n : ℝ)
-      linarith
+      linarith only [hn, div_pos one_pos (hRpos n)]
   have htime : ∀ᶠ n in atTop, 2 * (fun _ : ℕ => (1 : ℝ)) n ^ 2 < (Tn n : ℝ) :=
     Filter.Eventually.of_forall fun n => (hprep0 n).2.1
   have hRa : ∀ n, 1 ≤ R n * aSeed n := fun n =>

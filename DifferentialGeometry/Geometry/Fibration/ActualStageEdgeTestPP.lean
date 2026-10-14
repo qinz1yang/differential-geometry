@@ -59,11 +59,11 @@ theorem edge_witness_scale_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ *
     {q : X} (hq : cgpProjMap L Z (cgpQ2Tags L Z) q = cgpProjMap L Z (cgpQ2Tags L Z) p) :
     ρ q ≤ 5 * ρ j.1 / 4 := by
   have hj := (Set.Finite.mem_toFinset _).mp j.2
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hcut : L.edge.cutoff j.1 p = 1 :=
-    L.edge.cutoff_eq_one_of_le hΔ0 hj hp (by linarith) (by
+    L.edge.cutoff_eq_one_of_le hΔ0 hj hp (by linarith only [hη, hΔ]) (by
       change cgpHeight L p ≤ 8 * Δ
-      linarith)
+      linarith only [ht, hΔ])
   have hpos : 0 < cgpMarker L Z (.inr (.inr j)) (cgpProjMap L Z (cgpQ2Tags L Z) q) := by
     rw [hq, cgpMarker_projMap L Z (edge_mem_cgpQ2Tags L Z j), cgpMarker, ← blockMarkerCLM_apply,
       (cgpGlobalMap_markerBlock_GAF2 L Z (.inr (.inr j)) p).2]
@@ -86,12 +86,13 @@ theorem edge_pp_point_GAF4 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * �
             BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ) :
               BlockSpace (fun _ : CGPTag L Z => ℝ²) →ₗ[ℝ] ℝ) := by
   intro q hq a ha
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have h1 := edge_witness_scale_GAF4 L Z hΔ hΛ hsmall j hp hη ht hq
   have hrj := hρ j.1
-  have ha' : ρ (cgpMarkerCentre L a) ≤ 99 / 100 * ρ j.1 := by linarith
+  have ha' : ρ (cgpMarkerCentre L a) ≤ 99 / 100 * ρ j.1 := by
+    linarith only [h1, ha, hrj]
   rintro _ ⟨h, rfl⟩
-  exact LinearMap.mem_ker.mpr (egpModelGraph_smallMarker_GAF4 L Z (by linarith) hΛ hLΛ j.1 sgn c a
+  exact LinearMap.mem_ker.mpr (egpModelGraph_smallMarker_GAF4 L Z (by linarith only [hΔ]) hΛ hLΛ j.1 sgn c a
     ha' _ h)
 
 end Model
@@ -211,7 +212,7 @@ theorem fc27_edge_test_pp_GAF4 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
   have hrowP := hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
-  have hΔ0 : 0 ≤ Δ := by linarith
+  have hΔ0 : 0 ≤ Δ := by linarith only [hΔ]
   have hpt : ∀ x ∈ gafCloud P.toLocalChartFamily P.zero 1,
       ∃ W : Submodule ℝ (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)),
         (Module.finrank ℝ W = gafStageDim 1 ∧ W ≤ gafStageQ P.toLocalChartFamily P.zero 1) ∧
@@ -261,10 +262,9 @@ theorem fc27_edge_test_pp_GAF4 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     have hj : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
     have hrowj := hrowP j.1 hj
     obtain ⟨sgn, c, -, -, -, hlow, hQ2, -, hrk, hcov⟩ := hrowj
-    have hη8 : |P.edge.coord j.1 p| ≤ 8 * Δ := by linarith
+    have hη8 : |P.edge.coord j.1 p| ≤ 8 * Δ := by linarith only [hηp, hΔ]
     have ht8 : cgpHeight P.toLocalChartFamily p ≤ 8 * Δ := by
-      have h := htp
-      linarith
+      linarith only [htp, hΔ]
     refine ⟨LinearMap.range (fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero j.1 sgn c)
         (P.edge.coord j.1 p) : ℝ →ₗ[ℝ]
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)), ⟨?_, ?_⟩, ?_,

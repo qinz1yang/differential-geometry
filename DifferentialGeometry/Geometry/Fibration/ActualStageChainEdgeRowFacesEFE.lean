@@ -321,11 +321,14 @@ theorem edgeBundleData_EFE
     (∀ cc : C.edgeBaseOpens_EFE, ∃ φ : ClosedCell 2 → X,
       IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
         range φ = Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x = cc ∧
-          C.edgeHeight_EFE x ≤ 4 * Δ}) :=
-  ⟨C.edgeProj_contMDiff_EFE A, fun x => C.toGaf02ChainE.edge_proj_submersion_EFE A x,
-    fun x hx => C.toGaf02ChainE.edge_rank_two_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hx,
-    fun Kc hKc => C.toGaf02ChainE.edge_proper_EFE hΔ2 A Kc hKc,
-    fun cc => C.toGaf02ChainE.edgeProj_disk_EFE hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 cc⟩
+          C.edgeHeight_EFE x ≤ 4 * Δ}) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact C.edgeProj_contMDiff_EFE A
+  · exact fun x => C.toGaf02ChainE.edge_proj_submersion_EFE A x
+  · exact fun x hx => C.toGaf02ChainE.edge_rank_two_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hx
+  · exact fun Kc hKc => C.toGaf02ChainE.edge_proper_EFE hΔ2 A Kc hKc
+  · exact fun cc =>
+      C.toGaf02ChainE.edgeProj_disk_EFE hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 cc
 
 /-- **The whole FDC02 / EDP05 row on the actual chain** (blueprint B:7040–7090, B:7246–7283):
 (1) `C₂ = f₂(M^edge)` compact, `M₂ ∩ X₂ = f₂⁻¹(C₂) ∩ X₂`, smooth defining functions at every
@@ -368,16 +371,17 @@ theorem edgeRow_EFE
     type_of% (C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt) ∧
     type_of% (C.edge_vertical_V_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
-      hKs hKF hDreg hdD hcpt) :=
-  ⟨C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
-      hDreg hdD hcpt,
-    C.edge_components_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
-      hDreg hdD hcpt,
-    C.edgeBundleData_EFE A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1,
-    C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
-      hDreg hdD hcpt,
-    C.edge_vertical_V_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
-      hDreg hdD hcpt⟩
+      hKs hKF hDreg hdD hcpt) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · exact C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+      hKs hKF hDreg hdD hcpt
+  · exact C.edge_components_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+      hKs hKF hDreg hdD hcpt
+  · exact C.edgeBundleData_EFE A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
+  · exact C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+      hKs hKF hDreg hdD hcpt
+  · exact C.edge_vertical_V_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+      hKs hKF hDreg hdD hcpt
 
 end Faces
 

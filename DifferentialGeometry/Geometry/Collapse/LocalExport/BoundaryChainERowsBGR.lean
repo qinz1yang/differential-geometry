@@ -76,8 +76,8 @@ theorem bcg04_row_BGR {rd : ℝ} (hrd : 0 < rd)
           20 * c 2 * rd ∧
       |(augmentedBoundaryCoord_BC7C i z).2 - (S.packet.toBoundaryCollarPacket.block i p).2| <
           20 * c 2 * rd := by
-  obtain ⟨hΛ, -, -, -, -, -, -, -, -, hΔ, hΛΔ, -⟩ := C.std
-  exact C.toChain.bcg04_actualSlotsV2_BGR hrd hprem hΛ hΔ hΛΔ
+  have hstd := C.std
+  exact C.toChain.bcg04_actualSlotsV2_BGR hrd hprem hstd.1 hstd.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.1
 
 /-- **BCG05, the whole row on the enhanced chain**: on `32 ≤ η_b ≤ 78` the boundary marker of
 every intermediate map is exactly `1`, and locally constant `1` on the open band. -/
@@ -91,8 +91,8 @@ theorem bcg05_row_BGR (hθ : θ < 1 / 100) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd 
       32 < S.packet.toBoundaryCollarPacket.height i p →
       S.packet.toBoundaryCollarPacket.height i p < 78 →
         ∀ᶠ q in 𝓝 p, (augmentedBoundaryCoord_BC7C i (C.toChain.stage k q)).2 = 1 := by
-  obtain ⟨hΛ, -, -, -, -, -, -, -, -, hΔ, hΛΔ, -⟩ := C.std
-  exact C.toChain.bcg05_row_BGR hθ hrd hrd4 hprem hΛ hΔ hΛΔ
+  have hstd := C.std
+  exact C.toChain.bcg05_row_BGR hθ hrd hrd4 hprem hstd.1 hstd.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.1
 
 include C in
 /-- `0 < T` from the register (`1 ≤ Δ`, `1600·10⁶Δ ≤ T`). -/
@@ -107,8 +107,8 @@ theorem zsp01_ZI_BGR (k : S.ZeroIdx_BAUGC) {p : W.Carrier}
       S.zeroBlockCLM_BAUGC k (C.toChain.g₁ p) = 0 ∧
       S.zeroBlockCLM_BAUGC k (C.toChain.g₂ p) = 0 ∧
       S.zeroBlockCLM_BAUGC k (C.toChain.E p) = 0 := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, he, -⟩ := C.std
-  exact C.toChain.zsp01_ZI_actualSlotsV2_BGR C.T_pos_BGR he k hρ
+  have hstd := C.std
+  exact C.toChain.zsp01_ZI_actualSlotsV2_BGR C.T_pos_BGR hstd.2.2.2.2.2.2.2.2.2.2.2.2.1 k hρ
 
 /-- **ZSP01 (ZE) on the enhanced chain** (`δ₀ = 200c₃/T`). -/
 theorem zsp01_ZE_BGR (k : S.ZeroIdx_BAUGC) (p : W.Carrier) :
@@ -117,14 +117,14 @@ theorem zsp01_ZE_BGR (k : S.ZeroIdx_BAUGC) (p : W.Carrier) :
     ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),
       ‖S.zeroBlockCLM_BAUGC k (z - S.boundaryOriginalMap p)‖ <
         200 * c 2 / T * S.zeroRadius_BAUGC k := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, he, -⟩ := C.std
-  exact C.toChain.zsp01_ZE_actualSlotsV2_BGR C.T_pos_BGR he k p
+  have hstd := C.std
+  exact C.toChain.zsp01_ZE_actualSlotsV2_BGR C.T_pos_BGR hstd.2.2.2.2.2.2.2.2.2.2.2.2.1 k p
 
 /-- **`domain_subset_ball`** on the enhanced chain. -/
 theorem actualZeroDomain_subset_ball_BGR (k : S.ZeroIdx_BAUGC) :
     C.toChain.actualZeroDomain_BIFc k ⊆ riemannianBallOf g k.1.val (S.zeroRadius_BAUGC k) := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, hΔ, -, -, he, hT, -⟩ := C.std
-  exact C.toChain.actualZeroDomain_subset_ball_BGR hΔ hT he k
+  have hstd := C.std
+  exact C.toChain.actualZeroDomain_subset_ball_BGR hstd.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.2.2.1 k
 
 /-- **`zero_cover`** on the enhanced chain (`e ≤ 1/1000`, N76-6). -/
 theorem actualZeroDomain_cover_BGR (he : e ≤ 1 / 1000) (k : S.ZeroIdx_BAUGC)
@@ -132,20 +132,20 @@ theorem actualZeroDomain_cover_BGR (he : e ≤ 1 / 1000) (k : S.ZeroIdx_BAUGC)
     (hq : (letI := inducedMetricSpace S.completion.metric; dist q k.1) <
       38 / 100 * S.zeroRadius_BAUGC k) :
     q.val ∈ interior (C.toChain.actualZeroDomain_BIFc k) := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, hΔ, -, -, -, hT, -⟩ := C.std
-  exact C.toChain.actualZeroDomain_cover_BGR hΔ hT he k q hq
+  have hstd := C.std
+  exact C.toChain.actualZeroDomain_cover_BGR hstd.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.2.2.2.1 he k q hq
 
 /-- **`isCompact_domain`** on the enhanced chain. -/
 theorem isCompact_actualZeroDomain_BGR (k : S.ZeroIdx_BAUGC) :
     IsCompact (C.toChain.actualZeroDomain_BIFc k) := by
-  obtain ⟨hΛ, -, hμ, hτ, hΔΛ, hV, hβ1, hb, -, hΔ, -, -, he, hT, -⟩ := C.std
-  exact C.toChain.isCompact_actualZeroDomain_BGR hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hT k
+  have hstd := C.std
+  exact C.toChain.isCompact_actualZeroDomain_BGR hstd.1 hstd.2.2.2.2.2.2.2.2.2.1 hstd.2.2.1 hstd.2.2.2.1 hstd.2.2.2.2.1 hstd.2.2.2.2.2.1 hstd.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.2.2.2.1 k
 
 /-- **`pairwise_disjoint`** on the enhanced chain. -/
 theorem actualZeroDomain_pairwise_disjoint_BGR :
     Pairwise (Disjoint on C.toChain.actualZeroDomain_BIFc) := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, hΔ, -, -, he, hT, -⟩ := C.std
-  exact C.toChain.actualZeroDomain_pairwise_disjoint_BGR hΔ hT he
+  have hstd := C.std
+  exact C.toChain.actualZeroDomain_pairwise_disjoint_BGR hstd.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 end BoundaryGaf02ChainE
 

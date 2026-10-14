@@ -70,6 +70,15 @@ private theorem restoredPlugOrientation_point
   subst y
   rfl
 
+private theorem restoredPlugOrientation_map
+    (L K H : EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
+    (o o' p q q' : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3))
+    (hL : L = K.trans H) (ho : o = o')
+    (hK : Orientation.map (Fin 3) K o' = p)
+    (hH : Orientation.map (Fin 3) H p = q) (hq : q = q') :
+    Orientation.map (Fin 3) L o = q' := by
+  rw [ho, hL, DifferentialGeometry.orientation_map_trans, hK, hH, hq]
+
 include h3 hι hΓ hO hrev in
 theorem exists_restoredPlugOrientedBallChart :
     ∃ c : OrientedBallChart M.toClosedOrientedManifold,
@@ -127,21 +136,11 @@ theorem exists_restoredPlugOrientedBallChart :
     have hP := E.plugComponentCapChart_positive h hlin d hs hI heq hc hn hρ hρ1 havρ i x hp
     have hH'O : Orientation.map (Fin 3) H' ((Sᵢ).orientation.orientation ((Pᵢ).chart x)) =
         M.orientation.orientation (f ((Pᵢ).chart x)) := hHO
-    have htrans := DifferentialGeometry.orientation_map_trans
-      (carrierSurgeryPatchTangentEquiv (Pᵢ).chart hp) H' sphereCapEuclideanOrientation
-    have hmid := congrArg
-      (fun o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) =>
-        Orientation.map (Fin 3) H' o) hP
     have ht : M.orientation.orientation (f ((Pᵢ).chart x)) =
         M.orientation.orientation (c.chart x) := by
       have hpoint : f ((Pᵢ).chart x) = c.chart x := (hcx x).symm
       exact restoredPlugOrientation_point M _ _ hpoint
-    have hstart := congrArg
-      (fun o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) =>
-        Orientation.map (Fin 3) (carrierSurgeryPatchTangentEquiv c.chart hx) o) hstd
-    have hLE := congrArg (fun L : EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ]
-        EuclideanSpace ℝ (Fin 3) => Orientation.map (Fin 3) L sphereCapEuclideanOrientation) hchain
-    exact hstart.trans (hLE.trans (htrans.trans (hmid.trans (hH'O.trans ht))))
+    exact restoredPlugOrientation_map _ _ _ _ _ _ _ _ hchain hstd hP hH'O ht
   let c' : OrientedBallChart M.toClosedOrientedManifold :=
     { toBallChart := c
       preserves_orientation := hpositive }

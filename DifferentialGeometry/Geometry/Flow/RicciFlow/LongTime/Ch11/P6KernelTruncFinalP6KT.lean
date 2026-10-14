@@ -439,7 +439,7 @@ theorem hcloseF_rings_noJ10_P6KT :
   subst hKh
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon :=
     fun n => (htl n).trans (htK n)
-  have hC2' : 0 ≤ C2' := by linarith
+  have hC2' : 0 ≤ C2' := (by norm_num : (0 : ℝ) ≤ 1).trans (hC.trans hC2)
   have hdist : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n))
         (y n)
@@ -464,7 +464,7 @@ theorem hcloseF_rings_noJ10_P6KT :
     filter_upwards [hdistQ D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
     intro x hx v hav hvs hvT tr
     refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-    exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
+    exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
   -- slice 环：槽 `hbcadC`（以 kernel 的 slice 专用输入为前提）
   have hbcad := hbcadC hκ hρV hroom hdistσ hκR hclosG hκRF hclosGF
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
@@ -492,23 +492,22 @@ theorem hcloseF_rings_noJ10_P6KT :
     exact h1.trans (hTnK n)
   have hpreF : ∀ n (i : Fin (K n).eventCount), (K n).time i.succ ≤ tK n := fun n i => by
     have h2 := (K n).time_strictMono.monotone (Fin.le_last i.succ)
-    linarith [htl n, htTK n]
+    exact h2.trans ((htl n).le.trans (htTK n))
   have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    have hq := hqcan n
+    have hn : (0 : ℝ) ≤ n := n.cast_nonneg
+    linarith only [hq, hn]
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   have hderG : ∀ n, (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t n) :=
     fun n x v hv hR => by
       have hlt : qcan n < (G n).flow.scalar v x := by
-        have := hq0 n
-        linarith
+        linarith only [hq0 n, hR]
       have h := hderF n x v ⟨hv.1, lt_min (hv.2.trans (htK n)) (hv.2.trans_le (htTK n))⟩
         ((hQq n).trans_lt hlt)
       rw [hctime]
       have h0 : 0 ≤ (Ctime : ℝ) * (G n).flow.scalar v x ^ 2 :=
         mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-      linarith
+      linarith only [h, h0]
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount)
     (recordsK n) (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
@@ -615,9 +614,8 @@ theorem hcloseF_rings_noJ10_P6KT :
   have hT₀E : ∀ n, T₀ n ≤ aE n := fun n => (hT₀X n).trans (haa n)
   have hRaE : ∀ n, 1 ≤ R n * aE n := fun n => by
     have h1 : (1 : ℝ) ≤ R n := by
-      have := hRlt n
-      have : (0 : ℝ) ≤ n := n.cast_nonneg
-      linarith
+      have hn : (0 : ℝ) ≤ n := n.cast_nonneg
+      linarith only [hRlt n, hn]
     exact one_le_mul_of_one_le_of_one_le h1 ((hRa n).trans (haa n))
   have hsepE : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount)
       (he : T₀ n ≤ (Hs n).time e.succ) b, (aE n : ℝ) < (Hs n).time e.succ →

@@ -1842,7 +1842,7 @@ theorem twice_differentiated_variational_identity_holds
         ∂(volume : Measure EuclN)
   rw [← h_I_num_eq_rhs]
   rw [h_I_num_decomp]
-  linarith
+  linarith only [h_once]
 
 end TwiceDifferentiatedVariationalIdentity
 end Laplacian

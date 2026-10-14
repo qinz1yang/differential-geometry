@@ -895,8 +895,8 @@ theorem abstractHessian_symm
   set W : Π x : M, TangentSpace I x := FiberBundle.extend E w with hW_def
   have hV : MDiffAt (T% V) x := mdifferentiableAt_extend ..
   have hW : MDiffAt (T% W) x := mdifferentiableAt_extend ..
-  have hVx : V x = v := by simp [V]
-  have hWx : W x = w := by simp [W]
+  have hVx : V x = v := FiberBundle.extend_apply_self E v
+  have hWx : W x = w := FiberBundle.extend_apply_self E w
   have hf_cmd1 : ContMDiffAt I 𝓘(ℝ, E →L[ℝ] ℝ) 1
       (inTangentCoordinates I 𝓘(ℝ, ℝ) id f (mfderiv I 𝓘(ℝ, ℝ) f) x) x := by
     have := hf.mfderiv_const (m := 1) (le_refl _)
@@ -929,16 +929,14 @@ theorem abstractHessian_symm
     change ((cotangentCov (LeviCivita (I := I) g)).toFun
       (mvfderiv (I := I) f) x v) w = _
     rw [show w = W x from hWx.symm]
-    have := hpair_v
-    linarith [this]
+    exact eq_sub_of_add_eq hpair_v.symm
   have hH_w : abstractHessian (I := I) g f x w v =
       mvfderiv (I := I) (fun b => mvfderiv (I := I) f b (V b)) x w -
         mvfderiv (I := I) f x ((LeviCivita (I := I) g).toFun V x w) := by
     change ((cotangentCov (LeviCivita (I := I) g)).toFun
       (mvfderiv (I := I) f) x w) v = _
     rw [show v = V x from hVx.symm]
-    have := hpair_w
-    linarith [this]
+    exact eq_sub_of_add_eq hpair_w.symm
   rw [hH_v, hH_w]
   have hx_int : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
     (I.isInteriorPoint_iff (x := x)).mp BoundarylessManifold.isInteriorPoint
@@ -963,7 +961,7 @@ theorem abstractHessian_symm
       mvfderiv (I := I) f x (VectorField.mlieBracket I V W x) := by
     rw [← map_sub]
     rw [hbr]
-  linarith [hfound, hcov_diff]
+  exact sub_eq_sub_iff_sub_eq_sub.mpr (hfound.symm.trans hcov_diff.symm)
 
 end Connection
 end Geometry

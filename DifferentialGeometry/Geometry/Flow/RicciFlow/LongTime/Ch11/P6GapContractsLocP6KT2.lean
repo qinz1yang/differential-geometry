@@ -245,12 +245,11 @@ theorem hgapJ_loc_of_noJ10_P6KT2
   intro A _h0 ind Ho Tno pTo r hr _h1 _h2 _h3 _h4 c hc K Kh Tn pT aSeed haT _h5 _h6 _h7 _h8
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24
-  obtain ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14,
-    c15, c16, c17⟩ :=
+  obtain ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, rest⟩ :=
     h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8 seedTrace σ y R hsT has L _h9
       hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21 _h22 _h23 _h24
   exact ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
-    (fun n j => dbb_min_P6KT2 _ (c11 n j (Fin.castSucc_lt_last j))), c12, c13, c14, c15, c16, c17⟩
+    (fun n j => dbb_min_P6KT2 _ (c11 n j (Fin.castSucc_lt_last j))), rest⟩
 
 /-- **`hgapJ8_noJ10_P6JK` 的截断孪生（`_P6KT2`）**：体逐字，只把
 J9 `EventSlabsDerivative … (Fin.last _)` 换成 `DerivativeBoundBefore` 的终点 `min`
@@ -456,12 +455,11 @@ theorem hgapJ8_loc_of_noJ10_P6KT2
   intro A _h0 ind Ho Tno pTo r hr _h1 _h2 _h3 _h4 c hc K Kh Tn pT aSeed haT _h5 _h6 _h7 _h8
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24
-  obtain ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14,
-    c15, c16, c17⟩ :=
+  obtain ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, rest⟩ :=
     h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8 seedTrace σ y R hsT has L _h9
       hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21 _h22 _h23 _h24
   exact ⟨p, pF, Qs, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
-    (fun n j => dbb_min_P6KT2 _ (c11 n j (Fin.castSucc_lt_last j))), c12, c13, c14, c15, c16, c17⟩
+    (fun n j => dbb_min_P6KT2 _ (c11 n j (Fin.castSucc_lt_last j))), rest⟩
 
 /-- **`hgapJF_noJ10_P6JK` 的截断孪生（`_P6KT2`）**：体逐字，只把
 D1 / D2 换成 `DerivativeBoundBefore` 的终点 `min`
@@ -726,12 +724,12 @@ theorem hgapJF_loc_of_noJ10_P6KT2
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24
   obtain ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
-    c12, c13, c14, c15, c16, c17, c18, c19, c20, c21⟩ :=
+    c12, c13, rest⟩ :=
     h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8 seedTrace σ y R hsT has L _h9
       hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21 _h22 _h23 _h24
   exact ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
     (fun n j => dbb_min_P6KT2 _ (c12 n j (Fin.castSucc_lt_last j))),
-    (fun n hfin => dbb_min_P6KT2 _ (c13 n hfin)), c14, c15, c16, c17, c18, c19, c20, c21⟩
+    (fun n hfin => dbb_min_P6KT2 _ (c13 n hfin)), rest⟩
 
 /-- **`hgapJF8_noJ10_P6JK` 的截断孪生（`_P6KT2`）**：体逐字，只把
 D1 / D2 换成 `DerivativeBoundBefore` 的终点 `min`
@@ -996,11 +994,11 @@ theorem hgapJF8_loc_of_noJ10_P6KT2
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24
   obtain ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
-    c12, c13, c14, c15, c16, c17, c18, c19, c20, c21⟩ :=
+    c12, c13, rest⟩ :=
     h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8 seedTrace σ y R hsT has L _h9
       hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21 _h22 _h23 _h24
   exact ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
     (fun n j => dbb_min_P6KT2 _ (c12 n j (Fin.castSucc_lt_last j))),
-    (fun n hfin => dbb_min_P6KT2 _ (c13 n hfin)), c14, c15, c16, c17, c18, c19, c20, c21⟩
+    (fun n hfin => dbb_min_P6KT2 _ (c13 n hfin)), rest⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

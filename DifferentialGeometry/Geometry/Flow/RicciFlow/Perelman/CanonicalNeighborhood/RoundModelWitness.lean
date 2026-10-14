@@ -30,7 +30,7 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
   let Dia : ℝ := Real.pi / Real.sqrt (1 / 6)
   have hDia : 0 ≤ Dia := by dsimp [Dia]; positivity
   let C1 : ℝ := 2 * Dia + 1
-  have hC1 : 1 ≤ C1 := by dsimp [C1]; linarith
+  have hC1 : 1 ≤ C1 := by dsimp [C1]; linarith only [hDia]
   let _ : IsManifold I3 1 P.M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨RC⟩ := roundComponent_of_shrinkingSphericalSpaceFormFlow P hround le_rfl
     P.basepoint heps
@@ -63,7 +63,9 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
     rw [RC.center_eq, hscalar P.basepoint, Real.sqrt_one, div_one] at hd
     have hsqrt : Real.sqrt (1 + eps) ≤ 2 := by
       apply (Real.sqrt_le_iff).mpr
-      constructor <;> nlinarith
+      constructor
+      · norm_num
+      · linarith only [heps1]
     have hD : metricDistance (P.S.base.metric 0) P.basepoint (RC.map z) ≤ 2 * Dia :=
       hd.trans (mul_le_mul_of_nonneg_right hsqrt hDia)
     change riemannianEDistOf (I := I3) (P.S.base.metric 0) P.basepoint (RC.map z) < _
@@ -71,7 +73,7 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
       (I := I3) (P.S.base.metric 0) P.basepoint (RC.map z))).mpr
     change metricDistance (P.S.base.metric 0) P.basepoint (RC.map z) < 2 * C1
     dsimp [C1]
-    linarith
+    linarith only [hD, hDia]
   have hsec : SecLower (P.S.base.metric 0) 0 Set.univ := by
     obtain ⟨T, hT, Dq, e, hmetric⟩ := hround
     intro y _ v w
@@ -80,13 +82,13 @@ theorem exists_canonicalWitness_univ_of_shrinkingSphericalSpaceFormFlow
         (Diffeomorph.pullbackMetricCross Dq.gQuot e) := hmetric 0 le_rfl
     have hvec : (fun i : Fin 4 => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
       funext i
-      fin_cases i <;> simp [vec4]
+      fin_cases i <;> rfl
     rw [zero_mul, hvec, ← metricRm04StandardAt_apply, hm,
       metricRmStandard_scale, metricRm04Standard_pullbackCross, Dq.gQuot_sectional_one]
     apply mul_nonneg ha.le
     have hcs := metric_inner_sq_le Dq.gQuot (e y)
       (mfderiv I3 (𝓡 3) e y v) (mfderiv I3 (𝓡 3) e y w)
-    nlinarith
+    nlinarith only [hcs]
   have hop := (secLower_iff_curvatureOperatorLowerBoundAt (P.S.base.metric 0)
     (by simp [ThreeSpace]) 0 Set.univ).mp hsec
   have hrm : ∀ y : P.M, Real.sqrt (FlowMetricBall.rmNormSq P.S 0 y) ≤ 2 := by

@@ -43,6 +43,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+private theorem edgeInterp_abs_scaled_le {s a δ : ℝ}
+    (hs : s ∈ Icc (0 : ℝ) 1) (ha : |a| ≤ δ) : |s * a| ≤ δ := by
+  rw [abs_mul, abs_of_nonneg hs.1]
+  calc
+    s * |a| ≤ 1 * δ := mul_le_mul hs.2 ha (abs_nonneg a) (by norm_num)
+    _ = δ := one_mul δ
+
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
 /-- The differential of the interpolation `F_s = (1 - s) u₀ + s w`. -/
 theorem hasMFDerivAt_edgeInterp {u₀ w : M → ℝ × ℝ} {x : M} {A₀ A₁ : TangentSpace I x →L[ℝ] ℝ × ℝ}
@@ -72,8 +79,8 @@ theorem edgeInterp_surjective_fst {u₀ w : M → ℝ × ℝ} {x : M} {A₀ A₁
     simp [ha]
   have hapos : 0 < a := by
     rw [ha, h1]
-    have h2' := (abs_le.mp h2).1
-    nlinarith [hs.1, hs.2]
+    have h2' := (abs_le.mp (edgeInterp_abs_scaled_le hs h2)).1
+    nlinarith only [h2']
   intro v
   change ℝ at v
   refine ⟨(v / a) • X, ?_⟩
@@ -117,24 +124,29 @@ theorem edgeInterp_surjective_pair {u₀ w : M → ℝ × ℝ} {x : M}
       ring
     · simp [hA, ha21, ha22]
       ring
-  have k11' := abs_le.mp k11
-  have k12' := abs_le.mp k12
-  have k21' := abs_le.mp k21
-  have k22' := abs_le.mp k22
-  have hs0 := hs.1
-  have hs1 := hs.2
-  have b11 : 999 / 1000 ≤ a11 := by rw [ha11, h11]; nlinarith
+  have b11 : 999 / 1000 ≤ a11 := by
+    rw [ha11, h11]
+    have hb := (abs_le.mp (edgeInterp_abs_scaled_le hs k11)).1
+    nlinarith only [hb]
   have b12 : |a12| ≤ 1 / 1000 := by
-    rw [ha12, h12, abs_le]; constructor <;> nlinarith
+    rw [ha12, h12, mul_zero, zero_add]
+    exact edgeInterp_abs_scaled_le hs k12
   have b21 : |a21| ≤ 1 / 1000 := by
-    rw [ha21, h21, abs_le]; constructor <;> nlinarith
-  have b22 : (A₀ X₂).2 - 1 / 1000 ≤ a22 := by rw [ha22]; nlinarith
+    rw [ha21, h21, mul_zero, zero_add]
+    exact edgeInterp_abs_scaled_le hs k21
+  have b22 : (A₀ X₂).2 - 1 / 1000 ≤ a22 := by
+    rw [ha22]
+    have hb := (abs_le.mp (edgeInterp_abs_scaled_le hs k22)).1
+    nlinarith only [hb]
   have hdet : 0 < a11 * a22 - a12 * a21 := by
     have h1 : |a12 * a21| ≤ 1 / 1000 * (1 / 1000) := by
       rw [abs_mul]
       exact mul_le_mul b12 b21 (abs_nonneg _) (by norm_num)
-    have h2 := (abs_le.mp h1).2
-    nlinarith
+    have h22' : 499 / 1000 ≤ a22 := by linarith only [h22, b22]
+    have h11' : 0 ≤ a11 := by linarith only [b11]
+    have hprod : 999 / 1000 * (499 / 1000) ≤ a11 * a22 :=
+      mul_le_mul b11 h22' (by norm_num) h11'
+    linarith only [hprod, (abs_le.mp h1).2]
   intro v
   change ℝ × ℝ at v
   set D := a11 * a22 - a12 * a21 with hD
@@ -157,13 +169,12 @@ theorem edgeInterp_mem_window {u₀ w : M → ℝ × ℝ} {x : M} {s c e δ : �
     (h1 : ((1 - s) • u₀ x + s • w x).1 = c) (h2 : ((1 - s) • u₀ x + s • w x).2 ≤ e) :
     |(u₀ x).1 - c| ≤ δ ∧ (u₀ x).2 ≤ e + δ := by
   simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at h1 h2
-  have hv1' := abs_le.mp hv1
-  have hv2' := abs_le.mp hv2
-  have hs0 := hs.1
-  have hs1 := hs.2
-  refine ⟨?_, by nlinarith⟩
-  rw [abs_le]
-  constructor <;> nlinarith
+  have hv1' := abs_le.mp (edgeInterp_abs_scaled_le hs hv1)
+  have hv2' := abs_le.mp (edgeInterp_abs_scaled_le hs hv2)
+  refine ⟨?_, ?_⟩
+  · rw [abs_le]
+    constructor <;> nlinarith only [h1, hv1'.1, hv1'.2]
+  · nlinarith only [h2, hv2'.1]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace M] [IsManifold I ∞ M] in
 /-- **The boundary window.** As `edgeInterp_mem_window`, on `∂X_c`: `|u₀.2 - e| ≤ δ`. -/
@@ -172,11 +183,9 @@ theorem edgeInterp_mem_boundary_window {u₀ w : M → ℝ × ℝ} {x : M} {s e 
     (h2 : ((1 - s) • u₀ x + s • w x).2 = e) :
     |(u₀ x).2 - e| ≤ δ := by
   simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul] at h2
-  have hv2' := abs_le.mp hv2
-  have hs0 := hs.1
-  have hs1 := hs.2
+  have hv2' := abs_le.mp (edgeInterp_abs_scaled_le hs hv2)
   rw [abs_le]
-  constructor <;> nlinarith
+  constructor <;> nlinarith only [h2, hv2'.1, hv2'.2]
 
 variable [T2Space M] [SigmaCompactSpace M]
 

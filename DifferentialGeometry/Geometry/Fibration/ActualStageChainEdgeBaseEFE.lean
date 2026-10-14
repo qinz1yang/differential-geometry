@@ -226,6 +226,18 @@ theorem edge_descent_wrap_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
 theorem isClosed_cutM1_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) : IsClosed Ĉ.cutM1_R74 :=
   isOpen_interior.isClosed_compl
 
+private lemma frontier_compl_interior_subset_EFE {Y : Type*} [TopologicalSpace Y]
+    {Z : Set Y} (hZc : IsClosed Z) : frontier (interior Z)ᶜ ⊆ frontier Z := by
+  intro y hy
+  have hy' : y ∈ frontier (interior Z) := by
+    rw [← frontier_compl]
+    exact hy
+  refine ⟨?_, ?_⟩
+  · exact subset_closure ((closure_minimal interior_subset hZc) hy'.1)
+  · have h2 := hy'.2
+    rw [interior_interior] at h2
+    exact h2
+
 /-- **`∂M₁ ⊆ ⋃_k ∂Z_k`** (`M₁ = M ∖ int Z`, `Z = ⋃_k Z_k` closed): a frontier point of `M₁` lies
 on a zero face. -/
 theorem frontier_cutM1_subset_faces_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
@@ -239,19 +251,10 @@ theorem frontier_cutM1_subset_faces_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (fun k : L.zero.finite_centres.toFinset => zspDomain_ZSP35 L.toLocalChartFamily L.zero k Ĉ.E)
     hclk (fun k k' hkk => Ĉ.zsp02_disjoint_ZSP35 hεr hkk)
   have hZc : IsClosed Ĉ.zeroUnion_ZSP35 := isClosed_iUnion_of_finite hclk
-  intro x hx
-  have hx' : x ∈ frontier (interior Ĉ.zeroUnion_ZSP35) := by
-    rw [← frontier_compl]
-    exact hx
-  have hxZ : x ∈ frontier Ĉ.zeroUnion_ZSP35 := by
-    refine ⟨?_, ?_⟩
-    · exact subset_closure ((closure_minimal interior_subset hZc) hx'.1)
-    · have h2 := hx'.2
-      rw [interior_interior] at h2
-      exact h2
-  rw [show Ĉ.zeroUnion_ZSP35 = ⋃ k : L.zero.finite_centres.toFinset,
-    zspDomain_ZSP35 L.toLocalChartFamily L.zero k Ĉ.E from rfl, hfU] at hxZ
-  exact hxZ
+  have hfaces : frontier Ĉ.zeroUnion_ZSP35 ⊆ ⋃ k : L.zero.finite_centres.toFinset,
+      frontier (zspDomain_ZSP35 L.toLocalChartFamily L.zero k Ĉ.E) := by
+    exact hfU.le
+  exact (frontier_compl_interior_subset_EFE hZc).trans hfaces
 
 end Gaf02ChainE
 

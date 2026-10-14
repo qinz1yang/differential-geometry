@@ -348,12 +348,12 @@ theorem egp03_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
             ∀ x ∈ ball i (600 * Δ * ρ i),
               |ρ j / ρ i * sgpRaw L.slim j x - a * egpRaw L.edge i x -
                 ρ j / ρ i * sgpRaw L.slim j i| < E) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   set H : ℝ := 600 * Δ with hH
   set t : ℝ := min (E / 100) (1 / (2 * (H + 1))) with ht
   obtain ⟨ht0, ht1, ha, ha2, htE⟩ := egp03_parameters_KC2 hΔ hE hH ht
   obtain ⟨σ, hσ, hσ1, hprop⟩ :=
-    exists_sign_raw_alignment_real_KC ht0 ht1 hβ₂ (by linarith) ha ha2
+    exists_sign_raw_alignment_real_KC ht0 ht1 hβ₂ (by linarith only [hβ₂1]) ha ha2
   obtain ⟨η, hη, hal⟩ := hprop (1000000 * Δ) (by positivity)
   have hH1 : 0 < 1 / (2 * (H + 1)) := by positivity
   refine ⟨σ⁻¹, min η (min (σ / 3) (min (1 / (2 * (H + 1))) (1 / 10000000))), inv_pos.mpr hσ,
@@ -364,15 +364,15 @@ theorem egp03_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   have hbη : b ≤ η := hb.trans (min_le_left _ _)
   have hbσ : 3 * b ≤ σ := by
     have := hb.trans ((min_le_right _ _).trans (min_le_left _ _))
-    linarith
+    linarith only [this]
   have hbH0 : b ≤ 1 / (2 * (H + 1)) :=
     hb.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hbH : b * (2 * (H + 1)) ≤ 1 := by
-    rw [le_div_iff₀ (by linarith)] at hbH0
-    linarith
+    rw [le_div_iff₀ (by linarith only [hΔ, hH])] at hbH0
+    exact hbH0
   have hb6 : b < 1 / 1000000 := by
     have := hb.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
-    linarith
+    linarith only [this]
   have hβη : β 1 ≤ η := hβ1.trans (min_le_left _ _)
   -- the common inputs at the reference centre
   have hsec := L.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hLc i
@@ -382,7 +382,7 @@ theorem egp03_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2 L.edge hi
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
@@ -391,34 +391,34 @@ theorem egp03_row {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
     have h14 := (fc18_edge_rowE L hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
       refine ⟨y, closedBall_subset_closedBall ?_ h14, hy2⟩
-      nlinarith [hρ j]
+      nlinarith only [mul_pos hΔ0 (hρ j)]
     obtain ⟨h1, h2, h3, -⟩ := edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm
-    have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith
+    have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith only [h3, mul_pos hΔ0 hri]
     obtain ⟨Aj, mAj, qj, φ, hφx⟩ := exists_edge_split_KC2 L.edge hjc
-    obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno (by linarith) (by linarith) hd
+    obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno (by linarith only [h1]) (by linarith only [h2]) hd
       Aj Bi qj qi hbη hbσ hbH φ ψ
     refine ⟨a, ha1, fun x hx => ?_⟩
     have hmain := hlin x hx
     rw [hψx, hφx, hφx] at hmain
-    linarith
+    exact lt_of_le_of_lt hmain htE
   · -- `j ∈ J_s`
     obtain ⟨hjc, y, hy1, hy2⟩ := hj
     have hsl := fc18_slim_row L.toLocalChartFamily hΔ0 hjc
     have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
       ⟨y, hsl.1 hy1, hy2⟩
     obtain ⟨h1, h2, h3, -⟩ := support_meeting_sharp_bounds hρL hri (hρ j) (a := 20 * Δ)
-      (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; nlinarith)
-      (by rw [hc]; nlinarith) hm
-    have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith
+      (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; nlinarith only [hLΛ, hΔΛ0])
+      (by rw [hc]; nlinarith only [hLΛ, hΔΛ0]) hm
+    have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith only [h3, mul_pos hΔ0 hri]
     let Sj := L.slim.centre j hjc
     let _ := Sj.instZ
-    obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno (by linarith) (by linarith) hd
+    obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno (by linarith only [h1]) (by linarith only [h2]) hd
       Sj.Z Bi Sj.z qi hβη hbσ hbH Sj.split ψ
     refine ⟨a, ha1, fun x hx => ?_⟩
     have hmain := hlin x hx
     rw [hψx] at hmain
     rw [sgpRaw_of_mem L.slim hjc, sgpRaw_of_mem L.slim hjc]
-    exact lt_of_le_of_lt hmain (by linarith)
+    exact lt_of_le_of_lt hmain htE
 
 end Row
 

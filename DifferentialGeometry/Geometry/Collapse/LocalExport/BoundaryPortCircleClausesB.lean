@@ -122,7 +122,7 @@ theorem circle_marker_scale_BPC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000
   have hrj := S.rho_pos j.1
   have hc : 0 < S.circleCutoffW_BAUGD j q.val := pos_of_mul_pos_right hpos hrj.le
   obtain ⟨h1, h2⟩ := S.circle_scale_comparable_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb j q.val hc
-  constructor <;> linarith
+  constructor <;> linarith only [h1, h2]
 
 /-- The circle markers are `1`-Lipschitz on `H^∂`. -/
 theorem lipschitzWith_circleMarker_BPC (j : S.CircleIdx_BAUGD) :
@@ -197,7 +197,7 @@ theorem circleModelOf_marker_fderiv_BPC (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ *
   let _ := S.family.instMetricC
   have hra := S.rho_pos a.1
   have hrj := S.rho_pos j.1
-  have hC : Λ * 200 ≤ 1 / 200 := by nlinarith
+  have hC : Λ * 200 ≤ 1 / 200 := by nlinarith only [hΛΔ, hΛ, hΔ1]
   have hratio := ratio_ge_of_common_point_PLN (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ hra hrj hqa hqj hC hC
   have hs : 99 / 100 ≤ S.rho j.1 / S.rho a.1 := by rw [le_div_iff₀ hra]; exact hratio
@@ -301,7 +301,7 @@ theorem circleModelOf_zero_eq_zero_BPC (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * 
   let _ := S.family.instMetricN
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
-  have hΛ10 : Λ * 10 ≤ 1 / 4 := by nlinarith
+  have hΛ10 : Λ * 10 ≤ 1 / 4 := by nlinarith only [hΛΔ, hΛ, hΔ1]
   have habs := zero_not_listed_BPC S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hΛ hΛ10 hT he
     (i := a.1) k hρa
   exact tcpPrunedModel_zero_of_not_listed_BPC S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc
@@ -396,13 +396,12 @@ theorem circle_zero_block_point_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hpr2 := (S.circle_scale_ratio_BPC hΛ hΔ1 hΛΔ hV hβ1 hb (σ := 0) (L' := 0) le_rfl le_rfl
     (by norm_num) hry8 hq8 (by rw [hry, dist_self]; simp)).1
   have hρq : 27 / 125 * S.rho p.val ≤ S.rho q.val := by
-    have hrp := S.rho_pos p.val
-    nlinarith only [hm, hpr1, hpr2, hrp, hrxp, hryp]
+    linarith only [hm, hpr1, hpr2]
   have hρq20 : 20 * S.zeroRadius_BAUGC k / T < S.rho q.val := by
     have h8 : 20 * S.zeroRadius_BAUGC k / T < 27 / 125 * (200 * S.zeroRadius_BAUGC k / T) := by
       have := div_pos hRk hT0
       rw [mul_div_assoc, mul_div_assoc]
-      nlinarith only [this]
+      linarith only [this]
     have h9 : 27 / 125 * (200 * S.zeroRadius_BAUGC k / T) < 27 / 125 * S.rho p.val :=
       mul_lt_mul_of_pos_left hρp (by norm_num)
     linarith only [h8, h9, hρq]

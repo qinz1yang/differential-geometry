@@ -1976,9 +1976,12 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
   let ends (i : Fin (Fintype.card Ind)) := Θ (e.symm i)
   have hneI : Nonempty Ind := (NeckFrontierState.alive_nonempty g eps ι T).to_subtype
   let _ : Nonempty Ind := hneI
+  have hbaseS (i : Ind) : range (fun z => Θ i (z, 0)) = range (S.sphere i.val).map :=
+    congrArg range (funext (hends i).2.2.2.2.2.1)
   have hbase (i : Ind) : range (fun z => Θ i (z, 0)) = range (T.sphere i.val).map := by
-    rw [hspheres]
-    exact congrArg range (funext (hends i).2.2.2.2.2.1)
+    exact (hbaseS i).trans
+      (congrArg (fun spheres : ι → RecordedNeckSphere g eps =>
+        range (spheres i.val).map) hspheres.symm)
   have hindices : (⋃ i : Fin (Fintype.card Ind), ends i '' (univ ×ˢ Ici (0 : ℝ))) =
       ⋃ i : Ind, Θ i '' (univ ×ˢ Ici (0 : ℝ)) := by
     ext x
@@ -2005,12 +2008,10 @@ theorem exists_spatial_neck_saved_end_decomposition_tolerance :
   · intro i
     obtain ⟨hsm, hinj, hp, he, hi, hb, hd, p, nk, P, hpoint, hsource, hfirst, hcontrolled⟩ :=
       hends (e.symm i)
-    refine ⟨hsm, hinj, hp, he, hi.trans (by rw [hspheres] at hbase; exact (hbase _).symm),
+    refine ⟨hsm, hinj, hp, he, hi.trans (hbaseS _).symm,
       hd, p, nk, P, ?_,
       hsource, hfirst, hcontrolled⟩
-    have hbaseS : range (fun z => Θ (e.symm i) (z, 0)) = range (S.sphere (e.symm i).val).map := by
-      simpa only [hspheres] using hbase (e.symm i)
-    exact hbaseS.symm ▸ hpoint
+    exact (hbaseS _).symm ▸ hpoint
   · intro i j hij
     exact hdisjoint (fun h => hij (e.symm.injective h))
   · rw [T.frontier]

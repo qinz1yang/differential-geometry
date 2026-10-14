@@ -925,11 +925,7 @@ theorem correctionFieldChristoffelCoeff0_metricPerturbationPath_jointSmooth (g�
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     (fun Y => correctionField_riemannBiContrFibAppY_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
       Y)
-  refine hCLM.congr (fun p _ => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 2 2 ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace 2 2 I z) p.1 t) ?_
-  rw [correctionFieldChristoffelCoeff0_toSection]
-  rfl
+  exact hCLM
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
@@ -1004,10 +1000,7 @@ theorem correctionFieldChristoffelCoeff1Fib_contMDiff (g₀ g₁ : SmoothRiemann
           (cometricDoubleTraceFib (I := I) g₁ 1 x (Y x)))) :=
     ContMDiff.clm_bundle_apply (b := id)
       (raisedKoszulFib_contMDiff (I := I) g₀ g₁) hdt
-  refine hkos.congr (fun x => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-    (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) x t) ?_
-  rw [correctionFieldChristoffelCoeff1Fib, ContinuousLinearMap.comp_apply]
+  exact hkos
 
 noncomputable def correctionFieldChristoffelCoeff1 (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 3 2 where
@@ -1054,14 +1047,8 @@ theorem correctionFieldChristoffelCoeff1_metricPerturbationPath_jointSmooth (g�
         (fun q : M × ℝ => Y q.1) (Y.contMDiff.comp_contMDiffOn contMDiffOn_fst)
       have hkos := ContMDiffOn.clm_bundle_apply (b := Prod.fst)
         (correctionField_raisedKoszulFib_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ') hZ
-      refine hkos.congr (fun q _ => ?_)
-      refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) q.1 t) ?_
-      rw [correctionFieldChristoffelCoeff1Fib_apply])
-  refine hCLM.congr (fun p _ => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 3 2 ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace 3 2 I z) p.1 t) ?_
-  rw [correctionFieldChristoffelCoeff1_toSection]
+      exact hkos)
+  exact hCLM
 
 end TensorSpectral
 end Parabolic

@@ -338,7 +338,7 @@ theorem gaf01_row_nearest_GAF3 (Kj : ℕ) :
     have h2 : 128 * (Ξ st Γ)⁻¹ * (Ξ st Γ / 640) = 1 / 5 := by
       field_simp
       norm_num
-    linarith
+    exact h1.trans_eq h2
   obtain ⟨hST, htb, ⟨rmin, R, hrmin, hlo, hhi⟩, hmcb⟩ :=
     cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg hmo
   exact habs (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))

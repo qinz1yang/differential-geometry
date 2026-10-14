@@ -75,8 +75,8 @@ theorem exists_pos_inner_of_injective {P : E → F} {r : ℝ} (hr : 0 < r)
     have h2 : 0 ≤ ‖L‖ := norm_nonneg _
     have h3 : c ^ 2 / (8 * (‖L‖ + 1)) * ‖L‖ ≤ c ^ 2 / 8 := by
       rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith [sq_nonneg c]
-    nlinarith
+      nlinarith only [sq_nonneg c]
+    linarith only [mul_le_mul_of_nonneg_right h1 h2, h3]
   have hlo := (hasFDerivAt_iff_isLittleO_nhds_zero.1 hder)
   have hbound := Asymptotics.isLittleO_iff.1 hlo hε0
   rw [Metric.eventually_nhds_iff] at hbound
@@ -117,20 +117,22 @@ theorem exists_pos_inner_of_injective {P : E → F} {r : ℝ} (hr : 0 < r)
     mul_le_mul ha hbb (norm_nonneg _) (by positivity)
   have hc2 : c ^ 2 * ‖v‖ ^ 2 ≤ ‖L v‖ ^ 2 := by
     have := mul_le_mul hcv hcv (by positivity) (norm_nonneg _)
-    nlinarith
-  have hεε : ε * ε ≤ c ^ 2 / 4 := by nlinarith
+    nlinarith only [this]
+  have hεε : ε * ε ≤ c ^ 2 / 4 := by
+    have hs := pow_le_pow_left₀ hε0.le hεc 2
+    nlinarith only [hs]
   have hv2' : 0 < ‖v‖ ^ 2 := by positivity
   have key : ‖L v‖ ^ 2 -
       (‖L‖ * ‖v‖ * (ε * ‖v‖) + ε * ‖v‖ * (‖L‖ * ‖v‖) + ε * ‖v‖ * (ε * ‖v‖)) ≤
       ‖L v‖ ^ 2 + ⟪L v, b⟫ + (⟪a, L v⟫ + ⟪a, b⟫) := by
-    linarith [e1, e2, e3, hLb, haL, hab]
+    linarith only [e1, e2, e3, hLb, haL, hab]
   have hsum : ‖L‖ * ‖v‖ * (ε * ‖v‖) + ε * ‖v‖ * (‖L‖ * ‖v‖) +
       ε * ‖v‖ * (ε * ‖v‖) = (2 * ε * ‖L‖ + ε * ε) * ‖v‖ ^ 2 := by ring
   have hsum' : (2 * ε * ‖L‖ + ε * ε) * ‖v‖ ^ 2 ≤
       (c ^ 2 / 4 + c ^ 2 / 4) * ‖v‖ ^ 2 :=
     mul_le_mul_of_nonneg_right (add_le_add hεL hεε) hv2'.le
   have hpos := mul_pos (pow_pos hc 2) hv2'
-  linarith [key, hc2, hsum, hsum', hpos]
+  linarith only [key, hc2, hsum, hsum', hpos]
 
 end CancelModel
 
@@ -757,7 +759,9 @@ theorem flow_z₀_mem_pBall' {s : ℝ} (hs : c.transitTime ≤ s) : c.D.flow s c
   rw [ModelField.morseNorm_smul, abs_of_pos hl0, mul_pow, c.morseNorm_y₀_sq]
   have := c.hε
   have hl2 : l ^ 2 ≤ 1 := pow_le_one₀ hl0.le hl1
-  nlinarith
+  calc l ^ 2 * (2 * c.ε) ≤ 1 * (2 * c.ε) :=
+        mul_le_mul_of_nonneg_right hl2 (by positivity)
+    _ < 3 * c.ε := by linarith only [c.hε]
 
 theorem flow_z₀_mem_qBall' {s : ℝ} (hs : s ≤ 0) : c.D.flow s c.z₀ ∈ c.qBall' := by
   have harm := c.morseNorm_armPt_lt c.i
@@ -784,9 +788,8 @@ theorem eq_norm_smul_e₁_of_eq_flow_z₀ {y : Fin n → ℝ} (hy : morseNorm n 
     have hly : l • c.y₀ ∈ Metric.ball (0 : Fin n → ℝ) c.e.R' := by
       apply mem_ball_of_morseNorm_lt
       rw [ModelField.morseNorm_smul, abs_of_pos hl0]
-      have := c.morseNorm_y₀_lt; have := c.D.rm_lt_R' p c.hp
-      have := ModelField.morseNorm_nonneg c.y₀
-      nlinarith
+      exact (mul_le_of_le_one_left (ModelField.morseNorm_nonneg c.y₀) hl1).trans_lt
+        (c.morseNorm_y₀_lt.trans (c.D.rm_lt_R' p c.hp))
     have hyl : y = l • c.y₀ := c.e.χ.injOn (c.e.hball hyR') (c.e.hball hly) hx
     rw [hyl, c.y₀_eq, smul_smul]
     congr 1
@@ -801,9 +804,8 @@ theorem eq_norm_smul_e₁_of_eq_flow_z₀ {y : Fin n → ℝ} (hy : morseNorm n 
     have hly : l • y ∈ Metric.ball (0 : Fin n → ℝ) c.e.R' := by
       apply mem_ball_of_morseNorm_lt
       rw [ModelField.morseNorm_smul, abs_of_pos hl0]
-      have := c.morseNorm_lt_rmp_of_sq_lt hy; have := c.D.rm_lt_R' p c.hp
-      have := ModelField.morseNorm_nonneg y
-      nlinarith
+      exact (mul_le_of_le_one_left (ModelField.morseNorm_nonneg y) hl1).trans_lt
+        ((c.morseNorm_lt_rmp_of_sq_lt hy).trans (c.D.rm_lt_R' p c.hp))
     have hyl : l • y = c.y₀ := c.e.χ.injOn (c.e.hball hly) (c.e.hball hy₀R') h1
     have hy' : y = l⁻¹ • c.y₀ := by
       rw [← hyl, smul_smul, inv_mul_cancel₀ hl0.ne', one_smul]
@@ -833,7 +835,7 @@ theorem σ_uq_pos_of_mem_orientedChartTube {y : Fin n → ℝ} (hy : morseNorm n
   have e : (c.σ * A) * (A * B) = A ^ 2 * (c.σ * B) := by ring
   have := mul_pos h3 h
   rw [e] at this
-  nlinarith [sq_nonneg A]
+  exact (not_lt_of_ge hle) (pos_of_mul_pos_right this (sq_nonneg A))
 
 theorem mem_orientedChartTube_of_σ_uq_pos {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 * c.ε)
     (hf : f (c.d.χ y) ∈ Ioo (c.c₁ - c.η) (c.c₂ + c.η))
@@ -850,7 +852,7 @@ theorem mem_orientedChartTube_of_σ_uq_pos {y : Fin n → ℝ} (hy : morseNorm n
   have e : (c.σ * B) * (A * B) = B ^ 2 * (c.σ * A) := by ring
   have := mul_pos hu h
   rw [e] at this
-  nlinarith [sq_nonneg B]
+  exact (not_lt_of_ge hle) (pos_of_mul_pos_right this (sq_nonneg B))
 
 theorem ray_eq_flow_z₀ {a : ℝ} (ha₀ : c.e.r₀ < a) (ha : a ^ 2 < 3 * c.ε) :
     c.e.χ (a • c.e₁) = c.D.flow (f q - c.ε - (f p + a ^ 2 / 2)) c.z₀ := by
@@ -866,9 +868,9 @@ theorem ray_eq_flow_z₀ {a : ℝ} (ha₀ : c.e.r₀ < a) (ha : a ^ 2 < 3 * c.ε
   rcases le_or_gt a (Real.sqrt (2 * c.ε)) with hle | hgt
   · set s := c.transitTime + c.ε - a ^ 2 / 2 with hs
     have hs₁ : c.transitTime ≤ s := by
-      rw [hs]; nlinarith [pow_le_pow_left₀ hapos.le hle 2]
+      rw [hs]; linarith only [h2ε, pow_le_pow_left₀ hapos.le hle 2]
     have hs₂ : s < c.transitTime + (c.ε - c.e.r₀ ^ 2 / 2) := by
-      rw [hs]; nlinarith [pow_lt_pow_left₀ ha₀ c.e.hr₀.le two_ne_zero]
+      rw [hs]; linarith only [pow_lt_pow_left₀ ha₀ c.e.hr₀.le two_ne_zero]
     have h := c.flow_z₀_ray hs₁ hs₂
     have hT : c.transitTime = f q - f p - 2 * c.ε := rfl
     have hs' : s = f q - c.ε - (f p + a ^ 2 / 2) := by rw [hs, hT]; ring
@@ -878,7 +880,8 @@ theorem ray_eq_flow_z₀ {a : ℝ} (ha₀ : c.e.r₀ < a) (ha : a ^ 2 < 3 * c.ε
     rw [this, Real.sqrt_sq hapos.le]
     field_simp
   · set t := a ^ 2 / 2 - c.ε with ht
-    have ht0 : 0 ≤ t := by rw [ht]; nlinarith [pow_le_pow_left₀ hs2.le hgt.le 2]
+    have ht0 : 0 ≤ t := by
+      rw [ht]; linarith only [h2ε, pow_le_pow_left₀ hs2.le hgt.le 2]
     set x := c.e.χ (a • c.e₁) with hx
     obtain ⟨l, hl0, hl1, hl⟩ := flow_ray_of_index_zero (D := c.D) c.hkp
       (c.morseNorm_lt_rmp_of_sq_lt hsq) ht0
@@ -911,15 +914,15 @@ theorem ray_eq_flow_z₀ {a : ℝ} (ha₀ : c.e.r₀ < a) (ha : a ^ 2 < 3 * c.ε
     have hfx' : f x ∈ Icc a' b' := by
       rw [hfx]
       have h1 := c.f_p_mem; have h2 := c.f_q_mem; have := c.hlt; have := c.hε
-      constructor <;> nlinarith [h1.1, h2.2, sq_nonneg a]
+      constructor <;> linarith only [h1.1, h2.2, c.hlt, c.hε, ha, sq_nonneg a]
     have hft := f_flow_eq_sub_of_avoid_uIcc c.hfs (D := c.D) hfx' hfa havoid t right_mem_uIcc
     rw [hl, hfx, ht] at hft
     have hlaR : morseNorm n (l • (a • c.e₁)) ≤ c.e.R := by
       rw [ModelField.morseNorm_smul, abs_of_pos hl0]
-      nlinarith [ModelField.morseNorm_nonneg (a • c.e₁)]
+      exact (mul_le_of_le_one_left (ModelField.morseNorm_nonneg (a • c.e₁)) hl1).trans hR
     rw [c.f_chart_p hlaR, ModelField.morseNorm_smul, abs_of_pos hl0, hnorm] at hft
     have hla : l * a = Real.sqrt (2 * c.ε) := by
-      have h1 : (l * a) ^ 2 = 2 * c.ε := by nlinarith
+      have h1 : (l * a) ^ 2 = 2 * c.ε := by linarith only [hft]
       rw [← h1, Real.sqrt_sq (by positivity)]
     have hy₀ : l • (a • c.e₁) = c.y₀ := by rw [smul_smul, hla, c.y₀_eq]
     rw [hy₀, c.chart_y₀] at hl
@@ -1624,13 +1627,12 @@ theorem cancellationField_ne_zero_p {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
       rintro rfl
       have h1 := hT.1.1.1
       rw [hfx, morseNorm_zero] at h1
-      have := c.f_p_add_lt_c₁_sub_η
-      nlinarith [sq_nonneg c.e.r₀]
+      linarith only [c.f_p_add_lt_c₁_sub_η, h1, sq_nonneg c.e.r₀]
     have hr₀y : c.e.r₀ < morseNorm n y := by
       have h1 := hT.1.1.1
       rw [hfx] at h1
-      have := c.f_p_add_lt_c₁_sub_η
-      nlinarith [ModelField.morseNorm_nonneg y, c.e.hr₀]
+      apply (pow_lt_pow_iff_left₀ c.e.hr₀.le (ModelField.morseNorm_nonneg y) two_ne_zero).1
+      linarith only [h1, c.f_p_add_lt_c₁_sub_η]
     by_cases hζ : c.ζ (c.e.χ y) = 0
     · obtain ⟨hyax, hfle⟩ := c.axis_of_ζ_eq_zero_p hy hT hζ
       have hZ : c.pTransverseField y = 0 := by
@@ -1705,8 +1707,8 @@ theorem cancellationField_ne_zero_p {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
           simp only [axial_add, axial_smul, axial_neg, axial_smul_self he₁, axial_zero, hZe,
             mul_zero, zero_mul, add_zero] at haxP
           have : 0 < -(ModelField.theta c.e.r₀ (a • c.e₁) * a) + c.m' * A := by
-            have := c.m'_pos
-            nlinarith [mul_pos hθ (neg_pos.2 haneg)]
+            exact add_pos_of_pos_of_nonneg (neg_pos.2 (mul_neg_of_pos_of_neg hθ haneg))
+              (mul_nonneg c.m'_pos.le hA0)
           linarith
         · have hya' : y = a • c.e₁ := hyax
           have hnorm : morseNorm n y = a := by
@@ -2570,7 +2572,8 @@ theorem exists_dB_neg : ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ y : Fin n → ℝ, mo
     have hly : y' = l • y := by
       apply c.e.χ.injOn (c.e.hball hy'b) (c.e.hball (mem_ball_of_morseNorm_lt (by
         rw [ModelField.morseNorm_smul, abs_of_pos hl0]
-        have := ModelField.morseNorm_nonneg y; have := c.D.rm_lt_R' p c.hp; nlinarith)))
+        exact (mul_le_of_le_one_left (ModelField.morseNorm_nonneg y) hl1).trans_lt
+          (hyrm.trans (c.D.rm_lt_R' p c.hp)))))
       rw [hy', hHx, hl]
     have hZ : c.pTransverseField (l • y) = l • c.pTransverseField y :=
       c.transverseField_chart_p_smul hyrm hxT hl0 hl1 (by rw [← hly]; exact hx'T)
@@ -2584,7 +2587,8 @@ theorem exists_dB_neg : ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ y : Fin n → ℝ, mo
     have hly : y = l • y' := by
       apply c.e.χ.injOn (c.e.hball hyb) (c.e.hball (mem_ball_of_morseNorm_lt (by
         rw [ModelField.morseNorm_smul, abs_of_pos hl0]
-        have := ModelField.morseNorm_nonneg y'; have := c.D.rm_lt_R' p c.hp; nlinarith)))
+        exact (mul_le_of_le_one_left (ModelField.morseNorm_nonneg y') hl1).trans_lt
+          (hy'rm.trans (c.D.rm_lt_R' p c.hp)))))
       rw [← hflow, hl]
     have hZ : c.pTransverseField (l • y') = l • c.pTransverseField y' :=
       c.transverseField_chart_p_smul hy'rm hx'T hl0 hl1 (by rw [← hly]; exact hxT)
@@ -2668,7 +2672,7 @@ theorem cone_of_ball {δ' r τ δ : ℝ} (hr : 0 < r)
       rw [hperp, le_div_iff₀ (by positivity)]
       have e : (1 - a / N) * N ^ 2 = N ^ 2 - a * N := by field_simp
       rw [e]
-      nlinarith
+      nlinarith only [mul_nonneg h4.le (sub_nonneg.2 haN)]
     have hlt : perpSq c.e₁ y / N ^ 2 < τ ^ 2 + 2 * δ ^ 2 / c.ρA ^ 2 := by
       rw [div_lt_iff₀ (by positivity)]; exact h3
     have h5 : morseNorm n (y' - c.ρA • c.e₁) ^ 2 < r ^ 2 := by
@@ -2676,13 +2680,13 @@ theorem cone_of_ball {δ' r τ δ : ℝ} (hr : 0 < r)
       have : 2 * c.ρA ^ 2 * (τ ^ 2 + 2 * δ ^ 2 / c.ρA ^ 2) =
           2 * c.ρA ^ 2 * τ ^ 2 + 4 * δ ^ 2 := by
         field_simp; ring
-      nlinarith [mul_lt_mul_of_pos_left (hle.trans_lt hlt)
+      linarith only [this, hsmall, mul_lt_mul_of_pos_left (hle.trans_lt hlt)
         (by positivity : (0:ℝ) < 2 * c.ρA ^ 2)]
     exact (pow_lt_pow_iff_left₀ (ModelField.morseNorm_nonneg _) hr.le two_ne_zero).1 h5
   obtain ⟨hT', hζ'⟩ := hball y' hy'ball
   have hysq : morseNorm n y ^ 2 < 3 * c.ε := by
-    have := c.ρB_sq_lt; have := c.hε
-    nlinarith [pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) h2 2]
+    linarith only [c.ρB_sq_lt, c.hε,
+      pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) h2 2]
   have hyrm := c.morseNorm_lt_rmp_of_sq_lt hysq
   have hyR : morseNorm n y ≤ c.e.R := hyrm.le.trans (c.D.hrm p c.hp).2
   have hfx : f (c.e.χ y) = f p + N ^ 2 / 2 := by rw [c.f_chart_p hyR]
@@ -2710,10 +2714,10 @@ theorem cone_of_ball {δ' r τ δ : ℝ} (hr : 0 < r)
     rw [hl] at hflev
     have hlyR : morseNorm n (l • y) ≤ c.e.R := by
       rw [ModelField.morseNorm_smul, abs_of_pos hl0]
-      nlinarith [ModelField.morseNorm_nonneg y]
+      exact (mul_le_of_le_one_left (ModelField.morseNorm_nonneg y) hl1).trans hyR
     rw [c.f_chart_p hlyR, ModelField.morseNorm_smul, abs_of_pos hl0, ← hN] at hflev
     have hlN : l * N = c.ρA := by
-      have h5 : (l * N) ^ 2 = c.ρA ^ 2 := by have := c.ρA_sq_eq; linarith
+      have h5 : (l * N) ^ 2 = c.ρA ^ 2 := by linarith only [c.ρA_sq_eq, hflev]
       exact (sq_eq_sq₀ (by positivity) hρ.le).1 h5
     rw [hy']
     congr 1
@@ -2728,11 +2732,12 @@ theorem exists_cancelConsts : Nonempty c.CancelConsts := by
   have hε := c.hε
   set δ' := min (δ₀ / 2) (Real.sqrt c.ε / 2) with hδ'def
   have hδ' : 0 < δ' := lt_min (by positivity) (by positivity)
-  have hδ'δ₀ : δ' < δ₀ := (min_le_left _ _).trans_lt (by linarith)
+  have hδ'δ₀ : δ' < δ₀ := (min_le_left _ _).trans_lt (by linarith only [hδ₀])
   have hδ'ε : δ' ^ 2 < c.ε := by
     have h1 : δ' ≤ Real.sqrt c.ε / 2 := min_le_right _ _
     have h2 : Real.sqrt c.ε ^ 2 = c.ε := Real.sq_sqrt hε.le
-    nlinarith [Real.sqrt_nonneg c.ε]
+    have hs := pow_le_pow_left₀ hδ'.le h1 2
+    nlinarith only [hs, h2, hε]
   obtain ⟨r, hr, hball⟩ := c.exists_cone_ball hδ'
   have hρ := c.ρA_pos
   set τ := min (1 / 2) (r / (4 * c.ρA)) with hτdef
@@ -2741,10 +2746,11 @@ theorem exists_cancelConsts : Nonempty c.CancelConsts := by
   have hδ : 0 < δ := lt_min (by positivity) (by positivity)
   have hτ1 : τ ^ 2 ≤ 1 / 4 := by
     have : τ ≤ 1 / 2 := min_le_left _ _
-    nlinarith
+    have hs := pow_le_pow_left₀ hτ.le this 2
+    nlinarith only [hs]
   have hδδ' : 2 * δ < δ' := by
     have : δ ≤ δ' / 3 := min_le_left _ _
-    linarith
+    linarith only [this, hδ']
   have hsmall : 2 * c.ρA ^ 2 * τ ^ 2 + 4 * δ ^ 2 < r ^ 2 := by
     have h1 : τ ≤ r / (4 * c.ρA) := min_le_right _ _
     have h2 : δ ≤ r / 8 := min_le_right _ _
@@ -2753,7 +2759,7 @@ theorem exists_cancelConsts : Nonempty c.CancelConsts := by
     have h5 : 2 * c.ρA ^ 2 * (r / (4 * c.ρA)) ^ 2 = r ^ 2 / 8 := by field_simp; ring
     have h6 : 2 * c.ρA ^ 2 * τ ^ 2 ≤ r ^ 2 / 8 := by
       rw [← h5]; exact mul_le_mul_of_nonneg_left h3 (by positivity)
-    nlinarith
+    nlinarith only [h4, h6, sq_pos_of_pos hr]
   exact ⟨⟨δ, δ', τ, hδ, hδδ', hδ'ε, hτ, hτ1,
     fun y hy hx hζ0 hζδ => hdB y hy hx hζ0 (hζδ.trans hδ'δ₀),
     fun y h1 h2 h3 h4 => c.cone_of_ball hr hball hsmall y h1 h2 h3 h4⟩⟩

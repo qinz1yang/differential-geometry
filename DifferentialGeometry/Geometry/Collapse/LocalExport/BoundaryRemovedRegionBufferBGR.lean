@@ -91,9 +91,11 @@ theorem M₁_subset_buffer_BGR (Z : Set W.Carrier) :
     (interior (Z ∪ C.cuspCores_BIF))ᶜ ⊆
       {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} := by
   intro p hp
-  by_contra hlt
+  change ENNReal.ofReal 35 ≤ distanceToBoundary W g p
+  apply le_of_not_gt
+  intro hlt
   obtain ⟨i, hi⟩ := S.packet.toBoundaryCollarPacket.mem_cuspNbhd35_of_distanceToBoundary_lt_BGR
-    (not_le.mp hlt)
+    hlt
   refine hp (interior_maximal ?_ (S.packet.toBoundaryCollarPacket.isOpen_cuspNbhd35_BGR i) hi)
   intro x hx
   exact Or.inr (mem_iUnion.mpr ⟨i, Or.inl hx⟩)

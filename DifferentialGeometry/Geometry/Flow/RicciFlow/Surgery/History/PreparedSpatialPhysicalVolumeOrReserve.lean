@@ -643,8 +643,11 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
   refine ⟨εcap, cBG, hεcap, hcBG, Cdist, hCdist, constants, ?_⟩
   intro P g
   obtain ⟨a₀, ha₀, initialControl, makeBase⟩ := makeInitial P g
+  clear makeInitial
   obtain ⟨cMax, hcMax, makeVolume⟩ := reserveVolume P g constants
+  clear reserveVolume
   choose κOf hκOf volumeOf using (fun A : Ioi (0 : ℝ) => makeVolume A A.2)
+  clear makeVolume
   let κVol : ℝ → ℝ := fun A => if hA : 0 < A then κOf ⟨A, hA⟩ else 1
   refine ⟨a₀, ha₀, initialControl, cMax, hcMax, κVol, ?_, ?_⟩
   · intro A hA
@@ -654,6 +657,7 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
   obtain ⟨pBase, base, hHistory, hInitial, hShift, hOffset, hRadius,
     hRadiusConstant, hBaseFit, hBaseQuality, hBaseDistance,
     request, hRequest, hWindow, hSupport, hChain⟩ := hBase
+  clear makeBase
   obtain ⟨S, future, rNext, hFutureQuality, hStateQuality, hZero, hAllFit,
     hDistance, hState, hQuarter, hRequested, hW⟩ := hChain
   obtain ⟨W⟩ := hW
@@ -673,10 +677,11 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
   obtain ⟨F, q, κ, records, hOld⟩ := hSurgery
   refine ⟨F, q, κ, records, hOld, ?_⟩
   clear hHistory hInitial hOffset hRadius hBaseFit hBaseQuality hBaseDistance hRequest hWindow
-    hSupport hFutureQuality hDistance hRequested hQuarter reserveVolume makeVolume makeInitial
+    hSupport hFutureQuality hDistance hRequested hQuarter
     hκOf hCdist hεcap hcBG
   have hTower : F.tower = S.tower := hOld.1.1.1.1
   have hDiagonal := hOld.1.1.2.1
+  clear hOld
   have hshift0 : (S.state 0).shift = 0 := by
     rw [hZero]
     exact hShift
@@ -684,11 +689,13 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
       (S.state 0).parameters.neckRadius s = (S.state 0).radius := by
     rw [hZero]
     exact hRadiusConstant
+  clear hZero hShift hRadiusConstant
   have hshift (n : ℕ) : (S.state (n + 1)).shift =
       (S.state n).history.time (Fin.last (S.state n).history.eventCount) :=
     (hState n).2.2.2.1
   have hoffset (n : ℕ) : (S.state (n + 1)).offset = (S.state n).history.eventCount :=
     (hState n).2.2.2.2.1
+  clear hState initialControl
   intro n H T r hr hT hsmall σ
   have hRadiusDiagonal : q.neckRadius T =
       (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius T :=
@@ -707,20 +714,19 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve
   change σ = (S.state j).radius at hσj
   change (S.state j).shift < (T : ℝ) - (σ / 100) ^ 2 at hWindowj
   have hshift_nonneg : 0 ≤ (S.state j).shift := (S.state j).affine.shift_nonneg
-  have hτpos : 0 < (T : ℝ) - (S.state j).shift := by
-    nlinarith [sq_nonneg (σ / 100)]
+  have hτpos : 0 < (T : ℝ) - (S.state j).shift :=
+    sub_pos.mpr (hWindowj.trans_le (sub_le_self _ (sq_nonneg (σ / 100))))
   have hτtop : (T : ℝ) - (S.state j).shift < (W j).oldNative.horizon := by
     rw [(W j).oldNative_horizon]
     exact sub_lt_sub_right hCapacity _
   let τ : Icc (0 : ℝ) (W j).oldNative.horizon :=
     ⟨(T : ℝ) - (S.state j).shift, hτpos.le, hτtop.le⟩
   have hclock : (T : ℝ) = (τ : ℝ) + (S.state j).shift := by
-    dsimp only [τ]
-    ring
+    exact (sub_add_cancel _ _).symm
   have hback : ((S.state j).radius / 100) ^ 2 ≤ (τ : ℝ) := by
     change ((S.state j).radius / 100) ^ 2 ≤ (T : ℝ) - (S.state j).shift
     rw [← hσj]
-    linarith
+    linarith only [hWindowj]
   have hfitMax : (S.state j).radius * Real.sqrt (S.state j).prepared.Qall ≤ 100 * cMax :=
     (hAllFit j).trans (mul_le_mul_of_nonneg_left hMargin (by norm_num))
   have hHorizon : H.horizon = (n : ℝ) := F.tower.horizon_eq n

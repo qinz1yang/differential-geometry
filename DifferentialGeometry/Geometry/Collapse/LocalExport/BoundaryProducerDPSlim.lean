@@ -73,14 +73,15 @@ theorem exists_boundarySlimTable_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : �
   intro β₂ hβ₂ hβ₂1 Δ hΔ
   have hport := port_slim_interior_table_transfer_BPS hΓ hsg hsgΓ heg heg1 β₂ hβ₂ hβ₂1 Δ hΔ
   obtain ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, h⟩ := hport
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   refine ⟨θs, hθs, hθs1, Lc, min η₀ (1 / (2 * (1000000 * Δ))), hLc,
     lt_min hη₀ (by positivity), ?_⟩
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
     hΛ hμ hτ hΛΔ he40 hT hΛz hβ2 hβ1η hLcL hσs hσsθ hvs hζ hζθ hζΔ hεr hεr0 hΔ0' hΔΛ hV hβ1 hb he
     hθ h16 hsep
   have hβ1' : β 1 ≤ 1 / (2 * (1000000 * Δ)) := hβ1η.trans (min_le_right _ _)
-  have hβ1le : β 1 ≤ 1 := hβ1'.trans (by rw [div_le_one (by positivity)]; nlinarith)
+  have hβ1le : β 1 ≤ 1 :=
+    hβ1'.trans (by rw [div_le_one (by positivity)]; linarith only [hΔ])
   have hreq : β 1 ^ 3 * (1000000 * Δ) < 1 := by
     have h3 : β 1 ^ 3 ≤ β 1 := by
       have := pow_le_pow_of_le_one hβ1.le hβ1le (by norm_num : 1 ≤ 3)
@@ -88,12 +89,14 @@ theorem exists_boundarySlimTable_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : �
     have hk : 1 / (2 * (1000000 * Δ)) * (1000000 * Δ) = 1 / 2 := by field_simp
     have h4 : β 1 * (1000000 * Δ) ≤ 1 / 2 :=
       (mul_le_mul_of_nonneg_right hβ1' (by positivity : (0 : ℝ) ≤ 1000000 * Δ)).trans_eq hk
-    nlinarith [pow_pos hβ1 3]
-  have hΛΔ' : 1000000 * Δ * Λ < 1 / 100000 := by norm_num at hΛΔ ⊢; linarith
+    exact lt_of_le_of_lt
+      ((mul_le_mul_of_nonneg_right h3 (by positivity)).trans h4) (by norm_num)
+  have hΛΔ' : 1000000 * Δ * Λ < 1 / 100000 := by norm_num at hΛΔ ⊢; exact hΛΔ
   have hσs1 : σs ≤ 1 := by
-    have : θs ^ 2 < 1 := by nlinarith
-    linarith [hσsθ, show θs ^ 2 / 10 ^ 6 ≤ 1 by rw [div_le_one (by positivity)]; nlinarith]
-  exact S.exists_boundarySlimSpec_of_port_BAUGC hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ hΛ (by linarith) hμ hτ
+    have hθs2 : θs ^ 2 < 1 := by nlinarith only [hθs, hθs1]
+    exact (hσsθ.trans_le (div_le_self (sq_nonneg θs) (by norm_num))).le.trans hθs2.le
+  exact S.exists_boundarySlimSpec_of_port_BAUGC hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ hΛ
+    (by linarith only [hΔ]) hμ hτ
     hΔΛ hV hβ1 hb he hΛΔ' hreq hσs.le hσs1 hθ h16 hsep
     (h S hΛ hμ hτ hΛΔ he40 hT hΛz hβ2 (hβ1η.trans (min_le_left _ _)) hLcL hσs hσsθ hvs hζ hζθ hζΔ
       hεr hεr0 hΔ0' hΔΛ hV hβ1 hb he hsep)

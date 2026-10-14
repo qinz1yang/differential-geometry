@@ -333,7 +333,9 @@ theorem riemannianEDistOf_val_le_completion_BDRY1 [ConnectedSpace W.Carrier]
     change riemannianEDistOf ĝ a b < ENNReal.ofReal r
     rw [hr, ← ENNReal.ofReal_toReal hfin.ne]
     exact (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-      (by rw [ENNReal.toReal_ofReal ENNReal.toReal_nonneg]; linarith [hε])
+      (by
+        rw [ENNReal.toReal_ofReal ENNReal.toReal_nonneg]
+        exact lt_add_of_pos_right _ hε)
   have hsub := riemannianBallOf_subset_of_inner_le_mul ĝ (pieceInteriorMetric W g ⊤) a
     (r := r) (Q := 1) one_pos (fun q _ v => by rw [one_mul]; exact hle q v)
   have hlt : riemannianEDistOf (pieceInteriorMetric W g ⊤) a b < ENNReal.ofReal r := by
@@ -368,8 +370,8 @@ theorem exists_interior_completion_metric_BDRY1 [ConnectedSpace W.Carrier] :
     let : IsContinuousRiemannianBundle E3 (fun x : W.pieceInterior ⊤ => TangentSpace (𝓡 3) x) :=
       ⟨ĝ.inner, ĝ.contMDiff.continuous, fun _ _ _ => rfl⟩
     exact hcomplete.complete
-  · rw [← hm]
-    exact riemannianEDistOf_val_le_completion_BDRY1 W g ĝ hle a b
+  · exact (riemannianEDistOf_val_le_completion_BDRY1 W g ĝ hle a b).trans
+      (le_of_eq (hm a b))
 
 end Interior
 

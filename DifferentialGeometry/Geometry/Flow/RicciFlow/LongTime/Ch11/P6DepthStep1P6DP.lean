@@ -129,11 +129,11 @@ theorem hwitC_hderivC_of_hPN_C11G3 :
   intro eps C1' C2' Ctime' K j t hjt htj Kh σ y R r L Tn aSeed haT hsT has pT seedTrace hσt
     hhalf htime hR hL hsmall hclock hRr a₀ ha₀ hpin q T₀ recordsK hcan hacc hord hrad hsep hT₀
     hgood hwin
+  have hdistC := hQC K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime
+    (Filter.Eventually.of_forall hR) hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc
+    hord hrad hsep hT₀
   exact ObservedHistory.hwitC_hderivC_of_hdistC_P6M2 (eps := eps) (C1' := C1') (C2' := C2')
-    (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin
-    (hQC K j t hjt htj σ y R r L Tn aSeed haT hsT has pT seedTrace hσt hhalf htime
-      (Filter.Eventually.of_forall hR) hL hsmall hclock hRr ha₀ hpin q T₀ recordsK hcan hacc
-      hord hrad hsep hT₀)
+    (Ctime' := Ctime') Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR hL hgood hwin hdistC
 
 /-- **final 支（`_P6DP`，PROVISIONAL[hsepWK, hpin]）**：坏点在最后一个 event 之后（`time last < t < horizon`）。
 `hdistC_final_P6DC2` 要逐 `n` 的前提；这里照 HDISTQC 的尾平移（`exists_shift_forall_of_eventually_P6HQ` +
@@ -235,7 +235,7 @@ theorem hwitC_hderivC_of_hPN_final_C11G3 :
     (hord.and hrad)))))))))))
   have hsh : Tendsto (fun n : ℕ => n + N) atTop atTop := tendsto_add_atTop_nat N
   refine eventually_map_of_shift_P6HQ hφ N (fun h => ?_) htr
-  exact hC (fun n => K (n + N)) (fun n => t (n + N)) (fun n => (hN n).1)
+  have hdistC := hC (fun n => K (n + N)) (fun n => t (n + N)) (fun n => (hN n).1)
     (fun n => (hN n).2.1) (fun n => σ (n + N)) (fun n => y (n + N)) (fun n => R (n + N))
     (fun n => r (n + N)) (fun n => L (n + N)) (fun n => Tn (n + N)) (fun n => aSeed (n + N))
     (fun n => haT (n + N)) (fun n => hsT (n + N)) (fun n => has (n + N)) (fun n => pT (n + N))
@@ -248,6 +248,7 @@ theorem hwitC_hderivC_of_hPN_final_C11G3 :
     (fun n => (hN n).2.2.2.2.2.2.2.2.2.2.2) (fun T hT C hC => hsh.eventually (hsep T hT C hC))
     (fun T hT => hsh.eventually (hT₀ T hT)) (fun m => φ (m + N) - N)
     (strictMono_shiftSub_P6HQ hφ N) D T Kc hD hT hKc h
+  exact hdistC
 
 namespace ObservedHistory
 

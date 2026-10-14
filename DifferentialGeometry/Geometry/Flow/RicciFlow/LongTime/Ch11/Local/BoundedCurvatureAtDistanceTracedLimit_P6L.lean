@@ -210,7 +210,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
       Real.sqrt_pos.mpr (hQpos i)
     have hs2 : Real.sqrt ((A i).flow.scalar (time i) (x i).val) ≤
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) :=
-      Real.sqrt_le_sqrt (by linarith [hQpos i])
+      Real.sqrt_le_sqrt (by linarith only [hQpos i])
     have h1 := div_le_div_of_nonneg_left hlpr.le hsQ hs2
     have h2 : Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
         (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
@@ -221,7 +221,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     have hrad : Real.sqrt ((A i).flow.scalar (time i) (x i).val) *
         (2 * (2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
           Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)))) ≤ Rad := by
-      nlinarith
+      nlinarith only [h3, h2, hlpr', hR₀, hR₀Rad]
     have hρ : 0 < 2 * (Perelman.CanonicalNeighborhood.localPropagationRadius Cgrad /
         Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val)) := by
       have : 0 < Real.sqrt (2 * (A i).flow.scalar (time i) (x i).val) := hsQ.trans_le hs2
@@ -237,14 +237,14 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
   have hrhoR : rho ≤ R₀ := by
     by_contra hlt
     have hlt : R₀ < rho := lt_of_not_ge hlt
-    obtain ⟨B, hB⟩ := hinner ((R₀ + rho) / 2) (by linarith) (by linarith)
+    obtain ⟨B, hB⟩ := hinner ((R₀ + rho) / 2) (by linarith only [hR₀, hlt]) (by linarith only [hlt])
     apply hfail₀
     refine ⟨B, hB.mono fun i hi y hy => hi.2 y ?_⟩
-    exact (hy.trans_le (ENNReal.ofReal_le_ofReal (by linarith))).le
+    exact (hy.trans_le (ENNReal.ofReal_le_ofReal (by linarith only [hlt]))).le
   have hUrho : ∀ i, ∀ y ∈ riemannianBallOf
       (scaleMetric ((A i).flow.scalar (time i) (x i).val) (zero_lt_one.trans_le (hQ i))
         (L i).metric) (x i) rho, y.val ∈ U i :=
-    fun i y hy => hU i y (DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith) hy)
+    fun i y hy => hU i y (DifferentialGeometry.riemannianBallOf_mono _ _ (by linarith only [hrhoR, hR₀Rad]) hy)
   have hbuf : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
       0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
       ∀ᶠ i in atTop,
@@ -265,16 +265,16 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     intro R hR hRrho
     let r := (rho - R) / 2
     have hr : 0 < r := half_pos (sub_pos.mpr hRrho)
-    have hRr : R + r < rho := by dsimp [r]; linarith
+    have hRr : R + r < rho := by dsimp [r]; linarith only [hRrho]
     obtain ⟨B, hB⟩ := hinner (R + r) (by positivity) hRr
     let Amax := max 1 B
     have hAmax : 1 ≤ Amax := le_max_left _ _
     have hBA : B ≤ Amax := le_max_right _ _
-    obtain ⟨B', hB'⟩ := hinner (R + r + r / 2) (by positivity) (by dsimp only [r]; linarith)
+    obtain ⟨B', hB'⟩ := hinner (R + r + r / 2) (by positivity) (by dsimp only [r]; linarith only [hRrho])
     obtain ⟨θ₀, hθ₀, htr⟩ := htrace (R + r) (r / 2) (max 1 B') (by positivity) (by positivity)
       (hB'.mono fun i hi y hy => by
         have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
-        nlinarith [mul_le_mul_of_nonneg_right (le_max_right 1 B') (hQpos i).le])
+        exact hb.trans (mul_le_mul_of_nonneg_right (le_max_right 1 B') (hQpos i).le))
     let θ := min θ₀ (1 / (6 * ((Ctime : ℝ) + 1) * Amax))
     have hθ : 0 < θ := lt_min hθ₀ (by positivity)
     have hθθ₀ : θ ≤ θ₀ := min_le_left _ _
@@ -282,7 +282,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
       (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
     have hbudget : 6 * (Ctime : ℝ) * (Amax * θ) ≤ 1 := by
       have hC : (0 : ℝ) ≤ Ctime := Ctime.coe_nonneg
-      nlinarith [mul_nonneg (zero_le_one.trans hAmax) hθ.le]
+      nlinarith only [hC, hθbudget, mul_nonneg (zero_le_one.trans hAmax) hθ.le]
     refine ⟨r, Amax, θ, hr, hRr, hAmax, hθ, hbudget, ?_⟩
     filter_upwards [hB, htr] with i hi hti
     obtain ⟨first, hfirst, htrf⟩ := hti
@@ -290,11 +290,12 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     · intro y hy
       have hb := (div_le_iff₀ (hQpos i)).mp (hi.2 y hy)
       have hQi := hQpos i
-      nlinarith [mul_le_mul_of_nonneg_right hBA hQi.le]
+      exact hb.trans ((mul_le_mul_of_nonneg_right hBA hQi.le).trans
+        (le_mul_of_one_le_left (mul_nonneg (zero_le_one.trans hAmax) hQi.le) (by norm_num)))
     · have hdiv : θ / (A i).flow.scalar (time i) (x i).val ≤
           θ₀ / (A i).flow.scalar (time i) (x i).val :=
         div_le_div_of_nonneg_right hθθ₀ (hQpos i).le
-      linarith
+      exact hfirst.trans (sub_le_sub_left hdiv _)
   have hbufR : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
       0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
       ∀ᶠ i in atTop,

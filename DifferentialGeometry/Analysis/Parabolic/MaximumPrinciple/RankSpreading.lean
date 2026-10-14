@@ -1439,23 +1439,16 @@ theorem finrank_range_le_at_later_time_of_metricFamilySmoothOn
     {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
     (x y : M) :
     Module.finrank ℝ (A s x).range ≤ Module.finrank ℝ (A t y).range := by
-  let ex := (trivializationAt F V x).linearEquivAt ℝ x
-    (mem_baseSet_trivializationAt F V x)
-  let ey := (trivializationAt F V y).linearEquivAt ℝ y
-    (mem_baseSet_trivializationAt F V y)
-  have hfinrank : Module.finrank ℝ (V x) = Module.finrank ℝ (V y) :=
-    ex.finrank_eq.trans ey.finrank_eq.symm
-  apply finrank_range_le_of_lowerKyFanSum_pos_spreading_of_finrank_eq
-    (hApos s ⟨hs, hst.le.trans ht⟩ x)
-    (hApos t ⟨hs.trans hst.le, ht⟩ y) hfinrank
-  intro k hkpos hkx hsource
-  have hkF : k ≤ Module.finrank ℝ F := by
-    rw [← ex.finrank_eq]
-    exact hkx
-  exact lowerKyFanSum_pos_at_later_time_of_metricFamilySmoothOn
-    (I := I) G cov hcov hT hkpos hkF A hAsymm hApos (hphiCont k hkF)
-    hA_bound X reaction hreactionNull hreactionLip hG hreg hX hGconnClosed hAt
-    hevolution hs hst ht x y hsource
+  exact finrank_range_le_at_later_time_of_interior_evolution
+    (I := I) G cov hcov hT A hAsymm hApos hphiCont hA_bound X reaction
+    hreactionNull hreactionLip
+    (fun rho hrho => G.gradient_norm_sq_continuousOn hG hreg hrho)
+    (fun rho hrho => G.heatOperatorWithDrift_continuousOn hG hreg
+      (uniqueDiffOn_Icc hT) hGconnClosed X hrho
+      (G.driftTerm_continuousOn hG hreg X hX hrho))
+    (fun q hq => hGconnClosed q ⟨hq.1.le, hq.2.le⟩)
+    (fun q hq z => hAt q ⟨hq.1, hq.2.le⟩ z)
+    (fun q hq z => hevolution q ⟨hq.1, hq.2.le⟩ z) hs hst ht x y
 
 theorem finrank_range_spatially_constant_and_locally_constant_of_metricFamilySmoothOn
     [I.Boundaryless] [ConnectedSpace M]
@@ -1515,20 +1508,15 @@ theorem finrank_range_spatially_constant_and_locally_constant_of_metricFamilySmo
             Module.finrank ℝ (A t x).range) ∧
       ∃ δ ∈ Ioc 0 T, ∃ q : Nat, ∀ t ∈ Ioc 0 δ, ∀ x,
         Module.finrank ℝ (A t x).range = q := by
-  have hspread : ∀ {s t : ℝ}, 0 ≤ s → s < t → t ≤ T → ∀ x y,
-      Module.finrank ℝ (A s x).range ≤
-        Module.finrank ℝ (A t y).range := by
-    intro s t hs hst ht x y
-    exact finrank_range_le_at_later_time_of_metricFamilySmoothOn
-      (I := I) G cov hcov hT A hAsymm hApos hphiCont hA_bound
-      X reaction hreactionNull hreactionLip hG hreg hX hGconnClosed hAt
-      hevolution hs hst ht x y
-  apply rank_spatially_constant_and_locally_constant_from_left_of_spreading
-    (rank := fun t x ↦ Module.finrank ℝ (A t x).range) hT
+  refine rank_spatially_constant_and_locally_constant_from_left_of_spreading
+    (rank := fun t x ↦ Module.finrank ℝ (A t x).range) hT ?_ ?_
   · intro t ht x
     exact (ContinuousAt.eventually_finrank_range_ge
       (hAt t ht x).continuousAt).filter_mono inf_le_left
   · intro s t hs hst ht x y
-    exact hspread hs hst ht x y
+    exact finrank_range_le_at_later_time_of_metricFamilySmoothOn
+      (I := I) G cov hcov hT A hAsymm hApos hphiCont hA_bound
+      X reaction hreactionNull hreactionLip hG hreg hX hGconnClosed hAt
+      hevolution hs hst ht x y
 
 end PositiveSystem

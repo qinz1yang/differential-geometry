@@ -204,7 +204,7 @@ theorem lateCoreAt_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P
         ((F.tower.history (ind k)).rescaleTime_P6X (hc k) (Tn k)))
       ((F.tower.history (ind k)).castRescale_P6X (hc k) (Tn k) (x k))
       * (fun _ : ℕ => (1 : ℝ)) k ^ 2) atTop atTop :=
-    tendsto_atTop_mono (fun k : ℕ => by rw [one_pow, mul_one]; linarith [hRx0 k])
+    tendsto_atTop_mono (fun k : ℕ => by rw [one_pow, mul_one]; linarith only [hRx0 k])
       tendsto_natCast_atTop_atTop
   have hA0 : 0 < A := zero_lt_one.trans hA
   have hsel := ObservedHistory.selection_of_bad_sequence_retained_P6R2
@@ -239,10 +239,10 @@ theorem lateCoreAt_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P
   have hT₀l : ∀ k, T₀ k ≤ r k ^ 2 *
       ((F.tower.history (ind k)).rescaleTime_P6X (hc k) (aSeed k) : ℝ) := fun k => by
     rw [(F.tower.history (ind k)).mul_rescaleTime_P6X (hc k), hclock k]
-    linarith [hlateT₀ k, htime k]
+    linarith only [hlateT₀ k, htime k]
   have hQR : ∀ k, Qt k < R k := fun k => by
     have := (le_max_right _ _).trans ((hRx' k).trans (hRle k))
-    linarith
+    linarith only [this]
   refine hPN A hA ind Tn pT r hr hlate htime hsmall hvol
     (fun k => (F.tower.history (ind k)).rescaleTime_P6X (hc k) (aSeed k))
     (fun k => (F.tower.history (ind k)).rescaleTime_mono_P6X (hc k) (haT k)) hclock'
@@ -253,7 +253,7 @@ theorem lateCoreAt_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P
   rw [hclock' k]
   change 1 ≤ (Tn k : ℝ) / r k ^ 2 - 1 ^ 2
   rw [le_sub_iff_add_le, le_div_iff₀ (hc k)]
-  linarith [htime k]
+  linarith only [htime k]
 
 /-- **(b) 最小合同 ⇐ S5 + S11 + `hPNP`**（`_P6X3`；`A ≤ 1` 借 `max A 2`）。 -/
 theorem canonicalLateCore_of_normalized_prefix_P6X3 {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -660,14 +660,12 @@ theorem canonicalLateCore_of_normalizedS_hclos_prefix_P6X3 :
     have hT₀a' : ∀ n, max 1 (T₀ n / c n) ≤ (aSeed n : ℝ) := fun n => by
       refine max_le (h1 n) ?_
       rw [div_le_iff₀ (hc n)]
-      linarith [hT₀l n]
+      linarith only [hT₀l n]
     have hQR' : ∀ n, c n * (Qt n / c n) < R n := fun n => by
       rw [mul_div_cancel₀ _ (hc n).ne']
       exact hQR n
     have hR1 : ∀ n, 1 ≤ R n := fun n => by
-      have := hRr n
-      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-      linarith
+      linarith only [hRr n, Nat.cast_nonneg (α := ℝ) n]
     have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
       simp only [one_pow, mul_one]
       exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -675,8 +673,8 @@ theorem canonicalLateCore_of_normalizedS_hclos_prefix_P6X3 :
       intro T hT
       filter_upwards [hwin T hT] with n hn
       have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-      calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-        _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+      calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+        _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
     have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
       (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl
       (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
@@ -747,7 +745,7 @@ theorem canonicalLateCore_of_normalizedS_hclos_prefix_P6X3 :
     have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
     have hk2 := hRr (ψ (k + 1))
     push_cast at hk1
-    linarith
+    linarith only [hk1, hk2]
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 

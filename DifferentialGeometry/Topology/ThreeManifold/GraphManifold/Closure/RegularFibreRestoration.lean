@@ -667,13 +667,7 @@ private theorem restoration_complete :
   let V := regularFibreRestorationSolid O
   let E := regularFibreRestorationBoundary O
   let S := withBoundarySum V K rfl hK
-  have hKO (x : K.Carrier) : ∃ H : TangentSpace K.model x ≃L[ℝ] TangentSpace (𝓡 3) (ι x),
-      H.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
-      Orientation.map (Fin 3) H.toLinearEquiv (K.orientation.orientation x) =
-        M.orientation.orientation (ι x) :=
-    ⟨differentialEquivOfBijective K.model (𝓡 3) ι hbij x, rfl,
-      restorationRetained_orientation M K ι hbij hO x⟩
-  have hn := restorationNative_reversing M φ h3 K ι Γ hι hΓ O hFO hKO
+  have hn := restorationNative_reversing M φ h3 K ι Γ hι hΓ O hFO hO
   have hrev := restorationSum_reversing K Γ hK O hn
   let P := boundaryPortPairing V K rfl hK E Γ (Diffeomorph.refl torusModel Torus ∞) hrev
   have hbP : S.model.boundary S.Carrier = ⋃ j, P.gluing.block j := by
@@ -696,14 +690,11 @@ private theorem restoration_complete :
     funext x
     exact (e.symm_apply_apply (ρ (P.quotientMap x))).symm.trans
       (congrArg e.symm (heq x))
-  refine ⟨O, hrev, hbP, Q, ρ, e, ?_, ?_, ?_, ?_⟩
-  · exact (ConnectedClosedOrientedManifold.pullbackOrientedDiffeomorph M h).property
-  · rw [hq]
-    exact e.symm.contMDiff.comp (restorationFold_smooth M φ h3 K ι hK hι O)
-  · intro x
-    exact heq (Sum.inl x)
-  · intro x
-    exact heq (Sum.inr x)
+  have hsmooth : ContMDiff S.model (𝓡 3) ∞ (ρ ∘ P.quotientMap) :=
+    hq.symm ▸ e.symm.contMDiff.comp (restorationFold_smooth M φ h3 K ι hK hι O)
+  exact ⟨O, hrev, hbP, Q, ρ, e,
+    (ConnectedClosedOrientedManifold.pullbackOrientedDiffeomorph M h).property,
+    hsmooth, fun x => heq (Sum.inl x), fun x => heq (Sum.inr x)⟩
 
 include hι hr hΓ hb hbij hO in
 omit [Nonempty K.Carrier] in

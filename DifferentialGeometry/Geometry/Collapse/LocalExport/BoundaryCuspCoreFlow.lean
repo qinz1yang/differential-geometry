@@ -235,19 +235,39 @@ theorem mfderiv_coreLevelT_ne_zero_of_mem_closedStrip_BCG6K (hε : ε ≤ 1 / 10
   have hu2 := abs_lt.mp hux'
   have hεd0 : 0 < εd := (abs_nonneg _).trans_lt hux'
   have e1 : -(101 / 100 * c₃) ≤ coreCutoff_BCG6K (P.height b x) *
-      mvfderiv W.model (fun y => u y - P.height b y) x w := by nlinarith
+      mvfderiv W.model (fun y => u y - P.height b y) x w := by
+    have hbound : |coreCutoff_BCG6K (P.height b x) *
+        mvfderiv W.model (fun y => u y - P.height b y) x w| ≤ 101 / 100 * c₃ := by
+      rw [abs_mul, abs_of_nonneg hκ0]
+      calc
+        _ ≤ 1 * (c₃ * (101 / 100)) :=
+          mul_le_mul hκ1 hA (abs_nonneg _) (by norm_num)
+        _ = 101 / 100 * c₃ := by ring
+    exact (abs_le.mp hbound).1
   have e2 : -(80 * εd) ≤ (u x - P.height b x) * (deriv coreCutoff_BCG6K (P.height b x) * 1) := by
-    nlinarith
+    have hbound : |(u x - P.height b x) *
+        (deriv coreCutoff_BCG6K (P.height b x) * 1)| ≤ 80 * εd := by
+      rw [mul_one, abs_mul]
+      calc
+        _ ≤ εd * 80 := mul_le_mul (le_of_lt hux')
+          (abs_deriv_coreCutoff_le_BCG6K (P.height b x)) (abs_nonneg _) hεd0.le
+        _ = 80 * εd := mul_comm _ _
+    exact (abs_le.mp hbound).1
   have e3 : -(101 / 100 * c₃ + 80 * εd) ≤ τ * (coreCutoff_BCG6K (P.height b x) *
       mvfderiv W.model (fun y => u y - P.height b y) x w +
         (u x - P.height b x) * (deriv coreCutoff_BCG6K (P.height b x) * 1)) := by
     have h3 : -(101 / 100 * c₃ + 80 * εd) ≤ coreCutoff_BCG6K (P.height b x) *
         mvfderiv W.model (fun y => u y - P.height b y) x w +
-          (u x - P.height b x) * (deriv coreCutoff_BCG6K (P.height b x) * 1) := by linarith
+          (u x - P.height b x) * (deriv coreCutoff_BCG6K (P.height b x) * 1) := by
+      linarith only [e1, e2]
     have h4 : 0 ≤ 101 / 100 * c₃ + 80 * εd := by positivity
-    nlinarith
+    calc
+      _ = 1 * (-(101 / 100 * c₃ + 80 * εd)) := (one_mul _).symm
+      _ ≤ τ * (-(101 / 100 * c₃ + 80 * εd)) :=
+        mul_le_mul_of_nonpos_right hτ1 (neg_nonpos.mpr h4)
+      _ ≤ _ := mul_le_mul_of_nonneg_left h3 hτ0
   apply ne_of_gt
-  linarith
+  linarith only [e3, hR, hc₃]
 
 end BoundaryCollarPacket
 

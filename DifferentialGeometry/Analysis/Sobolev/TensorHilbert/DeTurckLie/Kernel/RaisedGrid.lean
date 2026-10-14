@@ -295,7 +295,7 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
     refine le_trans (hcc i' x) ?_
     have h1 : (1 : ℝ) ≤ antidiagonalTupleGridPartialSum b (i' + 2) := one_le_antidiagonalTupleGridPartialSum b hb
       (by omega)
-    nlinarith [hcc_nn i']
+    exact le_mul_of_one_le_right (hcc_nn i') h1
   have hQ1 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (3 + i) x
       ((iteratedCovGrad (I := I) g₀ 1 3 i
         (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g₁ g₁)).toSection x) ≤ CQ1 i * W :=
@@ -332,7 +332,7 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
         (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀))).toSection x) ≤
       cbg i * W := by
     refine le_trans (hcbg i x) ?_
-    nlinarith [hcbg_nn i]
+    exact le_mul_of_one_le_right (hcbg_nn i) hW_ge1
   set A1 := covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) with hA1_def
   set A2 := covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g_bg g₀) with hA2_def
   set Q11 := deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g₁ g₁ with hQ11_def
@@ -368,8 +368,18 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
   have hKK : deTurckLieConnectionDifferenceDerivativeKernelRaisedCc (I := I) (M := M) g₀ g₁ g_bg =
       A1 - A2 + Q11 - Qbg1 - P1 + P2 - P3 + P4 := rfl
   rw [hKK]
-  linarith [t1, t2, t3, t4, t5, t6, t7, hA1, hA2, hQ1, hQ2, hQ3,
-    hP1_le, hP2_le, hP3_le, hP4_le]
+  have hcombine {a b ca cb : ℝ} (ha : a ≤ ca * W) (hb' : b ≤ cb * W) :
+      2 * a + 2 * b ≤ (2 * ca + 2 * cb) * W := by
+    rw [add_mul, mul_assoc, mul_assoc]
+    exact add_le_add (mul_le_mul_of_nonneg_left ha (by norm_num))
+      (mul_le_mul_of_nonneg_left hb' (by norm_num))
+  have h1 := le_trans t1 (hcombine hA1 hA2)
+  have h2 := le_trans t2 (hcombine h1 hQ1)
+  have h3 := le_trans t3 (hcombine h2 hQ2)
+  have h4 := le_trans t4 (hcombine h3 hP1_le)
+  have h5 := le_trans t5 (hcombine h4 hP2_le)
+  have h6 := le_trans t6 (hcombine h5 hP3_le)
+  exact le_trans t7 (hcombine h6 hP4_le)
 
 theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeLowered_tgrid (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -738,7 +748,7 @@ theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeSym
     refine le_trans (riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 0 4 i
       (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg)
       (deTurckLieConnectionDifferenceDerivativeLoweredPerturbCc (I := I) (M := M) g₀ T g₁ g_bg) x) ?_
-    linarith [hL0, hLT]
+    linarith only [hL0, hLT]
   have hperm : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 0 4 i
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
@@ -753,7 +763,7 @@ theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeSym
       (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg))
     (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg) x) ?_
   rw [hperm]
-  linarith [hLG1]
+  linarith only [hLG1]
 
 end DeTurckLieConnectionDifferenceDerivativeGridBrick
 

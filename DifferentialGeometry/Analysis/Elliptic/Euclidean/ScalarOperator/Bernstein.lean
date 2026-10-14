@@ -175,7 +175,7 @@ private theorem drift_derivative_term_le
       nlinarith [sq_nonneg (|g k| - |g j|), sq_abs (g k), sq_abs (g j)]
     have hsq := mul_le_mul_of_nonneg_left hs hB
     simp only [abs_mul]
-    nlinarith
+    linarith only [hprod, hsq]
   calc
     _ ≤ 2 * (∑ k, ∑ j, |g k * Db k j * g j|) :=
       mul_le_mul_of_nonneg_left habs (by norm_num)
@@ -223,7 +223,7 @@ private theorem cutoff_gradient_hessian_term_ge
       field_simp [hlam.ne']
       ring
     rw [he] at hy
-    nlinarith
+    linarith only [hb, hy]
   have hsum : 8 * η * |∑ i, ∑ j, ∑ k, A i j * dη i * g k * H j k| ≤
       (lam / 2) * η ^ 2 * (∑ j, ∑ k, H j k ^ 2) +
         (1024 * Λ ^ 2 / lam) * R ^ 2 * (∑ k, g k ^ 2) := by
@@ -245,7 +245,7 @@ private theorem cutoff_gradient_hessian_term_ge
       _ = _ := by simp only [Fin.sum_univ_two]; ring
   have hlower := neg_abs_le (∑ i, ∑ j, ∑ k, A i j * dη i * g k * H j k)
   have hh := mul_le_mul_of_nonneg_left hlower (mul_nonneg (by norm_num : (0 : ℝ) ≤ 8) hη)
-  linarith
+  linarith only [hsum, hh]
 
 
 private theorem scalarEllipticOperator_gradient_sq_lower_bound
@@ -284,7 +284,8 @@ private theorem scalarEllipticOperator_gradient_sq_lower_bound
   simp only [hgrad]
   change (3 * lam / 2) * (∑ i, ∑ j, H i j ^ 2) -
     (16 * D ^ 2 / lam + 4 * B + 1) * (∑ k, g k ^ 2) - (∑ k, f k ^ 2) ≤ _
-  nlinarith [le_abs_self (∑ k, ∑ i, ∑ j, g k * DA k i j * H i j),
+  nlinarith only [hcoerSum, hDAest, hDbest, hfest,
+    le_abs_self (∑ k, ∑ i, ∑ j, g k * DA k i j * H i j),
     le_abs_self (∑ k, ∑ j, g k * Db k j * g j)]
 
 end DifferentialGeometry.Analysis
@@ -352,7 +353,10 @@ private theorem scalarEllipticOperator_bernstein_lower_bound
   have hT : 0 ≤ T := Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => sq_nonneg _
   have hη : 0 ≤ η x := quadraticBallCutoff_nonneg hR.le hx
   have hηR : η x ≤ R ^ 2 := quadraticBallCutoff_le p R x
-  have hηsq : η x ^ 2 ≤ R ^ 4 := by nlinarith
+  have hηsq : η x ^ 2 ≤ R ^ 4 := by
+    calc
+      η x ^ 2 ≤ (R ^ 2) ^ 2 := (sq_le_sq₀ hη (sq_nonneg R)).mpr hηR
+      _ = R ^ 4 := by ring
   have hηC : ContDiffAt ℝ 2 η x := (contDiff_quadraticBallCutoff p R).contDiffAt.of_le (by decide)
   have huC : ContDiffAt ℝ 2 u x := hu.of_le (by norm_num)
   have hQC : ContDiffAt ℝ 2 Q x := ContDiffAt.sum fun k _ =>
@@ -379,7 +383,7 @@ private theorem scalarEllipticOperator_bernstein_lower_bound
   have hLQ := scalarEllipticOperator_gradient_sq_lower_bound A b hu hA hb hlam hcoer hDA hDb
   change (3 * lam / 2) * T - c₀ * Q x - _ ≤ scalarEllipticOperator A b Q x at hLQ
   have hLQ' : (3 * lam / 2) * T - c₀ * Q x - G ^ 2 ≤ scalarEllipticOperator A b Q x := by
-    linarith
+    linarith only [hLQ, hforce]
   have hLη : -(4 * Λ + 4 * R * B₀) ≤ scalarEllipticOperator A b η x := by
     rw [scalarEllipticOperator_quadraticBallCutoff]
     have hcoord (i : Fin 2) : |x i - p i| ≤ R := by
@@ -393,7 +397,7 @@ private theorem scalarEllipticOperator_bernstein_lower_bound
     have ha0 := (le_abs_self (A x 0 0)).trans (hAbound 0 0)
     have ha1 := (le_abs_self (A x 1 1)).trans (hAbound 1 1)
     simp only [Fin.sum_univ_two]
-    nlinarith [hterm 0, hterm 1]
+    linarith only [ha0, ha1, hterm 0, hterm 1]
   have hηEnergy : 0 ≤ ∑ i, ∑ j, A x i j * fderiv ℝ η x (e i) * fderiv ℝ η x (e j) :=
     (mul_nonneg hlam.le (Finset.sum_nonneg fun i _ => sq_nonneg _)).trans (hcoer _)
   have hLuSq : 2 * lam * Q x - 2 * M * F ≤ scalarEllipticOperator A b (fun y => u y ^ 2) x := by
@@ -403,7 +407,7 @@ private theorem scalarEllipticOperator_bernstein_lower_bound
         ((abs_nonneg _).trans huM)))).trans (neg_abs_le _)
     have he := hcoer (fun k => fderiv ℝ u x (e k))
     change lam * Q x ≤ _ at he
-    nlinarith
+    linarith only [he, hprod]
   have hcross := cutoff_gradient_hessian_term_ge (fun k => fderiv ℝ u x (e k)) H (A x)
     (fun i => fderiv ℝ η x (e i)) hAbound
     (fun i => abs_fderiv_quadraticBallCutoff_apply_le hx i) hη hlam
@@ -482,7 +486,7 @@ private theorem bernstein_center_bound_of_boundary_maximum
   have hQ := (mul_le_mul_iff_right₀ hR4).mp hscaled
   have hMF : 0 ≤ 2 * K * M * F := by positivity
   have hG : 0 ≤ R ^ 2 * G ^ 2 := by positivity
-  linarith
+  linarith only [hQ, hMF, hG]
 
 private theorem bernstein_center_bound_of_interior_maximum
     {R η Q Q₀ K M F G L H₀ Hmax : ℝ} (hR : 0 < R)
@@ -505,7 +509,7 @@ private theorem bernstein_center_bound_of_interior_maximum
     ring
   apply (mul_le_mul_iff_right₀ (pow_pos hR 4)).mp
   rw [he]
-  linarith
+  linarith only [hcenter, hmax, hupper, hηQ, hscaleQ]
 
 private theorem bernstein_center_gradient_sq_le_of_operator_lower_bound
     (A : EuclideanSpace ℝ (Fin 2) → Matrix (Fin 2) (Fin 2) ℝ)

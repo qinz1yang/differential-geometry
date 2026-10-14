@@ -147,11 +147,11 @@ theorem LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K {Δ : ℝ} (hΔ : 2 
     hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ oM
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro _ F i hi q hq hηq htq hq35 hZ hS
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨hERR, hFM⟩ := F.toLocalPacketsOnB.trivialChain_err_fm_BCF2K hΔ0
     (by norm_num : (0 : ℝ) < 1)
   obtain ⟨j, hj, hηj, hζj, -, -⟩ := hR W g ĝ hle ρ hρ hbcp (c₃ := 1) hΛ hμ hτ hσc hn hT hσs
-    hσs1 hb hs hβ2 (by linarith) hσL hbη h3b hbH hLΛ hμΔ oM F
+    hσs1 hb hs hβ2 (by linarith only [hΔ]) hσL hbη h3b hbH hLΛ hμΔ oM F
     (fun (x j : W.pieceInterior ⊤) => (ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x),
       ρ j * F.edgeB.cutoff_BAUGA j x)) id
     (fun (j : W.pieceInterior ⊤) (y : W.pieceInterior ⊤ → ℝ × ℝ) => (y j).1)
@@ -163,7 +163,7 @@ theorem LocalPacketsOnBFRZ.bcf02_original_replacement_BCF2K {Δ : ℝ} (hΔ : 2 
   refine ⟨j, hj, ?_, hηj, hζj⟩
   have h := (inv_mul_lt_iff₀ hrj).mp hball
   rw [mem_ball]
-  linarith
+  linarith only [h, mul_pos hΔ0 hrj]
 
 /-- **The edge piece through the BASES localization is closed and compact** (kernel on
 `(W°, d_ĝ)`). For `Δ ≥ 2`, EGP04's early constants `σ, η`; on every final family with the
@@ -219,8 +219,8 @@ theorem LocalPacketsOnBFRZ.bcf02_isCompact_edgePiece_localized_BCF2K {Δ : ℝ} 
     hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ oM
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro _ F M₂ Vt P hM hV hM₂ hloc hentry
-  have hΔ0 : 0 < Δ := by linarith
-  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by linarith only [hLΛ]
   have hbase : ∀ x ∈ P, x ∈ M₂ ∧ x ∈ Vt ∧ ∃ i ∈ F.edgeB.centres,
       x ∈ {p | dist p i ≤ 6 * Δ * ρ i ∧ |F.edgeB.coord_BAUGA i p| ≤ 401 / 100 * Δ ∧
         F.edgeB.smoothing p / ρ p ≤ 401 / 100 * Δ} := by
@@ -234,11 +234,11 @@ theorem LocalPacketsOnBFRZ.bcf02_isCompact_edgePiece_localized_BCF2K {Δ : ℝ} 
         F.edgeB.smoothing p / ρ p ≤ 401 / 100 * Δ} → x ∈ P := by
     rintro x hxM hxV i hi ⟨hxi, hηi, hti⟩
     have hri := hρ i
-    have hxi' : dist x i < 100 * Δ * ρ i := by nlinarith
+    have hxi' : dist x i < 100 * Δ * ρ i := by linarith only [hxi, mul_pos hΔ0 hri]
     obtain ⟨h35, hZ, hS⟩ := hM₂ x hxM
     obtain ⟨j, hj, hxj, hηj, -⟩ := hR W g ĝ hle ρ hρ hbcp hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2
       hσL hbη h3b hbH hLΛ hμΔ oM F i hi x hxi' hηi hti h35 hZ hS
-    exact hentry x hxM hxV j hj hxj (by linarith) (by linarith)
+    exact hentry x hxM hxV j hj hxj (by linarith only [hηj, hΔ0]) (by linarith only [hti, hΔ0])
   obtain ⟨heq, hcl⟩ := isClosed_of_finite_cover_BCF2K F.edgeB.finite_centres hM hV
     (fun i hi => F.toLocalPacketsOnB.isClosed_edgeOriginalDomain_BCF2K hi _ _) hbase hre
   refine ⟨heq, hcl, ?_⟩

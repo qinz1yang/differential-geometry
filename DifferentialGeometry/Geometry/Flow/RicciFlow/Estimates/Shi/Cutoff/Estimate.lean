@@ -1921,7 +1921,7 @@ theorem estimate_cutoff_at
               (fun _ z ↦ (0 : TangentSpace I z)) F s y ≤ bBar n := by
             simpa only [F, bBar, bCore, bErr] using hsub
           rw [hop]
-          linarith
+          exact sub_nonneg.mpr hsub'
         have hw_nonneg := strict_barrier_compact (I := I) G B.T
           (fun _ z ↦ (0 : TangentSpace I z)) w (cut.support n)
           (cut.support_compact n) hw_out hw_cont hw0 hw_time hw_mdiff hw_grad
@@ -1929,7 +1929,7 @@ theorem estimate_cutoff_at
         intro s hs y
         have hw := hw_nonneg s hs y
         dsimp only [w] at hw
-        linarith
+        exact sub_nonneg.mp hw
       intro t ht htpos x
       have hwm_le_G : t ^ m * B.w m t x ≤ BernsteinTower.Gfun (I := I) B m t x := by
         rw [BernsteinTower.Gfun]
@@ -1948,13 +1948,13 @@ theorem estimate_cutoff_at
             (mul_nonneg (BernsteinTower.Gcoef_nonneg (I := I) B m i)
               (pow_nonneg ht.1 i))
             (B.quantity_nonneg i t ht x)
-        linarith
+        exact le_add_of_nonneg_left hrest
       have hsmall_eventually : ∀ᶠ n in Filter.atTop,
           2 * cut.err n * B.T * cutErrCoeff m ≤ 1 := by
         filter_upwards [cut.cutErr_small m] with n hn
         have hm_cut := hn m (by simp)
         ring_nf at hm_cut ⊢
-        linarith
+        linarith only [hm_cut]
       have hexhaust : ∀ᶠ n in Filter.atTop, cut.chi n t x = 1 := by
         obtain ⟨n₀, hn₀⟩ := cut.exhausts t x ht
         exact Filter.eventually_atTop.2 ⟨n₀, hn₀⟩
@@ -1984,7 +1984,7 @@ theorem estimate_cutoff_at
             towerFactCoeff m i * towerBarGood B.c C i :=
           add_nonneg hbarTop0 (mul_nonneg hbeta0 hsum0)
         have hKsq0 : 0 ≤ B.K ^ 2 := pow_nonneg (le_of_lt B.curvatureBound_pos) 2
-        nlinarith [htK, mul_nonneg hcoeff0 hKsq0]
+        nlinarith only [mul_le_mul_of_nonneg_left htK (mul_nonneg hcoeff0 hKsq0)]
       rw [towerConst_sq B.reactionConstant_nonneg B.scale_nonneg]
       exact hlimit.trans hfinal
 
@@ -2144,13 +2144,13 @@ theorem estimate_barrier_at
             add_nonneg haBar0 (mul_nonneg hbBar0 hs.1)
           have hFpos : 0 < F s y := by
             dsimp only [w] at hneg
-            linarith
+            exact haff0.trans_lt (sub_neg.mp hneg)
           have hchiPos : 0 < cut.chi n s y := by
             by_contra hnot
             have hchi0 : cut.chi n s y = 0 :=
               le_antisymm (le_of_not_gt hnot) (cut.range n s y hs).1
             have : F s y = 0 := by simp [F, GfunLocal, hchi0]
-            linarith
+            exact (ne_of_gt hFpos) this
           let support := cut.lowerSupport n s hs hspos y hchiPos
           let Fs : Real → M → Real :=
             GfunLocal (I := I) B support.phi m
@@ -2197,7 +2197,7 @@ theorem estimate_barrier_at
                 _ = BernsteinTower.Gcoef (I := I) B m i * p.1 ^ i *
                       cut.chi n p.1 p.2 ^ (i + 1) * B.w i p.1 p.2 := by ring
             dsimp only [v, w]
-            linarith
+            exact sub_le_sub_left hmono _
           · exact ((differentiableWithinAt_const aBar).add
               ((differentiableWithinAt_fun_id
                 (𝕜 := Real) (s := Set.Icc 0 B.T) (x := s)).const_mul bBar)).sub
@@ -2237,7 +2237,7 @@ theorem estimate_barrier_at
             rw [show v = (fun r z ↦ (aBar + bBar * r) - Fs r z) from rfl,
               hop]
             dsimp only [bBar, bErr]
-            linarith [hrec.2.2.2]
+            exact sub_nonneg.mpr hrec.2.2.2
         have hw_nonneg := strict_barrier_compact_of_upperSupport
           (I := I) G B.T
           (fun _ z ↦ (0 : TangentSpace I z)) w (cut.support n)
@@ -2245,7 +2245,7 @@ theorem estimate_barrier_at
         intro s hs y
         have hw := hw_nonneg s hs y
         dsimp only [w, bBar, bErr] at hw
-        linarith
+        exact sub_nonneg.mp hw
       intro t ht htpos x
       let cut : ParabolicBarrierCutoffSequence (I := I) G B.T x :=
         Classical.choice (hcut x)
@@ -2266,7 +2266,7 @@ theorem estimate_barrier_at
           rw [BernsteinTower.Gcoef]
           simp
         rw [htop]
-        linarith
+        exact le_add_of_nonneg_left hrest
       have hsmall_eventually : ∀ᶠ n in Filter.atTop,
           2 * cut.err n * B.T * cutErrCoeff m ≤ 1 := by
         have hlim : Filter.Tendsto
@@ -2316,7 +2316,7 @@ theorem estimate_barrier_at
             towerFactCoeff m i * towerBarGood B.c C i :=
           add_nonneg hbarTop0 (mul_nonneg hbeta0 hsum0)
         have hKsq0 : 0 ≤ B.K ^ 2 := pow_nonneg (le_of_lt B.curvatureBound_pos) 2
-        nlinarith [htK, mul_nonneg hcoeff0 hKsq0]
+        nlinarith only [mul_le_mul_of_nonneg_left htK (mul_nonneg hcoeff0 hKsq0)]
       rw [towerConst_sq B.reactionConstant_nonneg B.scale_nonneg]
       exact hlimit.trans hfinal
 

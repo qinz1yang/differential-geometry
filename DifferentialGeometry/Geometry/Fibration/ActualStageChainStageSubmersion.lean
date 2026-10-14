@@ -278,7 +278,6 @@ theorem stage_submersion_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ 
       (C.stageMap_BAS 0 q)) =ᶠ[𝓝 p] fun q => ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
         (O.ambient (cgpGlobalMap P.toLocalChartFamily P.zero q)) :=
     hloc.mono fun q hq => congrArg _ hq
-  rw [hloc'.mfderiv_eq]
   have hxΩ := mem_cfs15Omega_of_mem_C15 (r := fun x => S 0 * ρ (C.sel 0 x)) hx (mem_ball_self hrx)
   have ha : DifferentiableAt ℝ O.ambient (cgpGlobalMap P.toLocalChartFamily P.zero p) :=
     (O.ambient_contDiffAt hxΩ).differentiableAt (by simp)
@@ -291,14 +290,9 @@ theorem stage_submersion_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ 
         (fderiv ℝ O.ambient (cgpGlobalMap P.toLocalChartFamily P.zero p)))
       (cgpGlobalMap P.toLocalChartFamily P.zero p) :=
     ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j).hasFDerivAt.comp _ ha.hasFDerivAt
-  have hcomp := hg.hasMFDerivAt.comp p hF.hasMFDerivAt
-  change Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ((fun z =>
-    ((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j) (O.ambient z)) ∘
-      cgpGlobalMap P.toLocalChartFamily P.zero) p)
+  have hcomp := (hg.hasMFDerivAt.comp p hF.hasMFDerivAt).congr_of_eventuallyEq hloc'
   rw [hcomp.mfderiv]
-  intro y
-  obtain ⟨w, hw⟩ := C.circle_stage_core_BAS R j O hp hη y
-  exact ⟨w, hw⟩
+  exact C.circle_stage_core_BAS R j O hp hη
 
 /-- `π₂𝓔⁰`'s derivative is `π_{Q₂}` of `𝓔⁰`'s. -/
 theorem mvfderiv_projMap_two_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (p : X)
@@ -510,9 +504,7 @@ theorem stage_submersion_edge_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
   | active O =>
   rw [(C.edge_stage_hasMFDerivAt_BAS j hO hp hη ht).mfderiv]
-  intro y
-  obtain ⟨w, hw⟩ := C.edge_stage_core_BAS R j O hp hη ht y
-  exact ⟨w, hw⟩
+  exact C.edge_stage_core_BAS R j O hp hη ht
 
 end Gaf02Chain
 

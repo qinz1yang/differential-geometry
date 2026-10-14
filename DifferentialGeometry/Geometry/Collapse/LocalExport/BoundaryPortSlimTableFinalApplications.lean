@@ -168,7 +168,8 @@ theorem port_slim_interior_table_transfer_BPS {Γ sg eg : ℝ} (hΓ : 0 < Γ) (h
           S.zeroBlockCLM_BAUGC k y = 0 ∧
           ∀ v : ℝ, (fderiv ℝ (Kint (ref ⟨y, hy⟩) ∘ Ψ (ref ⟨y, hy⟩))
             (S.slimEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.zeroTag_BAUGC k) = 0) :=
-  port_slim_interior_table_BAUGP hΓ (by linarith only [hsg]) (by linarith only [hsgΓ])
+  port_slim_interior_table_BAUGP (Γ := Γ) (sg := 5 / 4 * sg) (eg := eg / 2)
+    hΓ (by linarith only [hsg]) (by linarith only [hsgΓ])
     (by linarith only [heg]) (by linarith only [heg1])
 
 /-- **(PRE~) on the core cloud, both directions**: two preimages in `W°` of one point of `S₂` have
@@ -191,8 +192,8 @@ theorem port_slim_cloud_scale_core_BPS {Δ : ℝ} (hΔ : 1200 ≤ Δ) {K : ℕ} 
     (h2 : (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q₂.val) = x) :
     S.rho q₁ ≤ 5 / 3 * S.rho q₂ ∧ S.rho q₂ ≤ 5 / 3 * S.rho q₁ := by
   have hxT := actualSlotsV2_stageCloud_subset_BAUGD S hΔ0.le 2 hx
-  exact ⟨port_slim_cloud_scale_BAUGP Δ hΔ S hΛ hμ hτ hΛΔ he hT hΛzT hΔ0 hΔΛ hV hβ1 hb he10 hsep
-    x hxT q₁ q₂ h1 h2, port_slim_cloud_scale_BAUGP Δ hΔ S hΛ hμ hτ hΛΔ he hT hΛzT hΔ0 hΔΛ hV hβ1 hb
-    he10 hsep x hxT q₂ q₁ h2 h1⟩
+  have hscale := port_slim_cloud_scale_BAUGP Δ hΔ S hΛ hμ hτ hΛΔ he hT hΛzT hΔ0 hΔΛ hV hβ1 hb
+    he10 hsep x hxT
+  exact ⟨hscale q₁ q₂ h1 h2, hscale q₂ q₁ h2 h1⟩
 
 end DifferentialGeometry.Geometry.Collapse

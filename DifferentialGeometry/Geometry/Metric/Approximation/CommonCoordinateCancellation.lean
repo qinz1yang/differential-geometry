@@ -199,20 +199,30 @@ theorem exists_factor_approximation_of_common_coordinate
     rw [hcoord, hcoord] at hza
     linarith
   have hsq := WithLp.prod_dist_sq_eq_add_sq (g.toFun z) (g.toFun (a x))
+  have hδ0 : 0 < e + 3 * b := by linarith only [he0, hb0]
   have hsmall : (2 * L + 8) * (e + 3 * b) < θ ^ 2 := by
-    have hp : 0 < 100 * (L + 1) := by linarith
+    have hp : 0 < 100 * (L + 1) := by linarith only [hL]
     have hbt := (lt_div_iff₀ hp).mp hbθ
     have het := (lt_div_iff₀ hp).mp heθ
-    nlinarith
+    have hcombined : 25 * (L + 1) * (e + 3 * b) < θ ^ 2 := by
+      nlinarith only [hbt, het]
+    have hcoef : 2 * L + 8 < 25 * (L + 1) := by linarith only [hL]
+    exact (mul_lt_mul_of_pos_right hcoef hδ0).trans hcombined
   rw [hcoord, hcoord] at hU
   have hd0 := dist_nonneg (x := (g.toFun z)) (y := g.toFun (a x))
   have hu0 := dist_nonneg (x := (g.toFun z).fst) (y := (g.toFun (a x)).fst)
   have hprodSq := (sq_lt_sq₀ hd0 (by positivity : 0 ≤
     dist (g.toFun z).fst (g.toFun (a x)).fst + (e + 3 * b))).mpr hprod
-  have hUbound := mul_lt_mul_of_pos_right hU (by linarith : 0 < e + 3 * b)
-  have herr : (e + 3 * b) ^ 2 < (e + 3 * b) := by nlinarith
+  have hUbound := mul_lt_mul_of_pos_right hU hδ0
+  have herr : (e + 3 * b) ^ 2 < (e + 3 * b) := by
+    have hδ1 : e + 3 * b < 1 := by linarith only [he1, hb1]
+    simpa only [pow_two, one_mul] using mul_lt_mul_of_pos_right hδ1 hδ0
+  have hgap : 0 < (7 - 6 * b) * (e + 3 * b) :=
+    mul_pos (by linarith only [hb1]) hδ0
+  have hsquare : dist (g.toFun z).snd (g.toFun (a x)).snd ^ 2 < θ ^ 2 := by
+    nlinarith only [hsq, hprodSq, hUbound, herr, hsmall, hgap]
   change dist (g.toFun (a x)).snd (g.toFun z).snd < θ
   rw [dist_comm]
-  nlinarith [sq_nonneg (dist (g.toFun z).snd (g.toFun (a x)).snd - θ)]
+  exact (sq_lt_sq₀ dist_nonneg hθ.le).mp hsquare
 
 end GC.MetricGeometry

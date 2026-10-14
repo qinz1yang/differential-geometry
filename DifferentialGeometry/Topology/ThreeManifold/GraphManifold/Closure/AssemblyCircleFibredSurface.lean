@@ -597,8 +597,8 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     exact F.symm_apply_apply (G t + 1)
   have hG' : ∀ t, 0 < deriv G t := by
     intro t
-    have hFd := (F.contMDiff.contDiff.differentiable (by simp) (G t)).hasDerivAt
-    have hGd := (hG.differentiable (by simp) t).hasDerivAt
+    have hFd := (F.contMDiff.contDiff.differentiable (by decide) (G t)).hasDerivAt
+    have hGd := (hG.differentiable (by decide) t).hasDerivAt
     have hcomp := hFd.comp t hGd
     have hid : (F ∘ G) = id := funext hFG
     rw [hid] at hcomp
@@ -606,7 +606,7 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     have h2 := hF' (G t)
     by_contra hle
     push Not at hle
-    nlinarith
+    nlinarith only [h1, h2, hle]
   let CI := circleInterp hG1
   let E : ℝ × AddCircle (1 : ℝ) → S := fun q => Ψ (CI q.1 q.2, q.1)
   have hE : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ E :=
@@ -617,7 +617,7 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     have h1 : CI (θ + 1) (x : AddCircle (1 : ℝ)) = (G x : AddCircle (1 : ℝ)) := by
       change circleInterp hG1 (θ + 1) (x : AddCircle (1 : ℝ)) = _
       rw [circleInterp_coe]
-      simp only [lineInterp, stepThirds_of_ge (show 2 / 3 ≤ θ + 1 by linarith [hθ.1]), sub_self,
+      simp only [lineInterp, stepThirds_of_ge (show 2 / 3 ≤ θ + 1 by linarith only [hθ.1]), sub_self,
         zero_mul, one_mul, zero_add]
     have h0 : CI θ (x : AddCircle (1 : ℝ)) = (x : AddCircle (1 : ℝ)) := by
       change circleInterp hG1 θ (x : AddCircle (1 : ℝ)) = _
@@ -660,14 +660,14 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
       by_cases h0 : 0 ≤ angleLift (-1 / 2) q.1
       · have h' : angleLift 0 q.1 = angleLift (-1 / 2) q.1 := by
           conv_lhs => rw [← hcoe]
-          exact angleLift_coe ⟨h0, by linarith [hq.2]⟩
+          exact angleLift_coe ⟨h0, by linarith only [hq.2]⟩
         rw [h']
       · push Not at h0
         have h' : angleLift 0 q.1 = angleLift (-1 / 2) q.1 + 1 := by
           have hc1 : (((angleLift (-1 / 2) q.1 + 1 : ℝ)) : AddCircle (1 : ℝ)) = q.1 := by
             rw [AddCircle.coe_add, AddCircle.coe_period, add_zero, hcoe]
           conv_lhs => rw [← hc1]
-          exact angleLift_coe ⟨by linarith [hq.1], by linarith⟩
+          exact angleLift_coe ⟨by linarith only [hq.1], by linarith only [h0]⟩
         rw [h']
         exact hEper _ ⟨hq.1.le, hq.2.le⟩ q.2
     · exact hE.contMDiffAt.comp (y, z)
@@ -707,13 +707,13 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     intro v hv
     set θ := angleLift 0 y with hθ
     have hd₀ : MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ (y, z) :=
-      (hE₀ (y, z)).mdifferentiableAt (by simp)
+      (hE₀ (y, z)).mdifferentiableAt (by decide)
     -- the first component vanishes
     have hv1 : (show ℝ × ℝ from v).1 = 0 := by
       have hpe' : (p ∘ e₀) = (dC ∘ Prod.fst) := funext hpe
-      have hc1 := mfderiv_comp (y, z) ((hp (e₀ (y, z))).mdifferentiableAt (by simp)) hd₀
+      have hc1 := mfderiv_comp (y, z) ((hp (e₀ (y, z))).mdifferentiableAt (by decide)) hd₀
       have hc2 := mfderiv_comp (f := Prod.fst) (g := (dC : AddCircle (1 : ℝ) → Circle)) (y, z)
-        ((dC.contMDiff.mdifferentiable (by simp)) y)
+        ((dC.contMDiff.mdifferentiable (by decide)) y)
         (mdifferentiableAt_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (x := (y, z)))
       rw [hpe', hc2, mfderiv_fst] at hc1
       have h := congrArg (fun L => L v) hc1
@@ -721,7 +721,7 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
         mfderiv (𝓡 2) (𝓡 1) p (e₀ (y, z)) (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ (y, z) v)
         at h
       rw [hv, map_zero] at h
-      exact (dC.mfderivToContinuousLinearEquiv (by simp) y).injective (h.trans (map_zero _).symm)
+      exact (dC.mfderivToContinuousLinearEquiv (by decide) y).injective (h.trans (map_zero _).symm)
     -- the second component vanishes
     have hslice : (e₀ ∘ fun z' : AddCircle (1 : ℝ) => (y, z')) =
         (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) ∘ CI θ := rfl
@@ -732,13 +732,13 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     rw [mfderiv_prod_right] at hc3
     have hΨd : ∀ w : AddCircle (1 : ℝ), MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 2)
         (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) w := fun w =>
-      ((hΨ (w, θ)).mdifferentiableAt (by simp)).comp w
+      ((hΨ (w, θ)).mdifferentiableAt (by decide)).comp w
         (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
-    have hc4 := mfderiv_comp z (hΨd (CI θ z)) (((hCI θ) z).mdifferentiableAt (by simp))
+    have hc4 := mfderiv_comp z (hΨd (CI θ z)) (((hCI θ) z).mdifferentiableAt (by decide))
     have hpair' : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
         (fun w : AddCircle (1 : ℝ) => (w, θ)) (CI θ z) :=
       mdifferentiableAt_id.prodMk mdifferentiableAt_const
-    have hc5 := mfderiv_comp (CI θ z) ((hΨ (CI θ z, θ)).mdifferentiableAt (by simp)) hpair'
+    have hc5 := mfderiv_comp (CI θ z) ((hΨ (CI θ z, θ)).mdifferentiableAt (by decide)) hpair'
     rw [mfderiv_prod_left] at hc5
     change mfderiv 𝓘(ℝ, ℝ) (𝓡 2) (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) (CI θ z) = _ at hc5
     rw [hslice, hc4, hc5] at hc3
@@ -755,7 +755,7 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     exact hv'.trans (Prod.ext rfl h4)
   have hloc : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ e₀ :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv e₀ hE₀
-      he₀imm (by simp)
+      he₀imm (by simp only [Module.finrank_prod, Module.finrank_self, finrank_euclideanSpace, Fintype.card_fin])
   let e₀d := hloc.diffeomorphOfBijective ⟨he₀inj, he₀surj⟩
   let P : Torus ≃ₘ⟮torusModel, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) :=
     { toEquiv := dC.symm.toEquiv.prodCongr dC.symm.toEquiv
@@ -798,17 +798,17 @@ theorem exists_torus_param_of_circle_fibred_surface {S : Type u} [TopologicalSpa
     DifferentialGeometry.Topology.Ehresmann.CircleFibre.exists_circleCut p hp hsub f hf hr
   have hΨbij : ∀ q, Bijective (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) Ψ q) := by
     intro q
-    obtain ⟨d, hds, hdf⟩ := hstrip 0 1 (q.2 - 1 / 2) (q.2 + 1 / 2) one_pos (by linarith)
+    obtain ⟨d, hds, hdf⟩ := hstrip 0 1 (q.2 - 1 / 2) (q.2 + 1 / 2) one_pos (by linarith only)
     have hq : q ∈ d.source := by
       rw [hds]
-      exact ⟨mem_univ _, by constructor <;> linarith⟩
+      exact ⟨mem_univ _, by constructor <;> linarith only⟩
     have hdΨ : (d : AddCircle (1 : ℝ) × ℝ → S) = Ψ := by
       rw [hdf]
       funext q'
       simp
     have hloc : IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ Ψ q :=
       hdΨ ▸ d.isLocalDiffeomorphAt _ _ _ hq
-    obtain ⟨e, he⟩ := hloc.isInvertible_mfderiv (by simp)
+    obtain ⟨e, he⟩ := hloc.isInvertible_mfderiv (by decide)
     rw [← he]
     exact e.bijective
   obtain ⟨F, hF1, hF', hcase⟩ := AddCircle.exists_increasing_diffeomorphism_lift_or_neg φ

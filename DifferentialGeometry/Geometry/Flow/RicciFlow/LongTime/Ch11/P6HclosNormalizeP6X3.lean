@@ -316,10 +316,8 @@ theorem canonicalLateCore_of_normalized_hclos_P6X3 :
       hgood hwin hwin' hroom hradii hev hlt
   refine ⟨Ctime₀, Q, T₀, p, pF, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
     hscaleK, hbirthA, hslabK, hT₀a, hQR, hcwpL, hd, hdistQ, hκ, ?_⟩
-  have hR1 : ∀ n, 1 ≤ R n := fun n => by
-    have := hRr n
-    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+  have hR1 : ∀ n, 1 ≤ R n := fun n =>
+    (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
   have hRr' : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -327,8 +325,8 @@ theorem canonicalLateCore_of_normalized_hclos_P6X3 :
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
   exact hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsmallN hclock hRr' hwin hlate le_rfl
     (fun n => (F.tower.history (ind n)).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n)

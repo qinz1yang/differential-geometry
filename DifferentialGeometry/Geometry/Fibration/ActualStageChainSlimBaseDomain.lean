@@ -92,36 +92,40 @@ theorem exists_sign_halfline_ZSP35 {g : ℝ → ℝ} {t₀ : ℝ} {U : Set ℝ} 
       (hdc.isOpen_inter_preimage hU isOpen_Iio).mem_nhds ⟨ht₀, hneg⟩
     obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hset
     have hsub : Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∩ deriv g ⁻¹' Iio 0 := fun t ht =>
-      hball (by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith [ht.1, ht.2])
+      hball (by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith only [ht.1, ht.2])
     have hanti : StrictAntiOn g (Ioo (t₀ - δ) (t₀ + δ)) := by
       refine strictAntiOn_of_deriv_neg (convex_Ioo _ _) (hgc.mono fun t ht => (hsub ht).1) ?_
       intro t ht
       rw [interior_Ioo] at ht
       exact (hsub ht).2
     refine ⟨-1, δ, by norm_num, hδ, fun t ht => (hsub ht).1, fun t ht => ?_⟩
-    have hmem : t₀ + -1 * t ∈ Ioo (t₀ - δ) (t₀ + δ) := ⟨by linarith [ht.2], by linarith [ht.1]⟩
-    have hmem₀ : t₀ ∈ Ioo (t₀ - δ) (t₀ + δ) := ⟨by linarith, by linarith⟩
+    have hmem : t₀ + -1 * t ∈ Ioo (t₀ - δ) (t₀ + δ) :=
+      ⟨by linarith only [ht.2], by linarith only [ht.1]⟩
+    have hmem₀ : t₀ ∈ Ioo (t₀ - δ) (t₀ + δ) :=
+      ⟨by linarith only [hδ], by linarith only [hδ]⟩
     have hle := hanti.le_iff_ge hmem₀ hmem
     rw [h0] at hle
     rw [hle]
-    constructor <;> intro h <;> linarith
+    constructor <;> intro h <;> linarith only [h]
   · have hset : U ∩ deriv g ⁻¹' Ioi 0 ∈ 𝓝 t₀ :=
       (hdc.isOpen_inter_preimage hU isOpen_Ioi).mem_nhds ⟨ht₀, hpos⟩
     obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp hset
     have hsub : Ioo (t₀ - δ) (t₀ + δ) ⊆ U ∩ deriv g ⁻¹' Ioi 0 := fun t ht =>
-      hball (by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith [ht.1, ht.2])
+      hball (by rw [Metric.mem_ball, Real.dist_eq, abs_lt]; constructor <;> linarith only [ht.1, ht.2])
     have hmono : StrictMonoOn g (Ioo (t₀ - δ) (t₀ + δ)) := by
       refine strictMonoOn_of_deriv_pos (convex_Ioo _ _) (hgc.mono fun t ht => (hsub ht).1) ?_
       intro t ht
       rw [interior_Ioo] at ht
       exact (hsub ht).2
     refine ⟨1, δ, by norm_num, hδ, fun t ht => (hsub ht).1, fun t ht => ?_⟩
-    have hmem : t₀ + 1 * t ∈ Ioo (t₀ - δ) (t₀ + δ) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-    have hmem₀ : t₀ ∈ Ioo (t₀ - δ) (t₀ + δ) := ⟨by linarith, by linarith⟩
+    have hmem : t₀ + 1 * t ∈ Ioo (t₀ - δ) (t₀ + δ) :=
+      ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
+    have hmem₀ : t₀ ∈ Ioo (t₀ - δ) (t₀ + δ) :=
+      ⟨by linarith only [hδ], by linarith only [hδ]⟩
     have hle := hmono.le_iff_le hmem₀ hmem
     rw [h0] at hle
     rw [hle]
-    constructor <;> intro h <;> linarith
+    constructor <;> intro h <;> linarith only [h]
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -202,8 +206,8 @@ theorem exists_face_halfChart_ZSP35
   have hσ' : σ = 1 ∨ σ = -1 := by
     have : (σ - 1) * (σ + 1) = 0 := by linear_combination hσ
     rcases mul_eq_zero.mp this with h | h
-    · exact Or.inl (by linarith)
-    · exact Or.inr (by linarith)
+    · exact Or.inl (by linarith only [h])
+    · exact Or.inr (by linarith only [h])
   have hC3B := (C.zsp03_slim_saturated_ZSP35 hεr).2.1
   refine ⟨C.slimAtlas_ZSP35.halfChart_BCF i σ t₀ hσ (Ioo (-δ') δ')
     (G ∩ OT ∩ N ∩ C.slimAtlas_ZSP35.coord i ⁻¹' Ioo (t₀ - δ') (t₀ + δ')) isOpen_Ioo ?_ ?_ ?_,
@@ -211,8 +215,8 @@ theorem exists_face_halfChart_ZSP35
   · intro t ht
     refine (hIooU ?_).1
     rcases hσ' with rfl | rfl
-    · exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
-    · exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
+    · exact ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
+    · exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩
   · exact ((hG.inter hOT).inter hN).inter
       ((C.slimAtlas_ZSP35.coord i).continuous.isOpen_preimage _ isOpen_Ioo)
   · ext z
@@ -228,12 +232,12 @@ theorem exists_face_halfChart_ZSP35
       have hb := (hNdom _ ⟨hzN, hzB⟩).mp hzC
       refine ⟨σ * (u - t₀), ⟨?_, ?_⟩, ?_⟩
       · rcases hσ' with rfl | rfl
-        · exact ⟨by linarith [hzco.1], by linarith [hzco.2]⟩
-        · exact ⟨by linarith [hzco.2], by linarith [hzco.1]⟩
+        · exact ⟨by linarith only [hzco.1], by linarith only [hzco.2]⟩
+        · exact ⟨by linarith only [hzco.2], by linarith only [hzco.1]⟩
       · have ht : σ * (u - t₀) ∈ Ioo (-δ') δ' := by
           rcases hσ' with rfl | rfl
-          · exact ⟨by linarith [hzco.1], by linarith [hzco.2]⟩
-          · exact ⟨by linarith [hzco.2], by linarith [hzco.1]⟩
+          · exact ⟨by linarith only [hzco.1], by linarith only [hzco.2]⟩
+          · exact ⟨by linarith only [hzco.2], by linarith only [hzco.1]⟩
         refine (hsign _ ht).mp ?_
         have he : t₀ + σ * (σ * (u - t₀)) = u := by linear_combination (u - t₀) * hσ
         rw [he]
@@ -244,8 +248,8 @@ theorem exists_face_halfChart_ZSP35
     · rintro ⟨t, ⟨ht, ht0⟩, rfl⟩
       have hs : t₀ + σ * t ∈ Ioo (t₀ - δ') (t₀ + δ') := by
         rcases hσ' with rfl | rfl
-        · exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
-        · exact ⟨by linarith [ht.2], by linarith [ht.1]⟩
+        · exact ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
+        · exact ⟨by linarith only [ht.2], by linarith only [ht.1]⟩
       have hsU := hIooU hs
       have hpB : C.slimAtlas_ZSP35.param i (t₀ + σ * t) ∈ C.slimBs_ZSP35 :=
         C.slimAtlas_ZSP35.param_mem_BCF hsU.1
@@ -258,7 +262,7 @@ theorem exists_face_halfChart_ZSP35
     have hc : C.slimAtlas_ZSP35.coord i (C.slimParam_ZSP35 i t₀) = t₀ :=
       C.slimAtlas_ZSP35.coord_param i t₀ hdom
     rw [← hψq, hc]
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [hδ'], by linarith only [hδ']⟩
 
 /-- **ZSP04: `K₃` and `D₃ = K₃ ∩ C₃` as compact smooth one-dimensional domains** (B:6531–6582,
 D74-9): there are `K₃, D₃ : SmoothCompactOneDomain_BCF Bs` (finitely many smooth regular arcs and

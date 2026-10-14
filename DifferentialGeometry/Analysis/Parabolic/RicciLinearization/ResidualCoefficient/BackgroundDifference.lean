@@ -1215,6 +1215,19 @@ private lemma zero_tensor_bilinear_symm (g₀ : SmoothRiemannianMetric I M) :
   intro x v w
   rw [ccTensorBilin_zero, ccTensorBilin_zero]
 
+private lemma residualCoefficient_scalar_fold
+    (r r₀ d₁ d₂ d₃ d₄ d₅ d₆ q₁ q₂ a s : ℝ)
+    (h : r = r₀ + (1 / 2 : ℝ) * (d₁ - d₂ + d₃ + d₄ - d₅ - d₆) - q₁ + q₂)
+    (hq : -q₁ + q₂ = a + s) :
+    r = r₀ + (1 / 2 : ℝ) * (d₁ - d₂)
+      + (1 / 2 : ℝ) * (d₃ + d₄ - d₅ - d₆) + (a + s) := by
+  linarith only [h, hq]
+
+private lemma residualCoefficient_scalar_balance (r₁ r₀ c h a s : ℝ) :
+    (1 / 2 : ℝ) * (2 * (r₁ + (-2 : ℝ) * c + c + h + (a + s)) - 2 * r₀) =
+      a + (r₁ - r₀ + (1 / 2 : ℝ) * (2 * s) - c) + h := by
+  ring
+
 omit [SigmaCompactSpace M] in
 theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1303,7 +1316,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
     refine Finset.sum_congr rfl (fun a _ => ?_)
     refine Finset.sum_congr rfl (fun b _ => ?_)
     rw [donorWeight_apply (I := I) (M := M) g₀ W x]
-    ring
+    exact mul_comm _ _
   have hdonor0 : (2 : ℝ) * (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
       g₀.inner x
           (riemannOp (LeviCivita (I := I) g₀) x (v 0)
@@ -1327,7 +1340,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
     refine Finset.sum_congr rfl (fun a _ => ?_)
     refine Finset.sum_congr rfl (fun b _ => ?_)
     rw [donorWeight_apply (I := I) (M := M) g₀ W x]
-    ring
+    exact mul_comm _ _
   rw [hdonor1, hdonor0]
   have hker2 : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.toModel
@@ -1430,7 +1443,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
     rw [hv0, hv1] at h
     have hq := connectionDifference_quadratic_kernel_split (I := I) (M := M) g₀ g₁ P htie hccTensor02Symm x
       (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x) (v 0) (v 1)
-    linarith [h, hq]
+    exact residualCoefficient_scalar_fold _ _ _ _ _ _ _ _ _ _ _ _ h hq
   have hric : ∀ a b : Fin (Module.finrank ℝ E),
       (1 / 2 : ℝ) *
           (unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
@@ -1494,7 +1507,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
                 e (smoothOrthoFrame (I := I) g₁ x b x), e v1T] = _
       exact h
     rw [ricciContractionKernelBilin_apply]
-    linarith [h']
+    linarith only [h']
   have hcomb : ∀ a b : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.toModel
           ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
@@ -1562,7 +1575,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
     have e := hfold a b
     rw [hric a b] at e
     rw [e]
-    ring
+    simp only [mul_add]
   have hS1 := Finset.sum_congr rfl
     (fun a (_ : a ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) =>
     Finset.sum_congr rfl (fun b (_ : b ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) =>
@@ -1740,13 +1753,12 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
                   (riemannOp (LeviCivita (I := I) g₀) x v0T p v1T)
                 + smoothCcTensorBilinForm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) x
                     (riemannOp (LeviCivita (I := I) g₀) x v0T p q) v1T) = 0
-          rw [ccTensorBilin_zero, ccTensorBilin_zero]
-          ring)
+          rw [ccTensorBilin_zero, ccTensorBilin_zero, add_zero, mul_zero])
     rw [h, hz, add_zero]
   have hrowsum0 := Finset.sum_congr rfl
     (fun a (_ : a ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) => hrow0 a)
   rw [hS1, hrowsum1, hrowsum0]
-  ring
+  exact residualCoefficient_scalar_balance _ _ _ _ _ _
 
 end TensorSpectral
 end Parabolic

@@ -446,13 +446,12 @@ theorem relativeFibreExcisionRawPresentation_external_old (j : Fin G.externalCou
       shrinkHalfCollar hδ (G.external.collar j) p := by
   have hsL : ∀ j, (shrinkHalfCollar hδ (G.external.collar j)).target ⊆ O_L.source :=
     fun j => subset_source_of_avoid_radiusTwo _ O_L hO_Ls (haW j)
-  rw [show (relativeFibreExcisionRawPresentation G i φ h3 hI hUi K ι hι hrange hbij ho ΓK hΓKs hΓKb hΓK
-      hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR haC L η hη hηbij hηo ΓL hΓLs hΓLb hΓL
-      hbL O_L hO_Ls hO_L haW ρ hρ).external.collar (Fin.castSucc j) = drilledPort G.external O_L hδ j from
-    drilledBoundaryTori_castSucc G.external hη.isEmbedding.injective hbL O_L hO_L hδ hδ1 hsL
-      ΓL hΓLs hΓLb
-      (drilledPort_disjoint_radial G.external _ O_L hO_L hδ haW ΓL hΓLs hΓL) j]
-  exact drilledPort_apply G.external O_L hO_L hδ hδ1 hsL j p hp
+  have he := drilledBoundaryTori_castSucc G.external hη.isEmbedding.injective hbL O_L hO_L
+    hδ hδ1 hsL ΓL hΓLs hΓLb
+    (drilledPort_disjoint_radial G.external _ O_L hO_L hδ haW ΓL hΓLs hΓL) j
+  exact (congrArg (fun f : PartialDiffeomorph halfCollarModel L.model
+    (Torus × EuclideanHalfSpace 1) L.Carrier ∞ => η (f p)) he).trans
+    (drilledPort_apply G.external O_L hO_L hδ hδ1 hsL j p hp)
 
 /-- The new port of the relative excision is the radial collar of the drilled tube. -/
 theorem relativeFibreExcisionRawPresentation_external_new
@@ -464,13 +463,11 @@ theorem relativeFibreExcisionRawPresentation_external_new
         (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2) := by
   have hsL : ∀ j, (shrinkHalfCollar hδ (G.external.collar j)).target ⊆ O_L.source :=
     fun j => subset_source_of_avoid_radiusTwo _ O_L hO_Ls (haW j)
-  rw [show (relativeFibreExcisionRawPresentation G i φ h3 hI hUi K ι hι hrange hbij ho ΓK hΓKs hΓKb hΓK
-      hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR haC L η hη hηbij hηo ΓL hΓLs hΓLb hΓL
-      hbL O_L hO_Ls hO_L haW ρ hρ).external.collar (Fin.last G.externalCount) = ΓL from
-    drilledBoundaryTori_last G.external hη.isEmbedding.injective hbL O_L hO_L hδ hδ1 hsL
-      ΓL hΓLs hΓLb
-      (drilledPort_disjoint_radial G.external _ O_L hO_L hδ haW ΓL hΓLs hΓL)]
-  exact hΓL p hp
+  have he := drilledBoundaryTori_last G.external hη.isEmbedding.injective hbL O_L hO_L
+    hδ hδ1 hsL ΓL hΓLs hΓLb
+    (drilledPort_disjoint_radial G.external _ O_L hO_L hδ haW ΓL hΓLs hΓL)
+  exact (congrArg (fun f : PartialDiffeomorph halfCollarModel L.model
+    (Torus × EuclideanHalfSpace 1) L.Carrier ∞ => η (f p)) he).trans (hΓL p hp)
 
 theorem relativeFibreExcisionRawPresentation_externalPiece_old (j : Fin G.externalCount) :
     (relativeFibreExcisionRawPresentation G i φ h3 hI hUi K ι hι hrange hbij ho ΓK hΓKs hΓKb hΓK

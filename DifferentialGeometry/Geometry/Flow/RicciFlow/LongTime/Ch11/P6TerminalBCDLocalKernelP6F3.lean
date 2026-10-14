@@ -238,57 +238,58 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_P6F3 {ε : ℝ}
   have hs0 : 0 < K.time j.succ := by
     by_contra hneg
     have : Rk * K.time j.succ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hRk.le (not_lt.mp hneg)
-    linarith
+    linarith only [hΛ, hΛt, this]
   have hBR : 0 < Bw / Rk := div_pos hBw hRk
   have hxlim := (K.toHistory.event j).terminal.tendsto_metricScalarAt x
   rw [hRx] at hxlim
-  have hxev := hxlim (Ioo_mem_nhds (show Rk / 2 < Rk by linarith) (show Rk < 2 * Rk by linarith))
+  have hxev := hxlim (Ioo_mem_nhds (show Rk / 2 < Rk by linarith only [hRk])
+    (show Rk < 2 * Rk by linarith only [hRk]))
   apply le_of_tendsto ((K.toHistory.event j).terminal.tendsto_metricScalarAt z)
   filter_upwards [Ioo_mem_nhdsLT hs,
-    Ioo_mem_nhdsLT (show K.time j.succ / 2 < K.time j.succ by linarith),
-    Ioo_mem_nhdsLT (show K.time j.succ - Bw / Rk < K.time j.succ by linarith), hxev,
+    Ioo_mem_nhdsLT (show K.time j.succ / 2 < K.time j.succ by linarith only [hs0]),
+    Ioo_mem_nhdsLT (show K.time j.succ - Bw / Rk < K.time j.succ by linarith only [hBR]), hxev,
     (K.toHistory.event j).terminal.eventually_riemannianEDistOf_lt x z hz, hW, hnot,
     hslabE, hderE, hgradE, hncE]
     with t ht1 ht2 ht3 hRt hdt hWt hnott hslt hdert hgradt hnct
   have hRt' : Rk / 2 < (K.toHistory.event j).incoming.flow.scalar t x.1 ∧
       (K.toHistory.event j).incoming.flow.scalar t x.1 < 2 * Rk := hRt
   set Rt := (K.toHistory.event j).incoming.flow.scalar t x.1 with hRtdef
-  have hRt0 : 0 < Rt := by linarith [hRt'.1]
+  have hRt0 : 0 < Rt := by linarith only [hRk, hRt'.1]
   have hsRt : 0 < Real.sqrt Rt := Real.sqrt_pos.mpr hRt0
   have hsRk : 0 < Real.sqrt Rk := Real.sqrt_pos.mpr hRk
   have hkt : Real.sqrt Rk ≤ 2 * Real.sqrt Rt :=
-    sqrt_le_two_mul_sqrt_P6F3 (by linarith [hRt'.1])
+    sqrt_le_two_mul_sqrt_P6F3 (by linarith only [hRk, hRt'.1])
   have htk : Real.sqrt Rt ≤ 2 * Real.sqrt Rk :=
-    sqrt_le_two_mul_sqrt_P6F3 (by linarith [hRt'.2])
+    sqrt_le_two_mul_sqrt_P6F3 (by linarith only [hRk, hRt'.2])
   have hpinchW : ∀ i : Fin K.eventCount, Perelman.PhiAlmostNonnegative
       (K.toHistory.event i).incoming.flow
       (Ico (K.time i.castSucc) (K.time i.succ) ∩ Ici T₀) phi :=
     fun i t' ht' => hpinch i t' ht'.1
   have hBt : Bw / Rt ≤ 2 * Bw / Rk := by
     rw [div_le_div_iff₀ hRt0 hRk]
-    nlinarith [hRt'.1]
+    nlinarith only [hRt'.1, hBw]
   have h3B : 3 * Bw / Rk = Bw / Rk + 2 * Bw / Rk := by ring
   have hT₀t : T₀ ≤ t - Bw / Rt := by
-    linarith [ht3.1]
+    linarith only [hT₀, ht3.1, hBt, h3B]
   have hwinT : t - 3 * Bw / Rk ≤ t - Bw / Rt := by
-    linarith
+    linarith only [hBt, hBR, h3B]
   have hCq : 0 ≤ Cq := by
     by_contra hneg
     have : Cq * Rk < 0 := mul_neg_of_neg_of_pos (not_le.mp hneg) hRk
-    linarith
+    linarith only [hq, hqC, this]
   have hqC' : q ≤ 2 * Cq * Rt := by
-    nlinarith [mul_le_mul_of_nonneg_left hRt'.1.le hCq]
+    nlinarith only [hqC, mul_le_mul_of_nonneg_left hRt'.1.le hCq]
   have hΛt' : Λ ≤ Rt * t := by
     have h1 : Rk / 2 * (K.time j.succ / 2) ≤ Rt * t :=
-      mul_le_mul hRt'.1.le ht2.1.le (by linarith) hRt0.le
-    nlinarith
+      mul_le_mul hRt'.1.le ht2.1.le (by linarith only [hs0]) hRt0.le
+    nlinarith only [h1, hΛt]
   have hρ0 : 0 < ρ := by
     by_contra hneg
     have : ρ * Real.sqrt Rk ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) hsRk.le
-    linarith
+    linarith only [hΛ, hΛρ, this]
   have hΛρ' : Λ ≤ ρ * Real.sqrt Rt := by
     have : ρ * Real.sqrt Rk ≤ ρ * (2 * Real.sqrt Rt) := mul_le_mul_of_nonneg_left hkt hρ0.le
-    nlinarith
+    nlinarith only [hΛρ, this]
   have hU : ∀ w ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
       (Rad / Real.sqrt Rt), w ∈ riemannianBallOf
         ((K.toHistory.event j).incoming.flow.base.metric t) x.1 (2 * Rad / Real.sqrt Rk) := by
@@ -296,7 +297,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_P6F3 {ε : ℝ}
     rcases le_or_gt 0 Rad with hRad | hRad
     · refine lt_of_lt_of_le hw (ENNReal.ofReal_le_ofReal ?_)
       rw [div_le_div_iff₀ hsRt hsRk]
-      nlinarith [mul_le_mul_of_nonneg_left hkt hRad]
+      nlinarith only [mul_le_mul_of_nonneg_left hkt hRad]
     · have h0 : ENNReal.ofReal (Rad / Real.sqrt Rt) = 0 :=
         ENNReal.ofReal_of_nonpos (div_nonpos_of_nonpos_of_nonneg hRad.le hsRt.le)
       have hw' : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1 w <
@@ -307,9 +308,9 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_P6F3 {ε : ℝ}
       (2 * A / Real.sqrt Rt) := by
     refine lt_of_lt_of_le hdt (ENNReal.ofReal_le_ofReal ?_)
     rw [div_le_div_iff₀ hsRk hsRt]
-    nlinarith [mul_le_mul_of_nonneg_left htk hA.le]
+    nlinarith only [mul_le_mul_of_nonneg_left htk hA.le]
   have hb := hmain K j T₀ records hcan hRr hord hacc hpinchW t ht1.1 ht1.2 x.1 q ρ hT₀t hq hqC'
-    (by linarith [hRt'.1]) hΛt' hΛρ'
+    (by linarith only [hΛR, hRt'.1]) hΛt' hΛρ'
     (riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) x.1
       (2 * Rad / Real.sqrt Rk)) hU
     (fun w hw hqw => hWt w hw hqw)
@@ -321,7 +322,7 @@ theorem RetainedCoreHistory.terminal_scalar_bound_local_P6F3 {ε : ℝ}
       hnct τ (hwinT.trans hτ1) hτ2 hτ3 hτ4 z' hz' zz hzz b hb0 hbρ hctrl)
     hnott z.1 hzt
   change (K.toHistory.event j).incoming.flow.scalar t z.1 ≤ 2 * Q * Rk
-  have hQ0 : 0 ≤ Q := by linarith
+  have hQ0 : 0 ≤ Q := by linarith only [hQ]
   calc (K.toHistory.event j).incoming.flow.scalar t z.1 ≤ Q * Rt := hb
     _ ≤ Q * (2 * Rk) := mul_le_mul_of_nonneg_left hRt'.2.le hQ0
     _ = 2 * Q * Rk := by ring

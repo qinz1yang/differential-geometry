@@ -63,25 +63,27 @@ theorem egp04_edgeB_value_of_meet_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 <
         |ρ j / ρ i * F.edgeB.coord_BCG1 j hj x -
           (a * F.edgeB.coord_BCG1 i hi x + ρ j / ρ i * F.edgeB.coord_BCG1 j hj i)| < θ := by
   set H : ℝ := 20 * Δ with hH
-  have hH0 : 0 < H := by rw [hH]; linarith
+  have hH0 : 0 < H := by rw [hH]; linarith only [hΔ]
   set τ' : ℝ := min (θ / 200) (1 / (2 * (H + 1))) with hτdef
   have hτ : 0 < τ' := lt_min (by positivity) (by positivity)
   have hτθ : τ' ≤ θ / 200 := min_le_left _ _
   have hτH : τ' ≤ 1 / (2 * (H + 1)) := min_le_right _ _
   have hτ1 : τ' < 1 := by
-    have : 1 / (2 * (H + 1)) < 1 := by rw [div_lt_one (by linarith)]; linarith
-    linarith
-  have ha : 20 * τ' ≤ H + 1 := by linarith
+    have : 1 / (2 * (H + 1)) < 1 := by
+      rw [div_lt_one (by linarith only [hH0])]
+      linarith only [hH0]
+    exact lt_of_le_of_lt hτH this
+  have ha : 20 * τ' ≤ H + 1 := by linarith only [hτ1, hH, hΔ]
   have ha2 : 2 * (H + 1) ≤ τ'⁻¹ := by
-    rw [le_inv_comm₀ (by linarith) hτ]
+    rw [le_inv_comm₀ (by linarith only [hH0]) hτ]
     rwa [one_div] at hτH
   obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete_BCG1 hτ hτ1 hν
-    (by linarith) ha ha2
+    (by linarith only [hν1]) ha ha2
   obtain ⟨η, hη, hk⟩ := hk (36 * Δ) (by positivity)
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
     U₁ U₂ Ue₁ Ue₂ F hσL hbη h3b hbH hb6 hs6 hΛ hLΛ hμ i hi j hj hm
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
   have hrj := hρ j
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
@@ -102,17 +104,18 @@ theorem egp04_edgeB_value_of_meet_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 <
   have hsj : 0 < ρ j / ρ i := div_pos hrj hri
   have hμΔ0 : 0 ≤ μ * Δ := by
     have := hvali i (by rw [dist_self]; positivity)
-    linarith [abs_nonneg (F.edgeB.coord_BCG1 i hi i - (@KleinerLottApprox.toFun X _
+    linarith only [this, abs_nonneg (F.edgeB.coord_BCG1 i hi i - (@KleinerLottApprox.toFun X _
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _ fi i).fst)]
   have hxi : dist x i < 20 * Δ * ρ i := hx
   have hxj : dist x j < 100 * Δ * ρ j := by
     have h := mem_ball.mp (hsub hx)
-    nlinarith
+    nlinarith only [h, mul_pos hΔ0 hrj]
   have hij : dist i j < 100 * Δ * ρ j := by
     have h := mem_ball.mp (hsub (mem_ball_self (by positivity : 0 < 20 * Δ * ρ i)))
-    nlinarith
-  have hxi100 : dist x i < 100 * Δ * ρ i := by nlinarith
-  have hmain := hlin x (by rw [mem_ball]; nlinarith)
+    nlinarith only [h, mul_pos hΔ0 hrj]
+  have hxi100 : dist x i < 100 * Δ * ρ i := by
+    nlinarith only [hxi, mul_pos hΔ0 hri]
+  have hmain := hlin x (by simpa only [hH] using hx)
   set c := ρ j / ρ i with hcdef
   set φx := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _
     fj x).fst
@@ -144,9 +147,10 @@ theorem egp04_edgeB_value_of_meet_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 <
           (c * (ui - φi))
         have t2 := abs_sub (c * φx - a * ψx - c * φi + c * (ux - φx)) (a * (vx - ψx))
         have t3 := abs_add_le (c * φx - a * ψx - c * φi) (c * (ux - φx))
-        linarith
-    _ < 50 * τ' + 101 / 100 * (μ * Δ) + μ * Δ + 101 / 100 * (μ * Δ) := by linarith
-    _ ≤ θ := by linarith
+        linarith only [t1, t2, t3]
+    _ < 50 * τ' + 101 / 100 * (μ * Δ) + μ * Δ + 101 / 100 * (μ * Δ) := by
+      linarith only [hmain, b1, b2, b3]
+    _ ≤ θ := by linarith only [hτθ, hμ, hθ]
 
 /-- **EGP04 (EC), value clause, on the revised edge charts** (row tier). With in addition
 `μ, τ ≤ 1/100`: for every revised edge centre `i` and every `j ∈ J_e(i)` (a revised edge centre
@@ -174,13 +178,13 @@ theorem egp04_edgeB_value_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
     U₁ U₂ Ue₁ Ue₂ F hσL hbη h3b hbH hb6 hs6 hΛ hLΛ hμ1 hτ hμ i hi j hj hm
-  have hΔ0 : 0 < Δ := by linarith
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   obtain ⟨hsupp, -, -⟩ := F.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ1 hτ hΔΛ hj
   obtain ⟨y, hy1, hy2⟩ := hm
   have hm' : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
     refine ⟨y, closedBall_subset_closedBall ?_ (hsupp hy1), hy2⟩
-    nlinarith [hρ j]
+    nlinarith only [mul_pos hΔ0 (hρ j)]
   exact h F hσL hbη h3b hbH hb6 hs6 hΛ hLΛ hμ i hi j hj hm'
 
 /-- **EGP04 (EC), value clause, on the final boundary family `LocalPacketsOnBFRZ`** (projection of

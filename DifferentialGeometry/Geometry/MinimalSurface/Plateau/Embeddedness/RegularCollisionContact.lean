@@ -125,10 +125,11 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_isothermal_
     change fderiv ℝ (w ∘ e.symm) 0 = 0
     rw [fderiv_comp 0 hwdiff heidiff, hinv, hcontact.2,
       ContinuousLinearMap.zero_comp]
-  exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hcontact.1, hcontact.2, hrecon, A, beta, c, e, lam,
-    fun y hy => ⟨(hpde y hy).1, hEq y hy⟩, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpdeIso, hmap, hzeros⟩
+  with_reducible
+    exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hcontact.1, hcontact.2, hrecon, A, beta, c, e, lam,
+      fun y hy => ⟨(hpde y hy).1, hEq y hy⟩, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpdeIso, hmap, hzeros⟩
 
 end -- original module scope boundary
 
@@ -244,11 +245,12 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_h
   have hcoeff := Analysis.contDiffOn_planarGradientCoefficients hB hq
   obtain ⟨T, C, hTo, h0T, hTe, hC, hbound⟩ :=
     Analysis.exists_local_planarGradientSection_dbar_bound e.open_target hv hB hq hpde hzero
-  refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-    hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hcoeff.1, hcoeff.2, ?_, ?_,
-    T, C, hTo, h0T, hTe, hC, hbound⟩
+  with_reducible
+    refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
+      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hcoeff.1, hcoeff.2, ?_, ?_,
+      T, C, hTo, h0T, hTe, hC, hbound⟩
   · intro y hy
     exact Analysis.planarGradientSection_dbar_eq (drift y) (potential y)
       ((hv.contDiffAt (e.open_target.mem_nhds hy)).of_le (by simp)) (hpde y hy)
@@ -418,12 +420,13 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gau
   have hH0 : Ring.inverse (P₀ 0) (Z 0) = 0 := by
     rw [show Z 0 = 0 from hZ0]
     exact map_zero _
-  exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-    hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-    T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
-    hKbound, hKzero, P, hnear, hunit, hH0, hweak⟩
+  with_reducible
+    exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
+      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
+      T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
+      hKbound, hKzero, P, hnear, hunit, hH0, hweak⟩
 
 end -- original module scope boundary
 
@@ -576,12 +579,13 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_weak_invers
     0 R hR P P₀ K hrep hKmeas.aestronglyMeasurable hδ0 hδ hC.le hnear₀ hKbound
     (fun φ hφ hc hs => (hweak φ hφ hc hs).2) Z hZsmall
     (fun z hz => (hKeq z (hRT (ball_subset_closedBall hz))).symm)
-  exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-    hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-    T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
-    hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral⟩
+  with_reducible
+    exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
+      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
+      T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
+      hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral⟩
 
 end -- original module scope boundary
 

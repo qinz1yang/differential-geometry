@@ -151,10 +151,9 @@ theorem homotopy_reg_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (h�
     Surjective (mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (fun z : W.pieceInterior ⊤ =>
       (1 - θ) * S.edgeEta_BIF j.1 z + θ * (S.edgeRatio_BAUGD j (C.toChain.E z.val) - a)) q) := by
   obtain ⟨hΛ, hΔ0, hμ', hτ', hΔΛ, hV, hβ1, hb0, he, hΔ1, hLΛ, -⟩ := C.std
-  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
-  have hb8 : b * (1000 * Δ) ≤ 1 := by
-    have := (le_div_iff₀ (by positivity : (0 : ℝ) < 1000 * Δ)).mp hb
-    linarith
+  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith only [hLΛ]
+  have hb8 : b * (1000 * Δ) ≤ 1 :=
+    (le_div_iff₀ (by positivity : (0 : ℝ) < 1000 * Δ)).mp hb
   obtain ⟨-, hηs, -, hdη, -⟩ := S.edge_buffer_OWF hΔ1 hμ hτ hlam hσc hb8 j
   obtain ⟨w, hw, hlt⟩ := hdη q hq
   have hηc : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℝ) ∞ (S.edgeEta_BIF j.1) q :=
@@ -164,12 +163,13 @@ theorem homotopy_reg_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (h�
       S.edgeRatio_BAUGD j (C.toChain.E z.val) - a) q := hg0.sub contMDiffAt_const
   obtain ⟨hd, hη5, ht5⟩ := hq
   have hD4 := S.four_le_distanceToBoundary_of_edge_plateau_BBP hΛ hΔ0 hμ' hτ' hΔΛ hV hβ1 hb0 he
-    j hd (by linarith) (by linarith)
+    j hd (by linarith only [hη5, hΔ0]) (by linarith only [ht5, hΔ0])
   obtain ⟨Hd, hHd, hder0⟩ := C.stage_derivative_lt_BAUGD 2
   have hder : ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model C.toChain.E p v - mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
         Hd * Real.sqrt (g.inner p v v) := hder0
-  have hpl : q ∈ S.edgePlateau_OWF j := ⟨hd, by linarith, by linarith⟩
+  have hpl : q ∈ S.edgePlateau_OWF j :=
+    ⟨hd, by linarith only [hη5, hΔ0], by linarith only [ht5, hΔ0]⟩
   have hcl := C.abs_dedge_sub_deta_plateau_OWF hΔ0 hder j hpl hD4 w
   have hrj := S.rho_pos j.1
   rw [hw, Real.sqrt_sq hrj.le] at hcl
@@ -189,7 +189,7 @@ theorem homotopy_reg_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (h�
     mul_le_mul_of_nonneg_left h1 hθ.1
   have h3 : θ * Hd ≤ 1 * Hd := mul_le_mul_of_nonneg_right hθ.2 hHd0
   intro h0
-  nlinarith
+  nlinarith only [hlt, hHd, hc, h2, h3, h0]
 
 include C in
 /-- **The rim region along the homotopy**: an interior point of the chart ball with
@@ -210,28 +210,31 @@ theorem homotopy_rim_region_OWF (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
     lt_trans (ENNReal.ofReal_lt_ofReal_iff'.mpr ⟨by norm_num, by norm_num⟩)
       (S.family.edgeB.centres_subset hj)
   have hD4 := S.four_lt_distanceToBoundary_of_dist_lt_BAUGC hV hβ1 hb hΔ0.le hj10
-    (C := 100 * Δ) (by positivity) (by linarith) hd
+    (C := 100 * Δ) (by positivity) (by linarith only [hΔ0]) hd
   have hrj := S.rho_pos j.1
   have hρ99 : 99 / 100 < S.rho q.val / S.rho j.1 := by
     have h := S.abs_rho_sub_le_of_dist_lt_BAUGD hΛ hΔ1 hV hβ1 hb hj10 (r := 100 * Δ)
-      (by positivity) (by linarith) hd
+      (by positivity) (by linarith only [hΔ0]) hd
     have h1 := (abs_le.mp h).1
+    have hsmall : 100 * Δ * Λ < 1 / 100 := by nlinarith only [hLΛ]
+    have hproduct := mul_lt_mul_of_pos_right hsmall hrj
     rw [lt_div_iff₀ hrj]
-    nlinarith [mul_pos hΔ0 hrj, mul_nonneg hΛ (mul_pos hΔ0 hrj).le]
+    nlinarith only [h1, hproduct]
   have hAF := C.stage_error_lt_BAUGD 2 q.val
   have hAerr : |C.toChain.height q.val - S.heightCoord_BIF (S.boundaryOriginalMap q.val)| <
       c 2 * S.rho q.val := by
     have h1 := S.abs_heightFun_le_BAUGD (C.toChain.E q.val - S.boundaryOriginalMap q.val)
     rw [map_sub] at h1
     exact h1.trans_lt hAF
-  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ := by linarith
-  have hm := S.edgeBMarker_eq_one_BAUGD hΔ0 j q hd hη8 (by linarith) (by linarith)
+  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ := by linarith only [hη, hΔ0]
+  have hm := S.edgeBMarker_eq_one_BAUGD hΔ0 j q hd hη8
+    (by linarith only [h39, hΔ0]) (by linarith only [h41, hΔ0])
   have hAFe : S.heightCoord_BIF (S.boundaryOriginalMap q.val) = S.edgeSmoothing_BAUGD q := by
     rw [S.heightCoord_boundaryOriginalMap_BAUGD, hm, one_mul]
     rfl
   rw [hAFe] at hAerr
   have hreg : q ∈ S.edgeRegion_BAUGD j :=
-    ⟨mem_ball.mpr hd, hη8, by linarith, by linarith⟩
+    ⟨mem_ball.mpr hd, hη8, by linarith only [h39, hΔ0], by linarith only [h41, hΔ0]⟩
   exact ⟨hD4.le, hreg, hAerr, hρ99⟩
 
 include C in
@@ -260,13 +263,13 @@ theorem homotopy_face_pair_OWF (hc : c 2 < 1 / 100000)
   have hrj := S.rho_pos j.1
   have hρq := S.rho_pos q.val
   have hκ : 0 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ :=
-    mul_nonneg (by linarith [C.scale_edp01_BAUGD.1]) hΛ
+    mul_nonneg (by linarith only [C.scale_edp01_BAUGD.1]) hΛ
   have hΛκ : Λ ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ := by
-    have := mul_le_mul_of_nonneg_right (C.scale_edp01_BAUGD.1) hΛ
-    linarith
-  have hηle : |S.edgeEta_BIF j.1 q| ≤ 10 * Δ := by linarith
-  have h1' : Δ / 10 ≤ S.edgeHeightRaw q := by linarith
-  have h2' : S.edgeHeightRaw q ≤ 10 * Δ := by linarith
+    have hconst := mul_le_mul_of_nonneg_right (C.scale_edp01_BAUGD.1) hΛ
+    linarith only [hconst, hΛ]
+  have hηle : |S.edgeEta_BIF j.1 q| ≤ 10 * Δ := by linarith only [hη41, hΔ0]
+  have h1' : Δ / 10 ≤ S.edgeHeightRaw q := by linarith only [h39, hΔ0]
+  have h2' : S.edgeHeightRaw q ≤ 10 * Δ := by linarith only [h41, hΔ0]
   have hsph : ∀ u : TangentSpace (𝓡 3) q, S.completion.metric.inner q u u = S.rho j.1 ^ 2 →
       Real.sqrt (S.completion.metric.inner q u u) = S.rho j.1 := fun u hu => by
     rw [hu, Real.sqrt_sq hrj.le]
@@ -310,7 +313,7 @@ theorem homotopy_face_pair_OWF (hc : c 2 < 1 / 100000)
       TangentSpace (𝓡 3) q →ₗ[ℝ] ℝ)
     (mvfderiv (𝓡 3) (fun z : W.pieceInterior ⊤ => C.toChain.scale z.val) q :
       TangentSpace (𝓡 3) q →ₗ[ℝ] ℝ) dg dt dT
-    hrj hρ99 hS hB ht0 (by rw [hnorm]; linarith) hΔ1 hκ hC hc
+    hrj hρ99 hS hB ht0 (by rw [hnorm]; linarith only [h41, hΔ0]) hΔ1 hκ hC hc
     (fun u => S.dt_quotient_BAUGD j hd hηle h1' h2' u)
     (fun u => C.dT_quotient_BAUGD q u)
     (fun u hu => by
@@ -320,7 +323,7 @@ theorem homotopy_face_pair_OWF (hc : c 2 < 1 / 100000)
     (fun u hu => by
       have h := abs_drho_le_BAUGD (S := S) hΛ q u
       rw [hsg u hu] at h
-      exact h.trans (by nlinarith [hrj]))
+      exact h.trans (mul_le_mul_of_nonneg_right hΛκ hrj.le))
     (fun u hu => by
       have h := C.abs_dheight_sub_dsmoothing_BAUGD hΔ0 hder j hreg hD4 u
       rw [hsph u hu] at h
@@ -328,7 +331,7 @@ theorem homotopy_face_pair_OWF (hc : c 2 < 1 / 100000)
     (fun u hu => by
       have h := S.abs_dedgeSmoothing_le_BAUGD hε0 j hd hηle h1' h2' u
       rw [hsph u hu] at h
-      exact h.trans_lt (mul_lt_mul_of_pos_right (by linarith) hrj))
+      exact h.trans_lt (mul_lt_mul_of_pos_right (by linarith only [hε]) hrj))
     (fun u hu => by
       have h := C.abs_dedge_sub_deta_BAUGD hΔ0 hder j hreg hD4 u
       rw [hsph u hu] at h
@@ -376,10 +379,9 @@ theorem homotopy_face_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (h
       ((1 - θ) * S.edgeEta_BIF j.1 z + θ * (S.edgeRatio_BAUGD j (C.toChain.E z.val) - a),
         (1 - θ) * S.edgeH0_OWF z + θ * (C.toChain.heightRatio z.val - δ))) q) := by
   obtain ⟨hΛ, hΔ0, -, -, -, -, -, -, -, hΔ1, hLΛ, -⟩ := C.std
-  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
-  have hb8 : b * (1000 * Δ) ≤ 1 := by
-    have := (le_div_iff₀ (by positivity : (0 : ℝ) < 1000 * Δ)).mp hb
-    linarith
+  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith only [hLΛ]
+  have hb8 : b * (1000 * Δ) ≤ 1 :=
+    (le_div_iff₀ (by positivity : (0 : ℝ) < 1000 * Δ)).mp hb
   obtain ⟨-, hηs, hHs, -, -⟩ := S.edge_buffer_OWF hΔ1 hμ hτ hlam hσc hb8 j
   have hYn := (S.isOpen_edgeSource_OWF j).mem_nhds hq
   have hηc : ContMDiffAt (𝓡 3) 𝓘(ℝ, ℝ) ∞ (S.edgeEta_BIF j.1) q := hηs.contMDiffAt hYn
@@ -392,7 +394,7 @@ theorem homotopy_face_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (h
       C.toChain.heightRatio z.val - δ) q := hT0.sub contMDiffAt_const
   obtain ⟨hη41, -, hrimt⟩ := C.edge_trace_OWF hc hC j ha hθ hδ0 hδ hq hfib hrim.le
   obtain ⟨h39, h41⟩ := hrimt hrim
-  have hdH := mvfderiv_congr_OWF (I := 𝓡 3) (edgeH0_eventuallyEq_OWF S hΔ0 (by linarith))
+  have hdH := mvfderiv_congr_OWF (I := 𝓡 3) (edgeH0_eventuallyEq_OWF S hΔ0 (by linarith only [h39, hΔ0]))
   refine surjective_mfderiv_pair_EFE ((contMDiffAt_const.mul hηc).add (contMDiffAt_const.mul hgc))
     ((contMDiffAt_const.mul hHc).add (contMDiffAt_const.mul hTc)) fun y => ?_
   obtain ⟨v, hv1, hv2⟩ := C.homotopy_face_pair_OWF hc hC hε0 hε hγc hγc1 hβc1 j hθ hq.1 hη41 h39

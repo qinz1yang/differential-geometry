@@ -461,8 +461,10 @@ theorem FirstStagePlanes_PLN.to_first_test_pps (A : FirstStagePlanes_PLN P Γ sg
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
-  ⟨A.plane, A.dimension, A.cloudy, fun x hx => ⟨A.ref ⟨x, hx⟩, fun q hq => A.normal x hx q hq⟩,
-    A.scale_zero, A.small_pp⟩
+  by
+    refine ⟨A.plane, A.dimension, A.cloudy, ?_, A.scale_zero, A.small_pp⟩
+    intro x hx
+    exact ⟨A.ref ⟨x, hx⟩, A.normal x hx⟩
 
 /-- **Forgetful exit to the present edge test** (`fc27_edge_test_pp_GAF4`'s conclusion, witness
 `A.plane`, rank reference `A.ref x`). -/
@@ -513,9 +515,11 @@ theorem EdgeStagePlanes_PLN.to_edge_test_pp (A : EdgeStagePlanes_PLN P Γ sg eg)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
-  ⟨A.plane, A.dimension, A.cloudy,
-    fun x hx => ⟨(A.ref ⟨x, hx⟩).1, (Set.Finite.mem_toFinset _).mp (A.ref ⟨x, hx⟩).2,
-      fun q hq => A.normal x hx q hq⟩, A.small_pp⟩
+  by
+    refine ⟨A.plane, A.dimension, A.cloudy, ?_, A.small_pp⟩
+    intro x hx
+    exact ⟨(A.ref ⟨x, hx⟩).1, (Set.Finite.mem_toFinset _).mp (A.ref ⟨x, hx⟩).2,
+      A.normal x hx⟩
 
 /-- **Forgetful exit to the present slim test** (`fc27_slim_test_pp_GAF4`'s conclusion, witness
 `A.plane`, rank reference `A.ref x`). -/
@@ -558,8 +562,10 @@ theorem SlimStagePlanes_PLN.to_slim_test_pp (A : SlimStagePlanes_PLN P Γ sg eg)
           (cgpMarkerTag P.toLocalChartFamily P.zero a) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)  :=
-  ⟨A.plane, A.dimension, A.cloudy, fun x hx => ⟨A.ref ⟨x, hx⟩, fun q hq => A.normal x hx q hq⟩,
-    A.small_pp⟩
+  by
+    refine ⟨A.plane, A.dimension, A.cloudy, ?_, A.small_pp⟩
+    intro x hx
+    exact ⟨A.ref ⟨x, hx⟩, A.normal x hx⟩
 
 end Exits
 

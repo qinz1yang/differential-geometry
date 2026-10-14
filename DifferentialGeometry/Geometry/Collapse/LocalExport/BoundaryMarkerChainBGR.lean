@@ -148,15 +148,16 @@ theorem bcg05_kernel_BGR
   have hρ := S.rho_pos p
   obtain ⟨he0, he1, -, -⟩ := C.chain_steps_BGR hcore hc he hs hrd hprem hΛ hΔ hΛΔ i p
   have hz0 : ‖S.boundaryOriginalMap p - S.boundaryOriginalMap p‖ < Sg 0 * S.rho p := by
-    rw [sub_self, norm_zero]; positivity
+    rw [sub_self, norm_zero]
+    exact mul_pos hS0 hρ
   have hz1 : ‖C.g₁ p - S.boundaryOriginalMap p‖ < Sg 1 * S.rho p := by
     have h3 : c 0 * S.rho p < Sg 1 * S.rho p :=
       mul_lt_mul_of_pos_right (by linarith only [hc01, hS1]) hρ
-    linarith only [h3, he0]
+    exact he0.trans h3
   have hz2 : ‖C.g₂ p - S.boundaryOriginalMap p‖ < Sg 2 * S.rho p := by
     have h3 : c 1 * S.rho p < Sg 2 * S.rho p :=
       mul_lt_mul_of_pos_right (by linarith only [hc12, hS2]) hρ
-    linarith only [h3, he1]
+    exact he1.trans h3
   have hv0 : S.boundaryMarkerCLM_BAUGC i (S.boundaryOriginalMap p) = 1 := by
     change (S.boundaryOriginalMap p (Sum.inr i)).snd = 1
     rw [BoundarySupplyCore.boundaryOriginalMap_boundary_block, planeBlockEmbed_snd_BAUGA,
@@ -220,7 +221,7 @@ theorem bcg04_block_norm_BGR
     have h3 := mul_nonneg hΞ2.le (hc0.trans_le hc01).le
     have h4 := (mul_pos hΞ2 hS2).le
     linarith only [h2, h3, h4, hc0, hc01]
-  have hc2 : 0 < c 2 := by linarith only [hc0, hc01, hc12]
+  have hc2 : 0 < c 2 := hc0.trans_le (hc01.trans hc12)
   have hpos : 0 < 20 * c 2 * rd := by positivity
   have hρp := S.rho_pos p
   obtain ⟨he0, he1, he2, hiso⟩ := C.chain_steps_BGR hcore hc he hs hrd hprem hΛ hΔ hΛΔ i p
@@ -238,6 +239,7 @@ theorem bcg04_block_norm_BGR
     exact hpos
   · have hle : S.rho p ≤ 20 * rd := not_lt.mp hρ
     have hm : c 2 * S.rho p ≤ c 2 * (20 * rd) := mul_le_mul_of_nonneg_left hle hc2.le
+    rw [← mul_assoc, mul_comm (c 2) 20] at hm
     have hm0 : c 0 * S.rho p ≤ c 2 * S.rho p :=
       mul_le_mul_of_nonneg_right (hc01.trans hc12) hρp.le
     have hm1 : c 1 * S.rho p ≤ c 2 * S.rho p := mul_le_mul_of_nonneg_right hc12 hρp.le
@@ -247,11 +249,11 @@ theorem bcg04_block_norm_BGR
         rw [sub_self, norm_zero]
         exact hpos
       · change ‖C.g₁ p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd
-        linarith only [he0, hm0, hm]
+        exact (he0.trans_le hm0).trans_le hm
       · change ‖C.g₂ p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd
-        linarith only [he1, hm1, hm]
+        exact (he1.trans_le hm1).trans_le hm
       · change ‖C.E p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd
-        linarith only [he2, hm]
+        exact he2.trans_le hm
     have hn := PiLp.norm_apply_le (C.stage k p - S.boundaryOriginalMap p) (Sum.inr i)
     exact lt_of_le_of_lt hn hd
 

@@ -326,7 +326,8 @@ theorem bcg04_kernel_BGR
     have hJ0 := S.boundaryBlock_original_eq_zero_BGR hrd hprem i hρ'
     obtain ⟨hJ1, hJ2, hJ3⟩ := (hsteps i p).2.2.2 hρ
     refine ⟨?_, hb⟩
-    fin_cases k
+    refine Fin.cases ?_ (fun k => Fin.cases ?_ (fun k => Fin.cases ?_
+      (fun k => Fin.cases ?_ (fun k => Fin.elim0 k) k) k) k) k
     · exact augmentedBoundaryCoord_eq_zero_BGR hJ0
     · exact augmentedBoundaryCoord_eq_zero_BGR hJ1
     · exact augmentedBoundaryCoord_eq_zero_BGR hJ2
@@ -342,7 +343,8 @@ theorem bcg04_kernel_BGR
       mul_le_mul_of_nonneg_right (hc01.trans hc12) hρp.le
     have hm1 : c 1 * S.rho p ≤ c 2 * S.rho p := mul_le_mul_of_nonneg_right hc12 hρp.le
     have hpos : 0 < 20 * c 2 * rd := by positivity
-    fin_cases k
+    refine Fin.cases ?_ (fun k => Fin.cases ?_ (fun k => Fin.cases ?_
+      (fun k => Fin.cases ?_ (fun k => Fin.elim0 k) k) k) k) k
     · change ‖S.boundaryOriginalMap p - S.boundaryOriginalMap p‖ < 20 * c 2 * rd
       rw [sub_self, norm_zero]
       exact hpos
@@ -381,12 +383,13 @@ theorem bcg04_kernel_BGR
       L (a • S.boundaryOriginalMap p + bb • C.E p) - L (S.boundaryOriginalMap p) =
         bb * (L (C.E p) - L (S.boundaryOriginalMap p)) := by
     intro L
-    rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, show a = 1 - bb by linarith]
+    rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
+      show a = 1 - bb by linarith only [hab]]
     ring
   have hU := key (chainBoundaryUCLM_BCG6K i)
   have hV := key (blockMarkerCLM (V := fun _ : S.IntTag_BAUGA ⊕ Fin S.packet.cusp.count => ℝ²)
     (Sum.inr i))
-  have hb1 : bb ≤ 1 := by linarith
+  have hb1 : bb ≤ 1 := by linarith only [ha, hab]
   refine ⟨?_, ?_⟩
   · change |chainBoundaryUCLM_BCG6K i (a • S.boundaryOriginalMap p + bb • C.E p) -
       chainBoundaryUCLM_BCG6K i (S.boundaryOriginalMap p)| < 20 * c 2 * rd

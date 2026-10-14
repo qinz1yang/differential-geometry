@@ -125,13 +125,14 @@ theorem ClosedChainEZRowsSource_RGC.nonempty_zsp02SmoothExit74 {K : ℕ}
       {z | (S.F.family.toLocalChartPacketsC14.zero.zero k.1
         ((Set.Finite.mem_toFinset _).mp k.2)).radial z ≤ 2 / 5} := fun k =>
     (S.F.family.nonempty_selectedCore74 ((Set.Finite.mem_toFinset _).mp k.2)
-      ⟨by norm_num, by norm_num⟩).some
+      ⟨by norm_num1, by norm_num1⟩).some
   obtain ⟨Ψ, F, N, hΨ, hdisj, hN, hFs, hreg, hle, hfr, hzn, hzf, hFN, hFeq⟩ :=
     S.chain.toGaf02ChainE.zero_exits_data74 hεr
+  have hZB := S.chain.toGaf02ChainE.zsp02_ZB_ZSP35 hεr he
   exact ⟨S.zsp02SmoothExit_of_exits74 Q Ψ N F hΨ hdisj hN hFs hreg hle hfr hzn
     (fun k z hz => (hFeq k z hz).trans (S.zeroUV74_eq_R74 k z).symm)
-    (fun k => (S.chain.toGaf02ChainE.zsp02_ZB_ZSP35 hεr he k).1)
-    (fun k => (S.chain.toGaf02ChainE.zsp02_ZB_ZSP35 hεr he k).2)⟩
+    (fun k => (hZB k).1)
+    (fun k => (hZB k).2)⟩
 
 /-- **The closed-route zero exit `ZSP02SmoothExit74 S`** as a term. -/
 def ClosedChainEZRowsSource_RGC.zsp02SmoothExit74 {K : ℕ}

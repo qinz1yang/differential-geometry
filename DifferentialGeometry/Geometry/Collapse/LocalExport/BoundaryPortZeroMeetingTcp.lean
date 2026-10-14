@@ -84,13 +84,13 @@ theorem tcp01_zero_lc73_inputs_ZERO_BAUGP
       ((P.zero.zero k hk).radial y)) ∩ ball i (10 * ρ i)).Nonempty) :
     ∀ x ∈ ball i (10 * ρ i), (P.zero.zero k hk).radius / 10 ≤ dist k x ∧
       dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz' ≤ (P.zero.zero k hk).radius / ρ x := by
-  have hT0 : 0 < T := by nlinarith
+  have hT0 : 0 < T := by linarith only [hΔ, hT]
   have hsmall : 2 * (10 / T) + 2 * (10 * Λ) ≤ 1 / 40 := by
     have hq : 10 / T ≤ 1 / 160000000 := by
       rw [div_le_iff₀ hT0]
-      nlinarith
-    have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith
-    linarith
+      linarith only [hΔ, hT]
+    have hΛ1 : Λ ≤ 1 / 100000000000 := by nlinarith only [hΛ, hΔ, hLΛ]
+    linarith only [hq, hΛ1]
   exact zero_lc73_inputs_ZERO_BAUGP P hΛ he hT0 i (by norm_num) hsmall hΛz hk hmeet
 
 

@@ -261,29 +261,19 @@ theorem register_yields_goodCut_OCL (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
             (∀ w ∈ (S.goodCut_OCL S.bases74 hT hεr).circleBaseOpen,
               ∃ f : Circle → M.X, IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, E3) ∞ f ∧
                 range f = S.chain.toGaf02ChainE.cutQ_R74 0 ⁻¹' {w}) := by
-  obtain ⟨U', hU'U, hchain⟩ :=
-    exists_chainEStrategy_RGC K (closedStrategyCompleteV4C (earlyDataSharedV4 K))
-  obtain ⟨T, hTU', -, -, hfam⟩ :=
-    exists_closed_realization_C14Z_RGC K hK A hA Wseq gseq hf hg U'
-  have hTU := hTU'.trans_RGC hU'U
-  have hbU' : ClosedStrategyBelowV4 T U' := hTU'.below_VAL6
+  obtain ⟨T, hTU, hNb, hcw, hR⟩ :=
+    register_yields_cutChoice_R74 K hK A hA Wseq gseq hf hg
   have hb : ClosedStrategyBelowV4 T (closedStrategyCompleteV4C (earlyDataSharedV4 K)) :=
     hTU.below_VAL6
-  refine ⟨T, hb, hTU.Nb_eq, hTU.cw_eq, fun R => ?_⟩
-  obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam
-  obtain ⟨hεr0, hεr14, hεrε₀, -, -, hΛz, δc, -, -, ht⟩ := hF R
-  have hεr : εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
-      R.later.split.β₁ < 1 / 2 := by linarith
-  refine ⟨εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
-      R.later.split.β₁, δc, ΛzF R.stage R.later.circle R.later.excl R.later.err R.later.scale
-      R.later.split.b R.later.split.β₁, hεr, fun m hm => ?_⟩
-  obtain ⟨M, ⟨F⟩, -, -⟩ := ht m hm
-  have : ConnectedSpace (Wseq m).Carrier := (hf m).connected
-  refine ⟨M, ⟨M.ψ.symm (Classical.arbitrary (Wseq m).Carrier)⟩, fun x₀ => ?_⟩
-  obtain ⟨C, hCx⟩ := hchain T hbU' R F.family.toLocalChartPacketsC14 hεr0.le hεrε₀ hΛz x₀
-  let S : ClosedChainEZRowsSource_RGC K R M δc _ _ := ⟨F, C⟩
-  refine ⟨S, hCx, (S.goodCut_facts_OCL S.bases74 hb hεr).2.2.1, fun w hw => ?_, fun w hw => ?_⟩
-  · obtain ⟨φ, hφ, hr, -⟩ := S.goodCut_edge_disk_OCL S.bases74 hb hTU.Nb_eq hTU.cw_eq hεr hw
+  refine ⟨T, hb, hNb, hcw, fun R => ?_⟩
+  obtain ⟨εr, δ, Λz, hεr0, hεr14, ht⟩ := hR R
+  have hεr : εr < 1 / 2 := by linarith
+  refine ⟨εr, δ, Λz, hεr, fun m hm => ?_⟩
+  obtain ⟨M, hM, hS⟩ := ht m hm
+  refine ⟨M, hM, fun x₀ => ?_⟩
+  obtain ⟨S, hSx, D, hD⟩ := hS x₀
+  refine ⟨S, hSx, (S.goodCut_facts_OCL S.bases74 hb hεr).2.2.1, fun w hw => ?_, fun w hw => ?_⟩
+  · obtain ⟨φ, hφ, hr, -⟩ := S.goodCut_edge_disk_OCL S.bases74 hb hNb hcw hεr hw
     exact ⟨φ, hφ, hr⟩
   · exact S.goodCut_circle_fibre_OCL S.bases74 hb hεr hw
 

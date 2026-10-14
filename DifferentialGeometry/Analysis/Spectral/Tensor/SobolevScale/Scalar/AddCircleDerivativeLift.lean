@@ -264,14 +264,16 @@ theorem exists_continuousOn_tensorHsInclusion_eq_of_parameterSecondDerivative_li
     exists_continuousOn_tensorHsInclusion_eq_of_parameterDerivative_lift
       g n hσ (fun x => P (u x)) v (P.continuous.comp_continuousOn hu) hv (by
         intro x hx i
-        simpa only [P, ContinuousLinearMap.piLpMap_apply,
-          parameterDerivativeHs_secondDerivativeHsPredecessor] using h x hx i)
+        change tensorHsInclusion hσ
+            (parameterDerivativeHs g (n + 1)
+              (tensorHsInclusion _ (secondDerivativeHsPredecessor g n (u x i)))) = _
+        rw [parameterDerivativeHs_secondDerivativeHsPredecessor]
+        exact h x hx i)
   exact exists_continuousOn_tensorHsInclusion_eq_of_parameterDerivative_lift
     g (n + 1) (σ := (n : ℝ) + 2) (by push_cast; linarith) u du hu hdu (by
       intro x hx i
       have hi := congrArg (fun z => z i) (hduproj x hx)
-      simpa only [P, ContinuousLinearMap.piLpMap_apply,
-        secondDerivativeHsPredecessor, ContinuousLinearMap.comp_apply] using hi.symm)
+      exact hi.symm)
 
 theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_lift
     {ι : Type*} [Fintype ι]
@@ -297,8 +299,11 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_lift
       intro i
       change p t = P (u t) at ht
       rw [ht]
-      simpa only [P, ContinuousLinearMap.piLpMap_apply,
-        parameterDerivativeHs_secondDerivativeHsPredecessor] using hh i)
+      change tensorHsInclusion hσ
+          (parameterDerivativeHs g (n + 1)
+            (tensorHsInclusion _ (secondDerivativeHsPredecessor g n (u t i)))) = _
+      rw [parameterDerivativeHs_secondDerivativeHsPredecessor]
+      exact hh i)
   let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by push_cast; linarith : (n : ℝ) + 2 ≤ ((n + 1 : ℕ) : ℝ) + 2))
@@ -313,7 +318,6 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_lift
     exact hP
   intro i
   have hi := congrArg (fun z => z i) ht
-  simpa only [K, P, ContinuousLinearMap.piLpMap_apply,
-    secondDerivativeHsPredecessor, ContinuousLinearMap.comp_apply] using hi.symm
+  exact hi.symm
 
 end AddCircle

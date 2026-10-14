@@ -372,8 +372,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
       exact (lt_div_iff₀ hQi).mp hnbig
     have h2 : q (f (κ₁ (φ n))) <
         (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val := by
-      have hh := (div_lt_iff₀ hQi).mp hnq
-      linarith
+      simpa only [one_mul] using (div_lt_iff₀ hQi).mp hnq
     have h3 : (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val <
         (metricScalarAt Pl.metric (g τ) + 1) *
           (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val := by
@@ -391,23 +390,28 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
     have hmC := le_max_right (2 : ℝ) (C2 + 1)
     have hq : q (f (κ₁ (φ n))) <
         (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val := by
-      nlinarith
+      have hQlt := (mul_le_mul_of_nonneg_right
+        ((by norm_num : (1 : ℝ) ≤ 2).trans hm2) hQi.le).trans_lt h1
+      simp only [one_mul] at hQlt
+      exact h2.trans hQlt
     obtain ⟨W0, _⟩ := hW _ _ hq
     have hC2pos : 0 ≤ C2 := zero_le_one.trans W0.one_le_comparison_constant
     have hleft : C2 * (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) 0).val <
         (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val := by
       rw [(hends (φ n)).1]
-      nlinarith
+      exact (mul_le_mul_of_nonneg_right
+        ((le_add_of_nonneg_right zero_le_one).trans hmC) hQi.le).trans_lt h1
     have hright : C2 * (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val <
         (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) (ell (φ n))).val := by
       rw [(hends (φ n)).2]
-      nlinarith
+      exact (mul_le_mul_of_nonneg_left h3.le hC2pos).trans_lt
+        (by simpa only [mul_assoc] using h4)
     have hmin' : ∀ a ∈ Icc 0 (ell (φ n)), ∀ b ∈ Icc 0 (ell (φ n)), riemannianEDistOf
         (scaleMetric ((A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val)
           hQi ((A (f (κ₁ (φ n)))).endpointTerminalLimitMetric (P (f (κ₁ (φ n))))).metric)
         (γ (φ n) a) (γ (φ n) b) = ENNReal.ofReal |a - b| := hmin (φ n)
     exact (A (f (κ₁ (φ n)))).nonempty_scaled_spatialNeck_of_minimizing_segment hQi
-      (lt_of_le_of_lt (min_le_right _ _) (by linarith)) heps (hW _) hτpos hn hmin' hq hleft
+      (lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha1])) heps (hW _) hτpos hn hmin' hq hleft
       hright
 
 theorem metricRm04StandardAt_nonneg_of_normalized_terminal_pinching

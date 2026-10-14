@@ -85,8 +85,8 @@ theorem exists_plugDoubleBoundaryAssembly
   have hp : ∀ p, p ∈ halfCollarSource → EN.collar 0 p =
       T1.cutMap (hcut1.symm ▸ Sum.inr (EW.collar 1 (p.1, halfSpaceScale hδ1 p.2))) := by
     intro p hp
-    rw [doubleExternal_collar T1.external hn, hport 0 p hp]
-    exact hsquare1 _
+    exact (doubleExternal_collar T1.external hn 0 p).trans
+      ((hport 0 p hp).trans (hsquare1 _))
   have hr2 := firstQuotientSecondFold_reversal C W D N hC hW hD hN T1 hcut1
     ΓD EW EN hδ1 hδ11 f1 hp hr1
   have hbN := T1.external_exhausted.trans (doubleExternal_image T1.external hn).symm
@@ -95,8 +95,8 @@ theorem exists_plugDoubleBoundaryAssembly
   obtain ⟨δ2, hδ2, hδ21, Q, T2, hcut2, hcomp2, hpair2, hzero, hraw, e2, hsquare2⟩ :=
     exists_closedRawBoundaryGluing N D hN hD GN RD EN (ΓD.shrink hδ1 hδ11)
       hbN hbDs f1.symm hr2
-  exact ⟨N, hN, hconn, T1, δ1, hδ1, hδ11, hcut1, hcomponents, hpairing, hn,
-    e1, hr2, hsquare1, hp, δ2, hδ2, hδ21, Q, T2, hcut2, hcomp2, hpair2,
-    hzero, hraw, e2, hsquare2⟩
+  refine ⟨N, hN, hconn, T1, δ1, hδ1, hδ11, hcut1, ?_⟩
+  refine ⟨hcomponents, hpairing, hn, e1, hr2, hsquare1, hp, ?_⟩
+  exact ⟨δ2, hδ2, hδ21, Q, T2, hcut2, hcomp2, hpair2, hzero, hraw, e2, hsquare2⟩
 
 end GC.GraphManifold

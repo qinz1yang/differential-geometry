@@ -62,6 +62,43 @@ theorem registerCadj_le_RGC (K : ℕ) :
 theorem earlyDataSharedV4_Ω_RGC (K : ℕ) : (earlyDataSharedV4 K).Ω = gafGraphOmega_BAS :=
   rfl
 
+private theorem profile_bound_RGC {c P q : ℝ} (hc : 0 < c) (hq : q ≤ P)
+    (hsmall : c * (10 ^ 5 * (P + 1)) < 1) :
+    (1 + 2 * q) * (5 / 4 * c) < 1 / 1000 := by
+  have hle : (1 + 2 * q) * (5 / 4 * c) ≤ (1 + 2 * P) * (5 / 4 * c) :=
+    mul_le_mul_of_nonneg_right (by linarith only [hq]) (by positivity)
+  nlinarith only [hc, hsmall, hle]
+
+private theorem double_error_bound_RGC {e Ω : ℝ} (hΩ : 1 ≤ Ω)
+    (he : e < 1 / (200 * Ω)) : 2 * e < 1 / (48 * Ω) := by
+  have hΩp : 0 < Ω := lt_of_lt_of_le zero_lt_one hΩ
+  rw [lt_div_iff₀ (mul_pos (by norm_num) hΩp)] at he
+  rw [lt_div_iff₀ (mul_pos (by norm_num) hΩp)]
+  nlinarith only [he]
+
+private theorem accuracy_half_bound_RGC {Ξ Ω : ℝ} (hΩ : 1 ≤ Ω)
+    (hΞ : Ξ < 1 / (1000 * (Ω + 1))) : Ξ < 1 / (2 * Ω) := by
+  exact hΞ.trans_le
+    (one_div_le_one_div_of_le (by positivity) (by linarith only [hΩ]))
+
+private theorem one_sheet_bounds_RGC {e Ξ Ω S R rx : ℝ} (hΩ : 1 ≤ Ω)
+    (hS : 0 < S) (hR : 0 < R) (heS : e < S / 1000)
+    (hΞ : Ξ < 1 / (1000 * (Ω + 1))) (hrx : 9 / 20 * S * R ≤ rx) :
+    (2 * e + 25 / 12 * (1 + Ω) * Ξ * S) * R < S * R / 100 ∧
+      S * R / 100 < rx / 4 := by
+  have hΞΩ : (1 + Ω) * Ξ < 1 / 1000 := by
+    have h := (lt_div_iff₀ (by positivity)).mp hΞ
+    linarith only [h]
+  have hprod := mul_lt_mul_of_pos_right hΞΩ hS
+  have hsum : 2 * e + 25 / 12 * (1 + Ω) * Ξ * S < S / 100 := by
+    nlinarith only [hS, heS, hprod]
+  constructor
+  · calc
+      _ < (S / 100) * R := mul_lt_mul_of_pos_right hsum hR
+      _ = _ := by ring
+  · have hSR : 0 < S * R := mul_pos hS hR
+    nlinarith only [hrx, hSR]
+
 namespace ClosedStage
 
 variable {K : ℕ} (st : ClosedStage (earlyDataSharedV4 K))
@@ -81,10 +118,7 @@ theorem c_two_bounds_RGC :
   have hlt : st.c 2 * (10 ^ 5 * ((earlyDataSharedV4 K).P + 1)) < 1 := by
     have h := hc.trans_le h3
     rwa [lt_div_iff₀ (by positivity)] at h
-  have hle : (1 + 2 * cgpProfileBound) * (5 / 4 * st.c 2) ≤
-      (1 + 2 * (earlyDataSharedV4 K).P) * (5 / 4 * st.c 2) :=
-    mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-  nlinarith
+  exact profile_bound_RGC hc0 hPc hlt
 
 /-- **GAF01's CHOICE evidence at the register's stage values** (the non-row fields of
 `Gaf02RoughData`, verbatim): (OS) `ε_j < 1/(1000(Ω+1))`, `e_j < Σ_j/1000`, `2e_j < 1/(48Ω)`; the
@@ -115,31 +149,16 @@ theorem choice_RGC :
     exact h.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
   have h2e : ∀ j, 2 * st.e j < 1 / (48 * gafGraphOmega_BAS) := by
     intro j
-    have h := he j
-    have hΩp : 0 < gafGraphOmega_BAS := by linarith
-    have hep := st.e_pos j
-    rw [lt_div_iff₀ (by positivity)] at h
-    rw [lt_div_iff₀ (by positivity)]
-    nlinarith
+    exact double_error_bound_RGC hΩ (he j)
   have hΞ2 : ∀ j, (earlyDataSharedV4 K).Ξ j (st.Γ j) < 1 / (2 * gafGraphOmega_BAS) := fun j =>
-    (hΞ j).trans_le (one_div_le_one_div_of_le (by positivity) (by linarith))
+    accuracy_half_bound_RGC hΩ (hΞ j)
   refine ⟨fun j => ⟨hΞ j, (st.stage_bounds_RGC j).2.2.2.2.2.2.2.2.2.2.2.1, h2e j⟩,
-    fun j Rr rx hR hrx => ⟨?_, ?_, hΞ2 j⟩, fun j ν hν => by linarith [h2e j],
+    fun j Rr rx hR hrx => ⟨?_, ?_, hΞ2 j⟩, fun j ν hν => by linarith only [hν, h2e j],
     fun j => (st.stage_bounds_RGC j).2.2.2.2.2.1, stageCwAt_nonneg_V4C st⟩
-  · have hS := st.Sig_pos j
-    have heS := (st.stage_bounds_RGC j).2.2.2.2.2.2.2.2.2.2.2.1
-    have hΞp := (st.stage_bounds_RGC j).1
-    have hΞΩ : (1 + gafGraphOmega_BAS) * (earlyDataSharedV4 K).Ξ j (st.Γ j) < 1 / 1000 := by
-      have h := hΞ j
-      rw [lt_div_iff₀ (by positivity)] at h
-      linarith
-    have hsum : 2 * st.e j + 25 / 12 * (1 + gafGraphOmega_BAS) *
-        (earlyDataSharedV4 K).Ξ j (st.Γ j) * st.Sig j < st.Sig j / 100 := by
-      nlinarith
-    have := mul_lt_mul_of_pos_right hsum hR
-    linarith
-  · have hS := st.Sig_pos j
-    nlinarith
+  · exact (one_sheet_bounds_RGC hΩ (st.Sig_pos j) hR
+      (st.stage_bounds_RGC j).2.2.2.2.2.2.2.2.2.2.2.1 (hΞ j) hrx).1
+  · exact (one_sheet_bounds_RGC hΩ (st.Sig_pos j) hR
+      (st.stage_bounds_RGC j).2.2.2.2.2.2.2.2.2.2.2.1 (hΞ j) hrx).2
 
 /-- **The rough-graph record at the register's stage data** (BASES' `Gaf02RoughData`): on any chain
 at the register's stage values, the three rough-graph rows complete GAF01's CHOICE evidence. -/

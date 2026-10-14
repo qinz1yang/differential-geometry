@@ -285,12 +285,12 @@ theorem hJ15_loc_of_fresh_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _ _ _ _
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith only [hA])
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc_P6HA Tf).mono fun n hn =>
-    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
+    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith only [hA] : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
-      (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
+      (by linarith only [hRr n, Nat.cast_nonneg (α := ℝ) n]) (hRρ n)
   refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_⟩
   filter_upwards [hprep] with n hn
   obtain ⟨hT, h2, hvol, hnr⟩ := hn
@@ -421,12 +421,12 @@ theorem hJ15_8_loc_of_fresh_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _ _ _ _
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith only [hA])
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc_P6HA Tf).mono fun n hn =>
-    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
+    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith only [hA] : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
-      (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
+      (by linarith only [hRr n, Nat.cast_nonneg (α := ℝ) n]) (hRρ n)
   refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_⟩
   filter_upwards [hprep] with n hn
   obtain ⟨hT, h2, hvol, hnr⟩ := hn
@@ -569,12 +569,12 @@ theorem hJ15F_loc_of_fresh_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith only [hA])
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc_P6HA Tf).mono fun n hn =>
-    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
+    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith only [hA] : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
-      (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
+      (by linarith only [hRr n, Nat.cast_nonneg (α := ℝ) n]) (hRρ n)
   refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_, ?_⟩
   · filter_upwards [hprep] with n hn
     obtain ⟨hT, h2, hvol, hnr⟩ := hn
@@ -727,12 +727,12 @@ theorem hJ15F8_loc_of_fresh_P6HA {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs p recordsK _ _ _ _ _ _ _
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith)
+  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3) (by linarith only [hA])
   have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
   have hprep : ∀ᶠ n : ℕ in atTop, _ := (eventually_le_natSucc_P6HA Tf).mono fun n hn =>
-    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith : (0 : ℝ) < A)
+    freshK_prep_P6HA hanti (Ho n) (Tno n) (pTo n) (hr n) (by linarith only [hA] : (0 : ℝ) < A)
       (hn.trans (hk n)) (h2r n) (hvolo n)
-      (by have := hRr n; have : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n; linarith) (hRρ n)
+      (by linarith only [hRr n, Nat.cast_nonneg (α := ℝ) n]) (hRρ n)
   refine ⟨κ, fun _ => 1 / 200, hκ, hradii, ?_, ?_⟩
   · filter_upwards [hprep] with n hn
     obtain ⟨hT, h2, hvol, hnr⟩ := hn

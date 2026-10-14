@@ -936,7 +936,6 @@ theorem curvatureDecompositionMonomialCoeffField_metricPerturbationPath_jointCon
   refine hCLM.congr (fun p _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 4 2 ℝ E)
     (E := fun z : M => Tensor0SBundle.TensorRSSpace 4 2 I z) p.1 t) ?_
-  rw [curvatureDecompositionMonomialCoeffField_toSection]
   rfl
 
 
@@ -987,11 +986,7 @@ theorem riemannPalatiniDecompositionC2Family_covariantJetJointSmoothness
     refine hhalf.congr (fun p _ => ?_)
     refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 4 2 ℝ E)
       (E := fun z : M => Tensor0SBundle.TensorRSSpace 4 2 I z) p.1 t) ?_
-    rw [curvatureActionKernelCoeffField, SmoothCcTensor.toSection_smul,
-      SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_sub,
-      SmoothCcTensor.toSection_add, ContMDiffSection.coe_smul, Pi.smul_apply,
-      ContMDiffSection.coe_sub, Pi.sub_apply, ContMDiffSection.coe_sub, Pi.sub_apply,
-      ContMDiffSection.coe_add, Pi.add_apply]
+    rfl
   have hsum := jointTotalSpaceRS_add_local (I := I) (M := M) (r := 4) (s := 2)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ (hker qA) (hker qB)
   have hhalf := jointTotalSpaceRS_const_smul (I := I) (M := M) (r := 4) (s := 2)
@@ -1001,10 +996,7 @@ theorem riemannPalatiniDecompositionC2Family_covariantJetJointSmoothness
   refine hfam.congr (fun p _ => ?_)
   refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 4 2 ℝ E)
     (E := fun z : M => Tensor0SBundle.TensorRSSpace 4 2 I z) p.1 t) ?_
-  rw [riemannPalatiniDecompositionC2Family, SmoothCcTensor.toSection_smul,
-    SmoothCcTensor.toSection_smul, SmoothCcTensor.toSection_add,
-    ContMDiffSection.coe_smul, Pi.smul_apply, ContMDiffSection.coe_smul, Pi.smul_apply,
-    ContMDiffSection.coe_add, Pi.add_apply]
+  rfl
 
 end TensorSpectral
 end Parabolic

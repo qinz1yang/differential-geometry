@@ -91,29 +91,29 @@ theorem egp04_edge_pair_KC2_BAUGP
           |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA j) x w -
             a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x w| < θ := by
   intro x hx
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := zero_lt_one.trans_le hΔ
   have hri := hρ i
   have hrj := hρ j
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ, hΔΛ0]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   obtain ⟨hjc, y₀, hy1, hy2⟩ := hj
   have h14 := (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ1 hτ hΔΛ hjc).1 hy1
   have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
     refine ⟨y₀, closedBall_subset_closedBall ?_ h14, hy2⟩
-    nlinarith [hρ j]
+    nlinarith only [mul_pos hΔ0 hrj]
   obtain ⟨hs1, hs2, hdij, hsub⟩ := edge_comparison_list_edge_bounds hρL hri hrj hΔ hLΛ' hm
   have hxi : dist x i < 20 * Δ * ρ i := hx
   have hxj57 : dist x j < 57 * Δ * ρ j := hsub hx
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hΔρj : 0 < Δ * ρ j := mul_pos hΔ0 hrj
-  have hx100i : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hx100j : x ∈ ball j (100 * Δ * ρ j) := mem_ball.mpr (by linarith)
-  have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith)
+  have hx100i : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
+  have hx100j : x ∈ ball j (100 * Δ * ρ j) := mem_ball.mpr (by linarith only [hxj57, hΔρj])
+  have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
   have hE0 : 0 < E := lt_of_le_of_lt (abs_nonneg _) (hER i (mem_ball_self (by positivity)))
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
   have habs : |a| = 1 := by rcases ha with rfl | rfl <;> simp
   have hsj : 0 < ρ j / ρ i := div_pos hrj hri
   refine ⟨?_, ?_⟩
@@ -125,7 +125,7 @@ theorem egp04_edge_pair_KC2_BAUGP
       (hER x hx600).le
     have h1 : ρ j / ρ i * (μ * Δ) ≤ 101 / 100 * (μ * Δ) :=
       mul_le_mul_of_nonneg_right hs2.le hμΔ0.le
-    linarith
+    linarith only [hval, h1, hμ, hθ, hE, hθ2]
   · -- the derivative clause
     obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2_BAUGP L.edgeB hi
     have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
@@ -135,9 +135,9 @@ theorem egp04_edge_pair_KC2_BAUGP
       simpa only [one_div] using hbL
     have hbΔ : b * (1000 * (1000000 * Δ)) ≤ 1 := by
       rw [le_div_iff₀ (by positivity)] at hbL
-      linarith
+      linarith only [hbL]
     have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
-    have hb1 : 5 * b ≤ Δ := by linarith
+    have hb1 : 5 * b ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
     have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
     have h400 : |400 * Δ * a| = 400 * Δ := by
       rw [abs_mul, habs, mul_one, abs_of_pos (by positivity)]
@@ -145,45 +145,45 @@ theorem egp04_edge_pair_KC2_BAUGP
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a) (by
         change |400 * Δ * a| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
         rw [h400]
-        linarith)
+        linarith only [hxiR, hb1, hbinv, hΔ0])
     change (ρ i)⁻¹ * dist y i < |400 * Δ * a| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b at hyR
     change abs ((ρ i)⁻¹ * dist x y - |400 * Δ * a|) < 3 * b at hyd
     rw [hψx, hψx] at hyu
     rw [h400] at hyR hyd
     -- the endpoint `y`
-    have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by linarith
+    have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by linarith only [hyR, hxiR, hb1]
     have hyi : dist y i < 441 * Δ * ρ i := by
       rw [inv_mul_lt_iff₀ hri] at hyiR
-      linarith
+      linarith only [hyiR]
     set ℓ := (ρ i)⁻¹ * dist x y with hℓ
-    have hℓ1 : 400 * Δ - 3 * b < ℓ := by linarith [(abs_lt.mp hyd).1]
-    have hℓ2 : ℓ < 400 * Δ + 3 * b := by linarith [(abs_lt.mp hyd).2]
+    have hℓ1 : 400 * Δ - 3 * b < ℓ := by linarith only [(abs_lt.mp hyd).1]
+    have hℓ2 : ℓ < 400 * Δ + 3 * b := by linarith only [(abs_lt.mp hyd).2]
     have hdxy : 399 * Δ * ρ i < dist x y := by
       have h := hℓ1
       rw [hℓ, lt_inv_mul_iff₀ hri] at h
-      have h' := mul_le_mul_of_nonneg_right (show 399 * Δ ≤ 400 * Δ - 3 * b by linarith) hri.le
-      linarith
+      have h' := mul_le_mul_of_nonneg_right (show 399 * Δ ≤ 400 * Δ - 3 * b by linarith only [hb1, hb0]) hri.le
+      linarith only [h, h']
     have hxy : x ≠ y := by
       intro h
       rw [h, dist_self] at hdxy
-      linarith
-    have hy1000i : y ∈ ball i (1000 * Δ * ρ i) := mem_ball.mpr (by linarith)
-    have hy600 : y ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith)
+      linarith only [hdxy, hΔρi]
+    have hy1000i : y ∈ ball i (1000 * Δ * ρ i) := mem_ball.mpr (by linarith only [hyi, hΔρi])
+    have hy600 : y ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith only [hyi, hΔρi])
     have hρij : 99 / 100 * ρ i < ρ j := by
       have := (lt_div_iff₀ hri).mp hs1
-      linarith
+      linarith only [this]
     have hρji : ρ j < 101 / 100 * ρ i := by
       have := (div_lt_iff₀ hri).mp hs2
-      linarith
+      linarith only [this]
     have hy1000j : y ∈ ball j (1000 * Δ * ρ j) := by
       rw [mem_ball]
       have ht := dist_triangle y i j
       have h' := mul_lt_mul_of_pos_left hρij hΔ0
-      linarith
-    have hsepi : 100 * Δ * ρ i < dist x y := by linarith
+      linarith only [ht, h', hyi, hdij, hΔρi, hΔρj]
+    have hsepi : 100 * Δ * ρ i < dist x y := by linarith only [hdxy, hΔρi]
     have hsepj : 100 * Δ * ρ j < dist x y := by
       have h' := mul_lt_mul_of_pos_left hρji hΔ0
-      linarith
+      linarith only [h', hdxy, hΔρi]
     -- one minimizing direction of the reference metric and the two original tests
     obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2_BAUGP g hmetric hri hxy
     have hti := L.edgeB.test_at_scale_KC2_BAUGP hi hri hx100i hy1000i hsepi v hv hgeo
@@ -196,8 +196,8 @@ theorem egp04_edge_pair_KC2_BAUGP
     have hGi1 : 400 * Δ - 2 * b ≤ Gi := by
       have h := (abs_lt.mp hyu)
       rcases ha with rfl | rfl
-      · rw [hGi]; linarith [h.1]
-      · rw [hGi]; linarith [h.2]
+      · rw [hGi]; linarith only [h.1]
+      · rw [hGi]; linarith only [h.2]
     have hinc : |Gj - Gi| < 2 * E := by
       have h1 := hER x hx600
       have h2 := hER y hy600
@@ -210,9 +210,9 @@ theorem egp04_edge_pair_KC2_BAUGP
       calc _ ≤ _ := abs_sub _ _
         _ < E + E := add_lt_add h2 h1
         _ = 2 * E := by ring
-    have hGi2 : ℓ - (5 * b + 2 * E) ≤ Gi := by linarith
-    have hGj2 : ℓ - (5 * b + 2 * E) ≤ Gj := by linarith [(abs_lt.mp hinc).1]
-    have hℓ0 : 0 < 400 * Δ - 3 * b := by linarith
+    have hGi2 : ℓ - (5 * b + 2 * E) ≤ Gi := by linarith only [hGi1, hℓ2, hE0]
+    have hGj2 : ℓ - (5 * b + 2 * E) ≤ Gj := by linarith only [hGi1, hℓ2, (abs_lt.mp hinc).1]
+    have hℓ0 : 0 < 400 * Δ - 3 * b := by linarith only [hb1, hΔ0, hb0]
     have htesti : |a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x v - Gi / ℓ| ≤ σc := by
       have he : a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x v - Gi / ℓ =
           a * (mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x v -
@@ -228,14 +228,14 @@ theorem egp04_edge_pair_KC2_BAUGP
     have hεs0 : 0 ≤ εs := by positivity
     have hfrac : (5 * b + 2 * E) / (400 * Δ - 3 * b) ≤ 7 * (θ ^ 2 / 10 ^ 8) := by
       rw [div_le_iff₀ hℓ0]
-      have h1 : 1 ≤ 400 * Δ - 3 * b := by linarith
+      have h1 : 1 ≤ 400 * Δ - 3 * b := by linarith only [hb1, hΔ, hb0]
       have h2 := mul_le_mul_of_nonneg_left h1 (by positivity : 0 ≤ 7 * (θ ^ 2 / 10 ^ 8))
-      linarith
+      linarith only [h2, hbθ, hE]
     have hεθ : εs < θ ^ 2 / 10 ^ 6 := by
       have : 0 < θ ^ 2 := by positivity
-      linarith
+      linarith only [hεs, hσc, hfrac, this]
     -- the norm bounds in reference units
-    have hσ1 : 0 ≤ 1 + σc := by linarith
+    have hσ1 : 0 ≤ 1 + σc := by linarith only [hσc0]
     have hDj : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         |((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA j) x) w| ≤
           (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
@@ -243,7 +243,7 @@ theorem egp04_edge_pair_KC2_BAUGP
       rw [smul_apply, smul_eq_mul]
       refine (L.edgeB.abs_deriv_le_KC2_BAUGP hσ1 hjc hx100j w).trans ?_
       gcongr
-      linarith [div_nonneg he0 hℓ0.le]
+      linarith only [hεs, div_nonneg he0 hℓ0.le]
     have hDi : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         |(a • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x) w| ≤
           (1 + εs) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
@@ -253,7 +253,7 @@ theorem egp04_edge_pair_KC2_BAUGP
       rw [div_self hri.ne', one_mul] at h
       refine h.trans ?_
       gcongr
-      linarith [div_nonneg he0 hℓ0.le]
+      linarith only [hεs, div_nonneg he0 hℓ0.le]
     intro w hw
     have hsat := abs_sub_le_of_common_unit_KC2 g x (c := (ρ i)⁻¹ ^ 2) (by positivity)
       ((ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA j) x)
@@ -295,7 +295,7 @@ theorem egp04_edge_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
                   a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord_BAUGA i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
   obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_row_BAUGP hΔ hβ₂ hβ₂1 hE
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := zero_lt_one.trans_le hΔ
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂ L hb hs hβ1 hLmax hΛ
@@ -335,7 +335,7 @@ theorem egp04_edge_at_centre_BAUGP {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ 
     hLΛ hμ hτ hσc hμΔ i hi j hj
   obtain ⟨a, ha, hEC⟩ := h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂ L hb hs hβ1
     hLmax hΛ hLΛ hμ hτ hσc hμΔ i hi j hj
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := zero_lt_one.trans_le hΔ
   have hri := hρ i
   exact ⟨a, ha, hEC i (mem_ball_self (by positivity))⟩
 

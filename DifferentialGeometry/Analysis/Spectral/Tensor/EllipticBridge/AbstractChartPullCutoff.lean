@@ -1481,41 +1481,20 @@ private lemma cutoff_chartPull_integral_eq_sum_inner
         (⟪chartPullCoeffCutoffLp (I := I) (M := M) g r s α Sg P hSg,
             tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P⟫_ℝ : ℝ) := by
   classical
-  rw [show (∫ y in chartTargetEuclid (I := I) (M := M) α,
-        densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-            covChartMetricGram (I := I) (M := M) g r s α P Q y *
-              ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y *
-              tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
-        ∂(volume : Measure EuclN)) =
-      ∫ y,
-        densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-            covChartMetricGram (I := I) (M := M) g r s α P Q y *
-              ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y *
-              tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
-        ∂(chartLebesgueMeasure (I := I) (M := M) α) from rfl]
-  rw [show (fun y : EuclN =>
-        densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-            covChartMetricGram (I := I) (M := M) g r s α P Q y *
-              ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
-                  Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y *
-              tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)) =
-      (fun y : EuclN =>
-        ∑ P : CompIdx E r s,
-          chartPullCoeffCutoff (I := I) (M := M) g r s α Sg P y *
-            ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
-                Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) from by
-    funext y
-    exact cutoff_chartPull_integrand_eq_coeff_mul (I := I) (M := M) g r s α Sg u y]
-  rw [MeasureTheory.integral_finsetSum (Finset.univ : Finset (CompIdx E r s))
-    (fun P _ => cutoff_chartPull_summand_integrable
-      (I := I) (M := M) g r s α Sg u P hSg)]
-  refine Finset.sum_congr rfl (fun P _ => ?_)
-  rw [inner_chartPullCoeffCutoffLp_eq_integral (I := I) (M := M) g r s α Sg P hSg]
+  trans ∫ y,
+    (∑ P : CompIdx E r s,
+      chartPullCoeffCutoff (I := I) (M := M) g r s α Sg P y *
+        ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
+            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
+    ∂(chartLebesgueMeasure (I := I) (M := M) α)
+  · exact MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall
+      (cutoff_chartPull_integrand_eq_coeff_mul (I := I) (M := M) g r s α Sg u))
+  · exact (MeasureTheory.integral_finsetSum (Finset.univ : Finset (CompIdx E r s))
+      (fun P _ => cutoff_chartPull_summand_integrable
+        (I := I) (M := M) g r s α Sg u P hSg)).trans
+      (Finset.sum_congr rfl (fun P _ =>
+        (inner_chartPullCoeffCutoffLp_eq_integral
+          (I := I) (M := M) g r s α Sg P hSg _).symm))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma continuous_cutoff_lhs
@@ -1569,9 +1548,6 @@ private lemma cutoff_headline_on_smooth
   have hctE_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) α).measurableSet
-  rw [setIntegral_congr_fun hctE_meas (fun y hy => by
-    rw [← (cutoff_chartPull_integrand_eq (I := I) (M := M) g r s α Sg T
-      hSg_pou hy)])]
   have h_ae :
       (fun y : EuclN => densityOnEuclid (I := I) g α y *
         (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
@@ -1609,9 +1585,22 @@ private lemma cutoff_headline_on_smooth
     refine congrArg (densityOnEuclid (I := I) g α y * ·) ?_
     refine Finset.sum_congr rfl (fun P _ => Finset.sum_congr rfl (fun Q _ => ?_))
     rw [hy P]
-  rw [MeasureTheory.integral_congr_ae h_ae]
-  exact cutoff_chartPull_integral_eq_sum_inner (I := I) (M := M) g r s α Sg
-    (T : TensorL2 r s g) hSg_chart
+  calc
+    _ = ∫ y in chartTargetEuclid (I := I) (M := M) α,
+        densityOnEuclid (I := I) g α y *
+          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+            covChartMetricGram (I := I) (M := M) g r s α P Q y *
+              cutoffComponentEuclid (I := I) (M := M) g r s T α P.1 P.2 y *
+              tensorComponentEuclid (I := I) (M := M) g r s Sg α Q y)
+        ∂(volume : Measure EuclN) := by
+      apply setIntegral_congr_fun hctE_meas
+      intro y hy
+      exact congrArg (densityOnEuclid (I := I) g α y * ·)
+        (cutoff_chartPull_integrand_eq (I := I) (M := M) g r s α Sg T
+          hSg_pou hy).symm
+    _ = _ := (MeasureTheory.integral_congr_ae h_ae).trans
+      (cutoff_chartPull_integral_eq_sum_inner (I := I) (M := M) g r s α Sg
+        (T : TensorL2 r s g) hSg_chart)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1662,9 +1651,8 @@ theorem tensorL2Inner_cutoff_chartKernelSupported_pull
       I M α)
   have hu := congrFun
     (cutoff_headline_fun_eq (I := I) (M := M) g r s α Sg hSg hSg_chart) u
-  rw [hu]
-  exact (cutoff_chartPull_integral_eq_sum_inner (I := I) (M := M) g r s α Sg u
-    hSg_chart).symm
+  exact hu.trans (cutoff_chartPull_integral_eq_sum_inner
+    (I := I) (M := M) g r s α Sg u hSg_chart).symm
 
 end TensorSpectral
 end Parabolic

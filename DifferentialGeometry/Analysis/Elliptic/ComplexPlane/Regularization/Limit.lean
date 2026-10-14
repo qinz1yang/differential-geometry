@@ -68,8 +68,8 @@ theorem tendsto_integral_regularizedConformalWeight_comp
   · exact hb.norm
   · apply Eventually.of_forall
     intro z
-    convert (tendsto_regularizedConformalWeight a f (c z)).mul_const (b z) using 1
-    split_ifs <;> simp
+    simpa only [ite_mul, zero_mul, one_mul] using
+      (tendsto_regularizedConformalWeight a f (c z)).mul_const (b z)
 
 
 

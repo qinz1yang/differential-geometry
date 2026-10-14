@@ -56,8 +56,10 @@ theorem planeDivergence_polarFlux {F G : ℝ × ℝ → ℝ} {p : ℝ × ℝ}
     hF.comp p (differentiable_polar p)
   have hGp : DifferentiableAt ℝ (fun q => G (polarCoord.symm q)) p :=
     hG.comp p (differentiable_polar p)
-  have hc : DifferentiableAt ℝ (fun q : ℝ × ℝ => cos q.2) p := by fun_prop
-  have hs : DifferentiableAt ℝ (fun q : ℝ × ℝ => sin q.2) p := by fun_prop
+  have hc : DifferentiableAt ℝ (fun q : ℝ × ℝ => cos q.2) p :=
+    differentiableAt_snd.cos
+  have hs : DifferentiableAt ℝ (fun q : ℝ × ℝ => sin q.2) p :=
+    differentiableAt_snd.sin
   have hd₁ : DifferentiableAt ℝ (Prod.fst : ℝ × ℝ → ℝ) p := differentiableAt_fst
   have hd₂ : DifferentiableAt ℝ (Prod.snd : ℝ × ℝ → ℝ) p := differentiableAt_snd
   unfold planeDivergence polarRadialFlux polarAngularFlux
@@ -82,7 +84,7 @@ theorem planeDivergence_polarFlux {F G : ℝ × ℝ → ℝ} {p : ℝ × ℝ}
 
 private theorem contDiff_polar {n : WithTop ℕ∞} : ContDiff ℝ n polarCoord.symm := by
   change ContDiff ℝ n (fun p : ℝ × ℝ => (p.1 * cos p.2, p.1 * sin p.2))
-  fun_prop
+  exact (contDiff_fst.mul contDiff_snd.cos).prodMk (contDiff_fst.mul contDiff_snd.sin)
 
 private theorem contDiffAt_polarRadialFlux {F G : ℝ × ℝ → ℝ} {p : ℝ × ℝ}
     (hF : ContDiffAt ℝ 1 F (polarCoord.symm p))
@@ -193,7 +195,9 @@ theorem integral_complexDivergence_annulus {F G : ℂ → ℝ} {r R : ℝ}
   change (∫ p in Icc (r, -Real.pi) (R, Real.pi),
     p.1 * planeDivergence (F ∘ Complex.equivRealProdCLM.symm)
       (G ∘ Complex.equivRealProdCLM.symm) (polarCoord.symm p)) = _ at h
-  convert h using 1
+  trans (∫ p in Icc (r, -Real.pi) (R, Real.pi),
+    p.1 * planeDivergence (F ∘ Complex.equivRealProdCLM.symm)
+      (G ∘ Complex.equivRealProdCLM.symm) (polarCoord.symm p))
   · apply setIntegral_congr_fun measurableSet_Icc
     intro p hp
     change p.1 * complexDivergence F G (Complex.polarCoord.symm p) =
@@ -203,6 +207,6 @@ theorem integral_complexDivergence_annulus {F G : ℂ → ℝ} {r R : ℝ}
     exact (planeDivergence_complex (p := polarCoord.symm p)
       ((hF _ (hmem p hp)).differentiableAt (by norm_num))
       ((hG _ (hmem p hp)).differentiableAt (by norm_num))).symm
-  · rfl
+  · exact h
 
 end DifferentialGeometry.Analysis

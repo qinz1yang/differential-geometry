@@ -248,7 +248,8 @@ theorem tcp06_centre_pps_GAF5
   have hfm := tcp06_full_marker_KA8 P hj j rfl hp (le_trans hηp (by norm_num)) hq
   have hsc := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ j.1) (mem_ball.mp hfm.1) hΛ200
   have hrj := hρ j.1
-  have hsa : ρ (cgpMarkerCentre P.toLocalChartFamily a) ≤ ρ j.1 / 2 := by linarith [hsc.2]
+  have hsa : ρ (cgpMarkerCentre P.toLocalChartFamily a) ≤ ρ j.1 / 2 := by
+    linarith only [ha, hsc.2, hrj]
   intro w hw
   obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
   rw [LinearMap.mem_ker]
@@ -505,10 +506,10 @@ theorem fc27_first_test_pps_GAF5 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ <
     (h19.trans (min_le_left _ _)) h20 h21 h22 h23 h24 h25 h26 h27 h28 h29 h30 h31
   have hnum := tcp06_numbers_KA8 hΔ h1 h4 (h17.trans (min_le_right _ _))
     (h16.trans (min_le_right _ _))
-  have hΔ1 : 1 ≤ Δ := by linarith
+  have hΔ1 : 1 ≤ Δ := le_trans (by norm_num : (1 : ℝ) ≤ 1200) hΔ
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
-    linarith
+    linarith only [h4, h']
   have hTCP' := tcp05_pruned_scale_GAF5 P.toLocalChartPackets hΔ1 h1 hsmall hnum.1 hTCP
   have hT := tcp06_planes_pps_GAF5 P.toLocalChartPackets h1 hnum.1 (h16.trans (min_le_right _ _))
     hnum.2 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP'

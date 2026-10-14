@@ -281,7 +281,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
     intro k
     filter_upwards [hblock k, hkappaS k] with n hn hkn
     intro σ hσ z r hr hrρ hsub hcpt hcurv
-    have hlow := (hsub ⟨le_rfl, by nlinarith⟩).1
+    have hlow := (hsub ⟨le_rfl, by nlinarith only [sq_nonneg r]⟩).1
     obtain ⟨a, hat, ha, f, hf, hinj, hc, hlast, hp⟩ := hn.2.2.2.1
     refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H n) (t n) (hR n)
       a hat ha f hf hinj hc hlast hp hκ.le ?_ hr hrρ hlow hσ.2 z hcpt hcurv
@@ -424,7 +424,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) < Tstar := fun k => (hcτ k).trans (hτsT k)
   have hcT : ∀ s ∈ Ioc (-Tstar) 0, ∃ k : ℕ, -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) < s := fun s hs =>
-    (hcex (-s) (by linarith [hs.1])).imp fun _ hk => by linarith
+    (hcex (-s) (by linarith only [hs.1])).imp fun _ hk => by linarith only [hk]
   obtain ⟨W, h, hblock, hlip, -, hlow, hpinchW, hncW, f, hf, P, F, ⟨Cd, hcan⟩, hPc, hconn,
       hballF, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, hGsol, hGcompat, ψ₁, hψ₁, hconv⟩ :=
     exists_local_pointed_flow_limits_of_depth_schedule_kS_P6KA
@@ -447,7 +447,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     obtain ⟨k, hk⟩ := hVcover x
-    have heq := (hGlres k 0 ⟨by linarith [hc0 k], le_rfl⟩).trans (hG0 k)
+    have heq := (hGlres k 0 ⟨by linarith only [hc0 k], le_rfl⟩).trans (hG0 k)
     exact congrArg (fun q : SmoothRiemannianMetric ThreeModel (V k) => q.inner ⟨x, hk⟩ v w) heq
   have hconvG : ∀ k (K' : Set (V k)), IsCompact K' → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ₁ i,
@@ -489,16 +489,16 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
     rcases hs with hs | ⟨i, hi⟩
     · refine absurd ⟨?_, hs0⟩ hsI
       have hs' : (ts (σ m) : ℝ) ≤ (ts (σ m) : ℝ) + s / R (σ m) := hs
-      have hsR : 0 ≤ s / R (σ m) := by linarith
+      have hsR : 0 ≤ s / R (σ m) := by linarith only [hs']
       have hsn : 0 ≤ s := by
         by_contra hneg
         have := div_neg_of_neg_of_pos (not_le.mp hneg) hRm
-        linarith
-      linarith
+        linarith only [this, hsR]
+      linarith only [hsn]
     · refine ⟨i, ?_⟩
       have hi' : (ts (σ m) : ℝ) + s / R (σ m) = (Hs (σ m)).time i := hi
       have : s / R (σ m) = (Hs (σ m)).time i - ts (σ m) := by
-        linarith
+        linarith only [hi']
       change R (σ m) * ((Hs (σ m)).time i - ts (σ m)) = s
       rw [← this, mul_div_assoc']
       exact mul_div_cancel_left₀ s hRm.ne'
@@ -547,7 +547,8 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
     (fun A Dd hA hDd => (hbcadC A Dd hA hDd).imp fun _ hC' k s hs hs0 => by
       obtain ⟨K, hK, htrK⟩ := hext _ (hτs0 k) (hτsT k) (2 * ((k + 3 : ℕ) : ℝ)) (by positivity)
       exact Filter.eventually_map.mp (hC' σ hσ s hs0 ((k + 3 : ℕ) : ℝ) (by positivity)
-        (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) K (by linarith [hs.1, hcτ k]) hK
+        (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) K
+        (by linarith only [hs.1, hcτ k]) hK
         (Filter.eventually_map.mpr htrK)))
   have hradiiσ : Tendsto (fun m => ρnc (σ m) * Real.sqrt (R (σ m))) atTop atTop :=
     hradii.comp hσ.tendsto_atTop
@@ -560,7 +561,8 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable_kappaC_P6KA
       rw [hj.1] at hx'
       exact hb (show riemannianEDistOf _ _ _ ≤ _ from le_of_lt hx'))
     hT hτs0 hcτ hcmono hcT hGl0 hGlsol hψ₁ hconvG hsol hRσ hPhi
-    (fun k => (hpinchW k).mono fun _ hn s hs x => hn s ⟨by linarith [hs.1, hcτ k], hs.2⟩ x)
+    (fun k => (hpinchW k).mono fun _ hn s hs x =>
+      hn s ⟨by linarith only [hs.1, hcτ k], hs.2⟩ x)
     hlip (ζ := fun _ => (0 : ℝ)) tendsto_const_nhds hE' hεX hC1
     (by positivity : (0 : ℝ) < κ / 250) hW hderivB
     (fun hcomplete =>
@@ -715,14 +717,14 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
   have hτs1 : ∀ k : ℕ, 1 / (4 * ((Cst : ℝ) + 1) * Q k) ≤ 1 := fun k => by
     have := hQ2 k
     rw [div_le_one (by positivity)]
-    nlinarith
+    nlinarith only [hC0, hQ2 k]
   have hstepk : ∀ k : ℕ, 4 * (Cst : ℝ) * Q k * (1 / (4 * ((Cst : ℝ) + 1) * Q k)) ≤ 1 := by
     intro k
-    have hQ0 : 0 < Q k := by linarith [hQ2 k]
+    have hQ0 : 0 < Q k := by linarith only [hQ2 k]
     rw [show 4 * (Cst : ℝ) * Q k * (1 / (4 * ((Cst : ℝ) + 1) * Q k)) =
       (Cst : ℝ) / ((Cst : ℝ) + 1) by field_simp]
     rw [div_le_one (by positivity)]
-    linarith
+    linarith only []
   -- 条件形：traced region 取在半径 `2(k + 3)`（`hwitC` 的条件），再缩到 `k + 3` 喂 schedule
   have htr2 : ∀ k : ℕ, ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
       (Hs n).isTracedRegion (ts n) (ys n) (2 * ((k + 3 : ℕ) : ℝ) / Real.sqrt (R n))
@@ -739,7 +741,7 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
     have hk0 : (0 : ℝ) ≤ ((k + 3 : ℕ) : ℝ) := by positivity
     refine ⟨K, hK, hev.mono fun n hn =>
       hn.mono_radius (div_pos (by positivity) (Real.sqrt_pos.2 (hR n))) ?_⟩
-    exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
+    exact div_le_div_of_nonneg_right (by linarith only [hk0]) (Real.sqrt_nonneg _)
   have hwitB : ∀ k : ℕ, ∀ᶠ n in atTop,
       ∀ x ∈ riemannianBallOf ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n)) (ys n)
           (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n)),
@@ -768,7 +770,7 @@ theorem exists_subseq_forall_depthExtendable_kappaC_P6KA
     rw [show 4 * (Cst : ℝ) * max C₀ 2 * (1 / (4 * ((Cst : ℝ) + 1) * max C₀ 2)) =
       (Cst : ℝ) / ((Cst : ℝ) + 1) by field_simp]
     rw [div_le_one (by positivity)]
-    linarith
+    linarith only []
   have hbase : DepthExtendable Hs ts ys R ψ (1 / (4 * ((Cst : ℝ) + 1) * max C₀ 2)) := by
     intro A hA
     obtain ⟨K, hK, hev⟩ := hsurvive A _ (max C₀ 2) hA (by positivity) hQ₀ hstep₀

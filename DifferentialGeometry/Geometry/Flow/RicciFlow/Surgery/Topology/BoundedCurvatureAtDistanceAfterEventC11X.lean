@@ -67,18 +67,18 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   set W : ℝ := 2 * StandardCap.transitionEnd +
     Real.sqrt (8 * Kc) * (Real.sqrt (Real.exp 1) * A) with hW
   set Dcap : ℝ := max DB W + 1 with hDcap
-  have hDBle : DB ≤ Dcap := by rw [hDcap]; linarith [le_max_left DB W]
-  have hWlt : W < Dcap := by rw [hDcap]; linarith [le_max_right DB W]
+  have hDBle : DB ≤ Dcap := by rw [hDcap]; linarith only [le_max_left DB W]
+  have hWlt : W < Dcap := by rw [hDcap]; linarith only [le_max_right DB W]
   have hTEDcap : StandardCap.transitionEnd < Dcap := hDB.trans_le hDBle
   obtain ⟨ε₀, hε₀, hsc⟩ :=
     exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u} Dcap hTEDcap
-  refine ⟨2 * QB + 2, 4 * ΛB, Dcap, max RB Dcap, min ζB (min (1 / 2) ε₀), by linarith,
-    by linarith, hTEDcap, le_max_right _ _, lt_min hζB (lt_min (by norm_num) hε₀), ?_⟩
+  refine ⟨2 * QB + 2, 4 * ΛB, Dcap, max RB Dcap, min ζB (min (1 / 2) ε₀), by linarith only [hQB],
+    by linarith only [hΛB], hTEDcap, le_max_right _ _, lt_min hζB (lt_min (by norm_num) hε₀), ?_⟩
   intro H p₀ δb ρb p records hrec hRrad hord hζ j g y q ρ hq hqy hΛy hΛa
     hclose hmet hspat hder hgrad hpinch hnc hρ hnot z hz
   set R := metricScalarAt g y with hRdef
-  have hR1 : 1 ≤ R := by linarith
-  have hR0 : 0 < R := by linarith
+  have hR1 : 1 ≤ R := by linarith only [hΛy, hΛB]
+  have hR0 : 0 < R := by linarith only [hR1]
   have hsR := Real.sqrt_pos.mpr hR0
   have hRay := hclose y
   rw [abs_le] at hRay
@@ -105,14 +105,15 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   have hyU : y ∈ U := by
     by_contra hyU
     exact hnot (H.capWindowPoint_at_event_of_not_regularCrossing records hcan j
-      (H.not_regularCrossing_of_not_mem_backwardSurvivorDomain j hyU) (by linarith) hθ.le)
+      (H.not_regularCrossing_of_not_mem_backwardSurvivorDomain j hyU)
+      (by linarith only [hTEDcap]) hθ.le)
   obtain ⟨S, hS, hSb⟩ := H.exists_forall_neck_scale_le records
   set lo : ℝ := max (max (H.time j.castSucc) (H.time j.succ / 2))
     (H.time j.succ - θ / (2 * S)) with hlo
   have hloa : lo < H.time j.succ := by
     have h1 : H.time j.castSucc < H.time j.succ := H.time_strictMono j.castSucc_lt_succ
     have h2 : 0 < θ / (2 * S) := by positivity
-    exact max_lt (max_lt h1 (by linarith)) (by linarith)
+    exact max_lt (max_lt h1 (by linarith only [ha0])) (by linarith only [h2])
   obtain ⟨σ, ⟨hsc1, hdist⟩, hσlo, hσa⟩ :=
     ((H.toHistory.eventually_backwardSurvivor_scalar_close_and_edist_le j
       (δ := R / 8) (by positivity)).and (Ioo_mem_nhdsLT hloa)).exists
@@ -122,10 +123,10 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     ((le_max_right _ _).trans (le_max_left _ _)).trans_lt hσlo
   have hσθ : H.time j.succ - θ / (2 * S) < σ := (le_max_right _ _).trans_lt hσlo
   have hslack : S * (H.time j.succ - σ) ≤ θ - θ / 2 := by
-    have h1 : H.time j.succ - σ ≤ θ / (2 * S) := by linarith
+    have h1 : H.time j.succ - σ ≤ θ / (2 * S) := by linarith only [hσθ]
     have h2 := mul_le_mul_of_nonneg_left h1 hS.le
     have h3 : S * (θ / (2 * S)) = θ / 2 := by field_simp
-    linarith
+    linarith only [h2, h3]
   let Φ := H.toHistory.backwardSurvivorMap j.castSucc j.succ hle j.castSucc le_rfl hle
   let y' : U := ⟨y, hyU⟩
   set G := (H.toHistory.event j).incoming with hG
@@ -135,34 +136,34 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       metricScalarAt (H.initialMetric j.succ) y ∧ _ at hyσ
   have hRσlo : R / 2 ≤ G.flow.scalar σ (Φ y') := by
     change R / 2 ≤ metricScalarAt (G.flow.base.metric σ) (Φ y')
-    linarith [hyσ.1, hyσ.2]
+    linarith only [hRay.1, hRay.2, hyσ.1, hyσ.2, hR0]
   have hRσhi : G.flow.scalar σ (Φ y') ≤ 2 * R := by
     change metricScalarAt (G.flow.base.metric σ) (Φ y') ≤ 2 * R
-    linarith [hyσ.1, hyσ.2]
-  have hRσ0 : 0 < G.flow.scalar σ (Φ y') := by linarith
+    linarith only [hRay.1, hRay.2, hyσ.1, hyσ.2, hR0]
+  have hRσ0 : 0 < G.flow.scalar σ (Φ y') := by linarith only [hRσlo, hR0]
   have hCq : 0 ≤ Cq := by
     by_contra hneg
     have : Cq * R < 0 := mul_neg_of_neg_of_pos (not_le.mp hneg) hR0
-    linarith
+    linarith only [this, hqy, hq]
   have hqσ : q ≤ 2 * Cq * G.flow.scalar σ (Φ y') := by
     have h1 : Cq * R ≤ Cq * (2 * G.flow.scalar σ (Φ y')) :=
-      mul_le_mul_of_nonneg_left (by linarith) hCq
-    linarith
-  have hΛσ : ΛB ≤ G.flow.scalar σ (Φ y') := by linarith
+      mul_le_mul_of_nonneg_left (by linarith only [hRσlo]) hCq
+    linarith only [h1, hqy]
+  have hΛσ : ΛB ≤ G.flow.scalar σ (Φ y') := by linarith only [hRσlo, hΛy, hΛB]
   have hΛσt : ΛB ≤ G.flow.scalar σ (Φ y') * σ := by
     have h1 : R / 2 * (H.time j.succ / 2) ≤ G.flow.scalar σ (Φ y') * σ :=
       mul_le_mul hRσlo hσhalf.le (by positivity) hRσ0.le
-    linarith
+    linarith only [h1, hΛa]
   have hρ0 : 0 ≤ ρ := by
     by_contra hneg
     have : ρ * Real.sqrt R < 0 := mul_neg_of_neg_of_pos (not_le.mp hneg) hsR
-    linarith
+    linarith only [this, hρ, hΛB]
   have hsqσ : Real.sqrt R / 2 ≤ Real.sqrt (G.flow.scalar σ (Φ y')) := by
     rw [Real.le_sqrt (by positivity) hRσ0.le, div_pow, Real.sq_sqrt hR0.le]
-    linarith
+    linarith only [hRσlo, hR0]
   have hρσ : ΛB ≤ ρ * Real.sqrt (G.flow.scalar σ (Φ y')) := by
     have := mul_le_mul_of_nonneg_left hsqσ hρ0
-    linarith
+    linarith only [this, hρ, hΛB]
   have hcross : (H.toHistory.event j).RegularCrossing (Φ y') y := by
     have h := H.toHistory.backwardSurvivorMap_crossing j.castSucc j.succ hle j le_rfl le_rfl y'
     rwa [H.toHistory.backwardSurvivorMap_last] at h
@@ -210,9 +211,9 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
     change -(R / 8) < metricScalarAt (G.flow.base.metric σ) (Φ w') -
       metricScalarAt (H.initialMetric j.succ) w ∧ _ at h6
     have h7 : QB * metricScalarAt (G.flow.base.metric σ) (Φ y') ≤ QB * (2 * R) :=
-      mul_le_mul_of_nonneg_left hRσhi (by linarith)
+      mul_le_mul_of_nonneg_left hRσhi (by linarith only [hQB])
     change metricScalarAt (H.initialMetric j.succ) w ≤ (2 * QB + 1) * R
-    linarith [h6.1, h6.2]
+    linarith only [h5, h7, h6.1, h6.2, hR0]
   have hsubU : riemannianBallOf (H.initialMetric j.succ) y r ⊆ U := by
     by_contra hns
     obtain ⟨q₀, hq₀U, d₀, hd₀, hd₀r, hdeq, hsub, hcl⟩ :=
@@ -223,7 +224,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
         (isClosed_le (metricScalar_smooth (H.initialMetric j.succ)).continuous continuous_const)
         hcl
     have hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * (Kc * R)) * d₀ < Dcap := by
-      have hKc0 : 0 < 8 * Kc := by rw [hKc]; linarith
+      have hKc0 : 0 < 8 * Kc := by rw [hKc]; linarith only [hQB]
       have hs8 := Real.sqrt_pos.mpr hKc0
       rw [show 8 * (Kc * R) = 8 * Kc * R by ring, Real.sqrt_mul hKc0.le]
       have hdR : d₀ * Real.sqrt R < Real.sqrt (Real.exp 1) * A := by
@@ -233,7 +234,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
           Real.sqrt (8 * Kc) * (Real.sqrt (Real.exp 1) * A) := by
         rw [mul_assoc, mul_comm (Real.sqrt R) d₀]
         exact mul_lt_mul_of_pos_left hdR hs8
-      linarith
+      linarith only [this, hWlt]
     exact hnot (H.capWindowPoint_at_event_of_edist_le records hcan hscale hacc j
       (H.not_regularCrossing_of_not_mem_backwardSurvivorDomain j hq₀U) hRq
       (by rw [riemannianEDistOf_comm, hdeq]) hd₀.le hwin hDmodel hθ.le)
@@ -245,7 +246,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   have hz2 := hclose z
   rw [abs_le] at hz2
   rw [hKc] at hz1
-  linarith [hz2.1, hz2.2]
+  linarith only [hz1, hz2.1, hz2.2, hR0]
 
 /-- The same estimate on the actual post-event birth metric. Initial-time
 vacuity is not used: all incoming history hypotheses and the original cutoff

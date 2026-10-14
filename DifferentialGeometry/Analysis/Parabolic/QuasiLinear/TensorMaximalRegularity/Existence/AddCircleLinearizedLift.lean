@@ -437,12 +437,11 @@ theorem exists_unique_parameterDerivativeDuhamelForcing_lift
     weakParameterEquation g hT F f₀ a₂ b₂ →
     ExistsUnique (affineHeatLift (ι := ι) g hT A2h A1h fhigh G) := by
   intro A2h A2l A1h A1l hA1h hA1l fhigh G hC2h hC2l hsmallh hsmalll heq
-  unfold coefficientContractionBound at hsmallh hsmalll
-  unfold weakParameterEquation at heq
-  have hlow := parameterDerivativeDuhamelForcing_affineHeatEquation g hT F f₀ a₂ b₂ heq
-  have h := exists_unique_affineHeatLift (ι := ι) g hT a₂ C2h C2l hC2h hC2l
+  have hlow : affineHeatEquation (ι := ι) g ((0 : ℕ) : ℝ) hT
+      A2l A1l (timeH1ToH0 g T fhigh) G :=
+    parameterDerivativeDuhamelForcing_affineHeatEquation g hT F f₀ a₂ b₂ heq
+  exact exists_unique_affineHeatLift (ι := ι) g hT a₂ C2h C2l hC2h hC2l
     fhigh hsmallh hsmalll G hlow
-  exact h
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
@@ -544,8 +543,12 @@ include hC2h hC2l hmargin hq hsmalll in
         (parameterDerivativeDuhamelForcing (ι := ι) g 0 hT F) FH ∧
       ‖FH‖ ≤ ‖AddCircle.parameterDerivativeBaselineForcingHsPi g f₀‖ *
         (‖a₂‖ + ‖b₂‖) / (1 - q) := by
-  obtain ⟨FH, hFH, _⟩ := parameterDerivativeLiftWithContractionBounds (ι := ι)
-    g hT F f₀ a₂ b₂ C2h C2l q hq hC2h hC2l hmargin hsmalll heq
+  obtain ⟨FH, hFH, _⟩ : ExistsUnique (affineHeatLift (ι := ι) g hT
+      (principalOperatorHigh g a₂) (driftOperatorHigh g a₂)
+      (AddCircle.parameterDerivativeBaselineForcingLp g f₀ a₂ b₂)
+      (parameterDerivativeDuhamelForcing (ι := ι) g 0 hT F)) :=
+    parameterDerivativeLiftWithContractionBounds (ι := ι)
+      g hT F f₀ a₂ b₂ C2h C2l q hq hC2h hC2l hmargin hsmalll heq
   exact ⟨FH, hFH, parameterDerivativeBaseline_affineHeatEquation_norm_le
     g hT f₀ a₂ b₂ C2h q hq hC2h hmargin FH hFH.1⟩
 

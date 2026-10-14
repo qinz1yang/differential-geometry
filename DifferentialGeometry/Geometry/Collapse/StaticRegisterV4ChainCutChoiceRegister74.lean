@@ -44,8 +44,8 @@ theorem ClosedLaterV4.qe_le_half_R74 {D : ClosedEarlyData} {T : ClosedThresholds
   have h3 := la.θe_pos
   have h4 : la.circle.θe ^ 2 / 10 ^ 8 ≤ 1 / 2 := by
     rw [div_le_iff₀ (by norm_num)]
-    nlinarith
-  linarith
+    nlinarith only [h2, h3]
+  linarith only [h1, h4]
 
 /-- **The register yields the cut choice and the D74-5 value rows** (D74-18's order): at the
 strategy of `register_yields_chainEJAZ_RGC`, every register has `0 < ε_r < 1/4` and, on every tail
@@ -94,7 +94,7 @@ theorem register_yields_cutChoice_R74 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   refine ⟨M, ⟨M.ψ.symm (Classical.arbitrary (Wseq m).Carrier)⟩, fun x₀ => ?_⟩
   obtain ⟨C, hCx⟩ := hchain T hbU' R F.family.toLocalChartPacketsC14 hεr0.le hεrε₀ hΛz x₀
   obtain ⟨D, hD⟩ := closed_link_values_R74 ⟨F, C⟩ (ClosedChainEZRowsSource_RGC.bases74 ⟨F, C⟩)
-    (by linarith) R.later.qe_le_half_R74 hγ0.le (by linarith)
+    (by linarith only [hεr14]) R.later.qe_le_half_R74 hγ0.le (by linarith only [hγ1])
   exact ⟨⟨F, C⟩, hCx, D, hD⟩
 
 end DifferentialGeometry.Geometry.Collapse

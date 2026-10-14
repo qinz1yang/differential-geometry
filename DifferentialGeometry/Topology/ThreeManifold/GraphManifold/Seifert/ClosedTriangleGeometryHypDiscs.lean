@@ -129,9 +129,16 @@ theorem norm_sub_le_two_mul_mob {v z : ℂ} (hv : ‖v‖ < 1) (hz : ‖z‖ < 1
     calc ‖1 - conj v * z‖ ≤ ‖(1 : ℂ)‖ + ‖conj v * z‖ := norm_sub_le _ _
       _ ≤ 2 := by
         rw [norm_one, norm_mul, Complex.norm_conj]
-        nlinarith [norm_nonneg v, norm_nonneg z]
+        have hm : ‖v‖ * ‖z‖ ≤ 1 := by
+          calc
+            ‖v‖ * ‖z‖ ≤ 1 * ‖z‖ := mul_le_mul_of_nonneg_right hv.le (norm_nonneg z)
+            _ ≤ 1 := by simpa only [one_mul] using hz.le
+        linarith only [hm]
   rw [e, norm_mul]
-  nlinarith [norm_nonneg (HypFold.mob v z)]
+  calc
+    ‖HypFold.mob v z‖ * ‖1 - conj v * z‖ ≤ ‖HypFold.mob v z‖ * 2 :=
+      mul_le_mul_of_nonneg_left hb (norm_nonneg _)
+    _ = 2 * ‖HypFold.mob v z‖ := mul_comm _ _
 
 variable {D}
 variable (hσ : σ.curv = .hyperbolic)
@@ -178,21 +185,20 @@ theorem abs_wallSide_two_sub_le {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1
   have him := abs_im_le_norm (z - w)
   rw [sub_re] at hre
   rw [sub_im] at him
-  have hzr := abs_re_le_norm z
-  have hzi := abs_im_le_norm z
-  have hwr := abs_re_le_norm w
-  have hwi := abs_im_le_norm w
+  have htSq : σ.sideTanTwo ^ 2 ≤ 1 := by nlinarith only [ht0, ht1]
   have hsq : |(z.re ^ 2 + z.im ^ 2) - (w.re ^ 2 + w.im ^ 2)| ≤ 2 * ‖z - w‖ := by
     have e1 : z.re ^ 2 + z.im ^ 2 = ‖z‖ ^ 2 := by
       rw [← Complex.normSq_eq_norm_sq, normSq_apply]; ring
     have e2 : w.re ^ 2 + w.im ^ 2 = ‖w‖ ^ 2 := by
       rw [← Complex.normSq_eq_norm_sq, normSq_apply]; ring
-    rw [e1, e2, sq_sub_sq]
-    have := abs_norm_sub_norm_le z w
-    rw [abs_mul]
+    rw [e1, e2, sq_sub_sq, abs_mul, mul_comm |‖z‖ + ‖w‖| |‖z‖ - ‖w‖|]
     have h3 : |‖z‖ + ‖w‖| ≤ 2 := by
-      rw [abs_of_nonneg (by positivity)]; linarith
-    nlinarith [abs_nonneg (‖z‖ - ‖w‖), abs_nonneg (‖z‖ + ‖w‖)]
+      rw [abs_of_nonneg (add_nonneg (norm_nonneg z) (norm_nonneg w))]
+      linarith only [hz, hw]
+    calc
+      |‖z‖ - ‖w‖| * |‖z‖ + ‖w‖| ≤ ‖z - w‖ * 2 :=
+        mul_le_mul (abs_norm_sub_norm_le z w) h3 (abs_nonneg _) (norm_nonneg _)
+      _ = 2 * ‖z - w‖ := mul_comm _ _
   have key : σ.wallSide 2 z - σ.wallSide 2 w =
       Real.sin σ.θ₂ * σ.sideTanTwo * ((z.re ^ 2 + z.im ^ 2) - (w.re ^ 2 + w.im ^ 2)) -
         Real.sin σ.θ₂ * (1 + σ.sideTanTwo ^ 2) * (z.re - w.re) -
@@ -203,17 +209,29 @@ theorem abs_wallSide_two_sub_le {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1
   rw [key]
   have a1 : |Real.sin σ.θ₂ * σ.sideTanTwo * ((z.re ^ 2 + z.im ^ 2) - (w.re ^ 2 + w.im ^ 2))| ≤
       2 * ‖z - w‖ := by
-    rw [abs_mul, abs_of_pos (by positivity)]
-    have : Real.sin σ.θ₂ * σ.sideTanTwo ≤ 1 := by nlinarith
-    nlinarith [abs_nonneg ((z.re ^ 2 + z.im ^ 2) - (w.re ^ 2 + w.im ^ 2)), norm_nonneg (z - w)]
+    rw [abs_mul, abs_of_pos (mul_pos hs0 ht0)]
+    have hcoef : Real.sin σ.θ₂ * σ.sideTanTwo ≤ 1 := by
+      calc
+        Real.sin σ.θ₂ * σ.sideTanTwo ≤ 1 * σ.sideTanTwo :=
+          mul_le_mul_of_nonneg_right hs ht0.le
+        _ ≤ 1 := by simpa only [one_mul] using ht1.le
+    simpa only [one_mul] using mul_le_mul hcoef hsq (abs_nonneg _) zero_le_one
   have a2 : |Real.sin σ.θ₂ * (1 + σ.sideTanTwo ^ 2) * (z.re - w.re)| ≤ 2 * ‖z - w‖ := by
     rw [abs_mul, abs_of_pos (by positivity)]
-    have : Real.sin σ.θ₂ * (1 + σ.sideTanTwo ^ 2) ≤ 2 := by nlinarith
-    nlinarith [abs_nonneg (z.re - w.re), norm_nonneg (z - w)]
+    have hcoef : Real.sin σ.θ₂ * (1 + σ.sideTanTwo ^ 2) ≤ 2 := by
+      calc
+        Real.sin σ.θ₂ * (1 + σ.sideTanTwo ^ 2) ≤ 1 * (1 + σ.sideTanTwo ^ 2) :=
+          mul_le_mul_of_nonneg_right hs (by positivity)
+        _ ≤ 2 := by linarith only [htSq]
+    exact mul_le_mul hcoef hre (abs_nonneg _) (by norm_num)
   have a3 : |Real.cos σ.θ₂ * (1 - σ.sideTanTwo ^ 2) * (z.im - w.im)| ≤ ‖z - w‖ := by
-    rw [abs_mul, abs_of_nonneg (mul_nonneg hc0 (by nlinarith))]
-    have : Real.cos σ.θ₂ * (1 - σ.sideTanTwo ^ 2) ≤ 1 := by nlinarith
-    nlinarith [abs_nonneg (z.im - w.im), norm_nonneg (z - w)]
+    rw [abs_mul, abs_of_nonneg (mul_nonneg hc0 (sub_nonneg.mpr htSq))]
+    have hcoef : Real.cos σ.θ₂ * (1 - σ.sideTanTwo ^ 2) ≤ 1 := by
+      calc
+        Real.cos σ.θ₂ * (1 - σ.sideTanTwo ^ 2) ≤ 1 * (1 - σ.sideTanTwo ^ 2) :=
+          mul_le_mul_of_nonneg_right hc (sub_nonneg.mpr htSq)
+        _ ≤ 1 := by nlinarith only [sq_nonneg σ.sideTanTwo]
+    simpa only [one_mul] using mul_le_mul hcoef him (abs_nonneg _) zero_le_one
   have := abs_sub (Real.sin σ.θ₂ * σ.sideTanTwo * ((z.re ^ 2 + z.im ^ 2) - (w.re ^ 2 + w.im ^ 2)) -
     Real.sin σ.θ₂ * (1 + σ.sideTanTwo ^ 2) * (z.re - w.re))
     (Real.cos σ.θ₂ * (1 - σ.sideTanTwo ^ 2) * (z.im - w.im))

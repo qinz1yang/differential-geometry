@@ -51,8 +51,8 @@ private theorem positive_on_compact_slab_of_first_contact_impossible
         (fun r hr ↦ ⟨⟨hr.1, hr.2.trans hq.2⟩, hx⟩)
     have hzero : (0 : Real) ∈ Icc (-theta s x) (-theta q x) := by
       constructor
-      · linarith [hinitial x hx]
-      · linarith
+      · exact neg_nonpos.mpr (hinitial x hx).le
+      · exact neg_nonneg.mpr hqnonpos
     obtain ⟨r, hr, hrzero⟩ := intermediate_value_Icc hsq htime hzero
     exact ⟨r, hr, neg_eq_zero.mp hrzero⟩
   by_contra hnot
@@ -101,7 +101,7 @@ private theorem positive_on_compact_slab_of_first_contact_impossible
       apply lt_of_le_of_ne hr.2
       intro heq
       subst r
-      linarith
+      exact (ne_of_lt hqneg) hrzero
     have hrzeroSet : (r, y) ∈ zeroSet := by
       exact ⟨⟨⟨hr.1, hr.2.trans hqt.2⟩, hy⟩, by simpa using hrzero⟩
     have htaur : tau ≤ r := hpmin hrzeroSet
@@ -349,7 +349,7 @@ theorem lowerKyFanSum_first_contact_impossible
         (k : Real) * (-a t x) := by
     have hsame : hApos.toLinearMap.isSymmetric = hAsymm t x := rfl
     rw [hsame]
-    linarith [hcontact]
+    linarith only [hcontact]
   have hkreal : 0 < (k : Real) := by exact_mod_cast hkpos
   have hphi :
       hApos.toLinearMap.isSymmetric.lowerKyFanSum k < (k : Real) * f := by
@@ -366,7 +366,7 @@ theorem lowerKyFanSum_first_contact_impossible
   have hscalar_scaled :
       (k : Real) * c * f ≤
         (k : Real) * parabolicOperatorWithDrift (I := I) G T X a t x := by
-    nlinarith
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hscalar hkreal.le
   have hpositive :
       0 < parabolicOperatorWithDrift (I := I) G T X psi t x := by
     rw [hpsi_operator, htrace_reaction]
@@ -442,7 +442,10 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
   have hthetaCont : ContinuousOn (fun p : Real × M ↦ theta p.1 p.2)
       (Icc s t ×ˢ Kset) := by
     have heCont : Continuous (fun p : Real × M ↦
-        epsilon * Real.exp (c * (p.1 - s))) := by fun_prop
+        epsilon * Real.exp (c * (p.1 - s))) :=
+      continuous_const.mul
+        (Real.continuous_exp.comp
+          (continuous_const.mul (continuous_fst.sub continuous_const)))
     have haCont : ContinuousOn (fun p : Real × M ↦ a p.1 p.2)
         (Icc s t ×ˢ Kset) := by
       dsimp only [a]
@@ -455,7 +458,7 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
     have hdom := hfInitial y hy
     dsimp only [theta, a]
     rw [sub_self, mul_zero, Real.exp_zero, mul_one]
-    nlinarith [mul_pos hkReal hepsilon]
+    nlinarith only [hdom, mul_pos hkReal hepsilon]
   have hboundary : ∀ q ∈ Icc s t, ∀ y ∈ frontier Kset,
       0 < theta q y := by
     intro q hq y hy
@@ -463,7 +466,7 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
     have hexp : 0 < epsilon * Real.exp (c * (q - s)) :=
       mul_pos hepsilon (Real.exp_pos _)
     dsimp only [theta, a]
-    nlinarith
+    nlinarith only [hdom, mul_pos hkReal hexp]
   apply positive_on_compact_slab_of_first_contact_impossible
     hKset hthetaCont hinitial hboundary
   intro q y hq hy hthetaNonneg hcontact
@@ -475,10 +478,16 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
       ((ContinuousLinearMap.isPositive_toLinearMap_iff (A q y)).mpr
         (hApos q hqIcc y hyK)) k
     dsimp only [theta, a] at hcontact
-    nlinarith [mul_pos hepsilon (Real.exp_pos (c * (q - s)))]
+    by_contra hnotpos
+    have hdiff : 0 < epsilon * Real.exp (c * (q - s)) - f q y :=
+      sub_pos.mpr ((le_of_not_gt hnotpos).trans_lt
+        (mul_pos hepsilon (Real.exp_pos (c * (q - s)))))
+    exact (ne_of_gt (add_pos_of_nonneg_of_pos hphiNonneg
+      (mul_pos hkReal hdiff))) hcontact
   have haTime : DifferentiableAt Real (fun r ↦ a r y) q := by
     dsimp only [a]
-    fun_prop
+    exact ((((hasDerivAt_id q).sub_const s).const_mul c).exp.const_mul
+      epsilon).differentiableAt.sub (hfTime q hq y hy)
   have hfSpaceNear : ∀ᶠ z in 𝓝 y,
       MDifferentiableAt I 𝓘(Real, Real) (f q) z := by
     filter_upwards [isOpen_interior.mem_nhds hy] with z hz
@@ -486,13 +495,14 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
   have hfGradAt := hfGrad q hq y hy
   have haLt : -a q y < f q y := by
     dsimp only [a]
-    nlinarith [mul_pos hepsilon (Real.exp_pos (c * (q - s)))]
+    linarith only [mul_pos hepsilon (Real.exp_pos (c * (q - s)))]
   let e : Real → M → Real := fun r _ ↦
     epsilon * Real.exp (c * (r - s))
   have huniq : UniqueDiffWithinAt Real (Icc 0 T) q :=
     (uniqueDiffOn_Icc hT).uniqueDiffWithinAt ⟨hs.trans hq.1.le, hqT⟩
   have heTime : DifferentiableWithinAt Real (fun r ↦ e r y) (Icc 0 T) q := by
-    fun_prop
+    exact ((((hasDerivAt_id q).sub_const s).const_mul c).exp.const_mul
+      epsilon).differentiableAt.differentiableWithinAt
   have heSpace : ∀ z : M,
       MDifferentiableAt I 𝓘(Real, Real) (e q) z := by
     intro z
@@ -553,7 +563,7 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
     rw [hsub, heOperator]
     have hfBound := hfSubsolution q hq y hy hfPos
     dsimp only [e]
-    linarith
+    linarith only [hfBound]
   apply lowerKyFanSum_first_contact_impossible
     (I := I) G (cov q) (hcov q) hT hs hq.1 hqT A hAsymm y
       (hKsetInterior hy) X (reaction q y) (hreactionNull q y)
@@ -562,7 +572,10 @@ private theorem lowerKyFanSum_barrier_pos_on_compact_set_of_subsolution
       hfPos haLt
       (by
         have hcPos : 0 < c := lt_of_le_of_lt Klip.coe_nonneg hc
-        nlinarith [mul_pos hepsilon (Real.exp_pos (c * (q - s)))])
+        exact (mul_le_mul_of_nonneg_left
+          (le_add_of_nonneg_left
+            (mul_pos hepsilon (Real.exp_pos (c * (q - s)))).le)
+          hcPos.le).trans haOperator)
       (hGconn q hq) (hAt q hq y hy) (hevolution q hq y hy)
   · simpa only [theta] using hthetaNonneg
   · simpa only [theta] using hcontact
@@ -643,8 +656,9 @@ theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution
     have hepsilonEq :
         (k : Real) * (epsilon * Real.exp (c * (q - s))) = delta := by
       dsimp only [epsilon]
-      field_simp
-    nlinarith
+      rw [mul_left_comm, div_mul_cancel₀ _ (ne_of_gt (mul_pos hkReal hexp))]
+    rw [mul_sub, hepsilonEq] at hbarrier
+    exact (lt_of_sub_pos (by simpa only [add_sub_assoc] using hbarrier)).le
   exact hlimit
 
 theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution_on_Ioo
@@ -744,7 +758,7 @@ theorem mul_le_lowerKyFanSum_on_compact_set_of_subsolution_on_Ioo
       (by simpa only [closure_Ico hst.ne] using hfTimeCont)
       (by simpa only [closure_Ico hst.ne] using hphiTimeCont)
       (by simpa only [closure_Ico hst.ne] using hq)
-  · have hqs : q = s := by linarith [hq.1, hq.2]
+  · have hqs : q = s := le_antisymm (hq.2.trans (le_of_not_gt hst)) hq.1
     simpa only [hqs] using hfInitial y hy
 
 theorem lowerKyFanSum_dirichlet_barrier_pos_on_compact_set

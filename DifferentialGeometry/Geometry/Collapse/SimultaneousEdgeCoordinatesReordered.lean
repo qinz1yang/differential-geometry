@@ -347,9 +347,8 @@ theorem eventually_simultaneous_local_cover_with_edge_coordinates_reordered
   refine ⟨εz, δ', Λ', hεz, hδ', hΛ', fun T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand => ?_⟩
   filter_upwards [hG4 T V hT hTΛ hTV X g hmetric α hα hstand,
     hα.eventually_gt_atTop (2 * b⁻¹)] with i hi hαb
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, hzero, hmod, hrank, htri, hcirc, J, hJfin, hJS,
-    hJdisj, hJcov, hJmult, Js, Je, hJsfin, hJsS, hJsdisj, hJscov, hJsmult, hJefin, hJeE, hJedisj,
-    hJecovE, hns, hJemult, hcollar, hcov, hzeroFam⟩ := hi
+  obtain ⟨ρ, hρpos, hi⟩ := hi
+  have hsecL := hi.2.2.2.1
   have hsecb : ∀ p : X i, ∀ z ∈ ball p (b⁻¹ * ρ p),
       SectionalBoundedBelowAt (g i) z (-(b / ρ p) ^ 2) := by
     intro p z hz
@@ -357,10 +356,19 @@ theorem eventually_simultaneous_local_cover_with_edge_coordinates_reordered
     have he : -((b⁻¹ * ρ p) ^ 2)⁻¹ = -(b / ρ p) ^ 2 := by
       rw [mul_pow, mul_inv, inv_pow, inv_inv, div_pow, div_eq_mul_inv, ← inv_pow]
     rwa [he] at h
-  obtain ⟨F, hF0, hFL, hF⟩ := hcollar
-  refine ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, hzero, hmod, hrank, htri, hcirc, J, hJfin, hJS,
-    hJdisj, hJcov, hJmult, Js, Je, hJsfin, hJsS, hJsdisj, hJscov, hJsmult, hJefin, hJeE, hJedisj,
-    hJecovE, hns, hJemult, ⟨F, hF0, hFL, fun p hp => ?_⟩, hcov, hzeroFam⟩
+  refine ⟨ρ, hρpos, hi.1, hi.2.1, hi.2.2.1, hsecL,
+    hi.2.2.2.2.1, hi.2.2.2.2.2.1, hi.2.2.2.2.2.2.1,
+    hi.2.2.2.2.2.2.2.1, hi.2.2.2.2.2.2.2.2.1, ?_⟩
+  obtain ⟨J, hi⟩ := hi.2.2.2.2.2.2.2.2.2
+  refine ⟨J, hi.1, hi.2.1, hi.2.2.1, hi.2.2.2.1, hi.2.2.2.2.1, ?_⟩
+  obtain ⟨Js, Je, hi⟩ := hi.2.2.2.2.2
+  refine ⟨Js, Je, hi.1, hi.2.1, hi.2.2.1, hi.2.2.2.1, hi.2.2.2.2.1,
+    hi.2.2.2.2.2.1, hi.2.2.2.2.2.2.1, hi.2.2.2.2.2.2.2.1,
+    hi.2.2.2.2.2.2.2.2.1, hi.2.2.2.2.2.2.2.2.2.1,
+    hi.2.2.2.2.2.2.2.2.2.2.1, ?_, hi.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hi.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
+  obtain ⟨F, hF0, hFL, hF⟩ := hi.2.2.2.2.2.2.2.2.2.2.2.1
+  refine ⟨F, hF0, hFL, fun p hp => ?_⟩
   obtain ⟨hval, Y, mY, q, Fp, Qn, hQn, hall⟩ := hF p hp
   exact ⟨hval, Y, mY, q, Fp, Qn, hQn,
     ⟨hcoord b hb hbb₁ (X i) (g i) (hmetric i) (ρ p) (hρpos p) p Y q Fp (hsecb p), hall⟩⟩

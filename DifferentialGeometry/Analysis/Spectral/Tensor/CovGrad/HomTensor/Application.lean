@@ -304,9 +304,7 @@ theorem covGradBundleEquiv_section_contMDiff (r c : ℕ)
   let := tensorRSBundleFiber (I := I) (M := M) r (c + 1)
   let := tensorRSBundle_vector (I := I) (M := M) r (c + 1)
   let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (c + 1)
-  have hcomp :=
-    (covGradBundleSmoothEquiv (I := I) (M := M) r c).toDiffeomorph.contMDiff.comp hG
-  refine hcomp.congr ?_
+  refine ((covGradBundleSmoothEquiv (I := I) (M := M) r c).toDiffeomorph.contMDiff.comp hG).congr ?_
   intro x
   rw [Function.comp_apply,
     covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) r c x (G x)]
@@ -322,17 +320,30 @@ theorem slotInsertHomTensorRSFib_contMDiff (r a c : ℕ)
       (fun x : M => TotalSpace.mk' (TensorRSModel r (a + 1) ℝ E →L[ℝ] TensorRSModel r (c + 1) ℝ E)
         (E := fun z : M => TensorRSSpace r (a + 1) I z →L[ℝ] TensorRSSpace r (c + 1) I z) x
         (slotInsertHomTensorRSFib (I := I) (M := M) r a c x (Ψ x))) := by
+  let : NormedAddCommGroup (TensorRSModel r (a + 1) ℝ E) :=
+    tensorRSModelNormedAddCommGroup r (a + 1)
+  let : NormedSpace ℝ (TensorRSModel r (a + 1) ℝ E) :=
+    tensorRSModelNormedSpace r (a + 1)
+  let := tensorRSBundleTopology (I := I) (M := M) r (a + 1)
+  let := tensorRSBundleFiber (I := I) (M := M) r (a + 1)
+  let := tensorRSBundle_vector (I := I) (M := M) r (a + 1)
+  let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (a + 1)
+  let : NormedAddCommGroup (TensorRSModel r (c + 1) ℝ E) :=
+    tensorRSModelNormedAddCommGroup r (c + 1)
+  let : NormedSpace ℝ (TensorRSModel r (c + 1) ℝ E) :=
+    tensorRSModelNormedSpace r (c + 1)
+  let := tensorRSBundleTopology (I := I) (M := M) r (c + 1)
+  let := tensorRSBundleFiber (I := I) (M := M) r (c + 1)
+  let := tensorRSBundle_vector (I := I) (M := M) r (c + 1)
+  let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (c + 1)
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (V₁ := fun z : M => TensorRSSpace r (a + 1) I z)
     (V₂ := fun z : M => TensorRSSpace r (c + 1) I z)
     (φ := fun x => slotInsertHomTensorRSFib (I := I) (M := M) r a c x (Ψ x))
   intro D
-  have hG := slotInsertHomTensorRSFib_apply_contMDiff (I := I) (M := M) r a c Ψ hΨ D
-  have hcov := covGradBundleEquiv_section_contMDiff (I := I) (M := M) r c
-    (fun x => (Ψ x).comp ((covGradBundleEquiv (I := I) (M := M) r a x).symm (D x))) hG
-  refine hcov.congr ?_
-  intro x
-  rfl
+  exact covGradBundleEquiv_section_contMDiff (I := I) (M := M) r c
+    (fun x => (Ψ x).comp ((covGradBundleEquiv (I := I) (M := M) r a x).symm (D x)))
+    (slotInsertHomTensorRSFib_apply_contMDiff (I := I) (M := M) r a c Ψ hΨ D)
 
 end Connection
 end Geometry

@@ -298,7 +298,7 @@ lemma trace_eq_zero_of_skew_dual
         = -LinearMap.trace ℝ V (sharp ∘ₗ F.dualMap ∘ₗ flat) := htr_eq
       _ = -LinearMap.trace ℝ (Module.Dual ℝ V) F.dualMap := by rw [htr_cyc]
       _ = -LinearMap.trace ℝ V F := by rw [htr_dualMap]
-  linarith
+  linarith only [hself_neg]
 
 section MetricSkewSection
 
@@ -608,8 +608,7 @@ theorem riemannSec_metric_skew
       (covApply cov X (covApply cov Y W) x - covApply cov Y (covApply cov X W) x) -
         covApply cov (VectorField.mlieBracket I X Y) W x from rfl,
       map_sub]
-  rw [h1, h2]
-  linarith
+  rw [h1, h2, sub_add_sub_comm, hkey, sub_self]
 
 end MetricSkewSection
 
@@ -730,8 +729,7 @@ private lemma riemannOpEndo_trace_eq_zero
   intro Z W
   change g.inner x (riemannOp (LeviCivita (I := I) g) x v w Z) W =
     -g.inner x Z (riemannOp (LeviCivita (I := I) g) x v w W)
-  have hskew := riemannOp_metric_skew (I := I) g x v w Z W
-  linarith
+  exact add_eq_zero_iff_eq_neg.mp (riemannOp_metric_skew (I := I) g x v w Z W)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -866,7 +864,7 @@ theorem ricciTensor_symm
   rw [show LinearMap.trace ℝ (TangentSpace I x) (-riemannOpEndo (I := I) g x v w) =
       -LinearMap.trace ℝ (TangentSpace I x) (riemannOpEndo (I := I) g x v w) from map_neg _ _,
       riemannOpEndo_trace_eq_zero g x v w] at htr_diff
-  linarith
+  simpa only [neg_zero, sub_eq_zero] using htr_diff
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1290,7 +1288,7 @@ private lemma riemann4_swap34 (g : SmoothRiemannianMetric I M) (x : M)
       g.inner x (riemannOp (LeviCivita (I := I) g) x a b d) c :=
     g.symm x c (riemannOp (LeviCivita (I := I) g) x a b d)
   rw [hsymm] at hskew
-  linarith
+  exact add_eq_zero_iff_eq_neg.mp hskew
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1334,19 +1332,19 @@ private lemma riemann4_pair_symm (g : SmoothRiemannianMetric I M) (x : M)
   have b2 := riemann4_bianchi (I := I) g x c b d a
   have b3 := riemann4_bianchi (I := I) g x b d a c
   have b4 := riemann4_bianchi (I := I) g x d a c b
-  have a1_cbad := riemann4_swap12 (I := I) g x c b a d
-  have a1_bacd := riemann4_swap12 (I := I) g x b a c d
-  have a1_cbda := riemann4_swap12 (I := I) g x c b d a
-  have a1_dcba := riemann4_swap12 (I := I) g x d c b a
-  have a1_dabc := riemann4_swap12 (I := I) g x d a b c
-  have a1_dacb := riemann4_swap12 (I := I) g x d a c b
-  have a2_bcda := riemann4_swap34 (I := I) g x b c d a
-  have a2_bdca := riemann4_swap34 (I := I) g x b d c a
-  have a2_cdba := riemann4_swap34 (I := I) g x c d b a
-  have a2_abdc := riemann4_swap34 (I := I) g x a b d c
-  have a2_adcb := riemann4_swap34 (I := I) g x a d c b
-  have a2_acdb := riemann4_swap34 (I := I) g x a c d b
-  linarith
+  rw [riemann4_swap12 (I := I) g x c b a d,
+    riemann4_swap12 (I := I) g x b a c d] at b1
+  rw [riemann4_swap12 (I := I) g x c b d a,
+    riemann4_swap34 (I := I) g x b c d a,
+    riemann4_swap34 (I := I) g x b d c a,
+    riemann4_swap12 (I := I) g x d c b a,
+    riemann4_swap34 (I := I) g x c d b a] at b2
+  rw [riemann4_swap12 (I := I) g x d a b c,
+    riemann4_swap34 (I := I) g x a b d c] at b3
+  rw [riemann4_swap12 (I := I) g x d a c b,
+    riemann4_swap34 (I := I) g x a d c b,
+    riemann4_swap34 (I := I) g x a c d b] at b4
+  linarith only [b1, b2, b3, b4]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1374,7 +1372,7 @@ theorem riemannOp_diag_symm
       simp
     _ = g.inner x X (riemannOp (LeviCivita (I := I) g) x Y v v) := by
       have hskew := riemannOp_metric_skew (I := I) g x Y v X v
-      linarith
+      rw [add_eq_zero_iff_eq_neg.mp hskew, neg_neg]
 
 end PairSymmetry
 

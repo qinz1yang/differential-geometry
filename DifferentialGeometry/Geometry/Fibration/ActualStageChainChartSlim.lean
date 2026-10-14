@@ -215,9 +215,9 @@ theorem cgp06_slim_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (hη : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord q| ≤ 8 * 10 ^ 5 * Δ) :
     ∀ v ∈ C.plane 2 x, ‖v‖ ≤ 2 * gafGraphOmega_BAS *
       ‖axisCoordCLM_BAS (gafSlimVector P.toLocalChartFamily P.zero j v)‖ :=
-  Exists.elim (R.slim j) fun sgn h1 => Exists.elim h1 fun cc h2 => Exists.elim h2 fun zsgn h3 =>
-    Exists.elim h3 fun zc h4 =>
-      C.cgp06_slim_of_graph_BASP R j sgn cc zsgn zc h4.1 h4.2.1 h4.2.2 hx hq hqj hη
+  by
+    obtain ⟨sgn, cc, zsgn, zc, hsgn, hzsgn, hcl⟩ := R.slim j
+    exact C.cgp06_slim_of_graph_BASP R j sgn cc zsgn zc hsgn hzsgn hcl hx hq hqj hη
 
 /-- **CGP03's slim section, extended to `ℝ`** (`exists_ball_extension_BAS`): continuous on
 `B(0, 23·10⁵Δ/4)`, there `η_j(s b) = b`, `s b ∈ B(c_j, 10⁶Δρ_j)`, `ζ_j(s b) = 1`,
@@ -675,10 +675,11 @@ theorem cgp07_slim_of_graph_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ 
           IsCompact (C.slimPatch_BAS j ∩
             ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j)) ⁻¹'
               K) :=
-  Exists.elim (C.slot_two_active_BASP j) fun O hO =>
-    Exists.elim (C.slim_section_BASP j) fun secE hs => by
-      rw [C.slimPatch_eq_of_active_BASP j hO]
-      exact C.cgp07_slim_core_BASP R j sgn cc zsgn zc hsgn hzsgn hcl hO secE hs.1 hs.2
+  by
+    obtain ⟨O, hO⟩ := C.slot_two_active_BASP j
+    obtain ⟨secE, hsecC, hsec⟩ := C.slim_section_BASP j
+    exact (C.slimPatch_eq_of_active_BASP j hO).symm ▸
+      C.cgp07_slim_core_BASP R j sgn cc zsgn zc hsgn hzsgn hcl hO secE hsecC hsec
 
 /-- **CGP07 on the chain, slim stage** (frozen statement; `cgp07_one_sheet_BPRE` instantiated):
 the retained coordinate `R_j⁻¹u_j` is a bijection of the slim patch `V_j⁰` onto `B(0, 5.5·10⁵Δ)`;
@@ -702,9 +703,9 @@ theorem cgp07_slim_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
           IsCompact (C.slimPatch_BAS j ∩
             ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j)) ⁻¹'
               K) :=
-  Exists.elim (R.slim j) fun sgn h1 => Exists.elim h1 fun cc h2 => Exists.elim h2 fun zsgn h3 =>
-    Exists.elim h3 fun zc h4 =>
-      C.cgp07_slim_of_graph_BASP R j sgn cc zsgn zc h4.1 h4.2.1 h4.2.2
+  by
+    obtain ⟨sgn, cc, zsgn, zc, hsgn, hzsgn, hcl⟩ := R.slim j
+    exact C.cgp07_slim_of_graph_BASP R j sgn cc zsgn zc hsgn hzsgn hcl
 
 end Gaf02Chain
 

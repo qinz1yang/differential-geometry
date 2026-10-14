@@ -113,9 +113,8 @@ theorem exists_uniform_parabolically_controlled_incoming_ball_or_recent_cap
     apply hball H first last hle G L x hQ hinit hr hcompact hq hqQ
       hbound hfinal hpinch hpinchFinal _ htraces hc hbudget hradius
     intro y hy
-    have := hscalar y hy
     have hQpos : 0 < Q := zero_lt_one.trans_le hQ
-    linarith
+    linarith only [hscalar y hy, hQpos]
   · obtain ⟨y, hy, j, hf, hl, A, b, z, hrest⟩ := hcapbirth
     exact Or.inr ⟨y, hy, j, hf, hl, A, b, z, hrest⟩
 
@@ -202,18 +201,22 @@ theorem exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm
   have hQ : 1 ≤ Q := by
     dsimp [Q]
     apply (le_div_iff₀ hr2).mpr
-    nlinarith
+    nlinarith only [hr, hr1]
   have hroot : Real.sqrt Q = 4 / r := by
     dsimp [Q]
     rw [Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 16), Real.sqrt_sq hr.le]
     norm_num
-  have hrad : α / Real.sqrt Q = α * r / 4 := by rw [hroot]; field_simp
-  have hradius : α / Real.sqrt Q < r / 2 := by rw [hrad]; nlinarith
+  have hrad : α / Real.sqrt Q = α * r / 4 := by
+    rw [hroot]
+    exact div_div_eq_mul_div α 4 r
+  have hradius : α / Real.sqrt Q < r / 2 := by
+    rw [hrad]
+    nlinarith only [hα1, hr]
   have hscalar : ∀ y ∈ riemannianClosedBallOf L.metric x (r / 2),
       metricScalarAt L.metric y ≤ (3 / 2 : ℝ) * Q := by
     intro y hy
     have hyball : y ∈ riemannianBallOf L.metric x r :=
-      hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith))
+      hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr]))
     have hs := scalar_abs_le_div_sq_of_rm_bound L.metric y hr.ne' (hRm y hyball)
     have hsc : metricScalarAt L.metric y ≤ 9 / r ^ 2 := by
       apply (le_abs_self _).trans
@@ -339,7 +342,7 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
       exact hy
     have hsmall : α * Real.sqrt (4 : ℝ) ≤ 1 := by
       norm_num
-      nlinarith
+      nlinarith only [hα, hαθ, hθsmall]
     have hv := hvolume H j last hl s G L hinit parameters records b
       (hcanonical j hf hl b) hmargin hm haccuracy q a₀ hq (hscalePremises j hf hl b).1
       (hscalePremises j hf hl b).2 hfixed hlower
@@ -347,7 +350,9 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
       (fun k hk hkl => hderiv k ((hf.trans j.castSucc_lt_succ.le).trans hk) hkl)
       hfinal (hage.le.trans hηθ) z y A hbirth Q 4 2 hQ hscale.le (by norm_num) x hnear
       (by linarith [hreserve]) α hα hsmall
-    have hrad : α / Real.sqrt Q = α * r / 4 := by rw [hroot]; field_simp
+    have hrad : α / Real.sqrt Q = α * r / 4 := by
+      rw [hroot]
+      exact div_div_eq_mul_div α 4 r
     simpa only [hrad] using hv
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

@@ -1319,11 +1319,11 @@ theorem a12EnhancedFull_of_slots_v8_hi_P6HI (P : OrientedThreeStage.{u}) (g : P.
   obtain ⟨Cbirth, hCb, h⟩ := a12EnhancedFull_of_slots_v8_P6HV7 P g
   refine ⟨Cbirth, hCb, fun C => ?_⟩
   obtain ⟨Rmod, mmod, εX, hεX, h'⟩ := h C
-  refine ⟨Rmod, mmod, εX, hεX, fun hX hCE => ?_⟩
-  intro hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8 hgapJF
-      hgapJF8 hstaySlot hdistLA hS14
-  exact h' hX hCE hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8
-      hgapJF hgapJF8 (hinit_slot_P6HI P g εP6) (hrecT_slot_P6HI P g εP6) hstaySlot hdistLA hS14
+  exact ⟨Rmod, mmod, εX, hεX,
+    fun hX hCE hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8
+      hgapJF hgapJF8 hstaySlot hdistLA hS14 =>
+      h' hX hCE hkerJx hkerJ hkerFx hkerF8 εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hCg4 hgapJ hgapJ8
+        hgapJF hgapJF8 (hinit_slot_P6HI P g εP6) (hrecT_slot_P6HI P g εP6) hstaySlot hdistLA hS14⟩
 
 /-- consumer（v7）：A12′ v7 的 `hinit` / `hrecT` 两槽由本文件付。 -/
 example (P : OrientedThreeStage.{u}) (g : P.Metric) : True := by

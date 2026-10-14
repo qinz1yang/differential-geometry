@@ -508,30 +508,37 @@ theorem eventually_nonempty_localPacketsOn_closed_BDRY2
           ρ p < 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
         Nonempty (LocalPacketsOn (X i) (g i) (hmetric i) ρ hρpos Λ β Δ σs K
           σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V univ univ) := by
-  obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartPackets hσs hσs1 K hK A hA
-  refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
-    hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
-    hssmall hsb' hss' hb'd hs'd hb'e hs'e
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
-  refine ⟨w₀, hw₀, fun w hw hww hwc b hb hbs hbc hbb₁ hsource => ?_⟩
-  obtain ⟨b₀, hb₀, h⟩ := h w hw hww hwc b hb hbs hbc hbb₁ hsource
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
-  obtain ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5, h⟩ := h β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
-  refine ⟨εr, δ', Λ5, hεr, hεr4, hδ', hΛ5,
-    fun T hT hTΛ e he he1 Lmax hLmax X _ _ _ _ g hmetric α hα hstand hder hor => ?_⟩
-  obtain ⟨V, hTV, δ, hδ0, hδδ', h⟩ :=
-    h T hT hTΛ e he he1 Lmax hLmax X g hmetric α hα hstand hder hor
-  refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
-  filter_upwards [h] with i hi
-  obtain ⟨ρ, hρpos, hρb, ⟨P⟩⟩ := hi
-  exact ⟨ρ, hρpos, hρb, ⟨LocalPacketsOn.ofClosed P⟩⟩
+  exact (eventually_nonempty_localChartPackets hσs hσs1 K hK A hA).elim fun a₂ ha₂ =>
+    ⟨a₂, ha₂.1, fun γ hγ hγ1 =>
+      (ha₂.2 γ hγ hγ1).elim fun β₀ hβ₀ =>
+      ⟨β₀, hβ₀.1, hβ₀.2.1, fun βc γc hβc hβγ hγc hγc1 =>
+        (hβ₀.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ hσ₀ =>
+        hσ₀.2.elim fun Δ₀ hΔ₀ =>
+        ⟨σ₀, hσ₀.1, Δ₀, hΔ₀.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ =>
+          (hΔ₀.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ hτ₀ =>
+          hτ₀.2.elim fun bc₀ hbc₀ =>
+          ⟨τ₀, hτ₀.1, bc₀, hbc₀.1,
+            fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+              hssmall hsb' hss' hb'd hs'd hb'e hs'e =>
+            (hbc₀.2 σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+              hssmall hsb' hss' hb'd hs'd hb'e hs'e).elim fun a₀ h =>
+            h.elim fun b₁ hb₁ =>
+            ⟨a₀, b₁, hb₁.1, hb₁.2.1, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend =>
+              (hb₁.2.2 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend).elim fun w₀ hw₀ =>
+              ⟨w₀, hw₀.1, fun w hw hww hwc b hb hbs hbc hbb₁ hsource =>
+                (hw₀.2 w hw hww hwc b hb hbs hbc hbb₁ hsource).elim fun b₀ hb₀ =>
+                ⟨b₀, hb₀.1, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone =>
+                  (hb₀.2 β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone).elim fun εr h =>
+                  h.elim fun δ' h =>
+                  h.elim fun Λ5 hΛ5 =>
+                  ⟨εr, δ', Λ5, hΛ5.1, hΛ5.2.1, hΛ5.2.2.1, hΛ5.2.2.2.1,
+                    fun T hT hTΛ e he he1 Lmax hLmax X _ _ _ _ g hmetric α hα hstand hder hor =>
+                    (hΛ5.2.2.2.2 T hT hTΛ e he he1 Lmax hLmax X g hmetric α hα hstand hder hor).elim
+                      fun V hV =>
+                    hV.2.elim fun δ hδ =>
+                    ⟨V, hV.1, δ, hδ.1, hδ.2.1, hδ.2.2.mono fun i hi =>
+                      hi.elim fun ρ hi =>
+                      hi.elim fun hρpos hi =>
+                      ⟨ρ, hρpos, hi.1, hi.2.map LocalPacketsOn.ofClosed⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -223,7 +223,7 @@ theorem RetainedCoreHistory.slice_scalar_bound_of_not_capWindowPoint_window_loca
   · intro K hfin GF hGF p T₀ records hcan hR hord hacc hpinch hpinchF v hv1 hv2 w q ρ hT₀ hq hqC hΛR
       hΛt hΛρ U hU hW
       hslabs hder hgrad hnc hnot
-    subst hGF
+    cases hGF
     refine hmain (K.prefixAt (Fin.last K.eventCount)) (K.prefixAt_time_last _) ((K.finalSlab
       hfin).restrictIncoming le_rfl hfin le_rfl)
       (K.final_initial hfin) hv1 hv2 w q ρ hq hqC hΛR hΛt
@@ -503,14 +503,14 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK
   have hDpos : 0 < Dcap := StandardCap.transitionEnd_pos.trans hD
   have hDD₂ : Dcap < Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1) := by
     have : 0 ≤ 2 * Dd * Lc * Real.sqrt (2 * A) := by positivity
-    linarith
+    exact (lt_add_one Dcap).trans_le (le_add_of_nonneg_right (add_nonneg this zero_le_one))
   obtain ⟨Rr, -, m₀, -, ζ₁, δ₀, hζ₁, hδ₀, hcap, hcapF⟩ :=
     hCWP Dcap (Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1)) η₃ hDpos hDD₂ hη₃
-  refine ⟨Q, Dcap, Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1), by linarith, le_rfl, Λ, Rad,
+  refine ⟨Q, Dcap, Dcap + 1 + (2 * Dd * Lc * Real.sqrt (2 * A) + 1), zero_le_one.trans hQ, le_rfl, Λ, Rad,
     Bw, max Rr Rrad, min ζ₀ ζ₁, δ₀, max m₀ 2, hΛ, hBw, lt_min hζ₀ hζ₁, hδ₀, ?_, ?_⟩
   · intro K p T₀ records hcan hRad hord hacc hpinch pF recordsF δb hdelta hδ qcan a₀ hq0 hHI hlow
       hbirth j hslab v hv1 hv2 hder Rn ρ hRn hΛRn hΛv hΛρ hT₀ k hk z sk sj hs d1 hzd zj hzj hU
-    subst hk
+    cases hk
     obtain rfl := eq_of_heq hs
     obtain rfl := eq_of_heq hzj
     have hv0 : 0 ≤ v := (K.toHistory.time_nonneg _).trans hv1.le
@@ -530,9 +530,9 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK
         by_contra hneg
         have : ρ * Real.sqrt Rn ≤ 0 :=
           mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) (Real.sqrt_nonneg _)
-        linarith
+        exact (not_lt_of_ge this) (zero_lt_one.trans_le (hΛ.trans hΛρ))
       have hT₀w : T₀ ≤ v - Bw / (K.toHistory.event j).incoming.flow.scalar v w :=
-        hT₀.trans (by linarith [div_le_div_of_nonneg_left hBw.le hRn hRw2])
+        hT₀.trans (sub_le_sub_left (div_le_div_of_nonneg_left hBw.le hRn hRw2) v)
       exact hmain K j T₀ records hcan ((le_max_right _ _).trans hRad) ((le_max_right _ _).trans
         hord)
         (hacc.trans (min_le_left _ _)) hpinch v hv1 hv2 w (Cg * Rn) ρ
@@ -547,8 +547,8 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK
   · intro K p T₀ records hcan hRad hord hacc hpinch pF recordsF δb hdelta hδ qcan a₀ hq0 hHI hlow
       hbirth hfin GF hGF hpinchF hslab v hv1 hv2 hder Rn ρ hRn hΛRn hΛv hΛρ hT₀ k hk z sk sj hs
         d1 hzd zj hzj hU
-    subst hGF
-    subst hk
+    cases hGF
+    cases hk
     obtain rfl := eq_of_heq hs
     obtain rfl := eq_of_heq hzj
     have hv0 : 0 ≤ v := (K.toHistory.time_nonneg _).trans hv1.le
@@ -571,10 +571,10 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_bothG_P6HK
         by_contra hneg
         have : ρ * Real.sqrt Rn ≤ 0 :=
           mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) (Real.sqrt_nonneg _)
-        linarith
+        exact (not_lt_of_ge this) (zero_lt_one.trans_le (hΛ.trans hΛρ))
       have hT₀w : T₀ ≤ v - Bw / ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar
         v w :=
-        hT₀.trans (by linarith [div_le_div_of_nonneg_left hBw.le hRn hRw2])
+        hT₀.trans (sub_le_sub_left (div_le_div_of_nonneg_left hBw.le hRn hRw2) v)
       exact hmainF K hfin _ rfl T₀ records hcan ((le_max_right _ _).trans hRad) ((le_max_right _
         _).trans hord)
         (hacc.trans (min_le_left _ _)) hpinch hpinchF v hv1 hv2 w (Cg * Rn) ρ

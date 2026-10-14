@@ -207,7 +207,8 @@ def edgeParentOfRim_BAUGD
 (on every chain, in particular on the empty-family chain). -/
 theorem nonempty_edgeParent_empty_BAUGD :
     Nonempty (BoundaryEdgeParent_BIFc C.toChain (fun _ => ∅) (fun _ => ∅)) :=
-  ⟨C.edgeParentOfRim_BAUGD _ _ ∅ isOpen_empty (by simp) (by simp) (by simp) (by simp)⟩
+  ⟨C.edgeParentOfRim_BAUGD _ _ ∅ isOpen_empty (Set.empty_inter _).symm
+    (Set.empty_subset _) (fun _ hp => hp.elim) (fun _ hp _ => hp.elim)⟩
 
 end BoundaryGaf02ChainE
 

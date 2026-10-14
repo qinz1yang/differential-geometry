@@ -59,6 +59,48 @@ theorem relInt_subset_OCL {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K : Set
   rintro _ ⟨b, hb, rfl⟩
   exact interior_subset (s := Subtype.val ⁻¹' K) hb
 
+
+private theorem regular_image_from_frontier_OCL {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] {Bs : Set Y} {D : Set Y}
+    {P : Set X} {f : X → Y} (hf : Continuous f) (hP : P = f ⁻¹' D)
+    (hcl : closure (interior P) = P) (himg : f '' P = D)
+    (hfr : frontier P = f ⁻¹' (D \ Subtype.val '' interior
+      (Subtype.val ⁻¹' D : Set Bs))) :
+    D ⊆ closure (Subtype.val '' interior (Subtype.val ⁻¹' D : Set Bs)) := by
+  intro y hy
+  rw [← himg] at hy
+  obtain ⟨p, hp, rfl⟩ := hy
+  rw [← hcl] at hp
+  refine closure_mono ?_ (image_closure_subset_closure_image hf (mem_image_of_mem _ hp))
+  rintro _ ⟨q, hq, rfl⟩
+  have hqP := interior_subset hq
+  rw [hP] at hqP
+  by_contra hn
+  have hqf : q ∈ frontier P := hfr.symm ▸ ⟨hqP, hn⟩
+  exact disjoint_left.mp disjoint_interior_frontier hq hqf
+
+private theorem relInt_inter_boundary_OCL {Y : Type*} [TopologicalSpace Y]
+    {Bs K C F : Set Y} (hFC : F ⊆ C)
+    (hbd : C \ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs) = F)
+    (hKs : F ⊆ Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs)) :
+    (K ∩ C) \ Subtype.val '' interior (Subtype.val ⁻¹' (K ∩ C) : Set Bs) =
+      ((K \ Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs)) ∩
+        Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs)) ∪
+      (Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ∩ F) := by
+  rw [relInt_inter_OCL]
+  ext y
+  constructor
+  · rintro ⟨⟨hyK, hyC⟩, hn⟩
+    by_cases hyiC : y ∈ Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs)
+    · exact Or.inl ⟨⟨hyK, fun hyiK => hn ⟨hyiK, hyiC⟩⟩, hyiC⟩
+    · have hyF : y ∈ F := hbd ▸ ⟨hyC, hyiC⟩
+      exact Or.inr ⟨hKs hyF, hyF⟩
+  · rintro (⟨⟨hyK, hyniK⟩, hyiC⟩ | ⟨hyiK, hyF⟩)
+    · exact ⟨⟨hyK, relInt_subset_OCL _ hyiC⟩, fun h => hyniK h.1⟩
+    · refine ⟨⟨relInt_subset_OCL _ hyiK, hFC hyF⟩, fun h => ?_⟩
+      exact (show y ∈ C \ Subtype.val '' interior
+        (Subtype.val ⁻¹' C : Set Bs) from hbd.symm ▸ hyF).2 h.2
+
 namespace ClosedChainEZRowsSource_RGC
 
 variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
@@ -83,28 +125,8 @@ theorem goodCut_D₃_reg_OCL :
     (S.goodCut_OCL B hT hεr).D₃.carrier ⊆ closure (Subtype.val '' interior
       (Subtype.val ⁻¹' (S.goodCut_OCL B hT hεr).D₃.carrier : Set S.chain.slimBs_ZSP35)) := by
   have h := (S.chain.zsp0405_row_ZSP35 hεr).choose_spec.choose_spec
-  have hSD := h.2.2.2.1
-  have hcl := h.2.2.2.2.2.2.1
-  have himg := h.2.2.2.2.2.2.2.1
-  have hfr := h.2.2.2.2.2.2.2.2.2.2.1
-  change (S.chain.slimD₃_OCL hεr).carrier ⊆ closure (Subtype.val '' interior
-    (Subtype.val ⁻¹' (S.chain.slimD₃_OCL hεr).carrier : Set S.chain.slimBs_ZSP35))
-  intro y hy
-  change y ∈ (S.chain.zsp0405_row_ZSP35 hεr).choose_spec.choose.carrier at hy
-  rw [← himg] at hy
-  obtain ⟨p, hp, rfl⟩ := hy
-  rw [← hcl] at hp
-  refine closure_mono ?_ (image_closure_subset_closure_image S.continuous_slimMap_OCL
-    (mem_image_of_mem _ hp))
-  rintro _ ⟨q, hq, rfl⟩
-  have hqS := interior_subset hq
-  rw [hSD] at hqS
-  by_contra hn
-  have hqf : q ∈ frontier (S.chain.slimPiece_ZSP35
-      (S.chain.zsp0405_row_ZSP35 hεr).choose.carrier) := by
-    rw [hfr]
-    exact ⟨hqS, hn⟩
-  exact disjoint_left.mp disjoint_interior_frontier hq hqf
+  exact regular_image_from_frontier_OCL S.continuous_slimMap_OCL
+    h.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2.1
 
 /-- **The relative boundary of `D₃` of `D_R`**:
 `D₃ \ relint D₃ = (∂K₃ ∩ int C₃) ∪ (int K₃ ∩ F₃)`. -/
@@ -118,24 +140,12 @@ theorem goodCut_D₃_bdry_OCL :
         (Subtype.val '' interior
             (Subtype.val ⁻¹' (S.goodCut_OCL B hT hεr).K₃.carrier : Set S.chain.slimBs_ZSP35) ∩
           S.chain.slimFacePoints_ZSP35) := by
-  obtain ⟨hFC, hbd⟩ := S.chain.zsp03_slim_boundary_eq_ZSP35 hεr
-  have hKs := (S.goodCut_OCL B hT hεr).K₃_req
-  rw [(S.goodCut_OCL B hT hεr).D₃_eq, relInt_inter_OCL]
-  ext y
-  constructor
-  · rintro ⟨⟨hyK, hyC⟩, hn⟩
-    by_cases hyiC : y ∈ Subtype.val '' interior
-        (Subtype.val ⁻¹' S.chain.slimC3_ZSP35 : Set S.chain.slimBs_ZSP35)
-    · exact Or.inl ⟨⟨hyK, fun hyiK => hn ⟨hyiK, hyiC⟩⟩, hyiC⟩
-    · have hyF : y ∈ S.chain.slimFacePoints_ZSP35 := by
-        rw [← hbd]
-        exact ⟨hyC, hyiC⟩
-      exact Or.inr ⟨hKs (Or.inr hyF), hyF⟩
-  · rintro (⟨⟨hyK, hyniK⟩, hyiC⟩ | ⟨hyiK, hyF⟩)
-    · exact ⟨⟨hyK, relInt_subset_OCL _ hyiC⟩, fun h => hyniK h.1⟩
-    · refine ⟨⟨relInt_subset_OCL _ hyiK, hFC hyF⟩, fun h => ?_⟩
-      rw [← hbd] at hyF
-      exact hyF.2 h.2
+  have h := S.chain.zsp03_slim_boundary_eq_ZSP35 hεr
+  exact (congrArg (fun D => D \ Subtype.val '' interior
+      (Subtype.val ⁻¹' D : Set S.chain.slimBs_ZSP35))
+      (S.goodCut_OCL B hT hεr).D₃_eq).trans
+    (relInt_inter_boundary_OCL h.1 h.2
+      (fun _ hy => (S.goodCut_OCL B hT hεr).K₃_req (Or.inr hy)))
 
 /-- **The whole low part of the fibre through a point of `M^edge` lies in `M₂`** (EDP04's whole
 disk is connected; S-EDP-FDC3's E1 face saturation `edgeDisk_face_saturated_EFE`). -/

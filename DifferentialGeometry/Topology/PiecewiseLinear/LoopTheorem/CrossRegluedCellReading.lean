@@ -205,6 +205,60 @@ theorem nonempty_plCrossSeamReading_comp_crossQuarterTurn {M : Type u} [Topologi
   · rw [crossSeamPage_comp_crossQuarterTurn]
     exact h3
 
+private theorem nonempty_plCrossSeamReading_of_adjacent_pages
+    {M : Type u} [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {chart : (ℝ × ℝ) × ℝ → M}
+    (hPL : PLSeamTubeChart M chart) (hchart : ContinuousOn chart spliceCylinder)
+    (hinjc : InjOn chart spliceCylinder) {G : SingularTwoCell M}
+    {J₁ J₂ : Set (EuclideanSpace ℝ (Fin 2))}
+    (hJ : G.domain ∩ ⇑G ⁻¹' (chart '' spliceCore) = J₁ ∪ J₂)
+    (hJ₁ : IsClosed J₁) (hJ₂ : IsClosed J₂) (hJJ : Disjoint J₁ J₂)
+    (hinj₁ : InjOn (⇑G) J₁) (hinj₂ : InjOn (⇑G) J₂)
+    (hsurj₁ : chart '' spliceCore ⊆ ⇑G '' J₁) (hsurj₂ : chart '' spliceCore ⊆ ⇑G '' J₂)
+    (huniq : ∀ x ∈ G.domain, ∀ y ∈ G.domain, G x = G y →
+      G x ∈ chart '' (crossingFigure \ spliceCore) → x = y)
+    (himage : ∀ x ∈ G.domain, G x ∈ chart '' spliceCylinder → G x ∈ chart '' crossingFigure)
+    (hsurj : chart '' crossingFigure ⊆ ⇑G '' G.domain) {BdM : Set M}
+    (htube : chart '' spliceCylinder ∩ BdM = chart '' spliceEndDisks)
+    (hfront : ∀ x ∈ frontier G.domain, G x ∈ BdM)
+    (hbd : ∀ x ∈ G.domain, G x ∈ BdM → G x ∈ chart '' (crossingFigure \ spliceCore) →
+      x ∈ frontier G.domain)
+    {k α γ : Fin 4} (hα : α = k ∨ α = k + 2) (hγ : γ = k + 1 ∨ γ = k + 3)
+    (h₁α : J₁ ⊆ crossSeamPage chart G G.domain α)
+    (h₁γ : J₁ ⊆ crossSeamPage chart G G.domain γ)
+    (h₂α : J₂ ⊆ crossSeamPage chart G G.domain (α + 2))
+    (h₂γ : J₂ ⊆ crossSeamPage chart G G.domain (γ + 2)) :
+    Nonempty (PLCrossSeamReading chart G) ∨
+      Nonempty (PLCrossSeamReading (chart ∘ crossQuarterTurn) G) := by
+  have hJ' : G.domain ∩ ⇑G ⁻¹' (chart '' spliceCore) = J₂ ∪ J₁ := by
+    rw [hJ, union_comm]
+  have hcases : ∀ k α γ : Fin 4, (α = k ∨ α = k + 2) → (γ = k + 1 ∨ γ = k + 3) →
+      (α = 0 ∧ γ = 3) ∨ (α = 3 ∧ γ = 0) ∨ (α = 1 ∧ γ = 2) ∨ (α = 2 ∧ γ = 1) ∨
+        (α = 0 ∧ γ = 1) ∨ (α = 1 ∧ γ = 0) ∨ (α = 2 ∧ γ = 3) ∨ (α = 3 ∧ γ = 2) := by decide
+  rcases hcases k α γ hα hγ with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hPL hchart hinjc hJ hJ₁ hJ₂ hJJ
+      hinj₁ hinj₂ hsurj₁ hsurj₂ huniq himage hsurj htube hfront hbd h₁α h₁γ h₂γ h₂α)
+  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hPL hchart hinjc hJ hJ₁ hJ₂ hJJ
+      hinj₁ hinj₂ hsurj₁ hsurj₂ huniq himage hsurj htube hfront hbd h₁γ h₁α h₂α h₂γ)
+  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hPL hchart hinjc hJ' hJ₂ hJ₁
+      hJJ.symm hinj₂ hinj₁ hsurj₂ hsurj₁ huniq himage hsurj htube hfront hbd h₂γ h₂α h₁α
+      h₁γ)
+  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hPL hchart hinjc hJ' hJ₂ hJ₁
+      hJJ.symm hinj₂ hinj₁ hsurj₂ hsurj₁ huniq himage hsurj htube hfront hbd h₂α h₂γ h₁γ
+      h₁α)
+  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hPL hchart hinjc hJ hJ₁ hJ₂
+      hJJ hinj₁ hinj₂ hsurj₁ hsurj₂ huniq himage hsurj htube hfront hbd h₁γ h₁α h₂α h₂γ)
+  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hPL hchart hinjc hJ hJ₁ hJ₂
+      hJJ hinj₁ hinj₂ hsurj₁ hsurj₂ huniq himage hsurj htube hfront hbd h₁α h₁γ h₂γ h₂α)
+  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hPL hchart hinjc hJ' hJ₂
+      hJ₁ hJJ.symm hinj₂ hinj₁ hsurj₂ hsurj₁ huniq himage hsurj htube hfront hbd h₂γ h₂α
+      h₁α h₁γ)
+  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hPL hchart hinjc hJ' hJ₂
+      hJ₁ hJJ.symm hinj₂ hinj₁ hsurj₂ hsurj₁ huniq himage hsurj htube hfront hbd h₂α h₂γ
+      h₁γ h₁α)
+
+
 theorem exists_plCrossSeamReading_of_isCrossRegluedCell
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
     {D : SingularTwoCell M} {BdM B U : Set M} {hD : NormalSingularCellData D BdM B}
@@ -800,32 +854,8 @@ theorem exists_plCrossSeamReading_of_isCrossRegluedCell
         by rw [e22]; exact hG3 k hAk hk, by rw [e12]; exact hG2 (k + 3) hk3⟩
     · exact ⟨k + 2, k + 3, Or.inr rfl, Or.inr rfl, hG1 (k + 2) hk2, hG4 (k + 3) hCk3 hk3,
         by rw [e22]; exact hG3 k hAk hk, by rw [e32]; exact hG2 (k + 1) hk1⟩
-  have hJG' : G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCore) = (P' ∩ Q') ∪ (P' ∩ h ⁻¹' (P ∩ Q)) := by
-    rw [hJG, union_comm]
-  have hcases : ∀ k α γ : Fin 4, (α = k ∨ α = k + 2) → (γ = k + 1 ∨ γ = k + 3) →
-      (α = 0 ∧ γ = 3) ∨ (α = 3 ∧ γ = 0) ∨ (α = 1 ∧ γ = 2) ∨ (α = 2 ∧ γ = 1) ∨
-        (α = 0 ∧ γ = 1) ∨ (α = 1 ∧ γ = 0) ∨ (α = 2 ∧ γ = 3) ∨ (α = 3 ∧ γ = 2) := by decide
-  rcases hcases k α γ hα hγ with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
-      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hchart hcc hci hJG hJFc hJSc hJFS
-      hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hFα hFγ hSγ hSα)
-  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hchart hcc hci hJG hJFc hJSc hJFS
-      hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hFγ hFα hSα hSγ)
-  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hchart hcc hci hJG' hJSc hJFc
-      hJFS.symm hinjS hinjF hsurjS hsurjF huniqG himageG hsurjG htubeBdM hfrontG hbdG hSγ hSα hFα
-      hFγ)
-  · exact Or.inl (nonempty_plCrossSeamReading_of_crossSeamPage hchart hcc hci hJG' hJSc hJFc
-      hJFS.symm hinjS hinjF hsurjS hsurjF huniqG himageG hsurjG htubeBdM hfrontG hbdG hSα hSγ hFγ
-      hFα)
-  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hchart hcc hci hJG hJFc hJSc
-      hJFS hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hFγ hFα hSα hSγ)
-  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hchart hcc hci hJG hJFc hJSc
-      hJFS hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hFα hFγ hSγ hSα)
-  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hchart hcc hci hJG' hJSc
-      hJFc hJFS.symm hinjS hinjF hsurjS hsurjF huniqG himageG hsurjG htubeBdM hfrontG hbdG hSγ hSα
-      hFα hFγ)
-  · exact Or.inr (nonempty_plCrossSeamReading_comp_crossQuarterTurn hchart hcc hci hJG' hJSc
-      hJFc hJFS.symm hinjS hinjF hsurjS hsurjF huniqG himageG hsurjG htubeBdM hfrontG hbdG hSα hSγ
-      hFγ hFα)
+  exact nonempty_plCrossSeamReading_of_adjacent_pages hchart hcc hci hJG hJFc hJSc hJFS
+    hinjF hinjS hsurjF hsurjS huniqG himageG hsurjG htubeBdM hfrontG hbdG hα hγ
+    hFα hFγ hSα hSγ
 
 end DifferentialGeometry.Topology.PiecewiseLinear

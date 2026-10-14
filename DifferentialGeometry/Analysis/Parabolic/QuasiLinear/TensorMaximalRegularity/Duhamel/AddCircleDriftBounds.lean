@@ -18,6 +18,14 @@ private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 variable {ι : Type*} [Fintype ι]
 
+private theorem drift_bound_expand (M D A d : ℝ) :
+    M * (D * A + d) * D = (M * D ^ 2) * A + M * d * D := by
+  ring
+
+private theorem drift_continuous_bound_expand (M C D D₀ A d : ℝ) :
+    M * (C * (D * A + d)) * D₀ = (M * C * D * D₀) * A + M * C * d * D₀ := by
+  ring
+
 theorem norm_parameterDriftOperatorHsPi_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (a : TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :
@@ -39,7 +47,7 @@ theorem norm_parameterDriftOperatorHsPi_le
       apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
       apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
       exact (norm_sub_le (D a) d).trans (add_le_add (D.le_opNorm a) le_rfl)
-    _ = _ := by ring
+    _ = _ := drift_bound_expand ‖m‖ ‖D‖ ‖a‖ ‖d‖
 
 theorem norm_parameterDriftOperatorH0Pi_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -70,7 +78,7 @@ theorem norm_parameterDriftOperatorH0Pi_le
       apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
       apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
       exact (norm_sub_le (D a) d).trans (add_le_add (D.le_opNorm a) le_rfl)
-    _ = _ := by ring
+    _ = _ := drift_continuous_bound_expand ‖m‖ ‖C‖ ‖D‖ ‖D₀‖ ‖a‖ ‖d‖
 
 theorem norm_toLp_parameterDriftOperatorHsPi_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -82,10 +90,11 @@ theorem norm_toLp_parameterDriftOperatorHsPi_le
     ‖h.toLp (fun t => parameterDriftOperatorHsPi (ι := ι) g (a t))‖ ≤
       (‖m‖ * ‖D‖ ^ 2) * ‖a‖ + Real.sqrt T * (‖m‖ * ‖d‖ * ‖D‖) := by
   intro D m d h
-  apply timeL2_norm_le_of_ae_affine_bound _ a (by positivity) (by positivity)
-  filter_upwards [h.coeFn_toLp] with t ht
-  rw [ht]
-  exact norm_parameterDriftOperatorHsPi_le g (a t)
+  apply timeL2_norm_le_of_ae_affine_bound _ a
+    (mul_nonneg (norm_nonneg m) (sq_nonneg ‖D‖))
+    (mul_nonneg (mul_nonneg (norm_nonneg m) (norm_nonneg d)) (norm_nonneg D))
+  exact h.coeFn_toLp.mono fun t ht =>
+    (congrArg norm ht).trans_le (norm_parameterDriftOperatorHsPi_le (ι := ι) g (a t))
 
 theorem norm_toLp_parameterDriftOperatorH0Pi_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -103,9 +112,12 @@ theorem norm_toLp_parameterDriftOperatorH0Pi_le
       (‖m‖ * ‖C‖ * ‖D‖ * ‖D₀‖) * ‖a‖ +
         Real.sqrt T * (‖m‖ * ‖C‖ * ‖d‖ * ‖D₀‖) := by
   intro C Z D D₀ m d h
-  apply timeL2_norm_le_of_ae_affine_bound _ a (by positivity) (by positivity)
-  filter_upwards [h.coeFn_toLp] with t ht
-  rw [ht]
-  exact norm_parameterDriftOperatorH0Pi_le g (a t)
+  apply timeL2_norm_le_of_ae_affine_bound _ a
+    (mul_nonneg (mul_nonneg (mul_nonneg (norm_nonneg m) (norm_nonneg C))
+      (norm_nonneg D)) (norm_nonneg D₀))
+    (mul_nonneg (mul_nonneg (mul_nonneg (norm_nonneg m) (norm_nonneg C))
+      (norm_nonneg d)) (norm_nonneg D₀))
+  exact h.coeFn_toLp.mono fun t ht =>
+    (congrArg norm ht).trans_le (norm_parameterDriftOperatorH0Pi_le (ι := ι) g (a t))
 
 end AddCircle

@@ -304,11 +304,11 @@ theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphC
   have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
     have h := R.later.regScale_L
     unfold closedLongLength at h
-    linarith
+    linarith only [h]
   have hT1600 : 1600 * (1000000 * R.later.excl.Δ) ≤ R.later.split.T₀ := by
     have h := (le_max_left _ _).trans R.later.T₀_ge
     unfold closedLongLength at h
-    linarith
+    linarith only [h]
   have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
   have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_VAL6.trans (by norm_num)).le
   have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_VAL6.trans (by norm_num)).le
@@ -323,10 +323,12 @@ theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphC
     have h := R.later.θ₂_lt
     have hC0 : 1 ≤ D.C 0 := one_le_tcpGraphConst.trans (hC 0)
     have he0 : R.stage.e 0 < 1 / 100 := hrange0.2.2.2.2.2.2.1
-    have hD : 100 ≤ 100 * D.C 0 ^ 2 := by nlinarith
+    have hD : 100 ≤ 100 * D.C 0 ^ 2 := by nlinarith only [hC0]
     calc R.later.circle.θ₂ < R.stage.e 0 / (100 * D.C 0 ^ 2) := h
-      _ < 1 := by rw [div_lt_one (by linarith)]; linarith
-  have hν0 : 0 < R.later.excl.β₃ / 3 := by positivity
+      _ < 1 := by
+        rw [div_lt_one (by linarith only [hD])]
+        linarith only [he0, hD]
+  have hν0 : 0 < R.later.excl.β₃ / 3 := div_pos hβ₃0 three_pos
   have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith only [hβ₃]
   have hν3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by
     rw [R.β_three_VAL6]
@@ -385,12 +387,13 @@ theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphC
     have hσ : 3 * R.later.excl.β₂ <
         Classical.choose (tcp03_zero_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
       lt_of_lt_posOr_dite_VAL4 hc sσ ((lt_div_iff₀' three_pos).mp hσ3)
-    have hθ2 : 0 < R.later.circle.θ₂ ^ 2 / 1000 := by positivity
+    have hθ2 : 0 < R.later.circle.θ₂ ^ 2 / 1000 :=
+      div_pos (sq_pos_of_pos hθ₂0) (by norm_num)
     exact s5.2 P.toLocalChartPacketsZ hΛ0 hΔ1 hLΛ he40 hT1600 hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
       (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc s3.1 hη3).le)
       (lt_of_lt_posOr_dite_VAL4 hc s4.1 hγ3).le
       (R.β_one_VAL6.trans_le (lt_of_lt_posOr_dite_VAL4 hc s5.1 h1η3).le) hζ0
-      (hp hθ2 hζ3).le (hεr.trans (hp (by positivity) hε₀3)).le hΛz
+      (hp hθ2 hζ3).le (hεr.trans (hp (div_pos hθ₂0 (by norm_num)) hε₀3)).le hΛz
       (inv_le_of_dite_le_VAL4 hc hLσ3.le)
   · -- TCP04 at `θ₂`, `ν = β₃/3`
     have hc : 0 < R.later.circle.θ₂ ∧ R.later.circle.θ₂ < 1 ∧ 0 < R.later.excl.β₃ / 3 ∧
@@ -424,10 +427,11 @@ theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphC
     have hσ : 3 * R.later.excl.β₂ <
         Classical.choose (tcp05_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
       lt_of_lt_posOr_dite_VAL4 hc A.1 ((lt_div_iff₀' three_pos).mp hσ5)
-    have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 := by positivity
-    have hθ1 : 0 < Classical.choose E4 / 100 := by positivity
+    have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 :=
+      div_pos (sq_pos_of_pos sθ) (by norm_num)
+    have hθ1 : 0 < Classical.choose E4 / 100 := div_pos sθ (by norm_num)
     exact F.2 P hΛ0 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le (hp hθ2 hqe5).le
-      ((lt_div_iff₀ hΔ0).mp (hp (by positivity) hμ5)).le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
+      ((lt_div_iff₀ hΔ0).mp (hp (div_pos hθ1 hΔ0) hμ5)).le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
       (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc sη hη5).le)
       (lt_of_lt_posOr_dite_VAL4 hc sγ hγ5).le hγc0 (lt_of_lt_posOr_dite_VAL4 hc sγ hγc5).le
       (lt_of_lt_posOr_dite_VAL4 hc sηc hβc5).le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 hb5).le
@@ -463,10 +467,11 @@ theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphC
         hc.2.2.2.1 hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1
         hc.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2) :=
       lt_of_lt_posOr_dite_VAL4 hc A.1 ((lt_div_iff₀' three_pos).mp hσ6)
-    have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 := by positivity
-    have hθ1 : 0 < Classical.choose E4 / 100 := by positivity
+    have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 :=
+      div_pos (sq_pos_of_pos sθ) (by norm_num)
+    have hθ1 : 0 < Classical.choose E4 / 100 := div_pos sθ (by norm_num)
     exact F.2 P hΛ0 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le (hp hθ2 hqe6).le
-      ((lt_div_iff₀ hΔ0).mp (hp (by positivity) hμ6)).le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
+      ((lt_div_iff₀ hΔ0).mp (hp (div_pos hθ1 hΔ0) hμ6)).le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
       (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc sη hη6).le)
       (lt_of_lt_posOr_dite_VAL4 hc sγ hγ6).le hγc0 (lt_of_lt_posOr_dite_VAL4 hc sγ hγc6).le
       (lt_of_lt_posOr_dite_VAL4 hc sηc hβc6).le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 hb6).le

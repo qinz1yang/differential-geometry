@@ -469,19 +469,19 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
   have hδε : 26000 * δ ≤ ε := by
     have hh : δ ≤ ε / 26000 := (min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_left _ _))
-    linarith
+    linarith only [hh]
   have hδsmall : δ ≤ 1 / 156000 := (min_le_right _ _).trans
     ((min_le_right _ _).trans (min_le_right _ _))
-  refine ⟨δ / 4, by positivity, by linarith, ?_⟩
+  refine ⟨δ / 4, by positivity, by linarith only [hδsmall], ?_⟩
   intro C1 C2 hC2
   let C := 2 * C2
   let Λ := 8 * C2 ^ 2 * C
-  have hC : 1 ≤ C := by dsimp [C]; linarith
+  have hC : 1 ≤ C := by dsimp [C]; linarith only [hC2]
   have hΛ : 1 ≤ Λ := by
     dsimp [Λ]
-    have hsq : 1 ≤ C2 ^ 2 := by nlinarith
+    have hsq : 1 ≤ C2 ^ 2 := by nlinarith only [hC2]
     have hp := mul_le_mul hsq hC (by norm_num : (0 : ℝ) ≤ 1) (sq_nonneg C2)
-    nlinarith
+    nlinarith only [hp]
   refine ⟨C, Λ, hC, hΛ, ?_⟩
   intro q hq D hcanonical q' hqq'
   obtain ⟨ρ, hρ, hρle, hmono, hmonoOn, hrecenter, hprotect, hscale, hscaleBound, hregions⟩ :=
@@ -547,7 +547,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
     have hhalf : (1 / 2 : ℝ) ≤ 1 - 4323 * (1 / 156000) := by norm_num
     have hscale := mul_le_mul_of_nonneg_right hhalf N.Q_pos.le
     change metricScalarAt D'.terminal.metric p ≤ 2 * Λ * (P.coreRadius ^ 2)⁻¹
-    nlinarith
+    nlinarith only [hlo, hupper, hscale]
   refine ⟨ρ, hρ, hρle, hmono, hmonoOn, hrecenter, hprotect, P, P.coreRadius_eq, ?_, ?_, ?_, hbase⟩
   · rw [P.coreRadius_eq]
     exact hscale
@@ -558,7 +558,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_base_necks_of_canonical_
       apply inv_anti₀ (sq_pos_of_pos hr)
       have hp := D.parameters.protectedRadius_pos D.endTime hs
       change r ≤ D.parameters.protectedRadius D.endTime at hprotect
-      nlinarith
+      nlinarith only [hprotect, hr, hp]
     have hxA : metricScalarAt D'.terminal.metric x ≤ (P.coreRadius ^ 2)⁻¹ := by
       rw [P.coreRadius_eq]
       exact hx.trans hprotectA
@@ -706,10 +706,10 @@ theorem exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_ca
   have hs : 0 ≤ D.endTime := D.startTime_nonneg.trans D.startTime_lt_endTime.le
   have hcoreInv : ((D.parameters.delta D.endTime * D.parameters.neckRadius D.endTime) ^ 2)⁻¹ ≤
       (originalCoreFloor ^ 2)⁻¹ :=
-    inv_anti₀ (sq_pos_of_pos hcoreFloor) (by nlinarith)
+    inv_anti₀ (sq_pos_of_pos hcoreFloor) (by nlinarith only [hcore, hcoreFloor])
   have hprotectedInv : (D.parameters.protectedRadius D.endTime ^ 2)⁻¹ ≤
       (protectedFloor ^ 2)⁻¹ :=
-    inv_anti₀ (sq_pos_of_pos hprotectedFloor) (by nlinarith)
+    inv_anti₀ (sq_pos_of_pos hprotectedFloor) (by nlinarith only [hprotected, hprotectedFloor])
   have hupperM : (P.coreRadius ^ 2)⁻¹ ≤ M :=
     hupper.trans (max_le_max (max_le_max hcoreInv hprotectedInv) le_rfl)
   have hroot : Real.sqrt M⁻¹ ≤ P.coreRadius := by
@@ -722,7 +722,7 @@ theorem exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_ca
   have hneck : P.coreRadius ≤ ρ D.endTime := by
     have hd := D.parameters.delta_lt_one D.endTime hs
     have hn := hρ D.endTime hs
-    nlinarith [hradius]
+    nlinarith only [hradius, hd, hn]
   exact ⟨ρ, hρ, hρle, hmono, hmonoOn, hrecenter, hprotect, P, hradius,
     hroot, hroot.trans hneck, hscale, hupper, hlow, hbase⟩
 

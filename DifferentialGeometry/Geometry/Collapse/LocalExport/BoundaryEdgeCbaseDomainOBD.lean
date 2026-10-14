@@ -181,7 +181,8 @@ theorem BoundaryStageGeometry74b.mfderiv_faceFun_ne_zero_OBD
     exact hpf
   let x₀ : P.edge.restrictParent P.cut.edgeBaseOpen :=
     ⟨p, P.edge.mem_restrictParent_of hpar (by rw [hproj]; exact c.2)⟩
-  let Pj := P.stageGeometry.edge.restrictProj P.cut.edgeBaseOpen
+  let Pj : P.edge.restrictParent P.cut.edgeBaseOpen → P.cut.edgeBaseOpen :=
+    P.stageGeometry.edge.restrictProj P.cut.edgeBaseOpen
   have hPx : Pj x₀ = c := Subtype.ext hproj
   have hzero : dec.edge.faceFun ℓ (C.stageMap 1 p) = 0 := by rw [hpf]; exact hℓ
   have hreg := dec.edge.regular ℓ p hp hzero
@@ -203,12 +204,12 @@ theorem BoundaryStageGeometry74b.mfderiv_faceFun_ne_zero_OBD
     unfold mvfderiv
     rw [h0]
     ext v
-    simp
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply, map_zero]
   have h1 : mvfderiv W.model ((fun c' : P.cut.edgeBaseOpen =>
       dec.edge.faceFun ℓ (P.ιedge c'.1)) ∘ Pj) x₀ = 0 := by
     rw [hchain, h00]
     ext v
-    simp
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply, map_zero]
   exact hreg (hlhs.symm.trans h1)
 
 /-- **`EdgeCutFacts74.cbase_domain` for the produced stages**: at a frontier point of `C₂` in the

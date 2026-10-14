@@ -179,19 +179,16 @@ theorem exists_plugPhysicalFactorAssembly
       (E.plugCutFactor_port_exclusive h hlin d hs hI heq hc hn hρ hρ1 havρ 1 0 (by decide))
       (zᵢ 0) (zᵢ 1) (fun x y => E.plugCutFactor_cross)
       (E.plugCutFactor_covers h hlin d hs heq hc hn)
-  refine ⟨N, hN, hconn, T1, δ1, hδ1, hδ11, hcut1, hc1, hrev0, hp1, hen,
+  exact ⟨N, hN, hconn, T1, δ1, hδ1, hδ11, hcut1, hc1, hrev0, hp1, hen,
     hEN, hr2, δ2, hδ2, hδ21, Q, T2, hcut2, hc2, hp2, hz, hraw,
-    L, R, hiL, hiR, ?_, ?_, ?_, ?_, hcross, hcover⟩
-  · intro x
-    exact (hL0 x).trans ((he2 _).trans
-      (congrArg (fun y : N.Carrier => T2.cutMap (hcut2.symm ▸ Sum.inl y)) (he1 _)))
-  · intro x
-    exact (hL1 x).trans ((he2 _).trans
-      (congrArg (fun y : N.Carrier => T2.cutMap (hcut2.symm ▸ Sum.inl y)) (he1 _)))
-  · intro x
-    exact (hR0 x).trans (he2 _)
-  · intro x
-    exact (hR1 x).trans ((he2 _).trans
-      (congrArg (fun y : N.Carrier => T2.cutMap (hcut2.symm ▸ Sum.inl y)) (he1 _)))
+    L, R, hiL, hiR,
+    (fun x => (hL0 x).trans ((he2 _).trans
+      (congrArg (fun y : N.Carrier => T2.cutMap (hcut2.symm ▸ Sum.inl y)) (he1 _)))),
+    (fun x => (hL1 x).trans ((he2 _).trans
+      (congrArg (fun y : N.Carrier => T2.cutMap (hcut2.symm ▸ Sum.inl y)) (he1 _)))),
+    (fun x => (hR0 x).trans (he2 _)),
+    (fun x => (hR1 x).trans ((he2 _).trans
+      (congrArg (fun y : N.Carrier => T2.cutMap (hcut2.symm ▸ Sum.inl y)) (he1 _)))),
+    hcross, hcover⟩
 
 end GC.Seifert.ElementaryPresentation

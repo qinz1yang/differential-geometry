@@ -110,8 +110,8 @@ theorem eventually_fdc01_exact_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ
   obtain ⟨k, hlist, hηk, hζ, -, h3, h4⟩ := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw
     Ĉ.toChain j hj q hq hηq htq hZ hS
-  have hv := Ĉ.edge_exact_marker_FDC k (by rw [hζ]; exact one_ne_zero) (by linarith)
-    (by linarith)
+  have hv := Ĉ.edge_exact_marker_FDC k (by rw [hζ]; exact one_ne_zero)
+    (by linarith only [hηk, hΔ]) (by linarith only [htq, hΔ])
   obtain ⟨h5, h6⟩ := stageQ_edge_repl_FDC P.toLocalChartPackets k (Ĉ.toChain.E q) hv h3
   exact ⟨k, hlist, hηk, hζ, hv, h3, h4, h5, h6⟩
 
@@ -171,7 +171,7 @@ theorem eventually_fdc02_compact_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ 
     hηx htx (hZ x hx.1) (hS x hx.1)
   have h34 : 3 * Δ * ρY k.1 ≤ 4 * Δ * ρY k.1 := by
     have := hρY k.1
-    nlinarith
+    nlinarith only [hΔ, this]
   exact ⟨k, hv, lt_of_lt_of_le h3 h34⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -429,7 +429,7 @@ theorem Gaf02Chain.edge_trace_EDPE
             |t p - 4 * Δ| < 50 * (c 2 + κ * Δ) ∧ 39 / 10 * Δ < t p ∧ t p < 41 / 10 * Δ) := by
   intro κ jF η t H₀ A Tq gq θ hθ p hp hη ht5 a ha hfib hH
   obtain ⟨hΛ, hΔ, -⟩ := C.std
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨hhs, hEHv, -⟩ := C.edge_height_EH_EDPE hcw hSΞ hc hϑ hε0 hε hj
   obtain ⟨-, hlow, -⟩ := C.low_branch_EDPE hc
   obtain ⟨hc0, hc01, hc12⟩ := C.accuracy_order_EDPE
@@ -439,12 +439,13 @@ theorem Gaf02Chain.edge_trace_EDPE
       have hS0 : 0 < S 0 := (hnum 0).2.1
       have h1 := one_le_gafDerivativeBound
       have h2 := gafCutoffConstant_nonneg
-      have h3 : 0 ≤ 1 * cw 0 / S 0 := div_nonneg (by linarith) hS0.le
+      have h3 : 0 ≤ 1 * cw 0 / S 0 := div_nonneg (by linarith only [hcw]) hS0.le
       have : 0 ≤ 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) := by
         positivity
       exact mul_nonneg this hΛ
     exact mul_nonneg hκ hΔ0.le
-  have hgη := ((C.edgeAxis_value_EDPE jF p).2 hp (by linarith) (by linarith)).2
+  have hgη := ((C.edgeAxis_value_EDPE jF p).2 hp (by linarith only [hη, hΔ0])
+    (by linarith only [ht5, hΔ0])).2
   change |gq p - η p| < 5 / 4 * c 2 at hgη
   have hθ0 := hθ.1
   have hθ1 := hθ.2
@@ -457,33 +458,33 @@ theorem Gaf02Chain.edge_trace_EDPE
       _ = |gq p - η p| := one_mul _
   have hη401 : |η p| < 401 / 100 * Δ := by
     have := abs_sub_abs_le_abs_sub (η p) a
-    linarith
+    linarith only [this, hηa', hgη, ha, hc, hΔ]
   have ht0 : 0 ≤ t p := div_nonneg (L.edge.smoothing_nonneg p) (hρ p).le
   -- the height, by cases
   have hlowT : t p ≤ 2 * Δ → Tq p < 2 * Δ + 50 * (c 2 + κ * Δ) := fun h2 => by
     rcases lt_or_ge (t p) (3 / 10 * Δ) with h3 | h3
     · have := hlow p h3
-      linarith
+      linarith only [this, hκ0, hc0, hc01, hc12, hΔ0]
     · have := hEHv p hp hη h3 ht5
       have := (abs_lt.mp this).2
-      linarith
+      linarith only [this, h2]
   have hH₀2 : t p ≤ 2 * Δ → H₀ p ≤ 2 * Δ := fun h2 => edgeRowHeight_le_two_EDP3 hΔ0 h2
   have hH₀t : 2 * Δ ≤ t p → H₀ p = t p := fun h2 => edgeRowHeight_eq_self_EDP3 hΔ0 h2
   have hhigh : 2 * Δ < t p → |Tq p - t p| < 50 * (c 2 + κ * Δ) := fun h2 =>
-    hEHv p hp hη (by linarith) ht5
+    hEHv p hp hη (by linarith only [h2, hΔ0]) ht5
   refine ⟨hη401, ?_, fun hrim => ?_⟩
   · rcases le_or_gt (t p) (2 * Δ) with h2 | h2
-    · linarith
+    · linarith only [h2, hΔ0]
     · have hE := hhigh h2
       rw [hH₀t h2.le] at hH
-      have hle : t p - 4 * Δ ≤ θ * (t p - Tq p) := by nlinarith
+      have hle : t p - 4 * Δ ≤ θ * (t p - Tq p) := by linarith only [hH]
       have hθT : θ * (t p - Tq p) ≤ |Tq p - t p| := by
         rw [← abs_sub_comm]
         calc θ * (t p - Tq p) ≤ θ * |t p - Tq p| :=
               mul_le_mul_of_nonneg_left (le_abs_self _) hθ0
           _ ≤ 1 * |t p - Tq p| := mul_le_mul_of_nonneg_right hθ1 (abs_nonneg _)
           _ = |t p - Tq p| := one_mul _
-      linarith
+      linarith only [hle, hθT, hE, hhs, hΔ]
   · have h2 : 2 * Δ < t p := by
       by_contra hcon
       rw [not_lt] at hcon
@@ -491,14 +492,14 @@ theorem Gaf02Chain.edge_trace_EDPE
       have hB := hlowT hcon
       have hsum : (1 - θ) * H₀ p + θ * Tq p < 4 * Δ := by
         have e1 : (1 - θ) * H₀ p ≤ (1 - θ) * (2 * Δ) :=
-          mul_le_mul_of_nonneg_left hA (by linarith)
+          mul_le_mul_of_nonneg_left hA (by linarith only [hθ1])
         have e2 : θ * Tq p ≤ θ * (2 * Δ + 50 * (c 2 + κ * Δ)) :=
           mul_le_mul_of_nonneg_left hB.le hθ0
-        nlinarith
-      linarith
+        nlinarith only [e1, e2, hθ0, hθ1, hhs, hΔ]
+      linarith only [hsum, hrim]
     have hE := hhigh h2
     rw [hH₀t h2.le] at hrim
-    have heq : t p - 4 * Δ = θ * (t p - Tq p) := by linarith
+    have heq : t p - 4 * Δ = θ * (t p - Tq p) := by linarith only [hrim]
     have hθT : |θ * (t p - Tq p)| ≤ |Tq p - t p| := by
       rw [abs_mul, abs_of_nonneg hθ0, abs_sub_comm]
       calc θ * |Tq p - t p| ≤ 1 * |Tq p - t p| :=
@@ -509,9 +510,9 @@ theorem Gaf02Chain.edge_trace_EDPE
       exact lt_of_le_of_lt hθT hE
     refine ⟨hfin, ?_, ?_⟩
     · have := (abs_lt.mp hfin).1
-      linarith
+      linarith only [this, hhs, hΔ]
     · have := (abs_lt.mp hfin).2
-      linarith
+      linarith only [this, hhs, hΔ]
 
 
 /-- **EDP04–EDP06's final-time rank along the rim, on the chain object** (EDP04 B:7010–7012,
@@ -564,7 +565,7 @@ theorem Gaf02Chain.edge_vertical_rank_EDPE
     obtain ⟨W, -, hW⟩ := hco1 ξ hξ
     refine ⟨W, ?_⟩
     change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p W) ξ
-    linarith
+    linarith only [hW, hsmall]
   obtain ⟨-, -, -, hT, hg⟩ := C.final_smooth_EDPE
   have hGc : ∀ k, ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (![gq, Tq] k) p := fun k => by
     fin_cases k

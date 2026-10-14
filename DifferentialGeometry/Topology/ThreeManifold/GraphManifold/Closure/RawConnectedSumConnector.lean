@@ -184,7 +184,8 @@ theorem exists_rawConnectedSumIdentification
       J1 (B1.tori.collar 0 (f1 t, halfPoint s hs0)) = qR (t, s / (δ1 * δ2)) := by
     intro t s hs0 hsδ
     have hp : (f1 t, halfPoint s hs0) ∈ halfCollarSource :=
-      hsδ.trans_le (by nlinarith [mul_le_mul hδ11 hδ21 hδ2.le (by norm_num : (0 : ℝ) ≤ 1)])
+      hsδ.trans_le (by
+        nlinarith only [(mul_le_mul hδ11 hδ21 hδ2.le (by norm_num : (0 : ℝ) ≤ 1))])
     exact (congrArg Mid (E.plugCutFactor_collar h hlin d hs hI heq hc hn hρ hρ1 havρ
       1 (f1 t, halfPoint s hs0) hp)).trans (huR t s hs0 hsδ).symm
   have hsL : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fL ∘ c0.toBallChart.interiorToPunctured) :=
@@ -220,16 +221,17 @@ theorem exists_rawConnectedSumIdentification
   let a1 := E.plugSphereAttaching h hlin d hs hI heq hc hn hρ hρ1 havρ 1
   let δ := min η0 η1
   have hδ : 0 < δ := lt_min hη0 hη1
-  have hδhalf : δ ≤ 1 / 2 := (min_le_left η0 η1).trans (by linarith)
+  have hδhalf : δ ≤ 1 / 2 := (min_le_left η0 η1).trans (by linarith only [hη01])
   have hqs : ∀ z : SphereTwo, ∀ s : ℝ, |s| < 2 * δ → (z, s) ∈ q.source := by
     intro z s hsmall
     rw [plugSphereCollarChart_source]
-    exact ⟨mem_univ _, (abs_lt.mp (hsmall.trans_le (by linarith))).1,
-      (abs_lt.mp (hsmall.trans_le (by linarith))).2⟩
+    exact ⟨mem_univ _, (abs_lt.mp (hsmall.trans_le (by linarith only [hδhalf]))).1,
+      (abs_lt.mp (hsmall.trans_le (by linarith only [hδhalf]))).2⟩
   have hangle : ∀ z, a1 (boundaryAttachment.1 z) = a0 z :=
     E.plugSphereAttaching_antipodal h hlin d hs hI heq hc hn hρ hρ1 havρ
   have hradL : ∀ (z : SphereTwo) (s : ℝ) (hs0 : 0 ≤ s) (hsδ : s < δ),
-      fL (c0.toBallChart.radialMap z (1 + s) ⟨by linarith, by linarith⟩) =
+      fL (c0.toBallChart.radialMap z (1 + s)
+        ⟨by linarith only [hs0], by linarith only [hsδ, hδhalf]⟩) =
         q (a0 z, 2 * s) := by
     intro z s hs0 hsδ
     have hsη : s < η0 := hsδ.trans_le (min_le_left η0 η1)
@@ -238,9 +240,11 @@ theorem exists_rawConnectedSumIdentification
     apply (congrArg L (e0.symm_apply_apply _)).trans
     exact (hL1 _).trans (E.plugSphereCollarChart_positive
       h hlin d hs hI heq hc hn hρ hρ1 havρ K0 K1 hK0 hW hK1 hN
-      T1 hcut1 hcomp1 Q T2 hcut2 hcomp2 z s hs0 (by linarith)).symm
+      T1 hcut1 hcomp1 Q T2 hcut2 hcomp2 z s hs0
+        (by linarith only [hsδ, hδhalf])).symm
   have hradR : ∀ (z : SphereTwo) (s : ℝ) (hs0 : 0 ≤ s) (hsδ : s < δ),
-      fR (c1.toBallChart.radialMap z (1 + s) ⟨by linarith, by linarith⟩) =
+      fR (c1.toBallChart.radialMap z (1 + s)
+        ⟨by linarith only [hs0], by linarith only [hsδ, hδhalf]⟩) =
         q (a1 z, -(2 * s)) := by
     intro z s hs0 hsδ
     have hsη : s < η1 := hsδ.trans_le (min_le_right η0 η1)
@@ -249,7 +253,8 @@ theorem exists_rawConnectedSumIdentification
     apply (congrArg R (e1.symm_apply_apply _)).trans
     exact (hR1 _).trans (E.plugSphereCollarChart_negative
       h hlin d hs hI heq hc hn hρ hρ1 havρ K0 K1 hK0 hW hK1 hN
-      T1 hcut1 hcomp1 Q T2 hcut2 hcomp2 z s hs0 (by linarith)).symm
+      T1 hcut1 hcomp1 Q T2 hcut2 hcomp2 z s hs0
+        (by linarith only [hsδ, hδhalf])).symm
   have hsC : IsLocalDiffeomorph ((𝓡 2).prod (𝓘(ℝ))) (𝓡 3) ∞
       (connectedSumFoldCollar M0 M1 Q c0 c1 boundaryAttachment fL fR) :=
     connectedSumFoldCollar_isLocalDiffeomorph M0 M1 Q c0 c1 boundaryAttachment fL fR

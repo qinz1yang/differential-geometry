@@ -188,19 +188,35 @@ theorem mfderiv_coreLevelT_ne_zero_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier 
     have hu2 := abs_lt.mp hux'
     have hεd0 : 0 < εd := (abs_nonneg _).trans_lt hux'
     have e1 : -(101 / 100 * c₃) ≤ coreCutoff_BCG6K (P.height b x) *
-        mvfderiv W.model (fun y => u y - P.height b y) x w := by nlinarith
+        mvfderiv W.model (fun y => u y - P.height b y) x w := by
+      calc
+        -(101 / 100 * c₃) ≤ coreCutoff_BCG6K (P.height b x) * (-(101 / 100 * c₃)) := by
+          simpa only [one_mul] using mul_le_mul_of_nonpos_right hκ1
+            (neg_nonpos.mpr (mul_nonneg (by norm_num) hc₃))
+        _ ≤ coreCutoff_BCG6K (P.height b x) *
+            mvfderiv W.model (fun y => u y - P.height b y) x w := by
+          simpa only [mul_comm c₃ (101 / 100)] using mul_le_mul_of_nonneg_left hA'.1 hκ0
     have e2 : -(80 * εd) ≤ (u x - P.height b x) * (deriv coreCutoff_BCG6K (P.height b x) * 1) := by
-      nlinarith
+      have hprod : |(u x - P.height b x) * deriv coreCutoff_BCG6K (P.height b x)| ≤ εd * 80 := by
+        rw [abs_mul]
+        exact mul_le_mul hux'.le (abs_deriv_coreCutoff_le_BCG6K (P.height b x))
+          (abs_nonneg _) hεd0.le
+      simpa only [mul_one, mul_comm εd 80] using (abs_le.mp hprod).1
     have e3 : -(101 / 100 * c₃ + 80 * εd) ≤ τ * (coreCutoff_BCG6K (P.height b x) *
         mvfderiv W.model (fun y => u y - P.height b y) x w +
           (u x - P.height b x) * (deriv coreCutoff_BCG6K (P.height b x) * 1)) := by
       have h3 : -(101 / 100 * c₃ + 80 * εd) ≤ coreCutoff_BCG6K (P.height b x) *
           mvfderiv W.model (fun y => u y - P.height b y) x w +
-            (u x - P.height b x) * (deriv coreCutoff_BCG6K (P.height b x) * 1) := by linarith
+            (u x - P.height b x) * (deriv coreCutoff_BCG6K (P.height b x) * 1) := by
+        linarith only [e1, e2]
       have h4 : 0 ≤ 101 / 100 * c₃ + 80 * εd := by positivity
-      nlinarith
+      calc
+        -(101 / 100 * c₃ + 80 * εd) = 1 * (-(101 / 100 * c₃ + 80 * εd)) := (one_mul _).symm
+        _ ≤ τ * (-(101 / 100 * c₃ + 80 * εd)) :=
+          mul_le_mul_of_nonpos_right hτ1 (neg_nonpos.mpr h4)
+        _ ≤ _ := mul_le_mul_of_nonneg_left h3 hτ0
     apply ne_of_gt
-    linarith
+    linarith only [e3, hR, hc₃]
   · have hQ : P.coreCorrection_BCG6K b u =ᶠ[𝓝 x] 0 := notMem_tsupport_iff_eventuallyEq.mp hxT
     have heq : P.coreLevelT_BCG6K b u τ =ᶠ[𝓝 x] P.level b := by
       filter_upwards [hQ] with y hy
@@ -296,7 +312,7 @@ theorem exists_level_isotopy_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier → �
           P.coreLevelT_BCG6K b u (Real.smoothTransition s) (x : W.Carrier) = 40} =
         {x : W.pieceInterior ⊤ |
           P.coreLevelT_BCG6K b u (Real.smoothTransition t) (x : W.Carrier) = 40} := by
-  have hεd1 : εd < 1 / 10 := by linarith
+  have hεd1 : εd < 1 / 10 := by linarith only [hR, hc₃]
   set Ψ : ℝ × W.pieceInterior ⊤ → ℝ :=
     fun q => P.coreLevelT_BCG6K b u (Real.smoothTransition q.1) q.2 - 40 with hΨdef
   set B : ℝ × W.pieceInterior ⊤ → ℝ := fun _ => 1 with hBdef
@@ -321,7 +337,7 @@ theorem exists_level_isotopy_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier → �
     have hτ1 := Real.smoothTransition.le_one q.1
     have h40 : P.coreLevelT_BCG6K b u (Real.smoothTransition q.1) q.2 = 40 := by
       simp only [hΨdef] at hq
-      linarith
+      exact sub_eq_zero.mp hq
     have hGs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
         (fun x => P.coreLevelT_BCG6K b u (Real.smoothTransition q.1) x + (-40)) :=
       ((P.contMDiff_level b).add (contMDiff_const.mul hQ)).add contMDiff_const
@@ -368,7 +384,7 @@ theorem exists_level_isotopy_BCG6K (hε : ε ≤ 1 / 1000) {u : W.Carrier → �
     intro q hq _
     have h40 : P.coreLevelT_BCG6K b u (Real.smoothTransition q.1) q.2 = 40 := by
       simp only [hΨdef] at hq
-      linarith
+      exact sub_eq_zero.mp hq
     exact P.coreLevelT_eq_forty_mem_BCG6K hεd1 hBIu (Real.smoothTransition.nonneg q.1)
       (Real.smoothTransition.le_one q.1) h40
   set N0 : Set W.Carrier :=
@@ -429,7 +445,7 @@ theorem isPreconnected_lt_interior_BCG6K {f : W.Carrier → ℝ} {X : Set W.Carr
     (hXW : ∀ y ∈ X, ¬ W.model.IsInteriorPoint y)
     (hbd : ∀ y, f y ≤ r → ¬ W.model.IsInteriorPoint y → y ∈ X) :
     IsPreconnected {x : W.pieceInterior ⊤ | f x < c} := by
-  have har : a ≤ r := by linarith
+  have har : a ≤ r := hac.le.trans hcr
   rw [← Topology.IsInducing.subtypeVal.isPreconnected_image]
   have himage : (Subtype.val : W.pieceInterior ⊤ → W.Carrier) ''
       {x : W.pieceInterior ⊤ | f x < c} =
@@ -439,7 +455,7 @@ theorem isPreconnected_lt_interior_BCG6K {f : W.Carrier → ℝ} {X : Set W.Carr
     constructor
     · rintro ⟨x, hx, rfl⟩
       have hx' : f (x : W.Carrier) < c := hx
-      obtain ⟨p, hp⟩ := hDs ⟨x, by linarith⟩
+      obtain ⟨p, hp⟩ := hDs ⟨x, hx'.le.trans hcr⟩
       have hfp : f (x : W.Carrier) = p.2 := by rw [← hDF p, hp]
       have hnX : (D p : W.Carrier) ∉ X := by
         rw [hp]
@@ -451,13 +467,13 @@ theorem isPreconnected_lt_interior_BCG6K {f : W.Carrier → ℝ} {X : Set W.Carr
       rw [Set.projIcc_val, Prod.mk.eta, hp]
     · rintro ⟨q, ⟨-, hq1, hq2⟩, rfl⟩
       have hp2 : ((Set.projIcc a r har q.2 : Icc a r) : ℝ) = q.2 := by
-        rw [Set.projIcc_of_mem har ⟨hq1.le, by linarith⟩]
+        rw [Set.projIcc_of_mem har ⟨hq1.le, hq2.le.trans hcr⟩]
       have hint : W.model.IsInteriorPoint (D (q.1, Set.projIcc a r har q.2) : W.Carrier) := by
         by_contra h
         have hX := (hDX _).mp (hbd _ (D (q.1, Set.projIcc a r har q.2)).2 h)
         change ((Set.projIcc a r har q.2 : Icc a r) : ℝ) = a at hX
         rw [hp2] at hX
-        linarith
+        exact (ne_of_gt hq1) hX
       refine ⟨⟨_, mem_pieceInterior_of_isInteriorPoint_BCG6K hint⟩, ?_, rfl⟩
       change f (D (q.1, Set.projIcc a r har q.2) : W.Carrier) < c
       rw [hDF]
@@ -525,7 +541,8 @@ theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
       cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hq.2.le
     have h := P.collar_bands_disjoint_BCG6K b hqd hq₀d hqx
     have h2 : 2 < q₀.2.val 0 := by rw [← h]; exact hq.1
-    linarith
+    rw [hz₀] at h2
+    norm_num at h2
   have hx₀K : x₀ ∉ K' := fun h => hx₀band (hK'N x₀ h).1
   have hΦx₀ : Φ x₀ = x₀ := hid 0 1 x₀ hx₀K
   have hlev₀ : P.level b (x₀ : W.Carrier) < 39 :=
@@ -539,10 +556,11 @@ theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
     obtain ⟨cs, -, -, -, D, hDF, hDX⟩ := P.retained b
     let := cs
     exact isPreconnected_lt_interior_BCG6K D D.continuous D.surjective hDF hDX
-      (by linarith) (by norm_num) (fun y hy => not_isInteriorPoint_of_mem_component_BCG6K P b hy)
+      (ha39.trans (by norm_num)) (by norm_num)
+      (fun y hy => not_isInteriorPoint_of_mem_component_BCG6K P b hy)
       (fun y hy hint => mem_component_of_level_le_of_not_interior_BCG6K P b hy hint)
   have hA₁ : IsPreconnected {x : W.pieceInterior ⊤ | G x < 40} := by
-    have har : P.levelBase b < 40 := by linarith
+    have har : P.levelBase b < 40 := ha39.trans (by norm_num)
     have : Fact (P.levelBase b < 40) := ⟨har⟩
     have hF := P.contMDiff_coreLevel_BCG6K b hu
     have hreg : ∀ x, P.coreLevel_BCG6K b (u b) x ≤ 40 →
@@ -558,7 +576,7 @@ theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
       (P.cusp.collar b).exists_sublevel_diffeomorph_torus_Icc har hF hreg hr hXa hbdG
     let := cs
     exact isPreconnected_lt_interior_BCG6K D D.continuous D.surjective hDF hDX
-      (by linarith) le_rfl (fun y hy => not_isInteriorPoint_of_mem_component_BCG6K P b hy)
+      har le_rfl (fun y hy => not_isInteriorPoint_of_mem_component_BCG6K P b hy)
       (fun y hy hint => hbdG y ((W.model.isInteriorPoint_or_isBoundaryPoint y).resolve_left hint)
         hy)
   have hGc : Continuous G := (P.contMDiff_coreLevel_BCG6K b hu).continuous
@@ -573,7 +591,7 @@ theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
     intro x h1 h2
     change f _ < 40 at h1
     change 40 < f _ at h2
-    linarith
+    exact lt_asymm h1 h2
   -- `Φ` maps the lower side onto the lower side
   have hfwd : Φ '' {x : W.pieceInterior ⊤ | P.level b x < 40} ⊆
       {x : W.pieceInterior ⊤ | G x < 40} := by
@@ -590,13 +608,13 @@ theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
         rw [Φ.injective hyx] at hy
         change P.level b _ = 40 at hy
         change P.level b _ < 40 at hx
-        linarith
+        exact (ne_of_lt hx) hy
       · exact Or.inr h
     · change P.level b _ < 40
-      linarith
+      exact hlev₀.trans (by norm_num)
     · change G _ < 40
       rw [hG₀]
-      linarith
+      exact hlev₀.trans (by norm_num)
   have hbwd : Φ.symm '' {x : W.pieceInterior ⊤ | G x < 40} ⊆
       {x : W.pieceInterior ⊤ | P.level b x < 40} := by
     have hΦsx₀ : Φ.symm x₀ = x₀ := by
@@ -613,13 +631,13 @@ theorem cuspCore_relative_move_BCG6K (hε : ε ≤ 1 / 1000)
         rw [hL, Φ.apply_symm_apply] at hmem
         change G _ = 40 at hmem
         change G _ < 40 at hy
-        linarith
+        exact (ne_of_lt hy) hmem
       · exact Or.inr h
     · change G _ < 40
       rw [hG₀]
-      linarith
+      exact hlev₀.trans (by norm_num)
     · change P.level b _ < 40
-      linarith
+      exact hlev₀.trans (by norm_num)
   have hsides : Φ '' {x : W.pieceInterior ⊤ | P.level b x < 40} =
       {x : W.pieceInterior ⊤ | G x < 40} := by
     refine Subset.antisymm hfwd fun y hy => ⟨Φ.symm y, hbwd ⟨y, hy, rfl⟩, Φ.apply_symm_apply y⟩

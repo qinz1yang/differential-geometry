@@ -1560,7 +1560,7 @@ theorem terminalParabolicCurvatureControl_of_bound
     simp only [modelDepth]
     exact inv_pos.mpr heps
   have hm : -(modelDepth eps) ∈ (X.interval i).carrier :=
-    (normalizedSequence_modelDepth_window X heps i).1 ⟨le_rfl, by linarith⟩
+    (normalizedSequence_modelDepth_window X heps i).1 ⟨le_rfl, neg_nonpos.mpr hm0.le⟩
   have hcomplete : RiemannianMetricComplete (I := I3)
       ((X.term i).S.base.metric (-(modelDepth eps))) :=
     ⟨X.complete i (-(modelDepth eps)) hm⟩
@@ -1631,30 +1631,37 @@ theorem terminalParabolicCurvatureBound_iff_scale_windows
   constructor
   · intro h rho hrho
     obtain ⟨curvature, radius, hK, hR, hbound, hnest⟩ := h rho hrho
-    refine ⟨radius / (2 * Real.sqrt curvature), by positivity, ?_, ?_⟩
-    · refine ⟨curvature ^ 2, by positivity, fun i t ht y hy => ?_⟩
+    refine ⟨radius / (2 * Real.sqrt curvature),
+      div_pos hR (mul_pos zero_lt_two (Real.sqrt_pos.mpr hK)), ?_, ?_⟩
+    · refine ⟨curvature ^ 2, sq_pos_of_pos hK, fun i t ht y hy => ?_⟩
       have hne : Real.sqrt curvature ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hK)
       have hrad : 2 * (radius / (2 * Real.sqrt curvature)) = radius / Real.sqrt curvature := by
-        field_simp
+        apply (eq_div_iff hne).2
+        calc
+          2 * (radius / (2 * Real.sqrt curvature)) * Real.sqrt curvature =
+              (radius / (2 * Real.sqrt curvature)) * (2 * Real.sqrt curvature) := by ring
+          _ = radius := div_mul_cancel₀ radius (mul_ne_zero (ne_of_gt zero_lt_two) hne)
       rw [hrad] at hy
       exact hbound i t ht y hy
     · exact fun i y hy => hnest i y hy
   · intro h rho hrho
     obtain ⟨ρ, hρ, ⟨C, hC, hbound⟩, hnest⟩ := h rho hrho
     refine ⟨Real.sqrt C, 2 * ρ * Real.sqrt (Real.sqrt C),
-      Real.sqrt_pos.mpr hC, by positivity, ?_, ?_⟩
+      Real.sqrt_pos.mpr hC,
+      mul_pos (mul_pos zero_lt_two hρ) (Real.sqrt_pos.mpr (Real.sqrt_pos.mpr hC)), ?_, ?_⟩
     · intro i t ht y hy
       have hne : Real.sqrt (Real.sqrt C) ≠ 0 :=
         ne_of_gt (Real.sqrt_pos.mpr (Real.sqrt_pos.mpr hC))
       have hrad : 2 * ρ * Real.sqrt (Real.sqrt C) / Real.sqrt (Real.sqrt C) = 2 * ρ := by
-        field_simp
+        exact mul_div_cancel_right₀ (2 * ρ) hne
       rw [hrad] at hy
       simpa only [Real.sq_sqrt hC.le] using hbound i t ht y hy
     · intro i y hy
       have hne : Real.sqrt (Real.sqrt C) ≠ 0 :=
         ne_of_gt (Real.sqrt_pos.mpr (Real.sqrt_pos.mpr hC))
       have hrad : 2 * ρ * Real.sqrt (Real.sqrt C) / (2 * Real.sqrt (Real.sqrt C)) = ρ := by
-        field_simp
+        apply (div_eq_iff (mul_ne_zero (ne_of_gt zero_lt_two) hne)).2
+        ring
       rw [hrad]
       exact hnest i y hy
 
@@ -1667,7 +1674,7 @@ theorem terminalParabolicCurvatureBound_of_scale_windows
     TerminalParabolicCurvatureBound X start :=
   (terminalParabolicCurvatureBound_iff_scale_windows X start).mpr fun rho hrho => by
     obtain ⟨ρ, hρ, hnest'⟩ := hnest rho hrho
-    exact ⟨ρ, hρ, hrm (2 * ρ) (by positivity), hnest'⟩
+    exact ⟨ρ, hρ, hrm (2 * ρ) (mul_pos zero_lt_two hρ), hnest'⟩
 
 private theorem scalar_le_of_pointedFlowRmNormSqBounded {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) {C : ℝ}

@@ -181,9 +181,11 @@ theorem exists_rawSaturatedFibreTube (i : Fin G.components.count) :
   · intro x hx
     exact ⟨G.transportRegularFibreTube_target φ h3 hI hx,
       G.transportRegularFibreTube_interior φ h3 hI hx⟩
-  · change (G.transportRegularFibreTube φ h3 hI) '' {p | ‖p.1.down‖ ≤ 1} = _
-    rw [G.transportRegularFibreTube_closedDisc_image, hclosed]
-  · change (G.transportRegularFibreTube φ h3 hI) '' {p | ‖p.1.down‖ < 1} = _
-    rw [G.transportRegularFibreTube_openDisc_image, hopen]
+  · exact (G.transportRegularFibreTube_closedDisc_image φ h3 hI).trans
+      (congrArg (fun S : Set G.cutCarrier.Carrier =>
+        (G.reconstruction ∘ G.pairing.quotientMap) '' S) hclosed)
+  · exact (G.transportRegularFibreTube_openDisc_image φ h3 hI).trans
+      (congrArg (fun S : Set G.cutCarrier.Carrier =>
+        (G.reconstruction ∘ G.pairing.quotientMap) '' S) hopen)
 
 end GC.GraphManifold.RawGraphPresentation

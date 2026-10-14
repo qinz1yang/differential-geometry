@@ -274,10 +274,10 @@ theorem model_completion_BDRY5 {σ : ℝ} (hσ : 0 < σ) (hσ1 : σ < 1) :
       ENNReal.ofReal (w * firstVolumeScale g q.val w ^ 3) := by
     rw [← hhit, ENNReal.ofReal_toReal (ballVolume_ne_top g _ _)]
   have hsec := sectional_of_normalized_buffer_BDRY5 W g (p := q.val) (hρ q) (hsecN q.val)
-    (L := L₀) (by linarith) (by linarith)
-  obtain ⟨Y, mY, y, h1, h2, h3, h4, h5, h6⟩ := hmodel W g ĝ hcomp heq ρ hρ hbcp hnL hn16 q hq hw
-    hww hpos (by linarith [hfirst q.val]) hvol hsec
-  exact ⟨Y, mY, y, h1, h2, h3, h4, h5, h6⟩
+    (L := L₀) ((by norm_num : (0 : ℝ) < 4).trans_le hL₀)
+    (by linarith only [hL₀, hnL])
+  exact hmodel W g ĝ hcomp heq ρ hρ hbcp hnL hn16 q hq hw
+    hww hpos (by linarith only [hfirst q.val]) hvol hsec
 
 /-- **Binding of the shared regionalised kernel to `(W°, d_ĝ)` (P5 → P6).** The kernel
 `exists_regional_chartFamilyEA_BDRY4` applied to the interior carrier `W° = W.pieceInterior ⊤`
@@ -362,7 +362,9 @@ theorem exists_interior_chartFamilyEA_BDRY5
   have hσ1 : σ < 1 := hση.trans_lt (threeSplittingExclusionThreshold_lt.trans (by norm_num))
   obtain ⟨w₀, hw₀, -, Lm, hLm, hmodel⟩ := model_completion_BDRY5.{0} hσ hσ1
   refine ⟨w₀, hw₀, fun w hw hww b hb hbs hbc hbb₁ hsource => ?_⟩
-  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := by positivity
+  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) :=
+    div_pos hw (mul_pos (by norm_num)
+      (pow_pos (add_pos zero_lt_one (div_pos (by norm_num) hΛ)) 3))
   have hv : 0 < w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
     div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
   obtain ⟨b₀, hb₀, h⟩ := h σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend _ hv
@@ -394,7 +396,8 @@ theorem exists_interior_chartFamilyEA_BDRY5
       (Aprof := fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
         (w / (2 * (1 + 2 / Λ) ^ 3)))
       (hbcp q ((zero_le).trans_lt (hpos5 q hq))) (hdata q).1 (hdata q).2.1 (hdata q).2.2.1 hn8 hn8'
-  obtain ⟨L, hL⟩ := h Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
+  refine ⟨hcN, ?_⟩
+  exact h Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
     (fun x => ρ x) (fun x => hρ x) (contMDiff_comp_val_BDRY5 W hρsm)
     (lipschitzWith_comp_val_completion_BDRY5 W g ĝ hle hlip)
     {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
@@ -411,7 +414,6 @@ theorem exists_interior_chartFamilyEA_BDRY5
     (fun p hp => hmodel W g ĝ hcomp heq ρ hρ hbcp hnLm hn16 hw hww hfirst
       (fun q => (hdata q).2.1) p (hpos5 p hp))
     (fun p hp => (hpt p hp).1) (fun p hp => (hpt p hp).2.1) (fun p hp => (hpt p hp).2.2)
-  exact ⟨hcN, L, hL⟩
 
 end Binding
 

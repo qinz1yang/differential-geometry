@@ -305,13 +305,10 @@ theorem exists_rawFacesAssembly {W : CompactCarrier.{u}} (T : TorusPresentation 
   have hδ : 0 < δ := lt_min hm one_pos
   have hδ1 : δ ≤ 1 := min_le_right m 1
   have hδle : ∀ i, δ ≤ ε i := fun i => (min_le_left m 1).trans (hmle i)
-  let T₁ := T.shrink hδ hδ1
-  let R₁ : ∀ i, RawGraphPresentation (T₁.Component i) :=
-    fun i => rawFacesLocal (R i) (ψ i) (Φ i) (hΦ i) hδ hδ1
-  let port₁ : ∀ i, Fin (R₁ i).externalCount ≃ T₁.OwnedSide i :=
-    fun i => (port i).trans (rawFacesShrinkOwnedSide T hδ hδ1 i)
   have hfull : ∀ i j p, p ∈ halfCollarSource →
-      (R₁ i).external.collar j p = T₁.pieceCollar i (port₁ i j) p := by
+      (rawFacesLocal (R i) (ψ i) (Φ i) (hΦ i) hδ hδ1).external.collar j p =
+        (T.shrink hδ hδ1).pieceCollar i
+          (rawFacesShrinkOwnedSide T hδ hδ1 i (port i j)) p := by
     intro i j p hp
     have hq : ((ψ i j).symm p.1, halfSpaceScale hδ p.2) ∈ halfCollarSource :=
       halfSpaceScale_mem hδ hδ1 hp
@@ -331,8 +328,7 @@ theorem exists_rawFacesAssembly {W : CompactCarrier.{u}} (T : TorusPresentation 
 theorem exists_rawGraphPresentation_of_rawPieces {W : CompactCarrier.{u}}
     (T : TorusPresentation W) (R : ∀ i, RawGraphPresentation (T.Component i)) :
     Nonempty (RawGraphPresentation W) := by
-  obtain ⟨port, ψ, Φ, hΦ, δ, hδ, hδ1, hzero, hgerm, hfull, G, hc, e, hledger⟩ :=
-    exists_rawFacesAssembly T R
+  rcases exists_rawFacesAssembly T R with ⟨_, _, _, _, _, _, _, _, _, _, G, _⟩
   exact ⟨G⟩
 
 end GC.GraphManifold

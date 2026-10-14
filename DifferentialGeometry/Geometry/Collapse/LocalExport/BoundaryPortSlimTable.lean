@@ -361,11 +361,18 @@ theorem slimTable_PP_BPS (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * �
   have hj := (Set.Finite.mem_toFinset _).mp (jref ⟨x, hx⟩).2
   rw [S.slimStageModel_comp_BPS sgnf cf zsgnf zcf hj]
   have hΔ0 : 0 < Δ := by linarith only [hΔ1]
-  exact S.slim_pp_point_BPS hΔ1 hΛ hΛΔ hV hβ1 hb _ _ _ _
-    (fun j w => S.slimModelOf_circle_BPS _ _ _ _ _ j w)
-    (fun j w => S.slimModelOf_edge_BPS _ _ _ _ _ j w)
-    (fun j w => S.slimModelOf_slim_BPS _ _ _ _ _ j w) h.1 (by linarith only [h.2.1, hΔ0])
-    (hq.trans h.2.2.symm) m hm _ v
+  exact S.slim_pp_point_BPS hΔ1 hΛ hΛΔ hV hβ1 hb
+    (jref ⟨x, hx⟩) (sgnf (jref ⟨x, hx⟩)) (cf (jref ⟨x, hx⟩))
+    (S.slimModelOf_BPS (jref ⟨x, hx⟩) (sgnf (jref ⟨x, hx⟩)) (cf (jref ⟨x, hx⟩))
+      (zsgnf (jref ⟨x, hx⟩)) (zcf (jref ⟨x, hx⟩)))
+    (S.slimModelOf_circle_BPS (jref ⟨x, hx⟩) (sgnf (jref ⟨x, hx⟩)) (cf (jref ⟨x, hx⟩))
+      (zsgnf (jref ⟨x, hx⟩)) (zcf (jref ⟨x, hx⟩)))
+    (S.slimModelOf_edge_BPS (jref ⟨x, hx⟩) (sgnf (jref ⟨x, hx⟩)) (cf (jref ⟨x, hx⟩))
+      (zsgnf (jref ⟨x, hx⟩)) (zcf (jref ⟨x, hx⟩)))
+    (S.slimModelOf_slim_BPS (jref ⟨x, hx⟩) (sgnf (jref ⟨x, hx⟩)) (cf (jref ⟨x, hx⟩))
+      (zsgnf (jref ⟨x, hx⟩)) (zcf (jref ⟨x, hx⟩)))
+    h.1 (by linarith only [h.2.1, hΔ0]) (hq.trans h.2.2.symm) m hm
+    (S.slimEta_BIF (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)) v
 
 /-- **(SB-int)** the whole small block of the model vanishes. -/
 theorem slimTable_SB_BPS (hΔ0 : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
@@ -378,10 +385,12 @@ theorem slimTable_SB_BPS (hΔ0 : 0 < Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ 
       letI := S.completion.complete
       S.family.slim.centres) := ha
   rw [S.slimStageModel_comp_BPS sgnf cf zsgnf zcf ha']
-  exact S.slim_small_block_BPS hΔ0 hΛ hΛΔ _ _ _ _
-    (fun j w => S.slimModelOf_circle_BPS _ _ _ _ _ j w)
-    (fun j w => S.slimModelOf_edge_BPS _ _ _ _ _ j w)
-    (fun j w => S.slimModelOf_slim_BPS _ _ _ _ _ j w) m
+  let i : S.SlimIdx_BAUGD := ⟨a, (Set.Finite.mem_toFinset _).mpr ha'⟩
+  exact S.slim_small_block_BPS hΔ0 hΛ hΛΔ i (sgnf i) (cf i)
+    (S.slimModelOf_BPS i (sgnf i) (cf i) (zsgnf i) (zcf i))
+    (S.slimModelOf_circle_BPS i (sgnf i) (cf i) (zsgnf i) (zcf i))
+    (S.slimModelOf_edge_BPS i (sgnf i) (cf i) (zsgnf i) (zcf i))
+    (S.slimModelOf_slim_BPS i (sgnf i) (cf i) (zsgnf i) (zcf i)) m
     (show S.rho (S.markerCentre_BAUGC m) ≤ 99 / 100 * S.rho a from hm) u
 
 end BoundarySupply

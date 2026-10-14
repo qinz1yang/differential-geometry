@@ -2189,7 +2189,7 @@ theorem exists_continuous_path_realizing_riemannianEDist
   refine ⟨γ, ?_, ?_, ?_, ?_⟩
   · change Continuous (intrinsicGeodesic (I := I) g hEnorm p v)
     exact intrinsicGeodesic_continuous (I := I) g hEnorm p v
-  · simp [γ, intrinsicGeodesic_zero]
+  · exact intrinsicGeodesic_zero (I := I) g hEnorm p v
   · change intrinsicGeodesic (I := I) g hEnorm p v 1 = q
     rw [← expMapIntrinsic_def]
     exact hv_exp
@@ -2233,7 +2233,7 @@ theorem exists_continuous_path_realizing_riemannianEDist
           (1 : ℝ)) := h_const
         _ = ENNReal.ofReal (Real.sqrt (g.inner p v v)) * ENNReal.ofReal (1 - 0) := by rw [h_vol]
         _ = ENNReal.ofReal (Real.sqrt (g.inner p v v) * (1 - 0)) := h_mul
-        _ = ENNReal.ofReal (Real.sqrt (g.inner p v v)) := by norm_num
+        _ = ENNReal.ofReal (Real.sqrt (g.inner p v v)) := by rw [sub_zero, mul_one]
     have hpath_ge : ENNReal.ofReal (Real.sqrt (g.inner p v v)) ≤
         pathELength I (intrinsicGeodesic (I := I) g hEnorm p v) 0 1 := by
       have hγ0 : intrinsicGeodesic (I := I) g hEnorm p v 0 = p :=
@@ -2284,12 +2284,11 @@ theorem exists_unit_speed_minimizing_geodesic_between_points
     let η : ℝ → M := fun _ => p
     refine ⟨η, 0, le_rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · rfl
-    · simp [η, hpq]
+    · exact hpq
     · exact contMDiffOn_const
     · exact (isGeodesic_const g p).isGeodesicOn (Set.Icc (0 : ℝ) 0)
     · intro t ht
-      rcases ht with ⟨ht0, ht1⟩
-      linarith
+      exact (lt_asymm ht.1 ht.2).elim
     · rw [hd_eq, ENNReal.ofReal_zero]
   · have hL_pos : 0 < d := lt_of_le_of_ne hd_nonneg (Ne.symm hd0)
     let L : ℝ := d
@@ -2311,8 +2310,8 @@ theorem exists_unit_speed_minimizing_geodesic_between_points
         dsimp [L]
         exact mul_inv_cancel₀ hd0
       rw [hmul, one_smul]
-    have hη0_eq : η 0 = p := by
-      simp [η, w]
+    have hη0_eq : η 0 = p :=
+      intrinsicGeodesic_zero (I := I) g hEnorm p w
     have hηL_eq : η L = q := by
       change intrinsicGeodesic (I := I) g hEnorm p w L = q
       have hηL' : intrinsicGeodesic (I := I) g hEnorm p w L =
@@ -2328,9 +2327,8 @@ theorem exists_unit_speed_minimizing_geodesic_between_points
           (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p w) t 1)
           (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p w) t 1) = 1
       exact (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p w t).trans hinner_w
-    have hC1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Set.Icc (0 : ℝ) L) := by
-      simpa [η] using
-        (intrinsicGeodesic_contMDiffOn (I := I) g hEnorm p w).mono (Set.subset_univ _)
+    have hC1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Set.Icc (0 : ℝ) L) :=
+      (intrinsicGeodesic_contMDiffOn (I := I) g hEnorm p w).mono (Set.subset_univ _)
     have hgeod : IsGeodesicOn (I := I) g η (Set.Icc (0 : ℝ) L) :=
       (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p w).isGeodesicOn
         (Set.Icc (0 : ℝ) L)
@@ -2439,7 +2437,8 @@ theorem exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne
             (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))
             (mfderiv 𝓘(Real, Real) I gamma t (1 : Real))) = 1
           rw [hgamma_unit t, Real.sqrt_one]
-        _ = L := by simp
+        _ = L := by
+          simp only [intervalIntegral.integral_const, sub_zero, smul_eq_mul, mul_one]
     rw [hgamma_length]
     exact hL_le
   exact ⟨gamma, L, hL, hgamma_zero, hgamma_end, hgamma_smooth,
@@ -2533,7 +2532,7 @@ theorem minExp_of_complete_metric
     intro x v
     exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
   have hfin' : riemannianEDist I p q ≠ (⊤ : ENNReal) := by
-    simpa [riemannianEDistOf] using hfin
+    simpa only [riemannianEDistOf] using hfin
   exact minExp_of_ne_top (I := I) (M := M) g hEnorm p q hfin'
 
 end Exponential

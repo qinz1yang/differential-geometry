@@ -89,7 +89,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
   obtain ⟨εregbar, hεregbar, hregular⟩ := exists_regular_observation_noncollapsed P g
   let εbar : ℝ := min εcanbar εregbar
   have hεbar : 0 < εbar := lt_min hεcanbar hεregbar
-  have hΛ : 0 < Λ := by linarith
+  have hΛ : 0 < Λ := by linarith only [hΛfour.1]
   have hstepB := hstep P g B εbar hB hεbar
   obtain ⟨_, _, _, _, q₀, _, δ₀, ρ₀, ε₀, D₀, m₀, Ctime, _, _, _, -, -, -, -, hq₀, -, hδ₀, hρ₀,
     hε₀, _, -, -, hcl₀⟩ := hcn B (min (1 / 22) εbar) Λ hB (lt_min (by norm_num) hεbar)
@@ -100,7 +100,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     -, hτ, hδ₁, hρ₁, hε₁, -, hκ, ha₀, hcl₁⟩ := hcn B ε Λ hB hε hε'
       (hεbarε.trans (min_le_left _ _)) hΛ
   obtain ⟨δR, ρR, εR, DR, mR, κR, hδR, hρR, hεR, _, hκR, hNCR⟩ :=
-    hregular (B + 1) ε Λ (by linarith) hε hε'
+    hregular (B + 1) ε Λ (by linarith only [hB]) hε hε'
       (hεbarε.trans (min_le_right _ _)) hΛ
   refine ⟨ε, κR, hε, hε', hκR, ?_⟩
   intro δcut ρcut εcut Dcut mcut hδcut hρcut hεcut hDcut
@@ -126,7 +126,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
     have hprod : δbound * (2 * Λ) ≤ 1 :=
       (le_div_iff₀ (by positivity : 0 < 2 * Λ)).mp (by simpa only [one_div] using hδΛ)
     have hle := mul_le_mul_of_nonneg_right hΛle hδbound.le
-    nlinarith
+    nlinarith only [hprod, hle]
   obtain ⟨hacc, haccR⟩ := le_min_iff.mp hacc
   obtain ⟨hD, hDR⟩ := max_le_iff.mp hD
   obtain ⟨hm, hmR⟩ := max_le_iff.mp hm
@@ -141,7 +141,7 @@ theorem exists_common_scaffold_noncollapsed_geometric_observation_before_quality
       H.NoncollapsedBefore κR ε H.horizon := by
     intro H A p records hHB hfamily
     exact hNCR p₀ δbound ρbound haccR hDR hmR hδRle hρRle hΛle
-      H A p records (by linarith) hfamily
+      H A p records (by linarith only [hHB]) hfamily
   have step : ∀ (H : RetainedCoreHistory.{u})
         (A : InitialIdentification P g H.toHistory) (p : CutoffParameters)
         (old : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),

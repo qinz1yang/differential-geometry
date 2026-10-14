@@ -411,9 +411,10 @@ variable {D : BoundaryAugmentedData S S.emptySlots_BIF}
 
 /-- Over the empty slot every stage output is the original map `F_∂`. -/
 theorem stage_eq_of_emptySlots_BIFc (k : Fin 4) : C.stage k = S.boundaryOriginalMap := by
-  fin_cases k <;>
-    simp [BoundaryGaf02Chain.stage, BoundaryGaf02Chain.g₁, BoundaryGaf02Chain.g₂,
-      BoundaryGaf02Chain.E, BoundaryGaf02Chain.Ψ, BoundarySupply.emptySlots_adjust_BIF]
+  simp only [BoundaryGaf02Chain.stage, Matrix.cons_val_zero, Matrix.cons_val_succ,
+    BoundaryGaf02Chain.g₁, BoundaryGaf02Chain.g₂, BoundaryGaf02Chain.E,
+    BoundaryGaf02Chain.Ψ, BoundarySupply.emptySlots_adjust_BIF, id_comp]
+  fin_cases k <;> rfl
 
 /-- Over the empty slot the final and the native stage maps agree. -/
 theorem stageMap_eq_native_of_emptySlots_BIFc (st : Fin 3) (p : W.Carrier) :

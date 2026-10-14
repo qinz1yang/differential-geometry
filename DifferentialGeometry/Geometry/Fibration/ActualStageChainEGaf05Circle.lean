@@ -107,6 +107,28 @@ theorem gaf05_circleBase_marker_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [(C.toChain.theta_retains_circle_BAS i w₀).2]
   exact C.gaf05_circlePatch_marker_GAFC i w₀ hw₀
 
+private theorem circle_image_chart {A B : Type} (f : A → B) (t : A → A)
+    (s : Set A) (v : Set B) (φ : B → A) (hbij : BijOn f s v)
+    (hinv : InvOn φ f s v) (hmaps : MapsTo φ v s)
+    (hret : ∀ w, f (t w) = f w) :
+    BijOn f (t '' s) v ∧ InvOn (t ∘ φ) f (t '' s) v ∧ MapsTo (t ∘ φ) v (t '' s) := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
+  · rintro _ ⟨w, hw, rfl⟩
+    rw [hret]
+    exact hbij.mapsTo hw
+  · rintro _ ⟨w₀, hw₀, rfl⟩ _ ⟨w₁, hw₁, rfl⟩ h
+    rw [hret, hret] at h
+    exact congrArg t (hbij.injOn hw₀ hw₁ h)
+  · intro a ha
+    obtain ⟨w, hw, hwa⟩ := hbij.surjOn ha
+    exact ⟨t w, ⟨w, hw, rfl⟩, (hret w).trans hwa⟩
+  · rintro _ ⟨w, hw, rfl⟩
+    exact congrArg t ((congrArg φ (hret w)).trans (hinv.1 hw))
+  · intro a ha
+    exact (hret (φ a)).trans (hinv.2 ha)
+  · intro a ha
+    exact ⟨φ a, hmaps ha, rfl⟩
+
 /-- **GAF05, later circle chart** (B:5975–5977): on `V_i = W₁ ∩ {v_i > .9R_i, ‖u_i‖ < 5.5R_i}`,
 `u_i/v_i = u_i/R_i`, and `R_i⁻¹u_i : V_i → B(0, 5.5)` is a bijection with the smooth inverse chart
 `Θ₁ ∘ φ` landing in `V_i`. -/
@@ -130,43 +152,24 @@ theorem gaf05_circleBase_chart_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
           (ρ i.1) 1) := by
   obtain ⟨hbij, hwit, φ, hφ, hinv, hmaps, -⟩ := C.toChain.cgp07_circle_BAS C.rough i
   rw [C.toChain.finalBase_inter_circle_BAS i]
-  have hret : ∀ w, ((ρ i.1)⁻¹ • ⇑(gafCircleVector P.toLocalChartPackets i))
-      (C.toChain.Θ_BAS 0 w) = ((ρ i.1)⁻¹ • ⇑(gafCircleVector P.toLocalChartPackets i)) w :=
-    fun w => by simp only [Pi.smul_apply, (C.toChain.theta_retains_circle_BAS i w).1]
-  have hretC : ∀ w, ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i)
+  have hret : ∀ w, ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i)
       (C.toChain.Θ_BAS 0 w) = ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i) w :=
     fun w => by
       simp only [FunLike.coe_smul, Pi.smul_apply,
         (C.toChain.theta_retains_circle_BAS i w).1]
-  refine ⟨fun w hw => ?_, ⟨?_, ?_, ?_⟩, C.toChain.Θ_BAS 0 ∘ φ, ?_, ⟨?_, ?_⟩, ?_⟩
+  obtain ⟨hbij', hinv', hmaps'⟩ := circle_image_chart
+    ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i) (C.toChain.Θ_BAS 0)
+    (C.toChain.circlePatch_BAS i) (ball 0 (11 / 2 * 1)) φ hbij hinv hmaps hret
+  refine ⟨fun w hw => ?_, hbij', C.toChain.Θ_BAS 0 ∘ φ, ?_, hinv', hmaps'⟩
   · obtain ⟨w₀, hw₀, rfl⟩ := hw
     have hm := C.gaf05_circlePatch_marker_GAFC i w₀ hw₀
     simp only [smul_apply, (C.toChain.theta_retains_circle_BAS i w₀).1,
       (C.toChain.theta_retains_circle_BAS i w₀).2, hm]
-  · rintro _ ⟨w₀, hw₀, rfl⟩
-    rw [hretC]
-    exact hbij.mapsTo hw₀
-  · rintro _ ⟨w₀, hw₀, rfl⟩ _ ⟨w₁, hw₁, rfl⟩ h
-    rw [hretC, hretC] at h
-    rw [hbij.injOn hw₀ hw₁ h]
-  · intro a ha
-    obtain ⟨w₀, hw₀, rfl⟩ := hbij.surjOn ha
-    exact ⟨C.toChain.Θ_BAS 0 w₀, ⟨w₀, hw₀, rfl⟩, hretC w₀⟩
   · intro a ha
     obtain ⟨p, -, hp⟩ := hwit (φ a) (hmaps ha)
     have hΘ := C.toChain.contDiffAt_theta_BAS 0 p
     rw [hp] at hΘ
     exact hΘ.comp_contDiffWithinAt a (hφ a ha)
-  · rintro _ ⟨w₀, hw₀, rfl⟩
-    change C.toChain.Θ_BAS 0 (φ (((ρ i.1)⁻¹ • ⇑(gafCircleVector P.toLocalChartPackets i))
-      (C.toChain.Θ_BAS 0 w₀))) = C.toChain.Θ_BAS 0 w₀
-    rw [hret, hinv.1 hw₀]
-  · intro a ha
-    change ((ρ i.1)⁻¹ • ⇑(gafCircleVector P.toLocalChartPackets i)) (C.toChain.Θ_BAS 0 (φ a)) = a
-    rw [hret]
-    exact hinv.2 ha
-  · intro a ha
-    exact ⟨φ a, hmaps ha, rfl⟩
 
 /-- **Consumer: GAF05 for the circle charts of a chain on the enhanced planes** (B:5971–6006):
 for every circle index `i`, `v_i ≡ R_i` on `V_i⁰` and on its later image `V_i ⊂ W₁`, where

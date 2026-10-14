@@ -319,9 +319,10 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
     exists_edge_collars_of_aligned_family.{uE, uH, u} (E := E) (H := H) (I := I) hβc hβγ hγc hγc1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  have hΔpos : 0 < Δ := by linarith
+    have h100 : 100 < 100 / β₂ :=
+      (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
+  have hΔpos : 0 < Δ := zero_lt_one.trans_le hΔ1
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, hC⟩ := hC Δ hΔ₀Δ hΔ1
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs hssmall
     hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
@@ -330,9 +331,9 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
   obtain ⟨w₀, hw₀, hG3⟩ := hG3 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44
   refine ⟨w₀, hw₀, fun w hw hww hwc b hb hbs hbc hsource => ?_⟩
   have hbsmall : b < 1 / 100 := by
-    have h1 : 100 < b⁻¹ := lt_of_le_of_lt (by linarith) hsource
+    have h1 : 100 < b⁻¹ := lt_of_le_of_lt (by linarith only [hΔ1]) hsource
     have h2 := (lt_inv_comm₀ (by norm_num) hb).mp h1
-    linarith
+    simpa only [one_div] using h2
   obtain ⟨b₀, hb₀, hG3⟩ := hG3 w hw hww hwc b hb hbsmall
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   obtain ⟨εz, δ', Λ', hεz, hδ', hΛ', hG3⟩ := hG3 β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone
@@ -351,7 +352,7 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
     have hz' : z ∈ ball p ((10000 * Δ + κ₀⁻¹) * ρ p) := by
       refine ball_subset_ball ?_ hz
       rw [add_mul, mul_assoc]
-      linarith [mul_pos (inv_pos.mpr hκ₀) hρp]
+      linarith only [mul_pos (inv_pos.mpr hκ₀) hρp]
     refine (hsecL _ hL hακ p z hz').mono ?_
     rw [neg_le_neg_iff]
     have hκρ : (κ₀ / ρ p) ^ 2 = ((ρ p / κ₀) ^ 2)⁻¹ := by rw [← inv_pow, inv_div]
@@ -359,7 +360,7 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
     apply inv_anti₀ (by positivity)
     apply pow_le_pow_left₀ (by positivity)
     rw [div_eq_inv_mul]
-    exact mul_le_mul_of_nonneg_right (by linarith [inv_pos.mpr hκ₀]) hρp.le
+    exact mul_le_mul_of_nonneg_right (by linarith only [hΔpos, inv_pos.mpr hκ₀]) hρp.le
   have hsecb : ∀ p ∈ Je, ∀ z ∈ ball p (b⁻¹ * ρ p),
       SectionalBoundedBelowAt (g i) z (-(b / ρ p) ^ 2) := by
     intro p _ z hz

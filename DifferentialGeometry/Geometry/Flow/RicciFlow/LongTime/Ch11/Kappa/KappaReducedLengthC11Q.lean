@@ -404,14 +404,14 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
     have hv2 : v ^ 2 ≤ r ^ 2 / 2 := by
       rw [← hv₁sq]
       exact pow_le_pow_left₀ hv.le hvle 2
-    have hval := clockSlice_val_C11Q R t (v := v) (by nlinarith)
+    have hval := clockSlice_val_C11Q R t (v := v) (by nlinarith only [hr, hv2, sq_nonneg r])
     refine ⟨hval, ?_, ?_⟩
     · change (b : ℝ) ≤ (clockSlice_C11Q R t v : ℝ)
       rw [hval, hb]
-      nlinarith
+      nlinarith only [hv2, sq_nonneg r]
     · change (clockSlice_C11Q R t v : ℝ) ≤ (t : ℝ)
       rw [hval]
-      nlinarith [sq_nonneg v]
+      nlinarith only [sq_nonneg v]
   have hsqrt : ∀ v, 0 < v → v ≤ v₁ →
       Real.sqrt ((t : ℝ) - (clockSlice_C11Q R t v : ℝ)) = v := by
     intro v hv hvle
@@ -423,19 +423,19 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
       rw [div_le_iff₀ (by positivity)]
       have := pow_le_pow_left₀ hv.le hvle 2
       rw [hv₁sq] at this
-      linarith
+      linarith only [this]
     have hvr : v / r ≤ 1 / Real.sqrt 2 := by
       rw [div_le_iff₀ hr0]
       calc v ≤ v₁ := hvle
         _ = 1 / Real.sqrt 2 * r := by rw [hv₁]; ring
     have h1 : C₂ A * v ^ 2 / r ^ 2 ≤ C₂ A / 2 := by
       rw [mul_div_assoc]
-      nlinarith [hC₂ A hA]
+      nlinarith only [hv2, hC₂ A hA]
     have h2 : 32 * v / r ≤ 32 / Real.sqrt 2 := by
       rw [mul_div_assoc, div_eq_mul_one_div 32 (Real.sqrt 2)]
-      nlinarith
+      linarith only [hvr]
     rw [hE₁]
-    linarith
+    linarith only [h1, h2]
   -- `N < K` ⇒ `M = ↑m`，`m < K e^{E₁} · 2rv`
   have hbelow : ∀ v, 0 < v → v ≤ v₁ → ∀ K : ℝ, 0 < K → N v < K →
       ∃ m : ℝ, cutoffMin_C11Q R Bf r A hbt seedTrace x v = (m : WithTop ℝ) ∧
@@ -483,7 +483,7 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
     have hLbound : L ≤ (Λ A - 1) * r := by
       have hmax : max m 0 < Λ A * (2 * r * v) := max_lt hm (by positivity)
       have h2v : 0 < 2 * v := by positivity
-      nlinarith
+      nlinarith only [hX, hmax, h2v]
     have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice_C11Q R t v) x q :=
       (hK3' v ⟨hv, hvle⟩).1 q (by rw [hcostL]; exact WithTop.coe_le_coe.mpr hLbound)
     exact ⟨⟨hmem1, hmem2⟩, q, hq, hregq, hreg, L, hcostL, hX⟩
@@ -506,31 +506,31 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
       have hNt' : N t' < 4 := by
         have h1 : η * (t' - v₀) ≤ 1 / 2 := by
           rw [← hηv]
-          exact mul_le_mul_of_nonneg_left (by linarith) hηpos.le
+          exact mul_le_mul_of_nonneg_left (by linarith only [ht'le, hv₀pos]) hηpos.le
         change N t' - η * (t' - v₀) < N v₀ + 1 at hhi
-        linarith
+        linarith only [hhi, h1, hNv₀]
       obtain ⟨m, hM, hm⟩ := hbelow t' ht'pos ht'le 4 (by norm_num) hNt'
       have hmΛ : m < Λ A * (2 * r * t') :=
         hm.trans_le (mul_le_mul_of_nonneg_right hΛA (by positivity))
       obtain ⟨_, q, hq, hqreg, -⟩ := hattain t' ht'pos ht'le m hM hmΛ
       obtain ⟨ψ, d, hψ, hNψ, hψd, hdε⟩ :=
         hdiff t' ⟨ht'pos, ht'.2⟩ ⟨q, hq, hqreg⟩ (η / 2) (by positivity)
-      refine ⟨fun z => ψ z - η * (z - v₀), d - η * 1, by simp only [hψ], ?_, ?_, by linarith⟩
+      refine ⟨fun z => ψ z - η * (z - v₀), d - η * 1, by simp only [hψ], ?_, ?_, by linarith only [hdε, hηpos]⟩
       · filter_upwards [hNψ] with z hz
-        linarith
+        exact sub_le_sub_right hz _
       · exact hψd.sub (((hasDerivWithinAt_id t' (Ioi t')).sub_const v₀).const_mul η))
   have hNv₁ : N v₁ < 7 / 2 := by
     have h := hband v₁ ⟨hv₀lt'.le, le_rfl⟩
     change N v₁ - η * (v₁ - v₀) ≤ N v₀ at h
     have h1 : η * (v₁ - v₀) ≤ 1 / 2 := by
       rw [← hηv]
-      exact mul_le_mul_of_nonneg_left (by linarith) hηpos.le
-    linarith
+      exact mul_le_mul_of_nonneg_left (by linarith only [hv₀pos]) hηpos.le
+    linarith only [h, h1, hNv₀]
   obtain ⟨m₁, hM₁, hm₁⟩ := hbelow v₁ hv₁pos le_rfl (7 / 2) (by norm_num) hNv₁
   have hm₁Λ : m₁ < Λ A * (2 * r * v₁) := by
     refine hm₁.trans_le (mul_le_mul_of_nonneg_right ?_ (by positivity))
     have := Real.exp_pos E₁
-    linarith
+    linarith only [this, hΛA]
   obtain ⟨hmem, q, -, hqreg, hreg, L, hL, hX⟩ := hattain v₁ hv₁pos le_rfl m₁ hM₁ hm₁Λ
   -- 搬到 `s₁`
   have hval₁ := (hclock v₁ hv₁pos le_rfl).1
@@ -551,9 +551,9 @@ theorem boundedReducedLength_of_maxPrinciple_C11Q {P : OrientedThreeStage.{u}} {
     have hL' : L ≤ (4 * Real.exp E₁ - 1) * r := by
       have h2v : 0 < 2 * v₁ := by positivity
       have her : 0 < Real.exp E₁ * r := mul_pos (Real.exp_pos E₁) hr0
-      have h1 : 2 * v₁ * L ≤ 2 * v₁ * ((7 / 2 * Real.exp E₁ - 1) * r) := by linarith
+      have h1 : 2 * v₁ * L ≤ 2 * v₁ * ((7 / 2 * Real.exp E₁ - 1) * r) := by linarith only [hX, hmax]
       have h2 := le_of_mul_le_mul_left h1 h2v
-      linarith
+      linarith only [h2, her]
     have hconst : 2 * boundedLengthConst_C11Q C₂ A * v₁ = (4 * Real.exp E₁ - 1) * r := by
       rw [boundedLengthConst_C11Q, hv₁, ← hE₁]
       field_simp

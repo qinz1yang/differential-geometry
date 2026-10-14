@@ -120,7 +120,7 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
     (hεP n).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hεPη₂ : ∀ n, εP n ≤ eta₂ := fun n =>
     (hεP n).trans ((min_le_right _ _).trans (min_le_right _ _))
-  have heps : 0 < min (εc / (1 + εc)) (1 / 12) := lt_min (div_pos hεc (by linarith)) (by norm_num)
+  have heps : 0 < min (εc / (1 + εc)) (1 / 12) := lt_min (div_pos hεc (by linarith only [hεc])) (by norm_num)
   have hfit : εc⁻¹ + 1 ≤ (min (εc / (1 + εc)) (1 / 12))⁻¹ :=
     inv_add_one_le_inv_of_le_div_one_add hεc heps (min_le_left _ _)
   have hhorn : ∀ n, x n ∈ (P n).hornHalfRange (c n) (e n) := fun n => interior_subset (hxint n)
@@ -139,7 +139,8 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
   have hRlpos : ∀ n, 0 < metricScalarAt (L n).metric (x n) := fun n =>
     (by positivity : (0 : ℝ) < n + 1).trans_le (hRl1 n)
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
-    tendsto_atTop_mono (fun n => by linarith) tendsto_natCast_atTop_atTop
+    tendsto_atTop_mono (fun n => le_add_of_nonneg_right zero_le_one)
+      tendsto_natCast_atTop_atTop
   have hgrow : Tendsto (fun n => metricScalarAt (L n).metric (x n) /
       max (Λ n * ((P n).coreRadius ^ 2)⁻¹) qcan) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) hnat
@@ -159,7 +160,7 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
     rw [← Filter.not_frequently]
     intro hfreq
     exact hnoN n ((L n).exists_normalizedNeck_of_frequently_spatialNeck (x n) (hRlpos n) hεc
-      (by linarith) hfit hfreq)
+      (by linarith only [hεc12]) hfit hfreq)
   have hSC7' := hSC7 hε hεη₇ hκ hq hε hphi H hend s G hG L hsing parameters εP Λ P
     hεPη₇ c hcomp e x hhorn hcanG hderiv hderG hgradG hpinch hpinchG hncG hgrow hRs
   choose Q hQ1 hQev using fun m : ℕ => hSC7' (8 * ((m : ℝ) + 1)) (by positivity)
@@ -219,7 +220,7 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
     have hfr : metricScalarAt (L n).metric w ≤ Λ n * ((P n).coreRadius ^ 2)⁻¹ :=
       (P n).frontier_scalar_le (c n) (hcomp n) hw
     calc 2 * metricScalarAt (L n).metric w ≤ 2 * max (Λ n * ((P n).coreRadius ^ 2)⁻¹) qcan := by
-          linarith [le_max_left (Λ n * ((P n).coreRadius ^ 2)⁻¹) qcan]
+          exact mul_le_mul_of_nonneg_left (hfr.trans (le_max_left _ _)) (by norm_num)
       _ < metricScalarAt (L n).metric (x n) := hn
   have hsepC : ∀ n, ∃ S V W : Set ((H n).stage (Fin.last (H n).eventCount)).Carrier,
       IsOpen V ∧ IsOpen W ∧ Disjoint V W ∧
@@ -318,9 +319,9 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
         mul_pos (by positivity) (hRlpos n)
       filter_upwards [Ioo_mem_nhdsLT
         (show s n - 1 / (((n : ℝ) + 1) * metricScalarAt (L n).metric (x n)) < s n by
-          linarith [one_div_pos.mpr hpos])] with τ hτ
+          exact sub_lt_self _ (one_div_pos.mpr hpos))] with τ hτ
       have h' : s n - τ < 1 / (((n : ℝ) + 1) * metricScalarAt (L n).metric (x n)) := by
-        linarith [hτ.1]
+        linarith only [hτ.1]
       calc (s n - τ) * metricScalarAt (L n).metric (x n)
           ≤ 1 / (((n : ℝ) + 1) * metricScalarAt (L n).metric (x n)) *
             metricScalarAt (L n).metric (x n) :=
@@ -390,7 +391,8 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
       IsCompact (riemannianClosedBallOf (L n).metric (x n)
         (3 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n)))) := fun m n h =>
     h.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _)
-      (riemannianClosedBallOf_mono _ _ (div_le_div_of_nonneg_right (by linarith) (by positivity)))
+      (riemannianClosedBallOf_mono _ _ (div_le_div_of_nonneg_right (by linarith only [Nat.cast_nonneg (α := ℝ) m])
+        (by positivity)))
   refine ⟨τ, Q, S, V, W, hτmem, hQ1, fun n => (hτp n 0).1, fun n => (hτp n 0).2.1,
     fun n => (hτp n 0).2.2.1, hV, hW, hVW, fun n => (hτp n 0).2.2.2.1, ?_, ?_, ?_⟩
   · intro m
@@ -399,7 +401,8 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
         (4 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n)))) :=
       hQn.2.of_isClosed_subset (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _)
         (riemannianClosedBallOf_mono _ _
-          (div_le_div_of_nonneg_right (by linarith) (by positivity)))
+          (div_le_div_of_nonneg_right (by linarith only [Nat.cast_nonneg (α := ℝ) m])
+        (by positivity)))
     exact (hτp n ⟨m, Nat.lt_succ_of_le hmn⟩).2.2.2.2.1 hL hc4 hf
   · intro m
     filter_upwards [eventually_ge_atTop m, hQev m] with n hmn hQn
@@ -408,7 +411,8 @@ theorem exists_slices_of_deep_horn_presentation_sequence :
     filter_upwards [eventually_ge_atTop m, hQev m, hhorn4 m, hlowL m] with n hmn hQn hhn hln
     have h34 : 3 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n)) <
         4 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n)) :=
-      div_lt_div_of_pos_right (by linarith) (Real.sqrt_pos.mpr (hRlpos n))
+      div_lt_div_of_pos_right (by linarith only [Nat.cast_nonneg (α := ℝ) m])
+        (Real.sqrt_pos.mpr (hRlpos n))
     have h4pos : 0 < 4 * ((m : ℝ) + 1) / Real.sqrt (metricScalarAt (L n).metric (x n)) :=
       div_pos (by positivity) (Real.sqrt_pos.mpr (hRlpos n))
     have hsub3 : riemannianClosedBallOf (L n).metric (x n)

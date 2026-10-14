@@ -30,16 +30,17 @@ private theorem rebase_lam_bound {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤
   have h1 : A / Real.sqrt R ≤ A * Real.sqrt K / Real.sqrt Q := by
     rw [div_le_div_iff₀ hsR hsQ]
     have : Real.sqrt Q ≤ Real.sqrt K * Real.sqrt R := by
-      rw [← Real.sqrt_mul (by linarith)]
+      rw [← Real.sqrt_mul (zero_le_one.trans hK)]
       exact Real.sqrt_le_sqrt hQK
-    nlinarith
+    exact (mul_le_mul_of_nonneg_left this hA.le).trans_eq (mul_assoc _ _ _).symm
   have h2 : 2 * r₀ ≤ L / Real.sqrt Q := by
     rw [hr₀]
-    have h2Q : Real.sqrt Q ≤ Real.sqrt (2 * Q) := Real.sqrt_le_sqrt (by linarith)
+    have h2Q : Real.sqrt Q ≤ Real.sqrt (2 * Q) := Real.sqrt_le_sqrt (by linarith only [hQ])
     rw [show 2 * (L / (2 * Real.sqrt (2 * Q))) = L / Real.sqrt (2 * Q) by field_simp]
     exact div_le_div_of_nonneg_left hL.le hsQ h2Q
   calc (N : ℝ) * r₀ ≤ 2 * (A / Real.sqrt R) + 2 * r₀ := hN
-    _ ≤ 2 * (A * Real.sqrt K / Real.sqrt Q) + L / Real.sqrt Q := by linarith
+    _ ≤ 2 * (A * Real.sqrt K / Real.sqrt Q) + L / Real.sqrt Q := by
+      linarith only [h1, h2]
     _ = (2 * A * Real.sqrt K + L) / Real.sqrt Q := by ring
 
 private theorem false_of_terminal_counterexamples {ε : ℝ}
@@ -87,7 +88,7 @@ private theorem false_of_terminal_counterexamples {ε : ℝ}
       (G n).flow.scalar (t n) (z n)) : False := by
   have hK1 : 1 ≤ K := hK ▸ le_max_right _ _
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by linarith [hΛ n, hn0 n]
+  have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by linarith only [hΛ n, hn0 n, hK1]
   have hqK (n : ℕ) : q n ≤ K * (G n).flow.scalar (t n) (y n) :=
     (hqy n).trans (mul_le_mul_of_nonneg_right (hK ▸ le_max_left _ _) (hRpos n).le)
   let Asl : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
@@ -96,8 +97,10 @@ private theorem false_of_terminal_counterexamples {ε : ℝ}
   have hzmax (n : ℕ) : max (q n) ((G n).flow.scalar (t n) (y n)) ≤
       (G n).flow.scalar (t n) (z n) := by
     refine max_le ?_ ?_
-    · nlinarith [hbad n, hqK n, hRpos n, hn0 n]
-    · nlinarith [hbad n, hRpos n, hn0 n]
+    · exact (hqK n).trans ((mul_le_mul_of_nonneg_right
+        (by linarith only [hn0 n] : K ≤ (n : ℝ) + K + 1) (hRpos n).le).trans (hbad n).le)
+    · exact (le_mul_of_one_le_left (hRpos n).le
+        (by linarith only [hn0 n, hK1])).trans (hbad n).le
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
     (Asl n).exists_rebase_chain Cgrad (hq n) (fun y' t' ht' hq' v => hgrad n y' t' ht' hq' v)
       (y n) (z n) (hz n) (hzmax n)
@@ -117,7 +120,7 @@ private theorem false_of_terminal_counterexamples {ε : ℝ}
       max (q n) ((G n).flow.scalar (t n) (y n)) := hxc n
   have hQ1 (n : ℕ) : 1 ≤ (Asl n).flow.scalar (t n) (x n).val := by
     rw [hxQ n]
-    linarith [hQy n, hΛ n, hn0 n]
+    linarith only [hQy n, hΛ n, hn0 n, hK1]
   have hlp := localPropagationRadius_pos Cgrad.coe_nonneg
   have hr₀ (n : ℕ) : 0 < localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n)))) := by
@@ -141,22 +144,22 @@ private theorem false_of_terminal_counterexamples {ε : ℝ}
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     rw [hxQ n]
-    linarith [hQy n, hΛ n, hK1]
+    linarith only [hQy n, hΛ n, hK1]
   have htime : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val * t n) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     have ht0 : 0 ≤ t n := ((H n).toHistory.time_nonneg _).trans (ht n).le
     rw [hxQ n]
     have := mul_le_mul_of_nonneg_right (hQy n) ht0
-    linarith [hΛt n, hK1]
+    linarith only [this, hΛt n, hK1]
   have hσQ (n : ℕ) : 1 ≤ ρ n * Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     have h1 : 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) :=
-      le_trans (by linarith [hn0 n]) (hρ n)
+      le_trans (by linarith only [hn0 n, hK1]) (hρ n)
     have hρpos : 0 ≤ ρ n := by
       by_contra hneg
       have := mul_nonpos_of_nonpos_of_nonneg (not_le.mp hneg).le
         (Real.sqrt_nonneg ((G n).flow.scalar (t n) (y n)))
-      linarith
+      linarith only [this, h1]
     rw [hxQ n]
     exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hQy n)) hρpos)
   obtain ⟨B, hB⟩ := RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces
@@ -187,7 +190,7 @@ private theorem false_of_terminal_counterexamples {ε : ℝ}
   have hsy : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
   have hratio : Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) ≤
       Real.sqrt K * Real.sqrt ((G n).flow.scalar (t n) (y n)) := by
-    rw [← Real.sqrt_mul (by linarith), hxQ n]
+    rw [← Real.sqrt_mul (zero_le_one.trans hK1), hxQ n]
     exact Real.sqrt_le_sqrt (hQK n)
   have hxz : riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n) <
       ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
@@ -226,7 +229,7 @@ private theorem false_of_terminal_counterexamples {ε : ℝ}
           rw [div_le_iff₀ hsy]
           exact hratio
       _ < ENNReal.ofReal (2 * A * Real.sqrt K + 1) :=
-          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
+          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (lt_add_one _)
   have hle := hn z' hdist
   have hscal : metricScalarAt ((Asl n).endpointTerminalLimitMetric _).metric z' =
       (G n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
@@ -241,10 +244,18 @@ private theorem false_of_terminal_counterexamples {ε : ℝ}
         B * (K * (G n).flow.scalar (t n) (y n)) := mul_le_mul_of_nonneg_left hQKn hB0
     have h2 : B * K * (G n).flow.scalar (t n) (y n) ≤ n * (G n).flow.scalar (t n) (y n) :=
       mul_le_mul_of_nonneg_right hceil hRyn.le
-    nlinarith
+    have h3 : (n : ℝ) * (G n).flow.scalar (t n) (y n) <
+        ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) :=
+      mul_lt_mul_of_pos_right (by linarith only [hK1]) hRyn
+    have h2' : B * (K * (G n).flow.scalar (t n) (y n)) ≤
+        (n : ℝ) * (G n).flow.scalar (t n) (y n) := by
+      simpa only [mul_assoc] using h2
+    exact hbig.not_ge (hle.trans (h1.trans (h2'.trans h3.le)))
   · have h1 : B * max (q n) ((G n).flow.scalar (t n) (y n)) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg hB0.le (by linarith [hQy n])
-    nlinarith
+      mul_nonpos_of_nonpos_of_nonneg hB0.le ((hRpos n).le.trans (hQy n))
+    have hpos : 0 < ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) :=
+      mul_pos (by linarith only [hn1, hK1]) hRyn
+    exact (hpos.trans hbig).not_ge (hle.trans h1)
 
 theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
@@ -281,11 +292,11 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
-    linarith
+    linarith only [h]
   have hTE := StandardCap.transitionEnd_pos
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
   have hDn (n : ℕ) : StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + n := by
-    linarith [hn0 n]
+    linarith only [hn0 n]
   have hK1 : (1 : ℝ) ≤ max Cq 1 := le_max_right _ _
   choose ε₀ hε₀ hsc using fun n : ℕ =>
     exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
@@ -295,8 +306,8 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoin
   choose H hend s G hG p₀ δb ρb p records hrec hRrad hord hζ t ht hts y q ρ hq hqy hΛ hΛt hW
     hslabs hder hgrad hpinch hpinchG hnc hρ hnot z hz hbad using fun n : ℕ =>
     hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (StandardCap.transitionEnd + 1 + n)
-      (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n)) (by linarith [hn0 n])
-      (by linarith [hn0 n]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
+      (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n)) (by linarith only [hn0 n, hK1])
+      (by linarith only [hn0 n, hK1]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
   have hcan (n : ℕ) := (hrec n).2.2.2.2.2.1
   have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := by
     rw [(hrec n).2.1]
@@ -330,7 +341,7 @@ theorem RetainedCoreHistory.CapWindowPoint.mono
     (h : H.CapWindowPoint records k y t D θ) (hD : D ≤ D') (hθ : θ ≤ θ') :
     H.CapWindowPoint records k y t D' θ' := by
   obtain ⟨j, hl, A, b, x, hx, hxn, hage⟩ := h
-  refine ⟨j, hl, A, b, x, hx, by linarith, hage.trans ?_⟩
+  refine ⟨j, hl, A, b, x, hx, by linarith only [hxn, hD], hage.trans ?_⟩
   exact mul_le_mul_of_nonneg_right hθ (inv_nonneg.mpr ((records j).static b).neck.scale_pos.le)
 
 theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal

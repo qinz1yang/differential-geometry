@@ -52,15 +52,15 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 theorem fdc02_ratio_numbers_FDC {Δ k ζ η a u : ℝ} (hΔ : 2 ≤ Δ)
     (hk : k ≤ 10001 / 5120000) (ha : 9 / 10 < a) (hav : a < ζ + k) (hu : u < 4 * Δ * a)
     (hζη : ζ * |η| < u + k) : 898 / 1000 < ζ ∧ |η| < 401 / 100 * Δ := by
-  have hζ : 898 / 1000 < ζ := by linarith
+  have hζ : 898 / 1000 < ζ := by linarith only [ha, hav, hk]
   refine ⟨hζ, ?_⟩
   by_contra hcon
   push Not at hcon
-  have h1 : ζ * (401 / 100 * Δ) ≤ ζ * |η| := mul_le_mul_of_nonneg_left hcon (by linarith)
-  have h2 : 4 * Δ * a < 4 * Δ * (ζ + k) := mul_lt_mul_of_pos_left hav (by linarith)
-  have h3 : 898 / 1000 * Δ < ζ * Δ := mul_lt_mul_of_pos_right hζ (by linarith)
-  have h4 : k * Δ ≤ 10001 / 5120000 * Δ := mul_le_mul_of_nonneg_right hk (by linarith)
-  nlinarith
+  have h1 : ζ * (401 / 100 * Δ) ≤ ζ * |η| := mul_le_mul_of_nonneg_left hcon (by linarith only [hζ])
+  have h2 : 4 * Δ * a < 4 * Δ * (ζ + k) := mul_lt_mul_of_pos_left hav (by linarith only [hΔ])
+  have h3 : 898 / 1000 * Δ < ζ * Δ := mul_lt_mul_of_pos_right hζ (by linarith only [hΔ])
+  have h4 : k * Δ ≤ 10001 / 5120000 * Δ := mul_le_mul_of_nonneg_right hk (by linarith only [hΔ])
+  linarith only [h1, h2, h3, h4, hζη, hu, hk, hΔ]
 
 /-- **The weak high height numbers**: `z ≥ .6`, `F > 8Δr`, `zF − c₂r < A ≤ 4Δs`, `s < (1 + c₀)r`,
 `c₀, c₂ ≤ 1/512`, `Δ ≥ 1` are contradictory. -/
@@ -72,10 +72,11 @@ theorem fdc02_height_high_numbers_weak_FDC {Δ r F A s c₀ c₂ z : ℝ} (hΔ :
     mul_le_mul_of_nonneg_left hs.le (by positivity)
   have h2 : c₀ * r ≤ 1 / 512 * r := mul_le_mul_of_nonneg_right hc₀ hr.le
   have h3 : c₂ * r ≤ 1 / 512 * r := mul_le_mul_of_nonneg_right hc₂ hr.le
-  have h4 : r ≤ Δ * r := by nlinarith
-  have h5 : Δ * (c₀ * r) ≤ Δ * (1 / 512 * r) := mul_le_mul_of_nonneg_left h2 (by linarith)
-  have h6 : 6 / 10 * (8 * Δ * r) ≤ z * F := mul_le_mul hz hF.le (by positivity) (by linarith)
-  nlinarith
+  have h4 : r ≤ Δ * r := by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hΔ hr.le
+  have h5 : Δ * (c₀ * r) ≤ Δ * (1 / 512 * r) := mul_le_mul_of_nonneg_left h2 (by linarith only [hΔ])
+  have h6 : 6 / 10 * (8 * Δ * r) ≤ z * F := mul_le_mul hz hF.le (by positivity) (by linarith only [hz])
+  linarith only [h1, h3, h4, h5, h6, hA, hAs, hr]
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -101,11 +102,11 @@ theorem ratio_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ
     q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ 898 / 1000 < P.edge.cutoff j.1 q ∧
       |P.edge.coord j.1 q| < 401 / 100 * Δ := by
   obtain ⟨hΛ, -, -, -, hLΛ, -⟩ := C.std
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hc2 : c 2 ≤ 1 / 512 := C.numbers.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hc2pos : 0 < c 2 := by
     obtain ⟨h0, h1, h2⟩ := C.accuracy_order_EDPE
-    linarith
+    linarith only [h0, h1, h2]
   have hrj := hρ j.1
   have hζI := cgpEdgeCutoff_mem_Icc P.toLocalChartFamily hΔ0 j.1 q
   have hζ0 : P.edge.cutoff j.1 q ≠ 0 := by
@@ -113,20 +114,20 @@ theorem ratio_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ
     have h := C.prefix_am0.2.2 (.inr (.inr j)) q h0
     change |blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j))) (C.E q)| ≤ ρ j.1 / 32 at h
-    have := (abs_le.mp h).2
-    linarith
+    have hmarker := (abs_le.mp h).2
+    linarith only [hmarker, hv, hrj]
   have hball : q ∈ ball j.1 (100 * Δ * ρ j.1) :=
     cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inr (.inr j)) q hζ0
   have hρq : ρ q ≤ (1 + 1 / 10000) * ρ j.1 := by
     have h1 := (abs_le.mp (scale_ratio_ball_EDPE P hΛ hball)).2
-    have h2 : 100 * Δ * Λ ≤ 1 / 10000 := by nlinarith
-    have h4 : ρ q / ρ j.1 ≤ 1 + 1 / 10000 := by linarith
+    have h2 : 100 * Δ * Λ ≤ 1 / 10000 := by linarith only [hLΛ]
+    have h4 : ρ q / ρ j.1 ≤ 1 + 1 / 10000 := by linarith only [h1, h2]
     rwa [div_le_iff₀ hrj] at h4
   have hk : c 2 * ρ q ≤ 10001 / 5120000 * ρ j.1 := by
     have h1 := mul_le_mul_of_nonneg_left hρq hc2pos.le
     have h2 : c 2 * ((1 + 1 / 10000) * ρ j.1) ≤ 1 / 512 * ((1 + 1 / 10000) * ρ j.1) :=
       mul_le_mul_of_nonneg_right hc2 (by positivity)
-    linarith
+    linarith only [h1, h2]
   have herr := C.stage_error_lt.2.2 q
   have hblk := cgpGlobalMap_edgeBlock P.toLocalChartFamily P.zero j q
   have hm0 : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -163,15 +164,17 @@ theorem ratio_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ
       (.inr (.inr (.inl j))) (C.E q)‖ with hUdef
   have hav : v / ρ j.1 < P.edge.cutoff j.1 q + 10001 / 5120000 := by
     rw [div_lt_iff₀ hrj]
-    have := (abs_lt.mp (lt_of_le_of_lt hmd herr)).2
-    linarith
+    have hmarker := (abs_lt.mp (lt_of_le_of_lt hmd herr)).2
+    linarith only [hmarker, hk]
   have ha : 9 / 10 < v / ρ j.1 := by
     rw [lt_div_iff₀ hrj]
-    linarith
+    exact hv
   have hu' : U / ρ j.1 < 4 * Δ * (v / ρ j.1) := by
     rw [div_lt_iff₀ hrj]
-    have : 4 * Δ * (v / ρ j.1) * ρ j.1 = 4 * Δ * v := by field_simp
-    linarith
+    have hcancel : 4 * Δ * (v / ρ j.1) * ρ j.1 = 4 * Δ * v := by
+      field_simp [ne_of_gt hrj]
+    rw [hcancel]
+    exact hu
   have hζη : P.edge.cutoff j.1 q * |P.edge.coord j.1 q| < U / ρ j.1 + 10001 / 5120000 := by
     have htri := norm_le_insert' (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero =>
       ℝ²) (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q))
@@ -180,8 +183,8 @@ theorem ratio_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ
     rw [hv0, norm_sub_rev] at htri
     have h2 : ρ j.1 * (P.edge.cutoff j.1 q * |P.edge.coord j.1 q|) <
         ρ j.1 * (U / ρ j.1 + 10001 / 5120000) := by
-      have : ρ j.1 * (U / ρ j.1) = U := by field_simp
-      nlinarith
+      have hcancel : ρ j.1 * (U / ρ j.1) = U := by field_simp [ne_of_gt hrj]
+      linarith only [htri, hvd, herr, hk, hcancel]
     exact lt_of_mul_lt_mul_left h2 hrj.le
   obtain ⟨h1, h2⟩ := fdc02_ratio_numbers_FDC hΔ le_rfl ha hav hu' hζη
   exact ⟨hball, h1, h2⟩
@@ -196,49 +199,49 @@ theorem ratio_height_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
         C.scale p ≤ 4 * Δ}) :
     P.edge.smoothing q / ρ q < 401 / 100 * Δ := by
   obtain ⟨-, hΔ, -⟩ := C.std
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hc0 : c 0 ≤ 1 / 512 := C.numbers.2.2.1
   have hc2 : c 2 ≤ 1 / 512 := C.numbers.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hrq := hρ q
   rcases hV with ht | ⟨hs, hT⟩
   · have ht' : P.edge.smoothing q / ρ q ≤ 7 / 20 * Δ := ht
-    linarith
+    linarith only [ht', hΔ]
   by_cases ht35 : P.edge.smoothing q / ρ q ≤ 7 / 20 * Δ
-  · linarith
+  · linarith only [ht35, hΔ]
   push Not at ht35
   have hA := (abs_lt.mp (C.heightAxis_value_EDPE q).1).1
   have hsρ : C.scale q < (1 + c 0) * ρ q := by
-    have := (abs_lt.mp (C.scale_pos q).1).2
-    linarith
+    have hscale := (abs_lt.mp (C.scale_pos q).1).2
+    linarith only [hscale]
   have hAs : EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
       (C.E q)) ≤ 4 * Δ * C.scale q := by
     rwa [div_le_iff₀ hs] at hT
   by_cases ht8 : P.edge.smoothing q / ρ q ≤ 8 * Δ
-  · have hz := edgeMarker_eq_one_EDPE P hΔ0 hj hball hη8 (by linarith) ht8
+  · have hz := edgeMarker_eq_one_EDPE P hΔ0 hj hball hη8 (by linarith only [ht35, hΔ]) ht8
     rw [hz, one_mul] at hA
     rw [div_lt_iff₀ hrq]
-    exact fdc02_height_low_numbers_FDC hΔ hrq hc0 hc2 (by linarith) hAs hsρ
+    exact fdc02_height_low_numbers_FDC hΔ hrq hc0 hc2 (by linarith only [hA]) hAs hsρ
   · exfalso
     push Not at ht8
     have hu3 : 3 / 10 ≤ cgpHeight P.toLocalChartFamily q / Δ := by
       rw [le_div_iff₀ hΔ0]
       change 3 / 10 * Δ ≤ P.edge.smoothing q / ρ q
-      linarith
+      linarith only [ht8, hΔ]
     have hid := cgp01_edge_identity P.toLocalChartFamily hj hball hη8 hΔ0
     have hsum : 3 / 4 ≤ cgpEdgeSum P.toLocalChartFamily q := by
       have h := le_cgpEdgeSum_GAFS P.toLocalChartFamily hΔ0 j q
-      linarith
+      linarith only [h, hζk]
     have hz : cgpEdgeMarker P.toLocalChartFamily q = P.edge.cutoff j.1 q *
         cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum P.toLocalChartFamily q) := by
       rw [cgpEdgeMarker, cgpEdgeH_eq_of_le hu3, hid]
     have hzlo : 6 / 10 ≤ cgpEdgeMarker P.toLocalChartFamily q := by
       rw [hz]
-      have h := mul_le_mul hζk.le (edgeSumRamp_ge_FDC hsum) (by norm_num) (by linarith)
-      linarith
+      have h := mul_le_mul hζk.le (edgeSumRamp_ge_FDC hsum) (by norm_num) (by linarith only [hζk])
+      linarith only [h]
     have hP8 : 8 * Δ * ρ q < P.edge.smoothing q := by
       rwa [lt_div_iff₀ hrq] at ht8
-    exact fdc02_height_high_numbers_weak_FDC hΔ hrq hc0 hc2 hzlo hP8 (by linarith) hAs hsρ
+    exact fdc02_height_high_numbers_weak_FDC hΔ hrq hc0 hc2 hzlo hP8 (by linarith only [hA]) hAs hsρ
 
 /-- **EDP02's (ELoc) for every ratio preimage** (`Δ ≥ 2`): `v_i(E q) > .9R_i`,
 `|u_i(E q)| < 4Δ v_i(E q)` and `q ∈ V` give `q ∈ U_i`, `|η_i(q)| < 4.01Δ`, `t(q) < 4.01Δ`,
@@ -255,12 +258,12 @@ theorem ratio_localization_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 �
         C.scale p ≤ 4 * Δ}) :
     q ∈ ball j.1 (100 * Δ * ρ j.1) ∧ |P.edge.coord j.1 q| < 401 / 100 * Δ ∧
       P.edge.smoothing q / ρ q < 401 / 100 * Δ ∧ P.edge.cutoff j.1 q = 1 := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have h := C.ratio_original_FDC hΔ j hv hu
-  have hη8 : |P.edge.coord j.1 q| < 8 * Δ := by linarith [h.2.2]
+  have hη8 : |P.edge.coord j.1 q| < 8 * Δ := by linarith only [h.2.2, hΔ]
   have ht := C.ratio_height_FDC j h.1 hη8 h.2.1 hV
-  exact ⟨h.1, h.2.2, ht, edge_cutoff_eq_one_EDPE P hΔ0 hj h.1 hη8 (by linarith)⟩
+  exact ⟨h.1, h.2.2, ht, edge_cutoff_eq_one_EDPE P hΔ0 hj h.1 hη8 (by linarith only [ht, hΔ])⟩
 
 /-- **(ELoc) with the ratio condition on `π₂E q`** (the base condition of `B₂`). -/
 theorem stageTwo_ratio_localization_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)

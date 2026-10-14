@@ -1038,30 +1038,18 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
             (intrinsicGeodesic
               (I := 𝓘(Real, E)) gExt hExt z.1 z.2.2) 1
               (1 : Real)) := by
+  intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
+    continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
+  letI := riemannianBundle
+  letI := tangentNormedGroup
+  letI := tangentNormedSpace
+  letI := tangentENorm
+  letI := continuousBundle
+  letI := emetricSpace
+  letI := riemannianManifold
+  letI := uniformSpace
+  letI := completeSpace
   dsimp only
-  let : RiemannianBundle
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let (z : E) : NormedAddCommGroup (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let (z : E) : NormedSpace Real (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let : ∀ z : E, ENormSMulClass Real (TangentSpace 𝓘(Real, E) z) :=
-    fun _ => inferInstance
-  let : IsContinuousRiemannianBundle E
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro z w r; rfl⟩
-  let : EMetricSpace E :=
-    EMetricSpace.ofRiemannianMetric 𝓘(Real, E) E
-  let : IsRiemannianManifold 𝓘(Real, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E :=
-    hcomplete.complete
-  let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
-    fun z w =>
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm
-        (I := 𝓘(Real, E)) gExt z w
   let F : E × E → E := fun z =>
     expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
   let ell : E × E → Real := fun z =>
@@ -1274,30 +1262,18 @@ private theorem exists_period_of_minimal_bigon
             intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 s) ∧
         ∀ t ∈ Ioo (0 : ℝ) (2 * T),
           ‖intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 t‖ ≤ a := by
+  intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
+    continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
+  letI := riemannianBundle
+  letI := tangentNormedGroup
+  letI := tangentNormedSpace
+  letI := tangentENorm
+  letI := continuousBundle
+  letI := emetricSpace
+  letI := riemannianManifold
+  letI := uniformSpace
+  letI := completeSpace
   dsimp only
-  let : RiemannianBundle
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let (z : E) : NormedAddCommGroup (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let (z : E) : NormedSpace Real (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let : ∀ z : E, ENormSMulClass Real (TangentSpace 𝓘(Real, E) z) :=
-    fun _ => inferInstance
-  let : IsContinuousRiemannianBundle E
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro z w r; rfl⟩
-  let : EMetricSpace E :=
-    EMetricSpace.ofRiemannianMetric 𝓘(Real, E) E
-  let : IsRiemannianManifold 𝓘(Real, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E :=
-    hcomplete.complete
-  let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
-    fun z w =>
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm
-        (I := 𝓘(Real, E)) gExt z w
   intro hcore hnot
   let F : E × E → E := fun z =>
     expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
@@ -1686,30 +1662,18 @@ private theorem short_geodesic_bigons_compact
       expMapIntrinsic gExt hExt z.1 z.2
     let ell : E × E → ℝ := fun z => Real.sqrt (gExt.inner z.1 z.2 z.2)
     IsCompact (shortBigons F ell a L) ∧ Continuous ell := by
+  intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
+    continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
+  letI := riemannianBundle
+  letI := tangentNormedGroup
+  letI := tangentNormedSpace
+  letI := tangentENorm
+  letI := continuousBundle
+  letI := emetricSpace
+  letI := riemannianManifold
+  letI := uniformSpace
+  letI := completeSpace
   dsimp only
-  let : RiemannianBundle
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let (z : E) : NormedAddCommGroup (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let (z : E) : NormedSpace Real (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let : ∀ z : E, ENormSMulClass Real (TangentSpace 𝓘(Real, E) z) :=
-    fun _ => inferInstance
-  let : IsContinuousRiemannianBundle E
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro z w r; rfl⟩
-  let : EMetricSpace E :=
-    EMetricSpace.ofRiemannianMetric 𝓘(Real, E) E
-  let : IsRiemannianManifold 𝓘(Real, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E :=
-    hcomplete.complete
-  let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
-    fun z w =>
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm
-        (I := 𝓘(Real, E)) gExt z w
   intro hshortNotConj hLpos
   let F : E × E → E := fun z =>
     expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
@@ -1894,30 +1858,18 @@ private theorem exists_nonzero_minimal_bigon
         IsMinOn total (shortBigons F ell a L) z₁ ∧
         z₁.2.1 ≠ 0 ∧ z₁.2.2 ≠ 0 ∧
         (ell (z₁.1, z₁.2.1) < L ∨ ell (z₁.1, z₁.2.2) < L) := by
+  intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
+    continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
+  letI := riemannianBundle
+  letI := tangentNormedGroup
+  letI := tangentNormedSpace
+  letI := tangentENorm
+  letI := continuousBundle
+  letI := emetricSpace
+  letI := riemannianManifold
+  letI := uniformSpace
+  letI := completeSpace
   dsimp only
-  let : RiemannianBundle
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let (z : E) : NormedAddCommGroup (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let (z : E) : NormedSpace Real (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let : ∀ z : E, ENormSMulClass Real (TangentSpace 𝓘(Real, E) z) :=
-    fun _ => inferInstance
-  let : IsContinuousRiemannianBundle E
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro z w r; rfl⟩
-  let : EMetricSpace E :=
-    EMetricSpace.ofRiemannianMetric 𝓘(Real, E) E
-  let : IsRiemannianManifold 𝓘(Real, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E :=
-    hcomplete.complete
-  let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
-    fun z w =>
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm
-        (I := 𝓘(Real, E)) gExt z w
   intro hcore
   let F : E × E → E := fun z =>
     expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
@@ -2060,30 +2012,17 @@ theorem exists_periodic_geodesic_of_expMapIntrinsic_eq
             intrinsicGeodesic gExt hExt x₁ u₁ s) ∧
           ∀ t ∈ Ioo (0 : ℝ) (2 * T),
             ‖intrinsicGeodesic gExt hExt x₁ u₁ t‖ ≤ a := by
-  dsimp only
-  let : RiemannianBundle
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let (z : E) : NormedAddCommGroup (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let (z : E) : NormedSpace Real (TangentSpace 𝓘(Real, E) z) :=
-    inferInstance
-  let : ∀ z : E, ENormSMulClass Real (TangentSpace 𝓘(Real, E) z) :=
-    fun _ => inferInstance
-  let : IsContinuousRiemannianBundle E
-      (fun z : E ↦ TangentSpace 𝓘(Real, E) z) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro z w r; rfl⟩
-  let : EMetricSpace E :=
-    EMetricSpace.ofRiemannianMetric 𝓘(Real, E) E
-  let : IsRiemannianManifold 𝓘(Real, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E :=
-    hcomplete.complete
-  let hExt : ∀ (z : E) (w : TangentSpace 𝓘(Real, E) z),
-      ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z w w)) :=
-    fun z w =>
-      tensor0SBundle_enorm_eq_riemannianBundle_enorm
-        (I := 𝓘(Real, E)) gExt z w
+  intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
+    continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
+  letI := riemannianBundle
+  letI := tangentNormedGroup
+  letI := tangentNormedSpace
+  letI := tangentENorm
+  letI := continuousBundle
+  letI := emetricSpace
+  letI := riemannianManifold
+  letI := uniformSpace
+  letI := completeSpace
   intro hcore hshortNotConj x y u v hx hy huL hvL huEnd hvEnd huv
   let F : E × E → E := fun z =>
     expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2

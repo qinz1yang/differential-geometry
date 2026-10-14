@@ -354,8 +354,10 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
     have h3 : metricScalarAt (G s) x = a := rfl
     linarith
   have hzq : q < metricScalarAt (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi xk) := by linarith
-  rcases hWi (σ s (f (ψ i))) hσIi hsE _ hzball hzq with h1 | h2 | hZ
-  rotate_left 2
+  have halt := hWi (σ s (f (ψ i))) hσIi hsE _ hzball hzq
+  rw [← or_assoc] at halt
+  rcases halt with hneck | hZ
+  swap
   · refine (hcptP ?_).elim
     have : LocallyConnectedSpace (W k (f (ψ i))) :=
       ChartedSpace.locallyConnectedSpace ThreeSpace _
@@ -369,25 +371,22 @@ theorem neck_alternatives_of_local_flow_limit_on_window {alpha : ℝ} (halpha : 
       exact hWFi y'.2
     · refine ⟨φ k (ψ i) hi xk, mem_connectedComponent, ?_⟩
       exact hφF k (ψ i) hi xk
-  all_goals
-    have hcases := hcore (G s) hgs (V k) (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi)
-      (hφ k (ψ i) hi)
-      (hinj (ψ i) hi) xk rfl hball_k
-      (fun y hy v => by
-        have h1 := ((hq2 y hy v).1)
-        rw [hseq] at h1
-        linarith)
-      (fun y hy r hr => by
-        have h1 := hj y hy r hr
-        rw [hseq] at h1
-        exact h1)
-      (fun y hy => by
-        have h1 := hsc y hy
-        rw [Real.dist_eq, hseq] at h1
-        exact h1)
-      (by first | exact Or.inl h1 | exact Or.inr h2)
-    rcases hcases with h1 | ⟨w, hw, hxw, hdw⟩
-    · exact Or.inl h1
-    · exact Or.inr (Or.inl ⟨w, hw, hxw, hdw⟩)
+  have hcases := hcore (G s) hgs (V k) (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi)
+    (hφ k (ψ i) hi)
+    (hinj (ψ i) hi) xk rfl hball_k
+    (fun y hy v => by
+      have h1 := ((hq2 y hy v).1)
+      rw [hseq] at h1
+      linarith)
+    (fun y hy r hr => by
+      have h1 := hj y hy r hr
+      rw [hseq] at h1
+      exact h1)
+    (fun y hy => by
+      have h1 := hsc y hy
+      rw [Real.dist_eq, hseq] at h1
+      exact h1)
+    hneck
+  exact hcases.imp_right Or.inl
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

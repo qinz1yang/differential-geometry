@@ -149,7 +149,7 @@ theorem SpatialLocalCap.exists_truncated_compactDomain
           have hqcore : cap.tubeMap q ∈ cap.core.carrier := hqy.symm ▸ hy
           have heq := (cap.tubeMap_mem_core_iff
             ⟨hq.2.1.trans' (half_pos hc.1).le, hq.2.2⟩).mp hqcore
-          linarith [hq.2.1]
+          linarith only [hq.2.1, hc.1, heq]
         have hclosed : IsClosed (cap.tubeMap '' (univ ×ˢ Icc (c / 2) 1)) :=
           ((isCompact_univ.prod isCompact_Icc).image_of_continuousOn
             (cap.tubeMap.contMDiffOn_toFun.continuousOn.mono (fun q hq =>
@@ -163,7 +163,7 @@ theorem SpatialLocalCap.exists_truncated_compactDomain
           have hzhalf : z.2 < c / 2 := by
             by_contra hn
             exact hq.2 ⟨z, ⟨hz.1, le_of_not_gt hn, hz.2.2⟩, rfl⟩
-          exact Or.inr ⟨z, ⟨hz.1, hz.2.1, by linarith⟩, rfl⟩
+          exact Or.inr ⟨z, ⟨hz.1, hz.2.1, by linarith only [hzhalf, hc.1]⟩, rfl⟩
       exact mem_interior_iff_mem_nhds.mpr hVnear
   have hfront : frontier V = range (fun q : Sphere 2 => cap.tubeMap (q, c)) := by
     apply Subset.antisymm
@@ -531,10 +531,10 @@ theorem TerminalLimitMetric.eventually_spatial_cap_neck_compact_capture
   have hcenter : ∀ᶠ t in 𝓝[<] s,
       G.flow.scalar t x.val < |metricScalarAt L.metric x| + 1 :=
     (L.tendsto_metricScalarAt x).eventually_lt_const
-      (by linarith [le_abs_self (metricScalarAt L.metric x)])
+      (by linarith only [le_abs_self (metricScalarAt L.metric x)])
   obtain ⟨d', hd', hcenter'⟩ :=
     (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset G.lt).mp hcenter
-  have hfac : 1 ≤ 1 + 4323 * eps := by linarith
+  have hfac : 1 ≤ 1 + 4323 * eps := by linarith only [heps]
   refine ⟨K, hK, v, neck, hmap, hv, ?_⟩
   filter_upwards [hτ.eventually (Ioo_mem_nhdsLT hd.2),
     hτ.eventually (Ioo_mem_nhdsLT hd'.2)] with n hn hn'
@@ -620,7 +620,7 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_spatial_caps
     have hr := (hn₀ (n + n₀) (by omega)).2.1.1
     have he := abs_lt.mp ((hn₀ (n + n₀) (by omega)).2.2 (v' n) (hvK n))
     change qmin ≤ metricScalarAt (G.flow.base.metric (τ (n + n₀))) (v' n).val at hr
-    linarith [he.2]
+    linarith only [he.2, hr, hqmin]
   have hwindow (n : ℕ) (z : neckBuffer δ) :
       (neck (n + n₀)).map z.val ∈ Subtype.val '' K := by
     apply hsub n
@@ -628,10 +628,10 @@ theorem TerminalLimitMetric.eventually_normalizedNeck_of_spatial_caps
     refine ⟨z.val, ⟨mem_univ _, ?_, ?_⟩, rfl⟩
     · have hz := z.property.1
       change -δ⁻¹ - 1 < z.val.2 at hz
-      linarith
+      linarith only [hz, hfit]
     · have hz := z.property.2
       change z.val.2 < δ⁻¹ + 1 at hz
-      linarith
+      linarith only [hz, hfit]
   have hregular (n : ℕ) (z : neckBuffer δ) :
       (neck (n + n₀)).map z.val ∈ G.terminalRegularRegion := by
     obtain ⟨y, hy, he⟩ := hwindow n z
@@ -694,16 +694,16 @@ theorem TerminalLimitMetric.eventually_scalar_bounds_on_spatial_domains
     have hm := mul_le_mul_of_nonneg_left hs.1 hC2pos.le
     simpa only [← mul_assoc, mul_inv_cancel₀ hC2pos.ne', one_mul] using hm
   have herr : metricScalarAt L.metric x / (8 * C2) ≤ metricScalarAt L.metric x / 8 :=
-    div_le_div_of_nonneg_left hx.le (by norm_num) (by linarith)
+    div_le_div_of_nonneg_left hx.le (by norm_num) (by linarith only [hC2])
   constructor
   · apply (div_lt_iff₀ (by positivity : 0 < 4 * C2)).mpr
     have hm := mul_lt_mul_of_pos_left hyc.2 hC2pos
     have heq : C2 * (metricScalarAt L.metric x / (8 * C2)) = metricScalarAt L.metric x / 8 := by
       field_simp
     rw [heq] at hm
-    nlinarith [hxc.1]
+    nlinarith only [hxc.1, hslo, hm]
   · have hm := mul_lt_mul_of_pos_left hxc.2 hC2pos
-    nlinarith [hs.2, hyc.1, hx, hC2]
+    nlinarith only [hm, hs.2, hyc.1, herr, hx, hC2]
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
@@ -745,7 +745,7 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck_of_spat
   have hlen : (102 : ℝ) < δ⁻¹ :=
     (lt_inv_comm₀ (by norm_num) N.delta_pos).mpr (by simpa only [one_div] using hδ)
   have hmid (q : Sphere 2) : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ := by
-    constructor <;> linarith
+    constructor <;> linarith only [hlen]
   let e : Sphere 2 → G.terminalRegularOpen := fun q =>
     (N.cylindricalChart.chart ⟨(q, 1 / 2), hmid q⟩ : G.terminalRegularOpen)
   have he (q : Sphere 2) : (e q).val = cap.tubeMap (q, 1 / 2) :=
@@ -800,19 +800,19 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck_of_spat
   · intro z hz
     have hztest : z ∈ neckClosedTest δ := by
       change -δ⁻¹ ≤ z.val.2 ∧ z.val.2 ≤ δ⁻¹
-      constructor <;> linarith [hz.1, hz.2]
+      constructor <;> linarith only [hlen, hz.1, hz.2]
     have hy : N.chart z ∈ N.cylindricalChart.region (neckClosedTest δ) := by
       refine ⟨N.cylindricalChart.chart z, ⟨z, hztest, rfl⟩, ?_⟩
       exact N.cylindricalChart_chart_apply z
     exact N.cylindricalChart.scalar_comparison_of_metricCloseOn L.metric δ
-      (by linarith) (N.cylindricalChart_metricCloseOn hk) (N.chart z) hy
+      (by linarith only [hδ]) (N.cylindricalChart_metricCloseOn hk) (N.chart z) hy
   · intro z hz j hj
     apply N.cylindricalChart_metricCloseOn hk z ?_ j hj
     change -δ⁻¹ ≤ z.val.2 ∧ z.val.2 ≤ δ⁻¹
-    constructor <;> linarith [hz.1, hz.2]
+    constructor <;> linarith only [hlen, hz.1, hz.2]
   · intro q z hz
     change -δ⁻¹ - 1 < z ∧ z < δ⁻¹ + 1
-    constructor <;> linarith [hz.1, hz.2]
+    constructor <;> linarith only [hlen, hz.1, hz.2]
   · intro q
     obtain ⟨hz, hq⟩ := hcoord' q
     have hpoint : (c'.toFun q).val = cap.tubeMap (q.1, 1 / 2 + (q.2 : ℝ)) :=
@@ -822,9 +822,9 @@ theorem TerminalLimitMetric.exists_cap_midpoint_region_of_normalizedNeck_of_spat
     rw [hpoint, hK₀]
     have hs : 1 / 2 + (q.2 : ℝ) ∈ Icc (0 : ℝ) 1 := by
       have hc' : c'.radius < 1 / 4 := hc
-      constructor <;> linarith [q.2.property.1, q.2.property.2]
+      constructor <;> linarith only [hc', q.2.property.1, q.2.property.2]
     rw [cap.mem_truncated_core_on_tube (by norm_num : (1 / 2 : ℝ) ∈ Ioo 0 1) q.1 hs]
-    constructor <;> intro h <;> linarith
+    constructor <;> intro h <;> linarith only [h]
 
 theorem TerminalLimitMetric.eventually_spatial_cap_midpoint_region
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
@@ -866,7 +866,7 @@ theorem TerminalLimitMetric.eventually_spatial_cap_midpoint_region
   obtain ⟨K₀, hK₀, v, neck, _, _, hcapture⟩ :=
     L.eventually_spatial_cap_neck_compact_capture hτ x W hW cap depth hcap
   have hnorm := L.eventually_normalizedNeck_of_spatial_caps hτ x hx
-    hδ (by linarith) hepsδ hfit k hk W hW cap depth hcap
+    hδ (by linarith only [hδsmall]) hepsδ hfit k hk W hW cap depth hcap
   have hbound := L.eventually_scalar_bounds_on_spatial_domains hτ x hx W hK₀
     (hcapture.mono fun n hn => subset_union_left.trans hn)
   filter_upwards [hcapture, hnorm, hbound] with n hcn hnn hbn
@@ -879,7 +879,7 @@ theorem TerminalLimitMetric.eventually_spatial_cap_midpoint_region
     fun z => (hNmap z).trans (hmap z.val).symm
   obtain ⟨K, e, hK, hxK, hKU, hfront, hemb, heold, heN, hscalar, hmetric, hdomain, hc⟩ :=
     L.exists_cap_midpoint_region_of_normalizedNeck_of_spatialCap
-      (cap n) hU N (by linarith) h2k hNcap
+      (cap n) hU N (by linarith only [hδsmall]) h2k hNcap
   have hC2 : 1 ≤ C2 := (W n).one_le_comparison_constant
   have hC2pos : 0 < C2 := zero_lt_one.trans_le hC2
   have hvU : vn.val ∈ (W n).domain.carrier := (cap n).union_eq.symm ▸ Or.inr hvn
@@ -890,9 +890,9 @@ theorem TerminalLimitMetric.eventually_spatial_cap_midpoint_region
   have hlo : metricScalarAt L.metric x / (2 * C2) <
       3 * metricScalarAt L.metric x / (4 * C2) := by
     apply (div_lt_div_iff₀ (by positivity : 0 < 2 * C2) (by positivity : 0 < 4 * C2)).mpr
-    nlinarith
+    nlinarith only [mul_pos hC2pos hx]
   have hhi : 3 * C2 * metricScalarAt L.metric x / 2 <
-      2 * C2 * metricScalarAt L.metric x := by nlinarith [mul_pos hC2pos hx]
+      2 * C2 * metricScalarAt L.metric x := by nlinarith only [mul_pos hC2pos hx]
   refine ⟨N, K, e, hK, hxK, hKU, ?_, ?_, hfront, hemb, heold, heN, hmetric, hdomain, hc⟩
   · intro y hy
     exact ⟨hlo.trans (hbn y (hKU hy)).1, (hbn y (hKU hy)).2.trans hhi⟩
@@ -901,20 +901,20 @@ theorem TerminalLimitMetric.eventually_spatial_cap_midpoint_region
     have hQ := N.scale_pos
     have hsl : (1 - 4323 * δ) * N.scale ≤ metricScalarAt L.metric (N.chart z) := by
       apply (le_div_iff₀ hQ).mp
-      linarith [hs.1]
+      linarith only [hs.1]
     have hsu : metricScalarAt L.metric (N.chart z) ≤ (1 + 4323 * δ) * N.scale := by
       apply (div_le_iff₀ hQ).mp
-      linarith [hs.2]
+      linarith only [hs.2]
     have hthree : (3 / 4 : ℝ) * N.scale < metricScalarAt L.metric (N.chart z) := by
-      nlinarith
+      nlinarith only [hsl, hQ, hδsmall]
     have hfive : metricScalarAt L.metric (N.chart z) < (5 / 4 : ℝ) * N.scale := by
-      nlinarith
+      nlinarith only [hsu, hQ, hδsmall]
     constructor
     · have hlo' := (div_lt_iff₀ (by positivity : 0 < 4 * C2)).mp hNscale.1
       apply (div_lt_iff₀ (by positivity : 0 < 2 * C2)).mpr
       have hm := mul_lt_mul_of_pos_right hthree hC2pos
-      nlinarith
-    · nlinarith [hNscale.2]
+      nlinarith only [hlo', hm, hx]
+    · nlinarith only [hfive, hNscale.2, mul_pos hC2pos hx]
 
 theorem TerminalLimitMetric.exists_neck_spherical_barrier_of_incoming_spatialNecks
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
@@ -991,9 +991,9 @@ theorem TerminalLimitMetric.eventually_spatial_cap_spherical_barrier
   have hδ11 : δ < 1 / 11 := hδsmall.trans (by norm_num)
   have hk : ⌈δ⁻¹⌉₊ ≤ ⌈eps⁻¹⌉₊ := Nat.ceil_mono (inv_anti₀ heps hepsδ.le)
   have hlen : (101 : ℝ) < δ⁻¹ :=
-    (lt_inv_comm₀ (by norm_num) hδ).mpr (by linarith)
+    (lt_inv_comm₀ (by norm_num) hδ).mpr (by linarith only [hδsmall])
   have h2k : 2 ≤ ⌈δ⁻¹⌉₊ := by
-    exact_mod_cast (show (2 : ℝ) ≤ δ⁻¹ by linarith).trans (Nat.le_ceil δ⁻¹)
+    exact_mod_cast (show (2 : ℝ) ≤ δ⁻¹ by linarith only [hlen]).trans (Nat.le_ceil δ⁻¹)
   have hevent := L.eventually_spatial_cap_midpoint_region hτ x hx hδ hδsmall hepsδ hfit
     ⌈δ⁻¹⌉₊ hk h2k W hW cap depth hcap
   filter_upwards [hevent] with n hn
@@ -1002,18 +1002,18 @@ theorem TerminalLimitMetric.eventually_spatial_cap_spherical_barrier
   obtain ⟨nk, hmark, hmap⟩ := N.exists_spatialNeck le_rfl hδ11 le_rfl
   have heq : e = (fun q : Sphere 2 => nk.map (q, 1 / 2)) := by
     funext q
-    have hz : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ := by constructor <;> linarith
+    have hz : (q, (1 / 2 : ℝ)) ∈ neckBuffer δ := by constructor <;> linarith only [hlen]
     exact (heN q hz).trans (hmap ⟨(q, 1 / 2), hz⟩).symm
   subst e
   refine ⟨N.center, nk, K, hK, hxK, hKU, hscalarK, ?_, hfront, hemb, ?_, ?_, c, hc, ?_⟩
   · intro z hz
-    have hz' : z ∈ neckBuffer δ := by constructor <;> linarith [hz.2.1, hz.2.2]
+    have hz' : z ∈ neckBuffer δ := by constructor <;> linarith only [hlen, hz.2.1, hz.2.2]
     rw [hmap ⟨z, hz'⟩]
     exact hscalarN ⟨z, hz'⟩ hz.2
   · intro z _ j hj
     exact nk.cylindricalChart_metricCloseOn z (mem_univ _) j hj
   · intro q z hz
-    exact ⟨mem_univ _, by linarith [hz.1], by linarith [hz.2]⟩
+    exact ⟨mem_univ _, by linarith only [hlen, hz.1], by linarith only [hlen, hz.2]⟩
   · intro q
     obtain ⟨⟨hz, hqc⟩, _, hmem⟩ := hcmap q
     exact ⟨hqc.trans (hmap ⟨(q.1, 1 / 2 + (q.2 : ℝ)), hz⟩).symm, hmem⟩
@@ -1047,18 +1047,18 @@ theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_spatial_cap_core
   have hQ : 0 < Q := nk.Q_pos
   have hroot := Real.sqrt_pos.mpr hQ
   have hlen : (100 : ℝ) < eps⁻¹ :=
-    (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith)
+    (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr (by linarith only [heps])
   let K := riemannianClosedBallOf L.metric p (30 / Real.sqrt Q)
   have hslab : (univ : Set (Sphere 2)) ×ˢ Icc (-100 : ℝ) 100 ⊆
       univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ := by
     intro z hz
-    exact ⟨hz.1, by constructor <;> linarith [hz.2.1, hz.2.2]⟩
+    exact ⟨hz.1, by constructor <;> linarith only [hlen, hz.2.1, hz.2.2]⟩
   have hcompactSlab : IsCompact (nk.map '' (univ ×ˢ Icc (-100 : ℝ) 100)) :=
     (isCompact_univ.prod isCompact_Icc).image_of_continuousOn
       (nk.map.contMDiffOn_toFun.continuousOn.mono (hslab.trans nk.domain))
   have hminus : 1 / 2 < Real.sqrt (1 - eps) := by
-    have hs := Real.sq_sqrt (show 0 ≤ 1 - eps by linarith)
-    nlinarith [Real.sqrt_nonneg (1 - eps)]
+    have hs := Real.sq_sqrt (show 0 ≤ 1 - eps by linarith only [heps])
+    nlinarith only [hs, heps, Real.sqrt_nonneg (1 - eps)]
   have hK : IsCompact K := by
     apply hcompactSlab.of_isClosed_subset
       (isClosed_le (continuous_riemannianEDist L.metric p) continuous_const)
@@ -1066,26 +1066,26 @@ theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_spatial_cap_core
     apply nk.ball_subset_image_slab (by norm_num : (0 : ℝ) < 100) hlen
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity :
       0 < 100 * Real.sqrt (1 - eps) / Real.sqrt Q)).mpr
-      (div_lt_div_of_pos_right (by linarith) hroot))
+      (div_lt_div_of_pos_right (by linarith only [hminus]) hroot))
   obtain ⟨d, hd, hclose⟩ := L.converges K hK 0 1 zero_lt_one
   have htime := hτ.eventually (Ioo_mem_nhdsLT hd.2)
   have hxx : x ∈ nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4) :=
     ⟨(q, level), ⟨mem_univ _, abs_le.mp hlevel⟩, hx⟩
   have hscalarx := nk.abs_scalar_ratio_sub_one_le
     (show (q, level) ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ from
-      ⟨mem_univ _, by constructor <;> linarith [(abs_le.mp hlevel).1, (abs_le.mp hlevel).2]⟩)
+      ⟨mem_univ _, by constructor <;> linarith only [hlen, (abs_le.mp hlevel).1, (abs_le.mp hlevel).2]⟩)
   rw [hx] at hscalarx
   have hQx : 0 < metricScalarAt L.metric x := by
     have hr : 0 < metricScalarAt L.metric x / Q := by
       change 0 < metricScalarAt L.metric x / metricScalarAt L.metric p
-      linarith [(abs_le.mp hscalarx).1]
+      linarith only [heps, (abs_le.mp hscalarx).1]
     exact (div_pos_iff.mp hr).elim (fun h => h.1) (fun h => (hQ.not_gt h.2).elim)
   have hQxle : metricScalarAt L.metric x ≤ 2 * Q := by
     apply (div_le_iff₀ hQ).mp
     change metricScalarAt L.metric x / metricScalarAt L.metric p ≤ 2
-    linarith [(abs_le.mp hscalarx).2]
+    linarith only [heps, (abs_le.mp hscalarx).2]
   have hscalar := hτ.eventually ((L.tendsto_metricScalarAt x).eventually_lt_const
-    (show metricScalarAt L.metric x < 4 * Q by linarith))
+    (show metricScalarAt L.metric x < 4 * Q by linarith only [hQxle, hQ]))
   have hpositive := hτ.eventually ((L.tendsto_metricScalarAt x).eventually
     (Ioi_mem_nhds hQx))
   filter_upwards [htime, hscalar, hpositive] with n hn hsn hRn
@@ -1098,15 +1098,15 @@ theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_spatial_cap_core
     have hb := (Geometry.Metric.inner_bounds_of_metricDerivNorm_le
       L.metric gt z (hclose (τ n) hn z hz).le v).2
     have hnn := metric_inner_self_nonneg L.metric z v
-    nlinarith
-  have hsmall : (4 : ℝ) < eps⁻¹ := by linarith
+    nlinarith only [hb, hnn]
+  have hsmall : (4 : ℝ) < eps⁻¹ := by linarith only [hlen]
   have hsqrt : Real.sqrt (1 + eps) ≤ 2 := by
-    nlinarith [Real.sq_sqrt (show 0 ≤ 1 + eps by linarith [nk.eps_pos]),
+    nlinarith only [heps, Real.sq_sqrt (show 0 ≤ 1 + eps by linarith only [nk.eps_pos]),
       Real.sqrt_nonneg (1 + eps)]
   have hb (y : G.terminalRegularOpen) (hy : y ∈ nk.map '' (univ ×ˢ Icc (-4 : ℝ) 4)) :
       riemannianEDistOf L.metric p y ≤ ENNReal.ofReal (20 / Real.sqrt Q) := by
     exact (nk.image_slab_subset_closedBall (by norm_num : (0 : ℝ) ≤ 4) hsmall hy).trans
-      (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (by nlinarith) hroot.le))
+      (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right (by nlinarith only [hsqrt]) hroot.le))
   have hcap := Geometry.Metric.riemannianEDistOf_ball_subset_of_le_frontier_distance
     (G.flow.base.metric (τ n)) (cap n).center_inside
     (r := ENNReal.ofReal (10000 / Real.sqrt (G.flow.scalar (τ n) x.val))) (by
@@ -1146,13 +1146,13 @@ theorem TerminalLimitMetric.eventually_spatial_neck_slab_subset_spatial_cap_core
     congr 1
     ring
   have hrootn : Real.sqrt (G.flow.scalar (τ n) x.val) ≤ 2 * Real.sqrt Q := by
-    nlinarith [Real.sq_sqrt hRn.le, Real.sq_sqrt hQ.le,
+    nlinarith only [hsn, hroot, Real.sq_sqrt hRn.le, Real.sq_sqrt hQ.le,
       Real.sqrt_nonneg (G.flow.scalar (τ n) x.val)]
   apply hxy.trans_lt
   apply (ENNReal.ofReal_lt_ofReal_iff (by positivity :
     0 < 10000 / Real.sqrt (G.flow.scalar (τ n) x.val))).mpr
   apply (div_lt_div_iff₀ hroot (Real.sqrt_pos.mpr hRn)).mpr
-  nlinarith
+  nlinarith only [hrootn, hroot]
 
 theorem TerminalLimitMetric.eventually_spatial_cap_core
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ} (hτ : Tendsto τ atTop (𝓝[<] s))
@@ -1234,10 +1234,10 @@ theorem TerminalLimitMetric.spatial_neck_or_cap_core_of_spatial_sequence
     have hlow : metricScalarAt L.metric x / (2 * C2) <
         3 * metricScalarAt L.metric x / (4 * C2) := by
       apply (div_lt_div_iff₀ (by positivity : 0 < 2 * C2) (by positivity : 0 < 4 * C2)).mpr
-      nlinarith
+      nlinarith only [mul_pos hC2pos hxpos]
     have hupp : 3 * C2 * metricScalarAt L.metric x / 2 <
         (2 * C2) * metricScalarAt L.metric x := by
-      nlinarith [mul_pos hC2pos hxpos]
+      nlinarith only [mul_pos hC2pos hxpos]
     have hband : ∀ w ∈ K.carrier,
         metricScalarAt L.metric x / (2 * C2) < metricScalarAt L.metric w ∧
           metricScalarAt L.metric w < (2 * C2) * metricScalarAt L.metric x :=

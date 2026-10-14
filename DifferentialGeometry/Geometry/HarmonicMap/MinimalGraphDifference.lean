@@ -599,34 +599,7 @@ private theorem graph_single_sheet_jet_equation
       A y (J y) = Real.sqrt (H y (J y)).det • (H y (J y))⁻¹ ∧
       P y (J y) (fderiv ℝ (fderiv ℝ h) y) = 0 := by
   classical
-  let Q := chartGramBilin g p (U a)
-  let proj := chartLeadingPlaneProjection g p (U a) b
-  let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-  let F : ℂ → ℂ := fun z => proj (X z)
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
-    (fun i => (2 : ℝ) * (w * b i).re)
-  let h : ℂ → ℝ := fun y => Q N (X (e.symm y) - X a)
-  let J : ℂ → GraphJet := fun y => (h y, fderiv ℝ h y)
-  let Y : ℂ → GraphJet → E := fun y q => X a + lift (y - F a) + q.1 • N
-  let V : (ℂ →L[ℝ] ℝ) → Fin 2 → E := fun l i =>
-    lift (![1, Complex.I] i) + l (![1, Complex.I] i) • N
-  let H : ℂ → GraphJet → Matrix (Fin 2) (Fin 2) ℝ := fun y q i j =>
-    chartGramBilin g p ((extChartAt 𝓘(ℝ, E) p).symm (Y y q)) (V q.2 i) (V q.2 j)
-  let A : ℂ → GraphJet → Matrix (Fin 2) (Fin 2) ℝ := fun y q =>
-    Analysis.planarConductivity (H y q 0 0) (H y q 1 1) (H y q 0 1)
-  let theta : (ℂ →L[ℝ] ℝ) → E →L[ℝ] ℝ := fun l => Q N - l.comp proj
-  let P : ℂ → GraphJet → (ℂ →L[ℝ] ℂ →L[ℝ] ℝ) → ℝ := fun y q K =>
-    ∑ i : Fin 2, ∑ j : Fin 2,
-      A y q i j * (K (![1, Complex.I] i) (![1, Complex.I] j) +
-        theta q.2 (chartChristoffelContraction g p (V q.2 i) (V q.2 j) (Y y q)))
-  change ContDiffOn ℝ ∞ h e.target ∧
-    (∀ y ∈ e.target, Y y (J y) = X (e.symm y)) ∧
-    (∀ y ∈ e.target, (extChartAt 𝓘(ℝ, E) p).symm (Y y (J y)) = U (e.symm y)) ∧
-    (∀ i j : Fin 2, ContDiffOn ℝ ∞ (fun y => A y (J y) i j) e.target) ∧
-    ∀ y ∈ e.target,
-      (H y (J y)).PosDef ∧ (A y (J y)).PosDef ∧
-      A y (J y) = Real.sqrt (H y (J y)).det • (H y (J y))⁻¹ ∧
-      P y (J y) (fderiv ℝ (fderiv ℝ h) y) = 0
+  intro Q proj X F lift h J Y V H A theta P
   obtain ⟨hh, hg, hc, _, hH, hA, hP⟩ :=
     chartLeadingPlaneProjection_graph_equation (E := E) (M := M) g
       hs hU hconformal htension (a := a) (p := p) hchart (b := b) N
@@ -719,40 +692,7 @@ private theorem graph_two_sheet_jet_linearization
       (∑ i : Fin 2, ∑ j : Fin 2,
         A y (J₁ y) i j * fderiv ℝ (fderiv ℝ w) y (dirs i) (dirs j)) +
         (∑ i : Fin 2, beta y i * fderiv ℝ w y (dirs i)) + c y * w y = 0 := by
-  let F : ℂ → ℂ := fun z => proj (X z)
-  let w : ℂ → ℝ := fun y => h₁ y - h₂ y
-  let dirs : Fin 2 → ℂ := ![1, Complex.I]
-  let duals : Fin 2 → (ℂ →L[ℝ] ℝ) := ![Complex.reCLM, Complex.imCLM]
-  let Jet : Type := ℝ × (ℂ →L[ℝ] ℝ)
-  let J₁ : ℂ → Jet := fun y => (h₁ y, fderiv ℝ h₁ y)
-  let J₂ : ℂ → Jet := fun y => (h₂ y, fderiv ℝ h₂ y)
-  let J : ℂ → ℝ → Jet := fun y t => (1 - t) • J₂ y + t • J₁ y
-  let Y : ℂ → Jet → E := fun y q => X a + lift (y - F a) + q.1 • N
-  let V : (ℂ →L[ℝ] ℝ) → Fin 2 → E := fun l i => lift (dirs i) + l (dirs i) • N
-  let H : ℂ → Jet → Matrix (Fin 2) (Fin 2) ℝ := fun y q i j =>
-    chartGramBilin g p ((extChartAt 𝓘(ℝ, E) p).symm (Y y q)) (V q.2 i) (V q.2 j)
-  let A : ℂ → Jet → Matrix (Fin 2) (Fin 2) ℝ := fun y q =>
-    DifferentialGeometry.Analysis.planarConductivity (H y q 0 0) (H y q 1 1) (H y q 0 1)
-  let theta : (ℂ →L[ℝ] ℝ) → E →L[ℝ] ℝ := fun l => eta - l.comp proj
-  let P : ℂ → Jet → (ℂ →L[ℝ] ℂ →L[ℝ] ℝ) → ℝ := fun y q K =>
-    ∑ i : Fin 2, ∑ j : Fin 2,
-      A y q i j * (K (dirs i) (dirs j) +
-        theta q.2 (chartChristoffelContraction g p (V q.2 i) (V q.2 j) (Y y q)))
-  let R : ℂ → Jet → ℝ := fun y q => P y q (fderiv ℝ (fderiv ℝ h₂) y)
-  let beta : ℂ → Fin 2 → ℝ := fun y i =>
-    ∫ t in (0 : ℝ)..1, fderiv ℝ (R y) (J y t) (0, duals i)
-  let c : ℂ → ℝ := fun y =>
-    ∫ t in (0 : ℝ)..1, fderiv ℝ (R y) (J y t) (1, 0)
-  change (∀ y ∈ O, P y (J₁ y) (fderiv ℝ (fderiv ℝ h₁) y) = 0) →
-    (∀ y ∈ O, P y (J₂ y) (fderiv ℝ (fderiv ℝ h₂) y) = 0) →
-    (∀ y ∈ O, ∀ t ∈ Set.Icc (0 : ℝ) 1,
-      Y y (J y t) ∈ (extChartAt 𝓘(ℝ, E) p).target) ∧
-    (∀ i : Fin 2, ContDiffOn ℝ ∞ (fun y => beta y i) O) ∧
-    ContDiffOn ℝ ∞ c O ∧
-    ∀ y ∈ O,
-      (∑ i : Fin 2, ∑ j : Fin 2,
-        A y (J₁ y) i j * fderiv ℝ (fderiv ℝ w) y (dirs i) (dirs j)) +
-        (∑ i : Fin 2, beta y i * fderiv ℝ w y (dirs i)) + c y * w y = 0
+  intro F w dirs duals Jet J₁ J₂ J Y V H A theta P R beta c
   intro hEq₁ hEq₂
   change ∀ y ∈ O, Y y (J₁ y) = X (e₁.symm y) at hgraph₁
   change ∀ y ∈ O, Y y (J₂ y) = X (e₂.symm y) at hgraph₂

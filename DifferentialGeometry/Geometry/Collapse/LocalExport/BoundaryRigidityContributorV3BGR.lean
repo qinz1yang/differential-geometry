@@ -47,6 +47,19 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
+private theorem contributor_window_dist_bound_BGR {d d₁ d₂ a r₁ r₂ : ℝ}
+    (ha : 0 ≤ a) (h₁ : d₁ ≤ 80 * a * r₁) (h₂ : d₂ ≤ 8 * a * r₂)
+    (htriangle : d ≤ d₁ + d₂) : d ≤ 88 * a * max r₁ r₂ := by
+  have hleft := mul_le_mul_of_nonneg_left (le_max_left r₁ r₂)
+    (show 0 ≤ 80 * a from mul_nonneg (by norm_num) ha)
+  have hright := mul_le_mul_of_nonneg_left (le_max_right r₁ r₂)
+    (show 0 ≤ 8 * a from mul_nonneg (by norm_num) ha)
+  calc
+    d ≤ d₁ + d₂ := htriangle
+    _ ≤ 80 * a * r₁ + 8 * a * r₂ := add_le_add h₁ h₂
+    _ ≤ 80 * a * max r₁ r₂ + 8 * a * max r₁ r₂ := add_le_add hleft hright
+    _ = 88 * a * max r₁ r₂ := by ring
+
 section Value
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
@@ -447,12 +460,7 @@ theorem contributor_zero_window_V3_BGR (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg
     have h1 := mem_closedBall.mp hu1
     have h2 := (mem_ball.mp hu2).le
     have h3 := dist_triangle_left y x u
-    have hm1 := le_max_left (sg * S.rho (R.planes.rsel x₀ y).val)
-      (sg * S.rho (R.planes.rsel x₀ x).val)
-    have hm2 := le_max_right (sg * S.rho (R.planes.rsel x₀ y).val)
-      (sg * S.rho (R.planes.rsel x₀ x).val)
-    have hΞi : 0 ≤ Ξs⁻¹ := (inv_pos.mpr hΞ).le
-    nlinarith
+    exact contributor_window_dist_bound_BGR (inv_pos.mpr hΞ).le h1 h2 h3
   have hrw := R.radius_window_BGR hR x₀ hΞ hsgΞ hx hy hd
   have hcx := R.rsel_cmp_BGR hR x₀ hx hqx
   have hpre := R.pre_ge_rsel_BGR hR x₀ hy
@@ -463,7 +471,7 @@ theorem contributor_zero_window_V3_BGR (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg
     rw [this] at h
     exact le_of_mul_le_mul_left h hsg
   refine R.contributor_boundary_zero_slot_BGR hR.prune_slot hrd hprem hΛ hΛC hy ?_ i
-  nlinarith
+  linarith only [hrd, hρq, hcx.1, hρy, hpre]
 
 /-- **BCG05's contributor half through (MCb)/(PRE)** (spec V3): a window contributor `y` of the
 anchor `x = π_j F_∂ p`, `p ∈ Safe_b`, lies within `r_∂/40` of `x` and has `v_b y = 1`,
@@ -494,12 +502,7 @@ theorem contributor_marker_window_V3_BGR (hR : BoundaryEnhancedPlaneSpecV3 R Γ 
   have h3 := dist_triangle_left y x u
   have hd : dist y x ≤ 88 * Ξs⁻¹ * max (sg * S.rho (R.planes.rsel x₀ y).val)
       (sg * S.rho (R.planes.rsel x₀ x).val) := by
-    have hm1 := le_max_left (sg * S.rho (R.planes.rsel x₀ y).val)
-      (sg * S.rho (R.planes.rsel x₀ x).val)
-    have hm2 := le_max_right (sg * S.rho (R.planes.rsel x₀ y).val)
-      (sg * S.rho (R.planes.rsel x₀ x).val)
-    have hΞi : 0 ≤ Ξs⁻¹ := (inv_pos.mpr hΞ).le
-    nlinarith
+    exact contributor_window_dist_bound_BGR (inv_pos.mpr hΞ).le h1 h2 h3
   have hrw := (R.radius_window_BGR hR x₀ hΞ hsgΞ hx hy hd).2
   have hcx := (R.rsel_cmp_BGR hR x₀ hx hqx).2
   have ha : Ξs⁻¹ * sg ≤ 1 / 10000 := by
@@ -524,11 +527,11 @@ theorem contributor_marker_window_V3_BGR (hR : BoundaryEnhancedPlaneSpecV3 R Γ 
           80 * (Ξs⁻¹ * (sg * S.rho (R.planes.rsel x₀ y).val)) := by ring
       have e3 : 8 * Ξs⁻¹ * (sg * S.rho (R.planes.rsel x₀ x).val) =
           8 * (Ξs⁻¹ * (sg * S.rho (R.planes.rsel x₀ x).val)) := by ring
-      linarith
-    linarith
+      linarith only [h1, h2, h3, e2, e3]
+    linarith only [e1, s1, s2, s3, s4, hcx, hρq, hrd]
   have hyx : dist y (Φ.stageProj st (S.boundaryOriginalMap q.val)) < rd / 40 := hqx ▸ hdist
   exact R.contributor_boundary_marker_slot_BGR hR.prune_slot hBA hθ hrd hrd4 hprem hΛ hΛC hp hy
-    (by linarith) hyx
+    (by linarith only [hrd4]) hyx
 
 end BoundaryStageReferences_BIF
 

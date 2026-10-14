@@ -284,21 +284,19 @@ theorem slim_arc_exit74
   obtain ⟨hSD, -, -, -, -, -, hfz, -, hfp⟩ := C.slim_piece_facts_ZSP35 hεr K₃ D₃ hD hKs hKF hDreg
   rcases C.slim_arc_product_EFE hK (D₃.arc_EFE k) with ⟨F₀, ⟨Wp⟩⟩ | ⟨F₀, ⟨Wp⟩⟩
   · obtain ⟨ends⟩ := C.slim_arcEnds_of_product74 hεr φ hW K₃ D₃ hKF hSD hdD hfz hfp hz k Wp
-    let a := SphereArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
-    refine ⟨.sphereArc a, (range_sphereIntervalPiece a.F a.smooth (sphereArc_bijective74 a)
-      a.injective).trans (wholeProduct_range_comp74 Wp φ), Or.inl ⟨a, rfl, fun z => ?_,
+    let a : SphereArcExit74 Z Cu :=
+      SphereArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
+    exact ⟨.sphereArc a, (range_sphereIntervalPiece a.F a.smooth (sphereArc_bijective74 a)
+      a.injective).trans (wholeProduct_range_comp74 Wp φ), Or.inl ⟨a, rfl,
+      fun z => (congrArg C.slimMap_ZSP35 (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z),
       fun b => wholeProduct_range_end_comp74 Wp φ b⟩⟩
-    change C.slimMap_ZSP35 (φ.symm (φ (Wp.map z))) = _
-    rw [φ.symm_apply_apply]
-    exact Wp.proj_eq z
   · obtain ⟨ends⟩ := C.slim_arcEnds_of_product74 hεr φ hW K₃ D₃ hKF hSD hdD hfz hfp hz k Wp
-    let a := TorusArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
-    refine ⟨.torusArc a, (range_torusIntervalPiece a.F a.smooth (torusArc_bijective74 a)
-      a.injective).trans (wholeProduct_range_comp74 Wp φ), Or.inr ⟨a, rfl, fun z => ?_,
+    let a : TorusArcExit74 Z Cu :=
+      TorusArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
+    exact ⟨.torusArc a, (range_torusIntervalPiece a.F a.smooth (torusArc_bijective74 a)
+      a.injective).trans (wholeProduct_range_comp74 Wp φ), Or.inr ⟨a, rfl,
+      fun z => (congrArg C.slimMap_ZSP35 (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z),
       fun b => wholeProduct_range_end_comp74 Wp φ b⟩⟩
-    change C.slimMap_ZSP35 (φ.symm (φ (Wp.map z))) = _
-    rw [φ.symm_apply_apply]
-    exact Wp.proj_eq z
 
 end Gaf02ChainEJA
 

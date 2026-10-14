@@ -87,7 +87,7 @@ theorem chain_c_one_nonneg_BBP : 0 ≤ c 1 := by
     have := (hN.1 1).1; have := (hN.1 1).2.1
     have : 0 < c 0 := lt_trans h0 hN.2.1
     positivity
-  linarith [hN.2.2.2.2.2.2.1, hN.2.1]
+  linarith only [h0, h1, hN.2.1, hN.2.2.2.2.2.2.1]
 
 /-- **The stage-`2` tube at a slim plateau point**: the plateau is core, and
 `π₂ g₂ q ∈ B(π₂ F_∂ q, r)`. -/
@@ -156,7 +156,8 @@ theorem slim_budget_BBP {Hd : ℝ} (hHd : Hd < c 1) (q : W.Carrier) :
     have := (hN.1 2).2.1
     positivity
   have h2 : Ξ 2 * Hd ≤ Ξ 2 * c 1 := mul_le_mul_of_nonneg_left hHd.le hΞ2.le
-  linarith [hN.2.2.2.2.2.2.2.2.2.2.2.2.1, hN.2.2.2.2.2.2.2.2.2.2.2.2.2]
+  linarith only [hc1, h1, h2, hHd, hN.2.2.2.2.2.2.2.2.2.2.2.2.1,
+    hN.2.2.2.2.2.2.2.2.2.2.2.2.2]
 
 /-- **The slim stage derivative error on the plateau**: for `v` with `|v|_g = ρ_j`,
 `‖κ_j(Da₂(π₂ g₂)(π₂ Dg₂ v)) − κ_j(π₂ DF_∂ v)‖ ≤ 1/512`. -/
@@ -210,7 +211,7 @@ theorem slim_unit_norm_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
   have hgv := inner_mfderiv_val_BCG7 W g S.completion.metric heq q hD4 u u
   have hI : S.completion.metric.inner q u u = S.rho j.1 ^ 2 := by
     field_simp at hu
-    linarith
+    linarith only [hu]
   rw [hgv, hI, Real.sqrt_sq hr.le]
 
 /-- **G1b, slim: the stage submersion** (closed twin `Gaf02Chain.stage_submersion_slim_BAS`;
@@ -247,7 +248,7 @@ theorem stage_submersion_slim_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤
   rw [Real.norm_eq_abs, abs_le] at hcl
   intro h0
   rw [h0] at hcl
-  linarith [hcl.1]
+  linarith only [hcl.1, hu2]
 
 /-- **G1b, slim, final-map form**: the native last-stage map is the final stage map
 (`nativeStageMap_two_BIFc`), so `D(κ_j ∘ f₂)(q)` is onto `ℝ` at every slim plateau point. -/

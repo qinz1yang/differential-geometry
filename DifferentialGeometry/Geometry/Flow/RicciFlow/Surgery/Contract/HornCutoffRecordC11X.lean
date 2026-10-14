@@ -267,21 +267,22 @@ private theorem exists_record_from_original_backward_with_static_and_radial_coor
   let eOriginal := e.trans er.symm
   have hrecord (j) : (PreparedCutoffEventGeometry.neck FH) j = NHhigh (e.symm (er j)) := by
     let z := e.symm (er j)
-    have hh : HEq ((PreparedCutoffEventGeometry.neck FH) j) ((PreparedCutoffEventGeometry.neck F) (e z)) := by
-      simpa only [z, e.apply_symm_apply] using hNr j
-    exact eq_of_heq (hh.trans ((heq_of_eq (hneck z)).trans (hNHhighpoint z).symm))
-  refine ⟨NH, hmarkH, (PreparedCutoffEventGeometry.neck FH), eOriginal, hNH, hNHscale, ?_, (PreparedCutoffEventGeometry.tube_eq FH), ?_⟩
-  · intro j
-    rw [hrecord]
-    have hind : e.symm (er (eOriginal j)) = j := by simp [eOriginal]
-    exact (congrArg NHhigh hind).trans (hhighDef j)
-  · intro hB
+    exact eq_of_heq ((hNr j).trans ((heq_of_eq
+      ((congrArg (PreparedCutoffEventGeometry.neck F)
+        (e.apply_symm_apply (er j))).symm.trans (hneck z))).trans
+      (hNHhighpoint z).symm))
+  exact ⟨NH, hmarkH, (PreparedCutoffEventGeometry.neck FH), eOriginal, hNH, hNHscale,
+    (fun j => by
+      have hind : e.symm (er (eOriginal j)) = j :=
+        (congrArg e.symm (er.apply_symm_apply (e j))).trans (e.symm_apply_apply j)
+      exact (hrecord (eOriginal j)).trans ((congrArg NHhigh hind).trans (hhighDef j))),
+    (PreparedCutoffEventGeometry.tube_eq FH), fun hB => by
     obtain ⟨G, hδG, hkG, hNG, hscaleG, hstatic⟩ := exists_geometricCutoffRecord_of_preparedEventGeometry FH
       (by simpa only [hs] using hδ) hk (by simpa only [hs] using hr)
       (fun j => Classical.choice (hB j))
-    refine ⟨G, hδG, hkG, hNG, hscaleG, eB, hlabel, ?_⟩
-    rw [hstatic]
-    exact ⟨hcapNeck, hcapScale, hwitness, hinclusion, hwindow, hcap, hcanonical, hcoordinates⟩
+    exact ⟨G, hδG, hkG, hNG, hscaleG, eB, hlabel,
+      hstatic.symm ▸
+        ⟨hcapNeck, hcapScale, hwitness, hinclusion, hwindow, hcap, hcanonical, hcoordinates⟩⟩⟩
 
 
 end

@@ -127,16 +127,14 @@ theorem slim_arcEnd2_OCL
         (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ := fun x hx =>
       ⟨hfU hx, by
         have hxy : C.slimMap_ZSP35 x = D₃.arc k (iccEnd b) := hx
-        rw [mem_preimage, hxy]
-        exact hyR⟩
+        exact fun hxR => hyR (hxy ▸ hxR)⟩
     have hlev' : {x | x ∈ (U ∩ C.slimMap_ZSP35 ⁻¹'
         (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ) ∧ h x = 0} =
         C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)} := by
       ext x
       constructor
       · rintro ⟨hxU', hx0⟩
-        rw [← hlev]
-        exact ⟨hxU'.1, hx0⟩
+        exact hlev ▸ (show x ∈ {x | x ∈ U ∧ h x = 0} from ⟨hxU'.1, hx0⟩)
       · intro hx
         have hx' : x ∈ {x | x ∈ U ∧ h x = 0} := hlev ▸ hx
         exact ⟨hfU' hx, hx'.2⟩
@@ -147,18 +145,15 @@ theorem slim_arcEnd2_OCL
       ext x
       constructor
       · rintro ⟨hxA, hxU'⟩
-        have hxD : C.slimMap_ZSP35 x ∈ D₃.carrier := by
-          rw [D₃.carrier_eq_iUnion_piece74]
-          exact mem_iUnion.mpr ⟨Sum.inl k, hxA⟩
-        have hmem : x ∈ U ∩ C.slimMap_ZSP35 ⁻¹' D₃.carrier := ⟨hxU'.1, hxD⟩
-        rw [hside] at hmem
+        have hxD : C.slimMap_ZSP35 x ∈ D₃.carrier :=
+          D₃.carrier_eq_iUnion_piece74.symm ▸ mem_iUnion.mpr ⟨Sum.inl k, hxA⟩
+        have hmem : x ∈ {x | x ∈ U ∧ h x ≤ 0} :=
+          hside ▸ (show x ∈ U ∩ C.slimMap_ZSP35 ⁻¹' D₃.carrier from ⟨hxU'.1, hxD⟩)
         exact ⟨hxU', hmem.2⟩
       · rintro ⟨hxU', hx0⟩
         have hmem : x ∈ {x | x ∈ U ∧ h x ≤ 0} := ⟨hxU'.1, hx0⟩
-        rw [← hside] at hmem
-        have hxD := hmem.2
-        rw [D₃.carrier_eq_iUnion_piece74] at hxD
-        obtain ⟨i', hi'⟩ := mem_iUnion.mp hxD
+        have hxD : C.slimMap_ZSP35 x ∈ D₃.carrier := (hside.symm ▸ hmem).2
+        obtain ⟨i', hi'⟩ := mem_iUnion.mp (D₃.carrier_eq_iUnion_piece74 ▸ hxD)
         by_cases hii : i' = Sum.inl k
         · subst hii
           exact ⟨hi', hxU'⟩
@@ -217,8 +212,8 @@ theorem slim_arcEnds_of_product2_OCL
     (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ,
     ContDiff ℝ ∞ a ∧ ∀ y, fn y = a (C.slimMap_ZSP35 (φ.symm y))) fun b => ?_
   obtain ⟨kd, fn, near, h1, h2, h3, h4, h5, h6, h7⟩ := C.slim_arcEnd2_OCL hεr φ hW K₃ D₃ hKF hSD
-    hdD hfz hfp hz k b (by rw [← hrange b]; exact isPreconnected_range (hcont b))
-    (by rw [← hrange b]; exact range_nonempty _)
+    hdD hfz hfp hz k b ((hrange b) ▸ isPreconnected_range (hcont b))
+    ((hrange b) ▸ range_nonempty _)
   exact ⟨kd, fn, near, fun F' hF' => (hrange b).trans (h1 F' hF'), h2, h3, h4,
     fun h => (hrange b).trans (h5 h), fun h => hp ▸ h6 h, h7⟩
 
@@ -280,24 +275,22 @@ theorem slim_arc_exit2_OCL
   rcases C.slim_arc_product_EFE hK (D₃.arc_EFE k) with ⟨F₀, ⟨Wp⟩⟩ | ⟨F₀, ⟨Wp⟩⟩
   · obtain ⟨ends, hends⟩ := C.slim_arcEnds_of_product2_OCL hεr φ hW K₃ D₃ hKF hSD hdD hfz hfp
       hz k Wp
-    let a := SphereArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
+    let a : SphereArcExit74 Z Cu :=
+      SphereArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
     refine ⟨.sphereArc a, (range_sphereIntervalPiece a.F a.smooth (sphereArc_bijective74 a)
       a.injective).trans (wholeProduct_range_comp74 Wp φ), Or.inl ⟨a, rfl, fun z => ?_,
       fun b => wholeProduct_range_end_comp74 Wp φ b, fun b hb => ?_⟩⟩
-    · change C.slimMap_ZSP35 (φ.symm (φ (Wp.map z))) = _
-      rw [φ.symm_apply_apply]
-      exact Wp.proj_eq z
+    · exact (congrArg C.slimMap_ZSP35 (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z)
     · obtain ⟨e, he, hfe⟩ := hends b hb
       exact ⟨univ, e, isOpen_univ, he.contDiffOn, fun y _ => mem_univ _, fun y _ => hfe y⟩
   · obtain ⟨ends, hends⟩ := C.slim_arcEnds_of_product2_OCL hεr φ hW K₃ D₃ hKF hSD hdD hfz hfp
       hz k Wp
-    let a := TorusArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
+    let a : TorusArcExit74 Z Cu :=
+      TorusArcExit74.ofProduct74 φ Wp.map Wp.smooth Wp.fullRank Wp.injective ends
     refine ⟨.torusArc a, (range_torusIntervalPiece a.F a.smooth (torusArc_bijective74 a)
       a.injective).trans (wholeProduct_range_comp74 Wp φ), Or.inr ⟨a, rfl, fun z => ?_,
       fun b => wholeProduct_range_end_comp74 Wp φ b, fun b hb => ?_⟩⟩
-    · change C.slimMap_ZSP35 (φ.symm (φ (Wp.map z))) = _
-      rw [φ.symm_apply_apply]
-      exact Wp.proj_eq z
+    · exact (congrArg C.slimMap_ZSP35 (φ.symm_apply_apply (Wp.map z))).trans (Wp.proj_eq z)
     · obtain ⟨e, he, hfe⟩ := hends b hb
       exact ⟨univ, e, isOpen_univ, he.contDiffOn, fun y _ => mem_univ _, fun y _ => hfe y⟩
 

@@ -369,9 +369,10 @@ theorem normalizedUniversalCoverProjection_isLocalDiffeomorph :
       hyperbolicComparison ĝ hĝ UniversalCover.basePoint i :=
     funext (normalizedUniversalCoverIsometryEquiv_apply g hg κ hκ x₀ hsec i)
   have he : IsLocalDiffeomorph I₃ I ∞ e := by
-    rw [heq]
-    exact isLocalDiffeomorph_hyperbolicComparison ĝ hĝ UniversalCover.basePoint
-      (normalized_lifted_riemannOp g κ hκ hsec) i
+    exact (congrArg (fun f : Hyperboloid E₃ → UniversalCover M =>
+      IsLocalDiffeomorph I₃ I ∞ f) heq).mpr
+      (isLocalDiffeomorph_hyperbolicComparison ĝ hĝ UniversalCover.basePoint
+        (normalized_lifted_riemannOp g κ hκ hsec) i)
   change IsLocalDiffeomorph I₃ I ∞
     (UniversalCover.proj ∘ (e ∘ Hyperboloid.hUpperDiffeomorph 3))
   exact isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := I))
@@ -436,8 +437,9 @@ theorem normalizedUniversalCoverProjection_inner :
       hyperbolicComparison ĝ hĝ UniversalCover.basePoint i :=
     funext (normalizedUniversalCoverIsometryEquiv_apply g hg κ hκ x₀ hsec i)
   have he : ContMDiff I₃ I ∞ e := by
-    rw [heq]
-    exact contMDiff_hyperbolicComparison ĝ hĝ UniversalCover.basePoint i
+    exact (congrArg (fun f : Hyperboloid E₃ → UniversalCover M =>
+      ContMDiff I₃ I ∞ f) heq).mpr
+      (contMDiff_hyperbolicComparison ĝ hĝ UniversalCover.basePoint i)
   have hJ : MDifferentiableAt I₃ I₃ J y := J.contMDiff.mdifferentiableAt (by simp)
   have he' : MDifferentiableAt I₃ I e (J y) := he.mdifferentiableAt (by simp)
   have heJ : MDifferentiableAt I₃ I (e ∘ J) y := he'.comp y hJ
@@ -451,10 +453,13 @@ theorem normalizedUniversalCoverProjection_inner :
       (mfderiv I₃ I e (J y) (mfderiv I₃ I₃ J y w)) =
       Hyperboloid.riemannianMetric.inner (J y) (mfderiv I₃ I₃ J y v)
         (mfderiv I₃ I₃ J y w) := by
-    rw [heq]
-    exact hyperbolicComparison_inner ĝ hĝ UniversalCover.basePoint
-      (normalized_lifted_riemannOp g κ hκ hsec) i (J y)
-        (mfderiv I₃ I₃ J y v) (mfderiv I₃ I₃ J y w)
+    exact (congrArg (fun f : Hyperboloid E₃ → UniversalCover M =>
+      ĝ.inner (f (J y))
+        (mfderiv I₃ I f (J y) (mfderiv I₃ I₃ J y v))
+        (mfderiv I₃ I f (J y) (mfderiv I₃ I₃ J y w))) heq).trans
+      (hyperbolicComparison_inner ĝ hĝ UniversalCover.basePoint
+        (normalized_lifted_riemannOp g κ hκ hsec) i (J y)
+          (mfderiv I₃ I₃ J y v) (mfderiv I₃ I₃ J y w))
   have hF : F y = UniversalCover.proj (e (J y)) := rfl
   have hscale : (-κ) * g.inner (F y) (mfderiv I₃ I F y v) (mfderiv I₃ I F y w) =
       Hyperboloid.riemannianMetric.inner (J y) (mfderiv I₃ I₃ J y v)

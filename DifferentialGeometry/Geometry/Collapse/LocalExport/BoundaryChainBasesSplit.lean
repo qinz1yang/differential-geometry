@@ -418,8 +418,7 @@ theorem proper_of_source_eq_V2_BAUGD (source : Fin 3 → Set W.Carrier)
           C.toChain.stageMap st ⁻¹' Kc := fun st Kc Bb hB hcomp =>
     ⟨hcomp.isClosed.preimage (C.continuous_stageMap_V2_BAUGD st),
       inter_eq_right.mpr (preimage_mono hB)⟩
-  intro st
-  fin_cases st
+  refine Fin.cases ?_ (Fin.cases ?_ (Fin.cases ?_ (fun i => Fin.elim0 i)))
   · intro Kc hKc hcomp
     obtain ⟨hcl, he⟩ := key 0 Kc (base 0) hKc hcomp
     change IsCompact (source 0 ∩ C.toChain.stageMap 0 ⁻¹' Kc)

@@ -456,8 +456,8 @@ theorem tcp06_point_KA8
       rw [scaleRadius, cgpGlobalMap_scale]
     rw [hrad]
     obtain ⟨hs1, hs2⟩ := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ hri (mem_ball.mp hp) hΛ200
-    have hrad2 := sgp06_radius_SGP5 hsg.le hri hΓ (by linarith : 3 * ρ i / 4 ≤ ρ p)
-      (by linarith : ρ p ≤ 5 * ρ i / 4)
+    have hrad2 := sgp06_radius_SGP5 hsg.le hri hΓ (by linarith only [hs1] : 3 * ρ i / 4 ≤ ρ p)
+      (by linarith only [hs2] : ρ p ≤ 5 * ρ i / 4)
     obtain ⟨hrlo, hrhi, hr, hd⟩ := hrad2
     have hpar := sgp06_parameters_SGP5 hΓ hΓ1 hsg hsgΓ hCd hsgC hegΓ hrlo hrhi
     obtain ⟨hRh0, hRh, ht0, ht1, htR0, htR, hbud, hbudt, hslack⟩ := hpar
@@ -526,8 +526,8 @@ theorem tcp06_rank_point_KA8
     intro v
     rw [← hηq]
     exact hTGd q hqb hq8 v
-  have hde : γ + β 2 + eg ≤ 1 / 5 := by linarith
-  have heC : eg ≤ tcpGraphConst := by linarith [one_le_tcpGraphConst]
+  have hde : γ + β 2 + eg ≤ 1 / 5 := by linarith only [hγβ, heg1]
+  have heC : eg ≤ tcpGraphConst := by linarith only [heg1, one_le_tcpGraphConst]
   exact tcp06_rank_block_KA8 g q (ρ i)⁻¹ (cgpCircleCoord P.toLocalChartFamily i hi)
     (cgpGlobalMap P.toLocalChartFamily P.zero)
     (fderiv ℝ Φ (cgpCircleCoord P.toLocalChartFamily i hi p)) hTlow (hD1 _) hlow hup hD hde heC

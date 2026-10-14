@@ -649,7 +649,7 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
       (G n).flow.scalar (t n) (z n)) : False := by
   have hK1 : 1 ≤ K := hK ▸ le_max_right _ _
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by linarith [hΛ n, hn0 n]
+  have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by linarith only [hΛ n, hn0 n, hK1]
   have hBwpos (n : ℕ) : 0 < Bw n := hθ.trans_le (hBwθ n)
   let a : ℕ → ℝ := fun n => t n - Bw n / (G n).flow.scalar (t n) (y n)
   have hat (n : ℕ) : a n < t n := sub_lt_self _ (div_pos (hBwpos n) (hRpos n))
@@ -661,20 +661,20 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
   have hzmax (n : ℕ) : max (q n) ((G n).flow.scalar (t n) (y n)) ≤
       (G n).flow.scalar (t n) (z n) := by
     refine max_le ?_ ?_
-    · nlinarith [hbad n, hqK n, hRpos n, hn0 n]
-    · nlinarith [hbad n, hRpos n, hn0 n]
+    · nlinarith only [hbad n, hqK n, hRpos n, hn0 n]
+    · nlinarith only [hbad n, hRpos n, hn0 n, hK1]
   have hlpr := localPropagationRadius_pos Cgrad.coe_nonneg
   have hlpr' := localPropagationRadius_le Cgrad.coe_nonneg
   have hsR (n : ℕ) : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
   have hsRm (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
       Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))) :=
-    Real.sqrt_le_sqrt (by linarith [le_max_right (q n) ((G n).flow.scalar (t n) (y n)), hRpos n])
+    Real.sqrt_le_sqrt (by linarith only [le_max_right (q n) ((G n).flow.scalar (t n) (y n)), hRpos n])
   have hsRm' (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
       Real.sqrt (max (q n) ((G n).flow.scalar (t n) (y n))) :=
     Real.sqrt_le_sqrt (le_max_right _ _)
   have hRadA : A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
-    linarith
+    linarith only [hRad, hA, this]
   have hUreb (n : ℕ) := rebase_ball_subset_C11KX ((G n).flow.base.metric (t n)) (U n) (y n) hA
     (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
@@ -697,7 +697,7 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
       max (q n) ((G n).flow.scalar (t n) (y n)) := hxc n
   have hQ1 (n : ℕ) : 1 ≤ (Asl n).flow.scalar (t n) (x n).val := by
     rw [hxQ n]
-    linarith [hQy n, hΛ n, hn0 n]
+    linarith only [hQy n, hΛ n, hn0 n, hK1]
   have hlp := localPropagationRadius_pos Cgrad.coe_nonneg
   have hr₀ (n : ℕ) : 0 < localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n)))) := by
@@ -711,7 +711,7 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
     exact rebase_lam_bound_C11KX hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
   have hRad2 : 2 * A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
-    linarith
+    linarith only [hRad, hA, this]
   have hchainUc (n : ℕ) := chain_ball_subset_C11KX ((G n).flow.base.metric (t n)) (U n) (y n)
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
@@ -722,7 +722,7 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
     (fun _ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) (hpc0 n)
     (fun _ _ => hr₀ n) (hchainc n) (hchainUc n) (hMc n) (hlamc n)
-  have hRad3 : A + (2 * A * Real.sqrt K + 3) ≤ Rad := by linarith
+  have hRad3 : A + (2 * A * Real.sqrt K + 3) ≤ Rad := by linarith only [hRad, hA]
   have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball_C11KX (Asl n)
     (zero_lt_one.trans_le (hQ1 n)) (hRpos n)
     (by rw [hxQ n]; exact le_max_right _ _) (x n) (y n) (U n) (hxy n) hA.le
@@ -733,22 +733,22 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     rw [hxQ n]
-    linarith [hQy n, hΛ n, hK1]
+    linarith only [hQy n, hΛ n, hK1]
   have htime : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val * t n) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     have ht0 : 0 ≤ t n := ((H n).toHistory.time_nonneg _).trans (ht n).le
     rw [hxQ n]
     have := mul_le_mul_of_nonneg_right (hQy n) ht0
-    linarith [hΛt n, hK1]
+    linarith only [this, hΛt n, hK1]
   have hσQ (n : ℕ) : 1 ≤ ρ n * Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     have h1 : 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) :=
-      le_trans (by linarith [hn0 n]) (hρ n)
+      le_trans (by linarith only [hn0 n, hK1]) (hρ n)
     have hρpos : 0 ≤ ρ n := by
       by_contra hneg
       have := mul_nonpos_of_nonpos_of_nonneg (not_le.mp hneg).le
         (Real.sqrt_nonneg ((G n).flow.scalar (t n) (y n)))
-      linarith
+      linarith only [this, h1]
     rw [hxQ n]
     exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hQy n)) hρpos)
   have hQa : ∃ β : ℝ, 0 < β ∧ ∀ᶠ n in atTop,
@@ -783,16 +783,16 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
         le_trans (mul_le_mul_of_nonneg_left (le_max_right _ _) (by norm_num)) hKc'
       have hτB : τ * (G n).flow.scalar (t n) (y n) ≤ Bw n := by
         have h24 : 24 * ((G n).flow.scalar (t n) (y n) * τ) ≤ 4 * M * τ := by
-          nlinarith [mul_nonneg hτ0 (sub_nonneg.mpr hM6)]
-        nlinarith [hBwθ n, mul_comm τ ((G n).flow.scalar (t n) (y n)), hθ]
+          nlinarith only [mul_nonneg hτ0 (sub_nonneg.mpr hM6)]
+        nlinarith only [h24, h4, hBwθ n, mul_comm τ ((G n).flow.scalar (t n) (y n)), hθ]
       have haτ : a n ≤ t n - τ := by
         have : τ ≤ Bw n / (G n).flow.scalar (t n) (y n) := (le_div_iff₀ (hRpos n)).mpr hτB
         change t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ t n - τ
-        linarith
+        linarith only [this]
       exact htr n N pp δ M τ (h0.trans (hpcN n).symm) hδ hUm hch hb hKc' (by
           have := le_max_left (q n) ((G n).flow.scalar (t n) (y n))
-          linarith) h1 hτ0 hτt haτ hC h4 hDD)
-    (2 * A * Real.sqrt K + 1) (by positivity) (by linarith)
+          linarith only [this, hKc', hq n]) h1 hτ0 hτt haτ hC h4 hDD)
+    (2 * A * Real.sqrt K + 1) (by positivity) (by linarith only [])
   obtain ⟨n, hn, hnB⟩ := (hB.and (eventually_gt_atTop ⌈B * K⌉₊)).exists
   let z' : ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen :=
     ⟨z n, hU n (z n)⟩
@@ -801,7 +801,7 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
   have hsy : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
   have hratio : Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) ≤
       Real.sqrt K * Real.sqrt ((G n).flow.scalar (t n) (y n)) := by
-    rw [← Real.sqrt_mul (by linarith), hxQ n]
+    rw [← Real.sqrt_mul (by linarith only [hK1]), hxQ n]
     exact Real.sqrt_le_sqrt (hQK n)
   have hxz : riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n) <
       ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
@@ -840,7 +840,7 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
           rw [div_le_iff₀ hsy]
           exact hratio
       _ < ENNReal.ofReal (2 * A * Real.sqrt K + 1) :=
-          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
+          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only [])
   have hle := hn z' hdist
   have hscal : metricScalarAt ((Asl n).endpointTerminalLimitMetric _).metric z' =
       (G n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
@@ -855,10 +855,10 @@ theorem false_of_terminal_counterexamples_guarded_C11KX
         B * (K * (G n).flow.scalar (t n) (y n)) := mul_le_mul_of_nonneg_left hQKn hB0
     have h2 : B * K * (G n).flow.scalar (t n) (y n) ≤ n * (G n).flow.scalar (t n) (y n) :=
       mul_le_mul_of_nonneg_right hceil hRyn.le
-    linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le]
+    linarith only [hle, hbig, h1, h2, hRyn, mul_nonneg (zero_le_one.trans hK1) hRyn.le]
   · have h1 : B * max (q n) ((G n).flow.scalar (t n) (y n)) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg hB0.le (by linarith [hQy n])
-    linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
+      mul_nonpos_of_nonpos_of_nonneg hB0.le (by linarith only [hQy n, hRpos n])
+    linarith only [hle, hbig, h1, hRyn, mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
 /-- **G1 壳主定理（`_C11KX`，PROVISIONAL[L1, L2, L3]）**：`shortSLT_C11KS2` 的证明逐字，反证核换 guarded 版。 -/
 theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
@@ -869,11 +869,11 @@ theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) := by
     unfold coneAccuracy at hεle
     have h := (le_div_iff₀ (by norm_num : (0 : ℝ) < 13000 * 13000)).mp hεle
-    linarith
+    linarith only [h]
   have hTE := StandardCap.transitionEnd_pos
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
   have hDn (n : ℕ) : StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + n := by
-    linarith [hn0 n]
+    linarith only [hn0 n]
   have hK1 : (1 : ℝ) ≤ max Cq 1 := le_max_right _ _
   choose ε₀ hε₀ hsc using fun n : ℕ =>
     exists_presented_cap_scalar_lower_bound_of_canonical_window_core.{u}
@@ -884,8 +884,8 @@ theorem shortSLT_guarded_of_leaves_C11KX (hL1 : GuardedRebaseLeaf_C11KX.{u})
     hW hslabs hder hgrad hpinch hpinchG hnc hρ hnot z hz hbad using fun n : ℕ =>
     hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (StandardCap.transitionEnd + 1 + n)
       (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n))
-      (3 * A + 2 * A * Real.sqrt (max Cq 1) + 4) (by linarith [hn0 n])
-      (by linarith [hn0 n]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
+      (3 * A + 2 * A * Real.sqrt (max Cq 1) + 4) (by linarith only [hn0 n, hK1])
+      (by linarith only [hn0 n, hK1]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
   have hradius (n : ℕ) : StandardCap.transitionEnd + 1 + n ≤ (p n).modelRadius := by
     exact hRrad n
   have hacc (n : ℕ) : (p n).modelAccuracy ≤ 1 / 2 := by

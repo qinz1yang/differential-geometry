@@ -648,12 +648,12 @@ theorem exists_closed_realization_C14Z_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       (min_le_left _ _))))).le,
     (hσlt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       (min_le_right _ _))))).le⟩,
-    R.later.Λ_pos, by linarith [R.later.regScale_two],
+    R.later.Λ_pos, by linarith only [R.later.regScale_two],
     by
       have h := R.later.regScale_L
       unfold closedLongLength at h
       rw [lt_div_iff₀ (by positivity)]
-      nlinarith,
+      nlinarith only [h],
     (R.later.regScale_100.trans (by norm_num)).le,
     c14_staged_budget_FAM2b hγc0 hε8000 hroot hΛγc hτ0.le hτγc,
     R.later.lfr29_Λ.trans_eq (by norm_num), R.later.regScale_100.le⟩

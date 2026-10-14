@@ -2889,7 +2889,8 @@ theorem intrinsicGeodesic_tangentLift_jointContinuity
     obtain ⟨rb, εb, hrb, hεb, hbase⟩ :=
       intrinsicVelocityLift_window_base (I := I) g hEnorm p v₀
     have hc0_Good : min εb 2 ∈ Good := by
-      refine ⟨lt_min hεb (by norm_num), min_le_right _ _, rb, -εb, hrb, by linarith, ?_⟩
+      refine ⟨lt_min hεb (by norm_num), min_le_right _ _, rb, -εb, hrb,
+        neg_lt_zero.mpr hεb, ?_⟩
       exact hbase.mono (Set.prod_mono_right (Set.Ioo_subset_Ioo le_rfl (min_le_left _ _)))
     have hGood_ne : Good.Nonempty := ⟨min εb 2, hc0_Good⟩
     have hGood_bdd : BddAbove Good := ⟨2, fun c hc => hc.2.1⟩
@@ -2947,26 +2948,27 @@ theorem intrinsicGeodesic_tangentLift_jointContinuity
         Metric.mem_nhds_iff.mp (Filter.inter_mem hpre1 hUpre)
       have hmin_pos : 0 < min δS T' := lt_min hδS_pos hT'_pos
       obtain ⟨c', hc'_Good, hc'_gt⟩ :=
-        exists_lt_of_lt_csSup hGood_ne (show S - min δS T' / 2 < S from by linarith)
+        exists_lt_of_lt_csSup hGood_ne
+          (show S - min δS T' / 2 < S from by linarith only [hmin_pos])
       have hc'_le_S : c' ≤ S := le_csSup hGood_bdd hc'_Good
       obtain ⟨hc'_pos, _hc'_le2, r', a', hr', ha', hcont'⟩ := hc'_Good
-      have hca_pos : 0 < c' - a' := by linarith
+      have hca_pos : 0 < c' - a' := sub_pos.mpr (lt_trans ha' hc'_pos)
       set m : ℝ := min (min δS T') (c' - a') with hm_def
       have hm_le1 : m ≤ min δS T' := min_le_left _ _
       have hm_le2 : m ≤ c' - a' := min_le_right _ _
       have hm_pos : 0 < m := lt_min hmin_pos hca_pos
       have hδST' : min δS T' ≤ δS := min_le_left _ _
       have hδST'2 : min δS T' ≤ T' := min_le_right _ _
-      have hSc' : S - c' < min δS T' / 2 := by linarith
+      have hSc' : S - c' < min δS T' / 2 := by linarith only [hc'_gt]
       set τ : ℝ := c' - m / 4 with hτ_def
-      have hτ_lt_c' : τ < c' := by rw [hτ_def]; linarith
-      have hτ_gt_a' : a' < τ := by rw [hτ_def]; linarith
+      have hτ_lt_c' : τ < c' := by rw [hτ_def]; linarith only [hm_pos]
+      have hτ_gt_a' : a' < τ := by rw [hτ_def]; linarith only [hm_le2, hca_pos]
       have hτ_mem : τ ∈ Set.Ioo a' c' := ⟨hτ_gt_a', hτ_lt_c'⟩
       have hτ_ball : τ ∈ Metric.ball S δS := by
         rw [Metric.mem_ball, Real.dist_eq, abs_lt]
         refine ⟨?_, ?_⟩
-        · rw [hτ_def]; linarith
-        · rw [hτ_def]; linarith
+        · rw [hτ_def]; linarith only [hSc', hm_le1, hδST', hδS_pos]
+        · rw [hτ_def]; linarith only [hc'_le_S, hm_pos, hδS_pos]
       have hτ_inter := hδS_sub hτ_ball
       have hα_source_τ : intrinsicGeodesic (I := I) g hEnorm p v₀ τ ∈ (chartAt H αS).source :=
         hτ_inter.2
@@ -3005,21 +3007,23 @@ theorem intrinsicGeodesic_tangentLift_jointContinuity
           have hmem2 : ((v, s) : TangentSpace I p × ℝ) ∈
               (Metric.ball v₀ r'') ×ˢ Set.Ioo (τ - T') (τ + T') :=
             ⟨Metric.ball_subset_ball (min_le_right _ _) hv,
-              ⟨by rw [hτ_def]; linarith, hs_lt⟩⟩
+              ⟨by rw [hτ_def]; linarith only [hsc, hm_pos, hT'_pos], hs_lt⟩⟩
           exact ((hstep _ hmem2).continuousAt
             ((Metric.isOpen_ball.prod isOpen_Ioo).mem_nhds hmem2)).continuousWithinAt
       have hcg_gt_c' : c' ≤ cg := le_max_left _ _
       have hnew_Good : min cg 2 ∈ Good := by
         refine ⟨lt_of_lt_of_le hc'_pos (le_min hcg_gt_c' ?_), min_le_right _ _,
           rg, a', lt_min hr' hr'', ha', ?_⟩
-        · linarith
+        · exact _hc'_le2
         · exact hglue.mono (Set.prod_mono_right
             (Set.Ioo_subset_Ioo le_rfl (min_le_left _ _)))
       have hnew_gt : S < min cg 2 := by
         have hcg_gt_S : S < cg := by
-          have hτT' : S < τ + T' := by rw [hτ_def]; linarith
+          have hτT' : S < τ + T' := by
+            rw [hτ_def]
+            linarith only [hSc', hm_le1, hδST'2, hT'_pos]
           exact lt_of_lt_of_le hτT' (le_max_right _ _)
-        exact lt_min hcg_gt_S (by linarith)
+        exact lt_min hcg_gt_S (lt_of_le_of_lt hle (by norm_num))
       exact absurd (le_csSup hGood_bdd hnew_Good) (not_le.mpr hnew_gt)
     obtain ⟨c, hc_Good, hc_gt1⟩ := exists_lt_of_lt_csSup hGood_ne hS_gt1
     obtain ⟨_hc_pos, _hc_le2, r, a, hr, ha, hcont⟩ := hc_Good

@@ -121,18 +121,18 @@ theorem hausdorffEDist_ball_le_of_scaled_coverage_SGP5 (S Sh : Set H) (x : H) (h
         abs_of_pos (mul_pos hc ht0), ← hr]
       have hpos := mul_pos (mul_pos hc hR) (sub_pos.mpr ht1)
       calc c * t * ‖T v‖ ≤ c * t * R := mul_le_mul_of_nonneg_left hv (mul_pos hc ht0).le
-        _ < c * R := by nlinarith
+        _ < c * R := by nlinarith only [hpos]
     · rw [edist_dist]
       refine ENNReal.ofReal_le_ofReal ?_
       have h1 : dist y (x + c • T v) = c * dist (c⁻¹ • y) (c⁻¹ • x + T v) := by
         rw [hscale, smul_add, smul_smul, inv_mul_cancel₀ hc.ne', one_smul]
       have h2 : dist (x + c • T v) (x + T ((c * t) • v)) = c * (1 - t) * ‖T v‖ := by
         rw [dist_add_left, map_smul, dist_eq_norm, ← sub_smul, norm_smul, Real.norm_eq_abs,
-          show c - c * t = c * (1 - t) by ring, abs_of_pos (mul_pos hc (by linarith))]
+          show c - c * t = c * (1 - t) by ring, abs_of_pos (mul_pos hc (sub_pos.mpr ht1))]
       have h3 : c * (1 - t) * ‖T v‖ ≤ c * (δ / 2) := by
         rw [mul_assoc]
         refine mul_le_mul_of_nonneg_left ?_ hc.le
-        exact (mul_le_mul_of_nonneg_left hv (by linarith)).trans hslack
+        exact (mul_le_mul_of_nonneg_left hv (sub_nonneg.mpr ht1.le)).trans hslack
       calc dist y (x + T ((c * t) • v)) ≤ dist y (x + c • T v) +
             dist (x + c • T v) (x + T ((c * t) • v)) := dist_triangle _ _ _
         _ ≤ c * (δ / 2) + c * (δ / 2) := by
@@ -155,7 +155,8 @@ theorem hausdorffEDist_ball_le_of_scaled_coverage_SGP5 (S Sh : Set H) (x : H) (h
       have : c⁻¹ * ‖T v‖ < R := by
         rw [inv_mul_lt_iff₀ hc]
         exact hTv
-      nlinarith
+      simpa only [mul_assoc, mul_left_comm, mul_comm] using
+        mul_le_mul_of_nonneg_left this.le ht0.le
     obtain ⟨yh, ⟨hyh, hyhB⟩, hdy⟩ := hB _ hTv'
     rw [hSh] at hyh
     obtain ⟨y, hyS, rfl⟩ := hyh
@@ -164,7 +165,7 @@ theorem hausdorffEDist_ball_le_of_scaled_coverage_SGP5 (S Sh : Set H) (x : H) (h
       rw [mem_closedBall] at hyhB
       have hpos := mul_pos (mul_pos hc hR) (sub_pos.mpr ht1)
       calc c * dist (c⁻¹ • y) (c⁻¹ • x) ≤ c * (t * R) := mul_le_mul_of_nonneg_left hyhB hc.le
-        _ < c * R := by nlinarith
+        _ < c * R := by nlinarith only [hpos]
     · rw [edist_dist]
       refine ENNReal.ofReal_le_ofReal ?_
       have h1 : dist (x + c • T ((c⁻¹ * t) • v)) y =
@@ -174,10 +175,10 @@ theorem hausdorffEDist_ball_le_of_scaled_coverage_SGP5 (S Sh : Set H) (x : H) (h
         rw [hzv, dist_add_left, map_smul, smul_smul, ← mul_assoc, mul_inv_cancel₀ hc.ne', one_mul,
           dist_eq_norm]
         have h : T v - t • T v = (1 - t) • T v := by rw [sub_smul, one_smul]
-        rw [h, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith)]
+        rw [h, norm_smul, Real.norm_eq_abs, abs_of_pos (sub_pos.mpr ht1)]
       have h3 : (1 - t) * ‖T v‖ ≤ c * (δ / 2) := by
         calc (1 - t) * ‖T v‖ ≤ (1 - t) * (c * R) :=
-              mul_le_mul_of_nonneg_left hTv.le (by linarith)
+              mul_le_mul_of_nonneg_left hTv.le (sub_nonneg.mpr ht1.le)
           _ = c * ((1 - t) * R) := by ring
           _ ≤ c * (δ / 2) := mul_le_mul_of_nonneg_left hslack hc.le
       calc dist z y ≤ dist z (x + c • T ((c⁻¹ * t) • v)) +
@@ -213,22 +214,23 @@ theorem sgp06_parameters_SGP5 {Γ sg eg C rh : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 
       3 * (2 * eg + C * ((1 - Γ ^ 2 / 2) * (rh / Γ)) ^ 2 / 2) < Γ * rh / 2 ∧
       (1 - (1 - Γ ^ 2 / 2)) * (rh / Γ) ≤ Γ * rh / 2 := by
   have hRh : rh / Γ < 1 / 100 := test_radius_lt_of_parameters hΓ hsgΓ hrhi
-  have hRh0 : 0 < rh / Γ := div_pos (by linarith) hΓ
+  have hRh0 : 0 < rh / Γ := div_pos (by linarith only [hsg, hrlo]) hΓ
   have hSC : C * sg < Γ ^ 3 / 100 := by
     rw [lt_div_iff₀ (by positivity)] at hsgC
-    nlinarith
+    nlinarith only [hsgC]
   have hbud := coverage_budget_lt_half hΓ hsg hC hSC hegΓ (by linarith) (by linarith) (r := rh)
-  have ht0 : 0 < 1 - Γ ^ 2 / 2 := by nlinarith
-  have ht1 : 1 - Γ ^ 2 / 2 < 1 := by nlinarith
+  have ht0 : 0 < 1 - Γ ^ 2 / 2 := by nlinarith only [hΓ, hΓ1]
+  have ht1 : 1 - Γ ^ 2 / 2 < 1 := by nlinarith only [hΓ]
   have hsq : ((1 - Γ ^ 2 / 2) * (rh / Γ)) ^ 2 ≤ (rh / Γ) ^ 2 := by
     rw [mul_pow]
-    have h1 : (1 - Γ ^ 2 / 2) ^ 2 ≤ 1 := by nlinarith
+    have h1 : (1 - Γ ^ 2 / 2) ^ 2 ≤ 1 := by nlinarith only [ht0, ht1]
     have h2 := sq_nonneg (rh / Γ)
-    nlinarith
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right h1 h2
   have hslack : Γ ^ 2 / 2 * (rh / Γ) = Γ * rh / 2 := by field_simp
-  refine ⟨hRh0, hRh, ht0, ht1, mul_pos ht0 hRh0, ?_, by linarith, ?_, ?_⟩
-  · nlinarith
-  · nlinarith
+  refine ⟨hRh0, hRh, ht0, ht1, mul_pos ht0 hRh0, ?_, by linarith only [hbud], ?_, ?_⟩
+  · exact (mul_lt_mul_of_pos_right ht1 hRh0).trans (by simpa only [one_mul] using hRh)
+  · have hsqC := mul_le_mul_of_nonneg_left hsq hC.le
+    linarith only [hbud, hsqC]
   · rw [sub_sub_cancel]
     exact hslack.le
 
@@ -320,10 +322,10 @@ theorem sgp06_scaled_coverage_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       3 * (2 * eg + sgpGraphBound * R ^ 2 / 2) := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hG := four_le_sgpGraphBound_SGP4
   obtain ⟨Pc, hP, hgraph, hPq⟩ := sgp06_own_coordinate_SGP5 L Z i sgn c zsgn zc
-  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by nlinarith
+  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by nlinarith only [hΔ0]
   have hη8 : |(L.slim.centre i.1 hi).coord p| ≤ 8 * 10 ^ 5 * Δ := hη.trans h78
   have hcutp : L.slim.cutoff i.1 p = 1 := by
     rw [slimFamily_cutoff_eq_KA2 L hi]
@@ -342,7 +344,7 @@ theorem sgp06_scaled_coverage_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
         R * ρ i.1 := by
       rw [mem_closedBall, dist_smul₀, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri),
         inv_mul_le_iff₀ hri] at hy
-      linarith
+      simpa only [mul_comm] using hy
     obtain ⟨hqb, hcutq, -, hηq⟩ := sgp06_localization L Z hΔ i hp hη hR0.le hR1 hdist
     exact ⟨q, ⟨hqb, hηq.le⟩, rfl, hPq q hcutq⟩
   have happrox : ∀ q ∈ {q | q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
@@ -362,8 +364,8 @@ theorem sgp06_scaled_coverage_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     rw [hPx, mem_closedBall, Real.dist_eq] at hu
     have hu8 : |u| ≤ 8 * 10 ^ 5 * Δ := by
       have h1 := abs_sub_abs_le_abs_sub u ((L.slim.centre i.1 hi).coord p)
-      have h2 : (1 : ℝ) / 100 ≤ 10 ^ 5 * Δ := by nlinarith
-      nlinarith
+      have h2 : (1 : ℝ) / 100 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
+      linarith only [h1, hu, hη, h2, hR1]
     obtain ⟨q, hq8, hqb, hqu, -⟩ := sgp06_coordinate_coverage L hΔ0.le i hu8
     exact ⟨q, ⟨hqb, by rw [hqu]; exact hu8⟩, hqu, ⟨q, hq8, rfl⟩⟩
   have hk := hausdorffDist_coordinate_graph_coverage_le
@@ -372,7 +374,7 @@ theorem sgp06_scaled_coverage_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (sgpFullGraph L Z i sgn c zsgn zc) Pc hP hgraph
     ((fun q => (ρ i.1)⁻¹ • cgpProjMap L Z (cgpQ3Tags L Z) q) '' fc27SlimSet L 8)
     ((ρ i.1)⁻¹ • cgpProjMap L Z (cgpQ3Tags L Z) p) ⟨p, ⟨i, hp, hη8⟩, rfl⟩ hR0
-    (by linarith) heg hreg hsecond hlocal happrox hcover
+    (by linarith only [hG]) heg hreg hsecond hlocal happrox hcover
   rw [hPx] at hk
   exact hk
 
@@ -414,7 +416,7 @@ theorem sgp06_point_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ 
           ENNReal.ofReal (Γ * (sg * ρ (select (cgpProjMap L Z (cgpQ3Tags L Z) p)))) := by
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hG := four_le_sgpGraphBound_SGP4
   obtain ⟨hTlow, -⟩ := sgp05_model_reference L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
     ((L.slim.centre i.1 hi).coord p)
@@ -430,7 +432,7 @@ theorem sgp06_point_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ 
     have h := LinearMap.finrank_range_of_inj hinj'
     rw [Module.finrank_self] at h
     exact h
-  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by nlinarith
+  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by nlinarith only [hΔ0]
   have hη8 : |(L.slim.centre i.1 hi).coord p| ≤ 8 * 10 ^ 5 * Δ := hη.trans h78
   have hcutp : L.slim.cutoff i.1 p = 1 := by
     rw [slimFamily_cutoff_eq_KA2 L hi]
@@ -448,11 +450,11 @@ theorem sgp06_point_SGP5 (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ 
     change 0 < ρ i.1 * L.slim.cutoff i.1 p
     rw [hcutp, mul_one]
     exact hri
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   obtain ⟨hAS1, hAS2⟩ := (fc27_slim_cloud_scale L Z hΔ hΛ hsmall).1 i _ hmark
   have hrad := sgp06_radius_SGP5 hsg.le hri hΓ hAS1 hAS2
   obtain ⟨hrlo, hrhi, hr, hd⟩ := hrad
-  have hpar := sgp06_parameters_SGP5 hΓ hΓ1 hsg hsgΓ (by linarith) hsgC hegΓ hrlo hrhi
+  have hpar := sgp06_parameters_SGP5 hΓ hΓ1 hsg hsgΓ (by linarith only [hG]) hsgC hegΓ hrlo hrhi
   obtain ⟨hRh0, hRh, ht0, ht1, htR0, htR, hbud, hbudt, hslack⟩ := hpar
   have hcovR := sgp06_scaled_coverage_SGP5 L Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hs0 huniq
     heg.le hSG hp hη hRh0 hRh
@@ -559,9 +561,9 @@ theorem sgp06_row {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
             ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ := sgp05_row hΔ hβ₂ hβ₂1 heg heg1
   have hθ2 : θ ^ 2 / 10 ^ 6 < 1 / 100 := by
-    have : θ ^ 2 < 1 := by nlinarith
+    have : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
     rw [div_lt_iff₀ (by norm_num)]
-    linarith
+    linarith only [this]
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr

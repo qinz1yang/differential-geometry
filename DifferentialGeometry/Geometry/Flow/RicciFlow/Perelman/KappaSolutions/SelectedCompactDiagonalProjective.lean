@@ -201,19 +201,18 @@ theorem exists_poleEndpoint_strongNecks_or_diagonal_canonical_with_projective_pr
             (F.S.base.metric (-tau (phi (co.φ i) + N) + (tau (phi (co.φ i) + N) + b) * s)))
           (PsiDirect.map i) K (Icc (-A) 0) order delta) := by
     intro K hK A hA order delta hdelta
-    exact hcomparison (-A) 0 (by linarith) le_rfl K hK order delta hdelta
-  refine ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
+    exact hcomparison (-A) 0 (neg_nonpos.mpr hA.le) le_rfl K hK order delta hdelta
+  exact ⟨b, hb, hbmem, q, N, hsigma, P, phi, Phi, R, bf, hsrc, htgt, co,
     hphi, hRP, hR, hconn, hcomplete, hsolution,
-    ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels, ?_⟩,
+    ⟨f, hsol, hnormal, hmass, hmasslt, hnoncompact, hmodels, by
+      rcases hcases with hunquotiented | hantipodal | ⟨d, hd, hf, htubes⟩
+      · exact Or.inl hunquotiented
+      · exact Or.inr (Or.inl hantipodal)
+      · exact Or.inr (Or.inr ⟨d, hd, hf, htubes, fun alpha ha hsmall =>
+          exists_diagonal_basepoint_canonical_transport_with_projective_presentation F hF tau htau q PsiDirect
+            (co.pointedFlow Phi rfl Subset.rfl).S hsolution ⟨hcomplete 0 le_rfl⟩ d hd b
+            (fun i => hsigma (phi (co.φ i))) hcompDirect ha hsmall⟩)⟩,
     hscalar, hG, hflow, hcomparison, hback, Psi, hPsi, C, hC, href⟩
-  rcases hcases with hunquotiented | hantipodal | ⟨d, hd, hf, htubes⟩
-  · exact Or.inl hunquotiented
-  · exact Or.inr (Or.inl hantipodal)
-  · refine Or.inr (Or.inr ⟨d, hd, hf, htubes, ?_⟩)
-    intro alpha ha hsmall
-    exact exists_diagonal_basepoint_canonical_transport_with_projective_presentation F hF tau htau q PsiDirect
-      (co.pointedFlow Phi rfl Subset.rfl).S hsolution ⟨hcomplete 0 le_rfl⟩ d hd b
-      (fun i => hsigma (phi (co.φ i))) hcompDirect ha hsmall
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

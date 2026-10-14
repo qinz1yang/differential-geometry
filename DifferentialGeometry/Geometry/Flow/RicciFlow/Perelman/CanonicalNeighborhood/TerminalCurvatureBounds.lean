@@ -39,7 +39,7 @@ theorem exists_eventually_curvature_bound_of_terminal_scalar_le {kappa : ℝ}
   have hPhi0 : 0 < Phi 0 := hPhi.pos 0
   have hB : 0 < B := by
     dsimp [B]
-    linarith [le_max_right A (6 * Phi 0)]
+    linarith only [hPhi0, le_max_right A (6 * Phi 0)]
   refine ⟨c / B, (C * (B + 1)) ^ 2, div_pos hc hB, by positivity, fun X => ?_⟩
   filter_upwards [hprop eps heps hle sigma hsigma Phi hPhi X,
     X.scale_tendsto.eventually (Filter.eventually_ge_atTop (1 : ℝ)),
@@ -48,7 +48,7 @@ theorem exists_eventually_curvature_bound_of_terminal_scalar_le {kappa : ℝ}
   intro y hy
   have hzero : (0 : ℝ) ∈ (X.interval i).carrier := by
     rw [X.carrier_eq i]
-    exact ⟨by linarith [X.depth_pos i], le_rfl⟩
+    exact ⟨by linarith only [X.depth_pos i], le_rfl⟩
   have hlow : -6 * Phi 0 ≤ (X.term i).S.scalar 0 y := by
     have h := neg_six_mul_phi_zero_le_scalar (hPhi.rescale (X.scale_pos i))
       (X.pinching i) (by simp [ThreeSpace]) hzero y
@@ -57,26 +57,26 @@ theorem exists_eventually_curvature_bound_of_terminal_scalar_le {kappa : ℝ}
     rw [hres] at h
     have hinv : (X.scale i)⁻¹ * Phi 0 ≤ Phi 0 := by
       have h1 : (X.scale i)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hscale
-      nlinarith
-    linarith
+      nlinarith only [h1, hPhi0]
+    linarith only [h, hinv]
   let L : ℝ := 1 + |(X.term i).S.scalar 0 y|
   have hL1 : 1 ≤ L := by
     dsimp [L]
-    linarith [abs_nonneg ((X.term i).S.scalar 0 y)]
+    linarith only [abs_nonneg ((X.term i).S.scalar 0 y)]
   have hL : 0 < L := zero_lt_one.trans_le hL1
   have hLB : L ≤ B := by
     have habs : |(X.term i).S.scalar 0 y| ≤ max A (6 * Phi 0) :=
-      abs_le.mpr ⟨by linarith [le_max_right A (6 * Phi 0)],
+      abs_le.mpr ⟨by linarith only [hlow, le_max_right A (6 * Phi 0)],
         hy.trans (le_max_left A (6 * Phi 0))⟩
     dsimp [L, B]
-    linarith
+    linarith only [habs]
   have htime : c / B ≤ c / L := div_le_div_of_nonneg_left hc.le hL hLB
   have hs : (0 : ℝ) ∈ Set.Icc (-(X.depth i / 2)) 0 :=
-    ⟨by linarith [X.depth_pos i], le_rfl⟩
+    ⟨by linarith only [X.depth_pos i], le_rfl⟩
   obtain ⟨hcarrier, hcurv⟩ := hcyl 0 hs y
   have hsub : Set.Icc (-(c / B)) 0 ⊆ Set.Icc (0 - c / L) 0 := by
     intro t ht
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [ht.1, htime], ht.2⟩
   refine ⟨hsub.trans hcarrier, fun t ht => ?_⟩
   have hmem : (y, t) ∈ frozenBackwardCylinder (X.term i).S y 0 c c L := by
     refine ⟨?_, hsub ht⟩
@@ -90,7 +90,7 @@ theorem exists_eventually_curvature_bound_of_terminal_scalar_le {kappa : ℝ}
     refine hbound.trans ?_
     apply mul_le_mul_of_nonneg_left _ hC.le
     change L + (Phi (4 * X.scale i * L) + Phi 0) / X.scale i ≤ B + 1
-    linarith
+    linarith only [hLB, herror]
   have hsquare := (Real.sqrt_le_iff.mp hrm).2
   exact hsquare
 
@@ -152,10 +152,10 @@ theorem exists_eventually_curvature_bound_of_terminal_metric_scalar_le
   refine ⟨(hN i hi).1, ?_, ?_, ?_⟩
   · intro t ht
     rw [X.carrier_eq (f i)]
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [ht.1, hdi, hdelta], ht.2⟩
   · intro t ht
     rw [X.regular_eq (f i)]
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [ht.1, hdi, hdelta], ht.2⟩
   · intro t ht x hx
     have herr := (abs_lt.mp ((hN i hi).2 x hx)).2
     have hscalarSource : (X.term (f i)).S.scalar 0 (F.partialDiffeomorph i x) ≤ A + 1 := by
@@ -163,7 +163,7 @@ theorem exists_eventually_curvature_bound_of_terminal_metric_scalar_le
       have hlim := hlimit x hx
       change metricScalarAt ((X.term (f i)).S.base.metric 0) (F.partialDiffeomorph i x) -
         metricScalarAt L.metric x < 1 at herr
-      linarith
+      linarith only [herr, hlim]
     exact (hci (F.partialDiffeomorph i x) hscalarSource).2 t ht
 
 
@@ -280,7 +280,7 @@ theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_b
   have hBt0 : 0 ≤ Bt := zero_le_one.trans hBt
   obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control
     C hreference K hK (1 / 2) (by norm_num)
-  refine ⟨2 * Bt, by linarith, ?_⟩
+  refine ⟨2 * Bt, by linarith only [hBt], ?_⟩
   filter_upwards [hcurv, eventually_ge_atTop N] with i hi hiN
   obtain ⟨hcarrier, hregular, hbound⟩ := hi
   obtain ⟨hsource, hinit⟩ := hN i hiN
@@ -293,8 +293,8 @@ theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_b
       exact hbound t ht x hx)
   have hEq := metric_uniform_equivalent_on_closed_interval_of_solution
     (X.term (f i)).S (X.term (f i)).isSolution
-    (show -width < 0 by linarith) hcarrier hregular
-    (show (0 : ℝ) ∈ Icc (-width) 0 from ⟨by linarith, le_rfl⟩)
+    (show -width < 0 from neg_lt_zero.mpr hw) hcarrier hregular
+    (show (0 : ℝ) ∈ Icc (-width) 0 from ⟨neg_nonpos.mpr hw.le, le_rfl⟩)
     hA (fun t ht y hy v => hquad.2 0 t ht y hy v)
   intro t ht x hx v
   have hfactor : metricEquivalenceFactor 1 A t 0 ≤ Bt := by
@@ -322,15 +322,15 @@ theorem eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_b
       _ ≤ Bt⁻¹ * (((X.term (f i)).S.base.metric 0).inner (F.partialDiffeomorph i x)
           (mfderiv I3 I3 (F.partialDiffeomorph i) x v)
           (mfderiv I3 I3 (F.partialDiffeomorph i) x v)) :=
-        mul_le_mul_of_nonneg_left (by linarith [hstart.1]) (inv_nonneg.mpr hBt0)
+        mul_le_mul_of_nonneg_left (by linarith only [hstart.1]) (inv_nonneg.mpr hBt0)
       _ ≤ _ := htime.1
   · calc
       _ ≤ Bt * (((X.term (f i)).S.base.metric 0).inner (F.partialDiffeomorph i x)
           (mfderiv I3 I3 (F.partialDiffeomorph i) x v)
           (mfderiv I3 I3 (F.partialDiffeomorph i) x v)) := htime.2
       _ ≤ Bt * ((1 + (1 / 2 : ℝ)) * L.metric.inner x v v) :=
-        mul_le_mul_of_nonneg_left (by linarith [hstart.2]) hBt0
-      _ ≤ _ := by nlinarith [mul_nonneg hBt0 hnn]
+        mul_le_mul_of_nonneg_left (by linarith only [hstart.2]) hBt0
+      _ ≤ _ := by nlinarith only [mul_nonneg hBt0 hnn]
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -374,11 +374,11 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
         Real.sqrt (nablaKRm04NormSqIntrinsic (I := I3) (X.term (P.subseq i)).S
           m t (P.maps.partialDiffeomorph i x)) ≤ C m := by
   let width' := (width + depthBound) / 2
-  have hww' : width < width' := by dsimp only [width']; linarith
-  have hw'd : width' < depthBound := by dsimp only [width']; linarith
+  have hww' : width < width' := by dsimp only [width']; linarith only [hwd]
+  have hw'd : width' < depthBound := by dsimp only [width']; linarith only [hwd]
   have hw' : 0 < width' := hw.trans hww'
   let tau := (width' - width) / 2
-  have htau : 0 < tau := by dsimp only [tau]; linarith
+  have htau : 0 < tau := by dsimp only [tau]; linarith only [hww']
   have hcomplete : RiemannianMetricComplete (I := I3) P.limit.metric :=
     ⟨MetricComplete.complete (I := I3) P.limit P.limit_complete⟩
   let K := riemannianClosedBallOf (I := I3) P.limit.metric p (radius + 1)
@@ -394,9 +394,9 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
       ∀ t ∈ Icc (-width') 0, ∀ x ∈ K,
         PointedFlowData.rmNormSq (X.term (P.subseq i)) t (P.maps.partialDiffeomorph i x) ≤ C₀ :=
     hslab.mono fun i hi =>
-      ⟨(Icc_subset_Icc (by linarith) le_rfl).trans hi.1,
-        (Ioo_subset_Ioo (by linarith) le_rfl).trans hi.2.1,
-        fun t ht x hx => hi.2.2 t ⟨by linarith [ht.1], ht.2⟩ x hx⟩
+      ⟨(Icc_subset_Icc (by linarith only [hw'd]) le_rfl).trans hi.1,
+        (Ioo_subset_Ioo (by linarith only [hw'd]) le_rfl).trans hi.2.1,
+        fun t ht x hx => hi.2.2 t ⟨by linarith only [hw'd, ht.1], ht.2⟩ x hx⟩
   obtain ⟨B, hB, heq⟩ :=
     eventually_pointed_metric_uniformly_equivalent_on_compact_of_curvature_bound
       P.maps P.convergence.metrics href hK hw' hwindow
@@ -407,12 +407,12 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
     have hs := Real.sq_sqrt (le_max_right C₀ 0)
     have hn := Real.sqrt_nonneg (max C₀ 0)
     dsimp only [Kc]
-    nlinarith [le_max_left C₀ 0]
+    nlinarith only [hs, hn, le_max_left C₀ 0]
   let r := 1 / (2 * B)
   have hr : 0 < r := by dsimp only [r]; positivity
   have hrB : r < 1 / B := by
     dsimp only [r]
-    exact div_lt_div_of_pos_left zero_lt_one hBp (by linarith)
+    exact div_lt_div_of_pos_left zero_lt_one hBp (by linarith only [hBp])
   let R := r * Real.sqrt Kc
   have hR : 0 < R := mul_pos hr (Real.sqrt_pos.mpr hKc)
   have hrad : R / Real.sqrt Kc = r := by
@@ -465,7 +465,7 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
           · rw [hw]
             simp only [map_zero, le_refl]
           · exact (g.pos z w hw).le
-        exact hmul.trans (mul_le_mul_of_nonneg_right (by nlinarith : B ≤ B ^ 2) hnn))
+        exact hmul.trans (mul_le_mul_of_nonneg_right (by nlinarith only [hB] : B ≤ B ^ 2) hnn))
     refine ⟨himage.of_isClosed_subset ?_ hcap, hcap.trans (Set.image_mono hsmall)⟩
     exact isClosed_le
       (continuous_riemannianEDist ((X.term (P.subseq i)).S.base.metric s) (P.maps.map i x))
@@ -476,14 +476,14 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
         m t (P.maps.map i x)) ≤ C m := by
     have hstart : t - tau ∈ Set.Icc (-width') 0 := by
       dsimp only [tau]
-      constructor <;> linarith [ht.1, ht.2]
+      constructor <;> linarith only [ht.1, ht.2, hww']
     have hshi := shi_bound_on_sliding_regular_window
       (X.term (P.subseq i)).S (X.term (P.subseq i)).isSolution
-      (show -width' < 0 by linarith) htau hKc hR
+      (show -width' < 0 from neg_lt_zero.mpr hw') htau hKc hR
       hcarrier
       hregular
       (show t ∈ Set.Ioo (-width' + tau) 0 from
-        ⟨by dsimp only [tau]; linarith [ht.1], ht.2⟩) (P.maps.map i x)
+        ⟨by dsimp only [tau]; linarith only [ht.1, hww'], ht.2⟩) (P.maps.map i x)
       (by simpa only [hrad, riemannianClosedBallOf] using (hcpt _ hstart x hx).1)
       (by
         intro s hs y hy
@@ -501,10 +501,10 @@ theorem source_curvature_jets_uniform_on_closed_ball_of_compact_curvature_bound
   · subst t
     have hc := solution_nablaKRm04NormSqIntrinsic_continuousWithinAt_terminal
       (X.term (P.subseq i)).S (X.term (P.subseq i)).isSolution
-      (show -width' < 0 by linarith) hcarrier
+      (show -width' < 0 from neg_lt_zero.mpr hw') hcarrier
       hregular m (P.maps.map i x)
     apply le_of_tendsto ((hc.mono Set.Iio_subset_Iic_self).sqrt)
-    filter_upwards [Ioo_mem_nhdsLT (show -width < (0 : ℝ) by linarith)] with s hs
+    filter_upwards [Ioo_mem_nhdsLT (show -width < (0 : ℝ) from neg_lt_zero.mpr hw)] with s hs
     exact hbound m s ⟨hs.1.le, hs.2⟩ x hx
   · exact hbound m t ⟨ht.1, lt_of_le_of_ne ht.2 ht0⟩ x hx
 
@@ -573,8 +573,8 @@ theorem exists_eventually_curvature_jets_on_closed_ball_of_terminal_metric_conve
       p hradius hslab
   refine ⟨depthBound / 2, half_pos hdepth, C, hC, ?_⟩
   filter_upwards [hslab, hjets] with i hi hji
-  exact ⟨(Icc_subset_Icc (by linarith) le_rfl).trans hi.1,
-    (Ioo_subset_Ioo (by linarith) le_rfl).trans hi.2.1, hji⟩
+  exact ⟨(Icc_subset_Icc (by linarith only [hdepth]) le_rfl).trans hi.1,
+    (Ioo_subset_Ioo (by linarith only [hdepth]) le_rfl).trans hi.2.1, hji⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

@@ -402,9 +402,9 @@ theorem capWindowPoint_of_chain_point_without_trace {p : CutoffParameters}
         subst this
         exact hcurrent)
       (fun _ h => absurd h hne) hM hqcan hspace htime hDstar hDmodel hwin
-  refine ⟨j, hl, A, b, x, hx, by linarith, ?_⟩
+  refine ⟨j, hl, A, b, x, hx, hxn.trans (lt_add_of_pos_right Dcap zero_lt_one), ?_⟩
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
-  linarith
+  exact (mul_comm _ _).le.trans (hage.trans hθ)
 
 theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last
     {p : CutoffParameters}
@@ -451,9 +451,9 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last
       pc δ hδ hchain z hz hzt hslabs
       (fun j hj => absurd (hj.trans hlastA) (Fin.castSucc_ne_last j))
       (fun _ _ => hfinal) hM hqcan hspace htime hDstar hDmodel hwin
-  refine ⟨j, hl, A, b, x, hx, by linarith, ?_⟩
+  refine ⟨j, hl, A, b, x, hx, hxn.trans (lt_add_of_pos_right Dcap zero_lt_one), ?_⟩
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
-  linarith
+  exact (mul_comm _ _).le.trans (hage.trans hθ)
 
 end RetainedCoreHistory
 

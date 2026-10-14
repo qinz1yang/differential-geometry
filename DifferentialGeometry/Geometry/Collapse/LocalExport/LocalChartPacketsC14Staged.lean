@@ -1168,22 +1168,77 @@ theorem exists_c14_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ 
           P.σc P.μ P.b P.s P.b' P.s' P.ε P.γc P.βc (c14Lmax Rq P V) P.τ P.γ δ P.εr
           P.e P.T V P.vs P.ζ P.Λz) := by
   obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartPacketsC14 K hK A hA
-  obtain ⟨p1, rfl, rfl, h1γ, h⟩ := c14_stage_circ_FAM2b t ha₂ (Rq.γ_pos t) h
-  obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := c14_stage_collar_FAM2b p1 (Rq.βc_pos p1) (Rq.γc_pos p1) h
-  obtain ⟨p3, rfl, h3β₂, h⟩ := c14_stage_excl_FAM2b p2 (Rq.β₂_pos p2) h
-  obtain ⟨p4, rfl, h4Δ, h⟩ := c14_stage_scale_FAM2b p3 (Rq.Δ p3) h
-  obtain ⟨p5, rfl, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', h⟩ := c14_stage_edge_FAM2b p4
+  obtain ⟨p1, hp1t, hp1a, h1γ, h⟩ := c14_stage_circ_FAM2b t ha₂ (Rq.γ_pos t) h
+  rw [← hp1a] at h
+  obtain ⟨p2, hp2, h2βc, h2γc, h⟩ := c14_stage_collar_FAM2b p1 (Rq.βc_pos p1) (Rq.γc_pos p1) h
+  rw [← hp2] at h
+  obtain ⟨p3, hp3, h3β₂, h⟩ := c14_stage_excl_FAM2b p2 (Rq.β₂_pos p2) h
+  rw [← hp3] at h
+  obtain ⟨p4, hp4, h4Δ, h⟩ := c14_stage_scale_FAM2b p3 (Rq.Δ p3) h
+  rw [← hp4] at h
+  obtain ⟨p5, hp5, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', h⟩ := c14_stage_edge_FAM2b p4
     (Rq.σc_pos p4) (Rq.ε_pos p4) (Rq.μ_pos p4) (Rq.τ_pos p4) (Rq.s_pos p4) (Rq.b'_pos p4)
     (Rq.s'_pos p4) h
-  obtain ⟨p6, rfl, h6Λ, h⟩ := c14_stage_lip_FAM2b p5 (Rq.Λ_pos p5) h
-  obtain ⟨p7, rfl, h7w, h⟩ := c14_stage_vol_FAM2b p6 (Rq.w_pos p6) h
-  obtain ⟨p8, rfl, h8b, h⟩ := c14_stage_split_FAM2b p7 (Rq.b_pos p7) h
-  obtain ⟨p9, rfl, h9σs, h9vs, h⟩ := c14_stage_slim_FAM2b p8 (Rq.σs_pos p8) (Rq.vs_pos p8) h
-  obtain ⟨p10, rfl, h10ζ, h10β, h⟩ := c14_stage_beta_FAM2b p9 (Rq.ζ_pos p9) (Rq.β₁_pos p9) h
-  obtain ⟨p11, rfl, h11cap, h⟩ := c14_stage_zero_FAM2b p10 (Rq.cap_pos p10) h
-  obtain ⟨P, rfl, h12T, h12e, h⟩ := c14_stage_final_FAM2b p11 (Rq.T p11) (Rq.e_pos p11) h
-  refine ⟨P, rfl, ⟨h1γ, h2γc, h2βc, h3β₂, h4Δ, h5σc, h5ε, h5μ, h5τ, h5s, h5b', h5s', h6Λ, h7w,
-    h8b, h9σs, h9vs, h10ζ, h10β, h11cap, h12T, h12e⟩, ?_⟩
+  rw [← hp5] at h
+  obtain ⟨p6, hp6, h6Λ, h⟩ := c14_stage_lip_FAM2b p5 (Rq.Λ_pos p5) h
+  rw [← hp6] at h
+  obtain ⟨p7, hp7, h7w, h⟩ := c14_stage_vol_FAM2b p6 (Rq.w_pos p6) h
+  rw [← hp7] at h
+  obtain ⟨p8, hp8, h8b, h⟩ := c14_stage_split_FAM2b p7 (Rq.b_pos p7) h
+  rw [← hp8] at h
+  obtain ⟨p9, hp9, h9σs, h9vs, h⟩ := c14_stage_slim_FAM2b p8 (Rq.σs_pos p8) (Rq.vs_pos p8) h
+  rw [← hp9] at h
+  obtain ⟨p10, hp10, h10ζ, h10β, h⟩ := c14_stage_beta_FAM2b p9 (Rq.ζ_pos p9) (Rq.β₁_pos p9) h
+  rw [← hp10] at h
+  obtain ⟨p11, hp11, h11cap, h⟩ := c14_stage_zero_FAM2b p10 (Rq.cap_pos p10) h
+  rw [← hp11] at h
+  obtain ⟨P, hp12, h12T, h12e, h⟩ := c14_stage_final_FAM2b p11 (Rq.T p11) (Rq.e_pos p11) h
+  rw [← hp12] at h
+  have hpre10 : P.toC14PreBeta = p10 :=
+    (congrArg C14PreZero.toC14PreBeta hp12).trans hp11
+  have hpre9 : P.toC14PreSlim = p9 :=
+    (congrArg C14PreBeta.toC14PreSlim hpre10).trans hp10
+  have hpre8 : P.toC14PreSplit = p8 :=
+    (congrArg C14PreSlim.toC14PreSplit hpre9).trans hp9
+  have hpre7 : P.toC14PreVol = p7 :=
+    (congrArg C14PreSplit.toC14PreVol hpre8).trans hp8
+  have hpre6 : P.toC14PreLip = p6 :=
+    (congrArg C14PreVol.toC14PreLip hpre7).trans hp7
+  have hpre5 : P.toC14PreEdge = p5 :=
+    (congrArg C14PreLip.toC14PreEdge hpre6).trans hp6
+  have hpre4 : P.toC14PreScale = p4 :=
+    (congrArg C14PreEdge.toC14PreScale hpre5).trans hp5
+  have hpre3 : P.toC14PreExcl = p3 :=
+    (congrArg C14PreScale.toC14PreExcl hpre4).trans hp4
+  have hpre2 : P.toC14PreCollar = p2 :=
+    (congrArg C14PreExcl.toC14PreCollar hpre3).trans hp3
+  have hpre1 : P.toC14PreCirc = p1 :=
+    (congrArg C14PreCollar.toC14PreCirc hpre2).trans hp2
+  have hpre0 : P.toC14Tol = t :=
+    (congrArg C14PreCirc.toC14Tol hpre1).trans hp1t
+  refine ⟨P, hpre0, ⟨
+    by simpa only [← hpre0, ← hpre1] using h1γ,
+    by simpa only [← hpre1, ← hpre2] using h2γc,
+    by simpa only [← hpre1, ← hpre2] using h2βc,
+    by simpa only [← hpre2, ← hpre3] using h3β₂,
+    by simpa only [← hpre3, ← hpre4] using h4Δ,
+    by simpa only [← hpre4, ← hpre5] using h5σc,
+    by simpa only [← hpre4, ← hpre5] using h5ε,
+    by simpa only [← hpre4, ← hpre5] using h5μ,
+    by simpa only [← hpre4, ← hpre5] using h5τ,
+    by simpa only [← hpre4, ← hpre5] using h5s,
+    by simpa only [← hpre4, ← hpre5] using h5b',
+    by simpa only [← hpre4, ← hpre5] using h5s',
+    by simpa only [← hpre5, ← hpre6] using h6Λ,
+    by simpa only [← hpre6, ← hpre7] using h7w,
+    by simpa only [← hpre7, ← hpre8] using h8b,
+    by simpa only [← hpre8, ← hpre9] using h9σs,
+    by simpa only [← hpre8, ← hpre9] using h9vs,
+    by simpa only [← hpre9, ← hpre10] using h10ζ,
+    by simpa only [← hpre9, ← hpre10] using h10β,
+    by simpa only [← hpre10, ← hp12] using h11cap,
+    by simpa only [← hp12] using h12T,
+    by simpa only [← hp12] using h12e⟩, ?_⟩
   intro X _ _ _ _ g hmetric α hα hstand hder hor
   obtain ⟨V, hTV, δ, hδ, hδδ', hV⟩ := h X g hmetric α hα hstand hder hor
   exact ⟨V, hTV, δ, hδ, hδδ', c14Lmax_gt Rq P V, c14Lmax_ge Rq P V,

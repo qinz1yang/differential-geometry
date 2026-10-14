@@ -57,11 +57,20 @@ theorem contMDiffWithinAt_traceNormalizedCurvatureEndomorphism
         (E := Bundle.continuousMultilinearMap ℝ 4 F V) (b q)
         (Bundle.ExteriorPower.endomorphismTensorHom F V 2 (b q)
           (exteriorPower.traceNormalizedCurvatureEndomorphism (T q) (hT q)))) u p := by
-    have h := (contMDiffWithinAt_const (c := (-2 : ℝ))).smul_bundle hTsmooth
-    convert h using 1
-    funext q
-    congr 1
-    exact exteriorPower.endomorphismTensor_traceNormalizedCurvatureEndomorphism (T q) (hT q)
+    have hEq :
+        (fun q => TotalSpace.mk'
+          (ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ)
+          (E := Bundle.continuousMultilinearMap ℝ 4 F V) (b q)
+          (Bundle.ExteriorPower.endomorphismTensorHom F V 2 (b q)
+            (exteriorPower.traceNormalizedCurvatureEndomorphism (T q) (hT q)))) =
+        (fun q => TotalSpace.mk'
+          (ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ)
+          (E := Bundle.continuousMultilinearMap ℝ 4 F V) (b q) ((-2 : ℝ) • T q)) :=
+      funext fun q => congrArg
+        (TotalSpace.mk' (ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ)
+          (E := Bundle.continuousMultilinearMap ℝ 4 F V) (b q))
+        (exteriorPower.endomorphismTensor_traceNormalizedCurvatureEndomorphism (T q) (hT q))
+    exact hEq.symm ▸ (contMDiffWithinAt_const (c := (-2 : ℝ))).smul_bundle hTsmooth
   let : NormedAddCommGroup ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
   let : NormedSpace ℝ ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
   let : NormedAddCommGroup (ContinuousMultilinearMap ℝ (fun _ : Fin (2 + 2) => F) ℝ) := inferInstance

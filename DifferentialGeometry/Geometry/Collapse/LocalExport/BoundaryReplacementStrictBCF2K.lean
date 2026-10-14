@@ -58,7 +58,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 /-- **A2's constants**: with `R = Δ + 1.01` and `Δ ≥ 2`, `R ≤ 2Δ` and `1.001R + .031Δ < 2Δ`. -/
 theorem bcf02_replacement_constants_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     Δ + 101 / 100 ≤ 2 * Δ ∧ 1001 / 1000 * (Δ + 101 / 100) + 31 / 1000 * Δ < 2 * Δ :=
-  ⟨by linarith, by linarith⟩
+  ⟨by linarith only [hΔ], by linarith only [hΔ]⟩
 
 /-- **The register supplies `Δ ≥ 2`**: the T3B register's clauses `0 < β₂`, `β₂ < 1/100`,
 `100/β₂ < Δ` give `Δ > 10⁴`. -/
@@ -66,8 +66,8 @@ theorem bcf02_register_delta_BCF2K {β₂ Δ : ℝ} (hβ₂ : 0 < β₂) (hβ₂
     (hΔ : 100 / β₂ < Δ) : 2 ≤ Δ := by
   have h : 10000 < 100 / β₂ := by
     rw [lt_div_iff₀ hβ₂]
-    linarith
-  linarith
+    linarith only [hβ₂1]
+  linarith only [h, hΔ]
 
 /-! ## Family-free scalar kernels (D68-7) -/
 
@@ -91,31 +91,31 @@ theorem bcf02_replacement_core_BCF2K {X : Type} [PseudoMetricSpace X] {ρ : X �
       ∀ a θ c : ℝ, (a = 1 ∨ a = -1) → θ ≤ 1 / 100 →
         (∀ x ∈ ball i (20 * Δ * ρ i), |ρ j / ρ i * ηj x - (a * ηi x + c)| < θ) →
         dist q j < 7 * Δ * ρ j ∧ |ηj q| < 1001 / 1000 * R + 31 / 1000 * Δ ∧ ζj q = 1 := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hri := hρ i
   have hrj := hρ j
-  have hκ : Δ * Λ ≤ 1 / 10 ^ 10 := by linarith
+  have hκ : Δ * Λ ≤ 1 / 10 ^ 10 := by linarith only [hlam]
   -- the scale ratio `s_j = ρ(j)/ρ(i)`
   have hq'j2 : dist q' j < 2 * Δ * ρ j := by
-    have := mul_le_mul_of_nonneg_right hR hrj.le
-    linarith
+    exact lt_of_lt_of_le hq'j (mul_le_mul_of_nonneg_right hR hrj.le)
   have hij : dist i j < 41 / 10 * Δ * ρ i + 2 * Δ * ρ j := by
     have h := dist_triangle i q' j
     rw [dist_comm i q'] at h
-    linarith
+    linarith only [h, hq'i, hq'j2]
   have hρij : |ρ j - ρ i| ≤ 41 / 10 * (Δ * Λ) * ρ i + 2 * (Δ * Λ) * ρ j := by
     have h1 := hlip.dist_le_mul j i
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq, dist_comm] at h1
     have h2 : Λ * dist i j ≤ Λ * (41 / 10 * Δ * ρ i + 2 * Δ * ρ j) :=
       mul_le_mul_of_nonneg_left hij.le hΛ
-    linarith
+    linarith only [h1, h2]
   have hκi : (Δ * Λ) * ρ i ≤ 1 / 10 ^ 10 * ρ i := mul_le_mul_of_nonneg_right hκ hri.le
   have hκj : (Δ * Λ) * ρ j ≤ 1 / 10 ^ 10 * ρ j := mul_le_mul_of_nonneg_right hκ hrj.le
-  have hr1 : 99 / 100 * ρ i ≤ ρ j := by linarith [(abs_le.mp hρij).1]
+  have hr1 : 99 / 100 * ρ i ≤ ρ j := by
+    linarith only [(abs_le.mp hρij).1, hκi, hκj, hri]
   -- the coordinate and the cutoff of `j` at `q'`
   have hlip' := hηlip q' j
   rw [hself, sub_zero] at hlip'
-  have hmax : max (1 + σc) 0 ≤ 1001 / 1000 := max_le (by linarith) (by norm_num)
+  have hmax : max (1 + σc) 0 ≤ 1001 / 1000 := max_le (by linarith only [hσc]) (by norm_num)
   have hcq' : |ηj q'| < 1001 / 1000 * R := by
     have h1 : max (1 + σc) 0 / ρ j * dist q' j ≤ 1001 / 1000 / ρ j * dist q' j :=
       mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hmax hrj.le) dist_nonneg
@@ -123,22 +123,23 @@ theorem bcf02_replacement_core_BCF2K {X : Type} [PseudoMetricSpace X] {ρ : X �
       mul_lt_mul_of_pos_left hq'j (by positivity)
     have h3 : 1001 / 1000 / ρ j * (R * ρ j) = 1001 / 1000 * R := by
       field_simp
-    linarith
+    linarith only [hlip', h1, h2, h3]
   have hDj : 0 < Δ * ρ j := mul_pos hΔ0 hrj
   have hDi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hq'jB : q' ∈ ball j (100 * Δ * ρ j) := by
     rw [mem_ball]
-    linarith
-  have hζq' : ζj q' = 1 := hplat q' hq'jB (by linarith) (by linarith)
+    linarith only [hq'j2, hDj]
+  have hζq' : ζj q' = 1 := hplat q' hq'jB
+    (by linarith only [hcq', hR, hΔ]) (by linarith only [ht', hΔ])
   have hq'D : q' ∈ ball i (20 * Δ * ρ i) := by
     rw [mem_ball]
-    linarith
+    linarith only [hq'i, hDi]
   refine ⟨hζq', hq'D, fun a θ c ha hθ hEC => ?_⟩
   -- (EC) at `q` and `q'`
   have hqD : q ∈ ball i (20 * Δ * ρ i) := by
     rw [mem_ball]
     have h := dist_triangle q q' i
-    linarith
+    linarith only [h, hqq', hq'i, hDi]
   have h1 := hEC q hqD
   have h2 := hEC q' hq'D
   set sj := ρ j / ρ i with hsj
@@ -153,32 +154,33 @@ theorem bcf02_replacement_core_BCF2K {X : Type} [PseudoMetricSpace X] {ρ : X �
       · have he : -1 * ηi q - -1 * ηi q' = ηi q' - ηi q := by ring
         rw [he]
         exact hη'
-    have hs0 : 0 ≤ sj := by linarith
+    have hs0 : 0 ≤ sj := by linarith only [hsj99]
     rw [← abs_of_nonneg hs0, ← abs_mul, mul_sub]
     have h3 := abs_sub_le (sj * ηj q) (a * ηi q + c) (sj * ηj q')
     have h4 := abs_sub_le (a * ηi q + c) (a * ηi q' + c) (sj * ηj q')
     have h5 : (a * ηi q + c) - (a * ηi q' + c) = a * ηi q - a * ηi q' := by ring
     rw [h5] at h4
     rw [abs_sub_comm (a * ηi q' + c)] at h4
-    linarith
+    linarith only [h3, h4, h1, h2, hai, hθ, hΔ]
   have hdiff' : |ηj q - ηj q'| < 31 / 1000 * Δ := by
     have h3 : 99 / 100 * |ηj q - ηj q'| ≤ sj * |ηj q - ηj q'| :=
       mul_le_mul_of_nonneg_right hsj99 (abs_nonneg _)
-    linarith
+    linarith only [h3, hdiff, hΔ]
   have hcq : |ηj q| < 1001 / 1000 * R + 31 / 1000 * Δ := by
     have h3 := abs_sub_abs_le_abs_sub (ηj q) (ηj q')
-    linarith
+    linarith only [h3, hcq', hdiff']
   -- the distance from `q` to `j` and the cutoff of `j` at `q`
   have hqj : dist q j < 7 * Δ * ρ j := by
     have h3 := dist_triangle q q' j
     have h4 : 99 / 100 * (Δ * ρ i) ≤ Δ * ρ j := by
-      have := mul_le_mul_of_nonneg_left hr1 hΔ0.le
-      linarith
-    linarith
+      have h := mul_le_mul_of_nonneg_left hr1 hΔ0.le
+      linarith only [h]
+    linarith only [h3, h4, hqq', hq'j2, hDj]
   have hqjB : q ∈ ball j (100 * Δ * ρ j) := by
     rw [mem_ball]
-    linarith
-  exact ⟨hqj, hcq, hplat q hqjB (by linarith) (by linarith)⟩
+    linarith only [hqj, hDj]
+  exact ⟨hqj, hcq, hplat q hqjB (by linarith only [hcq, hR, hΔ])
+    (by linarith only [htq, hΔ])⟩
 
 /-- **The strict base coordinate** (family-free kernel of FDC01's marker step): a block value `w`
 with `|w − R η ζ| < c₃ρ_q`, at a plateau point `ζ = 1` with `|η| < 2Δ`, `ρ_q ≤ 2R`, `c₃ ≤ Δ/2`,
@@ -191,15 +193,15 @@ theorem bcf02_strict_marker_core_BCF2K {Δ c₃ R ρq η ζ w : ℝ} (hR : 0 < R
     have h0 := (abs_nonneg _).trans_lt herr
     by_contra hc
     push Not at hc
-    nlinarith
+    exact h0.not_ge (mul_nonpos_of_nonpos_of_nonneg hc hρq.le)
   have hw : |w| < R * |η| + c₃ * ρq := by
     have h1 := abs_sub_abs_le_abs_sub w (R * η)
     rw [abs_mul, abs_of_pos hR] at h1
-    linarith
+    linarith only [h1, herr]
   have h2 : R * |η| < R * (2 * Δ) := mul_lt_mul_of_pos_left hη hR
-  have h3 : c₃ * ρq ≤ Δ / 2 * (2 * R) := mul_le_mul hc₃ hρ hρq.le (by linarith)
+  have h3 : c₃ * ρq ≤ Δ / 2 * (2 * R) := mul_le_mul hc₃ hρ hρq.le (le_trans hc0.le hc₃)
   rw [div_lt_iff₀ hR]
-  linarith
+  linarith only [hw, h2, h3]
 
 section Generic
 
@@ -222,13 +224,13 @@ theorem EdgeFamilyOn.cutoff_eq_one_of_le_BCF2K
   have hh : edgeHeightProfile (F.smoothing x / ρ x / Δ) = 1 := by
     refine descendingIntervalProfile_one (by norm_num) ?_
     rw [div_le_iff₀ hΔ]
-    linarith
+    exact hF
   have hcp : edgeCoordinateProfile (F.coord_BAUGA j x / Δ) = 1 := by
     refine (edgeProfiles_plateaus (x := F.coord_BAUGA j x / Δ)).1 ⟨?_, ?_⟩
     · rw [le_div_iff₀ hΔ]
-      linarith [(abs_le.mp hη).1]
+      linarith only [(abs_le.mp hη).1]
     · rw [div_le_iff₀ hΔ]
-      linarith [(abs_le.mp hη).2]
+      exact (abs_le.mp hη).2
   rw [hh, hcp, mul_one]
 
 /-- **(Repl_∂), step four, the replacement index on the revised edge charts** (wrapper of
@@ -256,7 +258,8 @@ theorem LocalPacketsOnB.bcf02_replacement_of_comparison_BCF2K
           F.edgeB.cutoff_BAUGA j q = 1 :=
   bcf02_replacement_core_BCF2K hρ F.lipschitz_scale hΔ hΛ hlam hσc
     (F.edgeB.coord_self_BCF2K hj) (F.edgeB.coord_lipschitz_BCF2K hj)
-    (fun x hx hη ht => F.edgeB.cutoff_eq_one_of_le_BCF2K (by linarith) hj hx hη ht)
+    (fun x hx hη ht => F.edgeB.cutoff_eq_one_of_le_BCF2K
+      (lt_of_lt_of_le zero_lt_one hΔ) hj hx hη ht)
     hq'i hqq' hη' ht' htq hR hq'j
 
 /-- **(Repl_∂), step four, the strict marker and the strict base coordinate** (kernel; the chain's
@@ -278,16 +281,18 @@ theorem LocalPacketsOnB.bcf02_strict_marker_BCF2K
     (htq : F.edgeB.smoothing q / ρ q ≤ 401 / 100 * Δ) :
     v j (π₂ (E q)) = ρ j ∧ |u j (π₂ (E q))| / ρ j < 3 * Δ := by
   have hrj := hρ j
-  refine ⟨hFM j hj q (by nlinarith) (by linarith) (by linarith), ?_⟩
+  have hDj : 0 < Δ * ρ j := mul_pos hΔ hrj
+  refine ⟨hFM j hj q (by linarith only [hqj, hDj])
+    (by linarith only [hηq, hΔ]) (by linarith only [htq, hΔ]), ?_⟩
   -- `ρ(q) ≤ 2ρ_j`
   have hρq : ρ q ≤ 2 * ρ j := by
     have h1 := F.lipschitz_scale.dist_le_mul q j
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
     have h2 : Λ * dist q j ≤ Λ * (7 * Δ * ρ j) := mul_le_mul_of_nonneg_left hqj.le hΛ
     have h3 : Δ * Λ * ρ j ≤ 1 / 10 ^ 10 * ρ j :=
-      mul_le_mul_of_nonneg_right (by nlinarith) hrj.le
+      mul_le_mul_of_nonneg_right (by linarith only [hlam]) hrj.le
     have h4 : Λ * (7 * Δ * ρ j) = 7 * (Δ * Λ * ρ j) := by ring
-    linarith [(abs_le.mp h1).2]
+    linarith only [(abs_le.mp h1).2, h2, h3, h4, hrj]
   exact bcf02_strict_marker_core_BCF2K hrj (hρ q) hρq hc₃ hηq hζq (hERR j hj q)
 
 end Generic
@@ -359,7 +364,7 @@ theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_of_comparison_BCF2K (W : Com
               v j (π₂ (E q)) = ρ j ∧ |u j (π₂ (E q))| / ρ j < 3 * Δ := by
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro _ F Y E π₂ u v hERR hFM i hi q hq hηq htq hq35 hZ hS
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hΔ
   obtain ⟨-, -, q', a, -, hq'i, hqq', hcoord, htq', -, hq'a, -, j, hj, haj⟩ :=
     F.bcf02_steps_one_three_BCF2K W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hn hT hσs
       hσs1 hb hs hβ2 oM i hi q hq hηq htq hq35 hZ hS
@@ -370,21 +375,21 @@ theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_of_comparison_BCF2K (W : Com
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
     have h2 : Λ * dist a j ≤ Λ * (Δ * ρ j) := mul_le_mul_of_nonneg_left haj.le hΛ
     have h3 : Δ * Λ * ρ j ≤ 1 / 10 ^ 10 * ρ j :=
-      mul_le_mul_of_nonneg_right (by nlinarith) hrj.le
+      mul_le_mul_of_nonneg_right (by linarith only [hlam]) hrj.le
     have h4 : Λ * (Δ * ρ j) = Δ * Λ * ρ j := by ring
-    linarith [(abs_le.mp h1).2]
+    linarith only [(abs_le.mp h1).2, h2, h3, h4, hrj]
   -- A2: `d(q', j) ≤ d(q', a) + d(a, j) < ρ(a) + Δρ_j ≤ (Δ + 1.01)ρ_j`
   have hq'j : dist q' j < (Δ + 101 / 100) * ρ j := by
     have h := dist_triangle q' a j
     have he : (Δ + 101 / 100) * ρ j = Δ * ρ j + 101 / 100 * ρ j := by ring
     rw [he]
-    linarith
+    linarith only [h, hq'a, haj, hρa]
   obtain ⟨hR, hR2⟩ := bcf02_replacement_constants_BCF2K hΔ
   obtain ⟨hζq', hq'D, hrep⟩ := F.toLocalPacketsOnB.bcf02_replacement_of_comparison_BCF2K
-    (by linarith) hΛ hlam hσc hq'i hqq' hcoord htq' htq hR hj hq'j
+    (le_trans (by norm_num : (1 : ℝ) ≤ 2) hΔ) hΛ hlam hσc hq'i hqq' hcoord htq' htq hR hj hq'j
   refine ⟨j, hj, q', hζq', hq'D, fun a' θ c ha' hθ hEC => ?_⟩
   obtain ⟨hqj, hηj, hζj⟩ := hrep a' θ c ha' hθ hEC
-  have hη2 : |F.edgeB.coord_BAUGA j q| < 2 * Δ := by linarith
+  have hη2 : |F.edgeB.coord_BAUGA j q| < 2 * Δ := lt_trans hηj hR2
   obtain ⟨hv, hu⟩ := F.toLocalPacketsOnB.bcf02_strict_marker_BCF2K E π₂ u v hΔ0 hΛ hlam hc₃
     hERR hFM hj hqj hη2 hζj htq
   exact ⟨hη2, hζj, hv, hu⟩

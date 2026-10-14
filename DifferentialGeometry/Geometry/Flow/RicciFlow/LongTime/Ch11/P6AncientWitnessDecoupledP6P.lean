@@ -181,7 +181,7 @@ theorem ancientWitness_decoupled_P6P :
     filter_upwards [hblock k] with n hn
     refine ⟨hn.1, ?_⟩
     have hdom0 : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
-      simpa using (H n).activeStage_mem (t n)
+      simpa only [zero_div, add_zero] using (H n).activeStage_mem (t n)
     have hm := hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0
     rw [zero_div, add_zero] at hm
     rw [hm]
@@ -198,7 +198,7 @@ theorem ancientWitness_decoupled_P6P :
       (by positivity) (hθ k)] with n hn hpn q hq x
     obtain ⟨hWset, -, -, ⟨a, hat, ha, fs, hfs, -, hcs, hls, hp⟩, -⟩ := hn
     have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by have := hq.1; push_cast at this ⊢; linarith, hq.2⟩
+      ⟨by have := hq.1; push_cast at this ⊢; linarith only [this], hq.2⟩
     have hv := ObservedHistory.mem_Icc_of_mem_window (hR n) ha hqθ
     let v : Icc (0 : ℝ) (H n).horizon :=
       ⟨(t n : ℝ) + q / R n, a.2.1.trans hv.1, hv.2.trans (t n).2.2⟩
@@ -243,14 +243,11 @@ theorem ancientWitness_decoupled_P6P :
     · intro k
       filter_upwards [hblock k] with n hn z
       have hdom0 : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
-        simpa using (H n).activeStage_mem (t n)
+        simpa only [zero_div, add_zero] using (H n).activeStage_mem (t n)
       rw [hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0, zero_div, add_zero,
         metricScalarAt_scaleMetric, metricScalarAt_restrictOpen]
       exact (metricScalarAt_scaleMetric (R n) (hR n) _ _).symm
-    · intro n
-      change metricScalarAt (scaleMetric (R n) (hR n)
-        ((H n).stageMetric ((H n).activeStage (t n)) (t n))) (y n) = 1
-      rw [metricScalarAt_scaleMetric, hscal n, inv_mul_cancel₀ (hR n).ne']
+    · exact hbaseX
   obtain ⟨o⟩ := haveI := hconn
     nonempty_tangentOrientationSection_of_pointedConvergence F
       (fun n => ((H n).stageAt (t n)).orientation) hV hVF
@@ -266,7 +263,7 @@ theorem ancientWitness_decoupled_P6P :
   -- 空间部分：照 `CrossingAncientLimitSpatialC11X:226`
   have hdom0 : (t (f (ψ i)) : ℝ) + 0 / R (f (ψ i)) ∈
       (H (f (ψ i))).stageDomain ((H (f (ψ i))).activeStage (t (f (ψ i)))) := by
-    simpa using (H (f (ψ i))).activeStage_mem (t (f (ψ i)))
+    simpa only [zero_div, add_zero] using (H (f (ψ i))).activeStage_mem (t (f (ψ i)))
   have hh0 := hn.2.2.1 0 ⟨neg_nonpos.mpr (Nat.cast_nonneg _), le_rfl⟩ hdom0
   rw [zero_div, add_zero] at hh0
   have hball : riemannianClosedBallOf
@@ -314,14 +311,14 @@ theorem ancientWitness_decoupled_P6P :
     exact hn.2.2.1 s hs (hdom _ hsD)
   have hηs : Icc ((t m : ℝ) - ((t m : ℝ) - (H m).time ((H m).activeStage (t m)))) (t m) ⊆
       (RealTimeInterval.closed _ _ ((H m).closedPrefixAt (t m) hlt).lt.le).carrier :=
-    fun τ hτ => ⟨by linarith [hτ.1], hτ.2⟩
+    fun τ hτ => ⟨by linarith only [hτ.1], hτ.2⟩
   have key :=
     (Perelman.CanonicalNeighborhood.FiniteHorn.scalar_derivative_bounds_of_local_canonicalWitness S
     ((H m).closedPrefixAt (t m) hlt).equation (hR m) (sub_pos.mpr hlt)
     (by positivity : (0 : ℝ) < ((k + 2 : ℕ) : ℝ)) hSR hηs (W k m) hy (h k m) hid
     (neg_nonpos.mpr (Nat.cast_nonneg _)) K).1
   rw [hfun, hSR] at key
-  rw [Real.coe_toNNReal C (by linarith), hscal]
+  rw [Real.coe_toNNReal C (zero_le_one.trans hC), hscal]
   exact key
 
 /-- consumer（原定理 = `εin = ηout` 的特例）：解耦定理在 `εin := ε`、`ηout := ε` 处逐字给出

@@ -172,14 +172,14 @@ theorem EdgeStagePlanes_PLN.full_marker
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
-  have hΔ0 : 0 < Δ := by linarith
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
   have hpx' : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) p =
       x := hpx
   -- the two cloud points and their radius preimages
-  have hp8 : p ∈ fc27EdgeSet P.toLocalChartFamily 8 := ⟨i, hpi, by linarith, by linarith⟩
+  have hp8 : p ∈ fc27EdgeSet P.toLocalChartFamily 8 := ⟨i, hpi, by linarith only [hηp, hΔ0], by linarith only [htp, hΔ0]⟩
   have hxT : x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 1 := ⟨p, hp8, hpx⟩
   have hyT := gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0.le 1 hy
   have hsel := A.toStagePlaneData_PLN.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
@@ -193,7 +193,8 @@ theorem EdgeStagePlanes_PLN.full_marker
       (A.rsel x₀ y) = y := hsel y hyT
   -- (FD) with the radius preimages
   have hcutp : P.edge.cutoff i.1 p = 1 :=
-    P.edge.cutoff_eq_one_of_le hΔ0 hi hpi (by linarith) (by unfold cgpHeight at htp; linarith)
+    P.edge.cutoff_eq_one_of_le hΔ0 hi hpi (by linarith only [hηp, hΔ0])
+      (by unfold cgpHeight at htp; linarith only [htp, hΔ0])
   have hfullx : cgpMarker P.toLocalChartFamily P.zero (.inr (.inr i))
       (cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero)
         (A.rsel x₀ x)) = ρ i.1 := by
@@ -245,7 +246,8 @@ theorem EdgeStagePlanes_PLN.full_marker
   have hdom' : q ∈ ball i.1 (100 * Δ * ρ i.1) := by
     simpa [cgpMarkerCentre, cgpMarkerDomain] using hdom
   have hcutq : P.edge.cutoff i.1 q = 1 :=
-    P.edge.cutoff_eq_one_of_le hΔ0 hi hdom' (by linarith) (by unfold cgpHeight at htq; linarith)
+    P.edge.cutoff_eq_one_of_le hΔ0 hi hdom' (by linarith only [hv, hΔ0])
+      (by unfold cgpHeight at htq; linarith only [htq, hΔ0])
   refine ⟨?_, ?_⟩
   · rw [← hqy', cgpMarker_projMap P.toLocalChartFamily P.zero
       (edge_mem_cgpQ2Tags P.toLocalChartFamily P.zero i)]
@@ -253,13 +255,14 @@ theorem EdgeStagePlanes_PLN.full_marker
     rw [hcutq, mul_one]
   -- the radius ratio of the two constant-radius charts through `q`
   have hra := hρ a.1
-  have hC : Λ * (100 * Δ) ≤ 1 / 200 := by nlinarith
+  have hC : Λ * (100 * Δ) ≤ 1 / 200 := by nlinarith only [hLΛ]
   have hratio := ratio_ge_of_common_point_PLN P.lipschitz_scale hΛ hra hri (mem_ball.mp hqa)
     (mem_ball.mp hdom') hC hC
   have hnum := plateau_numbers_PLN hΔ (s := ρ i.1 / ρ a.1)
-    (by rw [le_div_iff₀ hra]; linarith) heg0 heg
+    (by rw [le_div_iff₀ hra]; linarith only [hratio]) heg0 heg
   -- (TG) at `q`, edge block of `i`
-  have hTG := (A.model_tg a q hqa (by linarith) (by linarith)).1
+  have hTG := (A.model_tg a q hqa (by linarith only [hηq, hΔ0])
+    (by linarith only [htq, hΔ0])).1
   rw [A.coord_eq a] at hηq hTG
   rw [A.prune_eq a, A.model_eq a] at hTG
   rw [A.toStagePlaneData_PLN.plane_of_mem hy, A.prune_eq a, A.model_eq a, A.coord_eq a]
@@ -310,14 +313,14 @@ theorem FirstStagePlanes_PLN.pre_plateau_PLN
     P.circle.cutoff i.1 (A.pre ⟨y, hy⟩) = 1 ∧ A.pre ⟨y, hy⟩ ∈ ball i.1 (200 * ρ i.1) ∧
       ‖cgpCircleCoord P.toLocalChartFamily i.1 ((Set.Finite.mem_toFinset _).mp i.2)
           (A.pre ⟨y, hy⟩)‖ < 351 / 49 := by
-  have hΔ0 : 0 < Δ := by linarith
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hri := hρ i.1
   have hmemt : ∀ t : CGPTag P.toLocalChartFamily P.zero,
       t ∈ gafStageTags P.toLocalChartFamily P.zero 0 := fun t => Finset.mem_univ t
   have hp8 : p ∈ fc04Set P.toLocalChartFamily P.zero 8 := ⟨i, hpi, by
     change ‖cgpCircleCoord P.toLocalChartFamily i.1 ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 8
-    linarith⟩
+    linarith only [hηp]⟩
   have hxT : x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 0 := ⟨p, hp8, hpx⟩
   have hyT := gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0.le 0 hy
   have hsel := A.toStagePlaneData_PLN.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
@@ -373,7 +376,7 @@ theorem FirstStagePlanes_PLN.pre_plateau_PLN
     rw [h] at hζ
     norm_num at hζ
   have hdom := cgpMarkerCutoff_ne_zero P.toLocalChartFamily hΔ0 (.inl i) (A.pre ⟨y, hy⟩) hcutq_ne
-  have hv8 : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) (A.pre ⟨y, hy⟩)‖ ≤ 8 := by linarith
+  have hv8 : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) (A.pre ⟨y, hy⟩)‖ ≤ 8 := by linarith only [hv]
   have hcutq : P.circle.cutoff i.1 (A.pre ⟨y, hy⟩) = 1 :=
     circle_cutoff_eq_one_of_coord_le_GAF P.toLocalChartFamilyE.toLocalChartFamilyQ P.zero i hdom
       hv8
@@ -420,12 +423,12 @@ theorem FirstStagePlanes_PLN.full_marker
     change ρ i.1 * P.circle.cutoff i.1 q = ρ i.1
     rw [hcutq, mul_one]
   have hra := hρ a.1
-  have hC : Λ * 200 ≤ 1 / 200 := by nlinarith
+  have hC : Λ * 200 ≤ 1 / 200 := by nlinarith only [hLΛ, hΔ, hΛ]
   have hratio := ratio_ge_of_common_point_PLN P.lipschitz_scale hΛ hra hri (mem_ball.mp hqa)
     (mem_ball.mp hdom) hC hC
   have hnum := plateau_numbers_PLN le_rfl (s := ρ i.1 / ρ a.1)
-    (by rw [le_div_iff₀ hra]; linarith) heg0 heg
-  have hTG := (A.model_tg a q hqa (by linarith)).1
+    (by rw [le_div_iff₀ hra]; linarith only [hratio]) heg0 heg
+  have hTG := (A.model_tg a q hqa (by linarith only [hηq])).1
   rw [A.toStagePlaneData_PLN.plane_of_mem hy]
   rintro _ ⟨h, rfl⟩
   rw [LinearMap.mem_ker]
@@ -485,15 +488,15 @@ theorem SlimStagePlanes_PLN.pre_plateau_PLN
     P.slim.cutoff i.1 (A.pre ⟨y, hy⟩) = 1 ∧ A.pre ⟨y, hy⟩ ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
       |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord (A.pre ⟨y, hy⟩)| <
         351 / 49 * (10 ^ 5 * Δ) := by
-  have hΔ0 : 0 < Δ := by linarith
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
   have hcut : P.slim.cutoff i.1 = (P.slim.centre i.1 hi).cutoff :=
     slimFamily_cutoff_eq_KA2 P.toLocalChartFamily hi
   have hpx' : cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) p =
       x := hpx
-  have hp8 : p ∈ fc27SlimSet P.toLocalChartFamily 8 := ⟨i, hpi, by linarith⟩
+  have hp8 : p ∈ fc27SlimSet P.toLocalChartFamily 8 := ⟨i, hpi, by linarith only [hηp, hΔ0]⟩
   have hxT : x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero 2 := ⟨p, hp8, hpx⟩
   have hyT := gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0.le 2 hy
   have hsel := A.toStagePlaneData_PLN.rsel_spec x₀ _ fun z => (A.rpre_spec z).2
@@ -507,7 +510,7 @@ theorem SlimStagePlanes_PLN.pre_plateau_PLN
       (A.rsel x₀ y) = y := hsel y hyT
   have hcutp : P.slim.cutoff i.1 p = 1 := by
     rw [hcut]
-    exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hpi (by linarith)
+    exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hpi (by linarith only [hηp, hΔ0])
   have hfullx : cgpMarker P.toLocalChartFamily P.zero (.inr (.inl i))
       (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)
         (A.rsel x₀ x)) = ρ i.1 := by
@@ -555,8 +558,8 @@ theorem SlimStagePlanes_PLN.pre_plateau_PLN
         ρ i.1 / 50 := by
     rw [← hcutp]
     exact lt_of_le_of_lt hblk hFD
-  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
-  obtain ⟨hζ, hv⟩ := fv_of_block_dist_GAF hri hℓ (by rw [norm_planeAxis]; linarith) hblk'
+  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
+  obtain ⟨hζ, hv⟩ := fv_of_block_dist_GAF hri hℓ (by rw [norm_planeAxis]; linarith only [hηp]) hblk'
   rw [norm_planeAxis] at hv
   have hcutq_ne : P.slim.cutoff i.1 q ≠ 0 := by
     intro h
@@ -570,7 +573,7 @@ theorem SlimStagePlanes_PLN.pre_plateau_PLN
     exact hdom
   have hcutq : P.slim.cutoff i.1 q = 1 := by
     rw [hcut]
-    exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hdom' (by nlinarith)
+    exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hdom' (by linarith only [hv, hΔ0])
   exact ⟨hcutq, hdom', hv⟩
 
 /-- **(FM\*) at the slim stage** (stage `2`): for a slim chart `i` with a threshold-`7` core point
@@ -597,12 +600,12 @@ theorem SlimStagePlanes_PLN.full_marker
         (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inl i))) :
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hri := hρ i.1
   obtain ⟨hcutq, hdom', hv⟩ := A.pre_plateau_PLN hΔ hΛ hLΛ hε hσ hσε x₀ i hpi hηp hpx hy
     hmeet
-  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
+  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
   set q := A.pre ⟨y, hy⟩ with hqdef
   set a := A.ref ⟨y, hy⟩ with hadef
   obtain ⟨hqa, hηq, hqy⟩ := A.pre_spec ⟨y, hy⟩
@@ -614,12 +617,12 @@ theorem SlimStagePlanes_PLN.full_marker
     change ρ i.1 * P.slim.cutoff i.1 q = ρ i.1
     rw [hcutq, mul_one]
   have hra := hρ a.1
-  have hC : Λ * (10 ^ 6 * Δ) ≤ 1 / 200 := by nlinarith
+  have hC : Λ * (10 ^ 6 * Δ) ≤ 1 / 200 := by nlinarith only [hLΛ]
   have hratio := ratio_ge_of_common_point_PLN P.lipschitz_scale hΛ hra hri (mem_ball.mp hqa)
     (mem_ball.mp hdom') hC hC
   have hnum := plateau_numbers_PLN hℓ (s := ρ i.1 / ρ a.1)
-    (by rw [le_div_iff₀ hra]; linarith) heg0 heg
-  have hTG := (A.model_tg a q hqa (by linarith)).1
+    (by rw [le_div_iff₀ hra]; linarith only [hratio]) heg0 heg
+  have hTG := (A.model_tg a q hqa (by linarith only [hηq, hΔ0])).1
   rw [A.coord_eq a] at hTG
   rw [A.prune_eq a, A.model_eq a] at hTG
   rw [A.toStagePlaneData_PLN.plane_of_mem hy, A.prune_eq a, A.model_eq a, A.coord_eq a]
@@ -648,7 +651,7 @@ theorem SlimStagePlanes_PLN.full_marker
   have harg := scaledCutoffBlock_arg_lt_of_close_PLN (by positivity) hnum.1
     (by rw [Real.norm_eq_abs]; exact hv.le) hcl hnum.2
   rw [smul_eq_mul, Real.norm_eq_abs] at harg
-  linarith
+  linarith only [harg]
 
 end C14
 

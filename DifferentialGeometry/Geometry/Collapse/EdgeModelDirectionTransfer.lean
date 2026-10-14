@@ -434,18 +434,18 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
   intro c hc
   have hr1 : 1 ≤ r := one_le_two.trans hr
   have hK1 : 1 ≤ K := by omega
-  have hhτ : 0 < h + τ := by linarith
+  have hhτ : 0 < h + τ := by linarith only [hh, hτ]
   set S : Set N := Φ ⁻¹' {z | z.snd = z₀} with hSdef
   have hrrc : Continuous (fun x : N => dist (Φ x).snd z₀) := (lipschitzWith_axisDist Φ z₀).continuous
   have hSc : IsClosed S := isClosed_axis Φ z₀
   set h' : ℝ := 2 * h + τ with hh'
-  have hhh' : h < h' := by linarith
+  have hhh' : h < h' := by rw [hh']; linarith only [hh, hτ]
   have hF : ∀ᶠ i in atTop, closedBall q (17 * Δ) ⊆ (j i).source ∧
       (∀ x ∈ ball q (18 * Δ), ∀ y ∈ ball q (18 * Δ), |dist (j i x) (j i y) - dist x y| < Δ) ∧
       (∀ x ∈ ball q (100 * Δ), |(Q i (j i x)).snd - dist (Φ x).snd z₀| ≤ h' * Δ) ∧
       ball (j i q) (70 * Δ) ⊆ (j i : N → M i) '' ball q (71 * Δ) :=
     (hexh _ (isCompact_closedBall q _)).and ((hdist (18 * Δ) Δ hΔ).and ((hhgt h' hhh').and
-      (hcover (70 * Δ) (71 * Δ) (by positivity) (by linarith))))
+      (hcover (70 * Δ) (71 * Δ) (by positivity) (by linarith only [hΔ]))))
   by_contra hbad
   rw [Filter.not_eventually] at hbad
   obtain ⟨ψ, hψ, hψbad⟩ := Filter.extraction_of_frequently_atTop (hbad.and_eventually hF)
@@ -458,39 +458,39 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
   have hxq : ∀ k, x k ∈ closedBall q (17 * Δ) := fun k => by
     rw [mem_closedBall]
     have := dist_le_abs_fst_add_axisDist Φ hΦq (x k)
-    linarith [hxt k, hxr2 k]
+    linarith only [this, hxt k, hxr2 k, hΔ]
   have hx18 : ∀ k, x k ∈ ball q (18 * Δ) := fun k => by
     have := hxq k
     rw [mem_closedBall] at this
     rw [mem_ball]
-    linarith
+    linarith only [this, hΔ]
   have hx100 : ∀ k, x k ∈ ball q (100 * Δ) := fun k => by
     have := hx18 k
     rw [mem_ball] at this ⊢
-    linarith
+    linarith only [this, hΔ]
   have hxsrc : ∀ k, x k ∈ (j (ψ k)).source := fun k => (hfact k).1 (hxq k)
   have hjx : ∀ k, dist (j (ψ k) (x k)) (j (ψ k) q) < 18 * Δ := fun k => by
     have h1 := (abs_lt.mp ((hfact k).2.1 (x k) (hx18 k) q hq18)).2
     have h2 := hxq k
     rw [mem_closedBall] at h2
-    linarith
+    linarith only [h1, h2]
   have hjx70 : ∀ k, j (ψ k) (x k) ∈ ball (j (ψ k) q) (70 * Δ) := fun k => by
-    rw [mem_ball]; linarith [hjx k]
+    rw [mem_ball]; linarith only [hjx k, hΔ]
   have hjx30 : ∀ k, j (ψ k) (x k) ∈ ball (j (ψ k) q) (30 * Δ) := fun k => by
-    rw [mem_ball]; linarith [hjx k]
+    rw [mem_ball]; linarith only [hjx k, hΔ]
   have hb : ∀ k, |(Q (ψ k) (j (ψ k) (x k))).snd - dist (Φ (x k)).snd z₀| ≤ h' * Δ :=
     fun k => (hfact k).2.2.1 (x k) (hx100 k)
   have ha : ∀ k, |infDist (j (ψ k) (x k)) (A (ψ k)) - (Q (ψ k) (j (ψ k) (x k))).snd| ≤
       2 * (τ * Δ) := fun k =>
     coarseBorder_abs_infDist_sub_height_le hΔ hτ1 (hQp _) (hQdist _) (hheight _) (hpA _)
       (hborder _) (hbordercover _) (hjx70 k)
-  have hτΔ : τ * Δ ≤ Δ := by nlinarith
+  have hτΔ : τ * Δ ≤ Δ := by nlinarith only [hτ1, hΔ]
   have hA12 : ∀ k, infDist (j (ψ k) (x k)) (A (ψ k)) ≤ 12 * Δ := fun k => by
     have h1 := (abs_le.mp (ha k)).2
     have h2 := (abs_le.mp (hb k)).2
     have h3 := hxr2 k
-    have h4 : h' * Δ ≤ 3 * Δ := by nlinarith
-    linarith
+    have h4 : h' * Δ ≤ 3 * Δ := by rw [hh']; nlinarith only [hh1, hτ1, hΔ]
+    linarith only [h1, h2, h3, h4, hτΔ, hΔ]
   have hout : ∀ k, ∃ y ∈ ball (j (ψ k) q) (70 * Δ),
       |dist (j (ψ k) (x k)) y - infDist (j (ψ k) (x k)) (A (ψ k))| ≤ 4 * (τ * Δ) ∧
       |infDist y (A (ψ k)) - 2 * infDist (j (ψ k) (x k)) (A (ψ k))| ≤ 7 * (τ * Δ) := fun k =>
@@ -505,7 +505,7 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
     exists_mem_finiteMinimizingDirectionsTo_singleton_of_riemannianEDistOf (g (ψ k)) (hmetric _) _ _
   choose w hw using harm
   have hbY : ∀ k, |(Q (ψ k) (y k)).snd - dist (Φ (yt k)).snd z₀| ≤ h' * Δ := fun k => by
-    have h1 := (hfact k).2.2.1 (yt k) (by have := hyt k; rw [mem_ball] at this ⊢; linarith)
+    have h1 := (hfact k).2.2.1 (yt k) (by have := hyt k; rw [mem_ball] at this ⊢; linarith only [this, hΔ])
     rwa [hjyt k] at h1
   have haY : ∀ k, |infDist (y k) (A (ψ k)) - (Q (ψ k) (y k)).snd| ≤ 2 * (τ * Δ) := fun k =>
     coarseBorder_abs_infDist_sub_height_le hΔ hτ1 (hQp _) (hQdist _) (hheight _) (hpA _)
@@ -516,7 +516,7 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
     have h1 := abs_le.mp (hy1 k)
     have h2 := abs_le.mp (ha k)
     have h3 := abs_le.mp (hb k)
-    constructor <;> nlinarith
+    constructor <;> linarith only [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2]
   have hP2 : ∀ k, 2 * dist (Φ (x k)).snd z₀ - (3 * h' + 13 * τ) * Δ ≤ dist (Φ (yt k)).snd z₀ :=
     fun k => by
     have h1 := abs_le.mp (hy2 k)
@@ -524,7 +524,7 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
     have h3 := abs_le.mp (hb k)
     have h4 := abs_le.mp (hbY k)
     have h5 := abs_le.mp (haY k)
-    nlinarith
+    linarith only [h1.1, h2.1, h3.1, h4.2, h5.2]
   -- extraction: source nearest directions, radial directions, outward arms
   have hC17 : IsCompact (closedBall q (17 * Δ)) := isCompact_closedBall q _
   obtain ⟨U, -, hUunit, φ₁, hφ₁, hU⟩ := exists_subseq_tendsto_inverse_unit_finite
@@ -579,9 +579,9 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
     obtain ⟨k₁, hk₁⟩ := eventually_atTop.mp (hψι.tendsto_atTop.eventually (hdist (72 * Δ) ε hε))
     refine ⟨k₁, fun k hk => ?_⟩
     have hxk : x (ι k) ∈ ball q (72 * Δ) := by
-      have := hx18 (ι k); rw [mem_ball] at this ⊢; linarith
+      have := hx18 (ι k); rw [mem_ball] at this ⊢; linarith only [this, hΔ]
     have hyk : yt (ι k) ∈ ball q (72 * Δ) := by
-      have := hyt (ι k); rw [mem_ball] at this ⊢; linarith
+      have := hyt (ι k); rw [mem_ball] at this ⊢; linarith only [this, hΔ]
     have h1 := hk₁ k hk (x (ι k)) hxk (yt (ι k)) hyk
     rw [hjyt] at h1
     rwa [Real.dist_eq, sub_zero]
@@ -616,16 +616,16 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
   have hlt : ‖uI - vI‖ < c := by
     have hvunit : G.inner xw vI vI = 1 := hvS.1
     by_cases hbig : 1 / 400 ≤ h + τ
-    · have h20 : 1 / 20 ≤ Real.sqrt (h + τ) := Real.le_sqrt_of_sq_le (by norm_num; linarith)
+    · have h20 : 1 / 20 ≤ Real.sqrt (h + τ) := Real.le_sqrt_of_sq_le (by norm_num; linarith only [hbig])
       have hu1 : ‖uI‖ = 1 := by rw [hnorm, huunit, Real.sqrt_one]
       have hv1 : ‖vI‖ = 1 := by rw [hnorm, hvunit, Real.sqrt_one]
       calc ‖uI - vI‖ ≤ ‖uI‖ + ‖vI‖ := norm_sub_le _ _
         _ = 2 := by rw [hu1, hv1]; norm_num
-        _ < c := by linarith
+        _ < c := by linarith only [hc, h20]
     have hbig' : h + τ < 1 / 400 := lt_of_not_ge hbig
-    have hτs : τ < 1 / 400 := by linarith
-    have hτΔs : τ * Δ ≤ Δ / 400 := by nlinarith
-    have hhΔs : h * Δ ≤ Δ / 400 := by nlinarith
+    have hτs : τ < 1 / 400 := by linarith only [hbig', hh]
+    have hτΔs : τ * Δ ≤ Δ / 400 := by nlinarith only [hτs, hΔ]
+    have hhΔs : h * Δ ≤ Δ / 400 := by nlinarith only [hbig', hτ, hΔ]
     have hh'Δ : h' * Δ = 2 * (h * Δ) + τ * Δ := by rw [hh']; ring
     have hτΔ0 : 0 ≤ τ * Δ := by positivity
     have hhΔ0 : 0 ≤ h * Δ := by positivity
@@ -639,7 +639,8 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
         rw [← hjyt k]
         exact hw k
       exact inner_add_le_of_coarseBorder_outward (g (ψ k)) (hmetric _) hΔ hτ hτs hk hkΔ (hsec _)
-        (hjx k) (by linarith [hxr1 k]) (by linarith [hxr2 k]) (hy1 k) (hy2 k) (hvi k) hwk
+        (hjx k) (by linarith only [h2.1, h3.1, hxr1 k, hh'Δ, hτΔs, hhΔs, hΔ])
+        (by linarith only [h2.2, h3.2, hxr2 k, hh'Δ, hτΔs, hhΔs, hΔ]) (hy1 k) (hy2 k) (hvi k) hwk
     have hsrc : G.inner xw (uI + wI) (uI + wI) ≤ 49 * τ := by
       have hadd := tendsto_tangentBundle_add hUι hWι
       have hT3 := tendsto_pullback_inner_of_tendsto hr1 G g hK1 j hexh hconv
@@ -660,10 +661,12 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
       have e2 : (3 * h' + 13 * τ) * Δ = 6 * (h * Δ) + 16 * (τ * Δ) := by rw [hh']; ring
       have e3 : 23 * (h + τ) * Δ = 23 * (h * Δ) + 23 * (τ * Δ) := by ring
       exact inner_add_le_of_axis_hinge hr G hGnorm hGsec Φ z₀ hvS hvwdir hΔ hhτ.le
-        (by linarith) (by linarith) (by linarith)
+        (by linarith only [hrx1, hΔ])
+        (by linarith only [hℓlo, hrx1, e1, hhΔs, hτΔs, hΔ])
+        (by linarith only [hℓup, hrylo, e1, e2, e3, hhΔ0])
     have hsq7 : Real.sqrt 49 = 7 := by
       rw [show (49 : ℝ) = 7 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-    have hτh : Real.sqrt τ ≤ Real.sqrt (h + τ) := Real.sqrt_le_sqrt (by linarith)
+    have hτh : Real.sqrt τ ≤ Real.sqrt (h + τ) := Real.sqrt_le_sqrt (by linarith only [hh])
     have hpos : 0 < Real.sqrt (h + τ) := Real.sqrt_pos.mpr hhτ
     calc ‖uI - vI‖ = ‖(uI + wI) - (vI + wI)‖ := by congr 1; abel
       _ ≤ ‖uI + wI‖ + ‖vI + wI‖ := norm_sub_le _ _
@@ -672,15 +675,15 @@ theorem eventually_inverse_nearest_directions_close_radial [∀ i, CompleteSpace
           exact add_le_add (Real.sqrt_le_sqrt hsrc) (Real.sqrt_le_sqrt hmod)
       _ ≤ 7 * Real.sqrt (h + τ) + 7 * Real.sqrt (h + τ) := by
           rw [Real.sqrt_mul (by norm_num), Real.sqrt_mul (by norm_num), hsq7]
-          linarith
-      _ < c := by linarith
+          linarith only [hτh]
+      _ < c := by linarith only [hc, hpos]
   have hlt2 : G.inner xw (uI - vI) (uI - vI) < c ^ 2 := by
     have h1 := hnorm (uI - vI)
     have h2 : G.inner xw (uI - vI) (uI - vI) = ‖uI - vI‖ ^ 2 := by
       rw [h1, Real.sq_sqrt (finite_inner_self_nonneg G xw _)]
     rw [h2]
     exact pow_lt_pow_left₀ hlt (norm_nonneg _) two_ne_zero
-  linarith
+  exact (not_le_of_gt hlt2) hge
 
 end Row
 

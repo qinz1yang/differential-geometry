@@ -2752,13 +2752,12 @@ theorem deTurckSmoothN_path_coeff_finiteOrder_jetSpectralMass
         (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) (Rjet j t)) i with hu_def
       have hcoeff_eq : (smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)).coeff i = u := by
         rw [smoothCcToTensorHs_coeff]
-      have hbase : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-        lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
       have hsplit : tensorSobolevWeight (I := I) (M := M) i σ =
           tensorSobolevWeight (I := I) (M := M) i (-(σ' - σ)) *
             tensorSobolevWeight (I := I) (M := M) i σ' := by
-        unfold tensorSobolevWeight
-        rw [← Real.rpow_add hbase, show -(σ' - σ) + σ' = σ from by ring]
+        rw [← TensorHs.tensorSobolevWeight_add (I := I) (M := M) i (-(σ' - σ)) σ']
+        congr 1
+        ring
       have hterm_le : tensorSobolevWeight (I := I) (M := M) i σ' * u ^ 2 ≤ K ^ 2 := by
         have hmass : tensorSobolevWeight (I := I) (M := M) i σ' * u ^ 2 ≤
             ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)‖ ^ 2 := by
@@ -2770,12 +2769,11 @@ theorem deTurckSmoothN_path_coeff_finiteOrder_jetSpectralMass
           rw [hcoeff_eq] at hle
           exact hle
         refine le_trans hmass ?_
-        have hnn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ' (Rjet j t)‖ := norm_nonneg _
-        have := hKle t ht
-        nlinarith [this, hnn, hK_nn]
+        simpa only [pow_two] using
+          mul_le_mul (hKle t ht) (hKle t ht) (norm_nonneg _) hK_nn
       calc tensorSobolevWeight (I := I) (M := M) i σ * u ^ 2
           = tensorSobolevWeight (I := I) (M := M) i (-(σ' - σ)) *
-              (tensorSobolevWeight (I := I) (M := M) i σ' * u ^ 2) := by rw [hsplit]; ring
+              (tensorSobolevWeight (I := I) (M := M) i σ' * u ^ 2) := by rw [hsplit, mul_assoc]
         _ ≤ tensorSobolevWeight (I := I) (M := M) i (-(σ' - σ)) * K ^ 2 :=
             mul_le_mul_of_nonneg_left hterm_le
               (tensorSobolevWeight_nonneg (I := I) (M := M) i _)
@@ -2826,48 +2824,16 @@ theorem deTurckSobolevNHa2_finiteOrder_jetSpectralMass_preserving
     refine ⟨B, hBs, fun i t ht => ?_⟩
     have := hBle i t ht
     rwa [iteratedDeriv_zero] at this
-  have hsum_pt : ∀ t, t ∈ Set.Icc (0 : ℝ) d₂ →
-      ∀ σ : ℝ, 0 ≤ σ →
-        Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ * (φ i t) ^ 2) := by
-    intro t ht σ hσ
-    obtain ⟨B, hBs, hBle⟩ := hmass0 σ hσ
-    refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => hBle i t ht) hBs
-    exact mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i σ) (sq_nonneg _)
-  set ct : ℝ → TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ :=
-    fun t i => φ i t with hct_def
   have hreconstruct : ∀ t ∈ Set.Icc (0 : ℝ) d₂,
       ∃ S : SmoothCcTensor g₀ 0 2, ∀ i,
         tensorL2Coeff (I := I) (M := M) hc
             (SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) S) i = φ i t := by
     intro t ht
-    obtain ⟨B0, hB0s, hB0le⟩ := hmass0 0 le_rfl
-    set v0 : TensorHs (I := I) (M := M) g₀ 0 2 0 :=
-      tensorHsOfSpectralMassMajorant (I := I) (M := M) (ct t) B0 hB0s
-        (fun i => by
-          have := hB0le i t ht
-          simpa [hct_def] using this) with hv0_def
-    set u : TensorL2 0 2 g₀ :=
-      tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hc le_rfl v0 with hu_def
-    have hu_coeff : ∀ i, tensorL2Coeff (I := I) (M := M) hc u i = φ i t := by
-      intro i
-      rw [hu_def, tensorHsToL2_tensorL2Coeff]
-      simp only [hv0_def, tensorHs_of_spectralMass_majorant_coeff, hct_def]
-    have hsum_u : ∀ σ : ℝ, 0 ≤ σ →
-        Summable (fun i => tensorSobolevWeight (I := I) (M := M) i σ *
-          (tensorL2Coeff (I := I) (M := M) hc u i) ^ 2) := by
-      intro σ hσ
-      refine (hsum_pt t ht σ hσ).congr (fun i => ?_)
-      rw [hu_coeff i]
-    have hmem : ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
-        ∃ vσ : TensorHs (I := I) (M := M) g₀ 0 2 σ,
-          tensorHsToL2 (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hc hσ vσ = u :=
-      allHs_of_weighted_summable (I := I) (M := M) g₀ u hsum_u
-    obtain ⟨S, hS⟩ := spectralSmoothRealizesAsSmooth_holds (I := I) (M := M) (g := g₀) u hmem
-    refine ⟨S, fun i => ?_⟩
-    have hSL2 : SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) S = u := by
-      rw [show SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2) S
-          = (S : TensorL2 0 2 g₀) from rfl, hS]
-    rw [hSL2, hu_coeff i]
+    refine exists_smoothCcTensor_of_allOrder_spectralMass_local (I := I) (M := M)
+      g₀ (fun i => φ i t) ?_
+    intro σ hσ
+    obtain ⟨B, hBs, hBle⟩ := hmass0 σ hσ
+    exact ⟨B, hBs, fun i => hBle i t ht⟩
   choose! S₀ hS₀ using hreconstruct
   set F : ℝ → SmoothCcTensor g₀ 0 2 :=
     fun t => if t ∈ Set.Icc (0 : ℝ) d₂ then S₀ t else 0 with hF_def

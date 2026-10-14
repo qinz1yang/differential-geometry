@@ -90,23 +90,22 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
 theorem gafCloud_zero_GAF4_BAUGP : gafCloud_BAUGP L Z 0 = cgpGlobalMap_BAUGP L Z '' fc04Set_BAUGP L
     Z 7 := by
   change cgpProjMap_BAUGP L Z Finset.univ '' fc04Set_BAUGP L Z 7 = _
-  rw [cgpProjMap_univ_GAF_BAUGP]
+  exact congrArg (fun f => f '' fc04Set_BAUGP L Z 7) (cgpProjMap_univ_GAF_BAUGP L Z)
 
 /-- The enlarged first stage cloud is the `𝓔⁰`-image of FC04's enlargement. -/
 theorem gafCloudEnlarged_zero_GAF4_BAUGP :
     gafCloudEnlarged_BAUGP L Z 0 = cgpGlobalMap_BAUGP L Z '' fc04Set_BAUGP L Z 8 := by
   change cgpProjMap_BAUGP L Z Finset.univ '' fc04Set_BAUGP L Z 8 = _
-  rw [cgpProjMap_univ_GAF_BAUGP]
+  exact congrArg (fun f => f '' fc04Set_BAUGP L Z 8) (cgpProjMap_univ_GAF_BAUGP L Z)
 
 /-- The first stage target is the whole block space. -/
 theorem gafStageQ_zero_GAF4_BAUGP : gafStageQ_BAUGP L Z 0 = ⊤ := by
   classical
-  rw [eq_top_iff]
+  apply top_unique
   intro v _
-  rw [mem_gafStageQ_iff_BAUGP]
+  apply mem_gafStageQ_iff_BAUGP.mpr
   change blockRestrict Finset.univ v = v
-  rw [blockRestrict_univ]
-  rfl
+  exact congrFun (congrArg DFunLike.coe blockRestrict_univ) v
 
 /-- **TCP06's clauses in the stage form.** Dimension `2` and the (CS) test at FC04's exact radius
 `scaleRadius Σ` over `S₁ = 𝓔⁰(A₁)` give, at stage `0`: dimension `gafStageDim 0`, planes inside
@@ -131,21 +130,20 @@ theorem fc27_first_of_tcp06_GAF4_BAUGP
         hausdorffEDist (gafCloudEnlarged_BAUGP L Z 0 ∩ ball x (sg * ρ (sel x) / Γ))
           ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²))) ∩
             ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x))) := by
-  rw [gafCloud_zero_GAF4_BAUGP, gafStageQ_zero_GAF4_BAUGP]
-  refine ⟨fun x hx => ⟨hdim x hx, le_top⟩, fun sel hsel x hx => ?_⟩
-  rw [gafCloudEnlarged_zero_GAF4_BAUGP] at hsel ⊢
+  refine ⟨fun x hx => ⟨hdim x ((gafCloud_zero_GAF4_BAUGP L Z) ▸ hx), ?_⟩,
+    fun sel hsel x hx => ?_⟩
+  · exact (gafStageQ_zero_GAF4_BAUGP L Z).symm ▸ le_top
+  have hx7 : x ∈ cgpGlobalMap_BAUGP L Z '' fc04Set_BAUGP L Z 7 :=
+    (gafCloud_zero_GAF4_BAUGP L Z) ▸ hx
   have hx8 : x ∈ cgpGlobalMap_BAUGP L Z '' fc04Set_BAUGP L Z 8 :=
-    image_mono (fc04Set_mono_BAUGP L Z (by norm_num)) hx
-  have hF : cgpGlobalMap_BAUGP L Z (sel x) = x := by
-    rw [← cgpProjMap_univ_GAF_BAUGP L Z]
-    exact hsel x hx8
+    image_mono (fc04Set_mono_BAUGP L Z (by norm_num)) hx7
+  have hF : cgpGlobalMap_BAUGP L Z (sel x) = x :=
+    (congrFun (cgpProjMap_univ_GAF_BAUGP L Z) (sel x)).symm.trans
+      (hsel x ((gafCloudEnlarged_zero_GAF4_BAUGP L Z).symm ▸ hx8))
   have hr : scaleRadius (cgpScaleTag_BAUGP L Z) sg x = sg * ρ (sel x) := by
     have h0 := (fc04_first_cloud_scale_BAUGP L Z (L' := 0) hsg (by norm_num)).1 (sel x)
-    rw [hF] at h0
-    exact h0
-  have h := hcs x hx
-  rw [hr] at h
-  exact h
+    exact (congrArg (scaleRadius (cgpScaleTag_BAUGP L Z) sg) hF).symm.trans h0
+  exact (gafCloudEnlarged_zero_GAF4_BAUGP L Z).symm ▸ hr ▸ hcs x hx7
 
 end Model
 

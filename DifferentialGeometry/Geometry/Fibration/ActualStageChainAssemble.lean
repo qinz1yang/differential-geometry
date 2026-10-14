@@ -446,14 +446,17 @@ theorem gaf02_chain_choice_full_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) 
   obtain ⟨hθΓ₂, hc₂, hc1₂, hΓ₂, hΓc₂, -, -, -, hS₂, hS2₂, hSΞ₂, hSΓ₂, hSC₂, he₂, he1₂, heΓ₂, heS₂,
       -⟩ := (hj 2).1
   have hν₀ : eg 0 ≤ Γ 0 := by
+    clear hnear hchoice hA hB hC hj hCg
     have h' : Γ 0 * S 0 ≤ Γ 0 * 100 := mul_le_mul_of_nonneg_left (by linarith only [hS2₀])
       hΓ₀.le
     linarith only [h', heΓ₀]
   have hν₁ : eg 1 ≤ Γ 1 := by
+    clear hnear hchoice hA hB hC hj hCg
     have h' : Γ 1 * S 1 ≤ Γ 1 * 100 := mul_le_mul_of_nonneg_left (by linarith only [hS2₁])
       hΓ₁.le
     linarith only [h', heΓ₁]
   have hν₂ : eg 2 ≤ Γ 2 := by
+    clear hnear hchoice hA hB hC hj hCg
     have h' : Γ 2 * S 2 ≤ Γ 2 * 100 := mul_le_mul_of_nonneg_left (by linarith only [hS2₂])
       hΓ₂.le
     linarith only [h', heΓ₂]
@@ -462,6 +465,7 @@ theorem gaf02_chain_choice_full_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) 
   have hmo : ∀ j, 128 * (Ξ j (Γ j))⁻¹ * S j ≤ 1 / 5 := fun j => by
     obtain ⟨-, -, -, -, -, -, -, -, -, -, hSΞ, -⟩ := (hj j).1
     have hΞj := hΞpos j
+    clear hnear hchoice hA hB hC hj hCg hΞpos
     have h1 : 128 * (Ξ j (Γ j))⁻¹ * S j ≤ 128 * (Ξ j (Γ j))⁻¹ * (Ξ j (Γ j) / 10000) :=
       mul_le_mul_of_nonneg_left hSΞ.le (mul_nonneg (by norm_num) (inv_nonneg.mpr hΞj.le))
     have h2 : 128 * (Ξ j (Γ j))⁻¹ * (Ξ j (Γ j) / 10000) = 128 / 10000 := by
@@ -505,6 +509,7 @@ theorem gaf02_chain_choice_full_GAF8 (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) 
   refine ⟨θ, Ξ, c, Γ, S, eg, fun j => ?_, hSC₀, hSC₁, hSC₂, hC.1, hB.1, hA.1, fun j => ?_, hnum⟩
   · obtain ⟨hθΓ, hcj, hcj1, hΓ, hΓc, -, -, -, hS, -, hSΞ, hSΓ, -, he, he1, heΓ, heS, -⟩ := (hj j).1
     obtain ⟨hΞ, -, hat, hint, -⟩ := (hnear j).2.2 (Γ j) hΓ hθΓ
+    clear hchoice hA hB hC hj hCg hΞpos hmo hnum
     exact ⟨(hnear j).1, hΓ, hθΓ, by linarith only [hΓc, hcj1], hΞ, hat, hint, hS, hSΞ, hSΓ, he, he1,
       heΓ, heS, hcj⟩
   · obtain ⟨-, -, -, -, -, h10, hα, hΩ, -, -, -, -, -, -, -, -, heS, h48⟩ := (hj j).1

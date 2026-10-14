@@ -8668,8 +8668,9 @@ private lemma scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci_of_enorm
     have hshift_b := scalarHeatFlow_smoothInitial_shift_const (I := I) (M := M) g u₀ hb1 δ
       (Set.mem_Icc.mpr ⟨le_trans ha.le (le_of_lt hab), by linarith⟩) y
     rw [← hshift_a, ← hshift_b]
-    simpa [uδ, hdistRB] using hharnack
-  simpa [C] using le_of_forall_pos_lt_add hle_all
+    rw [hdistRB] at hharnack
+    exact hharnack
+  exact le_of_forall_pos_lt_add hle_all
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem scalarHeatFlow_smoothInitial_one_point_harnack_of_nonnegative_ricci
@@ -8716,8 +8717,8 @@ theorem scalarHeatFlow_smoothInitial_one_point_harnack_of_nonnegative_ricci
     have hshift_b := scalarHeatFlow_smoothInitial_shift_const (I := I) (M := M) g u₀ hb1 δ
       (Set.mem_Icc.mpr ⟨le_trans ha.le hab, by linarith⟩) x
     rw [← hshift_a, ← hshift_b]
-    simpa [uδ] using hharnack
-  simpa [C] using le_of_forall_pos_lt_add hle_all
+    exact hharnack
+  exact le_of_forall_pos_lt_add hle_all
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci
@@ -8756,7 +8757,8 @@ theorem scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci
   have hmain := scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci_of_enorm
     (I := I) (M := M) (fun x : M => (inferInstance : ENorm (TangentSpace I x)))
     g u₀ hEnormE hedistE hRic hpos0 ha hab x y
-  simpa [hedist x y] using hmain
+  rw [← hedist x y]
+  exact hmain
 
 end HeatEquation
 end Analysis

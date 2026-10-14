@@ -674,13 +674,9 @@ private lemma normSq_iteratedCovGrad_add_le_tame
     (hB : ‖iteratedCovGrad (I := I) g₀ r s i B‖ ^ 2 ≤ PB) :
     ‖iteratedCovGrad (I := I) g₀ r s i (A + B)‖ ^ 2 ≤ 2 * PA + 2 * PB := by
   rw [iteratedCovGrad_add]
-  have htri : ‖iteratedCovGrad (I := I) g₀ r s i A + iteratedCovGrad (I := I) g₀ r s i B‖ ≤
-      ‖iteratedCovGrad (I := I) g₀ r s i A‖ + ‖iteratedCovGrad (I := I) g₀ r s i B‖ :=
-    norm_add_le _ _
-  nlinarith [htri, hA, hB, norm_nonneg (iteratedCovGrad (I := I) g₀ r s i A),
-    norm_nonneg (iteratedCovGrad (I := I) g₀ r s i B),
-    norm_nonneg (iteratedCovGrad (I := I) g₀ r s i A + iteratedCovGrad (I := I) g₀ r s i B),
-    sq_nonneg (‖iteratedCovGrad (I := I) g₀ r s i A‖ - ‖iteratedCovGrad (I := I) g₀ r s i B‖)]
+  exact (sq_le_two_of_sq_le_add_sq
+    (pow_le_pow_left₀ (norm_nonneg _) (norm_add_le _ _) 2) hA).trans
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left hB (by norm_num : (0 : ℝ) ≤ 2)))
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -705,47 +701,17 @@ lemma normSq_iteratedCovGrad_sub_smul_le_tame
     (hB : ‖iteratedCovGrad (I := I) g₀ r s i B‖ ^ 2 ≤ PB) :
     ‖iteratedCovGrad (I := I) g₀ r s i (A - c • B)‖ ^ 2 ≤ 2 * PA + 2 * c ^ 2 * PB := by
   rw [iteratedCovGrad_sub, iteratedCovGrad_smul_tame]
-  have htri : ‖iteratedCovGrad (I := I) g₀ r s i A - c • iteratedCovGrad (I := I) g₀ r s i B‖ ≤
-      ‖iteratedCovGrad (I := I) g₀ r s i A‖ + ‖c • iteratedCovGrad (I := I) g₀ r s i B‖ := by
-    rw [sub_eq_add_neg]
-    refine (norm_add_le _ _).trans_eq ?_
-    rw [norm_neg]
-  rw [norm_smul, Real.norm_eq_abs] at htri
-  have habs : |c| * ‖iteratedCovGrad (I := I) g₀ r s i B‖ ≤
-      |c| * Real.sqrt PB := by
-    refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg c)
-    rw [show ‖iteratedCovGrad (I := I) g₀ r s i B‖ =
-        Real.sqrt (‖iteratedCovGrad (I := I) g₀ r s i B‖ ^ 2) from
-      (Real.sqrt_sq (norm_nonneg _)).symm]
-    exact Real.sqrt_le_sqrt hB
-  have hAsqrt : ‖iteratedCovGrad (I := I) g₀ r s i A‖ ≤ Real.sqrt PA := by
-    rw [show ‖iteratedCovGrad (I := I) g₀ r s i A‖ =
-        Real.sqrt (‖iteratedCovGrad (I := I) g₀ r s i A‖ ^ 2) from
-      (Real.sqrt_sq (norm_nonneg _)).symm]
-    exact Real.sqrt_le_sqrt hA
-  have hPA_nn : 0 ≤ PA := le_trans (sq_nonneg _) hA
-  have hPB_nn : 0 ≤ PB := le_trans (sq_nonneg _) hB
-  have hsumbnd : ‖iteratedCovGrad (I := I) g₀ r s i A - c • iteratedCovGrad (I := I) g₀ r s i B‖ ≤
-      Real.sqrt PA + |c| * Real.sqrt PB := by
-    refine htri.trans ?_
-    have := add_le_add hAsqrt habs
-    linarith [this]
-  have hsum_nn : 0 ≤ Real.sqrt PA + |c| * Real.sqrt PB :=
-    add_nonneg (Real.sqrt_nonneg _) (mul_nonneg (abs_nonneg c) (Real.sqrt_nonneg _))
-  have hnorm_nn : 0 ≤ ‖iteratedCovGrad (I := I) g₀ r s i A - c • iteratedCovGrad (I := I) g₀ r s i
-    B‖ :=
-    norm_nonneg _
-  have hsq : ‖iteratedCovGrad (I := I) g₀ r s i A - c • iteratedCovGrad (I := I) g₀ r s i B‖ ^ 2 ≤
-      (Real.sqrt PA + |c| * Real.sqrt PB) ^ 2 := by
-    have := mul_self_le_mul_self hnorm_nn hsumbnd
-    nlinarith [this]
-  have hsqrtPA : Real.sqrt PA ^ 2 = PA := Real.sq_sqrt hPA_nn
-  have hsqrtPB : Real.sqrt PB ^ 2 = PB := Real.sq_sqrt hPB_nn
-  have habsc : |c| ^ 2 = c ^ 2 := sq_abs c
-  refine hsq.trans ?_
-  nlinarith [hsqrtPA, hsqrtPB, habsc, Real.sqrt_nonneg PA, Real.sqrt_nonneg PB,
-    abs_nonneg c, sq_nonneg (Real.sqrt PA - |c| * Real.sqrt PB),
-    mul_nonneg (abs_nonneg c) (mul_nonneg (Real.sqrt_nonneg PA) (Real.sqrt_nonneg PB))]
+  have hsq := sq_le_two_of_sq_le_add_sq
+    (pow_le_pow_left₀ (norm_nonneg _)
+      (norm_sub_le (iteratedCovGrad (I := I) g₀ r s i A)
+        (c • iteratedCovGrad (I := I) g₀ r s i B)) 2) hA
+  rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs] at hsq
+  calc
+    _ ≤ 2 * PA + 2 * (c ^ 2 * ‖iteratedCovGrad (I := I) g₀ r s i B‖ ^ 2) := hsq
+    _ ≤ 2 * PA + 2 * (c ^ 2 * PB) :=
+      add_le_add le_rfl (mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left hB (sq_nonneg c)) (by norm_num : (0 : ℝ) ≤ 2))
+    _ = 2 * PA + 2 * c ^ 2 * PB := by rw [mul_assoc]
 
 private theorem linearizedRicciCovariantTerm_concreteField_perOrder_riemannianFiberNormSq_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1283,7 +1249,7 @@ private theorem exists_ricciCovariantTermCoeff_ballUniform_C0_sup
       unitModel_operatorFieldApplication_smul_left_apply_tame, unitModel_operatorFieldApplication_smul_left_apply_tame,
       unitModel_operatorFieldApplication_smul_left_apply_tame, htoinfty, htoinfty]
     rw [unitModel_add2_apply_tame, unitModel_add2_apply_tame] at hPidentity
-    linarith [hPidentity]
+    rw [← mul_add, ← mul_add, ← hPidentity, mul_sub]
   · intro x
     have hsmul : ((-2 : ℝ) • P₀).toSection x = (-2 : ℝ) • P₀.toSection x := by
       rw [SmoothCcTensor.toSection_smul]; rfl
@@ -1294,8 +1260,10 @@ private theorem exists_ricciCovariantTermCoeff_ballUniform_C0_sup
         (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hSopen hSI hj0 x ΛR
         ((hc0 x).mono (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt))
         (fun t ht => hb0 t ht x)
-    nlinarith [hPbound, sq_nonneg ΛR, riemannianFiberNormSq_nonneg
-      (I := I) (M := M) g₀ 2 2 x (P₀.toSection x)]
+    calc
+      _ ≤ (-2 : ℝ) ^ 2 * ΛR ^ 2 :=
+        mul_le_mul_of_nonneg_left hPbound (sq_nonneg (-2 : ℝ))
+      _ = (2 * ΛR) ^ 2 := by ring
   · intro x
     have hsmul : ((-2 : ℝ) • P₁).toSection x = (-2 : ℝ) • P₁.toSection x := by
       rw [SmoothCcTensor.toSection_smul]; rfl
@@ -1306,8 +1274,10 @@ private theorem exists_ricciCovariantTermCoeff_ballUniform_C0_sup
         (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hSopen hSI hj1 x ΛR
         ((hc1 x).mono (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt))
         (fun t ht => hb1 t ht x)
-    nlinarith [hPbound, sq_nonneg ΛR, riemannianFiberNormSq_nonneg
-      (I := I) (M := M) g₀ 3 2 x (P₁.toSection x)]
+    calc
+      _ ≤ (-2 : ℝ) ^ 2 * ΛR ^ 2 :=
+        mul_le_mul_of_nonneg_left hPbound (sq_nonneg (-2 : ℝ))
+      _ = (2 * ΛR) ^ 2 := by ring
   · intro x
     have hsmul : ((-2 : ℝ) • P₂).toSection x = (-2 : ℝ) • P₂.toSection x := by
       rw [SmoothCcTensor.toSection_smul]; rfl
@@ -1318,8 +1288,10 @@ private theorem exists_ricciCovariantTermCoeff_ballUniform_C0_sup
         (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hSopen hSI hj2 x ΛR
         ((hc2 x).mono (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt))
         (fun t ht => hb2 t ht x)
-    nlinarith [hPbound, sq_nonneg ΛR, riemannianFiberNormSq_nonneg
-      (I := I) (M := M) g₀ 4 2 x (P₂.toSection x)]
+    calc
+      _ ≤ (-2 : ℝ) ^ 2 * ΛR ^ 2 :=
+        mul_le_mul_of_nonneg_left hPbound (sq_nonneg (-2 : ℝ))
+      _ = (2 * ΛR) ^ 2 := by ring
 
 theorem deTurckRicciCovariantTerm_operatorFieldApplication_graded_ballUniform
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

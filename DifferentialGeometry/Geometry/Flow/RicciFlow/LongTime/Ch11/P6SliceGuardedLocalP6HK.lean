@@ -418,9 +418,9 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_localG_P6HK
       by_contra hneg
       have : ρ * Real.sqrt Rn ≤ 0 :=
         mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) (Real.sqrt_nonneg _)
-      linarith
+      exact (not_le_of_gt (zero_lt_one.trans_le (hΛ.trans hΛρ))) this
     have hT₀w : T₀ ≤ v - Bw / (K.toHistory.event j).incoming.flow.scalar v w :=
-      hT₀.trans (by linarith [div_le_div_of_nonneg_left hBw.le hRn hRw2])
+      hT₀.trans (sub_le_sub_left (div_le_div_of_nonneg_left hBw.le hRn hRw2) v)
     exact hmain K j T₀ records hcan ((le_max_right _ _).trans hRad) ((le_max_right _ _).trans hord)
       (hacc.trans (min_le_left _ _)) hpinch v hv1 hv2 w (Cg * Rn) ρ
       hT₀w (mul_pos hCg hRn) (mul_le_mul_of_nonneg_left hRw2 hCg.le) (hΛRn.trans hRw)

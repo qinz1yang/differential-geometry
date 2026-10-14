@@ -118,7 +118,7 @@ theorem exists_circleChart_with_tests_at_scale_complete_BDRY4 :
     have hyr : y ∈ @ball X mX.toPseudoMetricSpace j (β⁻¹ * r) := by
       change @dist X mX.toDist y j < β⁻¹ * r
       rw [inv_mul_lt_iff₀ hr] at hy'
-      linarith
+      simpa only [mul_comm] using hy'
     rw [sectionalBoundedBelowAt_scaleMetric_iff]
     simpa only [neg_mul] using hsec1 y hyr
   obtain ⟨ch, hcen, h8, hlipγ, hadapt, htests⟩ := hK2 E3 E3 𝓘(ℝ, E3) X gR hnR Y j a C c
@@ -132,11 +132,11 @@ theorem exists_circleChart_with_tests_at_scale_complete_BDRY4 :
     have hx2 : r⁻¹ * @dist X mX.toDist x j < 2 := by
       have hx' : @dist X mX.toDist x j < 2 * r := hx
       rw [inv_mul_lt_iff₀ hr]
-      linarith
+      simpa only [mul_comm] using hx'
     have hxc : x ∈ ball ch.center 200 := by
       rw [hcen']
       change r⁻¹ * @dist X mX.toDist x j < 200
-      linarith
+      exact lt_trans hx2 (by norm_num)
     exact heq1 x hxc (h8 x hx2)
   · intro x hx
     have h102 := (hts102 hx).1
@@ -144,7 +144,8 @@ theorem exists_circleChart_with_tests_at_scale_complete_BDRY4 :
     have h102' : r⁻¹ * @dist X mX.toDist x j ≤ 102 := h102
     rw [inv_mul_le_iff₀ hr] at h102'
     change @dist X mX.toDist x j < 200 * r
-    linarith
+    have hbound : 102 * r < 200 * r := mul_lt_mul_of_pos_right (by norm_num) hr
+    exact lt_of_le_of_lt (by simpa only [mul_comm] using h102') hbound
 
 /-- **The regional circle family with formula cutoffs and adapted packets.** On a complete,
 proper, σ-compact, connected carrier with a `Λ`-Lipschitz scale (`2·10⁶ Λ ≤ 1/100`), regions
@@ -270,7 +271,7 @@ theorem exists_regional_circleFamily_BDRY4 :
           rintro j ⟨hj, hx⟩
           rw [mem_ofPred_eq, dite_eq_left hj] at hx
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
-          linarith [hρpos j]
+          exact mul_le_mul_of_nonneg_right (by norm_num) (le_of_lt (hρpos j))
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
   choose Yc mYc ac Fc hFc using fun j (hj : j ∈ J) => (hcc j hj).2.2.2.2.2
   refine ⟨circle, fun j hj => ?_, ⟨fun j hj =>

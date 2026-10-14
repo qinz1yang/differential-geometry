@@ -235,10 +235,10 @@ theorem
   have hqk1 (m : ℕ) : 1 ≤ qk m := hqk m
   have hQ₂ (m : ℕ) : 1 ≤ Q₂ m := by
     rw [hQ₂eq]
-    nlinarith [hqk1 m, hQ (f (k m))]
+    nlinarith only [hqk1 m, hQ (f (k m))]
   have hQQ₂ (m : ℕ) : Q (f (k m)) ≤ Q₂ m := by
     rw [hQ₂eq]
-    nlinarith [hqk1 m, hQpos (f (k m))]
+    nlinarith only [hqk1 m, hQpos (f (k m))]
   have hqQ₂ (m : ℕ) : q (f (k m)) ≤ Q₂ m := (hqQ _).trans (hQQ₂ m)
   have hfk : StrictMono (fun m => f (k m)) := hf.comp hk
   have hqklim : Tendsto qk atTop atTop := by
@@ -246,19 +246,19 @@ theorem
       hratio.eventually (eventually_gt_nhds (by norm_num))
     apply tendsto_atTop_mono' atTop _ ((hQWlim.atTop_div_const (by norm_num : (0 : ℝ) < 2)))
     filter_upwards [hhalf] with m hm
-    have hR := (by linarith [hQW m] : (0 : ℝ) < metricScalarAt Pl.metric (xW m : Pl.M))
+    have hR := (by linarith only [hQW m] : (0 : ℝ) < metricScalarAt Pl.metric (xW m : Pl.M))
     have := (lt_div_iff₀ hR).mp hm
-    linarith
+    linarith only [this]
   have hQ₂lim : Tendsto Q₂ atTop atTop :=
     tendsto_atTop_mono (fun m =>
-      (le_mul_of_one_le_right (by linarith [hqk1 m]) (hQ (f (k m)))).trans_eq
+      (le_mul_of_one_le_right (by linarith only [hqk1 m]) (hQ (f (k m)))).trans_eq
       (hQ₂eq m).symm) hqklim
   have hqy : ∀ᶠ m in atTop, q (f (k m)) < (A (f (k m))).flow.scalar (time (f (k m))) (y m).val := by
     filter_upwards [hqklim.eventually_gt_atTop 1] with m hm
     rw [← hLscalar]
     change q (f (k m)) < Q₂ m
     rw [hQ₂eq]
-    nlinarith [hqQ (f (k m)), hQpos (f (k m))]
+    nlinarith only [hm, hqQ (f (k m)), hQpos (f (k m))]
   have hyball (m : ℕ) : ∀ z ∈ riemannianBallOf
       (scaleMetric (Q₂ m) (zero_lt_one.trans_le (hQ₂ m)) (L (f (k m))).metric) (y m) 1,
       z.val ∈ U (f (k m)) := fun z hz =>
@@ -285,7 +285,7 @@ theorem
     by_contra hneg
     have h1 : σ i * Real.sqrt ((A i).flow.scalar (time i) (x i).val) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) (Real.sqrt_nonneg _)
-    linarith [hσQ i]
+    linarith only [hσQ i, h1, hσ₀]
   let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeModel) W ⟨xW 0⟩
   let Fcmp := fun m => inc.trans (F.partialDiffeomorph (k m))
   let Gcmp := fun m => scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
@@ -316,9 +316,9 @@ theorem
     rw [hHeq m]
     have hh := (hcmp m).2.2.1 z hz v
     have hg := metric_inner_self_nonneg (Gcmp m) z v
-    exact ⟨(mul_le_mul_of_nonneg_right (by linarith : 1 - eta ≤ 1 - 1 / ((m : ℝ) + 2)) hg).trans
+    exact ⟨(mul_le_mul_of_nonneg_right (by linarith only [hm] : 1 - eta ≤ 1 - 1 / ((m : ℝ) + 2)) hg).trans
       hh.1, hh.2.trans (mul_le_mul_of_nonneg_right
-        (by linarith : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
+        (by linarith only [hm] : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
     exists_nonnegative_local_flow_with_comparison_of_final_slab_window_window_P6WA
@@ -593,7 +593,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
       (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)))) := by
     intro n
     obtain ⟨h1, h2, _, h4⟩ := hN' n
-    have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) := by linarith
+    have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) := by linarith only [h1]
     have hsR := Real.sqrt_pos.mpr hRn
     have hdn : 0 < dist (xW' n : UniformSpace.Completion W) qW := by
       rcases (dist_nonneg (x := (xW' n : UniformSpace.Completion W)) (y := qW)).lt_or_eq
@@ -604,7 +604,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
           dist (xW' n : UniformSpace.Completion W) qW ^ 2 at h2
         rw [← heq] at h2
         simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero] at h2
-        linarith
+        linarith only [h2, hc]
     have hcd : Real.sqrt c ≤ Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)) *
         dist (xW' n : UniformSpace.Completion W) qW := by
       rw [← Real.sqrt_sq hdn.le, ← Real.sqrt_mul hRn.le]
@@ -613,7 +613,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
         dist (xW' n : UniformSpace.Completion W) qW / 2 := by
       rw [div_le_iff₀ hsR]
       have hR8 : R₀ ≤ Real.sqrt c / 8 := min_le_right _ _
-      nlinarith
+      nlinarith only [hR8, hcd]
     have hball : riemannianClosedBallOf (Pl.metric.restrictOpen W) (xW' n)
         (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M))) =
           Metric.closedBall (xW' n)
@@ -623,8 +623,8 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
       rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture_window_P6WA hK hcover (xW' n) (by linarith)
-      (by linarith)
+    exact isCompact_closedBall_of_lt_dist_puncture_window_P6WA hK hcover (xW' n)
+      (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdelta])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
@@ -664,10 +664,10 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
       A₂ n ≤ 2 * metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by
     filter_upwards [hratio.eventually (Ioo_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1)
       (by norm_num : (1 : ℝ) < 2))] with n hn
-    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by linarith [(hN' (j n)).1]
+    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by linarith only [(hN' (j n)).1]
     have hl := (lt_div_iff₀ hRpos).mp hn.1
     have hu := (div_lt_iff₀ hRpos).mp hn.2
-    exact ⟨by linarith, hu.le⟩
+    exact ⟨by linarith only [hl], hu.le⟩
   have hAtop : Tendsto A₂ atTop atTop :=
     tendsto_atTop_mono' atTop (hcmp.mono fun _ h => h.1)
       (hRj.atTop_div_const (by norm_num : (0 : ℝ) < 2))
@@ -723,15 +723,15 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
     · have hlow : c / 2 ≤ (Real.sqrt (A₂ n) * d) ^ 2 := by
         rw [hsq]
         have := mul_le_mul_of_nonneg_right hn.1 (sq_nonneg d)
-        nlinarith
+        nlinarith only [h2, this]
       calc Real.sqrt (c / 2) ≤ Real.sqrt ((Real.sqrt (A₂ n) * d) ^ 2) := Real.sqrt_le_sqrt hlow
         _ = Real.sqrt (A₂ n) * d := Real.sqrt_sq hz
     · have hup : (Real.sqrt (A₂ n) * d) ^ 2 ≤ max 1 (2 * B) := by
         rw [hsq]
         have := mul_le_mul_of_nonneg_right hn.2 (sq_nonneg d)
-        exact (by nlinarith : A₂ n * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
+        exact (by nlinarith only [h3, this] : A₂ n * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
       have := Real.le_sqrt_of_sq_le hup
-      linarith
+      linarith only [this]
   · filter_upwards [hcap] with n hn
     rw [← hballH n, ← hballP]
     exact hn.2

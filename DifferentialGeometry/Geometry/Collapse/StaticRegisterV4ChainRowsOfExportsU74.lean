@@ -52,8 +52,8 @@ theorem closed_rows_of_geometric_exports_atU74_of_assembler {K : ℕ}
     (G.stages.geometry G.slim G.edge G.final G.faces G.rims)
   have hz : ZeroLink_LND74 M.ψ.toEquiv Rw.zero S.zeroDom74 S.zeroInner74 S.zeroOuter74
       S.zeroUV74 := by
-    rw [L.zeroSlim.zero_eq]
-    exact G.zero.link
+    exact Eq.mpr (congrArg (fun z => ZeroLink_LND74 M.ψ.toEquiv z S.zeroDom74
+      S.zeroInner74 S.zeroOuter74 S.zeroUV74) L.zeroSlim.zero_eq) G.zero.link
   have hslim := slimLink_of_stage_LND74 L.zeroSlim G.stages.slim_ident G.stages.cut_D₃
     G.stages.comp G.stages.comp_eq
   have hedge := edgeLinkU_of_stage_LND74 L.edge G.stages.edge_ident G.stages.edge_height
@@ -77,7 +77,7 @@ theorem closed_rows_of_geometric_exports_atU74_of_assembler {K : ℕ}
           M.ψ '' (S.chain.toGaf02ChainE.cutQ_R74 0 ⁻¹' G.choice.C₁) := by
         rw [← G.stages.cut_C₁]
         exact stageSet_LND74 G.stages.circle_ident G.stages.cut.C₁
-      rw [← hD3, G.final.facts.saturation, hcr]
+      exact hD3.symm.trans (G.final.facts.saturation.trans hcr)
     exact M.ψ.toEquiv.injective.image_injective h1
   exact ⟨Rw, ⟨hz, hslim, hedge,
     circleLink_of_stage_LND74 L.circle G.stages.circle_ident G.stages.cut_circleOpen

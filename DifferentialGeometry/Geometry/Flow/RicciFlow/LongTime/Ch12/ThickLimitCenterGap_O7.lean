@@ -287,13 +287,13 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
   intro s₀ hs₀ y₀
   by_contra hgap
   push Not at hgap
-  have hs₀1 : 0 < 1 + s₀ := by linarith [hs₀.1]
+  have hs₀1 : 0 < 1 + s₀ := by linarith only [hθ1, hs₀.1]
   obtain ⟨η, hηdef⟩ : ∃ x : ℝ, x = (metricScalarAt (g s₀) y₀ + 3 / (2 * (1 + s₀))) / 5 :=
     ⟨_, rfl⟩
   have hη : 0 < η := by
     rw [hηdef]
     have : -3 / (2 * (1 + s₀)) = -(3 / (2 * (1 + s₀))) := by ring
-    linarith
+    linarith only [hgap, this]
   -- joint continuity of the gap function
   let Φ : ℝ × V → ℝ := fun q => metricScalarAt (g q.1) q.2 + 3 / (2 * (1 + q.1))
   have hΦc : ContinuousAt Φ (s₀, y₀) := by
@@ -306,15 +306,15 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
   have hΦ0 : 4 * η < Φ (s₀, y₀) := by
     simp only [Φ, hηdef]
     have : -3 / (2 * (1 + s₀)) = -(3 / (2 * (1 + s₀))) := by ring
-    linarith
+    linarith only [hgap, this]
   have hnhds : {q : ℝ × V | 4 * η < Φ q} ∈ 𝓝 (s₀, y₀) :=
     hΦc.eventually (lt_mem_nhds hΦ0)
   obtain ⟨u, hu, U, hU, huU⟩ := mem_nhds_prod_iff.mp hnhds
   obtain ⟨δ', hδ', hball⟩ := Metric.mem_nhds_iff.mp hu
   obtain ⟨r, hrdef⟩ : ∃ x : ℝ, x = min (δ' / 2) (min ((s₀ + θ) / 2) (-s₀ / 2)) := ⟨_, rfl⟩
   have hr : 0 < r := by
-    have h1 : 0 < s₀ + θ := by linarith [hs₀.1]
-    have h2 : 0 < -s₀ := by linarith [hs₀.2]
+    have h1 : 0 < s₀ + θ := by linarith only [hs₀.1]
+    have h2 : 0 < -s₀ := by linarith only [hs₀.2]
     rw [hrdef]
     positivity
   have hrδ : r ≤ δ' / 2 := hrdef ▸ min_le_left _ _
@@ -322,15 +322,15 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
   have hr0 : r ≤ -s₀ / 2 := hrdef ▸ (min_le_right _ _).trans (min_le_right _ _)
   obtain ⟨s₁, hs₁def⟩ : ∃ x : ℝ, x = s₀ - r := ⟨_, rfl⟩
   obtain ⟨s₂, hs₂def⟩ : ∃ x : ℝ, x = s₀ + r := ⟨_, rfl⟩
-  have hs₁θ : -θ < s₁ := by rw [hs₁def]; linarith
-  have hs₂0 : s₂ < 0 := by rw [hs₂def]; linarith
+  have hs₁θ : -θ < s₁ := by rw [hs₁def]; linarith only [hrθ, hs₀.1]
+  have hs₂0 : s₂ < 0 := by rw [hs₂def]; linarith only [hr0, hs₀.2]
   have hwin : ∀ s ∈ Icc s₁ s₂, ∀ y ∈ U, 4 * η < Φ (s, y) := by
     intro s hs y hy
     apply huU
     refine ⟨hball ?_, hy⟩
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
     rw [hs₁def, hs₂def] at hs
-    constructor <;> linarith [hs.1, hs.2]
+    constructor <;> linarith only [hrδ, hδ', hs.1, hs.2]
   -- a compact neighbourhood
   have : LocallyCompactSpace ThreeSpace := ThreeModel.locallyCompactSpace
   have : LocallyCompactSpace V := ChartedSpace.locallyCompactSpace ThreeSpace V
@@ -368,7 +368,7 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
       (L n s) (g 0) (inv_pos.mpr hlam) hBmeas (fun x hx v => by
         have := (hN₀ n hn s hs x (hBK hx) v).1
         rw [inv_mul_eq_div, le_div_iff₀ hlam]
-        linarith)
+        linarith only [this])
     have hfin : riemannianVolumeMeasure ThreeModel V (L n s) B ≠ ⊤ :=
       ((measure_mono hBK).trans_lt hK.measure_lt_top).ne
     have h2 := (ENNReal.toReal_le_toReal
@@ -376,13 +376,13 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin)).mpr hcmp
     rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at h2
     rw [hv₀, div_le_iff₀ (Real.sqrt_pos.mpr (by positivity))]
-    linarith
+    linarith only [h2]
   -- the threshold on `t`
   obtain ⟨s₁', hs₁'def⟩ : ∃ x : ℝ, x = s₀ - r / 2 := ⟨_, rfl⟩
   obtain ⟨s₂', hs₂'def⟩ : ∃ x : ℝ, x = s₀ + r / 2 := ⟨_, rfl⟩
   obtain ⟨T₁, hT₁⟩ : ∃ x : ℝ, x = 3 * c / (2 * (1 + s₁) ^ 2 * η) := ⟨_, rfl⟩
   obtain ⟨T₂, hT₂⟩ : ∃ x : ℝ, x = 2 * c / r := ⟨_, rfl⟩
-  have hs₁1 : 0 < 1 + s₁ := by rw [hs₁def]; linarith
+  have hs₁1 : 0 < 1 + s₁ := by linarith only [hs₁θ, hθ1]
   -- deficit lower bound on the whole window for late `n`
   have hdefwin : ∀ n, max N₀ N₁ ≤ n → T₁ ≤ t n → ∀ T ∈ Ioo (t n * (1 + s₁)) (t n * (1 + s₂)),
       T ∉ F.observation.eventTimes →
@@ -394,10 +394,11 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
     have hTs : t n * (1 + s) = T := by rw [hsdef]; field_simp; ring
     have hs : s ∈ Icc s₁ s₂ := by
       constructor
-      · rw [hsdef, le_sub_iff_add_le, le_div_iff₀ htn]; nlinarith [hT.1]
-      · rw [hsdef, sub_le_iff_le_add, div_le_iff₀ htn]; nlinarith [hT.2]
-    have hsθ : s ∈ Icc (-θ) 0 := ⟨by linarith [hs.1], by linarith [hs.2]⟩
-    have hs1 : 0 < 1 + s := by linarith [hs.1]
+      · rw [hsdef, le_sub_iff_add_le, le_div_iff₀ htn]; nlinarith only [hT.1]
+      · rw [hsdef, sub_le_iff_le_add, div_le_iff₀ htn]; nlinarith only [hT.2]
+    have hsθ : s ∈ Icc (-θ) 0 :=
+      ⟨by linarith only [hs₁θ, hs.1], by linarith only [hs₂0, hs.2]⟩
+    have hs1 : 0 < 1 + s := by linarith only [hs₁1, hs.1]
     have hκ : ∀ y ∈ B, η ≤ metricScalarAt (L n s) y + 3 * t n / (2 * (t n * (1 + s) + c)) := by
       intro y hy
       have h1 := hN₁ n (le_of_max_le_right hn) s hs y (hBK hy)
@@ -406,15 +407,15 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
       have h4 : 3 * c / (2 * (1 + s) ^ 2 * t n) ≤ η := by
         rw [div_le_iff₀ (by positivity)]
         have hsq : (1 + s₁) ^ 2 ≤ (1 + s) ^ 2 := by
-          apply pow_le_pow_left₀ hs₁1.le; linarith [hs.1]
+          apply pow_le_pow_left₀ hs₁1.le; linarith only [hs.1]
         have : 3 * c ≤ 2 * (1 + s₁) ^ 2 * η * t n := by
           rw [hT₁] at hTn
           have := (div_le_iff₀ (by positivity : (0 : ℝ) < 2 * (1 + s₁) ^ 2 * η)).mp hTn
-          linarith
-        nlinarith [mul_le_mul_of_nonneg_right hsq (by positivity : (0 : ℝ) ≤ 2 * η * t n)]
+          linarith only [this]
+        nlinarith only [this, mul_le_mul_of_nonneg_right hsq (by positivity : (0 : ℝ) ≤ 2 * η * t n)]
       have h2' : 4 * η < metricScalarAt (g s) y + 3 / (2 * (1 + s)) := h2
       have := (abs_lt.mp h1).1
-      linarith
+      linarith only [hη, h2', h3, h4, this]
     have h := hreal n s hsθ (by rw [hTs]; exact hne) B hBmeas η hη.le hκ
     rw [hTs] at h
     exact le_trans (mul_le_mul_of_nonneg_left (hvol n (le_of_max_le_left hn) s hsθ)
@@ -427,11 +428,11 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
     have htn := htpos n
     obtain ⟨sa, hsa⟩ := exists_regularSlice_mem_Ioo_O7 F.observation
       (a := t n * (1 + s₁)) (b := t n * (1 + s₁')) (mul_nonneg htn.le hs₁1.le)
-      (mul_lt_mul_of_pos_left (by linarith [hs₁def, hs₂def, hs₁'def, hs₂'def]) htn)
-    have hs₂'1 : 0 < 1 + s₂' := by linarith [hs₁def, hs₂def, hs₁'def, hs₂'def]
+      (mul_lt_mul_of_pos_left (by linarith only [hr, hs₁def, hs₁'def]) htn)
+    have hs₂'1 : 0 < 1 + s₂' := by linarith only [hs₀1, hr, hs₂'def]
     obtain ⟨sb, hsb⟩ := exists_regularSlice_mem_Ioo_O7 F.observation
       (a := t n * (1 + s₂')) (b := t n * (1 + s₂)) (mul_nonneg htn.le hs₂'1.le)
-      (mul_lt_mul_of_pos_left (by linarith [hs₁def, hs₂def, hs₁'def, hs₂'def]) htn)
+      (mul_lt_mul_of_pos_left (by linarith only [hr, hs₂def, hs₂'def]) htn)
     exact ⟨sa, sb, hsa, hsb⟩
   obtain ⟨sa, sb, hsa, hsb⟩ : ∃ (sa sb : ℕ → GC.LongTime.RegularSlice F.observation),
       (∀ n, (sa n).time ∈ Ioo (t n * (1 + s₁)) (t n * (1 + s₁'))) ∧
@@ -469,7 +470,7 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
     rw [sub_pos]
     apply one_div_lt_one_div_of_lt (Real.sqrt_pos.mpr hs₀1)
     apply Real.sqrt_lt_sqrt hs₀1.le
-    linarith [hs₂'def]
+    linarith only [hr, hs₂'def]
   apply deficit_windows_impossible_O7 Hp hδ₀pos (fun k => sa (ν k)) (fun k => sb (ν k))
     (fun k => Real.sqrt (t (ν k)) * η * v₀)
   · intro k
@@ -477,13 +478,12 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
     have h2 := (hsb (ν k)).1
     have htn := htpos (ν k)
     have : t (ν k) * (1 + s₁') ≤ t (ν k) * (1 + s₂') :=
-      mul_le_mul_of_nonneg_left (by linarith [hs₁def, hs₂def, hs₁'def, hs₂'def]) htn.le
-    linarith
+      mul_le_mul_of_nonneg_left (by linarith only [hr, hs₁'def, hs₂'def]) htn.le
+    exact h1.le.trans (this.trans h2.le)
   · intro k
     have h1 := (hsb (ν k)).2
     have h2 := (hsa (ν (k + 1))).1
-    have := hνs k
-    linarith
+    exact h1.le.trans ((hνs k).trans h2.le)
   · intro k T hT hne
     rw [← hcdef]
     have hn := (hν0 k).1
@@ -502,10 +502,10 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
     rw [hT₂, div_le_iff₀ hr] at hT₂le
     have hct : c / t (ν k) ≤ r / 2 := by
       rw [div_le_iff₀ htn]
-      linarith
+      linarith only [hT₂le]
     have hw := window_weight_O7 (t := t (ν k)) (c := c) (e := η * v₀) (s₀ := s₀) (s₁' := s₁')
-      (s₂' := s₂') htn hc.le (by positivity) (by linarith [hs₁'def])
-      (by linarith [hs₁'def, hs₂'def]) (by linarith [hs₁'def])
+      (s₂' := s₂') htn hc.le (by positivity) (by linarith only [hs₁1, hr, hs₁def, hs₁'def])
+      (by linarith only [hr, hs₁'def, hs₂'def]) (by linarith only [hct, hs₁'def])
       ((sa (ν k)).positive) (hsa (ν k)).2 (hsb (ν k)).1
     rw [hδ₀]
     have e1 : Real.sqrt (t (ν k)) * η * v₀ = Real.sqrt (t (ν k)) * (η * v₀) := by ring
@@ -544,16 +544,16 @@ theorem ricci_limit_of_realizations_O7 {F : GC.Interface.RawSurgery P g₀} {δ 
   have hR : ∀ s ∈ Icc (-θ) 0, ∀ y, metricScalarAt (g s) y = -3 / (2 * (1 + s)) := by
     intro s hs y
     have h1 : ContinuousOn (fun r : ℝ => metricScalarAt (g r) y) (Icc (-θ) 0) :=
-      continuousOn_scalar_time_O7 g (by linarith) hS y
+      continuousOn_scalar_time_O7 g (by linarith only [hθ]) hS y
     have h2 : ContinuousOn (fun r : ℝ => -3 / (2 * (1 + r))) (Icc (-θ) 0) := by
       apply ContinuousOn.div continuousOn_const (by fun_prop)
       intro r hr
-      have : 0 < 1 + r := by linarith [hr.1]
+      have : 0 < 1 + r := by linarith only [hθ1, hr.1]
       positivity
     have hc1 : ContinuousOn (fun r : ℝ => metricScalarAt (g r) y - -3 / (2 * (1 + r)))
         (Icc (-θ) 0) := h1.sub h2
     have hcl : s ∈ closure (Ioo (-θ) 0) := by
-      rw [closure_Ioo (by linarith)]; exact hs
+      rw [closure_Ioo (by linarith only [hθ])]; exact hs
     have hmem := ContinuousWithinAt.mem_closure_image (hc1 s hs |>.mono Ioo_subset_Icc_self) hcl
     have himg : (fun r : ℝ => metricScalarAt (g r) y - -3 / (2 * (1 + r))) '' Ioo (-θ) 0 ⊆
         {0} := by
@@ -563,7 +563,7 @@ theorem ricci_limit_of_realizations_O7 {F : GC.Interface.RawSurgery P g₀} {δ 
     simp only [closure_singleton, mem_singleton_iff, sub_eq_zero] at this
     exact this
   intro s hs
-  exact ricci_of_scalar_eq_flow_O7 g (a := -θ) (b := 0) (σ₀ := 1) (by linarith) (by linarith)
+  exact ricci_of_scalar_eq_flow_O7 g (a := -θ) (b := 0) (σ₀ := 1) (by linarith only [hθ]) (by linarith only [hθ1])
     hS hR s hs
 
 end Gap

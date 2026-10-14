@@ -92,12 +92,12 @@ theorem edge_height_loc5_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
   have hc0 : c 0 ≤ 1 / 512 := C.toChain.numbers.2.2.1
   have hc2 := C.c_two_le_BBP
   by_cases ht35 : S.edgeHeightRaw q ≤ 7 / 20 * Δ
-  · linarith
+  · linarith only [ht35, hΔ]
   push Not at ht35
   obtain ⟨-, hsd, hspos⟩ := C.scale_pos_BAUGD q.val
   have hsρ : C.toChain.scale q.val < (1 + c 0) * S.rho q.val := by
     have := (abs_lt.mp hsd).2
-    linarith
+    linarith only [this]
   have hAs : C.toChain.height q.val ≤ 5 * Δ * C.toChain.scale q.val := by
     have h : C.toChain.height q.val / C.toChain.scale q.val ≤ 5 * Δ := hT
     rwa [div_le_iff₀ hspos] at h
@@ -113,18 +113,18 @@ theorem edge_height_loc5_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
   let _ := S.completion.complete
   have hF : S.edgeHeightRaw q = S.family.edgeB.smoothing q / S.rho q.val := rfl
   by_cases ht8 : S.edgeHeightRaw q ≤ 8 * Δ
-  · have hm := S.edgeBMarker_eq_one_BAUGD hΔ j q hd hη (by linarith) ht8
+  · have hm := S.edgeBMarker_eq_one_BAUGD hΔ j q hd hη (by linarith only [ht35, hΔ]) ht8
     rw [hm, one_mul] at hA
     have hlow := edge_height_low5_numbers_BBP (F := S.family.edgeB.smoothing q) hΔ1 hρq hc0 hc2
-      (by linarith) hAs hsρ
+      (by linarith only [hA]) hAs hsρ
     rw [hF, div_lt_iff₀ hρq]
-    linarith
+    exact hlow
   · exfalso
     push Not at ht8
     have h3 : 3 / 10 ≤ S.family.edgeBHeight_BAUGA q / Δ := by
       rw [le_div_iff₀ hΔ]
       change 3 / 10 * Δ ≤ S.edgeHeightRaw q
-      linarith
+      linarith only [ht8, hΔ]
     have hH := cgpEdgeH_eq_of_le h3
     have hdom : q.val ∈ S.edgeDomW_BAUGP2 j := ⟨q, mem_ball.mpr hd, rfl⟩
     have hη' : ‖S.edgeCoordW_BAUGP2 j q.val‖ < 8 * Δ := by
@@ -138,7 +138,8 @@ theorem edge_height_loc5_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
       exact Finset.single_le_sum
         (f := fun i : S.family.edgeB.finite_centres.toFinset => S.family.edgeB.cutoff_BAUGA i.1 q)
         (fun i _ => (S.family.edgeB.cutoff_mem_Icc_BAUGA hΔ i.1 q).1) (Finset.mem_univ j)
-    have hramp := edgeSumRamp_ge_FDC (by linarith : 3 / 4 ≤ S.family.edgeBSum_BAUGA q)
+    have hramp := edgeSumRamp_ge_FDC (by linarith only [hζ, hζ', hsum] :
+      3 / 4 ≤ S.family.edgeBSum_BAUGA q)
     have hz67 : 67 / 100 ≤ S.family.edgeBMarker_BAUGA q := by
       unfold LocalPacketsOnB.edgeBMarker_BAUGA
       rw [hH]
@@ -146,14 +147,14 @@ theorem edge_height_loc5_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
           (S.family.edgeBHeight_BAUGA q / Δ) := by
         have : S.edgeHeightRaw q / Δ = S.family.edgeBHeight_BAUGA q / Δ := rfl
         rw [← this] at *
-        linarith
-      have := mul_le_mul hH' hramp (by norm_num) (by linarith)
-      linarith
+        linarith only [hζ, hid]
+      have := mul_le_mul hH' hramp (by norm_num) (by linarith only [hH'])
+      linarith only [this]
     have hP8 : 8 * Δ * S.rho q.val < S.family.edgeB.smoothing q := by
       rw [hF] at ht8
       rwa [lt_div_iff₀ hρq] at ht8
     exact edge_height_high5_numbers_BBP (F := S.family.edgeB.smoothing q) hΔ1 hρq hc0 hc2 hz67
-      hP8 (by linarith) hAs hsρ
+      hP8 (by linarith only [hA]) hAs hsρ
 
 include C in
 /-- **Edge: localization of the whole preimage at threshold `5Δ`**: `f₁(p)` in the piece of chart
@@ -197,7 +198,7 @@ theorem edge_final_loc5_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
       BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   obtain ⟨hζ97, ha⟩ := loc_of_piece_BBP hR hΔ1 (S.norm_edgeKappa_le_BBP j) hv1 herr hzv hzk hy
-  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ := by linarith
+  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ := by linarith only [ha, hΔ]
   have hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1 := by
     let _ := inducedMetricSpace S.completion.metric
     let _ := S.completion.complete
@@ -205,7 +206,7 @@ theorem edge_final_loc5_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
       rw [← S.edgeCutoffW_val_BAUGP2]; exact hζ'
     obtain ⟨-, hball, -, -⟩ := S.family.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hpos.ne'
     have hh := (inv_mul_lt_iff₀ hR).mp hball
-    linarith
+    linarith only [hh]
   exact ⟨q, rfl, hd, ha, C.edge_height_loc5_BBP j hd hη8 hζ97 hT⟩
 
 /-- **The open edge parent set** `U = f₁⁻¹(O₁) ∩ {T < 5Δ}`. -/
@@ -226,7 +227,7 @@ theorem baseSource_one_eq_edgeParent_BBP : C.baseSource_BBP 1 =
   ext p
   constructor
   · rintro ⟨hp, hT⟩
-    exact ⟨⟨hp, by linarith [hT rfl]⟩, hT rfl⟩
+    exact ⟨⟨hp, by linarith only [hΔ, hT rfl]⟩, hT rfl⟩
   · rintro ⟨⟨hp, -⟩, hT⟩
     exact ⟨hp, fun _ => hT⟩
 
@@ -238,7 +239,7 @@ theorem edgeParent_rank_BBP (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) {
   obtain ⟨-, hΔ, -⟩ := C.std
   obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hp.1
   obtain ⟨q, rfl, hd, hη, ht⟩ := C.edge_final_loc5_BBP j hj hp.2.le
-  exact C.stage_rank_eq_edge_BBP hσ hb j hd (by linarith) ht
+  exact C.stage_rank_eq_edge_BBP hσ hb j hd (by linarith only [hη, hΔ]) ht
 
 include C in
 /-- **The embedding clause at the last stage**: `Θ₂ = id`. -/

@@ -742,16 +742,18 @@ theorem exists_puncture_of_interiorChart :
   let B' := puncturedSurface B β hβ
   let b : C(B'.Carrier, B.Carrier) := ⟨Subtype.val, continuous_subtype_val⟩
   let γ := puncturedCollar B β hβ
-  refine ⟨B', b, γ, rfl, punctureVal_smooth B β hβ, Subtype.val_injective,
-    punctureVal_mfderiv B β hβ, ?_, puncturedCollar_source B β hβ, ?_, ?_, ?_⟩
-  · ext x
+  have hr : range (Subtype.val : punctureSet B β → B.Carrier) = punctureSet B β := by
+    ext x
     constructor
     · rintro ⟨y, rfl⟩
       exact y.property
     · intro hx
       exact ⟨⟨x, hx⟩, rfl⟩
-  · exact puncturedCollar_val B β hβ
-  · ext x
+  have hb : (Subtype.val : punctureSet B β → B.Carrier) ''
+      (𝓡∂ 2).boundary (punctureSet B β) =
+        (SurfaceModel.model B.kind).boundary B.Carrier ∪
+          β '' {z : PlaneLift.{u} | ‖z.down‖ = 1} := by
+    ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
       exact (puncture_boundary_iff B β hβ y).mp hy
@@ -776,7 +778,9 @@ theorem exists_puncture_of_interiorChart :
           rw [heq] at hw
           exact (ne_of_lt hw) hz
       exact ⟨⟨x, hxK⟩, (puncture_boundary_iff B β hβ ⟨x, hxK⟩).mpr hx, rfl⟩
-  · apply Set.disjoint_left.mpr
+  have hd : Disjoint ((SurfaceModel.model B.kind).boundary B.Carrier)
+      (β '' {z : PlaneLift.{u} | ‖z.down‖ = 1}) := by
+    apply Set.disjoint_left.mpr
     intro x hx hxnew
     obtain ⟨z, hz, he⟩ := hxnew
     have hzsrc : z ∈ β.source := by
@@ -787,6 +791,8 @@ theorem exists_puncture_of_interiorChart :
       norm_num
     have hi := baseChart_interior B β x (he ▸ β.map_source hzsrc)
     exact ((SurfaceModel.model B.kind).isInteriorPoint_iff_not_isBoundaryPoint x).mp hi hx
+  exact ⟨B', b, γ, rfl, punctureVal_smooth B β hβ, Subtype.val_injective,
+    punctureVal_mfderiv B β hβ, hr, puncturedCollar_source B β hβ, puncturedCollar_val B β hβ, hb, hd⟩
 
 private abbrev PunctureE2 := EuclideanSpace ℝ (Fin 2)
 
@@ -1161,17 +1167,18 @@ theorem exists_puncture_of_interiorChart_with_embedding :
   let B' := puncturedSurface B β hβ
   let b : C(B'.Carrier, B.Carrier) := ⟨Subtype.val, continuous_subtype_val⟩
   let γ := puncturedCollar B β hβ
-  refine ⟨B', b, γ, rfl, punctureVal_smooth B β hβ, punctureVal_embedding B β hβ,
-    Subtype.val_injective,
-    punctureVal_mfderiv B β hβ, ?_, puncturedCollar_source B β hβ, ?_, ?_, ?_⟩
-  · ext x
+  have hr : range (Subtype.val : punctureSet B β → B.Carrier) = punctureSet B β := by
+    ext x
     constructor
     · rintro ⟨y, rfl⟩
       exact y.property
     · intro hx
       exact ⟨⟨x, hx⟩, rfl⟩
-  · exact puncturedCollar_val B β hβ
-  · ext x
+  have hb : (Subtype.val : punctureSet B β → B.Carrier) ''
+      (𝓡∂ 2).boundary (punctureSet B β) =
+        (SurfaceModel.model B.kind).boundary B.Carrier ∪
+          β '' {z : PlaneLift.{u} | ‖z.down‖ = 1} := by
+    ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
       exact (puncture_boundary_iff B β hβ y).mp hy
@@ -1196,7 +1203,9 @@ theorem exists_puncture_of_interiorChart_with_embedding :
           rw [heq] at hw
           exact (ne_of_lt hw) hz
       exact ⟨⟨x, hxK⟩, (puncture_boundary_iff B β hβ ⟨x, hxK⟩).mpr hx, rfl⟩
-  · apply Set.disjoint_left.mpr
+  have hd : Disjoint ((SurfaceModel.model B.kind).boundary B.Carrier)
+      (β '' {z : PlaneLift.{u} | ‖z.down‖ = 1}) := by
+    apply Set.disjoint_left.mpr
     intro x hx hxnew
     obtain ⟨z, hz, he⟩ := hxnew
     have hzsrc : z ∈ β.source := by
@@ -1207,5 +1216,8 @@ theorem exists_puncture_of_interiorChart_with_embedding :
       norm_num
     have hi := baseChart_interior B β x (he ▸ β.map_source hzsrc)
     exact ((SurfaceModel.model B.kind).isInteriorPoint_iff_not_isBoundaryPoint x).mp hi hx
+  exact ⟨B', b, γ, rfl, punctureVal_smooth B β hβ, punctureVal_embedding B β hβ,
+    Subtype.val_injective,
+    punctureVal_mfderiv B β hβ, hr, puncturedCollar_source B β hβ, puncturedCollar_val B β hβ, hb, hd⟩
 
 end GC.GraphManifold.CompactSurface

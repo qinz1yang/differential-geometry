@@ -318,7 +318,7 @@ theorem stage_submersion_slim_of_active_BASP (C : Gaf02Chain P.toLocalChartPacke
   exact surjective_mfderiv_of_eventuallyEq_BASP (C.slim_kappa_eventuallyEq_BASP j hO hpl)
     (C.slim_stage_mfderiv_BASP j O p
       (O.ambient_value_deriv (slimCloud_mem_BASP j hp6 hη7) hz).2.1)
-    fun y => (C.slim_stage_core_BASP R j O hp6 hη7 hz y).elim fun w hw => ⟨w, hw⟩
+    (C.slim_stage_core_BASP R j O hp6 hη7 hz)
 
 /-- **(d) Stage submersion, slim stage** (draft 59 §4 step 1, D66-7; chart form, `W₃`'s chart
 coordinate `κ_j = R_j⁻¹u_j`): at every point of the chart's original threshold-6 plateau,
@@ -330,8 +330,9 @@ theorem stage_submersion_slim_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ
     (hη : |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 6 * (10 ^ 5 * Δ)) :
     Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q =>
       ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
-        (C.stageMap_BAS 2 q)) p) :=
-  (C.slot_two_active_BASP j).elim fun _ hO => C.stage_submersion_slim_of_active_BASP R j hO hp hη
+        (C.stageMap_BAS 2 q)) p) := by
+  rcases C.slot_two_active_BASP j with ⟨O, hO⟩
+  exact C.stage_submersion_slim_of_active_BASP R j (O := O) hO hp hη
 
 end Gaf02Chain
 

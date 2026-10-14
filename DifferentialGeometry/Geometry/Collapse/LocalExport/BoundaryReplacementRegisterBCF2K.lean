@@ -44,7 +44,7 @@ theorem bcf02_register_thresholds_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
       (∀ Λ, Λ < Λ₀ → 1000000 * Δ * Λ < 1 / 100000) ∧
       ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → 1140 * Δ ≤ 35 * (n : ℝ) := by
   obtain ⟨hσ, -, hη, -⟩ := bcf02_constants_spec_BCF2K hΔ
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hH : 0 < 2 * (20 * Δ + 1) := by positivity
   set b₀ := min (min (1 / 10 ^ 7) (bcf02Eta_BCF2K Δ)) (min (bcf02Sigma_BCF2K Δ / 3)
     (1 / (2 * (20 * Δ + 1)))) with hb₀
@@ -55,26 +55,30 @@ theorem bcf02_register_thresholds_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
   have hb₀3 : b₀ ≤ bcf02Sigma_BCF2K Δ / 3 := (min_le_right _ _).trans (min_le_left _ _)
   have hb₀4 : b₀ ≤ 1 / (2 * (20 * Δ + 1)) := (min_le_right _ _).trans (min_le_right _ _)
   have hb₀pos : 0 < b₀ :=
-    lt_min (lt_min (by norm_num) hη) (lt_min (by linarith) (by positivity))
+    lt_min (lt_min (by norm_num) hη) (lt_min (div_pos hσ (by norm_num)) (by positivity))
   have hμ₀1 : μ₀ ≤ 1 / 10 ^ 8 := min_le_left _ _
   have hμ₀2 : μ₀ ≤ 1 / (10000 * Δ) := min_le_right _ _
   have hμ₀pos : 0 < μ₀ := lt_min (by norm_num) (by positivity)
-  refine ⟨b₀, μ₀, Λ₀, hb₀pos, hμ₀pos, by positivity, fun b hb => ⟨by linarith, by linarith,
-    by linarith, ?_⟩, fun μ hμ => ⟨by linarith, ?_⟩, fun Λ hΛ => ?_, ?_⟩
+  refine ⟨b₀, μ₀, Λ₀, hb₀pos, hμ₀pos, by positivity,
+    fun b hb => ⟨by linarith only [hb, hb₀1], (hb.trans_le hb₀2).le,
+      by linarith only [hb, hb₀3], ?_⟩,
+    fun μ hμ => ⟨(hμ.trans_le hμ₀1).le, ?_⟩, fun Λ hΛ => ?_, ?_⟩
   · have h := mul_lt_mul_of_pos_right (hb.trans_le hb₀4) hH
     rw [div_mul_cancel₀ _ hH.ne'] at h
     exact h.le
   · have h := mul_lt_mul_of_pos_right (hμ.trans_le hμ₀2) hΔ0
-    have he : 1 / (10000 * Δ) * Δ = 1 / 10000 := by field_simp
-    linarith
+    have he : 1 / (10000 * Δ) * Δ = 1 / 10000 := by field_simp [hΔ0.ne']
+    rw [he] at h
+    exact h
   · have h := mul_lt_mul_of_pos_left hΛ (by positivity : (0 : ℝ) < 1000000 * Δ)
     have he : 1000000 * Δ * (1 / (100000000000 * Δ)) = 1 / 100000 := by
-      field_simp
-      norm_num
-    linarith
+      field_simp [hΔ0.ne'] <;> norm_num
+    change 1000000 * Δ * Λ < 1000000 * Δ * (1 / (100000000000 * Δ)) at h
+    rw [he] at h
+    exact h
   · refine ⟨⌈1140 * Δ / 35⌉₊, fun n hn => ?_⟩
     have h1 : 1140 * Δ / 35 ≤ (n : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast hn)
-    linarith
+    linarith only [h1]
 
 /-- **BCF02's numerical premises are satisfiable at once** (for every `Δ ≥ 2`): positive values of
 `Λ, μ, τ, σc, σs, b, s, β₂, T, L_max` and an index `n` meeting every numerical premise of
@@ -90,13 +94,13 @@ theorem bcf02_register_example_BCF2K {Δ : ℝ} (hΔ : 2 ≤ Δ) :
   obtain ⟨hσ, -, -, -⟩ := bcf02_constants_spec_BCF2K hΔ
   obtain ⟨b₀, μ₀, Λ₀, hb₀, hμ₀, hΛ₀, hb, hμ, hΛ, n₀, hn⟩ :=
     bcf02_register_thresholds_BCF2K hΔ
-  obtain ⟨hb1, hb2, hb3, hb4⟩ := hb (b₀ / 2) (by linarith)
-  obtain ⟨hμ1, hμ2⟩ := hμ (μ₀ / 2) (by linarith)
+  obtain ⟨hb1, hb2, hb3, hb4⟩ := hb (b₀ / 2) (by linarith only [hb₀])
+  obtain ⟨hμ1, hμ2⟩ := hμ (μ₀ / 2) (by linarith only [hμ₀])
   refine ⟨Λ₀ / 2, μ₀ / 2, 1 / 10 ^ 9, 1 / 2000, 1 / 200, b₀ / 2, 1 / 10 ^ 7, 1 / 10 ^ 7,
     1000 * Δ, (bcf02Sigma_BCF2K Δ)⁻¹, n₀, by positivity, by positivity, by norm_num, by norm_num,
     by norm_num, by positivity, by norm_num, by norm_num, inv_pos.mpr hσ, by positivity, hμ1,
     by norm_num, by norm_num, hn n₀ le_rfl, le_rfl, by norm_num, by norm_num, hb1, by norm_num,
-    by norm_num, le_rfl, hb2, hb3, hb4, hΛ (Λ₀ / 2) (by linarith), hμ2⟩
+    by norm_num, le_rfl, hb2, hb3, hb4, hΛ (Λ₀ / 2) (by linarith only [hΛ₀]), hμ2⟩
 
 /-- **What the boundary register already gives** (early choice `E : BoundaryEarlyOver_BSTD1 Θ`):
 `2 ≤ Δ` (`β₂_pos`, `β₂_lt`, `Δ_gt`), `0 ≤ Λ` (`Λ_pos`), `μ ≤ 10⁻⁸` (`μ_le8`), `τ ≤ 10⁻⁸`
@@ -109,22 +113,22 @@ theorem bcf02_register_given_BCF2K {Θ : BoundaryProducerThresholds_BSTD1}
       E.b < 1 / 1000000 ∧ E.b * (2 * (20 * E.Δ + 1)) ≤ 1 ∧ E.s < 1 / 1000000 ∧
       1000000 * E.Δ * E.Λ < 1 / 100000 := by
   have hΔ : 2 ≤ E.Δ := bcf02_register_delta_BCF2K E.β₂_pos E.β₂_lt E.Δ_gt
-  have hΔ0 : 0 < E.Δ := by linarith
+  have hΔ0 : 0 < E.Δ := by linarith only [hΔ]
   have hΔ4 : 10000 < E.Δ := by
     have h : 10000 < 100 / E.β₂ := by
       rw [lt_div_iff₀ E.β₂_pos]
-      linarith [E.β₂_lt]
-    linarith [E.Δ_gt]
+      linarith only [E.β₂_lt]
+    linarith only [h, E.Δ_gt]
   -- `τ`: `140√τ < ε²/20 ≤ 10⁻¹⁶/20`
   have hτ : E.τ ≤ 1 / 10 ^ 8 := by
     have hε := E.ε_pos
     have hε2 : E.ε ^ 2 ≤ (1 / 10 ^ 8) ^ 2 := pow_le_pow_left₀ hε.le E.ε_le8 2
     have hsq : Real.sqrt E.τ < 1 / 10 ^ 4 := by
       have := E.τ_sqrt
-      nlinarith [Real.sqrt_nonneg E.τ]
+      linarith only [this, hε2]
     have h0 := Real.sqrt_nonneg E.τ
     have hsq2 : Real.sqrt E.τ ^ 2 = E.τ := Real.sq_sqrt E.τ_pos.le
-    nlinarith
+    nlinarith only [h0, hsq, hsq2]
   -- `b`: `100Δ < b⁻¹`
   have hbΔ : E.b * (100 * E.Δ) < 1 := by
     have h := E.b_inv
@@ -135,19 +139,19 @@ theorem bcf02_register_given_BCF2K {Θ : BoundaryProducerThresholds_BSTD1}
     exact h2
   have hb1 : E.b < 1 / 1000000 := by
     have hb := E.b_pos
-    nlinarith
+    nlinarith only [hb, hΔ4, hbΔ]
   have hb2 : E.b * (2 * (20 * E.Δ + 1)) ≤ 1 := by
     have hb := E.b_pos
-    nlinarith
+    nlinarith only [hb, hΔ, hbΔ]
   -- `s < b'/10⁵`, `b' < 1/(10⁶Δ)`
   have hs : E.s < 1 / 1000000 := by
     have h1 := E.s_lt_b'
     have h2 := E.b'_lt
     have h3 : 1 / (1000000 * E.Δ) ≤ 1 / 2000000 := by
       rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-      linarith
-    linarith
+      linarith only [hΔ]
+    linarith only [h1, h2, h3]
   exact ⟨hΔ, E.Λ_pos.le, E.μ_le8, hτ, E.σs_pos.le, E.σs_le, hb1, hb2, hs,
-    bcf02_register_lipschitz_BCF2K (by linarith) E.Λ_pos.le E.Λ_c5 E.s'_lt⟩
+    bcf02_register_lipschitz_BCF2K (by linarith only [hΔ]) E.Λ_pos.le E.Λ_c5 E.s'_lt⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -1207,7 +1207,8 @@ theorem exists_ricciDeTurckPrincipalCoefficient_sub_pointwise_jet_bound
             ∑ l ∈ Finset.range (i + 1),
               riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + l) x
                 ((iteratedCovGrad (I := I) g₀ 2 2 l
-                  (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) := by ring
+                  (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) := by
+        simp only [mul_assoc]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -1238,6 +1239,10 @@ theorem exists_deTurckPrincipalCometricCoeff_pointwise_jet_bound
   · intro g₁ i x
     exact riemannianFiberNormSq_iteratedCovGrad_deTurckPrincipalCometricCoeff_le (I := I) (M := M)
       g₀ g₁ hK_nn hK_bound i x
+
+private lemma real_mul_cube_pair (n k v : ℝ) :
+    (n * k) * (n ^ 2 * v) = (n ^ 3 * k) * v := by
+  ring
 
 theorem coeff_grad_riemannianFiberNormSq_le
     (g₀ : SmoothRiemannianMetric I M) :
@@ -1308,7 +1313,8 @@ theorem coeff_grad_riemannianFiberNormSq_le
     _ = (n ^ 3 * K) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 3 x
             ((covGrad (I := I) (M := M) g₀ 2 2
-              (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) := by ring
+              (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) :=
+      real_mul_cube_pair n K _
 
 theorem coeff_jet_l2_sq
     (g₀ : SmoothRiemannianMetric I M) :

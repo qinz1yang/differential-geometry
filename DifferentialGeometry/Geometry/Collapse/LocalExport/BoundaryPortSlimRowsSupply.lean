@@ -89,8 +89,11 @@ theorem sgp03_slim_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz _ _ _ _
     S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hβ2 hβ1 hLmax hΛ hLΛ hσs hσθ hvθ i hi j hj
   refine h.elim fun a ha => ⟨a, ha.1, fun x hx hxj => ?_⟩
-  rw [S.slimEta_BIF_of_mem_BPS hi, S.slimEta_BIF_of_mem_BPS hj.1]
-  exact ha.2.2.2.2 x hx hxj
+  exact (congrArg₂ (fun u v : ℝ =>
+    |S.rho j / S.rho i * v -
+      (a * u + S.rho j / S.rho i * sgpRaw_BAUGP S.family.slim j i)| < θ)
+    (congrFun (S.slimEta_BIF_of_mem_BPS hi) x)
+    (congrFun (S.slimEta_BIF_of_mem_BPS hj.1) x)).mpr (ha.2.2.2.2 x hx hxj)
 
 /-- **SGP03's zero value bound on the stored family of a boundary supply** (consumer of
 `sgp03_zero_row_BAUGP`): thresholds first, then on every supply, every slim centre `i` whose `D_i`
@@ -140,7 +143,10 @@ theorem sgp03_zero_value_supply_BPS {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ
     hζθ hζL hεr i hi k hk hmeet
   refine h.elim fun a₀ ha => ⟨a₀, ha.1, fun x hx => ?_⟩
-  rw [S.slimEta_BIF_of_mem_BPS hi]
-  exact ha.2.2.2 x hx
+  exact (congrArg (fun u : ℝ =>
+    |(S.family.zero.zero k hk).radius / S.rho i * (S.family.zero.zero k hk).radial x -
+      (a₀ * u + (S.family.zero.zero k hk).radius / S.rho i *
+        (S.family.zero.zero k hk).radial i)| < θ)
+    (congrFun (S.slimEta_BIF_of_mem_BPS hi) x)).mpr (ha.2.2.2 x hx)
 
 end DifferentialGeometry.Geometry.Collapse

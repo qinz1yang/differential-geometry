@@ -32,7 +32,7 @@ theorem integrable_mul_and_integral_mul_spatial_fderiv_fderiv_le_of_concaveOn_su
   let J : ℝ × E → ℝ := fun p =>
     fderiv ℝ (fun z => fderiv ℝ φ z (0, v)) p (0, v)
   have hD : ContDiff ℝ 1 (fun p => fderiv ℝ φ p (0, v)) :=
-    (hφ.fderiv_right (by norm_num)).clm_apply contDiff_const
+    (hφ.fderiv_right (by decide)).clm_apply contDiff_const
   have hJcont : Continuous J :=
     (hD.continuous_fderiv one_ne_zero).clm_apply continuous_const
   have hJsupp : HasCompactSupport J :=
@@ -131,7 +131,10 @@ theorem exists_locallyIntegrableOn_directional_second_derivative_prod_of_concave
       (ν := ν) (μ := μ) hFmeas hS.measurableSet hU (fun _ => B) hFconc v h hh hne
   have hFind : ∀ t x, U.indicator (fun y => F (t, y)) x = F (t, x) := by
     intro t x
-    by_cases hx : x ∈ U <;> simp [F, hx]
+    by_cases hx : x ∈ U
+    · exact indicator_of_mem hx _
+    · rw [indicator_of_notMem hx]
+      exact (indicator_of_notMem (fun hp : (t, x) ∈ S ×ˢ U => hx hp.2) f).symm
   have hqeq : ∀ p, q p = limUnder atTop (fun n =>
       ((S ×ˢ U).indicator f (p.1, p.2 + h n • v) -
         2 * (S ×ˢ U).indicator f p +

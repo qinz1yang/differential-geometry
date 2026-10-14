@@ -82,9 +82,9 @@ theorem integral_tensor_of_compact_source_support
     filter_upwards [hS] with p hp
     by_cases hx : p.2 ∈ K
     · rw [(hlocal hx).eq_of_nhds]
-      ring
+      rw [← mul_assoc, mul_comm (S p) (τ p.1)]
     · rw [hp hx]
-      ring
+      simp only [zero_mul, mul_zero]
   have hright : (∑ j, ∫ p, P j p *
       fderiv ℝ (fun p => τ p.1 * (χ p.2 * ψ p.2)) p (0, EuclideanSpace.single j 1) ∂ν) =
       ∑ j, ∫ p, τ p.1 * P j p * fderiv ℝ ψ p.2 (EuclideanSpace.single j 1) ∂ν := by
@@ -95,9 +95,9 @@ theorem integral_tensor_of_compact_source_support
     by_cases hx : p.2 ∈ K
     · rw [fderiv_tensor_mul_space (hτ.differentiable (by simp))
         (hχψ.differentiable (by simp)), (hlocal hx).fderiv_eq]
-      ring
+      rw [← mul_assoc, mul_comm (P j p) (τ p.1)]
     · rw [hp hx]
-      ring
+      simp only [zero_mul, mul_zero]
   exact hleft.symm.trans (h.trans hright)
 
 theorem integral_source_tensor_eq_of_compact_flux_support
@@ -135,10 +135,10 @@ theorem integral_source_tensor_eq_of_compact_flux_support
         hφ.continuous hφc
     simp_rw [sub_mul]
     rw [integral_sub hfi hBi, htest φ hφ hφc hφs]
-    ring
+    exact add_sub_cancel_left _ _
   have h := integral_tensor_of_compact_source_support hΩ hK hKs hS hP hs hψ hτ hτc
   simp_rw [mul_sub, sub_mul] at h
   rw [integral_sub hft hBt] at h
-  linarith only [h]
+  exact (sub_eq_iff_eq_add.mp h).trans (add_comm _ _)
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

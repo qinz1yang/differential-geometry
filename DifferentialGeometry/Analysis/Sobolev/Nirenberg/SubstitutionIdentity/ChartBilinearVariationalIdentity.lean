@@ -1752,47 +1752,14 @@ theorem variational_identity_after_product_rule_of_compact_support
       + cross3TermChartBilinear (I := I) (M := M) D K_0 η k h
       + fTermChartBilinear (I := I) (M := M) D K_0 η k h
       = cTermChartBilinear (I := I) (M := M) D K_0 η k h := by
-  classical
-  have h_after_ibp_eq :=
-    variational_identity_after_ibp_of_compact_support (I := I) (M := M) D
+  exact variational_identity_after_product_rule (I := I) (M := M) D k
+    (variational_identity_after_ibp_of_compact_support (I := I) (M := M) D
       hK_0_compact hη hη_support hη_support_in_K_0 k hh h_thick
       (variational_identity_v_h_expanded_of_compact_support (I := I) (M := M) D
-        hK_0_compact hη hη_support hη_support_in_K_0 k hh hh_le h_thick)
-  have h_principal_in_K_0_eq :
-      ∫ y in Metric.cthickening |h| K_0,
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h
-                (fun z => weightedInvGramOnEuclid (I := I) g α i j z *
-                  D.weakPartial i z) y *
-              ((η y) ^ 2 *
-                DifferentialGeometry.Analysis.Sobolev.diffQuot
-                  (d := Module.finrank ℝ E) k h (D.weakPartial j) y +
-                2 * η y * (fderiv ℝ η y) (EuclideanSpace.single j 1) *
-                  DifferentialGeometry.Analysis.Sobolev.diffQuot
-                    (d := Module.finrank ℝ E) k h D.uChart y))
-          ∂(volume : Measure EuclN) =
-      principalTermChartBilinear (I := I) (M := M) D K_0 η k h
-        + cross1TermChartBilinear (I := I) (M := M) D K_0 η k h
-        + cross2TermChartBilinear (I := I) (M := M) D K_0 η k h
-        + cross3TermChartBilinear (I := I) (M := M) D K_0 η k h :=
-    principal_post_ibp_integral_eq_symbolic (I := I) (M := M) D
-      hK_0_compact hK_0_in hη hη_support hη_support_in_K_0 k hh hh_le h_thick
-  have h_c_term_eq :
-      ∫ y in Metric.cthickening |h| K_0,
-        densityOnEuclid (I := I) g α y * D.uChart y *
-          nirenbergTestFunction (d := Module.finrank ℝ E) k h η D.uChart y
-      ∂(volume : Measure EuclN) =
-      cTermChartBilinear (I := I) (M := M) D K_0 η k h := rfl
-  have h_f_term_eq :
-      ∫ y in Metric.cthickening |h| K_0,
-        densityOnEuclid (I := I) g α y * D.fChart y *
-          nirenbergTestFunction (d := Module.finrank ℝ E) k h η D.uChart y
-      ∂(volume : Measure EuclN) =
-      fTermChartBilinear (I := I) (M := M) D K_0 η k h := rfl
-  exact variational_identity_after_product_rule (I := I) (M := M) D
-    k h_after_ibp_eq h_principal_in_K_0_eq h_c_term_eq h_f_term_eq
+        hK_0_compact hη hη_support hη_support_in_K_0 k hh hh_le h_thick))
+    (principal_post_ibp_integral_eq_symbolic (I := I) (M := M) D
+      hK_0_compact hK_0_in hη hη_support hη_support_in_K_0 k hh hh_le h_thick)
+    rfl rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartBilinear_substitution_identity_holds
@@ -1809,7 +1776,6 @@ theorem chartBilinear_substitution_identity_holds
       chartTargetEuclid (I := I) (M := M) α) :
     chartBilinearLHS (I := I) (M := M) D K_0 η k h =
     chartBilinearRHS (I := I) (M := M) D K_0 η k h := by
-  unfold chartBilinearLHS chartBilinearRHS
   exact variational_identity_after_product_rule_of_compact_support (I := I) (M := M) D
     hK_0_compact hK_0_in hη hη_support hη_support_in_K_0 k hh hh_le h_thick
 
@@ -1886,13 +1852,8 @@ theorem nirenberg_substitution_identity_chartBilinear
             nirenbergTestFunction
               (d := Module.finrank ℝ E) k h η D.uChart x
         ∂(volume : Measure EuclN) := by
-  have h := chartBilinear_substitution_identity_holds (I := I) (M := M) D
+  exact chartBilinear_substitution_identity_holds (I := I) (M := M) D
     hK_0_compact hK_0_in hη hη_support hη_support_in_K_0 k hh hh_le h_thick
-  unfold chartBilinearLHS chartBilinearRHS at h
-  unfold principalTermChartBilinear cross1TermChartBilinear
-    cross2TermChartBilinear cross3TermChartBilinear
-    fTermChartBilinear cTermChartBilinear at h
-  exact h
 
 end SubstitutionDischargeAssembly
 end Sobolev

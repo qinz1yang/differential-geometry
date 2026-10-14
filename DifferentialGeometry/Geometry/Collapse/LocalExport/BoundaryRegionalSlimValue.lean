@@ -115,7 +115,7 @@ theorem exists_regional_slimFamily_vs_BCG2 {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (
               (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))) _ j _ (β 1) (S.centre j hj).split
                 x).fst| < vs := by
   classical
-  have hΔpos : 0 < Δ := by linarith
+  have hΔpos : 0 < Δ := by linarith only [hΔ1]
   obtain ⟨βs₀, hβs₀, hslimc⟩ := exists_slimChart_vs.{0, 0, 0, 0} hΔ1 hσs hσs1 hvs
   obtain ⟨βf, hβf, hfib⟩ := exists_slimPacket_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv Aprof
   obtain ⟨βm, hβm, hmod⟩ :=
@@ -179,7 +179,7 @@ theorem exists_regional_slimFamily_vs_BCG2 {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (
     intro j hj
     obtain ⟨hjU, -, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
     have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := fun y y' =>
-      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith)
+      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith only [hdiam])
     have hsecR := radialScaled_sectional_bound g (r := (β 1)⁻¹) (hρpos j) (hsecj j hjU)
     let hMc : CompleteSpace X := ‹CompleteSpace X›
     let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
@@ -234,7 +234,7 @@ theorem exists_regional_slimFamily_vs_BCG2 {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (
       have hx' : @dist X mX.toDist x j < 10 ^ 6 * Δ * ρ j := hx
       change (ρ j)⁻¹ * @dist X mX.toDist x j < 10 ^ 6 * Δ
       rw [inv_mul_lt_iff₀ (hρpos j)]
-      linarith
+      linarith only [hx']
     change |P.toSlimChart.coord x - (αs.toFun x).fst| < vs
     rw [hcoord]
     exact hcv x hxR

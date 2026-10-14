@@ -477,9 +477,9 @@ theorem capWindowPoint_of_chain_point_without_trace_window_P6N {p : CutoffParame
         subst this
         exact hcurrent y)
       (fun _ _ h => absurd h hne) hM hqcan hspace htime hDstar hDmodel hwin
-  refine ⟨j, hl, A, b, x, hx, by linarith, ?_⟩
+  refine ⟨j, hl, A, b, x, hx, hxn.trans (lt_add_of_pos_right Dcap zero_lt_one), ?_⟩
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
-  linarith
+  simpa only [mul_comm] using hage.trans hθ
 
 /-- **`_P6N`（`BTCC:409` 窗口形）**：`BTCC:409_P6L` 的 `hslabs`/`hfinal` 只在 `[u, t]` 内要
 （guard `(u : ℝ) ≤ v`）。结论逐字。 -/
@@ -544,9 +544,9 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_windo
       pc δ hδ hchain z hz hzt U hchainU hslabs
       (fun j _ hj => absurd (hj.trans hlastA) (Fin.castSucc_ne_last j))
       (fun _ y _ => hfinal y) hM hqcan hspace htime hDstar hDmodel hwin
-  refine ⟨j, hl, A, b, x, hx, by linarith, ?_⟩
+  refine ⟨j, hl, A, b, x, hx, hxn.trans (lt_add_of_pos_right Dcap zero_lt_one), ?_⟩
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
-  linarith
+  simpa only [mul_comm] using hage.trans hθ
 
 /-- consumer：`BTCC:358_P6L`（全 slab footprint 形）由窗口形推回（丢 guard）。 -/
 example : type_of% @capWindowPoint_of_chain_point_without_trace_P6L.{u} := by

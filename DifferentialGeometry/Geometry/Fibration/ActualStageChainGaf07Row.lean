@@ -245,7 +245,7 @@ theorem gaf07_slim_row_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hK : 
   · have hY := C.toGaf02ChainE.gaf07_slim_fibre_mem_Y_axis_GAFD hc _ i hm hr p rfl
     exact ⟨hY, C.toChain.gaf07_slim_submersion_of_mem_GAFD hc i hY⟩
   · obtain ⟨-, hΔ1, -⟩ := C.toChain.std
-    have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
+    have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ1]
     obtain ⟨ha, heq, hhom, hconn⟩ :=
       C.toGaf02ChainE.gaf07_slim_whole_fibre_axis_GAFD hc w hW i hm hr
     refine ⟨ha, heq, hhom, hconn, ?_, fun p hp t ht hlev => ?_⟩

@@ -40,30 +40,32 @@ private lemma second_order_garding_sobolev_curv_real
       (2 + 3 * C + 2 * C ^ 2) * (nLap ^ 2 + nT ^ 2) := by
   have hgrad_sq_le : nGrad ^ 2 ≤ (nLap ^ 2 + nT ^ 2) / 2 := by
     have hy : nLap * nT ≤ (nLap ^ 2 + nT ^ 2) / 2 := by
-      nlinarith [sq_nonneg (nLap - nT)]
-    linarith
+      nlinarith only [sq_nonneg (nLap - nT)]
+    exact le_trans horder hy
   have hyoung_hess :
       C * nHess * nGrad ≤ nHess ^ 2 / 2 + C ^ 2 * nGrad ^ 2 / 2 := by
-    nlinarith [sq_nonneg (nHess - C * nGrad)]
+    nlinarith only [sq_nonneg (nHess - C * nGrad)]
   have hyoung_TG : nT * nGrad ≤ (nT ^ 2 + nGrad ^ 2) / 2 := by
-    nlinarith [sq_nonneg (nT - nGrad)]
+    nlinarith only [sq_nonneg (nT - nGrad)]
   have hstep2 :
       nHess ^ 2 ≤ nLap ^ 2 + nHess ^ 2 / 2 +
         C * (nT * nGrad) + C * nGrad ^ 2 + C ^ 2 * nGrad ^ 2 / 2 := by
     have hexpand : C * (nT + nGrad + nHess) * nGrad =
         C * (nT * nGrad) + C * nGrad ^ 2 + C * nHess * nGrad := by ring
     rw [hexpand] at hstep
-    linarith
+    linarith only [hstep, hyoung_hess]
   have hstep3 :
       nHess ^ 2 ≤ 2 * nLap ^ 2 + 2 * C * (nT * nGrad)
         + 2 * C * nGrad ^ 2 + C ^ 2 * nGrad ^ 2 := by
-    linarith
+    linarith only [hstep2]
   have hTG_bound : nT * nGrad ≤ nLap ^ 2 / 4 + 3 * nT ^ 2 / 4 := by
-    linarith
+    linarith only [hyoung_TG, hgrad_sq_le]
   have hgrad_term1 :
       2 * C * nGrad ^ 2 ≤ C * nLap ^ 2 + C * nT ^ 2 := by
-    have h := mul_le_mul_of_nonneg_left hgrad_sq_le hC
-    nlinarith
+    calc
+      2 * C * nGrad ^ 2 ≤ 2 * C * ((nLap ^ 2 + nT ^ 2) / 2) :=
+        mul_le_mul_of_nonneg_left hgrad_sq_le (mul_nonneg (by norm_num) hC)
+      _ = C * nLap ^ 2 + C * nT ^ 2 := by ring
   have hgrad_term2 :
       C ^ 2 * nGrad ^ 2 ≤ C ^ 2 * nLap ^ 2 / 2 + C ^ 2 * nT ^ 2 / 2 := by
     calc
@@ -72,15 +74,19 @@ private lemma second_order_garding_sobolev_curv_real
       _ = C ^ 2 * nLap ^ 2 / 2 + C ^ 2 * nT ^ 2 / 2 := by ring
   have hTG_term :
       2 * C * (nT * nGrad) ≤ C * nLap ^ 2 / 2 + 3 * C * nT ^ 2 / 2 := by
-    have h := mul_le_mul_of_nonneg_left hTG_bound hC
-    nlinarith
+    calc
+      2 * C * (nT * nGrad) ≤ 2 * C * (nLap ^ 2 / 4 + 3 * nT ^ 2 / 4) :=
+        mul_le_mul_of_nonneg_left hTG_bound (mul_nonneg (by norm_num) hC)
+      _ = C * nLap ^ 2 / 2 + 3 * C * nT ^ 2 / 2 := by ring
   have hslack_lap :
       0 ≤ 3 * C * nLap ^ 2 / 2 + 3 * C ^ 2 * nLap ^ 2 / 2 := by
     positivity
   have hslack_T :
       0 ≤ C * nT ^ 2 / 2 + 3 * C ^ 2 * nT ^ 2 / 2 := by
     positivity
-  nlinarith [sq_nonneg nT]
+  ring_nf at hstep3 hgrad_term1 hgrad_term2 hTG_term hslack_lap hslack_T ⊢
+  linarith only [hstep3, hgrad_term1, hgrad_term2, hTG_term, hslack_lap, hslack_T,
+    sq_nonneg nT]
 
 
 theorem secondCovGrad_l2NormSq_le_rawConnLap_covariantTensor
@@ -155,7 +161,8 @@ theorem secondCovGrad_l2NormSq_le_rawConnLap_covariantTensor
     rw [hcombined]
     have hprod : nCurv * nGrad ≤ C₀ * (nT + nGrad + nHess) * nGrad :=
       mul_le_mul_of_nonneg_right hcurv' hnGrad_nn
-    linarith [hcross_le, hprod]
+    simpa only [sub_eq_add_neg] using
+      add_le_add (le_refl (nLap ^ 2)) (le_trans hcross_le hprod)
   have horder1 : nGrad ^ 2 ≤ nLap * nT := by
     rw [hnGrad_def, hS_def, hnLap_def, hnT_def]
     exact covGrad_l2NormSq_le_rawConnLap_mul_self (I := I) (M := M) g T

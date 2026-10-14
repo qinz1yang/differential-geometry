@@ -110,14 +110,14 @@ theorem exists_closedChainEZRowsSource_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       ∀ R : ClosedRegisterV4 (earlyDataSharedV4 K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
           ∃ S : ClosedChainEZRowsSource_RGC K R M δ εr Λz, S.chain.x₀ = x₀ := by
-  obtain ⟨T, hv, hTU, -, hNb, hcw, hR⟩ := register_yields_chainEJAZ_RGC K hK A hA Wseq gseq hf hg
-  refine ⟨T, hTU, hv, hNb, hcw, fun R => ?_⟩
-  obtain ⟨-, εr, -, Λz, δc, -, -, ht⟩ := hR R
+  obtain ⟨T, hT⟩ := register_yields_chainEJAZ_RGC K hK A hA Wseq gseq hf hg
+  refine ⟨T, hT.2.1, hT.1, hT.2.2.2.1, hT.2.2.2.2.1, fun R => ?_⟩
+  obtain ⟨εr, -, Λz, δc, -, -, ht⟩ := (hT.2.2.2.2.2 R).2
   refine ⟨εr, δc, Λz, fun m hm => ?_⟩
-  obtain ⟨M, F, -, -, -, -, -, -, hchain⟩ := ht m hm
+  obtain ⟨M, F, hF⟩ := ht m hm
   have : ConnectedSpace (Wseq m).Carrier := (hf m).connected
   refine ⟨M, ⟨M.ψ.symm (Classical.arbitrary (Wseq m).Carrier)⟩, fun x₀ => ?_⟩
-  obtain ⟨C, hC, -⟩ := hchain x₀
-  exact ⟨⟨F, C⟩, hC⟩
+  obtain ⟨C, hC⟩ := hF.2.2.2.2.2.2 x₀
+  exact ⟨⟨F, C⟩, hC.1⟩
 
 end DifferentialGeometry.Geometry.Collapse

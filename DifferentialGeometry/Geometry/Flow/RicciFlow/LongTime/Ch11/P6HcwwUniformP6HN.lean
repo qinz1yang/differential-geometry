@@ -86,9 +86,9 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
   refine ⟨min Cb1 Cb2, lt_min hCb1 hCb2, fun D hD => ?_⟩
   obtain ⟨DW, NW, eW, hrD, heW, hwin⟩ := hM4 (D + 1) (Λ * (L + 1))
   obtain ⟨R1, hR1, m1, hm1, ζ1, δ1, hζ1, -, hδ1, hbr⟩ :=
-    hbridge DW eW eta (by linarith) heW heta NW
+    hbridge DW eW eta (by linarith only [hrD, hD, hΛL]) heW heta NW
   obtain ⟨R2, hR2, m2, hm2, ζ2, δ2, hζ2, -, hδ2, hyc⟩ := hDg D hD
-  refine ⟨max R1 R2, by linarith [le_max_left R1 R2], max m1 m2, hm1.trans (le_max_left _ _),
+  refine ⟨max R1 R2, hR2.trans_le (le_max_right _ _), max m1 m2, hm1.trans (le_max_left _ _),
     min ζ1 ζ2, min δ1 δ2, lt_min hζ1 hζ2, lt_min hδ1 hδ2, ?_⟩
   intro H p T₀ records hcan hrad hord hacc pF recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ
     hHI hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
@@ -99,7 +99,7 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
     hbirth.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
   have hbirth2 : qcan ≤ Cb2 * q :=
     hbirth.trans (mul_le_mul_of_nonneg_right (min_le_right _ _) hq.le)
-  have hxW : ‖x.val‖ < DW + 1 := by linarith
+  have hxW : ‖x.val‖ < DW + 1 := by linarith only [hxD, hrD, hΛL]
   obtain ⟨G, L', hG, -, hL, -, -, -, -, -, -, -, z, hzx, hy, Ξ, hΞs, -, hΞmark, hΞ, gflow, S,
       -, hS2, -, -, hS5, -, -, Q, -, hclose⟩ :=
     hbr H records hcan ((le_max_left _ _).trans hrad) ((le_max_left _ _).trans hord)
@@ -114,7 +114,7 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
   set T := q * (t - H.time j.succ) with hTdef
   have hjt : H.time j.succ < t := hba.trans_lt hkt
-  have hT0 : 0 ≤ T := mul_nonneg hq.le (by linarith)
+  have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr hjt.le)
   have hTθ : T ≤ θcap := by
     have h1 := mul_le_mul_of_nonneg_left hage hq.le
     rwa [mul_comm θcap, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
@@ -124,7 +124,7 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
   have hST := H.capWindow_flow_metric_eq Gk hl hΞ hq hG hL hS2 hS5 T hTmem
-    (by rw [htT]; linarith)
+    (by rw [htT]; linarith only [hkt, hts])
   rw [htT] at hST
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
@@ -138,7 +138,8 @@ theorem capWindow_trace_spatialWitness_theta_P6HN {ε : ℝ} (hε : 0 < ε) (hε
         metricScalarAt (S.base.metric T) y' := fun y' =>
     hlower Q _ _ T hTΘ y' fun i hi => (hclT.2 i hi y').le
   have hz : ‖z.val‖ < D + 1 := by rw [hzx]; exact hxD
-  have hzr : ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) < DW + 1 := by linarith
+  have hzr : ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) < DW + 1 := by
+    linarith only [hz, hrD]
   obtain ⟨hcpt, -⟩ := hplace DW L z hL0 hzr Q T hTΘ (S.base.metric T) (fun y' v => (hlow' y').1 v)
   have hCgC2 : Cg ≤ C2 := (le_max_right _ _).trans hC2
   have hCwC2 : Cw ≤ C2 := (le_max_left _ _).trans hC2

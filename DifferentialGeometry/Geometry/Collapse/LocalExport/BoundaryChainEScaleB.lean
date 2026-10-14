@@ -629,18 +629,24 @@ theorem scale_edp01_BAUGD :
     refine ⟨?_, ?_, hder, hpos⟩
     · rw [hs]; exact hφd.comp_mdifferentiableAt hF
     · have : 80 / 3 * Λ * S.rho p ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * S.rho p := by
-        nlinarith
-      linarith
+        have hC : (80 / 3 : ℝ) ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) :=
+          (by norm_num : (80 / 3 : ℝ) ≤ 100).trans h100
+        simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hC hΛρ
+      exact hval.trans this
   · obtain ⟨hφd, hval, hder⟩ := C.scale_edp01_off_BAUGD hy
     refine ⟨?_, ?_, fun v => ?_, hpos⟩
     · rw [hs]; exact hφd.comp_mdifferentiableAt hF
     · rw [hval, sub_self, abs_zero]
-      nlinarith
+      have hC : 0 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) :=
+        (by norm_num : (0 : ℝ) ≤ 100).trans h100
+      exact mul_nonneg (mul_nonneg hC hΛ) hρ.le
     · have hG := Real.sqrt_nonneg (g.inner p v v)
       have := mul_nonneg hΛ hG
       have h2 : Λ * Real.sqrt (g.inner p v v) ≤
           100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Real.sqrt (g.inner p v v) := by
-        nlinarith
+        have hC : (1 : ℝ) ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) :=
+          (by norm_num : (1 : ℝ) ≤ 100).trans h100
+        simpa only [one_mul, mul_assoc] using mul_le_mul_of_nonneg_right hC this
       exact (hder v).trans h2
 
 end BoundaryGaf02ChainE

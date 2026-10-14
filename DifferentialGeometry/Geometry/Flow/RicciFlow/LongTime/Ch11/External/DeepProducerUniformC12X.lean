@@ -137,7 +137,7 @@ private theorem exists_subsequence_selected_neck_append_backwardDeep_C12X
       hphi hpinch hpinchFinal hcap center precision order d w Jbig hJbig hzero hmark hδ hδ1 k
   let N := fun i => ((O (ind i)).monoDelta (hprec i) hδ1).lowerOrder (hord i)
   have hjetsD := eventually_exists_neck_time_difference_jets_on_Icc_of_spatial_convergence
-    hδ (show -(3 / 2 : ℝ) < -θ by linarith) (show -θ < (0 : ℝ) by linarith) k
+    hδ (neg_lt_neg hθ') (neg_lt_zero.mpr (zero_lt_one.trans hθ)) k
     (fun i => S (rho i)) (fun i => hS (rho i))
     (show Icc (-(3 / 2 : ℝ)) 0 ⊆ (RealTimeInterval.closed (-2) 0 (by norm_num)).carrier from
       Icc_subset_Icc (by norm_num) le_rfl)
@@ -156,12 +156,12 @@ private theorem exists_subsequence_selected_neck_append_backwardDeep_C12X
     have hscale : (N (rho i)).scale = (O (ind (rho i))).scale := rfl
     rw [hscale, div_eq_mul_inv]
     apply sub_le_sub_left
-    exact mul_le_mul_of_nonneg_right (by linarith)
+    exact mul_le_mul_of_nonneg_right (hθ'.le.trans (by norm_num : (3 / 2 : ℝ) ≤ 2))
       (inv_nonneg.mpr (O (ind (rho i))).scale_pos.le)
   obtain ⟨N', hN', D, _⟩ := NormalizedNeck.exists_incomingBackwardNeckDeep_appendEvent_C12X
     (H (ind (rho i))) (first (rho i)) (hle (rho i)) (E (ind (rho i))) (hinit (ind (rho i)))
     (N (rho i)) (K (rho i)) (Phi (rho i)) (hPhi (rho i)) (hmap (rho i)) (gflow (rho i))
-    hθ (show θ < 2 by linarith) (S (rho i)) (hS (rho i)) (hterminal (rho i))
+    hθ (hθ'.trans (by norm_num : (3 / 2 : ℝ) < 2)) (S (rho i)) (hS (rho i)) (hterminal (rho i))
     (fun t _ => hmetric (rho i) t) (hslabs (rho i)) (hlast (rho i)) hclock Z hZ
     ⟨eta', heta', hclose⟩ Zd hZd ⟨etaD, hetaD, hcloseD⟩
   exact ⟨N', hN', ⟨D⟩⟩

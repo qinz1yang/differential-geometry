@@ -74,10 +74,10 @@ theorem chartLeibnizRemainder_eq_firstDerivOnly
     chartInvGramPrincipalSum
   have hproj_lin_smul (c : ℝ) (v : TensorRSSpace r s I b) :
       proj (c • v) = c * proj v := by
-    simp [hproj_def]
+    simpa only [smul_eq_mul] using proj.map_smul c v
   have hproj_lin_add (v w : TensorRSSpace r s I b) :
       proj (v + w) = proj v + proj w := by
-    simp [hproj_def]
+    exact map_add proj v w
   have hInner_rewrite (i l : Fin (Module.finrank ℝ E)) :
       proj ((cov_RS).toFun
             (covApply cov_RS
@@ -183,13 +183,11 @@ theorem chartLeibnizRemainder_eq_firstDerivOnly
       · rw [Finset.mul_sum]
         refine Finset.sum_congr rfl ?_
         intro k _
-        simp only [hZ₁_def]
-        ring
+        exact (mul_assoc _ _ _).symm
       · rw [Finset.mul_sum]
         refine Finset.sum_congr rfl ?_
         intro k _
-        simp only [hZ₂_def]
-        ring
+        exact (mul_assoc _ _ _).symm
     have hOuter :
         ∑ i : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
@@ -225,7 +223,7 @@ theorem chartLeibnizRemainder_eq_firstDerivOnly
     rw [← h]
     refine Finset.sum_congr rfl ?_
     intro i _
-    ring
+    exact mul_comm _ _
   have hPrincipal_collapse :
       (∑ i : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
@@ -254,7 +252,7 @@ theorem chartLeibnizRemainder_eq_firstDerivOnly
                   (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)
                   (fun z : M => T₀.toSection z)) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)) := by
-      simp only [hZ₁_def]
+      rfl
     rw [show (∑ i : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
             ∑ k : Fin (Module.finrank ℝ E), Z₁ i l k) =
@@ -309,8 +307,7 @@ theorem chartLeibnizRemainder_eq_firstDerivOnly
       rw [Finset.sum_mul]
     rw [hFactor]
     rw [hOrtho]
-    simp only [hproj_def, htriv_def, hcov_RS_def, ContinuousLinearMap.coe_comp,
-      Function.comp_apply]
+    rfl
   have hCross_collapse :
       (∑ i : Fin (Module.finrank ℝ E),
           ∑ l : Fin (Module.finrank ℝ E),
@@ -332,14 +329,7 @@ theorem chartLeibnizRemainder_eq_firstDerivOnly
                       (LeviCivita (I := I) g))
                       (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)
                       (fun z : M => T₀.toSection z) b)) := by
-    refine Finset.sum_congr rfl ?_
-    intro i _
-    refine Finset.sum_congr rfl ?_
-    intro l _
-    refine Finset.sum_congr rfl ?_
-    intro k _
-    simp only [hZ₂_def, hproj_def, htriv_def, hcov_RS_def,
-      ContinuousLinearMap.coe_comp, Function.comp_apply]
+    rfl
   change (∑ i : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i l b *
@@ -384,41 +374,11 @@ theorem chartLeibnizRemainder_eq_firstDerivOnly
                       (fun z : M => T₀.toSection z)) b
                     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))) =
         (∑ i, ∑ l, ∑ k, Z₁ i l k) + (∑ i, ∑ l, ∑ k, Z₂ i l k) := by
-    have hRewrite :
-        (∑ i : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M)
-                g α i l b *
-                tensorChartComponentProjection (E := E) r s Idx Jdx
-                  ((trivializationAt (TensorRSModel r s ℝ E)
-                      (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt
-                    ℝ b
-                    ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                        (LeviCivita (I := I) g)).toFun
-                      (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                        (LeviCivita (I := I) g))
-                        (chartFrameNormGlobalSmooth (I := I) (M := M)
-                          g α i).toFun
-                        (fun z : M => T₀.toSection z)) b
-                      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))) =
-          (∑ i : Fin (Module.finrank ℝ E),
-            ∑ l : Fin (Module.finrank ℝ E),
-              chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M)
-                g α i l b *
-                proj ((cov_RS).toFun
-                    (covApply cov_RS
-                      (chartFrameNormGlobalSmooth (I := I) (M := M)
-                        g α i).toFun
-                      (fun z : M => T₀.toSection z)) b
-                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) := by
-      simp only [hproj_def, htriv_def, hcov_RS_def, ContinuousLinearMap.coe_comp,
-        Function.comp_apply]
-    rw [hRewrite]
     exact hFrameDS_eq
   rw [hFrameDS_eq']
   rw [← hPrincipal_collapse]
   rw [← hCross_collapse]
-  ring
+  exact add_sub_cancel_left _ _
 
 end Elliptic
 end Analysis

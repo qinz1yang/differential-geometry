@@ -163,21 +163,21 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
   have hΔ0 : 0 < Δ := by positivity
   set T' : ℝ := max (Tstar - Δ / 2) (Tstar / 2) with hT'
   have hT'0 : 0 < T' := lt_max_of_lt_right (half_pos hT)
-  have hT'lt : T' < Tstar := max_lt (by linarith) (by linarith)
+  have hT'lt : T' < Tstar := max_lt (by linarith only [hΔ0]) (by linarith only [hT])
   have hTgΔ : Tg = Tstar + Δ / 4 := by
     rw [hTg, hΔ]
     field_simp
     ring
   have hgap : Tg - T' ≤ 3 * Δ / 4 := by
-    have := le_max_left (Tstar - Δ / 2) (Tstar / 2)
-    linarith
+    have hlower := le_max_left (Tstar - Δ / 2) (Tstar / 2)
+    linarith only [hTgΔ, hT', hlower]
   have hTg0 : 0 < Tg := by positivity
   have hCΔ : 4 * (Ctime : ℝ) * (M + 1) * Δ ≤ 1 / 2 := by
     rw [hΔ]
     rw [show 4 * (Ctime : ℝ) * (M + 1) * (1 / (8 * ((Ctime : ℝ) + 1) * (M + 1))) =
       (Ctime : ℝ) / (2 * ((Ctime : ℝ) + 1)) by field_simp; ring]
     rw [div_le_iff₀ (by positivity)]
-    linarith
+    linarith only [hC0]
   obtain ⟨K₁, hK₁, hev1⟩ := hext T' hT'0 hT'lt A hA
   have hev2 := hanc T' hT'0 hT'lt A hA
   obtain ⟨K₀, hK₀, hev3⟩ :=
@@ -193,7 +193,7 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
   have hR := hRpos n
   have hut0 : 0 ≤ (t n : ℝ) - Tg / R n := by
     rw [sub_nonneg, div_le_iff₀ hR]
-    linarith
+    linarith only [h4]
   let uu : Icc (0 : ℝ) (H n).toHistory.horizon :=
     ⟨(t n : ℝ) - Tg / R n, hut0,
       (sub_le_self _ (div_pos hTg0 hR).le).trans (t n).2.2⟩
@@ -238,7 +238,7 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
       have hw : (t n : ℝ) - Tg / R n ≤ (w : ℝ) := huw
       have ha' : (a : ℝ) = (t n : ℝ) - T' / R n := ha
       calc (a : ℝ) - w ≤ ((t n : ℝ) - T' / R n) - ((t n : ℝ) - Tg / R n) := by
-            rw [ha']; linarith
+            rw [ha']; exact sub_le_sub_left hw _
         _ = (Tg - T') / R n := by ring
     have htime : (Ctime : ℝ) * (2 * (M + 1) * R n) * ((a : ℝ) - w) ≤ 1 / 2 := by
       have e1 : (Ctime : ℝ) * (2 * (M + 1) * R n) * ((Tg - T') / R n) =
@@ -254,7 +254,7 @@ theorem depthExtendable_add_of_windowAnchorBound_at_birth
               2 * (Ctime : ℝ) * (M + 1) * (2 * Δ) :=
             mul_le_mul_of_nonneg_left (by linarith) (by positivity)
           _ = 4 * (Ctime : ℝ) * (M + 1) * Δ := by ring
-      linarith
+      exact (e2.trans_eq e1).trans (e3.trans hCΔ)
     have hstep := (H n).scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
       (Ctime := Ctime) (qcan := q n) (M := 2 * (M + 1) * R n)
       hwa hat' B (hder n) hd.1 hd.2 (by positivity)

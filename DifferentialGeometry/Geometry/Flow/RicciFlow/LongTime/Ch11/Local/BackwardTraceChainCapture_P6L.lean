@@ -413,9 +413,9 @@ theorem capWindowPoint_of_chain_point_without_trace_P6L {p : CutoffParameters}
         subst this
         exact hcurrent y)
       (fun _ _ h => absurd h hne) hM hqcan hspace htime hDstar hDmodel hwin
-  refine ⟨j, hl, A, b, x, hx, by linarith, ?_⟩
+  refine ⟨j, hl, A, b, x, hx, hxn.trans (lt_add_of_pos_right Dcap zero_lt_one), ?_⟩
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
-  linarith
+  simpa only [mul_comm] using hage.trans hθ
 
 /-- **`_P6L`**：原
 `RetainedCoreHistory.capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last`
@@ -482,9 +482,9 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_P6L
       pc δ hδ hchain z hz hzt U hchainU hslabs
       (fun j _ hj => absurd (hj.trans hlastA) (Fin.castSucc_ne_last j))
       (fun _ y _ => hfinal y) hM hqcan hspace htime hDstar hDmodel hwin
-  refine ⟨j, hl, A, b, x, hx, by linarith, ?_⟩
+  refine ⟨j, hl, A, b, x, hx, hxn.trans (lt_add_of_pos_right Dcap zero_lt_one), ?_⟩
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
-  linarith
+  simpa only [mul_comm] using hage.trans hθ
 
 /-- consumer：原 `BTCC:358`（carrier 全局 `EventSlabsDerivative` / `DerivativeBoundBefore`）由 `_P6L` 版
 取 `U = univ` 推出（全局界在 trace 点 / 端点处特化）。 -/

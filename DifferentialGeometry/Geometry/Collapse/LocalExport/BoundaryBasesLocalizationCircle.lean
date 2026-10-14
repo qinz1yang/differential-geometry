@@ -88,7 +88,7 @@ theorem final_err_le_BBP (m : S.MarkerIdx_BAUGC) {p : W.Carrier}
   have h2 : c 2 * (5 / 4 * S.rho (S.markerCentre_BAUGC m)) ≤
       1 / 512 * (5 / 4 * S.rho (S.markerCentre_BAUGC m)) :=
     mul_le_mul_of_nonneg_right C.c_two_le_BBP (by positivity)
-  linarith
+  linarith only [h, h1, h2, hρm]
 
 include C in
 /-- **A large final marker forces a positive marker cutoff** (retained marker `(AM0)`):
@@ -104,7 +104,7 @@ theorem final_marker_pos_BBP (m : S.MarkerIdx_BAUGC) {p : W.Carrier}
   have hρ := S.rho_pos (S.markerCentre_BAUGC m).val
   have hv : S.markerCLM_BAUGC m (C.toChain.E p) ≤ S.rho (S.markerCentre_BAUGC m) / 32 :=
     (le_abs_self _).trans ham
-  linarith
+  linarith only [h, hv, hρ]
 
 include C in
 /-- **Circle: whole-preimage localization** of the final map: `f₀(p)` in the ratio piece of chart
@@ -134,7 +134,7 @@ theorem circle_final_loc_BBP (j : S.CircleIdx_BAUGD) {p : W.Carrier}
       BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   obtain ⟨-, ha⟩ := loc_of_piece_BBP hR le_rfl (S.norm_circleKappa_le_BBP j) hv1 herr hzv hzk hp
-  refine ⟨q, rfl, ?_, by linarith⟩
+  refine ⟨q, rfl, ?_, by linarith only [ha]⟩
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -171,7 +171,7 @@ theorem circle_orig_piece_BBP (j : S.CircleIdx_BAUGD) {q : W.pieceInterior ⊤}
     stageProj_zero_BBP S (C.toChain.E q.val)
   rw [hE]
   exact piece_of_orig_BBP hR le_rfl (S.norm_circleKappa_le_BBP j) hv1 herr hzv hzk
-    (by linarith)
+    (by linarith only [hη])
 
 end BoundaryGaf02ChainE
 

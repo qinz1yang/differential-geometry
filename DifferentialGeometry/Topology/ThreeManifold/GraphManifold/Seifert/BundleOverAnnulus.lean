@@ -1235,10 +1235,11 @@ theorem exists_product_portCollars (hs : s₁ < s₂)
           col₂ (ψ p.1, p.2) = ((Φ.symm (β₂ (p.1.1, p.2), p.1.2) : U) : C.Carrier) := by
   obtain ⟨Φ, hΦ, ψ, hψ, h₁, h₂⟩ := P.exists_product_ports hs β₁ β₂ hβ₁ hβ₂ e he hangle
   refine ⟨Φ, hΦ, ψ, hψ, fun p hp => ?_, fun p hp => ?_⟩
-  · rw [hcol₁ p hp, h₁]
-  · rw [hcol₂ (ψ p.1, p.2) hp, h₂]
-    exact congrArg (fun a => ((P.outerChart.symm (⟨β₂ (a, p.2), (hβ₂ (a, p.2)).1⟩,
-      (ψ p.1).2)).val : C.Carrier)) (hψ p.1)
+  · exact (hcol₁ p hp).trans (congrArg (fun x : U => (x : C.Carrier)) (h₁ p).symm)
+  · exact (hcol₂ (ψ p.1, p.2) hp).trans
+      ((congrArg (fun a => ((P.outerChart.symm (⟨β₂ (a, p.2), (hβ₂ (a, p.2)).1⟩,
+        (ψ p.1).2)).val : C.Carrier)) (hψ p.1)).trans
+        (congrArg (fun x : U => (x : C.Carrier)) (h₂ p).symm))
 
 end Atlas
 

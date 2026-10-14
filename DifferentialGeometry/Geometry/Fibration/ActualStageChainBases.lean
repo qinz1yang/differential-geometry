@@ -352,18 +352,19 @@ theorem theta_contDiffAt_markedBase_BAS (C : Gaf02Chain P.toLocalChartPackets Kj
 theorem circleBasesSpec_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) :
     Gaf02CircleBasesSpec_BAS C (fun j => Classical.choose (C.cgp07_circle_BAS R j).2.2) where
-  patch j := ⟨(C.cgp07_circle_BAS R j).1,
-    (Classical.choose_spec (C.cgp07_circle_BAS R j).2.2).1,
-    (Classical.choose_spec (C.cgp07_circle_BAS R j).2.2).2.1,
-    (Classical.choose_spec (C.cgp07_circle_BAS R j).2.2).2.2.1⟩
+  patch j := by
+    have h := C.cgp07_circle_BAS R j
+    have hc := Classical.choose_spec h.2.2
+    exact ⟨h.1, hc.1, hc.2.1, hc.2.2.1⟩
   exhaust j := (C.cgp07_circle_BAS R j).2.1
   proper j := (C.cgp07_circle_BAS R j).2.2.elim fun _ h => h.2.2.2
-  base_chart j := embedded_piece_of_chart_BAS (C.slot 0).zeroSet _ _ (ρ j.1) 1 (C.Θ_BAS 0)
-    _ (C.finalBase_BAS 0) (Classical.choose_spec (C.cgp07_circle_BAS R j).2.2).1
-    (C.cgp07_circle_BAS R j).1 (Classical.choose_spec (C.cgp07_circle_BAS R j).2.2).2.1
-    (Classical.choose_spec (C.cgp07_circle_BAS R j).2.2).2.2.1
-    (C.theta_contDiffAt_circlePatch_BAS R j) (fun w _ => (C.theta_retains_circle_BAS j w).1)
-    (C.finalBase_inter_circle_BAS j)
+  base_chart j := by
+    have h := C.cgp07_circle_BAS R j
+    have hc := Classical.choose_spec h.2.2
+    exact embedded_piece_of_chart_BAS (C.slot 0).zeroSet _ _ (ρ j.1) 1
+      (C.Θ_BAS 0) _ (C.finalBase_BAS 0) hc.1 h.1 hc.2.1 hc.2.2.1
+      (C.theta_contDiffAt_circlePatch_BAS R j) (fun w _ => (C.theta_retains_circle_BAS j w).1)
+      (C.finalBase_inter_circle_BAS j)
   cover := C.finalBase_circle_cover_BAS
   stage_submersion j _ hp hη := C.stage_submersion_circle_BAS R j hp hη
   submersion j _ hp hη := C.final_submersion_circle_BAS R j hp hη
@@ -378,18 +379,19 @@ def circleBases_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
 theorem edgeBasesSpec_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) :
     Gaf02EdgeBasesSpec_BAS C (fun j => Classical.choose (C.cgp07_edge_BAS R j).2.2) where
-  patch j := ⟨(C.cgp07_edge_BAS R j).1,
-    (Classical.choose_spec (C.cgp07_edge_BAS R j).2.2).1,
-    (Classical.choose_spec (C.cgp07_edge_BAS R j).2.2).2.1,
-    (Classical.choose_spec (C.cgp07_edge_BAS R j).2.2).2.2.1⟩
+  patch j := by
+    have h := C.cgp07_edge_BAS R j
+    have hc := Classical.choose_spec h.2.2
+    exact ⟨h.1, hc.1, hc.2.1, hc.2.2.1⟩
   exhaust j := (C.cgp07_edge_BAS R j).2.1
   proper j := (C.cgp07_edge_BAS R j).2.2.elim fun _ h => h.2.2.2
-  base_chart j := embedded_piece_of_chart_BAS (C.slot 1).zeroSet _ _ (ρ j.1) Δ (C.Θ_BAS 1)
-    _ (C.finalBase_BAS 1) (Classical.choose_spec (C.cgp07_edge_BAS R j).2.2).1
-    (C.cgp07_edge_BAS R j).1 (Classical.choose_spec (C.cgp07_edge_BAS R j).2.2).2.1
-    (Classical.choose_spec (C.cgp07_edge_BAS R j).2.2).2.2.1
-    (C.theta_contDiffAt_edgePatch_BAS R j) (fun w _ => (C.theta_retains_edgeAxis_BAS j w).1)
-    (C.finalBase_inter_edge_BAS j)
+  base_chart j := by
+    have h := C.cgp07_edge_BAS R j
+    have hc := Classical.choose_spec h.2.2
+    exact embedded_piece_of_chart_BAS (C.slot 1).zeroSet _ _ (ρ j.1) Δ
+      (C.Θ_BAS 1) _ (C.finalBase_BAS 1) hc.1 h.1 hc.2.1 hc.2.2.1
+      (C.theta_contDiffAt_edgePatch_BAS R j) (fun w _ => (C.theta_retains_edgeAxis_BAS j w).1)
+      (C.finalBase_inter_edge_BAS j)
   cover := C.finalBase_edge_cover_BAS
   stage_submersion j _ hp hη ht := C.stage_submersion_edge_BAS R j hp hη ht
   submersion j _ hp hη ht := C.final_submersion_edge_BAS R j hp hη ht
@@ -404,17 +406,19 @@ def edgeBases_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
 theorem slimBasesSpec_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) :
     Gaf02SlimBasesSpec_BAS C (fun j => Classical.choose (C.cgp07_slim_BAS R j).2.2) where
-  patch j := ⟨(C.cgp07_slim_BAS R j).1,
-    (Classical.choose_spec (C.cgp07_slim_BAS R j).2.2).1,
-    (Classical.choose_spec (C.cgp07_slim_BAS R j).2.2).2.1,
-    (Classical.choose_spec (C.cgp07_slim_BAS R j).2.2).2.2.1⟩
+  patch j := by
+    have h := C.cgp07_slim_BAS R j
+    have hc := Classical.choose_spec h.2.2
+    exact ⟨h.1, hc.1, hc.2.1, hc.2.2.1⟩
   exhaust j := (C.cgp07_slim_BAS R j).2.1
   proper j := (C.cgp07_slim_BAS R j).2.2.elim fun _ h => h.2.2.2
-  base_chart j := embedded_piece_of_chart_BAS (C.slot 2).zeroSet _ _ (ρ j.1) (10 ^ 5 * Δ)
-    (C.Θ_BAS 2) _ (C.finalBase_BAS 2) (Classical.choose_spec (C.cgp07_slim_BAS R j).2.2).1
-    (C.cgp07_slim_BAS R j).1 (Classical.choose_spec (C.cgp07_slim_BAS R j).2.2).2.1
-    (Classical.choose_spec (C.cgp07_slim_BAS R j).2.2).2.2.1 (fun _ _ => contDiffAt_id)
-    (fun _ _ => rfl) (C.finalBase_inter_slim_BAS j)
+  base_chart j := by
+    have h := C.cgp07_slim_BAS R j
+    have hc := Classical.choose_spec h.2.2
+    exact embedded_piece_of_chart_BAS (C.slot 2).zeroSet _ _ (ρ j.1) (10 ^ 5 * Δ)
+      (C.Θ_BAS 2) _ (C.finalBase_BAS 2) hc.1 h.1 hc.2.1 hc.2.2.1
+      (fun _ _ => contDiffAt_id) (fun _ _ => rfl)
+      (C.finalBase_inter_slim_BAS j)
   cover := C.finalBase_slim_cover_BAS
   stage_submersion j _ hp hη := C.stage_submersion_slim_BAS R j hp hη
   submersion j _ hp hη := C.final_submersion_slim_BAS R j hp hη

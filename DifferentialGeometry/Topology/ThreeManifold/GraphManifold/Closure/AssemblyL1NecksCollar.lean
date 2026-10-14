@@ -579,21 +579,21 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     have h0 : 0 ≤ σ s := by
       rcases eq_or_lt_of_le hs0 with h | h
       · rw [← h, hσ0]
-      · have := hσmono ⟨le_rfl, by linarith⟩ ⟨hs0, by linarith⟩ h
+      · have := hσmono ⟨le_rfl, by linarith only [ha]⟩ ⟨hs0, hs1.trans hη₁a⟩ h
         rw [hσ0] at this
         exact this.le
     rw [abs_of_nonneg h0] at h1
     exact ⟨h0, lt_of_lt_of_le h1 (min_le_left _ _), lt_of_lt_of_le h1 (min_le_right _ _)⟩
   have hσpos : ∀ s, 0 < s → s < η₁ → 0 < σ s := by
     intro s hs0 hs1
-    have := hσmono ⟨le_rfl, by linarith⟩ ⟨hs0.le, by linarith⟩ hs0
+    have := hσmono ⟨le_rfl, by linarith only [ha]⟩ ⟨hs0.le, hs1.trans hη₁a⟩ hs0
     rwa [hσ0] at this
   /- (4) the handle read `Γ` -/
   let T : ℝ → Icc (0 : ℝ) 1 := fun s => Set.projIcc 0 1 zero_le_one (endCoord b (σ s))
   have hT : ∀ s, 0 ≤ s → s < η₁ → (T s : ℝ) = endCoord b (σ s) := by
     intro s hs0 hs1
     have hmem : endCoord b (σ s) ∈ Icc (0 : ℝ) 1 :=
-      endCoord_mem_Icc_of_mem b ⟨(hσsmall s hs0 hs1).1, by linarith [(hσsmall s hs0 hs1).2.2]⟩
+      endCoord_mem_Icc_of_mem b ⟨(hσsmall s hs0 hs1).1, by linarith only [(hσsmall s hs0 hs1).2.2]⟩
     change ((Set.projIcc 0 1 zero_le_one (endCoord b (σ s)) : Icc (0 : ℝ) 1) : ℝ) = _
     rw [Set.projIcc_of_mem _ hmem]
   have hT0 : T 0 = iccEnd b := by
@@ -622,9 +622,9 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
   have hrim : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, 1 - 11 / 128 ≤ ‖q.1‖ → ‖q.1‖ ≤ 61 / 64 →
       0 ≤ q.2 → q.2 < η₁ → χ (κ q) = H.map (diskClamp (handleDiskMap A P q.1), T q.2) := by
     intro q h1 h2 hs0 hs1
-    exact heq (planeUnit q.1) (8 * (‖q.1‖ - 1)) q.2 _ _ (by linarith) (by linarith) hs0
-      (by linarith)
-      (by rw [diskClamp_val (hDM1 q.1 h2), handleDiskMap_eq_rim A hPρ h1 (by linarith)])
+    exact heq (planeUnit q.1) (8 * (‖q.1‖ - 1)) q.2 _ _ (by linarith only [ha, h1]) (by linarith only [h2]) hs0
+      (hs1.trans hη₁a)
+      (by rw [diskClamp_val (hDM1 q.1 h2), handleDiskMap_eq_rim A hPρ h1 (h2.trans (by norm_num))])
       (hT q.2 hs0 hs1)
   have hΓΨ : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, 1 - 11 / 128 ≤ ‖q.1‖ → ‖q.1‖ ≤ 61 / 64 →
       0 ≤ q.2 → q.2 < η₁ → Ψ q = Γ q := by
@@ -640,16 +640,16 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
       κ q ∧ κ q ∈ χ.source := by
     intro q hq
     obtain ⟨h1, h2, h3⟩ := hq
-    have hz : q.1 ≠ 0 := norm_pos_iff.mp (by linarith)
+    have hz : q.1 ≠ 0 := norm_pos_iff.mp (by linarith only [h1])
     refine ⟨?_, hχsrc.mpr ⟨?_, ?_⟩⟩
     · exact ((contMDiffOn_planeUnit.contMDiffAt (isOpen_ne.mem_nhds hz)).comp q
         contDiff_fst.contMDiff.contMDiffAt).prodMk ((contDiffAt_const.mul (((contDiffAt_norm ℝ hz).comp q
           contDiffAt_fst).sub contDiffAt_const)).prodMk contDiffAt_snd).contMDiffAt
     · change |8 * (‖q.1‖ - 1)| < 2
       rw [abs_lt]
-      constructor <;> linarith
+      constructor <;> linarith only [h1, h2]
     · change |q.2| < 2
-      linarith
+      linarith only [h3]
   let UΨ : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := A₀ ∩ (fun q => χ (κ q)) ⁻¹' Bh.target
   have hUΨ : IsOpen UΨ := by
     apply ContinuousOn.isOpen_inter_preimage _ hA₀ Bh.open_target
@@ -670,7 +670,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
       (fun z hz => mem_closedBall_zero_iff.mpr hz.2)
   have hKΨU : ∀ z ∈ KΨ, (z, (0 : ℝ)) ∈ UΨ := by
     intro z hz
-    refine ⟨⟨by linarith [hz.1], by linarith [hz.2], by simp⟩, ?_⟩
+    refine ⟨⟨by linarith only [hz.1], by linarith only [hz.2], by simp⟩, ?_⟩
     change χ (κ (z, 0)) ∈ Bh.target
     rw [hrim (z, 0) hz.1 hz.2 le_rfl hη₁, hT0]
     exact hBt ⟨_, rfl⟩
@@ -696,7 +696,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
           continuous_const).mem_nhds hq0] with q' hq'
         exact collarBlend_of_le (le_of_lt hq')
       exact hΓ.contDiffAt.congr_of_eventuallyEq hev
-    · have hU := hDΨ q hq (by linarith)
+    · have hU := hDΨ q hq (by linarith only [hq0])
       exact hΓ.contDiffAt.add ((contDiff_collarWeight.contDiffAt.comp q contDiffAt_fst).smul
         ((hΨ q hU).sub hΓ.contDiffAt))
   have hGΓ : ∀ q ∈ D, 0 ≤ q.2 → G q = Γ q := by
@@ -704,7 +704,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     have hs1 : q.2 < η₁ := lt_of_le_of_lt (le_abs_self q.2) (hDη₁ q hq)
     by_cases h : ‖q.1‖ ≤ 235 / 256
     · exact collarBlend_of_le h
-    · exact collarBlend_of_eq (hΓΨ q (by linarith) hq.1.le hs0 hs1)
+    · exact collarBlend_of_eq (hΓΨ q (by linarith only [h]) hq.1.le hs0 hs1)
   /- (7) the differential along `s = 0` -/
   have hΓb : ∀ z : EuclideanSpace ℝ (Fin 2), ‖z‖ ≤ 61 / 64 → Bijective (fderiv ℝ Γ (z, 0)) := by
     intro z hz
@@ -728,7 +728,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     have hΓeq : fderiv ℝ Γ (z, 0) = _ := hΓd.fderiv
     rw [hΓeq]
     have hc : (if b then -1 else 1) * deriv σ 0 ≠ 0 :=
-      mul_ne_zero (by cases b <;> norm_num) (hσd 0 ⟨le_rfl, by linarith⟩).ne'
+      mul_ne_zero (by cases b <;> norm_num) (hσd 0 ⟨le_rfl, by linarith only [ha]⟩).ne'
     exact (hGtb _ (hDMR z hz)).comp ((Prod.map_bijective).mpr
       ⟨bijective_fderiv_handleDiskMap A hP hPpos hPmono (hz.trans (by norm_num)),
         bijective_smulRight_one hc⟩)
@@ -777,7 +777,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
       ⟨_, mem_closedBall_zero_iff.mpr hcon, Bh.right_inv hy⟩
     have hTs : (T s : ℝ) ∈ Ioo (0 : ℝ) 1 := by
       rw [hT s hs.1.le hs1]
-      exact endCoord_mem_Ioo_of_mem b ⟨hσpos s hs.1 hs1, by linarith [(hσsmall s hs.1.le hs1).2.2]⟩
+      exact endCoord_mem_Ioo_of_mem b ⟨hσpos s hs.1 hs1, by linarith only [(hσsmall s hs.1.le hs1).2.2]⟩
     rcases hHB _ _ hmem with h | h
     · rw [h] at hTs
       exact lt_irrefl _ hTs.1
@@ -837,7 +837,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
     exact Bh.right_inv hy
   · intro q hq h59
     have hqD := (hCV q hq).1
-    have hU := hDΨ q hqD (by linarith)
+    have hU := hDΨ q hqD (by linarith only [h59])
     have hGq : G q = Ψ q := collarBlend_of_ge h59
     rw [hGq]
     exact Bh.right_inv hU.2

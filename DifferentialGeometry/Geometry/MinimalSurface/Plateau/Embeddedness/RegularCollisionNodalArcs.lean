@@ -168,17 +168,28 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_zero_germ_o
     exact P.continuous.congr fun z => (hrep z).symm
   have hvsmall : ContDiffOn ℝ ∞ v (ball (0 : ℂ) (R / 2)) :=
     hv.mono ((hsmall.trans hRT).trans hTe)
-  refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+  have hnodal :
+      (∀ᶠ z in 𝓝 (0 : ℂ), v z = 0) ∨
+        ∃ ρ : ℝ, 0 < ρ ∧ ball (0 : ℂ) ρ ⊆ ball (0 : ℂ) (R / 2) ∧
+          (∀ z ∈ ball (0 : ℂ) ρ, z ≠ 0 → fderiv ℝ v z ≠ 0) ∧
+          ∃ S : Set ℝ, S.Finite ∧ ∃ Γ : S → ℝ → ℂ,
+            (∀ s, Γ s 0 = 0 ∧ ContDiffOn ℝ ∞ (Γ s) (Ioo (-ρ) ρ) ∧
+              HasDerivAt (Γ s) (Complex.exp (((s : ℝ) : ℂ) * Complex.I)) 0 ∧
+              Set.InjOn (Γ s) (Ico 0 ρ) ∧
+              ∀ r ∈ Ioo (-ρ) ρ, ‖Γ s r‖ = |r| ∧ v (Γ s r) = 0) ∧
+            ∀ z ∈ ball (0 : ℂ) ρ,
+              v z = 0 ↔ z = 0 ∨ ∃ s : S, ∃ r ∈ Ioo 0 ρ, z = Γ s r := by
+    by_cases hgerm : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0
+    · exact Or.inl hgerm
+    · apply Or.inr
+      simpa only [sub_zero] using
+        Analysis.exists_finite_smooth_nodal_arcs_of_analytic_inverse_gauge
+          isOpen_ball (mem_ball_self (half_pos hR)) hvsmall (hP₀.mono hsmall)
+          (hPunit 0 (mem_closedBall_self hR.le))
+          (hanalytic 0 (mem_ball_self (half_pos hR))) hgerm hv0 hDv0
+  exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
     hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
     hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
     hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
     T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
-    hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral, hanalytic, ?_⟩
-  by_cases hgerm : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0
-  · exact Or.inl hgerm
-  · apply Or.inr
-    simpa only [sub_zero] using
-      Analysis.exists_finite_smooth_nodal_arcs_of_analytic_inverse_gauge
-        isOpen_ball (mem_ball_self (half_pos hR)) hvsmall (hP₀.mono hsmall)
-        (hPunit 0 (mem_closedBall_self hR.le))
-        (hanalytic 0 (mem_ball_self (half_pos hR))) hgerm hv0 hDv0
+    hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral, hanalytic, hnodal⟩

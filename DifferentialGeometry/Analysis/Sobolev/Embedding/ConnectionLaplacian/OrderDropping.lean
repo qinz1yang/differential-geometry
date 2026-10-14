@@ -1928,57 +1928,19 @@ theorem exists_rawConnLapSmooth_tensorPouSobolevHsNorm_le
   obtain ⟨C, hC_nn, hC⟩ :=
     exists_rawConnLapSmooth_tensorPouSobolevHsNorm_le_perChart (I := I) (M := M) g r s k
   refine ⟨Real.sqrt C, Real.sqrt_nonneg _, fun T => ?_⟩
+  have hsqrt (a b : ℝ≥0∞) (hab : a ≤ ENNReal.ofReal C * b) :
+      a ^ (1 / 2 : ℝ) ≤ ENNReal.ofReal (Real.sqrt C) * b ^ (1 / 2 : ℝ) := by
+    calc a ^ (1 / 2 : ℝ)
+        ≤ (ENNReal.ofReal C * b) ^ (1 / 2 : ℝ) :=
+          ENNReal.rpow_le_rpow hab (by norm_num)
+      _ = ENNReal.ofReal (Real.sqrt C) * b ^ (1 / 2 : ℝ) := by
+          rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 1 / 2),
+            ENNReal.ofReal_rpow_of_nonneg hC_nn (by norm_num : (0 : ℝ) ≤ 1 / 2),
+            ← Real.sqrt_eq_rpow]
   rw [tensorPouSobolevHsNorm_eq, tensorPouSobolevHsNorm_eq]
-  set lhsInner : M → ℝ≥0∞ := fun α =>
-    ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)),
-      ∑ j ∈ Finset.range (2 * k + 1),
-        ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                |(iteratedFDeriv ℝ j
-                      (tensorChartComponentRaw (I := I) (M := M) g r s
-                          (rawTensorConnLapSmooth (I := I) g r s T) α IJ.1 IJ.2
-                        ∘ (extChartAt I α).symm
-                        ∘ (toEuclidean (E := E)).symm)
-                      y)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
-            ∂(volume : Measure EuclN) with hlhsInner_def
-  set rhsInner : M → ℝ≥0∞ := fun α =>
-    ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)),
-      ∑ j ∈ Finset.range (2 * (k + 1) + 1),
-        ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                |(iteratedFDeriv ℝ j
-                      (tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
-                        ∘ (extChartAt I α).symm
-                        ∘ (toEuclidean (E := E)).symm)
-                      y)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
-            ∂(volume : Measure EuclN) with hrhsInner_def
-  have h_main : (∑' α : M, lhsInner α) ≤ ENNReal.ofReal C * ∑' α : M, rhsInner α := by
-    rw [← ENNReal.tsum_mul_left]
-    refine ENNReal.tsum_le_tsum (fun α => ?_)
-    rw [hlhsInner_def, hrhsInner_def]
-    exact hC T α
-  have h_rpow : (∑' α : M, lhsInner α) ^ (1 / 2 : ℝ) ≤
-      (ENNReal.ofReal C * ∑' α : M, rhsInner α) ^ (1 / 2 : ℝ) :=
-    ENNReal.rpow_le_rpow h_main (by norm_num)
-  calc (∑' α : M, lhsInner α) ^ (1 / 2 : ℝ)
-      ≤ (ENNReal.ofReal C * ∑' α : M, rhsInner α) ^ (1 / 2 : ℝ) := h_rpow
-    _ = ENNReal.ofReal (Real.sqrt C) * (∑' α : M, rhsInner α) ^ (1 / 2 : ℝ) := by
-        rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num : (0 : ℝ) ≤ 1 / 2)]
-        congr 1
-        rw [ENNReal.ofReal_rpow_of_nonneg hC_nn (by norm_num : (0 : ℝ) ≤ 1 / 2),
-          ← Real.sqrt_eq_rpow]
+  apply hsqrt
+  rw [← ENNReal.tsum_mul_left]
+  exact ENNReal.tsum_le_tsum (hC T)
 
 end RawConnLapOrderDrop
 
@@ -2031,7 +1993,7 @@ theorem exists_rawConnLapIter_toHs_le_toHs
       rw [hpeel]
       have hstep := hC1 (rawTensorConnLapIter (I := I) g 0 2 i T)
       have hih := hCi T
-      have hord : k + 1 + i = k + (i + 1) := by ring
+      have hord : k + 1 + i = k + (i + 1) := by omega
       rw [hord] at hih
       refine le_trans hstep ?_
       calc C1 * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g) (r := 0) (s := 2) (k + 1)
@@ -2039,7 +2001,7 @@ theorem exists_rawConnLapIter_toHs_le_toHs
           ≤ C1 * (Ci * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g) (r := 0) (s := 2)
               (k + (i + 1)) T‖) := mul_le_mul_of_nonneg_left hih hC1_nn
         _ = C1 * Ci * ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g) (r := 0) (s := 2)
-              (k + (i + 1)) T‖ := by ring
+              (k + (i + 1)) T‖ := (mul_assoc _ _ _).symm
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem toHs_norm_mono (g : SmoothRiemannianMetric I M) {r s : ℕ} {m n : ℕ} (hmn : m ≤ n)
@@ -2054,7 +2016,7 @@ theorem toHs_norm_mono (g : SmoothRiemannianMetric I M) {r s : ℕ} {m n : ℕ} 
   | zero => simp
   | succ d ihd =>
       refine le_trans ihd ?_
-      have : m + d + 1 = m + (d + 1) := by ring
+      have : m + d + 1 = m + (d + 1) := Nat.add_assoc m d 1
       rw [← this]
       exact tensorPouSobolevHsNorm_le_succ (I := I) (M := M) g (m + d) T
 
@@ -2116,37 +2078,22 @@ theorem rawTensorConnLapSmooth_sub (g : SmoothRiemannianMetric I M) (r s : ℕ)
       = (-1 : ℝ) • rawTensorConnLapSmooth (I := I) g r s T' := by
     refine Integral.L2.SmoothCcTensor.ext ?_
     refine ContMDiffSection.ext (fun x => ?_)
-    have hsmul := tensorConnLaplacian_of_contMDiff_smul (I := I) g r s (-1 : ℝ) T'
+    rw [Integral.L2.SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
+      Pi.smul_apply]
+    exact tensorConnLaplacian_of_contMDiff_smul (I := I) g r s (-1 : ℝ) T'
       (rawConnLap_smooth_witness (I := I) g T')
       (rawConnLap_smooth_witness (I := I) g ((-1 : ℝ) • T')) x
-    have hLHS : (rawTensorConnLapSmooth (I := I) g r s ((-1 : ℝ) • T')).toSection x =
-        (tensorConnLaplacianOfContMDiff (I := I) g r s ((-1 : ℝ) • T')
-          (rawConnLap_smooth_witness (I := I) g ((-1 : ℝ) • T'))).toSection x := rfl
-    have hRHS : (rawTensorConnLapSmooth (I := I) g r s T').toSection x =
-        (tensorConnLaplacianOfContMDiff (I := I) g r s T'
-          (rawConnLap_smooth_witness (I := I) g T')).toSection x := rfl
-    rw [hLHS, Integral.L2.SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
-      Pi.smul_apply, hRHS, hsmul]
   have h_add : rawTensorConnLapSmooth (I := I) g r s (T + (-1 : ℝ) • T')
       = rawTensorConnLapSmooth (I := I) g r s T
         + rawTensorConnLapSmooth (I := I) g r s ((-1 : ℝ) • T') := by
     refine Integral.L2.SmoothCcTensor.ext ?_
     refine ContMDiffSection.ext (fun x => ?_)
-    have hsum := tensorConnLaplacian_of_contMDiff_add (I := I) g r s T ((-1 : ℝ) • T')
+    rw [Integral.L2.SmoothCcTensor.toSection_add, ContMDiffSection.coe_add,
+      Pi.add_apply]
+    exact tensorConnLaplacian_of_contMDiff_add (I := I) g r s T ((-1 : ℝ) • T')
       (rawConnLap_smooth_witness (I := I) g T)
       (rawConnLap_smooth_witness (I := I) g ((-1 : ℝ) • T'))
       (rawConnLap_smooth_witness (I := I) g (T + (-1 : ℝ) • T')) x
-    have hLHS : (rawTensorConnLapSmooth (I := I) g r s (T + (-1 : ℝ) • T')).toSection x =
-        (tensorConnLaplacianOfContMDiff (I := I) g r s (T + (-1 : ℝ) • T')
-          (rawConnLap_smooth_witness (I := I) g (T + (-1 : ℝ) • T'))).toSection x := rfl
-    have hRHS₁ : (rawTensorConnLapSmooth (I := I) g r s T).toSection x =
-        (tensorConnLaplacianOfContMDiff (I := I) g r s T
-          (rawConnLap_smooth_witness (I := I) g T)).toSection x := rfl
-    have hRHS₂ : (rawTensorConnLapSmooth (I := I) g r s ((-1 : ℝ) • T')).toSection x =
-        (tensorConnLaplacianOfContMDiff (I := I) g r s ((-1 : ℝ) • T')
-          (rawConnLap_smooth_witness (I := I) g ((-1 : ℝ) • T'))).toSection x := rfl
-    rw [hLHS, Integral.L2.SmoothCcTensor.toSection_add, ContMDiffSection.coe_add,
-      Pi.add_apply, hRHS₁, hRHS₂, hsum]
   rw [hsub_eq, h_add, h_smul, neg_one_smul, ← sub_eq_add_neg]
 
 end LinearityT2
@@ -2199,7 +2146,7 @@ theorem exists_l2Norm_le_tensorPouSobolevHsNorm_zero
   have h_sq_le : L ^ 2 ≤ C₁ * C₂ * N ^ 2 := by
     calc L ^ 2 ≤ C₁ * S := hS_le
       _ ≤ C₁ * (C₂ * N ^ 2) := mul_le_mul_of_nonneg_left hcomp_le hC₁_nn
-      _ = C₁ * C₂ * N ^ 2 := by ring
+      _ = C₁ * C₂ * N ^ 2 := (mul_assoc _ _ _).symm
   rw [hL_eq]
   calc L = Real.sqrt (L ^ 2) := (Real.sqrt_sq hL_nn).symm
     _ ≤ Real.sqrt (C₁ * C₂ * N ^ 2) := Real.sqrt_le_sqrt h_sq_le

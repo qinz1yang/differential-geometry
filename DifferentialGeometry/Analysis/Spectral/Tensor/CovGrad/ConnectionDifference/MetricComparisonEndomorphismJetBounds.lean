@@ -1291,7 +1291,7 @@ private theorem
                   ((iteratedCovGrad (I := I) g₀ 1 1 k
                     (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
                       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)) := by
-            ring
+            exact mul_assoc _ _ _
     have hStep : (Module.finrank ℝ E : ℝ) ^ (m + 1) * SF0 *
           ((m + 1 : ℝ) * ∑ k ∈ Finset.range (m + 1),
             (4 ^ (m + 1) * (Module.finrank ℝ E : ℝ) ^ k *
@@ -1335,7 +1335,7 @@ private theorem
           (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + ((m - k) + 1)) x _)) ?_
         exact riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + k) x _
       refine le_trans h1 (le_of_eq ?_)
-      ring
+      simp only [mul_assoc]
     refine le_trans hStep (le_of_eq ?_)
     rw [hSdef]
 
@@ -1420,7 +1420,7 @@ theorem invDiff_zero_uniform
     refine le_trans hE0 ?_
     have hrc : 0 ≤ (DifferentialGeometry.Combinatorics.recGridCS A B 0).1 :=
       (DifferentialGeometry.Combinatorics.recGridCS_nonneg A B hA hB 0).1
-    linarith
+    exact le_add_of_nonneg_left hrc
   · have hzero_id : iteratedCovGrad (I := I) g₀ 1 1 (i' + 1)
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₁ g₁)) = 0 := by
@@ -1440,7 +1440,7 @@ theorem invDiff_zero_uniform
         (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
           ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x))
         (fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _) (i' + 1))
-    linarith
+    exact le_add_of_nonneg_right hD₀nn
 
 omit [SigmaCompactSpace M] in
 theorem exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound

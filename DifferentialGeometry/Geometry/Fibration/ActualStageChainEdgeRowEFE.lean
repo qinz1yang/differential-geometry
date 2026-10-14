@@ -173,8 +173,7 @@ theorem mem_closure_neg_of_mfderiv_ne_zero_EFE {EX HX : Type*} [NormedAddCommGro
   refine closure_mono (fun y hy => ?_) h
   change (-f) x < (-f) y at hy
   change f y < 0
-  have : -f x < -f y := hy
-  linarith
+  simpa only [Pi.neg_apply, h0, neg_zero, neg_pos] using hy
 
 /-- **A regular descended defining function, base part** (EDP05, B:7061–7084): `F = hh ∘ π₂E`,
 `z ∈ M₂ ↔ hh(π₂E z) ≥ 0` over `{π₂E ∈ N}`, `F` regular at `x₁` with `hh(π₂E x₁) = 0`. Then the
@@ -215,7 +214,7 @@ theorem edge_regular_face_base_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   have h1 := (hdef w.1 hwN).mp hwM
   have h2 : hh (Ĉ.edgeValB_EFE cc) < 0 := hcc
   rw [← hw, Ĉ.edgeValB_edgeProj_EFE w] at h2
-  linarith
+  exact (not_le_of_gt h2) h1
 
 /-- **A regular descended defining function, fibre part**: with the data of the base part (and the
 nonzero descended differential), every point of the edge source over `f₂ x₁` is a limit of points
@@ -262,7 +261,7 @@ theorem edge_regular_face_fibre_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   have h1 := (hdef y hyN).mp hyM
   rw [← hFeq y] at h1
   have h2 : F y < 0 := hy1
-  linarith
+  exact (not_le_of_gt h2) h1
 
 end Gaf02ChainE
 

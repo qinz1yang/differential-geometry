@@ -212,64 +212,32 @@ variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
 /-- The v3.1 exports of a v2 decomposition are the v2b exports of its v2b projection. -/
 theorem BoundaryGeometricExports74.toV2b_OBD {dec : BoundaryActualDecompositionV2 C}
-    (geom : BoundaryGeometricExports74 C dec) : BoundaryGeometricExports74b C dec.toV2b_OBD where
-  edgeFacesSmooth := geom.edgeFacesSmooth
-  zeroSlim := geom.zeroSlim
-  cusp := geom.cusp
-  cuspProduct := geom.cuspProduct
-  cuspCollar := geom.cuspCollar
-  diskRim := geom.diskRim
-  buffer := geom.buffer
-  frontierM₁ := geom.frontierM₁
-  frontSlim := geom.frontSlim
-  faces := geom.faces
-  pieces := geom.pieces
-  circleCorners := geom.circleCorners
-  partition := geom.partition
-  cuspFace := geom.cuspFace
+    (geom : BoundaryGeometricExports74 C dec) : BoundaryGeometricExports74b C dec.toV2b_OBD :=
+  ⟨geom.edgeFacesSmooth, geom.zeroSlim, geom.cusp, geom.cuspProduct, geom.cuspCollar,
+    geom.diskRim, geom.buffer, geom.frontierM₁, geom.frontSlim, geom.faces, geom.pieces,
+    geom.circleCorners, geom.partition, geom.cuspFace⟩
 
 /-- The v2b exports are the v3.1 exports of the v2 projection (when it exists, `h10`). -/
 theorem BoundaryGeometricExports74b.toV2_OBD {dec : BoundaryActualDecompositionV2b C}
     (h10 : ∀ st, dec.bases.source st ⊆ {p | ENNReal.ofReal 10 < distanceToBoundary W g p})
     (geom : BoundaryGeometricExports74b C dec) :
-    BoundaryGeometricExports74 C (dec.toV2_OBD h10) where
-  edgeFacesSmooth := geom.edgeFacesSmooth
-  zeroSlim := geom.zeroSlim
-  cusp := geom.cusp
-  cuspProduct := geom.cuspProduct
-  cuspCollar := geom.cuspCollar
-  diskRim := geom.diskRim
-  buffer := geom.buffer
-  frontierM₁ := geom.frontierM₁
-  frontSlim := geom.frontSlim
-  faces := geom.faces
-  pieces := geom.pieces
-  circleCorners := geom.circleCorners
-  partition := geom.partition
-  cuspFace := geom.cuspFace
+    BoundaryGeometricExports74 C (dec.toV2_OBD h10) :=
+  ⟨geom.edgeFacesSmooth, geom.zeroSlim, geom.cusp, geom.cuspProduct, geom.cuspCollar,
+    geom.diskRim, geom.buffer, geom.frontierM₁, geom.frontSlim, geom.faces, geom.pieces,
+    geom.circleCorners, geom.partition, geom.cuspFace⟩
 
 /-- The v3.1 rows link of a v2 decomposition is the v2b link of its v2b projection. -/
 theorem BoundaryRowsLink.toV2b_OBD {dec : BoundaryActualDecompositionV2 C}
     {Et : BoundaryTori W S.packet.cusp.count} {Rw : FC39P0.FC39RowsV2 W Et}
-    (L : BoundaryRowsLink C dec Et Rw) : BoundaryRowsLink74b C dec.toV2b_OBD Et Rw where
-  zero := L.zero
-  cusp := L.cusp
-  slim := L.slim
-  edge := L.edge
-  circle := L.circle
-  regions := L.regions
+    (L : BoundaryRowsLink C dec Et Rw) : BoundaryRowsLink74b C dec.toV2b_OBD Et Rw :=
+  ⟨L.zero, L.cusp, L.slim, L.edge, L.circle, L.regions⟩
 
 /-- The v2b rows link is the v3.1 link of the v2 projection (when it exists, `h10`). -/
 theorem BoundaryRowsLink74b.toV2_OBD {dec : BoundaryActualDecompositionV2b C}
     (h10 : ∀ st, dec.bases.source st ⊆ {p | ENNReal.ofReal 10 < distanceToBoundary W g p})
     {Et : BoundaryTori W S.packet.cusp.count} {Rw : FC39P0.FC39RowsV2 W Et}
-    (L : BoundaryRowsLink74b C dec Et Rw) : BoundaryRowsLink C (dec.toV2_OBD h10) Et Rw where
-  zero := L.zero
-  cusp := L.cusp
-  slim := L.slim
-  edge := L.edge
-  circle := L.circle
-  regions := L.regions
+    (L : BoundaryRowsLink74b C dec Et Rw) : BoundaryRowsLink C (dec.toV2_OBD h10) Et Rw :=
+  ⟨L.zero, L.cusp, L.slim, L.edge, L.circle, L.regions⟩
 
 end Rows
 
@@ -303,7 +271,7 @@ theorem emptyDecompositionV2b_source_OBD
       letI := S.family.instMetricC
       S.family.zero.centres = ∅) (st : Fin 3) :
     (C.emptyDecompositionV2b_OBD hc hF hz0).bases.source st = ∅ :=
-  rfl
+  Eq.refl (∅ : Set W.Carrier)
 
 end BoundaryGaf02Chain
 

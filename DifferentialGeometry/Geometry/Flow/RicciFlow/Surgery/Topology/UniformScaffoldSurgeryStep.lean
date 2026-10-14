@@ -327,37 +327,28 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
               riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
-  obtain ⟨_, _, distanceProjectionSource⟩ :=
+  obtain ⟨_, _, fixed, recenterConstant, distanceProjectionfield2, distanceProjectionh3⟩ :=
     exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distance_scalars.{u}
-  obtain ⟨fixed, recenterConstant, distanceProjectionh1⟩ := distanceProjectionSource
-  refine ⟨fixed, recenterConstant, ?_⟩
-  obtain ⟨distanceProjectionfield2, distanceProjectionh3⟩ := distanceProjectionh1
-  refine ⟨distanceProjectionfield2.1, ?_⟩
+  refine ⟨fixed, recenterConstant, distanceProjectionfield2.1, ?_⟩
   intro P₀ g₀ B εbar distanceProjectionx4 distanceProjectionx5 Ctime
-  have distanceProjectionh6 := @distanceProjectionh3 P₀ g₀ B εbar distanceProjectionx4
+  obtain ⟨ε, distanceProjectionfield8, distanceProjectionfield9, distanceProjectionfield10,
+      distanceProjectionh11⟩ := @distanceProjectionh3 P₀ g₀ B εbar distanceProjectionx4
     distanceProjectionx5 Ctime
-  obtain ⟨ε, distanceProjectionh7⟩ := distanceProjectionh6
-  refine ⟨ε, ?_⟩
-  obtain ⟨distanceProjectionfield8, distanceProjectionfield9, distanceProjectionfield10,
-    distanceProjectionh11⟩ := distanceProjectionh7
-  refine ⟨distanceProjectionfield8, distanceProjectionfield9, distanceProjectionfield10, ?_⟩
+  refine ⟨ε, distanceProjectionfield8, distanceProjectionfield9, distanceProjectionfield10, ?_⟩
   intro C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap Cgrad κ a₀ distanceProjectionx12
     distanceProjectionx13 distanceProjectionx14 distanceProjectionx15 distanceProjectionx16
     distanceProjectionx17 distanceProjectionx18 distanceProjectionx19 distanceProjectionx20
     distanceProjectionx21 distanceProjectionx22 distanceProjectionx23
-  have distanceProjectionh24 := @distanceProjectionh11 C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap
-    mcap Cgrad κ a₀ distanceProjectionx12 distanceProjectionx13 distanceProjectionx14
-    distanceProjectionx15 distanceProjectionx16 distanceProjectionx17 distanceProjectionx18
-    distanceProjectionx19 distanceProjectionx20 distanceProjectionx21 distanceProjectionx22
-    distanceProjectionx23
-  obtain ⟨p₀, δbound, ρbound, v, distanceProjectionh25⟩ := distanceProjectionh24
-  refine ⟨p₀, δbound, ρbound, v, ?_⟩
-  obtain ⟨distanceProjectionfield26, distanceProjectionfield27, distanceProjectionfield28,
+  obtain ⟨p₀, δbound, ρbound, v, distanceProjectionfield26, distanceProjectionfield27, distanceProjectionfield28,
     distanceProjectionfield29, distanceProjectionfield30, distanceProjectionfield31,
     distanceProjectionfield32, distanceProjectionfield33, distanceProjectionfield34,
     distanceProjectionfield35, distanceProjectionfield36, distanceProjectionh37⟩ :=
-    distanceProjectionh25
-  refine ⟨distanceProjectionfield26, distanceProjectionfield27, distanceProjectionfield28,
+    @distanceProjectionh11 C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap
+      mcap Cgrad κ a₀ distanceProjectionx12 distanceProjectionx13 distanceProjectionx14
+      distanceProjectionx15 distanceProjectionx16 distanceProjectionx17 distanceProjectionx18
+      distanceProjectionx19 distanceProjectionx20 distanceProjectionx21 distanceProjectionx22
+      distanceProjectionx23
+  refine ⟨p₀, δbound, ρbound, v, distanceProjectionfield26, distanceProjectionfield27, distanceProjectionfield28,
     distanceProjectionfield29, distanceProjectionfield30, distanceProjectionfield31,
     distanceProjectionfield32, distanceProjectionfield33, distanceProjectionfield34,
     distanceProjectionfield35, distanceProjectionfield36, ?_⟩
@@ -366,18 +357,15 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates :
     distanceProjectionx45 distanceProjectionx46 s G distanceProjectionx47 hG distanceProjectionx48
     distanceProjectionx49 distanceProjectionx50 distanceProjectionx51 distanceProjectionx52
     distanceProjectionx53
-  have distanceProjectionh54 := @distanceProjectionh37 H distanceProjectionx38 hend
-    distanceProjectionx39 distanceProjectionx40 distanceProjectionx41 distanceProjectionx42
-    distanceProjectionx43 distanceProjectionx44 distanceProjectionx45 distanceProjectionx46 s G
-    distanceProjectionx47 hG distanceProjectionx48 distanceProjectionx49 distanceProjectionx50
-    distanceProjectionx51 distanceProjectionx52 distanceProjectionx53
-  obtain ⟨Q, E, hinit, q, distanceProjectionh55⟩ := distanceProjectionh54
-  refine ⟨Q, E, hinit, q, ?_⟩
-  obtain ⟨distanceProjectionfield56, distanceProjectionfield57, distanceProjectionfield58,
+  obtain ⟨Q, E, hinit, q, distanceProjectionfield56, distanceProjectionfield57, distanceProjectionfield58,
     distanceProjectionfield59, distanceProjectionfield60, distanceProjectionfield61,
     distanceProjectionfield62, distanceProjectionfield63, distanceProjectionh64⟩ :=
-    distanceProjectionh55
-  refine ⟨distanceProjectionfield56, distanceProjectionfield57, distanceProjectionfield58,
+    @distanceProjectionh37 H distanceProjectionx38 hend
+      distanceProjectionx39 distanceProjectionx40 distanceProjectionx41 distanceProjectionx42
+      distanceProjectionx43 distanceProjectionx44 distanceProjectionx45 distanceProjectionx46 s G
+      distanceProjectionx47 hG distanceProjectionx48 distanceProjectionx49 distanceProjectionx50
+      distanceProjectionx51 distanceProjectionx52 distanceProjectionx53
+  refine ⟨Q, E, hinit, q, distanceProjectionfield56, distanceProjectionfield57, distanceProjectionfield58,
     distanceProjectionfield59, distanceProjectionfield60, distanceProjectionfield61,
     distanceProjectionfield62, distanceProjectionfield63, ?_⟩
   exact distanceProjectionh64.2
@@ -452,34 +440,27 @@ theorem exists_uniform_scaffold_surgery_step :
                 ENNReal.ofReal ((Nat.card E.transition.trace.tubes.Index : ℝ) * v) ≤
               riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen
                 E.terminal.metric F := by
-  have radialProjectionSource := exists_uniform_scaffold_surgery_step_with_radial_coordinates.{u}
-  obtain ⟨fixed, recenterConstant, radialProjectionh1⟩ := radialProjectionSource
-  refine ⟨fixed, recenterConstant, ?_⟩
-  obtain ⟨radialProjectionfield2, radialProjectionh3⟩ := radialProjectionh1
-  refine ⟨radialProjectionfield2, ?_⟩
+  obtain ⟨fixed, recenterConstant, radialProjectionfield2, radialProjectionh3⟩ :=
+    exists_uniform_scaffold_surgery_step_with_radial_coordinates.{u}
+  refine ⟨fixed, recenterConstant, radialProjectionfield2, ?_⟩
   intro P₀ g₀ B εbar radialProjectionx4 radialProjectionx5 Ctime
-  have radialProjectionh6 := @radialProjectionh3 P₀ g₀ B εbar radialProjectionx4 radialProjectionx5
+  obtain ⟨ε, radialProjectionfield8, radialProjectionfield9, radialProjectionfield10,
+      radialProjectionh11⟩ := @radialProjectionh3 P₀ g₀ B εbar radialProjectionx4 radialProjectionx5
     Ctime
-  obtain ⟨ε, radialProjectionh7⟩ := radialProjectionh6
-  refine ⟨ε, ?_⟩
-  obtain ⟨radialProjectionfield8, radialProjectionfield9, radialProjectionfield10,
-    radialProjectionh11⟩ := radialProjectionh7
-  refine ⟨radialProjectionfield8, radialProjectionfield9, radialProjectionfield10, ?_⟩
+  refine ⟨ε, radialProjectionfield8, radialProjectionfield9, radialProjectionfield10, ?_⟩
   intro C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap Cgrad κ a₀ radialProjectionx12
     radialProjectionx13 radialProjectionx14 radialProjectionx15 radialProjectionx16
     radialProjectionx17 radialProjectionx18 radialProjectionx19 radialProjectionx20
     radialProjectionx21 radialProjectionx22 radialProjectionx23
-  have radialProjectionh24 := @radialProjectionh11 C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap
-    Cgrad κ a₀ radialProjectionx12 radialProjectionx13 radialProjectionx14 radialProjectionx15
-    radialProjectionx16 radialProjectionx17 radialProjectionx18 radialProjectionx19
-    radialProjectionx20 radialProjectionx21 radialProjectionx22 radialProjectionx23
-  obtain ⟨p₀, δbound, ρbound, v, radialProjectionh25⟩ := radialProjectionh24
-  refine ⟨p₀, δbound, ρbound, v, ?_⟩
-  obtain ⟨radialProjectionfield26, radialProjectionfield27, radialProjectionfield28,
+  obtain ⟨p₀, δbound, ρbound, v, radialProjectionfield26, radialProjectionfield27, radialProjectionfield28,
     radialProjectionfield29, radialProjectionfield30, radialProjectionfield31,
     radialProjectionfield32, radialProjectionfield33, radialProjectionfield34,
-    radialProjectionfield35, radialProjectionfield36, radialProjectionh37⟩ := radialProjectionh25
-  refine ⟨radialProjectionfield26, radialProjectionfield27, radialProjectionfield28,
+    radialProjectionfield35, radialProjectionfield36, radialProjectionh37⟩ :=
+    @radialProjectionh11 C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap
+      Cgrad κ a₀ radialProjectionx12 radialProjectionx13 radialProjectionx14 radialProjectionx15
+      radialProjectionx16 radialProjectionx17 radialProjectionx18 radialProjectionx19
+      radialProjectionx20 radialProjectionx21 radialProjectionx22 radialProjectionx23
+  refine ⟨p₀, δbound, ρbound, v, radialProjectionfield26, radialProjectionfield27, radialProjectionfield28,
     radialProjectionfield29, radialProjectionfield30, radialProjectionfield31,
     radialProjectionfield32, radialProjectionfield33, radialProjectionfield34,
     radialProjectionfield35, radialProjectionfield36, ?_⟩
@@ -487,22 +468,19 @@ theorem exists_uniform_scaffold_surgery_step :
     radialProjectionx42 radialProjectionx43 radialProjectionx44 radialProjectionx45
     radialProjectionx46 s G radialProjectionx47 hG radialProjectionx48 radialProjectionx49
     radialProjectionx50 radialProjectionx51 radialProjectionx52 radialProjectionx53
-  have radialProjectionh54 := @radialProjectionh37 H radialProjectionx38 hend radialProjectionx39
-    radialProjectionx40 radialProjectionx41 radialProjectionx42 radialProjectionx43
-    radialProjectionx44 radialProjectionx45 radialProjectionx46 s G radialProjectionx47 hG
-    radialProjectionx48 radialProjectionx49 radialProjectionx50 radialProjectionx51
-    radialProjectionx52 radialProjectionx53
-  obtain ⟨Q, E, hinit, q, radialProjectionh55⟩ := radialProjectionh54
-  refine ⟨Q, E, hinit, q, ?_⟩
-  obtain ⟨radialProjectionfield56, radialProjectionfield57, radialProjectionfield58,
+  obtain ⟨Q, E, hinit, q, radialProjectionfield56, radialProjectionfield57, radialProjectionfield58,
     radialProjectionfield59, radialProjectionfield60, radialProjectionfield61,
-    radialProjectionfield62, radialProjectionh63⟩ := radialProjectionh55
-  refine ⟨radialProjectionfield56, radialProjectionfield57, radialProjectionfield58,
+    radialProjectionfield62, radialProjectionh63⟩ :=
+    @radialProjectionh37 H radialProjectionx38 hend radialProjectionx39
+      radialProjectionx40 radialProjectionx41 radialProjectionx42 radialProjectionx43
+      radialProjectionx44 radialProjectionx45 radialProjectionx46 s G radialProjectionx47 hG
+      radialProjectionx48 radialProjectionx49 radialProjectionx50 radialProjectionx51
+      radialProjectionx52 radialProjectionx53
+  refine ⟨Q, E, hinit, q, radialProjectionfield56, radialProjectionfield57, radialProjectionfield58,
     radialProjectionfield59, radialProjectionfield60, radialProjectionfield61,
     radialProjectionfield62, ?_⟩
   refine ⟨?_, radialProjectionh63.2⟩
-  have radialProjectionh64 := radialProjectionh63.1
-  obtain ⟨radialProjectionx65, _⟩ := radialProjectionh64
+  obtain ⟨radialProjectionx65, _⟩ := radialProjectionh63.1
   exact ⟨radialProjectionx65⟩
 
 

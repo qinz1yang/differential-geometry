@@ -477,26 +477,38 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
   have hCg : (0 : ℝ) ≤ Cgrad := Cgrad.2
   have hCt : (0 : ℝ) ≤ Ctime := Ctime.2
   set L : ℝ := 1 + (Cgrad : ℝ) + 8 * (Ctime : ℝ) + 3072 * (1 + phi 1 + phi 0) ^ 2 with hLdef
-  have hL1 : 1 ≤ L := by nlinarith [sq_nonneg (1 + phi 1 + phi 0)]
+  have hL1 : 1 ≤ L := by
+    linarith only [hLdef, hCg, hCt, sq_nonneg (1 + phi 1 + phi 0)]
   set c : ℝ := 1 / (4 * L) with hcdef
   have hc : 0 < c := by positivity
   have hLc : L * c = 1 / 4 := by
     rw [hcdef]
     field_simp
-  have hc4 : c ≤ 1 / 4 := by nlinarith
-  have hcgrad : (Cgrad : ℝ) * c ≤ 1 / 4 := by nlinarith
+  have hc4 : c ≤ 1 / 4 := by
+    calc c = 1 * c := (one_mul c).symm
+      _ ≤ L * c := mul_le_mul_of_nonneg_right hL1 hc.le
+      _ = 1 / 4 := hLc
+  have hcgrad : (Cgrad : ℝ) * c ≤ 1 / 4 := by
+    have hgradL : (Cgrad : ℝ) ≤ L := by
+      linarith only [hLdef, hCt, sq_nonneg (1 + phi 1 + phi 0)]
+    calc (Cgrad : ℝ) * c ≤ L * c := mul_le_mul_of_nonneg_right hgradL hc.le
+      _ = 1 / 4 := hLc
   have hctime : 8 * (Ctime : ℝ) * c ^ 2 ≤ 1 := by
     have h1 : 8 * (Ctime : ℝ) * c ^ 2 ≤ L * c ^ 2 :=
-      mul_le_mul_of_nonneg_right (by linarith [sq_nonneg (1 + phi 1 + phi 0)]) (sq_nonneg c)
-    nlinarith
+      mul_le_mul_of_nonneg_right
+        (by linarith only [hLdef, hCg, sq_nonneg (1 + phi 1 + phi 0)]) (sq_nonneg c)
+    have h2 : L * c ^ 2 = c / 4 := by
+      rw [show L * c ^ 2 = L * c * c by ring, hLc]
+      ring
+    linarith only [h1, h2, hc4]
   have hcpinch : 3072 * (1 + phi 1 + phi 0) ^ 2 * c ^ 4 ≤ 1 := by
     have h1 : 3072 * (1 + phi 1 + phi 0) ^ 2 * c ^ 4 ≤ L * c ^ 4 :=
-      mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+      mul_le_mul_of_nonneg_right (by linarith only [hLdef, hCg, hCt]) (by positivity)
     have h2 : L * c ^ 4 = c ^ 3 / 4 := by
       rw [show L * c ^ 4 = L * c * c ^ 3 by ring, hLc]
       ring
-    have h3 : c ^ 3 ≤ 1 := pow_le_one₀ hc.le (by linarith)
-    linarith
+    have h3 : c ^ 3 ≤ 1 := pow_le_one₀ hc.le (by linarith only [hc4])
+    linarith only [h1, h2, h3]
   have hκpos : 0 < min (min (cBG * κ₁) κW) κ₀ := lt_min (lt_min (mul_pos hcBG hκ₁) hκW) hκ₀
   refine ⟨cT * min (min (cBG * κ₁) κW) κ₀, mul_pos hcT hκpos, ?_⟩
   intro qcan qs hqcan hqs
@@ -504,8 +516,8 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
   have hqsM : qs ≤ M := (le_max_left _ _).trans (le_max_left _ _)
   have hM4 : 1 ≤ 4 * M := by
     have := (le_max_right qs (1 / 4)).trans (le_max_left _ (c ^ 2 / η))
-    linarith
-  have hMpos : 0 < M := by linarith
+    linarith only [this]
+  have hMpos : 0 < M := by linarith only [hM4]
   have hqM : qcan ≤ M := hqs.trans hqsM
   have hcη : c ^ 2 / M ≤ η := by
     rw [div_le_iff₀ hMpos]
@@ -525,16 +537,16 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
   have hwin : 2 * StandardCap.transitionEnd +
       Real.sqrt 32 * c * Real.exp (288 * Real.sqrt 3 * (1 + phi 1 + phi 0) * c ^ 2) < Dcw := by
     rw [hDcwdef]
-    linarith
+    linarith only
   have hDcw : StandardCap.transitionEnd < Dcw := by
-    have : 0 ≤ Real.sqrt 32 * c * Real.exp (288 * Real.sqrt 3 * (1 + phi 1 + phi 0) * c ^ 2) :=
+    have hnonneg : 0 ≤ Real.sqrt 32 * c * Real.exp (288 * Real.sqrt 3 * (1 + phi 1 + phi 0) * c ^ 2) :=
       by positivity
-    linarith
+    linarith only [hDcwdef, hTE, hnonneg]
   set K : ℝ := (2 + Ctime * (16 * c ^ 2)) * M with hKdef
   have hK : 0 < K := by positivity
   obtain ⟨ε₀, hε₀, hrecords⟩ := exists_cutoff_record_bounds.{u} Dcw K hK hDcw
   refine ⟨r₀, 1, (Real.sqrt (4 * K))⁻¹, ε₀, Dcw + 2, 2, hr₀, one_pos, by positivity, hε₀,
-    by linarith, ?_⟩
+    by linarith only [hDcw, hTE], ?_⟩
   intro p₀ δbound ρbound hacc₀ hD₀ hm₀ _ hρ₀ H hH hpinch
   have hstages : ∀ k : Fin (H.eventCount + 1), StageFiniteDegreeBound (H.stage k) N :=
     hdegree H hH
@@ -544,7 +556,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
       hrecords H hH.2.2.2.1 hH.2.2.2.2 hacc₀ hD₀ hm₀ hρ₀
     refine hS0 H hκpos ?_
     refine H.noncollapsedAtRegularTimesBefore_of_slab_supply records hcan hscale hacc hphi hpinch
-      hwinScale hbig hqM hqsM hM4 hc hcgrad hctime hcpinch (by linarith : Dcw ≤ Dcw + 2) hradius
+      hwinScale hbig hqM hqsM hM4 hc hcgrad hctime hcpinch (by linarith only : Dcw ≤ Dcw + 2) hradius
       le_rfl hwin hr₀ hr₀c hr₀ε hr₀1 hcη hcBG.le hκ₁.le hBG hκW.le hW
       (fun t => hstages _) habove (hinit H hH.1 (fun i => (records i).singular)) ?_
     intro t ht hreg
@@ -556,7 +568,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
       have h2 : H.time j.succ ≤ H.time (Fin.last H.eventCount) :=
         H.time_strictMono.monotone (Fin.le_last _)
       have h3 : H.time (Fin.last H.eventCount) ≤ (t : ℝ) := h1
-      linarith [ht₀.2]
+      linarith only [h2, h3, ht, ht₀.2]
     obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hk
     have hle := H.toHistory.activeStage_time_le t
     rw [← hi] at hle
@@ -566,7 +578,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
       have hlt : j < i := lt_of_not_ge hji
       have : H.time j.succ ≤ H.time i.castSucc :=
         H.time_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hlt)
-      linarith [ht₀.2]
+      linarith only [this, hle', ht, ht₀.2]
     refine ⟨i, hi.symm, ?_⟩
     rcases hij.lt_or_eq with hlt | rfl
     · exact H.exists_eventSlab_bounds_of_castSucc_lt hder hgrad hspat t hreg i hi.symm
@@ -584,7 +596,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_historyDegreeBound
     refine hS0 _ hκpos ?_
     refine RetainedCoreHistory.noncollapsedAtRegularTimesBefore_of_slab_supply _ records hcan
       hscale hacc hphi (H.eventSlabsPinched_extendHorizon hpinch hHT _ hG.2) hwinScale hbig hqM
-      hqsM hM4 hc hcgrad hctime hcpinch (by linarith : Dcw ≤ Dcw + 2) hradius le_rfl hwin hr₀
+      hqsM hM4 hc hcgrad hctime hcpinch (by linarith only : Dcw ≤ Dcw + 2) hradius le_rfl hwin hr₀
       hr₀c hr₀ε hr₀1 hcη hcBG.le hκ₁.le hBG hκW.le hW (fun t => hstages _)
       (habove T hT hTs hTt)
       (hinit _ (hH.1.elim fun A => ⟨⟨A.map, A.positive, A.metric_eq⟩⟩)

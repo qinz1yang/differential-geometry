@@ -207,7 +207,8 @@ private theorem trace_ge_ellipticity
   have hs := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hi i)
   have hd : (1 : ℝ) ≤ d := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne d)
   calc
-    B.lam ≤ d * B.lam := by nlinarith [B.ellipticity_pos]
+    B.lam ≤ d * B.lam := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hd B.ellipticity_pos.le
     _ = ∑ _i : Fin d, B.lam := by simp
     _ ≤ _ := hs
 
@@ -238,7 +239,7 @@ theorem exists_exponentialBallBarrier_divergence_le_neg_one
       field_simp [B.ellipticity_pos.ne']
     rw [hh]
     have hn : 0 ≤ M ^ 2 / B.lam := by positivity
-    linarith
+    linarith only [hn, hlam]
   have hkquad : M ^ 2 / B.lam ≤ 4 * k * B.lam := by
     have he : 4 * k * B.lam - M ^ 2 / B.lam =
         3 * (M ^ 2 / B.lam) + 4 + 4 * B.lam := by
@@ -246,7 +247,7 @@ theorem exists_exponentialBallBarrier_divergence_le_neg_one
       field_simp [B.ellipticity_pos.ne']
       ring
     have hn : 0 ≤ 3 * (M ^ 2 / B.lam) + 4 + 4 * B.lam := by positivity
-    linarith
+    linarith only [hn, he]
   refine ⟨k, hk, ?_⟩
   intro x hx
   rw [divergence_exponentialBallBarrier R k B.a x
@@ -278,12 +279,16 @@ theorem exists_exponentialBallBarrier_divergence_le_neg_one
       inner ℝ (D x) x + 2 * k * inner ℝ x (DeGiorgi.matMulE (B.a x) x) := by
     have he : B.lam⁻¹ * (M * ‖x‖) ^ 2 = M ^ 2 / B.lam * ‖x‖ ^ 2 := by ring
     rw [he] at hYoung
-    nlinarith
+    linarith only [hYoung, hQmul, hkbound, hT, hDrift]
   have he : 1 ≤ Real.exp (k * ‖x‖ ^ 2) := Real.one_le_exp_iff.mpr (by positivity)
   have hmul := mul_le_mul_of_nonneg_left hbracket
     (by positivity : 0 ≤ 2 * k * Real.exp (k * ‖x‖ ^ 2))
-  have hh : 1 ≤ k * B.lam * Real.exp (k * ‖x‖ ^ 2) := by nlinarith
-  nlinarith
+  have hh : 1 ≤ k * B.lam * Real.exp (k * ‖x‖ ^ 2) := by
+    calc
+      1 ≤ k * B.lam := hklam
+      _ = k * B.lam * 1 := (mul_one _).symm
+      _ ≤ _ := mul_le_mul_of_nonneg_left he (le_trans zero_le_one hklam)
+  linarith only [hmul, hh]
 
 end DifferentialGeometry.Analysis
 

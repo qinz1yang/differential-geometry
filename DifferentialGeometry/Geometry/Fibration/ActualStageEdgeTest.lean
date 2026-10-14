@@ -213,8 +213,19 @@ theorem fc27_edge_test_GAF3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
     · intro q hq
       have hrkq := hrk p hp hη8 ht8 q hq
       exact ⟨hrkq.2.1, hrkq.2.2.1, hrkq.2.2.2.1, hrkq.2.2.2.2⟩
-  choose! plane hplane using hpt
-  exact ⟨plane, fun x hx => (hplane x hx).1, fun sel hsel x hx =>
-    (hplane x hx).2.1 sel hsel, fun x hx => (hplane x hx).2.2⟩
+  classical
+  let plane (x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+    if hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1 then
+      Classical.choose (hpt x hx)
+    else ⊥
+  refine ⟨plane, ?_, ?_, ?_⟩
+  · intro x hx
+    have hplane : plane x = Classical.choose (hpt x hx) := dif_pos hx
+    rw [hplane]
+    exact (Classical.choose_spec (hpt x hx)).1
+  · intro sel hsel x hx
+    simpa only [plane, dif_pos hx] using (Classical.choose_spec (hpt x hx)).2.1 sel hsel
+  · intro x hx
+    simpa only [plane, dif_pos hx] using (Classical.choose_spec (hpt x hx)).2.2
 
 end DifferentialGeometry.Geometry.Collapse

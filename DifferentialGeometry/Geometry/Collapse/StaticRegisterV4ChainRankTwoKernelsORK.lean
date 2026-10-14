@@ -131,14 +131,13 @@ theorem exists_descended_functional_W_ORK (V : TopologicalSpace.Opens (S.edgeSta
     funext fun z => hℓ z
   have h3 := mvfderiv_clm_comp_apply_EDPE (I := W.model) ℓ hPv w
   calc u (mfderiv W.model (𝓡 1) F x w)
-      = ℓ (mvfderiv W.model (valV ∘ F) x w) := by
-        rw [hchain]
-        rfl
+      = ℓ (mvfderiv W.model (valV ∘ F) x w) :=
+        (congrArg (fun L => ℓ (L w)) hchain).symm
     _ = mvfderiv W.model (fun z : (S.edgeStage74 A).restrictParent V => ℓ ((valV ∘ F) z)) x w :=
         h3.symm
     _ = mvfderiv W.model (fun z : (S.edgeStage74 A).restrictParent V =>
-          (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (z : W.Carrier)) x w := by
-        rw [h2]
+          (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (z : W.Carrier)) x w :=
+        congrArg (fun f => mvfderiv W.model f x w) h2
     _ = mvfderiv W.model (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm)
           (x : W.Carrier) w :=
         congrArg (fun L => L w) h1
@@ -176,8 +175,7 @@ theorem edgeHeight_mfderiv_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.
     (g := (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight)
     (fun z => S.edgeHeight_at_ORK B hT hεr A zero z) x
     (hG.contMDiffAt.mdifferentiableAt (by simp))
-  rw [h]
-  rfl
+  exact congrArg (fun L => L w) h
 
 /-- **The rim points at `D_R`**: a point `x` of the cut's edge source with `T x = 4Δ` comes from
 the point `M.ψ⁻¹ x` of the chain's edge source `U₂ ∩ π₂E⁻¹(ratio)`, on the rim `A/s = 4Δ`. -/
@@ -192,9 +190,7 @@ theorem rim_point_symm_ORK (x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edge
   have hV' : S.stageProjW_R74 1 (x : W.Carrier) ∈ (S.goodCut_OCL B hT hεr).edgeBaseOpen := hV
   have h2 := ((S.goodCut_bases_OCL B hT hεr).1 hV').2
   refine ⟨⟨h1, h2⟩, ?_⟩
-  have h3 := S.edgeHeight_at_ORK B hT hεr A zero x
-  rw [hx] at h3
-  exact h3.symm
+  exact (S.edgeHeight_at_ORK B hT hεr A zero x).symm.trans hx
 
 end At
 

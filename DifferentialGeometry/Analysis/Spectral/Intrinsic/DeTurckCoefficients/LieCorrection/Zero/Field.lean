@@ -2812,6 +2812,11 @@ private lemma lieCorrectionZero_totalfib_split (g₁ g_bg : SmoothRiemannianMetr
   rw [Tensor0SSpace.toModel_add, Tensor0SSpace.toModel_add, Tensor0SSpace.toModel_add]
   rw [add_apply, add_apply, add_apply]
 
+private lemma lieCorrectionZero_reassociate (a b c d e o t₂ tpf dr : ℝ)
+    (h : a + b + c + d + e = o - (t₂ - tpf) - dr) :
+    a + (b + c + d + e) = o - t₂ - (dr - tpf) := by
+  linear_combination h
+
 omit [SigmaCompactSpace M] in
 theorem lie0_order0_eq (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -3059,10 +3064,11 @@ theorem lie0_order0_eq (hδ_lt : δ < 1)
   rw [lieCorrectionZero_tail2 (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j]
   rw [lieCorrectionZero_d1r (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg s x i j]
   rw [lieCorrectionZero_tailpf (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j]
-  linear_combination lieCorrectionZero_master_inst (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x
+  exact lieCorrectionZero_reassociate _ _ _ _ _ _ _ _ _
+    (lieCorrectionZero_master_inst (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x
     (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x)
     (fun a b => lieTerm_realizedGramDeriv_symm (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b)
-    i j
+    i j)
 
 end LieCorrectionZeroMasterValue
 

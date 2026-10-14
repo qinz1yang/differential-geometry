@@ -124,7 +124,7 @@ theorem eventually_fdc01_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   have hT : 1600 * (1000000 * Δ) ≤ T := hstd.2.2.2.2.2.2.2.1
   have hσs : 0 ≤ σs := hstd.2.2.2.2.2.2.2.2.1
   have hσs1 : σs ≤ 1 / 100 := hstd.2.2.2.2.2.2.2.2.2.1
-  have hT' : 1000 * Δ ≤ T := by linarith
+  have hT' : 1000 * Δ ≤ T := by linarith only [hT, hΔ]
   have H := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb hbη hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hT' hσs hσs1
     P j hj q hq hηq htq hZ hS

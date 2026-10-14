@@ -263,8 +263,8 @@ theorem cfs11_edge_cloud
           dist i x < 165 * bb * (sg * ρ (select x)) ∧
           ‖(plane x)ᗮ.starProjection (i - x)‖ ≤ δc * (sg * ρ (select x)) ∧
           ‖(plane i)ᗮ.starProjection - (plane x)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
-  have hΔ0 : 0 < Δ := by linarith
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hsmall]
   obtain ⟨-, hc⟩ := continuous_cgpProjMap_packets P hΛ hΔ0 hμ hτ hΔΛ he
     (cgpQ2Tags P.toLocalChartFamily P.zero)
   obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds_KA3 ρ P.contMDiff_scale.continuous hρ
@@ -272,7 +272,7 @@ theorem cfs11_edge_cloud
     (cgpQ2Tags P.toLocalChartFamily P.zero)) (fc27EdgeSet_mono P.toLocalChartFamily hΔ0.le
       (by norm_num : (7 : ℝ) ≤ 8))
   have hmc := fc27_edge_cloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall select hselect hsg.le
-    (by linarith : (0 : ℝ) ≤ 128 * bb) hbsg
+    (by linarith only [hbb] : (0 : ℝ) ≤ 128 * bb) hbsg
   refine cfs11_of_scale_ratio_KA3 _ _ hsub
     ((isCompact_range hc).totallyBounded.subset (image_subset_range _ _))
     (fun x => sg * ρ (select x)) (R := sg * M) (mul_pos hsg hm)
@@ -332,8 +332,8 @@ theorem cfs11_slim_cloud
           dist i x < 165 * bb * (sg * ρ (select x)) ∧
           ‖(plane x)ᗮ.starProjection (i - x)‖ ≤ δc * (sg * ρ (select x)) ∧
           ‖(plane i)ᗮ.starProjection - (plane x)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * δc := by
-  have hΔ0 : 0 < Δ := by linarith
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hsmall]
   obtain ⟨-, hc⟩ := continuous_cgpProjMap_packets P hΛ hΔ0 hμ hτ hΔΛ he
     (cgpQ3Tags P.toLocalChartFamily P.zero)
   obtain ⟨m, M, hm, hmM⟩ := exists_pos_bounds_KA3 ρ P.contMDiff_scale.continuous hρ
@@ -341,7 +341,7 @@ theorem cfs11_slim_cloud
     (cgpQ3Tags P.toLocalChartFamily P.zero)) (fc27SlimSet_mono P.toLocalChartFamily hΔ0.le
       (by norm_num : (7 : ℝ) ≤ 8))
   have hmc := fc27_slim_cloud_mcb P.toLocalChartFamily P.zero hΔ hΛ hsmall select hselect hsg.le
-    (by linarith : (0 : ℝ) ≤ 128 * bb) hbsg
+    (by linarith only [hbb] : (0 : ℝ) ≤ 128 * bb) hbsg
   refine cfs11_of_scale_ratio_KA3 _ _ hsub
     ((isCompact_range hc).totallyBounded.subset (image_subset_range _ _))
     (fun x => sg * ρ (select x)) (R := sg * M) (mul_pos hsg hm)

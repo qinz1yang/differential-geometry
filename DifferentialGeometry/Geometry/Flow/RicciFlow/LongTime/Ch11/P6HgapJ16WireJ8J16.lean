@@ -35,6 +35,17 @@ open GC.LongTime.Ch11 (p6CoarseC_C11GT6 p6CoarseC_eq_C11GT6 p6FineEta_C11GT6 p6F
   p6FineEta_le_C11GT6)
 
 namespace ObservedHistory
+
+private theorem recenter_bound_J16 {δ : ℝ → ℝ} {a : ℝ}
+    (ha : 0 < a) (hδ : Tendsto δ atTop (𝓝 0)) :
+    ∃ T : ℝ, ∀ τ : ℝ, T ≤ τ → a * δ τ ≤ 1 / 2 := by
+  obtain ⟨T, hT⟩ := Filter.eventually_atTop.mp
+    (hδ.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * a) by positivity)))
+  refine ⟨T, fun τ hτ => ?_⟩
+  have h := hT τ hτ
+  rw [le_div_iff₀ (by positivity)] at h
+  nlinarith
+
 /-- **J8 producer，q₀ witness 收窄（`_P6HA`）**：PROVISIONAL[`hJ11`, `hJ15`, 收窄 `hOpen8J`
 （J6 / J14 / J16）, `hpc`, `hδ₀Cb`, `hT₀Λ`, `hTD`]；结论 = `hgapJ8_loc_P6KT2` 逐字。 -/
 theorem hgapJ8_loc_of_producers_q0kTD_J16 {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -411,14 +422,11 @@ theorem hgapJ8_loc_of_producers_q0kTD_J16 {P : OrientedThreeStage.{u}} {g : P.Me
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
-    obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
-      (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
+    obtain ⟨Tδ, hTδ⟩ := recenter_bound_J16
+      (lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) q.recenterConstant_ge_four) hδq
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
-    have h := hTδ τ hτ
-    rw [le_div_iff₀ (by positivity)] at h
-    nlinarith
+    exact hTδ τ hτ
   have hscW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale =
         ((records (ind n) i).static b).neck.scale :=

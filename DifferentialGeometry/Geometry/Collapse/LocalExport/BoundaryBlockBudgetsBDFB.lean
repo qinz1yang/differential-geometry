@@ -95,13 +95,13 @@ theorem circle_block_budget_KA2_BDFB
   have ha : ρ j * ‖mvfderiv 𝓘(ℝ, E3) η x v‖ ≤ 2 * Real.sqrt (g.inner x v v) := by
     calc ρ j * ‖mvfderiv 𝓘(ℝ, E3) η x v‖ ≤ ρ j * (2 / ρ j * Real.sqrt (g.inner x v v)) :=
           mul_le_mul_of_nonneg_left hη hrj.le
-      _ = 2 * Real.sqrt (g.inner x v v) := by field_simp
+      _ = 2 * Real.sqrt (g.inner x v v) := by field_simp [hrj.ne'] <;> ring
   have hb : ρ j * |mvfderiv 𝓘(ℝ, E3) (L.circle.cutoff j) x v| ≤
       2 * cgpProfileBound * Real.sqrt (g.inner x v v) := by
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) (L.circle.cutoff j) x v| ≤
           ρ j * (cgpProfileBound * (2 / ρ j * Real.sqrt (g.inner x v v))) :=
           mul_le_mul_of_nonneg_left hζ hrj.le
-      _ = 2 * cgpProfileBound * Real.sqrt (g.inner x v v) := by field_simp
+      _ = 2 * cgpProfileBound * Real.sqrt (g.inner x v v) := by field_simp [hrj.ne'] <;> ring
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => ρ j) x v| ≤ 0 * Real.sqrt (g.inner x v v) := by
     rw [mvfderiv_const]
     simp
@@ -166,13 +166,13 @@ theorem slim_block_budget_KA2_BDFB
     rw [hη]
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) u x v| ≤ ρ j * ((1 + σs) / ρ j * ν) :=
           mul_le_mul_of_nonneg_left hu hrj.le
-      _ = (1 + σs) * ν := by field_simp
+      _ = (1 + σs) * ν := by field_simp [hrj.ne'] <;> ring
   have hb : ρ j * |mvfderiv 𝓘(ℝ, E3) (L.slim.cutoff_BCNT j) x v| ≤
       cgpProfileBound * (1 + σs) / (10 ^ 5 * Δ) * ν := by
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) (L.slim.cutoff_BCNT j) x v| ≤
           ρ j * (cgpProfileBound * (1 / (10 ^ 5 * Δ)) * ((1 + σs) / ρ j * ν)) :=
           mul_le_mul_of_nonneg_left hζ hrj.le
-      _ = cgpProfileBound * (1 + σs) / (10 ^ 5 * Δ) * ν := by field_simp
+      _ = cgpProfileBound * (1 + σs) / (10 ^ 5 * Δ) * ν := by field_simp [hrj.ne', hc0.ne'] <;> ring
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => ρ j) x v| ≤ 0 * ν := by
     rw [mvfderiv_const]
     simp
@@ -238,7 +238,7 @@ theorem zero_block_budget_KA2_BDFB {N' C' : X → Type} [∀ a, MetricSpace (N' 
     rw [hη]
     calc Zb.radius * |mvfderiv 𝓘(ℝ, E3) u x v| ≤ Zb.radius * ((1 + εr) / Zb.radius * ν) :=
           mul_le_mul_of_nonneg_left hu hr.le
-      _ = (1 + εr) * ν := by field_simp
+      _ = (1 + εr) * ν := by field_simp [hr.ne'] <;> ring
   have hb : Zb.radius *
       |mvfderiv 𝓘(ℝ, E3) (fun y => Calculus.annularCutoff Calculus.cutoffProfile (u y)) x v| ≤
       cgpProfileBound * (1 + εr) * ν := by
@@ -246,7 +246,7 @@ theorem zero_block_budget_KA2_BDFB {N' C' : X → Type} [∀ a, MetricSpace (N' 
           |mvfderiv 𝓘(ℝ, E3) (fun y => Calculus.annularCutoff Calculus.cutoffProfile (u y)) x v|
         ≤ Zb.radius * (cgpProfileBound * ((1 + εr) / Zb.radius * ν)) :=
           mul_le_mul_of_nonneg_left hζ hr.le
-      _ = cgpProfileBound * (1 + εr) * ν := by field_simp
+      _ = cgpProfileBound * (1 + εr) * ν := by field_simp [hr.ne'] <;> ring
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => Zb.radius) x v| ≤ 0 * ν := by
     rw [mvfderiv_const]
     simp
@@ -342,7 +342,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget_KA2_BDFB {β : ℕ → ℝ}
         ≤ ρ j * (cgpProfileBound / Δ * ((1 + σc) / ρ j * ν)) :=
           mul_le_mul_of_nonneg_left (hA.trans (mul_le_mul_of_nonneg_left hu (by positivity)))
             hrj.le
-      _ = cgpProfileBound * (1 + σc) / Δ * ν := by field_simp
+      _ = cgpProfileBound * (1 + σc) / Δ * ν := by field_simp [hrj.ne', hΔ.ne'] <;> ring
       _ ≤ cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν := by
           have h0 : 0 ≤ cgpProfileBound * (100 / 99 * (1 + γc)) / Δ * ν := by positivity
           have he : cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν =
@@ -351,7 +351,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget_KA2_BDFB {β : ℕ → ℝ}
           linarith
   rw [not_lt] at h8
   -- collar case
-  have htx : t x = Δ * (t x / Δ) := by field_simp
+  have htx : t x = Δ * (t x / Δ) := by field_simp [hΔ.ne'] <;> ring
   have hc1 : Δ / 10 ≤ F.smoothing x / ρ x := by
     change Δ / 10 ≤ t x
     rw [htx]
@@ -412,7 +412,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget_KA2_BDFB {β : ℕ → ℝ}
       ≤ ρ j * (cgpProfileBound / Δ * ((1 + γc) / ρ x * ν) +
           cgpProfileBound / Δ * ((1 + σc) / ρ j * ν)) := mul_le_mul_of_nonneg_left hsum hrj.le
     _ = cgpProfileBound / Δ * ν * (ρ j * ((1 + γc) / ρ x)) +
-          cgpProfileBound * (1 + σc) / Δ * ν := by field_simp
+          cgpProfileBound * (1 + σc) / Δ * ν := by field_simp [hrj.ne', hrx.ne', hΔ.ne'] <;> ring
     _ ≤ cgpProfileBound / Δ * ν * (100 / 99 * (1 + γc)) +
           cgpProfileBound * (1 + σc) / Δ * ν := by gcongr
     _ = cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν := by ring
@@ -449,7 +449,7 @@ theorem edge_block_budget_KA2_BDFB {β : ℕ → ℝ}
     rw [mvfderiv_clm_comp hud planeAxis v, norm_planeAxis]
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x v| ≤ ρ j * ((1 + σc) / ρ j * ν) :=
           mul_le_mul_of_nonneg_left hu hrj.le
-      _ = (1 + σc) * ν := by field_simp
+      _ = (1 + σc) * ν := by field_simp [hrj.ne'] <;> ring
   have hb := F.cutoff_deriv_budget_KA2_BDFB hΔ hσc hγc hρc hj hxb v
   have hC : ‖planeAxis (F.coord_BAUGA j x)‖ ≤ 9 * Δ := by
     rw [norm_planeAxis]
@@ -605,7 +605,7 @@ theorem edgeMarker_block_budget_KA2_BDFB
     have hρt : ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v| ≤ (1 + γc) * ν := by
       calc ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v| ≤ ρ x * ((1 + γc) / ρ x * ν) :=
             mul_le_mul_of_nonneg_left ht hrx.le
-        _ = (1 + γc) * ν := by field_simp
+        _ = (1 + γc) * ν := by field_simp [hrx.ne'] <;> ring
     have hP0 : 0 ≤ cgpProfileBound := by linarith
     calc ρ x * |cgpEdgeH (cgpHeight_BAUGP L x / Δ) *
             mvfderiv 𝓘(ℝ, E3) (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cgpEdgeSum_BAUGP L y))
@@ -630,7 +630,7 @@ theorem edgeMarker_block_budget_KA2_BDFB
     rw [mvfderiv_clm_comp htd planeAxis v, norm_planeAxis]
     calc ρ x * |mvfderiv 𝓘(ℝ, E3) (cgpHeight_BAUGP L) x v| ≤ ρ x * ((1 + γc) / ρ x * ν) :=
           mul_le_mul_of_nonneg_left ht hrx.le
-      _ = (1 + γc) * ν := by field_simp
+      _ = (1 + γc) * ν := by field_simp [hrx.ne'] <;> ring
   have hC : ‖planeAxis (cgpHeight_BAUGP L x)‖ ≤ 10 * Δ := by
     rw [norm_planeAxis, abs_of_nonneg (cgpHeight_nonneg_BAUGP L x)]
     exact hk2.le

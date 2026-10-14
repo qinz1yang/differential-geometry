@@ -334,40 +334,32 @@ theorem pathIntegralCoeffField_operatorFieldApplication_eq (g₀ : SmoothRiemann
       ∫ t in (0 : ℝ)..1,
         unitModel (I := I) (M := M) g₀ s' (operatorFieldApply (I := I) (M := M) g₀ r s' (Φ t) W) x
           v := by
-  set u : Tensor0SSpace r I x :=
+  let u : Tensor0SSpace r I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x)
-      (unitTensor (I := I) (M := M) x) with hu
-  have hIIm : IntervalIntegrable (fun t : ℝ => TensorRSSpace.toModel ((Φ t).toSection x)) volume 0
-    1 :=
-    ((hcont x).mono hSI).intervalIntegrable
+      (unitTensor (I := I) (M := M) x)
+  let L : TensorRSModel r s' ℝ E →L[ℝ] ℝ :=
+    (ContinuousMultilinearMap.apply ℝ (fun _ : Fin s' => E) ℝ v).comp
+      (ContinuousLinearMap.apply ℝ (Tensor0SModel s' ℝ E) (Tensor0SSpace.toModel u))
   have key : ∀ Ψ : SmoothCcTensor g₀ r s',
       unitModel (I := I) (M := M) g₀ s' (operatorFieldApply (I := I) (M := M) g₀ r s' Ψ W) x v =
-        ((TensorRSSpace.toModel (Ψ.toSection x)) (Tensor0SSpace.toModel u)) v := by
+        L (TensorRSSpace.toModel (Ψ.toSection x)) := by
     intro Ψ
+    change unitModel (I := I) (M := M) g₀ s'
+        (operatorFieldApply (I := I) (M := M) g₀ r s' Ψ W) x v =
+      ((TensorRSSpace.toModel (Ψ.toSection x)) (Tensor0SSpace.toModel u)) v
     rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
       toModel_tensorRS_apply (I := I) r s' x (Ψ.toSection x) u]
-  rw [show unitModel (I := I) (M := M) g₀ s'
-        (operatorFieldApply (I := I) (M := M) g₀ r s'
-          (pathIntegralCoeffField (I := I) (M := M) g₀ r s' Φ S hS hSI hjoint) W) x v =
-      ((TensorRSSpace.toModel
-            ((pathIntegralCoeffField (I := I) (M := M) g₀ r s' Φ S hS hSI hjoint).toSection x))
-          (Tensor0SSpace.toModel u)) v from key _]
-  rw [pathIntegralCoeffField_toModel]
-  rw [ContinuousLinearMap.intervalIntegral_apply hIIm (Tensor0SSpace.toModel u)]
-  have hcontApp : ContinuousOn (fun t : ℝ =>
-      (TensorRSSpace.toModel ((Φ t).toSection x)) (Tensor0SSpace.toModel u)) S :=
-    (ContinuousLinearMap.apply ℝ (Tensor0SModel s' ℝ E)
-        (Tensor0SSpace.toModel u)).continuous.comp_continuousOn (hcont x)
-  have hIIapp : IntervalIntegrable (fun t : ℝ =>
-      (TensorRSSpace.toModel ((Φ t).toSection x)) (Tensor0SSpace.toModel u)) volume 0 1 :=
-    (hcontApp.mono hSI).intervalIntegrable
-  rw [show (fun t : ℝ => unitModel (I := I) (M := M) g₀ s'
-          (operatorFieldApply (I := I) (M := M) g₀ r s' (Φ t) W) x v) =
-        (fun t : ℝ => ((TensorRSSpace.toModel ((Φ t).toSection x)) (Tensor0SSpace.toModel u))
-          v) from
-    funext (fun t => key (Φ t))]
-  exact (ContinuousLinearMap.intervalIntegral_comp_comm
-      (ContinuousMultilinearMap.apply ℝ (fun _ : Fin s' => E) ℝ v) hIIapp).symm
+  have hIIm : IntervalIntegrable (fun t : ℝ => TensorRSSpace.toModel ((Φ t).toSection x))
+      volume 0 1 := ((hcont x).mono hSI).intervalIntegrable
+  calc
+    _ = L (TensorRSSpace.toModel
+        ((pathIntegralCoeffField (I := I) (M := M) g₀ r s' Φ S hS hSI hjoint).toSection x)) :=
+      key _
+    _ = L (∫ t in (0 : ℝ)..1, TensorRSSpace.toModel ((Φ t).toSection x)) :=
+      congrArg L (pathIntegralCoeffField_toModel g₀ r s' Φ S hS hSI hjoint x)
+    _ = ∫ t in (0 : ℝ)..1, L (TensorRSSpace.toModel ((Φ t).toSection x)) :=
+      (L.intervalIntegral_comp_comm hIIm).symm
+    _ = _ := intervalIntegral.integral_congr (fun t _ => (key (Φ t)).symm)
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 theorem coeffApp_integrable
@@ -381,32 +373,23 @@ theorem coeffApp_integrable
       (fun t : ℝ => unitModel (I := I) (M := M) g₀ s
         (operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v)
       volume 0 1 := by
-  set u : Tensor0SSpace r I x :=
+  let u : Tensor0SSpace r I x :=
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x)
-      (unitTensor (I := I) (M := M) x) with hu
-  have hkey : ∀ t : ℝ,
-      unitModel (I := I) (M := M) g₀ s
-          (operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v =
-        ((TensorRSSpace.toModel ((Φ t).toSection x))
-          (Tensor0SSpace.toModel u)) v := by
-    intro t
+      (unitTensor (I := I) (M := M) x)
+  let L : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
+    (ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ v).comp
+      (ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E) (Tensor0SSpace.toModel u))
+  have hkey : (fun t : ℝ => unitModel (I := I) (M := M) g₀ s
+      (operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v) =
+      (fun t : ℝ => L (TensorRSSpace.toModel ((Φ t).toSection x))) := by
+    funext t
+    change unitModel (I := I) (M := M) g₀ s
+        (operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v =
+      ((TensorRSSpace.toModel ((Φ t).toSection x)) (Tensor0SSpace.toModel u)) v
     rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
       toModel_tensorRS_apply (I := I) r s x ((Φ t).toSection x) u]
-  have hcontApp : ContinuousOn (fun t : ℝ =>
-      ((TensorRSSpace.toModel ((Φ t).toSection x))
-        (Tensor0SSpace.toModel u)) v) S := by
-    have hstep : ContinuousOn (fun t : ℝ =>
-        (TensorRSSpace.toModel ((Φ t).toSection x)) (Tensor0SSpace.toModel u)) S :=
-      (ContinuousLinearMap.apply ℝ (Tensor0SModel s ℝ E)
-        (Tensor0SSpace.toModel u)).continuous.comp_continuousOn (hcont x)
-    exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin s => E) ℝ v).continuous.comp_continuousOn
-      hstep
-  have hcontFinal : ContinuousOn (fun t : ℝ =>
-      unitModel (I := I) (M := M) g₀ s
-        (operatorFieldApply (I := I) (M := M) g₀ r s (Φ t) W) x v) S := by
-    refine hcontApp.congr (fun t _ => ?_)
-    exact (hkey t).symm
-  exact (hcontFinal.mono hSI).intervalIntegrable
+  rw [hkey]
+  exact ((L.continuous.comp_continuousOn (hcont x)).mono hSI).intervalIntegrable
 
 
 end TensorSpectral

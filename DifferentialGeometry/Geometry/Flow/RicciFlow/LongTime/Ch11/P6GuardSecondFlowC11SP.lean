@@ -352,11 +352,11 @@ theorem secondBlowup_assemble_C11SP
     have hr2 : 0 < r i ^ 2 := pow_pos (hr i) 2
     have h1 : 2 ≤ (t i : ℝ) * (r i ^ 2)⁻¹ := by
       rw [le_mul_inv_iff₀ hr2]
-      linarith only [htime i]
+      exact (htime i).le
     rw [hQeq i]
-    calc 2 * Hbase = Hbase * 2 := by ring
+    calc 2 * Hbase = Hbase * 2 := mul_comm _ _
       _ ≤ Hbase * ((t i : ℝ) * (r i ^ 2)⁻¹) := mul_le_mul_of_nonneg_left h1 hHpos.le
-      _ = (t i : ℝ) * (Hbase * (r i ^ 2)⁻¹) := by ring
+      _ = (t i : ℝ) * (Hbase * (r i ^ 2)⁻¹) := mul_left_comm _ _ _
   have hage : Tendsto (fun m => (t (iF m) : ℝ) * R₂ m) atTop atTop := by
     apply tendsto_atTop_mono' atTop _ (hqtop.const_mul_atTop (by linarith only [hHpos] :
       (0 : ℝ) < 2 * Hbase))
@@ -368,7 +368,8 @@ theorem secondBlowup_assemble_C11SP
     have h3 : 0 ≤ qc m := (hqc m).le
     calc 2 * Hbase * qc m ≤ (t (iF m) : ℝ) * Q (iF m) * qc m :=
           mul_le_mul_of_nonneg_right h1 h3
-      _ = (t (iF m) : ℝ) * (qc m * Q (iF m)) := by ring
+      _ = (t (iF m) : ℝ) * (qc m * Q (iF m)) := by
+        rw [mul_assoc, mul_comm (Q (iF m)) (qc m)]
   have hiT : Tendsto (fun m => (t (iF m) : ℝ)) atTop atTop :=
     htlim.comp hiMono.tendsto_atTop
   have hcan : ∀ᶠ m in atTop,
@@ -390,7 +391,7 @@ theorem secondBlowup_assemble_C11SP
       have hi : 0 ≤ (r (iF m) ^ 2)⁻¹ := by positivity
       calc max Kb (4 * max C2 1) * (r (iF m) ^ 2)⁻¹ ≤ (qc m * Hbase) * (r (iF m) ^ 2)⁻¹ :=
             mul_le_mul_of_nonneg_right h hi
-        _ = qc m * (Hbase * (r (iF m) ^ 2)⁻¹) := by ring
+        _ = qc m * (Hbase * (r (iF m) ^ 2)⁻¹) := mul_assoc _ _ _
     obtain ⟨Wc, hchart, hpcomp, hgap⟩ := exists_seed_volume_base_CXSP (hsmall (iF m)) hyball
       hhigh (fun z hz hzR => (hcanTC (idx (iF m)) (t (iF m)) (p (iF m)) (r (iF m)) hT
         (htime _) (hsmall _) (hvolF _) z hz hzR).1)
@@ -511,20 +512,14 @@ theorem guard_secondBlowupFlow_C11SP
     hG64 S F q hTower hdiag hacc hrad hord hb (2 * A + 3) hAfac
   obtain ⟨θ, K0, _J, hθ, hK0, _hJ, hG64B⟩ :=
     hG64A (2 * A + 1) 1 1 (by linarith only [hA]) one_pos one_pos (by linarith only)
-  have hH0pos : 0 < H0 := by linarith only [hH0]
-  have hHpos : 0 < Hbase := by linarith only [hHbase]
+  have hH0pos : 0 < H0 := (by norm_num : (0 : ℝ) < 4).trans_le hH0
+  have hHpos : 0 < Hbase := (by norm_num : (0 : ℝ) < 4).trans_le hHbase
   have hχ : 0 < Hbase / H0 := div_pos hHpos hH0pos
   have hχH0 : Hbase / H0 * H0 = Hbase := div_mul_cancel₀ Hbase hH0pos.ne'
-  have hsqrtH : 2 ≤ Real.sqrt Hbase := by
-    have h4 : Real.sqrt 4 = 2 := by
-      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [← h4]
-    exact Real.sqrt_le_sqrt hHbase
-  have hsqrtH0 : 2 ≤ Real.sqrt H0 := by
-    have h4 : Real.sqrt 4 = 2 := by
-      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [← h4]
-    exact Real.sqrt_le_sqrt hH0
+  have h4 : Real.sqrt 4 = 2 := by
+    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+  have hsqrtH : 2 ≤ Real.sqrt Hbase := h4 ▸ Real.sqrt_le_sqrt hHbase
+  have hsqrtH0 : 2 ≤ Real.sqrt H0 := h4 ▸ Real.sqrt_le_sqrt hH0
   have hrhoH : rho / Real.sqrt Hbase ≤ A + 1 / 2 := by
     rw [div_le_iff₀ (by linarith only [hsqrtH])]
     nlinarith only [hrhoB, hsqrtH, hA]

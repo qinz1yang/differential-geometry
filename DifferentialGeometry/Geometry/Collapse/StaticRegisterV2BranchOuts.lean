@@ -254,8 +254,9 @@ theorem tcp05_row_out_VAL3 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (h
       b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
-      Tcp05OutV2 P eg :=
-  tcp05_row heg heg1 hν hν1
+      Tcp05OutV2 P eg := by
+  have h := tcp05_row heg heg1 hν hν1
+  exact h
 
 /-- **Verbatim check**: `egp06_row` concludes the `Out` above. -/
 theorem egp06_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
@@ -277,8 +278,9 @@ theorem egp06_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        Egp06OutV2 P eg :=
-  egp06_row hΔ hβ₂ hβ₂1 heg heg1
+        Egp06OutV2 P eg := by
+  have h := egp06_row hΔ hβ₂ hβ₂1 heg heg1
+  exact h
 
 /-- **Verbatim check**: `sgp04_row` concludes the `Out` above. -/
 theorem sgp04_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
@@ -297,8 +299,9 @@ theorem sgp04_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        Sgp04OutV2 P eg :=
-  sgp04_row hΔ hβ₂ hβ₂1 heg heg1
+        Sgp04OutV2 P eg := by
+  have h := sgp04_row hΔ hβ₂ hβ₂1 heg heg1
+  exact h
 
 /-- **Verbatim check**: `tcp06_row` concludes the `Out` above. -/
 theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
@@ -320,8 +323,9 @@ theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (h
       b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
-      Tcp06OutV2 P Γ sg eg :=
-  tcp06_row hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
+      Tcp06OutV2 P Γ sg eg := by
+  have h := tcp06_row hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
+  exact h
 
 /-- **Verbatim check**: `egp07_row_C14` concludes the `Out` above. -/
 theorem egp07_row_C14_out_VAL3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
@@ -346,8 +350,9 @@ theorem egp07_row_C14_out_VAL3 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         1600 * (1000000 * Δ) ≤ T → 20 * Λz ≤ T → 0 < ζ →
         ζ ≤ (eg / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 → ζ ≤ 1 / (1000 * (1000000 * Δ)) →
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
-        Egp07OutV2 P Γ Sg eg :=
-  egp07_row_C14 hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
+        Egp07OutV2 P Γ Sg eg := by
+  have h := egp07_row_C14 hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
+  exact h
 
 /-- **Verbatim check**: `sgp06_row_C14` concludes the `Out` above. -/
 theorem sgp06_row_C14_out_VAL3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
@@ -368,7 +373,8 @@ theorem sgp06_row_C14_out_VAL3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         0 < σs → σs < θ ^ 2 / 10 ^ 6 → vs < θ / 100 →
         0 < ζ → ζ < θ ^ 2 / 10 ^ 6 → ζ < 1 / (100 * (1000000 * Δ)) →
         εr < θ / (100 * (1000000 * Δ)) →
-        Sgp06OutV2 P Γ sg eg :=
-  sgp06_row_C14 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+        Sgp06OutV2 P Γ sg eg := by
+  have h := sgp06_row_C14 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+  exact h
 
 end DifferentialGeometry.Geometry.Collapse

@@ -81,11 +81,11 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
     have h1 : IsSmoothEmbedding
         𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) → ℝ) I ∞
         (Subtype.val : {x : V // fW x = y₀} → V) :=
-      isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by simp)
+      isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by decide)
         (contMDiff_regularFiberInclusion fW y₀ hsm hregF) IsEmbedding.subtypeVal
         (mfderiv_regularFiberInclusion_injective fW y₀ hsm hregF)
         (fun _ => BoundarylessManifold.isInteriorPoint)
-    exact (IsSmoothEmbedding.of_opens V).comp h1 (by simp)
+    exact (IsSmoothEmbedding.of_opens V).comp h1 (by decide)
   have hrange_sub : range ψ ⊆ range (Subtype.val ∘ Subtype.val : {x : V // fW x = y₀} → N) := by
     rw [hψr]
     rintro x ⟨hxR, hxb⟩
@@ -94,7 +94,7 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
   let ψ' := hincl.lift ψ hrange_sub
   have hψ'emb : IsSmoothEmbedding IF
       𝓘(ℝ, Fin (Module.finrank ℝ E - Module.finrank ℝ (EuclideanSpace ℝ (Fin k))) → ℝ) ∞ ψ' :=
-    hincl.isSmoothEmbedding_lift hψ (by simp) hrange_sub
+    hincl.isSmoothEmbedding_lift hψ (by decide) hrange_sub
   have hψ'surj : ∀ z : {x : V // fW x = y₀}, ∃ w, ψ' w = z := by
     intro z
     have hz : (z.1.1 : N) ∈ range ψ := by
@@ -116,20 +116,20 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
     exact q.2
   obtain ⟨hcsm, hcemb, hcrange, hc0, hcinj⟩ := univBall_data_BAUGD b₀ hε'
   have hcEmb : IsSmoothEmbedding (𝓡 k) (𝓡 k) ∞ (OpenPartialHomeomorph.univBall b₀ ε') :=
-    isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by simp) hcsm.contMDiff hcemb
+    isSmoothEmbedding_of_injective_mfderiv_of_interior_GSF (by decide) hcsm.contMDiff hcemb
       (fun x => by rw [mfderiv_eq_fderiv]; exact hcinj x)
       (fun _ => BoundarylessManifold.isInteriorPoint)
   let j : Q → EuclideanSpace ℝ (Fin k) := Subtype.val ∘ Subtype.val
   have hj : IsSmoothEmbedding (𝓡 k) (𝓡 k) ∞ j :=
     (IsSmoothEmbedding.of_opens (I := 𝓡 k) O).comp (IsSmoothEmbedding.of_opens (I := 𝓡 k) Q)
-      (by simp)
+      (by decide)
   have hcj : range (OpenPartialHomeomorph.univBall b₀ ε') ⊆ range j := by
     rw [hcrange]
     intro x hx
     obtain ⟨q, hq, rfl⟩ := hballQ hx
     exact ⟨⟨q, hq⟩, rfl⟩
   let ιQ := hj.lift (OpenPartialHomeomorph.univBall b₀ ε') hcj
-  have hιQ : IsSmoothEmbedding (𝓡 k) (𝓡 k) ∞ ιQ := hj.isSmoothEmbedding_lift hcEmb (by simp) hcj
+  have hιQ : IsSmoothEmbedding (𝓡 k) (𝓡 k) ∞ ιQ := hj.isSmoothEmbedding_lift hcEmb (by decide) hcj
   have hjιQ : ∀ x, ((ιQ x : Q) : O).1 = OpenPartialHomeomorph.univBall b₀ ε' x :=
     fun x => hj.comp_lift hcj x
   -- the trivialization restricted to `fibre × (small ball)`
@@ -141,7 +141,7 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
   have hΦ₂ : IsSmoothEmbedding (IF.prod (𝓡 k)) I ∞
       ((Subtype.val : V → N) ∘ (Subtype.val : U → V) ∘ Θ ∘ Prod.map ψ' ιQ) :=
     (IsSmoothEmbedding.of_opens V).comp ((IsSmoothEmbedding.of_opens (I := I) U).comp
-      (hΘemb.comp (hψ'emb.prodMap hιQ) (by simp)) (by simp)) (by simp)
+      (hΘemb.comp (hψ'emb.prodMap hιQ) (by decide)) (by decide)) (by decide)
   have hswap : IsSmoothEmbedding ((𝓡 k).prod IF) (IF.prod (𝓡 k)) ∞
       (Prod.swap : EuclideanSpace ℝ (Fin k) × F → F × EuclideanSpace ℝ (Fin k)) :=
     isSmoothEmbedding_of_isLocalDiffeomorph_of_injective
@@ -153,8 +153,9 @@ theorem exists_productChart_of_proper_submersion_BAUGD {k : ℕ} (hk : 0 < k)
     exact (congrArg Subtype.val (hΘf (ψ' z, ιQ x))).trans (hjιQ x)
   refine ⟨ε', hε', fun x hx => hQε (hballQ hx),
     ((Subtype.val : V → N) ∘ (Subtype.val : U → V) ∘ Θ ∘ Prod.map ψ' ιQ) ∘ Prod.swap,
-    hΦ₂.comp hswap (by simp), ?_, fun x z => hgΘ z x⟩
-  ext p
+    hΦ₂.comp hswap (by decide), ?_, fun x z => hgΘ z x⟩
+  apply Set.ext
+  intro p
   constructor
   · rintro ⟨⟨x, z⟩, rfl⟩
     refine ⟨(Θ (ψ' z, ιQ x)).1.2, ?_⟩

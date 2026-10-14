@@ -278,6 +278,9 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with
     (fun j b => ((records j).static b).window_smooth) hzero hmark P hε hεc hεcε hεc₀ hfine
     Q hbase hnominal hQlarge.le le_rfl
 
+private theorem uniformFineCutoffMapAnd {p q r : Prop} (h : p ∧ q) (f : q → r) : p ∧ r :=
+  ⟨h.1, f h.2⟩
+
 /-- Forget the distance certificate from the same producer result. -/
 theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with_radial_coordinates :
     ∃ (fixed : StaticCapScaffold) (recenterConstant : ℝ), 4 ≤ recenterConstant ∧
@@ -393,44 +396,42 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) := by
   obtain ⟨_, _, distanceProjectionSource⟩ :=
     exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with_radial_coordinates_with_distance_scalars.{u}
-  obtain ⟨fixed, recenterConstant, distanceProjectionh1⟩ := distanceProjectionSource
-  refine ⟨fixed, recenterConstant, ?_⟩
+  refine Exists.imp (fun fixed projectionTail => ?_) distanceProjectionSource
+  refine Exists.imp (fun recenterConstant distanceProjectionh1 => ?_) projectionTail
   obtain ⟨distanceProjectionfield2, distanceProjectionh3⟩ := distanceProjectionh1
   refine ⟨distanceProjectionfield2.1, ?_⟩
-  obtain ⟨εcoarse, distanceProjectionh4⟩ := distanceProjectionh3
-  refine ⟨εcoarse, ?_⟩
-  obtain ⟨distanceProjectionfield5, distanceProjectionh6⟩ := distanceProjectionh4
-  refine ⟨distanceProjectionfield5, ?_⟩
+  refine Exists.imp (fun εcoarse distanceProjectionh4 => ?_) distanceProjectionh3
+  refine uniformFineCutoffMapAnd distanceProjectionh4 (fun distanceProjectionh6 => ?_)
   intro P₀ g₀ Dtrace Dbig r tol Ctime distanceProjectionx7 distanceProjectionx8 distanceProjectionx9
     distanceProjectionx10 distanceProjectionx11
   have distanceProjectionh12 := @distanceProjectionh6 P₀ g₀ Dtrace Dbig r tol Ctime
     distanceProjectionx7 distanceProjectionx8 distanceProjectionx9 distanceProjectionx10
     distanceProjectionx11
-  obtain ⟨εold, δold, distanceProjectionh13⟩ := distanceProjectionh12
-  refine ⟨εold, δold, ?_⟩
-  obtain ⟨distanceProjectionfield14, distanceProjectionfield15, distanceProjectionh16⟩ :=
-    distanceProjectionh13
-  refine ⟨distanceProjectionfield14, distanceProjectionfield15, ?_⟩
+  refine Exists.imp (fun εold projectionTail => ?_) distanceProjectionh12
+  refine Exists.imp (fun δold distanceProjectionh13 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh13 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh16 => ?_)
   intro m accuracy distanceProjectionx17 ηrecord distanceProjectionx18
   have distanceProjectionh19 := @distanceProjectionh16 m accuracy distanceProjectionx17 ηrecord
     distanceProjectionx18
-  obtain ⟨δ, ε₀, Λq, distanceProjectionh20⟩ := distanceProjectionh19
-  refine ⟨δ, ε₀, Λq, ?_⟩
-  obtain ⟨distanceProjectionfield21, distanceProjectionfield22, distanceProjectionfield23,
-    distanceProjectionfield24, distanceProjectionfield25, distanceProjectionh26⟩ :=
-    distanceProjectionh20
-  refine ⟨distanceProjectionfield21, distanceProjectionfield22, distanceProjectionfield23,
-    distanceProjectionfield24, distanceProjectionfield25, ?_⟩
+  refine Exists.imp (fun δ projectionTail => ?_) distanceProjectionh19
+  refine Exists.imp (fun ε₀ projectionTail => ?_) projectionTail
+  refine Exists.imp (fun Λq distanceProjectionh20 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh20 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh26 => ?_)
   intro q0 distanceProjectionx27 Λmax coreFloor distanceProjectionx28 distanceProjectionx29 Qlower
   have distanceProjectionh30 := @distanceProjectionh26 q0 distanceProjectionx27 Λmax coreFloor
     distanceProjectionx28 distanceProjectionx29 Qlower
-  obtain ⟨Q, v, distanceProjectionh31⟩ := distanceProjectionh30
-  refine ⟨Q, v, ?_⟩
-  obtain ⟨distanceProjectionfield32, distanceProjectionfield33, distanceProjectionfield34,
-    distanceProjectionfield35, distanceProjectionfield36, distanceProjectionh37⟩ :=
-    distanceProjectionh31
-  refine ⟨distanceProjectionfield32, distanceProjectionfield33, distanceProjectionfield34,
-    distanceProjectionfield35, distanceProjectionfield36, ?_⟩
+  refine Exists.imp (fun Q projectionTail => ?_) distanceProjectionh30
+  refine Exists.imp (fun v distanceProjectionh31 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh31 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh37 => ?_)
   intro p₀ distanceProjectionx38 distanceProjectionx39 distanceProjectionx40 H initial
     distanceProjectionx41 ρold distanceProjectionx42 s G L hsing stepParameters
     distanceProjectionx43
@@ -444,34 +445,58 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with
   have distanceProjectionh54 := @distanceProjectionh44 distanceProjectionx45 distanceProjectionx46 ε
     Λ P distanceProjectionx47 εc distanceProjectionx48 distanceProjectionx49 distanceProjectionx50
     distanceProjectionx51 distanceProjectionx52 distanceProjectionx53
-  obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal, hδOriginal,
-    rotation, hmark, side, horder, hδ1, Nrecord, eOriginal, distanceProjectionh55⟩ :=
-    distanceProjectionh54
-  refine ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal, hδOriginal,
-    rotation, hmark, side, horder, hδ1, Nrecord, eOriginal, ?_⟩
-  obtain ⟨distanceProjectionfield56, distanceProjectionfield57, distanceProjectionfield58,
-    distanceProjectionfield59, distanceProjectionfield60, distanceProjectionfield61,
-    distanceProjectionfield62, distanceProjectionfield63, distanceProjectionfield64,
-    distanceProjectionfield65, distanceProjectionfield66, distanceProjectionfield67,
-    distanceProjectionfield68, distanceProjectionfield69, distanceProjectionfield70,
-    distanceProjectionfield71, distanceProjectionfield72, distanceProjectionfield73,
-    distanceProjectionfield74, distanceProjectionfield75, distanceProjectionfield76,
-    distanceProjectionfield77, distanceProjectionfield78, distanceProjectionfield79,
-    distanceProjectionfield80, distanceProjectionfield81, distanceProjectionfield82,
-    distanceProjectionfield83, distanceProjectionfield84, distanceProjectionfield85,
-    distanceProjectionfield86, distanceProjectionfield87, distanceProjectionfield88,
-    distanceProjectionh89⟩ := distanceProjectionh55
-  refine ⟨distanceProjectionfield56, distanceProjectionfield57, distanceProjectionfield58,
-    distanceProjectionfield59, distanceProjectionfield60, distanceProjectionfield61,
-    distanceProjectionfield62, distanceProjectionfield63, distanceProjectionfield64,
-    distanceProjectionfield65, distanceProjectionfield66, distanceProjectionfield67,
-    distanceProjectionfield68, distanceProjectionfield69, distanceProjectionfield70,
-    distanceProjectionfield71, distanceProjectionfield72, distanceProjectionfield73,
-    distanceProjectionfield74, distanceProjectionfield75, distanceProjectionfield76,
-    distanceProjectionfield77, distanceProjectionfield78, distanceProjectionfield79,
-    distanceProjectionfield80, distanceProjectionfield81, distanceProjectionfield82,
-    distanceProjectionfield83, distanceProjectionfield84, distanceProjectionfield85,
-    distanceProjectionfield86, distanceProjectionfield87, distanceProjectionfield88, ?_⟩
+  refine Exists.imp (fun Qout projectionTail => ?_) distanceProjectionh54
+  refine Exists.imp (fun E projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hOld projectionTail => ?_) projectionTail
+  refine Exists.imp (fun K projectionTail => ?_) projectionTail
+  refine Exists.imp (fun initialK projectionTail => ?_) projectionTail
+  refine Exists.imp (fun i projectionTail => ?_) projectionTail
+  refine Exists.imp (fun parameters projectionTail => ?_) projectionTail
+  refine Exists.imp (fun n projectionTail => ?_) projectionTail
+  refine Exists.imp (fun δOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun kOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun NOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hδOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun rotation projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hmark projectionTail => ?_) projectionTail
+  refine Exists.imp (fun side projectionTail => ?_) projectionTail
+  refine Exists.imp (fun horder projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hδ1 projectionTail => ?_) projectionTail
+  refine Exists.imp (fun Nrecord projectionTail => ?_) projectionTail
+  refine Exists.imp (fun eOriginal distanceProjectionh55 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh55 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh89 => ?_)
   exact distanceProjectionh89.1
 
 open OneStepIncoming in
@@ -879,53 +904,51 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coor
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) := by
   obtain ⟨_, _, distanceProjectionSource⟩ :=
     exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coordinates_with_distance_scalars.{u}
-  obtain ⟨fixed, recenterConstant, distanceProjectionh1⟩ := distanceProjectionSource
-  refine ⟨fixed, recenterConstant, ?_⟩
+  refine Exists.imp (fun fixed projectionTail => ?_) distanceProjectionSource
+  refine Exists.imp (fun recenterConstant distanceProjectionh1 => ?_) projectionTail
   obtain ⟨distanceProjectionfield2, distanceProjectionh3⟩ := distanceProjectionh1
   refine ⟨distanceProjectionfield2.1, ?_⟩
   intro P₀ g₀ η distanceProjectionx4
   have distanceProjectionh5 := @distanceProjectionh3 P₀ g₀ η distanceProjectionx4
-  obtain ⟨εP, εbar, distanceProjectionh6⟩ := distanceProjectionh5
-  refine ⟨εP, εbar, ?_⟩
-  obtain ⟨distanceProjectionfield7, distanceProjectionfield8, distanceProjectionfield9,
-    distanceProjectionfield10, distanceProjectionh11⟩ := distanceProjectionh6
-  refine ⟨distanceProjectionfield7, distanceProjectionfield8, distanceProjectionfield9,
-    distanceProjectionfield10, ?_⟩
+  refine Exists.imp (fun εP projectionTail => ?_) distanceProjectionh5
+  refine Exists.imp (fun εbar distanceProjectionh6 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh6 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh11 => ?_)
   intro Dtrace Dbig r tol Ctime distanceProjectionx12 distanceProjectionx13 distanceProjectionx14
     distanceProjectionx15 distanceProjectionx16
   have distanceProjectionh17 := @distanceProjectionh11 Dtrace Dbig r tol Ctime distanceProjectionx12
     distanceProjectionx13 distanceProjectionx14 distanceProjectionx15 distanceProjectionx16
-  obtain ⟨εold, δold, distanceProjectionh18⟩ := distanceProjectionh17
-  refine ⟨εold, δold, ?_⟩
-  obtain ⟨distanceProjectionfield19, distanceProjectionfield20, distanceProjectionh21⟩ :=
-    distanceProjectionh18
-  refine ⟨distanceProjectionfield19, distanceProjectionfield20, ?_⟩
+  refine Exists.imp (fun εold projectionTail => ?_) distanceProjectionh17
+  refine Exists.imp (fun δold distanceProjectionh18 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh18 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh21 => ?_)
   intro m accuracy distanceProjectionx22 ηrecord distanceProjectionx23
   have distanceProjectionh24 := @distanceProjectionh21 m accuracy distanceProjectionx22 ηrecord
     distanceProjectionx23
-  obtain ⟨δ, εcut, distanceProjectionh25⟩ := distanceProjectionh24
-  refine ⟨δ, εcut, ?_⟩
-  obtain ⟨distanceProjectionfield26, distanceProjectionfield27, distanceProjectionfield28,
-    distanceProjectionfield29, distanceProjectionfield30, distanceProjectionh31⟩ :=
-    distanceProjectionh25
-  refine ⟨distanceProjectionfield26, distanceProjectionfield27, distanceProjectionfield28,
-    distanceProjectionfield29, distanceProjectionfield30, ?_⟩
+  refine Exists.imp (fun δ projectionTail => ?_) distanceProjectionh24
+  refine Exists.imp (fun εcut distanceProjectionh25 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh25 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh31 => ?_)
   intro C1 C2 distanceProjectionx32
   have distanceProjectionh33 := @distanceProjectionh31 C1 C2 distanceProjectionx32
-  obtain ⟨C, Λ, distanceProjectionh34⟩ := distanceProjectionh33
-  refine ⟨C, Λ, ?_⟩
-  obtain ⟨distanceProjectionfield35, distanceProjectionfield36, distanceProjectionh37⟩ :=
-    distanceProjectionh34
-  refine ⟨distanceProjectionfield35, distanceProjectionfield36, ?_⟩
+  refine Exists.imp (fun C projectionTail => ?_) distanceProjectionh33
+  refine Exists.imp (fun Λ distanceProjectionh34 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh34 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh37 => ?_)
   intro qcan originalCoreFloor protectedFloor Kfine distanceProjectionx38 distanceProjectionx39
     distanceProjectionx40 distanceProjectionx41
   have distanceProjectionh42 := @distanceProjectionh37 qcan originalCoreFloor protectedFloor Kfine
     distanceProjectionx38 distanceProjectionx39 distanceProjectionx40 distanceProjectionx41
-  obtain ⟨Q, v, distanceProjectionh43⟩ := distanceProjectionh42
-  refine ⟨Q, v, ?_⟩
-  obtain ⟨distanceProjectionfield44, distanceProjectionfield45, distanceProjectionfield46,
-    distanceProjectionh47⟩ := distanceProjectionh43
-  refine ⟨distanceProjectionfield44, distanceProjectionfield45, distanceProjectionfield46, ?_⟩
+  refine Exists.imp (fun Q projectionTail => ?_) distanceProjectionh42
+  refine Exists.imp (fun v distanceProjectionh43 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh43 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh47 => ?_)
   intro p₀ distanceProjectionx48 distanceProjectionx49 distanceProjectionx50 H initial
     distanceProjectionx51 ρold distanceProjectionx52 s G L hsing stepParameters
     distanceProjectionx53
@@ -937,49 +960,72 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coor
     distanceProjectionx59 distanceProjectionx60
   have distanceProjectionh61 := @distanceProjectionh54 distanceProjectionx55 distanceProjectionx56
     distanceProjectionx57 distanceProjectionx58 distanceProjectionx59 distanceProjectionx60
-  obtain ⟨ρ, hρ, distanceProjectionh62⟩ := distanceProjectionh61
-  refine ⟨ρ, hρ, ?_⟩
-  obtain ⟨distanceProjectionfield63, distanceProjectionfield64, distanceProjectionfield65,
-    distanceProjectionfield66, distanceProjectionfield67, distanceProjectionh68⟩ :=
-    distanceProjectionh62
-  refine ⟨distanceProjectionfield63, distanceProjectionfield64, distanceProjectionfield65,
-    distanceProjectionfield66, distanceProjectionfield67, ?_⟩
+  refine Exists.imp (fun ρ projectionTail => ?_) distanceProjectionh61
+  refine Exists.imp (fun hρ distanceProjectionh62 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh62 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh68 => ?_)
   try dsimp only at distanceProjectionh68 ⊢
-  obtain ⟨P, distanceProjectionh69⟩ := distanceProjectionh68
-  refine ⟨P, ?_⟩
-  obtain ⟨distanceProjectionfield70, distanceProjectionfield71, distanceProjectionfield72,
-    distanceProjectionfield73, distanceProjectionfield74, distanceProjectionh75⟩ :=
-    distanceProjectionh69
-  refine ⟨distanceProjectionfield70, distanceProjectionfield71, distanceProjectionfield72,
-    distanceProjectionfield73, distanceProjectionfield74, ?_⟩
-  obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal, hδOriginal,
-    rotation, hmark, side, horder, hδ1, Nrecord, eOriginal, distanceProjectionh76⟩ :=
-    distanceProjectionh75
-  refine ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal, hδOriginal,
-    rotation, hmark, side, horder, hδ1, Nrecord, eOriginal, ?_⟩
-  obtain ⟨distanceProjectionfield77, distanceProjectionfield78, distanceProjectionfield79,
-    distanceProjectionfield80, distanceProjectionfield81, distanceProjectionfield82,
-    distanceProjectionfield83, distanceProjectionfield84, distanceProjectionfield85,
-    distanceProjectionfield86, distanceProjectionfield87, distanceProjectionfield88,
-    distanceProjectionfield89, distanceProjectionfield90, distanceProjectionfield91,
-    distanceProjectionfield92, distanceProjectionfield93, distanceProjectionfield94,
-    distanceProjectionfield95, distanceProjectionfield96, distanceProjectionfield97,
-    distanceProjectionfield98, distanceProjectionfield99, distanceProjectionfield100,
-    distanceProjectionfield101, distanceProjectionfield102, distanceProjectionfield103,
-    distanceProjectionfield104, distanceProjectionfield105, distanceProjectionfield106,
-    distanceProjectionfield107, distanceProjectionfield108, distanceProjectionfield109,
-    distanceProjectionh110⟩ := distanceProjectionh76
-  refine ⟨distanceProjectionfield77, distanceProjectionfield78, distanceProjectionfield79,
-    distanceProjectionfield80, distanceProjectionfield81, distanceProjectionfield82,
-    distanceProjectionfield83, distanceProjectionfield84, distanceProjectionfield85,
-    distanceProjectionfield86, distanceProjectionfield87, distanceProjectionfield88,
-    distanceProjectionfield89, distanceProjectionfield90, distanceProjectionfield91,
-    distanceProjectionfield92, distanceProjectionfield93, distanceProjectionfield94,
-    distanceProjectionfield95, distanceProjectionfield96, distanceProjectionfield97,
-    distanceProjectionfield98, distanceProjectionfield99, distanceProjectionfield100,
-    distanceProjectionfield101, distanceProjectionfield102, distanceProjectionfield103,
-    distanceProjectionfield104, distanceProjectionfield105, distanceProjectionfield106,
-    distanceProjectionfield107, distanceProjectionfield108, distanceProjectionfield109, ?_⟩
+  refine Exists.imp (fun P distanceProjectionh69 => ?_) distanceProjectionh68
+  refine uniformFineCutoffMapAnd distanceProjectionh69 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh75 => ?_)
+  refine Exists.imp (fun Qout projectionTail => ?_) distanceProjectionh75
+  refine Exists.imp (fun E projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hOld projectionTail => ?_) projectionTail
+  refine Exists.imp (fun K projectionTail => ?_) projectionTail
+  refine Exists.imp (fun initialK projectionTail => ?_) projectionTail
+  refine Exists.imp (fun i projectionTail => ?_) projectionTail
+  refine Exists.imp (fun parameters projectionTail => ?_) projectionTail
+  refine Exists.imp (fun n projectionTail => ?_) projectionTail
+  refine Exists.imp (fun δOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun kOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun NOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hδOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun rotation projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hmark projectionTail => ?_) projectionTail
+  refine Exists.imp (fun side projectionTail => ?_) projectionTail
+  refine Exists.imp (fun horder projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hδ1 projectionTail => ?_) projectionTail
+  refine Exists.imp (fun Nrecord projectionTail => ?_) projectionTail
+  refine Exists.imp (fun eOriginal distanceProjectionh76 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd distanceProjectionh76 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun distanceProjectionh110 => ?_)
   exact distanceProjectionh110.1
 
 /-- Forget the radial certificate from the same stronger producer result. -/
@@ -1095,41 +1141,40 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks :
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) := by
   have radialProjectionSource :=
     exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with_radial_coordinates.{u}
-  obtain ⟨fixed, recenterConstant, radialProjectionh1⟩ := radialProjectionSource
-  refine ⟨fixed, recenterConstant, ?_⟩
-  obtain ⟨radialProjectionfield2, radialProjectionh3⟩ := radialProjectionh1
-  refine ⟨radialProjectionfield2, ?_⟩
-  obtain ⟨εcoarse, radialProjectionh4⟩ := radialProjectionh3
-  refine ⟨εcoarse, ?_⟩
-  obtain ⟨radialProjectionfield5, radialProjectionh6⟩ := radialProjectionh4
-  refine ⟨radialProjectionfield5, ?_⟩
+  refine Exists.imp (fun fixed projectionTail => ?_) radialProjectionSource
+  refine Exists.imp (fun recenterConstant radialProjectionh1 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh1 (fun radialProjectionh3 => ?_)
+  refine Exists.imp (fun εcoarse radialProjectionh4 => ?_) radialProjectionh3
+  refine uniformFineCutoffMapAnd radialProjectionh4 (fun radialProjectionh6 => ?_)
   intro P₀ g₀ Dtrace Dbig r tol Ctime radialProjectionx7 radialProjectionx8 radialProjectionx9
     radialProjectionx10 radialProjectionx11
   have radialProjectionh12 := @radialProjectionh6 P₀ g₀ Dtrace Dbig r tol Ctime radialProjectionx7
     radialProjectionx8 radialProjectionx9 radialProjectionx10 radialProjectionx11
-  obtain ⟨εold, δold, radialProjectionh13⟩ := radialProjectionh12
-  refine ⟨εold, δold, ?_⟩
-  obtain ⟨radialProjectionfield14, radialProjectionfield15, radialProjectionh16⟩ :=
-    radialProjectionh13
-  refine ⟨radialProjectionfield14, radialProjectionfield15, ?_⟩
+  refine Exists.imp (fun εold projectionTail => ?_) radialProjectionh12
+  refine Exists.imp (fun δold radialProjectionh13 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh13 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh16 => ?_)
   intro m accuracy radialProjectionx17 ηrecord radialProjectionx18
   have radialProjectionh19 := @radialProjectionh16 m accuracy radialProjectionx17 ηrecord
     radialProjectionx18
-  obtain ⟨δ, ε₀, Λq, radialProjectionh20⟩ := radialProjectionh19
-  refine ⟨δ, ε₀, Λq, ?_⟩
-  obtain ⟨radialProjectionfield21, radialProjectionfield22, radialProjectionfield23,
-    radialProjectionfield24, radialProjectionfield25, radialProjectionh26⟩ := radialProjectionh20
-  refine ⟨radialProjectionfield21, radialProjectionfield22, radialProjectionfield23,
-    radialProjectionfield24, radialProjectionfield25, ?_⟩
+  refine Exists.imp (fun δ projectionTail => ?_) radialProjectionh19
+  refine Exists.imp (fun ε₀ projectionTail => ?_) projectionTail
+  refine Exists.imp (fun Λq radialProjectionh20 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh20 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh26 => ?_)
   intro q0 radialProjectionx27 Λmax coreFloor radialProjectionx28 radialProjectionx29 Qlower
   have radialProjectionh30 := @radialProjectionh26 q0 radialProjectionx27 Λmax coreFloor
     radialProjectionx28 radialProjectionx29 Qlower
-  obtain ⟨Q, v, radialProjectionh31⟩ := radialProjectionh30
-  refine ⟨Q, v, ?_⟩
-  obtain ⟨radialProjectionfield32, radialProjectionfield33, radialProjectionfield34,
-    radialProjectionfield35, radialProjectionfield36, radialProjectionh37⟩ := radialProjectionh31
-  refine ⟨radialProjectionfield32, radialProjectionfield33, radialProjectionfield34,
-    radialProjectionfield35, radialProjectionfield36, ?_⟩
+  refine Exists.imp (fun Q projectionTail => ?_) radialProjectionh30
+  refine Exists.imp (fun v radialProjectionh31 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh31 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh37 => ?_)
   intro p₀ radialProjectionx38 radialProjectionx39 radialProjectionx40 H initial radialProjectionx41
     ρold radialProjectionx42 s G L hsing stepParameters radialProjectionx43
   have radialProjectionh44 := @radialProjectionh37 p₀ radialProjectionx38 radialProjectionx39
@@ -1142,41 +1187,63 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks :
   have radialProjectionh54 := @radialProjectionh44 radialProjectionx45 radialProjectionx46 ε Λ P
     radialProjectionx47 εc radialProjectionx48 radialProjectionx49 radialProjectionx50
     radialProjectionx51 radialProjectionx52 radialProjectionx53
-  obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal, hδOriginal,
-    rotation, hmark, side, horder, hδ1, Nrecord, eOriginal, radialProjectionh55⟩ :=
-    radialProjectionh54
-  refine ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal, hδOriginal,
-    rotation, hmark, side, horder, hδ1, Nrecord, eOriginal, ?_⟩
-  obtain ⟨radialProjectionfield56, radialProjectionfield57, radialProjectionfield58,
-    radialProjectionfield59, radialProjectionfield60, radialProjectionfield61,
-    radialProjectionfield62, radialProjectionfield63, radialProjectionfield64,
-    radialProjectionfield65, radialProjectionfield66, radialProjectionfield67,
-    radialProjectionfield68, radialProjectionfield69, radialProjectionfield70,
-    radialProjectionfield71, radialProjectionfield72, radialProjectionfield73,
-    radialProjectionfield74, radialProjectionfield75, radialProjectionfield76,
-    radialProjectionfield77, radialProjectionfield78, radialProjectionfield79,
-    radialProjectionfield80, radialProjectionfield81, radialProjectionfield82,
-    radialProjectionfield83, radialProjectionfield84, radialProjectionfield85,
-    radialProjectionfield86, radialProjectionh87⟩ := radialProjectionh55
-  refine ⟨radialProjectionfield56, radialProjectionfield57, radialProjectionfield58,
-    radialProjectionfield59, radialProjectionfield60, radialProjectionfield61,
-    radialProjectionfield62, radialProjectionfield63, radialProjectionfield64,
-    radialProjectionfield65, radialProjectionfield66, radialProjectionfield67,
-    radialProjectionfield68, radialProjectionfield69, radialProjectionfield70,
-    radialProjectionfield71, radialProjectionfield72, radialProjectionfield73,
-    radialProjectionfield74, radialProjectionfield75, radialProjectionfield76,
-    radialProjectionfield77, radialProjectionfield78, radialProjectionfield79,
-    radialProjectionfield80, radialProjectionfield81, radialProjectionfield82,
-    radialProjectionfield83, radialProjectionfield84, radialProjectionfield85,
-    radialProjectionfield86, ?_⟩
+  refine Exists.imp (fun Qout projectionTail => ?_) radialProjectionh54
+  refine Exists.imp (fun E projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hOld projectionTail => ?_) projectionTail
+  refine Exists.imp (fun K projectionTail => ?_) projectionTail
+  refine Exists.imp (fun initialK projectionTail => ?_) projectionTail
+  refine Exists.imp (fun i projectionTail => ?_) projectionTail
+  refine Exists.imp (fun parameters projectionTail => ?_) projectionTail
+  refine Exists.imp (fun n projectionTail => ?_) projectionTail
+  refine Exists.imp (fun δOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun kOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun NOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hδOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun rotation projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hmark projectionTail => ?_) projectionTail
+  refine Exists.imp (fun side projectionTail => ?_) projectionTail
+  refine Exists.imp (fun horder projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hδ1 projectionTail => ?_) projectionTail
+  refine Exists.imp (fun Nrecord projectionTail => ?_) projectionTail
+  refine Exists.imp (fun eOriginal radialProjectionh55 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh55 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh87 => ?_)
   refine ⟨?_, radialProjectionh87.2⟩
   have radialProjectionh88 := radialProjectionh87.1
-  obtain ⟨Record, radialProjectionh89⟩ := radialProjectionh88
-  refine ⟨Record, ?_⟩
-  obtain ⟨radialProjectionfield90, radialProjectionfield91, radialProjectionfield92,
-    radialProjectionfield93, radialProjectionh94⟩ := radialProjectionh89
-  refine ⟨radialProjectionfield90, radialProjectionfield91, radialProjectionfield92,
-    radialProjectionfield93, ?_⟩
+  refine Exists.imp (fun Record radialProjectionh89 => ?_) radialProjectionh88
+  refine uniformFineCutoffMapAnd radialProjectionh89 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh94 => ?_)
   exact radialProjectionh94.1
 
 
@@ -1326,52 +1393,50 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le :
         (∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q) := by
   have radialProjectionSource :=
     exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coordinates.{u}
-  obtain ⟨fixed, recenterConstant, radialProjectionh1⟩ := radialProjectionSource
-  refine ⟨fixed, recenterConstant, ?_⟩
-  obtain ⟨radialProjectionfield2, radialProjectionh3⟩ := radialProjectionh1
-  refine ⟨radialProjectionfield2, ?_⟩
+  refine Exists.imp (fun fixed projectionTail => ?_) radialProjectionSource
+  refine Exists.imp (fun recenterConstant radialProjectionh1 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh1 (fun radialProjectionh3 => ?_)
   intro P₀ g₀ η radialProjectionx4
   have radialProjectionh5 := @radialProjectionh3 P₀ g₀ η radialProjectionx4
-  obtain ⟨εP, εbar, radialProjectionh6⟩ := radialProjectionh5
-  refine ⟨εP, εbar, ?_⟩
-  obtain ⟨radialProjectionfield7, radialProjectionfield8, radialProjectionfield9,
-    radialProjectionfield10, radialProjectionh11⟩ := radialProjectionh6
-  refine ⟨radialProjectionfield7, radialProjectionfield8, radialProjectionfield9,
-    radialProjectionfield10, ?_⟩
+  refine Exists.imp (fun εP projectionTail => ?_) radialProjectionh5
+  refine Exists.imp (fun εbar radialProjectionh6 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh6 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh11 => ?_)
   intro Dtrace Dbig r tol Ctime radialProjectionx12 radialProjectionx13 radialProjectionx14
     radialProjectionx15 radialProjectionx16
   have radialProjectionh17 := @radialProjectionh11 Dtrace Dbig r tol Ctime radialProjectionx12
     radialProjectionx13 radialProjectionx14 radialProjectionx15 radialProjectionx16
-  obtain ⟨εold, δold, radialProjectionh18⟩ := radialProjectionh17
-  refine ⟨εold, δold, ?_⟩
-  obtain ⟨radialProjectionfield19, radialProjectionfield20, radialProjectionh21⟩ :=
-    radialProjectionh18
-  refine ⟨radialProjectionfield19, radialProjectionfield20, ?_⟩
+  refine Exists.imp (fun εold projectionTail => ?_) radialProjectionh17
+  refine Exists.imp (fun δold radialProjectionh18 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh18 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh21 => ?_)
   intro m accuracy radialProjectionx22 ηrecord radialProjectionx23
   have radialProjectionh24 := @radialProjectionh21 m accuracy radialProjectionx22 ηrecord
     radialProjectionx23
-  obtain ⟨δ, εcut, radialProjectionh25⟩ := radialProjectionh24
-  refine ⟨δ, εcut, ?_⟩
-  obtain ⟨radialProjectionfield26, radialProjectionfield27, radialProjectionfield28,
-    radialProjectionfield29, radialProjectionfield30, radialProjectionh31⟩ := radialProjectionh25
-  refine ⟨radialProjectionfield26, radialProjectionfield27, radialProjectionfield28,
-    radialProjectionfield29, radialProjectionfield30, ?_⟩
+  refine Exists.imp (fun δ projectionTail => ?_) radialProjectionh24
+  refine Exists.imp (fun εcut radialProjectionh25 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh25 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh31 => ?_)
   intro C1 C2 radialProjectionx32
   have radialProjectionh33 := @radialProjectionh31 C1 C2 radialProjectionx32
-  obtain ⟨C, Λ, radialProjectionh34⟩ := radialProjectionh33
-  refine ⟨C, Λ, ?_⟩
-  obtain ⟨radialProjectionfield35, radialProjectionfield36, radialProjectionh37⟩ :=
-    radialProjectionh34
-  refine ⟨radialProjectionfield35, radialProjectionfield36, ?_⟩
+  refine Exists.imp (fun C projectionTail => ?_) radialProjectionh33
+  refine Exists.imp (fun Λ radialProjectionh34 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh34 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh37 => ?_)
   intro qcan originalCoreFloor protectedFloor Kfine radialProjectionx38 radialProjectionx39
     radialProjectionx40 radialProjectionx41
   have radialProjectionh42 := @radialProjectionh37 qcan originalCoreFloor protectedFloor Kfine
     radialProjectionx38 radialProjectionx39 radialProjectionx40 radialProjectionx41
-  obtain ⟨Q, v, radialProjectionh43⟩ := radialProjectionh42
-  refine ⟨Q, v, ?_⟩
-  obtain ⟨radialProjectionfield44, radialProjectionfield45, radialProjectionfield46,
-    radialProjectionh47⟩ := radialProjectionh43
-  refine ⟨radialProjectionfield44, radialProjectionfield45, radialProjectionfield46, ?_⟩
+  refine Exists.imp (fun Q projectionTail => ?_) radialProjectionh42
+  refine Exists.imp (fun v radialProjectionh43 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh43 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh47 => ?_)
   intro p₀ radialProjectionx48 radialProjectionx49 radialProjectionx50 H initial radialProjectionx51
     ρold radialProjectionx52 s G L hsing stepParameters radialProjectionx53
   have radialProjectionh54 := @radialProjectionh47 p₀ radialProjectionx48 radialProjectionx49
@@ -1382,55 +1447,78 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le :
     radialProjectionx59 radialProjectionx60
   have radialProjectionh61 := @radialProjectionh54 radialProjectionx55 radialProjectionx56
     radialProjectionx57 radialProjectionx58 radialProjectionx59 radialProjectionx60
-  obtain ⟨ρ, hρ, radialProjectionh62⟩ := radialProjectionh61
-  refine ⟨ρ, hρ, ?_⟩
-  obtain ⟨radialProjectionfield63, radialProjectionfield64, radialProjectionfield65,
-    radialProjectionfield66, radialProjectionfield67, radialProjectionh68⟩ := radialProjectionh62
-  refine ⟨radialProjectionfield63, radialProjectionfield64, radialProjectionfield65,
-    radialProjectionfield66, radialProjectionfield67, ?_⟩
+  refine Exists.imp (fun ρ projectionTail => ?_) radialProjectionh61
+  refine Exists.imp (fun hρ radialProjectionh62 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh62 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh68 => ?_)
   try dsimp only at radialProjectionh68 ⊢
-  obtain ⟨P, radialProjectionh69⟩ := radialProjectionh68
-  refine ⟨P, ?_⟩
-  obtain ⟨radialProjectionfield70, radialProjectionfield71, radialProjectionfield72,
-    radialProjectionfield73, radialProjectionfield74, radialProjectionh75⟩ := radialProjectionh69
-  refine ⟨radialProjectionfield70, radialProjectionfield71, radialProjectionfield72,
-    radialProjectionfield73, radialProjectionfield74, ?_⟩
-  obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal, hδOriginal,
-    rotation, hmark, side, horder, hδ1, Nrecord, eOriginal, radialProjectionh76⟩ :=
-    radialProjectionh75
-  refine ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal, hδOriginal,
-    rotation, hmark, side, horder, hδ1, Nrecord, eOriginal, ?_⟩
-  obtain ⟨radialProjectionfield77, radialProjectionfield78, radialProjectionfield79,
-    radialProjectionfield80, radialProjectionfield81, radialProjectionfield82,
-    radialProjectionfield83, radialProjectionfield84, radialProjectionfield85,
-    radialProjectionfield86, radialProjectionfield87, radialProjectionfield88,
-    radialProjectionfield89, radialProjectionfield90, radialProjectionfield91,
-    radialProjectionfield92, radialProjectionfield93, radialProjectionfield94,
-    radialProjectionfield95, radialProjectionfield96, radialProjectionfield97,
-    radialProjectionfield98, radialProjectionfield99, radialProjectionfield100,
-    radialProjectionfield101, radialProjectionfield102, radialProjectionfield103,
-    radialProjectionfield104, radialProjectionfield105, radialProjectionfield106,
-    radialProjectionfield107, radialProjectionh108⟩ := radialProjectionh76
-  refine ⟨radialProjectionfield77, radialProjectionfield78, radialProjectionfield79,
-    radialProjectionfield80, radialProjectionfield81, radialProjectionfield82,
-    radialProjectionfield83, radialProjectionfield84, radialProjectionfield85,
-    radialProjectionfield86, radialProjectionfield87, radialProjectionfield88,
-    radialProjectionfield89, radialProjectionfield90, radialProjectionfield91,
-    radialProjectionfield92, radialProjectionfield93, radialProjectionfield94,
-    radialProjectionfield95, radialProjectionfield96, radialProjectionfield97,
-    radialProjectionfield98, radialProjectionfield99, radialProjectionfield100,
-    radialProjectionfield101, radialProjectionfield102, radialProjectionfield103,
-    radialProjectionfield104, radialProjectionfield105, radialProjectionfield106,
-    radialProjectionfield107, ?_⟩
+  refine Exists.imp (fun P radialProjectionh69 => ?_) radialProjectionh68
+  refine uniformFineCutoffMapAnd radialProjectionh69 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh75 => ?_)
+  refine Exists.imp (fun Qout projectionTail => ?_) radialProjectionh75
+  refine Exists.imp (fun E projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hOld projectionTail => ?_) projectionTail
+  refine Exists.imp (fun K projectionTail => ?_) projectionTail
+  refine Exists.imp (fun initialK projectionTail => ?_) projectionTail
+  refine Exists.imp (fun i projectionTail => ?_) projectionTail
+  refine Exists.imp (fun parameters projectionTail => ?_) projectionTail
+  refine Exists.imp (fun n projectionTail => ?_) projectionTail
+  refine Exists.imp (fun δOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun kOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun NOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hδOriginal projectionTail => ?_) projectionTail
+  refine Exists.imp (fun rotation projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hmark projectionTail => ?_) projectionTail
+  refine Exists.imp (fun side projectionTail => ?_) projectionTail
+  refine Exists.imp (fun horder projectionTail => ?_) projectionTail
+  refine Exists.imp (fun hδ1 projectionTail => ?_) projectionTail
+  refine Exists.imp (fun Nrecord projectionTail => ?_) projectionTail
+  refine Exists.imp (fun eOriginal radialProjectionh76 => ?_) projectionTail
+  refine uniformFineCutoffMapAnd radialProjectionh76 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh108 => ?_)
   refine ⟨?_, radialProjectionh108.2⟩
   have radialProjectionh109 := radialProjectionh108.1
-  obtain ⟨Record, radialProjectionh110⟩ := radialProjectionh109
-  refine ⟨Record, ?_⟩
-  obtain ⟨radialProjectionfield111, radialProjectionfield112, radialProjectionfield113,
-    radialProjectionfield114, radialProjectionfield115, radialProjectionh116⟩ :=
-    radialProjectionh110
-  refine ⟨radialProjectionfield111, radialProjectionfield112, radialProjectionfield113,
-    radialProjectionfield114, radialProjectionfield115, ?_⟩
+  refine Exists.imp (fun Record radialProjectionh110 => ?_) radialProjectionh109
+  refine uniformFineCutoffMapAnd radialProjectionh110 (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun projectionTail => ?_)
+  refine uniformFineCutoffMapAnd projectionTail (fun radialProjectionh116 => ?_)
   exact radialProjectionh116.2.2
 
 

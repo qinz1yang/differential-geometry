@@ -424,20 +424,21 @@ theorem edp05_row_EFE
         hD hKs hKF hDreg hdD hcpt hc₀)) ∧
     (∀ (c₀ : C.edgeBaseOpens_EFE) (hc₀ : c₀ ∈ frontier (edgeC2_EFE C K₃)),
       type_of% (C.edge_horizontal_face_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃
-        D₃ hD hKs hKF hDreg hdD hcpt hc₀)) :=
-  ⟨C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
-      hDreg hdD hcpt,
-    C.edgeBundleData_EFE A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1,
-    C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
-      hDreg hdD hcpt,
-    C.edge_vertical_V_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
-      hDreg hdD hcpt,
-    C.edge_edgeSet_frontier_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs
-      hKF hDreg hdD hcpt,
-    fun _ hc₀ => C.edge_disk_in_face_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃
-      hD hKs hKF hDreg hdD hcpt hc₀,
-    fun _ hc₀ => C.edge_horizontal_face_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃
-      D₃ hD hKs hKF hDreg hdD hcpt hc₀⟩
+        D₃ hD hKs hKF hDreg hdD hcpt hc₀)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact C.edgeCompactDomain_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+      hKs hKF hDreg hdD hcpt
+  · exact C.edgeBundleData_EFE A hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
+  · exact C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+      hKs hKF hDreg hdD hcpt
+  · exact C.edge_vertical_V_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+      hKs hKF hDreg hdD hcpt
+  · exact C.edge_edgeSet_frontier_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃
+      hD hKs hKF hDreg hdD hcpt
+  · exact fun _ hc₀ => C.edge_disk_in_face_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
+      hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt hc₀
+  · exact fun _ hc₀ => C.edge_horizontal_face_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
+      hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt hc₀
 
 end Corners
 

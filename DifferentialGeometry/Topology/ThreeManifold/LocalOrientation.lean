@@ -1160,6 +1160,44 @@ private theorem bijective_zsmul_simplexLocalClass_of_basepoint_eq {X : Type u} [
         (K := integralRelativeChains ({(p : X)}ᶜ)) 2 _ _ _ _ rfl)
   rwa [heq] at h
 
+private theorem simplexLocalClass_neighborhood_transport
+    {X : Type u} [TopologicalSpace X] [T1Space X]
+    (U : Set X) (hU : IsOpen U) (p : X) (hp : p ∈ U)
+    (σ : C(Convexity.StdSimplex ℝ (Fin 4), U))
+    (hσ : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σ (orientedSimplexFace i q) ≠ (⟨p, hp⟩ : U))
+    (σ' : C(Convexity.StdSimplex ℝ (Fin 4), X))
+    (hσ' : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σ' (orientedSimplexFace i q) ≠ p)
+    (heq : σ' = (singularSubspaceInclusion U).comp σ) :
+    (integralLocalHomologyNeighborhoodIso 3 p U hU hp).toLinearEquiv
+      (simplexLocalClass (⟨p, hp⟩ : U) σ hσ) = simplexLocalClass p σ' hσ' := by
+  unfold simplexLocalClass
+  exact integralLocalHomologyNeighborhoodIso_hom_liftCycles U hU p hp
+    _ (euclideanRelativeChain_boundary (⟨p, hp⟩ : U) σ hσ)
+    _ (euclideanRelativeChain_boundary p σ' hσ')
+    (relativeChain_map_apply (singularSubspaceInclusion U)
+      (neighborhoodPointComplement_mapsTo p U hp) σ σ' heq)
+
+private theorem simplexLocalClass_homeomorph_transport
+    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+    (g : X ≃ₜ Y) (p : X)
+    (σ : C(Convexity.StdSimplex ℝ (Fin 4), X))
+    (hσ : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σ (orientedSimplexFace i q) ≠ p)
+    (σ' : C(Convexity.StdSimplex ℝ (Fin 4), Y))
+    (hσ' : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σ' (orientedSimplexFace i q) ≠ g p)
+    (heq : σ' = (⟨g, g.continuous⟩ : C(X, Y)).comp σ) :
+    (integralLocalHomologyHomeomorphIso 3 g p).toLinearEquiv
+      (simplexLocalClass p σ hσ) = simplexLocalClass (g p) σ' hσ' := by
+  unfold simplexLocalClass
+  exact integralLocalHomologyHomeomorphIso_hom_liftCycles g p
+    _ (euclideanRelativeChain_boundary p σ hσ)
+    _ (euclideanRelativeChain_boundary (g p) σ' hσ')
+    (relativeChain_map_apply (⟨g, g.continuous⟩ : C(X, Y))
+      (fun _ hy => g.injective.ne hy) σ σ' heq)
+
 theorem localOrientationClass_generator_of_euclideanStandardSimplex
     (o : TangentOrientationSection M) (x : M)
     (h : Function.Bijective (fun z : ℤ => z • euclideanStandardSimplexClass.{u})) :
@@ -1185,59 +1223,17 @@ theorem localOrientationClass_generator_of_euclideanStandardSimplex
   have hSUne : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
       SU (orientedSimplexFace i q) ≠ (⟨x, hxU⟩ : chartU.source) :=
     fun i q hh => hSface i q (congrArg Subtype.val hh)
-  let zU : integralSingularCoefficients ⟶
-      (integralRelativeChains ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source)).X 3 :=
-    integralSimplexChainMap 3 SU ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source)))).f 3
-  have hzU : (integralSimplexChainMap 3 SU ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source)))).f 3) ≫
-      (integralRelativeChains ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source)).d 3 2 = 0 :=
-    euclideanRelativeChain_boundary (X := chartU.source) ⟨x, hxU⟩ SU hSUne
-  let zX : integralSingularCoefficients ⟶
-      (integralRelativeChains ({(x : M)}ᶜ : Set M)).X 3 :=
-    integralSimplexChainMap 3 S.simplex ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(x : M)}ᶜ : Set M)))).f 3
-  have hzX : (integralSimplexChainMap 3 S.simplex ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(x : M)}ᶜ : Set M)))).f 3) ≫
-      (integralRelativeChains ({(x : M)}ᶜ : Set M)).d 3 2 = 0 :=
-    euclideanRelativeChain_boundary (X := M) x S.simplex hSface
-  have hchainU : zU ≫ (integralRelativeChainMap (singularSubspaceInclusion (chartU.source : Set M))
-      (A := ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source)) (B := ({(x : M)}ᶜ : Set M))
-      (neighborhoodPointComplement_mapsTo x chartU.source hxU)).f 3 = zX :=
-    relativeChain_map_apply (singularSubspaceInclusion (chartU.source : Set M))
-      (neighborhoodPointComplement_mapsTo x chartU.source hxU) SU S.simplex rfl
-  have hclassX : localOrientationClass o x =
-      (((integralRelativeChains ({(x : M)}ᶜ : Set M)).liftCycles zX 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) hzX) ≫
-        (integralRelativeChains ({(x : M)}ᶜ : Set M)).homologyπ 3) (ULift.up 1) := by
-    rw [← localOrientationClass_spec o x S]
-    rfl
-  have hclassU : (integralLocalHomologyNeighborhoodIso 3 x chartU.source chartU.open_source hxU).inv.hom
-      (localOrientationClass o x) =
-      (((integralRelativeChains ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source)).liftCycles zU 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) hzU) ≫
-        (integralRelativeChains ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source)).homologyπ 3)
-        (ULift.up 1) := by
-    rw [hclassX]
-    exact integralLocalHomologyNeighborhoodIso_inv_liftCycles chartU.source chartU.open_source x hxU zU hzU zX hzX hchainU
-  let cU : ↑(integralLocalHomology 3 (⟨x, hxU⟩ : chartU.source)) :=
-    (integralLocalHomologyNeighborhoodIso 3 x chartU.source chartU.open_source hxU).toLinearEquiv.symm
-      (localOrientationClass o x)
-  have hcU : cU =
-      (((integralRelativeChains ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source)).liftCycles zU 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) hzU) ≫
-        (integralRelativeChains ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source)).homologyπ 3)
-        (ULift.up 1) := hclassU
-  have hstepU : Function.Bijective (fun z : ℤ => z • cU) ↔
-      Function.Bijective (fun z : ℤ => z • localOrientationClass o x) :=
-    (bijective_zsmul_iff_of_linearEquiv_apply
-      ((integralLocalHomologyNeighborhoodIso 3 x chartU.source chartU.open_source hxU).toLinearEquiv.symm)
-      (localOrientationClass o x) cU rfl).symm
+  have hclassX : simplexLocalClass x S.simplex hSface = localOrientationClass o x :=
+    localOrientationClass_spec o x S
+  have hmapU := simplexLocalClass_neighborhood_transport chartU.source chartU.open_source
+    x hxU SU hSUne S.simplex hSface rfl
+  apply (bijective_zsmul_iff_of_linearEquiv_apply
+    (integralLocalHomologyNeighborhoodIso 3 x chartU.source chartU.open_source hxU).toLinearEquiv
+    _ _ (hmapU.trans hclassX)).mp
   let tauU : C(Convexity.StdSimplex ℝ (Fin 4), LM) :=
     ⟨fun q => chartU (S.simplex q), chartU.continuousOn.comp_continuous S.simplex.continuous hSU⟩
   have hchartU (q : Convexity.StdSimplex ℝ (Fin 4)) :
       tauU q = (ULift.up (S.chart x + S.radius • positiveTetrahedron q) : LM) := by
-    change chartU (S.simplex q) = (ULift.up (S.chart x + S.radius • positiveTetrahedron q) : LM)
     change uliftSymm (S.chart (S.chart.symm (S.chart x + S.radius • positiveTetrahedron q))) =
       (ULift.up (S.chart x + S.radius • positiveTetrahedron q) : LM)
     rw [S.chart.right_inv (S.simplex_inside q)]
@@ -1253,191 +1249,42 @@ theorem localOrientationClass_generator_of_euclideanStandardSimplex
   have htauVne : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
       tauV (orientedSimplexFace i q) ≠ p₀ :=
     fun i q hh => htauUne i q (congrArg Subtype.val hh)
-  let zV : integralSingularCoefficients ⟶
-      (integralRelativeChains ({(p₀ : chartU.target)}ᶜ : Set chartU.target)).X 3 :=
-    integralSimplexChainMap 3 tauV ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(p₀ : chartU.target)}ᶜ : Set chartU.target)))).f 3
-  have hzV : (integralSimplexChainMap 3 tauV ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(p₀ : chartU.target)}ᶜ : Set chartU.target)))).f 3) ≫
-      (integralRelativeChains ({(p₀ : chartU.target)}ᶜ : Set chartU.target)).d 3 2 = 0 :=
-    euclideanRelativeChain_boundary (X := chartU.target) p₀ tauV htauVne
-  have hchainV : zU ≫ (integralRelativeChainMap
-      (⟨chartU.toHomeomorphSourceTarget, chartU.toHomeomorphSourceTarget.continuous⟩ :
-        C(chartU.source, chartU.target))
-      (A := ({(⟨x, hxU⟩ : chartU.source)}ᶜ : Set chartU.source))
-      (B := ({(p₀ : chartU.target)}ᶜ : Set chartU.target))
-      (fun _ hy => chartU.toHomeomorphSourceTarget.injective.ne hy)).f 3 = zV :=
-    relativeChain_map_apply
-      (⟨chartU.toHomeomorphSourceTarget, chartU.toHomeomorphSourceTarget.continuous⟩ :
-        C(chartU.source, chartU.target))
-      (fun _ hy => chartU.toHomeomorphSourceTarget.injective.ne hy) SU tauV rfl
-  have hV : (integralLocalHomologyHomeomorphIso 3 chartU.toHomeomorphSourceTarget
-      (⟨x, hxU⟩ : chartU.source)).toLinearEquiv cU =
-      (((integralRelativeChains ({(p₀ : chartU.target)}ᶜ : Set chartU.target)).liftCycles zV 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) hzV) ≫
-        (integralRelativeChains ({(p₀ : chartU.target)}ᶜ : Set chartU.target)).homologyπ 3)
-        (ULift.up 1) := by
-    rw [hcU]
-    exact integralLocalHomologyHomeomorphIso_hom_liftCycles chartU.toHomeomorphSourceTarget
-      (⟨x, hxU⟩ : chartU.source) zU hzU zV hzV hchainV
-  let cV : ↑(integralLocalHomology 3 (p₀ : chartU.target)) :=
+  have hmapV := simplexLocalClass_homeomorph_transport chartU.toHomeomorphSourceTarget
+    (⟨x, hxU⟩ : chartU.source) SU hSUne tauV htauVne rfl
+  apply (bijective_zsmul_iff_of_linearEquiv_apply
     (integralLocalHomologyHomeomorphIso 3 chartU.toHomeomorphSourceTarget
-      (⟨x, hxU⟩ : chartU.source)).toLinearEquiv cU
-  have hstepV : Function.Bijective (fun z : ℤ => z • cV) ↔
-      Function.Bijective (fun z : ℤ => z • cU) :=
-    (bijective_zsmul_iff_of_linearEquiv_apply
-      ((integralLocalHomologyHomeomorphIso 3 chartU.toHomeomorphSourceTarget
-        (⟨x, hxU⟩ : chartU.source)).toLinearEquiv) cU cV rfl).symm
-  let zT : integralSingularCoefficients ⟶
-      (integralRelativeChains ({(chartU x : LM)}ᶜ : Set LM)).X 3 :=
-    integralSimplexChainMap 3 tauU ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(chartU x : LM)}ᶜ : Set LM)))).f 3
-  have hzT : (integralSimplexChainMap 3 tauU ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(chartU x : LM)}ᶜ : Set LM)))).f 3) ≫
-      (integralRelativeChains ({(chartU x : LM)}ᶜ : Set LM)).d 3 2 = 0 :=
-    euclideanRelativeChain_boundary (X := LM) (chartU x) tauU htauUne
-  have hchainT : zV ≫ (integralRelativeChainMap (singularSubspaceInclusion (chartU.target : Set LM))
-      (A := ({(p₀ : chartU.target)}ᶜ : Set chartU.target))
-      (B := ({(chartU x : LM)}ᶜ : Set LM))
-      (neighborhoodPointComplement_mapsTo (chartU x) chartU.target (chartU.map_source hxU))).f 3 = zT :=
-    relativeChain_map_apply (singularSubspaceInclusion (chartU.target : Set LM))
-      (neighborhoodPointComplement_mapsTo (chartU x) chartU.target (chartU.map_source hxU)) tauV tauU rfl
-  have hdefV : cV =
-      (integralLocalHomologyHomeomorphIso 3 chartU.toHomeomorphSourceTarget
-        (⟨x, hxU⟩ : chartU.source)).toLinearEquiv cU := rfl
-  have hT : (integralLocalHomologyNeighborhoodIso 3 p₀.val chartU.target chartU.open_target
-      p₀.property).toLinearEquiv cV =
-      (((integralRelativeChains ({(chartU x : LM)}ᶜ : Set LM)).liftCycles zT 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) hzT) ≫
-        (integralRelativeChains ({(chartU x : LM)}ᶜ : Set LM)).homologyπ 3) (ULift.up 1) := by
-    rw [hdefV, hV]
-    exact integralLocalHomologyNeighborhoodIso_hom_liftCycles chartU.target chartU.open_target p₀.val p₀.property
-      zV hzV zT hzT hchainT
-  let cT : ↑(integralLocalHomology 3 (chartU x)) :=
+      (⟨x, hxU⟩ : chartU.source)).toLinearEquiv _ _ hmapV).mpr
+  have hmapT := simplexLocalClass_neighborhood_transport chartU.target chartU.open_target
+    p₀.val p₀.property tauV htauVne tauU htauUne rfl
+  apply (bijective_zsmul_iff_of_linearEquiv_apply
     (integralLocalHomologyNeighborhoodIso 3 p₀.val chartU.target chartU.open_target
-      p₀.property).toLinearEquiv cV
-  have hstepT : Function.Bijective (fun z : ℤ => z • cT) ↔
-      Function.Bijective (fun z : ℤ => z • cV) :=
-    (bijective_zsmul_iff_of_linearEquiv_apply
-      ((integralLocalHomologyNeighborhoodIso 3 p₀.val chartU.target chartU.open_target
-        p₀.property).toLinearEquiv) cV cT rfl).symm
-  let tr : LM ≃ₜ LM := Homeomorph.addRight (-(chartU x))
-  have htr0 : tr (chartU x) = (0 : LM) := add_neg_cancel _
-  let tauT : C(Convexity.StdSimplex ℝ (Fin 4), LM) :=
-    ⟨fun q => tr (tauU q), tr.continuous.comp tauU.continuous⟩
-  have htauTne : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
-      tauT (orientedSimplexFace i q) ≠ tr (chartU x) := by
-    intro i q hh
-    exact htauUne i q (tr.injective hh)
-  let zT' : integralSingularCoefficients ⟶
-      (integralRelativeChains ({(tr (chartU x) : LM)}ᶜ : Set LM)).X 3 :=
-    integralSimplexChainMap 3 tauT ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(tr (chartU x) : LM)}ᶜ : Set LM)))).f 3
-  have hzT' : (integralSimplexChainMap 3 tauT ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(tr (chartU x) : LM)}ᶜ : Set LM)))).f 3) ≫
-      (integralRelativeChains ({(tr (chartU x) : LM)}ᶜ : Set LM)).d 3 2 = 0 :=
-    euclideanRelativeChain_boundary (X := LM) (tr (chartU x)) tauT htauTne
-  have hchainT' : zT ≫ (integralRelativeChainMap (⟨tr, tr.continuous⟩ : C(LM, LM))
-      (A := ({(chartU x : LM)}ᶜ : Set LM)) (B := ({(tr (chartU x) : LM)}ᶜ : Set LM))
-      (fun _ hy => tr.injective.ne hy)).f 3 = zT' :=
-    relativeChain_map_apply (⟨tr, tr.continuous⟩ : C(LM, LM)) (fun _ hy => tr.injective.ne hy)
-      tauU tauT (by ext q; rfl)
-  have hdefT : cT =
-      (integralLocalHomologyNeighborhoodIso 3 p₀.val chartU.target chartU.open_target
-        p₀.property).toLinearEquiv cV := rfl
-  have hT' : (integralLocalHomologyHomeomorphIso 3 tr (chartU x)).toLinearEquiv cT =
-      (((integralRelativeChains ({(tr (chartU x) : LM)}ᶜ : Set LM)).liftCycles zT' 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) hzT') ≫
-        (integralRelativeChains ({(tr (chartU x) : LM)}ᶜ : Set LM)).homologyπ 3) (ULift.up 1) := by
-    rw [hdefT, hT]
-    exact integralLocalHomologyHomeomorphIso_hom_liftCycles tr (chartU x) zT hzT zT' hzT' hchainT'
-  let cT' : ↑(integralLocalHomology 3 (tr (chartU x))) :=
-    (integralLocalHomologyHomeomorphIso 3 tr (chartU x)).toLinearEquiv cT
-  have hstepT' : Function.Bijective (fun z : ℤ => z • cT') ↔
-      Function.Bijective (fun z : ℤ => z • cT) :=
-    (bijective_zsmul_iff_of_linearEquiv_apply
-      ((integralLocalHomologyHomeomorphIso 3 tr (chartU x)).toLinearEquiv) cT cT' rfl).symm
-  let sc : LM ≃ₜ LM :=
-    Homeomorph.smulOfNeZero (S.radius⁻¹) (inv_ne_zero (ne_of_gt S.radius_pos))
-  let tauS : C(Convexity.StdSimplex ℝ (Fin 4), LM) :=
-    ⟨fun q => sc (tauT q), sc.continuous.comp tauT.continuous⟩
-  have htauSne : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
-      tauS (orientedSimplexFace i q) ≠ sc (tr (chartU x)) := by
-    intro i q hh
-    exact htauTne i q (sc.injective hh)
-  have hsc0 : (Homeomorph.smulOfNeZero (S.radius⁻¹) (inv_ne_zero (ne_of_gt S.radius_pos)) :
-      LM ≃ₜ LM) (0 : LM) = S.radius⁻¹ • (0 : LM) := rfl
-  have hzero : sc (tr (chartU x)) = (0 : LM) := by
-    rw [htr0]
-    change (Homeomorph.smulOfNeZero (S.radius⁻¹) (inv_ne_zero (ne_of_gt S.radius_pos)) :
-      LM ≃ₜ LM) (0 : LM) = 0
-    rw [hsc0]
-    exact smul_zero _
-  have htauS : tauS = liftedPositiveTetrahedron := by
+      p₀.property).toLinearEquiv _ _ hmapT).mpr
+  let g : LM ≃ₜ LM := (Homeomorph.addRight (-(chartU x))).trans
+    (Homeomorph.smulOfNeZero (S.radius⁻¹) (inv_ne_zero (ne_of_gt S.radius_pos)))
+  have hzero : g (chartU x) = (0 : LM) := by
+    change S.radius⁻¹ • (chartU x + -(chartU x)) = (0 : LM)
+    rw [add_neg_cancel, smul_zero]
+  have heq : liftedPositiveTetrahedron = (⟨g, g.continuous⟩ : C(LM, LM)).comp tauU := by
     apply ContinuousMap.ext
     intro q
-    change sc (tr (tauU q)) = (ULift.up (positiveTetrahedron q) : LM)
+    change (ULift.up (positiveTetrahedron q) : LM) = g (tauU q)
     rw [hchartU q]
-    have htr : tr (ULift.up (S.chart x + S.radius • positiveTetrahedron q)) =
-        (ULift.up (S.chart x + S.radius • positiveTetrahedron q + (-(S.chart x))) : LM) := rfl
-    have hcancel : S.chart x + S.radius • positiveTetrahedron q + (-(S.chart x)) =
+    change (ULift.up (positiveTetrahedron q) : LM) =
+      ULift.up (S.radius⁻¹ • ((S.chart x + S.radius • positiveTetrahedron q) + -(S.chart x)))
+    have hcancel : S.chart x + S.radius • positiveTetrahedron q + -(S.chart x) =
         S.radius • positiveTetrahedron q := by abel
-    have hscT : sc (ULift.up (S.radius • positiveTetrahedron q)) =
-        (ULift.up (S.radius⁻¹ • (S.radius • positiveTetrahedron q)) : LM) := rfl
-    rw [htr, hcancel, hscT, smul_smul, inv_mul_cancel₀ (ne_of_gt S.radius_pos), one_smul]
-  let zS : integralSingularCoefficients ⟶
-      (integralRelativeChains ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)).X 3 :=
-    integralSimplexChainMap 3 tauS ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)))).f 3
-  have hzS : (integralSimplexChainMap 3 tauS ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)))).f 3) ≫
-      (integralRelativeChains ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)).d 3 2 = 0 :=
-    euclideanRelativeChain_boundary (X := LM) (sc (tr (chartU x))) tauS htauSne
-  have hchainS : zT' ≫ (integralRelativeChainMap (⟨sc, sc.continuous⟩ : C(LM, LM))
-      (A := ({(tr (chartU x) : LM)}ᶜ : Set LM)) (B := ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM))
-      (fun _ hy => sc.injective.ne hy)).f 3 = zS :=
-    relativeChain_map_apply (⟨sc, sc.continuous⟩ : C(LM, LM)) (fun _ hy => sc.injective.ne hy)
-      tauT tauS (by ext q; rfl)
-  have hdefT' : cT' = (integralLocalHomologyHomeomorphIso 3 tr (chartU x)).toLinearEquiv cT := rfl
-  have hS : (integralLocalHomologyHomeomorphIso 3 sc (tr (chartU x))).toLinearEquiv cT' =
-      (((integralRelativeChains ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)).liftCycles zS 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) hzS) ≫
-        (integralRelativeChains ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)).homologyπ 3) (ULift.up 1) := by
-    rw [hdefT', hT']
-    exact integralLocalHomologyHomeomorphIso_hom_liftCycles sc (tr (chartU x)) zT' hzT' zS hzS hchainS
-  let cS : ↑(integralLocalHomology 3 (sc (tr (chartU x)))) :=
-    (integralLocalHomologyHomeomorphIso 3 sc (tr (chartU x))).toLinearEquiv cT'
-  have hstepS : Function.Bijective (fun z : ℤ => z • cS) ↔
-      Function.Bijective (fun z : ℤ => z • cT') :=
-    (bijective_zsmul_iff_of_linearEquiv_apply
-      ((integralLocalHomologyHomeomorphIso 3 sc (tr (chartU x))).toLinearEquiv) cT' cS rfl).symm
-  have hliftedSne : ∀ (i : Fin 4) (t : Convexity.StdSimplex ℝ (Fin 3)),
-      liftedPositiveTetrahedron (orientedSimplexFace i t) ≠ sc (tr (chartU x)) := by
-    intro i t
-    rw [← htauS]
-    exact htauSne i t
-  have hchainE : (integralSimplexChainMap 3 tauS ≫ (cokernel.π (integralSingularChainMap
-      (singularSubspaceInclusion ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)))).f 3) =
-      integralSimplexChainMap 3 liftedPositiveTetrahedron ≫ (cokernel.π (integralSingularChainMap
-        (singularSubspaceInclusion ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)))).f 3 := by
-    rw [htauS]
-  have hcSraw : cS =
-      (((integralRelativeChains ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)).liftCycles zS 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) hzS) ≫
-        (integralRelativeChains ({(sc (tr (chartU x)) : LM)}ᶜ : Set LM)).homologyπ 3)
-        (ULift.up 1) := hS
-  have hclassS : cS =
-      simplexLocalClass (sc (tr (chartU x))) liftedPositiveTetrahedron hliftedSne := by
-    rw [hcSraw]
-    unfold simplexLocalClass
-    exact congrArg (fun k => k (ULift.up 1))
-      (chainComplex_liftCycles_homologyπ_congr
-        (K := integralRelativeChains ({(sc (tr (chartU x)) : LM)}ᶜ)) 2 _ _ _ _ hchainE)
-  have hfinal : Function.Bijective (fun z : ℤ => z • cS) := by
-    rw [hclassS]
-    exact bijective_zsmul_simplexLocalClass_of_basepoint_eq hzero liftedPositiveTetrahedron hliftedSne
-      (fun i t => liftedPositiveTetrahedron_face_ne_zero i t) h
-  exact (hstepS.trans (hstepT'.trans (hstepT.trans (hstepV.trans hstepU)))).mp hfinal
+    rw [hcancel, smul_smul, inv_mul_cancel₀ (ne_of_gt S.radius_pos), one_smul]
+  have hliftedne : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      liftedPositiveTetrahedron (orientedSimplexFace i q) ≠ g (chartU x) := by
+    intro i q
+    rw [hzero]
+    exact liftedPositiveTetrahedron_face_ne_zero i q
+  have hmapG := simplexLocalClass_homeomorph_transport g (chartU x)
+    tauU htauUne liftedPositiveTetrahedron hliftedne heq
+  apply (bijective_zsmul_iff_of_linearEquiv_apply
+    (integralLocalHomologyHomeomorphIso 3 g (chartU x)).toLinearEquiv _ _ hmapG).mpr
+  exact bijective_zsmul_simplexLocalClass_of_basepoint_eq hzero liftedPositiveTetrahedron hliftedne
+    (fun i q => liftedPositiveTetrahedron_face_ne_zero i q) h
 
 end
 

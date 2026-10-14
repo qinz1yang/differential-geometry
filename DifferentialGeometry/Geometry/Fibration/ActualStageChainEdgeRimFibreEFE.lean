@@ -164,19 +164,19 @@ theorem edp06_rim_eq_whole_fibre_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cad
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero
         (C.toChain.E y)) / C.toChain.scale y = 4 * Δ := by
     intro y hy
-    rw [hrf] at hy
     have hy' : C.toChain.E y = C.toChain.E q₀ := by
       have h : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E y) =
-        (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E q₀) := hy
-      rwa [hπ0, hπ0] at h
-    exact ⟨(C.toChain.edgeRim_data_eq_of_E_eq_EFE hy').1,
-      (C.toChain.edgeRim_data_eq_of_E_eq_EFE hy').2.trans hT⟩
+        (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E q₀) :=
+          (Set.ext_iff.mp hrf y).mp hy
+      exact (hπ0 _).symm.trans (h.trans (hπ0 _))
+    obtain ⟨hp, ht⟩ := C.toChain.edgeRim_data_eq_of_E_eq_EFE hy'
+    exact ⟨hp, ht.trans hT⟩
   have hdemb : Topology.IsEmbedding (φ ∘ cellBoundaryInclusion 2) :=
     hφ.isEmbedding.comp (cellBoundaryInclusion_isEmbedding_EFE 2)
   have hkern := circle_range_eq_boundary_EFE hf.isEmbedding hdemb (by
-    rw [hbd]
-    exact fun y hy => hfibE y hy)
-  rw [← hbd, ← hkern, hrf]
+    intro y hy
+    exact hbd.symm ▸ hfibE y hy)
+  exact hbd.symm.trans (hkern.symm.trans hrf)
 
 end Gaf02ChainEJA
 

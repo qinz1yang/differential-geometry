@@ -635,7 +635,7 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
         (w : EuclideanSpace ℝ (Fin 2)) = handleDiskMap A P q.1 →
         (t : ℝ) = endCoord b (σ q.2) → M q = (C.handle k).map (w, t)) := by
   -- scalar facts
-  have ha0 : 0 < a := by linarith
+  have ha0 : 0 < a := by linarith only [ha]
   have hfmono : StrictMono f := strictMono_of_deriv_pos hfd
   have hf0 : f 0 = 0 := hfid 0 ⟨by norm_num, by norm_num⟩
   have hfpos : ∀ x, 0 < x → 0 < f x := fun x hx => hf0 ▸ hfmono hx
@@ -688,32 +688,36 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     intro q h1 h2
     apply (C.rim_source k b).mpr
     obtain ⟨h3, h4⟩ := hfb (8 * (‖q.1‖ - 1))
-    exact ⟨abs_lt.mpr ⟨by linarith, by linarith⟩, abs_lt.mpr ⟨h1, h2⟩⟩
+    exact ⟨abs_lt.mpr ⟨by linarith only [h3], by linarith only [h4]⟩,
+      abs_lt.mpr ⟨h1, h2⟩⟩
   -- local diffeomorphism
   have hLD : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, -η₀ < q.2 → q.2 < Y →
       IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model ∞ M q :=
     fun q h1 h2 => C.isLocalDiffeomorphAt_masterMap k b ha ha' A hσ hσ0 hσd hσ1 heq hP hP1 hPpos
-      hPmono hPρ hf hfd hfid hfb Bh hη G hG hGsrc hGd hGH hGχ (by linarith) (by linarith)
-      (by linarith)
+      hPmono hPρ hf hfd hfid hfb Bh hη G hG hGsrc hGd hGH hGχ
+      (lt_of_le_of_lt (neg_le_neg hη₀η) h1) (by linarith only [hη₀1, h1]) (h2.trans hYa)
   -- membership
   have hball_nonpos : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, -η₀ < q.2 → q.2 ≤ 0 →
       M q ∈ range (C.ball (rimBall C.len k b)).map := by
     intro q h1 h2
     by_cases hz : 59 / 64 < ‖q.1‖
     · rw [hMχ q hz]
-      exact (C.rim_ball k b (hsrc q (by linarith) (by linarith))).mpr h2
+      exact (C.rim_ball k b (hsrc q (by linarith only [hη₀1, h1])
+        (by linarith only [h2]))).mpr h2
     · rcases lt_or_eq_of_le h2 with hs | hs
       · rw [hMnonpos q (not_lt.mp hz) h2]
         exact ballChart_mem_range_master _ _ Bh hBhball
-          (hGball q ⟨by linarith [not_lt.mp hz], abs_lt.mpr ⟨by linarith, by linarith⟩⟩ hs).le
-      · exact C.endDisk_subset_range_rimBall_master k b (hMend q hs (by linarith [not_lt.mp hz]))
+          (hGball q ⟨by linarith only [not_lt.mp hz],
+            abs_lt.mpr ⟨lt_of_le_of_lt (neg_le_neg hη₀η) h1, h2.trans_lt hη⟩⟩ hs).le
+      · exact C.endDisk_subset_range_rimBall_master k b
+          (hMend q hs (by linarith only [not_lt.mp hz]))
   have hball_pos : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, 0 < q.2 → q.2 < a →
       M q ∉ ⋃ j, range (C.ball j).map := by
     intro q h1 h2 hmem
     obtain ⟨j, hj⟩ := mem_iUnion.mp hmem
     by_cases hz : 59 / 64 < ‖q.1‖
     · rw [hMχ q hz] at hj
-      have hs := hsrc q (by linarith) (by linarith)
+      have hs := hsrc q (by linarith only [h1]) (h2.trans_le ha')
       by_cases hjj : j = rimBall C.len k b
       · subst hjj
         exact absurd ((C.rim_ball k b hs).mp hj) (not_le.mpr h1)
@@ -744,10 +748,12 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
       rcases lt_or_ge q.2 0 with hs | hs
       · by_cases hz : 59 / 64 < ‖q.1‖
         · rw [hMχ q hz] at hmem
-          exact absurd ((C.rim_handle k b (hsrc q (by linarith) (by linarith))).mp hmem).1
+          exact absurd ((C.rim_handle k b (hsrc q (by linarith only [hη₀1, h1])
+            (by linarith only [hs]))).mp hmem).1
             (not_le.mpr hs)
         · have hqc : q ∈ collarDomain η :=
-            ⟨by linarith [not_lt.mp hz], abs_lt.mpr ⟨by linarith, by linarith⟩⟩
+            ⟨by linarith only [not_lt.mp hz],
+              abs_lt.mpr ⟨lt_of_le_of_lt (neg_le_neg hη₀η) h1, hs.trans hη⟩⟩
           have hbd := C.handle_inter_ball_subset k (rimBall C.len k b)
             ⟨hmem, hball_nonpos q h1 hs.le⟩
           rw [hMnonpos q (not_lt.mp hz) hs.le] at hbd
@@ -755,39 +761,41 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
       · have hz1 : 1 < ‖q.1‖ := by
           by_contra h
           exact hcon ⟨hs, not_lt.mp h⟩
-        rw [hMχ q (by linarith)] at hmem
-        have h3 := ((C.rim_handle k b (hsrc q (by linarith) (by linarith))).mp hmem).2
-        linarith [hfpos (8 * (‖q.1‖ - 1)) (by linarith)]
+        rw [hMχ q (by linarith only [hz1])] at hmem
+        have h3 := ((C.rim_handle k b (hsrc q (by linarith only [hs])
+          ((h2.trans hYa).trans_le ha'))).mp hmem).2
+        exact (not_le_of_gt (hfpos (8 * (‖q.1‖ - 1)) (by linarith only [hz1]))) h3
     · rintro ⟨h0, h1'⟩
-      obtain ⟨w, t, -, -, hMq⟩ := hMH' q h0 (by linarith) h1'
+      obtain ⟨w, t, -, -, hMq⟩ := hMH' q h0 (h2.trans hYa) h1'
       exact ⟨_, hMq.symm⟩
   have hquad : ∀ q : EuclideanSpace ℝ (Fin 2) × ℝ, 0 < q.2 → q.2 < Y → 1 < ‖q.1‖ →
       M q ∈ (C.rimChart k b).target ∧
         M q ∉ (⋃ j, range (C.ball j).map) ∪ ⋃ j, range (C.handle j).map := by
     intro q h1 h2 h3
-    rw [hMχ q (by linarith)]
-    have hs := hsrc q (by linarith) (by linarith)
+    rw [hMχ q (by linarith only [h3])]
+    have hs := hsrc q (by linarith only [h1]) ((h2.trans hYa).trans_le ha')
     exact ⟨C.mem_target_of_mem_source hs,
-      C.rim_quadrant k b _ hs (hfpos _ (by linarith)) h1⟩
+      C.rim_quadrant k b _ hs (hfpos _ (by linarith only [h3])) h1⟩
   -- injectivity on the nonnegative side
   have hinj_nonneg : ∀ q q' : EuclideanSpace ℝ (Fin 2) × ℝ, 0 ≤ q.2 → q.2 < Y → 0 ≤ q'.2 →
       q'.2 < Y → M q = M q' → q = q' := by
     intro q q' h0 h1 h0' h1' hMqq
-    have hV : -η₀ < q.2 := by linarith
-    have hV' : -η₀ < q'.2 := by linarith
+    have hV : -η₀ < q.2 := (neg_lt_zero.mpr hη₀).trans_le h0
+    have hV' : -η₀ < q'.2 := (neg_lt_zero.mpr hη₀).trans_le h0'
     by_cases hz : ‖q.1‖ ≤ 1 <;> by_cases hz' : ‖q'.1‖ ≤ 1
-    · obtain ⟨w, t, hw, ht, hMq⟩ := hMH' q h0 (by linarith) hz
-      obtain ⟨w', t', hw', ht', hMq'⟩ := hMH' q' h0' (by linarith) hz'
+    · obtain ⟨w, t, hw, ht, hMq⟩ := hMH' q h0 (h1.trans hYa) hz
+      obtain ⟨w', t', hw', ht', hMq'⟩ := hMH' q' h0' (h1'.trans hYa) hz'
       rw [hMq, hMq'] at hMqq
       exact handleForm_injective_master (C.handle k) A hP hPpos hPmono hσ hσd b hz hz'
-        ⟨h0, by linarith⟩ ⟨h0', by linarith⟩ w w' t t' hw ht hw' ht' hMqq
+        ⟨h0, h1.trans hYa⟩ ⟨h0', h1'.trans hYa⟩ w w' t t' hw ht hw' ht' hMqq
     · exact absurd ((hhandle q' hV' h1').mp (hMqq ▸ (hhandle q hV h1).mpr ⟨h0, hz⟩)).2 hz'
     · exact absurd ((hhandle q hV h1).mp (hMqq.symm ▸ (hhandle q' hV' h1').mpr ⟨h0', hz'⟩)).2 hz
-    · have hz1 : 59 / 64 < ‖q.1‖ := by linarith [not_le.mp hz]
-      have hz1' : 59 / 64 < ‖q'.1‖ := by linarith [not_le.mp hz']
+    · have hz1 : 59 / 64 < ‖q.1‖ := by linarith only [not_le.mp hz]
+      have hz1' : 59 / 64 < ‖q'.1‖ := by linarith only [not_le.mp hz']
       rw [hMχ q hz1, hMχ q' hz1'] at hMqq
       exact rimForm_injective_master (C.rimChart k b) hfmono (hnz q hz1) (hnz q' hz1')
-        (hsrc q (by linarith) (by linarith)) (hsrc q' (by linarith) (by linarith)) hMqq
+        (hsrc q (by linarith only [h0]) ((h1.trans hYa).trans_le ha'))
+        (hsrc q' (by linarith only [h0']) ((h1'.trans hYa).trans_le ha')) hMqq
   -- the compact slice `K₀` at height `0`
   set R : ℝ := 1 + 9 / 32
   set K₀ : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
@@ -795,10 +803,10 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
   have hK₀c : IsCompact K₀ := (isCompact_closedBall _ _).prod isCompact_singleton
   have hK₀mem : ∀ q ∈ K₀, ‖q.1‖ ≤ R ∧ q.2 = 0 := fun q hq =>
     ⟨mem_closedBall_zero_iff.mp hq.1, hq.2⟩
-  have hY0 : 0 < Y := by linarith
+  have hY0 : 0 < Y := by linarith only [hY]
   have hK₀V : ∀ q ∈ K₀, -η₀ < q.2 ∧ q.2 < Y := fun q hq => by
     rw [(hK₀mem q hq).2]
-    exact ⟨by linarith, hY0⟩
+    exact ⟨neg_lt_zero.mpr hη₀, hY0⟩
   have hK₀inj : InjOn M K₀ := fun q hq q' hq' h =>
     hinj_nonneg q q' (hK₀mem q hq).2.ge (hK₀V q hq).2 (hK₀mem q' hq').2.ge (hK₀V q' hq').2 h
   have hK₀O : ∀ q ∈ K₀, M q ∈ O := by
@@ -809,9 +817,9 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     · exact Or.inl (hMend q hq2 hz)
     · right
       have hz1 : 1 < ‖q.1‖ := not_le.mp hz
-      rw [hMχ q (by linarith)]
+      rw [hMχ q (by linarith only [hz1])]
       exact ⟨(planeUnit q.1, (f (8 * (‖q.1‖ - 1)), q.2)),
-        ⟨mem_univ _, ⟨(hfpos _ (by linarith)).le, (hfb _).2.le⟩,
+        ⟨mem_univ _, ⟨(hfpos _ (by linarith only [hz1])).le, (hfb _).2.le⟩,
           show q.2 ∈ ({0} : Set ℝ) from hq2⟩, rfl⟩
   -- an open neighbourhood of `K₀` on which `M` is injective and maps into `O`
   set V : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := {q | -η₀ < q.2 ∧ q.2 < Y}
@@ -845,7 +853,8 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     obtain ⟨h1, h2, h3⟩ := hq
     have hm1 : min η₀ δ ≤ η₀ := min_le_left _ _
     have hm2 : min η₀ δ ≤ δ := min_le_right _ _
-    exact ⟨by linarith, h3, h1, fun hs => abs_lt.mpr ⟨by linarith, by linarith⟩⟩
+    exact ⟨lt_of_le_of_lt (neg_le_neg hm1) h2, h3, h1,
+      fun hs => abs_lt.mpr ⟨lt_of_le_of_lt (neg_le_neg hm2) h2, hs.trans_lt hδ⟩⟩
   refine ⟨min η₀ δ, lt_min hη₀ hδ, (min_le_left _ _).trans hη₀η, ?_⟩
   intro M'
   refine ⟨fun x => hLD x.1 (hdom x.1 x.2).1 (hdom x.1 x.2).2.1, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -856,15 +865,15 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     rcases le_or_gt q.2 0 with hs | hs <;> rcases le_or_gt q'.2 0 with hs' | hs'
     · exact hTinj (hslab q h3.le (h4 hs)).1 (hslab q' h3'.le (h4' hs')).1 hMqq
     · exact absurd (mem_iUnion.mpr ⟨_, hMqq ▸ hball_nonpos q h1 hs⟩)
-        (hball_pos q' hs' (by linarith))
+        (hball_pos q' hs' (h2'.trans hYa))
     · exact absurd (mem_iUnion.mpr ⟨_, hMqq.symm ▸ hball_nonpos q' h1' hs'⟩)
-        (hball_pos q hs (by linarith))
+        (hball_pos q hs (h2.trans hYa))
     · exact hinj_nonneg q q' hs.le h2 hs'.le h2' hMqq
   · intro q hq
     obtain ⟨h1, h2, -, -⟩ := hdom q hq
     refine ⟨fun h => ?_, hball_nonpos q h1⟩
     by_contra hs
-    exact hball_pos q (not_le.mp hs) (by linarith) (mem_iUnion.mpr ⟨_, h⟩)
+    exact hball_pos q (not_le.mp hs) (h2.trans hYa) (mem_iUnion.mpr ⟨_, h⟩)
   · intro q hq
     obtain ⟨h1, h2, -, -⟩ := hdom q hq
     exact hhandle q h1 h2
@@ -873,12 +882,12 @@ theorem BallHandleCycle.exists_masterDomain {W : CompactCarrier.{u}} (C : BallHa
     exact (hslab q h3.le (h4 hs)).2.2
   · intro q hq hs
     obtain ⟨-, h2, -, -⟩ := hdom q hq
-    exact hball_pos q hs (by linarith)
+    exact hball_pos q hs (h2.trans hYa)
   · intro q hq hs hz
     obtain ⟨-, h2, -, -⟩ := hdom q hq
     exact hquad q hs h2 hz
   · intro q hq hs hz w t hw ht
     obtain ⟨-, h2, -, -⟩ := hdom q hq
-    exact hMH q hs (by linarith) hz w t hw ht
+    exact hMH q hs (h2.trans hYa) hz w t hw ht
 
 end GC.GraphManifold.Assembly

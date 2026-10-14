@@ -291,9 +291,8 @@ theorem smaller_set_interior_X2_EFC
       ({p | L.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < Ĉ.toChain.scale p ∧
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
           (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ})) := by
-  have h := Ĉ.smaller_set_interior_FDC k hball hη ht
-  rw [Ĉ.isOpen_edgeCandidate_FDC.interior_eq] at h
-  exact Ĉ.edgeCandidate_subset_interior_EFC h
+  exact Ĉ.edgeCandidate_subset_interior_EFC
+    (interior_subset (Ĉ.smaller_set_interior_FDC k hball hη ht))
 
 end Gaf02ChainE
 

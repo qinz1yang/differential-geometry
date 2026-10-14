@@ -63,20 +63,20 @@ theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
         |(@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ φ y).fst -
           a * (E.coord_BCG1 j hj y - E.coord_BCG1 j hj j)| < θ := by
   set H : ℝ := 20 * Δ with hH
-  have hH0 : 0 < H := by rw [hH]; linarith
+  have hH0 : 0 < H := by rw [hH]; linarith only [hΔ]
   set τ' : ℝ := min (θ / 200) (1 / (2 * (H + 1))) with hτdef
   have hτ : 0 < τ' := lt_min (by positivity) (by positivity)
   have hτθ : τ' ≤ θ / 200 := min_le_left _ _
   have hτH : τ' ≤ 1 / (2 * (H + 1)) := min_le_right _ _
   have hτ1 : τ' < 1 := by
-    have : 1 / (2 * (H + 1)) < 1 := by rw [div_lt_one (by linarith)]; linarith
-    linarith
-  have ha : 20 * τ' ≤ H + 1 := by linarith
+    have : 1 / (2 * (H + 1)) < 1 := by rw [div_lt_one (by linarith only [hH0])]; linarith only [hH0]
+    linarith only [hτH, this]
+  have ha : 20 * τ' ≤ H + 1 := by linarith only [hτ1, hΔ, hH]
   have ha2 : 2 * (H + 1) ≤ τ'⁻¹ := by
-    rw [le_inv_comm₀ (by linarith) hτ]
+    rw [le_inv_comm₀ (by linarith only [hH0]) hτ]
     rwa [one_div] at hτH
   obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete_BCG1 hτ hτ1 hν
-    (by linarith) ha ha2
+    (by linarith only [hν1]) ha ha2
   obtain ⟨η, hη, hk⟩ := hk 0 le_rfl
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V U₁ U₂
@@ -98,7 +98,7 @@ theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
     rfl
   have hmain := hlin y (by rw [mem_ball]; exact hy)
   rw [hr1, hφj, one_mul, mul_zero, sub_zero] at hmain
-  have hv := hval y (by nlinarith)
+  have hv := hval y (by nlinarith only [hy, (dist_nonneg : 0 ≤ dist y j)])
   have ha1 : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
   rw [hc0, sub_zero]
   set u := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ φ y).fst
@@ -110,8 +110,8 @@ theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
   have hsplit : u - a * cy = (u - a * fy) + a * (fy - cy) := by ring
   calc |u - a * cy| = |(u - a * fy) + a * (fy - cy)| := by rw [hsplit]
     _ ≤ |u - a * fy| + |a * (fy - cy)| := abs_add_le _ _
-    _ < 50 * τ' + μ * Δ := by linarith
-    _ ≤ θ := by linarith
+    _ < 50 * τ' + μ * Δ := by linarith only [hmain, h2]
+    _ ≤ θ := by linarith only [hτθ, hμ, hθ]
 
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
@@ -166,16 +166,16 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
   have hη2 : η ≤ 1 / 2 := min_le_right _ _
   have hηη₀ : η ≤ η₀ := min_le_left _ _
   have hρj : 0 < ρ j := hρ j
-  have hβ14 : β 1 ≤ 1 / 4 := by linarith
+  have hβ14 : β 1 ≤ 1 / 4 := by linarith only [hβη, hη2]
   have hβ3pos : 0 < β 1 ^ 3 := pow_pos hβ1 3
-  have hεB4 : εB ≤ 1 / 4 := by nlinarith
+  have hεB4 : εB ≤ 1 / 4 := by nlinarith only [hβ1, hβ14, hεβ]
   -- BCG01.b: the reference centre is a band point of the `bb`th collar, `ρ(j) < 2 r_∂`
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
-    linarith
+    linarith only [this, hβ3pos]
   obtain ⟨hρ2, hband⟩ := P.bcg01_reference_domain hεB4 hρ hΛ hlip hsmall (L := 22 * Δ)
-    (C := 20 * Δ) (by linarith) (by linarith) (by linarith only [hΛ20] : Λ * (20 * Δ) ≤ 1 / 2)
+    (C := 20 * Δ) (by linarith only [hΔ]) (by linarith only [hΔ]) (by linarith only [hΛ20] : Λ * (20 * Δ) ≤ 1 / 2)
     (by linarith only [hβΔ] : β 1 ^ 3 / 1000 * (1000 * (22 * Δ)) < 1) hmeet
   have hjD : riemannianEDistOf g j.val j.val < ENNReal.ofReal (20 * Δ * ρ j) := by
     rw [riemannianEDistOf_self]
@@ -184,18 +184,18 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
   -- BCP02 at `p_a = j` with coordinate EXACTLY `U_b`
   have hρη : ρ j ≤ η ^ 3 / 2000 := by
     have h8 : (2 * β 1) ^ 3 ≤ η ^ 3 := pow_le_pow_left₀ (by positivity) hβη 3
-    nlinarith
+    nlinarith only [hρ2, h8, hβ3pos]
   have hwη : w₀ ≤ η ^ 2 / 1000 := by
     have h4 : (2 * β 1) ^ 2 ≤ η ^ 2 := pow_le_pow_left₀ (by positivity) hβη 2
-    nlinarith
+    nlinarith only [hwβ, h4]
   have hεη : εB ≤ η ^ 2 / 1000 := by
     have h4 : (2 * β 1) ^ 2 ≤ η ^ 2 := pow_le_pow_left₀ (by positivity) hβη 2
-    nlinarith
-  have hε1000 : εB ≤ 1 / 1000 := by nlinarith
-  have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by rw [hq₀j]; linarith
-  have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by rw [hq₀j]; linarith
-  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη (by linarith) hwη hεη hρη
-    (by linarith) (by linarith) hηj5 hηj95
+    nlinarith only [hεβ, h4]
+  have hε1000 : εB ≤ 1 / 1000 := by nlinarith only [hβ1, hβ14, hεβ]
+  have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by rw [hq₀j]; linarith only [hη19]
+  have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by rw [hq₀j]; linarith only [hη91]
+  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη (by linarith only [hη2]) hwη hεη hρη
+    (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
   let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL
@@ -204,7 +204,7 @@ theorem bcg02_edge_value_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) 
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
   obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
   obtain ⟨himgC, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := η⁻¹ / 4)
-    (by positivity) hbcp (by linarith) j hj5
+    (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
   have hballN : @ball (W.pieceInterior ⊤)

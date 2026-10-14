@@ -647,6 +647,42 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
   rfl
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
+private theorem ricciOrderZeroRiemannCoeffField_operatorFieldApplication_eq (g₀ g₁ : SmoothRiemannianMetric I M)
+    (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x) :
+    unitModel (I := I) (M := M) g₀ 2
+        (operatorFieldApply (I := I) (M := M) g₀ 2 2
+          (ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁) W) x v =
+      2 * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
+        g₁.inner x
+            (riemannOp (LeviCivita (I := I) g₁) x (v 0)
+              (smoothOrthoFrame (I := I) g₁ x a x)
+              (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) *
+          unitModel (I := I) (M := M) g₀ 2 W x
+            (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
+              else smoothOrthoFrame (I := I) g₁ x b x) := by
+  rw [unitModel, operatorFieldApplication_toSection,
+    ricciOrderZeroRiemannCoeffField_toSection]
+  change Tensor0SSpace.eval
+      (riemannBiContrFibFixedFrame (I := I) g₁
+        (smoothOrthoFrame (I := I) g₁ x) x
+        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
+          (unitTensor (I := I) (M := M) x))) v = _
+  rw [riemannBiContrFibFixedFrame_eval]
+  refine congrArg (fun t : ℝ => (2 : ℝ) * t) ?_
+  refine Finset.sum_congr rfl (fun a _ => ?_)
+  refine Finset.sum_congr rfl (fun b _ => ?_)
+  apply congrArg (fun t : ℝ =>
+    g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x (v 0)
+      (smoothOrthoFrame (I := I) g₁ x a x)
+      (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) * t)
+  rw [unitModel]
+  apply congrArg (Tensor0SSpace.eval
+    ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
+      (unitTensor (I := I) (M := M) x)))
+  funext j
+  fin_cases j <;> rfl
+
+omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem exists_ricciOrderZeroRiemannCoeff (g₀ g₁ : SmoothRiemannianMetric I M) :
     ∃ R_Rm : SmoothCcTensor g₀ 2 2,
       ∀ (W : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x),
@@ -659,42 +695,9 @@ theorem exists_ricciOrderZeroRiemannCoeff (g₀ g₁ : SmoothRiemannianMetric I 
                   (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) *
               unitModel (I := I) (M := M) g₀ 2 W x
                 (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
-                  else smoothOrthoFrame (I := I) g₁ x b x) :=
-  by
-  classical
-  refine ⟨ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁, fun W x v => ?_⟩
-  rw [unitModel, operatorFieldApplication_toSection]
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁).toSection x).comp
-        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x))
-        (unitTensor (I := I) (M := M) x) =
-      (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁).toSection x)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [ricciOrderZeroRiemannCoeffField_toSection]
-  rw [show (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x)))
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) =
-      riemannBiContrFib (I := I) g₁ x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [riemannBiContrFib]
-  change Tensor0SSpace.eval
-      (riemannBiContrFibFixedFrame (I := I) g₁
-        (smoothOrthoFrame (I := I) g₁ x) x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x))) v = _
-  rw [riemannBiContrFibFixedFrame_eval]
-  refine congrArg (fun t => (2 : ℝ) * t) ?_
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  refine Finset.sum_congr rfl (fun b _ => ?_)
-  congr 1
-  rw [unitModel]
-  congr 1
-  funext j
-  fin_cases j <;> simp
+                  else smoothOrthoFrame (I := I) g₁ x b x) := by
+  refine ⟨ricciOrderZeroRiemannCoeffField (I := I) (M := M) g₀ g₁, ?_⟩
+  exact ricciOrderZeroRiemannCoeffField_operatorFieldApplication_eq (I := I) (M := M) g₀ g₁
 
 noncomputable def ricciOrderZeroRiemannCoeff (g₀ g₁ : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 2 2 :=
@@ -721,38 +724,8 @@ theorem ricciOrderZeroRiemannCoeff_operatorFieldApplication_eq (g₀ g₁ : Smoo
           unitModel (I := I) (M := M) g₀ 2 W x
             (fun j => if j = 0 then smoothOrthoFrame (I := I) g₁ x a x
               else smoothOrthoFrame (I := I) g₁ x b x) := by
-  rw [unitModel, operatorFieldApplication_toSection]
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁).toSection x).comp
-        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x))
-        (unitTensor (I := I) (M := M) x) =
-      (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁).toSection x)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [ricciOrderZeroRiemannCoeff_toSection]
-  rw [show (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (riemannBiContrFib (I := I) g₁ x)))
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) =
-      riemannBiContrFib (I := I) g₁ x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [riemannBiContrFib]
-  change Tensor0SSpace.eval
-      (riemannBiContrFibFixedFrame (I := I) g₁
-        (smoothOrthoFrame (I := I) g₁ x) x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from W.toSection x)
-          (unitTensor (I := I) (M := M) x))) v = _
-  rw [riemannBiContrFibFixedFrame_eval]
-  refine congrArg (fun t => (2 : ℝ) * t) ?_
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  refine Finset.sum_congr rfl (fun b _ => ?_)
-  congr 1
-  rw [unitModel]
-  congr 1
-  funext j
-  fin_cases j <;> simp
+  exact ricciOrderZeroRiemannCoeffField_operatorFieldApplication_eq
+    (I := I) (M := M) g₀ g₁ W x v
 
 end NormedRiemannCoefficients
 
@@ -786,6 +759,7 @@ theorem symmAbsorbedPrincipalCoeffPure_operatorFieldApplication_eq (g₀ g₁ : 
         (operatorFieldApply (I := I) (M := M) g₀ 4 2
           (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
           (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
+  unfold symmAbsorbedPrincipalCoeffPure
   exact symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 2 S
     (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁)
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
@@ -812,6 +786,7 @@ theorem symmAbsorbedOrder0CurvCoeff_operatorFieldApplication_eq (g₀ g₁ : Smo
         (operatorFieldApply (I := I) (M := M) g₀ 2 2
           (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₁)
           (iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
+  unfold symmAbsorbedOrder0CurvCoeff
   exact symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 0 S
     (ricciOrderZeroCurvCoeff (I := I) (M := M) g₀ g₁)
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
@@ -838,6 +813,7 @@ theorem symmAbsorbedOrder0RiemannCoeff_operatorFieldApplication_eq (g₀ g₁ : 
         (operatorFieldApply (I := I) (M := M) g₀ 2 2
           (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
           (iteratedCovGrad (I := I) g₀ 0 2 0 (ccTensor02Symm (I := I) (M := M) g₀ S))) x v := by
+  unfold symmAbsorbedOrder0RiemannCoeff
   exact symmAbsorbedCoeff_operatorFieldApplication_eq (I := I) (M := M) g₀ 0 S
     (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁)
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀

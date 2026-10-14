@@ -424,13 +424,15 @@ theorem zeroFace_fibre_subset_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (hp : p ∈ C.toChain.actualZeroFace_BIFc k) (hpX : p ∈ Bs.source 2) :
     Bs.fibre 2 (C.toChain.stageMap 2 p) ⊆ C.toChain.actualZeroFace_BIFc k := by
   have hF := C.frontier_M₁_eq_iUnion_sum_BGR Z hrd hrd4 hrdc hprem hθ
-  have hpF : p ∈ frontier C.toChain.M₁_BIFc := hF ▸ mem_iUnion.mpr ⟨Sum.inl k, hp⟩
+  have hpF : p ∈ frontier C.toChain.M₁_BIFc :=
+    hF.symm.subset (mem_iUnion.mpr ⟨Sum.inl k, hp⟩)
   obtain ⟨hc, hd⟩ := C.faceFront_closed_disjoint_BGR Z.toBoundaryZeroDefining_BIFc hrd hrd4 hrdc
     hprem hθ
-  exact subset_piece_of_isPreconnected_BGR hc hd
+  exact subset_piece_of_isPreconnected_BGR
+    (F := Sum.elim C.toChain.actualZeroFace_BIFc C.toChain.cuspFront_BIF)
+    (s := Bs.fibre 2 (C.toChain.stageMap 2 p)) (p := p) (i := Sum.inl k) hc hd
     (isPreconnected_slimFibre_BGR WF (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX))
-    ((fibre_subset_frontier_M₁_BGR WF Z hpF hpX).trans hF.subset) ⟨hpX, rfl⟩
-    (i := Sum.inl k) hp
+    ((fibre_subset_frontier_M₁_BGR WF Z hpF hpX).trans hF.subset) ⟨hpX, rfl⟩ hp
 
 /-- **F5, point-set part**: the whole slim fibre through a point of a cusp front in `X₃` lies in
 that front. -/
@@ -442,13 +444,15 @@ theorem cuspFront_fibre_subset_BGR {Bs : BoundaryGaf02BasesV2 C.toChain}
     (hp : p ∈ C.toChain.cuspFront_BIF i) (hpX : p ∈ Bs.source 2) :
     Bs.fibre 2 (C.toChain.stageMap 2 p) ⊆ C.toChain.cuspFront_BIF i := by
   have hF := C.frontier_M₁_eq_iUnion_sum_BGR Z hrd hrd4 hrdc hprem hθ
-  have hpF : p ∈ frontier C.toChain.M₁_BIFc := hF ▸ mem_iUnion.mpr ⟨Sum.inr i, hp⟩
+  have hpF : p ∈ frontier C.toChain.M₁_BIFc :=
+    hF.symm.subset (mem_iUnion.mpr ⟨Sum.inr i, hp⟩)
   obtain ⟨hc, hd⟩ := C.faceFront_closed_disjoint_BGR Z.toBoundaryZeroDefining_BIFc hrd hrd4 hrdc
     hprem hθ
-  exact subset_piece_of_isPreconnected_BGR hc hd
+  exact subset_piece_of_isPreconnected_BGR
+    (F := Sum.elim C.toChain.actualZeroFace_BIFc C.toChain.cuspFront_BIF)
+    (s := Bs.fibre 2 (C.toChain.stageMap 2 p)) (p := p) (i := Sum.inr i) hc hd
     (isPreconnected_slimFibre_BGR WF (Bs.image_eq 2 ▸ mem_image_of_mem _ hpX))
-    ((fibre_subset_frontier_M₁_BGR WF Z hpF hpX).trans hF.subset) ⟨hpX, rfl⟩
-    (i := Sum.inr i) hp
+    ((fibre_subset_frontier_M₁_BGR WF Z hpF hpX).trans hF.subset) ⟨hpX, rfl⟩ hp
 
 end BoundaryGaf02ChainE
 

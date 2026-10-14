@@ -584,10 +584,13 @@ theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ}
       have hq : 0 < ρ (8 * (√s - 1)) / √s := div_pos (hρd _ hx).1 (by linarith)
       have h0 := hβnn s
       have h1 := hβle s
-      by_cases hb : β s ≤ 1 / 2
-      · nlinarith [mul_nonneg h0 hq.le]
-      · push Not at hb
-        nlinarith [mul_nonneg (sub_nonneg.mpr h1) hlam.le]
+      by_cases hb : β s = 0
+      · rw [hb, zero_mul, add_zero]
+        exact hlam
+      · have hblend : 0 < (1 - β s) * lam + β s * (ρ (8 * (√s - 1)) / √s) :=
+          add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr h1) hlam.le)
+            (mul_pos (lt_of_le_of_ne h0 (Ne.symm hb)) hq)
+        convert hblend using 1 <;> ring
   · intro r hr0 hr1
     by_cases hrt : r ^ 2 < t₀
     · -- near the centre the profile is linear
@@ -640,17 +643,21 @@ theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ}
         · rw [hlamdef, heq]
         · exact (hρmono ⟨le_rfl, by norm_num⟩ ⟨hlt.le, by linarith⟩ hlt).le
       have hterm : 0 ≤ deriv β (r ^ 2) * (2 * r) * (ρ (8 * (r - 1)) - lam * r) := by
-        apply mul_nonneg (mul_nonneg hβ'nn (by linarith))
-        nlinarith
+        apply mul_nonneg (mul_nonneg hβ'nn (mul_nonneg (by norm_num) hr0))
+        exact sub_nonneg.mpr ((mul_le_of_le_one_right hlam.le hr1).trans hρge)
       have hρ' := (hρd _ hx).2
       have h0 := hβnn (r ^ 2)
       have h1 := hβle (r ^ 2)
       have hmain : 0 < lam + β (r ^ 2) * (deriv ρ (8 * (r - 1)) * 8 - lam) := by
-        by_cases hb : β (r ^ 2) ≤ 1 / 2
-        · nlinarith [mul_nonneg h0 hρ'.le]
-        · push Not at hb
-          nlinarith [mul_nonneg (sub_nonneg.mpr h1) hlam.le]
-      linarith
+        by_cases hb : β (r ^ 2) = 0
+        · rw [hb, zero_mul, add_zero]
+          exact hlam
+        · have hblend : 0 < (1 - β (r ^ 2)) * lam +
+              β (r ^ 2) * (deriv ρ (8 * (r - 1)) * 8) :=
+            add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr h1) hlam.le)
+              (mul_pos (lt_of_le_of_ne h0 (Ne.symm hb)) (mul_pos hρ' (by norm_num)))
+          convert hblend using 1 <;> ring
+      linarith only [hmain, hterm]
   · intro r hr hr1
     have hrpos : 0 < r := by linarith
     rw [handleRadialProfile_mul_sq ρ hrpos]

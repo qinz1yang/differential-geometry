@@ -508,18 +508,19 @@ theorem gaf07_final_family_interface_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrienta
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈ W₃ →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p) ∈
         W₃ ∩ gaf07SlimRatio_G47 P.toLocalChartPackets := by
-  obtain ⟨-, hΔ, -⟩ := C.std
-  have q1 := C.gaf07_circle_interface_G47 hc W₁
-  have q3 := C.gaf07_slim_interface_G47 hc W₃
-  refine ⟨fun p hp => ?_, fun p hp => ?_, fun i p hpi hη hW => q1.1 p ⟨i, hpi, hη⟩ hW,
-    fun i p hpi hη hW => q3.1 p ⟨i, hpi, hη⟩ hW⟩
-  · obtain ⟨i, -, hη, hcut⟩ := q1.2.1 p hp
-    have hη' : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ < 401 / 100 := hη
-    exact ⟨i, by linarith, hcut⟩
-  · obtain ⟨i, -, hη, hcut⟩ := q3.2.1 p hp
-    have hη' : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| <
-        401 / 100 * (10 ^ 5 * Δ) := hη
-    have h0 : (0 : ℝ) ≤ 10 ^ 5 * Δ := by linarith
-    exact ⟨i, by linarith, hcut⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro p hp
+    obtain ⟨i, -, hη, hcut⟩ := C.gaf07_circle_total_subset_G47 hc p hp.2
+    exact ⟨i, hη.trans (by norm_num), hcut⟩
+  · intro p hp
+    obtain ⟨i, -, hη, hcut⟩ := C.gaf07_slim_total_subset_G47 hc p hp.2
+    have h0 : (0 : ℝ) ≤ 10 ^ 5 * Δ := by
+      nlinarith only [abs_nonneg ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p),
+        hη]
+    exact ⟨i, hη.trans_le (mul_le_mul_of_nonneg_right (by norm_num) h0), hcut⟩
+  · intro i p hpi hη hW
+    exact ⟨hW, C.gaf07_circle_first_inclusion_G47 hc i hpi hη⟩
+  · intro i p hpi hη hW
+    exact ⟨hW, C.gaf07_slim_first_inclusion_G47 hc i hpi hη⟩
 
 end DifferentialGeometry.Geometry.Collapse

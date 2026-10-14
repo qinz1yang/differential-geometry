@@ -84,7 +84,11 @@ theorem scalar_le_of_rebase_capWindow_dichotomy_P6L {M : Type*} [TopologicalSpac
     · push Not at hzR
       have hcont : Continuous R := (metricScalar_smooth g).continuous
       have hK : IsCompact {w | R w ≤ Rn} := (isClosed_le hcont continuous_const).isCompact
-      have hRxn : Rn ≤ R x := by nlinarith
+      have hRxn : Rn ≤ R x := by
+        calc
+          Rn = 1 * Rn := (one_mul Rn).symm
+          _ ≤ A * Rn := mul_le_mul_of_nonneg_right hA hRn.le
+          _ ≤ R x := hx.le
       obtain ⟨w, -, hw, -, hwz, -⟩ :=
         Geometry.exists_minimizing_segment_to_level_of_isCompact_sublevel g R hcont hK z x hzR
           hRxn (ne_top_of_lt hzx)
@@ -94,7 +98,8 @@ theorem scalar_le_of_rebase_capWindow_dichotomy_P6L {M : Type*} [TopologicalSpac
   have hLn : Rn ≤ L := by rw [hRw]; exact le_max_left _ _
   have hLA : L ≤ A * Rn := by
     rw [hRw]
-    exact max_le (by nlinarith) hz
+    exact max_le (by simpa only [one_mul] using
+      mul_le_mul_of_nonneg_right hA hRn.le) hz
   have hL : 0 < L := hRn.trans_le hLn
   have hsL : 0 < Real.sqrt L := Real.sqrt_pos.mpr hL
   have hwx : riemannianEDistOf g w x < ENNReal.ofReal (2 * D / Real.sqrt Rn) := by
@@ -129,7 +134,9 @@ theorem scalar_le_of_rebase_capWindow_dichotomy_P6L {M : Type*} [TopologicalSpac
       fun u v => (hP3u u).2.2 v
     have hslam : Real.sqrt lam ≤ Real.sqrt (2 * A) * Real.sqrt Rn := by
       rw [← Real.sqrt_mul (by positivity)]
-      exact Real.sqrt_le_sqrt (by nlinarith)
+      exact Real.sqrt_le_sqrt (hlamL.trans (by
+        simpa only [mul_assoc] using
+          mul_le_mul_of_nonneg_left hLA (by norm_num : (0 : ℝ) ≤ 2)))
     have hsl : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hlam
     have hxball : x ∈ riemannianBallOf g (Ξ z₀) (r / (Lc * Real.sqrt lam)) := by
       change riemannianEDistOf g (Ξ z₀) x < ENNReal.ofReal (r / (Lc * Real.sqrt lam))
@@ -137,10 +144,9 @@ theorem scalar_le_of_rebase_capWindow_dichotomy_P6L {M : Type*} [TopologicalSpac
       refine hwx.trans_le (ENNReal.ofReal_le_ofReal ?_)
       rw [div_le_div_iff₀ hsRn (mul_pos hLc hsl)]
       have h1 : 2 * D * (Lc * Real.sqrt lam) ≤ 2 * D * Lc * Real.sqrt (2 * A) * Real.sqrt Rn := by
-        have := mul_le_mul_of_nonneg_left hslam (by positivity : (0 : ℝ) ≤ 2 * D * Lc)
-        linarith
-      have h2 := mul_le_mul_of_nonneg_right hr.le hsRn.le
-      linarith
+        simpa only [mul_assoc] using
+          mul_le_mul_of_nonneg_left hslam (by positivity : (0 : ℝ) ≤ 2 * D * Lc)
+      exact h1.trans (mul_le_mul_of_nonneg_right hr.le hsRn.le)
     obtain ⟨u, -, rfl⟩ := hcap hxball
     have hRu : metricScalarAt gt u = lam⁻¹ * R (Ξ u) := by
       rw [hgt, metricScalarAt_localPullMetric_scaleMetric]
@@ -149,17 +155,32 @@ theorem scalar_le_of_rebase_capWindow_dichotomy_P6L {M : Type*} [TopologicalSpac
     have hRx : R (Ξ u) ≤ lam * Cup := by
       have h' := mul_le_mul_of_nonneg_left hup hlam.le
       rwa [← mul_assoc, mul_inv_cancel₀ hlam.ne', one_mul] at h'
-    have : lam * Cup ≤ 2 * A * Cup * Rn := by nlinarith
-    nlinarith
+    have hcoeff : 2 * Cup ≤ QB + 2 * Cup + 1 := by linarith
+    calc
+      R (Ξ u) ≤ lam * Cup := hRx
+      _ ≤ (2 * L) * Cup := mul_le_mul_of_nonneg_right hlamL hCup.le
+      _ ≤ (2 * (A * Rn)) * Cup := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hLA (by norm_num : (0 : ℝ) ≤ 2)) hCup.le
+      _ = A * (2 * Cup) * Rn := by ring
+      _ ≤ A * (QB + 2 * Cup + 1) * Rn := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hcoeff hA0.le) hRn.le
   · have hxw : riemannianEDistOf g w x < ENNReal.ofReal (AB / Real.sqrt L) := by
       refine hwx.trans_le (ENNReal.ofReal_le_ofReal ?_)
       rw [div_le_div_iff₀ hsRn hsL]
       have h1 := mul_le_mul_of_nonneg_left hsqL (by positivity : (0 : ℝ) ≤ 2 * D)
       have h2 := mul_le_mul_of_nonneg_right hAB hsRn.le
-      nlinarith
+      calc
+        2 * D * Real.sqrt L ≤ 2 * D * (Real.sqrt A * Real.sqrt Rn) := h1
+        _ = (2 * D * Real.sqrt A) * Real.sqrt Rn := (mul_assoc _ _ _).symm
+        _ ≤ AB * Real.sqrt Rn := h2
     have h := hB3e w hzwD hcw hLn x hxw
-    have : QB * L ≤ QB * (A * Rn) := mul_le_mul_of_nonneg_left hLA hQB
-    nlinarith
+    have hcoeff : QB ≤ QB + 2 * Cup + 1 := by linarith
+    calc
+      R x ≤ QB * L := h
+      _ ≤ QB * (A * Rn) := mul_le_mul_of_nonneg_left hLA hQB
+      _ = A * QB * Rn := by ring
+      _ ≤ A * (QB + 2 * Cup + 1) * Rn := mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hcoeff hA0.le) hRn.le
 
 /-- **`_P6L`（P6 `hbcad` ⇐ 切片二分前提）**：标准解比较常数在前；`hslice`（每个更早切片、每个 trace 点
 `z` 附近的 SLT 型有界曲率 + cap-window 标准帽嵌入）⇒ K 层双 trace BCAD（P6ClosureP6D2 / G5c 的 `hbcad`

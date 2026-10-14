@@ -220,8 +220,12 @@ theorem cuspRatio_baseChart_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     rw [← Bs.image_eq 2]
     exact mem_image_of_mem _ hpX
   rcases WF.slim_chart _ hy with hch | hch
-  · exact C.cuspRatio_baseChart_of_chart_OBD (by simp) hrd hrd4 hrdc hprem hθ i hp hpX hch
-  · exact C.cuspRatio_baseChart_of_chart_OBD (by simp) hrd hrd4 hrdc hprem hθ i hp hpX hch
+  · exact C.cuspRatio_baseChart_of_chart_OBD
+      (by simp only [Module.finrank_prod, finrank_euclideanSpace_fin])
+      hrd hrd4 hrdc hprem hθ i hp hpX hch
+  · exact C.cuspRatio_baseChart_of_chart_OBD
+      (by simp only [Module.finrank_prod, finrank_euclideanSpace_fin])
+      hrd hrd4 hrdc hprem hθ i hp hpX hch
 
 end BoundaryGaf02ChainE
 

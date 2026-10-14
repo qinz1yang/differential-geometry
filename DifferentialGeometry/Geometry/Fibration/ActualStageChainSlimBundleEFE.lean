@@ -174,8 +174,9 @@ theorem standard_whole_fibre_EFE
     Nonempty (StandardWholeSurfaceFibre_EFE C.slimSubmersion_EFE (𝓡 2) ClosureSphere.{0} w) ∨
       Nonempty (StandardWholeSurfaceFibre_EFE C.slimSubmersion_EFE torusModel Torus w) := by
   obtain ⟨i, hi⟩ := mem_iUnion.mp hw.2
-  obtain ⟨-, hstd⟩ := C.gaf07_slim_whole_fibre_standard_GAFC hK oM w hw.1 i hi.1 hi.2
-  rcases hstd with ⟨f, hf, hfr⟩ | ⟨f, hf, hfr⟩
+  rcases (C.gaf07_slim_whole_fibre_standard_GAFC
+    (P := P.toLocalChartPacketsC14D.toLocalChartPacketsC14) hK oM w hw.1 i hi.1 hi.2).2 with
+      ⟨f, hf, hfr⟩ | ⟨f, hf, hfr⟩
   · exact Or.inl ⟨⟨f, hf, hfr⟩⟩
   · exact Or.inr ⟨⟨f, hf, hfr⟩⟩
 
@@ -189,11 +190,12 @@ theorem slim_arc_product_EFE
         (a.toFun 0), Nonempty (WholeSurfaceIntervalProduct_EFE C.slimSubmersion_EFE a F₀)) ∨
       (∃ F₀ : StandardWholeSurfaceFibre_EFE C.slimSubmersion_EFE torusModel Torus (a.toFun 0),
         Nonempty (WholeSurfaceIntervalProduct_EFE C.slimSubmersion_EFE a F₀)) := by
-  rcases C.standard_whole_fibre_EFE hK (a.mapsTo (left_mem_Icc.mpr zero_le_one)) with h | h
+  rcases C.standard_whole_fibre_EFE (P := P) hK
+    (a.mapsTo (left_mem_Icc.mpr zero_le_one)) with h | h
   · obtain ⟨F₀⟩ := h
-    exact Or.inl ⟨F₀, exists_standard_surface_interval_product_EFE _ a F₀⟩
+    exact Or.inl ⟨F₀, exists_standard_surface_interval_product_EFE C.slimSubmersion_EFE a F₀⟩
   · obtain ⟨F₀⟩ := h
-    exact Or.inr ⟨F₀, exists_standard_surface_interval_product_EFE _ a F₀⟩
+    exact Or.inr ⟨F₀, exists_standard_surface_interval_product_EFE C.slimSubmersion_EFE a F₀⟩
 
 /-- **ZSP04, the slim bundle structure over `D₃`** (B:6531–6595, draft 74 §5.2 D, D74-10): ZSP04's
 `K₃, D₃ = K₃ ∩ C₃` (G15: (SK), compact smooth one-dimensional domains) such that the whole
@@ -222,9 +224,10 @@ theorem zsp04_bundle_EFE
             ((D₃.loopArc_EFE j t₀ ℓ hℓ).toFun 0),
           Nonempty (WholeSurfaceIntervalProduct_EFE C.slimSubmersion_EFE
             (D₃.loopArc_EFE j t₀ ℓ hℓ) F₀)) := by
-  obtain ⟨K₃, D₃, hD, hKs, -⟩ := C.zsp04_D3_ZSP35 hεr
-  exact ⟨K₃, D₃, hD, hKs, fun k => C.slim_arc_product_EFE hK (D₃.arc_EFE k),
-    fun j t₀ ℓ hℓ => C.slim_arc_product_EFE hK (D₃.loopArc_EFE j t₀ ℓ hℓ)⟩
+  obtain ⟨K₃, D₃, hD⟩ := C.zsp04_D3_ZSP35 (P := P) hεr
+  exact ⟨K₃, D₃, hD.1, hD.2.1,
+    fun k => C.slim_arc_product_EFE (P := P) hK (D₃.arc_EFE k),
+    fun j t₀ ℓ hℓ => C.slim_arc_product_EFE (P := P) hK (D₃.loopArc_EFE j t₀ ℓ hℓ)⟩
 
 end Final
 
@@ -254,9 +257,9 @@ theorem zsp04_bundle_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj
           (∀ z, Injective (mfderiv (torusModel.prod (𝓡∂ 1)) 𝓘(ℝ, E3) m z)) ∧
           (∀ z, C.slimMap_ZSP35 (m z) = D₃.arc k z.2) ∧
           range m = C.slimMap_ZSP35 ⁻¹' (D₃.arc k '' Icc 0 1)) := by
-  obtain ⟨K₃, D₃, hD, -, harc, -⟩ := C.zsp04_bundle_EFE hεr hK
-  refine ⟨K₃, D₃, hD, fun k => ?_⟩
-  rcases harc k with ⟨F₀, ⟨W⟩⟩ | ⟨F₀, ⟨W⟩⟩
+  obtain ⟨K₃, D₃, hD⟩ := C.zsp04_bundle_EFE (P := P) hεr hK
+  refine ⟨K₃, D₃, hD.1, fun k => ?_⟩
+  rcases hD.2.2.1 k with ⟨F₀, ⟨W⟩⟩ | ⟨F₀, ⟨W⟩⟩
   · exact Or.inl ⟨W.map, W.smooth, W.injective, W.fullRank, W.proj_eq, W.range_eq⟩
   · exact Or.inr ⟨W.map, W.smooth, W.injective, W.fullRank, W.proj_eq, W.range_eq⟩
 

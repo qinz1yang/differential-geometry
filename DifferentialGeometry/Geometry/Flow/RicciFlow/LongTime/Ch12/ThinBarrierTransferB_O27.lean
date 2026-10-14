@@ -215,13 +215,13 @@ theorem hUp_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 
     rw [le_inv_comm₀ (by norm_num) hpos] at hn
     simpa using hn
   have hceil : 2 ≤ ⌈(acc t)⁻¹⌉₊ := by
-    have h2 : (2 : ℝ) ≤ ⌈(acc t)⁻¹⌉₊ := (by linarith : (2 : ℝ) ≤ (acc t)⁻¹).trans
+    have h2 : (2 : ℝ) ≤ ⌈(acc t)⁻¹⌉₊ := (by linarith only [hn] : (2 : ℝ) ≤ (acc t)⁻¹).trans
       (Nat.le_ceil _)
     exact_mod_cast h2
   have hk : 2 ≤ max K ⌈(acc t)⁻¹⌉₊ := hceil.trans (le_max_right _ _)
   have hy2 : y ∈ riemannianBallOf (Hm).metric (Hm).basepoint
       (2 * (acc t)⁻¹) :=
-    riemannianBallOf_mono _ _ (by linarith) hy
+    riemannianBallOf_mono _ _ (by linarith only [hn]) hy
   obtain ⟨q, hq, hiff⟩ := bufferedMap_curvature_bridge_O27 hD t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
     (fun w => by
@@ -276,8 +276,8 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
     DifferentialGeometry.Geometry.Curvature.exists_pos_bound_intrinsic_curvature_derivative_of_metric_error
       (I := 𝓡 3) (M := (Hm).Carrier) 0 (1 / 2) 1 (by norm_num)
   set Cs : ℝ := 1 + C0 with hCs
-  have hCs1 : 1 ≤ Cs := by linarith
-  have hCle : C0 ≤ Cs := by linarith
+  have hCs1 : 1 ≤ Cs := by linarith only [hCs, hCpos0]
+  have hCle : C0 ≤ Cs := by linarith only [hCs]
   obtain ⟨T₁, -, hT₁⟩ := accuracy_inv_large_O27 hD 10000
   refine ⟨min 1 (1 / Cs), lt_min one_pos (by positivity), max T₀ T₁, fun t ht hT y hy q hq => ?_⟩
   have hn : (10000 : ℝ) ≤ (acc t)⁻¹ := hT₁ t ((le_max_right _ _).trans hT)
@@ -285,14 +285,14 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
   have hacc : acc t ≤ 1 / 2 := by
     rw [le_inv_comm₀ (by norm_num) hpos] at hn
     have : acc t ≤ (10000 : ℝ)⁻¹ := by simpa using hn
-    linarith
+    linarith only [this]
   have hceil : 2 ≤ ⌈(acc t)⁻¹⌉₊ := by
-    have h2 : (2 : ℝ) ≤ ⌈(acc t)⁻¹⌉₊ := (by linarith : (2 : ℝ) ≤ (acc t)⁻¹).trans
+    have h2 : (2 : ℝ) ≤ ⌈(acc t)⁻¹⌉₊ := (by linarith only [hn] : (2 : ℝ) ≤ (acc t)⁻¹).trans
       (Nat.le_ceil _)
     exact_mod_cast h2
   have hk : 2 ≤ max K ⌈(acc t)⁻¹⌉₊ := hceil.trans (le_max_right _ _)
   have hyd : y ∈ dom t := hD.2.2.1 t ht
-    (riemannianBallOf_mono _ _ (by linarith) hy)
+    (riemannianBallOf_mono _ _ (by linarith only [hn]) hy)
   -- first exit
   have hsource : riemannianClosedBallOf (Hm).metric y 4 ⊆ (dom t : Set _) := by
     intro z hz
@@ -310,7 +310,7 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
       _ = ENNReal.ofReal ((acc t)⁻¹ + 4) :=
           (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
       _ ≤ ENNReal.ofReal (2 * (acc t)⁻¹) :=
-          ENNReal.ofReal_le_ofReal (by linarith)
+          ENNReal.ofReal_le_ofReal (by linarith only [hn])
   have hcap := ambient_ball_subset_image_O27 hD t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
     y hyd (R := 4) (L := 2) (by norm_num) (by norm_num) hsource
@@ -332,7 +332,7 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
       _ = ENNReal.ofReal ((acc t)⁻¹ + 4) :=
           (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
       _ ≤ ENNReal.ofReal (2 * (acc t)⁻¹) :=
-          ENNReal.ofReal_le_ofReal (by linarith)
+          ENNReal.ofReal_le_ofReal (by linarith only [hn])
   obtain ⟨q', hq', hiff⟩ := bufferedMap_curvature_bridge_O27 hD t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
     (fun w => by
@@ -374,11 +374,12 @@ theorem hLow_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡
   have hc0 : 0 < min 1 (1 / Cs) := lt_min one_pos (by positivity)
   have hc1' : min 1 (1 / Cs) ≤ 1 := min_le_left _ _
   have hc2 : min 1 (1 / Cs) ≤ 1 / Cs := min_le_right _ _
-  have hsq : (min 1 (1 / Cs)) ^ 2 ≤ 1 / Cs := by nlinarith
+  have hsq : (min 1 (1 / Cs)) ^ 2 ≤ 1 / Cs := by
+    nlinarith only [hc0.le, hc1', hc2]
   have hinv : Cs ≤ ((min 1 (1 / Cs)) ^ 2)⁻¹ := by
-    rw [le_inv_comm₀ (by linarith) (by positivity)]
+    rw [le_inv_comm₀ (by linarith only [hCs1]) (by positivity)]
     simpa [one_div] using hsq
-  linarith [hCle]
+  linarith only [hCle, hinv]
 
 
 theorem accuracy_lt_quarter_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
@@ -427,7 +428,7 @@ theorem hC0_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 
   have hlow := bufferedMap_metric_lower_O27 hst hD t ht x
     (closedBall_subset_buffer_O27 hD t ht y hy hn4 hx) v
   have hnn := metric_inner_self_nonneg (Hm).metric x v
-  nlinarith
+  nlinarith only [hδ, hlow, hnn]
 
 theorem hTrans_of_curv_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧

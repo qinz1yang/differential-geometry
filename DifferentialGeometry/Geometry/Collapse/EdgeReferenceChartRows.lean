@@ -35,7 +35,7 @@ private theorem reference_pair_norm {v : EuclideanSpace ℝ (Fin 2)} {a : ℝ}
   have h0 := (sq_le_sq₀ (abs_nonneg (v 0)) ha).mpr (hv 0)
   have h1 := (sq_le_sq₀ (abs_nonneg (v 1)) ha).mpr (hv 1)
   rw [sq_abs] at h0 h1
-  nlinarith [norm_nonneg v]
+  nlinarith only [hsq, h0, h1, ha, norm_nonneg v]
 
 private theorem reference_plane_scale {X : Type*} [MetricSpace X]
     (Q : X → WithLp 2 (ℝ × ℝ)) (p x y : X) (Δ q : ℝ) :
@@ -124,11 +124,13 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
   let ε := min (γ / 100000000 : ℝ) (ι / 2)
   have hε : 0 < ε := by dsimp [ε]; positivity
   have hεγ : ε ≤ γ / 100000000 := min_le_left _ _
-  have hει : ε < ι := (min_le_right _ _).trans_lt (by linarith)
-  have hε1 : ε < 1 := by linarith
+  have hει : ε < ι := (min_le_right _ _).trans_lt (by linarith only [hι])
+  have hε1 : ε < 1 := by linarith only [hεγ, hγ1]
+  have hεsq : ε ^ 2 < ε := by
+    simpa only [pow_two, mul_one] using mul_lt_mul_of_pos_left hε1 hε
   let R := 500 / γ
-  have hR : 400 < R := by dsimp [R]; rw [lt_div_iff₀ hγ]; nlinarith
-  have hβsmall : β < 1 / 100 := by linarith
+  have hR : 400 < R := by dsimp [R]; rw [lt_div_iff₀ hγ]; linarith only [hγ1]
+  have hβsmall : β < 1 / 100 := by linarith only [hβγ, hγ1]
   obtain ⟨Δ₀, hΔ₀, hparameters⟩ :=
     exists_coarse_edge_reference_parameters.{uE, uH, uM} hβ hβsmall hε hε1 hR
   refine ⟨Δ₀, hΔ₀, ?_⟩
@@ -138,7 +140,7 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
   intro E hnorm hspace hfinite hne H htop I hboundary M mM hcharts hmanifold hsigma
     hcomplete hRB hRiem hcontinuous g hEnorm Q p A hsec hQp hdist hheight hcover hpA
     hborder hbordercover x hx hxA hxA' q hq hq'
-  have hqpos : 0 < q := by linarith
+  have hqpos : 0 < q := by linarith only [hq]
   obtain ⟨anchors, f, hanchors, hf, hf0, hgrad, hvalue, htest, hgram, hPhi⟩ :=
     hproduce E H I M g hEnorm Q p A hsec hQp hdist hheight hcover hpA hborder hbordercover
       x hx hxA hxA'
@@ -146,13 +148,13 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
   let χ : M → EuclideanSpace ℝ (Fin 2) := q⁻¹ • F
   let c := ε ^ 2 / 40 + 2 * ε + ε ^ 2
   have hc : 0 ≤ c := by dsimp [c]; positivity
-  have hcε : c < 4 * ε := by dsimp [c]; nlinarith
-  have hcγ : 4 * c < γ / 4 := by nlinarith
+  have hcε : c < 4 * ε := by dsimp [c]; linarith only [hεsq, hε]
+  have hcγ : 4 * c < γ / 4 := by linarith only [hcε, hεγ, hγ]
   have hsqrt : Real.sqrt (1 + 4 * c) ≤ 1 + γ / 4 := by
     have hh := Real.sq_sqrt (by positivity : 0 ≤ 1 + 4 * c)
-    nlinarith [Real.sqrt_nonneg (1 + 4 * c)]
-  have h300 : 300 * q < 305 := by linarith
-  have h100 : 100 * q < 305 := by linarith
+    nlinarith only [hh, hcγ, hγ, Real.sqrt_nonneg (1 + 4 * c)]
+  have h300 : 300 * q < 305 := by linarith only [hq']
+  have h100 : 100 * q < 305 := by linarith only [hq']
   have hF : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ F (ball x 305) :=
     edgeReferenceCoordinates_smooth hf
   have hFAt (y : M) (hy : y ∈ ball x 305) :=
@@ -183,8 +185,9 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
       ‖χ y - χ z‖ ≤ (1 + γ / 4) * (dist y z / q) := by
     intro y hy z hz
     have hh := edgeReferenceCoordinates_lipschitz g hEnorm hc
-      (fun j => (hf j).mono (ball_subset_ball (by linarith)))
-      (fun y hy i j => (hgram y (ball_subset_ball (by linarith) hy) i j).le) hy hz
+      (fun j => (hf j).mono (ball_subset_ball (by linarith only [h300, h100, hq'])))
+      (fun y hy i j =>
+        (hgram y (ball_subset_ball (by linarith only [h300, h100, hq']) hy) i j).le) hy hz
     change ‖q⁻¹ • F y - q⁻¹ • F z‖ ≤ _
     rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hqpos)]
     have hh' := hh.trans (mul_le_mul_of_nonneg_right hsqrt dist_nonneg)
@@ -194,7 +197,7 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
   have hclose : ∀ y ∈ ball x (100 * q),
       ‖χ y - planeReferenceIsometry (planeComparisonMap Q p x Δ q y)‖ < γ := by
     intro y hy
-    have hRy : y ∈ ball x (R + 3) := ball_subset_ball (by linarith) hy
+    have hRy : y ∈ ball x (R + 3) := ball_subset_ball (by linarith only [hR, h100]) hy
     have he : ‖F y - planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y)‖ ≤
         2 * (ε * dist y x + ε ^ 2 / 40) := by
       apply reference_pair_norm (by positivity)
@@ -206,8 +209,9 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
     rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hqpos)]
     rw [← div_eq_inv_mul, div_lt_iff₀ hqpos]
     have hdisty : dist y x < 100 * q := Metric.mem_ball.mp hy
-    have hsmall : ε ^ 2 < ε := by nlinarith
-    nlinarith [mul_lt_mul_of_pos_left hdisty hε]
+    have hsmall : ε ^ 2 < ε := hεsq
+    nlinarith only [he, hεγ, hγ, hq, hq', hqpos, hsmall,
+      mul_lt_mul_of_pos_left hdisty hε]
   have hImages :
       (∀ y ∈ ball x (100 * q),
         infDist (χ y) (ball (0 : EuclideanSpace ℝ (Fin 2)) 100) < 25 * γ) ∧
@@ -285,8 +289,8 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
       apply ball_subset_ball _ hz
       dsimp [R]
       have hh : 400 * q / γ ≤ 500 / γ :=
-        div_le_div_of_nonneg_right (by nlinarith) hγ.le
-      linarith
+        div_le_div_of_nonneg_right (by linarith only [hq']) hγ.le
+      linarith only [hh]
     have hder : q • mvfderiv (I := I) χ y W = mvfderiv (I := I) F y W := by
       rw [← smul_apply, hD y hy305]
     have htarget : (dist y z / q)⁻¹ •
@@ -301,9 +305,11 @@ theorem exists_edge_reference_chart_parameters {β γ ι : ℝ}
       field_simp
     rw [hder, htarget]
     apply lt_of_le_of_lt
-      (reference_pair_norm (a := ε + ε ^ 2 / 40) (by positivity) ?_) (by nlinarith)
+      (reference_pair_norm (a := ε + ε ^ 2 / 40) (by positivity) ?_)
+      (by linarith only [hεγ, hεsq, hε])
     intro j
-    have ht := htest j y hy305 z hzR (by linarith : 1 / 2 < dist y z) W hW hWz
+    have ht := htest j y hy305 z hzR (by linarith only [hq, hyz] : 1 / 2 < dist y z)
+      W hW hWz
     change |mvfderiv (I := I) (edgeReferenceCoordinates f) y W j -
       (dist y z)⁻¹ * (planeReferenceIsometry (planeComparisonMap Q p x Δ 1 z) j -
         planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y) j)| ≤ _

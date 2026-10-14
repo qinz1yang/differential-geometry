@@ -172,11 +172,16 @@ theorem exists_uniform_prepared_cap_evolution
     ⟨s, (H.time_nonneg first).trans hs.le, hsTarget.trans t.property.2⟩
   have hfs : first ≤ H.activeStage stop := H.le_activeStage stop first hs.le
   have hstopTarget : H.activeStage stop ≤ H.activeStage t := H.activeStage_mono hsTarget
-  let z : standardCapWindow D := ⟨0, by change ‖(0 : ThreeSpace)‖ < D + 1; simp only [norm_zero]; linarith⟩
+  let z : standardCapWindow D := ⟨0, by
+    change ‖(0 : ThreeSpace)‖ < D + 1
+    simpa only [norm_zero] using hD.trans (lt_add_of_pos_right D zero_lt_one)⟩
   have htime : q * (s - H.time first) ≤ Θ := by
     have hh := (le_div_iff₀ hq).mp
-      (show s - H.time first ≤ Θ / q from by have := min_le_right t.val (H.time first + Θ / q); dsimp only [s]; linarith)
-    nlinarith
+      (show s - H.time first ≤ Θ / q from by
+        have hupper := sub_le_sub_right
+          (min_le_right t.val (H.time first + Θ / q)) (H.time first)
+        simpa only [add_sub_cancel_left] using hupper)
+    exact (mul_comm q (s - H.time first)).trans_le hh
   by_cases hmarker : Jbig (inc z) ∈
       range (H.backwardSurvivorMap first (H.activeStage stop) hfs first le_rfl hfs)
   · obtain ⟨hage, hstop, y, hy, last, hle, hla, G, L, hsend, hG,

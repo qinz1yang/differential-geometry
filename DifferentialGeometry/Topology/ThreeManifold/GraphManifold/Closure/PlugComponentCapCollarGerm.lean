@@ -112,6 +112,6 @@ theorem plugComponentCapCollarGerm_zero (i : Fin 2) (z : ClosureSphere.{u}) :
   have hz := hg i z 1 le_rfl (by linarith)
   change (Pᵢ i).chart z.down.val =
     (Kᵢ i).core ((Bᵢ i).sphere 0 ((Kᵢ i).attaching 0 z, halfZero))
-  convert hz using 1 <;> simp only [one_smul, mul_one, sub_self, halfZero]
+  simpa only [one_smul, mul_one, sub_self, halfZero] using hz
 
 end GC.Seifert.ElementaryPresentation

@@ -200,8 +200,8 @@ theorem slim_point_datum_of_chart_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
   have hsr : range (σ ∘ e) = Bs.base 2 ∩ O := by
     rw [e.surjective.range_comp]
     exact hr
-  have hs0 : (σ ∘ e) 0 = Kc.arc j t₀ := by
-    simp [h0]
+  have hs0 : (σ ∘ e) 0 = Kc.arc j t₀ :=
+    (congrArg σ e.map_zero).trans h0
   have hσdiff : Differentiable ℝ σ := hσs.differentiable (by simp)
   have hsd : HasDerivAt (σ ∘ e) (fderiv ℝ σ 0 (e 1)) 0 := by
     have he : HasDerivAt e (e 1) 0 := (e : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)).hasDerivAt
@@ -221,9 +221,9 @@ theorem slim_point_datum_of_chart_BG4 {EF HF F : Type*} [NormedAddCommGroup EF]
     rw [hrφ]
     exact ⟨hpX, ⟨0, h0.trans hpy.symm⟩⟩
   obtain ⟨x₀, hx₀⟩ := hpφ
-  have hx0 : x₀.1 = 0 := by
-    apply hσe.injective
-    rw [← hf x₀.1 x₀.2, show φ (x₀.1, x₀.2) = p from hx₀, hpy, h0]
+  have hx0 : x₀.1 = 0 :=
+    hσe.injective ((hf x₀.1 x₀.2).symm.trans
+      ((congrArg (C.toChain.stageMap 2) hx₀).trans (hpy.trans h0.symm)))
   have hφd : MDifferentiableAt ((𝓡 1).prod IF) W.model φ x₀ :=
     hφ.contMDiff.mdifferentiableAt (by simp)
   have := C.slim_chart_regular_BG4 (IF := IF) hσdiff (e : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)) hsd ℓ

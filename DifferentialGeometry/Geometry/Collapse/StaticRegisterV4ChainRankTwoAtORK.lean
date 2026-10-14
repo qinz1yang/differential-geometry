@@ -60,16 +60,22 @@ theorem edgeCutFacts_rank_two_at_OCL_ORK (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = 
           mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x v) := by
   intro x hx
   obtain ⟨hp, hx'⟩ := S.rim_point_symm_ORK B hT hεr A zero x hx
-  obtain ⟨-, -, hc, hϑ, hε0, hε, hγc, hγc1, hβc1⟩ := R.edpE_numerics_RGC hT hNb hcw
-  obtain ⟨k, hk⟩ := S.chain.toGaf02ChainE.edge_coord_height_surj_EFE R.two_le_Δ_EDP23 hc hϑ
-    hε0 hε hγc hγc1 hβc1 ⟨_, hp⟩ hx'
+  have hn := R.edpE_numerics_RGC hT hNb hcw
+  obtain ⟨k, hk⟩ := S.chain.toGaf02ChainE.edge_coord_height_surj_EFE R.two_le_Δ_EDP23
+    hn.2.2.1 hn.2.2.2.1 hn.2.2.2.2.1 hn.2.2.2.2.2.1 hn.2.2.2.2.2.2.1
+    hn.2.2.2.2.2.2.2.1 hn.2.2.2.2.2.2.2.2 ⟨_, hp⟩ hx'
   have hG₁ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
       (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) :=
     (S.chain.toGaf02ChainE.contMDiff_edgeCoordG_EFE k).comp M.ψ.symm.contMDiff
   have hG₂ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
       (S.chain.toGaf02ChainE.edgeHeightGlobal_EFE ∘ M.ψ.symm) :=
     S.chain.toGaf02ChainE.contMDiff_edgeHeightGlobal_EFE.comp M.ψ.symm.contMDiff
-  have hW := pair_realized_of_comp_ORK (q := (x : W.Carrier)) (M.ψ.apply_symm_apply _)
+  have hW := pair_realized_of_comp_ORK (I₂ := W.model)
+    (φ := M.ψ) (p := M.ψ.symm (x : W.Carrier)) (q := (x : W.Carrier))
+    (G₁ := S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm)
+    (G₂ := S.chain.toGaf02ChainE.edgeHeightGlobal_EFE ∘ M.ψ.symm)
+    (f₁ := S.chain.toGaf02ChainE.edgeCoordG_EFE k)
+    (f₂ := S.chain.toGaf02ChainE.edgeHeightGlobal_EFE) (M.ψ.apply_symm_apply _)
     (M.ψ.mdifferentiable (by simp) (M.ψ.symm (x : W.Carrier)))
     (hG₁.contMDiffAt.mdifferentiableAt (by simp)) (hG₂.contMDiffAt.mdifferentiableAt (by simp))
     (funext fun q => congrArg (S.chain.toGaf02ChainE.edgeCoordG_EFE k) (M.ψ.symm_apply_apply q))

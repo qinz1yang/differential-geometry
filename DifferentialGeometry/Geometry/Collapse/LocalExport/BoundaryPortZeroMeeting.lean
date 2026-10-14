@@ -113,8 +113,8 @@ theorem zero_meeting_clauses_ZERO_BAUGP
   refine ⟨fun x hx => ?_, hO⟩
   have hr := (P.zero.zero k hk).radius_pos
   obtain ⟨h1, h2⟩ := hball x hx
-  refine ⟨h1, h2, by linarith, by linarith, ?_⟩
-  exact P.zero_local_comparison k hk x (by linarith)
+  refine ⟨h1, h2, by linarith only [h1, hr], by linarith only [h2, hr], ?_⟩
+  exact P.zero_local_comparison k hk x (by linarith only [h2, hr])
 
 /-- **SGP01, zero clauses** (`lem:fibration-slim-comparison-list`), at `D_i = B(i, .95Lρ(i))`,
 `L = 10⁶Δ`, `T ≥ 1600L`, `LΛ < 10⁻⁵`: at most one zero support meets `D_i`; a meeting one has
@@ -165,7 +165,7 @@ theorem zero_lc73_inputs_ZERO_BAUGP
   intro x hx
   obtain ⟨-, -, h3, h4, h5⟩ :=
     (zero_meeting_clauses_ZERO_BAUGP P hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1 x hx
-  exact ⟨h3, h4, by linarith⟩
+  exact ⟨h3, h4, by linarith only [hΛz, h5]⟩
 
 /-- LC73's inputs on SGP01's slim reference ball `D_i = B(i, .95Lρ(i))`. -/
 theorem sgp01_zero_lc73_inputs_ZERO_BAUGP
@@ -201,7 +201,7 @@ theorem SlimCentreOn.dist_lt_of_abs_coord_le_ZERO_BAUGP {β₁ : ℝ} {j : X}
   have h' : (ρ j)⁻¹ * @dist X mX.toDist x j < 91 / 100 * (10 ^ 6 * Δ) := h
   rw [inv_mul_lt_iff₀ hr] at h'
   change @dist X mX.toDist x j < 91 / 100 * (10 ^ 6 * Δ) * ρ j
-  linarith
+  simpa only [mul_comm] using h'
 
 /-- **SGP01, the count**: `|J_i| ≤ N_*` with the numerical `N_* = egp02SlimCount` (LC87's slim
 multiplicity constant). A listed centre `j` has its closed support within `.91Lρ(j)` of `j` and
@@ -222,7 +222,7 @@ theorem sgpSlimList_ncard_le_ZERO_BAUGP
     have hrj := hρ j
     have hij : ρ i < 100 / 99 * ρ j := by
       rw [lt_div_iff₀ hri] at hs1
-      linarith
+      linarith only [hs1]
     have hdist : dist i j ≤ dist y i + dist y j := by
       have := dist_triangle i y j
       rw [dist_comm i y] at this
@@ -232,7 +232,7 @@ theorem sgpSlimList_ncard_le_ZERO_BAUGP
       mul_le_mul_of_nonneg_left hij.le (by positivity)
     refine ⟨hjc, ?_⟩
     change dist i j < 2000000 * (Δ * ρ j)
-    nlinarith
+    nlinarith only [hdist, hyi, hyj, hstep, hΔj]
   have hS := Set.ncard_le_ncard hsub (L.slim.finite_centres.inter_of_left _)
   exact (Nat.cast_le.mpr hS).trans (L.slim.multiplicity i)
 
@@ -266,7 +266,7 @@ theorem sgp01_row_BAUGP
           dist k x < 19 / 20 * (P.zero.zero k hk).radius) ∧
     ∀ q ∈ ball i (10 ^ 6 * Δ * ρ i), |(P.slim.centre i hi).coord_BCG2 q| ≤ 8 * (100000 * Δ) →
       q ∈ ball i (91 / 100 * (10 ^ 6 * Δ) * ρ i) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨huniq, hzero⟩ := sgp01_zero_clauses_BAUGP P hΛ hΔ hLΛ he hT i
   refine ⟨sgpSlimList_mem_self_BAUGP P.toLocalPacketsOnB hΔ0 hσs hσs1 hi,
     sgpSlimList_ncard_le_ZERO_BAUGP P.toLocalPacketsOnB hΔ0 hΛ hLΛ i,
@@ -275,6 +275,6 @@ theorem sgp01_row_BAUGP
   · obtain ⟨h1, h2, -⟩ := hzero k hk hmeet
     exact ⟨h1, fun x hx => ⟨(h2 x hx).1, (h2 x hx).2.1⟩⟩
   · rw [mem_ball]
-    exact SlimCentreOn.dist_lt_of_abs_coord_le_ZERO_BAUGP (P.slim.centre i hi) hq (by linarith)
+    exact SlimCentreOn.dist_lt_of_abs_coord_le_ZERO_BAUGP (P.slim.centre i hi) hq (by linarith only [hη, hΔ0])
 
 end DifferentialGeometry.Geometry.Collapse

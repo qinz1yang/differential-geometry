@@ -365,40 +365,28 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 lemma connTermCc_eq_termSlotEndoCc (g₀ g₁ : SmoothRiemannianMetric I M) :
     connTermCc (I := I) g₀ g₁ = bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1
       (connTermEndoField (I := I) g₀ g₁) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [connTermCc_toSection, termSlotEndoCc_toSection, connTermEndoField_apply]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 lemma sharpTermCc_eq_termSlotEndoCc (g₀ g₁ : SmoothRiemannianMetric I M) :
     sharpTermCc (I := I) g₀ g₁ = bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 1
       (sharpTermEndoField (I := I) g₀ g₁) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [sharpTermCc_toSection, termSlotEndoCc_toSection, sharpTermEndoField_apply]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 lemma connTermEndoCc_eq_termSlotEndoCc (g₀ g₁ : SmoothRiemannianMetric I M) :
     connTermEndoCc (I := I) g₀ g₁ = bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0
       (connTermEndoField (I := I) g₀ g₁) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [connTermEndoCc_toSection, termSlotEndoCc_toSection, connTermEndoField_apply]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 lemma sharpTermEndoCc_eq_termSlotEndoCc (g₀ g₁ : SmoothRiemannianMetric I M) :
     sharpTermEndoCc (I := I) g₀ g₁ = bilinearSlotInsertionCoefficient (I := I) (M := M) g₀ 0
       (sharpTermEndoField (I := I) g₀ g₁) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [sharpTermEndoCc_toSection, termSlotEndoCc_toSection, sharpTermEndoField_apply]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

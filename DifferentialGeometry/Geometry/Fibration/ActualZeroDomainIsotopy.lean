@@ -646,7 +646,7 @@ theorem zsp02_kernel_ZSP35
   rotate_left 4
   · have h := (hrad z hz.1).2.2 (by rw [h45]; exact hz.2)
     obtain ⟨h1, h2⟩ := abs_lt.mp h
-    exact abs_lt.mpr ⟨by linarith, by linarith⟩
+    exact abs_lt.mpr ⟨by linarith only [h1], by linarith only [h2]⟩
   · -- FC34b along (ZH)
     obtain ⟨Ψ, h1, h2⟩ :=
       DifferentialGeometry.Topology.Ehresmann.exists_diffeomorph_image_sublevel_of_affine_family
@@ -700,29 +700,29 @@ theorem zsp02_kernel_ZSP35
         have h1 : 35 / 100 ≤ ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
             dist z (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center := by
           rw [le_inv_mul_iff₀ hR]
-          linarith
+          linarith only [hb]
         have h2 : ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
             dist z (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center ≤ 381 / 1000 - e := by
           rw [inv_mul_le_iff₀ hR]
-          linarith
-        exact Or.inr ⟨by linarith, by linarith⟩
+          linarith only [hz]
+        exact Or.inr ⟨by linarith only [h1, hd.1, he], by linarith only [h2, hd.2]⟩
     · rintro z (hz | ⟨h1, h2⟩)
       · exact Or.inl hz
       · obtain ⟨-, hv, hu⟩ := hann z h1.le h2
         rw [h45] at hu
-        exact Or.inr ⟨by linarith, hu.le⟩
+        exact Or.inr ⟨by linarith only [hv, hR], hu.le⟩
   · -- the domain inside the ball
     rintro z (hz | ⟨hv, hu⟩)
     · refine ball_subset_ball ?_ hz
-      nlinarith
+      nlinarith only [he0, hR]
     · have hη := (hrad z hv).2.1 (by rw [h45]; exact hu)
       have hd := abs_lt.mp (hcl z)
       rw [mem_ball]
       have h3 : ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
           dist z (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center < 402 / 1000 + e := by
-        linarith
+        linarith only [hη, hd.1]
       rw [inv_mul_lt_iff₀ hR] at h3
-      linarith
+      linarith only [h3]
 
 /-- On the band (cutoff one), (ZE) keeps the adjusted marker above `(1 − δ₀)R_k`. -/
 theorem zsp_band_marker_ZSP35
@@ -742,7 +742,7 @@ theorem zsp_band_marker_ZSP35
     cgpGlobalMap L Z z (.inr (.inr (.inr (.inl k)))))
   rw [WithLp.sub_snd, hF2, hone z hb, mul_one] at hc2
   have := (abs_lt.mp (hc2.trans_lt (hZE z))).1
-  linarith
+  linarith only [this]
 
 /-- On the band `3/10 < η_k < 4/5`, the adjusted functional increases strictly along the
 `R⁻²g`-gradient of `η_k`: `d(ℓ ∘ f)(∇η_k) > 0` (given `H < 1/100`, `εr < 1/2`). -/
@@ -766,9 +766,9 @@ theorem zsp_q_grad_pos_ZSP35
     (pow_pos (inv_pos.mpr (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos) 2) g
     with hgR
   set W := gradFun gR (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p with hW
-  have hn := hgrad p ⟨by linarith [hp.1], by linarith [hp.2]⟩
+  have hn := hgrad p ⟨by linarith only [hp.1], by linarith only [hp.2]⟩
   set n := Real.sqrt (gR.inner p W W) with hn_def
-  have hn0 : 0 < n := by linarith
+  have hn0 : 0 < n := by linarith only [hn, hεr]
   have hin : gR.inner p W W = n ^ 2 := by
     rw [hn_def, Real.sq_sqrt]
     exact le_of_lt (Real.sqrt_pos.mp hn0)
@@ -781,7 +781,9 @@ theorem zsp_q_grad_pos_ZSP35
       g.inner p W W) = n := rfl
   rw [hsq, hdη] at hdq
   obtain ⟨hd1, -⟩ := abs_le.mp hdq
-  nlinarith
+  have hgap : 0 < n - 7 / 5 * Hd := by linarith only [hn, hεr, hHd]
+  have hprod := mul_pos hn0 hgap
+  nlinarith only [hd1, hprod]
 
 /-- **ZSP02's defining function** (B:6392–6393): on the open neighbourhood `{.39 < η_k < .41}` of
 the face, `v_k > .99R_k`, `r_k = u_k/v_k − .4` is smooth and `Z_k` is `{r_k ≤ 0}` there; at every
@@ -829,28 +831,33 @@ theorem zsp_defining_ZSP35
     (isOpen_lt continuous_const hηc).inter (isOpen_lt hηc continuous_const), fun z hz => ?_,
     fun z hz => ?_, fun z hz => ?_⟩
   · obtain ⟨h1, h2⟩ := abs_lt.mp (hface z hz)
-    exact ⟨by linarith, by linarith⟩
-  · have hvz := zsp_band_marker_ZSP35 L Z k f hZE (z := z) ⟨by linarith [hz.1], by linarith [hz.2]⟩
-    have hv0 : 0 < (f z (.inr (.inr (.inr (.inl k))))).snd := by nlinarith
-    refine ⟨by nlinarith, ((hu z).div₀ (hv z) hv0.ne').sub contMDiffAt_const, ?_⟩
+    exact ⟨by linarith only [h1], by linarith only [h2]⟩
+  · have hvz := zsp_band_marker_ZSP35 L Z k f hZE (z := z)
+      ⟨by linarith only [hz.1], by linarith only [hz.2]⟩
+    have hv0 : 0 < (f z (.inr (.inr (.inr (.inl k))))).snd := by
+      nlinarith only [hvz, hδ₀, hR]
+    refine ⟨by nlinarith only [hvz, hδ₀, hR],
+      ((hu z).div₀ (hv z) hv0.ne').sub contMDiffAt_const, ?_⟩
     have hd := abs_lt.mp (hcl z)
     have hnb : z ∉ ball (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
         (35 / 100 * (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius) := by
       rw [mem_ball, not_lt]
       have h3 : 35 / 100 ≤ ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
           dist z (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center := by
-        linarith [hz.1]
+        linarith only [hd.2, hz.1, he]
       rw [le_inv_mul_iff₀ hR] at h3
-      linarith
+      linarith only [h3]
     rw [zspDomain_ZSP35, mem_union, or_iff_right hnb, mem_ofPred_eq, sub_nonpos,
       div_le_iff₀ hv0]
-    exact ⟨fun h => h.2, fun h => ⟨by nlinarith, h⟩⟩
+    exact ⟨fun h => h.2, fun h => ⟨by nlinarith only [hvz, hδ₀, hR], h⟩⟩
   · -- the defining function has nonzero differential on the face
     obtain ⟨h1, h2⟩ := abs_lt.mp (hface z hz)
-    have hvz := zsp_band_marker_ZSP35 L Z k f hZE (z := z) ⟨by linarith, by linarith⟩
-    have hv0 : 0 < (f z (.inr (.inr (.inr (.inl k))))).snd := by nlinarith
+    have hvz := zsp_band_marker_ZSP35 L Z k f hZE (z := z)
+      ⟨by linarith only [h1], by linarith only [h2]⟩
+    have hv0 : 0 < (f z (.inr (.inr (.inr (.inl k))))).snd := by
+      nlinarith only [hvz, hδ₀, hR]
     have hpos := zsp_q_grad_pos_ZSP35 L Z k f hf hF hHd hder hεr (p := z)
-      ⟨by linarith, by linarith⟩
+      ⟨by linarith only [h1], by linarith only [h2]⟩
     have hℓd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y => zspQCLM_ZSP35 L Z k (f y)) z :=
       (((zspQCLM_ZSP35 L Z k).contDiff.contMDiff.comp hf) z).mdifferentiableAt (by simp)
     have hRv : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun y =>
@@ -889,6 +896,6 @@ theorem zsp_defining_ZSP35
               g) (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) :=
       mul_pos hRv0 hpos
     simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] at h00
-    linarith
+    exact (ne_of_gt this) h00
 
 end DifferentialGeometry.Geometry.Collapse

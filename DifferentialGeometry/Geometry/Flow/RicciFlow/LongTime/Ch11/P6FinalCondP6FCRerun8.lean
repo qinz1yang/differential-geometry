@@ -289,7 +289,7 @@ theorem false_of_selection_finalSlab_lateHI_prefix_cond_dec_P6FC {η₁ : ℝ}
   have hRlim : Tendsto R atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
-    linarith [hqcan n, hqR n]
+    linarith only [hqcan n, hqR n]
   have hscalE := scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
@@ -589,7 +589,8 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
     hroom hdistσ hκR hclosG
   have hUVGF := ObservedHistory.hUVGF_of_selection_Cg_P6HF (Ctime' := Ctime') (Cg := Cg) hC2' hfin
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF hclosGF
-  have hbcadC := ObservedHistory.hbcadC_lateHI_of_slice_data_final_P6FC hεcone hκ hphi (by linarith)
+  have hbcadC := ObservedHistory.hbcadC_lateHI_of_slice_data_final_P6FC hεcone hκ hphi
+    (by linarith only [hCg])
     hfin hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y
       R
     hRpos hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistC hUVG hUVGF
@@ -612,18 +613,18 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
   have hq0 (n : ℕ) : 0 < qcan n := by
     have := hqcan n
     have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    linarith only [hqcan n, this]
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   have hderG : ∀ n, (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t n) :=
     fun n x v hv hR => by
       have hlt : qcan n < (G n).flow.scalar v x := by
         have := hq0 n
-        linarith
+        linarith only [hq0 n, hR]
       have h := hderF n x v ⟨hv.1, hv.2.trans (htK n)⟩ ((hQq n).trans_lt hlt)
       rw [hctime]
       have h0 : 0 ≤ (Ctime : ℝ) * (G n).flow.scalar v x ^ 2 :=
         mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-      linarith
+      linarith only [h, h0]
   have hqR' : ∀ n, qcan n < (G n).flow.scalar (t n) (yG n) := fun n => by
     rw [hqc n]
     exact hqR n
@@ -696,7 +697,7 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
     have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
     have h4 : 2 * R n ≤ Cg * R n := mul_le_mul_of_nonneg_right hCg (hRpos n).le
     rw [hRn n] at h4 ⊢
-    linarith
+    linarith only [h1, h4]
   have hqC : ∀ n, Cg * R n ≤ Cg * (G n).flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]
   have hGi : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
@@ -720,7 +721,7 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
+      exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _))
   exact false_of_selection_finalSlab_lateHI_prefix_cond_dec_P6FC hη hε hεW hεX hεN hC1 hC2 hCt
     hphi htl htK hG
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
@@ -1083,9 +1084,9 @@ theorem false_of_jointPrefixV_finalRerun8_cond_P6FC {η₁ : ℝ}
     · refine Eventually.of_forall fun n => ?_
       have h1' : (aSeed n : ℝ) ≤ σ n := has n
       have h2 : B / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hB0 (hRpos n).le
-      linarith [hT₀a n]
+      linarith only [hT₀a n, h1', h2]
     · filter_upwards [hwin B hB0] with n hn
-      linarith [hT₀a n]
+      linarith only [hT₀a n, hn]
   exact hcloseF_plus_kappaOnly_cond_dec_P6FC hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2' hphi
     (K := K) (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1) (fun n => (hfin n).2)
     (fun n => rfl) (recordsK := recordsK) recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA

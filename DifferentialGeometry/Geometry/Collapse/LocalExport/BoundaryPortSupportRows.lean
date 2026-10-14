@@ -56,9 +56,9 @@ theorem fc18_slim_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs
   refine ⟨hS, closedBall_subset_ball ?_, ball_subset_ball ?_,
     (L.slim.centre j hj).contMDiffOn_coord_BAUGA⟩
   · have := mul_pos hΔ hrj
-    nlinarith
+    nlinarith only [this]
   · have := mul_pos hΔ hrj
-    nlinarith
+    nlinarith only [this]
 
 /-- The actual edge cutoff at `j` equals its coordinate factor `f(η_j/Δ)` wherever the actual
 normalized height `F/ρ` is at most `8Δ`. -/
@@ -80,7 +80,7 @@ theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le_BAUGP
     rw [hq]
     refine DifferentialGeometry.Analysis.descendingIntervalProfile_one (by norm_num) ?_
     rw [div_le_iff₀ hΔ]
-    linarith
+    exact hF'
   rw [F.coord_BAUGA_of_mem hj]
   unfold EdgeFamilyOn.coord_BCG1
   unfold EdgeFamilyOn.cutoff_BAUGA
@@ -124,10 +124,10 @@ theorem fc14_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σ
       ∀ x ∈ ball p (R * ρ p),
         L.edgeB.smoothing x / ρ x ∈ Icc (Δ / 10) (181 * Δ / 20) ∧
           infDist x A / ρ x < 50 * Δ := by
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := by linarith only [hR, hΔR]
   have hK : ((Real.toNNReal (1 + ε) : NNReal) : ℝ) ≤ 2 := by
-    rw [Real.coe_toNNReal _ (by linarith)]
-    linarith
+    rw [Real.coe_toNNReal _ (by linarith only [hε])]
+    linarith only [hε1]
   have hsmall' : Δ * ((Real.toNNReal Λ : NNReal) : ℝ) ≤ 1 / 100 := by
     rwa [Real.coe_toNNReal _ hΛ]
   have hRsmall' : R * ((Real.toNNReal Λ : NNReal) : ℝ) ≤ 1 / 4 := by
@@ -138,7 +138,7 @@ theorem fc14_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σ
   · left
     intro x hx
     refine ⟨hlow x hx, fun j hj hxj => ?_⟩
-    exact L.edgeB.cutoff_eq_coordinateProfile_of_le_BAUGP hΔ hj hxj (by linarith [hlow x hx])
+    exact L.edgeB.cutoff_eq_coordinateProfile_of_le_BAUGP hΔ hj hxj (by linarith only [hlow x hx, hΔ])
   · exact Or.inr hhigh
 
 /-- **FC17** on the actual edge family: at every strong-edge centre `j` the original composite
@@ -174,8 +174,12 @@ theorem fc17_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σ
     fun x y hx hy => hdist x hx y hy, fun y hy1 hy2 => ?_, fun z hz hzj => ?_⟩
   · obtain ⟨x, hx, hxy⟩ := hcov y hy1 hy2
     exact ⟨x, hx, hxy⟩
-  · have h := hlow z ⟨hz, (show (ρ j)⁻¹ * dist z j < 190 * Δ by linarith)⟩
-    have hτΔ : τ * Δ < Δ / 10 := by nlinarith
+  · have h := hlow z ⟨hz, (show (ρ j)⁻¹ * dist z j < 190 * Δ by linarith only [hzj, hΔ])⟩
+    have hτΔ : τ * Δ < Δ / 10 := by
+      have hΔpos : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+      have hτbound : τ < (1 : ℝ) / 10 := lt_trans hτsmall (by norm_num)
+      simpa only [div_mul_eq_mul_div, one_mul] using
+        mul_lt_mul_of_pos_right hτbound hΔpos
     exact lt_of_le_of_lt h hτΔ
 
 

@@ -69,10 +69,8 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 /-- The three specs in BAUG-C's stage-indexed form (the input of `boundaryStage_output_BAUGC`). -/
 theorem spec (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
     DP.toBoundaryAugmentedData.EnhancedPlaneSpecV3 Γ Sg eg st := by
-  fin_cases st
-  · exact DP.circle_spec
-  · exact DP.edge_spec
-  · exact DP.slim_spec
+  exact Fin.cases DP.circle_spec
+    (Fin.cases DP.edge_spec (Fin.cases DP.slim_spec (fun i => Fin.elim0 i))) st
 
 /-- **Two preimages of one enlarged-cloud point have comparable scales** (every stage; the V3
 field `preimage_comparable`). -/
@@ -80,18 +78,14 @@ theorem preimage_comparable_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) 
     ∀ x ∈ Φ.stageCloudEnlarged st, ∀ q₁ q₂ : W.pieceInterior ⊤,
       Φ.stageProj st (S.boundaryOriginalMap q₁.val) = x →
       Φ.stageProj st (S.boundaryOriginalMap q₂.val) = x → S.rho q₁ ≤ 5 / 3 * S.rho q₂ := by
-  fin_cases st
-  · exact DP.circle_spec.preimage_comparable
-  · exact DP.edge_spec.preimage_comparable
-  · exact DP.slim_spec.preimage_comparable
+  exact Fin.cases DP.circle_spec.preimage_comparable
+    (Fin.cases DP.edge_spec.preimage_comparable (Fin.cases DP.slim_spec.preimage_comparable (fun i => Fin.elim0 i))) st
 
 /-- `A_j ⊆ Ã_j` (every stage; the V3 field `cloud_subset`). -/
 theorem cloud_subset_BAUGD (DP : BoundaryAugmentedDataPV3 S Φ Γ Sg eg) (st : Fin 3) :
     Φ.stageCore st ⊆ Φ.stageEnlargement st := by
-  fin_cases st
-  · exact DP.circle_spec.cloud_subset
-  · exact DP.edge_spec.cloud_subset
-  · exact DP.slim_spec.cloud_subset
+  exact Fin.cases DP.circle_spec.cloud_subset
+    (Fin.cases DP.edge_spec.cloud_subset (Fin.cases DP.slim_spec.cloud_subset (fun i => Fin.elim0 i))) st
 
 end BoundaryAugmentedDataPV3
 

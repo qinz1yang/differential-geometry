@@ -760,7 +760,10 @@ theorem hscalW_eventSlab_to_hdistW_P6AN3 :
     exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
   exact ObservedHistory.hdistW_of_firstExit_P6DW Kh Tn aSeed σ haT hsT has pT seedTrace y R L hR r
     hL hsmall hclock hRr hwin ha₁ hpin (hσev_of_selection_P6AN3 hjt htj Kh hKh σ hσ)
-    (ObservedHistory.hscalW_eventSlab_of_topInputs_P6AN2 hε hεX hεN hphi hjt htj recordsF ha₀ hHI
+    (ObservedHistory.hscalW_eventSlab_of_topInputs_P6AN2
+      (Ctime := Ctime) (phi := phi) (ε := ε) (K := K) (j := j) (t := t)
+      (D := D) (θcap := θcap) (qcan := qcan) (T₀ := T₀) (p := p) (pF := pF)
+      (δb := δb) (records := records) (yG := yG) hε hεX hεN hphi hjt htj recordsF ha₀ hHI
       hcan hδF hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt hβ hin Kh hKh σ y R hσ
       hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace
       L)
@@ -942,7 +945,10 @@ theorem hscalW_finalSlab_to_hdistW_P6AN3 :
   have hslabσ := hσfin_of_selection_P6AN3 htl htK Kh hKh σ hσ
   exact ObservedHistory.hdistW_of_firstExit_final_P6DW2 Kh Tn aSeed σ haT hsT has pT seedTrace y R
     L hR r hL hsmall hclock hRr hwin ha₁ hpin hslabσ.1 hslabσ.2
-    (ObservedHistory.hscalW_final_finalSlab_of_topInputs_P6AN2 hε hεX hεN hphi htl htK hG recordsF
+    (ObservedHistory.hscalW_final_finalSlab_of_topInputs_P6AN2
+      (Ctime := Ctime) (phi := phi) (ε := ε) (K := K) (t := t) (G := G)
+      (D := D) (θcap := θcap) (qcan := qcan) (T₀ := T₀) (p := p) (pF := pF)
+      (δb := δb) (records := records) (yG := yG) hε hεX hεN hphi htl htK hG recordsF
       hHI hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt hβ hin Kh hKh
       σ y R hσ hyG hRn hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC Tn aSeed haT hsT has pT
       seedTrace L)
@@ -1107,9 +1113,18 @@ theorem hdistW_eventSlab_of_pickedBall_P6AN3 :
     hHI hcan hδF hqcan hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt β hβ hβ2 εt hεt κt C1t
     C2t Cqt hκt Cgradt qthr ρt hqthr hradiit hpb Kh hKh σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc
     hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC
-  exact hscalW_eventSlab_to_hdistW_P6AN3 hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
+  exact hscalW_eventSlab_to_hdistW_P6AN3
+    (Ctime := Ctime) (phi := phi) (ε := ε) (K := K) (j := j) (t := t)
+    (D := D) (θcap := θcap) (qcan := qcan) (T₀ := T₀) (p := p) (pF := pF)
+    (δb := δb) (records := records) (yG := yG) (a₀ := a₀) (β := β)
+    (r₀ := r₀) (w := w) (κ := κ) (C1s := C1s) (C2s := C2s) (Cs := Cs) (qs := qs)
+    hε hεX hεN hphi hjt htj recordsF ha₀ hHI hcan hδF hqcan
     hpar hscale hθcap hpinch hslab hderG hqR hnot hT₀ hRt hβ
-    (topAnchorInputs_of_pickedBall_P6AN3 hβ2 hcan hqcan hpar hscale hθcap hphi hpinch hslab
+    (topAnchorInputs_of_pickedBall_P6AN3
+      (β := β) (K := K) (j := j) (t := t) (yG := yG) (D := D) (θcap := θcap)
+      (qcan := qcan) (T₀ := T₀) (p := p) (δb := δb) (records := records)
+      (Ctime := Ctime) (phi := phi) (ε := εt) (κ := κt) (C1 := C1t) (C2 := C2t)
+      (Cq := Cqt) (Cgrad := Cgradt) (qthr := qthr) (ρnc := ρt) hβ2 hcan hqcan hpar hscale hθcap hphi hpinch hslab
       hderG hqR hnot hT₀ hRt hεt hκt hqthr hradiit hpb) Kh hKh σ y R hσ hyG hRn hr₀ hw hseed hκ ρnc
     hradii hkappa hqs hwitC hbcadC
 

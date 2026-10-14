@@ -27,8 +27,8 @@ private def radialBoundaryTori {C : CompactCarrier.{u}}
     (hs : Γ.source = halfCollarSource)
     (hb : ∀ t, C.model.IsBoundaryPoint (Γ (t, halfZero))) : BoundaryTori C 1 where
   collar := Fin.cases Γ (fun j => j.elim0)
-  source_eq j := by fin_cases j; exact hs
-  boundary_zero j t := by fin_cases j; exact hb t
+  source_eq j := by cases Subsingleton.elim j (0 : Fin 1); exact hs
+  boundary_zero j t := by cases Subsingleton.elim j (0 : Fin 1); exact hb t
   disjoint i j hij := (hij (Subsingleton.elim i j)).elim
 
 private theorem radialBoundaryTori_image {C : CompactCarrier.{u}}
@@ -41,7 +41,7 @@ private theorem radialBoundaryTori_image {C : CompactCarrier.{u}}
   simp only [BoundaryTori.image, mem_iUnion]
   constructor
   · rintro ⟨j, t, ht⟩
-    fin_cases j
+    cases Subsingleton.elim j (0 : Fin 1)
     exact ⟨t, ht⟩
   · rintro ⟨t, ht⟩
     exact ⟨0, t, ht⟩
@@ -179,11 +179,11 @@ def fibreExcisionRawPresentation : RawGraphPresentation L := by
   · exact G.fibreRetainedSeam_negative φ h3 hI hδ hδ1 K O hOs hleft hright L O_L hO_Ls
       ι hι.isEmbedding hrange hι.contMDiff hbij ho hO η hη hO_L ρ hρ
   · intro j p hp
-    fin_cases j
+    cases Subsingleton.elim j (0 : Fin 1)
     exact G.fibreRetainedRadialSquare φ h3 hI K ι hι.isEmbedding hrange ΓK hΓK
       L η hη.isEmbedding.injective ΓL hΓL ρ hρ p hp
   · intro j c
-    fin_cases j
+    cases Subsingleton.elim j (0 : Fin 1)
     exact (G.fibreRetainedSeam_disjoint_radial φ h3 hI hδ hδ1 K O hOs hleft hright
       L O_L hO_Ls η hO_L haL haR ΓL hΓLs hΓL c).symm
   · intro j x hx
@@ -193,7 +193,7 @@ def fibreExcisionRawPresentation : RawGraphPresentation L := by
     apply (hm (G.rightPiece j) x).mpr
     exact G.right_owned j hx
   · intro j
-    fin_cases j
+    cases Subsingleton.elim j (0 : Fin 1)
     exact G.fibreRetainedBoundary_owned φ h3 K ι ΓK hΓK i hUi D hc hm
 
 end RawGraphPresentation

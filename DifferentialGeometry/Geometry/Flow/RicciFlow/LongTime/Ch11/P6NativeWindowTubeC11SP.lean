@@ -1004,7 +1004,7 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tub
     exists_cutoff_cap_survivor_partialDiffeomorph_of_window_flow_tip_ricci_lower_bound Θ K c hc
   refine ⟨ε, δstep, hε, hδstep, ?_⟩
   intro D hD
-  obtain ⟨η, hη, hprotect⟩ := hprotect D (by linarith)
+  obtain ⟨η, hη, hprotect⟩ := hprotect D (by linarith only [hD])
   refine ⟨η, hη, ?_⟩
   intro E H₀ M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A hA m ζ w hm hζ hupper
     H first last hle next hnext J hJ τ G L hsource hterminal hτ Ψ hΨ hΨbirth
@@ -1018,7 +1018,7 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tub
     have hh := (le_div_iff₀ hp).mp (show q * (H.time last - τ) ≤ 1 / (2 * ((C : ℝ) + 1) * C₀) from
         by simpa only [one_div] using hd)
     by_cases ht : 0 ≤ q * (H.time last - τ)
-    · nlinarith [mul_nonneg (show 0 ≤ 2 * C₀ by positivity) ht]
+    · nlinarith only [hh, mul_nonneg (show 0 ≤ 2 * C₀ by positivity) ht]
     · have htneg : q * (H.time last - τ) ≤ 0 := (lt_of_not_ge ht).le
       exact (mul_nonpos_of_nonneg_of_nonpos (by positivity) htneg).trans (by norm_num)
   have hsurvive : range J ⊆ range (H.backwardSurvivorMap first last hle first le_rfl hle) := by
@@ -1047,7 +1047,7 @@ theorem exists_uniform_cap_window_survival_step_of_standard_tip_metric_close_tub
           hq.le).trans hremaining
       have hh' := hh.trans (min_le_left _ _)
       dsimp only [θ, uτ]
-      linarith
+      linarith only [hh']
     have hcurv : ∀ t ∈ Icc 0 θ, ∀ x : standardCapWindow D,
         nablaKRm04NormSqIntrinsic S 0 t x ≤ K := by
       simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hRm
@@ -1224,11 +1224,11 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tub
         simpa only [one_div] using hd)
     have hτs : τ < s := hτ.2.trans_le (H.time_strictMono.monotone hnextlast) |>.trans Gfinal.lt
     have ht : 0 ≤ q * (s - τ) := mul_nonneg hq.le (sub_nonneg.mpr hτs.le)
-    nlinarith [mul_nonneg (show 0 ≤ 2 * C₀ by positivity) ht]
+    nlinarith only [hh, mul_nonneg (show 0 ≤ 2 * C₀ by positivity) ht]
   have ha₀ : 0 < a₀ := by
     by_contra! h
     have := mul_nonpos_of_nonpos_of_nonneg h hq.le
-    linarith
+    linarith only [this, haq]
   have hp := H.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ hfixed hlower
   have hpinch (j : Fin H.eventCount) (_ : next.castSucc ≤ j.castSucc) (_ : j.succ ≤ last)
       (t : ℝ) (ht : t ∈ Ico (H.time j.castSucc) (H.time j.succ)) (_ : τ ≤ t)
@@ -1241,7 +1241,8 @@ theorem exists_uniform_incoming_cap_window_step_of_standard_tip_metric_close_tub
         x := by
       simpa only [stageMetric, Fin.lastCases_castSucc] using (hp.1 j.castSucc t hstage x).1
     apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ x).mpr
-    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
+    exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith only [ha₀, ht0] : 0 < a₀ + t)
+      (by linarith only [ht0])
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) x).mp hregion)
   have hfull : q * (H.time last - H.time first) ≤ Θ :=
     (mul_le_mul_of_nonneg_left (sub_le_sub_right Gfinal.lt.le _) hq.le).trans hfulltime

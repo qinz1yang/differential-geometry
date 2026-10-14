@@ -274,7 +274,7 @@ private theorem exists_twistedCoverTrivialization
     ∃ e : ↥(TopologicalSpace.Opens.comap (twistedCoverProjectionMap Ψ honto hrel hl) V)
         ≃ₘ⟮C.model, (SurfaceModel.model mobiusSurface.{u}.kind).prod (𝓡 1)⟯ (V × Circle),
       ∀ x, (e x).1.val = (twistedCoverProjectionMap Ψ honto hrel hl) x.val := by
-  let a := Function.surjInv mobiusRegularBaseParam_surjective b
+  let a : MobiusCoverBase := Function.surjInv mobiusRegularBaseParam_surjective b
   have ha : mobiusRegularBaseParam a = b := Function.surjInv_eq _ b
   let hπ := isLocalDiffeomorph_mobiusRegularBaseParam a
   let V : TopologicalSpace.Opens mobiusSurface.{u}.Carrier :=
@@ -287,7 +287,8 @@ private theorem exists_twistedCoverTrivialization
       (fun v => hπ.localInverse.isLocalDiffeomorphAt _ _ ∞ v.property)
   have hαbase (v : V) : mobiusRegularBaseParam (α v) = v.val :=
     hπ.localInverse_right_inv v.property
-  let P := twistedCoverProjectionMap Ψ honto hrel hl
+  let P : C((⊤ : TopologicalSpace.Opens C.Carrier), mobiusSurface.{u}.Carrier) :=
+    twistedCoverProjectionMap Ψ honto hrel hl
   let W := TopologicalSpace.Opens.comap P V
   let f : V × Circle → C.Carrier := fun q => Ψ (α q.1, q.2)
   have hf : IsLocalDiffeomorph
@@ -311,7 +312,8 @@ private theorem exists_twistedCoverTrivialization
         (fun r => mem_univ (f r)) (hf q))
   have hEinj : Function.Injective E := by
     intro q r he
-    have hc := congrArg (fun w : W => w.val.val) he
+    have hc : Ψ (α q.1, q.2) = Ψ (α r.1, r.2) :=
+      congrArg (fun w : W => w.val.val) he
     rcases (hrel (α q.1, q.2) (α r.1, r.2)).mp hc with hs | hs
     · have hsbase : α r.1 = α q.1 :=
         congrArg (fun p : MobiusCoverBase × Circle => p.1) hs
@@ -355,11 +357,9 @@ private theorem exists_twistedCoverTrivialization
   let D := hE.diffeomorphOfBijective ⟨hEinj, hEsurj⟩
   refine ⟨V, hb, D.symm, ?_⟩
   intro x
-  have h := hfP (D.symm x)
-  have he : f (D.symm x) = x.val.val :=
-    congrArg (fun w : W => w.val.val) (D.apply_symm_apply x)
-  rw [he] at h
-  exact h.symm
+  exact (hfP (D.symm x)).symm.trans
+    (congrArg (twistedCoverProjection Ψ honto)
+      (congrArg (fun w : W => w.val.val) (D.apply_symm_apply x)))
 
 end Descent
 
@@ -373,10 +373,11 @@ theorem exists_circleFibration_of_mobiusCover
       ∀ p, hbase ▸ F.projection ⟨Ψ p, Set.mem_univ (Ψ p)⟩ =
         mobiusRegularBaseParam.{u} p.1 := by
   choose V hV e he using exists_twistedCoverTrivialization Ψ honto hrel hl
-  let P := twistedCoverProjectionMap Ψ honto hrel hl
+  let P : C((⊤ : TopologicalSpace.Opens C.Carrier), mobiusSurface.{u}.Carrier) :=
+    twistedCoverProjectionMap Ψ honto hrel hl
   have hPonto : Function.Surjective P := by
     intro b
-    let a := Function.surjInv mobiusRegularBaseParam_surjective b
+    let a : MobiusCoverBase := Function.surjInv mobiusRegularBaseParam_surjective b
     refine ⟨⟨Ψ (a, 1), mem_univ (Ψ (a, 1))⟩, ?_⟩
     exact (twistedCoverProjection_apply Ψ honto hrel (a, 1)).trans
       (Function.surjInv_eq mobiusRegularBaseParam_surjective b)
@@ -389,6 +390,8 @@ theorem exists_circleFibration_of_mobiusCover
       mem_neighborhood := hV
       trivialization := e
       projection_trivialization := he }
-  exact ⟨F, rfl, fun p => twistedCoverProjection_apply Ψ honto hrel p⟩
+  refine ⟨F, rfl, ?_⟩
+  intro p
+  exact twistedCoverProjection_apply Ψ honto hrel p
 
 end GC.GraphManifold

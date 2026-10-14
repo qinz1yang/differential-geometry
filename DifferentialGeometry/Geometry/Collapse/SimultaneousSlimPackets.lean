@@ -107,18 +107,18 @@ theorem exists_slimChart_at_centre {Δ σs : ℝ} (hΔ : 1 ≤ Δ) (hσs : 0 < �
     radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
   let kR : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
   intro gR hnR
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   obtain ⟨c⟩ := h β hβ hββ₀ E H I M gR hnR A p a α hD hsecR
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   have hK : ((Real.toNNReal (1 + σs) : NNReal) : ℝ) = 1 + σs :=
-    Real.coe_toNNReal _ (by linarith)
+    Real.coe_toNNReal _ (add_pos zero_lt_one hσs).le
   -- an original-metric ball of radius `kΔR` is the normalized ball of radius `kΔ`
   have hball : ∀ k : ℝ, ∀ x ∈ @ball M m.toPseudoMetricSpace p (k * (Δ * R)),
       R⁻¹ * @dist M m.toDist x p < k * Δ := by
     intro k x hx
     have hx' : @dist M m.toDist x p < k * (Δ * R) := hx
     rw [inv_mul_lt_iff₀ hR]
-    linarith
+    simpa only [mul_assoc, mul_comm, mul_left_comm] using hx'
   have hcoord : ∀ x ∈ @ball M m.toPseudoMetricSpace p (2 * (Δ * R)),
       x ∈ ball p (10 ^ 6 * Δ) ∧ |c.coord x| < 3 * Δ := by
     intro x hx
@@ -128,23 +128,23 @@ theorem exists_slimChart_at_centre {Δ σs : ℝ} (hΔ : 1 ≤ Δ) (hσs : 0 < �
     rw [hK, c.coord_center, Real.dist_eq, sub_zero, hdist] at hlip
     refine ⟨?_, ?_⟩
     · change R⁻¹ * @dist M m.toDist x p < 10 ^ 6 * Δ
-      nlinarith
+      nlinarith only [hd, hΔ0]
     · have h1 : (1 + σs) * (R⁻¹ * @dist M m.toDist x p) ≤ (1 + σs) * (2 * Δ) :=
-        mul_le_mul_of_nonneg_left hd.le (by linarith)
-      nlinarith
+        mul_le_mul_of_nonneg_left hd.le (add_pos zero_lt_one hσs).le
+      nlinarith only [hlip, h1, hσs1, hΔ0]
   refine ⟨c, fun x hx => ?_, fun x hx => (hcoord x hx).2, fun x hx => ?_, fun x hx => ?_⟩
   · obtain ⟨hxL, hxc⟩ := hcoord x hx
-    refine ⟨mem_realSlabOpens_iff.mpr ⟨hxL, by nlinarith⟩, ?_⟩
-    exact c.cutoff_eq_one x hxL (by nlinarith)
+    refine ⟨mem_realSlabOpens_iff.mpr ⟨hxL, by nlinarith only [hxc, hΔ0]⟩, ?_⟩
+    exact c.cutoff_eq_one x hxL (by nlinarith only [hxc, hΔ0])
   · obtain ⟨hxd, hxc⟩ := c.tsupport_cutoff hx
-    refine mem_realSlabOpens_iff.mpr ⟨?_, by nlinarith⟩
+    refine mem_realSlabOpens_iff.mpr ⟨?_, by nlinarith only [hxc, hΔ0]⟩
     change dist x p < 10 ^ 6 * Δ
-    nlinarith
+    nlinarith only [hxd, hΔ0]
   · obtain ⟨hxd, -⟩ := c.tsupport_cutoff hx
     have hxd' : R⁻¹ * @dist M m.toDist x p ≤ 91 / 100 * (10 ^ 6 * Δ) := hxd
     change @dist M m.toDist x p < 2000000 * (Δ * R)
     rw [inv_mul_le_iff₀ hR] at hxd'
-    nlinarith
+    nlinarith only [hxd', mul_pos hΔ0 hR]
 
 /-- **The slim and edge halves of LPA04/LPA06 on ONE tail.** See the module docstring. -/
 theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets
@@ -268,8 +268,8 @@ theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
   obtain ⟨βs₀, hβs₀, hslimc⟩ :=
     exists_slimChart_at_centre.{uE, uH, u, 0} (E := E) (H := H) (I := I) hΔ1 hσs hσs1
   obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
@@ -299,7 +299,7 @@ theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets
     fun p hp => ?_⟩
   · obtain ⟨-, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
     have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := fun y y' =>
-      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith)
+      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith only [hdiam])
     have hsecj : ∀ x ∈ ball j ((β 1)⁻¹ * ρ j),
         SectionalBoundedBelowAt (g i) x (-(β 1 / ρ j) ^ 2) := by
       intro x hx

@@ -64,8 +64,8 @@ theorem exists_uniform_scalar_derivative_bounds_at_canonical_cap_points_of_vanis
   obtain ⟨C₀, B, Cderiv, hC₀, hB, hCderiv, huniform⟩ :=
     exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_derivative_bounds_at_vanishing_age
       N D r eps heps hepssmall hr hfit
-  have hcore : StandardCap.transitionEnd < r := by linarith [inv_pos.mpr heps]
-  have hcoreD : StandardCap.transitionEnd < D + 1 := by linarith [hfit, inv_pos.mpr heps, StandardCap.transitionEnd_pos]
+  have hcore : StandardCap.transitionEnd < r := by linarith only [hr, inv_pos.mpr heps]
+  have hcoreD : StandardCap.transitionEnd < D + 1 := by linarith only [hr, hfit, inv_pos.mpr heps, StandardCap.transitionEnd_pos]
   obtain ⟨Cphys, hCphys, hphysical⟩ :=
     StandardCap.exists_eventually_relative_scalar_derivative_bounds_of_metric_cp_convergence
       hcoreD hN B (zero_le_one.trans hB)
@@ -386,7 +386,7 @@ private theorem exists_eventually_scalar_derivative_bounds_on_captured_cap_ball
   have hpositive : q i / 2 < (A i).flow.scalar (time i) (Phi i y) := by
     have hh := (lt_div_iff₀ (hq i)).mp hs
     change q i / 2 < metricScalarAt ((A i).flow.base.metric (time i)) (Phi i y)
-    nlinarith
+    linarith only [hh]
   exact ⟨⟨y, hy, rfl⟩, (Psi i y).val.property, hpositive, hi y hy⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
@@ -467,19 +467,21 @@ theorem exists_uniform_scalar_derivative_bounds_on_balls_near_canonical_caps_of_
           |derivWithin (fun t => (A i).flow.scalar t z) (Iic (time i)) (time i)| ≤
             Cphys * (A i).flow.scalar (time i) z ^ 2 := by
   obtain ⟨Rcap, hreserve, hRcap⟩ := exists_between
-    (show 2 * (2 * StandardCap.transitionEnd + (d + b) * Real.sqrt Cscale) < r by linarith)
+    (show 2 * (2 * StandardCap.transitionEnd + (d + b) * Real.sqrt Cscale) < r by
+      linarith only [hcapture])
   have hcapture' : 2 * StandardCap.transitionEnd + (d + b) * Real.sqrt Cscale ≤ Rcap / 2 := by
-    linarith
+    linarith only [hreserve]
   obtain ⟨C₀, B, Cderiv, hC₀, hB, hCderiv, huniform⟩ :=
     exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_derivative_bounds_at_vanishing_age
       N D r eps heps hepssmall hr hfit
   have hRcapD : Rcap < D + 1 := by
-    linarith [hfit, inv_pos.mpr heps, StandardCap.transitionEnd_pos]
+    linarith only [hRcap, hr, hfit, inv_pos.mpr heps, StandardCap.transitionEnd_pos]
   have hroot : 0 < Real.sqrt Cscale := Real.sqrt_pos.mpr hCscale
   have hinner : 2 * StandardCap.transitionEnd + d * Real.sqrt Cscale < Rcap / 2 := by
-    nlinarith
+    nlinarith only [hcapture', mul_pos hb hroot]
   have hcoreR : StandardCap.transitionEnd < Rcap := by
-    nlinarith [StandardCap.transitionEnd_pos, mul_nonneg hd hroot.le]
+    nlinarith only [hreserve, StandardCap.transitionEnd_pos,
+      mul_nonneg (add_nonneg hd hb.le) hroot.le]
   have hRpos : 0 < Rcap := StandardCap.transitionEnd_pos.trans hcoreR
   obtain ⟨Cphys, hCphys, hphysical⟩ :=
     exists_eventually_scalar_derivative_bounds_on_captured_cap_ball hRpos le_rfl hRcapD
@@ -612,7 +614,9 @@ theorem exists_scalar_derivative_contact_exclusion_near_canonical_caps_of_vanish
   have hpositive : 0 < (A i).flow.scalar (time i) (y i) :=
     (half_pos (cap i).neck.scale_pos).trans (hi.2 (y i) hy).2.1
   have hbounds := (hi.2 (y i) hy).2.2
-  have hc : Cphys < (C : ℝ) := by change Cphys < Cphys + 1; linarith
+  have hc : Cphys < (C : ℝ) := by
+    change Cphys < Cphys + 1
+    exact lt_add_of_pos_right _ zero_lt_one
   rcases hfail i with ⟨v, hvzero, hv⟩ | ht
   · have hpos : 0 < (A i).flow.scalar (time i) (y i) *
         Real.sqrt ((A i).flow.scalar (time i) (y i)) *
@@ -620,8 +624,8 @@ theorem exists_scalar_derivative_contact_exclusion_near_canonical_caps_of_vanish
       exact mul_pos (mul_pos hpositive (Real.sqrt_pos.mpr hpositive))
         (Real.sqrt_pos.mpr (((A i).flow.base.metric (time i)).pos (y i) v hvzero))
     have hlt := mul_lt_mul_of_pos_right hc hpos
-    have hh := hbounds.1 v
-    nlinarith
+    exact (not_lt_of_ge hv) ((hbounds.1 v).trans_lt (by
+      simpa only [mul_assoc] using hlt))
   · have hlt := mul_lt_mul_of_pos_right hc (sq_pos_of_pos hpositive)
     exact (not_lt_of_ge ht) (hbounds.2.trans_lt hlt)
 
@@ -821,7 +825,7 @@ private theorem exists_uniform_scalar_derivative_bounds_on_captured_cap_ball :
   have hpositive : q i / 2 < (A i).flow.scalar (time i) (Phi i y) := by
     have hh := (lt_div_iff₀ (hq i)).mp hs
     change q i / 2 < metricScalarAt ((A i).flow.base.metric (time i)) (Phi i y)
-    nlinarith
+    linarith only [hh]
   exact ⟨⟨y, hy, rfl⟩, (Psi i y).val.property, hpositive, hi y hy⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
@@ -902,19 +906,21 @@ theorem exists_scalar_derivative_constant_on_balls_near_canonical_caps_of_vanish
   refine ⟨Cphys, hCphys, ?_⟩
   intro N hN D r eps heps hepssmall hr hfit Cscale d b hCscale hd hb hcapture
   obtain ⟨Rcap, hreserve, hRcap⟩ := exists_between
-    (show 2 * (2 * StandardCap.transitionEnd + (d + b) * Real.sqrt Cscale) < r by linarith)
+    (show 2 * (2 * StandardCap.transitionEnd + (d + b) * Real.sqrt Cscale) < r by
+      linarith only [hcapture])
   have hcapture' : 2 * StandardCap.transitionEnd + (d + b) * Real.sqrt Cscale ≤ Rcap / 2 := by
-    linarith
+    linarith only [hreserve]
   obtain ⟨C₀, B, Cderiv, hC₀, hB, hCderiv, huniform⟩ :=
     exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_derivative_bounds_at_vanishing_age
       N D r eps heps hepssmall hr hfit
   have hRcapD : Rcap < D + 1 := by
-    linarith [hfit, inv_pos.mpr heps, StandardCap.transitionEnd_pos]
+    linarith only [hRcap, hr, hfit, inv_pos.mpr heps, StandardCap.transitionEnd_pos]
   have hroot : 0 < Real.sqrt Cscale := Real.sqrt_pos.mpr hCscale
   have hinner : 2 * StandardCap.transitionEnd + d * Real.sqrt Cscale < Rcap / 2 := by
-    nlinarith
+    nlinarith only [hcapture', mul_pos hb hroot]
   have hcoreR : StandardCap.transitionEnd < Rcap := by
-    nlinarith [StandardCap.transitionEnd_pos, mul_nonneg hd hroot.le]
+    nlinarith only [hreserve, StandardCap.transitionEnd_pos,
+      mul_nonneg (add_nonneg hd hb.le) hroot.le]
   have hRpos : 0 < Rcap := StandardCap.transitionEnd_pos.trans hcoreR
   have hphysical' := hphysical hRpos le_rfl hRcapD
     hCscale hd hb.le hcoreR hinner hcapture' hN
@@ -1045,7 +1051,9 @@ theorem exists_uniform_scalar_derivative_contact_exclusion_near_canonical_caps :
   have hpositive : 0 < (A i).flow.scalar (time i) (y i) :=
     (half_pos (cap i).neck.scale_pos).trans (hi.2 (y i) hy).2.1
   have hbounds := (hi.2 (y i) hy).2.2
-  have hc : Cphys < (C : ℝ) := by change Cphys < Cphys + 1; linarith
+  have hc : Cphys < (C : ℝ) := by
+    change Cphys < Cphys + 1
+    exact lt_add_of_pos_right _ zero_lt_one
   rcases hfail i with ⟨v, hvzero, hv⟩ | ht
   · have hpos : 0 < (A i).flow.scalar (time i) (y i) *
         Real.sqrt ((A i).flow.scalar (time i) (y i)) *
@@ -1053,8 +1061,8 @@ theorem exists_uniform_scalar_derivative_contact_exclusion_near_canonical_caps :
       exact mul_pos (mul_pos hpositive (Real.sqrt_pos.mpr hpositive))
         (Real.sqrt_pos.mpr (((A i).flow.base.metric (time i)).pos (y i) v hvzero))
     have hlt := mul_lt_mul_of_pos_right hc hpos
-    have hh := hbounds.1 v
-    nlinarith
+    exact (not_lt_of_ge hv) ((hbounds.1 v).trans_lt (by
+      simpa only [mul_assoc] using hlt))
   · have hlt := mul_lt_mul_of_pos_right hc (sq_pos_of_pos hpositive)
     exact (not_lt_of_ge ht) (hbounds.2.trans_lt hlt)
 

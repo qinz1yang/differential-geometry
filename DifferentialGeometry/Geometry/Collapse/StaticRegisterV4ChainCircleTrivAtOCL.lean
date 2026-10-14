@@ -84,9 +84,8 @@ theorem trivPullback_OCL_proj (πw : C(Dw, Bw)) (πx : C(Dx, Bx)) (α : Dw ≃�
     (x : Opens.comap πw (Opens.comap ⟨β, β.continuous⟩ Q)) :
     ((trivPullback_OCL πw πx α β hcomm Q Ψ x).1).val = πw x.val := by
   change β.symm (Ψ _).1.1 = πw x.val
-  rw [hΨ]
-  change β.symm (πx (α x.1)) = πw x.val
-  rw [hcomm, β.symm_apply_apply]
+  exact (congrArg β.symm (hΨ _)).trans
+    ((congrArg β.symm (hcomm x.1)).trans (β.symm_apply_apply (πw x.1)))
 
 end Generic
 
@@ -111,7 +110,8 @@ theorem circleParent_eq_OCL :
         (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen =
       M.ψ.imageOpens74 S.chain.circleDomain_EFE := by
   apply TopologicalSpace.Opens.ext
-  ext x
+  apply Set.ext
+  intro x
   constructor
   · intro hx
     obtain ⟨hp, -⟩ :=
@@ -119,7 +119,7 @@ theorem circleParent_eq_OCL :
     obtain ⟨hq, hR⟩ := (S.circleStage74 A).exists_of_mem_restrictParent hp
     exact ⟨M.ψ.symm x, S.chain.mem_circleDomain_of_EFE (S.circleProj_R74 A ⟨x, hq⟩).2 hR,
       M.ψ.apply_symm_apply x⟩
-  · rintro ⟨p, hp, rfl⟩
+  · rintro ⟨p, hp, hpx⟩
     have hU : p ∈ gafStageDomain5_BAS S.F.family.toLocalChartPacketsC14.toLocalChartPackets 0 := by
       refine (S.goodCut_circleSource_OCL B hT hεr).2 ?_
       rw [(S.goodCut_circleSource_OCL B hT hεr).1]
@@ -130,7 +130,7 @@ theorem circleParent_eq_OCL :
         gaf07CircleRatio_G47 S.F.family.toLocalChartPacketsC14.toLocalChartPackets
       rw [M.ψ.symm_apply_apply]
       exact (S.chain.circleDomain_mem_EFE hp).2
-    exact (S.closedStagesAt_OCL B hT hεr A zero).A.circle.mem_restrictParent_of
+    exact hpx ▸ (S.closedStagesAt_OCL B hT hεr A zero).A.circle.mem_restrictParent_of
       ((S.circleStage74 A).mem_restrictParent_of hq hR) trivial
 
 /-- The total-space diffeomorphism `α`: the carried circle source to `circleDomain_EFE` by

@@ -84,7 +84,16 @@ theorem circleProj_smooth_R74 (A : SmoothStageBases74 S) :
   have := A.circle_isManifold.1
   refine contMDiff_into_linear_R74 (W := S.chain.toChain.finalBase_BAS 0) ?_
     (S.circleProj_R74 A).continuous ?_
-  · exact linearChartedSpace_R74_hlin _ _ _ _ _ _ _ _ _ _
+  · intro y
+    let j := linearChartIdx_R74 (S.chain.toChain.finalBase_BAS 0)
+      (fun j => markedCondition_BPRE
+        (gafCircleVector S.F.family.toLocalChartPacketsC14.toLocalChartPackets j)
+        (gafCircleMarker S.F.family.toLocalChartPacketsC14.toLocalChartPackets j)
+        (S.F.ρ j.1) 1) A.charts.circle_cover y
+    refine ⟨(S.F.ρ j.1)⁻¹ • gafCircleVector
+      S.F.family.toLocalChartPacketsC14.toLocalChartPackets j, ?_⟩
+    intro y' _
+    rfl
   · exact (S.stageProjW_smooth_R74 0).comp contMDiff_subtype_val
 
 /-- **The threshold-5 submersion on the abstract surface `W₁`**: the chart-form submersion of

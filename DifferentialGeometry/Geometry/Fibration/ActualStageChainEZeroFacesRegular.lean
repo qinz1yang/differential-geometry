@@ -180,9 +180,12 @@ theorem Gaf02ChainE.zsp02_defining_global_ZSP35
     exact h1
   obtain ⟨hsub, hlev⟩ := zsp_sublevel_eq_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E hδ₀ (hZE k) he
   have hd2 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) =
-      Module.finrank ℝ (Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) := by simp
+      Module.finrank ℝ (Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) := by
+    simp only [finrank_euclideanSpace_fin, Module.finrank_fin_fun, Module.finrank_self]
   have hdt : Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) =
-      Module.finrank ℝ (Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) := by simp
+      Module.finrank ℝ (Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) := by
+    simp only [Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_fin_fun,
+      Module.finrank_self]
   exact ⟨hH, hreg, hsub, hlev,
     fun f hfe hr => regularLevel_diffeomorph_of_param_ZSP35 _ (2 / 5) hH hreg hfe
       (hr.trans hlev.symm) hd2,

@@ -45,7 +45,7 @@ open TwoConeFold
 
 theorem screwChart_vertex {v : ℂ} {θ s : ℝ} {y : ModelCoordinates} (hy : planeOf y = v) :
     planeOf (screwChart v θ s y) = v ∧ screwChart v θ s y 2 = y 2 + s := by
-  have hpos : (0 : ℝ) < 1 + normSq v := by have := normSq_nonneg v; linarith
+  have hpos : (0 : ℝ) < 1 + normSq v := by have := normSq_nonneg v; linarith only [this]
   have harg : arg (1 + conj v * v) = 0 := by
     rw [mul_comm, mul_conj, show (1 : ℂ) + (normSq v : ℂ) = ((1 + normSq v : ℝ) : ℂ) by
       push_cast; ring]
@@ -91,7 +91,7 @@ theorem eq_shift_of {y y' : ModelCoordinates} (hp : planeOf y' = planeOf y) {n :
       simp [GC.Geometry.fibreShift]
     rw [this]
     field_simp at h2
-    linarith
+    linarith only [h2]
 
 theorem foldRel_vertex_fibre (σ : ModelCoordinates → ModelCoordinates) (v : ℂ)
     {p : ℕ} (hp : 0 < p) {q a b : ℤ} (hb : (p : ℤ) * b - a * q = 1)
@@ -123,7 +123,7 @@ theorem foldRel_vertex_fibre (σ : ModelCoordinates → ModelCoordinates) (v : �
   have hr0 : 0 ≤ r := Int.emod_nonneg _ (by exact_mod_cast hp.ne')
   have hdiv : n * a = p * Q + r := by
     have := Int.mul_ediv_add_emod (n * a) p
-    linarith
+    linarith only [this]
   obtain ⟨hrel, hv, h2k⟩ := hit r.toNat
   have hcast : ((r.toNat : ℕ) : ℝ) = (r : ℝ) := by exact_mod_cast Int.toNat_of_nonneg hr0
   have hy'eq : y' = σ^[r.toNat] y + GC.Geometry.fibreShift ((n * b - Q * q : ℤ) * (𝒦).ℓ) := by
@@ -183,8 +183,8 @@ theorem foldRel_vertexOne {x x' : ModelCoordinates} (hx : planeOf x = (𝒦).σ.
     ℛ (hopfParam x) (hopfParam x') := by
   have hd := vertexOne_mem_discOne C hc h3 hχ D L
   rw [sphFoldMap_of_discOne L C hc h3 (hx ▸ hd), sphFoldMap_of_discOne L C hc h3 (hx' ▸ hd)] at h
-  have ht := ((C.tubeMap_eq_iff_of_core (by linarith [C.ε_pos, norm_tubeOne_fst L (hx ▸ hd)])
-    (by linarith [C.ε_pos, norm_tubeOne_fst L (hx' ▸ hd)])).1 h).2
+  have ht := ((C.tubeMap_eq_iff_of_core (by linarith only [C.ε_pos, norm_tubeOne_fst L (hx ▸ hd)])
+    (by linarith only [C.ε_pos, norm_tubeOne_fst L (hx' ▸ hd)])).1 h).2
   obtain ⟨n, hn⟩ := tubeOne_snd_eq C hc h3 hχ D hx hx' ht
   refine foldRel_vertex_fibre C hc h3 hχ D L
     (screwChart (𝒦).σ.vertexOne (-2 * Real.pi / (𝒦).σ.p₁) (-(𝒦).ℓ * (𝒦).q₁ / (𝒦).σ.p₁))
@@ -201,8 +201,8 @@ theorem foldRel_vertexTwo {x x' : ModelCoordinates} (hx : planeOf x = (𝒦).σ.
     ℛ (hopfParam x) (hopfParam x') := by
   have hd := vertexTwo_mem_discTwo C hc h3 hχ D L
   rw [sphFoldMap_of_discTwo L C hc h3 (hx ▸ hd), sphFoldMap_of_discTwo L C hc h3 (hx' ▸ hd)] at h
-  have ht := ((C.tubeMap_eq_iff_of_core (by linarith [C.ε_pos, norm_tubeTwo_fst L (hx ▸ hd)])
-    (by linarith [C.ε_pos, norm_tubeTwo_fst L (hx' ▸ hd)])).1 h).2
+  have ht := ((C.tubeMap_eq_iff_of_core (by linarith only [C.ε_pos, norm_tubeTwo_fst L (hx ▸ hd)])
+    (by linarith only [C.ε_pos, norm_tubeTwo_fst L (hx' ▸ hd)])).1 h).2
   obtain ⟨n, hn⟩ := tubeTwo_snd_eq C hc h3 hχ D hx hx' ht
   refine foldRel_vertex_fibre C hc h3 hχ D L
     (screwChart (𝒦).σ.vertexTwo (-2 * Real.pi / (𝒦).σ.p₂) (-(𝒦).ℓ * (𝒦).q₂ / (𝒦).σ.p₂))
@@ -220,8 +220,8 @@ theorem foldRel_vertexThree {x x' : ModelCoordinates} (hx : planeOf x = 0)
   have hd := zero_mem_discThree C hc h3 hχ D L
   rw [sphFoldMap_of_discThree L C hc h3 (hx ▸ hd),
     sphFoldMap_of_discThree L C hc h3 (hx' ▸ hd)] at h
-  have ht := ((C.tubeMap_eq_iff_of_core (by linarith [C.ε_pos, norm_tubeThree_fst L (hx ▸ hd)])
-    (by linarith [C.ε_pos, norm_tubeThree_fst L (hx' ▸ hd)])).1 h).2
+  have ht := ((C.tubeMap_eq_iff_of_core (by linarith only [C.ε_pos, norm_tubeThree_fst L (hx ▸ hd)])
+    (by linarith only [C.ε_pos, norm_tubeThree_fst L (hx' ▸ hd)])).1 h).2
   obtain ⟨n, hn⟩ := tubeThree_snd_eq C hc h3 hχ D ht
   refine foldRel_vertex_fibre C hc h3 hχ D L
     (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift) 0 (𝒦).p₃_pos (𝒦).bez₃
@@ -323,7 +323,7 @@ theorem foldRel_of_liftM_eq {x x' : ModelCoordinates} (hx : planeOf x ∈ sphBas
     have hℓ := (𝒦).ℓ_ne
     push_cast
     field_simp at hn ⊢
-    linarith
+    linarith only [hn]
   rw [eq_shift_of C hc h3 hχ D hz' hn']
   exact foldRel_deck C hc h3 hχ D L _ hx
 
@@ -387,7 +387,7 @@ theorem rotOne_injOn {z w : ℂ} (hz : 1 + conj (𝒦).σ.vertexOne * z ≠ 0)
   have hv : (1 + conj (𝒦).σ.vertexOne * (𝒦).σ.vertexOne) ≠ 0 := by
     rw [mul_comm, mul_conj]
     have : (0 : ℝ) < 1 + normSq (𝒦).σ.vertexOne := by
-      have := normSq_nonneg (𝒦).σ.vertexOne; linarith
+      have := normSq_nonneg (𝒦).σ.vertexOne; linarith only [this]
     exact_mod_cast this.ne'
   have : (z - w) * (1 + conj (𝒦).σ.vertexOne * (𝒦).σ.vertexOne) = 0 := by
     linear_combination hd
@@ -419,7 +419,7 @@ theorem conj_rotOne_of_wallTwo {z : ℂ} (hT : z ∈ (𝒦).σ.triangle) (hw : (
     have hsin := (𝒦).σ.sin_θ₂_pos
     simp only [mul_im, exp_ofReal_mul_I_re, exp_ofReal_mul_I_im, conj_ofReal, ofReal_re,
       ofReal_im, mul_zero] at hsec
-    nlinarith
+    nlinarith only [hsec, hsin]
   have ht : 0 ≤ (𝒦).σ.sphTOneTwo := by
     unfold CompactShape.sphTOneTwo CompactShape.sideTan
     rw [hs]
@@ -429,7 +429,7 @@ theorem conj_rotOne_of_wallTwo {z : ℂ} (hT : z ∈ (𝒦).σ.triangle) (hw : (
     intro h0
     have := congrArg Complex.re h0
     simp only [add_re, one_re, re_ofReal_mul, zero_re] at this
-    nlinarith
+    nlinarith only [this, ht, hR2re]
   rw [hR2, mul_zero] at key
   have hIm : (exp (((𝒦).σ.θ₁ : ℂ) * I) * conj ((𝒦).σ.rotOne z)).im = 0 :=
     (mul_eq_zero.1 key).resolve_right hN
@@ -471,11 +471,11 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
   have him : ((𝒦).D.f z).im = 0 := by
     have := congrArg Complex.im hf
     rw [conj_im] at this
-    linarith
+    linarith only [this, a1, a2]
   have himw : ((𝒦).D.f w).im = 0 := by
     have := congrArg Complex.im hf
     rw [conj_im] at this
-    linarith
+    linarith only [this, a1, a2]
   have hzw : z = w := (𝒦).D.eq_of_f_eq ⟨hT, h0'⟩ ⟨hT', h0''⟩
     (hf.trans (Complex.conj_eq_iff_im.mpr himw))
   have hx'z : conj (planeOf x') = z := hzw.symm
@@ -516,14 +516,14 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
     rcases hcov with ((hm | hd) | hd) | hd
     · rcases hm with ((hm | hm) | hm) | hm
       · exact absurd hwi (hm.2 1).ne'
-      · have := (L.patchZero_spec _ hm).2.1; linarith
+      · have := (L.patchZero_spec _ hm).2.1; linarith only [this, hre]
       · exact finish _ (foldRel_screwThree_patchOne C hc h3 hχ D L hm) hS3
-      · have := (L.patchTwo_spec _ hm).2.2.1; linarith
+      · have := (L.patchTwo_spec _ hm).2.2.1; linarith only [this, hre]
     · exact finish _ (foldRel_screwThree_discOne C hc h3 hχ D L hd) hS3
     · have hf2 := (L.f_of_mem_discTwo hd).2
       have := L.re_apexTwo_lt hd
       rw [← hf2] at this
-      linarith
+      linarith only [this, hre]
     · exact finish _ (foldRel_screwThree C hc h3 hχ D L hd) hS3
   · change (𝒦).σ.wallSide 2 z = 0 at hwi
     have hV2 : z ∈ (𝒦).D.V 2 := (𝒦).D.foldWall_diff_subset_V 2 ⟨⟨hT, hwi⟩, h0'⟩
@@ -536,8 +536,8 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
     rcases hcov with ((hm | hd) | hd) | hd
     · rcases hm with ((hm | hm) | hm) | hm
       · exact absurd hwi (hm.2 2).ne'
-      · have := (L.patchZero_spec _ hm).2.1; linarith
-      · have := (L.patchOne_spec _ hm).2.1; linarith
+      · have := (L.patchZero_spec _ hm).2.1; linarith only [this, hre1]
+      · have := (L.patchOne_spec _ hm).2.1; linarith only [this, hre2]
       · exact finish _ (foldRel_screwTwoInv_patchTwo C hc h3 hχ D L hm) hS2
     · have hd1 := screwChart_mem_discOne C hc h3 hχ D L hd
       refine finish _ ((foldRel_screwOne C hc h3 hχ D L hd).trans
@@ -574,7 +574,7 @@ theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.trian
         Complex.ext (by simp) (by simp [him])
       rw [hreal, Complex.norm_real, Real.norm_eq_abs] at hn3
       have := abs_lt.2 ⟨hre1, hre2⟩
-      linarith
+      linarith only [this, hn3]
 
 theorem sphFoldMap_regular {x : ModelCoordinates}
     (hx : (planeOf x ∈ (𝒦).σ.triangle ∧ planeOf x ≠ 0 ∧ planeOf x ≠ (𝒦).σ.vertexOne ∧
@@ -610,9 +610,9 @@ theorem foldRel_of_reduced {x x' : ModelCoordinates} (hx : x ∈ sphReducedSet (
     have h₁ := h
     rw [hF, hF'] at h₁
     have h00 : ‖((0 : ℂ), w).1‖ < 1 + C.ε := by
-      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith [C.ε_pos]
+      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith only [C.ε_pos]
     have h00' : ‖((0 : ℂ), w').1‖ < 1 + C.ε := by
-      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith [C.ε_pos]
+      change ‖(0 : ℂ)‖ < _; rw [norm_zero]; linarith only [C.ε_pos]
     have hjj := (C.closedHoleEquiv hc h3).injective
       ((C.tubeMap_eq_iff_of_core h00 h00').1 h₁).1
     subst hjj

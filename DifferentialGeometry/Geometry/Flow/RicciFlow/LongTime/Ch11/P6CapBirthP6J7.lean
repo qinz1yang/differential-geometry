@@ -463,12 +463,12 @@ theorem hOpen8_of_capBirthBudget_P6J7 {P : OrientedThreeStage.{u}} {g : P.Metric
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt Qs
-  obtain ⟨hJ10, hK, hJ14, hJ16⟩ := hOpen8B A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT
+  have h := hOpen8B A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT
     hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt
     hradii hRρ hroom hball hdistσ hev hlt
-  refine ⟨hJ10, fun p recordsK hcan hδ hacc hrad hord hJ7b hJ8 => ?_, hJ14, hJ16⟩
-  obtain ⟨hJ6, hbud⟩ := hK p recordsK hcan hδ hacc hrad hord hJ7b hJ8
-  exact ⟨hJ6, hbirth_of_records_P6J7 hbud hJ7b⟩
+  refine ⟨h.1, fun p recordsK hcan hδ hacc hrad hord hJ7b hJ8 => ?_, h.2.2⟩
+  have hb := h.2.1 p recordsK hcan hδ hacc hrad hord hJ7b hJ8
+  exact ⟨hb.1, hbirth_of_records_P6J7 hb.2 hJ7b⟩
 
 /-- **G2 consumer（PROVISIONAL[合同]）**：`hgapJ8_of_producers_P6WR2` 的 hOpen8 位由
 `hOpen8_of_capBirthBudget_P6J7` 供给。前提 = WR2 前提逐字，只把 hOpen8 换成合同形 `hOpen8B`（J7 合取 →

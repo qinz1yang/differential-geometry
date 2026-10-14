@@ -107,17 +107,12 @@ theorem producerPremises_BAUGC {eg : Fin 3 → ℝ} (hχeg : ∀ j, χ.eg j = eg
     (hθ0 : 0 ≤ θ) (hθ : θ ≤ χ.ϑ₀) :
     ProducerPremises_BAUGC χ eg E.β₂ E.β E.Λ E.μ E.τ E.Δ R.Lmax E.e E.T E.ε E.σc E.γ E.γc E.βc
       E.b E.s E.σs E.vs E.ζ E.εr E.Λz V θ := by
-  have hchi := R.chi_block_BSTD2
-  simp only [hχeg] at hchi
   obtain ⟨-, hΔ0, -, -, hΔΛ, hV, hβ1, hb, he, -, -⟩ := R.register_block_BSTD2
-  obtain ⟨f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19,
-    f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, d1, d2, d3, d4, d5, d6, d7, d8,
-    d9, d10, d11, m1, m2, m3, m4, m5, m6, m7, m8, m9⟩ := hchi
-  exact ⟨⟨f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19,
-    f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31⟩,
-    ⟨d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11⟩,
-    ⟨m1, m2, m3, m4, m5, m6, m7, m8, m9⟩,
-    ⟨hΔ0, hΔΛ, hV, hβ1, hb, he⟩, hθ0, hθ⟩
+  have htail : (0 < E.Δ ∧ 100 * E.Δ * E.Λ ≤ 1 / 100 ∧ 0 ≤ V ∧
+      0 < E.β 1 ∧ 0 < E.b ∧ E.e ≤ 1 / 10) ∧ (0 ≤ θ ∧ θ ≤ χ.ϑ₀) :=
+    ⟨⟨hΔ0, hΔΛ, hV, hβ1, hb, he⟩, hθ0, hθ⟩
+  simpa only [ProducerPremises_BAUGC, and_assoc, hχeg] using
+    And.intro R.chi_block_BSTD2 htail
 
 /-- **The certificate at the register's supply** (the consumer of `ValidDPThresholds`): on every
 supply at the extended register's parameters, with `0 ≤ θ ≤ ϑ₀` and the separated branch, the
@@ -131,7 +126,8 @@ theorem nonempty_dp_BAUGC {Γ Sg eg : Fin 3 → ℝ} (hv : ValidDPThresholds_BAU
       E.βc R.Lmax E.τ E.γ R.δlocal E.εr E.e E.T V E.vs E.ζ E.Λz θ W g δn n B oM)
     (hsep : S.SeparatedCollarZero_BIF) :
     Nonempty (BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg) :=
-  hv.2 E.β₂ E.β₂_pos E.β₂_lt6 E.Δ (by linarith [E.Δ_gt_BSTD2]) S
+  hv.2 E.β₂ E.β₂_pos E.β₂_lt6 E.Δ
+    ((by norm_num : (1200 : ℝ) ≤ 100000000).trans E.Δ_gt_BSTD2.le) S
     (R.producerPremises_BAUGC hv.1 hθ0 hθ) hsep
 
 end BoundaryRegisterOverX_BSTD2

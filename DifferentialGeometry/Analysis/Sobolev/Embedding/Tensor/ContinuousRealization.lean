@@ -581,6 +581,10 @@ theorem tensorHsToC0_norm_apply_le
   obtain ⟨C, hCpos, hC⟩ := exists_smoothToC0Lin_norm_le (I := I) (M := M) g r s k hk
   refine ⟨C, hCpos, fun u => ?_⟩
   exact LinearMap.norm_extendOfNorm_apply_le
+    (f := smoothToC0Lin (I := I) (M := M) g r s k hk)
+    (e := (UniformSpace.Completion.toComplL :
+      DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
+        TensorPouSobolevHilbert g r s (2 * k)).toLinearMap)
     (denseRange_toComplL_toLinearMap (I := I) (M := M) g r s k) C hC u
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
@@ -593,6 +597,10 @@ theorem tensorHsToC0_opNorm_le
   obtain ⟨C, hCpos, hC⟩ := exists_smoothToC0Lin_norm_le (I := I) (M := M) g r s k hk
   refine ⟨C, hCpos, ?_⟩
   exact LinearMap.opNorm_extendOfNorm_le
+    (f := smoothToC0Lin (I := I) (M := M) g r s k hk)
+    (e := (UniformSpace.Completion.toComplL :
+      DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs g r s (2 * k) →L[ℝ]
+        TensorPouSobolevHilbert g r s (2 * k)).toLinearMap)
     (denseRange_toComplL_toLinearMap (I := I) (M := M) g r s k)
     (le_of_lt hCpos) hC
 

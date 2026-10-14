@@ -112,7 +112,6 @@ theorem slim_chart_of_embedding_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
       (C.baseSource_BBP 2) (C.baseSet_BBP 2) y := by
   have : LocallyCompactSpace (W.pieceInterior ⊤) :=
     Manifold.locallyCompact_of_finiteDimensional (𝓡 3)
-  obtain ⟨-, hΔ, -⟩ := C.std
   have hy' := hy
   obtain ⟨p₀, hp₀, hfp₀⟩ := hy'
   have hj : C.toChain.stageMap 2 p₀ ∈
@@ -122,8 +121,7 @@ theorem slim_chart_of_embedding_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
   have hq₀X : q₀.val ∈ C.baseSource_BBP 2 := hq₀ ▸ hp₀
   obtain ⟨O, hO⟩ := C.exists_active_of_source_OWF 2 hp₀
   have h56 : |S.slimEta_BIF j.1 q₀| < 6 * (10 ^ 5 * Δ) := by
-    have := hq₀Y.2
-    nlinarith
+    linarith only [hq₀Y.2, abs_nonneg (S.slimEta_BIF j.1 q₀)]
   obtain ⟨V, δ, ζ, hV, hmem, hδ, hζs, -, hl⟩ := C.slim_localInverse_OWF O hO j hq₀Y.1 h56
   have hq₀piece : C.toChain.stageMap 2 q₀.val ∈
       ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) (S.rho j.1) (10 ^ 5 * Δ) := by
@@ -173,7 +171,6 @@ theorem slim_chart_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
         (C.baseSource_BBP 2) (C.baseSet_BBP 2) y ∨
       SmoothProductChartAt_BIFc W.model ((𝓡 1).prod (𝓡 1)) (F := Circle × Circle) 1
         (C.toChain.stageMap 2) (C.baseSource_BBP 2) (C.baseSet_BBP 2) y := by
-  obtain ⟨-, hΔ, -⟩ := C.std
   have hy' := hy
   obtain ⟨p₀, hp₀, hfp₀⟩ := hy'
   obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hp₀.1

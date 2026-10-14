@@ -60,7 +60,9 @@ theorem remainingActualRowExitsU74_of_parts_OCL
       (S.zsp04ExitAt_OCL B hT hεr A zero X) edge (S.fdc03RemainderAt_OCL B hT hεr A zero edge cf)
       faces) :
     RemainingActualRowExitsU74 S B (S.goodCut_OCL B hT hεr) :=
-  S.remainingActualRowExitsU74_at_OCL B hT hεr A zero _ edge _ faces rims
+  S.remainingActualRowExitsU74_at_OCL B hT hεr A zero
+    (S.zsp04ExitAt_OCL B hT hεr A zero X) edge
+    (S.fdc03RemainderAt_OCL B hT hεr A zero edge cf) faces rims
 
 /-- **CL1 at `D_R` with the value rows** (S-LANDING2 G5 `closed_rows_values_atDR_U74`): the rows
 linked at `D_R`, G14's value rows on `W`, the transport identities and the certificate. -/
@@ -142,15 +144,16 @@ theorem register_yields_closed_rows_at_OCL (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
               ∃ Rw : FC39RowsV2 (Wseq m) (BoundaryTori.empty (Wseq m)),
                 ClosedRowsLinkAtU74 S B (S.goodCut_OCL B N.strategy_below N.eps_lt) Rw ∧
                 Nonempty (StrongCertificate (Wseq m) (BoundaryTori.empty (Wseq m))) := by
-  obtain ⟨T, hR⟩ := register_yields_closed_rows_atDR_of_rows_U74 K hK A hA Wseq gseq hf hg
-  refine ⟨T, fun R => ?_⟩
-  obtain ⟨εr, δ, Λz, h0, h14, n, hn⟩ := hR R
-  refine ⟨εr, δ, Λz, h0, h14, n, fun m hm => ?_⟩
-  obtain ⟨M, hne, hS⟩ := hn m hm
-  refine ⟨M, hne, fun x₀ => ?_⟩
-  obtain ⟨S, hx, N, hB⟩ := hS x₀
-  exact ⟨S, hx, N, fun B Ab zero X edge cf faces rims => hB B
-    (S.remainingActualRowExitsU74_of_parts_OCL B N.strategy_below N.eps_lt Ab zero X edge cf
-      faces rims)⟩
+  exact Exists.elim
+    (register_yields_closed_rows_atDR_of_rows_U74 K hK A hA Wseq gseq hf hg) fun T hR =>
+    ⟨T, fun R => Exists.elim (hR R) fun εr hδ => Exists.elim hδ fun δ hΛz =>
+      Exists.elim hΛz fun Λz hεr =>
+      ⟨εr, δ, Λz, hεr.1, hεr.2.1, Exists.elim hεr.2.2 fun n hn =>
+        ⟨n, fun m hm => Exists.elim (hn m hm) fun M hM =>
+          ⟨M, hM.1, fun x₀ => Exists.elim (hM.2 x₀) fun S hS =>
+            ⟨S, hS.1, Exists.elim hS.2 fun N hB =>
+              ⟨N, fun B Ab zero X edge cf faces rims => hB B
+                (S.remainingActualRowExitsU74_of_parts_OCL B N.strategy_below N.eps_lt
+                  Ab zero X edge cf faces rims)⟩⟩⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

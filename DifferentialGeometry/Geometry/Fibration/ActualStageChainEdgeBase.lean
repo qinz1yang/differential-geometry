@@ -91,9 +91,10 @@ theorem stageTwo_mem_base_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
   obtain ⟨hball, hη, ht, -⟩ := C.fdc02_limit_point_FDC j hv hu.le hV
   obtain ⟨-, hΔ, -⟩ := C.std
   have hrj := hρ j.1
-  refine ⟨C.stageTwo_mem_finalBase_FDC j hball (by linarith) (by linarith), ?_, ?_⟩
+  refine ⟨C.stageTwo_mem_finalBase_FDC j hball (by linarith only [hη, hΔ])
+    (by linarith only [ht, hΔ]), ?_, ?_⟩
   · rw [gafStageQ_edgeMarker_FDC, hv]
-    linarith
+    linarith only [hrj]
   · rw [gafStageQ_edgeMarker_FDC, gafStageQ_edgeVector_FDC, hv]
     exact hu
 
@@ -134,20 +135,21 @@ theorem fdc01_base_clauses_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hΔ : 100
   have hrk := hρ k.1
   have hwin := C.toChain.edge_block_window_FDC k hζ hqk
   have h3 := (fdc01_window_numbers_FDC hΔ hrk hc2 hηk hwin.1 hwin.2).2.1
-  have hv := C.edge_exact_marker_FDC k (by rw [hζ]; exact one_ne_zero) (by linarith)
-    (by linarith)
+  have hv := C.edge_exact_marker_FDC k (by rw [hζ]; exact one_ne_zero)
+    (by linarith only [hηk, hΔ]) (by linarith only [ht, hΔ])
   have h56 := stageQ_edge_repl_FDC P.toLocalChartPackets k (C.toChain.E q) hv h3
   have hball : q ∈ ball k.1 (100 * Δ * ρ k.1) := by
     rw [mem_ball]
-    nlinarith
-  have hW := C.toChain.stageTwo_mem_finalBase_FDC k hball (by linarith) (by linarith)
+    nlinarith only [hqk, hrk, hΔ]
+  have hW := C.toChain.stageTwo_mem_finalBase_FDC k hball
+    (by linarith only [hηk, hΔ]) (by linarith only [ht, hΔ])
   have h7 : ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl k))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
         (C.toChain.E q))‖ < 4 * Δ * ρ k.1 := by
     have h6 := h56.2
     rw [div_lt_iff₀ hrk] at h6
-    nlinarith
-  have h9 : 9 / 10 * ρ k.1 < ρ k.1 := by linarith
+    nlinarith only [h6, hrk, hΔ]
+  have h9 : 9 / 10 * ρ k.1 < ρ k.1 := by linarith only [hrk]
   exact ⟨h56.1, h56.2, hW, h56.1 ▸ h9, h56.1 ▸ h7⟩
 
 end Gaf02ChainE

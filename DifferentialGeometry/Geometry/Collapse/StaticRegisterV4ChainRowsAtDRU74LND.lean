@@ -175,9 +175,9 @@ theorem closed_rows_atDR_of_numerics_U74 {K : ℕ}
     ∃ Rw : FC39RowsV2 W (BoundaryTori.empty W),
       ClosedRowsLinkAtU74 S B (S.goodCut_OCL B N.strategy_below N.eps_lt) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
-  obtain ⟨Rw, L, -, -, hc⟩ := closed_rows_values_atDR_U74 S B N.strategy_below N.eps_lt
-    (Htail.facts _) Hrows
-  exact ⟨Rw, L, hc⟩
+  obtain ⟨Rw, L⟩ := closed_rows_at_of_rowsU74 S B
+    (S.goodCut_OCL B N.strategy_below N.eps_lt) (Htail.facts _) Hrows
+  exact ⟨Rw, L, exists_strongCertificate_of_rows_GFIN Rw⟩
 
 /-- **Consumer on the register**: on the sources of `register_yields_fdcFacts_RNUM` (numerics
 record `N`, member facts `Htail` for every bases object), the development-stage record `Hrows` at
@@ -196,13 +196,19 @@ theorem register_yields_closed_rows_atDR_of_rows_U74 (K : ℕ) (hK : 10 ≤ K) (
                 ∃ Rw : FC39RowsV2 (Wseq m) (BoundaryTori.empty (Wseq m)),
                   ClosedRowsLinkAtU74 S B (S.goodCut_OCL B N.strategy_below N.eps_lt) Rw ∧
                   Nonempty (StrongCertificate (Wseq m) (BoundaryTori.empty (Wseq m))) := by
-  obtain ⟨T, -, -, -, hR⟩ := register_yields_fdcFacts_RNUM K hK A hA Wseq gseq hf hg
+  refine (register_yields_fdcFacts_RNUM K hK A hA Wseq gseq hf hg).elim fun T hT => ?_
   refine ⟨T, fun R => ?_⟩
-  obtain ⟨εr, δ, Λz, h0, h14, n, hn⟩ := hR R
-  refine ⟨εr, δ, Λz, h0, h14, n, fun m hm => ?_⟩
-  obtain ⟨M, hne, hS⟩ := hn m hm
-  refine ⟨M, hne, fun x₀ => ?_⟩
-  obtain ⟨S, hx, ⟨N⟩, hB⟩ := hS x₀
-  exact ⟨S, hx, N, fun B Hrows => closed_rows_atDR_of_numerics_U74 S B N (hB B) Hrows⟩
+  refine (hT.2.2.2 R).elim fun εr hεr => ?_
+  refine hεr.elim fun δ hδ => ?_
+  refine hδ.elim fun Λz hΛz => ?_
+  refine ⟨εr, δ, Λz, hΛz.1, hΛz.2.1, ?_⟩
+  refine hΛz.2.2.elim fun n hn => ?_
+  refine ⟨n, fun m hm => ?_⟩
+  refine (hn m hm).elim fun M hM => ?_
+  refine ⟨M, hM.1, fun x₀ => ?_⟩
+  refine (hM.2 x₀).elim fun S hS => ?_
+  refine hS.2.1.elim fun N => ?_
+  exact ⟨S, hS.1, N, fun B Hrows =>
+    closed_rows_atDR_of_numerics_U74 S B N (hS.2.2 B) Hrows⟩
 
 end DifferentialGeometry.Geometry.Collapse

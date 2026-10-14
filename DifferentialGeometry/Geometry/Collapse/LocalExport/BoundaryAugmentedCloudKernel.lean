@@ -71,8 +71,8 @@ theorem cloud_test_of_graph_coverage_BAUGC (F : M → H) (η : M → E) (D : Set
     sgp06_parameters_SGP5 hΓ hΓ1 hsg hsgΓ hC hsgC heΓ hrlo hrhi
   have hxh : c⁻¹ • x ∈ (fun z => c⁻¹ • z) '' T := ⟨x, hx, rfl⟩
   have hsub : (1 - Γ ^ 2 / 2) * (r / c / Γ) ≤ r / c / Γ := by
-    have := hRh0.le
-    nlinarith
+    exact mul_le_of_le_one_left hRh0.le
+      (sub_le_self _ (div_nonneg (sq_nonneg Γ) zero_le_two))
   have hcov : ∀ R', 0 < R' → R' ≤ r / c / Γ →
       hausdorffDist ((fun z => c⁻¹ • z) '' T ∩ closedBall (c⁻¹ • x) R')
         ((fun v => c⁻¹ • x + fderiv ℝ Φ (P (c⁻¹ • x)) v) '' (univ : Set E) ∩
@@ -217,7 +217,8 @@ theorem augmented_cloud_test_BAUGC {M ι κ E : Type*} [Fintype ι] [Fintype κ]
           Set (BlockSpace (fun _ : ι ⊕ κ => ℝ²))) ∩ ball x (r / Γ)) ≤
         ENNReal.ofReal (Γ * r) := by
   classical
-  have hC : 0 < Cint + 2 * Cb := by linarith
+  have hC : 0 < Cint + 2 * Cb :=
+    lt_of_lt_of_le hCint (le_add_of_nonneg_right (mul_nonneg zero_le_two hCb))
   refine cloud_test_of_graph_coverage_BAUGC F η D (augmentedModel_BAUGC Ψ J Φb)
     (Pc.comp augIntProjCLM_BAUGC) (norm_comp_augIntProj_le_BAUGC Pc hPc)
     (comp_augIntProj_augmentedModel_BAUGC Pc hgraph J Φb) T hx hc hΓ hΓ1 hsg hsgΓ hC hsgC he0 heΓ
@@ -226,9 +227,7 @@ theorem augmented_cloud_test_BAUGC {M ι κ E : Type*} [Fintype ι] [Fintype κ]
     exact ((augIntInclCLM_BAUGC (ι := ι) (κ := κ)).contDiff.contDiffAt.comp u (hΨreg u hu)).add
       ((augSlotCLM_BAUGC (ι := ι) b₀).contDiff.contDiffAt.comp u (hbreg u hu))
   · refine (norm_iteratedFDeriv_two_augmentedModel_le_BAUGC hJ (hΨreg u hu) (hbreg u hu)).trans ?_
-    have := hΨ2 u hu
-    have := hb2 u hu
-    linarith
+    exact add_le_add (hΨ2 u hu) (mul_le_mul_of_nonneg_left (hb2 u hu) zero_le_two)
   · rw [dist_eq_norm]
     refine norm_sub_augmentedModel_le_BAUGC (c⁻¹ • F q) Ψ Φb hJ (η q) (fun b hb => ?_) (hint q hq)
       (hslot q hq)
@@ -306,9 +305,11 @@ theorem augmented_bm_cloud_test_BAUGC {M ι κ E : Type*} [Fintype ι] [Fintype 
   have hblk : augmentedBlocks_BAUGC {b₀} (bmBlocks_BAUGC cb R Ar z₀) b₀ =
       boundaryModel_BCG8b (cb b₀) R (Ar b₀) z₀ :=
     augmentedBlocks_of_mem_BAUGC _ hmem
-  have hRP : 0 ≤ R * P := mul_nonneg hR.le (nonneg_of_boundaryBlock_bound_BCG8b hP)
+  have hP0 : 0 ≤ P := nonneg_of_boundaryBlock_bound_BCG8b hP
+  have hRP : 0 ≤ R * P := mul_nonneg hR.le hP0
   refine augmented_cloud_test_BAUGC F η D Ψ (bmBlocks_BAUGC cb R Ar z₀) subset_rfl Pc hPc hgraph T
-    hx hR hΓ hΓ1 hsg hsgΓ hCint hRP hsgC (by have := nonneg_of_boundaryBlock_bound_BCG8b hP; positivity)
+    hx hR hΓ hΓ1 hsg hsgΓ hCint hRP hsgC
+    (add_nonneg heint (mul_nonneg zero_le_two (mul_nonneg hP0 hϑ)))
     heΓ hrlo hrhi hΨreg (fun u _ => ?_) hΨ2 (fun u _ => ?_) hlocal hzero hint (fun q hq => ?_) hcover
   · rw [hblk]
     exact (contDiff_bm_BAUGC _ _ _ _).contDiffAt.of_le (by norm_num)

@@ -199,8 +199,7 @@ theorem slim_native_const_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K)
       {q | q ∈ S.slimY_OWF j ∧ S.slimKappa_BBP j (C.toChain.stageMap 2 q.val) = a} :=
     ((C.continuous_native_OWF 2).comp continuous_subtype_val).continuousOn
   have h56 : ∀ y ∈ S.slimY_OWF j, |S.slimEta_BIF j.1 y| < 6 * (10 ^ 5 * Δ) := fun y hy => by
-    have := hy.2
-    nlinarith
+    linarith only [hy.2, hΔ]
   refine eqOn_of_isPreconnected_of_locInjOn_OWF hL hh (Zs := O.Z) ?_ (S.slimKappa1_OWF j)
     (c := realToFin1_OWF a) ?_ ?_
   · rintro q ⟨hq, -⟩
@@ -225,33 +224,35 @@ theorem slim_fibre_eq_level_OWF (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.Slim
   obtain ⟨p₀, hp₀, hfp₀⟩ := hy
   obtain ⟨O, hO⟩ := C.exists_active_of_source_OWF 2 hp₀
   have hpiece₀ : C.toChain.stageMap 2 p₀ ∈
-      ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) (S.rho j.1) (10 ^ 5 * Δ) := by
-    rw [hfp₀]; exact hyj
-  have ha : |S.slimKappa_BBP j y| < 4 * (10 ^ 5 * Δ) := by
-    have h := C.slim_norm_kappa_lt_OWF j hpiece₀
-    rwa [hfp₀] at h
+      ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) (S.rho j.1) (10 ^ 5 * Δ) :=
+    hfp₀.symm ▸ hyj
+  have ha : |S.slimKappa_BBP j y| < 4 * (10 ^ 5 * Δ) :=
+    hfp₀ ▸ C.slim_norm_kappa_lt_OWF j hpiece₀
   obtain ⟨q₀, hq₀, hq₀Y⟩ := C.slim_mem_Y_of_piece_OWF j hpiece₀
+  have hq₀y : C.toChain.stageMap 2 q₀.val = y :=
+    (congrArg (C.toChain.stageMap 2) hq₀).trans hfp₀
   have hq₀L : q₀ ∈ {x : W.pieceInterior ⊤ | x ∈ S.slimY_OWF j ∧
       S.slimKappa_BBP j (C.toChain.stageMap 2 x.val) = S.slimKappa_BBP j y} :=
-    ⟨hq₀Y, by rw [hq₀, hfp₀]⟩
-  ext x
+    ⟨hq₀Y, congrArg (S.slimKappa_BBP j) hq₀y⟩
+  apply Set.ext
+  intro x
   constructor
   · rintro ⟨-, hxy⟩
     have hpiece : C.toChain.stageMap 2 x.val ∈
-        ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) (S.rho j.1) (10 ^ 5 * Δ) := by
-      rw [hxy]; exact hyj
+        ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j) (S.rho j.1) (10 ^ 5 * Δ) :=
+      hxy.symm ▸ hyj
     obtain ⟨q, hq, hqY⟩ := C.slim_mem_Y_of_piece_OWF j hpiece
     have hqx : q = x := Subtype.ext hq
-    rw [← hqx]
-    exact ⟨hqY, by rw [hq, hxy]⟩
+    exact ⟨hqx ▸ hqY, congrArg (S.slimKappa_BBP j) hxy⟩
   · intro hx
     have hconst := C.slim_native_const_OWF hc hK O hO j ha x hx q₀ hq₀L
-    have hxy : C.toChain.stageMap 2 x.val = y := by
-      rw [C.toChain.final_factor_V2_BAUGD 2 x.val, hconst,
-        ← C.toChain.final_factor_V2_BAUGD 2 q₀.val, hq₀, hfp₀]
+    have hxy : C.toChain.stageMap 2 x.val = y := calc
+      C.toChain.stageMap 2 x.val = _ := C.toChain.final_factor_V2_BAUGD 2 x.val
+      _ = _ := congrArg _ hconst
+      _ = C.toChain.stageMap 2 q₀.val := (C.toChain.final_factor_V2_BAUGD 2 q₀.val).symm
+      _ = y := hq₀y
     refine ⟨⟨?_, fun h => absurd h (by decide)⟩, hxy⟩
-    rw [hxy, ← hfp₀]
-    exact hp₀.1
+    exact (hfp₀.trans hxy.symm) ▸ hp₀.1
 
 end BoundaryGaf02ChainE
 

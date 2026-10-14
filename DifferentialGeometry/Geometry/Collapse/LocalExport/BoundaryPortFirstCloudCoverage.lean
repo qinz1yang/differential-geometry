@@ -95,7 +95,7 @@ theorem circle_coord_cover_KA8_BAUGP
   rw [inv_mul_lt_iff₀ hri] at hd
   refine ⟨sec ⟨u, mem_ball_zero_iff.mpr hu⟩, ?_, hco⟩
   change @dist X mX.toDist _ i < 200 * ρ i
-  linarith
+  linarith only [hd]
 
 end Chart
 
@@ -152,9 +152,9 @@ theorem tcp06_localization_KA8_BAUGP
     circle_cutoff_eq_one_of_coord_le_GAF_BAUGP P P.zero
       ⟨j, hjmem⟩ hp (le_trans hη (by norm_num))
   obtain ⟨e', he'def⟩ : ∃ e', e' = (R + 1 / 100) / 2 := ⟨_, rfl⟩
-  have he'0 : 0 < e' := by rw [he'def]; linarith
-  have he'R : R < e' := by rw [he'def]; linarith
-  have he'1 : e' < 1 / 100 := by rw [he'def]; linarith
+  have he'0 : 0 < e' := by rw [he'def]; linarith only [hR0]
+  have he'R : R < e' := by rw [he'def]; linarith only [hR]
+  have he'1 : e' < 1 / 100 := by rw [he'def]; linarith only [hR]
   have hblk : dist (cgpGlobalMap_BAUGP P P.zero q (.inl ⟨j, hjmem⟩))
       (cgpGlobalMap_BAUGP P P.zero p (.inl ⟨j, hjmem⟩)) ≤ R * ρ j :=
     (PiLp.dist_apply_le _ _ _).trans hpq
@@ -169,23 +169,23 @@ theorem tcp06_localization_KA8_BAUGP
       P.circle.cutoff j q))
       (WithLp.toLp 2 (cgpCircleCoord_BAUGP P j hi p, (1 : ℝ))) < e' :=
     lt_of_mul_lt_mul_left hblk' hrj.le
-  obtain ⟨hζ, hv⟩ := norm_coordinate_sub_lt_of_block_dist he'0 (by linarith) hη hd
+  obtain ⟨hζ, hv⟩ := norm_coordinate_sub_lt_of_block_dist he'0 (by linarith only [he'1]) hη hd
   have hloc := marker_localization_lt he'0.le he'1 le_rfl (show (7 : ℝ) ≤ 7 * 1 by norm_num)
   have hv' : ‖cgpCircleCoord_BAUGP P j hi q -
       cgpCircleCoord_BAUGP P j hi p‖ < 1 / 10 := hv.trans hloc
   have hcutq_ne : P.circle.cutoff j q ≠ 0 := by
     intro h
     rw [h] at hζ
-    linarith
+    linarith only [hζ, he'1]
   have hdom : q ∈ ball j (200 * ρ j) := by
     have h1 : (ρ j)⁻¹ * dist q j < 200 := (P.circle.coord_lt_of_cutoff_ne_zero j hi q hcutq_ne).1
     rw [inv_mul_lt_iff₀ hrj] at h1
     rw [mem_ball]
-    linarith
+    linarith only [h1]
   have hqη : ‖cgpCircleCoord_BAUGP P j hi q‖ < 8 := by
-    have := norm_sub_norm_le (cgpCircleCoord_BAUGP P j hi q)
+    have hnorm := norm_sub_norm_le (cgpCircleCoord_BAUGP P j hi q)
       (cgpCircleCoord_BAUGP P j hi p)
-    linarith
+    linarith only [hnorm, hv', hη]
   refine ⟨hdom, ?_, hv', hqη⟩
   exact circle_cutoff_eq_one_of_coord_le_GAF_BAUGP P P.zero
     ⟨j, hjmem⟩ hdom hqη.le
@@ -229,7 +229,7 @@ theorem tcp06_full_marker_KA8_BAUGP
     (P.circle.coord_lt_of_cutoff_ne_zero j hi q (by rw [hcutq]; exact one_ne_zero)).1
   rw [inv_mul_lt_iff₀ hrj] at h1
   rw [mem_ball]
-  linarith
+  linarith only [h1]
 
 /-- **TCP06, the own coordinate.** The `1`-Lipschitz linear map `z ↦ (z_j).fst` (the vector part of
 the own block of `j`, `j.1 = i`) reads `a` off every block `(a, m)`, and reads `η_i(q)` off
@@ -305,7 +305,7 @@ theorem tcp06_scaled_coverage_KA8_BAUGP
         (cgpGlobalMap_BAUGP P P.zero p) ≤ R * ρ i := by
       rw [mem_closedBall, dist_smul₀, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri),
         inv_mul_le_iff₀ hri] at hy
-      linarith
+      linarith only [hy]
     obtain ⟨hqb, -, -, hηq⟩ := tcp06_localization_KA8_BAUGP P hi j hji hp hη hR0.le hR1 hdist
     exact ⟨q, ⟨hqb, hηq.le⟩, rfl, hPq q hqb hηq.le⟩
   have happrox : ∀ q ∈ {q | q ∈ ball i (200 * ρ i) ∧
@@ -324,8 +324,8 @@ theorem tcp06_scaled_coverage_KA8_BAUGP
     intro u hu
     rw [hPx, mem_closedBall, dist_eq_norm] at hu
     have hu8 : ‖u‖ ≤ 8 := by
-      have := norm_sub_norm_le u (cgpCircleCoord_BAUGP P i hi p)
-      linarith
+      have hnorm := norm_sub_norm_le u (cgpCircleCoord_BAUGP P i hi p)
+      linarith only [hnorm, hu, hη, hR1]
     obtain ⟨q, hqb, hqu⟩ := circle_coord_cover_KA8_BAUGP P hi
       (lt_of_le_of_lt hu8 (by norm_num))
     have hq8 : ‖cgpCircleCoord_BAUGP P i hi q‖ ≤ 8 := by rw [hqu]; exact hu8
@@ -438,8 +438,8 @@ theorem tcp06_point_KA8_BAUGP
       rw [scaleRadius, cgpGlobalMap_scale_BAUGP]
     rw [hrad]
     obtain ⟨hs1, hs2⟩ := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ hri (mem_ball.mp hp) hΛ200
-    have hrad2 := sgp06_radius_SGP5 hsg.le hri hΓ (by linarith : 3 * ρ i / 4 ≤ ρ p)
-      (by linarith : ρ p ≤ 5 * ρ i / 4)
+    have hrad2 := sgp06_radius_SGP5 hsg.le hri hΓ (by linarith only [hs1] : 3 * ρ i / 4 ≤ ρ p)
+      (by linarith only [hs2] : ρ p ≤ 5 * ρ i / 4)
     obtain ⟨hrlo, hrhi, hr, hd⟩ := hrad2
     have hpar := sgp06_parameters_SGP5 hΓ hΓ1 hsg hsgΓ hCd hsgC hegΓ hrlo hrhi
     obtain ⟨hRh0, hRh, ht0, ht1, htR0, htR, hbud, hbudt, hslack⟩ := hpar
@@ -509,8 +509,8 @@ theorem tcp06_rank_point_KA8_BAUGP
     intro v
     rw [← hηq]
     exact hTGd q hqb hq8 v
-  have hde : γ + β 2 + eg ≤ 1 / 5 := by linarith
-  have heC : eg ≤ tcpGraphConst := by linarith [one_le_tcpGraphConst]
+  have hde : γ + β 2 + eg ≤ 1 / 5 := by linarith only [hγβ, heg1]
+  have heC : eg ≤ tcpGraphConst := by linarith only [heg1, one_le_tcpGraphConst]
   exact tcp06_rank_block_KA8 g q (ρ i)⁻¹ (cgpCircleCoord_BAUGP P i hi)
     (cgpGlobalMap_BAUGP P P.zero)
     (fderiv ℝ Φ (cgpCircleCoord_BAUGP P i hi p)) hTlow (hD1 _) hlow hup hD hde heC

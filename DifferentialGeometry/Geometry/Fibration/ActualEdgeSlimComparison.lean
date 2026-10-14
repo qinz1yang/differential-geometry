@@ -74,7 +74,7 @@ theorem slim_gains_KC3 {s β E Δ Lw ℓ dj dyz uy ux uz vx vz a c : ℝ} (hs : 
     (hyzi : s * dyz = ℓ - 200 * Δ) (hx : |s * ux - a * vx - c| < E)
     (hz : |s * uz - a * vz - c| < E) (ha : a = 1 ∨ a = -1) :
     ℓ - (7 * β + 2 * E) ≤ s * (uy - ux) ∧ 200 * Δ - (7 * β + 2 * E) ≤ a * (vz - vx) := by
-  have h1 : 10 * Lw - 2 * β ≤ uy - ux := by linarith [(abs_lt.mp hyu).1]
+  have h1 : 10 * Lw - 2 * β ≤ uy - ux := by linarith only [(abs_lt.mp hyu).1]
   have h2 := mul_le_mul_of_nonneg_left h1 hs.le
   have h3 : ℓ ≤ s * (10 * Lw + 3 * β) := by
     rw [hℓ]
@@ -82,14 +82,14 @@ theorem slim_gains_KC3 {s β E Δ Lw ℓ dj dyz uy ux uz vx vz a c : ℝ} (hs : 
   have h4 : s * (5 * β) ≤ 101 / 100 * (5 * β) := mul_le_mul_of_nonneg_right hs2.le (by positivity)
   have e1 : s * (10 * Lw - 2 * β) = s * (10 * Lw + 3 * β) - s * (5 * β) := by ring
   have hE0 : 0 < E := lt_of_le_of_lt (abs_nonneg _) hx
-  have hGj : ℓ - 7 * β ≤ s * (uy - ux) := by linarith
+  have hGj : ℓ - 7 * β ≤ s * (uy - ux) := by linarith only [h2, h3, h4, e1, hb]
   have h5 := mul_le_mul_of_nonneg_left hyz hs.le
   rw [mul_add, hyzi] at h5
-  have h6 : s * β ≤ 2 * β := mul_le_mul_of_nonneg_right (by linarith) hb.le
+  have h6 : s * β ≤ 2 * β := mul_le_mul_of_nonneg_right (by linarith only [hs2]) hb.le
   have hzx : 200 * Δ - 7 * β ≤ s * (uz - ux) := by
     have e2 : s * (uz - ux) = s * (uy - ux) - s * (uy - uz) := by ring
     rw [e2]
-    linarith
+    linarith only [h2, h3, h4, e1, h5, hb]
   have hinc : |s * (uz - ux) - a * (vz - vx)| < 2 * E := by
     have hsplit : s * (uz - ux) - a * (vz - vx) =
         (s * uz - a * vz - c) - (s * ux - a * vx - c) := by
@@ -99,23 +99,23 @@ theorem slim_gains_KC3 {s β E Δ Lw ℓ dj dyz uy ux uz vx vz a c : ℝ} (hs : 
       _ < E + E := add_lt_add hz hx
       _ = 2 * E := by ring
   have hc := ha
-  exact ⟨by linarith, by linarith [(abs_lt.mp hinc).2]⟩
+  exact ⟨by linarith only [hGj, hE0], by linarith only [hzx, (abs_lt.mp hinc).2]⟩
 
 /-- EGP04's slim error budget: `σc + σs + F < θ²/10⁶` for `σc, σs ≤ θ²/10⁸`, `F ≤ 9θ²/10⁸`. -/
 theorem slim_eps_budget_KC3 {σc σs F θ : ℝ} (hθ : 0 < θ) (hσc : σc ≤ θ ^ 2 / 10 ^ 8)
     (hσs : σs ≤ θ ^ 2 / 10 ^ 8) (hF : F ≤ 9 * (θ ^ 2 / 10 ^ 8)) : σc + σs + F < θ ^ 2 / 10 ^ 6 := by
-  have : 0 < θ ^ 2 := pow_pos hθ 2
-  linarith
+  have hθ2 : 0 < θ ^ 2 := pow_pos hθ 2
+  linarith only [hθ2, hσc, hσs, hF]
 
 /-- EGP04's slim fraction budget: `(7β₁ + 2E)/(200Δ) ≤ 9θ²/10⁸` for `β₁, E ≤ θ²/10⁸`, `Δ ≥ 1`. -/
 theorem slim_frac_budget_KC3 {β₁ E Δ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ : β₁ ≤ θ ^ 2 / 10 ^ 8)
     (hE : E ≤ θ ^ 2 / 10 ^ 8) : (7 * β₁ + 2 * E) / (200 * Δ) ≤ 9 * (θ ^ 2 / 10 ^ 8) := by
-  have h200 : 0 < 200 * Δ := by linarith
+  have h200 : 0 < 200 * Δ := by linarith only [hΔ]
   rw [div_le_iff₀ h200]
-  have h2 := mul_le_mul_of_nonneg_left (show 1 ≤ 200 * Δ by linarith)
+  have h2 := mul_le_mul_of_nonneg_left (show 1 ≤ 200 * Δ by linarith only [hΔ])
     (mul_nonneg (by norm_num) (div_nonneg (sq_nonneg θ) (by norm_num)) :
       0 ≤ 9 * (θ ^ 2 / 10 ^ 8))
-  linarith
+  linarith only [hβ, hE, h2]
 
 /-- **Step A of EGP04's slim derivative clause** (`j ∈ J_s`, EGP03's (ER) with the sign `a`): at
 every `x ∈ D_i` there is one unit vector `v` of `ρ(i)⁻² g` on which the slim long test and the
@@ -138,7 +138,7 @@ theorem egp04_slim_saturation_KC3
         1 - (σc + (7 * β 1 + 2 * E) / (200 * Δ)) ≤
           a * mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) x v := by
   intro x hx
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
   have hrj := hρ j
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
@@ -149,10 +149,10 @@ theorem egp04_slim_saturation_KC3
     ⟨y₀, hsl.1 hy1, hy2⟩
   have hΛ1 : 250 * (Λ * (20 * Δ)) ≤ 1 := by
     have e : Λ * (20 * Δ) = 1 / 50000 * (1000000 * Δ * Λ) := by ring
-    linarith
+    linarith only [e, hLΛ]
   have hΛ2 : 250 * (Λ * (910000 * Δ)) ≤ 1 := by
     have e : Λ * (910000 * Δ) = 91 / 100 * (1000000 * Δ * Λ) := by ring
-    linarith
+    linarith only [e, hLΛ]
   obtain ⟨hs1, hs2, -, h4⟩ := support_meeting_sharp_bounds hρL hri hrj (a := 20 * Δ)
     (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; exact hΛ1)
     (by rw [hc]; exact hΛ2) hm
@@ -160,20 +160,20 @@ theorem egp04_slim_saturation_KC3
   have hΔρj : 0 < Δ * ρ j := mul_pos hΔ0 hrj
   have hsub : ball i (20 * Δ * ρ i) ⊆ ball j (92 / 100 * (1000000 * Δ) * ρ j) :=
     (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball
-      (mul_le_mul_of_nonneg_right (by linarith) hrj.le))
+      (mul_le_mul_of_nonneg_right (by linarith only [hΔ0]) hrj.le))
   have hxj : dist x j < 92 / 100 * (1000000 * Δ) * ρ j := hsub hx
   have hxjR : (ρ j)⁻¹ * dist x j < 92 / 100 * (1000000 * Δ) :=
     inv_mul_dist_lt_of_mem_ball_LC87 hrj (hsub hx)
   have hxi : dist x i < 20 * Δ * ρ i := hx
-  have hx6 : x ∈ ball j (10 ^ 6 * Δ * ρ j) := mem_ball.mpr (by linarith)
-  have hx100i : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith)
+  have hx6 : x ∈ ball j (10 ^ 6 * Δ * ρ j) := mem_ball.mpr (by linarith only [hxj, hΔρj])
+  have hx100i : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
+  have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
   have hE0 : 0 < E := lt_of_le_of_lt (abs_nonneg _) (hER i (mem_ball_self (by positivity)))
   have habs : |a| = 1 := by rcases ha with rfl | rfl <;> simp
   have hsj : 0 < ρ j / ρ i := div_pos hrj hri
   have hρij : 99 / 100 * ρ i < ρ j := by
-    have := (lt_div_iff₀ hri).mp hs1
-    linarith
+    have h := (lt_div_iff₀ hri).mp hs1
+    linarith only [h]
   have hraw : ∀ p, sgpRaw L.slim j p = (sgpSplitMap (L.slim.centre j hjc) p).fst :=
     sgpRaw_of_mem L.slim hjc
   let Sj := L.slim.centre j hjc
@@ -185,9 +185,9 @@ theorem egp04_slim_saturation_KC3
     simpa only [one_div] using hβL
   have hbΔ : β 1 * (1000 * (1000000 * Δ)) ≤ 1 := by
     rw [le_div_iff₀ (by positivity)] at hβL
-    linarith
+    linarith only [hβL]
   have hbb : β 1 ≤ β 1 * Δ := le_mul_of_one_le_right hb0.le hΔ
-  have hb1 : 5 * β 1 ≤ Δ := by linarith
+  have hb1 : 5 * β 1 ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
   set Lw : ℝ := 1000000 * Δ with hLw
   have hL10 : |10 * Lw| = 10 * Lw := abs_of_pos (by positivity)
   -- the long lift in `j` units
@@ -195,25 +195,27 @@ theorem egp04_slim_saturation_KC3
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) Sj.instZ j Sj.z (β 1) Sj.split x (10 * Lw) (by
       change |10 * Lw| + 2 * ((ρ j)⁻¹ * dist x j) + 5 * β 1 < (β 1)⁻¹
       rw [hL10]
-      linarith)
+      linarith only [hxjR, hbinv, hb1, hLw, hΔ0])
   change (ρ j)⁻¹ * dist y j < |10 * Lw| + 2 * ((ρ j)⁻¹ * dist x j) + 5 * β 1 at hyR
   change abs ((ρ j)⁻¹ * dist x y - |10 * Lw|) < 3 * β 1 at hyd
   rw [hL10] at hyR hyd
   change |(sgpSplitMap Sj y).fst - (sgpSplitMap Sj x).fst - 10 * Lw| < 2 * β 1 at hyu
   rw [← hraw, ← hraw] at hyu
-  have hyjR : (ρ j)⁻¹ * dist y j < 12 * Lw := by linarith
-  have hdj1 : 10 * Lw - 3 * β 1 < (ρ j)⁻¹ * dist x y := by linarith [(abs_lt.mp hyd).1]
-  have hdj2 : (ρ j)⁻¹ * dist x y < 10 * Lw + 3 * β 1 := by linarith [(abs_lt.mp hyd).2]
+  have hyjR : (ρ j)⁻¹ * dist y j < 12 * Lw := by
+    linarith only [hyR, hxjR, hb1, hLw, hΔ0]
+  have hdj1 : 10 * Lw - 3 * β 1 < (ρ j)⁻¹ * dist x y := by linarith only [(abs_lt.mp hyd).1]
+  have hdj2 : (ρ j)⁻¹ * dist x y < 10 * Lw + 3 * β 1 := by linarith only [(abs_lt.mp hyd).2]
   have hdxy : (9 * Lw) * ρ j < dist x y := by
     have h := hdj1
     rw [lt_inv_mul_iff₀ hrj] at h
-    have h' := mul_le_mul_of_nonneg_right (show 9 * Lw ≤ 10 * Lw - 3 * β 1 by linarith) hrj.le
-    linarith
+    have h' := mul_le_mul_of_nonneg_right
+      (show 9 * Lw ≤ 10 * Lw - 3 * β 1 by linarith only [hb1, hLw, hΔ0]) hrj.le
+    linarith only [h, h']
   have hxy : x ≠ y := by
     intro h
     rw [h, dist_self] at hdxy
-    have : 0 < 9 * Lw * ρ j := by positivity
-    linarith
+    have hpos : 0 < 9 * Lw * ρ j := by positivity
+    linarith only [hdxy, hpos]
   -- the common direction
   obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2 g hmetric hri hxy
   set ℓ := (ρ i)⁻¹ * dist x y with hℓ
@@ -227,26 +229,25 @@ theorem egp04_slim_saturation_KC3
     rw [inv_mul_lt_iff₀ hrj] at h
     have h12 : 12 * Lw ≤ 10 ^ 6 * Δ / σs := by
       rw [le_div_iff₀ hσs0, hLw]
-      have := mul_le_mul_of_nonneg_left hσs12 (show 0 ≤ 12 * (1000000 * Δ) by positivity)
-      linarith
-    have := mul_le_mul_of_nonneg_right h12 hrj.le
-    linarith
+      have hbound := mul_le_mul_of_nonneg_left hσs12 (show 0 ≤ 12 * (1000000 * Δ) by positivity)
+      linarith only [hbound]
+    have hbound := mul_le_mul_of_nonneg_right h12 hrj.le
+    linarith only [h, hbound]
   have hsepS : 10 ^ 6 * Δ * ρ j < dist x y := by
     have : 10 ^ 6 * Δ * ρ j ≤ 9 * Lw * ρ j := by
       rw [hLw]
-      have := hΔρj.le
-      linarith
-    linarith
+      linarith only [hΔρj]
+    linarith only [this, hdxy]
   have htS := SlimCentre.test_at_scale_KC2 Sj hri hx6 hyS hsepS v hv hgeo
   -- the point `z` at reference distance `200Δ`
   have hℓ200 : 200 * Δ ≤ ℓ := by
     rw [hℓs]
-    have h1 : 0 < (ρ j)⁻¹ * dist x y := by linarith
+    have h1 : 0 < (ρ j)⁻¹ * dist x y := by linarith only [hdj1, hb1, hLw, hΔ0]
     have h2 : 99 / 100 ≤ ρ j / ρ i := hs1.le
-    have h3 := mul_le_mul h2 (show 9 * Lw ≤ (ρ j)⁻¹ * dist x y by linarith) (by positivity)
+    have h3 := mul_le_mul h2 (show 9 * Lw ≤ (ρ j)⁻¹ * dist x y by linarith only [hdj1, hb1, hLw, hΔ0]) (by positivity)
       hsj.le
     rw [hLw] at h3
-    linarith
+    linarith only [h3, hΔ0]
   obtain ⟨z, hzdef⟩ : ∃ z : X, z = (let hMc : CompleteSpace X := complete_of_compact
       letI := mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)
       letI := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
@@ -291,18 +292,18 @@ theorem egp04_slim_saturation_KC3
     rw [hd, hzdef]
   have hdxz : dist x z = 200 * Δ * ρ i := by
     rw [inv_mul_eq_iff_eq_mul₀ hri.ne'] at hz1
-    linarith
+    linarith only [hz1]
   have hz1000 : z ∈ ball i (1000 * Δ * ρ i) := by
     rw [mem_ball]
     have ht := dist_triangle z x i
     rw [dist_comm z x] at ht
-    linarith
+    linarith only [ht, hdxz, hxi, hΔρi]
   have hz600 : z ∈ ball i (600 * Δ * ρ i) := by
     rw [mem_ball]
     have ht := dist_triangle z x i
     rw [dist_comm z x] at ht
-    linarith
-  have hsepz : 100 * Δ * ρ i < dist x z := by linarith
+    linarith only [ht, hdxz, hxi, hΔρi]
+  have hsepz : 100 * Δ * ρ i < dist x z := by linarith only [hdxz, hΔρi]
   -- the edge short test of chart `i`
   have htE := L.edge.test_at_scale_KC2 hi hri hx100i hz1000 hsepz v hv hgz
   rw [div_self hri.ne', one_mul, one_mul, hz1] at htE
@@ -312,13 +313,15 @@ theorem egp04_slim_saturation_KC3
     have ht := dist_triangle z x j
     rw [dist_comm z x] at ht
     have h' : dist z j < 2 * Lw * ρ j := by
-      have := mul_lt_mul_of_pos_left hρij hΔ0
+      have hbound := mul_lt_mul_of_pos_left hρij hΔ0
       rw [hLw]
-      linarith
+      linarith only [ht, hdxz, hxj, hbound, hΔρj]
     rw [inv_mul_lt_iff₀ hrj]
-    have := mul_le_mul_of_nonneg_right (show 2 * Lw ≤ (β 1)⁻¹ by linarith) hrj.le
-    linarith
-  have hyjB : (ρ j)⁻¹ * dist y j < (β 1)⁻¹ := by linarith
+    have hbound := mul_le_mul_of_nonneg_right
+      (show 2 * Lw ≤ (β 1)⁻¹ by linarith only [hbinv, hLw, hΔ0]) hrj.le
+    linarith only [h', hbound]
+  have hyjB : (ρ j)⁻¹ * dist y j < (β 1)⁻¹ := by
+    linarith only [hyjR, hbinv, hLw, hΔ0]
   have hdist := @KleinerLottApprox.distortion X (WithLp 2 (ℝ × Sj.Z))
     (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ j _ (β 1) Sj.split y hyjB z hzjR
   change |dist (sgpSplitMap Sj y) (sgpSplitMap Sj z) - (ρ j)⁻¹ * dist y z| ≤ β 1 at hdist
@@ -326,7 +329,8 @@ theorem egp04_slim_saturation_KC3
   rw [Real.dist_eq] at hfst
   have hyz : sgpRaw L.slim j y - sgpRaw L.slim j z ≤ (ρ j)⁻¹ * dist y z + β 1 := by
     rw [hraw, hraw]
-    linarith [le_abs_self ((sgpSplitMap Sj y).fst - (sgpSplitMap Sj z).fst), (abs_le.mp hdist).2]
+    linarith only [hfst, le_abs_self ((sgpSplitMap Sj y).fst - (sgpSplitMap Sj z).fst),
+      (abs_le.mp hdist).2]
   have hyzi : ρ j / ρ i * ((ρ j)⁻¹ * dist y z) = ℓ - 200 * Δ := by
     rw [← hz2, dist_comm y z]
     field_simp
@@ -373,15 +377,16 @@ theorem egp04_slim_derivative_pair_KC3
           a * mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) x w| < θ := by
   intro x hx w hw
   have hσs12 : σs ≤ 1 / 12 := by
-    have : θ ^ 2 ≤ 1 := by nlinarith
-    linarith
+    have hθ2 : θ ^ 2 ≤ 1 := by nlinarith only [hθ, hθ1]
+    linarith only [hθ2, hσs]
   obtain ⟨hx6, hσc0, hfrac0, v, hv, hsj', hsi⟩ :=
     egp04_slim_saturation_KC3 L hΔ hΛ hLΛ hβL hσs0 hσs12 hi hjc hj ha hER x hx
   have hx100i : x ∈ ball i (100 * Δ * ρ i) := by
     have hri := hρ i
-    have hΔ0 : 0 < Δ := by linarith
+    have hΔ0 : 0 < Δ := by linarith only [hΔ]
     have hxi : dist x i < 20 * Δ * ρ i := hx
-    exact mem_ball.mpr (by nlinarith)
+    have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
+    exact mem_ball.mpr (by linarith only [hxi, hΔρi])
   obtain ⟨εs, hεs⟩ : ∃ e : ℝ, e = σc + σs + (7 * β 1 + 2 * E) / (200 * Δ) := ⟨_, rfl⟩
   have hεs0 : 0 ≤ εs := by rw [hεs]; exact add_nonneg (add_nonneg hσc0.le hσs0.le) hfrac0
   have hεθ : εs < θ ^ 2 / 10 ^ 6 := by
@@ -443,7 +448,7 @@ theorem egp04_slim_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
                 a * mvfderiv 𝓘(ℝ, E3) (L.edge.coord i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
   obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_row hΔ hβ₂ hβ₂1 hE
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ L hb hs hβ1 hLmax hΛ

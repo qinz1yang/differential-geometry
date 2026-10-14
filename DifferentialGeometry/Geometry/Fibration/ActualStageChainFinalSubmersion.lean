@@ -136,7 +136,11 @@ theorem final_submersion_edge_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ
   · rw [C.finalBase_inter_edge_BAS j, C.final_factor_BAS 1 p]
     exact Set.mem_image_of_mem _ (C.edge_mem_patch_of_domain5_BAS j hp hη ht)
   · exact surjective_mfderiv_congr_BAS (C.edge_kappa_final_eq_BAS j)
-      (C.stage_submersion_edge_BAS R j hp (by linarith) (by linarith))
+      (C.stage_submersion_edge_BAS R j hp
+        (hη.trans (mul_lt_mul_of_pos_right (by norm_num)
+          (lt_of_lt_of_le zero_lt_one hΔ)))
+        (ht.trans (mul_lt_mul_of_pos_right (by norm_num)
+          (lt_of_lt_of_le zero_lt_one hΔ))))
 
 /-- **(e3) Threshold-5 submersion, slim stage** (`π₃E = f₃`, `Θ₃ = id`). -/
 theorem final_submersion_slim_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
@@ -155,17 +159,23 @@ theorem final_submersion_slim_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ
   · rw [C.finalBase_inter_slim_BAS j, C.final_factor_BAS 2 p]
     exact Set.mem_image_of_mem _ (C.slim_mem_patch_of_domain5_BAS j hp hη)
   · exact surjective_mfderiv_congr_BAS (C.slim_kappa_final_eq_BAS j)
-      (C.stage_submersion_slim_BAS R j hp (by linarith))
+      (C.stage_submersion_slim_BAS R j hp
+        (hη.trans (mul_lt_mul_of_pos_right (by norm_num)
+          (mul_pos (by norm_num) (lt_of_lt_of_le zero_lt_one hΔ)))))
 
 /-- `π_st E(U_st) ⊆ W_st` at every stage (FC33's original threshold-5 domain). -/
 theorem final_mem_finalBase_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (st : Fin 3) {p : X}
     (hp : p ∈ gafStageDomain5_BAS P.toLocalChartPackets st) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) ∈ C.finalBase_BAS st := by
-  fin_cases st
-  · exact hp.elim fun j hj => (C.final_submersion_circle_BAS R j hj.1 hj.2).1.1
-  · exact hp.elim fun j hj => (C.final_submersion_edge_BAS R j hj.1 hj.2.1 hj.2.2).1.1
-  · exact hp.elim fun j hj => (C.final_submersion_slim_BAS R j hj.1 hj.2).1.1
+  revert hp
+  refine Fin.cases ?_ (fun i => Fin.cases ?_ (fun k => Fin.cases ?_ (fun m => Fin.elim0 m) k) i) st
+  · intro hp
+    exact hp.elim fun j hj => (C.final_submersion_circle_BAS R j hj.1 hj.2).1.1
+  · intro hp
+    exact hp.elim fun j hj => (C.final_submersion_edge_BAS R j hj.1 hj.2.1 hj.2.2).1.1
+  · intro hp
+    exact hp.elim fun j hj => (C.final_submersion_slim_BAS R j hj.1 hj.2).1.1
 
 end Gaf02Chain
 

@@ -180,11 +180,11 @@ theorem mfderiv_zspDefiner_ne_zero_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC
   have hrd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z =>
       ((C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) y :=
-    (((hud y).div₀ (hvd y) hvpos.ne').sub contMDiffAt_const).mdifferentiableAt (by simp)
+    (((hud y).div₀ (hvd y) hvpos.ne').sub contMDiffAt_const).mdifferentiableAt (by decide)
   have hbd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z =>
       ((S.family.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)⁻¹ *
         (C.toChain.zeroBindMap_BGR z (.inr (.inr (.inr (.inl k))))).snd) y :=
-    ((contMDiffAt_const.mul (hvd y))).mdifferentiableAt (by simp)
+    ((contMDiffAt_const.mul (hvd y))).mdifferentiableAt (by decide)
   have hr0 : ((C.toChain.zeroBindMap_BGR y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
       (C.toChain.zeroBindMap_BGR y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 = 0 := by
     rw [hy.2, mul_div_assoc, div_self hvpos.ne', mul_one, sub_self]
@@ -202,7 +202,7 @@ theorem zeroDefinerW_regular_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   obtain ⟨-, -, -, -, -, -, -, -, -, hΔ, -, -, he, hT, -⟩ := C.std
-  have hT1 : 1 ≤ T := by nlinarith only [hT, hΔ]
+  have hT1 : 1 ≤ T := C.T_ge_one_BGR
   intro p hp
   have hpf : p ∈ C.toChain.actualZeroFace_BIFc k := by
     rw [← C.toChain.zeroDefinerW_eq_zero_iff_BGR hΔ hT he k]
@@ -210,7 +210,7 @@ theorem zeroDefinerW_regular_BGR (hεr : εr < 1 / 2) (k : S.ZeroIdx_BAUGC) :
   rw [C.toChain.actualZeroFace_eq_image_BGR hT1 he k] at hpf
   obtain ⟨y, hy, rfl⟩ := hpf
   intro hd
-  have hG := (C.contMDiff_zeroDefinerW_BGR k).mdifferentiableAt (n := ∞) (by simp) (x := y.val)
+  have hG := (C.contMDiff_zeroDefinerW_BGR k).mdifferentiableAt (n := ∞) (by decide) (x := y.val)
   have hfun : (fun z => zspDefiner_ZSP35_BGR S.family.toLocalPacketsOnB S.family.zero k
       C.toChain.zeroBindMap_BGR z - 2 / 5) = C.toChain.zeroDefinerW_BGR k ∘ Subtype.val :=
     funext fun z => (C.toChain.zeroDefinerW_val_BGR k z).symm

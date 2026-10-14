@@ -45,16 +45,20 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 /-- **The late-threshold cap makes `β₁³·10⁶Δ < 1`**: `0 < β₁ ≤ 1/(2·10⁶Δ)` (`Δ ≥ 1200`). -/
 theorem beta_cube_cap_BAUGC {x D : ℝ} (hx : 0 < x) (hD : 1200 ≤ D)
     (hxD : x ≤ 1 / (2 * (1000000 * D))) : x ^ 3 * (1000000 * D) < 1 := by
-  have hD0 : 0 < D := by linarith
+  have hD0 : 0 < D := by linarith only [hD]
   have hD' : 0 < 1000000 * D := by positivity
-  have hxle : x ≤ 1 := hxD.trans (by rw [div_le_one (by positivity)]; nlinarith)
+  have hxle : x ≤ 1 := hxD.trans (by rw [div_le_one (by positivity)]; nlinarith only [hD])
   have h3 : x ^ 3 ≤ x := by
     have := pow_le_pow_of_le_one hx.le hxle (by norm_num : 1 ≤ 3)
     simpa using this
   have hk : 1 / (2 * (1000000 * D)) * (1000000 * D) = 1 / 2 := by field_simp
   have h4 : x * (1000000 * D) ≤ 1 / 2 :=
     (mul_le_mul_of_nonneg_right hxD hD'.le).trans_eq hk
-  nlinarith [pow_pos hx 3]
+  calc
+    x ^ 3 * (1000000 * D) ≤ x * (1000000 * D) :=
+      mul_le_mul_of_nonneg_right h3 hD'.le
+    _ ≤ 1 / 2 := h4
+    _ < 1 := by norm_num
 
 open Classical in
 /-- **The CIRCLE stage table of the actual slot v2 with its spec V3, conditional on the circle port
@@ -223,14 +227,15 @@ theorem exists_boundaryCircleTable_of_port_BAUGC
   obtain ⟨hsgΓ', hsgC', hegΓ', -⟩ := transfer_numbers_BAUGC (θ := 0) hΓ hC1 hsgΓ hsgC heg hegΓ
     (by simpa using heg.le)
   obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, h⟩ :=
-    @hport ν Γ (5 / 4 * sg) (eg / 2) hΓ hΓ1 (by positivity) hsgΓ' hsgC' (by positivity)
-      (by linarith) hegΓ' hν hν1
+    @hport ν Γ (5 / 4 * sg) (eg / 2) hΓ hΓ1 (mul_pos (by norm_num) hsg) hsgΓ' hsgC'
+      (div_pos heg (by norm_num)) (by linarith only [heg1]) hegΓ' hν hν1
   clear hport
   refine ⟨σ, hσ, hσ1, η₂, min γ₀ 1, ηc, θt, hη₂, lt_min hγ₀ one_pos, hηc, hθt, hθt1, ?_⟩
   intro Δ hΔ
   obtain ⟨η₁, hη₁, h'⟩ := h Δ hΔ
-  have hΔ0 : 0 < Δ := by linarith
-  refine ⟨min η₁ (1 / (2 * (1000000 * Δ))), lt_min hη₁ (by positivity), ?_⟩
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  refine ⟨min η₁ (1 / (2 * (1000000 * Δ))),
+    lt_min hη₁ (one_div_pos.mpr (mul_pos (by norm_num) (mul_pos (by norm_num) hΔ0))), ?_⟩
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
     hΛ hμ hτ hΛΔ hLmax he40 hT hε0 hε1 hσc0 hσcθ hμΔ hβ3 hβ31 hβ2σ hβ2η hγ hγc0 hγc hβc hb1 hβ1η
     hσs0 hσsθ hvs hζ0 hζθ hεr hΛz hσL hC hΔ0' hΔΛ hV hβ1 hb he hθ h16 hsep

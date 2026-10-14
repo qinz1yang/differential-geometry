@@ -190,7 +190,7 @@ theorem rawConnLap_chartα_minus_invGramPrincipalSum_eq_christoffelTrace
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [Finset.sum_sub_distrib]
   rw [hSplit, hPrincipal]
-  ring
+  rw [sub_right_comm, sub_self, zero_sub]
 
 private noncomputable def wTraceCoordPullback
     (g : SmoothRiemannianMetric I M) (α : M) (m : Fin (Module.finrank ℝ E)) :
@@ -301,7 +301,7 @@ private lemma christoffelTrace_proj_eq_wCoord_sum
     refine Finset.sum_congr rfl (fun l _ => ?_)
     rw [hSummandLHS k l, Finset.mul_sum]
     refine Finset.sum_congr rfl (fun m _ => ?_)
-    ring
+    exact (mul_assoc _ _ _).symm
   have hReorder : (∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           ∑ m : Fin (Module.finrank ℝ E),
@@ -550,7 +550,7 @@ theorem christoffelTrace_correction_eq_T₀_linear
             covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) := by
       rw [← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl (fun m _ => ?_)
-      ring
+      rw [← neg_mul, mul_add]
     rw [hStep3]
     have hPrincipal_block_eq :
         (∑ m : Fin (Module.finrank ℝ E),
@@ -628,7 +628,7 @@ theorem christoffelTrace_correction_eq_T₀_linear
       unfold christoffelTraceZerothCoeff
       rw [Finset.sum_mul]
       refine Finset.sum_congr rfl (fun m _ => ?_)
-      ring
+      exact (mul_assoc _ _ _).symm
     rw [hPrincipal_block_eq, hZeroth_block_eq]
 
 end Elliptic

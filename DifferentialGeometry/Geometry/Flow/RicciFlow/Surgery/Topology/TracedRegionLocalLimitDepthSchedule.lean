@@ -86,15 +86,17 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_depth (H : ObservedHis
     intro r' hr' hra c hc hcK
     have h1 : r' ^ 4 ≤ a ^ 4 := pow_le_pow_left₀ hr'.le hra 4
     have h2 : a ^ 4 * K ^ 2 ≤ 1 := by
-      have : (a ^ 2 * K) ^ 2 ≤ 1 := by nlinarith [mul_nonneg (sq_nonneg a) hK]
-      nlinarith
-    nlinarith [mul_le_mul h1 hcK hc (by positivity)]
-  let T : D.FlowTime := ⟨0, ⟨by linarith, le_rfl⟩⟩
+      calc
+        a ^ 4 * K ^ 2 = (a ^ 2 * K) ^ 2 := by ring
+        _ ≤ 1 ^ 2 := pow_le_pow_left₀ (mul_nonneg (sq_nonneg a) hK) haK 2
+        _ = 1 := by norm_num
+    exact (mul_le_mul h1 hcK hc (pow_nonneg ha.le 4)).trans h2
+  let T : D.FlowTime := ⟨0, ⟨neg_nonpos.mpr hθ0, le_rfl⟩⟩
   let B : Perelman.FlowMetricBall S T := ⟨x, a, ha⟩
   have hwinB : Icc ((T : ℝ) - B.radius ^ 2) (T : ℝ) ⊆ Icc (-θ) 0 := by
     intro s hs
     change s ∈ Icc (0 - a ^ 2) 0 at hs
-    exact ⟨by nlinarith [hs.1], hs.2⟩
+    exact ⟨by linarith only [haθ, hs.1], hs.2⟩
   have hB : B.IsParabolicallyRmControlled := ⟨hwinB, fun s hs w _ =>
     ha4 a ha le_rfl _ (normSq0S_nonneg _ _ _ _) (hrm s (hwinB hs) w)⟩
   have hlt : ∀ (t' : D.FlowTime) (B' : Perelman.FlowMetricBall S t'),
@@ -105,20 +107,20 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_depth (H : ObservedHis
     have hra : B'.radius ≤ a := hrad
     have ht'' : (t' : ℝ) = -(a ^ 2 / 4) := by rw [ht']; change 0 - a ^ 2 * (1 / 2) ^ 2 = _; ring
     have hwin' := hB'.1
-    have hlo : -θ ≤ (t' : ℝ) - B'.radius ^ 2 := (hwin' ⟨le_rfl, by nlinarith⟩).1
+    have hlo : -θ ≤ (t' : ℝ) - B'.radius ^ 2 := (hwin' ⟨le_rfl, sub_le_self _ (sq_nonneg _)⟩).1
     have ht'0 : (t' : ℝ) ≤ 0 := t'.2.2
-    have htθ : -θ ≤ (t' : ℝ) := by rw [ht'']; nlinarith
+    have htθ : -θ ≤ (t' : ℝ) := by rw [ht'']; linarith only [haθ, sq_nonneg a]
     have hct : 0 < Real.exp (-(9 / 4)) := Real.exp_pos _
     have hbound : ∀ w : W, riemannianEDistOf (g 0) x w ≤ ENNReal.ofReal (B'.radius / Real.exp
         (-(9 / 4)) + 1) → ∀ v : TangentSpace ThreeModel w,
         Real.exp (-(9 / 4)) ^ 2 * (g 0).inner w v v ≤ (g (t' : ℝ)).inner w v v := by
       intro w _ v
       have hcmp := Perelman.inner_le_exp_mul_inner_of_rmNormSq_le hS ha
-        (T := (t' : ℝ)) (t := 0) (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
-        (fun s hs => ⟨by linarith [hs.1], hs.2⟩)
+        (T := (t' : ℝ)) (t := 0) (fun s hs => ⟨by linarith only [htθ, hs.1], hs.2⟩)
+        (fun s hs => ⟨by linarith only [htθ, hs.1], hs.2⟩)
         (fun u hu => ha4 a ha le_rfl _ (normSq0S_nonneg _ _ _ _)
-          (hrm u ⟨by linarith [hu.1], hu.2⟩ w))
-        (s₁ := 0) (s₂ := (t' : ℝ)) ⟨by linarith, le_rfl⟩ ⟨le_rfl, ht'0⟩ v
+          (hrm u ⟨by linarith only [htθ, hu.1], hu.2⟩ w))
+        (s₁ := 0) (s₂ := (t' : ℝ)) ⟨ht'0, le_rfl⟩ ⟨le_rfl, ht'0⟩ v
       have hexp : 2 * ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 / a ^ 2 * |0 - (t' : ℝ)|) =
           9 / 2 := by
         rw [ht'', show (0 : ℝ) - -(a ^ 2 / 4) = a ^ 2 / 4 by ring, abs_of_pos (by positivity)]
@@ -145,7 +147,7 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_depth (H : ObservedHis
           ENNReal.ofReal (Real.exp (-(9 / 4)) * (B'.radius / Real.exp (-(9 / 4)) + 1)) := by
         refine lt_of_le_of_lt hw' ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr ?_)
         rw [mul_add, mul_div_cancel₀ _ hct.ne', mul_one]
-        linarith
+        exact lt_add_of_pos_right _ hct
       have hd0 := Geometry.Riemannian.riemannianEDistOf_le_of_metric_lower_on_ball (g 0)
         (g (t' : ℝ)) x w hct hbound hlt'
       have htr : (riemannianEDistOf (g (t' : ℝ)) x w).toReal ≤ B'.radius :=
@@ -156,19 +158,19 @@ private theorem volume_ball_ge_of_isScaledSurvivorData_at_depth (H : ObservedHis
         have h3 := Real.exp_one_lt_d9
         have h4 : Real.exp 1 ^ 3 < 2.7182818286 ^ 3 :=
           pow_lt_pow_left₀ h3 (Real.exp_pos 1).le (by norm_num)
-        nlinarith
+        exact h1.trans (h2.le.trans (h4.le.trans (by norm_num)))
       have hdiv : (riemannianEDistOf (g (t' : ℝ)) x w).toReal / Real.exp (-(9 / 4)) ≤ 25 := by
         rw [div_le_iff₀ hct]
         have hinv : Real.exp (-(9 / 4)) * Real.exp (9 / 4) = 1 := by
           rw [← Real.exp_add]; norm_num
-        nlinarith [Real.exp_pos (9 / 4), mul_le_mul_of_nonneg_left he3 hct.le]
+        linarith only [htr, hra, ha1, hinv, mul_le_mul_of_nonneg_left he3 hct.le]
       exact hd0.trans (ENNReal.ofReal_le_ofReal hdiv)
     have hcurv' : ∀ s ∈ Icc ((t' : ℝ) - B'.radius ^ 2) (t' : ℝ),
         ∀ w ∈ riemannianBallOf (g (t' : ℝ)) x B'.radius,
           B'.radius ^ 4 * curvDerivNormSq 0 (g s) w ≤ 1 := by
       intro s hs w _
       exact ha4 B'.radius hr' hra _ (normSq0S_nonneg _ _ _ _)
-        (hd.2.2.2.1 s ⟨by linarith [hs.1], hs.2.trans ht'0⟩ w)
+        (hd.2.2.2.1 s ⟨by linarith only [hlo, hs.1], hs.2.trans ht'0⟩ w)
     have hv := ObservedHistory.volume_ball_ge_of_isScaledSurvivorData_of_admissible H t y hR hd
       hκ.le hnc hr' (hra.trans haρ) hlo ht'0 (by rw [ht'']; exact hA) x hcpt' hcurv'
     refine ⟨hκ, ?_⟩
@@ -213,7 +215,7 @@ private theorem exists_curvDerivNorm_bound_of_inner_window {θ c K r₀ : ℝ} (
         ∀ p : M, IsCompact (riemannianClosedBallOf (g 0) p r₀) →
         ∀ m : ℕ, ∀ s ∈ Icc (-c) 0, curvDerivNorm m (g s) p ≤ B m := by
   have hK' : 0 < |K| + 1 := by positivity
-  have hδ : 0 < θ - c := by linarith
+  have hδ : 0 < θ - c := sub_pos.mpr hcθ
   have he : 0 < Real.exp (-1) := Real.exp_pos _
   refine ⟨fun m => shiLocalUniformBound (Module.finrank ℝ ThreeSpace) m
       ((|K| + 1) * ((θ - c) / 4))
@@ -227,7 +229,7 @@ private theorem exists_curvDerivNorm_bound_of_inner_window {θ c K r₀ : ℝ} (
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace ThreeModel M
   have hKK : K ^ 2 ≤ (|K| + 1) ^ 2 := by
     rw [← sq_abs K]
-    exact pow_le_pow_left₀ (abs_nonneg K) (by linarith) 2
+    exact pow_le_pow_left₀ (abs_nonneg K) (le_add_of_nonneg_right zero_le_one) 2
   have hbd : ∀ y : M, riemannianEDistOf (g 0) p y ≤ ENNReal.ofReal (2 * r₀) →
       ∀ v : TangentSpace ThreeModel y,
         Real.exp (-1) ^ 2 * (g 0).inner y v v ≤ (g s).inner y v v := by
@@ -245,7 +247,9 @@ private theorem exists_curvDerivNorm_bound_of_inner_window {θ c K r₀ : ℝ} (
     intro w hw
     have hw' : riemannianEDistOf (g s) p w ≤ ENNReal.ofReal (r₀ * Real.exp (-1)) := hw
     have hlt : riemannianEDistOf (g s) p w < ENNReal.ofReal (Real.exp (-1) * (2 * r₀)) :=
-      lt_of_le_of_lt hw' ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith))
+      lt_of_le_of_lt hw' ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by
+        rw [mul_comm (Real.exp (-1))]
+        exact mul_lt_mul_of_pos_right (by linarith only [hr₀]) he))
     have hd := Geometry.Riemannian.riemannianEDistOf_le_of_metric_lower_on_ball (g 0) (g s) p w
       he hbd hlt
     have htr : (riemannianEDistOf (g s) p w).toReal ≤ r₀ * Real.exp (-1) :=
@@ -258,11 +262,11 @@ private theorem exists_curvDerivNorm_bound_of_inner_window {θ c K r₀ : ℝ} (
   have key := shi_curvDerivNorm_on_terminal_ball ({ base.metric := g } :
       SolutionOn (I := ThreeModel) (M := M)
         (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr (hc.trans hcθ).le))) hsol
-    (a := s - (θ - c)) (b := s) (by linarith) hK' (by positivity)
-    (fun v hv => ⟨by linarith [hv.1, hs.1], hv.2.trans hs.2⟩)
-    (fun v hv => ⟨by linarith [hv.1, hs.1], hv.2.trans_le hs.2⟩) p hcpt
-    (fun v hv z _ => (hcurv v ⟨by linarith [hv.1, hs.1], hv.2.trans hs.2⟩ z).trans hKK) m s
-    ⟨by linarith, le_rfl⟩ p
+    (a := s - (θ - c)) (b := s) (sub_lt_self _ hδ) hK' (by positivity)
+    (fun v hv => ⟨by linarith only [hv.1, hs.1], hv.2.trans hs.2⟩)
+    (fun v hv => ⟨by linarith only [hv.1, hs.1], hv.2.trans_le hs.2⟩) p hcpt
+    (fun v hv z _ => (hcurv v ⟨by linarith only [hv.1, hs.1], hv.2.trans hs.2⟩ z).trans hKK) m s
+    ⟨by linarith only [hcθ], le_rfl⟩ p
     (by rw [riemannianClosedBallOf, mem_ofPred_eq, riemannianEDistOf_self]; exact bot_le)
   have hab : s - (s - (θ - c)) = θ - c := by ring
   simp only [hab] at key
@@ -401,16 +405,15 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
     linarith
   have hc (k : ℕ) : 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k := mul_pos (hβ0 k) (hτ k)
   have hcτ (k : ℕ) : ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k < τ k := by
-    have := hτ k
-    nlinarith [hβ1 k]
+    simpa only [one_mul] using mul_lt_mul_of_pos_right (hβ1 k) (hτ k)
   have hA : ∀ s : ℝ, s < 0 → ∀ᶠ n in atTop, (t n : ℝ) + s / R n < t₀ n := by
     intro s hs
-    filter_upwards [hsliver.eventually (gt_mem_nhds (show (0 : ℝ) < -s by linarith))] with n hn
+    filter_upwards [hsliver.eventually (gt_mem_nhds (show (0 : ℝ) < -s from neg_pos.mpr hs))] with n hn
     have h1 : t n - t₀ n < -s / R n := by
       rw [lt_div_iff₀ (hR n)]
-      linarith
+      linarith only [hn]
     have h2 : s / R n = -(-s / R n) := by ring
-    linarith
+    linarith only [h1, h2]
   have hnc' (n : ℕ) : ∀ (v : Icc (0 : ℝ) (H n).horizon) (p : ((H n).stageAt v).Carrier) (r : ℝ),
       (v : ℝ) ≤ t n → (v : ℝ) < t₀ n → r ≤ ρ → (H n).isParabolicallyRmControlledBall v p r →
       ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
@@ -512,7 +515,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
     have hc0 : 0 < c := hc k
     filter_upwards [hsurv k, Perelman.exists_forall_rescalePinchingFunction_le_of_tendsto hPhi
       hRlim ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|) (1 / (2 * c))
-      (one_div_pos.mpr (by linarith)), hpinchW k] with n hn hδ hpw s hs x u
+      (one_div_pos.mpr (mul_pos (by norm_num) hc0)), hpinchW k] with n hn hδ hpw s hs x u
     have hsk : -τ k < s := lt_of_lt_of_le (neg_lt_neg (hcτ k)) hs.1
     let S : SolutionOn (I := ThreeModel) (M := W k n)
         (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) :=
@@ -521,7 +524,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
     have hRic : ∀ q ∈ Ioo s 0, -(1 / c) * (S.base.metric q).inner x u u ≤
         S.ricciAt q x (vec2 u u) := by
       intro q hq
-      have hqθ : q ∈ Icc (-τ k) 0 := ⟨by linarith [hq.1], hq.2.le⟩
+      have hqθ : q ∈ Icc (-τ k) 0 := ⟨by linarith only [hq.1, hsk], hq.2.le⟩
       have hscal := hpw q hqθ x
       have hric := neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt
         (h k n q) x hscal u
@@ -535,16 +538,16 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
           -(2 * Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) *
             (h k n q).inner x u u := by
         rw [← hδeq]
-        exact mul_le_mul_of_nonneg_right (by linarith) hn0
+        exact mul_le_mul_of_nonneg_right (by linarith only [hle]) hn0
       exact hmono.trans hric
     have hB2 := metric_inner_le_exp_mul_of_ricci_lower_bound S hS hs.2
-      (fun r hr => ⟨by linarith [hr.1], hr.2⟩) (fun r hr => ⟨by linarith [hr.1], hr.2⟩) x u hRic
+      (fun r hr => ⟨by linarith only [hr.1, hsk], hr.2⟩) (fun r hr => ⟨by linarith only [hr.1, hsk], hr.2⟩) x u hRic
     refine hB2.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_)
       (metric_inner_self_nonneg _ _ _))
-    have hs1 : -s ≤ c := by linarith [hs.1]
+    have hs1 : -s ≤ c := by linarith only [hs.1]
     rw [show 2 * (1 / c) * (0 - s) = 2 * (-s / c) by ring]
     have : -s / c ≤ 1 := (div_le_one hc0).mpr hs1
-    linarith
+    linarith only [this]
   have hjetsB (k : ℕ) := exists_curvDerivNorm_bound_of_inner_window (K := K k) (hc k) (hcτ k)
     (by norm_num : (0 : ℝ) < 1 / 2)
   choose Bj hBj0 hBj using hjetsB
@@ -621,7 +624,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
       exact h1
     refine ⟨a, κ * (Real.exp (-(9 / 4)) * (1 / 2)) ^ 3 * Real.exp (-(27 / 4)), ha0,
       by positivity, hra, haC, ?_⟩
-    filter_upwards [hsurv k, hA (-(a ^ 2 / 4)) (by have := pow_pos ha0 2; linarith),
+    filter_upwards [hsurv k, hA (-(a ^ 2 / 4)) (neg_neg_of_pos (div_pos (pow_pos ha0 2) (by norm_num))),
       hRlim.eventually_ge_atTop ((a / ρ) ^ 2)] with n hn hAn hRn x hx
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
@@ -636,7 +639,7 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
     have haρ : a ≤ ρ * Real.sqrt (R n) := by
       have hsq : a / ρ ≤ Real.sqrt (R n) := Real.le_sqrt_of_sq_le hRn
       rw [div_le_iff₀ hρ] at hsq
-      linarith
+      simpa only [mul_comm] using hsq
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) ⟨x, hxW⟩ 25) := by
       rw [hn.2.2.1]
       exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _ hsubX
@@ -716,14 +719,14 @@ theorem exists_local_pointed_flow_limits_with_time_lipschitz_survivor_maps_of_de
     filter_upwards [hsurv k, hA σ hσ0] with n hn hAn z r hr hrρ hsub hcpt hcurv
     exact ObservedHistory.volume_ball_ge_of_isScaledSurvivorData_of_admissible (H n) (t n) (y n)
       (hR n) hn hκ.le (A := fun v : ℝ => v < t₀ n) (hnc' n) hr hrρ
-      (hsub ⟨le_rfl, by nlinarith⟩).1 hσ.2 hAn z hcpt hcurv
+      (hsub ⟨le_rfl, sub_le_self _ (sq_nonneg _)⟩).1 hσ.2 hAn z hcpt hcurv
   refine ⟨W, h, fun k => ?_, hlipW, hscalW, hlowW, hpinchW, hncW, f, hf, P, F, hCd, hPc, hconn,
     hballF, V, N, hV, hVF, φ, hφ, hφF, Gloc, hG0, hG, hGcompat, ψ, hψ, hconv⟩
   filter_upwards [hsurv k] with n hn
   refine ⟨hWset k n hn, hn.2.1 (τ k) (hτ k).le le_rfl, fun s hs hdom => hn.2.2.2.2.1 s hs hdom,
     hn.2.2.2.2.2, ?_⟩
   intro σ hσ hσt z r hr hrρ hsub hcpt hcurv
-  have hlow := (hsub ⟨le_rfl, by nlinarith⟩).1
+  have hlow := (hsub ⟨le_rfl, sub_le_self _ (sq_nonneg _)⟩).1
   exact ObservedHistory.volume_ball_ge_of_isScaledSurvivorData_of_admissible (H n) (t n) (y n)
     (hR n) hn hκ.le (A := fun v : ℝ => v < t₀ n) (hnc' n) hr hrρ hlow hσ.2 hσt z hcpt hcurv
 

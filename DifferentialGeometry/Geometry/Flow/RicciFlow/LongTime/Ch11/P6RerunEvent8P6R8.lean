@@ -211,12 +211,12 @@ theorem false_of_selection_eventSlab_lateHI_closed_Cg_dec_P6R8 {η₁ : ℝ}
     filter_upwards [hdistQ D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
     intro x hx v hav hvs hvT tr
     refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-    exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
+    exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
   have hUVG := ObservedHistory.hUVG_of_selection_Cg_P6S3 (Ctime' := Ctime') (Cg := Cg) hC2' Kh Tn
     aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR hclosG
-  have hbcad := ObservedHistory.hbcad_lateHI_of_slice_data_P6S3 hεcone hκ hphi (by linarith) htj
+  have hbcad := ObservedHistory.hbcad_lateHI_of_slice_data_P6S3 hεcone hκ hphi (by linarith only [hCg]) htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos
     hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
@@ -235,20 +235,19 @@ theorem false_of_selection_eventSlab_lateHI_closed_Cg_dec_P6R8 {η₁ : ℝ}
   have hslab' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
     fun n => RetainedCoreHistory.eventSlabsDerivative_mono_P6D (hslabK n) (hQq n)
   have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    have hqn := hqcan n
+    have hn0 : (0 : ℝ) ≤ n := n.cast_nonneg
+    linarith only [hqn, hn0]
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   have hderG : ∀ n, ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore (2 * Ctime)
       (2 * qcan n) (t n) := fun n x v hv hR => by
     have hlt : qcan n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x := by
-      have := hq0 n
-      linarith
+      linarith only [hq0 n, hR]
     have h := hslab' n (j n) (Fin.castSucc_lt_last _) x v ⟨hv.1, hv.2.trans (htj n)⟩ hlt
     rw [hctime]
     have h0 : 0 ≤ (Ctime : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 :=
       mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-    linarith
+    linarith only [h, h0]
   have hqR' : ∀ n, qcan n <
       ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hqc n]
@@ -320,7 +319,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_Cg_dec_P6R8 {η₁ : ℝ}
     have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
     have h4 : 2 * R n ≤ Cg * R n := mul_le_mul_of_nonneg_right hCg (hRpos n).le
     rw [hRn n] at h4 ⊢
-    linarith
+    linarith only [h1, h4]
   have hqC : ∀ n, Cg * R n ≤
       Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]
@@ -520,9 +519,9 @@ theorem false_of_selected_eventInterior_lateHI_dec_P6R8 {η₁ : ℝ}
     · refine Eventually.of_forall fun n => ?_
       have h1 : (aSeed n : ℝ) ≤ σ n := has n
       have h2 : B / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hB0 (hRpos n).le
-      linarith [hT₀a n]
+      linarith only [hT₀a n, h1, h2]
     · filter_upwards [hwin B hB0] with n hn
-      linarith [hT₀a n]
+      linarith only [hT₀a n, hn]
   exact false_of_selection_eventSlab_lateHI_closed_Cg_dec_P6R8 hη hε hεW hεX hεN hεcone hC1 hC2
     hCt hC2' hphi (K := K) (t := fun n => (σ n : ℝ)) hjt htj (recordsK := recordsK)
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hqR
@@ -743,11 +742,9 @@ theorem hrerunE8_P6R8 {η₁ : ℝ}
   have hT₀a' : ∀ n, max 1 (T₀ n / c n) ≤ (aSeed n : ℝ) := fun n => by
     refine max_le (h1 n) ?_
     rw [div_le_iff₀ (hc n)]
-    linarith [hT₀a n]
+    linarith only [hT₀a n]
   have hR1 : ∀ n, 1 ≤ R n := fun n => by
-    have := hRr n
-    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+    linarith only [hRr n, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -755,8 +752,8 @@ theorem hrerunE8_P6R8 {η₁ : ℝ}
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (hRpos n).le
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlate le_rfl
     (fun n => (F.tower.history (ind n)).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n)

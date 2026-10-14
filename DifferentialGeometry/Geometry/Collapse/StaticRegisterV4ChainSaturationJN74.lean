@@ -80,8 +80,11 @@ theorem cut_M₃_eq_circleRegion_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = max
     change (S.closedStagesAt_OCL B hT hεr A zero).cut.M₂ \
       relInt (S.closedStagesAt_OCL B hT hεr A zero).cut.M₂
         (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSet = _
-    rw [S.M₂_at_OCL B hT hεr A zero, S.edgeSet_at_OCL B hT hεr A zero hE,
-      relInt_image_R74 M.ψ, ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
+    refine (congrArg₂ (fun s t : Set W.Carrier => s \ relInt s t)
+      (S.M₂_at_OCL B hT hεr A zero)
+      (S.edgeSet_at_OCL B hT hεr A zero hE)).trans ?_
+    rw [relInt_image_R74 M.ψ,
+      ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
     rfl
   have hR : (S.closedStagesAt_OCL B hT hεr A zero).cut.circleRegion =
       M.ψ '' (S.chain.toGaf02ChainE.cutQ_R74 0 ⁻¹' (S.goodCut_OCL B hT hεr).C₁) := by
@@ -91,7 +94,8 @@ theorem cut_M₃_eq_circleRegion_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = max
     rw [stageSet_LND74 (S.closedStagesAt_OCL B hT hεr A zero).circle_ident,
       (S.closedStagesAt_OCL B hT hεr A zero).cut_C₁]
     rfl
-  rw [hM3, hR, S.goodCut_M₃_saturated_JN74 B hT hεr A hNb hcw]
+  exact hM3.trans ((congrArg (fun s : Set M.X => M.ψ '' s)
+    (S.goodCut_M₃_saturated_JN74 B hT hεr A hNb hcw)).trans hR.symm)
 
 /-- **The circle facts at `D_R` with the saturation PRODUCED** (`circleCutFactsAt2_OCL` with
 `hsat := cut_M₃_eq_circleRegion_JN74`): only the trivialization inputs of the actual chain and the

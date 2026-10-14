@@ -194,7 +194,7 @@ private lemma edgeRaise_one_mul (g : SmoothRiemannianMetric I M) :
     (I := I) (M := M) g 0 2 x _
   have hP10 : 0 ≤ P1 := riemannianFiberNormSq_nonneg
     (I := I) (M := M) g 0 3 x _
-  have hKF : K ≤ F + K := by linarith
+  have hKF : K ≤ F + K := le_add_of_nonneg_left hF0
   calc
     _ ≤ K *
         (W1 * riemannianFiberNormSq (I := I) (M := M) g 0 2 x
@@ -321,7 +321,7 @@ private lemma quadratic_kernel_bound {A : Type*} [AddCommGroup A] [Module Real A
   change N ((1 / 2 : Real) • (Q0 + Q1 - Q2 - Q3)) ≤ _
   rw [hNsmul, heq]
   norm_num
-  linarith
+  linarith only [hdiff]
 
 private lemma quadratic_riemannian_part_bound {A : Type*} [AddCommGroup A] [Module Real A]
     (N : A → Real) (Kern : (Fin 4 → Equiv.Perm (Fin 4)) → A) (B s : Real)
@@ -342,7 +342,7 @@ private lemma quadratic_riemannian_part_bound {A : Type*} [AddCommGroup A] [Modu
   change N (s • ((1 / 2 : Real) • (KA + KB))) ≤ _
   rw [hNsmul, hNsmul]
   norm_num
-  nlinarith [sq_nonneg s]
+  nlinarith only [hab, hs2, hB0, sq_nonneg s]
 
 private lemma quadratic_lie_term_bound {A : Type*} [AddCommGroup A] [Module Real A]
     (N : A → Real) (Pair : Equiv.Perm (Fin 4) → A) (B : Real)
@@ -367,12 +367,12 @@ private lemma quadratic_lie_term_bound {A : Type*} [AddCommGroup A] [Module Real
   have heps2 : (epsilon i) ^ 2 ≤ 1 := by
     have hi := abs_le.mp (hepsilon i)
     have hprod : 0 ≤ (1 - epsilon i) * (1 + epsilon i) :=
-      mul_nonneg (sub_nonneg.mpr hi.2) (by linarith [hi.1])
-    nlinarith
+      mul_nonneg (sub_nonneg.mpr hi.2) (by linarith only [hi.1])
+    nlinarith only [hprod]
   change N (epsilon i • ((1 / 2 : Real) • (QA + QB))) ≤ B
   rw [hNsmul, hNsmul]
   norm_num
-  nlinarith [sq_nonneg (epsilon i)]
+  nlinarith only [hab, heps2, hB0, sq_nonneg (epsilon i)]
 
 private lemma quadratic_lie_part_bound {A : Type*} [AddCommGroup A] [Module Real A]
     (N : A → Real) (LieTerm : Fin 3 → A) (B s : Real)
@@ -399,7 +399,9 @@ private lemma quadratic_lie_part_bound {A : Type*} [AddCommGroup A] [Module Real
       _ = 10 * B := by ring
   change N (s • (L0 + L1 + L2)) ≤ _
   rw [hNsmul]
-  exact (mul_le_mul_of_nonneg_left h012 (sq_nonneg s)).trans (by nlinarith [sq_nonneg s])
+  exact (mul_le_mul_of_nonneg_left h012 (sq_nonneg s)).trans
+    ((mul_le_mul_of_nonneg_right hs2 (mul_nonneg (by norm_num) hB0)).trans_eq
+      (one_mul _))
 
 omit [SigmaCompactSpace M] in
 theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
@@ -442,17 +444,15 @@ theorem ricciDeTurckTopOrderBilinearPairingCoefficient_uniform_norm_bound :
     simpa only [gm, W, convexPerturbation, smul_zero, zero_add] using hpath
   have hsabs : |s| ≤ 1 := by
     rw [abs_le]
-    constructor <;> linarith [hs.1, hs.2]
+    exact ⟨le_trans (by norm_num) hs.1, hs.2⟩
   have hs2 : s ^ 2 ≤ 1 := by
     have hprod : 0 ≤ (1 - s) * (1 + s) :=
-      mul_nonneg (sub_nonneg.mpr hs.2) (by linarith [hs.1])
-    nlinarith
+      mul_nonneg (sub_nonneg.mpr hs.2) (add_nonneg (by norm_num) hs.1)
+    nlinarith only [hprod]
   have hWraw := gFibreOpBound_ccTensorBilinSymm_smul
     (I := I) (M := M) g s T hdelta
   have hrad : |s| * delta ≤ delta := by
-    have hprod : 0 ≤ (1 - |s|) * delta :=
-      mul_nonneg (sub_nonneg.mpr hsabs) hdelta0
-    nlinarith
+    exact (mul_le_mul_of_nonneg_right hsabs hdelta0).trans_eq (one_mul _)
   have hWscaled : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g W) (|s| * delta) := by
     simpa only [W] using hWraw
@@ -716,8 +716,10 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
   have hAcoef0 : 0 ≤ d ^ 2 * F ^ 2 :=
     mul_nonneg (sq_nonneg d) (sq_nonneg F)
   have hBcoef0 : 0 ≤ d ^ 2 * D := mul_nonneg (sq_nonneg d) hD0
-  have hAle : d ^ 2 * F ^ 2 ≤ d ^ 2 * F ^ 2 + d ^ 2 * D := by linarith
-  have hBle : d ^ 2 * D ≤ d ^ 2 * F ^ 2 + d ^ 2 * D := by linarith
+  have hAle : d ^ 2 * F ^ 2 ≤ d ^ 2 * F ^ 2 + d ^ 2 * D :=
+    le_add_of_nonneg_right hBcoef0
+  have hBle : d ^ 2 * D ≤ d ^ 2 * F ^ 2 + d ^ 2 * D :=
+    le_add_of_nonneg_left hAcoef0
   calc
     _ ≤ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 5 x
           (U.toSection x) +

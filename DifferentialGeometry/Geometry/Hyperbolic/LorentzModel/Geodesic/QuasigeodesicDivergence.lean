@@ -538,22 +538,23 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
   have hK0 : (0:ℝ) < K := one_pos.trans_le hK
   have hC0 : (0:ℝ) ≤ C := hΦ.hC
   set L := K + C with hLdef
-  have hL0 : (0:ℝ) ≤ L := by linarith [hLdef, hK, hC0]
+  have hL0 : (0:ℝ) ≤ L := by linarith only [hLdef, hK, hC0]
   set E4 := 8 * K + 4 * K * C + 4 with hE4def
   have hE4pos : (0:ℝ) < E4 := by
     have h1 : (0:ℝ) ≤ K * C := mul_nonneg hK0.le hC0
-    linarith [hE4def, hK, h1]
+    linarith only [hE4def, hK, h1]
   set B4 := 36 * K * L + E4 with hB4def
   have hB4pos : (0:ℝ) < B4 := by
-    have h1 : (0:ℝ) ≤ 36 * K * L := mul_nonneg (by linarith [hK]) hL0
-    linarith [hB4def, h1, hE4pos]
+    have h1 : (0:ℝ) ≤ 36 * K * L := mul_nonneg (by linarith only [hK]) hL0
+    linarith only [hB4def, h1, hE4pos]
   have hMD : morseDist K C = 3 * L / 2 + 36 * K + 54 * B4 + 8 := by
     rw [hB4def, hE4def, hLdef]
     unfold morseDist
     ring
   by_contra hbig
   push Not at hbig
-  have hDbig : 3 * L / 2 + 36 * K + 54 * B4 + 7 < D := by linarith [hbig, hMD]
+  have hDbig : 3 * L / 2 + 36 * K + 54 * B4 + 7 < D := by linarith only [hbig, hMD]
+  have hD7 : 7 ≤ D := by linarith only [hDbig, hL0, hK, hB4pos]
   set w₁ := geodFromTo (Φ (q A)) (Φ (q B)) hne τ₁ with hw₁def
   have hdA : dist w₁ (Φ (q A)) = τ₁ := by
     have h1 : dist (geodFromTo (Φ (q A)) (Φ (q B)) hne 0)
@@ -571,67 +572,67 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
     have h3 : geodFromTo (Φ (q A)) (Φ (q B)) hne T = Φ (q B) := by
       rw [hT]
       exact geodFromTo_dist hne
-    rw [h3, abs_of_nonpos (by linarith [hτ₁.2] : τ₁ - T ≤ 0)] at h1
+    rw [h3, abs_of_nonpos (by linarith only [hτ₁.2] : τ₁ - T ≤ 0)] at h1
     have h4 : dist w₁ (Φ (q B)) = -(τ₁ - T) := h1
-    linarith [h4]
+    linarith only [h4]
   have hDτA : D ≤ τ₁ := by
     have h1 := hnet A left_mem_paramNet
-    linarith [h1, hdA]
+    linarith only [h1, hdA]
   have hDτB : D ≤ T - τ₁ := by
     have h1 := hnet B right_mem_paramNet
-    linarith [h1, hdB]
+    linarith only [h1, hdB]
   set τy := max (τ₁ - 2 * D) 0 with hτydef
   set τz := min (τ₁ + 2 * D) T with hτzdef
   have hτy0 : 0 ≤ τy := le_max_right _ _
   have hT0 : 0 ≤ T := hτ₁.1.trans hτ₁.2
-  have hτyT : τy ≤ T := max_le (by linarith [hτ₁.2, hDbig]) hT0
-  have hτz0 : 0 ≤ τz := le_min (by linarith [hτ₁.1, hDbig]) hT0
+  have hτyT : τy ≤ T := max_le (by linarith only [hτ₁.2, hD7]) hT0
+  have hτz0 : 0 ≤ τz := le_min (by linarith only [hτ₁.1, hD7]) hT0
   have hτzT : τz ≤ T := min_le_right _ _
-  have hτy1 : τy ≤ τ₁ := max_le (by linarith [hDbig]) hτ₁.1
-  have hτ1z : τ₁ ≤ τz := le_min (by linarith [hDbig]) hτ₁.2
+  have hτy1 : τy ≤ τ₁ := max_le (by linarith only [hD7]) hτ₁.1
+  have hτ1z : τ₁ ≤ τz := le_min (by linarith only [hD7]) hτ₁.2
   set y := geodFromTo (Φ (q A)) (Φ (q B)) hne τy with hydef
   set z := geodFromTo (Φ (q A)) (Φ (q B)) hne τz with hzdef
   have hdw₁y : dist w₁ y = τ₁ - τy := by
     have h1 := dist_geodFromTo hne τ₁ τy
-    rw [abs_of_nonneg (by linarith [hτy1] : 0 ≤ τ₁ - τy)] at h1
+    rw [abs_of_nonneg (by linarith only [hτy1] : 0 ≤ τ₁ - τy)] at h1
     exact h1
   have hdw₁z : dist w₁ z = τz - τ₁ := by
     have h1 := dist_geodFromTo hne τ₁ τz
-    rw [abs_of_nonpos (by linarith [hτ1z] : τ₁ - τz ≤ 0)] at h1
+    rw [abs_of_nonpos (by linarith only [hτ1z] : τ₁ - τz ≤ 0)] at h1
     have h2 : dist w₁ z = -(τ₁ - τz) := h1
-    linarith [h2]
+    linarith only [h2]
   have hdDw₁y : D ≤ dist w₁ y := by
     have h1 : τ₁ - τy = min (2 * D) τ₁ := by
       rw [hτydef, ← min_sub_sub_left]
       have h2 : τ₁ - (τ₁ - 2 * D) = 2 * D := by ring
       rw [h2, sub_zero]
-    have h3 : D ≤ min (2 * D) τ₁ := le_min (by linarith [hDbig]) hDτA
-    linarith [hdw₁y, h1, h3]
+    have h3 : D ≤ min (2 * D) τ₁ := le_min (by linarith only [hD7]) hDτA
+    linarith only [hdw₁y, h1, h3]
   have hdDw₁z : D ≤ dist w₁ z := by
     have h1 : τz - τ₁ = min (2 * D) (T - τ₁) := by
       rw [hτzdef, ← min_sub_sub_right]
       have h2 : τ₁ + 2 * D - τ₁ = 2 * D := by ring
       rw [h2]
-    have h3 : D ≤ min (2 * D) (T - τ₁) := le_min (by linarith [hDbig]) hDτB
-    linarith [hdw₁z, h1, h3]
+    have h3 : D ≤ min (2 * D) (T - τ₁) := le_min (by linarith only [hD7]) hDτB
+    linarith only [hdw₁z, h1, h3]
   have hOnSegyz : OnSegment y z w₁ := by
     have h1 : dist y z = τz - τy := by
       have h2 := dist_geodFromTo hne τy τz
-      rw [abs_of_nonpos (by linarith [hτy1, hτ1z] : τy - τz ≤ 0)] at h2
+      rw [abs_of_nonpos (by linarith only [hτy1, hτ1z] : τy - τz ≤ 0)] at h2
       have h3 : dist y z = -(τy - τz) := h2
-      linarith [h3]
+      linarith only [h3]
     change dist y w₁ + dist w₁ z = dist y z
     have h4 : dist y w₁ = dist w₁ y := dist_comm y w₁
-    linarith [hdw₁y, hdw₁z, h1, h4]
+    linarith only [hdw₁y, hdw₁z, h1, h4]
   have hdyz : dist y z ≤ 4 * D := by
     have h1 : dist y z = τz - τy := by
       have h2 := dist_geodFromTo hne τy τz
-      rw [abs_of_nonpos (by linarith [hτy1, hτ1z] : τy - τz ≤ 0)] at h2
+      rw [abs_of_nonpos (by linarith only [hτy1, hτ1z] : τy - τz ≤ 0)] at h2
       have h3 : dist y z = -(τy - τz) := h2
-      linarith [h3]
+      linarith only [h3]
     have h3 : τz ≤ τ₁ + 2 * D := min_le_left _ _
     have h4 : τ₁ - 2 * D ≤ τy := le_max_left _ _
-    linarith [h1, h3, h4]
+    linarith only [h1, h3, h4]
   obtain ⟨ry, hryP, hryd0⟩ := hseg τy ⟨hτy0, hτyT⟩
   have hryd : dist y (Φ (q ry)) ≤ D + 1 := hryd0
   obtain ⟨rz, hrzP, hrzd0⟩ := hseg τz ⟨hτz0, hτzT⟩
@@ -641,11 +642,11 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
     have h2 := dist_triangle y z (Φ (q rz))
     have hc1 : dist (Φ (q ry)) y = dist y (Φ (q ry)) :=
       dist_comm _ _
-    linarith [h1, h2, hryd, hrzd, hdyz, hc1]
+    linarith only [h1, h2, hryd, hrzd, hdyz, hc1]
   have hrr : |ry - rz| ≤ K * (6 * D + 2 + C) := by
     have h1 := hΦ.lower (q ry) (q rz)
     rw [hq _ _] at h1
-    have h2 : K⁻¹ * |ry - rz| ≤ 6 * D + 2 + C := by linarith [h1, hd'z']
+    have h2 : K⁻¹ * |ry - rz| ≤ 6 * D + 2 + C := by linarith only [h1, hd'z']
     have h3 : K * (K⁻¹ * |ry - rz|) ≤ K * (6 * D + 2 + C) :=
       mul_le_mul_of_nonneg_left h2 hK0.le
     rw [← mul_assoc, mul_inv_cancel₀ hK0.ne', one_mul] at h3
@@ -655,8 +656,8 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
     have h1 : (1:ℝ) ≤ (H : ℝ) := by
       rw [hHdef, Nat.cast_add, Nat.cast_one]
       have h2 : (0:ℝ) ≤ (⌊|ry - rz|⌋₊ : ℕ) := Nat.cast_nonneg _
-      linarith [h2]
-    linarith [h1]
+      linarith only [h2]
+    linarith only [h1]
   have hHne : (H : ℝ) ≠ 0 := ne_of_gt hH0
   set a : ℕ → ℝ := fun j => ry + (j : ℝ) / (H : ℝ) * (rz - ry) with hadef
   have ha0 : a 0 = ry := by
@@ -681,7 +682,7 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
       rw [hHdef, Nat.cast_add, Nat.cast_one, abs_sub_comm ry rz]
       exact h4
     rw [one_div, mul_comm, ← div_eq_mul_inv, div_le_one hH0]
-    linarith [h5]
+    linarith only [h5]
   have ha_mem : ∀ j : ℕ, j ≤ H → A ≤ a j ∧ a j ≤ B := by
     intro j hj
     have hryB := mem_paramNet_bound hAB hryP
@@ -692,25 +693,25 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
       exact Nat.cast_le.mpr hj
     rcases le_total ry rz with hrr' | hrr'
     · have hb1 : A ≤ a j := by
-        have h2 : (0:ℝ) ≤ (j : ℝ) / (H : ℝ) * (rz - ry) := mul_nonneg hθ0 (by linarith [hrr'])
+        have h2 : (0:ℝ) ≤ (j : ℝ) / (H : ℝ) * (rz - ry) := mul_nonneg hθ0 (by linarith only [hrr'])
         have h3 : a j = ry + (j : ℝ) / (H : ℝ) * (rz - ry) := rfl
-        linarith [h2, h3, hryB.1]
+        linarith only [h2, h3, hryB.1]
       have hb2 : a j ≤ B := by
         have h2 : (j : ℝ) / (H : ℝ) * (rz - ry) ≤ 1 * (rz - ry) :=
-          mul_le_mul_of_nonneg_right hθ1 (by linarith [hrr'])
+          mul_le_mul_of_nonneg_right hθ1 (by linarith only [hrr'])
         have h3 : a j = ry + (j : ℝ) / (H : ℝ) * (rz - ry) := rfl
-        linarith [h2, h3, hrzB.2]
+        linarith only [h2, h3, hrzB.2]
       exact ⟨hb1, hb2⟩
     · have hb1 : A ≤ a j := by
         have h2 : 1 * (rz - ry) ≤ (j : ℝ) / (H : ℝ) * (rz - ry) :=
-          mul_le_mul_of_nonpos_right hθ1 (by linarith [hrr'])
+          mul_le_mul_of_nonpos_right hθ1 (by linarith only [hrr'])
         have h3 : a j = ry + (j : ℝ) / (H : ℝ) * (rz - ry) := rfl
-        linarith [h2, h3, hrzB.1]
+        linarith only [h2, h3, hrzB.1]
       have hb2 : a j ≤ B := by
         have h2 : (j : ℝ) / (H : ℝ) * (rz - ry) ≤ 0 :=
-          mul_nonpos_of_nonneg_of_nonpos hθ0 (by linarith [hrr'])
+          mul_nonpos_of_nonneg_of_nonpos hθ0 (by linarith only [hrr'])
         have h3 : a j = ry + (j : ℝ) / (H : ℝ) * (rz - ry) := rfl
-        linarith [h2, h3, hryB.2]
+        linarith only [h2, h3, hryB.2]
       exact ⟨hb1, hb2⟩
   have hchain_far : ∀ j : ℕ, j ≤ H → D - L ≤ dist w₁ (Φ (q (a j))) := by
     intro j hj
@@ -724,12 +725,12 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
       have h5 : K * |a j - pj| + C ≤ K * 1 + C := by
         have h6 : K * |a j - pj| ≤ K * 1 :=
           mul_le_mul_of_nonneg_left hpjd hK0.le
-        linarith [h6]
-      linarith [h2, h5, hLdef]
+        linarith only [h6]
+      linarith only [h2, h5, hLdef]
     have h7 := dist_triangle w₁ (Φ (q (a j))) (Φ (q pj))
     have hc1 : dist (Φ (q (a j))) (Φ (q pj))
         = dist (Φ (q pj)) (Φ (q (a j))) := dist_comm _ _
-    linarith [h7, h1, h4, hc1]
+    linarith only [h7, h1, h4, hc1]
   have hhopd : ∀ j : ℕ, dist (Φ (q (a j))) (Φ (q (a (j + 1)))) ≤ L := by
     intro j
     have h1 := hΦ.upper (q (a j)) (q (a (j + 1)))
@@ -739,8 +740,8 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
       have h4 : K * |a j - a (j + 1)| ≤ K * 1 := by
         rw [h3]
         exact mul_le_mul_of_nonneg_left (hhop j) hK0.le
-      linarith [h4]
-    linarith [h1, h2, hLdef]
+      linarith only [h4]
+    linarith only [h1, h2, hLdef]
   obtain ⟨g, hg⟩ := exists_po_smul_eq hn w₁ basepointH
   let := poMulAction hn
   have hg' : g • w₁ = basepointH := hg
@@ -764,17 +765,17 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
     apply eNorm_radial_sub_le
     · rw [hdistp]
       have h1 := hchain_far j hj'
-      linarith [h1, hL0, hR'def]
+      linarith only [h1, hL0, hR'def]
     · rw [hdistp]
       have h1 := hchain_far (j + 1) hj1
-      linarith [h1, hL0, hR'def]
+      linarith only [h1, hL0, hR'def]
     · rw [hGPp]
       have h1 := hchain_far j hj'
       have h2 := hchain_far (j + 1) hj1
       have h3 := hhopd j
       change R' ≤ (dist w₁ (Φ (q (a j))) + dist w₁ (Φ (q (a (j + 1))))
         - dist (Φ (q (a j))) (Φ (q (a (j + 1))))) / 2
-      linarith [h1, h2, h3, hR'def, hL0]
+      linarith only [h1, h2, h3, hR'def, hL0]
   set qy := g • y with hqydef
   set qz := g • z with hqzdef
   have hOnSegQ : OnSegment qy qz basepointH := by
@@ -791,14 +792,14 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
     exact po_dist_smul hn g w₁ z
   have hlemB : 3 / 2 ≤ eNorm (radial qy - radial qz) := by
     apply three_halves_le_eNorm_radial_sub_of_onSegment hOnSegQ
-    · rw [hdistqy]; linarith [hdDw₁y, hDbig]
-    · rw [hdistqz]; linarith [hdDw₁z, hDbig]
+    · rw [hdistqy]; linarith only [hdDw₁y, hD7]
+    · rw [hdistqz]; linarith only [hdDw₁z, hD7]
   have hendy : eNorm (radial qy - radial (p 0)) ≤ 4 * Real.exp (-((D - 1) / 2)) := by
     apply eNorm_radial_sub_le
-    · rw [hdistqy]; linarith [hdDw₁y, hDbig]
+    · rw [hdistqy]; linarith only [hdDw₁y, hD7]
     · rw [hdistp, ha0]
       have h1 := hnet ry hryP
-      linarith [h1, hDbig]
+      linarith only [h1, hD7]
     · have h1 : gromovProduct basepointH qy (p 0) = gromovProduct w₁ y (Φ (q (a 0))) := by
         have h2 := gromovProduct_po_smul hn g w₁ y (Φ (q (a 0)))
         rw [hg'] at h2
@@ -807,13 +808,13 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
       have h2 := hnet ry hryP
       change (D - 1) / 2 ≤ (dist w₁ y + dist w₁ (Φ (q ry))
         - dist y (Φ (q ry))) / 2
-      linarith [hdDw₁y, h2, hryd, hDbig]
+      linarith only [hdDw₁y, h2, hryd, hD7]
   have hendz : eNorm (radial (p H) - radial qz) ≤ 4 * Real.exp (-((D - 1) / 2)) := by
     apply eNorm_radial_sub_le
     · rw [hdistp, haH]
       have h1 := hnet rz hrzP
-      linarith [h1, hDbig]
-    · rw [hdistqz]; linarith [hdDw₁z, hDbig]
+      linarith only [h1, hD7]
+    · rw [hdistqz]; linarith only [hdDw₁z, hD7]
     · have h1 : gromovProduct basepointH (p H) qz = gromovProduct w₁ (Φ (q (a H))) z := by
         have h2 := gromovProduct_po_smul hn g w₁ (Φ (q (a H))) z
         rw [hg'] at h2
@@ -823,7 +824,7 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
       change (D - 1) / 2 ≤ (dist w₁ (Φ (q rz)) + dist w₁ z
         - dist (Φ (q rz)) z) / 2
       have hc1 : dist (Φ (q rz)) z = dist z (Φ (q rz)) := dist_comm _ _
-      linarith [hdDw₁z, h2, hrzd, hDbig, hc1]
+      linarith only [hdDw₁z, h2, hrzd, hD7, hc1]
   have hsumle : ∑ j ∈ Finset.range H, eNorm (radial (p j) - radial (p (j + 1)))
       ≤ H * (4 * Real.exp (-R')) := by
     calc ∑ j ∈ Finset.range H, eNorm (radial (p j) - radial (p (j + 1)))
@@ -836,9 +837,9 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
     have hs1 := eNorm_sub_le (radial qy) (radial (p 0)) (radial qz)
     have hs2 := eNorm_sub_le (radial (p 0)) (radial (p H)) (radial qz)
     have hs3 := eNorm_radial_sub_le_sum H p
-    linarith [hs1, hs2, hs3, hsumle, hendy, hendz]
+    linarith only [hs1, hs2, hs3, hsumle, hendy, hendz]
   have h8 : 8 * Real.exp (-((D - 1) / 2)) < 1 / 2 := by
-    have hx3 : (3:ℝ) ≤ (D - 1) / 2 := by linarith [hDbig]
+    have hx3 : (3:ℝ) ≤ (D - 1) / 2 := by linarith only [hD7]
     have hex : Real.exp 3 ≤ Real.exp ((D - 1) / 2) := Real.exp_le_exp.mpr hx3
     have he3 : Real.exp 3 = Real.exp 1 ^ 3 := by
       rw [show (3:ℝ) = 1 + 1 + 1 from by norm_num, Real.exp_add, Real.exp_add]
@@ -847,7 +848,7 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
     have he13 : (2.7182818283:ℝ) ^ 3 ≤ Real.exp 1 ^ 3 := pow_le_pow_left₀ (by norm_num) he1 3
     have h16 : (16:ℝ) < Real.exp ((D - 1) / 2) := by
       have h17 : (16:ℝ) < (2.7182818283:ℝ) ^ 3 := by norm_num
-      linarith [hex, he3, he13, h17]
+      linarith only [hex, he3, he13, h17]
     have hinv : Real.exp (-((D - 1) / 2)) < (16:ℝ)⁻¹ := by
       rw [Real.exp_neg]
       exact (inv_lt_inv₀ (Real.exp_pos _) (by norm_num : (0:ℝ) < 16)).mpr h16
@@ -855,7 +856,7 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
     calc 8 * Real.exp (-((D - 1) / 2)) < 8 * (16:ℝ)⁻¹ :=
           mul_lt_mul_of_pos_left hinv (by norm_num : (0:ℝ) < 8)
       _ = 1 / 2 := h16'
-  have hbig1 : (1:ℝ) < H * (4 * Real.exp (-R')) := by linarith [hlemB, hassm, h8]
+  have hbig1 : (1:ℝ) < H * (4 * Real.exp (-R')) := by linarith only [hlemB, hassm, h8]
   have hR'4 : Real.exp R' < 4 * H := by
     have h1 : (1:ℝ) < 4 * H * (Real.exp R')⁻¹ := by
       have h2 : Real.exp (-R') = (Real.exp R')⁻¹ := Real.exp_neg R'
@@ -874,26 +875,26 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
     have h1 : (H:ℝ) ≤ |ry - rz| + 1 := by
       rw [hHdef, Nat.cast_add, Nat.cast_one]
       have h2 : ((⌊|ry - rz|⌋₊ : ℕ) : ℝ) ≤ |ry - rz| := Nat.floor_le (abs_nonneg _)
-      linarith [h2]
-    linarith [h1, hrr]
+      linarith only [h2]
+    linarith only [h1, hrr]
   have hexpD : Real.exp R' < 24 * K * D + E4 := by
     have h1 : 4 * (H:ℝ) ≤ 4 * (K * (6 * D + 2 + C) + 1) :=
       mul_le_mul_of_nonneg_left hHbound (by norm_num)
     have h2 : 4 * (K * (6 * D + 2 + C) + 1) = 24 * K * D + E4 := by rw [hE4def]; ring
-    linarith [hR'4, h1, h2]
-  have hu : 36 * K + 54 * B4 + 7 < R' := by linarith [hDbig, hR'def]
-  have hu0 : (0:ℝ) < R' := by linarith [hu, hK, hB4pos]
+    linarith only [hR'4, h1, h2]
+  have hu : 36 * K + 54 * B4 + 7 < R' := by linarith only [hDbig, hR'def]
+  have hu0 : (0:ℝ) < R' := by linarith only [hu, hK, hB4pos]
   have hexpu : Real.exp R' < 24 * K * R' + B4 := by
     have hconv : 24 * K * D + E4 = 24 * K * R' + B4 := by
       rw [hR'def, hB4def]
       ring
-    linarith [hexpD, hconv]
+    linarith only [hexpD, hconv]
   have hcube : R' ^ 3 / 27 ≤ Real.exp R' := by
     have h1 : R' / 3 + 1 ≤ Real.exp (R' / 3) := Real.add_one_le_exp (R' / 3)
     have h2 : (R' / 3) ^ 3 ≤ (R' / 3 + 1) ^ 3 :=
-      pow_le_pow_left₀ (by linarith [hu0]) (by linarith) 3
+      pow_le_pow_left₀ (by linarith only [hu0]) (by linarith only) 3
     have h3 : (R' / 3 + 1) ^ 3 ≤ (Real.exp (R' / 3)) ^ 3 :=
-      pow_le_pow_left₀ (by linarith [hu0]) h1 3
+      pow_le_pow_left₀ (by linarith only [hu0]) h1 3
     have h4 : Real.exp R' = (Real.exp (R' / 3)) ^ 3 := by
       convert Real.exp_nat_mul (R' / 3) 3 using 1 ; congr 1 ; ring
     have h5 : R' ^ 3 / 27 = (R' / 3) ^ 3 := by ring
@@ -902,50 +903,50 @@ theorem morseDetour_bound {K C : ℝ} {Φ : HUpper n → HUpper n}
   have hfin : R' ^ 3 < 648 * K * R' + 27 * B4 := by
     have h1 : R' ^ 3 / 27 < 24 * K * R' + B4 := lt_of_le_of_lt hcube hexpu
     rw [div_lt_iff₀ (by norm_num : (0:ℝ) < 27)] at h1
-    linarith [h1]
+    linarith only [h1]
   have hfin2 : 648 * K * R' + 27 * B4 < R' ^ 3 := by
-    have hu36 : 36 * K < R' := by linarith [hu, hB4pos]
-    have huB : 54 * B4 < R' := by linarith [hu, hK]
-    have hu1 : (1:ℝ) < R' := by linarith [hu, hK, hB4pos]
+    have hu36 : 36 * K < R' := by linarith only [hu, hB4pos]
+    have huB : 54 * B4 < R' := by linarith only [hu, hK]
+    have hu1 : (1:ℝ) < R' := by linarith only [hu, hK, hB4pos]
     have hKsq : 1296 * K ≤ (36 * K) * (36 * K) := by
       have h1 : (1:ℝ) * K ≤ K * K := mul_le_mul_of_nonneg_right hK hK0.le
       have h2 : (36 * K) * (36 * K) = 1296 * (K * K) := by ring
       rw [h2]
-      linarith [h1]
+      linarith only [h1]
     have hu2 : 1296 * K < R' * R' := by
       have hs1 : (36 * K) * (36 * K) < (36 * K) * R' :=
-        mul_lt_mul_of_pos_left hu36 (by linarith [hK])
+        mul_lt_mul_of_pos_left hu36 (by linarith only [hK])
       have hs2 : (36 * K) * R' < R' * R' := mul_lt_mul_of_pos_right hu36 hu0
-      linarith [hKsq, hs1, hs2]
+      linarith only [hKsq, hs1, hs2]
     have hu3a : 648 * K * R' < R' ^ 3 / 2 := by
       have h1 : R' * (1296 * K) < R' * (R' * R') := mul_lt_mul_of_pos_left hu2 hu0
       have h2 : R' * (R' * R') = R' ^ 3 := by ring
       rw [h2] at h1
-      linarith [h1]
+      linarith only [h1]
     have hu3b : 27 * B4 < R' ^ 3 / 2 := by
       have h1 : (1:ℝ) * 1 < R' * R' := by
         have hs1 : (1:ℝ) * 1 < 1 * R' := mul_lt_mul_of_pos_left hu1 one_pos
         have hs2 : (1:ℝ) * R' < R' * R' := mul_lt_mul_of_pos_right hu1 hu0
-        linarith [hs1, hs2]
+        linarith only [hs1, hs2]
       have hu2' : (1:ℝ) < R' ^ 2 := by
         have h2 : R' * R' = R' ^ 2 := (pow_two R').symm
         rw [← h2]
-        linarith [h1]
+        linarith only [h1]
       have h3 : R' * 1 < R' * R' ^ 2 := mul_lt_mul_of_pos_left hu2' hu0
       have h4 : R' * R' ^ 2 = R' ^ 3 := by ring
       rw [mul_one, h4] at h3
-      linarith [huB, h3, hB4pos]
+      linarith only [huB, h3, hB4pos]
     have hsum : R' ^ 3 / 2 + R' ^ 3 / 2 = R' ^ 3 := by ring
-    linarith [hu3a, hu3b, hsum]
-  linarith [hfin, hfin2]
+    linarith only [hu3a, hu3b, hsum]
+  linarith only [hfin, hfin2]
 
 theorem eight_le_morseDist {K C : ℝ} (hK : 1 ≤ K) (hC : 0 ≤ C) : 8 ≤ morseDist K C := by
   have hK0 : (0:ℝ) ≤ K := zero_le_one.trans hK
-  have hKC : (0:ℝ) ≤ K + C := by linarith [hK0, hC]
+  have hKC : (0:ℝ) ≤ K + C := by linarith only [hK0, hC]
   have h1 : (0:ℝ) ≤ K * (K + C) := mul_nonneg hK0 hKC
   have h2 : (0:ℝ) ≤ K * C := mul_nonneg hK0 hC
   unfold morseDist
-  linarith [h1, h2, hK0, hKC, hC, hK]
+  linarith only [h1, h2, hK0, hKC, hC, hK]
 
 theorem exists_netPoint_le_morseDist {K C : ℝ} {Φ : HUpper n → HUpper n}
     (hΦ : PseudoIsometry.IsPseudoIsometry K C Φ) (hn : 1 ≤ n)
@@ -968,7 +969,7 @@ theorem exists_netPoint_le_morseDist {K C : ℝ} {Φ : HUpper n → HUpper n}
     have h3 : dist xA w = 0 := by
       have h4 := dist_nonneg (x := xA) (y := w)
       have h5 := dist_nonneg (x := w) (y := xB)
-      linarith [h1, h4, h5]
+      linarith only [h1, h4, h5]
     have hwxA : w = xA := (dist_eq_zero.mp h3).symm
     refine ⟨A, left_mem_paramNet, ?_⟩
     have h6 : dist w (Φ (q A)) = 0 := by
@@ -979,7 +980,7 @@ theorem exists_netPoint_le_morseDist {K C : ℝ} {Φ : HUpper n → HUpper n}
         exact dist_self _
       have h10 : dist w (Φ (q A)) ≤ dist w xA + dist xA (Φ (q A)) :=
         dist_triangle _ _ _
-      linarith [h7, h8, h10, dist_nonneg (x := w) (y := Φ (q A))]
+      linarith only [h7, h8, h10, dist_nonneg (x := w) (y := Φ (q A))]
     rw [h6]
     exact hMD0
   · set T := dist xA xB with hTdef
@@ -1006,35 +1007,35 @@ theorem exists_netPoint_le_morseDist {K C : ℝ} {Φ : HUpper n → HUpper n}
         rw [geodFromTo_zero hxAB, zero_sub, abs_neg, abs_of_nonneg hτ.1] at h3
         rw [dist_comm] at h3
         exact h3
-      linarith [h1, h2, hτ.2]
+      linarith only [h1, h2, hτ.2]
     have hsup : sSup Sset ≤ morseDist K C := by
       by_contra hcontra
       push Not at hcontra
-      have hlt : sSup Sset - 1 < sSup Sset := by linarith
+      have hlt : sSup Sset - 1 < sSup Sset := by linarith only
       obtain ⟨v, hv, hD1v⟩ := exists_lt_of_lt_csSup hSne hlt
       rcases hv with ⟨τ₁, hτ₁, hveq⟩
       set w₁ := geodFromTo xA xB hxAB τ₁ with hw₁def
       set D := dS w₁ with hDdef
       have hvD : v = D := hveq.symm
-      have hDgt : morseDist K C - 1 < D := by linarith [hD1v, hvD, hcontra]
+      have hDgt : morseDist K C - 1 < D := by linarith only [hD1v, hvD, hcontra]
       have hD7 : 7 ≤ D := by
         have h1 := eight_le_morseDist hK hC0
-        linarith [h1, hDgt]
+        linarith only [h1, hDgt]
       have hnet : ∀ p ∈ paramNet A B, D ≤ dist w₁ (Φ (q p)) := by
         intro p hp
         have h1 := hnpar_min w₁ p hp
         have h2 : dS w₁ = dist w₁ (Φ (q (npar w₁))) := rfl
-        linarith [h1, h2, hDdef]
+        linarith only [h1, h2, hDdef]
       have hseg' : ∀ τ ∈ Set.Icc 0 T, ∃ p ∈ paramNet A B,
           dist (geodFromTo xA xB hxAB τ) (Φ (q p)) ≤ D + 1 := by
         intro τ hτ
         refine ⟨npar (geodFromTo xA xB hxAB τ), hnpar_mem _, ?_⟩
         have h1 : dS (geodFromTo xA xB hxAB τ) ≤ sSup Sset := le_csSup hSbdd ⟨τ, hτ, rfl⟩
-        have h3 : sSup Sset < D + 1 := by linarith [hD1v, hvD]
+        have h3 : sSup Sset < D + 1 := by linarith only [hD1v, hvD]
         have h4 : dS (geodFromTo xA xB hxAB τ)
             = dist (geodFromTo xA xB hxAB τ) (Φ (q (npar (geodFromTo xA xB hxAB τ)))) :=
           rfl
-        linarith [h1, h3, h4]
+        linarith only [h1, h3, h4]
       have hT' : T = dist (Φ (q A)) (Φ (q B)) := hTdef
       have hne' : Φ (q A) ≠ Φ (q B) := hxAB
       have hnet' : ∀ p ∈ paramNet A B,
@@ -1044,21 +1045,21 @@ theorem exists_netPoint_le_morseDist {K C : ℝ} {Φ : HUpper n → HUpper n}
           dist (geodFromTo (Φ (q A)) (Φ (q B)) hne' τ) (Φ (q p))
             ≤ D + 1 := hseg'
       have hbound := morseDetour_bound hΦ hn hq hAB hT' hne' hτ₁ hnet' hseg''
-      linarith [hbound, hDgt]
+      linarith only [hbound, hDgt]
     have hwgeod : w = geodFromTo xA xB hxAB (dist xA w) := eq_geodFromTo_of_onSegment hxAB hw
     have hτw : dist xA w ∈ Set.Icc 0 T := by
       refine ⟨dist_nonneg, ?_⟩
       have h1 : dist xA w + dist w xB = dist xA xB := hw
       have h2 : dist xA xB = T := hTdef.symm
       have h3 := dist_nonneg (x := w) (y := xB)
-      linarith [h1, h2, h3]
+      linarith only [h1, h2, h3]
     have hdw : dS w ≤ sSup Sset := by
       have h1 : dS (geodFromTo xA xB hxAB (dist xA w)) ∈ Sset := ⟨dist xA w, hτw, rfl⟩
       rw [← hwgeod] at h1
       exact le_csSup hSbdd h1
     refine ⟨npar w, hnpar_mem w, ?_⟩
     have h4 : dS w = dist w (Φ (q (npar w))) := rfl
-    linarith [hdw, hsup, h4]
+    linarith only [hdw, hsup, h4]
 
 theorem exists_parameter_le_morseDist {K C : ℝ} {Φ : HUpper n → HUpper n}
     (hΦ : PseudoIsometry.IsPseudoIsometry K C Φ) (hn : 1 ≤ n)
@@ -1100,10 +1101,10 @@ theorem onSegment_tendsto_of_isPseudoIsometry {K C : ℝ} {Φ : HUpper n → HUp
       exact exists_netPoint_le_morseDist hΦ hn (dist_rayTo o ξ) hst (onSegment_symm hw)
   have hrb := mem_paramNet_bound min_le_max hrP
   have hmin0 : (0:ℝ) ≤ min (s:ℝ) (t:ℝ) := le_min hs0 ht0
-  have hr0 : (0:ℝ) ≤ r := by linarith [hrb.1, hmin0]
+  have hr0 : (0:ℝ) ≤ r := by linarith only [hrb.1, hmin0]
   have h1 : dist (Φ o) (Φ (rayTo o ξ r)) < M + morseDist K C := by
     have h2 := dist_triangle (Φ o) w (Φ (rayTo o ξ r))
-    linarith [h2, hrd, hlt]
+    linarith only [h2, hrd, hlt]
   have h3 : K⁻¹ * r - C ≤ dist (Φ o) (Φ (rayTo o ξ r)) := by
     have h4 := hΦ.lower o (rayTo o ξ r)
     have h5 : dist o (rayTo o ξ r) = r := by
@@ -1113,7 +1114,7 @@ theorem onSegment_tendsto_of_isPseudoIsometry {K C : ℝ} {Φ : HUpper n → HUp
     rw [h5] at h4
     exact h4
   have h6 : r < K * (M + morseDist K C + C) := by
-    have h7 : K⁻¹ * r < M + morseDist K C + C := by linarith [h1, h3]
+    have h7 : K⁻¹ * r < M + morseDist K C + C := by linarith only [h1, h3]
     have h8 : K * (K⁻¹ * r) < K * (M + morseDist K C + C) := mul_lt_mul_of_pos_left h7 hK0
     rw [← mul_assoc, mul_inv_cancel₀ hK0.ne', one_mul] at h8
     exact h8
@@ -1122,7 +1123,7 @@ theorem onSegment_tendsto_of_isPseudoIsometry {K C : ℝ} {Φ : HUpper n → HUp
     have h9 : K * (M + morseDist K C + C) ≤ (⌈K * (M + morseDist K C + C)⌉₊ : ℝ) :=
       Nat.le_ceil _
     rw [hN0def]
-    linarith [h9]
+    linarith only [h9]
   have h8 : ((N0 + 1 : ℕ) : ℝ) ≤ r := by
     have h10 : ((N0 + 1 : ℕ) : ℝ) ≤ (s : ℝ) := by
       have h11 : N0 + 1 ≤ s := hsN
@@ -1131,7 +1132,7 @@ theorem onSegment_tendsto_of_isPseudoIsometry {K C : ℝ} {Φ : HUpper n → HUp
       have h12 : N0 + 1 ≤ t := htN
       exact Nat.cast_le.mpr h12
     have h9 : ((N0 + 1 : ℕ) : ℝ) ≤ min (s:ℝ) (t:ℝ) := le_min h10 h11
-    linarith [h9, hrb.1]
-  linarith [h6, hN, h8]
+    linarith only [h9, hrb.1]
+  linarith only [h6, hN, h8]
 
 end DifferentialGeometry.MorseDivergence

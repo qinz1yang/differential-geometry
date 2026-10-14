@@ -372,49 +372,49 @@ theorem lc88_boundary_packets_BFRZ_BA_BIND
                         (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u) := by
   -- every supplier is destructured by `Exists.elim` and projections (BCG-3's pitfall: no
   -- `obtain`/`rintro`/`filter_upwards` on the large goal)
-  refine (bcg02_joint_BA_of_data_BIND hθ hθ1 hν hν1).elim fun σC c1 => ?_
-  refine c1.2.elim fun ηC c2 => ?_
-  refine (lc88_boundary_packets_BFRZ_BFZD K hK A hA).elim fun δStar t0 => ?_
-  refine t0.2.elim fun a₂ t2 => ?_
-  refine ⟨σC, c1.1, ηC, c2.1, δStar, t0.1, a₂, t2.1, fun γ hγ hγ1 hγθ => ?_⟩
-  refine (t2.2 γ hγ hγ1).elim fun β₀ t3 => ?_
-  refine ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  refine (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => ?_
-  refine t4.2.elim fun Δ₀ t5 => ?_
-  refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ => ?_⟩
+  exact (bcg02_joint_BA_of_data_BIND hθ hθ1 hν hν1).elim fun σC c1 =>
+  c1.2.elim fun ηC c2 =>
+  (lc88_boundary_packets_BFRZ_BFZD K hK A hA).elim fun δStar t0 =>
+  t0.2.elim fun a₂ t2 =>
+  ⟨σC, c1.1, ηC, c2.1, δStar, t0.1, a₂, t2.1, fun γ hγ hγ1 hγθ =>
+  (t2.2 γ hγ hγ1).elim fun β₀ t3 =>
+  ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 =>
+  (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 =>
+  t4.2.elim fun Δ₀ t5 =>
+  ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ hβ₂θ =>
   have hΔ1 : 1 ≤ Δ := by
     have h100 : 1 < 100 / β₂ := by
       rw [lt_div_iff₀ hβ₂]
       linarith
     linarith
   have hΔ0 : 0 < Δ := by linarith
-  refine (c2.2 Δ (β₂ / 3) hΔ1 (by positivity) (by linarith)).elim fun σE e1 => ?_
-  refine e1.2.elim fun ηE e2 => ?_
-  refine e2.2.elim fun σS s1 => ?_
-  refine s1.2.elim fun ηS s2 => ?_
-  refine (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 => ?_
-  refine t6.2.elim fun bc₀ t7 => ?_
-  refine ⟨σE, e1.1, ηE, e2.1, σS, s1.1, ηS, s2.1, τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4
-    h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ s b' s' i1 i2 i3 i4 i5 i6 i7 i8 => ?_⟩
-  refine (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7
-    i8).elim fun a₀ t8 => ?_
-  refine t8.elim fun b₁ t9 => ?_
-  refine ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
-  refine (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 => ?_
-  refine ⟨w₀, t10.1, fun w hw hww hwc => ?_⟩
-  refine (t10.2 w hw hww hwc).elim fun bd₀ t11 => ?_
-  refine ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 l6 hbH hbθ σs vs m1 m2 m3 hvs hσsθ => ?_⟩
-  refine (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3).elim fun b₀ t12 => ?_
-  refine ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH hβθ ζ cap
-    hζ1 hζ2 hcap => ?_⟩
-  refine (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap).elim fun εr t13 => ?_
-  refine t13.elim fun δ' t14 => ?_
-  refine t14.elim fun Λ' t15 => ?_
-  refine ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
-    fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
-  refine (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hcoll hder).elim fun V t16 => ?_
-  refine t16.2.elim fun δ t17 => ?_
-  refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax hσCL hσEL hσSL βd εN hβd hεN hεNθ => ?_⟩
+  (c2.2 Δ (β₂ / 3) hΔ1 (by positivity) (by linarith)).elim fun σE e1 =>
+  e1.2.elim fun ηE e2 =>
+  e2.2.elim fun σS s1 =>
+  s1.2.elim fun ηS s2 =>
+  (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 =>
+  t6.2.elim fun bc₀ t7 =>
+  ⟨σE, e1.1, ηE, e2.1, σS, s1.1, ηS, s2.1, τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4
+    h5 h6 h7 h8 h9 h10 h11 h12 hμθ hσcθ s b' s' i1 i2 i3 i4 i5 i6 i7 i8 =>
+  (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7
+    i8).elim fun a₀ t8 =>
+  t8.elim fun b₁ t9 =>
+  ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 =>
+  (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 =>
+  ⟨w₀, t10.1, fun w hw hww hwc =>
+  (t10.2 w hw hww hwc).elim fun bd₀ t11 =>
+  ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 l6 hbH hbθ σs vs m1 m2 m3 hvs hσsθ =>
+  (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3).elim fun b₀ t12 =>
+  ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 hνβ hβηC hβηE hβηS hβL h3βS hβH hβθ ζ cap
+    hζ1 hζ2 hcap =>
+  (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap).elim fun εr t13 =>
+  t13.elim fun δ' t14 =>
+  t14.elim fun Λ' t15 =>
+  ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
+    fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder =>
+  (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hcoll hder).elim fun V t16 =>
+  t16.2.elim fun δ t17 =>
+  ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax hσCL hσEL hσSL βd εN hβd hεN hεNθ =>
   -- the parameter facts used by the consumer lemma
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
   have hβsq : 0 < β 1 ^ 2 / 1000 := by positivity
@@ -448,15 +448,15 @@ theorem lc88_boundary_packets_BFRZ_BA_BIND
     ((eventually_ratio_succ_le_BCG8 δ₀ hβsq).and ((eventually_ratio_succ_le_BCG8 δ₀ hθsq).and
     ((hnR.eventually_ge_atTop (32 * (1000000 * Δ))).and
     (eventually_ratio_sq_lt_BCG8 hδ₀ hRHS)))))))
-  refine hev.mono fun n hn => ?_
+  hev.mono fun n hn =>
   -- T3B on BFRZ: its data at `n`
-  refine Exists.elim hn.1 fun P v1 => ?_
-  refine Exists.elim v1.2.2 fun ρ v2 => ?_
-  refine Exists.elim v2 fun hρpos v3 => ?_
-  refine Exists.elim v3.2.2.2.2.2.2.2.2.2.2 fun hconn v4 => ?_
-  refine Exists.elim v4 fun ĝ v5 => ?_
-  refine Exists.elim v5 fun O v6 => ?_
-  refine Exists.elim v6.2.2.2.2 fun hcN v7 => ?_
+  Exists.elim hn.1 fun P v1 =>
+  Exists.elim v1.2.2 fun ρ v2 =>
+  Exists.elim v2 fun hρpos v3 =>
+  Exists.elim v3.2.2.2.2.2.2.2.2.2.2 fun hconn v4 =>
+  Exists.elim v4 fun ĝ v5 =>
+  Exists.elim v5 fun O v6 =>
+  Exists.elim v6.2.2.2.2 fun hcN v7 =>
   let instM_BIND : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ
   have heq : ∀ x : (W n).pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
       ĝ.inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x := fun x hx =>
@@ -470,16 +470,17 @@ theorem lc88_boundary_packets_BFRZ_BA_BIND
       2 * ρ ((P.cusp.collar i).toFun q) * (12 * (1000000 * Δ) + 1000) < θ ^ 2 / 10 ^ 8 :=
     fun i q hq => ((v3.2.2.2.2.2.2.2.2.1 (1000000 * Δ) 1 θ 0 hL0 one_pos hθ le_rfl
       hn.2.2.2.2.2.2.2).1 i q hq).2.2.2.1
-  refine ⟨P, v1.1, v1.2.1, ρ, hρpos, v3.1, v3.2.1, v3.2.2.1, v3.2.2.2.1, v3.2.2.2.2.1,
+  ⟨P, v1.1, v1.2.1, ρ, hρpos, v3.1, v3.2.1, v3.2.2.1, v3.2.2.2.1, v3.2.2.2.2.1,
     v3.2.2.2.2.2.1, v3.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.2.1,
-    v3.2.2.2.2.2.2.2.2.2.1, hconn, ĝ, O, v6.1, v6.2.1, v6.2.2.1, v6.2.2.2.1, hcN, fun oM => ?_⟩
+    v3.2.2.2.2.2.2.2.2.2.1, hconn, ĝ, O, v6.1, v6.2.1, v6.2.2.1, v6.2.2.2.1, hcN, fun oM =>
   -- the ONE family of T3B on BFRZ for `oM`; (BA) on its projection by the consumer lemma (G1)
-  refine Exists.elim (v7 oM) fun F v8 => ?_
-  exact ⟨F, v8.1, v8.2.1, v8.2.2.1, v8.2.2.2.1, v8.2.2.2.2.1, v8.2.2.2.2.2.1, v8.2.2.2.2.2.2,
+  Exists.elim (v7 oM) fun F v8 =>
+  ⟨F, v8.1, v8.2.1, v8.2.2.1, v8.2.2.2.1, v8.2.2.2.2.1, v8.2.2.2.2.2.1, v8.2.2.2.2.2.2,
     s2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le v3.2.1 v3.2.2.2.1 heq
       v3.2.2.2.2.2.2.2.2.2.1 hB5 hn.2.1 hn.2.2.1 hn.2.2.2.1 hn.2.2.2.2.2.2.1 hn.2.2.2.2.1 hεB
       hεBθ hn.2.2.2.2.2.1 hΛC hβ1 hβηC hβηE hβηS hβL h3βS hβH hβθ hβ₂3 hβ2θ hν2 hνβ hβ31 hσCL
       hσEL hσSL hγθ l6 hbH hbθ hs6 hμθ h1.le hσcθ m1 hσsθ hvs hcN _ _ _ _ hU₁
       F.forgetBFR_BFZD⟩
 
+  ⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 end DifferentialGeometry.Geometry.Collapse

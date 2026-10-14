@@ -279,7 +279,8 @@ theorem sectionalCurvature_zero_left [FiniteDimensional ℝ E]
   let D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I p) p
   change DifferentialGeometry.Analysis.coefficientSectional b (extChartAt I p p) (D 0) (D w) = 0
   rw [D.map_zero]
-  simp [DifferentialGeometry.Analysis.coefficientSectional]
+  simp only [DifferentialGeometry.Analysis.coefficientSectional, map_zero,
+    ContinuousLinearMap.zero_apply, mul_zero, zero_mul, pow_two, sub_zero, div_zero]
 
 @[simp]
 theorem sectionalCurvature_zero_right [FiniteDimensional ℝ E]
@@ -289,7 +290,8 @@ theorem sectionalCurvature_zero_right [FiniteDimensional ℝ E]
   let D : E →L[ℝ] E := mfderiv I 𝓘(ℝ, E) (extChartAt I p) p
   change DifferentialGeometry.Analysis.coefficientSectional b (extChartAt I p p) (D v) (D 0) = 0
   rw [D.map_zero]
-  simp [DifferentialGeometry.Analysis.coefficientSectional]
+  simp only [DifferentialGeometry.Analysis.coefficientSectional, map_zero,
+    ContinuousLinearMap.zero_apply, mul_zero, zero_mul, pow_two, sub_zero, div_zero]
 
 theorem sectionalCurvature_eq_zero_of_not_linearIndependent [FiniteDimensional ℝ E]
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))

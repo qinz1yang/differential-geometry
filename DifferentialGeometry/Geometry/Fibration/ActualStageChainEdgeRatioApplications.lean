@@ -151,7 +151,7 @@ theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
   have hL2 : Lc' ≤ Lmax := le_trans (le_max_right _ _) hLmax
   have h2 := hn2 ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3
     hβ2 hb hbη2 hs hβ12 hL2 hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂ hZ hS
-  refine ⟨Ĉ.toChain.edgePiece_eq_witnessed_FDC (by linarith) M₂
+  refine ⟨Ĉ.toChain.edgePiece_eq_witnessed_FDC (by linarith only [hΔ]) M₂
     (fun x hxM hxV i hxi hηx htx => ?_), h2.1, h2.2.2⟩
   have hrep := hn1 ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM
     hβ3 hβ2 hb hbη1 hs hβ11 hL1 hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ i.1
@@ -159,7 +159,7 @@ theorem eventually_fdc02_actual_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
   obtain ⟨k, -, -, -, hvk, h3, -⟩ := hrep
   have hrk := hρY k.1
   have h34 : 3 * Δ * ρY k.1 ≤ 4 * Δ * ρY k.1 :=
-    mul_le_mul_of_nonneg_right (by linarith) hrk.le
+    mul_le_mul_of_nonneg_right (by linarith only [hΔ]) hrk.le
   exact ⟨k, hvk, lt_of_lt_of_le h3 h34⟩
 
 end DifferentialGeometry.Geometry.Collapse
