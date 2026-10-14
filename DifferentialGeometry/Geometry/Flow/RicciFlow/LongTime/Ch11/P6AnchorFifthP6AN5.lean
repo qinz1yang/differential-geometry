@@ -483,19 +483,17 @@ theorem hlocal_of_pickedBall_top_noJ10_P6AN5 {β : ℝ} {K : ℕ → RetainedCor
   filter_upwards [hpb Rad, hderE Rad, hderT Rad, hradii.eventually_ge_atTop Λ] with n hpbn hEn hTn
     hρn
   obtain ⟨⟨hwit, hgrad⟩, hkap⟩ := hpbn
-  have hncB := (K n).tested_noncollapse_eventPrefix_P6M (j n) (κ := κ) (ρ := ρnc n)
-    (a := t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) (t := t n)
-    (riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
-      (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))))
-    hkap ((K n).prefixAt_time_last _)
-  exact ⟨qthr n, ρnc n, (hqthr n).1, (hqthr n).2,
+  refine ⟨qthr n, ρnc n, (hqthr n).1, (hqthr n).2,
     riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
       (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
-    fun w hw => hw, fun x hx hqx => hwit x hx hqx,
-    fun i first hf z hz B v hv hvw hRv => hEn i first hf z hz B v hv hvw hRv,
-    fun x hx v hv hvw hRv => hTn x hx v hv hvw hRv,
-    fun x hx v hv hvw hRv ξ => hgrad x hx v hv hvw hRv ξ,
-    fun i v hv => (hpinch n).1 i v hv.1, fun v hv => (hpinch n).2 v hv.1, hncB, hρn⟩
+    fun w hw => hw, hwit, hEn, hTn, hgrad, ?_, ?_, ?_, hρn⟩
+  · exact fun i v hv => (hpinch n).1 i v hv.1
+  · exact fun v hv => (hpinch n).2 v hv.1
+  · exact (K n).tested_noncollapse_eventPrefix_P6M (j n) (κ := κ) (ρ := ρnc n)
+      (a := t n - β / ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n)) (t := t n)
+      (riemannianBallOf (((K n).toHistory.event (j n)).incoming.flow.base.metric (t n)) (yG n)
+        (Rad / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))))
+      hkap ((K n).prefixAt_time_last _)
 
 /-- **`topAnchorInputs_of_pickedBall_noJ10_P6AN5`（G1 组合，PROVISIONAL：binder = `hpb` + q_sel 导数
 `hderE / hderT` + `hRlim`；无 `hqR`、无 `hslab / hderG`）**：AN3 `topAnchorInputs_of_pickedBall_P6AN3`
