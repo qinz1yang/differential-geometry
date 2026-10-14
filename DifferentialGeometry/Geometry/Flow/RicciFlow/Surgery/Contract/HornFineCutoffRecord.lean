@@ -217,10 +217,20 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
     (Nat.add_le_add_right (Nat.floor_mono (inv_anti₀ hεc
       (by linarith only [hεc] : εc ≤ 2 * εc))) 1)
   obtain ⟨r, hrc, hle, lambda, hlambda, hQpos, Fhorn, Khorn, hK, hfix, hF, hcore,
-    e, a, ν, x₀, d, hscaleOrig, htrunc, ha, hside, hmap, hf, hd, hlocal, hRet,
-    hfaces, hboundRet, horiginal⟩ :=
+    e, a, ν, x₀, d, hornFacts⟩ :=
     hchoose P hε hεc hεcε hfine hcompat.2.1 hδ1 hcompat.2.2.2.1 m hm Q coreBound hQscale hQc
       hcoreBound
+  have hscaleOrig := hornFacts.1
+  have htrunc := hornFacts.2.1
+  have ha := hornFacts.2.2.1
+  have hside := hornFacts.2.2.2.1
+  have hmap := hornFacts.2.2.2.2.1
+  obtain ⟨hf, hd, localFacts⟩ := hornFacts.2.2.2.2.2
+  have hlocal := localFacts.1
+  obtain ⟨hRet, retainedFacts⟩ := localFacts.2
+  have hfaces := retainedFacts.1
+  have hboundRet := retainedFacts.2.1
+  have horiginal := retainedFacts.2.2
   let Padapt := (P.restrictHornCollars r hrc hle).rescaleHornParameters lambda hlambda
   let P' := Padapt.reparametrizeHornsOfCompactSupport Fhorn hfix Khorn hK hF
   let f := fun j => neckAmbientMap D.slab.terminalRegularOpen (d j)
@@ -250,9 +260,27 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
     (fun j => (d j).precision_pos) f hf hd R).1
   let _ : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos
     (fun j => (d j).precision_pos) f hf hd R).2
-  obtain ⟨oQ, oRet, oDisc, rotationCap, B, aCap, hboundary, hchoice, hB, E,
-    hDisc, hCap, htrace, htubes, hG, hL, hOld, hBoundary, hpin, hfloor, hvol,
-    hrec, dCap, hcapMap, hcapSide, w, hOutput, hratio, hw, hcapPrecision, hlow⟩ := hevent
+  obtain ⟨oQ, oRet, oDisc, rotationCap, B, aCap, hboundary, eventChoice⟩ := hevent
+  have hchoice := eventChoice.1
+  have hB := eventChoice.2.1
+  obtain ⟨E, eventFacts⟩ := eventChoice.2.2
+  have hDisc := eventFacts.1
+  have hCap := eventFacts.2.1
+  have htrace := eventFacts.2.2.1
+  have htubes := eventFacts.2.2.2.1
+  have hG := eventFacts.2.2.2.2.1
+  have hL := eventFacts.2.2.2.2.2.1
+  have hOld := eventFacts.2.2.2.2.2.2.1
+  have hBoundary := eventFacts.2.2.2.2.2.2.2.1
+  have hpin := eventFacts.2.2.2.2.2.2.2.2.1
+  have hfloor := eventFacts.2.2.2.2.2.2.2.2.2.1
+  have hvol := eventFacts.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨hrec, dCap, hcapMap, hcapSide, w, capFacts⟩ := eventFacts.2.2.2.2.2.2.2.2.2.2.2
+  have hOutput := capFacts.1
+  have hratio := capFacts.2.1
+  have hw := capFacts.2.2.1
+  have hcapPrecision := capFacts.2.2.2.1
+  have hlow := capFacts.2.2.2.2
   obtain ⟨δOrig, kOrig, NOrig, hδOrig, rotation, hmark, side, horder, hdata, hdet, hdatum⟩ :=
     horiginal
   let k := max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4)

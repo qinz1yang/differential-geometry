@@ -39,117 +39,25 @@ private theorem mul4Le {a b c d A B C D : ℝ}
     hd hd0 (mul_nonneg (mul_nonneg hA0 hB0) hC0)
 
 
-theorem lowerScaleActions_covariantDerivative_three_tame_bound (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ Atop Ar2 Ar1 Krem : ℝ,
-      0 ≤ Atop ∧ 0 ≤ Ar2 ∧ 0 ≤ Ar1 ∧ 0 ≤ Krem ∧
-      ∀ (T : SmoothCcTensor g 0 2)
-        (hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
-        (hδg : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
-        {Cδ : ℝ} (hCδ : 0 ≤ Cδ)
-        (hfib : ∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g (2 + 2) 2 x
-            ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-              (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderCoefficient.toSection x) ≤
-            Cδ ^ 2)
-        {X W Y Z : ℝ} (hW : 0 ≤ W) (hY : 0 ≤ Y) (hZ : 0 ≤ Z)
-        (h6 : Real.sqrt (∑ j ∈ Finset.range 6,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ X)
-        (h5 : Real.sqrt (∑ j ∈ Finset.range 5,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ W)
-        (h4 : Real.sqrt (∑ j ∈ Finset.range 4,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Y)
-        (h3 : Real.sqrt (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Z),
-        ‖iteratedCovGrad (I := I) g 0 2 3
-            ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-              (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderAction
-                (I := I) (M := M) T)‖ +
-          ‖iteratedCovGrad (I := I) g 0 2 3
-            ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-              (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).firstOrderAction
-                (I := I) (M := M) T)‖ ≤
-          (Atop * Cδ + Ar2 * Z + Ar1 * Z) * X +
-            Krem * (1 + Cδ) * ((1 + Y) ^ 3 * (1 + Z) ^ 2) * (1 + W) := by
-  classical
-  obtain ⟨Cqa, Ka, hCqa, hKa, ha2⟩ := secondOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g g
-  obtain ⟨Cqb, Kb0, Kb1, hCqb, hKb0, hKb1, ha1⟩ :=
-    firstOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g
-  let Krem : ℝ := Cqa 3 * (Ka 1 + Ka 2 + Ka 3) +
-    Cqb 3 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
-      Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3)
-  have hKas : 0 ≤ Ka 1 + Ka 2 + Ka 3 := by
-    linarith only [hKa 1, hKa 2, hKa 3]
-  have hKbs : 0 ≤ Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
-      Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3 := by
-    linarith only [hKb0 0, hKb0 1, hKb0 2, hKb0 3,
-      hKb1 0, hKb1 1, hKb1 2, hKb1 3]
-  have hKrem : 0 ≤ Krem := by
-    dsimp only [Krem]
-    exact add_nonneg (mul_nonneg (hCqa 3) hKas) (mul_nonneg (hCqb 3) hKbs)
-  refine ⟨Cqa 3, Cqa 3 * Ka 3, Cqb 3 * Kb1 2, Krem,
-    hCqa 3, mul_nonneg (hCqa 3) (hKa 3),
-    mul_nonneg (hCqb 3) (hKb1 2), hKrem, ?_⟩
-  intro T hT δ hδ0 hδ3 hδg hδZ Cδ hCδ hfib X W Y Z hW hY hZ h6 h5 h4 h3
-  have H23 := ha2 T hT hδ0 hδ3 hδg hδZ hCδ hfib 3
-  have H13 := ha1 T hT hδ0 hδ3 hδg hδZ 3
-  set J3 : ℝ := Real.sqrt (∑ j ∈ Finset.range 3,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ3def
-  set J4 : ℝ := Real.sqrt (∑ j ∈ Finset.range 4,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ4def
-  set J5 : ℝ := Real.sqrt (∑ j ∈ Finset.range 5,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ5def
-  set J6 : ℝ := Real.sqrt (∑ j ∈ Finset.range 6,
-    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ6def
-  simp only [show (Finset.Icc 1 3 : Finset ℕ) = {1, 2, 3} from rfl,
-    Finset.sum_insert (show (1 : ℕ) ∉ ({2, 3} : Finset ℕ) by norm_num),
-    Finset.sum_pair (show (2 : ℕ) ≠ 3 by norm_num), Nat.reduceAdd,
-    Nat.reduceSub] at H23
-  rw [← hJ3def, ← hJ4def, ← hJ5def, ← hJ6def] at H23
-  simp only [show (Finset.range 2 : Finset ℕ) = {0, 1} from rfl,
-    Finset.sum_pair (show (0 : ℕ) ≠ 1 by norm_num),
-    show (Finset.range 3 : Finset ℕ) = {0, 1, 2} from rfl,
-    Finset.sum_insert (show (0 : ℕ) ∉ ({1, 2} : Finset ℕ) by norm_num),
-    Finset.sum_pair (show (1 : ℕ) ≠ 2 by norm_num), Nat.reduceAdd,
-    Nat.reduceSub] at H13 hJ3def
-  rw [← hJ3def, ← hJ4def, ← hJ5def, ← hJ6def] at H13
-  have H23' :
-      ‖iteratedCovGrad (I := I) g 0 2 3
-          ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-            (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderAction
-              (I := I) (M := M) T)‖ ≤
-        Cqa 3 * (Cδ * J6 + Ka 1 * (1 + J4) * J5 +
-          Ka 2 * (1 + J5) * J4 + Ka 3 * (1 + J6) * J3) := by
-    calc
-      _ ≤ _ := H23
-      _ = _ := by ring
-  have H13' :
-      ‖iteratedCovGrad (I := I) g 0 2 3
-          ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-            (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).firstOrderAction
-              (I := I) (M := M) T)‖ ≤
-        Cqb 3 * ((Kb0 0 + Kb0 2) * (1 + J4) ^ 2 * J4 +
-          (Kb0 1 + Kb0 3) * (1 + J4) * (1 + J5) * J3 +
-          Kb1 0 * (1 + J4) * J5 +
-          (Kb1 1 + Kb1 3) * (1 + J5) * J4 +
-          Kb1 2 * (1 + J6) * J3) := by
-    calc
-      _ ≤ _ := H13
-      _ = _ := by ring
-  have hJ3nn : 0 ≤ J3 := by rw [hJ3def]; positivity
-  have hJ4nn : 0 ≤ J4 := by rw [hJ4def]; positivity
-  have hJ5nn : 0 ≤ J5 := by rw [hJ5def]; positivity
-  have hJ6nn : 0 ≤ J6 := by rw [hJ6def]; positivity
-  have hJ3Z : J3 ≤ Z := by simpa only [hJ3def] using h3
-  have hJ4Y : J4 ≤ Y := by simpa only [hJ4def] using h4
-  have hJ5W : J5 ≤ W := by simpa only [hJ5def] using h5
-  have hJ6X : J6 ≤ X := by simpa only [hJ6def] using h6
+private theorem lowerScaleActions_three_tame_scalar_bound
+    (Cqa Cqb Ka Kb0 Kb1 : ℕ → ℝ)
+    (hCqa : ∀ i, 0 ≤ Cqa i) (hCqb : ∀ i, 0 ≤ Cqb i)
+    (hKa : ∀ i, 0 ≤ Ka i) (hKb0 : ∀ i, 0 ≤ Kb0 i) (hKb1 : ∀ i, 0 ≤ Kb1 i)
+    {Cδ X W Y Z J3 J4 J5 J6 S2 S1 : ℝ}
+    (hCδ : 0 ≤ Cδ) (hW : 0 ≤ W) (hY : 0 ≤ Y) (hZ : 0 ≤ Z)
+    (hJ3nn : 0 ≤ J3) (hJ4nn : 0 ≤ J4) (hJ5nn : 0 ≤ J5) (hJ6nn : 0 ≤ J6)
+    (hJ3Z : J3 ≤ Z) (hJ4Y : J4 ≤ Y) (hJ5W : J5 ≤ W) (hJ6X : J6 ≤ X)
+    (H23' : S2 ≤ Cqa 3 * (Cδ * J6 + Ka 1 * (1 + J4) * J5 +
+      Ka 2 * (1 + J5) * J4 + Ka 3 * (1 + J6) * J3))
+    (H13' : S1 ≤ Cqb 3 * ((Kb0 0 + Kb0 2) * (1 + J4) ^ 2 * J4 +
+      (Kb0 1 + Kb0 3) * (1 + J4) * (1 + J5) * J3 +
+      Kb1 0 * (1 + J4) * J5 + (Kb1 1 + Kb1 3) * (1 + J5) * J4 +
+      Kb1 2 * (1 + J6) * J3)) :
+    S2 + S1 ≤ (Cqa 3 * Cδ + (Cqa 3 * Ka 3) * Z + (Cqb 3 * Kb1 2) * Z) * X +
+      (Cqa 3 * (Ka 1 + Ka 2 + Ka 3) +
+        Cqb 3 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
+          Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3)) *
+        (1 + Cδ) * ((1 + Y) ^ 3 * (1 + Z) ^ 2) * (1 + W) := by
   let A : ℝ := 1 + Cδ
   let B : ℝ := (1 + Y) ^ 3
   let C : ℝ := (1 + Z) ^ 2
@@ -233,13 +141,8 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound (hDim : Module.fi
     calc
       (1 + J6) * J3 = J3 * J6 + J3 := by ring
       _ ≤ Z * X + Q := add_le_add hprod eJ3
-  clear_value J3 J4 J5 J6
-  clear hJ3def hJ4def hJ5def hJ6def
   have b23 :
-      ‖iteratedCovGrad (I := I) g 0 2 3
-          ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-            (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderAction
-              (I := I) (M := M) T)‖ ≤
+      S2 ≤
         Cqa 3 * Cδ * X + Cqa 3 * Ka 3 * Z * X +
           Cqa 3 * (Ka 1 + Ka 2 + Ka 3) * Q := by
     refine le_trans H23' ?_
@@ -262,10 +165,7 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound (hDim : Module.fi
       _ = Cqa 3 * Cδ * X + Cqa 3 * Ka 3 * Z * X +
           Cqa 3 * (Ka 1 + Ka 2 + Ka 3) * Q := by ring
   have b13 :
-      ‖iteratedCovGrad (I := I) g 0 2 3
-          ((lowerScaleActionCoefficients (I := I) (M := M) g g T
-            (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).firstOrderAction
-              (I := I) (M := M) T)‖ ≤
+      S1 ≤
         Cqb 3 * Kb1 2 * Z * X +
           Cqb 3 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
             Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3) * Q := by
@@ -304,7 +204,6 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound (hDim : Module.fi
       _ = Cqb 3 * Kb1 2 * Z * X +
           Cqb 3 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
             Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3) * Q := by ring
-  dsimp only [Krem]
   calc
     _ ≤ (Cqa 3 * Cδ * X + Cqa 3 * Ka 3 * Z * X +
           Cqa 3 * (Ka 1 + Ka 2 + Ka 3) * Q) +
@@ -319,6 +218,124 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound (hDim : Module.fi
           (1 + Cδ) * ((1 + Y) ^ 3 * (1 + Z) ^ 2) * (1 + W) := by
       dsimp only [Q, A, B, C, D]
       ring
+
+theorem lowerScaleActions_covariantDerivative_three_tame_bound (hDim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I M) :
+    ∃ Atop Ar2 Ar1 Krem : ℝ,
+      0 ≤ Atop ∧ 0 ≤ Ar2 ∧ 0 ≤ Ar1 ∧ 0 ≤ Krem ∧
+      ∀ (T : SmoothCcTensor g 0 2)
+        (hT : ∀ (x : M) (u v : TangentSpace I x),
+          ccTensorBilin (I := I) g T x u v =
+            ccTensorBilin (I := I) g T x v u)
+        {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ3 : δ ≤ 1 / 3)
+        (hδg : gFibreOpBound (I := I) (M := M) g
+          (ccTensorBilinSymm (I := I) g T) δ)
+        (hδZ : gFibreOpBound (I := I) (M := M) g
+          (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ)
+        {Cδ : ℝ} (hCδ : 0 ≤ Cδ)
+        (hfib : ∀ x : M,
+          riemannianFiberNormSq (I := I) (M := M) g (2 + 2) 2 x
+            ((lowerScaleActionCoefficients (I := I) (M := M) g g T
+              (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderCoefficient.toSection x) ≤
+            Cδ ^ 2)
+        {X W Y Z : ℝ} (hW : 0 ≤ W) (hY : 0 ≤ Y) (hZ : 0 ≤ Z)
+        (h6 : Real.sqrt (∑ j ∈ Finset.range 6,
+          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ X)
+        (h5 : Real.sqrt (∑ j ∈ Finset.range 5,
+          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ W)
+        (h4 : Real.sqrt (∑ j ∈ Finset.range 4,
+          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Y)
+        (h3 : Real.sqrt (∑ j ∈ Finset.range 3,
+          ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) ≤ Z),
+        ‖iteratedCovGrad (I := I) g 0 2 3
+            ((lowerScaleActionCoefficients (I := I) (M := M) g g T
+              (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderAction
+                (I := I) (M := M) T)‖ +
+          ‖iteratedCovGrad (I := I) g 0 2 3
+            ((lowerScaleActionCoefficients (I := I) (M := M) g g T
+              (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).firstOrderAction
+                (I := I) (M := M) T)‖ ≤
+          (Atop * Cδ + Ar2 * Z + Ar1 * Z) * X +
+            Krem * (1 + Cδ) * ((1 + Y) ^ 3 * (1 + Z) ^ 2) * (1 + W) := by
+  classical
+  obtain ⟨Cqa, Ka, hCqa, hKa, ha2⟩ := secondOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g g
+  obtain ⟨Cqb, Kb0, Kb1, hCqb, hKb0, hKb1, ha1⟩ :=
+    firstOrderAction_perIndex_linear_bound (I := I) (M := M) hDim g
+  let Krem : ℝ := Cqa 3 * (Ka 1 + Ka 2 + Ka 3) +
+    Cqb 3 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
+      Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3)
+  have hKas : 0 ≤ Ka 1 + Ka 2 + Ka 3 := by
+    linarith only [hKa 1, hKa 2, hKa 3]
+  have hKbs : 0 ≤ Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
+      Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3 := by
+    linarith only [hKb0 0, hKb0 1, hKb0 2, hKb0 3,
+      hKb1 0, hKb1 1, hKb1 2, hKb1 3]
+  have hKrem : 0 ≤ Krem := by
+    dsimp only [Krem]
+    exact add_nonneg (mul_nonneg (hCqa 3) hKas) (mul_nonneg (hCqb 3) hKbs)
+  refine ⟨Cqa 3, Cqa 3 * Ka 3, Cqb 3 * Kb1 2, Krem,
+    hCqa 3, mul_nonneg (hCqa 3) (hKa 3),
+    mul_nonneg (hCqb 3) (hKb1 2), hKrem, ?_⟩
+  intro T hT δ hδ0 hδ3 hδg hδZ Cδ hCδ hfib X W Y Z hW hY hZ h6 h5 h4 h3
+  have H23 := ha2 T hT hδ0 hδ3 hδg hδZ hCδ hfib 3
+  have H13 := ha1 T hT hδ0 hδ3 hδg hδZ 3
+  set J3 : ℝ := Real.sqrt (∑ j ∈ Finset.range 3,
+    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ3def
+  set J4 : ℝ := Real.sqrt (∑ j ∈ Finset.range 4,
+    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ4def
+  set J5 : ℝ := Real.sqrt (∑ j ∈ Finset.range 5,
+    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ5def
+  set J6 : ℝ := Real.sqrt (∑ j ∈ Finset.range 6,
+    ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) with hJ6def
+  simp only [show (Finset.Icc 1 3 : Finset ℕ) = {1, 2, 3} from rfl,
+    Finset.sum_insert (show (1 : ℕ) ∉ ({2, 3} : Finset ℕ) by norm_num),
+    Finset.sum_pair (show (2 : ℕ) ≠ 3 by norm_num), Nat.reduceAdd,
+    Nat.reduceSub] at H23
+  rw [← hJ3def, ← hJ4def, ← hJ5def, ← hJ6def] at H23
+  simp only [show (Finset.range 2 : Finset ℕ) = {0, 1} from rfl,
+    Finset.sum_pair (show (0 : ℕ) ≠ 1 by norm_num),
+    show (Finset.range 3 : Finset ℕ) = {0, 1, 2} from rfl,
+    Finset.sum_insert (show (0 : ℕ) ∉ ({1, 2} : Finset ℕ) by norm_num),
+    Finset.sum_pair (show (1 : ℕ) ≠ 2 by norm_num), Nat.reduceAdd,
+    Nat.reduceSub] at H13 hJ3def
+  rw [← hJ3def, ← hJ4def, ← hJ5def, ← hJ6def] at H13
+  have hJ3nn : 0 ≤ J3 := by rw [hJ3def]; positivity
+  have hJ4nn : 0 ≤ J4 := by rw [hJ4def]; positivity
+  have hJ5nn : 0 ≤ J5 := by rw [hJ5def]; positivity
+  have hJ6nn : 0 ≤ J6 := by rw [hJ6def]; positivity
+  have hJ3Z : J3 ≤ Z := by simpa only [hJ3def] using h3
+  have hJ4Y : J4 ≤ Y := by simpa only [hJ4def] using h4
+  have hJ5W : J5 ≤ W := by simpa only [hJ5def] using h5
+  have hJ6X : J6 ≤ X := by simpa only [hJ6def] using h6
+  clear_value J3 J4 J5 J6
+  clear hJ3def hJ4def hJ5def hJ6def
+  have H23' :
+      ‖iteratedCovGrad (I := I) g 0 2 3
+          ((lowerScaleActionCoefficients (I := I) (M := M) g g T
+            (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).secondOrderAction
+              (I := I) (M := M) T)‖ ≤
+        Cqa 3 * (Cδ * J6 + Ka 1 * (1 + J4) * J5 +
+          Ka 2 * (1 + J5) * J4 + Ka 3 * (1 + J6) * J3) := by
+    calc
+      _ ≤ _ := H23
+      _ = _ := by ring
+  have H13' :
+      ‖iteratedCovGrad (I := I) g 0 2 3
+          ((lowerScaleActionCoefficients (I := I) (M := M) g g T
+            (lt_of_le_of_lt hδ3 (by norm_num)) hδg hδZ).firstOrderAction
+              (I := I) (M := M) T)‖ ≤
+        Cqb 3 * ((Kb0 0 + Kb0 2) * (1 + J4) ^ 2 * J4 +
+          (Kb0 1 + Kb0 3) * (1 + J4) * (1 + J5) * J3 +
+          Kb1 0 * (1 + J4) * J5 +
+          (Kb1 1 + Kb1 3) * (1 + J5) * J4 +
+          Kb1 2 * (1 + J6) * J3) := by
+    calc
+      _ ≤ _ := H13
+      _ = _ := by ring
+  dsimp only [Krem]
+  exact lowerScaleActions_three_tame_scalar_bound Cqa Cqb Ka Kb0 Kb1
+    hCqa hCqb hKa hKb0 hKb1 hCδ hW hY hZ
+    hJ3nn hJ4nn hJ5nn hJ6nn hJ3Z hJ4Y hJ5W hJ6X H23' H13'
 
 theorem exists_galerkin_action_h3_tame_bound_constants (hDim : Module.finrank ℝ E = 3)
     (g₀ : SmoothRiemannianMetric I M) :

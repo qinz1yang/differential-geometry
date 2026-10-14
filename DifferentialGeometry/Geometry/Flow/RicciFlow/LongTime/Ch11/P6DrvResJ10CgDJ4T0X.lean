@@ -768,8 +768,10 @@ theorem hDrvJ_of_drvRes_DT_Cg_DC_DJ4_T0X {Cg : ℝ} (hCg : 4 ≤ Cg)
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DT_Cg_DC hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResE_DT_Cg_DC_of_DJ4_T0X hder hanti ha₀ hC2 hres)
+  @hDrvJ_of_drvRes_DT_Cg_DC.{u} Cg hCg P g F q ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt
+    hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (@drvResE_DT_Cg_DC_of_DJ4_T0X.{u} P g F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀
+      hder hanti ha₀ hC2 hres)
 
 /-- **桥孪生（`_T0X`）**：`hDext_of_drvRes_DT_Cg_DC_DJ2_JP` 陈述逐字，`hres` 换 `_DJ3_JT` 版 + 引擎级 `ha₀`。 -/
 theorem hDext_of_drvRes_DT_Cg_DC_DJ4_T0X {Cg : ℝ} (hCg : 4 ≤ Cg)

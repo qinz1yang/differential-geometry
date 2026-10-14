@@ -85,16 +85,16 @@ theorem phi_dev_h2_uniform
   let C : ℝ := Real.sqrt K * Cinv
   have hCTH_nn : ∀ i, 0 ≤ CTH i := by
     intro i
-    simpa only [CTH] using pccJetC_nonneg (E := E) i
+    exact pccJetC_nonneg (E := E) i
   have hCR_nn : ∀ i, 0 ≤ CR i := by
     intro i
-    simpa only [CR] using ricciJetC_nonneg (E := E) i
+    exact ricciJetC_nonneg (E := E) i
   have hDTH_nn : ∀ i, 0 ≤ DTH i := by
     intro i
-    simpa only [DTH] using pccJetC_nonneg (E := E) i
+    exact pccJetC_nonneg (E := E) i
   have hDR_nn : ∀ i, 0 ≤ DR i := by
     intro i
-    simpa only [DR] using ricciJetC_nonneg (E := E) i
+    exact ricciJetC_nonneg (E := E) i
   have hKpt : 0 ≤ Kpt := by
     dsimp only [Kpt]
     exact add_nonneg (mul_nonneg (by norm_num) (hCTH_nn 0))
@@ -106,10 +106,10 @@ theorem phi_dev_h2_uniform
       (mul_nonneg (by norm_num) (Finset.sum_nonneg fun i _ => hDR_nn i))
   have hK : 0 ≤ K := by
     dsimp only [K]
-    positivity
+    exact add_nonneg hKpt hKjet
   have hC : 0 ≤ C := by
     dsimp only [C]
-    positivity
+    exact mul_nonneg (Real.sqrt_nonneg K) hCinv
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro g hEq hjet T T' δ hδ_lt hδ δ' hδ'_lt hδ' R hR hRρ hT hT' s hs0 hs1
   have hCTH : ∀ (g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M),
@@ -122,7 +122,7 @@ theorem phi_dev_h2_uniform
             ((iteratedCovGrad (I := I) g 2 2 j
               (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)).toSection x) := by
     intro g₁ i x
-    simpa only [CTH] using trace_riemannianFiberNormSq_le (I := I) (M := M) g g₁ i x
+    exact trace_riemannianFiberNormSq_le (I := I) (M := M) g g₁ i x
   have hCR : ∀ (g₁ : SmoothRiemannianMetric I M) (i : ℕ) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g 4 (2 + i) x
           ((iteratedCovGrad (I := I) g 4 2 i
@@ -133,7 +133,7 @@ theorem phi_dev_h2_uniform
             ((iteratedCovGrad (I := I) g 2 2 j
               (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)).toSection x) := by
     intro g₁ i x
-    simpa only [CR] using ricci_riemannianFiberNormSq_le (I := I) (M := M) g g₁ i x
+    exact ricci_riemannianFiberNormSq_le (I := I) (M := M) g g₁ i x
   have hDTH : ∀ (g₁ : SmoothRiemannianMetric I M) (i : ℕ),
       ‖iteratedCovGrad (I := I) g 4 2 i
           (traceHessianCoeff (I := I) (M := M) g g₁ -
@@ -142,7 +142,7 @@ theorem phi_dev_h2_uniform
           ‖iteratedCovGrad (I := I) g 2 2 j
             (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 := by
     intro g₁ i
-    simpa only [DTH] using trace_l2_le (I := I) (M := M) g g₁ i
+    exact trace_l2_le (I := I) (M := M) g g₁ i
   have hDR : ∀ (g₁ : SmoothRiemannianMetric I M) (i : ℕ),
       ‖iteratedCovGrad (I := I) g 4 2 i
           (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g g₁ -
@@ -151,18 +151,18 @@ theorem phi_dev_h2_uniform
           ‖iteratedCovGrad (I := I) g 2 2 j
             (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 := by
     intro g₁ i
-    simpa only [DR] using ricci_l2_le (I := I) (M := M) g g₁ i
+    exact ricci_l2_le (I := I) (M := M) g g₁ i
   let P : SmoothCcTensor g 0 2 := convexPerturbation (I := I) g T T' s
   let g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g T T' hδ hδ' s
   have hP : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ R := by
-    simpa [P] using convex_hs_bound (I := I) (M := M) g T T' hs0 hs1 hT hT'
+    exact convex_hs_bound (I := I) (M := M) g T T' hs0 hs1 hT hT'
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt ⟨hs0, hs1⟩
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g.inner y v w +
         ccTensorBilinSymm (I := I) g P y v w := by
     intro y v w
-    simpa [g₁, P] using metricPerturbationPath_inner_of_mem
+    exact metricPerturbationPath_inner_of_mem
       (I := I) g T T' hδ hδ' hs_mem y v w
   obtain ⟨hinv_pt, hinv_jet⟩ :=
     hinv g hEq hjet P g₁ (hP.trans hRρ) htie
@@ -198,10 +198,8 @@ theorem phi_dev_h2_uniform
       reindexCoefficientInputSlots_sub g _ _ ρAT]
     abel
   have htarget : (C * R) ^ 2 = K * (Cinv * R) ^ 2 := by
-    dsimp [C]
-    rw [show (Real.sqrt K * Cinv * R) ^ 2 =
-        (Real.sqrt K) ^ 2 * (Cinv * R) ^ 2 by ring,
-      Real.sq_sqrt hK]
+    dsimp only [C]
+    rw [mul_assoc, mul_pow, Real.sq_sqrt hK]
   refine ⟨?_, ?_⟩
   · intro x
     let Ks : ℝ := riemannianFiberNormSq (I := I) (M := M) g 2 2 x
@@ -250,15 +248,18 @@ theorem phi_dev_h2_uniform
         ((reindexCoefficientInputSlots (I := I) (M := M) g 4 2 DTHs ρAT).toSection x)
       have hadd2 := riemannianFiberNormSq_add_le (I := I) (M := M) g 4 2 x
         (DRs.toSection x) (DRs.toSection x)
-      linarith
+      linarith only [hsub, hadd1, hadd2]
     rw [hAr, hATr] at h0
     have hraw : riemannianFiberNormSq (I := I) (M := M) g 4 2 x
         (Dev.toSection x) ≤ Kpt * (Cinv * R) ^ 2 := by
-      dsimp [Kpt]
-      nlinarith [mul_le_mul_of_nonneg_left hKs hKpt, hCTH_nn 0, hCR_nn 0]
+      calc
+        _ ≤ 8 * (CTH 0 * Ks) + 8 * (CR 0 * Ks) := by
+          linarith only [h0, hTH0, hR0]
+        _ = Kpt * Ks := by dsimp only [Kpt]; ring
+        _ ≤ Kpt * (Cinv * R) ^ 2 := mul_le_mul_of_nonneg_left hKs hKpt
     rw [htarget]
     exact hraw.trans (mul_le_mul_of_nonneg_right
-      (by dsimp [K]; linarith [hKjet]) (sq_nonneg _))
+      (show Kpt ≤ K from le_add_of_nonneg_right hKjet) (sq_nonneg _))
   · have hDTHsum : (∑ i ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 4 2 i DTHs‖ ^ 2) ≤
         (∑ i ∈ Finset.range 3, DTH i) * (Cinv * R) ^ 2 := by
@@ -281,7 +282,7 @@ theorem phi_dev_h2_uniform
                     DTH i * ∑ j ∈ Finset.range (i + 1),
                       ‖iteratedCovGrad (I := I) g 2 2 j
                         (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 := by
-                simpa [DTHs] using hDTH g₁ i
+                exact hDTH g₁ i
               exact hcoeff.trans
                 (mul_le_mul_of_nonneg_left (hwindow.trans hinv_jet_R) (hDTH_nn i))
         _ = (∑ i ∈ Finset.range 3, DTH i) * (Cinv * R) ^ 2 := by
@@ -308,7 +309,7 @@ theorem phi_dev_h2_uniform
                     DR i * ∑ j ∈ Finset.range (i + 1),
                       ‖iteratedCovGrad (I := I) g 2 2 j
                         (inverseMetricDifferenceSlotCoefficient (I := I) g g₁)‖ ^ 2 := by
-                simpa [DRs] using hDR g₁ i
+                exact hDR g₁ i
               exact hcoeff.trans
                 (mul_le_mul_of_nonneg_left (hwindow.trans hinv_jet_R) (hDR_nn i))
         _ = (∑ i ∈ Finset.range 3, DR i) * (Cinv * R) ^ 2 := by
@@ -386,15 +387,24 @@ theorem phi_dev_h2_uniform
                 apply Finset.sum_congr rfl
                 intro i hi
                 ring
-      linarith
+      linarith only [hsub, hAB, hCC]
     have hraw : (∑ i ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 4 2 i Dev‖ ^ 2) ≤
         Kjet * (Cinv * R) ^ 2 := by
-      dsimp [Kjet]
-      nlinarith
+      calc
+        _ ≤ 8 * (∑ i ∈ Finset.range 3,
+              ‖iteratedCovGrad (I := I) g 4 2 i DTHs‖ ^ 2) +
+            8 * (∑ i ∈ Finset.range 3,
+              ‖iteratedCovGrad (I := I) g 4 2 i DRs‖ ^ 2) := hdev_sum
+        _ ≤ 8 * ((∑ i ∈ Finset.range 3, DTH i) * (Cinv * R) ^ 2) +
+            8 * ((∑ i ∈ Finset.range 3, DR i) * (Cinv * R) ^ 2) :=
+          add_le_add
+            (mul_le_mul_of_nonneg_left hDTHsum (by norm_num))
+            (mul_le_mul_of_nonneg_left hDRsum (by norm_num))
+        _ = Kjet * (Cinv * R) ^ 2 := by dsimp only [Kjet]; ring
     rw [htarget]
     exact hraw.trans (mul_le_mul_of_nonneg_right
-      (by dsimp [K]; linarith [hKpt]) (sq_nonneg _))
+      (show Kjet ≤ K from le_add_of_nonneg_left hKpt) (sq_nonneg _))
 
 end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
 

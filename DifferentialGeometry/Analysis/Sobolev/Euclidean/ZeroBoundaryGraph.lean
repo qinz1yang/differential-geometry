@@ -95,11 +95,11 @@ private theorem memW01p_of_mem_smoothTestGraph_closure (hΩ : IsOpen Ω)
   have hF : Tendsto (fun n => DeGiorgi.smoothFunToLp hΩ (hφ n)) atTop
       (𝓝 (hf.toLp f)) := by
     exact Tendsto.congr' (Eventually.of_forall fun n => congrArg Prod.fst (heq n))
-      ((continuous_fst.tendsto (hf.toLp f, G)).comp hlim)
+      hlim.fst_nhds
   have hV : Tendsto (fun n => DeGiorgi.smoothGradToLp hΩ (hφ n)) atTop
       (𝓝 G) := by
     exact Tendsto.congr' (Eventually.of_forall fun n => congrArg Prod.snd (heq n))
-      ((continuous_snd.tendsto (hf.toLp f, G)).comp hlim)
+      hlim.snd_nhds
   have hfun : Tendsto (fun n => eLpNorm (fun x => φ n x - f x) 2
       (volume.restrict Ω)) atTop (𝓝 0) :=
     (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (f_ℒp := fun n =>
@@ -109,7 +109,9 @@ private theorem memW01p_of_mem_smoothTestGraph_closure (hΩ : IsOpen Ω)
     apply (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (f_ℒp := fun n =>
       (DeGiorgi.smoothTestWitness hΩ (hφ n)).weakGrad_memLp)
       (f_lim_ℒp := Lp.memLp G)).mp
-    simpa only [Lp.toLp_coeFn, DeGiorgi.smoothGradToLp, DeGiorgi.gradLpOfWitness] using hV
+    change Tendsto (fun n => DeGiorgi.smoothGradToLp hΩ (hφ n)) atTop
+      (𝓝 ((Lp.memLp G).toLp (fun x => G x)))
+    simpa only [Lp.toLp_coeFn] using hV
   have hcoord (i : Fin d) : Tendsto (fun n => eLpNorm (fun x =>
       fderiv ℝ (φ n) x (EuclideanSpace.single i 1) - G x i)
       2 (volume.restrict Ω)) atTop (𝓝 0) := by
@@ -122,12 +124,11 @@ private theorem memW01p_of_mem_smoothTestGraph_closure (hΩ : IsOpen Ω)
     exact Eventually.of_forall fun x => PiLp.norm_apply_le
       (DeGiorgi.smoothGradField (φ n) x - G x) i
   have hweak (i : Fin d) : DeGiorgi.HasWeakPartialDeriv i (fun x => G x i) f Ω := by
-    apply hasWeakPartialDeriv_of_tendsto_eLpNorm (by norm_num) i
+    exact hasWeakPartialDeriv_of_tendsto_eLpNorm (by norm_num) i
       (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).memLp)
       (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).weakGrad_component_memLp i)
       hf ((Lp.memLp G).eval_piLp i)
-      (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).isWeakGrad i) hfun
-    exact hcoord i
+      (fun n => (DeGiorgi.smoothTestWitness hΩ (hφ n)).isWeakGrad i) hfun (hcoord i)
   let hwf : DeGiorgi.MemW1pWitness 2 f Ω :=
     { memLp := hf
       weakGrad := G

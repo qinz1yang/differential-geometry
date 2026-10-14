@@ -2069,6 +2069,83 @@ theorem SeifertBlock.exists_chartTube_radius {W : CompactCarrier.{u}} {d : Seife
   exact ((hl ⟨y, hy⟩).isInteriorPoint_iff (by simp)).mp
     BoundarylessManifold.isInteriorPoint
 
+private theorem SeifertBlock.chartTubeMap_target_overlap {W : CompactCarrier.{u}}
+    {d : SeifertData} (B : SeifertBlock W d) (m : Fin d.fillingCount)
+    (C : GL (Fin 2) ℤ)
+    (Θ : (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
+      B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
+    (ε : ℝ) (Γ : PartialDiffeomorph PlaneCircleModel W.model (ℂ × Circle) W.Carrier ∞)
+    (hsource : Γ.source = {y : ℂ × Circle | ‖y.1‖ < 1 + ε})
+    (htarget : Γ.target = B.chartTubeMap m C Θ '' Γ.source)
+    (hmap : (Γ : ℂ × Circle → W.Carrier) = B.chartTubeMap m C Θ)
+    (hdepth : ∀ y : ℂ × Circle, ‖y.1‖ < 1 + ε →
+      seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1) :
+    Γ.target ∩ (B.product.chartProductRegion : Set W.Carrier) =
+      Γ '' {y : ℂ × Circle | 1 < ‖y.1‖ ∧ ‖y.1‖ < 1 + ε} := by
+  apply Set.ext
+  intro z
+  constructor
+  · rintro ⟨hz, hp⟩
+    rw [htarget] at hz
+    obtain ⟨y, hy, he⟩ := hz
+    have hyε : ‖y.1‖ < 1 + ε := by
+      rw [hsource] at hy
+      exact hy
+    have hy1 : 1 < ‖y.1‖ := by
+      by_contra hn
+      have hc : ‖y.1‖ ≤ 1 := le_of_not_gt hn
+      rw [← he, chartTubeMap, ite_eq_left hc] at hp
+      exact B.chartCoreMap_not_mem_productRegion m Θ y hp
+    exact ⟨y, ⟨hy1, hyε⟩, (congrFun hmap y).trans he⟩
+  · rintro ⟨y, hy, rfl⟩
+    refine ⟨Γ.map_source (hsource.symm ▸ hy.2), ?_⟩
+    have hp := B.chartTubeMap_positive_region m C Θ y hy.1 (hdepth y hy.2)
+    exact (congrFun hmap y).symm ▸ hp
+
+private theorem SeifertBlock.chartTubeMap_targets_disjoint {W : CompactCarrier.{u}}
+    {d : SeifertData} (B : SeifertBlock W d) (C : Fin d.fillingCount → GL (Fin 2) ℤ)
+    (Θ : ∀ m : Fin d.fillingCount, (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
+      B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
+    (ε : ℝ)
+    (Γ : Fin d.fillingCount →
+      PartialDiffeomorph PlaneCircleModel W.model (ℂ × Circle) W.Carrier ∞)
+    (hsource : ∀ m, (Γ m).source = {y : ℂ × Circle | ‖y.1‖ < 1 + ε})
+    (htarget : ∀ m, (Γ m).target = B.chartTubeMap m (C m) (Θ m) '' (Γ m).source)
+    (hdepth : ∀ m (y : ℂ × Circle), ‖y.1‖ < 1 + ε →
+      seamDepth (d.fillingSlope m).1.natAbs ‖3 * y.1‖ < 1) :
+    Pairwise fun m n => Disjoint (Γ m).target (Γ n).target := by
+  intro m n hmn
+  apply Set.disjoint_left.mpr
+  intro z hzm hzn
+  rw [htarget m] at hzm
+  rw [htarget n] at hzn
+  obtain ⟨x, hx, hex⟩ := hzm
+  obtain ⟨y, hy, hey⟩ := hzn
+  exact B.chartTubeMap_cross m n hmn (C m) (C n) (Θ m) (Θ n) x y
+    (hdepth m x (by rw [hsource m] at hx; exact hx))
+    (hdepth n y (by rw [hsource n] at hy; exact hy))
+    (hex.trans hey.symm)
+
+private theorem SeifertBlock.chartTubeMap_target_cover {W : CompactCarrier.{u}}
+    {d : SeifertData} (B : SeifertBlock W d) (C : Fin d.fillingCount → GL (Fin 2) ℤ)
+    (Θ : ∀ m : Fin d.fillingCount, (discSet.{u} × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
+      B.presentation.cutCarrier.model⟯ B.presentation.components.piece (B.piece (some m)))
+    (ε : ℝ) (hε : 0 < ε)
+    (Γ : Fin d.fillingCount →
+      PartialDiffeomorph PlaneCircleModel W.model (ℂ × Circle) W.Carrier ∞)
+    (hsource : ∀ m, (Γ m).source = {y : ℂ × Circle | ‖y.1‖ < 1 + ε})
+    (hmap : ∀ m, (Γ m : ℂ × Circle → W.Carrier) = B.chartTubeMap m (C m) (Θ m))
+    (w : W.Carrier) (hw : w ∈ W.interior) :
+    w ∈ B.product.chartProductRegion ∨ ∃ m, w ∈ (Γ m).target := by
+  rcases B.chartCoreCover Θ w hw with hp | ⟨m, y, hy, he⟩
+  · exact Or.inl hp
+  · have hs : y ∈ (Γ m).source :=
+      (hsource m).symm ▸ (show ‖y.1‖ < 1 + ε from lt_of_le_of_lt hy (lt_add_of_pos_right 1 hε))
+    have heΓ : Γ m y = w := by
+      rw [congrFun (hmap m) y, chartTubeMap, ite_eq_left hy]
+      exact he
+    exact Or.inr ⟨m, heΓ ▸ (Γ m).map_source hs⟩
+
 theorem SeifertBlock.exists_charts_of_linear {W : CompactCarrier.{u}} {d : SeifertData}
     (B : SeifertBlock W d) (h : ∀ m, B.presentation.pairing.matching (B.seam m) =
       linearTorusDiffeomorph (torusUnit (B.presentation.pairing.matching (B.seam m)))) :
@@ -2133,51 +2210,15 @@ theorem SeifertBlock.exists_charts_of_linear {W : CompactCarrier.{u}} {d : Seife
   · intro m y hy
     exact (congrFun (hmap m) y).trans (ht m y hy).choose_spec
   · intro m
-    ext z
-    constructor
-    · rintro ⟨hz, hp⟩
-      rw [htarget m] at hz
-      obtain ⟨y, hy, he⟩ := hz
-      have hyε : ‖y.1‖ < 1 + ε := by
-        rw [hsource m] at hy
-        exact hy
-      have hy1 : 1 < ‖y.1‖ := by
-        by_contra hn
-        have hc : ‖y.1‖ ≤ 1 := le_of_not_gt hn
-        have hp' : z ∈ B.product.chartProductRegion := by
-          change z ∈ R.chartProductRegion at hp
-          rw [hR] at hp
-          exact hp
-        rw [← he, chartTubeMap, ite_eq_left hc] at hp'
-        exact B.chartCoreMap_not_mem_productRegion m (Θs m) y hp'
-      exact ⟨y, ⟨hy1, hyε⟩, (congrFun (hmap m) y).trans he⟩
-    · rintro ⟨y, hy, rfl⟩
-      refine ⟨(Γ m).map_source ((hsource m).symm ▸ hy.2), ?_⟩
-      have hp := B.chartTubeMap_positive_region m (C m) (Θs m) y hy.1 (hdepth m y hy.2)
-      change Γ m y ∈ R.chartProductRegion
-      rw [hR]
-      exact (congrFun (hmap m) y).symm ▸ hp
-  · intro m n hmn
-    rw [Set.disjoint_left]
-    intro z hzm hzn
-    rw [htarget m] at hzm
-    rw [htarget n] at hzn
-    obtain ⟨x, hx, hex⟩ := hzm
-    obtain ⟨y, hy, hey⟩ := hzn
-    exact B.chartTubeMap_cross m n hmn (C m) (C n) (Θs m) (Θs n) x y
-      (hdepth m x (by rw [hsource m] at hx; exact hx))
-      (hdepth n y (by rw [hsource n] at hy; exact hy)) (hex.trans hey.symm)
+    exact (congrArg (fun U : TopologicalSpace.Opens W.Carrier =>
+      (Γ m).target ∩ (U : Set W.Carrier)) hR).trans
+        (B.chartTubeMap_target_overlap m (C m) (Θs m) ε (Γ m)
+          (hsource m) (htarget m) (hmap m) (hdepth m))
+  · exact B.chartTubeMap_targets_disjoint C Θs ε Γ hsource htarget hdepth
   · intro w hw
-    rcases B.chartCoreCover Θs w hw with hp | ⟨m, y, hy, he⟩
-    · left
-      rw [hR]
-      exact hp
-    · right
-      have hs : y ∈ (Γ m).source := (hsource m).symm ▸ (show ‖y.1‖ < 1 + ε by linarith)
-      have heΓ : Γ m y = w := by
-        rw [congrFun (hmap m) y, chartTubeMap, ite_eq_left hy]
-        exact he
-      exact ⟨m, heΓ ▸ (Γ m).map_source hs⟩
+    rcases B.chartTubeMap_target_cover C Θs ε hε Γ hsource hmap w hw with hp | htube
+    · exact Or.inl (hR.symm ▸ hp)
+    · exact Or.inr htube
 
 theorem SeifertBlock.exists_charts {W : CompactCarrier.{u}} {d : SeifertData}
     (hT : TorusMappingClassLinear) (B : SeifertBlock W d) :

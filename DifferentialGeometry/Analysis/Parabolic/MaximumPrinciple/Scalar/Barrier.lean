@@ -1079,9 +1079,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
   let v : Real → M → Real :=
     strongBarrier rho epsilon alpha R kappa T
   let w : Real → M → Real := fun t x => u t x - v t x
-  have hepsilon : 0 < epsilon := by
-    dsimp [epsilon]
-    linarith
+  have hepsilon : 0 < epsilon := half_pos heta
   have hkappa_nonneg : 0 ≤ kappa := hkappa.le
   have hfrontier_mem : ∀ x ∈ frontier K, x ∈ K := by
     intro x hx
@@ -1103,7 +1101,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
     have hexpR : 0 < Real.exp (-alpha * R) := Real.exp_pos _
     have hdiff : Real.exp (-alpha * strongBarrierPhase rho kappa T t x) -
         Real.exp (-alpha * R) < 1 := by
-      linarith
+      linarith only [hexp_le, hexpR]
     change epsilon *
       (Real.exp (-alpha * strongBarrierPhase rho kappa T t x) -
         Real.exp (-alpha * R)) < epsilon
@@ -1117,17 +1115,16 @@ theorem scalar_hopf_boundary_point_of_defining_function
   have hw0 : ∀ x ∈ K, 0 ≤ w 0 x := by
     intro x hx
     have hphase0 : R ≤ strongBarrierPhase rho kappa T 0 x := by
-      unfold strongBarrierPhase
-      have hrho_lower := (hrange x hx).1
-      nlinarith
+      simpa only [strongBarrierPhase, zero_sub, neg_sq] using
+        hinit.trans (add_le_add (hrange x hx).1 le_rfl)
     have hexp_le : Real.exp
         (-alpha * strongBarrierPhase rho kappa T 0 x) ≤
-        Real.exp (-alpha * R) := Real.exp_le_exp.mpr (by nlinarith)
+        Real.exp (-alpha * R) := Real.exp_le_exp.mpr
+      (mul_le_mul_of_nonpos_left hphase0 (neg_nonpos.mpr halpha.le))
     have hv0 : v 0 x ≤ 0 := by
       exact mul_nonpos_of_nonneg_of_nonpos hepsilon.le
         (sub_nonpos.mpr hexp_le)
-    dsimp [w]
-    linarith [hu_nonneg 0 ⟨le_rfl, hT.le⟩ x hx]
+    exact sub_nonneg.mpr (hv0.trans (hu_nonneg 0 ⟨le_rfl, hT.le⟩ x hx))
   have hw_boundary : ∀ t ∈ Set.Icc 0 T, ∀ x ∈ frontier K,
       0 ≤ w t x := by
     intro t ht x hx
@@ -1135,8 +1132,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
     rcases hfrontier x hx with hinner | houter
     · have hv_lt := hv_lt_epsilon t ht x hxK
       have hu_eta := hu_inner t ht x hx hinner
-      dsimp [w, epsilon] at hv_lt ⊢
-      linarith
+      exact sub_nonneg.mpr (hv_lt.le.trans ((half_le_self heta.le).trans hu_eta))
     · have hphase : R ≤ strongBarrierPhase rho kappa T t x := by
         unfold strongBarrierPhase
         rw [houter]
@@ -1144,12 +1140,12 @@ theorem scalar_hopf_boundary_point_of_defining_function
           (mul_nonneg hkappa_nonneg (sq_nonneg _))
       have hexp_le : Real.exp
           (-alpha * strongBarrierPhase rho kappa T t x) ≤
-          Real.exp (-alpha * R) := Real.exp_le_exp.mpr (by nlinarith)
+          Real.exp (-alpha * R) := Real.exp_le_exp.mpr
+        (mul_le_mul_of_nonpos_left hphase (neg_nonpos.mpr halpha.le))
       have hv_nonpos : v t x ≤ 0 := by
         exact mul_nonpos_of_nonneg_of_nonpos hepsilon.le
           (sub_nonpos.mpr hexp_le)
-      dsimp [w]
-      linarith [hu_nonneg t ht x hxK]
+      exact sub_nonneg.mpr (hv_nonpos.trans (hu_nonneg t ht x hxK))
   have hv_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       DifferentiableWithinAt Real (fun s => v s x) (Set.Icc 0 T) t := by
     intro t ht htpos x
@@ -1204,7 +1200,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
         -(2 * kappa * (t - T) -
           heatOperatorWithDrift (I := I) G t (X t) rho x) ≤
           2 * kappa * T + B := by
-      nlinarith
+      nlinarith only [hheat, hkt]
     have hqmul : alpha * m ≤ alpha * (G.metric t).inner x
         (gradientFun (I := I) (G.metric t) rho x)
         (gradientFun (I := I) (G.metric t) rho x) :=
@@ -1223,18 +1219,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
           alpha ^ 2 * (G.metric t).inner x
             (gradientFun (I := I) (G.metric t) rho x)
             (gradientFun (I := I) (G.metric t) rho x) ≤ 0 := by
-      calc
-        -alpha * (2 * kappa * (t - T) -
-            heatOperatorWithDrift (I := I) G t (X t) rho x) -
-            alpha ^ 2 * (G.metric t).inner x
-              (gradientFun (I := I) (G.metric t) rho x)
-              (gradientFun (I := I) (G.metric t) rho x) =
-          alpha * (-(2 * kappa * (t - T) -
-            heatOperatorWithDrift (I := I) G t (X t) rho x)) -
-            alpha * (alpha * (G.metric t).inner x
-              (gradientFun (I := I) (G.metric t) rho x)
-              (gradientFun (I := I) (G.metric t) rho x)) := by ring
-        _ ≤ 0 := sub_nonpos.mpr hmul
+      simpa only [mul_neg, neg_mul, pow_two, mul_assoc] using sub_nonpos.mpr hmul
     have hPv_nonpos :
         parabolicOperatorWithDrift (I := I) G T X v t x ≤ 0 := by
       change parabolicOperatorWithDrift (I := I) G T X
@@ -1248,10 +1233,11 @@ theorem scalar_hopf_boundary_point_of_defining_function
       (hu_grad t ht htpos x) (hv_grad t ht htpos x)
     change parabolicOperatorWithDrift (I := I) G T X w t x = _ at hsub
     rw [hsub]
-    linarith [hu_super t ht htpos x hx]
+    exact sub_nonneg.mpr (hPv_nonpos.trans (hu_super t ht htpos x hx))
   have heq : u T p = v T p := by
     rw [hu_zero]
-    simp [v, strongBarrier, strongBarrierPhase, hp_outer]
+    simp only [v, strongBarrier, strongBarrierPhase, hp_outer, sub_self,
+      pow_two, mul_zero, add_zero]
   let du : Real := -(G.metric T).inner p
     (gradientFun (I := I) (G.metric T) (u T) p)
     (gradientFun (I := I) (G.metric T) rho p)
@@ -1259,16 +1245,14 @@ theorem scalar_hopf_boundary_point_of_defining_function
     (gradientFun (I := I) (G.metric T) rho p)
     (gradientFun (I := I) (G.metric T) rho p)
   have hu_deriv : HasDerivAt (fun s => u T (gamma s)) du 0 := by
-    simpa [du] using hasDerivAt_comp_neg_gradient (I := I)
+    exact hasDerivAt_comp_neg_gradient (I := I)
       (G.metric T) (u T) rho p gamma hgamma0
       (hu_mdiff T ⟨hT.le, le_rfl⟩ hT p) hgamma_mdiff hgamma_velocity
   have hrho_deriv : HasDerivAt (fun s => rho (gamma s)) drho 0 := by
-    simpa [drho] using hasDerivAt_comp_neg_gradient (I := I)
+    exact hasDerivAt_comp_neg_gradient (I := I)
       (G.metric T) rho rho p gamma hgamma0
       (hrho.mdifferentiable (by simp) p) hgamma_mdiff hgamma_velocity
-  have hdrho : drho < 0 := by
-    dsimp [drho]
-    linarith
+  have hdrho : drho < 0 := neg_lt_zero.mpr hgrad_boundary
   let dv : Real := epsilon *
     (Real.exp (-alpha * R) * (-alpha * drho))
   have harg : HasDerivAt (fun s => -alpha * rho (gamma s))
@@ -1282,7 +1266,8 @@ theorem scalar_hopf_boundary_point_of_defining_function
     rw [harg0] at hraw
     exact hraw
   have hv_deriv : HasDerivAt (fun s => v T (gamma s)) dv 0 := by
-    simpa [v, dv, strongBarrier, strongBarrierPhase] using
+    simpa only [v, dv, strongBarrier, strongBarrierPhase, sub_self, pow_two,
+      mul_zero, add_zero] using
       (hexp.sub_const (Real.exp (-alpha * R))).const_mul epsilon
   have hdv : 0 < dv := by
     dsimp [dv]
@@ -1295,8 +1280,7 @@ theorem scalar_hopf_boundary_point_of_defining_function
       (G.metric T).inner p
         (gradientFun (I := I) (G.metric T) (u T) p)
         (gradientFun (I := I) (G.metric T) rho p) < 0 := by
-    dsimp [du] at hdu
-    linarith
+    exact neg_pos.mp hdu
   exact inner_levelSetOutwardNormal_neg
     (I := I) (G.metric T) rho (u T) p hgrad_boundary hgradient
 

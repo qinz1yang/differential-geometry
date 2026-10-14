@@ -1998,6 +1998,84 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
       _ = Z := rfl
   exact pow_le_pow_left₀ (add_nonneg hx0 hy0) hlin 2
 
+private theorem ricciConnectionDerivativeTerm_fourthOrder_scalar_bound
+    (Sm Sg Sd Su Bd Be Bed Cj R A A4 D2 D3 Ap : ℝ)
+    (hSm : 0 ≤ Sm) (hSg : 0 ≤ Sg) (hSd : 0 ≤ Sd) (hSu : 0 ≤ Su)
+    (hBd : 0 ≤ Bd) (hBe : 0 ≤ Be) (hBed : 0 ≤ Bed)
+    (hCj : 0 ≤ Cj) (hR : 0 ≤ R) (hA : 0 ≤ A) (hA4 : 0 ≤ A4)
+    (hD2 : 0 ≤ D2) (hD3 : 0 ≤ D3)
+    (hApSq : Ap ^ 2 = Cj * (R * A4)) :
+    2 * (Sm * (Sg * Bd * Ap * (2 + Ap) * D3 +
+          Sg * Sd * (1 + Ap) * D3) * Be +
+        Sm * (Su * (1 + Ap) * Ap) * Bed * D3) ≤
+      (4 * Sm * (Sg * (Bd + Sd) * Be + Su * Bed)) *
+          (1 + A) * (D3 + D2) +
+        ((4 * Sm * (Sg * (Bd + Sd) * Be + Su * Bed)) * Cj * R) * A4 * D3 := by
+  let X : ℝ := Cj * (R * A4)
+  let K : ℝ := 4 * Sm * (Sg * (Bd + Sd) * Be + Su * Bed)
+  let L : ℝ := Sg * Bd * Be
+  let Q : ℝ := Sg * Sd * Be
+  let W : ℝ := Su * Bed
+  have hX : 0 ≤ X := mul_nonneg hCj (mul_nonneg hR hA4)
+  have hL : 0 ≤ L := mul_nonneg (mul_nonneg hSg hBd) hBe
+  have hQ : 0 ≤ Q := mul_nonneg (mul_nonneg hSg hSd) hBe
+  have hW : 0 ≤ W := mul_nonneg hSu hBed
+  have hK : 0 ≤ K :=
+    mul_nonneg (mul_nonneg (by norm_num) hSm)
+      (add_nonneg
+        (mul_nonneg (mul_nonneg hSg (add_nonneg hBd hSd)) hBe)
+        (mul_nonneg hSu hBed))
+  change Ap ^ 2 = X at hApSq
+  have hApLe : Ap ≤ (1 + X) / 2 := by
+    rw [← hApSq]
+    nlinarith only [sq_nonneg (Ap - 1)]
+  have hfac1 : Ap * (2 + Ap) ≤ 2 * (1 + X) := by
+    rw [show Ap * (2 + Ap) = 2 * Ap + X by rw [← hApSq]; ring]
+    linarith only [hApLe]
+  have hfac2 : 1 + Ap ≤ 2 * (1 + X) := by
+    linarith only [hApLe, hX]
+  have hfac3 : (1 + Ap) * Ap ≤ 2 * (1 + X) := by
+    rw [show (1 + Ap) * Ap = Ap + X by rw [← hApSq]; ring]
+    linarith only [hApLe, hX]
+  have hweighted :
+      L * (Ap * (2 + Ap)) + Q * (1 + Ap) + W * ((1 + Ap) * Ap) ≤
+        2 * (L + Q + W) * (1 + X) := by
+    calc
+      _ ≤ L * (2 * (1 + X)) + Q * (2 * (1 + X)) + W * (2 * (1 + X)) :=
+        add_le_add
+          (add_le_add
+            (mul_le_mul_of_nonneg_left hfac1 hL)
+            (mul_le_mul_of_nonneg_left hfac2 hQ))
+          (mul_le_mul_of_nonneg_left hfac3 hW)
+      _ = 2 * (L + Q + W) * (1 + X) := by ring
+  have hlo : K * D3 ≤ K * (1 + A) * (D3 + D2) := by
+    have hs : D3 ≤ (1 + A) * (D3 + D2) := by
+      calc
+        D3 ≤ D3 + D2 := le_add_of_nonneg_right hD2
+        _ ≤ (1 + A) * (D3 + D2) := by
+          calc
+            D3 + D2 = 1 * (D3 + D2) := (one_mul _).symm
+            _ ≤ (1 + A) * (D3 + D2) :=
+              mul_le_mul_of_nonneg_right
+                (le_add_of_nonneg_right hA) (add_nonneg hD3 hD2)
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hs hK
+  calc
+    2 * (Sm * (Sg * Bd * Ap * (2 + Ap) * D3 +
+          Sg * Sd * (1 + Ap) * D3) * Be +
+        Sm * (Su * (1 + Ap) * Ap) * Bed * D3) =
+        2 * Sm *
+          (L * (Ap * (2 + Ap)) + Q * (1 + Ap) + W * ((1 + Ap) * Ap)) * D3 := by
+      dsimp only [L, Q, W]
+      ring
+    _ ≤ 2 * Sm * (2 * (L + Q + W) * (1 + X)) * D3 :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hweighted (mul_nonneg (by norm_num) hSm)) hD3
+    _ = K * D3 + (K * Cj * R) * A4 * D3 := by
+      dsimp only [K, L, Q, W, X]
+      ring
+    _ ≤ K * (1 + A) * (D3 + D2) + (K * Cj * R) * A4 * D3 :=
+      add_le_add hlo le_rfl
+
 private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -2194,7 +2272,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
         GT - GU := by
     simp only [GT, GU]
     rw [operatorFieldComposition_sub_left, covGrad_sub, operatorFieldComposition_sub_right]
-    module
+    exact sub_add_sub_cancel _ _ _
   have hGterm1 :
       covariantJetNormSq (I := I) (M := M) g 2
           (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
@@ -2227,7 +2305,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
   have hySq :
       2 * (Cg * (Sd * (1 + Ap)) ^ 2 * D3 ^ 2) = y ^ 2 := by
     simp only [y, mul_pow, hSgSq, hSdSq]
-    ring
+    ac_rfl
   have hGdiff :
       covariantJetNormSq (I := I) (M := M) g 2 (GT - GU) ≤ (x + y) ^ 2 := by
     rw [← hGcomb]
@@ -2245,7 +2323,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
           2 * (Cg * (Bd R * (2 + Ap) * D3) ^ 2 * Ap ^ 2 +
             Cg * (Sd * (1 + Ap)) ^ 2 * D3 ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hGterm1 hGterm2) (by norm_num)
-      _ = x ^ 2 + y ^ 2 := by rw [← hxSq, ← hySq]; ring
+      _ = x ^ 2 + y ^ 2 := by rw [mul_add, hxSq, hySq]
       _ ≤ (x + y) ^ 2 := sq_add_sq_le_sq_add_of_nonneg hx0 hy0
   have hGU :
       covariantJetNormSq (I := I) (M := M) g 2 GU ≤ z ^ 2 := by
@@ -2266,7 +2344,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
           (mul_nonneg hCg (sq_nonneg _))
       _ = z ^ 2 := by
         simp only [z, mul_pow, hSdSq, hSuSq]
-        ring
+        ac_rfl
   let ET : SmoothCcTensor g 2 2 :=
     slotInsertEndoCc (I := I) (M := M) g 1
       (metricComparisonEndomorphismField (I := I) (M := M) g gT)
@@ -2320,7 +2398,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
                 (I := I) (M := M) g g GU σ) (ET - EU) := by
       rw [hfT, hfU, kernelContractionMonomialField_sub]
       rw [operatorFieldComposition_sub_left, operatorFieldComposition_sub_right]
-      module
+      exact (sub_add_sub_cancel _ _ _).symm
     have hrDiff :
         covariantJetNormSq (I := I) (M := M) g 2
             (decompositionKernelContractionMonomialField
@@ -2360,7 +2438,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
     have huSq :
         2 * (Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2) = u ^ 2 := by
       simp only [u, mul_pow, hSmSq]
-      ring
+      ac_rfl
     have hvSq :
         2 * (Ca * (Kr * z ^ 2) * (Bed R * D3) ^ 2) = v ^ 2 := by
       simp only [v, mul_pow, hSmSq]
@@ -2379,7 +2457,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
           2 * (Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2 +
             Ca * (Kr * z ^ 2) * (Bed R * D3) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hterm1 hterm2) (by norm_num)
-      _ = u ^ 2 + v ^ 2 := by rw [← huSq, ← hvSq]; ring
+      _ = u ^ 2 + v ^ 2 := by rw [mul_add, huSq, hvSq]
       _ ≤ (u + v) ^ 2 := sq_add_sq_le_sq_add_of_nonneg hu0 hv0
   have hDAT :
       RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T =
@@ -2407,7 +2485,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
             RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeContractionMonomial (I := I) (M := M) g gU GU
               RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap) := by
     rw [hDAT, hDAU]
-    abel
+    exact sub_sub_sub_comm _ _ _ _
   have hDAraw :
       covariantJetNormSq (I := I) (M := M) g 2
           (RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gT T -
@@ -2431,139 +2509,13 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
           2 * ((u + v) ^ 2 + (u + v) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hpa hpb) (by norm_num)
       _ = (2 * (u + v)) ^ 2 := by ring
-  have hApLe : Ap ≤ (1 + X) / 2 := by
-    rw [← hApSq]
-    nlinarith only [sq_nonneg (Ap - 1)]
-  have hfac1 : Ap * (2 + Ap) ≤ 2 * (1 + X) := by
-    rw [show Ap * (2 + Ap) = 2 * Ap + X by rw [← hApSq]; ring]
-    linarith only [hApLe]
-  have hfac2 : 1 + Ap ≤ 2 * (1 + X) := by
-    linarith only [hApLe, hX]
-  have hfac3 : (1 + Ap) * Ap ≤ 2 * (1 + X) := by
-    rw [show (1 + Ap) * Ap = Ap + X by rw [← hApSq]; ring]
-    linarith only [hApLe, hX]
-  have hxlin :
-      x ≤ 2 * Sg * Bd R * (1 + X) * D3 := by
-    calc
-      x = Sg * Bd R * (Ap * (2 + Ap)) * D3 := by
-        simp only [x]
-        ring
-      _ ≤ Sg * Bd R * (2 * (1 + X)) * D3 := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left hfac1
-            (mul_nonneg hSg (hBd R hR))) hD3
-      _ = 2 * Sg * Bd R * (1 + X) * D3 := by ring
-  have hylin :
-      y ≤ 2 * Sg * Sd * (1 + X) * D3 := by
-    calc
-      y ≤ Sg * Sd * (2 * (1 + X)) * D3 := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left hfac2
-            (mul_nonneg hSg hSd)) hD3
-      _ = 2 * Sg * Sd * (1 + X) * D3 := by ring
-  have hzlin :
-      z ≤ 2 * Su * (1 + X) := by
-    calc
-      z = Su * ((1 + Ap) * Ap) := by
-        simp only [z]
-        ring
-      _ ≤ Su * (2 * (1 + X)) :=
-        mul_le_mul_of_nonneg_left hfac3 hSu
-      _ = 2 * Su * (1 + X) := by ring
-  have hxy :
-      x + y ≤
-        2 * Sg * (Bd R + Sd) * (1 + X) * D3 := by
-    calc
-      x + y ≤
-          2 * Sg * Bd R * (1 + X) * D3 +
-            2 * Sg * Sd * (1 + X) * D3 :=
-        add_le_add hxlin hylin
-      _ = 2 * Sg * (Bd R + Sd) * (1 + X) * D3 := by ring
-  have huLin :
-      u ≤
-        2 * Sm * (Sg * (Bd R + Sd) * Be R) *
-          (1 + X) * D3 := by
-    calc
-      u ≤ Sm *
-          (2 * Sg * (Bd R + Sd) * (1 + X) * D3) * Be R := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left hxy hSm) (hBe R hR)
-      _ =
-          2 * Sm * (Sg * (Bd R + Sd) * Be R) *
-            (1 + X) * D3 := by ring
-  have hvLin :
-      v ≤
-        2 * Sm * (Su * Bed R) * (1 + X) * D3 := by
-    calc
-      v ≤ Sm * (2 * Su * (1 + X)) * Bed R * D3 := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left hzlin hSm)
-            (hBed R hR)) hD3
-      _ = 2 * Sm * (Su * Bed R) * (1 + X) * D3 := by ring
-  have huv :
-      u + v ≤
-        2 * Sm *
-          (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-          (1 + X) * D3 := by
-    calc
-      u + v ≤
-          2 * Sm * (Sg * (Bd R + Sd) * Be R) *
-              (1 + X) * D3 +
-            2 * Sm * (Su * Bed R) * (1 + X) * D3 :=
-        add_le_add huLin hvLin
-      _ =
-          2 * Sm *
-            (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-            (1 + X) * D3 := by ring
   let Z : ℝ :=
     B0 R * (1 + A) * (D3 + D2) + B1 R * A4 * D3
-  have hZ : 0 ≤ Z := by
-    exact add_nonneg
-      (mul_nonneg
-        (mul_nonneg (hK R hR) (add_nonneg zero_le_one hA))
-        (add_nonneg hD3 hD2))
-      (mul_nonneg
-        (mul_nonneg
-          (mul_nonneg (mul_nonneg (hK R hR) hCj) hR) hA4)
-        hD3)
-  have hlo :
-      K R * D3 ≤ K R * (1 + A) * (D3 + D2) := by
-    have hs : D3 ≤ (1 + A) * (D3 + D2) := by
-      calc
-        D3 ≤ D3 + D2 := le_add_of_nonneg_right hD2
-        _ ≤ (1 + A) * (D3 + D2) := by
-          calc
-            D3 + D2 = 1 * (D3 + D2) := (one_mul _).symm
-            _ ≤ (1 + A) * (D3 + D2) :=
-              mul_le_mul_of_nonneg_right
-                (le_add_of_nonneg_right hA) (add_nonneg hD3 hD2)
-    simpa only [mul_assoc] using
-      mul_le_mul_of_nonneg_left hs (hK R hR)
-  have hscale : 2 * (u + v) ≤ Z := by
-    calc
-      2 * (u + v) ≤
-          4 * Sm *
-            (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-            (1 + X) * D3 :=
-        calc
-          2 * (u + v) ≤
-              2 * (2 * Sm *
-                (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-                (1 + X) * D3) :=
-            mul_le_mul_of_nonneg_left huv (by norm_num : (0 : ℝ) ≤ 2)
-          _ =
-              4 * Sm *
-                (Sg * (Bd R + Sd) * Be R + Su * Bed R) *
-                (1 + X) * D3 := by ring
-      _ = K R * D3 + (K R * Cj * R) * A4 * D3 := by
-        simp only [K, X]
-        ring
-      _ ≤ K R * (1 + A) * (D3 + D2) +
-            (K R * Cj * R) * A4 * D3 :=
-        add_le_add hlo
-          (le_refl ((K R * Cj * R) * A4 * D3))
-      _ = Z := by rfl
+  have hscale : 2 * (u + v) ≤ Z :=
+    ricciConnectionDerivativeTerm_fourthOrder_scalar_bound
+      Sm Sg Sd Su (Bd R) (Be R) (Bed R) Cj R A A4 D2 D3 Ap
+      hSm hSg hSd hSu (hBd R hR) (hBe R hR) (hBed R hR)
+      hCj hR hA hA4 hD2 hD3 hApSq
   exact hDAraw.trans
     (pow_le_pow_left₀
       (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (add_nonneg hu0 hv0))

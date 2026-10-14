@@ -114,21 +114,23 @@ theorem lfr49_finite_model_ball_type_all_scales
               Ψ.source = Metric.ball (p (k j)) (ρ' * R) ∧ Ψ.target = univ := by
   have instNZ_LFR49FIN : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
+  obtain ⟨m, rfl⟩ : ∃ m, K = m + 10 := ⟨K - 10, by omega⟩
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
       hcov, hsecG⟩ :=
-    exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bounds 3 K
+    exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bounds 3 (m + 10)
       (by norm_num) (by omega) hr hv A g hmetric p hvol hcurv hη hL hsec
   obtain ⟨C, mC, o, ⟨Hc⟩, -, -, -, hcone⟩ :=
-    exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
+    exists_finite_cone_package_of_limit (by omega : 3 ≤ m + 10) G hRiem hsecG q
   obtain ⟨Hb, hHb, hsecM⟩ := exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
   -- item (3), both branches
   have h3 : ∃ (Ns : Type) (tNs : TopologicalSpace Ns) (cNs : ChartedSpace E3 Ns)
       (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N), ∃ R₃ : ℝ, ∀ R : ℝ, R₃ ≤ R →
       ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) Ns ∞,
         Ψ.source = Metric.ball (p (φ i)) (ρ * R) ∧ Ψ.target = univ := by
+    clear hK hr hv A hvol hcurv hη hL hsec η L r v hφ hcov
     by_cases hc : CompactSpace N
     · obtain ⟨R₃, -, h3⟩ := exists_scale_eventually_compact_model_type_of_finite_limit
-        (X := fun i => X (φ i)) (by omega : 1 ≤ K) (fun i => g (φ i)) (fun i => hmetric (φ i))
+        (X := fun i => X (φ i)) (by omega : 1 ≤ m + 10) (fun i => g (φ i)) (fun i => hmetric (φ i))
         (fun i => p (φ i)) G q j hpt hexh hconv hdist
       exact ⟨N, inferInstance, cN, hMN, Homeomorph.refl N, R₃, h3⟩
     · have hnc : NoncompactSpace N := not_compactSpace_iff.mp hc
@@ -139,7 +141,6 @@ theorem lfr49_finite_model_ball_type_all_scales
         intro z u
         rw [← ofReal_norm, norm_eq_sqrt_real_inner]
         rfl
-      obtain ⟨m, rfl⟩ : ∃ m, K = m + 10 := ⟨K - 10, by omega⟩
       have hr8 : (3 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) := by exact_mod_cast (show 3 ≤ m + 8 by omega)
       let G8 : ContMDiffRiemannianMetric I3 ((((m + 8 : ℕ) : ℕ∞) : ℕ∞ω) + 1) E3
           (TangentSpace I3 : N → Type _) := G
@@ -152,11 +153,14 @@ theorem lfr49_finite_model_ball_type_all_scales
           (fun i => g (φ i)) (fun i => hmetric (φ i)) (fun i => p (φ i)) G q j hpt hexh hconv
           hdist
       -- (c)
-      obtain ⟨S, ε₀, ψ, EB, i1, i2, i3, B, i4, i5, i6, i7, F, i8, i9, i10, V, i11, i12, i13, i14,
-          i15, i16, i17, b, ι, hdimP, hSc, hSne, hout, hε₀, hψs, hψ, hψexp, hdS, hbinj, hbS,
-          hbinv, hι, hιb, hιlin, hιnorm, hιν, hιonto⟩ :=
+      obtain ⟨S, ε₀, ψ, EB, i1, i2, i3, soulData⟩ :=
         exists_finite_soul_tube_bundle_data_dim_three (finrank_euclideanSpace_fin) hr8 G8 hGnorm8
           hsec8
+      obtain ⟨B, i4, i5, i6, i7, bundleData⟩ := soulData
+      obtain ⟨F, i8, i9, i10, vectorData⟩ := bundleData
+      obtain ⟨V, i11, i12, i13, i14, i15, i16, i17, b, ι, properties⟩ := vectorData
+      obtain ⟨hdimP, hSc, hSne, hout, hε₀, hψs, hψ, hψexp, hdS, hbinj, hbS, hbinv,
+          hι, hιb, hιlin, hιnorm, hιν, hιonto⟩ := properties
       -- LFR46 (tube form) + LFR47 flow + T5
       obtain ⟨X0, ℓ, A₂, eN, hℓ, -, hXB, hmargin, -, W, hW, hWX, -, hdu, -, -, -, -⟩ :=
         lfr49_noncompact_carrier_data G8 hr8 hGnorm8 hsec8 hSc hSne hout hε₀ ψ hψs hψ hψexp hdS b

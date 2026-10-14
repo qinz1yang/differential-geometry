@@ -3622,11 +3622,10 @@ theorem exists_small_vertexMap_transverse_off_fixed {F : Type*} [NormedAddCommGr
         ((affineIndependent_image_iff _ φ).mp (hold s).1).2
       have hScard : ∀ s, (S s).card ≤ Module.finrank ℝ F := by
         intro s
-        have h₁ := Finset.card_image_le (s := s.val.erase v) (f := φ)
-        have h₂ := hcard s.val s.property.1
-        have h₃ := Finset.card_erase_of_mem s.property.2.1
-        dsimp [S]
-        omega
+        calc
+          (S s).card ≤ (s.val.erase v).card := Finset.card_image_le
+          _ = s.val.card - 1 := Finset.card_erase_of_mem s.property.2.1
+          _ ≤ Module.finrank ℝ F := Nat.sub_le_iff_le_add.mpr (hcard s.val s.property.1)
       obtain ⟨p, hp, hpS, hptrans⟩ :=
         exists_small_point_affineIndependent_insert_transverse_or_inter_eq
         S (fun t : L.faces => t.val) hS hScard (φ₀ v) hε

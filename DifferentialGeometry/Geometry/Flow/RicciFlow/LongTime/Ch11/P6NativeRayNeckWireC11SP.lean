@@ -382,13 +382,17 @@ theorem hPlN'_of_PlSegSlices_C11SP
   refine ⟨ε₀, hε₀, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hcore hε hC1 hC2 A hA idx H t s hs
     p x r htime hsmall hvol hx htlim hblowx hnr hrnr hrt
-  obtain ⟨rho, hrho, Pl, ray, hten, A', hA', Hbase, hHbase, hfit, idx', t', p', anchor, r', hr',
-    ht', htime', hsmall', hvol', hanchor', Q, hQ, hQdef, f, hf, Phi, M, hcan, hnr', ⟨sl, hsl⟩,
-    hseg⟩ := h S F q hTower hdiag hacc hrad hord hcore hε hC1 hC2 A hA idx t s hs p x r htime
-    hsmall hvol hx htlim hblowx hnr hrnr hrt
-  exact ⟨rho, hrho, Pl, ray, hten, A', hA', Hbase, hHbase, hfit, idx', t', p', anchor, r', hr',
-    ht', htime', hsmall', hvol', hanchor', Q, hQ, hQdef, f, hf, Phi, M, hcan, hnr',
-    ⟨sl, hsl, sliceTowerTraceAt_seq_C11SP F idx' t' sl hsl⟩, hseg⟩
+  rcases h S F q hTower hdiag hacc hrad hord hcore hε hC1 hC2 A hA idx t s hs p x r htime
+    hsmall hvol hx htlim hblowx hnr hrnr hrt with ⟨rho, hrho, Pl, ray, hten, hdata⟩
+  refine ⟨rho, hrho, Pl, ray, hten, ?_⟩
+  rcases hdata with ⟨A', hA', Hbase, hHbase, hfit, idx', hdata⟩
+  refine ⟨A', hA', Hbase, hHbase, hfit, idx', ?_⟩
+  rcases hdata with ⟨t', p', anchor, r', hr', ht', htime', hsmall', hvol', hanchor', hdata⟩
+  refine ⟨t', p', anchor, r', hr', ht', htime', hsmall', hvol', hanchor', ?_⟩
+  rcases hdata with ⟨Q, hQ, hQdef, f, hf, Phi, M, hcan, hnr', hsl, hseg⟩
+  refine ⟨Q, hQ, hQdef, f, hf, Phi, M, hcan, hnr', ?_, hseg⟩
+  rcases hsl with ⟨sl, hsl⟩
+  exact ⟨sl, hsl, sliceTowerTraceAt_seq_C11SP F idx' t' sl hsl⟩
 
 /-- consumer：去桥的 `hPlSeg` ⇒ `hnzero`（经 NATIVE-NJ G4 `native_hnzero_of_PlData_C11SP`）。 -/
 theorem native_hnzero_of_PlSegSlices_C11SP

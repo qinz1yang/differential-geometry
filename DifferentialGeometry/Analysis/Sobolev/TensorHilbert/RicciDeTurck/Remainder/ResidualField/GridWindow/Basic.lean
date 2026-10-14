@@ -270,6 +270,176 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroBackgroundRCommCoeff
         ring
 
 
+private lemma sharpGradKoszul_double_pair_bound
+    {a1 a2 a3 a4 b1 b2 b3 b4 z12 z34 : ℝ}
+    (h1 : a1 ≤ b1) (h2 : a2 ≤ b2) (h3 : a3 ≤ b3) (h4 : a4 ≤ b4)
+    (h12 : z12 ≤ 2 * a1 + 2 * a2) (h34 : z34 ≤ 2 * a3 + 2 * a4) :
+    2 * z12 + 2 * z34 ≤
+      2 * (2 * b1 + 2 * b2) + 2 * (2 * b3 + 2 * b4) := by
+  have htwo : (0 : ℝ) ≤ 2 := by norm_num
+  exact add_le_add
+    (mul_le_mul_of_nonneg_left
+      (le_trans h12 (add_le_add
+        (mul_le_mul_of_nonneg_left h1 htwo) (mul_le_mul_of_nonneg_left h2 htwo))) htwo)
+    (mul_le_mul_of_nonneg_left
+      (le_trans h34 (add_le_add
+        (mul_le_mul_of_nonneg_left h3 htwo) (mul_le_mul_of_nonneg_left h4 htwo))) htwo)
+
+
+private lemma sharpGradKoszul_grid_convolution_bound
+    (i : ℕ) (b c1 c2 p q : ℕ → ℝ)
+    (hb : ∀ l, 0 ≤ b l) (hc1 : ∀ u, 0 ≤ c1 u) (hc2 : ∀ w, 0 ≤ c2 w)
+    (hp : ∀ u, u ≤ i →
+      p u ≤ c1 u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1))
+    (hq : ∀ w, w ≤ i →
+      q w ≤ c2 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))
+    (hq_nn : ∀ w, 0 ≤ q w) :
+    (∑ u ∈ Finset.range (i + 1), p u * ∑ w ∈ Finset.range (i + 1 - u), q w) ≤
+      (∑ u ∈ Finset.range (i + 1), c1 u *
+        ∑ w ∈ Finset.range (i + 1 - u),
+          c2 w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
+        Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by
+  classical
+  have hsum : (∑ u ∈ Finset.range (i + 1),
+      p u * ∑ w ∈ Finset.range (i + 1 - u), q w) ≤
+      ∑ u ∈ Finset.range (i + 1),
+        (c1 u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1)) *
+          ∑ w ∈ Finset.range (i + 1 - u),
+            c2 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) := by
+    refine Finset.sum_le_sum fun u hu => ?_
+    rw [Finset.mem_range] at hu
+    refine mul_le_mul (hp u (by omega)) (Finset.sum_le_sum fun w hw => ?_)
+      (Finset.sum_nonneg fun w _ => hq_nn w)
+      (mul_nonneg (hc1 u) (Combinatorics.boundedFactorGridWindow_nonneg b hb _ _))
+    rw [Finset.mem_range] at hw
+    exact hq w (by omega)
+  refine le_trans hsum ?_
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum fun u hu => ?_
+  rw [Finset.mul_sum, Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_le_sum fun w hw => ?_
+  rw [Finset.mem_range] at hu hw
+  calc c1 u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
+        (c2 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))
+      = (c1 u * c2 w) *
+          (Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
+            Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) := by ring
+    _ ≤ (c1 u * c2 w) *
+          (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
+            Combinatorics.boundedFactorGridWindow b (i + 1) ((u + 1) + (w + 3) - 1)) := by
+        refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hc1 u) (hc2 w))
+        exact Combinatorics.boundedFactorGridWindow_mul_le b hb (i + 1) (u + 1)
+          (w + 3) (by omega) (by omega)
+    _ ≤ (c1 u * c2 w) *
+          (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
+            Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3)) := by
+        refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hc1 u) (hc2 w))
+        refine mul_le_mul_of_nonneg_left ?_ (Combinatorics.windowPairCellCount_nonneg _ _)
+        exact Combinatorics.boundedFactorGridWindow_mono b hb (le_refl _) (by omega)
+    _ = c1 u * (c2 w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
+          Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
+
+
+private lemma sharpGradKoszul_four_weight_norm_bound
+    (g₀ : SmoothRiemannianMetric I M) (w : ℕ) (x : M)
+    (Q1 Q2 Q3 Q4 : SmoothCcTensor g₀ 0 4) (c1 c2 c3 c4 W : ℝ)
+    (hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+      ((iteratedCovGrad (I := I) g₀ 0 4 w Q1).toSection x) ≤ c1 * W)
+    (hA2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+      ((iteratedCovGrad (I := I) g₀ 0 4 w Q2).toSection x) ≤ c2 * W)
+    (hA3 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+      ((iteratedCovGrad (I := I) g₀ 0 4 w Q3).toSection x) ≤ c3 * W)
+    (hA4 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+      ((iteratedCovGrad (I := I) g₀ 0 4 w Q4).toSection x) ≤ c4 * W)
+    : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
+        ((iteratedCovGrad (I := I) g₀ 2 6 w
+          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
+              ((Q1 + Q2) - (Q3 + Q4))))).toSection x) ≤
+      (Module.finrank ℝ E : ℝ) ^ 2 * (4 * c1 + 4 * c2 + 4 * c3 + 4 * c4) * W := by
+  classical
+  set fr : ℝ := (Module.finrank ℝ E : ℝ)
+  have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
+  rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 2 6
+    ricciContractionRemainderSlotPerm _ w x]
+  rw [show slotExtendIter (I := I) (M := M) g₀ 0 4 2
+      ((Q1 + Q2) - (Q3 + Q4)) =
+      slotExtend (I := I) (M := M) g₀ 1 5 (slotExtend (I := I) (M := M) g₀ 0 4
+        ((Q1 + Q2) - (Q3 + Q4))) from rfl]
+  refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 5
+    (slotExtend (I := I) (M := M) g₀ 0 4
+      ((Q1 + Q2) - (Q3 + Q4))) w x) ?_
+  refine le_trans (mul_le_mul_of_nonneg_left
+    (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 4
+      ((Q1 + Q2) - (Q3 + Q4)) w x) hfr_nn) ?_
+  have hsub : (iteratedCovGrad (I := I) g₀ 0 4 w
+      ((Q1 + Q2) - (Q3 + Q4))).toSection x =
+      (iteratedCovGrad (I := I) g₀ 0 4 w
+        (Q1 + Q2)).toSection x -
+      (iteratedCovGrad (I := I) g₀ 0 4 w
+        (Q3 + Q4)).toSection x := by
+    rw [iteratedCovGrad_sub (I := I) g₀ 0 4 w _ _, SmoothCcTensor.toSection_sub]
+    rfl
+  have h12 : (iteratedCovGrad (I := I) g₀ 0 4 w
+      (Q1 + Q2)).toSection x =
+      (iteratedCovGrad (I := I) g₀ 0 4 w
+        Q1).toSection x +
+      (iteratedCovGrad (I := I) g₀ 0 4 w
+        Q2).toSection x := by
+    rw [iteratedCovGrad_add (I := I) g₀ 0 4 w _ _, SmoothCcTensor.toSection_add]
+    rfl
+  have h34 : (iteratedCovGrad (I := I) g₀ 0 4 w
+      (Q3 + Q4)).toSection x =
+      (iteratedCovGrad (I := I) g₀ 0 4 w
+        Q3).toSection x +
+      (iteratedCovGrad (I := I) g₀ 0 4 w
+        Q4).toSection x := by
+    rw [iteratedCovGrad_add (I := I) g₀ 0 4 w _ _, SmoothCcTensor.toSection_add]
+    rfl
+  calc fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+        ((iteratedCovGrad (I := I) g₀ 0 4 w
+          ((Q1 + Q2) - (Q3 + Q4))).toSection x))
+      ≤ fr * (fr * (2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+          ((iteratedCovGrad (I := I) g₀ 0 4 w
+            (Q1 + Q2)).toSection x)
+        + 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+          ((iteratedCovGrad (I := I) g₀ 0 4 w
+            (Q3 + Q4)).toSection x))) := by
+        refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hfr_nn) hfr_nn
+        rw [hsub]
+        exact riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g₀ 0 (4 + w) x _ _
+    _ ≤ fr * (fr *
+        (2 * (2 * (c1 * W)
+            + 2 * (c2 * W))
+        + 2 * (2 * (c3 * W)
+            + 2 * (c4 * W)))) := by
+        refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hfr_nn) hfr_nn
+        have hx12 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+            ((iteratedCovGrad (I := I) g₀ 0 4 w
+              (Q1 + Q2)).toSection x) ≤
+            2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+              ((iteratedCovGrad (I := I) g₀ 0 4 w
+                Q1).toSection x)
+            + 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+              ((iteratedCovGrad (I := I) g₀ 0 4 w
+                Q2).toSection x) := by
+          rw [h12]
+          exact riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (4 + w) x _ _
+        have hx34 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+            ((iteratedCovGrad (I := I) g₀ 0 4 w
+              (Q3 + Q4)).toSection x) ≤
+            2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+              ((iteratedCovGrad (I := I) g₀ 0 4 w
+                Q3).toSection x)
+            + 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+              ((iteratedCovGrad (I := I) g₀ 0 4 w
+                Q4).toSection x) := by
+          rw [h34]
+          exact riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (4 + w) x _ _
+        exact sharpGradKoszul_double_pair_bound hA1 hA2 hA3 hA4 hx12 hx34
+    _ = fr ^ 2 * (4 * c1 + 4 * c2 + 4 * c3 + 4 * c4) * W := by ring
+
+
 theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_norm_sq_le_gridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -306,14 +476,14 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
   set CX : ℕ → ℝ := fun w =>
     fr ^ 2 * (4 * CW1 w + 4 * CW2 w + 4 * CW3 w + 4 * CW4 w) with hCX_def
-  have hCX_nn : ∀ w, 0 ≤ CX w := fun w => by
-    have h1 := hCW1_nn w
-    have h2 := hCW2_nn w
-    have h3 := hCW3_nn w
-    have h4 := hCW4_nn w
-    have h5 : (0 : ℝ) ≤ fr ^ 2 := by positivity
-    simp only [hCX_def]
-    nlinarith
+  have hCX_nn : ∀ w, 0 ≤ CX w := fun w =>
+    mul_nonneg (sq_nonneg fr)
+      (add_nonneg
+        (add_nonneg
+          (add_nonneg (mul_nonneg (by norm_num) (hCW1_nn w))
+            (mul_nonneg (by norm_num) (hCW2_nn w)))
+          (mul_nonneg (by norm_num) (hCW3_nn w)))
+        (mul_nonneg (by norm_num) (hCW4_nn w)))
   refine ⟨fun i => 4 * (diagonalGridGrowthFactor (E := E) i *
       ∑ u ∈ Finset.range (i + 1), CPT u *
         ∑ w ∈ Finset.range (i + 1 - u),
@@ -325,6 +495,23 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
             (Finset.sum_nonneg fun w _ => mul_nonneg (hCX_nn w)
               (Combinatorics.windowPairCellCount_nonneg _ _)))), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound i x
+  let Q1 : SmoothCcTensor g₀ 0 4 :=
+    koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P
+  let Q2 : SmoothCcTensor g₀ 0 4 :=
+    koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P
+  let Q3 : SmoothCcTensor g₀ 0 4 :=
+    koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P
+  let Q4 : SmoothCcTensor g₀ 0 4 :=
+    koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P
+  let T : SmoothCcTensor g₀ 6 2 :=
+    secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁
+  let X : SmoothCcTensor g₀ 2 6 :=
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
+      (slotExtendIter (I := I) (M := M) g₀ 0 4 2 ((Q1 + Q2) - (Q3 + Q4)))
+  let t : ℕ → ℝ := fun u => riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + u) x
+    ((iteratedCovGrad (I := I) g₀ 6 2 u T).toSection x)
+  let q : ℕ → ℝ := fun w => riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
+    ((iteratedCovGrad (I := I) g₀ 2 6 w X).toSection x)
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
   have hb_nn : ∀ l, 0 ≤ b l :=
@@ -333,284 +520,63 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
   rw [sharpGradKoszulResidualField_eq_decomposition (I := I) (M := M) g₀ g₁ P htie]
   have hsm : (iteratedCovGrad (I := I) g₀ 2 2 i
       ((2 : ℝ) •
-        ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-                  koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-                (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-                  koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)))))).toSection x =
+        ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 T X)).toSection x =
       (2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 i
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-                  koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-                (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-                  koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)))))).toSection x) := by
+        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 T X)).toSection x) := by
     rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (2 : ℝ) _,
       SmoothCcTensor.toSection_smul]
     rfl
   rw [hsm, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (2 : ℝ) _,
     show ((2 : ℝ)) ^ 2 = 4 from by norm_num]
   have hPT : ∀ u : ℕ, u ≤ i →
-      riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + u) x
-          ((iteratedCovGrad (I := I) g₀ 6 2 u
-            (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)).toSection x) ≤
-        CPT u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) :=
+      t u ≤ CPT u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) :=
     fun u hu => hCPT g₁ P htie hδ_le hδ0 hbound u (i + 1) (by omega) x
   have hWX : ∀ w : ℕ, w ≤ i →
-      riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
-          ((iteratedCovGrad (I := I) g₀ 2 6 w
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-                    koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-                  (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-                    koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P))))).toSection x) ≤
-        CX w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) := by
+      q w ≤ CX w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) := by
     intro w hw
-    rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 2 6
-      ricciContractionRemainderSlotPerm _ w x]
-    rw [show slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)) =
-        slotExtend (I := I) (M := M) g₀ 1 5 (slotExtend (I := I) (M := M) g₀ 0 4
-          ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-              koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-            (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-              koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P))) from rfl]
-    refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 5
-      (slotExtend (I := I) (M := M) g₀ 0 4
-        ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P))) w x) ?_
-    refine le_trans (mul_le_mul_of_nonneg_left
-      (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 4
-        ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)) w x) hfr_nn) ?_
-    have hsub : (iteratedCovGrad (I := I) g₀ 0 4 w
-        ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P))).toSection x =
-        (iteratedCovGrad (I := I) g₀ 0 4 w
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)).toSection x -
-        (iteratedCovGrad (I := I) g₀ 0 4 w
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)).toSection x := by
-      rw [sub_eq_add_neg (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-          koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)
-        (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-          koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)]
-      rw [iteratedCovGrad_add (I := I) g₀ 0 4 w _ _,
-        iteratedCovGrad_neg (I := I) g₀ 0 4 w _, SmoothCcTensor.toSection_add]
-      rw [show (((iteratedCovGrad (I := I) g₀ 0 4 w
-            (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-              koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)).toSection +
-          (-(iteratedCovGrad (I := I) g₀ 0 4 w
-            (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-              koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P))).toSection) x) =
-          (iteratedCovGrad (I := I) g₀ 0 4 w
-            (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-              koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)).toSection x +
-          (-(iteratedCovGrad (I := I) g₀ 0 4 w
-            (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-              koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P))).toSection x from rfl]
-      rw [show ((-(iteratedCovGrad (I := I) g₀ 0 4 w
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-            koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P))).toSection x) =
-          -((iteratedCovGrad (I := I) g₀ 0 4 w
-            (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-              koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)).toSection x) from by
-        rw [SmoothCcTensor.toSection_neg]; rfl]
-      rw [← sub_eq_add_neg]
-    have h12 : (iteratedCovGrad (I := I) g₀ 0 4 w
-        (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-          koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)).toSection x =
-        (iteratedCovGrad (I := I) g₀ 0 4 w
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P)).toSection x +
-        (iteratedCovGrad (I := I) g₀ 0 4 w
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)).toSection x := by
-      rw [iteratedCovGrad_add (I := I) g₀ 0 4 w _ _, SmoothCcTensor.toSection_add]
-      rfl
-    have h34 : (iteratedCovGrad (I := I) g₀ 0 4 w
-        (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-          koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)).toSection x =
-        (iteratedCovGrad (I := I) g₀ 0 4 w
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P)).toSection x +
-        (iteratedCovGrad (I := I) g₀ 0 4 w
-          (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)).toSection x := by
-      rw [iteratedCovGrad_add (I := I) g₀ 0 4 w _ _, SmoothCcTensor.toSection_add]
-      rfl
-    have hA1 := hCW1 g₁ P htie hδ_le hδ0 hbound w (i + 1) (by omega) x
-    rw [show ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulKernelPositivePermutation
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovecCc (I := I) g₀ P))
-            (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))) =
-        koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P from rfl] at hA1
-    have hA2 := hCW2 g₁ P htie hδ_le hδ0 hbound w (i + 1) (by omega) x
-    rw [show ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulKernelPositiveKoszulSwapPermutation
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovecCc (I := I) g₀ P))
-            (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))) =
-        koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P from rfl] at hA2
-    have hA3 := hCW3 g₁ P htie hδ_le hδ0 hbound w (i + 1) (by omega) x
-    rw [show ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulKernelNegativePermutation
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovecCc (I := I) g₀ P))
-            (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))) =
-        koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P from rfl] at hA3
-    have hA4 := hCW4 g₁ P htie hδ_le hδ0 hbound w (i + 1) (by omega) x
-    rw [show ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulKernelNegativeKoszulSwapPermutation
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovecCc (I := I) g₀ P))
-            (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))) =
-        koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P from rfl] at hA4
-    calc fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
-          ((iteratedCovGrad (I := I) g₀ 0 4 w
-            ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-                koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-              (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-                koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P))).toSection x))
-        ≤ fr * (fr * (2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
-            ((iteratedCovGrad (I := I) g₀ 0 4 w
-              (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-                koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)).toSection x)
-          + 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
-            ((iteratedCovGrad (I := I) g₀ 0 4 w
-              (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-                koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)).toSection x))) := by
-          refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hfr_nn) hfr_nn
-          rw [hsub]
-          exact riemannianFiberNormSq_sub_le_pt (I := I) (M := M) g₀ 0 (4 + w) x _ _
-      _ ≤ fr * (fr *
-          (2 * (2 * (CW1 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))
-              + 2 * (CW2 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)))
-          + 2 * (2 * (CW3 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))
-              + 2 * (CW4 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))))) := by
-          refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hfr_nn) hfr_nn
-          have hx12 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
-              ((iteratedCovGrad (I := I) g₀ 0 4 w
-                (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-                  koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)).toSection x) ≤
-              2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
-                ((iteratedCovGrad (I := I) g₀ 0 4 w
-                  (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P)).toSection x)
-              + 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
-                ((iteratedCovGrad (I := I) g₀ 0 4 w
-                  (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)).toSection x) := by
-            rw [h12]
-            exact riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (4 + w) x _ _
-          have hx34 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
-              ((iteratedCovGrad (I := I) g₀ 0 4 w
-                (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-                  koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)).toSection x) ≤
-              2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
-                ((iteratedCovGrad (I := I) g₀ 0 4 w
-                  (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P)).toSection x)
-              + 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
-                ((iteratedCovGrad (I := I) g₀ 0 4 w
-                  (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)).toSection x) := by
-            rw [h34]
-            exact riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (4 + w) x _ _
-          linarith [hA1, hA2, hA3, hA4, hx12, hx34]
-      _ = CX w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) := by
-          simp only [hCX_def]
-          ring
+    have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+          ((iteratedCovGrad (I := I) g₀ 0 4 w Q1).toSection x) ≤
+        CW1 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) :=
+      hCW1 g₁ P htie hδ_le hδ0 hbound w (i + 1) (by omega) x
+    have hA2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+          ((iteratedCovGrad (I := I) g₀ 0 4 w Q2).toSection x) ≤
+        CW2 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) :=
+      hCW2 g₁ P htie hδ_le hδ0 hbound w (i + 1) (by omega) x
+    have hA3 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+          ((iteratedCovGrad (I := I) g₀ 0 4 w Q3).toSection x) ≤
+        CW3 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) :=
+      hCW3 g₁ P htie hδ_le hδ0 hbound w (i + 1) (by omega) x
+    have hA4 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
+          ((iteratedCovGrad (I := I) g₀ 0 4 w Q4).toSection x) ≤
+        CW4 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) :=
+      hCW4 g₁ P htie hδ_le hδ0 hbound w (i + 1) (by omega) x
+    exact sharpGradKoszul_four_weight_norm_bound g₀ w x Q1 Q2 Q3 Q4
+      (CW1 w) (CW2 w) (CW3 w) (CW4 w)
+      (Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) hA1 hA2 hA3 hA4
   refine le_trans (mul_le_mul_of_nonneg_left
     (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
-      (I := I) (M := M) g₀ i 2 6 2
-      (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-              koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-            (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-              koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P)))) x)
+      (I := I) (M := M) g₀ i 2 6 2 T X x)
     (by norm_num : (0 : ℝ) ≤ 4)) ?_
+  have hq_nn : ∀ w, 0 ≤ q w := fun w =>
+    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + w) x _
+  have hsum := sharpGradKoszul_grid_convolution_bound i b CPT CX t q
+    hb_nn hCPT_nn hCX_nn hPT hWX hq_nn
   calc (4 : ℝ) * (diagonalGridGrowthFactor (E := E) i *
-        ∑ u ∈ Finset.range (i + 1),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + u) x
-              ((iteratedCovGrad (I := I) g₀ 6 2 u
-                (secondMetricPairTraceOperator (I := I) (M := M) g₀ g₁)).toSection x) *
-            ∑ w ∈ Finset.range (i + 1 - u),
-              riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
-                ((iteratedCovGrad (I := I) g₀ 2 6 w
-                  (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 ricciContractionRemainderSlotPerm
-                    (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                      ((koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
-                          koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) -
-                        (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P +
-                          koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁
-                            sharpGradKoszulKernelNegativeKoszulSwapPermutation P))))).toSection x))
+        ∑ u ∈ Finset.range (i + 1), t u * ∑ w ∈ Finset.range (i + 1 - u), q w)
       ≤ 4 * (diagonalGridGrowthFactor (E := E) i *
-          ∑ u ∈ Finset.range (i + 1),
-            (CPT u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1)) *
-            ∑ w ∈ Finset.range (i + 1 - u),
-              (CX w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))) := by
-        refine mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun u hu => ?_)
-            (operatorFieldApplicationGdiag_nonneg (E := E) i)) (by norm_num)
-        rw [Finset.mem_range] at hu
-        refine mul_le_mul (hPT u (by omega)) (Finset.sum_le_sum fun w hw => ?_)
-          (Finset.sum_nonneg fun w _ =>
-            riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + w) x _)
-          (mul_nonneg (hCPT_nn u)
-            (Combinatorics.boundedFactorGridWindow_nonneg b hb_nn _ _))
-        rw [Finset.mem_range] at hw
-        exact hWX w (by omega)
-    _ ≤ 4 * ((diagonalGridGrowthFactor (E := E) i *
-          ∑ u ∈ Finset.range (i + 1), CPT u *
+          ((∑ u ∈ Finset.range (i + 1), CPT u *
             ∑ w ∈ Finset.range (i + 1 - u),
               CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
-          Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3)) := by
-        refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
-        rw [mul_assoc]
-        refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) i)
-        rw [Finset.sum_mul]
-        refine Finset.sum_le_sum fun u hu => ?_
-        rw [Finset.mul_sum, Finset.mul_sum, Finset.sum_mul]
-        refine Finset.sum_le_sum fun w hw => ?_
-        rw [Finset.mem_range] at hu hw
-        calc CPT u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
-              (CX w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))
-            = (CPT u * CX w) *
-                (Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
-                  Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) := by ring
-          _ ≤ (CPT u * CX w) *
-                (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
-                  Combinatorics.boundedFactorGridWindow b (i + 1)
-                    ((u + 1) + (w + 3) - 1)) := by
-              refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCPT_nn u) (hCX_nn w))
-              exact Combinatorics.boundedFactorGridWindow_mul_le b hb_nn (i + 1) (u + 1)
-                (w + 3) (by omega) (by omega)
-          _ ≤ (CPT u * CX w) *
-                (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
-                  Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3)) := by
-              refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCPT_nn u) (hCX_nn w))
-              refine mul_le_mul_of_nonneg_left ?_
-                (Combinatorics.windowPairCellCount_nonneg _ _)
-              exact Combinatorics.boundedFactorGridWindow_mono b hb_nn (le_refl _) (by omega)
-          _ = CPT u * (CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
-                Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
+            Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3))) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hsum (operatorFieldApplicationGdiag_nonneg (E := E) i))
+          (by norm_num)
     _ = (4 * (diagonalGridGrowthFactor (E := E) i *
           ∑ u ∈ Finset.range (i + 1), CPT u *
             ∑ w ∈ Finset.range (i + 1 - u),
               CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3))) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
+
 
 
 theorem

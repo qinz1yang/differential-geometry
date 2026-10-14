@@ -2220,6 +2220,15 @@ private theorem lrSummand (g₀ : SmoothRiemannianMetric I M)
     Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three]
   linear_combination (s / 2) * hric + (s / 2) * hswap
 
+private lemma lrPairTraceSummand (s d a u₁ u₂ u₃ u₄ u₅ u₆ r : ℝ)
+    (h : a + s * ((1 / 2 : ℝ) * (u₅ + u₆) - (1 / 2 : ℝ) * (u₁ + u₂) -
+      (1 / 2 : ℝ) * (u₃ + u₄)) = r) :
+    d * r = a * d + s * ((-1 : ℝ) * ((1 / 2 : ℝ) * (d * u₁ + d * u₂)) +
+      ((-1 : ℝ) * ((1 / 2 : ℝ) * (d * u₃ + d * u₄)) +
+        (1 : ℝ) * ((1 / 2 : ℝ) * (d * u₅ + d * u₆)))) := by
+  rw [← h]
+  ring
+
 omit [SigmaCompactSpace M] in
 theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
@@ -2242,14 +2251,27 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))) := by
   classical
+  let gm := metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s
+  let J := iteratedCovGrad (I := I) g₀ 0 2 2 T
+  let R := deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s
+  let trace (X : SmoothCcTensor g₀ 0 4) : SmoothCcTensor g₀ 2 2 :=
+    ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
+      (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ gm)
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+        (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X))
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
+  let frame := smoothOrthoFrame (I := I) gm x
   apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro v
+  let weight (a b : Fin (Module.finrank ℝ E)) : ℝ :=
+    Tensor0SSpace.toModel D ![(frame a x : E), (frame b x : E)]
+  let second := unitModel (I := I) (M := M) g₀ 4 J x
+  let remainder := unitModel (I := I) (M := M) g₀ 4 R x
   have hsmul_desc : ∀ (c : ℝ) (F : SmoothCcTensor g₀ 2 2),
       Tensor0SSpace.toModel
         ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -2308,464 +2330,400 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
   have hARM : Tensor0SSpace.toModel
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x)) D) v =
+          gm g₀).toSection x)) D) v =
       (-1 : ℝ) * ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        ((metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-            (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 0)
-              (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-              (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+        (gm.inner x
+            (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 0)
+              (frame a x)
+              (frame b x))
             (v 1) +
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-            (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 1)
-              (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-              (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+          gm.inner x
+            (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 1)
+              (frame a x)
+              (frame b x))
             (v 0)) *
-          Tensor0SSpace.toModel D
-            ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-              (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] := by
+          weight a b := by
     rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
         ((deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x)) D) =
-      connectionDifferenceCovDerivBiContrFib (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x D from rfl]
-    rw [show (connectionDifferenceCovDerivBiContrFib (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x :
+          gm g₀).toSection x)) D) =
+      connectionDifferenceCovDerivBiContrFib (I := I) gm g₀ x D from rfl]
+    rw [show (connectionDifferenceCovDerivBiContrFib (I := I) gm g₀ x :
         Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x) =
-      connectionDifferenceCovDerivBiContrFibFixedFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x) x from rfl]
+      connectionDifferenceCovDerivBiContrFibFixedFrame (I := I) gm g₀
+        (frame) x from rfl]
     exact deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel (I := I)
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀
-      (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x) x D v
+      gm g₀
+      (frame) x D v
   have hfield : deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g₀ T hδ hδZ
       ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
         Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 * Equiv.swap (0 : Fin 4) 1,
         Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
       ![(-1 : ℝ), -1, 1] s =
       s • ((-1 : ℝ) • ((1 / 2 : ℝ) •
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+          (trace (domDomCongrSection (I := I) g₀
                     ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-            + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+                    (J))
+            + trace (domDomCongrSection (I := I) g₀
                     (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
                         (Equiv.swap (0 : Fin 4) 1)).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))))
+                    (J))))
         + (-1 : ℝ) • ((1 / 2 : ℝ) •
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+          (trace (domDomCongrSection (I := I) g₀
                     ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
                         Equiv.swap (0 : Fin 4) 1).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-            + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+                    (J))
+            + trace (domDomCongrSection (I := I) g₀
                     (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
                           Equiv.swap (0 : Fin 4) 1).trans
                         (Equiv.swap (0 : Fin 4) 1)).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))))
+                    (J))))
         + (1 : ℝ) • ((1 / 2 : ℝ) •
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+          (trace (domDomCongrSection (I := I) g₀
                     ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))
-            + ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (domDomCongrSection (I := I) g₀
+                    (J))
+            + trace (domDomCongrSection (I := I) g₀
                     (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
                         (Equiv.swap (0 : Fin 4) 1)).trans
                       (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                    (iteratedCovGrad (I := I) g₀ 0 2 2 T))))))) := by
+                    (J))))) := by
     rw [deTurckLieCovariantDerivativeDecompositionPairTraceFamily, Fin.sum_univ_three]
     rfl
   rw [hfield]
   simp only [hsub_desc, hsmul_desc, hadd_desc]
   rw [hARM]
   rw [palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+      gm
       (domDomCongrSection (I := I) g₀
         ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-        (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
+        (J)) x D v,
     palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+      gm
       (domDomCongrSection (I := I) g₀
         (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
             (Equiv.swap (0 : Fin 4) 1)).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-        (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
+        (J)) x D v,
     palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+      gm
       (domDomCongrSection (I := I) g₀
         ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
             Equiv.swap (0 : Fin 4) 1).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-        (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
+        (J)) x D v,
     palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+      gm
       (domDomCongrSection (I := I) g₀
         (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
               Equiv.swap (0 : Fin 4) 1).trans
             (Equiv.swap (0 : Fin 4) 1)).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-        (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
+        (J)) x D v,
     palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+      gm
       (domDomCongrSection (I := I) g₀
         ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-        (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v,
+        (J)) x D v,
     palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+      gm
       (domDomCongrSection (I := I) g₀
         (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
             (Equiv.swap (0 : Fin 4) 1)).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-        (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x D v]
+        (J)) x D v]
   rw [palatiniPairTraceOp_apply_toModel (I := I) (M := M) g₀
-    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-    (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s) x D v]
+    gm
+    (R) x D v]
   rw [show (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      ((metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-          (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 0)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+      (gm.inner x
+          (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 0)
+            (frame a x)
+            (frame b x))
           (v 1) +
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-          (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 1)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+        gm.inner x
+          (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 1)
+            (frame a x)
+            (frame b x))
           (v 0)) *
-        Tensor0SSpace.toModel D
-          ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]) =
+        weight a b) =
       ∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
-      ((metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-          (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 0)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+      (gm.inner x
+          (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 0)
+            (frame a x)
+            (frame b x))
           (v 1) +
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-          (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 1)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+        gm.inner x
+          (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 1)
+            (frame a x)
+            (frame b x))
           (v 0)) *
-        Tensor0SSpace.toModel D
-          ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]
+        weight a b
     from Finset.sum_comm]
   have hpoint : ∀ (b : Fin (Module.finrank ℝ E)) (a : Fin (Module.finrank ℝ E)),
-      Tensor0SSpace.toModel D
-          ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
-        unitModel (I := I) (M := M) g₀ 4 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s) x
+      weight a b *
+        remainder
           ![v 0, v 1,
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] =
-      ((metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-          (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 0)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+            (frame a x : E),
+            (frame b x : E)] =
+      (gm.inner x
+          (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 0)
+            (frame a x)
+            (frame b x))
           (v 1) +
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-          (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 1)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+        gm.inner x
+          (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 1)
+            (frame a x)
+            (frame b x))
           (v 0)) *
-        Tensor0SSpace.toModel D
-          ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]
+        weight a b
       + s * ((-1 : ℝ) * ((1 / 2 : ℝ) *
-          (Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+          (weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]
-          + Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+                (frame a x : E),
+                (frame b x : E)]
+          + weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
                     (Equiv.swap (0 : Fin 4) 1)).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]))
+                (frame a x : E),
+                (frame b x : E)]))
         + ((-1 : ℝ) * ((1 / 2 : ℝ) *
-          (Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+          (weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
                     Equiv.swap (0 : Fin 4) 1).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]
-          + Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+                (frame a x : E),
+                (frame b x : E)]
+          + weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
                       Equiv.swap (0 : Fin 4) 1).trans
                     (Equiv.swap (0 : Fin 4) 1)).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]))
+                (frame a x : E),
+                (frame b x : E)]))
         + (1 : ℝ) * ((1 / 2 : ℝ) *
-          (Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+          (weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]
-          + Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+                (frame a x : E),
+                (frame b x : E)]
+          + weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
                     (Equiv.swap (0 : Fin 4) 1)).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x :
+                (frame a x : E),
+                (frame b x :
                   E)])))) := by
     intro b a
     have hddc : ∀ (σ : Equiv.Perm (Fin 4)) (m : Fin 4 → E),
         unitModel (I := I) (M := M) g₀ 4
-          (domDomCongrSection (I := I) g₀ σ (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+          (domDomCongrSection (I := I) g₀ σ (J)) x
           m =
-        unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 T) x
+        second
           (fun i => m (σ i)) := by
       intro σ m
       rw [domDomCongrSection_unitModel, ContinuousMultilinearMap.domDomCongr_apply]
     rw [hddc, hddc, hddc, hddc, hddc, hddc]
     rw [show (fun i => (![v 0, v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] :
+        (frame a x : E),
+        (frame b x : E)] :
         Fin 4 → E)
         (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) i)) =
       ![v 0,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E),
+        (frame a x : E),
+        (frame b x : E),
         v 1] from by
       funext i
       fin_cases i <;> rfl]
     rw [show (fun i => (![v 0, v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] :
+        (frame a x : E),
+        (frame b x : E)] :
         Fin 4 → E)
         ((((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
             (Equiv.swap (0 : Fin 4) 1)).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) i)) =
       ![v 0,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
+        (frame b x : E),
+        (frame a x : E),
         v 1] from by
       funext i
       fin_cases i <;> rfl]
     rw [show (fun i => (![v 0, v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] :
+        (frame a x : E),
+        (frame b x : E)] :
         Fin 4 → E)
         (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
             Equiv.swap (0 : Fin 4) 1).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) i)) =
       ![v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E),
+        (frame a x : E),
+        (frame b x : E),
         v 0] from by
       funext i
       fin_cases i <;> rfl]
     rw [show (fun i => (![v 0, v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] :
+        (frame a x : E),
+        (frame b x : E)] :
         Fin 4 → E)
         ((((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
               Equiv.swap (0 : Fin 4) 1).trans
             (Equiv.swap (0 : Fin 4) 1)).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) i)) =
       ![v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
+        (frame b x : E),
+        (frame a x : E),
         v 0] from by
       funext i
       fin_cases i <;> rfl]
     rw [show (fun i => (![v 0, v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] :
+        (frame a x : E),
+        (frame b x : E)] :
         Fin 4 → E)
         (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) i)) =
       ![v 0, v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] from by
+        (frame a x : E),
+        (frame b x : E)] from by
       funext i
       fin_cases i <;> rfl]
     rw [show (fun i => (![v 0, v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] :
+        (frame a x : E),
+        (frame b x : E)] :
         Fin 4 → E)
         ((((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
             (Equiv.swap (0 : Fin 4) 1)).trans
           (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3)) i)) =
       ![v 0, v 1,
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E)] from by
+        (frame b x : E),
+        (frame a x : E)] from by
       funext i
       fin_cases i <;> rfl]
     have hsummand := lrSummand (I := I) (M := M) g₀ T hδ_lt hδ hδZ hTsymm hs x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
-      (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-      (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x)
+      (frame a x)
+      (frame b x)
     simp only [ContinuousLinearEquiv.apply_symm_apply,
       tangentSpaceModelContinuousLinearEquiv_apply] at hsummand
     simp only [tangentSpaceModelContinuousLinearEquiv_symm_apply] at hsummand
-    linear_combination (-(Tensor0SSpace.toModel D
-      ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-        (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)])) *
-      hsummand
+    exact lrPairTraceSummand s (weight a b) _ _ _ _ _ _ _ _ hsummand
   simp only [tangentSpaceModelContinuousLinearEquiv_apply]
   rw [show (∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
-      Tensor0SSpace.toModel D
-          ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
-        unitModel (I := I) (M := M) g₀ 4 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s) x
+      weight a b *
+        remainder
           ![v 0, v 1,
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]) =
+            (frame a x : E),
+            (frame b x : E)]) =
       ∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
-        (((metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-          (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 0)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+        ((gm.inner x
+          (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 0)
+            (frame a x)
+            (frame b x))
           (v 1) +
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner x
-          (connectionDifferenceCovDerivOp (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ x (v 1)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x)
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x))
+        gm.inner x
+          (connectionDifferenceCovDerivOp (I := I) gm g₀ x (v 1)
+            (frame a x)
+            (frame b x))
           (v 0)) *
-        Tensor0SSpace.toModel D
-          ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-            (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]
+        weight a b
       + s * ((-1 : ℝ) * ((1 / 2 : ℝ) *
-          (Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+          (weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]
-          + Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+                (frame a x : E),
+                (frame b x : E)]
+          + weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 (((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2).trans
                     (Equiv.swap (0 : Fin 4) 1)).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]))
+                (frame a x : E),
+                (frame b x : E)]))
         + ((-1 : ℝ) * ((1 / 2 : ℝ) *
-          (Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+          (weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 ((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
                     Equiv.swap (0 : Fin 4) 1).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]
-          + Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+                (frame a x : E),
+                (frame b x : E)]
+          + weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 (((Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
                       Equiv.swap (0 : Fin 4) 1).trans
                     (Equiv.swap (0 : Fin 4) 1)).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]))
+                (frame a x : E),
+                (frame b x : E)]))
         + (1 : ℝ) * ((1 / 2 : ℝ) *
-          (Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+          (weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 ((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)]
-          + Tensor0SSpace.toModel D
-              ![(smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)] *
+                (frame a x : E),
+                (frame b x : E)]
+          + weight a b *
             unitModel (I := I) (M := M) g₀ 4
               (domDomCongrSection (I := I) g₀
                 (((Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3).trans
                     (Equiv.swap (0 : Fin 4) 1)).trans
                   (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3))
-                (iteratedCovGrad (I := I) g₀ 0 2 2 T)) x
+                (J)) x
               ![v 0, v 1,
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x a x : E),
-                (smoothOrthoFrame (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) x b x : E)])))))
+                (frame a x : E),
+                (frame b x : E)])))))
     from Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a _ => hpoint b a]
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
-  ring
+  simp only [neg_mul, one_mul, neg_add, sub_eq_add_neg, add_assoc]
+  rfl
 
 omit [SigmaCompactSpace M] in
 theorem lieCov_residual (g₀ : SmoothRiemannianMetric I M)

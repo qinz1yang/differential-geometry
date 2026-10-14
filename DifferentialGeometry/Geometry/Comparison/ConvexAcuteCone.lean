@@ -479,13 +479,15 @@ private theorem exists_mem_of_acute_unit
   obtain ⟨δ, hδ, hδsub⟩ := Metric.isOpen_iff.1 hpre 0 hpre0
   obtain ⟨r, hr0, hrl, hrrt, hrmem⟩ :
       ∃ r : ℝ, 0 < r ∧ r ≤ l ∧ r < rt ∧ γ r ∈ P ∩ Q ∩ A₀ := by
-    refine ⟨min (δ / 2) (min l (rt / 2)), lt_min (by linarith) (lt_min hl (by linarith)),
+    refine ⟨min (δ / 2) (min l (rt / 2)),
+      lt_min (by linarith only [hδ]) (lt_min hl (by linarith only [hrt])),
       (min_le_right _ _).trans (min_le_left _ _),
-      lt_of_le_of_lt ((min_le_right _ _).trans (min_le_right _ _)) (by linarith), ?_⟩
+      lt_of_le_of_lt ((min_le_right _ _).trans (min_le_right _ _))
+        (by linarith only [hrt]), ?_⟩
     refine hδsub ?_
     rw [Metric.mem_ball, Real.dist_eq, sub_zero,
-      abs_of_pos (lt_min (by linarith) (lt_min hl (by linarith)))]
-    exact lt_of_le_of_lt (min_le_left _ _) (by linarith)
+      abs_of_pos (lt_min (by linarith only [hδ]) (lt_min hl (by linarith only [hrt])))]
+    exact lt_of_le_of_lt (min_le_left _ _) (by linarith only [hδ])
   set y : M := γ r with hydef
   have hyP : y ∈ P := hrmem.1.1
   have hyQ : y ∈ Q := hrmem.1.2
@@ -501,8 +503,7 @@ private theorem exists_mem_of_acute_unit
     rw [hwu] at h
     exact h
   have hXsq : g.inner y X X = r ^ 2 := by
-    rw [hXdef, gInner_smul_self (I := I) g y (-r) _, hUsp]
-    ring
+    rw [hXdef, gInner_smul_self (I := I) g y (-r) _, hUsp, neg_sq, mul_one]
   have hXlen : Real.sqrt (g.inner y X X) = r := by
     rw [hXsq]
     exact Real.sqrt_sq hr0.le
@@ -525,7 +526,8 @@ private theorem exists_mem_of_acute_unit
         ring
       rw [hgeo]
       exact (supporting_segment (hEnorm := hEnorm) hC hp hwu hl hqN hqd
-        (by linarith [hσ.2] : (0:ℝ) < r - σ) (by linarith [hσ.1] : r - σ ≤ l)).1
+        (by linarith only [hσ.2] : (0:ℝ) < r - σ)
+        (by linarith only [hσ.1, hrl] : r - σ ≤ l)).1
     have hmem := mem_sliceTangent_of_isInnerDirection hneg
     have hmem' := (sliceTangent I (maxSliceLocus I C) y).neg_mem hmem
     rw [neg_neg] at hmem'
@@ -534,14 +536,8 @@ private theorem exists_mem_of_acute_unit
   set Φ := (B.fixed y).hom with hΦdef
   set Ψ := tangentSpaceModelContinuousLinearEquiv (I := I) (M := M) y with hΨdef
   have hXsrcΦ : (X : E) ∈ Φ.source := hXsrc
-  have hΦX : Φ (X : E) = p := by
-    have h : expMapIntrinsic (I := I) g hEnorm y (Ψ.symm (X : E)) = Φ (X : E) :=
-      (B.fixed y).hom_eq hXsrcΦ
-    rw [← h]
-    exact hXexp
-  have hpT : p ∈ Φ.target := by
-    rw [← hΦX]
-    exact Φ.toPartialEquiv.map_source hXsrcΦ
+  have hΦX : Φ (X : E) = p := ((B.fixed y).hom_eq hXsrcΦ).symm.trans hXexp
+  have hpT : p ∈ Φ.target := hΦX ▸ Φ.toPartialEquiv.map_source hXsrcΦ
   have hΦsymmp : Φ.symm p = (X : E) :=
     congrArg (fun t : TangentBundle I M => (t.snd : E)) (B.inv_eq_of_exp hXsrc hXexp)
   set K : Submodule ℝ E :=
@@ -588,22 +584,15 @@ private theorem exists_mem_of_acute_unit
     exact mfderiv_apply_mfderiv_symm (c := Φ) hpT rfl z
   have hgauss : g.inner p ((-r) • w) z = g.inner y X W := by
     have h := intrinsic_gauss (I := I) g hEnorm y (X : E) (W : E)
-    rw [← h]
-    exact gInner_congr_base g hXexp.symm hXvel.symm hWz.symm
+    exact (gInner_congr_base g hXexp.symm hXvel.symm hWz.symm).trans h
   have hXW : g.inner y X W = -(r * g.inner p w z) := by
-    rw [← hgauss, gInner_smul_left]
-    ring
+    rw [← hgauss, gInner_smul_left, neg_mul]
   have hXWneg : g.inner y X W < 0 := by
     rw [hXW]
-    have : 0 < r * g.inner p w z := mul_pos hr0 hzw
-    linarith
+    exact neg_lt_zero.mpr (mul_pos hr0 hzw)
   have hWne : (0 : TangentSpace I y) ≠ W := by
     intro h
-    rw [← h] at hXW
-    have hzero : g.inner y X 0 = 0 := (g.inner y X).map_zero
-    rw [hzero] at hXW
-    have : 0 < r * g.inner p w z := mul_pos hr0 hzw
-    linarith
+    exact (ne_of_lt hXWneg) (h ▸ (g.inner y X).map_zero)
   have hWpos : 0 < g.inner y W W := g.pos y W (Ne.symm hWne)
   set XW : ℝ → TangentSpace I y := fun s => X + s • W with hXWdef
   set cur : ℝ → M := fun s => intrinsicGeodesic (I := I) g hEnorm y (XW s) 1 with hcurdef
@@ -617,13 +606,14 @@ private theorem exists_mem_of_acute_unit
       funext s
       exact hQs s
     rw [hpoly]
-    fun_prop
+    exact (continuous_const.add ((continuous_const.mul continuous_id).mul continuous_const)).add
+      ((continuous_id.pow 2).mul continuous_const)
   have hQsnonneg : ∀ s : ℝ, 0 ≤ Qs s := fun s => gInner_self_nonneg (I := I) g y (XW s)
   have hQs0 : Qs 0 = r ^ 2 := by
     rw [hQs 0]
     ring
   set s₁ : ℝ := -(g.inner y X W) / g.inner y W W with hs₁def
-  have hs₁pos : 0 < s₁ := div_pos (by linarith) hWpos
+  have hs₁pos : 0 < s₁ := div_pos (neg_pos.mpr hXWneg) hWpos
   have hQslt : ∀ s ∈ Ioc (0 : ℝ) s₁, Qs s < r ^ 2 := by
     intro s hs
     rw [hQs s]
@@ -632,7 +622,8 @@ private theorem exists_mem_of_acute_unit
         mul_le_mul_of_nonneg_right hs.2 hWpos.le
       rw [hs₁def, div_mul_cancel₀ _ (ne_of_gt hWpos)] at h2
       exact h2
-    nlinarith [hs.1]
+    nlinarith only [mul_le_mul_of_nonneg_left h1 hs.1.le,
+      mul_neg_of_pos_of_neg hs.1 hXWneg]
   have hρlt : ∀ s ∈ Ioc (0 : ℝ) s₁, Real.sqrt (Qs s) < r := by
     intro s hs
     have h := Real.sqrt_lt_sqrt (hQsnonneg s) (hQslt s hs)
@@ -678,7 +669,8 @@ private theorem exists_mem_of_acute_unit
       hshiftsmooth.contMDiffAt.mdifferentiableAt (by simp)
     have hev : ∀ᶠ σ in 𝓝[>] (0 : ℝ), cur (s + σ) ∈ maxSliceLocus I C := by
       filter_upwards [Ioo_mem_nhdsGT (sub_pos.2 hs.2)] with σ hσ
-      exact hcurN (s + σ) ⟨by linarith [hσ.1, hs.1], by linarith [hσ.2]⟩
+      exact hcurN (s + σ)
+        ⟨by linarith only [hσ.1, hs.1], by linarith only [hσ.2]⟩
     have h := mem_sliceTangent_of_curve (I := I) (S := maxSliceLocus I C)
       (f := fun σ : ℝ => cur (s + σ)) (x := cur s) (by simp) hev hmd
     have hshift := mfderiv_shift (I := I) (f := cur) (s := s)
@@ -696,7 +688,7 @@ private theorem exists_mem_of_acute_unit
     rw [← hXvel, hRvdef]
     exact congrArg (fun V : TangentSpace I y =>
       (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm y V) 1 1 : E))
-      (show XW 0 = X by rw [hXWdef]; simp)
+      (show XW 0 = X by simp only [hXWdef, zero_smul, add_zero])
   have hRvback : ∀ s σ : ℝ, intrinsicGeodesic (I := I) g hEnorm (cur s) (Rv s) σ
       = intrinsicGeodesic (I := I) g hEnorm y (XW s) (σ + 1) := fun s σ =>
     (congrFun (intrinsicGeodesic_continuation (I := I) g hEnorm y (XW s) 1) σ).symm
@@ -761,13 +753,13 @@ private theorem exists_mem_of_acute_unit
   have hθ0 : θ 0 = -(r * g.inner p w z) := by
     rw [hθdef]
     simp only
-    rw [gInner_congr_base g hcur0 hRv0 hVel0, gInner_smul_left]
-    ring
+    rw [gInner_congr_base g hcur0 hRv0 hVel0, gInner_smul_left, neg_mul]
   set c : ℝ := g.inner p w z with hcdef
   have hcpos : 0 < c := hzw
   set ε : ℝ := min (r * c / 4) (rt / 2) with hεdef
-  have hεpos : 0 < ε := lt_min (by positivity) (by linarith)
-  have hεrt : ε < rt := lt_of_le_of_lt (min_le_right _ _) (by linarith)
+  have hεpos : 0 < ε :=
+    lt_min (div_pos (mul_pos hr0 hcpos) (by norm_num)) (div_pos hrt (by norm_num))
+  have hεrt : ε < rt := lt_of_le_of_lt (min_le_right _ _) (by linarith only [hrt])
   have hmain : ∀ᶠ s in 𝓝[>] (0 : ℝ),
       expMapIntrinsic (I := I) g hEnorm (cur s) (ε • ((sp s)⁻¹ • Vel s)) ∈ C := by
     have hev1 : ∀ᶠ s in 𝓝[>] (0 : ℝ), s ∈ Ioo (0 : ℝ) s₁ := Ioo_mem_nhdsGT hs₁pos
@@ -777,7 +769,7 @@ private theorem exists_mem_of_acute_unit
       refine hc.eventually_const_lt ?_
       change r / 2 < Real.sqrt (Qs 0)
       rw [hQs0, Real.sqrt_sq hr0.le]
-      linarith
+      linarith only [hr0]
     have hev3 : ∀ᶠ s in 𝓝 (0 : ℝ), 0 < sp s ∧ sp s < 2 := by
       have ha : ∀ᶠ s in 𝓝 (0 : ℝ), 0 < sp s := by
         refine hspcont.eventually_const_lt ?_
@@ -792,7 +784,7 @@ private theorem exists_mem_of_acute_unit
       refine hθcont.eventually_lt_const ?_
       rw [hθ0]
       have hrc : 0 < r * c := mul_pos hr0 hcpos
-      linarith
+      linarith only [hrc]
     have hev5 : ∀ᶠ s in 𝓝 (0 : ℝ), cur s ∈ Q := by
       refine hcurcont.continuousAt.preimage_mem_nhds ?_
       rw [hcur0]
@@ -802,7 +794,7 @@ private theorem exists_mem_of_acute_unit
       hev5.filter_mono nhdsWithin_le_nhds, hRvsrc.filter_mono nhdsWithin_le_nhds]
       with s hs1 hs2 hs3 hs4 hs5 hs6
     have hsIoc : s ∈ Ioc (0 : ℝ) s₁ := ⟨hs1.1, hs1.2.le⟩
-    have hρpos : 0 < Real.sqrt (Qs s) := by linarith
+    have hρpos : 0 < Real.sqrt (Qs s) := by linarith only [hr0, hs2]
     have hρltr : Real.sqrt (Qs s) < r := hρlt s hsIoc
     have hQsq : Qs s = Real.sqrt (Qs s) ^ 2 := (Real.sq_sqrt (hQsnonneg s)).symm
     set ρ : ℝ := Real.sqrt (Qs s) with hρdef
@@ -812,13 +804,13 @@ private theorem exists_mem_of_acute_unit
     set u : TangentSpace I (cur s) := (sp s)⁻¹ • Vel s with hudef
     have hunit_uy : g.inner (cur s) uy uy = 1 := by
       rw [huydef, gInner_smul_self (I := I) g (cur s) (-ρ⁻¹) (Rv s), hRvspeed s, hQsq]
-      field_simp
+      rw [neg_sq, inv_pow, inv_mul_cancel₀ (pow_ne_zero 2 hρne)]
     have hunit_u : g.inner (cur s) u u = 1 := by
       have hsq : sp s ^ 2 = g.inner (cur s) (Vel s) (Vel s) := by
         rw [hspdef]
         exact Real.sq_sqrt (gInner_self_nonneg (I := I) g (cur s) (Vel s))
       rw [hudef, gInner_smul_self (I := I) g (cur s) (sp s)⁻¹ (Vel s), ← hsq]
-      field_simp
+      rw [inv_pow, inv_mul_cancel₀ (pow_ne_zero 2 hspne)]
     have hyreach : intrinsicGeodesic (I := I) g hEnorm (cur s) uy ρ = y := by
       rw [huydef, intrinsicGeo_smul_apply (I := I) g hEnorm (cur s) (Rv s) (-ρ⁻¹) ρ,
         hRvback s (-ρ⁻¹ * ρ),

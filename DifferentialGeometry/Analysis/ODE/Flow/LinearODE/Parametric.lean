@@ -1070,11 +1070,12 @@ theorem linearODESolution_hasFDerivAt_param
   have hmin_le_h₀ : min t h₀ ≤ h₀ := min_le_right _ _
   have ht_le_max : t ≤ max t h₀ := le_max_left _ _
   have hh₀_le_max : h₀ ≤ max t h₀ := le_max_right _ _
-  have hα_lt_min : α < min t h₀ := by rw [hα_def]; linarith
-  have ha_lt_α : a < α := by rw [hα_def]; linarith
-  have hmax_lt_β : max t h₀ < β := by rw [hβ_def]; linarith
-  have hβ_lt_b' : β < b' := by rw [hβ_def]; linarith
-  have hα_le_β : α ≤ β := by linarith
+  have hα_lt_min : α < min t h₀ := by rw [hα_def]; linarith only [hmin_lt_a]
+  have ha_lt_α : a < α := by rw [hα_def]; linarith only [hmin_lt_a]
+  have hmax_lt_β : max t h₀ < β := by rw [hβ_def]; linarith only [hmax_lt_b']
+  have hβ_lt_b' : β < b' := by rw [hβ_def]; linarith only [hmax_lt_b']
+  have hα_le_β : α ≤ β :=
+    (hα_lt_min.le.trans hmin_le_t).trans (ht_le_max.trans hmax_lt_β.le)
   have hh₀_mem_Icc : h₀ ∈ Set.Icc α β :=
     ⟨le_of_lt (lt_of_lt_of_le hα_lt_min hmin_le_h₀),
      le_of_lt (lt_of_le_of_lt hh₀_le_max hmax_lt_β)⟩
@@ -1088,8 +1089,8 @@ theorem linearODESolution_hasFDerivAt_param
   obtain ⟨ε_open, hε_open_pos, hball_sub⟩ :=
     Metric.mem_nhds_iff.mp (hU.mem_nhds hx)
   set δ₀ : ℝ := ε_open / 2 with hδ₀_def
-  have hδ₀_pos : 0 < δ₀ := by positivity
-  have hδ₀_lt : δ₀ < ε_open := by rw [hδ₀_def]; linarith
+  have hδ₀_pos : 0 < δ₀ := div_pos hε_open_pos (by norm_num)
+  have hδ₀_lt : δ₀ < ε_open := by rw [hδ₀_def]; linarith only [hε_open_pos]
   have hclosedBall_sub : Metric.closedBall x δ₀ ⊆ U := fun y hy =>
     hball_sub (Metric.closedBall_subset_ball hδ₀_lt hy)
   have hclosedBall_compact : IsCompact (Metric.closedBall x δ₀) :=
@@ -1150,13 +1151,14 @@ theorem linearODESolution_hasFDerivAt_param
   have hZ₀x_bd : ‖fderiv ℝ Z₀ x‖ ≤ L := hL_bd' x hx_ball
   set C_stab : ℝ := gronwallBound L M (P * Q) (β - α) with hC_stab_def
   have hPQ_nn : 0 ≤ P * Q := mul_nonneg hP_nn hQ_nn
-  have hβα_nn : 0 ≤ β - α := by linarith
+  have hβα_nn : 0 ≤ β - α := sub_nonneg.mpr hα_le_β
   have hC_stab_nn : 0 ≤ C_stab := by
     rw [hC_stab_def]
     have h0 : gronwallBound L M (P * Q) 0 = L := gronwallBound_x0 _ _ _
     have hmono : gronwallBound L M (P * Q) 0 ≤ gronwallBound L M (P * Q) (β - α) :=
       gronwallBound_mono hL_nn hPQ_nn hM_nn hβα_nn
-    linarith
+    rw [h0] at hmono
+    exact hL_nn.trans hmono
   have h_stab : ∀ h : F, ‖h‖ ≤ δ₀ → ∀ s ∈ Set.Icc α β,
       ‖Z (x + h) s - Z x s‖ ≤ C_stab * ‖h‖ := by
     simpa only [hZ_def, hC_stab_def] using
@@ -1245,17 +1247,17 @@ theorem linearODESolution_hasFDerivAt_param
       have hET_val : E_T = (Real.exp (M * (β - α)) - 1) / M := by
         rw [hET_def, ite_eq_right hMeq]
       rw [hEδ_val, hET_val, gronwallBound_of_K_ne_0 hMeq]
-      field_simp
+      ring
   have hET_nn : 0 ≤ E_T := by
     by_cases hMeq : M = 0
     · have : E_T = β - α := by rw [hET_def, ite_eq_left hMeq]
-      rw [this]; linarith
+      rw [this]; exact hβα_nn
     · have : E_T = (Real.exp (M * (β - α)) - 1) / M := by
         rw [hET_def, ite_eq_right hMeq]
       rw [this]
       have hexp_ge : 1 ≤ Real.exp (M * (β - α)) :=
         Real.one_le_exp (mul_nonneg hM_nn hβα_nn)
-      have : 0 ≤ Real.exp (M * (β - α)) - 1 := by linarith
+      have : 0 ≤ Real.exp (M * (β - α)) - 1 := sub_nonneg.mpr hexp_ge
       exact div_nonneg this hM_nn
   have hEδ_pos : 0 < E_δ := by
     by_cases hMeq : M = 0
@@ -1266,11 +1268,11 @@ theorem linearODESolution_hasFDerivAt_param
   have hEδ_nn : 0 ≤ E_δ := hEδ_pos.le
   set c₁ : ℝ := c / (2 * E_δ) with hc₁_def
   have hc₁_pos : 0 < c₁ := by
-    rw [hc₁_def]; positivity
+    exact div_pos hc (mul_pos (by norm_num) hEδ_pos)
   set c₂ : ℝ := c / (2 * (E_T + 1)) with hc₂_def
-  have hET_inc : 0 < E_T + 1 := by linarith
+  have hET_inc : 0 < E_T + 1 := add_pos_of_nonneg_of_pos hET_nn zero_lt_one
   have hc₂_pos : 0 < c₂ := by
-    rw [hc₂_def]; positivity
+    exact div_pos hc (mul_pos (by norm_num) hET_inc)
   have hEδ_ne : E_δ ≠ 0 := ne_of_gt hEδ_pos
   have hET_inc_ne : (E_T + 1 : ℝ) ≠ 0 := ne_of_gt hET_inc
   have h_bound_compose : c₁ * E_δ + c₂ * E_T ≤ c := by
@@ -1281,16 +1283,16 @@ theorem linearODESolution_hasFDerivAt_param
       rw [this]; ring
     have h2 : c₂ * E_T ≤ c / 2 := by
       rw [hc₂_def]
-      have hET_le : E_T ≤ E_T + 1 := by linarith
+      have hET_le : E_T ≤ E_T + 1 := le_add_of_nonneg_right zero_le_one
       have hstep : c / (2 * (E_T + 1)) * E_T ≤ c / (2 * (E_T + 1)) * (E_T + 1) :=
-        mul_le_mul_of_nonneg_left hET_le (by positivity)
+        mul_le_mul_of_nonneg_left hET_le hc₂_pos.le
       have hfinal : c / (2 * (E_T + 1)) * (E_T + 1) = c / 2 := by
         rw [div_mul_eq_mul_div, mul_div_assoc]
         have : (E_T + 1) / (2 * (E_T + 1)) = 1 / 2 := by
           rw [div_eq_iff (by positivity)]; ring
         rw [this]; ring
-      linarith
-    linarith
+      exact hstep.trans hfinal.le
+    linarith only [h1, h2]
   have hZ₀_at : HasFDerivAt Z₀ (fderiv ℝ Z₀ x) x := hZ₀_diff x hx
   have hZ₀_lit : (fun h : F => Z₀ (x + h) - Z₀ x - (fderiv ℝ Z₀ x) h) =o[𝓝 0]
       (fun h : F => h) :=
@@ -1299,14 +1301,14 @@ theorem linearODESolution_hasFDerivAt_param
       ‖Z₀ (x + h) - Z₀ x - (fderiv ℝ Z₀ x) h‖ ≤ c₁ * ‖h‖ :=
     (Asymptotics.isLittleO_iff.mp hZ₀_lit) hc₁_pos
   set ε₁ : ℝ := c₂ / (2 * (Q + 1)) with hε₁_def
-  have hQ_inc : 0 < Q + 1 := by linarith
-  have hε₁_pos : 0 < ε₁ := by rw [hε₁_def]; positivity
+  have hQ_inc : 0 < Q + 1 := add_pos_of_nonneg_of_pos hQ_nn zero_lt_one
+  have hε₁_pos : 0 < ε₁ := div_pos hc₂_pos (mul_pos (by norm_num) hQ_inc)
   obtain ⟨δ_tay, hδ_tay_pos, hδ_tay_le_δ₀, h_tay_bd⟩ := h_taylor ε₁ hε₁_pos
   set δ_pcs : ℝ := c₂ / (2 * (P * C_stab + 1)) with hδ_pcs_def
   have hPCS_inc : 0 < P * C_stab + 1 := by
     have : 0 ≤ P * C_stab := mul_nonneg hP_nn hC_stab_nn
-    linarith
-  have hδ_pcs_pos : 0 < δ_pcs := by rw [hδ_pcs_def]; positivity
+    exact add_pos_of_nonneg_of_pos this zero_lt_one
+  have hδ_pcs_pos : 0 < δ_pcs := div_pos hc₂_pos (mul_pos (by norm_num) hPCS_inc)
   set δ_force : ℝ := min δ_tay δ_pcs with hδ_force_def
   have hδ_force_pos : 0 < δ_force :=
     lt_min hδ_tay_pos hδ_pcs_pos
@@ -1317,14 +1319,14 @@ theorem linearODESolution_hasFDerivAt_param
     intro h hh_le
     have h1 : ε₁ * Q ≤ c₂ / 2 := by
       rw [hε₁_def]
-      have hQ_le : Q ≤ Q + 1 := by linarith
+      have hQ_le : Q ≤ Q + 1 := le_add_of_nonneg_right zero_le_one
       have hQ1_pos : (0 : ℝ) < Q + 1 := hQ_inc
       have hstep : c₂ / (2 * (Q + 1)) * Q ≤ c₂ / (2 * (Q + 1)) * (Q + 1) :=
-        mul_le_mul_of_nonneg_left hQ_le (by positivity)
+        mul_le_mul_of_nonneg_left hQ_le hε₁_pos.le
       have hfinal : c₂ / (2 * (Q + 1)) * (Q + 1) = c₂ / 2 := by
         rw [div_mul_eq_mul_div, mul_div_assoc]
         field_simp
-      linarith
+      exact hstep.trans hfinal.le
     have h2 : P * C_stab * ‖h‖ ≤ c₂ / 2 := by
       have hh_le_δ_pcs : ‖h‖ ≤ δ_pcs := le_trans hh_le hδ_force_le_δ_pcs
       have hpcs_nn : 0 ≤ P * C_stab := mul_nonneg hP_nn hC_stab_nn
@@ -1332,18 +1334,18 @@ theorem linearODESolution_hasFDerivAt_param
         mul_le_mul_of_nonneg_left hh_le_δ_pcs hpcs_nn
       have h_step2 : P * C_stab * δ_pcs ≤ c₂ / 2 := by
         rw [hδ_pcs_def]
-        have hPCS_le : P * C_stab ≤ P * C_stab + 1 := by linarith
+        have hPCS_le : P * C_stab ≤ P * C_stab + 1 := le_add_of_nonneg_right zero_le_one
         have hPCS_pos : (0 : ℝ) < P * C_stab + 1 := hPCS_inc
         have hPCS_ne : (P * C_stab + 1 : ℝ) ≠ 0 := ne_of_gt hPCS_inc
         have hstep1 : P * C_stab * (c₂ / (2 * (P * C_stab + 1)))
             ≤ (P * C_stab + 1) * (c₂ / (2 * (P * C_stab + 1))) :=
-          mul_le_mul_of_nonneg_right hPCS_le (by positivity)
+          mul_le_mul_of_nonneg_right hPCS_le hδ_pcs_pos.le
         have hfinal : (P * C_stab + 1) * (c₂ / (2 * (P * C_stab + 1))) = c₂ / 2 := by
           rw [mul_div_assoc']
           field_simp
-        linarith
-      linarith
-    linarith
+        exact hstep1.trans hfinal.le
+      exact this.trans h_step2
+    linarith only [h1, h2]
   rw [Metric.eventually_nhds_iff]
   rw [Metric.eventually_nhds_iff] at hZ₀_bd_event
   obtain ⟨δ_initial, hδ_initial_pos, hδ_initial_bd⟩ := hZ₀_bd_event
@@ -1417,7 +1419,7 @@ theorem linearODESolution_hasFDerivAt_param
       change ‖diffA (Z (x + h) s)‖ ≤ _
       have hop : ‖diffA (Z (x + h) s)‖ ≤ ‖diffA‖ * ‖Z (x + h) s‖ := diffA.le_opNorm _
       have hbd : ‖diffA‖ * ‖Z (x + h) s‖ ≤ (ε₁ * ‖h‖) * Q :=
-        mul_le_mul h_tay hZxh_bd (norm_nonneg _) (by positivity)
+        mul_le_mul h_tay hZxh_bd (norm_nonneg _) (mul_nonneg hε₁_pos.le (norm_nonneg _))
       calc ‖diffA (Z (x + h) s)‖
           ≤ ‖diffA‖ * ‖Z (x + h) s‖ := hop
         _ ≤ (ε₁ * ‖h‖) * Q := hbd
@@ -1446,7 +1448,7 @@ theorem linearODESolution_hasFDerivAt_param
     have h1 : 0 ≤ ε₁ * Q := mul_nonneg hε₁_pos.le hQ_nn
     have h2 : 0 ≤ P * C_stab * ‖h‖ :=
       mul_nonneg (mul_nonneg hP_nn hC_stab_nn) (norm_nonneg _)
-    linarith
+    exact add_nonneg h1 h2
   have hε_total_le_c₂ : ε_total ≤ c₂ := h_force_total h hh_le_force
   have hR_deriv_norm_bd : ∀ s ∈ Set.Icc α β,
       ‖Rderiv s‖ ≤ M * ‖R s‖ + ε_total * ‖h‖ := by
@@ -1455,13 +1457,13 @@ theorem linearODESolution_hasFDerivAt_param
       have h1 : ‖A x s (R s)‖ ≤ ‖A x s‖ * ‖R s‖ := (A x s).le_opNorm _
       have h2 : ‖A x s‖ * ‖R s‖ ≤ M * ‖R s‖ :=
         mul_le_mul_of_nonneg_right (hAx_bd s hs) (norm_nonneg _)
-      linarith
+      exact h1.trans h2
     have hFB : ‖Force s‖ ≤ ε_total * ‖h‖ := h_force_bd s hs
     have hR_val : Rderiv s = A x s (R s) + Force s := rfl
     rw [hR_val]
     calc ‖A x s (R s) + Force s‖
         ≤ ‖A x s (R s)‖ + ‖Force s‖ := norm_add_le _ _
-      _ ≤ M * ‖R s‖ + ε_total * ‖h‖ := by linarith
+      _ ≤ M * ‖R s‖ + ε_total * ‖h‖ := add_le_add hAR hFB
   have hR_cont : ContinuousOn R (Set.Icc α β) := fun s hs =>
     ((hR_deriv s (hIcc_sub hs)).continuousAt).continuousWithinAt
   have hRt_bd :

@@ -557,10 +557,20 @@ theorem bg0_pair_h2
     have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
       Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
     have hs2 : s ^ 2 ≤ (1 : ℝ) := by
-      nlinarith [hs.1, hs.2]
+      calc
+        s ^ 2 = s * s := pow_two s
+        _ ≤ 1 * 1 := mul_le_mul hs.2 hs.2 hs.1 zero_le_one
+        _ = 1 := one_mul 1
     have hsabs : ‖s‖ ≤ (1 : ℝ) := by
       rw [Real.norm_eq_abs, abs_of_nonneg hs.1]
       exact hs.2
+    have hzero : (1 - s) • (0 : SmoothCcTensor g 0 2) = 0 :=
+      smul_zero (1 - s)
+    have hconv (V : SmoothCcTensor g 0 2) :
+        convexPerturbation (I := I) g V 0 s = s • V := by
+      unfold convexPerturbation
+      exact (congrArg (fun W : SmoothCcTensor g 0 2 => W + s • V) hzero).trans
+        (zero_add (s • V))
     have hPsymm : ∀ (x : M) (u v : TangentSpace I x),
         ccTensorBilin (I := I) g P x u v =
           ccTensorBilin (I := I) g P x v u := by
@@ -581,42 +591,37 @@ theorem bg0_pair_h2
         gmT.inner x u v =
           g.inner x u v + ccTensorBilinSymm (I := I) g P x u v := by
       intro x u v
-      simpa only [hgmT, hP, convexPerturbation, smul_zero, zero_add] using
+      simpa only [hgmT, hP, hconv] using
         metricPerturbationPath_inner_of_mem (I := I) g T 0 hδT hδZ hs_mem x u v
     have hQtie : ∀ (x : M) (u v : TangentSpace I x),
         gmU.inner x u v =
           g.inner x u v + ccTensorBilinSymm (I := I) g Q x u v := by
       intro x u v
-      simpa only [hgmU, hQ, convexPerturbation, smul_zero, zero_add] using
+      simpa only [hgmU, hQ, hconv] using
         metricPerturbationPath_inner_of_mem (I := I) g U 0 hδU hδZ hs_mem x u v
+    have heq : |1 - s| * δ + |s| * δ = δ := by
+      rw [abs_of_nonneg (sub_nonneg.mpr hs.2), abs_of_nonneg hs.1]
+      ring
     have hδP : gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g P) δ := by
       intro x u v
       have hraw := convexPerturbation_gFibreOpBound_abs
         (I := I) g T 0 hδT hδZ s x u v
-      have heq : |1 - s| * δ + |s| * δ = δ := by
-        rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
-          abs_of_nonneg hs.1]
-        ring
-      simpa only [hP, convexPerturbation, smul_zero, zero_add, heq] using hraw
+      simpa only [hP, hconv, heq] using hraw
     have hδQ : gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g Q) δ := by
       intro x u v
       have hraw := convexPerturbation_gFibreOpBound_abs
         (I := I) g U 0 hδU hδZ s x u v
-      have heq : |1 - s| * δ + |s| * δ = δ := by
-        rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
-          abs_of_nonneg hs.1]
-        ring
-      simpa only [hQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
+      simpa only [hQ, hconv, heq] using hraw
     have hPn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ := by
       rw [hP, ccTensorToHs_smul, norm_smul]
       exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hTHs)
+        (by simpa only [one_mul] using hTHs)
     have hQn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρ := by
       rw [hQ, ccTensorToHs_smul, norm_smul]
       exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hUHs)
+        (by simpa only [one_mul] using hUHs)
     have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
       rw [hP, covariantJetNormSq_smul]
       exact (mul_le_of_le_one_left
@@ -634,7 +639,7 @@ theorem bg0_pair_h2
       exact (mul_le_of_le_one_left
         (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g U) hs2).trans hU3
     have hPQ : P - Q = s • (T - U) := by
-      rw [hP, hQ, smul_sub]
+      simpa only [hP, hQ] using (smul_sub s T U).symm
     have hPQ2 : covariantJetNormSq (I := I) (M := M) g 2 (P - Q) ≤ D2 ^ 2 := by
       rw [hPQ, covariantJetNormSq_smul]
       exact (mul_le_of_le_one_left
@@ -647,7 +652,7 @@ theorem bg0_pair_h2
         g 2 (2 : ℝ) (P - Q)‖ ≤ N := by
       rw [hPQ, ccTensorToHs_smul, norm_smul]
       exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
-        (by simpa using hTUn)
+        (by simpa only [one_mul] using hTUn)
     have hp := hpair gmT gmU P Q hPsymm hQsymm hPtie hQtie
       hδ_le hδ0 hδP hδQ hPn hQn
       R A D2 D3 hR hA hD2 hD3 hP2 hQ2 hP3 hQ3 hPQ2 hPQ3
@@ -692,13 +697,9 @@ theorem bg0_pair_h2
           (mul_le_mul_of_nonneg_left hPQn hB1R))
         (mul_le_mul_of_nonneg_left hPQn (mul_nonneg hB1R hA))
     exact hp.trans (pow_le_pow_left₀ hactual0 hlin 2)
-  have hpath := path_jetL2_le (I := I) (M := M)
+  exact path_jetL2_le (I := I) (M := M)
     g 2 2 2 Φ S metricPerturbationPathDomain_isOpen hSI hjoint
-    (B := B)
-    (by
-      intro s hs
-      simpa only [covariantJetNormSq, Nat.reduceAdd] using hpoint s hs)
-  simpa only [covariantJetNormSq, bg0PairInt, Φ, S, B, Nat.reduceAdd] using hpath
+    (B := B) hpoint
 
 theorem zeroOrderBackgroundCoefficient_pairing_h1_bound
     (hDim : Module.finrank ℝ E = 3)

@@ -205,7 +205,9 @@ theorem exists_contDiffOn_two_chart_of_minimizing_sequence
     exists_contDiffOn_one_chart_of_minimizing_sequence
       g hΦ hU hr hΦU hleft u hu hmin hs w hw hrep hL2 hae hweak v hv hvc hvw hvK hx₀
   have hz1 : ContDiffOn ℝ 1 z (Metric.ball x₀ ηc) := by
-    have heq : z = fun x => (χ (v x) - z₀) + z₀ := by funext x; dsimp only [z]; abel
+    have heq : z = fun x => (χ (v x) - z₀) + z₀ := by
+      funext x
+      exact (sub_add_cancel (χ (v x)) z₀).symm
     rw [heq]
     exact hzC1.add contDiffOn_const
   have hDz (k : Fin (Module.finrank ℝ E)) (x : V) (hx : x ∈ Metric.ball x₀ ηc) :
@@ -230,32 +232,19 @@ theorem exists_contDiffOn_two_chart_of_minimizing_sequence
     (contDiff_piLp_apply (p := 2) (i := k)).comp_contDiffOn hz1
   have hGeq (k : Fin (Module.finrank ℝ E)) :
       G k =ᵐ[volume.restrict (Metric.ball x₀ ρ)] (hza k).weakGrad := by
-    have hcomp (j : Fin 2) : (fun x => (hza k).weakGrad x j) =ᵐ[
-        volume.restrict (Metric.ball x₀ ρ)] (fun x => G k x j) := by
-      have hweakC := hasWeakPartialDeriv_of_contDiffOn Metric.isOpen_ball ((hZk k).mono hballc) j
-      have hGc : ContinuousOn (fun x => G k x j) (Metric.closedBall x₀ ρ) := by
-        have hh : ContinuousOn (fun x => fderiv ℝ (fun y => z y k) x
-            (EuclideanSpace.single j 1)) (Metric.ball x₀ ηc) :=
-          ((hZk k).continuousOn_fderiv_of_isOpen Metric.isOpen_ball le_rfl).clm_apply
-            continuousOn_const
-        apply (hh.mono hρc).congr
-        intro x hx
-        change G k x j = fderiv ℝ (fun y => z y k) x (EuclideanSpace.single j 1)
-        rw [(hDz k x (hρc hx)).fderiv]
-        simp only [innerSL_apply_apply, EuclideanSpace.inner_single_right, conj_trivial, one_mul]
-      have hi : IntegrableOn (fun x => G k x j) (Metric.ball x₀ ρ) :=
-        (hGc.integrableOn_compact (isCompact_closedBall _ _)).mono_set Metric.ball_subset_closedBall
-      have hder : (fun x => fderiv ℝ (fun y => z y k) x (EuclideanSpace.single j 1)) =ᵐ[
-          volume.restrict (Metric.ball x₀ ρ)] (fun x => G k x j) := by
-        filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
-        rw [(hDz k x (hballc hx)).fderiv]
-        simp only [innerSL_apply_apply, EuclideanSpace.inner_single_right, conj_trivial, one_mul]
-      exact DeGiorgi.HasWeakPartialDeriv.ae_eq Metric.isOpen_ball ((hza k).isWeakGrad j)
-        (hweakC.congr_ae EventuallyEq.rfl hder)
-        ((hza k).weakGrad_component_memLp j |>.locallyIntegrable (by norm_num)) hi.locallyIntegrable
-    filter_upwards [ae_all_iff.mpr hcomp] with x hx
+    let S := Metric.ball x₀ ρp ∩ Metric.ball x₀ ηc
+    have hS : IsOpen S := Metric.isOpen_ball.inter Metric.isOpen_ball
+    let hzk := DeGiorgi.MemW1pWitness.restrict hS inter_subset_left (hz k)
+    have hweak : (hza k).weakGrad =ᵐ[volume.restrict (Metric.ball x₀ ρ)]
+        DeGiorgi.smoothGradField (fun x => z x k) :=
+      hzk.weakGrad_ae_eq_smoothGradField_on_ball (by norm_num) hS
+        ((hZk k).mono inter_subset_right) (fun x hx => ⟨hρp' hx, hρc hx⟩)
+    filter_upwards [hweak, ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx hxB
+    rw [hx]
     ext j
-    exact (hx j).symm
+    change G k x j = fderiv ℝ (fun y => z y k) x (EuclideanSpace.single j 1)
+    rw [(hDz k x (hballc hxB)).fderiv]
+    simp only [innerSL_apply_apply, EuclideanSpace.inner_single_right, conj_trivial, one_mul]
   let α : ℝ≥0 := 1 / 8
   have hα : 0 < α := by norm_num [α]
   have hα1 : α < 1 := by norm_num [α]

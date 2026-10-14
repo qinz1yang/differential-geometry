@@ -40,11 +40,13 @@ theorem exists_continuousOn_tensorHsInclusion_eq_of_iteratedParameterDerivative_
         ← tensorHsInclusion_trans_apply, iteratedParameterDerivativeHs_zero,
         ContinuousLinearMap.id_apply] using (h x hx i).symm
   | succ m ih =>
-      let P :=
+      let P :
+          PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 1 + (m + 1) : ℕ) : ℝ)) →L[ℝ]
+            PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 1 + m : ℕ) : ℝ)) :=
         ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         (parameterDerivativeHs g (n + 1 + m)).comp
           (tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (by push_cast; linarith :
+            (by apply le_of_eq; push_cast <;> ring :
               ((n + 1 + m : ℕ) : ℝ) + 1 ≤ ((n + 1 + (m + 1) : ℕ) : ℝ))))
       obtain ⟨du, hdu, hduproj⟩ := ih (fun x => P (u x))
         (P.continuous.comp_continuousOn hu) (by
@@ -52,51 +54,60 @@ theorem exists_continuousOn_tensorHsInclusion_eq_of_iteratedParameterDerivative_
           simpa only [P, ContinuousLinearMap.piLpMap_apply,
             ContinuousLinearMap.comp_apply, iteratedParameterDerivativeHs_succ_apply]
             using h x hx i)
-      let J :=
+      let J :
+          PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 1 + (m + 1) : ℕ) : ℝ)) →L[ℝ]
+            PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + m : ℕ) : ℝ) + 2)) :=
         ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by push_cast; linarith :
+          (by apply le_of_eq; push_cast <;> ring :
             ((n + m : ℕ) : ℝ) + 2 ≤ ((n + 1 + (m + 1) : ℕ) : ℝ)))
-      let K :=
+      let K : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + m : ℕ) : ℝ)) →L[ℝ]
+          PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + m : ℕ) : ℝ) + 2)) :=
         ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by push_cast; linarith :
+          (by apply le_of_eq; push_cast <;> ring :
             ((n + m : ℕ) : ℝ) + 2 ≤ ((n + 2 + m : ℕ) : ℝ)))
       obtain ⟨w, hw, hwproj⟩ :=
         exists_continuousOn_tensorHsInclusion_eq_of_parameterDerivative_lift
-          g (n + m) (σ := ((n + 1 + m : ℕ) : ℝ)) (by push_cast; linarith)
+          g (n + m) (σ := ((n + 1 + m : ℕ) : ℝ)) (by apply le_of_eq; push_cast <;> ring)
           (fun x => J (u x)) (fun x => K (du x))
           (J.continuous.comp_continuousOn hu) (K.continuous.comp_continuousOn hdu) (by
             intro x hx i
-            have hi := congrArg (fun z => z i) (hduproj x hx)
+            have hi := congrArg
+              (fun z : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 1 + m : ℕ) : ℝ)) => z i)
+              (hduproj x hx)
             simp only [P, ContinuousLinearMap.piLpMap_apply,
               ContinuousLinearMap.comp_apply] at hi
             simp only [J, K, ContinuousLinearMap.piLpMap_apply,
               ← tensorHsInclusion_trans_apply]
             have hc := parameterDerivativeHs_tensorHsInclusion g
-              (show n + m + 1 ≤ n + 1 + m by omega)
+              (Nat.add_right_comm n m 1).le
               (tensorHsInclusion (g := g) (r := 0) (s := 0)
-                (by push_cast; linarith :
+                (by apply le_of_eq; push_cast <;> ring :
                   ((n + 1 + m : ℕ) : ℝ) + 1 ≤ ((n + 1 + (m + 1) : ℕ) : ℝ))
                 (u x i))
             have hp := congrArg (tensorHsInclusion (g := g) (r := 0) (s := 0)
-              (by push_cast; linarith :
+              (by apply le_of_eq; push_cast <;> ring :
                 ((n + 1 + m : ℕ) : ℝ) ≤ ((n + m + 1 : ℕ) : ℝ))) hc
             simp only [← tensorHsInclusion_trans_apply,
               tensorHsInclusion_refl_apply] at hp
             exact hp.trans hi.symm)
-      let L :=
+      let L :
+          PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + m + 1 : ℕ) : ℝ) + 2)) →L[ℝ]
+            PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n + 2 + (m + 1) : ℕ) : ℝ)) :=
         ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by push_cast; linarith :
+          (by apply le_of_eq; push_cast <;> ring :
             ((n + 2 + (m + 1) : ℕ) : ℝ) ≤ ((n + m + 1 : ℕ) : ℝ) + 2))
       refine ⟨fun x => L (w x), L.continuous.comp_continuousOn hw, ?_⟩
       intro x hx
       apply PiLp.ext
       intro i
-      have hi := congrArg (fun z => z i) (hwproj x hx)
+      have hi := congrArg
+        (fun z : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + m : ℕ) : ℝ) + 2)) => z i)
+        (hwproj x hx)
       have hp := congrArg (tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (by push_cast; linarith :
+        (by apply le_of_eq; push_cast <;> ring :
           ((n + 1 + (m + 1) : ℕ) : ℝ) ≤ ((n + m : ℕ) : ℝ) + 2)) hi
       simpa only [J, L, ContinuousLinearMap.piLpMap_apply,
         ← tensorHsInclusion_trans_apply, tensorHsInclusion_refl_apply] using hp

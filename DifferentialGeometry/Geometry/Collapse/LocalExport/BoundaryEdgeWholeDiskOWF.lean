@@ -75,10 +75,9 @@ theorem edge_wholeDisk_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (
         S.edgeRatio_BAUGD j (C.toChain.E q.val) = a ∧
         C.toChain.heightRatio q.val - δ = 4 * Δ} := by
   obtain ⟨hΛ, hΔ0, -, -, -, -, -, -, -, hΔ1, hLΛ, -⟩ := C.std
-  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
+  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith only [hLΛ]
   have hb8 : b * (1000 * Δ) ≤ 1 := by
-    have := (le_div_iff₀ (by positivity : (0 : ℝ) < 1000 * Δ)).mp hb
-    linarith
+    exact (le_div_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 1000) hΔ0)).mp hb
   obtain ⟨-, hηs, hHs, -, Q, hQc, hQY, hQi⟩ := S.edge_buffer_OWF hΔ1 hμ hτ hlam hσc hb8 j
   obtain ⟨φ₀, hφ₀, hφ₀r, hφ₀b⟩ := S.edge_zeroDisk_OWF hΔ0 j
   set Y := S.edgeSource_OWF j with hYdef
@@ -122,16 +121,18 @@ theorem edge_wholeDisk_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (
       (1 - τ') * η y + τ' * (gq y - a) = 0 → (1 - τ') * H₀ y + τ' * Tq y ≤ 4 * Δ → y ∈ Q := by
     intro τ' hτ' y hy hfib hH
     obtain ⟨hη41, ht42, -⟩ := C.edge_trace_OWF hc hC j ha hτ' hδ0 hδ hy hfib hH
-    exact interior_subset (hQi ⟨hy.1, by linarith, ht42⟩)
+    exact interior_subset (hQi ⟨hy.1, by linarith only [hη41, hΔ0], ht42⟩)
   have hmemY : ∀ q, (letI := inducedMetricSpace S.completion.metric
       dist q j.1 < 100 * Δ * S.rho j.1) → η q = 0 → H₀ q ≤ 4 * Δ → q ∈ Y := by
     intro q hq hη hH
-    have h5 : |η q| < 5 * Δ := by rw [hη, abs_zero]; positivity
+    have h5 : |η q| < 5 * Δ := by
+      rw [hη, abs_zero]
+      exact mul_pos (by norm_num) hΔ0
     refine ⟨hq, h5, ?_⟩
-    have := (edgeRowHeight_le_iff (F := S.edgeSmoothing_BAUGD) (ρ := fun x => S.rho x.val)
+    have hraw := (edgeRowHeight_le_iff (F := S.edgeSmoothing_BAUGD) (ρ := fun x => S.rho x.val)
       hΔ0).mp hH
     change S.edgeSmoothing_BAUGD q / S.rho q.val < 5 * Δ
-    linarith
+    linarith only [hraw, hΔ0]
   have hφ₀r' : range φ₀ = {y | y ∈ (O : Set (W.pieceInterior ⊤)) ∧
       (1 - 0) * η y + 0 * (gq y - a) = 0 ∧ (1 - 0) * H₀ y + 0 * Tq y ≤ 4 * Δ} := by
     rw [hφ₀r]

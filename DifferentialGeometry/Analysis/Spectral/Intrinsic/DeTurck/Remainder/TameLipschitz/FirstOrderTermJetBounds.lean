@@ -662,6 +662,12 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
             F l * (1 + ∑ q ∈ Finset.range (l + 2),
               ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2) := by
   classical
+  have weighted_four_term {A B C D AB ABC ABCD : ℝ}
+      (h₁ : ABCD ≤ 2 * ABC + 2 * D)
+      (h₂ : ABC ≤ 2 * AB + 2 * C)
+      (h₃ : AB ≤ 2 * A + 2 * B) :
+      ABCD ≤ 8 * A + 8 * B + 4 * C + 2 * D := by
+    linarith only [h₁, h₂, h₃]
   obtain ⟨Fcd, hFcd_nn, hFcd⟩ :=
     pAO_connectionDifferenceSection_jetL2_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Λcd, Fcdtr, hΛcd_nn, hFcdtr_nn, hcd⟩ :=
@@ -674,7 +680,9 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
       (lieCorrectionZeroFixCd (I := I) (M := M) g₀ g_bg)
   obtain ⟨C2b, hC2b_nn, hC2b⟩ := lieCorrectionZero_twoTerm_fn (I := I) (M := M) g₀ 1 1 2 1
   set nQ : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * max δ₀ 0 ^ 2 with hnQ_def
-  have hnQ_nn : 0 ≤ nQ := by rw [hnQ_def]; positivity
+  have hnQ_nn : 0 ≤ nQ := by
+    rw [hnQ_def]
+    exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
   set FB : ℕ → ℝ := fun l => ∑ q ∈ Finset.range (l + 1),
     ‖iteratedCovGrad (I := I) g₀ 0 3 q (lieCorrectionZeroLowFix (I := I) (M := M) g₀ g_bg)‖ ^ 2
     with hFB_def
@@ -701,7 +709,12 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
       have := hFB_nn l
       have := hFC_nn l
       have := hFD_nn l
-      linarith, ?_⟩
+      exact add_nonneg
+        (add_nonneg
+          (add_nonneg (mul_nonneg (by norm_num) (hFcdS_nn l))
+            (mul_nonneg (by norm_num) (hFB_nn l)))
+          (mul_nonneg (by norm_num) (hFC_nn l)))
+        (mul_nonneg (by norm_num) (hFD_nn l)), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδP hPball l
   set W : ℝ := 1 + ∑ q ∈ Finset.range (l + 2),
     ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2 with hW_def
@@ -710,7 +723,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     have : (0 : ℝ) ≤ ∑ q ∈ Finset.range (l + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2 :=
       Finset.sum_nonneg fun _ _ => sq_nonneg _
-    linarith
+    exact le_add_of_nonneg_right this
   have hW_nn : (0 : ℝ) ≤ W := le_trans zero_le_one hW1
   obtain ⟨hWB0, _⟩ := lieCorrectionZero_WB_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδP hPball
   obtain ⟨hcd0, _⟩ := hcd g₁ P htie hδ_le hδ0 hδP hPball
@@ -739,7 +752,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
         ∑ j ∈ Finset.range (l + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
       Finset.sum_le_sum_of_subset_of_nonneg (pAO_range_subset (by omega : q + 1 ≤ l + 2))
         (fun _ _ _ => sq_nonneg _)
-    linarith
+    exact le_trans hmono (le_add_of_nonneg_left zero_le_one)
   have hcdsum : ∀ q : ℕ, q ≤ l →
       ∑ n ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)‖ ^ 2 ≤
@@ -759,7 +772,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
           ∑ q' ∈ Finset.range (l + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 q' P‖ ^ 2 :=
         Finset.sum_le_sum_of_subset_of_nonneg (pAO_range_subset hnle)
           (fun _ _ _ => sq_nonneg _)
-      linarith
+      exact add_le_add le_rfl hmono
     refine le_trans (Finset.sum_le_sum hstep) ?_
     rw [hFcdS_def, Finset.sum_mul]
   have hstep : ∀ q ∈ Finset.range (l + 1),
@@ -788,7 +801,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
       (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
     have k3 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieCorrectionZeroLowFix (I := I) (M := M) g₀ g_bg)
-    linarith [k1, k2, k3]
+    exact weighted_four_term k1 k2 k3
   refine le_trans (Finset.sum_le_sum hstep) ?_
   have hsplit : ∑ q ∈ Finset.range (l + 1),
       (8 * ‖iteratedCovGrad (I := I) g₀ 0 3 q (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ ^ 2 +
@@ -833,7 +846,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
       (C2b q) Λcd nQ (FcdS q * W) W
       (hC2b_nn q) hΛcd_nn hnQ_nn hcd0 hWB0 (hcdsum q hq_le) (hWBsum q hq_le)
       (hC2b q)) ?_
-    exact le_of_eq (by ring)
+    exact le_of_eq (by simp only [add_mul, mul_assoc])
   have hDsum : ∑ q ∈ Finset.range (l + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 3 q (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ g_bg)‖ ^ 2 ≤
       FD l * W := by
@@ -854,16 +867,27 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     have hfac : (0 : ℝ) ≤ diagonalGridGrowthFactor (E := E) q * C2b q :=
       mul_nonneg hgd (hC2b_nn q)
     have hin : nQ * Ffx q + Λfx * W ≤ (nQ * Ffx q + Λfx) * W := by
-      have : (nQ * Ffx q + Λfx) * W = nQ * Ffx q * W + Λfx * W := by ring
-      linarith [hbase, this]
+      have : (nQ * Ffx q + Λfx) * W = nQ * Ffx q * W + Λfx * W := by
+        rw [add_mul]
+      rw [this]
+      exact add_le_add hbase le_rfl
     calc diagonalGridGrowthFactor (E := E) q * (C2b q * (nQ * Ffx q + Λfx * W))
-        = diagonalGridGrowthFactor (E := E) q * C2b q * (nQ * Ffx q + Λfx * W) := by ring
+        = diagonalGridGrowthFactor (E := E) q * C2b q * (nQ * Ffx q + Λfx * W) := by
+          simp only [mul_assoc]
       _ ≤ diagonalGridGrowthFactor (E := E) q * C2b q * ((nQ * Ffx q + Λfx) * W) :=
           mul_le_mul_of_nonneg_left hin hfac
-      _ = diagonalGridGrowthFactor (E := E) q * (C2b q * (nQ * Ffx q + Λfx)) * W := by ring
+      _ = diagonalGridGrowthFactor (E := E) q * (C2b q * (nQ * Ffx q + Λfx)) * W := by
+          simp only [mul_assoc]
   have hexp : (8 * FcdS l + 8 * FB l + 4 * FC l + 2 * FD l) * W =
-      8 * (FcdS l * W) + 8 * (FB l * W) + 4 * (FC l * W) + 2 * (FD l * W) := by ring
-  linarith [hAsum, hBsum, hCsum, hDsum, hexp]
+      8 * (FcdS l * W) + 8 * (FB l * W) + 4 * (FC l * W) + 2 * (FD l * W) := by
+    simp only [add_mul, mul_assoc]
+  rw [hexp]
+  exact add_le_add
+    (add_le_add
+      (add_le_add (mul_le_mul_of_nonneg_left hAsum (by norm_num))
+        (mul_le_mul_of_nonneg_left hBsum (by norm_num)))
+      (mul_le_mul_of_nonneg_left hCsum (by norm_num)))
+    (mul_le_mul_of_nonneg_left hDsum (by norm_num))
 
 theorem pAO_deTurckLieFirstOrderBackgroundCoefficient_jetL2_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)

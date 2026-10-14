@@ -186,7 +186,8 @@ theorem zero_derivative_comparison_KA5_BAUGP
     exact (@KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _
       Ai.split).le
   set ε' := γ + ζ + E₀ + β 2 with hε'
-  have hε0 : 0 ≤ ε' := by positivity
+  have hε0 : 0 ≤ ε' :=
+    add_nonneg (add_nonneg (add_nonneg hγ0 hζ.le) hE0) hβ0
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; linarith only [mem_ball.mp hx, hri]
   set s₀ := (P.zero.zero k hk).radius / ρ i with hs₀
@@ -200,23 +201,26 @@ theorem zero_derivative_comparison_KA5_BAUGP
       (s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) := fun v => by
     rw [hfdef, smul_apply, smulRight_single_apply_KA4]
     ext m
-    fin_cases m
-    simp
+    have hm : m = (0 : Fin 1) := Subsingleton.elim _ _
+    subst m
+    rfl
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
     intro a
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
-    have hfa : ((EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f) v =
+    have ha : a = (0 : Fin 1) := Subsingleton.elim _ _
+    subst a
+    refine ContinuousLinearMap.opNorm_le_bound _ (add_nonneg zero_le_one hε0) fun v => ?_
+    have hfa : ((EuclideanSpace.proj (0 : Fin 1) : StrongDual ℝ ℝ¹).comp f) v =
         s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v := by
-      fin_cases a
       change (f v) 0 = _
       rw [hfv]
-      simp
+      rfl
     rw [hfa, Real.norm_eq_abs, hnorm v]
     have hb := zero_adapted_deriv_bound_KA5_BAUGP P hk h1 h2 hri hΛi v
     have hsq : s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v =
         (ρ i)⁻¹ *
           ((P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) := by
-      rw [hs₀]; field_simp
+      rw [hs₀, div_eq_mul_inv]
+      ac_rfl
     have hsq2 : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) =
         (ρ i)⁻¹ * Real.sqrt (g.inner x v v) := by
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]
@@ -231,7 +235,7 @@ theorem zero_derivative_comparison_KA5_BAUGP
             mul_nonneg (inv_pos.mpr hri).le hv0
           simpa only [mul_left_comm] using mul_le_mul_of_nonneg_right this h0
   have hgb : ‖gg‖ ≤ 1 + ε' := by
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ (add_nonneg zero_le_one hε0) fun v => ?_
     have h := circleAdapted_gram_upper_KA2_BAUGP P' hγ0 hi hxi v
     rw [hnorm v]
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
@@ -242,26 +246,27 @@ theorem zero_derivative_comparison_KA5_BAUGP
   have htests : ∀ a : Fin 1, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
     intro a
+    have ha : a = (0 : Fin 1) := Subsingleton.elim _ _
+    subst a
     obtain ⟨w₀, hw₀, ho, hr⟩ := zero_component_saturation_KA5_BAUGP P hi hk hx h1 h2 hΛi hζ hζ1 hβ
         hE A
       hA hTR
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
     · rw [hnorm, gInner_smul_self, hw₀]
-      have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by field_simp
+      have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by
+        rw [mul_one, ← mul_pow, inv_mul_cancel₀ (ne_of_gt hri), one_pow]
       rw [this, Real.sqrt_one]
-    · fin_cases a
-      change 1 - ε' ≤ (f (ρ i • w₀)) 0
+    · change 1 - ε' ≤ (f (ρ i • w₀)) 0
       rw [hfv, map_smul, smul_eq_mul]
       have he : (EuclideanSpace.single (0 : Fin 1)
           (s₀ * (ρ i * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀)) : ℝ¹) 0 =
           (P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀ := by
         simp only [PiLp.single_apply, ite_true]
         rw [hs₀]
-        field_simp
+        rw [← mul_assoc, div_mul_cancel₀ _ (ne_of_gt hri)]
       rw [he]
       exact ho
-    · fin_cases a
-      have hge : gg (ρ i • w₀) =
+    · have hge : gg (ρ i • w₀) =
           ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w₀ := map_smul
               _ _ _
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
@@ -271,8 +276,7 @@ theorem zero_derivative_comparison_KA5_BAUGP
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w
   rw [hnorm w] at hw
-  have hcast : ((1 : ℕ) : ℝ) = 1 := by norm_num
-  rw [hcast, one_mul] at hRz
+  simp only [Nat.cast_one, one_mul] at hRz
   have hfw : (f - A.comp gg) w = EuclideanSpace.single 0
       (s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w) -
         A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w) := by

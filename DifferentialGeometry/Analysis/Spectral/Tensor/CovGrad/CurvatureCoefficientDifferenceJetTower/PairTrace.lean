@@ -839,15 +839,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_diagon
   have hWW_nn : 0 ≤ WW := by
     rw [hWW_def]
     exact Finset.sum_nonneg fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
-  have hWW_ge1 : (1 : ℝ) ≤ WW := by
-    rw [hWW_def]
-    calc (1 : ℝ) = Combinatorics.antidiagonalTupleGrid b 0 :=
-          (Combinatorics.antidiagonalTupleGrid_zero b).symm
-      _ ≤ ∑ k ∈ Finset.range (i + 3), Combinatorics.antidiagonalTupleGrid b k :=
-          Finset.single_le_sum
-            (f := fun k => Combinatorics.antidiagonalTupleGrid b k)
-            (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
-            (Finset.mem_range.mpr (by omega))
   clear_value WW
   rw [riemannG1LoweringDifference_slotInsert_repr (I := I) (M := M) g₀ g₁ T htie]
   rw [riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
@@ -927,13 +918,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_diagon
               (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁))).toSection x) :=
       Finset.sum_nonneg fun l _ =>
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + l) x _
-    have hsum2_nn : 0 ≤ ∑ l ∈ Finset.range (i + 1 - i'),
-        (2 * CAd l * (∑ k ∈ Finset.range (l + 3), Combinatorics.antidiagonalTupleGrid b k) +
-          2 * cbg l) := by
-      refine Finset.sum_nonneg fun l _ => add_nonneg ?_ ?_
-      · exact mul_nonneg (mul_nonneg (by norm_num) (hCAd_nn l))
-          (Finset.sum_nonneg fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
-      · exact mul_nonneg (by norm_num) (hcbg_nn l)
     have hpairsum : ∀ gsA : ℝ, 0 ≤ gsA →
         (∀ m3ok : ∀ l ∈ Finset.range (i + 1 - i'),
           gsA * (∑ k ∈ Finset.range (l + 3), Combinatorics.antidiagonalTupleGrid b k) ≤
@@ -981,211 +965,97 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannG1LoweringDifference_diagon
             ((iteratedCovGrad (I := I) g₀ 0 2 i'
               (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) :=
       riemannianFiberNormSq_iteratedCovGrad_slotInsert3_perturbationSharp_le (I := I) (M := M) g₀ T i' x
-    cases i' with
-    | zero =>
-        have hsym0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 0) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 0
-              (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤
-            (Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 := by
-          rw [iteratedCovGrad_zero]
-          refine le_trans (riemannianFiberNormSq_ccTensor02Symm_zero_le_of_ball (I := I) (M := M) g₀ T hδ0 hbound x) ?_
+    have hgsA_nn : 0 ≤ ∑ k ∈ Finset.range (i' + 1),
+        Combinatorics.antidiagonalTupleGrid b k :=
+      Finset.sum_nonneg fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+    have hfac : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1 :=
+      le_add_of_nonneg_left (mul_nonneg (sq_nonneg _) (sq_nonneg _))
+    have hsym_le : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i') x
+        ((iteratedCovGrad (I := I) g₀ 0 2 i'
+          (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤
+        ((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1) *
+          ∑ k ∈ Finset.range (i' + 1), Combinatorics.antidiagonalTupleGrid b k := by
+      cases i' with
+      | zero =>
+          rw [Finset.sum_range_one, Combinatorics.antidiagonalTupleGrid_zero, mul_one,
+            iteratedCovGrad_zero]
+          refine le_trans
+            (riemannianFiberNormSq_ccTensor02Symm_zero_le_of_ball
+              (I := I) (M := M) g₀ T hδ0 hbound x) ?_
           have hδsq : δ ^ 2 ≤ δ₀ ^ 2 :=
             (sq_le_sq₀ hδ0 (le_trans hδ0 hδ_le)).2 hδ_le
-          exact mul_le_mul_of_nonneg_left hδsq (sq_nonneg _)
-        have hm3 : ∀ l ∈ Finset.range (i + 1 - 0),
-            ((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2) *
-              (∑ k ∈ Finset.range (l + 3), Combinatorics.antidiagonalTupleGrid b k) ≤
-            ((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2) *
-              (gridSumPairCount (0 + 1) (l + 3) * WW) := by
-          intro l hl
-          refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-          have hl_le : l ≤ i := by
-            rw [Finset.mem_range] at hl; omega
-          have hgs := gridSum_mul_gridSum_le b hb (0 + 1) (l + 3) (i + 3) (by omega)
-          have h1eq : (∑ k ∈ Finset.range (0 + 1),
-              Combinatorics.antidiagonalTupleGrid b k) = 1 := by
-            rw [Finset.sum_range_one, Combinatorics.antidiagonalTupleGrid_zero]
-          rw [h1eq, one_mul] at hgs
-          refine le_trans hgs ?_
-          refine mul_le_mul_of_nonneg_left ?_ (gridSumPairCount_nonneg _ _)
-          exact hgsum_le_WW (i + 3) (le_refl _)
-        calc riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + 0) x
-              ((iteratedCovGrad (I := I) g₀ 4 4 0
-                (slotInsertEndoCc (I := I) (M := M) g₀ 3
-                  (perturbationSharpEndoField (I := I) (M := M) g₀ T))).toSection x) *
-            ∑ l ∈ Finset.range (i + 1 - 0),
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
-                ((iteratedCovGrad (I := I) g₀ 0 4 l
-                  (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-                    (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁))).toSection x)
-            ≤ ((Module.finrank ℝ E : ℝ) ^ 3 *
-                ((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2)) *
-              ∑ l ∈ Finset.range (i + 1 - 0),
-                (2 * CAd l * (∑ k ∈ Finset.range (l + 3),
-                  Combinatorics.antidiagonalTupleGrid b k) + 2 * cbg l) := by
-              refine mul_le_mul (le_trans hSIsymm ?_) hA2 hprod_nn1
-                (mul_nonneg (pow_nonneg (Nat.cast_nonneg _) 3)
-                  (mul_nonneg (sq_nonneg _) (sq_nonneg _)))
-              exact mul_le_mul_of_nonneg_left hsym0
-                (pow_nonneg (Nat.cast_nonneg _) 3)
-          _ = (Module.finrank ℝ E : ℝ) ^ 3 *
-              (((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2) *
-                ∑ l ∈ Finset.range (i + 1 - 0),
-                  (2 * CAd l * (∑ k ∈ Finset.range (l + 3),
-                    Combinatorics.antidiagonalTupleGrid b k) + 2 * cbg l)) := by ac_rfl
-          _ ≤ (Module.finrank ℝ E : ℝ) ^ 3 *
-              ((∑ l ∈ Finset.range (i + 1 - 0),
-                (2 * CAd l * gridSumPairCount (0 + 1) (l + 3) + 2 * cbg l)) *
-                (((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2) * WW)) := by
-              refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-              rw [Finset.mul_sum, Finset.sum_mul]
-              refine Finset.sum_le_sum fun l hl => ?_
-              have hc0nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 :=
-                mul_nonneg (sq_nonneg _) (sq_nonneg _)
-              have hCADl := hCAd_nn l
-              have hcbgl := hcbg_nn l
-              have hml := hm3 l hl
-              have hgsl_nn : 0 ≤ ∑ k ∈ Finset.range (l + 3),
-                  Combinatorics.antidiagonalTupleGrid b k :=
-                Finset.sum_nonneg fun k _ =>
-                  Combinatorics.antidiagonalTupleGrid_nonneg b hb k
-              have hgspc_nn := gridSumPairCount_nonneg (0 + 1) (l + 3)
-              nlinarith only [mul_le_mul_of_nonneg_left hml (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hCADl),
-                mul_nonneg hc0nn hcbgl, hWW_ge1, hWW_nn,
-                mul_nonneg (mul_nonneg hc0nn hcbgl) (sub_nonneg.mpr hWW_ge1)]
-          _ ≤ ((Module.finrank ℝ E : ℝ) ^ 3 * BB i 0) * WW := by
-              rw [hBBval i 0]
-              have hsum_nn := hBBsum_nn i 0
-              have hc0nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 := by positivity
-              have hfr3 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 3 := by positivity
-              have hstep : ((∑ l ∈ Finset.range (i + 1 - 0),
-                  (2 * CAd l * gridSumPairCount (0 + 1) (l + 3) + 2 * cbg l)) *
-                    (((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2) * WW)) ≤
-                  (((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1) *
-                    ∑ l ∈ Finset.range (i + 1 - 0),
-                      (2 * CAd l * gridSumPairCount (0 + 1) (l + 3) + 2 * cbg l)) * WW := by
-                have hsum_nn0 := hBBsum_nn i 0
-                nlinarith only [mul_nonneg hsum_nn0 hWW_nn]
-              calc (Module.finrank ℝ E : ℝ) ^ 3 *
-                    ((∑ l ∈ Finset.range (i + 1 - 0),
-                      (2 * CAd l * gridSumPairCount (0 + 1) (l + 3) + 2 * cbg l)) *
-                      (((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2) * WW))
-                  ≤ (Module.finrank ℝ E : ℝ) ^ 3 *
-                      ((((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1) *
-                        ∑ l ∈ Finset.range (i + 1 - 0),
-                          (2 * CAd l * gridSumPairCount (0 + 1) (l + 3) + 2 * cbg l)) * WW) :=
-                    mul_le_mul_of_nonneg_left hstep hfr3
-                _ = ((Module.finrank ℝ E : ℝ) ^ 3 *
-                      (((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1) *
-                        ∑ l ∈ Finset.range (i + 1 - 0),
-                          (2 * CAd l * gridSumPairCount (0 + 1) (l + 3) + 2 * cbg l))) * WW := by
-                    ac_rfl
-    | succ i'' =>
-        have hb_le_grid : b (i'' + 1) ≤ Combinatorics.antidiagonalTupleGrid b (i'' + 1) := by
-          have hmem : (fun _ : Fin 1 => (i'' + 1)) ∈
-              Finset.Nat.antidiagonalTuple 1 (i'' + 1) := by
-            rw [Finset.Nat.mem_antidiagonalTuple]
-            rw [Fin.sum_univ_one]
-          have := prodTerm_le_antidiagonalTupleGrid b hb (i'' + 1) 1
-            (show (1 : ℕ) < (i'' + 1) + 1 by omega) (fun _ => (i'' + 1)) hmem
-          simpa using this
-        have hgrid_le_gsum : Combinatorics.antidiagonalTupleGrid b (i'' + 1) ≤
-            ∑ k ∈ Finset.range ((i'' + 1) + 1), Combinatorics.antidiagonalTupleGrid b k :=
-          Finset.single_le_sum
-            (f := fun k => Combinatorics.antidiagonalTupleGrid b k)
-            (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
-            (Finset.mem_range.mpr (by omega))
-        have hsym_le : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i'' + 1)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (i'' + 1)
-              (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) ≤
-            ∑ k ∈ Finset.range ((i'' + 1) + 1), Combinatorics.antidiagonalTupleGrid b k :=
-          le_trans (riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise (I := I) (M := M) g₀ T (i'' + 1) x)
-            (le_trans hb_le_grid hgrid_le_gsum)
-        have hm3 : ∀ l ∈ Finset.range (i + 1 - (i'' + 1)),
-            (∑ k ∈ Finset.range ((i'' + 1) + 1), Combinatorics.antidiagonalTupleGrid b k) *
-              (∑ k ∈ Finset.range (l + 3), Combinatorics.antidiagonalTupleGrid b k) ≤
-            gridSumPairCount ((i'' + 1) + 1) (l + 3) * WW := by
-          intro l hl
-          have hl_le : l ≤ i - (i'' + 1) := by
-            rw [Finset.mem_range] at hl
-            omega
-          have hii : i'' + 1 ≤ i := hi'le
-          have hgs := gridSum_mul_gridSum_le b hb ((i'' + 1) + 1) (l + 3) (i + 3) (by omega)
-          refine le_trans hgs ?_
-          refine mul_le_mul_of_nonneg_left ?_ (gridSumPairCount_nonneg _ _)
-          exact hgsum_le_WW (i + 3) (le_refl _)
-        have hgsA_le : (∑ k ∈ Finset.range ((i'' + 1) + 1),
-            Combinatorics.antidiagonalTupleGrid b k) ≤ WW :=
-          hgsum_le_WW ((i'' + 1) + 1) (by omega)
-        have hgsA_nn : 0 ≤ ∑ k ∈ Finset.range ((i'' + 1) + 1),
-            Combinatorics.antidiagonalTupleGrid b k :=
-          Finset.sum_nonneg fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
-        have hmain := hpairsum (∑ k ∈ Finset.range ((i'' + 1) + 1),
-          Combinatorics.antidiagonalTupleGrid b k) hgsA_nn
-          (fun l hl => by
-            calc (∑ k ∈ Finset.range ((i'' + 1) + 1),
-                  Combinatorics.antidiagonalTupleGrid b k) *
-                  (∑ k ∈ Finset.range (l + 3), Combinatorics.antidiagonalTupleGrid b k)
-                ≤ gridSumPairCount ((i'' + 1) + 1) (l + 3) * WW := hm3 l hl)
-          hgsA_le
-        calc riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + (i'' + 1)) x
-              ((iteratedCovGrad (I := I) g₀ 4 4 (i'' + 1)
-                (slotInsertEndoCc (I := I) (M := M) g₀ 3
-                  (perturbationSharpEndoField (I := I) (M := M) g₀ T))).toSection x) *
-            ∑ l ∈ Finset.range (i + 1 - (i'' + 1)),
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
-                ((iteratedCovGrad (I := I) g₀ 0 4 l
-                  (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-                    (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁))).toSection x)
-            ≤ ((Module.finrank ℝ E : ℝ) ^ 3 *
-                ∑ k ∈ Finset.range ((i'' + 1) + 1), Combinatorics.antidiagonalTupleGrid b k) *
-              ∑ l ∈ Finset.range (i + 1 - (i'' + 1)),
-                (2 * CAd l * (∑ k ∈ Finset.range (l + 3),
-                  Combinatorics.antidiagonalTupleGrid b k) + 2 * cbg l) := by
-              refine mul_le_mul (le_trans hSIsymm ?_) hA2 hprod_nn1
-                (mul_nonneg (pow_nonneg (Nat.cast_nonneg _) 3) hgsA_nn)
-              exact mul_le_mul_of_nonneg_left hsym_le
-                (pow_nonneg (Nat.cast_nonneg _) 3)
-          _ = (Module.finrank ℝ E : ℝ) ^ 3 *
-              ((∑ k ∈ Finset.range ((i'' + 1) + 1), Combinatorics.antidiagonalTupleGrid b k) *
-                ∑ l ∈ Finset.range (i + 1 - (i'' + 1)),
-                  (2 * CAd l * (∑ k ∈ Finset.range (l + 3),
-                    Combinatorics.antidiagonalTupleGrid b k) + 2 * cbg l)) := by ac_rfl
-          _ ≤ (Module.finrank ℝ E : ℝ) ^ 3 *
-              ((∑ l ∈ Finset.range (i + 1 - (i'' + 1)),
-                (2 * CAd l * gridSumPairCount ((i'' + 1) + 1) (l + 3) + 2 * cbg l)) * WW) := by
-              have hfr3' : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 3 :=
-                pow_nonneg (Nat.cast_nonneg _) _
-              exact mul_le_mul_of_nonneg_left hmain hfr3'
-          _ ≤ ((Module.finrank ℝ E : ℝ) ^ 3 * BB i (i'' + 1)) * WW := by
-              rw [hBBval i (i'' + 1)]
-              have hsum_nn := hBBsum_nn i (i'' + 1)
-              have hc0nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 :=
-                mul_nonneg (sq_nonneg _) (sq_nonneg _)
-              have hfr3 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 3 :=
-                pow_nonneg (Nat.cast_nonneg _) _
-              have hstep : (∑ l ∈ Finset.range (i + 1 - (i'' + 1)),
-                  (2 * CAd l * gridSumPairCount ((i'' + 1) + 1) (l + 3) + 2 * cbg l)) ≤
-                  ((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1) *
-                    ∑ l ∈ Finset.range (i + 1 - (i'' + 1)),
-                      (2 * CAd l * gridSumPairCount ((i'' + 1) + 1) (l + 3) + 2 * cbg l) := by
-                have hfac : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1 :=
-                  le_add_of_nonneg_left hc0nn
-                simpa only [one_mul] using mul_le_mul_of_nonneg_right hfac hsum_nn
-              calc (Module.finrank ℝ E : ℝ) ^ 3 *
-                    ((∑ l ∈ Finset.range (i + 1 - (i'' + 1)),
-                      (2 * CAd l * gridSumPairCount ((i'' + 1) + 1) (l + 3) + 2 * cbg l)) * WW)
-                  = ((Module.finrank ℝ E : ℝ) ^ 3 *
-                      ∑ l ∈ Finset.range (i + 1 - (i'' + 1)),
-                        (2 * CAd l * gridSumPairCount ((i'' + 1) + 1) (l + 3) + 2 * cbg l)) *
-                      WW := by ac_rfl
-                _ ≤ ((Module.finrank ℝ E : ℝ) ^ 3 *
-                      (((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1) *
-                        ∑ l ∈ Finset.range (i + 1 - (i'' + 1)),
-                          (2 * CAd l * gridSumPairCount ((i'' + 1) + 1) (l + 3) + 2 * cbg l))) *
-                      WW := by
-                    refine mul_le_mul_of_nonneg_right ?_ hWW_nn
-                    exact mul_le_mul_of_nonneg_left hstep hfr3
+          exact le_trans (mul_le_mul_of_nonneg_left hδsq (sq_nonneg _))
+            (le_add_of_nonneg_right (by norm_num))
+      | succ i'' =>
+          have hb_le_grid : b (i'' + 1) ≤ Combinatorics.antidiagonalTupleGrid b (i'' + 1) := by
+            have hmem : (fun _ : Fin 1 => (i'' + 1)) ∈
+                Finset.Nat.antidiagonalTuple 1 (i'' + 1) := by
+              rw [Finset.Nat.mem_antidiagonalTuple]
+              rw [Fin.sum_univ_one]
+            have := prodTerm_le_antidiagonalTupleGrid b hb (i'' + 1) 1
+              (show (1 : ℕ) < (i'' + 1) + 1 by omega) (fun _ => (i'' + 1)) hmem
+            simpa using this
+          have hgrid_le_gsum : Combinatorics.antidiagonalTupleGrid b (i'' + 1) ≤
+              ∑ k ∈ Finset.range ((i'' + 1) + 1), Combinatorics.antidiagonalTupleGrid b k :=
+            Finset.single_le_sum
+              (f := fun k => Combinatorics.antidiagonalTupleGrid b k)
+              (fun k _ => Combinatorics.antidiagonalTupleGrid_nonneg b hb k)
+              (Finset.mem_range.mpr (Nat.lt_succ_self _))
+          refine le_trans
+            (riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise
+              (I := I) (M := M) g₀ T (i'' + 1) x) ?_
+          refine le_trans (le_trans hb_le_grid hgrid_le_gsum) ?_
+          simpa only [one_mul] using mul_le_mul_of_nonneg_right hfac hgsA_nn
+    have hm3 : ∀ l ∈ Finset.range (i + 1 - i'),
+        (∑ k ∈ Finset.range (i' + 1), Combinatorics.antidiagonalTupleGrid b k) *
+          (∑ k ∈ Finset.range (l + 3), Combinatorics.antidiagonalTupleGrid b k) ≤
+        gridSumPairCount (i' + 1) (l + 3) * WW := by
+      intro l hl
+      have hl_le : l ≤ i - i' := by
+        rw [Finset.mem_range] at hl
+        omega
+      have hgs := gridSum_mul_gridSum_le b hb (i' + 1) (l + 3) (i + 3) (by omega)
+      rw [← hWW_def] at hgs
+      exact hgs
+    have hgsA_le : (∑ k ∈ Finset.range (i' + 1),
+        Combinatorics.antidiagonalTupleGrid b k) ≤ WW :=
+      hgsum_le_WW (i' + 1) (by omega)
+    have hmain := hpairsum (∑ k ∈ Finset.range (i' + 1),
+      Combinatorics.antidiagonalTupleGrid b k) hgsA_nn hm3 hgsA_le
+    have hfr3 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 3 :=
+      pow_nonneg (Nat.cast_nonneg _) _
+    calc riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + i') x
+          ((iteratedCovGrad (I := I) g₀ 4 4 i'
+            (slotInsertEndoCc (I := I) (M := M) g₀ 3
+              (perturbationSharpEndoField (I := I) (M := M) g₀ T))).toSection x) *
+        ∑ l ∈ Finset.range (i + 1 - i'),
+          riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
+            ((iteratedCovGrad (I := I) g₀ 0 4 l
+              (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+                (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁))).toSection x)
+        ≤ ((Module.finrank ℝ E : ℝ) ^ 3 *
+            (((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1) *
+              ∑ k ∈ Finset.range (i' + 1), Combinatorics.antidiagonalTupleGrid b k)) *
+          ∑ l ∈ Finset.range (i + 1 - i'),
+            (2 * CAd l * (∑ k ∈ Finset.range (l + 3),
+              Combinatorics.antidiagonalTupleGrid b k) + 2 * cbg l) := by
+          refine mul_le_mul
+            (le_trans hSIsymm (mul_le_mul_of_nonneg_left hsym_le hfr3)) hA2 hprod_nn1 ?_
+          exact mul_nonneg hfr3 (mul_nonneg hc0fac_nn hgsA_nn)
+      _ = ((Module.finrank ℝ E : ℝ) ^ 3 *
+            ((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1)) *
+          ((∑ k ∈ Finset.range (i' + 1), Combinatorics.antidiagonalTupleGrid b k) *
+            ∑ l ∈ Finset.range (i + 1 - i'),
+              (2 * CAd l * (∑ k ∈ Finset.range (l + 3),
+                Combinatorics.antidiagonalTupleGrid b k) + 2 * cbg l)) := by ac_rfl
+      _ ≤ ((Module.finrank ℝ E : ℝ) ^ 3 *
+            ((Module.finrank ℝ E : ℝ) ^ 2 * δ₀ ^ 2 + 1)) *
+          ((∑ l ∈ Finset.range (i + 1 - i'),
+            (2 * CAd l * gridSumPairCount (i' + 1) (l + 3) + 2 * cbg l)) * WW) :=
+          mul_le_mul_of_nonneg_left hmain (mul_nonneg hfr3 hc0fac_nn)
+      _ = ((Module.finrank ℝ E : ℝ) ^ 3 * BB i i') * WW := by
+          rw [hBBval i i']
+          ac_rfl
   calc operatorFieldApplicationGdiag (E := E) i *
         ∑ i' ∈ Finset.range (i + 1),
           riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + i') x

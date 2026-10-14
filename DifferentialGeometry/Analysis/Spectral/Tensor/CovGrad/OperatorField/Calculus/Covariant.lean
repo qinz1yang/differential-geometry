@@ -578,6 +578,24 @@ theorem tensorCovDerivAt_operatorFieldApplication_eq (g : SmoothRiemannianMetric
 
 omit [BoundarylessManifold I M] [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+private theorem curry_covGrad_apply_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (W : SmoothCcTensor g r s) (x : M) (d : Tensor0SSpace r I x) (v0 : E) :
+    (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x)
+        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
+          (covGrad (I := I) (M := M) g r s W).toSection x) d)
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0) =
+      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+        tensorCovDerivAt (I := I) (M := M) g r s W x v0) d := by
+  apply Tensor0SSpace.toModel_injective
+  refine ContinuousMultilinearMap.ext (fun m => ?_)
+  rw [TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
+    (T := (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
+      (covGrad (I := I) (M := M) g r s W).toSection x) d) (v0 := v0) (vs := m)]
+  simpa only [Fin.cons_zero, Matrix.vecTail, Function.comp_def, Fin.cons_succ] using
+    covGrad_toSection_apply_eval (I := I) (M := M) g r s W x d (Fin.cons v0 m)
+
+omit [BoundarylessManifold I M] [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor0S_curry_covGrad_operatorFieldApplication_eq (g : SmoothRiemannianMetric I M) (r : ℕ)
     (W : SmoothCcTensor g 0 r) (x : M) (d : Tensor0SSpace 0 I x) (v0 : E) :
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x)
@@ -586,14 +604,7 @@ theorem tensor0S_curry_covGrad_operatorFieldApplication_eq (g : SmoothRiemannian
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
         tensorCovDerivAt (I := I) (M := M) g 0 r W x v0) d := by
-  apply Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  rw [TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M)
-    (T := (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from
-      (covGrad (I := I) (M := M) g 0 r W).toSection x) d) (v0 := v0) (vs := m)]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 r W x d (Fin.cons v0 m)]
-  simp only [Fin.cons_zero, Matrix.vecTail]
-  rw [show (Fin.cons v0 m ∘ Fin.succ) = m from funext (fun j => by simp [Fin.cons_succ])]
+  exact curry_covGrad_apply_eq (I := I) (M := M) g 0 r W x d v0
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -607,64 +618,42 @@ theorem covGrad_operatorFieldApply_eq (g : SmoothRiemannianMetric I M) (r s : �
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [show ((operatorFieldApply (I := I) (M := M) g r (s + 1) (covGrad (I := I) (M := M) g r s Φ) W
-    +
-        operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ)
-          (covGrad (I := I) (M := M) g 0 r W)).toSection x) =
-      (operatorFieldApply (I := I) (M := M) g r (s + 1) (covGrad (I := I) (M := M) g r s Φ)
-        W).toSection x +
-        (operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ)
-          (covGrad (I := I) (M := M) g 0 r W)).toSection x from rfl]
+  change (covGrad (I := I) (M := M) g 0 s
+      (operatorFieldApply (I := I) (M := M) g r s Φ W)).toSection x =
+    (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
+      (covGrad (I := I) (M := M) g r s Φ).toSection x).comp
+        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x) +
+      (slotExtendPointwise (I := I) (M := M) r s x
+        (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)).comp
+          (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from
+            (covGrad (I := I) (M := M) g 0 r W).toSection x)
   apply ContinuousLinearMap.ext
   intro d
-  rw [add_apply]
-  apply Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun v => ?_)
-  beta_reduce
-  rw [Tensor0SSpace.toModel_add, add_apply]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 s
-    (operatorFieldApply (I := I) (M := M) g r s Φ W) x d v]
-  rw [operatorFieldApplication_toSection (I := I) (M := M) g r (s + 1) (covGrad (I := I) (M := M) g r s Φ) W x,
+  change (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
+      (covGrad (I := I) (M := M) g 0 s
+        (operatorFieldApply (I := I) (M := M) g r s Φ W)).toSection x) d =
+    (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
+      (covGrad (I := I) (M := M) g r s Φ).toSection x)
+        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x) d) +
+      slotExtendPointwise (I := I) (M := M) r s x
+        (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
+        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from
+          (covGrad (I := I) (M := M) g 0 r W).toSection x) d)
+  apply (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).injective
+  rw [map_add]
+  apply ContinuousLinearMap.ext
+  intro u
+  obtain ⟨v0, rfl⟩ := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm.surjective u
+  rw [ContinuousLinearMap.add_apply,
+    curry_covGrad_apply_eq (I := I) (M := M) g 0 s
+      (operatorFieldApply (I := I) (M := M) g r s Φ W) x d v0,
+    curry_covGrad_apply_eq (I := I) (M := M) g r s Φ x
+      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x) d) v0,
+    slotExtendFib_apply, ContinuousLinearEquiv.apply_symm_apply,
     ContinuousLinearMap.comp_apply,
-    covGrad_toSection_apply_eval (I := I) (M := M) g r s Φ x
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x) d) v]
-  have hT2val : Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          (operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
-            (slotExtend (I := I) (M := M) g r s Φ)
-            (covGrad (I := I) (M := M) g 0 r W)).toSection x) d) v =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
-            tensorCovDerivAt (I := I) (M := M) g 0 r W x (v 0)) d))
-        (Matrix.vecTail v) := by
-    rw [operatorFieldApplication_toSection (I := I) (M := M) g (r + 1) (s + 1) (slotExtend (I := I) (M := M) g r s Φ)
-        (covGrad (I := I) (M := M) g 0 r W) x, ContinuousLinearMap.comp_apply,
-      slotExtend_toSection (I := I) (M := M) g r s Φ x]
-    rw [show v = Fin.cons (v 0) (Matrix.vecTail v) from (Fin.cons_self_tail v).symm]
-    rw [slotExtendFib_apply_eval (I := I) (M := M) r s x
-      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from
-        (covGrad (I := I) (M := M) g 0 r W).toSection x) d) (v 0) (Matrix.vecTail v)]
-    rw [tensor0S_curry_covGrad_operatorFieldApplication_eq (I := I) (M := M) g r W x d (v 0)]
-    simp only [Fin.cons_zero, Matrix.vecTail]
-    rw [show (Fin.cons (v 0) (v ∘ Fin.succ) ∘ Fin.succ) = v ∘ Fin.succ from
-      funext (fun j => by simp [Fin.cons_succ])]
-  rw [hT2val]
-  rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-        tensorCovDerivAt (I := I) (M := M) g 0 s (operatorFieldApply (I := I) (M := M) g r s Φ W) x
-          (v 0)) =
-      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-          tensorCovDerivAt (I := I) (M := M) g r s Φ x (v 0)).comp
-          (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x) +
-        (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x).comp
-          (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
-            tensorCovDerivAt (I := I) (M := M) g 0 r W x (v 0)) from
-    tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g r s Φ W x (v 0)]
-  rw [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
-    Tensor0SSpace.toModel_add, add_apply]
+    tensor0S_curry_covGrad_operatorFieldApplication_eq (I := I) (M := M) g r W x d v0]
+  exact congrArg (fun A : TensorRSSpace 0 s I x => A d)
+    (tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g r s Φ W x v0)
 
 end Spectral
 end Analysis

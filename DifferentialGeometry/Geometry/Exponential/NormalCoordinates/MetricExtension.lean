@@ -291,22 +291,7 @@ theorem exists_geodesic_restriction_of_pullback_extension
       ∀ hdim : NeZero (Module.finrank ℝ E),
         letI := hdim
         EqOn (Subtype.val ∘ γU) (minJoin gExt hExt (x : E) (y : E)) (Icc (0 : ℝ) 1) := by
-  dsimp only
-  let gPull := localPullMetric g (fun z : U => framedExpMap g p z)
-    (isLocalDiffeomorph_restrict_open U hloc)
-  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (TangentSpace 𝓘(ℝ, E) : E → Type _) :=
-    ⟨gExt.inner, gExt.contMDiff.continuous, by intro z v w; rfl⟩
-  let : EMetricSpace E := EMetricSpace.ofRiemannianMetric 𝓘(ℝ, E) E
-  let : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨fun _ _ => rfl⟩
-  let : UniformSpace E := PseudoEMetricSpace.toUniformSpace
-  let : CompleteSpace E := hcomplete.complete
-  let hExt : ∀ (z : E) (v : TangentSpace 𝓘(ℝ, E) z),
-      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gExt.inner z v v)) := by
-    intro z v
-    rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-    rfl
+  intro gPull instR instC instE instM instU instComp hExt
   let d := riemannianEDistOf gExt (x : E) (y : E)
   have hxlt : ENNReal.ofReal ‖(x : E)‖ < ENNReal.ofReal B :=
     (le_add_of_nonneg_right (show (0 : ℝ≥0∞) ≤ d from bot_le)).trans_lt hbudget

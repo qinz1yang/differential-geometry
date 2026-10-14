@@ -87,49 +87,46 @@ theorem eventually_ae_poleEndpoint_redLength_hamilton_jacobi_eq_chartGradientBil
   let i := phi (co.φ k)
   let v := (extChartAt I x).symm z.1
   let y := Phi.map (co.φ k) v
-  let ell := fun w : E × ℝ => redLength ((U).term i).S 0 p
-    (Phi.map (co.φ k) ((extChartAt I x).symm w.1)) w.2
+  let L : F.M → ℝ → ℝ := fun w s => redLength ((U).term i).S 0 p w s
+  let ell := fun w : E × ℝ => L (Phi.map (co.φ k) ((extChartAt I x).symm w.1)) w.2
   have hcoord : DifferentiableAt ℝ ell z := hdz hzw
   have hpull : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ)
-      (fun w : ℝ × P.M => redLength ((U).term i).S 0 p
-        (Phi.map (co.φ k) w.2) w.1) (z.2, v) :=
+      (fun w : ℝ × P.M => L (Phi.map (co.φ k) w.2) w.1) (z.2, v) :=
     DifferentialGeometry.Topology.Manifold.mdifferentiableAt_prod_of_differentiableAt_chart
-      (fun w : ℝ × P.M => redLength ((U).term i).S 0 p (Phi.map (co.φ k) w.2) w.1)
+      (fun w : ℝ × P.M => L (Phi.map (co.φ k) w.2) w.1)
       x (hWt hzw.1) z.2 hcoord
   have hlocal := (Phi.partialDiffeomorph (co.φ k)).isLocalDiffeomorphAt I I ∞
     (hksource (hWJ hzw.1))
   have hdiff : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ)
-      (fun w : ℝ × F.M => redLength ((U).term i).S 0 p w.2 w.1) (z.2, y) :=
+      (fun w : ℝ × F.M => L w.2 w.1) (z.2, y) :=
     hlocal.mdifferentiableAt_prodMap_of_comp (by simp) z.2 hpull
   have hpos : 0 < z.2 := (zero_lt_one.trans_le ha).trans hzw.2.1
   have hk := ancient_redLength_hamilton_jacobi_eq_of_mdifferentiableAt
     ((U).term i) (hancient i) hpos p y hdiff
-  have htime : deriv (fun s => redLength ((U).term i).S 0 p y s) z.2 =
+  have htime : deriv (L y) z.2 =
       fderiv ℝ ell z (0, 1) := by
     exact (hcoord.hasFDerivAt.comp_hasDerivAt z.2
       ((hasDerivAt_const z.2 z.1).prodMk (hasDerivAt_id z.2))).deriv
   rw [htime] at hk
   have hslice : MDifferentiableAt I 𝓘(ℝ, ℝ)
-      (fun w => redLength ((U).term i).S 0 p w z.2) y :=
+      (fun w => L w z.2) y :=
     hdiff.comp y (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
+  have hshift : 1 - z.2 - 1 = -z.2 := by ring
   have hmetric : ((Y).term i).S.base.metric (1 - z.2) =
-      ((U).term i).S.base.metric (-z.2) := by
-    rw [poleEndpointRescaledFlowSeq_metric_eq_shift]
-    congr 1
-    ring
+      ((U).term i).S.base.metric (-z.2) :=
+    (poleEndpointRescaledFlowSeq_metric_eq_shift
+      F hcar hreg b hbmem tau q hsigma i (1 - z.2)).trans
+      (congrArg ((U).term i).S.base.metric hshift)
   have hscalar : ((Y).term i).S.scalar (1 - z.2) y =
       ((U).term i).S.scalar (-z.2) y := by
-    change metricScalarAt (((Y).term i).S.base.metric (1 - z.2)) y =
-      metricScalarAt (((U).term i).S.base.metric (-z.2)) y
-    rw [hmetric]
-    rfl
+    exact congrArg (fun g => metricScalarAt g y) hmetric
   have he := hke (1 - z.2) v (hWJ hzw.1)
-    (fun w => redLength ((U).term i).S 0 p w z.2) hslice
+    (fun w => L w z.2) hslice
   have hv : v ∈ (chartAt H x).source := by
     simpa only [extChartAt_source] using (extChartAt I x).map_target (hWt hzw.1)
   have hchart := normGradSqFun_eq_chartGradientBilin_comp_inl
     (gSeqExt Phi R bf hsrc htgt (co.φ k) (1 - z.2))
-    (f := fun w s => redLength ((U).term i).S 0 p (Phi.map (co.φ k) w) s)
+    (f := fun w s => L (Phi.map (co.φ k) w) s)
     (t := z.2) hv (by
       simpa only [v, (extChartAt I x).right_inv (hWt hzw.1), Prod.mk.eta] using hcoord)
   simp only [v, (extChartAt I x).right_inv (hWt hzw.1), Prod.mk.eta] at hchart

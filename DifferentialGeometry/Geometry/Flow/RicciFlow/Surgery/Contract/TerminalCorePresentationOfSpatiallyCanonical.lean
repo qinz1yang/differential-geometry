@@ -698,13 +698,15 @@ theorem exists_uniform_component_spherical_region_of_spatiallyCanonical :
     exists_uniform_disjoint_spherical_region_with_exterior_alternatives_of_spatiallyCanonical.{u}
   refine ⟨η, hη, ?_⟩
   intro δ hδη C1 C2 q hq P a s G L hcanonical A B y hqB hAB hyB hnoncompact U
+  letI : IsManifold I3 ∞ G.terminalRegularOpen := inferInstance
+  letI : IsManifold I3 ∞ U := inferInstance
   obtain ⟨ι, v, neck, level, b, W₀, hb, hW₀, hreg₀, hlow₀, hcomponent,
     hscalar₀, hdisjoint₀, hfront₀, hfrontscalar₀, hgeometry, hmodels⟩ :=
     hmain δ hδη C1 C2 q hq P a s G L hcanonical A B y hqB hAB hyB hnoncompact
   have hlevel (i : ι) (hi : i ∈ b) : |level i| < δ⁻¹ := by
     have hlen : (3 : ℝ) < δ⁻¹ :=
       (lt_inv_comm₀ (by norm_num) (neck i).eps_pos).mpr
-        (by linarith [(neck i).eps_small])
+        (by linarith only [(neck i).eps_small])
     exact ((hgeometry i hi).1).trans_lt hlen
   obtain ⟨v', neck', hpoint, hcenter, hmap, hcompact, hregular, hinterior,
     hfront, hdisjoint⟩ := exists_spatial_neck_frontier_on_connectedComponent b v neck level
@@ -730,15 +732,17 @@ theorem exists_uniform_component_spherical_region_of_spatiallyCanonical :
       hgeometry i.val i.property
     have hlen : (4 : ℝ) < δ⁻¹ :=
       (lt_inv_comm₀ (by norm_num) (neck i.val).eps_pos).mpr
-        (by linarith [(neck i.val).eps_small])
+        (by linarith only [(neck i.val).eps_small])
     have hwindow (z : Sphere 2) (t : ℝ) (ht : t ∈ Ioo (-r) r) :
         (z, level i.val + σ * t) ∈ univ ×ˢ Ioo (-δ⁻¹) δ⁻¹ := by
       refine ⟨mem_univ _, ?_⟩
       rcases hσ with hσ | hσ
       · rw [hσ, one_mul]
-        constructor <;> linarith [(abs_le.mp hlev).1, (abs_le.mp hlev).2, ht.1, ht.2]
+        constructor <;>
+          linarith only [hlen, hr1, (abs_le.mp hlev).1, (abs_le.mp hlev).2, ht.1, ht.2]
       · rw [hσ, neg_one_mul]
-        constructor <;> linarith [(abs_le.mp hlev).1, (abs_le.mp hlev).2, ht.1, ht.2]
+        constructor <;>
+          linarith only [hlen, hr1, (abs_le.mp hlev).1, (abs_le.mp hlev).2, ht.1, ht.2]
     refine ⟨r, σ, hr, hr1, hσ, ?_, ?_, ?_⟩
     · intro z t ht
       exact (neck' i).domain (hwindow z t ht)

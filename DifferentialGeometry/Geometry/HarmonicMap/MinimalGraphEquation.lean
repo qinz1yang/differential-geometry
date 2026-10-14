@@ -143,13 +143,7 @@ theorem chartLeadingPlaneProjection_graph_equation
         A y i j * (fderiv ℝ (fderiv ℝ h) y (dirs i) (dirs j) +
           theta y (chartChristoffelContraction g p (W y i) (W y j) (Y y)))) = 0 := by
   classical
-  let Q := chartGramBilin g p (U a)
-  let proj := chartLeadingPlaneProjection g p (U a) b
-  let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-  let F : ℂ → ℂ := fun z => proj (X z)
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
-    (fun i => (2 : ℝ) * (w * b i).re)
-  let h : ℂ → ℝ := fun y => Q N (X (e.symm y) - X a)
+  intro Q proj X F lift h
   let Y : ℂ → E := fun y => X a + lift (y - F a) + h y • N
   let dirs : Fin 2 → ℂ := ![1, Complex.I]
   let W : ℂ → Fin 2 → E := fun y i => lift (dirs i) + (fderiv ℝ h y (dirs i)) • N
@@ -162,17 +156,6 @@ theorem chartLeadingPlaneProjection_graph_equation
   change proj N = 0 at hprojN
   change ∀ v : E, v = lift (proj v) + (Q N v) • N at hsplit
   change (e : ℂ → ℂ) = F at he
-  change ContDiffOn ℝ ∞ h e.target ∧
-    (∀ y ∈ e.target, X (e.symm y) = Y y) ∧
-    (∀ y ∈ e.target, Y y ∈ (extChartAt 𝓘(ℝ, E) p).target ∧
-      (extChartAt 𝓘(ℝ, E) p).symm (Y y) = U (e.symm y)) ∧
-    (∀ i j : Fin 2, ContDiffOn ℝ ∞ (fun y => H y i j) e.target) ∧
-    (∀ y ∈ e.target, (H y).PosDef) ∧
-    (∀ i j : Fin 2, ContDiffOn ℝ ∞ (fun y => A y i j) e.target) ∧
-    ∀ y ∈ e.target, (A y).PosDef ∧ A y = Real.sqrt (H y).det • (H y)⁻¹ ∧
-      (∑ i : Fin 2, ∑ j : Fin 2,
-        A y i j * (fderiv ℝ (fderiv ℝ h) y (dirs i) (dirs j) +
-          theta y (chartChristoffelContraction g p (W y i) (W y j) (Y y)))) = 0
   by_cases hempty : e.target = ∅
   · simp only [hempty, contDiffOn_empty, Set.mem_empty_iff_false, false_implies,
       implies_true, and_self]
@@ -254,17 +237,18 @@ theorem chartLeadingPlaneProjection_graph_equation
     exact hY'.congr (fun y _ => by simp only [Y, hL])
   have hDY (y : ℂ) (hy : y ∈ e.target) :
       fderiv ℝ Y y = L + (fderiv ℝ h y).smulRight N := by
-    have hhy := ((hh.contDiffAt (e.open_target.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
-    have hd := ((hasFDerivAt_const (X a) y).add
-      (L.hasFDerivAt.comp y ((hasFDerivAt_id y).sub_const (F a)))).add
-      (hhy.smul_const N)
-    have hfun : (fun q : ℂ => X a + L (q - F a) + h q • N) = Y := by
-      funext q
-      simp only [Y, hL]
-    change HasFDerivAt (fun q : ℂ => X a + L (q - F a) + h q • N)
-      (0 + L.comp (ContinuousLinearMap.id ℝ ℂ) + (fderiv ℝ h y).smulRight N) y at hd
-    rw [hfun] at hd
-    simpa only [ContinuousLinearMap.comp_id, zero_add] using hd.fderiv
+    as_aux_lemma =>
+      have hhy := ((hh.contDiffAt (e.open_target.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
+      have hd := ((hasFDerivAt_const (X a) y).add
+        (L.hasFDerivAt.comp y ((hasFDerivAt_id y).sub_const (F a)))).add
+        (hhy.smul_const N)
+      have hfun : (fun q : ℂ => X a + L (q - F a) + h q • N) = Y := by
+        funext q
+        simp only [Y, hL]
+      change HasFDerivAt (fun q : ℂ => X a + L (q - F a) + h q • N)
+        (0 + L.comp (ContinuousLinearMap.id ℝ ℂ) + (fderiv ℝ h y).smulRight N) y at hd
+      rw [hfun] at hd
+      simpa only [ContinuousLinearMap.comp_id, zero_add] using hd.fderiv
   have hWderiv (y : ℂ) (hy : y ∈ e.target) (i : Fin 2) :
       fderiv ℝ Y y (dirs i) = W y i := by
     rw [hDY y hy]
@@ -304,33 +288,34 @@ theorem chartLeadingPlaneProjection_graph_equation
         ((hG k l).mul (hcoord k i)).mul (hcoord l j)))
     simpa only [H, chartGramBilin_apply] using hsum
   have hHpos (y : ℂ) (hy : y ∈ e.target) : (H y).PosDef := by
-    let Qy := chartGramBilin g p (U (e.symm y))
-    let G : LinearMap.BilinForm ℝ ℂ := LinearMap.BilinForm.comp Qy.toLinearMap₁₂
-      (fderiv ℝ Y y).toLinearMap (fderiv ℝ Y y).toLinearMap
-    have hGsym : G.IsSymm := by
-      refine ⟨fun v w => ?_⟩
-      change Qy (fderiv ℝ Y y v) (fderiv ℝ Y y w) =
-        Qy (fderiv ℝ Y y w) (fderiv ℝ Y y v)
-      rw [graph_gram_eq_inner, graph_gram_eq_inner]
-      exact g.symm _ _ _
-    have hGp : G.toQuadraticMap.PosDef := by
-      intro v hv
-      apply graph_gram_pos g (hchart _ (hesource (e.map_target hy)))
-      intro hz
-      have hz' : fderiv ℝ Y y v = 0 := hz
-      have hc := hprojDY y hy v
-      rw [hz', map_zero] at hc
-      exact hv hc.symm
-    have hm : G.toMatrix Complex.basisOneI = H y := by
-      ext i j
-      rw [LinearMap.BilinForm.toMatrix_apply]
-      change Qy (fderiv ℝ Y y (Complex.basisOneI i))
-        (fderiv ℝ Y y (Complex.basisOneI j)) = Qy (W y i) (W y j)
-      simp only [Complex.coe_basisOneI]
-      rw [hWderiv y hy i, hWderiv y hy j]
-    rw [← hm]
-    exact (LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
-      Complex.basisOneI G hGsym).mp hGp
+    as_aux_lemma =>
+      let Qy := chartGramBilin g p (U (e.symm y))
+      let G : LinearMap.BilinForm ℝ ℂ := LinearMap.BilinForm.comp Qy.toLinearMap₁₂
+        (fderiv ℝ Y y).toLinearMap (fderiv ℝ Y y).toLinearMap
+      have hGsym : G.IsSymm := by
+        refine ⟨fun v w => ?_⟩
+        change Qy (fderiv ℝ Y y v) (fderiv ℝ Y y w) =
+          Qy (fderiv ℝ Y y w) (fderiv ℝ Y y v)
+        rw [graph_gram_eq_inner, graph_gram_eq_inner]
+        exact g.symm _ _ _
+      have hGp : G.toQuadraticMap.PosDef := by
+        intro v hv
+        apply graph_gram_pos g (hchart _ (hesource (e.map_target hy)))
+        intro hz
+        have hz' : fderiv ℝ Y y v = 0 := hz
+        have hc := hprojDY y hy v
+        rw [hz', map_zero] at hc
+        exact hv hc.symm
+      have hm : G.toMatrix Complex.basisOneI = H y := by
+        ext i j
+        rw [LinearMap.BilinForm.toMatrix_apply]
+        change Qy (fderiv ℝ Y y (Complex.basisOneI i))
+          (fderiv ℝ Y y (Complex.basisOneI j)) = Qy (W y i) (W y j)
+        simp only [Complex.coe_basisOneI]
+        rw [hWderiv y hy i, hWderiv y hy j]
+      rw [← hm]
+      exact (LinearMap.BilinForm.posDef_toQuadraticMap_iff_matrix
+        Complex.basisOneI G hGsym).mp hGp
   have hHsym (y : ℂ) (i j : Fin 2) : H y i j = H y j i := by
     dsimp only [H]
     rw [graph_gram_eq_inner, graph_gram_eq_inner]
@@ -350,6 +335,10 @@ theorem chartLeadingPlaneProjection_graph_equation
     Analysis.contDiffOn_planarConductivity (hHsmooth 0 0) (hHsmooth 1 1)
       (hHsmooth 0 1) hHdet i j
   refine ⟨hh, hgraph, hYchart, hHsmooth, hHpos, hAsmooth, ?_⟩
+  change ∀ y ∈ e.target, (A y).PosDef ∧ A y = Real.sqrt (H y).det • (H y)⁻¹ ∧
+    (∑ i : Fin 2, ∑ j : Fin 2,
+      A y i j * (fderiv ℝ (fderiv ℝ h) y (dirs i) (dirs j) +
+        theta y (chartChristoffelContraction g p (W y i) (W y j) (Y y)))) = 0
   intro y hy
   have hApos : (A y).PosDef := Analysis.planarConductivity_posDef
     (hHpos y hy).diag_pos (hHdet y hy)
@@ -424,25 +413,26 @@ theorem chartLeadingPlaneProjection_graph_equation
     rw [hfactorD, hfactorD]
     exact hmetric v w
   have hconj : D.transpose * H y * D = t • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
-    rw [← hGmat]
-    change (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI
-      (fderiv ℝ F z).toLinearMap).transpose * G.toMatrix Complex.basisOneI *
-      LinearMap.toMatrix Complex.basisOneI Complex.basisOneI (fderiv ℝ F z).toLinearMap = _
-    rw [← LinearMap.BilinForm.toMatrix_comp]
-    ext i j
-    rw [LinearMap.BilinForm.toMatrix_apply]
-    change G (fderiv ℝ F z (Complex.basisOneI i))
-      (fderiv ℝ F z (Complex.basisOneI j)) =
-        (t • (1 : Matrix (Fin 2) (Fin 2) ℝ)) i j
-    rw [hGapply]
-    have hc := hconformal z hzs
-    have htmetric : t = g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) :=
-      hmetric 1 1
-    fin_cases i <;> fin_cases j
-    · simp [Complex.coe_basisOneI, htmetric]
-    · simpa [Complex.coe_basisOneI] using hc.1
-    · simpa [Complex.coe_basisOneI, g.symm] using hc.1
-    · simpa [Complex.coe_basisOneI, htmetric] using hc.2.symm
+    as_aux_lemma =>
+      rw [← hGmat]
+      change (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI
+        (fderiv ℝ F z).toLinearMap).transpose * G.toMatrix Complex.basisOneI *
+        LinearMap.toMatrix Complex.basisOneI Complex.basisOneI (fderiv ℝ F z).toLinearMap = _
+      rw [← LinearMap.BilinForm.toMatrix_comp]
+      ext i j
+      rw [LinearMap.BilinForm.toMatrix_apply]
+      change G (fderiv ℝ F z (Complex.basisOneI i))
+        (fderiv ℝ F z (Complex.basisOneI j)) =
+          (t • (1 : Matrix (Fin 2) (Fin 2) ℝ)) i j
+      rw [hGapply]
+      have hc := hconformal z hzs
+      have htmetric : t = g.inner (U z) (diskMapPartial U z 1) (diskMapPartial U z 1) :=
+        hmetric 1 1
+      fin_cases i <;> fin_cases j
+      · simp [Complex.coe_basisOneI, htmetric]
+      · simpa [Complex.coe_basisOneI] using hc.1
+      · simpa [Complex.coe_basisOneI, g.symm] using hc.1
+      · simpa [Complex.coe_basisOneI, htmetric] using hc.2.symm
   have hDDt : D * D.transpose = t • (H y)⁻¹ :=
     mul_transpose_eq_smul_inv_of_conformal D (H y) t hDunit
       (isUnit_iff_ne_zero.mpr (hHpos y hy).det_pos.ne') hconj
@@ -511,17 +501,18 @@ theorem chartLeadingPlaneProjection_graph_equation
   let J := graph_christoffel_bilin g p (Y y)
   let K : ℂ →L[ℝ] ℂ →L[ℝ] ℝ :=
     (LinearMap.mk₂ ℝ (fun v w => Hess v w + theta y (J (fderiv ℝ Y y v) (fderiv ℝ Y y w)))
-      (by intro v₁ v₂ w; simp only [map_add, add_apply]; ring)
-      (by intro c v w; simp only [map_smul, smul_apply, smul_eq_mul]; ring)
-      (by intro v w₁ w₂; simp only [map_add]; ring)
-      (by intro c v w; simp only [map_smul, smul_eq_mul]; ring)).toContinuousBilinearMap
+      (by intro v₁ v₂ w; simp only [map_add, add_apply]; exact add_add_add_comm _ _ _ _)
+      (by intro c v w; simp only [map_smul, smul_apply, smul_eq_mul]; exact (mul_add _ _ _).symm)
+      (by intro v w₁ w₂; simp only [map_add]; exact add_add_add_comm _ _ _ _)
+      (by intro c v w; simp only [map_smul, smul_eq_mul]; exact (mul_add _ _ _).symm)).toContinuousBilinearMap
   have hKapply (v w : ℂ) : K v w = Hess v w +
       theta y (chartChristoffelContraction g p (fderiv ℝ Y y v) (fderiv ℝ Y y w) (Y y)) := rfl
   have hKzero : K (fderiv ℝ F z 1) (fderiv ℝ F z 1) +
       K (fderiv ℝ F z Complex.I) (fderiv ℝ F z Complex.I) = 0 := by
-    simp only [hKapply, hfactorD, ← hXz]
-    simp only [theta, sub_apply, ContinuousLinearMap.comp_apply]
-    linarith only [hEtaT, hPiT, hchain]
+    as_aux_lemma =>
+      simp only [hKapply, hfactorD, ← hXz]
+      simp only [theta, sub_apply, ContinuousLinearMap.comp_apply]
+      linarith only [hEtaT, hPiT, hchain]
   have hcontract := ContinuousLinearMap.sum_mul_apply_diagonal_eq_sum_coordinates K
     Complex.basisOneI Finset.univ (fun _ : Fin 2 => (1 : ℝ))
     (fun i => fderiv ℝ F z (dirs i)) (fun i j => (D * D.transpose) i j)

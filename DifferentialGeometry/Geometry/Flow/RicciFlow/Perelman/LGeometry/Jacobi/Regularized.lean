@@ -662,6 +662,12 @@ theorem lRegularizedEuler_deriv
             (fun u ↦ f u s) W 0))
       0 := by
   classical
+  have hsub (a b c : Real) : a - (b - c) = a - b + c := by
+    ring
+  have hscalar (a b c d e p q r k l : Real) :
+      a + (b + c) - k * (d + e) + l * (p + (q + r)) =
+        b + c - k * d + l * p + l * q + (a - (k * e - l * r)) := by
+    ring
   let g := S.base.metric (T - s ^ 2)
   let alpha : Real → M := fun r ↦ f 0 r
   let Y : (r : Real) → TangentSpace I (alpha r) :=
@@ -677,15 +683,13 @@ theorem lRegularizedEuler_deriv
         (𝓘(Real, Real).prod 𝓘(Real, Real)) 3
         (fun u : Real ↦ (u, s)) 0 :=
       (contMDiff_id.prodMk contMDiff_const).contMDiffAt
-    simpa only [beta, Function.comp_def] using hf.comp 0 hline
+    exact hf.comp 0 hline
   have hbetaAt : MDifferentiableAt 𝓘(Real, Real) I beta 0 :=
     hbeta.mdifferentiableAt (by norm_num)
   have hVsnd := lRegularized_vsnd_at (I := I) f s hf
-  have hVfst := lRegularized_vfst_at (I := I) f s hf
   have hBdiff : DifferentiableAt Real
       (chartRepAt (I := I) beta B 0) 0 := by
-    simpa only [beta, B, g, lVelocity, varSnd] using
-      cov_snd_fst_at (I := I) g f (varSnd (I := I) f) 0 s hVsnd
+    exact cov_snd_fst_at (I := I) g f (varSnd (I := I) f) 0 s hVsnd
   have hAtotal : ContMDiffAt 𝓘(Real, Real) (I.prod 𝓘(Real, E)) 1
       (fun u : Real ↦
         (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
@@ -694,26 +698,22 @@ theorem lRegularizedEuler_deriv
         (𝓘(Real, Real).prod 𝓘(Real, Real)) 2
         (fun u : Real ↦ (u, s)) 0 :=
       (contMDiff_id.prodMk contMDiff_const).contMDiffAt
-    simpa only [Function.comp_def] using
-      (hVsnd.comp 0 hline).of_le (by norm_num)
+    exact (hVsnd.comp 0 hline).of_le
+      (show (1 : WithTop ENat) ≤ 2 by norm_num)
   have hAdiff : DifferentiableAt Real
       (chartRepAt (I := I) beta A 0) 0 := by
-    simpa only [beta, A, lVelocity, varSnd] using
-      lRegularized_chart_diff (I := I) beta A 0 hAtotal
+    exact lRegularized_chart_diff (I := I) beta A 0 hAtotal
   have hDA :
       covDerivAlong (I := I) g beta A 0 =
         covDerivAlong (I := I) g alpha Y s := by
-    simpa only [g, beta, A, alpha, Y, lVelocity, varFst, varSnd] using
-      lRegularized_var_comm (I := I) g f s (hf.of_le (by norm_num))
+    exact lRegularized_var_comm (I := I) g f s (hf.of_le (by norm_num))
   have hacc :
       covDerivAlong (I := I) g beta B 0 =
         covDerivAlong (I := I) g alpha
             (fun r ↦ covDerivAlong (I := I) g alpha Y r) s +
           riemannOp (LeviCivita (I := I) g) (beta 0)
             (Y s) (A 0) (A 0) := by
-    simpa only [g, beta, B, alpha, Y, A, covFstSnd, covFst,
-      covSnd2, covSnd, varFst, varSnd, lVelocity] using
-      lRegularized_accel_var_at (I := I) g f s (hf.of_le (by norm_num)) hVsnd
+    exact lRegularized_accel_var_at (I := I) g f s (hf.of_le (by norm_num)) hVsnd
   have hinner := inner_deriv_at
     (I := I) (n := (3 : WithTop ENat)) (by norm_num)
     g beta W B 0 hbeta hW hBdiff
@@ -736,11 +736,11 @@ theorem lRegularizedEuler_deriv
     simp only [lRegularizedEulerPair, F, g, beta, A, B]
     rw [((S.base.metric (T - s ^ 2)).inner (f u s) (W u)).map_sub,
       lRegularizedAccel_inner, duSec_apply,
-      differential1FormFun_apply_eq_inner_gradientFun,
+      differential1FormFun_apply_eq_inner_gradientFun (g := g),
       lRegularized_ricci_apply,
       lRegularized_ricci_symm (S := S) (t := T - s ^ 2) (x := f u s)
         (A := A u) (W := W u)]
-    ring
+    exact hsub _ _ _
   have hHess :
       hessianSec (I := I) (S.base.connection (T - s ^ 2))
           (metricCov_smooth (I := I) (S.base.metric (T - s ^ 2)))
@@ -771,7 +771,7 @@ theorem lRegularizedEuler_deriv
         (covDerivAlong (I := I) (S.base.metric (T - s ^ 2))
           (fun u ↦ f u s) W 0)).map_sub,
       lRegularizedAccel_inner]
-    ring
+    exact hscalar _ _ _ _ _ _ _ _ _ _
 
 def HasLRegularizedJacobiAt
     (S : SolutionOn (I := I) (M := M) D) (T : Real)

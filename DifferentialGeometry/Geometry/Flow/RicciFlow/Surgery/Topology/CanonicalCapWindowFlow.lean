@@ -143,6 +143,18 @@ theorem exists_uniform_canonical_cap_window_flow_with_uniform_curvature_derivati
     hflow, hzero, hlocal, hgram, hjets, hterminal⟩
   exact (congrArg S.window hinc).trans hucap
 
+private theorem canonical_cap_window_norm_lt_of_radius_lower_bound
+    (D : ℝ) (hD65 : 65 ≤ D) (v : ThreeSpace)
+    (hv : ‖v‖ ≤ StandardCap.transitionEnd) : ‖v‖ < D + 1 := by
+  have htend : StandardCap.transitionEnd < 5 := by
+    have hsqrt : 1 ≤ Real.sqrt 2 := Real.one_le_sqrt.mpr (by norm_num)
+    have hdiv := div_le_self Real.pi_pos.le hsqrt
+    dsimp only [StandardCap.transitionEnd, StandardCap.transitionStart]
+    linarith only [hdiv, Real.pi_lt_four]
+  exact (hv.trans_lt htend).trans_le
+    ((by norm_num : (5 : ℝ) ≤ 65).trans
+      (hD65.trans (le_add_of_nonneg_right zero_le_one)))
+
 theorem exists_uniform_canonical_cap_window_flow_with_curvature_derivative_bounds_of_radius_lower_bound
     (C : ℝ≥0) :
     ∃ C₀ η ε₀ : ℝ, 0 < C₀ ∧ 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧
@@ -238,40 +250,32 @@ theorem exists_uniform_canonical_cap_window_flow_with_curvature_derivative_bound
   let S := (records j).static b
   obtain ⟨x₀, δ, k, datum, w, hdatum, hmetric, hcap⟩ := hcanonical
   obtain ⟨u, hu, hucap⟩ := hcap z
-  have hD : 0 < D := by linarith
+  have hD : 0 < D := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 65) hD65
   let inc : standardCapWindow D → standardCapWindow parameters.modelRadius :=
     TopologicalSpace.Opens.inclusion (by
       intro v hv
       change ‖v‖ < parameters.modelRadius + 1
       change ‖v‖ < D + 1 at hv
-      linarith)
-  let uSmall : standardCapWindow D := ⟨u.val, by
-    change ‖u.val‖ < D + 1
-    have htend : StandardCap.transitionEnd < 5 := by
-      have hsqrt : 1 ≤ Real.sqrt 2 := Real.one_le_sqrt.mpr (by norm_num)
-      have hdiv := div_le_self Real.pi_pos.le hsqrt
-      dsimp only [StandardCap.transitionEnd, StandardCap.transitionStart]
-      linarith [Real.pi_lt_four]
-    linarith⟩
+      exact hv.trans_le (hmargin.trans (le_add_of_nonneg_right zero_le_one)))
+  let uSmall : standardCapWindow D := ⟨u.val,
+    canonical_cap_window_norm_lt_of_radius_lower_bound D hD65 u.val hu⟩
   have hinc : inc uSmall = u := Subtype.ext rfl
   have hmetric' : ∀ v (a b : TangentSpace ThreeModel v), w.windowMetric.inner v a b =
       S.neck.scale * (H.initialMetric j.succ).inner (S.window v)
         (mfderiv ThreeModel ThreeModel S.window v a) (mfderiv ThreeModel ThreeModel S.window v b) := by
-    intro v a b
-    rw [← H.event_output j]
-    exact hmetric v a b
-  have hbirth' : A.point j.succ le_rfl hle = (S.window ∘ inc) uSmall := by
-    rw [Function.comp_apply, hinc, hucap]
-    exact hbirth
+    exact (H.event_output j) ▸ hmetric
+  have hwindow : S.window (inc uSmall) = S.inclusion (S.witness.cap z) :=
+    (congrArg S.window hinc).trans hucap
+  have hbirth' : A.point j.succ le_rfl hle = (S.window ∘ inc) uSmall :=
+    hbirth.trans hwindow.symm
   obtain ⟨Ξ, hΞs, hΞbirth, hΞpoint, hΞ, gflow, flow, hslabs, hlast,
     hflow, hzero, hlocal, hgram, hjets, hterminal, _, _⟩ :=
     hprepared w hmargin hm hε H j.succ last hle s G L hinit S.window S.window_smooth
       S.neck.scale q₀ a₀ S.neck.scale_pos hq₀ hq₀cap hacap hmetric' parameters records
       hfixed hlower hδ hderiv hfinal htime uSmall x A hbirth'
-  refine ⟨x₀, δ, k, datum, w, hdatum, hmetric', uSmall, hu, ?_,
+  exact ⟨x₀, δ, k, datum, w, hdatum, hmetric', uSmall, hu, hwindow,
     Ξ, hΞs, hΞbirth, hΞpoint, hΞ, gflow, flow, hslabs, hlast,
     hflow, hzero, hlocal, hgram, hjets, hterminal⟩
-  exact (congrArg S.window hinc).trans hucap
 
 theorem exists_uniform_canonical_cap_window_flow_with_curvature_derivative_bounds
     (N : ℕ) (D r eps : ℝ) (C : ℝ≥0)

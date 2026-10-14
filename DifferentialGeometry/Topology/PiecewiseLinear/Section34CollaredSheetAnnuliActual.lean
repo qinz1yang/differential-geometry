@@ -16,6 +16,43 @@ private theorem image_radial_band {E B M : Type*} [SMul ℝ B]
   rw [hp, ← image_comp]
   rfl
 
+private theorem fin_two_cases {p : Fin 2 → Prop} (hzero : p 0) (hone : p 1)
+    (k : Fin 2) : p k := by
+  fin_cases k
+  · exact hzero
+  · exact hone
+
+private theorem iUnion_fin_two_eq {M : Type*} (Z : Fin 2 → Set M) :
+    (⋃ k, Z k) = Z 0 ∪ Z 1 := by
+  ext y
+  simp only [mem_iUnion, mem_union]
+  constructor
+  · rintro ⟨k, hk⟩
+    fin_cases k
+    · exact Or.inl hk
+    · exact Or.inr hk
+  · rintro (hy | hy)
+    · exact ⟨0, hy⟩
+    · exact ⟨1, hy⟩
+
+private theorem image_horizontal_radial_level {E M : Type*}
+    (u : E → M) (f : (ℝ × ℝ) × ℝ → E) (b : Bool) (t : ℝ) :
+    (u ∘ f) '' ({(if b then -t / 2 else t / 2, (0 : ℝ))} ×ˢ Icc (0 : ℝ) 1) =
+      (fun z : ℝ × ℝ => u (f (z.1 • (if b then (-1 : ℝ) else 1, (0 : ℝ)), z.2))) ''
+        ({t / 2} ×ˢ Icc (0 : ℝ) 1) := by
+  ext y
+  simp only [mem_image, Prod.exists, mem_prod, mem_singleton_iff]
+  cases b <;> simp [Prod.smul_mk, smul_eq_mul, neg_div]
+
+private theorem image_vertical_radial_level {E M : Type*}
+    (u : E → M) (f : (ℝ × ℝ) × ℝ → E) (b : Bool) (t : ℝ) :
+    (u ∘ f) '' ({((0 : ℝ), if b then -t / 2 else t / 2)} ×ˢ Icc (0 : ℝ) 1) =
+      (fun z : ℝ × ℝ => u (f (z.1 • ((0 : ℝ), if b then (-1 : ℝ) else 1), z.2))) ''
+        ({t / 2} ×ˢ Icc (0 : ℝ) 1) := by
+  ext y
+  simp only [mem_image, Prod.exists, mem_prod, mem_singleton_iff]
+  cases b <;> simp [Prod.smul_mk, smul_eq_mul, neg_div]
+
 theorem Section34SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
     {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
@@ -38,12 +75,12 @@ theorem Section34SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
         (f 0 '' ({(0, if β 0 then -c / 2 else c / 2)} ×ˢ Icc (0 : ℝ) 1))
         (f 1 '' ({(0, if β 1 then -c / 2 else c / 2)} ×ˢ Icc (0 : ℝ) 1)) ∧
       X ⊆ P ∧ Y ⊆ P ∧ u '' X = u '' V ∩ As ∧ u '' Y = u '' V ∩ Bs := by
-  obtain ⟨P, u, R, g, a, A₀, A₁, δ₀, δ₁, hP, hu, hcell, hRfin, -, hRP, -,
-    hg, hends, -, -, -, hfirst, hsecond, -, -, ha, -, hzero, hone,
-    hδ₀, hδ₁, hδ₀₀, hδ₀₁, hδ₁₀, hδ₁₁, hcover, -, hface₀, hface₁,
-    C, f, α, β, hCdis, -, hfamily, c, L, W, ρ, H,
-    -, hH, hHends, -, -, hsupport, hc, hc1, -, -, -, -, -, -, -, hWP, -, hρ,
-    hρzero, -, -, -, -, hlevels, -⟩ := h
+  obtain ⟨P, u, R, g, a, A₀, A₁, δ₀, δ₁, hP, hu, hcell, hRfin, _, hRP, _,
+    hg, hends, _, _, _, hfirst, hsecond, _, _, ha, _, hzero, hone,
+    hδ₀, hδ₁, hδ₀₀, hδ₀₁, hδ₁₀, hδ₁₁, hcover, _, hface₀, hface₁,
+    C, f, α, β, hCdis, _, hfamily, c, L, W, ρ, H,
+    _, hH, hHends, _, _, hsupport, hc, hc1, _, _, _, _, _, _, _, hWP, _, hρ,
+    hρzero, _, _, _, _, hlevels, _⟩ := h
   let _ : Finite R.faces := hRfin.to_subtype
   let I := Icc (0 : ℝ) 1
   let X₀ := g '' (A₀ ×ˢ I)
@@ -68,15 +105,20 @@ theorem Section34SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
         ((isClosed_Icc.prod isClosed_Icc).frontier_subset (ha k))))).trans
           hg.image_eq.subset).trans hRP) (haxisP k)).mp
     rw [(hfamily k).2.2.2.2.1, ← image_comp]
-    fin_cases k
-    · exact hzero
-    · exact hone
+    exact fin_two_cases (p := fun k => (u ∘ g) '' ({a k} ×ˢ I) = ![J₀, J₁] k)
+      hzero hone k
   have hX₀ := hg.isPLAnnulusWithEnds_base_arc hends hδ₀ hA₀
   have hX₁ := hg.isPLAnnulusWithEnds_base_arc hends hδ₁ hA₁
   rw [hδ₀₀, hδ₀₁, haxis 0, haxis 1] at hX₀
   rw [hδ₁₀, hδ₁₁, haxis 0, haxis 1] at hX₁
+  have haxisX₀ (k : Fin 2) : f k '' section34MarkedAxis ⊆ X₀ :=
+    fin_two_cases (p := fun k => f k '' section34MarkedAxis ⊆ X₀)
+      hX₀.rims_subset.1 hX₀.rims_subset.2 k
+  have haxisX₁ (k : Fin 2) : f k '' section34MarkedAxis ⊆ X₁ :=
+    fin_two_cases (p := fun k => f k '' section34MarkedAxis ⊆ X₁)
+      hX₁.rims_subset.1 hX₁.rims_subset.2 k
   have hribbons (k : Fin 2) := (hfamily k).2.2.1.outgoing_ribbon_annuli (d := c / 2)
-    (hfamily k).2.2.2.1 (div_pos hc (by norm_num)) (by linarith)
+    (hfamily k).2.2.2.1 (div_pos hc (by norm_num)) (by linarith only [hc1])
     (hfamily k).2.2.2.2.2.2.2.2.2.2
   have hY₀C (k : Fin 2) : Y₀ k ⊆ C k := (hribbons k).2.2.1
   have hY₁C (k : Fin 2) : Y₁ k ⊆ C k := (hribbons k).2.2.2.1
@@ -92,11 +134,7 @@ theorem Section34SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
     change r = 0 at hr
     subst r
     simp only [zero_smul]
-    have hx : f k (0, s) ∈ X₀ := by
-      have hz : f k (0, s) ∈ f k '' section34MarkedAxis := ⟨(0, s), ⟨rfl, hs⟩, rfl⟩
-      fin_cases k
-      · exact hX₀.rims_subset.1 hz
-      · exact hX₀.rims_subset.2 hz
+    have hx : f k (0, s) ∈ X₀ := haxisX₀ k ⟨(0, s), ⟨rfl, hs⟩, rfl⟩
     exact hface₀.subset (show u (f k (0, s)) ∈ (u ∘ g) '' (A₀ ×ˢ I) from
       image_comp u g _ ▸ mem_image_of_mem u hx)
   have hcore₁ (k : Fin 2) : (fun z : ℝ × ℝ => u (f k (z.1 • v₁ k, z.2))) ''
@@ -105,11 +143,7 @@ theorem Section34SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
     change r = 0 at hr
     subst r
     simp only [zero_smul]
-    have hx : f k (0, s) ∈ X₁ := by
-      have hz : f k (0, s) ∈ f k '' section34MarkedAxis := ⟨(0, s), ⟨rfl, hs⟩, rfl⟩
-      fin_cases k
-      · exact hX₁.rims_subset.1 hz
-      · exact hX₁.rims_subset.2 hz
+    have hx : f k (0, s) ∈ X₁ := haxisX₁ k ⟨(0, s), ⟨rfl, hs⟩, rfl⟩
     exact hface₁.subset (show u (f k (0, s)) ∈ (u ∘ g) '' (A₁ ×ˢ I) from
       image_comp u g _ ▸ mem_image_of_mem u hx)
   have hlevel₀ (t : ℝ) (ht : t ∈ Ioc (0 : ℝ) c) :
@@ -118,33 +152,19 @@ theorem Section34SeamMarkedBandFilling.exists_enlargement_with_sheet_annuli
     rw [(hlevels t ht).1]
     apply iUnion_congr
     intro k
-    ext y
-    simp only [mem_image, Prod.exists, mem_prod, mem_singleton_iff]
-    cases hα : α k <;> simp [v₀, hα, Prod.smul_mk, smul_eq_mul, neg_div, I]
+    exact image_horizontal_radial_level u (f k) (α k) t
   have hlevel₁ (t : ℝ) (ht : t ∈ Ioc (0 : ℝ) c) :
       (u ∘ ρ) '' (frontier R.space ×ˢ {t}) ∩ Bs =
         ⋃ k, (fun z : ℝ × ℝ => u (f k (z.1 • v₁ k, z.2))) '' ({t / 2} ×ˢ I) := by
     rw [(hlevels t ht).2]
     apply iUnion_congr
     intro k
-    ext y
-    simp only [mem_image, Prod.exists, mem_prod, mem_singleton_iff]
-    cases hβ : β k <;> simp [v₁, hβ, Prod.smul_mk, smul_eq_mul, neg_div, I]
+    exact image_vertical_radial_level u (f k) (β k) t
   have htrace₀ := collar_union_trace_eq_radial_bands (isPolyhedron_space R).isClosed.frontier_subset
     hρ.image_eq hρzero (inter_comm _ _ ▸ hfirst) hcore₀ hlevel₀
   have htrace₁ := collar_union_trace_eq_radial_bands (isPolyhedron_space R).isClosed.frontier_subset
     hρ.image_eq hρzero (inter_comm _ _ ▸ hsecond) hcore₁ hlevel₁
-  have htwo (Z : Fin 2 → Set M) : (⋃ k, Z k) = Z 0 ∪ Z 1 := by
-    ext y
-    simp only [mem_iUnion, mem_union]
-    constructor
-    · rintro ⟨k, hk⟩
-      fin_cases k
-      · exact Or.inl hk
-      · exact Or.inr hk
-    · rintro (hy | hy)
-      · exact ⟨0, hy⟩
-      · exact ⟨1, hy⟩
+  have htwo (Z : Fin 2 → Set M) : (⋃ k, Z k) = Z 0 ∪ Z 1 := iUnion_fin_two_eq Z
   refine ⟨P, R.space ∪ W, X₀ ∪ (Y₀ 0 ∪ Y₀ 1), X₁ ∪ (Y₁ 0 ∪ Y₁ 1), u, H, c,
     C, f, α, β, hP, hu, hcell, union_subset hRP (hWP.trans interior_subset), hsupport,
     hc, hc1, hH, hHends, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩

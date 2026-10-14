@@ -1644,9 +1644,11 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
   have hrmp' := D'.rm_pos p hp
   have hrmq' := D'.rm_pos q hq
   have hr'rmp : r' < D'.rm p hp :=
-    lt_of_pow_lt_pow_left₀ 2 hrmp'.le (show r' ^ 2 < D'.rm p hp ^ 2 by linarith)
+    lt_of_pow_lt_pow_left₀ 2 hrmp'.le (show r' ^ 2 < D'.rm p hp ^ 2 by
+      linarith only [hr'ε, hrmp, hε])
   have hr'rmq : r' < D'.rm q hq :=
-    lt_of_pow_lt_pow_left₀ 2 hrmq'.le (show r' ^ 2 < D'.rm q hq ^ 2 by linarith)
+    lt_of_pow_lt_pow_left₀ 2 hrmq'.le (show r' ^ 2 < D'.rm q hq ^ 2 by
+      linarith only [hr'ε, hrmq, hε])
   have hyrm : morseNorm n y < D'.rm p hp := hy.trans hr'rmp
   have hy'rm : morseNorm n y' < D'.rm q hq := hy'.trans hr'rmq
   have hyR : morseNorm n y ≤ (D'.chart p hp).R := hyrm.le.trans (D'.hrm p hp).2
@@ -1668,14 +1670,14 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
   have hnfy := morseNormalForm_split (D'.chart p hp).hk (f p) y
   have hnfy' := morseNormalForm_split (D'.chart q hq).hk (f q) y'
   have hfylt : f ((D'.chart p hp).χ y) < f p + ε := by
-    rw [hfy, hnfy]; linarith [hsqy, hu0, hysq, hr'ε]
+    rw [hfy, hnfy]; linarith only [hsqy, hu0, hysq, hr'ε, hε]
   have hfy'gt : f q - ε < f ((D'.chart q hq).χ y') := by
-    rw [hfy', hnfy']; linarith [hsqy', hv0', hy'sq, hr'ε]
+    rw [hfy', hnfy']; linarith only [hsqy', hv0', hy'sq, hr'ε, hε]
   have ht : t < 0 := by
     by_contra h
     have := f_flow_le (D := D') hf ((D'.chart p hp).χ y) (not_lt.1 h)
     rw [hxt] at this
-    linarith
+    linarith only [this, hfylt, hfy'gt, hc, hcq]
   have hback : D'.flow (-t) ((D'.chart q hq).χ y') = (D'.chart p hp).χ y := by
     rw [← hxt, flow_neg_flow]
   have hdisj := D'.disjoint p hp q hq hpq'
@@ -1685,7 +1687,8 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
     ⟨y', (D'.chart q hq).mem_ball_of_le hy'R, rfl⟩
   have hlev' : ∀ y, f y ∈ Icc (f p + ε) (f q - ε) → ∀ p' hp', y ∉ D'.smallBall p' hp' :=
     fun y hy p' hp' h => hlev y hy p' hp' (hsmall p' hp' h)
-  have hcab : c ∈ Icc a b := ⟨by linarith, by linarith⟩
+  have hcab : c ∈ Icc a b :=
+    ⟨by linarith only [hpa, hc, hε], by linarith only [hqb, hcq, hε]⟩
   have hcU : ∀ y, f y = c → dfV I f D'.V y = -1 := fun y hy =>
     D'.dfV_eq_neg_one_of_level hcab (fun p' hp' y' hy' hfy' =>
       hlev' y' (by rw [hfy']; exact ⟨hc.le, hcq.le⟩) p' hp' hy') hy
@@ -1693,20 +1696,21 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
       D'.flow T₁ ((D'.chart q hq).χ y') ∈ (D'.chart q hq).χ '' D'.leftTube q hq ε δ := by
     by_cases hu' : negPart (D'.chart q hq).hk y' = 0
     · exfalso
-      have hmem := flow_mem_of_negPart_eq_zero (D := D') hq hy'rm hu' (t := -t) (by linarith)
+      have hmem := flow_mem_of_negPart_eq_zero (D := D') hq hy'rm hu' (t := -t)
+        (by linarith only [ht])
       rw [hback] at hmem
       exact hdisj.notMem_of_mem_left hyb (image_mono (fun z hz =>
         (D'.chart q hq).le_subset_ball (hy'R.trans_lt (D'.chart q hq).hRR') hz.1) hmem)
     · obtain ⟨t₁, ht₁, hft₁, hstay, hprod⟩ := exists_exit_desc (D := D') hf hq hε (y := y')
-        (by linarith [hsqy', hu0', hy'sq, hr'ε, hrmq]) hu'
-        (by rw [hnfy']; linarith [hsqy', hv0', hy'sq, hr'ε])
+        (by linarith only [hsqy', hu0', hy'sq, hr'ε, hrmq]) hu'
+        (by rw [hnfy']; linarith only [hsqy', hv0', hy'sq, hr'ε, hε])
       obtain ⟨y₁, hy₁, hy₁w⟩ := hstay t₁ (right_mem_Icc.2 ht₁)
       have hy₁R : morseNorm n y₁ ≤ (D'.chart q hq).R := by
         have h1 : morseNorm n y₁ ^ 2 ≤ (D'.chart q hq).R ^ 2 := by
           have h2 := (D'.hrm q hq).2
           have h3 : D'.rm q hq ^ 2 ≤ (D'.chart q hq).R ^ 2 :=
             pow_le_pow_left₀ hrmq'.le h2 2
-          linarith [show morseNorm n y₁ ^ 2 ≤ _ from hy₁, hsqy', hu0', hy'sq, hr'ε]
+          linarith only [show morseNorm n y₁ ^ 2 ≤ _ from hy₁, hsqy', hu0', hy'sq, hr'ε, hrmq, h3]
         exact MorseNormalChart.morseNorm_le_of_sq_le (D'.chart q hq).R_pos.le h1
       have hsymm : (D'.chart q hq).χ.symm (D'.flow t₁ ((D'.chart q hq).χ y')) = y₁ := by
         rw [← hy₁w, (D'.chart q hq).χ.left_inv ((D'.chart q hq).hsrc y₁ hy₁R)]
@@ -1715,8 +1719,8 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
       · rw [← (D'.chart q hq).hnorm y₁ hy₁R, hy₁w]; exact hft₁
       · have hprod' : ‖negPart (D'.chart q hq).hk y'‖ ^ 2 * ‖posPart (D'.chart q hq).hk y'‖ ^ 2 ≤
             r' ^ 4 := by
-          have h1 : ‖negPart (D'.chart q hq).hk y'‖ ^ 2 ≤ r' ^ 2 := by linarith [hsqy', hv0', hy'sq]
-          have h2 : ‖posPart (D'.chart q hq).hk y'‖ ^ 2 ≤ r' ^ 2 := by linarith [hsqy', hu0', hy'sq]
+          have h1 : ‖negPart (D'.chart q hq).hk y'‖ ^ 2 ≤ r' ^ 2 := by linarith only [hsqy', hv0', hy'sq]
+          have h2 : ‖posPart (D'.chart q hq).hk y'‖ ^ 2 ≤ r' ^ 2 := by linarith only [hsqy', hu0', hy'sq]
           calc _ ≤ r' ^ 2 * r' ^ 2 := mul_le_mul h1 h2 hv0' (by positivity)
             _ = r' ^ 4 := by ring
         exact le_of_mul_le_mul_left (hprod.trans (hprod'.trans hr'δ)) (by positivity)
@@ -1729,15 +1733,15 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
       exact hdisj.notMem_of_mem_right hy'b (image_mono (fun z hz =>
         (D'.chart p hp).le_subset_ball (hyR.trans_lt (D'.chart p hp).hRR') hz.1) hmem)
     · obtain ⟨t₂, ht₂, hft₂, hstay, hprod⟩ := exists_exit_asc (D := D') hf hp hε (y := y)
-        (by linarith [hsqy, hv0, hysq, hr'ε, hrmp]) hv
-        (by rw [hnfy]; linarith [hsqy, hu0, hysq, hr'ε])
-      obtain ⟨y₂, hy₂, hy₂w⟩ := hstay (-t₂) (left_mem_Icc.2 (by linarith))
+        (by linarith only [hsqy, hv0, hysq, hr'ε, hrmp]) hv
+        (by rw [hnfy]; linarith only [hsqy, hu0, hysq, hr'ε, hε])
+      obtain ⟨y₂, hy₂, hy₂w⟩ := hstay (-t₂) (left_mem_Icc.2 (by linarith only [ht₂]))
       have hy₂R : morseNorm n y₂ ≤ (D'.chart p hp).R := by
         have h1 : morseNorm n y₂ ^ 2 ≤ (D'.chart p hp).R ^ 2 := by
           have h2 := (D'.hrm p hp).2
           have h3 : D'.rm p hp ^ 2 ≤ (D'.chart p hp).R ^ 2 :=
             pow_le_pow_left₀ hrmp'.le h2 2
-          linarith [show morseNorm n y₂ ^ 2 ≤ _ from hy₂, hsqy, hv0, hysq, hr'ε]
+          linarith only [show morseNorm n y₂ ^ 2 ≤ _ from hy₂, hsqy, hv0, hysq, hr'ε, hrmp, h3]
         exact MorseNormalChart.morseNorm_le_of_sq_le (D'.chart p hp).R_pos.le h1
       have hsymm : (D'.chart p hp).χ.symm (D'.flow (-t₂) ((D'.chart p hp).χ y)) = y₂ := by
         rw [← hy₂w, (D'.chart p hp).χ.left_inv ((D'.chart p hp).hsrc y₂ hy₂R)]
@@ -1746,8 +1750,8 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
       · rw [← (D'.chart p hp).hnorm y₂ hy₂R, hy₂w]; exact hft₂
       · have hprod' : ‖negPart (D'.chart p hp).hk y‖ ^ 2 * ‖posPart (D'.chart p hp).hk y‖ ^ 2 ≤
             r' ^ 4 := by
-          have h1 : ‖negPart (D'.chart p hp).hk y‖ ^ 2 ≤ r' ^ 2 := by linarith [hsqy, hv0, hysq]
-          have h2 : ‖posPart (D'.chart p hp).hk y‖ ^ 2 ≤ r' ^ 2 := by linarith [hsqy, hu0, hysq]
+          have h1 : ‖negPart (D'.chart p hp).hk y‖ ^ 2 ≤ r' ^ 2 := by linarith only [hsqy, hv0, hysq]
+          have h2 : ‖posPart (D'.chart p hp).hk y‖ ^ 2 ≤ r' ^ 2 := by linarith only [hsqy, hu0, hysq]
           calc _ ≤ r' ^ 2 * r' ^ 2 := mul_le_mul h1 h2 hv0 (by positivity)
             _ = r' ^ 4 := by ring
         exact le_of_mul_le_mul_left (hprod.trans (hprod'.trans hr'δ)) (by positivity)
@@ -1756,20 +1760,22 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
   have hunitL : ∀ y, f y ∈ uIcc (f q - ε) c → ∀ p' hp', y ∉ D'.smallBall p' hp' := by
     intro y hy
     rw [uIcc_of_ge hcq.le] at hy
-    exact hlev' y ⟨by linarith [hy.1], hy.2⟩
+    exact hlev' y ⟨by linarith only [hy.1, hc], hy.2⟩
   have hunitR : ∀ y, f y ∈ uIcc (f p + ε) c → ∀ p' hp', y ∉ D'.smallBall p' hp' := by
     intro y hy
     rw [uIcc_of_le hc.le] at hy
-    exact hlev' y ⟨hy.1, by linarith [hy.2]⟩
+    exact hlev' y ⟨hy.1, by linarith only [hy.2, hcq]⟩
   have hζL : f (D'.flow (f q - ε - c) (D'.flow T₁ ((D'.chart q hq).χ y'))) = c := by
     have := f_flow_eq_sub_of_levels hf (D := D') (x := D'.flow T₁ ((D'.chart q hq).χ y'))
-      (T := f q - ε - c) (by rw [hfT₁]; exact ⟨by linarith, by linarith⟩)
+      (T := f q - ε - c) (by rw [hfT₁]; exact
+        ⟨by linarith only [hpa, hc, hcq, hε], by linarith only [hqb, hε]⟩)
       (by rw [hfT₁, sub_sub_cancel]; exact hcab) (by rw [hfT₁, sub_sub_cancel]; exact hunitL)
       _ right_mem_uIcc
     rw [this, hfT₁]; ring
   have hζR : f (D'.flow (f p + ε - c) (D'.flow T₂ ((D'.chart p hp).χ y))) = c := by
     have := f_flow_eq_sub_of_levels hf (D := D') (x := D'.flow T₂ ((D'.chart p hp).χ y))
-      (T := f p + ε - c) (by rw [hfT₂]; exact ⟨by linarith, by linarith⟩)
+      (T := f p + ε - c) (by rw [hfT₂]; exact
+        ⟨by linarith only [hpa, hε], by linarith only [hqb, hcq, hc, hε]⟩)
       (by rw [hfT₂, sub_sub_cancel]; exact hcab) (by rw [hfT₂, sub_sub_cancel]; exact hunitR)
       _ right_mem_uIcc
     rw [this, hfT₂]; ring
@@ -1784,19 +1790,21 @@ theorem nocommon_of_agree (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {D' : Gradient
   have hunitL₀ : ∀ y, f y ∈ uIcc (f q - ε) c → ∀ p' hp', y ∉ D.smallBall p' hp' := by
     intro y hy
     rw [uIcc_of_ge hcq.le] at hy
-    exact hlev y ⟨by linarith [hy.1], hy.2⟩
+    exact hlev y ⟨by linarith only [hy.1, hc], hy.2⟩
   have hunitR₀ : ∀ y, f y ∈ uIcc (f p + ε) c → ∀ p' hp', y ∉ D.smallBall p' hp' := by
     intro y hy
     rw [uIcc_of_le hc.le] at hy
-    exact hlev y ⟨hy.1, by linarith [hy.2]⟩
+    exact hlev y ⟨hy.1, by linarith only [hy.2, hcq]⟩
   have hL := flow_eq_of_agree_levels (D₁ := D) (D₂ := D') hf (ℓ := f q - ε) (c := c)
-    ⟨by linarith, by linarith⟩ hcab hunitL₀ hUo hV' (fun y hy => by
+    ⟨by linarith only [hpa, hc, hcq, hε], by linarith only [hqb, hε]⟩ hcab hunitL₀ hUo hV'
+    (fun y hy => by
       rw [uIcc_of_ge hcq.le] at hy
-      exact ⟨by linarith [hy.1], by linarith [hy.2]⟩) hfT₁
+      exact ⟨by linarith only [hy.1, hc, hε], by linarith only [hy.2, hε]⟩) hfT₁
   have hR := flow_eq_of_agree_levels (D₁ := D) (D₂ := D') hf (ℓ := f p + ε) (c := c)
-    ⟨by linarith, by linarith⟩ hcab hunitR₀ hUo hV' (fun y hy => by
+    ⟨by linarith only [hpa, hε], by linarith only [hqb, hc, hcq, hε]⟩ hcab hunitR₀ hUo hV'
+    (fun y hy => by
       rw [uIcc_of_le hc.le] at hy
-      exact ⟨by linarith [hy.1], by linarith [hy.2]⟩) hfT₂
+      exact ⟨by linarith only [hy.1, hε], by linarith only [hy.2, hcq, hε]⟩) hfT₂
   have hwL' : D'.flow T₁ ((D'.chart q hq).χ y') ∈ (D.chart q hq).χ '' D.leftTube q hq ε δ := by
     rw [← hχ q hq, ← leftTube_eq hq (hk q hq)]; exact hwL
   have hwR' : D'.flow T₂ ((D'.chart p hp).χ y) ∈ (D.chart p hp).χ '' D.rightTube p hp ε δ := by
@@ -2007,16 +2015,22 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
     by linarith only [hqb, hε]⟩
   have hℓR : f p + ε ∈ Icc a b := ⟨by linarith only [hpa, hε],
     by linarith only [hc, hcq, hqb, hε]⟩
+  have hflowL (K : Set M) (hK : ∀ x ∈ K, f x = f q - ε) :
+      D'.flow (f q - ε - c) '' K = Dt.flow (f q - ε - c) '' K :=
+    flow_image_eq_of_agree_levels hf hℓL hcab hunitL hUo hV' hUL hK
+  have hflowR (K : Set M) (hK : ∀ x ∈ K, f x = f p + ε) :
+      D'.flow (f p + ε - c) '' K = Dt.flow (f p + ε - c) '' K :=
+    flow_image_eq_of_agree_levels hf hℓR hcab hunitR hUo hV' hUR hK
   have hleftD' : D'.leftSphere q hq ε c = Dt.leftSphere q hq ε c := by
     unfold leftSphere
     rw [hχ q hq, leftModelSphere_eq (hk q hq)]
-    exact flow_image_eq_of_agree_levels hf hℓL hcab hunitL hUo hV' hUL fun x hx => by
+    exact hflowL _ fun x hx => by
       obtain ⟨y, hy, rfl⟩ := hx
       exact (Dt.chart q hq).f_chart_of_mem_leftModelSphere (by rw [hDtchart]; exact hεq) hy
   have hrightD' : D'.rightSphere p hp ε c = Dt.rightSphere p hp ε c := by
     unfold rightSphere
     rw [hχ p hp, rightModelSphere_eq (hk p hp)]
-    exact flow_image_eq_of_agree_levels hf hℓR hcab hunitR hUo hV' hUR fun x hx => by
+    exact hflowR _ fun x hx => by
       obtain ⟨y, hy, rfl⟩ := hx
       exact (Dt.chart p hp).f_chart_of_mem_rightModelSphere (by rw [hDtchart]; exact hεp) hy
   have hlevel_tube : ∀ (p' : M) (hp' : p' ∈ crit) (y : Fin n → ℝ), morseNorm n y ^ 2 ≤ 4 * ε →
@@ -2027,7 +2041,7 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   have htubeD' : D'.flow (f p + ε - c) '' ((D'.chart p hp).χ '' D'.rightTube p hp ε δ) =
       Dt.flow (f p + ε - c) '' ((Dt.chart p hp).χ '' Dt.rightTube p hp ε δ) := by
     rw [hχ p hp, rightTube_eq hp (hk p hp)]
-    exact flow_image_eq_of_agree_levels hf hℓR hcab hunitR hUo hV' hUR fun x hx => by
+    exact hflowR _ fun x hx => by
       obtain ⟨y, hy, rfl⟩ := hx
       rw [hlevel_tube p hp y ?_ (by rw [hDtchart]; linarith only [hrmpR, hrmp, hε])]
       · exact hy.1
@@ -2038,7 +2052,7 @@ theorem exists_gradientLike_generalPosition (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
   have htubeD'L : D'.flow (f q - ε - c) '' ((D'.chart q hq).χ '' D'.leftTube q hq ε δ) =
       Dt.flow (f q - ε - c) '' ((Dt.chart q hq).χ '' Dt.leftTube q hq ε δ) := by
     rw [hχ q hq, leftTube_eq hq (hk q hq)]
-    exact flow_image_eq_of_agree_levels hf hℓL hcab hunitL hUo hV' hUL fun x hx => by
+    exact hflowL _ fun x hx => by
       obtain ⟨y, hy, rfl⟩ := hx
       rw [hlevel_tube q hq y ?_ (by rw [hDtchart]; linarith only [hrmqR, hrmq])]
       · exact hy.1

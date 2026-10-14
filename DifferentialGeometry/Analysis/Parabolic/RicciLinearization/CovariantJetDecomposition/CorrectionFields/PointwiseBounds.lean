@@ -88,17 +88,10 @@ private lemma fiberNormSqComponent_connectionDifferenceBiContrFib_self
           (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₀ x aa x) *
             g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₀ x bb x)) := by
   classical
-  have hcomp : fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-      (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) n e K J =
-      Tensor0SSpace.eval
-        ((connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)
-          (coframeS (I := I) (M := M) g₀ x 2 e K))
-        (fun i => e (J i)) := by
-    unfold fiberNormSqComponent coframeS; rfl
-  rw [hcomp]
-  rw [show (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x) =
-      connectionDifferenceBiContrFibFixedFrame (I := I) g₁ g₀ g₁ g₀ (smoothOrthoFrame (I := I) g₀ x) x from rfl]
+  change Tensor0SSpace.eval
+    ((connectionDifferenceBiContrFibFixedFrame (I := I) g₁ g₀ g₁ g₀
+      (smoothOrthoFrame (I := I) g₀ x) x) (coframeS (I := I) (M := M) g₀ x 2 e K))
+    (fun i => e (J i)) = _
   rw [connectionDifferenceBiContrFibFixedFrame_eval]
   refine Finset.sum_congr rfl (fun aa _ => Finset.sum_congr rfl (fun bb _ => ?_))
   have hcf : Tensor0SSpace.eval (coframeS (I := I) (M := M) g₀ x 2 e K)
@@ -109,6 +102,44 @@ private lemma fiberNormSqComponent_connectionDifferenceBiContrFib_self
     rw [coframeS_apply, Fin.prod_univ_two]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [hcf]
+
+private lemma sq_double_sum_le {m : ℕ} (f : Fin m → Fin m → ℝ)
+    {D : ℝ} (h : ∀ a b, |f a b| ≤ D) :
+    (∑ a : Fin m, ∑ b : Fin m, f a b) ^ 2 ≤ ((m : ℝ) ^ 2 * D) ^ 2 := by
+  classical
+  have habs : |∑ a : Fin m, ∑ b : Fin m, f a b| ≤ (m : ℝ) ^ 2 * D := by
+    calc
+      |∑ a : Fin m, ∑ b : Fin m, f a b|
+          ≤ ∑ a : Fin m, |∑ b : Fin m, f a b| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ a : Fin m, ∑ b : Fin m, |f a b| :=
+        Finset.sum_le_sum (fun a _ => Finset.abs_sum_le_sum_abs _ _)
+      _ ≤ ∑ _a : Fin m, ∑ _b : Fin m, D :=
+        Finset.sum_le_sum (fun a _ => Finset.sum_le_sum (fun b _ => h a b))
+      _ = (m : ℝ) ^ 2 * D := by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        ring
+  calc
+    (∑ a : Fin m, ∑ b : Fin m, f a b) ^ 2
+        = |∑ a : Fin m, ∑ b : Fin m, f a b| ^ 2 := (sq_abs _).symm
+    _ ≤ ((m : ℝ) ^ 2 * D) ^ 2 := by
+      simpa only [pow_two] using mul_self_le_mul_self (abs_nonneg _) habs
+
+private lemma sum_sq_fin_two_components_le {m n : ℕ} (hn : n = m) (C G : ℝ)
+    (f : (Fin 2 → Fin n) → (Fin 2 → Fin n) → ℝ)
+    (h : ∀ K J, f K J ^ 2 ≤ ((m : ℝ) ^ 2 * C ^ 2 * G ^ 2) ^ 2) :
+    (∑ K : Fin 2 → Fin n, ∑ J : Fin 2 → Fin n, f K J ^ 2) ≤
+      ((m : ℝ) ^ 4 * C ^ 2) ^ 2 * G ^ 4 := by
+  classical
+  calc
+    (∑ K : Fin 2 → Fin n, ∑ J : Fin 2 → Fin n, f K J ^ 2)
+        ≤ ∑ _K : Fin 2 → Fin n, ∑ _J : Fin 2 → Fin n,
+            ((m : ℝ) ^ 2 * C ^ 2 * G ^ 2) ^ 2 :=
+      Finset.sum_le_sum (fun K _ => Finset.sum_le_sum (fun J _ => h K J))
+    _ = ((m : ℝ) ^ 4 * C ^ 2) ^ 2 * G ^ 4 := by
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun,
+        Fintype.card_fin, nsmul_eq_mul, Nat.cast_pow]
+      rw [hn]
+      ring
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
@@ -147,10 +178,30 @@ theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
   set G : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 P).toSection x :
       Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hG_def
   have hG_nn : 0 ≤ G := norm_nonneg _
-  have hsofnn : ∀ aa : Fin (Module.finrank ℝ E),
-      g₀.inner x (smoothOrthoFrame (I := I) g₀ x aa x) (smoothOrthoFrame (I := I) g₀ x aa x) =
-        1 := by
-    intro aa; rw [smoothOrthoFrame_orthonormal_at_center]; simp
+  let B : TangentSpace I x → TangentSpace I x → ℝ := fun v w => g₀.inner x v w
+  let A : TangentSpace I x → TangentSpace I x → TangentSpace I x :=
+    fun v w => PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w
+  let frame : Fin (Module.finrank ℝ E) → TangentSpace I x :=
+    fun aa => smoothOrthoFrame (I := I) g₀ x aa x
+  have hcs : ∀ v w, |B v w| ≤ Real.sqrt (B v v) * Real.sqrt (B w w) :=
+    fun v w => abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x v w
+  have hA : ∀ v w, Real.sqrt (B (A v w) (A v w)) ≤
+      (C₀ * G) * Real.sqrt (B v v) * Real.sqrt (B w w) := by
+    intro v w
+    have hh := hpw g₁ P h hδ hδ0 hbound x v w
+    rw [← hG_def] at hh
+    exact hh
+  have hframe : ∀ aa, B (frame aa) (frame aa) = 1 := by
+    intro aa
+    change g₀.inner x (smoothOrthoFrame (I := I) g₀ x aa x)
+      (smoothOrthoFrame (I := I) g₀ x aa x) = 1
+    rw [smoothOrthoFrame_orthonormal_at_center]
+    simp
+  have heunit : ∀ j, B (e j) (e j) = 1 := by
+    intro j
+    change g₀.inner x (e j) (e j) = 1
+    rw [horth j j]
+    simp
   rw [riemannianFiberNormSq_eq_sum_componentSq_of_basis (I := I) (M := M) g₀ 2 2 x
     (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM
       (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x))
@@ -162,117 +213,42 @@ theorem riemannianFiberNormSq_gInvDiffQuadResidualField_le_of_lt_one
         ((Module.finrank ℝ E : ℝ) ^ 2 * C₀ ^ 2 * G ^ 2) ^ 2 := by
     intro K J
     rw [fiberNormSqComponent_connectionDifferenceBiContrFib_self (I := I) g₀ g₁ x e K J]
-    have hJ0 : g₀.inner x (e (J 0)) (e (J 0)) = 1 := by rw [horth (J 0) (J 0)]; simp
-    have hJ1 : g₀.inner x (e (J 1)) (e (J 1)) = 1 := by rw [horth (J 1) (J 1)]; simp
-    have hK0 : g₀.inner x (e (K 0)) (e (K 0)) = 1 := by rw [horth (K 0) (K 0)]; simp
-    have hK1 : g₀.inner x (e (K 1)) (e (K 1)) = 1 := by rw [horth (K 1) (K 1)]; simp
-    have hterm : ∀ aa bb : Fin (Module.finrank ℝ E),
-        |g₀.inner x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                (smoothOrthoFrame (I := I) g₀ x aa x)
-                (smoothOrthoFrame (I := I) g₀ x bb x))
-              (e (J 0)))
-            (e (J 1)) *
-          (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₀ x aa x) *
-            g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₀ x bb x))| ≤ C₀ ^ 2 * G ^ 2 := by
+    let term : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+      fun aa bb => B (A (A (frame aa) (frame bb)) (e (J 0))) (e (J 1)) *
+        (B (e (K 0)) (frame aa) * B (e (K 1)) (frame bb))
+    change (∑ aa, ∑ bb, term aa bb) ^ 2 ≤
+      ((Module.finrank ℝ E : ℝ) ^ 2 * C₀ ^ 2 * G ^ 2) ^ 2
+    have hterm : ∀ aa bb, |term aa bb| ≤ C₀ ^ 2 * G ^ 2 := by
       intro aa bb
-      set Wab : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-        (smoothOrthoFrame (I := I) g₀ x aa x) (smoothOrthoFrame (I := I) g₀ x bb x) with hWab
-      set Uab : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Wab (e (J 0)) with hUab
-      have hWab_le : Real.sqrt (g₀.inner x Wab Wab) ≤ C₀ * G := by
-        have hh := hpw g₁ P h hδ hδ0 hbound x
-          (smoothOrthoFrame (I := I) g₀ x aa x) (smoothOrthoFrame (I := I) g₀ x bb x)
-        rw [← hWab, hsofnn aa, hsofnn bb, Real.sqrt_one, mul_one, mul_one, ← hG_def] at hh
-        exact hh
-      have hUab_le : Real.sqrt (g₀.inner x Uab Uab) ≤ C₀ * G * (C₀ * G) := by
-        have hh := hpw g₁ P h hδ hδ0 hbound x Wab (e (J 0))
-        rw [← hUab, hJ0, Real.sqrt_one, mul_one, ← hG_def] at hh
-        exact le_trans hh (mul_le_mul_of_nonneg_left hWab_le (by positivity))
-      have hfirst : |g₀.inner x Uab (e (J 1))| ≤ C₀ ^ 2 * G ^ 2 := by
-        have hcs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x Uab (e (J 1))
-        rw [hJ1, Real.sqrt_one, mul_one] at hcs
-        exact le_trans hcs (le_trans hUab_le (le_of_eq (by ring)))
-      have hcross1 : |g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₀ x aa x)| ≤ 1 := by
-        have hcs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x
-          (e (K 0)) (smoothOrthoFrame (I := I) g₀ x aa x)
-        rw [hK0, hsofnn aa, Real.sqrt_one, mul_one] at hcs
-        exact hcs
-      have hcross2 : |g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₀ x bb x)| ≤ 1 := by
-        have hcs := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g₀ x
-          (e (K 1)) (smoothOrthoFrame (I := I) g₀ x bb x)
-        rw [hK1, hsofnn bb, Real.sqrt_one, mul_one] at hcs
-        exact hcs
+      have hW : Real.sqrt (B (A (frame aa) (frame bb)) (A (frame aa) (frame bb))) ≤
+          C₀ * G := by
+        simpa only [hframe aa, hframe bb, Real.sqrt_one, mul_one] using
+          hA (frame aa) (frame bb)
+      have hU : Real.sqrt
+          (B (A (A (frame aa) (frame bb)) (e (J 0)))
+            (A (A (frame aa) (frame bb)) (e (J 0)))) ≤ (C₀ * G) * (C₀ * G) := by
+        have hh := hA (A (frame aa) (frame bb)) (e (J 0))
+        rw [heunit (J 0), Real.sqrt_one, mul_one] at hh
+        exact le_trans hh (mul_le_mul_of_nonneg_left hW (mul_nonneg hC₀0 hG_nn))
+      have hfirst : |B (A (A (frame aa) (frame bb)) (e (J 0))) (e (J 1))| ≤
+          (C₀ * G) ^ 2 := by
+        have hh := hcs (A (A (frame aa) (frame bb)) (e (J 0))) (e (J 1))
+        rw [heunit (J 1), Real.sqrt_one, mul_one] at hh
+        exact le_trans hh (by simpa only [pow_two] using hU)
+      have hcross₀ : |B (e (K 0)) (frame aa)| ≤ 1 := by
+        simpa only [heunit (K 0), hframe aa, Real.sqrt_one, mul_one] using
+          hcs (e (K 0)) (frame aa)
+      have hcross₁ : |B (e (K 1)) (frame bb)| ≤ 1 := by
+        simpa only [heunit (K 1), hframe bb, Real.sqrt_one, mul_one] using
+          hcs (e (K 1)) (frame bb)
+      dsimp only [term]
       rw [abs_mul, abs_mul]
-      have hC₀G_nn : 0 ≤ C₀ ^ 2 * G ^ 2 := by positivity
-      calc |g₀.inner x Uab (e (J 1))| *
-              (|g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₀ x aa x)| *
-                |g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₀ x bb x)|)
-          ≤ (C₀ ^ 2 * G ^ 2) * (1 * 1) :=
-            mul_le_mul hfirst
-              (mul_le_mul hcross1 hcross2 (abs_nonneg _) (by norm_num))
-              (mul_nonneg (abs_nonneg _) (abs_nonneg _)) hC₀G_nn
-        _ = C₀ ^ 2 * G ^ 2 := by ring
-    have habs : |∑ aa : Fin (Module.finrank ℝ E), ∑ bb : Fin (Module.finrank ℝ E),
-          g₀.inner x
-              (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                  (smoothOrthoFrame (I := I) g₀ x aa x)
-                  (smoothOrthoFrame (I := I) g₀ x bb x))
-                (e (J 0)))
-              (e (J 1)) *
-            (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₀ x aa x) *
-              g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₀ x bb x))| ≤
-        (Module.finrank ℝ E : ℝ) ^ 2 * C₀ ^ 2 * G ^ 2 := by
-      refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-      refine le_trans (Finset.sum_le_sum (fun aa _ => Finset.abs_sum_le_sum_abs _ _)) ?_
-      refine le_trans (Finset.sum_le_sum (fun aa _ =>
-        Finset.sum_le_sum (fun bb _ => hterm aa bb))) ?_
-      have hconst : (∑ _aa : Fin (Module.finrank ℝ E), ∑ _bb : Fin (Module.finrank ℝ E),
-            C₀ ^ 2 * G ^ 2) = (Module.finrank ℝ E : ℝ) ^ 2 * C₀ ^ 2 * G ^ 2 := by
-        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-        ring
-      rw [hconst]
-    calc (∑ aa : Fin (Module.finrank ℝ E), ∑ bb : Fin (Module.finrank ℝ E),
-            g₀.inner x
-                (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                  (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                    (smoothOrthoFrame (I := I) g₀ x aa x)
-                    (smoothOrthoFrame (I := I) g₀ x bb x))
-                  (e (J 0)))
-                (e (J 1)) *
-              (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₀ x aa x) *
-                g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₀ x bb x))) ^ 2
-        = |∑ aa : Fin (Module.finrank ℝ E), ∑ bb : Fin (Module.finrank ℝ E),
-              g₀.inner x
-                  (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                    (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-                      (smoothOrthoFrame (I := I) g₀ x aa x)
-                      (smoothOrthoFrame (I := I) g₀ x bb x))
-                    (e (J 0)))
-                  (e (J 1)) *
-                (g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₀ x aa x) *
-                  g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₀ x bb x))| ^ 2 :=
-          (sq_abs _).symm
-      _ ≤ ((Module.finrank ℝ E : ℝ) ^ 2 * C₀ ^ 2 * G ^ 2) ^ 2 := by gcongr
-  calc ∑ K : Fin 2 → Fin n, ∑ J : Fin 2 → Fin n,
-        (fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-          (show TensorRSSpace 2 2 I x from
-            TensorRSSpace.ofCLM (connectionDifferenceBiContrFib (I := I) g₁ g₀ g₁ g₀ x)) n e K J) ^ 2
-      ≤ ∑ K : Fin 2 → Fin n, ∑ J : Fin 2 → Fin n,
-          ((Module.finrank ℝ E : ℝ) ^ 2 * C₀ ^ 2 * G ^ 2) ^ 2 :=
-        Finset.sum_le_sum (fun K _ => Finset.sum_le_sum (fun J _ => heach K J))
-    _ = (Fintype.card (Fin 2 → Fin n) : ℝ) * (Fintype.card (Fin 2 → Fin n) : ℝ) *
-          (((Module.finrank ℝ E : ℝ) ^ 2 * C₀ ^ 2 * G ^ 2) ^ 2) := by
-        rw [Finset.sum_const, Finset.sum_const]
-        simp only [Finset.card_univ, nsmul_eq_mul]
-        ring
-    _ = ((Module.finrank ℝ E : ℝ) ^ 4 * C₀ ^ 2) ^ 2 * G ^ 4 := by
-        have hcard : (Fintype.card (Fin 2 → Fin n) : ℝ) * (Fintype.card (Fin 2 → Fin n) : ℝ)
-            = (n : ℝ) ^ 4 := by
-          rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
-          push_cast; ring
-        rw [hcard, ← hnE]; ring
+      simpa only [one_mul, mul_one, mul_pow] using
+        mul_le_mul hfirst
+          (mul_le_mul hcross₀ hcross₁ (abs_nonneg _) (zero_le_one : (0 : ℝ) ≤ 1))
+          (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (sq_nonneg (C₀ * G))
+    simpa only [mul_assoc] using sq_double_sum_le term hterm
+  exact sum_sq_fin_two_components_le hnE C₀ G _ heach
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in

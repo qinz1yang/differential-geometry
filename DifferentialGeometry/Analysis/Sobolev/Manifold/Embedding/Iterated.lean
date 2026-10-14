@@ -1659,7 +1659,8 @@ theorem iterated_sobolev_embedding_chart_C0
           have h_bnd := hũ_bound₁ x
           calc ‖ũ x‖
               ≤ C₁ * N_p' := h_bnd
-            _ = (C₁ * N_p' / N_p) * N_p := by field_simp
+            _ = (C₁ * N_p' / N_p) * N_p :=
+                (div_mul_cancel₀ _ hN_p_pos.ne').symm
             _ = C₁ * N_p' / N_p *
                 (wkpNormChart (I := I) (M := M) k (ENNReal.ofReal p) u).toReal := rfl
       · rw [not_lt] at hN_p_pos
@@ -1851,13 +1852,14 @@ theorem iterated_sobolev_embedding_chart_C0
           have h_bnd := hũ_bound₁ x
           calc ‖ũ x‖
               ≤ C₁ * N_p' := h_bnd
-            _ = (C₁ * N_p' / N_p1) * N_p1 := by field_simp
+            _ = (C₁ * N_p' / N_p1) * N_p1 :=
+                (div_mul_cancel₀ _ hN_p1_pos.ne').symm
             _ ≤ (C₁ * N_p' / N_p1) * (C_step * N_1) :=
                 mul_le_mul_of_nonneg_left h_step_real
                   (div_nonneg (mul_nonneg hC₁_nn hN_p'_nn) hN_p1_nn)
             _ = C₁ * N_p' / N_p1 * C_step *
                 (wkpNormChart (I := I) (M := M) (k' + 1) (ENNReal.ofReal 1) u).toReal :=
-                by ring
+                (mul_assoc (C₁ * N_p' / N_p1) C_step N_1).symm
       · rw [not_lt] at hN_p1_pos
         have hN_p1_zero : N_p1 = 0 := le_antisymm hN_p1_pos hN_p1_nn
         have h_wkpNormChart_p1_eq_zero :

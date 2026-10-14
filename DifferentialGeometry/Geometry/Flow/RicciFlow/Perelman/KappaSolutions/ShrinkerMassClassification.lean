@@ -106,6 +106,92 @@ private theorem round_three_shrinker_scalar_of_innerProductSpace
     rw [heinstein x v v, hscalarEq x]
     norm_num
 
+private theorem curvatureOperatorNonnegative_of_pullbackCross
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+    [T2Space N] [SigmaCompactSpace N]
+    (g : SmoothRiemannianMetric I L.M) (Φ : N ≃ₘ⟮J, I⟯ L.M)
+    (k : SmoothRiemannianMetric J N) (hpull : Diffeomorph.pullbackMetricCross g Φ = k)
+    (hnco : ∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace I x),
+      0 ≤ ∑ i, ∑ j, c i * c j * metricRm04StandardAt (I := I) g x (v i) (w i) (w j) (v j)) :
+    ∀ x : N, ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace J x),
+      0 ≤ ∑ i, ∑ j, c i * c j * metricRm04StandardAt (I := J) k x (v i) (w i) (w j) (v j) := by
+  subst k
+  intro x n c v w
+  refine (hnco (Φ x) n c
+    (fun i => (mfderiv J I (Φ : N → L.M) x) (v i))
+    (fun i => (mfderiv J I (Φ : N → L.M) x) (w i))).trans_eq ?_
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  exact congrArg (fun r : ℝ => c i * c j * r)
+    (metricRm04Standard_pullbackCross (g := g) (Phi := Φ) x
+      (v i) (w i) (w j) (v j)).symm
+
+private theorem round_three_shrinker_of_metric_transport
+    {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
+    [FiniteDimensional ℝ E'] [CompleteSpace E']
+    {J : ModelWithCorners ℝ E' H} [J.Boundaryless] [IsManifold J ∞ L.M]
+    [ConnectedSpace L.M] [CompactSpace L.M]
+    (g : SmoothRiemannianMetric I L.M) (k : SmoothRiemannianMetric J L.M)
+    (f : C^∞⟮I, L.M; ℝ⟯) (u : C^∞⟮J, L.M; ℝ⟯) (Φ : L.M ≃ₘ⟮I, J⟯ L.M)
+    (hpull : Diffeomorph.pullbackMetricCross (I := J) (J := I) g Φ.symm = k)
+    (hpullk : Diffeomorph.pullbackMetricCross (I := I) (J := J) k Φ = g)
+    (hucomp : u = f.comp Φ.symm.toContMDiffMap) (hu : (u : L.M → ℝ) = f)
+    (hdim : Module.finrank ℝ E' = 3)
+    (hsc : ∀ x : L.M, metricScalarAt (I := J) k x = metricScalarAt (I := I) g x)
+    (hgrad : ∀ x : L.M, normGradSqFun (I := J) k (u : L.M → ℝ) x =
+      normGradSqFun (I := I) g (f : L.M → ℝ) x)
+    (hnonflat : ∃ x : L.M, metricScalarAt (I := I) g x ≠ 0)
+    (hnco : ∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace I x),
+      0 ≤ ∑ i, ∑ j, c i * c j * metricRm04StandardAt (I := I) g x (v i) (w i) (w j) (v j))
+    (hsoliton : gradientRicciSoliton (I := I) g f 1)
+    (hnormal : IsHamiltonNormalizedPotential (I := I) g f) :
+    (∀ x : L.M, metricScalarAt (I := I) g x = (3 : ℝ) / 2) ∧
+      ∀ x : L.M, ∀ v : TangentSpace I x,
+        ricciTensor (I := I) g x v v = ((3 / 2 : ℝ) / 3) * g.inner x v v := by
+  have hnonflatJ : ∃ x : L.M, metricScalarAt (I := J) k x ≠ 0 := by
+    obtain ⟨x, hx⟩ := hnonflat
+    exact ⟨x, fun hz => hx ((hsc x).symm.trans hz)⟩
+  have hncoJ := curvatureOperatorNonnegative_of_pullbackCross (L := L) g Φ.symm k hpull hnco
+  have hsolitonJ : gradientRicciSoliton (I := J) k u 1 := by
+    have h := gradientRicciSoliton_pullbackCross (I := J) (J := I) hsoliton Φ.symm
+    rw [hpull, ← hucomp] at h
+    exact h
+  have hnormalJ : IsHamiltonNormalizedPotential (I := J) k u := by
+    intro x
+    have htarget : metricScalarAt (I := I) g x +
+        normGradSqFun (I := I) g (f : L.M → ℝ) x = f x := by
+      rw [normGradSqFun_def]
+      exact hnormal x
+    calc metricScalarAt (I := J) k x +
+          k.inner x (gradientFun (I := J) k (u : L.M → ℝ) x)
+            (gradientFun (I := J) k (u : L.M → ℝ) x)
+        = metricScalarAt (I := J) k x + normGradSqFun (I := J) k (u : L.M → ℝ) x := by
+          rw [normGradSqFun_def]
+          rfl
+      _ = metricScalarAt (I := I) g x + normGradSqFun (I := I) g (f : L.M → ℝ) x :=
+          congrArg₂ (fun a b : ℝ => a + b) (hsc x) (hgrad x)
+      _ = f x := htarget
+      _ = u x := (congrFun hu x).symm
+  obtain ⟨hscalarJ, hricciJ⟩ :=
+    round_three_shrinker_scalar_of_innerProductSpace (I := J) (M := L.M)
+      k u hdim hnonflatJ hncoJ hsolitonJ hnormalJ
+  refine ⟨fun x => (hsc x).symm.trans (hscalarJ x), fun x v => ?_⟩
+  have hric : ricciTensor (I := I) g x v v =
+      ricciTensor (I := J) k (Φ x) ((mfderiv I J (Φ : L.M → L.M) x) v)
+        ((mfderiv I J (Φ : L.M → L.M) x) v) := by
+    have h := ricciTensor_pullbackCross (I := I) (J := J) (g := k) (Φ := Φ) x v v
+    rw [hpullk] at h
+    exact h
+  have hinner : g.inner x v v = k.inner (Φ x)
+      ((mfderiv I J (Φ : L.M → L.M) x) v)
+      ((mfderiv I J (Φ : L.M → L.M) x) v) := by
+    have h := Diffeomorph.pullbackMetricCross_inner (I := I) (J := J) k Φ x v v
+    rw [hpullk] at h
+    exact h
+  exact hric.trans ((hricciJ (Φ x) ((mfderiv I J (Φ : L.M → L.M) x) v)).trans
+    (congrArg (fun r : ℝ => ((3 / 2 : ℝ) / 3) * r) hinner.symm))
+
 theorem normalized_nonflat_three_shrinker_round
     (hdim : Module.finrank ℝ E = 3) (hconnected : ConnectedSpace L.M)
     (hnonflat : ∃ x : L.M, metricScalarAt L.metric x ≠ 0)
@@ -130,10 +216,7 @@ theorem normalized_nonflat_three_shrinker_round
   let u : C^∞⟮J, L.M; ℝ⟯ := f.comp Φ.symm.toContMDiffMap
   have hΦ : (Φ : L.M → L.M) = id := rfl
   have hΦsymm : ((Φ.symm : L.M → L.M)) = id := rfl
-  have hu : (u : L.M → ℝ) = f := by
-    funext y
-    rw [show u y = f ((Φ.symm : L.M → L.M) y) from rfl, hΦsymm]
-    rfl
+  have hu : (u : L.M → ℝ) = f := rfl
   have hpull : Diffeomorph.pullbackMetricCross (I := J) (J := I) g Φ.symm = k :=
     Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr
       (SmoothRiemannianMetric.pullback_transContinuousLinearEquiv g LL)
@@ -142,77 +225,17 @@ theorem normalized_nonflat_three_shrinker_round
   let _ : CompactSpace L.M := hcompact
   have hdimJ : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 :=
     finrank_euclideanSpace_fin
-  have hnonflatJ : ∃ x : L.M, metricScalarAt (I := J) k x ≠ 0 := by
-    obtain ⟨x, hx⟩ := hnonflat
-    refine ⟨x, ?_⟩
-    rw [metricScalarAt_transContinuousLinearEquiv (I := I) g LL x]
-    exact hx
-  have hncoJ : ∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ)
-      (v w : Fin n → TangentSpace J x),
-      0 ≤ ∑ i, ∑ j, c i * c j * metricRm04StandardAt (I := J) k x (v i) (w i) (w j) (v j) := by
-    intro x n c v w
-    let B : TangentSpace I x ≃L[ℝ] TangentSpace J x :=
-      Φ.mfderivToContinuousLinearEquiv (by simp : (∞ : ℕ∞ω) ≠ 0) x
-    have hkey : ∀ X Y Z W : TangentSpace I x,
-        metricRm04StandardAt (I := I) g x X Y Z W =
-          metricRm04StandardAt (I := J) k x (B X) (B Y) (B Z) (B W) := by
-      intro X Y Z W
-      have h := metricRm04Standard_pullbackCross (g := k) (Phi := Φ) x X Y Z W
-      rwa [hpullk] at h
-    refine (hnco x n c (fun i => B.symm (v i)) (fun i => B.symm (w i))).trans_eq ?_
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [hkey (B.symm (v i)) (B.symm (w i)) (B.symm (w j)) (B.symm (v j)),
-      ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply,
-      ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply]
-  have hsolitonJ : gradientRicciSoliton (I := J) k u 1 := by
-    have h := gradientRicciSoliton_pullbackCross (I := J) (J := I) hsoliton Φ.symm
-    rw [hpull] at h
-    exact h
-  have hnormalJ : IsHamiltonNormalizedPotential (I := J) k u := by
+  have hsc : ∀ x : L.M,
+      metricScalarAt (I := J) k x = metricScalarAt (I := I) g x :=
+    fun x => metricScalarAt_transContinuousLinearEquiv (I := I) g LL x
+  have hgrad : ∀ x : L.M, normGradSqFun (I := J) k (u : L.M → ℝ) x =
+      normGradSqFun (I := I) g (f : L.M → ℝ) x := by
     intro x
-    have hsc : metricScalarAt (I := J) k x = metricScalarAt L.metric x :=
-      metricScalarAt_transContinuousLinearEquiv (I := I) g LL x
-    have hgrad : normGradSqFun (I := J) k (u : L.M → ℝ) x =
-        normGradSqFun (I := I) g (f : L.M → ℝ) x := by
-      rw [hu]
-      exact normGradSqFun_transContinuousLinearEquiv (I := I) g LL (f : L.M → ℝ) x
-        (f.contMDiff.mdifferentiableAt (by simp))
-    have hval : u x = f x := by
-      rw [show u x = f ((Φ.symm : L.M → L.M) x) from rfl, hΦsymm]
-      rfl
-    have htarget : metricScalarAt (I := I) g x + normGradSqFun (I := I) g (f : L.M → ℝ) x = f x := by
-      rw [normGradSqFun_def]
-      exact hnormal x
-    calc metricScalarAt (I := J) k x +
-          k.inner x (gradientFun (I := J) k (u : L.M → ℝ) x)
-            (gradientFun (I := J) k (u : L.M → ℝ) x)
-        = metricScalarAt (I := J) k x + normGradSqFun (I := J) k (u : L.M → ℝ) x := by
-          rw [normGradSqFun_def]
-          rfl
-      _ = metricScalarAt (I := I) g x + normGradSqFun (I := I) g (f : L.M → ℝ) x := by
-          rw [hsc, hgrad]
-      _ = f x := htarget
-      _ = u x := hval.symm
-  obtain ⟨hscalarJ, hricciJ⟩ :=
-    round_three_shrinker_scalar_of_innerProductSpace (I := J) (M := L.M)
-      k u hdimJ hnonflatJ hncoJ hsolitonJ hnormalJ
-  refine ⟨fun x => ?_, fun x v => ?_⟩
-  · rw [← metricScalarAt_transContinuousLinearEquiv (I := I) g LL x]
-    exact hscalarJ x
-  · have hric : ricciTensor (I := I) g x v v =
-        ricciTensor (I := J) k (Φ x) ((mfderiv I J (Φ : L.M → L.M) x) v)
-          ((mfderiv I J (Φ : L.M → L.M) x) v) := by
-      have h := ricciTensor_pullbackCross (I := I) (J := J) (g := k) (Φ := Φ) x v v
-      rw [hpullk] at h
-      exact h
-    have hinner : g.inner x v v = k.inner (Φ x)
-        ((mfderiv I J (Φ : L.M → L.M) x) v)
-        ((mfderiv I J (Φ : L.M → L.M) x) v) := by
-      have h := Diffeomorph.pullbackMetricCross_inner (I := I) (J := J) k Φ x v v
-      rw [hpullk] at h
-      exact h
-    rw [hric, hinner]
-    exact hricciJ (Φ x) ((mfderiv I J (Φ : L.M → L.M) x) v)
+    exact (congrArg (fun a : L.M → ℝ => normGradSqFun (I := J) k a x) hu).trans
+      (normGradSqFun_transContinuousLinearEquiv (I := I) g LL (f : L.M → ℝ) x
+        (f.contMDiff.mdifferentiableAt (by simp)))
+  exact round_three_shrinker_of_metric_transport (L := L) (J := J)
+    g k f u Φ hpull hpullk rfl hu hdimJ hsc hgrad hnonflat hnco hsoliton hnormal
 
 theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompact_mass
     (hdim : Module.finrank ℝ E = 3)

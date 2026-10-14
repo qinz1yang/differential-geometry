@@ -121,31 +121,32 @@ private theorem term_commutator_Hs_family_tame
     · exact norm_nonneg _
     · exact le_refl 0
   obtain ⟨Cm4in, hCm4in_nn, hCm4in⟩ :=
-    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 4 2 2 (by omega)
-      (by omega)
+    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 4 2 2 (Nat.le_refl 2)
+      (by decide)
       (fun i => Ktame (i + 2)) (fun i => hKtame_nn _) (fun l => Cbr (l + 2)) (fun l => hCbr_nn _)
   obtain ⟨Cm56in, hCm56in_nn, hCm56in⟩ :=
-    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha_super hR₀ 5 4 1 3 (by omega)
-      (by omega)
+    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha_super hR₀ 5 4 1 3 (by decide)
+      (Nat.le_refl 3)
       (fun i => Real.sqrt (Module.finrank ℝ E) * Ktame (i + 1))
       (fun i => mul_nonneg (Real.sqrt_nonneg _) (hKtame_nn _)) (fun l => Cbr (l + 3))
       (fun l => hCbr_nn _)
   obtain ⟨CE2, hCE2_nn, hCE2⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 2 (by omega) (by omega)
+    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 2 (Nat.zero_le 2) (by decide)
       Ktame hKtame_nn (fun l => Kptc2 (1 + l) * Cbr (l + 2))
       (fun l => mul_nonneg (hKptc2_nn _) (hCbr_nn _))
   obtain ⟨CE3, hCE3_nn, hCE3⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 2 (by omega) (by omega)
+    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 2 (Nat.zero_le 2) (by decide)
       Ktame hKtame_nn (fun l => Kptc3 l * Cbr (l + 2))
       (fun l => mul_nonneg (hKptc3_nn _) (hCbr_nn _))
   obtain ⟨CE4, hCE4_nn, hCE4⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 3 (by omega) (by omega)
+    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 3 (Nat.zero_le 2) (Nat.le_refl 3)
       KcDT hKcDT_nn Cm4in hCm4in_nn
   obtain ⟨CE56, hCE56_nn, hCE56⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 3 (by omega) (by omega)
+    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 3 (Nat.zero_le 2) (Nat.le_refl 3)
       KcDT hKcDT_nn Cm56in hCm56in_nn
   refine ⟨fun j => CE2 j + CE3 j + CE4 j + CE56 j + CE56 j,
-    fun j => by have := hCE2_nn j; have := hCE3_nn j; have := hCE4_nn j; have := hCE56_nn j; linarith, ?_⟩
+    fun j => add_nonneg (add_nonneg (add_nonneg (add_nonneg
+      (hCE2_nn j) (hCE3_nn j)) (hCE4_nn j)) (hCE56_nn j)) (hCE56_nn j), ?_⟩
   intro j T₀ hball S hSfam
   obtain ⟨p, rfl⟩ := hSfam
   set g₁ := tensorSectionRealizeMetric (I := I) g₀ T₀ hδ_lt1 (hδ_fibre T₀ hball) with hg₁
@@ -163,8 +164,8 @@ private theorem term_commutator_Hs_family_tame
     have hsum := hCbr (a + 2) T₀
     have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ ≤ R₀ := by
       rw [smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
-        (show ((a + 2 : ℕ) : ℝ) = (a : ℝ) + 2 by push_cast; ring) T₀]; exact hball
-    have hmem : jj ∈ Finset.range (a + 2 + 1) := Finset.mem_range.mpr (by omega)
+        (show ((a + 2 : ℕ) : ℝ) = (a : ℝ) + 2 by simp only [Nat.cast_add, Nat.cast_ofNat]) T₀]; exact hball
+    have hmem : jj ∈ Finset.range (a + 2 + 1) := Finset.mem_range.mpr (Nat.lt_succ_of_le hjj)
     have hsingle : ‖iteratedCovGrad (I := I) g₀ 0 2 jj T₀‖ ≤
         ∑ k ∈ Finset.range (a + 2 + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 k T₀‖ :=
       Finset.single_le_sum (f := fun k => ‖iteratedCovGrad (I := I) g₀ 0 2 k T₀‖)
@@ -210,7 +211,7 @@ private theorem term_commutator_Hs_family_tame
     have hcomp : ‖iteratedCovGrad (I := I) g₀ 4 4 i Φ4‖ = ‖iteratedCovGrad (I := I) g₀ 4 2 (2 + i)
       C‖ := by
       rw [hΦ4def]; exact iteratedCovGrad_norm_comp (I := I) g₀ 4 2 2 i C
-    rw [hcomp, show (2 + i : ℕ) = (i + 2 : ℕ) from by omega]
+    rw [hcomp, Nat.add_comm 2 i]
     exact hCtame (i + 2)
   have hΦslot : ∀ (i : ℕ) (Ψ : SmoothCcTensor g₀ 5 4)
       (hcov : ‖iteratedCovGrad (I := I) g₀ 5 4 i Ψ‖ ≤ Real.sqrt (Module.finrank ℝ E) *
@@ -219,7 +220,7 @@ private theorem term_commutator_Hs_family_tame
         Real.sqrt (Module.finrank ℝ E) * Ktame (i + 1) *
           (1 + ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i + 1 : ℕ) : ℝ) T₀‖) := by
     intro i Ψ hcov
-    rw [show (1 + i : ℕ) = (i + 1 : ℕ) from by omega] at hcov
+    rw [Nat.add_comm 1 i] at hcov
     refine le_trans hcov ?_
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left (hCtame (i + 1)) (Real.sqrt_nonneg _)
@@ -258,7 +259,7 @@ private theorem term_commutator_Hs_family_tame
     have heq : ‖iteratedCovGrad (I := I) g₀ 0 4 l Wdata‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (2 + l) S‖ := by
       rw [hWdatadef]; exact iteratedCovGrad_norm_comp (I := I) g₀ 0 2 2 l S
-    rw [heq, show (2 + l : ℕ) = (l + 2 : ℕ) from by omega]
+    rw [heq, Nat.add_comm 2 l]
     exact hSjet (l + 2)
   have hWdata3 : ∀ l, ‖iteratedCovGrad (I := I) g₀ 0 5 l Wdata3‖ ≤
       Cbr (l + 3) * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((l + 3 : ℕ) : ℝ) S‖ := by
@@ -266,7 +267,7 @@ private theorem term_commutator_Hs_family_tame
     have heq : ‖iteratedCovGrad (I := I) g₀ 0 5 l Wdata3‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (3 + l) S‖ := iteratedCovGrad_norm_comp (I := I) g₀ 0 2 3 l
           S
-    rw [heq, show (3 + l : ℕ) = (l + 3 : ℕ) from by omega]
+    rw [heq, Nat.add_comm 3 l]
     exact hSjet (l + 3)
   have hW2 : ∀ l, ‖iteratedCovGrad (I := I) g₀ 0 4 l W2‖ ≤
       (Kptc2 (1 + l) * Cbr (l + 2)) *
@@ -301,11 +302,11 @@ private theorem term_commutator_Hs_family_tame
         have hac : ‖iteratedCovGrad (I := I) g₀ 0 3 a (covGrad (I := I) (M := M) g₀ 0 2 S)‖ =
             ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + a) S‖ := iteratedCovGrad_norm_comp (I := I) g₀ 0 2
               1 a S
-        rw [hac, show (1 + a : ℕ) = (a + 1 : ℕ) from by omega]
+        rw [hac, Nat.add_comm 1 a]
       rw [heq]
       have hsr := Finset.sum_range_succ' (fun k => ‖iteratedCovGrad (I := I) g₀ 0 2 k S‖) (l + 2)
       have h0 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 0 S‖ := norm_nonneg _
-      linarith [hsr, h0]
+      linarith only [hsr, h0]
     refine le_trans hstep ?_
     exact hCbr (l + 2) S
   have hINNER4 : ∀ l, ‖iteratedCovGrad (I := I) g₀ 0 4 l
@@ -344,7 +345,8 @@ private theorem term_commutator_Hs_family_tame
       operatorFieldApply (I := I) (M := M) g₀ 4 2 C
         (iteratedCovGrad (I := I) g₀ 0 2 2 (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)) =
       t2 + t3 + t4 + t5 + t6
-    rw [he]; abel
+    rw [he]
+    simp only [add_sub_right_comm, sub_self, zero_add]
   rw [hdecomp]
   have htri : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) (t2 + t3 + t4 + t5 + t6)‖ ≤
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) t2‖ +
@@ -361,24 +363,7 @@ private theorem term_commutator_Hs_family_tame
     refine le_trans (norm_add_le _ _) ?_
     refine add_le_add ?_ (le_refl _)
     exact norm_add_le _ _
-  have hcast : ((j : ℕ) : ℝ) = (j : ℝ) := by norm_num
-  have hQS_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ := norm_nonneg _
   refine le_trans htri ?_
-  have e2 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) t2‖ ≤
-      CE2 j * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ := by rw [← hcast];
-                                                                                    exact hbt2
-  have e3 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) t3‖ ≤
-      CE3 j * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ := by rw [← hcast];
-                                                                                    exact hbt3
-  have e4 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) t4‖ ≤
-      CE4 j * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ := by rw [← hcast];
-                                                                                    exact hbt4
-  have e5 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) t5‖ ≤
-      CE56 j * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ := by rw [← hcast];
-                                                                                     exact hbt5
-  have e6 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) t6‖ ≤
-      CE56 j * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ := by rw [← hcast];
-                                                                                     exact hbt6
   calc ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) t2‖ +
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) t3‖ +
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ (j : ℝ) t4‖ +
@@ -389,9 +374,10 @@ private theorem term_commutator_Hs_family_tame
           CE4 j * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ +
           CE56 j * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ +
           CE56 j * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ := by
-        refine add_le_add (add_le_add (add_le_add (add_le_add e2 e3) e4) e5) e6
+        exact add_le_add (add_le_add (add_le_add (add_le_add hbt2 hbt3) hbt4) hbt5) hbt6
     _ = (CE2 j + CE3 j + CE4 j + CE56 j + CE56 j) *
-          ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ := by ring
+          ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((j + 3 : ℕ) : ℝ) S‖ := by
+      rw [add_mul, add_mul, add_mul, add_mul]
 
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in

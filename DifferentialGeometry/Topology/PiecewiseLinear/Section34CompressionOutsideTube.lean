@@ -147,6 +147,225 @@ theorem exists_reroute_push_push {M : Type*} [TopologicalSpace M] [T2Space M]
   · exact Or.inr (Or.inl h2)
   · exact Or.inr (Or.inr h2)
 
+private theorem compressionTubeFrontier
+    {Wc Xc Nt G Oc P Θ Lin Lout Bin Bout Ain Aout J : Set E3}
+    (hGdef : G = Wc \ interior (Xc ∪ Nt))
+    (hOcdef : Oc = (Nt ∪ (Lin ∪ Lout) ∪ (Ain ∪ Aout))ᶜ)
+    (hWc : IsClosed Wc) (hXc : IsClosed Xc) (hXcl : closure (interior Xc) = Xc)
+    (hXW : Xc ⊆ interior Wc) (hWf : frontier Wc = Lout ∪ Bout)
+    (hXf : frontier Xc = Lin ∪ Bin) (hNtc : IsClosed Nt) (hNtΘ : Disjoint Nt Θ)
+    (hLΘ : ∀ x ∈ Lin ∪ Lout, x ∉ Θ)
+    (hPfrE : frontier P = Bin ∪ Ain ∪ (Bout ∪ Aout))
+    (hBinJ : Disjoint Bin J) (hBoutJ : Disjoint Bout J)
+    (hAΘ : ∀ x ∈ Ain ∪ Aout, x ∈ Θ → x ∈ J) :
+    (frontier G ∩ Θ = (Bin ∪ Bout) ∩ Θ) ∧
+      ((Bin ∪ Bout) ∩ Θ = (frontier P ∩ Θ) \ J) ∧
+      (frontier G ∩ Oc = frontier P ∩ Oc) ∧
+      (frontier G ∩ Θ ⊆ Oc) ∧
+      (frontier G ∩ Θ = frontier P ∩ Θ ∩ (Bin ∪ Bout)) ∧
+      Bin ∪ Bout ⊆ frontier P := by
+  have hGN : G ∩ Ntᶜ = (Wc \ interior Xc) ∩ Ntᶜ := by
+    rw [hGdef]
+    ext x
+    constructor
+    · rintro ⟨⟨hxW, hxi⟩, hxN⟩
+      exact ⟨⟨hxW, fun h' => hxi (interior_mono subset_union_left h')⟩, hxN⟩
+    · rintro ⟨⟨hxW, hxi⟩, hxN⟩
+      refine ⟨⟨hxW, fun h' => hxi ?_⟩, hxN⟩
+      have hO' : IsOpen (interior (Xc ∪ Nt) ∩ Ntᶜ) := isOpen_interior.inter hNtc.isOpen_compl
+      exact interior_maximal (fun y hy => (interior_subset hy.1).resolve_right hy.2) hO'
+        ⟨h', hxN⟩
+  have hfrG : frontier G ∩ Ntᶜ = (Lout ∪ Bout ∪ (Lin ∪ Bin)) ∩ Ntᶜ := by
+    rw [frontier_inter_eq_of_inter_eq hNtc.isOpen_compl hGN,
+      frontier_sdiff_interior_of_subset_interior hWc hXc hXcl hXW, hWf, hXf]
+  have hGΘ : frontier G ∩ Θ = (Bin ∪ Bout) ∩ Θ := by
+    ext x
+    constructor
+    · rintro ⟨hxf, hxΘ⟩
+      have hxN : x ∉ Nt := fun h' => Set.disjoint_left.mp hNtΘ h' hxΘ
+      rcases (hfrG.subset ⟨hxf, hxN⟩).1 with (hxL | hxB) | (hxL | hxB)
+      · exact absurd hxΘ (hLΘ x (Or.inr hxL))
+      · exact ⟨Or.inr hxB, hxΘ⟩
+      · exact absurd hxΘ (hLΘ x (Or.inl hxL))
+      · exact ⟨Or.inl hxB, hxΘ⟩
+    · rintro ⟨hxB, hxΘ⟩
+      have hxN : x ∉ Nt := fun h' => Set.disjoint_left.mp hNtΘ h' hxΘ
+      refine ⟨(hfrG.symm.subset ⟨?_, hxN⟩).1, hxΘ⟩
+      rcases hxB with hxB | hxB
+      · exact Or.inr (Or.inr hxB)
+      · exact Or.inl (Or.inr hxB)
+  have hBP : Bin ∪ Bout ⊆ frontier P := by
+    rw [hPfrE]
+    rintro x (hx | hx)
+    · exact Or.inl (Or.inl hx)
+    · exact Or.inr (Or.inl hx)
+  have hBΘ : (Bin ∪ Bout) ∩ Θ = (frontier P ∩ Θ) \ J := by
+    ext x
+    constructor
+    · rintro ⟨hxB, hxΘ⟩
+      refine ⟨⟨hBP hxB, hxΘ⟩, fun hxJ => ?_⟩
+      rcases hxB with hxB | hxB
+      · exact Set.disjoint_left.mp hBinJ hxB hxJ
+      · exact Set.disjoint_left.mp hBoutJ hxB hxJ
+    · rintro ⟨⟨hxP, hxΘ⟩, hxJ⟩
+      rw [hPfrE] at hxP
+      rcases hxP with (hxB | hxA) | (hxB | hxA)
+      · exact ⟨Or.inl hxB, hxΘ⟩
+      · exact absurd (hAΘ x (Or.inl hxA) hxΘ) hxJ
+      · exact ⟨Or.inr hxB, hxΘ⟩
+      · exact absurd (hAΘ x (Or.inr hxA) hxΘ) hxJ
+  have hOcN : Oc ⊆ Ntᶜ := by
+    rw [hOcdef]
+    exact fun x hx h' => hx (Or.inl (Or.inl h'))
+  have hfrO : frontier G ∩ Oc = frontier P ∩ Oc := by
+    ext x
+    constructor
+    · rintro ⟨hxf, hxO⟩
+      have hxN := hOcN hxO
+      refine ⟨?_, hxO⟩
+      rw [hOcdef] at hxO
+      rw [hPfrE]
+      rcases (hfrG.subset ⟨hxf, hxN⟩).1 with (hxL | hxB) | (hxL | hxB)
+      · exact absurd (Or.inl (Or.inr (Or.inr hxL))) hxO
+      · exact Or.inr (Or.inl hxB)
+      · exact absurd (Or.inl (Or.inr (Or.inl hxL))) hxO
+      · exact Or.inl (Or.inl hxB)
+    · rintro ⟨hxP, hxO⟩
+      refine ⟨(hfrG.symm.subset ⟨?_, hOcN hxO⟩).1, hxO⟩
+      rw [hOcdef] at hxO
+      rw [hPfrE] at hxP
+      rcases hxP with (hxB | hxA) | (hxB | hxA)
+      · exact Or.inr (Or.inr hxB)
+      · exact absurd (Or.inr (Or.inl hxA)) hxO
+      · exact Or.inl (Or.inr hxB)
+      · exact absurd (Or.inr (Or.inr hxA)) hxO
+  have hk2 : frontier G ∩ Θ ⊆ Oc := by
+    intro x hx
+    rw [hGΘ] at hx
+    rw [hOcdef]
+    obtain ⟨hxB, hxΘ⟩ := hx
+    rintro ((hxN | hxL | hxL) | hxA | hxA)
+    · exact Set.disjoint_left.mp hNtΘ hxN hxΘ
+    · exact hLΘ x (Or.inl hxL) hxΘ
+    · exact hLΘ x (Or.inr hxL) hxΘ
+    · have hxJ := hAΘ x (Or.inl hxA) hxΘ
+      rcases hxB with hxB | hxB
+      · exact Set.disjoint_left.mp hBinJ hxB hxJ
+      · exact Set.disjoint_left.mp hBoutJ hxB hxJ
+    · have hxJ := hAΘ x (Or.inr hxA) hxΘ
+      rcases hxB with hxB | hxB
+      · exact Set.disjoint_left.mp hBinJ hxB hxJ
+      · exact Set.disjoint_left.mp hBoutJ hxB hxJ
+  have hk3 : frontier G ∩ Θ = frontier P ∩ Θ ∩ (Bin ∪ Bout) := by
+    rw [hGΘ]
+    ext x
+    constructor
+    · rintro ⟨hxB, hxΘ⟩
+      exact ⟨⟨hBP hxB, hxΘ⟩, hxB⟩
+    · rintro ⟨⟨-, hxΘ⟩, hxB⟩
+      exact ⟨hxB, hxΘ⟩
+  exact ⟨hGΘ, hBΘ, hfrO, hk2, hk3, hBP⟩
+
+private theorem compressionTubePocketSubset
+    {P Q Wc Xc Tin Tout D Lout Bout Aout : Set E3}
+    (hP : IsPLBall 3 P) (hQ : IsPLBall 3 Q) (hW : IsPLBall 3 Wc)
+    (hX : IsPLBall 3 Xc) (hToutb : IsPLBall 3 Tout)
+    (hPX : Disjoint (interior P) Xc) (hPiQ : Disjoint (interior P) Q)
+    (hWeq : Wc = P ∪ Xc ∪ Tin ∪ Tout) (hWf : frontier Wc = Lout ∪ Bout)
+    (hToutf : frontier Tout = D ∪ Aout ∪ Lout) (hToutP : Tout ∩ P = Aout)
+    (hQcfr : frontier Q ⊆ D ∪ frontier P) (hQW : Q ⊆ Wc) (hXW : Xc ⊆ Wc)
+    (hDY : D ⊆ Xc ∪ Tin) (hBoutP : Bout ⊆ frontier P) (hAoutP : Aout ⊆ frontier P)
+    (hLoutD : Disjoint Lout D) :
+    Disjoint (interior Q) P ∧ interior Q ⊆ Xc ∪ Tin := by
+  classical
+  have hdim : Module.finrank ℝ E3 = 2 + 1 := by simp
+  have hPcl : IsClosed P := hP.isPolyhedron.isClosed
+  have hQintP : Disjoint (interior Q) P := by
+    refine Set.disjoint_left.mpr fun x hxi hxP => ?_
+    have hxcl : x ∈ closure (interior P) := by
+      rw [hP.closure_interior_of_finrank hdim]
+      exact hxP
+    obtain ⟨z, hzQ, hzP⟩ := mem_closure_iff.mp hxcl _ isOpen_interior hxi
+    exact Set.disjoint_left.mp hPiQ hzP (interior_subset hzQ)
+  have hLoutP : ∃ l ∈ Lout, l ∉ P := by
+    by_contra hno
+    push Not at hno
+    have hWP : Wc ⊆ P := hP.subset_of_isCompact_frontier_subset
+      hW.isPolyhedron.isCompact (by
+        rw [hWf]
+        rintro x (hx | hx)
+        · exact hno x hx
+        · exact hPcl.frontier_subset (hBoutP hx))
+    obtain ⟨y, hy⟩ := hX.interior_nonempty
+    have hyP : y ∈ P := hWP (hXW (interior_subset hy))
+    have hycl : y ∈ closure (interior P) := by
+      rw [hP.closure_interior_of_finrank hdim]
+      exact hyP
+    obtain ⟨z, hzX, hzP⟩ := mem_closure_iff.mp hycl _ isOpen_interior hy
+    exact Set.disjoint_left.mp hPX hzP (interior_subset hzX)
+  have hQTout : Disjoint (interior Q) (interior Tout) := by
+    refine Set.disjoint_left.mpr fun z hzQ hzT => ?_
+    have hToutPc : Disjoint (interior Tout) P := by
+      refine Set.disjoint_left.mpr fun x hx hxP => ?_
+      have hxA : x ∈ Aout := by
+        rw [← hToutP]
+        exact ⟨interior_subset hx, hxP⟩
+      have hxfr : x ∈ frontier Tout := by
+        rw [hToutf]
+        exact Or.inl (Or.inr hxA)
+      exact hxfr.2 hx
+    have hToutD : Disjoint (interior Tout) D := by
+      refine Set.disjoint_left.mpr fun x hx hxD => ?_
+      have hxfr : x ∈ frontier Tout := by
+        rw [hToutf]
+        exact Or.inl (Or.inl hxD)
+      exact hxfr.2 hx
+    have hdisj : Disjoint (interior Tout) (frontier Q) := by
+      refine Set.disjoint_left.mpr fun x hx hxf => ?_
+      rcases hQcfr hxf with h' | h'
+      · exact Set.disjoint_left.mp hToutD hx h'
+      · exact Set.disjoint_left.mp hToutPc hx (hPcl.frontier_subset h')
+    have hsub : interior Tout ⊆ interior Q :=
+      subset_interior_of_isPreconnected_of_disjoint_frontier
+        (hToutb.isConnected_interior_of_finrank hdim).isPreconnected hdisj ⟨z, hzT, hzQ⟩
+    have hToutQ : Tout ⊆ Q := by
+      rw [← hToutb.closure_interior_of_finrank hdim]
+      exact closure_minimal (hsub.trans interior_subset) hQ.isPolyhedron.isClosed
+    obtain ⟨l, hlL, hlP⟩ := hLoutP
+    have hlT : l ∈ Tout := hToutb.isPolyhedron.isClosed.frontier_subset (by
+      rw [hToutf]
+      exact Or.inr hlL)
+    have hlQ := hToutQ hlT
+    have hlW : l ∈ frontier Wc := by
+      rw [hWf]
+      exact Or.inl hlL
+    have hlfr : l ∈ frontier Q :=
+      ⟨subset_closure hlQ, fun hli => hlW.2 (interior_mono hQW hli)⟩
+    rcases hQcfr hlfr with h' | h'
+    · exact Set.disjoint_left.mp hLoutD hlL h'
+    · exact hlP (hPcl.frontier_subset h')
+  have hQsub : interior Q ⊆ Xc ∪ Tin := by
+    intro x hx
+    have hxW : x ∈ Wc := hQW (interior_subset hx)
+    rw [hWeq] at hxW
+    rcases hxW with ((hxP | hxX) | hxT) | hxT
+    · exact absurd hxP (Set.disjoint_left.mp hQintP hx)
+    · exact Or.inl hxX
+    · exact Or.inr hxT
+    · by_cases hxi : x ∈ interior Tout
+      · exact absurd hxi (Set.disjoint_left.mp hQTout hx)
+      · have hxf : x ∈ frontier Tout := ⟨subset_closure hxT, hxi⟩
+        rw [hToutf] at hxf
+        rcases hxf with (hxD | hxA) | hxL
+        · exact hDY hxD
+        · exact absurd (hPcl.frontier_subset (hAoutP hxA)) (Set.disjoint_left.mp hQintP hx)
+        · exfalso
+          have hlW : x ∈ frontier Wc := by
+            rw [hWf]
+            exact Or.inl hxL
+          exact hlW.2 (interior_mono hQW hx)
+  exact ⟨hQintP, hQsub⟩
+
 section OutsideTube
 
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] [FiniteDimensional ℝ Ea]
@@ -195,6 +414,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
       section34CrossingCount (section34SplitDiskImage srcBd f₁) fblBd' s ≤
         section34CrossingCount (section34SplitDiskImage srcBd f₁) fblBd s := by
   classical
+  have hdim : Module.finrank ℝ E3 = 2 + 1 := by simp
   obtain ⟨hfcell, hfrim, hfV, hf4, hf5, -, hf7, -, -, hext⟩ := id hinv
   obtain ⟨-, hsubdiv, hmap, hcell, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
     hends, -, -⟩ := id hcut
@@ -556,7 +776,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     obtain ⟨z, hz, rfl⟩ : x ∈ c '' T := hTcl.frontier_subset hx
     obtain ⟨w', hw', hzw'⟩ := hTinc z hz
     obtain ⟨hb', -⟩ := (hVcell w').isPLBall_image_chart hc (hVc w' hw')
-    have hcl := hb'.closure_interior_of_finrank (by simp)
+    have hcl := hb'.closure_interior_of_finrank hdim
     have hzin : c z ∈ closure (interior (c '' section34VertexBallImage src f₁ w')) := by
       rw [hcl]
       exact ⟨z, hzw', rfl⟩
@@ -616,7 +836,9 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     have hmem : ((0 : ℝ), ε / 2, (0 : ℝ)) ∈ Metric.ball (0 : ℝ × ℝ × ℝ) ε := by
       rw [mem_ball_zero_iff, Prod.norm_def, Prod.norm_def]
       simp only [norm_zero, Real.norm_eq_abs]
-      have h1 : |ε / 2| < ε := by rw [abs_of_pos (by linarith)]; linarith
+      have h1 : |ε / 2| < ε := by
+        rw [abs_of_pos (half_pos hε)]
+        exact half_lt_self hε
       exact max_lt hε (max_lt h1 hε)
     obtain ⟨z, ⟨hzU, hzO⟩, hzφ⟩ := hball hmem
     obtain ⟨h1, -, -, -, h5⟩ := hloc z hzU
@@ -629,7 +851,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     · have h6 := (h5.mp hzD).2
       rw [hzφ] at h6
       change ε / 2 ≤ 0 at h6
-      linarith
+      exact (not_le_of_gt (half_pos hε)) h6
   have hJo : ∃ O' : Set E3, IsOpen O' ∧ q '' stdSimplexBoundary 2 ⊆ O' ∧
       frontier (c '' fbl s) ∩ Θ ∩ O' ⊆ q '' stdSimplexBoundary 2 := by
     refine ⟨(Bin ∪ Bout)ᶜ, (hBinc.union hBoutc).isOpen_compl, fun x hx hxB => ?_, ?_⟩
@@ -742,98 +964,21 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     (hQcfr.trans (union_subset (hDY.trans (union_subset hXW' hTinW))
       (hPcl.frontier_subset.trans hPW)))
   have hintQ : interior (c '' Q) = c '' interior Q := (c.image_interior_of_subset_source hQc).symm
-  have hQintP : Disjoint (interior (c '' Q)) (c '' fbl s) := by
-    have h1 : Disjoint (interior (c '' fbl s)) (c '' Q) := by
-      rw [← c.image_interior_of_subset_source hfsc]
-      refine Set.disjoint_left.mpr ?_
-      rintro _ ⟨y, hy, rfl⟩ ⟨y', hy', hyy'⟩
-      have hyy := c.injOn (hQc hy') (hfsc (interior_subset hy)) hyy'
-      rw [hyy] at hy'
-      exact Set.disjoint_left.mp hQP hy hy'
-    refine Set.disjoint_left.mpr fun x hxi hxP => ?_
-    have hxcl : x ∈ closure (interior (c '' fbl s)) := by
-      rw [hPb.closure_interior_of_finrank (by simp)]
-      exact hxP
-    obtain ⟨z, hzQ, hzP⟩ := mem_closure_iff.mp hxcl _ isOpen_interior hxi
-    exact Set.disjoint_left.mp h1 hzP (interior_subset hzQ)
-  have hLoutP : ∃ l ∈ Lout, l ∉ c '' fbl s := by
-    by_contra hno
-    push Not at hno
-    have hWP : Wc ⊆ c '' fbl s := hPb.subset_of_isCompact_frontier_subset
-      hW.isPolyhedron.isCompact (by
-        rw [hWf]
-        rintro x (hx | hx)
-        · exact hno x hx
-        · exact hPcl.frontier_subset (hEu.subset (Or.inr (hEoutB.symm.subset (Or.inl hx)))))
-    obtain ⟨y, hy⟩ := hX.interior_nonempty
-    have hyP : y ∈ c '' fbl s := hWP (hXW' (interior_subset hy))
-    have hycl : y ∈ closure (interior (c '' fbl s)) := by
-      rw [hPb.closure_interior_of_finrank (by simp)]
-      exact hyP
-    obtain ⟨z, hzX, hzP⟩ := mem_closure_iff.mp hycl _ isOpen_interior hy
-    exact Set.disjoint_left.mp hPX hzP (interior_subset hzX)
-  have hQTout : Disjoint (interior (c '' Q)) (interior Tout) := by
-    refine Set.disjoint_left.mpr fun z hzQ hzT => ?_
-    have hToutPc : Disjoint (interior Tout) (c '' fbl s) := by
-      refine Set.disjoint_left.mpr fun x hx hxP => ?_
-      have hxA : x ∈ Aout := by
-        rw [← hToutP]
-        exact ⟨interior_subset hx, hxP⟩
-      have hxfr : x ∈ frontier Tout := by
-        rw [hToutf]
-        exact Or.inl (Or.inr hxA)
-      exact hxfr.2 hx
-    have hToutD : Disjoint (interior Tout) (c '' Dj) := by
-      refine Set.disjoint_left.mpr fun x hx hxD => ?_
-      have hxfr : x ∈ frontier Tout := by
-        rw [hToutf]
-        exact Or.inl (Or.inl hxD)
-      exact hxfr.2 hx
-    have hdisj : Disjoint (interior Tout) (frontier (c '' Q)) := by
-      refine Set.disjoint_left.mpr fun x hx hxf => ?_
-      rcases hQcfr hxf with h' | h'
-      · exact Set.disjoint_left.mp hToutD hx h'
-      · exact Set.disjoint_left.mp hToutPc hx (hPcl.frontier_subset h')
-    have hsub : interior Tout ⊆ interior (c '' Q) :=
-      subset_interior_of_isPreconnected_of_disjoint_frontier
-        (hToutb.isConnected_interior_of_finrank (by simp)).isPreconnected hdisj ⟨z, hzT, hzQ⟩
-    have hToutQ : Tout ⊆ c '' Q := by
-      rw [← hToutb.closure_interior_of_finrank (by simp)]
-      exact closure_minimal (hsub.trans interior_subset) hQb.isPolyhedron.isClosed
-    obtain ⟨l, hlL, hlP⟩ := hLoutP
-    have hlT : l ∈ Tout := hToutb.isPolyhedron.isClosed.frontier_subset (by
-      rw [hToutf]
-      exact Or.inr hlL)
-    have hlQ := hToutQ hlT
-    have hlW : l ∈ frontier Wc := by
-      rw [hWf]
-      exact Or.inl hlL
-    have hlfr : l ∈ frontier (c '' Q) :=
-      ⟨subset_closure hlQ, fun hli => hlW.2 (interior_mono hQW hli)⟩
-    rcases hQcfr hlfr with h' | h'
-    · exact Set.disjoint_left.mp hLVF (Or.inr hlL) (Or.inl (hDV h'))
-    · exact hlP (hPcl.frontier_subset h')
-  have hQsub : interior (c '' Q) ⊆ Xc ∪ Tin := by
-    intro x hx
-    have hxW : x ∈ Wc := hQW (interior_subset hx)
-    rw [hWeq] at hxW
-    rcases hxW with ((hxP | hxX) | hxT) | hxT
-    · exact absurd hxP (Set.disjoint_left.mp hQintP hx)
-    · exact Or.inl hxX
-    · exact Or.inr hxT
-    · by_cases hxi : x ∈ interior Tout
-      · exact absurd hxi (Set.disjoint_left.mp hQTout hx)
-      · have hxf : x ∈ frontier Tout := ⟨subset_closure hxT, hxi⟩
-        rw [hToutf] at hxf
-        rcases hxf with (hxD | hxA) | hxL
-        · exact hDY hxD
-        · exact absurd (hPcl.frontier_subset (hEu.subset (Or.inr (hEoutB.symm.subset
-            (Or.inr hxA))))) (Set.disjoint_left.mp hQintP hx)
-        · exfalso
-          have hlW : x ∈ frontier Wc := by
-            rw [hWf]
-            exact Or.inl hxL
-          exact hlW.2 (interior_mono hQW hx)
+  have hPiQ : Disjoint (interior (c '' fbl s)) (c '' Q) := by
+    rw [← c.image_interior_of_subset_source hfsc]
+    refine Set.disjoint_left.mpr ?_
+    rintro _ ⟨y, hy, rfl⟩ ⟨y', hy', hyy'⟩
+    have hyy := c.injOn (hQc hy') (hfsc (interior_subset hy)) hyy'
+    rw [hyy] at hy'
+    exact Set.disjoint_left.mp hQP hy hy'
+  have hLoutD : Disjoint Lout (c '' Dj) :=
+    Set.disjoint_left.mpr fun x hx hxD =>
+      Set.disjoint_left.mp hLVF (Or.inr hx) (Or.inl (hDV hxD))
+  obtain ⟨hQintP, hQsub⟩ :=
+    compressionTubePocketSubset hPb hQb hW hX hToutb hPX hPiQ hWeq hWf hToutf hToutP
+      hQcfr hQW hXW' hDY
+      (fun x hx => hEu.subset (Or.inr (hEoutB.symm.subset (Or.inl hx))))
+      (fun x hx => hEu.subset (Or.inr (hEoutB.symm.subset (Or.inr hx)))) hLoutD
   have hz : ∃ z ∈ interior (c '' Q), z ∉ c '' T := by
     rcases not_and_or.mp hunclean with h' | h'
     · rw [not_disjoint_iff] at h'
@@ -884,7 +1029,7 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
   have hmainp : ∀ x ∈ Xc, x ∉ c '' T → ∃ p ∈ interior Xc, p ∉ c '' T := by
     intro x hx hxT
     have hxcl : x ∈ closure (interior Xc) := by
-      rw [hX.closure_interior_of_finrank (by simp)]
+      rw [hX.closure_interior_of_finrank hdim]
       exact hx
     obtain ⟨p, hpT, hpX⟩ := mem_closure_iff.mp hxcl _ hTcl.isOpen_compl hxT
     exact ⟨p, hpX, hpT⟩
@@ -949,94 +1094,14 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     · exact Or.inr (Or.inl hxT)
     · exact Or.inr (Or.inr hxT)
   have hGt : G ⊆ c.target := fun x hx => hWt hx.1
-  have hGN : G ∩ Ntᶜ = (Wc \ interior Xc) ∩ Ntᶜ := by
-    ext x
-    constructor
-    · rintro ⟨⟨hxW, hxi⟩, hxN⟩
-      exact ⟨⟨hxW, fun h' => hxi (interior_mono subset_union_left h')⟩, hxN⟩
-    · rintro ⟨⟨hxW, hxi⟩, hxN⟩
-      refine ⟨⟨hxW, fun h' => hxi ?_⟩, hxN⟩
-      have hO' : IsOpen (interior (Xc ∪ Nt) ∩ Ntᶜ) := isOpen_interior.inter hNtc'.isOpen_compl
-      exact interior_maximal (fun y hy => (interior_subset hy.1).resolve_right hy.2) hO'
-        ⟨h', hxN⟩
-  have hfrG : frontier G ∩ Ntᶜ = (Lout ∪ Bout ∪ (Lin ∪ Bin)) ∩ Ntᶜ := by
-    rw [frontier_inter_eq_of_inter_eq hNtc'.isOpen_compl hGN,
-      frontier_sdiff_interior_of_subset_interior hW.isPolyhedron.isClosed
-        hX.isPolyhedron.isClosed (hX.closure_interior_of_finrank (by simp)) hXW, hWf, hXf]
   have hΘT : Θ ⊆ c '' T := hTcl.frontier_subset
-  have hGΘ : frontier G ∩ Θ = (Bin ∪ Bout) ∩ Θ := by
-    ext x
-    constructor
-    · rintro ⟨hxf, hxΘ⟩
-      have hxN : x ∉ Nt := fun h' => Set.disjoint_left.mp hNtT h' (hΘT hxΘ)
-      rcases (hfrG.subset ⟨hxf, hxN⟩).1 with (hxL | hxB) | (hxL | hxB)
-      · exact absurd hxΘ (hLΘ x (Or.inr hxL))
-      · exact ⟨Or.inr hxB, hxΘ⟩
-      · exact absurd hxΘ (hLΘ x (Or.inl hxL))
-      · exact ⟨Or.inl hxB, hxΘ⟩
-    · rintro ⟨hxB, hxΘ⟩
-      have hxN : x ∉ Nt := fun h' => Set.disjoint_left.mp hNtT h' (hΘT hxΘ)
-      refine ⟨(hfrG.symm.subset ⟨?_, hxN⟩).1, hxΘ⟩
-      rcases hxB with hxB | hxB
-      · exact Or.inr (Or.inr hxB)
-      · exact Or.inl (Or.inr hxB)
-  have hBΘ : (Bin ∪ Bout) ∩ Θ = (frontier (c '' fbl s) ∩ Θ) \ q '' stdSimplexBoundary 2 := by
-    ext x
-    constructor
-    · rintro ⟨hxB, hxΘ⟩
-      refine ⟨⟨?_, hxΘ⟩, fun hxJ => ?_⟩
-      · rcases hxB with hxB | hxB
-        · exact hEu.subset (Or.inl (hEinB.symm.subset (Or.inl hxB)))
-        · exact hEu.subset (Or.inr (hEoutB.symm.subset (Or.inl hxB)))
-      · rcases hxB with hxB | hxB
-        · exact Set.disjoint_left.mp hBinJ hxB hxJ
-        · exact Set.disjoint_left.mp hBoutJ hxB hxJ
-    · rintro ⟨⟨hxP, hxΘ⟩, hxJ⟩
-      rw [hPfrE] at hxP
-      rcases hxP with (hxB | hxA) | (hxB | hxA)
-      · exact ⟨Or.inl hxB, hxΘ⟩
-      · exact absurd (hAΘ x (Or.inl hxA) hxΘ) hxJ
-      · exact ⟨Or.inr hxB, hxΘ⟩
-      · exact absurd (hAΘ x (Or.inr hxA) hxΘ) hxJ
   set Oc := (Nt ∪ (Lin ∪ Lout) ∪ (Ain ∪ Aout))ᶜ with hOcdef
   have hOc : IsOpen Oc :=
     ((hNtc'.union (hLinc.union hLoutc)).union (hAinc.union hAoutc)).isOpen_compl
-  have hOcN : Oc ⊆ Ntᶜ := fun x hx h' => hx (Or.inl (Or.inl h'))
-  have hfrO : frontier G ∩ Oc = frontier (c '' fbl s) ∩ Oc := by
-    ext x
-    constructor
-    · rintro ⟨hxf, hxO⟩
-      refine ⟨?_, hxO⟩
-      rw [hPfrE]
-      rcases (hfrG.subset ⟨hxf, hOcN hxO⟩).1 with (hxL | hxB) | (hxL | hxB)
-      · exact absurd (Or.inl (Or.inr (Or.inr hxL))) hxO
-      · exact Or.inr (Or.inl hxB)
-      · exact absurd (Or.inl (Or.inr (Or.inl hxL))) hxO
-      · exact Or.inl (Or.inl hxB)
-    · rintro ⟨hxP, hxO⟩
-      refine ⟨(hfrG.symm.subset ⟨?_, hOcN hxO⟩).1, hxO⟩
-      rw [hPfrE] at hxP
-      rcases hxP with (hxB | hxA) | (hxB | hxA)
-      · exact Or.inr (Or.inr hxB)
-      · exact absurd (Or.inr (Or.inl hxA)) hxO
-      · exact Or.inl (Or.inr hxB)
-      · exact absurd (Or.inr (Or.inr hxA)) hxO
-  have hk2 : frontier G ∩ Θ ⊆ Oc := by
-    intro x hx
-    rw [hGΘ] at hx
-    obtain ⟨hxB, hxΘ⟩ := hx
-    rintro ((hxN | hxL | hxL) | hxA | hxA)
-    · exact Set.disjoint_left.mp hNtT hxN (hΘT hxΘ)
-    · exact hLΘ x (Or.inl hxL) hxΘ
-    · exact hLΘ x (Or.inr hxL) hxΘ
-    · have hxJ := hAΘ x (Or.inl hxA) hxΘ
-      rcases hxB with hxB | hxB
-      · exact Set.disjoint_left.mp hBinJ hxB hxJ
-      · exact Set.disjoint_left.mp hBoutJ hxB hxJ
-    · have hxJ := hAΘ x (Or.inr hxA) hxΘ
-      rcases hxB with hxB | hxB
-      · exact Set.disjoint_left.mp hBinJ hxB hxJ
-      · exact Set.disjoint_left.mp hBoutJ hxB hxJ
+  obtain ⟨hGΘ, hBΘ, hfrO, hk2, hk3, hBP⟩ :=
+    compressionTubeFrontier hGdef hOcdef hW.isPolyhedron.isClosed hX.isPolyhedron.isClosed
+      (hX.closure_interior_of_finrank hdim) hXW hWf hXf hNtc' (hNtT.mono_right hΘT)
+      hLΘ hPfrE hBinJ hBoutJ hAΘ
   have hk4 : ∀ e : Section34EdgeIndex 𝒦 𝒦',
       frontier G ∩ c '' (section34SplitDiskImage srcBd f₁ e ∩ c.source) ⊆ Oc := by
     rintro e x ⟨hxf, hxE⟩ ((hxN | hxL | hxL) | hxA | hxA)
@@ -1062,21 +1127,6 @@ theorem exists_section34Compression_of_disjoint_of_uncleanPocket
     · exact hOsplit x (hLoutO hxL) e hxE
     · exact hOsplit x (hAinO hxA) e hxE
     · exact hOsplit x (hAoutO hxA) e hxE
-  have hk3 : frontier G ∩ Θ = frontier (c '' fbl s) ∩ Θ ∩ (Bin ∪ Bout) := by
-    rw [hGΘ]
-    ext x
-    constructor
-    · rintro ⟨hxB, hxΘ⟩
-      refine ⟨⟨?_, hxΘ⟩, hxB⟩
-      rcases hxB with hxB | hxB
-      · exact hEu.subset (Or.inl (hEinB.symm.subset (Or.inl hxB)))
-      · exact hEu.subset (Or.inr (hEoutB.symm.subset (Or.inl hxB)))
-    · rintro ⟨⟨-, hxΘ⟩, hxB⟩
-      exact ⟨hxB, hxΘ⟩
-  have hBP : Bin ∪ Bout ⊆ frontier (c '' fbl s) := by
-    rintro x (hx | hx)
-    · exact hEu.subset (Or.inl (hEinB.symm.subset (Or.inl hx)))
-    · exact hEu.subset (Or.inr (hEoutB.symm.subset (Or.inl hx)))
   have hSel : IsCompact (Bin ∪ Bout) :=
     (hPb.isPolyhedron.isCompact.of_isClosed_subset isClosed_frontier
       hPcl.frontier_subset).of_isClosed_subset (hBinc.union hBoutc) hBP

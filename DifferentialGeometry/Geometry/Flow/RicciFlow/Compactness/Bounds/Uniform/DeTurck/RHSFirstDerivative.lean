@@ -427,8 +427,7 @@ private theorem connLowTwo_eval
             ((cov (fun p : M => slots 0 p) x) (D x)) =
           vec4 (I := I) (DX x) (Y x) (Z x) (W x) := by
       funext q
-      fin_cases q <;> simp [slots, DX, vec4]
-      rfl
+      fin_cases q <;> rfl
     rw [ht]
     exact connLowOne_eval (I := I) gBase g₀ DX Y Z W x
   have hcorr1 :
@@ -442,8 +441,7 @@ private theorem connLowTwo_eval
             ((cov (fun p : M => slots 1 p) x) (D x)) =
           vec4 (I := I) (X x) (DY x) (Z x) (W x) := by
       funext q
-      fin_cases q <;> simp [slots, DY, vec4]
-      rfl
+      fin_cases q <;> rfl
     rw [ht]
     exact connLowOne_eval (I := I) gBase g₀ X DY Z W x
   have hcorr2 :
@@ -457,8 +455,7 @@ private theorem connLowTwo_eval
             ((cov (fun p : M => slots 2 p) x) (D x)) =
           vec4 (I := I) (X x) (Y x) (DZ x) (W x) := by
       funext q
-      fin_cases q <;> simp [slots, DZ, vec4]
-      rfl
+      fin_cases q <;> rfl
     rw [ht]
     exact connLowOne_eval (I := I) gBase g₀ X Y DZ W x
   have hcorr3 :
@@ -471,8 +468,7 @@ private theorem connLowTwo_eval
             ((cov (fun p : M => slots 3 p) x) (D x)) =
           vec4 (I := I) (X x) (Y x) (Z x) (DW x) := by
       funext q
-      fin_cases q <;> simp [slots, DW, vec4]
-      rfl
+      fin_cases q <;> rfl
     rw [ht]
     exact connLowOne_eval (I := I) gBase g₀ X Y Z DW x
   have hcorr :

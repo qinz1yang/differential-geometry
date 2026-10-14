@@ -311,6 +311,20 @@ theorem sq_le_sq_sub_int_FXC2 (ℓ u : ℝ) (hℓ : 0 < ℓ) (hu : |u| ≤ ℓ /
   simpa only [sq_abs] using
     (sq_le_sq₀ (abs_nonneg u) (abs_nonneg (u - n * ℓ))).2 h1
 
+private theorem cyl_dist_le_of_loopCover_eq_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ)
+    (x y x' : sphereCylinder) (hxy : |x.2 - y.2| ≤ ℓ / 2)
+    (hx' : loopCover_FXC2 ℓ x' = loopCover_FXC2 ℓ y) : dist x y ≤ dist x x' := by
+  obtain ⟨h1, n, hn⟩ := (loopCover_eq_iff_FXC2 hℓ).mp hx'
+  have hcoord : x.2 - x'.2 = x.2 - y.2 - ((-n : ℤ) : ℝ) * ℓ := by
+    push_cast
+    linarith only [hn]
+  have hsq : (x.2 - y.2) ^ 2 ≤ (x.2 - x'.2) ^ 2 := by
+    rw [hcoord]
+    exact sq_le_sq_sub_int_FXC2 ℓ (x.2 - y.2) hℓ hxy (-n)
+  apply le_of_sq_le_sq ?_ dist_nonneg
+  rw [cyl_sq_dist_FXC2, cyl_sq_dist_FXC2, h1]
+  exact add_le_add hsq le_rfl
+
 theorem loopDist_eq_cyl_of_close_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder)
     (hxy : |x.2 - y.2| ≤ ℓ / 2) :
     loopDist_FXC2 ℓ hℓ (loopCover_FXC2 ℓ x) (loopCover_FXC2 ℓ y) = dist x y := by
@@ -319,29 +333,8 @@ theorem loopDist_eq_cyl_of_close_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ) (x y : sphere
   have h := le_edistOf_of_coveringMap_localPullMetric slimSphereMetric (loopMetric_FXC2 ℓ hℓ)
     (loopCover_isLocalDiffeomorph_FXC2 ℓ hℓ) hcov (localPull_loopMetric_FXC2 ℓ hℓ)
     (r := ENNReal.ofReal (dist x y)) x (loopCover_FXC2 ℓ y) (fun x' hx' => by
-      obtain ⟨h1, n, hn⟩ := (loopCover_eq_iff_FXC2 hℓ).mp hx'
       rw [cyl_edist_FXC2]
-      apply ENNReal.ofReal_le_ofReal
-      have hs := cyl_sq_dist_FXC2 x y
-      have hs' := cyl_sq_dist_FXC2 x x'
-      have hsq := sq_le_sq_sub_int_FXC2 ℓ (x.2 - y.2) hℓ hxy (-n)
-      rw [← h1] at hs
-      have h6 : (x.2 - x'.2) ^ 2 = (x.2 - y.2 - ((-n : ℤ) : ℝ) * ℓ) ^ 2 := by
-        have : x'.2 = y.2 - n * ℓ := by linarith only [hn]
-        rw [this]
-        push_cast
-        ring
-      have h7 : dist x y ^ 2 ≤ dist x x' ^ 2 := by
-        rw [hs, hs', h6]
-        calc
-          (x.2 - y.2) ^ 2 + sphereDist_FXC2 x.1 x'.1 ^ 2 =
-              sphereDist_FXC2 x.1 x'.1 ^ 2 + (x.2 - y.2) ^ 2 := add_comm _ _
-          _ ≤ sphereDist_FXC2 x.1 x'.1 ^ 2 +
-              (x.2 - y.2 - ((-n : ℤ) : ℝ) * ℓ) ^ 2 :=
-            add_le_add_right hsq (sphereDist_FXC2 x.1 x'.1 ^ 2)
-          _ = (x.2 - y.2 - ((-n : ℤ) : ℝ) * ℓ) ^ 2 +
-              sphereDist_FXC2 x.1 x'.1 ^ 2 := add_comm _ _
-      exact le_of_sq_le_sq h7 dist_nonneg)
+      exact ENNReal.ofReal_le_ofReal (cyl_dist_le_of_loopCover_eq_FXC2 ℓ hℓ x y x' hxy hx'))
   have hne := riemannianEDistOf_ne_top (loopMetric_FXC2 ℓ hℓ) (loopCover_FXC2 ℓ x)
     (loopCover_FXC2 ℓ y)
   exact (ENNReal.ofReal_le_iff_le_toReal hne).mp h

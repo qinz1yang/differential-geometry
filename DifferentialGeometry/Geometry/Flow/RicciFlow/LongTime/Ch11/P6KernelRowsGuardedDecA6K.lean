@@ -1413,11 +1413,12 @@ theorem false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_noJ10_dec_A6K
       False := by
   intro η₁ hη ε hε hεW hεX hεN hεcone C1₁ C2₁ Ctime₁ hC1 hC2 hCt C1' C2' Ctime' hC2'
     Ctime phi hphi K Q T₀ tK p pF recordsK recordsF a₀ hHI hcanK hδF hacc hrad hord hscaleK
-    hbirthA hpinchK0 hslabK Kh hKh σ y hpos R hRdef hRpos hRlt hnotKs κd hκd hvolK aP haP hpinL
+    hbirthA hpinchK0 hslabK Kh hKh
+  subst hKh
+  intro σ y hpos R hRdef hRpos hRlt hnotKs κd hκd hvolK aP haP hpinL
     Tn aSeed haT hsT has hTnK hT₀ pT seedTrace L hL Cg hCg hgood hwin hdistC hdistW _κ _Aκ hκ _r _ρV
     hρV hroom hdistσ hκR hclosG hslabsLoc hbcadC hclock hsmall hhalf ha₀
     hRa hRQ hsel
-  subst hKh
   have hev := RetainedCoreHistory.eventInterior_data_P6X σ y hpos
   obtain ⟨j, yG, hjt, htj, hyG, hsc⟩ := hev
   have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=

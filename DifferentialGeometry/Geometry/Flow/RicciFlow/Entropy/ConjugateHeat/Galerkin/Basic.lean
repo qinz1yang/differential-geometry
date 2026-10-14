@@ -698,6 +698,34 @@ theorem scalar_galerkin_perturbation_uniform_bound_on
   change ‖scalarGalerkinPert (I := I) (M := M) S T t‖ ≤ max C 0
   exact (hC ⟨t, ht, rfl⟩).trans (le_max_left _ _)
 
+private theorem norm_add_comp_apply_le_of_opNorm_le
+    {X Y Z : Type*}
+    [NormedAddCommGroup X] [NormedSpace Real X]
+    [NormedAddCommGroup Y] [NormedSpace Real Y]
+    [NormedAddCommGroup Z] [NormedSpace Real Z]
+    (A : X →L[Real] X) (Emb : X →L[Real] Y)
+    (Rst : Z →L[Real] X) (Pert : Y →L[Real] Z)
+    (C : NNReal) (hPert : ‖Pert‖ ≤ (C : Real)) (w : X) :
+    ‖(A + Rst.comp (Pert.comp Emb)) w‖ ≤
+      (‖A‖ + ‖Rst‖ * (C : Real) * ‖Emb‖) * ‖w‖ := by
+  have hPert_apply (v : Y) : ‖Pert v‖ ≤ (C : Real) * ‖v‖ :=
+    (Pert.le_opNorm v).trans
+      (mul_le_mul_of_nonneg_right hPert (norm_nonneg v))
+  calc
+    ‖(A + Rst.comp (Pert.comp Emb)) w‖ = ‖A w + Rst (Pert (Emb w))‖ := rfl
+    _ ≤ ‖A w‖ + ‖Rst (Pert (Emb w))‖ := norm_add_le _ _
+    _ ≤ ‖A‖ * ‖w‖ + ‖Rst‖ * ‖Pert (Emb w)‖ :=
+      add_le_add (A.le_opNorm w) (Rst.le_opNorm (Pert (Emb w)))
+    _ ≤ ‖A‖ * ‖w‖ + ‖Rst‖ * ((C : Real) * ‖Emb w‖) :=
+      add_le_add le_rfl
+        (mul_le_mul_of_nonneg_left (hPert_apply (Emb w)) (norm_nonneg Rst))
+    _ ≤ ‖A‖ * ‖w‖ + ‖Rst‖ * ((C : Real) * (‖Emb‖ * ‖w‖)) :=
+      add_le_add le_rfl
+        (mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left (Emb.le_opNorm w) C.property)
+          (norm_nonneg Rst))
+    _ = (‖A‖ + ‖Rst‖ * (C : Real) * ‖Emb‖) * ‖w‖ := by
+      simp only [add_mul, mul_assoc]
 
 theorem exists_galerkin_solution_on
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -723,58 +751,33 @@ theorem exists_galerkin_solution_on
       EuclideanSpace Real {i // i ∈ F} →L[Real]
         EuclideanSpace Real {i // i ∈ F} :=
     scalarGalerkinDiag (I := I) (M := M) q F
+  let Field : Real → EuclideanSpace Real {i // i ∈ F} →L[Real]
+      EuclideanSpace Real {i // i ∈ F} :=
+    scalarGalerkinField (I := I) (M := M) S T F
   let B : Real :=
     ‖Diag‖ + ‖Rst‖ * (Cp : Real) * ‖Emb‖
   have hB : 0 ≤ B := by
     dsimp only [B]
-    positivity
+    exact add_nonneg (norm_nonneg Diag)
+      (mul_nonneg (mul_nonneg (norm_nonneg Rst) Cp.property) (norm_nonneg Emb))
   let K : NNReal := ⟨B, hB⟩
   have hfield_apply
       (t : Real) (ht : t ∈ Set.Icc (0 : Real) tau)
       (w : EuclideanSpace Real {i // i ∈ F}) :
-      ‖scalarGalerkinField (I := I) (M := M) S T F t w‖ ≤
+      ‖Field t w‖ ≤
         B * ‖w‖ := by
-    let Pert :
-        TensorHs (I := I) (M := M) q 0 0 2 →L[Real]
-          TensorHs (I := I) (M := M) q 0 0 0 :=
-      scalarGalerkinPert (I := I) (M := M) S T t
-    have hPert_apply
-        (v : TensorHs (I := I) (M := M) q 0 0 2) :
-        ‖Pert v‖ ≤ (Cp : Real) * ‖v‖ :=
-      (Pert.le_opNorm v).trans
-        (mul_le_mul_of_nonneg_right (hCp t ht) (norm_nonneg v))
-    calc
-      ‖scalarGalerkinField (I := I) (M := M) S T F t w‖ =
-          ‖Diag w + Rst (Pert (Emb w))‖ := by
-        simp only [scalarGalerkinField, q, Diag, Rst, Pert, Emb,
-          add_apply, ContinuousLinearMap.comp_apply]
-      _ ≤ ‖Diag w‖ + ‖Rst (Pert (Emb w))‖ := norm_add_le _ _
-      _ ≤ ‖Diag‖ * ‖w‖ + ‖Rst‖ * ‖Pert (Emb w)‖ :=
-        add_le_add (Diag.le_opNorm w) (Rst.le_opNorm (Pert (Emb w)))
-      _ ≤ ‖Diag‖ * ‖w‖ + ‖Rst‖ *
-          ((Cp : Real) * ‖Emb w‖) := by
-        exact add_le_add le_rfl
-          (mul_le_mul_of_nonneg_left
-            (hPert_apply (Emb w)) (norm_nonneg Rst))
-      _ ≤ ‖Diag‖ * ‖w‖ + ‖Rst‖ *
-          ((Cp : Real) * (‖Emb‖ * ‖w‖)) := by
-        exact add_le_add le_rfl
-          (mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left (Emb.le_opNorm w) Cp.property)
-            (norm_nonneg Rst))
-      _ = B * ‖w‖ := by
-        dsimp only [B]
-        ring
+    exact norm_add_comp_apply_le_of_opNorm_le Diag Emb Rst
+      (scalarGalerkinPert (I := I) (M := M) S T t) Cp (hCp t ht) w
   have hlip_t : ∀ t ∈ Set.Icc (0 : Real) tau,
-      LipschitzWith K (scalarGalerkinField (I := I) (M := M) S T F t) := by
+      LipschitzWith K (Field t) := by
     intro t ht
     refine LipschitzWith.of_dist_le_mul (fun w w' => ?_)
     rw [dist_eq_norm, dist_eq_norm, ← map_sub]
-    change ‖scalarGalerkinField (I := I) (M := M) S T F t (w - w')‖ ≤
+    change ‖Field t (w - w')‖ ≤
       B * ‖w - w'‖
     exact hfield_apply t ht (w - w')
   have hcont_t : ∀ w : EuclideanSpace Real {i // i ∈ F},
-      ContinuousOn (fun t => scalarGalerkinField (I := I) (M := M) S T F t w)
+      ContinuousOn (fun t => Field t w)
         (Set.Icc (0 : Real) tau) := by
     intro w
     have hPert := hpert.clm_apply
@@ -791,17 +794,17 @@ theorem exists_galerkin_solution_on
     exact continuousOn_const.add hRst
   have haff_t : ∀ t ∈ Set.Icc (0 : Real) tau,
       ∀ w : EuclideanSpace Real {i // i ∈ F},
-        ‖scalarGalerkinField (I := I) (M := M) S T F t w‖ ≤
+        ‖Field t w‖ ≤
           0 + (K : Real) * ‖w‖ := by
     intro t ht w
-    change ‖scalarGalerkinField (I := I) (M := M) S T F t w‖ ≤ 0 + B * ‖w‖
+    change ‖Field t w‖ ≤ 0 + B * ‖w‖
     simpa only [zero_add] using hfield_apply t ht w
   let w0 : EuclideanSpace Real {i // i ∈ F} :=
     WithLp.toLp 2 (fun j : {i // i ∈ F} => u0.coeff j.1)
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
     forward_solution_of_lipschitzWith_affineBound
       (E := EuclideanSpace Real {i // i ∈ F})
-      (f := fun t => scalarGalerkinField (I := I) (M := M) S T F t)
+      (f := fun t => Field t)
       htau (show (0 : Real) ≤ 0 by rfl) hlip_t hcont_t haff_t w0
   refine ⟨scalarGalerkinCoefficients (I := I) (M := M) q F γ, ?_⟩
   exact scalarGalerkinCoefficients_isConjGalerkinSolution (I := I) (M := M)

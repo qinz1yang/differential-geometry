@@ -2499,17 +2499,15 @@ theorem morse_lemma_diagonal_succ_smooth (n : ℕ)
         ContDiffOn ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) (φ.symm : MorseModel (n + 1) → MorseModel (n + 1)) (φ '' v)) ∧
       ∀ y ∈ φ.target, f (φ y) = f 0 + (1 / 2) * ∑ i : Fin (n + 1), w i * y i * y i := by
   let g : MorseModel (n + 1) → ℝ := f
-  have hgSmooth : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) g := by simpa [g] using hf
+  have hgSmooth : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞) g := hf
   have hg3 : ContDiff ℝ 3 g :=
     hgSmooth.of_le (by decide : (3 : WithTop ℕ∞) ≤ (↑(⊤ : ℕ∞) : WithTop ℕ∞))
   have hg2 : ContDiff ℝ 2 g :=
     hgSmooth.of_le (by decide : (2 : WithTop ℕ∞) ≤ (↑(⊤ : ℕ∞) : WithTop ℕ∞))
-  have hcritg : fderiv ℝ g 0 = 0 := by
-    simpa [g] using hcrit
+  have hcritg : fderiv ℝ g 0 = 0 := hcrit
   have hdiagg : ∀ u v : MorseModel (n + 1),
       (fderiv ℝ (fderiv ℝ g) 0 u) v = ∑ i : Fin (n + 1), w i * u i * v i := by
-    intro u v
-    simpa [g] using hdiag u v
+    exact hdiag
   let a : MorseModel (n + 1) → MorseModel (n + 1) →L[ℝ] MorseModel (n + 1) →L[ℝ] ℝ :=
     fun x => 2 • morseTaylorBilin g x
   have ha : ∀ x, a x = 2 • morseTaylorBilin g x := by intro x; rfl
@@ -2576,7 +2574,7 @@ theorem morse_lemma_diagonal_succ_smooth (n : ℕ)
   rcases morseSection_smooth (n := n) (k := (↑(⊤ : ℕ∞) : WithTop ℕ∞))
     (by exact WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))) g hcritg hcont hdfp h₀
     with ⟨φ₀, hφ₀, hsrc₀, hcontσk, hcontσ2, hdfσ⟩
-  have hB0 : morseSectionB g φ₀ 0 ≠ 0 := by
+  have hB0val : morseSectionB g φ₀ 0 = (1 / 2 : ℝ) * w 0 := by
     have hσ0 : morseSection φ₀ (0 : MorseModel n) = 0 := morseSection_zero g φ₀ hφ₀ hcritg hsrc₀
     have hB : morseSectionB g φ₀ 0 = (1 / 2 : ℝ) * ((fderiv ℝ (fderiv ℝ g) 0) morseE0 morseE0) := by
       dsimp [morseSectionB]
@@ -2594,10 +2592,10 @@ theorem morse_lemma_diagonal_succ_smooth (n : ℕ)
         simp
       rw [hmt, morseTaylorBilin_zero g]
       simp [smul_eq_mul]
-    have hp := hessian_diagonal_pivot g w hdiagg
-    rw [hB, hp]
-    have : (1 / 2 : ℝ) * w 0 ≠ 0 := by positivity
-    exact this
+    rw [hB, hessian_diagonal_pivot g w hdiagg]
+  have hB0 : morseSectionB g φ₀ 0 ≠ 0 := by
+    rw [hB0val]
+    exact mul_ne_zero (by norm_num : (1 / 2 : ℝ) ≠ 0) hw0
   have hdfp0 : DifferentiableAt ℝ (morsePartial g) (morseSection φ₀ (0 : MorseModel n)) := by
     have hσ0 : morseSection φ₀ (0 : MorseModel n) = 0 := morseSection_zero g φ₀ hφ₀ hcritg hsrc₀
     simpa [hσ0] using hdfp
@@ -2981,25 +2979,6 @@ theorem morse_lemma_diagonal_succ_smooth (n : ℕ)
       simpa [hΦ0] using hιsymmSmooth
     rw [hsymmfun]
     exact (ContDiffAt.comp (x := 0) (g := ι.symm) (f := Φ) (hg := hg') (hf := hΦsmooth))
-  have hB0val : morseSectionB g φ₀ 0 = (1 / 2 : ℝ) * w 0 := by
-    have hσ0 : morseSection φ₀ (0 : MorseModel n) = 0 := morseSection_zero g φ₀ hφ₀ hcritg hsrc₀
-    have hB : morseSectionB g φ₀ 0 = (1 / 2 : ℝ) * ((fderiv ℝ (fderiv ℝ g) 0) morseE0 morseE0) := by
-      dsimp [morseSectionB]
-      have htail0 : morseTail (0 : MorseModel (n + 1)) = (0 : MorseModel n) := by
-        funext i
-        simp [morseTail]
-      rw [htail0, hσ0]
-      have hmt : (morseTaylorBilinAt g 0 0) morseE0 morseE0 =
-          (morseTaylorBilin g 0) morseE0 morseE0 := by
-        apply congrArg (fun L : MorseModel (n + 1) →L[ℝ] (MorseModel (n + 1) →L[ℝ] ℝ) =>
-          L morseE0 morseE0)
-        dsimp [morseTaylorBilinAt, morseTaylorBilin]
-        apply intervalIntegral.integral_congr
-        intro t ht
-        simp
-      rw [hmt, morseTaylorBilin_zero g]
-      simp [smul_eq_mul]
-    rw [hB, hessian_diagonal_pivot g w hdiagg]
   have hsign0 : SignType.sign (morseSectionB g φ₀ 0) = w 0 := by
     rw [hB0val]
     rcases hw 0 with hw0n | hw0p
@@ -3251,9 +3230,9 @@ theorem morse_lemma_diagonal_succ_smooth (n : ℕ)
   have hmain : g x = g 0 + (1 / 2 : ℝ) * w 0 * (morseHead y) ^ 2 +
       (1 / 2 : ℝ) * ∑ j : Fin n, w (Fin.succ j) * (morseTail y j) * (morseTail y j) := by
     have hsplit : g x = g (morseSection φ₀ (morseTail x)) + (1 / 2 : ℝ) * w 0 * (morseHead y) ^ 2 := by
-      linarith [hval']
+      linarith only [hval']
     rw [hred] at hsplit
-    linarith
+    linarith only [hsplit]
   have hfinal : g x = g 0 + (1 / 2 : ℝ) * ∑ i : Fin (n + 1), w i * y i * y i := by
     calc
       g x = g 0 + (1 / 2 : ℝ) * w 0 * (morseHead y) ^ 2 +

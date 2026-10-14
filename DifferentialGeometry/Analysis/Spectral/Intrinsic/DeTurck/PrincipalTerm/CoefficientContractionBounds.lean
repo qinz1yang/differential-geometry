@@ -85,7 +85,7 @@ private lemma jet_fibreNormSq_sup_le (g₀ : SmoothRiemannianMetric I M) (r s : 
         tensorL2Norm (I := I) (M := M) g₀ r ((s + l) + j)
           (iteratedCovGrad (I := I) g₀ r (s + l) j
             (iteratedCovGrad (I := I) g₀ r s l Ψ)).toFun) = Sum4K := by
-      rw [hSum4K, show 2 * (2 * K) + 1 = 4 * K + 1 by ring]
+      rw [hSum4K, show 2 * (2 * K) + 1 = 4 * K + 1 by rw [← mul_assoc]; rfl]
       refine Finset.sum_congr rfl (fun m _ => ?_)
       rw [← SmoothCcTensor.norm_def]
       exact iteratedCovGrad_norm_comp (I := I) g₀ r s l m Ψ
@@ -107,11 +107,11 @@ private lemma jet_fibreNormSq_sup_le (g₀ : SmoothRiemannianMetric I M) (r s : 
             (g := g₀) (r := r) (s := s + l) (2 * K)
               (iteratedCovGrad (I := I) g₀ r s l Ψ)‖ := hemb
         _ ≤ Ce * (Cr * Sum4K) := mul_le_mul_of_nonneg_left hrev hCe_pos.le
-        _ = Ce * Cr * Sum4K := by ring
+        _ = Ce * Cr * Sum4K := (mul_assoc _ _ _).symm
     calc ‖((iteratedCovGrad (I := I) g₀ r s l Ψ).toSection x :
             Tensor0SBundle.TensorRSSpace r (s + l) I x)‖ ^ 2
         ≤ (Ce * Cr * Sum4K) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hchain 2
-      _ = (Ce * Cr) ^ 2 * Sum4K ^ 2 := by ring
+      _ = (Ce * Cr) ^ 2 * Sum4K ^ 2 := mul_pow (Ce * Cr) Sum4K 2
   choose Cemb hCemb_nn hCemb using hstep
   exact ⟨Cemb, hCemb_nn, fun Ψ l x => hCemb l Ψ x⟩
 
@@ -189,13 +189,13 @@ lemma coeffContract_iteratedCovGrad_jet_bound
     rw [hfam (l + dd)] at h
     have : ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2 ≤ (Kw l * f (l + dd + 2 * p)) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) h 2
-    nlinarith only [this]
+    simpa only [mul_pow] using this
   have hΦl2 : ∀ i, ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2 ≤ (Kc i) ^ 2 * (1 + f (i + dc)) ^
     2 := by
     intro i
     have : ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2 ≤ (Kc i * (1 + f (i + dc))) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) (hΦ i) 2
-    nlinarith only [this]
+    simpa only [mul_pow] using this
   have hsupΦ_region1 : ∀ i, i ≤ t → supΦsq i ≤ KballΦ i := by
     intro i hi
     rw [hsupΦsq, hKballΦ]
@@ -212,7 +212,8 @@ lemma coeffContract_iteratedCovGrad_jet_bound
           refine mul_le_mul_of_nonneg_left ?_ (hKc_nn _)
           have : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i + m + dc : ℕ) : ℝ) T₀‖ = f
             (i + m + dc) := rfl
-          rw [this]; linarith [hfle]
+          rw [this]
+          exact add_le_add le_rfl hfle
   have hsupWsum_region2 : ∀ (q i : ℕ), t < i →
       (∑ l ∈ Finset.range (q + 1 - i), supWsq l) ≤ DW (q - i) * f (q - i + 4 * K + dd + 2 * p) ^
         2 := by
@@ -242,7 +243,7 @@ lemma coeffContract_iteratedCovGrad_jet_bound
             refine pow_le_pow_left₀ (Finset.sum_nonneg (fun m _ => norm_nonneg _)) hstep1 2
         _ = CembW l * (∑ m ∈ Finset.range (4 * K + 1), Kw (l + m)) ^ 2 * f
           (q - i + 4 * K + dd + 2 * p) ^ 2 := by
-            ring
+            rw [mul_pow, mul_assoc]
     · have : q + 1 - i = 0 := by omega
       rw [this, Finset.range_zero, Finset.sum_empty]
       exact Finset.sum_nonneg (fun l _ =>
@@ -359,7 +360,8 @@ lemma coeffContract_iteratedCovGrad_jet_bound
         ≤ KballΦ i * ((∑ l ∈ Finset.range (q + 1 - i), (Kw l) ^ 2) * f (q + 3 + 2 * p) ^ 2) := by
           refine mul_le_mul (hsupΦ_region1 i hit) hdata
             (Finset.sum_nonneg (fun l _ => sq_nonneg _)) (hKballΦ_nn i)
-      _ = KballΦ i * (∑ l ∈ Finset.range (q + 1 - i), (Kw l) ^ 2) * f (q + 3 + 2 * p) ^ 2 := by ring
+      _ = KballΦ i * (∑ l ∈ Finset.range (q + 1 - i), (Kw l) ^ 2) * f (q + 3 + 2 * p) ^ 2 :=
+          (mul_assoc _ _ _).symm
   have hRegularity2 : (∑ i ∈ flt2, (∑ l ∈ Finset.range (q + 1 - i), supWsq l) *
         ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2) ≤ S2 q * f (q + 3 + 2 * p) ^ 2 := by
     rw [hS2, Finset.sum_mul]
@@ -375,25 +377,29 @@ lemma coeffContract_iteratedCovGrad_jet_bound
     have hfβγ : f (q - i + 4 * K + dd + 2 * p) ≤ f (q + 3 + 2 * p) := hmono hβγ
     have hexpand : (1 + f (i + dc)) ^ 2 * f (q - i + 4 * K + dd + 2 * p) ^ 2 ≤
         (1 + R₀) ^ 2 * f (q + 3 + 2 * p) ^ 2 := by
-      have hABB : f (i + dc) * f (q - i + 4 * K + dd + 2 * p) * f (q - i + 4 * K + dd + 2 * p) ≤
-          R₀ * f (q + 3 + 2 * p) * f (q + 3 + 2 * p) :=
-        mul_le_mul hinterp hfβγ (hf_nn _) (mul_nonneg hR₀ (hf_nn _))
-      have hABAB : (f (i + dc) * f (q - i + 4 * K + dd + 2 * p)) ^ 2 ≤ (R₀ * f (q + 3 + 2 * p)) ^
-        2 :=
-        pow_le_pow_left₀ (mul_nonneg (hf_nn _) (hf_nn _)) hinterp 2
-      have hBB : f (q - i + 4 * K + dd + 2 * p) ^ 2 ≤ f (q + 3 + 2 * p) ^ 2 :=
-        pow_le_pow_left₀ (hf_nn _) hfβγ 2
-      nlinarith only [hABB, hABAB, hBB]
+      have hproduct : (1 + f (i + dc)) * f (q - i + 4 * K + dd + 2 * p) ≤
+          (1 + R₀) * f (q + 3 + 2 * p) := by
+        calc (1 + f (i + dc)) * f (q - i + 4 * K + dd + 2 * p)
+            = f (q - i + 4 * K + dd + 2 * p) +
+                f (i + dc) * f (q - i + 4 * K + dd + 2 * p) := by rw [add_mul, one_mul]
+          _ ≤ f (q + 3 + 2 * p) + R₀ * f (q + 3 + 2 * p) := add_le_add hfβγ hinterp
+          _ = (1 + R₀) * f (q + 3 + 2 * p) := by rw [add_mul, one_mul]
+      calc (1 + f (i + dc)) ^ 2 * f (q - i + 4 * K + dd + 2 * p) ^ 2
+          = ((1 + f (i + dc)) * f (q - i + 4 * K + dd + 2 * p)) ^ 2 := by rw [mul_pow]
+        _ ≤ ((1 + R₀) * f (q + 3 + 2 * p)) ^ 2 :=
+            pow_le_pow_left₀ (mul_nonneg (add_nonneg zero_le_one (hf_nn _)) (hf_nn _)) hproduct 2
+        _ = (1 + R₀) ^ 2 * f (q + 3 + 2 * p) ^ 2 := by rw [mul_pow]
     calc (∑ l ∈ Finset.range (q + 1 - i), supWsq l) * ‖iteratedCovGrad (I := I) g₀ b₀ s₀ i Φ‖ ^ 2
         ≤ (DW (q - i) * f (q - i + 4 * K + dd + 2 * p) ^ 2) *
           ((Kc i) ^ 2 * (1 + f (i + dc)) ^ 2) := by
           refine mul_le_mul (hsupWsum_region2 q i hit) (hΦl2 i) (sq_nonneg _)
             (mul_nonneg (hDW_nn _) (sq_nonneg _))
       _ = DW (q - i) * (Kc i) ^ 2 *
-            ((1 + f (i + dc)) ^ 2 * f (q - i + 4 * K + dd + 2 * p) ^ 2) := by ring
+            ((1 + f (i + dc)) ^ 2 * f (q - i + 4 * K + dd + 2 * p) ^ 2) := by ac_rfl
       _ ≤ DW (q - i) * (Kc i) ^ 2 * ((1 + R₀) ^ 2 * f (q + 3 + 2 * p) ^ 2) :=
           mul_le_mul_of_nonneg_left hexpand (mul_nonneg (hDW_nn _) (sq_nonneg _))
-      _ = DW (q - i) * (Kc i) ^ 2 * (1 + R₀) ^ 2 * f (q + 3 + 2 * p) ^ 2 := by ring
+      _ = DW (q - i) * (Kc i) ^ 2 * (1 + R₀) ^ 2 * f (q + 3 + 2 * p) ^ 2 :=
+          (mul_assoc _ _ _).symm
   have hfinalsq : ‖iteratedCovGrad (I := I) g₀ 0 s₀ q
     (operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W)‖ ^ 2 ≤
       (diagonalGridGrowthFactor (E := E) q * (S1 q + S2 q)) * f (q + 3 + 2 * p) ^ 2 := by

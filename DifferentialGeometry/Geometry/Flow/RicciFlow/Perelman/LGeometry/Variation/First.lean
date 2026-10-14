@@ -1421,6 +1421,13 @@ theorem lEuler_contOn
     ring
   simpa only [F] using hF
 
+private theorem lEuler_var_c1_algebra (r t g a b c q : Real)
+    (hcoef : r * (1 / t) = 1 / r) :
+    (-2 * r) * (b - (1 / 2 : Real) * g + (1 / (2 * t)) * a + 2 * q) =
+      r * g - ((1 / r) * a + 2 * r * ((c + b + 2 * q) - (2 * c) / 2)) := by
+  rw [← hcoef]
+  ring
+
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lEuler_var_c1
@@ -1564,7 +1571,7 @@ theorem lEuler_var_c1
               (S.scalar (T - p.2)) (f p.1 p.2))
             (lVelocity (I := I) (fun u : Real => f u p.2) p.1) := by
       exact hscalarShift.unique (by
-        simpa [scalar, fp, hYshift] using hscalarGeom)
+        simpa only [scalar, fp] using hscalarGeom)
     have hspeedSlice : HasDerivAt
         (fun u : Real => speed (u, p.2)) (dSpeed p) p.1 := by
       simpa only [dSpeed] using TwoParameterDerivative.hasDerivAt_slice_fst
@@ -1584,7 +1591,7 @@ theorem lEuler_var_c1
                 lVelocity (I := I) (fun u : Real => f u tau) p.1) p.2)
             (lVelocity (I := I) (f p.1) p.2) := by
       exact hspeedShift.unique (by
-        simpa [speed, fp, hYshift] using hspeedGeom)
+        simpa only [speed, fp] using hspeedGeom)
     have hpairSlice : HasDerivAt
         (fun tau : Real => pair (p.1, tau)) (dPair p) p.2 := by
       simpa only [dPair] using TwoParameterDerivative.hasDerivAt_slice_snd
@@ -1610,7 +1617,7 @@ theorem lEuler_var_c1
                 (lVelocity (I := I) (fun u : Real => f u p.2) p.1)
                 (lVelocity (I := I) (f p.1) p.2)) := by
       exact hpairSlice.unique (by
-        simpa [pair, fp, hYshift] using hpairGeom)
+        simpa only [pair, fp, hYshift] using hpairGeom)
     have hcoef :
         Real.sqrt p.2 * (1 / p.2) = 1 / Real.sqrt p.2 := by
       simpa only [div_eq_mul_inv, one_mul] using
@@ -1618,8 +1625,7 @@ theorem lEuler_var_c1
     dsimp only [euler, raw]
     rw [hdScalarEq, hdSpeedEq, hdPairEq]
     simp only [lEulerPair]
-    rw [← hcoef]
-    ring
+    exact lEuler_var_c1_algebra (Real.sqrt p.2) p.2 _ _ _ _ _ hcoef
   have hout : ContDiffOn Real 1 euler U :=
     hraw.congr (fun p hp => heq hp)
   simpa only [euler, U] using hout

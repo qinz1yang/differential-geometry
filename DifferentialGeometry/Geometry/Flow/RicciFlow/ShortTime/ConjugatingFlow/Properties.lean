@@ -1093,6 +1093,40 @@ private theorem flow_chartGramMatrix_alpha_continuousWithinAt
     simpa only [Function.comp_def] using hcompS'
   exact hcompS''.mono_of_mem_nhdsWithin hS'_mem
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private theorem pullback_chartGram_eq_chart_sum
+    (g_DT : ℝ → SmoothRiemannianMetric I M)
+    (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (t : ℝ)
+    (x₀ α b : M) (i j : Fin (Module.finrank ℝ E))
+    (hb : (Φ_fam t : M → M) b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
+    (hsr : (Φ_fam t : M → M) b ∈ (extChartAt I α).source) :
+    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
+        (Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x₀ b i j =
+      ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
+        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ ((Φ_fam t : M → M) b)
+            (mfderiv I I (Φ_fam t : M → M) b
+              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b)))) p *
+        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ ((Φ_fam t : M → M) b)
+            (mfderiv I I (Φ_fam t : M → M) b
+              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j b)))) q *
+        DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT t) α ((Φ_fam t : M → M) b) p q := by
+  classical
+  rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
+  rw [g_inner_eq_chart_sum (I := I) (g_DT t) α hb hsr
+    (mfderiv I I (Φ_fam t : M → M) b
+      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b))
+    (mfderiv I I (Φ_fam t : M → M) b
+      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j b))]
+  refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
+  have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT t) α p q
+        (extChartAt I α ((Φ_fam t : M → M) b))
+      = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT t) α ((Φ_fam t : M → M) b) p q := by
+    unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
+    rw [(extChartAt I α).left_inv hsr]
+  rw [hgramEq]
+
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem conjugating_flow_pullback_chartGram_joint_regular
@@ -1204,36 +1238,10 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
       exact ⟨hαbase', by rw [← hα]; exact hsrc0⟩
     refine hsum.congr_of_eventuallyEq ?_ ?_
     · filter_upwards [hpre] with r hr
-      obtain ⟨hbE, hsr⟩ := hr
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
-      have hexpand := g_inner_eq_chart_sum (I := I) (g_DT r.1) α hbE hsr
-        (mfderiv I I (Φ_fam r.1 : M → M) r.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2))
-        (mfderiv I I (Φ_fam r.1 : M → M) r.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2))
-      rw [hexpand]
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT r.1) α p q
-            (extChartAt I α ((Φ_fam r.1 : M → M) r.2))
-          = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p
-            q := by
-        unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
-        rw [(extChartAt I α).left_inv hsr]
-      rw [hgramEq]
-    · obtain ⟨hbE0, hsr0⟩ : (Φ_fam t₀ : M → M) b₀ ∈ e.baseSet ∧
-          (Φ_fam t₀ : M → M) b₀ ∈ (extChartAt I α).source := ⟨hαbase', by rw [← hα]; exact hsrc0⟩
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
-      have hexpand := g_inner_eq_chart_sum (I := I) (g_DT t₀) α hbE0 hsr0
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b₀))
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j b₀))
-      rw [hexpand]
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT t₀) α p q
-            (extChartAt I α ((Φ_fam t₀ : M → M) b₀))
-          = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT t₀) α ((Φ_fam t₀ : M → M) b₀) p q := by
-        unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
-        rw [(extChartAt I α).left_inv hsr0]
-      rw [hgramEq]
+      exact pullback_chartGram_eq_chart_sum (I := I) g_DT Φ_fam r.1
+        x₀ α r.2 i j hr.1 hr.2
+    · exact pullback_chartGram_eq_chart_sum (I := I) g_DT Φ_fam t₀
+        x₀ α b₀ i j hαbase' (by rw [← hα]; exact hsrc0)
   · intro x₀ i j p₀ hp₀
     obtain ⟨ht₀, hb₀⟩ := hp₀
     set t₀ : ℝ := p₀.1
@@ -1295,36 +1303,10 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
       exact ⟨hαbase', by rw [← hα]; exact hsrc0⟩
     refine hsum.congr_of_eventuallyEq ?_ ?_
     · filter_upwards [hpre] with r hr
-      obtain ⟨hbE, hsr⟩ := hr
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
-      have hexpand := g_inner_eq_chart_sum (I := I) (g_DT r.1) α hbE hsr
-        (mfderiv I I (Φ_fam r.1 : M → M) r.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2))
-        (mfderiv I I (Φ_fam r.1 : M → M) r.2
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2))
-      rw [hexpand]
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT r.1) α p q
-            (extChartAt I α ((Φ_fam r.1 : M → M) r.2))
-          = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p
-            q := by
-        unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
-        rw [(extChartAt I α).left_inv hsr]
-      rw [hgramEq]
-    · obtain ⟨hbE0, hsr0⟩ : (Φ_fam t₀ : M → M) b₀ ∈ e.baseSet ∧
-          (Φ_fam t₀ : M → M) b₀ ∈ (extChartAt I α).source := ⟨hαbase', by rw [← hα]; exact hsrc0⟩
-      rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, pullbackMetric_inner_eq_inner_mfderiv]
-      have hexpand := g_inner_eq_chart_sum (I := I) (g_DT t₀) α hbE0 hsr0
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i b₀))
-        (mfderiv I I (Φ_fam t₀ : M → M) b₀ (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j b₀))
-      rw [hexpand]
-      refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      have hgramEq : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT t₀) α p q
-            (extChartAt I α ((Φ_fam t₀ : M → M) b₀))
-          = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT t₀) α ((Φ_fam t₀ : M → M) b₀) p q := by
-        unfold DifferentialGeometry.Geometry.Operator.chartGramOnE
-        rw [(extChartAt I α).left_inv hsr0]
-      rw [hgramEq]
+      exact pullback_chartGram_eq_chart_sum (I := I) g_DT Φ_fam r.1
+        x₀ α r.2 i j hr.1 hr.2
+    · exact pullback_chartGram_eq_chart_sum (I := I) g_DT Φ_fam t₀
+        x₀ α b₀ i j hαbase' (by rw [← hα]; exact hsrc0)
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

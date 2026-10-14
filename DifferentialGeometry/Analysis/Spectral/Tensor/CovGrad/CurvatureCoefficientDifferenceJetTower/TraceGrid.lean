@@ -67,6 +67,33 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
               (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
                 ((iteratedCovGrad (I := I) g₀ 0 2 j' T).toSection x)) l := by
   classical
+  have hconvolution
+      (j : ℕ) {A B K L G : ℕ → ℝ} {P : ℕ → ℕ → ℝ}
+      (hA : ∀ m, A m ≤ K m * G m) (hB : ∀ l, B l ≤ L l * G l)
+      (hB_nn : ∀ l, 0 ≤ B l) (hK_nn : ∀ m, 0 ≤ K m)
+      (hL_nn : ∀ l, 0 ≤ L l) (hG_nn : ∀ m, 0 ≤ G m)
+      (hpair : ∀ m l, m + l ≤ j → G m * G l ≤ P m l * G j) :
+      (∑ m ∈ Finset.range (j + 1), A m * ∑ l ∈ Finset.range (j + 1 - m), B l) ≤
+        (∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
+          K m * L l * P m l) * G j := by
+    classical
+    rw [Finset.sum_mul]
+    refine Finset.sum_le_sum fun m hm => ?_
+    calc A m * ∑ l ∈ Finset.range (j + 1 - m), B l
+        ≤ (K m * G m) * ∑ l ∈ Finset.range (j + 1 - m), L l * G l :=
+          mul_le_mul (hA m) (Finset.sum_le_sum fun l _ => hB l)
+            (Finset.sum_nonneg fun l _ => hB_nn l) (mul_nonneg (hK_nn m) (hG_nn m))
+      _ = ∑ l ∈ Finset.range (j + 1 - m), (K m * L l) * (G m * G l) := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl fun l _ => by ac_rfl
+      _ ≤ ∑ l ∈ Finset.range (j + 1 - m), (K m * L l) * (P m l * G j) := by
+          refine Finset.sum_le_sum fun l hl => ?_
+          refine mul_le_mul_of_nonneg_left (hpair m l ?_) (mul_nonneg (hK_nn m) (hL_nn l))
+          rw [Finset.mem_range] at hm hl
+          omega
+      _ = (∑ l ∈ Finset.range (j + 1 - m), K m * L l * P m l) * G j := by
+          rw [Finset.sum_mul]
+          exact Finset.sum_congr rfl fun l _ => by simp only [mul_assoc]
   obtain ⟨CD, hCD_nn, hCD⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
       (I := I) (M := M) g₀ hδ₀
@@ -95,15 +122,15 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
   have hK2_nn : ∀ m, 0 ≤ K2 m := by
     intro m
     rw [hK2_def]
-    have := operatorFieldApplicationGdiag_nonneg (E := E) m
-    have := hCDS_nn m
-    positivity
+    exact mul_nonneg (mul_nonneg (mul_nonneg
+      (operatorFieldApplicationGdiag_nonneg (E := E) m) hc2_nn)
+      (pow_nonneg hdim_nn _)) (hCDS_nn m)
   have hK4_nn : ∀ m, 0 ≤ K4 m := by
     intro m
     rw [hK4_def]
-    have := operatorFieldApplicationGdiag_nonneg (E := E) m
-    have := hCDS_nn m
-    positivity
+    exact mul_nonneg (mul_nonneg (mul_nonneg
+      (operatorFieldApplicationGdiag_nonneg (E := E) m) hc4_nn)
+      (pow_nonneg hdim_nn _)) (hCDS_nn m)
   have hK2val : ∀ m, K2 m = operatorFieldApplicationGdiag (E := E) m * c2 * dim ^ (2 + 1) * CDS m := fun m => by
     rw [hK2_def]
   have hK4val : ∀ m, K4 m = operatorFieldApplicationGdiag (E := E) m * c4 * dim ^ (4 + 1) * CDS m := fun m => by
@@ -119,15 +146,16 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
       have h1 : 0 ≤ ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
           K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1) :=
         Finset.sum_nonneg fun m _ => Finset.sum_nonneg fun l _ =>
-          mul_nonneg (mul_nonneg (hK2_nn m) (by
-            have := hK4_nn l
-            linarith)) (gridSumPairCount_nonneg _ _)
+          mul_nonneg (mul_nonneg (hK2_nn m)
+            (add_nonneg (mul_nonneg (by norm_num) (hK4_nn l))
+              (mul_nonneg (by norm_num) hc4_nn))) (gridSumPairCount_nonneg _ _)
       have h2 : 0 ≤ ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
           c2 * K4 l * gridSumPairCount (m + 1) (l + 1) :=
         Finset.sum_nonneg fun m _ => Finset.sum_nonneg fun l _ =>
           mul_nonneg (mul_nonneg hc2_nn (hK4_nn l)) (gridSumPairCount_nonneg _ _)
       have h3 := operatorFieldApplicationGdiag_nonneg (E := E) j
-      positivity, ?_⟩
+      exact add_nonneg (mul_nonneg (by norm_num) (mul_nonneg h3 h1))
+        (mul_nonneg (by norm_num) (mul_nonneg h3 h2)), ?_⟩
   intro g₁ T htie δ hδ_le hδ0 hbound j x
   set b : ℕ → ℝ := fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
     ((iteratedCovGrad (I := I) g₀ 0 2 j' T).toSection x) with hb_def
@@ -194,7 +222,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
             intro l _
             refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
               (I := I) (M := M) g₀ (ss + 1) (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) l x) ?_
-            refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+            refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg hdim_nn _)
             exact hCD g₁ T htie hδ_le hδ0 hbound l x
           have hsum_le : (∑ l ∈ Finset.range (m + 1 - 0),
               riemannianFiberNormSq (I := I) (M := M) g₀ (ss + 2) ((ss + 2) + l) x
@@ -237,11 +265,11 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
         rw [Finset.mem_range] at hl; omega
       have hgrid_nn := Combinatorics.antidiagonalTupleGrid_nonneg b hb l
       have hCDl := hCD_le_CDS hl_le
-      have hd : (0 : ℝ) ≤ dim ^ (ss + 1) := by positivity
+      have hd : (0 : ℝ) ≤ dim ^ (ss + 1) := pow_nonneg hdim_nn _
       have hkey : CD l * Combinatorics.antidiagonalTupleGrid b l ≤
           CDS m * Combinatorics.antidiagonalTupleGrid b l :=
         mul_le_mul_of_nonneg_right hCDl hgrid_nn
-      nlinarith [hkey, hd]
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hkey hd
     calc operatorFieldApplicationGdiag (E := E) m *
           (cS * ∑ l ∈ Finset.range (m + 1),
             dim ^ (ss + 1) * (CD l * Combinatorics.antidiagonalTupleGrid b l))
@@ -252,7 +280,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
           exact mul_le_mul_of_nonneg_left hinner hcS_nn
       _ = (operatorFieldApplicationGdiag (E := E) m * cS * dim ^ (ss + 1) * CDS m) *
             ∑ l ∈ Finset.range (m + 1), Combinatorics.antidiagonalTupleGrid b l := by
-          ring
+          simp only [mul_assoc]
   set Ggrid : ℕ → ℝ := fun m => ∑ l ∈ Finset.range (m + 1),
     Combinatorics.antidiagonalTupleGrid b l with hGgrid_def
   have hGgrid_nn : ∀ m, 0 ≤ Ggrid m := fun m => hGg_nn m
@@ -273,7 +301,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
     | 0 =>
         rw [iteratedCovGrad_zero]
         refine le_trans (hc2 x) ?_
-        nlinarith [hGgrid_one 0, hc2_nn]
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left (hGgrid_one 0) hc2_nn
     | (m' + 1) =>
         rw [iteratedCovGrad_zero_of_covGrad_zero (I := I) (M := M) g₀ 4 2
           (cometricDoubleTraceField (I := I) g₀ 2)
@@ -317,7 +345,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
       | 0 =>
           rw [iteratedCovGrad_zero]
           refine le_trans (hc4 x) ?_
-          nlinarith [hGgrid_one 0, hc4_nn]
+          simpa only [mul_one] using mul_le_mul_of_nonneg_left (hGgrid_one 0) hc4_nn
       | (l' + 1) =>
           rw [iteratedCovGrad_zero_of_covGrad_zero (I := I) (M := M) g₀ 6 4
             (cometricDoubleTraceField (I := I) g₀ 4)
@@ -328,7 +356,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
           rw [riemannianFiberNormSq_zero (I := I) (M := M) g₀ 6 (4 + (l' + 1)) x]
           exact mul_nonneg hc4_nn (hGgrid_nn (l' + 1))
     rw [hK4val l]
-    linarith [h1, h2]
+    linarith only [h1, h2]
   have hDelta : pairTraceOp (I := I) (M := M) g₀ g₁ - pairTraceOp (I := I) (M := M) g₀ g₀ =
       ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
         (ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2
@@ -424,99 +452,25 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
         (slotInsertEndoCc (I := I) (M := M) g₀ 3
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))
       (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4) x) ?_
-    have hcell : ∀ m ∈ Finset.range (j + 1),
+    have hA : ∀ m : ℕ,
         riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + m) x
-            ((iteratedCovGrad (I := I) g₀ 4 2 m
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2
-                (cometricDoubleTraceField (I := I) g₀ 2)
-                (slotInsertEndoCc (I := I) (M := M) g₀ 3
-                  (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) *
-          ∑ l ∈ Finset.range (j + 1 - m),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-              ((iteratedCovGrad (I := I) g₀ 6 4 l
-                (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4)).toSection x) ≤
-        (∑ l ∈ Finset.range (j + 1 - m),
-          K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
-      intro m hm
-      have hm_le : m ≤ j := by
-        rw [Finset.mem_range] at hm; omega
-      have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + m) x
           ((iteratedCovGrad (I := I) g₀ 4 2 m
             (ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2
               (cometricDoubleTraceField (I := I) g₀ 2)
               (slotInsertEndoCc (I := I) (M := M) g₀ 3
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) ≤
           K2 m * Ggrid m := by
-        rw [hK2val m]
-        exact hQ2jets m
-      have hA2 : (∑ l ∈ Finset.range (j + 1 - m),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-            ((iteratedCovGrad (I := I) g₀ 6 4 l
-              (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4)).toSection x)) ≤
-          ∑ l ∈ Finset.range (j + 1 - m), (2 * K4 l + 2 * c4) * Ggrid l :=
-        Finset.sum_le_sum fun l _ => hP4jets l
-      have hnn1 : 0 ≤ ∑ l ∈ Finset.range (j + 1 - m),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-            ((iteratedCovGrad (I := I) g₀ 6 4 l
-              (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4)).toSection x) :=
-        Finset.sum_nonneg fun l _ =>
-          riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 6 (4 + l) x _
-      have hK2G_nn : 0 ≤ K2 m * Ggrid m := mul_nonneg (hK2_nn m) (hGgrid_nn m)
-      calc riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + m) x
-            ((iteratedCovGrad (I := I) g₀ 4 2 m
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2
-                (cometricDoubleTraceField (I := I) g₀ 2)
-                (slotInsertEndoCc (I := I) (M := M) g₀ 3
-                  (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) *
-          ∑ l ∈ Finset.range (j + 1 - m),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-              ((iteratedCovGrad (I := I) g₀ 6 4 l
-                (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4)).toSection x)
-          ≤ (K2 m * Ggrid m) *
-            ∑ l ∈ Finset.range (j + 1 - m), (2 * K4 l + 2 * c4) * Ggrid l :=
-            mul_le_mul hA1 hA2 hnn1 hK2G_nn
-        _ = ∑ l ∈ Finset.range (j + 1 - m),
-              (K2 m * (2 * K4 l + 2 * c4)) * (Ggrid m * Ggrid l) := by
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl fun l _ => ?_
-            ring
-        _ ≤ ∑ l ∈ Finset.range (j + 1 - m),
-              (K2 m * (2 * K4 l + 2 * c4)) * (gridSumPairCount (m + 1) (l + 1) * Ggrid j) := by
-            refine Finset.sum_le_sum fun l hl => ?_
-            refine mul_le_mul_of_nonneg_left ?_ ?_
-            · refine hGgrid_pair ?_
-              rw [Finset.mem_range] at hl
-              omega
-            · have := hK2_nn m
-              have := hK4_nn l
-              positivity
-        _ = (∑ l ∈ Finset.range (j + 1 - m),
-              K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun l _ => ?_
-            ring
-    calc operatorFieldApplicationGdiag (E := E) j *
-          ∑ m ∈ Finset.range (j + 1),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + m) x
-                ((iteratedCovGrad (I := I) g₀ 4 2 m
-                  (ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2
-                    (cometricDoubleTraceField (I := I) g₀ 2)
-                    (slotInsertEndoCc (I := I) (M := M) g₀ 3
-                      (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) *
-              ∑ l ∈ Finset.range (j + 1 - m),
-                riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-                  ((iteratedCovGrad (I := I) g₀ 6 4 l
-                    (pureDoubleTraceField (I := I) (M := M) g₀ g₁ 4)).toSection x)
-        ≤ operatorFieldApplicationGdiag (E := E) j *
-            ∑ m ∈ Finset.range (j + 1),
-              (∑ l ∈ Finset.range (j + 1 - m),
-                K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j :=
-          mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell) (operatorFieldApplicationGdiag_nonneg (E := E) j)
-      _ = (operatorFieldApplicationGdiag (E := E) j *
-            ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-              K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
-          rw [← Finset.sum_mul]
-          ring
+      intro m
+      rw [hK2val m]
+      exact hQ2jets m
+    have hconv := hconvolution j
+      (P := fun m l => gridSumPairCount (m + 1) (l + 1)) hA hP4jets
+      (fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 6 (4 + l) x _)
+      hK2_nn (fun l => add_nonneg (mul_nonneg (by norm_num) (hK4_nn l))
+        (mul_nonneg (by norm_num) hc4_nn)) hGgrid_nn
+      (fun m l hml => hGgrid_pair hml)
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hconv
+      (operatorFieldApplicationGdiag_nonneg (E := E) j)
   have hterm2 : riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 6 2 j
         (ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
@@ -535,96 +489,24 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
         (cometricDoubleTraceField (I := I) g₀ 4)
         (slotInsertEndoCc (I := I) (M := M) g₀ 5
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))) x) ?_
-    have hcell : ∀ m ∈ Finset.range (j + 1),
-        riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + m) x
-            ((iteratedCovGrad (I := I) g₀ 4 2 m
-              (cometricDoubleTraceField (I := I) g₀ 2)).toSection x) *
-          ∑ l ∈ Finset.range (j + 1 - m),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-              ((iteratedCovGrad (I := I) g₀ 6 4 l
-                (ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
-                  (cometricDoubleTraceField (I := I) g₀ 4)
-                  (slotInsertEndoCc (I := I) (M := M) g₀ 5
-                    (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) ≤
-        (∑ l ∈ Finset.range (j + 1 - m),
-          c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
-      intro m hm
-      have hm_le : m ≤ j := by
-        rw [Finset.mem_range] at hm; omega
-      have hA1 := hPhi2jets m
-      have hA2 : (∑ l ∈ Finset.range (j + 1 - m),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-            ((iteratedCovGrad (I := I) g₀ 6 4 l
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
-                (cometricDoubleTraceField (I := I) g₀ 4)
-                (slotInsertEndoCc (I := I) (M := M) g₀ 5
-                  (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x)) ≤
-          ∑ l ∈ Finset.range (j + 1 - m), K4 l * Ggrid l := by
-        refine Finset.sum_le_sum fun l _ => ?_
-        rw [hK4val l]
-        exact hQ4jets l
-      have hnn1 : 0 ≤ ∑ l ∈ Finset.range (j + 1 - m),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-            ((iteratedCovGrad (I := I) g₀ 6 4 l
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
-                (cometricDoubleTraceField (I := I) g₀ 4)
-                (slotInsertEndoCc (I := I) (M := M) g₀ 5
-                  (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) :=
-        Finset.sum_nonneg fun l _ =>
-          riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 6 (4 + l) x _
-      have hc2G_nn : 0 ≤ c2 * Ggrid m := mul_nonneg hc2_nn (hGgrid_nn m)
-      calc riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + m) x
-            ((iteratedCovGrad (I := I) g₀ 4 2 m
-              (cometricDoubleTraceField (I := I) g₀ 2)).toSection x) *
-          ∑ l ∈ Finset.range (j + 1 - m),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-              ((iteratedCovGrad (I := I) g₀ 6 4 l
-                (ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
-                  (cometricDoubleTraceField (I := I) g₀ 4)
-                  (slotInsertEndoCc (I := I) (M := M) g₀ 5
-                    (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x)
-          ≤ (c2 * Ggrid m) * ∑ l ∈ Finset.range (j + 1 - m), K4 l * Ggrid l :=
-            mul_le_mul hA1 hA2 hnn1 hc2G_nn
-        _ = ∑ l ∈ Finset.range (j + 1 - m), (c2 * K4 l) * (Ggrid m * Ggrid l) := by
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl fun l _ => ?_
-            ring
-        _ ≤ ∑ l ∈ Finset.range (j + 1 - m),
-              (c2 * K4 l) * (gridSumPairCount (m + 1) (l + 1) * Ggrid j) := by
-            refine Finset.sum_le_sum fun l hl => ?_
-            refine mul_le_mul_of_nonneg_left ?_ ?_
-            · refine hGgrid_pair ?_
-              rw [Finset.mem_range] at hl
-              omega
-            · have := hK4_nn l
-              positivity
-        _ = (∑ l ∈ Finset.range (j + 1 - m),
-              c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
-            rw [Finset.sum_mul]
-            refine Finset.sum_congr rfl fun l _ => ?_
-            ring
-    calc operatorFieldApplicationGdiag (E := E) j *
-          ∑ m ∈ Finset.range (j + 1),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + m) x
-                ((iteratedCovGrad (I := I) g₀ 4 2 m
-                  (cometricDoubleTraceField (I := I) g₀ 2)).toSection x) *
-              ∑ l ∈ Finset.range (j + 1 - m),
-                riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
-                  ((iteratedCovGrad (I := I) g₀ 6 4 l
-                    (ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
-                      (cometricDoubleTraceField (I := I) g₀ 4)
-                      (slotInsertEndoCc (I := I) (M := M) g₀ 5
-                        (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x)
-        ≤ operatorFieldApplicationGdiag (E := E) j *
-            ∑ m ∈ Finset.range (j + 1),
-              (∑ l ∈ Finset.range (j + 1 - m),
-                c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j :=
-          mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell) (operatorFieldApplicationGdiag_nonneg (E := E) j)
-      _ = (operatorFieldApplicationGdiag (E := E) j *
-            ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-              c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
-          rw [← Finset.sum_mul]
-          ring
+    have hB : ∀ l : ℕ,
+        riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
+          ((iteratedCovGrad (I := I) g₀ 6 4 l
+            (ccOperatorFieldComp (I := I) (M := M) g₀ 6 6 4
+              (cometricDoubleTraceField (I := I) g₀ 4)
+              (slotInsertEndoCc (I := I) (M := M) g₀ 5
+                (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) ≤
+          K4 l * Ggrid l := by
+      intro l
+      rw [hK4val l]
+      exact hQ4jets l
+    have hconv := hconvolution j
+      (P := fun m l => gridSumPairCount (m + 1) (l + 1)) hPhi2jets hB
+      (fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 6 (4 + l) x _)
+      (fun _ => hc2_nn) hK4_nn hGgrid_nn
+      (fun m l hml => hGgrid_pair hml)
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hconv
+      (operatorFieldApplicationGdiag_nonneg (E := E) j)
   calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + j) x
         ((iteratedCovGrad (I := I) g₀ 6 2 j
           (ccOperatorFieldComp (I := I) (M := M) g₀ 6 4 2
@@ -647,14 +529,15 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
         2 * ((operatorFieldApplicationGdiag (E := E) j *
           ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
             c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j) := by
-        linarith [hterm1, hterm2]
+        exact add_le_add (mul_le_mul_of_nonneg_left hterm1 (by norm_num))
+          (mul_le_mul_of_nonneg_left hterm2 (by norm_num))
     _ = (2 * (operatorFieldApplicationGdiag (E := E) j *
           ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
             K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) +
         2 * (operatorFieldApplicationGdiag (E := E) j *
           ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
             c2 * K4 l * gridSumPairCount (m + 1) (l + 1))) * Ggrid j := by
-        ring
+        simp only [add_mul, mul_assoc]
 
 omit [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_iteratedCovGrad_WBform_le (g₀ : SmoothRiemannianMetric I M)

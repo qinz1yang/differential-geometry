@@ -2410,6 +2410,45 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe uHistoryNodeRegularity
 
+private theorem regularity_of_survivor_action_minimal
+    (H : ObservedHistory.{uHistoryNodeRegularity}) (i : Fin H.eventCount)
+    (C D : ℝ) (hCs : C < H.time i.succ) (hsD : H.time i.succ < D)
+    (W : TopologicalSpace.Opens (H.event i).incoming.terminalRegularOpen)
+    (S : SolutionOn (I := ThreeModel) (M := W)
+      (RealTimeInterval.closed C D (hCs.trans hsD).le))
+    (hS : IsSolutionOn S) (T c d : ℝ) (hcd : c < d)
+    (eta : ℝ → W)
+    (hetaAC : Manifold.absolutelyContinuousOnInterval ThreeModel eta c d)
+    (hetaInt : IntervalIntegrable (lRegularizedLagrangian S T eta) volume c d)
+    (hclock : ∀ r ∈ Icc c d,
+      T - r ^ 2 ∈ (RealTimeInterval.closed C D (hCs.trans hsD).le).regular)
+    (hmin : ∀ delta : ℝ → W,
+      Manifold.absolutelyContinuousOnInterval ThreeModel delta c d →
+      IntervalIntegrable (lRegularizedLagrangian S T delta) volume c d →
+      delta c = eta c → delta d = eta d →
+      lRegularizedAction S T eta c d ≤ lRegularizedAction S T delta c d) :
+    ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 eta (Icc c d) ∧
+      IsLRegularizedGeodesicOn S T eta (Ioo c d) := by
+  let : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp
+      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+        (H.event i).incoming.terminalRegularOpen.isOpen)
+  let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
+  let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace ThreeModel W
+  let : PseudoMetricSpace W := TopologicalSpace.pseudoMetrizableSpacePseudoMetric W
+  letI : IsManifold ThreeModel 1 W := inferInstance
+  have hminC1 (delta : ℝ → W) (hdelta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 delta)
+      (hdc : delta c = eta c) (hdd : delta d = eta d) :
+      lRegularizedAction S T eta c d ≤ lRegularizedAction S T delta c d :=
+    hmin delta (Manifold.absolutelyContinuousOnInterval_of_contMDiffOn hdelta.contMDiffOn)
+      (intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one S hS.smoothMetric
+        ⟨hS.scalarCont⟩ T c d hcd.le delta hdelta.contMDiffOn hclock) hdc hdd
+  exact ⟨lMinCurve_c1_of_absolutelyContinuousOnInterval S hS T c d hcd
+      eta hetaAC hetaInt hclock hminC1,
+    lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval
+      S hS T c d eta hetaAC hetaInt hclock hminC1⟩
+
 theorem exists_regularizedGeodesic_survivor_lift_of_regularizedExtendedAction_eq_regularizedCost
     (H : ObservedHistory.{uHistoryNodeRegularity})
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -2501,7 +2540,7 @@ theorem exists_regularizedGeodesic_survivor_lift_of_regularizedExtendedAction_eq
   have hNewEnd : H.regularizedStageEnd T v i.succ = w := by
     simp only [regularizedStageEnd, max_eq_right hlower.le, w]
   obtain ⟨G, hGmetric, C, D, hCs, hsD, W, F, S, hlocalOld, hlocalNew,
-      haC, hDb, hsource, hfi, _, hS, hcrossW, _, hpullOld, hpullNew, hterminal,
+      haC, hDb, hsource, hfi, hgi, hS, hcrossW, hneighborhoodNode, hpullOld, hpullNew, hterminal,
       c, d, huc, hcw, hwd, hdv, hnc, hdo, hnewStay, holdStay, hclock⟩ :=
     exists_survivor_neighborhood_of_regularCrossing H i hu huw hwv
       (hupper.2.trans (H.stageEndTime_le_horizon last)) beta alpha
@@ -2612,27 +2651,8 @@ theorem exists_regularizedGeodesic_survivor_lift_of_regularizedExtendedAction_eq
   have hminLocal := (H.event i).lRegularizedAction_le_of_minimal_event_competitor G
     f g hlocalOld hlocalNew hcrossW S T hnc.le hcw.le hwd.le hdo.le
     hbefore hafter alpha beta hACNew hACOld hintNew hintOld hpairMin eta hetaAC hleft hright
-  have hcd : c < d := hcw.trans hwd
-  let : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-        (H.event i).incoming.terminalRegularOpen.isOpen)
-  let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
-  let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace ThreeModel W
-  let : PseudoMetricSpace W := TopologicalSpace.pseudoMetrizableSpacePseudoMetric W
-  have hclockReg (r : ℝ) (hr : r ∈ Icc c d) :
-      T - r ^ 2 ∈ (RealTimeInterval.closed C D (hCs.trans hsD).le).regular := hclock r hr
-  have hminC1 (delta : ℝ → W) (hdelta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 delta)
-      (hdc : delta c = eta c) (hdd : delta d = eta d) :
-      lRegularizedAction S T eta c d ≤ lRegularizedAction S T delta c d :=
-    hminLocal delta (Manifold.absolutelyContinuousOnInterval_of_contMDiffOn hdelta.contMDiffOn)
-      (intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one S hS.smoothMetric
-        ⟨hS.scalarCont⟩ T c d hcd.le delta hdelta.contMDiffOn hclockReg) hdc hdd
-  have hetaC1 := lMinCurve_c1_of_absolutelyContinuousOnInterval S hS T c d hcd
-    eta hetaAC hetaInt hclockReg hminC1
-  have hetaGeo := lMinCurve_regularizedGeodesicOn_of_absolutelyContinuousOnInterval
-    S hS T c d eta hetaAC hetaInt hclockReg hminC1
+  obtain ⟨hetaC1, hetaGeo⟩ := regularity_of_survivor_action_minimal
+    H i C D hCs hsD W S hS T c d (hcw.trans hwd) eta hetaAC hetaInt hclock hminLocal
   refine ⟨C, D, hCs, hsD, W, F, S, hlocalOld, hlocalNew, haC, hDb, hsource, hS,
     hcrossW, hpullOld, hpullNew, hterminal, c, d, huc, hcw, hwd, hdv, hnc, hdo, hclock,
     eta, hetaAC, hetaC1, hetaGeo, hleft, hright, hetaInt, ?_⟩

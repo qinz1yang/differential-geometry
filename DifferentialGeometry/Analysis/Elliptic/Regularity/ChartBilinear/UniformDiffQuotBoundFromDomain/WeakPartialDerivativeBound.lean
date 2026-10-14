@@ -625,7 +625,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
           (d := Module.finrank ℝ E) k h D.uChart y := by
       intro y
       by_cases hη_y : η y = 0
-      · rw [hη_y]; ring
+      · simp only [hη_y, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul]
       · have hy_in_support : y ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_y)
         rw [h_diffQuot_u_g_eq_on_tsupport hh hh_le k y hy_in_support]
@@ -695,7 +695,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
         (η x)^2 *
           (DifferentialGeometry.Analysis.Sobolev.diffQuot k h (D.weakPartial k) x)^2
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         rw [h_diffQuot_g_g_eq_on_tsupport hh hh_le k k x hx_in_support]
@@ -757,7 +757,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             ∑ l : Fin (Module.finrank ℝ E),
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h (D.weakPartial l) x ^ 2
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         congr 1
@@ -793,7 +793,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h (D.weakPartial i) x *
               DifferentialGeometry.Analysis.Sobolev.diffQuot k h D.uChart x
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, mul_zero, zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         rw [h_diffQuot_g_g_eq_on_tsupport hh hh_le k i x hx_in_support,
@@ -823,7 +823,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             ((D.weakPartial i) x) *
             DifferentialGeometry.Analysis.Sobolev.diffQuot k h (D.weakPartial j) x
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero, zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         have hx_in_closure : x ∈ closure Ω' := h_tsupp_subset_closure hx_in_support
@@ -858,7 +858,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             ((D.weakPartial i) x) *
             DifferentialGeometry.Analysis.Sobolev.diffQuot k h D.uChart x
       by_cases hη_x : η x = 0
-      · rw [hη_x]; ring
+      · simp only [hη_x, mul_zero, zero_mul]
       · have hx_in_support : x ∈ tsupport η :=
           subset_tsupport η (Function.mem_support.mpr hη_x)
         have hx_in_closure : x ∈ closure Ω' := h_tsupp_subset_closure hx_in_support
@@ -1089,7 +1089,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
       hχ_smooth hM_χ_bd hM_dχ_bd hΩ'_compact hΩ'_chart hfSource_l2_closure D
     rw [hG_total_def, hCχ_def, hSw_def, hSu_def]
     simp only [hg_g_def, hu_g_def, hf_g_def, hfSource_def] at h ⊢
-    convert h using 2
+    exact h
   set Mden2 : ℝ := max 1 ((densityOnEuclidClosureSup (I := I) (M := M) g α Ω') ^ 2)
     with hMden2_def
   have hMden2_one_le : (1 : ℝ) ≤ Mden2 := le_max_left _ _
@@ -1123,7 +1123,7 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
               ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2)
         ≤ Cχ * (Mden2 * (Sw + Su + Sf)) :=
           mul_le_mul_of_nonneg_left h_inner hCχ_nn
-      _ = Cχ * Mden2 * (Sw + Su + Sf) := by ring
+      _ = Cχ * Mden2 * (Sw + Su + Sf) := (mul_assoc _ _ _).symm
   have ellipticity_pos : 0 < B.lam := B.ellipticity_pos
   have h_two_lam_nn : (0 : ℝ) ≤ 2 / B.lam := by positivity
   have hC_young_nn : 0 ≤ nirenbergMasterYoungConstant B N hΩ'_compact k :=
@@ -1143,11 +1143,11 @@ theorem uniform_diffQuot_weakPartial_bound_quantitative
             (Cχ * Mden2 * (Sw + Su + Sf)) :=
           mul_le_mul_of_nonneg_left h_gTotal_max h_pre_nn
       _ = ((2 / B.lam) * nirenbergMasterYoungConstant B N hΩ'_compact k *
-            Cχ * Mden2) * (Sw + Su + Sf) := by ring
+            Cχ * Mden2) * (Sw + Su + Sf) := by simp only [mul_assoc]
   have hC_geom_eq : C_geom i k =
       Real.sqrt ((2 / B.lam) *
         nirenbergMasterYoungConstant B N hΩ'_compact k * Cχ * Mden2) := by
-    simp only [hC_geom_def, hCχ_def, hMden2_def]
+    rfl
   have h_sqrt_le :
       Real.sqrt ((2 / B.lam) *
         nirenbergMasterYoungConstant B N hΩ'_compact k * G_total) ≤

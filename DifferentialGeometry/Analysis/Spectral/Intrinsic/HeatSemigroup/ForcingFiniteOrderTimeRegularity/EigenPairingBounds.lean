@@ -732,6 +732,62 @@ private lemma eigenvectorSmooth_selfInner_integral_eq_one
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
+private theorem tensorRSModel_selfPairing_continuousOn_local
+    (g : SmoothRiemannianMetric I M) {S : Set (M × ℝ)}
+    (W : M × ℝ → Tensor0SBundle.TensorRSModel 0 2 ℝ E)
+    (hW : ContinuousOn
+      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
+        (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
+        (Tensor0SBundle.TensorRSSpace.ofModel (W p))) S) :
+    ContinuousOn
+      (fun p : M × ℝ =>
+        DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g 0 2 p.1
+          (W p) (W p)) S := by
+  have hψ : ContinuousOn
+      (fun p : M × ℝ => TotalSpace.mk'
+        (Tensor0SBundle.TensorRSModel 0 2 ℝ E →L[ℝ]
+          Tensor0SBundle.TensorRSModel 0 2 ℝ E →L[ℝ] ℝ)
+        (E := fun x : M => Tensor0SBundle.TensorRSSpace 0 2 I x →L[ℝ]
+          Tensor0SBundle.TensorRSSpace 0 2 I x →L[ℝ] ℝ) p.1
+        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+          (I := I) (M := M) g 0 2 p.1))
+      S :=
+    ((Analysis.Parabolic.TensorSpectral.tensorRSRiemannianInnerCLM_continuous
+      (I := I) (M := M) g 0 2).comp continuous_fst).continuousOn
+  have happ : ContinuousOn
+      (fun p : M × ℝ => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) p.1
+        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+          (I := I) (M := M) g 0 2 p.1
+          (Tensor0SBundle.TensorRSSpace.ofModel (W p))
+          (Tensor0SBundle.TensorRSSpace.ofModel (W p))))
+      S :=
+    ContinuousOn.clm_bundle_apply₂ (F₁ := Tensor0SBundle.TensorRSModel 0 2 ℝ E)
+      (F₂ := Tensor0SBundle.TensorRSModel 0 2 ℝ E) (F₃ := ℝ)
+      (b := fun p : M × ℝ => p.1) hψ hW hW
+  have hscalar : ContinuousOn
+      (fun p : M × ℝ =>
+        DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+          (I := I) (M := M) g 0 2 p.1
+          (Tensor0SBundle.TensorRSSpace.ofModel (W p))
+          (Tensor0SBundle.TensorRSSpace.ofModel (W p)))
+      S := by
+    intro p hp
+    exact ((FiberBundle.continuousWithinAt_totalSpace ℝ
+      (fun p : M × ℝ => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) p.1
+        (DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM
+          (I := I) (M := M) g 0 2 p.1
+          (Tensor0SBundle.TensorRSSpace.ofModel (W p))
+          (Tensor0SBundle.TensorRSSpace.ofModel (W p))))).mp (happ p hp)).2
+  refine hscalar.congr ?_
+  intro p _
+  dsimp only
+  rw [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply,
+    Tensor0SBundle.TensorRSSpace.toModel_ofModel]
+
+
+set_option backward.isDefEq.respectTransparency false in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
 private theorem smoothCcTensorPath_timeJet_selfPairing_continuousOn
     (g₀ : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T) (kk j : ℕ) (hj : j ≤ kk)
     (Sfam : ℝ → SmoothCcTensor g₀ 0 2)
@@ -923,102 +979,8 @@ private theorem smoothCcTensorPath_timeJet_selfPairing_continuousOn
       (e := trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
         (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α) hsource).mpr
       ⟨contMDiffWithinAt_fst, hfib⟩)
-  have h0inf : (((0 : ℕ) : WithTop ℕ∞)) ≤ (∞ : WithTop ℕ∞) := by exact_mod_cast le_top
-  have hpair : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ((0 : ℕ) : WithTop ℕ∞)
-      (fun p : M × ℝ =>
-        DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g₀ 0 2 p.1
-          (jetD p.1 p.2) (jetD p.1 p.2))
-      ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) := by
-    refine contMDiffOn_of_locally_contMDiffOn ?_
-    rintro ⟨x₀, t₀⟩ ⟨_, ht₀⟩
-    refine ⟨(chartAt H x₀).source ×ˢ (Set.univ : Set ℝ),
-      (chartAt H x₀).open_source.prod isOpen_univ,
-      ⟨mem_chart_source H x₀, Set.mem_univ _⟩, ?_⟩
-    have hinter : ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T) ∩
-        ((chartAt H x₀).source ×ˢ (Set.univ : Set ℝ)) =
-        (chartAt H x₀).source ×ˢ Set.Icc (0 : ℝ) T := by
-      rw [Set.prod_inter_prod, Set.univ_inter, Set.inter_univ]
-    rw [hinter]
-    set α : M := x₀ with hα
-    have hbridge : ∀ p ∈ (chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T,
-        DifferentialGeometry.TensorMetric.tensorInnerPointwise (I := I) (M := M) g₀ 0 2 p.1
-            (jetD p.1 p.2) (jetD p.1 p.2) =
-          chartTensorInnerPointwise0s (I := I) (M := M) (0 + 2) g₀ α p.1
-            (loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 (jetD p.1 p.2))
-            (loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 (jetD p.1 p.2)) := by
-      rintro ⟨y, u⟩ ⟨hy, _⟩
-      have hb : y ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-        rw [trivializationAt_baseSet_eq_chartAt_source (I := I) α]; exact hy
-      rw [tensorInnerPointwise_bridge_identity (I := I) (M := M) g₀ α 0 2 hb,
-        chartTensorInnerPointwise_apply]
-    refine ContMDiffOn.congr ?_ hbridge
-    have hWjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 0 ℝ E →L[ℝ]
-          Tensor0SBundle.Tensor0SModel 2 ℝ E)) ((0 : ℕ) : WithTop ℕ∞)
-        (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 0 ℝ E →L[ℝ]
-            Tensor0SBundle.Tensor0SModel 2 ℝ E)
-          (E := fun z : M => Tensor0SBundle.TensorRSSpace 0 2 I z) p.1
-          (Tensor0SBundle.TensorRSSpace.ofModel (jetD p.1 p.2)))
-        ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) :=
-      hJet.mono (Set.prod_mono (fun y _ => Set.mem_univ y) (subset_refl _))
-    have hconst : ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 0 ℝ E)) ∞
-        (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 0 ℝ E)
-          (E := fun z : M => Tensor0SBundle.Tensor0SSpace 0 I z) p.1
-          (Tensor0SBundle.Tensor0SSpace.ofModel
-            (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))) :=
-      contMDiff_constOfIsEmpty_tensor0S_section_local
-    have hTval : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-        (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ((0 : ℕ) : WithTop ℕ∞)
-        (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-          (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1
-          ((Tensor0SBundle.TensorRSSpace.ofModel (jetD p.1 p.2) :
-              Tensor0SBundle.TensorRSSpace 0 2 I p.1)
-            (Tensor0SBundle.Tensor0SSpace.ofModel
-              (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))))
-        ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
-      have happ := ContMDiffOn.clm_bundle_apply (𝕜 := ℝ) (n := ((0 : ℕ) : WithTop ℕ∞))
-        (F₁ := Tensor0SBundle.Tensor0SModel 0 ℝ E) (F₂ := Tensor0SBundle.Tensor0SModel 2 ℝ E)
-        (E₁ := fun z : M => Tensor0SBundle.Tensor0SSpace 0 I z)
-        (E₂ := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z)
-        (IM := I.prod 𝓘(ℝ, ℝ)) (IB := I)
-        (s := (chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T)
-        (b := Prod.fst)
-        (ϕ := fun p : M × ℝ => (Tensor0SBundle.TensorRSSpace.ofModel (jetD p.1 p.2) :
-          Tensor0SBundle.TensorRSSpace 0 2 I p.1))
-        (v := fun p : M × ℝ => Tensor0SBundle.Tensor0SSpace.ofModel
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))
-        hWjoint ((hconst.contMDiffOn).of_le h0inf)
-      exact happ
-    have harm : ∀ p : M × ℝ,
-        (jetD p.1 p.2) (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) =
-          Tensor0SBundle.Tensor0SSpace.toModel
-            ((Tensor0SBundle.TensorRSSpace.ofModel (jetD p.1 p.2) :
-                Tensor0SBundle.TensorRSSpace 0 2 I p.1)
-              (Tensor0SBundle.Tensor0SSpace.ofModel
-                (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))) := by
-      intro p
-      conv_lhs => rw [← Tensor0SBundle.TensorRSSpace.toModel_ofModel (I := I)
-        (r := 0) (s := 2) (x := p.1) (jetD p.1 p.2)]
-      rfl
-    have hcoeff_W : ∀ ψ : Fin (0 + 2) → Fin (Module.finrank ℝ E),
-        ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ((0 : ℕ) : WithTop ℕ∞)
-          (fun p : M × ℝ =>
-            (loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 (jetD p.1 p.2))
-              (fun k : Fin (0 + 2) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (ψ k)))
-          ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) :=
-      fun ψ => loweredCompose_zero_basis_eval_jointContMDiffOn_ofOrder_local
-        (I := I) (M := M) h0inf g₀ α
-        (fun p => (Tensor0SBundle.TensorRSSpace.ofModel (jetD p.1 p.2) :
-            Tensor0SBundle.TensorRSSpace 0 2 I p.1)
-          (Tensor0SBundle.Tensor0SSpace.ofModel
-            (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ))))
-        (fun p => jetD p.1 p.2) harm hTval ψ
-    exact chartTensorInnerPointwise_0s_jointContMDiffOn_args_ofOrder_local
-      (I := I) (M := M) h0inf g₀ α (0 + 2)
-      (fun p => loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 (jetD p.1 p.2))
-      (fun p => loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 (jetD p.1 p.2))
-      hcoeff_W hcoeff_W
-  exact hpair.continuousOn
+  exact tensorRSModel_selfPairing_continuousOn_local (I := I) (M := M) g₀
+    (fun p : M × ℝ => jetD p.1 p.2) hJet.continuousOn
 
 set_option backward.isDefEq.respectTransparency false in
 theorem smoothCcTensorPath_eigenPairing_timeJet_uniform_bound

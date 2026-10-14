@@ -1225,6 +1225,77 @@ theorem ricciDeTurckTopOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetri
       _ = 52 * B := by ring
   simpa only [N, B, C, T0, mul_assoc] using htop
 
+private lemma edge_quadratic_average_bound
+    {W : Type*} [AddCommGroup W] [Module Real W]
+    (N : W → Real)
+    (hadd : ∀ Q R, N (Q + R) ≤ 2 * N Q + 2 * N R)
+    (hsmul : ∀ (a : Real) Q, N (a • Q) = a ^ 2 * N Q)
+    {B : Real} (hB : 0 ≤ B) {Q R : W} (hQ : N Q ≤ B) (hR : N R ≤ B)
+    {a : Real} (ha : a ^ 2 ≤ 1) :
+    N (a • ((1 / 2 : Real) • (Q + R))) ≤ B := by
+  have hsum : N (Q + R) ≤ 4 * B := by
+    have h := hadd Q R
+    linarith only [h, hQ, hR]
+  rw [hsmul, hsmul]
+  calc
+    _ ≤ a ^ 2 * ((1 / 2 : Real) ^ 2 * (4 * B)) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left hsum (sq_nonneg _)) (sq_nonneg _)
+    _ = a ^ 2 * B := by ring
+    _ ≤ B := mul_le_of_le_one_left hB ha
+
+private lemma edge_quadratic_four_bound
+    {W : Type*} [AddCommGroup W] [Module Real W]
+    (N : W → Real)
+    (hadd : ∀ Q R, N (Q + R) ≤ 2 * N Q + 2 * N R)
+    (hsub : ∀ Q R, N (Q - R) ≤ 2 * N Q + 2 * N R)
+    (hsmul : ∀ (a : Real) Q, N (a • Q) = a ^ 2 * N Q)
+    {B : Real} (Q0 Q1 Q2 Q3 : W)
+    (hQ0 : N Q0 ≤ B) (hQ1 : N Q1 ≤ B)
+    (hQ2 : N Q2 ≤ B) (hQ3 : N Q3 ≤ B) :
+    N ((1 / 2 : Real) • (Q0 + Q1 - Q2 - Q3)) ≤ 4 * B := by
+  have h01 : N (Q0 + Q1) ≤ 4 * B := by
+    have h := hadd Q0 Q1
+    linarith only [h, hQ0, hQ1]
+  have h23 : N (Q2 + Q3) ≤ 4 * B := by
+    have h := hadd Q2 Q3
+    linarith only [h, hQ2, hQ3]
+  have hdiff : N ((Q0 + Q1) - (Q2 + Q3)) ≤ 16 * B := by
+    have h := hsub (Q0 + Q1) (Q2 + Q3)
+    linarith only [h, h01, h23]
+  rw [sub_sub, hsmul]
+  norm_num only
+  linarith only [hdiff]
+
+private lemma edge_quadratic_assemble_bound
+    {W : Type*} [AddCommGroup W] [Module Real W]
+    (N : W → Real)
+    (hadd : ∀ Q R, N (Q + R) ≤ 2 * N Q + 2 * N R)
+    (hsmul : ∀ (a : Real) Q, N (a • Q) = a ^ 2 * N Q)
+    {B : Real} (hB : 0 ≤ B) {s : Real} (hs : s ^ 2 ≤ 1)
+    {Q R L0 L1 L2 : W} (hQ : N Q ≤ 4 * B) (hR : N R ≤ 4 * B)
+    (hL0 : N L0 ≤ B) (hL1 : N L1 ≤ B) (hL2 : N L2 ≤ B) :
+    N ((2 : Real) • (s • ((1 / 2 : Real) • (Q + R))) +
+      s • (L0 + L1 + L2)) ≤ 52 * B := by
+  have hB4 : 0 ≤ 4 * B := mul_nonneg (by norm_num) hB
+  have hpair : N (s • ((1 / 2 : Real) • (Q + R))) ≤ 4 * B :=
+    edge_quadratic_average_bound N hadd hsmul hB4 hQ hR hs
+  have h01 : N (L0 + L1) ≤ 4 * B := by
+    have h := hadd L0 L1
+    linarith only [h, hL0, hL1]
+  have h012 : N (L0 + L1 + L2) ≤ 10 * B := by
+    have h := hadd (L0 + L1) L2
+    linarith only [h, h01, hL2]
+  have hlie : N (s • (L0 + L1 + L2)) ≤ 10 * B := by
+    rw [hsmul]
+    exact (mul_le_mul_of_nonneg_left h012 (sq_nonneg s)).trans
+      (mul_le_of_le_one_left (mul_nonneg (by norm_num) hB) hs)
+  have h := hadd ((2 : Real) • (s • ((1 / 2 : Real) • (Q + R))))
+    (s • (L0 + L1 + L2))
+  rw [hsmul] at h
+  norm_num only at h
+  linarith only [h, hpair, hlie]
+
 omit [SigmaCompactSpace M] in
 theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
@@ -1340,105 +1411,37 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
     have hQ1 : topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 1) = Q1 := rfl
     have hQ2 : topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 2) = Q2 := rfl
     have hQ3 : topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (qq 3) = Q3 := rfl
-    have h01 : N (Q0 + Q1) ≤ 4 * B := by
-      calc
-        N (Q0 + Q1) ≤ 2 * N Q0 + 2 * N Q1 := hNadd Q0 Q1
-        _ ≤ 2 * B + 2 * B := add_le_add
-          (mul_le_mul_of_nonneg_left (hpair (qq 0)) (by norm_num))
-          (mul_le_mul_of_nonneg_left (hpair (qq 1)) (by norm_num))
-        _ = 4 * B := by ring
-    have h23 : N (Q2 + Q3) ≤ 4 * B := by
-      calc
-        N (Q2 + Q3) ≤ 2 * N Q2 + 2 * N Q3 := hNadd Q2 Q3
-        _ ≤ 2 * B + 2 * B := add_le_add
-          (mul_le_mul_of_nonneg_left (hpair (qq 2)) (by norm_num))
-          (mul_le_mul_of_nonneg_left (hpair (qq 3)) (by norm_num))
-        _ = 4 * B := by ring
-    have hdiff : N ((Q0 + Q1) - (Q2 + Q3)) ≤ 16 * B := by
-      calc
-        N ((Q0 + Q1) - (Q2 + Q3)) ≤
-            2 * N (Q0 + Q1) + 2 * N (Q2 + Q3) := hNsub _ _
-        _ ≤ 2 * (4 * B) + 2 * (4 * B) := add_le_add
-          (mul_le_mul_of_nonneg_left h01 (by norm_num))
-          (mul_le_mul_of_nonneg_left h23 (by norm_num))
-        _ = 16 * B := by ring
-    have heq : Q0 + Q1 - Q2 - Q3 = (Q0 + Q1) - (Q2 + Q3) := by abel
-    rw [riemannTopOrderPairingAdjoint]
-    rw [hQ0, hQ1, hQ2, hQ3, hNsmul, heq]
-    norm_num
-    linarith only [hdiff]
-  have hriem : N (riemannTopOrderPairingFamilyAdjoint (I := I) (M := M) g T hdelta hdeltaZ
-      qA qB s) ≤ 4 * B := by
-    let KA := riemannTopOrderPairingAdjoint (I := I) (M := M) g gm T qA
-    let KB := riemannTopOrderPairingAdjoint (I := I) (M := M) g gm T qB
-    have hKA : riemannTopOrderPairingAdjoint (I := I) (M := M) g gm T qA = KA := rfl
-    have hKB : riemannTopOrderPairingAdjoint (I := I) (M := M) g gm T qB = KB := rfl
-    have hab : N (KA + KB) ≤ 16 * B := by
-      calc
-        N (KA + KB) ≤ 2 * N KA + 2 * N KB := hNadd KA KB
-        _ ≤ 2 * (4 * B) + 2 * (4 * B) := add_le_add
-          (mul_le_mul_of_nonneg_left (hkernel qA) (by norm_num))
-          (mul_le_mul_of_nonneg_left (hkernel qB) (by norm_num))
-        _ = 16 * B := by ring
-    rw [riemannTopOrderPairingFamilyAdjoint, hgm, hKA, hKB, hNsmul, hNsmul]
-    calc
-      _ ≤ s ^ 2 * ((1 / 2 : Real) ^ 2 * (16 * B)) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left hab (sq_nonneg _)) (sq_nonneg s)
-      _ = s ^ 2 * (4 * B) := by ring
-      _ ≤ 4 * B := mul_le_of_le_one_left (mul_nonneg (by norm_num) hB0) hs2
-  have hlieTerm : ∀ i : Fin 3,
-      N (epsilon i • ((1 / 2 : Real) •
-        (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (q i) +
-          topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T
-            ((q i).trans (Equiv.swap (0 : Fin 4) 1))))) ≤ B := by
+    rw [riemannTopOrderPairingAdjoint, hQ0, hQ1, hQ2, hQ3]
+    exact edge_quadratic_four_bound (W := SmoothCcTensor g 0 4)
+      N hNadd hNsub hNsmul (B := B) Q0 Q1 Q2 Q3
+      (hpair (qq 0)) (hpair (qq 1)) (hpair (qq 2)) (hpair (qq 3))
+  let L : Fin 3 → SmoothCcTensor g 0 4 := fun i =>
+    epsilon i • ((1 / 2 : Real) •
+      (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (q i) +
+        topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T
+          ((q i).trans (Equiv.swap (0 : Fin 4) 1))))
+  have hL : ∀ i, N (L i) ≤ B := by
     intro i
-    let QA := topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T (q i)
-    let QB := topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T
-      ((q i).trans (Equiv.swap (0 : Fin 4) 1))
-    have hab : N (QA + QB) ≤ 4 * B := by
-      calc
-        N (QA + QB) ≤ 2 * N QA + 2 * N QB := hNadd QA QB
-        _ ≤ 2 * B + 2 * B := add_le_add
-          (mul_le_mul_of_nonneg_left (hpair (q i)) (by norm_num))
-          (mul_le_mul_of_nonneg_left
-            (hpair ((q i).trans (Equiv.swap (0 : Fin 4) 1))) (by norm_num))
-        _ = 4 * B := by ring
     have heps2 : (epsilon i) ^ 2 ≤ 1 := by
       have hi := (abs_le.mp (hepsilon i))
       have hprod : 0 ≤ (1 - epsilon i) * (1 + epsilon i) :=
         mul_nonneg (sub_nonneg.mpr hi.2) (by linarith only [hi.1])
       nlinarith only [hprod]
-    change N (epsilon i • ((1 / 2 : Real) • (QA + QB))) ≤ B
-    rw [hNsmul, hNsmul]
-    calc
-      _ ≤ (epsilon i) ^ 2 * ((1 / 2 : Real) ^ 2 * (4 * B)) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left hab (sq_nonneg _)) (sq_nonneg _)
-      _ = (epsilon i) ^ 2 * B := by ring
-      _ ≤ B := mul_le_of_le_one_left hB0 heps2
-  have hlie : N (deTurckLieTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ
-      q epsilon s) ≤ 10 * B := by
-    have hlieTermPath := hlieTerm
-    rw [← hgm] at hlieTermPath
-    let L0 : SmoothCcTensor g 0 4 := epsilon 0 • ((1 / 2 : Real) •
-      (topOrderPairingAdjointCoefficient (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T (q 0) +
-        topOrderPairingAdjointCoefficient (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T
-          ((q 0).trans (Equiv.swap (0 : Fin 4) 1))))
-    let L1 : SmoothCcTensor g 0 4 := epsilon 1 • ((1 / 2 : Real) •
-      (topOrderPairingAdjointCoefficient (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T (q 1) +
-        topOrderPairingAdjointCoefficient (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T
-          ((q 1).trans (Equiv.swap (0 : Fin 4) 1))))
-    let L2 : SmoothCcTensor g 0 4 := epsilon 2 • ((1 / 2 : Real) •
-      (topOrderPairingAdjointCoefficient (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T (q 2) +
-        topOrderPairingAdjointCoefficient (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T
-          ((q 2).trans (Equiv.swap (0 : Fin 4) 1))))
+    exact edge_quadratic_average_bound N hNadd hNsmul hB0
+      (hpair (q i)) (hpair ((q i).trans (Equiv.swap (0 : Fin 4) 1))) heps2
+  have htop : N (ricciDeTurckTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ
+      qA qB q epsilon s) ≤ 52 * B := by
+    let KA := riemannTopOrderPairingAdjoint (I := I) (M := M) g
+      (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T qA
+    let KB := riemannTopOrderPairingAdjoint (I := I) (M := M) g
+      (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T qB
+    have hKA : riemannTopOrderPairingAdjoint (I := I) (M := M) g
+        (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T qA = KA := rfl
+    have hKB : riemannTopOrderPairingAdjoint (I := I) (M := M) g
+        (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T qB = KB := rfl
+    let L0 : SmoothCcTensor g 0 4 := L 0
+    let L1 : SmoothCcTensor g 0 4 := L 1
+    let L2 : SmoothCcTensor g 0 4 := L 2
     have hL0 : epsilon 0 • ((1 / 2 : Real) •
         (topOrderPairingAdjointCoefficient (I := I) (M := M) g
             (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T (q 0) +
@@ -1460,42 +1463,12 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
             (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ s) T
               ((q 2).trans (Equiv.swap (0 : Fin 4) 1)))) = L2 := by
       rfl
-    have h01 : N (L0 + L1) ≤ 4 * B := by
-      calc
-        N (L0 + L1) ≤ 2 * N L0 + 2 * N L1 := hNadd L0 L1
-        _ ≤ 2 * B + 2 * B := add_le_add
-          (mul_le_mul_of_nonneg_left (by simpa only [L0] using hlieTermPath 0) (by norm_num))
-          (mul_le_mul_of_nonneg_left (by simpa only [L1] using hlieTermPath 1) (by norm_num))
-        _ = 4 * B := by ring
-    have h012 : N (L0 + L1 + L2) ≤ 10 * B := by
-      calc
-        N (L0 + L1 + L2) ≤ 2 * N (L0 + L1) + 2 * N L2 := hNadd _ _
-        _ ≤ 2 * (4 * B) + 2 * B := add_le_add
-          (mul_le_mul_of_nonneg_left h01 (by norm_num))
-          (mul_le_mul_of_nonneg_left (by simpa only [L2] using hlieTermPath 2) (by norm_num))
-        _ = 10 * B := by ring
-    rw [deTurckLieTopOrderPairingAdjoint, Fin.sum_univ_three]
-    rw [hL0, hL1, hL2, hNsmul]
-    exact (mul_le_mul_of_nonneg_left h012 (sq_nonneg s)).trans
-      (mul_le_of_le_one_left (mul_nonneg (by norm_num) hB0) hs2)
-  have htop : N (ricciDeTurckTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ
-      qA qB q epsilon s) ≤ 52 * B := by
-    rw [ricciDeTurckTopOrderPairingAdjoint]
-    have hadd := hNadd
-      ((2 : Real) • riemannTopOrderPairingFamilyAdjoint (I := I) (M := M) g T hdelta hdeltaZ qA qB s)
-      (deTurckLieTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ q epsilon s)
-    rw [hNsmul] at hadd
-    norm_num at hadd
-    calc
-      _ ≤ 2 * (4 * N (riemannTopOrderPairingFamilyAdjoint (I := I) (M := M) g T hdelta hdeltaZ
-            qA qB s)) +
-          2 * N (deTurckLieTopOrderPairingAdjoint (I := I) (M := M) g T hdelta hdeltaZ
-            q epsilon s) := hadd
-      _ ≤ 2 * (4 * (4 * B)) + 2 * (10 * B) := add_le_add
-        (mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left hriem (by norm_num)) (by norm_num))
-        (mul_le_mul_of_nonneg_left hlie (by norm_num))
-      _ = 52 * B := by ring
+    rw [ricciDeTurckTopOrderPairingAdjoint, riemannTopOrderPairingFamilyAdjoint,
+      deTurckLieTopOrderPairingAdjoint, Fin.sum_univ_three, hKA, hKB, hL0, hL1, hL2]
+    exact edge_quadratic_assemble_bound (W := SmoothCcTensor g 0 4)
+      N hNadd hNsmul (B := B) hB0 (s := s) hs2
+      (Q := KA) (R := KB) (L0 := L0) (L1 := L1) (L2 := L2)
+      (hkernel qA) (hkernel qB) (hL 0) (hL 1) (hL 2)
   simpa only [N, B, C, T1, mul_assoc] using htop
 
 end Spectral

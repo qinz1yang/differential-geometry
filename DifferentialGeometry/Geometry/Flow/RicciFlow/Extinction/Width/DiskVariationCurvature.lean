@@ -113,6 +113,26 @@ private theorem exists_orthonormalBasis_fin_three_of_orthonormal_pair
     have h2 : b.toBasis j = b j := rfl
     rw [h1, h2, hg (b i) (b j), b.inner_eq_ite i j]
 
+private theorem real_eq_zero_of_eq_neg_self (a : ℝ) (h : a = -a) : a = 0 := by
+  linarith only [h]
+
+private theorem symmetric_fin_three_trace_identity
+    (curvature : Fin 3 → Fin 3 → ℝ) (ricci : Fin 3 → ℝ) (scalar : ℝ)
+    (hzero : ∀ i, curvature i i = 0)
+    (hsymm : ∀ i j, curvature i j = curvature j i)
+    (hdiag : ∀ i, ricci i = ∑ a : Fin 3, curvature a i)
+    (hscalar : scalar = ∑ i : Fin 3, ricci i) :
+    ricci 0 + ricci 1 = curvature 0 1 + scalar / 2 := by
+  have h0 : ricci 0 = curvature 0 1 + curvature 0 2 := by
+    rw [hdiag 0, Fin.sum_univ_three, hzero 0, zero_add, hsymm 1 0, hsymm 2 0]
+  have h1 : ricci 1 = curvature 0 1 + curvature 1 2 := by
+    rw [hdiag 1, Fin.sum_univ_three, hzero 1, add_zero, hsymm 2 1]
+  have h2 : ricci 2 = curvature 0 2 + curvature 1 2 := by
+    rw [hdiag 2, Fin.sum_univ_three, hzero 2, add_zero]
+  rw [Fin.sum_univ_three, h0, h1, h2] at hscalar
+  rw [h0, h1, hscalar]
+  ring
+
 theorem ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthonormalBasis
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
     (basis : Module.Basis (Fin 3) ℝ (TangentSpace 𝓘(ℝ, E) x))
@@ -126,19 +146,18 @@ theorem ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthono
     fun X Y Z W => metricRm04StandardAt (I := 𝓘(ℝ, E)) (M := M) g x X Y Z W
   have hinput : ∀ X Y Z W : TangentSpace 𝓘(ℝ, E) x, Rm Y X Z W = -Rm X Y Z W := by
     intro X Y Z W
-    simpa [Rm, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [Rm, metricRm04StandardAt_apply, metricRm04_apply] using
       (rm04InputSkewAt_of_leviCivita_realizes (I := 𝓘(ℝ, E)) g
         (metricRm04 (I := 𝓘(ℝ, E)) (M := M) g)
         (metricCurvatureSections (I := 𝓘(ℝ, E)) (M := M) g).rm04Realizes X Y Z W)
   have hpair : ∀ X Y Z W : TangentSpace 𝓘(ℝ, E) x, Rm X Y Z W = Rm Z W X Y := by
     intro X Y Z W
-    simpa [Rm, metricRm04StandardAt_apply, metricRm04_apply] using
+    simpa only [Rm, metricRm04StandardAt_apply, metricRm04_apply] using
       (rm04PairSymmAt_of_leviCivita_realizes (I := 𝓘(ℝ, E)) g
         (metricRm04 (I := 𝓘(ℝ, E)) (M := M) g)
         (metricCurvatureSections (I := 𝓘(ℝ, E)) (M := M) g).rm04Realizes X Y Z W)
   have hzero (i : Fin 3) : Rm (basis i) (basis i) (basis i) (basis i) = 0 := by
-    have h := hinput (basis i) (basis i) (basis i) (basis i)
-    linarith
+    exact real_eq_zero_of_eq_neg_self _ (hinput (basis i) (basis i) (basis i) (basis i))
   have hsec (i j : Fin 3) (hij : i ≠ j) :
       Rm (basis i) (basis j) (basis j) (basis i) =
         sectionalCurvature (I := 𝓘(ℝ, E)) g x (basis i) (basis j) :=
@@ -167,26 +186,13 @@ theorem ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthono
       DifferentialGeometry.metricRicciAt_apply_eq_ricciTensor (I := 𝓘(ℝ, E)) g x
         (basis i) (basis i)] at h
     simpa only [metricRm04_apply, metricRm04StandardAt_apply, Rm] using h
-  have hR0 : ricciTensor (I := 𝓘(ℝ, E)) g x (basis 0) (basis 0) =
-      sectionalCurvature (I := 𝓘(ℝ, E)) g x (basis 0) (basis 1) +
-        sectionalCurvature (I := 𝓘(ℝ, E)) g x (basis 0) (basis 2) := by
-    rw [hdiag 0, Fin.sum_univ_three, hzero 0, zero_add,
-      hpair (basis 1) (basis 0) (basis 0) (basis 1), hpair (basis 2) (basis 0) (basis 0) (basis 2),
-      hsec 0 1 (by decide), hsec 0 2 (by decide)]
-  have hR1 : ricciTensor (I := 𝓘(ℝ, E)) g x (basis 1) (basis 1) =
-      sectionalCurvature (I := 𝓘(ℝ, E)) g x (basis 0) (basis 1) +
-        sectionalCurvature (I := 𝓘(ℝ, E)) g x (basis 1) (basis 2) := by
-    rw [hdiag 1, Fin.sum_univ_three, hzero 1, hsec 0 1 (by decide),
-      ← hpair (basis 1) (basis 2) (basis 2) (basis 1), hsec 1 2 (by decide)]
-    ring
-  have hR2 : ricciTensor (I := 𝓘(ℝ, E)) g x (basis 2) (basis 2) =
-      sectionalCurvature (I := 𝓘(ℝ, E)) g x (basis 0) (basis 2) +
-        sectionalCurvature (I := 𝓘(ℝ, E)) g x (basis 1) (basis 2) := by
-    rw [hdiag 2, Fin.sum_univ_three, hzero 2, hsec 0 2 (by decide), hsec 1 2 (by decide)]
-    ring
-  have hsc := hscal
-  rw [Fin.sum_univ_three, hR0, hR1, hR2] at hsc
-  linarith
+  have htrace := symmetric_fin_three_trace_identity
+    (fun i j => Rm (basis i) (basis j) (basis j) (basis i))
+    (fun i => ricciTensor (I := 𝓘(ℝ, E)) g x (basis i) (basis i))
+    (metricScalarAt (I := 𝓘(ℝ, E)) g x) hzero
+    (fun i j => hpair (basis i) (basis j) (basis j) (basis i)) hdiag hscal
+  rw [hsec 0 1 (by decide)] at htrace
+  exact htrace
 
 theorem ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthonormal
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (hdim : Module.finrank ℝ E = 3)

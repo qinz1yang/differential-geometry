@@ -213,20 +213,22 @@ private theorem closed_limit_data (τ : ℝ) (hτ : 0 ≤ τ)
         ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
           metricDerivNorm a (co.gInf s) (co.gInf t) metric x ≤ Lp * |s - t| := by
   let Φ := compactCapPointedMaps north S hS
-  let hsrc := source_sigma north S hS
-  let htgt := target_sigma north S hS
+  let hsrc : SourceIsSigmaCompact Φ := source_sigma north S hS
+  let htgt : TargetIsSigmaCompact Φ := target_sigma north S hS
   let bf : BumpFamily Φ := Classical.choice (nonempty_bumpFamily Φ)
   have hlow : 0 < Λ⁻¹ := inv_pos.mpr (lt_of_lt_of_le zero_lt_one hΛ)
   have hbound (j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ)
       (y : SourceDomain Φ j) (v : TangentSpace (𝓡 3) y) :
       Λ⁻¹ * metric.inner y.val v v ≤ (sourceMetric Φ hsrc htgt j t).inner y v v := by
-    rw [actual_source_metric]
-    exact ((pulled_comparison north (compactCapApproximationRadius j) (compactCapApproximationRadius_large j) _ Λ (he j t ht)).2 y (mem_univ y) v).1
+    rw [actual_source_metric north S hS j t]
+    exact ((pulled_comparison north (compactCapApproximationRadius j)
+      (compactCapApproximationRadius_large j) ((S j).base.metric t) Λ (he j t ht)).2
+      y (mem_univ y) v).1
   have hcov (N j : ℕ) (t : ℝ) (ht : t ∈ Icc 0 τ) (y : SourceDomain Φ j) :
       metricCovDerivNorm N (sourceMetric Φ hsrc htgt j t) (sourceMetricRestriction Φ metric j) y ≤ C N := by
-    rw [actual_source_metric, actual_reference]
+    rw [actual_source_metric north S hS j t, actual_reference north S hS j]
     erw [pulled_spatial_norm north (compactCapApproximationRadius j) (compactCapApproximationRadius_large j)]
-    exact hspace j N t ht _
+    exact hspace j N t ht (compactDoubleCapMap north (compactCapApproximationRadius j) y.val)
   have hlip (p : ℕ) : ∃ Lp : ℝ, 0 ≤ Lp ∧
       ∀ (j : ℕ) (s t : ℝ), s ∈ Icc 0 τ → t ∈ Icc 0 τ → ∀ a : ℕ, a ≤ p →
         ∀ y : SourceDomain Φ j,
@@ -234,11 +236,14 @@ private theorem closed_limit_data (τ : ℝ) (hτ : 0 ≤ τ)
             (sourceMetricRestriction Φ metric j) y ≤ Lp * |s - t| := by
     refine ⟨∑ a ∈ Finset.range (p + 1), L a, Finset.sum_nonneg (fun a _ => hL a), ?_⟩
     intro j s t hs ht a ha y
-    rw [actual_source_metric, actual_source_metric, actual_reference]
+    rw [actual_source_metric north S hS j s, actual_source_metric north S hS j t,
+      actual_reference north S hS j]
     erw [pulled_time_norm north (compactCapApproximationRadius j) (compactCapApproximationRadius_large j)]
-    refine (htime j a s hs t ht _).trans (mul_le_mul_of_nonneg_right ?_ (abs_nonneg _))
+    refine (htime j a s hs t ht
+      (compactDoubleCapMap north (compactCapApproximationRadius j) y.val)).trans
+      (mul_le_mul_of_nonneg_right ?_ (abs_nonneg _))
     exact Finset.single_le_sum (s := Finset.range (p + 1)) (a := a) (f := L)
-      (fun b _ => hL b) (Finset.mem_range.mpr (by omega))
+      (fun b _ => hL b) (Finset.mem_range.mpr (Nat.lt_succ_iff.mpr ha))
   have hcovTail := covTail_of_bounds Φ metric bf hsrc htgt 0 τ
     (fun q => ⟨C q, hC q, fun j t ht y _ => hcov q j t ht y⟩)
   have hlipTail := lipTail_of_source Φ metric bf hsrc htgt 0 τ (by
@@ -252,18 +257,25 @@ private theorem closed_limit_data (τ : ℝ) (hτ : 0 ≤ τ)
             (sourceMetricRestriction Φ metric j) y ≤ Lp * |s - t| := by
     obtain ⟨Lp, hLp, hh⟩ := hlip p
     exact ⟨Lp, hLp, fun s t hs ht a ha y _ => hh j s t hs ht a ha y⟩
-  let co := flowMetricConvergenceData Φ metric bf hsrc htgt 0 τ hτ Λ⁻¹ hlow hbound hcovTail hlipTail hlipSrc
+  have co : FlowMetricConvergenceData Φ metric bf hsrc htgt 0 τ :=
+    flowMetricConvergenceData Φ metric bf hsrc htgt 0 τ hτ Λ⁻¹ hlow hbound hcovTail hlipTail hlipSrc
   have hseq := gSeqExt_lower Φ metric bf hsrc htgt Λ⁻¹ 0 τ hlow hbound
   refine ⟨bf, Λ⁻¹, hlow, co, hbound, hcovTail, ?_, ?_, ?_⟩
   · apply gInf_zero_eq Φ metric bf hsrc htgt 0 τ co ⟨le_rfl, hτ⟩ metric
     intro x v w ε hε
     refine ⟨0, fun j _ hx => ?_⟩
-    rw [actual_source_metric, hzero j, pulledMetric_initial]
+    have hmetric : sourceMetric Φ hsrc htgt j 0 = capReference (compactCapApproximationRadius j) :=
+      (actual_source_metric north S hS j 0).trans
+        ((congrArg (pulledMetric north (compactCapApproximationRadius j)) (hzero j)).trans
+          (pulledMetric_initial north (compactCapApproximationRadius j)
+            (compactCapApproximationRadius_large j)))
+    rw [hmetric]
     change |metric.inner x v w - metric.inner x v w| < ε
     simpa only [sub_self, abs_zero] using hε
   · intro t ht
-    exact ⟨co.complete_at Φ metric_complete.complete (lt_min hlow zero_lt_one)
-      (fun j r hr x v => hseq (co.φ j) r hr x v) ht⟩
+    refine RiemannianMetricComplete.mk (I := 𝓡 3) (M := E3) ?_
+    exact co.complete_at Φ metric_complete.complete (lt_min hlow zero_lt_one)
+      (fun j r hr x v => hseq (co.φ j) r hr x v) ht
   · intro K hK p
     obtain ⟨Lp, hLp, hseqLip⟩ := hgLip_gSeqExt Φ metric bf hsrc htgt 0 τ hlipTail hlipSrc K hK p
     refine ⟨Lp, hLp, ?_⟩

@@ -1508,114 +1508,74 @@ theorem uncurryFin_wedge_productL_precompL_eq_domDomCongr
       domDomCongr Fin.finAddFlipAssoc (wedgeProduct (uncurryFin g') h f) := by
   ext v
   let w : Fin (m + 1) ⊕ Fin n → M := (v ∘ ⇑Fin.finAddFlipAssoc) ∘ ⇑finSumFinEquiv
+  let summand : Equiv.Perm (Fin (m + 1) ⊕ Fin n) → Fin (m + 1) → N'' :=
+    uncurryFinLeftExpandedSummand f g' h w
+  let F : (Fin (m + n + 1) × Equiv.Perm.ModSumCongr (Fin m) (Fin n)) → N'' :=
+    fun p => summand (derivShuffleLeftInsertRankedRepresentative p.1 (Quot.out p.2))
+      (derivShuffleRank p.1 (Quot.out p.2))
+  let G : (Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n) × Fin (m + 1)) → N'' :=
+    fun q => summand (derivShuffleLeftInsertRankedRepresentative
+      (derivShuffleEquivLeft.symm q).1 (Quot.out (derivShuffleEquivLeft.symm q).2)) q.2
+  have hleft : uncurryFin ((wedgeProductL f).precompL M g' h) v = ∑ p, F p := by
+    rw [uncurryFin_wedge_productL_precompL_apply f g' h v]
+    calc
+      (∑ k : Fin (m + n + 1), (-1 : ℤ) ^ k.val •
+          wedgeProduct (g' (v k)) h f (k.removeNth v)) =
+          ∑ k : Fin (m + n + 1), ∑ σ : Equiv.Perm.ModSumCongr (Fin m) (Fin n), F (k, σ) := by
+        refine Finset.sum_congr rfl ?_
+        intro k _
+        rw [wedge_product_def, uncurryFinAdd, ContinuousAlternatingMap.domDomCongr_apply,
+          uncurrySum_apply, _root_.sum_apply, Finset.smul_sum]
+        refine Finset.sum_congr rfl ?_
+        intro σ _
+        exact (congrArg (fun q : Equiv.Perm.ModSumCongr (Fin m) (Fin n) =>
+          (-1 : ℤ) ^ k.val •
+            uncurrySum.summand (f.compContinuousAlternatingMap₂ (g' (v k)) h) q
+              ((k.removeNth v) ∘ ⇑finSumFinEquiv)) (Quot.out_eq (q := σ))).symm.trans
+          (derivShuffleLeft_expanded_summand_eq f g' h v k (Quot.out σ))
+      _ = ∑ p, F p := by
+        simpa only [Finset.univ_product_univ] using
+          (Finset.sum_product (s := (Finset.univ : Finset (Fin (m + n + 1))))
+            (t := (Finset.univ : Finset (Equiv.Perm.ModSumCongr (Fin m) (Fin n))))
+            (f := F)).symm
+  have hreindex (q : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n) × Fin (m + 1)) :
+      F (derivShuffleEquivLeft.symm q) = G q := by
+    dsimp only [F, G]
+    apply congrArg (summand _)
+    let p := derivShuffleEquivLeft.symm q
+    have hpair : (p.1, Quotient.mk'' (Quot.out p.2)) = p :=
+      Prod.ext rfl (Quot.out_eq (q := p.2))
+    have hrank : (derivShuffleEquivLeft p).2 = derivShuffleRank p.1 (Quot.out p.2) :=
+      (congrArg (fun z => (derivShuffleEquivLeft z).2) hpair).symm.trans
+        (congrArg Prod.snd (derivShuffleEquivLeft_apply_mk_ranked p.1 (Quot.out p.2)))
+    exact hrank.symm.trans
+      (congrArg Prod.snd (derivShuffleEquivLeft.apply_symm_apply q))
+  have hfiber (τ' : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n)) :
+      (∑ j : Fin (m + 1), G (τ', j)) =
+        uncurrySum.summand (f.compContinuousAlternatingMap₂ (uncurryFin g') h) τ' w := by
+    exact (uncurryFin_wedge_productL_precompL_fiber f g' h w τ').trans
+      ((uncurrySum_summand_uncurryFin_left_expand_mk f g' h w (Quot.out τ')).symm.trans
+        (congrArg (fun q : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n) =>
+          uncurrySum.summand (f.compContinuousAlternatingMap₂ (uncurryFin g') h) q w)
+          (Quot.out_eq (q := τ'))))
   calc
-    uncurryFin ((wedgeProductL f).precompL M g' h) v
-        = ∑ k : Fin (m + n + 1), (-1 : ℤ) ^ k.val •
-            wedgeProduct (g' (v k)) h f (k.removeNth v) := by
-          exact uncurryFin_wedge_productL_precompL_apply f g' h v
-    _ = ∑ k : Fin (m + n + 1), (-1 : ℤ) ^ k.val •
-            uncurrySum (f.compContinuousAlternatingMap₂ (g' (v k)) h)
-              ((k.removeNth v) ∘ ⇑finSumFinEquiv) := by
-          refine Finset.sum_congr rfl ?_
-          intro k hk
-          rw [wedge_product_def]
-          simp [uncurryFinAdd, ContinuousAlternatingMap.domDomCongr_apply]
-    _ = ∑ k : Fin (m + n + 1), ∑ σ : Equiv.Perm.ModSumCongr (Fin m) (Fin n),
-            (-1 : ℤ) ^ k.val •
-              uncurrySum.summand (f.compContinuousAlternatingMap₂ (g' (v k)) h) σ
-                ((k.removeNth v) ∘ ⇑finSumFinEquiv) := by
-          refine Finset.sum_congr rfl ?_
-          intro k hk
-          rw [uncurrySum_apply]
-          simp [Finset.smul_sum]
-    _ = ∑ k : Fin (m + n + 1), ∑ σ : Equiv.Perm.ModSumCongr (Fin m) (Fin n),
-            uncurryFinLeftExpandedSummand f g' h w (derivShuffleLeftInsertRankedRepresentative k (Quot.out σ))
-              (derivShuffleRank k (Quot.out σ)) := by
-          refine Finset.sum_congr rfl ?_
-          intro k hk
-          refine Finset.sum_congr rfl ?_
-          intro σ hσ
-          have hstep := derivShuffleLeft_expanded_summand_eq f g' h v k (Quot.out σ)
-          have hcong :
-              uncurrySum.summand (f.compContinuousAlternatingMap₂ (g' (v k)) h) σ
-                  ((k.removeNth v) ∘ ⇑finSumFinEquiv) =
-                uncurrySum.summand (f.compContinuousAlternatingMap₂ (g' (v k)) h)
-                  (Quotient.mk'' (Quot.out σ)) ((k.removeNth v) ∘ ⇑finSumFinEquiv) :=
-            congrArg (fun q : Equiv.Perm.ModSumCongr (Fin m) (Fin n) =>
-              uncurrySum.summand (f.compContinuousAlternatingMap₂ (g' (v k)) h) q
-                ((k.removeNth v) ∘ ⇑finSumFinEquiv)) (Quot.out_eq (q := σ)).symm
-          rw [hcong]
-          exact hstep
-    _ = ∑ q : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n) × Fin (m + 1),
-            uncurryFinLeftExpandedSummand f g' h w (derivShuffleLeftInsertRankedRepresentative
-              (derivShuffleEquivLeft.symm q).1
-              (Quot.out (derivShuffleEquivLeft.symm q).2)) q.2 := by
-          have hconv : (∑ k : Fin (m + n + 1), ∑ σ : Equiv.Perm.ModSumCongr (Fin m) (Fin n),
-                uncurryFinLeftExpandedSummand f g' h w (derivShuffleLeftInsertRankedRepresentative k (Quot.out σ))
-                  (derivShuffleRank k (Quot.out σ))) =
-              ∑ p : (Fin (m + n + 1) × Equiv.Perm.ModSumCongr (Fin m) (Fin n)),
-                uncurryFinLeftExpandedSummand f g' h w (derivShuffleLeftInsertRankedRepresentative p.1
-                  (Quot.out p.2))
-                  (derivShuffleRank p.1 (Quot.out p.2)) := by
-            simpa [Finset.univ_product_univ] using
-              (Finset.sum_product (s := (Finset.univ : Finset (Fin (m + n + 1))))
-                (t := (Finset.univ : Finset (Equiv.Perm.ModSumCongr (Fin m) (Fin n))))
-                (f := fun p : (Fin (m + n + 1) × Equiv.Perm.ModSumCongr (Fin m) (Fin n)) =>
-                  uncurryFinLeftExpandedSummand f g' h w (derivShuffleLeftInsertRankedRepresentative p.1
-                    (Quot.out p.2))
-                    (derivShuffleRank p.1 (Quot.out p.2)))).symm
-          rw [hconv]
-          refine Finset.sum_bij (fun p _ => derivShuffleEquivLeft p) ?_ ?_ ?_ ?_
-          · intro p hp
-            simp
-          · intro p₁ hp₁ p₂ hp₂ h
-            exact Equiv.injective derivShuffleEquivLeft h
-          · intro q hq
-            exact ⟨derivShuffleEquivLeft.symm q, by simp, by simp⟩
-          · intro p hp
-            rw [show (derivShuffleEquivLeft.symm (derivShuffleEquivLeft p)).1 = p.1 from by simp,
-              show (derivShuffleEquivLeft.symm (derivShuffleEquivLeft p)).2 = p.2 from by simp]
-            have hpair : p = (p.1, Quotient.mk'' (Quot.out p.2)) := by
-              apply Prod.ext
-              · rfl
-              · exact (Quot.out_eq (q := p.2)).symm
-            have h2 : (derivShuffleEquivLeft p).2 = derivShuffleRank p.1 (Quot.out p.2) := by
-              have h := derivShuffleEquivLeft_apply_mk_ranked p.1 (Quot.out p.2)
-              conv_lhs =>
-                rw [hpair]
-              rw [h]
-            rw [h2]
-    _ = ∑ τ' : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n), ∑ j : Fin (m + 1),
-            uncurryFinLeftExpandedSummand f g' h w (derivShuffleLeftInsertRankedRepresentative
-              (derivShuffleEquivLeft.symm (τ', j)).1
-              (Quot.out (derivShuffleEquivLeft.symm (τ', j)).2)) j := by
-          simpa [Finset.univ_product_univ] using
-            (Finset.sum_product (s := (Finset.univ : Finset (Equiv.Perm.ModSumCongr (Fin
-              (m + 1)) (Fin n))))
-              (t := (Finset.univ : Finset (Fin (m + 1))))
-              (f := fun p : (Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n) × Fin (m + 1)) =>
-                uncurryFinLeftExpandedSummand f g' h w (derivShuffleLeftInsertRankedRepresentative
-                  (derivShuffleEquivLeft.symm p).1
-                  (Quot.out (derivShuffleEquivLeft.symm p).2)) p.2))
-    _ = ∑ τ' : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n), ∑ j : Fin (m + 1),
-            uncurryFinLeftExpandedSummand f g' h w (Quot.out τ') j := by
-          refine Finset.sum_congr rfl ?_
-          intro τ' hτ'
-          exact uncurryFin_wedge_productL_precompL_fiber f g' h w τ'
+    uncurryFin ((wedgeProductL f).precompL M g' h) v = ∑ p, F p := hleft
+    _ = ∑ q, F (derivShuffleEquivLeft.symm q) :=
+      (Equiv.sum_comp derivShuffleEquivLeft.symm F).symm
+    _ = ∑ q, G q := Finset.sum_congr rfl fun q _ => hreindex q
+    _ = ∑ τ' : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n), ∑ j : Fin (m + 1), G (τ', j) := by
+      simpa only [Finset.univ_product_univ] using
+        (Finset.sum_product (s := (Finset.univ : Finset (Equiv.Perm.ModSumCongr (Fin
+          (m + 1)) (Fin n)))) (t := (Finset.univ : Finset (Fin (m + 1)))) (f := G))
     _ = ∑ τ' : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n),
-            uncurrySum.summand (f.compContinuousAlternatingMap₂ (uncurryFin g') h) τ' w := by
-          refine Finset.sum_congr rfl ?_
-          intro τ' hτ'
-          exact (uncurrySum_summand_uncurryFin_left_expand_mk f g' h w (Quot.out τ')).symm.trans
-            (congrArg (fun q : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n) =>
-              uncurrySum.summand (f.compContinuousAlternatingMap₂ (uncurryFin g') h) q w)
-              (Quot.out_eq (q := τ')))
+        uncurrySum.summand (f.compContinuousAlternatingMap₂ (uncurryFin g') h) τ' w :=
+      Finset.sum_congr rfl fun τ' _ => hfiber τ'
     _ = uncurrySum (f.compContinuousAlternatingMap₂ (uncurryFin g') h) w := by
-          rw [uncurrySum_apply, _root_.sum_apply]
-    _ = (wedgeProduct (uncurryFin g') h f) (v ∘ ⇑Fin.finAddFlipAssoc) := by
-          rw [wedge_product_def, uncurryFinAdd, ContinuousAlternatingMap.domDomCongr_apply]
+      rw [uncurrySum_apply, _root_.sum_apply]
     _ = domDomCongr Fin.finAddFlipAssoc (wedgeProduct (uncurryFin g') h f) v := by
-          rw [wedge_product_uncurryFin_apply]
+      rw [wedge_product_uncurryFin_apply, wedge_product_def, uncurryFinAdd,
+        ContinuousAlternatingMap.domDomCongr_apply]
+
 
 private def placementSummand (g : M [⋀^Fin m]→L[𝕜] 𝕜) (h : M [⋀^Fin n]→L[𝕜] 𝕜)
     (l : M [⋀^Fin p]→L[𝕜] 𝕜) (P : Equiv.Perm.ThreeShuffle m n p) (w : Fin (m + n + p) → M) : 𝕜 :=

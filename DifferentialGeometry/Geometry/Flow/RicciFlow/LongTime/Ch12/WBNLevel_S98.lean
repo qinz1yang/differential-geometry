@@ -18,6 +18,26 @@ open scoped Manifold ContDiff Topology ENNReal
 universe u
 namespace GC.LongTime.Ch12
 
+private theorem wbN_metric_bounds (r h p η : ℝ) (hr : 0 < r) (hh : 0 ≤ h)
+    (hη : η ≤ 1 / 2) (habs : |r⁻¹ * p - h| ≤ η * h) :
+    (1 / 2) * (r * h) ≤ p ∧ p ≤ (1 + η) * (r * h) := by
+  obtain ⟨hlo, hhi⟩ := abs_le.1 habs
+  have hlower : (1 / 2) * h ≤ r⁻¹ * p := by
+    nlinarith only [hlo, mul_nonneg hh (sub_nonneg.2 hη)]
+  have hupper : r⁻¹ * p ≤ (1 + η) * h := by
+    linarith only [hhi]
+  have hcancel : r * (r⁻¹ * p) = p := by
+    rw [← mul_assoc, mul_inv_cancel₀ hr.ne', one_mul]
+  constructor
+  · calc
+      (1 / 2) * (r * h) = r * ((1 / 2) * h) := by ring
+      _ ≤ r * (r⁻¹ * p) := mul_le_mul_of_nonneg_left hlower hr.le
+      _ = p := hcancel
+  · calc
+      p = r * (r⁻¹ * p) := hcancel.symm
+      _ ≤ r * ((1 + η) * h) := mul_le_mul_of_nonneg_left hupper hr.le
+      _ = (1 + η) * (r * h) := by ring
+
 theorem wbN_S98 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0 < R) (hε : 0 < ε)
     {KShi : ℝ} (hKShi : 0 ≤ KShi) :
     ∃ δ' η₀ : ℝ, 0 < δ' ∧ 0 < η₀ ∧
@@ -85,6 +105,9 @@ theorem wbN_S98 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR
   have hη2 : min (1 / 2 : ℝ) (ε' / 6) ≤ ε' / 6 := min_le_right _ _
   have hη0 : 0 < min (1 / 2 : ℝ) (ε' / 6) := lt_min (by norm_num) (by positivity)
   set η₀ := min (1 / 2 : ℝ) (ε' / 6) with hη₀
+  have hηupper : 1 + η₀ ≤ 2 := by
+    have hhalf : η₀ ≤ 1 / 2 := hη1
+    linarith only [hhalf]
   -- two-sided metric bound on `↥U`
   have hbd : ∀ r ∈ Icc t (2 * t), ∀ x : U, ∀ v : TangentSpace (𝓡 3) x,
       (1 / 2) * (r * H.metric.inner x v v) ≤ (pullbackRestrict_S57 H (g r) f U hF hinj).inner x v v ∧
@@ -95,16 +118,9 @@ theorem wbN_S98 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR
     have h1 := abs_pullback_sub_le_S98 H (g r) r⁻¹ f x (hC0 r hr x x.2) v
     rw [(ricci_pullbackRestrict_S98 H (g r) f U hF hinj x v).2]
     have hv0 : 0 ≤ H.metric.inner x v v := metric_inner_self_nonneg _ _ _
-    obtain ⟨hlo, hhi⟩ := abs_le.1 h1
-    set P := (g r).inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x v)
-    have e : P = r * (r⁻¹ * P) := by field_simp
-    constructor
-    · rw [e]
-      have : (1 / 2) * H.metric.inner x v v ≤ r⁻¹ * P := by nlinarith [mul_nonneg hv0 (sub_nonneg.2 hη1)]
-      nlinarith [mul_le_mul_of_nonneg_left this hr0.le]
-    · rw [e]
-      have : r⁻¹ * P ≤ (1 + η₀) * H.metric.inner x v v := by linarith
-      nlinarith [mul_le_mul_of_nonneg_left this hr0.le]
+    exact wbN_metric_bounds r (H.metric.inner x v v)
+      ((g r).inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x v) (mfderiv (𝓡 3) (𝓡 3) f x v))
+      η₀ hr0 hv0 hη1 h1
   have hmet' : ∀ r ∈ Icc t (2 * t), S'.base.metric r = pullbackRestrict_S57 H (g r) f U hF hinj := hmet
   have hr0' : ∀ r ∈ Icc t (2 * t), 0 < r := fun r hr => ht.trans_le hr.1
   have hequiv : ∀ r ∈ Icc t (2 * t), ∀ x ∈ (Set.univ : Set U), ∀ v : TangentSpace (𝓡 3) x,
@@ -117,7 +133,9 @@ theorem wbN_S98 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR
     have hv0 : 0 ≤ H.metric.inner x v v := metric_inner_self_nonneg _ _ _
     rw [SmoothRiemannianMetric.restrictOpen_inner]
     have hrv : 0 ≤ r * H.metric.inner x v v := mul_nonneg (hr0' r hr).le hv0
-    constructor <;> nlinarith
+    constructor
+    · simpa only [one_div] using a
+    · exact b.trans (mul_le_mul_of_nonneg_right hηupper hrv)
   have hinit : ∀ q, 1 ≤ q → q ≤ k + 1 → ∀ x ∈ (Set.univ : Set U),
       Real.sqrt (normSq0S (H.metric.restrictOpen U) x (q + 2)
         (metricCovDeriv (pullbackRestrict_S57 H (g t) f U hF hinj) (H.metric.restrictOpen U) q x)) ≤
@@ -142,7 +160,7 @@ theorem wbN_S98 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR
       set s0 := Real.sqrt (normSq0S (H.metric.restrictOpen U) x (a + 1 + 2)
         (metricCovDeriv (pullbackRestrict_S57 H (g t) f U hF hinj) (H.metric.restrictOpen U)
           (a + 1) x)) with hs0
-      calc s0 = t * (t⁻¹ * s0) := by field_simp
+      calc s0 = t * (t⁻¹ * s0) := by rw [← mul_assoc, mul_inv_cancel₀ ht.ne', one_mul]
         _ < t * 1 := mul_lt_mul_of_pos_left hlt ht
         _ = t := mul_one t
     simpa using h2.le
@@ -166,7 +184,7 @@ theorem wbN_S98 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR
       refine hd.trans ?_
       have : η₀ * (g r).inner (f x) (mfderiv (𝓡 3) (𝓡 3) f x w) (mfderiv (𝓡 3) (𝓡 3) f x w) ≤
           η₀ * ((1 + η₀) * (r * H.metric.inner x w w)) := mul_le_mul_of_nonneg_left hb hη0.le
-      nlinarith
+      simpa only [mul_assoc] using this
     have := sqrt_normSq0S_defect0_le_S98 S' (H.metric.restrictOpen U) r x
       (by positivity) hq
     refine this.trans ?_

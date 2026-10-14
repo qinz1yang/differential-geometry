@@ -3653,6 +3653,22 @@ private theorem realizedSolutionField_continuousOn_smoothCcToTensorHs
     (fun t => smoothCcToTensorHs (I := I) (M := M) g₀ σ (F t)) φ hcoeff'
     (fun i => (hφ_smooth i).continuous.continuousOn) hCmaj_sum hmass
 
+private lemma flowDeriv_scalar_weighted_bound (c ψ A W V : ℝ)
+    (hA : 0 ≤ A) (hW : 0 ≤ W) (hV : 0 ≤ V)
+    (hψ : |ψ| ≤ A * (Real.sqrt W * Real.sqrt V)) :
+    ‖c * ψ‖ ≤ (1 / 2 : ℝ) * (A * (W * c ^ 2)) + (1 / 2 : ℝ) * (A * V) := by
+  rw [Real.norm_eq_abs, abs_mul]
+  calc |c| * |ψ|
+      ≤ |c| * (A * (Real.sqrt W * Real.sqrt V)) :=
+        mul_le_mul_of_nonneg_left hψ (abs_nonneg c)
+    _ = A * ((|c| * Real.sqrt W) * Real.sqrt V) := by ring
+    _ ≤ A * ((1 / 2) * ((|c| * Real.sqrt W) ^ 2 + (Real.sqrt V) ^ 2)) := by
+        refine mul_le_mul_of_nonneg_left ?_ hA
+        nlinarith only [sq_nonneg (|c| * Real.sqrt W - Real.sqrt V)]
+    _ = (1 / 2 : ℝ) * (A * (W * c ^ 2)) + (1 / 2 : ℝ) * (A * V) := by
+        rw [mul_pow, Real.sq_sqrt hW, Real.sq_sqrt hV, sq_abs]
+        ring
+
 private theorem metricPerturbationPathily_flowDeriv_of_repr
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (F_RHS : SmoothRiemannianMetric I M →
@@ -3772,7 +3788,30 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
         ≤ C * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) *
             (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) := this
       _ = C * (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) *
-            Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) := by ring
+            Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) := mul_right_comm _ _ _
+  have hCK_nn : 0 ≤ C * K := mul_nonneg hC_pos.le hK_nn
+  have hsqrt_split : ∀ (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
+      Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) =
+        Real.sqrt (tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + (sW : ℝ))) *
+          Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) := by
+    intro i
+    rw [← Real.sqrt_mul (tensorSobolevWeight_nonneg (I := I) (M := M) i _)]
+    congr 1
+    unfold tensorSobolevWeight
+    rw [← Real.rpow_add (lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i))]
+    congr 1
+    ring
+  have hterm_bd : ∀ (c : ℝ) i,
+      ‖c * eigenBilinScalar (I := I) g₀ x v w i‖ ≤
+        (1 / 2 : ℝ) * ((C * K) * (tensorSobolevWeight (I := I) (M := M) i
+          ((m : ℝ) + (sW : ℝ)) * c ^ 2)) +
+        (1 / 2 : ℝ) * ((C * K) * tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) := by
+    intro c i
+    refine flowDeriv_scalar_weighted_bound c _ _ _ _ hCK_nn
+      (tensorSobolevWeight_nonneg (I := I) (M := M) i _)
+      (tensorSobolevWeight_nonneg (I := I) (M := M) i _) ?_
+    rw [← hsqrt_split i]
+    exact hψ_bd i
   have hprod_summable : ∀ (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ),
       Summable (fun i => tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + (sW : ℝ)) *
           (c i) ^ 2) →
@@ -3784,48 +3823,7 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
           (1 / 2 : ℝ) * ((C * K) * tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)))) :=
       ((hc_sum.mul_left (C * K)).mul_left (1 / 2)).add
         ((hweyl.mul_left (C * K)).mul_left (1 / 2))
-    refine Summable.of_norm_bounded hdom (fun i => ?_)
-    have hCK_nn : 0 ≤ C * K := mul_nonneg hC_pos.le hK_nn
-    have hwa_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (m : ℝ) :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i (m : ℝ)
-    have hwasW_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + (sW : ℝ)) :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i _
-    have hwneg_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)) :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i _
-    have hsqrt_split : Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) =
-        Real.sqrt (tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + (sW : ℝ))) *
-          Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) := by
-      rw [← Real.sqrt_mul hwasW_nn]
-      congr 1
-      unfold tensorSobolevWeight
-      rw [← Real.rpow_add (lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i))]
-      congr 1; ring
-    rw [Real.norm_eq_abs, abs_mul]
-    calc |c i| * |eigenBilinScalar (I := I) g₀ x v w i|
-        ≤ |c i| * ((C * K) * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ))) :=
-          mul_le_mul_of_nonneg_left (hψ_bd i) (abs_nonneg _)
-      _ = (C * K) * (|c i| * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i
-            ((m : ℝ) + (sW : ℝ)))) *
-          Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) := by
-          rw [hsqrt_split]; ring
-      _ ≤ (C * K) * ((1 / 2) * ((|c i| * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i
-              ((m : ℝ) + (sW : ℝ)))) ^ 2 +
-            (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)))) ^ 2)) := by
-          have hAB : (C * K) * (|c i| * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i
-                ((m : ℝ) + (sW : ℝ)))) *
-              Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) =
-              (C * K) * ((|c i| * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i
-                ((m : ℝ) + (sW : ℝ)))) *
-                Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)))) := by ring
-          rw [hAB]
-          refine mul_le_mul_of_nonneg_left ?_ hCK_nn
-          nlinarith [sq_nonneg (|c i| * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i
-              ((m : ℝ) + (sW : ℝ))) -
-            Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))))]
-      _ = (1 / 2 : ℝ) * ((C * K) * (tensorSobolevWeight (I := I) (M := M) i
-              ((m : ℝ) + (sW : ℝ)) * (c i) ^ 2)) +
-            (1 / 2 : ℝ) * ((C * K) * tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) := by
-          rw [mul_pow, Real.sq_sqrt hwasW_nn, Real.sq_sqrt hwneg_nn, sq_abs]; ring
+    exact Summable.of_norm_bounded hdom (fun i => hterm_bd (c i) i)
   have hsum_series : ∀ s ∈ Set.Icc (0 : ℝ) T₁,
       Summable (fun i => φ i s * eigenBilinScalar (I := I) g₀ x v w i) := by
     intro s hs
@@ -3848,42 +3846,15 @@ private theorem metricPerturbationPathily_flowDeriv_of_repr
       ‖φ' i s * eigenBilinScalar (I := I) g₀ x v w i‖ ≤ u_bd i := by
     intro i s hs
     have hs_icc : s ∈ Set.Icc (0 : ℝ) d₂F := ⟨hs.1, le_trans hs.2 hT₁_le_d2F⟩
-    have hCK_nn : 0 ≤ C * K := mul_nonneg hC_pos.le hK_nn
-    have hwasW_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + (sW : ℝ)) :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i _
-    have hwneg_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)) :=
-      tensorSobolevWeight_nonneg (I := I) (M := M) i _
-    have hsqrt_split : Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ)) =
-        Real.sqrt (tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + (sW : ℝ))) *
-          Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) := by
-      rw [← Real.sqrt_mul hwasW_nn]
-      congr 1
-      unfold tensorSobolevWeight
-      rw [← Real.rpow_add (lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i))]
-      congr 1; ring
     have hbd1 : tensorSobolevWeight (I := I) (M := M) i ((m : ℝ) + (sW : ℝ)) *
         (φ' i s) ^ 2 ≤ Bφ' i := by
       have h := hBφ'_le i s hs_icc
       rwa [iteratedDeriv_one, show deriv (φ i) s = φ' i s from (hφ_deriv i s).deriv] at h
-    rw [Real.norm_eq_abs, abs_mul]
-    calc |φ' i s| * |eigenBilinScalar (I := I) g₀ x v w i|
-        ≤ |φ' i s| * ((C * K) * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (m : ℝ))) :=
-          mul_le_mul_of_nonneg_left (hψ_bd i) (abs_nonneg _)
-      _ = (C * K) * ((|φ' i s| * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i
-            ((m : ℝ) + (sW : ℝ)))) *
-            Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)))) := by
-          rw [hsqrt_split]; ring
-      _ ≤ (C * K) * ((1 / 2) * ((|φ' i s| * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i
-            ((m : ℝ) + (sW : ℝ)))) ^ 2 +
-            (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ)))) ^ 2)) := by
-          refine mul_le_mul_of_nonneg_left ?_ hCK_nn
-          nlinarith [sq_nonneg (|φ' i s| * Real.sqrt (tensorSobolevWeight (I := I) (M := M) i
-              ((m : ℝ) + (sW : ℝ))) -
-            Real.sqrt (tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))))]
-      _ = (1 / 2 : ℝ) * ((C * K) * (tensorSobolevWeight (I := I) (M := M) i
+    calc ‖φ' i s * eigenBilinScalar (I := I) g₀ x v w i‖
+        ≤ (1 / 2 : ℝ) * ((C * K) * (tensorSobolevWeight (I := I) (M := M) i
             ((m : ℝ) + (sW : ℝ)) * (φ' i s) ^ 2)) +
-            (1 / 2 : ℝ) * ((C * K) * tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) := by
-          rw [mul_pow, Real.sq_sqrt hwasW_nn, Real.sq_sqrt hwneg_nn, sq_abs]; ring
+            (1 / 2 : ℝ) * ((C * K) * tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) :=
+          hterm_bd (φ' i s) i
       _ ≤ (1 / 2 : ℝ) * ((C * K) * Bφ' i) +
             (1 / 2 : ℝ) * ((C * K) * tensorSobolevWeight (I := I) (M := M) i (-(sW : ℝ))) := by
           refine add_le_add (mul_le_mul_of_nonneg_left ?_ (by norm_num)) (le_refl _)

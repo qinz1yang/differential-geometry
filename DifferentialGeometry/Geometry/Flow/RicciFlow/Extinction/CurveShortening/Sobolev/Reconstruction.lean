@@ -48,40 +48,26 @@ private theorem continuousOn_scalar_jet_slice
   hjets.comp (continuous_const.prodMk continuous_id).continuousOn
     (fun _ hq => ⟨hp, hq⟩)
 
-private theorem reference_ambient_mixed_full_jets
-    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+private theorem ambient_mixed_full_jets_of_chart_equation
     {P : Type*} [TopologicalSpace P] {S : Set P} {N : ℕ} {T : ℝ}
-    (hT : 0 < T) {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g) (σ : P → ℝ) (hσ : ContinuousOn σ S)
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (initial : P → SmoothImmersion (I := I) (M := M))
-    (u : P → timeH1 (CircleHsPi g₀ (Fin N) ((1 : ℕ) : ℝ)) T)
-    {r : EuclideanSpace ℝ (Fin N) → M}
-    {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin N))}
-    (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) I ∞ r U) (β : U) :
-    let f := fun p => fixedAmbientSobolev e g₀ (initial p)
-    let B := circleHsPiInclusion g₀ (Fin N)
-      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)
-    let L := circleHsPiInclusion g₀ (Fin N)
-      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))
-    let d : P → CurveMap (EuclideanSpace ℝ (Fin N)) := fun p z t => WithLp.toLp 2
-      (scalarH1PiToContinuous g₀ (B (f p) + L ((u p).toFun t)) z)
-    let G : P → ℝ → ℝ → EuclideanSpace ℝ (Fin N) := fun p t x => (d p).lift x t
-    let gambient := fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth hr
-    (∀ p ∈ S, ∀ t ∈ Icc 0 T, ContDiff ℝ ∞ (G p t)) →
-    (∀ j : ℕ, ContinuousOn
+    (hT : 0 < T) {D : RealTimeInterval}
+    {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin N)) X]
+    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ X] [T2Space X]
+    (gambient : ℝ → SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) X)
+    (hgambient : MetricFamilySmoothOn D gambient) (β : X)
+    (σ : P → ℝ) (hσ : ContinuousOn σ S)
+    (G : P → ℝ → ℝ → EuclideanSpace ℝ (Fin N))
+    (hspace : ∀ p ∈ S, ∀ t ∈ Icc 0 T, ContDiff ℝ ∞ (G p t))
+    (hjets : ∀ j : ℕ, ContinuousOn
       (fun q : P × ℝ × ℝ => iteratedDeriv j (G q.1 q.2.1) q.2.2)
-      (S ×ˢ Icc 0 T ×ˢ univ)) →
-    (∀ p ∈ S, ∀ t ∈ Icc 0 T, ∀ x : ℝ,
+      (S ×ˢ Icc 0 T ×ˢ univ))
+    (hjet : ∀ p ∈ S, ∀ t ∈ Icc 0 T, ∀ x : ℝ,
       (σ p + t, G p t x, deriv (G p t) x) ∈
-        curveShorteningChartFirstJetDomain D gambient β) →
-    (∀ p ∈ S, ∀ t ∈ Ioo 0 T, ∀ x : ℝ,
+        curveShorteningChartFirstJetDomain D gambient β)
+    (hpde : ∀ p ∈ S, ∀ t ∈ Ioo 0 T, ∀ x : ℝ,
       HasDerivAt (fun s => G p s x)
         (curveShorteningParametricChartRhs gambient β
-          (σ p + t, G p t x, deriv (G p t) x, deriv (deriv (G p t)) x)) t) →
+          (σ p + t, G p t x, deriv (G p t) x, deriv (deriv (G p t)) x)) t) :
     (∀ p ∈ S, ContDiffOn ℝ ∞ (Function.uncurry (G p)) (Icc 0 T ×ˢ univ)) ∧
       (∀ k j : ℕ, ContinuousOn
         (fun q : P × ℝ × ℝ => iteratedDerivWithin k
@@ -91,9 +77,6 @@ private theorem reference_ambient_mixed_full_jets
         (fun q : P × ℝ × ℝ => iteratedFDerivWithin ℝ n
           (Function.uncurry (G q.1)) (Icc 0 T ×ˢ univ) q.2)
         (S ×ˢ Icc 0 T ×ˢ univ) := by
-  intro f B L d G gambient hspace hjets hjet hpde
-  have hgambient : MetricFamilySmoothOn D gambient :=
-    metricFamilySmoothOn_retractionMetric g hg e.smooth hr
   let first : (ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N))) →
       ℝ × EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) :=
     fun q => (q.1, q.2.2 0, q.2.2 1)
@@ -103,8 +86,14 @@ private theorem reference_ambient_mixed_full_jets
   let Φ : (ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N))) →
       EuclideanSpace ℝ (Fin N) := fun q =>
     curveShorteningParametricChartRhs gambient β (q.1, q.2.2 0, q.2.2 1, q.2.2 2)
-  have hfirst : ContDiff ℝ ∞ first := by fun_prop
-  have hsecond : ContDiff ℝ ∞ second := by fun_prop
+  have hprojection : ContDiff ℝ ∞
+      (fun q : ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N)) => q.2.2) :=
+    contDiff_snd.comp contDiff_snd
+  have hfirst : ContDiff ℝ ∞ first :=
+    contDiff_fst.prodMk (((contDiff_apply ℝ _ 0).comp hprojection).prodMk
+      ((contDiff_apply ℝ _ 1).comp hprojection))
+  have hsecond : ContDiff ℝ ∞ second :=
+    (contDiff_apply ℝ _ 2).comp hprojection
   have hΩ : IsOpen Ω :=
     (isOpen_curveShorteningChartFirstJetDomain hgambient β).preimage hfirst.continuous
   have hΦ : ContDiffOn ℝ ∞ Φ Ω :=
@@ -150,6 +139,54 @@ private theorem reference_ambient_mixed_full_jets
   apply Analysis.continuousOn_iteratedFDerivWithin_of_mixed_derivatives
     (uniqueDiffOn_Icc hT) ?_ isOpen_univ hG hmixed n
   rw [interior_Icc, closure_Ioo hT.ne]
+
+private theorem reference_ambient_mixed_full_jets
+    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {P : Type*} [TopologicalSpace P] {S : Set P} {N : ℕ} {T : ℝ}
+    (hT : 0 < T) {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
+    (hg : MetricFamilySmoothOn D g) (σ : P → ℝ) (hσ : ContinuousOn σ S)
+    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
+    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (initial : P → SmoothImmersion (I := I) (M := M))
+    (u : P → timeH1 (CircleHsPi g₀ (Fin N) ((1 : ℕ) : ℝ)) T)
+    {r : EuclideanSpace ℝ (Fin N) → M}
+    {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin N))}
+    (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) I ∞ r U) (β : U) :
+    let f := fun p => fixedAmbientSobolev e g₀ (initial p)
+    let B := circleHsPiInclusion g₀ (Fin N)
+      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)
+    let L := circleHsPiInclusion g₀ (Fin N)
+      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))
+    let d : P → CurveMap (EuclideanSpace ℝ (Fin N)) := fun p z t => WithLp.toLp 2
+      (scalarH1PiToContinuous g₀ (B (f p) + L ((u p).toFun t)) z)
+    let G : P → ℝ → ℝ → EuclideanSpace ℝ (Fin N) := fun p t x => (d p).lift x t
+    let gambient := fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth hr
+    (∀ p ∈ S, ∀ t ∈ Icc 0 T, ContDiff ℝ ∞ (G p t)) →
+    (∀ j : ℕ, ContinuousOn
+      (fun q : P × ℝ × ℝ => iteratedDeriv j (G q.1 q.2.1) q.2.2)
+      (S ×ˢ Icc 0 T ×ˢ univ)) →
+    (∀ p ∈ S, ∀ t ∈ Icc 0 T, ∀ x : ℝ,
+      (σ p + t, G p t x, deriv (G p t) x) ∈
+        curveShorteningChartFirstJetDomain D gambient β) →
+    (∀ p ∈ S, ∀ t ∈ Ioo 0 T, ∀ x : ℝ,
+      HasDerivAt (fun s => G p s x)
+        (curveShorteningParametricChartRhs gambient β
+          (σ p + t, G p t x, deriv (G p t) x, deriv (deriv (G p t)) x)) t) →
+    (∀ p ∈ S, ContDiffOn ℝ ∞ (Function.uncurry (G p)) (Icc 0 T ×ˢ univ)) ∧
+      (∀ k j : ℕ, ContinuousOn
+        (fun q : P × ℝ × ℝ => iteratedDerivWithin k
+          (fun t => iteratedDeriv j (G q.1 t) q.2.2) (Icc 0 T) q.2.1)
+        (S ×ˢ Icc 0 T ×ˢ univ)) ∧
+      ∀ n : ℕ, ContinuousOn
+        (fun q : P × ℝ × ℝ => iteratedFDerivWithin ℝ n
+          (Function.uncurry (G q.1)) (Icc 0 T ×ˢ univ) q.2)
+        (S ×ˢ Icc 0 T ×ˢ univ) := by
+  intro f B L d G gambient hspace hjets hjet hpde
+  exact ambient_mixed_full_jets_of_chart_equation hT gambient
+    (metricFamilySmoothOn_retractionMetric g hg e.smooth hr) β σ hσ G
+    hspace hjets hjet hpde
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 

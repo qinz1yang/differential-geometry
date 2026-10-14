@@ -911,6 +911,36 @@ private lemma curriedSection_castLift_succ_eq_rawLiftFun_comp
     simp only [Fin.cons_succ]
   rw [hform]
 
+private lemma fin_update_succ_eq_cons {α : Type*} {r : ℕ}
+    (f : Fin (r + 1) → α) (j : Fin r) (a : α) :
+    Function.update f j.succ a =
+      Fin.cons (f 0) (Function.update (fun k : Fin r => f k.succ) j a) := by
+  funext i
+  refine Fin.cases ?_ (fun k => ?_) i
+  · rw [Fin.cons_zero, Function.update_of_ne (Fin.succ_ne_zero j).symm]
+  · rw [Fin.cons_succ]
+    by_cases hkj : k = j
+    · subst k
+      rw [Function.update_self, Function.update_self]
+    · rw [Function.update_of_ne (fun hcontra => hkj (Fin.succ_injective r hcontra)),
+        Function.update_of_ne hkj]
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
+    [BoundarylessManifold I M] in
+private lemma toModel_prependMetricCLM_separableFormAt
+    (g : SmoothRiemannianMetric I M) (r : ℕ)
+    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (f : Fin r → E) :
+    Tensor0SSpace.toModel
+        (prependMetricCLM (I := I) (M := M) g r X x
+          (Tensor0SSpace.ofModel (TensorMetric.separableFormAt (I := I) (M := M) g x r f))) =
+      TensorMetric.separableFormAt (I := I) (M := M) g x (r + 1)
+        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x)) f) := by
+  refine ContinuousMultilinearMap.ext (fun u => ?_)
+  rw [toModel_prependMetricCLM, Tensor0SSpace.toModel_ofModel,
+    separableFormAt_succ_cons_apply, Fin.cons_zero,
+    TensorMetric.modelInnerAt_apply, ContinuousLinearEquiv.symm_apply_apply]
+  simp only [Fin.cons_succ]
+
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I M) :
@@ -947,16 +977,6 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
       simp
     rw [hcorr0, map_zero, Tensor0SSpace.toModel_zero, zero_apply,
       sub_zero]
-    have hunit : ∀ y : M, metricFormSection (I := I) (M := M) g 0 Y y =
-        Tensor0SSpace.ofModel
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) := by
-      intro y
-      refine Tensor0SSpace.toModel_injective ?_
-      beta_reduce
-      rw [show metricFormSection (I := I) (M := M) g 0 Y y =
-          metricFormFun (I := I) (M := M) g 0 Y y from rfl]
-      rw [toModel_metricFormFun, Tensor0SSpace.toModel_ofModel]
-      exact separableFormAt_zero (I := I) (M := M) g y _
     have hliftEq : rawLiftFun (I := I) (M := M) g 0 s T =
         fun y : M => cast (congrArg (fun n => Tensor0SSpace n I y) (Nat.zero_add s).symm)
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from T y)
@@ -974,7 +994,8 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
       refine ContinuousMultilinearMap.ext (fun u => ?_)
       rw [TensorMetric.lowerAllUpperIndices_apply, ContinuousMultilinearMap.domDomCongr_apply,
         separableFormAt_zero]
-      congr 1
+      apply congrArg (TensorRSSpace.toModel (T y)
+        (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))
       funext j
       congr 1
       exact (Fin.ext (by simp)).symm
@@ -1017,10 +1038,8 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
           tangentSpaceModelContinuousLinearEquiv (I := I) x (Y k x)) =
         Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y 0 x))
           (fun k : Fin r ↦ tangentSpaceModelContinuousLinearEquiv (I := I) x (Y k.succ x)) := by
-      funext k
-      refine Fin.cases ?_ (fun j => ?_) k
-      · rw [Fin.cons_zero]
-      · rw [Fin.cons_succ]
+      exact (Fin.cons_self_tail
+        (fun k : Fin (r + 1) => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y k x))).symm
     have htuple : (fun i : Fin ((r + s) + 1) =>
           (Fin.append (fun k : Fin (r + 1) ↦
             tangentSpaceModelContinuousLinearEquiv (I := I) x (Y k x)) m) ((finCongr h) i)) =
@@ -1069,15 +1088,18 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
       change (show Tensor0SSpace (r + 1) I y →L[ℝ] Tensor0SSpace s I y from T y)
           (prependMetricCLM (I := I) (M := M) g r (Y 0) y
             (metricFormSection (I := I) (M := M) g r (fun k : Fin r => Y k.succ) y)) = _
-      congr 1
+      apply congrArg (show Tensor0SSpace (r + 1) I y →L[ℝ] Tensor0SSpace s I y from T y)
       refine Tensor0SSpace.toModel_injective ?_
-      refine ContinuousMultilinearMap.ext (fun u => ?_)
       beta_reduce
-      rw [toModel_prependMetricCLM, toModel_metricFormSection]
-      rw [show metricFormSection (I := I) (M := M) g (r + 1) Y y =
-          metricFormFun (I := I) (M := M) g (r + 1) Y y from rfl, toModel_metricFormFun,
-        separableFormAt_succ_cons_apply]
-      rw [TensorMetric.modelInnerAt_apply, ContinuousLinearEquiv.symm_apply_apply]
+      change Tensor0SSpace.toModel
+        (prependMetricCLM (I := I) (M := M) g r (Y 0) y
+          (Tensor0SSpace.ofModel
+            (TensorMetric.separableFormAt (I := I) (M := M) g y r
+              (fun k : Fin r => tangentSpaceModelContinuousLinearEquiv (I := I) y (Y k.succ y))))) = _
+      rw [toModel_prependMetricCLM_separableFormAt, toModel_metricFormSection]
+      apply congrArg (TensorMetric.separableFormAt (I := I) (M := M) g y (r + 1))
+      exact Fin.cons_self_tail
+        (fun k : Fin (r + 1) => tangentSpaceModelContinuousLinearEquiv (I := I) y (Y k y))
     rw [hpartialEq]
     rw [sub_sub]
     congr 1
@@ -1161,20 +1183,12 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
             (Function.update (fun l : Fin (r + 1) ↦
               tangentSpaceModelContinuousLinearEquiv (I := I) x (Y l x)) j.succ
                 (nablaY j.succ))) m = _
-      congr 2
-      refine ContinuousMultilinearMap.ext (fun u => ?_)
-      rw [toModel_prependMetricCLM, Tensor0SSpace.toModel_ofModel,
-        separableFormAt_succ_cons_apply, TensorMetric.separableFormAt_apply,
-        TensorMetric.separableFormAt_apply]
-      rw [Function.update_of_ne (Fin.succ_ne_zero j).symm]
-      rw [TensorMetric.modelInnerAt_apply, ContinuousLinearEquiv.symm_apply_apply]
-      refine congrArg (g.inner x (Y 0 x)
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (u 0)) * ·) ?_
-      refine Finset.prod_congr rfl (fun i _ => ?_)
-      rw [Function.update_apply, Function.update_apply]
-      by_cases hij : i = j
-      · subst hij; simp
-      · rw [ite_eq_right hij, ite_eq_right (fun hcontra => hij (Fin.succ_injective r hcontra))]
+      rw [toModel_prependMetricCLM_separableFormAt]
+      apply congrArg (fun D : Tensor0SModel (r + 1) ℝ E => TensorRSSpace.toModel (T x) D m)
+      apply congrArg (TensorMetric.separableFormAt (I := I) (M := M) g x (r + 1))
+      exact fin_update_succ_eq_cons
+        (fun k : Fin (r + 1) => tangentSpaceModelContinuousLinearEquiv (I := I) x (Y k x)) j
+        (nablaY j.succ)
     have hIHcorr : Tensor0SSpace.toModel
           ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from T' x)
             (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)

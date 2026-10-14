@@ -572,7 +572,7 @@ theorem nonempty_boundaryEarlyChoicesX_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ 
   have ecap : E.cap = P.cap := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.cap) hEP
   have eT : E.T = P.T := congrArg (fun q : BoundaryEarlyParams_BSTD1 => q.T) hEP
   have hΔ := P.Δ_gt6
-  have hΔ0 : 0 < P.Δ := by linarith
+  have hΔ0 : 0 < P.Δ := by linarith only [hΔ]
   have hC1 := egpGraphConst_pos_KC4
   have hC2 := sgpGraphBound_pos_GAF8
   have hC0 : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
@@ -609,24 +609,24 @@ theorem nonempty_boundaryEarlyChoicesX_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ 
   have hμΔ1 : P.μ * P.Δ ≤ 1 / 100000 := by
     have h := mul_le_mul_of_nonneg_right (hμ.trans (min_le_left _ _)) hΔ0.le
     have e : 1 / (100000 * P.Δ) * P.Δ = 1 / 100000 := by field_simp
-    linarith
+    simpa only [e] using h
   have hμΔ2 : P.μ * P.Δ ≤ χ.θt / 100 := by
     have h := mul_le_mul_of_nonneg_right
       (hμ.trans ((min_le_right _ _).trans (min_le_left _ _))) hΔ0.le
     have e : χ.θt / (100 * P.Δ) * P.Δ = χ.θt / 100 := by field_simp
-    linarith
+    simpa only [e] using h
   have hμΔ3 : P.μ * P.Δ ≤ χ.eg 1 / (20 * egpGraphConst) / 200 := by
     have h := mul_le_mul_of_nonneg_right
       (hμ.trans ((min_le_right _ _).trans (min_le_right _ _))) hΔ0.le
     have e : χ.eg 1 / (20 * egpGraphConst) / (200 * P.Δ) * P.Δ =
         χ.eg 1 / (20 * egpGraphConst) / 200 := by field_simp
-    linarith
+    simpa only [e] using h
   have hgraph : ∀ (C e x : ℝ), 0 < C → 0 < e → x ≤ e / (2000 * C * P.Δ) →
       1000 * C * P.Δ * x < e := by
     intro C e x hC he hx
     have h := mul_le_mul_of_nonneg_left hx (by positivity : (0 : ℝ) ≤ 1000 * C * P.Δ)
     have e' : 1000 * C * P.Δ * (e / (2000 * C * P.Δ)) = e / 2 := by field_simp; ring
-    linarith
+    linarith only [h, e', he]
   have hζΔ : P.ζ ≤ 1 / (1000 * (1000000 * P.Δ)) :=
     hζ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
   have hϑmin : min (min (1 / 200 : ℝ) χ.ϑ₀) (min (min (1 / 200 : ℝ) χ.ϑ₀)
@@ -638,19 +638,19 @@ theorem nonempty_boundaryEarlyChoicesX_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ 
             γ_le_γ₀ := by rw [eγ]; exact hγ
             γc_le_γ₀ := by rw [eγc]; exact hγc
             βc_le_ηc := by rw [eβc]; exact hβc
-            β₂_lt6 := by rw [eβ₂]; linarith [P.β₂_le7]
-            three_β₂_le_σ := by rw [eβ₂]; linarith [hβ₂.trans (min_le_left _ _)]
+            β₂_lt6 := by rw [eβ₂]; linarith only [P.β₂_le7]
+            three_β₂_le_σ := by rw [eβ₂]; linarith only [hβ₂.trans (min_le_left _ _)]
             β₂_le_η₂ := by rw [eβ₂]; exact hβ₂.trans (min_le_right _ _)
             σc_le_milli := by rw [eσc]; exact hσc.trans (min_le_left _ _)
             σc_le_θt := by rw [eσc]; exact hσc.trans ((min_le_right _ _).trans (min_le_left _ _))
             σc_le_eg := by
               rw [eσc]; exact hσc.trans ((min_le_right _ _).trans (min_le_right _ _))
-            μΔ_lt := by rw [eμ, eΔ]; linarith
+            μΔ_lt := by rw [eμ, eΔ]; exact hμΔ1.trans_lt (by norm_num)
             μΔ_le_θt := by rw [eμ, eΔ]; exact hμΔ2
             μΔ_lt_eg := by
               rw [eμ, eΔ]
               have : 0 < χ.eg 1 / (20 * egpGraphConst) := by positivity
-              linarith
+              linarith only [hμΔ3, this]
             Λ_lt_eg₀ := by
               rw [eΔ, eΛ]; exact hgraph _ _ _ hC0 he0 (hΛ.trans (min_le_left _ _))
             Λ_lt_eg₁ := by
@@ -661,7 +661,7 @@ theorem nonempty_boundaryEarlyChoicesX_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ 
               exact hgraph _ _ _ hC2 he2 (hΛ.trans ((min_le_right _ _).trans (min_le_right _ _)))
             b_le_η := by rw [eb, eΔ]; exact hb.trans (min_le_left _ _)
             three_b_le_σ := by
-              rw [eb, eΔ]; linarith [hb.trans ((min_le_right _ _).trans (min_le_left _ _))]
+              rw [eb, eΔ]; linarith only [hb.trans ((min_le_right _ _).trans (min_le_left _ _))]
             b_le_η₁ := by
               rw [eb, eβ₂, eΔ]
               exact hb.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
@@ -677,17 +677,17 @@ theorem nonempty_boundaryEarlyChoicesX_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ 
               have : 0 < χ.θs P.β₂ P.Δ ^ 2 := by positivity
               have e : χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6) = χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 / 2 := by ring
               have : 0 < χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 := by positivity
-              linarith
+              linarith only [h, e, this]
             vs_le_θt := by rw [evs]; exact hvs.trans (min_le_left _ _)
             vs_lt_eg := by
               rw [evs]
               have h := hvs.trans ((min_le_right _ _).trans (min_le_left _ _))
               have : 0 < χ.eg 1 / (20 * egpGraphConst) := by positivity
-              linarith
+              linarith only [h, this]
             vs_lt_θs := by
               rw [evs, eβ₂, eΔ]
               have h := hvs.trans ((min_le_right _ _).trans (min_le_right _ _))
-              linarith
+              linarith only [h, hθs]
             three_ν_le_β₃ := by rw [eβ, P.β_three]; exact χ.three_ν_le
             β₁_le_η₁ := by rw [eβ, eβ₂, eΔ]; exact hβ₁.trans (min_le_left _ _)
             β₁_le_η₀₁ := by
@@ -703,7 +703,7 @@ theorem nonempty_boundaryEarlyChoicesX_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ 
                 (min_le_right _ _)))
               have : 0 < χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 := by positivity
               have e : χ.θs P.β₂ P.Δ ^ 2 / (2 * 10 ^ 6) = χ.θs P.β₂ P.Δ ^ 2 / 10 ^ 6 / 2 := by ring
-              linarith
+              linarith only [h, e, this]
             cap_le_θt := by rw [ecap]; exact hcap.trans (min_le_left _ _)
             cap_le_eg := by
               rw [ecap, eΔ]; exact hcap.trans ((min_le_right _ _).trans (min_le_left _ _))

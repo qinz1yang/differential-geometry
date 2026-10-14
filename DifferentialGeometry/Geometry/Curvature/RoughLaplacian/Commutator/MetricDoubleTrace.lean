@@ -23,6 +23,26 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.TensorMultilinear
 
+private lemma exists_bilinear_scalarization
+    {U W : Type*} [AddCommGroup U] [Module ℝ U] [TopologicalSpace U]
+    [IsTopologicalAddGroup U] [ContinuousSMul ℝ U] [T2Space U] [FiniteDimensional ℝ U]
+    [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]
+    [IsTopologicalAddGroup W] [ContinuousSMul ℝ W]
+    (P : U →L[ℝ] U →L[ℝ] W) (q : W →ₗ[ℝ] ℝ) :
+    ∃ Hb : U →L[ℝ] U →L[ℝ] ℝ, ∀ u w, Hb u w = q (P u w) := by
+  let Hb : U →L[ℝ] U →L[ℝ] ℝ :=
+    LinearMap.toContinuousLinearMap
+      { toFun := fun u => LinearMap.toContinuousLinearMap (q.comp (P u).toLinearMap)
+        map_add' := fun u u' => by
+          refine ContinuousLinearMap.ext (fun w => ?_)
+          change q (P (u + u') w) = q (P u w) + q (P u' w)
+          rw [map_add P, add_apply, map_add q]
+        map_smul' := fun c u => by
+          refine ContinuousLinearMap.ext (fun w => ?_)
+          change q (P (c • u) w) = c • q (P u w)
+          rw [map_smul P, smul_apply, map_smul q] }
+  exact ⟨Hb, fun _ _ => rfl⟩
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -161,79 +181,31 @@ private theorem metricDoubleTraceFibFixedFrame_frame_independent (g : SmoothRiem
   refine ContinuousLinearMap.ext (fun V => ?_)
   apply tensorRS_eq_of_eval_eq (I := I) (M := M)
   intro D m
-  have hexpand : ∀ F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b,
-      Tensor0SSpace.eval
-          ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-            metricDoubleTraceFibFixedFrame (I := I) (M := M) r t F y V) D) m =
-        ∑ i : Fin (Module.finrank ℝ E),
-          Tensor0SSpace.eval
-            ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-              curryLastTwoTensorSlots (I := I) (M := M) r t y V (F i y) (F i y)) D) m := by
-    intro F
-    rw [show (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-          metricDoubleTraceFibFixedFrame (I := I) (M := M) r t F y V) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-            curryLastTwoTensorSlots (I := I) (M := M) r t y V (F i y) (F i y)) from
-      metricDoubleTraceFibFixedFrame_apply (I := I) (M := M) r t F y V]
-    rw [sum_apply, Tensor0SSpace.eval_sum]
-  rw [hexpand B, hexpand C]
   have : T2Space (TangentSpace I y) := tangentSpaceT2 (I := I) (M := M)
   have : FiniteDimensional ℝ (TangentSpace I y) :=
     tangentSpaceFiniteDimensional (I := I) (M := M)
-  set Hb : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun u =>
-          LinearMap.toContinuousLinearMap
-            { toFun := fun w => Tensor0SSpace.eval
-                ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-                  curryLastTwoTensorSlots (I := I) (M := M) r t y V u w) D) m
-              map_add' := fun w w' => by
-                rw [map_add (curryLastTwoTensorSlots (I := I) (M := M) r t y V u),
-                  add_apply,
-                  Tensor0SSpace.eval_add]
-              map_smul' := fun c w => by
-                rw [map_smul (curryLastTwoTensorSlots (I := I) (M := M) r t y V u),
-                  smul_apply, Tensor0SSpace.eval_smul]; rfl }
-        map_add' := fun u u' => by
-          refine ContinuousLinearMap.ext (fun w => ?_)
-          change Tensor0SSpace.eval
-              ((curryLastTwoTensorSlots (I := I) (M := M) r t y V (u + u') w) D) m =
-            Tensor0SSpace.eval ((curryLastTwoTensorSlots (I := I) (M := M) r t y V u w) D) m +
-              Tensor0SSpace.eval ((curryLastTwoTensorSlots (I := I) (M := M) r t y V u' w) D) m
-          rw [map_add (curryLastTwoTensorSlots (I := I) (M := M) r t y V),
-            add_apply,
-            add_apply, Tensor0SSpace.eval_add]
-        map_smul' := fun c u => by
-          refine ContinuousLinearMap.ext (fun w => ?_)
-          change Tensor0SSpace.eval
-              ((curryLastTwoTensorSlots (I := I) (M := M) r t y V (c • u) w) D) m =
-            c • Tensor0SSpace.eval ((curryLastTwoTensorSlots (I := I) (M := M) r t y V u w) D) m
-          rw [map_smul (curryLastTwoTensorSlots (I := I) (M := M) r t y V),
-            smul_apply,
-            smul_apply, Tensor0SSpace.eval_smul] }
-    with hHb_def
-  have hHb_apply : ∀ u w : TangentSpace I y,
-      Hb u w = Tensor0SSpace.eval
-        ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-          curryLastTwoTensorSlots (I := I) (M := M) r t y V u w) D) m := by
-    intro u w
-    rw [hHb_def, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-      LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
-  rw [show (∑ i : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.eval
-          ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-            curryLastTwoTensorSlots (I := I) (M := M) r t y V (B i y) (B i y)) D) m) =
-      ∑ i : Fin (Module.finrank ℝ E), Hb (B i y) (B i y) from
-    Finset.sum_congr rfl (fun i _ => (hHb_apply (B i y) (B i y)).symm)]
-  rw [show (∑ i : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.eval
-          ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from
-            curryLastTwoTensorSlots (I := I) (M := M) r t y V (C i y) (C i y)) D) m) =
-      ∑ i : Fin (Module.finrank ℝ E), Hb (C i y) (C i y) from
-    Finset.sum_congr rfl (fun i _ => (hHb_apply (C i y) (C i y)).symm)]
-  rw [orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => B i y) hB_orth,
-    orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => C i y) hC_orth]
+  let P : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] TensorRSSpace r t I y :=
+    curryLastTwoTensorSlots (I := I) (M := M) r t y V
+  let evalAt : TensorRSSpace r t I y →ₗ[ℝ] ℝ :=
+    { toFun := fun T => Tensor0SSpace.eval
+        ((show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace t I y from T) D) m
+      map_add' := fun T T' => by
+        rw [add_apply, Tensor0SSpace.eval_add]
+      map_smul' := fun c T => by
+        rw [smul_apply, Tensor0SSpace.eval_smul]
+        rfl }
+  obtain ⟨Hb, hHb⟩ := exists_bilinear_scalarization P evalAt
+  change evalAt (metricDoubleTraceFibFixedFrame (I := I) (M := M) r t B y V) =
+    evalAt (metricDoubleTraceFibFixedFrame (I := I) (M := M) r t C y V)
+  rw [metricDoubleTraceFibFixedFrame_apply, metricDoubleTraceFibFixedFrame_apply]
+  simp only [map_sum]
+  change (∑ i : Fin (Module.finrank ℝ E), evalAt (P (B i y) (B i y))) =
+    ∑ i : Fin (Module.finrank ℝ E), evalAt (P (C i y) (C i y))
+  simp only [← hHb]
+  exact (orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb
+    (fun i => B i y) hB_orth).trans
+    (orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb
+      (fun i => C i y) hC_orth).symm
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     in

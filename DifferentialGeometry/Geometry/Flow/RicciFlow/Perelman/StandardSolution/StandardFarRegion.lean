@@ -247,6 +247,32 @@ private theorem spatialNeck_cast_map {g : SmoothRiemannianMetric (𝓡 3) E3} {e
   subst h
   rfl
 
+private theorem scaled_pullback_cylinder_derivNorm_le
+    {eps s B : ℝ} (hs0 : 0 ≤ s) (hs : s < 1)
+    (G : SmoothRiemannianMetric IC (S2 × ℝ)) (A : Diffeomorph IC IC (S2 × ℝ) (S2 × ℝ) ∞)
+    (j : ℕ) (z : bufferedCylinder eps)
+    (hbound : metricDerivNorm j G (shrinkingCylinderMetric (E := E3) s)
+      (shrinkingCylinderMetric (E := E3) s) (A z.val) ≤ B) :
+    metricDerivNorm j
+      ((scaleMetric (1 - s)⁻¹ (inv_pos.mpr (sub_pos.mpr hs))
+        (Diffeomorph.pullbackMetricCross G A)).restrictOpen (bufferedCylinder eps))
+      ((scaleMetric (1 - s)⁻¹ (inv_pos.mpr (sub_pos.mpr hs))
+        (Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := E3) s) A)).restrictOpen
+          (bufferedCylinder eps))
+      ((scaleMetric (1 - s)⁻¹ (inv_pos.mpr (sub_pos.mpr hs))
+        (Diffeomorph.pullbackMetricCross (shrinkingCylinderMetric (E := E3) s) A)).restrictOpen
+          (bufferedCylinder eps)) z ≤ B := by
+  rw [metricDerivNorm_restrictOpen,
+    CheegerGromovCompactness.metricDerivNorm_scale_all,
+    CheegerGromovCompactness.metricDerivNorm_pullbackCross]
+  have hw : Real.sqrt ((1 - s)⁻¹⁻¹ ^ j) ≤ 1 := by
+    rw [Real.sqrt_le_one, inv_inv]
+    exact pow_le_one₀ (sub_pos.mpr hs).le (by linarith only [hs0])
+  have h0 : 0 ≤ metricDerivNorm j G (shrinkingCylinderMetric (E := E3) s)
+      (shrinkingCylinderMetric (E := E3) s) (A z.val) := Real.sqrt_nonneg _
+  exact (mul_le_mul_of_nonneg_right hw h0).trans
+    (by simpa only [one_mul] using hbound)
+
 private theorem exists_spatialNeck_of_pullback_close
     {eps s : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (hs0 : 0 ≤ s) (hs : s < 1)
     (g : SmoothRiemannianMetric (𝓡 3) E3) (x : E3)
@@ -264,7 +290,7 @@ private theorem exists_spatialNeck_of_pullback_close
         nk.map z.val = (‖x‖ + c * z.val.2) • pointedInitialRotation x z.val.1 := by
   have h1 : (0 : ℝ) < 1 - s := sub_pos.mpr hs
   have hc : 0 < Real.sqrt (1 - s) := Real.sqrt_pos.mpr h1
-  have hc1 : Real.sqrt (1 - s) ≤ 1 := Real.sqrt_le_one.mpr (by linarith)
+  have hc1 : Real.sqrt (1 - s) ≤ 1 := Real.sqrt_le_one.mpr (by linarith only [hs0])
   have hq : 0 < (1 - s)⁻¹ := inv_pos.mpr h1
   have hi : 0 < eps⁻¹ := inv_pos.mpr heps
   obtain ⟨A, hA⟩ : ∃ A, A = cylinderAxialScale (Real.sqrt (1 - s)) hc.ne' := ⟨_, rfl⟩
@@ -276,16 +302,16 @@ private theorem exists_spatialNeck_of_pullback_close
       A z.val ∈ (univ : Set S2) ×ˢ Icc (-(eps⁻¹ + 1)) (eps⁻¹ + 1) := by
     intro z
     have hz : z.val.2 ∈ Ioo (-eps⁻¹ - 1) (eps⁻¹ + 1) := z.property
+    have hzabs : |z.val.2| ≤ eps⁻¹ + 1 :=
+      abs_le.mpr ⟨by linarith only [hz.1], hz.2.le⟩
+    have hscaled : |Real.sqrt (1 - s) * z.val.2| ≤ eps⁻¹ + 1 := by
+      calc
+        |Real.sqrt (1 - s) * z.val.2| = Real.sqrt (1 - s) * |z.val.2| := by
+          rw [abs_mul, abs_of_pos hc]
+        _ ≤ 1 * |z.val.2| := mul_le_mul_of_nonneg_right hc1 (abs_nonneg _)
+        _ ≤ eps⁻¹ + 1 := by simpa only [one_mul] using hzabs
     rw [hAapp]
-    refine ⟨mem_univ _, ?_, ?_⟩
-    · change -(eps⁻¹ + 1) ≤ Real.sqrt (1 - s) * z.val.2
-      rcases le_or_gt 0 z.val.2 with h | h
-      · nlinarith
-      · nlinarith [hz.1]
-    · change Real.sqrt (1 - s) * z.val.2 ≤ eps⁻¹ + 1
-      rcases le_or_gt 0 z.val.2 with h | h
-      · nlinarith [hz.2]
-      · nlinarith
+    exact ⟨mem_univ _, (abs_le.mp hscaled).1, (abs_le.mp hscaled).2⟩
   have hsrc : ∀ z : bufferedCylinder eps, A z.val ∈ F.source := fun z => hKs (hmem z)
   obtain ⟨Φ, hΦdef⟩ : ∃ Φ : bufferedCylinder eps → E3, Φ = fun z => F (A z.val) := ⟨_, rfl⟩
   have hΦ_apply : ∀ z : bufferedCylinder eps,
@@ -358,7 +384,7 @@ private theorem exists_spatialNeck_of_pullback_close
     have h2 : (2 : ℝ) ≤ eps⁻¹ := by
       rw [inv_eq_one_div]
       apply (le_div_iff₀ heps).mpr
-      linarith
+      linarith only [hsmall]
     exact_mod_cast h2.trans (Nat.le_ceil _)
   have hclose' : metricDerivENormSupOn (controlledCylinder eps) ⌈eps⁻¹⌉₊
       (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric (1 - s)⁻¹ hq g) Φ hΦ hinj)
@@ -368,22 +394,11 @@ private theorem exists_spatialNeck_of_pullback_close
     rw [metricDerivENormSupOn_le_iff]
     intro j hj z _
     apply ENNReal.ofReal_le_ofReal
-    rw [hpull, href, metricDerivNorm_restrictOpen,
-      CheegerGromovCompactness.metricDerivNorm_scale_all,
-      CheegerGromovCompactness.metricDerivNorm_pullbackCross]
-    have hw : Real.sqrt ((1 - s)⁻¹⁻¹ ^ j) ≤ 1 := by
-      rw [Real.sqrt_le_one, inv_inv]
-      exact pow_le_one₀ h1.le (by linarith)
-    have hb := hclose j hj (A z.val) (hmem z)
-    have h0 : 0 ≤ metricDerivNorm j G (shrinkingCylinderMetric (E := E3) s)
-        (shrinkingCylinderMetric (E := E3) s) (A z.val) := Real.sqrt_nonneg _
-    calc Real.sqrt ((1 - s)⁻¹⁻¹ ^ j) * metricDerivNorm j G (shrinkingCylinderMetric s)
-          (shrinkingCylinderMetric s) (A z.val)
-        ≤ 1 * metricDerivNorm j G (shrinkingCylinderMetric s) (shrinkingCylinderMetric s)
-          (A z.val) := mul_le_mul_of_nonneg_right hw h0
-      _ ≤ min (1 / 40000 : ℝ) (eps / 20000) / 2 := by rw [one_mul]; exact hb
+    rw [hpull, href]
+    exact scaled_pullback_cylinder_derivNorm_le hs0 hs G A j z
+      (hclose j hj (A z.val) (hmem z))
   obtain ⟨d, hdmap, _, _⟩ := exists_normalizedDatum_of_cylinder_pullback_close g heps
-    (by linarith) hη₀ hη₀small hη₀eps hq hk Φ hΦ hinj hclose'
+    (by linarith only [hsmall]) hη₀ hη₀small hη₀eps hq hk Φ hΦ hinj hclose'
   obtain ⟨nk, _, hmap⟩ := d.toNormalizedNeck.exists_spatialNeck le_rfl hsmall le_rfl
   have hcenter : Φ (cylinderCenter eps heps) = x := by
     rw [hΦ_apply]

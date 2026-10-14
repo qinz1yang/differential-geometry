@@ -763,6 +763,8 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_local_O3
   let _ : PathConnectedSpace W := instPath
   let _ : PseudoMetricSpace W := instPseudo
   let _ : MetricSpace W := instMetric
+  let _ : IsManifold ThreeModel 1 Pl.M := inferInstance
+  let _ : IsManifold ThreeModel 1 W := inferInstance
   intro qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace c hc hlower hupper
   obtain ⟨B, hB⟩ := hupper
   have hd0 : Tendsto (fun n => dist (xW n : UniformSpace.Completion W) qW) atTop (𝓝 0) :=
@@ -829,6 +831,8 @@ theorem final_slab_punctured_cone_end_exclusion_of_trace_chains_local_O3
       hσlim hloc hW hf Pl F M hcanonical W xW' hR₀ (fun n => (hN' n).1) hQW' hcompactW
       hθ₂ (fun m => htrace (m + N)) (by positivity : (0 : ℝ) ≤ 2 * rhoP)
       (fun m => eventually_atTop.mpr ⟨φ m, fun n hn => hφnear m n hn⟩)
+  let _ : IsManifold ThreeModel 1 P₂.M := inferInstance
+  let _ : IsManifold ThreeModel 1 V := inferInstance
   let _ : PseudoMetricSpace V := (P₂.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp

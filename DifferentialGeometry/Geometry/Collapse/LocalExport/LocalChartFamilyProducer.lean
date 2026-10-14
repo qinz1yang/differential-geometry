@@ -169,9 +169,9 @@ theorem eventually_nonempty_localChartFamily
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  have hΔpos : 0 < Δ := by linarith
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
+  have hΔpos : 0 < Δ := zero_lt_one.trans_le hΔ1
   obtain ⟨βs₀, hβs₀, hslimc⟩ :=
     exists_slimChart_at_centre.{0, 0, u, 0} (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hΔ1 hσs hσs1
   obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
@@ -185,14 +185,15 @@ theorem eventually_nonempty_localChartFamily
   refine ⟨w₀, hw₀, fun w hw hww hwc b hb hbs hbc hbb₁ hsource => ?_⟩
   -- LPA01's `v_*` and `𝒜` for this `w`, fixed BEFORE `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
-    have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith [inv_pos.mpr hΛ]) (n := 3)
-    linarith
+    have h := one_le_pow₀
+      (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
+    linarith only [h]
   have hI : 0 < ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 := by
     refine intervalIntegral.intervalIntegral_pos_of_pos_on
       ((Real.continuous_sinh.pow 2).intervalIntegrable _ _) (fun x hx => ?_) zero_lt_one
     exact pow_pos (Real.sinh_pos_iff.mpr hx.1) 2
   have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
-    div_pos (div_pos hw (by linarith)) (by positivity)
+    div_pos (div_pos hw (zero_lt_one.trans hden)) (mul_pos (by norm_num) hI)
   obtain ⟨βf, hβf, hfib⟩ := exists_slimPacket_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos hv
     (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
   obtain ⟨βm, hβm, hmod⟩ := slimChart_model_embedding_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos
@@ -212,10 +213,17 @@ theorem eventually_nonempty_localChartFamily
   filter_upwards [h T V hT hTΛ hTV X g hmetric α hα hstand,
     eventually_simultaneous_analytic_data hdim g hmetric hα hstand K A hA hder hΛ hw hwc,
     hα.eventually_gt_atTop (4 * (β 1)⁻¹ + 4)] with i hi han hαβ
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, -, -, -, -, hcirc, J, hJfin, hJS, hJdisj, hJcov,
+  run_tac
+    let goal ← Lean.Elab.Tactic.getMainGoal
+    let mut unused : Array Lean.FVarId := #[]
+    for decl in (← goal.getDecl).lctx do
+      if [`h, `hα, `hstand, `hder].contains decl.userName.eraseMacroScopes then
+        unused := unused.push decl.fvarId
+    Lean.Elab.Tactic.replaceMainGoal [← goal.tryClearMany unused]
+  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, _, _, _, _, hcirc, J, hJfin, hJS, hJdisj, hJcov,
     hJmult, Js, Je, hJsfin, hJsS, hJsdisj, hJscov, hJsmult, hJefin, hJeE, hJedisj, hJecovE, hns,
     hJemult, hcollar, hexh, hzero⟩ := hi
-  obtain ⟨-, -, -, hdata⟩ := han
+  obtain ⟨_, _, _, hdata⟩ := han
   refine ⟨ρ, hρpos, hρb, ?_, hzero⟩
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
   -- the circle family (as in `eventually_nonempty_circleFamily`)
@@ -229,9 +237,9 @@ theorem eventually_nonempty_localChartFamily
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ ζc ∧ (∀ x, ζc x ∈ Icc (0 : ℝ) 1) ∧
       (∀ x ∈ ball j (2 * ρ j), ζc x = 1) ∧ tsupport ζc ⊆ ball j (200 * ρ j) := by
     intro j hj
-    obtain ⟨C, mC, c, -, -, -, -, -, Y, mY, a, F, η, hη, hrank, hp0, hlip2, -, h102, h2, -,
-      hbundle, -, ζc, hζ, -, hζ01, hplat8, hne, -, hdom, hball, hphys⟩ := hcirc j (hJS hj)
-    obtain ⟨-, -, hprop, hsurj, hfib', htriv⟩ := hbundle
+    obtain ⟨C, mC, c, _, _, _, _, _, Y, mY, a, F, η, hη, hrank, hp0, hlip2, _, h102, h2, _,
+      hbundle, _, ζc, hζ, _, hζ01, hplat8, hne, _, hdom, hball, hphys⟩ := hcirc j (hJS hj)
+    obtain ⟨_, _, hprop, hsurj, hfib', htriv⟩ := hbundle
     let _ := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     exact ⟨{
       center := j
@@ -270,25 +278,25 @@ theorem eventually_nonempty_localChartFamily
           rintro j ⟨hj, hx⟩
           rw [mem_ofPred_eq, dite_eq_left hj] at hx
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2 hx)⟩
-          linarith [hρpos j]
+          linarith only [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
   -- the slim centres (as in `eventually_simultaneous_slim_packets_with_models_reordered`)
   have hscent : ∀ j ∈ Js,
       Nonempty (SlimCentre (X i) (g i) (hmetric i) ρ hρpos (β 1) Δ σs K j) := by
     intro j hj
-    obtain ⟨-, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
+    obtain ⟨_, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
     have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := fun y y' =>
-      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith)
+      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith only [hdiam])
     have hsecj : ∀ x ∈ ball j ((β 1)⁻¹ * ρ j),
         SectionalBoundedBelowAt (g i) x (-(β 1 / ρ j) ^ 2) := by
       intro x hx
-      have hs := hsecL (β 1)⁻¹ hβinv (by linarith) j x hx
+      have hs := hsecL (β 1)⁻¹ hβinv (by linarith only [hαβ, hβinv]) j x hx
       have he : -(((β 1)⁻¹ * ρ j) ^ 2)⁻¹ = -(β 1 / ρ j) ^ 2 := by
         rw [mul_pow, mul_inv, inv_pow, inv_inv, div_pow, div_eq_mul_inv, ← inv_pow]
       rwa [he] at hs
-    obtain ⟨c, -, -, -, -⟩ :=
+    obtain ⟨c, _, _, _, _⟩ :=
       hslimc (β 1) hβ1 hβ1s (X i) (g i) (hmetric i) (ρ j) (hρpos j) j Z z hD αs hsecj
-    obtain ⟨-, hvol0, hsec0, hder0⟩ := hdata j (ρ j) (hρpos j) (hρb j).2.le
+    obtain ⟨_, hvol0, hsec0, hder0⟩ := hdata j (ρ j) (hρpos j) (hρb j).2.le
     have hconn0 : ConnectedSpace (X i) := connectedSpace_of_aligned_metric (g i) (hmetric i) j
     let hMc : CompleteSpace (X i) := complete_of_compact
     let mR : MetricSpace (X i) := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
@@ -319,7 +327,7 @@ theorem eventually_nonempty_localChartFamily
       exact (ENNReal.ofReal_le_ofReal hvol0).trans ENNReal.ofReal_toReal_le
     have hsec : ∀ y ∈ ball j (β 1)⁻¹, SectionalBoundedBelowAt gR y (-β 1 ^ 2) := by
       intro y hy
-      have hq : (β 1)⁻¹ ≤ α i / 4 := by linarith
+      have hq : (β 1)⁻¹ ≤ α i / 4 := by linarith only [hαβ]
       have hy' : y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ j) (hρpos j)) j
           (α i / 4) := by
         rw [hmeq, hball]
@@ -339,10 +347,10 @@ theorem eventually_nonempty_localChartFamily
       have hy' : y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ j) (hρpos j)) j R := by
         rw [hmeq, hball]
         exact hy
-      have hd := hder0 R hR (by linarith) k hk y hy'
+      have hd := hder0 R hR (by linarith only [hRβ, hαβ, hβinv]) k hk y hy'
       rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
       exact hd
-    obtain ⟨-, hP⟩ := hfib (β 1) hβ1 hβf1 (X i) gR hnR (o i) j hvol hcurv hsec Z z αs hD
+    obtain ⟨_, hP⟩ := hfib (β 1) hβ1 hβf1 (X i) gR hnR (o i) j hvol hcurv hsec Z z αs hD
     have hM := hmod (β 1) hβ1 hβm1 (X i) gR hnR (o i) j hvol hcurv hsec Z z αs hD c
     obtain ⟨P, rfl⟩ := hP c
     obtain ⟨Mod⟩ := hM
@@ -371,13 +379,13 @@ theorem eventually_nonempty_localChartFamily
     have hpA : j ∈ closure
         {y | @isEdgePoint.{u, 0} (X i) ((mX i).rescale (ρ y)⁻¹ (inv_pos.mpr (hρpos y))) y Δ b' s'} :=
       by
-      obtain ⟨-, -, -, -, -, hmem, -⟩ := exists_physical_coarse_border_chart (X := X i)
+      obtain ⟨_, _, _, _, _, hmem, _⟩ := exists_physical_coarse_border_chart (X := X i)
         (Λ := Real.toNNReal Λ) hρlip hρpos hΔ1 hτ hτsmall
         (by rw [Real.coe_toNNReal _ hΛ.le]; exact hΛ44)
         (by rw [Real.coe_toNNReal _ hΛ.le]; exact hend) hb'd hs'd hb'e hs'e hsb' hss' hbs j
         (hJeE j hj)
       exact hmem
-    obtain ⟨-, Y, mY, q, Fp, Qn, hQn, hall⟩ := hF j hj
+    obtain ⟨_, Y, mY, q, Fp, Qn, hQn, hall⟩ := hF j hj
     let hMc : CompleteSpace (X i) := complete_of_compact
     let mR : MetricSpace (X i) := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     let bR := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))

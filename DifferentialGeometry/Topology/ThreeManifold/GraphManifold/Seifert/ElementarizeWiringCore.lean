@@ -167,10 +167,20 @@ theorem nonempty_planarCore_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
     have hb : |lam * s| < 1 := by
       rw [abs_mul, abs_of_pos hlam0]
       have : |s| < 1 := abs_lt.mpr ⟨h1, h2⟩
-      nlinarith [abs_nonneg s]
+      calc lam * |s| < lam * 1 := mul_lt_mul_of_pos_left this hlam0
+        _ = lam := mul_one lam
+        _ ≤ 1 := hlam1
     rw [hbcf _ _ t _ (abs_lt.mp hb).1 (abs_lt.mp hb).2]
-    have := hlev1 q
-    nlinarith [mul_pos hκ hlam0]
+    have hbound : -(D.κ * lam) < D.κ * (lam * s) := by
+      simpa only [mul_neg_one, mul_assoc] using
+        mul_lt_mul_of_pos_left h1 (mul_pos hκ hlam0)
+    calc D.level 0 < D.level 0 + D.κ := lt_add_of_pos_right _ hκ
+      _ < D.level 1 - D.κ * lam := hlamb
+      _ ≤ D.level (pLvl D sp (eP q.1.1) q.1.2) - D.κ * lam :=
+        sub_le_sub_right (hlev1 q) _
+      _ < D.level (pLvl D sp (eP q.1.1) q.1.2) + D.κ * (lam * s) := by
+        simpa only [sub_eq_add_neg, add_comm] using add_lt_add_left hbound
+          (D.level (pLvl D sp (eP q.1.1) q.1.2))
   let cut : Fin nc → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ)
       D.core.Carrier ∞ := fun k =>
     coreCut D (bc (eP (eC k).1.1) (eC k).1.2) lam (hbcs _ _) hlam0 hlam1 (hpos (eC k))
@@ -199,8 +209,8 @@ theorem nonempty_planarCore_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
     have e1 : (⟨a.val, ha⟩ : Fin D.m).castSucc = a := Fin.ext rfl
     have e2 : (⟨a.val, ha⟩ : Fin D.m).succ ≤ b := by rw [Fin.le_def]; simp; omega
     rw [e1] at h1
-    have := D.level_strictMono.monotone e2
-    linarith
+    have hlevels := D.level_strictMono.monotone e2
+    exact h1.trans_le (sub_le_sub_right hlevels _)
   have hshrink : ∀ (q : CIdx D sp eP) (y : B.Carrier), y ∈ (bc (eP q.1.1) q.1.2).target →
       |((bc (eP q.1.1) q.1.2).symm y).2| < lam →
         |D.f y - D.level (pLvl D sp (eP q.1.1) q.1.2)| < D.κ * lam := by
@@ -237,186 +247,138 @@ theorem nonempty_planarCore_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
       have h0 : (eP j).1.val ≠ 0 := fun h => hnb ⟨hl', h⟩
       apply hns (eC.symm ⟨⟨j, l⟩, hl', h0⟩) true
       exact congrArg Subtype.val (Equiv.apply_symm_apply eC ⟨⟨j, l⟩, hl', h0⟩)
-  let P : PlanarDecomposition D.core :=
-    { cutCount := nc
-      cut := cut
-      cut_source := fun k => rfl
-      cut_interior := by
-        intro k y hy
-        have h := abs_sub_lt_of_mem_target (hbcs _ _) hκ (hbcf _ _) hy.1
-        have h1 := hlev1 (eC k)
-        have hne : D.f y.val ≠ D.level 0 := by
-          intro h0
-          rw [h0, abs_lt] at h
-          nlinarith [mul_pos hκ hlam0]
-        exact ((SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint y).mpr
-          fun hb => hne ((D.core_isBoundaryPoint_iff y).mp hb)
-      cut_disjoint := by
-        intro k k' hkk
-        rw [Set.disjoint_left]
-        intro y hy hy'
-        set q := eC k with hq
-        set q' := eC k' with hq'
-        by_cases hL : pLvl D sp (eP q.1.1) q.1.2 = pLvl D sp (eP q'.1.1) q'.1.2
-        · have hp := (bc (eP q.1.1) q.1.2).map_target hy.1
-          have hp' := (bc (eP q'.1.1) q'.1.2).map_target hy'.1
-          rw [hbcs] at hp hp'
-          have hr := (bc (eP q.1.1) q.1.2).right_inv hy.1
-          have hr' := (bc (eP q'.1.1) q'.1.2).right_inv hy'.1
-          have hf' : ∀ t s, -1 < s → s < 1 → D.f (bc (eP q'.1.1) q'.1.2 (t, s)) =
-              D.level (pLvl D sp (eP q.1.1) q.1.2) + D.κ * s := by
-            rw [hL]; exact hbcf _ _
-          obtain ⟨-, h0⟩ := eq_of_bicollar_eq D (hbcf _ _) hf' (hbcc _ _) (hbcc _ _) hp hp'
-            (hr.trans hr'.symm)
-          have hmeet : (range (pGam D sp (eP q.1.1) q.1.2) ∩
-              range (pGam D sp (eP q'.1.1) q'.1.2)).Nonempty :=
-            ⟨_, hzero' _ _ _, by rw [h0]; exact hzero' _ _ _⟩
-          exact hkk (eC.injective (hcut_eq q q' hmeet))
-        · have h1 := hshrink q y.val hy.1 hy.2
-          have h2 := hshrink q' y.val hy'.1 hy'.2
-          rw [abs_lt] at h1 h2
-          rcases lt_or_gt_of_ne hL with h | h
-          · have := hlevgap _ _ h
-            linarith
-          · have := hlevgap _ _ h
-            linarith
-      pieceCount := n
-      piece := fun j => ElementaryBase.planar (pSp D sp (eP j)).k (pSp D sp (eP j)).hk (Q j)
-      inclusion := ι
-      isSmoothEmbedding := hιe
-      covers := by
-        refine Set.eq_univ_of_forall fun y => ?_
-        have hy0 : D.level 0 ≤ D.f y.val := y.2
-        obtain ⟨i, hi⟩ := exists_slab_of_level_zero_le D hy0
-        obtain ⟨c, hc⟩ := exists_pK_of_mem D i hi
-        obtain ⟨j, hj⟩ := eP.surjective ⟨i, c⟩
-        have hyK : y.val ∈ pK D (eP j) := by rw [hj]; exact hc
-        obtain ⟨x, hx⟩ := hιs j y.val hyK
-        exact mem_iUnion.mpr ⟨j, x, Subtype.ext hx⟩
-      cutSide := cutSide
-      cutSide_injective := by
-        have hlevf : ∀ r r' : Σ j : Fin n, Fin (pSp D sp (eP j)).k, r = r' →
-            (pSp D sp (eP r.1)).lev r.2 = (pSp D sp (eP r'.1)).lev r'.2 := by
-          rintro r r' rfl; rfl
-        have hrb : ∀ q : CIdx D sp eP, range (pGam D sp (eP (below q).1) (below q).2) =
-            range (pGam D sp (eP q.1.1) q.1.2) := fun q => range_eq_of_meet D sp (hbelow2 q)
-        rintro ⟨k, b⟩ ⟨k', b'⟩ h
-        simp only [uncurry] at h
-        cases b <;> cases b' <;> simp only [cutSide, Bool.false_eq_true, ↓reduceIte] at h
-        · have hq : eC k = eC k' := by
-            apply hcut_eq
-            rw [← hrb, ← hrb, h]
-            obtain ⟨t⟩ : Nonempty Circle := inferInstance
-            exact ⟨_, mem_range_self t, mem_range_self t⟩
-          rw [eC.injective hq]
-        · have := hlevf _ _ h
-          rw [hbelow1, (eC k').2.1] at this
-          exact absurd this (by decide)
-        · have := hlevf _ _ h
-          rw [hbelow1, (eC k).2.1] at this
-          exact absurd this (by decide)
-        · have hq : eC k = eC k' := Subtype.ext h
-          rw [eC.injective hq]
-      cutSide_collar := by
-        intro k b
-        have hcutval : ∀ (t : Circle) (s : ℝ), -1 < s → s < 1 →
-            (cut k (t, s)).val = bc (eP (eC k).1.1) (eC k).1.2 (t, lam * s) := fun t s h1 h2 =>
-          coreCutFun_val D _ lam (hpos (eC k) t s h1 h2).le
-        cases b
-        · obtain ⟨σ, hσ⟩ := hιc (below (eC k)).1 (below (eC k)).2
-          refine ⟨σ, fun t s hs hs1 => ?_⟩
-          have hl : (pSp D sp (eP (below (eC k)).1)).lev (below (eC k)).2 = true := hbelow1 (eC k)
-          have hab : above (below (eC k)).1 (below (eC k)).2 hl = eC k := by
-            apply hcut_eq
-            rw [range_eq_of_meet D sp (habove _ _ hl), range_eq_of_meet D sp (hbelow2 (eC k))]
-            obtain ⟨t₀⟩ : Nonempty Circle := inferInstance
-            exact ⟨_, mem_range_self t₀, mem_range_self t₀⟩
-          have hU : U (below (eC k)).1 (below (eC k)).2 = bc (eP (eC k).1.1) (eC k).1.2 := by
-            simp only [U, hl, ↓reduceDIte]
-            rw [hab]
-          have hlam : lam' (below (eC k)).1 (below (eC k)).2 = lam := by simp [lam', hl]
-          have h := hσ t s hs hs1
-          rw [hU, hlam] at h
-          simp only [hl, ↓reduceIte] at h
-          apply Subtype.ext
-          change (ι (below (eC k)).1 ((Q (below (eC k)).1).collar (below (eC k)).2
-            (t, halfPoint s hs))).val = (cut k (σ t, -s)).val
-          rw [h, hcutval (σ t) (-s) (by linarith) (by linarith)]
-          ring_nf
-        · obtain ⟨σ, hσ⟩ := hιc (eC k).1.1 (eC k).1.2
-          refine ⟨σ, fun t s hs hs1 => ?_⟩
-          have hl : (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = false := (eC k).2.1
-          have hl' : ¬ (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = true := by simp [hl]
-          have hb : ¬ ((pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = false ∧
-              (eP (eC k).1.1).1.val = 0) := fun h => (eC k).2.2 h.2
-          have hb' : ¬ (eP (eC k).1.1).1.val = 0 := (eC k).2.2
-          have hU : U (eC k).1.1 (eC k).1.2 = bc (eP (eC k).1.1) (eC k).1.2 := by
-            simp [U, hl, hb']
-          have hlam : lam' (eC k).1.1 (eC k).1.2 = lam := by simp only [lam', hb, ↓reduceIte]
-          have h := hσ t s hs hs1
-          rw [hU, hlam] at h
-          simp only [hl, Bool.false_eq_true, ↓reduceIte, one_mul] at h
-          apply Subtype.ext
-          change (ι (eC k).1.1 ((Q (eC k).1.1).collar (eC k).1.2
-            (t, halfPoint s hs))).val = (cut k (σ t, s)).val
-          rw [h, hcutval (σ t) s (by linarith) hs1]
-      boundary_side := by
-        intro j l hns t
-        have hbot := hbotOf j l hns
-        refine (D.core_isBoundaryPoint_iff _).mpr ?_
-        change D.f (ι j ((Q j).collar l (t, halfZero))).val = D.level 0
-        rw [hιz j l t]
-        exact bottom_level D sp hbot.1 hbot.2 t
-      overlap := by
-        have hcutzero : ∀ (k : Fin nc) (t : Circle),
-            (cut k (t, 0)).val = bc (eP (eC k).1.1) (eC k).1.2 (t, 0) := by
-          intro k t
-          rw [show (cut k (t, 0)).val = bc (eP (eC k).1.1) (eC k).1.2 (t, lam * 0) from
-            coreCutFun_val D _ lam (hpos (eC k) t 0 (by norm_num) (by norm_num)).le, mul_zero]
-        have hlow : ∀ (j' : Fin n) (x' : (Q j').surface.Carrier),
-            D.f (ι j' x').val = D.level (eP j').1.castSucc → (eP j').1.val ≠ 0 →
-              ∃ (k : Fin nc) (t : Circle), ι j' x' = cut k (t, 0) := by
-          intro j' x' hfa h0
-          obtain ⟨l', t', hx'⟩ := hιb j' x' (Or.inl hfa)
-          have hyγ : (ι j' x').val = pGam D sp (eP j') l' t' := by rw [hx', hιz]; rfl
-          have hlev : (pSp D sp (eP j')).lev l' = false :=
-            lev_false_of_level D sp (t := t') (by rw [← hyγ]; exact hfa)
-          obtain ⟨t'', ht''⟩ := hzero (eP j') l' _ ⟨t', hyγ.symm⟩
-          refine ⟨eC.symm ⟨⟨j', l'⟩, hlev, h0⟩, t'', Subtype.ext ?_⟩
-          rw [hcutzero]
-          have he := Equiv.apply_symm_apply eC ⟨⟨j', l'⟩, hlev, h0⟩
-          rw [he]
-          exact ht''.symm
-        intro j j' x x' hjj h
-        have hy' : (ι j x).val = (ι j' x').val := congrArg Subtype.val h
-        have hyK : (ι j x).val ∈ pK D (eP j) := hιK j x
-        have hyK' : (ι j x).val ∈ pK D (eP j') := by rw [hy']; exact hιK j' x'
-        have hfy : D.f (ι j x).val ∈ Icc (D.level (eP j).1.castSucc) (D.level (eP j).1.succ) :=
-          connectedComponentIn_subset (D.f ⁻¹' Icc (D.level (eP j).1.castSucc)
-            (D.level (eP j).1.succ)) _ hyK
-        have hfy' : D.f (ι j x).val ∈ Icc (D.level (eP j').1.castSucc)
-            (D.level (eP j').1.succ) := connectedComponentIn_subset (D.f ⁻¹' Icc
-              (D.level (eP j').1.castSucc) (D.level (eP j').1.succ)) _ hyK'
-        by_cases hii : (eP j).1 = (eP j').1
-        · exact absurd (eP.injective (pIdx_eq_of_pK_meet D ⟨_, hyK, hyK'⟩ hii)) hjj
-        · rcases lt_or_gt_of_ne hii with hlt | hgt
-          · have hle : D.level (eP j).1.succ ≤ D.level (eP j').1.castSucc :=
-              D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hlt)
-            have hfa : D.f (ι j' x').val = D.level (eP j').1.castSucc := by
-              rw [← hy']; linarith [hfy.2, hfy'.1]
-            have h0 : (eP j').1.val ≠ 0 := by
-              have := Fin.lt_def.mp hlt; omega
-            obtain ⟨k, t, hk⟩ := hlow j' x' hfa h0
-            exact ⟨k, t, h.trans hk⟩
-          · have hle : D.level (eP j').1.succ ≤ D.level (eP j).1.castSucc :=
-              D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hgt)
-            have hfa : D.f (ι j x).val = D.level (eP j).1.castSucc := by
-              linarith [hfy.1, hfy'.2]
-            have h0 : (eP j).1.val ≠ 0 := by
-              have := Fin.lt_def.mp hgt; omega
-            exact hlow j x hfa h0 }
+  have hcovers : (⋃ j, range (ι j)) = univ := by
+    refine Set.eq_univ_of_forall fun y => ?_
+    have hy0 : D.level 0 ≤ D.f y.val := y.2
+    obtain ⟨i, hi⟩ := exists_slab_of_level_zero_le D hy0
+    obtain ⟨c, hc⟩ := exists_pK_of_mem D i hi
+    obtain ⟨j, hj⟩ := eP.surjective ⟨i, c⟩
+    have hyK : y.val ∈ pK D (eP j) := by rw [hj]; exact hc
+    obtain ⟨x, hx⟩ := hιs j y.val hyK
+    exact mem_iUnion.mpr ⟨j, x, Subtype.ext hx⟩
+  have hcutSide_injective : Function.Injective (Function.uncurry cutSide) := by
+    have hlevf : ∀ r r' : Σ j : Fin n, Fin (pSp D sp (eP j)).k, r = r' →
+        (pSp D sp (eP r.1)).lev r.2 = (pSp D sp (eP r'.1)).lev r'.2 := by
+      rintro r r' rfl; rfl
+    have hrb : ∀ q : CIdx D sp eP, range (pGam D sp (eP (below q).1) (below q).2) =
+        range (pGam D sp (eP q.1.1) q.1.2) := fun q => range_eq_of_meet D sp (hbelow2 q)
+    rintro ⟨k, b⟩ ⟨k', b'⟩ h
+    simp only [uncurry] at h
+    cases b <;> cases b' <;> simp only [cutSide, Bool.false_eq_true, ↓reduceIte] at h
+    · have hq : eC k = eC k' := by
+        apply hcut_eq
+        rw [← hrb, ← hrb, h]
+        obtain ⟨t⟩ : Nonempty Circle := inferInstance
+        exact ⟨_, mem_range_self t, mem_range_self t⟩
+      rw [eC.injective hq]
+    · have := hlevf _ _ h
+      rw [hbelow1, (eC k').2.1] at this
+      exact absurd this (by decide)
+    · have := hlevf _ _ h
+      rw [hbelow1, (eC k).2.1] at this
+      exact absurd this (by decide)
+    · have hq : eC k = eC k' := Subtype.ext h
+      rw [eC.injective hq]
+  have hcutSide_collar : ∀ (k : Fin nc) (b : Bool),
+      ∃ σ : Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle, ∀ t s (hs : 0 ≤ s), s < 1 →
+        ι (cutSide k b).1 ((Q (cutSide k b).1).collar (cutSide k b).2
+          (t, halfPoint s hs)) = cut k (σ t, if b then s else -s) := by
+    intro k b
+    have hcutval : ∀ (t : Circle) (s : ℝ), -1 < s → s < 1 →
+        (cut k (t, s)).val = bc (eP (eC k).1.1) (eC k).1.2 (t, lam * s) := fun t s h1 h2 =>
+      coreCutFun_val D _ lam (hpos (eC k) t s h1 h2).le
+    cases b
+    · obtain ⟨σ, hσ⟩ := hιc (below (eC k)).1 (below (eC k)).2
+      refine ⟨σ, fun t s hs hs1 => ?_⟩
+      have hl : (pSp D sp (eP (below (eC k)).1)).lev (below (eC k)).2 = true := hbelow1 (eC k)
+      have hab : above (below (eC k)).1 (below (eC k)).2 hl = eC k := by
+        apply hcut_eq
+        rw [range_eq_of_meet D sp (habove _ _ hl), range_eq_of_meet D sp (hbelow2 (eC k))]
+        obtain ⟨t₀⟩ : Nonempty Circle := inferInstance
+        exact ⟨_, mem_range_self t₀, mem_range_self t₀⟩
+      have hU : U (below (eC k)).1 (below (eC k)).2 = bc (eP (eC k).1.1) (eC k).1.2 := by
+        simp only [U, hl, ↓reduceDIte]
+        rw [hab]
+      have hlam : lam' (below (eC k)).1 (below (eC k)).2 = lam := by simp [lam', hl]
+      have h := hσ t s hs hs1
+      rw [hU, hlam] at h
+      simp only [hl, ↓reduceIte] at h
+      apply Subtype.ext
+      change (ι (below (eC k)).1 ((Q (below (eC k)).1).collar (below (eC k)).2
+        (t, halfPoint s hs))).val = (cut k (σ t, -s)).val
+      rw [h, hcutval (σ t) (-s) (neg_lt_neg hs1)
+        (lt_of_le_of_lt (neg_nonpos.mpr hs) zero_lt_one)]
+      ring_nf
+    · obtain ⟨σ, hσ⟩ := hιc (eC k).1.1 (eC k).1.2
+      refine ⟨σ, fun t s hs hs1 => ?_⟩
+      have hl : (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = false := (eC k).2.1
+      have hl' : ¬ (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = true := by simp [hl]
+      have hb : ¬ ((pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = false ∧
+          (eP (eC k).1.1).1.val = 0) := fun h => (eC k).2.2 h.2
+      have hb' : ¬ (eP (eC k).1.1).1.val = 0 := (eC k).2.2
+      have hU : U (eC k).1.1 (eC k).1.2 = bc (eP (eC k).1.1) (eC k).1.2 := by
+        simp [U, hl, hb']
+      have hlam : lam' (eC k).1.1 (eC k).1.2 = lam := by simp only [lam', hb, ↓reduceIte]
+      have h := hσ t s hs hs1
+      rw [hU, hlam] at h
+      simp only [hl, Bool.false_eq_true, ↓reduceIte, one_mul] at h
+      apply Subtype.ext
+      change (ι (eC k).1.1 ((Q (eC k).1.1).collar (eC k).1.2
+        (t, halfPoint s hs))).val = (cut k (σ t, s)).val
+      rw [h, hcutval (σ t) s (lt_of_lt_of_le (by norm_num) hs) hs1]
+  have hoverlap : ∀ (j j' : Fin n) (x : (Q j).surface.Carrier)
+      (x' : (Q j').surface.Carrier), j ≠ j' → ι j x = ι j' x' →
+        ∃ (k : Fin nc) (t : Circle), ι j x = cut k (t, 0) := by
+    have hcutzero : ∀ (k : Fin nc) (t : Circle),
+        (cut k (t, 0)).val = bc (eP (eC k).1.1) (eC k).1.2 (t, 0) := by
+      intro k t
+      rw [show (cut k (t, 0)).val = bc (eP (eC k).1.1) (eC k).1.2 (t, lam * 0) from
+        coreCutFun_val D _ lam (hpos (eC k) t 0 (by norm_num) (by norm_num)).le, mul_zero]
+    have hlow : ∀ (j' : Fin n) (x' : (Q j').surface.Carrier),
+        D.f (ι j' x').val = D.level (eP j').1.castSucc → (eP j').1.val ≠ 0 →
+          ∃ (k : Fin nc) (t : Circle), ι j' x' = cut k (t, 0) := by
+      intro j' x' hfa h0
+      obtain ⟨l', t', hx'⟩ := hιb j' x' (Or.inl hfa)
+      have hyγ : (ι j' x').val = pGam D sp (eP j') l' t' := by rw [hx', hιz]; rfl
+      have hlev : (pSp D sp (eP j')).lev l' = false :=
+        lev_false_of_level D sp (t := t') (by rw [← hyγ]; exact hfa)
+      obtain ⟨t'', ht''⟩ := hzero (eP j') l' _ ⟨t', hyγ.symm⟩
+      refine ⟨eC.symm ⟨⟨j', l'⟩, hlev, h0⟩, t'', Subtype.ext ?_⟩
+      rw [hcutzero]
+      have he := Equiv.apply_symm_apply eC ⟨⟨j', l'⟩, hlev, h0⟩
+      rw [he]
+      exact ht''.symm
+    intro j j' x x' hjj h
+    have hy' : (ι j x).val = (ι j' x').val := congrArg Subtype.val h
+    have hyK : (ι j x).val ∈ pK D (eP j) := hιK j x
+    have hyK' : (ι j x).val ∈ pK D (eP j') := by rw [hy']; exact hιK j' x'
+    have hfy : D.f (ι j x).val ∈ Icc (D.level (eP j).1.castSucc) (D.level (eP j).1.succ) :=
+      connectedComponentIn_subset (D.f ⁻¹' Icc (D.level (eP j).1.castSucc)
+        (D.level (eP j).1.succ)) _ hyK
+    have hfy' : D.f (ι j x).val ∈ Icc (D.level (eP j').1.castSucc)
+        (D.level (eP j').1.succ) := connectedComponentIn_subset (D.f ⁻¹' Icc
+          (D.level (eP j').1.castSucc) (D.level (eP j').1.succ)) _ hyK'
+    by_cases hii : (eP j).1 = (eP j').1
+    · exact absurd (eP.injective (pIdx_eq_of_pK_meet D ⟨_, hyK, hyK'⟩ hii)) hjj
+    · rcases lt_or_gt_of_ne hii with hlt | hgt
+      · have hle : D.level (eP j).1.succ ≤ D.level (eP j').1.castSucc :=
+          D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hlt)
+        have hfa : D.f (ι j' x').val = D.level (eP j').1.castSucc := by
+          rw [← hy']
+          exact le_antisymm (hfy.2.trans hle) hfy'.1
+        have h0 : (eP j').1.val ≠ 0 := by
+          have := Fin.lt_def.mp hlt; omega
+        obtain ⟨k, t, hk⟩ := hlow j' x' hfa h0
+        exact ⟨k, t, h.trans hk⟩
+      · have hle : D.level (eP j').1.succ ≤ D.level (eP j).1.castSucc :=
+          D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hgt)
+        have hfa : D.f (ι j x).val = D.level (eP j).1.castSucc := by
+          exact le_antisymm (hfy'.2.trans hle) hfy.1
+        have h0 : (eP j).1.val ≠ 0 := by
+          have := Fin.lt_def.mp hgt; omega
+        exact hlow j x hfa h0
   have hcv : ∀ (k : Fin nc) (t : Circle) (s : ℝ), -1 < s → s < 1 →
-      (P.cut k (t, s)).val = shrinkBicollar (bc (eP (eC k).1.1) (eC k).1.2) lam (hbcs _ _) hlam0
+      (cut k (t, s)).val = shrinkBicollar (bc (eP (eC k).1.1) (eC k).1.2) lam (hbcs _ _) hlam0
         hlam1 (t, s) := fun k t s h1 h2 => coreCutFun_val D _ lam (hpos (eC k) t s h1 h2).le
   refine ⟨{ cutCount := nc
             cut := fun k => shrinkBicollar (bc (eP (eC k).1.1) (eC k).1.2) lam (hbcs _ _) hlam0
@@ -429,19 +391,19 @@ theorem nonempty_planarCore_of_pieces (hgap : D.κ < D.level 1 - D.level 0) :
             base := Q
             inclusion := ι
             isSmoothEmbedding := hιe
-            covers := P.covers
+            covers := hcovers
             cutSide := cutSide
-            cutSide_injective := P.cutSide_injective
+            cutSide_injective := hcutSide_injective
             cutSide_collar := fun k b => ?_
             bottom_collar := fun j l hns => ?_
             overlap := fun j j' x x' hjj h => ?_ }⟩
-  · obtain ⟨σ, hσ⟩ := P.cutSide_collar k b
+  · obtain ⟨σ, hσ⟩ := hcutSide_collar k b
     refine ⟨σ, fun t s hs hs1 => ?_⟩
     have h := congrArg Subtype.val (hσ t s hs hs1)
     refine h.trans (hcv k (σ t) _ ?_ ?_) <;> cases b <;> simp only [Bool.false_eq_true,
-      ↓reduceIte] <;> linarith
+      ↓reduceIte] <;> linarith only [hs, hs1]
   rotate_left
-  · obtain ⟨c, t, h⟩ := P.overlap j j' x x' hjj h
+  · obtain ⟨c, t, h⟩ := hoverlap j j' x x' hjj h
     exact ⟨c, t, (congrArg Subtype.val h).trans (hcv c t 0 (by norm_num) (by norm_num))⟩
   have hb := hbotOf j l hns
   have hl' : ¬ (pSp D sp (eP j)).lev l = true := by simp [hb.1]

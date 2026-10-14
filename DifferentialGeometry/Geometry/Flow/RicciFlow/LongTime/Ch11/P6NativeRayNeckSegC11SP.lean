@@ -793,13 +793,15 @@ theorem hPlN'_of_PlSeg_C11SP
   have hQnr (i : ℕ) : (q.neckRadius (t' i) ^ 2)⁻¹ ≤ Q i := by
     rw [hQdef i]
     have hr0 := hr' i
-    have hlt : r' i ^ 2 < q.neckRadius (t' i) ^ 2 := by
-      have := hnr' i
-      nlinarith
+    have hnr0 : 0 < q.neckRadius (t' i) := hr0.trans (hnr' i)
+    have hsq : r' i ^ 2 ≤ q.neckRadius (t' i) ^ 2 := by
+      rw [sq, sq]
+      exact mul_le_mul (hnr' i).le (hnr' i).le hr0.le hnr0.le
     have h1 : (q.neckRadius (t' i) ^ 2)⁻¹ ≤ (r' i ^ 2)⁻¹ :=
-      inv_anti₀ (by positivity) hlt.le
+      inv_anti₀ (pow_pos hr0 2) hsq
     have h2 : (r' i ^ 2)⁻¹ ≤ Hbase * (r' i ^ 2)⁻¹ :=
-      le_mul_of_one_le_left (by positivity) (by linarith)
+      le_mul_of_one_le_left (inv_nonneg.mpr (sq_nonneg _))
+        ((by norm_num : (1 : ℝ) ≤ 4).trans hHbase)
     exact h1.trans h2
   refine ⟨rho, hrho, Pl, ray, hten, A', hA', Hbase, hHbase, hfit, idx', t', p', anchor, r', hr',
     ht', htime', hsmall', hvol', hanchor', Q, hQ, hQdef, f, hf, Phi, M, hcan, ?_⟩

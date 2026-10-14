@@ -1910,8 +1910,7 @@ theorem exists_spatial_barrier_positive_at
     ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ + 1
   have hchartBound : 0 < chartBound := by
     dsimp [chartBound]
-    linarith [norm_nonneg
-      (toEuclidean (E := E)).symm.toContinuousLinearMap]
+    exact add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one
   let s : Real := bump.rIn / (2 * chartBound)
   have hs : 0 < s := by
     dsimp [s]
@@ -1953,8 +1952,8 @@ theorem exists_spatial_barrier_positive_at
   have hgrad_ne : ∀ t ∈ Set.Icc 0 T, ∀ x ∈ K,
       gradientFun (I := I) (G.metric t) rho x ≠ 0 := by
     intro t ht x hx
-    have hmidR : R < (R + Q) / 2 := by linarith
-    have hmidQ : (R + Q) / 2 < Q := by linarith
+    have hmidR : R < (R + Q) / 2 := by linarith only [hRQ]
+    have hmidQ : (R + Q) / 2 < Q := by linarith only [hRQ]
     have hrad := SmoothBumpFunction.pos_and_chartRadiusSq_lt_of_cutoffChartRadiusSq_lt (I := I) bump hmidQ
       (hx.2.trans_lt hmidR)
     have hbumpx : bump x ≠ 0 := ne_of_gt hrad.1
@@ -1973,7 +1972,7 @@ theorem exists_spatial_barrier_positive_at
       subst x
       change R / 2 ≤ rho c ∧ rho c ≤ R at hx
       rw [hrhoc] at hx
-      linarith
+      linarith only [hx.1, hR]
     exact SmoothBumpFunction.cutoffChartRadiusSq_gradient_ne_zero (I := I) (G.metric t)
       bump hcsource hxsource hxcore hxc Q
   let q : Real × M → Real := fun p =>
@@ -2025,12 +2024,12 @@ theorem exists_spatial_barrier_positive_at
   let alpha : Real := B / m + 1
   have halpha : 0 < alpha := by
     dsimp [alpha]
-    have hdiv := div_nonneg hB hm.le
-    linarith
+    exact add_pos_of_nonneg_of_pos (div_nonneg hB hm.le) zero_lt_one
   have hBalpha : B ≤ alpha * m := by
     calc
       B = B / m * m := (div_mul_cancel₀ B hm.ne').symm
-      _ ≤ (B / m + 1) * m := by nlinarith
+      _ ≤ (B / m + 1) * m :=
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hm.le
       _ = alpha * m := by rfl
   let phi : Real → Real := fun z =>
     epsilon * (Real.exp (-alpha * z) - Real.exp (-alpha * R))
@@ -2045,10 +2044,8 @@ theorem exists_spatial_barrier_positive_at
       simpa using (hasDerivAt_id z).const_mul (-alpha)
     have hderiv := (((Real.hasDerivAt_exp (-alpha * z)).comp z hlinear).sub_const
       (Real.exp (-alpha * R))).const_mul epsilon
-    have hev : phi =ᶠ[nhds z] fun y : Real =>
-        epsilon * ((Real.exp ∘ HMul.hMul (-alpha)) y - Real.exp (-alpha * R)) :=
-      Filter.Eventually.of_forall fun _ => rfl
-    exact ((hderiv.congr_of_eventuallyEq hev).congr_deriv (by ring)).deriv
+    change HasDerivAt phi _ z at hderiv
+    exact (hderiv.congr_deriv (by ring)).deriv
   have hphi_deriv_eq : deriv phi = fun z : Real =>
       -epsilon * alpha * Real.exp (-alpha * z) :=
     funext hphi_deriv
@@ -2061,10 +2058,7 @@ theorem exists_spatial_barrier_positive_at
       simpa using (hasDerivAt_id z).const_mul (-alpha)
     have hderiv := ((Real.hasDerivAt_exp (-alpha * z)).comp z hlinear).const_mul
       (-epsilon * alpha)
-    have hev : (fun y : Real => -epsilon * alpha * Real.exp (-alpha * y)) =ᶠ[nhds z]
-        fun y : Real => -epsilon * alpha * (Real.exp ∘ HMul.hMul (-alpha)) y :=
-      Filter.Eventually.of_forall fun _ => rfl
-    exact ((hderiv.congr_of_eventuallyEq hev).congr_deriv (by ring)).deriv
+    exact (hderiv.congr_deriv (by ring)).deriv
   let b : M → Real := fun x => phi (rho x)
   have hb : ContMDiff I 𝓘(Real, Real) ∞ b := by
     have harg : ContMDiff I 𝓘(Real, Real) ∞
@@ -2075,7 +2069,8 @@ theorem exists_spatial_barrier_positive_at
     exact contMDiff_const.mul
       ((Real.contDiff_exp.contMDiff.comp harg).sub contMDiff_const)
   have hbc : 0 < b c := by
-    have harg : -alpha * R < 0 := by nlinarith
+    have harg : -alpha * R < 0 :=
+      mul_neg_of_neg_of_pos (neg_neg_of_pos halpha) hR
     have hexp : Real.exp (-alpha * R) < 1 :=
       (Real.exp_lt_one_iff).mpr harg
     change 0 < epsilon *
@@ -2092,8 +2087,11 @@ theorem exists_spatial_barrier_positive_at
     change epsilon *
       (Real.exp (-alpha * rho x) - Real.exp (-alpha * R)) < epsilon
     have hdiff : Real.exp (-alpha * rho x) - Real.exp (-alpha * R) < 1 := by
-      linarith
-    nlinarith [mul_pos hepsilon (sub_pos.mpr hdiff)]
+      linarith only [hexp_le, hexpR]
+    calc
+      epsilon * (Real.exp (-alpha * rho x) - Real.exp (-alpha * R)) <
+          epsilon * 1 := mul_lt_mul_of_pos_left hdiff hepsilon
+      _ = epsilon := mul_one epsilon
   have hb_pos_imp : ∀ x : M, 0 < b x → rho x < R := by
     intro x hbx
     have hdiff : 0 < Real.exp (-alpha * rho x) - Real.exp (-alpha * R) := by
@@ -2112,15 +2110,17 @@ theorem exists_spatial_barrier_positive_at
   let d : Real := epsilon *
     (Real.exp (-alpha * (R / 2)) - Real.exp (-alpha * R))
   have hd : 0 < d := by
-    have harg : -alpha * R < -alpha * (R / 2) := by nlinarith
+    have harg : -alpha * R < -alpha * (R / 2) := by
+      simpa only [neg_mul] using
+        neg_lt_neg (mul_lt_mul_of_pos_left (half_lt_self hR) halpha)
     exact mul_pos hepsilon (sub_pos.mpr (Real.exp_lt_exp.mpr harg))
   let C : Real := epsilon * alpha * B / d
   have hC : 0 ≤ C := by
-    dsimp [C]
-    positivity
+    dsimp only [C]
+    exact div_nonneg (mul_nonneg (mul_nonneg hepsilon.le halpha.le) hB) hd.le
   have hCd : C * d = epsilon * alpha * B := by
-    dsimp [C]
-    field_simp
+    dsimp only [C]
+    exact div_mul_cancel₀ _ hd.ne'
   have hheat_formula : ∀ t ∈ Set.Icc 0 T, ∀ x : M,
       heatOperatorWithDrift (I := I) G t (X t) b x =
         epsilon * Real.exp (-alpha * rho x) *
@@ -2152,8 +2152,8 @@ theorem exists_spatial_barrier_positive_at
     by_cases hinner : rho x ≤ R / 2
     · have hexp_mono : Real.exp (-alpha * (R / 2)) ≤
           Real.exp (-alpha * rho x) := by
-        apply Real.exp_le_exp.mpr
-        nlinarith
+        exact Real.exp_le_exp.mpr
+          (mul_le_mul_of_nonpos_left hinner (neg_nonpos.mpr halpha.le))
       have hb_lower : d ≤ b x := by
         change epsilon *
             (Real.exp (-alpha * (R / 2)) - Real.exp (-alpha * R)) ≤
@@ -2164,15 +2164,13 @@ theorem exists_spatial_barrier_positive_at
         mul_le_mul_of_nonneg_left hb_lower hC
       have hleft : -C * b x ≤ -(epsilon * alpha * B) := by
         rw [← hCd]
-        linarith
+        linarith only [hCb]
       have hexp_le : Real.exp (-alpha * rho x) ≤ 1 := by
         rw [Real.exp_le_one_iff]
         exact mul_nonpos_of_nonpos_of_nonneg
           (neg_nonpos.mpr halpha.le) (hrho_nonneg x)
       have hneg : -alpha * B ≤ 0 :=
-        calc
-          -alpha * B = -(alpha * B) := by ring
-          _ ≤ 0 := neg_nonpos.mpr (mul_nonneg halpha.le hB)
+        mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr halpha.le) hB
       have hscaled_exp : -alpha * B ≤
           Real.exp (-alpha * rho x) * (-alpha * B) := by
         simpa only [one_mul] using mul_le_mul_of_nonpos_right hexp_le hneg
@@ -2187,7 +2185,8 @@ theorem exists_spatial_barrier_positive_at
       have hbracket : -alpha * B ≤
           -alpha * heatOperatorWithDrift (I := I) G t (X t) rho x +
             alpha ^ 2 * q (t, x) := by
-        nlinarith [sq_nonneg alpha]
+        exact (mul_le_mul_of_nonpos_left hheat_le (neg_nonpos.mpr halpha.le)).trans
+          (le_add_of_nonneg_right (mul_nonneg (sq_nonneg alpha) hq_nonneg))
       have hfactor_nonneg :
           0 ≤ epsilon * Real.exp (-alpha * rho x) :=
         mul_nonneg hepsilon.le (Real.exp_pos _).le
@@ -2211,7 +2210,15 @@ theorem exists_spatial_barrier_positive_at
       have hbracket : 0 ≤
           -alpha * heatOperatorWithDrift (I := I) G t (X t) rho x +
             alpha ^ 2 * q (t, x) := by
-        nlinarith [sq_nonneg alpha]
+        have hscaled_heat := mul_le_mul_of_nonneg_left hheat_le halpha.le
+        have hscaled_B : alpha * B ≤ alpha ^ 2 * m := by
+          calc
+            alpha * B ≤ alpha * (alpha * m) :=
+              mul_le_mul_of_nonneg_left hBalpha halpha.le
+            _ = alpha ^ 2 * m := by ring
+        have hscaled_q := mul_le_mul_of_nonneg_left hq_m (sq_nonneg alpha)
+        have hbound := hscaled_heat.trans (hscaled_B.trans hscaled_q)
+        linarith only [hbound]
       have hheat_nonneg : 0 ≤ epsilon * Real.exp (-alpha * rho x) *
           (-alpha * heatOperatorWithDrift (I := I) G t (X t) rho x +
             alpha ^ 2 * q (t, x)) :=

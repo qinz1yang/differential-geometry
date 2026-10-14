@@ -423,8 +423,8 @@ theorem hdistL_large_win_gate_HCTD :
     (seedTrace k) (ha₀ k) (hpin k) (y k) hRk0 (hgood k) (i k) h1 h2 z (τ₀ := τ) (t := t) hτ3 hti.2
     haτ (by linarith only [hτ2, hti.2, hσ']) hLτ (by positivity)
     (mul_le_mul_of_nonneg_right hQ4 hRk0.le) hC2
-    (fun s hs => (hpt s hs).1) hh hbud hℓ hℓM hℓr hKℓ hKr hKC hMτ hLc (by linarith)
-    (by linarith) hLs hfk (fun s hs => (hpt s hs).2) τ ⟨le_rfl, hτ2⟩
+    (fun s hs => (hpt s hs).1) hh hbud hℓ hℓM hℓr hKℓ hKr hKC hMτ hLc (by linarith only [hLk1])
+    (by linarith only [hLk1]) hLs hfk (fun s hs => (hpt s hs).2) τ ⟨le_rfl, hτ2⟩
   refine hmain.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
   have hc8 : (0 : ℝ) ≤ 8 / ℓ := div_nonneg (by norm_num) hℓ.le
   calc 8 / ℓ * (t - τ) ≤ 8 / ℓ * (T / R k) :=

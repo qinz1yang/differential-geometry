@@ -73,7 +73,7 @@ theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
     exact Tensor0SBundle.finrank_ne_zero_of_normSq0S_ne_zero
       (((U).term 0).S.base.metric s) x (by norm_num : 0 < 4)
       (((U).term 0).S.base.rm04 s x) hx⟩
-  have hlag : 0 < 1 - t := by linarith
+  have hlag : 0 < 1 - t := sub_pos.mpr (ht.trans_lt zero_lt_one)
   have hDensity (k : ℕ) : Measurable (fun y : F.M =>
       redDensity ((U).term (phi (co.φ k))).S 0 p y (1 - t)) :=
     ancient_measurable_redDensity ((U).term (phi (co.φ k)))
@@ -93,7 +93,8 @@ theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
           (((Y).term i).S.base.metric t)) =
       redVolume ((U).term i).S 0 p (1 - t) := by
     unfold redVolume
-    have htime : (0 : ℝ) - (1 - t) = t - 1 := by ring
+    have htime : (0 : ℝ) - (1 - t) = t - 1 := by
+      simp only [zero_sub, neg_sub]
     rw [poleEndpointRescaledFlowSeq_metric_eq_shift, htime]
     rfl
   have hmain := HalfLineMetricConvergenceData.tendsto_lintegral_density_of_ball_tails
@@ -106,7 +107,7 @@ theorem HalfLineMetricConvergenceData.tendsto_poleEndpoint_redVolume
     (fun ε hε => HalfLineMetricConvergenceData.exists_poleEndpoint_redDensity_ball_tail
       F hcar hreg b hbmem tau q hsigma Phi co kappa hancient p hbase ht hε)
   refine ⟨hmain.1.trans_lt hC, ?_⟩
-  simpa only [hmass] using hmain.2
+  exact hmain.2.congr' (Eventually.of_forall fun k => hmass (phi (co.φ k)))
 
 end DifferentialGeometry.CheegerGromovCompactness
 

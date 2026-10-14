@@ -39,6 +39,35 @@ theorem tendsto_lp_iteratedParameterDerivativeSourceHs
     (hS0 : ∀ᵐ t ∂μ,
       S0 t = iteratedParameterDerivativeSourceHs g k f0 (a0 t) (b0 t) (v0 t)) :
     Tendsto S l (𝓝 S0) := by
+  have hAe {E G V H : Type}
+      [NormedAddCommGroup E] [NormedSpace ℝ E]
+      [NormedAddCommGroup G] [NormedSpace ℝ G]
+      [NormedAddCommGroup V] [NormedSpace ℝ V]
+      [NormedAddCommGroup H] [NormedSpace ℝ H]
+      (Ra : E →L[ℝ] G) (A A₁ D : E →L[ℝ] H)
+      (M : H →L[ℝ] H →L[ℝ] H) (R : G →L[ℝ] V →L[ℝ] H)
+      (c : ℝ) (u w : H) (a b : Lp E p μ) (v : Lp V (⊤ : ℝ≥0∞) μ) :
+      (R.holderL μ p (⊤ : ℝ≥0∞) p (Ra.compLpL p μ a) v +
+        M.flip.compLpL₂ p μ u (A.compLpL p μ a) +
+        c • M.flip.compLpL₂ p μ w (A₁.compLpL p μ a) +
+        D.compLpL p μ b : Lp H p μ) =ᵐ[μ] fun t =>
+          R (Ra (a t)) (v t) + M (A (a t)) u +
+            c • M (A₁ (a t)) w + D (b t) := by
+    let r := R.holderL μ p (⊤ : ℝ≥0∞) p (Ra.compLpL p μ a) v
+    let s := M.flip.compLpL₂ p μ u (A.compLpL p μ a)
+    let z := M.flip.compLpL₂ p μ w (A₁.compLpL p μ a)
+    filter_upwards [Lp.coeFn_add (r + s + c • z) (D.compLpL p μ b),
+      Lp.coeFn_add (r + s) (c • z), Lp.coeFn_add r s, Lp.coeFn_smul c z,
+      R.coeFn_holder (r := p) (Ra.compLpL p μ a) v, Ra.coeFn_compLpL a,
+      (M.flip u).coeFn_compLp (A.compLpL p μ a), A.coeFn_compLpL a,
+      (M.flip w).coeFn_compLp (A₁.compLpL p μ a), A₁.coeFn_compLpL a,
+      D.coeFn_compLpL b] with t h1 h2 h3 h4 hr hra hs hsa hz hza hd
+    change (r + s + c • z + D.compLpL p μ b) t = _
+    change r t = R ((Ra.compLpL p μ a) t) (v t) at hr
+    change s t = M ((A.compLpL p μ a) t) u at hs
+    change z t = M ((A₁.compLpL p μ a) t) w at hz
+    simp only [Pi.add_apply, Pi.smul_apply] at h1 h2 h3 h4
+    rw [h1, h2, h3, h4, hr, hra, hs, hsa, hz, hza, hd]
   let Ra := tensorHsInclusion (g := g) (r := 0) (s := 0)
     (by push_cast; linarith : ((1 + k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
   let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
@@ -67,30 +96,16 @@ theorem tendsto_lp_iteratedParameterDerivativeSourceHs
       (v' : Lp (TensorHs g 0 0 ((1 + k : ℕ) : ℝ)) (⊤ : ℝ≥0∞) μ) :
       Src f' a' b' v' =ᵐ[μ] fun t =>
         iteratedParameterDerivativeSourceHs g k f' (a' t) (b' t) (v' t) := by
-    let r := R.holderL μ p (⊤ : ℝ≥0∞) p (Ra.compLpL p μ a') v'
-    let s := M.flip.compLpL₂ p μ (D (Q f')) (A.compLpL p μ a')
-    let z := M.flip.compLpL₂ p μ (P (Q f')) (A₁.compLpL p μ a')
-    filter_upwards [Lp.coeFn_add (r + s + ((k + 2 : ℕ) : ℝ) • z) (D.compLpL p μ b'),
-      Lp.coeFn_add (r + s) (((k + 2 : ℕ) : ℝ) • z), Lp.coeFn_add r s,
-      Lp.coeFn_smul (((k + 2 : ℕ) : ℝ)) z,
-      R.coeFn_holder (r := p) (Ra.compLpL p μ a') v', Ra.coeFn_compLpL a',
-      (M.flip (D (Q f'))).coeFn_compLp (A.compLpL p μ a'), A.coeFn_compLpL a',
-      (M.flip (P (Q f'))).coeFn_compLp (A₁.compLpL p μ a'), A₁.coeFn_compLpL a',
-      D.coeFn_compLpL b'] with t h1 h2 h3 h4 hr hra hs hsa hz hza hd
-    change (r + s + ((k + 2 : ℕ) : ℝ) • z + D.compLpL p μ b') t = _
-    change r t = R ((Ra.compLpL p μ a') t) (v' t) at hr
-    change s t = M ((A.compLpL p μ a') t) (D (Q f')) at hs
-    change z t = M ((A₁.compLpL p μ a') t) (P (Q f')) at hz
-    simp only [Pi.add_apply, Pi.smul_apply] at h1 h2 h3 h4
-    rw [h1, h2, h3, h4, hr, hra, hs, hsa, hz, hza, hd]
-    rfl
+    exact hAe Ra A A₁ D M R (((k + 2 : ℕ) : ℝ))
+      (D (Q f')) (P (Q f')) a' b' v'
   have hSa (x : X) : S x = Src (f x) (a x) (b x) (v x) :=
     Lp.ext (Filter.EventuallyEq.trans (hS x) (hSrc (f x) (a x) (b x) (v x)).symm)
   have hS0a : S0 = Src f0 a0 b0 v0 := Lp.ext (Filter.EventuallyEq.trans hS0 (hSrc f0 a0 b0 v0).symm)
   have hRa := (Ra.compLpL p μ).continuous.tendsto (a0) |>.comp ha
   have hR := ((R.holderL μ p (⊤ : ℝ≥0∞) p).continuous₂.tendsto _).comp (hRa.prodMk_nhds hv)
-  have hDQ := D.continuous.tendsto (Q f0) |>.comp (Q.continuous.tendsto f0 |>.comp hf)
-  have hPQ := P.continuous.tendsto (Q f0) |>.comp (Q.continuous.tendsto f0 |>.comp hf)
+  have hQ := (Q.continuous.tendsto f0).comp hf
+  have hDQ := (D.continuous.tendsto (Q f0)).comp hQ
+  have hPQ := (P.continuous.tendsto (Q f0)).comp hQ
   have hAa := (A.compLpL p μ).continuous.tendsto a0 |>.comp ha
   have hA₁a := (A₁.compLpL p μ).continuous.tendsto a0 |>.comp ha
   have hM := ((M.flip.compLpL₂ p μ).continuous₂.tendsto _).comp (hDQ.prodMk_nhds hAa)

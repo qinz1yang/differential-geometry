@@ -101,7 +101,7 @@ private theorem tendsto_localPull_shifted_of_subseq
   set Λ := Real.sqrt ((1 + 1) ^ (2 + p)) * (1 + 1 * D * ((p : ℝ) + 1)) with hΛ_def
   have hΛ0 : 0 ≤ Λ := by positivity
   have hsk : s ∈ Icc (-c k) 0 := ⟨hk.le, hs⟩
-  have h0k : (0 : ℝ) ∈ Icc (-c k) 0 := ⟨by linarith, le_rfl⟩
+  have h0k : (0 : ℝ) ∈ Icc (-c k) 0 := ⟨by linarith only [hk, hs], le_rfl⟩
   let _ : LocallyCompactSpace (V k) := ChartedSpace.locallyCompactSpace ThreeSpace (V k)
   obtain ⟨u, hu, hKu, hcl⟩ := exists_isOpen_superset_and_isCompact_closure hK
   have hconvAt : ∀ {t : ℝ}, t ∈ Icc (-c k) 0 → MetricCInfConvergenceOnCompacts
@@ -129,7 +129,7 @@ private theorem tendsto_localPull_shifted_of_subseq
   have hψτ : Tendsto (fun m => ψ (τ m)) atTop atTop := (hψ.comp hτ).tendsto_atTop
   have hfψτ : Tendsto (fun m => f (ψ (τ m))) atTop atTop := (hf.comp (hψ.comp hτ)).tendsto_atTop
   set δ' := min (s + c k) (η / (2 * (Λ * L' + 1))) with hδ'_def
-  have hδ' : 0 < δ' := lt_min (by linarith) (by positivity)
+  have hδ' : 0 < δ' := lt_min (by linarith only [hk]) (by positivity)
   have hσlim := Metric.tendsto_nhds.mp hσ δ' hδ'
   obtain ⟨m₀, hm₀⟩ := eventually_atTop.mp
     ((hψτ.eventually (eventually_ge_atTop (N k))).and
@@ -143,7 +143,7 @@ private theorem tendsto_localPull_shifted_of_subseq
     rwa [Real.dist_eq] at h1
   have hσI : σ m ∈ Icc (-c k) 0 := by
     have h1 := (abs_lt.mp (hσd.trans_le (min_le_left _ _))).1
-    exact ⟨by linarith, hσ0 m⟩
+    exact ⟨by linarith only [h1], hσ0 m⟩
   refine ⟨hi, hσI, ?_⟩
   have hmemV : ∀ y : V k,
       (y : P.M) ∈ riemannianClosedBallOf P.metric P.basepoint (((k + 1 : ℕ) : ℝ) / 2) := by
@@ -166,7 +166,8 @@ private theorem tendsto_localPull_shifted_of_subseq
     have hb : F.map (ψ (τ m)) P.basepoint = (X.obj (f (ψ (τ m)))).basepoint :=
       F.basepoint_map (ψ (τ m))
     rw [hb] at h1
-    exact riemannianClosedBallOf_mono _ _ (by push_cast; linarith) h1
+    exact riemannianClosedBallOf_mono _ _
+      (by push_cast; linarith only [show (0 : ℝ) ≤ (k : ℝ) by positivity]) h1
   have hZ : ∀ x ∈ u, ∀ q : ℕ, q ≤ p → metricDerivNorm q (P.metric.restrictOpen (V k))
       (localPullMetric (h k (f (ψ (τ m))) 0) (φ k (ψ (τ m)) hi) (hφ k (ψ (τ m)) hi))
       (localPullMetric (h k (f (ψ (τ m))) 0) (φ k (ψ (τ m)) hi) (hφ k (ψ (τ m)) hi)) x ≤ 1 / 2 := by
@@ -194,12 +195,12 @@ private theorem tendsto_localPull_shifted_of_subseq
       · simp [hv]
       · exact (Z.pos x v hv).le
     norm_num
-    constructor <;> linarith [hb.1, hb.2]
+    constructor <;> linarith only [hb.1, hb.2, hnn]
   have hcov : ∀ x ∈ u, ∀ q : ℕ, 1 ≤ q → q ≤ p → metricCovDerivNorm q g₁ Z x ≤ 1 := by
     intro x hx q hq1 hqp
     obtain ⟨q', rfl⟩ := Nat.exists_eq_add_of_le' hq1
     rw [← metricDerivNorm_succ_self_reference]
-    linarith [hZ x hx _ hqp]
+    linarith only [hZ x hx _ hqp]
   have hlipK : ∀ r : ℕ, r ≤ p → metricDerivNormSupOn K r A B Z ≤ L' * |σi - s| := by
     intro r hr
     refine metricDerivNormSupOn_le_of_forall K r _ _ _ _ (by positivity) fun a ha x _ => ?_
@@ -216,10 +217,10 @@ private theorem tendsto_localPull_shifted_of_subseq
     rw [lt_div_iff₀ hpos] at hlt
     have h1 := mul_le_mul_of_nonneg_right
       (le_add_of_nonneg_right zero_le_one : Λ * L' ≤ Λ * L' + 1) (abs_nonneg (σi - s))
-    nlinarith
+    nlinarith only [hlt, h1]
   refine lt_of_le_of_lt (metricDerivNormSupOn_le_of_forall K p _ _ _
     (Λ * (L' * |σi - s|) + metricDerivNormSupOn K p B ((G s).restrictOpen (V k)) g₁)
-    (by positivity) fun a ha x hx => ?_) (by linarith)
+    (by positivity) fun a ha x hx => ?_) (by linarith only [hsmall, hS2])
   exact (metricDerivNorm_triangle a A B _ g₁ x).trans (add_le_add
     ((derivNorm_le_sup hK ha A B g₁ hx).trans hswapK) (derivNorm_le_sup hK ha B _ g₁ hx))
 
@@ -232,18 +233,18 @@ private theorem depth_schedule_exists_gt {T : ℝ} (hT : 0 < T) :
     refine mul_le_mul_of_nonneg_right ?_ hT.le
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
     push_cast
-    nlinarith
+    nlinarith only [hkl']
   · obtain ⟨k, hk⟩ := exists_nat_gt ((T - s)⁻¹ * T)
     refine ⟨k, ?_⟩
-    have hTs : 0 < T - s := by linarith
-    have hk' : (T - s)⁻¹ * T < k + 1 := by linarith
+    have hTs : 0 < T - s := by linarith only [hs]
+    have hk' : (T - s)⁻¹ * T < k + 1 := by linarith only [hk]
     have hk'' : T < (k + 1) * (T - s) := by
       rw [inv_mul_lt_iff₀ hTs] at hk'
-      linarith
+      linarith only [hk']
     have hpos : (0 : ℝ) < ((k + 2 : ℕ) : ℝ) := by positivity
     rw [div_mul_eq_mul_div, lt_div_iff₀ hpos]
     push_cast
-    nlinarith
+    nlinarith only [hk'', hTs]
 
 theorem eventually_forall_neckAlternative_of_window_product_structure
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
@@ -367,16 +368,18 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
     have hRm := hR (f (ψ (σ m)))
     constructor
     · have h1 := hv1 m
-      have h3 : -(T' / R (f (ψ (σ m)))) ≤ (v m : ℝ) - t (f (ψ (σ m))) := by linarith
+      have h3 : -(T' / R (f (ψ (σ m)))) ≤ (v m : ℝ) - t (f (ψ (σ m))) := by
+        linarith only [h1]
       have h4 := mul_le_mul_of_nonneg_left h3 hRm.le
-      have h2 : R (f (ψ (σ m))) * (-(T' / R (f (ψ (σ m))))) = -T' := by field_simp
+      have h2 : R (f (ψ (σ m))) * (-(T' / R (f (ψ (σ m))))) = -T' := by
+        rw [mul_neg, mul_div_cancel₀ _ hRm.ne']
       change -T' ≤ R (f (ψ (σ m))) * ((v m : ℝ) - t (f (ψ (σ m))))
       rw [← h2]
       exact h4
     · have h5 : (v m : ℝ) ≤ t (f (ψ (σ m))) := hvt m
-      exact mul_nonpos_of_nonneg_of_nonpos hRm.le (by linarith)
+      exact mul_nonpos_of_nonneg_of_nonpos hRm.le (by linarith only [h5])
   obtain ⟨sl, hsl, ρ₀, hρ₀, hslim₀⟩ := isCompact_Icc.tendsto_subseq hs
-  have hslT : -T < sl := by linarith [hsl.1]
+  have hslT : -T < sl := by linarith only [hsl.1, hT']
   have hsl0 : sl ≤ 0 := hsl.2
   set C2' : ℝ := max C2 1 with hC2'
   have hC2'pos : 0 < C2' := lt_of_lt_of_le one_pos (le_max_right _ _)
@@ -398,26 +401,26 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
   obtain ⟨D₁, hD₁, hKbigD₁⟩ := exists_subset_riemannianClosedBallOf_of_isCompact P.metric (G sl)
     P.basepoint hKbigc (subset_refl _)
   obtain ⟨k₁, hk₁⟩ := exists_nat_gt (2 * D₁ + 2 * A + 1)
-  obtain ⟨k₂, hk₂⟩ := hcex (-sl) (by linarith)
+  obtain ⟨k₂, hk₂⟩ := hcex (-sl) (by linarith only [hslT])
   set k := max k₁ k₂ with hk_def
   have hk₁k : (k₁ : ℝ) ≤ k := by exact_mod_cast le_max_left k₁ k₂
   have hkD₁ : D₁ < ((k + 1 : ℕ) : ℝ) / 2 := by
     push_cast
-    linarith
+    linarith only [hk₁, hk₁k, hA]
   have hkA : A ≤ ((k + 3 : ℕ) : ℝ) := by
     push_cast
-    linarith
+    linarith only [hk₁, hk₁k, hD₁]
   have hkc : -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * T) < sl := by
     have h1 := hcmono (le_max_right k₁ k₂)
     simp only at h1
-    linarith
+    linarith only [h1, hk₂]
   have hKbigV : riemannianClosedBallOf (G sl) P.basepoint (D₀ + r) ⊆ V k := by
     intro w hw
     rw [hV]
     exact lt_of_le_of_lt (hKbigD₁ hw) ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hkD₁)
   have hK₀Kbig : riemannianClosedBallOf P.metric P.basepoint (2 * A + 1) ⊆
       riemannianClosedBallOf (G sl) P.basepoint (D₀ + r) := fun w hw =>
-    (hK₀D₀ hw).trans (ENNReal.ofReal_le_ofReal (by linarith))
+    (hK₀D₀ hw).trans (ENNReal.ofReal_le_ofReal (by linarith only [hr]))
   set Kbig' : Set (V k) :=
     Subtype.val ⁻¹' riemannianClosedBallOf (G sl) P.basepoint (D₀ + r) with hKbig'
   have hKbig'c : IsCompact Kbig' := by
@@ -438,7 +441,8 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
     rw [hcan j] at hh
     exact hh
   have hcapture := pointed_metric_eventually_inverse_ball_capture (Φ := F) P.basepoint
-    (R := 2 * A + 1) (r := A) (factor := 2) hA.le (by norm_num) (by linarith) hK₀c hconvLarge
+    (R := 2 * A + 1) (r := A) (factor := 2) hA.le (by norm_num)
+    (by linarith only []) hK₀c hconvLarge
   obtain ⟨m₂, hm₂⟩ := eventually_atTop.mp
     ((hψ.comp (hσ.comp hρ₀)).tendsto_atTop.eventually (eventually_ge_atTop (N k)))
   let ρ : ℕ → ℕ := fun m => ρ₀ (m + m₂)
@@ -483,14 +487,13 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
           riemannianEDistOf _ (y (f (ψ (σ (ρ m))))) (x (ρ m))
         ≤ ENNReal.ofReal (Real.sqrt (R (f (ψ (σ (ρ m)))))) *
           ENNReal.ofReal (A / Real.sqrt (R (f (ψ (σ (ρ m)))))) := by
-          gcongr
-          exact (hx (ρ m)).le
+          exact mul_le_mul_of_nonneg_left (hx (ρ m)).le bot_le
       _ = ENNReal.ofReal A := by
           rw [← ENNReal.ofReal_mul hsqR.le, mul_div_cancel₀ _ hsqR.ne']
   obtain ⟨-, hzsrc, hz2A, hzmap⟩ := hcap _ hxA
   set z : P.M := (F.partialDiffeomorph (ψ (σ (ρ m)))).symm (x (ρ m)) with hz_def
   have hzK₀ : z ∈ riemannianClosedBallOf P.metric P.basepoint (2 * A + 1) :=
-    riemannianClosedBallOf_mono _ _ (by linarith) hz2A
+    riemannianClosedBallOf_mono _ _ (by linarith only []) hz2A
   have hzKbig : z ∈ riemannianClosedBallOf (G sl) P.basepoint (D₀ + r) := hK₀Kbig hzK₀
   have hzD₀ : z ∈ riemannianClosedBallOf (G sl) P.basepoint D₀ := hK₀D₀ hzK₀
   have hzV : z ∈ V k := hKbigV hzKbig
@@ -512,7 +515,7 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
     have h1 := hv1 (ρ m)
     have h2 : T' / R (f (ψ (σ (ρ m)))) ≤ T / R (f (ψ (σ (ρ m)))) :=
       div_le_div_of_nonneg_right hT'.le hRn.le
-    linarith
+    linarith only [h1, h2]
   let j : (H (f (ψ (σ (ρ m))))).StageInterval ((H (f (ψ (σ (ρ m))))).activeStage a)
       ((H (f (ψ (σ (ρ m))))).activeStage (t (f (ψ (σ (ρ m)))))) :=
     ⟨(H (f (ψ (σ (ρ m))))).activeStage (v (ρ m)), (H (f (ψ (σ (ρ m))))).activeStage_mono hav,
@@ -542,10 +545,11 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
     have hFm : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Fm :=
       isLocalDiffeomorph_comp (hfs j) (hφ k (ψ (σ (ρ m))) hmN')
     have hFminj : Function.Injective Fm := (hinj j).comp hφinj
-    have hsT : s (ρ m) ∈ Icc (-T) 0 := ⟨by linarith [(hs (ρ m)).1], (hs (ρ m)).2⟩
+    have hsT : s (ρ m) ∈ Icc (-T) 0 :=
+      ⟨by linarith only [(hs (ρ m)).1, hT'], (hs (ρ m)).2⟩
     have hvs : (t (f (ψ (σ (ρ m)))) : ℝ) + s (ρ m) / R (f (ψ (σ (ρ m)))) = v (ρ m) := by
       simp only [s]
-      field_simp
+      rw [mul_div_assoc, mul_div_cancel₀ _ hRn.ne']
       ring
     have hdom : (t (f (ψ (σ (ρ m)))) : ℝ) + s (ρ m) / R (f (ψ (σ (ρ m)))) ∈
         (H (f (ψ (σ (ρ m))))).stageDomain j.val := by
@@ -589,7 +593,7 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
     have hRsc : c ≤ metricScalarAt gs (Fm zV) := by
       rw [hRs]
       have h1 : (R (f (ψ (σ (ρ m)))))⁻¹ * (c * R (f (ψ (σ (ρ m))))) = c := by
-        field_simp
+        rw [mul_comm c, ← mul_assoc, inv_mul_cancel₀ hRn.ne', one_mul]
       rw [← h1]
       exact mul_le_mul_of_nonneg_left hcB₀ (inv_nonneg.mpr hRn.le)
     have hRspos : 0 < metricScalarAt gs (Fm zV) := hc.trans_le hRsc
@@ -600,24 +604,28 @@ theorem eventually_forall_neckAlternative_of_window_product_structure
         have heq : 720 * (c / (23040 * C2)) = C2⁻¹ * c / 32 := by
           field_simp
           ring
-        linarith
-      have hpos : 0 < C2⁻¹ * c := mul_pos (inv_pos.mpr (by linarith)) hc
+        calc
+          720 * η ≤ 720 * (c / (23040 * C2)) :=
+            mul_le_mul_of_nonneg_left hm (by norm_num)
+          _ = C2⁻¹ * c / 32 := heq
+      have hpos : 0 < C2⁻¹ * c :=
+        mul_pos (inv_pos.mpr (zero_lt_one.trans_le hC2)) hc
       have h2 : C2⁻¹ * c ≤ C2⁻¹ * metricScalarAt gs (Fm zV) :=
-        mul_le_mul_of_nonneg_left hRsc (inv_nonneg.mpr (by linarith))
-      linarith
+        mul_le_mul_of_nonneg_left hRsc (inv_nonneg.mpr (zero_le_one.trans hC2))
+      linarith only [h1, hpos, h2]
     have hC1 : 1 ≤ C1 := by
       have h := W₀.radius_lower.trans W₀.radius_upper
       have hsq : 0 < Real.sqrt (metricScalarAt gv (fs j xW)) :=
         Real.sqrt_pos.mpr W₀.Q_pos
       rw [inv_eq_one_div, div_le_div_iff_of_pos_right hsq] at h
       exact h
-    have hC1eq : C1' = C1 := max_eq_left (by linarith)
+    have hC1eq : C1' = C1 := max_eq_left (zero_le_one.trans hC1)
     have hrad : 2 * Real.sqrt 2 * (C1 / Real.sqrt (metricScalarAt gs (Fm zV))) < r := by
       have h1 : C1 / Real.sqrt (metricScalarAt gs (Fm zV)) ≤ C1 / Real.sqrt c :=
-        div_le_div_of_nonneg_left (by linarith) hsqc (Real.sqrt_le_sqrt hRsc)
+        div_le_div_of_nonneg_left (zero_le_one.trans hC1) hsqc (Real.sqrt_le_sqrt hRsc)
       have h2 : 0 ≤ 2 * Real.sqrt 2 := by positivity
       rw [hr_def, hC1eq]
-      nlinarith
+      exact (mul_le_mul_of_nonneg_left h1 h2).trans_lt (lt_add_one _)
     have hGsl' : RiemannianMetricComplete (G sl) := hGsl
     obtain ⟨neck, hneck⟩ :=
       (W₀.scaleMetric (R (f (ψ (σ (ρ m))))) hRn).exists_localNeck_of_localPull_product_close gs

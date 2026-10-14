@@ -747,100 +747,71 @@ lemma gradTermDirCLM_frame_independent
   apply ContinuousLinearMap.ext
   intro w
   rw [gradTermDirCLM_apply, gradTermDirCLM_apply]
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 s x
-  intro D
+  have hunit (T U : TensorRSSpace 0 s I x)
+      (h : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
+          (unitZeroSec (I := I) (M := M) x) =
+        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from U)
+          (unitZeroSec (I := I) (M := M) x)) : T = U := by
+    apply tensorRSSpace_ext (𝕜 := ℝ) 0 s x
+    intro D
+    conv_lhs => rw [tensor0S_zero_span (I := I) (M := M) x D, ContinuousLinearMap.map_smul]
+    conv_rhs => rw [tensor0S_zero_span (I := I) (M := M) x D, ContinuousLinearMap.map_smul]
+    exact congrArg (fun V : Tensor0SSpace s I x => tensor00Scalar (I := I) (M := M) x D • V) h
+  have htraceSlice
+      (K : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
+      (L : TangentSpace I x →ₗ[ℝ] TensorRSSpace 0 s I x)
+      (vB vC : Fin (Module.finrank ℝ E) → TangentSpace I x)
+      (hs : ∑ i : Fin (Module.finrank ℝ E), vB i = ∑ i : Fin (Module.finrank ℝ E), vC i)
+      (m : Fin s → E) :
+      (∑ i : Fin (Module.finrank ℝ E),
+        ((2 : ℝ) * K (B i x) (B i x) -
+          Tensor0SSpace.toModel
+            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from L (vB i))
+              (unitZeroSec (I := I) (M := M) x)) m)) =
+      ∑ i : Fin (Module.finrank ℝ E),
+        ((2 : ℝ) * K (C i x) (C i x) -
+          Tensor0SSpace.toModel
+            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from L (vC i))
+              (unitZeroSec (I := I) (M := M) x)) m) := by
+    rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib]
+    apply congrArg₂ (fun a b : ℝ => a - b)
+    · rw [← Finset.mul_sum, ← Finset.mul_sum]
+      apply congrArg (fun z : ℝ => 2 * z)
+      rw [orthonormal_basis_bilin_trace (I := I) g x K (fun i => B i x) hBorth,
+        orthonormal_basis_bilin_trace (I := I) g x K (fun i => C i x) hCorth]
+    · have hL (v : Fin (Module.finrank ℝ E) → TangentSpace I x) :
+          (∑ i : Fin (Module.finrank ℝ E),
+            Tensor0SSpace.toModel
+              ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from L (v i))
+                (unitZeroSec (I := I) (M := M) x)) m) =
+          Tensor0SSpace.toModel
+            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
+              L (∑ i : Fin (Module.finrank ℝ E), v i))
+              (unitZeroSec (I := I) (M := M) x)) m := by
+        rw [map_sum L]
+        exact (toModel_unit_finsum (I := I) (M := M) s x Finset.univ
+          (fun i => L (v i)) m).symm
+      rw [hL vB, hL vC, hs]
+  apply hunit
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
-  have hredD : ∀ F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b,
-      Tensor0SSpace.toModel
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-            ∑ i : Fin (Module.finrank ℝ E),
-              ((2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (F i x) w
-                  (tensorSlotZeroEvalFib (I := I) (M := M) x s (F i x) Wx) -
-                tensorSlotZeroEvalFib (I := I) (M := M) x s
-                  (riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x)) Wx)) D) m =
-        tensor00Scalar (I := I) (M := M) x D *
-          ∑ i : Fin (Module.finrank ℝ E),
-            Tensor0SSpace.toModel
-              ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-                (2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (F i x) w
-                    (tensorSlotZeroEvalFib (I := I) (M := M) x s (F i x) Wx) -
-                  tensorSlotZeroEvalFib (I := I) (M := M) x s
-                    (riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x)) Wx)
-                (unitZeroSec (I := I) (M := M) x)) m := by
-    intro F
-    set T : TensorRSSpace 0 s I x :=
-      ∑ i : Fin (Module.finrank ℝ E),
-        ((2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (F i x) w
-            (tensorSlotZeroEvalFib (I := I) (M := M) x s (F i x) Wx) -
-          tensorSlotZeroEvalFib (I := I) (M := M) x s
-            (riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x)) Wx) with hT
-    have hstep : Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T) D) m =
-        tensor00Scalar (I := I) (M := M) x D *
-          Tensor0SSpace.toModel
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
-              (unitZeroSec (I := I) (M := M) x)) m := by
-      conv_lhs => rw [tensor0S_zero_span (I := I) (M := M) x D]
-      rw [ContinuousLinearMap.map_smul]
-      simp only [Tensor0SSpace.toModel_smul,
-        smul_apply, smul_eq_mul]
-    rw [hstep, hT]
-    apply congrArg (fun z : ℝ => tensor00Scalar (I := I) (M := M) x D * z)
-    exact toModel_unit_finsum (I := I) (M := M) s x Finset.univ
-      (fun i => (2 : ℝ) • riemannOp (tensorCov (I := I) g 0 s) x (F i x) w
-            (tensorSlotZeroEvalFib (I := I) (M := M) x s (F i x) Wx) -
-          tensorSlotZeroEvalFib (I := I) (M := M) x s
-            (riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x)) Wx) m
-  rw [hredD B, hredD C]
-  apply congrArg (fun z : ℝ => tensor00Scalar (I := I) (M := M) x D * z)
+  rw [toModel_unit_finsum, toModel_unit_finsum]
   rw [Finset.sum_congr rfl (fun i _ =>
     gradTermDirCLM_summand_toModel (I := I) (M := M) g s x B w Wx m i),
     Finset.sum_congr rfl (fun i _ =>
     gradTermDirCLM_summand_toModel (I := I) (M := M) g s x C w Wx m i)]
-  rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib]
-  apply congrArg₂ (fun a b : ℝ => a - b)
-  · rw [← Finset.mul_sum, ← Finset.mul_sum]
-    apply congrArg (fun z : ℝ => 2 * z)
-    rw [orthonormal_basis_bilin_trace (I := I) g x
-      (curvatureGradContractionBilin (I := I) (M := M) g s x w Wx m)
-        (fun i => B i x) hBorth,
-      orthonormal_basis_bilin_trace (I := I) g x
-        (curvatureGradContractionBilin (I := I) (M := M) g s x w Wx m)
-        (fun i => C i x) hCorth]
-  · have hsliceSum : ∀ F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b,
-        (∑ i : Fin (Module.finrank ℝ E),
-            Tensor0SSpace.toModel ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-              tensorSlotZeroEvalFib (I := I) (M := M) x s
-                (riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x)) Wx)
-              (unitZeroSec (I := I) (M := M) x)) m) =
-          Tensor0SSpace.toModel ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-            tensorSlotZeroEvalFib (I := I) (M := M) x s
-              (∑ i : Fin (Module.finrank ℝ E),
-                riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x)) Wx)
-            (unitZeroSec (I := I) (M := M) x)) m := by
-      intro F
-      let sliceLM : TangentSpace I x →ₗ[ℝ] TensorRSSpace 0 s I x :=
-        { toFun := fun v => tensorSlotZeroEvalFib (I := I) (M := M) x s v Wx
-          map_add' := fun v v' => slot0SliceFib_dir_add (I := I) (M := M) x s v v' Wx
-          map_smul' := fun c v => slot0SliceFib_dir_smul (I := I) (M := M) x s c v Wx }
-      have hdir : tensorSlotZeroEvalFib (I := I) (M := M) x s
-            (∑ i : Fin (Module.finrank ℝ E),
-              riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x)) Wx =
-          ∑ i : Fin (Module.finrank ℝ E),
-            tensorSlotZeroEvalFib (I := I) (M := M) x s
-              (riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x)) Wx :=
-        map_sum sliceLM (fun i => riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x))
-          Finset.univ
-      rw [hdir]
-      exact (toModel_unit_finsum (I := I) (M := M) s x Finset.univ
-        (fun i => tensorSlotZeroEvalFib (I := I) (M := M) x s
-          (riemannOp (LeviCivita (I := I) g) x (F i x) w (F i x)) Wx) m).symm
-    rw [hsliceSum B, hsliceSum C]
-    rw [frameSum_riemannOp_LeviCivita_eq_neg_ricEndoRaised (I := I) (M := M) g x
-        (fun i => B i x) hBorth w,
-      frameSum_riemannOp_LeviCivita_eq_neg_ricEndoRaised (I := I) (M := M) g x
-        (fun i => C i x) hCorth w]
+  let sliceLM : TangentSpace I x →ₗ[ℝ] TensorRSSpace 0 s I x :=
+    { toFun := fun v => tensorSlotZeroEvalFib (I := I) (M := M) x s v Wx
+      map_add' := fun v v' => slot0SliceFib_dir_add (I := I) (M := M) x s v v' Wx
+      map_smul' := fun c v => slot0SliceFib_dir_smul (I := I) (M := M) x s c v Wx }
+  exact htraceSlice
+    (curvatureGradContractionBilin (I := I) (M := M) g s x w Wx m) sliceLM
+    (fun i => riemannOp (LeviCivita (I := I) g) x (B i x) w (B i x))
+    (fun i => riemannOp (LeviCivita (I := I) g) x (C i x) w (C i x))
+    ((frameSum_riemannOp_LeviCivita_eq_neg_ricEndoRaised (I := I) (M := M) g x
+      (fun i => B i x) hBorth w).trans
+      (frameSum_riemannOp_LeviCivita_eq_neg_ricEndoRaised (I := I) (M := M) g x
+        (fun i => C i x) hCorth w).symm) m
 
 end Curvature
 end Geometry

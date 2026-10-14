@@ -82,6 +82,78 @@ open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private theorem deTurckLieConnectionDifferenceDerivativeCovGrad_toModel_repr
+    (g₀ gc : SmoothRiemannianMetric I M) (x : M)
+    (om : Tensor0SSpace 1 I x) (w : Fin 3 → E) :
+    Tensor0SSpace.toModel
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) gc g₀)).toSection x) om)
+      w =
+    cotangentToDual (I := I) (x := x) om
+      (covDerivConnectionDifference (I := I) g₀ gc
+        (smoothExtensionTangent (I := I) x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0)))
+        (smoothExtensionTangent (I := I) x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
+        (smoothExtensionTangent (I := I) x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))) x) := by
+  classical
+  let v : Fin 3 → TangentSpace I x := fun i =>
+    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w i)
+  have hb := connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) gc g₀
+    (deTurckLieConnectionDifferenceDerivativeCovectorExtensionSection (I := I) (M := M) g₀ x om)
+    (smoothExtensionTangentSection (I := I) (M := M) x (v 0))
+    (smoothExtensionTangentSection (I := I) (M := M) x (v 1))
+    (smoothExtensionTangentSection (I := I) (M := M) x (v 2)) x
+  rw [deTurckLieConnectionDifferenceDerivativeCovectorExtensionSection_self (I := I) (M := M) g₀ x om] at hb
+  rw [show smoothExtensionTangentSection (I := I) (M := M) x (v 0) x = v 0 from
+    smoothExtensionTangent_eq (I := I) x (v 0)] at hb
+  rw [show smoothExtensionTangentSection (I := I) (M := M) x (v 1) x = v 1 from
+    smoothExtensionTangent_eq (I := I) x (v 1)] at hb
+  rw [show smoothExtensionTangentSection (I := I) (M := M) x (v 2) x = v 2 from
+    smoothExtensionTangent_eq (I := I) x (v 2)] at hb
+  rw [show (Fin.cons
+      (tangentSpaceModelContinuousLinearEquiv (I := I) x (v 0))
+      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (v 1))
+        ![tangentSpaceModelContinuousLinearEquiv (I := I) x (v 2)]) : Fin 3 → E) = w from by
+    funext k
+    fin_cases k <;>
+      exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).apply_symm_apply _] at hb
+  exact hb.trans (cotangentToDual_apply (I := I) (x := x) om _).symm
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_toModel_repr
+    (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
+    (om : Tensor0SSpace 1 I x) (w : Fin 3 → E) :
+    Tensor0SSpace.toModel
+        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 2
+            (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg)).toSection x) om) w =
+      cotangentToDual (I := I) (x := x) om
+        (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x
+          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
+          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
+          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2))) := by
+  classical
+  let v : Fin 3 → TangentSpace I x := fun i =>
+    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w i)
+  change Tensor0SSpace.toModel
+    ((cometricRaiseSlot0Fib g₀ 2 x
+      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
+        (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg).toSection x)
+        (unitTensor (I := I) (M := M) x))) om) w = _
+  rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 2 x _ om,
+    interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) 3 x
+      (inverseMetricSharpFib (I := I) g₀ x om) _ w]
+  change unitModel (I := I) (M := M) g₀ 4
+    (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg) x
+    (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
+      (inverseMetricSharpFib (I := I) g₀ x om)) w) = _
+  rw [deTurckLieConnectionDifferenceDerivativeLoweredCc_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x]
+  change g₀.inner x
+    (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (v 0) (v 1) (v 2))
+    (inverseMetricSharpFib (I := I) g₀ x om) = _
+  exact (cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M)
+    g₀ x om (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (v 0) (v 1) (v 2))).symm
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_repr (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     cometricRaiseSlot0Field (I := I) (M := M) g₀ 2
         (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg) =
@@ -138,34 +210,7 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_repr (g₀ g₁ 
           (smoothExtensionTangent (I := I) x (v 2))
           (smoothExtensionTangent (I := I) x (v 1)) x) := by
     intro gc
-    have hb := connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) gc g₀
-      (deTurckLieConnectionDifferenceDerivativeCovectorExtensionSection (I := I) (M := M) g₀ x om)
-      (smoothExtensionTangentSection (I := I) (M := M) x (v 0))
-      (smoothExtensionTangentSection (I := I) (M := M) x (v 1))
-      (smoothExtensionTangentSection (I := I) (M := M) x (v 2)) x
-    rw [deTurckLieConnectionDifferenceDerivativeCovectorExtensionSection_self (I := I) (M := M) g₀ x om] at hb
-    rw [show smoothExtensionTangentSection (I := I) (M := M) x (v 0) x = v 0 from
-      smoothExtensionTangent_eq (I := I) x (v 0)] at hb
-    rw [show smoothExtensionTangentSection (I := I) (M := M) x (v 1) x = v 1 from
-      smoothExtensionTangent_eq (I := I) x (v 1)] at hb
-    rw [show smoothExtensionTangentSection (I := I) (M := M) x (v 2) x = v 2 from
-      smoothExtensionTangent_eq (I := I) x (v 2)] at hb
-    rw [show (Fin.cons
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x (v 0))
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (v 1))
-          ![tangentSpaceModelContinuousLinearEquiv (I := I) x (v 2)]) : Fin 3 → E) = w from by
-      funext k
-      fin_cases k <;> simp [v]] at hb
-    rw [hb]
-    rw [show covDerivConnectionDifference (I := I) g₀ gc
-        (fun b => smoothExtensionTangentSection (I := I) (M := M) x (v 0) b)
-        (fun b => smoothExtensionTangentSection (I := I) (M := M) x (v 2) b)
-        (fun b => smoothExtensionTangentSection (I := I) (M := M) x (v 1) b) x =
-      covDerivConnectionDifference (I := I) g₀ gc
-        (smoothExtensionTangent (I := I) x (v 0))
-        (smoothExtensionTangent (I := I) x (v 2))
-        (smoothExtensionTangent (I := I) x (v 1)) x from rfl]
-    exact (cotangentToDual_apply (I := I) (x := x) om _).symm
+    exact deTurckLieConnectionDifferenceDerivativeCovGrad_toModel_repr g₀ gc x om w
   have hswap0 : (Equiv.swap (0 : Fin 3) 2) 0 = 2 := Equiv.swap_apply_left 0 2
   have hswap1 : (Equiv.swap (0 : Fin 3) 2) 1 = 1 := by decide
   have hswap2 : (Equiv.swap (0 : Fin 3) 2) 2 = 0 := Equiv.swap_apply_right 0 2
@@ -181,12 +226,10 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_repr (g₀ g₁ 
         (PDE.DeTurck.connectionDifference (I := I) gb g₀ x
           (PDE.DeTurck.connectionDifference (I := I) ga g₀ x (v (σ 1)) (v (σ 2))) (v (σ 0))) := by
     intro σ ga gb
-    rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 σ
-          (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ ga gb)).toSection x) om) =
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          tensorRSDomDomCongr σ ((deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ ga gb).toSection x)) om) from by
-      rw [rsDomDomCongrSection_toSection]]
+    change Tensor0SSpace.toModel
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        tensorRSDomDomCongr σ
+          ((deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ ga gb).toSection x)) om) w = _
     rw [toModel_rsDomDomCongr_apply (I := I) (M := M) σ
       ((deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ ga gb).toSection x) om]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
@@ -199,39 +242,7 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_repr (g₀ g₁ 
           (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg)).toSection x) om) w =
       cotangentToDual (I := I) (x := x) om
         (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (v 0) (v 1) (v 2)) := by
-    rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (cometricRaiseSlot0Field (I := I) (M := M) g₀ 2
-          (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg)).toSection x) om) =
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          cometricRaiseSlot0Fib g₀ 2 x
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
-              (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg).toSection x)
-              (unitTensor (I := I) (M := M) x))) om) from by
-      rw [cometricRaiseSlot0Field_toSection]]
-    rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 2 x _ om]
-    rw [interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) 3 x
-      (inverseMetricSharpFib (I := I) g₀ x om) _ w]
-    rw [show Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg).toSection x)
-          (unitTensor (I := I) (M := M) x)) =
-        unitModel (I := I) (M := M) g₀ 4 (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg) x
-        from rfl]
-    rw [deTurckLieConnectionDifferenceDerivativeLoweredCc_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x]
-    rw [show (Fin.cons
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (inverseMetricSharpFib (I := I) g₀ x om)) w : Fin 4 → E) 1 = w 0 from rfl]
-    rw [show (Fin.cons
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (inverseMetricSharpFib (I := I) g₀ x om)) w : Fin 4 → E) 2 = w 1 from rfl]
-    rw [show (Fin.cons
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (inverseMetricSharpFib (I := I) g₀ x om)) w : Fin 4 → E) 3 = w 2 from rfl]
-    change g₀.inner x
-      (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (v 0) (v 1) (v 2))
-      (inverseMetricSharpFib (I := I) g₀ x om) = _
-    rw [cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om
-      (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (v 0) (v 1) (v 2))]
+    exact deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_toModel_repr g₀ g₁ g_bg x om w
   rw [hL]
   rw [deTurckLieConnectionDifferenceDerivativeKernelRaisedCc]
   rw [hexp_add, hexp_sub, hexp_add, hexp_sub, hexp_sub, hexp_add, hexp_sub]

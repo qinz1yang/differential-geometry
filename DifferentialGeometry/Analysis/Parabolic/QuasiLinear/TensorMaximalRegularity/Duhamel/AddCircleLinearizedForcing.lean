@@ -545,6 +545,69 @@ private theorem compLpL_ae_eq_of_eq
   filter_upwards [D.coeFn_compLpL U] with t ht
   exact ht.symm.trans (congrArg (fun z : Lp Y 2 μ => z t) h)
 
+private theorem compLpL_add_ae_eq_of_eq
+    {α X Y Z : Type*} [MeasurableSpace α]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (μ : Measure α) (D : X →L[ℝ] Z) (K : Y →L[ℝ] Z)
+    (F : Lp X 2 μ) (U : Lp Y 2 μ) (V : Lp Z 2 μ)
+    (h : V = D.compLpL 2 μ F + K.compLpL 2 μ U) :
+    ∀ᵐ t ∂μ, V t = D (F t) + K (U t) := by
+  refine (compLpL_add_ae_eq μ D K F U).mono ?_
+  intro t ht
+  exact (congrArg (fun z : Lp Z 2 μ => z t) h).trans ht
+
+private theorem piLp_forcing_transport_ae_eq
+    {α ι X Y H W L E : Type*} [MeasurableSpace α] [Fintype ι]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [NormedAddCommGroup L] [NormedSpace ℝ L]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (μ : Measure α) (E₀ : Y →L[ℝ] E) (Ds : X →L[ℝ] Y) (Dh : H →L[ℝ] W)
+    (N : W →L[ℝ] L) (B : L →L[ℝ] W) (Lh : H →L[ℝ] X) (Ll : L →L[ℝ] Y)
+    (F : Lp (PiLp 2 (fun _ : ι => X)) 2 μ)
+    (U : Lp (PiLp 2 (fun _ : ι => H)) 2 μ)
+    (G : Lp (PiLp 2 (fun _ : ι => Y)) 2 μ)
+    (V : Lp (PiLp 2 (fun _ : ι => L)) 2 μ)
+    (Φ : α → ι → W → E) (hBN : ∀ w, B (N w) = w)
+    (hG : G = (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Ds)).compLpL 2 μ F +
+      ((ContinuousLinearMap.piLpMap 2 (fun _ : ι => Ds)).comp
+          (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Lh)) -
+        (ContinuousLinearMap.piLpMap 2 (fun _ : ι => Ll)).comp
+          (ContinuousLinearMap.piLpMap 2 (fun _ : ι => N.comp Dh))).compLpL 2 μ U)
+    (hV : (ContinuousLinearMap.piLpMap 2 (fun _ : ι => N.comp Dh)).compLpL 2 μ U = V)
+    (hscalar : ∀ᵐ t ∂μ, ∀ i,
+      (E₀.comp Ds) (F t i) +
+        ((E₀.comp Ds).comp Lh - (E₀.comp (Ll.comp N)).comp Dh) (U t i) =
+          Φ t i (Dh (U t i))) :
+    ∀ᵐ t ∂μ, ∀ i, E₀ (G t i) = Φ t i (B (V t i)) := by
+  let Dv := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Ds)
+  let Dhv := ContinuousLinearMap.piLpMap 2 (fun _ : ι => N.comp Dh)
+  let Lhv := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Lh)
+  let Llv := ContinuousLinearMap.piLpMap 2 (fun _ : ι => Ll)
+  let K := Dv.comp Lhv - Llv.comp Dhv
+  have hGa : ∀ᵐ t ∂μ, G t = Dv (F t) + K (U t) :=
+    compLpL_add_ae_eq_of_eq μ Dv K F U G hG
+  have hVa : ∀ᵐ t ∂μ, Dhv (U t) = V t :=
+    compLpL_ae_eq_of_eq μ Dhv U V hV
+  filter_upwards [hscalar, hGa, hVa] with t ht hgt hvt
+  intro i
+  have hvi : N (Dh (U t i)) = V t i := congrArg (fun z => z i) hvt
+  have hi : Dh (U t i) = B (V t i) :=
+    (hBN (Dh (U t i))).symm.trans (congrArg B hvi)
+  have hGi : E₀ (G t i) = (E₀.comp Ds) (F t i) +
+      ((E₀.comp Ds).comp Lh - (E₀.comp (Ll.comp N)).comp Dh) (U t i) := by
+    have hcomponent : G t i = Ds (F t i) +
+        (Ds (Lh (U t i)) - Ll (N (Dh (U t i)))) :=
+      congrArg (fun z => z i) hgt
+    exact (congrArg E₀ hcomponent).trans
+      ((map_add E₀ _ _).trans
+        (congrArg (fun z => E₀ (Ds (F t i)) + z) (map_sub E₀ _ _)))
+  exact hGi.trans ((ht i).trans (congrArg (Φ t i) hi))
+
 theorem iteratedParameterDerivativeDuhamelForcing_ae_eq
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -623,56 +686,25 @@ theorem iteratedParameterDerivativeDuhamelForcing_ae_eq
       (tensorHsInclusion (g := g) (r := 0) (s := 0)
         (by push_cast; linarith :
           ((0 + (k + 2) : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ)))
-  let Dv : (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ)))) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ))) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Ds)
-  let Dhv : (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2))) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 2)) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => N.comp Dh)
-  let Lhv : (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2))) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ))) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι => Lh)
-  let Llv : (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ) + 2))) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ))) :=
-    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorScaleLaplacian (g := g) (r := 0) (s := 0) ((0 : ℕ) : ℝ))
-  let K : (PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 2))) →L[ℝ]
-      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((0 : ℕ) : ℝ))) :=
-    Dv.comp Lhv - Llv.comp Dhv
-  have hG : G = Dv.compLpL 2 (timeMeasure T) F + K.compLpL 2 (timeMeasure T) U := by
-    rfl
-  have hGa : ∀ᵐ t ∂timeMeasure T, G t = Dv (F t) + K (U t) := by
-    simpa only [← hG] using compLpL_add_ae_eq (timeMeasure T) Dv K F U
-  have hfield := (iteratedParameterDerivative_duhamel_vector_eq g 0 (k + 2) hT F).1
-  change Dhv.compLpL 2 (timeMeasure T) U = V at hfield
-  have hVa : ∀ᵐ t ∂timeMeasure T, Dhv (U t) = V t :=
-    compLpL_ae_eq_of_eq (timeMeasure T) Dhv U V hfield
-  filter_upwards [heq, hGa, hVa] with t ht hgt hvt
-  intro i
-  have hi : Dh (U t i) = B (V t i) := by
-    have h := congrArg B (congrArg (fun z => z i) hvt)
-    simpa only [Dhv, B, N, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.piLpMap_apply, ← tensorHsInclusion_trans_apply,
-      tensorHsInclusion_refl_apply] using h
-  have hGi : E₀ (G t i) = D (F t i) + (D.comp Lh - L₀.comp Dh) (U t i) := by
-    rw [hgt]
-    change E₀ (Ds (F t i) +
-      (Ds (Lh (U t i)) - tensorScaleLaplacian (g := g) (r := 0) (s := 0)
-        ((0 : ℕ) : ℝ) (N (Dh (U t i))))) =
-      E₀ (Ds (F t i)) + (E₀ (Ds (Lh (U t i))) -
-        E₀ (tensorScaleLaplacian (g := g) (r := 0) (s := 0)
-          ((0 : ℕ) : ℝ) (N (Dh (U t i)))))
-    rw [map_add, map_sub]
-  have hs := AddCircle.iteratedParameterDerivative_parabolic_equation g k
-    (f₀ i) (U t i) (a t) (b t i) (F t i) (ht i)
-  let R := Z (iteratedParameterDerivativeMulRemainderHs g 1 (by omega) k
-      (Ra (a t)) (Rw (Qh (f₀ i + U t i)))) +
-    m (C (A (a t))) (D (Qh (f₀ i))) +
-      ((k + 2 : ℕ) : ℝ) • m (C (A₁ (a t))) (Z (W₁ (Qh (f₀ i)))) + D (b t i)
-  exact hGi.trans (hs.trans (congrArg
-    (fun z : TensorHs g 0 0 ((2 : ℕ) : ℝ) =>
-      m (C (A (a t)) - q) (Q₀ z) +
-        m (((k + 2 : ℕ) : ℝ) • C (A₁ (a t)) - d) (D₀ z) + R) hi))
+  let Ll := tensorScaleLaplacian (g := g) (r := 0) (s := 0) ((0 : ℕ) : ℝ)
+  let Φ (t : ℝ) (i : ι) (z : TensorHs g 0 0 ((2 : ℕ) : ℝ)) :=
+    m (C (A (a t)) - q) (Q₀ z) +
+      m (((k + 2 : ℕ) : ℝ) • C (A₁ (a t)) - d) (D₀ z) +
+      (Z (iteratedParameterDerivativeMulRemainderHs g 1 (by omega) k
+          (Ra (a t)) (Rw (Qh (f₀ i + U t i)))) +
+        m (C (A (a t))) (D (Qh (f₀ i))) +
+          ((k + 2 : ℕ) : ℝ) • m (C (A₁ (a t))) (Z (W₁ (Qh (f₀ i)))) + D (b t i))
+  have hBN (w : TensorHs g 0 0 ((2 : ℕ) : ℝ)) : B (N w) = w := by
+    simp only [B, N, ← tensorHsInclusion_trans_apply, tensorHsInclusion_refl_apply]
+  refine piLp_forcing_transport_ae_eq (timeMeasure T) E₀ Ds Dh N B Lh Ll
+    F U G V Φ hBN ?_ ?_ ?_
+  · rfl
+  · exact (iteratedParameterDerivative_duhamel_vector_eq g 0 (k + 2) hT F).1
+  · filter_upwards [heq] with t ht
+    intro i
+    change D (F t i) + (D.comp Lh - L₀.comp Dh) (U t i) = Φ t i (Dh (U t i))
+    exact AddCircle.iteratedParameterDerivative_parabolic_equation g k
+      (f₀ i) (U t i) (a t) (b t i) (F t i) (ht i)
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end

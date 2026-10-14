@@ -983,8 +983,12 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
     (fun j => (d j).precision_pos) f hf hd R).1
   let : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos
     (fun j => (d j).precision_pos) f hf hd R).2
-  choose oQ oRet oDisc B aCap hboundary E hDisc hCap htrace htubes hG hL hOld hBoundary
-    hpin hfloor hvol hrec dCap hcapMap hcapSide w hOutput hw hcapPrecision hlow using hevent
+  refine ⟨r,hr,hle,lambda,hlambda,F,K,hK,hfix,hF,hcore,e,t,a,ν,x₀,d,hcenter,ha,hside,hmap,
+    hf,hd,hlocal,hRet,hfaces,horiginal,?_⟩
+  obtain ⟨oQ, oRet, oDisc, B, aCap, hboundary, E, hproperties⟩ := hevent
+  refine ⟨oQ, oRet, oDisc, B, aCap, hboundary, E, ?_⟩
+  choose hDisc hCap htrace htubes hG hL hOld hBoundary hpin hfloor hvol hrec dCap
+    hcapMap hcapSide w hOutput hw hcapPrecision hlow using hproperties
   have hcapMake := hcapScalar (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
     f hf hd hlocal R hnontrivial
     (t₀ := D.startTime) (t₁ := D.endTime) (D := Dcap) (ε := accuracy) (m := m)
@@ -997,9 +1001,7 @@ theorem exists_horn_cut_metricCutCapEvent_of_base_scalar_bound :
     intro q hq
     convert hbound q hq using 1
     ring
-  refine ⟨r,hr,hle,lambda,hlambda,F,K,hK,hfix,hF,hcore,e,t,a,ν,x₀,d,hcenter,ha,hside,hmap,
-    hf,hd,hlocal,hRet,hfaces,horiginal,?_⟩
-  exact ⟨oQ,oRet,oDisc,B,aCap,hboundary,E,hDisc,hCap,htrace,htubes,hG,hL,hOld,hBoundary,
+  exact ⟨hDisc,hCap,htrace,htubes,hG,hL,hOld,hBoundary,
     hpin,hfloor,hvol,hrec,dCap,hcapMap,hcapSide,w,hOutput,hw,hbound'⟩
 
 theorem exists_horn_cut_metricCutCapEvent_at_base_bounded_scale :

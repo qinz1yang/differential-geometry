@@ -198,13 +198,14 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
     exact h3CovsumC_nonneg _ _
   have hA : 0 ≤ A := by
     dsimp only [A]
-    positivity
+    exact mul_nonneg
+      (mul_nonneg (mul_nonneg (mul_nonneg hKedge hC6two) hC63) hC6four) hC3
   have hB : 0 ≤ B := by
     dsimp only [B]
-    positivity
+    exact mul_nonneg (mul_nonneg hKedge hCmor) (sq_nonneg C2)
   have hC : 0 ≤ C := by
     dsimp only [C]
-    positivity
+    exact mul_nonneg (by norm_num) (add_nonneg hA hB)
   refine ⟨C, hC, ?_⟩
   intro g hEq hjet T hδ hδZ qA qB q epsilon hepsilon R hR hT2
   let hδ₀_lt : δ₀ < 1 := lt_of_le_of_lt hδ₀_half (by norm_num)
@@ -285,7 +286,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
         ‖ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) W‖ := by
     have hspectral := cc_h1_jet_sq (I := I) (M := M) g W
     have hintrinsic := smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 2 W
-    nlinarith [
+    nlinarith only [hspectral, hintrinsic,
       norm_nonneg (ccTensorToHs (I := I) (M := M) g 2 (1 : ℝ) W),
       norm_nonneg (⟨W⟩ : SmoothCcTensorH1 g 0 2)]
   have hLT6 :
@@ -313,19 +314,18 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
     refine le_of_sq_le_sq ?_
       (add_nonneg (norm_nonneg D2T) (norm_nonneg D3T))
     rw [hsq, hcompD2]
-    nlinarith [mul_nonneg (norm_nonneg D2T) (norm_nonneg D3T)]
+    nlinarith only [mul_nonneg (norm_nonneg D2T) (norm_nonneg D3T)]
   have hsum3 :
       (∑ j ∈ Finset.range 4,
         ‖iteratedCovGrad (I := I) g 0 2 j T‖) ≤ C3 * y := by
-    simpa only [C3, y] using
-      (covsum_hs_three (I := I) (M := M) g 2 hact2 hact3 T)
+    exact covsum_hs_three (I := I) (M := M) g 2 hact2 hact3 T
   have hD2tail : ‖D2T‖ + ‖D3T‖ ≤
       ∑ j ∈ Finset.range 4,
         ‖iteratedCovGrad (I := I) g 0 2 j T‖ := by
     dsimp only [D2T, D3T]
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
       iteratedCovGrad_zero, Nat.reduceAdd]
-    nlinarith [norm_nonneg T,
+    linarith only [norm_nonneg T,
       norm_nonneg (iteratedCovGrad (I := I) g 0 2 1 T)]
   have hD2H1 :
       ‖(⟨D2T⟩ : SmoothCcTensorH1 g 0 4)‖ ≤ C3 * y :=
@@ -361,14 +361,12 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
           (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g 0 2 j LT‖)
           (fun j _ => norm_nonneg _) (show 2 ∈ Finset.range 3 by norm_num)
       _ ≤ C2 * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) LT‖ := by
-        simpa only [C2] using
-          (covsum_hs_two (I := I) (M := M) g 2 hact2 LT)
+        exact covsum_hs_two (I := I) (M := M) g 2 hact2 LT
       _ = C2 * z := by rw [hshift2]
   have hsumT :
       (∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 0 2 j T‖) ≤ C2 * x := by
-    simpa only [C2, x] using
-      (covsum_hs_two (I := I) (M := M) g 2 hact2 T)
+    exact covsum_hs_two (I := I) (M := M) g 2 hact2 T
   have hTcap : ∀ p : M,
       fiberLpFun g 0 2 T p ≤ Cmor * C2 * R := by
     intro p
@@ -396,31 +394,28 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
         _ ≤ Cmor ^ 2 * (C2 * R) ^ 2 :=
           mul_le_mul_of_nonneg_left hsqsum (sq_nonneg Cmor)
         _ = (Cmor * C2 * R) ^ 2 := by ring
-    have hcap_nonneg : 0 ≤ Cmor * C2 * R := by positivity
+    have hcap_nonneg : 0 ≤ Cmor * C2 * R :=
+      mul_nonneg (mul_nonneg hCmor hC2) hR
     have hroot := Real.sqrt_le_sqrt hriemannianFiberNormSq
     simpa only [fiberLpFun, Real.sqrt_sq hcap_nonneg] using hroot
   have hQTL : ∀ p : M,
       fiberLpFun g 0 4 QTL p ≤
         Kedge * fiberLpFun g 0 2 LT p * fiberLpFun g 0 2 V p := by
     intro p
-    simpa only [QTL] using
-      (hedge g T LT V hδ₀_nonneg hδ₀_half hδ₀_lt hδ hδZ
-        qA qB q epsilon hepsilon p)
+    exact hedge g T LT V hδ₀_nonneg hδ₀_half hδ₀_lt hδ hδZ
+      qA qB q epsilon hepsilon p
   have hQLT : ∀ p : M,
       fiberLpFun g 0 4 QLT p ≤
         Kedge * fiberLpFun g 0 2 T p * fiberLpFun g 0 2 V p := by
     intro p
-    simpa only [QLT] using
-      (hedge g T T V hδ₀_nonneg hδ₀_half hδ₀_lt hδ hδZ
-        qA qB q epsilon hepsilon p)
+    exact hedge g T T V hδ₀_nonneg hδ₀_half hδ₀_lt hδ hδZ
+      qA qB q epsilon hepsilon p
   have hpathTL : Inner.inner ℝ V YTL = Inner.inner ℝ QTL D2T := by
-    simpa only [YTL, QTL, D2T] using
-      (ricciDeTurckTopOrderPathIntegral_inner (I := I) (M := M) g T LT T V hδ₀_lt
-        hδ hδZ qA qB q epsilon)
+    exact ricciDeTurckTopOrderPathIntegral_inner (I := I) (M := M) g T LT T V hδ₀_lt
+      hδ hδZ qA qB q epsilon
   have hpathLT : Inner.inner ℝ V YLT = Inner.inner ℝ QLT D2LT := by
-    simpa only [YLT, QLT, D2LT] using
-      (ricciDeTurckTopOrderPathIntegral_inner (I := I) (M := M) g T T LT V hδ₀_lt
-        hδ hδZ qA qB q epsilon)
+    exact ricciDeTurckTopOrderPathIntegral_inner (I := I) (M := M) g T T LT V hδ₀_lt
+      hδ hδZ qA qB q epsilon
   have hholderTL := fiber_mul3_l632 (I := I) (M := M) g
     0 2 0 4 0 2 LT D2T V
   have htermTL : |Inner.inner ℝ V YTL| ≤ A * y ^ 2 * z := by
@@ -454,7 +449,8 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
         rw [hVnorm]
         dsimp only [A]
         ring
-  have hcap_nonneg : 0 ≤ Cmor * C2 * R := by positivity
+  have hcap_nonneg : 0 ≤ Cmor * C2 * R :=
+    mul_nonneg (mul_nonneg hCmor hC2) hR
   have hholderLT := fiber_mul3_linf22 (I := I) (M := M) g
     0 2 0 4 0 2 T D2LT V (Cmor * C2 * R) hcap_nonneg hTcap
   have htermLT : |Inner.inner ℝ V YLT| ≤ B * R * z ^ 2 := by
@@ -499,8 +495,12 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
       2 * |Inner.inner ℝ V (YTL + YLT)| ≤
           2 * (A * y ^ 2 * z + B * R * z ^ 2) :=
         mul_le_mul_of_nonneg_left hsum (by norm_num)
-      _ ≤ 2 * (A * (R * z) * z + B * R * z ^ 2) := by
-        gcongr
+      _ ≤ 2 * (A * (R * z) * z + B * R * z ^ 2) :=
+        mul_le_mul_of_nonneg_left
+          (add_le_add
+            (mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_left hy2Rz hA) hz) (le_refl (B * R * z ^ 2)))
+          (by norm_num)
       _ = C * R * z ^ 2 := by
         dsimp only [C]
         ring

@@ -811,7 +811,7 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     filter_upwards [hdistQ D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
     intro x hx v hav hvs hvT tr
     refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-    exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
+    exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
   -- slice 环：槽 `hbcadC`（以 kernel 的 slice 专用输入为前提）
   have hbcad := hbcadC hκ hρV hroom hdistσ hκR hclosG hκRF hclosGF
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
@@ -826,25 +826,22 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
         (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
           ).neck.scale :=
     fun n i hi b => by
-      rw [hqc n]
-      exact hscaleK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b
+      exact (congrArg (fun q : ℝ => ((n : ℝ) + 1) * q) (hqc n)).le.trans
+        (hscaleK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b)
   have hslab' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
     fun n => RetainedCoreHistory.eventSlabsDerivative_mono_P6D (hslabK n) (hQq n)
   have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
-  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
+    exact (add_pos_of_nonneg_of_pos n.cast_nonneg zero_lt_one).trans_le (hqcan n)
+  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by rfl
   have hderG : ∀ n, (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t n) :=
     fun n x v hv hR => by
       have hlt : qcan n < (G n).flow.scalar v x := by
-        have := hq0 n
-        linarith
+        linarith only [hq0 n, hR]
       have h := hderF n x v ⟨hv.1, hv.2.trans (htK n)⟩ ((hQq n).trans_lt hlt)
       rw [hctime]
       have h0 : 0 ≤ (Ctime : ℝ) * (G n).flow.scalar v x ^ 2 :=
         mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-      linarith
+      linarith only [h, h0]
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount)
     (recordsK n) (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
@@ -862,8 +859,12 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
           ((((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
             ).neck.scale)⁻¹ :=
     fun n => by
-      rw [hD n, hθ n]
-      exact hnot n
+      intro hbad
+      obtain ⟨i, hi, hl, A, b, x, hAx, hx, ht⟩ := hbad
+      apply hnot n
+      refine ⟨i, hi, hl, A, b, x, hAx, ?_, ?_⟩
+      · simpa only [hD n] using hx
+      · simpa only [hθ n] using ht
   have hT₀' : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (yG n) :=
     fun B => (hT₀ B).mono fun n hn => by
       rw [← hRn n, ← hσ n]
@@ -948,9 +949,7 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
   have hT₀E : ∀ n, T₀ n ≤ aE n := fun n => (hT₀X n).trans (haa n)
   have hRaE : ∀ n, 1 ≤ R n * aE n := fun n => by
     have h1 : (1 : ℝ) ≤ R n := by
-      have := hRlt n
-      have : (0 : ℝ) ≤ n := n.cast_nonneg
-      linarith
+      exact (le_add_of_nonneg_left n.cast_nonneg).trans (hRlt n).le
     exact one_le_mul_of_one_le_of_one_le h1 ((hRa n).trans (haa n))
   have hsepE : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount)
       (he : T₀ n ≤ (Hs n).time e.succ) b, (aE n : ℝ) < (Hs n).time e.succ →
@@ -967,12 +966,15 @@ theorem hcloseF_rings_core_KF {ε C : ℝ} (hC : 1 ≤ C)
     have hpt := hseedC n (ts n) (σ n) (hσ' n) ((Hs n).activeStage_mono (haTE n))
       ((Hs n).activeStage_mono (le_refl (ts n))) ((K n).toHistory.activeStage_mono (has n))
       ((K n).toHistory.activeStage_mono (hsT n))
-    have hK := hfinX n
-    rw [← hσ' n] at hK
-    exact ne_of_eq_of_ne ((congrArg (fun g => riemannianEDistOf g
+    have htime := congrArg (fun v : ℝ => riemannianEDistOf
+      ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) v)
+      ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
+        ((K n).toHistory.activeStage_mono (has n))
+        ((K n).toHistory.activeStage_mono (hsT n))) (y n)) (hσ' n)
+    exact ne_of_eq_of_ne (((congrArg (fun g => riemannianEDistOf g
       ((seedE n).point ((Hs n).activeStage (ts n)) ((Hs n).activeStage_mono (haTE n))
         ((Hs n).activeStage_mono (le_refl (ts n)))) (ys n)) hmet).trans
-      (edist_congr_idx_P6JK2 (K n).toHistory (hidx n) _ hpt (hysK n))) hK
+      (edist_congr_idx_P6JK2 (K n).toHistory (hidx n) _ hpt (hysK n))).trans htime) (hfinX n)
   -- hctrl 环：G2a `exists_hctrl_lateHI_final_noJ10_P6JK2`
   obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_noJ10_P6JK2
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))

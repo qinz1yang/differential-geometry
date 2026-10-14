@@ -2674,455 +2674,114 @@ private lemma fiberRegion_nabla2_of_algCurvForm
       (vec4 X Y Z W a)).choose_spec
   let W2 : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
     fiberRegion_fin5_cons U2 V
-  let s5 : Fin 5 → TangentSpace I x := fun b => W2 b x
-  let d5 : Fin 5 → TangentSpace I x := fun a => (cov (fun p : M => W2 a p) x) (U1 x)
-  let f : M → ℝ := fun p => nablaα p (fun a : Fin 5 => W2 a p)
-  have hslots : (fun a : Fin 5 => W2 a x) = fiberRegion_fin5_cons u2 (vec4 X Y Z W) := by
-    funext a
-    fin_cases a <;> simp [W2, hU2, hV, vec4]
-  have hderiv : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) =
-      mvfderiv (I := I) f x (U1 x) - ∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a)) := by
-    have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2 x
-    simpa [hU1, s5, d5, f, hslots] using h
-  have hmdiff_f : MDifferentiableAt I 𝓘(Real, Real) f x :=
-    ContMDiffAt.mdifferentiableAt
-      (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) nablaα W2 x)
-      (by simp)
-  have hrec5 : ∀ v : Fin 5 → TangentSpace I x,
-      v = fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4)) := by
-    intro v
-    funext b
-    fin_cases b <;> simp [vec4]
-  have hanti1 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) =
-      -nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y X Z W))) := by
-    let σ12 : Fin 5 → Fin 5 := fun a => if a = 1 then 2 else if a = 2 then 1 else a
-    let V01 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (if a = 0 then 1 else if a = 1 then 0 else a)
-    have hV01 : ∀ a : Fin 4, V01 a x = vec4 Y X Z W a := by
-      intro a
-      fin_cases a <;> simp [V01, hV, vec4]
-    let W2' : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fiberRegion_fin5_cons U2 V01
-    have hslots01 : (fun a : Fin 5 => W2' a x) = fiberRegion_fin5_cons u2 (vec4 Y X Z W) := by
+  have htransfer :
+      ∀ {ι : Type} [Fintype ι] (perms : ι → Equiv.Perm (Fin 4)),
+        (∀ y : M, ∀ u : TangentSpace I y, ∀ slots : Fin 4 → TangentSpace I y,
+          (∑ k : ι, nablaα y (Fin.cons u (fun a => slots (perms k a)))) = 0) →
+        (∑ k : ι, nabla2α x (Fin.cons u1
+          (Fin.cons u2 (fun a => vec4 X Y Z W (perms k a))))) = 0 := by
+    intro ι _ perms hid
+    have hid5 : ∀ y : M, ∀ slots : Fin 5 → TangentSpace I y,
+        (∑ k : ι, (1 : Real) *
+          nablaα y (fun a => slots (succPerm (perms k) a))) = 0 := by
+      intro y slots
+      have hslotsPerm (k : ι) :
+          (fun a : Fin 5 => slots (succPerm (perms k) a)) =
+            Fin.cons (slots 0) (fun a : Fin 4 => slots ((perms k a).succ)) := by
+        funext a
+        cases a using Fin.cases with
+        | zero => rfl
+        | succ a => rfl
+      simp only [one_mul, hslotsPerm]
+      exact hid y (slots 0) (fun a => slots a.succ)
+    have h := TotalNabla0SRealizes.deriv_linear_combination
+      (I := I) h2A (fun k => succPerm (perms k)) (fun _ => (1 : Real)) hid5 U1 W2 x
+    have hslotsLift (k : ι) :
+        (fun a : Fin 5 => W2 (succPerm (perms k) a) x) =
+          (Fin.cons u2 (fun a : Fin 4 =>
+            vec4 (I := I) (M := M) (x := x) X Y Z W (perms k a)) :
+              Fin 5 → TangentSpace I x) := by
       funext a
-      fin_cases a <;> simp [W2', hU2, hV01, vec4]
-    have hderiv01 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y X Z W))) =
-        mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2' a p)) x (U1 x) -
-          ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2' b x) a
-            ((cov (fun p : M => W2' a p) x) (U1 x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2' x
-      simpa [hU1, hslots01] using h
-    have hfun01 : (fun p : M => nablaα p (fun a : Fin 5 => W2' a p)) =
-        fun p : M => -nablaα p (fun a : Fin 5 => W2 a p) := by
-      funext p
-      have hrec1 : (fun a : Fin 5 => W2' a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 0 p) (V 2 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2' a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 0 p) (V 2 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2']
-        · intro i
-          change V01 i p = (vec4 (V 1 p) (V 0 p) (V 2 p) (V 3 p)) i
-          fin_cases i <;> simp [V01, vec4]
-      have hrec2 : (fun a : Fin 5 => W2 a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2 a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2]
-        · intro i
-          change V i p = (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) i
-          fin_cases i <;> simp [vec4]
-      have hsym := (hSym5 p (U2 p) (V 1 p) (V 0 p) (V 2 p) (V 3 p)).1
-      calc
-        nablaα p (fun a : Fin 5 => W2' a p)
-            = nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 0 p) (V 2 p) (V 3 p))) := by
-              rw [hrec1]
-        _ = -nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p))) := hsym
-        _ = -nablaα p (fun a : Fin 5 => W2 a p) := by
-              rw [hrec2]
-    have hext01 : mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2' a p)) x (U1 x) =
-        -mvfderiv (I := I) f x (U1 x) := by
-      have hneg : mvfderiv (I := I) (fun p : M => -nablaα p (fun a : Fin 5 => W2 a p)) x (U1 x) =
-          -mvfderiv (I := I) f x (U1 x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U1 x) hmdiff_f
-      rw [← hfun01] at hneg
-      simpa [f] using hneg
-    have hβ : ∀ v : Fin 5 → TangentSpace I x, nablaα x v + nablaα x (v ∘ σ12) = 0 := by
-      intro v
-      have h1 : nablaα x v = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) := by
-        rw [← hrec5 v]
-      have h2 : nablaα x (v ∘ σ12) = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 1) (v 3) (v 4))) := by
-        congr 1
-        funext b
-        refine Fin.cases (motive := fun b => (v ∘ σ12) b =
-            (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 1) (v 3) (v 4)) : Fin 5 → TangentSpace I x) b) ?_ ?_ b
-        · simp [σ12]
-        · intro i
-          change v (σ12 i.succ) = (vec4 (v 2) (v 1) (v 3) (v 4)) i
-          fin_cases i <;> simp [σ12, vec4]
-      have hsym := (hSym5 x (v 0) (v 1) (v 2) (v 3) (v 4)).1
-      calc
-        nablaα x v + nablaα x (v ∘ σ12)
-            = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) +
-                nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 1) (v 3) (v 4))) := by
-              rw [h1, h2]
-        _ = 0 := by
-              rw [fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4)),
-                fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 2) (v 1) (v 3) (v 4))]
-              rw [hsym]
-              ring
-    have hpair : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) +
-        (∑ a : Fin 5, nablaα x (Function.update (s5 ∘ σ12) a (d5 (σ12 a)))) = 0 :=
-      fiberRegion_tensor_sum_antiPair (nablaα x) s5 d5 σ12
-        (by intro a; fin_cases a <;> simp [σ12]) hβ
-    have hW2' : ∀ a : Fin 5, (fun p : M => W2' a p) = fun p : M => W2 (σ12 a) p := by
-      intro a
-      funext p
-      fin_cases a <;> simp [W2, W2', V01, σ12]
-    have hsimpa : (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2' b x) a
-          ((cov (fun p : M => W2' a p) x) (U1 x)))) =
-        ∑ a : Fin 5, nablaα x (Function.update (s5 ∘ σ12) a (d5 (σ12 a))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      congr 1
-      simp only [s5, d5]
-      rw [hW2' a]
-      congr 1
-      funext b
-      change W2' b x = W2 (σ12 b) x
-      exact congrFun (hW2' b) x
-    have hsum01 : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) =
-        -(∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2' b x) a
-          ((cov (fun p : M => W2' a p) x) (U1 x)))) := by
-      rw [hsimpa]
-      linarith [hpair]
-    calc
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W)))
-          = mvfderiv (I := I) f x (U1 x) - ∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a)) := hderiv
-      _ = -nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y X Z W))) := by
-            rw [hderiv01]
-            rw [hext01, hsum01]
-            ring
-  have hanti2 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) =
-      -nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y W Z))) := by
-    let σ34 : Fin 5 → Fin 5 := fun a => if a = 3 then 4 else if a = 4 then 3 else a
-    let V02 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (if a = 2 then 3 else if a = 3 then 2 else a)
-    have hV02 : ∀ a : Fin 4, V02 a x = vec4 X Y W Z a := by
-      intro a
-      fin_cases a <;> simp [V02, hV, vec4]
-    let W2'' : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fiberRegion_fin5_cons U2 V02
-    have hslots02 : (fun a : Fin 5 => W2'' a x) = fiberRegion_fin5_cons u2 (vec4 X Y W Z) := by
-      funext a
-      fin_cases a <;> simp [W2'', hU2, hV02, vec4]
-    have hderiv02 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y W Z))) =
-        mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2'' a p)) x (U1 x) -
-          ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2'' b x) a
-            ((cov (fun p : M => W2'' a p) x) (U1 x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2'' x
-      simpa [hU1, hslots02] using h
-    have hfun02 : (fun p : M => nablaα p (fun a : Fin 5 => W2'' a p)) =
-        fun p : M => -nablaα p (fun a : Fin 5 => W2 a p) := by
-      funext p
-      have hrec1 : (fun a : Fin 5 => W2'' a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 3 p) (V 2 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2'' a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 3 p) (V 2 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2'']
-        · intro i
-          change V02 i p = (vec4 (V 0 p) (V 1 p) (V 3 p) (V 2 p)) i
-          fin_cases i <;> simp [V02, vec4]
-      have hrec2 : (fun a : Fin 5 => W2 a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2 a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2]
-        · intro i
-          change V i p = (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) i
-          fin_cases i <;> simp [vec4]
-      have hsym := (hSym5 p (U2 p) (V 0 p) (V 1 p) (V 3 p) (V 2 p)).2.1
-      calc
-        nablaα p (fun a : Fin 5 => W2'' a p)
-            = nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 3 p) (V 2 p))) := by
-              rw [hrec1]
-        _ = -nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p))) := hsym
-        _ = -nablaα p (fun a : Fin 5 => W2 a p) := by
-              rw [hrec2]
-    have hext02 : mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2'' a p)) x (U1 x) =
-        -mvfderiv (I := I) f x (U1 x) := by
-      have hneg : mvfderiv (I := I) (fun p : M => -nablaα p (fun a : Fin 5 => W2 a p)) x (U1 x) =
-          -mvfderiv (I := I) f x (U1 x) :=
-        DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_neg_at (I := I) (f := f) (x := x) (U1 x) hmdiff_f
-      rw [← hfun02] at hneg
-      simpa [f] using hneg
-    have hβ : ∀ v : Fin 5 → TangentSpace I x, nablaα x v + nablaα x (v ∘ σ34) = 0 := by
-      intro v
-      have h1 : nablaα x v = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) := by
-        rw [← hrec5 v]
-      have h2 : nablaα x (v ∘ σ34) = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 4) (v 3))) := by
-        congr 1
-        funext b
-        refine Fin.cases (motive := fun b => (v ∘ σ34) b =
-            (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 4) (v 3)) : Fin 5 → TangentSpace I x) b) ?_ ?_ b
-        · simp [σ34]
-        · intro i
-          change v (σ34 i.succ) = (vec4 (v 1) (v 2) (v 4) (v 3)) i
-          fin_cases i <;> simp [σ34, vec4]
-      have hsym := (hSym5 x (v 0) (v 1) (v 2) (v 3) (v 4)).2.1
-      calc
-        nablaα x v + nablaα x (v ∘ σ34)
-            = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) +
-                nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 4) (v 3))) := by
-              rw [h1, h2]
-        _ = 0 := by
-              rw [fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4)),
-                fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 1) (v 2) (v 4) (v 3))]
-              rw [hsym]
-              ring
-    have hpair : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) +
-        (∑ a : Fin 5, nablaα x (Function.update (s5 ∘ σ34) a (d5 (σ34 a)))) = 0 :=
-      fiberRegion_tensor_sum_antiPair (nablaα x) s5 d5 σ34
-        (by intro a; fin_cases a <;> simp [σ34]) hβ
-    have hW2'' : ∀ a : Fin 5, (fun p : M => W2'' a p) = fun p : M => W2 (σ34 a) p := by
-      intro a
-      funext p
-      fin_cases a <;> simp [W2, W2'', V02, σ34]
-    have hsimpa : (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2'' b x) a
-          ((cov (fun p : M => W2'' a p) x) (U1 x)))) =
-        ∑ a : Fin 5, nablaα x (Function.update (s5 ∘ σ34) a (d5 (σ34 a))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      congr 1
-      simp only [s5, d5]
-      rw [hW2'' a]
-      congr 1
-      funext b
-      change W2'' b x = W2 (σ34 b) x
-      exact congrFun (hW2'' b) x
-    have hsum02 : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) =
-        -(∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2'' b x) a
-          ((cov (fun p : M => W2'' a p) x) (U1 x)))) := by
-      rw [hsimpa]
-      linarith [hpair]
-    calc
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W)))
-          = mvfderiv (I := I) f x (U1 x) - ∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a)) := hderiv
-      _ = -nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y W Z))) := by
-            rw [hderiv02]
-            rw [hext02, hsum02]
-            ring
-  have hbianchi : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) +
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y Z X W))) +
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Z X Y W))) = 0 := by
-    let τ : Fin 5 → Fin 5 := fun a => if a = 1 then 2 else if a = 2 then 3 else if a = 3 then 1 else a
-    let V2 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (if a = 0 then 1 else if a = 1 then 2 else if a = 2 then 0 else a)
-    let V3 : Fin 4 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fun a => V (if a = 0 then 2 else if a = 1 then 0 else if a = 2 then 1 else a)
-    have hV2 : ∀ a : Fin 4, V2 a x = vec4 Y Z X W a := by
-      intro a
-      fin_cases a <;> simp [V2, hV, vec4]
-    have hV3 : ∀ a : Fin 4, V3 a x = vec4 Z X Y W a := by
-      intro a
-      fin_cases a <;> simp [V3, hV, vec4]
-    let W2b : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fiberRegion_fin5_cons U2 V2
-    let W2c : Fin 5 → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _) :=
-      fiberRegion_fin5_cons U2 V3
-    have hslots2 : (fun a : Fin 5 => W2b a x) = fiberRegion_fin5_cons u2 (vec4 Y Z X W) := by
-      funext a
-      fin_cases a <;> simp [W2b, hU2, hV2, vec4]
-    have hslots3 : (fun a : Fin 5 => W2c a x) = fiberRegion_fin5_cons u2 (vec4 Z X Y W) := by
-      funext a
-      fin_cases a <;> simp [W2c, hU2, hV3, vec4]
-    have hderiv2 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y Z X W))) =
-        mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2b a p)) x (U1 x) -
-          ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2b b x) a
-            ((cov (fun p : M => W2b a p) x) (U1 x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2b x
-      simpa [hU1, hslots2] using h
-    have hderiv3 : nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Z X Y W))) =
-        mvfderiv (I := I) (fun p : M => nablaα p (fun a : Fin 5 => W2c a p)) x (U1 x) -
-          ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2c b x) a
-            ((cov (fun p : M => W2c a p) x) (U1 x))) := by
-      have h := TotalNabla0SRealizes.eval_smooth_slots (I := I) h2A U1 W2c x
-      simpa [hU1, hslots3] using h
-    let f2 : M → ℝ := fun p => nablaα p (fun a : Fin 5 => W2b a p)
-    let f3 : M → ℝ := fun p => nablaα p (fun a : Fin 5 => W2c a p)
-    have hfun : f + f2 + f3 = 0 := by
-      funext p
-      have hrec1 : (fun a : Fin 5 => W2 a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2 a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2]
-        · intro i
-          change V i p = (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p)) i
-          fin_cases i <;> simp [vec4]
-      have hrec2 : (fun a : Fin 5 => W2b a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2b a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2b]
-        · intro i
-          change V2 i p = (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p)) i
-          fin_cases i <;> simp [V2, vec4]
-      have hrec3 : (fun a : Fin 5 => W2c a p) = fiberRegion_fin5_cons (U2 p) (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p)) := by
-        funext a
-        refine Fin.cases (motive := fun a => W2c a p =
-            (fiberRegion_fin5_cons (U2 p) (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p)) : Fin 5 → TangentSpace I p) a) ?_ ?_ a
-        · simp [W2c]
-        · intro i
-          change V3 i p = (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p)) i
-          fin_cases i <;> simp [V3, vec4]
-      have hsym := (hSym5 p (U2 p) (V 0 p) (V 1 p) (V 2 p) (V 3 p)).2.2
-      calc
-        nablaα p (fun a : Fin 5 => W2 a p) + nablaα p (fun a : Fin 5 => W2b a p) +
-            nablaα p (fun a : Fin 5 => W2c a p)
-            = nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 0 p) (V 1 p) (V 2 p) (V 3 p))) +
-                nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 1 p) (V 2 p) (V 0 p) (V 3 p))) +
-                nablaα p (fiberRegion_fin5_cons (U2 p) (vec4 (V 2 p) (V 0 p) (V 1 p) (V 3 p))) := by
-              rw [hrec1, hrec2, hrec3]
-        _ = 0 := hsym
-    have hext2 : mvfderiv (I := I) f2 x (U1 x) =
-        -mvfderiv (I := I) f x (U1 x) - mvfderiv (I := I) f3 x (U1 x) := by
-      have h1 : mvfderiv (I := I) (f + f2 + f3) x (U1 x) = 0 := by
-        have hzero : f + f2 + f3 = 0 := hfun
-        simp [hzero]
-      have hmd1 : MDifferentiableAt I 𝓘(Real, Real) f x := hmdiff_f
-      have hmd2 : MDifferentiableAt I 𝓘(Real, Real) f2 x :=
-        ContMDiffAt.mdifferentiableAt
-          (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) nablaα W2b x)
-          (by simp)
-      have hmd3 : MDifferentiableAt I 𝓘(Real, Real) f3 x :=
-        ContMDiffAt.mdifferentiableAt
-          (tensor0SField_eval_smooth_slots_contMDiffAt (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) nablaα W2c x)
-          (by simp)
-      have h12 := mvfderiv_add (I := I) (g := f) (g' := f2) (x := x) hmd1 hmd2
-      have h123 := mvfderiv_add (I := I) (g := f + f2) (g' := f3) (x := x) (hmd1.add hmd2) hmd3
-      have hsum_deriv : mvfderiv (I := I) (f + f2 + f3) x (U1 x) =
-          mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x) +
-            mvfderiv (I := I) f3 x (U1 x) := by
-        calc
-          mvfderiv (I := I) (f + f2 + f3) x (U1 x)
-              = mvfderiv (I := I) (f + f2) x (U1 x) + mvfderiv (I := I) f3 x (U1 x) := by
-                simpa [add_apply] using congr(($(h123) : _) (U1 x))
-          _ = (mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x)) +
-                mvfderiv (I := I) f3 x (U1 x) := by
-                have happ : mvfderiv (I := I) (f + f2) x (U1 x) =
-                    mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x) := by
-                  simpa [add_apply] using congr(($(h12) : _) (U1 x))
-                rw [happ]
-          _ = mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x) +
-                mvfderiv (I := I) f3 x (U1 x) := by
-                simp [add_assoc]
-      have htotal : mvfderiv (I := I) f x (U1 x) + mvfderiv (I := I) f2 x (U1 x) +
-            mvfderiv (I := I) f3 x (U1 x) = 0 := by
-        rwa [hsum_deriv] at h1
-      linarith
-    have hβ : ∀ v : Fin 5 → TangentSpace I x,
-        nablaα x v + nablaα x (v ∘ τ) + nablaα x (v ∘ τ ∘ τ) = 0 := by
-      intro v
-      have h1 : nablaα x v = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) := by
-        rw [← hrec5 v]
-      have h2 : nablaα x (v ∘ τ) = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 3) (v 1) (v 4))) := by
-        congr 1
-        funext b
-        refine Fin.cases (motive := fun b => (v ∘ τ) b =
-            (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 3) (v 1) (v 4)) : Fin 5 → TangentSpace I x) b) ?_ ?_ b
-        · simp [τ]
-        · intro i
-          change v (τ i.succ) = (vec4 (v 2) (v 3) (v 1) (v 4)) i
-          fin_cases i <;> simp [τ, vec4]
-      have h3 : nablaα x (v ∘ τ ∘ τ) = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 3) (v 1) (v 2) (v 4))) := by
-        congr 1
-        funext b
-        refine Fin.cases (motive := fun b => (v ∘ τ ∘ τ) b =
-            (fiberRegion_fin5_cons (v 0) (vec4 (v 3) (v 1) (v 2) (v 4)) : Fin 5 → TangentSpace I x) b) ?_ ?_ b
-        · simp [τ]
-        · intro i
-          change v (τ (τ i.succ)) = (vec4 (v 3) (v 1) (v 2) (v 4)) i
-          fin_cases i <;> simp [τ, vec4]
-      have hsym := (hSym5 x (v 0) (v 1) (v 2) (v 3) (v 4)).2.2
-      calc
-        nablaα x v + nablaα x (v ∘ τ) + nablaα x (v ∘ τ ∘ τ)
-            = nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4))) +
-                nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 2) (v 3) (v 1) (v 4))) +
-                nablaα x (fiberRegion_fin5_cons (v 0) (vec4 (v 3) (v 1) (v 2) (v 4))) := by
-              rw [h1, h2, h3]
-        _ = 0 := by
-              rw [fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 1) (v 2) (v 3) (v 4)),
-                fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 2) (v 3) (v 1) (v 4)),
-                fiberRegion_fin5_cons_eq_cons (v 0) (vec4 (v 3) (v 1) (v 2) (v 4))]
-              exact hsym
-    have hW2b : ∀ a : Fin 5, (fun p : M => W2b a p) = fun p : M => W2 (τ a) p := by
-      intro a
-      funext p
-      fin_cases a <;> simp [W2b, W2, V2, τ]
-    have hW2c : ∀ a : Fin 5, (fun p : M => W2c a p) = fun p : M => W2 (τ (τ a)) p := by
-      intro a
-      funext p
-      fin_cases a <;> simp [W2c, W2, V3, τ]
-    have hupd2 : ∀ a : Fin 5,
-        Function.update (fun b : Fin 5 => W2b b x) a ((cov (fun p : M => W2b a p) x) (U1 x)) =
-          Function.update (s5 ∘ τ) a (d5 (τ a)) := by
-      intro a
-      apply funext
-      intro b
-      rcases eq_or_ne b a with rfl | hb
-      · rw [hW2b b]
-        simp [Function.update, d5]
-      · have hf : W2b b x = (s5 ∘ τ) b := by
-          fin_cases b <;> simp [s5, W2, W2b, V2, τ, hV, vec4]
-        simp [Function.update, hb, hf]
-    have hupd3 : ∀ a : Fin 5,
-        Function.update (fun b : Fin 5 => W2c b x) a ((cov (fun p : M => W2c a p) x) (U1 x)) =
-          Function.update (s5 ∘ τ ∘ τ) a (d5 (τ (τ a))) := by
-      intro a
-      apply funext
-      intro b
-      rcases eq_or_ne b a with rfl | hb
-      · rw [hW2c b]
-        simp [Function.update, d5]
-      · have hf : W2c b x = (s5 ∘ τ ∘ τ) b := by
-          fin_cases b <;> simp [s5, W2, W2c, V3, τ, hV, vec4]
-        simp [Function.update, hb, hf]
-    have hsum2 : (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2b b x) a
-          ((cov (fun p : M => W2b a p) x) (U1 x)))) =
-        ∑ a : Fin 5, nablaα x (Function.update (s5 ∘ τ) a (d5 (τ a))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      rw [hupd2 a]
-    have hsum3 : (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2c b x) a
-          ((cov (fun p : M => W2c a p) x) (U1 x)))) =
-        ∑ a : Fin 5, nablaα x (Function.update (s5 ∘ τ ∘ τ) a (d5 (τ (τ a)))) := by
-      apply Finset.sum_congr rfl
-      intro a _
-      rw [hupd3 a]
-    have hpair := fiberRegion_tensor_sum_cyclePair (nablaα x) s5 d5 τ
-      (by intro a; fin_cases a <;> simp [τ]) hβ
-    have hS : (∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) +
-        (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2b b x) a
-          ((cov (fun p : M => W2b a p) x) (U1 x)))) +
-        (∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2c b x) a
-          ((cov (fun p : M => W2c a p) x) (U1 x)))) = 0 := by
-      simpa [hsum2, hsum3] using hpair
-    calc
-      nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 X Y Z W))) +
-          nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Y Z X W))) +
-          nabla2α x (Fin.cons u1 (fiberRegion_fin5_cons u2 (vec4 Z X Y W)))
-          = (mvfderiv (I := I) f x (U1 x) - ∑ a : Fin 5, nablaα x (Function.update s5 a (d5 a))) +
-              (mvfderiv (I := I) f2 x (U1 x) -
-                ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2b b x) a
-                  ((cov (fun p : M => W2b a p) x) (U1 x)))) +
-              (mvfderiv (I := I) f3 x (U1 x) -
-                ∑ a : Fin 5, nablaα x (Function.update (fun b : Fin 5 => W2c b x) a
-                  ((cov (fun p : M => W2c a p) x) (U1 x)))) := by
-            rw [hderiv, hderiv2, hderiv3]
-      _ = 0 := by
-            rw [hext2]
-            linarith [hS]
-  exact ⟨hanti1, hanti2, hbianchi⟩
+      cases a using Fin.cases with
+      | zero =>
+          change U2 x = u2
+          exact hU2
+      | succ a =>
+          change V (perms k a) x = vec4 X Y Z W (perms k a)
+          exact hV (perms k a)
+    simpa only [one_mul, hU1, hslotsLift] using h
+  have hanti1 :
+      nabla2α x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) =
+        -nabla2α x (Fin.cons u1 (Fin.cons u2 (vec4 Y X Z W))) := by
+    let perms : Bool → Equiv.Perm (Fin 4) :=
+      fun k => if k then Equiv.swap (0 : Fin 4) (1 : Fin 4) else Equiv.refl (Fin 4)
+    have hid : ∀ y : M, ∀ u : TangentSpace I y, ∀ slots : Fin 4 → TangentSpace I y,
+        (∑ k : Bool, nablaα y (Fin.cons u (fun a => slots (perms k a)))) = 0 := by
+      intro y u slots
+      rw [Fintype.sum_bool]
+      change nablaα y (Fin.cons u (fun a =>
+          slots (Equiv.swap (0 : Fin 4) (1 : Fin 4) a))) +
+        nablaα y (Fin.cons u (fun a => slots a)) = 0
+      rw [vec4_comp_swap01 slots, vec4_self slots]
+      rw [(hSym5 y u (slots 0) (slots 1) (slots 2) (slots 3)).1]
+      exact add_neg_cancel _
+    have h := htransfer perms hid
+    rw [Fintype.sum_bool] at h
+    change nabla2α x (Fin.cons u1 (Fin.cons u2 (fun a =>
+        vec4 X Y Z W (Equiv.swap (0 : Fin 4) (1 : Fin 4) a)))) +
+      nabla2α x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) = 0 at h
+    rw [vec4_comp_swap01 (vec4 X Y Z W)] at h
+    exact (eq_neg_iff_add_eq_zero).2 ((add_comm _ _).trans h)
+  have hanti2 :
+      nabla2α x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) =
+        -nabla2α x (Fin.cons u1 (Fin.cons u2 (vec4 X Y W Z))) := by
+    let perms : Bool → Equiv.Perm (Fin 4) :=
+      fun k => if k then Equiv.swap (2 : Fin 4) (3 : Fin 4) else Equiv.refl (Fin 4)
+    have hid : ∀ y : M, ∀ u : TangentSpace I y, ∀ slots : Fin 4 → TangentSpace I y,
+        (∑ k : Bool, nablaα y (Fin.cons u (fun a => slots (perms k a)))) = 0 := by
+      intro y u slots
+      rw [Fintype.sum_bool]
+      change nablaα y (Fin.cons u (fun a =>
+          slots (Equiv.swap (2 : Fin 4) (3 : Fin 4) a))) +
+        nablaα y (Fin.cons u (fun a => slots a)) = 0
+      rw [vec4_comp_swap23 slots, vec4_self slots]
+      rw [(hSym5 y u (slots 0) (slots 1) (slots 2) (slots 3)).2.1]
+      exact add_neg_cancel _
+    have h := htransfer perms hid
+    rw [Fintype.sum_bool] at h
+    change nabla2α x (Fin.cons u1 (Fin.cons u2 (fun a =>
+        vec4 X Y Z W (Equiv.swap (2 : Fin 4) (3 : Fin 4) a)))) +
+      nabla2α x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) = 0 at h
+    rw [vec4_comp_swap23 (vec4 X Y Z W)] at h
+    exact (eq_neg_iff_add_eq_zero).2 ((add_comm _ _).trans h)
+  have hbianchi :
+      nabla2α x (Fin.cons u1 (Fin.cons u2 (vec4 X Y Z W))) +
+        nabla2α x (Fin.cons u1 (Fin.cons u2 (vec4 Y Z X W))) +
+        nabla2α x (Fin.cons u1 (Fin.cons u2 (vec4 Z X Y W))) = 0 := by
+    let perms : Fin 3 → Equiv.Perm (Fin 4) :=
+      ![Equiv.refl (Fin 4), finCycle012, finCycle012.trans finCycle012]
+    have hid : ∀ y : M, ∀ u : TangentSpace I y, ∀ slots : Fin 4 → TangentSpace I y,
+        (∑ k : Fin 3, nablaα y (Fin.cons u (fun a => slots (perms k a)))) = 0 := by
+      intro y u slots
+      simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero]
+      change nablaα y (Fin.cons u (fun a => slots (Equiv.refl (Fin 4) a))) +
+        (nablaα y (Fin.cons u (fun a => slots (finCycle012 a))) +
+          nablaα y (Fin.cons u (fun a => slots ((finCycle012.trans finCycle012) a)))) = 0
+      rw [vec4_self_refl slots, vec4_comp_cycle012 slots, vec4_comp_cycle012_sq slots]
+      simpa only [add_assoc] using
+        (hSym5 y u (slots 0) (slots 1) (slots 2) (slots 3)).2.2
+    have h := htransfer perms hid
+    simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero] at h
+    change nabla2α x (Fin.cons u1 (Fin.cons u2 (fun a =>
+        vec4 X Y Z W (Equiv.refl (Fin 4) a)))) +
+      (nabla2α x (Fin.cons u1 (Fin.cons u2 (fun a => vec4 X Y Z W (finCycle012 a)))) +
+        nabla2α x (Fin.cons u1 (Fin.cons u2 (fun a =>
+          vec4 X Y Z W ((finCycle012.trans finCycle012) a))))) = 0 at h
+    rw [vec4_self_refl (vec4 X Y Z W), vec4_comp_cycle012 (vec4 X Y Z W),
+      vec4_comp_cycle012_sq (vec4 X Y Z W)] at h
+    simpa [vec4, add_assoc] using h
+  simpa only [fiberRegion_fin5_cons_eq_cons] using And.intro hanti1 (And.intro hanti2 hbianchi)
+
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem fiberRegion_roughLapRm04_mem_algebraicCurvatureTensorSubmodule

@@ -65,7 +65,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_o
   let _ := Bundle.ExteriorPower.vector_bundle F V 2
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
-  let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
+  let cov : CovariantDerivative I F V := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι t y).toLinearEquiv)
     (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
     (LeviCivita (S.family.metric t))
@@ -88,7 +88,9 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_o
     ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (hode x)
   have hfun := funext (hA t ht)
   have hd := hR.congr_of_mem (fun s hs => hA s hs x) ht
-  simpa only [← hfun, ← hA t ht x] using hd
+  dsimp only at hd
+  rw [← hfun, ← hA t ht x] at hd
+  exact hd
 
 theorem exists_uhlenbeck_curvatureOperator_sections_evolution {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {J : Set ℝ} {t₀ : ℝ} (hJ : J.OrdConnected) (ht₀ : t₀ ∈ J)
@@ -128,6 +130,7 @@ theorem exists_uhlenbeck_curvatureOperator_sections_evolution {D : RealTimeInter
         ∀ x, HasDerivWithinAt (fun s => A s x)
           (rawBundleEndomorphismConnLap (S.family.metric t) cov (fun y => A t y) x +
             (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap) J t := by
+  dsimp only
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -146,7 +149,7 @@ theorem exists_uhlenbeck_curvatureOperator_sections_evolution {D : RealTimeInter
   have hιt : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι t y).toContinuousLinearMap) :=
     hι.comp_contMDiff hpair (fun y => ⟨ht, Set.mem_univ y⟩)
-  let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
+  let cov : CovariantDerivative I F V := CovariantDerivative.pullbackFiberwiseLinearEquiv
     (fun y => (ι t y).toLinearEquiv)
     (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
     (LeviCivita (S.family.metric t))

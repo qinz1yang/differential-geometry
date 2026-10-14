@@ -105,6 +105,52 @@ theorem stageMap_one_zeroBlock_BG4 (k : S.ZeroIdx_BAUGC) (p : W.Carrier) :
   rw [BoundaryInteriorSlots_BIF.stageTagsAug,
     blockRestrict_disjSum_inl_BGR (zeroTag_mem_stageTagsV2_BGR S 1 k)]
 
+private theorem interior_sublevel_iff_BG4 {α : Type*} [TopologicalSpace α]
+    {D F : Set α} {d : α → ℝ} (hdomain : D = {p | d p ≤ 0})
+    (hfrontier : frontier D = F) (hface : F = {p | d p = 0}) (hd : Continuous d)
+    (p : α) : p ∈ interior D ↔ d p < 0 := by
+  constructor
+  · intro hp
+    have hpD : p ∈ D := interior_subset hp
+    rw [hdomain] at hpD
+    have hle : d p ≤ 0 := hpD
+    rcases hle.lt_or_eq with hlt | heq
+    · exact hlt
+    · have hpF : p ∈ F := hface.symm ▸ heq
+      exact False.elim ((hfrontier.symm ▸ hpF).2 hp)
+  · intro hp
+    have hopen : IsOpen {q | d q < 0} := isOpen_lt hd continuous_const
+    have hsub : {q | d q < 0} ⊆ D := by
+      intro q hq
+      rw [hdomain]
+      exact le_of_lt (show d q < 0 from hq)
+    exact interior_maximal hsub hopen hp
+
+private theorem preconnected_face_trichotomy_BG4 {α : Type*} [TopologicalSpace α]
+    {D F s : Set α} (hD : IsClosed D) (hF : frontier D = F)
+    (hpre : IsPreconnected s) (hsat : ∀ q ∈ s, q ∈ F → s ⊆ F) :
+    s ⊆ interior D ∨ s ⊆ F ∨ s ⊆ (interior D ∪ F)ᶜ := by
+  classical
+  by_cases hmeet : ∃ q ∈ s, q ∈ F
+  · obtain ⟨q, hq, hqf⟩ := hmeet
+    exact Or.inr (Or.inl (hsat q hq hqf))
+  · push Not at hmeet
+    have hcov : s ⊆ interior D ∪ Dᶜ := by
+      intro q hq
+      by_cases hqi : q ∈ interior D
+      · exact Or.inl hqi
+      · refine Or.inr fun hqD => ?_
+        apply hmeet q hq
+        exact hF ▸ ⟨subset_closure hqD, hqi⟩
+    have hdj : Disjoint (interior D) Dᶜ :=
+      Set.disjoint_left.mpr fun x hx hxc => hxc (interior_subset hx)
+    rcases hpre.subset_or_subset isOpen_interior hD.isOpen_compl hdj hcov with h | h
+    · exact Or.inl h
+    · refine Or.inr (Or.inr fun q hq hq' => ?_)
+      rcases hq' with h1 | h1
+      · exact h hq (interior_subset h1)
+      · exact hmeet q hq h1
+
 /-- **The face function of a zero label** (see the module docstring). -/
 theorem exists_zeroFaceFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryActualZeroDomains_BIFc C.toChain Bs)
@@ -136,30 +182,8 @@ theorem exists_zeroFaceFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       (C.toChain.actualZeroFace_BIFc k) := by
     rw [← hF]
     exact Set.disjoint_left.mpr fun x hx hxf => hxf.2 hx
-  have hdomain := Z.domain_eq k
-  have hint_iff : ∀ p, p ∈ interior (C.toChain.actualZeroDomain_BIFc k) ↔ Z.defFn k p < 0 := by
-    intro p
-    constructor
-    · intro hp
-      have hpZ : p ∈ C.toChain.actualZeroDomain_BIFc k := interior_subset hp
-      rw [hdomain] at hpZ
-      have hle : Z.defFn k p ≤ 0 := hpZ
-      rcases hle.lt_or_eq with hlt | heq
-      · exact hlt
-      · exfalso
-        have hpf : p ∈ C.toChain.actualZeroFace_BIFc k := by
-          rw [Z.face_eq k]
-          exact heq
-        rw [← hF] at hpf
-        exact hpf.2 hp
-    · intro hp
-      have hopen : IsOpen {q | Z.defFn k q < 0} :=
-        isOpen_lt (Z.defFn_smooth k).continuous continuous_const
-      have hsub : {q | Z.defFn k q < 0} ⊆ C.toChain.actualZeroDomain_BIFc k := by
-        intro q hq
-        rw [hdomain]
-        exact le_of_lt (show Z.defFn k q < 0 from hq)
-      exact interior_maximal hsub hopen hp
+  have hint_iff : ∀ p, p ∈ interior (C.toChain.actualZeroDomain_BIFc k) ↔ Z.defFn k p < 0 :=
+    interior_sublevel_iff_BG4 (Z.domain_eq k) hF (Z.face_eq k) (Z.defFn_smooth k).continuous
   have hface_iff : ∀ p, p ∈ C.toChain.actualZeroFace_BIFc k ↔ Z.defFn k p = 0 := by
     intro p
     rw [Z.face_eq k]
@@ -171,32 +195,10 @@ theorem exists_zeroFaceFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
       Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' {y} ⊆
         (interior (C.toChain.actualZeroDomain_BIFc k) ∪ C.toChain.actualZeroFace_BIFc k)ᶜ := by
     intro y hy
-    by_cases hmeet : ∃ q ∈ Bs.fibre 1 y, q ∈ C.toChain.actualZeroFace_BIFc k
-    · obtain ⟨q, hq, hqf⟩ := hmeet
-      refine Or.inr (Or.inl fun q' hq' => ?_)
-      have hq1 : C.toChain.stageMap 1 q' = C.toChain.stageMap 1 q := by
-        rw [show C.toChain.stageMap 1 q' = y from hq'.2, show C.toChain.stageMap 1 q = y from hq.2]
-      exact C.toChain.zeroFace_saturated_BGR (zeroTag_mem_stageTagsV2_BGR S 1 k) hqf hq1
-    · push Not at hmeet
-      have hpre := C.isPreconnected_edgeFibre_BG4 WF hy
-      have hcov : Bs.fibre 1 y ⊆ interior (C.toChain.actualZeroDomain_BIFc k) ∪
-          (C.toChain.actualZeroDomain_BIFc k)ᶜ := by
-        intro q hq
-        by_cases hqi : q ∈ interior (C.toChain.actualZeroDomain_BIFc k)
-        · exact Or.inl hqi
-        · refine Or.inr fun hqZ => ?_
-          apply hmeet q hq
-          rw [← hF]
-          exact ⟨subset_closure hqZ, hqi⟩
-      have hdj : Disjoint (interior (C.toChain.actualZeroDomain_BIFc k))
-          (C.toChain.actualZeroDomain_BIFc k)ᶜ :=
-        Set.disjoint_left.mpr fun x hx hxc => hxc (interior_subset hx)
-      rcases hpre.subset_or_subset isOpen_interior hZc.isOpen_compl hdj hcov with h | h
-      · exact Or.inl h
-      · refine Or.inr (Or.inr fun q hq hq' => ?_)
-        rcases hq' with h1 | h1
-        · exact h hq (interior_subset h1)
-        · exact hmeet q hq h1
+    apply preconnected_face_trichotomy_BG4 hZc hF (C.isPreconnected_edgeFibre_BG4 WF hy)
+    intro q hq hqf q' hq'
+    exact C.toChain.zeroFace_saturated_BGR (zeroTag_mem_stageTagsV2_BGR S 1 k) hqf
+      (hq'.2.trans hq.2.symm)
   -- the open set `O` of the ratio and the functions `a`, `d`
   have hR0 : 0 < S.zeroRadius_BAUGC k := zeroRadius_pos_BG4 S k
   have hΩ : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
@@ -214,7 +216,7 @@ theorem exists_zeroFaceFun_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     intro q hq
     rw [C.stageMap_one_zeroBlock_BG4 k q]
     have h1 := (hOr q hq).1
-    have h2 : 0 < C.toChain.zeroMarker_BIFc k q := by nlinarith
+    have h2 : 0 < C.toChain.zeroMarker_BIFc k q := by nlinarith only [hR0, h1]
     exact h2.ne'
   have hf₂ : Continuous (C.toChain.stageMap 1) := (C.stageMap_contMDiff_BAUGD 1).continuous
   obtain ⟨h, hcont, hsign, hsm⟩ := exists_signed_function_BG4 (X := Bs.source 1)

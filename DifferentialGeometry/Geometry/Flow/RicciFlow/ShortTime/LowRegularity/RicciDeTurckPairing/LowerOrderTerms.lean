@@ -22,6 +22,35 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 
+private theorem mul_two_common_factors (c a b p : ℝ) :
+    c * (a * p) * (b * p) = (c * a * b) * (p * p) := by
+  ring
+
+private theorem two_term_mul_scale_factor (c a b t d p u : ℝ) :
+    2 * (c * (a * u) * (b * p) + c * t * (d * (p * u))) =
+      2 * ((c * a * b) * (p * u) + (c * t * d) * (p * u)) := by
+  ring
+
+private theorem two_term_sum_mul_scale_factor (c a b t k l p u : ℝ) :
+    2 * (c * (a * u) * (b * p) + c * t *
+      (2 * (k * (p * u) + l * (p * u)))) =
+      2 * ((c * a * b) * (p * u) +
+        (c * t * (2 * (k + l))) * (p * u)) := by
+  ring
+
+private theorem two_term_sum_mul_scale_factor_total (c a b t k l p u : ℝ) :
+    2 * (c * (a * u) * (b * p) + c * t *
+      (2 * (k * (p * u) + l * (p * u)))) =
+      (2 * (c * a * b + c * t * (2 * (k + l)))) * (p * u) := by
+  ring
+
+private theorem two_term_sum_mul_scale_square_factor (c d b e k l p u : ℝ) :
+    2 * (c * (d * (p * u)) * (b * p) + c * (e * p) *
+      (2 * (k * (p * u) + l * (p * u)))) =
+      2 * ((c * d * b) * ((p * p) * u) +
+        (c * e * (2 * (k + l))) * ((p * p) * u)) := by
+  ring
+
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
       [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -29,6 +58,59 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+private theorem covariantJetNormSq_slotExtendIter_two_le
+    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 3) :
+    covariantJetNormSq (I := I) (M := M) g 2
+      (slotExtendIter (I := I) (M := M) g 0 3 2 T) ≤
+      (Module.finrank ℝ E : ℝ) ^ 2 *
+        covariantJetNormSq (I := I) (M := M) g 2 T := by
+  have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
+  change covariantJetNormSq (I := I) (M := M) g 2
+      (slotExtend (I := I) (M := M) g 1 4
+        (slotExtend (I := I) (M := M) g 0 3 T)) ≤ _
+  calc
+    covariantJetNormSq (I := I) (M := M) g 2
+        (slotExtend (I := I) (M := M) g 1 4
+          (slotExtend (I := I) (M := M) g 0 3 T)) ≤
+        (Module.finrank ℝ E : ℝ) * covariantJetNormSq (I := I) (M := M) g 2
+          (slotExtend (I := I) (M := M) g 0 3 T) :=
+      covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 4 _
+    _ ≤ (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) *
+        covariantJetNormSq (I := I) (M := M) g 2 T) :=
+      mul_le_mul_of_nonneg_left
+        (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _) hfr
+    _ = (Module.finrank ℝ E : ℝ) ^ 2 *
+        covariantJetNormSq (I := I) (M := M) g 2 T := by
+      rw [pow_two, mul_assoc]
+
+private theorem covariantJetNormSq_slotExtendIter_three_le
+    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 3) :
+    covariantJetNormSq (I := I) (M := M) g 2
+      (slotExtendIter (I := I) (M := M) g 0 3 3 T) ≤
+      (Module.finrank ℝ E : ℝ) ^ 3 *
+        covariantJetNormSq (I := I) (M := M) g 2 T := by
+  have hfr : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
+  change covariantJetNormSq (I := I) (M := M) g 2
+      (slotExtend (I := I) (M := M) g 2 5
+        (slotExtend (I := I) (M := M) g 1 4
+          (slotExtend (I := I) (M := M) g 0 3 T))) ≤ _
+  calc
+    covariantJetNormSq (I := I) (M := M) g 2
+        (slotExtend (I := I) (M := M) g 2 5
+          (slotExtend (I := I) (M := M) g 1 4
+            (slotExtend (I := I) (M := M) g 0 3 T))) ≤
+        (Module.finrank ℝ E : ℝ) * covariantJetNormSq (I := I) (M := M) g 2
+          (slotExtend (I := I) (M := M) g 1 4
+            (slotExtend (I := I) (M := M) g 0 3 T)) :=
+      covariantJetNormSq_slotExtend_le (I := I) (M := M) g 2 5 _
+    _ ≤ (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) ^ 2 *
+        covariantJetNormSq (I := I) (M := M) g 2 T) :=
+      mul_le_mul_of_nonneg_left
+        (covariantJetNormSq_slotExtendIter_two_le (I := I) (M := M) g T) hfr
+    _ = (Module.finrank ℝ E : ℝ) ^ 3 *
+        covariantJetNormSq (I := I) (M := M) g 2 T := by
+      simp only [pow_succ, pow_zero, one_mul, mul_assoc]
 
 private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -229,7 +311,7 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
     have heq : |1 - s| * δ + |s| * δ = δ := by
       rw [abs_of_nonneg (sub_nonneg.mpr hs.2),
         abs_of_nonneg hs.1]
-      ring
+      rw [sub_mul, one_mul, sub_add_cancel]
     simpa only [hcP, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hδQ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g Q) δ := by
@@ -240,7 +322,7 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
     have heq : |1 - s| * δ + |s| * δ = δ := by
       rw [abs_of_nonneg (sub_nonneg.mpr hs.2),
         abs_of_nonneg hs.1]
-      ring
+      rw [sub_mul, one_mul, sub_add_cancel]
     simpa only [hcQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
     rw [hcP, covariantJetNormSq_smul]
@@ -342,14 +424,14 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
         2 * (B0m R + B1m R) ^ 2 * D3 ^ 2 +
           2 * (B1m R) ^ 2 * (a ^ 2 * D3 ^ 2) := by
       have hre : B0m R * D3 + B1m R * D3 + B1m R * a * D3 =
-          (B0m R + B1m R) * D3 + B1m R * a * D3 := by ring
+          (B0m R + B1m R) * D3 + B1m R * a * D3 := by rw [add_mul]
       rw [hre]
       have hsq : ((B0m R + B1m R) * D3 + B1m R * a * D3) ^ 2 ≤
           2 * (((B0m R + B1m R) * D3) ^ 2 + (B1m R * a * D3) ^ 2) :=
         add_sq_le
       rw [mul_add] at hsq
       refine hsq.trans (le_of_eq ?_)
-      ring
+      simp only [mul_pow, mul_assoc]
     refine hstep.trans ?_
     have hA2D : a ^ 2 * D3 ^ 2 ≤ pl2 * u := by
       have h1 : a ^ 2 * D3 ^ 2 ≤ pl2 * D3 ^ 2 :=
@@ -366,8 +448,7 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
     have hM5eq : M5 R * (pl2 * u) =
         2 * (B0m R + B1m R) ^ 2 * (pl2 * u) +
           2 * (B1m R) ^ 2 * (pl2 * u) := by
-      simp only [M5]
-      ring
+      simp only [M5, add_mul]
     rw [hM5eq]
     exact add_le_add e1 e2
   have hρc : ρ ≤ ρt2 ∧ ρ ≤ ρt3 ∧ ρ ≤ ρt4 ∧ ρ ≤ ρb2 ∧ ρ ≤ ρb3 ∧
@@ -416,7 +497,7 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
         (P - Q)‖) ^ 2 ≤ (Cp * N) ^ 2 :=
       pow_le_pow_left₀ (mul_nonneg hCp (norm_nonneg _)) h1 2
     refine h2.trans ?_
-    have he : (Cp * N) ^ 2 = Cp ^ 2 * N ^ 2 := by ring
+    have he : (Cp * N) ^ 2 = Cp ^ 2 * N ^ 2 := mul_pow Cp N 2
     rw [he]
     exact mul_le_mul_of_nonneg_left hNu (sq_nonneg Cp)
   have htrb : ∀ (p : ℕ) (Bp : ℝ) (ρp' : ℝ),
@@ -478,88 +559,28 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
         (reindexedPureTrace (I := I) (M := M) g gmU 2 σlast) S2U := rfl
   have hS5T2 : covariantJetNormSq (I := I) (M := M) g 2 S5T ≤ S5b R * pl2 := by
     rw [hS5Tdef]
-    have h0 : slotExtendIter (I := I) (M := M) g 0 3 2 mcdT =
-        slotExtend (I := I) (M := M) g 1 4
-          (slotExtend (I := I) (M := M) g 0 3 mcdT) := rfl
-    rw [h0]
+    refine (covariantJetNormSq_slotExtendIter_two_le (I := I) (M := M) g mcdT).trans ?_
     calc
-      covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 1 4
-            (slotExtend (I := I) (M := M) g 0 3 mcdT)) ≤
-        fr * covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 0 3 mcdT) :=
-        covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 4 _
-      _ ≤ fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 mcdT) :=
-        mul_le_mul_of_nonneg_left
-          (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _) hfr
-      _ ≤ fr * (fr * ((Bm R) ^ 2 * pl2)) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left hmbT hfr) hfr
-      _ = S5b R * pl2 := by
-        simp only [S5b]
-        ring
+      fr ^ 2 * covariantJetNormSq (I := I) (M := M) g 2 mcdT ≤
+          fr ^ 2 * ((Bm R) ^ 2 * pl2) :=
+        mul_le_mul_of_nonneg_left hmbT hfr2
+      _ = S5b R * pl2 := by simp only [S5b, mul_assoc]
   have hE3T2 : covariantJetNormSq (I := I) (M := M) g 2 E3T ≤ E3b R * pl2 := by
     rw [hE3Tdef]
-    have h0 : slotExtendIter (I := I) (M := M) g 0 3 3 mcdT =
-        slotExtend (I := I) (M := M) g 2 5
-          (slotExtend (I := I) (M := M) g 1 4
-            (slotExtend (I := I) (M := M) g 0 3 mcdT)) := rfl
-    rw [h0]
+    refine (covariantJetNormSq_slotExtendIter_three_le (I := I) (M := M) g mcdT).trans ?_
     calc
-      covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 2 5
-            (slotExtend (I := I) (M := M) g 1 4
-              (slotExtend (I := I) (M := M) g 0 3 mcdT))) ≤
-        fr * covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 1 4
-            (slotExtend (I := I) (M := M) g 0 3 mcdT)) :=
-        covariantJetNormSq_slotExtend_le (I := I) (M := M) g 2 5 _
-      _ ≤ fr * (fr * covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 0 3 mcdT)) :=
-        mul_le_mul_of_nonneg_left
-          (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 4 _) hfr
-      _ ≤ fr * (fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 mcdT)) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left
-            (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _) hfr) hfr
-      _ ≤ fr * (fr * (fr * ((Bm R) ^ 2 * pl2))) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left hmbT hfr) hfr) hfr
-      _ = E3b R * pl2 := by
-        simp only [E3b]
-        ring
+      fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 mcdT ≤
+          fr ^ 3 * ((Bm R) ^ 2 * pl2) :=
+        mul_le_mul_of_nonneg_left hmbT hfr3
+      _ = E3b R * pl2 := by simp only [E3b, mul_assoc]
   have hE3U2 : covariantJetNormSq (I := I) (M := M) g 2 E3U ≤ E3b R * pl2 := by
     rw [hE3Udef]
-    have h0 : slotExtendIter (I := I) (M := M) g 0 3 3 mcdU =
-        slotExtend (I := I) (M := M) g 2 5
-          (slotExtend (I := I) (M := M) g 1 4
-            (slotExtend (I := I) (M := M) g 0 3 mcdU)) := rfl
-    rw [h0]
+    refine (covariantJetNormSq_slotExtendIter_three_le (I := I) (M := M) g mcdU).trans ?_
     calc
-      covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 2 5
-            (slotExtend (I := I) (M := M) g 1 4
-              (slotExtend (I := I) (M := M) g 0 3 mcdU))) ≤
-        fr * covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 1 4
-            (slotExtend (I := I) (M := M) g 0 3 mcdU)) :=
-        covariantJetNormSq_slotExtend_le (I := I) (M := M) g 2 5 _
-      _ ≤ fr * (fr * covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 0 3 mcdU)) :=
-        mul_le_mul_of_nonneg_left
-          (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 4 _) hfr
-      _ ≤ fr * (fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 mcdU)) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left
-            (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _) hfr) hfr
-      _ ≤ fr * (fr * (fr * ((Bm R) ^ 2 * pl2))) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left hmbU hfr) hfr) hfr
-      _ = E3b R * pl2 := by
-        simp only [E3b]
-        ring
+      fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 mcdU ≤
+          fr ^ 3 * ((Bm R) ^ 2 * pl2) :=
+        mul_le_mul_of_nonneg_left hmbU hfr3
+      _ = E3b R * pl2 := by simp only [E3b, mul_assoc]
   have hpl2u : 0 ≤ pl2 * u := mul_nonneg hpl20 hu0
   have hS4T2 : covariantJetNormSq (I := I) (M := M) g 2 S4T ≤ S4b R * pl2 := by
     rw [hS4Tdef]
@@ -576,8 +597,7 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
           (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
           (mul_nonneg hCa4 (sq_nonneg _))
       _ = S4b R * pl2 := by
-        simp only [S4b]
-        ring
+        simp only [S4b, mul_assoc]
   have hS3T2 : covariantJetNormSq (I := I) (M := M) g 2 S3T ≤
       S3b R * (pl2 * pl2) := by
     rw [hS3Tdef]
@@ -591,8 +611,7 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
           (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
           (mul_nonneg hCa3 (mul_nonneg (hE3b R hR) hpl20))
       _ = S3b R * (pl2 * pl2) := by
-        simp only [S3b]
-        ring
+        exact mul_two_common_factors Ca3 (E3b R) (S4b R) pl2
   have hS2T2 : covariantJetNormSq (I := I) (M := M) g 2 S2T ≤
       S2b R * (pl2 * pl2) := by
     rw [hS2Tdef]
@@ -609,8 +628,7 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
           (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
           (mul_nonneg hCa2 (sq_nonneg _))
       _ = S2b R * (pl2 * pl2) := by
-        simp only [S2b]
-        ring
+        simp only [S2b, mul_assoc]
   have hdel5 : S5T - S5U =
       slotExtend (I := I) (M := M) g 1 4
         (slotExtend (I := I) (M := M) g 0 3 (mcdT - mcdU)) := by
@@ -625,22 +643,12 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
   have hd5 : covariantJetNormSq (I := I) (M := M) g 2 (S5T - S5U) ≤
       D5c R * (pl2 * u) := by
     rw [hdel5]
+    refine (covariantJetNormSq_slotExtendIter_two_le (I := I) (M := M) g (mcdT - mcdU)).trans ?_
     calc
-      covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 1 4
-            (slotExtend (I := I) (M := M) g 0 3 (mcdT - mcdU))) ≤
-        fr * covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 0 3 (mcdT - mcdU)) :=
-        covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 4 _
-      _ ≤ fr * (fr * covariantJetNormSq (I := I) (M := M) g 2 (mcdT - mcdU)) :=
-        mul_le_mul_of_nonneg_left
-          (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _) hfr
-      _ ≤ fr * (fr * (M5 R * (pl2 * u))) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left hmpd hfr) hfr
-      _ = D5c R * (pl2 * u) := by
-        simp only [D5c]
-        ring
+      fr ^ 2 * covariantJetNormSq (I := I) (M := M) g 2 (mcdT - mcdU) ≤
+          fr ^ 2 * (M5 R * (pl2 * u)) :=
+        mul_le_mul_of_nonneg_left hmpd hfr2
+      _ = D5c R * (pl2 * u) := by simp only [D5c, mul_assoc]
   have htrd3 : covariantJetNormSq (I := I) (M := M) g 2
       (reindexedPureTrace (I := I) (M := M) g gmT 3 DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour -
         reindexedPureTrace (I := I) (M := M) g gmU 3 DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour) ≤
@@ -660,8 +668,7 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
           Ca4 (Ct3 ^ 2 * u) (S5b R * pl2) (Bt3 ^ 2)
           (D5c R * (pl2 * u)) hCa4 _ _ _ _ happ4 htrd3 hS5T2 htr hd5
       _ = 2 * (K4 R * (pl2 * u) + K5 R * (pl2 * u)) := by
-        simp only [K4, K5]
-        ring
+        exact two_term_mul_scale_factor Ca4 (Ct3 ^ 2) (S5b R) (Bt3 ^ 2) (D5c R) pl2 u
   have hdelE3 : E3T - E3U =
       slotExtend (I := I) (M := M) g 2 5
         (slotExtend (I := I) (M := M) g 1 4
@@ -679,31 +686,12 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
   have hdE32 : covariantJetNormSq (I := I) (M := M) g 2 (E3T - E3U) ≤
       E3d R * (pl2 * u) := by
     rw [hdelE3]
+    refine (covariantJetNormSq_slotExtendIter_three_le (I := I) (M := M) g (mcdT - mcdU)).trans ?_
     calc
-      covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 2 5
-            (slotExtend (I := I) (M := M) g 1 4
-              (slotExtend (I := I) (M := M) g 0 3 (mcdT - mcdU)))) ≤
-        fr * covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 1 4
-            (slotExtend (I := I) (M := M) g 0 3 (mcdT - mcdU))) :=
-        covariantJetNormSq_slotExtend_le (I := I) (M := M) g 2 5 _
-      _ ≤ fr * (fr * covariantJetNormSq (I := I) (M := M) g 2
-          (slotExtend (I := I) (M := M) g 0 3 (mcdT - mcdU))) :=
-        mul_le_mul_of_nonneg_left
-          (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 1 4 _) hfr
-      _ ≤ fr * (fr * (fr *
-          covariantJetNormSq (I := I) (M := M) g 2 (mcdT - mcdU))) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left
-            (covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _) hfr) hfr
-      _ ≤ fr * (fr * (fr * (M5 R * (pl2 * u)))) :=
-        mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left hmpd hfr) hfr) hfr
-      _ = E3d R * (pl2 * u) := by
-        simp only [E3d]
-        ring
+      fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 (mcdT - mcdU) ≤
+          fr ^ 3 * (M5 R * (pl2 * u)) :=
+        mul_le_mul_of_nonneg_left hmpd hfr3
+      _ = E3d R * (pl2 * u) := by simp only [E3d, mul_assoc]
   have hd3 : covariantJetNormSq (I := I) (M := M) g 2 (S3T - S3U) ≤
       2 * (K3 R * ((pl2 * pl2) * u) + K34 R * ((pl2 * pl2) * u)) := by
     rw [hS3Tdef, hS3Udef]
@@ -718,8 +706,8 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
           hCa3 _ _ _ _ happ3 hdE32 hS4T2 hE3U2 hd4
       _ = 2 * (K3 R * ((pl2 * pl2) * u) +
           K34 R * ((pl2 * pl2) * u)) := by
-        simp only [K3, K34]
-        ring
+        exact two_term_sum_mul_scale_square_factor Ca3 (E3d R) (S4b R) (E3b R)
+          (K4 R) (K5 R) pl2 u
   have htrd4 : covariantJetNormSq (I := I) (M := M) g 2
       (reindexedPureTrace (I := I) (M := M) g gmT 4 DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne -
         reindexedPureTrace (I := I) (M := M) g gmU 4 DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators.lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) ≤
@@ -742,8 +730,8 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
           hCa2 _ _ _ _ happ2 htrd4 hS3T2 htr hd3
       _ = 2 * (K2 R * ((pl2 * pl2) * u) +
           K23 R * ((pl2 * pl2) * u)) := by
-        simp only [K2, K23]
-        ring
+        exact two_term_sum_mul_scale_factor Ca2 (Ct4 ^ 2) (S3b R) (Bt4 ^ 2)
+          (K3 R) (K34 R) (pl2 * pl2) u
   have htrd2 : covariantJetNormSq (I := I) (M := M) g 2
       (reindexedPureTrace (I := I) (M := M) g gmT 2 σlast -
         reindexedPureTrace (I := I) (M := M) g gmU 2 σlast) ≤
@@ -767,8 +755,8 @@ private theorem exists_lieCorrectionZeroMixedConnectionHalfRF_fourthOrder_tame_d
           (2 * (K2 R * ((pl2 * pl2) * u) + K23 R * ((pl2 * pl2) * u)))
           hCa1 _ _ _ _ happ1 htrd2 hS2T2 htr hd2
       _ = Bh R * ((pl2 * pl2) * u) := by
-        simp only [Bh, K1, K12]
-        ring
+        exact two_term_sum_mul_scale_factor_total Ca1 (Ct2 ^ 2) (S2b R) (Bt2 ^ 2)
+          (K2 R) (K23 R) (pl2 * pl2) u
   refine hhalf.trans ?_
   rw [hpl2, hu]
   simp only [B0, B1]

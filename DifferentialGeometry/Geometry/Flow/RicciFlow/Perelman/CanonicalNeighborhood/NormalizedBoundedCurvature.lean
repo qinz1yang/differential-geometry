@@ -30,16 +30,43 @@ theorem exists_boundedAtDistance {kappa : ℝ} (hkappa : 0 < kappa) :
     hend eps heps (hle.trans (min_le_left _ _)) sigma hsigma Phi hPhi X hnot
   clear hend
   let _ : PathConnectedSpace L.M := hL
-  obtain ⟨maps, C, hcanonical, _, hmetrics, _, _, _, hrest⟩ := hrest
+  rcases hrest with ⟨maps, C, hdata⟩
+  have hcanonical := hdata.1
+  have hmetrics := hdata.2.2.1
+  have hrest := hdata.2.2.2.2.2.2
+  clear hdata
   let _ : EMetricSpace L.M := L.emetricSpace
   let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
     (fun x y => riemannianEDistOf_ne_top L.metric x y)
-  obtain ⟨phi, γ, s, g, _, _, _, _, _, _, hblow, q, _, _, _, _, _,
-    t, nk, htstrict, htend, _, _, _, _, eta, Ψ, hann, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, E, theta, _, _, _, _, D, _, hrest⟩ := hrest
+  rcases hrest with ⟨phi, γ, s, g, hdata⟩
+  have hblow := hdata.2.2.2.2.2.2.1
+  have hrest := hdata.2.2.2.2.2.2.2
+  clear hdata
+  rcases hrest with ⟨q, hdata⟩
+  have hrest := hdata.2.2.2.2.2
+  clear hdata
+  rcases hrest with ⟨t, nk, hdata⟩
+  have htstrict := hdata.1
+  have htend := hdata.2.1
+  have hrest := hdata.2.2.2.2.2.2
+  clear hdata
+  rcases hrest with ⟨eta, Ψ, hdata⟩
+  have hann := hdata.1
+  have hrest := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  clear hdata
+  rcases hrest with ⟨E, theta, hdata⟩
+  have hrest := hdata.2.2.2.2
+  clear hdata
+  rcases hrest with ⟨D, hdata⟩
+  have hrest := hdata.2
+  clear hdata
   let W : TopologicalSpace.Opens L.M :=
     ⟨interior (⋃ n, Ψ (n + 1) '' (univ ×ˢ Icc (0 : ℝ) 1)), isOpen_interior⟩
-  obtain ⟨gW, hgW, _, _, hW, hrest⟩ := hrest
+  rcases hrest with ⟨gW, hdata⟩
+  have hgW := hdata.1
+  have hrest := hdata.2.2.2
+  clear hdata
+  rcases hrest with ⟨hW, hrest⟩
   let _ : PathConnectedSpace W := hW
   let mW : MetricSpace W :=
     let _ : PseudoMetricSpace W := (L.metric.restrictOpen W).toPseudoMetricSpace
@@ -51,8 +78,19 @@ theorem exists_boundedAtDistance {kappa : ℝ} (hkappa : 0 < kappa) :
     @PseudoMetricSpace.toPseudoEMetricSpace W mW.toPseudoMetricSpace
   let _ : WeakPseudoEMetricSpace W :=
     @PseudoEMetricSpace.toWeakPseudoEMetricSpace W eW
-  obtain ⟨qW, hqW, hdistW, _, _, _, _, _, _, _, hquantW, _, hupper,
-    delta, hdelta, hcompact, hcover, happrox, _, _⟩ := hrest
+  rcases hrest with ⟨qW, hdata⟩
+  have hqW := hdata.1
+  have hdistW := hdata.2.1
+  have hquantW := hdata.2.2.2.2.2.2.2.2.2.1
+  have hupper := hdata.2.2.2.2.2.2.2.2.2.2.2.1
+  have hrest := hdata.2.2.2.2.2.2.2.2.2.2.2.2
+  clear hdata
+  rcases hrest with ⟨delta, hdata⟩
+  have hdelta := hdata.1
+  have hcompact := hdata.2.1
+  have hcover := hdata.2.2.1
+  have happrox := hdata.2.2.2.1
+  clear hdata
   let u : ℕ → Ico (t 2 : ℝ) F.radius := fun n =>
     ⟨t (n + 2), htstrict.monotone (by omega), (t (n + 2)).property.2⟩
   let x : ℕ → W := fun n => gW (u n)

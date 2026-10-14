@@ -1118,17 +1118,15 @@ theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_eigenIndexUniform
   have hCD_prod_nn : 0 ≤ CD * CatomD := mul_nonneg hCD_nn hCatomD_nn
   have hCE_prod_nn : 0 ≤ CE * CatomE := mul_nonneg hCE_nn hCatomE_nn
   refine ⟨CA * CatomA + CB * CatomB + CC * CatomC + CD * CatomD + CE * CatomE,
-    e, by positivity, fun i => ?_⟩
+    e, add_nonneg (add_nonneg (add_nonneg
+      (add_nonneg hCA_prod_nn hCB_prod_nn) hCC_prod_nn) hCD_prod_nn) hCE_prod_nn,
+    fun i => ?_⟩
   set K : Set EuclN := chartPouKernel (I := I) (M := M) α with hK_def
   set μ : Measure EuclN := (volume : Measure EuclN).restrict K with hμ_def
   set Rhs : ℝ≥0∞ := ENNReal.ofReal
       ‖tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M)
           g r s) i‖ with hRhs_def
-  have hK_meas : MeasurableSet K :=
-    chartPouKernel_measurableSet (I := I) (M := M) α
-  have hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α
   set layerA : EuclN → ℝ := fun y => ∑ a : Fin (Module.finrank ℝ E),
     ∑ b : Fin (Module.finrank ℝ E),
       (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
@@ -1158,88 +1156,7 @@ theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_eigenIndexUniform
   have h_num_eq : (fun y => eigenvectorChartRHSDiffNumerator (I := I) (M := M)
       g r s i α P₀ m l (fChartEffectivePrev i) y) =
       fun y => layerA y + layerB y - layerC y + layerD y + layerE y := by
-    funext y
-    rw [eigenvectorChartRHSDiffNumerator]
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hK_compact : IsCompact K := chartPouKernel_isCompact (I := I) (M := M) α
-  have hA_mem : MemLp layerA 2 μ := by
-    rw [hlayerA_def]
-    refine memLp_finsetSum _ (fun a _ => memLp_finsetSum _ (fun b _ => ?_))
-    have h_coeff : ContDiffOn ℝ ∞
-        (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
-              (l (Fin.last m))) y)
-            (EuclideanSpace.single b 1))
-        (chartTargetEuclid (I := I) (M := M) α) := by
-      have h_diffOn : ContDiffOn ℝ ∞
-          (weightedInvGramDerivOnEuclid (I := I) g α a b (l (Fin.last m)))
-          (chartTargetEuclid (I := I) (M := M) α) :=
-        weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α a b (l (Fin.last m))
-      have h_fderiv : ContDiffOn ℝ ∞
-          (fun y => fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
-              (l (Fin.last m))) y)
-          (chartTargetEuclid (I := I) (M := M) α) :=
-        ((contDiffOn_infty_iff_fderiv_of_isOpen h_open).1 h_diffOn).2
-      have h_eval : ContDiff ℝ ∞
-          (fun (L : EuclN →L[ℝ] ℝ) => L (EuclideanSpace.single b 1)) :=
-        (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single b (1 : ℝ))).contDiff
-      exact h_eval.contDiffOn.comp h_fderiv (mapsTo_univ _ _)
-    have h_atom_mem := iter_memLp_volume_restrict
-      (I := I) (M := M) g r s i α P₀ (m + 1)
-      (Fin.cons a (Fin.init l)) hK_meas hK_in
-    rw [← hμ_def] at h_atom_mem
-    exact memLp_volume_compact_contDiffOn_mul (I := I) (M := M) α
-      h_coeff hK_compact hK_meas hK_in h_atom_mem
-  have hB_mem : MemLp layerB 2 μ := by
-    rw [hlayerB_def]
-    refine memLp_finsetSum _ (fun a _ => memLp_finsetSum _ (fun b _ => ?_))
-    have h_chosen_mem := chosenWp_memLp_volume_restrict b
-      (eigenvectorChartIteratedPartial (I := I) (M := M)
-        g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
-      (Ω := chartTargetEuclid (I := I) (M := M) α)
-      hK_meas hK_in
-    rw [← hμ_def] at h_chosen_mem
-    exact memLp_volume_compact_contDiffOn_mul (I := I) (M := M) α
-      (weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α a b (l (Fin.last m)))
-      hK_compact hK_meas hK_in h_chosen_mem
-  have hC_mem : MemLp layerC 2 μ := by
-    rw [hlayerC_def]
-    have h_atom_mem := iter_memLp_volume_restrict
-      (I := I) (M := M) g r s i α P₀ m (Fin.init l) hK_meas hK_in
-    rw [← hμ_def] at h_atom_mem
-    exact memLp_volume_compact_contDiffOn_mul (I := I) (M := M) α
-      (densityDerivOnEuclid_contDiffOn (I := I) g α (l (Fin.last m)))
-      hK_compact hK_meas hK_in h_atom_mem
-  have h_aesm_D : AEStronglyMeasurable layerD μ := by
-    rw [hlayerD_def]
-    have h_dens_cts : ContinuousOn (densityDerivOnEuclid (I := I) g α
-        (l (Fin.last m))) (chartTargetEuclid (I := I) (M := M) α) :=
-      (densityDerivOnEuclid_contDiffOn (I := I) g α (l (Fin.last m))).continuousOn
-    have h_dens_aesm : AEStronglyMeasurable
-        (densityDerivOnEuclid (I := I) g α (l (Fin.last m))) μ := by
-      have h_K : AEStronglyMeasurable
-          (densityDerivOnEuclid (I := I) g α (l (Fin.last m)))
-          ((volume : Measure EuclN).restrict K) :=
-        (h_dens_cts.mono hK_in).aestronglyMeasurable hK_meas
-      simpa [hμ_def, hK_def] using h_K
-    exact h_dens_aesm.mul (h_prev_aesm i)
-  have h_aesm_E : AEStronglyMeasurable layerE μ := by
-    rw [hlayerE_def]
-    have h_dens_cts : ContinuousOn (densityOnEuclid (I := I) g α)
-        (chartTargetEuclid (I := I) (M := M) α) :=
-      (densityOnEuclid_contDiffOn (I := I) g α).continuousOn
-    have h_dens_aesm : AEStronglyMeasurable
-        (densityOnEuclid (I := I) g α) μ := by
-      have h_K : AEStronglyMeasurable
-          (densityOnEuclid (I := I) g α)
-          ((volume : Measure EuclN).restrict K) :=
-        (h_dens_cts.mono hK_in).aestronglyMeasurable hK_meas
-      simpa [hμ_def, hK_def] using h_K
-    have h_chosen_mem := chosenWp_memLp_volume_restrict (l (Fin.last m))
-      (fChartEffectivePrev i) (Ω := chartTargetEuclid (I := I) (M := M) α)
-      hK_meas hK_in
-    rw [← hμ_def] at h_chosen_mem
-    exact h_dens_aesm.mul h_chosen_mem.aestronglyMeasurable
+    rfl
   have hCA_i := hCA i
   have hCB_i := hCB i
   have hCC_i := hCC i
@@ -1277,23 +1194,15 @@ theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_eigenIndexUniform
           + eLpNorm layerD 2 μ + eLpNorm layerE 2 μ := by
     have h_pi : (fun y => layerA y + layerB y - layerC y + layerD y + layerE y)
         = layerA + layerB - layerC + layerD + layerE := by
-      funext y
-      simp only [Pi.add_apply, Pi.sub_apply]
+      rfl
     rw [h_pi]
-    have hAB_aesm : AEStronglyMeasurable (layerA + layerB) μ :=
-      hA_mem.aestronglyMeasurable.add hB_mem.aestronglyMeasurable
-    have hABC_aesm : AEStronglyMeasurable (layerA + layerB - layerC) μ :=
-      hAB_aesm.sub hC_mem.aestronglyMeasurable
-    have hABCD_aesm : AEStronglyMeasurable
-        (layerA + layerB - layerC + layerD) μ :=
-      hABC_aesm.add h_aesm_D
-    refine le_trans (eLpNorm_add_le (by norm_num)) ?_
+    refine le_trans (eLpNorm_add_le one_le_two) ?_
     refine add_le_add ?_ (le_refl _)
-    refine le_trans (eLpNorm_add_le (by norm_num)) ?_
+    refine le_trans (eLpNorm_add_le one_le_two) ?_
     refine add_le_add ?_ (le_refl _)
-    refine le_trans (eLpNorm_sub_le (by norm_num)) ?_
+    refine le_trans (eLpNorm_sub_le one_le_two) ?_
     refine add_le_add ?_ (le_refl _)
-    exact eLpNorm_add_le (by norm_num)
+    exact eLpNorm_add_le one_le_two
   refine le_trans h_tri ?_
   have h_five :
       eLpNorm layerA 2 μ + eLpNorm layerB 2 μ + eLpNorm layerC 2 μ

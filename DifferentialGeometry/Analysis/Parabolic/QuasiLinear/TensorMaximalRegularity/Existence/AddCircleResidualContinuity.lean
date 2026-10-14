@@ -31,8 +31,11 @@ private theorem drift_memLp
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (b : timeL2 (TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     MemLp (fun t => AddCircle.parameterDriftOperatorHsPi (ι := ι) g (b t))
-      2 (timeMeasure T) :=
-  AddCircle.memLp_parameterDriftOperatorHsPi g (Lp.memLp b)
+      2 (timeMeasure T) := by
+  with_reducible_and_instances
+    exact AddCircle.memLp_parameterDriftOperatorHsPi
+      (ι := ι) (Ω := ℝ) (μ := timeMeasure T) (p := 2)
+      (a := fun t => b t) g (Lp.memLp b)
 
 private abbrev circleHeatVectorForcingResidualCore
     {ι : Type*} [Fintype ι]
@@ -216,8 +219,7 @@ private abbrev parameterResidualNormBound :
               (fun t => AddCircle.parameterDriftOperatorHsPi (ι := ι) g (b t)) -
             (drift_memLp (ι := ι) g b0).toLp
               (fun t => AddCircle.parameterDriftOperatorHsPi (ι := ι) g (b0 t))‖ := by
-  dsimp only [parameterResidualDifferenceNorm, parameterResidualL,
-    circleHeatVectorForcingResidualL, circleHeatVectorForcingResidualCore]
+  dsimp only [parameterResidualDifferenceNorm, parameterResidualL]
   with_reducible_and_instances
     exact parameterPrincipalResidualNormBound g hT a a0 C C0 hC hC0
       (fun t => AddCircle.parameterDriftOperatorHsPi (ι := ι) g (b t))
@@ -234,10 +236,9 @@ private theorem parameter_residual_sub_norm_le :
     parameterResidualDifferenceNorm g hT a a0 b b0 C C0 hC hC0 ≤
       (principalCoefficientConstant g : ℝ) * ‖a - a0‖ * (1 + T) +
         Real.sqrt (1 + T) * ((driftCoefficientConstant g : ℝ) * ‖b - b0‖) := by
-  simpa only [parameterResidualDifferenceNorm, parameterResidualL,
-    circleHeatVectorForcingResidualL, circleHeatVectorForcingResidualCore,
-    NNReal.coe_mul, coe_nnnorm] using
-    parameterResidualCoefficientNormBound g hT a a0 b b0 C C0 hC hC0
+  with_reducible_and_instances
+    simpa only [NNReal.coe_mul, coe_nnnorm] using
+      parameterResidualCoefficientNormBound g hT a a0 b b0 C C0 hC hC0
 
 end ParameterBound
 

@@ -486,6 +486,25 @@ lemma tensorChartComponentPou_support_subset_chart_source
       (g := tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
   exact hsub.trans (chartAtlasPOU_isSubordinate (I := I) (M := M) α)
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
+private lemma contMDiff_of_tsupport_subset_of_contMDiffOn
+    (f : M → ℝ) (U : Set M) (hU : IsOpen U)
+    (hf_support : tsupport f ⊆ U)
+    (hf_smooth : ContMDiffOn I (𝓘(ℝ, ℝ)) ∞ f U) :
+    ContMDiff I (𝓘(ℝ, ℝ)) ∞ f := by
+  classical
+  intro x
+  by_cases hx : x ∈ U
+  · exact hf_smooth.contMDiffAt (hU.mem_nhds hx)
+  · have hx_off : x ∉ tsupport f := fun h => hx (hf_support h)
+    apply ContMDiffAt.congr_of_eventuallyEq
+      (f := fun _ : M => (0 : ℝ)) contMDiffAt_const
+    have hopen : IsOpen (tsupport f)ᶜ := (isClosed_tsupport f).isOpen_compl
+    filter_upwards [hopen.mem_nhds hx_off] with y hy
+    by_contra hne
+    exact hy (subset_tsupport f hne)
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComponentPou_contMDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -494,39 +513,17 @@ theorem tensorChartComponentPou_contMDiff
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     ContMDiff I (𝓘(ℝ, ℝ)) ∞
       (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx) := by
-  classical
-  intro x
-  by_cases hx_chart : x ∈ (chartAt H α).source
-  · have hPOU : ContMDiff I (𝓘(ℝ, ℝ)) ∞
-        (fun y : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) y) :=
-      (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff
-    have hRaw_on := tensorChartComponentRaw_contMDiffOn_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx
-    have hRaw_at : ContMDiffAt I (𝓘(ℝ, ℝ)) ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) x :=
-      hRaw_on.contMDiffAt
-        (IsOpen.mem_nhds (chartAt H α).open_source hx_chart)
-    exact (hPOU.contMDiffAt).mul hRaw_at
-  · have hsupp_sub := tensorChartComponentPou_support_subset_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx
-    have hx_notin : x ∉ tsupport (tensorChartComponentPou (I := I) (M := M)
-        g r s S α Idx Jdx) := fun h => hx_chart (hsupp_sub h)
-    apply ContMDiffAt.congr_of_eventuallyEq
-      (f := fun _ : M => (0 : ℝ)) contMDiffAt_const
-    have hopen : IsOpen
-        (tsupport (tensorChartComponentPou (I := I) (M := M)
-          g r s S α Idx Jdx))ᶜ :=
-      isClosed_tsupport _ |>.isOpen_compl
-    filter_upwards [hopen.mem_nhds hx_notin] with y hy
-    have : y ∉ Function.support (tensorChartComponentPou (I := I) (M := M)
-        g r s S α Idx Jdx) := by
-      intro h_in
-      exact hy (subset_tsupport _ h_in)
-    have hzero : tensorChartComponentPou (I := I) (M := M)
-        g r s S α Idx Jdx y = 0 := by
-      by_contra hne
-      exact this hne
-    exact hzero
+  apply contMDiff_of_tsupport_subset_of_contMDiffOn (I := I) (M := M)
+    (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx)
+    ((chartAt H α).source) (chartAt H α).open_source
+    (tensorChartComponentPou_support_subset_chart_source
+      (I := I) (M := M) g r s S α Idx Jdx)
+  have hPOU : ContMDiff I (𝓘(ℝ, ℝ)) ∞
+      (fun y : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) y) :=
+    (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff
+  exact hPOU.contMDiffOn.mul
+    (tensorChartComponentRaw_contMDiffOn_chart_source
+      (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponentPou_hasCompactSupport
@@ -549,22 +546,13 @@ theorem tensorChartComponentPou_hasCompactSupport
 end RawComponentSmoothness
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorChartComponent_contMDiff
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
+private lemma chartPushedRaw_contMDiff_of_tsupport_subset
+    (α : M) (f : M → ℝ)
+    (hf_smooth : ContMDiff I (𝓘(ℝ, ℝ)) ∞ f)
+    (hf_support : tsupport f ⊆ (chartAt H α).source) :
     ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
-      (𝓘(ℝ, ℝ)) ∞
-      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
+      (𝓘(ℝ, ℝ)) ∞ (chartPushedRaw (I := I) (M := M) α f) := by
   classical
-  set f : M → ℝ := tensorChartComponentPou (I := I) (M := M)
-    g r s S α Idx Jdx with hf_def
-  have hf_smooth : ContMDiff I (𝓘(ℝ, ℝ)) ∞ f :=
-    tensorChartComponentPou_contMDiff (I := I) (M := M) g r s S α Idx Jdx
-  have hf_support : tsupport f ⊆ (chartAt H α).source :=
-    tensorChartComponentPou_support_subset_chart_source
-      (I := I) (M := M) g r s S α Idx Jdx
   set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     (toEuclidean (E := E)) ''
       ((extChartAt I α) '' (tsupport f)) with hK_def
@@ -627,7 +615,7 @@ theorem tensorChartComponent_contMDiff
     have h_apply :=
       DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
         (I := I) (M := M) α f hz
-    rw [tensorChartComponent_def, h_apply]
+    rw [h_apply]
   · have hcarrier_subset_target :
         K ⊆ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α := by
@@ -656,7 +644,7 @@ theorem tensorChartComponent_contMDiff
       have h_apply :=
         DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
           (I := I) (M := M) α f hz_target'
-      rw [tensorChartComponent_def, h_apply]
+      rw [h_apply]
       by_contra hne_f
       apply hz
       have hin_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm z) ∈
@@ -665,9 +653,23 @@ theorem tensorChartComponent_contMDiff
       have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
         (extChartAt I α).right_inv hw_target
       refine ⟨w, ⟨(extChartAt I α).symm w, hin_support, hext_right⟩, hwz⟩
-    · rw [tensorChartComponent_def]
-      exact DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
+    · exact DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
         (I := I) (M := M) α f hz_target
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem tensorChartComponent_contMDiff
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : SmoothCcTensor g r s) (α : M)
+    (Idx : Fin r → Fin (Module.finrank ℝ E))
+    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
+    ContMDiff (𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
+      (𝓘(ℝ, ℝ)) ∞
+      (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
+  exact chartPushedRaw_contMDiff_of_tsupport_subset (I := I) (M := M) α
+    (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx)
+    (tensorChartComponentPou_contMDiff (I := I) (M := M) g r s S α Idx Jdx)
+    (tensorChartComponentPou_support_subset_chart_source
+      (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponent_hasCompactSupport

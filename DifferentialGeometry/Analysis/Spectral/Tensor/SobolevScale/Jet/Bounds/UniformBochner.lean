@@ -2572,6 +2572,34 @@ theorem bochnerStep_const
     (baseLowerC Fc (Module.finrank ℝ E) k)
     (fun v => baseAddLower_const (I := I) (M := M) g₀ Fc hFc hcurv s k v) u
 
+private theorem elliptic_engine_first_scalar_close
+    {top lap self : ℝ}
+    (hdir : top ^ 2 ≤ lap * self) (hlap : 0 ≤ lap) (hself : 0 ≤ self) :
+    top ≤ self + lap := by
+  refine le_of_sq_le_sq ?_ (add_nonneg hself hlap)
+  nlinarith only [hdir, sq_nonneg self, sq_nonneg lap, mul_nonneg hlap hself]
+
+private theorem elliptic_engine_step_scalar_close
+    {top term lower C K count L : ℝ}
+    (hC : 0 ≤ C) (hK : 0 ≤ K) (hL : 0 ≤ L)
+    (hterm : 0 ≤ term) (hlower : 0 ≤ lower)
+    (hstep : top ^ 2 ≤ term ^ 2 + K * lower ^ 2)
+    (hterm_le : term ≤ C * L) (hlower_le : lower ≤ count * (C * L)) :
+    top ≤ C * Real.sqrt (1 + K * count ^ 2) * L := by
+  have hpos : 0 ≤ 1 + K * count ^ 2 :=
+    add_nonneg zero_le_one (mul_nonneg hK (sq_nonneg count))
+  have hsq : top ^ 2 ≤ (C * L) ^ 2 + K * (count * (C * L)) ^ 2 :=
+    le_trans hstep
+      (add_le_add (pow_le_pow_left₀ hterm hterm_le 2)
+        (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hlower hlower_le 2) hK))
+  have heq : (C * Real.sqrt (1 + K * count ^ 2) * L) ^ 2 =
+      (C * L) ^ 2 + K * (count * (C * L)) ^ 2 := by
+    simp only [mul_pow, Real.sq_sqrt hpos]
+    ring
+  refine le_of_sq_le_sq ?_ (mul_nonneg (mul_nonneg hC (Real.sqrt_nonneg _)) hL)
+  rw [heq]
+  exact hsq
+
 private theorem elliptic_engine_const
     (g₀ : SmoothRiemannianMetric I M)
     (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
@@ -2626,22 +2654,13 @@ private theorem elliptic_engine_const
           unfold ellipticEngC ellipticTopC
           norm_num
         rw [hc, one_mul, hsum]
-        have hsq :
-            ‖iteratedCovGrad (I := I) g₀ 0 s 1 S‖ ^ 2 ≤
-              (‖S‖ + ‖rawTensorConnLapSmooth (I := I) g₀ 0 s S‖) ^ 2 := by
-          nlinarith [hdir, norm_nonneg S,
-            norm_nonneg (rawTensorConnLapSmooth (I := I) g₀ 0 s S),
-            mul_nonneg (norm_nonneg S)
-              (norm_nonneg (rawTensorConnLapSmooth (I := I) g₀ 0 s S))]
-        exact le_of_sq_le_sq hsq (add_nonneg (norm_nonneg _) (norm_nonneg _))
+        exact elliptic_engine_first_scalar_close hdir
+          (norm_nonneg _) (norm_nonneg _)
       · intro S
         have hCJ_nn : (0 : ℝ) ≤ ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) :=
           ellipticEngC_nonneg Fc (Module.finrank ℝ E) (J' + 1)
         have hCb_nn : (0 : ℝ) ≤ bochnerStepC Fc (Module.finrank ℝ E) J' :=
           bochnerStepC_nonneg hFc J'
-        have hpos : (0 : ℝ) ≤
-            1 + bochnerStepC Fc (Module.finrank ℝ E) J' * ((J' + 2 : ℕ) : ℝ) ^ 2 := by
-          nlinarith [hCb_nn, sq_nonneg ((J' + 2 : ℕ) : ℝ)]
         have htop_eq : ellipticTopC Fc (Module.finrank ℝ E) (J' + 1) =
             Real.sqrt (1 + bochnerStepC Fc (Module.finrank ℝ E) J' * ((J' + 2 : ℕ) : ℝ) ^ 2) := by
           unfold ellipticTopC
@@ -2691,67 +2710,9 @@ private theorem elliptic_engine_const
                 rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
         have hstepS := bochnerStep_const (I := I) (M := M) g₀ Fc hFc hcurv s J' S
         rw [SmoothCcTensor.norm_toL2, SmoothCcTensor.norm_toL2] at hstepS
-        have t1 :
-            ‖iteratedCovGrad (I := I) g₀ 0 s J'
-                (rawTensorConnLapSmooth (I := I) g₀ 0 s S)‖ ^ 2 ≤
-              (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) * L) ^ 2 :=
-          pow_le_pow_left₀ (norm_nonneg _) hterm1 2
-        have t2 :
-            (∑ a' ∈ Finset.range (J' + 2), ‖iteratedCovGrad (I := I) g₀ 0 s a' S‖) ^ 2 ≤
-              (((J' + 2 : ℕ) : ℝ) *
-                (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) * L)) ^ 2 :=
-          pow_le_pow_left₀ (Finset.sum_nonneg (fun _ _ => norm_nonneg _)) hterm2 2
-        have hCbt2 :
-            bochnerStepC Fc (Module.finrank ℝ E) J' *
-                (∑ a' ∈ Finset.range (J' + 2),
-                  ‖iteratedCovGrad (I := I) g₀ 0 s a' S‖) ^ 2 ≤
-              bochnerStepC Fc (Module.finrank ℝ E) J' *
-                (((J' + 2 : ℕ) : ℝ) *
-                  (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) * L)) ^ 2 :=
-          mul_le_mul_of_nonneg_left t2 hCb_nn
-        have hstep2 :
-            ‖iteratedCovGrad (I := I) g₀ 0 s (J' + 2) S‖ ^ 2 ≤
-              (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) * L) ^ 2 +
-                bochnerStepC Fc (Module.finrank ℝ E) J' *
-                  (((J' + 2 : ℕ) : ℝ) *
-                    (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) * L)) ^ 2 := by
-          linarith [hstepS, t1, hCbt2]
-        have hexpand :
-            (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) * L) ^ 2 +
-                bochnerStepC Fc (Module.finrank ℝ E) J' *
-                  (((J' + 2 : ℕ) : ℝ) *
-                    (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) * L)) ^ 2 =
-              ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) ^ 2 *
-                (1 + bochnerStepC Fc (Module.finrank ℝ E) J' * ((J' + 2 : ℕ) : ℝ) ^ 2) *
-                L ^ 2 := by ring
-        have e1 :
-            (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) *
-                Real.sqrt (1 + bochnerStepC Fc (Module.finrank ℝ E) J' *
-                  ((J' + 2 : ℕ) : ℝ) ^ 2) * L) ^ 2 =
-              ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) ^ 2 *
-                (1 + bochnerStepC Fc (Module.finrank ℝ E) J' * ((J' + 2 : ℕ) : ℝ) ^ 2) *
-                L ^ 2 := by
-          have hs2 : Real.sqrt (1 + bochnerStepC Fc (Module.finrank ℝ E) J' *
-              ((J' + 2 : ℕ) : ℝ) ^ 2) ^ 2 =
-              1 + bochnerStepC Fc (Module.finrank ℝ E) J' * ((J' + 2 : ℕ) : ℝ) ^ 2 :=
-            Real.sq_sqrt hpos
-          calc (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) *
-                  Real.sqrt (1 + bochnerStepC Fc (Module.finrank ℝ E) J' *
-                    ((J' + 2 : ℕ) : ℝ) ^ 2) * L) ^ 2
-              = ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) ^ 2 *
-                  Real.sqrt (1 + bochnerStepC Fc (Module.finrank ℝ E) J' *
-                    ((J' + 2 : ℕ) : ℝ) ^ 2) ^ 2 * L ^ 2 := by ring
-            _ = ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) ^ 2 *
-                  (1 + bochnerStepC Fc (Module.finrank ℝ E) J' *
-                    ((J' + 2 : ℕ) : ℝ) ^ 2) * L ^ 2 := by rw [hs2]
-        have hfinal :
-            ‖iteratedCovGrad (I := I) g₀ 0 s (J' + 2) S‖ ^ 2 ≤
-              (ellipticEngC Fc (Module.finrank ℝ E) (J' + 1) *
-                Real.sqrt (1 + bochnerStepC Fc (Module.finrank ℝ E) J' *
-                  ((J' + 2 : ℕ) : ℝ) ^ 2) * L) ^ 2 := by
-          rw [e1, ← hexpand]; exact hstep2
-        exact le_of_sq_le_sq hfinal
-          (mul_nonneg (mul_nonneg hCJ_nn (Real.sqrt_nonneg _)) hL_nn)
+        exact elliptic_engine_step_scalar_close hCJ_nn hCb_nn hL_nn
+          (norm_nonneg _) (Finset.sum_nonneg (fun _ _ => norm_nonneg _))
+          hstepS hterm1 hterm2
     intro a ha S
     rw [ellipticEngC]
     rcases Nat.lt_or_ge a (J + 1) with hlt | hge

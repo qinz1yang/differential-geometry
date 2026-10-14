@@ -812,32 +812,17 @@ private theorem tensor0STrivialization_symmL_apply (k : ℕ) (x₀ x : M)
         𝕜 x (u i)) := by
   let := tensor0SBundleTopology
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) k
-  let sL := (trivializationAt E (TangentSpace I) x₀).symmL 𝕜 x
-  have hu : u = fun i => sL
-      ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt 𝕜 x (u i)) := by
-    funext i
-    exact ((trivializationAt E (TangentSpace I) x₀).symmL_continuousLinearMapAt
-      (R := 𝕜) hx (u i)).symm
-  calc
-    ((trivializationAt (Tensor0SModel k 𝕜 E)
-      (fun y => Tensor0SSpace k I y) x₀).symmL 𝕜 x T) u =
-        ((trivializationAt (Tensor0SModel k 𝕜 E)
-          (fun y => Tensor0SSpace k I y) x₀).symmL 𝕜 x T)
-          (fun i => sL
-            ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt
-              𝕜 x (u i))) := by rw [← hu]
-    _ = (trivializationAt (Tensor0SModel k 𝕜 E)
-          (fun y => Tensor0SSpace k I y) x₀).continuousLinearMapAt 𝕜 x
-          ((trivializationAt (Tensor0SModel k 𝕜 E)
-            (fun y => Tensor0SSpace k I y) x₀).symmL 𝕜 x T)
-          (fun i => (trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt
-            𝕜 x (u i)) := by
-      exact (tensor0STrivialization_continuousLinearMapAt_apply
-        (I := I) k x₀ x hx _ _).symm
-    _ = T (fun i => (trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt
-          𝕜 x (u i)) := by
-      rw [(trivializationAt (Tensor0SModel k 𝕜 E)
-        (fun y => Tensor0SSpace k I y) x₀).continuousLinearMapAt_symmL (R := 𝕜) hx]
+  let e := trivializationAt (Tensor0SModel k 𝕜 E)
+    (fun y => Tensor0SSpace k I y) x₀
+  let t := trivializationAt E (TangentSpace I) x₀
+  let v : Fin k → E := fun i => t.continuousLinearMapAt 𝕜 x (u i)
+  have hu : u = fun i => t.symmL 𝕜 x (v i) :=
+    funext fun i => (t.symmL_continuousLinearMapAt (R := 𝕜) hx (u i)).symm
+  have hmap := tensor0STrivialization_continuousLinearMapAt_apply
+    (I := I) k x₀ x hx (e.symmL 𝕜 x T) v
+  have hinv := e.continuousLinearMapAt_symmL (R := 𝕜) hx T
+  exact (congrArg (fun w => (e.symmL 𝕜 x T) w) hu).trans
+    (hmap.symm.trans (congrArg (fun S : Tensor0SModel k 𝕜 E => S v) hinv))
 
 noncomputable def contractCovariantField (r s : ℕ)
     (α : TensorRSField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) (n := n) r (s + 1))

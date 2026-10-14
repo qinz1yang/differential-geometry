@@ -115,6 +115,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
             (show TangentSpace I p from v))
           u w) := by
   classical
+  let _ : TopologicalSpace E := inferInstance
   let _ : Nonempty (Fin (Module.finrank ℝ (TangentSpace I p))) :=
     ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
   let Fvar : ℝ → ℝ → M := fun s =>
@@ -172,13 +173,11 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
     rw [hcentral'] at hs
     exact hs
   have hγ0 : γ 0 = p := by
-    simpa only [γ] using
-      intrinsicGeodesic_zero (I := I) g hEnorm p
-        (show TangentSpace I p from u)
+    exact intrinsicGeodesic_zero (I := I) g hEnorm p
+      (show TangentSpace I p from u)
   have hγ0' : γ' 0 = p' := by
-    simpa only [γ'] using
-      intrinsicGeodesic_zero (I := I') g' hEnorm' p'
-        (show TangentSpace I' p' from i u)
+    exact intrinsicGeodesic_zero (I := I') g' hEnorm' p'
+      (show TangentSpace I' p' from i u)
   obtain ⟨basis, hbasis⟩ :=
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (I := I) g p
@@ -193,8 +192,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
         if a = b then (1 : ℝ) else 0 := by
     intro a b
     rw [hγ0']
-    with_unfolding_all
-      exact (hi (basis a) (basis b)).trans (hbasis a b)
+    exact (hi (basis a) (basis b)).trans (hbasis a b)
   have hγ2 : ContMDiff 𝓘(ℝ, ℝ) I (2 : ℕ∞) γ :=
     hγ.of_le (by norm_num)
   have hγ2' : ContMDiff 𝓘(ℝ, ℝ) I' (2 : ℕ∞) γ' :=
@@ -238,13 +236,11 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
       intrinsicGeodesic_isGeodesic (I := I') g' hEnorm' p'
         (show TangentSpace I' p' from i u) t
   have hV0 : (V 0 : E) = u := by
-    simpa only [V, γ] using
-      intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p
-        (show TangentSpace I p from u)
+    exact intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p
+      (show TangentSpace I p from u)
   have hV0' : (V' 0 : E) = i u := by
-    simpa only [V', γ'] using
-      intrinsicGeodesic_mfderiv_zero (I := I') g' hEnorm' p'
-        (show TangentSpace I' p' from i u)
+    exact intrinsicGeodesic_mfderiv_zero (I := I') g' hEnorm' p'
+      (show TangentSpace I' p' from i u)
   have hvelCoord : ∀ t ∈ Icc (0 : ℝ) 1, ∀ a,
       g.inner (γ t) (frame a t) (V t) = g.inner p (basis a) u := by
     intro t ht a
@@ -268,37 +264,13 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hspeed : ∀ t : ℝ,
       g.inner (γ t) (V t) (V t) = g.inner p u u := by
     intro t
-    change g.inner
-        (intrinsicGeodesic (I := I) g hEnorm p
-          (show TangentSpace I p from u) t)
-        (mfderiv 𝓘(ℝ, ℝ) I
-          (intrinsicGeodesic (I := I) g hEnorm p
-            (show TangentSpace I p from u)) t (1 : ℝ))
-        (mfderiv 𝓘(ℝ, ℝ) I
-          (intrinsicGeodesic (I := I) g hEnorm p
-            (show TangentSpace I p from u)) t (1 : ℝ)) =
-      g.inner p (show TangentSpace I p from u)
-        (show TangentSpace I p from u)
     exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p
       (show TangentSpace I p from u) t
   have hspeed' : ∀ t : ℝ,
       g'.inner (γ' t) (V' t) (V' t) = g.inner p u u := by
     intro t
-    have hs :=
-      intrinsicGeodesic_speedSq_eq (I := I') g' hEnorm' p'
-        (show TangentSpace I' p' from i u) t
-    change g'.inner
-        (intrinsicGeodesic (I := I') g' hEnorm' p'
-          (show TangentSpace I' p' from i u) t)
-        (mfderiv 𝓘(ℝ, ℝ) I'
-          (intrinsicGeodesic (I := I') g' hEnorm' p'
-            (show TangentSpace I' p' from i u)) t (1 : ℝ))
-        (mfderiv 𝓘(ℝ, ℝ) I'
-          (intrinsicGeodesic (I := I') g' hEnorm' p'
-            (show TangentSpace I' p' from i u)) t (1 : ℝ)) =
-      g.inner p (show TangentSpace I p from u)
-        (show TangentSpace I p from u)
-    exact hs.trans (hi u u)
+    exact (intrinsicGeodesic_speedSq_eq (I := I') g' hEnorm' p'
+      (show TangentSpace I' p' from i u) t).trans (hi u u)
   let a0 : Fin (Module.finrank ℝ (TangentSpace I p)) →
       Fin (Module.finrank ℝ (TangentSpace I p)) → ℝ := fun a b =>
     κ * (g.inner p u u * (if a = b then 1 else 0) -
@@ -435,8 +407,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
       rw [show covDerivAlong (I := I) g γ Y 0 = w from hD0,
         show covDerivAlong (I := I') g' γ' Y' 0 = i w from hD0',
         hframe0 a, hframe0' a, hγ0, hγ0']
-      with_unfolding_all
-        exact (hi (basis a) w).symm
+      exact (hi (basis a) w).symm
   have hnormY :
       g'.inner (γ' 1) (Y' 1) (Y' 1) =
         g.inner (γ 1) (Y 1) (Y 1) := by

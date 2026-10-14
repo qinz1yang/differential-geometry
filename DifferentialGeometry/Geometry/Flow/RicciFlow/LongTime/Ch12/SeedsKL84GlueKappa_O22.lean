@@ -24,6 +24,78 @@ namespace GC.LongTime.Ch12
 
 universe u
 
+private theorem kappa_scale_estimates_O22 {κ K τ₂ : ℝ}
+    (hκ : 0 < κ) (hK : 0 < K) (hκτ₂ : κ ≤ τ₂) (hκK1 : κ ≤ 1 / (K + 1)) :
+    κ * K ≤ 1 ∧ κ ≤ 1 ∧ κ ^ 2 * K ≤ 1 ∧ κ ^ 2 ≤ τ₂ ∧ κ ^ 2 ≤ 1 := by
+  have hκK : κ * K ≤ 1 := by
+    have h1 := mul_le_mul_of_nonneg_right hκK1 (by linarith only [hK] : (0 : ℝ) ≤ K + 1)
+    rw [one_div, inv_mul_cancel₀ (by linarith only [hK] : (K + 1) ≠ 0)] at h1
+    have h2 := mul_le_mul_of_nonneg_left (by linarith only : K ≤ K + 1) hκ.le
+    linarith only [h1, h2]
+  have hκ1 : κ ≤ 1 := by
+    have h1 : 1 / (K + 1) ≤ 1 := by rw [div_le_one (by linarith only [hK])]; linarith only [hK]
+    exact hκK1.trans h1
+  have hκ2K : κ ^ 2 * K ≤ 1 := by
+    calc κ ^ 2 * K = κ * (κ * K) := by ring
+      _ ≤ κ * 1 := mul_le_mul_of_nonneg_left hκK hκ.le
+      _ ≤ 1 := by simpa only [mul_one] using hκ1
+  have hκ2τ : κ ^ 2 ≤ τ₂ := by
+    calc κ ^ 2 = κ * κ := sq κ
+      _ ≤ 1 * κ := mul_le_mul_of_nonneg_right hκ1 hκ.le
+      _ ≤ τ₂ := by simpa only [one_mul] using hκτ₂
+  have hκ2 : κ ^ 2 ≤ 1 := pow_le_one₀ hκ.le hκ1
+  exact ⟨hκK, hκ1, hκ2K, hκ2τ, hκ2⟩
+
+private theorem sigma_scale_estimates_O22 {σ κ κ₀ K m τ₂ : ℝ}
+    (hσ : 0 < σ) (hκ : 0 < κ) (hK : 0 < K) (hσ4 : σ ≤ 1 / 4)
+    (hσm : σ ≤ m / 4) (hκκ₀ : κ ≤ κ₀) (hκ1 : κ ≤ 1)
+    (hκ2K : κ ^ 2 * K ≤ 1) (hκ2τ : κ ^ 2 ≤ τ₂) :
+    σ ≤ 1 / 2 ∧ σ ^ 2 ≤ m / 8 ∧ σ ^ 2 ≤ 1 / 4 ∧ σ * κ ≤ κ₀ / 2 ∧
+      σ * κ ≤ 1 / 2 ∧ σ ^ 2 * κ ^ 2 ≤ τ₂ ∧ 3 * σ ^ 2 * (κ ^ 2 * K) ≤ 1 := by
+  have hσ2 : σ ≤ 1 / 2 := by linarith only [hσ4]
+  have hσ2m : σ ^ 2 ≤ m / 8 := by
+    calc σ ^ 2 = σ * σ := sq σ
+      _ ≤ (1 / 2) * σ := mul_le_mul_of_nonneg_right hσ2 hσ.le
+      _ ≤ m / 8 := by linarith only [hσm]
+  have hσsq : σ ^ 2 ≤ 1 / 4 := by
+    calc σ ^ 2 = σ * σ := sq σ
+      _ ≤ (1 / 2) * (1 / 2) := mul_le_mul hσ2 hσ2 hσ.le (by norm_num)
+      _ = 1 / 4 := by norm_num
+  have hσκ : σ * κ ≤ κ₀ / 2 := by
+    have := mul_le_mul hσ2 hκκ₀ hκ.le (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    linarith only [this]
+  have hσκ1 : σ * κ ≤ 1 / 2 := by
+    have := mul_le_mul hσ2 hκ1 hκ.le (by norm_num : (0 : ℝ) ≤ 1 / 2)
+    linarith only [this]
+  have hσκτ : σ ^ 2 * κ ^ 2 ≤ τ₂ := by
+    have := mul_le_mul_of_nonneg_right hσsq (sq_nonneg κ)
+    linarith only [this, hκ2τ, sq_nonneg κ]
+  have h3σκK : 3 * σ ^ 2 * (κ ^ 2 * K) ≤ 1 := by
+    have := mul_le_mul hσsq hκ2K (by positivity) (by norm_num)
+    linarith only [this]
+  exact ⟨hσ2, hσ2m, hσsq, hσκ, hσκ1, hσκτ, h3σκK⟩
+
+private theorem scaled_inverse_square_mul_square_O22 (K κ x : ℝ) (hx : x ≠ 0) :
+    K * (x ^ 2)⁻¹ * (κ * x) ^ 2 = κ ^ 2 * K := by
+  rw [mul_pow]
+  calc K * (x ^ 2)⁻¹ * (κ ^ 2 * x ^ 2) = κ ^ 2 * K * ((x ^ 2)⁻¹ * x ^ 2) := by ring
+    _ = κ ^ 2 * K := by rw [inv_mul_cancel₀ (pow_ne_zero 2 hx), mul_one]
+
+private theorem sqrt_three_scaled_inverse_square_O22 (K σ κ x : ℝ) (hx : x ≠ 0) :
+    K * (x ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * x)) ^ 2 =
+      3 * σ ^ 2 * (κ ^ 2 * K) := by
+  rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+  calc K * (x ^ 2)⁻¹ * (3 * (σ * κ * x) ^ 2) =
+        3 * (K * (x ^ 2)⁻¹ * ((σ * κ) * x) ^ 2) := by ring
+    _ = 3 * ((σ * κ) ^ 2 * K) := by
+      rw [scaled_inverse_square_mul_square_O22 K (σ * κ) x hx]
+    _ = 3 * σ ^ 2 * (κ ^ 2 * K) := by ring
+
+private theorem sub_div_mul_square_eq_O22 (t v x : ℝ) (hx : x ≠ 0) :
+    v = t - (t - v) / x ^ 2 * x ^ 2 := by
+  rw [div_mul_cancel₀ _ (pow_ne_zero 2 hx)]
+  ring
+
 /-- KL84.2 in the exact `hG2` shape of `W2_of_G2_CX2`, from KL82.1 (`hKL82`, `[FROZEN v2]
 CH12-O11` shape), the slice pinching input `hpinchS` (`hpinchS_O16`) and KL Lemma 86.2 in
 traced-family form with radius `κ₀ * r0`, `κ₀` existential (`[FROZEN] CH12-O22 G5`). -/
@@ -142,23 +214,8 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hκκ₀ : κ ≤ κ₀ := min_le_left _ _
   have hκτ₂ : κ ≤ τ₂ := (min_le_right _ _).trans (min_le_left _ _)
   have hκK1 : κ ≤ 1 / (K + 1) := (min_le_right _ _).trans (min_le_right _ _)
-  have hκK : κ * K ≤ 1 := by
-    have h1 := mul_le_mul_of_nonneg_right hκK1 (by linarith only [hK] : (0 : ℝ) ≤ K + 1)
-    rw [one_div, inv_mul_cancel₀ (by linarith only [hK] : (K + 1) ≠ 0)] at h1
-    have h2 := mul_le_mul_of_nonneg_left (by linarith only : K ≤ K + 1) hκ.le
-    linarith only [h1, h2]
-  have hκ1 : κ ≤ 1 := by
-    have h1 : 1 / (K + 1) ≤ 1 := by rw [div_le_one (by linarith only [hK])]; linarith only [hK]
-    exact hκK1.trans h1
-  have hκ2K : κ ^ 2 * K ≤ 1 := by
-    calc κ ^ 2 * K = κ * (κ * K) := by ring
-      _ ≤ κ * 1 := mul_le_mul_of_nonneg_left hκK hκ.le
-      _ ≤ 1 := by simpa only [mul_one] using hκ1
-  have hκ2τ : κ ^ 2 ≤ τ₂ := by
-    calc κ ^ 2 = κ * κ := sq κ
-      _ ≤ 1 * κ := mul_le_mul_of_nonneg_right hκ1 hκ.le
-      _ ≤ τ₂ := by simpa only [one_mul] using hκτ₂
-  have hκ2 : κ ^ 2 ≤ 1 := pow_le_one₀ hκ.le hκ1
+  obtain ⟨hκK, hκ1, hκ2K, hκ2τ, hκ2⟩ :=
+    kappa_scale_estimates_O22 hκ hK hκτ₂ hκK1
   set m : ℝ := min τ₀ (min τ₁ τ₂) with hmdef
   have hm : 0 < m := lt_min hτ₀ (lt_min hτ₁ hτ₂)
   have hmτ₀ : m ≤ τ₀ := min_le_left _ _
@@ -173,28 +230,9 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   set σ : ℝ := min (1 / 4) (m / 4) with hσdef
   have hσ : 0 < σ := lt_min (by norm_num) (by positivity)
   have hσ4 : σ ≤ 1 / 4 := min_le_left _ _
-  have hσ2 : σ ≤ 1 / 2 := by linarith only [hσ4]
   have hσm : σ ≤ m / 4 := min_le_right _ _
-  have hσ2m : σ ^ 2 ≤ m / 8 := by
-    calc σ ^ 2 = σ * σ := sq σ
-      _ ≤ (1 / 2) * σ := mul_le_mul_of_nonneg_right hσ2 hσ.le
-      _ ≤ m / 8 := by linarith only [hσm]
-  have hσsq : σ ^ 2 ≤ 1 / 4 := by
-    calc σ ^ 2 = σ * σ := sq σ
-      _ ≤ (1 / 2) * (1 / 2) := mul_le_mul hσ2 hσ2 hσ.le (by norm_num)
-      _ = 1 / 4 := by norm_num
-  have hσκ : σ * κ ≤ κ₀ / 2 := by
-    have := mul_le_mul hσ2 hκκ₀ hκ.le (by norm_num : (0 : ℝ) ≤ 1 / 2)
-    linarith only [this]
-  have hσκ1 : σ * κ ≤ 1 / 2 := by
-    have := mul_le_mul hσ2 hκ1 hκ.le (by norm_num : (0 : ℝ) ≤ 1 / 2)
-    linarith only [this]
-  have hσκτ : σ ^ 2 * κ ^ 2 ≤ τ₂ := by
-    have := mul_le_mul_of_nonneg_right hσsq (sq_nonneg κ)
-    linarith only [this, hκ2τ, sq_nonneg κ]
-  have h3σκK : 3 * σ ^ 2 * (κ ^ 2 * K) ≤ 1 := by
-    have := mul_le_mul hσsq hκ2K (by positivity) (by norm_num)
-    linarith only [this]
+  obtain ⟨hσ2, hσ2m, hσsq, hσκ, hσκ1, hσκτ, h3σκK⟩ :=
+    sigma_scale_estimates_O22 hσ hκ hK hσ4 hσm hκκ₀ hκ1 hκ2K hκ2τ
   set c₁ : ℝ := min (csd * (ϖ / 20)) (ϖ / 2) with hc₁def
   have hc₁ : 0 < c₁ := lt_min (by positivity) (by positivity)
   have hc₁sd : c₁ ≤ csd * (ϖ / 20) := min_le_left _ _
@@ -261,9 +299,8 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
     · refine le_inv_of_mul_le_one_O12 (by positivity) ?_
       have e : K * ((θ * r) ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * θ * r)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
-        rw [show (Real.sqrt 3 * (σ * κ * θ * r)) ^ 2 = 3 * (σ * κ * θ * r) ^ 2 by
-          rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]]
-        field_simp
+        simpa only [mul_assoc] using
+          sqrt_three_scaled_inverse_square_O22 K σ κ (θ * r) hr0.ne'
       rw [e]
       exact h3σκK
   · by_cases hvt' : (v : ℝ) = s.time
@@ -288,8 +325,8 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
         linarith only [hv, mul_le_mul_of_nonneg_right hmτ₀ hr1sq.le]
       have hKr1 : K * ((θ * r) ^ 2)⁻¹ ≤ ((κ * (θ * r)) ^ 2)⁻¹ := by
         refine le_inv_of_mul_le_one_O12 hr1sq ?_
-        have e : K * ((θ * r) ^ 2)⁻¹ * (κ * (θ * r)) ^ 2 = κ ^ 2 * K := by
-          field_simp
+        have e : K * ((θ * r) ^ 2)⁻¹ * (κ * (θ * r)) ^ 2 = κ ^ 2 * K :=
+          scaled_inverse_square_mul_square_O22 K κ (θ * r) hr0.ne'
         rw [e]
         exact hκ2K
       have hr1ρ : κ * (θ * r) ≤ κ₀ * (θ * r) := mul_le_mul_of_nonneg_right hκκ₀ hr0.le
@@ -310,8 +347,8 @@ theorem hG2_of_kl82_kappa_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
         (X.restrictFirst (s.history.activeStage_mono hav) (s.history.activeStage_mono hvt))
         hPhi (hpin s) hr1 hτpos hτle (by
           change (v : ℝ) = s.time - _
-          field_simp
-          ring) (fun u hvu hut q hq => (hinputs u hvu hut q hq).1)
+          exact sub_div_mul_square_eq_O22 s.time v (κ * (θ * r)) hr1.ne')
+        (fun u hvu hut q hq => (hinputs u hvu hut q hq).1)
         (fun u hvu hut q hq => (hinputs u hvu hut q hq).2) htopvol
       have hsecv : ∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v)
           (X.point (s.history.activeStage v) (s.history.activeStage_mono hav)

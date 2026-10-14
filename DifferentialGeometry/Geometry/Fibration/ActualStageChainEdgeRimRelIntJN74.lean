@@ -60,6 +60,30 @@ theorem not_mem_relInt_of_exists_JN74 {Y : Type*} [TopologicalSpace Y] {M₂ Ed 
   obtain ⟨p, hpO, hpM, hpE⟩ := h O hO hxO
   exact hpE (hOE ⟨hpO, hpM⟩)
 
+private theorem not_mem_relInt_of_pair_nhds_JN74 {Y : Type*} [TopologicalSpace Y]
+    {M₂ Ed N : Set Y} {x : Y} {T F : Y → ℝ} {a : ℝ}
+    (hmap : Filter.map (fun y => (T y - a, F y)) (𝓝 x) = 𝓝 (T x - a, F x))
+    (hTx : T x = a) (hFx : F x = 0) (hN : N ∈ 𝓝 x)
+    (hdef : ∀ p ∈ N, F p = 0 → p ∈ M₂) (hsub : ∀ p ∈ Ed, T p ≤ a) :
+    x ∉ Subtype.val '' interior (Subtype.val ⁻¹' Ed : Set M₂) := by
+  refine not_mem_relInt_of_exists_JN74 fun O hO hxO => ?_
+  have himg : (fun y => (T y - a, F y)) '' (O ∩ N) ∈ 𝓝 (T x - a, F x) := by
+    rw [← hmap]
+    exact Filter.image_mem_map (inter_mem (hO.mem_nhds hxO) hN)
+  have hx0 : (T x - a, F x) = (0, 0) := by
+    rw [hTx, hFx, sub_self]
+  rw [hx0] at himg
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp himg
+  have hv : ((r / 2, 0) : ℝ × ℝ) ∈ Metric.ball ((0, 0) : ℝ × ℝ) r := by
+    rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero,
+      abs_of_pos (half_pos hr), abs_zero]
+    exact max_lt (half_lt_self hr) hr
+  obtain ⟨p, ⟨hpO, hpN⟩, hpΨ⟩ := hball hv
+  have hp1 : T p - a = r / 2 := congrArg Prod.fst hpΨ
+  have hp2 : F p = 0 := congrArg Prod.snd hpΨ
+  refine ⟨p, hpO, hdef p hpN hp2, fun hpE => ?_⟩
+  exact (not_lt_of_ge (hsub p hpE)) (sub_pos.mp (hp1.symm ▸ half_pos hr))
+
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -173,7 +197,7 @@ theorem edge_rim_not_relInt_JN74
     refine ⟨p, hpO, interior_subset hpI, fun hpE => ?_⟩
     have h1 := hsub p hpE
     have h2 : 4 * Δ < C.edgeHeightGlobal_EFE p := hxT ▸ hpT
-    linarith
+    exact (not_lt_of_ge h1) h2
   · -- point of `∂M₂`: the pair `(T - 4Δ, F)` is a submersion at `x`
     have hfr : x ∈ frontier (edgeM2_EFE C K₃) := ⟨subset_closure hxM2, hint⟩
     let _ := A.edgeChartedSpace1
@@ -190,29 +214,9 @@ theorem edge_rim_not_relInt_JN74
         (fun y : X => (C.edgeHeightGlobal_EFE y - 4 * Δ, hh (C.edgeBlockProj_EFE y))) x :=
       (((hTg.contMDiffAt.sub contMDiffAt_const).prodMk_space hF)).of_le (by simp)
     have hmap := map_nhds_eq_of_mfderiv_surjective_at hΨ hrank
-    refine not_mem_relInt_of_exists_JN74 fun O hO hxO => ?_
-    have hsrcN : {y : X | C.edgeBlockProj_EFE y ∈ N} ∈ 𝓝 x :=
-      (hN.preimage C.toGaf02ChainE.continuous_edgeBlockProj_EFE).mem_nhds hxN
-    have hOs : O ∩ {y : X | C.edgeBlockProj_EFE y ∈ N} ∈ 𝓝 x := inter_mem (hO.mem_nhds hxO) hsrcN
-    have himg : (fun y : X => (C.edgeHeightGlobal_EFE y - 4 * Δ, hh (C.edgeBlockProj_EFE y))) ''
-        (O ∩ {y : X | C.edgeBlockProj_EFE y ∈ N}) ∈
-        𝓝 ((C.edgeHeightGlobal_EFE x - 4 * Δ, hh (C.edgeBlockProj_EFE x))) := by
-      rw [← hmap]
-      exact Filter.image_mem_map hOs
-    have hx0 : ((C.edgeHeightGlobal_EFE x - 4 * Δ, hh (C.edgeBlockProj_EFE x))) = (0, 0) := by
-      rw [hxT, hzero, sub_self]
-    rw [hx0] at himg
-    obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp himg
-    have hv : ((r / 2, 0) : ℝ × ℝ) ∈ Metric.ball ((0, 0) : ℝ × ℝ) r := by
-      rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero,
-        abs_of_pos (half_pos hr), abs_zero]
-      exact max_lt (half_lt_self hr) hr
-    obtain ⟨p, ⟨hpO, hpN⟩, hpΨ⟩ := hball hv
-    have hp1 : C.edgeHeightGlobal_EFE p - 4 * Δ = r / 2 := congrArg Prod.fst hpΨ
-    have hp2 : hh (C.edgeBlockProj_EFE p) = 0 := congrArg Prod.snd hpΨ
-    refine ⟨p, hpO, (hdef p hpN).mpr hp2.ge, fun hpE => ?_⟩
-    have h1 := hsub p hpE
-    linarith
+    exact not_mem_relInt_of_pair_nhds_JN74 hmap hxT hzero
+      ((hN.preimage C.toGaf02ChainE.continuous_edgeBlockProj_EFE).mem_nhds hxN)
+      (fun p hpN hp0 => (hdef p hpN).mpr hp0.ge) hsub
 
 /-- **A rim point of `M^edge` lies in `M₃ = M₂ ∖ int_{M₂} M^edge`.** -/
 theorem rim_mem_cutM3_JN74

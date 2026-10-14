@@ -81,6 +81,76 @@ private lemma chartE_section_repr_ofModel {n : ℕ} (α : M) (f : M → Tensor0S
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma unitModelField_contMDiff (g : SmoothRiemannianMetric I M) {n : ℕ}
+    (S : SmoothCcTensor g 0 n) : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel n ℝ E)) ∞
+    (fun x : M => TotalSpace.mk' (Tensor0SModel n ℝ E)
+      (E := fun z : M => Tensor0SSpace n I z) x
+      (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g n S x))) := by
+  convert contMDiff_unitEvalSection (I := I) (M := M) g n S using 1
+  funext x
+  congr 1
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma tensor0S_trivialization_ofModel {n : ℕ} (α : M)
+    (f : M → Tensor0SModel n ℝ E) {b : M}
+    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
+    (trivializationAt (Tensor0SModel n ℝ E)
+        (Bundle.continuousMultilinearMap ℝ n E (TangentSpace I)) α
+        ⟨b, tensor0SSpaceFiberContinuousLinearEquiv (I := I) n b
+          (Tensor0SSpace.ofModel (f b))⟩).2 =
+      tensor0SChartESectionRepr (I := I) n α
+        (fun y => Tensor0SSpace.ofModel (f y)) b := by
+  let Traw := tensor0SSpaceFiberContinuousLinearEquiv (I := I) n b
+    (Tensor0SSpace.ofModel (f b))
+  have hcoe := congrFun ((trivializationAt (Tensor0SModel n ℝ E)
+    (Bundle.continuousMultilinearMap ℝ n E (TangentSpace I)) α
+    ).coe_linearMapAt_of_mem (R := ℝ) hb) Traw
+  have hcomp := DifferentialGeometry.Tensor.triv_continuousLinearMapAt_eq_compContinuousLinearMap
+    (I := I) (s := n) α b hb Traw
+  calc
+    _ = Traw.compContinuousLinearMap
+        (fun _ : Fin n => (trivializationAt E (TangentSpace I) α).symmL ℝ b) :=
+      hcoe.symm.trans hcomp
+    _ = _ := by
+      apply ContinuousMultilinearMap.ext
+      intro v
+      rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
+        tensor0SChartE_section_repr_apply_tuple (I := I) (n := n) α
+          (fun y => Tensor0SSpace.ofModel (f y)) hb v]
+      rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma tensor0S_trivialization_modelProduct_apply (p q : ℕ) (α : M)
+    (f : M → Tensor0SModel p ℝ E) (h : M → Tensor0SModel q ℝ E) {b : M}
+    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
+    (v : Fin (p + q) → E) :
+    (trivializationAt (Tensor0SModel (p + q) ℝ E)
+        (Bundle.continuousMultilinearMap ℝ (p + q) E (TangentSpace I)) α
+        ⟨b, tensor0SSpaceFiberContinuousLinearEquiv (I := I) (p + q) b
+          (Tensor0SSpace.ofModel (Bundle.continuousMultilinearMap.modelProduct
+            (𝕜 := ℝ) (F := E) p q (f b) (h b)))⟩).2 v =
+      (trivializationAt (Tensor0SModel p ℝ E)
+        (Bundle.continuousMultilinearMap ℝ p E (TangentSpace I)) α
+        ⟨b, tensor0SSpaceFiberContinuousLinearEquiv (I := I) p b
+          (Tensor0SSpace.ofModel (f b))⟩).2 (v ∘ Fin.castAdd q) *
+      (trivializationAt (Tensor0SModel q ℝ E)
+        (Bundle.continuousMultilinearMap ℝ q E (TangentSpace I)) α
+        ⟨b, tensor0SSpaceFiberContinuousLinearEquiv (I := I) q b
+          (Tensor0SSpace.ofModel (h b))⟩).2 (v ∘ Fin.natAdd p) := by
+  rw [tensor0S_trivialization_ofModel (I := I) α (fun y =>
+      Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q (f y) (h y)) hb,
+    tensor0S_trivialization_ofModel (I := I) α f hb,
+    tensor0S_trivialization_ofModel (I := I) α h hb]
+  rw [chartE_section_repr_ofModel (I := I) α _ hb,
+    chartE_section_repr_ofModel (I := I) α _ hb,
+    chartE_section_repr_ofModel (I := I) α _ hb,
+    modelProduct_compContinuousLinearMap_uniform (E := E) p q,
+    Bundle.continuousMultilinearMap.modelProduct_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem unitModelProdField_contMDiff (g : SmoothRiemannianMetric I M) {p q : ℕ}
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (p + q) ℝ E)) ∞
@@ -94,34 +164,6 @@ theorem unitModelProdField_contMDiff (g : SmoothRiemannianMetric I M) {p q : ℕ
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
     (p + q)
   classical
-  have hSfield : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel p ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SModel p ℝ E)
-        (E := fun z : M => Tensor0SSpace p I z) x
-        (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g p S x))) := by
-    rw [show
-      (fun x : M => TotalSpace.mk' (Tensor0SModel p ℝ E)
-        (E := fun z : M => Tensor0SSpace p I z) x
-        (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g p S x))) =
-        (fun x : M => TotalSpace.mk' (Tensor0SModel p ℝ E)
-          (E := fun z : M => Tensor0SSpace p I z) x
-          (unitEvalSection (I := I) (M := M) g p S x)) by
-            funext x
-            congr 1]
-    exact contMDiff_unitEvalSection (I := I) (M := M) g p S
-  have hTfield : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel q ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SModel q ℝ E)
-        (E := fun z : M => Tensor0SSpace q I z) x
-        (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g q T x))) := by
-    rw [show
-      (fun x : M => TotalSpace.mk' (Tensor0SModel q ℝ E)
-        (E := fun z : M => Tensor0SSpace q I z) x
-        (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g q T x))) =
-        (fun x : M => TotalSpace.mk' (Tensor0SModel q ℝ E)
-          (E := fun z : M => Tensor0SSpace q I z) x
-          (unitEvalSection (I := I) (M := M) g q T x)) by
-            funext x
-            congr 1]
-    exact contMDiff_unitEvalSection (I := I) (M := M) g q T
   refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
     (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
     (fun x => (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
@@ -132,89 +174,25 @@ theorem unitModelProdField_contMDiff (g : SmoothRiemannianMetric I M) {p q : ℕ
   have hS := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
     (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
     (fun x => (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g p S x) :
-      Tensor0SSpace p I x))).mp hSfield
+      Tensor0SSpace p I x))).mp (unitModelField_contMDiff (I := I) g S)
   have hT := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
     (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
     (fun x => (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g q T x) :
-      Tensor0SSpace q I x))).mp hTfield
+      Tensor0SSpace q I x))).mp (unitModelField_contMDiff (I := I) g T)
   intro τ x₀
-  refine (((contMDiffAt_const (I := I) (x := x₀) (n := ∞)
-    (c := ContinuousLinearMap.mul ℝ ℝ)).clm_apply
-      (hS (τ ∘ Fin.castAdd q) x₀)).clm_apply
-        (hT (τ ∘ Fin.natAdd p) x₀)).congr_of_eventuallyEq ?_
+  refine ((hS (τ ∘ Fin.castAdd q) x₀).mul
+    (hT (τ ∘ Fin.natAdd p) x₀)).congr_of_eventuallyEq ?_
   have hx₀ : x₀ ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x₀
   filter_upwards [(trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hx₀]
     with x hx
+  dsimp only [Pi.mul_apply]
   rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr,
     continuousMultilinearMap_basis_repr]
-  have hcoord {n : ℕ} (f : M → Tensor0SModel n ℝ E) :
-      (trivializationAt (Tensor0SModel n ℝ E)
-          (Bundle.continuousMultilinearMap ℝ n E (TangentSpace I)) x₀
-          ⟨x, tensor0SSpaceFiberContinuousLinearEquiv (I := I) n x
-            (Tensor0SSpace.ofModel (f x))⟩).2 =
-        tensor0SChartESectionRepr (I := I) n x₀
-          (fun y => Tensor0SSpace.ofModel (f y)) x := by
-    let Traw := tensor0SSpaceFiberContinuousLinearEquiv (I := I) n x
-      (Tensor0SSpace.ofModel (f x))
-    have hcoe := congrFun ((trivializationAt (Tensor0SModel n ℝ E)
-      (Bundle.continuousMultilinearMap ℝ n E (TangentSpace I)) x₀
-      ).coe_linearMapAt_of_mem (R := ℝ) hx) Traw
-    have hcomp := DifferentialGeometry.Tensor.triv_continuousLinearMapAt_eq_compContinuousLinearMap
-      (I := I) (s := n) x₀ x hx Traw
-    apply ContinuousMultilinearMap.ext
-    intro v
-    calc
-      (trivializationAt (Tensor0SModel n ℝ E)
-          (Bundle.continuousMultilinearMap ℝ n E (TangentSpace I)) x₀
-          ⟨x, Traw⟩).2 v =
-        ((trivializationAt (Tensor0SModel n ℝ E)
-          (Bundle.continuousMultilinearMap ℝ n E (TangentSpace I)) x₀
-          ).continuousLinearMapAt ℝ x Traw) v := by
-            exact congrArg (fun A => A v) hcoe.symm
-      _ = (Traw.compContinuousLinearMap
-          (fun _ : Fin n => (trivializationAt E (TangentSpace I) x₀).symmL ℝ x)) v := by
-            exact congrArg (fun A => A v) hcomp
-      _ = Tensor0SSpace.eval (Tensor0SSpace.ofModel (f x))
-          (fun i => (trivializationAt E (TangentSpace I) x₀).symmL ℝ x (v i)) := by
-            rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-            rfl
-      _ = tensor0SChartESectionRepr (I := I) n x₀
-          (fun y => Tensor0SSpace.ofModel (f y)) x v := by
-            exact (tensor0SChartE_section_repr_apply_tuple (I := I) (n := n) x₀
-              (fun y => Tensor0SSpace.ofModel (f y)) hx v).symm
-  change
-    (trivializationAt (Tensor0SModel (p + q) ℝ E)
-        (Bundle.continuousMultilinearMap ℝ (p + q) E (TangentSpace I)) x₀
-        ⟨x, tensor0SSpaceFiberContinuousLinearEquiv (I := I) (p + q) x
-          (Tensor0SSpace.ofModel (Bundle.continuousMultilinearMap.modelProduct
-            (𝕜 := ℝ) (F := E) p q
-            (unitModel (I := I) (M := M) g p S x)
-            (unitModel (I := I) (M := M) g q T x)))⟩).2
-        (fun j => (Module.finBasis ℝ E) (τ j)) =
-      ContinuousLinearMap.mul ℝ ℝ
-        ((trivializationAt (Tensor0SModel p ℝ E)
-          (Bundle.continuousMultilinearMap ℝ p E (TangentSpace I)) x₀
-          ⟨x, tensor0SSpaceFiberContinuousLinearEquiv (I := I) p x
-            (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g p S x))⟩).2
-          (fun j => (Module.finBasis ℝ E) ((τ ∘ Fin.castAdd q) j)))
-        ((trivializationAt (Tensor0SModel q ℝ E)
-          (Bundle.continuousMultilinearMap ℝ q E (TangentSpace I)) x₀
-          ⟨x, tensor0SSpaceFiberContinuousLinearEquiv (I := I) q x
-            (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g q T x))⟩).2
-          (fun j => (Module.finBasis ℝ E) ((τ ∘ Fin.natAdd p) j)))
-  rw [hcoord (fun y => Bundle.continuousMultilinearMap.modelProduct
-      (𝕜 := ℝ) (F := E) p q
-      (unitModel (I := I) (M := M) g p S y)
-      (unitModel (I := I) (M := M) g q T y)),
-    hcoord (fun y => unitModel (I := I) (M := M) g p S y),
-    hcoord (fun y => unitModel (I := I) (M := M) g q T y)]
-  rw [chartE_section_repr_ofModel (I := I) x₀ _ hx,
-    chartE_section_repr_ofModel (I := I) x₀ _ hx,
-    chartE_section_repr_ofModel (I := I) x₀ _ hx,
-    modelProduct_compContinuousLinearMap_uniform (E := E) p q,
-    Bundle.continuousMultilinearMap.modelProduct_apply]
-  rfl
+  exact tensor0S_trivialization_modelProduct_apply (I := I) p q x₀
+    (fun y => unitModel (I := I) (M := M) g p S y)
+    (fun y => unitModel (I := I) (M := M) g q T y) hx
+    (fun j => (Module.finBasis ℝ E) (τ j))
 
 noncomputable def unitModelProdField (g : SmoothRiemannianMetric I M) {p q : ℕ}
     (S : SmoothCcTensor g 0 p) (T : SmoothCcTensor g 0 q) :

@@ -809,7 +809,7 @@ private theorem jet_four_add
           pow_le_pow_left₀ (norm_nonneg _) htri 2
         _ ≤ 2 * (‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
             ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
-          nlinarith [sq_nonneg
+          nlinarith only [sq_nonneg
             (‖iteratedCovGrad (I := I) g r s j A‖ -
               ‖iteratedCovGrad (I := I) g r s j B‖)]
     _ = _ := by
@@ -1208,6 +1208,44 @@ theorem ricciConnectionPrincipalCoefficient_h3_uniform
       _ = Real.sqrt Kj ^ 2 * (1 + N) ^ 2 := by rw [Real.sq_sqrt hKj]
       _ = (Real.sqrt Kj * (1 + N)) ^ 2 := by ring
 
+private theorem lie_expansion_composition_scalar_bound
+    (Ca n4 C2 C3 Cp Cj x N : ℝ)
+    (hCa : 0 ≤ Ca) (hn4 : 0 ≤ n4)
+    (hx : 0 ≤ x) (hN : 0 ≤ N) (hx1 : x ≤ 1) (hxN : x ≤ N) :
+    Ca * ((n4 * (C2 * x) ^ 2) * (Cj * (1 + N)) ^ 2 +
+      Cp ^ 2 * (n4 * (C3 * N) ^ 2)) ≤
+      (Ca * (4 * (n4 * C2 ^ 2) * Cj ^ 2 + Cp ^ 2 *
+        (n4 * C3 ^ 2))) * N ^ 2 := by
+  have hxP : x * (1 + N) ≤ 2 * N := by
+    have hxn : x * N ≤ N := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hx1 hN
+    calc
+      x * (1 + N) = x + x * N := by ring
+      _ ≤ N + N := add_le_add hxN hxn
+      _ = 2 * N := (two_mul N).symm
+  have hxPsq : x ^ 2 * (1 + N) ^ 2 ≤ 4 * N ^ 2 := by
+    have hs := pow_le_pow_left₀ (mul_nonneg hx (by positivity)) hxP 2
+    simpa only [mul_pow, show (2 : ℝ) ^ 2 = 4 by norm_num] using hs
+  conv_rhs => rw [mul_assoc]
+  apply mul_le_mul_of_nonneg_left _ hCa
+  have hfirst :
+      (n4 * (C2 * x) ^ 2) * (Cj * (1 + N)) ^ 2 ≤
+        (n4 * C2 ^ 2 * Cj ^ 2) * (4 * N ^ 2) := by
+    calc
+      _ = (n4 * C2 ^ 2 * Cj ^ 2) *
+          (x ^ 2 * (1 + N) ^ 2) := by ring
+      _ ≤ (n4 * C2 ^ 2 * Cj ^ 2) * (4 * N ^ 2) :=
+        mul_le_mul_of_nonneg_left hxPsq
+          (mul_nonneg (mul_nonneg hn4 (sq_nonneg C2)) (sq_nonneg Cj))
+  calc
+    (n4 * (C2 * x) ^ 2) * (Cj * (1 + N)) ^ 2 +
+        Cp ^ 2 * (n4 * (C3 * N) ^ 2) ≤
+      (n4 * C2 ^ 2 * Cj ^ 2) * (4 * N ^ 2) +
+        (Cp ^ 2 * (n4 * C3 ^ 2)) * N ^ 2 := by
+          exact add_le_add hfirst (by ring_nf; exact le_rfl)
+    _ = (4 * (n4 * C2 ^ 2) * Cj ^ 2 + Cp ^ 2 *
+        (n4 * C3 ^ 2)) * N ^ 2 := by ring
+
 theorem lie_second_order_expansion_h3_uniform
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)
@@ -1255,7 +1293,13 @@ theorem lie_second_order_expansion_h3_uniform
     dsimp only [C3]
     exact h3CovsumC_nonneg _ _
   have hn4 : 0 ≤ n4 := by dsimp only [n4]; positivity
-  have hKm : 0 ≤ Km := by dsimp only [Km]; positivity
+  have hKm : 0 ≤ Km := by
+    exact mul_nonneg hCa
+      (add_nonneg
+        (mul_nonneg
+          (mul_nonneg (by norm_num) (mul_nonneg hn4 (sq_nonneg C2)))
+          (sq_nonneg Cj))
+        (mul_nonneg (sq_nonneg Cp) (mul_nonneg hn4 (sq_nonneg C3))))
   have hKsum : 0 ≤ Ksum := mul_nonneg (by norm_num) hKm
   refine ⟨min rhoP 1, Real.sqrt Ksum, lt_min hrhoP (by norm_num),
     Real.sqrt_nonneg _, ?_⟩
@@ -1275,7 +1319,9 @@ theorem lie_second_order_expansion_h3_uniform
     rw [norm_ccHs_eq_smoothHs, norm_ccHs_eq_smoothHs]
     exact ccSpectralEmbed_norm_mono
       (I := I) (M := M) g (by norm_num) T
-  have ha2 : a ^ 2 ≤ 1 := by nlinarith [ha.1, ha.2]
+  have ha2 : a ^ 2 ≤ 1 := by
+    simpa only [pow_two, one_mul] using
+      mul_le_mul ha.2 ha.2 ha.1 (show (0 : ℝ) ≤ 1 by norm_num)
   have ha0 : 0 ≤ a := ha.1
   have hP2 : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ rhoP := by
     rw [show P = a • T from rfl, ccTensorToHs_smul, norm_smul,
@@ -1311,7 +1357,10 @@ theorem lie_second_order_expansion_h3_uniform
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gm)‖ ^ 2) ≤
       (Cj * (1 + N)) ^ 2 := by
     exact hpairJet.trans
-      (pow_le_pow_left₀ (mul_nonneg hCj (by positivity))
+      (pow_le_pow_left₀
+        (mul_nonneg hCj
+          (add_nonneg zero_le_one
+            (norm_nonneg (ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) P))))
         (mul_le_mul_of_nonneg_left (add_le_add le_rfl hP3) hCj) 2)
   obtain ⟨hact2, hact3⟩ := hKcurv.bounds g hEq hjet
   have hmor' : ∀ (S : SmoothCcTensor g 0 2) (y : M),
@@ -1320,7 +1369,6 @@ theorem lie_second_order_expansion_h3_uniform
           ‖iteratedCovGrad (I := I) g 0 2 a S‖ ^ 2 := by
     intro S y
     rw [hDim]
-    norm_num
     exact hmor g hEq (hjet 1 (by norm_num)) (hjet 2 (by norm_num)) S y
   have hTpt : ∀ y : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 2 y (T.toSection y) ≤
@@ -1376,13 +1424,6 @@ theorem lie_second_order_expansion_h3_uniform
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gm) W)‖ ^ 2) ≤ _
     refine happRaw.trans ?_
     rw [mul_pow, Real.sq_sqrt hn4]
-    have hxP : x * (1 + N) ≤ 2 * N := by
-      have hxn : x * N ≤ N := by
-        simpa only [one_mul] using mul_le_mul_of_nonneg_right hx1 hN
-      nlinarith
-    have hxPsq : x ^ 2 * (1 + N) ^ 2 ≤ 4 * N ^ 2 := by
-      have hs := pow_le_pow_left₀ (mul_nonneg hx (by positivity)) hxP 2
-      nlinarith
     calc
       Ca * ((n4 * (C2 * x) ^ 2) *
           (∑ j ∈ Finset.range 4,
@@ -1397,27 +1438,9 @@ theorem lie_second_order_expansion_h3_uniform
                 (mul_le_mul_of_nonneg_left hpairJetN
                   (mul_nonneg hn4 (sq_nonneg _)))
                 (mul_le_mul_of_nonneg_left hWjet (sq_nonneg Cp))) hCa
-      _ ≤ Km * N ^ 2 := by
-        dsimp only [Km]
-        conv_rhs => rw [mul_assoc]
-        apply mul_le_mul_of_nonneg_left _ hCa
-        have hfirst :
-            (n4 * (C2 * x) ^ 2) * (Cj * (1 + N)) ^ 2 ≤
-              (n4 * C2 ^ 2 * Cj ^ 2) * (4 * N ^ 2) := by
-          calc
-            _ = (n4 * C2 ^ 2 * Cj ^ 2) *
-                (x ^ 2 * (1 + N) ^ 2) := by ring
-            _ ≤ (n4 * C2 ^ 2 * Cj ^ 2) * (4 * N ^ 2) :=
-              mul_le_mul_of_nonneg_left hxPsq
-                (mul_nonneg (mul_nonneg hn4 (sq_nonneg C2)) (sq_nonneg Cj))
-        calc
-          (n4 * (C2 * x) ^ 2) * (Cj * (1 + N)) ^ 2 +
-              Cp ^ 2 * (n4 * (C3 * N) ^ 2) ≤
-            (n4 * C2 ^ 2 * Cj ^ 2) * (4 * N ^ 2) +
-              (Cp ^ 2 * (n4 * C3 ^ 2)) * N ^ 2 := by
-                exact add_le_add hfirst (by ring_nf; exact le_rfl)
-          _ = (4 * (n4 * C2 ^ 2) * Cj ^ 2 + Cp ^ 2 *
-              (n4 * C3 ^ 2)) * N ^ 2 := by ring
+      _ ≤ Km * N ^ 2 :=
+        lie_expansion_composition_scalar_bound Ca n4 C2 C3 Cp Cj x N
+          hCa hn4 hx hN hx1 hxN
   have hU (i : Fin 3) : (∑ j ∈ Finset.range 4,
       ‖iteratedCovGrad (I := I) g 4 2 j (U i)‖ ^ 2) ≤ Km * N ^ 2 := by
     dsimp only [U]

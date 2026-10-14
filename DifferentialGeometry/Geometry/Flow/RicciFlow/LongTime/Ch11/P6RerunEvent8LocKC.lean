@@ -332,12 +332,10 @@ theorem false_of_jointPrefixN_eventRerun8_loc_KC
     intro T hT
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
-    exact ⟨0 + (v : ℝ), by linarith [h1 n],
+    exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv),
       (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
-  have hR1 : ∀ n, 1 ≤ R n := fun n => by
-    have := hRr n
-    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+  have hR1 : ∀ n, 1 ≤ R n := fun n =>
+    (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -345,8 +343,9 @@ theorem false_of_jointPrefixN_eventRerun8_loc_KC
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+      _ ≤ R n * ((σ n : ℝ) - T / R n) :=
+        mul_le_mul_of_nonneg_left ha1 (zero_le_one.trans (hR1 n))
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl
     (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
@@ -668,28 +667,29 @@ theorem false_of_jointPrefixV_eventRerun8_loc_KC :
     have h := hjtc n
     change (Ho n).time (jc n).castSucc / c n < σ n at h
     rw [div_lt_iff₀ (hc n)] at h
-    linarith [mul_comm (σ n : ℝ) (c n)]
+    exact h.trans_eq (mul_comm (σ n : ℝ) (c n))
   have htjO : ∀ n, c n * σ n < (Ho n).time (jc n).succ := fun n => by
     have h := htjc n
     change (σ n : ℝ) < (Ho n).time (jc n).succ / c n at h
     rw [lt_div_iff₀ (hc n)] at h
-    linarith [mul_comm (σ n : ℝ) (c n)]
+    exact (mul_comm (c n) (σ n : ℝ)).trans_lt h
   have hRO : ∀ n, R n / c n =
       ((Ho n).toHistory.event (jc n)).incoming.flow.scalar (c n * σ n) (yGc n) := fun n => by
     have e : ((K n).toHistory.event (jc n)).incoming.flow.scalar (σ n) (yGc n) =
         c n * ((Ho n).toHistory.event (jc n)).incoming.flow.scalar (c n * σ n) (yGc n) :=
       RetainedCoreHistory.rescale_scalar_P6N ((Ho n).toHistory.event (jc n)).incoming (c n) (hc n)
         (σ n) (yGc n)
-    rw [(hRdef n).trans (hscc n), e, mul_div_cancel_left₀ _ (hc n).ne']
+    exact (congrArg (fun z : ℝ => z / c n) (((hRdef n).trans (hscc n)).trans e)).trans
+      (mul_div_cancel_left₀ _ (hc n).ne')
   have hhalfO : ∀ n, (Tno n : ℝ) - r n ^ 2 / 2 ≤ c n * σ n := fun n => by
     have h0 : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hRpos n).le
     have h1' := hroom n
     have h2 : (Tn n : ℝ) - 1 / 2 ≤ σ n := by
       rw [one_pow] at h1'
-      linarith
+      exact h1'.trans (sub_le_self _ h0)
     rw [← hcTn n, ← hcr n]
     have := mul_le_mul_of_nonneg_left h2 (hc n).le
-    linarith [mul_sub (c n) (Tn n : ℝ) (1 / 2)]
+    linarith only [this, mul_sub (c n) (Tn n : ℝ) (1 / 2)]
   have htTO : ∀ n, c n * σ n ≤ (Tno n : ℝ) := fun n => by
     rw [← hcTn n]
     exact mul_le_mul_of_nonneg_left (hsT n) (hc n).le
@@ -705,7 +705,7 @@ theorem false_of_jointPrefixV_eventRerun8_loc_KC :
       (p n).recenterConstant * (p n).delta ((Ho n).time i.succ) ≤ 1 / 2 := by
     obtain ⟨Tδ, hTδ⟩ := hδK
     filter_upwards [hTnoT.eventually_ge_atTop (2 * Tδ)] with n hn i hi
-    exact hTδ n _ (by linarith [hi.1])
+    exact hTδ n _ (by linarith only [hn, hi.1])
   have hsmO' : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ (i : Fin (Ho n).eventCount),
       (Ho n).time i.succ ∈ Icc ((Tno n : ℝ) / 2) (Tno n) →
       ∀ (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) h,
@@ -718,17 +718,18 @@ theorem false_of_jointPrefixV_eventRerun8_loc_KC :
     (t := fun n => c n * σ n) (Tn := fun n => (Tno n : ℝ)) (r := r) (R := fun n => R n / c n)
     (ρn := fun n => q.neckRadius (Tno n)) hjtO htTO hhalfO htime
     (fun n => div_pos (hRpos n) (hc n)) hsel4O
-    ⟨1, one_pos, Eventually.of_forall fun n => by
-      have := hlate n
-      have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
-      linarith⟩
+    ⟨1, one_pos, Eventually.of_forall fun n =>
+      (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hlate n)⟩
     (fun n i hi b => hscaleK_of_diag_P6SN (hCb Ctime₀ n).2
       ((recordsK n i hi).static b).neck.scale_pos (hbirth n i hi b))
     hδO hsmO' hc₀
   obtain ⟨N, hN⟩ := eventually_atTop.1 hsepEv
-  set T₀g : ℕ → ℝ := fun n => if n < N then max (max (T₀ n) (c n * ((σ n : ℝ) - L n / R n))) (c n *
+  let T₀g : ℕ → ℝ := fun n => if n < N then max (max (T₀ n) (c n * ((σ n : ℝ) - L n / R n))) (c n *
     σ n + 1) else
-    max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) with hT₀gdef
+    max (T₀ n) (c n * ((σ n : ℝ) - L n / R n))
+  have hT₀gdef : T₀g = (fun n => if n < N then
+      max (max (T₀ n) (c n * ((σ n : ℝ) - L n / R n))) (c n * σ n + 1) else
+      max (T₀ n) (c n * ((σ n : ℝ) - L n / R n))) := rfl
   have hT₀g_ge : ∀ n, max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ T₀g n := fun n => by
     rw [hT₀gdef]
     dsimp only
@@ -758,7 +759,7 @@ theorem false_of_jointPrefixV_eventRerun8_loc_KC :
         exact (le_max_right _ _).trans h
       have h2 : (Ho n).time i.succ ≤ (Ho n).time (jc n).castSucc :=
         (Ho n).toHistory.time_strictMono.monotone hl
-      linarith [hjtO n]
+      linarith only [h1, h2, hjtO n]
     · exact hN n (not_lt.mp hn) i _ b hl ht
   have hnotKo := hdiag Ctime₀ (K := Ho) (j := jc) (t := fun n => c n * σ n) hjtO htjO (Q := Qs)
     (tK := fun n => (Tno n : ℝ))
@@ -777,20 +778,22 @@ theorem false_of_jointPrefixV_eventRerun8_loc_KC :
     have hB1 : B / R n ≤ max B 1 / R n :=
       div_le_div_of_nonneg_right (le_max_left _ _) (hRpos n).le
     have hLB : max B 1 / R n ≤ L n / R n := div_le_div_of_nonneg_right hLn (hRpos n).le
-    have h2 : (aSeed n : ℝ) ≤ (σ n : ℝ) - B / R n := hn.trans (by linarith)
+    have h2 : (aSeed n : ℝ) ≤ (σ n : ℝ) - B / R n :=
+      hn.trans (sub_le_sub_left hB1 _)
     refine max_le ((h1 n).trans h2) ?_
     rw [div_le_iff₀ (hc n)]
     refine max_le ?_ ?_
     · calc T₀ n ≤ c n * (aSeed n : ℝ) := hT₀l n
         _ ≤ c n * ((σ n : ℝ) - B / R n) := mul_le_mul_of_nonneg_left h2 (hc n).le
         _ = ((σ n : ℝ) - B / R n) * c n := mul_comm _ _
-    · have h3 : (σ n : ℝ) - L n / R n ≤ (σ n : ℝ) - B / R n := by linarith
+    · have h3 : (σ n : ℝ) - L n / R n ≤ (σ n : ℝ) - B / R n :=
+        sub_le_sub_left (hB1.trans hLB) _
       exact (mul_le_mul_of_nonneg_left h3 (hc n).le).trans_eq (mul_comm _ _)
   have htime' : ∀ n, 2 * (1 : ℝ) ^ 2 < (Tn n : ℝ) := fun n => by
     rw [one_pow, mul_one]
     change 2 < (Tno n : ℝ) / r n ^ 2
     rw [lt_div_iff₀ (hc n)]
-    linarith [htime n]
+    exact htime n
   have hTno : Tendsto (fun n => c n * (Tn n : ℝ)) atTop atTop := by
     refine hTnoT.congr fun n => ?_
     rw [hcTn n]

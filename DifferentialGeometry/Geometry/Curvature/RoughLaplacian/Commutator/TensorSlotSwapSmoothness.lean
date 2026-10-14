@@ -151,45 +151,11 @@ private theorem swapTwoCurryFib_apply_contMDiff (r t : ℕ) :
       (fun x : M => TotalSpace.mk' (TensorRSModel r (t + 1) ℝ E)
         (E := fun z : M => TensorRSSpace r (t + 1) I z) x
         (swapTwoCurryFib (I := I) (M := M) r t x (Z x) (Yv x))) := by
-  let : NormedAddCommGroup (TensorRSModel r (t + 2) ℝ E) :=
-    tensorRSModelNormedAddCommGroup r (t + 2)
-  let : NormedSpace ℝ (TensorRSModel r (t + 2) ℝ E) :=
-    tensorRSModelNormedSpace r (t + 2)
-  let : TopologicalSpace (TotalSpace (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y)) :=
-    tensorRSBundleTopology r (t + 2)
-  let : FiberBundle (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) :=
-    tensorRSBundleFiber r (t + 2)
-  let : VectorBundle ℝ (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) :=
-    tensorRSBundle_vector r (t + 2)
-  let : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) I := tensorRSBundle_smooth ∞ r (t + 2)
   intro Z Yv
-  have hflip := tangentBilinFlip_curry_apply_contMDiff (I := I) (M := M) r t Z Yv
-  let : NormedAddCommGroup (TensorRSModel r (t + 1) ℝ E) :=
-    tensorRSModelNormedAddCommGroup r (t + 1)
-  let : NormedSpace ℝ (TensorRSModel r (t + 1) ℝ E) :=
-    tensorRSModelNormedSpace r (t + 1)
-  let := tensorRSBundleTopology (I := I) (M := M) r (t + 1)
-  let := tensorRSBundleFiber (I := I) (M := M) r (t + 1)
-  let := tensorRSBundle_vector (I := I) (M := M) r (t + 1)
-  let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (t + 1)
-  have hcomp : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r (t + 1) ℝ E)) ∞
-      ((covGradBundleSmoothEquiv (I := I) (M := M) r t).toDiffeomorph ∘
-        (fun x : M => (⟨x, tangentBilinFlip (I := I) (M := M)
-          (curryLastTwoTensorSlots (I := I) (M := M) r t x (Z x)) (Yv x)⟩ :
-          TotalSpace (E →L[ℝ] TensorRSModel r t ℝ E)
-            fun y : M => TangentSpace I y →L[ℝ] TensorRSSpace r t I y))) :=
-    (covGradBundleSmoothEquiv (I := I) (M := M) r t).toDiffeomorph.contMDiff.comp hflip
-  refine hcomp.congr ?_
-  intro x
-  rw [Function.comp_apply,
-    covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) r t x
-      (tangentBilinFlip (I := I) (M := M)
-          (curryLastTwoTensorSlots (I := I) (M := M) r t x (Z x)) (Yv x)),
-    swapTwoCurryFib_apply (I := I) (M := M) r t x (Z x) (Yv x)]
+  exact covGradBundleEquiv_section_contMDiff (I := I) (M := M) r t
+    (fun x : M => tangentBilinFlip (I := I) (M := M)
+      (curryLastTwoTensorSlots (I := I) (M := M) r t x (Z x)) (Yv x))
+    (tangentBilinFlip_curry_apply_contMDiff (I := I) (M := M) r t Z Yv)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in

@@ -1115,6 +1115,15 @@ theorem isSolutionOn_of_metric_extension
     IsSolutionOn (I := I)
       ({ base := { metric := g_ext } } :
         SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen α b hαb)) := by
+  have hnormSmooth (t : ℝ) : ContMDiff I 𝓘(ℝ, ℝ) ∞
+      (ricciNorm (I := I)
+        ({ base := { metric := g_ext } } : SolutionOn (I := I) (M := M)
+          (RealTimeInterval.closedOpen α b hαb)) t) := by
+    refine (DifferentialGeometry.Tensor.RSTensor.normSq02_smooth (I := I) (M := M)
+      (g_ext t) (metricRicci (I := I) (M := M) (g_ext t))).congr ?_
+    intro y
+    simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,
+      SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
   refine
     { smoothMetric := ?_
       smoothConnection := ?_
@@ -1127,9 +1136,7 @@ theorem isSolutionOn_of_metric_extension
       ricciNormGrad := ?_ }
   · exact metricFamilySmoothOn_of_chartGram (I := I) g_ext hαb hsmooth hcont
   · intro t
-    simpa [SolutionOn.family, SolutionFamily.connection,
-      DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt]
-      using leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) (g_ext (t : ℝ))
+    exact leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) (g_ext (t : ℝ))
   · exact metricVariationEquationOn_of_pde (I := I) g_ext hαb hpde
   · have hinterior : ContinuousOn (fun q : ℝ × M => metricScalarAt (I := I) (g_ext q.1) q.2)
         (Set.Ioo α b ×ˢ (Set.univ : Set M)) :=
@@ -1137,7 +1144,9 @@ theorem isSolutionOn_of_metric_extension
     have hhalf : ContinuousOn (fun q : ℝ × M => metricScalarAt (I := I) (g_ext q.1) q.2)
         (Set.Ico α omega ×ˢ (Set.univ : Set M)) := by
       refine hS.scalarCont.congr (fun q hq => ?_)
-      simp only [SolutionOn.scalar, SolutionFamily.scalar, hagree q.1 hq.1.2]
+      change metricScalarAt (I := I) (g_ext q.1) q.2 =
+        metricScalarAt (I := I) (S.base.metric q.1) q.2
+      exact congrArg (fun g => metricScalarAt (I := I) g q.2) (hagree q.1 hq.1.2)
     have hglue : ContinuousOn (fun q : ℝ × M => metricScalarAt (I := I) (g_ext q.1) q.2)
         (Set.Ico α b ×ˢ (Set.univ : Set M)) := by
       intro p hp
@@ -1167,8 +1176,12 @@ theorem isSolutionOn_of_metric_extension
         refine (differentiableWithinAt_congr_set hgerm).mp ?_
         refine (hS.scalarTime (K := Set.Ico α omega) (t := t) ⟨hα.le, hα ▸ hαω⟩
           subset_rfl x).congr (fun s hs => ?_) ?_
-        · simp only [SolutionOn.scalar, SolutionFamily.scalar, hagree s hs.2]
-        · simp only [SolutionOn.scalar, SolutionFamily.scalar, hagree t (hα ▸ hαω)]
+        · change metricScalarAt (I := I) (g_ext s) x =
+            metricScalarAt (I := I) (S.base.metric s) x
+          exact congrArg (fun g => metricScalarAt (I := I) g x) (hagree s hs.2)
+        · change metricScalarAt (I := I) (g_ext t) x =
+            metricScalarAt (I := I) (S.base.metric t) x
+          exact congrArg (fun g => metricScalarAt (I := I) g x) (hagree t (hα ▸ hαω))
       · have hgerm : Set.Ioo α b =ᶠ[nhds t] Set.Ico α b := by
           filter_upwards [Ioi_mem_nhds hα] with s hs1
           simp only [Set.mem_Ioi] at hs1
@@ -1215,23 +1228,8 @@ theorem isSolutionOn_of_metric_extension
       hglued (fun t _ x => ?_)
     simp only [SolutionFamily.rm04, metricRm04_apply]
   · intro t ht x
-    have h := (DifferentialGeometry.Tensor.RSTensor.normSq02_smooth (I := I) (M := M)
-      (g_ext (t : ℝ)) (metricRicci (I := I) (M := M) (g_ext (t : ℝ)))).mdifferentiableAt
-      (by simp) (x := x)
-    refine h.congr_of_eventuallyEq ?_
-    filter_upwards with y
-    simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,
-      SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
+    exact (hnormSmooth (t : ℝ)).mdifferentiableAt (by simp) (x := x)
   · intro t ht x
-    have hsmooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
-        (ricciNorm (I := I)
-          ({ base := { metric := g_ext } } : SolutionOn (I := I) (M := M)
-            (RealTimeInterval.closedOpen α b hαb)) (t : ℝ)) := by
-      refine (DifferentialGeometry.Tensor.RSTensor.normSq02_smooth (I := I) (M := M)
-        (g_ext (t : ℝ)) (metricRicci (I := I) (M := M) (g_ext (t : ℝ)))).congr ?_
-      intro y
-      simp only [ricciNorm, SolutionOn.ricci, SolutionOn.family,
-        SolutionFamily.ricci_apply, SolutionFamily.ricciAt, metricRicci_apply]
-    exact gradientFun_mdiffAt (I := I) (g_ext (t : ℝ)) hsmooth x
+    exact gradientFun_mdiffAt (I := I) (g_ext (t : ℝ)) (hnormSmooth (t : ℝ)) x
 
 end DifferentialGeometry.PDE.RicciFlow

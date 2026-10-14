@@ -363,6 +363,21 @@ private theorem homTensorRSFieldApply_add_right (g : SmoothRiemannianMetric I M)
         g r a c Q W₂ :=
   homTensorRSApply_add_right (I := I) (M := M) g r a c (fun y : M => Q y) Q.contMDiff W₁ W₂
 
+private theorem bracket_sub_split
+    {A : Type*} [AddCommGroup A] (x u v : A) :
+    x - v = (x - u) + (u - v) := by
+  abel
+
+private theorem bracket_add_sub_cancel
+    {A : Type*} [AddCommGroup A] (u c : A) :
+    u = (c + u) - c := by
+  abel
+
+private theorem bracket_sub_sub_add
+    {A : Type*} [AddCommGroup A] (x y c : A) :
+    x - (y - c) = (x - y) + c := by
+  abel
+
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem headDifferenceDrop_bracket (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (RA_s : HomTensorRSField (E := E) (M := M) r s (s + 2) I)
@@ -424,7 +439,7 @@ private theorem headDifferenceDrop_bracket (g : SmoothRiemannianMetric I M) (r s
                 (swapTwoSec (I := I) (M := M) (E := E) r (s + 1)) A) := by
     intro A C hC
     rw [homTensorRSFieldApply_sub_right, ← hC]
-    abel
+    exact bracket_sub_split A _ _
   have hT3sub : covGrad (I := I) (M := M) g r (s + 2) (iteratedCovGrad g r s 2 S) -
       homTensorRSFieldApply (I := I) (M := M) g r (s + 3) (s + 3)
         (slotInsertHomTensorRSField (I := I) r (s + 2) (s + 2)
@@ -449,7 +464,8 @@ private theorem headDifferenceDrop_bracket (g : SmoothRiemannianMetric I M) (r s
           homTensorRSFieldApply (I := I) (M := M) g r (s + 2) (s + 3)
             (homTensorRSCovGradSec (I := I) g r (s + 2) (s + 2)
               (swapTwoSec (I := I) (M := M) (E := E) r s)) (iteratedCovGrad g r s 2 S) := by
-      rw [hcg1]; abel
+      rw [hcg1, ← bracket_add_sub_cancel]
+      all_goals with_reducible rfl
     rw [hσ₂₃T3]
     rw [show covGrad (I := I) (M := M) g r (s + 2) (iteratedCovGrad g r s 2 S) -
           (covGrad (I := I) (M := M) g r (s + 2)
@@ -465,7 +481,8 @@ private theorem headDifferenceDrop_bracket (g : SmoothRiemannianMetric I M) (r s
           homTensorRSFieldApply (I := I) (M := M) g r (s + 2) (s + 3)
             (homTensorRSCovGradSec (I := I) g r (s + 2) (s + 2)
               (swapTwoSec (I := I) (M := M) (E := E) r s)) (iteratedCovGrad g r s 2 S) from by
-      rw [covGrad_sub]; abel]
+      rw [covGrad_sub]
+      exact bracket_sub_sub_add _ _ _]
     rw [hR0, hcg2]
   rw [hsplit (covGrad (I := I) (M := M) g r (s + 2) (iteratedCovGrad g r s 2 S)) _ hT3sub]
   rw [hR1]

@@ -1017,6 +1017,47 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
         ![(v0 : E), (v1 : E), (p : E), (q : E)] =
       sharpGradKoszulKernelBilin (I := I) g₀ g₁ (ccTensor02Symm (I := I) g₀ P) x p q v0 v1 := by
   classical
+  have hexp : ∀ w : TangentSpace I x,
+      (w : E) = ∑ e : Fin (Module.finrank ℝ E),
+        g₀.inner x w (smoothOrthoFrame (I := I) g₀ x e x) •
+          ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) := by
+    intro w
+    exact congrArg (fun z : TangentSpace I x => (z : E))
+      (orthoFrame_expansion_at_center (I := I) (M := M) g₀ x w)
+  have hTslot2 : ∀ a b w : TangentSpace I x,
+      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a w) b =
+        ∑ e : Fin (Module.finrank ℝ E),
+          g₀.inner x w (smoothOrthoFrame (I := I) g₀ x e x) *
+            unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
+              ![(b : E), (a : E),
+                ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
+    intro a b w
+    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner
+      (I := I) (M := M) g₀ g₁ P htie x a w b]
+    conv_lhs => rw [hexp w]
+    exact toModel_vec3_slot2_sum_smul (E := E)
+      (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
+      (Module.finrank ℝ E)
+      (fun e => g₀.inner x w (smoothOrthoFrame (I := I) g₀ x e x))
+      (fun e => ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E))
+      (b : E) (a : E)
+  have hTslot0 : ∀ a b w : TangentSpace I x,
+      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) w =
+        ∑ e : Fin (Module.finrank ℝ E),
+          g₀.inner x w (smoothOrthoFrame (I := I) g₀ x e x) *
+            unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
+              ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
+                (a : E), (b : E)] := by
+    intro a b w
+    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner
+      (I := I) (M := M) g₀ g₁ P htie x a b w]
+    conv_lhs => rw [hexp w]
+    exact toModel_vec3_slot0_sum_smul (E := E)
+      (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
+      (Module.finrank ℝ E)
+      (fun e => g₀.inner x w (smoothOrthoFrame (I := I) g₀ x e x))
+      (fun e => ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E))
+      (a : E) (b : E)
   have hM1 : unitModel (I := I) (M := M) g₀ 4
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
@@ -1026,54 +1067,20 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E), (p : E),
               ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-    rw [show koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulKernelPositivePermutation
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovecCc (I := I) g₀ P))
-              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))) from rfl]
-    rw [koszulConnectionDifferenceContractionWeight_unitModel (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P x
-      ![(v0 : E), (v1 : E), (p : E), (q : E)]]
+    refine (koszulConnectionDifferenceContractionWeight_unitModel
+      (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P x
+      ![(v0 : E), (v1 : E), (p : E), (q : E)]).trans ?_
     refine Finset.sum_congr rfl fun e _ => ?_
-    have h1 : unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-        ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositivePermutation 0)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositivePermutation 1)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositivePermutation 2))] =
-        unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-          ![(q : E), (v0 : E),
-            ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    have h2 : unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-        ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositivePermutation 3)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositivePermutation 4)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositivePermutation 5))] =
-        unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-          ![(v1 : E), (p : E),
-            ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    rw [h1, h2]
-    congr 1
+    change unitModel (I := I) (M := M) g₀ 3
+        (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
+        ![(q : E), (v0 : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] *
+      unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
+        ![(v1 : E), (p : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] = _
     have h12 := connectionDifferenceLowered_unitModel_value (I := I) (M := M) g₀ g₁ x
       ![q, v0, smoothOrthoFrame (I := I) g₀ x e x]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons] at h12
-    exact h12
+    exact congrArg₂ (· * ·) h12 rfl
   have hM2 : unitModel (I := I) (M := M) g₀ 4
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
@@ -1083,54 +1090,20 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
               (p : E), (v1 : E)] := by
-    rw [show koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulKernelPositiveKoszulSwapPermutation
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovecCc (I := I) g₀ P))
-              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))) from rfl]
-    rw [koszulConnectionDifferenceContractionWeight_unitModel (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P x
-      ![(v0 : E), (v1 : E), (p : E), (q : E)]]
+    refine (koszulConnectionDifferenceContractionWeight_unitModel
+      (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P x
+      ![(v0 : E), (v1 : E), (p : E), (q : E)]).trans ?_
     refine Finset.sum_congr rfl fun e _ => ?_
-    have h1 : unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-        ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositiveKoszulSwapPermutation 0)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositiveKoszulSwapPermutation 1)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositiveKoszulSwapPermutation 2))] =
-        unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-          ![(q : E), (v0 : E),
-            ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    have h2 : unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-        ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositiveKoszulSwapPermutation 3)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositiveKoszulSwapPermutation 4)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelPositiveKoszulSwapPermutation 5))] =
-        unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-          ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
-            (p : E), (v1 : E)] := by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    rw [h1, h2]
-    congr 1
+    change unitModel (I := I) (M := M) g₀ 3
+        (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
+        ![(q : E), (v0 : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] *
+      unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
+        ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E), (p : E), (v1 : E)] = _
     have h12 := connectionDifferenceLowered_unitModel_value (I := I) (M := M) g₀ g₁ x
       ![q, v0, smoothOrthoFrame (I := I) g₀ x e x]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons] at h12
-    exact h12
+    exact congrArg₂ (· * ·) h12 rfl
   have hM3 : unitModel (I := I) (M := M) g₀ 4
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
@@ -1140,54 +1113,20 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E), (v0 : E),
               ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-    rw [show koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulKernelNegativePermutation
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovecCc (I := I) g₀ P))
-              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))) from rfl]
-    rw [koszulConnectionDifferenceContractionWeight_unitModel (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P x
-      ![(v0 : E), (v1 : E), (p : E), (q : E)]]
+    refine (koszulConnectionDifferenceContractionWeight_unitModel
+      (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativePermutation P x
+      ![(v0 : E), (v1 : E), (p : E), (q : E)]).trans ?_
     refine Finset.sum_congr rfl fun e _ => ?_
-    have h1 : unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-        ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativePermutation 0)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativePermutation 1)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativePermutation 2))] =
-        unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-          ![(q : E), (p : E),
-            ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    have h2 : unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-        ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativePermutation 3)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativePermutation 4)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativePermutation 5))] =
-        unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-          ![(v1 : E), (v0 : E),
-            ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    rw [h1, h2]
-    congr 1
+    change unitModel (I := I) (M := M) g₀ 3
+        (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
+        ![(q : E), (p : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] *
+      unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
+        ![(v1 : E), (v0 : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] = _
     have h12 := connectionDifferenceLowered_unitModel_value (I := I) (M := M) g₀ g₁ x
       ![q, p, smoothOrthoFrame (I := I) g₀ x e x]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons] at h12
-    exact h12
+    exact congrArg₂ (· * ·) h12 rfl
   have hM4 : unitModel (I := I) (M := M) g₀ 4
       (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P) x
       ![(v0 : E), (v1 : E), (p : E), (q : E)] =
@@ -1197,71 +1136,20 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
               (v0 : E), (v1 : E)] := by
-    rw [show koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (cometricDoubleTraceField (I := I) g₀ 4)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulKernelNegativeKoszulSwapPermutation
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovecCc (I := I) g₀ P))
-              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))) from rfl]
-    rw [koszulConnectionDifferenceContractionWeight_unitModel (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P x
-      ![(v0 : E), (v1 : E), (p : E), (q : E)]]
+    refine (koszulConnectionDifferenceContractionWeight_unitModel
+      (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelNegativeKoszulSwapPermutation P x
+      ![(v0 : E), (v1 : E), (p : E), (q : E)]).trans ?_
     refine Finset.sum_congr rfl fun e _ => ?_
-    have h1 : unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-        ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativeKoszulSwapPermutation 0)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativeKoszulSwapPermutation 1)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativeKoszulSwapPermutation 2))] =
-        unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
-          ![(q : E), (p : E),
-            ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    have h2 : unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-        ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativeKoszulSwapPermutation 3)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativeKoszulSwapPermutation 4)),
-          ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-            (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-              ![(v0 : E), (v1 : E), (p : E), (q : E)]) : Fin 6 → E) (sharpGradKoszulKernelNegativeKoszulSwapPermutation 5))] =
-        unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-          ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E),
-            (v0 : E), (v1 : E)] := by
-      refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    rw [h1, h2]
-    congr 1
+    change unitModel (I := I) (M := M) g₀ 3
+        (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
+        ![(q : E), (p : E), ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] *
+      unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
+        ![((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E), (v0 : E), (v1 : E)] = _
     have h12 := connectionDifferenceLowered_unitModel_value (I := I) (M := M) g₀ g₁ x
       ![q, p, smoothOrthoFrame (I := I) g₀ x e x]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons] at h12
-    exact h12
-  have hexp : ∀ r s : TangentSpace I x,
-      ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s : TangentSpace I x) : E) =
-        ∑ e : Fin (Module.finrank ℝ E),
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)
-            (smoothOrthoFrame (I := I) g₀ x e x) •
-          ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) := by
-    intro r s
-    rw [show (∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)
-          (smoothOrthoFrame (I := I) g₀ x e x) •
-        ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)) =
-        ((∑ e : Fin (Module.finrank ℝ E),
-          g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)
-            (smoothOrthoFrame (I := I) g₀ x e x) •
-          smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) from rfl]
-    conv_lhs => rw [orthoFrame_expansion_at_center (I := I) (M := M) g₀ x
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x r s)]
+    exact congrArg₂ (· * ·) h12 rfl
   have hT1 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p
         (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)) v1 =
       ∑ e : Fin (Module.finrank ℝ E),
@@ -1270,16 +1158,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E), (p : E),
               ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x p
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0) v1]
-    conv_lhs => rw [hexp q v0]
-    exact toModel_vec3_slot2_sum_smul (E := E)
-      (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
-      (Module.finrank ℝ E)
-      (fun e => g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
-        (smoothOrthoFrame (I := I) g₀ x e x))
-      (fun e => ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E))
-      ((v1 : TangentSpace I x) : E) ((p : TangentSpace I x) : E)
+    exact hTslot2 p v1 (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
   have hT2 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
         (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1) =
       ∑ e : Fin (Module.finrank ℝ E),
@@ -1290,16 +1169,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
               (p : E), (v1 : E)] := by
     rw [g₁.symm x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
       (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
-    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x p v1
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)]
-    conv_lhs => rw [hexp q v0]
-    exact toModel_vec3_slot0_sum_smul (E := E)
-      (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
-      (Module.finrank ℝ E)
-      (fun e => g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
-        (smoothOrthoFrame (I := I) g₀ x e x))
-      (fun e => ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E))
-      ((p : TangentSpace I x) : E) ((v1 : TangentSpace I x) : E)
+    exact hTslot0 p v1 (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q v0)
   have hT3 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0
         (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)) v1 =
       ∑ e : Fin (Module.finrank ℝ E),
@@ -1308,16 +1178,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
           unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
             ![(v1 : E), (v0 : E),
               ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)] := by
-    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p) v1]
-    conv_lhs => rw [hexp q p]
-    exact toModel_vec3_slot2_sum_smul (E := E)
-      (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
-      (Module.finrank ℝ E)
-      (fun e => g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
-        (smoothOrthoFrame (I := I) g₀ x e x))
-      (fun e => ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E))
-      ((v1 : TangentSpace I x) : E) ((v0 : TangentSpace I x) : E)
+    exact hTslot2 v0 v1 (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
   have hT4 : g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
         (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1) =
       ∑ e : Fin (Module.finrank ℝ E),
@@ -1328,16 +1189,7 @@ private lemma sharpGradKoszulKernel_contractionWeights_unitModel (P : SmoothCcTe
               (v0 : E), (v1 : E)] := by
     rw [g₁.symm x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
       (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
-    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0 v1
-      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)]
-    conv_lhs => rw [hexp q p]
-    exact toModel_vec3_slot0_sum_smul (E := E)
-      (unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x)
-      (Module.finrank ℝ E)
-      (fun e => g₀.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
-        (smoothOrthoFrame (I := I) g₀ x e x))
-      (fun e => ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E))
-      ((v0 : TangentSpace I x) : E) ((v1 : TangentSpace I x) : E)
+    exact hTslot0 v0 v1 (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x q p)
   rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) (M := M) g₀ 4
     (koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositivePermutation P +
       koszulConnectionDifferenceContractionWeight (I := I) (M := M) g₀ g₁ sharpGradKoszulKernelPositiveKoszulSwapPermutation P)

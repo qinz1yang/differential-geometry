@@ -1232,6 +1232,38 @@ private lemma frameSummed_riemannSec_eq_genuineCurvTraceFixedFramePureR
     (smoothExtensionTangent_contMDiff (I := I) x (smoothOrthoFrame (I := I) g x a x)) hcov_sm]
   rw [smoothExtensionTangent_eq (I := I) x (smoothOrthoFrame (I := I) g x a x)]
 
+private lemma pointwiseTensorCurv_three_term_sq_bound
+    (a r r2 c ar f Kpure Cd Cc grad base : ℝ)
+    (hA : a ≤ Cd * base) (hR : r ≤ Kpure * grad) (hC : c ≤ Cc * grad)
+    (hR2 : r2 ≤ 2 * r + 2 * r) (hAR : ar ≤ 2 * a + 2 * r2)
+    (hF : f ≤ 2 * ar + 2 * c) :
+    f ≤ (16 * Kpure + 2 * Cc) * grad + (4 * Cd) * base := by
+  linarith only [hA, hR, hC, hR2, hAR, hF]
+
+private lemma pointwiseTensorCurv_three_term_normSq_bound
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (q : V → ℝ)
+    (hadd : ∀ u v, q (u + v) ≤ 2 * q u + 2 * q v)
+    (hsub : ∀ u v, q (u - v) ≤ 2 * q u + 2 * q v)
+    (A R C : V) (Kpure Cd Cc grad base : ℝ)
+    (hA : q A ≤ Cd * base) (hR : q R ≤ Kpure * grad) (hC : q C ≤ Cc * grad) :
+    q (A + (2 : ℝ) • R - C) ≤ (16 * Kpure + 2 * Cc) * grad + (4 * Cd) * base := by
+  rw [two_smul]
+  exact pointwiseTensorCurv_three_term_sq_bound
+    (q A) (q R) (q (R + R)) (q C) (q (A + (R + R))) (q (A + (R + R) - C))
+    Kpure Cd Cc grad base hA hR hC (hadd R R) (hadd A (R + R)) (hsub (A + (R + R)) C)
+
+private lemma pointwiseTensorCurv_sum_weighted_bound
+    (n : ℕ) (u : Fin n → ℝ) (P Q grad base : ℝ)
+    (h : ∀ a, u a ≤ P * grad + Q * base) :
+    (∑ a : Fin n, u a) ≤ (n : ℝ) * P * grad + (n : ℝ) * Q * base := by
+  calc
+    (∑ a : Fin n, u a) ≤ ∑ _a : Fin n, (P * grad + Q * base) :=
+      Finset.sum_le_sum (fun a _ => h a)
+    _ = (n : ℝ) * P * grad + (n : ℝ) * Q * base := by
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      ring
+
 private lemma pointwiseTensorCurv_fiberNormSq_squared_bound
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (Kpure Cd Cc : ℕ → ℝ)
@@ -1267,103 +1299,70 @@ private lemma pointwiseTensorCurv_fiberNormSq_squared_bound
         (Module.finrank ℝ E : ℝ) * (4 * Cd s) *
           riemannianFiberNormSq (I := I) (M := M) g 0 s x (S.toSection x) := by
   classical
-  set n : ℕ := Module.finrank ℝ E with hn
-  set grad : ℝ := riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
-    ((covGrad (I := I) (M := M) g 0 s S).toSection x) with hgrad
-  set base : ℝ := riemannianFiberNormSq (I := I) (M := M) g 0 s x (S.toSection x) with hbase
+  let grad : ℝ := riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
+    ((covGrad (I := I) (M := M) g 0 s S).toSection x)
+  let base : ℝ := riemannianFiberNormSq (I := I) (M := M) g 0 s x (S.toSection x)
+  let q : TensorRSSpace 0 s I x → ℝ := riemannianFiberNormSq (I := I) (M := M) g 0 s x
+  let A : Fin (Module.finrank ℝ E) → TensorRSSpace 0 s I x := fun a =>
+    ∑ i : Fin (Module.finrank ℝ E),
+      nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
+        (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
+        (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x
+  let R : Fin (Module.finrank ℝ E) → TensorRSSpace 0 s I x := fun a =>
+    ∑ i : Fin (Module.finrank ℝ E),
+      riemannSec (tensorCov (I := I) g 0 s) (smoothOrthoFrame (I := I) g x i)
+        (smoothOrthoFrame (I := I) g x a)
+        (covApply (tensorCov (I := I) g 0 s) (smoothOrthoFrame (I := I) g x i)
+          (fun y : M => S.toSection y)) x
+  let C5 : Fin (Module.finrank ℝ E) → TensorRSSpace 0 s I x := fun a =>
+    ∑ i : Fin (Module.finrank ℝ E),
+      (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x
+        (riemannOp (LeviCivita (I := I) g) x (smoothOrthoFrame (I := I) g x i x)
+          (smoothOrthoFrame (I := I) g x a x) (smoothOrthoFrame (I := I) g x i x))
   have hgrad_nn : 0 ≤ grad := riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (s + 1) x _
   have hbase_nn : 0 ≤ base := riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 s x _
-  have hentry := riemannianFiberNormSq_succ_eq_sum_slot0Curry_smoothOrthoFrame (I := I) (M := M) g s
-    x
-    ((pointwiseTensorCurv (I := I) (M := M) g s S).toSection x)
-  rw [hentry]
-  set sliceVal : Fin n → TensorRSSpace 0 s I x := fun a =>
-    ∑ i : Fin n,
-        nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
-          (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
-          (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x +
-      (2 : ℝ) • ∑ i : Fin n,
-          riemannSec (tensorCov (I := I) g 0 s) (smoothOrthoFrame (I := I) g x i)
-            (smoothOrthoFrame (I := I) g x a)
-            (covApply (tensorCov (I := I) g 0 s) (smoothOrthoFrame (I := I) g x i)
-              (fun y : M => S.toSection y)) x -
-        ∑ i : Fin n,
-          (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x
-            (riemannOp (LeviCivita (I := I) g) x (smoothOrthoFrame (I := I) g x i x)
-              (smoothOrthoFrame (I := I) g x a x) (smoothOrthoFrame (I := I) g x i x)) with
-                hsliceVal
-  have hslice_eq : ∀ a : Fin n,
+  have hslice (a : Fin (Module.finrank ℝ E)) :
       slot0Curry (I := I) (M := M) g x s (fun a => smoothOrthoFrame (I := I) g x a x)
           (fun k : Fin 0 => k.elim0)
           ((pointwiseTensorCurv (I := I) (M := M) g s S).toSection x) a =
-        sliceVal a := by
-    intro a
+        A a + (2 : ℝ) • R a - C5 a := by
     rw [slot0Curry_eq_tensor0SToTensorRS_curry_unitZeroSec (I := I) (M := M) g x s
       (fun a => smoothOrthoFrame (I := I) g x a x) (fun k : Fin 0 => k.elim0) _ a]
-    rw [hsliceVal]
     exact slot0_read_curv_eq_frameFree (I := I) (M := M) g s S
       (smoothOrthoFrame_smooth (I := I) g x a) x
-  rw [Finset.sum_congr rfl (fun a (_ : a ∈ Finset.univ) => by rw [hslice_eq a])]
-  have hper : ∀ a : Fin n,
-      riemannianFiberNormSq (I := I) (M := M) g 0 s x (sliceVal a) ≤
+  have hbd_A (a : Fin (Module.finrank ℝ E)) : q (A a) ≤ Cd s * base := hCd s S x a
+  have hbd_C5 (a : Fin (Module.finrank ℝ E)) : q (C5 a) ≤ Cc s * grad := hCc s S x a
+  have hbd_R (a : Fin (Module.finrank ℝ E)) : q (R a) ≤ Kpure s * grad := by
+    dsimp only [R]
+    rw [frameSummed_riemannSec_eq_genuineCurvTraceFixedFramePureR (I := I) (M := M) g s S x a]
+    exact hKpure s S x (smoothOrthoFrame (I := I) g x a x)
+      (by
+        have := smoothOrthoFrame_orthonormal_at_center (I := I) g x a a
+        simpa using this)
+  have hper (a : Fin (Module.finrank ℝ E)) :
+      q (A a + (2 : ℝ) • R a - C5 a) ≤
         (16 * Kpure s + 2 * Cc s) * grad + (4 * Cd s) * base := by
-    intro a
-    set A_a : TensorRSSpace 0 s I x := ∑ i : Fin n,
-        nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
-          (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
-          (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x with hA_a
-    set R_a : TensorRSSpace 0 s I x := ∑ i : Fin n,
-        riemannSec (tensorCov (I := I) g 0 s) (smoothOrthoFrame (I := I) g x i)
-          (smoothOrthoFrame (I := I) g x a)
-          (covApply (tensorCov (I := I) g 0 s) (smoothOrthoFrame (I := I) g x i)
-            (fun y : M => S.toSection y)) x with hR_a
-    set C5_a : TensorRSSpace 0 s I x := ∑ i : Fin n,
-        (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x
-          (riemannOp (LeviCivita (I := I) g) x (smoothOrthoFrame (I := I) g x i x)
-            (smoothOrthoFrame (I := I) g x a x) (smoothOrthoFrame (I := I) g x i x)) with hC5_a
-    have hsliceVal_a : sliceVal a = A_a + (2 : ℝ) • R_a - C5_a := by
-      rw [hsliceVal, hA_a, hR_a, hC5_a]
-    have hbd_A : riemannianFiberNormSq (I := I) (M := M) g 0 s x A_a ≤ Cd s * base := by
-      rw [hA_a, hbase]; exact hCd s S x a
-    have hbd_C5 : riemannianFiberNormSq (I := I) (M := M) g 0 s x C5_a ≤ Cc s * grad := by
-      rw [hC5_a, hgrad]; exact hCc s S x a
-    have hbd_R : riemannianFiberNormSq (I := I) (M := M) g 0 s x R_a ≤ Kpure s * grad := by
-      rw [hR_a, frameSummed_riemannSec_eq_genuineCurvTraceFixedFramePureR (I := I) (M := M) g s S x
-        a, hgrad]
-      exact hKpure s S x (smoothOrthoFrame (I := I) g x a x)
-        (by
-          have := smoothOrthoFrame_orthonormal_at_center (I := I) g x a a
-          simpa using this)
-    have hbd_2R : riemannianFiberNormSq (I := I) (M := M) g 0 s x ((2 : ℝ) • R_a) ≤
-        4 * (Kpure s * grad) := by
-      rw [two_smul]
-      calc riemannianFiberNormSq (I := I) (M := M) g 0 s x (R_a + R_a)
-          ≤ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 s x R_a +
-              2 * riemannianFiberNormSq (I := I) (M := M) g 0 s x R_a :=
-            riemannianFiberNormSq_add_le (I := I) (M := M) g 0 s x R_a R_a
-        _ ≤ 2 * (Kpure s * grad) + 2 * (Kpure s * grad) := by
-            have := hbd_R; linarith
-        _ = 4 * (Kpure s * grad) := by ring
-    rw [hsliceVal_a]
-    calc riemannianFiberNormSq (I := I) (M := M) g 0 s x (A_a + (2 : ℝ) • R_a - C5_a)
-        ≤ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 s x (A_a + (2 : ℝ) • R_a) +
-            2 * riemannianFiberNormSq (I := I) (M := M) g 0 s x C5_a :=
-          riemannianFiberNormSq_sub_le (I := I) (M := M) g 0 s x (A_a + (2 : ℝ) • R_a) C5_a
-      _ ≤ 2 * (2 * riemannianFiberNormSq (I := I) (M := M) g 0 s x A_a +
-              2 * riemannianFiberNormSq (I := I) (M := M) g 0 s x ((2 : ℝ) • R_a)) +
-            2 * riemannianFiberNormSq (I := I) (M := M) g 0 s x C5_a := by
-          have := riemannianFiberNormSq_add_le (I := I) (M := M) g 0 s x A_a ((2 : ℝ) • R_a)
-          linarith
-      _ ≤ 2 * (2 * (Cd s * base) + 2 * (4 * (Kpure s * grad))) + 2 * (Cc s * grad) := by
-          have h1 := hbd_A; have h2 := hbd_2R; have h3 := hbd_C5; linarith
-      _ = (16 * Kpure s + 2 * Cc s) * grad + (4 * Cd s) * base := by ring
-  calc (∑ a : Fin n, riemannianFiberNormSq (I := I) (M := M) g 0 s x (sliceVal a))
-      ≤ ∑ _a : Fin n, ((16 * Kpure s + 2 * Cc s) * grad + (4 * Cd s) * base) :=
-        Finset.sum_le_sum (fun a _ => hper a)
-    _ = (n : ℝ) * ((16 * Kpure s + 2 * Cc s) * grad + (4 * Cd s) * base) := by
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    _ = (Module.finrank ℝ E : ℝ) * (16 * Kpure s + 2 * Cc s) * grad +
-          (Module.finrank ℝ E : ℝ) * (4 * Cd s) * base := by rw [hn]; ring
+    exact pointwiseTensorCurv_three_term_normSq_bound q
+      (fun U V => riemannianFiberNormSq_add_le (I := I) (M := M) g 0 s x U V)
+      (fun U V => riemannianFiberNormSq_sub_le (I := I) (M := M) g 0 s x U V)
+      (A a) (R a) (C5 a) (Kpure s) (Cd s) (Cc s) grad base
+      (hbd_A a) (hbd_R a) (hbd_C5 a)
+  calc
+    riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
+        ((pointwiseTensorCurv (I := I) (M := M) g s S).toSection x) =
+      ∑ a : Fin (Module.finrank ℝ E),
+        q (slot0Curry (I := I) (M := M) g x s
+          (fun a => smoothOrthoFrame (I := I) g x a x) (fun k : Fin 0 => k.elim0)
+          ((pointwiseTensorCurv (I := I) (M := M) g s S).toSection x) a) :=
+      riemannianFiberNormSq_succ_eq_sum_slot0Curry_smoothOrthoFrame (I := I) (M := M) g s x _
+    _ ≤ (Module.finrank ℝ E : ℝ) * (16 * Kpure s + 2 * Cc s) * grad +
+        (Module.finrank ℝ E : ℝ) * (4 * Cd s) * base :=
+      pointwiseTensorCurv_sum_weighted_bound (Module.finrank ℝ E)
+        (fun a => q (slot0Curry (I := I) (M := M) g x s
+          (fun a => smoothOrthoFrame (I := I) g x a x) (fun k : Fin 0 => k.elim0)
+          ((pointwiseTensorCurv (I := I) (M := M) g s S).toSection x) a))
+        (16 * Kpure s + 2 * Cc s) (4 * Cd s) grad base
+        (fun a => (congrArg q (hslice a)).le.trans (hper a))
 
 theorem pointwiseTensorCurv_fiberNormSq_le_first_order
     (g : SmoothRiemannianMetric I M) :

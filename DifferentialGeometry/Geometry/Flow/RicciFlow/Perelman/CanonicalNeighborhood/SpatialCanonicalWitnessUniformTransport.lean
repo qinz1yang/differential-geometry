@@ -824,7 +824,7 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
   have hq : 0 < metricScalarAt g x := W.Q_pos
   have hsq : 0 < Real.sqrt (metricScalarAt g x) := Real.sqrt_pos.mpr hq
   have hr0 : 0 < W.radius := lt_of_lt_of_le (inv_pos.mpr hsq) W.radius_lower
-  have hC1' : 0 ≤ C1 := by linarith
+  have hC1' : 0 ≤ C1 := zero_le_one.trans hC1
   have hai : 0 < alpha⁻¹ := inv_pos.mpr ha
   obtain ⟨Rb, hRbdef⟩ : ∃ Rb : ℝ,
       Rb = (8 * C1 + 3 * (alpha⁻¹ + 7) * Real.sqrt C2) / Real.sqrt (metricScalarAt g x) :=
@@ -837,13 +837,14 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
     have hsC2 : 1 ≤ Real.sqrt C2 := Real.one_le_sqrt.mpr hC2
     have h2 : 8 * C1 / Real.sqrt (metricScalarAt g x) < Rb := by
       rw [hRbdef]
-      exact div_lt_div_of_pos_right (by nlinarith) hsq
-    linarith
+      have hpos : 0 < 3 * (alpha⁻¹ + 7) * Real.sqrt C2 := by positivity
+      exact div_lt_div_of_pos_right (lt_add_of_pos_right _ hpos) hsq
+    exact h1.trans_lt h2
   have hdom2 : ∀ y ∈ W.domain.carrier,
       riemannianEDistOf (I := I3) g x y ≤ ENNReal.ofReal (2 * W.radius) := fun y hy =>
     le_of_lt (show riemannianEDistOf g x y < _ from W.inside_ball hy)
   have hdomU : W.domain.carrier ⊆ U := fun y hy =>
-    hball (riemannianClosedBallOf_mono g x (by linarith) (hdom2 y hy :
+    hball (riemannianClosedBallOf_mono g x (by linarith only [hr0, hRbr]) (hdom2 y hy :
       y ∈ riemannianClosedBallOf (I := I3) g x (2 * W.radius)))
   have hdomF : W.domain.carrier ⊆ F.source := hdomU.trans hUF
   have hRq : 1 ≤ Rlow⁻¹ * metricScalarAt g x := by
@@ -854,18 +855,20 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
     intro y hy
     have hrm := W.rm_bound y hy
     rw [metricRm04_apply] at hrm
-    have h := C.abs_metricScalarAt_sub_le_of_rm_bound hUF hδ0.le (by linarith) horder2
+    have h := C.abs_metricScalarAt_sub_le_of_rm_bound hUF hδ0.le
+      (hδ10.trans (by norm_num)) horder2
       (hdomU hy) hrm
     have e : A * δ * metricScalarAt g x = 243 * (δ * (Rlow⁻¹ * metricScalarAt g x) +
         δ * (3 * (C2 * metricScalarAt g x))) := by
       rw [hAdef]
       ring
     have h1 : δ ≤ δ * (Rlow⁻¹ * metricScalarAt g x) := le_mul_of_one_le_right hδ0.le hRq
+    refine h.trans ?_
     rw [e]
-    linarith
+    exact mul_le_mul_of_nonneg_left (add_le_add h1 le_rfl) (by norm_num)
   have hK : 40 * δ ≤ C2 * metricScalarAt g x := by
     have h1 : Rlow ≤ C2 * metricScalarAt g x := hRx.trans (le_mul_of_one_le_left hq.le hC2)
-    linarith
+    linarith only [hδR, h1]
   have hnecktr : ∀ v ∈ W.domain.carrier, ∀ nk : SpatialNeck g (neckModelTolerance alpha) v,
       ∃ nk' : SpatialNeck g' (2 * alpha) (F v), nk'.map = nk.map.trans F := by
     intro v hv nk
@@ -873,25 +876,24 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
       have h := (W.scalar_bounds v hv).1
       rw [inv_mul_le_iff₀ hC2pos] at h
       exact h
-    have hqv0 : 0 < metricScalarAt g v := by
-      by_contra hneg
-      have h0 : C2 * metricScalarAt g v ≤ 0 :=
-        mul_nonpos_of_nonneg_of_nonpos hC2pos.le (not_lt.mp hneg)
-      linarith
+    have hqv0 : 0 < metricScalarAt g v := nk.Q_pos
     have hLam : (metricScalarAt g v)⁻¹ ≤ max 1 (C2 / Rlow) := by
       refine le_trans ?_ (le_max_right _ _)
       rw [inv_le_comm₀ hqv0 (by positivity), inv_div, div_le_iff₀ hC2pos]
-      linarith
+      simpa only [mul_comm] using hRx.trans hqv
     have hwin := neck_window_subset_closedBall nk (neckModelTolerance_le alpha) (s := Rb)
-      (hdom2 v hv) (by linarith)
+      (hdom2 v hv) (mul_nonneg (by norm_num) hr0.le)
       (by rw [hRbdef]; exact window_radius_real hq hqv hC2 hC1' hai W.radius_upper)
     have hclose : |metricScalarAt g' (F v) - metricScalarAt g v| ≤ eN * metricScalarAt g v := by
       have h1 : A * δ * metricScalarAt g x ≤ A * δ * (C2 * metricScalarAt g v) :=
         mul_le_mul_of_nonneg_left hqv hθpos.le
       have h2 : A * δ * C2 * metricScalarAt g v ≤ eN * metricScalarAt g v :=
         mul_le_mul_of_nonneg_right hAeN hqv0.le
-      linarith [hscal v hv, show A * δ * (C2 * metricScalarAt g v) =
-        A * δ * C2 * metricScalarAt g v by ring]
+      calc |metricScalarAt g' (F v) - metricScalarAt g v| ≤
+          A * δ * metricScalarAt g x := hscal v hv
+        _ ≤ A * δ * (C2 * metricScalarAt g v) := h1
+        _ = A * δ * C2 * metricScalarAt g v := (mul_assoc _ _ _).symm
+        _ ≤ eN * metricScalarAt g v := h2
     exact hneckT g v nk hLam U (fun y hy => hball (hwin y hy)) N g' F hUF δ hδ0.le hδN C hclose
   have hbuild := exists_transported_witness_of_alternative C hUF horder2 ha hsmall hm hm1 hC2
     hC2' W hM hRbr hcpt hball hdomF hdomU hδ0 hδ10 hδm hK hθm hθC hscal hgrad
@@ -901,7 +903,8 @@ theorem SpatialCanonicalWitness.exists_uniform_comparison_transport_tolerance
     obtain ⟨A', hA'⟩ := transport_neck_alternative (C2' := C2') W.domain.compact hdomF n nk' hmap
     exact hbuild A' fun cap depth h => absurd h (hA' cap depth)
   · have hdepth := depth_image_of_comparison C hUF hr0 hm hδ0.le hδm hm1 hθpos.le hθm hRbr
-      hcpt hball hq (by linarith [(abs_le.mp (hscal x (interior_subset W.center_inside))).1])
+      hcpt hball hq
+      (by linarith only [(abs_le.mp (hscal x (interior_subset W.center_inside))).1])
       (fun y hy => W.inside_ball (by rw [c.union_eq]; exact Or.inr hy)) (hdeep c d hcd)
     obtain ⟨A', hA'⟩ := transport_cap_alternative (C2' := C2') W.domain.compact hdomF c
       (hW c d hcd) hnecktr hdepth

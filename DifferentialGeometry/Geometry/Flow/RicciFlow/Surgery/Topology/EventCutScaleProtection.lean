@@ -722,6 +722,33 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance
   exact Set.disjoint_left.mp (hdis j) (mem_image_of_mem Subtype.val hz) hj
 
 
+private theorem ceil_le_of_two_floor_add_four_le (r : ℝ) {n : ℕ}
+    (h : 2 * ⌊r⌋₊ + 4 ≤ n) : ⌈r⌉₊ ≤ n := by
+  have hh := Nat.ceil_le_floor_add_one r
+  omega
+
+private theorem MetricCutCapEvent.subset_interior_core_of_disjoint_closedBands
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
+    {K : Set E.incoming.terminalRegularOpen}
+    (hdis : ∀ j, Disjoint (Subtype.val '' K)
+      (E.transition.trace.tubes.tube j ''
+        {w : TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1})) :
+    ∀ z ∈ K, z.val ∈ interior E.transition.trace.tubes.core := by
+  intro z hz
+  let T := E.transition.trace.tubes
+  let bands := ⋃ j, T.tube j '' {w : TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}
+  have hopen : IsOpen bandsᶜ := T.isCompact_iUnion_closedBand.isClosed.isOpen_compl
+  have hsub : bandsᶜ ⊆ T.core := by
+    intro w hw
+    change w ∉ ⋃ j, T.removedBand j
+    intro hm
+    obtain ⟨j, a, ha, heq⟩ := mem_iUnion.mp hm
+    exact hw (mem_iUnion.mpr ⟨j, a, ⟨ha.1.le, ha.2.le⟩, heq⟩)
+  apply interior_maximal hsub hopen
+  intro hm
+  obtain ⟨j, hj⟩ := mem_iUnion.mp hm
+  exact Set.disjoint_left.mp (hdis j) (mem_image_of_mem Subtype.val hz) hj
+
 theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_sectional_lower_bound
     {C D c : ℝ} (hC : 0 < C) (hD : 0 ≤ D) (hc : 0 < c) :
     ∃ eta : ℝ, 0 < eta ∧ ∀ (H : ObservedHistory.{u}) (i : Fin H.eventCount)
@@ -765,18 +792,19 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_
   obtain ⟨eta, heta, hsep⟩ := exists_neck_cap_separation_tolerance_of_frontier_sectional_lower_bound hC hD hc
   refine ⟨min eta (1 / 12), lt_min heta (by norm_num), ?_⟩
   intro H i parameters R hOld hδ f hf L K hLK hL hK hLi hfront q hq hscalar hdiam hsec
-  have hdis (j) : Disjoint (Subtype.val '' K)
-      ((H.event i).transition.trace.tubes.tube j ''
+  let E := H.event i
+  let T := E.transition.trace.tubes
+  have hdis (j : T.Index) : Disjoint (Subtype.val '' K)
+      (T.tube j ''
         {z : TubeDomain | z.2.val ∈ Icc (-1 : ℝ) 1}) := by
     have hsmall : R.delta j < 1 / 11 :=
       ((hδ j).trans (min_le_right _ _)).trans_lt (by norm_num)
     have hk : ⌈(R.delta j)⁻¹⌉₊ ≤ R.order j := by
-      have hh := Nat.ceil_le_floor_add_one ((R.delta j)⁻¹)
-      have horder := (le_max_right (parameters.modelOrder + 6)
-        (2 * ⌊(R.delta j)⁻¹⌋₊ + 4)).trans (R.order_lower j)
-      omega
+      exact ceil_le_of_two_floor_add_four_le _
+        ((le_max_right (parameters.modelOrder + 6)
+          (2 * ⌊(R.delta j)⁻¹⌋₊ + 4)).trans (R.order_lower j))
     obtain ⟨cut, _, hmap⟩ := (R.neck j).exists_spatialNeck le_rfl hsmall hk
-    have hdis := hsep _ (H.event i).terminal.metric (R.delta j) (R.neck j).center
+    have hdis := hsep _ E.terminal.metric (R.delta j) (R.neck j).center
       ((hδ j).trans (min_le_left _ _)) cut f hf L K hLK hL hLi hfront q hq hscalar hdiam hsec
     apply Set.disjoint_left.mpr
     rintro y ⟨x, hx, rfl⟩ ⟨z, hz, heq⟩
@@ -785,20 +813,7 @@ theorem exists_cutoff_cap_survivor_partialDiffeomorph_or_discarded_tolerance_of_
     apply Set.disjoint_left.mp hdis hx
     refine ⟨(z.1, z.2.val), ⟨mem_univ _, hz⟩, ?_⟩
     exact (hmap ⟨(z.1, z.2.val), R.tube_in_buffer j z⟩).trans hNx
-  apply (H.event i).exists_survivor_partialDiffeomorph_or_discarded_of_isPreconnected hOld hK
-  intro z hz
-  let T := (H.event i).transition.trace.tubes
-  let bands := ⋃ j, T.tube j '' {w : TubeDomain | w.2.val ∈ Icc (-1 : ℝ) 1}
-  have hopen : IsOpen bandsᶜ := T.isCompact_iUnion_closedBand.isClosed.isOpen_compl
-  have hsub : bandsᶜ ⊆ T.core := by
-    intro w hw
-    change w ∉ ⋃ j, T.removedBand j
-    intro hm
-    obtain ⟨j, a, ha, heq⟩ := mem_iUnion.mp hm
-    exact hw (mem_iUnion.mpr ⟨j, a, ⟨ha.1.le, ha.2.le⟩, heq⟩)
-  apply interior_maximal hsub hopen
-  intro hm
-  obtain ⟨j, hj⟩ := mem_iUnion.mp hm
-  exact Set.disjoint_left.mp (hdis j) (mem_image_of_mem Subtype.val hz) hj
+  exact E.exists_survivor_partialDiffeomorph_or_discarded_of_isPreconnected hOld hK
+    (E.subset_interior_core_of_disjoint_closedBands hdis)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

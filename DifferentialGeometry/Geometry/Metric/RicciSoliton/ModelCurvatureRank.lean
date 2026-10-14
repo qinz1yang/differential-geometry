@@ -201,6 +201,16 @@ private theorem roundThreeCylinder_product_basis_ricciDiag
         (modelWithCornersSelf Real Real)) roundThreeCylinderShrinkerMetric x)
       (1 / 2 : Real) (1 / 2 : Real) 0
       (roundThreeCylinderProductBasis x basisM basisN) := by
+  have hdiagSum (i j : Fin 2 ⊕ Fin 1) :
+      ricciDiag3 (1 / 2 : Real) (1 / 2 : Real) 0
+          (finSumFinEquiv i) (finSumFinEquiv j) =
+        match i, j with
+        | Sum.inl a, Sum.inl b => (1 / 2 : Real) * (if a = b then 1 else 0)
+        | _, _ => 0 := by
+    clear hM basisM basisN x
+    rcases i with i | i <;> rcases j with j | j <;>
+      fin_cases i <;> fin_cases j <;>
+        norm_num [ricciDiag3, delta3, finSumFinEquiv]
   let basisSum : Module.Basis (Fin 2 ⊕ Fin 1) Real
       (TangentSpace ((modelWithCornersSelf Real (EuclideanSpace Real (Fin 2))).prod
         (modelWithCornersSelf Real Real)) x) := basisM.prod basisN
@@ -217,7 +227,6 @@ private theorem roundThreeCylinder_product_basis_ricciDiag
       exact Module.Basis.prod_apply_inr_fst basisM basisN i
     · change ((basisM.prod basisN) (Sum.inr i)).2 = _
       exact Module.Basis.prod_apply_inr_snd basisM basisN i
-  let basis := (basisM.prod basisN).reindex eSum
   have hroundRicci (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1)
       (u v : TangentSpace (modelWithCornersSelf Real (EuclideanSpace Real (Fin 2))) y) :
       ricciTensor (I := modelWithCornersSelf Real (EuclideanSpace Real (Fin 2)))
@@ -228,6 +237,15 @@ private theorem roundThreeCylinder_product_basis_ricciDiag
     simpa [roundTwoSphereShrinkerMetric] using
       (roundSphereShrinkerMetric_ricciTensor
         (A := EuclideanSpace Real (Fin 3)) (n := 2) (by decide) y u v)
+  have hRicci
+      (u v : TangentSpace
+        ((modelWithCornersSelf Real (EuclideanSpace Real (Fin 2))).prod
+          (modelWithCornersSelf Real Real)) x) :
+      ricciTensor (I := (modelWithCornersSelf Real (EuclideanSpace Real (Fin 2))).prod
+          (modelWithCornersSelf Real Real)) roundThreeCylinderShrinkerMetric x u v =
+        (1 / 2 : Real) * roundTwoSphereShrinkerMetric.inner x.1 u.1 v.1 := by
+    rw [roundThreeCylinderShrinkerMetric, Curvature.ricciTensor_productMetric,
+      hroundRicci, euclideanMetric_ricciTensor, add_zero]
   constructor
   · rw [roundThreeCylinderShrinkerMetric_scalarCurvature]
     norm_num [ricciEigenScalar3]
@@ -239,30 +257,14 @@ private theorem roundThreeCylinder_product_basis_ricciDiag
             (modelWithCornersSelf Real Real)) roundThreeCylinderShrinkerMetric x) i j =
           ricciDiag3 (1 / 2 : Real) (1 / 2 : Real) 0 (eSum i) (eSum j) := by
       intro i j
+      rw [ricciCompAt_apply, metricRicciAt_apply_eq_ricciTensor, hRicci, hdiagSum]
       rcases i with i | i <;> rcases j with j | j
-      · rw [roundThreeCylinderShrinkerMetric, ricciCompAt_apply,
-          metricRicciAt_apply_eq_ricciTensor, Curvature.ricciTensor_productMetric,
-          hbasisSum_inl, hbasisSum_inl]
-        rw [hroundRicci, hM i j]
-        fin_cases i <;> fin_cases j <;>
-          norm_num [ricciDiag3, delta3, eSum, finSumFinEquiv]
-      · rw [roundThreeCylinderShrinkerMetric, ricciCompAt_apply,
-          metricRicciAt_apply_eq_ricciTensor, Curvature.ricciTensor_productMetric,
-          hbasisSum_inl, hbasisSum_inr]
-        fin_cases i <;> fin_cases j <;>
-          norm_num [ricciDiag3, delta3, eSum, finSumFinEquiv]
-      · rw [roundThreeCylinderShrinkerMetric, ricciCompAt_apply,
-          metricRicciAt_apply_eq_ricciTensor, Curvature.ricciTensor_productMetric,
-          hbasisSum_inr, hbasisSum_inl]
-        fin_cases i; fin_cases j <;>
-          norm_num [ricciDiag3, delta3, eSum, finSumFinEquiv]
-      · rw [roundThreeCylinderShrinkerMetric, ricciCompAt_apply,
-          metricRicciAt_apply_eq_ricciTensor, Curvature.ricciTensor_productMetric,
-          hbasisSum_inr, hbasisSum_inr]
-        rw [euclideanMetric_ricciTensor]
-        fin_cases i; fin_cases j;
-          simp [ricciDiag3, eSum, finSumFinEquiv, Fin.ext_iff]
-    simpa [basis, roundThreeCylinderProductBasis, Module.Basis.reindex_apply, delta3] using
+      · rw [hbasisSum_inl, hbasisSum_inl, hM i j]
+      · simp [hbasisSum_inl, hbasisSum_inr]
+      · simp [hbasisSum_inr, hbasisSum_inl]
+      · simp [hbasisSum_inr]
+    simpa only [roundThreeCylinderProductBasis, Module.Basis.reindex_apply,
+      ricciCompAt_apply, Equiv.apply_symm_apply] using
       hRicciSum (eSum.symm i) (eSum.symm j)
 
 set_option backward.isDefEq.respectTransparency false in

@@ -207,7 +207,9 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hτs : 0 < τs := lt_of_lt_of_le one_pos (le_max_right _ _)
   set θB := 2 * τs / (c₀ + 2 * τs) with hθBdef
   have hθB : 0 < θB := by positivity
-  have hθB1 : θB < 1 := by rw [hθBdef, div_lt_one (by positivity)]; linarith
+  have hθB1 : θB < 1 := by
+    rw [hθBdef, div_lt_one (by positivity)]
+    linarith only [hc₀]
   refine ⟨θB, C, hθB, hθB1, hC, ?_⟩
   intro P₀ g₀ Ctime Cgrad Dw θw hDw hθw
   obtain ⟨a₀, ha₀, hHI⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P₀ g₀
@@ -221,11 +223,11 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hL0 : 0 ≤ L := by positivity
   obtain ⟨D, N, e, hrD, he, hwit⟩ := hL6 Θ (Dw + 1 + Λ * (L + 1)) hΘ1
   have hΛL : 0 ≤ Λ * (L + 1) := by positivity
-  have hD : 0 < D := by linarith
+  have hD : 0 < D := by linarith only [hDw, hΛL, hrD]
   obtain ⟨Pb, Creset, Cb, -, -, hCb, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} Θ Ctime hΘ0 hΘ1
   obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ := hbridge D e eta hD he heta N
-  refine ⟨R, m, by linarith, ?_⟩
+  refine ⟨R, m, by linarith only [hR, hrD, hΛL], ?_⟩
   intro qcan hqcan
   set ρmax := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) with hρdef
   have hρmax : 0 < ρmax := lt_min (Real.sqrt_pos.mpr (by positivity))
@@ -247,17 +249,20 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   set q := ((records j).static b).neck.scale with hqdef
   have hq : 0 < q := ((records j).static b).neck.scale_pos
   obtain ⟨hbirth, haq⟩ := hrec.birth_scale_bounds hΛδ j b hqcan hCb ha₀ hρb hρ₁ hρ₂
-  have hbirth1 : qcan ≤ Cb * q := by linarith
+  have hbirth1 : qcan ≤ Cb * q := by linarith only [hbirth, hqcan]
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
   have hθΘ : θw ≤ Θ := le_max_left _ _
-  have hxD' : ‖x.val‖ < D + 1 := by linarith
-  obtain ⟨G, L', hG, -, hL, -, -, -, -, -, -, -, z, hzx, hy, Ξ, hΞs, -, hΞmark, hΞ, gflow, S,
-      hS1, hS2, hS3, -, hS5, -, -, Q, -, hclose⟩ :=
+  have hxD' : ‖x.val‖ < D + 1 := by linarith only [hxD, hrD, hΛL]
+  have hcomparison :=
     hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θw hqcan hθΘ hHI1 hHI2 k s
       Gk hGk hderiv t hkt hts hcur j hl y A b x hanchor hage hxD' hbirth1 haq
+  clear hbr hbridge hL6 hHI
+  rcases hcomparison with
+    ⟨G, L', hG, -, hL, -, -, -, -, -, -, -, z, hzx, hy, Ξ, hΞs, -, hΞmark, hΞ, gflow, S,
+      hS1, hS2, hS3, -, hS5, -, -, Q, -, hclose⟩
   have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
   set T := q * (t - H.time j.succ) with hTdef
-  have hT0 : 0 ≤ T := mul_nonneg hq.le (by linarith)
+  have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr (hba.trans hkt.le))
   have hTθ : T ≤ θw := by
     have h1 := mul_le_mul_of_nonneg_left hage hq.le
     rwa [mul_comm θw, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
@@ -268,7 +273,7 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
   have hST := H.capWindow_flow_metric_eq Gk hl hΞ hq hG hL hS2 hS5 T hTmem
-    (by rw [htT]; linarith)
+    (by rw [htT]; exact hkt.le)
   rw [htT] at hST
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hinj := H.toHistory.injective_backwardSurvivorIncomingDomain_val_val j.succ k hl G
@@ -295,7 +300,7 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hRpos : 0 < Gk.flow.scalar t y := hqcan.trans hRy
   have hTRS : T * S'.scalar T z = Gk.flow.scalar t y * (t - H.time j.succ) := by
     rw [hRS, hTdef]
-    field_simp
+    field_simp [hq.ne']
   -- standard-solution scalar lower bound ⇒ age `τs ≤ T R_S`
   have hlow := (hlower Q (standardCapWindow D) (S.base.metric T) T hTΘ z
     (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
@@ -314,13 +319,13 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     have h2 : (Gk.flow.scalar t y)⁻¹ ≤ t - H.time j.succ := by
       rw [inv_le_iff_one_le_mul₀ hRpos, mul_comm]
       exact h1
-    linarith
+    linarith only [h2]
   -- canonical witness of the model solution
   obtain ⟨o⟩ := s16g_nonempty_window_tangentOrientation D
   have hOW : OrientedWitness S' o δ0 standardModelKappa z T :=
     hwit Q T hT0 (hTθ.trans hθΘ) S' hS'sol
       (fun τ hτ' i hi v => by rw [← hSS' τ hτ']; exact (hclose τ hτ').1 i hi v) o z
-      (by rw [hzx]; linarith) ((le_max_left τQ 1).trans hτs')
+      (by rw [hzx]; linarith only [hxD, hΛL]) ((le_max_left τQ 1).trans hτs')
   have hreg : Ioo (T - (δ0 * S'.scalar T z)⁻¹) T ⊆ (RealTimeInterval.closed 0 T hT0).regular := by
     obtain ⟨Wm, -⟩ := hOW
     have hwin := Wm.window_mem
@@ -335,13 +340,13 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hfull : (∃ data, K.alternative = .neck data) →
       H.toHistory.HistoryStrongNeckFull_C12X k Gk ε y t := by
     rintro ⟨data, -⟩
-    have hj : H.time j.succ ∈ Ico (H.time j.succ) s := ⟨le_rfl, by linarith⟩
+    have hj : H.time j.succ ∈ Ico (H.time j.succ) s :=
+      ⟨le_rfl, (hba.trans_lt hkt).trans hts⟩
     have h := P.full_of_model (fun w => (Ξ w).val) hΞ' hinj' hq hj S' (fun _ => rfl) data.strong
       (y := y) hyz (by rw [htT]; exact hkt.le) (by rw [htT]; exact hts)
       (by rw [htT]; exact hdepth)
     rwa [htT] at h
   -- spatial witness on the pulled-back metric, then pushed to `Gk` at `t`
-  subst hyz
   have hinner : ∀ (v : standardCapWindow D) (w : TangentSpace I3 v),
       (1 / 2) * ((Q.val.metric T).restrictOpen (standardCapWindow D)).inner v w w ≤
         (S.base.metric T).inner v w w := fun v w =>
@@ -381,7 +386,7 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       Gk.flow.base.metric t :=
     SmoothRiemannianMetric.ext_inner fun v w₁ w₂ => by
       simp only [scaleMetric_inner]
-      field_simp
+      field_simp [hq.ne']
   have hWit : ∃ W' : SpatialCanonicalWitness (Gk.flow.base.metric t) ε C C (Ξ z).val.val,
       W'.capTubeHasNeckChart ε ∧
         ((∃ data, K.alternative = .neck data) ∨ ∀ n, W'.alternative ≠ .neck n) := by
@@ -399,13 +404,14 @@ theorem exists_birth_C12X {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   have hAt : H.StronglyCanonicalAtFull_C12X k Gk ε ε C C (Ξ z).val.val t := by
     refine ⟨W', hW', fun ⟨n, hn⟩ => ?_⟩
     rcases hW'alt with hKn | hne
-    · exact hfull hKn
+    · rw [hyz]
+      exact hfull hKn
     · exact absurd hn (hne n)
   have hWhere : H.StronglyCanonicalWhereFull_C12X k Gk ε ε C C qcan
       (fun y' t' => y' = (Ξ z).val.val ∧ t' = t) := by
     rintro y' t' - - ⟨rfl, rfl⟩
     exact hAt
-  exact (hWhere.mono_constants le_rfl (le_max_left _ _)) _ _ ⟨hkt, hts⟩ hRy ⟨rfl, rfl⟩
+  exact (hWhere.mono_constants le_rfl (le_max_left _ _)) y t ⟨hkt, hts⟩ hRy ⟨hyz.symm, rfl⟩
 
 end RetainedCoreHistory
 

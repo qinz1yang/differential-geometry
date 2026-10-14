@@ -96,6 +96,20 @@ theorem slimProj_smooth_OCL (A : SmoothStageBases74 S) :
   · exact linearChartedSpace_R74_hlin _ _ _ _ _ _ _ _ _ _
   · exact (S.stageProjW_smooth_R74 2).comp contMDiff_subtype_val
 
+private theorem mfderiv_restrict_ne_zero_OCL
+    {EN HN Mf V : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
+    [TopologicalSpace HN] (I : ModelWithCorners ℝ EN HN)
+    [TopologicalSpace Mf] [ChartedSpace HN Mf]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (U : TopologicalSpace.Opens Mf) (f : Mf → V) (g : U → V)
+    (hgf : ∀ z : U, g z = f z.1) (x : U)
+    (hf : MDifferentiableAt I 𝓘(ℝ, V) f x.1)
+    (hne : mfderiv I 𝓘(ℝ, V) f x.1 ≠ 0) :
+    mfderiv I 𝓘(ℝ, V) g x ≠ 0 := by
+  intro hz
+  exact hne ((mfderiv_comp_subtype_val_R74 (I := I) U
+    (f := f) (g := g) hgf x hf).symm.trans hz)
+
 /-- **The threshold-5 slim submersion on the abstract base**: `f₃ ∘ M.ψ⁻¹` is a submersion onto
 the one-dimensional manifold `W₃` (D74-2 row 5 in chart form: `κ_j ∘ π₃E` is a submersion at a
 point of `U₃`; a zero differential composed with `κ_j` and `dM.ψ` could not be onto `ℝ`). -/
@@ -105,27 +119,26 @@ theorem slimProj_submersion_OCL (A : SmoothStageBases74 S) :
   let _ := A.slimChartedSpace1
   have hman := A.slim_isManifold1.1
   rintro ⟨y, hy⟩
-  refine surjective_mfderiv_of_val_ne_zero_R74 (W := S.chain.toChain.finalBase_BAS 2)
+  refine surjective_mfderiv_of_val_ne_zero_R74 (H := S.blockSpace_R74)
+    (W := S.chain.toChain.finalBase_BAS 2)
     A.slim_isManifold1.2.1 (by simp) (S.slimProj_smooth_OCL A) ⟨y, hy⟩ ?_
+  have hπ := ((S.stageProjW_smooth_R74 2) y).mdifferentiableAt (by simp)
+  refine mfderiv_restrict_ne_zero_OCL W.model S.slimParent_OCL (S.stageProjW_R74 2)
+    (fun z : S.slimParent_OCL => ((S.slimProj_OCL A z : ↥(S.chain.toChain.finalBase_BAS 2)) :
+      S.blockSpace_R74)) (fun _ => rfl) ⟨y, hy⟩ hπ ?_
   intro hzero
   have hy' := hy
   obtain ⟨p, hp, hpx⟩ := hy'
   obtain ⟨j, hjb, hjc⟩ := hp
   obtain ⟨-, hsub⟩ := A.proj.slim_submersion j hjb hjc
   subst hpx
-  have hπ := ((S.stageProjW_smooth_R74 2) (M.ψ p)).mdifferentiableAt (by simp)
-  have h0 := mfderiv_comp_subtype_val_R74 (I := W.model) S.slimParent_OCL
-    (g := fun z : S.slimParent_OCL => ((S.slimProj_OCL A z : ↥(S.chain.toChain.finalBase_BAS 2)) :
-      S.blockSpace_R74)) (fun _ => rfl) ⟨M.ψ p, hy⟩ hπ
-  have h0' : mfderiv W.model 𝓘(ℝ, S.blockSpace_R74) (S.stageProjW_R74 2) (M.ψ p) = 0 :=
-    h0.symm.trans hzero
   have hns := not_surjective_mfderiv_of_zero_R74 (ψ := (M.ψ : M.X → W.Carrier))
     (pr := S.stageProjW_R74 2)
     ((S.F.ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector _ _ j)) p
     (f := fun q => ((S.F.ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector _ _ j))
       (S.chain.toGaf02ChainE.cutQ_R74 2 q))
     (fun q => congrArg _ (S.stageProjW_apply_R74 2 q).symm) (M.ψ.mdifferentiable (by simp) p)
-    hπ h0'
+    hπ hzero
   exact hns hsub
 
 /-- **The closed-route slim stage over the whole final base** `W₃` (`StageProj74 W 1`). -/

@@ -300,6 +300,15 @@ theorem rhs_self_bg_correction_action_h2
           dsimp only [K]
           ring
 
+private lemma add_mul_le_mul_one_add {a b t : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (ht : 0 ≤ t) :
+    a + b * t ≤ (a + b) * (1 + t) := by
+  calc
+    a + b * t ≤ (a + b) + (a + b) * t :=
+      add_le_add (le_add_of_nonneg_right hb)
+        (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left ha) ht)
+    _ = (a + b) * (1 + t) := by rw [mul_add, mul_one]
+
 theorem ricciDeTurck_low_order_path_action_h2_bound
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M) :
@@ -402,7 +411,7 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
           ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 by
       simp only [Finset.sum_range_succ, Finset.sum_range_zero,
         zero_add, Nat.reduceAdd]
-      nlinarith [sq_nonneg
+      linarith only [sq_nonneg
         ‖iteratedCovGrad (I := I) g 0 2 0 T‖]).trans hsum3
   have hS : covariantJetNormSq (I := I) (M := M) g 2 S ≤
       (Qs * (1 + y ^ 2)) ^ 2 := by
@@ -420,13 +429,18 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
       calc
         K0 2 + K2 2 * U ≤ K0 2 + K2 2 * (C3 * y) ^ 2 :=
           add_le_add le_rfl (mul_le_mul_of_nonneg_left hU (hK2 2))
-        _ ≤ (K0 2 + K2 2 * C3 ^ 2) * (1 + y ^ 2) := by
-          nlinarith [hK0 2, hK2 2, sq_nonneg C3, sq_nonneg y]
+        _ = K0 2 + (K2 2 * C3 ^ 2) * y ^ 2 := by
+          rw [mul_pow, ← mul_assoc]
+        _ ≤ (K0 2 + K2 2 * C3 ^ 2) * (1 + y ^ 2) :=
+          add_mul_le_mul_one_add (hK0 2)
+            (mul_nonneg (hK2 2) (sq_nonneg C3)) (sq_nonneg y)
     have hsecond : 1 + V ≤ (1 + C3 ^ 2) * (1 + y ^ 2) := by
       calc
         1 + V ≤ 1 + (C3 * y) ^ 2 := add_le_add le_rfl hV
         _ ≤ (1 + C3 ^ 2) * (1 + y ^ 2) := by
-          nlinarith [sq_nonneg C3, sq_nonneg y]
+          simpa only [mul_pow] using
+            add_mul_le_mul_one_add (a := (1 : ℝ))
+              (by norm_num) (sq_nonneg C3) (sq_nonneg y)
     rw [show (Qs * (1 + y ^ 2)) ^ 2 =
       Ks * (1 + y ^ 2) ^ 2 by rw [mul_pow, hQs_sq]]
     change (K0 2 + K2 2 * U) * (1 + V) ≤
@@ -447,7 +461,7 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
     change Jc ≤ (Qc * (1 + y ^ 2)) ^ 2
     rw [← hQc_sq]
     exact pow_le_pow_left₀ hQc
-      (le_mul_of_one_le_right hQc (by nlinarith [sq_nonneg y])) 2
+      (le_mul_of_one_le_right hQc (le_add_of_nonneg_right (sq_nonneg y))) 2
   have hSC : covariantJetNormSq (I := I) (M := M) g 2 (S + C) ≤
       (Q * (1 + y ^ 2)) ^ 2 := by
     refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 S C).trans ?_

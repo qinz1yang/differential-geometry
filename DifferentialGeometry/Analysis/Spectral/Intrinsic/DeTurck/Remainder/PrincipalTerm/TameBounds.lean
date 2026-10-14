@@ -4023,6 +4023,30 @@ private lemma riemannianFiberNormSq_toSection_smul (g : SmoothRiemannianMetric I
     tensorInnerPointwise_smul_right]
   ring
 
+private lemma phiTot_norm_sub_add_self_le {V : Type*} [SeminormedAddCommGroup V]
+    (x y z : V) : ‖x + y - (z + z)‖ ≤ ‖x‖ + ‖y‖ + 2 * ‖z‖ := by
+  calc
+    ‖x + y - (z + z)‖ ≤ ‖x + y‖ + ‖z + z‖ := norm_sub_le _ _
+    _ ≤ (‖x‖ + ‖y‖) + (‖z‖ + ‖z‖) :=
+      add_le_add (norm_add_le _ _) (norm_add_le _ _)
+    _ = ‖x‖ + ‖y‖ + 2 * ‖z‖ := by ring
+
+private lemma phiTot_norm_sub_sq_le_two {V : Type*} [SeminormedAddCommGroup V]
+    (x y : V) : ‖x - y‖ ^ 2 ≤ 2 * ‖x‖ ^ 2 + 2 * ‖y‖ ^ 2 := by
+  exact sq_le_two_bounds_of_le_add (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
+    (norm_sub_le x y) (le_refl _) (le_refl _)
+
+private lemma phiTot_three_add_three (A B : ℝ) :
+    3 * A + 3 * A + 12 * B = 6 * A + 12 * B := by ring
+
+private lemma phiTot_two_mul_add_factor (K C S : ℝ) :
+    2 * (K * S) + 2 * (C * S) = (2 * K + 2 * C) * S := by ring
+
+private lemma phiTot_envelope_finish {D P K C S : ℝ}
+    (hsplit : D ≤ 2 * P + 2 * C) (htower : P ≤ (2 * K + 2 * C) * S)
+    (hbackground : C * 1 ≤ C * S) : D ≤ (4 * K + 6 * C) * S := by
+  linear_combination hsplit + 2 * htower + 2 * hbackground
+
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization in
 open DifferentialGeometry.Integral.Measure in
 theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
@@ -4076,7 +4100,8 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
   set KdevF : ℕ → ℝ := fun i => (6 * Cth i + 12 * Cr i) * ∑ j ∈ Finset.range (i + 1),
     (Klo j + Cg j * Kg j) with hKdevF_def
   have hKdevF_nn : ∀ i, 0 ≤ KdevF i := fun i =>
-    mul_nonneg (by have := hCth_nn i; have := hCr_nn i; linarith)
+    mul_nonneg (add_nonneg (mul_nonneg (by norm_num) (hCth_nn i))
+      (mul_nonneg (by norm_num) (hCr_nn i)))
       (Finset.sum_nonneg fun j _ =>
         add_nonneg (hKlo_nn j) (mul_nonneg (hCg_nn j) (hKg_nn j)))
   set cB : ℕ → ℝ := fun i =>
@@ -4084,58 +4109,42 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
       (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 with hcB_def
   have hcB_nn : ∀ i, 0 ≤ cB i := fun i => sq_nonneg _
   refine ⟨fun i => 4 * KdevF i + 6 * cB i,
-    fun i => by have := hKdevF_nn i; have := hcB_nn i; linarith, ?_⟩
+    fun i => add_nonneg (mul_nonneg (by norm_num) (hKdevF_nn i))
+      (mul_nonneg (by norm_num) (hcB_nn i)), ?_⟩
   intro T₀ hTsymm hball i
+  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num)
+  have hZn : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
+      (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R₀ := by
+    rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
+        from (zero_smul _ _).symm, smoothCcToTensorHs_smul, tensorHs_norm_smul]
+    simpa using hR₀
+  let Ψ : SmoothCcTensor g₀ 4 2 :=
+    deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
+      hδ_lt (hδ_fibre T₀ hball) hδ_lt (hδ_fibre 0 hZn)
+  let S : ℝ := ∑ l ∈ Finset.range (i + 2),
+    ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2
   change ‖iteratedCovGrad (I := I) g₀ 4 2 i
-      (deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀
-          (0 : SmoothCcTensor g₀ 0 2)
-          (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)
-          (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-          (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-            (by
-              rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-                  from (zero_smul _ _).symm, smoothCcToTensorHs_smul,
-                tensorHs_norm_smul]
-              simpa using hR₀)) -
+      (Ψ -
         deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
-    (4 * KdevF i + 6 * cB i) * (1 + ∑ l ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2)
-  have hS_nn : 0 ≤ ∑ l ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2 :=
+    (4 * KdevF i + 6 * cB i) * (1 + S)
+  have hS_nn : 0 ≤ S :=
     Finset.sum_nonneg fun l _ => sq_nonneg _
-  have h1S_nn : (0 : ℝ) ≤ 1 + ∑ l ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2 := by linarith
-  have h1S_ge : (1 : ℝ) ≤ 1 + ∑ l ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2 := by linarith
+  have h1S_nn : (0 : ℝ) ≤ 1 + S := add_nonneg zero_le_one hS_nn
+  have h1S_ge : (1 : ℝ) ≤ 1 + S := le_add_of_nonneg_right hS_nn
   rcases isEmpty_or_nonempty M with hM | hM
   · have hzero : ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀
-            (0 : SmoothCcTensor g₀ 0 2)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-            (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-              (by
-                rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-                    from (zero_smul _ _).symm, smoothCcToTensorHs_smul,
-                  tensorHs_norm_smul]
-                simpa using hR₀)) -
+        (Ψ -
           deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ = 0 := by
       rw [SmoothCcTensor.norm_def, DifferentialGeometry.Integral.L2.tensorL2Norm,
         DifferentialGeometry.Integral.L2.tensorL2Inner, MeasureTheory.integral_of_isEmpty,
         Real.sqrt_zero]
     rw [hzero]
-    have hpos : (0 : ℝ) ≤ (4 * KdevF i + 6 * cB i) * (1 + ∑ l ∈ Finset.range (i + 2),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) :=
-      mul_nonneg (by have := hKdevF_nn i; have := hcB_nn i; linarith) h1S_nn
+    have hpos : (0 : ℝ) ≤ (4 * KdevF i + 6 * cB i) * (1 + S) :=
+      mul_nonneg (add_nonneg (mul_nonneg (by norm_num) (hKdevF_nn i))
+        (mul_nonneg (by norm_num) (hcB_nn i))) h1S_nn
     simpa using hpos
   · have hδ0 : 0 ≤ δ :=
       delta_nonneg_of_ball_gFibreOpBound (I := I) (M := M) g₀ a hR₀ hδ_fibre
-    have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num)
-    have hZn : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
-        (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R₀ := by
-      rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-          from (zero_smul _ _).symm, smoothCcToTensorHs_smul, tensorHs_norm_smul]
-      simpa using hR₀
     have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
       rw [Set.uIcc_of_le zero_le_one]
       exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
@@ -4167,8 +4176,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
       deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀
     have hdev : ∀ s ∈ Set.Icc (0 : ℝ) 1,
         ‖iteratedCovGrad (I := I) g₀ 4 2 i (Φ s - Φbg)‖ ^ 2 ≤
-        KdevF i * (1 + ∑ l ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+        KdevF i * (1 + S) := by
       intro s hs
       set g₁ : SmoothRiemannianMetric I M :=
         metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
@@ -4204,8 +4212,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
           _ = B := one_mul B
       have hslot : ∀ j : ℕ, j ≤ i →
           ‖iteratedCovGrad (I := I) g₀ 2 2 j (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤
-            (Klo j + Cg j * Kg j) * (1 + ∑ l ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+            (Klo j + Cg j * Kg j) * (1 + S) := by
         intro j hj
         rcases le_or_gt j a with hja | hja
         · have hlo := hKlo g₁ (convexPerturbation (I := I) g₀ T₀
@@ -4213,11 +4220,9 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
           calc ‖iteratedCovGrad (I := I) g₀ 2 2 j (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2
               ≤ Klo j := hlo
             _ = Klo j * 1 := (mul_one _).symm
-            _ ≤ Klo j * (1 + ∑ l ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) :=
+            _ ≤ Klo j * (1 + S) :=
               mul_le_mul_of_nonneg_left h1S_ge (hKlo_nn j)
-            _ ≤ (Klo j + Cg j * Kg j) * (1 + ∑ l ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+            _ ≤ (Klo j + Cg j * Kg j) * (1 + S) := by
               refine mul_le_mul_of_nonneg_right ?_ h1S_nn
               exact le_add_of_nonneg_right (mul_nonneg (hCg_nn j) (hKg_nn j))
         · have hpt0 : ∀ x : M,
@@ -4329,7 +4334,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
           have hgridE := hKg T₀ hball j
           have hwin : ∑ l ∈ Finset.range (j + 2),
               ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2 ≤
-              ∑ l ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2 :=
+              S :=
             Finset.sum_le_sum_of_subset_of_nonneg (hrsub _ _ (by omega))
               (fun l _ _ => sq_nonneg _)
           calc ‖iteratedCovGrad (I := I) g₀ 2 2 j (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2
@@ -4349,32 +4354,26 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
             _ ≤ Cg j * (Kg j * (1 + ∑ l ∈ Finset.range (j + 2),
                   ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2)) :=
               mul_le_mul_of_nonneg_left hgridE (hCg_nn j)
-            _ ≤ Cg j * (Kg j * (1 + ∑ l ∈ Finset.range (i + 2),
-                  ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2)) := by
+            _ ≤ Cg j * (Kg j * (1 + S)) := by
                 refine mul_le_mul_of_nonneg_left ?_ (hCg_nn j)
                 refine mul_le_mul_of_nonneg_left ?_ (hKg_nn j)
-                linarith
-            _ = Cg j * Kg j * (1 + ∑ l ∈ Finset.range (i + 2),
-                  ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by ring
-            _ ≤ (Klo j + Cg j * Kg j) * (1 + ∑ l ∈ Finset.range (i + 2),
-                  ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+                exact add_le_add (le_refl (1 : ℝ)) hwin
+            _ = Cg j * Kg j * (1 + S) := by ring
+            _ ≤ (Klo j + Cg j * Kg j) * (1 + S) := by
                 refine mul_le_mul_of_nonneg_right ?_ h1S_nn
                 exact le_add_of_nonneg_left (hKlo_nn j)
       have hslotSum : ∑ j ∈ Finset.range (i + 1),
           ‖iteratedCovGrad (I := I) g₀ 2 2 j (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 ≤
           (∑ j ∈ Finset.range (i + 1), (Klo j + Cg j * Kg j)) *
-            (1 + ∑ l ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+            (1 + S) := by
         calc (∑ j ∈ Finset.range (i + 1),
               ‖iteratedCovGrad (I := I) g₀ 2 2 j (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2)
             ≤ ∑ j ∈ Finset.range (i + 1), ((Klo j + Cg j * Kg j) *
-                (1 + ∑ l ∈ Finset.range (i + 2),
-                  ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2)) :=
+                (1 + S)) :=
               Finset.sum_le_sum fun j hj =>
                 hslot j (by have := Finset.mem_range.mp hj; omega)
           _ = (∑ j ∈ Finset.range (i + 1), (Klo j + Cg j * Kg j)) *
-                (1 + ∑ l ∈ Finset.range (i + 2),
-                  ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+                (1 + S) := by
               rw [Finset.sum_mul]
       have hdev_eq :
           deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
@@ -4425,42 +4424,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
             (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
               - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ := by
         rw [hdev_eq, iteratedCovGrad_sub, iteratedCovGrad_add, iteratedCovGrad_add]
-        have h1 := norm_sub_le
-          (iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)) +
-            iteratedCovGrad (I := I) g₀ 4 2 i
-              (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-                (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                  - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-                (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)))
-          (iteratedCovGrad (I := I) g₀ 4 2 i
-            (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-              - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀) +
-           iteratedCovGrad (I := I) g₀ 4 2 i
-            (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-              - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀))
-        have h2 := norm_add_le
-          (iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)))
-          (iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)))
-        have h3 := norm_add_le
-          (iteratedCovGrad (I := I) g₀ 4 2 i
-            (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-              - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀))
-          (iteratedCovGrad (I := I) g₀ 4 2 i
-            (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-              - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀))
-        linarith
+        exact phiTot_norm_sub_add_self_le _ _ _
       have hsq : ‖iteratedCovGrad (I := I) g₀ 4 2 i
           (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
             deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
@@ -4516,24 +4480,22 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
             12 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
               (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
                 - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 := by
-            rw [hreiA, hreiB]; ring
+            rw [hreiA, hreiB]
+            exact phiTot_three_add_three _ _
         _ ≤ (6 * Cth i + 12 * Cr i) * (∑ j ∈ Finset.range (i + 1),
               ‖iteratedCovGrad (I := I) g₀ 2 2 j
                 (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) := by
             exact six_twelve_mul_le hth hr
         _ ≤ (6 * Cth i + 12 * Cr i) * ((∑ j ∈ Finset.range (i + 1), (Klo j + Cg j * Kg j)) *
-              (1 + ∑ l ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2)) :=
+              (1 + S)) :=
             mul_le_mul_of_nonneg_left hslotSum
               (add_nonneg (mul_nonneg (by norm_num) (hCth_nn i))
                 (mul_nonneg (by norm_num) (hCr_nn i)))
-        _ = KdevF i * (1 + ∑ l ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
-            simp only [hKdevF_def]; ring
+        _ = KdevF i * (1 + S) := by
+            exact (mul_assoc _ _ _).symm
     have hbare : ∀ s ∈ Set.Icc (0 : ℝ) 1,
         ‖iteratedCovGrad (I := I) g₀ 4 2 i (Φ s)‖ ^ 2 ≤
-        (2 * KdevF i + 2 * cB i) * (1 + ∑ l ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+        (2 * KdevF i + 2 * cB i) * (1 + S) := by
       intro s hs
       have hsplit1 : ‖iteratedCovGrad (I := I) g₀ 4 2 i (Φ s)‖ ≤
           ‖iteratedCovGrad (I := I) g₀ 4 2 i (Φ s - Φbg)‖ +
@@ -4547,13 +4509,11 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
       have hd := hdev s hs
       have hcBi : cB i = ‖iteratedCovGrad (I := I) g₀ 4 2 i
           Φbg‖ ^ 2 := rfl
-      have hcmul : cB i * 1 ≤ cB i * (1 + ∑ l ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) :=
+      have hcmul : cB i * 1 ≤ cB i * (1 + S) :=
         mul_le_mul_of_nonneg_left h1S_ge (hcB_nn i)
       have hb2 : ‖iteratedCovGrad (I := I) g₀ 4 2 i
           Φbg‖ ^ 2 ≤
-          cB i * (1 + ∑ l ∈ Finset.range (i + 2),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+          cB i * (1 + S) := by
         rw [← hcBi]
         simpa only [mul_one] using hcmul
       have hsq := sq_le_two_bounds_of_le_add
@@ -4562,24 +4522,18 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
         (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i Φbg))
         hsplit1 hd hb2
       calc ‖iteratedCovGrad (I := I) g₀ 4 2 i (Φ s)‖ ^ 2
-          ≤ 2 * (KdevF i * (1 + ∑ l ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2)) +
-            2 * (cB i * (1 + ∑ l ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2)) := hsq
-        _ = (2 * KdevF i + 2 * cB i) * (1 + ∑ l ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by ring
-    have hprod2_nn : (0 : ℝ) ≤ (2 * KdevF i + 2 * cB i) * (1 + ∑ l ∈ Finset.range (i + 2),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) :=
-      mul_nonneg (by have := hKdevF_nn i; have := hcB_nn i; linarith) h1S_nn
+          ≤ 2 * (KdevF i * (1 + S)) +
+            2 * (cB i * (1 + S)) := hsq
+        _ = (2 * KdevF i + 2 * cB i) * (1 + S) := phiTot_two_mul_add_factor _ _ _
+    have hprod2_nn : (0 : ℝ) ≤ (2 * KdevF i + 2 * cB i) * (1 + S) :=
+      mul_nonneg (add_nonneg (mul_nonneg (by norm_num) (hKdevF_nn i))
+        (mul_nonneg (by norm_num) (hcB_nn i))) h1S_nn
     let B₂ : ℝ := Real.sqrt ((2 * KdevF i + 2 * cB i) *
-      (1 + ∑ l ∈ Finset.range (i + 2),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2))
+      (1 + S))
     have hB₂_sq : B₂ ^ 2 = (2 * KdevF i + 2 * cB i) *
-        (1 + ∑ l ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+        (1 + S) := by
       change Real.sqrt ((2 * KdevF i + 2 * cB i) *
-        (1 + ∑ l ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2)) ^ 2 = _
+        (1 + S)) ^ 2 = _
       exact Real.sq_sqrt hprod2_nn
     have hj2' : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ 4 Φ
         (δ := δ) (δ' := δ) := by
@@ -4592,105 +4546,21 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
     have htower := termField_pathIntegral_jetL2_perOrder_le (I := I) (M := M) g₀ 4 Φ
       hSI hSopen hj2' i (B := B₂) hΦjet
     rw [hB₂_sq] at htower
-    have hPeq : deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀
-        (0 : SmoothCcTensor g₀ 0 2)
-        (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)
-        (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-        (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-          (by
-            rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-                from (zero_smul _ _).symm, smoothCcToTensorHs_smul,
-              tensorHs_norm_smul]
-            simpa using hR₀)) =
+    have hPeq : Ψ =
         pathIntegralCoeffField (I := I) (M := M) g₀ 4 2 Φ
           (metricPerturbationPathDomain (δ := δ) (δ' := δ)) hSopen hSI hj2 := rfl
     have htower' : ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀
-          (0 : SmoothCcTensor g₀ 0 2)
-          (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)
-          (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-          (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-            (by
-              rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-                  from (zero_smul _ _).symm, smoothCcToTensorHs_smul,
-                tensorHs_norm_smul]
-              simpa using hR₀)))‖ ^ 2 ≤
-        (2 * KdevF i + 2 * cB i) * (1 + ∑ l ∈ Finset.range (i + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) := by
+        (Ψ)‖ ^ 2 ≤
+        (2 * KdevF i + 2 * cB i) * (1 + S) := by
       rw [hPeq]; exact htower
     have hsplit : ‖iteratedCovGrad (I := I) g₀ 4 2 i
-        (deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀
-            (0 : SmoothCcTensor g₀ 0 2)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-            (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-              (by
-                rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-                    from (zero_smul _ _).symm, smoothCcToTensorHs_smul,
-                  tensorHs_norm_smul]
-                simpa using hR₀)) -
-          deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
-        2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀
-            (0 : SmoothCcTensor g₀ 0 2)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-            (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-              (by
-                rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-                    from (zero_smul _ _).symm, smoothCcToTensorHs_smul,
-                  tensorHs_norm_smul]
-                simpa using hR₀)))‖ ^ 2 +
-        2 * cB i := by
-      have h := norm_sub_le
-        (iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀
-            (0 : SmoothCcTensor g₀ 0 2)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-            (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-              (by
-                rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-                    from (zero_smul _ _).symm, smoothCcToTensorHs_smul,
-                  tensorHs_norm_smul]
-                simpa using hR₀))))
-        (iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀))
-      rw [← iteratedCovGrad_sub] at h
-      have hcBi : cB i = ‖iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 := rfl
-      have hs := sq_le_two_bounds_of_le_add
-        (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀
-              (0 : SmoothCcTensor g₀ 0 2)
-              (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)
-              (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-              (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-                (by
-                  rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-                      from (zero_smul _ _).symm, smoothCcToTensorHs_smul,
-                    tensorHs_norm_smul]
-                  simpa using hR₀)) -
-            deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)))
-        (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T₀
-            (0 : SmoothCcTensor g₀ 0 2)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)
-            (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-            (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-              (by
-                rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2)
-                    from (zero_smul _ _).symm, smoothCcToTensorHs_smul,
-                  tensorHs_norm_smul]
-                simpa using hR₀)))))
-        (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀))) h (le_refl _) (le_refl _)
-      rw [← hcBi] at hs
-      exact hs
-    have hcmul : cB i * 1 ≤ cB i * (1 + ∑ l ∈ Finset.range (i + 2),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ^ 2) :=
+        (Ψ - deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
+        2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i Ψ‖ ^ 2 + 2 * cB i := by
+      rw [iteratedCovGrad_sub]
+      exact phiTot_norm_sub_sq_le_two _ _
+    have hcmul : cB i * 1 ≤ cB i * (1 + S) :=
       mul_le_mul_of_nonneg_left h1S_ge (hcB_nn i)
-    linear_combination hsplit + 2 * htower' + 2 * hcmul
+    exact phiTot_envelope_finish hsplit htower' hcmul
 
 theorem
     exists_deTurckPhiTotPathIntegral_sub_background_sub_principalCometricCoeff_coeffJetEnvelope_le

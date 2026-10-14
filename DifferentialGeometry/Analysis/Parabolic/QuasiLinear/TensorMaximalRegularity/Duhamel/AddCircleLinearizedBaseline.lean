@@ -104,28 +104,31 @@ theorem tensorHsInclusion_parameterDerivativeBaselineForcingHsPi
   have hthird (i : ι) :
       J₀ (parameterDerivativeHs g 1 (Q (f₀ i))) =
         Z (parameterSecondDerivativeHs g 0 (Dh (P (f₀ i)))) := by
-    rw [← hD, ← hQ]
-    exact congrArg Z (parameterDerivativeHs_parameterSecondDerivativeHs g 0 (P (f₀ i)))
+    exact (hD (Q (f₀ i))).symm.trans
+      ((congrArg (fun v => Z (D v)) (hQ i)).symm.trans
+        (congrArg Z (parameterDerivativeHs_parameterSecondDerivativeHs g 0 (P (f₀ i)))))
   apply PiLp.ext
   intro i
   change J₀ (scalarHsMul g 1 (by norm_num) (J a₂)
       (parameterDerivativeHs g 1 (Q (f₀ i))) +
     scalarHsMul g 1 (by norm_num) (parameterDerivativeHs g 1 a₂) (J (Q (f₀ i))) +
       parameterDerivativeHs g 1 (b₂ i)) = _
-  rw [J₀.map_add, J₀.map_add, tensorHsInclusion_scalarHsMul_zero,
-    tensorHsInclusion_scalarHsMul_zero, hthird]
+  conv_lhs =>
+    rw [J₀.map_add, J₀.map_add, tensorHsInclusion_scalarHsMul_zero,
+      tensorHsInclusion_scalarHsMul_zero, hthird]
   change scalarH0ContinuousMul g (C (J a₂))
       (Z (parameterSecondDerivativeHs g 0 (Dh (P (f₀ i))))) +
     scalarH0ContinuousMul g (C (parameterDerivativeHs g 1 a₂)) (J₀ (J (Q (f₀ i)))) +
       J₀ (parameterDerivativeHs g 1 (b₂ i)) = _
-  rw [scalarH0ContinuousMul_scalarH1ToContinuous_comm]
-  simp only [parameterDerivativeParabolicForcing, map_zero, zero_apply,
-    zero_add, add_zero, sub_zero]
+  conv_lhs => rw [scalarH0ContinuousMul_scalarH1ToContinuous_comm]
+  conv_rhs =>
+    simp only [parameterDerivativeParabolicForcing, map_zero, zero_apply,
+      zero_add, add_zero, sub_zero]
   change _ = scalarH0ContinuousMul g (C (J a₂))
       (Z (parameterSecondDerivativeHs g 0 (Dh (P (f₀ i))))) +
     scalarH0ContinuousMul g (C (parameterSecondDerivativeHs g 1 (P (f₀ i))))
       (Z (D (J a₂))) + Z (D (J (b₂ i)))
-  rw [hQ, hD, hD]
+  conv_rhs => rw [hQ, hD, hD]
 
 section
 

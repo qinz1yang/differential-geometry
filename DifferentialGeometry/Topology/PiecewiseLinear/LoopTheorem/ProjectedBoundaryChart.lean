@@ -40,42 +40,30 @@ private theorem mem_maximalAtlas_of_piece_parametrization
     rw [heq z hz.1]
   exact ⟨htrans, (plGroupoid 3).symm htrans⟩
 
-private theorem exists_boundary_chart_of_open_product_piece
+private theorem exists_boundary_chart_of_product_chart
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     {S W : Set X} (T : PLPiece 3 X S)
     (B : PLPieceIn ((EuclideanSpace ℝ (Fin T.ambientDim)) × ℝ) 3 X W)
-    (hT : IsCombinatorialManifold 2 T.piece.complex) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
+    {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
     (hB : B.complex.space = T.piece.complex.space ×ˢ Icc (-1 : ℝ) 1)
     (hopen : IsOpenEmbedding
       (fun z : T.piece.complex.space × Ioo (-ε) ε => B.map (z.1, z.2)))
     (hcenter : ∀ x : T.piece.complex.space, B.map (x, 0) = T.piece.map x)
     (hzero : ∀ (x : T.piece.complex.space) (t : ℝ), t ∈ Icc (-1 : ℝ) 1 →
-      (B.map (x, t) ∈ S ↔ t = 0)) {y : X} (hy : y ∈ S) :
+      (B.map (x, t) ∈ S ↔ t = 0))
+    (x : T.piece.complex.space)
+    (a : OpenPartialHomeomorph T.piece.complex.space (EuclideanSpace ℝ (Fin 2)))
+    (hxa : x ∈ a.source)
+    (hpa : IsPiecewiseAffineOn
+      (fun z : EuclideanSpace ℝ (Fin 2) => (a.symm z : EuclideanSpace ℝ (Fin T.ambientDim)))
+      a.target)
+    (L : (EuclideanSpace ℝ (Fin 2) × ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3))
+    {y : X} (hx : T.piece.map x = y) :
     ∃ (e : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin 3)))
       (ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ),
       e ∈ (plGroupoid 3).maximalAtlas X ∧ ℓ ≠ 0 ∧ y ∈ e.source ∧
       ∀ z ∈ e.source, z ∈ S ↔ ℓ (e z) = 0 := by
   classical
-  let _ : Finite T.piece.complex.faces := T.piece.finite_faces.to_subtype
-  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) T.piece.complex.space :=
-    combinatorialChartedSpace T.piece.complex hT
-  obtain ⟨u, hu, huy⟩ := T.piece.bijOn.surjOn hy
-  let x : T.piece.complex.space := ⟨u, hu⟩
-  let a : OpenPartialHomeomorph T.piece.complex.space (EuclideanSpace ℝ (Fin 2)) :=
-    chartAt (EuclideanSpace ℝ (Fin 2)) x
-  have hxa : x ∈ a.source := mem_chart_source _ x
-  have hpa : IsPiecewiseAffineOn
-      (fun z : EuclideanSpace ℝ (Fin 2) => (a.symm z : EuclideanSpace ℝ (Fin T.ambientDim)))
-      a.target := by
-    obtain ⟨v, hv, ha⟩ := mem_combinatorialChartedSpace_atlas T.piece.complex hT
-      (chart_mem_atlas (EuclideanSpace ℝ (Fin 2)) x)
-    change IsPiecewiseAffineOn
-      (fun z => ((chartAt (EuclideanSpace ℝ (Fin 2)) x).symm z :
-        EuclideanSpace ℝ (Fin T.ambientDim))) _
-    rw [ha]
-    exact isPiecewiseAffineOn_vertexChart_symm T.piece.complex hv (hT.isPLSphere_link hv)
-  let L : (EuclideanSpace ℝ (Fin 2) × ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
-    LinearEquiv.ofFinrankEq _ _ (by simp)
   let U : Set (EuclideanSpace ℝ (Fin 3)) :=
     {z | (L.symm z).1 ∈ a.target ∧ (L.symm z).2 ∈ Ioo (-ε) ε}
   have hU : IsOpen U :=
@@ -119,7 +107,7 @@ private theorem exists_boundary_chart_of_open_product_piece
     change B.map ((a.symm (L.symm (L (a x, 0))).1 : EuclideanSpace ℝ (Fin T.ambientDim)),
       (L.symm (L (a x, 0))).2) = y
     rw [L.symm_apply_apply, a.left_inv hxa]
-    exact (hcenter x).trans huy
+    exact (hcenter x).trans hx
   let _ : Nonempty U := ⟨⟨z₀, hz₀⟩⟩
   let q : OpenPartialHomeomorph U X :=
     hf.toOpenPartialHomeomorph (U.domRestrict f)
@@ -166,6 +154,45 @@ private theorem exists_boundary_chart_of_open_product_piece
     rw [← hw]
     exact hzero (a.symm (L.symm w).1) (L.symm w).2
       ⟨(neg_le_neg hε1).trans w.property.2.1.le, w.property.2.2.le.trans hε1⟩
+
+private theorem exists_boundary_chart_of_open_product_piece
+    {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
+    {S W : Set X} (T : PLPiece 3 X S)
+    (B : PLPieceIn ((EuclideanSpace ℝ (Fin T.ambientDim)) × ℝ) 3 X W)
+    (hT : IsCombinatorialManifold 2 T.piece.complex) {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1)
+    (hB : B.complex.space = T.piece.complex.space ×ˢ Icc (-1 : ℝ) 1)
+    (hopen : IsOpenEmbedding
+      (fun z : T.piece.complex.space × Ioo (-ε) ε => B.map (z.1, z.2)))
+    (hcenter : ∀ x : T.piece.complex.space, B.map (x, 0) = T.piece.map x)
+    (hzero : ∀ (x : T.piece.complex.space) (t : ℝ), t ∈ Icc (-1 : ℝ) 1 →
+      (B.map (x, t) ∈ S ↔ t = 0)) {y : X} (hy : y ∈ S) :
+    ∃ (e : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin 3)))
+      (ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ),
+      e ∈ (plGroupoid 3).maximalAtlas X ∧ ℓ ≠ 0 ∧ y ∈ e.source ∧
+      ∀ z ∈ e.source, z ∈ S ↔ ℓ (e z) = 0 := by
+  classical
+  let _ : Finite T.piece.complex.faces := T.piece.finite_faces.to_subtype
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) T.piece.complex.space :=
+    combinatorialChartedSpace T.piece.complex hT
+  obtain ⟨u, hu, huy⟩ := T.piece.bijOn.surjOn hy
+  let x : T.piece.complex.space := ⟨u, hu⟩
+  let a : OpenPartialHomeomorph T.piece.complex.space (EuclideanSpace ℝ (Fin 2)) :=
+    chartAt (EuclideanSpace ℝ (Fin 2)) x
+  have hxa : x ∈ a.source := mem_chart_source _ x
+  have hpa : IsPiecewiseAffineOn
+      (fun z : EuclideanSpace ℝ (Fin 2) => (a.symm z : EuclideanSpace ℝ (Fin T.ambientDim)))
+      a.target := by
+    obtain ⟨v, hv, ha⟩ := mem_combinatorialChartedSpace_atlas T.piece.complex hT
+      (chart_mem_atlas (EuclideanSpace ℝ (Fin 2)) x)
+    change IsPiecewiseAffineOn
+      (fun z => ((chartAt (EuclideanSpace ℝ (Fin 2)) x).symm z :
+        EuclideanSpace ℝ (Fin T.ambientDim))) _
+    rw [ha]
+    exact isPiecewiseAffineOn_vertexChart_symm T.piece.complex hv (hT.isPLSphere_link hv)
+  let L : (EuclideanSpace ℝ (Fin 2) × ℝ) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3) :=
+    LinearEquiv.ofFinrankEq _ _ (by simp)
+  exact exists_boundary_chart_of_product_chart T B hε hε1 hB hopen hcenter hzero
+    x a hxa hpa L huy
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 

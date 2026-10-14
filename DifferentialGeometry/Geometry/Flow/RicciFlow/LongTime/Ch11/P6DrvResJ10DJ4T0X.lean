@@ -66,17 +66,18 @@ theorem hns_T0K_not_le_T0X {T₀ c σ L R : ℕ → ℝ} (hc : ∀ n, 0 < c n) (
     ∀ᶠ n in Filter.atTop,
       σ n - (1 / 100 : ℝ) ^ 2 < max 1 (max (T₀ n) (c n * (σ n - L n / R n)) / c n) := by
   filter_upwards [hL.eventually_gt_atTop 5000] with n hn
-  have hRn := hR n
-  have hcn := hc n
-  have h2 : L n ^ 2 ≤ 1 / 2 * R n := (div_le_iff₀ hRn).1 (hLR n)
+  have hLpos : 0 < L n := lt_trans (by norm_num : (0 : ℝ) < 5000) hn
+  have hsq : (5000 : ℝ) * L n < L n ^ 2 := by
+    simpa only [pow_two] using mul_lt_mul_of_pos_right hn hLpos
+  have h2 : L n ^ 2 ≤ 1 / 2 * R n := (div_le_iff₀ (hR n)).1 (hLR n)
   have h3 : L n / R n < (1 / 100 : ℝ) ^ 2 := by
-    rw [div_lt_iff₀ hRn]
-    nlinarith [mul_pos (by linarith : (0:ℝ) < L n) (by linarith : (0:ℝ) < L n - 5000)]
+    apply (div_lt_iff₀ (hR n)).2
+    have hbound := hsq.trans_le h2
+    linarith only [hbound]
   have h4 : σ n - L n / R n ≤ max (T₀ n) (c n * (σ n - L n / R n)) / c n := by
-    rw [le_div_iff₀ hcn, mul_comm]
+    rw [le_div_iff₀ (hc n), mul_comm]
     exact le_max_right _ _
-  have := le_max_right (1 : ℝ) (max (T₀ n) (c n * (σ n - L n / R n)) / c n)
-  linarith
+  exact (sub_lt_sub_left h3 (σ n)).trans_le (h4.trans (le_max_right _ _))
 
 /-- **`DrvResE_DJ2_JP` 的尾平移孪生（`_T0X`，逐字缩写 def，非合同 Prop）**：`DrvResE_DJ2_JP` 逐字，改动：
 (i) 参数 `a₀`（引擎级，DRV-HI 同元组）与合取 `∀ n, a₀K n = a₀ / c n`；(ii) J10 槽 `J10ResE2_DJ` 换成

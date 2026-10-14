@@ -2464,6 +2464,18 @@ private lemma palatiniXd_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianMetri
     show (Equiv.swap (0 : Fin 4) 1) 2 = 2 from by decide,
     show (Equiv.swap (0 : Fin 4) 1) 3 = 3 from by decide]
 
+private lemma palatiniCovDerivTerm_sub_add_sub_scalar (a b c d : ℝ) :
+    (a - b) + (c - d) = (a + c) - (b + d) := by
+  ring
+
+private lemma palatiniCovDerivTerm_mul_sub_swap_scalar (a b c : ℝ) :
+    a * (b - c) = b * a - c * a := by
+  ring
+
+private lemma palatiniCovDerivTerm_neg_sub_scalar (a b : ℝ) :
+    -a - -b = -(a - b) := by
+  ring
+
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem palatiniCovDerivTermDiff_eq_pairTrace
     (g₀ g_bg g₁ : SmoothRiemannianMetric I M) :
@@ -2573,7 +2585,7 @@ private theorem palatiniCovDerivTermDiff_eq_pairTrace
       Matrix.cons_val_two, Matrix.tail_cons, Matrix.cons_val_three,
       ContinuousLinearEquiv.symm_apply_apply]
     rw [map_sub, sub_apply, map_sub, sub_apply]
-    ring
+    exact palatiniCovDerivTerm_sub_add_sub_scalar _ _ _ _
   rw [show (∑ b : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E),
       Tensor0SSpace.toModel D
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x (smoothOrthoFrame (I := I) g₁ x a x),
@@ -2633,8 +2645,9 @@ private theorem palatiniCovDerivTermDiff_eq_pairTrace
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun b _ => ?_
     rw [hXval a b]
-    ring
-  linear_combination hS
+    exact palatiniCovDerivTerm_mul_sub_swap_scalar _ _ _
+  rw [hS]
+  exact palatiniCovDerivTerm_neg_sub_scalar _ _
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma palatiniRiemannianFiberNormSq_neg (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
@@ -3124,6 +3137,25 @@ private theorem palatiniQuadLow_movingTerm_gridWindow (g₀ g_bg : SmoothRiemann
     (operatorFieldApplicationGdiag_nonneg (E := E) l)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]
 
+private lemma palatiniCovDerivTerm_neg_one_normSq
+    (g : SmoothRiemannianMetric I M) (r s j : ℕ)
+    (A : SmoothCcTensor g r s) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
+        ((iteratedCovGrad (I := I) g r s j ((-1 : ℝ) • A)).toSection x) =
+      riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
+        ((iteratedCovGrad (I := I) g r s j A).toSection x) := by
+  rw [iteratedCovGrad_smul_real]
+  have hsec : (((-1 : ℝ) • iteratedCovGrad (I := I) g r s j A).toSection x) =
+      (-1 : ℝ) • (iteratedCovGrad (I := I) g r s j A).toSection x := by
+    rw [SmoothCcTensor.toSection_smul]
+    rfl
+  rw [hsec, neg_one_smul]
+  exact palatiniRiemannianFiberNormSq_neg (I := I) (M := M) g r (s + j) x _
+
+private lemma palatiniCovDerivTerm_fourfold_scalar {z c w : ℝ}
+    (h : z ≤ c * w) : 2 * z + 2 * z ≤ (4 * c) * w := by
+  linarith
+
 private lemma palatini_seven_term_binary_bound
     {z s1 s2 s3 s4 s5 a b c d e f g A B C D E F G W : ℝ}
     (h1 : z ≤ 2 * s1 + 2 * g) (h2 : s1 ≤ 2 * s2 + 2 * f)
@@ -3189,17 +3221,9 @@ private theorem palatiniLow0_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     rw [deTurckLieConnectionDifferenceDerivativeCovKernelDiffLoweredCc, hA_def, hB_def, hC_def, hD_def, hE_def, hF_def, hG_def]
   have hA' : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
       ((iteratedCovGrad (I := I) g₀ 0 4 l A).toSection x) ≤ cF l * W := by
-    rw [hA_def, iteratedCovGrad_smul_real]
-    rw [show (((-1 : ℝ) • iteratedCovGrad (I := I) g₀ 0 4 l
-        (palatiniFixLoweredCc (I := I) (M := M) g₀ g_bg g₀)).toSection x) =
-        (-1 : ℝ) • ((iteratedCovGrad (I := I) g₀ 0 4 l
-          (palatiniFixLoweredCc (I := I) (M := M) g₀ g_bg g₀)).toSection x) from by
-      rw [SmoothCcTensor.toSection_smul]
-      rfl]
-    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-    norm_num
+    rw [hA_def, palatiniCovDerivTerm_neg_one_normSq]
     exact (hcF l x).trans (by
-      simpa using mul_le_mul_of_nonneg_left hW1 (hcF_nn l))
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left hW1 (hcF_nn l))
   have hddc : ∀ (σ : Equiv.Perm (Fin 4)) (Q : SmoothCcTensor g₀ 0 4),
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
         ((iteratedCovGrad (I := I) g₀ 0 4 l
@@ -3386,7 +3410,91 @@ private theorem palatiniXd_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 4) 1) (deTurckTermCoeffDiffHalfCc (I := I) (M := M) g₀ g₁ g_bg) l x
   rw [hswap]
-  linarith [hhalf]
+  exact palatiniCovDerivTerm_fourfold_scalar hhalf
+
+private lemma palatiniCovDerivTerm_slotTower_le
+    (g : SmoothRiemannianMetric I M) (X : SmoothCcTensor g 0 4) (l : ℕ) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g 2 (6 + l) x
+        ((iteratedCovGrad (I := I) g 2 6 l
+          (rsDomDomCongrSection (I := I) (M := M) g 2 6 termPairTraceSlotPerm6
+            (slotExtendIter (I := I) (M := M) g 0 4 2 X))).toSection x) ≤
+      (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) *
+        riemannianFiberNormSq (I := I) (M := M) g 0 (4 + l) x
+          ((iteratedCovGrad (I := I) g 0 4 l X).toSection x)) := by
+  have hperm := riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
+    (I := I) (M := M) g 2 6 termPairTraceSlotPerm6
+    (slotExtendIter (I := I) (M := M) g 0 4 2 X)
+    (rsDomDomCongrSection (I := I) (M := M) g 2 6 termPairTraceSlotPerm6
+      (slotExtendIter (I := I) (M := M) g 0 4 2 X))
+    (fun y d => by
+      rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) l x
+  rw [hperm]
+  exact (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g 1 5
+    (slotExtendIter (I := I) (M := M) g 0 4 1 X) l x).trans
+    (mul_le_mul_of_nonneg_left
+      (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g 0 4 X l x)
+      (Nat.cast_nonneg _))
+
+private lemma palatiniCovDerivTerm_scalarGrid_le
+    (b p q CP CX : ℕ → ℝ)
+    (hb : ∀ l, 0 ≤ b l) (hq : ∀ l, 0 ≤ q l)
+    (hCP : ∀ l, 0 ≤ CP l) (hCX : ∀ l, 0 ≤ CX l)
+    (hp_bound : ∀ l, p l ≤ CP l * Combinatorics.antidiagonalTupleGridWindow b (l + 1))
+    (hq_bound : ∀ l, q l ≤ CX l * Combinatorics.antidiagonalTupleGridWindow b (l + 2))
+    (i : ℕ) :
+    (∑ i' ∈ Finset.range (i + 1), p i' * ∑ l ∈ Finset.range (i + 1 - i'), q l) ≤
+      (∑ i' ∈ Finset.range (i + 1), CP i' * ∑ l ∈ Finset.range (i + 1 - i'),
+        CX l * Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1)) *
+          Combinatorics.antidiagonalTupleGridWindow b (i + 2) := by
+  classical
+  have hcell : ∀ i' ∈ Finset.range (i + 1),
+      p i' * (∑ l ∈ Finset.range (i + 1 - i'), q l) ≤
+        (CP i' * ∑ l ∈ Finset.range (i + 1 - i'),
+          CX l * Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1)) *
+            Combinatorics.antidiagonalTupleGridWindow b (i + 2) := by
+    intro i' hi'
+    rw [Finset.mem_range] at hi'
+    calc
+      p i' * (∑ l ∈ Finset.range (i + 1 - i'), q l) =
+          ∑ l ∈ Finset.range (i + 1 - i'), p i' * q l := by
+            rw [Finset.mul_sum]
+      _ ≤ ∑ l ∈ Finset.range (i + 1 - i'),
+          (CP i' * (CX l * Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1))) *
+            Combinatorics.antidiagonalTupleGridWindow b (i + 2) := by
+        refine Finset.sum_le_sum fun l hl => ?_
+        rw [Finset.mem_range] at hl
+        have hpair := Combinatorics.antidiagonalTupleGridWindow_mul_le b hb i' (l + 1)
+        have hmono : Combinatorics.antidiagonalTupleGridWindow b (i' + (l + 1) + 1) ≤
+            Combinatorics.antidiagonalTupleGridWindow b (i + 2) :=
+          Combinatorics.antidiagonalTupleGridWindow_mono b hb (by omega)
+        calc
+          p i' * q l ≤
+              (CP i' * Combinatorics.antidiagonalTupleGridWindow b (i' + 1)) *
+                (CX l * Combinatorics.antidiagonalTupleGridWindow b (l + 2)) :=
+            mul_le_mul (hp_bound i') (hq_bound l) (hq l)
+              (mul_nonneg (hCP i')
+                (Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i' + 1)))
+          _ = (CP i' * CX l) *
+              (Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
+                Combinatorics.antidiagonalTupleGridWindow b (l + 1 + 1)) :=
+            mul_mul_mul_comm _ _ _ _
+          _ ≤ (CP i' * CX l) *
+              (Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1) *
+                Combinatorics.antidiagonalTupleGridWindow b (i + 2)) :=
+            mul_le_mul_of_nonneg_left
+              (hpair.trans (mul_le_mul_of_nonneg_left hmono
+                (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg _ _)))
+              (mul_nonneg (hCP i') (hCX l))
+          _ = (CP i' * (CX l *
+              Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1))) *
+                Combinatorics.antidiagonalTupleGridWindow b (i + 2) := by
+            simp only [mul_assoc]
+      _ = (CP i' * ∑ l ∈ Finset.range (i + 1 - i'),
+          CX l * Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1)) *
+            Combinatorics.antidiagonalTupleGridWindow b (i + 2) := by
+        rw [Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum hcell
 
 theorem palatiniCovDerivTermDiff_pointwise_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -3425,192 +3533,53 @@ theorem palatiniCovDerivTermDiff_pointwise_gridWindow (g₀ g_bg : SmoothRiemann
     fun l' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _
   set W : ℝ := Combinatorics.antidiagonalTupleGridWindow b (i + 2) with hW_def
   have hW_nn : (0 : ℝ) ≤ W := Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i + 2)
-  have hWtower : ∀ l, l ≤ i →
+  let X : SmoothCcTensor g₀ 0 4 := deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg
+  let T : SmoothCcTensor g₀ 2 6 :=
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)
+  let A : SmoothCcTensor g₀ 6 2 := cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁
+  have hWtower : ∀ l,
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
-        ((iteratedCovGrad (I := I) g₀ 2 6 l
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))).toSection x) ≤
+        ((iteratedCovGrad (I := I) g₀ 2 6 l T).toSection x) ≤
       (fr * (fr * CX l)) * Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by
-    intro l hl
-    have hperm : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
-        ((iteratedCovGrad (I := I) g₀ 2 6 l
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))).toSection x) =
-        riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
-          ((iteratedCovGrad (I := I) g₀ 2 6 l
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))).toSection x) :=
-      riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 2 6
-        termPairTraceSlotPerm6
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))
-        (fun y d => by
-          rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) l x
-    rw [hperm]
-    have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
-        ((iteratedCovGrad (I := I) g₀ 2 6 l
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))).toSection x) ≤
-        fr * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (5 + l) x
-          ((iteratedCovGrad (I := I) g₀ 1 5 l
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 1
-              (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))).toSection x) :=
-      riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 5
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 1
-          (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)) l x
-    have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (5 + l) x
-        ((iteratedCovGrad (I := I) g₀ 1 5 l
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 1
-            (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))).toSection x) ≤
-        fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
-          ((iteratedCovGrad (I := I) g₀ 0 4 l
-            (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)).toSection x) :=
-      riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 4
-        (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg) l x
-    have h3 := hCX g₁ P htie hδ_le hδ0 hbound l x
-    calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
-          ((iteratedCovGrad (I := I) g₀ 2 6 l
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))).toSection x)
-        ≤ fr * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (5 + l) x
-            ((iteratedCovGrad (I := I) g₀ 1 5 l
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 1
-                (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))).toSection x) := h1
-      _ ≤ fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
-            ((iteratedCovGrad (I := I) g₀ 0 4 l
-              (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)).toSection x)) :=
-          mul_le_mul_of_nonneg_left h2 hfr_nn
-      _ ≤ fr * (fr * (CX l * Combinatorics.antidiagonalTupleGridWindow b (l + 2))) := by
-          refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h3 hfr_nn) hfr_nn
+    intro l
+    calc
+      riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
+          ((iteratedCovGrad (I := I) g₀ 2 6 l T).toSection x) ≤
+          fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
+            ((iteratedCovGrad (I := I) g₀ 0 4 l X).toSection x)) :=
+        palatiniCovDerivTerm_slotTower_le (I := I) (M := M) g₀ X l x
+      _ ≤ fr * (fr * (CX l * Combinatorics.antidiagonalTupleGridWindow b (l + 2))) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left (hCX g₁ P htie hδ_le hδ0 hbound l x) hfr_nn) hfr_nn
       _ = (fr * (fr * CX l)) * Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by
-          ring
+        simp only [mul_assoc]
   have hlift : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g_bg -
           deTurckLieConnectionDifferenceDerivCoeffField (I := I) (M := M) g₀ g₁ g₀)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
         ((iteratedCovGrad (I := I) g₀ 2 2 i
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))))).toSection x) := by
+          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 A T)).toSection x) := by
     rw [palatiniCovDerivTermDiff_eq_pairTrace (I := I) (M := M) g₀ g_bg g₁]
-    rw [iteratedCovGrad_smul_real]
-    rw [show (((-1 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))))).toSection x) =
-        (-1 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 i
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))))).toSection x) from by
-      rw [SmoothCcTensor.toSection_smul]
-      rfl]
-    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-    norm_num
+    exact palatiniCovDerivTerm_neg_one_normSq (I := I) (M := M) g₀ 2 2 i
+      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 A T) x
   rw [hlift]
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
-    (I := I) (M := M) g₀ i 2 6 2
-    (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)
-    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg))) x) ?_
-  have hcell : ∀ i' ∈ Finset.range (i + 1),
-      riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + i') x
-          ((iteratedCovGrad (I := I) g₀ 6 2 i'
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)).toSection x) *
-        ∑ l ∈ Finset.range (i + 1 - i'),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
-            ((iteratedCovGrad (I := I) g₀ 2 6 l
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))).toSection x) ≤
-      (CP i' * ∑ l ∈ Finset.range (i + 1 - i'),
-        (fr * (fr * CX l)) *
-          Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1)) * W := by
-    intro i' hi'
-    rw [Finset.mem_range] at hi'
-    have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + i') x
-        ((iteratedCovGrad (I := I) g₀ 6 2 i'
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g₁)).toSection x) ≤
-        CP i' * Combinatorics.antidiagonalTupleGridWindow b (i' + 1) :=
-      hCP g₁ P htie hδ_le hδ0 hbound i' x
-    have hA2 : (∑ l ∈ Finset.range (i + 1 - i'),
-        riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
-          ((iteratedCovGrad (I := I) g₀ 2 6 l
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))).toSection x)) ≤
-        ∑ l ∈ Finset.range (i + 1 - i'),
-          (fr * (fr * CX l)) * Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by
-      refine Finset.sum_le_sum fun l hl => ?_
-      rw [Finset.mem_range] at hl
-      exact hWtower l (by omega)
-    have hsum_nn : (0 : ℝ) ≤ ∑ l ∈ Finset.range (i + 1 - i'),
-        riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
-          ((iteratedCovGrad (I := I) g₀ 2 6 l
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (deTurckTermCoeffDiffCc (I := I) (M := M) g₀ g₁ g_bg)))).toSection x) :=
-      Finset.sum_nonneg fun l _ =>
-        riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + l) x _
-    have hA1_rhs_nn : (0 : ℝ) ≤ CP i' *
-        Combinatorics.antidiagonalTupleGridWindow b (i' + 1) :=
-      mul_nonneg (hCP_nn i')
-        (Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i' + 1))
-    refine le_trans (mul_le_mul hA1 hA2 hsum_nn hA1_rhs_nn) ?_
-    rw [Finset.mul_sum]
-    rw [show (CP i' * ∑ l ∈ Finset.range (i + 1 - i'),
-        (fr * (fr * CX l)) *
-          Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1)) * W =
-        ∑ l ∈ Finset.range (i + 1 - i'),
-          (CP i' * ((fr * (fr * CX l)) *
-            Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1))) * W from by
-      rw [Finset.mul_sum, Finset.sum_mul]]
-    refine Finset.sum_le_sum fun l hl => ?_
-    rw [Finset.mem_range] at hl
-    have hpair : Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
-        Combinatorics.antidiagonalTupleGridWindow b (l + 1 + 1) ≤
-        Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1) *
-          Combinatorics.antidiagonalTupleGridWindow b (i' + (l + 1) + 1) :=
-      Combinatorics.antidiagonalTupleGridWindow_mul_le b hb i' (l + 1)
-    have hmono : Combinatorics.antidiagonalTupleGridWindow b (i' + (l + 1) + 1) ≤ W := by
-      rw [hW_def]
-      exact Combinatorics.antidiagonalTupleGridWindow_mono b hb (by omega)
-    calc CP i' * Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
-          ((fr * (fr * CX l)) * Combinatorics.antidiagonalTupleGridWindow b (l + 2))
-        = (CP i' * (fr * (fr * CX l))) *
-            (Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
-              Combinatorics.antidiagonalTupleGridWindow b (l + 1 + 1)) := by
-          rw [show l + 2 = l + 1 + 1 from rfl]
-          ring
-      _ ≤ (CP i' * (fr * (fr * CX l))) *
-            (Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1) *
-              Combinatorics.antidiagonalTupleGridWindow b (i' + (l + 1) + 1)) := by
-          refine mul_le_mul_of_nonneg_left hpair ?_
-          exact mul_nonneg (hCP_nn i')
-            (mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCX_nn l)))
-      _ ≤ (CP i' * (fr * (fr * CX l))) *
-            (Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1) * W) := by
-          refine mul_le_mul_of_nonneg_left ?_
-            (mul_nonneg (hCP_nn i')
-              (mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCX_nn l))))
-          exact mul_le_mul_of_nonneg_left hmono
-            (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg _ _)
-      _ = (CP i' * ((fr * (fr * CX l)) *
-            Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1))) * W := by
-          ring
-  refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
+      (I := I) (M := M) g₀ i 2 6 2 A T x) ?_
+  have hgrid := palatiniCovDerivTerm_scalarGrid_le b
+    (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + l) x
+      ((iteratedCovGrad (I := I) g₀ 6 2 l A).toSection x))
+    (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
+      ((iteratedCovGrad (I := I) g₀ 2 6 l T).toSection x))
+    CP (fun l => fr * (fr * CX l)) hb
+    (fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + l) x _)
+    hCP_nn (fun l => mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCX_nn l)))
+    (fun l => hCP g₁ P htie hδ_le hδ0 hbound l x) hWtower i
+  refine le_trans (mul_le_mul_of_nonneg_left hgrid
     (operatorFieldApplicationGdiag_nonneg (E := E) i)) ?_
-  rw [← Finset.sum_mul, ← mul_assoc]
+  rw [← mul_assoc]
 
 theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_perOrder_l2_tameEnvelope
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)

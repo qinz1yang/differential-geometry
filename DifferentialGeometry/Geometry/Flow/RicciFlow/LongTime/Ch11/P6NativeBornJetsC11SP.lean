@@ -121,8 +121,8 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
   have hZD : 2 * (StandardCap.transitionEnd + 10) < params.modelRadius := by
     rw [hmR]
     unfold capWindowRadius_C11E at hrad
-    linarith
-  have hDpos : 0 < params.modelRadius := by linarith
+    linarith only [hrad, hTE]
+  have hDpos : 0 < params.modelRadius := by linarith only [hZD, hTE]
   have hacc' : params.modelAccuracy ≤ 1 / 2 := by rw [hmA]; exact hacc
   have hcan : ∀ n e b, ((records n e).static b).hasCanonicalWindow := fun n e b =>
     (hlink n e b).hasCanonicalWindow
@@ -133,7 +133,7 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
   have hδmin : 0 < δmin := (Finset.lt_inf'_iff hne).mpr fun j _ => hδj j
   have hδle : ∀ j, j ≤ k → δmin ≤ δj j := fun j hj =>
     Finset.inf'_le δj (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))
-  have hrc : 0 < params.recenterConstant := by linarith [params.recenterConstant_ge_four]
+  have hrc : 0 < params.recenterConstant := by linarith only [params.recenterConstant_ge_four]
   obtain ⟨T₀, hT₀⟩ := Filter.eventually_atTop.mp
     (hdel.eventually (Iio_mem_nhds (div_pos hδmin hrc)))
   let θ1 : ℝ := θ / 2
@@ -142,7 +142,7 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
   have hL0 : 1 ≤ L0 := Real.one_le_exp (mul_nonneg (mul_nonneg (sq_nonneg _) hK.le) hθ1.le)
   obtain ⟨ρ0, hρ0, hρ0R, hfitρ⟩ := smallPatch_radius_fit_C11SP hRR hL0 hc hZD
   let R0 : ℝ := ρ0 / (2 * L0)
-  have hR0 : 0 < R0 := div_pos hρ0 (by linarith)
+  have hR0 : 0 < R0 := div_pos hρ0 (mul_pos two_pos (zero_lt_one.trans_le hL0))
   let A : ℕ → ℝ := fun j => Cj j ^ 2 * c ^ (j + 2)
   have hA : ∀ j, 1 ≤ j → j ≤ k → 0 ≤ A j := fun j _ _ =>
     mul_nonneg (sq_nonneg _) (pow_nonneg hc.le _)
@@ -168,7 +168,7 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     have hsum : R / Real.sqrt Q + ρ ≤ Rwide / Real.sqrt Q := by
       change R / Real.sqrt Q + ρ0 / Real.sqrt Q ≤ Rwide / Real.sqrt Q
       rw [← add_div]
-      exact div_le_div_of_nonneg_right (by linarith) hsQ.le
+      exact div_le_div_of_nonneg_right (by linarith only [hρ0R, hRR]) hsQ.le
     have hne' : riemannianEDistOf gt y w ≠ ⊤ := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hwphys
     calc riemannianEDistOf gt y x ≤ riemannianEDistOf gt y w + riemannianEDistOf gt w x :=
           riemannianEDistOf_triangle gt y w x
@@ -179,22 +179,23 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       _ ≤ ENNReal.ofReal (Rwide / Real.sqrt Q) := ENNReal.ofReal_le_ofReal hsum
   have hθQ : θ / Q ≤ (t : ℝ) := by
     have h0 : (0 : ℝ) ≤ a := a.2.1
-    linarith
+    linarith only [ha, h0]
   have hθ1Q : θ1 / Q = θ / Q / 2 := by
     change θ / 2 / Q = θ / Q / 2
     ring
   have hθQpos : 0 < θ / Q := div_pos hθ hQ
   let a' : Icc (0 : ℝ) H.horizon :=
-    ⟨(t : ℝ) - θ1 / Q, by linarith, by linarith [t.2.2, div_pos hθ1 hQ]⟩
+    ⟨(t : ℝ) - θ1 / Q, by linarith only [hθQ, hθ1Q, hθQpos],
+      (sub_le_self _ (div_pos hθ1 hQ).le).trans t.2.2⟩
   have haa' : a ≤ a' := by
     change (a : ℝ) ≤ (t : ℝ) - θ1 / Q
-    linarith
+    linarith only [ha, hθ1Q, hθQpos]
   have ha't : a' ≤ t := by
     change (t : ℝ) - θ1 / Q ≤ t
-    linarith [div_pos hθ1 hQ]
+    exact sub_le_self _ (div_pos hθ1 hQ).le
   have hlt' : (a' : ℝ) < t := by
     change (t : ℝ) - θ1 / Q < t
-    linarith [div_pos hθ1 hQ]
+    exact sub_lt_self _ (div_pos hθ1 hQ)
   have hdepth' : (t : ℝ) - (a' : ℝ) = θ1 / Q := by
     change (t : ℝ) - ((t : ℝ) - θ1 / Q) = θ1 / Q
     ring
@@ -256,17 +257,17 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
     · refine Or.inr ⟨v, hvt, ?_, Bx, hBx⟩
       change (v : ℝ) ≤ (t : ℝ) - θ1 / Q
       have h1 : (v : ℝ) ≤ us := hvu
-      linarith
+      linarith only [h1, hdeepc]
   rw [not_le] at hdeepc
   have hus_late : T₀ ≤ (us : ℝ) := by
-    linarith [le_max_left T₀ 1]
+    linarith only [hT, hdeepc, hθQ, hθ1Q, le_max_left T₀ 1]
   have hcapδ : ∀ j, j ≤ k → ((records n es).static bs).delta ≤ δj j := by
     intro j hj
     have hδt : params.delta (H.time es.succ) < δmin / params.recenterConstant :=
       hT₀ _ (by rw [hes1]; exact hus_late)
     have hmul : params.recenterConstant * params.delta (H.time es.succ) ≤ δmin := by
       have h := (lt_div_iff₀ hrc).mp hδt
-      nlinarith
+      simpa only [mul_comm] using h.le
     calc ((records n es).static bs).delta
         = params.recenterConstant * (records n es).delta bs.1.1 :=
           (records n es).recenter_delta bs
@@ -287,8 +288,10 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
           rw [mul_pow, add_comm 2 j]
           ring
   have hddnn : 0 ≤ L0 * (2 * ρ0 / Real.sqrt Q) :=
-    mul_nonneg (by linarith) (div_nonneg (by linarith) hsQ.le)
-  have hsM : ((records n es).static bs).neck.scale ≤ 4 * (c * Q / 4) := by linarith
+    mul_nonneg (zero_le_one.trans hL0) (div_nonneg (mul_nonneg zero_le_two hρ0.le) hsQ.le)
+  have hsM : ((records n es).static bs).neck.scale ≤ 4 * (c * Q / 4) := by
+    calc ((records n es).static bs).neck.scale ≤ c * Q := hscs
+      _ = 4 * (c * Q / 4) := by ring
   rcases lt_or_eq_of_le (show (us : ℝ) ≤ t from hust) with hlt | heq
   · -- 窄情形：公共 flow + Q 一致 reset Shi
     obtain ⟨U, hU, f, hf, hpt, Sf, hSf, hmetric, hRm, hterm⟩ :=
@@ -321,7 +324,7 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       (s := (us : ℝ)) (t := (t : ℝ)) ⟨le_rfl, hust⟩ ⟨hust, le_rfl⟩ xU pU).2
     have hQt : Q * ((t : ℝ) - us) ≤ θ1 := by
       have h := (lt_div_iff₀ hQ).mp hdeepc
-      linarith [mul_comm Q ((t : ℝ) - us)]
+      simpa only [mul_comm] using h.le
     have hexp : Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt ((K * Q) ^ 2) *
         |(us : ℝ) - t|) ≤ L0 := by
       change _ ≤ Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * K * θ1)
@@ -348,9 +351,9 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
             refine mul_le_mul' (ENNReal.ofReal_le_ofReal hexp) ?_
             rw [riemannianEDistOf_comm]
             exact hdt.le
-        _ = ENNReal.ofReal (L0 * ρ) := (ENNReal.ofReal_mul (by linarith)).symm
+        _ = ENNReal.ofReal (L0 * ρ) := (ENNReal.ofReal_mul (zero_le_one.trans hL0)).symm
     have hdd : L0 * ρ + R0 / Real.sqrt Q ≤ L0 * (2 * ρ0 / Real.sqrt Q) := by
-      have hR0le : R0 ≤ ρ0 := div_le_self hρ0.le (by linarith)
+      have hR0le : R0 ≤ ρ0 := div_le_self hρ0.le (by linarith only [hL0])
       have h1 : R0 / Real.sqrt Q ≤ L0 * (ρ0 / Real.sqrt Q) :=
         calc R0 / Real.sqrt Q ≤ ρ0 / Real.sqrt Q := div_le_div_of_nonneg_right hR0le hsQ.le
           _ ≤ L0 * (ρ0 / Real.sqrt Q) :=
@@ -359,7 +362,7 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
           L0 * (ρ0 / Real.sqrt Q) + L0 * (ρ0 / Real.sqrt Q) := by ring
       rw [h2]
       change L0 * (ρ0 / Real.sqrt Q) + R0 / Real.sqrt Q ≤ _
-      linarith
+      exact add_le_add le_rfl h1
     have hinit : ∀ j, 1 ≤ j → j ≤ k → ∀ x : U,
         riemannianEDistOf (Sf.base.metric us) pU x ≤ ENNReal.ofReal (R0 / Real.sqrt Q) →
         curvDerivNormSq j (H.stageMetric (H.activeStage us) us)
@@ -373,7 +376,7 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
               riemannianEDistOf_triangle _ _ _ _
           _ ≤ ENNReal.ofReal (L0 * ρ) + ENNReal.ofReal (R0 / Real.sqrt Q) := add_le_add hdus hx
           _ = ENNReal.ofReal (L0 * ρ + R0 / Real.sqrt Q) :=
-              (ENNReal.ofReal_add (mul_nonneg (by linarith) hρ.le)
+              (ENNReal.ofReal_add (mul_nonneg (zero_le_one.trans hL0) hρ.le)
                 (div_nonneg hR0.le hsQ.le)).symm
       have hpull : riemannianEDistOf (H.stageMetric (H.activeStage us) us) (f ja xU) (f ja x) ≤
           riemannianEDistOf (Sf.base.metric us) xU x := by
@@ -408,12 +411,12 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       refine hUmem x ?_
       change riemannianEDistOf gt w x < ENNReal.ofReal ρ
       have hx' : riemannianEDistOf gt w x ≤ ENNReal.ofReal (ρ / 2) := hx
-      exact hx'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (by linarith))
+      exact hx'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (by linarith only [hρ]))
     have hfit : ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
         Real.sqrt (K ^ 2 * Q ^ 2) * |(us : ℝ) - t|)) * ENNReal.ofReal (R0 / Real.sqrt Q) ≤
         (Rbig : ℝ≥0∞) := by
       rw [← mul_pow]
-      have hL0ne : L0 ≠ 0 := ne_of_gt (by linarith)
+      have hL0ne : L0 ≠ 0 := ne_of_gt (zero_lt_one.trans_le hL0)
       have heqR : L0 * (R0 / Real.sqrt Q) = ρ / 2 := by
         change L0 * (ρ0 / (2 * L0) / Real.sqrt Q) = ρ0 / Real.sqrt Q / 2
         field_simp
@@ -421,50 +424,17 @@ theorem hBorn_linked_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
             Real.sqrt ((K * Q) ^ 2) * |(us : ℝ) - t|)) * ENNReal.ofReal (R0 / Real.sqrt Q)
           ≤ ENNReal.ofReal L0 * ENNReal.ofReal (R0 / Real.sqrt Q) :=
             mul_le_mul' (ENNReal.ofReal_le_ofReal hexp) le_rfl
-        _ = ENNReal.ofReal (L0 * (R0 / Real.sqrt Q)) := (ENNReal.ofReal_mul (by linarith)).symm
+        _ = ENNReal.ofReal (L0 * (R0 / Real.sqrt Q)) := (ENNReal.ofReal_mul (zero_le_one.trans hL0)).symm
         _ = ENNReal.ofReal (ρ / 2) := by rw [heqR]
     have hfinal := hShi H hust Q hQ hlt hQt hpos U f hf Sf hSf hmetric hRm' hterm pU Rbig
       hballR hfit hinit k le_rfl
     exact hfinal.trans ((le_max_left _ _).trans (le_max_right _ _))
-  · -- born 于 t：G1 capture + G63 直接给 t 时刻 jets
+  · -- A birth at t contradicts the assumed positive stage age.
     have hEq : us = t := Subtype.ext heq
-    subst us
-    have htt : H.time (H.activeStage t) = t := hes2 ▸ hes1
-    have hPx : Bs.point (H.activeStage t) le_rfl (H.activeStage_mono hust) = xs := Bs.endpoint_eq
-    have hnear : riemannianEDistOf ((F.tower.history n).toHistory.stageMetric
-        (H.activeStage t) ((F.tower.history n).toHistory.time (H.activeStage t)))
-        (Bs.point (H.activeStage t) le_rfl (H.activeStage_mono hust)) w ≤
-        ENNReal.ofReal (L0 * (2 * ρ0 / Real.sqrt Q)) := by
-      change riemannianEDistOf (H.stageMetric (H.activeStage t) (H.time (H.activeStage t)))
-        _ _ ≤ _
-      rw [htt, hPx, riemannianEDistOf_comm]
-      refine hxs.le.trans (ENNReal.ofReal_le_ofReal ?_)
-      change ρ0 / Real.sqrt Q ≤ L0 * (2 * ρ0 / Real.sqrt Q)
-      calc ρ0 / Real.sqrt Q ≤ 2 * ρ0 / Real.sqrt Q :=
-            div_le_div_of_nonneg_right (by linarith) hsQ.le
-        _ ≤ L0 * (2 * ρ0 / Real.sqrt Q) :=
-            le_mul_of_one_le_left (div_nonneg (by linarith) hsQ.le) hL0
-    obtain ⟨x', hx'D, hx'eq⟩ := bornPoint_window_capture_C11SP (F.tower.history n) (records n)
-      (hcan n) hacc' es (H.activeStage t) hes2 bs hsM le_rfl zs hzs _ w hheqs hnear
-      hddnn (hfitρ Q hQ)
-    have hj := stage_jets_of_output_window_C11SP (F.tower.history n) (records n) es
-      (H.activeStage t) hes2 bs k x'
-      (hjets k ((records n es).static bs) (hlink n es bs) (hcapδ k le_rfl) x' hx'D) w hx'eq
-    change curvDerivNormSq k (H.stageMetric (H.activeStage t) (H.time (H.activeStage t))) w ≤ _
-      at hj
-    rw [htt] at hj
-    have hsq : curvDerivNormSq k (scaleMetric Q hQ gt) w ≤ A k := by
-      rw [curvDerivNormSq_scaleMetric]
-      have hQk : Q⁻¹ ^ (k + 2) * (A k * Q ^ (2 + k)) = A k := by
-        rw [add_comm 2 k, mul_left_comm, ← mul_pow, inv_mul_cancel₀ hQ.ne', one_pow, mul_one]
-      calc Q⁻¹ ^ (k + 2) * curvDerivNormSq k gt w ≤ Q⁻¹ ^ (k + 2) * (A k * Q ^ (2 + k)) :=
-            mul_le_mul_of_nonneg_left (hj.trans (hscale_pow k))
-              (pow_nonneg (inv_pos.mpr hQ).le _)
-        _ = A k := hQk
-    have hnorm : curvDerivNorm k (scaleMetric Q hQ gt) w ≤ Jcap := by
-      unfold curvDerivNorm
-      exact Real.sqrt_le_sqrt hsq
-    exact hnorm.trans ((le_max_right _ _).trans (le_max_right _ _))
+    have htt : H.time (H.activeStage t) = t := by
+      rw [← hEq, ← hes2]
+      exact hes1
+    exact (ne_of_lt hpos htt).elim
 
 /-- consumer：hBorn′ 的类型检查（G4 NJSlot v3 暂缓，见 state O2）。 -/
 example (P : OrientedThreeStage.{u}) (g : P.Metric) : True := by

@@ -210,11 +210,16 @@ theorem exists_uniform_complete_cap_reference_core_restarts
   intro g hlower hjets north
   have hcomplete : RiemannianMetricComplete g :=
     RiemannianMetricComplete.of_lower DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_complete hell hlower
-  choose Z hZ hz hcomp hg hp hm using fun j : ℕ =>
+  choose Z hZ hflowProps using fun j : ℕ =>
     hflow (compactDoubleTruncationMetric north (compactCapApproximationRadius (j + 2))
       (compactCapApproximationRadius_large (j + 2)) g)
       (hcurv g hlower hjets north (compactCapApproximationRadius (j + 2))
         (compactCapApproximationRadius_large (j + 2)) (compactCapCoreApproximationRadius_large j))
+  have hz := fun j => (hflowProps j).1
+  have hcomp := fun j => (hflowProps j).2.1
+  have hg := fun j => (hflowProps j).2.2.1
+  have hp := fun j => (hflowProps j).2.2.2.1
+  have hm := fun j => (hflowProps j).2.2.2.2
   have henrichZ (j : ℕ) := henrich (Z j) (hZ j) (hg j) (hp j)
     (fun k t ht x => hm j k k 0 (by omega) t ht x)
   have heZ := fun j => (henrichZ j).1

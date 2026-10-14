@@ -483,6 +483,255 @@ private noncomputable def rawTensorConnLapLinearFormulaRHS
         (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')
         ((toEuclidean (E := E)) ((extChartAt I α) b)))
 
+private lemma linearFormula_sum_two_one_comm
+    {A B C : Type*} [Fintype A] [Fintype B] [Fintype C]
+    (f : A → B → C → ℝ) :
+    (∑ a, ∑ b, ∑ c, f a b c) = ∑ c, ∑ a, ∑ b, f a b c := by
+  calc
+    _ = ∑ a, ∑ c, ∑ b, f a b c :=
+      Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
+    _ = _ := Finset.sum_comm
+
+private lemma linearFormula_sum_two_two_comm
+    {A B C D : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype D]
+    (f : A → B → C → D → ℝ) :
+    (∑ a, ∑ b, ∑ c, ∑ d, f a b c d) = ∑ c, ∑ d, ∑ a, ∑ b, f a b c d := by
+  calc
+    _ = ∑ a, ∑ c, ∑ b, ∑ d, f a b c d :=
+      Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
+    _ = ∑ c, ∑ a, ∑ b, ∑ d, f a b c d := Finset.sum_comm
+    _ = ∑ c, ∑ a, ∑ d, ∑ b, f a b c d :=
+      Finset.sum_congr rfl (fun c _ =>
+        Finset.sum_congr rfl (fun a _ => Finset.sum_comm))
+    _ = _ := Finset.sum_congr rfl (fun c _ => Finset.sum_comm)
+
+private lemma linearFormula_sum_three_two_comm
+    {A B C D F : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype D] [Fintype F]
+    (f : A → B → C → D → F → ℝ) :
+    (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b c d e) =
+      ∑ d, ∑ e, ∑ a, ∑ b, ∑ c, f a b c d e := by
+  calc
+    _ = ∑ a, ∑ b, ∑ d, ∑ e, ∑ c, f a b c d e :=
+      Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+        (linearFormula_sum_two_one_comm (fun d e c => f a b c d e)).symm))
+    _ = _ := linearFormula_sum_two_two_comm (fun a b d e => ∑ c, f a b c d e)
+
+private lemma linearFormula_reassemble (a b c d e f h : ℝ) :
+    (a + b + c) + (d + e) - (f + h) = a + (b + d - f) + (c + e - h) := by
+  ring
+
+private lemma linearFormula_algebra
+    {X Y Z : Type*} [Fintype X] [Fintype Y] [Fintype Z]
+    [DecidableEq X] [DecidableEq Y]
+    (Idx : X) (Jdx : Y)
+    (P : X → Y → Z → ℝ) (R : X → Y → ℝ)
+    (PP IG : Z → Z → ℝ)
+    (GC : Z → Z → X → Y → Z → ℝ) (GC0 : Z → Z → X → Y → ℝ)
+    (CF : Z → Z → ℝ) (DCF : Z → Z → Z → ℝ) (LC : Z → X → Y → ℝ)
+    (Γ1 : X → Y → Z → ℝ) (Γ0 : X → Y → ℝ) :
+    (∑ k, ∑ l,
+      IG k l * (PP k l + (∑ I', ∑ J', ∑ m, GC k l I' J' m * P I' J' m) +
+        (∑ I', ∑ J', GC0 k l I' J' * R I' J'))) +
+    (∑ i, ∑ l, ∑ k, CF i l * DCF i k l *
+      (P Idx Jdx k + ∑ I', ∑ J', LC k I' J' * R I' J')) -
+    ((∑ I', ∑ J', ∑ m, Γ1 I' J' m * P I' J' m) +
+      (∑ I', ∑ J', Γ0 I' J' * R I' J')) =
+    (∑ k, ∑ l, IG k l * PP k l) +
+    (∑ I', ∑ J', ∑ m,
+      ((∑ k, ∑ l, IG k l * GC k l I' J' m) +
+        (if I' = Idx ∧ J' = Jdx then ∑ i, ∑ l, CF i l * DCF i m l else 0) -
+        Γ1 I' J' m) * P I' J' m) +
+    (∑ I', ∑ J',
+      ((∑ k, ∑ l, IG k l * GC0 k l I' J') +
+        (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') - Γ0 I' J') * R I' J') := by
+  classical
+  have hC1_RHS :
+      (∑ I' : X,
+        ∑ J' : Y,
+        ∑ m,
+          ((∑ k, ∑ l, IG k l * GC k l I' J' m) +
+            (if I' = Idx ∧ J' = Jdx then ∑ i, ∑ l, CF i l * DCF i m l else 0) -
+            Γ1 I' J' m) *
+            P I' J' m) =
+      (∑ I' : X,
+        ∑ J' : Y,
+        ∑ m,
+          (∑ k, ∑ l, IG k l * GC k l I' J' m) * P I' J' m) +
+      (∑ I' : X,
+        ∑ J' : Y,
+        ∑ m,
+          (if I' = Idx ∧ J' = Jdx then
+            ∑ i, ∑ l, CF i l * DCF i m l
+           else 0) * P I' J' m) -
+      (∑ I' : X,
+        ∑ J' : Y,
+        ∑ m, Γ1 I' J' m * P I' J' m) := by
+    have hStep1 :
+        (∑ I' : X,
+          ∑ J' : Y,
+          ∑ m,
+            ((∑ k, ∑ l, IG k l * GC k l I' J' m) +
+            (if I' = Idx ∧ J' = Jdx then ∑ i, ∑ l, CF i l * DCF i m l else 0) -
+            Γ1 I' J' m) *
+              P I' J' m) =
+        ∑ I' : X,
+          ∑ J' : Y,
+          ∑ m,
+            ((∑ k, ∑ l, IG k l * GC k l I' J' m) * P I' J' m +
+            (if I' = Idx ∧ J' = Jdx then
+              ∑ i, ∑ l, CF i l * DCF i m l
+             else 0) * P I' J' m -
+            Γ1 I' J' m * P I' J' m) := by
+      refine Finset.sum_congr rfl (fun I' _ => ?_)
+      refine Finset.sum_congr rfl (fun J' _ => ?_)
+      refine Finset.sum_congr rfl (fun m _ => ?_)
+      rw [sub_mul, add_mul]
+    rw [hStep1]
+    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  have hC0_RHS :
+      (∑ I' : X,
+        ∑ J' : Y,
+          ((∑ k, ∑ l, IG k l * GC0 k l I' J') +
+            (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') - Γ0 I' J') * R I' J') =
+      (∑ I' : X,
+        ∑ J' : Y,
+          (∑ k, ∑ l, IG k l * GC0 k l I' J') * R I' J') +
+      (∑ I' : X,
+        ∑ J' : Y,
+          (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') * R I' J') -
+      (∑ I' : X,
+        ∑ J' : Y, Γ0 I' J' * R I' J') := by
+    have hStep1 :
+        (∑ I' : X,
+          ∑ J' : Y,
+            ((∑ k, ∑ l, IG k l * GC0 k l I' J') +
+            (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') - Γ0 I' J') * R I' J') =
+        ∑ I' : X,
+          ∑ J' : Y,
+            ((∑ k, ∑ l, IG k l * GC0 k l I' J') * R I' J' +
+            (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') * R I' J' -
+            Γ0 I' J' * R I' J') := by
+      refine Finset.sum_congr rfl (fun I' _ => ?_)
+      refine Finset.sum_congr rfl (fun J' _ => ?_)
+      rw [sub_mul, add_mul]
+    rw [hStep1]
+    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+  rw [hC1_RHS, hC0_RHS]
+  have hSwap_GC :
+      (∑ k, ∑ l,
+          IG k l *
+            ∑ I' : X,
+              ∑ J' : Y,
+              ∑ m, GC k l I' J' m * P I' J' m) =
+        ∑ I' : X,
+          ∑ J' : Y,
+          ∑ m, (∑ k, ∑ l, IG k l * GC k l I' J' m) * P I' J' m := by
+    simp_rw [Finset.mul_sum, Finset.sum_mul, ← mul_assoc]
+    calc
+      _ = ∑ I', ∑ J', ∑ k, ∑ l, ∑ m, IG k l * GC k l I' J' m * P I' J' m :=
+        linearFormula_sum_two_two_comm
+          (fun k l I' J' => ∑ m, IG k l * GC k l I' J' m * P I' J' m)
+      _ = _ := Finset.sum_congr rfl (fun I' _ => Finset.sum_congr rfl (fun J' _ =>
+        linearFormula_sum_two_one_comm (fun k l m => IG k l * GC k l I' J' m * P I' J' m)))
+  have hSwap_GC0 :
+      (∑ k, ∑ l,
+          IG k l *
+            ∑ I' : X,
+              ∑ J' : Y,
+                GC0 k l I' J' * R I' J') =
+        ∑ I' : X,
+          ∑ J' : Y,
+            (∑ k, ∑ l, IG k l * GC0 k l I' J') * R I' J' := by
+    simp_rw [Finset.mul_sum, Finset.sum_mul, ← mul_assoc]
+    exact linearFormula_sum_two_two_comm (fun k l I' J' => IG k l * GC0 k l I' J' * R I' J')
+  have hLeib_split :
+      (∑ i, ∑ l, ∑ k,
+          CF i l * DCF i k l *
+            (P Idx Jdx k +
+              ∑ I' : X,
+                ∑ J' : Y,
+                  LC k I' J' * R I' J')) =
+      (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * P Idx Jdx k) +
+      (∑ i, ∑ l, ∑ k, CF i l * DCF i k l *
+          ∑ I' : X,
+            ∑ J' : Y,
+              LC k I' J' * R I' J') := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun l _ => ?_)
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    rw [mul_add]
+  rw [hLeib_split]
+  have hLeib_partial_collapse :
+      (∑ I' : X,
+        ∑ J' : Y,
+        ∑ m,
+          (if I' = Idx ∧ J' = Jdx then
+            ∑ i, ∑ l, CF i l * DCF i m l
+           else 0) * P I' J' m) =
+        ∑ m, (∑ i, ∑ l, CF i l * DCF i m l) * P Idx Jdx m := by
+    rw [Finset.sum_eq_single Idx]
+    · rw [Finset.sum_eq_single Jdx]
+      · refine Finset.sum_congr rfl (fun m _ => ?_)
+        simp [and_self]
+      · intro J' _ hJne
+        refine Finset.sum_eq_zero (fun m _ => ?_)
+        simp [hJne]
+      · intro hJ; exact absurd (Finset.mem_univ _) hJ
+    · intro I' _ hIne
+      refine Finset.sum_eq_zero (fun J' _ => ?_)
+      refine Finset.sum_eq_zero (fun m _ => ?_)
+      simp [hIne]
+    · intro hI; exact absurd (Finset.mem_univ _) hI
+  have hLeib_partial_factor :
+      (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * P Idx Jdx k) =
+      ∑ k, (∑ i, ∑ l, CF i l * DCF i k l) * P Idx Jdx k := by
+    have hcomm1 :
+        (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * P Idx Jdx k) =
+        ∑ i, ∑ k, ∑ l, CF i l * DCF i k l * P Idx Jdx k := by
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Finset.sum_comm]
+    rw [hcomm1]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [Finset.sum_mul]
+  have hLeib_zeroth_match :
+      (∑ i, ∑ l, ∑ k, CF i l * DCF i k l *
+          ∑ I' : X,
+            ∑ J' : Y,
+              LC k I' J' * R I' J') =
+      ∑ I' : X,
+        ∑ J' : Y,
+          (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') * R I' J' := by
+    simp_rw [Finset.mul_sum, Finset.sum_mul, ← mul_assoc]
+    exact linearFormula_sum_three_two_comm
+      (fun i l k I' J' => CF i l * DCF i k l * LC k I' J' * R I' J')
+  have hPrincipal_distrib :
+      (∑ k, ∑ l,
+          IG k l * (PP k l + (∑ I', ∑ J', ∑ m, GC k l I' J' m * P I' J' m)
+                          + (∑ I', ∑ J', GC0 k l I' J' * R I' J'))) =
+      (∑ k, ∑ l, IG k l * PP k l) +
+      (∑ k, ∑ l, IG k l *
+          (∑ I' : X,
+            ∑ J' : Y, ∑ m,
+              GC k l I' J' m * P I' J' m)) +
+      (∑ k, ∑ l, IG k l *
+          (∑ I' : X,
+            ∑ J' : Y, GC0 k l I' J' * R I' J')) := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun l _ => ?_)
+    rw [mul_add, mul_add]
+  rw [hPrincipal_distrib]
+  rw [hSwap_GC, hSwap_GC0]
+  rw [hLeib_partial_collapse, hLeib_partial_factor.symm, hLeib_zeroth_match]
+  exact linearFormula_reassemble _ _ _ _ _ _ _
+
 private theorem rawTensorConnLap_chartα_raw_eq_T₀_linear_formula_pointwise
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -650,399 +899,7 @@ private theorem rawTensorConnLap_chartα_raw_eq_T₀_linear_formula_pointwise
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [hPair k]
   rw [hLeibniz_pair']
-  have hC2_RHS :
-      (∑ k, ∑ l,
-          C_2_principal (I := I) (M := M) g α k l y * PP k l) =
-        ∑ k, ∑ l, IG k l * PP k l := by
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    rfl
-  have hC1_RHS :
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-        ∑ m,
-          C_1_firstDeriv (I := I) (M := M) g r s α Idx Jdx I' J' m y *
-            P I' J' m) =
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-        ∑ m,
-          (∑ k, ∑ l, IG k l * GC k l I' J' m) * P I' J' m) +
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-        ∑ m,
-          (if I' = Idx ∧ J' = Jdx then
-            ∑ i, ∑ l, CF i l * DCF i m l
-           else 0) * P I' J' m) -
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-        ∑ m, Γ1 I' J' m * P I' J' m) := by
-    have hStep1 :
-        (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          ∑ m,
-            C_1_firstDeriv (I := I) (M := M) g r s α Idx Jdx I' J' m y *
-              P I' J' m) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          ∑ m,
-            ((∑ k, ∑ l, IG k l * GC k l I' J' m) * P I' J' m +
-            (if I' = Idx ∧ J' = Jdx then
-              ∑ i, ∑ l, CF i l * DCF i m l
-             else 0) * P I' J' m -
-            Γ1 I' J' m * P I' J' m) := by
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      refine Finset.sum_congr rfl (fun J' _ => ?_)
-      refine Finset.sum_congr rfl (fun m _ => ?_)
-      unfold C_1_firstDeriv
-      ring
-    rw [hStep1]
-    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  have hC0_RHS :
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          C_0_zeroth (I := I) (M := M) g r s α Idx Jdx I' J' y * R I' J') =
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          (∑ k, ∑ l, IG k l * GC0 k l I' J') * R I' J') +
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') * R I' J') -
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E), Γ0 I' J' * R I' J') := by
-    have hStep1 :
-        (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            C_0_zeroth (I := I) (M := M) g r s α Idx Jdx I' J' y * R I' J') =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ((∑ k, ∑ l, IG k l * GC0 k l I' J') * R I' J' +
-            (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') * R I' J' -
-            Γ0 I' J' * R I' J') := by
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      refine Finset.sum_congr rfl (fun J' _ => ?_)
-      unfold C_0_zeroth
-      ring
-    rw [hStep1]
-    simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  rw [hC2_RHS, hC1_RHS, hC0_RHS]
-  have hSwap_GC :
-      (∑ k, ∑ l,
-          IG k l *
-            ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-              ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              ∑ m, GC k l I' J' m * P I' J' m) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          ∑ m, (∑ k, ∑ l, IG k l * GC k l I' J' m) * P I' J' m := by
-    have hDist :
-        (∑ k, ∑ l,
-            IG k l *
-              ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-                ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                ∑ m, GC k l I' J' m * P I' J' m) =
-        ∑ k, ∑ l, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E), ∑ m,
-            IG k l * (GC k l I' J' m * P I' J' m) := by
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      refine Finset.sum_congr rfl (fun l _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun J' _ => ?_)
-      rw [Finset.mul_sum]
-    rw [hDist]
-    rw [show
-        (∑ k, ∑ l, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E), ∑ m,
-            IG k l * (GC k l I' J' m * P I' J' m)) =
-        ∑ k, ∑ l, IG k l *
-          ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              ∑ m, GC k l I' J' m * P I' J' m from by
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      refine Finset.sum_congr rfl (fun l _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun J' _ => ?_)
-      rw [Finset.mul_sum]]
-    have h1 :
-        (∑ k, ∑ l, IG k l *
-            ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-              ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                ∑ m, GC k l I' J' m * P I' J' m) =
-        ∑ k, ∑ l, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ m, IG k l * (GC k l I' J' m * P I' J' m) := by
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      refine Finset.sum_congr rfl (fun l _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun J' _ => ?_)
-      rw [Finset.mul_sum]
-    rw [h1]
-    rw [show
-        (∑ k, ∑ l, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ m, IG k l * (GC k l I' J' m * P I' J' m)) =
-        ∑ k, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ l, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ m, IG k l * (GC k l I' J' m * P I' J' m) from by
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [Finset.sum_comm]]
-    rw [Finset.sum_comm]
-    rw [show
-        (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ k, ∑ l, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ m, IG k l * (GC k l I' J' m * P I' J' m)) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ k, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ l, ∑ m, IG k l * (GC k l I' J' m * P I' J' m) from by
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [Finset.sum_comm]]
-    rw [show
-        (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ k, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ l, ∑ m, IG k l * (GC k l I' J' m * P I' J' m)) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ k, ∑ l, ∑ m, IG k l * (GC k l I' J' m * P I' J' m) from by
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      rw [Finset.sum_comm]]
-    refine Finset.sum_congr rfl (fun I' _ => ?_)
-    refine Finset.sum_congr rfl (fun J' _ => ?_)
-    have ha :
-        (∑ k, ∑ l, ∑ m, IG k l * (GC k l I' J' m * P I' J' m)) =
-        ∑ k, ∑ m, ∑ l, IG k l * (GC k l I' J' m * P I' J' m) := by
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [Finset.sum_comm]
-    rw [ha]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun m _ => ?_)
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    ring
-  have hSwap_GC0 :
-      (∑ k, ∑ l,
-          IG k l *
-            ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-              ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                GC0 k l I' J' * R I' J') =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            (∑ k, ∑ l, IG k l * GC0 k l I' J') * R I' J' := by
-    have hDist :
-        (∑ k, ∑ l,
-            IG k l *
-              ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-                ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                  GC0 k l I' J' * R I' J') =
-        ∑ k, ∑ l, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            IG k l * (GC0 k l I' J' * R I' J') := by
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      refine Finset.sum_congr rfl (fun l _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      rw [Finset.mul_sum]
-    rw [hDist]
-    rw [show
-        (∑ k, ∑ l, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            IG k l * (GC0 k l I' J' * R I' J')) =
-        ∑ k, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ l, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            IG k l * (GC0 k l I' J' * R I' J') from by
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [Finset.sum_comm]]
-    rw [Finset.sum_comm]
-    rw [show
-        (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ k, ∑ l, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            IG k l * (GC0 k l I' J' * R I' J')) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ k, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ l, IG k l * (GC0 k l I' J' * R I' J') from by
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [Finset.sum_comm]]
-    rw [show
-        (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ k, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ l, IG k l * (GC0 k l I' J' * R I' J')) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ k, ∑ l, IG k l * (GC0 k l I' J' * R I' J') from by
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      rw [Finset.sum_comm]]
-    refine Finset.sum_congr rfl (fun I' _ => ?_)
-    refine Finset.sum_congr rfl (fun J' _ => ?_)
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    ring
-  have hLeib_split :
-      (∑ i, ∑ l, ∑ k,
-          CF i l * DCF i k l *
-            (P Idx Jdx k +
-              ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-                ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                  LC k I' J' * R I' J')) =
-      (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * P Idx Jdx k) +
-      (∑ i, ∑ l, ∑ k, CF i l * DCF i k l *
-          ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              LC k I' J' * R I' J') := by
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    ring
-  rw [hLeib_split]
-  have hLeib_partial_collapse :
-      (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-        ∑ m,
-          (if I' = Idx ∧ J' = Jdx then
-            ∑ i, ∑ l, CF i l * DCF i m l
-           else 0) * P I' J' m) =
-        ∑ m, (∑ i, ∑ l, CF i l * DCF i m l) * P Idx Jdx m := by
-    rw [Finset.sum_eq_single Idx]
-    · rw [Finset.sum_eq_single Jdx]
-      · refine Finset.sum_congr rfl (fun m _ => ?_)
-        simp [and_self]
-      · intro J' _ hJne
-        refine Finset.sum_eq_zero (fun m _ => ?_)
-        simp [hJne]
-      · intro hJ; exact absurd (Finset.mem_univ _) hJ
-    · intro I' _ hIne
-      refine Finset.sum_eq_zero (fun J' _ => ?_)
-      refine Finset.sum_eq_zero (fun m _ => ?_)
-      simp [hIne]
-    · intro hI; exact absurd (Finset.mem_univ _) hI
-  have hLeib_partial_factor :
-      (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * P Idx Jdx k) =
-      ∑ k, (∑ i, ∑ l, CF i l * DCF i k l) * P Idx Jdx k := by
-    have hcomm1 :
-        (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * P Idx Jdx k) =
-        ∑ i, ∑ k, ∑ l, CF i l * DCF i k l * P Idx Jdx k := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.sum_comm]
-    rw [hcomm1]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [Finset.sum_mul]
-  have hLeib_zeroth_match :
-      (∑ i, ∑ l, ∑ k, CF i l * DCF i k l *
-          ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              LC k I' J' * R I' J') =
-      ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-        ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') * R I' J' := by
-    have hL :
-        (∑ i, ∑ l, ∑ k, CF i l * DCF i k l *
-            ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-              ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                LC k I' J' * R I' J') =
-        ∑ i, ∑ l, ∑ k, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            CF i l * DCF i k l * LC k I' J' * R I' J' := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      refine Finset.sum_congr rfl (fun l _ => ?_)
-      refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl (fun J' _ => ?_)
-      ring
-    rw [hL]
-    have hR :
-        (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            (∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J') * R I' J') =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ i, ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J' * R I' J' := by
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      refine Finset.sum_congr rfl (fun J' _ => ?_)
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl (fun l _ => ?_)
-      rw [Finset.sum_mul]
-    rw [hR]
-    have hS1 :
-        (∑ i, ∑ l, ∑ k, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            CF i l * DCF i k l * LC k I' J' * R I' J') =
-        ∑ i, ∑ l, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ k, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            CF i l * DCF i k l * LC k I' J' * R I' J' := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      refine Finset.sum_congr rfl (fun l _ => ?_)
-      rw [Finset.sum_comm]
-    rw [hS1]
-    have hS2 :
-        (∑ i, ∑ l, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ k, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            CF i l * DCF i k l * LC k I' J' * R I' J') =
-        ∑ i, ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ l, ∑ k, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            CF i l * DCF i k l * LC k I' J' * R I' J' := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.sum_comm]
-    rw [hS2]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun I' _ => ?_)
-    have hT1 :
-        (∑ i, ∑ l, ∑ k, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          CF i l * DCF i k l * LC k I' J' * R I' J') =
-        ∑ i, ∑ l, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          ∑ k, CF i l * DCF i k l * LC k I' J' * R I' J' := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      refine Finset.sum_congr rfl (fun l _ => ?_)
-      rw [Finset.sum_comm]
-    rw [hT1]
-    have hT2 :
-        (∑ i, ∑ l, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          ∑ k, CF i l * DCF i k l * LC k I' J' * R I' J') =
-        ∑ i, ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-          ∑ l, ∑ k, CF i l * DCF i k l * LC k I' J' * R I' J' := by
-      refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Finset.sum_comm]
-    rw [hT2]
-    rw [Finset.sum_comm]
-  have hPrincipal_distrib :
-      (∑ k, ∑ l,
-          IG k l * (PP k l + (∑ I', ∑ J', ∑ m, GC k l I' J' m * P I' J' m)
-                          + (∑ I', ∑ J', GC0 k l I' J' * R I' J'))) =
-      (∑ k, ∑ l, IG k l * PP k l) +
-      (∑ k, ∑ l, IG k l *
-          (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E), ∑ m,
-              GC k l I' J' m * P I' J' m)) +
-      (∑ k, ∑ l, IG k l *
-          (∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E), GC0 k l I' J' * R I' J')) := by
-    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl (fun l _ => ?_)
-    ring
-  rw [hPrincipal_distrib]
-  rw [hSwap_GC, hSwap_GC0]
-  rw [hLeib_partial_collapse, hLeib_partial_factor.symm, hLeib_zeroth_match]
-  ring
+  exact linearFormula_algebra Idx Jdx P R PP IG GC GC0 CF DCF LC Γ1 Γ0
 
 theorem rawTensorConnLap_chartα_raw_eq_T₀_linear_formula
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)

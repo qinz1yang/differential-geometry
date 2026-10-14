@@ -288,7 +288,10 @@ theorem terminalScalarLowerBound_of_incomingSlab
     (hinit : ∀ y : P.Carrier, -3 / (2 * (a + c)) ≤ metricScalarAt (G.flow.base.metric a) y) :
     ∀ x : G.terminalRegularOpen, -3 / (2 * (s + c)) ≤ metricScalarAt L.metric x := by
   intro x
-  have hspos : 0 < s + c := by linarith
+  have hspos : 0 < s + c := by linarith only [hab, ha, hc]
+  have le_two_cases : ∀ k : ℕ, k ≤ 2 → k = 0 ∨ k = 1 ∨ k = 2 := by
+    intro k hk
+    omega
   refine le_of_forall_pos_le_add (fun ε hε => ?_)
   have hSigma : SigmaCompactSpace G.terminalRegularOpen :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -301,14 +304,14 @@ theorem terminalScalarLowerBound_of_incomingSlab
     (K := ({x} : Set G.terminalRegularOpen)) isCompact_singleton (1 / 2) B (by norm_num)
   set ε₁ : ℝ := min (1 / 8) (ε / (6 * C + 6)) with hε₁
   have hε₁a : (0 : ℝ) < 1 / 8 := by norm_num
-  have hε₁b : (0 : ℝ) < ε / (6 * C + 6) := div_pos hε (by linarith)
+  have hε₁b : (0 : ℝ) < ε / (6 * C + 6) := div_pos hε (by linarith only [hCpos])
   have hε₁pos : 0 < ε₁ := by
     rw [hε₁]
     exact lt_min hε₁a hε₁b
   have hε₁le : ε₁ ≤ 1 / 8 := by rw [hε₁]; exact min_le_left _ _
   have hε₁small : C * 3 * ε₁ ≤ ε / 2 := by
     have hle : ε₁ ≤ ε / (6 * C + 6) := by rw [hε₁]; exact min_le_right _ _
-    have hden : (0 : ℝ) < 6 * C + 6 := by linarith
+    have hden : (0 : ℝ) < 6 * C + 6 := by linarith only [hCpos]
     have hmul : ε₁ * (6 * C + 6) ≤ ε := (le_div_iff₀ hden).mp hle
     nlinarith only [hmul, hε₁pos.le, hCpos.le]
   obtain ⟨d0, hd0, hcv0⟩ := L.converges {x} isCompact_singleton 0 ε₁ hε₁pos
@@ -325,14 +328,14 @@ theorem terminalScalarLowerBound_of_incomingSlab
   set δ : ℝ := min ((s - d) / 2) (ε * (s + c) * c / 3) with hδ
   have hδpos : 0 < δ := by
     rw [hδ]
-    exact lt_min (by linarith [hdIco.2] : (0 : ℝ) < (s - d) / 2)
+    exact lt_min (by linarith only [hdIco.2] : (0 : ℝ) < (s - d) / 2)
       (div_pos (mul_pos (mul_pos hε hspos) hc) (by norm_num) :
         (0 : ℝ) < ε * (s + c) * c / 3)
   set t : ℝ := (s + max d (s - δ)) / 2 with ht
-  have hm_lt : max d (s - δ) < s := max_lt hdIco.2 (by linarith)
+  have hm_lt : max d (s - δ) < s := max_lt hdIco.2 (by linarith only [hδpos])
   have hm_ge : d ≤ max d (s - δ) := le_max_left _ _
-  have ht_gt : d < t := by rw [ht]; linarith [hm_ge, hdIco.2]
-  have ht_lt : t < s := by rw [ht]; linarith [hm_lt]
+  have ht_gt : d < t := by rw [ht]; linarith only [hm_ge, hdIco.2]
+  have ht_lt : t < s := by rw [ht]; linarith only [hm_lt]
   have htIco : t ∈ Set.Ico a s := ⟨hdIco.1.trans ht_gt.le, ht_lt⟩
   have htIoo0 : t ∈ Set.Ioo d0 s := ⟨hd0le.trans_lt ht_gt, ht_lt⟩
   have htIoo1 : t ∈ Set.Ioo d1 s := ⟨hd1le.trans_lt ht_gt, ht_lt⟩
@@ -340,22 +343,22 @@ theorem terminalScalarLowerBound_of_incomingSlab
   have hst : s - t ≤ δ / 2 := by
     have h1 : s - δ ≤ max d (s - δ) := le_max_right _ _
     rw [ht]
-    linarith
+    linarith only [h1]
   have h3st : 3 * (s - t) ≤ ε * (s + c) * (t + c) := by
     have hδle : δ ≤ ε * (s + c) * c / 3 := by rw [hδ]; exact min_le_right _ _
-    have htc : c ≤ t + c := by linarith [htIco.1, ha]
-    have h1 : 3 * (s - t) ≤ 3 * (δ / 2) := by linarith
+    have htc : c ≤ t + c := by linarith only [htIco.1, ha]
+    have h1 : 3 * (s - t) ≤ 3 * (δ / 2) := by linarith only [hst]
     have h2 : 3 * (δ / 2) ≤ ε * (s + c) * (t + c) := by
       have h2a : 3 * (δ / 2) ≤ ε * (s + c) * c / 2 := by nlinarith only [hδle]
       have hfac : 0 ≤ ε * (s + c) := mul_nonneg hε.le hspos.le
-      have hc2 : c / 2 ≤ t + c := by linarith [htc, hc]
+      have hc2 : c / 2 ≤ t + c := by linarith only [htc, hc]
       have h2b : ε * (s + c) * c / 2 ≤ ε * (s + c) * (t + c) := by
         have hm := mul_le_mul_of_nonneg_left hc2 hfac
         nlinarith only [hm]
       linarith only [h2a, h2b]
     exact h1.trans h2
   have htsl : 3 / (2 * (t + c)) - 3 / (2 * (s + c)) ≤ ε / 2 := by
-    have htcpos : 0 < t + c := by linarith [htIco.1, ha]
+    have htcpos : 0 < t + c := by linarith only [htIco.1, ha, hc]
     have hden2 : (0 : ℝ) < 2 * (t + c) * (s + c) :=
       mul_pos (mul_pos (by norm_num) htcpos) hspos
     have hgoal : 3 * (s - t) / (2 * (t + c) * (s + c)) ≤ ε / 2 := by
@@ -363,7 +366,7 @@ theorem terminalScalarLowerBound_of_incomingSlab
       nlinarith only [h3st]
     have heq : 3 / (2 * (t + c)) - 3 / (2 * (s + c))
         = 3 * (s - t) / (2 * (t + c) * (s + c)) := by
-      field_simp
+      field_simp [htcpos.ne', hspos.ne']
       ring
     rw [heq]
     exact hgoal
@@ -371,9 +374,17 @@ theorem terminalScalarLowerBound_of_incomingSlab
   have e2 : -3 / (2 * (t + c)) = -(3 / (2 * (t + c))) := by ring
   have hLt : -(3 / (2 * (s + c))) - ε / 2 ≤ -(3 / (2 * (t + c))) := by
     linarith only [htsl]
+  let g := (G.flow.base.metric t).restrictOpen G.terminalRegularOpen
+  have hn0 : metricDerivNorm 0 g L.metric L.metric x ≤ ε₁ :=
+    (hcv0 t htIoo0 x (Set.mem_singleton x)).le
+  have hn1 : metricDerivNorm 1 g L.metric L.metric x ≤ ε₁ :=
+    (hcv1 t htIoo1 x (Set.mem_singleton x)).le
+  have hn2 : metricDerivNorm 2 g L.metric L.metric x ≤ ε₁ :=
+    (hcv2 t htIoo2 x (Set.mem_singleton x)).le
+  have hε₁one : ε₁ ≤ 1 := hε₁le.trans (by norm_num)
   have hlowu : ∀ y ∈ ({x} : Set G.terminalRegularOpen), ∀ ξ : TangentSpace ThreeModel y,
       (1 / 2) * L.metric.inner y ξ ξ
-        ≤ ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).inner y ξ ξ := by
+        ≤ g.inner y ξ ξ := by
     intro y hy ξ
     rw [Set.mem_singleton_iff] at hy
     subst y
@@ -381,95 +392,87 @@ theorem terminalScalarLowerBound_of_incomingSlab
       have h1 : Module.finrank ℝ (TangentSpace ThreeModel x) = Module.finrank ℝ ThreeSpace := rfl
       rw [h1, finrank_euclideanSpace_fin]
       simp
-    have h0 : metricDerivNorm 0 ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
-        L.metric L.metric x ≤ ε₁ := (hcv0 t htIoo0 x (Set.mem_singleton x)).le
+    have h0 : metricDerivNorm 0 g
+        L.metric L.metric x ≤ ε₁ := hn0
     have hq := metricQuadFormDiff_le_metricDerivNorm (I := ThreeModel)
-      (gk := (G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+      (gk := g)
       (gInf := L.metric) (gRef := L.metric) x ξ
     have hnonneg : 0 ≤ L.metric.inner x ξ ξ :=
       DifferentialGeometry.metric_inner_self_nonneg L.metric x ξ
-    have hkey : |((G.flow.base.metric t).restrictOpen G.terminalRegularOpen).inner x ξ ξ
+    have hkey : |g.inner x ξ ξ
         - L.metric.inner x ξ ξ| ≤ (1 / 2) * L.metric.inner x ξ ξ := by
       refine hq.trans ?_
       rw [hfin]
       nlinarith only [h0, hnonneg, hε₁le]
-    linarith [(abs_le.mp hkey).1]
+    linarith only [(abs_le.mp hkey).1]
   have hlowu' : ∀ y ∈ ({x} : Set G.terminalRegularOpen), ∀ ξ : TangentSpace ThreeModel y,
       (1 / 2) * L.metric.inner y ξ ξ ≤ L.metric.inner y ξ ξ := by
     intro y hy ξ
     have h := DifferentialGeometry.metric_inner_self_nonneg L.metric y ξ
-    linarith
+    linarith only [h]
   have hBnn : 0 ≤ metricCovDerivNorm 0 L.metric L.metric x := Real.sqrt_nonneg _
   have hz0 : metricCovDerivNorm 1 L.metric L.metric x = 0 := by
-    simpa using covNorm_self_succ (I := ThreeModel) L.metric 0 x
+    exact covNorm_self_succ (I := ThreeModel) L.metric 0 x
   have hz1 : metricCovDerivNorm 2 L.metric L.metric x = 0 := by
-    simpa using covNorm_self_succ (I := ThreeModel) L.metric 1 x
+    exact covNorm_self_succ (I := ThreeModel) L.metric 1 x
   have hcovu : ∀ y ∈ ({x} : Set G.terminalRegularOpen), ∀ k ≤ 2,
-      metricCovDerivNorm k ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+      metricCovDerivNorm k g
         L.metric y ≤ B := by
     intro y hy k hk
     rw [Set.mem_singleton_iff] at hy
     subst y
     have htri := covNorm_le_add (I := ThreeModel) k
-      ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x
-    have hk3 : k = 0 ∨ k = 1 ∨ k = 2 := by omega
+      g L.metric L.metric x
+    have hk3 : k = 0 ∨ k = 1 ∨ k = 2 := le_two_cases k hk
     rcases hk3 with rfl | rfl | rfl
-    · have h10 : metricDerivNorm 0 ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+    · have h10 : metricDerivNorm 0 g
           L.metric L.metric x ≤ 1 :=
-        (hcv0 t htIoo0 x (Set.mem_singleton x)).le.trans (by linarith)
+        hn0.trans hε₁one
       rw [hB]
-      linarith only [htri, h10, hBnn]
-    · have h11 : metricDerivNorm 1 ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+      exact htri.trans (add_le_add le_rfl h10)
+    · have h11 : metricDerivNorm 1 g
           L.metric L.metric x ≤ 1 :=
-        (hcv1 t htIoo1 x (Set.mem_singleton x)).le.trans (by linarith)
+        hn1.trans hε₁one
+      rw [hz0, zero_add] at htri
       rw [hB]
-      linarith only [htri, hz0, h11, hBnn]
-    · have h12 : metricDerivNorm 2 ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+      exact htri.trans (h11.trans (le_add_of_nonneg_left hBnn))
+    · have h12 : metricDerivNorm 2 g
           L.metric L.metric x ≤ 1 :=
-        (hcv2 t htIoo2 x (Set.mem_singleton x)).le.trans (by linarith)
+        hn2.trans hε₁one
+      rw [hz1, zero_add] at htri
       rw [hB]
-      linarith only [htri, hz1, h12, hBnn]
+      exact htri.trans (h12.trans (le_add_of_nonneg_left hBnn))
   have hcovu' : ∀ y ∈ ({x} : Set G.terminalRegularOpen), ∀ k ≤ 2,
       metricCovDerivNorm k L.metric L.metric y ≤ B := by
     intro y hy k hk
     rw [Set.mem_singleton_iff] at hy
     subst y
-    have hk3 : k = 0 ∨ k = 1 ∨ k = 2 := by omega
-    have hBpos : 0 ≤ B := by rw [hB]; linarith only [hBnn]
+    have hk3 : k = 0 ∨ k = 1 ∨ k = 2 := le_two_cases k hk
+    have hBpos : 0 ≤ B := by rw [hB]; exact add_nonneg hBnn zero_le_one
     rcases hk3 with rfl | rfl | rfl
-    · rw [hB]; linarith only [hBnn]
+    · rw [hB]; exact le_add_of_nonneg_right zero_le_one
     · rw [hz0]; exact hBpos
     · rw [hz1]; exact hBpos
-  have hCbound : |metricScalarAt ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) x
+  have hCbound : |metricScalarAt g x
       - metricScalarAt L.metric x| ≤ ε / 2 := by
-    have h := hC ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric
+    have h := hC g L.metric
       hlowu hlowu' hcovu hcovu' x (Set.mem_singleton x)
     refine h.trans ?_
     have hsum : (∑ q ∈ Finset.range 3,
-        metricDerivNorm q ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
-          L.metric L.metric x) ≤ 3 * ε₁ := by
-      have hterm : ∀ q, q < 3 →
-          metricDerivNorm q ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
-            L.metric L.metric x ≤ ε₁ := by
-        intro q hq
-        have hq' : q = 0 ∨ q = 1 ∨ q = 2 := by omega
-        rcases hq' with rfl | rfl | rfl
-        · exact (hcv0 t htIoo0 x (Set.mem_singleton x)).le
-        · exact (hcv1 t htIoo1 x (Set.mem_singleton x)).le
-        · exact (hcv2 t htIoo2 x (Set.mem_singleton x)).le
-      calc (∑ q ∈ Finset.range 3,
-            metricDerivNorm q ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
-              L.metric L.metric x)
-          ≤ ∑ _q ∈ Finset.range 3, ε₁ :=
-            Finset.sum_le_sum (fun q hq => hterm q (Finset.mem_range.mp hq))
-        _ = 3 * ε₁ := by simp
+        metricDerivNorm q g L.metric L.metric x) ≤ 3 * ε₁ := by
+      calc
+        (∑ q ∈ Finset.range 3, metricDerivNorm q g L.metric L.metric x)
+            ≤ (ε₁ + ε₁) + ε₁ := by
+          simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] using
+            add_le_add (add_le_add hn0 hn1) hn2
+        _ = 3 * ε₁ := by ring
     have h1 : C * (∑ q ∈ Finset.range 3,
-        metricDerivNorm q ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen)
+        metricDerivNorm q g
           L.metric L.metric x) ≤ C * (3 * ε₁) := mul_le_mul_of_nonneg_left hsum hCpos.le
-    nlinarith only [h1, hε₁small]
+    exact h1.trans (by simpa only [mul_assoc] using hε₁small)
   have hbar : -3 / (2 * (t + c)) ≤ metricScalarAt (G.flow.base.metric t) (x : P.Carrier) :=
     incomingSlab_scalarLowerBarrier_le ha hc G hinit htIco (x : P.Carrier)
-  have hbridge : metricScalarAt ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) x
+  have hbridge : metricScalarAt g x
       = metricScalarAt (G.flow.base.metric t) (x : P.Carrier) :=
     DifferentialGeometry.CheegerGromovCompactness.metricScalarAt_restrictOpen
       (I := ThreeModel) (M := P.Carrier) (G.flow.base.metric t) G.terminalRegularOpen x

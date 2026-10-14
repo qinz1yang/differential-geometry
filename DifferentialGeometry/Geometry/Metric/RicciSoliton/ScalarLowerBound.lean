@@ -1400,7 +1400,7 @@ private theorem weighted_scalar_cutoff_estimate
         R x • gradientFun (I := I) g cutoff x = 0 := by
     rw [← hgrad_product]
     exact hgrad_v_zero
-  have hgap : 0 < T ^ 2 - r ^ 2 := by nlinarith
+  have hgap : 0 < T ^ 2 - r ^ 2 := by nlinarith only [hT, hr, hrT]
   have hcutoff_pos : 0 < cutoff x := by
     rw [hcutoff_x]
     positivity
@@ -1497,7 +1497,7 @@ private theorem weighted_scalar_cutoff_estimate
           (sigma * R x - 2 * (R x ^ 2 / n)) := by
     apply mul_le_mul_of_nonneg_left _ hk
     dsimp only [n]
-    nlinarith
+    exact sub_le_sub_left (mul_le_mul_of_nonneg_left hRic (by norm_num)) _
   have hcoeff_nonneg :
       0 ≤ R x * (-4 * r * (T ^ 2 - r ^ 2)) := by
     have hcoeff : -4 * r * (T ^ 2 - r ^ 2) ≤ 0 := by

@@ -44,6 +44,59 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 
 namespace Gaf02ChainEJA
 
+private theorem restrict_tube_to_piece
+    {A B ι : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    {f : A → B} {pieces : ι → Set B} {carrier : Set B} {j : ι}
+    {y : B} {U : Set A} {h : A → ℝ}
+    (hf : Continuous f) (hcarrier : carrier = ⋃ i, pieces i) (hUo : IsOpen U)
+    (hRc : IsClosed (⋃ i ∈ ({j}ᶜ : Set ι), pieces i))
+    (hyj : y ∈ pieces j) (hdisj : ∀ i, i ≠ j → Disjoint (pieces j) (pieces i))
+    (hfU : f ⁻¹' {y} ⊆ U)
+    (hlev : {x | x ∈ U ∧ h x = 0} = f ⁻¹' {y})
+    (hside : U ∩ f ⁻¹' carrier = {x | x ∈ U ∧ h x ≤ 0}) :
+    IsOpen (U ∩ f ⁻¹' (⋃ i ∈ ({j}ᶜ : Set ι), pieces i)ᶜ) ∧
+      ({x | x ∈ (U ∩ f ⁻¹' (⋃ i ∈ ({j}ᶜ : Set ι), pieces i)ᶜ) ∧ h x = 0} =
+        f ⁻¹' {y}) ∧
+      (f ⁻¹' pieces j ∩ (U ∩ f ⁻¹' (⋃ i ∈ ({j}ᶜ : Set ι), pieces i)ᶜ) =
+        {x | x ∈ (U ∩ f ⁻¹' (⋃ i ∈ ({j}ᶜ : Set ι), pieces i)ᶜ) ∧ h x ≤ 0}) := by
+  have hyR : y ∉ ⋃ i ∈ ({j}ᶜ : Set ι), pieces i := by
+    intro hyR
+    obtain ⟨i, hi, hyi⟩ := mem_iUnion₂.mp hyR
+    exact Set.disjoint_left.mp (hdisj i hi) hyj hyi
+  have hU'o : IsOpen (U ∩ f ⁻¹' (⋃ i ∈ ({j}ᶜ : Set ι), pieces i)ᶜ) :=
+    hUo.inter (hRc.isOpen_compl.preimage hf)
+  have hfU' : f ⁻¹' {y} ⊆ U ∩ f ⁻¹' (⋃ i ∈ ({j}ᶜ : Set ι), pieces i)ᶜ := fun x hx =>
+    ⟨hfU hx, by
+      have hxy : f x = y := hx
+      exact fun hxR => hyR (hxy ▸ hxR)⟩
+  have hlev' : {x | x ∈ (U ∩ f ⁻¹' (⋃ i ∈ ({j}ᶜ : Set ι), pieces i)ᶜ) ∧ h x = 0} =
+      f ⁻¹' {y} := by
+    ext x
+    constructor
+    · rintro ⟨hxU', hx0⟩
+      exact hlev ▸ (show x ∈ {x | x ∈ U ∧ h x = 0} from ⟨hxU'.1, hx0⟩)
+    · intro hx
+      have hx' : x ∈ {x | x ∈ U ∧ h x = 0} := hlev ▸ hx
+      exact ⟨hfU' hx, hx'.2⟩
+  have hside' : f ⁻¹' pieces j ∩ (U ∩ f ⁻¹' (⋃ i ∈ ({j}ᶜ : Set ι), pieces i)ᶜ) =
+      {x | x ∈ (U ∩ f ⁻¹' (⋃ i ∈ ({j}ᶜ : Set ι), pieces i)ᶜ) ∧ h x ≤ 0} := by
+    ext x
+    constructor
+    · rintro ⟨hxA, hxU'⟩
+      have hxD : f x ∈ carrier := hcarrier.symm ▸ mem_iUnion.mpr ⟨j, hxA⟩
+      have hmem : x ∈ {x | x ∈ U ∧ h x ≤ 0} :=
+        hside ▸ (show x ∈ U ∩ f ⁻¹' carrier from ⟨hxU'.1, hxD⟩)
+      exact ⟨hxU', hmem.2⟩
+    · rintro ⟨hxU', hx0⟩
+      have hmem : x ∈ {x | x ∈ U ∧ h x ≤ 0} := ⟨hxU'.1, hx0⟩
+      have hxD : f x ∈ carrier := (hside.symm ▸ hmem).2
+      obtain ⟨i, hi⟩ := mem_iUnion.mp (hcarrier ▸ hxD)
+      by_cases hij : i = j
+      · subst i
+        exact ⟨hi, hxU'⟩
+      · exact absurd (mem_biUnion (show i ∈ ({j}ᶜ : Set _) from hij) hi) hxU'.2
+  exact ⟨hU'o, hlev', hside'⟩
+
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -112,52 +165,13 @@ theorem slim_arcEnd2_OCL
       fun h => absurd h (Option.some_ne_none _), fun h => absurd h (Option.some_ne_none _)⟩
   · obtain ⟨U, h, a, hUo, hfU, -, hh, hsurj, hlev, hside, ha, hha⟩ :=
       C.slim_free_end_tube_descent_EFE hεr D₃ ⟨k, hyk⟩ hyC
-    have hRc : IsClosed (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i') :=
-      D₃.isClosed_others74 (Sum.inl k)
-    have hyR : D₃.arc k (iccEnd b) ∉
-        ⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i' := by
-      intro hyR
-      obtain ⟨i', hmem, hy'⟩ := mem_iUnion₂.mp hyR
-      have hyk' : D₃.arc k (iccEnd b) ∈ D₃.piece74 (Sum.inl k) := ⟨iccEnd b, (iccEnd b).2, rfl⟩
-      exact Set.disjoint_left.mp (D₃.disjoint_piece74 (Ne.symm hmem)) hyk' hy'
-    have hU'o : IsOpen (U ∩ C.slimMap_ZSP35 ⁻¹'
-        (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ) :=
-      hUo.inter (hRc.isOpen_compl.preimage C.continuous_slimMap_ZSP35)
-    have hfU' : C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)} ⊆ U ∩ C.slimMap_ZSP35 ⁻¹'
-        (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ := fun x hx =>
-      ⟨hfU hx, by
-        have hxy : C.slimMap_ZSP35 x = D₃.arc k (iccEnd b) := hx
-        exact fun hxR => hyR (hxy ▸ hxR)⟩
-    have hlev' : {x | x ∈ (U ∩ C.slimMap_ZSP35 ⁻¹'
-        (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ) ∧ h x = 0} =
-        C.slimMap_ZSP35 ⁻¹' {D₃.arc k (iccEnd b)} := by
-      ext x
-      constructor
-      · rintro ⟨hxU', hx0⟩
-        exact hlev ▸ (show x ∈ {x | x ∈ U ∧ h x = 0} from ⟨hxU'.1, hx0⟩)
-      · intro hx
-        have hx' : x ∈ {x | x ∈ U ∧ h x = 0} := hlev ▸ hx
-        exact ⟨hfU' hx, hx'.2⟩
-    have hside' : C.slimMap_ZSP35 ⁻¹' (D₃.arc k '' Icc 0 1) ∩ (U ∩ C.slimMap_ZSP35 ⁻¹'
-        (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ) =
-        {x | x ∈ (U ∩ C.slimMap_ZSP35 ⁻¹'
-          (⋃ i' ∈ ({Sum.inl k}ᶜ : Set (Fin D₃.m ⊕ Fin D₃.l)), D₃.piece74 i')ᶜ) ∧ h x ≤ 0} := by
-      ext x
-      constructor
-      · rintro ⟨hxA, hxU'⟩
-        have hxD : C.slimMap_ZSP35 x ∈ D₃.carrier :=
-          D₃.carrier_eq_iUnion_piece74.symm ▸ mem_iUnion.mpr ⟨Sum.inl k, hxA⟩
-        have hmem : x ∈ {x | x ∈ U ∧ h x ≤ 0} :=
-          hside ▸ (show x ∈ U ∩ C.slimMap_ZSP35 ⁻¹' D₃.carrier from ⟨hxU'.1, hxD⟩)
-        exact ⟨hxU', hmem.2⟩
-      · rintro ⟨hxU', hx0⟩
-        have hmem : x ∈ {x | x ∈ U ∧ h x ≤ 0} := ⟨hxU'.1, hx0⟩
-        have hxD : C.slimMap_ZSP35 x ∈ D₃.carrier := (hside.symm ▸ hmem).2
-        obtain ⟨i', hi'⟩ := mem_iUnion.mp (D₃.carrier_eq_iUnion_piece74 ▸ hxD)
-        by_cases hii : i' = Sum.inl k
-        · subst hii
-          exact ⟨hi', hxU'⟩
-        · exact absurd (mem_biUnion (show i' ∈ ({Sum.inl k}ᶜ : Set _) from hii) hi') hxU'.2
+    obtain ⟨hU'o, hlev', hside'⟩ := restrict_tube_to_piece
+      (f := C.slimMap_ZSP35) (pieces := D₃.piece74) (j := Sum.inl k)
+      (y := D₃.arc k (iccEnd b)) C.continuous_slimMap_ZSP35
+      D₃.carrier_eq_iUnion_piece74 hUo (D₃.isClosed_others74 (Sum.inl k))
+      (show D₃.arc k (iccEnd b) ∈ D₃.piece74 (Sum.inl k) from
+        ⟨iccEnd b, (iccEnd b).2, rfl⟩)
+      (fun i hi => D₃.disjoint_piece74 (Ne.symm hi)) hfU hlev hside
     obtain ⟨near, h1, h2, h3, h4, h5⟩ := exists_freeEnd2_OCL φ hW hU'o
       (hh.mono inter_subset_left) (fun x hx => hsurj x hx.1) hlev' hside'
     exact ⟨none, h ∘ φ.symm, near, fun F hF => absurd hF.symm (Option.some_ne_none F),

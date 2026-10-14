@@ -1878,159 +1878,81 @@ theorem ricciCovariantDerivativeConnectionDifference_finiteSum_expansion (g gm :
     metricComparisonEndomorphismField (I := I) (M := M) g gm x
   let m : TangentSpace I x → E :=
     tangentSpaceModelContinuousLinearEquiv (I := I) x
+  let w : TangentSpace I x → TangentSpace I x → Real := fun a b =>
+    unitModel (I := I) (M := M) g 2 W x ![m a, m b]
+  let d : TangentSpace I x → TangentSpace I x →
+      TangentSpace I x → TangentSpace I x → Real := fun a b c q =>
+    unitModel (I := I) (M := M) g 4
+      (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
+      ![m a, m b, m c, m q]
+  let C : TangentSpace I x → TangentSpace I x →
+      TangentSpace I x → TangentSpace I x :=
+    connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
+  have hD (p u z t : TangentSpace I x) :
+      w (C p u z) t = ∑ r, d (e r) p u z * w (e r) t :=
+    ricW_D (I := I) (M := M) g gm W x p u z t
+  have hW (a b : TangentSpace I x) : w a b = w b a :=
+    ricW_symm (I := I) (M := M) g W hWsymm x a b
   have hA :
-      (∑ p : Fin (Module.finrank Real E),
-        unitModel (I := I) (M := M) g 2 W x
-          ![m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-              (L (e p)) (v 0) (v 1)), m (e p)]) =
-        ∑ r : Fin (Module.finrank Real E),
-          ∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 2 W x ![m (L (e p)), m (e r)] *
-              unitModel (I := I) (M := M) g 4
-                (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-                ![m (e r), m (e p), m (v 0), m (v 1)] := by
-    simp_rw [m, ricW_D (I := I) (M := M) g gm W]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun r _ => ?_
+      (∑ p, w (C (L (e p)) (v 0) (v 1)) (e p)) =
+        ∑ r, ∑ p, w (L (e p)) (e r) * d (e r) (e p) (v 0) (v 1) := by
     calc
-      (∑ p : Fin (Module.finrank Real E),
-          unitModel (I := I) (M := M) g 4
-              (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-              ![m (e r), m (L (e p)), m (v 0), m (v 1)] *
-            unitModel (I := I) (M := M) g 2 W x ![m (e r), m (e p)]) =
-          ∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 2 W x ![m (e r), m (e p)] *
-              unitModel (I := I) (M := M) g 4
-                (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-                ![m (e r), m (L (e p)), m (v 0), m (v 1)] := by
-        refine Finset.sum_congr rfl fun p _ => ?_
-        ring
-      _ = ∑ p : Fin (Module.finrank Real E),
-          unitModel (I := I) (M := M) g 2 W x ![m (L (e p)), m (e r)] *
-            unitModel (I := I) (M := M) g 4
-              (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-              ![m (e r), m (e p), m (v 0), m (v 1)] := by
-        simpa only [m, tangentSpaceModelContinuousLinearEquiv_apply] using
-          ricMove2 (I := I) (M := M) g gm W hWsymm x (e r) (v 0) (v 1)
-  have hF :
-      (∑ p : Fin (Module.finrank Real E),
-        unitModel (I := I) (M := M) g 2 W x
-          ![m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-              (v 0) (v 1) (L (e p))), m (e p)]) =
-        ∑ r : Fin (Module.finrank Real E),
-          ∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 2 W x ![m (L (e p)), m (e r)] *
-              unitModel (I := I) (M := M) g 4
-                (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-                ![m (e r), m (v 0), m (v 1), m (e p)] := by
-    simp_rw [m, ricW_D (I := I) (M := M) g gm W]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun r _ => ?_
-    calc
-      (∑ p : Fin (Module.finrank Real E),
-          unitModel (I := I) (M := M) g 4
-              (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-              ![m (e r), m (v 0), m (v 1), m (L (e p))] *
-            unitModel (I := I) (M := M) g 2 W x ![m (e r), m (e p)]) =
-          ∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 2 W x ![m (e r), m (e p)] *
-              unitModel (I := I) (M := M) g 4
-                (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-                ![m (e r), m (v 0), m (v 1), m (L (e p))] := by
-        refine Finset.sum_congr rfl fun p _ => ?_
-        ring
-      _ = ∑ p : Fin (Module.finrank Real E),
-          unitModel (I := I) (M := M) g 2 W x ![m (L (e p)), m (e r)] *
-            unitModel (I := I) (M := M) g 4
-              (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-              ![m (e r), m (v 0), m (v 1), m (e p)] := by
-        simpa only [m, tangentSpaceModelContinuousLinearEquiv_apply] using
-          ricMove4 (I := I) (M := M) g gm W hWsymm x (e r) (v 0) (v 1)
-  have hG :
-      (∑ p : Fin (Module.finrank Real E),
-        unitModel (I := I) (M := M) g 2 W x
-          ![m (L (e p)),
-            m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-              (v 0) (v 1) (e p))]) =
-        ∑ r : Fin (Module.finrank Real E),
-          ∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 2 W x ![m (L (e p)), m (e r)] *
-              unitModel (I := I) (M := M) g 4
-                (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-                ![m (e r), m (v 0), m (v 1), m (e p)] := by
-    calc
-      (∑ p : Fin (Module.finrank Real E),
-          unitModel (I := I) (M := M) g 2 W x
-            ![m (L (e p)),
-              m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-                (v 0) (v 1) (e p))]) =
-          ∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 2 W x
-              ![m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-                  (v 0) (v 1) (e p)), m (L (e p))] := by
-        refine Finset.sum_congr rfl fun p _ => ?_
-        exact ricW_symm (I := I) (M := M) g W hWsymm x
-          (L (e p))
-          (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x (v 0) (v 1) (e p))
-      _ = ∑ p : Fin (Module.finrank Real E),
-          ∑ r : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 4
-                (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-                ![m (e r), m (v 0), m (v 1), m (e p)] *
-              unitModel (I := I) (M := M) g 2 W x ![m (e r), m (L (e p))] := by
-        simp_rw [m, ricW_D (I := I) (M := M) g gm W]
-        rfl
-      _ = ∑ r : Fin (Module.finrank Real E),
-          ∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 4
-                (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-                ![m (e r), m (v 0), m (v 1), m (e p)] *
-              unitModel (I := I) (M := M) g 2 W x ![m (e r), m (L (e p))] :=
+      (∑ p, w (C (L (e p)) (v 0) (v 1)) (e p)) =
+          ∑ p, ∑ r, d (e r) (L (e p)) (v 0) (v 1) * w (e r) (e p) :=
+        Finset.sum_congr rfl fun p _ => hD (L (e p)) (v 0) (v 1) (e p)
+      _ = ∑ r, ∑ p, d (e r) (L (e p)) (v 0) (v 1) * w (e r) (e p) :=
         Finset.sum_comm
-      _ = ∑ r : Fin (Module.finrank Real E),
-          ∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 2 W x ![m (L (e p)), m (e r)] *
-              unitModel (I := I) (M := M) g 4
-                (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm) x
-                ![m (e r), m (v 0), m (v 1), m (e p)] := by
+      _ = ∑ r, ∑ p, w (e r) (e p) * d (e r) (L (e p)) (v 0) (v 1) := by
+        refine Finset.sum_congr rfl fun r _ => ?_
+        exact Finset.sum_congr rfl fun p _ => mul_comm _ _
+      _ = ∑ r, ∑ p, w (L (e p)) (e r) * d (e r) (e p) (v 0) (v 1) := by
+        refine Finset.sum_congr rfl fun r _ => ?_
+        exact ricMove2 (I := I) (M := M) g gm W hWsymm x (e r) (v 0) (v 1)
+  have hF :
+      (∑ p, w (C (v 0) (v 1) (L (e p))) (e p)) =
+        ∑ r, ∑ p, w (L (e p)) (e r) * d (e r) (v 0) (v 1) (e p) := by
+    calc
+      (∑ p, w (C (v 0) (v 1) (L (e p))) (e p)) =
+          ∑ p, ∑ r, d (e r) (v 0) (v 1) (L (e p)) * w (e r) (e p) :=
+        Finset.sum_congr rfl fun p _ => hD (v 0) (v 1) (L (e p)) (e p)
+      _ = ∑ r, ∑ p, d (e r) (v 0) (v 1) (L (e p)) * w (e r) (e p) :=
+        Finset.sum_comm
+      _ = ∑ r, ∑ p, w (e r) (e p) * d (e r) (v 0) (v 1) (L (e p)) := by
+        refine Finset.sum_congr rfl fun r _ => ?_
+        exact Finset.sum_congr rfl fun p _ => mul_comm _ _
+      _ = ∑ r, ∑ p, w (L (e p)) (e r) * d (e r) (v 0) (v 1) (e p) := by
+        refine Finset.sum_congr rfl fun r _ => ?_
+        exact ricMove4 (I := I) (M := M) g gm W hWsymm x (e r) (v 0) (v 1)
+  have hG :
+      (∑ p, w (L (e p)) (C (v 0) (v 1) (e p))) =
+        ∑ r, ∑ p, w (L (e p)) (e r) * d (e r) (v 0) (v 1) (e p) := by
+    calc
+      (∑ p, w (L (e p)) (C (v 0) (v 1) (e p))) =
+          ∑ p, w (C (v 0) (v 1) (e p)) (L (e p)) :=
+        Finset.sum_congr rfl fun p _ => hW (L (e p)) (C (v 0) (v 1) (e p))
+      _ = ∑ p, ∑ r, d (e r) (v 0) (v 1) (e p) * w (e r) (L (e p)) :=
+        Finset.sum_congr rfl fun p _ => hD (v 0) (v 1) (e p) (L (e p))
+      _ = ∑ r, ∑ p, d (e r) (v 0) (v 1) (e p) * w (e r) (L (e p)) :=
+        Finset.sum_comm
+      _ = ∑ r, ∑ p, w (L (e p)) (e r) * d (e r) (v 0) (v 1) (e p) := by
         refine Finset.sum_congr rfl fun r _ => ?_
         refine Finset.sum_congr rfl fun p _ => ?_
-        rw [ricW_symm (I := I) (M := M) g W hWsymm x
-          (e r) (L (e p))]
-        ring
+        rw [hW (e r) (L (e p))]
+        exact mul_comm _ _
   rw [ricciCovariantDerivativeConnectionDifference_reduced_expansion
     (I := I) (M := M) g gm W hWsymm x (fun i => m (v i))]
   simp only [m, ContinuousLinearEquiv.symm_apply_apply]
-  have hsplit :
-      (∑ p : Fin (Module.finrank Real E),
-          (-2 * unitModel (I := I) (M := M) g 2 W x
-              ![m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-                  (L (e p)) (v 0) (v 1)), m (e p)] +
-            unitModel (I := I) (M := M) g 2 W x
-              ![m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-                  (v 0) (v 1) (L (e p))), m (e p)] +
-            unitModel (I := I) (M := M) g 2 W x
-              ![m (L (e p)),
-                m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-                  (v 0) (v 1) (e p))])) =
-        -2 * (∑ p : Fin (Module.finrank Real E),
-          unitModel (I := I) (M := M) g 2 W x
-            ![m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-                (L (e p)) (v 0) (v 1)), m (e p)]) +
-          (∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 2 W x
-              ![m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-                  (v 0) (v 1) (L (e p))), m (e p)]) +
-          (∑ p : Fin (Module.finrank Real E),
-            unitModel (I := I) (M := M) g 2 W x
-              ![m (L (e p)),
-                m (connectionDifferenceCovariantDerivativeContraction (I := I) (M := M) g gm x
-                  (v 0) (v 1) (e p))]) := by
-    rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
-      ← Finset.mul_sum]
-  rw [hsplit, hA, hF, hG]
+  change (1 / 2 : Real) *
+      (∑ p, (-2 * w (C (L (e p)) (v 0) (v 1)) (e p) +
+        w (C (v 0) (v 1) (L (e p))) (e p) +
+        w (L (e p)) (C (v 0) (v 1) (e p)))) =
+    ∑ r, ∑ p, w (L (e p)) (e r) *
+      (d (e r) (v 0) (v 1) (e p) - d (e r) (e p) (v 0) (v 1))
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, hA, hF, hG]
   simp_rw [mul_sub, Finset.sum_sub_distrib]
-  ring
+  have hscalar (a b : Real) : (1 / 2 : Real) * (-2 * a + b + b) = b - a := by
+    ring
+  exact hscalar _ _
 
 omit [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in

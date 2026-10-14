@@ -66,15 +66,15 @@ private theorem exists_curvature_rank_spreading_metric
   let : ∀ y, SeminormedAddCommGroup (V y) := fun y => (sourceNorm y).toSeminormedAddCommGroup
   let : ∀ y, InnerProductSpace ℝ (V y) := fun y => Bundle.instInnerProductSpaceReal y
   let : IsContMDiffRiemannianBundle I ∞ F V := ⟨h.inner, h.contMDiff, fun _ _ _ => rfl⟩
-  let m := MetricFiberData.ofFiniteDimensional F
+  have m := MetricFiberData.ofFiniteDimensional F
   have hιwithin := fun y =>
     (contMDiffWithinAt_hom_totalSpace_domain_model_metric_iff
       (IA := I) (IB := I) (F := E) (V := TangentSpace I) (W := V) m
       (n := ∞) (f := fun z => TotalSpace.mk' (F →L[ℝ] E) z (ι₀ z).toContinuousLinearMap)
       (s := Set.univ) (x := y)).mpr ((hι₀ y).contMDiffWithinAt (s := Set.univ))
-  let vb := vector_bundle_model_metric (V := V) m
-  let svb := contMDiffVectorBundle_model_metric (IB := I) (V := V) (n := ∞) m
-  let rm := isContMDiffRiemannianBundle_model_metric (IB := I) (V := V) (n := ∞) m
+  have vb := vector_bundle_model_metric (V := V) m
+  have svb := contMDiffVectorBundle_model_metric (IB := I) (V := V) (n := ∞) m
+  have rm := isContMDiffRiemannianBundle_model_metric (IB := I) (V := V) (n := ∞) m
   let : NormedAddCommGroup F := m.toNormedAddCommGroupOfTopology
   let : InnerProductSpace ℝ F := @MetricFiberData.toInnerProductSpaceOfTopology F oldNorm.toAddCommGroup oldSpace.toModule
       _ _ (by let : SeminormedAddCommGroup F := oldNorm.toSeminormedAddCommGroup

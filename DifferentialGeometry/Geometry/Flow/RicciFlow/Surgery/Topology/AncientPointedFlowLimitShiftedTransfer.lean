@@ -396,8 +396,8 @@ theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (ha
   set C2' := max C2 1 with hC2'_def
   have hC2' : 1 ≤ C2' := le_max_right _ _
   have hC2le : C2 ≤ C2' := le_max_left _ _
-  have ha : 0 < a := by linarith [le_max_right q 1]
-  have hqa : q < a / 4 := by linarith [le_max_left q 1]
+  have ha : 0 < a := by linarith only [hxq, le_max_right q 1]
+  have hqa : q < a / 4 := by linarith only [hxq, le_max_left q 1]
   obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hgs := hcomplete s hs
   obtain ⟨R, δ, ε, hR, hδ, hε, hεa, hcore⟩ :=
@@ -418,7 +418,7 @@ theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (ha
   have hs_k : ∀ k, k₀ ≤ k → -((k : ℕ) : ℝ) ≤ s := by
     intro k hk
     have : (k₂ : ℝ) ≤ k := by exact_mod_cast (le_max_right k₁ k₂).trans hk
-    linarith
+    linarith only [hk₂, this]
   have hfψ : Tendsto (fun i => f (ψ i)) atTop atTop := (hf.comp hψ).tendsto_atTop
   let seq : ∀ k, ℕ → SmoothRiemannianMetric I3 (V k) := fun k i =>
     if hi : N k ≤ ψ i then
@@ -433,8 +433,7 @@ theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (ha
     obtain ⟨j₀, hj₀⟩ := hconvσ s hs k (hs_k k hk) K hK p η hη
     refine ⟨j₀, fun i hi => ?_⟩
     obtain ⟨hi', -, hb⟩ := hj₀ i hi
-    rw [hseq_eq k i hi']
-    exact hb
+    exact (hseq_eq k i hi').symm ▸ hb
   have hσI : ∀ k, k₀ ≤ k → ∀ᶠ i in atTop, σ s (f (ψ i)) ∈ Icc (-((k + 1 : ℕ) : ℝ)) 0 := by
     intro k hk
     obtain ⟨j₀, hj₀⟩ := hconvσ s hs k (hs_k k hk) ∅ isCompact_empty 0 1 one_pos
@@ -447,8 +446,8 @@ theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (ha
     rwa [metricScalarAt_restrictOpen] at hu
   have hinj : ∀ k j (hj : N k ≤ j), Function.Injective (φ k j hj) := by
     intro k j hj z z' hzz
-    have h1 : F.map j z = F.map j z' := by
-      rw [← hφF k j hj z, ← hφF k j hj z', hzz]
+    have h1 : F.map j z = F.map j z' :=
+      (hφF k j hj z).symm.trans ((congrArg Subtype.val hzz).trans (hφF k j hj z'))
     exact Subtype.ext ((F.partialDiffeomorph j).injOn (hVF k j hj z.2) (hVF k j hj z'.2) h1)
   have href : ∀ i, (Cd.domain i).referenceMetric = (Cd.domain i).limitMetric := by
     intro i
@@ -471,7 +470,8 @@ theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (ha
       filter_upwards [hwhole k hk] with i ⟨hi, hbound⟩
       rw [hseq_eq k i hi, metricScalarAt_localPull, metricScalarAt_localPull]
       exact hbound ⟨y, hyk⟩ hcomp
-    have h4 : C2' * a ≤ 4 * C2' * a := by nlinarith
+    have h4 : C2' * a ≤ 4 * C2' * a :=
+      mul_le_mul_of_nonneg_right (by linarith only [hC2']) ha.le
     exact hle.trans h4
   push Not at hwhole
   obtain ⟨k, hk, hfreq⟩ := hwhole
@@ -508,18 +508,17 @@ theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (ha
   have hzball : ((φ k (ψ i) hi xk : W k (f (ψ i))) : (X.obj (f (ψ i))).M) ∈
       riemannianClosedBallOf (X.obj (f (ψ i))).metric (X.obj (f (ψ i))).basepoint
         ((k + 1 : ℕ) : ℝ) := by
-    rw [hφF]
     have h1 := himg.2 ⟨x, hxball, rfl⟩
     have hb : F.map (ψ i) P.basepoint = (X.obj (f (ψ i))).basepoint := F.basepoint_map (ψ i)
-    rw [hb] at h1
-    exact riemannianClosedBallOf_mono _ _ (by linarith) h1
+    exact (hφF k (ψ i) hi xk).symm ▸
+      riemannianClosedBallOf_mono _ _ (by linarith only [hkr]) (hb ▸ h1)
   have hzpos : a / 2 < metricScalarAt (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi xk) := by
     have h1 := hsc xk hxself
     rw [Real.dist_eq, hseq, metricScalarAt_localPull, metricScalarAt_restrictOpen] at h1
     have h2 := (abs_lt.mp h1).2
     have h3 : metricScalarAt (G s) x = a := rfl
-    linarith
-  have hzq : q < metricScalarAt (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi xk) := by linarith
+    linarith only [h2, h3, hεa, ha]
+  have hzq : q < metricScalarAt (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi xk) := by linarith only [hqa, hzpos, ha]
   have halt := hWi (σ s (f (ψ i))) hσIi hsE _ hzball hzq
   have hcases := hcore (G s) hgs (V k) (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi)
     (hφ k (ψ i) hi)
@@ -527,11 +526,8 @@ theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (ha
     (fun y hy v => by
       have h1 := ((hq2 y hy v).1)
       rw [hseq] at h1
-      linarith)
-    (fun y hy r hr => by
-      have h1 := hj y hy r hr
-      rw [hseq] at h1
-      exact h1)
+      linarith only [h1])
+    (fun y hy r hr => hseq ▸ hj y hy r hr)
     (fun y hy => by
       have h1 := hsc y hy
       rw [Real.dist_eq, hseq] at h1
@@ -545,7 +541,8 @@ theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (ha
       ((isPreconnected_connectedComponent.image _
         (hφ k (ψ i) hi).contMDiff.continuous.continuousOn).subset_connectedComponent
           ⟨xk, mem_connectedComponent, rfl⟩) ⟨y, hy, rfl⟩
-    have hz0 : 0 ≤ metricScalarAt (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi xk) := by linarith
+    have hz0 : 0 ≤ metricScalarAt (h k (f (ψ i)) (σ s (f (ψ i)))) (φ k (ψ i) hi xk) :=
+      ((half_pos ha).trans hzpos).le
     exact (hdomb _ hy').trans (mul_le_mul_of_nonneg_right hC2le hz0)
 
 theorem exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_time_lipschitz :

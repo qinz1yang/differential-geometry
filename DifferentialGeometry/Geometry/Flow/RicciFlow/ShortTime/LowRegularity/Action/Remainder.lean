@@ -4646,16 +4646,16 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
       H2Poly (I := I) (M := M) g P 1 Kc
         (connectionDifferenceSection (I := I) g₁ g) := by
     refine ⟨hKc, ?_⟩
-    simpa only [H2Poly, pow_one] using
-      hconn g₁ P hP htie hδ_le hδ0 hδ
+    rw [pow_one]
+    exact hconn g₁ P hP htie hδ_le hδ0 hδ
   have hinner :
       H2Poly (I := I) (M := M) g P 1 Kinner
         (connectionDifferenceContrInsertionInnerField (I := I) g g₁) := by
     have hs := hp_slot (I := I) (M := M) g P hc
     have hr := hp_reindex (I := I) (M := M) g P
       innerCoreInPerm10 hs
-    simpa only [Kinner, fr,
-      connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend] using hr
+    rw [connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend (I := I) (M := M) g g₁]
+    exact hr
   have houter :
       H2Poly (I := I) (M := M) g P 1 Kouter
         (connectionDifferenceContravariantInsertionField (I := I) g g₁) := by
@@ -4663,33 +4663,31 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
     have hs2 := hp_slot (I := I) (M := M) g P hs1
     have hr := hp_reindex (I := I) (M := M) g P
       connectionDifferenceContrInsertionReindexPerm hs2
-    simpa only [Kouter, fr, mul_assoc,
-      connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two] using hr
+    rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two (I := I) (M := M) g g₁]
+    exact hr
   have hp102 :
       H2Poly (I := I) (M := M) g P 0 P102
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne) := by
-    simpa only [P102] using hp_const (I := I) (M := M) g P
+    exact hp_const (I := I) (M := M) g P
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
   have hp120 :
       H2Poly (I := I) (M := M) g P 0 P120
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs) := by
-    simpa only [P120] using hp_const (I := I) (M := M) g P
+    exact hp_const (I := I) (M := M) g P
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
   have h102 :
       H2Poly (I := I) (M := M) g P 1 K102
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
           (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
           (connectionDifferenceContrInsertionInnerField (I := I) g g₁)) := by
-    simpa only [K102, Nat.zero_add] using
-      hp_app_of (I := I) (M := M) g P C233 hC233
+    exact hp_app_of (I := I) (M := M) g P C233 hC233
         (h233 _ _) hp102 hinner
   have h120 :
       H2Poly (I := I) (M := M) g P 1 K120
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
           (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
           (connectionDifferenceContrInsertionInnerField (I := I) g g₁)) := by
-    simpa only [K120, Nat.zero_add] using
-      hp_app_of (I := I) (M := M) g P C233 hC233
+    exact hp_app_of (I := I) (M := M) g P C233 hC233
         (h233 _ _) hp120 hinner
   have hcore0 :
       H2Poly (I := I) (M := M) g P 2 Kcore0
@@ -4698,8 +4696,7 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
           (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
             (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
             (connectionDifferenceContrInsertionInnerField (I := I) g g₁))) := by
-    simpa only [Kcore0, Nat.reduceAdd] using
-      hp_app_of (I := I) (M := M) g P C234 hC234
+    exact hp_app_of (I := I) (M := M) g P C234 hC234
         (h234 _ _) houter h102
   have hcore2 :
       H2Poly (I := I) (M := M) g P 2 Kcore2
@@ -4708,46 +4705,43 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
           (ccOperatorFieldComp (I := I) (M := M) g 2 3 3
             (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
             (connectionDifferenceContrInsertionInnerField (I := I) g g₁))) := by
-    simpa only [Kcore2, Nat.reduceAdd] using
-      hp_app_of (I := I) (M := M) g P C234 hC234
+    exact hp_app_of (I := I) (M := M) g P C234 hC234
         (h234 _ _) houter h120
   have hcore3 :
       H2Poly (I := I) (M := M) g P 2 Kcore3
         (ccOperatorFieldComp (I := I) (M := M) g 2 3 4
           (connectionDifferenceContravariantInsertionField (I := I) g g₁)
           (connectionDifferenceContrInsertionInnerField (I := I) g g₁)) := by
-    simpa only [Kcore3, Nat.reduceAdd] using
-      hp_app_of (I := I) (M := M) g P C234 hC234
+    exact hp_app_of (I := I) (M := M) g P C234 hC234
         (h234 _ _) houter hinner
   have hp3201 :
       H2Poly (I := I) (M := M) g P 0 P3201
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeOneTwo) := by
-    simpa only [P3201] using hp_const (I := I) (M := M) g P _
+    exact hp_const (I := I) (M := M) g P _
   have hp2301 :
       H2Poly (I := I) (M := M) g P 0 P2301
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapBlocks) := by
-    simpa only [P2301] using hp_const (I := I) (M := M) g P _
+    exact hp_const (I := I) (M := M) g P _
   have hp3102 :
       H2Poly (I := I) (M := M) g P 0 P3102
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeTwo) := by
-    simpa only [P3102] using hp_const (I := I) (M := M) g P _
+    exact hp_const (I := I) (M := M) g P _
   have hp1302 :
       H2Poly (I := I) (M := M) g P 0 P1302
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneThreeTwo) := by
-    simpa only [P1302] using hp_const (I := I) (M := M) g P _
+    exact hp_const (I := I) (M := M) g P _
   have hp1203 :
       H2Poly (I := I) (M := M) g P 0 P1203
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneTwo) := by
-    simpa only [P1203] using hp_const (I := I) (M := M) g P _
+    exact hp_const (I := I) (M := M) g P _
   have hp2103 :
       H2Poly (I := I) (M := M) g P 0 P2103
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroTwo) := by
-    simpa only [P2103] using hp_const (I := I) (M := M) g P _
+    exact hp_const (I := I) (M := M) g P _
   have h0 :
       H2Poly (I := I) (M := M) g P 2 K0
         (nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo (I := I) (M := M) g g₁) := by
-    simpa only [K0, nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo, Nat.zero_add] using
-      hp_app_of (I := I) (M := M) g P C244 hC244
+    exact hp_app_of (I := I) (M := M) g P C244 hC244
         (h244 _ _) hp3201 hcore0
   have h1r :=
     hp_app_of (I := I) (M := M) g P C244 hC244
@@ -4757,12 +4751,11 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
         (reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks (I := I) (M := M) g g₁) := by
     have hr := hp_reindex (I := I) (M := M) g P
       innerCoreInPerm10 h1r
-    simpa only [K1, reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks, Nat.zero_add] using hr
+    exact hr
   have h2 :
       H2Poly (I := I) (M := M) g P 2 K2
         (nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo (I := I) (M := M) g g₁) := by
-    simpa only [K2, nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo, Nat.zero_add] using
-      hp_app_of (I := I) (M := M) g P C244 hC244
+    exact hp_app_of (I := I) (M := M) g P C244 hC244
         (h244 _ _) hp3102 hcore2
   have h3r :=
     hp_app_of (I := I) (M := M) g P C244 hC244
@@ -4772,12 +4765,11 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
         (reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo (I := I) (M := M) g g₁) := by
     have hr := hp_reindex (I := I) (M := M) g P
       innerCoreInPerm10 h3r
-    simpa only [K3, reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo, Nat.zero_add] using hr
+    exact hr
   have h4 :
       H2Poly (I := I) (M := M) g P 2 K4
         (directConnectionDifferenceKernelTerm_cycleZeroOneTwo (I := I) (M := M) g g₁) := by
-    simpa only [K4, directConnectionDifferenceKernelTerm_cycleZeroOneTwo, Nat.zero_add] using
-      hp_app_of (I := I) (M := M) g P C244 hC244
+    exact hp_app_of (I := I) (M := M) g P C244 hC244
         (h244 _ _) hp1203 hcore3
   have h5r :=
     hp_app_of (I := I) (M := M) g P C244 hC244
@@ -4787,25 +4779,25 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
         (reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo (I := I) (M := M) g g₁) := by
     have hr := hp_reindex (I := I) (M := M) g P
       innerCoreInPerm10 h5r
-    simpa only [K5, reindexedNestedConnectionDifferenceKernelTerm_rotateInputs_swapZeroTwo, Nat.zero_add] using hr
+    exact hr
   have h01 :
       H2Poly (I := I) (M := M) g P 2 K01
         (nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo (I := I) (M := M) g g₁ +
           reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks (I := I) (M := M) g g₁) := by
-    simpa only [K01] using hp_add (I := I) (M := M) g P h0 h1
+    exact hp_add (I := I) (M := M) g P h0 h1
   have h012 :
       H2Poly (I := I) (M := M) g P 2 K012
         (nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo (I := I) (M := M) g g₁ +
           reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks (I := I) (M := M) g g₁ +
           nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo (I := I) (M := M) g g₁) := by
-    simpa only [K012] using hp_add (I := I) (M := M) g P h01 h2
+    exact hp_add (I := I) (M := M) g P h01 h2
   have h0123 :
       H2Poly (I := I) (M := M) g P 2 K0123
         (nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo (I := I) (M := M) g g₁ +
           reindexedNestedConnectionDifferenceKernelTerm_swapZeroOne_swapBlocks (I := I) (M := M) g g₁ +
           nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo (I := I) (M := M) g g₁ +
           reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo (I := I) (M := M) g g₁) := by
-    simpa only [K0123] using hp_add (I := I) (M := M) g P h012 h3
+    exact hp_add (I := I) (M := M) g P h012 h3
   have h01234 :
       H2Poly (I := I) (M := M) g P 2 K01234
         (nestedConnectionDifferenceKernelTerm_swapZeroOne_cycleZeroThreeOneTwo (I := I) (M := M) g g₁ +
@@ -4813,32 +4805,31 @@ private theorem ricciConnectionDifferenceQuadratic_secondOrder_radiusFree_bound
           nestedConnectionDifferenceKernelTerm_rotateInputs_cycleZeroThreeTwo (I := I) (M := M) g g₁ +
           reindexedDirectConnectionDifferenceKernelTerm_cycleZeroOneThreeTwo (I := I) (M := M) g g₁ +
           directConnectionDifferenceKernelTerm_cycleZeroOneTwo (I := I) (M := M) g g₁) := by
-    simpa only [K01234] using hp_add (I := I) (M := M) g P h0123 h4
+    exact hp_add (I := I) (M := M) g P h0123 h4
   have hk :
       H2Poly (I := I) (M := M) g P 2 Kker
         (ricciConnectionDifferenceQuadraticKernel (I := I) (M := M) g g₁) := by
-    have hsum := hp_add (I := I) (M := M) g P h01234 h5
-    rw [← ricciConnectionDifferenceQuadraticKernel_eq_sum (I := I) (M := M) g g₁] at hsum
-    simpa only [Kker] using hsum
+    rw [ricciConnectionDifferenceQuadraticKernel_eq_sum (I := I) (M := M) g g₁]
+    exact hp_add (I := I) (M := M) g P h01234 h5
   have ht :
       H2Poly (I := I) (M := M) g P 1 Kt
         (ricciCometricFourTraceCastG0 (I := I) g g₁) := by
     refine ⟨hKt, ?_⟩
     have hraw := htrace g₁ P hP htie hδ_le hδ0 hδ
     have h23 := covariantJetNormSq_mono (I := I) (M := M) g
-      (by omega : 2 ≤ 3) P
+      (by decide : 2 ≤ 3) P
     calc
       covariantJetNormSq (I := I) (M := M) g 2
           (ricciCometricFourTraceCastG0 (I := I) g g₁) ≤
         Kt * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) := hraw
       _ ≤ Kt * (1 + covariantJetNormSq (I := I) (M := M) g 3 P) :=
-        mul_le_mul_of_nonneg_left (by linarith) hKt
+        mul_le_mul_of_nonneg_left (add_le_add le_rfl h23) hKt
       _ = Kt * (1 + covariantJetNormSq (I := I) (M := M) g 3 P) ^ 1 := by
         rw [pow_one]
   have hout :=
     hp_app_of (I := I) (M := M) g P C242 hC242
       (h242 _ _) ht hk
-  simpa only [Kout, ricciConnectionDifferenceQuadraticTerm, Nat.reduceAdd] using hout.2
+  exact hout.2
 
 private theorem aa_h2_of
     (hDim : Module.finrank ℝ E = 3)

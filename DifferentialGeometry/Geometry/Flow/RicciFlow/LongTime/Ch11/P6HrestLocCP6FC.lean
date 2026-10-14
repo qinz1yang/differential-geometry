@@ -355,7 +355,8 @@ theorem false_of_jointPrefix_finalRerun8_locC_P6FC
               (σ k : ℝ) < (Kh k).horizon) →
             (∀ k : ℕ, (k : ℝ) + 1 < R k) →
           False :=
-  false_of_jointPrefixV_finalRerun8_locC_P6FC hkerF8 (η₁ := p6FineEta_C11GT6 ε)
+  false_of_jointPrefixV_finalRerun8_locC_P6FC.{u} hkerF8 (η₁ := p6FineEta_C11GT6 ε)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
     (C1₁ := p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
     (C2₁ := p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε))
     (Ctime₁ := (p6CoarseC_C11GT6.{u} (p6FineEta_C11GT6 ε)).toNNReal)
@@ -680,7 +681,9 @@ theorem hrerunF8'_of_hgapJF8_locC_P6FC
         (σ k : ℝ) < (Kh k).horizon) →
       (∀ k : ℕ, (k : ℝ) + 1 < R k) →
     False :=
-  false_of_jointPrefix_finalRerun8_locC_P6FC hkerF8 hε hsmall hεW hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  false_of_jointPrefix_finalRerun8_locC_P6FC.{u} hkerF8
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (P := P) (g := g) (F := F) (q := q)
+    hε hsmall hεW hεX hεN hεcone hC2' T₀ Qt hgapJF8
 
 /-- consumer：孪生可直接引用（`false_of_jointPrefix_finalRerun8_locC_P6FC`）。 -/
 example := @false_of_jointPrefix_finalRerun8_locC_P6FC.{u}

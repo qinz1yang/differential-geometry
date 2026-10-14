@@ -1639,6 +1639,111 @@ private lemma deriv_fderiv_apply_along {f : E → E} {x : ℝ → E} {e xu : E} 
   rw [hfun, hd.deriv]
   simp
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
+  [T2Space M] in
+private lemma deriv_radial_residual_zero
+    {f : E → E} {x : ℝ → E} {v : E} {C : E → E → E → E}
+    (hx : HasDerivAt x v 0)
+    (hx' : HasDerivAt (deriv x) (deriv (deriv x) 0) 0)
+    (hf : DifferentiableAt ℝ (fderiv ℝ f) (x 0))
+    (hxd : ∀ᶠ t in 𝓝 0, DifferentiableAt ℝ x t)
+    (hfd : ∀ᶠ t in 𝓝 0, DifferentiableAt ℝ f (x t))
+    (hODE : ∀ᶠ t in 𝓝 0,
+      HasDerivAt (f ∘ x) (- C (deriv x t) (f (x t)) (x t)) t)
+    (hadd : ∀ a b w y, C (a + b) w y = C a w y + C b w y)
+    (hCv : DifferentiableAt ℝ (fun t : ℝ => C v (f (x t)) (x t)) 0)
+    (hCu : DifferentiableAt ℝ
+      (fun t : ℝ => C (deriv x t - v) (f (x t)) (x t)) 0)
+    (hCu' : deriv (fun t : ℝ => C (deriv x t - v) (f (x t)) (x t)) 0 =
+      C (deriv (deriv x) 0) (f (x 0)) (x 0))
+    (hfirst : fderiv ℝ f (x 0) (deriv (deriv x) 0) +
+      C (deriv (deriv x) 0) (f (x 0)) (x 0) = 0) :
+    deriv (fun t : ℝ => fderiv ℝ f (x t) v + C v (f (x t)) (x t)) 0 = 0 := by
+  let u : ℝ → E := fun t => deriv x t - v
+  have hu0 : u 0 = 0 := by
+    dsimp only [u]
+    rw [hx.deriv, sub_self]
+  have hu : HasDerivAt u (deriv (deriv x) 0) 0 := by
+    have hsub : HasDerivAt (deriv x - fun _ : ℝ => v) (deriv (deriv x) 0) 0 := by
+      simpa only [sub_zero] using hx'.sub (hasDerivAt_const (x := 0) (c := v))
+    have hfun : u = (deriv x - fun _ : ℝ => v) := by
+      funext t
+      rfl
+    rw [hfun]
+    exact hsub
+  have hL : DifferentiableAt ℝ (fun t : ℝ => fderiv ℝ f (x t)) 0 :=
+    hf.comp 0 hx.differentiableAt
+  have hAv : DifferentiableAt ℝ (fun t : ℝ => fderiv ℝ f (x t) v) 0 :=
+    hL.clm_apply (differentiableAt_const (x := 0) (c := v))
+  have hM : deriv (fun t : ℝ => fderiv ℝ f (x t) (u t)) 0 =
+      fderiv ℝ f (x 0) (deriv (deriv x) 0) :=
+    deriv_clm_apply_u_zero hL hu hu0
+  have hCsplit : deriv (fun t : ℝ => C (deriv x t) (f (x t)) (x t)) 0 =
+      deriv (fun t : ℝ => C v (f (x t)) (x t)) 0 +
+        deriv (fun t : ℝ => C (u t) (f (x t)) (x t)) 0 := by
+    have hfun : (fun t : ℝ => C (deriv x t) (f (x t)) (x t)) =
+        (fun t : ℝ => C v (f (x t)) (x t)) +
+          (fun t : ℝ => C (u t) (f (x t)) (x t)) := by
+      funext t
+      change C (deriv x t) (f (x t)) (x t) =
+        C v (f (x t)) (x t) + C (deriv x t - v) (f (x t)) (x t)
+      rw [← hadd]
+      congr 1
+      abel
+    rw [hfun]
+    exact deriv_add hCv hCu
+  have hDsplit : deriv (fun t : ℝ => fderiv ℝ f (x t) (deriv x t)) 0 =
+      deriv (fun t : ℝ => fderiv ℝ f (x t) v) 0 +
+        deriv (fun t : ℝ => fderiv ℝ f (x t) (u t)) 0 := by
+    have hfun : (fun t : ℝ => fderiv ℝ f (x t) (deriv x t)) =
+        (fun t : ℝ => fderiv ℝ f (x t) v) +
+          (fun t : ℝ => fderiv ℝ f (x t) (u t)) := by
+      funext t
+      change fderiv ℝ f (x t) (deriv x t) =
+        fderiv ℝ f (x t) v + fderiv ℝ f (x t) (deriv x t - v)
+      rw [map_sub]
+      abel
+    rw [hfun]
+    exact deriv_add hAv (hL.clm_apply hu.differentiableAt)
+  have hD : deriv (deriv (f ∘ x)) 0 =
+      deriv (fun t : ℝ => fderiv ℝ f (x t) (deriv x t)) 0 := by
+    apply Filter.EventuallyEq.deriv_eq
+    filter_upwards [hxd, hfd] with t hxt hft
+    exact (hft.hasFDerivAt.comp_hasDerivAt t hxt.hasDerivAt).deriv
+  have hDneg : deriv (deriv (f ∘ x)) 0 =
+      - deriv (fun t : ℝ => C (deriv x t) (f (x t)) (x t)) 0 := by
+    have heq : deriv (f ∘ x) =ᶠ[𝓝 0]
+        (fun t : ℝ => - C (deriv x t) (f (x t)) (x t)) := by
+      filter_upwards [hODE] with t ht
+      exact ht.deriv
+    rw [heq.deriv_eq]
+    exact deriv.neg
+  have hT : deriv (fun t : ℝ => fderiv ℝ f (x t) v + C v (f (x t)) (x t)) 0 =
+      deriv (fun t : ℝ => fderiv ℝ f (x t) v) 0 +
+        deriv (fun t : ℝ => C v (f (x t)) (x t)) 0 :=
+    deriv_add hAv hCv
+  have hML : deriv (fun t : ℝ => fderiv ℝ f (x t) (u t)) 0 +
+      deriv (fun t : ℝ => C (u t) (f (x t)) (x t)) 0 = 0 := by
+    rw [hM, hCu']
+    exact hfirst
+  have hA : deriv (fun t : ℝ => fderiv ℝ f (x t) v) 0 +
+      deriv (fun t : ℝ => fderiv ℝ f (x t) (u t)) 0 =
+      -(deriv (fun t : ℝ => C v (f (x t)) (x t)) 0 +
+        deriv (fun t : ℝ => C (u t) (f (x t)) (x t)) 0) := by
+    rw [← hDsplit, ← hD, hDneg, hCsplit]
+  rw [hT]
+  have hsum : (deriv (fun t : ℝ => fderiv ℝ f (x t) v) 0 +
+      deriv (fun t : ℝ => C v (f (x t)) (x t)) 0) +
+      (deriv (fun t : ℝ => fderiv ℝ f (x t) (u t)) 0 +
+        deriv (fun t : ℝ => C (u t) (f (x t)) (x t)) 0) = 0 := by
+    calc
+      _ = (deriv (fun t : ℝ => fderiv ℝ f (x t) v) 0 +
+          deriv (fun t : ℝ => fderiv ℝ f (x t) (u t)) 0) +
+          (deriv (fun t : ℝ => C v (f (x t)) (x t)) 0 +
+            deriv (fun t : ℝ => C (u t) (f (x t)) (x t)) 0) := by abel
+      _ = 0 := by rw [hA, neg_add_cancel]
+  simpa only [hML, add_zero] using hsum
+
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
     (g : SmoothRiemannianMetric I M) (p : M) (η₀ : TangentSpace I p)
@@ -1689,8 +1794,7 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
     have hdx : HasDerivAt xcrv (deriv xcrv 0) 0 :=
       (hxcdAt.differentiableAt (by norm_num : (2 : WithTop ℕ∞) ≠ 0)).hasDerivAt
     simpa [hd] using hdx
-  have hησ : ContMDiffAt I I.tangent (∞ : WithTop ℕ∞) (T% σ) p := by
-    simpa [hσ] using hη
+  have hησ : ContMDiffAt I I.tangent (∞ : WithTop ℕ∞) (T% σ) p := hη
   obtain ⟨U, hU, hfcd⟩ := radialTransportSection_chartE_contDiffOn2 (I := I) g p η₀ hη
   obtain ⟨V, hVU, hV_open, hx₀V⟩ := _root_.mem_nhds_iff.mp hU
   have hfcdV : ContDiffOn ℝ 2 f V := hfcd.mono hVU
@@ -1719,6 +1823,15 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
     rw [hγ, extChartAt_source]
     simpa using (radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hX
       ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+  have hsec_eq : ∀ t ∈ Set.Ioo (-1 : ℝ) 1,
+      chartESectionRepr (I := I) p σ (expMap (I := I) g p (t • X)) = sec t := by
+    intro t ht
+    rw [hsec_def, hf]
+    congr 1
+    rw [hxcrv_def]
+    change expMap (I := I) g p (t • X) =
+      (extChartAt I p).symm (chartCurve (I := I) p γ t)
+    rw [chartCurve_def, (extChartAt I p).left_inv (hsrc_γ t ht)]
   have hODE : ∀ᶠ t in 𝓝 0,
       HasDerivAt sec (- chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t)) t := by
     have h0 : (0 : ℝ) ∈ Set.Ioo (-1 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
@@ -1727,13 +1840,7 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
     have hfun : (fun u : ℝ => chartESectionRepr (I := I) p σ (expMap (I := I) g p (u • X))) =ᶠ[𝓝 t]
         sec := by
       filter_upwards [isOpen_Ioo.mem_nhds ht] with u hu
-      rw [hsec_def]
-      rw [hf]
-      congr 1
-      rw [hxcrv_def]
-      change expMap (I := I) g p (u • X) = (extChartAt I p).symm (chartCurve (I := I) p γ u)
-      rw [chartCurve_def]
-      rw [(extChartAt I p).left_inv (hsrc_γ u hu)]
+      exact hsec_eq u hu
     have hval : chartESectionRepr (I := I) p σ (expMap (I := I) g p (t • X)) = sec t :=
       hfun.eq_of_nhds
     have hODE_t' : HasDerivAt sec
@@ -1751,28 +1858,11 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
   have hODE_at0 : HasDerivAt sec (- chartChristoffelContraction (I := I) g p v (sec 0) x₀) 0 := by
     have h' := hODE.self_of_nhds
     rw [hx'.deriv] at h'
-    simpa [hx₀_def] using h'
+    exact h'
   have hs' : deriv sec 0 = - chartChristoffelContraction (I := I) g p v (sec 0) x₀ := hODE_at0.deriv
   have hODE_at0' : HasDerivAt sec (deriv sec 0) 0 := by
     rw [hs']
     exact hODE_at0
-  have hL : DifferentiableAt ℝ (fun t : ℝ => fderiv ℝ f (xcrv t)) 0 := by
-    have h1 : DifferentiableAt ℝ (fun y : E => fderiv ℝ f y) x₀ := hfdAt
-    have h2 : DifferentiableAt ℝ xcrv 0 := hx'.differentiableAt
-    have h := h1.comp 0 h2
-    change DifferentiableAt ℝ (fun t : ℝ => fderiv ℝ f (xcrv t)) 0 at h
-    exact h
-  have hAv : DifferentiableAt ℝ (fun t : ℝ => fderiv ℝ f (xcrv t) v) 0 :=
-    (hL.clm_apply (differentiableAt_const (x := 0) (c := v)))
-  have hA' : deriv (fun t : ℝ => fderiv ℝ f (xcrv t) v) 0 =
-      (fderiv ℝ (fun y : E => fderiv ℝ f y) x₀) v v := by
-    exact deriv_fderiv_apply_along (f := f) (x := xcrv) (e := v) (xu := v)
-      (by rfl) hx' hfdAt
-  have hB' : deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 =
-      (fderiv ℝ (fun y : E => chartChristoffelContraction (I := I) g p v (sec 0) y) x₀) v +
-        chartChristoffelContraction (I := I) g p v (deriv sec 0) x₀ := by
-    exact deriv_chartContraction_constArg_along (I := I) g p (x := xcrv) (s := sec) (e := v)
-      (xu := v) (su := deriv sec 0) hx₀_int (by rfl) hx' hODE_at0'
   let u : ℝ → E := fun t => deriv xcrv t - v
   have hu0 : u 0 = 0 := by
     unfold u
@@ -1782,10 +1872,6 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
     have hsub : HasDerivAt (deriv xcrv - fun _ : ℝ => v) (deriv (deriv xcrv) 0) 0 := by
       simpa [sub_zero] using (hx''.sub (hasDerivAt_const (x := 0) (c := v)))
     exact hsub
-  have hM' : deriv (fun t : ℝ => fderiv ℝ f (xcrv t) (u t)) 0 =
-      (fderiv ℝ f x₀) (deriv (deriv xcrv) 0) := by
-    simpa [u] using deriv_clm_apply_u_zero (L := fun t : ℝ => fderiv ℝ f (xcrv t))
-      (u := u) (u' := deriv (deriv xcrv) 0) hL hu' hu0
   have hL' : deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) 0 =
       chartChristoffelContraction (I := I) g p (deriv (deriv xcrv) 0) (sec 0) x₀ := by
     have hC := deriv_chartChristoffelContraction_along (I := I) g p (x := xcrv) (u := u) (s := sec)
@@ -1848,88 +1934,6 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
     change DifferentiableAt ℝ
       (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) 0 at hc
     exact hc
-  have hCsplit : deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t)) 0 =
-      deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 +
-        deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) 0 := by
-    have hfun : (fun t : ℝ => chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t)) =
-        (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) +
-          (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) := by
-      funext t
-      unfold u
-      change chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t) =
-        chartChristoffelContraction (I := I) g p v (sec t) (xcrv t) +
-          chartChristoffelContraction (I := I) g p (deriv xcrv t - v) (sec t) (xcrv t)
-      rw [show chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t) =
-        chartChristoffelContraction (I := I) g p (v + (deriv xcrv t - v)) (sec t) (xcrv t) from by
-          congr 1
-          abel]
-      rw [ChartChristoffel.contraction_add_left (I := I) (v₁ := v) (v₂ := deriv xcrv t - v) (w := sec t)]
-    rw [hfun]
-    exact deriv_add hBd hLd
-  have hDsplit : deriv (fun t : ℝ => fderiv ℝ f (xcrv t) (deriv xcrv t)) 0 =
-      deriv (fun t : ℝ => fderiv ℝ f (xcrv t) v) 0 +
-        deriv (fun t : ℝ => fderiv ℝ f (xcrv t) (u t)) 0 := by
-    have hfun : (fun t : ℝ => fderiv ℝ f (xcrv t) (deriv xcrv t)) =
-        (fun t : ℝ => fderiv ℝ f (xcrv t) v) + (fun t : ℝ => fderiv ℝ f (xcrv t) (u t)) := by
-      funext t
-      unfold u
-      change (fderiv ℝ f (xcrv t)) (deriv xcrv t) =
-        (fderiv ℝ f (xcrv t)) v + (fderiv ℝ f (xcrv t)) (deriv xcrv t - v)
-      rw [map_sub]
-      abel
-    rw [hfun]
-    exact deriv_add hAv (hL.clm_apply hu'.differentiableAt)
-  have hD : deriv (deriv sec) 0 = deriv (fun t : ℝ => fderiv ℝ f (xcrv t) (deriv xcrv t)) 0 := by
-    have hx_in_V_nhd : {t : ℝ | xcrv t ∈ V} ∈ 𝓝 0 := by
-      have hcont : ContinuousAt xcrv 0 := hx'.continuousAt
-      exact hcont.preimage_mem_nhds (hV_open.mem_nhds hx₀V')
-    have h1 : (fun t : ℝ => deriv sec t) =ᶠ[𝓝 0] (fun t : ℝ => fderiv ℝ f (xcrv t) (deriv xcrv t)) := by
-      have h0 : (0 : ℝ) ∈ Set.Ioo (-1 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
-      filter_upwards [isOpen_Ioo.mem_nhds h0, hx_in_V_nhd] with t ht hxtV
-      have hderiv_comp : deriv (f ∘ xcrv) t = fderiv ℝ f (xcrv t) (deriv xcrv t) := by
-        have hxd : DifferentiableAt ℝ xcrv t := by
-          have hs : ‖t • (X : E)‖ < expMapC2Radius (I := I) g p :=
-            norm_smul_lt_expMapC2Radius_of_lt_radialRadius (I := I) g p hX
-              ⟨by linarith [ht.1], by linarith [ht.2]⟩
-          have hdom_t : {s : ℝ | ‖s • (X : E)‖ < expMapC2Radius (I := I) g p} ∈ 𝓝 t :=
-            (radialCurve_domain_isOpen (I := I) g p X).mem_nhds hs
-          have hx2 : ContDiffAt ℝ 2 xcrv t := hxcd.contDiffAt hdom_t
-          exact (hx2.differentiableAt (by norm_num : (2 : WithTop ℕ∞) ≠ 0))
-        have hfd_t : DifferentiableAt ℝ f (xcrv t) :=
-          (hfcdV.differentiableOn (by norm_num : (2 : WithTop ℕ∞) ≠ 0) (xcrv t) hxtV).differentiableAt
-            (hV_open.mem_nhds hxtV)
-        have hfdF : HasFDerivAt f (fderiv ℝ f (xcrv t)) (xcrv t) := hfd_t.hasFDerivAt
-        have hcomp : HasDerivAt (f ∘ xcrv) ((fderiv ℝ f (xcrv t)) (deriv xcrv t)) t := by
-          simpa using (hfdF.comp_hasDerivAt t hxd.hasDerivAt)
-        exact hcomp.deriv
-      have hs_eq : deriv sec t = deriv (f ∘ xcrv) t := by
-        rw [hsec_def]
-        congr 1
-      rw [hs_eq, hderiv_comp]
-    exact (h1.deriv_eq)
-  have hDneg : deriv (deriv sec) 0 = - deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t)) 0 := by
-    have h1 : (fun t : ℝ => deriv sec t) =ᶠ[𝓝 0]
-        (fun t : ℝ => - chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t)) := by
-      filter_upwards [hODE] with t ht
-      exact ht.deriv
-    have h2 : deriv (deriv sec) 0 = deriv (fun t : ℝ =>
-        - chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t)) 0 := h1.deriv_eq
-    rw [h2]
-    rw [show (fun t : ℝ => - chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t)) =
-        (- fun t : ℝ => chartChristoffelContraction (I := I) g p (deriv xcrv t) (sec t) (xcrv t)) from rfl]
-    exact deriv.neg
-  have hT : deriv (fun t : ℝ =>
-      fderiv ℝ f (xcrv t) v +
-        chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 =
-      deriv (fun t : ℝ => fderiv ℝ f (xcrv t) v) 0 +
-        deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 := by
-    have hfun : (fun t : ℝ => fderiv ℝ f (xcrv t) v +
-          chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) =
-        (fun t : ℝ => fderiv ℝ f (xcrv t) v) + (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) := by
-      funext t
-      rfl
-    rw [hfun]
-    exact deriv_add hAv hBd
   have hfirst : fderiv ℝ f x₀ (deriv (deriv xcrv) 0) +
       chartChristoffelContraction (I := I) g p (deriv (deriv xcrv) 0) (sec 0) x₀ = 0 := by
     have hfo := radialTransportSection_chartE_firstOrder (I := I) g p η₀ (hησ.mdifferentiableAt (by decide))
@@ -1942,43 +1946,27 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
       change chartESectionRepr (I := I) p σ ((extChartAt I p).symm ((extChartAt I p) p)) =
         chartESectionRepr (I := I) p σ p
       rw [(extChartAt I p).left_inv (by rw [extChartAt_source]; exact mem_chart_source H p)]
-    rw [hf]
-    simpa [hx₀_eq, hs0_eq, hσ] using hfo
-  have hML : deriv (fun t : ℝ => fderiv ℝ f (xcrv t) (u t)) 0 +
-      deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) 0 = 0 := by
-    rw [hM', hL']
-    exact hfirst
+    rw [hf, hx₀_eq, hs0_eq]
+    exact hfo
+  have hxd_nhd : ∀ᶠ t in 𝓝 0, DifferentiableAt ℝ xcrv t := by
+    filter_upwards [hdom_nhd] with t ht
+    exact (hxcd.differentiableOn (by norm_num : (2 : WithTop ℕ∞) ≠ 0) t ht).differentiableAt
+      ((radialCurve_domain_isOpen (I := I) g p X).mem_nhds ht)
+  have hfd_nhd : ∀ᶠ t in 𝓝 0, DifferentiableAt ℝ f (xcrv t) := by
+    have hx_in_V_nhd : {t : ℝ | xcrv t ∈ V} ∈ 𝓝 0 :=
+      hx'.continuousAt.preimage_mem_nhds (hV_open.mem_nhds hx₀V')
+    filter_upwards [hx_in_V_nhd] with t ht
+    exact (hfcdV.differentiableOn (by norm_num : (2 : WithTop ℕ∞) ≠ 0) (xcrv t) ht).differentiableAt
+      (hV_open.mem_nhds ht)
   have hfinal : deriv (fun t : ℝ =>
       fderiv ℝ f (xcrv t) v +
-        chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 = 0 := by
-    have hA : deriv (fun t : ℝ => fderiv ℝ f (xcrv t) v) 0 +
-        deriv (fun t : ℝ => fderiv ℝ f (xcrv t) (u t)) 0 = - (deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 +
-          deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) 0) := by
-      rw [← hDsplit]
-      rw [← hD]
-      rw [hDneg]
-      rw [hCsplit]
-    have hML' : deriv (fun t : ℝ => fderiv ℝ f (xcrv t) (u t)) 0 +
-        deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) 0 = 0 := hML
-    have hsum0 : deriv (fun t : ℝ => fderiv ℝ f (xcrv t) v) 0 +
-        deriv (fun t : ℝ => fderiv ℝ f (xcrv t) (u t)) 0 +
-        deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 +
-        deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) 0 = 0 := by
-      rw [hA]
-      abel
-    have h1 : (deriv (fun t : ℝ => fderiv ℝ f (xcrv t) v) 0 +
-        deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0) +
-        (deriv (fun t : ℝ => fderiv ℝ f (xcrv t) (u t)) 0 +
-          deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p (u t) (sec t) (xcrv t)) 0) = 0 := by
-      rw [← hsum0]
-      ac_rfl
-    have h2 : (deriv (fun t : ℝ => fderiv ℝ f (xcrv t) v) 0 +
-        deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0) + 0 = 0 := by
-      rwa [hML'] at h1
-    have hA'B' : deriv (fun t : ℝ => fderiv ℝ f (xcrv t) v) 0 +
-        deriv (fun t : ℝ => chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 = 0 := by
-      exact (add_zero _).symm.trans h2
-    rwa [hT]
+        chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) 0 = 0 :=
+    deriv_radial_residual_zero (f := f) (x := xcrv) (v := v)
+      (C := chartChristoffelContraction (I := I) g p) hx' hx'' hfdAt hxd_nhd hfd_nhd hODE
+      (by
+        intro a b w y
+        rw [ChartChristoffel.contraction_add_left (I := I) (v₁ := a) (v₂ := b) (w := w)])
+      hBd hLd hL' hfirst
   have hfun_eq : (fun t : ℝ =>
       (fderiv ℝ (chartESectionRepr (I := I) p σ ∘ (extChartAt I p).symm) (chartCurve (I := I) p γ t))
         (X : E) +
@@ -1988,15 +1976,7 @@ private lemma radialTransportSection_chartDirSecondDerivAlongRadial_zero
       (fun t : ℝ => fderiv ℝ f (xcrv t) v + chartChristoffelContraction (I := I) g p v (sec t) (xcrv t)) := by
     have h0 : (0 : ℝ) ∈ Set.Ioo (-1 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
     filter_upwards [isOpen_Ioo.mem_nhds h0] with t ht
-    have hsec_eq : chartESectionRepr (I := I) p σ (expMap (I := I) g p (t • X)) = sec t := by
-      rw [hsec_def]
-      rw [hf]
-      congr 1
-      rw [hxcrv_def]
-      change expMap (I := I) g p (t • X) = (extChartAt I p).symm (chartCurve (I := I) p γ t)
-      rw [chartCurve_def]
-      rw [(extChartAt I p).left_inv (hsrc_γ t ht)]
-    rw [← hf, ← hv_def, hsec_eq]
+    rw [← hf, ← hv_def, hsec_eq t ht]
   have hderiv_eq : deriv (fun t : ℝ =>
       (fderiv ℝ (chartESectionRepr (I := I) p σ ∘ (extChartAt I p).symm) (chartCurve (I := I) p γ t))
         (X : E) +

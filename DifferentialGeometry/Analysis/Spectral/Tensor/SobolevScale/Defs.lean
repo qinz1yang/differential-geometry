@@ -135,9 +135,7 @@ lemma tensorL2Coeff_smul {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     tensorL2Coeff (I := I) (M := M) h_compact (c • T) i =
       c * tensorL2Coeff (I := I) (M := M) h_compact T i := by
-  unfold tensorL2Coeff
-  rw [map_smul]
-  rfl
+  rw [tensorL2Coeff_eq_inner, inner_smul_right, tensorL2Coeff_eq_inner]
 
 structure TensorHs (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ) where
   coeff : TensorEigenIdx (I := I) (M := M) g r s → ℝ

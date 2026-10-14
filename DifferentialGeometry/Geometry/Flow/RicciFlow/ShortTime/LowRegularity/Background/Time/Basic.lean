@@ -1533,44 +1533,13 @@ theorem radialSecondOrderActionBackground_lipschitz
     have hSV :
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (S - V)‖ ≤
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ := by
-      have hrad := lowRadial_lip (I := I) (M := M) g hr0 T U
-      have hmapSV :
-          ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (S - V) =
-            ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S -
-              ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) V := by
-        simpa only [ccToHsLin_apply] using
-          map_sub (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) S V
-      have hmapTU :
-          ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U) =
-            ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
-              ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U := by
-        simpa only [ccToHsLin_apply] using
-          map_sub (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ)) T U
-      rw [hmapSV, hmapTU]
-      simpa only [S, V] using hrad
+      rw [ccToHsSub_bg, ccToHsSub_bg]
+      exact lowRadial_lip (I := I) (M := M) g hr0 T U
     have hbound :
         C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (S - V)‖ ≤
           C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ :=
       mul_le_mul_of_nonneg_left hSV hC
-    refine ⟨?_, ?_⟩
-    · have hHi' :
-          ‖(lowCoreActionCoefficientsBackground (I := I) (M := M)
-              g gB hr0 hδ0 hδ_le hreal' T).secondOrderActionFourthToSecondOrder (I := I) (M := M) -
-            (lowCoreActionCoefficientsBackground (I := I) (M := M)
-              g gB hr0 hδ0 hδ_le hreal' U).secondOrderActionFourthToSecondOrder (I := I) (M := M)‖ ≤
-            C * ‖ccTensorToHs (I := I) (M := M)
-              g 2 (2 : ℝ) (S - V)‖ := by
-        simpa only [lowCoreActionCoefficientsBackground, S, V] using hHi
-      exact hHi'.trans hbound
-    · have hLo' :
-          ‖(lowCoreActionCoefficientsBackground (I := I) (M := M)
-              g gB hr0 hδ0 hδ_le hreal' T).secondOrderActionThirdToFirstOrder (I := I) (M := M) -
-            (lowCoreActionCoefficientsBackground (I := I) (M := M)
-              g gB hr0 hδ0 hδ_le hreal' U).secondOrderActionThirdToFirstOrder (I := I) (M := M)‖ ≤
-            C * ‖ccTensorToHs (I := I) (M := M)
-              g 2 (2 : ℝ) (S - V)‖ := by
-        simpa only [lowCoreActionCoefficientsBackground, S, V] using hLo
-      exact hLo'.trans hbound
+    exact ⟨hHi.trans hbound, hLo.trans hbound⟩
   have hHiPair : ∀ T U : SmoothCcTensor g 0 2,
       ‖(lowCoreActionCoefficientsBackground (I := I) (M := M)
           g gB hr0 hδ0 hδ_le hreal' T).secondOrderActionFourthToSecondOrder (I := I) (M := M) -
@@ -1588,14 +1557,14 @@ theorem radialSecondOrderActionBackground_lipschitz
   have hHiLip : LipschitzWith ⟨C, hC⟩
       (lowerScaleSecondOrderActionFourthToSecondOrderBackground (I := I) (M := M)
         g gB hr0 hδ0 hδ_le hreal') := by
-    simpa only [lowerScaleSecondOrderActionFourthToSecondOrderBackground] using
+    exact
       lowBackground_ext_lip (I := I) (M := M)
         g gB hr0 hδ0 hδ_le hreal'
           (fun A => A.secondOrderActionFourthToSecondOrder (I := I) (M := M)) hC hHiPair
   have hLoLip : LipschitzWith ⟨C, hC⟩
       (lowerScaleSecondOrderActionThirdToFirstOrderBackground (I := I) (M := M)
         g gB hr0 hδ0 hδ_le hreal') := by
-    simpa only [lowerScaleSecondOrderActionThirdToFirstOrderBackground] using
+    exact
       lowBackground_ext_lip (I := I) (M := M)
         g gB hr0 hδ0 hδ_le hreal'
           (fun A => A.secondOrderActionThirdToFirstOrder (I := I) (M := M)) hC hLoPair
@@ -1606,7 +1575,7 @@ theorem radialSecondOrderActionBackground_lipschitz
         (lowCoreActionCoefficientsBackground (I := I) (M := M)
           g gB hr0 hδ0 hδ_le hreal' T).secondOrderActionFourthToSecondOrder (I := I) (M := M) := by
     intro T
-    simpa only [lowerScaleSecondOrderActionFourthToSecondOrderBackground] using
+    exact
       lowBackground_ext_core (I := I) (M := M)
         g gB hr0 hδ0 hδ_le hreal'
           (fun A => A.secondOrderActionFourthToSecondOrder (I := I) (M := M)) hC hHiPair T
@@ -1617,7 +1586,7 @@ theorem radialSecondOrderActionBackground_lipschitz
         (lowCoreActionCoefficientsBackground (I := I) (M := M)
           g gB hr0 hδ0 hδ_le hreal' T).secondOrderActionThirdToFirstOrder (I := I) (M := M) := by
     intro T
-    simpa only [lowerScaleSecondOrderActionThirdToFirstOrderBackground] using
+    exact
       lowBackground_ext_core (I := I) (M := M)
         g gB hr0 hδ0 hδ_le hreal'
           (fun A => A.secondOrderActionThirdToFirstOrder (I := I) (M := M)) hC hLoPair T

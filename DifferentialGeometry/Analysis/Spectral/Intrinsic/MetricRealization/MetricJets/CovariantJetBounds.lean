@@ -752,18 +752,18 @@ theorem euclidPartial2_chartPushedRaw_abs_le_covariantJet_terms
           (rawComponentEuclid (I := I) (M := M) g_bg 0 2 α S p.1 p.2) y' with hDsum_def
   have hform := covDerivComponent_second_eq_iteratedFDeriv_add_lowerOrder (I := I) (M := M)
     g_bg 0 2 α S a c (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx hy'_target
-  rw [← hA_def, ← hBsum_def, ← hDsum_def] at hform
+  change A = _ + Bsum + Dsum at hform
   have h_target : euclidPartial (E := E) c
         (euclidPartial (E := E) a
           (chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g_bg 0 2 S α
               (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx))) y' = A - (Bsum + Dsum) := by
-    linarith [hform]
+    apply (eq_sub_iff_add_eq).2
+    simpa only [add_assoc] using hform.symm
   rw [h_target]
   have h_dc : |A| ≤ Craw4 * ‖(covGrad (I := I) (M := M) g_bg 0 3
-          (covGrad (I := I) (M := M) g_bg 0 2 S)).toSection b₀‖ + CLO3 * N1 := by
-    rw [hA_def, hN1_def]
-    exact euclidPartial_covDerivComponentEuclid_abs_le (I := I) g_bg α hKsub Craw4 hCraw4_bd CLO3
+          (covGrad (I := I) (M := M) g_bg 0 2 S)).toSection b₀‖ + CLO3 * N1 :=
+    euclidPartial_covDerivComponentEuclid_abs_le (I := I) g_bg α hKsub Craw4 hCraw4_bd CLO3
       hCLO3_bd S c a Jdx hy'
   have hN0_nn : 0 ≤ N0 := norm_nonneg _
   have hN1_nn : 0 ≤ N1 := norm_nonneg _
@@ -780,10 +780,11 @@ theorem euclidPartial2_chartPushedRaw_abs_le_covariantJet_terms
       rw [rawComponentEuclid_def, hp1, hN0_def]; exact hCraw2_bd S b₀ hb₀_image p.2
     exact mul_le_mul (hCval_bd a c p.1 Jdx p.2 y' hy') h_raw (abs_nonneg _) hCval_nn
   have h_val_sum : |Bsum| ≤ Npairs * (Cval * Craw2) * N0 := by
-    rw [hBsum_def]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     refine (Finset.sum_le_sum (fun p _ => h_val_term p)).trans ?_
-    rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, ← hNpairs_def]; ring_nf; rfl
+    rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, ← hNpairs_def]
+    simp only [mul_assoc]
+    exact le_rfl
   have h_grad_term : ∀ p : (Fin 0 → Fin (Module.finrank ℝ E)) ×
         (Fin 2 → Fin (Module.finrank ℝ E)),
       |secondCovDerivLOGradCoeff (I := I) (M := M) g_bg 0 2 α a
@@ -809,16 +810,22 @@ theorem euclidPartial2_chartPushedRaw_abs_le_covariantJet_terms
         S α c p.2 hy'_target]
       have h_raw3 := hCraw3_bd (covGrad (I := I) (M := M) g_bg 0 2 S) b₀ hb₀_image (Fin.cons c p.2)
       have h_lo2 := hCLO2_bd S c p.2 y' hy'
-      rw [← hN1_def] at h_raw3
-      rw [← hN0_def] at h_lo2
-      refine (abs_sub _ _).trans ?_
-      nlinarith only [h_raw3, h_lo2, hCLO2_nn, hCraw3_nn, hN1_nn, hN0_nn]
+      change _ ≤ Craw3 * N1 at h_raw3
+      change _ ≤ CLO2 * N0 at h_lo2
+      refine (abs_sub _ _).trans ((add_le_add h_raw3 h_lo2).trans ?_)
+      calc Craw3 * N1 + CLO2 * N0
+          ≤ Craw3 * (N1 + N0) + CLO2 * (N1 + N0) :=
+            add_le_add
+              (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hN0_nn) hCraw3_nn)
+              (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left hN1_nn) hCLO2_nn)
+        _ = (Craw3 + CLO2) * (N1 + N0) := (add_mul _ _ _).symm
     exact mul_le_mul (hCgrd_bd a p.1 Jdx p.2 y' hy') h_draw (abs_nonneg _) hCgrd_nn
   have h_grad_sum : |Dsum| ≤ Npairs * (Cgrd * (Craw3 + CLO2)) * (N1 + N0) := by
-    rw [hDsum_def]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     refine (Finset.sum_le_sum (fun p _ => h_grad_term p)).trans ?_
-    rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, ← hNpairs_def]; ring_nf; rfl
+    rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, ← hNpairs_def]
+    simp only [mul_assoc]
+    exact le_rfl
   refine (abs_sub _ _).trans ?_
   exact add_le_add h_dc ((abs_add_le _ _).trans (add_le_add h_val_sum h_grad_sum))
 

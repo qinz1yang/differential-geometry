@@ -135,6 +135,35 @@ end Model
 
 section BlockBounds
 
+private theorem tcp_slim_affine_block_bounds_KA6_BAUGP (Δ s : ℝ) (hΔ : 1 ≤ Δ)
+    (hs : 99 / 100 ≤ s) (A : ℝ² →L[ℝ] ℝ) (hA : ‖A‖ ≤ 1) (c : ℝ) (b : ℝ²) :
+    ‖fderiv ℝ (fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) s (A a + c))) b‖ ≤
+        tcpBlockBound ∧
+      ‖fderiv ℝ (fderiv ℝ
+        (fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) s (A a + c)))) b‖ ≤
+        tcpBlockBound := by
+  have hB0 : 0 ≤ tcpBlockBound := le_trans zero_le_one one_le_tcpBlockBound
+  have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
+  have hW (y : ℝ) := sgpModelBlock_derivative_bounds hℓ hs y
+  have hsP : 50 * (sgpProfileBound + 1) ≤ tcpBlockBound := by
+    linarith only [tcpProfileBound_spec.2.1, tcpBlockBound_ge_KA6.1]
+  exact tcp_lifted_block_bounds_KA6 (W := sgpModelBlock (10 ^ 5 * Δ) s)
+    (B := tcpBlockBound) ((contDiff_sgpModelBlock (10 ^ 5 * Δ) s).of_le (by simp)) hB0
+    (fun y => (hW y).1.trans hsP) (fun y => (hW y).2.trans hsP) A hA c b
+
+private theorem tcp_zero_affine_block_bounds_KA6_BAUGP (R : ℝ) (hR : 1 ≤ R)
+    (A : ℝ² →L[ℝ] ℝ) (hA : ‖A‖ ≤ 1) (c : ℝ) (b : ℝ²) :
+    ‖fderiv ℝ (fun a => blockLift_KC3 (zeroModelBlock R (A a + c))) b‖ ≤ tcpBlockBound ∧
+      ‖fderiv ℝ (fderiv ℝ (fun a => blockLift_KC3 (zeroModelBlock R (A a + c)))) b‖ ≤
+        tcpBlockBound := by
+  have hB0 : 0 ≤ tcpBlockBound := le_trans zero_le_one one_le_tcpBlockBound
+  have hW (y : ℝ) := zeroModelBlock_derivative_bounds hR y
+  have hzP : 50 * (zeroProfileBound + 1) ≤ tcpBlockBound := by
+    linarith only [tcpProfileBound_spec.2.2.1, tcpBlockBound_ge_KA6.1]
+  exact tcp_lifted_block_bounds_KA6 (W := zeroModelBlock R) (B := tcpBlockBound)
+    ((contDiff_zeroModelBlock R).of_le (by simp)) hB0
+    (fun y => (hW y).1.trans hzP) (fun y => (hW y).2.trans hzP) A hA c b
+
 end BlockBounds
 
 section ModelFacts
@@ -324,9 +353,6 @@ theorem tcpModelComponent_bounds_KA6_BAUGP
       ‖fderiv ℝ (fderiv ℝ (tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ t)) b‖ ≤
         tcpBlockBound := by
   have hB1 := one_le_tcpBlockBound
-  have hB0 : 0 ≤ tcpBlockBound := by linarith
-  have hge := tcpBlockBound_ge_KA6.1
-  have hP := tcpProfileBound_spec
   have hnet := tcp_network_component_bounds_KA6_BAUGP L Z i Se A1 c1 Bτ cτ hΔ hE hB hcountE
   rcases t with j | j | j | k | q
   · simp only [tcpModelComponent_BAUGP]
@@ -336,11 +362,8 @@ theorem tcpModelComponent_bounds_KA6_BAUGP
     · exact zero_block_bounds_KA6 b
   · simp only [tcpModelComponent_BAUGP]
     split_ifs with hjS
-    · have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith
-      have hW (y : ℝ) := sgpModelBlock_derivative_bounds hℓ (hS j hjS).2 y
-      have hsP : 50 * (sgpProfileBound + 1) ≤ tcpBlockBound := by linarith [hP.2.1]
-      exact tcp_lifted_block_bounds_KA6 ((contDiff_sgpModelBlock _ _).of_le (by simp)) hB0
-        (fun y => (hW y).1.trans hsP) (fun y => (hW y).2.trans hsP) _ (hS j hjS).1 _ b
+    · exact tcp_slim_affine_block_bounds_KA6_BAUGP Δ (ρ j.1 / ρ i) hΔ (hS j hjS).2
+        (A1 (.inr (.inl j))) (hS j hjS).1 (c1 (.inr (.inl j))) b
     · exact zero_block_bounds_KA6 b
   · simp only [tcpModelComponent_BAUGP]
     split_ifs with hj
@@ -348,10 +371,10 @@ theorem tcpModelComponent_bounds_KA6_BAUGP
     · exact zero_block_bounds_KA6 b
   · simp only [tcpModelComponent_BAUGP]
     split_ifs with hkS
-    · have hW (y : ℝ) := zeroModelBlock_derivative_bounds (hZ k hkS).2 y
-      have hzP : 50 * (zeroProfileBound + 1) ≤ tcpBlockBound := by linarith [hP.2.2.1]
-      exact tcp_lifted_block_bounds_KA6 ((contDiff_zeroModelBlock _).of_le (by simp)) hB0
-        (fun y => (hW y).1.trans hzP) (fun y => (hW y).2.trans hzP) _ (hZ k hkS).1 _ b
+    · exact tcp_zero_affine_block_bounds_KA6_BAUGP
+        ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i) (hZ k hkS).2
+        (A1 (.inr (.inr (.inr (.inl k))))) (hZ k hkS).1
+        (c1 (.inr (.inr (.inr (.inl k))))) b
     · exact zero_block_bounds_KA6 b
   · cases q
     · exact scale_block_bounds_KA6 b

@@ -101,79 +101,44 @@ private theorem pureRFrozenDirCLM_frame_independent
     inferInstanceAs (T2Space (Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y))
   have : FiniteDimensional ℝ (TensorRSSpace 0 m I y) :=
     inferInstanceAs (FiniteDimensional ℝ (Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y))
-  set scalarize : TensorRSSpace 0 m I y →L[ℝ] ℝ :=
+  let scalarize : TensorRSSpace 0 m I y →L[ℝ] ℝ :=
     LinearMap.toContinuousLinearMap
       { toFun := fun T => Tensor0SSpace.toModel
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from T) D) mtail
         map_add' := fun T T' => by
           change Tensor0SSpace.toModel ((T + T') D) mtail =
             Tensor0SSpace.toModel (T D) mtail + Tensor0SSpace.toModel (T' D) mtail
-          rw [add_apply, Tensor0SSpace.toModel_add,
-            add_apply]
+          rw [add_apply, Tensor0SSpace.toModel_add, add_apply]
         map_smul' := fun c T => by
           change Tensor0SSpace.toModel ((c • T) D) mtail = c • Tensor0SSpace.toModel (T D) mtail
-          rw [smul_apply, Tensor0SSpace.toModel_smul,
-            smul_apply] }
-    with hscalarize_def
-  have hscalarize_apply : ∀ T : TensorRSSpace 0 m I y,
-      scalarize T = Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from T) D) mtail := by
-    intro T
-    rw [hscalarize_def, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
-  set Hb : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
+          rw [smul_apply, Tensor0SSpace.toModel_smul, smul_apply] }
+  let R := pureRSlot0BilinAt (I := I) (M := M) g m (fun b : M => W.toSection b) y v
+  let Hb : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
     LinearMap.toContinuousLinearMap
-      { toFun := fun X => scalarize.comp
-          (pureRSlot0BilinAt (I := I) (M := M) g m (fun b : M => W.toSection b) y v X)
+      { toFun := fun X => scalarize.comp (R X)
         map_add' := fun X X' => by
-          ext Y
-          change scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-              (fun b : M => W.toSection b) y v (X + X') Y) =
-            scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-                (fun b : M => W.toSection b) y v X Y) +
-              scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-                (fun b : M => W.toSection b) y v X' Y)
-          rw [map_add (pureRSlot0BilinAt (I := I) (M := M) g m
-            (fun b : M => W.toSection b) y v) X X',
-            add_apply, map_add scalarize]
+          refine ContinuousLinearMap.ext (fun Y => ?_)
+          change scalarize (R (X + X') Y) = scalarize (R X Y) + scalarize (R X' Y)
+          rw [map_add R, add_apply, map_add scalarize]
         map_smul' := fun c X => by
-          ext Y
-          change scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-              (fun b : M => W.toSection b) y v (c • X) Y) =
-            c • scalarize (pureRSlot0BilinAt (I := I) (M := M) g m
-              (fun b : M => W.toSection b) y v X Y)
-          rw [map_smul (pureRSlot0BilinAt (I := I) (M := M) g m
-            (fun b : M => W.toSection b) y v) c X,
-            smul_apply, map_smul scalarize] }
-    with hHb_def
-  have hHb_apply : ∀ X Y : TangentSpace I y,
-      Hb X Y = Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from
-          pureRSlot0BilinAt (I := I) (M := M) g m (fun b : M => W.toSection b) y v X Y) D)
-            mtail := by
-    intro X Y
-    rw [hHb_def, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-      ContinuousLinearMap.comp_apply, hscalarize_apply]
-  have hframe : ∀ (F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b),
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from
-          pureRFrozenDirCLM (I := I) (M := M) g m F (fun b : M => W.toSection b) y v) D) mtail =
+          refine ContinuousLinearMap.ext (fun Y => ?_)
+          change scalarize (R (c • X) Y) = c • scalarize (R X Y)
+          rw [map_smul R, smul_apply, map_smul scalarize] }
+  have hframe (F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) :
+      scalarize (pureRFrozenDirCLM (I := I) (M := M) g m F
+        (fun b : M => W.toSection b) y v) =
       ∑ i : Fin (Module.finrank ℝ E), Hb (F i y) (F i y) := by
-    intro F
-    have hsum_apply :
-        (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from
-          pureRFrozenDirCLM (I := I) (M := M) g m F (fun b : M => W.toSection b) y v) D =
-        ∑ i : Fin (Module.finrank ℝ E),
-          (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from
-            riemannOp (tensorCov (I := I) g 0 m) y (F i y) v
-              ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W.toSection y) (F i y))) D := by
-      rw [pureRFrozenDirCLM_apply, sum_apply]
-    rw [hsum_apply, ← Tensor0SSpace.toModelL_apply, map_sum, sum_apply]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [Tensor0SSpace.toModelL_apply, hHb_apply (F i y) (F i y),
-      pureRSlot0BilinAt_frame_summand (I := I) (M := M) g m W F i y v]
+    rw [pureRFrozenDirCLM_apply, map_sum]
+    exact Finset.sum_congr rfl (fun i _ => rfl)
+  change scalarize (pureRFrozenDirCLM (I := I) (M := M) g m B
+      (fun b : M => W.toSection b) y v) =
+    scalarize (pureRFrozenDirCLM (I := I) (M := M) g m C
+      (fun b : M => W.toSection b) y v)
   rw [hframe B, hframe C]
-  rw [orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => B i y) hB_orth,
-    orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => C i y) hC_orth]
+  exact (orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb
+    (fun i => B i y) hB_orth).trans
+      (orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb
+        (fun i => C i y) hC_orth).symm
 
 noncomputable def pureRGenuineEndoFib
     (g : SmoothRiemannianMetric I M) (m : ℕ)

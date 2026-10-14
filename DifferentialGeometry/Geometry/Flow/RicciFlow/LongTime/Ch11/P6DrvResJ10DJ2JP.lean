@@ -751,12 +751,11 @@ theorem hDrvJ_of_drvRes_DT_RX_HSX_JP {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius) ∧
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-            ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T := by
-  have hbridge := hDrvJ_of_drvRes_DT_RX_HSX (P := P) (g := g) (F := F) (q := q)
-    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt)
+            ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
+  @hDrvJ_of_drvRes_DT_RX_HSX P g F q ε C1 C2 Ctime T₀ Qt
     hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResE_DT_RX_of_DJ2_JP hder hanti hC2 hres)
-  exact hbridge
+    (@drvResE_DT_RX_of_DJ2_JP P g F q records ε C1 C2 Ctime T₀ Qt
+      hder hanti hC2 hres)
 theorem hDext_of_drvRes_DT_RX_HSX_JP {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ}

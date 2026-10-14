@@ -133,8 +133,7 @@ private lemma ricciContractionRemainderPermutationValue_succ {m : ℕ} (τ : Equ
       simp [hj2vv]
     rw [harg0]
     unfold ricciContractionRemainderPermutationValue
-    simp only [h0]
-    split_ifs <;> omega
+    rw [ite_eq_left rfl, ite_eq_left h0]
   · rw [dite_eq_right h0] at hj1
     rw [swap_zero_one_val (m := m) ⟨(j : ℕ) - 1, by omega⟩] at hj1
     simp only [] at hj1
@@ -150,8 +149,7 @@ private lemma ricciContractionRemainderPermutationValue_succ {m : ℕ} (τ : Equ
         simp [hj2vv]
       rw [harg1]
       unfold ricciContractionRemainderPermutationValue
-      simp only [h1]
-      split_ifs <;> omega
+      rw [ite_eq_right (by decide : ¬ ((1 : ℕ) = 0)), ite_eq_left rfl, ite_eq_right h0, ite_eq_left h1]
     · by_cases h2 : (j : ℕ) = 2
       · have hj1v : (j1 : ℕ) = 1 := by
           rw [hj1]
@@ -160,8 +158,8 @@ private lemma ricciContractionRemainderPermutationValue_succ {m : ℕ} (τ : Equ
           rw [hj2_def, hj2v, ite_eq_right (by omega), ite_eq_left hj1v]
         rw [dite_eq_left hj2vv]
         unfold ricciContractionRemainderPermutationValue
-        simp only [h2]
-        split_ifs <;> omega
+        rw [ite_eq_right h0, ite_eq_right h1, ite_eq_left (show (j : ℕ) < (i + 1) + 2 by omega)]
+        omega
       · have hj1v : (j1 : ℕ) = (j : ℕ) := by
           rw [hj1]
           rw [ite_eq_right (by omega), ite_eq_right (by omega)]
@@ -173,7 +171,15 @@ private lemma ricciContractionRemainderPermutationValue_succ {m : ℕ} (τ : Equ
         have harg : ((⟨(j2 : ℕ) - 1, by omega⟩ : Fin (m + 2)) : ℕ) = (j : ℕ) - 1 := by
           simp [hj2vv]
         rw [harg]
+        have hj_ge : 3 ≤ (j : ℕ) := by omega
         unfold ricciContractionRemainderPermutationValue
+        rw [ite_eq_right (show ¬ ((j : ℕ) - 1 = 0) by omega),
+          ite_eq_right (show ¬ ((j : ℕ) - 1 = 1) by omega), ite_eq_right h0, ite_eq_right h1]
+        have hlt : (j : ℕ) - 1 < i + 2 ↔ (j : ℕ) < (i + 1) + 2 := by omega
+        have heq2 : (j : ℕ) - 1 = i + 2 ↔ (j : ℕ) = (i + 1) + 2 := by omega
+        have heq3 : (j : ℕ) - 1 = i + 3 ↔ (j : ℕ) = (i + 1) + 3 := by omega
+        have heq4 : (j : ℕ) - 1 = i + 4 ↔ (j : ℕ) = (i + 1) + 4 := by omega
+        simp only [hlt, heq2, heq3, heq4]
         split_ifs <;> omega
 
 omit [BoundarylessManifold I M] in
@@ -1253,7 +1259,8 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
   set Zc : (Fin (2 + i) → Fin n) → Fin n → Fin n → ℝ := fun J p q =>
     Zm (fun t => tangentSpaceModelContinuousLinearEquiv (I := I) x
       (e (ricciContractionRemainderFrameIndex i J p q t))) with hZc_def
-  rw [riemannianFiberNormSq_eq_sum_componentSq_of_horth_pt (I := I) (M := M) g₀ 2 (2 + i) x _ e hnE horth]
+  refine (riemannianFiberNormSq_eq_sum_componentSq_of_horth_pt
+    (I := I) (M := M) g₀ 2 (2 + i) x _ e hnE horth).trans_le ?_
   have hexp_fa : ∀ c : Fin (Module.finrank ℝ E),
       tangentSpaceModelContinuousLinearEquiv (I := I) x
           (smoothOrthoFrame (I := I) g₁ x c x) =
@@ -1298,7 +1305,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
           (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J k))) := by
       rw [← hdiag]
       rfl
-    rw [h1]
+    refine h1.trans ?_
     refine Eq.trans (slotExtendIteratedPointwise_secondMetricPairTraceOperator_toModel g₀ g₁ x i
       ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (6 + i) I x from
         (iteratedCovGrad (I := I) g₀ 2 6 i
@@ -1386,8 +1393,8 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
     refine congrArg _ ?_
     refine Finset.sum_congr rfl fun p _ => ?_
     rw [metricComparisonEndomorphism_frame_sum (I := I) (M := M) g₀ g₁ x (e (K 0)) (e p)]
-  rw [Finset.sum_congr rfl (fun K (_ : K ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun J (_ : J ∈ Finset.univ) => by rw [hcomp K J]))]
+  refine (Finset.sum_congr rfl (fun K (_ : K ∈ Finset.univ) => Finset.sum_congr rfl
+    (fun J (_ : J ∈ Finset.univ) => congrArg (· ^ 2) (hcomp K J)))).trans_le ?_
   have habs1 : ∀ (J : Fin (2 + i) → Fin n) (k0 : Fin n),
       (∑ k1 : Fin n, (∑ q : Fin n,
           g₀.inner x (e k1) (metricComparisonEndomorphism (I := I) g₀ g₁ x (e q)) *
@@ -1562,7 +1569,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
     _ = ((1 / (1 - δ₀)) ^ 2) ^ 2 *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) := by
-        ring
+        rw [pow_two ((1 / (1 - δ₀)) ^ 2), mul_assoc]
 
 theorem decompositionKernelContractionMonomialField_leibniz_remainder_norm_sq_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

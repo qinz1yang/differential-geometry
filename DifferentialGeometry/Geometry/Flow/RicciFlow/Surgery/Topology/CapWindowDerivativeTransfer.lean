@@ -110,6 +110,14 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
   obtain ⟨c₀, hc₀, hscalar₀⟩ := exists_standard_scalar_lower_bound
   set B : ℝ := A₀ + A₁ + A₂ with hBdef
   have hB : 0 ≤ B := by positivity
+  have hA₀0 : 0 ≤ A₀ := by positivity
+  have hA₁0 : 0 ≤ A₁ := by positivity
+  have hA₂0 : 0 ≤ A₂ := by positivity
+  have hA₀B : A₀ ≤ B :=
+    (le_add_of_nonneg_right hA₁0).trans (le_add_of_nonneg_right hA₂0)
+  have hA₁B : A₁ ≤ B :=
+    (le_add_of_nonneg_left hA₀0).trans (le_add_of_nonneg_right hA₂0)
+  have hA₂B : A₂ ≤ B := le_add_of_nonneg_left (add_nonneg hA₀0 hA₁0)
   set c : ℝ := c₀ / 2 with hcdef
   have hc : 0 < c := by positivity
   set ε : ℝ := min (min ε₀ ε₁) (min ε₂ eta) with hεdef
@@ -135,10 +143,10 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
   have hjt : H.time j.succ < t := (H.time_strictMono.monotone hl).trans_lt hkt
   set T := q * (t - H.time j.succ) with hTdef
   have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr hjt.le)
-  have hTΘ : T ≤ Θ := by
-    have h1 : q * (t - H.time j.succ) ≤ q * (θcap * q⁻¹) := mul_le_mul_of_nonneg_left hage hq.le
-    have h2 : q * (θcap * q⁻¹) = θcap := by field_simp
-    linarith only [h1, h2, hTdef, hθ]
+  have hTΘ : T ≤ Θ := calc
+    T ≤ q * (θcap * q⁻¹) := mul_le_mul_of_nonneg_left hage hq.le
+    _ = θcap := by rw [mul_left_comm, mul_inv_cancel₀ hq.ne', mul_one]
+    _ ≤ Θ := hθ
   have hTmem : T ∈ Icc 0 Θ := ⟨hT0, hTΘ⟩
   have hclT := (hclose T ⟨hT0, le_rfl⟩).1
   have hsmall : ∀ i ≤ 4, metricDerivNorm i (S.base.metric T)
@@ -148,28 +156,32 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
   have hjS : ∀ i ≤ 2, curvDerivNormSq i (S.base.metric T) z ≤ B := by
     intro i hi
     interval_cases i
-    · have h := hjet₀ _ (S.base.metric T) Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
+    · have h := hjet₀ _ (S.base.metric T) Q T hTmem z
+        (fun i hi => (hsmall i (hi.trans (by decide))).trans
         ((min_le_left _ _).trans (min_le_left _ _)))
-      linarith only [h, hBdef, hA₁, hA₂]
-    · have h := hjet₁ _ (S.base.metric T) Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
+      exact h.trans hA₀B
+    · have h := hjet₁ _ (S.base.metric T) Q T hTmem z
+        (fun i hi => (hsmall i (hi.trans (by decide))).trans
         ((min_le_left _ _).trans (min_le_right _ _)))
-      linarith only [h, hBdef, hA₀, hA₂]
-    · have h := hjet₂ _ (S.base.metric T) Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
+      exact h.trans hA₁B
+    · have h := hjet₂ _ (S.base.metric T) Q T hTmem z
+        (fun i hi => (hsmall i (hi.trans (by decide))).trans
         ((min_le_right _ _).trans (min_le_left _ _)))
-      linarith only [h, hBdef, hA₀, hA₁]
+      exact h.trans hA₂B
   have hRS : c ≤ metricScalarAt (S.base.metric T) z := by
     have h := (hlower Q (standardCapWindow D) (S.base.metric T) T hTmem z (fun i hi =>
-      (hsmall i (by omega)).trans ((min_le_right _ _).trans (min_le_right _ _)))).2
+      (hsmall i (hi.trans (by decide))).trans
+        ((min_le_right _ _).trans (min_le_right _ _)))).2
     rw [metricScalarAt_restrictOpen] at h
     have hQ := hscalar₀ Q z.val T ⟨hT0, hTΘ.trans_lt hΘ1⟩
     have hdiv : c₀ ≤ c₀ / (1 - T) := by
-      rw [le_div_iff₀ (by linarith only [hTΘ, hΘ1])]
-      nlinarith only [mul_nonneg hc₀.le hT0]
+      rw [le_div_iff₀ (sub_pos.mpr (hTΘ.trans_lt hΘ1))]
+      simpa only [mul_one] using
+        mul_le_mul_of_nonneg_left (sub_le_self 1 hT0) hc₀.le
     rw [hcdef]
     linarith only [h, hQ, hdiv]
   have htimeT : H.time j.succ + T / q = t := by
-    rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
-    ring
+    rw [hTdef, mul_div_cancel_left₀ _ hq.ne', add_comm, sub_add_cancel]
   have hST : S.base.metric T = localPullMetric (scaleMetric q hq (gflow t)) Ξ hΞ := by
     have h := hS5 T
     rwa [htimeT] at h
@@ -177,16 +189,20 @@ theorem exists_uniform_derivative_gradient_bounds_of_cap_window_trace
     hS2 t ⟨hkt.le, le_rfl⟩
   have hpoint : (Ξ z).val.val = y :=
     congrArg Subtype.val hΞmark
+  have hscalar_terminal :=
+    ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal
+      H.toHistory j.succ k hl G L (Gk.flow.base.metric t) hL (Ξ z)
   have hscalarT : metricScalarAt (S.base.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
     rw [hST, metricScalarAt_localPullMetric_scaleMetric, hgt,
-      ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
-        (Gk.flow.base.metric t) hL, hpoint]
+      hscalar_terminal, hpoint]
     rfl
   have hjG : ∀ i ≤ 2, curvDerivNormSq i (Gk.flow.base.metric t) y ≤ q ^ (i + 2) * B := by
     intro i hi
+    have hjet_terminal :=
+      ObservedHistory.curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
+        H.toHistory j.succ k hl G L (Gk.flow.base.metric t) hL i (Ξ z)
     have h := curvDerivNormSq_localPullMetric_scaleMetric (gflow t) Ξ hΞ hq i z
-    rw [← hST, hgt, ObservedHistory.curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
-      _ _ _ _ _ _ (Gk.flow.base.metric t) hL, hpoint] at h
+    rw [← hST, hgt, hjet_terminal, hpoint] at h
     have h' : curvDerivNormSq i (Gk.flow.base.metric t) y =
         q ^ (i + 2) * curvDerivNormSq i (S.base.metric T) z := by
       rw [h, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ hq.ne', one_pow, one_mul]

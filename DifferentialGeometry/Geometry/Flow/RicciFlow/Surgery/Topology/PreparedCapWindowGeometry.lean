@@ -632,11 +632,10 @@ private theorem prepared_incoming_cap_window_flow_with_uniform_curvature_derivat
   have hD : 0 < D := by
     have hi := inv_pos.mpr heps
     have ht := StandardCap.transitionEnd_pos
-    linarith
-  have hDD : D ≤ Dbig := by linarith only [hmargin]
-  obtain ⟨wsmall,hwsmall⟩ : ∃ ws : StandardCap.CanonicalStaticInsertionWitness d A hA D m ζ,
-      ws = w.restrictWindow hD hDD := ⟨_,rfl⟩
-  obtain ⟨hJ,hupperRaw,hmetricRaw,hscalar⟩ := prepared_window_restriction_bounds
+    linarith only [hi, ht, hr, hfit]
+  have hDD : D ≤ Dbig := (le_add_of_nonneg_right zero_le_one).trans hmargin
+  let wsmall := w.restrictWindow hD hDD
+  obtain ⟨hJ,hupper,hmetric,hscalar⟩ := prepared_window_restriction_bounds
     (E := E) (H := H0) (M := M) (N := (H.stage first).Carrier) (I := I)
     (g := g) (x₀ := x₀) (δ := δ) (k := k) (d := d) (A := A) (hA := hA) (m := m) (ζ := ζ)
     hD hmargin w
@@ -645,24 +644,17 @@ private theorem prepared_incoming_cap_window_flow_with_uniform_curvature_derivat
       (g := g) (x₀ := x₀) (δ := δ) (k := k) (d := d) (A := A) (hA := hA) (D := Dbig)
       (m := m) (ε := ζ) w (hζ.trans hεhalf) (by omega)
       (H.initialMetric first) Jbig hJbig q hq hzero x hx))
-  have hupper : ∀ x : standardCapWindow D, ∀ v : TangentSpace ThreeModel x,
-      wsmall.windowMetric.inner x v v ≤ (3/2:ℝ)*StandardCap.metric.inner x.val v v := by
-    rw [hwsmall]
-    exact hupperRaw
-  have hmetric : ∀ x (v t : TangentSpace ThreeModel x), wsmall.windowMetric.inner x v t =
-      q*(H.initialMetric first).inner (J x)
-        (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x t) := by
-    rw [hwsmall]
-    exact hmetricRaw
-  obtain ⟨Ξ, hΞs, hbirth, hpoint, hΞ, gflow, S, hslabs, hlast, hS, hSzero,
-    hmetricS, hgram, halljets, hterminal, hcontrol, hcurv⟩ := hjets (E := E) (H := H0) (M := M) (I := I)
+  have hwindowMetric : wsmall.windowMetric = w.windowMetric.restrictOpenOfSubset
+      (show standardCapWindow D ≤ standardCapWindow Dbig from
+        fun _ hx => hx.trans_le (add_le_add hDD (le_refl 1))) := by
+    dsimp only [wsmall]
+    rw [StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
+  rw [← hwindowMetric]
+  exact hjets (E := E) (H := H0) (M := M) (I := I)
     (g := g) (x₀ := x₀) (δ := δ) (k := k) (d := d) (A := A) (hA := hA)
     (m := m) (ζ := ζ) wsmall hm hζ hupper H first last hle s G L hinit J hJ
     q q₀ a₀ hq hq₀ hq₀Q haq hmetric hscalar parameters records hfixed hlower hδ hderiv hfinal
     htime z x Atrace hanchor
-  refine ⟨Ξ, hΞs, hbirth, hpoint, hΞ, gflow, S, hslabs, hlast, hS, ?_,
-    hmetricS, hgram, halljets, hterminal, hcontrol, hcurv⟩
-  rw [hSzero, hwsmall, StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
 
 
 theorem exists_uniform_prepared_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds

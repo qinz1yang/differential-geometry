@@ -81,15 +81,15 @@ private lemma gradFun_eq_gramInv_sum
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
             ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) := by
   classical
-  set Ginv := (gramMatrixAt (I := I) (M := M) g x)⁻¹ with hGinv
-  set rhs : TangentSpace I x :=
-    ∑ j : Fin (Module.finrank ℝ E),
-      (∑ i : Fin (Module.finrank ℝ E),
-        Ginv i j * mvfderiv (I := I) (ζ : M → ℝ) x
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) •
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) with hrhs
+  let v : Fin (Module.finrank ℝ E) → TangentSpace I x := fun i =>
+    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
+      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+  let d : Fin (Module.finrank ℝ E) → ℝ := fun i =>
+    mvfderiv (I := I) (ζ : M → ℝ) x (v i)
+  let G : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
+    gramMatrixAt (I := I) (M := M) g x
+  change gradFun (I := I) g (ζ : M → ℝ) x =
+    ∑ j, (∑ i, G⁻¹ i j * d i) • v j
   refine (DifferentialGeometry.Geometry.Operator.metricFlatLinear_injective
     (I := I) g x ?_).symm
   set tangentBasis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
@@ -99,91 +99,54 @@ private lemma gradFun_eq_gramInv_sum
   refine tangentBasis.ext ?_
   intro k
   rw [htangentBasis, Module.Basis.map_apply]
+  change DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x
+      (∑ j, (∑ i, G⁻¹ i j * d i) • v j) (v k) =
+    DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x
+      (gradFun (I := I) g (ζ : M → ℝ) x) (v k)
   have hgrad_k : DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x
-      (gradFun (I := I) g (ζ : M → ℝ) x)
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) =
-        mvfderiv (I := I) (ζ : M → ℝ) x
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) := by
+      (gradFun (I := I) g (ζ : M → ℝ) x) (v k) = d k := by
+    dsimp only [d]
     rw [DifferentialGeometry.Geometry.Operator.metricFlatLinear_apply, mvfderiv_apply_scalar]
-    exact inner_gradFun (I := I) g (ζ : M → ℝ) x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
-  have hrhs_k : DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x rhs
-    ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) =
-      ∑ j : Fin (Module.finrank ℝ E),
-        (∑ i : Fin (Module.finrank ℝ E),
-          Ginv i j * mvfderiv (I := I) (ζ : M → ℝ) x
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) *
-          gramMatrixAt (I := I) (M := M) g x j k := by
-    rw [DifferentialGeometry.Geometry.Operator.metricFlatLinear_apply, hrhs]
-    rw [map_sum, sum_apply]
+    exact inner_gradFun (I := I) g (ζ : M → ℝ) x (v k)
+  have hrhs_k : DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x
+      (∑ j, (∑ i, G⁻¹ i j * d i) • v j) (v k) =
+      ∑ j, (∑ i, G⁻¹ i j * d i) * G j k := by
+    dsimp only [v, G]
+    rw [DifferentialGeometry.Geometry.Operator.metricFlatLinear_apply, map_sum, sum_apply]
     refine Finset.sum_congr rfl (fun j _ => ?_)
     rw [map_smul, smul_apply, smul_eq_mul, gramMatrixAt_apply, modelInnerAt_apply]
-  have hgram : ∀ i : Fin (Module.finrank ℝ E),
-      (∑ j : Fin (Module.finrank ℝ E),
-        Ginv i j * gramMatrixAt (I := I) (M := M) g x j k) =
+  have hgram (i : Fin (Module.finrank ℝ E)) :
+      (∑ j, G⁻¹ i j * G j k) =
         (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) i k := by
-    intro i
-    have hmul := gramMatrixAt_inv_mul_self (I := I) (M := M) g x
-    have hentry := congrFun (congrFun hmul i) k
-    rw [Matrix.mul_apply] at hentry
-    rw [hGinv]
-    exact hentry
-  calc DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x rhs
-         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
-      = ∑ j : Fin (Module.finrank ℝ E),
-          (∑ i : Fin (Module.finrank ℝ E),
-            Ginv i j *
-              mvfderiv (I := I) (ζ : M → ℝ) x
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))) *
-            gramMatrixAt (I := I) (M := M) g x j k := hrhs_k
-    _ = ∑ j : Fin (Module.finrank ℝ E),
-          ∑ i : Fin (Module.finrank ℝ E),
-            mvfderiv (I := I) (ζ : M → ℝ) x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) *
-              (Ginv i j * gramMatrixAt (I := I) (M := M) g x j k) := by
-        refine Finset.sum_congr rfl (fun j _ => ?_)
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl (fun i _ => ?_)
-        ring
-    _ = ∑ i : Fin (Module.finrank ℝ E),
-          mvfderiv (I := I) (ζ : M → ℝ) x
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) *
-            (∑ j : Fin (Module.finrank ℝ E),
-              Ginv i j * gramMatrixAt (I := I) (M := M) g x j k) := by
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl (fun i _ => ?_)
-        rw [Finset.mul_sum]
-    _ = ∑ i : Fin (Module.finrank ℝ E),
-          mvfderiv (I := I) (ζ : M → ℝ) x
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) *
-            (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ)
-              i k := by
-        refine Finset.sum_congr rfl (fun i _ => ?_)
-        rw [hgram i]
-    _ = mvfderiv (I := I) (ζ : M → ℝ) x
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) := by
-        rw [Finset.sum_eq_single k]
-        · rw [Matrix.one_apply_eq, mul_one]
-        · intro i _ hik
-          rw [Matrix.one_apply_ne hik, mul_zero]
-        · intro hk
-          exact absurd (Finset.mem_univ k) hk
+    have hentry := congrFun
+      (congrFun (gramMatrixAt_inv_mul_self (I := I) (M := M) g x) i) k
+    simpa only [G, Matrix.mul_apply] using hentry
+  calc
+    DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x
+        (∑ j, (∑ i, G⁻¹ i j * d i) • v j) (v k)
+        = ∑ j, (∑ i, G⁻¹ i j * d i) * G j k := hrhs_k
+    _ = ∑ j, ∑ i, d i * (G⁻¹ i j * G j k) := by
+      refine Finset.sum_congr rfl (fun j _ => ?_)
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [mul_assoc, mul_left_comm]
+    _ = ∑ i, d i * (∑ j, G⁻¹ i j * G j k) := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Finset.mul_sum]
+    _ = ∑ i, d i *
+        (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) i k := by
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [hgram i]
+    _ = d k := by
+      rw [Finset.sum_eq_single k]
+      · rw [Matrix.one_apply_eq, mul_one]
+      · intro i _ hik
+        rw [Matrix.one_apply_ne hik, mul_zero]
+      · intro hk
+        exact absurd (Finset.mem_univ k) hk
     _ = DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x
-          (gradFun (I := I) g (ζ : M → ℝ) x)
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) :=
-        hgrad_k.symm
+        (gradFun (I := I) g (ζ : M → ℝ) x) (v k) := hgrad_k.symm
 
 private noncomputable def covDerivHomSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

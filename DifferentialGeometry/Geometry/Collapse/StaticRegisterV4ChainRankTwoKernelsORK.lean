@@ -57,6 +57,33 @@ theorem pair_realized_of_comp_ORK {E₁ H₁ E₂ H₂ : Type*} [NormedAddCommGr
   · rw [← hG₂.mvfderiv_comp_apply hφ]
     exact h2
 
+private theorem exists_descended_functional_of_linear_factorization_ORK
+    {E₁ H₁ E₂ H₂ Z : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+    [TopologicalSpace H₁] [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    [TopologicalSpace H₂] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {I₁ : ModelWithCorners ℝ E₁ H₁} {I₂ : ModelWithCorners ℝ E₂ H₂}
+    {N₁ N₂ : Type*} [TopologicalSpace N₁] [ChartedSpace H₁ N₁]
+    [TopologicalSpace N₂] [ChartedSpace H₂ N₂]
+    (F : N₁ → N₂) (ι : N₂ → Z) (ℓ : Z →L[ℝ] ℝ) (G : N₁ → ℝ) (x : N₁)
+    (hι : MDifferentiableAt I₂ 𝓘(ℝ, Z) ι (F x))
+    (hF : MDifferentiableAt I₁ I₂ F x)
+    (hfactor : ∀ z : N₁, ℓ (ι (F z)) = G z) :
+    ∃ u : TangentSpace I₂ (F x) →ₗ[ℝ] ℝ,
+      ∀ w : TangentSpace I₁ x,
+        u (mfderiv I₁ I₂ F x w) = mvfderiv I₁ G x w := by
+  have hcomp : MDifferentiableAt I₁ 𝓘(ℝ, Z) (ι ∘ F) x := hι.comp x hF
+  have hchain : mvfderiv I₁ (ι ∘ F) x =
+      (mvfderiv I₂ ι (F x)).comp (mfderiv I₁ I₂ F x) := hι.mvfderiv_comp hF
+  have heq : (fun z : N₁ => ℓ ((ι ∘ F) z)) = G := funext hfactor
+  let u : TangentSpace I₂ (F x) →L[ℝ] ℝ := ℓ.comp (mvfderiv I₂ ι (F x))
+  refine ⟨u.toLinearMap, fun w => ?_⟩
+  calc u (mfderiv I₁ I₂ F x w)
+      = ℓ (mvfderiv I₁ (ι ∘ F) x w) :=
+        (congrArg (fun L => ℓ (L w)) hchain).symm
+    _ = mvfderiv I₁ (fun z : N₁ => ℓ ((ι ∘ F) z)) x w :=
+        (mvfderiv_clm_comp_apply_EDPE ℓ hcomp w).symm
+    _ = mvfderiv I₁ G x w := congrArg (fun f => mvfderiv I₁ f x w) heq
+
 namespace ClosedChainEZRowsSource_RGC
 
 variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
@@ -112,35 +139,19 @@ theorem exists_descended_functional_W_ORK (V : TopologicalSpace.Opens (S.edgeSta
   have hmd : MDifferentiableAt (𝓡 1) 𝓘(ℝ, S.blockSpace_R74) valV (F x) :=
     (hval (F x)).mdifferentiableAt (by simp)
   have hpd : MDifferentiableAt W.model (𝓡 1) F x := (hF x).mdifferentiableAt (by simp)
-  have hPv : MDifferentiableAt W.model 𝓘(ℝ, S.blockSpace_R74) (valV ∘ F) x := hmd.comp x hpd
-  have hchain : mvfderiv W.model (valV ∘ F) x =
-      (mvfderiv (𝓡 1) valV (F x)).comp (mfderiv W.model (𝓡 1) F x) := hmd.mvfderiv_comp hpd
-  let u : TangentSpace (𝓡 1) (F x) →L[ℝ] ℝ := ℓ.comp (mvfderiv (𝓡 1) valV (F x))
   have hG : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
       (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) :=
     (S.chain.toGaf02ChainE.contMDiff_edgeCoordG_EFE k).comp M.ψ.symm.contMDiff
-  refine ⟨u.toLinearMap, fun w => ?_⟩
   have h1 : mvfderiv W.model (fun z : (S.edgeStage74 A).restrictParent V =>
       (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (z : W.Carrier)) x =
       mvfderiv W.model (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (x : W.Carrier) :=
     mvfderiv_comp_subtype_val_EFE ((S.edgeStage74 A).restrictParent V) (fun _ => rfl) x
       (hG.contMDiffAt.mdifferentiableAt (by simp))
-  have h2 : (fun z : (S.edgeStage74 A).restrictParent V => ℓ ((valV ∘ F) z)) =
-      fun z : (S.edgeStage74 A).restrictParent V =>
-        (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (z : W.Carrier) :=
-    funext fun z => hℓ z
-  have h3 := mvfderiv_clm_comp_apply_EDPE (I := W.model) ℓ hPv w
-  calc u (mfderiv W.model (𝓡 1) F x w)
-      = ℓ (mvfderiv W.model (valV ∘ F) x w) :=
-        (congrArg (fun L => ℓ (L w)) hchain).symm
-    _ = mvfderiv W.model (fun z : (S.edgeStage74 A).restrictParent V => ℓ ((valV ∘ F) z)) x w :=
-        h3.symm
-    _ = mvfderiv W.model (fun z : (S.edgeStage74 A).restrictParent V =>
-          (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (z : W.Carrier)) x w :=
-        congrArg (fun f => mvfderiv W.model f x w) h2
-    _ = mvfderiv W.model (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm)
-          (x : W.Carrier) w :=
-        congrArg (fun L => L w) h1
+  obtain ⟨u, hu⟩ := exists_descended_functional_of_linear_factorization_ORK
+    (I₁ := W.model) (I₂ := 𝓡 1) F valV ℓ
+    (fun z : (S.edgeStage74 A).restrictParent V =>
+      (S.chain.toGaf02ChainE.edgeCoordG_EFE k ∘ M.ψ.symm) (z : W.Carrier)) x hmd hpd hℓ
+  exact ⟨u, fun w => (hu w).trans (congrArg (fun L => L w) h1)⟩
 
 end Stage
 

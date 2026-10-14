@@ -164,7 +164,8 @@ private theorem linearizedRicci_order_zero_curvature_pointwise_tame_bound
       rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ P y v w,
         smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ P y w v,
         ccTensorBilinSymm_apply, ccTensorBilinSymm_apply]
-      ring
+      congr 1
+      exact add_comm _ _
     have htie' : ∀ (y : M) (v w : TangentSpace I y),
         g₁.inner y v w = g₀.inner y v w +
           ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ P) y v w := by
@@ -202,72 +203,13 @@ private theorem linearizedRicci_order_zero_curvature_pointwise_tame_bound
           + (1 / 2 : ℝ) •
             DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
               (I := I) (M := M) g₀ g₀ := by
-      have hgoal :
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
-            (I := I) (M := M) g₀ g₁
-          + Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
-              (I := I) (M := M) g₀ g₁
-          + DifferentialGeometry.Analysis.Parabolic.TensorSpectral.decompositionKernelContractionField
-              (I := I) (M := M) g₀ g₁
-              (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P))
-              (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
-              (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1 =
-          (1 / 2 : ℝ) •
-            DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
-              (I := I) (M := M) g₀ g₁
-          - (1 / 2 : ℝ) •
-            DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
-              (I := I) (M := M) g₀ g₀ := by
-        rw [← hhalf]
-        rw [smul_sub]
-      have hstep :
-        (((Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0CoeffField
-            (I := I) (M := M) g₀ g₁
-          + DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
-              (I := I) (M := M) g₀ g₁)
-          + Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
-              (I := I) (M := M) g₀ g₁)
-          + DifferentialGeometry.Analysis.Parabolic.TensorSpectral.decompositionKernelContractionField
-              (I := I) (M := M) g₀ g₁
-              (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P))
-              (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
-              (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1)
-          =
+      simpa only [smul_sub, add_assoc, sub_add_cancel] using
+        congrArg (fun S : SmoothCcTensor g₀ 2 2 =>
           Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0CoeffField
-            (I := I) (M := M) g₀ g₁
-          + ((1 / 2 : ℝ) •
+              (I := I) (M := M) g₀ g₁ + S
+            + (1 / 2 : ℝ) •
               DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
-                (I := I) (M := M) g₀ g₁
-            - (1 / 2 : ℝ) •
-              DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
-                (I := I) (M := M) g₀ g₀) := by
-        rw [show
-          (((Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0CoeffField
-            (I := I) (M := M) g₀ g₁
-          + DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
-              (I := I) (M := M) g₀ g₁)
-          + Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
-              (I := I) (M := M) g₀ g₁)
-          + DifferentialGeometry.Analysis.Parabolic.TensorSpectral.decompositionKernelContractionField
-              (I := I) (M := M) g₀ g₁
-              (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P))
-              (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
-              (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1)
-          =
-          Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0CoeffField
-            (I := I) (M := M) g₀ g₁
-          + (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroAACommCoeffField
-              (I := I) (M := M) g₀ g₁
-            + Analysis.Parabolic.TensorSpectral.backgroundRicciCommutatorDiffDecompositionRemainderField
-              (I := I) (M := M) g₀ g₁
-            + DifferentialGeometry.Analysis.Parabolic.TensorSpectral.decompositionKernelContractionField
-              (I := I) (M := M) g₀ g₁
-              (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ P))
-              (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
-              (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1) from by abel]
-        rw [hgoal]
-      rw [hstep]
-      abel
+                (I := I) (M := M) g₀ g₀) hhalf
     rw [hdec]
     rw [iteratedCovGrad_add (I := I) g₀ 2 2 i, iteratedCovGrad_add (I := I) g₀ 2 2 i,
       iteratedCovGrad_add (I := I) g₀ 2 2 i, iteratedCovGrad_add (I := I) g₀ 2 2 i]
@@ -303,7 +245,7 @@ private theorem linearizedRicci_order_zero_curvature_pointwise_tame_bound
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3) := by
       refine le_trans (hKM i x) ?_
-      nlinarith [hw_one, hKM_nn i]
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left hw_one (hKM_nn i)
     set T1 : TensorRSSpace 2 (2 + i) I x := (iteratedCovGrad (I := I) g₀ 2 2 i
       (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0CoeffField
         (I := I) (M := M) g₀ g₁)).toSection x with hT1_def
@@ -341,7 +283,7 @@ private theorem linearizedRicci_order_zero_curvature_pointwise_tame_bound
         ((T1 + T2) + T3) T4
       have h2 := DifferentialGeometry.TensorMetric.sqrt_riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 (2 + i) x (T1 + T2) T3
       have h1 := DifferentialGeometry.TensorMetric.sqrt_riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 (2 + i) x T1 T2
-      linarith [h1, h2, h3, h4]
+      linarith only [h1, h2, h3, h4]
     have hsp1 : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x T1) ≤
         ((21 / 4 : ℝ) * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2) * Real.sqrt btop
         + Real.sqrt (KC i * w) :=
@@ -366,9 +308,9 @@ private theorem linearizedRicci_order_zero_curvature_pointwise_tame_bound
           + ((21 / 4 : ℝ) * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2)) * Real.sqrt btop =
           ((23 / 20 : ℝ) * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2) * Real.sqrt btop
           + ((21 / 4 : ℝ) * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2) * Real.sqrt btop := by
-        ring
+        exact add_mul _ _ _
       rw [hexp]
-      linarith [hsq_chain, hsp1, hsp2, hsp3, hsp4, hsp5]
+      linarith only [hsq_chain, hsp1, hsp2, hsp3, hsp4, hsp5]
     have hfin := DifferentialGeometry.Analysis.five_term_young_bound (hb_nn (i + 2)) hw_nn
       (hKC_nn i) (hKR_nn i) (hKA_nn i) (hKB_nn i) (hKM_nn i)
       (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (2 + i) x
@@ -377,6 +319,7 @@ private theorem linearizedRicci_order_zero_curvature_pointwise_tame_bound
         (((23 / 20 : ℝ) * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2)
           + ((21 / 4 : ℝ) * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2))) ^ 2 =
         ((804 / 125 : ℝ) * (Module.finrank ℝ E : ℝ) * (1 / (1 - δ₀)) ^ 2) ^ 2 := by
+      congr 1
       ring
     rw [hEamp] at hfin
     exact hfin

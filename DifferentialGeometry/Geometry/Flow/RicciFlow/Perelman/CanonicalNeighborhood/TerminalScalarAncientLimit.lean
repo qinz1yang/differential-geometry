@@ -71,12 +71,12 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_scalar_deriv_non
   have hshort (n : ℕ) : Icc (-((n + 1 : ℕ) : ℝ)) 0 ⊆
       Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 := by
     intro t ht
-    constructor <;> linarith [ht.1,ht.2, Nat.cast_nonneg (α := ℝ) (n + 1)]
+    exact ⟨by linarith only [ht.1, Nat.cast_nonneg (α := ℝ) (n + 1)], ht.2⟩
   have hshortReg (n : ℕ) : Ico (-((n + 1 : ℕ) : ℝ)) 0 ⊆
       Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0 := by
     intro t ht
     have hn : 0 < ((n + 1 : ℕ) : ℝ) := Nat.cast_pos.mpr (Nat.succ_pos n)
-    constructor <;> linarith [ht.1,ht.2]
+    exact ⟨by linarith only [ht.1, hn], ht.2⟩
   apply exists_ancient_solution_subsequence_on_terminal_maps_of_terminal_convergence
     X P U hU hcover hpU D S hS (fun n => (hshort n).trans (hslab n))
     (fun n => (hshortReg n).trans (hreg n)) hterminal ?_ N hsource ?_
@@ -85,7 +85,7 @@ theorem exists_ancient_solution_subsequence_on_terminal_maps_of_scalar_deriv_non
     obtain ⟨C, hC, hbound⟩ :=
       exists_eventually_curvDerivNorm_bound_of_terminal_convergence_of_deriv_nonneg_above
         (S n) (hS n) (P.limit.metric.restrictOpen (U n))
-        (by simp [ThreeSpace]) (by linarith : -(2 * ((n + 1 : ℕ) : ℝ)) < 0)
+        (by simp [ThreeSpace]) (by linarith only [hn] : -(2 * ((n + 1 : ℕ) : ℝ)) < 0)
         (Eventually.of_forall fun _ => hslab n) (Eventually.of_forall fun _ => hreg n)
         (fun L hL => hterminal n L hL 2)
         ((tendsto_add_atTop_nat (N n)).eventually (hq n)) (hsign n) hPhi
@@ -183,7 +183,7 @@ private theorem metricScalarAt_le_max_terminal_of_supplied_ancient_limits
     refine ⟨?_,ht⟩
     have hh : (l : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr (le_max_right k l)
     rw [Nat.cast_add,Nat.cast_one]
-    linarith
+    linarith only [hl, hh]
   let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen I3 (U n).isOpen)
   let y : U n := ⟨x,hxn⟩
@@ -192,14 +192,14 @@ private theorem metricScalarAt_le_max_terminal_of_supplied_ancient_limits
   have hshort : Icc (-((n + 1 : ℕ) : ℝ)) 0 ⊆ (D n).carrier := by
     intro s hs
     apply hslab n
-    constructor <;> linarith [hs.1,hs.2,Nat.cast_nonneg (α := ℝ) (n + 1)]
+    exact ⟨by linarith only [hs.1, Nat.cast_nonneg (α := ℝ) (n + 1)], hs.2⟩
   have hslope : ∀ᶠ i in atTop, ∀ s ∈ Ioo (-((n + 1 : ℕ) : ℝ)) 0,
       q (j i + N n) < (S n (j i)).scalar s y →
         0 ≤ deriv (fun r => (S n (j i)).scalar r y) s := by
     filter_upwards [hj.eventually (hsign n {y} isCompact_singleton)] with i hi
     intro s hs hhigh
     have hlong : s ∈ Ioo (-(2 * ((n + 1 : ℕ) : ℝ))) 0 := by
-      constructor <;> linarith [hs.1,hs.2,Nat.cast_nonneg (α := ℝ) (n + 1)]
+      exact ⟨by linarith only [hs.1, Nat.cast_nonneg (α := ℝ) (n + 1)], hs.2⟩
     have hd := ((hS n (j i)).scalarTime hs (Ioo_subset_Icc_self.trans hshort) y).differentiableAt
       (Ioo_mem_nhds hs.1 hs.2)
     simpa only [hd.derivWithin (uniqueDiffWithinAt_Iic s)] using
@@ -247,9 +247,9 @@ private theorem curvatureOperator_nonnegative_of_supplied_ancient_limits
     refine ⟨?_, ht⟩
     have hh : (l : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr (le_max_right k l)
     rw [Nat.cast_add, Nat.cast_one]
-    linarith
+    linarith only [hl, hh]
   have htlong : t ∈ Icc (-(2 * ((n + 1 : ℕ) : ℝ))) 0 :=
-    ⟨by linarith [htn.1,Nat.cast_nonneg (α := ℝ) (n + 1)], ht⟩
+    ⟨by linarith only [htn.1, Nat.cast_nonneg (α := ℝ) (n + 1)], ht⟩
   let _ : SigmaCompactSpace (U n) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen I3 (U n).isOpen)
   let j : ℕ → ℕ := fun i => rho i - N n
@@ -403,6 +403,26 @@ theorem
   obtain ⟨eps, ⟨nk⟩⟩ := hj x hx t ht hhigh
   exact (nk.scalar_derivWithin_pos (hS n j) (hjreg x hx t ht hhigh)).le
 
+private theorem sqrt_rmNormSq_le_of_curvatureOperator_nonnegative_of_scalar_le
+    (P : PointedRiemannianManifold.{u, 0, 0} I3)
+    (G : ℝ → SmoothRiemannianMetric I3 P.M) (t : ℝ) (x : P.M) (C : ℝ)
+    (hcone : metricAlgebraicCurvatureTensorAt (G t) x ∈
+      algebraicCurvatureOperatorNonnegativeCone (I := I3))
+    (hscalar : metricScalarAt (G t) x ≤ C) :
+    Real.sqrt (Tensor0SBundle.normSq0S (G t) x 4 (metricRm04At (G t) x)) ≤
+      Real.sqrt 3 * C := by
+  let L : SolutionOn (I := I3) (M := P.M)
+      (RealTimeInterval.infiniteClosed 0 0 le_rfl) := {base.metric := G}
+  have hn : curvatureOperatorLowerBoundAt (G t) x (metricAlgebraicCurvatureTensorAt (G t) x) 0 := by
+    simpa only [curvatureOperatorLowerBoundAt, zero_mul, add_zero] using
+      (mem_algebraicCurvatureOperatorNonnegativeCone.mp hcone)
+  have hrm :
+      Real.sqrt (Tensor0SBundle.normSq0S (G t) x 4 (metricRm04At (G t) x)) ≤
+        Real.sqrt 3 * metricScalarAt (G t) x :=
+    CanonicalNeighborhood.sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
+      L (by simp [ThreeSpace]) t x hn
+  exact hrm.trans (mul_le_mul_of_nonneg_left hscalar (Real.sqrt_nonneg 3))
+
 theorem exists_complete_nonnegative_bounded_ancient_limit_of_scalar_deriv_nonneg_above
     (X : FlowSequence.{u}) (P : MetricCompactLimit (X.atTime 0))
     (U : ℕ → TopologicalSpace.Opens P.limit.M) (hU : Monotone U)
@@ -462,17 +482,9 @@ theorem exists_complete_nonnegative_bounded_ancient_limit_of_scalar_deriv_nonneg
     X P U hU hcover D S hS hslab N rho hrho G hG0 hconv hq hsign
   refine ⟨rho,hrho,G,hG0,hGsol,hcone,hcomplete,?_,hconv⟩
   intro t ht x
-  let L : SolutionOn (I := I3) (M := P.limit.M)
-      (RealTimeInterval.infiniteClosed 0 0 le_rfl) := {base.metric := G}
-  have hn : curvatureOperatorLowerBoundAt (G t) x (metricAlgebraicCurvatureTensorAt (G t) x) 0 := by
-    simpa only [curvatureOperatorLowerBoundAt, zero_mul, add_zero] using
-      (mem_algebraicCurvatureOperatorNonnegativeCone.mp (hcone t ht x))
-  have hrm :=
-    CanonicalNeighborhood.sqrt_rmNormSq_le_sqrt_three_mul_scalar_of_curvatureOperatorNonneg
-      L (by simp [ThreeSpace]) t x hn
-  apply hrm.trans
-  exact mul_le_mul_of_nonneg_left ((hscalar t ht x).trans
-    (max_le_max le_rfl (hterminalBound x))) (Real.sqrt_nonneg 3)
+  exact sqrt_rmNormSq_le_of_curvatureOperator_nonnegative_of_scalar_le
+    P.limit G t x (max q0 B) (hcone t ht x)
+    ((hscalar t ht x).trans (max_le_max le_rfl (hterminalBound x)))
 
 theorem exists_complete_nonnegative_bounded_ancient_limit_of_strongNeck_above
     (X : FlowSequence.{u}) (P : MetricCompactLimit (X.atTime 0))

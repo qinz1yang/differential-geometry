@@ -35,9 +35,12 @@ private theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s :
     (h : G.DerivativeBoundBefore Ctime q t₀) :
     G.DerivativeBoundBefore (2 * Ctime) (2 * q) t₀ := by
   intro y t ht hqy
-  refine (h y t ht (by linarith)).trans ?_
+  refine (h y t ht
+    ((le_mul_of_one_le_left hq (by norm_num : (1 : ℝ) ≤ 2)).trans_lt hqy)).trans ?_
   push_cast
-  nlinarith [Ctime.coe_nonneg, sq_nonneg (G.flow.scalar t y)]
+  simpa only [mul_assoc] using
+    (le_mul_of_one_le_left (mul_nonneg Ctime.coe_nonneg (sq_nonneg (G.flow.scalar t y)))
+      (by norm_num : (1 : ℝ) ≤ 2))
 
 private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -71,7 +74,7 @@ private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) 
     G.exists_sliver_forward_comparison (lt_max_of_lt_right one_pos) hζ ht₀ hK
   obtain ⟨δ, hδ, -, hclose⟩ := G.exists_forall_Icc_scalar_riemannNorm_metric_close ht₀ hζ'
   obtain ⟨S, hS, hSle⟩ := H.exists_forall_neck_scale_le records
-  have hst : 0 < (s - t₀) / 2 := by linarith [ht₀.2]
+  have hst : 0 < (s - t₀) / 2 := div_pos (sub_pos.mpr ht₀.2) two_pos
   set η : ℝ := min (min ((s - t₀) / 2) η₁) (min δ (min (ς / S) η₃)) with hηdef
   have hηs : η ≤ (s - t₀) / 2 := (min_le_left _ _).trans (min_le_left _ _)
   have hηη₁ : η ≤ η₁ := (min_le_left _ _).trans (min_le_right _ _)
@@ -79,11 +82,12 @@ private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) 
   have hηS : η ≤ ς / S := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
   have hηη₃ : η ≤ η₃ := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   have hηpos : 0 < η := lt_min (lt_min hst hη₁) (lt_min hδ (lt_min (div_pos hς hS) hη₃))
-  have hηlt : t₀ + η < s := by linarith
+  have hηlt : t₀ + η < s :=
+    (lt_sub_iff_add_lt').mp (hηs.trans_lt (half_lt_self (sub_pos.mpr ht₀.2)))
   refine ⟨η, hηpos, hηlt, derivativeBoundBefore_double hq
-    (G.derivativeBoundBefore_of_derivativeBoundOn hdb hdOn (by linarith) hηlt.le),
+    (G.derivativeBoundBefore_of_derivativeBoundOn hdb hdOn (by linarith only [hηpos, hηη₃]) hηlt.le),
     fun t ht x => ?_, ⟨S, hS, hSle, ?_⟩, hfail η hηpos hηη₃ hηlt.le⟩
-  · have ht₁ : t ∈ Icc t₀ (t₀ + η₁) := ⟨ht.1, ht.2.trans (by linarith)⟩
+  · have ht₁ : t ∈ Icc t₀ (t₀ + η₁) := ⟨ht.1, ht.2.trans (add_le_add le_rfl hηη₁)⟩
     obtain ⟨-, hR, hmet, -⟩ := hsl t ht₁
     refine ⟨?_, ?_, fun v => hmet x v⟩
     · obtain ⟨-, hRη⟩ := hR x
@@ -91,10 +95,11 @@ private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) 
       · exact (mul_le_mul_of_nonneg_left hηη₁ h0).trans hRη
       · exact (mul_nonpos_of_nonpos_of_nonneg h0 hηpos.le).trans hζ.le
     · have hmax : max (H.time (Fin.last H.eventCount)) (t₀ - δ) ≤ t₀ :=
-        max_le ht₀.1 (by linarith)
-      exact (hclose t ⟨hmax.trans ht.1, by linarith [ht.2]⟩ t₀ ⟨hmax, by linarith⟩ x).1
+        max_le ht₀.1 (sub_le_self _ hδ.le)
+      exact (hclose t ⟨hmax.trans ht.1, ht.2.trans (add_le_add le_rfl hηδ)⟩ t₀
+        ⟨hmax, le_add_of_nonneg_right hδ.le⟩ x).1
   · have := (le_div_iff₀ hS).mp hηS
-    linarith
+    simpa only [mul_comm] using this
 
 private theorem le_static_scale_of_neckRadius_le {H : RetainedCoreHistory.{u}}
     {p₀ p : CutoffParameters} {δ₀ ρ₀ : ℝ}
@@ -111,7 +116,8 @@ private theorem le_static_scale_of_neckRadius_le {H : RetainedCoreHistory.{u}}
     calc ρ₀ ^ 2 ≤ Real.sqrt (1 / (2 * X)) ^ 2 := pow_le_pow_left₀ hρpos.le hρ 2
       _ = 1 / (2 * X) := Real.sq_sqrt (by positivity)
   have h2 : 2 * ρ₀ ^ 2 ≤ X⁻¹ :=
-    calc 2 * ρ₀ ^ 2 ≤ 2 * (1 / (2 * X)) := by linarith
+    calc 2 * ρ₀ ^ 2 ≤ 2 * (1 / (2 * X)) :=
+        mul_le_mul_of_nonneg_left hsq (by norm_num)
       _ = X⁻¹ := by rw [one_div, mul_inv, ← mul_assoc, mul_inv_cancel₀ two_ne_zero, one_mul]
   have h3 := inv_anti₀ (by positivity) h2
   rw [inv_inv] at h3
@@ -268,7 +274,7 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
   choose qcan hqcan hneg using fun n : ℕ =>
     hneg ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ((n : ℝ) + 1) (n + 2) (by positivity) (by
         have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
-        linarith) (by positivity)
+        exact sub_lt_self _ this) (by positivity)
   have hq0 : ∀ n : ℕ, 0 < qcan n := fun n =>
     (by positivity : (0 : ℝ) < (n : ℝ) + 1).trans_le (hqcan n)
   have hpack : ∀ n : ℕ, ∃ (H : RetainedCoreHistory.{u}) (s : ℝ)
@@ -397,7 +403,8 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
     have hup : ∀ n, (G n).flow.scalar (t n) (y n) * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
       intro n
       have h1 := ((hsliver n).2.2.2.1 (t n) ⟨(hbad n).2.1, (hbad n).2.2.1.le⟩ (y n)).1
-      have hgap : t n - t₀ n ≤ η n := by linarith [(hbad n).2.2.1]
+      have hgap : t n - t₀ n ≤ η n :=
+        (sub_le_iff_le_add').mpr (hbad n).2.2.1.le
       exact (mul_le_mul_of_nonneg_left hgap (hRpos n).le).trans h1
     have hlow : ∀ n, 0 ≤ (G n).flow.scalar (t n) (y n) * (t n - t₀ n) := fun n =>
       mul_nonneg (hRpos n).le (sub_nonneg.mpr (hbad n).2.1)
@@ -457,7 +464,7 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
       (C1s := C1s) (C2s := C2s) (Cs := Cs) (Cq := 2) (Ctime := 2 * Ctime)
       (qs := fun m => qs (σ m)) (qcan := fun m => 2 * qcan (σ m))
       (fun m => (hq (σ m)).2.2.trans
-        (mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (by linarith)))
+        (mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (zero_le_one.trans hCs)))
       (fun m => mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (by norm_num))
       (fun m v hv hvk p hpq => (H (σ m)).exists_spatialCanonicalWitness_extendAt_of_before
         (hH (σ m)).2.1 (G (σ m)) (hG (σ m)).2 (hbad (σ m)).1 (hts (σ m)) (hslabs (σ m)).2.2.2.1

@@ -65,15 +65,26 @@ private theorem pullback_metric_on_slab (B : IncomingBackwardNeck H i N r)
         (B.stageChart j hj ha (Φ x))
         (mfderiv NeckCylinderModel ThreeModel ((B.stageChart j hj ha) ∘ Φ) x V)
         (mfderiv NeckCylinderModel ThreeModel ((B.stageChart j hj ha) ∘ Φ) x W) := by
-  rw [Diffeomorph.pullbackMetricCross_inner,
-    B.metric_on_slab j hj ha v hv htlo hthi]
-  have hmd := (B.stageChart_smooth j hj ha).contMDiff.mdifferentiableAt
-    (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := Φ x)
-  have hmd' := Φ.contMDiff.mdifferentiableAt
-    (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := x)
+  have hmd : MDifferentiableAt NeckCylinderModel ThreeModel
+      (B.stageChart j hj ha) (Φ x) :=
+    (B.stageChart_smooth j hj ha).contMDiff.mdifferentiableAt
+      (by decide : (∞ : WithTop ℕ∞) ≠ 0)
+  have hmd' : MDifferentiableAt NeckCylinderModel NeckCylinderModel Φ x :=
+    Φ.contMDiff.mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
   have hV := mfderiv_comp_apply x hmd hmd' V
   have hW := mfderiv_comp_apply x hmd hmd' W
-  rw [hV, hW]
+  have hpb : (Diffeomorph.pullbackMetricCross (B.metric v) Φ).inner x V W =
+      (B.metric v).inner (Φ x)
+        (mfderiv NeckCylinderModel NeckCylinderModel Φ x V)
+        (mfderiv NeckCylinderModel NeckCylinderModel Φ x W) := rfl
+  exact hpb.trans ((B.metric_on_slab j hj ha v hv htlo hthi (Φ x)
+    (mfderiv NeckCylinderModel NeckCylinderModel Φ x V)
+    (mfderiv NeckCylinderModel NeckCylinderModel Φ x W)).trans
+      (congrArg (fun z : ℝ => (r ^ 2)⁻¹ * z)
+        (congrArg₂
+          (fun a b : TangentSpace ThreeModel (B.stageChart j hj ha (Φ x)) =>
+            ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
+              (B.stageChart j hj ha (Φ x)) a b) hV.symm hW.symm)))
 
 
 def IncomingBackwardNeck.pullback (B : IncomingBackwardNeck H i N r)

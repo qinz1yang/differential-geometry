@@ -247,7 +247,8 @@ theorem integral_complexDbar_smul_inverse_gauge_eq_zero_of_approximation
                   (hξ.differentiableOn_one.differentiableAt (hΩ.mem_nhds hz))
                   (hunit n z hz) (hξeq z hz) hL (hinv n z hz) (hval z hz))
                 (norm_nonneg _)
-            _ = _ := by ring
+            _ = _ := mul_left_comm ‖φ z‖ (L ^ 2 * M)
+              ‖A z * Q n z - complexDbar (Q n) z‖
         · have hφz : φ z = 0 := by
             by_contra hn
             exact hz (hs (subset_tsupport φ hn))

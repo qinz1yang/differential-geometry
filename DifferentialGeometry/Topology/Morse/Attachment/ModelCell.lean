@@ -10231,24 +10231,10 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
     {p | 0 < ‖p.2‖}
   let S_flat : Set (EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k))) :=
     {p | ‖p.2‖ ^ 2 < 1 - δ / r ^ 2 ∧ ‖p.2‖ ^ 2 < 1 - θ / r ^ 2}
-  have hA : ContDiff ℝ (⊤ : ℕ∞) (fun x : EuclideanSpace ℝ (Fin k) => ‖x‖ ^ 2) := by
-    rw [show (fun x : EuclideanSpace ℝ (Fin k) => ‖x‖ ^ 2) = fun x => ∑ i : Fin k, (x i) ^ 2 by
-      funext x
-      exact EuclideanSpace.real_norm_sq_eq x]
-    fun_prop
-  have hB : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (n - k)) => ‖y‖ ^ 2) := by
-    rw [show (fun y : EuclideanSpace ℝ (Fin (n - k)) => ‖y‖ ^ 2) = fun y => ∑ j : Fin (n - k), (y j) ^ 2 by
-      funext y
-      exact EuclideanSpace.real_norm_sq_eq y]
-    fun_prop
-  have hAOn : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => ‖p.1‖ ^ 2) Set.univ :=
-    hA.comp (by fun_prop : ContDiff ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => p.1)) |>.contDiffOn
-  have hBOn : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => ‖p.2‖ ^ 2) Set.univ :=
-    hB.comp (by fun_prop : ContDiff ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => p.2)) |>.contDiffOn
+  have hA : ContDiff ℝ (⊤ : ℕ∞) (fun x : EuclideanSpace ℝ (Fin k) => ‖x‖ ^ 2) :=
+    contDiff_norm_sq ℝ
+  have hB : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclideanSpace ℝ (Fin (n - k)) => ‖y‖ ^ 2) :=
+    contDiff_norm_sq ℝ
   have hpairOn : ContDiffOn ℝ (⊤ : ℕ∞)
       (Prod.map (fun x : EuclideanSpace ℝ (Fin k) => ‖x‖ ^ 2)
         (fun y : EuclideanSpace ℝ (Fin (n - k)) => ‖y‖ ^ 2)) Set.univ :=
@@ -10262,14 +10248,10 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
     exact hpairOn.mono (by intro p hp; trivial)
   have hsq₁ : ∀ p ∈ S ∩ S_pos, ‖p.1‖ ^ 2 ≤ 1 := by
     intro p hp
-    have hnon : 0 ≤ ‖p.1‖ := norm_nonneg _
-    have hneg : (-1 : ℝ) ≤ ‖p.1‖ := by linarith [hnon]
-    simpa using sq_le_sq' hneg hp.1.1
+    simpa only [one_pow] using (sq_le_sq₀ (norm_nonneg p.1) zero_le_one).2 hp.1.1
   have hsq₂ : ∀ p ∈ S ∩ S_pos, ‖p.2‖ ^ 2 ≤ 1 := by
     intro p hp
-    have hnon : 0 ≤ ‖p.2‖ := norm_nonneg _
-    have hneg : (-1 : ℝ) ≤ ‖p.2‖ := by linarith [hnon]
-    simpa using sq_le_sq' hneg hp.1.2
+    simpa only [one_pow] using (sq_le_sq₀ (norm_nonneg p.2) zero_le_one).2 hp.1.2
   have hmaps : Set.MapsTo
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => (‖p.1‖ ^ 2, ‖p.2‖ ^ 2))
       (S ∩ S_pos) {q : ℝ × ℝ | 0 ≤ q.1 ∧ q.1 ≤ 1 ∧ 0 ≤ q.2 ∧ q.2 ≤ 1} := by
@@ -10294,8 +10276,8 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
   have hnorm : ContDiffOn ℝ (⊤ : ℕ∞)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => ‖p.2‖) (S ∩ S_pos) := by
     have hcont : ContDiffOn ℝ (⊤ : ℕ∞)
-        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => p.2) (S ∩ S_pos) := by
-      fun_prop
+        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => p.2) (S ∩ S_pos) :=
+      contDiff_snd.contDiffOn
     refine ContDiffOn.norm ℝ hcont ?_
     intro p hp
     exact (norm_ne_zero_iff.mp (ne_of_gt hp.2))
@@ -10305,21 +10287,22 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
     hsqrt.div hnorm (by
       intro p hp
       exact ne_of_gt hp.2)
+  have hsqrtArg : ContDiff ℝ (⊤ : ℕ∞)
+      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
+        Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) := by
+    have harg : ContDiff ℝ (⊤ : ℕ∞)
+        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
+          2 * ε + r ^ 2 * ‖p.2‖ ^ 2) :=
+      contDiff_const.add (contDiff_const.mul (hB.comp contDiff_snd))
+    exact harg.sqrt (by
+      intro p
+      exact ne_of_gt (add_pos_of_pos_of_nonneg
+        (mul_pos (by norm_num : (0 : ℝ) < 2) hε)
+        (mul_nonneg (sq_nonneg r) (sq_nonneg ‖p.2‖))))
   have hsqrtArg_pos : ContDiffOn ℝ (⊤ : ℕ∞)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) (S ∩ S_pos) := by
-    have harg : ContDiffOn ℝ (⊤ : ℕ∞)
-        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-          2 * ε + r ^ 2 * ‖p.2‖ ^ 2) (S ∩ S_pos) :=
-      (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-        (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => 2 * ε)).contDiffOn.add
-        ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-          (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r ^ 2)).contDiffOn.mul
-          (hBOn.mono (by intro p hp; trivial)))
-    exact harg.sqrt (by
-      intro p hp
-      have hpos : 0 < 2 * ε + r ^ 2 * ‖p.2‖ ^ 2 := by nlinarith only [hε, sq_nonneg (‖p.2‖ : ℝ)]
-      exact ne_of_gt hpos)
+        Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) (S ∩ S_pos) :=
+    hsqrtArg.contDiffOn
   have hSpos : ContDiffOn ℝ (⊤ : ℕ∞) (modelHandleRoundMapAmbient hk ε r δ θ) (S ∩ S_pos) := by
     have hraw := contDiffOn_recombine_handle hk (S ∩ S_pos)
       (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
@@ -10328,56 +10311,27 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
         Real.sqrt (modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2)) / ‖p.2‖)
       hsqrtArg_pos hdiv
     exact hraw.congr fun _ _ => rfl
-  have hsqrtArg_flat : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-        Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2)) (S ∩ S_flat) := by
-    have harg : ContDiffOn ℝ (⊤ : ℕ∞)
-        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-          2 * ε + r ^ 2 * ‖p.2‖ ^ 2) (S ∩ S_flat) :=
-      (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-        (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => 2 * ε)).contDiffOn.add
-        ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-          (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r ^ 2)).contDiffOn.mul
-          (hBOn.mono (by intro p hp; trivial)))
-    exact harg.sqrt (by
-      intro p hp
-      have hpos : 0 < 2 * ε + r ^ 2 * ‖p.2‖ ^ 2 := by nlinarith only [hε, sq_nonneg (‖p.2‖ : ℝ)]
-      exact ne_of_gt hpos)
-  have hconst_flat : ContDiffOn ℝ (⊤ : ℕ∞)
-      (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r) (S ∩ S_flat) :=
-    (contDiff_const : ContDiff ℝ (⊤ : ℕ∞)
-      (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r)).contDiffOn
   have hSflat : ContDiffOn ℝ (⊤ : ℕ∞) (modelHandleRoundMapAmbient hk ε r δ θ) (S ∩ S_flat) := by
     have hmain : ContDiffOn ℝ (⊤ : ℕ∞)
         (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-          recombine hk (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2) • p.1) (r • p.2)) (S ∩ S_flat) :=
-      contDiffOn_recombine_handle hk (S ∩ S_flat)
-        (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-          Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2))
-        (fun _p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) => r)
-        hsqrtArg_flat hconst_flat
+          recombine hk (Real.sqrt (2 * ε + r ^ 2 * ‖p.2‖ ^ 2) • p.1) (r • p.2)) (S ∩ S_flat) := by
+      simpa only [negPart_cellMap_smul] using
+        (recombine_contDiff_cocore hk r ε hε).contDiffOn (s := S ∩ S_flat)
     refine ContDiffOn.congr (s := S ∩ S_flat) hmain ?_
     intro p hp
     dsimp [modelHandleRoundMapAmbient]
     have hqflat : modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2) = r ^ 2 * ‖p.2‖ ^ 2 := by
       refine modelRoundCapQ_eq_r2b_of_flat hε hδ hθ hr ?_ ?_ hp.2.1 hp.2.2
-      · have hnon : 0 ≤ ‖p.1‖ := norm_nonneg _
-        have hneg : (-1 : ℝ) ≤ ‖p.1‖ := by linarith [hnon]
-        simpa using sq_le_sq' hneg hp.1.1
+      · simpa only [one_pow] using (sq_le_sq₀ (norm_nonneg p.1) zero_le_one).2 hp.1.1
       · exact sq_nonneg (‖p.2‖ : ℝ)
     have hposEq : (Real.sqrt (modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2)) / ‖p.2‖) • p.2 = r • p.2 := by
       by_cases hv : p.2 = 0
-      · simp [hv]
+      · simp only [hv, smul_zero]
       · have hnorm_ne : ‖p.2‖ ≠ 0 := norm_ne_zero_iff.mpr hv
         have hsqrt : Real.sqrt (r ^ 2 * ‖p.2‖ ^ 2) = r * ‖p.2‖ := by
-          have hrew : (r * ‖p.2‖) ^ 2 = r ^ 2 * ‖p.2‖ ^ 2 := by ring
-          have hsq : Real.sqrt ((r * ‖p.2‖) ^ 2) = |r * ‖p.2‖| := Real.sqrt_sq_eq_abs _
-          rw [← hrew]
-          rw [hsq]
-          rw [abs_of_nonneg (mul_nonneg (le_of_lt hr) (norm_nonneg _))]
+          rw [← mul_pow, Real.sqrt_sq (mul_nonneg hr.le (norm_nonneg p.2))]
         have hmain : Real.sqrt (modelRoundCapQ ε r δ θ (‖p.1‖ ^ 2) (‖p.2‖ ^ 2)) / ‖p.2‖ = r := by
-          rw [hqflat, hsqrt]
-          field_simp [hnorm_ne]
+          rw [hqflat, hsqrt, mul_div_cancel_right₀ r hnorm_ne]
         rw [hmain]
     rw [hposEq]
   have hSpos_open : IsOpen S_pos := by
@@ -10393,18 +10347,12 @@ theorem contDiffOn_modelHandleRoundMap_ambient_closed {n k : ℕ} (hk : k ≤ n)
       constructor
       · exact hp
       constructor
-      · have hpos : 0 < 1 - δ / r ^ 2 := by
-          have hdiv : δ / r ^ 2 < 1 := (div_lt_one (sq_pos_of_pos hr)).mpr hδr
-          linarith
-        rw [hv]
-        norm_num
-        linarith [hpos]
-      · have hpos : 0 < 1 - θ / r ^ 2 := by
-          have hdiv : θ / r ^ 2 < 1 := (div_lt_one (sq_pos_of_pos hr)).mpr hθr
-          linarith
-        rw [hv]
-        norm_num
-        linarith [hpos]
+      · have hpos : 0 < 1 - δ / r ^ 2 :=
+          sub_pos.mpr ((div_lt_one (sq_pos_of_pos hr)).mpr hδr)
+        simpa only [hv, norm_zero, zero_pow (by decide : (2 : ℕ) ≠ 0)] using hpos
+      · have hpos : 0 < 1 - θ / r ^ 2 :=
+          sub_pos.mpr ((div_lt_one (sq_pos_of_pos hr)).mpr hθr)
+        simpa only [hv, norm_zero, zero_pow (by decide : (2 : ℕ) ≠ 0)] using hpos
     have hmem : S ∩ S_flat ∈ nhdsWithin p S := by
       rw [mem_nhdsWithin_iff_exists_mem_nhds_inter]
       refine ⟨S_flat, hSflat_open.mem_nhds hpflat.2, ?_⟩

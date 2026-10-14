@@ -114,13 +114,13 @@ private lemma sqrt_energy_le_of_atoms_le
   classical
   have h_sq : ∀ l, (a l) ^ 2 ≤ T ^ 2 := fun l => by
     have := abs_le.mp (ha l)
-    nlinarith [this.1, this.2, hT]
+    nlinarith only [this.1, this.2, hT]
   have h_sq_u : a_u ^ 2 ≤ T ^ 2 := by
     have := abs_le.mp ha_u
-    nlinarith [this.1, this.2, hT]
+    nlinarith only [this.1, this.2, hT]
   have h_sq_f : a_f ^ 2 ≤ T ^ 2 := by
     have := abs_le.mp ha_f
-    nlinarith [this.1, this.2, hT]
+    nlinarith only [this.1, this.2, hT]
   have h_sum_le : (∑ l : Fin n, (a l) ^ 2) ≤ (n : ℝ) * T ^ 2 := by
     calc (∑ l : Fin n, (a l) ^ 2) ≤ ∑ _l : Fin n, T ^ 2 :=
           Finset.sum_le_sum (fun l _ => h_sq l)
@@ -128,11 +128,11 @@ private lemma sqrt_energy_le_of_atoms_le
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   have h_energy_le :
       (∑ l : Fin n, (a l) ^ 2) + a_u ^ 2 + a_f ^ 2 ≤ ((n : ℝ) + 2) * T ^ 2 := by
-    nlinarith [h_sum_le, h_sq_u, h_sq_f]
+    nlinarith only [h_sum_le, h_sq_u, h_sq_f]
   calc Real.sqrt ((∑ l : Fin n, (a l) ^ 2) + a_u ^ 2 + a_f ^ 2)
       ≤ Real.sqrt (((n : ℝ) + 2) * T ^ 2) := Real.sqrt_le_sqrt h_energy_le
     _ = Real.sqrt ((n : ℝ) + 2) * Real.sqrt (T ^ 2) := by
-        rw [Real.sqrt_mul (by positivity)]
+        rw [Real.sqrt_mul (add_nonneg (Nat.cast_nonneg n) (by norm_num))]
     _ = Real.sqrt ((n : ℝ) + 2) * T := by rw [Real.sqrt_sq hT]
 
 private theorem chosenWeakPartial_ae_eq_of_memLp
@@ -210,14 +210,14 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     hK_compact.exists_cthickening_subset_open h_chart_open hK_in
   set Ω'' : Set EuclN := Metric.thickening (R_α / 2) K with hΩ''_def
   have hΩ''_open : IsOpen Ω'' := Metric.isOpen_thickening
-  have h_half_pos : 0 < R_α / 2 := by positivity
+  have h_half_pos : 0 < R_α / 2 := div_pos hR_α_pos (by norm_num)
   have hK_in_Ω'' : K ⊆ Ω'' := Metric.self_subset_thickening h_half_pos K
   have h_closureΩ''_sub : closure Ω'' ⊆ Metric.cthickening (R_α / 2) K :=
     closure_minimal (Metric.thickening_subset_cthickening _ _)
       Metric.isClosed_cthickening
   have h_cthick_half_in_chart : Metric.cthickening (R_α / 2) K ⊆
       chartTargetEuclid (I := I) (M := M) α := by
-    have hle : (R_α / 2) ≤ R_α := by linarith
+    have hle : (R_α / 2) ≤ R_α := by linarith only [hR_α_pos]
     exact (Metric.cthickening_mono hle K).trans hR_α_subset
   have h_closureΩ''_in_chart :
       closure Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -227,7 +227,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
   have hΩ''_in_chart : Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α :=
     fun y hy => h_closureΩ''_in_chart (subset_closure hy)
   set R₀ : ℝ := R_α / 4 with hR₀_def
-  have hR₀_pos : 0 < R₀ := by positivity
+  have hR₀_pos : 0 < R₀ := div_pos hR_α_pos (by norm_num)
   have h_room : Metric.cthickening R₀ (closure Ω'') ⊆
       chartTargetEuclid (I := I) (M := M) α := by
     have h1 : Metric.cthickening R₀ (closure Ω'') ⊆
@@ -235,16 +235,16 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       Metric.cthickening_subset_of_subset _ h_closureΩ''_sub
     have h2 : Metric.cthickening R₀ (Metric.cthickening (R_α / 2) K) ⊆
         Metric.cthickening (R₀ + R_α / 2) K := by
-      apply Metric.cthickening_cthickening_subset
-      · positivity
-      · positivity
+      exact Metric.cthickening_cthickening_subset hR₀_pos.le h_half_pos.le K
     have h3 : Metric.cthickening (R₀ + R_α / 2) K ⊆
         Metric.cthickening R_α K := by
-      have hle : R₀ + R_α / 2 ≤ R_α := by rw [hR₀_def]; linarith
+      have hle : R₀ + R_α / 2 ≤ R_α := by
+        rw [hR₀_def]
+        linarith only [hR_α_pos]
       exact Metric.cthickening_mono hle K
     exact ((h1.trans h2).trans h3).trans hR_α_subset
   set ε : ℝ := R₀ / 16 with hε_def
-  have hε_pos : 0 < ε := by positivity
+  have hε_pos : 0 < ε := div_pos hR₀_pos (by norm_num)
   set Ω' : Set EuclN := Metric.thickening (8 * ε) (closure Ω'') with hΩ'_def
   have hΩ'_open : IsOpen Ω' := Metric.isOpen_thickening
   have h_closureΩ'_sub : closure Ω' ⊆ Metric.cthickening (8 * ε) (closure Ω'') :=
@@ -253,7 +253,9 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
   have h_cthick_eight_ε_in_chart :
       Metric.cthickening (8 * ε) (closure Ω'') ⊆
         chartTargetEuclid (I := I) (M := M) α := by
-    have hle : (8 * ε) ≤ R₀ := by rw [hε_def]; linarith
+    have hle : (8 * ε) ≤ R₀ := by
+      rw [hε_def]
+      linarith only [hR₀_pos]
     exact (Metric.cthickening_mono hle (closure Ω'')).trans h_room
   have h_closureΩ'_in_chart :
       closure Ω' ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -263,7 +265,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       h_closureΩ'_sub
   have h_closureΩ''_sub_Ω' : closure Ω'' ⊆ Ω' := by
     rw [hΩ'_def]
-    exact Metric.self_subset_thickening (by positivity) (closure Ω'')
+    exact Metric.self_subset_thickening (mul_pos (by norm_num) hε_pos) (closure Ω'')
   have hΩ''_sub_closureΩ' : Ω'' ⊆ closure Ω' :=
     fun y hy => subset_closure (h_closureΩ''_sub_Ω' (subset_closure hy))
   set K_η : Set EuclN := Metric.cthickening (3 * ε) (closure Ω'') with hK_η_def
@@ -271,7 +273,9 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
   set Ω_η : Set EuclN := Metric.thickening (5 * ε) (closure Ω'') with hΩ_η_def
   have hΩ_η_open : IsOpen Ω_η := Metric.isOpen_thickening
   have hK_η_in_Ω_η : K_η ⊆ Ω_η :=
-    Metric.cthickening_subset_thickening' (by positivity) (by linarith)
+    Metric.cthickening_subset_thickening'
+      (show (0 : ℝ) < 5 * ε from mul_pos (by norm_num) hε_pos)
+      (show 3 * ε < 5 * ε from by linarith only [hε_pos])
       (closure Ω'')
   obtain ⟨_δ_η, η, _hδ_η_pos, _hδ_η_sub_Ωη, hη_smooth, hη_support, hη_range,
       hη_one_on_cthick_K_η, hη_tsupp_in_Ω_η⟩ :=
@@ -294,7 +298,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     intro y hy
     refine Metric.mem_thickening_iff_infEDist_lt.mpr ?_
     have h := Metric.mem_thickening_iff_infEDist_lt.mp hy
-    exact lt_of_lt_of_le h (ENNReal.ofReal_le_ofReal (by linarith))
+    exact lt_of_lt_of_le h (ENNReal.ofReal_le_ofReal (by linarith only [hε_pos]))
   have hh_support_in_Ω' : ∀ {h : ℝ}, |h| ≤ ε →
       Metric.cthickening |h| (tsupport η) ⊆ Ω' := by
     intro h hh
@@ -317,17 +321,20 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       have h2 :
           Metric.cthickening |h| (Metric.cthickening (5 * ε) (closure Ω'')) ⊆
             Metric.cthickening (|h| + 5 * ε) (closure Ω'') :=
-        Metric.cthickening_cthickening_subset h_abs_pos.le (by positivity)
+        Metric.cthickening_cthickening_subset h_abs_pos.le
+          (mul_nonneg (by norm_num) hε_pos.le)
           (closure Ω'')
-      have h_le : |h| + 5 * ε < 8 * ε := by nlinarith [hε_pos]
+      have h_le : |h| + 5 * ε < 8 * ε := by linarith only [hh, hε_pos]
       have h3 : Metric.cthickening (|h| + 5 * ε) (closure Ω'') ⊆ Ω' := by
         rw [hΩ'_def]
-        exact Metric.cthickening_subset_thickening' (by linarith) h_le
+        exact Metric.cthickening_subset_thickening'
+          (show (0 : ℝ) < 8 * ε from mul_pos (by norm_num) hε_pos) h_le
           (closure Ω'')
       exact (h1.trans h2).trans h3
   have h_room_ε : Metric.cthickening ε (closure Ω'') ⊆
       chartTargetEuclid (I := I) (M := M) α :=
-    (Metric.cthickening_mono (by rw [hε_def]; linarith) (closure Ω'')).trans
+    (Metric.cthickening_mono (by rw [hε_def]; linarith only [hR₀_pos])
+      (closure Ω'')).trans
       h_room
   obtain ⟨C_geom, hC_geom_nn, hC_geom⟩ :=
     tensor_h2_chart_local_of_data_quantitative (I := I) (M := M) (g := g)
@@ -402,25 +409,26 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
     rw [hCatom_def]
     have h_sum : 0 ≤ ∑ k : Fin (Module.finrank ℝ E), Cwp k :=
       Finset.sum_nonneg (fun k _ => hCwp_nn k)
-    positivity
+    exact add_nonneg (add_nonneg hCcomp_nn hCf_nn) h_sum
   have hCcomp_le : Ccomp ≤ Catom := by
     rw [hCatom_def]
     have h_sum : 0 ≤ ∑ k : Fin (Module.finrank ℝ E), Cwp k :=
       Finset.sum_nonneg (fun k _ => hCwp_nn k)
-    linarith
+    exact (le_add_of_nonneg_right hCf_nn).trans (le_add_of_nonneg_right h_sum)
   have hCf_le : Cf ≤ Catom := by
     rw [hCatom_def]
     have h_sum : 0 ≤ ∑ k : Fin (Module.finrank ℝ E), Cwp k :=
       Finset.sum_nonneg (fun k _ => hCwp_nn k)
-    linarith
+    exact (le_add_of_nonneg_left hCcomp_nn).trans (le_add_of_nonneg_right h_sum)
   have hCwp_le : ∀ k, Cwp k ≤ Catom := by
     intro k
     rw [hCatom_def]
     have h_single : Cwp k ≤ ∑ k' : Fin (Module.finrank ℝ E), Cwp k' :=
       Finset.single_le_sum (fun k' _ => hCwp_nn k') (Finset.mem_univ k)
-    linarith
+    exact h_single.trans (le_add_of_nonneg_left (add_nonneg hCcomp_nn hCf_nn))
   set Cdat : ℝ := (1 + c_d) * Catom with hCdat_def
-  have hCdat_nn : 0 ≤ Cdat := by rw [hCdat_def]; positivity
+  have hCdat_nn : 0 ≤ Cdat :=
+    mul_nonneg (add_nonneg zero_le_one hc_d_nn) hCatom_nn
   have hCatom_le_Cdat : Catom ≤ Cdat := by
     rw [hCdat_def, add_mul, one_mul]
     exact le_add_of_nonneg_right (mul_nonneg hc_d_nn hCatom_nn)
@@ -484,26 +492,28 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
   obtain ⟨hμ_pos, hμ_le_one⟩ := hμ_Ioc
   have hμinv_pos : 0 < (i.fst.val)⁻¹ := inv_pos.mpr hμ_pos
   have h_one_le_μinv : (1 : ℝ) ≤ (i.fst.val)⁻¹ := by
-    rw [le_inv_comm₀ (by norm_num) hμ_pos]; simpa using hμ_le_one
+    rw [le_inv_comm₀ (by norm_num) hμ_pos]
+    simpa only [inv_one] using hμ_le_one
   have h_sqrt_μinv_le : Real.sqrt ((i.fst.val)⁻¹) ≤ (i.fst.val)⁻¹ := by
     have h := Real.sqrt_le_sqrt
       (show (i.fst.val)⁻¹ ≤ (i.fst.val)⁻¹ * (i.fst.val)⁻¹ from by
         calc
-          (i.fst.val)⁻¹ = (i.fst.val)⁻¹ * 1 := by ring
+          (i.fst.val)⁻¹ = (i.fst.val)⁻¹ * 1 := (mul_one _).symm
           _ ≤ (i.fst.val)⁻¹ * (i.fst.val)⁻¹ :=
             mul_le_mul_of_nonneg_left h_one_le_μinv hμinv_pos.le)
     calc Real.sqrt ((i.fst.val)⁻¹)
         ≤ Real.sqrt ((i.fst.val)⁻¹ * (i.fst.val)⁻¹) := h
       _ = (i.fst.val)⁻¹ := by
           rw [show (i.fst.val)⁻¹ * (i.fst.val)⁻¹ = ((i.fst.val)⁻¹) ^ 2 from by
-            ring, Real.sqrt_sq hμinv_pos.le]
+            exact (pow_two _).symm, Real.sqrt_sq hμinv_pos.le]
   have h_restrict_mono :
       (volume : Measure EuclN).restrict (closure Ω') ≤
         (volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α) :=
     Measure.restrict_mono h_closureΩ'_in_chart (le_refl (volume : Measure EuclN))
   set T_atom : ℝ := Cdat * (i.fst.val)⁻¹ * φnorm with hT_atom_def
-  have hT_atom_nn : 0 ≤ T_atom := by rw [hT_atom_def]; positivity
+  have hT_atom_nn : 0 ≤ T_atom :=
+    mul_nonneg (mul_nonneg hCdat_nn hμinv_pos.le) hφnorm_nn
   have h_wp_toReal_le : ∀ l : Fin (Module.finrank ℝ E),
       (eLpNorm (D.weakPartial l) 2
           ((volume : Measure EuclN).restrict (closure Ω'))).toReal ≤ T_atom := by
@@ -601,7 +611,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
           exact (mul_le_mul_of_nonneg_left hCf_le hc_d_nn).trans
             (le_add_of_nonneg_left hCatom_nn)
         calc c_d * (Cf * (i.fst.val)⁻¹)
-            = (c_d * Cf) * (i.fst.val)⁻¹ := by ring
+            = (c_d * Cf) * (i.fst.val)⁻¹ := (mul_assoc _ _ _).symm
           _ ≤ Cdat * (i.fst.val)⁻¹ :=
               mul_le_mul_of_nonneg_right hcCf hμinv_pos.le
       exact mul_le_mul_of_nonneg_right hstep hφnorm_nn
@@ -633,7 +643,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
         (eLpNorm (D.weakPartial l) 2
           ((volume : Measure EuclN).restrict (closure Ω'))).toReal ^ 2 :=
       Finset.sum_nonneg (fun l _ => sq_nonneg _)
-    positivity
+    exact add_nonneg (add_nonneg h1 (sq_nonneg _)) (sq_nonneg _)
   have h_gik_bound : ∀ i' k' : Fin (Module.finrank ℝ E),
       ∃ g_ik : EuclN → ℝ,
         MemLp g_ik 2 ((volume : Measure EuclN).restrict Ω'') ∧
@@ -752,7 +762,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
       rw [hCbig_def]
       have h_rearrange :
           C_geom_max * (Real.sqrt ((n : ℝ) + 2) * T_atom) =
-            (C_geom_max * Real.sqrt ((n : ℝ) + 2)) * T_atom := by ring
+            (C_geom_max * Real.sqrt ((n : ℝ) + 2)) * T_atom := (mul_assoc _ _ _).symm
       rw [h_rearrange]
       exact mul_le_mul_of_nonneg_right
         (le_add_of_nonneg_right zero_le_one) hT_atom_nn
@@ -775,7 +785,7 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
         _ = ENNReal.ofReal (Cint * (i.fst.val)⁻¹ * φnorm) := by
           congr 1
           rw [hCint_def, hT_atom_def, ← hn_def]
-          ring
+          simp only [mul_assoc]
     rw [h_collapse]
   have h_ae_zero :
       D.uChart =ᵐ[(volume : Measure EuclN).restrict
@@ -817,14 +827,14 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le
             (d := Module.finrank ℝ E) 2 2 D.uChart Ω'' := h_global
     _ ≤ ENNReal.ofReal K_prom *
           ENNReal.ofReal (Cint * (i.fst.val)⁻¹ * φnorm) :=
-        mul_le_mul_of_nonneg_left h_interior_bound (by positivity)
+        mul_le_mul_of_nonneg_left h_interior_bound zero_le
     _ = ENNReal.ofReal (K_prom * (Cint * (i.fst.val)⁻¹ * φnorm)) := by
         rw [← ENNReal.ofReal_mul hK_prom_pos.le]
     _ ≤ ENNReal.ofReal (C * (i.fst.val)⁻¹ * φnorm) := by
         refine ENNReal.ofReal_le_ofReal ?_
         rw [hC_def]
         have h_expand : K_prom * (Cint * (i.fst.val)⁻¹ * φnorm) =
-            (K_prom * Cint) * (i.fst.val)⁻¹ * φnorm := by ring
+            (K_prom * Cint) * (i.fst.val)⁻¹ * φnorm := by simp only [mul_assoc]
         rw [h_expand]
         have h_le : (K_prom * Cint) ≤ K_prom * Cint + 1 :=
           le_add_of_nonneg_right zero_le_one

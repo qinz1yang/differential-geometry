@@ -14,16 +14,17 @@ theorem contDiff_update_of_eventuallyEq [DecidableEq E] {n : ℕ∞ω} (B C : E 
     (hC : ContDiffAt ℝ n C p)
     (hmatch : B =ᶠ[𝓝[≠] p] C) :
     ContDiff ℝ n (Function.update B p (C p)) := by
-  rw [contDiff_iff_contDiffAt]
+  refine contDiff_iff_contDiffAt.mpr ?_
   intro x
   by_cases hx : x = p
   · subst x
-    apply hC.congr_of_eventuallyEq
-    exact eventuallyEq_nhds_of_eventuallyEq_nhdsNE
-      ((Function.update_eventuallyEq_nhdsNE B p p (C p)).trans hmatch)
-      (Function.update_self _ _ _)
-  · apply (hB x hx).congr_of_eventuallyEq
-    filter_upwards [isOpen_compl_singleton.mem_nhds hx] with y hy
-    exact Function.update_of_ne hy _ _
+    exact hC.congr_of_eventuallyEq
+      (eventuallyEq_nhds_of_eventuallyEq_nhdsNE
+        ((Function.update_eventuallyEq_nhdsNE B p p (C p)).trans hmatch)
+        (Function.update_self _ _ _))
+  · have hEq : Function.update B p (C p) =ᶠ[𝓝 x] B :=
+      Filter.Eventually.mono (isOpen_compl_singleton.mem_nhds hx)
+        (fun y hy => Function.update_of_ne hy _ _)
+    exact (hB x hx).congr_of_eventuallyEq hEq
 
 end DifferentialGeometry.Analysis

@@ -1447,7 +1447,7 @@ theorem exists_ricciDeTurck_top_order_pairing_decomposition
     exact Finset.single_le_sum
       (f := fun k => ‖iteratedCovGrad (I := I) g 0 2 k W‖)
       (fun k _ => norm_nonneg _)
-      (Finset.mem_range.mpr (by omega))
+      (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))
   have hhalf_lt : (1 / 2 : Real) < 1 := by norm_num
   have hdelta_lt : delta < 1 := lt_of_le_of_lt hdelta_half hhalf_lt
   let hdeltaZ : metricCauchySchwarzBound (I := I) (M := M) g
@@ -1535,7 +1535,9 @@ theorem exists_ricciDeTurck_top_order_pairing_decomposition
     have hR0 := hsupR s hs x
     have hD0 := hsupD s hs x
     rw [Real.sq_sqrt hBsq]
-    linarith
+    exact le_trans (by simpa only [mul_add] using hadd)
+      (add_le_add (mul_le_mul_of_nonneg_left hR0 (by norm_num))
+        (mul_le_mul_of_nonneg_left hD0 (by norm_num)))
   · intro s hs x
     dsimp only [C₂]
     change riemannianFiberNormSq (I := I) (M := M) g 4 2 x
@@ -1551,7 +1553,9 @@ theorem exists_ricciDeTurck_top_order_pairing_decomposition
         (I := I) (M := M) g W hdelta hdeltaZ q epsilon s).toSection x)
     have hR2 := hsup2R s hs x
     have hD2 := hsup2D s hs x
-    linarith
+    exact le_trans (by simpa only [mul_add] using hadd)
+      (add_le_add (mul_le_mul_of_nonneg_left hR2 (by norm_num))
+        (mul_le_mul_of_nonneg_left hD2 (by norm_num)))
   · intro s hs
     have hid := hnormal s hs
     rw [hid]

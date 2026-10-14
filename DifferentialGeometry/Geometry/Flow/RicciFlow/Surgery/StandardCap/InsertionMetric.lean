@@ -190,8 +190,7 @@ private theorem insertionCollarMetric_inner {A B η : ℝ} (hAB : 2 * A < B) (h�
   unfold insertionCollarMetric
   rw [conformalMetricOfContDiff_inner, convexComb_inner, scaleMetric_inner,
     SmoothRiemannianMetric.restrictSubset_inner, SmoothRiemannianMetric.restrictOpen_inner]
-  simp only [smul_eq_mul]
-  ring
+  simp only [smul_eq_mul, mul_assoc]
 
 private def insertionAnnulusMetric {A B η : ℝ} (hAB : 2 * A < B) (hη : 0 < η)
     (h : SmoothRiemannianMetric IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
@@ -232,28 +231,33 @@ private theorem insertionAnnulusMetric_inner_of_inner {A B η : ℝ}
     (x : insertionAnnulus A B) (hx : ‖(x : E3)‖ < conformalRadius (-7 * A / 4))
     (v w : TangentSpace (𝓡 3) x) :
     (insertionAnnulusMetric hAB hη h).inner x v w = η * metric.inner (x : E3) v w := by
-  obtain ⟨q, rfl⟩ := (insertionChart A B).surjective x
-  obtain ⟨a, rfl⟩ := insertionChart_deriv_surjective A B q v
-  obtain ⟨b, rfl⟩ := insertionChart_deriv_surjective A B q w
-  change ‖conformalMap q.val‖ < conformalRadius (-7 * A / 4) at hx
-  rw [conformalMap_norm] at hx
-  have hz : q.val.2 < -7 * A / 4 := strictMono_conformalRadius.lt_iff_lt.mp hx
+  obtain ⟨q, hq⟩ := (insertionChart A B).surjective x
+  change insertionChart A B q = x at hq
+  obtain ⟨a, ha⟩ := insertionChart_deriv_surjective A B q v
+  obtain ⟨b, hb⟩ := insertionChart_deriv_surjective A B q w
+  have hxq : ‖conformalMap q.val‖ < conformalRadius (-7 * A / 4) := by
+    rw [← insertionChart_apply A B q, hq]
+    exact hx
+  rw [conformalMap_norm] at hxq
+  have hz : q.val.2 < -7 * A / 4 := strictMono_conformalRadius.lt_iff_lt.mp hxq
   have hcap : metric.inner (insertionChart A B q : E3)
       (mfderiv IC (𝓡 3) (insertionChart A B) q a)
       (mfderiv IC (𝓡 3) (insertionChart A B) q b) =
       Real.exp (2 * conformalFactor q.val.2) *
         (roundCylinderMetric (E := E3) (n := 2)).inner q.val a b := by
-    have hm := congrArg₂ (fun v w : E3 => metric.inner (conformalMap q.val) v w)
-      (conformalChart_mfderiv_eq_ambient q.val a) (conformalChart_mfderiv_eq_ambient q.val b)
-    have hp := hm.symm.trans (conformalChart_metric_inner_exp q.val a b)
-    simpa only [insertionChart_apply, insertionChart_mfderiv] using! hp
+    rw [insertionChart_apply, insertionChart_mfderiv, insertionChart_mfderiv,
+      ← conformalChart_mfderiv_eq_ambient q.val a,
+      ← conformalChart_mfderiv_eq_ambient q.val b]
+    exact conformalChart_metric_inner_exp q.val a b
+  rw [← hq, ← ha, ← hb]
   calc
     _ = (insertionCollarMetric hAB hη h).inner q a b :=
       insertionAnnulusMetric_chart_inner hAB hη h q a b
     _ = η * (Real.exp (2 * conformalFactor q.val.2) *
         (roundCylinderMetric (E := E3) (n := 2)).inner q.val a b) := by
       rw [insertionCollarMetric_inner, insertionCutoff_zero hA hz.le]
-      ring
+      simp only [zero_mul, zero_add, sub_zero, one_mul]
+      exact mul_left_comm _ _ _
     _ = _ := congrArg (fun t : ℝ => η * t) hcap.symm
 
 private def insertionInnerMetric (A : ℝ) {η : ℝ} (hη : 0 < η) :

@@ -833,11 +833,11 @@ theorem exists_isPLHomeomorphOn_remove_twoEdgeFree_triangle_fixing_frontier_and_
     M.exists_polygonalDisk_eraseTriangle_of_twoEdgeFree J hsupport T k hfree
   let E := M.freeTriangleAffineEquiv T k
   have h0 : E (planePoint (-1) 0) = M.freeTriangleOrder T k 0 := by
-    simpa [E, kiteTrianglePosition] using M.freeTriangleAffineEquiv_apply_vertex T k 0
+    exact M.freeTriangleAffineEquiv_apply_vertex T k 0
   have h1 : E (planePoint 1 0) = M.freeTriangleOrder T k 1 := by
-    simpa [E, kiteTrianglePosition] using M.freeTriangleAffineEquiv_apply_vertex T k 1
+    exact M.freeTriangleAffineEquiv_apply_vertex T k 1
   have h2 : E (planePoint 0 1) = M.freeTriangleOrder T k 2 := by
-    simpa [E, kiteTrianglePosition] using M.freeTriangleAffineEquiv_apply_vertex T k 2
+    exact M.freeTriangleAffineEquiv_apply_vertex T k 2
   have hbaseImage : E '' segment ℝ (planePoint (-1) 0) (planePoint 1 0) =
       segment ℝ (M.freeTriangleOrder T k 0) (M.freeTriangleOrder T k 1) := by
     change affineEquivHomeomorph E ''
@@ -1023,7 +1023,8 @@ theorem exists_isPLHomeomorphOn_remove_twoEdgeFree_triangle_fixing_frontier_and_
   have hpull : pull '' frontier M.toPlaneComplex.support =
       frontier (M.eraseTriangle T.1).toPlaneComplex.support := by
     rw [← hpush, Set.image_image]
-    simp [pull]
+    change (push.symm ∘ push) '' frontier (M.eraseTriangle T.1).toPlaneComplex.support = _
+    rw [Homeomorph.symm_comp_self, Set.image_id]
   exact ⟨pull, J',
     (isPLHomeomorphOn_transportedThinKiteHomeomorph E δ hδ).homeomorph_symm,
     hpullFix, (fun x hx => push.symm_apply_eq.mpr (hfixOutside hx).symm),

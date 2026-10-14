@@ -452,38 +452,28 @@ theorem ricciDeTurckTopOrderPairingCoefficient_joint_contDiff
   simpa only [Fin.sum_univ_three] using hall
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem edgeTopPartner_joint
-    (g : SmoothRiemannianMetric I M) (T P V : SmoothCcTensor g 0 2)
-    {delta : Real}
-    (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
-    (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
+private theorem edgeTopPartner_combination_joint
+    (g : SmoothRiemannianMetric I M) (S : Set Real)
+    (C : Equiv.Perm (Fin 4) → Real → SmoothCcTensor g 0 4)
+    (hC : ∀ sigma, JointRS (I := I) g 0 4 S (C sigma))
     (qA qB : Fin 4 → Equiv.Perm (Fin 4))
     (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real) :
-    JointRS (I := I) g 0 4
-      (metricPerturbationPathDomain (δ := delta) (δ' := delta))
-      (ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V hdelta hdeltaZ
-        qA qB q epsilon) := by
-  have hmono : ∀ sigma : Equiv.Perm (Fin 4),
-      JointRS (I := I) g 0 4
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta))
-        (fun t => topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V sigma) :=
-    fun sigma => edgePartner_joint (I := I) (M := M)
-      g T P V hdelta hdeltaZ sigma
+    JointRS (I := I) g 0 4 S
+      (fun t => (2 : Real) • (t • ((1 / 2 : Real) •
+        ((1 / 2 : Real) •
+            (C (qA 0) t + C (qA 1) t - C (qA 2) t - C (qA 3) t) +
+          (1 / 2 : Real) •
+            (C (qB 0) t + C (qB 1) t - C (qB 2) t - C (qB 3) t)))) +
+        t • ∑ i : Fin 3, epsilon i • ((1 / 2 : Real) •
+          (C (q i) t + C ((q i).trans (Equiv.swap (0 : Fin 4) 1)) t))) := by
+  let K : (Fin 4 → Equiv.Perm (Fin 4)) → Real → SmoothCcTensor g 0 4 := fun qs t =>
+    (1 / 2 : Real) • (C (qs 0) t + C (qs 1) t - C (qs 2) t - C (qs 3) t)
+  let L : Fin 3 → Real → SmoothCcTensor g 0 4 := fun i t =>
+    epsilon i • ((1 / 2 : Real) •
+      (C (q i) t + C ((q i).trans (Equiv.swap (0 : Fin 4) 1)) t))
+  have hmono := hC
   have hkernel : ∀ qs : Fin 4 → Equiv.Perm (Fin 4),
-      JointRS (I := I) g 0 4
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta))
-        (fun t => (1 / 2 : Real) •
-          (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
-                (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V (qs 0) +
-            topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
-                (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V (qs 1) -
-            topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
-                (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V (qs 2) -
-            topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
-              (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V (qs 3))) := by
+      JointRS (I := I) g 0 4 S (K qs) := by
     intro qs
     have hsum := joint_sub (I := I) (M := M) g _ _
       (joint_sub (I := I) (M := M) g _ _
@@ -495,15 +485,7 @@ private theorem edgeTopPartner_joint
   have hR1 := joint_smul (I := I) (M := M) g (1 / 2 : Real) _ hR0
   have hR2 := joint_param_smul (I := I) (M := M) g _ hR1
   have hR := joint_smul (I := I) (M := M) g (2 : Real) _ hR2
-  have hterm : ∀ i : Fin 3,
-      JointRS (I := I) g 0 4
-        (metricPerturbationPathDomain (δ := delta) (δ' := delta))
-        (fun t => epsilon i • ((1 / 2 : Real) •
-          (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
-              (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V (q i) +
-            topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
-              (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V
-              ((q i).trans (Equiv.swap (0 : Fin 4) 1))))) := by
+  have hterm : ∀ i : Fin 3, JointRS (I := I) g 0 4 S (L i) := by
     intro i
     exact joint_smul (I := I) (M := M) g (epsilon i) _
       (joint_smul (I := I) (M := M) g (1 / 2 : Real) _
@@ -517,7 +499,35 @@ private theorem edgeTopPartner_joint
   refine hall.congr (fun p _ => ?_)
   refine congrArg (fun z => TotalSpace.mk' (TensorRSModel 0 4 Real E)
     (E := fun x : M => TensorRSSpace 0 4 I x) p.1 z) ?_
-  simp only [ricciDeTurckTopOrderBilinearPairingAdjoint, Fin.sum_univ_three]
+  simp only [K, L, Fin.sum_univ_three]
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+private theorem edgeTopPartner_joint
+    (g : SmoothRiemannianMetric I M) (T P V : SmoothCcTensor g 0 2)
+    {delta : Real}
+    (hdelta : gFibreOpBound (I := I) (M := M) g
+      (ccTensorBilinSymm (I := I) g T) delta)
+    (hdeltaZ : gFibreOpBound (I := I) (M := M) g
+      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta)
+    (qA qB : Fin 4 → Equiv.Perm (Fin 4))
+    (q : Fin 3 → Equiv.Perm (Fin 4)) (epsilon : Fin 3 → Real) :
+    JointRS (I := I) g 0 4
+      (metricPerturbationPathDomain (δ := delta) (δ' := delta))
+      (ricciDeTurckTopOrderBilinearPairingAdjoint (I := I) (M := M) g T P V hdelta hdeltaZ
+        qA qB q epsilon) := by
+  let C : Equiv.Perm (Fin 4) → Real → SmoothCcTensor g 0 4 := fun sigma t =>
+    topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g
+      (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) P V sigma
+  have hC : ∀ sigma, JointRS (I := I) g 0 4
+      (metricPerturbationPathDomain (δ := delta) (δ' := delta)) (C sigma) :=
+    fun sigma => edgePartner_joint (I := I) (M := M)
+      g T P V hdelta hdeltaZ sigma
+  have h := edgeTopPartner_combination_joint (I := I) (M := M) g
+    (metricPerturbationPathDomain (δ := delta) (δ' := delta)) C hC qA qB q epsilon
+  refine h.congr (fun p _ => ?_)
+  refine congrArg (fun z => TotalSpace.mk' (TensorRSModel 0 4 Real E)
+    (E := fun x : M => TensorRSSpace 0 4 I x) p.1 z) ?_
+  simp only [ricciDeTurckTopOrderBilinearPairingAdjoint, C]
 
 def ricciDeTurckTopOrderPathIntegralCoefficient
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2)

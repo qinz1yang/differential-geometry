@@ -299,13 +299,11 @@ theorem MDifferentiableWithinAt.clm_bundle_flip
     MDifferentiableWithinAt J (I.prod 𝓘(𝕜, F₂ →L[𝕜] F₁ →L[𝕜] F₃))
       (fun p => (⟨b p, (φ p).flip⟩ : TotalSpace (F₂ →L[𝕜] F₁ →L[𝕜] F₃)
         (fun x => U₂ x →L[𝕜] U₁ x →L[𝕜] U₃ x))) s p₀ := by
-  rw [mdifferentiableWithinAt_hom_bundle] at hφ ⊢
-  refine ⟨hφ.1, ?_⟩
+  have hφ := (mdifferentiableWithinAt_hom_bundle _).mp hφ
+  refine (mdifferentiableWithinAt_hom_bundle _).mpr ⟨hφ.1, ?_⟩
   let L : (F₁ →L[𝕜] F₂ →L[𝕜] F₃) →L[𝕜] (F₂ →L[𝕜] F₁ →L[𝕜] F₃) :=
     (ContinuousLinearMap.flipₗᵢ 𝕜 F₁ F₂ F₃).toContinuousLinearEquiv.toContinuousLinearMap
-  have hL := ContinuousLinearMap.contDiff (𝕜 := 𝕜)
-    (E := F₁ →L[𝕜] F₂ →L[𝕜] F₃) (F := F₂ →L[𝕜] F₁ →L[𝕜] F₃) (n := 1) L
-  have h := (hL.contDiffAt.contMDiffAt.mdifferentiableAt (by simp)).comp_mdifferentiableWithinAt p₀ hφ.2
+  have h := L.mdifferentiableAt.comp_mdifferentiableWithinAt p₀ hφ.2
   let U := (trivializationAt F₁ U₁ (b p₀)).baseSet ∩
     (trivializationAt F₂ U₂ (b p₀)).baseSet ∩
     (trivializationAt F₃ U₃ (b p₀)).baseSet

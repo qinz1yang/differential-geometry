@@ -172,6 +172,81 @@ private def lieFirstOrderTraceArg (g₁ : SmoothRiemannianMetric I M) (σ' : Equ
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
+private theorem lieFirstOrderTrace_toModel (g₁ : SmoothRiemannianMetric I M)
+    (σ' : Equiv.Perm (Fin 4)) (x : M) (U : Tensor0SSpace 4 I x)
+    (m : Fin 2 → TangentSpace I x) :
+    Tensor0SSpace.toModel (deTurckLieTraceFib (I := I) g₁ σ' x U)
+        (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
+      ∑ k : Fin (Module.finrank ℝ E),
+        Tensor0SSpace.toModel U (lieFirstOrderTraceArg (I := I) g₁ σ' x m k) := by
+  classical
+  rw [show deTurckLieTraceFib (I := I) g₁ σ' x U =
+      cometricDoubleTraceFib (I := I) g₁ 2 x (domDomCongrFibPerm (I := I) σ' x U) from rfl]
+  rw [cometricDoubleTraceFib_toModel]
+  rw [domDomCongrFibPerm_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
+  rw [modelDoubleTrace_apply]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [ContinuousMultilinearMap.domDomCongr_apply]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+private theorem lieFirstOrder_slotExtend_twice_toModel (x : M)
+    (P : Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x)
+    (K : TangentSpace I x → TangentSpace I x → TangentSpace I x)
+    (hP : ∀ (om : Tensor0SSpace 1 I x) (YZ : Fin 2 → TangentSpace I x),
+      (P om) YZ = om (fun _ : Fin 1 => K (YZ 0) (YZ 1)))
+    (D : Tensor0SSpace 3 I x) (w : Fin 4 → E) :
+    Tensor0SSpace.toModel
+        (slotExtendPointwise (I := I) (M := M) 2 3 x
+          (slotExtendPointwise (I := I) (M := M) 1 2 x P) D) w =
+      Tensor0SSpace.toModel D
+        (Fin.cons (w 0) (Fin.cons (w 1) (fun _ : Fin 1 =>
+          tangentSpaceModelContinuousLinearEquiv (I := I) x
+            (K ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2))
+              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 3)))))) := by
+  let D₂ : Tensor0SSpace 2 I x :=
+    (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x) D (w 0)
+  let om : Tensor0SSpace 1 I x :=
+    (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x) D₂ (w 1)
+  let kE : E := tangentSpaceModelContinuousLinearEquiv (I := I) x
+    (K ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2))
+      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 3)))
+  calc Tensor0SSpace.toModel
+        (slotExtendPointwise (I := I) (M := M) 2 3 x
+          (slotExtendPointwise (I := I) (M := M) 1 2 x P) D) w
+      = Tensor0SSpace.toModel
+          (slotExtendPointwise (I := I) (M := M) 2 3 x
+            (slotExtendPointwise (I := I) (M := M) 1 2 x P) D)
+          (Fin.cons (w 0) (Matrix.vecTail w)) :=
+        congrArg (Tensor0SSpace.toModel _) (Fin.cons_self_tail w).symm
+    _ = Tensor0SSpace.toModel
+          (slotExtendPointwise (I := I) (M := M) 1 2 x P D₂)
+          (Matrix.vecTail w) :=
+        slotExtendFib_apply_eval (I := I) (M := M) 2 3 x _ D (w 0) (Matrix.vecTail w)
+    _ = Tensor0SSpace.toModel
+          (slotExtendPointwise (I := I) (M := M) 1 2 x P D₂)
+          (Fin.cons (Matrix.vecTail w 0) (Matrix.vecTail (Matrix.vecTail w))) :=
+        congrArg (Tensor0SSpace.toModel _) (Fin.cons_self_tail (Matrix.vecTail w)).symm
+    _ = Tensor0SSpace.toModel (P om) (Matrix.vecTail (Matrix.vecTail w)) :=
+        slotExtendFib_apply_eval (I := I) (M := M) 1 2 x P D₂ (Matrix.vecTail w 0)
+          (Matrix.vecTail (Matrix.vecTail w))
+    _ = om (fun _ : Fin 1 =>
+          K ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2))
+            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 3))) :=
+        hP om (fun j : Fin 2 => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
+          (Matrix.vecTail (Matrix.vecTail w) j))
+    _ = Tensor0SSpace.toModel om (fun _ : Fin 1 => kE) := rfl
+    _ = Tensor0SSpace.toModel D₂ (Fin.cons (w 1) (fun _ : Fin 1 => kE)) :=
+        tensor0S_curry_apply_eval (I := I) (M := M) (n := 1) D₂ (w 1) (fun _ : Fin 1 => kE)
+    _ = Tensor0SSpace.toModel D (Fin.cons (w 0) (Fin.cons (w 1) (fun _ : Fin 1 => kE))) :=
+        tensor0S_curry_apply_eval (I := I) (M := M) (n := 2) D (w 0)
+          (Fin.cons (w 1) (fun _ : Fin 1 => kE))
+
+omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
 theorem lieFirstOrderPiece_toModel (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ' : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3)) (Ψ : SmoothCcTensor g₀ 1 2)
     (K : ∀ y : M, TangentSpace I y → TangentSpace I y → TangentSpace I y) (x : M)
@@ -205,17 +280,6 @@ theorem lieFirstOrderPiece_toModel (g₀ g₁ : SmoothRiemannianMetric I M)
         (slotExtendPointwise (I := I) (M := M) 2 3 x
           (slotExtendPointwise (I := I) (M := M) 1 2 x
             (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from Ψ.toSection x)) D') := by
-    rw [deTurckLieTraceCoeffPiece, reindexCoefficientInputSlots_toSection]
-    rw [reindexCoefficientInputSlotsFiber_apply (I := I) 3 2 ρ x
-      (show Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2
-          (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ')
-          (slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2 Ψ))).toSection
-            x)
-      D]
-    rw [operatorFieldComposition_toSection]
-    rw [ContinuousLinearMap.comp_apply]
-    rw [deTurckLieTraceCoeff_toSection]
     rfl
   rw [happ]
   set U : Tensor0SSpace 4 I x :=
@@ -225,72 +289,24 @@ theorem lieFirstOrderPiece_toModel (g₀ g₁ : SmoothRiemannianMetric I M)
   have htr : Tensor0SSpace.toModel (deTurckLieTraceFib (I := I) g₁ σ' x U)
       (fun j : Fin 2 => tangentSpaceModelContinuousLinearEquiv (I := I) x (m j)) =
       ∑ k : Fin (Module.finrank ℝ E),
-        Tensor0SSpace.toModel U (lieFirstOrderTraceArg (I := I) g₁ σ' x m k) := by
-    rw [show deTurckLieTraceFib (I := I) g₁ σ' x U =
-        cometricDoubleTraceFib (I := I) g₁ 2 x (domDomCongrFibPerm (I := I) σ' x U) from rfl]
-    rw [cometricDoubleTraceFib_toModel]
-    rw [domDomCongrFibPerm_apply, Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
-    rw [modelDoubleTrace_apply]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rfl
+        Tensor0SSpace.toModel U (lieFirstOrderTraceArg (I := I) g₁ σ' x m k) :=
+    lieFirstOrderTrace_toModel (I := I) (M := M) g₁ σ' x U m
   rw [htr]
   refine Finset.sum_congr rfl fun k _ => ?_
-  set w : Fin 4 → E := lieFirstOrderTraceArg (I := I) g₁ σ' x m k with hw
-  set D₂ : Tensor0SSpace 2 I x :=
-    (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 2 x) D' (w 0) with hD₂
-  set om : Tensor0SSpace 1 I x :=
-    (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x) D₂ (w 1) with hom
-  set kE : E := tangentSpaceModelContinuousLinearEquiv (I := I) x
-    (K x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2))
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 3))) with hkE
-  calc Tensor0SSpace.toModel U w
-      = Tensor0SSpace.toModel U (Fin.cons (w 0) (Matrix.vecTail w)) :=
-        congrArg (Tensor0SSpace.toModel U) (Fin.cons_self_tail w).symm
-    _ = Tensor0SSpace.toModel
-          (slotExtendPointwise (I := I) (M := M) 1 2 x
-            (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from Ψ.toSection x) D₂)
-          (Matrix.vecTail w) := by
-        rw [hU]
-        exact slotExtendFib_apply_eval (I := I) (M := M) 2 3 x _ D' (w 0) (Matrix.vecTail w)
-    _ = Tensor0SSpace.toModel
-          (slotExtendPointwise (I := I) (M := M) 1 2 x
-            (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from Ψ.toSection x) D₂)
-          (Fin.cons (Matrix.vecTail w 0) (Matrix.vecTail (Matrix.vecTail w))) :=
-        congrArg (Tensor0SSpace.toModel _) (Fin.cons_self_tail (Matrix.vecTail w)).symm
-    _ = Tensor0SSpace.toModel
-          ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from Ψ.toSection x) om)
-          (Matrix.vecTail (Matrix.vecTail w)) := by
-        exact slotExtendFib_apply_eval (I := I) (M := M) 1 2 x _ D₂ (Matrix.vecTail w 0)
-          (Matrix.vecTail (Matrix.vecTail w))
-    _ = om (fun _ : Fin 1 =>
-          K x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2))
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 3))) :=
-        hΨ om (fun j : Fin 2 => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-          (Matrix.vecTail (Matrix.vecTail w) j))
-    _ = Tensor0SSpace.toModel om (fun _ : Fin 1 => kE) := rfl
-    _ = Tensor0SSpace.toModel D₂ (Fin.cons (w 1) (fun _ : Fin 1 => kE)) := by
-        rw [hom]
-        exact tensor0S_curry_apply_eval (I := I) (M := M) (n := 1) D₂ (w 1) (fun _ : Fin 1 => kE)
-    _ = Tensor0SSpace.toModel D' (Fin.cons (w 0) (Fin.cons (w 1) (fun _ : Fin 1 => kE))) := by
-        rw [hD₂]
-        exact tensor0S_curry_apply_eval (I := I) (M := M) (n := 2) D' (w 0)
-          (Fin.cons (w 1) (fun _ : Fin 1 => kE))
-    _ = Tensor0SSpace.toModel D
-          ((Fin.cons (w 0) (Fin.cons (w 1) (fun _ : Fin 1 => kE))) ∘ ρ) := by
-        rw [hD', Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
-          ContinuousMultilinearMap.domDomCongr_apply]
-        rfl
-    _ = Tensor0SSpace.toModel D
-          ((Fin.cons (lieFirstOrderTraceArg (I := I) g₁ σ' x m k 0)
-            (Fin.cons (lieFirstOrderTraceArg (I := I) g₁ σ' x m k 1)
-              (fun _ : Fin 1 =>
-                tangentSpaceModelContinuousLinearEquiv (I := I) x
-                  (K x
-                    ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                      (lieFirstOrderTraceArg (I := I) g₁ σ' x m k 2))
-                    ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
-                      (lieFirstOrderTraceArg (I := I) g₁ σ' x m k 3)))))) ∘ ρ) := rfl
+  let w : Fin 4 → E := lieFirstOrderTraceArg (I := I) g₁ σ' x m k
+  have hslot : Tensor0SSpace.toModel U w =
+      Tensor0SSpace.toModel D'
+        (Fin.cons (w 0) (Fin.cons (w 1) (fun _ : Fin 1 =>
+          tangentSpaceModelContinuousLinearEquiv (I := I) x
+            (K x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2))
+              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 3)))))) :=
+    lieFirstOrder_slotExtend_twice_toModel (I := I) (M := M) x
+      (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from Ψ.toSection x)
+      (K x) hΨ D' w
+  exact hslot.trans (by
+    rw [hD', Tensor0SBundle.Tensor0SSpace.toModel_ofModel,
+      ContinuousMultilinearMap.domDomCongr_apply]
+    rfl)
 
 def deTurckLieFirstOrderBackgroundConnectionDifference (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 1 2 where
   toSection := (connectionDifferenceSection (I := I) g₁ g_bg).toSection

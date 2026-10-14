@@ -88,6 +88,13 @@ private theorem ball_half_subset_of_quad_four_forward_CXSP
       congr 1
       ring
 
+private theorem sq_le_four_mul_sq_forward_CXSP {q K : ℝ}
+    (hq : 0 ≤ q) (hK : 0 ≤ K) (hqK : q ≤ 2 * K) : q ^ 2 ≤ (4 * K) ^ 2 := by
+  have hq4 : q ≤ 4 * K :=
+    hqK.trans (mul_le_mul_of_nonneg_right (by norm_num : (2 : ℝ) ≤ 4) hK)
+  simpa only [pow_two] using
+    mul_le_mul hq4 hq4 hq (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hK)
+
 /-- The trace is reindexed at its unchanged last stage. The future ordinary
 points are the old endpoint; every crossed terminal face is an old face. -/
 private theorem small_seed_forward_of_stage_bounds_CXSP
@@ -111,21 +118,26 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
       have ha0 := a.2.1
       have htt' : (t : ℝ) ≤ τ := htt
       rw [ha] at ha0
-      nlinarith [sq_nonneg r],
+      nlinarith only [ha0, htt', sq_nonneg r],
       (sub_le_self _ (sq_nonneg _)).trans τ.2.2⟩
   have hab : a ≤ b := by
     change (a : ℝ) ≤ (τ : ℝ) - (r / 2) ^ 2
     rw [ha]
     have htt' : (t : ℝ) ≤ τ := htt
-    nlinarith [sq_nonneg r]
+    nlinarith only [htt', sq_nonneg r]
   have hbt : b ≤ t := by
     change (τ : ℝ) - (r / 2) ^ 2 ≤ (t : ℝ)
-    nlinarith [sq_nonneg r]
+    nlinarith only [hshort, sq_nonneg r]
   have hbτ : b ≤ τ := by
     change (τ : ℝ) - (r / 2) ^ 2 ≤ (τ : ℝ)
     exact sub_le_self _ (sq_nonneg _)
   let K : ℝ := (3 * r ^ 2)⁻¹
   have hK : 0 < K := by dsimp only [K]; positivity
+  have hKsq : K ^ 2 ≤ (4 * K) ^ 2 :=
+    sq_le_four_mul_sq_forward_CXSP hK.le hK.le (by
+      calc
+        K ≤ K + K := le_add_of_nonneg_right hK.le
+        _ = 2 * K := (two_mul K).symm)
   have hscale : (Real.sqrt 3 * r) ^ 2 = 3 * r ^ 2 := by
     rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
   have hscale' : ((Real.sqrt 3 * (r / 2)) ^ 2)⁻¹ = 4 * K := by
@@ -162,7 +174,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
   · intro v hbv hvτ
     rw [hpoint]
     by_cases hvt : v ≤ t
-    · exact (hBK.1 v (hab.trans hbv) hvt).trans (by nlinarith [sq_nonneg K])
+    · exact (hBK.1 v (hab.trans hbv) hvt).trans hKsq
     · have htv : t ≤ v := (le_of_not_ge hvt)
       have hvstage : H.activeStage v = H.activeStage t :=
         le_antisymm ((H.activeStage_mono hvτ).trans hstage.le)
@@ -179,7 +191,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
         (H.stageMetric (H.activeStage t) v) zt 4
         (metricRm04At (H.stageMetric (H.activeStage t) v) zt))
       change _ ≤ 2 * K at hnorm
-      nlinarith [sq_nonneg K]
+      exact hsqrt.symm.le.trans (sq_le_four_mul_sq_forward_CXSP hnonneg hK.le hnorm)
   · intro i hf hl
     have hf' := (H.activeStage_mono hab).trans hf
     have hl' := hl.trans hstage.le
@@ -187,7 +199,7 @@ private theorem small_seed_forward_of_stage_bounds_CXSP
       ((B1.crossing i hf hl).mem_terminalRegularRegion (H.event i))
       ((B.crossing i hf' hl').mem_terminalRegularRegion (H.event i))
       (hpoint i.castSucc hf (i.castSucc_lt_succ.le.trans hl))
-    exact he.trans_le ((hBK.2 i hf' hl').trans (by nlinarith [sq_nonneg K]))
+    exact he.trans_le ((hBK.2 i hf' hl').trans hKsq)
 
 /-- A fixed loss in the dimensionless volume coefficient suffices. No new
 parabolic volume or noncollapsing hypothesis is used at the future time. -/
@@ -209,7 +221,7 @@ private theorem forward_half_ball_volume_CXSP {H : ObservedHistory.{u}}
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (by positivity)
   have hv := volume_lower_of_nearby_center_P6B hseed hvol hp
-    (by positivity : 0 < r / 4) (by linarith : r / 4 ≤ r / 2)
+    (by positivity : 0 < r / 4) (by linarith only [hr] : r / 4 ≤ r / 2)
   have hcmp := Geometry.Measure.riemannianVolumeMeasure_ball_le_of_inner_bounds
     (H.stageMetric (H.activeStage t) t) g1 (by norm_num : (0 : ℝ) < 4)
     (by norm_num : (0 : ℝ) < 4) p (r / 4) (fun z _ v => h01 z v) h10
@@ -326,7 +338,7 @@ theorem exists_forward_regular_seed_in_history_CXSP
     simp only [hG] at hc
     have hc' := (abs_sub_le_iff.mp hc).1
     change _ ≤ K at h0
-    linarith only [h0, hc', hζK]
+    simpa only [k, sub_add_cancel, ← two_mul] using add_le_add (hc'.trans hζK) h0
   let pτ : (H.stageAt τ).Carrier :=
     cast (congrArg OrientedThreeStage.Carrier (congrArg H.stage hτk.symm)) p
   let xτ : (H.stageAt τ).Carrier :=

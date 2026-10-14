@@ -416,6 +416,14 @@ private theorem det_one_clm {n : ℕ} : (1 : Euc n →L[ℝ] Euc n).det = 1 := b
   change LinearMap.det (1 : Euc n →ₗ[ℝ] Euc n) = 1
   exact map_one _
 
+private theorem contDiff_of_contMDiff_prod {n : ℕ} {f : ℝ × Euc n → Euc n}
+    (hf : ContMDiff ((𝓘(ℝ, ℝ)).prod (𝓘(ℝ, Euc n))) (𝓘(ℝ, Euc n)) ∞ f) :
+    ContDiff ℝ ∞ f := by
+  have h : ContMDiff (𝓘(ℝ, ℝ × Euc n)) (𝓘(ℝ, Euc n)) ∞ f := by
+    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+    exact hf
+  exact contMDiff_iff_contDiff.mp h
+
 theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ}
     (φ₀ φ₁ : PartialDiffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞)
     (h₀ : closedBall (0 : Euc n) 2 ⊆ φ₀.source)
@@ -439,34 +447,20 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     exists_diffeomorphs_contracting_embedded_closedBall φ₀ (r := 2) (by norm_num) h₀ hV hV₀
   obtain ⟨C₁, hC₁c, hC₁i, hC₁0, hC₁rad, K₁, hK₁c, hK₁V, -, hK₁fix⟩ :=
     exists_diffeomorphs_contracting_embedded_closedBall φ₁ (r := 2) (by norm_num) h₁ hV hV₁
-  have hC₀cd : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₀ q.1 q.2) := by
-    have h : ContMDiff (𝓘(ℝ, ℝ × Euc n)) (𝓘(ℝ, Euc n)) ∞
-        (fun q : ℝ × Euc n => C₀ q.1 q.2) := by
-      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-      exact hC₀c
-    exact contMDiff_iff_contDiff.mp h
-  have hC₀id : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₀ q.1).symm q.2) := by
-    have h : ContMDiff (𝓘(ℝ, ℝ × Euc n)) (𝓘(ℝ, Euc n)) ∞
-        (fun q : ℝ × Euc n => (C₀ q.1).symm q.2) := by
-      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-      exact hC₀i
-    exact contMDiff_iff_contDiff.mp h
-  have hC₁cd : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₁ q.1 q.2) := by
-    have h : ContMDiff (𝓘(ℝ, ℝ × Euc n)) (𝓘(ℝ, Euc n)) ∞
-        (fun q : ℝ × Euc n => C₁ q.1 q.2) := by
-      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-      exact hC₁c
-    exact contMDiff_iff_contDiff.mp h
-  have hC₁id : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₁ q.1).symm q.2) := by
-    have h : ContMDiff (𝓘(ℝ, ℝ × Euc n)) (𝓘(ℝ, Euc n)) ∞
-        (fun q : ℝ × Euc n => (C₁ q.1).symm q.2) := by
-      rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-      exact hC₁i
-    exact contMDiff_iff_contDiff.mp h
+  have hC₀cd : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₀ q.1 q.2) :=
+    contDiff_of_contMDiff_prod hC₀c
+  have hC₀id : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₀ q.1).symm q.2) :=
+    contDiff_of_contMDiff_prod hC₀i
+  have hC₁cd : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₁ q.1 q.2) :=
+    contDiff_of_contMDiff_prod hC₁c
+  have hC₁id : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₁ q.1).symm q.2) :=
+    contDiff_of_contMDiff_prod hC₁i
   have hsegV : (fun t : ℝ => (1 - t) • φ₀ 0 + t • φ₁ 0) '' Icc (0 : ℝ) 1 ⊆ V := by
     rintro y ⟨t, ht, rfl⟩
     exact hseg t ht
-  have hγcont : Continuous fun t : ℝ => (1 - t) • φ₀ 0 + t • φ₁ 0 := by fun_prop
+  have hγcont : Continuous fun t : ℝ => (1 - t) • φ₀ 0 + t • φ₁ 0 :=
+    ((continuous_const.sub continuous_id).smul continuous_const).add
+      (continuous_id.smul continuous_const)
   obtain ⟨δ, hδpos, hδsub⟩ := (isCompact_Icc.image hγcont).exists_cthickening_subset_open hV hsegV
   have htube : ∀ t ∈ Icc (0 : ℝ) 1, closedBall (c + t • (d - c)) δ ⊆ V := by
     intro t ht
@@ -479,7 +473,7 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
   obtain ⟨T, hTc, hTi, hT0, hT1, KT, hKTc, hKTV, hKTfix⟩ :=
     DifferentialGeometry.Analysis.exists_compact_isotopy_translate_of_tube
       (p := c) (q := d) (ρ := δ / 2)
-      (by linarith : (0 : ℝ) ≤ δ / 2) (by linarith : δ / 2 < δ) htube
+      (half_pos hδpos).le (half_lt_self hδpos) htube
   have h0src : (0 : Euc n) ∈ φ₀.source := h₀ (mem_closedBall_self (by norm_num))
   have h1src : (0 : Euc n) ∈ φ₁.source := h₁ (mem_closedBall_self (by norm_num))
   have hsymmc : (φ₀.symm : Euc n → Euc n) c = 0 := φ₀.left_inv h0src
@@ -493,7 +487,7 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
   have hSopen : IsOpen S := (φ₀.symm).toOpenPartialHomeomorph.isOpen_inter_preimage φ₁.open_source
   have hcS : c ∈ S := ⟨hcsrc, hcsym⟩
   let U' : Set (Euc n) := (fun y : Euc n => c + y) ⁻¹' S
-  have hU'open : IsOpen U' := hSopen.preimage (by fun_prop : Continuous fun y : Euc n => c + y)
+  have hU'open : IsOpen U' := hSopen.preimage (continuous_const.add continuous_id)
   have h0U' : (0 : Euc n) ∈ U' := by
     change c + 0 ∈ S
     simpa using hcS
@@ -514,7 +508,8 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
       ((φ₀.symm).contMDiffOn_toFun.contDiffOn).mono inter_subset_left
     have hφ₁cont : ContDiffOn ℝ ∞ (φ₁ : Euc n → Euc n) φ₁.source :=
       φ₁.contMDiffOn_toFun.contDiffOn
-    have h1 : ContDiffOn ℝ ∞ (fun y : Euc n => c + y) U' := by fun_prop
+    have h1 : ContDiffOn ℝ ∞ (fun y : Euc n => c + y) U' :=
+      (contDiff_const.add contDiff_id).contDiffOn
     have h2 : ContDiffOn ℝ ∞ (fun y : Euc n => (φ₀.symm) (c + y)) U' :=
       hsymmcont.comp h1 (fun y hy => hy)
     have h3 : MapsTo (fun y : Euc n => (φ₀.symm) (c + y)) U' φ₁.source := fun y hy => hy.2
@@ -524,8 +519,6 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
       ((T 1).symm.contDiff.contDiffOn).comp h4 (fun y _ => mem_univ _)
     have h6 : ContDiffOn ℝ ∞ (fun y : Euc n => (T 1).symm (φ₁ ((φ₀.symm) (c + y))) - c) U' :=
       h5.sub (contDiffOn_const : ContDiffOn ℝ ∞ (fun _ : Euc n => c) U')
-    have he : (fun y : Euc n => (T 1).symm (φ₁ ((φ₀.symm) (c + y))) - c) = χtilde := rfl
-    rw [← he]
     exact h6
   have hTinv_ball : ∀ y ∈ closedBall d (δ / 2), (T 1).symm y = y - (d - c) := by
     intro y hy
@@ -541,11 +534,11 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     rw [hTy] at hs
     exact hs
   have hTinv_eq : ((T 1).symm : Euc n → Euc n) =ᶠ[𝓝 d] (fun y : Euc n => y - (d - c)) :=
-    Filter.mem_of_superset (Metric.closedBall_mem_nhds d (by linarith : (0:ℝ) < δ/2)) hTinv_ball
+    Filter.mem_of_superset (Metric.closedBall_mem_nhds d (half_pos hδpos)) hTinv_ball
   have hχtilde0 : χtilde 0 = 0 := by
     have hχc : χ c = c := by
       change (T 1).symm (φ₁ ((φ₀.symm) c)) = c
-      rw [hsymmc, hφ₁zero, hTinv_ball d (mem_closedBall_self (by linarith : (0:ℝ) ≤ δ/2))]
+      rw [hsymmc, hφ₁zero, hTinv_ball d (mem_closedBall_self (half_pos hδpos).le)]
       abel
     change χ (c + 0) - c = 0
     rw [add_zero, hχc, sub_self]
@@ -582,65 +575,37 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
   have hχfderiv : fderiv ℝ χ c = (fderiv ℝ ((T 1).symm : Euc n → Euc n) d).comp
       ((fderiv ℝ (φ₁ : Euc n → Euc n) 0).comp
         (fderiv ℝ ((φ₀.symm) : Euc n → Euc n) c)) := by
-    have hinner : DifferentiableAt ℝ (fun z : Euc n => φ₁ ((φ₀.symm) z)) c :=
-      hφ₁diff'.comp c hsymmdiff
-    have hcomp1 : fderiv ℝ (fun z : Euc n => φ₁ ((φ₀.symm) z)) c =
-        (fderiv ℝ (φ₁ : Euc n → Euc n) 0).comp
-          (fderiv ℝ ((φ₀.symm) : Euc n → Euc n) c) := by
-      have h := fderiv_comp (f := ((φ₀.symm) : Euc n → Euc n)) (g := (φ₁ : Euc n → Euc n))
-        (x := c) hφ₁diff' hsymmdiff
-      rw [hsymmc] at h
-      simpa only [Function.comp_def] using h
-    have h := fderiv_comp (f := (fun z : Euc n => φ₁ ((φ₀.symm) z)))
-      (g := ((T 1).symm : Euc n → Euc n)) (x := c) hφ₁symm_diff hinner
-    rw [hsymmc, hφ₁zero, hcomp1] at h
+    have hinner := hφ₁diff'.hasFDerivAt.comp c hsymmdiff.hasFDerivAt
+    have houter := hφ₁symm_diff.hasFDerivAt.comp c hinner
+    have h := houter.fderiv
+    rw [hsymmc, hφ₁zero] at h
     simpa only [Function.comp_def, χ] using h
   have hχtilde_fderiv : fderiv ℝ χtilde 0 = fderiv ℝ χ c := by
     have hinner : DifferentiableAt ℝ χ c :=
       hφ₁symm_diff.comp c (hφ₁diff'.comp c hsymmdiff)
     have hshift : HasFDerivAt (fun y : Euc n => c + y) (1 : Euc n →L[ℝ] Euc n) 0 :=
       (hasFDerivAt_id (𝕜 := ℝ) 0).const_add c
-    have hχshift : HasFDerivAt (fun y : Euc n => χ (c + y))
-        ((fderiv ℝ χ c).comp (1 : Euc n →L[ℝ] Euc n)) 0 :=
-      by
-        have hinner' : DifferentiableAt ℝ χ (c + 0) := by
-          rw [add_zero]
-          exact hinner
-        have h := HasFDerivAt.comp (x := (0 : Euc n)) (f := fun y : Euc n => c + y)
-          (g := χ) hinner'.hasFDerivAt hshift
-        rw [add_zero] at h
-        simpa only [Function.comp_def] using h
-    have h2 : HasFDerivAt (fun y : Euc n => χ (c + y) - c)
-        ((fderiv ℝ χ c).comp (1 : Euc n →L[ℝ] Euc n)) 0 := hχshift.sub_const c
-    have he : χtilde = fun y : Euc n => χ (c + y) - c := rfl
-    rw [he, h2.fderiv]
-    ext x
-    simp
+    have hinner' : DifferentiableAt ℝ χ (c + 0) := by
+      rw [add_zero]
+      exact hinner
+    have hχshift := hinner'.hasFDerivAt.comp (0 : Euc n) hshift
+    have h := (hχshift.sub_const c).fderiv
+    rw [add_zero] at h
+    exact h.trans (ContinuousLinearMap.ext fun x => rfl)
   have hdetχ : (fderiv ℝ χtilde 0).det =
       (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det *
         ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det)⁻¹ := by
     rw [hχtilde_fderiv, hχfderiv, det_comp_clm, det_comp_clm, hCdet, hBdet, one_mul]
   have hpos : 0 < (fderiv ℝ χtilde 0).det := by
-    rw [hdetχ]
-    have hA0ne : (fderiv ℝ (φ₀ : Euc n → Euc n) 0).det ≠ 0 := by
-      intro h0
-      rw [h0, zero_mul] at hori
-      exact lt_irrefl 0 hori
-    have hsq : 0 < ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det) ^ 2 := by
-      rw [sq]
-      exact mul_self_pos.mpr hA0ne
-    have hmain : (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det *
-        ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det)⁻¹ =
-        ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det *
-          (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det) /
-          ((fderiv ℝ (φ₀ : Euc n → Euc n) 0).det) ^ 2 := by
-      field_simp
-    rw [hmain]
-    exact div_pos hori hsq
+    rw [hdetχ, ← div_eq_mul_inv]
+    rcases mul_pos_iff.mp hori with h | h
+    · exact div_pos h.2 h.1
+    · exact div_pos_of_neg_of_neg h.2 h.1
   obtain ⟨ρ', hρ'pos, hρ'V⟩ : ∃ ρ' : ℝ, 0 < ρ' ∧ closedBall c ρ' ⊆ V := by
     have hcV : c ∈ V := hV₀ ⟨0, mem_closedBall_self (by norm_num), rfl⟩
     obtain ⟨ρ₀, hρ₀pos, hρ₀V⟩ := Metric.mem_nhds_iff.mp (hV.mem_nhds hcV)
-    exact ⟨ρ₀ / 2, by linarith, fun z hz => hρ₀V (Metric.closedBall_subset_ball (by linarith) hz)⟩
+    exact ⟨ρ₀ / 2, half_pos hρ₀pos,
+      fun z hz => hρ₀V (Metric.closedBall_subset_ball (half_lt_self hρ₀pos) hz)⟩
   obtain ⟨Kg, hKgc, hKgsub, hKgerm⟩ :=
     exists_realizesGerm_of_det_pos_closedBall hU'open h0U' hχsmooth hχtilde0 hpos hρ'pos
   obtain ⟨-, -, E, hEc, hEi, hE0, hEgerm, hEfix⟩ := hKgerm
@@ -663,7 +628,8 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     exact hs
   have hDτc : ContDiff ℝ ∞ (fun q : ℝ × Euc n => Dτ q.1 q.2) := by
     have hbody : ContDiff ℝ ∞ (fun q : ℝ × Euc n => c + E q.1 (q.2 - c)) := by
-      have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, q.2 - c)) := by fun_prop
+      have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, q.2 - c)) :=
+        contDiff_fst.prodMk (contDiff_snd.sub contDiff_const)
       have h1 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => E q.1 (q.2 - c)) := by
         have h := hEc.comp hmap
         simpa only [Function.comp_def] using h
@@ -676,7 +642,8 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     exact hbody
   have hDτi : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (Dτ q.1).symm q.2) := by
     have hbody : ContDiff ℝ ∞ (fun q : ℝ × Euc n => c + (E q.1).symm (q.2 - c)) := by
-      have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, q.2 - c)) := by fun_prop
+      have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, q.2 - c)) :=
+        contDiff_fst.prodMk (contDiff_snd.sub contDiff_const)
       have h1 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (E q.1).symm (q.2 - c)) := by
         have h := hEi.comp hmap
         simpa only [Function.comp_def] using h
@@ -771,21 +738,25 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
   have hexp_le : Real.exp (-s) ≤ η / 4 := by
     have h1 : Real.log (4 / η) ≤ s := le_max_right _ _
     have h2 : Real.exp (-s) ≤ Real.exp (-(Real.log (4 / η))) :=
-      Real.exp_le_exp.mpr (by linarith)
+      Real.exp_le_exp.mpr (neg_le_neg h1)
     have h3 : Real.exp (-(Real.log (4 / η))) = η / 4 := by
       have h4 : -(Real.log (4 / η)) = Real.log (η / 4) := by
         rw [Real.log_div (by norm_num : (4 : ℝ) ≠ 0) hηpos.ne',
           Real.log_div hηpos.ne' (by norm_num : (4 : ℝ) ≠ 0)]
         ring
       rw [h4, Real.exp_log (by positivity : (0 : ℝ) < η / 4)]
-    linarith [h2, h3.le, h3.ge]
+    exact h2.trans_eq h3
   have hmemN : ∀ x ∈ closedBall (0 : Euc n) 2, φ₀ (Real.exp (-s) • x) ∈ Metric.ball c εg := by
     intro x hx
     refine hηsub ?_
     rw [Metric.mem_ball, dist_zero_right]
     have hxn : ‖x‖ ≤ 2 := by simpa [mem_closedBall_zero_iff] using hx
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos (-s))]
-    nlinarith [hexp_le, hxn, Real.exp_pos (-s), hηpos]
+    calc
+      Real.exp (-s) * ‖x‖ ≤ (η / 4) * 2 :=
+        mul_le_mul hexp_le hxn (norm_nonneg x) (div_nonneg hηpos.le (by norm_num))
+      _ = η / 2 := by ring
+      _ < η := half_lt_self hηpos
   let J : ℝ → Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ := fun t =>
     (C₀ (s * t)).trans ((G t).trans ((C₁ (s * t)).symm))
   have hJapply : ∀ t x, J t x = (C₁ (s * t)).symm (G t (C₀ (s * t) x)) := fun t x => rfl
@@ -819,25 +790,23 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
       have hxn : ‖x‖ ≤ 2 := by simpa [mem_closedBall_zero_iff] using hx
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos (-s))]
       have hexp1 : Real.exp (-s) ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr hs_nonneg)
-      nlinarith [hexp1, hxn, norm_nonneg x, Real.exp_pos (-s)]
+      exact (mul_le_of_le_one_left (norm_nonneg x) hexp1).trans hxn
     have hsymm_apply : (φ₀.symm.toPartialEquiv : Euc n → Euc n)
         (φ₀.toPartialEquiv (Real.exp (-s) • x)) = Real.exp (-s) • x := φ₀.left_inv hsrc
     rw [hsymm_apply, ← hC₁rad s x hs_nonneg hx, Diffeomorph.symm_apply_apply]
+  have htimeMap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (s * q.1, q.2)) :=
+    (contDiff_const.mul contDiff_fst).prodMk contDiff_snd
   have hC₀cs : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₀ (s * q.1) q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (s * q.1, q.2)) := by fun_prop
-    have h := hC₀cd.comp hmap
+    have h := hC₀cd.comp htimeMap
     simpa only [Function.comp_def] using h
   have hC₀is : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₀ (s * q.1)).symm q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (s * q.1, q.2)) := by fun_prop
-    have h := hC₀id.comp hmap
+    have h := hC₀id.comp htimeMap
     simpa only [Function.comp_def] using h
   have hC₁cs : ContDiff ℝ ∞ (fun q : ℝ × Euc n => C₁ (s * q.1) q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (s * q.1, q.2)) := by fun_prop
-    have h := hC₁cd.comp hmap
+    have h := hC₁cd.comp htimeMap
     simpa only [Function.comp_def] using h
   have hC₁is : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (C₁ (s * q.1)).symm q.2) := by
-    have hmap : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (s * q.1, q.2)) := by fun_prop
-    have h := hC₁id.comp hmap
+    have h := hC₁id.comp htimeMap
     simpa only [Function.comp_def] using h
   have hJc : ContDiff ℝ ∞ (fun q : ℝ × Euc n => J q.1 q.2) := by
     have hm1 : ContDiff ℝ ∞ (fun q : ℝ × Euc n => (q.1, C₀ (s * q.1) q.2)) :=

@@ -469,6 +469,23 @@ private theorem spatialNeckWitness_inverse_tensor
   erw [hcomp (v 0), hcomp (v 1)]
   ring
 
+private theorem spatialNeckWitness_inverse_weight_le_one (a : ℕ) :
+    Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2 ≤ 1 := by
+  have hpow : (2 : ℝ)⁻¹ ^ (a + 2) ≤ (2 : ℝ)⁻¹ ^ 2 :=
+    pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+  norm_num at hpow
+  nlinarith [Real.sq_sqrt (by positivity : 0 ≤ (2 : ℝ)⁻¹ ^ (a + 2)),
+    Real.sqrt_nonneg ((2 : ℝ)⁻¹ ^ (a + 2))]
+
+private theorem spatialNeckWitness_zero_derivNorm
+    (h : SmoothRiemannianMetric IC Cylinder) (a : ℕ) (z : Cylinder) :
+    tensor02CovDerivNormWith a (0 : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2)
+      h h z = 0 := by
+  rw [tensor02CovDerivNormWith, tensor02_cov_deriv_eq_cov_deriv_of_field,
+    covDerivOfField_zero_tensor]
+  simp only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
+    MetricFiberData.inner, map_zero, Real.sqrt_zero]
+
 theorem _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.SpatialNeckWitness.exists_spatialNeck
     (W : SpatialNeckWitness g yStar p eta) (heps : 0 < eps)
     (hsmall : eps < 1 / 11) (heta : eta ≤ eps) :
@@ -480,8 +497,12 @@ theorem _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.Spatia
         ∀ hz : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta,
           nk.map z = W.embedding ⟨cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z, hz⟩ := by
   classical
+  letI : IsManifold IC ∞ Cylinder := inferInstance
+  letI : T2Space Cylinder := inferInstance
   let D := cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
   let U := spatialNeckBuffer eta
+  letI : IsManifold IC ∞ U := inferInstance
+  letI : T2Space U := inferInstance
   let K : Set Cylinder := univ ×ˢ Icc (-eta⁻¹) eta⁻¹
   let V : Set Cylinder := univ ×ˢ Ioo (-eta⁻¹) eta⁻¹
   let A : Set Cylinder := univ ×ˢ Ioo (-eps⁻¹) eps⁻¹
@@ -500,9 +521,18 @@ theorem _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.Spatia
   have hdomain (z : Cylinder) (hz : z ∈ A) : D z ∈ V := by
     have hlo := mul_lt_mul_of_pos_left hz.2.1 hcpos
     have hhi := mul_lt_mul_of_pos_left hz.2.2 hcpos
-    have hprod := mul_le_mul_of_nonneg_right hcle (inv_nonneg.mpr heps.le)
-    refine ⟨mem_univ _, ?_, ?_⟩ <;>
-      dsimp only [D, cylinderAxialScale_apply] <;> nlinarith
+    have hprod : (Real.sqrt (2 : ℝ))⁻¹ * eps⁻¹ ≤ eps⁻¹ := by
+      simpa only [one_mul] using
+        mul_le_mul_of_nonneg_right hcle (inv_nonneg.mpr heps.le)
+    refine ⟨mem_univ _, ?_, ?_⟩
+    · change -eta⁻¹ < (Real.sqrt (2 : ℝ))⁻¹ * z.2
+      calc
+        -eta⁻¹ ≤ -eps⁻¹ := neg_le_neg hinv
+        _ ≤ (Real.sqrt (2 : ℝ))⁻¹ * -eps⁻¹ := by
+          simpa only [mul_neg, neg_le_neg_iff] using hprod
+        _ < (Real.sqrt (2 : ℝ))⁻¹ * z.2 := hlo
+    · change (Real.sqrt (2 : ℝ))⁻¹ * z.2 < eta⁻¹
+      exact hhi.trans_le (hprod.trans hinv)
   obtain ⟨F, hsource, hmap⟩ := spatialNeckWitness_partialDiffeomorph W
   let Phi := D.toPartialDiffeomorph.trans F
   have hPhiSource : Phi.source = D ⁻¹' U := by
@@ -526,19 +556,14 @@ theorem _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.Spatia
         (cylinderReferenceMetric 0) z ≤ eps := by
     rw [spatialNeckWitness_inverse_derivNorm W Eext hEext a z
       (hdomain z hz) (hKU (hVK (hdomain z hz)))]
-    have hpow : (2 : ℝ)⁻¹ ^ (a + 2) ≤ (2 : ℝ)⁻¹ ^ 2 :=
-      pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
-    have hsqrt : Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2 ≤ 1 := by
-      norm_num at hpow
-      nlinarith [Real.sq_sqrt (by positivity : 0 ≤ (2 : ℝ)⁻¹ ^ (a + 2)),
-        Real.sqrt_nonneg ((2 : ℝ)⁻¹ ^ (a + 2))]
+    have hsqrt := spatialNeckWitness_inverse_weight_le_one a
     have hmetric := W.metricDerivNorm_lt a (ha.trans hord)
       ⟨D z, hKU (hVK (hdomain z hz))⟩
       ⟨(hdomain z hz).2.1.le, (hdomain z hz).2.2.le⟩
     calc
       _ ≤ (Real.sqrt ((2 : ℝ)⁻¹ ^ (a + 2)) * 2) * eta :=
         mul_le_mul_of_nonneg_left hmetric.le (by positivity)
-      _ ≤ eta := by nlinarith [W.epsilon_pos]
+      _ ≤ eta := (mul_le_mul_of_nonneg_right hsqrt W.epsilon_pos.le).trans_eq (one_mul eta)
       _ ≤ eps := heta
   let cmp : MetricComparisonOn (fun _ => cylinderReferenceMetric 0)
       (fun _ => scaleMetric (metricScalarAt g p) W.scalar_pos g) Phi A {0}
@@ -560,9 +585,8 @@ theorem _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.Spatia
       equivalence := by
         intro s _hs z hz v
         apply tensor_apply_bounds_of_metricTensorErrorNorm_le P (cylinderReferenceMetric 0) _ v
-        have hPT : P - metricTensorField (cylinderReferenceMetric 0) = T := by
-          dsimp only [P]
-          abel
+        have hPT : P - metricTensorField (cylinderReferenceMetric 0) = T :=
+          add_sub_cancel_right T (metricTensorField (cylinderReferenceMetric 0))
         have hh := hbound 0 (by omega) z hz
         rw [← hPT] at hh
         exact hh
@@ -570,10 +594,8 @@ theorem _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.Spatia
         intro a b hab s _hs z hz
         by_cases hb : b = 0
         · simpa only [ite_eq_left hb] using hbound a (by omega) z hz
-        · rw [ite_eq_right hb, tensor02CovDerivNormWith,
-            tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_zero_tensor]
-          simpa only [ContMDiffSection.coe_zero, Pi.zero_apply, normSq0S, inner0S,
-            MetricFiberData.inner, map_zero, Real.sqrt_zero] using heps.le }
+        · rw [ite_eq_right hb, spatialNeckWitness_zero_derivNorm]
+          exact heps.le }
   refine ⟨{
     eps_pos := heps
     eps_small := hsmall

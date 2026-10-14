@@ -885,6 +885,27 @@ private theorem ricciGoodJet (hDim : Module.finrank ℝ E = 3)
   rw [hΛ₁sq]
   ring
 
+private lemma sixTermJet_weighted_bound
+    {x1 x2 x3 x4 x5 x6 j1 j2 j3 j4 j5 u1 u2 u3 u4 u5 u6 : ℝ}
+    (h1 : j1 ≤ 2 * (x1 + x2))
+    (h2 : j2 ≤ 2 * (j1 + x3))
+    (h3 : j3 ≤ 2 * (j2 + x4))
+    (h4 : j4 ≤ 2 * (j3 + x5))
+    (h5 : j5 ≤ 2 * (j4 + x6))
+    (e1 : x1 ≤ u1) (e2 : x2 ≤ u2) (e3 : x3 ≤ u3)
+    (e4 : x4 ≤ u4) (e5 : x5 ≤ u5) (e6 : x6 ≤ u6) :
+    j5 ≤ 32 * u1 + 32 * u2 + 16 * u3 + 8 * u4 + 4 * u5 + 2 * u6 := by
+  linarith only [h1, h2, h3, h4, h5, e1, e2, e3, e4, e5, e6]
+
+private lemma sixTermJet_collect
+    (a1 a2 a3 a4 a5 a6 b1 b2 b4 b5 h j : ℝ) :
+    (128 * a1 + 32 * a2 + 16 * a3 + 8 * a4 + 4 * a5 + 2 * a6 +
+      (128 * b1 + 32 * b2 + 8 * b4 + 4 * b5) * h) * j =
+      32 * (4 * ((a1 + b1 * h) * j)) + 32 * ((a2 + b2 * h) * j) +
+        16 * (a3 * j) + 8 * ((a4 + b4 * h) * j) +
+        4 * ((a5 + b5 * h) * j) + 2 * (a6 * j) := by
+  ring
+
 theorem selfLowJetQBackground
     (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
@@ -936,7 +957,7 @@ theorem selfLowJetQBackground
         Finset.sum_nonneg (fun q _ => hA5_nn q)
       have s6 : (0 : ℝ) ≤ ∑ q ∈ Finset.range (i + 1), A6 q :=
         Finset.sum_nonneg (fun q _ => hA6_nn q)
-      linarith,
+      linarith only [s1, s2, s3, s4, s5, s6],
     fun i => by
       have s1 : (0 : ℝ) ≤ ∑ q ∈ Finset.range (i + 1), B1 q :=
         Finset.sum_nonneg (fun q _ => hB1_nn q)
@@ -945,7 +966,7 @@ theorem selfLowJetQBackground
         Finset.sum_nonneg (fun q _ => hB4_nn q)
       have s5 : (0 : ℝ) ≤ ∑ q ∈ Finset.range (i + 1), B5 q :=
         Finset.sum_nonneg (fun q _ => hB5_nn q)
-      linarith, ?_⟩
+      linarith only [s1, s2, s4, s5], ?_⟩
   intro T hT δ hδ0 hδ_le hδg hδZ i s hs
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le h31
   have hs0 : (0 : ℝ) ≤ s := hs.1
@@ -978,8 +999,10 @@ theorem selfLowJetQBackground
     rw [hPeq, DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_smul_real
       (I := I) (M := M) g 0 2 k s T, norm_smul,
       Real.norm_eq_abs, mul_pow, sq_abs]
-    have hsq : s ^ 2 ≤ 1 := by nlinarith
-    nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 k T‖, hsq]
+    have hsq : s ^ 2 ≤ 1 := by nlinarith only [hs0, hs1]
+    simpa only [one_mul] using
+      mul_le_mul_of_nonneg_right hsq
+        (sq_nonneg ‖iteratedCovGrad (I := I) g 0 2 k T‖)
   set H3 : ℝ := ∑ j ∈ Finset.range 3,
     ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2 with hH3_def
   set JS : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
@@ -994,7 +1017,8 @@ theorem selfLowJetQBackground
       (symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P) i A1 B1 hA1_nn hB1_nn P T hPk
       (fun q => w1 gm P htie hδ'_le hδ'0 hP hP0 q)
     have hnn : (0 : ℝ) ≤ (4 : ℝ) := by norm_num
-    nlinarith [h, hnn]
+    norm_num only
+    exact mul_le_mul_of_nonneg_left h hnn
   let L : SmoothCcTensor g 2 2 :=
     (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g_bg -
         deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδg hδZ
@@ -1030,8 +1054,7 @@ theorem selfLowJetQBackground
     refine jetTrans (I := I) (M := M) g _ i A6 (fun _ => 0) hA6_nn
       (fun _ => le_refl 0) P T hPk (fun q => ?_)
     have h := w6 gm P htie hδ'_le hδ'0 hP hP0 q
-    refine h.trans (le_of_eq ?_)
-    ring
+    simpa only [zero_mul, add_zero] using h
   have hrw : pathIntegrand (I := I) (M := M) g g_bg T hδg hδZ s =
       ((((((-2 : ℝ) • symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P + L) + X) +
         lieCorrectionZeroVectorBundle (I := I) (M := M) g gm) +
@@ -1039,7 +1062,7 @@ theorem selfLowJetQBackground
         lieCorrectionZeroRiemann (I := I) (M := M) g gm) := by
     rw [selfLow_split_bg (I := I) (M := M) g g_bg T hT hδ_lt hδg hδZ hs, hPeq]
     dsimp only [L, X]
-    abel
+    simp only [hgm_def, add_assoc]
   rw [hrw]
   have j5 := covariantJetNormSq_add_le (I := I) (M := M) g i
     (((((-2 : ℝ) • symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P + L) + X) +
@@ -1077,10 +1100,17 @@ theorem selfLowJetQBackground
           (∑ q ∈ Finset.range (i + 1), B5 q) * H3) * JS) +
         2 * (((∑ q ∈ Finset.range (i + 1), A6 q) +
           (∑ q ∈ Finset.range (i + 1), (0 : ℝ)) * H3) * JS) := by
-    simp only [Finset.sum_const_zero]
-    ring
+    simpa only [Finset.sum_const_zero, zero_mul, add_zero] using
+      sixTermJet_collect
+        (∑ q ∈ Finset.range (i + 1), A1 q) (A2 i) (A3 i)
+        (∑ q ∈ Finset.range (i + 1), A4 q)
+        (∑ q ∈ Finset.range (i + 1), A5 q)
+        (∑ q ∈ Finset.range (i + 1), A6 q)
+        (∑ q ∈ Finset.range (i + 1), B1 q) (B2 i)
+        (∑ q ∈ Finset.range (i + 1), B4 q)
+        (∑ q ∈ Finset.range (i + 1), B5 q) H3 JS
   rw [hfin]
-  linarith [j1, j2, j3, j4, j5, e1, e2, e3, e4, e5, e6]
+  exact sixTermJet_weighted_bound j1 j2 j3 j4 j5 e1 e2 e3 e4 e5 e6
 
 theorem selfLow_jet_quad
     (hDim : Module.finrank ℝ E = 3)

@@ -3535,6 +3535,17 @@ private lemma exists_hamiltonIveyBarrier_x_deriv_eq_slope
       rw [neg_div_neg_eq]
     exact hηeq.trans hmain
 
+private lemma kinkPoint_abs_sub_le_of_mem_Icc (a b c : ℝ)
+    (hc : c ∈ Set.Icc (min a b) (max a b)) : |c - a| ≤ |b - a| := by
+  by_cases hab : a ≤ b
+  · rw [min_eq_left hab, max_eq_right hab] at hc
+    rw [abs_of_nonneg (sub_nonneg.mpr hab)]
+    exact abs_le.mpr ⟨by linarith only [hc.1, hc.2], by linarith only [hc.1, hc.2]⟩
+  · have hba : b ≤ a := (lt_of_not_ge hab).le
+    rw [min_eq_right hba, max_eq_left hba] at hc
+    rw [abs_of_nonpos (sub_nonpos.mpr hba)]
+    exact abs_le.mpr ⟨by linarith only [hc.1, hc.2], by linarith only [hc.1, hc.2]⟩
+
 private lemma hasDerivAt_hamiltonIveyKinkPoint
     {K τ₀ : ℝ} (hK : 0 < K) (hτ₀ : 0 < τ₀) :
     HasDerivAt (fun τ : ℝ => hamiltonIveyKinkPoint hK τ)
@@ -3556,14 +3567,8 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
   have hXpos : 0 < X := lt_of_lt_of_le hEpos (le_of_lt hXgtE)
   have hX2_cont : ContinuousAt X₂ τ₀ := by
     simpa [X₂] using continuousAt_kink_point hK hτ₀
-  have hX2E : ∀ᶠ τ in 𝓝 τ₀, E₀ < X₂ τ := by
-    have hgap : 0 < X - E₀ := by linarith
-    have hev : ∀ᶠ τ in 𝓝 τ₀, dist (X₂ τ) X < X - E₀ :=
-      (Metric.tendsto_nhds.mp hX2_cont.tendsto) (X - E₀) hgap
-    filter_upwards [hev] with τ hτ
-    have habs : |X₂ τ - X| < X - E₀ := by simpa [dist_eq_norm, Real.norm_eq_abs] using hτ
-    have h1 : -(X - E₀) < X₂ τ - X := (abs_lt.mp habs).1
-    linarith
+  have hX2E : ∀ᶠ τ in 𝓝 τ₀, E₀ < X₂ τ :=
+    hX2_cont.tendsto.eventually (Ioi_mem_nhds hXgtE)
   have hτpos_nhd : ∀ᶠ τ in 𝓝 τ₀, τ₀ / 2 < τ := Ioi_mem_nhds (half_lt_self hτ₀)
   have hXpos0 : 0 < hX X := by
     dsimp [hX]
@@ -3609,20 +3614,8 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     · have hk : hamiltonIveyBarrier K τ₀ X = s τ₀ := by
         dsimp [s, X]
         exact kink_point_eq hK hτ₀.le
-      have hXden : X₂ τ - X ≠ 0 := sub_ne_zero.mpr hX2ne
-      have hmain : hX (Classical.choose (exists_hamiltonIveyBarrier_x_deriv_eq_slope (τ₀ := τ₀) hK hXpos hX2pos (Ne.symm hX2ne))) *
-            (X₂ τ - X) = hamiltonIveyBarrier K τ₀ (X₂ τ) - hamiltonIveyBarrier K τ₀ X := by
-        have h : hX (Classical.choose (exists_hamiltonIveyBarrier_x_deriv_eq_slope (τ₀ := τ₀) hK hXpos hX2pos (Ne.symm hX2ne))) =
-            (hamiltonIveyBarrier K τ₀ (X₂ τ) - hamiltonIveyBarrier K τ₀ X) / (X₂ τ - X) := by
-          dsimp [hX]
-          exact hspec.2
-        calc
-          hX (Classical.choose (exists_hamiltonIveyBarrier_x_deriv_eq_slope (τ₀ := τ₀) hK hXpos hX2pos (Ne.symm hX2ne))) * (X₂ τ - X)
-              = ((hamiltonIveyBarrier K τ₀ (X₂ τ) - hamiltonIveyBarrier K τ₀ X) / (X₂ τ - X)) *
-                  (X₂ τ - X) := by rw [h]
-          _ = hamiltonIveyBarrier K τ₀ (X₂ τ) - hamiltonIveyBarrier K τ₀ X := by
-                exact div_mul_cancel₀ _ hXden
-      simpa [hk, s] using hmain
+      have hmain := (eq_div_iff (sub_ne_zero.mpr hX2ne)).mp hspec.2
+      exact hmain.trans (congrArg (fun z : ℝ => hamiltonIveyBarrier K τ₀ (X₂ τ) - z) hk)
   have hx_identity : ∀ τ : ℝ, τ₀ / 2 < τ → E₀ < X₂ τ → τ ≠ τ₀ →
       hamiltonIveyBarrier K τ₀ (X₂ τ) - s τ₀ = hX (η τ) * (X₂ τ - X) := by
     intro τ hτpos hτE hτne
@@ -3630,35 +3623,19 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     · have hspec := hη_spec τ hτpos hτE hτne hX2ne
       exact hspec.2.symm
     · have hX2eq : X₂ τ = X := not_not.mp hX2ne
-      have hηdef : η τ = X := by
-        dsimp [η]
-        rw [dite_eq_right]
-        intro hg
-        exact hX2ne hg.2.2.2
-      rw [hX2eq, hηdef]
       have hk : hamiltonIveyBarrier K τ₀ X = s τ₀ := by
         dsimp [s, X]
         exact kink_point_eq hK hτ₀.le
-      simp [hk]
+      simp only [hX2eq, hk, sub_self, mul_zero]
   have hτ_identity : ∀ τ : ℝ, τ₀ / 2 < τ → E₀ < X₂ τ → τ ≠ τ₀ →
       s τ - hamiltonIveyBarrier K τ₀ (X₂ τ) = hτfun (ξ τ, X₂ τ) * (τ - τ₀) := by
     intro τ hτpos hτE hτne
     have hτ0 : 0 < τ := lt_of_lt_of_le (half_pos hτ₀) (le_of_lt hτpos)
-    have hguard : τ₀ / 2 < τ ∧ E₀ < X₂ τ ∧ τ ≠ τ₀ := ⟨hτpos, hτE, hτne⟩
-    have hspec := Classical.choose_spec (exists_hamiltonIveyBarrier_tau_deriv_eq_slope hK hτ₀ hτ0 hτne (X₂ τ))
-    have hξdef : ξ τ = Classical.choose (exists_hamiltonIveyBarrier_tau_deriv_eq_slope hK hτ₀ hτ0 hτne (X₂ τ)) := by
-      dsimp [ξ]
-      rw [dite_eq_left hguard]
-    rw [hξdef]
     have hk : hamiltonIveyBarrier K τ (X₂ τ) = s τ := by
       dsimp [s, X₂]
-      exact kink_point_eq hK (le_of_lt hτ0)
-    have hspec2' : hτfun (Classical.choose (exists_hamiltonIveyBarrier_tau_deriv_eq_slope hK hτ₀ hτ0 hτne (X₂ τ)), X₂ τ) =
-        (hamiltonIveyBarrier K τ (X₂ τ) - hamiltonIveyBarrier K τ₀ (X₂ τ)) / (τ - τ₀) := by
-      simpa [hτfun] using hspec.2
-    rw [hspec2']
-    rw [div_mul_cancel₀ _ (sub_ne_zero.mpr hτne)]
-    rw [hk]
+      exact kink_point_eq hK hτ0.le
+    rw [(hξ_spec τ hτpos hτE hτne).2,
+      div_mul_cancel₀ _ (sub_ne_zero.mpr hτne), hk]
   have hidentity : ∀ᶠ τ in 𝓝 τ₀, τ ≠ τ₀ → slope X₂ τ₀ τ =
       (slope s τ₀ τ - hτfun (ξ τ, X₂ τ)) / hX (η τ) := by
     filter_upwards [hτpos_nhd, hX2E] with τ hτpos hτE
@@ -3671,7 +3648,7 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
         have hηlo : min X (X₂ τ) < η τ := hspec.1.1
         have hmin_gt : E₀ < min X (X₂ τ) := lt_min hXgtE hτE
         dsimp [hX]
-        exact hamiltonIveyBarrier_x_deriv_pos hK hτ₀.le (by linarith [hmin_gt, hηlo])
+        exact hamiltonIveyBarrier_x_deriv_pos hK hτ₀.le (lt_trans hmin_gt hηlo)
       · have hX2eq : X₂ τ = X := not_not.mp hX2ne
         have hηdef : η τ = X := by
           dsimp [η]
@@ -3692,11 +3669,11 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
         rw [slope_def_field]
       have hsum2 : (s τ - s τ₀) / (τ - τ₀) =
           hτfun (ξ τ, X₂ τ) + hX (η τ) * ((X₂ τ - X) / (τ - τ₀)) := by
-        rw [hsum]
-        field_simp [sub_ne_zero.mpr hτne]
+        rw [hsum, add_div, mul_div_assoc, div_self (sub_ne_zero.mpr hτne),
+          mul_one, mul_div_assoc]
       have hqeq : hX (η τ) * ((X₂ τ - X) / (τ - τ₀)) = slope s τ₀ τ - hτfun (ξ τ, X₂ τ) := by
         rw [hs_slope]
-        linarith [hsum2]
+        linarith only [hsum2]
       rw [eq_div_iff hηne]
       rw [mul_comm]
       exact hqeq
@@ -3708,24 +3685,10 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     intro τ
     by_cases hg : τ₀ / 2 < τ ∧ E₀ < X₂ τ ∧ τ ≠ τ₀
     · have hspec := hξ_spec τ hg.1 hg.2.1 hg.2.2
-      have hξlo : min τ τ₀ < ξ τ := hspec.1.1
-      have hξhi : ξ τ < max τ τ₀ := hspec.1.2
-      by_cases hle : τ ≤ τ₀
-      · have hmin : min τ τ₀ = τ := min_eq_left hle
-        have hmax : max τ τ₀ = τ₀ := max_eq_right hle
-        have hlo : τ < ξ τ := by simpa [hmin] using hξlo
-        have hhi : ξ τ < τ₀ := by simpa [hmax] using hξhi
-        rw [abs_of_neg (sub_neg.mpr hhi)]
-        rw [abs_of_neg (sub_neg.mpr (lt_of_le_of_ne hle hg.2.2))]
-        linarith
-      · have hgt : τ₀ < τ := lt_of_not_ge hle
-        have hmin : min τ τ₀ = τ₀ := min_eq_right (le_of_lt hgt)
-        have hmax : max τ τ₀ = τ := max_eq_left (le_of_lt hgt)
-        have hlo : τ₀ < ξ τ := by simpa [hmin] using hξlo
-        have hhi : ξ τ < τ := by simpa [hmax] using hξhi
-        rw [abs_of_pos (sub_pos.mpr hlo)]
-        rw [abs_of_pos (sub_pos.mpr hgt)]
-        linarith
+      apply kinkPoint_abs_sub_le_of_mem_Icc
+      simpa only [min_comm, max_comm] using
+        (show ξ τ ∈ Set.Icc (min τ τ₀) (max τ τ₀) from
+          ⟨hspec.1.1.le, hspec.1.2.le⟩)
     · have hξdef : ξ τ = τ₀ := by
         dsimp [ξ]
         rw [dite_eq_right hg]
@@ -3735,24 +3698,8 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     intro τ
     by_cases hg : τ₀ / 2 < τ ∧ E₀ < X₂ τ ∧ τ ≠ τ₀ ∧ X₂ τ ≠ X
     · have hspec := hη_spec τ hg.1 hg.2.1 hg.2.2.1 hg.2.2.2
-      have hηlo : min X (X₂ τ) < η τ := hspec.1.1
-      have hηhi : η τ < max X (X₂ τ) := hspec.1.2
-      by_cases hle : X ≤ X₂ τ
-      · have hmin : min X (X₂ τ) = X := min_eq_left hle
-        have hmax : max X (X₂ τ) = X₂ τ := max_eq_right hle
-        have hlo : X < η τ := by simpa [hmin] using hηlo
-        have hhi : η τ < X₂ τ := by simpa [hmax] using hηhi
-        rw [abs_of_pos (sub_pos.mpr hlo)]
-        rw [abs_of_pos (sub_pos.mpr (lt_of_lt_of_le hlo (le_of_lt hhi)))]
-        linarith
-      · have hgt : X₂ τ < X := lt_of_not_ge hle
-        have hmin : min X (X₂ τ) = X₂ τ := min_eq_right (le_of_lt hgt)
-        have hmax : max X (X₂ τ) = X := max_eq_left (le_of_lt hgt)
-        have hlo : X₂ τ < η τ := by simpa [hmin] using hηlo
-        have hhi : η τ < X := by simpa [hmax] using hηhi
-        rw [abs_of_neg (sub_neg.mpr hhi)]
-        rw [abs_of_neg (sub_neg.mpr hgt)]
-        linarith
+      exact kinkPoint_abs_sub_le_of_mem_Icc X (X₂ τ) (η τ)
+        ⟨hspec.1.1.le, hspec.1.2.le⟩
     · have hηdef : η τ = X := by
         dsimp [η]
         rw [dite_eq_right hg]
@@ -3763,11 +3710,8 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
       simpa using (Continuous.tendsto continuous_id τ₀).sub (tendsto_const_nhds (x := τ₀))
     simpa [Real.norm_eq_abs] using hτ.norm
   have hX₂_zero : Filter.Tendsto (fun τ : ℝ => |X₂ τ - X|) (𝓝 τ₀) (𝓝 (0 : ℝ)) := by
-    rw [Metric.tendsto_nhds]
-    intro ε hε
-    have h := (Metric.tendsto_nhds.mp hX2_cont.tendsto) ε hε
-    filter_upwards [h] with τ hτ
-    simpa [dist_eq_norm, Real.norm_eq_abs] using hτ
+    have h := hX2_cont.tendsto.sub (tendsto_const_nhds (x := X))
+    simpa only [show X₂ τ₀ = X from rfl, sub_self, norm_zero, Real.norm_eq_abs] using h.norm
   have hξ_zero : Filter.Tendsto (fun τ : ℝ => |ξ τ - τ₀|) (𝓝 τ₀) (𝓝 (0 : ℝ)) :=
     squeeze_zero (fun τ => abs_nonneg _) hξ_bound hτdiff_zero
   have hη_zero : Filter.Tendsto (fun τ : ℝ => |η τ - X|) (𝓝 τ₀) (𝓝 (0 : ℝ)) :=
@@ -3784,26 +3728,11 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     have h := (Metric.tendsto_nhds.mp hη_zero) ε hε
     filter_upwards [h] with τ hτ
     simpa [dist_eq_norm, Real.norm_eq_abs] using hτ
-  have hξval : ξ τ₀ = τ₀ := by simp [ξ]
-  have hX₂val : X₂ τ₀ = X := rfl
-  have hξ_cont : ContinuousAt ξ τ₀ := by
-    change Filter.Tendsto ξ (𝓝 τ₀) (𝓝 (ξ τ₀))
-    rw [hξval]
-    exact hξ_tendsto
-  have hX₂_cont' : ContinuousAt X₂ τ₀ := by
-    change Filter.Tendsto X₂ (𝓝 τ₀) (𝓝 (X₂ τ₀))
-    rw [hX₂val]
-    exact hX2_cont.tendsto
-  have hprod_tendsto : Filter.Tendsto (fun τ : ℝ => (ξ τ, X₂ τ)) (𝓝 τ₀) (𝓝 (τ₀, X)) := by
-    have h := (ContinuousAt.prodMk hξ_cont hX₂_cont').tendsto
-    simpa [hξval, hX₂val] using h
+  have hprod_tendsto : Filter.Tendsto (fun τ : ℝ => (ξ τ, X₂ τ)) (𝓝 τ₀) (𝓝 (τ₀, X)) :=
+    hξ_tendsto.prodMk_nhds hX2_cont.tendsto
   have hτfun_cont : ContinuousAt hτfun (τ₀, X) := by
     dsimp [hτfun]
-    have hden : (1 + 2 * K * τ₀ : ℝ) ≠ 0 := by
-      have hpos : 0 < 1 + 2 * K * τ₀ := by
-        have hKτ : 0 ≤ K * τ₀ := mul_nonneg hK.le hτ₀.le
-        nlinarith
-      exact ne_of_gt hpos
+    have hden : (1 + 2 * K * τ₀ : ℝ) ≠ 0 := (by positivity : (0 : ℝ) < 1 + 2 * K * τ₀).ne'
     have hc : ContinuousAt (fun p : ℝ × ℝ => (p.2 * (2 * K) : ℝ)) (τ₀, X) := by fun_prop
     have hd : ContinuousAt (fun p : ℝ × ℝ => (1 + 2 * K * p.1 : ℝ)) (τ₀, X) := by fun_prop
     have hdinv : ContinuousAt (fun p : ℝ × ℝ => ((1 + 2 * K * p.1 : ℝ)⁻¹)) (τ₀, X) := hd.inv₀ hden
@@ -3814,13 +3743,7 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     have hXK : X / K ≠ 0 := div_ne_zero hXpos.ne' hK.ne'
     have hdiv : ContinuousAt (fun y : ℝ => y / K) X := (continuousAt_id.div₀ continuousAt_const hK.ne')
     have hlog : ContinuousAt (fun y : ℝ => Real.log (y / K)) X := hdiv.log hXK
-    have hlogc : ContinuousAt (fun y : ℝ => Real.log (1 + 2 * K * τ₀)) X := by fun_prop
-    have hsum : ContinuousAt (fun y : ℝ => Real.log (y / K) + Real.log (1 + 2 * K * τ₀)) X :=
-      hlog.add hlogc
-    have hsub : ContinuousAt (fun y : ℝ => Real.log (y / K) + Real.log (1 + 2 * K * τ₀) - 2) X :=
-      hsum.sub continuousAt_const
-    change ContinuousAt (fun y : ℝ => Real.log (y / K) + Real.log (1 + 2 * K * τ₀) - 2) X
-    exact hsub
+    exact (hlog.add_const (Real.log (1 + 2 * K * τ₀))).sub_const 2
   have hτcomp : Filter.Tendsto (fun τ : ℝ => hτfun (ξ τ, X₂ τ)) (𝓝 τ₀) (𝓝 (hτfun (τ₀, X))) :=
     hτfun_cont.tendsto.comp hprod_tendsto
   have hXcomp : Filter.Tendsto (fun τ : ℝ => hX (η τ)) (𝓝 τ₀) (𝓝 (hX X)) :=
@@ -3846,7 +3769,7 @@ private lemma hasDerivAt_hamiltonIveyKinkPoint
     hquot.congr' hq_eq.symm
   have hmain : HasDerivAt X₂ ((s' - hτfun (τ₀, X)) / hX X) τ₀ :=
     (hasDerivAt_iff_tendsto_slope).mpr hq
-  convert hmain using 1
+  exact hmain
 
 private lemma hamiltonIveyBarrierStarPoint_fhValue
     {K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ)

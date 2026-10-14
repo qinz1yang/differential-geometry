@@ -71,16 +71,22 @@ theorem slim_loop_exit74
       φ '' (C.slimMap_ZSP35 ⁻¹' range (D.loop j)) := by
   obtain ⟨hOo, hOc, p, hp, hsub, -, hF⟩ := C.slim_loop_circle_ZSP35 hK D j
   rcases hF with ⟨F₀, hr⟩ | ⟨F₀, hr⟩
-  · have hconn := isPreconnected_of_circleSubmersion74 hOo hOc hp hsub (by
+  · have hconn : IsPreconnected (C.slimMap_ZSP35 ⁻¹' range (D.loop j)) :=
+      isPreconnected_of_circleSubmersion74 hOo hOc hp hsub (by
       rw [← hr]
       exact isPreconnected_range F₀.isSmoothEmbedding.contMDiff.continuous)
-    exact ⟨.sphereLoop (SphereLoopExit74.ofDiffeo74 φ hW hOo hOc hconn hp hsub
-      F₀.isSmoothEmbedding hr), range_sphereLoopPiece74 _⟩
-  · have hconn := isPreconnected_of_circleSubmersion74 hOo hOc hp hsub (by
+    let F := SphereLoopExit74.ofDiffeo74 φ hW hOo hOc hconn hp hsub
+      F₀.isSmoothEmbedding hr
+    refine ⟨.sphereLoop F, ?_⟩
+    exact range_sphereLoopPiece74 F
+  · have hconn : IsPreconnected (C.slimMap_ZSP35 ⁻¹' range (D.loop j)) :=
+      isPreconnected_of_circleSubmersion74 hOo hOc hp hsub (by
       rw [← hr]
       exact isPreconnected_range F₀.isSmoothEmbedding.contMDiff.continuous)
-    exact ⟨.torusLoop (TorusLoopExit74.ofDiffeo74 φ hW hOo hOc hconn hp hsub
-      F₀.isSmoothEmbedding hr), range_torusLoopPiece74 _⟩
+    let F := TorusLoopExit74.ofDiffeo74 φ hW hOo hOc hconn hp hsub
+      F₀.isSmoothEmbedding hr
+    refine ⟨.torusLoop F, ?_⟩
+    exact range_torusLoopPiece74 F
 
 end Gaf02ChainEJA
 

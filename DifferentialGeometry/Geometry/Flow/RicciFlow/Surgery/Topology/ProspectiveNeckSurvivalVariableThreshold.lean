@@ -125,7 +125,10 @@ private theorem common_backward_trace_window_of_threshold_ratio
   open ObservedHistory in
   obtain ⟨θ,ε₀,δ₀,hθ,hε₀,hεhalf,hδ₀,hall⟩ :=
     exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_upper_bound
-      D r eps a₀ (B₀ + 1) Ctime ha₀ (by positivity) heps hepssmall hr hfit
+      D r eps a₀ (B₀ + 1) Ctime ha₀ (add_pos hB₀ zero_lt_one) heps hepssmall hr hfit
+  have hD : StandardCap.transitionEnd < D + 1 := by
+    have hi : 0 < eps⁻¹ := inv_pos.mpr heps
+    linarith only [hr, hfit, StandardCap.transitionEnd_pos, hi]
   refine ⟨θ,ε₀,δ₀,hθ,hε₀,hδ₀,?_⟩
   intro H last s G L hinit x Q hQ hQlim a ha hsa X P subseq hsubseq Phi Cm hcanonical
     hcomplete F H' M hnorm hspace hfinite htop J hboundary hMtop hMchart hMsmooth hMt2
@@ -163,7 +166,7 @@ private theorem common_backward_trace_window_of_threshold_ratio
   have hclosed : RiemannianMetricComplete P.metric := ⟨hcomplete⟩
   obtain ⟨O,hO,hcharts⟩ := exists_eventually_fixed_domain_diffeomorph_capturing_balls
     Phi Cm hcanonical e P.basepoint hA hR.le
-    (by linarith : 2 * (2 * A + R) < 2 * (2 * A + R) + 1)
+    (lt_add_of_pos_right _ zero_lt_one)
     (hclosed.closedEBall_isCompact P.basepoint (2 * (2 * A + R) + 1))
   intro parameters records hfixed hlower hdelta haccuracy hmargin hm q₀ hq₀ hqlim hderiv hfinal
     hcap center precision order d w Jbig hJbig hzero hmark
@@ -177,10 +180,9 @@ private theorem common_backward_trace_window_of_threshold_ratio
       hQsub.eventually (eventually_ge_atTop (θ / a))] with i h₁ h₂ h₃
     refine ⟨h₁,?_,?_⟩
     · have hh := (div_lt_iff₀ (hQ (subseq i))).mp h₂
-      linarith
+      linarith only [hh]
     · apply (div_le_iff₀ (hQ (subseq i))).mpr
-      have hh := (div_le_iff₀ ha).mp h₃
-      nlinarith
+      simpa only [mul_comm] using (div_le_iff₀ ha).mp h₃
   filter_upwards [hscalar,eventually_ge_atTop Nupper,hcharts 2 εprod hεprod,hlarge,
     hsubseq.tendsto_atTop.eventually hdelta,hsubseq.tendsto_atTop.eventually haccuracy]
       with i hsc hiUpper hchart hlargei hdi hacc
@@ -191,20 +193,14 @@ private theorem common_backward_trace_window_of_threshold_ratio
     (H (subseq i)) (last (subseq i)) hnonneg
   refine ⟨first,hle,hfirst,hnonneg,?_⟩
   intro y hy
-  have hlo : c * Q (subseq i) ≤ metricScalarAt (L (subseq i)).metric (Phi.map i y) := by
-    have hh := (hsc.2 y hy).1
-    change c ≤ metricScalarAt (scaleMetric (Q (subseq i)) (hQ (subseq i)) (L (subseq i)).metric)
-        (Phi.map i y) at hh
-    rw [metricScalarAt_scaleMetric,← div_eq_inv_mul] at hh
-    exact (le_div_iff₀ (hQ (subseq i))).mp hh
-  have hhi : metricScalarAt (L (subseq i)).metric (Phi.map i y) ≤ (B₀ + 1) * Q (subseq i) := by
-    have herr := (abs_lt.mp ((hNupper i hiUpper).2 y hy)).2
-    have hh : metricScalarAt (X.obj (subseq i)).metric (Phi.map i y) ≤ B₀ + 1 := by
-      linarith [hupper y]
-    change metricScalarAt (scaleMetric (Q (subseq i)) (hQ (subseq i)) (L (subseq i)).metric)
-        (Phi.map i y) ≤ B₀ + 1 at hh
-    rw [metricScalarAt_scaleMetric,← div_eq_inv_mul] at hh
-    exact (div_le_iff₀ (hQ (subseq i))).mp hh
+  have hlo := (hsc.2 y hy).1
+  rw [metricScalarAt_scaleMetric, ← div_eq_inv_mul] at hlo
+  have hlo := (le_div_iff₀ (hQ (subseq i))).mp hlo
+  have herr := (abs_lt.mp ((hNupper i hiUpper).2 y hy)).2
+  have hhi := (le_of_lt (sub_lt_iff_lt_add'.mp herr)).trans
+    (add_le_add_left (hupper y) (1 : ℝ))
+  rw [metricScalarAt_scaleMetric, ← div_eq_inv_mul] at hhi
+  have hhi := (div_le_iff₀ (hQ (subseq i))).mp hhi
   apply htrace (H (subseq i)) first (last (subseq i)) hle (s (subseq i))
     (G (subseq i)) (L (subseq i)) (hinit (subseq i))
     (parameters (subseq i)) (records (subseq i)) (hfixed (subseq i)) (hlower (subseq i))
@@ -220,10 +216,6 @@ private theorem common_backward_trace_window_of_threshold_ratio
     (Phi.map i y) hlo hhi (hlargei.2.1.trans_le hlo) hprod hdim O V Ψ ?_ ?_
   · intro j hf hj b z
     obtain ⟨v,hv,hvmark⟩ := hmark (subseq i) j hj b z
-    have hD : StandardCap.transitionEnd < D + 1 := by
-      have hri : 0 < r := by linarith [StandardCap.transitionEnd_pos,inv_pos.mpr heps]
-      have hi : 0 < eps⁻¹ := inv_pos.mpr heps
-      nlinarith [StandardCap.transitionEnd_pos]
     let u : standardCapWindow D := ⟨v.val,hv.trans_lt hD⟩
     exact ⟨u,hv,hvmark⟩
   · intro z hz

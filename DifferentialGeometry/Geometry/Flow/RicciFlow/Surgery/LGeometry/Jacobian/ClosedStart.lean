@@ -134,6 +134,14 @@ variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : 
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+private theorem closedStart_lVelocity_eq_of_eventuallyEq
+    {α β : ℝ → (H.stage first).Carrier} {s : ℝ} (h : α =ᶠ[𝓝 s] β) :
+    lVelocity (I := ThreeModel) α s = lVelocity (I := ThreeModel) β s := by
+  have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
+  with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = H.time first)
     (htf : H.time first < H.stageEndTime first) {Z₀ : ThreeSpace}
     (hZ₀ : (Z₀ : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p) :
@@ -166,7 +174,10 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
     intro s hs
     have h1 : s₁ ^ 2 < s ^ 2 := pow_lt_pow_left₀ hs.1 hs₁pos.le two_ne_zero
     have h2 : s ^ 2 < v ^ 2 := pow_lt_pow_left₀ hs.2 (hs₁pos.trans hs.1).le two_ne_zero
-    constructor <;> linarith
+    constructor
+    · rw [← hstart]
+      exact sub_lt_sub_left h2 T
+    · exact (sub_lt_sub_left h1 T).trans hs₁b
   have hgeo₀ := isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn hα₀ G.flow hSm hSreg
     hs₁pos le_rfl hin
   obtain ⟨ξ, hlim⟩ := exists_tendsto_lVelocity_of_isLRegularizedGeodesicOn_of_closedStart
@@ -198,14 +209,14 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
     exact (e.continuousLinearMapAt_apply_of_mem (R := ℝ) hsb _).symm
   obtain ⟨ε, hε, W, hWo, hvW, -, Ψ, hΨ0, hΨsm, hΨd⟩ :=
     exists_lPhaseFlow_of_start G.flow htf hmetric hv hstart x0 zl hzl
-  have hmax : max s₁ (v - ε) < v := max_lt hs₁v' (by linarith)
+  have hmax : max s₁ (v - ε) < v := max_lt hs₁v' (sub_lt_self v hε)
   have hpair : Tendsto (fun s => (s, st s)) (𝓝[<] v) (𝓝 (v, zl)) :=
     (tendsto_nhdsWithin_of_tendsto_nhds tendsto_id).prodMk_nhds hst
   obtain ⟨c₀, hc₀W, hc₀src, hc₀I⟩ := ((hpair.eventually (hWo.mem_nhds hvW)).and
     (hbase.and (Ioo_mem_nhdsLT hmax))).exists
   set c : ℝ := (c₀ + v) / 2 with hcdef
-  have hc₀c : c₀ < c := by linarith [hc₀I.2]
-  have hcv : c < v := by linarith [hc₀I.2]
+  have hc₀c : c₀ < c := by linarith only [hcdef, hc₀I.2]
+  have hcv : c < v := by linarith only [hcdef, hc₀I.2]
   have hms : max s₁ (v - ε) < c₀ := hc₀I.1
   have hs₁c₀ : s₁ < c₀ := (le_max_left _ _).trans_lt hms
   have hc₀pos : 0 < c₀ := hs₁pos.trans hs₁c₀
@@ -220,10 +231,10 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   set a' : ℝ := max Wc.a c₀
   set b' : ℝ := min Wc.b ((c + v) / 2)
   have ha'c : a' < c := max_lt hcW.1 hc₀c
-  have hcb' : c < b' := lt_min hcW.2 (by linarith)
+  have hcb' : c < b' := lt_min hcW.2 (by linarith only [hcv])
   have ha'I : a' ∈ Ioo s₁ v := ⟨hs₁c₀.trans_le (le_max_right _ _), ha'c.trans hcv⟩
   have hb'I : b' ∈ Ioo s₁ v :=
-    ⟨(hs₁c₀.trans hc₀c).trans hcb', (min_le_right _ _).trans_lt (by linarith)⟩
+    ⟨(hs₁c₀.trans hc₀c).trans hcb', (min_le_right _ _).trans_lt (by linarith only [hcv])⟩
   let W₁ := Wc.restrict hjc.1 hjc.2 le_rfl (le_max_left _ _) (ha'c.trans hcb') (min_le_left _ _)
     (H.mem_stageDomain_of_mem_Ioo (hin a' ha'I)) (H.mem_stageDomain_of_mem_Ioo (hin b' hb'I))
   have hZ₀c : (Z₀ : TangentSpace ThreeModel p) ∈ H.historyLExpOpenDomain hle T c p := by
@@ -248,8 +259,8 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   set J₁ : Set ℝ := Ioo (c₀ - δ₁) (c₀ + δ₁)
   have hJ₁ : J₁ ⊆ O₁ := fun r hr => hball₁ (by
     rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-    constructor <;> linarith [hr.1, hr.2])
-  have hc₀J₁ : c₀ ∈ J₁ := ⟨by linarith, by linarith⟩
+    constructor <;> linarith only [hr.1, hr.2])
+  have hc₀J₁ : c₀ ∈ J₁ := ⟨sub_lt_self c₀ hδ₁, lt_add_of_pos_right c₀ hδ₁⟩
   have hJ₁in : ∀ r ∈ J₁, r ∈ Ioo s₁ v := fun r hr =>
     ⟨(le_max_left _ _).trans_lt (hJ₁ hr).2.1, (hJ₁ hr).2.2.trans hcv⟩
   have hJ₁L : J₁ ⊆ Ioo (max s₁ (v - ε)) v := fun r hr => ⟨(hJ₁ hr).2.1, (hJ₁ hr).2.2.trans hcv⟩
@@ -292,9 +303,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   have hγ₀germ : (fun r => F₁ (Z₀, r)) =ᶠ[𝓝 c₀] γ₀ :=
     eventually_of_mem (isOpen_Ioo.mem_nhds hc₀J₁) fun r hr => hγ₀F r hr
   have hvelF : lVelocity (I := ThreeModel) (fun r => F₁ (Z₀, r)) c₀ =
-      lVelocity (I := ThreeModel) γ₀ c₀ := by
-    have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) hγ₀germ
-    with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
+      lVelocity (I := ThreeModel) γ₀ c₀ := closedStart_lVelocity_eq_of_eventuallyEq hγ₀germ
   have hZ₀V₁' : Z₀ ∈ V₁' := by
     refine ⟨hZ₀V₁, ?_⟩
     change F₁ (Z₀, c₀) ∈ (chartAt ThreeSpace x0).source
@@ -313,13 +322,11 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
     lPhaseCurve (I := ThreeModel) x0 (zZ Z)
   have hLsub : ∀ r ∈ Ioo (max s₁ (v - ε)) v, r ∈ Ioc (v - ε) v ∧ r ∈ Ioo s₁ v := fun r hr =>
     ⟨⟨(le_max_right _ _).trans_lt hr.1, hr.2.le⟩, ⟨(le_max_left _ _).trans_lt hr.1, hr.2⟩⟩
-  have hzd : ∀ Z ∈ V₂, ∀ r ∈ Ioo (max s₁ (v - ε)) v,
-      HasDerivAt (zZ Z) (lPhaseField G.flow T x0 r (zZ Z r)) r ∧
-        T - r ^ 2 ∈ (RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first)
-          G.lt).regular ∧
-        (zZ Z r).1 ∈ interior (extChartAt ThreeModel x0).target := fun Z hZ r hr =>
-    ⟨(hΨd _ hZ.2 r (hLsub r hr).1).1, hSreg _ (hin r (hLsub r hr).2),
-      (hΨd _ hZ.2 r (hLsub r hr).1).2.2⟩
+  have hzd := fun (Z : ThreeSpace) (hZ : Z ∈ V₂) (r : ℝ)
+      (hr : r ∈ Ioo (max s₁ (v - ε)) v) =>
+    And.intro (hΨd _ hZ.2 r (hLsub r hr).1).1
+      (And.intro (hSreg _ (hin r (hLsub r hr).2))
+        (hΨd _ hZ.2 r (hLsub r hr).1).2.2)
   have hβtgeo : ∀ Z ∈ V₂,
       IsLRegularizedGeodesicOn G.flow T (βt Z) (Ioo (max s₁ (v - ε)) v) :=
     fun Z hZ => isLRegularizedGeodesicOn_lPhaseCurve G.flow T x0 isOpen_Ioo (hzd Z hZ)
@@ -334,29 +341,28 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   have hmc : max s₁ (v - ε) < c := hms.trans hc₀c
   have hagree : ∀ Z (hZ : Z ∈ V₂), ∀ r ∈ Ioc (max s₁ (v - ε)) c,
       H.historyLCurve hle T c p ⟨Z, hV₁dom Z hZ.1.1⟩ fZ r = βt Z r := by
-    intro Z hZ
-    have hgerm : H.historyLCurve hle T c p ⟨Z, hV₁dom Z hZ.1.1⟩ fZ =ᶠ[𝓝 c₀] βt Z :=
-      eventually_of_mem (isOpen_Ioo.mem_nhds hc₀J₁) fun r hr =>
-        (hF₁rep Z hZ.1.1 r hr).trans (hagreeJ Z hZ r hr)
-    have hvel : lVelocity (I := ThreeModel) (H.historyLCurve hle T c p ⟨Z, hV₁dom Z hZ.1.1⟩ fZ)
-        c₀ = lVelocity (I := ThreeModel) (βt Z) c₀ := by
-      have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) hgerm
-      with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
-    have heq := lRegularizedSolution_eqOn G.flow G.equation T isOpen_Ioo isPreconnected_Ioo
-      (⟨hs₁c₀, hc₀c⟩ : c₀ ∈ Ioo s₁ c) isOpen_Ioo isPreconnected_Ioo (hJ₁L hc₀J₁)
-      (hαcgeo Z hZ.1.1) (hβtgeo Z hZ) hgerm.self_of_nhds hvel
-    intro r hr
-    rcases hr.2.lt_or_eq with hrc | hrc
-    · exact heq ⟨⟨(le_max_left _ _).trans_lt hr.1, hrc⟩, hr.1, hrc.trans hcv⟩
-    rw [hrc]
-    have hcont1 := (isHistoryLGeodesicOn_historyLCurve
-      (⟨Z, hV₁dom Z hZ.1.1⟩ : H.historyLExpDomain hle T c p)).2.2.2
-    have hcont2 : ContinuousWithinAt (βt Z) (Iio c) c :=
-      ((hβtgeo Z hZ) c ⟨hmc, hcv⟩).2.1.continuousAt.continuousWithinAt
-    have hev : H.historyLCurve hle T c p ⟨Z, hV₁dom Z hZ.1.1⟩ fZ =ᶠ[𝓝[<] c] βt Z := by
-      filter_upwards [Ioo_mem_nhdsLT hmc] with r' hr'
-      exact heq ⟨⟨(le_max_left _ _).trans_lt hr'.1, hr'.2⟩, hr'.1, hr'.2.trans hcv⟩
-    exact tendsto_nhds_unique_of_eventuallyEq hcont1 hcont2 hev
+    as_aux_lemma =>
+      intro Z hZ
+      have hgerm : H.historyLCurve hle T c p ⟨Z, hV₁dom Z hZ.1.1⟩ fZ =ᶠ[𝓝 c₀] βt Z :=
+        eventually_of_mem (isOpen_Ioo.mem_nhds hc₀J₁) fun r hr =>
+          (hF₁rep Z hZ.1.1 r hr).trans (hagreeJ Z hZ r hr)
+      have hvel : lVelocity (I := ThreeModel) (H.historyLCurve hle T c p ⟨Z, hV₁dom Z hZ.1.1⟩ fZ)
+          c₀ = lVelocity (I := ThreeModel) (βt Z) c₀ := closedStart_lVelocity_eq_of_eventuallyEq hgerm
+      have heq := lRegularizedSolution_eqOn G.flow G.equation T isOpen_Ioo isPreconnected_Ioo
+        (⟨hs₁c₀, hc₀c⟩ : c₀ ∈ Ioo s₁ c) isOpen_Ioo isPreconnected_Ioo (hJ₁L hc₀J₁)
+        (hαcgeo Z hZ.1.1) (hβtgeo Z hZ) hgerm.self_of_nhds hvel
+      intro r hr
+      rcases hr.2.lt_or_eq with hrc | hrc
+      · exact heq ⟨⟨(le_max_left _ _).trans_lt hr.1, hrc⟩, hr.1, hrc.trans hcv⟩
+      rw [hrc]
+      have hcont1 := (isHistoryLGeodesicOn_historyLCurve
+        (⟨Z, hV₁dom Z hZ.1.1⟩ : H.historyLExpDomain hle T c p)).2.2.2
+      have hcont2 : ContinuousWithinAt (βt Z) (Iio c) c :=
+        ((hβtgeo Z hZ) c ⟨hmc, hcv⟩).2.1.continuousAt.continuousWithinAt
+      have hev : H.historyLCurve hle T c p ⟨Z, hV₁dom Z hZ.1.1⟩ fZ =ᶠ[𝓝[<] c] βt Z := by
+        filter_upwards [Ioo_mem_nhdsLT hmc] with r' hr'
+        exact heq ⟨⟨(le_max_left _ _).trans_lt hr'.1, hr'.2⟩, hr'.1, hr'.2.trans hcv⟩
+      exact tendsto_nhds_unique_of_eventuallyEq hcont1 hcont2 hev
   let A : ∀ Z ∈ V₂, (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier :=
     fun Z hZ j r => if h : j.val = first ∧ c < r then
       cast (congrArg (fun k => (H.stage k).Carrier) h.1.symm) (βt Z r)
@@ -373,76 +379,82 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
     · rw [hAle Z hZ fZ r hrc]
       exact hagree Z hZ r ⟨hr.1, hrc⟩
     · exact hAgt Z hZ r hrc
-  have hvI : v ∈ Ioo (v - ε) (v + ε) := ⟨by linarith, by linarith⟩
-  have hvI' : v ∈ Ioc (v - ε) v := ⟨by linarith, le_rfl⟩
+  have hvI : v ∈ Ioo (v - ε) (v + ε) := ⟨sub_lt_self v hε, lt_add_of_pos_right v hε⟩
+  have hvI' : v ∈ Ioc (v - ε) v := ⟨sub_lt_self v hε, le_rfl⟩
   have hmem : ∀ Z (hZ : Z ∈ V₂), H.IsHistoryLGeodesicOn hle T v (A Z hZ) ∧
       H.HasHistoryLInitialVector T (A Z hZ) p Z := by
-    intro Z hZ
-    have hαcZ := isHistoryLGeodesicOn_historyLCurve
-      (⟨Z, hV₁dom Z hZ.1.1⟩ : H.historyLExpDomain hle T c p)
-    have hinitcZ := hasHistoryLInitialVector_historyLCurve
-      (⟨Z, hV₁dom Z hZ.1.1⟩ : H.historyLExpDomain hle T c p)
-    refine ⟨⟨hα₀.1, fun i hf hl => ?_, fun s hs => ?_, ?_⟩,
-      hasHistoryLInitialVector_of_eq_of_le hcpos hcdom hinitcZ fun j r hr => hAle Z hZ j r hr⟩
-    · have h1 : H.stageEndTime first ≤ H.time i.succ := by
-        rw [← stageEndTime_castSucc]
-        exact H.stageEndTime_mono hf
-      have hw : Real.sqrt (T - H.time i.succ) ≤ c :=
-        ((Real.sqrt_lt' hcpos).2 (by linarith [hcin.2])).le
-      rw [hAle Z hZ _ _ hw, hAle Z hZ _ _ hw]
-      exact hαcZ.2.1 i hf hl
-    · rcases lt_or_ge s c with hsc | hsc
-      · obtain ⟨lo', hi', hlo', hhi', W', hsW', hbc, γ', hγ', heq'⟩ := hαcZ.2.2.1 s ⟨hs.1, hsc⟩
-        refine ⟨lo', hi', hlo', hhi', W', hsW', hbc.trans hcv.le, γ', hγ', fun j r hr => ?_⟩
-        rw [heq' j hr, hAle Z hZ _ r ((W'.piece_subset j hr).2.trans hbc)]
-      · set a₂ : ℝ := (max s₁ (v - ε) + c) / 2 with ha₂def
-        set b₂ : ℝ := (s + v) / 2 with hb₂def
-        have ha₂c : a₂ < c := by linarith
-        have hma₂ : max s₁ (v - ε) < a₂ := by linarith
-        have hsb₂ : s < b₂ := by linarith [hs.2]
-        have hb₂v : b₂ < v := by linarith [hs.2]
-        have ha₂0 : 0 ≤ a₂ := (hs₁pos.le.trans (le_max_left _ _)).trans hma₂.le
-        have htb₂ : H.time first < T - b₂ ^ 2 := by
-          have : b₂ ^ 2 < v ^ 2 := pow_lt_pow_left₀ hb₂v (by linarith) two_ne_zero
-          linarith
-        have hta₂ : T - a₂ ^ 2 < H.stageEndTime first :=
-          (hin a₂ ⟨(le_max_left _ _).trans_lt hma₂, ha₂c.trans hcv⟩).2
-        obtain ⟨Wn, hWna, hWnb, γn, hγn, hγnf⟩ := exists_stage_window_lift G.flow hSm ha₂0
-          ((ha₂c.trans_le hsc).trans hsb₂) htb₂ hta₂
-          (fun r hr => hβtgeo Z hZ r ⟨hma₂.trans hr.1, hr.2.trans hb₂v⟩)
-        refine ⟨first, first, le_rfl, hle, Wn, by rw [hWna, hWnb]; exact ⟨ha₂c.trans_le hsc, hsb₂⟩,
-          by rw [hWnb]; exact hb₂v.le, γn, hγn, fun j r hr => ?_⟩
-        obtain ⟨jv, hj1, hj2⟩ := j
-        obtain rfl : first = jv := le_antisymm hj1 hj2
-        have hrI : r ∈ Icc Wn.a Wn.b := Wn.piece_subset _ hr
-        rw [hWna, hWnb] at hrI
-        change Wn.f ⟨first, hj1, hj2⟩ (γn r) = A Z hZ fZ r
-        rw [hγnf r]
-        exact (hAfirst Z hZ r ⟨hma₂.trans_le hrI.1, hrI.2.trans hb₂v.le⟩).symm
-    · have hint := (hΨd _ hZ.2 v hvI').2.2
-      have hzc : ContinuousAt (zZ Z) v :=
-        (hΨsm.continuousOn.comp (continuousOn_const.prodMk continuousOn_id)
-          (fun r hr => ⟨hZ.2, hr⟩)).continuousAt (isOpen_Ioo.mem_nhds hvI)
-      have hβc : ContinuousAt (βt Z) v :=
-        (continuousAt_extChartAt_symm'' (interior_subset hint)).comp
-          (f := fun r => (zZ Z r).1) hzc.fst
-      refine hβc.continuousWithinAt.congr_of_eventuallyEq ?_ (hAgt Z hZ v hcv)
-      filter_upwards [Ioo_mem_nhdsLT hcv] with r hr
-      exact hAgt Z hZ r hr.1
+    as_aux_lemma =>
+      intro Z hZ
+      have hαcZ := isHistoryLGeodesicOn_historyLCurve
+        (⟨Z, hV₁dom Z hZ.1.1⟩ : H.historyLExpDomain hle T c p)
+      have hinitcZ := hasHistoryLInitialVector_historyLCurve
+        (⟨Z, hV₁dom Z hZ.1.1⟩ : H.historyLExpDomain hle T c p)
+      refine ⟨⟨hα₀.1, fun i hf hl => ?_, fun s hs => ?_, ?_⟩,
+        hasHistoryLInitialVector_of_eq_of_le hcpos hcdom hinitcZ fun j r hr => hAle Z hZ j r hr⟩
+      · have h1 : H.stageEndTime first ≤ H.time i.succ := by
+          rw [← stageEndTime_castSucc]
+          exact H.stageEndTime_mono hf
+        have hw : Real.sqrt (T - H.time i.succ) ≤ c :=
+          ((Real.sqrt_lt' hcpos).2 (by linarith only [hcin.2, h1])).le
+        rw [hAle Z hZ _ _ hw, hAle Z hZ _ _ hw]
+        exact hαcZ.2.1 i hf hl
+      · rcases lt_or_ge s c with hsc | hsc
+        · obtain ⟨lo', hi', hlo', hhi', W', hsW', hbc, γ', hγ', heq'⟩ := hαcZ.2.2.1 s ⟨hs.1, hsc⟩
+          refine ⟨lo', hi', hlo', hhi', W', hsW', hbc.trans hcv.le, γ', hγ', fun j r hr => ?_⟩
+          rw [heq' j hr, hAle Z hZ _ r ((W'.piece_subset j hr).2.trans hbc)]
+        · set a₂ : ℝ := (max s₁ (v - ε) + c) / 2 with ha₂def
+          set b₂ : ℝ := (s + v) / 2 with hb₂def
+          have ha₂c : a₂ < c := by linarith only [ha₂def, hmc]
+          have hma₂ : max s₁ (v - ε) < a₂ := by linarith only [ha₂def, hmc]
+          have hsb₂ : s < b₂ := by linarith only [hb₂def, hs.2]
+          have hb₂v : b₂ < v := by linarith only [hb₂def, hs.2]
+          have ha₂0 : 0 ≤ a₂ := (hs₁pos.le.trans (le_max_left _ _)).trans hma₂.le
+          have htb₂ : H.time first < T - b₂ ^ 2 := by
+            have : b₂ ^ 2 < v ^ 2 := pow_lt_pow_left₀ hb₂v (hs.1.trans hsb₂).le two_ne_zero
+            rw [← hstart]
+            exact sub_lt_sub_left this T
+          have hta₂ : T - a₂ ^ 2 < H.stageEndTime first :=
+            (hin a₂ ⟨(le_max_left _ _).trans_lt hma₂, ha₂c.trans hcv⟩).2
+          obtain ⟨Wn, hWna, hWnb, γn, hγn, hγnf⟩ := exists_stage_window_lift G.flow hSm ha₂0
+            ((ha₂c.trans_le hsc).trans hsb₂) htb₂ hta₂
+            (fun r hr => hβtgeo Z hZ r ⟨hma₂.trans hr.1, hr.2.trans hb₂v⟩)
+          refine ⟨first, first, le_rfl, hle, Wn, by rw [hWna, hWnb]; exact ⟨ha₂c.trans_le hsc, hsb₂⟩,
+            by rw [hWnb]; exact hb₂v.le, γn, hγn, fun j r hr => ?_⟩
+          obtain ⟨jv, hj1, hj2⟩ := j
+          obtain rfl : first = jv := le_antisymm hj1 hj2
+          have hrI : r ∈ Icc Wn.a Wn.b := Wn.piece_subset _ hr
+          rw [hWna, hWnb] at hrI
+          change Wn.f ⟨first, hj1, hj2⟩ (γn r) = A Z hZ fZ r
+          rw [hγnf r]
+          exact (hAfirst Z hZ r ⟨hma₂.trans_le hrI.1, hrI.2.trans hb₂v.le⟩).symm
+      · have hint := (hΨd _ hZ.2 v hvI').2.2
+        have hzc : ContinuousAt (zZ Z) v :=
+          (hΨsm.continuousOn.comp (continuousOn_const.prodMk continuousOn_id)
+            (fun r hr => ⟨hZ.2, hr⟩)).continuousAt (isOpen_Ioo.mem_nhds hvI)
+        have hβc : ContinuousAt (βt Z) v :=
+          (continuousAt_extChartAt_symm'' (interior_subset hint)).comp
+            (f := fun r => (zZ Z r).1) hzc.fst
+        refine hβc.continuousWithinAt.congr_of_eventuallyEq ?_ (hAgt Z hZ v hcv)
+        filter_upwards [Ioo_mem_nhdsLT hcv] with r hr
+        exact hAgt Z hZ r hr.1
   have hV₂dom : ∀ Z ∈ V₂, (Z : TangentSpace ThreeModel p) ∈ H.historyLExpDomain hle T v p :=
     fun Z hZ => ⟨A Z hZ, hmem Z hZ⟩
   have hhist : ∀ Z (hZ : Z ∈ V₂), ∀ r ∈ Ioc (max s₁ (v - ε)) v,
       H.historyLCurve hle T v p ⟨Z, hV₂dom Z hZ⟩ fZ r = βt Z r := by
-    intro Z hZ r hr
-    have hr1 : s₁ < r := (le_max_left _ _).trans_lt hr.1
-    have hr0 : 0 ≤ r := hs₁pos.le.trans hr1.le
-    have ht : T - r ^ 2 ∈ Icc (H.time first) (H.stageEndTime first) := by
-      have h1 : s₁ ^ 2 < r ^ 2 := pow_lt_pow_left₀ hr1 hs₁pos.le two_ne_zero
-      have h2 : r ^ 2 ≤ v ^ 2 := pow_le_pow_left₀ hr0 hr.2 2
-      constructor <;> linarith
-    rw [eqOn_historyLCurve hv ⟨Z, hV₂dom Z hZ⟩ (hmem Z hZ).1 (hmem Z hZ).2 fZ
-      (mem_regularizedStage_Icc le_rfl ⟨hr0, hr.2⟩ ht)]
-    exact hAfirst Z hZ r hr
+    as_aux_lemma =>
+      intro Z hZ r hr
+      have hr1 : s₁ < r := (le_max_left _ _).trans_lt hr.1
+      have hr0 : 0 ≤ r := hs₁pos.le.trans hr1.le
+      have ht : T - r ^ 2 ∈ Icc (H.time first) (H.stageEndTime first) := by
+        have h1 : s₁ ^ 2 < r ^ 2 := pow_lt_pow_left₀ hr1 hs₁pos.le two_ne_zero
+        have h2 : r ^ 2 ≤ v ^ 2 := pow_le_pow_left₀ hr0 hr.2 2
+        constructor
+        · rw [← hstart]
+          exact sub_le_sub_left h2 T
+        · exact (sub_lt_sub_left h1 T).trans hs₁b |>.le
+      rw [eqOn_historyLCurve hv ⟨Z, hV₂dom Z hZ⟩ (hmem Z hZ).1 (hmem Z hZ).2 fZ
+        (mem_regularizedStage_Icc le_rfl ⟨hr0, hr.2⟩ ht)]
+      exact hAfirst Z hZ r hr
   have hΨsm' : ContDiffOn ℝ ∞ (fun q : ThreeSpace × ℝ => Ψ ((c₀, σ q.1), q.2))
       (V₂ ×ˢ Ioo (v - ε) (v + ε)) :=
     hΨsm.comp ((contDiffOn_const.prodMk ((hσ.mono inter_subset_left).comp contDiffOn_fst
@@ -458,7 +470,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   obtain ⟨δ, hδ, hballδ⟩ := Metric.mem_nhds_iff.1 ht
   have hδ'pos : 0 < min δ ε := lt_min hδ hε
   have hK₂sub : Ioo (max s₁ (v - ε)) (v + min δ ε) ⊆ Ioo (v - ε) (v + ε) := fun r hr =>
-    ⟨(le_max_right _ _).trans_lt hr.1, hr.2.trans_le (by linarith [min_le_right δ ε])⟩
+    ⟨(le_max_right _ _).trans_lt hr.1, hr.2.trans_le (add_le_add (le_refl v) (min_le_right δ ε))⟩
   have hV₄' : IsOpen (V₄ ∩ V₂) := hV₄.inter hV₂
   have hint2 : ∀ q ∈ (V₄ ∩ V₂) ×ˢ Ioo (max s₁ (v - ε)) (v + min δ ε),
       (Ψ ((c₀, σ q.1), q.2)).1 ∈ interior (extChartAt ThreeModel x0).target := by
@@ -467,7 +479,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
     · exact (hΨd _ hZ.2.2 r ⟨(le_max_right _ _).trans_lt hr.1, hrv⟩).2.2
     · have hrt : r ∈ t := hballδ (by
         rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-        constructor <;> linarith [hr.2, min_le_left δ ε])
+        constructor <;> linarith only [hrv, hr.2, min_le_left δ ε])
       exact (hut ⟨hV₄u hZ.1, hrt⟩).2
   have hBsm : ContMDiffOn (𝓘(ℝ, ThreeSpace).prod 𝓘(ℝ, ℝ)) ThreeModel ∞
       (fun q : ThreeSpace × ℝ => βt q.1 q.2)

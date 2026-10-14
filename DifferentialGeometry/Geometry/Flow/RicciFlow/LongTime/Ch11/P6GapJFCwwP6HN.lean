@@ -532,7 +532,7 @@ theorem hgapJF_loc_of_producers_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
     p recordsK hcan hδ hacc hrad hord hJ8 hJ6
-  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ :=
+  have hvolWindows :=
     hJ15F A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm
     hT₀l    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ
     hroom hball hdistσ hfin hlt
@@ -580,7 +580,7 @@ theorem hgapJF_loc_of_producers_cww_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 
     hfinalT,
     fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n), mul_comm]; exact hT₀l n),
     hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
-    ⟨1, one_pos, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
+    ⟨1, one_pos, hpinL⟩, hdistQ, hvolWindows, hclosG, hclosGF⟩
 
 
 /-- consumer（`_P6HN`）：常数 `(CtHN, Cs)` 只依赖精度，选在 Ctime₀ 与一切 tower 数据之前。 -/

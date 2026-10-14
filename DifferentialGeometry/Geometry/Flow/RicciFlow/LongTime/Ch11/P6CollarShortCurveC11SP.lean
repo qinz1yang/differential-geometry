@@ -141,6 +141,27 @@ theorem norm_add_smul_sub_sq_C11SP (x z : ThreeSpace) (τ : ℝ) :
   rw [h1, h2]
   ring
 
+private theorem collarPath_radial_lower_bound_C11SP {a m q : ℝ}
+    (ha0 : 0 ≤ a) (ha1 : a ≤ 1 / 4) (hm1 : 1 ≤ m) (hq0 : 0 ≤ q)
+    (hqsq : m ^ 2 - a ≤ q ^ 2) : m ≤ (1 + a) * q := by
+  have ha2 : a ^ 2 ≤ a / 4 := by
+    have h := mul_le_mul_of_nonneg_left ha1 ha0
+    nlinarith only [h]
+  have hfactor : (1 + a) ^ 2 ≤ 2 + a := by
+    nlinarith only [ha1, ha2]
+  have hm2 : 1 ≤ m ^ 2 := by nlinarith only [hm1]
+  have hscaled : (1 + a) ^ 2 ≤ (2 + a) * m ^ 2 := by
+    have h := mul_le_mul_of_nonneg_left hm2 (by linarith only [ha0] : 0 ≤ 2 + a)
+    exact hfactor.trans (by simpa only [mul_one] using h)
+  have key : 0 ≤ a * ((2 + a) * m ^ 2 - (1 + a) ^ 2) :=
+    mul_nonneg ha0 (sub_nonneg.mpr hscaled)
+  have hmul := mul_le_mul_of_nonneg_left hqsq (sq_nonneg (1 + a))
+  have hsq : m ^ 2 ≤ ((1 + a) * q) ^ 2 := by
+    rw [mul_pow]
+    nlinarith only [key, hmul]
+  exact (pow_le_pow_iff_left₀ (by linarith only [hm1])
+    (mul_nonneg (by linarith only [ha0]) hq0) two_ne_zero).mp hsq
+
 /-- collar 连接曲线 `F τ = (1 + h²τ(1−τ))·(x + τ(z − x))` 的三个界（`h = ‖z − x‖ ≤ 1`）。 -/
 theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
     (hxR : ‖x‖ ≤ R) (hzR : ‖z‖ ≤ R) (hm1 : 1 ≤ m) (hmx : m ≤ ‖x‖) (hmz : m ≤ ‖z‖)
@@ -149,15 +170,20 @@ theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
     ‖(1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (x + τ • (z - x))‖ ≤ (1 + ‖z - x‖ ^ 2 / 4) * R ∧
     ‖(‖z - x‖ ^ 2 * (1 - 2 * τ)) • (x + τ • (z - x)) +
         (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (z - x)‖ ≤ ‖z - x‖ * (R + 2) := by
-  have hs0 : 0 ≤ τ * (1 - τ) := mul_nonneg hτ0 (by linarith)
-  have hs1 : τ * (1 - τ) ≤ 1 / 4 := by nlinarith [sq_nonneg (τ - 1 / 2)]
+  have hs0 : 0 ≤ τ * (1 - τ) := mul_nonneg hτ0 (sub_nonneg.mpr hτ1)
+  have hs1 : τ * (1 - τ) ≤ 1 / 4 := by nlinarith only [sq_nonneg (τ - 1 / 2)]
   have hh0 : 0 ≤ ‖z - x‖ := norm_nonneg _
-  have hh2 : ‖z - x‖ ^ 2 ≤ 1 := by nlinarith
-  have hhh : ‖z - x‖ ^ 2 ≤ ‖z - x‖ := by nlinarith
+  have hh2 : ‖z - x‖ ^ 2 ≤ 1 := by nlinarith only [hh0, hh]
+  have hhh : ‖z - x‖ ^ 2 ≤ ‖z - x‖ := by nlinarith only [hh0, hh]
   have hR0 : 0 ≤ R := (norm_nonneg x).trans hxR
   have ha0 : 0 ≤ ‖z - x‖ ^ 2 * (τ * (1 - τ)) := mul_nonneg (sq_nonneg _) hs0
-  have ha1 : ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ 1 / 4 := by nlinarith
-  have hA' : 1 + ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ 1 + ‖z - x‖ ^ 2 / 4 := by nlinarith
+  have ha1 : ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ 1 / 4 := by
+    calc ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ (1 : ℝ) * (1 / 4) :=
+        mul_le_mul hh2 hs1 hs0 (by norm_num)
+      _ = 1 / 4 := by norm_num
+  have hA' : 1 + ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ 1 + ‖z - x‖ ^ 2 / 4 := by
+    have h := mul_le_mul_of_nonneg_left hs1 (sq_nonneg ‖z - x‖)
+    linarith only [h]
   have hqR : ‖x + τ • (z - x)‖ ≤ R := by
     have hq : x + τ • (z - x) = (1 - τ) • x + τ • z := by
       rw [smul_sub, sub_smul, one_smul]
@@ -169,30 +195,22 @@ theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
       _ ≤ (1 - τ) * R + τ * R := by
           have h1 := mul_le_mul_of_nonneg_left hxR (by linarith : (0 : ℝ) ≤ 1 - τ)
           have h2 := mul_le_mul_of_nonneg_left hzR hτ0
-          linarith
+          linarith only [h1, h2]
       _ = R := by ring
   have hq2 := norm_add_smul_sub_sq_C11SP x z τ
   have hFn : ‖(1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) • (x + τ • (z - x))‖ =
       (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) * ‖x + τ • (z - x)‖ := by
-    rw [norm_smul, Real.norm_of_nonneg (by linarith)]
+    rw [norm_smul, Real.norm_of_nonneg (by linarith only [ha0])]
   refine ⟨?_, ?_, ?_⟩
   · rw [hFn]
-    have hx2 : m ^ 2 ≤ ‖x‖ ^ 2 := pow_le_pow_left₀ (by linarith) hmx 2
-    have hz2 : m ^ 2 ≤ ‖z‖ ^ 2 := pow_le_pow_left₀ (by linarith) hmz 2
+    have hx2 : m ^ 2 ≤ ‖x‖ ^ 2 := pow_le_pow_left₀ (by linarith only [hm1]) hmx 2
+    have hz2 : m ^ 2 ≤ ‖z‖ ^ 2 := pow_le_pow_left₀ (by linarith only [hm1]) hmz 2
     have hqsq : m ^ 2 - ‖z - x‖ ^ 2 * (τ * (1 - τ)) ≤ ‖x + τ • (z - x)‖ ^ 2 := by
       rw [hq2]
-      nlinarith
-    have hm2 : 1 ≤ m ^ 2 := by nlinarith
-    have key : 0 ≤ ‖z - x‖ ^ 2 * (τ * (1 - τ)) *
-        ((2 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) * m ^ 2 - (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) ^ 2) :=
-      mul_nonneg ha0 (by nlinarith)
-    have hmul := mul_le_mul_of_nonneg_left hqsq (sq_nonneg (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))))
-    have hsq : m ^ 2 ≤ ((1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) * ‖x + τ • (z - x)‖) ^ 2 := by
-      rw [mul_pow]
-      nlinarith
-    have hB : 0 ≤ (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) * ‖x + τ • (z - x)‖ :=
-      mul_nonneg (by linarith) (norm_nonneg _)
-    nlinarith
+      have h1 := mul_le_mul_of_nonneg_left hx2 (sub_nonneg.mpr hτ1)
+      have h2 := mul_le_mul_of_nonneg_left hz2 hτ0
+      nlinarith only [h1, h2]
+    exact collarPath_radial_lower_bound_C11SP ha0 ha1 hm1 (norm_nonneg _) hqsq
   · rw [hFn]
     exact mul_le_mul hA' hqR (norm_nonneg _) (by positivity)
   · have habs : |1 - 2 * τ| ≤ 1 := abs_le.mpr ⟨by linarith, by linarith⟩
@@ -210,9 +228,9 @@ theorem collarPath_bounds_C11SP {x z : ThreeSpace} {R m τ : ℝ}
             mul_le_of_le_one_right (sq_nonneg _) habs
           have h2 : ‖z - x‖ ^ 2 * |1 - 2 * τ| * ‖x + τ • (z - x)‖ ≤ ‖z - x‖ * R :=
             mul_le_mul (h1.trans hhh) hqR (norm_nonneg _) hh0
-          have h3 : (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) * ‖z - x‖ ≤ 2 * ‖z - x‖ := by
-            nlinarith
-          linarith
+          have h3 : (1 + ‖z - x‖ ^ 2 * (τ * (1 - τ))) * ‖z - x‖ ≤ 2 * ‖z - x‖ :=
+            mul_le_mul_of_nonneg_right (by linarith only [ha1]) hh0
+          linarith only [h2, h3]
 
 /-- 余弦参数 `θ t = (1 − cos πt)/2` 的导数。 -/
 theorem hasDerivAt_cosParam_C11SP (t : ℝ) :
@@ -748,14 +766,14 @@ theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
     hdisj b₀ hp (fun t => lt_of_lt_of_le (lt_min hx1 hzTE) (hpb t).1) hphi hder x z
     hp0 hp1
   refine ⟨γ, hγ, hγ0, hγ1.trans hη1, hmap, ?_⟩
+  have hh2 : ‖z.val - x.val‖ ^ 2 ≤ 4 * ((𝒯 + 11) ^ 2 * ((S b₀).neck.scale * c₀ ^ 2)) := by
+    have h := pow_le_pow_left₀ (norm_nonneg _) hdisp 2
+    have h2 : (2 * (𝒯 + 11) * (Real.sqrt (S b₀).neck.scale * c₀)) ^ 2 =
+        4 * (𝒯 + 11) ^ 2 * (Real.sqrt (S b₀).neck.scale ^ 2 * c₀ ^ 2) := by ring
+    rw [h2, hσsq] at h
+    linarith only [h]
   have hspeed' (t : ℝ) : riemannianCurveSpeed E.outputMetric γ t ≤
       4 * (𝒯 + 11) * (𝒯 + 13) * c₀ := by
-    have hh2 : ‖z.val - x.val‖ ^ 2 ≤ 4 * ((𝒯 + 11) ^ 2 * ((S b₀).neck.scale * c₀ ^ 2)) := by
-      have h := pow_le_pow_left₀ (norm_nonneg _) hdisp 2
-      have h2 : (2 * (𝒯 + 11) * (Real.sqrt (S b₀).neck.scale * c₀)) ^ 2 =
-          4 * (𝒯 + 11) ^ 2 * (Real.sqrt (S b₀).neck.scale ^ 2 * c₀ ^ 2) := by ring
-      rw [h2, hσsq] at h
-      linarith only [h]
     exact speed_arith_C11SP hsc hc₀ hKpos.le (by linarith only [hTE0]) (riemannianCurveSpeed_nonneg _ _ _)
       hh2 (hspeed t)
   have hle : riemannianCurveELength E.outputMetric γ 0 1 ≤

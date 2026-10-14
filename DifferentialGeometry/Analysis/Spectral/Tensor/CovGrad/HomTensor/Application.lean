@@ -65,7 +65,11 @@ theorem homTensorRSApplyFib_contMDiff (g : SmoothRiemannianMetric I M) (r a c : 
       (fun x : M => TotalSpace.mk' (TensorRSModel r c ℝ E)
         (E := fun z : M => TensorRSSpace r c I z) x
         (homTensorRSApplyFib (I := I) (M := M) g r a c Ψ W x)) :=
-  ContMDiff.clm_bundle_apply (b := id) hΨ W.toSection.contMDiff
+  ContMDiff.clm_bundle_apply
+    (F₁ := TensorRSModel r a ℝ E) (F₂ := TensorRSModel r c ℝ E)
+    (E₁ := fun x : M => TensorRSSpace r a I x)
+    (E₂ := fun x : M => TensorRSSpace r c I x)
+    (b := id) hΨ W.toSection.contMDiff
 
 def homTensorRSApply (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x)

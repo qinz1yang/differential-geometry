@@ -655,6 +655,20 @@ theorem cc_lap_uniform
     P + -Q ≤ (Dtop + Cp * J) + Cc * J := add_le_add hprincipal hconnection
     _ = Dtop + (Cp + Cc) * J := by ring
 
+private theorem finite_lap_uniform_young_bound
+    {r p x y : ℝ} (hrem : r ≤ p * x * y) :
+    2 * r ≤ y ^ 2 + p ^ 2 * x ^ 2 := by
+  nlinarith only [hrem, sq_nonneg (y - p * x)]
+
+private theorem finite_lap_uniform_energy_bound
+    {a g r x y c p : ℝ}
+    (hlap : a ≤ ((1 : ℝ) / 3) * g + r)
+    (hgap : g ≤ y ^ 2 + c * x ^ 2)
+    (hyoung : 2 * r ≤ y ^ 2 + p ^ 2 * x ^ 2) :
+    2 * a ≤ ((5 : ℝ) / 3) * y ^ 2 +
+      (((2 : ℝ) / 3) * c + p ^ 2) * x ^ 2 := by
+  linarith only [hlap, hgap, hyoung]
+
 theorem finite_lap_uniform
     (q : SmoothRiemannianMetric I M) {alpha : Type*}
     (h : alpha → SmoothRiemannianMetric I M) (A : Set alpha)
@@ -696,7 +710,8 @@ theorem finite_lap_uniform
   obtain ⟨Clo, hClo_nn, hlo⟩ := hsJet_le (I := I) (M := M) q 0 n
   obtain ⟨Chi, hChi_nn, hhi⟩ := hsJet_le (I := I) (M := M) q 0 (n + 1)
   let Pcoef : ℝ := Clap * Clo * Chi
-  refine ⟨((2 : ℝ) / 3) * Cgap + Pcoef ^ 2, by positivity, ?_⟩
+  refine ⟨((2 : ℝ) / 3) * Cgap + Pcoef ^ 2,
+    add_nonneg (mul_nonneg (by norm_num) hCgap_nn) (sq_nonneg Pcoef), ?_⟩
   intro t ht v hv
   let U : SmoothCcTensor q 0 0 :=
     tensorHsSmoothRepr (I := I) (M := M) v hv
@@ -751,14 +766,13 @@ theorem finite_lap_uniform
       _ = Pcoef * Hlo * Hhi := by simp only [Pcoef]; ring
   have hyoung :
       2 * (Clap * (Jlo * Jhi)) ≤ Hhi ^ 2 + Pcoef ^ 2 * Hlo ^ 2 := by
-    have hsquare : 0 ≤ (Hhi - Pcoef * Hlo) ^ 2 := sq_nonneg _
-    nlinarith [hrem]
+    exact finite_lap_uniform_young_bound hrem
   have hmain :
       2 * tensorL2Inner (I := I) (M := M) q 0 0
           (oneMinusConnLapSmoothIter (I := I) q 0 0 n U).toFun L.toFun ≤
         ((5 : ℝ) / 3) * Hhi ^ 2 +
           (((2 : ℝ) / 3) * Cgap + Pcoef ^ 2) * Hlo ^ 2 := by
-    nlinarith [hlapU, hgapU, hyoung]
+    exact finite_lap_uniform_energy_bound hlapU hgapU hyoung
   let hc := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
   have hrepr (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
       (I := I) (M := M) q 0 0) :

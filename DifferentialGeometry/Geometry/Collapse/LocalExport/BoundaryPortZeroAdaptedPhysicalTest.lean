@@ -153,6 +153,25 @@ theorem zero_double_geodesic_KA5_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3)
   intro mr gr hmr _ h hEnorm
   exact h1
 
+private theorem zero_adapted_phys_rescale_cancel_KA5_BAUGP
+    (R r d : ℝ) (hR : R ≠ 0) : R / r * (R⁻¹ * d) = d / r := by
+  simp only [div_eq_mul_inv]
+  calc
+    R * r⁻¹ * (R⁻¹ * d) = (R * R⁻¹) * (d * r⁻¹) := by ring
+    _ = d * r⁻¹ := by rw [mul_inv_cancel₀ hR, one_mul]
+
+private theorem zero_adapted_phys_unit_scalar_KA5_BAUGP
+    (R lam : ℝ) (hR : R ≠ 0) (hlam : lam ≠ 0) :
+    lam ^ 2 * (R⁻¹ ^ 2 * (lam⁻¹ ^ 2 * (R ^ 2 * 1))) = 1 := by
+  field_simp [hR, hlam] <;> ring
+
+private theorem zero_adapted_phys_secant_cancel_KA5_BAUGP
+    (R lam a b d : ℝ) (hR : R ≠ 0) (hlam : lam ≠ 0) (hd : d ≠ 0) :
+    (lam * (R⁻¹ * a - R⁻¹ * b) - lam * (R⁻¹ * b - R⁻¹ * b)) /
+      (lam * (R⁻¹ * d)) = (a - b) / d := by
+  rw [sub_self, mul_zero, sub_zero]
+  field_simp [hR, hlam, hd] <;> ring
+
 /-- **LC73's test in physical form.** At a point `x` of the closed shell of the zero ball at `k`
 (radius `R`), with the ratio `λ = R/r` (`0 < r`, `Λz ≤ R/r`, `0 < ζ`), along a physical unit
 direction `w₀` whose normalized geodesics reach `y` (`r < d(x, y)`, `ζ d(x, y) < r`):
@@ -191,12 +210,14 @@ theorem zero_adapted_test_phys_KA5_BAUGP
   have hy : (P.zero.zero k hk).radius / r * ((P.zero.zero k hk).radius⁻¹ * dist y x) < ζ⁻¹ := by
     rw [dist_comm]
     have he : (P.zero.zero k hk).radius / r * ((P.zero.zero k hk).radius⁻¹ * dist x y) =
-        dist x y / r := by field_simp
+        dist x y / r :=
+      zero_adapted_phys_rescale_cancel_KA5_BAUGP _ _ _ (ne_of_gt hR)
     rw [he, div_lt_iff₀ hr, inv_mul_eq_div, lt_div_iff₀ hζ]
-    linarith
+    simpa only [mul_comm] using hy2
   have hsep : 1 < (P.zero.zero k hk).radius / r * ((P.zero.zero k hk).radius⁻¹ * dist x y) := by
     have he : (P.zero.zero k hk).radius / r * ((P.zero.zero k hk).radius⁻¹ * dist x y) =
-        dist x y / r := by field_simp
+        dist x y / r :=
+      zero_adapted_phys_rescale_cancel_KA5_BAUGP _ _ _ (ne_of_gt hR)
     rw [he, one_lt_div hr]
     exact hy1
   have hu : (scaleMetric (((P.zero.zero k hk).radius / r) ^ 2) (pow_pos hlam 2)
@@ -204,7 +225,7 @@ theorem zero_adapted_test_phys_KA5_BAUGP
       (((P.zero.zero k hk).radius / r)⁻¹ • ((P.zero.zero k hk).radius • w₀))
       (((P.zero.zero k hk).radius / r)⁻¹ • ((P.zero.zero k hk).radius • w₀)) = 1 := by
     rw [scaleMetric_inner, scaleMetric_inner, gInner_smul_self, gInner_smul_self, hw₀]
-    field_simp
+    exact zero_adapted_phys_unit_scalar_KA5_BAUGP _ _ (ne_of_gt hR) (ne_of_gt hlam)
   have hT := htest x hx1 y hy hsep _ hu
     (zero_double_geodesic_KA5_BAUGP g hmetric hR hlam ((P.zero.zero k hk).radius • w₀)
       (hgeo _ hR) hEnorm)
@@ -218,7 +239,7 @@ theorem zero_adapted_test_phys_KA5_BAUGP
       (by fun_prop) (((P.zero.zero k hk).radius / r)⁻¹ • ((P.zero.zero k hk).radius • w₀))
     rw [hc, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
     simp only [deriv_const_mul_field', deriv_sub_const, deriv_id'', mul_one]
-    field_simp
+    rw [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hlam), one_mul]
   have hT' : |mvfderiv 𝓘(ℝ, E3) (fun x' => (P.zero.zero k hk).radius / r *
       ((P.zero.zero k hk).radial x' - (P.zero.zero k hk).radial x)) x
       (((P.zero.zero k hk).radius / r)⁻¹ • ((P.zero.zero k hk).radius • w₀)) -
@@ -234,8 +255,8 @@ theorem zero_adapted_test_phys_KA5_BAUGP
           (P.zero.zero k hk).radius⁻¹ * dist k x)) /
         ((P.zero.zero k hk).radius / r * ((P.zero.zero k hk).radius⁻¹ * dist x y)) =
       (dist k y - dist k x) / dist x y := by
-    rw [sub_self, mul_zero, sub_zero]
-    field_simp
+    exact zero_adapted_phys_secant_cancel_KA5_BAUGP _ _ _ _ _
+      (ne_of_gt hR) (ne_of_gt hlam) (ne_of_gt hd)
   rw [he] at hT'
   exact hT'
 

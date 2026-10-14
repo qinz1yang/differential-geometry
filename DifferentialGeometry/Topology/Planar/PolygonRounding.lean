@@ -4196,7 +4196,6 @@ theorem PrePolygon.exists_local_corner_replacement_isotopy_of_one_edge_free_tria
       H 0 = Diffeomorph.refl 𝓘(ℝ, Plane) Plane ∞ ∧
       (∀ t, EqOn (H t) id Kᶜ ∧ EqOn (H t).symm id Kᶜ) ∧
       H 1 '' D = E ∧ H 1 '' interior D = interior E ∧ H 1 '' frontier D = frontier E := by
-  dsimp only
   let b := LeanEval.Topology.ClassificationOfSurfaces.Moise.affineBasisOfTriangle
     (M.freeTriangleOrder T k) (M.freeTriangleOrder_affineIndependent T k)
   let S := (M.eraseTriangle T.1).toPlaneComplex.support
@@ -4215,6 +4214,9 @@ theorem PrePolygon.exists_local_corner_replacement_isotopy_of_one_edge_free_tria
     by_cases hx : x < 0
     · rw [ite_eq_left hx, max_eq_right hx.le, sub_zero, zero_div, add_zero]
     · rw [ite_eq_right hx, max_eq_left (le_of_not_gt hx), sub_self, mul_zero, zero_add]
+  have hcorner (s x z w : ℝ) :
+      s * (x - z) + z / w = s * x + (1 / w - s) * z := by ring
+  have hbase (s x z : ℝ) : s * (x - z) = s * x + (0 - s) * z := by ring
   let s₀ := b.coord 2 v₀ / f₀ v₀
   let s₁ := b.coord 2 v₁ / f₁ v₁
   let N := (interior B ∩ {p | 0 < b.coord 2 p}) ∪
@@ -4299,13 +4301,11 @@ theorem PrePolygon.exists_local_corner_replacement_isotopy_of_one_edge_free_tria
     · change x ∈ Q.carrier ↔ (e₀ x) 1 = s₀ * (e₀ x) 0 +
         (1 / f₀ (b 2) - s₀) * max ((e₀ x) 0) 0
       rw [hQ, (hgraph₀ x hx.1).2.2.2.2.2, ← hmax', (he₀ x).1, (he₀ x).2]
-      dsimp only [s₀, b]
-      ring_nf
+      rw [hcorner]
     · change x ∈ Q.carrier ↔ (e₁ x) 1 = s₁ * (e₁ x) 0 +
         (1 / f₁ (b 2) - s₁) * max ((e₁ x) 0) 0
       rw [hQ, (hgraph₁ x hx.1).2.2.2.2.2, ← hmax', (he₁ x).1, (he₁ x).2]
-      dsimp only [s₁, b]
-      ring_nf
+      rw [hcorner]
     · change x ∈ Q.carrier ↔ (e₂ x) 1 = 0 * (e₂ x) 0 +
         (1 - 0) * max ((e₂ x) 0) 0
       simp only [zero_mul, sub_zero, one_mul, zero_add]
@@ -4328,13 +4328,11 @@ theorem PrePolygon.exists_local_corner_replacement_isotopy_of_one_edge_free_tria
     · change x ∈ P.carrier ↔ (e₀ x) 1 = s₀ * (e₀ x) 0 +
         (0 - s₀) * max ((e₀ x) 0) 0
       rw [← hfrontier, (hgraph₀ x hx.1).2.2.1, ← hmax, (he₀ x).1, (he₀ x).2]
-      dsimp only [s₀, b]
-      ring_nf
+      rw [hbase]
     · change x ∈ P.carrier ↔ (e₁ x) 1 = s₁ * (e₁ x) 0 +
         (0 - s₁) * max ((e₁ x) 0) 0
       rw [← hfrontier, (hgraph₁ x hx.1).2.2.1, ← hmax, (he₁ x).1, (he₁ x).2]
-      dsimp only [s₁, b]
-      ring_nf
+      rw [hbase]
   have hgraph' (i : Fin 2) (x : Plane) (hx : x ∈ O' i) : x ∈ P.carrier ↔
       (f' i x) 1 = u' i * (f' i x) 0 + (0 - u' i) * max ((f' i x) 0) 0 :=
     hgraph_full' i x hx.2
@@ -4468,15 +4466,11 @@ theorem PrePolygon.exists_local_corner_replacement_isotopy_of_one_edge_free_tria
     · change x ∈ S ↔ 0 ≤ 1 * ((e₀ x) 1 - s₀ * (e₀ x) 0 -
         (1 / f₀ (b 2) - s₀) * max ((e₀ x) 0) 0)
       rw [(hgraph₀ x hx.2.1).2.2.2.1, ← hmax', (he₀ x).1, (he₀ x).2]
-      dsimp only [s₀, b]
-      simp only [div_eq_mul_inv, one_mul]
-      constructor <;> intro h <;> nlinarith only [h]
+      rw [one_mul, sub_sub, ← hcorner, sub_nonneg]
     · change x ∈ S ↔ 0 ≤ 1 * ((e₁ x) 1 - s₁ * (e₁ x) 0 -
         (1 / f₁ (b 2) - s₁) * max ((e₁ x) 0) 0)
       rw [(hgraph₁ x hx.2.1).2.2.2.1, ← hmax', (he₁ x).1, (he₁ x).2]
-      dsimp only [s₁, b]
-      simp only [div_eq_mul_inv, one_mul]
-      constructor <;> intro h <;> nlinarith only [h]
+      rw [one_mul, sub_sub, ← hcorner, sub_nonneg]
     · change x ∈ S ↔ 0 ≤ -1 * ((e₂ x) 1 - 0 * (e₂ x) 0 -
         (1 - 0) * max ((e₂ x) 0) 0)
       simp only [neg_one_mul, zero_mul, sub_zero, one_mul, hraw₂, max_neg_neg, neg_neg, neg_nonneg]
@@ -4492,16 +4486,12 @@ theorem PrePolygon.exists_local_corner_replacement_isotopy_of_one_edge_free_tria
         (1 / f₀ (b 2) - s₀) * Real.smoothMax ε ((e₀ x) 0) 0)
       rw [(hDsides x hxW).1, congrArg Prod.fst (heW₀ ⟨hxW, hx.2⟩), neg_neg,
         hmul (div_pos hfc₀ hfb), (he₀ x).1, (he₀ x).2]
-      dsimp only [s₀, b]
-      simp only [div_eq_mul_inv, one_mul]
-      constructor <;> intro h <;> nlinarith only [h]
+      rw [one_mul, sub_sub, ← hcorner, sub_nonpos, sub_nonneg]
     · change x ∈ D ↔ 0 ≤ 1 * ((e₁ x) 1 - s₁ * (e₁ x) 0 -
         (1 / f₁ (b 2) - s₁) * Real.smoothMax ε ((e₁ x) 0) 0)
       rw [(hDsides x hxW).1, congrArg Prod.fst (heW₁ ⟨hxW, hx.2⟩), neg_neg,
         hmul (div_pos hfc₁ hfa), (he₁ x).1, (he₁ x).2]
-      dsimp only [s₁, b]
-      simp only [div_eq_mul_inv, one_mul]
-      constructor <;> intro h <;> nlinarith only [h]
+      rw [one_mul, sub_sub, ← hcorner, sub_nonpos, sub_nonneg]
     · change x ∈ D ↔ 0 ≤ -1 * ((e₂ x) 1 - 0 * (e₂ x) 0 -
         (1 - 0) * Real.smoothMax σ ((e₂ x) 0) 0)
       simp only [neg_one_mul, zero_mul, sub_zero, one_mul, hsmooth₂, neg_neg]
@@ -4525,15 +4515,11 @@ theorem PrePolygon.exists_local_corner_replacement_isotopy_of_one_edge_free_tria
     · change x ∈ B ↔ 0 ≤ 1 * ((e₀ x) 1 - s₀ * (e₀ x) 0 -
         (0 - s₀) * max ((e₀ x) 0) 0)
       rw [(hgraph₀ x hx.2.1).1, ← hmax, (he₀ x).1, (he₀ x).2]
-      dsimp only [s₀, b]
-      simp only [div_eq_mul_inv]
-      constructor <;> intro h <;> nlinarith only [h]
+      rw [one_mul, sub_sub, ← hbase, sub_nonneg]
     · change x ∈ B ↔ 0 ≤ 1 * ((e₁ x) 1 - s₁ * (e₁ x) 0 -
         (0 - s₁) * max ((e₁ x) 0) 0)
       rw [(hgraph₁ x hx.2.1).1, ← hmax, (he₁ x).1, (he₁ x).2]
-      dsimp only [s₁, b]
-      simp only [div_eq_mul_inv]
-      constructor <;> intro h <;> nlinarith only [h]
+      rw [one_mul, sub_sub, ← hbase, sub_nonneg]
   have hEsm (i : Fin 2) (x : Plane) (hx : x ∈ O' i) : x ∈ E ↔
       0 ≤ 1 * ((f' i x) 1 - u' i * (f' i x) 0 -
         (0 - u' i) * Real.smoothMax ε ((f' i x) 0) 0) := by
@@ -4543,16 +4529,12 @@ theorem PrePolygon.exists_local_corner_replacement_isotopy_of_one_edge_free_tria
         (0 - s₀) * Real.smoothMax ε ((e₀ x) 0) 0)
       rw [(hEsides x hxW).1, congrArg Prod.snd (heW₀ ⟨hxW, hx.2⟩),
         (he₀ x).1, (he₀ x).2]
-      dsimp only [s₀, b]
-      simp only [div_eq_mul_inv]
-      constructor <;> intro h <;> nlinarith only [h]
+      rw [one_mul, sub_sub, ← hbase, neg_neg, sub_nonpos, sub_nonneg]
     · change x ∈ E ↔ 0 ≤ 1 * ((e₁ x) 1 - s₁ * (e₁ x) 0 -
         (0 - s₁) * Real.smoothMax ε ((e₁ x) 0) 0)
       rw [(hEsides x hxW).1, congrArg Prod.snd (heW₁ ⟨hxW, hx.2⟩),
         (he₁ x).1, (he₁ x).2]
-      dsimp only [s₁, b]
-      simp only [div_eq_mul_inv]
-      constructor <;> intro h <;> nlinarith only [h]
+      rw [one_mul, sub_sub, ← hbase, neg_neg, sub_nonpos, sub_nonneg]
   have hEoutside (x : Plane) (hx : x ∉ ⋃ i, O' i) : x ∈ E ↔ x ∈ B := by
     by_cases hxW : x ∈ W
     · rcases hcover hxW with (hx₀ | hx₁) | hx₂

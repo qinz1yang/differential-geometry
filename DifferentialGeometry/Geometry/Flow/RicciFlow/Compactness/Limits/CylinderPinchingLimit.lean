@@ -47,9 +47,15 @@ private theorem curvatureOperator_nonnegative_of_neck_metric_limits
     ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
       metricAlgebraicCurvatureTensorAt (G t) x ∈
         algebraicCurvatureOperatorNonnegativeCone (I := NeckCylinderModel) := by
+  let _ : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
+  let _ : IsManifold NeckCylinderModel 1 NeckCylinder := inferInstance
+  let _ : IsManifold NeckCylinderModel 2 NeckCylinder := inferInstance
   intro t ht x
   obtain ⟨n, hxn⟩ := hcover x
   let U := neckBuffer (δ n)
+  let _ : IsManifold NeckCylinderModel ∞ U := inferInstance
+  let _ : IsManifold NeckCylinderModel 1 U := inferInstance
+  let _ : IsManifold NeckCylinderModel 2 U := inferInstance
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel U.isOpen)
   let j : ℕ → ℕ := fun i => rho i - N n
@@ -91,6 +97,9 @@ private theorem ricci_nonnegative_and_complete_of_terminal_roundCylinder
     (∀ t ∈ Icc a b, ∀ x : NeckCylinder, ∀ v : TangentSpace NeckCylinderModel x,
       0 ≤ ricciTensor (G t) x v v) ∧
     (∀ t ∈ Icc a b, RiemannianMetricComplete (G t)) := by
+  let _ : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
+  let _ : IsManifold NeckCylinderModel 1 NeckCylinder := inferInstance
+  let _ : IsManifold NeckCylinderModel 2 NeckCylinder := inferInstance
   have hcompleteR : RiemannianMetricComplete roundCylinderMetric := by
     rw [roundCylinderMetric_eq_geometry]
     simpa only [PDE.RicciFlow.shrinkingCylinderMetric_zero] using
@@ -198,9 +207,15 @@ theorem normSq_rm_le_of_neck_metric_limits
       normSq0S ((S n i).base.metric t) x 4 (metricRm04At ((S n i).base.metric t) x) ≤ C) :
     ∀ t ∈ Icc a b, ∀ x : NeckCylinder,
       normSq0S (G t) x 4 (metricRm04At (G t) x) ≤ 100 ^ 2 * (9 * Real.sqrt C) ^ 2 := by
+  let _ : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
+  let _ : IsManifold NeckCylinderModel 1 NeckCylinder := inferInstance
+  let _ : IsManifold NeckCylinderModel 2 NeckCylinder := inferInstance
   intro t ht x
   obtain ⟨n, hxn⟩ := hcover x
   let U := neckBuffer (δ n)
+  let _ : IsManifold NeckCylinderModel ∞ U := inferInstance
+  let _ : IsManifold NeckCylinderModel 1 U := inferInstance
+  let _ : IsManifold NeckCylinderModel 2 U := inferInstance
   let _ : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen NeckCylinderModel U.isOpen)
   let y : U := ⟨x, hxn⟩
@@ -277,15 +292,17 @@ theorem exists_global_complete_nonnegative_neck_limit_of_curvature_bound
               ((G t).restrictOpen (neckBuffer (δ n)))
               (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
   obtain ⟨rho, hrho, G, hGb, hGsol, hnonneg, hRic, hcomplete, hconv⟩ :=
-    exists_global_complete_nonnegative_neck_limit hδ hδlim S hS hab hslab hreg
-      hterminal hcurv N hcompat hPhi Q hQpos hQ hpinching
+    exists_global_complete_nonnegative_neck_limit (δ := δ) (D := D) (a := a) (b := b)
+      (Phi := Phi) hδ hδlim S hS hab hslab hreg hterminal hcurv N hcompat
+      hPhi Q hQpos hQ hpinching
   have hcover : ∀ x : NeckCylinder, ∃ n, x ∈ (neckBuffer (δ n) : Set NeckCylinder) := by
     intro x
     apply mem_iUnion.mp
     rw [iUnion_neckBuffer_eq_univ_of_tendsto_zero hδ hδlim]
     exact mem_univ x
-  refine ⟨rho, hrho, G, hGb, hGsol, hnonneg, hRic, hcomplete, ?_, hconv⟩
-  exact normSq_rm_le_of_neck_metric_limits hcover S N rho hrho G hconv hnonneg hbound
+  exact ⟨rho, hrho, G, hGb, hGsol, hnonneg, hRic, hcomplete,
+    normSq_rm_le_of_neck_metric_limits (δ := δ) (D := D) (a := a) (b := b) (C := C)
+      hcover S N rho hrho G hconv hnonneg hbound, hconv⟩
 
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -212,19 +212,43 @@ def DrvResE_DT_HSX {P : OrientedThreeStage.{u}} {g : P.Metric} (F : GC.Interface
                     ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale_P6M (c n) (hc n)).static b).neck.scale
 
-/-- **`DrvResE_DT_HSX → DrvResE_DT`（`_HSX`，PROVED）**：见文件头。 -/
-theorem drvResE_DT_of_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
-    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    {T₀ Qt : ℕ → ℝ} (h : DrvResE_DT_HSX F q records ε C1 C2 Ctime T₀ Qt) :
-    DrvResE_DT F q records ε C1 C2 Ctime T₀ Qt := by
-  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
-    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, hrest⟩ :=
-    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
-      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
+private theorem drvSlots_of_J10ResE_HSX
+    (K : ℕ → RetainedCoreHistory.{u})
+    (σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon)
+    (y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier) (R : ℕ → ℝ)
+    (hJ : J10ResE_HSX K σ y R)
+    (hRdef : ∀ n, R n = metricScalarAt
+      ((K n).toHistory.stageMetric ((K n).toHistory.activeStage (σ n)) (σ n)) (y n))
+    (hRpos : ∀ n, 0 < R n) (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
+    (hev : ∀ n, ∃ j : Fin (K n).toHistory.eventCount,
+      (K n).toHistory.time j.castSucc < (σ n : ℝ) ∧
+      (σ n : ℝ) < (K n).toHistory.time j.succ) :
+    let Kh : ℕ → ObservedHistory.{u} := fun n => (K n).toHistory
+    ∃ (Cst : ℝ≥0),
+    (∀ A T Q : ℝ, 0 < A → 0 < T → 2 ≤ Q → 4 * (Cst : ℝ) * Q * T ≤ 1 →
+      ∃ K : ℝ, 0 ≤ K ∧ ∀ᶠ n in atTop,
+        (∀ z ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
+            (A / Real.sqrt (R n)),
+          metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) z ≤ Q * R n) →
+        (Kh n).isTracedRegion (σ n) (y n) (A / Real.sqrt (R n)) (T / R n) (K * R n)) ∧
+    (∀ σs : ℕ → ℕ, StrictMono σs → ∀ Tstar M : ℝ, 0 < Tstar → 0 ≤ M →
+      (∀ T : ℝ, 0 < T → T < Tstar → DepthExtendable Kh σ y R σs T) →
+      (∀ T' : ℝ, 0 < T' → T' < Tstar → ∀ A : ℝ, 0 < A → ∀ᶠ i in atTop,
+      ∀ x ∈ riemannianBallOf ((Kh (σs i)).stageMetric
+          ((Kh (σs i)).activeStage (σ (σs i))) (σ (σs i))) (y (σs i))
+          (A / Real.sqrt (R (σs i))),
+      ∀ (w : Icc (0 : ℝ) (Kh (σs i)).horizon),
+        (w : ℝ) = σ (σs i) - T' / R (σs i) →
+      ∀ (hwt : w ≤ σ (σs i))
+        (Bt : BackwardPointTrace (Kh (σs i)) ((Kh (σs i)).activeStage w)
+          ((Kh (σs i)).activeStage (σ (σs i)))
+          ((Kh (σs i)).activeStage_mono hwt) x),
+        metricScalarAt ((Kh (σs i)).stageMetric ((Kh (σs i)).activeStage w) w)
+          (Bt.point ((Kh (σs i)).activeStage w) le_rfl
+            ((Kh (σs i)).activeStage_mono hwt)) ≤
+          M * R (σs i)) →
+      DepthExtendable Kh σ y R σs (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1)))) := by
+  intro Kh
   choose j hjt htj using hev
   have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
     activeStage_eq_of_mem_slab_HSX (K n) (j n) (σ n) (hjt n).le (htj n)
@@ -283,6 +307,23 @@ theorem drvResE_DT_of_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
     K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
+  exact ⟨Cst, hsurv, hext⟩
+
+/-- **`DrvResE_DT_HSX → DrvResE_DT`（`_HSX`，PROVED）**：见文件头。 -/
+theorem drvResE_DT_of_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
+    {F : GC.Interface.RawSurgery P g} {q : CutoffParameters}
+    {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+    {T₀ Qt : ℕ → ℝ} (h : DrvResE_DT_HSX F q records ε C1 C2 Ctime T₀ Qt) :
+    DrvResE_DT F q records ε C1 C2 Ctime T₀ Qt := by
+  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
+    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+    hball hdistσ hev hlt
+  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, hrest⟩ :=
+    h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+      seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+      hball hdistσ hev hlt
+  obtain ⟨Cst, hsurv, hext⟩ :=
+    drvSlots_of_J10ResE_HSX K σ y R hJ hRdef hRpos hRr hev
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, hrest⟩
 
 /-- **hDrvJ 桥孪生 DT 线（`_HSX`）**：`hDrvJ_of_drvRes_DT` 陈述逐字，`hres : DrvResE_DT_HSX`。 -/
@@ -377,8 +418,11 @@ theorem hDrvJ_of_drvRes_DT_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, (n : ℝ) + 1 ≤ (qK n).modelRadius) ∧
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
-            ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DT hε hεX hεN hεle hC2 hanti hder hfresh records hfine (drvResE_DT_of_HSX hres)
+            ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T := by
+  have hresDT := @drvResE_DT_of_HSX.{u} P g F q records ε C1 C2 Ctime T₀ Qt hres
+  have hDrvJ := @hDrvJ_of_drvRes_DT.{u} P g F q ε C1 C2 Ctime T₀ Qt
+    hε hεX hεN hεle hC2 hanti hder hfresh records hfine hresDT
+  exact hDrvJ
 
 /-- **hDext 桥孪生 DT 线（`_HSX`）**：`hDext_of_drvRes_DT` 陈述逐字，`hres : DrvResE_DT_HSX`。 -/
 theorem hDext_of_drvRes_DT_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}

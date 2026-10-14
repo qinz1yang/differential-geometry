@@ -514,8 +514,12 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
       rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M)]
     refine le_of_sq_le_sq ?_
       (add_nonneg (norm_nonneg HT) (norm_nonneg D3T))
-    rw [hsq]
-    nlinarith [mul_nonneg (norm_nonneg HT) (norm_nonneg D3T)]
+    rw [hsq, add_sq]
+    exact add_le_add
+      (le_add_of_nonneg_right
+        (mul_nonneg
+          (mul_nonneg (show (0 : ℝ) ≤ 2 by norm_num) (norm_nonneg HT))
+          (norm_nonneg D3T))) (le_refl (‖D3T‖ ^ 2))
   have hHTtail : ‖HT‖ + ‖D3T‖ ≤
       ∑ j ∈ Finset.range 4,
         ‖iteratedCovGrad (I := I) g 0 2 j T‖ := by
@@ -525,8 +529,11 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
           iteratedCovGrad (I := I) g 0 2 3 T by rfl]
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
       iteratedCovGrad_zero, Nat.reduceAdd]
-    nlinarith [norm_nonneg T,
-      norm_nonneg (iteratedCovGrad (I := I) g 0 2 1 T)]
+    exact add_le_add
+      (le_add_of_nonneg_left
+        (add_nonneg (norm_nonneg T)
+          (norm_nonneg (iteratedCovGrad (I := I) g 0 2 1 T))))
+      (le_refl ‖iteratedCovGrad (I := I) g 0 2 3 T‖)
   have hHTH1 :
       ‖(⟨HT⟩ : SmoothCcTensorH1 g 0 4)‖ ≤ C3 * y :=
     hHTH1root.trans (hHTtail.trans hsum3)

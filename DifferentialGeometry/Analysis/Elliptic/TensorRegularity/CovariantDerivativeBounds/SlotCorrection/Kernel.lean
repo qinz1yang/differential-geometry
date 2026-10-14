@@ -214,32 +214,10 @@ private lemma slotInputConjCLM_compCLM_compCLM_chartJ
           (tangentLinearMapToModel (I := I)
             (ContinuousLinearMap.id ℝ (TangentSpace I b)) x)
       rfl
-  refine ContinuousMultilinearMap.ext ?_
-  intro v
-  have h_lhs_eq :
-      (((α'.compContinuousLinearMap
-            (slotInputConjCLM (I := I) g r α B k b)).compContinuousLinearMap
-          (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)) v : ℝ) =
-      α' (fun i : Fin r =>
-        (slotInputConjCLM (I := I) g r α B k b i)
-          (chartTrivializationLinearMap (I := I) (M := M) α b (v i))) := by
-    rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
-      ContinuousMultilinearMap.compContinuousLinearMap_apply]
-  rw [h_lhs_eq]
-  have hfam_at_v : (fun i : Fin r =>
-      (slotInputConjCLM (I := I) g r α B k b i)
-        (chartTrivializationLinearMap (I := I) (M := M) α b (v i))) =
-      (fun i : Fin r => (chartTrivializationLinearMap (I := I) (M := M) α b)
-        (tangentLinearMapToModel (I := I)
-          (tangentSlotCLM (I := I) r k
-            (chartLeviCivitaParallelCLM (I := I) g α b B) i) (v i))) := by
-    funext i
-    have hi := congrFun hfamily i
-    have h_at_v := congrArg (fun (T : E →L[ℝ] E) => T (v i)) hi
-    simp only [ContinuousLinearMap.comp_apply] at h_at_v
-    exact h_at_v
-  rw [hfam_at_v]
-  exact (ContinuousMultilinearMap.compContinuousLinearMap_apply _ _ _).symm
+  change α'.compContinuousLinearMap
+      (fun i : Fin r => (slotInputConjCLM (I := I) g r α B k b i).comp
+        (chartTrivializationLinearMap (I := I) (M := M) α b)) = _
+  rw [hfamily]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -273,6 +251,35 @@ private lemma slotOutputConjCLM_compose_chartJinv
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
+private lemma tensorSlotSubstCLM_ofModel_comp
+    (r : ℕ) (b : M) (F : Fin r → E →L[ℝ] E)
+    (A : Fin r → TangentSpace I b →L[ℝ] TangentSpace I b)
+    (α' : Tensor0SModel r ℝ E) :
+    tensorSlotSubstCLM (I := I) r b A
+        (Tensor0SSpace.ofModel (α'.compContinuousLinearMap F)) =
+      Tensor0SSpace.ofModel
+        (α'.compContinuousLinearMap
+          (fun i : Fin r => (F i).comp (tangentLinearMapToModel (I := I) (A i)))) := by
+  apply Tensor0SSpace.toModel_injective
+  refine ContinuousMultilinearMap.ext ?_
+  intro v
+  change Tensor0SSpace.toModel
+      (tensorSlotSubstCLM (I := I) r b A
+        (Tensor0SSpace.ofModel (α'.compContinuousLinearMap F))) v =
+    Tensor0SSpace.toModel
+      (Tensor0SSpace.ofModel
+        (α'.compContinuousLinearMap
+          (fun i : Fin r => (F i).comp (tangentLinearMapToModel (I := I) (A i))))) v
+  rw [Tensor0SSpace.toModel_ofModel, Tensor0SSpace.toModel_apply_model_vector]
+  change Tensor0SSpace.eval
+      (tensorSlotSubstCLM (I := I) r b A
+        (Tensor0SSpace.ofModel (α'.compContinuousLinearMap F)))
+      (fun i : Fin r => (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm (v i)) = _
+  rw [tensorSlotSubstCLM_apply]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
 theorem chartTensorRSInputSlotCorrection_chart_kernel_factorization
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T : Π b' : M, TensorRSSpace r s I b')
@@ -286,142 +293,34 @@ theorem chartTensorRSInputSlotCorrection_chart_kernel_factorization
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
         (T b)) := by
   classical
+  rw [triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
+      r s α hb (chartTensorRSInputSlotCorrection (I := I) r s g α T B b k),
+    inputSlotChartKernel_apply,
+    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
+      r s α hb (T b)]
   refine ContinuousLinearMap.ext ?_
   intro α'
+  rw [ContinuousLinearMap.comp_apply]
+  unfold inputSlotPrecompCLM
+  rw [ContinuousMultilinearMap.compContinuousLinearMapL_apply,
+    chartRSTwistInv_apply, chartRSTwistInv_apply,
+    slotInputConjCLM_compCLM_compCLM_chartJ (I := I) (M := M) g r α B hb k α']
   refine ContinuousMultilinearMap.ext ?_
   intro w
-  have hLHS_bridge :=
-    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
-      r s α hb (chartTensorRSInputSlotCorrection (I := I) r s g α T B b k)
-  have hRHS_bridge :=
-    triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel (I := I) (M := M)
-      r s α hb (T b)
-  have hLHS_eval :
-      ((trivializationAt (TensorRSModel r s ℝ E)
-          (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        (chartTensorRSInputSlotCorrection (I := I) r s g α T B b k)
-        α' w : ℝ) =
-      Tensor0SSpace.eval
-        ((show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
-          (Tensor0SSpace.ofModel
-            (α'.compContinuousLinearMap
-              (fun i : Fin r =>
-                (chartTrivializationLinearMap (I := I) (M := M) α b).comp
-                  (tangentLinearMapToModel (I := I)
-                    (tangentSlotCLM (I := I) r k
-                      (chartLeviCivitaParallelCLM (I := I) g α b B) i))))))
-        (fun j : Fin s =>
-          (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
-            (chartTrivializationLinearMapSymm (I := I) (M := M) α b (w j))) := by
-    rw [hLHS_bridge, chartRSTwistInv_apply]
-    simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-    have h_apply := chartTensorRSInputSlotCorrection_apply (I := I) r s g α T B b k
-      (Tensor0SSpace.ofModel
-        (α'.compContinuousLinearMap
-          (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)))
-      (fun j : Fin s =>
-        (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
-          (chartTrivializationLinearMapSymm (I := I) (M := M) α b (w j)))
-    have hsubst :
-        (tensorSlotSubstCLM (I := I) r b
-            (tangentSlotCLM (I := I) r k
-              (chartLeviCivitaParallelCLM (I := I) g α b B))
-            (Tensor0SSpace.ofModel
-              (α'.compContinuousLinearMap
-                (fun _ : Fin r =>
-                  chartTrivializationLinearMap (I := I) (M := M) α b)))) =
-        Tensor0SSpace.ofModel
-          (α'.compContinuousLinearMap
-            (fun i : Fin r =>
-              (chartTrivializationLinearMap (I := I) (M := M) α b).comp
-                (tangentLinearMapToModel (I := I)
-                  (tangentSlotCLM (I := I) r k
-                    (chartLeviCivitaParallelCLM (I := I) g α b B) i)))) := by
-      apply Tensor0SSpace.toModel_injective
-      refine ContinuousMultilinearMap.ext ?_
-      intro v
-      change Tensor0SSpace.toModel
-          (tensorSlotSubstCLM (I := I) r b
-            (tangentSlotCLM (I := I) r k
-              (chartLeviCivitaParallelCLM (I := I) g α b B))
-            (Tensor0SSpace.ofModel
-              (α'.compContinuousLinearMap
-                (fun _ : Fin r =>
-                  chartTrivializationLinearMap (I := I) (M := M) α b)))) v =
-        Tensor0SSpace.toModel
-          (Tensor0SSpace.ofModel
-            (α'.compContinuousLinearMap
-              (fun i : Fin r =>
-                (chartTrivializationLinearMap (I := I) (M := M) α b).comp
-                  (tangentLinearMapToModel (I := I)
-                    (tangentSlotCLM (I := I) r k
-                      (chartLeviCivitaParallelCLM (I := I) g α b B) i))))) v
-      rw [Tensor0SSpace.toModel_ofModel,
-        Tensor0SSpace.toModel_apply_model_vector]
-      change Tensor0SSpace.eval
-          (tensorSlotSubstCLM (I := I) r b
-            (tangentSlotCLM (I := I) r k
-              (chartLeviCivitaParallelCLM (I := I) g α b B))
-            (Tensor0SSpace.ofModel
-              (α'.compContinuousLinearMap
-                (fun _ : Fin r =>
-                  chartTrivializationLinearMap (I := I) (M := M) α b))))
-          (fun i : Fin r =>
-            (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm (v i)) = _
-      rw [tensorSlotSubstCLM_apply (I := I) r b
-          (tangentSlotCLM (I := I) r k
-            (chartLeviCivitaParallelCLM (I := I) g α b B))
-          (Tensor0SSpace.ofModel
-            (α'.compContinuousLinearMap
-              (fun _ : Fin r =>
-                chartTrivializationLinearMap (I := I) (M := M) α b)))
-          (fun i : Fin r =>
-            (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm (v i))]
-      change α' (fun i : Fin r =>
-          chartTrivializationLinearMap (I := I) (M := M) α b
-            (tangentSpaceModelContinuousLinearEquiv (I := I) b
-              (tangentSlotCLM (I := I) r k
-                (chartLeviCivitaParallelCLM (I := I) g α b B) i
-                ((tangentSpaceModelContinuousLinearEquiv (I := I) b).symm (v i))))) =
-        α' (fun i : Fin r =>
-          chartTrivializationLinearMap (I := I) (M := M) α b
-            (tangentLinearMapToModel (I := I)
-              (tangentSlotCLM (I := I) r k
-                (chartLeviCivitaParallelCLM (I := I) g α b B) i) (v i)))
-      rfl
-    rw [hsubst] at h_apply
-    exact h_apply
-  have hRHS_eval :
-      ((inputSlotChartKernel (I := I) g r s α B k b)
-        ((trivializationAt (TensorRSModel r s ℝ E)
-            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-          (T b)) α' w : ℝ) =
-      (show ContinuousMultilinearMap ℝ
-          (fun _ : Fin s => TangentSpace I b) ℝ from
-        (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
-          (α'.compContinuousLinearMap
-            (fun i : Fin r => (chartTrivializationLinearMap (I := I) (M := M) α b).comp
-              (tangentSlotCLM (I := I) r k
-                (chartLeviCivitaParallelCLM (I := I) g α b B) i))))
-        (fun j : Fin s => chartTrivializationLinearMapSymm (I := I) (M := M) α b (w j)) := by
-    rw [inputSlotChartKernel_apply, ContinuousLinearMap.comp_apply,
-      hRHS_bridge, chartRSTwistInv_apply]
-    simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-    have hkey :=
-      slotInputConjCLM_compCLM_compCLM_chartJ (I := I) (M := M) g r α B hb k α'
-    have h_unfold_precomp :
-        ((inputSlotPrecompCLM (I := I) g r α B k b) α').compContinuousLinearMap
-          (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b) =
-        α'.compContinuousLinearMap
-          (fun i : Fin r => (chartTrivializationLinearMap (I := I) (M := M) α b).comp
-            (tangentSlotCLM (I := I) r k
-              (chartLeviCivitaParallelCLM (I := I) g α b B) i)) := by
-      unfold inputSlotPrecompCLM
-      rw [ContinuousMultilinearMap.compContinuousLinearMapL_apply]
-      exact hkey
-    rw [h_unfold_precomp]
-    rfl
-  exact hLHS_eval.trans hRHS_eval.symm
+  simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply]
+  have hsubst := tensorSlotSubstCLM_ofModel_comp (I := I) (M := M) r b
+    (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)
+    (tangentSlotCLM (I := I) r k
+      (chartLeviCivitaParallelCLM (I := I) g α b B)) α'
+  have h_apply := chartTensorRSInputSlotCorrection_apply (I := I) r s g α T B b k
+    (Tensor0SSpace.ofModel
+      (α'.compContinuousLinearMap
+        (fun _ : Fin r => chartTrivializationLinearMap (I := I) (M := M) α b)))
+    (fun j : Fin s =>
+      (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
+        (chartTrivializationLinearMapSymm (I := I) (M := M) α b (w j)))
+  rw [hsubst] at h_apply
+  exact h_apply
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

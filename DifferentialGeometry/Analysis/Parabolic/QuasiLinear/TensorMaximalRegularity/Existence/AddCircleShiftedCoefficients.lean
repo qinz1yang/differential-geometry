@@ -111,6 +111,14 @@ private theorem shifted_circle_operator_identity
         tensorScaleLaplacian (g := g) (r := 0) (s := 0) (n : ℝ)) v +
       (m (a - q) (Q v) + m a (Q f₀) + b - d (D (J v))) =
       m a (Q (f₀ + v)) + b := by
+  letI : NormedAddCommGroup (TensorHs g 0 0 (n : ℝ)) := inferInstance
+  letI : NormedSpace ℝ (TensorHs g 0 0 (n : ℝ)) := inferInstance
+  letI : NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))) := inferInstance
+  letI : NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))) := inferInstance
+  letI : NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) := inferInstance
+  letI : NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) := inferInstance
+  letI : NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))) := inferInstance
+  letI : NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))) := inferInstance
   intro m q d Q D J
   have hbase :
       ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
@@ -380,6 +388,14 @@ private theorem circle_shifted_time_partial_tame
               tensorScaleLaplacian (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
                 (g := g) (r := 0) (s := 0) (n : ℝ))).compLpL 2 (timeMeasure T) field + gforce ∧
           ‖gforce‖ ≤ R / 4 := by
+  letI : NormedAddCommGroup (TensorHs g 0 0 (n : ℝ)) := inferInstance
+  letI : NormedSpace ℝ (TensorHs g 0 0 (n : ℝ)) := inferInstance
+  letI : NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))) := inferInstance
+  letI : NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))) := inferInstance
+  letI : NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) := inferInstance
+  letI : NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) := inferInstance
+  letI : NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))) := inferInstance
+  letI : NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))) := inferInstance
   let J := circleHsPiInclusion g ι (show (n : ℝ) + 1 ≤ (n : ℝ) + 2 by linarith)
   let N := shiftedRemainder m Q J D c d q alpha reaction R
   let Aconst : ℝ≥0 := ‖m‖₊ * K * ‖Q‖₊
@@ -464,6 +480,14 @@ private theorem circle_shifted_solution_of_continuous_coefficients
               tensorScaleLaplacian (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
                 (g := g) (r := 0) (s := 0) (n : ℝ))).compLpL 2 (timeMeasure T) field + gforce ∧
           ‖gforce‖ ≤ R / 4 := by
+  letI : NormedAddCommGroup (CircleHs g (n : ℝ)) := inferInstance
+  letI : NormedSpace ℝ (CircleHs g (n : ℝ)) := inferInstance
+  letI : NormedAddCommGroup (CircleHsPi g ι (n : ℝ)) := inferInstance
+  letI : NormedSpace ℝ (CircleHsPi g ι (n : ℝ)) := inferInstance
+  letI : NormedAddCommGroup (CircleHsPi g ι ((n : ℝ) + 1)) := inferInstance
+  letI : NormedSpace ℝ (CircleHsPi g ι ((n : ℝ) + 1)) := inferInstance
+  letI : NormedAddCommGroup (CircleHsPi g ι ((n : ℝ) + 2)) := inferInstance
+  letI : NormedSpace ℝ (CircleHsPi g ι ((n : ℝ) + 2)) := inferInstance
   intro J N
   have hz : (0 : CircleHsPi g ι ((n : ℝ) + 2)) ∈ {v | ‖J v‖ ≤ R} := by
     simpa only [Set.mem_ofPred_eq, map_zero, norm_zero] using hR.le
@@ -530,6 +554,14 @@ private theorem circle_shifted_solution_of_coefficient_bounds
               (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) (g := g) (r := 0) (s := 0) (n : ℝ))
                 (field t) + gforce t =
               m (alpha t (J (field t))) (Q (f₀ + field t)) + reaction t (J (field t))) := by
+  letI : NormedAddCommGroup (CircleHs g (n : ℝ)) := inferInstance
+  letI : NormedSpace ℝ (CircleHs g (n : ℝ)) := inferInstance
+  letI : NormedAddCommGroup (CircleHsPi g ι (n : ℝ)) := inferInstance
+  letI : NormedSpace ℝ (CircleHsPi g ι (n : ℝ)) := inferInstance
+  letI : NormedAddCommGroup (CircleHsPi g ι ((n : ℝ) + 1)) := inferInstance
+  letI : NormedSpace ℝ (CircleHsPi g ι ((n : ℝ) + 1)) := inferInstance
+  letI : NormedAddCommGroup (CircleHsPi g ι ((n : ℝ) + 2)) := inferInstance
+  letI : NormedSpace ℝ (CircleHsPi g ι ((n : ℝ) + 2)) := inferInstance
   intro m q d Q D J N hsmallA hsmallC
   have hsel := circle_shifted_solution_of_continuous_coefficients
     g n m Q D (Q f₀) d q alpha reaction hR hτ K L M A₀ B₀
@@ -1020,6 +1052,14 @@ theorem exists_shifted_circle_solution_of_coefficient_bounds
               ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
                 m₀ (alpha t (J (field t)))) (Q (f₀ + field t)) +
                   reaction t (J (field t))) := by
+  letI : NormedAddCommGroup (TensorHs g 0 0 (n : ℝ)) := inferInstance
+  letI : NormedSpace ℝ (TensorHs g 0 0 (n : ℝ)) := inferInstance
+  letI : NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))) := inferInstance
+  letI : NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 (n : ℝ))) := inferInstance
+  letI : NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) := inferInstance
+  letI : NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 1))) := inferInstance
+  letI : NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))) := inferInstance
+  letI : NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2))) := inferInstance
   intro m₀ m q d D Q J hsmallA hsmallC
   have hAlg : Module.finrank ℝ ℝ / 2 + 1 ≤ n := by simpa using hn
   have hm : coordinateMultiplication (ι := ι) m₀ = m :=
@@ -1034,7 +1074,7 @@ theorem exists_shifted_circle_solution_of_coefficient_bounds
     circle_shifted_solution_of_coefficient_bounds (ι := ι) g n hAlg f₀ alpha reaction
       hR hτ K L M A₀ B₀ halip haclose hreaction halpha_zero hreaction_zero
       halpha_cont hreaction_cont hsmallA' hsmallC'
-  simp only [hm] at hsol
+  dsimp only at hsol
   obtain ⟨T, hT, hTτ, u, F, hu, hstate, hforce, hcons, htrace, hpde, hnorm, hpoint⟩ := hsol
   refine ⟨T, hT, hTτ, u, F, hu, hstate, hcons, htrace, hpde, hnorm, ?_, hpoint⟩
   let field := maximalRegularityDuhamelVectorField (I := 𝓘(ℝ, ℝ))

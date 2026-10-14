@@ -58,6 +58,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
+private theorem lowerKyFanSum_congr
+    {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] {A B : W →L[ℝ] W}
+    (hA : A.toLinearMap.IsSymmetric) (hB : B.toLinearMap.IsSymmetric)
+    (k : ℕ) (h : A = B) : hA.lowerKyFanSum k = hB.lowerKyFanSum k := by
+  cases h
+  rfl
+
 private theorem curvature_upperSupport_of_sections
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
@@ -101,8 +109,8 @@ private theorem curvature_upperSupport_of_sections
         ⟨S.base.rm04 s y,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric s) y⟩) t x) := by
   have hAtpos : (A t x).IsPositive := by
-    rw [hA t htJ x]
-    exact traceNormalizedCurvatureEndomorphism_pullback_isPositive_of_mem_nonnegativeCone
+    exact (hA t htJ x).symm ▸
+      traceNormalizedCurvatureEndomorphism_pullback_isPositive_of_mem_nonnegativeCone
       ⟨metricRm04At (S.family.metric t) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩
       hR (ι t x).toContinuousLinearMap
@@ -124,12 +132,13 @@ private theorem curvature_upperSupport_of_sections
         2 * leastCurvatureOperatorEigenvalueAt (S.base.metric s) y
           ⟨S.base.rm04 s y,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric s) y⟩ := by
-    simpa only [← hA s hs y] using
+    refine Eq.trans ?_ (
       traceNormalizedCurvatureEndomorphism_pullback_lowerKyFanSum_one
       ((VectorBundle.finrank_eq ℝ F V y).trans hdim) (S.base.metric s) y
       ⟨S.base.rm04 s y,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric s) y⟩
-      (ι s y) (hm s hs y)
+      (ι s y) (hm s hs y))
+    exact lowerKyFanSum_congr (hAsym s y) _ 1 (hA s hs y)
   refine ⟨{ U with eq_at := U.eq_at.trans (heq t htJ x), upper_nhds := ?_ }⟩
   have hlocal : ∀ᶠ p : ℝ × M in 𝓝 (t, x), p.1 ∈ J :=
     continuousAt_fst.eventually (hJ.mem_nhds htJ)

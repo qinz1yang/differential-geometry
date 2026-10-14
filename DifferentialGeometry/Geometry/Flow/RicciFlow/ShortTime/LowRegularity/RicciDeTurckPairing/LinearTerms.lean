@@ -354,6 +354,31 @@ theorem covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferen
   rw [lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_rsDomDomCongrSection_slotExtend, lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_rsDomDomCongrSection_slotExtend, ← rsDomDomCongrSection_sub, ← slotExtend_sub, covariantJetNormSq_rsDomDomCongrSection]
   exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
 
+private lemma operator_composition_scalar_factor (c v i p : ℝ) :
+    c * (v * p) * (i * p) = (c * v * i) * (p * p) := by
+  ring
+
+private lemma double_slot_extension_scalar_factor (c j f w p : ℝ) :
+    c * j * (f * (f * (w * p))) = (c * j * f ^ 2 * w) * p := by
+  ring
+
+private lemma operator_composition_difference_scalar_factor (c a b d e p u : ℝ) :
+    2 * (c * (a * u) * (b * p) + c * d * (e * (p * u))) =
+      (2 * (c * a * b + c * d * e)) * (p * u) := by
+  ring
+
+private lemma inner_operator_composition_difference_scalar_factor (c d b v i p u : ℝ) :
+    2 * (c * (d * (p * u)) * (b * p) + c * (v * p) * (i * (p * u))) =
+      2 * ((c * d * b) * ((p * p) * u) +
+        (c * v * i) * ((p * p) * u)) := by
+  ring
+
+private lemma scaled_operator_composition_difference_scalar_factor (c t v b k i p u : ℝ) :
+    (2 : ℝ) ^ 2 *
+        (2 * (c * (t * u) * (v * p) + c * b * (2 * (k * (p * u) + i * (p * u))))) =
+      (4 * (2 * (c * t * v + c * b * (2 * (k + i))))) * (p * u) := by
+  ring
+
 theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -449,12 +474,16 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
   let B1 : ℝ → ℝ := fun R => Real.sqrt (8 * Bh R) * Cip * R
   have hCs : ∀ R : ℝ, 0 ≤ R → 0 ≤ Cs R := fun R hR => sq_nonneg _
   have hM5 : ∀ R : ℝ, 0 ≤ R → 0 ≤ M5 R := fun R hR => by
-    have h1 : (0 : ℝ) ≤ 2 * (B0m R + B1m R) ^ 2 := by positivity
-    have h2 : (0 : ℝ) ≤ 2 * (B1m R) ^ 2 := by positivity
+    have h1 : (0 : ℝ) ≤ 2 * (B0m R + B1m R) ^ 2 :=
+      mul_nonneg (by norm_num) (sq_nonneg _)
+    have h2 : (0 : ℝ) ≤ 2 * (B1m R) ^ 2 :=
+      mul_nonneg (by norm_num) (sq_nonneg _)
     simpa only [M5] using add_nonneg h1 h2
   have hM5w : ∀ R : ℝ, 0 ≤ R → 0 ≤ M5w R := fun R hR => by
-    have h1 : (0 : ℝ) ≤ 2 * (W0 R + W1 R) ^ 2 := by positivity
-    have h2 : (0 : ℝ) ≤ 2 * (W1 R) ^ 2 := by positivity
+    have h1 : (0 : ℝ) ≤ 2 * (W0 R + W1 R) ^ 2 :=
+      mul_nonneg (by norm_num) (sq_nonneg _)
+    have h2 : (0 : ℝ) ≤ 2 * (W1 R) ^ 2 :=
+      mul_nonneg (by norm_num) (sq_nonneg _)
     simpa only [M5w] using add_nonneg h1 h2
   have hWb : ∀ R : ℝ, 0 ≤ R → 0 ≤ Wb R := fun R hR =>
     mul_nonneg (mul_nonneg hCw (sq_nonneg _)) (hCs R hR)
@@ -548,9 +577,9 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       convexPerturbation_gFibreOpBound_abs
         (I := I) g T 0 hδT hδZ s x u v
     have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
+      rw [abs_of_nonneg (sub_nonneg.mpr hs.2 : (0 : ℝ) ≤ 1 - s),
         abs_of_nonneg hs.1]
-      ring
+      simp only [sub_mul, one_mul, sub_add_cancel]
     simpa only [hcP, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hδQ : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g Q) δ := by
@@ -559,9 +588,9 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       convexPerturbation_gFibreOpBound_abs
         (I := I) g U 0 hδU hδZ s x u v
     have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith [hs.2] : (0 : ℝ) ≤ 1 - s),
+      rw [abs_of_nonneg (sub_nonneg.mpr hs.2 : (0 : ℝ) ≤ 1 - s),
         abs_of_nonneg hs.1]
-      ring
+      simp only [sub_mul, one_mul, sub_add_cancel]
     simpa only [hcQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
     rw [hcP, covariantJetNormSq_smul]
@@ -705,7 +734,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         (P - Q)‖) ^ 2 ≤ (Cp * N) ^ 2 :=
       pow_le_pow_left₀ (mul_nonneg hCp (norm_nonneg _)) h1 2
     refine h2.trans ?_
-    have he : (Cp * N) ^ 2 = Cp ^ 2 * N ^ 2 := by ring
+    have he : (Cp * N) ^ 2 = Cp ^ 2 * N ^ 2 := mul_pow Cp N 2
     rw [he]
     exact mul_le_mul_of_nonneg_left hNu (sq_nonneg Cp)
   have htrb : ∀ (p : ℕ) (Bp : ℝ) (ρp' : ℝ),
@@ -734,13 +763,13 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
     rw [hmT]
     refine h.trans (le_of_eq ?_)
     rw [hpl2]
-    ring_nf
+    exact mul_pow (Bm R) (1 + a) 2
   have hmbU : covariantJetNormSq (I := I) (M := M) g 2 mcdU ≤ (Bm R) ^ 2 * pl2 := by
     have h := hmcdb gmU Q hQsymm hQtie hδ_le hδ0 hδQ R a hR ha0 hQ2 hQ3i
     rw [hmU]
     refine h.trans (le_of_eq ?_)
     rw [hpl2]
-    ring_nf
+    exact mul_pow (Bm R) (1 + a) 2
   have hmpd : covariantJetNormSq (I := I) (M := M) g 2 (mcdT - mcdU) ≤
       M5 R * (pl2 * u) := by
     have h := hmcdp gmT gmU P Q hPsymm hQsymm hPtie hQtie
@@ -755,7 +784,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
     rw [hcdT, ← metricLoweredConnectionDifference_eq_connectionDifferenceLoweredCc (I := I) (M := M) g gmT]
     refine (hwxib gmT P hPsymm hPtie hδ_le hδ0 hδP hδZ R a hR ha0
       hP2 hP3i).trans ?_
-    have he : (Bs R * a) ^ 2 = (Bs R) ^ 2 * a ^ 2 := by ring
+    have he : (Bs R * a) ^ 2 = (Bs R) ^ 2 * a ^ 2 := mul_pow (Bs R) a 2
     rw [he]
     refine (mul_le_mul_of_nonneg_left hplA2 (sq_nonneg (Bs R))).trans
       (le_of_eq ?_)
@@ -796,8 +825,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
           (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g cdT)
           (mul_nonneg hCw (sq_nonneg _))
       _ = Wb R * pl2 := by
-        simp only [Wb]
-        ring
+        exact (mul_assoc (Cw * Bt1 ^ 2) (Cs R) pl2).symm
   have hWd2 : covariantJetNormSq (I := I) (M := M) g 2 (WT - WU) ≤ Wm R * (pl2 * u) := by
     rw [hWTform, hWUform]
     refine (covariantJetNormSq_operatorFieldComposition_sub_le
@@ -805,9 +833,8 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       Cw (Ct1 ^ 2 * u) (Cs R * pl2) (Bt1 ^ 2)
         (M5w R * (pl2 * u)) hCw
       Tr1T Tr1U cdT cdU happW hTr1d2 hcdT2 hTr1U2 hcdd2).trans ?_
-    simp only [Wm]
-    ring_nf
-    exact le_rfl
+    exact le_of_eq (operator_composition_difference_scalar_factor
+      Cw (Ct1 ^ 2) (Cs R) (Bt1 ^ 2) (M5w R) pl2 u)
   have hIpT2 : covariantJetNormSq (I := I) (M := M) g 2 IpT ≤ Ib R * pl2 := by
     rw [hIpT, ipLowCc_eq_ccOperatorFieldComp]
     refine (happIp (ipLowCoeff (I := I) (M := M) g) _).trans ?_
@@ -830,8 +857,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
           (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
           (mul_nonneg hCipp hJp)
       _ = Ib R * pl2 := by
-        simp only [Ib]
-        ring
+        exact double_slot_extension_scalar_factor Cipp Jp fr (Wb R) pl2
   have hIpd2 : covariantJetNormSq (I := I) (M := M) g 2 (IpT - IpU) ≤
       Im R * (pl2 * u) := by
     rw [hIpT, hIpU, ← ipLowCc_sub, ipLowCc_eq_ccOperatorFieldComp]
@@ -855,8 +881,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
           (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
           (mul_nonneg hCipp hJp)
       _ = Im R * (pl2 * u) := by
-        simp only [Im]
-        ring
+        exact double_slot_extension_scalar_factor Cipp Jp fr (Wm R) (pl2 * u)
   have hVmT2 : covariantJetNormSq (I := I) (M := M) g 2 VmT ≤ Vb R * pl2 := by
     rw [hVmT]
     refine (covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_le (I := I) (M := M) g gmT).trans ?_
@@ -868,8 +893,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         rw [hmT] at h
         exact mul_le_mul_of_nonneg_left h hfr
       _ = Vb R * pl2 := by
-        simp only [Vb]
-        ring
+        exact (mul_assoc fr ((Bm R) ^ 2) pl2).symm
   have hVmU2 : covariantJetNormSq (I := I) (M := M) g 2 VmU ≤ Vb R * pl2 := by
     rw [hVmU]
     refine (covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_le (I := I) (M := M) g gmU).trans ?_
@@ -881,8 +905,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         rw [hmU] at h
         exact mul_le_mul_of_nonneg_left h hfr
       _ = Vb R * pl2 := by
-        simp only [Vb]
-        ring
+        exact (mul_assoc fr ((Bm R) ^ 2) pl2).symm
   have hVmd2 : covariantJetNormSq (I := I) (M := M) g 2 (VmT - VmU) ≤
       Vd R * (pl2 * u) := by
     rw [hVmT, hVmU]
@@ -896,8 +919,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
         rw [hmT, hmU] at h
         exact mul_le_mul_of_nonneg_left h hfr
       _ = Vd R * (pl2 * u) := by
-        simp only [Vd]
-        ring
+        exact (mul_assoc fr (M5 R) (pl2 * u)).symm
   have hInT2 : covariantJetNormSq (I := I) (M := M) g 2 InT ≤ Sin R * (pl2 * pl2) := by
     rw [hInT]
     refine (happIn VmT IpT).trans ?_
@@ -909,8 +931,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
           (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g IpT)
           (mul_nonneg hCin (mul_nonneg (hVb R hR) hpl20))
       _ = Sin R * (pl2 * pl2) := by
-        simp only [Sin]
-        ring
+        exact operator_composition_scalar_factor Cin (Vb R) (Ib R) pl2
   have hInd2 : covariantJetNormSq (I := I) (M := M) g 2 (InT - InU) ≤
       2 * (Kv R * ((pl2 * pl2) * u) + Ki R * ((pl2 * pl2) * u)) := by
     rw [hInT, hInU]
@@ -919,9 +940,8 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       Cin (Vd R * (pl2 * u)) (Ib R * pl2) (Vb R * pl2)
         (Im R * (pl2 * u)) hCin
       VmT VmU IpT IpU happIn hVmd2 hIpT2 hVmU2 hIpd2).trans ?_
-    simp only [Kv, Ki]
-    ring_nf
-    exact le_rfl
+    exact le_of_eq (inner_operator_composition_difference_scalar_factor
+      Cin (Vd R) (Ib R) (Vb R) (Im R) pl2 u)
   have hLvd2 : covariantJetNormSq (I := I) (M := M) g 2 (LvT - LvU) ≤ Ct2 ^ 2 * u := by
     rw [hLvT, hLvU, reindexedCometricDoubleTrace_eq_pureTrace, reindexedCometricDoubleTrace_eq_pureTrace]
     exact htp2'
@@ -956,9 +976,8 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       Bh R * ((pl2 * pl2) * u) := by
     rw [hdel1, covariantJetNormSq_smul]
     refine (mul_le_mul_of_nonneg_left hAppD (sq_nonneg (2 : ℝ))).trans ?_
-    simp only [Bh, K1, K2]
-    ring_nf
-    exact le_rfl
+    exact le_of_eq (scaled_operator_composition_difference_scalar_factor
+      Cout (Ct2 ^ 2) (Sin R) (Bt2 ^ 2) (Kv R) (Ki R) (pl2 * pl2) u)
   refine hwhole.trans ?_
   rw [hpl2, hu]
   simp only [B0, B1]

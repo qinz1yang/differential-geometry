@@ -299,13 +299,6 @@ private theorem drvSlots_K_of_J10_resE_V11
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨Ctime_e, phi_e, hphi_e, D_e, θcap_e, qcan_e, T₀_e, p_e, pF_e, δb_e, records_e, recordsF_e,
-    a₀_e, hHI_e, hcan_e, hδF_e, hqcan_e, hpar_e, hscale_e, hbirthA_e, hθcap_e, hpinch_e,
-    hslab_e, hderG_e, hnot_e, hT₀_e, hRt_e, eps_e, C1'_e, C2'_e, Cg_e, Ctime'_e, Tn_e,
-    aSeed_e, haT_e, hsT_e, has_e, pT_e, seedTrace_e, L_e, hL_e, hgood_e, hwin_e, r_e, hC2_e,
-    hr_e, hsmall_e, hclock_e, a₀X_e, ha₀X_e, hpinX_e, hRa_e, hT₀X_e,
-    hOldX_e, hDmX_e, hfinX_e, -⟩ := hJ j hjt htj yG hyG ys hys
-  clear hJ
   have hscalE := ObservedHistory.scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
@@ -317,9 +310,66 @@ private theorem drvSlots_K_of_J10_resE_V11
       (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
+  refine (hJ j hjt htj yG hyG ys hys).elim fun Ctime_e h =>
+    h.elim fun phi_e h =>
+    h.elim fun hphi_e h =>
+    h.elim fun D_e h =>
+    h.elim fun θcap_e h =>
+    h.elim fun qcan_e h =>
+    h.elim fun T₀_e h =>
+    h.elim fun p_e h =>
+    h.elim fun pF_e h =>
+    h.elim fun δb_e h =>
+    h.elim fun records_e h =>
+    h.elim fun recordsF_e h =>
+    h.elim fun a₀_e h =>
+    h.elim fun hHI_e h =>
+    h.elim fun hcan_e h =>
+    h.elim fun hδF_e h =>
+    h.elim fun hqcan_e h =>
+    h.elim fun hpar_e h =>
+    h.elim fun hscale_e h =>
+    h.elim fun hbirthA_e h =>
+    h.elim fun hθcap_e h =>
+    h.elim fun hpinch_e h =>
+    h.elim fun hslab_e h =>
+    h.elim fun hderG_e h =>
+    h.elim fun hnot_e h =>
+    h.elim fun hT₀_e h =>
+    h.elim fun hRt_e h =>
+    h.elim fun eps_e h =>
+    h.elim fun C1'_e h =>
+    h.elim fun C2'_e h =>
+    h.elim fun Cg_e h =>
+    h.elim fun Ctime'_e h =>
+    h.elim fun Tn_e h =>
+    h.elim fun aSeed_e h =>
+    h.elim fun haT_e h =>
+    h.elim fun hsT_e h =>
+    h.elim fun has_e h =>
+    h.elim fun pT_e h =>
+    h.elim fun seedTrace_e h =>
+    h.elim fun L_e h =>
+    h.elim fun hL_e h =>
+    h.elim fun hgood_e h =>
+    h.elim fun hwin_e h =>
+    h.elim fun r_e h =>
+    h.elim fun hC2_e h =>
+    h.elim fun hr_e h =>
+    h.elim fun hsmall_e h =>
+    h.elim fun hclock_e h =>
+    h.elim fun a₀X_e h =>
+    h.elim fun ha₀X_e h =>
+    h.elim fun hpinX_e h =>
+    h.elim fun hRa_e h =>
+    h.elim fun hT₀X_e h =>
+    h.elim fun hOldX_e h =>
+    h.elim fun hDmX_e h =>
+    h.elim fun hfinX_e _ => ?_
+  clear hJ
   have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep_HSX hr_e
     K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-  obtain ⟨Cst, hsurv, hext⟩ := ObservedHistory.drvSlots_K_of_J10_sepT_HSX
+  exact ObservedHistory.drvSlots_K_of_J10_sepT_HSX
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
     (t := fun n => (σ n : ℝ)) (y := yG)
@@ -343,7 +393,6 @@ private theorem drvSlots_K_of_J10_resE_V11
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
     K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
-  exact ⟨Cst, hsurv, hext⟩
 
 /-- **E3 ⇒ E2（`_V11`，PROVED）**。 -/
 theorem drvResE2_DT_of_E3_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}

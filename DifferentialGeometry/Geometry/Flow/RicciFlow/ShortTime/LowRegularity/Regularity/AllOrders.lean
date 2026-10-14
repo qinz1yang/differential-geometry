@@ -205,7 +205,15 @@ private theorem coord_eq_smoothN
     have hsplit := hiN_incl (I := I) (M := M) g hρ hδ0 hδ_le hreal' FHi FLo
       hA2sq hFComm (smoothCcToTensorHs (I := I) (M := M) g (4 : ℝ) (F t))
     rw [tensorHsInclusion_smoothCcToTensorHs] at hsplit
-    rw [← hcp, hfo, hv, ← hsplit, tensorHsInclusion_coeff_apply]
+    have hsplitCoeff := congrArg
+      (fun v : TensorHs (I := I) (M := M) g 0 2 (1 : ℝ) => v.coeff i) hsplit
+    rw [tensorHsInclusion_coeff_apply] at hsplitCoeff
+    have hvCoeff := congrArg
+      (fun v : TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) =>
+        (liftHiN (I := I) (M := M) g hρ.le hδ0 hδ_le hreal' FHi v).coeff i) hv
+    exact hcp.symm.trans
+      ((congrArg (fun v : TensorHs (I := I) (M := M) g 0 2 (2 : ℝ) => v.coeff i) hfo).trans
+        (hvCoeff.trans hsplitCoeff))
   have heqOn : ∀ i, Set.EqOn (fc i)
       (fun t => (lowerScaleNonlinearityWithFirstOrderOperator (I := I) (M := M) g hρ.le hδ0 hδ_le hreal' FLo
         (smoothCcToTensorHs (I := I) (M := M) g (3 : ℝ) (F t))).coeff i)
@@ -260,21 +268,24 @@ private theorem coord_eq_smoothN
             (((1 : ℕ) : ℝ) + 2) (F t), hS⟩) =
       lowerScaleNonlinearityWithFirstOrderOperator (I := I) (M := M) g hρ.le hδ0 hδ_le hreal' FLo
         (smoothCcToTensorHs (I := I) (M := M) g (3 : ℝ) (F t)) := by
-    rw [← hcongr3]
-    exact deTurckRemainderOnLowerState_affine (I := I) (M := M) hDim g hR hρ hRρ hδ0 hδ_le hδlt
+    exact (deTurckRemainderOnLowerState_affine (I := I) (M := M) hDim g hR hρ hRρ hδ0 hδ_le hδlt
       hreal hreal' hNcont hcoreN hA2cont hA2core FLo hFLo hFLoCore
       ⟨smoothCcToTensorHs (I := I) (M := M) g
-        (((1 : ℕ) : ℝ) + 2) (F t), hS⟩
-  refine (heqOn i ht).trans ?_
-  change (lowerScaleNonlinearityWithFirstOrderOperator (I := I) (M := M) g hρ.le hδ0 hδ_le hreal' FLo
-      (smoothCcToTensorHs (I := I) (M := M) g (3 : ℝ) (F t))).coeff i = _
-  rw [← hAff, tensorHsCongr_coeff,
-    deTurckRemainderOnLowerState_on_smooth (I := I) (M := M) g g hR hδlt hreal hcoreN (F t) hS,
-    deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g g 1
+        (((1 : ℕ) : ℝ) + 2) (F t), hS⟩).trans
+      (congrArg
+        (lowerScaleNonlinearityWithFirstOrderOperator (I := I) (M := M) g hρ.le hδ0 hδ_le hreal' FLo)
+        hcongr3)
+  refine (heqOn i ht).trans
+    ((congrArg (fun v : TensorHs (I := I) (M := M) g 0 2 (1 : ℝ) => v.coeff i) hAff).symm.trans ?_)
+  rw [tensorHsCongr_coeff]
+  refine (congrArg (fun v : TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) => v.coeff i)
+    (deTurckRemainderOnLowerState_on_smooth (I := I) (M := M) g g hR hδlt hreal hcoreN (F t) hS)).trans ?_
+  refine (congrArg (fun v : TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ) => v.coeff i)
+    (deTurckSmoothRemainderTensorHs_eq_of_smoothCcToTensorHs_eq (I := I) (M := M) g g 1
       (ccTensor02Symm (I := I) (M := M) g (F t)) (ccTensor02Symm (I := I) (M := M) g (F t))
       hδlt (hreal _ (symm_h2_of_state (I := I) (M := M) g (F t) hS))
-      hδ_lt (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g (F t) (hδ' t)) rfl,
-    deTurckSmoothN_coeff]
+      hδ_lt (gFibreOpBound_ccTensor02Symm (I := I) (M := M) g (F t) (hδ' t)) rfl)).trans ?_
+  rw [deTurckSmoothN_coeff]
   rfl
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (ccTensor02Symm) in

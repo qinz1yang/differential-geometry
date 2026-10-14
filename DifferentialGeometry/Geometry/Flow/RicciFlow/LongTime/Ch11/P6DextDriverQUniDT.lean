@@ -339,104 +339,141 @@ theorem hDrvJ_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
-    hseed, Phi, hPhi, hpinch, κU, phi, hκU, hphi, a₀K, hHI, hδF, hscaleK, hbirthA, hpinchK0,
-    ⟨hfin, G, hG, hpinchF⟩, hκR, hκRF, hpinchK0', θ₀, hθ₀, hsepρ⟩ :=
+  exact Exists.elim (
     hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
-  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, ?_⟩
-  -- Q 统一（§0.4）：hslabK / hderF 截断于 Tn，由 TDS 先验在原尺度天花板 Tno = c·Tn 处付
-  obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
-    q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
-    (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
-  have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
-    mul_div_cancel_left₀ _ (hc n).ne'
-  have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
-      ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
-    (RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)).symm
-  have hslabK : ∀ n (j₀ : Fin (K n).eventCount),
-      ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime
-        ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
-        (min ((K n).time j₀.succ) (Tn n : ℝ)) := fun n j₀ => by
-    have h := hslab0 n j₀
-    beta_reduce at h
-    rwa [hQe n, hTc n] at h
-  have hderF : ∀ n, (G n).DerivativeBoundBefore Ctime
-      ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
-      (min (K n).horizon (Tn n : ℝ)) := fun n => by
-    have h := hderF0 n (hfin n)
-    beta_reduce at h
-    rw [hQe n, hTc n] at h
-    rw [hG n]
-    exact h
-  choose j hjt htj using hev
-  have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k =>
-    lt_of_lt_of_le (htj k) ((Kh k).time_le_horizon_at _)
-  have hA0 : (0 : ℝ) < A := by linarith only [hA]
-  have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k => by
-    linarith only [hRr k, (Nat.cast_nonneg k : (0 : ℝ) ≤ (k : ℝ))]
-  -- hanchor0 ⇐ RECUP（FRESH 经 rescale adapter）
-  have hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
-      ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
-        KappaSeedWindowFwd_C11PK
-          (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
-          (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory := by
-    intro Aseed hAs
-    obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith only [hAs])
-    exact ⟨κ, hκ, Tf, GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup⟩
-  have hanc := hanchor0_hPN_frame_RU hεle hC2 hanti hder T₀ hsupA hphi hθ₀ records hfine hA ind
-    Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef
-    hRpos hRr hL hgood hwin hwin' hRρ hball hdistσ hpinchK0' j hjt htj (hsepρ j hjt htj)
-  -- hkappaC ⇐ J11STAY（Aseed := A + 3）
-  obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3 + 7) (by linarith only [hA])
-  have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
-  have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
-    hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
-  have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
-    obtain ⟨N, hN⟩ := exists_nat_ge Tf
-    filter_upwards [eventually_ge_atTop N] with k hkN
-    have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
-    exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
-      (by linarith only [hN, h1', hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
-  have hdσ' : ∀ᶠ k in atTop,
-      riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
-          ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
-            ((Kh k).activeStage_mono (hsT k))) (y k) +
-        ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((A + 3 + 3) * 1) :=
-    hdistσ.mono fun k hk => hk.trans (ENNReal.ofReal_le_ofReal (by linarith only))
-  have hkap := ObservedHistory.hkappaC_driver_of_drv_J11S (Cg := 4) (haT := haT) hC2 K hclock h1
-    hsm seedTrace σ y R hsT has L hRpos hRr hL hgood hσH
-    (fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
-    qK T₀K recK hsep hT₀K hcanK hacc hrad hord (by linarith only [hA] : (0 : ℝ) < A + 3)
-    (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
-    hsupK hTf (fun k => by simpa using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
-    (fun k => (hprep0 k).2.2.2)
-    hwin hwin' hdσ'
-  -- 前缀直接付的 driver 输入
-  have hRlim : Tendsto R atTop atTop :=
-    tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
-  have hRr2 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
-    simpa only [one_pow, mul_one] using hRlim
-  have hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - (fun _ : ℕ => (1 : ℝ)) n ^ 2 / 2 ≤ (σ n : ℝ) :=
-    (hwin' 1 one_pos).mono fun n hn => by
-      change (Tn n : ℝ) - 1 ^ 2 / 2 ≤ (σ n : ℝ)
-      linarith only [hn, div_pos one_pos (hRpos n)]
-  have htime : ∀ᶠ n in atTop, 2 * (fun _ : ℕ => (1 : ℝ)) n ^ 2 < (Tn n : ℝ) :=
-    Filter.Eventually.of_forall fun n => (hprep0 n).2.1
-  have hRa : ∀ n, 1 ≤ R n * aSeed n := fun n =>
-    one_le_mul_of_one_le_of_one_le (hR1 n) (h1 n)
-  exact ObservedHistory.forall_subseq_depthExtendable_of_guarded2T_DT
-    (G := G)
-    (Q := fun n => ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹)
-    (a₀ := a₀K) (Aκ := A + 3) (pF := q) (rX := 1)
-    F ind c hc K rfl Kh σ y R hRr hsurv hanc hext hr₀ hw hseed hκ (fun _ => 1 / 200) hradii hkap
-    hPhi hpinch hε hεX hεN Tn aSeed haT hsT has pT seedTrace L hL hgood hwin rfl (fun _ => 1)
-    hhalf htime (Filter.Eventually.of_forall hsm) (Filter.Eventually.of_forall hclock) hRr2
-    records qK T₀K recK hsep hT₀K hεle hκU hphi hfin hG hHI hcanK hδF hacc hrad hord
-    hscaleK hbirthA hpinchK0 hslabK hpinchF hderF (fun _ => 1 / 200) hradii hC2 hroom hdistσ hκR
-    hκRF one_pos hsm hclock hRa (fun _ => 0) (ObservedHistory.hT₀X_zero_A6K aSeed)
-    (ObservedHistory.hOldX_kernel_A6K K _)
+      hball hdistσ hev hlt) fun qK hq =>
+    Exists.elim hq fun T₀K ht =>
+      Exists.elim ht fun recK hrecords => by
+        have hsep := hrecords.1
+        have hT₀K := hrecords.2.1
+        have hcanK := hrecords.2.2.1
+        have hacc := hrecords.2.2.2.1
+        have hrad := hrecords.2.2.2.2.1
+        have hord := hrecords.2.2.2.2.2.1
+        exact Exists.elim hrecords.2.2.2.2.2.2 fun Cst hdepth => by
+          have hsurv := hdepth.1
+          have hext := hdepth.2.1
+          exact Exists.elim hdepth.2.2 fun r₀ hv =>
+            Exists.elim hv fun w hvolume => by
+              have hr₀ := hvolume.1
+              have hw := hvolume.2.1
+              have hseed := hvolume.2.2.1
+              exact Exists.elim hvolume.2.2.2 fun Phi hpinching => by
+                have hPhi := hpinching.1
+                have hpinch := hpinching.2.1
+                exact Exists.elim hpinching.2.2 fun κU hu =>
+                  Exists.elim hu fun phi huniform => by
+                    have hκU := huniform.1
+                    have hphi := huniform.2.1
+                    exact Exists.elim huniform.2.2 fun a₀K hgeometry => by
+                      have hHI := hgeometry.1
+                      have hδF := hgeometry.2.1
+                      have hscaleK := hgeometry.2.2.1
+                      have hbirthA := hgeometry.2.2.2.1
+                      have hpinchK0 := hgeometry.2.2.2.2.1
+                      exact Exists.elim hgeometry.2.2.2.2.2.1 fun hfin hf =>
+                        Exists.elim hf fun G hfinal => by
+                          have hG := hfinal.1
+                          have hpinchF := hfinal.2
+                          have hκR := hgeometry.2.2.2.2.2.2.1
+                          have hκRF := hgeometry.2.2.2.2.2.2.2.1
+                          have hpinchK0' := hgeometry.2.2.2.2.2.2.2.2.1
+                          exact Exists.elim hgeometry.2.2.2.2.2.2.2.2.2 fun θ₀ hseparation => by
+                            have hθ₀ := hseparation.1
+                            have hsepρ := hseparation.2
+                            refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, ?_⟩
+                            -- Q 统一（§0.4）：hslabK / hderF 截断于 Tn，由 TDS 先验在原尺度天花板 Tno = c·Tn 处付
+                            obtain ⟨hslab0, hderF0⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
+                              q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
+                              (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
+                            have hTc : ∀ n, c n * (Tn n : ℝ) / c n = (Tn n : ℝ) := fun n =>
+                              mul_div_cancel_left₀ _ (hc n).ne'
+                            have hQe : ∀ n, c n * (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹ =
+                                ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
+                              (RetainedCoreHistory.neckRadius_rescale_inv_sq_P6X (hc n) q (Tn n : ℝ)).symm
+                            have hslabK : ∀ n (j₀ : Fin (K n).eventCount),
+                                ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime
+                                  ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
+                                  (min ((K n).time j₀.succ) (Tn n : ℝ)) := fun n j₀ => by
+                              have h := hslab0 n j₀
+                              beta_reduce at h
+                              rwa [hQe n, hTc n] at h
+                            have hderF : ∀ n, (G n).DerivativeBoundBefore Ctime
+                                ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
+                                (min (K n).horizon (Tn n : ℝ)) := fun n => by
+                              have h := hderF0 n (hfin n)
+                              beta_reduce at h
+                              rw [hQe n, hTc n] at h
+                              rw [hG n]
+                              exact h
+                            choose j hjt htj using hev
+                            have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k =>
+                              lt_of_lt_of_le (htj k) ((Kh k).time_le_horizon_at _)
+                            have hA0 : (0 : ℝ) < A := by linarith only [hA]
+                            have hR1 : ∀ k, (1 : ℝ) ≤ R k := fun k => by
+                              linarith only [hRr k, (Nat.cast_nonneg k : (0 : ℝ) ≤ (k : ℝ))]
+                            -- hanchor0 ⇐ RECUP（FRESH 经 rescale adapter）
+                            have hsupA : ∀ Aseed : ℝ, 1 < Aseed → ∃ κ : ℝ, 0 < κ ∧ ∃ Tf : ℝ,
+                                ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k) (k : ℕ),
+                                  KappaSeedWindowFwd_C11PK
+                                    (fun w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (Aseed + 7) κ
+                                    (Tf / c k) ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)).toHistory := by
+                              intro Aseed hAs
+                              obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (Aseed + 7) (by linarith only [hAs])
+                              exact ⟨κ, hκ, Tf, GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup⟩
+                            have hanc := hanchor0_hPN_frame_RU hεle hC2 hanti hder T₀ hsupA hphi hθ₀ records hfine hA ind
+                              Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate seedTrace σ y R hsT has L hRdef
+                              hRpos hRr hL hgood hwin hwin' hRρ hball hdistσ hpinchK0' j hjt htj (hsepρ j hjt htj)
+                            -- hkappaC ⇐ J11STAY（Aseed := A + 3）
+                            obtain ⟨κ, hκ, Tf, hsup⟩ := hfresh (A + 3 + 7) (by linarith only [hA])
+                            have hsupK := GC.LongTime.Ch11.fresh_rescale_adapter_P6JA hsup ind c hc
+                            have hprep0 := fun k => ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k)
+                              hA0 (Tno k).2.1 (h2r k) (hvolo k) (hR1 k) (hRρ k)
+                            have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
+                              obtain ⟨N, hN⟩ := exists_nat_ge Tf
+                              filter_upwards [eventually_ge_atTop N] with k hkN
+                              have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
+                              exact (ObservedHistory.freshK_prep_J11S hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
+                                (by linarith only [hN, h1', hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
+                            have hdσ' : ∀ᶠ k in atTop,
+                                riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
+                                    ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
+                                      ((Kh k).activeStage_mono (hsT k))) (y k) +
+                                  ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((A + 3 + 3) * 1) :=
+                              hdistσ.mono fun k hk => hk.trans (ENNReal.ofReal_le_ofReal (by linarith only))
+                            have hkap := ObservedHistory.hkappaC_driver_of_drv_J11S (Cg := 4) (haT := haT) hC2 K hclock h1
+                              hsm seedTrace σ y R hsT has L hRpos hRr hL hgood hσH
+                              (fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
+                              qK T₀K recK hsep hT₀K hcanK hacc hrad hord (by linarith only [hA] : (0 : ℝ) < A + 3)
+                              (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
+                              hsupK hTf (fun k => by simpa only [one_pow, mul_one] using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
+                              (fun k => (hprep0 k).2.2.2)
+                              hwin hwin' hdσ'
+                            -- 前缀直接付的 driver 输入
+                            have hRlim : Tendsto R atTop atTop :=
+                              tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
+                            have hRr2 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
+                              simpa only [one_pow, mul_one] using hRlim
+                            have hhalf : ∀ᶠ n in atTop, (Tn n : ℝ) - (fun _ : ℕ => (1 : ℝ)) n ^ 2 / 2 ≤ (σ n : ℝ) :=
+                              (hwin' 1 one_pos).mono fun n hn => by
+                                change (Tn n : ℝ) - 1 ^ 2 / 2 ≤ (σ n : ℝ)
+                                linarith only [hn, div_pos one_pos (hRpos n)]
+                            have htime : ∀ᶠ n in atTop, 2 * (fun _ : ℕ => (1 : ℝ)) n ^ 2 < (Tn n : ℝ) :=
+                              Filter.Eventually.of_forall fun n => (hprep0 n).2.1
+                            have hRa : ∀ n, 1 ≤ R n * aSeed n := fun n =>
+                              one_le_mul_of_one_le_of_one_le (hR1 n) (h1 n)
+                            exact ObservedHistory.forall_subseq_depthExtendable_of_guarded2T_DT
+                              (G := G)
+                              (Q := fun n => ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹)
+                              (a₀ := a₀K) (Aκ := A + 3) (pF := q) (rX := 1)
+                              F ind c hc K rfl Kh σ y R hRr hsurv hanc hext hr₀ hw hseed hκ (fun _ => 1 / 200) hradii hkap
+                              hPhi hpinch hε hεX hεN Tn aSeed haT hsT has pT seedTrace L hL hgood hwin rfl (fun _ => 1)
+                              hhalf htime (Filter.Eventually.of_forall hsm) (Filter.Eventually.of_forall hclock) hRr2
+                              records qK T₀K recK hsep hT₀K hεle hκU hphi hfin hG hHI hcanK hδF hacc hrad hord
+                              hscaleK hbirthA hpinchK0 hslabK hpinchF hderF (fun _ => 1 / 200) hradii hC2 hroom hdistσ hκR
+                              hκRF one_pos hsm hclock hRa (fun _ => 0) (ObservedHistory.hT₀X_zero_A6K aSeed)
+                              (ObservedHistory.hOldX_kernel_A6K K _)
 
 /-- **hDext ⇐ 截断 guarded2 driver（`_DT`）**：`hDext_of_drvRes_DW` 结论逐字（= hDrvJ 末合取）。 -/
 theorem hDext_of_drvRes_DT {P : OrientedThreeStage.{u}} {g : P.Metric}

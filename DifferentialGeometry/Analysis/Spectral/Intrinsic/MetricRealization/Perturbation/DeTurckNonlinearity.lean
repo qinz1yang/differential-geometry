@@ -553,101 +553,89 @@ private theorem smoothCcCovApplyChartRepr_euclid_jointContDiffWithinAt
     exact hfd_eq.clm_apply hvec_q
   have hchartRep_q : ContDiffWithinAt ℝ ∞ (fun q : ℝ × E => chartRep q.1 q.2)
       (S ×ˢ φ.target) (t₀, φ b) := hchartRep_w (φ b) hyb_target
+  let Ker : Fin 2 → E → (Tensor0SBundle.TensorRSModel 0 2 ℝ E →L[ℝ]
+      Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
+    fun l y => outputSlotChartKernel (I := I) g₀ 0 2 α B.toFun l (φ.symm y)
   have h_output : ∀ l : Fin 2, ContDiffWithinAt ℝ ∞
-      (fun q : ℝ × E =>
-        (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-            (fun y' : M => Tensor0SBundle.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
-          (φ.symm q.2)
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0 2
-            g₀ α
-            (fun z : M => (F q.1).toSection z) B.toFun (φ.symm q.2) l))
+      (fun q : ℝ × E => Ker l q.2 (chartRep q.1 q.2))
       (S ×ˢ φ.target) (t₀, φ b) := by
     intro l
-    obtain ⟨Ker, hKer, hK_at⟩ :
-        ∃ Ker : E → (Tensor0SBundle.TensorRSModel 0 2 ℝ E →L[ℝ]
-            Tensor0SBundle.TensorRSModel 0 2 ℝ E),
-          (Ker = fun y : E => DifferentialGeometry.Analysis.Elliptic.outputSlotChartKernel
-            (I := I) g₀ 0 2 α B.toFun l (φ.symm y)) ∧
-          ContDiffAt ℝ ∞ Ker (φ b) :=
-      ⟨_, rfl, outputSlotChartKernel_contDiffAt_chart_pulled (I := I) (M := M) g₀ 0 2 α B l hb_good⟩
-    have hK_q : ContDiffWithinAt ℝ ∞ (fun q : ℝ × E => Ker q.2) (S ×ˢ φ.target) (t₀, φ b) :=
-      (ContDiffAt.comp (t₀, φ b) hK_at contDiffAt_snd).contDiffWithinAt
-    have h_apply : ContDiffWithinAt ℝ ∞
-        (fun q : ℝ × E => Ker q.2 (chartRep q.1 q.2)) (S ×ˢ φ.target) (t₀, φ b) :=
-      hK_q.clm_apply hchartRep_q
-    refine h_apply.congr_of_eventuallyEq ?_ ?_
-    · have hUprod : (Set.univ : Set ℝ) ×ˢ U ∈ nhds (t₀, φ b) :=
-        (isOpen_univ.prod hU_open).mem_nhds ⟨Set.mem_univ _, hx_mem⟩
-      refine Filter.eventually_of_mem (nhdsWithin_le_nhds hUprod) ?_
-      rintro ⟨t, y⟩ hq
-      have hy : y ∈ U := hq.2
-      obtain ⟨x', hx'_good, hx'y⟩ := hy
-      have hx'_source : x' ∈ (chartAt H α).source :=
-        chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx'_good
-      have hx'_extsrc : x' ∈ φ.source := by rw [hφ, extChartAt_source]; exact hx'_source
-      have hx'_inv : φ.symm y = x' := by rw [← hx'y]; exact φ.left_inv hx'_extsrc
-      change _ = Ker y (chartRep t y)
-      rw [hKer, hchartRep]
-      simp only []
-      exact (chartTensorRSOutputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ 0 2 α
-        (fun b' : M => (F t).toSection b') B.toFun
-        (b := φ.symm y) (by rw [hx'_inv]; exact hx'_source) l)
-    · have hgood_inv : φ.symm (φ b) = b := φ.left_inv (by rw [hφ, extChartAt_source]; exact hb_source)
-      change _ = Ker (φ b) (chartRep t₀ (φ b))
-      rw [hKer, hchartRep]
-      simp only []
-      exact (chartTensorRSOutputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ 0 2 α
-        (fun b' : M => (F t₀).toSection b') B.toFun
-        (b := φ.symm (φ b)) (by rw [hgood_inv]; exact hb_source) l)
+    have hK_at : ContDiffAt ℝ ∞ (Ker l) (φ b) :=
+      outputSlotChartKernel_contDiffAt_chart_pulled (I := I) (M := M) g₀ 0 2 α B l hb_good
+    have hK_q : ContDiffWithinAt ℝ ∞ (fun q : ℝ × E => Ker l q.2)
+        (S ×ˢ φ.target) (t₀, φ b) :=
+      (hK_at.comp (t₀, φ b) contDiffAt_snd).contDiffWithinAt
+    exact hK_q.clm_apply hchartRep_q
   have h_sum : ContDiffWithinAt ℝ ∞
       (fun q : ℝ × E =>
         fderiv ℝ (fun y' : E => chartRep q.1 y') q.2
           (DifferentialGeometry.Geometry.Connection.chartESectionRepr (I := I) α B.toFun
             (φ.symm q.2))
-        + (∑ k : Fin 0,
-            (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-                (fun y' : M => Tensor0SBundle.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
-              (φ.symm q.2)
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) 0
-                2 g₀ α
-                (fun z : M => (F q.1).toSection z) B.toFun (φ.symm q.2) k))
-        - (∑ l : Fin 2,
-            (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
-                (fun y' : M => Tensor0SBundle.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
-              (φ.symm q.2)
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0
-                2 g₀ α
-                (fun z : M => (F q.1).toSection z) B.toFun (φ.symm q.2) l)))
-      (S ×ˢ φ.target) (t₀, φ b) := by
-    refine (h_intrinsic.add (ContDiffWithinAt.sum (fun k _ => Fin.elim0 k))).sub
-      (ContDiffWithinAt.sum (fun l _ => h_output l))
+        - ∑ l : Fin 2, Ker l q.2 (chartRep q.1 q.2))
+      (S ×ˢ φ.target) (t₀, φ b) :=
+    h_intrinsic.sub (ContDiffWithinAt.sum (fun l _ => h_output l))
+  let covRep : ℝ × E → Tensor0SBundle.TensorRSModel 0 2 ℝ E :=
+    fun q => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
+      (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
+        B.toFun (fun z : M => (F q.1).toSection z)) (φ.symm q.2)
+  have h_formula (t : ℝ) (y : E) (hy : y ∈ U) :
+      covRep (t, y) =
+        fderiv ℝ (fun y' : E => chartRep t y') y
+          (DifferentialGeometry.Geometry.Connection.chartESectionRepr (I := I) α B.toFun
+            (φ.symm y))
+        - ∑ l : Fin 2, Ker l y (chartRep t y) := by
+    obtain ⟨x', hx'_good, hx'y⟩ := hy
+    have hx'_extsrc : x' ∈ φ.source := by
+      rw [hφ, extChartAt_source]
+      exact chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx'_good
+    have hy_target : y ∈ φ.target := hx'y ▸ φ.map_source hx'_extsrc
+    have hy_good : φ.symm y ∈ chartLeviCivitaGoodSet (I := I) α := by
+      rw [← hx'y, φ.left_inv hx'_extsrc]
+      exact hx'_good
+    have hy_source : φ.symm y ∈ (chartAt H α).source :=
+      chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hy_good
+    have h_output_eq (l : Fin 2) :
+        (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
+            (fun y' : M => Tensor0SBundle.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
+          (φ.symm y)
+          (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0 2
+            g₀ α (fun z : M => (F t).toSection z) B.toFun (φ.symm y) l) =
+        Ker l y (chartRep t y) :=
+      chartTensorRSOutputSlotCorrection_chart_kernel_factorization (I := I) (M := M) g₀ 0 2 α
+        (fun z : M => (F t).toSection z) B.toFun hy_source l
+    have hsum_eq :
+        (∑ l : Fin 2,
+          (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
+              (fun y' : M => Tensor0SBundle.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
+            (φ.symm y)
+            (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0 2
+              g₀ α (fun z : M => (F t).toSection z) B.toFun (φ.symm y) l)) =
+        ∑ l : Fin 2, Ker l y (chartRep t y) :=
+      Finset.sum_congr rfl (fun l _ => h_output_eq l)
+    let d : Tensor0SBundle.TensorRSModel 0 2 ℝ E :=
+      fderiv ℝ (fun y' : E => chartRep t y') y
+        (DifferentialGeometry.Geometry.Connection.chartESectionRepr (I := I) α B.toFun (φ.symm y))
+    have hform := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
+      g₀ 0 2 α (F t) B hy_target hy_good
+    have hform' : covRep (t, y) = d -
+        (∑ l : Fin 2,
+          (trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
+              (fun y' : M => Tensor0SBundle.TensorRSSpace 0 2 I y') α).continuousLinearMapAt ℝ
+            (φ.symm y)
+            (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) 0 2
+              g₀ α (fun z : M => (F t).toSection z) B.toFun (φ.symm y) l)) := by
+      simpa only [covRep, d, hchartRep, hφ,
+        DifferentialGeometry.Geometry.Connection.chartESectionRepr, Function.comp_def,
+        Finset.univ_eq_empty, Finset.sum_empty, add_zero] using hform
+    exact hform'.trans (congrArg (fun z : Tensor0SBundle.TensorRSModel 0 2 ℝ E => d - z) hsum_eq)
+  change ContDiffWithinAt ℝ ∞ covRep (S ×ˢ φ.target) (t₀, φ b)
   refine h_sum.congr_of_eventuallyEq ?_ ?_
   · have hUprod : (Set.univ : Set ℝ) ×ˢ U ∈ nhds (t₀, φ b) :=
       (isOpen_univ.prod hU_open).mem_nhds ⟨Set.mem_univ _, hx_mem⟩
     refine Filter.eventually_of_mem (nhdsWithin_le_nhds hUprod) ?_
-    rintro ⟨t, y⟩ hq
-    have hy : y ∈ U := hq.2
-    obtain ⟨x', hx'_good, hx'y⟩ := hy
-    have hx'_extsrc : x' ∈ φ.source := by
-      rw [hφ, extChartAt_source]; exact chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx'_good
-    have hy_target : y ∈ φ.target := hx'y ▸ φ.map_source hx'_extsrc
-    have hy_good : φ.symm y ∈ chartLeviCivitaGoodSet (I := I) α := by
-      rw [← hx'y, φ.left_inv hx'_extsrc]; exact hx'_good
-    have hform := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
-      g₀ 0 2 α (F t) B hy_target hy_good
-    change DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
-          B.toFun (fun z : M => (F t).toSection z)) (φ.symm y) = _
-    rw [hchartRep]
-    exact hform
-  · have hgood_inv : φ.symm (φ b) = b := φ.left_inv (by rw [hφ, extChartAt_source]; exact hb_source)
-    have hform := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
-      g₀ 0 2 α (F t₀) B hyb_target (by rw [hgood_inv]; exact hb_good)
-    change DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) 0 2 α
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M 0 2 (LeviCivita (I := I) g₀))
-          B.toFun (fun z : M => (F t₀).toSection z)) (φ.symm (φ b)) = _
-    rw [hchartRep]
-    exact hform
+    intro q hq
+    exact h_formula q.1 q.2 hq.2
+  · exact h_formula t₀ (φ b) hx_mem
 
 
 omit [CompactSpace M] in

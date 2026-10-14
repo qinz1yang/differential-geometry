@@ -880,6 +880,9 @@ theorem hcloseF_rings_core_KFP {ε C : ℝ} (hC : 1 ≤ C)
       (edist_congr_idx_P6JK2 (K n).toHistory (hidx n) _ hpt (hysK n))) hK
   -- hctrl 环：G2a `exists_hctrl_lateHI_final_noJ10_P6JK2`
   obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_noJ10_KFP
+    (K := K) (t := t) (Ctime := Ctime) (phi := phi)
+    (D := D) (θcap := θcap) (qcan := qcan) (T₀ := T₀) (p := p) (pF := pF)
+    (δb := fun n => 1 / ((n : ℝ) + 1)) (yG := yG) (a₀ := a₀)
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
     hphi htl htK (fun _ => rfl) (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
     (recordsF n)) hHI' hcan hδF' hqcan hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀'
@@ -889,7 +892,11 @@ theorem hcloseF_rings_core_KFP {ε C : ℝ} (hC : 1 ≤ C)
     recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX hsepE hfinE
   have hctrl' := hctrl r₀ hr₀ le_rfl
   -- prefix 环：J10GEN2A `false_of_selection_finalSlab_lateHI_prefix_full_P6JA`
-  exact hB' hC1 hC2 hCt hphi htl htK (fun _ => rfl)
+  exact hB'
+    (K := K) (t := t) (Ctime := Ctime) (phi := phi)
+    (D := D) (θcap := θcap) (qcan := qcan) (T₀ := T₀) (p := p) (pF := pF)
+    (δb := fun n => 1 / ((n : ℝ) + 1)) (yG := yG) (a₀ := a₀)
+    hC1 hC2 hCt hphi htl htK (fun _ => rfl)
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀' hRt hanchor0

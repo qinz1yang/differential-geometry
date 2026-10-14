@@ -113,8 +113,7 @@ private theorem axialReflectionCorrection_apply
       pullbackTensor02FieldCross cylinderAxialReflectionIsometry
           (metricTensorField (I := IC) (h s)) y v -
         metricTensorField (I := IC) (h s) y v := by
-  rw [axialReflectionCorrection, ContMDiffSection.coe_sub, Pi.sub_apply,
-    Tensor0SSpace.sub_apply]
+  rfl
 
 private theorem axialReflectionCorrection_apply_eq_zero
     (h : ℝ → SmoothRiemannianMetric IC Cylinder) {s : ℝ}
@@ -137,9 +136,10 @@ private theorem axialReflectionCorrection_eq_zero
           (mfderiv IC IC (cylinderAxialReflection : Cylinder → Cylinder) y w) =
         (h s).inner y v w) :
     axialReflectionCorrection h s = 0 := by
-  apply ContMDiffSection.ext
+  refine DFunLike.ext (axialReflectionCorrection h s)
+    (0 : Tensor0SField (I := IC) (M := Cylinder) (n := ∞) 2) ?_
   intro y
-  apply tensor0SSpace_ext (I := IC) 2 y
+  refine DFunLike.ext _ _ ?_
   intro v
   exact axialReflectionCorrection_apply_eq_zero h hiso y v
 

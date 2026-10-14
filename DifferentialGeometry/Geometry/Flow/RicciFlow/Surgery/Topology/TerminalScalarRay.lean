@@ -167,6 +167,27 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
+private theorem terminal_ray_scale_ratio_mul
+    (q Q inner : ℝ) (hQ : Q ≠ 0) :
+    q * inner = (q / Q) * (Q * inner) := by
+  rw [← mul_assoc, div_mul_cancel₀ _ hQ]
+
+private theorem terminal_ray_sqrt_radius_lt_four
+    (q radius : ℝ) (hq : 0 < q) (hradius : 0 < radius)
+    (hqr : q < 4 * (16 / radius ^ 2)) :
+    Real.sqrt q * (radius / 2) < 4 := by
+  have hqdiv : q < 64 / radius ^ 2 := by
+    convert hqr using 1
+    ring
+  have hproduct : q * radius ^ 2 < 64 :=
+    (lt_div_iff₀ (sq_pos_of_pos hradius)).mp hqdiv
+  have hs : (Real.sqrt q * radius) ^ 2 < 8 ^ 2 := by
+    rw [mul_pow, Real.sq_sqrt hq.le]
+    norm_num only [Nat.reducePow]
+    exact hproduct
+  have hn := mul_nonneg (Real.sqrt_nonneg q) hradius.le
+  nlinarith only [hs, hn]
+
 theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
     (N : ℕ) (D r eps : ℝ)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -237,7 +258,7 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
     have hrpos : 0 < r := by
       linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
     linarith only [hfit, hrpos, inv_pos.mpr heps]
-  obtain ⟨C₀, B, Cderiv, hC₀, _, _, hproducer⟩ :=
+  obtain ⟨C₀, B, Cderiv, hC₀, hB, hCderiv, hproducer⟩ :=
     exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_derivative_bounds_at_vanishing_age
       N D r₁ eps heps hepssmall hr₁ hfit₁
   refine ⟨C₀, hC₀, fun C => ?_⟩
@@ -254,6 +275,11 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
     hmetric, hterminal, hconvergence, hmarked, hcaps⟩ :=
     hmake H event last hle time G L hinit parameters records boundary hcanonical hmargin hm
       herror herrorlim q₀ a₀ hq₀ hqcap hacap hfixed hlower hδ hderiv hfinal hage hagelim z y trace hbirth
+  clear hmake hproducer hcaps hmarked hmetric hzero hbounds hjets hgram hS hlast hslabs
+    hΞbirth hucap hwmetric hwscalar hB hCderiv
+  clear w datum order delta x₀ gflow hmargin' B Cderiv
+  clear hinit hcanonical hmargin hm herror herrorlim hq₀ hqcap hacap hfixed hlower hδ
+    hderiv hfinal hage hagelim hbirth trace z q₀ a₀
   let g := fun i => (S i).base.metric (age i)
   let h := fun i => scaleMetric (Q i) (hQ i) (L i).metric
   let qnorm := fun i => q i / Q i
@@ -268,34 +294,24 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
   have hmetric' (i) (z : standardCapWindow D) (v w : TangentSpace ThreeModel z) :
       (g i).inner z v w = qnorm i * (h i).inner (Φ i z)
         (mfderiv ThreeModel ThreeModel (Φ i) z v) (mfderiv ThreeModel ThreeModel (Φ i) z w) := by
-    rw [show (g i).inner z v w = _ from hterminal i z v w]
-    change q i * (L i).metric.inner (Φ i z)
-        (mfderiv ThreeModel ThreeModel (Φ i) z v) (mfderiv ThreeModel ThreeModel (Φ i) z w) =
-      (q i / Q i) * (Q i * (L i).metric.inner (Φ i z)
-        (mfderiv ThreeModel ThreeModel (Φ i) z v) (mfderiv ThreeModel ThreeModel (Φ i) z w))
-    rw [← mul_assoc, div_mul_cancel₀ _ (hQ i).ne']
+    exact (hterminal i z v w).trans
+      (terminal_ray_scale_ratio_mul (q i) (Q i)
+        ((L i).metric.inner (Φ i z)
+          (mfderiv ThreeModel ThreeModel (Φ i) z v)
+          (mfderiv ThreeModel ThreeModel (Φ i) z w)) (hQ i).ne')
   have hscaled (i) : scaleMetric (qnorm i) (hqnorm i) (h i) =
       scaleMetric (q i) (cap i).neck.scale_pos (L i).metric := by
     apply SmoothRiemannianMetric.ext_inner
     intro z v w
-    simp only [scaleMetric_inner, h, qnorm]
-    rw [← mul_assoc, div_mul_cancel₀ _ (hQ i).ne']
+    exact (terminal_ray_scale_ratio_mul (q i) (Q i)
+      ((L i).metric.inner z v w) (hQ i).ne').symm
   have hnear' : ∀ᶠ i in atTop, riemannianEDistOf (scaleMetric (qnorm i) (hqnorm i) (h i))
       (x i) (Φ i (u i)) ≤ ENNReal.ofReal 4 := by
     filter_upwards [hnear] with i hi
     rw [hscaled i, show Φ i (u i) = y i from hΞpoint i]
-    have hqr : (cap i).neck.scale * (radius i) ^ 2 < 64 := by
-      have hqdiv : (cap i).neck.scale < 64 / (radius i) ^ 2 := by
-        convert hi.2.1 using 1
-        ring
-      exact (lt_div_iff₀ (sq_pos_of_pos hi.1)).mp hqdiv
-    have hroot : Real.sqrt ((cap i).neck.scale) * (radius i / 2) < 4 := by
-      have hs : (Real.sqrt ((cap i).neck.scale) * radius i) ^ 2 < 8 ^ 2 := by
-        rw [mul_pow, Real.sq_sqrt (le_of_lt (cap i).neck.scale_pos)]
-        norm_num only [Nat.reducePow]
-        exact hqr
-      have hn := mul_nonneg (Real.sqrt_nonneg ((cap i).neck.scale)) hi.1.le
-      nlinarith only [hs, hn]
+    have hroot : Real.sqrt ((cap i).neck.scale) * (radius i / 2) < 4 :=
+      terminal_ray_sqrt_radius_lt_four (cap i).neck.scale (radius i)
+        (cap i).neck.scale_pos hi.1 hi.2.1
     rw [edistOf_scale]
     apply le_of_lt
     change ENNReal.ofReal (Real.sqrt ((cap i).neck.scale)) *

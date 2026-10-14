@@ -1342,6 +1342,16 @@ private lemma forwardUniqueness_rem_total_factor (KR KG KL KT d : Real) :
       (8 * KR + 8 * KG + 4 * KL + 2 * KT) * d := by
   ring
 
+private lemma forwardUniqueness_rem_flux_regroup (n A B : Real) :
+    (2 : Real) ^ 2 * n ^ 3 * A * B =
+      (2 : Real) ^ 2 * n ^ 3 * (A * B) := by
+  ring
+
+private lemma forwardUniqueness_rem_flux_factor (n Background d : Real) :
+    (2 : Real) ^ 2 * n ^ 3 * (d * Background) =
+      4 * n ^ 3 * Background * d := by
+  ring
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real}
     (h1smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
@@ -1890,11 +1900,16 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
         _ = (2 : Real) ^ 2 * n ^ 3 *
             (connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x *
               normSq0S (I := I) (g₁ t) x 2
-                (metricTensorField (I := I) (g₂ t) x)) := by ring
+                (metricTensorField (I := I) (g₂ t) x)) :=
+          forwardUniqueness_rem_flux_regroup n
+            (connectionDifferenceSq (I := I) (g₁ t) (g₂ t) x)
+            (normSq0S (I := I) (g₁ t) x 2
+              (metricTensorField (I := I) (g₂ t) x))
         _ ≤ (2 : Real) ^ 2 * n ^ 3 * (d * Background) :=
           mul_le_mul_of_nonneg_left hFluxProd
             (mul_nonneg (sq_nonneg (2 : Real)) (pow_nonneg hn 3))
-        _ = 4 * n ^ 3 * Background * d := by ring
+        _ = 4 * n ^ 3 * Background * d :=
+          forwardUniqueness_rem_flux_factor n Background d
     have hFluxNorm0 : 0 ≤ normSq0S (I := I) (g₁ t) x 3 (K x) :=
       normSq0S_nonneg (I := I) (g₁ t) x 3 _
     have hPairProd :

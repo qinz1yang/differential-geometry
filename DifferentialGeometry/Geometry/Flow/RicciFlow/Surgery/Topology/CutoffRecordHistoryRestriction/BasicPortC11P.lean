@@ -128,13 +128,11 @@ theorem noncollapsedBefore_restrict (a : Icc (0 : ℝ) H.horizon) {κ ρ t₀ : 
     have hil' : i.val + 1 ≤ (L.toHistory.activeStage τ).val := Fin.le_def.mp hil
     have hk : (L.toHistory.activeStage τ).val < L.eventCount + 1 :=
       (L.toHistory.activeStage τ).isLt
-    have hi' : (L.toHistory.activeStage b).val ≤ i.val := by
-      change (cast (L.toHistory.activeStage b)).val ≤ i.val
-      rw [hAb]
-      exact Fin.le_def.mp hi
-    have h := hA2 ⟨i.val, by
-      have e1 : L.toHistory.eventCount = (H.restrict a).toHistory.eventCount := rfl
-      omega⟩ (Fin.le_def.mpr hi') (Fin.le_def.mpr hil')
+    have hi' : (L.toHistory.activeStage b).val ≤ i.val :=
+      (Fin.le_def.mp hAb.le).trans (Fin.le_def.mp hi)
+    have hindex : i.val < L.eventCount :=
+      Nat.lt_of_succ_le (hil'.trans (Nat.le_of_lt_succ hk))
+    have h := hA2 ⟨i.val, hindex⟩ (Fin.le_def.mpr hi') (Fin.le_def.mpr hil')
     exact h
 
 end RetainedCoreHistory

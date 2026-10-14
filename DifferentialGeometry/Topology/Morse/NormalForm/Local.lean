@@ -1482,17 +1482,14 @@ theorem hasFDerivAt_morseTaylorBilinAt (g : E → ℝ) (hg : ContDiff ℝ 3 g) (
     exact Eventually.of_forall fun p => (hFcont p).aestronglyMeasurable
   have hF'_meas : AEStronglyMeasurable (F' p₀) (volume.restrict (Ι (0 : ℝ) 1)) :=
     (hF'_cont p₀).aestronglyMeasurable
-  have hF_int : IntervalIntegrable (F p₀) volume (0 : ℝ) 1 := by
-    exact ContinuousOn.intervalIntegrable_of_Icc (by norm_num : (0 : ℝ) ≤ 1)
-      ((continuousOn_morseTaylorAtIntegrand g (by
-        exact hg.of_le (by decide : (2 : WithTop ℕ∞) ≤ (3 : WithTop ℕ∞))) p₀).mono
-        (by intro t ht; exact Set.mem_univ t))
-  have h0 : ContDiffOn ℝ 0 (fderiv ℝ (fderiv ℝ (fderiv ℝ g))) Set.univ := by
-    have h2 : ContDiffOn ℝ 2 (fderiv ℝ g) Set.univ :=
-      hg.contDiffOn.fderiv_of_isOpen isOpen_univ (by decide : (2 : WithTop ℕ∞) + 1 ≤ (3 : WithTop ℕ∞))
-    have h1 : ContDiffOn ℝ 1 (fderiv ℝ (fderiv ℝ g)) Set.univ :=
-      h2.fderiv_of_isOpen isOpen_univ (by decide : (1 : WithTop ℕ∞) + 1 ≤ (2 : WithTop ℕ∞))
-    exact h1.fderiv_of_isOpen isOpen_univ (by decide : (0 : WithTop ℕ∞) + 1 ≤ (1 : WithTop ℕ∞))
+  have hF_int : IntervalIntegrable (F p₀) volume (0 : ℝ) 1 :=
+    (hFcont p₀).continuousOn.intervalIntegrable
+  have h2 : ContDiffOn ℝ 2 (fderiv ℝ g) Set.univ :=
+    hg.contDiffOn.fderiv_of_isOpen isOpen_univ (by decide : (2 : WithTop ℕ∞) + 1 ≤ (3 : WithTop ℕ∞))
+  have h1 : ContDiffOn ℝ 1 (fderiv ℝ (fderiv ℝ g)) Set.univ :=
+    h2.fderiv_of_isOpen isOpen_univ (by decide : (1 : WithTop ℕ∞) + 1 ≤ (2 : WithTop ℕ∞))
+  have h0 : ContDiffOn ℝ 0 (fderiv ℝ (fderiv ℝ (fderiv ℝ g))) Set.univ :=
+    h1.fderiv_of_isOpen isOpen_univ (by decide : (0 : WithTop ℕ∞) + 1 ≤ (1 : WithTop ℕ∞))
   let R : ℝ := ‖c₀‖ + ‖x₀ - c₀‖ + 3
   have hC : ∃ C : ℝ, ∀ y ∈ Metric.closedBall (0 : E) R, ‖fderiv ℝ (fderiv ℝ (fderiv ℝ g)) y‖ ≤ C :=
     IsCompact.exists_bound_of_continuousOn (isCompact_closedBall (x := (0 : E)) (r := R))
@@ -1501,44 +1498,25 @@ theorem hasFDerivAt_morseTaylorBilinAt (g : E → ℝ) (hg : ContDiff ℝ 3 g) (
   have hbound_aux : ∀ p ∈ s, ∀ t ∈ Set.Icc (0 : ℝ) 1, ‖F' p t‖ ≤ 2 * C := by
     intro p hp t ht
     have htx_mem : morseSegmentPath p t ∈ Metric.closedBall (0 : E) R := by
-      have hle := norm_morseSegmentPath_le hp t ht
-      exact Metric.mem_closedBall.mpr (by
-        calc
-          dist (morseSegmentPath p t) 0 = ‖morseSegmentPath p t‖ := by rw [dist_zero_right]
-          _ ≤ R := by
-            dsimp [R]
-            linarith [hle])
-    have hnormcomp : ‖(fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)).comp (morseSegmentDeriv t)‖ ≤
-        ‖fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)‖ * 2 := by
-      calc
-        ‖(fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)).comp (morseSegmentDeriv t)‖ ≤
-            ‖fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)‖ * ‖morseSegmentDeriv t‖ :=
-          ContinuousLinearMap.opNorm_comp_le _ _
-        _ ≤ ‖fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)‖ * 2 := by
-          exact mul_le_mul_of_nonneg_left (norm_morseSegmentDeriv_le t ht) (norm_nonneg _)
+      apply Metric.mem_closedBall.mpr
+      rw [dist_zero_right]
+      exact norm_morseSegmentPath_le hp t ht
+    let D : E →L[ℝ] (E →L[ℝ] (E →L[ℝ] ℝ)) :=
+      fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)
+    have hD : ‖D‖ ≤ C := hCbound (morseSegmentPath p t) htx_mem
+    have hnormcomp : ‖D.comp (morseSegmentDeriv t)‖ ≤ ‖D‖ * 2 :=
+      (ContinuousLinearMap.opNorm_comp_le D (morseSegmentDeriv t)).trans
+        (mul_le_mul_of_nonneg_left (norm_morseSegmentDeriv_le t ht) (norm_nonneg D))
+    have hle1 : |1 - t| ≤ 1 := abs_le.mpr
+      ⟨le_trans (by norm_num : (-1 : ℝ) ≤ 0) (sub_nonneg.mpr ht.2), sub_le_self 1 ht.1⟩
     calc
-      ‖F' p t‖ = ‖(1 - t) • ((fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)).comp
-          (morseSegmentDeriv t))‖ := rfl
-      _ = |1 - t| * ‖(fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)).comp
-          (morseSegmentDeriv t)‖ := by rw [norm_smul, Real.norm_eq_abs]
-      _ ≤ |1 - t| * (‖fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)‖ * 2) := by
-        exact mul_le_mul_of_nonneg_left hnormcomp (abs_nonneg _)
-      _ ≤ 1 * (C * 2) := by
-        have hC0 : 0 ≤ C := le_trans (norm_nonneg _) (hCbound (0 : E) (by
-          suffices 0 ≤ R from Metric.mem_closedBall.mpr (by simpa using this)
-          positivity))
-        have hleD : ‖fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)‖ ≤ C :=
-          hCbound (morseSegmentPath p t) htx_mem
-        have hle1 : |1 - t| ≤ 1 := abs_le.mpr
-          ⟨le_trans (by norm_num : (-1 : ℝ) ≤ 0) (sub_nonneg.mpr ht.2), sub_le_self 1 ht.1⟩
-        have hleDmul : ‖fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)‖ * 2 ≤ C * 2 :=
-          mul_le_mul hleD le_rfl (by norm_num) hC0
-        calc
-          |1 - t| * (‖fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)‖ * 2) ≤
-              1 * (‖fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)‖ * 2) :=
-            mul_le_mul hle1 le_rfl (mul_nonneg (norm_nonneg _) (by norm_num)) zero_le_one
-          _ ≤ 1 * (C * 2) := mul_le_mul le_rfl hleDmul (by norm_num) zero_le_one
-      _ = 2 * C := by ring
+      ‖F' p t‖ = |1 - t| * ‖D.comp (morseSegmentDeriv t)‖ := by
+        change ‖(1 - t) • (D.comp (morseSegmentDeriv t))‖ = _
+        rw [norm_smul, Real.norm_eq_abs]
+      _ ≤ 1 * (‖D‖ * 2) := mul_le_mul hle1 hnormcomp (norm_nonneg _) zero_le_one
+      _ ≤ 1 * (C * 2) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hD (by norm_num)) zero_le_one
+      _ = 2 * C := by rw [one_mul, mul_comm]
   have h_bound : ∀ᵐ t ∂volume.restrict (Ι (0 : ℝ) 1), ∀ p ∈ s, ‖F' p t‖ ≤ (fun _ : ℝ => 2 * C) t := by
     filter_upwards [ae_restrict_mem measurableSet_uIoc] with t ht
     intro p hp
@@ -1553,12 +1531,6 @@ theorem hasFDerivAt_morseTaylorBilinAt (g : E → ℝ) (hg : ContDiff ℝ 3 g) (
           ((fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)).comp (morseSegmentDeriv t)) p := by
         have hg' : HasFDerivAt (fderiv ℝ (fderiv ℝ g))
             (fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)) (morseSegmentPath p t) := by
-          have h1 : ContDiffOn ℝ 1 (fderiv ℝ (fderiv ℝ g)) Set.univ :=
-            (by
-              have h2 : ContDiffOn ℝ 2 (fderiv ℝ g) Set.univ :=
-                hg.contDiffOn.fderiv_of_isOpen isOpen_univ
-                  (by decide : (2 : WithTop ℕ∞) + 1 ≤ (3 : WithTop ℕ∞))
-              exact h2.fderiv_of_isOpen isOpen_univ (by decide : (1 : WithTop ℕ∞) + 1 ≤ (2 : WithTop ℕ∞)))
           have hd : DifferentiableAt ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t) :=
             ((h1 (morseSegmentPath p t) (Set.mem_univ _)).differentiableWithinAt
               (by decide : (1 : WithTop ℕ∞) ≠ 0)).differentiableAt Filter.univ_mem
@@ -1570,11 +1542,11 @@ theorem hasFDerivAt_morseTaylorBilinAt (g : E → ℝ) (hg : ContDiff ℝ 3 g) (
       have hsmul : HasFDerivAt (fun q : E × E => (1 - t) • fderiv ℝ (fderiv ℝ g) (morseSegmentPath q t))
           ((1 - t) • ((fderiv ℝ (fderiv ℝ (fderiv ℝ g)) (morseSegmentPath p t)).comp (morseSegmentDeriv t))) p :=
         hderiv.const_smul (1 - t)
-      simpa [F, F', Function.comp_def] using hsmul)
+      exact hsmul)
   have hmain := hasFDerivAt_integral_of_dominated_of_fderiv_le'' (μ := volume) (a := (0 : ℝ)) (b := 1)
     (s := s) (x₀ := p₀) (F := F) (F' := F') (bound := fun _ : ℝ => 2 * C) hs hF_meas hF_int hF'_meas
     h_bound (intervalIntegrable_const : IntervalIntegrable (fun _ : ℝ => 2 * C) volume (0 : ℝ) 1) h_diff
-  simpa [morseTaylorBilinAt, F, F', p₀, morseSegmentPath] using hmain
+  exact hmain
 
 noncomputable def morseTaylorBilinAtDeriv (g : E → ℝ) (c x : E) :
     (E × E) →L[ℝ] (E →L[ℝ] (E →L[ℝ] ℝ)) :=

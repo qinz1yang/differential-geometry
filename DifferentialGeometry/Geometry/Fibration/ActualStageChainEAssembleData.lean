@@ -212,7 +212,12 @@ theorem Gaf02ChainE.ofOutputs_data_GAFC {X : Type} [MetricSpace X] [ChartedSpace
           hsig hcw).toChain.slot 1).map = O₁.ambient ∧
       ((Gaf02ChainE.ofOutputs_GAFC P hstd hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank
           hsig hcw).toChain.slot 2).map = O₂.ambient :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  ⟨Eq.refl x₀, Eq.refl A₀, Eq.refl A₁, Eq.refl A₂,
+    Eq.refl ![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀],
+    Eq.refl ![A₀.plane, A₁.plane, A₂.plane],
+    Eq.refl (Gaf02StageSlot.active O₀), Eq.refl (Gaf02StageSlot.active O₁),
+    Eq.refl (Gaf02StageSlot.active O₂),
+    Eq.refl O₀.ambient, Eq.refl O₁.ambient, Eq.refl O₂.ambient⟩
 
 /-- **The enhanced assembler with (JA)**: `Gaf02ChainE.ofOutputs_GAFC` together with the
 `c₃`-part of (JA) for the early target `cadj`. -/

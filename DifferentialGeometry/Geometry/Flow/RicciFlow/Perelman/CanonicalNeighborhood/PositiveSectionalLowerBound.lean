@@ -150,6 +150,27 @@ theorem canonicalAlternative_positive_of_scaleInvariant_lower_bound
   ⟨CanonicalAlternative.positive hwhole data
     (secLower_of_scaleInvariant_lower_bound S hQ hc h)⟩
 
+private theorem shifted_form_gram_contraction_nonneg
+    (a b c A B C : ℝ) (hb : 0 ≤ b) (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (hgram : 0 ≤ A * B - C ^ 2)
+    (hquad : ∀ t : ℝ, 0 ≤ a + 2 * t * c + t ^ 2 * b) :
+    0 ≤ a * B + b * A - 2 * c * C := by
+  by_cases hB0 : B = 0
+  · rw [hB0, mul_zero] at hgram
+    have hC0 : C = 0 := by nlinarith only [hgram]
+    simpa only [hB0, hC0, mul_zero, zero_add, sub_zero] using mul_nonneg hb hA
+  · have hBpos : 0 < B := lt_of_le_of_ne hB (Ne.symm hB0)
+    have h := mul_nonneg (hquad (-(C / B))) (sq_nonneg B)
+    have heq : (a + 2 * (-(C / B)) * c + (-(C / B)) ^ 2 * b) * B ^ 2
+        = a * B ^ 2 - 2 * c * C * B + b * C ^ 2 := by
+      field_simp [hB0] <;> ring
+    rw [heq] at h
+    have hsum := add_nonneg h (mul_nonneg hb hgram)
+    have hid : (a * B ^ 2 - 2 * c * C * B + b * C ^ 2) + b * (A * B - C ^ 2)
+        = B * (a * B + b * A - 2 * c * C) := by ring
+    rw [hid] at hsum
+    exact nonneg_of_mul_nonneg_right hsum hBpos
+
 omit [SigmaCompactSpace M] in
 theorem secLower_of_ricci_lower_bound_of_scalar_upper
     (g : SmoothRiemannianMetric I3 M) (hdim : Module.finrank ℝ ThreeSpace = 3)
@@ -162,19 +183,16 @@ theorem secLower_of_ricci_lower_bound_of_scalar_upper
   have hR : metricScalarAt (I := I3) (M := M) g y ≤ S₀ := hscal y hy
   have hA : 0 ≤ g.inner y v v := inner_self_nonneg (I := I3) g y v
   have hB : 0 ≤ g.inner y w w := inner_self_nonneg (I := I3) g y w
-  have hgram : 0 ≤ g.inner y v v * g.inner y w w - g.inner y v w ^ 2 := by
-    have h := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-      (I := I3) g y v w
-    linarith
-  have ha : 0 ≤ ricciTensor (I := I3) g y v v - rho * g.inner y v v := by
-    linarith [hric y hy v]
-  have hb : 0 ≤ ricciTensor (I := I3) g y w w - rho * g.inner y w w := by
-    linarith [hric y hy w]
+  have hgram : 0 ≤ g.inner y v v * g.inner y w w - g.inner y v w ^ 2 :=
+    sub_nonneg.mpr
+      (DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
+        (I := I3) g y v w)
+  have hb : 0 ≤ ricciTensor (I := I3) g y w w - rho * g.inner y w w :=
+    sub_nonneg.mpr (hric y hy w)
   have hquad : ∀ t : ℝ, 0 ≤ (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
       + 2 * t * (ricciTensor (I := I3) g y v w - rho * g.inner y v w)
       + t ^ 2 * (ricciTensor (I := I3) g y w w - rho * g.inner y w w) := by
     intro t
-    have h := hric y hy (v + t • w)
     have hexp : ricciTensor (I := I3) g y (v + t • w) (v + t • w)
         - rho * g.inner y (v + t • w) (v + t • w)
         = (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
@@ -183,113 +201,12 @@ theorem secLower_of_ricci_lower_bound_of_scalar_upper
       simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul, g.symm y w v,
         ricciTensor_symm (I := I3) g y w v]
       ring
-    linarith [h, hexp]
-  have hsCS : (ricciTensor (I := I3) g y v w - rho * g.inner y v w) ^ 2 ≤
-      (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-        * (ricciTensor (I := I3) g y w w - rho * g.inner y w w) := by
-    by_cases hb0 : ricciTensor (I := I3) g y w w - rho * g.inner y w w = 0
-    · have hs0 : ricciTensor (I := I3) g y v w - rho * g.inner y v w = 0 := by
-        by_contra hs
-        have h := hquad ((ricciTensor (I := I3) g y v v - rho * g.inner y v v + 1) /
-          (-(2 * (ricciTensor (I := I3) g y v w - rho * g.inner y v w))))
-        have hval : (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-            + 2 * ((ricciTensor (I := I3) g y v v - rho * g.inner y v v + 1) /
-              (-(2 * (ricciTensor (I := I3) g y v w - rho * g.inner y v w))))
-              * (ricciTensor (I := I3) g y v w - rho * g.inner y v w)
-            + ((ricciTensor (I := I3) g y v v - rho * g.inner y v v + 1) /
-              (-(2 * (ricciTensor (I := I3) g y v w - rho * g.inner y v w)))) ^ 2
-              * (ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-            = -1 := by
-          rw [hb0]
-          field_simp [hs]
-          ring
-        rw [hval] at h
-        linarith [h]
-      rw [hs0, hb0]
-      norm_num
-    · have hbpos : 0 < ricciTensor (I := I3) g y w w - rho * g.inner y w w :=
-        lt_of_le_of_ne hb (Ne.symm hb0)
-      have h := hquad (-((ricciTensor (I := I3) g y v w - rho * g.inner y v w) /
-        (ricciTensor (I := I3) g y w w - rho * g.inner y w w)))
-      have hval : (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-          + 2 * (-((ricciTensor (I := I3) g y v w - rho * g.inner y v w) /
-              (ricciTensor (I := I3) g y w w - rho * g.inner y w w)))
-            * (ricciTensor (I := I3) g y v w - rho * g.inner y v w)
-          + (-((ricciTensor (I := I3) g y v w - rho * g.inner y v w) /
-              (ricciTensor (I := I3) g y w w - rho * g.inner y w w))) ^ 2
-            * (ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-          = (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-            - (ricciTensor (I := I3) g y v w - rho * g.inner y v w) ^ 2
-              / (ricciTensor (I := I3) g y w w - rho * g.inner y w w) := by
-        field_simp
-        ring
-      rw [hval] at h
-      have hmul := mul_nonneg h hbpos.le
-      have hval2 : (((ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-          - (ricciTensor (I := I3) g y v w - rho * g.inner y v w) ^ 2
-            / (ricciTensor (I := I3) g y w w - rho * g.inner y w w))
-          * (ricciTensor (I := I3) g y w w - rho * g.inner y w w))
-          = (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-            * (ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-            - (ricciTensor (I := I3) g y v w - rho * g.inner y v w) ^ 2 := by
-        field_simp
-      linarith [hmul, hval2]
-  have hsC : (ricciTensor (I := I3) g y v w - rho * g.inner y v w) * g.inner y v w ≤
-      Real.sqrt ((ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-        * (ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-        * (g.inner y v v * g.inner y w w)) := by
-    have hsq : ((ricciTensor (I := I3) g y v w - rho * g.inner y v w) * g.inner y v w) ^ 2
-        ≤ (ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-          * (ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-          * (g.inner y v v * g.inner y w w) := by
-      have hc := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
-        (I := I3) g y v w
-      nlinarith [hsCS, hc, ha, hb, hA, hB]
-    calc (ricciTensor (I := I3) g y v w - rho * g.inner y v w) * g.inner y v w
-        ≤ |(ricciTensor (I := I3) g y v w - rho * g.inner y v w) * g.inner y v w| :=
-          le_abs_self _
-      _ = Real.sqrt (((ricciTensor (I := I3) g y v w - rho * g.inner y v w)
-            * g.inner y v w) ^ 2) := (Real.sqrt_sq_eq_abs _).symm
-      _ ≤ Real.sqrt ((ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-          * (ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-          * (g.inner y v v * g.inner y w w)) := Real.sqrt_le_sqrt hsq
+    rw [← hexp]
+    exact sub_nonneg.mpr (hric y hy (v + t • w))
   have hspart : 0 ≤ (ricciTensor (I := I3) g y v v - rho * g.inner y v v) * g.inner y w w
       + (ricciTensor (I := I3) g y w w - rho * g.inner y w w) * g.inner y v v
-      - 2 * (ricciTensor (I := I3) g y v w - rho * g.inner y v w) * g.inner y v w := by
-    have hX : 0 ≤ (ricciTensor (I := I3) g y v v - rho * g.inner y v v) * g.inner y w w :=
-      mul_nonneg ha hB
-    have hY : 0 ≤ (ricciTensor (I := I3) g y w w - rho * g.inner y w w) * g.inner y v v :=
-      mul_nonneg hb hA
-    have hid : (Real.sqrt ((ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-          * g.inner y w w) - Real.sqrt ((ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-            * g.inner y v v)) ^ 2
-        = (ricciTensor (I := I3) g y v v - rho * g.inner y v v) * g.inner y w w
-          + (ricciTensor (I := I3) g y w w - rho * g.inner y w w) * g.inner y v v
-          - 2 * Real.sqrt (((ricciTensor (I := I3) g y v v - rho * g.inner y v v) * g.inner y w w)
-              * ((ricciTensor (I := I3) g y w w - rho * g.inner y w w) * g.inner y v v)) := by
-      have hsqrt :
-          Real.sqrt (((ricciTensor (I := I3) g y v v - rho * g.inner y v v) * g.inner y w w)
-              * ((ricciTensor (I := I3) g y w w - rho * g.inner y w w) * g.inner y v v))
-            = Real.sqrt ((ricciTensor (I := I3) g y v v - rho * g.inner y v v) * g.inner y w w)
-              * Real.sqrt ((ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-                  * g.inner y v v) :=
-        Real.sqrt_mul hX _
-      rw [sub_sq, Real.sq_sqrt hX, Real.sq_sqrt hY, hsqrt]
-      ring
-    have hsquare : 0 ≤ (Real.sqrt ((ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-          * g.inner y w w) - Real.sqrt ((ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-            * g.inner y v v)) ^ 2 := sq_nonneg _
-    rw [hid] at hsquare
-    have hkey : Real.sqrt (((ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-          * g.inner y w w) * ((ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-            * g.inner y v v))
-        = Real.sqrt ((ricciTensor (I := I3) g y v v - rho * g.inner y v v)
-          * (ricciTensor (I := I3) g y w w - rho * g.inner y w w)
-          * (g.inner y v v * g.inner y w w)) := by
-      congr 1
-      ring
-    rw [hkey] at hsquare
-    nlinarith [hsquare, hsC]
+      - 2 * (ricciTensor (I := I3) g y v w - rho * g.inner y v w) * g.inner y v w :=
+    shifted_form_gram_contraction_nonneg _ _ _ _ _ _ hb hA hB hgram hquad
   have hRm := metricRm04StdAt_eq_ricci3 (I := I3) (M := M) g y hdim v w w v
   have hRic (a b : TangentSpace I3 y) : metricRicciAt (I := I3) (M := M) g y (vec2 a b)
       = ricciTensor (I := I3) g y a b := metricRicciAt_apply_eq_ricciTensor (I := I3) g y a b
@@ -298,7 +215,7 @@ theorem secLower_of_ricci_lower_bound_of_scalar_upper
   change (2 * rho - S₀ / 2) * (g.inner y v v * g.inner y w w - g.inner y v w ^ 2) ≤
     metricRm04StandardAt (I := I3) (M := M) g y v w w v
   rw [hRm]
-  nlinarith [hspart, hgram, mul_nonneg (sub_nonneg.mpr hR) hgram]
+  nlinarith only [hspart, mul_nonneg (sub_nonneg.mpr hR) hgram]
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

@@ -2160,6 +2160,49 @@ theorem liYauQuantity_mul_time_continuousOn
     rw [hly_def p.1 p.2]
     ring)
 
+private theorem liYau_barrier_strict_neg
+    (n s a eps : ℝ) (hn : 0 < n) (hs : 0 < s) (heps : 0 < eps)
+    (hpos : 0 < s * a - n / 2 - eps * s) :
+    a - (2 * s / n) * a ^ 2 - eps < 0 := by
+  have hsa : n / 2 < s * a := by
+    linarith only [hpos, mul_pos heps hs]
+  have ha : 0 < a := by
+    rcases mul_pos_iff.mp ((div_pos hn zero_lt_two).trans hsa) with h | h
+    · exact h.2
+    · exact (not_lt_of_ge hs.le h.1).elim
+  have hmul : n < 2 * s * a := by
+    linarith only [hsa]
+  have hfactor : 1 < (2 * s / n) * a := by
+    have hdiv : 1 < (2 * s * a) / n :=
+      (lt_div_iff₀ hn).mpr (by simpa only [one_mul] using hmul)
+    calc
+      1 < (2 * s * a) / n := hdiv
+      _ = (2 * s / n) * a := by ring
+  have hneg : a * (1 - (2 * s / n) * a) < 0 :=
+    mul_neg_of_pos_of_neg ha (sub_neg.mpr hfactor)
+  calc
+    a - (2 * s / n) * a ^ 2 - eps = a * (1 - (2 * s / n) * a) - eps := by ring
+    _ < 0 := sub_neg.mpr (hneg.trans heps)
+
+private theorem liYau_barrier_limit
+    (n t a : ℝ) (ht : 0 < t)
+    (h : ∀ eps : ℝ, 0 < eps → t * a - n / 2 - eps * t ≤ 0) :
+    a ≤ n / (2 * t) := by
+  have htq : t * a - n / 2 ≤ 0 := by
+    by_contra hnot
+    have hpos : 0 < t * a - n / 2 := lt_of_not_ge hnot
+    let eps : ℝ := (t * a - n / 2) / (2 * t)
+    have heps : 0 < eps := div_pos hpos (mul_pos zero_lt_two ht)
+    have hfin := h eps heps
+    have heq : eps * t = (t * a - n / 2) / 2 := by
+      dsimp only [eps]
+      field_simp [ht.ne']
+    rw [heq] at hfin
+    linarith only [hpos, hfin]
+  have hmul : a * (2 * t) ≤ n := by
+    linarith only [htq]
+  exact (le_div_iff₀ (mul_pos zero_lt_two ht)).mpr hmul
+
 omit [SigmaCompactSpace M] in
 theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
     [CompactSpace M]
@@ -2190,7 +2233,7 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
   let q : ℝ → M → ℝ := fun τ y => liYauQuantity g f τ y
   have hqOn : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun p : ℝ × M => q p.1 p.2) (D.regular ×ˢ univ) := by
-    simpa [f, q] using liYauQuantity_contMDiff (I := I) (M := M) (D := D) g u
+    exact liYauQuantity_contMDiff (I := I) (M := M) (D := D) g u
       hu.jointSmooth hu.sliceSmooth hpos
   have hqslice : ∀ τ : ℝ, τ ∈ D.regular → ContMDiff I 𝓘(ℝ, ℝ) ∞ (q τ) := by
     intro τ hτ x
@@ -2215,6 +2258,9 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
       simpa using heq
     exact heq0.congr_deriv hbridge
   let n : ℝ := (Module.finrank ℝ E : ℝ)
+  have hn : 0 < n := by
+    dsimp only [n]
+    exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
   have hevol : ∀ (τ : ℝ) (hτ : τ ∈ D.regular) (y : M),
       deriv (fun s => q s y) τ - laplacianOfSmooth (I := I) g (hqslice τ hτ) y ≤
         2 * g.inner y (gradientFun (I := I) g (f τ) y) (gradientFun (I := I) g (q τ) y) -
@@ -2224,7 +2270,8 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
         -(0 : ℝ) * g.inner x v v ≤ ricciTensor (I := I) g x v v := by
       intro x v
       simpa using hRic x v
-    simpa [f, q, n] using liYauQuantity_evolution_inequality (I := I) (M := M) (D := D) g
+    simpa only [mul_zero, zero_mul, add_zero] using
+      liYauQuantity_evolution_inequality (I := I) (M := M) (D := D) g
       (K := 0) le_rfl hric0 u hu.jointSmooth hu.sliceSmooth hlogslice hpos hpd_all hqslice hτ y
   let H : ℝ → ℝ → M → ℝ := fun eps τ y => τ * q τ y - n / 2 - eps * τ
   have hH_nonpos : ∀ eps : ℝ, 0 < eps → H eps t x ≤ 0 := by
@@ -2237,21 +2284,9 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
         (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := by
       have hsq : ContinuousOn (fun p : ℝ × M => p.1 * q p.1 p.2)
           (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := by
-        simpa [q] using liYauQuantity_mul_time_continuousOn (I := I) (M := M) (D := D) g u
+        exact liYauQuantity_mul_time_continuousOn (I := I) (M := M) (D := D) g u
           huClosed hu.sliceSmooth hpos ht ht0 hslabCarrier hslabRegular
-      have hfst : ContinuousOn (fun p : ℝ × M => p.1)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := continuousOn_fst
-      have hmult : ContinuousOn (fun p : ℝ × M => p.1 * q p.1 p.2)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := hsq
-      have hconst : ContinuousOn (fun p : ℝ × M => n / 2)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := continuousOn_const
-      have hsub1 : ContinuousOn (fun p : ℝ × M => p.1 * q p.1 p.2 - n / 2)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := hmult.sub hconst
-      have heps : ContinuousOn (fun p : ℝ × M => eps * p.1)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := continuousOn_const.mul hfst
-      have hsub : ContinuousOn (fun p : ℝ × M => p.1 * q p.1 p.2 - n / 2 - eps * p.1)
-          (Set.Icc 0 t ×ˢ (Set.univ : Set M)) := hsub1.sub heps
-      exact hsub.congr (by intro p hp; rfl)
+      exact (hsq.sub continuousOn_const).sub (continuousOn_const.mul continuousOn_fst)
     have hnonempty : (Set.Icc 0 t ×ˢ (Set.univ : Set M)).Nonempty :=
       ⟨(t, x), ⟨⟨le_of_lt ht0, le_rfl⟩, trivial⟩⟩
     obtain ⟨sx, hsx, hmax⟩ := hslab.exists_isMaxOn hnonempty hcont
@@ -2264,12 +2299,9 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
     have hspos : 0 < s := by
       have hs_ne0 : s ≠ 0 := by
         intro hs0
-        have hnnonneg : 0 ≤ n := by
-          dsimp [n]
-          exact_mod_cast Nat.zero_le _
         have h0 : H eps 0 x₀ ≤ 0 := by
-          simp [H]
-          linarith
+          simpa only [H, zero_mul, mul_zero, zero_sub, sub_zero] using
+            neg_nonpos.mpr (div_nonneg hn.le zero_lt_two.le)
         have : H eps s x₀ ≤ 0 := by
           simpa [hs0] using h0
         exact (not_lt_of_ge this) hmpos
@@ -2292,46 +2324,30 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
         hqat.comp (x := s) (contMDiffAt_id.prodMk contMDiffAt_const)
       exact MDifferentiableAt.differentiableAt
         (ContMDiffAt.mdifferentiableAt (n := ∞) hsliceAt (by norm_num))
+    have hHder : HasDerivAt (fun τ' : ℝ => H eps τ' x₀)
+        (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s - eps) s := by
+      have hlin : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀)
+          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s) s := by
+        have hraw := (hasDerivAt_id s).mul hqTimeDiff.hasDerivAt
+        rw [show id * (fun τ' : ℝ => q τ' x₀) =
+          (fun τ' : ℝ => τ' * q τ' x₀) by rfl] at hraw
+        simpa only [one_mul, id_eq] using hraw
+      have hconst : HasDerivAt (fun _ : ℝ => n / 2) 0 s := hasDerivAt_const s (n / 2)
+      have heps : HasDerivAt (fun τ' : ℝ => eps * τ') eps s := by
+        simpa using (hasDerivAt_id s).const_mul eps
+      have hmain : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ')
+          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s - eps) s := by
+        have hraw := (hlin.sub hconst).sub heps
+        rw [show ((fun τ' : ℝ => τ' * q τ' x₀) - (fun _ : ℝ => n / 2)) -
+          (fun τ' : ℝ => eps * τ') =
+            (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ') by rfl] at hraw
+        simpa only [sub_zero] using hraw
+      exact hmain
     have hval : deriv (fun τ' : ℝ => H eps τ' x₀) s =
-        q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s - eps := by
-      have hqτdiff : DifferentiableAt ℝ (fun τ' : ℝ => q τ' x₀) s := hqTimeDiff
-      have hlin : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀)
-          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s) s := by
-        have hraw := (hasDerivAt_id s).mul hqτdiff.hasDerivAt
-        rw [show id * (fun τ' : ℝ => q τ' x₀) =
-          (fun τ' : ℝ => τ' * q τ' x₀) by rfl] at hraw
-        simpa only [one_mul, id_eq] using hraw
-      have hconst : HasDerivAt (fun _ : ℝ => n / 2) 0 s := hasDerivAt_const s (n / 2)
-      have heps : HasDerivAt (fun τ' : ℝ => eps * τ') eps s := by
-        simpa using (hasDerivAt_id s).const_mul eps
-      have hmain : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ')
-          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s - eps) s := by
-        have hraw := (hlin.sub hconst).sub heps
-        rw [show ((fun τ' : ℝ => τ' * q τ' x₀) - (fun _ : ℝ => n / 2)) -
-          (fun τ' : ℝ => eps * τ') =
-            (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ') by rfl] at hraw
-        simpa only [sub_zero] using hraw
-      simpa [H] using hmain.deriv
+        q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s - eps := hHder.deriv
     have hder : HasDerivAt (fun τ' : ℝ => H eps τ' x₀)
-        (deriv (fun τ' : ℝ => H eps τ' x₀) s) s := by
-      have hqτdiff : DifferentiableAt ℝ (fun τ' : ℝ => q τ' x₀) s := hqTimeDiff
-      have hlin : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀)
-          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s) s := by
-        have hraw := (hasDerivAt_id s).mul hqτdiff.hasDerivAt
-        rw [show id * (fun τ' : ℝ => q τ' x₀) =
-          (fun τ' : ℝ => τ' * q τ' x₀) by rfl] at hraw
-        simpa only [one_mul, id_eq] using hraw
-      have hconst : HasDerivAt (fun _ : ℝ => n / 2) 0 s := hasDerivAt_const s (n / 2)
-      have heps : HasDerivAt (fun τ' : ℝ => eps * τ') eps s := by
-        simpa using (hasDerivAt_id s).const_mul eps
-      have hmain : HasDerivAt (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ')
-          (q s x₀ + s * deriv (fun τ' : ℝ => q τ' x₀) s - eps) s := by
-        have hraw := (hlin.sub hconst).sub heps
-        rw [show ((fun τ' : ℝ => τ' * q τ' x₀) - (fun _ : ℝ => n / 2)) -
-          (fun τ' : ℝ => eps * τ') =
-            (fun τ' : ℝ => τ' * q τ' x₀ - n / 2 - eps * τ') by rfl] at hraw
-        simpa only [sub_zero] using hraw
-      simpa [H, hval] using hmain
+        (deriv (fun τ' : ℝ => H eps τ' x₀) s) s :=
+      hHder.congr_deriv hval.symm
     have htime : 0 ≤ deriv (fun τ' : ℝ => H eps τ' x₀) s :=
       deriv_nonneg_at_right_endpoint_of_isMaxOn_Icc hspos hzmax hder
     have hxmax : IsLocalMax (H eps s) x₀ := by
@@ -2388,15 +2404,8 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
         (hqslice s hsreg) x₀ := by
         rw [laplacianAt_eq_delta (I := I) G s (hqslice s hsreg) hconn]
         rw [hGmetric s (D.regular_subset hsreg)]
-      have hcanc : 2 * g.inner x₀ (gradientFun (I := I) g (f s) x₀) (gradientFun (I := I) g
-        (q s) x₀) = 0 := by
-        rw [hgradq']
-        ring
-      have hev0' : deriv (fun τ' : ℝ => q τ' x₀) s - laplacianOfSmooth (I := I) g (hqslice s hsreg) x₀ ≤
-          -(2 / n) * (q s x₀)^2 := by
-        nlinarith [hev0, hcanc]
       rw [hlapeq]
-      exact hev0'
+      simpa only [hgradq', mul_zero, zero_sub, neg_mul] using hev0
     have hlapH : laplacianAt (I := I) G s (H eps s) x₀ =
         s * laplacianAt (I := I) G s (q s) x₀ := by
       have hHdef : (H eps s) = fun y : M => s • q s y - (n / 2 + eps * s) := by
@@ -2407,53 +2416,22 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
         rw [laplacianAt_eq_delta (I := I) G s contMDiff_const hconn]
         rw [hGmetric s (D.regular_subset hsreg)]
         exact Δ_g_const (I := I) g (n / 2 + eps * s) x₀
-      have hsub_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞
-          (fun y : M => s • q s y - (n / 2 + eps * s)) := by
-        have hscd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => s • q s y) := by
-          have hmul : ContMDiff I 𝓘(ℝ, ℝ) ∞ ((fun _ : M => s) * q s) :=
-            contMDiff_const.mul (hqslice s hsreg)
-          rw [← show (fun _ : M => s) * q s = (fun y : M => s • q s y) by
-            funext y
-            simp]
-          exact hmul
-        exact hscd.sub contMDiff_const
+      have hscd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (s • q s) := by
+        change ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => s * q s y)
+        exact contMDiff_const.mul (hqslice s hsreg)
+      have hc_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => n / 2 + eps * s) :=
+        contMDiff_const
       have hdiff : laplacianAt (I := I) G s
           (fun y : M => s • q s y - (n / 2 + eps * s)) x₀ =
           laplacianAt (I := I) G s (s • q s) x₀ - laplacianAt (I := I) G s
             (fun _ : M => n / 2 + eps * s) x₀ := by
-        rw [laplacianAt_eq_delta (I := I) G s hsub_cd hconn]
-        have hscd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => s • q s y) := by
-          have hmul : ContMDiff I 𝓘(ℝ, ℝ) ∞ ((fun _ : M => s) * q s) :=
-            contMDiff_const.mul (hqslice s hsreg)
-          rw [← show (fun _ : M => s) * q s = (fun y : M => s • q s y) by
-            funext y
-            simp]
-          exact hmul
-        have hc_cd : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => n / 2 + eps * s) :=
-          contMDiff_const
-        change laplacianOfSmooth (I := I) (G.metric s) hsub_cd x₀ =
-          laplacianAt (I := I) G s (fun y : M => s • q s y) x₀ -
-            laplacianAt (I := I) G s (fun _ : M => n / 2 + eps * s) x₀
-        rw [laplacianAt_eq_delta (I := I) G s hscd hconn]
-        rw [laplacianAt_eq_delta (I := I) G s hc_cd hconn]
-        rw [hGmetric s (D.regular_subset hsreg)]
-        have hsum := Δ_g_add (I := I) g ⟨_, hscd⟩ ⟨_, ContMDiff.neg hc_cd⟩ x₀
-        have hneg := Δ_g_neg (I := I) g hc_cd (x := x₀)
-        have hc_eq : (fun y : M => s • q s y - (n / 2 + eps * s)) =ᶠ[𝓝 x₀]
-            (fun y : M => s • q s y + -(n / 2 + eps * s)) := by
-          rw [Filter.eventuallyEq_iff_exists_mem]
-          refine ⟨Set.univ, Filter.univ_mem, ?_⟩
-          intro y hy
-          ring
-        have hbridge := Δ_g_congr_of_eventuallyEq (I := I) g hsub_cd
-          (hscd.add (ContMDiff.neg hc_cd)) hc_eq
-        unfold laplacianOfSmooth
-        rw [hbridge]
-        change ΔG (I := I) g
-            (⟨_, hscd⟩ + ⟨_, ContMDiff.neg hc_cd⟩) x₀ = _
-        rw [hsum]
-        rw [hneg]
-        ring
+        apply laplacianAt_sub (I := I) G s
+        · intro y
+          exact hscd.mdifferentiableAt (x := y) (by simp)
+        · intro y
+          exact hc_cd.mdifferentiableAt (x := y) (by simp)
+        · exact gradientFun_mdiffAt (I := I) (G.metric s) hscd x₀
+        · exact gradientFun_mdiffAt (I := I) (G.metric s) hc_cd x₀
       have hlapS : laplacianAt (I := I) G s (s • q s) x₀ =
           s * laplacianAt (I := I) G s (q s) x₀ := by
         exact laplacianAt_smul (I := I) G s s
@@ -2469,76 +2447,17 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
           s * (-(2 / n) * (q s x₀)^2) :=
         mul_le_mul_of_nonneg_left hdq_Δq hspos.le
       have hrewrite : s * (-(2 / n) * (q s x₀)^2) = -((2 * s / n) * (q s x₀)^2) := by
-        field_simp [n, hspos.ne']
+        ring
       rw [hrewrite] at hlin2
-      linarith
+      linarith only [hlin2]
     have hnonneg : 0 ≤ deriv (fun τ' : ℝ => H eps τ' x₀) s -
-        laplacianAt (I := I) G s (H eps s) x₀ := by
-      linarith [htime, hlap]
-    have hqbig : n / (2 * s) < q s x₀ := by
-      have hHpos' : 0 < s * q s x₀ - n / 2 - eps * s := by
-        simpa [H] using hmpos
-      have hn : 0 < n := by
-        dsimp [n]
-        exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
-      have hs2 : 0 < 2 * s := mul_pos zero_lt_two hspos
-      have hq_gt : n / (2 * s) + eps < q s x₀ := by
-        have hmain : n / 2 + eps * s < s * q s x₀ := by linarith
-        have hmain' : n / 2 + eps * s < q s x₀ * s := by nlinarith [hmain]
-        have hdiv : (n / 2 + eps * s) / s < q s x₀ :=
-          (div_lt_iff₀ hspos).mpr hmain'
-        have hrewrite : (n / 2 + eps * s) / s = n / (2 * s) + eps := by
-          field_simp [hspos.ne']
-        simpa [hrewrite] using hdiv
-      linarith
-    have hneg : q s x₀ - (2 * s / n) * (q s x₀)^2 - eps < 0 := by
-      have hn : 0 < n := by
-        dsimp [n]
-        exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
-      have hqpos : 0 < q s x₀ := lt_trans
-        (div_pos hn (mul_pos zero_lt_two hspos)) hqbig
-      have h1 : 1 - (2 * s / n) * q s x₀ < 0 := by
-        have hmul : (2 * s / n) * q s x₀ > (2 * s / n) * (n / (2 * s)) :=
-          mul_lt_mul_of_pos_left hqbig
-            (div_pos (mul_pos zero_lt_two hspos) hn)
-        have hcancel : (2 * s / n) * (n / (2 * s)) = 1 := by
-          field_simp [hspos.ne', hn.ne']
-        have hmul' : 1 < (2 * s / n) * q s x₀ := by
-          simpa [hcancel] using hmul
-        linarith
-      have hq_main : q s x₀ - (2 * s / n) * (q s x₀)^2 < 0 := by
-        have hfactor : q s x₀ - (2 * s / n) * (q s x₀)^2 =
-            q s x₀ * (1 - (2 * s / n) * q s x₀) := by ring
-        rw [hfactor]
-        exact mul_neg_of_pos_of_neg hqpos h1
-      linarith
+        laplacianAt (I := I) G s (H eps s) x₀ :=
+      sub_nonneg.mpr (hlap.trans htime)
+    have hneg : q s x₀ - (2 * s / n) * (q s x₀)^2 - eps < 0 :=
+      liYau_barrier_strict_neg n s (q s x₀) eps hn hspos heps hmpos
     exact (lt_irrefl (0 : ℝ))
       (lt_of_le_of_lt (le_trans hnonneg hineq) hneg)
-  have hfin : ∀ eps : ℝ, 0 < eps → H eps t x ≤ 0 :=
-    fun eps heps => hH_nonpos eps heps
-  have hqt : liYauQuantity g f t x ≤ n / (2 * t) := by
-    have htq_le : t * liYauQuantity g f t x - n / 2 ≤ 0 := by
-      by_contra hnot
-      have hpos : 0 < t * liYauQuantity g f t x - n / 2 := lt_of_not_ge hnot
-      let eps : ℝ := (t * liYauQuantity g f t x - n / 2) / (2 * t)
-      have heps_pos : 0 < eps := div_pos hpos (mul_pos zero_lt_two ht0)
-      have hfin_eps : H eps t x ≤ 0 := hfin eps heps_pos
-      have hle : t * liYauQuantity g f t x - n / 2 ≤ eps * t := by
-        simpa [H, eps] using hfin_eps
-      have hrewrite : eps * t = (t * liYauQuantity g f t x - n / 2) / 2 := by
-        dsimp [eps]
-        field_simp [ht0.ne']
-      have heps_lt : eps * t < t * liYauQuantity g f t x - n / 2 := by
-        rw [hrewrite]
-        linarith
-      exact (not_le_of_gt heps_lt) hle
-    have htle : t * liYauQuantity g f t x ≤ n / 2 := by linarith
-    have hq2 : liYauQuantity g f t x * (2 * t) ≤ n := by
-      have h2tq : 2 * (t * liYauQuantity g f t x) ≤ n := by nlinarith [htle]
-      have hring : liYauQuantity g f t x * (2 * t) = 2 * (t * liYauQuantity g f t x) := by ring
-      rwa [hring]
-    exact (le_div_iff₀ (mul_pos zero_lt_two ht0)).mpr hq2
-  simpa [f, q, n] using hqt
+  exact liYau_barrier_limit n t (q t x) ht0 hH_nonpos
 
 omit [SigmaCompactSpace M] in
 theorem liYau_estimate_of_nonnegative_ricci_on

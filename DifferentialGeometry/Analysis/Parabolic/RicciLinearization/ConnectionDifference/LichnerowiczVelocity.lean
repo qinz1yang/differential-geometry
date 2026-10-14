@@ -86,9 +86,7 @@ private lemma unitModel_smul_two (g₀ : SmoothRiemannianMetric I M)
     (c : ℝ) (T : SmoothCcTensor g₀ 0 2) (x : M) :
     unitModel (I := I) (M := M) g₀ 2 (c • T) x =
       c • unitModel (I := I) (M := M) g₀ 2 T x := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
-    smul_apply, Tensor0SSpace.toModel_smul]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -96,9 +94,7 @@ private lemma unitModel_add_two (g₀ : SmoothRiemannianMetric I M)
     (S S' : SmoothCcTensor g₀ 0 2) (x : M) :
     unitModel (I := I) (M := M) g₀ 2 (S + S') x =
       unitModel (I := I) (M := M) g₀ 2 S x + unitModel (I := I) (M := M) g₀ 2 S' x := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-    add_apply, Tensor0SSpace.toModel_add]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -155,16 +151,7 @@ private lemma ccTensorBilin_smul_c (g : SmoothRiemannianMetric I M) (c : ℝ)
     (S : SmoothCcTensor g 0 2) (b : M) (p q : TangentSpace I b) :
     smoothCcTensorBilinForm (I := I) g (c • S) b p q = c * smoothCcTensorBilinForm (I := I) g S b p
       q := by
-  rw [ccTensorBilin_apply, ccTensorBilin_apply]
-  have hmulti : (ccTensorMultilinear (I := I) g (c • S) b : Tensor0SBundle.Tensor0SSpace 2 I b) =
-      c • (ccTensorMultilinear (I := I) g S b : Tensor0SBundle.Tensor0SSpace 2 I b) := by
-    unfold ccTensorMultilinear
-    rw [SmoothCcTensor.toSection_smul]
-    rfl
-  have hmodel : ccTensorModel (I := I) g (c • S) b = c • ccTensorModel (I := I) g S b := by
-    unfold ccTensorModel
-    rw [hmulti, Tensor0SBundle.Tensor0SSpace.toModel_smul]
-  rw [hmodel, smul_apply, smul_eq_mul]
+  rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -182,9 +169,7 @@ private lemma unitModel_smul_gen (g : SmoothRiemannianMetric I M) {n : ℕ}
     (c : ℝ) (W : SmoothCcTensor g 0 n) (x : M) :
     unitModel (I := I) (M := M) g n (c • W) x =
       c • unitModel (I := I) (M := M) g n W x := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
-    smul_apply, Tensor0SBundle.Tensor0SSpace.toModel_smul]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -192,9 +177,7 @@ private lemma unitModel_sub_gen (g : SmoothRiemannianMetric I M) {n : ℕ}
     (S S' : SmoothCcTensor g 0 n) (x : M) :
     unitModel (I := I) (M := M) g n (S - S') x =
       unitModel (I := I) (M := M) g n S x - unitModel (I := I) (M := M) g n S' x := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    sub_apply, Tensor0SBundle.Tensor0SSpace.toModel_sub]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -1434,6 +1417,166 @@ private lemma finCons_cons_pair_eq {F : Type*} (a b : F) (v : Fin 2 → F) :
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
+private lemma lichnerowiczCoefficient_unitModelTangent
+  (g₀ g₁ : SmoothRiemannianMetric I M) (Q : SmoothCcTensor g₀ 0 4)
+  (x : M) (v : Fin 2 → TangentSpace I x) : unitModelTangent (I := I) (M := M) g₀ 2
+    (operatorFieldApply (I := I) (M := M) g₀ 4 2
+      (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁ -
+        (1 / 2 : ℝ) • traceHessianCoeff (I := I) (M := M) g₀ g₁)
+      Q) x v =
+    (1 / 2 : ℝ) *
+      ((∑ k : Fin (Module.finrank ℝ E),
+          unitModelTangent (I := I) (M := M) g₀ 4 Q x
+                ![tangentSharpCovCLM (I := I) (M := M)
+                  g₁ x
+                  ((Module.finBasis ℝ E).cDualBasis k), v 0, v 1,
+                  modelBasisTangent (I := I) x (Module.finBasis ℝ E) k])
+        + (∑ k : Fin (Module.finrank ℝ E),
+            unitModelTangent (I := I) (M := M) g₀ 4 Q x
+                ![tangentSharpCovCLM (I := I) (M := M)
+                  g₁ x
+                  ((Module.finBasis ℝ E).cDualBasis k), v 1, v 0,
+                  modelBasisTangent (I := I) x (Module.finBasis ℝ E) k])
+        - (∑ k : Fin (Module.finrank ℝ E),
+            unitModelTangent (I := I) (M := M) g₀ 4 Q x
+                ![tangentSharpCovCLM (I := I) (M := M)
+                  g₁ x
+                  ((Module.finBasis ℝ E).cDualBasis k),
+                  modelBasisTangent (I := I) x (Module.finBasis ℝ E) k, v 0, v 1]))
+    - (1 / 2 : ℝ) *
+        (∑ k : Fin (Module.finrank ℝ E),
+          unitModelTangent (I := I) (M := M) g₀ 4 Q x
+                ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
+                  g₁ x
+                  ((Module.finBasis ℝ E).cDualBasis k),
+                  modelBasisTangent (I := I) x (Module.finBasis ℝ E) k]) := by
+  classical
+  rw [operatorFieldApplication_sub_left, operatorFieldApplication_smul_left,
+    unitModelTangent_sub_gen, unitModelTangent_smul_gen]
+  rw [unitModelTangent_eq_unitModel, unitModelTangent_eq_unitModel]
+  rw [ricciDeTurckPrincipalCoefficient_operatorFieldApplication_eq_combinedTrace (I := I) (M := M) g₀
+    g₁ Q x
+      (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i))]
+  rw [traceHessianCoeff_apply_eq (I := I) (M := M) g₀
+    g₁ Q x
+      (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i))]
+  simp_rw [unitModel_eq_unitModelTangent_modelArgs]
+  have hargsFront : ∀ (k : Fin (Module.finrank ℝ E)) (p q : TangentSpace I x),
+      (fun i => tangentOfModel (I := I) x
+        ((Fin.cons
+          (cometricLmodel (I := I) g₁ x
+            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              ((Module.finBasis ℝ E).cDualBasis k)))
+          ![tangentSpaceModelContinuousLinearEquiv (I := I) x p,
+            tangentSpaceModelContinuousLinearEquiv (I := I) x q,
+            (Module.finBasis ℝ E) k] : Fin 4 → E) i)) =
+        ![tangentSharpCovCLM (I := I) (M := M)
+            g₁ x
+            ((Module.finBasis ℝ E).cDualBasis k), p, q,
+          modelBasisTangent (I := I) x (Module.finBasis ℝ E) k] := by
+    intro k p q
+    funext i
+    fin_cases i
+    · rfl
+    · exact ContinuousLinearEquiv.symm_apply_apply _ _
+    · exact ContinuousLinearEquiv.symm_apply_apply _ _
+    · rfl
+  have hargsPair : ∀ k : Fin (Module.finrank ℝ E),
+      (fun i => tangentOfModel (I := I) x
+        ((Fin.cons
+          (cometricLmodel (I := I) g₁ x
+            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              ((Module.finBasis ℝ E).cDualBasis k)))
+          (Fin.cons ((Module.finBasis ℝ E) k)
+            (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))) : Fin 4 → E) i)) =
+        ![tangentSharpCovCLM (I := I) (M := M)
+            g₁ x
+            ((Module.finBasis ℝ E).cDualBasis k),
+          modelBasisTangent (I := I) x (Module.finBasis ℝ E) k, v 0, v 1] := by
+    intro k
+    funext i
+    fin_cases i
+    · rfl
+    · rfl
+    · exact ContinuousLinearEquiv.symm_apply_apply _ _
+    · exact ContinuousLinearEquiv.symm_apply_apply _ _
+  have htrace : ∀ k : Fin (Module.finrank ℝ E),
+      ContinuousMultilinearMap.domDomCongr traceHessianSlotPerm
+          (Tensor0SBundle.Tensor0SSpace.toModel
+            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
+                Tensor0SBundle.Tensor0SSpace 4 I x from
+              Q.toSection x)
+              (unitTensor (I := I) (M := M) x)))
+          (Fin.cons (cometricLmodel (I := I) g₁ x
+              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                ((Module.finBasis ℝ E).cDualBasis k)))
+            (Fin.cons ((Module.finBasis ℝ E) k)
+              (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j)))) =
+      unitModelTangent (I := I) (M := M) g₀ 4 Q x
+                ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
+                  g₁ x
+                  ((Module.finBasis ℝ E).cDualBasis k),
+                  modelBasisTangent (I := I) x (Module.finBasis ℝ E) k] := by
+    intro k
+    rw [ContinuousMultilinearMap.domDomCongr_apply]
+    change unitModel (I := I) (M := M) g₀ 4
+        Q x _ = _
+    rw [unitModel_eq_unitModelTangent_modelArgs]
+    have hp0 : traceHessianSlotPerm 0 = 2 := by decide
+    have hp1 : traceHessianSlotPerm 1 = 3 := by decide
+    have hp2 : traceHessianSlotPerm 2 = 0 := by decide
+    have hp3 : traceHessianSlotPerm 3 = 1 := by decide
+    have hargs : (fun i => tangentOfModel (I := I) x
+        ((Fin.cons
+          (cometricLmodel (I := I) g₁ x
+            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+              ((Module.finBasis ℝ E).cDualBasis k)))
+          (Fin.cons ((Module.finBasis ℝ E) k)
+            (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))) : Fin 4 → E)
+          (traceHessianSlotPerm i))) =
+      ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
+        g₁ x
+        ((Module.finBasis ℝ E).cDualBasis k),
+        modelBasisTangent (I := I) x (Module.finBasis ℝ E) k] := by
+      funext i
+      fin_cases i
+      · have h := congrFun (hargsPair k) (traceHessianSlotPerm (0 : Fin 4))
+        rw [hp0] at h
+        exact h
+      · have h := congrFun (hargsPair k) (traceHessianSlotPerm (1 : Fin 4))
+        rw [hp1] at h
+        exact h
+      · have h := congrFun (hargsPair k) (traceHessianSlotPerm (2 : Fin 4))
+        rw [hp2] at h
+        exact h
+      · have h := congrFun (hargsPair k) (traceHessianSlotPerm (3 : Fin 4))
+        rw [hp3] at h
+        exact h
+    rw [hargs]
+  simp_rw [hargsFront, hargsPair]
+  rw [show (∑ k : Fin (Module.finrank ℝ E),
+      ContinuousMultilinearMap.domDomCongr traceHessianSlotPerm
+          (Tensor0SBundle.Tensor0SSpace.toModel
+            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
+                Tensor0SBundle.Tensor0SSpace 4 I x from
+              Q.toSection x)
+              (unitTensor (I := I) (M := M) x)))
+          (Fin.cons (cometricLmodel (I := I) g₁ x
+              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
+                ((Module.finBasis ℝ E).cDualBasis k)))
+            (Fin.cons ((Module.finBasis ℝ E) k)
+              (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))))) =
+      ∑ k : Fin (Module.finrank ℝ E),
+        unitModelTangent (I := I) (M := M) g₀ 4 Q x
+                ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
+                  g₁ x
+                  ((Module.finBasis ℝ E).cDualBasis k),
+                  modelBasisTangent (I := I) x (Module.finBasis ℝ E) k] from
+    Finset.sum_congr rfl (fun k _ => htrace k)]
+  rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+
+omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem linearizedRicciAt_eq_lichnerowicz_velocitySecondCovGrad
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -1447,184 +1590,6 @@ theorem linearizedRicciAt_eq_lichnerowicz_velocitySecondCovGrad
           (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
           (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s)) x v := by
   classical
-  have hD4rfl : ∀ (m : Fin 4 → TangentSpace I x),
-      unitModelTangent (I := I) (M := M) g₀ 4 (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s) x m =
-        unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
-              (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
-                (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x m := fun m => rfl
-  have hconv : ∀ k : Fin (Module.finrank ℝ E),
-      sharpCovCLM (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                  ((Module.finBasis ℝ E).cDualBasis k) =
-        cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)) := fun k => rfl
-  have hRHS : unitModelTangent (I := I) (M := M) g₀ 2
-      (operatorFieldApply (I := I) (M := M) g₀ 4 2
-        (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
-        (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s)) x v =
-      (1 / 2 : ℝ) *
-        ((∑ k : Fin (Module.finrank ℝ E),
-            unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
-              (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
-                (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                  ![tangentSharpCovCLM (I := I) (M := M)
-                    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                    ((Module.finBasis ℝ E).cDualBasis k), v 0, v 1,
-                    modelBasisTangent (I := I) x (Module.finBasis ℝ E) k])
-          + (∑ k : Fin (Module.finrank ℝ E),
-              unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
-              (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
-                (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                  ![tangentSharpCovCLM (I := I) (M := M)
-                    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                    ((Module.finBasis ℝ E).cDualBasis k), v 1, v 0,
-                    modelBasisTangent (I := I) x (Module.finBasis ℝ E) k])
-          - (∑ k : Fin (Module.finrank ℝ E),
-              unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
-              (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
-                (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                  ![tangentSharpCovCLM (I := I) (M := M)
-                    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                    ((Module.finBasis ℝ E).cDualBasis k),
-                    modelBasisTangent (I := I) x (Module.finBasis ℝ E) k, v 0, v 1]))
-      - (1 / 2 : ℝ) *
-          (∑ k : Fin (Module.finrank ℝ E),
-            unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
-              (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
-                (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                  ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
-                    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                    ((Module.finBasis ℝ E).cDualBasis k),
-                    modelBasisTangent (I := I) x (Module.finBasis ℝ E) k]) := by
-    rw [show linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s =
-        ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) -
-          (1 / 2 : ℝ) • traceHessianCoeff (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) from rfl]
-    rw [operatorFieldApplication_sub_left, operatorFieldApplication_smul_left,
-      unitModelTangent_sub_gen, unitModelTangent_smul_gen]
-    rw [unitModelTangent_eq_unitModel, unitModelTangent_eq_unitModel]
-    rw [ricciDeTurckPrincipalCoefficient_operatorFieldApplication_eq_combinedTrace (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s) x
-        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i))]
-    rw [traceHessianCoeff_apply_eq (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s) x
-        (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i))]
-    simp_rw [unitModel_eq_unitModelTangent_modelArgs]
-    have hargsFront : ∀ (k : Fin (Module.finrank ℝ E)) (p q : TangentSpace I x),
-        (fun i => tangentOfModel (I := I) x
-          ((Fin.cons
-            (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)))
-            ![tangentSpaceModelContinuousLinearEquiv (I := I) x p,
-              tangentSpaceModelContinuousLinearEquiv (I := I) x q,
-              (Module.finBasis ℝ E) k] : Fin 4 → E) i)) =
-          ![tangentSharpCovCLM (I := I) (M := M)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-              ((Module.finBasis ℝ E).cDualBasis k), p, q,
-            modelBasisTangent (I := I) x (Module.finBasis ℝ E) k] := by
-      intro k p q
-      funext i
-      fin_cases i <;> simp [tangentSharpCovCLM, modelBasisTangent_apply, tangentOfModel, ← hconv k]
-    have hargsPair : ∀ k : Fin (Module.finrank ℝ E),
-        (fun i => tangentOfModel (I := I) x
-          ((Fin.cons
-            (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)))
-            (Fin.cons ((Module.finBasis ℝ E) k)
-              (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))) : Fin 4 → E) i)) =
-          ![tangentSharpCovCLM (I := I) (M := M)
-              (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-              ((Module.finBasis ℝ E).cDualBasis k),
-            modelBasisTangent (I := I) x (Module.finBasis ℝ E) k, v 0, v 1] := by
-      intro k
-      funext i
-      fin_cases i
-      · simp [tangentSharpCovCLM, modelBasisTangent_apply, tangentOfModel, ← hconv k]
-      · simp [tangentSharpCovCLM, modelBasisTangent_apply, tangentOfModel, ← hconv k]
-      · exact ContinuousLinearEquiv.symm_apply_apply _ _
-      · exact ContinuousLinearEquiv.symm_apply_apply _ _
-    have htrace : ∀ k : Fin (Module.finrank ℝ E),
-        ContinuousMultilinearMap.domDomCongr traceHessianSlotPerm
-            (Tensor0SBundle.Tensor0SSpace.toModel
-              ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-                  Tensor0SBundle.Tensor0SSpace 4 I x from
-                (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s).toSection x)
-                (unitTensor (I := I) (M := M) x)))
-            (Fin.cons (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)))
-              (Fin.cons ((Module.finBasis ℝ E) k)
-                (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j)))) =
-        unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
-              (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
-                (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                  ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
-                    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                    ((Module.finBasis ℝ E).cDualBasis k),
-                    modelBasisTangent (I := I) x (Module.finBasis ℝ E) k] := by
-      intro k
-      rw [ContinuousMultilinearMap.domDomCongr_apply]
-      change unitModel (I := I) (M := M) g₀ 4
-          (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s) x _ = _
-      rw [unitModel_eq_unitModelTangent_modelArgs]
-      have hp0 : traceHessianSlotPerm 0 = 2 := by decide
-      have hp1 : traceHessianSlotPerm 1 = 3 := by decide
-      have hp2 : traceHessianSlotPerm 2 = 0 := by decide
-      have hp3 : traceHessianSlotPerm 3 = 1 := by decide
-      have hargs : (fun i => tangentOfModel (I := I) x
-          ((Fin.cons
-            (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)))
-            (Fin.cons ((Module.finBasis ℝ E) k)
-              (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))) : Fin 4 → E)
-            (traceHessianSlotPerm i))) =
-        ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-          ((Module.finBasis ℝ E).cDualBasis k),
-          modelBasisTangent (I := I) x (Module.finBasis ℝ E) k] := by
-        funext i
-        fin_cases i
-        · have h := congrFun (hargsPair k) (traceHessianSlotPerm (0 : Fin 4))
-          rw [hp0] at h
-          exact h
-        · have h := congrFun (hargsPair k) (traceHessianSlotPerm (1 : Fin 4))
-          rw [hp1] at h
-          exact h
-        · have h := congrFun (hargsPair k) (traceHessianSlotPerm (2 : Fin 4))
-          rw [hp2] at h
-          exact h
-        · have h := congrFun (hargsPair k) (traceHessianSlotPerm (3 : Fin 4))
-          rw [hp3] at h
-          exact h
-      rw [hargs]
-      exact hD4rfl _
-    simp_rw [hargsFront, hargsPair, hD4rfl]
-    rw [show (∑ k : Fin (Module.finrank ℝ E),
-        ContinuousMultilinearMap.domDomCongr traceHessianSlotPerm
-            (Tensor0SBundle.Tensor0SSpace.toModel
-              ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-                  Tensor0SBundle.Tensor0SSpace 4 I x from
-                (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s).toSection x)
-                (unitTensor (I := I) (M := M) x)))
-            (Fin.cons (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)))
-              (Fin.cons ((Module.finBasis ℝ E) k)
-                (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))))) =
-        ∑ k : Fin (Module.finrank ℝ E),
-          unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
-              (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
-                (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
-                  ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
-                    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-                    ((Module.finBasis ℝ E).cDualBasis k),
-                    modelBasisTangent (I := I) x (Module.finBasis ℝ E) k] from
-      Finset.sum_congr rfl (fun k _ => htrace k)]
-    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  rw [hRHS]
   let g₁ : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
   let W : SmoothCcTensor g₁ 0 2 := realizedVelocityCc (I := I) g₀ T T' hδ hδ' s
@@ -1638,6 +1603,11 @@ theorem linearizedRicciAt_eq_lichnerowicz_velocitySecondCovGrad
     modelBasisTangent (I := I) x (Module.finBasis ℝ E)
   let Tm : Fin (Module.finrank ℝ E) → TangentSpace I x := fun k =>
     tangentSharpCovCLM (I := I) (M := M) g₁ x ((Module.finBasis ℝ E).cDualBasis k)
+  rw [show linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s =
+      ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁ -
+        (1 / 2 : ℝ) • traceHessianCoeff (I := I) (M := M) g₀ g₁ from rfl]
+  rw [lichnerowiczCoefficient_unitModelTangent (I := I) g₀ g₁
+    (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s) x v]
   have hks := linearizedRicciAt_eq_palatini_covDeriv (I := I) (g₀ := g₀) (T := T) (T' := T')
     (x := x) (v := v 0) (w := v 1) hδ_lt hδ hδ'_lt hδ' (s₀ := s) hs
   rw [hks]
@@ -1785,8 +1755,7 @@ theorem linearizedRicciAt_eq_lichnerowicz_velocitySecondCovGrad
           Tensor0SBundle.Tensor0SSpace.eval D ![v 0, Tc i, Bc i, v 1] := by
         simpa only [Bc, Tc] using
           slotPair_diag_swap_tangent (I := I) g₁ x D (v 0) (v 1)
-  rw [hTA1, hTA2, hTA3, hTB2, hmid]
-  ring
+  rw [hTA1, hTA2, hTA3, hTB2, hmid, add_sub_cancel_left]
 
 end TensorSpectral
 end Parabolic

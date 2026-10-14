@@ -133,8 +133,6 @@ theorem localFaces_corner_STR (c : rows_STR.circle.Base) (hV : phiVert_STR c = 0
       isOpen_lt (continuous_phiL_STR _) continuous_const⟩
   have hcard : ({labVert_STR, labBall_STR} : Finset Lab_STR).card = 2 :=
     Finset.card_pair labVert_ne_labBall_STR
-  have hn := norm_q_sq_STR c
-  have hr := re_q_STR c
   have hv0 : vOf_STR c 0 = 4 / 5 := by
     have h : reL_STR (vOf_STR c) = 4 / 5 := by
       simp only [phiBall_STR, gBall_STR] at hB
@@ -147,7 +145,8 @@ theorem localFaces_corner_STR (c : rows_STR.circle.Base) (hV : phiVert_STR c = 0
     simp only [phiVert_STR, gVert_STR] at hV
     rw [hnv, hv0, h0] at hV
     norm_num at hV
-  refine ⟨U, hA, {labVert_STR, labBall_STR}, phiL_STR, rfl, by omega, by omega, ?_, ?_, ?_⟩
+  refine ⟨U, hA, {labVert_STR, labBall_STR}, phiL_STR, rfl,
+    by rw [hcard]; decide, hcard.le, ?_, ?_, ?_⟩
   · intro g hg
     refine ⟨(contMDiff_phiL_STR g).contMDiffOn, ?_, ?_⟩
     · rcases Finset.mem_insert.mp hg with rfl | hg
@@ -165,13 +164,12 @@ theorem localFaces_corner_STR (c : rows_STR.circle.Base) (hV : phiVert_STR c = 0
       ⟨labVert_STR, Finset.mem_insert_self _ _⟩
     let kB : ({labVert_STR, labBall_STR} : Finset Lab_STR) :=
       ⟨labBall_STR, Finset.mem_insert_of_mem (Finset.mem_singleton_self _)⟩
-    obtain ⟨a, ha⟩ : ∃ a : ℝ, a = v kV := ⟨_, rfl⟩
-    obtain ⟨b, hb⟩ : ∃ b : ℝ, b = v kB := ⟨_, rfl⟩
+    let a : ℝ := v kV
+    let b : ℝ := v kB
     let w : EuclideanSpace ℝ (Fin 2) :=
-      b • EuclideanSpace.single (0 : Fin 2) (1 : ℝ) +
-        ((a / 2 - vOf_STR c 0 * b) / vOf_STR c 1) • EuclideanSpace.single (1 : Fin 2) (1 : ℝ)
-    have hw0 : w 0 = b := by simp [w]
-    have hw1 : w 1 = (a / 2 - vOf_STR c 0 * b) / vOf_STR c 1 := by simp [w]
+      WithLp.toLp 2 ![b, (a / 2 - vOf_STR c 0 * b) / vOf_STR c 1]
+    have hw0 : w 0 = b := rfl
+    have hw1 : w 1 = (a / 2 - vOf_STR c 0 * b) / vOf_STR c 1 := rfl
     have hdV : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (phiL_STR labVert_STR) c w =
         2 * (vOf_STR c 0 * w 0 + vOf_STR c 1 * w 1) :=
       (DFunLike.congr_fun (mfderiv_phiVert_STR c) w).trans (eval2_STR _ _)
@@ -185,10 +183,10 @@ theorem localFaces_corner_STR (c : rows_STR.circle.Base) (hV : phiVert_STR c = 0
         rw [hw0, hw1]
         rw [mul_comm (vOf_STR c 1), div_mul_cancel₀ _ hv1]
         ring
-      exact (hdV.trans e).trans ha
+      exact hdV.trans e
     · have hkk : k = kB := Subtype.ext (Finset.mem_singleton.mp hk)
       rw [hkk]
-      exact (hdB.trans hw0).trans hb
+      exact hdB.trans hw0
   · ext c'
     constructor
     · rintro ⟨hc', hU⟩

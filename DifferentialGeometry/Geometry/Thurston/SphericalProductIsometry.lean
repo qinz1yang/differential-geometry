@@ -102,53 +102,61 @@ theorem mfderiv_vertical_fst_eq_zero (p : SpatialNeckCylinder) :
   rw [h0] at h'
   linarith
 
+private theorem scaled_pairing_of_vertical_fst_eq_zero
+    (D : (E2 × ℝ) →L[ℝ] (E2 × ℝ)) (g₁ g₂ : E2 →L[ℝ] E2 →L[ℝ] ℝ)
+    (hmetric : ∀ V W : E2 × ℝ,
+      g₂ (D V).1 (D W).1 + (D V).2 * (D W).2 = g₁ V.1 W.1 + V.2 * W.2)
+    (hvertical : (D ((0, 1) : E2 × ℝ)).1 = 0)
+    (lam : ℝ) (v w : E2) (a c : ℝ) :
+    lam * g₂ (D (v, a)).1 (D (w, c)).1 + (D (v, a)).2 * (D (w, c)).2 =
+      lam * g₁ v w + a * c := by
+  let k : ℝ := (D (0, 1)).2
+  have hz₁ (x : E2) : g₁ 0 x = 0 :=
+    congrArg (fun L : E2 →L[ℝ] ℝ => L x) (map_zero g₁)
+  have hz₂ (x : E2) : g₂ 0 x = 0 :=
+    congrArg (fun L : E2 →L[ℝ] ℝ => L x) (map_zero g₂)
+  have hk : k * k = 1 := by
+    have h := hmetric (0, 1) (0, 1)
+    change g₂ (D (0, 1)).1 (D (0, 1)).1 + k * k = g₁ 0 0 + 1 * 1 at h
+    rw [hvertical, hz₂, hz₁, zero_add, zero_add, one_mul] at h
+    exact h
+  have hk_ne : k ≠ 0 := by
+    intro hzero
+    have h := hk
+    rw [hzero, zero_mul] at h
+    exact zero_ne_one h
+  have hhor (x : E2) : (D (x, 0)).2 = 0 := by
+    have h := hmetric (x, 0) (0, 1)
+    change g₂ (D (x, 0)).1 (D (0, 1)).1 + (D (x, 0)).2 * k = g₁ x 0 + 0 * 1 at h
+    rw [hvertical, map_zero, map_zero, zero_add, zero_mul, add_zero] at h
+    exact (mul_eq_zero.mp h).resolve_right hk_ne
+  have hS (x y : E2) : g₂ (D (x, 0)).1 (D (y, 0)).1 = g₁ x y := by
+    have h := hmetric (x, 0) (y, 0)
+    change g₂ (D (x, 0)).1 (D (y, 0)).1 + (D (x, 0)).2 * (D (y, 0)).2 =
+      g₁ x y + 0 * 0 at h
+    rw [hhor x, zero_mul, add_zero, zero_mul, add_zero] at h
+    exact h
+  have hsplit (x : E2) (b : ℝ) : D (x, b) = D (x, 0) + b • D (0, 1) := by
+    rw [← D.map_smul, ← D.map_add]
+    congr 1
+    refine Prod.ext ?_ ?_
+    · simp only [Prod.fst_add, Prod.smul_fst, smul_zero, add_zero]
+    · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul, mul_one, zero_add]
+  rw [hsplit v a, hsplit w c]
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, hvertical,
+    smul_zero, add_zero, smul_eq_mul]
+  rw [hS v w, hhor v, hhor w, zero_add, zero_add]
+  rw [mul_mul_mul_comm a k c k, hk, mul_one]
+
 include hΦ in
 theorem isometry_scaled (p : SpatialNeckCylinder) (lam : ℝ) (v w : E2) (a c : ℝ) :
     lam * (gS).inner (Φ p).1 (mfderiv CI CI Φ p ((v, a) : E2 × ℝ)).1
         (mfderiv CI CI Φ p ((w, c) : E2 × ℝ)).1 +
         (mfderiv CI CI Φ p ((v, a) : E2 × ℝ)).2 * (mfderiv CI CI Φ p ((w, c) : E2 × ℝ)).2 =
       lam * (gS).inner p.1 v w + a * c := by
-  let D : (E2 × ℝ) →L[ℝ] (E2 × ℝ) := mfderiv CI CI Φ p
-  have hu1 : (D (0, 1)).1 = 0 := mfderiv_vertical_fst_eq_zero Φ hΦ p
-  let k : ℝ := (D (0, 1)).2
-  have hsplit : ∀ (x : E2) (b : ℝ), D (x, b) = D (x, 0) + b • D (0, 1) := by
-    intro x b
-    rw [← D.map_smul, ← D.map_add]
-    congr 1
-    refine Prod.ext ?_ ?_
-    · simp
-    · simp
-  have hk : k * k = 1 := by
-    have h := isometry_components Φ hΦ p (0, 1) (0, 1)
-    change (gS).inner (Φ p).1 (D (0, 1)).1 (D (0, 1)).1 + k * k =
-      (gS).inner p.1 (0 : E2) (0 : E2) + 1 * 1 at h
-    rw [hu1, gS_inner_zero_left, gS_inner_zero_left] at h
-    linarith
-  have hhor : ∀ x : E2, (D (x, 0)).2 = 0 := by
-    intro x
-    have h := isometry_components Φ hΦ p (x, 0) (0, 1)
-    change (gS).inner (Φ p).1 (D (x, 0)).1 (D (0, 1)).1 + (D (x, 0)).2 * k =
-      (gS).inner p.1 x (0 : E2) + 0 * 1 at h
-    rw [hu1, gS_inner_zero_right, gS_inner_zero_right, zero_add, zero_mul, add_zero] at h
-    rcases mul_eq_zero.mp h with h' | h'
-    · exact h'
-    · rw [h'] at hk
-      norm_num at hk
-  have hS : ∀ x y : E2,
-      (gS).inner (Φ p).1 (D (x, 0)).1 (D (y, 0)).1 = (gS).inner p.1 x y := by
-    intro x y
-    have h := isometry_components Φ hΦ p (x, 0) (y, 0)
-    change (gS).inner (Φ p).1 (D (x, 0)).1 (D (y, 0)).1 + (D (x, 0)).2 * (D (y, 0)).2 =
-      (gS).inner p.1 x y + 0 * 0 at h
-    rw [hhor x, hhor y] at h
-    linarith
-  change lam * (gS).inner (Φ p).1 (D (v, a)).1 (D (w, c)).1 + (D (v, a)).2 * (D (w, c)).2 = _
-  rw [hsplit v a, hsplit w c]
-  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, hu1, smul_zero,
-    add_zero, smul_eq_mul]
-  rw [hS v w, hhor v, hhor w]
-  change lam * (gS).inner p.1 v w + (0 + a * k) * (0 + c * k) = _
-  linear_combination (a * c) * hk
+  exact scaled_pairing_of_vertical_fst_eq_zero (mfderiv CI CI Φ p)
+    ((gS).inner p.1) ((gS).inner (Φ p).1) (isometry_components Φ hΦ p)
+    (mfderiv_vertical_fst_eq_zero Φ hΦ p) lam v w a c
 
 include hΦ in
 theorem exists_cylinderIsometry_of_isometry :

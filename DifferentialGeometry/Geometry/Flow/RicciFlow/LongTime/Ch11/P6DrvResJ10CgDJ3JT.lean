@@ -826,8 +826,14 @@ theorem hDrvJ_of_drvRes_DT_Cg_DC_DJ3_JT {Cg : ℝ} (hCg : 4 ≤ Cg)
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DT_Cg_DC hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResE_DT_Cg_DC_of_DJ3_JT hder hanti ha₀ hC2 hres)
+  hDrvJ_of_drvRes_DT_Cg_DC (Cg := Cg) (P := P) (g := g) (F := F) (q := q)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+    (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb) (T₀ := T₀) (Qt := Qt)
+    hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (drvResE_DT_Cg_DC_of_DJ3_JT (P := P) (g := g) (F := F) (q := q)
+      (records := records) (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+      (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb) (T₀ := T₀) (Qt := Qt)
+      (a₀ := a₀) hder hanti ha₀ hC2 hres)
 
 /-- **桥孪生（`_JT`）**：`hDext_of_drvRes_DT_Cg_DC_DJ2_JP` 陈述逐字，`hres` 换 `_DJ3_JT` 版 + 引擎级 `ha₀`。 -/
 theorem hDext_of_drvRes_DT_Cg_DC_DJ3_JT {Cg : ℝ} (hCg : 4 ≤ Cg)

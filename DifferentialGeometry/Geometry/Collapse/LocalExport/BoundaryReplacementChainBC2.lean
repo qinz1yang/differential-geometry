@@ -305,7 +305,7 @@ theorem edge_full_marker_BC2
   subst hqx'
   have hp7 : q ∈ S.markerCore7_BAUGC m := by
     rw [← hm]
-    exact ⟨hx, by linarith [abs_nonneg (S.edgeEta_BIF j q)], by linarith⟩
+    exact ⟨hx, by linarith only [hη, hΔ0], by linarith only [hh, hΔ0]⟩
   have hvx : S.markerCLM_BAUGC m
       ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)) =
         S.rho (S.markerCentre_BAUGC m) := by
@@ -322,13 +322,13 @@ theorem edge_full_marker_BC2
   have hrpos : 0 < DP.stageRadius 1 (Sg 1)
       ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)) := by
     have : 0 < Sg 1 * S.rho q := mul_pos hSg (S.rho_pos q.val)
-    linarith [hr1]
+    linarith only [this, hr1]
   have hz : (actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.stage (Fin.castSucc 1) q.val) ∈
       ball ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))
         (DP.stageRadius 1 (Sg 1)
           ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))) := by
     rw [mem_ball, dist_eq_norm]
-    linarith [htube]
+    linarith only [htube, hrpos]
   have hz2 : S.markerCLM_BAUGC m (O.ambient
       ((actualSlotsV2_BAUGD S).stageProj 1 (C.toChain.stage (Fin.castSucc 1) q.val))) =
         S.rho (S.markerCentre_BAUGC m) :=

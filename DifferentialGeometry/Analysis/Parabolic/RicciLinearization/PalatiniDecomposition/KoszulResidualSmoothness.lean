@@ -1060,6 +1060,31 @@ private theorem palatiniTensorProdField_jointContMDiffOn (m k : ℕ) {S : Set �
 
 
 omit [SigmaCompactSpace M] in
+private lemma palatiniSection_smul_apply (g₀ : SmoothRiemannianMetric I M)
+    (r s : ℕ) (c : ℝ) (A : SmoothCcTensor g₀ r s) (x : M) (D : Tensor0SSpace r I x) :
+    (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+      (c • A).toSection x) D =
+      c • (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from A.toSection x) D := by
+  rw [SmoothCcTensor.toSection_smul]
+  rfl
+
+omit [SigmaCompactSpace M] in
+private lemma palatiniSGKWeightedTerm_unitEval (g₀ g₁ : SmoothRiemannianMetric I M)
+    (τ : Equiv.Perm (Fin 6)) (P S : SmoothCcTensor g₀ 0 2) (x : M) :
+    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
+      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g₁ τ P S).toSection x)
+      (unitTensor (I := I) (M := M) x) =
+    cometricDoubleTraceFib (I := I) g₁ 4 x
+      (unitEvalSection (I := I) (M := M) g₀ 6
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
+          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
+            (slotExtendIter (I := I) (M := M) g₀ 0 3 3
+              (koszulCovGradRaw (I := I) (M := M) g₀ S))
+            (koszulCovecCc (I := I) g₀ P))) x) := by
+  rw [sharpGradKoszulWeightedTerm, operatorFieldComposition_toSection]
+  rfl
+
+omit [SigmaCompactSpace M] in
 theorem ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_covariantJetJointSmoothness
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -1069,74 +1094,90 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_co
       (fun s => ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)) (δ := δ) (δ' := δ) := by
   classical
+  let gm : ℝ → SmoothRiemannianMetric I M :=
+    metricPerturbationPath (I := I) g₀ T 0 hδ hδZ
+  let Z (τ : Equiv.Perm (Fin 6)) : SmoothCcTensor g₀ 0 6 :=
+    rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
+      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
+        (slotExtendIter (I := I) (M := M) g₀ 0 3 3
+          (koszulCovGradRaw (I := I) (M := M) g₀ T))
+        (koszulCovecCc (I := I) g₀ T))
+  let V (τ : Equiv.Perm (Fin 6)) (q : M × ℝ) : Tensor0SSpace 4 I q.1 :=
+    cometricDoubleTraceFib (I := I) (gm q.2) 4 q.1
+      (unitEvalSection (I := I) (M := M) g₀ 6 (Z τ) q.1)
+  let W (s : ℝ) : SmoothCcTensor g₀ 0 4 :=
+    (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ (gm s)
+        sharpGradKoszulPermutationOne T T +
+      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ (gm s)
+        sharpGradKoszulPermutationTwo T T) -
+    (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ (gm s)
+        sharpGradKoszulPermutationThree T T +
+      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ (gm s)
+        sharpGradKoszulPermutationFour T T)
+  let Wv (q : M × ℝ) : Tensor0SSpace 4 I q.1 :=
+    (V sharpGradKoszulPermutationOne q + V sharpGradKoszulPermutationTwo q) -
+      (V sharpGradKoszulPermutationThree q + V sharpGradKoszulPermutationFour q)
+  have hW (q : M × ℝ) :
+      (show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
+        (W q.2).toSection q.1) (unitTensor (I := I) (M := M) q.1) = Wv q := by
+    dsimp only [W]
+    rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add,
+      SmoothCcTensor.toSection_add]
+    change
+      (((show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
+          (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ (gm q.2)
+            sharpGradKoszulPermutationOne T T).toSection q.1)
+          (unitTensor (I := I) (M := M) q.1) +
+        (show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
+          (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ (gm q.2)
+            sharpGradKoszulPermutationTwo T T).toSection q.1)
+          (unitTensor (I := I) (M := M) q.1)) -
+        ((show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
+          (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ (gm q.2)
+            sharpGradKoszulPermutationThree T T).toSection q.1)
+          (unitTensor (I := I) (M := M) q.1) +
+        (show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
+          (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ (gm q.2)
+            sharpGradKoszulPermutationFour T T).toSection q.1)
+          (unitTensor (I := I) (M := M) q.1))) = Wv q
+    rw [palatiniSGKWeightedTerm_unitEval, palatiniSGKWeightedTerm_unitEval,
+      palatiniSGKWeightedTerm_unitEval, palatiniSGKWeightedTerm_unitEval]
+  have hV : ∀ τ : Equiv.Perm (Fin 6),
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
+        (fun q : M × ℝ => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
+          (E := fun z : M => Tensor0SSpace 4 I z) q.1 (V τ q))
+        ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ)) := by
+    intro τ
+    have hZ : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 6 ℝ E)) ∞
+        (fun q : M × ℝ => TotalSpace.mk' (Tensor0SModel 6 ℝ E)
+          (E := fun z : M => Tensor0SSpace 6 I z) q.1
+          (unitEvalSection (I := I) (M := M) g₀ 6 (Z τ) q.1))
+        ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ)) :=
+      ((contMDiff_unitEvalSection (I := I) (M := M) g₀ 6 (Z τ)).comp_contMDiffOn
+        contMDiffOn_fst).mono (Set.subset_univ _)
+    exact cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 4)
+      g₀ T 0 hδ hδZ
+      (fun q : M × ℝ => unitEvalSection (I := I) (M := M) g₀ 6 (Z τ) q.1) hZ
+  have hX12 := palatiniJointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
+    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _
+    (hV sharpGradKoszulPermutationOne) (hV sharpGradKoszulPermutationTwo)
+  have hX34 := palatiniJointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
+    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _
+    (hV sharpGradKoszulPermutationThree) (hV sharpGradKoszulPermutationFour)
+  have hX := palatiniJointTotalSpace0S_sub_local (I := I) (M := M) (d := 4)
+    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hX12 hX34
   have hperY : ∀ (Y : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun x : M => Tensor0SSpace 2 I x⟯),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun p : M × ℝ => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
           (E := fun z : M => Tensor0SSpace 2 I z) p.1
-          (sharpGradKoszulBiContrFib (I := I) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) (p.2 • T) p.1 (Y p.1)))
+          (sharpGradKoszulBiContrFib (I := I) g₀ (gm p.2) (p.2 • T) p.1 (Y p.1)))
         ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ)) := by
     intro Y
-    have hZjoint : ∀ (τ : Equiv.Perm (Fin 6)),
-        ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 6 ℝ E)) ∞
-          (fun q : M × ℝ => TotalSpace.mk' (Tensor0SModel 6 ℝ E)
-            (E := fun z : M => Tensor0SSpace 6 I z) q.1
-            (unitEvalSection (I := I) (M := M) g₀ 6
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
-                (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                  (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                    (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                  (koszulCovecCc (I := I) g₀ T))) q.1))
-          ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ)) := fun τ =>
-      ((contMDiff_unitEvalSection (I := I) (M := M) g₀ 6
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-              (koszulCovGradRaw (I := I) (M := M) g₀ T))
-            (koszulCovecCc (I := I) g₀ T)))).comp_contMDiffOn
-        contMDiffOn_fst).mono (Set.subset_univ _)
-    have hV1 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 4)
-      g₀ T 0 hδ hδZ
-      (fun q : M × ℝ => unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)
-      (hZjoint sharpGradKoszulPermutationOne)
-    have hV2 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 4)
-      g₀ T 0 hδ hδZ
-      (fun q : M × ℝ => unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)
-      (hZjoint sharpGradKoszulPermutationTwo)
-    have hV3 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 4)
-      g₀ T 0 hδ hδZ
-      (fun q : M × ℝ => unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)
-      (hZjoint sharpGradKoszulPermutationThree)
-    have hV4 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 4)
-      g₀ T 0 hδ hδZ
-      (fun q : M × ℝ => unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)
-      (hZjoint sharpGradKoszulPermutationFour)
-    have hX12 := palatiniJointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
-      (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hV1 hV2
-    have hX34 := palatiniJointTotalSpace0S_add_local (I := I) (M := M) (d := 4)
-      (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hV3 hV4
-    have hX := palatiniJointTotalSpace0S_sub_local (I := I) (M := M) (d := 4)
-      (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) _ _ hX12 hX34
+    let TP (q : M × ℝ) := tensorProdWithCLM (I := I) 2 4 q.1 (Y q.1) (Wv q)
+    let RX (q : M × ℝ) := Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := q.1)
+      (ContinuousMultilinearMap.domDomCongr termPairTraceSlotPerm6 (Tensor0SSpace.toModel (TP q)))
+    let DT4 (q : M × ℝ) := cometricDoubleTraceFib (I := I) (gm q.2) 4 q.1 (RX q)
+    let DT2 (q : M × ℝ) := cometricDoubleTraceFib (I := I) (gm q.2) 2 q.1 (DT4 q)
     have hYj : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun q : M × ℝ => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
           (E := fun z : M => Tensor0SSpace 2 I z) q.1 (Y q.1))
@@ -1144,495 +1185,55 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_co
       (Y.contMDiff.comp_contMDiffOn contMDiffOn_fst).mono (Set.subset_univ _)
     have hTP := palatiniTensorProdField_jointContMDiffOn (I := I) (M := M) 2 4
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
-      (fun q : M × ℝ => Y q.1)
-      (fun q : M × ℝ => ((cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)) -
-        (cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1))))
-      hYj hX
+      (fun q : M × ℝ => Y q.1) Wv hYj hX
     have hRX := domDomCongrField_jointContMDiffOn (I := I) (M := M) (d := 6) termPairTraceSlotPerm6
-      (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
-      (fun q : M × ℝ => tensorProdWithCLM (I := I) 2 4 q.1 (Y q.1)
-        ((cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)) -
-        (cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1))))
-      hTP
+      (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) TP hTP
     have hDT4 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 4)
-      g₀ T 0 hδ hδZ
-      (fun q : M × ℝ => Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := q.1)
-          (ContinuousMultilinearMap.domDomCongr termPairTraceSlotPerm6
-            (Tensor0SSpace.toModel (tensorProdWithCLM (I := I) 2 4 q.1 (Y q.1)
-              ((cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)) -
-        (cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)))))))
-      hRX
+      g₀ T 0 hδ hδZ RX hRX
     have hDT2 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn (I := I) (p := 2)
-      g₀ T 0 hδ hδZ
-      (fun q : M × ℝ => cometricDoubleTraceFib (I := I)
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-        (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := q.1)
-          (ContinuousMultilinearMap.domDomCongr termPairTraceSlotPerm6
-            (Tensor0SSpace.toModel (tensorProdWithCLM (I := I) 2 4 q.1 (Y q.1)
-              ((cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)) -
-        (cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1))))))))
-      hDT4
+      g₀ T 0 hδ hδZ DT4 hDT4
     have hsmul := palatiniJointTotalSpace0S_smulFun_local (I := I) (M := M) (d := 2)
       (S := metricPerturbationPathDomain (δ := δ) (δ' := δ))
       (f := fun s : ℝ => (2 : ℝ) * (s * s))
       ((contDiff_const.mul (contDiff_id.mul contDiff_id) :
-        ContDiff ℝ ∞ (fun s : ℝ => (2 : ℝ) * (s * s))))
-      (fun q : M × ℝ => cometricDoubleTraceFib (I := I)
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 2 q.1
-        (cometricDoubleTraceFib (I := I)
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-        (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := q.1)
-          (ContinuousMultilinearMap.domDomCongr termPairTraceSlotPerm6
-            (Tensor0SSpace.toModel (tensorProdWithCLM (I := I) 2 4 q.1 (Y q.1)
-              ((cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)) -
-        (cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) +
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1)))))))))
-      hDT2
+        ContDiff ℝ ∞ (fun s : ℝ => (2 : ℝ) * (s * s)))) DT2 hDT2
     refine hsmul.congr (fun q hq => ?_)
     refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
       (E := fun z : M => Tensor0SSpace 2 I z) q.1 t) ?_
     have hs : q.2 ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) := hq.2
     have htie : ∀ (y : M) (v w : TangentSpace I y),
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2).inner y v w =
+        (gm q.2).inner y v w =
           g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ (q.2 • T) y v w := by
       intro y v w
       have h0 := metricPerturbationPath_inner_of_mem (I := I) g₀ T 0 hδ hδZ hs y v w
       rwa [show convexPerturbation (I := I) g₀ T 0 q.2 = q.2 • T from by
         rw [convexPerturbation, smul_zero, zero_add]] at h0
-    have h1 : sharpGradKoszulBiContrFib (I := I) g₀
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) (q.2 • T) q.1 (Y q.1) =
-        (show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 2 I q.1 from
-          (((2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne (q.2 • T) (q.2 • T) +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo (q.2 • T) (q.2 • T)) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree (q.2 • T) (q.2 • T) +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour (q.2 • T)
-                    (q.2 • T)))))).toSection q.1)) (Y q.1) := by
-      rw [← ricciCovariantTermSharpGradKoszulResidualField_eq_decomposition (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2)
-        (q.2 • T) (q.2 • T) htie]
-      rfl
-    rw [h1]
-    rw [sharpGradKoszulDecomposition_smul (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) T q.2]
-    rw [operatorFieldComposition_smul_right (I := I) (M := M) g₀ 2 6 2 (q.2 * q.2)
-      (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T))))]
-    rw [show ((show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 2 I q.1 from
-        (((2 : ℝ) • (q.2 * q.2) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T))))).toSection q.1))
-                    (Y q.1)) =
-        ((2 : ℝ) * (q.2 * q.2)) •
-          ((show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 2 I q.1 from
-            ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T))))).toSection q.1))
-                    (Y q.1)) from by
-      rw [show ((((2 : ℝ) • (q.2 * q.2) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T))))).toSection q.1)) =
-          (2 : ℝ) • (q.2 * q.2) • ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T))))).toSection q.1) from by
-        rw [SmoothCcTensor.toSection_smul, SmoothCcTensor.toSection_smul]; rfl]
-      rw [show (((2 : ℝ) • (q.2 * q.2) • ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T))))).toSection q.1)) : _) =
-          ((2 : ℝ) * (q.2 * q.2)) • ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T))))).toSection q.1) from by
-        rw [smul_smul]]
-      rfl]
+    change (show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 2 I q.1 from
+      (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
+        (gm q.2) (q.2 • T)).toSection q.1) (Y q.1) = _
+    rw [ricciCovariantTermSharpGradKoszulResidualField_eq_decomposition (I := I) (M := M)
+      g₀ (gm q.2) (q.2 • T) (q.2 • T) htie,
+      sharpGradKoszulDecomposition_smul (I := I) (M := M) g₀ (gm q.2) T q.2]
+    change (show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 2 I q.1 from
+      ((2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
+        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (gm q.2))
+        ((q.2 * q.2) • rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 (W q.2)))).toSection q.1)
+        (Y q.1) = _
+    rw [operatorFieldComposition_smul_right (I := I) (M := M) g₀ 2 6 2]
+    rw [palatiniSection_smul_apply, palatiniSection_smul_apply, smul_smul]
     refine congrArg (fun t => ((2 : ℝ) * (q.2 * q.2)) • t) ?_
-    rw [show ((show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 2 I q.1 from
-        ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2))
+    rw [operatorFieldComposition_toSection]
+    change cometricDoubleTraceFib (I := I) (gm q.2) 2 q.1
+      (cometricDoubleTraceFib (I := I) (gm q.2) 4 q.1
+        ((show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 6 I q.1 from
           (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T))))).toSection q.1))
-                    (Y q.1)) =
-        cometricDoubleTraceFib (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 2 q.1
-          (cometricDoubleTraceFib (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-            ((show Tensor0SSpace 2 I q.1 →L[ℝ] Tensor0SSpace 6 I q.1 from
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T)))).toSection q.1)
-                    (Y q.1))) from by
-      rw [operatorFieldComposition_toSection]
-      rfl]
-    rw [palatiniSGKProd_toSection (I := I) (M := M) g₀
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T)) q.1 (Y q.1)]
-    refine congrArg (fun t => cometricDoubleTraceFib (I := I)
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 2 q.1
-      (cometricDoubleTraceFib (I := I) (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1 t)) ?_
-    refine congrArg (fun t => Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := q.1)
-      (ContinuousMultilinearMap.domDomCongr termPairTraceSlotPerm6
-        (Tensor0SSpace.toModel (tensorProdWithCLM (I := I) 2 4 q.1 (Y q.1) t)))) ?_
-    rw [show ((show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
-        (((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T) -
-                (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T +
-                  sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T))).toSection q.1))
-        (unitTensor (I := I) (M := M) q.1) =
-        (((show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
-            (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T).toSection q.1)
-          (unitTensor (I := I) (M := M) q.1) +
-          (show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
-            (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T).toSection q.1)
-          (unitTensor (I := I) (M := M) q.1)) -
-          ((show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
-            (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T).toSection q.1)
-          (unitTensor (I := I) (M := M) q.1) +
-          (show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
-            (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T).toSection q.1)
-          (unitTensor (I := I) (M := M) q.1))) from by
-      rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add,
-        SmoothCcTensor.toSection_add]
-      rfl]
-    rw [show (show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
-        (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T).toSection q.1)
-        (unitTensor (I := I) (M := M) q.1) =
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) from by
-      rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationOne T T =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) from rfl]
-      rw [operatorFieldComposition_toSection]
-      rfl]
-    rw [show (show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
-        (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T).toSection q.1)
-        (unitTensor (I := I) (M := M) q.1) =
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) from by
-      rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationTwo T T =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) from rfl]
-      rw [operatorFieldComposition_toSection]
-      rfl]
-    rw [show (show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
-        (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T).toSection q.1)
-        (unitTensor (I := I) (M := M) q.1) =
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) from by
-      rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationThree T T =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) from rfl]
-      rw [operatorFieldComposition_toSection]
-      rfl]
-    rw [show (show Tensor0SSpace 0 I q.1 →L[ℝ] Tensor0SSpace 4 I q.1 from
-        (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T).toSection q.1)
-        (unitTensor (I := I) (M := M) q.1) =
-        cometricDoubleTraceFib (I := I)
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4 q.1
-          (unitEvalSection (I := I) (M := M) g₀ 6
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) q.1) from by
-      rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) sharpGradKoszulPermutationFour T T =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ q.2) 4)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-              (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-                (slotExtendIter (I := I) (M := M) g₀ 0 3 3
-                  (koszulCovGradRaw (I := I) (M := M) g₀ T))
-                (koszulCovecCc (I := I) g₀ T))) from rfl]
-      rw [operatorFieldComposition_toSection]
-      rfl]
+            (slotExtendIter (I := I) (M := M) g₀ 0 4 2 (W q.2))).toSection q.1) (Y q.1))) = DT2 q
+    rw [palatiniSGKProd_toSection (I := I) (M := M) g₀ (W q.2) q.1 (Y q.1), hW q]
   have hCLM := contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SModel 2 ℝ E) (V₁ := fun x : M => Tensor0SSpace 2 I x)
     (F₂ := Tensor0SModel 2 ℝ E) (V₂ := fun x : M => Tensor0SSpace 2 I x)
-    (φ := fun p : M × ℝ => sharpGradKoszulBiContrFib (I := I) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) (p.2 • T) p.1)
+    (φ := fun p : M × ℝ => sharpGradKoszulBiContrFib (I := I) g₀ (gm p.2) (p.2 • T) p.1)
     (S := metricPerturbationPathDomain (δ := δ) (δ' := δ)) hperY
   refine hCLM.congr (fun p _ => ?_)
   rfl

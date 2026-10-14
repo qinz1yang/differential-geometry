@@ -54,6 +54,25 @@ private lemma half_sq_three_term_le
     (1 / 2 : ℝ) ^ 2 * x ≤ 3 * q := by
   nlinarith
 
+private lemma lieCovJet_two_term_window_bound
+    {a b A B W : ℝ} (ha : a ≤ A * W) (hb : b ≤ B * W) :
+    2 * a + 2 * b ≤ (2 * A + 2 * B) * W := by
+  refine (add_le_add
+    (mul_le_mul_of_nonneg_left ha (by norm_num : (0 : ℝ) ≤ 2))
+    (mul_le_mul_of_nonneg_left hb (by norm_num : (0 : ℝ) ≤ 2))).trans (le_of_eq ?_)
+  ring
+
+private lemma lieCovJet_constant_window_bound
+    {c a W : ℝ} (hc : 0 ≤ c) (ha : 0 ≤ a) (hW : 1 ≤ W) :
+    2 * c + 2 * (a + W) ≤ (2 * c + 2 * a + 2) * W := by
+  have hC : 0 ≤ 2 * c + 2 * a :=
+    add_nonneg (mul_nonneg (by norm_num) hc) (mul_nonneg (by norm_num) ha)
+  calc
+    2 * c + 2 * (a + W) = (2 * c + 2 * a) + 2 * W := by ring
+    _ ≤ (2 * c + 2 * a) * W + 2 * W :=
+      add_le_add (le_mul_of_one_le_right hC hW) (le_refl (2 * W))
+    _ = (2 * c + 2 * a + 2) * W := by ring
+
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -107,8 +126,6 @@ private theorem endoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I
   have hone : (1 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow
       (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) :=
     Combinatorics.one_le_antidiagonalTupleGridWindow _ hbnn (by omega)
-  have hWnn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow
-      (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := le_trans zero_le_one hone
   rw [sieSplit (I := I) (M := M) g₀ g₁ s, iteratedCovGrad_add]
   rw [show ((iteratedCovGrad (I := I) g₀ (s + 1) (s + 1) i
         (slotInsertEndoCc (I := I) (M := M) g₀ s (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)) +
@@ -164,7 +181,7 @@ private theorem endoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I
       Sid i * Combinatorics.antidiagonalTupleGridWindow
         (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) :=
     le_trans (hSid i x) (le_mul_of_one_le_right (hSid_nn i) hone)
-  nlinarith [hA, hB, hWnn]
+  exact lieCovJet_two_term_window_bound hA hB
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -402,8 +419,6 @@ private theorem ptAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M
   have hone : (1 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow
       (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) :=
     Combinatorics.one_le_antidiagonalTupleGridWindow _ hbnn (by omega)
-  have hWnn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow
-      (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) := le_trans zero_le_one hone
   have hΦw : ∀ (i' : ℕ) (y : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + i') y
           ((iteratedCovGrad (I := I) g₀ (s + 2) s i'
@@ -481,7 +496,7 @@ private theorem ptAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M
   have hAw : SΦ i ≤ SΦ i * Combinatorics.antidiagonalTupleGridWindow
       (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (i + 1) :=
     le_mul_of_one_le_right (hSΦ_nn i) hone
-  nlinarith [hA, hAw, hB, hWnn]
+  exact (lieCovJet_two_term_window_bound hB (hA.trans hAw)).trans (le_of_eq (by ring))
 
 private theorem pairCap (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
@@ -668,7 +683,7 @@ private theorem revEndoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetri
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
                 ((ccTensor02Symm (I := I) (M := M) g₀ P).toSection x) := rfl
           rw [hred]
-          linarith [hz, hWnn]
+          exact hz.trans (le_add_of_nonneg_right hWnn)
       | (m + 1) =>
           refine le_trans
             (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.riemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_pointwise
@@ -686,8 +701,10 @@ private theorem revEndoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetri
               (Combinatorics.antidiagonalTupleGrid_le_window _ hbnn (by omega))
           have hnn : (0 : ℝ) ≤ (fr * d0) ^ 2 := by positivity
           rw [hgb]
-          linarith [hle, hnn]
-    linarith [hA, hB]
+          exact hle.trans (le_add_of_nonneg_left hnn)
+    exact add_le_add
+      (mul_le_mul_of_nonneg_left hA (by norm_num : (0 : ℝ) ≤ 2))
+      (mul_le_mul_of_nonneg_left hB (by norm_num : (0 : ℝ) ≤ 2))
   have hstep : fr ^ s * (2 * cid + 2 * ((fr * d0) ^ 2 +
       Combinatorics.antidiagonalTupleGridWindow
         (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (q + 1))) ≤
@@ -698,10 +715,9 @@ private theorem revEndoAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetri
     have hd : (0 : ℝ) ≤ (fr * d0) ^ 2 := by positivity
     set W : ℝ := Combinatorics.antidiagonalTupleGridWindow
       (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (q + 1) with hW_def
-    have hprod : (0 : ℝ) ≤ (2 * cid + 2 * (fr * d0) ^ 2) * (W - 1) :=
-      mul_nonneg (by linarith) (by linarith [hone])
     have hinner : 2 * cid + 2 * ((fr * d0) ^ 2 + W) ≤
-        (2 * cid + 2 * (fr * d0) ^ 2 + 2) * W := by nlinarith [hprod]
+        (2 * cid + 2 * (fr * d0) ^ 2 + 2) * W :=
+      lieCovJet_constant_window_bound hcid_nn hd hone
     calc fr ^ s * (2 * cid + 2 * ((fr * d0) ^ 2 + W))
         ≤ fr ^ s * ((2 * cid + 2 * (fr * d0) ^ 2 + 2) * W) :=
           mul_le_mul_of_nonneg_left hinner hfs
@@ -1086,6 +1102,21 @@ private lemma extSub (g₀ : SmoothRiemannianMetric I M) (X Y : SmoothCcTensor g
     DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtend_sub_cc,
     DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.slotExtend_sub_cc]
 
+private lemma lieCovJet_norm_sub_bound
+    {V : Type*} [SeminormedAddCommGroup V]
+    (A B : V) {KA KB c H J L : ℝ}
+    (hA : ‖A‖ ^ 2 ≤ KA * J)
+    (hB : ‖B‖ ^ 2 ≤ KB * (1 + L ^ 2) * J)
+    (hL : L ^ 2 = c * H) :
+    ‖B - A‖ ^ 2 ≤ (2 * KB + 2 * KA + 2 * KB * c * H) * J := by
+  have hsq := norm_sub_sq_le_two_sq
+    (norm_nonneg (B - A)) (norm_nonneg B) (norm_nonneg A) (norm_sub_le B A)
+  refine hsq.trans ((add_le_add
+    (mul_le_mul_of_nonneg_left hB (by norm_num : (0 : ℝ) ≤ 2))
+    (mul_le_mul_of_nonneg_left hA (by norm_num : (0 : ℝ) ≤ 2))).trans (le_of_eq ?_))
+  rw [hL]
+  ring
+
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower in
 theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -1124,10 +1155,8 @@ theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
   set KEA : ℕ → ℝ := fun i => fr ^ 2 * ((-(1 / 2 : ℝ)) ^ 2 * KC i) with hKEA_def
-  have hKEA_nn : ∀ i, 0 ≤ KEA i := fun i => by
-    have := hKC_nn i
-    simp only [hKEA_def]
-    positivity
+  have hKEA_nn : ∀ i, 0 ≤ KEA i := fun i =>
+    mul_nonneg (pow_nonneg hfr_nn 2) (mul_nonneg (sq_nonneg _) (hKC_nn i))
   set KEB : ℕ → ℝ := fun i => fr ^ 2 * KQ i with hKEB_def
   have hKEB_nn : ∀ i, 0 ≤ KEB i := fun i =>
     mul_nonneg (pow_nonneg hfr_nn 2) (hKQ_nn i)
@@ -1142,10 +1171,10 @@ theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
     fun i => by
       have h1 : (0 : ℝ) ≤ KBr i * K0B i := mul_nonneg (hKBr_nn i) (hK0B_nn i)
       have h2 : (0 : ℝ) ≤ KAr i * K0A i := mul_nonneg (hKAr_nn i) (hK0A_nn i)
-      linarith,
+      exact add_nonneg (mul_nonneg (by norm_num) h1) (mul_nonneg (by norm_num) h2),
     fun i => by
       have h1 : (0 : ℝ) ≤ KBr i * K0B i := mul_nonneg (hKBr_nn i) (hK0B_nn i)
-      positivity, ?_⟩
+      exact mul_nonneg (mul_nonneg (by norm_num) h1) hcg_nn, ?_⟩
   intro T hTsymm δ hδ_le hδ0 hδg hδZ s hs hP0 i
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   set P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T 0 s with hP_def
@@ -1187,7 +1216,7 @@ theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
         (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (((-(1 / 2) : ℝ)) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ P)))) 0 KAr := by
-    simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKP_nn hKEA_nn hPw
+    exact hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKP_nn hKEA_nn hPw
       (hasMarkedGridWindow_domainReindex (I := I) (M := M) g₀ P deTurckLieCovariantDerivativePairTracePermutation
         (hasMarkedGridWindow_slotExtendIter (I := I) (M := M) g₀ P 2 hAw))
   have hTermB : HasMarkedGridWindow (I := I) (M := M) g₀ P
@@ -1197,7 +1226,7 @@ theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2
             (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g₀
               (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))))) 2 KBr := by
-    simpa using hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKP_nn hKEB_nn hPw
+    exact hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P _ _ hKP_nn hKEB_nn hPw
       (hasMarkedGridWindow_domainReindex (I := I) (M := M) g₀ P deTurckLieCovariantDerivativePairTracePermutation
         (hasMarkedGridWindow_slotExtendIter (I := I) (M := M) g₀ P 2 hBw))
   have hres :
@@ -1246,99 +1275,11 @@ theorem lieCovJet (hDim : Module.finrank ℝ E = 3)
   have hsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
       (P.toSection x) ≤ (1 : ℝ) ^ 2 := by
     intro x; rw [one_pow]; exact hP0 x
-  set JS : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
-    ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hJS_def
-  have hJS_nn : 0 ≤ JS := by
-    have h : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
-      Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-    simp only [hJS_def]; linarith
   have hbA := hjet0 P hP0 _ hKAr_nn hTermA i
   have hbB := hjet P (Λ₀ := 1) zero_le_one (le_refl _) hΛ₁0 hsup hcap _ hKBr_nn hTermB i
   rw [hres, iteratedCovGrad_sub]
-  have hnA : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ 2 2 i
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (((-(1 / 2) : ℝ)) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ P))))‖ := norm_nonneg _
-  have hnB : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ 2 2 i
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s)))))‖ := norm_nonneg _
-  have htri := norm_sub_le
-    (iteratedCovGrad (I := I) g₀ 2 2 i
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))))))
-    (iteratedCovGrad (I := I) g₀ 2 2 i
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (((-(1 / 2) : ℝ)) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ P)))))
-  have hsq : ‖iteratedCovGrad (I := I) g₀ 2 2 i
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))))) -
-      iteratedCovGrad (I := I) g₀ 2 2 i
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (((-(1 / 2) : ℝ)) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ P))))‖ ^ 2 ≤
-      2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s)))))‖ ^ 2 +
-        2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-              (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (((-(1 / 2) : ℝ)) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ P))))‖ ^ 2 := by
-    exact norm_sub_sq_le_two_sq (norm_nonneg _) hnB hnA htri
-  refine hsq.trans ?_
-  have hAfin : 2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (((-(1 / 2) : ℝ)) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ P))))‖ ^ 2 ≤
-      2 * (KAr i * K0A i) * JS := by
-    have h := mul_le_mul_of_nonneg_left hbA (by norm_num : (0 : ℝ) ≤ 2)
-    calc 2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i _‖ ^ 2
-        ≤ 2 * (KAr i * K0A i * JS) := h
-      _ = 2 * (KAr i * K0A i) * JS := by ring
-  have hBfin : 2 * ‖iteratedCovGrad (I := I) g₀ 2 2 i
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 deTurckLieCovariantDerivativePairTracePermutation
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδg hδZ s)))))‖ ^ 2 ≤
-      (2 * (KBr i * K0B i) + 2 * (KBr i * K0B i) * cg * H3) * JS := by
-    have h := mul_le_mul_of_nonneg_left hbB (by norm_num : (0 : ℝ) ≤ 2)
-    refine h.trans (le_of_eq ?_)
-    rw [hΛ₁sq]
-    ring
-  have hgoal : 2 * (KAr i * K0A i) * JS +
-      (2 * (KBr i * K0B i) + 2 * (KBr i * K0B i) * cg * H3) * JS =
-      (2 * (KBr i * K0B i) + 2 * (KAr i * K0A i) +
-        2 * (KBr i * K0B i) * cg * H3) * JS := by ring
-  linarith [hAfin, hBfin, hgoal.le, hgoal.ge]
+  exact lieCovJet_norm_sub_bound _ _ hbA
+    (by simpa only [one_pow, one_mul, mul_one, mul_assoc] using hbB) hΛ₁sq
 
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

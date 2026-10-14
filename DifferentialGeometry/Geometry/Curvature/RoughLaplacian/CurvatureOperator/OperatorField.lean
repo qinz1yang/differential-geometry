@@ -108,52 +108,26 @@ private theorem riemannOp_tensorCov_homNatural
         (E := fun z : M => Tensor0SSpace m I z) y
         ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from Ξsec y) (dSec y))) :=
     ContMDiff.clm_bundle_apply (b := id) Ξsec.contMDiff dSec.contMDiff
-  rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from
-        riemannOp (tensorCov (I := I) g 0 m) x v w Ξ) d =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from
-        riemannSec (tensorCov (I := I) g 0 m) (fun b => X b) (fun b => Wfield b)
-          (fun b => Ξsec b) x) (dSec x) from by
-    rw [← hXx, ← hWx, ← hΞx,
-      riemannOp_apply_smooth (cov := tensorCov (I := I) g 0 m) hX hW Ξsec.contMDiff]
-    rw [show d = dSec x from hdSec.symm]]
-  rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from
-        riemannSec (tensorCov (I := I) g 0 m) (fun b => X b) (fun b => Wfield b)
-          (fun b => Ξsec b) x) (dSec x) =
-      riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g))
-          (fun b => X b) (fun b => Wfield b)
-          (HomConnection.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
-            (V := fun z : M => Tensor0SSpace m I z)
-            (fun b => Ξsec b) (fun b => dSec b)) x -
-        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from Ξsec x)
-          (riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-            (fun b => X b) (fun b => Wfield b) (fun b => dSec b) x) from
-    HomConnection.riemannSec_homBundle_apply_eq I M
-      (Tensor0SModel 0 ℝ E) (fun z : M => Tensor0SSpace 0 I z)
-      (Tensor0SModel m ℝ E) (fun z : M => Tensor0SSpace m I z)
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-      (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g))
-      ⟨fun b => X b, hX⟩ ⟨fun b => Wfield b, hW⟩ Ξsec dSec x]
-  rw [show riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
-        (fun b => X b) (fun b => Wfield b) (fun b => dSec b) x = 0 from
-    riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g ⟨fun b => X b, hX⟩
-      ⟨fun b => Wfield b, hW⟩ (fun b => dSec b) dSec.contMDiff x]
-  rw [map_zero, sub_zero]
-  rw [show riemannOp (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g)) x v w
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from Ξ) d) =
-      riemannSec (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g))
-          (fun b => X b) (fun b => Wfield b)
-          (HomConnection.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
-            (V := fun z : M => Tensor0SSpace m I z)
-            (fun b => Ξsec b) (fun b => dSec b)) x from by
-    rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from Ξ) d =
-        HomConnection.pairedSection (M := M) (U := fun z : M => Tensor0SSpace 0 I z)
-          (V := fun z : M => Tensor0SSpace m I z)
-          (fun b => Ξsec b) (fun b => dSec b) x from by
-      rw [HomConnection.pairedSection_apply, show d = dSec x from hdSec.symm, hΞx]]
-    rw [← hXx, ← hWx]
-    exact riemannOp_apply_smooth
-      (cov := Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g)) hX hW
-      hΞd_smooth]
+  have hhom := HomConnection.riemannSec_homBundle_apply_eq I M
+    (Tensor0SModel 0 ℝ E) (fun z : M => Tensor0SSpace 0 I z)
+    (Tensor0SModel m ℝ E) (fun z : M => Tensor0SSpace m I z)
+    (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g))
+    (Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g))
+    ⟨fun b => X b, hX⟩ ⟨fun b => Wfield b, hW⟩ Ξsec dSec x
+  have hzero := riemannSec_tensor0SCov_zero_eq_zero (I := I) (M := M) g
+    ⟨fun b => X b, hX⟩ ⟨fun b => Wfield b, hW⟩ (fun b => dSec b) dSec.contMDiff x
+  rw [hzero, map_zero, sub_zero] at hhom
+  have hOp := riemannOp_apply_smooth (cov := tensorCov (I := I) g 0 m)
+    (X := X) (Y := Wfield) (Z := fun b => Ξsec b) (x := x) hX hW Ξsec.contMDiff
+  have hEvalOp := riemannOp_apply_smooth
+    (cov := Tensor0SNabla.tensor0SCovariantDerivative I M m (LeviCivita (I := I) g))
+    (X := X) (Y := Wfield)
+    (Z := fun y => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace m I y from Ξsec y)
+      (dSec y)) (x := x) hX hW hΞd_smooth
+  rw [← hXx, ← hWx, ← hΞx, ← hdSec]
+  exact (congrArg (fun A : TensorRSSpace 0 m I x =>
+    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from A) (dSec x)) hOp).trans
+      (hhom.trans hEvalOp.symm)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in

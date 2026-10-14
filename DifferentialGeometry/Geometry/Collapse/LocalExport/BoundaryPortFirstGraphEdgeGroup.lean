@@ -245,6 +245,44 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
+private theorem tcp_edge_compare_of_coordinate_bounds_KA7_BAUGP
+    {ι : Type*} [Fintype ι] {W : Type*}
+    (u : EuclideanSpace ℝ (Option ι)) (du : W → EuclideanSpace ℝ (Option ι))
+    (a : ℝ²) (da : W → ℝ²) (A : Option ι → ℝ² →L[ℝ] ℝ)
+    (c : EuclideanSpace ℝ (Option ι)) (ν : W → ℝ) (hν : ∀ w, 0 ≤ ν w)
+    {θ n : ℝ} (hθ : 0 ≤ θ) (hcard : (Fintype.card (Option ι) : ℝ) = n)
+    (hval : ∀ q, |u q - (A q a + c q)| ≤ θ)
+    (hder : ∀ w q, |du w q - A q (da w)| ≤ θ * ν w)
+    (hrows : ∀ q, ‖A q‖ ≤ 2) (hda : ∀ w, ‖da w‖ ≤ 2 * ν w) :
+    ‖u - (tcpEdgeRows A a + c)‖ ≤ Real.sqrt n * θ ∧
+      (∀ w, ‖du w - tcpEdgeRows A (da w)‖ ≤ Real.sqrt n * θ * ν w) ∧
+      ∀ w, ‖tcpEdgeRows A (da w)‖ ≤ 4 * Real.sqrt n * ν w := by
+  classical
+  have hcardU : ((Finset.univ : Finset (Option ι)).card : ℝ) = n := by
+    simpa only [Finset.card_univ] using hcard
+  have hM : ‖tcpEdgeRows A‖ ≤ Real.sqrt n * 2 := by
+    have h := norm_tcpEdgeRows_le A (by norm_num) hrows
+    rwa [hcard] at h
+  refine ⟨?_, fun w => ?_, fun w => ?_⟩
+  · have h := norm_le_of_active_blocks_KA6 (V := fun _ : Option ι => ℝ)
+      (u - (tcpEdgeRows A a + c)) Finset.univ hθ (fun q _ => by
+        rw [PiLp.sub_apply, PiLp.add_apply, tcpEdgeRows_apply, Real.norm_eq_abs]
+        exact hval q) (fun q hq => (hq (Finset.mem_univ q)).elim)
+    rwa [hcardU] at h
+  · have h := norm_le_of_active_blocks_KA6 (V := fun _ : Option ι => ℝ)
+      (du w - tcpEdgeRows A (da w)) Finset.univ (mul_nonneg hθ (hν w))
+      (fun q _ => by
+        rw [PiLp.sub_apply, tcpEdgeRows_apply, Real.norm_eq_abs]
+        exact hder w q) (fun q hq => (hq (Finset.mem_univ q)).elim)
+    rw [hcardU] at h
+    exact h.trans_eq (mul_assoc _ _ _).symm
+  · calc ‖tcpEdgeRows A (da w)‖ ≤ ‖tcpEdgeRows A‖ * ‖da w‖ :=
+          (tcpEdgeRows A).le_opNorm _
+      _ ≤ (Real.sqrt n * 2) * (2 * ν w) :=
+          mul_le_mul hM (hda w) (norm_nonneg _)
+            (mul_nonneg (Real.sqrt_nonneg _) (by norm_num))
+      _ = 4 * Real.sqrt n * ν w := by ring
+
 /-- **The `C¹` comparison of the actual and the affine model inputs** at `x`: from
 `|η_k(x) − (A1_k η(x) + c1_k)| ≤ θ`, `|dη_k(w) − A1_k dη(w)| ≤ θν(w)` (`k ∈ S_e`) and the same
 for `τ` against `Bτ, cτ`, the vector input differs by at most `√(#S_e + 1) θ` (values and
@@ -276,51 +314,27 @@ theorem tcp_edgeActual_compare_KA7_BAUGP
       ∀ w, ‖tcpEdgeLinear_BAUGP L Z Se A1 Bτ
           (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤ 4 * Real.sqrt ((Se.card : ℝ) + 1) * ν w := by
   classical
-  set Ar : Option Se → ℝ² →L[ℝ] ℝ :=
-    fun q : Option Se => Option.elim q Bτ fun j : Se => A1 (.inr (.inr (.inl j.1))) with hAr
-  have hLin : tcpEdgeLinear_BAUGP L Z Se A1 Bτ = tcpEdgeRows Ar := rfl
-  rw [hLin]
-  have hcardU : ((Finset.univ : Finset (Option Se)).card : ℝ) = (Se.card : ℝ) + 1 := by
-    rw [Finset.card_univ, Fintype.card_option, Fintype.card_coe]
-    push_cast
-    rfl
-  refine ⟨?_, fun w => ?_, fun w => ?_⟩
-  · have h := norm_le_of_active_blocks_KA6 (V := fun _ : Option Se => ℝ)
-      (tcpEdgeActual_BAUGP L Se τ x - (tcpEdgeRows Ar (η x) +
-        tcpEdgeOffset_BAUGP L Z Se c1 cτ))
-      Finset.univ hθ (fun q _ => ?_) (fun q hq => (hq (Finset.mem_univ q)).elim)
-    · rwa [hcardU] at h
-    rw [PiLp.sub_apply, PiLp.add_apply, tcpEdgeRows_apply, Real.norm_eq_abs]
+  have hcard : (Fintype.card (Option Se) : ℝ) = (Se.card : ℝ) + 1 := by
+    rw [Fintype.card_option, Fintype.card_coe, Nat.cast_add, Nat.cast_one]
+  refine tcp_edge_compare_of_coordinate_bounds_KA7_BAUGP
+    (tcpEdgeActual_BAUGP L Se τ x)
+    (fun w => mvfderiv 𝓘(ℝ, E3) (tcpEdgeActual_BAUGP L Se τ) x w)
+    (η x) (fun w => mvfderiv 𝓘(ℝ, E3) η x w)
+    (fun q : Option Se => Option.elim q Bτ fun k : Se => A1 (.inr (.inr (.inl k.1))))
+    (tcpEdgeOffset_BAUGP L Z Se c1 cτ) ν hν hθ hcard ?_ ?_ ?_ hη
+  · intro q
     cases q with
     | none => exact hτ.1
     | some k => exact (hk k).1
-  · have h := norm_le_of_active_blocks_KA6 (V := fun _ : Option Se => ℝ)
-      (mvfderiv 𝓘(ℝ, E3) (tcpEdgeActual_BAUGP L Se τ) x w - tcpEdgeRows Ar (mvfderiv 𝓘(ℝ, E3) η x
-          w))
-      Finset.univ (mul_nonneg hθ (hν w)) (fun q _ => ?_)
-      (fun q hq => (hq (Finset.mem_univ q)).elim)
-    · rw [hcardU] at h
-      calc _ ≤ Real.sqrt ((Se.card : ℝ) + 1) * (θ * ν w) := h
-        _ = Real.sqrt ((Se.card : ℝ) + 1) * θ * ν w := by ring
-    rw [PiLp.sub_apply, tcpEdgeRows_apply, Real.norm_eq_abs,
-      mvfderiv_tcpEdgeActual_apply_KA7_BAUGP L Se τ hV w q]
+  · intro w q
+    rw [mvfderiv_tcpEdgeActual_apply_KA7_BAUGP L Se τ hV w q]
     cases q with
     | none => exact hτ.2 w
     | some k => exact (hk k).2 w
-  · have hM : ‖tcpEdgeRows Ar‖ ≤ Real.sqrt ((Fintype.card (Option Se) : ℝ)) * 2 :=
-      norm_tcpEdgeRows_le Ar (by norm_num) (fun q => by
-        cases q with
-        | none => exact hB
-        | some k => exact hrows k)
-    have hcard : (Fintype.card (Option Se) : ℝ) = (Se.card : ℝ) + 1 := by
-      rw [← hcardU, Finset.card_univ]
-    rw [hcard] at hM
-    have hsq0 : 0 ≤ Real.sqrt ((Se.card : ℝ) + 1) := Real.sqrt_nonneg _
-    calc ‖tcpEdgeRows Ar (mvfderiv 𝓘(ℝ, E3) η x w)‖ ≤
-        ‖tcpEdgeRows Ar‖ * ‖mvfderiv 𝓘(ℝ, E3) η x w‖ := (tcpEdgeRows Ar).le_opNorm _
-      _ ≤ (Real.sqrt ((Se.card : ℝ) + 1) * 2) * (2 * ν w) :=
-          mul_le_mul hM (hη w) (norm_nonneg _) (by positivity)
-      _ = 4 * Real.sqrt ((Se.card : ℝ) + 1) * ν w := by ring
+  · intro q
+    cases q with
+    | none => exact hB
+    | some k => exact hrows k
 
 /-- The variable scale `σ = ρ/R` on `D_i`: `|σ(x) − 1| ≤ 10Λ` and `|dσ(w)| ≤ Λ|w|` (`|w|` of
 `R⁻²g`), `σ` differentiable. -/

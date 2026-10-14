@@ -162,7 +162,7 @@ theorem exists_frontier_point_above_JN74
   refine ⟨p₁.1, hpO, ⟨subset_closure hpM, ?_⟩, ?_, p₁.2⟩
   · rw [interior_eq_compl_closure_compl]
     exact not_not.mpr hclM
-  · linarith
+  · exact sub_pos.mp (hp1.symm ▸ half_pos hr)
 
 
 /-- **The horizontal disks of the chain**: `H = ∂M₂ ∩ {x ∈ source | T x ≤ 4Δ}`

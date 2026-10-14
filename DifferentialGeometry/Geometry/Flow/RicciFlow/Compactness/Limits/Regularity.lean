@@ -1900,6 +1900,57 @@ theorem gramSmooth
     rfl
   exact gramModel_to_mfld (I := I) (g := co.gInf) x₀ i j hmodel
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
+private theorem spaceJet_Icc_bootstrap
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
+    {G RHS : Real → E → F} {β ψ : Real} {V : Set E}
+    (hβψ : β < ψ) (hV : IsOpen V)
+    (hGs : ∀ t ∈ Set.Icc β ψ, ContDiffOn Real ∞ (G t) V)
+    (hRhsSlices : ∀ t ∈ Set.Icc β ψ, ContDiffOn Real ∞ (RHS t) V)
+    (hpde : ∀ t ∈ Set.Icc β ψ, ∀ y ∈ V,
+      HasDerivWithinAt (fun s => G s y) (RHS t y) (Set.Icc β ψ) t)
+    (hbase : Analysis.SpaceJetDiff 0 G (Set.Icc β ψ) V)
+    (hRhsJets : ∀ q : Nat, Analysis.SpaceJetDiff q G (Set.Icc β ψ) V →
+      Analysis.SpaceJetDiff q RHS (Set.Icc β ψ) V) :
+    ContDiffOn Real ∞ (Function.uncurry G) (Set.Icc β ψ ×ˢ V) := by
+  have hAll : ∀ q : Nat, Analysis.SpaceJetDiff q G (Set.Icc β ψ) V := by
+    intro q
+    induction q with
+    | zero => exact hbase
+    | succ q ih =>
+        have hRhsQ : Analysis.SpaceJetDiff q RHS (Set.Icc β ψ) V :=
+          hRhsJets q ih
+        intro r
+        have hpdeR : ∀ p ∈ Set.Icc β ψ ×ˢ V,
+            HasDerivWithinAt
+              (fun s => iteratedFDeriv Real r (G s) p.2)
+              (iteratedFDeriv Real r (RHS p.1) p.2) (Set.Icc β ψ) p.1 := by
+          intro p hp
+          exact Analysis.hasDerivWithin_iterF hV r hGs hRhsSlices hpde
+            (fun m _hm => (hRhsQ m).continuousOn) hp.1 hp.2
+        have hslice : ∀ p ∈ Set.Icc β ψ ×ˢ V,
+            HasFDerivAt
+              (fun y => iteratedFDeriv Real r (G p.1) y)
+              (fderiv Real (iteratedFDeriv Real r (G p.1)) p.2) p.2 := by
+          intro p hp
+          have hAt : ContDiffAt Real ∞ (G p.1) p.2 :=
+            (hGs p.1 hp.1 p.2 hp.2).contDiffAt (hV.mem_nhds hp.2)
+          have hJetAt : ContDiffAt Real 1
+              (iteratedFDeriv Real r (G p.1)) p.2 :=
+            hAt.iteratedFDeriv_right (m := 1) (i := r)
+              (by exact_mod_cast le_top)
+          exact (hJetAt.differentiableAt (by norm_num)).hasFDerivAt
+        have hstep := Analysis.contDiffIcc_succ
+          (q := q) hβψ hV hpdeR hslice (hRhsQ r) (ih.jet_fderiv r)
+        simpa only [Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one] using hstep
+  rw [contDiffOn_infty]
+  intro q
+  have hraw :=
+    (continuousMultilinearCurryFin0 Real E F).contDiff.comp_contDiffOn (hAll q 0)
+  exact hraw.congr fun p _ => by
+    rcases p with ⟨t, y⟩
+    rfl
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem gramSmoothIcc
     {R : letI : TopologicalSpace P.M := P.topology
@@ -2042,37 +2093,21 @@ theorem gramSmoothIcc
         (I := I) (co.gInf t) x₀ hxbase).ne'
   have hRhsSlices : ∀ t ∈ J, ContDiffOn Real ∞ (RHS t) V := by
     intro t ht
-    have hric : ContDiffOn Real ∞
-        (fun y => fun i k => -2 * chartRicciTensor (I := I) (co.gInf t) x₀ i k y) V := by
-      refine contDiffOn_pi.mpr (fun i => contDiffOn_pi.mpr (fun k => ?_))
-      exact (contDiffOn_const : ContDiffOn Real ∞ (fun _ : E => (-2 : Real)) V).mul
-        (chartRicciTensor_contDiffOn_interior (I := I) (co.gInf t) x₀ i k)
-    refine hric.congr (fun y hy => ?_)
-    funext i k
-    have hAt : ContDiffAt Real ∞ (G t) y :=
-      (hGs t ht y hy).contDiffAt (isOpen_interior.mem_nhds hy)
-    have hG : DifferentiableAt Real (G t) y := hAt.differentiableAt (by simp)
-    have hG1 : ∀ᶠ z in nhds y, DifferentiableAt Real (G t) z := by
-      filter_upwards [isOpen_interior.mem_nhds hy] with z hz
-      exact ((hGs t ht z hz).contDiffAt (isOpen_interior.mem_nhds hz)).differentiableAt (by simp)
-    have hG2 : DifferentiableAt Real (fun z => fderiv Real (G t) z) y :=
-      (hAt.fderiv_right (m := ∞) le_rfl).differentiableAt (by simp)
-    have hjet := jetRicciFlow_chartGram (I := I) (co.gInf t) x₀ hy hG hG1 hG2 i k
-    simpa only [RHS, G] using hjet
+    have hmaps : Set.MapsTo (fun y => Analysis.jet2 (G t) y) V Ω :=
+      mapsTo_prod_slice hJetMaps ht
+    exact (hΦ.comp (hJetSlices t ht) hmaps).congr fun y _ => rfl
   have hbase : Analysis.SpaceJetDiff 0 G J V := by
     intro r
     apply contDiffOn_zero.2
     simpa only [J, V, G] using
       gramPiJets (I := I) (Φ := Φ) co hjets r x₀
-  have hJet0 : Analysis.SpaceJetDiff 0
-      (fun t y => Analysis.jet2 (G t) y) J V :=
-    hbase.jet2 hV hGs
-  have hRhs0 : Analysis.SpaceJetDiff 0 RHS J V := by
-    simpa only [RHS] using
-      Analysis.spaceJet_comp_Icc
-        (Φ := Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E))
-        (u := fun t y => Analysis.jet2 (G t) y)
-        hV hΩ hJetMaps hΦ hJetSlices hJet0
+  have hRhsJets (q : Nat) (hq : Analysis.SpaceJetDiff q G J V) :
+      Analysis.SpaceJetDiff q RHS J V := by
+    exact Analysis.spaceJet_comp_Icc
+      (Φ := Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E))
+      (u := fun t y => Analysis.jet2 (G t) y)
+      hV hΩ hJetMaps hΦ hJetSlices (hq.jet2 hV hGs)
+  have hRhs0 : Analysis.SpaceJetDiff 0 RHS J V := hRhsJets 0 hbase
   have hGtime (y : E) (hy : y ∈ V) :
       ContinuousOn (fun t => G t y) J := by
     have hraw :=
@@ -2108,52 +2143,8 @@ theorem gramSmoothIcc
         gramPDE_regular (I := I) (Φ := Φ) hcarrier co x₀ a b
           (hregular hs) hy
     · exact ht
-  have hAll : ∀ q : Nat, Analysis.SpaceJetDiff q G J V := by
-    intro q
-    induction q with
-    | zero => exact hbase
-    | succ q ih =>
-        have hJetQ : Analysis.SpaceJetDiff q
-            (fun t y => Analysis.jet2 (G t) y) J V :=
-          ih.jet2 hV hGs
-        have hRhsQ : Analysis.SpaceJetDiff q RHS J V := by
-          simpa only [RHS] using
-            Analysis.spaceJet_comp_Icc
-              (Φ := Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E))
-              (u := fun t y => Analysis.jet2 (G t) y)
-              hV hΩ hJetMaps hΦ hJetSlices hJetQ
-        intro r
-        have hpdeR : ∀ p ∈ U,
-            HasDerivWithinAt
-              (fun s => iteratedFDeriv Real r (G s) p.2)
-              (iteratedFDeriv Real r (RHS p.1) p.2) J p.1 := by
-          intro p hp
-          exact Analysis.hasDerivWithin_iterF hV r hGs hRhsSlices hpde
-            (fun m _hm => (hRhsQ m).continuousOn) hp.1 hp.2
-        have hslice : ∀ p ∈ U,
-            HasFDerivAt
-              (fun y => iteratedFDeriv Real r (G p.1) y)
-              (fderiv Real (iteratedFDeriv Real r (G p.1)) p.2) p.2 := by
-          intro p hp
-          have hAt : ContDiffAt Real ∞ (G p.1) p.2 :=
-            (hGs p.1 hp.1 p.2 hp.2).contDiffAt (hV.mem_nhds hp.2)
-          have hJetAt : ContDiffAt Real 1
-              (iteratedFDeriv Real r (G p.1)) p.2 :=
-            hAt.iteratedFDeriv_right (m := 1) (i := r)
-              (by exact_mod_cast le_top)
-          exact (hJetAt.differentiableAt (by norm_num)).hasFDerivAt
-        have hstep := Analysis.contDiffIcc_succ
-          (q := q) hβψ hV hpdeR hslice (hRhsQ r) (ih.jet_fderiv r)
-        simpa only [Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one, U] using hstep
-  have hGinf : ContDiffOn Real ∞ (Function.uncurry G) U := by
-    rw [contDiffOn_infty]
-    intro q
-    have hraw :=
-      (continuousMultilinearCurryFin0 Real E MatVal).contDiff.comp_contDiffOn
-        (hAll q 0)
-    exact hraw.congr fun p _ => by
-      rcases p with ⟨t, y⟩
-      rfl
+  have hGinf : ContDiffOn Real ∞ (Function.uncurry G) U :=
+    spaceJet_Icc_bootstrap hβψ hV hGs hRhsSlices hpde hbase hRhsJets
   have hrow : ContDiffOn Real ∞
       (fun p : Real × E => (Function.uncurry G p) i) U :=
     (contDiffOn_pi.mp hGinf) i

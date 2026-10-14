@@ -1581,6 +1581,22 @@ theorem lieCorrectionZero_connectionDifferenceSection_bounds (g₀ : SmoothRiema
       (hC2_nn q) (sq_nonneg ΛK) hΛsf_nn hKsup hsfsup (hKsum q hq_le) (hsfsum q hq_le)
       (hC2 q)
 
+private lemma lieCorrectionZero_kappa_four_sum_le {A B C D AB ABC ABCD : ℝ}
+    (h1 : ABCD ≤ 2 * ABC + 2 * D) (h2 : ABC ≤ 2 * AB + 2 * C)
+    (h3 : AB ≤ 2 * A + 2 * B) :
+    ABCD ≤ 8 * A + 8 * B + 4 * C + 2 * D := by
+  linarith only [h1, h2, h3]
+
+private lemma lieCorrectionZero_kappa_weighted_sum_le {A B C D A' B' C' D' : ℝ}
+    (hA : A ≤ A') (hB : B ≤ B') (hC : C ≤ C') (hD : D ≤ D') :
+    8 * A + 8 * B + 4 * C + 2 * D ≤ 8 * A' + 8 * B' + 4 * C' + 2 * D' :=
+  add_le_add
+    (add_le_add
+      (add_le_add (mul_le_mul_of_nonneg_left hA (by norm_num))
+        (mul_le_mul_of_nonneg_left hB (by norm_num)))
+      (mul_le_mul_of_nonneg_left hC (by norm_num)))
+    (mul_le_mul_of_nonneg_left hD (by norm_num))
+
 theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -1636,15 +1652,18 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
   refine ⟨8 * Λcd + 8 * Λlow + 4 * (Λcd * nQ) + 2 * (Λfx * nQ),
     fun i => 8 * Fcd i + 8 * FB i + 4 * FC i + 2 * FD i,
     by
-      have e1 := mul_nonneg hΛcd_nn hnQ_nn
-      have e2 := mul_nonneg hΛfx_nn hnQ_nn
-      linarith [hΛcd_nn, hΛlow_nn, e1, e2],
-    fun i => by
-      have := hFcd_nn i
-      have := hFB_nn i
-      have := hFC_nn i
-      have := hFD_nn i
-      linarith, ?_⟩
+      exact add_nonneg
+        (add_nonneg
+          (add_nonneg (mul_nonneg (by norm_num) hΛcd_nn)
+            (mul_nonneg (by norm_num) hΛlow_nn))
+          (mul_nonneg (by norm_num) (mul_nonneg hΛcd_nn hnQ_nn)))
+        (mul_nonneg (by norm_num) (mul_nonneg hΛfx_nn hnQ_nn)),
+    fun i => add_nonneg
+      (add_nonneg
+        (add_nonneg (mul_nonneg (by norm_num) (hFcd_nn i))
+          (mul_nonneg (by norm_num) (hFB_nn i)))
+        (mul_nonneg (by norm_num) (hFC_nn i)))
+      (mul_nonneg (by norm_num) (hFD_nn i)), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hPball
   obtain ⟨hWB0, hWBL2⟩ :=
     lieCorrectionZero_WB_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδ hPball
@@ -1667,12 +1686,7 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
     exact le_refl _
   refine ⟨?_, ?_⟩
   · intro x
-    have hsec : (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB).toSection x =
-        ((metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB
-          + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀
-          + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB).toSection x) := by
-      rw [hκeq]
-    rw [hsec]
+    rw [hκeq]
     have h1 := lieCorrectionZero_riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB
         + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
@@ -1719,7 +1733,8 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
             (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x)) ?_
       exact mul_le_mul (hΛfx x) (hWB0 x)
         (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 1 x _) hΛfx_nn
-    linarith [h1, h2, h3, hA0, hB0, hC0, hD0]
+    exact le_trans (lieCorrectionZero_kappa_four_sum_le h1 h2 h3)
+      (lieCorrectionZero_kappa_weighted_sum_le hA0 hB0 hC0 hD0)
   · intro i hi
     have hstep : ∀ q ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 3 q
@@ -1731,14 +1746,7 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
           2 * ‖iteratedCovGrad (I := I) g₀ 0 3 q
             (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2 := by
       intro q _
-      have hnorm : ‖iteratedCovGrad (I := I) g₀ 0 3 q
-          (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2 =
-          ‖iteratedCovGrad (I := I) g₀ 0 3 q
-            (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB
-              + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀
-              + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB)‖ ^ 2 := by
-        rw [hκeq]
-      rw [hnorm]
+      rw [hκeq]
       have k1 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB
           + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
@@ -1748,7 +1756,7 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
         (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
       have k3 := lieCorrectionZero_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB)
-      linarith [k1, k2, k3]
+      exact lieCorrectionZero_kappa_four_sum_le k1 k2 k3
     refine le_trans (Finset.sum_le_sum hstep) ?_
     have hsplit : ∑ q ∈ Finset.range (i + 1),
         (8 * ‖iteratedCovGrad (I := I) g₀ 0 3 q (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ ^ 2 +
@@ -1806,7 +1814,7 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
         (C2b q) Λfx nQ (Ffx q) (((q : ℝ) + 1) * R ^ 2)
         (hC2b_nn q) hΛfx_nn hnQ_nn hΛfx hWB0 le_rfl (hWBsum q hq_le)
         (hC2b q)
-    linarith [hAsum, hCsum, hDsum, hBsum]
+    exact lieCorrectionZero_kappa_weighted_sum_le hAsum hBsum hCsum hDsum
 
 end LieCorrectionZeroBoundsC
 

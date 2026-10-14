@@ -383,8 +383,14 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hLcL : ENNReal.ofReal (Lc / Real.sqrt R) ≤ ENNReal.ofReal (L / Real.sqrt R) :=
     ENNReal.ofReal_le_ofReal ((le_add_of_nonneg_right hℓ.le).trans hLc)
-  refine H.firstExit_distance_stopped_C11SC2 j hℓ hτv hτ1 hv2 _ x hmargin ?_
-  intro s hs hG z ξ hz
+  have h2M : 0 < 2 * M := mul_pos zero_lt_two hM
+  have hCg2M : Cg * R ≤ 2 * M :=
+    hCgM.trans (by simpa only [two_mul] using
+      (le_add_of_nonneg_right hM.le : M ≤ M + M))
+  have hCM : (0 : ℝ) ≤ Ctime' * M := mul_nonneg Ctime'.coe_nonneg hM.le
+  refine H.firstExit_distance_stopped_C11SC2 j hℓ hτv hτ1 hv2
+    (seedTrace.point j.castSucc h1 h2) x hmargin ?_
+  intro s hs hG
   have hs1 : H.time j.castSucc < s := hτ1.trans hs.1
   have hs2 : s < H.time j.succ := hs.2.trans hv2
   have haS : (aSeed : ℝ) ≤ s := haτ.trans hs.1.le
@@ -403,7 +409,6 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
       (hs1.trans hr'.1) (hr'.2.trans hv2) (haS.trans hr'.1.le) (hr'.2.le.trans hvσ)
       (hLs.trans hr'.1.le) h1 h2 x (hGood r' ⟨hr'.1.le, hr'.2.le⟩) (hCgM.trans hMr.le)
   have hbud' : (Ctime' : ℝ) * M * (v - s) ≤ 1 / 2 := by
-    have hCM : (0 : ℝ) ≤ Ctime' * M := mul_nonneg Ctime'.coe_nonneg hM.le
     calc (Ctime' : ℝ) * M * (v - s) ≤ Ctime' * M * (v - τ) :=
           mul_le_mul_of_nonneg_left (sub_le_sub_left hs.1.le v) hCM
       _ ≤ 1 / 2 := hbud
@@ -429,11 +434,12 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
           add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLc)
   have hQs : 1 ≤ 2 * M * s := by
     exact hMτ.trans (mul_le_mul_of_nonneg_left hs.1.le (mul_nonneg zero_le_two hM.le))
-  exact H.endpointRicci_of_witness_P6DL haT hsT has hsmall hclock seedTrace ha₀ hpin y hgood j
-    hs1 hs2 haS hsσ hLs h1 h2 x (mul_pos zero_lt_two hM)
-    (hCgM.trans (by simpa only [two_mul] using
-      (le_add_of_nonneg_right hM.le : M ≤ M + M))) hC2 hxs hℓ hℓM hℓr hKℓ hKr hKC hQs
-    hGx z ξ hz
+  exact H.endpointRicci_of_witness_P6DL
+    (eps := eps) (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Cg := Cg)
+    (Tn := Tn) (aSeed := aSeed) (σ := σ) (pT := pT) (r := r) (a₀ := a₀)
+    (R := R) (L := L) (s := s) (Q := 2 * M) (ℓ := ℓ) (K := K)
+    haT hsT has hsmall hclock seedTrace ha₀ hpin y hgood j
+    hs1 hs2 haS hsσ hLs h1 h2 x h2M hCg2M hC2 hxs hℓ hℓM hℓr hKℓ hKr hKC hQs hGx
 
 /-- **G2 `footprint_of_witness_P6DL`（`_P6DL`，PROVED）**：G1c + 顶时刻距离
 `d_v(O, x) ≤ d_σ + Lv/√R`、漂移 `Lv/√R + (8/ℓ)(v − τ) < Lc/√R`、`d_σ < ⊤` ⇒ 窗口 footprint

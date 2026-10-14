@@ -444,14 +444,25 @@ private def metricDifference02CovIterateModelFun (g₀ g₁ g₂ : SmoothRiemann
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [T2Space M] [SigmaCompactSpace M] in
+private theorem tensor04_toModel_ofModel_apply
+    (x : M)
+    (S : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
+      TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
+    (v : Fin 4 → TangentSpace I x) :
+    Tensor0SSpace.toModel (Tensor0SSpace.ofModel (I := I)
+      (quadFormToModel (TangentSpace I x) S) : Tensor0SSpace 4 I x) v =
+      S (v 0) (v 1) (v 2) (v 3) := by
+  change (quadFormToModel (TangentSpace I x) S) v = _
+  exact quadFormToModel_apply (TangentSpace I x) S v
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+omit [T2Space M] [SigmaCompactSpace M] in
 private theorem metricDifference02CovIterateModelFun_toModel_apply
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) (v : Fin 4 → TangentSpace I x) :
     Tensor0SSpace.toModel (metricDifference02CovIterateModelFun (I := I) g₀ g₁ g₂ x) v =
       metricDifference02CovIterate (I := I) g₀ g₁ g₂ x (v 0) (v 1) (v 2) (v 3) := by
-  unfold metricDifference02CovIterateModelFun
-  change (quadFormToModel (TangentSpace I x)
-    (metricDifference02CovIterate (I := I) g₀ g₁ g₂ x)) v = _
-  exact quadFormToModel_apply (TangentSpace I x) (metricDifference02CovIterate (I := I) g₀ g₁ g₂ x) v
+  exact tensor04_toModel_ofModel_apply (I := I) x
+    (metricDifference02CovIterate (I := I) g₀ g₁ g₂ x) v
 
 def metricDifference02CovIterateField (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
     Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ 4 :=

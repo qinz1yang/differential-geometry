@@ -88,8 +88,10 @@ open Classical in
 theorem gafStageQ_starProjection_globalMap_BAUGP (st : Fin 3) (p : X) :
     (gafStageQ_BAUGP L Z st).starProjection (cgpGlobalMap_BAUGP L Z p) =
       cgpProjMap_BAUGP L Z (gafStageTags_BAUGP L Z st) p := by
-  exact DFunLike.congr_fun (gafStageQ_starProjection_BAUGP L Z st)
-    (cgpGlobalMap_BAUGP L Z p)
+  exact congrArg
+    (fun f : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) →L[ℝ]
+        BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) => f (cgpGlobalMap_BAUGP L Z p))
+    (gafStageQ_starProjection_BAUGP L Z st)
 
 variable {L Z} in
 open Classical in

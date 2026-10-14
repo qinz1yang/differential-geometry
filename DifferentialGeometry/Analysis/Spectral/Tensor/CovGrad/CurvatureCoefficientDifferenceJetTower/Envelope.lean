@@ -632,6 +632,27 @@ theorem ricciOrderZeroCurvCoeff_backgroundDifference_perOrder_l2_ballUniform
   rw [← SmoothCcTensor.norm_def]
   exact mul_le_mul_of_nonneg_left hKi (by positivity)
 
+private lemma integral_finset_sum_card_le
+    {α ι : Type*} {κ : ι → Type*} [MeasurableSpace α]
+    (μ : MeasureTheory.Measure α) (s : Finset ι) (t : (i : ι) → Finset (κ i))
+    (f : (i : ι) → κ i → α → ℝ) (B : ℝ)
+    (hf : ∀ i ∈ s, ∀ j ∈ t i, MeasureTheory.Integrable (f i j) μ)
+    (hB : ∀ i ∈ s, ∀ j ∈ t i, (∫ x, f i j x ∂μ) ≤ B) :
+    MeasureTheory.Integrable (fun x => ∑ i ∈ s, ∑ j ∈ t i, f i j x) μ ∧
+      (∫ x, ∑ i ∈ s, ∑ j ∈ t i, f i j x ∂μ) ≤
+        (∑ i ∈ s, ((t i).card : ℝ)) * B := by
+  classical
+  have hinner : ∀ i ∈ s, MeasureTheory.Integrable (fun x => ∑ j ∈ t i, f i j x) μ :=
+    fun i hi => MeasureTheory.integrable_finsetSum _ (hf i hi)
+  refine ⟨MeasureTheory.integrable_finsetSum _ hinner, ?_⟩
+  rw [MeasureTheory.integral_finsetSum _ hinner, Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i hi
+  rw [MeasureTheory.integral_finsetSum _ (hf i hi)]
+  calc (∑ j ∈ t i, ∫ x, f i j x ∂μ) ≤ ∑ j ∈ t i, B :=
+      Finset.sum_le_sum (hB i hi)
+    _ = ((t i).card : ℝ) * B := by rw [Finset.sum_const, nsmul_eq_mul]
+
 theorem antidiagonalTupleGrid_integral_ballUniform_tameWindow
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R) :
@@ -661,7 +682,9 @@ theorem antidiagonalTupleGrid_integral_ballUniform_tameWindow
     DifferentialGeometry.Analysis.Spectral.deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
       (I := I) (M := M) g₀ a ha_super
   set Lam : ℝ := Cemb * Real.sqrt ((a + 1 + 1 : ℕ) : ℝ) * R with hLam
-  have hLam_nn : 0 ≤ Lam := by rw [hLam]; positivity
+  have hLam_nn : 0 ≤ Lam := by
+    rw [hLam]
+    exact mul_nonneg (mul_nonneg hCemb_nn (Real.sqrt_nonneg _)) hR
   set Cgn : ℕ → ℝ := fun k =>
     if h : 1 ≤ k then
       (DifferentialGeometry.Analysis.Sobolev.Tensor.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
@@ -696,7 +719,7 @@ theorem antidiagonalTupleGrid_integral_ballUniform_tameWindow
       ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hone_le : (1 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by linarith
+      ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := le_add_of_nonneg_right hwin_nn
   by_cases hi0 : i = 0
   · subst hi0
     have hgrid0 : (fun x => ∑ n ∈ Finset.range (0 + 1),
@@ -730,8 +753,8 @@ theorem antidiagonalTupleGrid_integral_ballUniform_tameWindow
             ≤ ∑ j ∈ Finset.range (a + 1 + 1), R ^ 2 := by
               apply Finset.sum_le_sum
               intro j hj
-              have hjle : j ≤ a + 2 := by have := Finset.mem_range.mp hj; omega
-              nlinarith [norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j P), hPball j hjle, hR]
+              have hjle : j ≤ a + 2 := Nat.le_of_lt (Finset.mem_range.mp hj)
+              exact pow_le_pow_left₀ (norm_nonneg _) (hPball j hjle) 2
           _ = ((a + 1 + 1 : ℕ) : ℝ) * R ^ 2 := by
               rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
       have hsingle : riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x (P.toSection x) ≤
@@ -742,7 +765,7 @@ theorem antidiagonalTupleGrid_integral_ballUniform_tameWindow
           (f := fun m => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + m) x
             ((iteratedCovGrad (I := I) g₀ 0 2 m P).toSection x))
           (fun m _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + m) x _) h0mem
-        simpa using hsl
+        simpa only [Nat.add_zero, iteratedCovGrad_zero] using hsl
       have hLam2 : Lam ^ 2 = Cemb ^ 2 * ((a + 1 + 1 : ℕ) : ℝ) * R ^ 2 := by
         rw [hLam, mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
       have hchain : ∑ m ∈ Finset.range 3, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + m) x
@@ -753,7 +776,7 @@ theorem antidiagonalTupleGrid_integral_ballUniform_tameWindow
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2
             ≤ Cemb ^ 2 * (((a + 1 + 1 : ℕ) : ℝ) * R ^ 2) :=
               mul_le_mul_of_nonneg_left hsum_le (by positivity)
-          _ = Cemb ^ 2 * ((a + 1 + 1 : ℕ) : ℝ) * R ^ 2 := by ring
+          _ = Cemb ^ 2 * ((a + 1 + 1 : ℕ) : ℝ) * R ^ 2 := (mul_assoc _ _ _).symm
       exact le_trans hsingle hchain
     have hGNspec := (DifferentialGeometry.Analysis.Sobolev.Tensor.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
       (I := I) (M := M) g₀ 0 2 i hi1).choose_spec.2
@@ -785,7 +808,7 @@ theorem antidiagonalTupleGrid_integral_ballUniform_tameWindow
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
           Gfun i * ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2 := by
       intro n hn e he
-      have hn_le : n ≤ i := by have := Finset.mem_range.mp hn; omega
+      have hn_le : n ≤ i := Nat.le_of_lt_succ (Finset.mem_range.mp hn)
       have hsum_e : ∑ m, e m = i := Finset.Nat.mem_antidiagonalTuple.mp he
       have hres := grid_prod_int_le (I := I) (M := M) g₀ P
         (norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 i P)) i hi1 hLam_nn hΛsup
@@ -793,74 +816,38 @@ theorem antidiagonalTupleGrid_integral_ballUniform_tameWindow
       refine ⟨hres.1, ?_⟩
       refine le_trans hres.2 (le_of_eq ?_)
       simp only [hGfun]
-    have hgrid_int : MeasureTheory.Integrable (fun x => ∑ n ∈ Finset.range (i + 1),
-        ∑ e ∈ Finset.Nat.antidiagonalTuple n i, ∏ m : Fin n,
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
-        (riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-      apply MeasureTheory.integrable_finsetSum
-      intro n hn
-      apply MeasureTheory.integrable_finsetSum
-      intro e he
-      exact (hPT n hn e he).1
-    refine ⟨hgrid_int, ?_⟩
-    rw [MeasureTheory.integral_finsetSum _
-      (fun n hn => MeasureTheory.integrable_finsetSum _ (fun e he => (hPT n hn e he).1))]
-    have hinner : ∀ n ∈ Finset.range (i + 1),
-        (∫ x, ∑ e ∈ Finset.Nat.antidiagonalTuple n i, ∏ m : Fin n,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) =
-        ∑ e ∈ Finset.Nat.antidiagonalTuple n i, ∫ x, ∏ m : Fin n,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-      intro n hn
-      exact MeasureTheory.integral_finsetSum _ (fun e he => (hPT n hn e he).1)
-    rw [Finset.sum_congr rfl hinner]
-    have hle1 : ∑ n ∈ Finset.range (i + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n i,
-          (∫ x, ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
-        ∑ n ∈ Finset.range (i + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n i,
-          Gfun i * ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2 := by
-      apply Finset.sum_le_sum; intro n hn
-      apply Finset.sum_le_sum; intro e he
-      exact (hPT n hn e he).2
-    have heq2 : ∑ n ∈ Finset.range (i + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n i,
-          Gfun i * ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2 =
-        (∑ n ∈ Finset.range (i + 1), ((Finset.Nat.antidiagonalTuple n i).card : ℝ)) *
-          (Gfun i * ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2) := by
-      rw [Finset.sum_mul]
-      apply Finset.sum_congr rfl; intro n _
-      rw [Finset.sum_const, nsmul_eq_mul]
-    refine le_trans hle1 ?_
-    rw [heq2]
+    have hgrid := @integral_finset_sum_card_le M ℕ (fun n => Fin n → ℕ) (borel M)
+      (riemannianVolumeMeasure (I := I) (M := M) g₀) (Finset.range (i + 1))
+      (fun n => Finset.Nat.antidiagonalTuple n i)
+      (fun n e x => ∏ m : Fin n,
+        riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
+          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
+      (Gfun i * ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2)
+      (fun n hn e he => (hPT n hn e he).1)
+      (fun n hn e he => (hPT n hn e he).2)
+    refine ⟨hgrid.1, le_trans hgrid.2 ?_⟩
     have htop_le : ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2 ≤
         1 + ∑ j ∈ Finset.range (i + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
-      have hmem : i ∈ Finset.range (i + 1) := Finset.mem_range.mpr (by omega)
-      have := Finset.single_le_sum
+      have hmem : i ∈ Finset.range (i + 1) := Finset.mem_range.mpr (Nat.lt_succ_self i)
+      exact le_trans (Finset.single_le_sum
         (f := fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)
-        (fun j _ => sq_nonneg _) hmem
-      linarith
+        (fun j _ => sq_nonneg _) hmem) (le_add_of_nonneg_left zero_le_one)
     have hcard_nn : 0 ≤ ∑ n ∈ Finset.range (i + 1),
         ((Finset.Nat.antidiagonalTuple n i).card : ℝ) :=
       Finset.sum_nonneg (fun n _ => Nat.cast_nonneg _)
     calc (∑ n ∈ Finset.range (i + 1), ((Finset.Nat.antidiagonalTuple n i).card : ℝ)) *
             (Gfun i * ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2)
-        ≤ (∑ n ∈ Finset.range (i + 1), ((Finset.Nat.antidiagonalTuple n i).card : ℝ)) *
-            (Gfun i * (1 + ∑ j ∈ Finset.range (i + 1),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) := by
-          refine mul_le_mul_of_nonneg_left ?_ hcard_nn
-          exact mul_le_mul_of_nonneg_left htop_le (hGfun_nn i)
-      _ = ((∑ n ∈ Finset.range (i + 1), ((Finset.Nat.antidiagonalTuple n i).card : ℝ)) *
+        = ((∑ n ∈ Finset.range (i + 1), ((Finset.Nat.antidiagonalTuple n i).card : ℝ)) *
+            Gfun i) * ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ ^ 2 := (mul_assoc _ _ _).symm
+      _ ≤ ((∑ n ∈ Finset.range (i + 1), ((Finset.Nat.antidiagonalTuple n i).card : ℝ)) *
             Gfun i) * (1 + ∑ j ∈ Finset.range (i + 1),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by ring
+              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) :=
+          mul_le_mul_of_nonneg_left htop_le (mul_nonneg hcard_nn (hGfun_nn i))
       _ ≤ ((∑ n ∈ Finset.range (i + 1), ((Finset.Nat.antidiagonalTuple n i).card : ℝ)) *
             Gfun i + vol) * (1 + ∑ j ∈ Finset.range (i + 1),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
-          refine mul_le_mul_of_nonneg_right ?_ (by linarith)
-          linarith
+              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hvol_nn)
+            (le_trans zero_le_one hone_le)
 
 namespace CurvatureCoefficientDifferenceJetTower
 

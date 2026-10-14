@@ -1585,7 +1585,7 @@ private theorem lieCorrectionZeroVectorBundle_ballUniform
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i hi s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+  have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδP : gFibreOpBound (I := I) (M := M) g₀
@@ -1596,7 +1596,7 @@ private theorem lieCorrectionZeroVectorBundle_ballUniform
     have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
     have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
     have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
+    exact le_trans (add_le_add e1 e2) (le_of_eq e3)
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
         g₀.inner y v w +
@@ -1723,9 +1723,8 @@ private theorem lieCorrectionZeroVectorBundle_ballUniform
     have hA := mul_le_mul_of_nonneg_left hLsum hΛP_nn
     have hB := mul_le_mul_of_nonneg_left (hvbjet i hi)
       (mul_nonneg hfr_nn (sq_nonneg Λ))
-    linarith [hA, hB]
-  refine le_trans (mul_le_mul_of_nonneg_left (le_trans hnorm hmid) (by norm_num : (0:ℝ) ≤ 4)) ?_
-  exact le_of_eq (by ring)
+    exact add_le_add hA hB
+  exact mul_le_mul_of_nonneg_left (le_trans hnorm hmid) (by norm_num : (0 : ℝ) ≤ 4)
 
 private theorem lieCorrectionZeroVectorBundle_metricPerturbationPath_perOrder_topOrderSeparated
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
