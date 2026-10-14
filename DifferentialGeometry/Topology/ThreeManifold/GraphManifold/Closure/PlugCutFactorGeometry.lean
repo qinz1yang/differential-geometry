@@ -59,19 +59,15 @@ theorem plugCutFactor_injective (i : Fin 2) :
   rcases (sphereCutFold_fibre_relation (c₀) (hs₀) (hd₀) x.val y.val).mp hxy with
     he | ⟨z, hz | hz⟩
   · exact Subtype.ext he
-  · have hx := x.property
-    have hy := y.property
-    rw [hz.1] at hx
-    rw [hz.2] at hy
-    have hx' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i false z).mp hx
-    have hy' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i true z).mp hy
+  · have hx' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i false z).mp
+      (hz.1 ▸ x.property)
+    have hy' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i true z).mp
+      (hz.2 ▸ y.property)
     exact (Bool.false_ne_true (hx'.trans hy'.symm)).elim
-  · have hx := x.property
-    have hy := y.property
-    rw [hz.1] at hx
-    rw [hz.2] at hy
-    have hx' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i true z).mp hx
-    have hy' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i false z).mp hy
+  · have hx' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i true z).mp
+      (hz.1 ▸ x.property)
+    have hy' := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq i false z).mp
+      (hz.2 ▸ y.property)
     exact (Bool.false_ne_true (hy'.trans hx'.symm)).elim
 
 section Cross
@@ -89,9 +85,8 @@ theorem plugCutFactor_cross
     · exact (disjoint_left.mp ((D₀).disjoint (by decide : (0 : Fin 2) ≠ 1))
         x.property (he.symm ▸ y.property)).elim
     · exact ⟨z, Subtype.ext hz.1, Subtype.ext hz.2⟩
-    · have hx := x.property
-      rw [hz.1] at hx
-      have hf := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq 0 true z).mp hx
+    · have hf := (E.fibrePlugCutComponents_zero_mem h hlin hc hn d hs heq 0 true z).mp
+        (hz.1 ▸ x.property)
       exact (Bool.false_ne_true hf.symm).elim
   · rintro ⟨z, rfl, rfl⟩
     change sphereCutFold (c₀) (sphereCutZero (c₀) 0 false z) =
@@ -138,11 +133,11 @@ theorem plugCutFactor_collar (i : Fin 2) (p : Torus × EuclideanHalfSpace 1)
     (hp : p ∈ halfCollarSource) :
     E.plugCutFactor h hlin d hs heq hc hn i ((Bᵢ i).tori.collar 0 p) =
       (E.plugCutBoundaryPorts h hc hn hρ hρ1).collar i p := by
-  change sphereCutFold (c₀) _ = _
-  rw [E.plugSideBoundary_torus_apply h hlin d hs hI heq hc hn hρ hρ1 havρ i p hp]
-  exact sphereCutRetainedCollar_fold (c₀) (hs₀) (hd₀)
-    (E.toTorus.external.shrink hρ hρ1) (fun r k => havρ r)
-    (E.fibrePlugCutPortEquiv h hc hn i) p hp
+  exact (congrArg (sphereCutFold (c₀))
+    (E.plugSideBoundary_torus_apply h hlin d hs hI heq hc hn hρ hρ1 havρ i p hp)).trans
+    (sphereCutRetainedCollar_fold (c₀) (hs₀) (hd₀)
+      (E.toTorus.external.shrink hρ hρ1) (fun r k => havρ r)
+      (E.fibrePlugCutPortEquiv h hc hn i) p hp)
 
 theorem plugCutFactor_port (i : Fin 2) (t : Torus) :
     E.plugCutFactor h hlin d hs heq hc hn i ((Bᵢ i).tori.torusMap 0 t) =

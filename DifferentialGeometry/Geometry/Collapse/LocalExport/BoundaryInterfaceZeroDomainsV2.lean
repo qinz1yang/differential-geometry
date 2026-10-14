@@ -170,11 +170,12 @@ include Z in
 theorem nonempty_frontier_homeomorph_BIFc (k : S.ZeroIdx_BAUGC) :
     Nonempty (frontier (C.actualZeroDomain_BIFc k) ≃ₜ Metric.sphere (0 : E3) 1) ∨
       Nonempty (frontier (C.actualZeroDomain_BIFc k) ≃ₜ Circle × Circle) := by
-  rw [Z.frontier_eq k]
   rcases Z.face_param k with ⟨e, he, hr⟩ | ⟨e, he, hr⟩
-  · exact Or.inl ⟨((he.isEmbedding.toHomeomorph).trans (Homeomorph.setCongr hr)).symm.trans
-      Homeomorph.ulift⟩
-  · exact Or.inr ⟨((he.isEmbedding.toHomeomorph).trans (Homeomorph.setCongr hr)).symm⟩
+  · exact Or.inl ⟨(Homeomorph.setCongr (Z.frontier_eq k)).trans
+      (((he.isEmbedding.toHomeomorph).trans (Homeomorph.setCongr hr)).symm.trans
+        Homeomorph.ulift)⟩
+  · exact Or.inr ⟨(Homeomorph.setCongr (Z.frontier_eq k)).trans
+      ((he.isEmbedding.toHomeomorph).trans (Homeomorph.setCongr hr)).symm⟩
 
 /-- **Weak projection to v1's cores** (`BoundaryInitialCoresSpec C`): the cores are the ACTUAL
 zero domains of `C.E`, enumerated by `Fintype.equivFin` of the zero index. -/

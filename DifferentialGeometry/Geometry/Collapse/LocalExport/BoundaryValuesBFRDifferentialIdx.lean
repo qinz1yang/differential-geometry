@@ -401,7 +401,7 @@ theorem lc88_boundary_values_differential_BFR_BCG8
                         (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u) := by
   -- every supplier is destructured by `Exists.elim` and projections (BCG-3's pitfall: no
   -- `obtain`/`rintro`/`filter_upwards` on the large goal)
-  refine (bcg02_circle_differential_BCG7 hθ hθ1 hν (by linarith)).elim fun σC c1 => ?_
+  refine (bcg02_circle_differential_BCG7 hθ hθ1 hν (by linarith only [hν1])).elim fun σC c1 => ?_
   refine c1.2.2.elim fun ηC c2 => ?_
   refine (lc88_boundary_packets_BFR_BCG5_IDX2 K hK A hA).elim fun δStar t0 => ?_
   refine t0.2.elim fun a₂ t2 => ?_
@@ -414,13 +414,13 @@ theorem lc88_boundary_values_differential_BFR_BCG8
   have hΔ1 : 1 ≤ Δ := by
     have h100 : 1 < 100 / β₂ := by
       rw [lt_div_iff₀ hβ₂]
-      linarith
-    linarith
-  have hΔ0 : 0 < Δ := by linarith
+      linarith only [hβ₂small]
+    exact (h100.trans hΔ).le
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   refine (bcg02_edge_differential_on_BCG7 hθ hθ1 hν hν1 hΔ1).elim fun σE e1 => ?_
   refine e1.2.2.elim fun ηE e2 => ?_
   refine (bcg02_slim_differential_BCG8 hθ hθ1 (by positivity : 0 < β₂ / 3)
-    (by linarith : β₂ / 3 < 1) hΔ1).elim fun σS s1 => ?_
+    (by linarith only [hβ₂small] : β₂ / 3 < 1) hΔ1).elim fun σS s1 => ?_
   refine s1.2.2.elim fun ηS s2 => ?_
   refine (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 => ?_
   refine t6.2.elim fun bc₀ t7 => ?_
@@ -450,22 +450,22 @@ theorem lc88_boundary_values_differential_BFR_BCG8
   have hβsq : 0 < β 1 ^ 2 / 1000 := by positivity
   have hθsq : 0 < θ ^ 2 / 40000000 := by positivity
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ.le hΔ1
-  have hΛ10 : 10 * Λ ≤ 1 / 2 := by linarith
-  have hΛ20 : 20 * Δ * Λ ≤ 1 / 2 := by linarith
-  have hΛC : 950000 * Δ * Λ ≤ 1 / 2 := by linarith
+  have hΛ10 : 10 * Λ ≤ 1 / 2 := by linarith only [hΛΔ, k1]
+  have hΛ20 : 20 * Δ * Λ ≤ 1 / 2 := by linarith only [k1]
+  have hΛC : 950000 * Δ * Λ ≤ 1 / 2 := by linarith only [k1]
   have hβΔ : 22 * Δ * β 1 ^ 3 < 1 := by
-    have : 0 ≤ Δ * β 1 ^ 3 := by positivity
-    linarith
+    have hnonneg : 0 ≤ Δ * β 1 ^ 3 := by positivity
+    linarith only [hβL, hnonneg]
   have hβ31 : β 3 < 1 :=
     lt_of_le_of_lt hβ3 (threeSplittingExclusionThreshold_lt.{0, 0}.trans (by norm_num))
   have hβ₂3 : 3 * β 2 ≤ σC := by rw [hβ2]; exact hβ₂σ
   have hβ2θ : β 2 ≤ θ ^ 2 / 10000000 := by rw [hβ2]; exact hβ₂θ
-  have hν2 : 3 * (β₂ / 3) ≤ β 2 := by rw [hβ2]; linarith
-  have hβ2' : β 2 < 1 := by rw [hβ2]; linarith
-  have hb6 : b < 1 / 1000000 := by linarith
+  have hν2 : 3 * (β₂ / 3) ≤ β 2 := by rw [hβ2]; linarith only []
+  have hβ2' : β 2 < 1 := by rw [hβ2]; linarith only [hβ₂small]
+  have hb6 : b < 1 / 1000000 := by linarith only [l1, i2]
   have hb'6 : 1 / (1000000 * Δ) ≤ 1 / 1000000 :=
-    one_div_le_one_div_of_le (by norm_num) (by linarith)
-  have hs6 : s < 1 / 1000000 := by linarith
+    one_div_le_one_div_of_le (by norm_num) (by linarith only [hΔ1])
+  have hs6 : s < 1 / 1000000 := by linarith only [i3, i5, hb'6]
   have hεB := cuspTolerance_le_beta_BCUSP1 (β 1) βd εN
   have hεBθ : cuspTolerance_BCUSP1 (β 1) βd εN ≤ θ ^ 2 / 40000000 :=
     (cuspTolerance_le_norm_BCUSP1 (β 1) βd εN).trans hεNθ

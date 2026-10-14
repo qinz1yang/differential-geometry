@@ -88,7 +88,7 @@ private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpac
     intro z hz
     have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
     change dist z q ≤ d
-    linarith [dist_triangle z (x : UniformSpace.Completion W) q]
+    linarith only [hz', dist_triangle z (x : UniformSpace.Completion W) q, hd]
   have hKc : IsCompact K := hK.of_isClosed_subset Metric.isClosed_closedBall hKd
   have hKr : K ⊆ range (fun z : W => (z : UniformSpace.Completion W)) := by
     intro z hz
@@ -96,7 +96,7 @@ private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpac
     · exfalso
       have hz' : dist z (x : UniformSpace.Completion W) ≤ r := hz
       rw [hzq, dist_comm] at hz'
-      linarith
+      linarith only [hz', hr]
     · exact hzr
   have hpre : (fun z : W => (z : UniformSpace.Completion W)) ⁻¹' K = Metric.closedBall x r := by
     ext z
@@ -191,20 +191,20 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
     ObservedHistory.exists_uniform_parabolically_controlled_incoming_terminal_ball_radius hPhi hθ
   have hαa0 : α ≤ a0 * Real.sqrt A := by
     have hh : α ^ 2 ≤ (a0 * Real.sqrt A) ^ 2 := hαθ.trans (min_le_right _ _)
-    nlinarith [mul_pos ha0 hsqrtA]
+    nlinarith only [hh, hα, mul_pos ha0 hsqrtA]
   let a := α / Real.sqrt A
   have ha : 0 < a := div_pos hα hsqrtA
   have haa0 : a ≤ a0 := (div_le_iff₀ hsqrtA).mpr hαa0
-  have hab : a < b := (haa0.trans ha0b).trans_lt (by linarith)
+  have hab : a < b := (haa0.trans ha0b).trans_lt (by linarith only [hb])
   have haJ : a * (J + 1) ≤ 1 := (le_div_iff₀ (by positivity)).mp (haa0.trans ha0J)
   have ha1 : a ≤ 1 := haa0.trans ha01
   have hasmall : a ^ 4 * J ^ 2 ≤ 1 := by
-    have h1 : a ^ 2 ≤ a := by nlinarith
+    have h1 : a ^ 2 ≤ a := by nlinarith only [ha, ha1]
     have h2 : a ^ 2 * J ≤ 1 :=
-      (mul_le_mul_of_nonneg_right h1 hJ).trans (by linarith)
+      (mul_le_mul_of_nonneg_right h1 hJ).trans (by linarith only [haJ, ha])
     have hh := pow_le_pow_left₀ (mul_nonneg (sq_nonneg a) hJ) h2 2
     nlinarith only [hh]
-  refine ⟨a, κ, ha, hκ, by linarith [haa0.trans ha0R], hasmall, ?_⟩
+  refine ⟨a, κ, ha, hκ, by linarith only [haa0.trans ha0R], hasmall, ?_⟩
   filter_upwards [hbuf] with n hn y hy
   obtain ⟨first, htrace, hstart⟩ := hn.2.2
   have hQp : 0 < Q n := zero_lt_one.trans_le (hQ n)
@@ -232,7 +232,7 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
       have hh := div_le_div_of_nonneg_right hθA (mul_pos hAp hQp).le
       have heq : A * θ0 / (A * Q n) = θ0 / Q n := by field_simp
       rwa [heq] at hh
-    linarith
+    linarith only [hstart, hh]
   have hbudget' : 6 * C * θ ≤ 1 :=
     (mul_le_mul_of_nonneg_left hθA (by positivity)).trans hbudget
   obtain ⟨p, S, _, _, _, _, hslabs, hlast, B, _, hBRadius, hB, _, himage, _, _⟩ :=
@@ -252,7 +252,7 @@ theorem RetainedCoreHistory.normalized_terminal_ball_volume_lower_bound_of_scale
     (riemannianClosedBallOf (L n).metric y (b / Real.sqrt (Q n))) hstart'
     (sub_le_self _ (div_nonneg hθ.le (mul_pos hAp hQp).le)) S
     (fun j hf => hslabs j hf (Fin.le_last _)) hlast (x n) y hQp hr.le
-    (by linarith [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
+    (by linarith only [hab.le]) B hB hBr hn.1 hy (by simpa only [hBRadius] using himage) hBσ
     (htested n)
 
 theorem RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests
@@ -467,7 +467,6 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
   have hconv := RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests
     Phi hPhi H s G L hinit hs x q Q hscale hq hqQ hQ hderiv hfinal hpinch hpinchFinal one_pos
     hbuffer σ hκ hσ₀ hσQ htested
-  dsimp only at hconv
   obtain ⟨f₂, hf₂, _, _, _, P₂, F₂, M, hbase₂, hcanonical, hradial, hcompact, _, _⟩ := hconv
   let F := PointedRiemannianConvergenceMaps.liftTargetOpen
     (S := { obj := fun n =>
@@ -503,7 +502,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
       rw [← heq]
       exact M.converges K hK 0
     filter_upwards [pointed_metric_eventually_quadratic_bounds hK hconv
-      (by nlinarith : 0 < C ^ 2 - 1)] with i hi
+      (by nlinarith only [hC] : 0 < C ^ 2 - 1)] with i hi
     intro z hz v
     simpa only [add_sub_cancel] using (hi.2 z hz v).2
   have hbuffer' : ∀ R : ℝ, 0 < R → R < 1 → ∃ r Amax θ : ℝ,
@@ -574,7 +573,7 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
         (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi
           (metricScalarAt ((S j).base.metric t) z)) := by
     intro t ht
-    exact Eventually.of_forall fun j z => hpa j t ⟨by linarith [ht.1], ht.2⟩ z
+    exact Eventually.of_forall fun j z => hpa j t ⟨by linarith only [ht.1, hθ], ht.2⟩ z
   have hBconv' : ∀ eta : ℝ, 0 < eta → ∀ᶠ j in atTop,
       ∀ y ∈ riemannianClosedBallOf (Hn (f₂ (j + N))) (xN (f₂ (j + N))) R,
       ∀ v : TangentSpace ThreeModel y,
@@ -591,8 +590,8 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
     fun eta heta => (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
   obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
     DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
-      F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith)
-      (fun t ht => ⟨by linarith [ht.1], ht.2⟩) (fun t ht => ⟨by linarith [ht.1], ht.2⟩)
+      F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith only [hθ])
+      (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩) (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩)
       hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
       (hQlim.comp (hf₂.comp hsh).tendsto_atTop) hpinching
       (fun j => Hn (f₂ (j + N))) (fun j => xN (f₂ (j + N))) (fun j => B (f₂ (j + N))) hR
@@ -639,8 +638,8 @@ theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness
           (H m).time first ≤ time m - θ / Q₂ m := by
     intro R hR hR1
     let r := (1 - R) / 2
-    have hr : 0 < r := by dsimp only [r]; linarith
-    have hRr : R + r < 1 := by dsimp only [r]; linarith
+    have hr : 0 < r := by dsimp only [r]; linarith only [hR1]
+    have hRr : R + r < 1 := by dsimp only [r]; linarith only [hR1]
     let θ := min θ₀ (1 / (6 * ((Ctime : ℝ) + 1) * C2))
     have hθ : 0 < θ := lt_min hθ₀ (by positivity)
     have hθθ₀ : θ ≤ θ₀ := min_le_left _ _
@@ -648,7 +647,7 @@ theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness
       (le_div_iff₀ (by positivity)).mp (min_le_right _ _)
     have hbudget : 6 * (Ctime : ℝ) * (C2 * θ) ≤ 1 := by
       have hC : (0 : ℝ) ≤ Ctime := Ctime.coe_nonneg
-      nlinarith [mul_nonneg (zero_le_one.trans hC2) hθ.le]
+      nlinarith only [hθbudget, mul_nonneg (zero_le_one.trans hC2) hθ.le]
     refine ⟨r, C2, θ, hr, hRr, hC2, hθ, hbudget, ?_⟩
     filter_upwards [hqy] with m hm
     refine ⟨isCompact_riemannianClosedBallOf_endpoint (A m) _ _ _, ?_,
@@ -678,10 +677,11 @@ theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness
       have : (A m).flow.scalar (time m) z.val ≤ C2 * Q₂ m := by
         rw [hQ₂y]
         exact hb
-      nlinarith [hQ₂pos]
+      exact this.trans (le_mul_of_one_le_left
+        (mul_nonneg (zero_le_one.trans hC2) hQ₂pos.le) (by norm_num : (1 : ℝ) ≤ 2))
     · have hdiv : θ / Q₂ m ≤ θ₀ / Q₂ m :=
         div_le_div_of_nonneg_right hθθ₀ (zero_le_one.trans (hQ₂ m))
-      linarith [hwindow m]
+      linarith only [hwindow m, hdiv]
 
 theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final_slab_end
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
@@ -791,10 +791,10 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final
   have hqk1 (m : ℕ) : 1 ≤ qk m := hqk m
   have hQ₂ (m : ℕ) : 1 ≤ Q₂ m := by
     rw [hQ₂eq]
-    nlinarith [hqk1 m, hQ (f (k m))]
+    exact one_le_mul_of_one_le_of_one_le (hqk1 m) (hQ (f (k m)))
   have hQQ₂ (m : ℕ) : Q (f (k m)) ≤ Q₂ m := by
     rw [hQ₂eq]
-    nlinarith [hqk1 m, hQpos (f (k m))]
+    exact le_mul_of_one_le_left (hQpos (f (k m))).le (hqk1 m)
   have hqQ₂ (m : ℕ) : q (f (k m)) ≤ Q₂ m := (hqQ _).trans (hQQ₂ m)
   have hfk : StrictMono (fun m => f (k m)) := hf.comp hk
   have hqklim : Tendsto qk atTop atTop := by
@@ -802,19 +802,19 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final
       hratio.eventually (eventually_gt_nhds (by norm_num))
     apply tendsto_atTop_mono' atTop _ ((hQWlim.atTop_div_const (by norm_num : (0 : ℝ) < 2)))
     filter_upwards [hhalf] with m hm
-    have hR := (by linarith [hQW m] : (0 : ℝ) < metricScalarAt Pl.metric (xW m : Pl.M))
+    have hR := (by linarith only [hQW m] : (0 : ℝ) < metricScalarAt Pl.metric (xW m : Pl.M))
     have := (lt_div_iff₀ hR).mp hm
-    linarith
+    linarith only [this]
   have hQ₂lim : Tendsto Q₂ atTop atTop :=
     tendsto_atTop_mono (fun m =>
-      (le_mul_of_one_le_right (by linarith [hqk1 m]) (hQ (f (k m)))).trans_eq
+      (le_mul_of_one_le_right (zero_le_one.trans (hqk1 m)) (hQ (f (k m)))).trans_eq
       (hQ₂eq m).symm) hqklim
   have hqy : ∀ᶠ m in atTop, q (f (k m)) < (A (f (k m))).flow.scalar (time (f (k m))) (y m).val := by
     filter_upwards [(hqlim.comp hfk.tendsto_atTop).eventually (eventually_lt_nhds one_pos)]
       with m hm
     have h1 : q (f (k m)) < Q (f (k m)) := by
       have := (div_lt_iff₀ (hQpos (f (k m)))).mp hm
-      linarith
+      simpa only [one_mul] using this
     rw [← hLscalar]
     exact h1.trans_le (hQQ₂ m)
   obtain ⟨m₀, hm₀⟩ := hqy.exists
@@ -829,7 +829,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final
     by_contra hneg
     have h1 : σ i * Real.sqrt ((A i).flow.scalar (time i) (x i).val) ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg (not_lt.mp hneg) (Real.sqrt_nonneg _)
-    linarith [hσQ i]
+    linarith only [h1, hσQ i, hσ₀]
   let inc := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := ThreeModel) W ⟨xW 0⟩
   let Fcmp := fun m => inc.trans (F.partialDiffeomorph (k m))
   let Gcmp := fun m => scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
@@ -860,9 +860,9 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final
     rw [hHeq m]
     have hh := (hcmp m).2.2.1 z hz v
     have hg := metric_inner_self_nonneg (Gcmp m) z v
-    exact ⟨(mul_le_mul_of_nonneg_right (by linarith : 1 - eta ≤ 1 - 1 / ((m : ℝ) + 2)) hg).trans
+    exact ⟨(mul_le_mul_of_nonneg_right (by linarith only [hm] : 1 - eta ≤ 1 - 1 / ((m : ℝ) + 2)) hg).trans
       hh.1, hh.2.trans (mul_le_mul_of_nonneg_right
-        (by linarith : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
+        (by linarith only [hm] : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
     RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window
@@ -976,7 +976,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion
       (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)))) := by
     intro n
     obtain ⟨h1, h2, _, h4⟩ := hN' n
-    have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) := by linarith
+    have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) := by linarith only [h1]
     have hsR := Real.sqrt_pos.mpr hRn
     have hdn : 0 < dist (xW' n : UniformSpace.Completion W) qW := by
       rcases (dist_nonneg (x := (xW' n : UniformSpace.Completion W)) (y := qW)).lt_or_eq
@@ -987,7 +987,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion
           dist (xW' n : UniformSpace.Completion W) qW ^ 2 at h2
         rw [← heq] at h2
         simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero] at h2
-        linarith
+        linarith only [h2, hc]
     have hcd : Real.sqrt c ≤ Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)) *
         dist (xW' n : UniformSpace.Completion W) qW := by
       rw [← Real.sqrt_sq hdn.le, ← Real.sqrt_mul hRn.le]
@@ -996,7 +996,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion
         dist (xW' n : UniformSpace.Completion W) qW / 2 := by
       rw [div_le_iff₀ hsR]
       have hR8 : R₀ ≤ Real.sqrt c / 8 := min_le_right _ _
-      nlinarith
+      nlinarith only [hR8, hcd]
     have hball : riemannianClosedBallOf (Pl.metric.restrictOpen W) (xW' n)
         (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M))) =
           Metric.closedBall (xW' n)
@@ -1006,7 +1006,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion
       rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) (by linarith) (by linarith)
+    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdelta])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
@@ -1019,7 +1019,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
   let S : SolutionOn (I := ThreeModel) (M := V)
-      (RealTimeInterval.closed (-tau) 0 (by linarith)) := { base.metric := g }
+      (RealTimeInterval.closed (-tau) 0 (by linarith only [htau])) := { base.metric := g }
   have hsec : ∀ t ∈ Icc (-tau) 0, SecLower (S.base.metric t) 0 univ := by
     intro t ht z _ v w
     have h := (metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff_sectional
@@ -1044,10 +1044,10 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion
       A₂ n ≤ 2 * metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by
     filter_upwards [hratio.eventually (Ioo_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1)
       (by norm_num : (1 : ℝ) < 2))] with n hn
-    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by linarith [(hN' (j n)).1]
+    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by linarith only [(hN' (j n)).1]
     have hl := (lt_div_iff₀ hRpos).mp hn.1
     have hu := (div_lt_iff₀ hRpos).mp hn.2
-    exact ⟨by linarith, hu.le⟩
+    exact ⟨by linarith only [hl], hu.le⟩
   have hAtop : Tendsto A₂ atTop atTop :=
     tendsto_atTop_mono' atTop (hcmp.mono fun _ h => h.1)
       (hRj.atTop_div_const (by norm_num : (0 : ℝ) < 2))
@@ -1103,15 +1103,15 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion
     · have hlow : c / 2 ≤ (Real.sqrt (A₂ n) * d) ^ 2 := by
         rw [hsq]
         have := mul_le_mul_of_nonneg_right hn.1 (sq_nonneg d)
-        nlinarith
+        nlinarith only [this, h2]
       calc Real.sqrt (c / 2) ≤ Real.sqrt ((Real.sqrt (A₂ n) * d) ^ 2) := Real.sqrt_le_sqrt hlow
         _ = Real.sqrt (A₂ n) * d := Real.sqrt_sq hz
     · have hup : (Real.sqrt (A₂ n) * d) ^ 2 ≤ max 1 (2 * B) := by
         rw [hsq]
         have := mul_le_mul_of_nonneg_right hn.2 (sq_nonneg d)
-        exact (by nlinarith : A₂ n * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
+        exact (by nlinarith only [this, h3] : A₂ n * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
       have := Real.le_sqrt_of_sq_le hup
-      linarith
+      linarith only [this]
   · filter_upwards [hcap] with n hn
     rw [← hballH n, ← hballP]
     exact hn.2

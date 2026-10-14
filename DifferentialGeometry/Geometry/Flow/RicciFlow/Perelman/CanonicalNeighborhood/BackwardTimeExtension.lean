@@ -770,13 +770,16 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
   have hw : 0 < width := lt_min (by positivity) hdepth
   have hwd : width ≤ delta / 4 := min_le_left _ _
   have hwb : width ≤ depth := min_le_right _ _
+  have hwidthHalf : width < delta / 2 := by
+    linarith only [hd, hwd]
   refine ⟨width, hw, ?_⟩
   intro X L J B s hs hscalarA
   obtain ⟨U, _hUeq, hexhausts, N, S, hS, hsource, hmetric,
     rho, hrho, G, hG0, hG, hsec, hcomplete, hconv, hoverlap⟩ :=
       hflowA X L J B s hs hscalarA
   have hsourceBound := hsourceBoundA X L J B s hs hscalarA
-  let D := RealTimeInterval.closed (s - delta / 2) s (by linarith : s - delta / 2 ≤ s)
+  let D := RealTimeInterval.closed (s - delta / 2) s
+    (by linarith only [hd] : s - delta / 2 ≤ s)
   let V : SolutionOn (I := I3) (M := L.space.M) D :=
     { base.metric := fun t => G (t - s) }
   have hV : IsSolutionOn V := by
@@ -784,16 +787,18 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
     apply isSolutionOn_timeRestrict ht
     · intro t ht
       change t + -s ∈ Icc (-delta / 2) 0
-      exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
+      exact ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
     · intro t ht
       change t + -s ∈ Ioo (-delta / 2) 0
-      exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
-  let T := V.timeRestrict (RealTimeInterval.closed (s - width) s (by linarith))
+      exact ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
+  let T := V.timeRestrict (RealTimeInterval.closed (s - width) s (sub_le_self s hw.le))
   have htimes : Icc (s - width) s ⊆ Icc (s - delta / 2) s := by
     intro t ht
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨by linarith only [ht.1, hwidthHalf], ht.2⟩
   have hT : IsSolutionOn T := isSolutionOn_timeRestrict hV htimes
-    (Ioo_subset_Ioo (by linarith) le_rfl)
+    (Ioo_subset_Ioo (sub_lt_sub_left hwidthHalf s).le le_rfl)
+  have hshift (t : ℝ) (ht : t ∈ Icc (s - width) s) : t - s ∈ Icc (-delta / 2) 0 := by
+    exact ⟨by linarith only [ht.1, hwidthHalf], sub_nonpos.mpr ht.2⟩
   have hcompare : ∀ K : Set L.space.M, IsCompact K → ∀ a b : ℝ, a ≤ b →
       Icc a b ⊆ Icc (s - width) s → ∀ order : ℕ, ∀ epsilon : ℝ, 0 < epsilon →
         ∀ᶠ i in atTop, K ⊆ (L.maps.partialDiffeomorph (B.subseq (rho i))).source ∧
@@ -808,10 +813,10 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
       apply isSolutionOn_timeRestrict (isSolutionOn_timeShift (hS n (rho i - N n)) (-s))
       · intro t ht
         change t + -s ∈ Icc (-delta) 0
-        exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
+        exact ⟨by linarith only [ht.1, hd], by linarith only [ht.2]⟩
       · intro t ht
         change t + -s ∈ Ioo (-delta) 0
-        exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
+        exact ⟨by linarith only [ht.1, hd], by linarith only [ht.2]⟩
     have hconv' : ∀ K : Set (U n), IsCompact K → ∀ p : ℕ,
         ∀ eta : ℝ, 0 < eta → ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc (s - width) s,
           metricDerivNormSupOn K p ((S' i).base.metric t)
@@ -820,8 +825,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
       intro K hK p eta heta
       obtain ⟨j, hj⟩ := hconv n K hK p eta heta
       refine ⟨j, fun i hi t ht => ?_⟩
-      exact hj i hi (t - s) ⟨by linarith [ht.1],
-        sub_nonpos.mpr ht.2⟩
+      exact hj i hi (t - s) (hshift t ht)
     have hpair : ∀ i t (x : U n) (v w : TangentSpace I3 x),
         ((S' i).base.metric t).inner x v w =
           ((X.term (L.subseq (B.subseq (rho i - N n + N n)))).S.base.metric t).inner
@@ -836,7 +840,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
         hmetric n (rho i - N n) (t + -s) x v w
     have hcomp (Q : Set ℝ) (hQ : UniqueDiffOn ℝ Q) (hQsub : Q ⊆ Icc (s - width) s) :=
       eventually_metricComparisonOn_of_local_flow_convergence (U n) S' hS' V hV
-        (show s - delta / 2 < s - width by linarith)
+        (sub_lt_sub_left hwidthHalf s)
         (sub_lt_self s hw) rfl Subset.rfl
         ((B.solution.base.metric s).restrictOpen (U n)) hconv'
         (fun i => (X.term (L.subseq (B.subseq (rho i - N n + N n)))).S.base.metric)
@@ -875,7 +879,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
     have htt := hsub ht
     change width - s ≤ X.depth (L.subseq (B.subseq (rho i))) at hdi
     change t ∈ Icc (-(2 * X.depth (L.subseq (B.subseq (rho i))))) 0
-    exact ⟨by linarith [htt.1, X.depth_pos (L.subseq (B.subseq (rho i)))],
+    exact ⟨by linarith only [htt.1, hdi, X.depth_pos (L.subseq (B.subseq (rho i)))],
       htt.2.trans hs0⟩
   let C : ℝ := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt C₀
   have hC : 0 ≤ C := by positivity
@@ -888,7 +892,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
     apply le_of_tendsto hlimit
     filter_upwards [hrho.tendsto_atTop.eventually
       (hsourceBound {x} isCompact_singleton)] with i hi
-    have hrm := hi.2.2.2 t ⟨by linarith [ht.1], ht.2⟩ x (mem_singleton x)
+    have hrm := hi.2.2.2 t ⟨by linarith only [ht.1, hwb], ht.2⟩ x (mem_singleton x)
       (L.maps.partialDiffeomorph (B.subseq (rho i)) x) (by
         change riemannianEDistOf (I := I3) _ _ _ ≤ _
         erw [riemannianEDistOf_self]
@@ -913,7 +917,7 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
         fin_cases i <;> simp [vec4]
       change 0 ≤ metricRm04StandardAt (G (t - s)) x v w w v
       simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using
-        hsec (t - s) ⟨by linarith [ht.1], sub_nonpos.mpr ht.2⟩ x (mem_univ x) v w
+        hsec (t - s) (hshift t ht) x (mem_univ x) v w
     have hnorm := normSq_metricRm04_le_scalar_sq_of_curvatureOperator_nonnegative
       (T.base.metric t) x (by simp [ThreeSpace]) hnonneg
     have hsquare : (metricScalarAt (T.base.metric t) x) ^ 2 ≤ C ^ 2 := by
@@ -924,12 +928,11 @@ theorem exists_convergent_backward_flow_before_time_of_scalar_le
   · change G (s - s) = _
     simpa only [sub_self] using hG0
   · intro t ht
-    exact hsec (t - s) ⟨by linarith [ht.1], sub_nonpos.mpr ht.2⟩
+    exact hsec (t - s) (hshift t ht)
   · intro t ht
-    exact hcomplete (t - s) ⟨by linarith [ht.1], sub_nonpos.mpr ht.2⟩
+    exact hcomplete (t - s) (hshift t ht)
   · intro t ht htJ
-    have h := hoverlap (t - s)
-      ⟨by linarith [ht.1], sub_nonpos.mpr ht.2⟩
+    have h := hoverlap (t - s) (hshift t ht)
       (by simpa only [sub_add_cancel] using htJ)
     change G (t - s) = B.solution.base.metric t
     simpa only [sub_add_cancel] using h

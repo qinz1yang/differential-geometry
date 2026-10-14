@@ -63,9 +63,12 @@ theorem gaf07_circle_trivial_circle_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw 
           (⟨fW ⁻¹' Q, hQ⟩ : TopologicalSpace.Opens (⟨_, C.toChain.isOpen_gaf07CircleChartSource_GAFD i⟩
             : TopologicalSpace.Opens X)) (Q × Circle) ∞,
         ∀ x, (Ψ x).1.1 = fW x.1 := by
-  obtain ⟨hmaps, hsm, hpr, hsurj, hreg⟩ := C.toChain.gaf07_circle_chart_map_GAFD C.c_two_lt hβ hd i
+  obtain ⟨hmaps, hchart⟩ := C.toChain.gaf07_circle_chart_map_GAFD C.c_two_lt hβ hd i
+  have hsm := hchart.1
+  have hpr := hchart.2.1
+  have hreg := hchart.2.2.2
   refine ⟨hmaps, fun y => ?_⟩
-  obtain ⟨-, -, -, -, -, -, h7, -⟩ := C.gaf07_circle_row_GAFD hβ hd
+  have h7 := (C.gaf07_circle_row_GAFD hβ hd).2.2.2.2.2.2.1
   have hpiece := C.toGaf02ChainE.gaf07_circle_piece_GAFD C.c_two_lt hβ hd i
   have hconn : ∀ y' : (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ : TopologicalSpace.Opens ℝ²),
       IsConnected {x : (⟨_, C.toChain.isOpen_gaf07CircleChartSource_GAFD i⟩ :
@@ -74,7 +77,9 @@ theorem gaf07_circle_trivial_circle_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw 
     intro y'
     obtain ⟨w, hw, hwy⟩ := hpiece.2.surjOn (mem_ball_zero_iff.mpr (mem_ball_zero_iff.mp y'.2))
     have hw1 : w ∈ C.toChain.finalBase_BAS 0 := hw.1
-    obtain ⟨-, hfib, -, hcon, -⟩ := h7 w hw1 i hw.2.1 hw.2.2
+    have hfibre := h7 w hw1 i hw.2.1 hw.2.2
+    have hfib := hfibre.2.1
+    have hcon := hfibre.2.2.2.1
     have himg : Subtype.val '' {x : (⟨_, C.toChain.isOpen_gaf07CircleChartSource_GAFD i⟩ :
         TopologicalSpace.Opens X) | (⟨C.toChain.gaf07CircleCoord_GAFC i x, hmaps x x.2⟩ :
           (⟨ball (0 : ℝ²) 4, isOpen_ball⟩ : TopologicalSpace.Opens ℝ²)) = y'} =

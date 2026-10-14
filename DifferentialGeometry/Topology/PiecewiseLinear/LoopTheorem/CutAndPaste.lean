@@ -3698,25 +3698,9 @@ theorem exists_cross_reglued_source_segments_of_cut
         ⟨hcut₃.fst.reverse, hcut₃.snd.reverse, hcut₃.union_eq, by
           rw [hcut₃.inter_eq, pair_comm]⟩
       simpa only [hor.1, hor.2] using hrev
-  obtain ⟨H, G, P, Q, P', Q', R, T, f₁, f₂, h, f₃, a, b, ρ, t₁, t₂,
-    hP, hQ, hHdomain, hf₁, hf₂, hH₁, hH₂, hP', hQ', hGdomain, hh, hf₃,
-    hGH, hG₃, hcutP', hcutQ', hR', hT', hfrontG, hha, hhb, hf₃a, hf₃b,
-    hρc, hρi, hρimage, hρends, ht₁, ht₂, htlt, hρleft, hρmid, hρright, hT⟩ :=
-    exists_cross_glue_source_segments D₁ D₂ D₃ hA hAC hdomains hinter₁₂ hinter₂₃
-      hA₂ hC₂ hcut₁ hcut₃' hg hcompat₁₂ hcompat₂₃ hfun₁ hfun₂ hfun₃
-  have hH₁' : EqOn H (D.toFun ∘ f₁) P := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₁] using hH₁ hz
-  have hH₂' : EqOn H (D.toFun ∘ f₂) Q := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₂] using hH₂ hz
-  have hG₃' : EqOn G (D.toFun ∘ f₃) Q' := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₃] using hG₃ hz
-  exact ⟨H, G, P, Q, P', Q', R, T, f₁, f₂, h, f₃, a, b, ρ, t₁, t₂,
-    hP, hQ, hHdomain, hf₁, hf₂, hH₁', hH₂', hP', hQ', hGdomain, hh, hf₃,
-    hGH, hG₃', hcutP', hcutQ', hR', hT', hfrontG, hha, hhb, hf₃a, hf₃b,
-    hρc, hρi, hρimage, hρends, ht₁, ht₂, htlt, hρleft, hρmid, hρright, hT⟩
+  exact exists_cross_glue_source_segments (D := D) D₁ D₂ D₃
+    hA hAC hdomains hinter₁₂ hinter₂₃ hA₂ hC₂ hcut₁ hcut₃' hg
+    hcompat₁₂ hcompat₂₃ hfun₁ hfun₂ hfun₃
 
 open Classical in
 theorem exists_cross_reglued_source_segments_of_cut_with_source_data
@@ -3792,31 +3776,9 @@ theorem exists_cross_reglued_source_segments_of_cut_with_source_data
         ⟨hcut₃.fst.reverse, hcut₃.snd.reverse, hcut₃.union_eq, by
           rw [hcut₃.inter_eq, pair_comm]⟩
       simpa only [hor.1, hor.2] using hrev
-  obtain ⟨H, G, P, Q, P', Q', R, T, f₁, f₂, h, f₃, a, b, ρ, t₁, t₂,
-    hP, hQ, hHdomain, hf₁, hf₂, hH₁, hH₂, hP', hQ', hGdomain, hh, hf₃,
-    hGH, hG₃, hcutP', hcutQ', hR', hT', hfrontG, hha, hhb, hf₃a, hf₃b,
-     hρc, hρi, hρimage, hρends, ht₁, ht₂, htlt, hρleft, hρmid, hρright, hT,
-     hsourceLeft, hsourceMid, hsourceRight, hseam₁, hseam₂,
-     x, y, σ, ω, e, hσrange, hωrange, hboundaryParam,
-     a', b', ρG, κG, hρGinj, hκGinj, hρGrange, hκGrange, heparam⟩ :=
-    exists_cross_glue_source_segments_with_source_data D₁ D₂ D₃ hA hAC hdomains hinter₁₂ hinter₂₃
-      hA₂ hC₂ hcut₁ hcut₃' hg hcompat₁₂ hcompat₂₃ hfun₁ hfun₂ hfun₃
-  have hH₁' : EqOn H (D.toFun ∘ f₁) P := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₁] using hH₁ hz
-  have hH₂' : EqOn H (D.toFun ∘ f₂) Q := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₂] using hH₂ hz
-  have hG₃' : EqOn G (D.toFun ∘ f₃) Q' := by
-    intro z hz
-    simpa only [Function.comp_apply, hfun₃] using hG₃ hz
-  exact ⟨H, G, P, Q, P', Q', R, T, f₁, f₂, h, f₃, a, b, ρ, t₁, t₂,
-    hP, hQ, hHdomain, hf₁, hf₂, hH₁', hH₂', hP', hQ', hGdomain, hh, hf₃,
-    hGH, hG₃', hcutP', hcutQ', hR', hT', hfrontG, hha, hhb, hf₃a, hf₃b,
-     hρc, hρi, hρimage, hρends, ht₁, ht₂, htlt, hρleft, hρmid, hρright, hT,
-     hsourceLeft, hsourceMid, hsourceRight, hseam₁, hseam₂,
-     x, y, σ, ω, e, hσrange, hωrange, hboundaryParam,
-      a', b', ρG, κG, hρGinj, hκGinj, hρGrange, hκGrange, heparam⟩
+  exact exists_cross_glue_source_segments_with_source_data (D := D) D₁ D₂ D₃
+    hA hAC hdomains hinter₁₂ hinter₂₃ hA₂ hC₂ hcut₁ hcut₃' hg
+    hcompat₁₂ hcompat₂₃ hfun₁ hfun₂ hfun₃
 
 end
 

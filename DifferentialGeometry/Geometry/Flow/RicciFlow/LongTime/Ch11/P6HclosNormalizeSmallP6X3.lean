@@ -238,9 +238,11 @@ theorem canonicalLateCore_of_normalizedS_hclos_P6X3 :
       GC.LongTime.Ch11.CanonicalLateCore_P6X F ε C1 C2 := by
   obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_eventInterior_lateHI_P6X2.{u}
   obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
+  refine ⟨epsW, hepsW, ?_⟩
+  intro ε hε hsmall' hεW hεX hεN hεcone
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
+  refine ⟨C, hC, ?_⟩
+  intro C1 C2 Ctime hC1 hC2 hCt
   intro P g F q hanti hcan hder hgap hrest
   have evb : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
           let K : ℕ → RetainedCoreHistory.{u} := fun k =>
@@ -330,6 +332,7 @@ theorem canonicalLateCore_of_normalizedS_hclos_P6X3 :
         (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
     · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
         (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
+  clear hgap hB hB' hK hPhi Phi hC hC1 hC2 hCt
   refine GC.LongTime.Ch11.canonicalLateCore_of_normalizedS_P6X3 hanti hcan hder ?_
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr
     hL hsel hgood hwin hwin' hroom hradii
@@ -577,9 +580,11 @@ theorem s15_of_normalizedS_hclos_P6X3 :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       GC.LongTime.Ch11.LargerBallCanonicalLateSupply_C11E F ε C1 C2 := by
   obtain ⟨epsW, hepsW, hB⟩ := canonicalLateCore_of_normalizedS_hclos_P6X3.{u}
-  refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
+  refine ⟨epsW, hepsW, ?_⟩
+  intro ε hε hsmall' hεW hεX hεN hεcone
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
-  refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
+  refine ⟨C, hC, ?_⟩
+  intro C1 C2 Ctime hC1 hC2 hCt
   intro P g F q hanti hcan hder hgap hrest
   exact GC.LongTime.Ch11.s15_of_canonicalLateCore_P6X
     (hB' hC1 hC2 hCt hanti hcan hder hgap hrest)

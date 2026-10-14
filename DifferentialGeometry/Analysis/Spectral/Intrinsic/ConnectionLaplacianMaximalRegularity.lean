@@ -76,6 +76,38 @@ noncomputable def timeH1blockTransport
   let _ := hComplete
   rfl
 
+private theorem timeL2_transport_norm_le
+    {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] {Tt : ℝ}
+    (L : X →L[ℝ] Y) (hL : ∀ x, ‖L x‖ ≤ ‖x‖) (u : timeL2 X Tt) :
+    ‖L.compLpL 2 (timeMeasure Tt) u‖ ≤ ‖u‖ := by
+  have hnorm : ‖L.compLpL 2 (timeMeasure Tt)‖ ≤ 1 := by
+    refine le_trans (ContinuousLinearMap.norm_compLpL_le _) ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun x => ?_)
+    simpa only [one_mul] using hL x
+  calc
+    ‖L.compLpL 2 (timeMeasure Tt) u‖ ≤
+        ‖L.compLpL 2 (timeMeasure Tt)‖ * ‖u‖ := ContinuousLinearMap.le_opNorm _ _
+    _ ≤ 1 * ‖u‖ := mul_le_mul_of_nonneg_right hnorm (norm_nonneg u)
+    _ = ‖u‖ := one_mul _
+
+private theorem timeH1blockTransport_norm_le
+    {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] {Tt : ℝ}
+    (Li : X →L[ℝ] Y) (Ld : timeL2 X Tt →L[ℝ] timeL2 Y Tt)
+    (hInitial : ∀ x, ‖Li x‖ ≤ ‖x‖) (hDeriv : ∀ v, ‖Ld v‖ ≤ ‖v‖)
+    (u : timeH1 X Tt) :
+    ‖timeH1blockTransport Li Ld hInitial hDeriv u‖ ≤ ‖u‖ := by
+  have hsq : ‖timeH1blockTransport Li Ld hInitial hDeriv u‖ ^ 2 ≤ ‖u‖ ^ 2 := by
+    rw [timeH1.norm_sq_eq, timeH1.norm_sq_eq]
+    change ‖Li u.initial‖ ^ 2 + ‖Ld u.deriv‖ ^ 2 ≤
+      ‖u.initial‖ ^ 2 + ‖u.deriv‖ ^ 2
+    nlinarith [norm_nonneg u.initial, norm_nonneg u.deriv,
+      norm_nonneg (Li u.initial), norm_nonneg (Ld u.deriv),
+      hInitial u.initial, hDeriv u.deriv]
+  have h := Real.sqrt_le_sqrt hsq
+  rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at h
+
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -106,26 +138,12 @@ theorem connection_laplacian_l2_maximal_regularity
     (ψ.symm.toLinearIsometry.toContinuousLinearMap).compLpL 2 (timeMeasure T)
   have hΦsymm : Φsymm =
       (ψ.symm.toLinearIsometry.toContinuousLinearMap).compLpL 2 (timeMeasure T) := rfl
-  have hΦ_apply : ∀ w, ‖Φ w‖ ≤ ‖w‖ := by
-    intro w
-    refine le_trans (Φ.le_opNorm w) ?_
-    have hle : ‖Φ‖ ≤ 1 := by
-      rw [hΦ]
-      refine le_trans (ContinuousLinearMap.norm_compLpL_le _) ?_
-      refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun x => ?_)
-      rw [one_mul]; exact (ψ.norm_map x).le
-    calc ‖Φ‖ * ‖w‖ ≤ 1 * ‖w‖ := mul_le_mul_of_nonneg_right hle (norm_nonneg w)
-      _ = ‖w‖ := one_mul _
-  have hΦsymm_apply : ∀ f, ‖Φsymm f‖ ≤ ‖f‖ := by
-    intro f
-    refine le_trans (Φsymm.le_opNorm f) ?_
-    have hle : ‖Φsymm‖ ≤ 1 := by
-      rw [hΦsymm]
-      refine le_trans (ContinuousLinearMap.norm_compLpL_le _) ?_
-      refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun x => ?_)
-      rw [one_mul]; exact (ψ.symm.norm_map x).le
-    calc ‖Φsymm‖ * ‖f‖ ≤ 1 * ‖f‖ := mul_le_mul_of_nonneg_right hle (norm_nonneg f)
-      _ = ‖f‖ := one_mul _
+  have hΦ_apply : ∀ w, ‖Φ w‖ ≤ ‖w‖ :=
+    timeL2_transport_norm_le (ψ.toLinearIsometry.toContinuousLinearMap)
+      (fun x => (ψ.norm_map x).le)
+  have hΦsymm_apply : ∀ f, ‖Φsymm f‖ ≤ ‖f‖ :=
+    timeL2_transport_norm_le (ψ.symm.toLinearIsometry.toContinuousLinearMap)
+      (fun x => (ψ.symm.norm_map x).le)
   have hΦΦsymm : ∀ f, Φ (Φsymm f) = f := by
     intro f
     refine Lp.ext ?_
@@ -168,17 +186,8 @@ theorem connection_laplacian_l2_maximal_regularity
   · refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) (fun f => ?_)
     have e1 : (H1t ∘L Aop ∘L Φsymm) f = H1t (Aop (Φsymm f)) := rfl
     rw [e1]
-    have hinit0 : (Aop (Φsymm f)).initial = 0 := by
-      rw [hAop_apply]
-      change (timeH1.mk (0 : TensorHs (I := I) (M := M) g r s 0) _).initial = 0
-      rw [timeH1.initial_mk]
-    have hnorm_eq : ‖H1t (Aop (Φsymm f))‖ = ‖Φ (Aop (Φsymm f)).deriv‖ := by
-      rw [← Real.sqrt_sq (norm_nonneg (H1t (Aop (Φsymm f)))), timeH1.norm_sq_eq,
-        hH1t_initial, hH1t_deriv, hinit0, map_zero, norm_zero,
-        zero_pow (two_ne_zero), zero_add, Real.sqrt_sq (norm_nonneg _)]
-    rw [hnorm_eq]
-    calc ‖Φ (Aop (Φsymm f)).deriv‖ ≤ ‖(Aop (Φsymm f)).deriv‖ := hΦ_apply _
-      _ ≤ ‖Aop (Φsymm f)‖ := timeH1.norm_deriv_le _
+    calc ‖H1t (Aop (Φsymm f))‖ ≤ ‖Aop (Φsymm f)‖ :=
+          timeH1blockTransport_norm_le _ _ _ _ _
       _ ≤ 2 * ‖Φsymm f‖ := by
           rw [hAop_apply]
           exact maximalRegularityOp_norm_le (I := I) (M := M) (h_compact := h_compact)

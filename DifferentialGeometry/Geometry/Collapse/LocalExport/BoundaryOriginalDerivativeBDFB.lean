@@ -504,10 +504,19 @@ theorem norm_mvfderiv_interiorMapW_le_BDFB (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ 
       v).trans (mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _))
     have hP1 := cgpProfileBound_spec.1
     have hP2 : 1 ≤ cgpProfileBound ^ 2 := one_le_pow₀ hP1
-    have hΛ1 : Λ ≤ 1 := by nlinarith
+    have hΛ1 : Λ ≤ 1 := by
+      have hprod : Λ ≤ Δ * Λ := by
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hΔ1 hΛ
+      linarith only [hprod, hLΛ]
     have hN0 : (0 : ℝ) ≤ tcp01SupportBound := Nat.cast_nonneg _
-    have h2 : 2000 ≤ 1000 * ((tcp01SupportBound : ℝ) + 2) := by linarith
-    nlinarith
+    have h2 : 2000 ≤ 1000 * ((tcp01SupportBound : ℝ) + 2) := by linarith only [hN0]
+    have hC : 0 ≤ 1000 * ((tcp01SupportBound : ℝ) + 2) :=
+      le_trans (by norm_num) h2
+    have hCP : 1000 * ((tcp01SupportBound : ℝ) + 2) ≤
+        1000 * ((tcp01SupportBound : ℝ) + 2) * cgpProfileBound ^ 2 := by
+      simpa only [mul_one] using mul_le_mul_of_nonneg_left hP2 hC
+    have h1 : 1 ≤ 1000 * ((tcp01SupportBound : ℝ) + 2) := by linarith only [h2]
+    exact hΛ1.trans (h1.trans hCP)
 
 /-- **BCG01 (`‖DF‖` clause) / input of A3c — the frozen target of lane B-DFB.** In the separated
 branch of T3B, the actual augmented map `F_∂ = S.boundaryOriginalMap` on the original carrier
@@ -527,7 +536,8 @@ theorem norm_mvfderiv_boundaryOriginalMap_le_BDFB
     ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
       boundaryDerivBound_BDFB * Real.sqrt (g.inner p v v) := by
   have hν := Real.sqrt_nonneg (g.inner p v v)
-  have hP0 : 0 ≤ boundaryProfileBound_BDFB := by linarith [one_le_boundaryProfileBound_BDFB]
+  have hP0 : 0 ≤ boundaryProfileBound_BDFB := by
+    linarith only [one_le_boundaryProfileBound_BDFB]
   have hint := S.norm_mvfderiv_interiorMapW_le_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax
     he40 hT hσs hσc hγc hεr p v
   have hdisj : ∀ i j : Fin S.packet.cusp.count, i ≠ j →
@@ -544,7 +554,7 @@ theorem norm_mvfderiv_boundaryOriginalMap_le_BDFB
     S.packet.toBoundaryCollarPacket.block) p v‖ ≤ _
   refine h.trans ?_
   unfold boundaryDerivBound_BDFB
-  nlinarith [mul_nonneg hP0 hν]
+  nlinarith only [mul_nonneg hP0 hν]
 
 end BoundarySupplyCore
 

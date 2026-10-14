@@ -70,6 +70,18 @@ theorem norm_blockAxisCLM_apply_le_BPE (t : τ) (z : BlockSpace (fun _ : τ => �
 
 end GenericAxis
 
+private theorem edgeTable_scalar_seven_le_eight_BPE (d : ℝ) (hd : 0 < d) :
+    7 * d ≤ 8 * d := by
+  linarith only [hd]
+
+private theorem edgeTable_scalar_mul_div_BPE (s r d : ℝ) :
+    s * r / d = s / d * r := by
+  ring
+
+private theorem edgeTable_scalar_lower_scale_BPE (s r : ℝ) :
+    s * r / (5 / 3) = s * (3 / 5 * r) := by
+  ring
+
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -260,8 +272,9 @@ theorem edgeTable_SEL_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100
   intro x
   have h := hpre x
   exact ⟨(Set.Finite.mem_toFinset _).mp (jref x).2, ⟨h.1, h.2.1, h.2.2.1⟩,
-    S.edge_core_dist_lt_BPE hΛ hΔ0 hμ hτ hΔΛ (jref x) h.1 (by linarith only [h.2.1, hΔ0])
-      (by linarith only [h.2.2.1, hΔ0]), h.2.2.2⟩
+    S.edge_core_dist_lt_BPE hΛ hΔ0 hμ hτ hΔΛ (jref x) h.1
+      (h.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0))
+      (h.2.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0)), h.2.2.2⟩
 
 /-- **(LOC)** FC03 localization near a cloud point. -/
 theorem edgeTable_LOC_BPE {Γ sg : ℝ} (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100)
@@ -284,7 +297,8 @@ theorem edgeTable_LOC_BPE {Γ sg : ℝ} (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ 
   have hb : ‖augIntProjCLM_BAUGC ((actualSlotsV2_BAUGD S).stageProj 1
       (S.boundaryOriginalMap q.val) - (actualSlotsV2_BAUGD S).stageProj 1
       (S.boundaryOriginalMap (pre ⟨x, hx⟩).val))‖ ≤ sg / Γ * S.rho (jref ⟨x, hx⟩).1 := by
-    have he : sg * S.rho (jref ⟨x, hx⟩).1 / Γ = sg / Γ * S.rho (jref ⟨x, hx⟩).1 := by ring
+    have he : sg * S.rho (jref ⟨x, hx⟩).1 / Γ = sg / Γ * S.rho (jref ⟨x, hx⟩).1 :=
+      edgeTable_scalar_mul_div_BPE _ _ _
     rw [hq, h.2.2.2, ← he]
     exact hxy
   have hloc := S.edge_localization_BPE hΛ hΔ1 hμ hτ hΔΛ (jref ⟨x, hx⟩) h.1 h.2.1 h.2.2.1 htq hR hb
@@ -327,7 +341,8 @@ theorem edgeTable_PRE_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100
   intro x hx q hq
   have h := hpre ⟨x, hx⟩
   exact (S.edge_preimage_core_BPE hΛ hΔ0 hμ hτ hΔΛ (jref ⟨x, hx⟩) h.1
-    (by linarith only [h.2.1, hΔ0]) (by linarith only [h.2.2.1, hΔ0]) (hq.trans h.2.2.2.symm)).1
+    (h.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0))
+    (h.2.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0)) (hq.trans h.2.2.2.symm)).1
 
 /-- **(MCb)** radius comparability on `S̃₁` for every selection of preimages. -/
 theorem edgeTable_MCb_BPE {sg : ℝ} (hsg : 0 ≤ sg) (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -354,8 +369,10 @@ theorem edgeTable_MCb_BPE {sg : ℝ} (hsg : 0 ≤ sg) (hΔ1 : 1 ≤ Δ) (hΛ : 0
   have hr := S.edge_scale_ratio_BPE hΛ hΔ1 hΛΔ hV hβ1 hb hsg hL' hLsg hpx hpy hd'
   have h1 := mul_le_mul_of_nonneg_left hr.1 hsg
   have h2 := mul_le_mul_of_nonneg_left hr.2 hsg
-  have e1 : sg * S.rho (sel x).val / (5 / 3) = sg * (3 / 5 * S.rho (sel x).val) := by ring
-  have e2 : 5 / 3 * (sg * S.rho (sel x).val) = sg * (5 / 3 * S.rho (sel x).val) := by ring
+  have e1 : sg * S.rho (sel x).val / (5 / 3) = sg * (3 / 5 * S.rho (sel x).val) :=
+    edgeTable_scalar_lower_scale_BPE _ _
+  have e2 : 5 / 3 * (sg * S.rho (sel x).val) = sg * (5 / 3 * S.rho (sel x).val) :=
+    mul_left_comm _ _ _
   exact ⟨by rw [e1]; exact h1, by rw [e2]; exact h2⟩
 
 end BoundarySupply

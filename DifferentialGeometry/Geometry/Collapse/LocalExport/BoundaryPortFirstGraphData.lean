@@ -215,9 +215,9 @@ theorem tcpListed_card_KA7_BAUGP
   constructor
   · rw [hcSc, hcSs, hcSz] at htotR
     rw [hcSe]
-    linarith
+    linarith only [hcount, htotR]
   · rw [hcSe]
-    linarith
+    linarith only [hcount, h0, h0c, h0s]
 
 end Listed
 
@@ -352,7 +352,7 @@ theorem tcp05_height_data_KA7_BAUGP
         ∀ w : TangentSpace 𝓘(ℝ, E3) x, |mvfderiv 𝓘(ℝ, E3) τf x w -
           Bτ (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w)| ≤
           θ / 20 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hg0 : edgeHeightProfile 0 = 1 := descendingIntervalProfile_one (by norm_num) (by norm_num)
   -- the constant input `τ = 0` (no edge support or the low branch)
   have hconst : ∀ x ∈ ball i (10 * ρ i), ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun _ : X => (0 : ℝ)) x ∧
@@ -364,7 +364,7 @@ theorem tcp05_height_data_KA7_BAUGP
     intro x _
     refine ⟨contMDiffAt_const, ?_, fun w => ?_⟩
     · simp only [zero_apply, add_zero, sub_zero, abs_zero]
-      linarith
+      linarith only [hθ]
     · rw [mvfderiv_const]
       simp only [zero_apply, sub_zero, abs_zero]
       positivity
@@ -382,7 +382,7 @@ theorem tcp05_height_data_KA7_BAUGP
         rw [cgpEdgeMarker_BAUGP, cgpEdgeH_eq_zero_of_le, zero_mul]
         have h1 := (hlow y hy).1
         rw [cgpHeight_BAUGP, div_le_iff₀ hΔ0]
-        linarith
+        linarith only [h1, hΔ0]
     · refine ⟨fun y => P.edgeB.smoothing y / ρ y, (EuclideanSpace.proj (0 : Fin 1)).comp B,
         P.edgeB.smoothing i / ρ i -
           (EuclideanSpace.proj (0 : Fin 1)).comp B (cgpCircleCoord_BAUGP P i hi i),

@@ -187,18 +187,14 @@ theorem parameterDerivativeHs_comp_tensorHsInclusion
       (tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show (n : ℝ) ≤ (m : ℝ) by exact_mod_cast h)).comp
           (parameterDerivativeHs g m) := by
-  let L := (parameterDerivativeHs g n).comp
-    (tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (show (n : ℝ) + 1 ≤ (m : ℝ) + 1 by exact_mod_cast Nat.add_le_add_right h 1))
-  let R := (tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (show (n : ℝ) ≤ (m : ℝ) by exact_mod_cast h)).comp (parameterDerivativeHs g m)
-  have heq : (L : _ → _) = R := (ccToHsLin_dense g 0 (by positivity :
-      (0 : ℝ) ≤ (m : ℝ) + 1)).equalizer L.continuous R.continuous (by
-    funext S
-    simp only [Function.comp_apply, L, R, ContinuousLinearMap.comp_apply, ccToHsLin_apply]
-    rw [tensorHsInclusion_ccTensorToHs, parameterDerivativeHs_apply_ccTensorToHs,
-      parameterDerivativeHs_apply_ccTensorToHs, tensorHsInclusion_ccTensorToHs])
-  exact DFunLike.coe_injective heq
+  apply DFunLike.coe_injective
+  refine (ccToHsLin_dense g 0 (by positivity :
+    (0 : ℝ) ≤ (m : ℝ) + 1)).equalizer
+      (ContinuousLinearMap.continuous _) (ContinuousLinearMap.continuous _) ?_
+  funext S
+  simp only [Function.comp_apply, ContinuousLinearMap.comp_apply, ccToHsLin_apply]
+  rw [tensorHsInclusion_ccTensorToHs, parameterDerivativeHs_apply_ccTensorToHs,
+    parameterDerivativeHs_apply_ccTensorToHs, tensorHsInclusion_ccTensorToHs]
 
 theorem parameterDerivativeHs_tensorHsInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -357,18 +353,14 @@ theorem parameterSecondDerivativeHs_comp_tensorHsInclusion
       (tensorHsInclusion (g := g) (r := 0) (s := 0)
         (show (n : ℝ) ≤ (m : ℝ) by exact_mod_cast h)).comp
           (parameterSecondDerivativeHs g m) := by
-  let L := (parameterSecondDerivativeHs g n).comp
-    (tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (show (n : ℝ) + 2 ≤ (m : ℝ) + 2 by exact_mod_cast Nat.add_le_add_right h 2))
-  let R := (tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (show (n : ℝ) ≤ (m : ℝ) by exact_mod_cast h)).comp (parameterSecondDerivativeHs g m)
-  have heq : (L : _ → _) = R := (ccToHsLin_dense g 0 (by positivity :
-      (0 : ℝ) ≤ (m : ℝ) + 2)).equalizer L.continuous R.continuous (by
-    funext S
-    simp only [Function.comp_apply, L, R, ContinuousLinearMap.comp_apply, ccToHsLin_apply]
-    rw [tensorHsInclusion_ccTensorToHs, parameterSecondDerivativeHs_apply_ccTensorToHs,
-      parameterSecondDerivativeHs_apply_ccTensorToHs, tensorHsInclusion_ccTensorToHs])
-  exact DFunLike.coe_injective heq
+  apply DFunLike.coe_injective
+  refine (ccToHsLin_dense g 0 (by positivity :
+    (0 : ℝ) ≤ (m : ℝ) + 2)).equalizer
+      (ContinuousLinearMap.continuous _) (ContinuousLinearMap.continuous _) ?_
+  funext S
+  simp only [Function.comp_apply, ContinuousLinearMap.comp_apply, ccToHsLin_apply]
+  rw [tensorHsInclusion_ccTensorToHs, parameterSecondDerivativeHs_apply_ccTensorToHs,
+    parameterSecondDerivativeHs_apply_ccTensorToHs, tensorHsInclusion_ccTensorToHs]
 
 theorem parameterSecondDerivativeHs_tensorHsInclusion
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

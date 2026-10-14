@@ -109,14 +109,14 @@ theorem uW_lt_kap_of_height_STR {p : Wc.Carrier} (h : X135Radial.height p = -(1 
   have h2 := uW_le_norm_STR p
   have h3 := norm_nonneg (sphereSecond p.val)
   rw [h] at h1
-  nlinarith
+  nlinarith only [h1, h2, h3]
 
 theorem height_lt_of_uW_STR {p : Wc.Carrier} (h : uW_STR p = 4 / 5) :
     X135Radial.height p < -(1 / 4 : ℝ) := by
   have h1 := norm_second_sq_STR p
   have h2 : uW_STR p ≤ ‖sphereSecond p.val‖ := uW_le_norm_STR p
   have h3 : (4 / 5 : ℝ) ≤ ‖sphereSecond p.val‖ := by rw [← h]; exact h2
-  nlinarith
+  nlinarith only [h1, h3]
 
 theorem regionM1_eq_STR :
     regionM1 ballZeroDomainsL_STR X135Radial.radialCuspCores =
@@ -239,10 +239,10 @@ theorem t_mem_iff_STR {w : Wc.Carrier} (hw : w ∈ edgeParent_STR) :
     constructor
     · by_contra hcon
       have : t < 0 := not_le.mp hcon
-      nlinarith
+      nlinarith only [h0, this]
     · by_contra hcon
       have : 1 < t := not_le.mp hcon
-      nlinarith
+      nlinarith only [h0, this]
 
 theorem height_eq_of_first_STR (w : Wc.Carrier) :
     X135Radial.height w = 2 * ‖sphereFirst w.val‖ ^ 2 - 1 := by
@@ -276,7 +276,7 @@ theorem edgeSet_eq_STR :
     have hk : kap_STR < ‖sphereSecond p.val‖ := by
       have h0 := norm_nonneg (sphereSecond p.val)
       norm_num [kap_STR]
-      nlinarith
+      nlinarith only [hs, hn, h0]
     have hy : p ∈ edgeParent_STR := by
       refine ⟨by linarith, ?_⟩
       have : (sphereSecond p.val).re ≤ 4 / 5 := hu
@@ -331,7 +331,7 @@ theorem frequently_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
   have hk : kap_STR < ‖sphereSecond p.val‖ := by
     have h0 := norm_nonneg (sphereSecond p.val)
     norm_num [kap_STR]
-    nlinarith
+    nlinarith only [hs, hn, h0]
   have hy : p ∈ edgeParent_STR := by
     refine ⟨by linarith, ?_⟩
     have : (sphereSecond p.val).re ≤ 4 / 5 := hpu
@@ -364,7 +364,7 @@ theorem frequently_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
     ring
   have hlt : rho2_STR (radPath_STR x₀ ε) < 4 := by
     rw [hρε]
-    nlinarith [hε.1, hε.2]
+    nlinarith only [hε.1, hε.2]
   have hpar := edgeToW_mem_parent_STR hlt
   have hseq := sphereFirst_sq_edgeToW_STR hlt
   rw [hρε] at hseq
@@ -381,9 +381,9 @@ theorem frequently_above_level_STR {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
       exact ht0)
     exact h1
   · rw [hheight]
-    nlinarith [hε.1, hε.2]
+    nlinarith only [hε.1, hε.2]
   · rw [hheight]
-    nlinarith [hε.1, hε.2]
+    nlinarith only [hε.1, hε.2]
 
 
 theorem relInt_edge_STR :

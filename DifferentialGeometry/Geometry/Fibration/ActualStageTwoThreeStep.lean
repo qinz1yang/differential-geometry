@@ -292,14 +292,15 @@ theorem gaf02_stageTwo_step_GAF6
   intro p
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
-    linarith
+    rw [h']
+    exact hLΛ.le.trans (by norm_num)
   have hpert : ∀ q, ‖f q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤
       4 * gafKappa / 5 * ρ q := fun q =>
     (hprior q).trans (mul_le_mul_of_nonneg_right hEκ (hρ q).le)
   have hcut := gaf02_stageTwo_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
   have hpt := gaf02_stageTwo_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert
     hZM p
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith⟩ hσc hγc
+  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith only [hσs1]⟩ hσc hγc
     hεr
   have hF : ∀ q, MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
@@ -373,14 +374,15 @@ theorem gaf02_stageThree_step_GAF6
   intro p
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
-    linarith
+    rw [h']
+    exact hLΛ.le.trans (by norm_num)
   have hpert : ∀ q, ‖f q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ ≤
       4 * gafKappa / 5 * ρ q := fun q =>
     (hprior q).trans (mul_le_mul_of_nonneg_right hEκ (hρ q).le)
   have hcut := gaf02_stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert hZM
   have hpt := gaf02_stageThree_cutoff_point_GAF6 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 f hpert
     hZM p
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith⟩ hσc hγc
+  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith only [hσs1]⟩ hσc hγc
     hεr
   have hF : ∀ q, MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))

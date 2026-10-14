@@ -393,7 +393,7 @@ theorem expInv_equation_local
   · rw [hself]
     have hdiffSelf :
         MDifferentiableAt I 𝓘(ℝ, ℝ) (CenterOfMass.halfSqDist q) q := by
-      simpa [hself] using hdiffSummands i
+      simpa only [hself] using hdiffSummands i
     exact grad_half_self (I := I) (g := g) q hdiffSelf
   · exact hgradρ (hsrc i) hself (hsmall i hself) (hdiffSummands i)
 
@@ -512,7 +512,7 @@ theorem expInv_equation_of_lt
         MDifferentiableAt I 𝓘(ℝ, ℝ)
           (CenterOfMass.halfSqDist (centerOfMass (I := I) g μ points join p r h))
           (centerOfMass (I := I) g μ points join p r h) := by
-      simpa [hself] using hdiffSummands i
+      simpa only [hself] using hdiffSummands i
     exact grad_half_self (I := I) (g := g) _ hdiffSelf
   · exact grad_eq_of_lt h (hsrc i) hself (hsmall i hself) (hdiffSummands i)
 

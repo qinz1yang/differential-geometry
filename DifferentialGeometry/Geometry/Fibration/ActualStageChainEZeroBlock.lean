@@ -457,7 +457,7 @@ theorem Gaf02ChainE.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     C.toChain.g₁ p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 ∧
         C.toChain.g₂ p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 ∧
             C.toChain.E p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 :=
-  C.toChain.zsp01_ZI_hx_GAF8 i (C.zsp01_hZB_GAF8 i) hp
+  Gaf02Chain.zsp01_ZI_hx_GAF8 (P := P) C.toChain i (C.zsp01_hZB_GAF8 i) hp
 
 /-- **ZSP01 (ZE) on `Gaf02ChainE`** (unconditional): with `δ₀ = 200c₃/T`,
 `‖J_i(f(p) − 𝓔⁰(p))‖ < δ₀R_i` for
@@ -487,6 +487,6 @@ theorem Gaf02ChainE.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily
               P.zero)‖ < 200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp
                   i.2)).radius :=
-  C.toChain.zsp01_ZE_hx_GAF8 i (C.zsp01_hZB_GAF8 i) p
+  Gaf02Chain.zsp01_ZE_hx_GAF8 (P := P) C.toChain i (C.zsp01_hZB_GAF8 i) p
 
 end DifferentialGeometry.Geometry.Collapse

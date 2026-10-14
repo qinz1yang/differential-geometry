@@ -133,20 +133,20 @@ theorem gaf07_circle_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc
       rw [sub_self, zero_smul, zero_add, one_smul, hp]
     obtain ⟨hpi, hη, -⟩ := C.toChain.gaf06_circle_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩
       (by rw [h1]; exact hm) (by rw [h1]; exact hr.le)
-    exact ⟨hpi, by linarith⟩
+    exact ⟨hpi, by linarith only [hη]⟩
   -- a preimage exists; its marker is exactly `R_i`, so `‖a‖ < 4`
   obtain ⟨p₀, hp₀⟩ := C.gaf07_circle_onto_GAFC w hW
   have hY₀ := hY p₀ hp₀
   have hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w =
       ρ i.1 := by
     rw [← hp₀, hπ]
-    exact C.gaf05_first_plateau_G47 i hY₀.1 (by linarith [hY₀.2])
+    exact C.gaf05_first_plateau_G47 i hY₀.1 (by linarith only [hY₀.2])
   have ha : ‖(ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inl i) w‖ < 4 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri)]
     rw [hv] at hr
     rw [inv_mul_lt_iff₀ hri]
-    linarith
+    linarith only [hr]
   -- the whole fibre is the whole adjusted level
   have hW₀ := C.final_mem_circleBase_GAFC i hY₀
   rw [hp₀] at hW₀
@@ -202,7 +202,7 @@ theorem gaf07_circle_submersion_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc 
     rw [sub_self, zero_smul, zero_add, one_smul]
   obtain ⟨hpi, hη, -⟩ := C.toChain.gaf06_circle_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩
     (by rw [h1]; exact hm) (by rw [h1]; exact hr.le)
-  refine ⟨⟨hpi, by linarith⟩, ?_⟩
+  refine ⟨⟨hpi, by linarith only [hη]⟩, ?_⟩
   obtain ⟨H, hH, hder⟩ := C.toChain.gaf07_circle_derivative_GAFC
   have key := tcp01_gram_right_inverse_FAM2 P.toLocalChartPackets hβ hd hj hpi
   let _ := radialScaledBundle g (ρ i.1)⁻¹ (inv_pos.mpr hri)
@@ -217,10 +217,10 @@ theorem gaf07_circle_submersion_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc 
     calc Real.sqrt _ = ‖R w‖ := hn.symm
       _ ≤ ‖R‖ * ‖w‖ := R.le_opNorm w
       _ ≤ 2 * ‖w‖ := mul_le_mul_of_nonneg_right hR2.le (norm_nonneg w)
-  · refine (hder i p hpi (by linarith) v).trans ?_
+  · refine (hder i p hpi (by linarith only [hη]) v).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)
   · have : max H 0 < 1 / 1000 := max_lt (hH.trans hc) (by norm_num)
-    linarith
+    linarith only [this]
 
 end Gaf02ChainE
 

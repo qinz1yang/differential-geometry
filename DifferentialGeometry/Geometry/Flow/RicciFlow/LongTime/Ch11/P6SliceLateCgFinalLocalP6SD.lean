@@ -1456,17 +1456,17 @@ theorem ObservedHistory.hbcadC_final_of_hclosC_sepRho_P6SD
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  subst hKh
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD (Ctime' := Ctime') (Cg := Cg) hC2
-    (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
-    hroom hdistσ hκR hclosC rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hT₀ hrX hsmall hclock
-    aP haP hpin hRa T₀X hT₀X hOldX hdfin
-  have hUVCF := ObservedHistory.hUVCF_of_selection_Cg_local_P6SD (Ctime' := Ctime') (Cg := Cg) hC2
-    hfin hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
-    hclosCF hstaySlCF
+  cases hKh
   exact ObservedHistory.hbcadC_lateHI_of_slice_data_final_cond_local_P6SD hεle hκ hphi hCg hfin hG
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos
-    hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC hUVCF
+    hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC
+    (ObservedHistory.hUVC_of_selection_Cg_sepRho_P6SD (Ctime' := Ctime') (Cg := Cg) hC2
+      (fun n => (K n).toHistory) Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin
+      hroom hdistσ hκR hclosC rfl hCg hRn1 hcanK hacc hrad hord hscaleK hslabK hT₀ hrX hsmall hclock
+      aP haP hpin hRa T₀X hT₀X hOldX hdfin)
+    (ObservedHistory.hUVCF_of_selection_Cg_local_P6SD (Ctime' := Ctime') (Cg := Cg) hC2
+      hfin hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF
+      hclosCF hstaySlCF)
 
 /-- **consumer（期 4 调用形，final，`_P6SD`）**：F7 的输出逐字付 κ 条件形 driver
 `exists_subseq_forall_depthExtendable_kappaC_P6KA` 的 `hbcadC` 槽（DEPTH4C 主定理 final 支 hbcadC 槽同形），
@@ -1827,12 +1827,12 @@ example
             Ctimed * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R ψ T := by
-  have hb := ObservedHistory.hbcadC_final_of_hclosC_sepRho_P6SD hεle hκ hphi hCg hfin hG recordsF
-    hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF Kh hKh σ y R hRpos
-    hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hC2 r hgood hroom hdistσ hκR
-    hclosC hκRF hclosCF hstaySlCF hrX hsmall hclock aP haP hpin hRa T₀X hT₀X hOldX hdfin
   exact ObservedHistory.exists_subseq_forall_depthExtendable_kappaC_P6KA Kh σ y R hRpos hRlim
     hsurvive hanchor0 hextend hr₀ hw hseed hκd ρnc hradii hkappaC hPhi hpinch hεd hεXd hεNd hqs
-    hwitC hqcan hderivC hb
+    hwitC hqcan hderivC
+    (ObservedHistory.hbcadC_final_of_hclosC_sepRho_P6SD hεle hκ hphi hCg hfin hG recordsF
+      hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF Kh hKh σ y R hRpos
+      hRn1 hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hC2 r hgood hroom hdistσ hκR
+      hclosC hκRF hclosCF hstaySlCF hrX hsmall hclock aP haP hpin hRa T₀X hT₀X hOldX hdfin)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

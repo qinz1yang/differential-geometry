@@ -185,7 +185,7 @@ theorem gaf07_slim_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
     refine (hpr _).trans_lt ?_
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri), inv_mul_lt_iff₀ hri]
     rw [hv] at hr
-    linarith
+    simpa only [mul_comm] using hr
   have hcoord := slim_retained_coord_eq_GAFC (P := P) i
   have hinj := (C.toChain.cgp07_slim_BAS C.rough i).1.injOn
   have heq : (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection

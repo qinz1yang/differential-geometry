@@ -212,9 +212,9 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       apply h
       rcases le_total 0 t with ht | ht
       · rw [uIcc_of_le ht]
-        exact ⟨mul_nonneg hμ.1 ht, by nlinarith [hμ.1, hμ.2]⟩
+        exact ⟨mul_nonneg hμ.1 ht, by nlinarith only [hμ.1, hμ.2, ht]⟩
       · rw [uIcc_of_ge ht]
-        exact ⟨by nlinarith [hμ.1, hμ.2], mul_nonpos_of_nonneg_of_nonpos hμ.1 ht⟩
+        exact ⟨by nlinarith only [hμ.1, hμ.2, ht], mul_nonpos_of_nonneg_of_nonpos hμ.1 ht⟩
   have hAγ : ∀ t ∈ A, γ t ∈ C := fun t ht => (hAiff t).1 ht t right_mem_uIcc
   have hA0 : ∀ s ∈ Icc 0 a₀, s ∈ A := by
     intro s hs
@@ -248,15 +248,15 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       have hδ : 0 < δ := lt_min (by positivity) ha₀
       have hδρ : δ ≤ ρ / 2 := min_le_left _ _
       have hδa : δ ≤ a₀ := min_le_right _ _
-      refine ⟨δ, hδ.ne', by nlinarith, ?_⟩
+      refine ⟨δ, hδ.ne', by nlinarith only [hδ, hρ, hδρ], ?_⟩
       rcases le_or_gt (t + δ) 0 with h1 | h1
-      · exact hAconn t ht _ (by rw [uIcc_of_ge ht0]; exact ⟨by linarith, h1⟩)
-      · exact hA0 _ ⟨h1.le, by linarith⟩
+      · exact hAconn t ht _ (by rw [uIcc_of_ge ht0]; exact ⟨by linarith only [hδ.le], h1⟩)
+      · exact hA0 _ ⟨h1.le, by linarith only [ht0, hδa]⟩
     · have hs1 : 0 < min (ρ / 2) t := lt_min (by positivity) ht0
       have hs2 : min (ρ / 2) t ≤ ρ / 2 := min_le_left _ _
       have hs3 : min (ρ / 2) t ≤ t := min_le_right _ _
-      refine ⟨-min (ρ / 2) t, neg_ne_zero.2 hs1.ne', by rw [neg_sq]; nlinarith, ?_⟩
-      exact hAconn t ht _ (by rw [uIcc_of_le ht0.le]; exact ⟨by linarith, by linarith⟩)
+      refine ⟨-min (ρ / 2) t, neg_ne_zero.2 hs1.ne', by rw [neg_sq]; nlinarith only [hs1, hs2, hρ], ?_⟩
+      exact hAconn t ht _ (by rw [uIcc_of_le ht0.le]; exact ⟨by linarith only [hs3], by linarith only [hs1.le]⟩)
   /- velocity lemma: at `t ∈ A`, chart vectors with image in `C` are multiples of `γ' t` -/
   have hvel : ∀ t ∈ A, ∀ v : E, g.inner (γ t) v v < ρ ^ 2 →
       g.expMap (⟨γ t, v⟩ : TangentBundle I M) ∈ C →
@@ -303,12 +303,12 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
         rw [hs]; exact hAγ t ht
       · have hμ : (s - t) / c ∈ Icc (0 : ℝ) 1 := by
           rcases lt_or_gt_of_ne hc0 with hcn | hcp
-          · rw [uIcc_of_ge (by linarith)] at hs
-            exact ⟨div_nonneg_of_nonpos (by linarith [hs.2]) hcn.le,
-              (div_le_one_of_neg hcn).2 (by linarith [hs.1])⟩
-          · rw [uIcc_of_le (by linarith)] at hs
-            exact ⟨div_nonneg (by linarith [hs.1]) hcp.le,
-              (div_le_one hcp).2 (by linarith [hs.2])⟩
+          · rw [uIcc_of_ge (by linarith only [hcn.le])] at hs
+            exact ⟨div_nonneg_of_nonpos (by linarith only [hs.2]) hcn.le,
+              (div_le_one_of_neg hcn).2 (by linarith only [hs.1])⟩
+          · rw [uIcc_of_le (by linarith only [hcp.le])] at hs
+            exact ⟨div_nonneg (by linarith only [hs.1]) hcp.le,
+              (div_le_one hcp).2 (by linarith only [hs.2])⟩
         have h := harc _ hμ
         rw [hc, smul_smul, hexpc, div_mul_cancel₀ _ hc0, add_sub_cancel] at h
         exact h
@@ -329,13 +329,13 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
         have hd : dist (γ t) z < ρ := by
           have h3 := dist_triangle (γ t) b z
           rw [dist_comm (γ t) b, dist_comm b z] at h3
-          linarith
+          linarith only [h3, hbt, hzb]
         obtain ⟨c, -, hcA, hcz⟩ := hIF t ht z hzC hd
         exact mem_biUnion hcA (by rw [mem_ball, hcz, dist_self]; positivity)
     intro z hz
     obtain ⟨t, ht, hzt⟩ := mem_iUnion₂.1 (hCO hz)
     rw [mem_ball] at hzt
-    obtain ⟨c, -, hcA, hcz⟩ := hIF t ht z hz (by rw [dist_comm]; linarith)
+    obtain ⟨c, -, hcA, hcz⟩ := hIF t ht z hz (by rw [dist_comm]; linarith only [hzt, hρ])
     exact ⟨t + c, hcA, hcz⟩
   have hCeq : C = γ '' A := hCsub.antisymm (by rintro _ ⟨t, ht, rfl⟩; exact hAγ t ht)
   /- re-encounters are phase-space periods -/
@@ -362,12 +362,12 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     have hc2 : s ^ 2 = c ^ 2 := by
       have h1 := inner_smul_smul_self_finite g P₁.proj s ξ₂
       rw [hc, inner_smul_smul_self_finite, hξ₁, hξ₂] at h1
-      linarith
+      linarith only [h1]
     have hcs : c = s ∨ c = -s := by
-      have h3 : (c - s) * (c + s) = 0 := by ring_nf; linarith
+      have h3 : (c - s) * (c + s) = 0 := by nlinarith only [hc2]
       rcases mul_eq_zero.1 h3 with h | h
-      · left; linarith
-      · right; linarith
+      · left; linarith only [h]
+      · right; linarith only [h]
     have h2 : P₂ = (⟨P₁.proj, ξ₂⟩ : TangentBundle I M) := by rw [← hproj]
     rcases hcs with rfl | rfl
     · have hξ : ξ₂ = ξ₁ := smul_right_injective E hs0 hc
@@ -415,8 +415,8 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       have h2 : (s - a) / T < k + 1 := Int.lt_floor_add_one _
       rw [le_div_iff₀ hT] at h1
       rw [div_lt_iff₀ hT] at h2
-      have hτa : a ≤ τ := by rw [hτdef]; linarith
-      have hτb : τ ≤ b := by rw [hτdef]; nlinarith
+      have hτa : a ≤ τ := by rw [hτdef]; linarith only [h1]
+      have hτb : τ ≤ b := by rw [hτdef]; nlinarith only [h2, hTdef]
       have hτs : τ + k * T = s := by rw [hτdef]; ring
       have hγs : γ s = γ τ := by
         change (g.geodesicFlow p₀ s).proj = (g.geodesicFlow p₀ τ).proj
@@ -431,12 +431,12 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     have hlow : ∀ τ : ℝ, 0 < τ → τ < ρ → γ τ ≠ γ 0 := by
       intro τ hτ0 hτρ heq
       have hτ2 : g.inner x (τ • u) (τ • u) < ρ ^ 2 := by
-        rw [inner_smul_smul_self_finite, hu, mul_one]; nlinarith
+        rw [inner_smul_smul_self_finite, hu, mul_one]; nlinarith only [hτ0, hτρ, hρ]
       have h := hdz x hx (τ • u) hτ2
       rw [inner_smul_smul_self_finite, hu, mul_one, Real.sqrt_sq hτ0.le, hflow] at h
       have h0 : dist x (γ τ) = 0 := by rw [heq, hγ0, dist_self]
       have h1 : dist x (γ τ) = τ := h
-      linarith
+      linarith only [h0, h1, hτ0]
     set S : Set ℝ := {τ | ρ ≤ τ ∧ γ τ = γ 0} with hSdef
     have hScl : IsClosed S :=
       (isClosed_le continuous_const continuous_id).inter (isClosed_eq hγcont continuous_const)
@@ -468,7 +468,7 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       · exact hlow _ hT'0 hρ' hγT'
       · have h3 := csInf_le hSbdd (show t₂ - t₁ ∈ S from ⟨hρ', hγT'⟩)
         rw [← hℓdef] at h3
-        linarith
+        linarith only [h3, h0, h2ℓ]
     intro t₁ ht₁ t₂ ht₂ heq
     by_contra hne
     rcases lt_or_gt_of_ne hne with h | h
@@ -492,20 +492,20 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
         have h3 := dist_triangle (γ (σ * (2 * ρ * (φ N : ℝ)))) z
           (γ (σ * (2 * ρ * (φ (N + 1) : ℝ))))
         rw [dist_comm z] at h3
-        linarith
+        linarith only [h1, h2, h3]
       obtain ⟨c, hc2, hcA, hcγ⟩ := hIF _ (hallA (φ N)) _ (hAγ _ (hallA (φ (N + 1)))) hd
       have heqt := hinjA hcA (hallA (φ (N + 1))) hcγ
       have hφlt : (φ N : ℝ) + 1 ≤ φ (N + 1) := by exact_mod_cast hφ (Nat.lt_succ_self N)
-      have hc : c = σ * (2 * ρ * ((φ (N + 1) : ℝ) - φ N)) := by linarith
-      have hΔ : 1 ≤ (φ (N + 1) : ℝ) - φ N := by linarith
+      have hc : c = σ * (2 * ρ * ((φ (N + 1) : ℝ) - φ N)) := by linarith only [heqt]
+      have hΔ : 1 ≤ (φ (N + 1) : ℝ) - φ N := by linarith only [hφlt]
       have hcsq : c ^ 2 = 4 * ρ ^ 2 * ((φ (N + 1) : ℝ) - φ N) ^ 2 := by
         rw [hc]
         have h4 : (σ * (2 * ρ * ((φ (N + 1) : ℝ) - φ N))) ^ 2 =
             σ ^ 2 * (4 * ρ ^ 2 * ((φ (N + 1) : ℝ) - φ N) ^ 2) := by ring
         rw [h4, hσ, one_mul]
-      have hΔ2 : 1 ≤ ((φ (N + 1) : ℝ) - φ N) ^ 2 := by nlinarith
+      have hΔ2 : 1 ≤ ((φ (N + 1) : ℝ) - φ N) ^ 2 := by nlinarith only [hΔ]
       have hρ2 : 0 < ρ ^ 2 := by positivity
-      nlinarith
+      nlinarith only [hc2, hcsq, hΔ2, hρ2]
     have hbddA : BddAbove A := by
       by_contra hnb
       apply hnoray 1 (by norm_num)
@@ -513,7 +513,7 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       rw [not_bddAbove_iff] at hnb
       obtain ⟨t, ht, hlt⟩ := hnb (1 * (2 * ρ * n))
       have h0 : 0 ≤ 1 * (2 * ρ * (n : ℝ)) := by positivity
-      exact hAconn t ht _ (by rw [uIcc_of_le (by linarith)]; exact ⟨h0, hlt.le⟩)
+      exact hAconn t ht _ (by rw [uIcc_of_le (by linarith only [h0, hlt])]; exact ⟨h0, hlt.le⟩)
     have hbddB : BddBelow A := by
       by_contra hnb
       apply hnoray (-1) (by norm_num)
@@ -521,7 +521,7 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
       rw [not_bddBelow_iff] at hnb
       obtain ⟨t, ht, hlt⟩ := hnb (-1 * (2 * ρ * n))
       have h0 : 0 ≤ 2 * ρ * (n : ℝ) := by positivity
-      exact hAconn t ht _ (by rw [uIcc_of_ge (by linarith)]; exact ⟨hlt.le, by linarith⟩)
+      exact hAconn t ht _ (by rw [uIcc_of_ge (by linarith only [h0, hlt])]; exact ⟨hlt.le, by linarith only [h0]⟩)
     have hAne : A.Nonempty := ⟨0, hA0 0 ⟨le_rfl, ha₀.le⟩⟩
     set α : ℝ := sInf A with hαdef
     set β : ℝ := sSup A with hβdef
@@ -538,23 +538,23 @@ theorem totallyConvex_point_or_arc_or_closedGeodesic_dim_two
     have hpt : ∀ t, (g.geodesicFlow p t).proj = γ (α + t) := fun t => by
       change (g.geodesicFlow (g.geodesicFlow p₀ α) t).proj = (g.geodesicFlow p₀ (α + t)).proj
       rw [hadd]
-    refine ⟨p, β - α, by linarith, hspeed α, ?_, ?_⟩
+    refine ⟨p, β - α, by linarith only [hα0, hβa, ha₀], hspeed α, ?_, ?_⟩
     · intro t₁ ht₁ t₂ ht₂ heq
       have heq' : γ (α + t₁) = γ (α + t₂) := by rw [← hpt, ← hpt]; exact heq
       have h1 : α + t₁ ∈ A := by
-        rw [hAIcc]; exact ⟨by linarith [ht₁.1], by linarith [ht₁.2]⟩
+        rw [hAIcc]; exact ⟨by linarith only [ht₁.1], by linarith only [ht₁.2]⟩
       have h2 : α + t₂ ∈ A := by
-        rw [hAIcc]; exact ⟨by linarith [ht₂.1], by linarith [ht₂.2]⟩
+        rw [hAIcc]; exact ⟨by linarith only [ht₂.1], by linarith only [ht₂.2]⟩
       have h3 := hinjA h1 h2 heq'
-      linarith
+      exact add_left_cancel h3
     · rw [hCeq, hAIcc]
       ext z
       constructor
       · rintro ⟨t, ht, rfl⟩
-        refine ⟨t - α, ⟨by linarith [ht.1], by linarith [ht.2]⟩, ?_⟩
+        refine ⟨t - α, ⟨by linarith only [ht.1], by linarith only [ht.2]⟩, ?_⟩
         change (g.geodesicFlow p (t - α)).proj = γ t
         rw [hpt, add_sub_cancel]
       · rintro ⟨t, ht, rfl⟩
-        exact ⟨α + t, ⟨by linarith [ht.1], by linarith [ht.2]⟩, (hpt t).symm⟩
+        exact ⟨α + t, ⟨by linarith only [ht.1], by linarith only [ht.2]⟩, (hpt t).symm⟩
 
 end DifferentialGeometry.Geometry.FiniteSoul

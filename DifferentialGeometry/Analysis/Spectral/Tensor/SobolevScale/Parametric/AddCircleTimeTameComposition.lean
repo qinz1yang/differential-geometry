@@ -19,6 +19,27 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 variable {ι : Type*} [Fintype ι]
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
+private theorem one_add_add_le_mul_two_add (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    1 + x + y ≤ (2 + x) * (1 + y) := by
+  nlinarith only [hx, hy, mul_nonneg hx hy]
+
+private theorem one_add_mul_le_mul_one_add (x y : ℝ) (hy : 0 ≤ y) :
+    1 + x * (1 + y) ≤ (1 + x) * (1 + y) := by
+  nlinarith only [hy]
+
+private theorem mul_add_add_mul_le (a b c d : ℝ) (habd : 0 ≤ a * b * d) :
+    a * (c + (c * b + d)) ≤ (a * (1 + b)) * (c + d) := by
+  nlinarith only [habd]
+
+private theorem mul_add_le_mul_one_add (a b c d : ℝ)
+    (had : 0 ≤ a * d) (habc : 0 ≤ a * b * c) :
+    (a * b) * d + c * a ≤ (a * (1 + b)) * (c + d) := by
+  nlinarith only [had, habc]
+
+private theorem mul_add_mul_add_le (a b c d : ℝ) (had : 0 ≤ a * d) :
+    a * (c + b * (c + d)) ≤ a * (1 + b) * (c + d) := by
+  nlinarith only [had]
+
 theorem memLp_scalarHsTimeCoordinate_firstJetHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (n : ℕ) (T : ℝ)
@@ -224,9 +245,10 @@ theorem exists_timeL2_scalarH2_composition_firstJet_norm_le
         _ ≤ ‖H‖ * (1 + ‖f₀‖ + ‖u t‖) :=
           mul_le_mul_of_nonneg_left hp (norm_nonneg _)
         _ ≤ B * (1 + ‖u t‖) := by
-          dsimp only [B]
-          nlinarith [norm_nonneg H, norm_nonneg f₀, norm_nonneg (u t),
-            mul_nonneg (norm_nonneg H) (mul_nonneg (norm_nonneg f₀) (norm_nonneg (u t)))]
+          simpa only [B, mul_assoc] using
+            mul_le_mul_of_nonneg_left
+              (one_add_add_le_mul_two_add ‖f₀‖ ‖u t‖ (norm_nonneg _) (norm_nonneg _))
+              (norm_nonneg H)
     have hsum : (∑ i, ‖V t (f₀ + u t) i‖) ≤ c * ‖V t (f₀ + u t)‖ := by
       calc
         _ ≤ ∑ _i : Option (ι ⊕ ι), ‖V t (f₀ + u t)‖ :=
@@ -238,13 +260,16 @@ theorem exists_timeL2_scalarH2_composition_firstJet_norm_le
         mul_le_mul_of_nonneg_left
           (add_le_add le_rfl (hsum.trans (mul_le_mul_of_nonneg_left hV hc₀))) hC₀
       _ ≤ C * (1 + ‖u t‖) := by
-        dsimp only [C]
-        nlinarith [mul_nonneg hC₀ (norm_nonneg (u t))]
+        simpa only [C, mul_assoc] using
+          mul_le_mul_of_nonneg_left
+            (one_add_mul_le_mul_one_add (c * B) ‖u t‖ (norm_nonneg _)) hC₀
   calc
     ‖a₂‖ ≤ C * ‖u‖ + Real.sqrt T * C := by
       apply timeL2_norm_le_of_ae_affine_bound a₂ u hC hC
       filter_upwards [hpoint] with t htt
-      nlinarith [htt]
+      calc
+        ‖a₂ t‖ ≤ C * (1 + ‖u t‖) := htt
+        _ = C * ‖u t‖ + C := by ring
     _ = C * (Real.sqrt T + ‖u‖) := by ring
 
 theorem scalarHsTimeCoordinate_firstJetHs_inclusion_ae_eq
@@ -451,9 +476,11 @@ theorem exists_timeL2_scalarH2_composition_firstJet_norm_le_of_norm_le
         exact add_le_add
           (mul_le_mul_of_nonneg_left (hf.trans (le_max_left B 0)) (Real.sqrt_nonneg T)) le_rfl
   calc
-    C₀ * (Real.sqrt T + ‖v‖) ≤ C₀ * (Real.sqrt T + (Real.sqrt T * max B 0 + ‖u‖)) := by gcongr
-    _ ≤ (C₀ * (1 + max B 0)) * (Real.sqrt T + ‖u‖) := by
-      nlinarith [mul_nonneg (mul_nonneg hC₀ (le_max_right B 0)) (norm_nonneg u)]
+    C₀ * (Real.sqrt T + ‖v‖) ≤ C₀ * (Real.sqrt T + (Real.sqrt T * max B 0 + ‖u‖)) :=
+      mul_le_mul_of_nonneg_left (add_le_add le_rfl hvnorm) hC₀
+    _ ≤ (C₀ * (1 + max B 0)) * (Real.sqrt T + ‖u‖) :=
+      mul_add_add_mul_le C₀ (max B 0) (Real.sqrt T) ‖u‖
+        (mul_nonneg (mul_nonneg hC₀ (le_max_right B 0)) (norm_nonneg u))
 
 variable {ν : Type*} [Fintype ν]
 
@@ -570,9 +597,10 @@ theorem exists_timeL2_scalarHs_composition_norm_le_of_lower_order_bound
   calc
     ‖v‖ ≤ (C₀ * c) * ‖u‖ + Real.sqrt T * C₀ :=
       timeL2_norm_le_of_ae_affine_bound v u (mul_nonneg hC₀ hc₀) hC₀ hpoint
-    _ ≤ (C₀ * (1 + c)) * (Real.sqrt T + ‖u‖) := by
-      nlinarith [mul_nonneg hC₀ (norm_nonneg u),
-        mul_nonneg (mul_nonneg hC₀ hc₀) (Real.sqrt_nonneg T)]
+    _ ≤ (C₀ * (1 + c)) * (Real.sqrt T + ‖u‖) :=
+      mul_add_le_mul_one_add C₀ c (Real.sqrt T) ‖u‖
+        (mul_nonneg hC₀ (norm_nonneg u))
+        (mul_nonneg (mul_nonneg hC₀ hc₀) (Real.sqrt_nonneg T))
 
 def scalarHsTimeFirstJet
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
@@ -647,7 +675,7 @@ theorem exists_timeL2_scalarHs_composition_firstJet_norm_le
     ‖a₂‖ ≤ C₀ * (Real.sqrt T + ‖v‖) := ha₂norm
     _ ≤ C₀ * (Real.sqrt T + B * (Real.sqrt T + ‖u‖)) :=
       mul_le_mul_of_nonneg_left (add_le_add le_rfl hvnorm) hC₀
-    _ ≤ C₀ * (1 + B) * (Real.sqrt T + ‖u‖) := by
-      nlinarith [mul_nonneg hC₀ (norm_nonneg u)]
+    _ ≤ C₀ * (1 + B) * (Real.sqrt T + ‖u‖) :=
+      mul_add_mul_add_le C₀ B (Real.sqrt T) ‖u‖ (mul_nonneg hC₀ (norm_nonneg u))
 
 end AddCircle

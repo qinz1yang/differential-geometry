@@ -1231,6 +1231,75 @@ theorem tensorHessianBilinAt_apply
   unfold tensorHessianBilinAt
   exact TensorialAt.mkHom₂_apply _ _ hX hY
 
+private lemma bilinear_trace_eq_of_expansion
+    {ι V W : Type*} [Fintype ι] [DecidableEq ι]
+    [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
+    [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]
+    [IsTopologicalAddGroup W] [ContinuousSMul ℝ W]
+    (Ψ : V →L[ℝ] V →L[ℝ] W) (B C : ι → V) (a : ι → ι → ℝ)
+    (hB : ∀ i, B i = ∑ j, a i j • C j)
+    (ha : ∀ j k, ∑ i, a i j * a i k = if j = k then (1 : ℝ) else 0) :
+    (∑ j, Ψ (C j) (C j)) = ∑ i, Ψ (B i) (B i) := by
+  classical
+  have h_expand : ∀ i, Ψ (B i) (B i) =
+      ∑ j, ∑ k, (a i j * a i k) • Ψ (C j) (C k) := by
+    intro i
+    rw [hB i]
+    simp only [map_sum, ContinuousLinearMap.map_smul, sum_apply,
+      smul_apply, Finset.smul_sum, smul_smul]
+    exact Finset.sum_comm
+  rw [Finset.sum_congr rfl (fun i _ => h_expand i)]
+  rw [Finset.sum_comm (f := fun i j =>
+    ∑ k, (a i j * a i k) • Ψ (C j) (C k))]
+  refine Finset.sum_congr rfl ?_
+  intro j _
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.sum_smul, ha]
+  rw [Finset.sum_eq_single j]
+  · rw [if_pos rfl, one_smul]
+  · intro k _ hk
+    rw [if_neg (Ne.symm hk), zero_smul]
+  · intro hj
+    exact (hj (Finset.mem_univ j)).elim
+
+private lemma bilinear_trace_eq_of_parseval
+    {ι V W : Type*} [Fintype ι] [DecidableEq ι]
+    [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
+    [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]
+    [IsTopologicalAddGroup W] [ContinuousSMul ℝ W]
+    (Ψ : V →L[ℝ] V →L[ℝ] W) (inner : V →L[ℝ] V →L[ℝ] ℝ)
+    (B C : ι → V)
+    (hsymm : ∀ v w, inner v w = inner w v)
+    (hinj : ∀ v w, (∀ z, inner v z = inner w z) → v = w)
+    (hC : ∀ j k, inner (C j) (C k) = if j = k then (1 : ℝ) else 0)
+    (hPB : ∀ v w, inner v w = ∑ i, inner v (B i) * inner (B i) w)
+    (hPC : ∀ v w, inner v w = ∑ j, inner v (C j) * inner (C j) w) :
+    (∑ j, Ψ (C j) (C j)) = ∑ i, Ψ (B i) (B i) := by
+  classical
+  have hRieszB : ∀ i, B i = ∑ j, inner (B i) (C j) • C j := by
+    intro i
+    apply hinj
+    intro w
+    rw [show inner (∑ j, inner (B i) (C j) • C j) w =
+        ∑ j, inner (B i) (C j) * inner (C j) w from by
+      rw [map_sum, sum_apply]
+      refine Finset.sum_congr rfl ?_
+      intro j _
+      rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul]]
+    exact hPC (B i) w
+  have h_coeff : ∀ j k, (∑ i, inner (B i) (C j) * inner (B i) (C k)) =
+      if j = k then (1 : ℝ) else 0 := by
+    intro j k
+    have h_sum_eq : (∑ i, inner (B i) (C j) * inner (B i) (C k)) =
+        inner (C j) (C k) := by
+      rw [hPB (C j) (C k)]
+      refine Finset.sum_congr rfl ?_
+      intro i _
+      rw [hsymm (C j) (B i)]
+    rw [h_sum_eq, hC j k]
+  exact bilinear_trace_eq_of_expansion Ψ B C
+    (fun i j => inner (B i) (C j)) hRieszB h_coeff
+
 omit [CompleteSpace E] in
 theorem rawTensorConnLap_eq_frame_trace
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -1275,113 +1344,20 @@ theorem rawTensorConnLap_eq_frame_trace
       ∀ i j : Fin (Module.finrank ℝ E),
         g.inner y (C i) (C j) = if i = j then (1 : ℝ) else 0 :=
     fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g y i j
-  have hRieszB : ∀ i : Fin (Module.finrank ℝ E),
-      B i = ∑ j : Fin (Module.finrank ℝ E),
-        g.inner y (B i) (C j) • C j := by
-    intro i
-    apply (vector_eq_iff_inner_eq (I := I) g y _ _).mpr
-    intro w
-    rw [show g.inner y
-            (∑ j : Fin (Module.finrank ℝ E), g.inner y (B i) (C j) • C j) w =
-          ∑ j : Fin (Module.finrank ℝ E),
-            g.inner y (B i) (C j) * g.inner y (C j) w from by
-      rw [map_sum, sum_apply]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      rw [show ((g.inner y) (g.inner y (B i) (C j) • C j)) w =
-            g.inner y (B i) (C j) • ((g.inner y) (C j)) w from by
-        rw [ContinuousLinearMap.map_smul]; rfl]
-      rw [smul_eq_mul]]
-    exact g_inner_eq_orthonormal_parseval_sum (I := I) g y (B i) w C hC_orthonormal
-  have hΨB_expand : ∀ i : Fin (Module.finrank ℝ E),
-      Ψ (B i) (B i) =
-        ∑ j : Fin (Module.finrank ℝ E),
-          ∑ k : Fin (Module.finrank ℝ E),
-            (g.inner y (B i) (C j) * g.inner y (B i) (C k)) •
-              Ψ (C j) (C k) := by
-    intro i
-    set aB : Fin (Module.finrank ℝ E) → ℝ :=
-      fun j => g.inner y (B i) (C j) with haB_def
-    have hRieszBi : B i = ∑ j : Fin (Module.finrank ℝ E), aB j • C j := by
-      simpa [aB] using hRieszB i
-    conv_lhs => rw [hRieszBi]
-    rw [show Ψ (∑ j : Fin (Module.finrank ℝ E), aB j • C j) =
-          ∑ j : Fin (Module.finrank ℝ E), aB j • Ψ (C j) from by
-      rw [map_sum]
-      refine Finset.sum_congr rfl ?_
-      intro j _
-      exact Ψ.map_smul (aB j) (C j)]
-    rw [sum_apply]
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    rw [smul_apply]
-    rw [show Ψ (C j) (∑ k : Fin (Module.finrank ℝ E), aB k • C k) =
-          ∑ k : Fin (Module.finrank ℝ E), aB k • Ψ (C j) (C k) from by
-      rw [map_sum]
-      refine Finset.sum_congr rfl ?_
-      intro k _
-      exact (Ψ (C j)).map_smul (aB k) (C k)]
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl ?_
-    intro k _
-    rw [smul_smul]
   have hLHS_eq_C :
       (∑ i : Fin (Module.finrank ℝ E),
         Ψ (smoothOrthoFrame (I := I) g y i y)
           (smoothOrthoFrame (I := I) g y i y)) =
       ∑ i : Fin (Module.finrank ℝ E), Ψ (C i) (C i) := rfl
   rw [hLHS_eq_C]
-  rw [show (∑ i : Fin (Module.finrank ℝ E), Ψ (B i) (B i)) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            ∑ k : Fin (Module.finrank ℝ E),
-              (g.inner y (B i) (C j) * g.inner y (B i) (C k)) •
-                Ψ (C j) (C k) from
-    Finset.sum_congr rfl (fun i _ => hΨB_expand i)]
-  rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
-        (f := fun i j => ∑ k : Fin (Module.finrank ℝ E),
-          (g.inner y (B i) (C j) * g.inner y (B i) (C k)) • Ψ (C j) (C k))]
-  refine Finset.sum_congr rfl ?_
-  intro j _
-  rw [show (∑ i : Fin (Module.finrank ℝ E),
-          ∑ k : Fin (Module.finrank ℝ E),
-            (g.inner y (B i) (C j) * g.inner y (B i) (C k)) • Ψ (C j) (C k)) =
-        ∑ k : Fin (Module.finrank ℝ E),
-          ∑ i : Fin (Module.finrank ℝ E),
-            (g.inner y (B i) (C j) * g.inner y (B i) (C k)) • Ψ (C j) (C k) from
-    Finset.sum_comm]
-  have h_inner_per_k : ∀ k : Fin (Module.finrank ℝ E),
-      (∑ i : Fin (Module.finrank ℝ E),
-        (g.inner y (B i) (C j) * g.inner y (B i) (C k)) • Ψ (C j) (C k)) =
-      (if j = k then (1 : ℝ) else 0) • Ψ (C j) (C k) := by
-    intro k
-    rw [show (∑ i : Fin (Module.finrank ℝ E),
-            (g.inner y (B i) (C j) * g.inner y (B i) (C k)) • Ψ (C j) (C k)) =
-          (∑ i : Fin (Module.finrank ℝ E),
-            g.inner y (B i) (C j) * g.inner y (B i) (C k)) • Ψ (C j) (C k) from
-      (Finset.sum_smul
-        (f := fun i : Fin (Module.finrank ℝ E) =>
-          g.inner y (B i) (C j) * g.inner y (B i) (C k))
-        (s := Finset.univ)
-        (x := Ψ (C j) (C k))).symm]
-    have hParseval := g_inner_eq_orthonormal_parseval_sum (I := I) g y
-      (C j) (C k) B hB_orthonormal
-    have h_sum_eq : (∑ i : Fin (Module.finrank ℝ E),
-          g.inner y (B i) (C j) * g.inner y (B i) (C k)) =
-        g.inner y (C j) (C k) := by
-      rw [hParseval]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [g.symm y (C j) (B i)]
-    rw [h_sum_eq]
-    rw [hC_orthonormal j k]
-  rw [Finset.sum_congr rfl (fun k _ => h_inner_per_k k)]
-  rw [Finset.sum_eq_single j]
-  · rw [ite_eq_left rfl, one_smul]
-  · intro k _ hkne
-    rw [ite_eq_right (Ne.symm hkne), zero_smul]
-  · intro h_notin
-    exact absurd (Finset.mem_univ j) h_notin
+  refine bilinear_trace_eq_of_parseval Ψ (g.inner y) B C
+    (g.symm y) ?_ hC_orthonormal ?_ ?_
+  · intro v w hvw
+    exact (vector_eq_iff_inner_eq (I := I) g y v w).mpr hvw
+  · intro v w
+    exact g_inner_eq_orthonormal_parseval_sum (I := I) g y v w B hB_orthonormal
+  · intro v w
+    exact g_inner_eq_orthonormal_parseval_sum (I := I) g y v w C hC_orthonormal
 
 end RawPsiTensorial
 

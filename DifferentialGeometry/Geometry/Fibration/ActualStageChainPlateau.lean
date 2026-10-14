@@ -238,6 +238,10 @@ theorem plat_mem_zeroSet_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) {st : Fin 3} 
       have h' : P.slim.centres = ∅ := h
       exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
 
+private theorem stage_cases_BAS {motive : Fin 3 → Prop}
+    (h0 : motive 0) (h1 : motive 1) (h2 : motive 2) (st : Fin 3) : motive st := by
+  fin_cases st <;> assumption
+
 /-- The stage maps are smooth (`g_{st+1}` smooth, CORE). -/
 theorem stageMap_contMDiff_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
@@ -245,27 +249,32 @@ theorem stageMap_contMDiff_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (st : Fin 3
   have hout : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero =>
       ℝ²)) ∞ (C.stageOut_BAS st) := by
     have hs := C.stage_smooth
-    fin_cases st
-    · exact hs.1
-    · exact hs.2.1
-    · exact hs.2.2
+    exact stage_cases_BAS (motive := fun i =>
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
+        (C.stageOut_BAS i)) hs.1 hs.2.1 hs.2.2 st
   exact (gafStageQ P.toLocalChartFamily P.zero st).starProjection.contDiff.contMDiff.comp hout
 
 /-- An inactive stage has an EMPTY original plateau (draft 59 §3.5: the submersion claim lives
 only on this empty source domain). -/
 theorem plateau_eq_empty_of_inactive_BAS {st : Fin 3} (h : gafStageCentres P st = ∅) :
     gafStagePlateau_BAS P st = ∅ := by
-  refine Set.eq_empty_iff_forall_notMem.mpr fun p hp => ?_
-  fin_cases st
-  · obtain ⟨j, -⟩ := hp
+  refine stage_cases_BAS (motive := fun i =>
+    gafStageCentres P i = ∅ → gafStagePlateau_BAS P i = ∅) ?_ ?_ ?_ st h
+  · intro h
+    refine Set.eq_empty_iff_forall_notMem.mpr fun p hp => ?_
+    obtain ⟨j, -⟩ := hp
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     have h' : P.circle.centres = ∅ := h
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
-  · obtain ⟨j, -⟩ := hp
+  · intro h
+    refine Set.eq_empty_iff_forall_notMem.mpr fun p hp => ?_
+    obtain ⟨j, -⟩ := hp
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     have h' : P.edge.centres = ∅ := h
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
-  · obtain ⟨j, -⟩ := hp
+  · intro h
+    refine Set.eq_empty_iff_forall_notMem.mpr fun p hp => ?_
+    obtain ⟨j, -⟩ := hp
     have hj := (Set.Finite.mem_toFinset _).mp j.2
     have h' : P.slim.centres = ∅ := h
     exact Set.eq_empty_iff_forall_notMem.mp h' _ hj
@@ -275,16 +284,12 @@ theorem stageOut_eq_stageIn_of_inactive_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw
     {h : gafStageCentres P st = ∅} (hO : C.slot st = .inactive h) (p : X) :
     C.stageOut_BAS st p = C.stageIn_BAS st p := by
   have hid := C.inactive_stage_id
-  fin_cases st
-  · change C.Ψ₁ _ = _
-    rw [hid.1 h hO]
-    rfl
-  · change C.Ψ₂ _ = _
-    rw [hid.2.1 h hO]
-    rfl
-  · change C.Ψ₃ _ = _
-    rw [hid.2.2 h hO]
-    rfl
+  exact stage_cases_BAS (motive := fun i =>
+    ∀ h : gafStageCentres P i = ∅, C.slot i = .inactive h →
+      C.stageOut_BAS i p = C.stageIn_BAS i p)
+    (fun h hO => congrFun (hid.1 h hO) _)
+    (fun h hO => congrFun (hid.2.1 h hO) _)
+    (fun h hO => congrFun (hid.2.2 h hO) _) st h hO
 
 end Gaf02Chain
 

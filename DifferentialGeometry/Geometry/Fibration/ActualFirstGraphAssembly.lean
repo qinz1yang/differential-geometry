@@ -102,11 +102,11 @@ theorem tcpTagBudget_nonneg_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ �
     0 ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
   have hN := one_le_fc07ActiveBound
-  have hΔ0 : 0 ≤ Δ := by linarith
+  have hΔ0 : 0 ≤ Δ := by linarith only [hΔ]
   rw [tcpTagBudget]
   have h1 : 0 ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by positivity
   have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ := by positivity
-  linarith
+  linarith only [h1, h2]
 
 /-- The budget dominates the fixed-scale term `5C_B(N+1)θ` and the `ΔΛ` term. -/
 theorem tcpTagBudget_ge_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) :
@@ -114,11 +114,11 @@ theorem tcpTagBudget_ge_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (
       200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
   have hN := one_le_fc07ActiveBound
-  have hΔ0 : 0 ≤ Δ := by linarith
+  have hΔ0 : 0 ≤ Δ := by linarith only [hΔ]
   have h1 : 0 ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by positivity
   have h2 : 0 ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ := by positivity
   rw [tcpTagBudget]
-  constructor <;> linarith
+  constructor <;> linarith only [h1, h2]
 
 /-- A scalar `θ`-term `c C_B θ` with `c ≤ 5` is within the budget. -/
 theorem tcpTagBudget_fixed_KA7 {θ Δ Λ c : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -128,11 +128,12 @@ theorem tcpTagBudget_fixed_KA7 {θ Δ Λ c : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ 
   have hle := (tcpTagBudget_ge_KA7 hθ hΔ hΛ).1
   have h1 : c * tcpBlockBound * θ ≤ 5 * tcpBlockBound * θ := by
     have : 0 ≤ tcpBlockBound * θ := by positivity
-    nlinarith
+    nlinarith only [mul_le_mul_of_nonneg_right hc this]
   have h2 : 5 * tcpBlockBound * θ ≤ 5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
     have : 0 ≤ 5 * tcpBlockBound * θ := by positivity
-    nlinarith
-  linarith
+    nlinarith only [mul_le_mul_of_nonneg_right
+      (show (1 : ℝ) ≤ fc07ActiveBound + 1 by linarith only [hN]) this]
+  linarith only [h1, h2, hle]
 
 /-- The edge block errors (`n ≤ N`, `q = √(n + 1)`): `C_B qθ` and `(C_B + 4C_B q) qθ` are within
 the budget. -/
@@ -145,10 +146,10 @@ theorem tcpTagBudget_edge_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ �
   have hN := one_le_fc07ActiveBound
   have hle := (tcpTagBudget_ge_KA7 hθ hΔ hΛ).1
   set q := Real.sqrt (n + 1) with hq
-  have hq1 : 1 ≤ q := by rw [hq, Real.one_le_sqrt]; linarith
-  have hq2 : q ^ 2 = n + 1 := Real.sq_sqrt (by linarith)
-  have hqq : q ≤ q ^ 2 := by nlinarith
-  have hq2N : q ^ 2 ≤ fc07ActiveBound + 1 := by linarith
+  have hq1 : 1 ≤ q := by rw [hq, Real.one_le_sqrt]; linarith only [hn]
+  have hq2 : q ^ 2 = n + 1 := Real.sq_sqrt (by linarith only [hn])
+  have hqq : q ≤ q ^ 2 := by nlinarith only [hq1]
+  have hq2N : q ^ 2 ≤ fc07ActiveBound + 1 := by linarith only [hq2, hnN]
   have hBθ : 0 ≤ tcpBlockBound * θ := by positivity
   have e1 : (tcpBlockBound + tcpBlockBound * (4 * q)) * (q * θ) =
       tcpBlockBound * θ * q + 4 * (tcpBlockBound * θ) * q ^ 2 := by ring
@@ -160,13 +161,15 @@ theorem tcpTagBudget_edge_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ �
   · have : tcpBlockBound * (q * θ) = tcpBlockBound * θ * q := by ring
     rw [this]
     have h3 : tcpBlockBound * θ * (fc07ActiveBound + 1) ≤
-        5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by nlinarith
-    linarith
+        5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
+      nlinarith only [mul_nonneg hBθ
+        (show 0 ≤ fc07ActiveBound + 1 by linarith only [hN])]
+    linarith only [h1, h3, hle]
   · rw [e1]
     have h3 : tcpBlockBound * θ * (fc07ActiveBound + 1) +
         4 * (tcpBlockBound * θ) * (fc07ActiveBound + 1) =
         5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by ring
-    linarith
+    linarith only [h1, h2, h3, hle]
 
 /-- The `E'` block errors (`n ≤ N`, `q = √(n + 1)`, `θ ≤ 1`): the value term
 `10Λ(20qΔ) + C_B qθ` and the derivative term
@@ -183,12 +186,12 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
   have hN := one_le_fc07ActiveBound
   set q := Real.sqrt (n + 1) with hq
   set qN := Real.sqrt (fc07ActiveBound + 1) with hqN
-  have hqqN : q ≤ qN := Real.sqrt_le_sqrt (by linarith)
-  have hq1 : 1 ≤ q := by rw [hq, Real.one_le_sqrt]; linarith
-  have hq2 : q ^ 2 = n + 1 := Real.sq_sqrt (by linarith)
-  have hq2N : q ^ 2 ≤ fc07ActiveBound + 1 := by linarith
-  have hqq : q ≤ q ^ 2 := by nlinarith
-  have hΔ0 : 0 ≤ Δ := by linarith
+  have hqqN : q ≤ qN := Real.sqrt_le_sqrt (by linarith only [hnN])
+  have hq1 : 1 ≤ q := by rw [hq, Real.one_le_sqrt]; linarith only [hn]
+  have hq2 : q ^ 2 = n + 1 := Real.sq_sqrt (by linarith only [hn])
+  have hq2N : q ^ 2 ≤ fc07ActiveBound + 1 := by linarith only [hq2, hnN]
+  have hqq : q ≤ q ^ 2 := by nlinarith only [hq1]
+  have hΔ0 : 0 ≤ Δ := by linarith only [hΔ]
   have hΔΛ : 0 ≤ Δ * Λ := mul_nonneg hΔ0 hΛ
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
   -- the `θ` parts
@@ -196,27 +199,29 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
     have : tcpBlockBound * (q * θ) = tcpBlockBound * θ * q := by ring
     rw [this]
     have h := mul_le_mul_of_nonneg_left (hqq.trans hq2N) (by positivity : 0 ≤ tcpBlockBound * θ)
-    linarith
+    linarith only [h]
   have hθe := (tcpTagBudget_edge_KA7 hθ hΔ hΛ hn hnN).2
   -- the `ΔΛ` parts, all `≤ C_B qN ΔΛ` times a numeral
   have hBq : 0 ≤ tcpBlockBound * qN := by positivity
   have hv : 10 * Λ * (20 * q * Δ) ≤ 200 * tcpBlockBound * qN * Δ * Λ := by
     have h1 : q * (Δ * Λ) ≤ tcpBlockBound * qN * (Δ * Λ) := by
-      have : q ≤ tcpBlockBound * qN := by nlinarith
+      have : q ≤ tcpBlockBound * qN :=
+        hqqN.trans (le_mul_of_one_le_left (Real.sqrt_nonneg _) hB)
       exact mul_le_mul_of_nonneg_right this hΔΛ
-    nlinarith
+    linarith only [h1]
   have hd1 : Λ * (20 * q * Δ) ≤ 20 * (tcpBlockBound * qN * (Δ * Λ)) := by
-    have : q ≤ tcpBlockBound * qN := by nlinarith
+    have : q ≤ tcpBlockBound * qN :=
+        hqqN.trans (le_mul_of_one_le_left (Real.sqrt_nonneg _) hB)
     have h := mul_le_mul_of_nonneg_right this hΔΛ
-    nlinarith
+    linarith only [h]
   have hd2 : 10 * Λ * (tcpBlockBound * (4 * q + q * θ)) ≤
       50 * (tcpBlockBound * qN * (Δ * Λ)) := by
-    have h45 : 4 * q + q * θ ≤ 5 * qN := by nlinarith
+    have h45 : 4 * q + q * θ ≤ 5 * qN := by nlinarith only [hq1, hθ1, hqqN]
     have h := mul_le_mul_of_nonneg_left h45 (by positivity : 0 ≤ 10 * Λ * tcpBlockBound)
     have h' : 10 * Λ * tcpBlockBound * (5 * qN) ≤ 50 * (tcpBlockBound * qN * (Δ * Λ)) := by
       have := mul_le_mul_of_nonneg_left hΛΔ (by positivity : 0 ≤ 50 * tcpBlockBound * qN)
-      nlinarith
-    nlinarith
+      linarith only [this]
+    linarith only [h, h']
   have hge := tcpTagBudget_ge_KA7 hθ hΔ hΛ
   have e200 : 200 * tcpBlockBound * qN * Δ * Λ = 200 * (tcpBlockBound * qN * (Δ * Λ)) := by ring
   have hpos : 0 ≤ tcpBlockBound * qN * (Δ * Λ) := by positivity
@@ -227,8 +232,8 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
   · have h3 : tcpBlockBound * (fc07ActiveBound + 1) * θ ≤
         5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
       have : 0 ≤ tcpBlockBound * (fc07ActiveBound + 1) * θ := by positivity
-      linarith
-    linarith
+      linarith only [this]
+    linarith only [hv, hθq, h3, hfix]
   · have h4 : (tcpBlockBound + tcpBlockBound * (4 * q)) * (q * θ) ≤
         5 * tcpBlockBound * (fc07ActiveBound + 1) * θ := by
       have := (tcpTagBudget_edge_KA7 hθ hΔ hΛ hn hnN).2
@@ -238,23 +243,23 @@ theorem tcpTagBudget_marker_KA7 {θ Δ Λ n : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ �
       rw [h5]
       have h6 := mul_le_mul_of_nonneg_left (hqq.trans hq2N) (by positivity : 0 ≤ tcpBlockBound * θ)
       have h7 := mul_le_mul_of_nonneg_left hq2N (by positivity : 0 ≤ 4 * (tcpBlockBound * θ))
-      nlinarith
-    linarith
+      linarith only [h6, h7]
+    linarith only [hd1, hd2, h4, hpos, hfix, e200]
 
 /-- The scale block errors `10Λ` and `Λ` are within the budget. -/
 theorem tcpTagBudget_scale_KA7 {θ Δ Λ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) :
     10 * Λ ≤ tcpTagBudget θ Δ Λ ∧ Λ ≤ tcpTagBudget θ Δ Λ := by
   have hB := one_le_tcpBlockBound
   have hN := one_le_fc07ActiveBound
-  have hqN : 1 ≤ Real.sqrt (fc07ActiveBound + 1) := by rw [Real.one_le_sqrt]; linarith
+  have hqN : 1 ≤ Real.sqrt (fc07ActiveBound + 1) := by rw [Real.one_le_sqrt]; linarith only [hN]
   have hge := (tcpTagBudget_ge_KA7 hθ hΔ hΛ).2
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
   have h1 : 10 * Λ ≤ 200 * tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * Δ * Λ := by
-    have h2 : 1 ≤ tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) := by nlinarith
+    have h2 : 1 ≤ tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) := by nlinarith only [hB, hqN]
     have h3 : Δ * Λ ≤ tcpBlockBound * Real.sqrt (fc07ActiveBound + 1) * (Δ * Λ) :=
-      le_mul_of_one_le_left (mul_nonneg (by linarith) hΛ) h2
-    nlinarith
-  constructor <;> linarith
+      le_mul_of_one_le_left (mul_nonneg (by linarith only [hΔ]) hΛ) h2
+    linarith only [h3, hΛΔ, hΛ]
+  constructor <;> linarith only [h1, hge, hΛ]
 
 end Budget
 
@@ -308,7 +313,7 @@ theorem tg_slim_tag_KA7
         fderiv ℝ (fun a => blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i) (A₁ a + c)))
           (ηi x) (mvfderiv 𝓘(ℝ, E3) ηi x w)‖ ≤ (tcpBlockBound + tcpBlockBound * 2) * ε₀ * ν w := by
   have hri := hρ i
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hf : (fun y => cgpGlobalMap P.toLocalChartFamily P.zero y (.inr (.inl j))) =ᶠ[𝓝 x]
       fun y => ρ i • blockLift_KC3 (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
@@ -316,10 +321,10 @@ theorem tg_slim_tag_KA7
     filter_upwards [slim_cutoff_eventuallyEq_KA2 P.toLocalChartFamilyE.toLocalChartFamilyQ hj hxj]
       with y hy
     exact cgpGlobalMap_slim_eq_KA6 P j hri hΔ0 hy
-  have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith
+  have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
   have hW (y : ℝ) := sgpModelBlock_derivative_bounds hℓ hs y
   have hsP : 50 * (sgpProfileBound + 1) ≤ tcpBlockBound := by
-    linarith [tcpBlockBound_ge_KA6.1, tcpProfileBound_spec.2.1]
+    linarith only [tcpBlockBound_ge_KA6.1, tcpProfileBound_spec.2.1]
   exact tg_scalar_tag_KA6 ((contDiff_sgpModelBlock _ _).of_le (by simp))
     (fun y => (hW y).1.trans hsP) (fun y => (hW y).2.trans hsP) hri.ne' hf hcd A₁ hA₁ c ν hval
     hder hηi
@@ -359,7 +364,7 @@ theorem tg_zero_tag_KA7
     Filter.Eventually.of_forall fun y => cgpGlobalMap_zero_eq_KA6 P k hri y
   have hW (y : ℝ) := zeroModelBlock_derivative_bounds hs y
   have hzP : 50 * (zeroProfileBound + 1) ≤ tcpBlockBound := by
-    linarith [tcpBlockBound_ge_KA6.1, tcpProfileBound_spec.2.2.1]
+    linarith only [tcpBlockBound_ge_KA6.1, tcpProfileBound_spec.2.2.1]
   exact tg_scalar_tag_KA6 ((contDiff_zeroModelBlock _).of_le (by simp))
     (fun y => (hW y).1.trans hzP) (fun y => (hW y).2.trans hzP) hri.ne' hf hrd A₁ hA₁ c ν hval
     hder hηi
@@ -433,14 +438,16 @@ theorem tcp05_circle_case_KA7
   have hPB : 50 * (tcpProfileBound + 1) ≤ tcpBlockBound := tcpBlockBound_ge_KA6.1
   have hb1 : 50 * (tcpProfileBound + 1) * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
     have := tcpTagBudget_fixed_KA7 (c := 1 / 2) hθ hΔ hΛ (by norm_num)
-    have h2 : 50 * (tcpProfileBound + 1) * (θ / 2) ≤ 1 / 2 * tcpBlockBound * θ := by nlinarith
-    linarith
+    have h2 : 50 * (tcpProfileBound + 1) * (θ / 2) ≤ 1 / 2 * tcpBlockBound * θ := by
+      nlinarith only [mul_le_mul_of_nonneg_right hPB hθ]
+    linarith only [this, h2]
   have hb2 : (50 * (tcpProfileBound + 1) + 50 * (tcpProfileBound + 1) * 2) * (θ / 2) ≤
       tcpTagBudget θ Δ Λ := by
     have := tcpTagBudget_fixed_KA7 (c := 3 / 2) hθ hΔ hΛ (by norm_num)
     have h2 : (50 * (tcpProfileBound + 1) + 50 * (tcpProfileBound + 1) * 2) * (θ / 2) ≤
-        3 / 2 * tcpBlockBound * θ := by nlinarith
-    linarith
+        3 / 2 * tcpBlockBound * θ := by
+      nlinarith only [mul_le_mul_of_nonneg_right hPB hθ]
+    linarith only [this, h2]
   rw [hcomp]
   refine ⟨h.1.trans hb1, fun w => (h.2 w).trans ?_⟩
   exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
@@ -524,10 +531,10 @@ theorem tcp05_slim_case_KA7
     (fun w => norm_mvfderiv_circleCoord_le_KA6 P hi hxi w)
   have hb1 : tcpBlockBound * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
     have := tcpTagBudget_fixed_KA7 (c := 1 / 2) hθ hΔ hΛ (by norm_num)
-    linarith
+    linarith only [this]
   have hb2 : (tcpBlockBound + tcpBlockBound * 2) * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
     have := tcpTagBudget_fixed_KA7 (c := 3 / 2) hθ hΔ hΛ (by norm_num)
-    linarith
+    linarith only [this]
   rw [hcomp]
   refine ⟨h.1.trans hb1, fun w => (h.2 w).trans ?_⟩
   exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
@@ -581,10 +588,10 @@ theorem tcp05_zero_case_KA7
     (fun w => norm_mvfderiv_circleCoord_le_KA6 P hi hxi w)
   have hb1 : tcpBlockBound * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
     have := tcpTagBudget_fixed_KA7 (c := 1 / 2) hθ hΔ hΛ (by norm_num)
-    linarith
+    linarith only [this]
   have hb2 : (tcpBlockBound + tcpBlockBound * 2) * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
     have := tcpTagBudget_fixed_KA7 (c := 3 / 2) hθ hΔ hΛ (by norm_num)
-    linarith
+    linarith only [this]
   rw [hcomp]
   refine ⟨h.1.trans hb1, fun w => (h.2 w).trans ?_⟩
   exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)

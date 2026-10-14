@@ -148,7 +148,7 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
       (by unfold cuspDepth; linarith) hx
     have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith : (0 : ℝ) ≤ 999 / 10 - h)
     have h3 := mul_le_mul_of_nonneg_right hs2 hz'0
-    nlinarith
+    nlinarith only [h1, h2, h3, hh]
   -- the `j`-vertical from `x` down to `∂_j`
   set P : ℝ → W.Carrier := fun σ => ej.toFun (t', halfSpaceOneLift (z' - σ)) with hP
   set U : Set W.Carrier := ei.toFun '' {q : CuspHalfSpace | q.2.val 0 < H} with hU
@@ -219,7 +219,7 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
       (by linarith) (by unfold cuspDepth; linarith) hxs
     have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith : (0 : ℝ) ≤ 999 / 10 - H)
     have h3 := mul_le_mul_of_nonneg_right hs2 (by linarith : (0 : ℝ) ≤ z' - σs)
-    nlinarith
+    nlinarith only [h1, h2, h3, hh, hH]
   -- the crossing time is not small
   have hσlow : 998 / 10000 ≤ σs := by
     have hnotU : P σs ∉ U := hσS.2
@@ -233,7 +233,7 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
     rw [hH] at h3
     have h4 := mul_le_mul_of_nonneg_right hs1 (by norm_num : (0 : ℝ) ≤ h + 1 / 10 - h)
     have h5 := mul_le_mul_of_nonneg_right hs2 hσ0
-    nlinarith
+    nlinarith only [h3, h4, h5]
   -- `η` drops along the `j`-vertical at rate `> .99`
   set ψ : ℝ → ℝ := fun σ => η (P σ) with hψ
   have hψd : ∀ σ ∈ Ioo 0 σs, HasDerivAt ψ (-(show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ)
@@ -306,7 +306,14 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
       mul_le_mul_of_nonneg_left hA (by linarith)
     have hB : (999 / 1000 * (1 / 100 / 2)) ^ 2 ≤ (Real.sqrt (1 - δ) * (1 / 100 / 2)) ^ 2 :=
       pow_le_pow_left₀ (by norm_num) (mul_le_mul_of_nonneg_right hs1 (by norm_num)) 2
-    have hC : (1 + δ) * (2 * δ) ^ 2 < (999 / 1000 * (1 / 100 / 2)) ^ 2 := by nlinarith
+    have hC : (1 + δ) * (2 * δ) ^ 2 < (999 / 1000 * (1 / 100 / 2)) ^ 2 := by
+      calc
+        (1 + δ) * (2 * δ) ^ 2
+            ≤ (1 + 1 / 1000) * (2 * (1 / 1000)) ^ 2 :=
+          mul_le_mul (by linarith only [hδ])
+            (pow_le_pow_left₀ (by linarith only [hδ0])
+              (by linarith only [hδ]) 2) (sq_nonneg _) (by norm_num)
+        _ < (999 / 1000 * (1 / 100 / 2)) ^ 2 := by norm_num
     linarith
   obtain ⟨q₀'', hq₀''d, hq₀'', hq₀''z⟩ := ej.exists_preimage_of_riemannianEDistOf_lt
     (q₀ := (t', halfSpaceOneLift (z' - σs))) (a := 1 / 100)
@@ -366,7 +373,7 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
       (by unfold cuspDepth; linarith) hx
     have h2 := mul_le_mul_of_nonneg_right hs1 (by linarith : (0 : ℝ) ≤ 999 / 10 - h)
     have h3 := mul_le_mul_of_nonneg_right hs2 hz'0
-    nlinarith
+    nlinarith only [h1, h2, h3, hh]
   -- `φ` is `C²` with `|φ''| ≤ 2` on `[h, h + 1/10]`
   have hC2 : ∀ σ ∈ Icc h (h + 1 / 10), ContDiffAt ℝ 2 φ σ := by
     intro σ hσ
@@ -395,7 +402,7 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
       refine hd1.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr ?_)
       have h1 := mul_le_mul_of_nonneg_right hs2 (by linarith [hσ.1] : (0 : ℝ) ≤ -(h - σ))
       have h2 := mul_le_mul_of_nonneg_right hs1 (by norm_num : (0 : ℝ) ≤ (1 / 4) / 2)
-      nlinarith [hσ.2]
+      nlinarith only [h1, h2, hσ.2]
     obtain ⟨pσ, hpσd, hpσ, hpσz⟩ := ej.exists_preimage_of_riemannianEDistOf_lt
       (q₀ := (t', halfSpaceOneLift z')) (a := 1 / 4)
       (by rw [cusp_height_lift t' hz'0]; unfold cuspDepth; linarith) hd2
@@ -423,7 +430,8 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
     have hA1' := abs_le.mp hA1
     have hHess' := abs_le.mp hHess
     rw [abs_le]
-    constructor <;> nlinarith
+    constructor <;> nlinarith only
+      [hA1'.1, hA1'.2, hHess'.1, hHess'.2, hv, hδ, hδ0, hs1, hs2, hgv]
   have hchord := DifferentialGeometry.Analysis.abs_deriv_sub_chord_le (by norm_num : (0 : ℝ) < 1 / 10)
     hC2 hM
   have hderiv : deriv φ h = (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ ei.toFun)
@@ -436,6 +444,6 @@ theorem NearlyCuspidalBoundary.vertical_transversal (B : NearlyCuspidalBoundary 
   have : (φ (h + 1 / 10) - φ h) / (1 / 10) ≤ -10 / 12 := by
     rw [div_le_iff₀ (by norm_num)]
     linarith
-  linarith [hc.2]
+  linarith only [this, hc.2]
 
 end DifferentialGeometry.Geometry.Collapse

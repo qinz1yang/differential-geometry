@@ -396,13 +396,12 @@ theorem edge_row_supply_BPE {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
         hζθ hζL hεr i =>
       (h2.2.2 S hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr i.1
         ((Set.Finite.mem_toFinset _).mp i.2)).elim fun sgn h3 => h3.elim fun c h4 =>
-        ⟨sgn, c, h4.1, (S.edgeModel_props_of_cgp_BPE i sgn c h4.2.1).1,
-          (S.edgeModel_props_of_cgp_BPE i sgn c h4.2.1).2, fun x hx hη ht =>
-          ⟨S.edgeValue_of_cgp_BPE i sgn c ((h4.2.2 x hx (by
-            rwa [S.edgeEta_BIF_eq_coord_BPE ((Set.Finite.mem_toFinset _).mp i.2)] at hη) ht).1),
-            S.edgeDeriv_homog_BPE i sgn c (S.edgeDerivUnit_of_cgp_BPE i sgn c
-              ((h4.2.2 x hx (by
-                rwa [S.edgeEta_BIF_eq_coord_BPE ((Set.Finite.mem_toFinset _).mp i.2)] at hη)
-                ht).2))⟩⟩⟩
+        let hprops := S.edgeModel_props_of_cgp_BPE i sgn c h4.2.1
+        ⟨sgn, c, h4.1, hprops.1, hprops.2, fun x hx hη ht =>
+          let hcomp := h4.2.2 x hx (by
+            rwa [S.edgeEta_BIF_eq_coord_BPE ((Set.Finite.mem_toFinset _).mp i.2)] at hη) ht
+          ⟨S.edgeValue_of_cgp_BPE i sgn c hcomp.1,
+            S.edgeDeriv_homog_BPE i sgn c
+              (S.edgeDerivUnit_of_cgp_BPE i sgn c hcomp.2)⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

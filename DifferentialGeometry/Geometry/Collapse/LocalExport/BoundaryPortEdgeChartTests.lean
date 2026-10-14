@@ -377,9 +377,14 @@ theorem geodesic_point_dist_KC2_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) 
   change dist x y ≤ dist x z + dist z y at h3
   constructor
   · change dist x z = t
-    linarith
+    exact le_antisymm h1 (calc
+      t = dist x y - (dist x y - t) := (sub_sub_cancel _ _).symm
+      _ ≤ dist x y - dist z y := sub_le_sub_left h2 _
+      _ ≤ dist x z := sub_le_iff_le_add.mpr h3)
   · change dist z y = dist x y - t
-    linarith
+    exact le_antisymm h2 (calc
+      dist x y - t ≤ dist x y - dist x z := sub_le_sub_left h1 _
+      _ ≤ dist z y := sub_le_iff_le_add'.mpr h3)
 
 end Actual
 

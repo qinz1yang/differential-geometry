@@ -340,16 +340,16 @@ theorem exists_uniform_riemannianFiberNormSq_homTensorRS_section_clm_le
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (x : M) (v : TensorRSSpace r a I x),
       riemannianFiberNormSq (I := I) (M := M) g r c x (Ψ x v) ≤
         C * riemannianFiberNormSq (I := I) (M := M) g r a x v := by
-  obtain ⟨Cop, hCop_cont, hCop_nn, hCop_bound⟩ :=
-    exists_continuous_riemannianFiberNormSq_homTensorRS_section_clm_le
-      (I := I) (M := M) g r a c Ψ hΨ
-  have hCpt := (isCompact_univ (X := M)).image hCop_cont
-  obtain ⟨C₀, hC₀⟩ := hCpt.bddAbove
-  refine ⟨max C₀ 0, le_max_right _ _, fun x v => ?_⟩
-  have hCop_le : Cop x ≤ max C₀ 0 :=
-    le_trans (hC₀ ⟨x, Set.mem_univ _, rfl⟩) (le_max_left _ _)
-  refine le_trans (hCop_bound x v) ?_
-  exact mul_le_mul_of_nonneg_right hCop_le
+  let instA : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r a I b) :=
+    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r a
+  let instC : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r c I b) :=
+    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r c
+  obtain ⟨C, hC_nonneg, hC_bound⟩ :=
+    exists_uniform_homTensorRS_opNorm_sq (I := I) (M := M) g r a c Ψ hΨ
+  refine ⟨C, hC_nonneg, fun x v => ?_⟩
+  refine le_trans (homTensorRS_riemannianFiberNormSq_clm_apply_le
+    (I := I) (M := M) g r a c x (Ψ x) v) ?_
+  exact mul_le_mul_of_nonneg_right (hC_bound x)
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g r a x v)
 
 end Payoff

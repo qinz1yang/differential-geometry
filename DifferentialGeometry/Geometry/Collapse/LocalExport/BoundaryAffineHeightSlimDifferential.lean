@@ -109,13 +109,13 @@ theorem SlimCentreOn.split_test_BCG8 {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
   · change C.coord j = 0
     exact C.coord_center
   · have h := C.lipschitz.dist_le_mul x y
-    rw [Real.coe_toNNReal _ (by linarith)] at h
+    rw [Real.coe_toNNReal _ (by linarith only [hσs])] at h
     exact h
   · have hxd : x ∈ C.domain := by
       apply C.closedBall_subset_domain
       change @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toDist x j ≤ 10 ^ 6 * Δ
       rw [MetricSpace.rescale_dist, inv_mul_le_iff₀ hρj]
-      linarith
+      linarith only [hx]
     exact (C.contMDiffOn_coord.contMDiffAt (C.isOpen_domain.mem_nhds hxd)).mdifferentiableAt
       (by simp)
   · dsimp only
@@ -173,17 +173,19 @@ theorem bcg02_slim_differential_of_split_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (h
             θ' * Real.sqrt
               ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).inner x u u) := by
   set H : ℝ := 1950002 * Δ with hH
-  have hH0 : 0 < H := by rw [hH]; linarith
+  have hH0 : 0 < H := by rw [hH]; linarith only [hΔ]
   set τ' : ℝ := min (θ ^ 2 / 10000000000) (1 / (2 * (H + 1))) with hτdef
   have hτ : 0 < τ' := lt_min (by positivity) (by positivity)
   have hτθ : τ' ≤ θ ^ 2 / 10000000000 := min_le_left _ _
   have hτH : τ' ≤ 1 / (2 * (H + 1)) := min_le_right _ _
   have hτ1 : τ' < 1 := by
-    have : 1 / (2 * (H + 1)) < 1 := by rw [div_lt_one (by linarith)]; linarith
-    linarith
-  have ha : 20 * τ' ≤ H + 1 := by linarith
+    have : 1 / (2 * (H + 1)) < 1 := by
+      rw [div_lt_one (by positivity)]
+      linarith only [hH0]
+    exact lt_of_le_of_lt hτH this
+  have ha : 20 * τ' ≤ H + 1 := by linarith only [hτ1, hΔ, hH]
   have ha2 : 2 * (H + 1) ≤ τ'⁻¹ := by
-    rw [le_inv_comm₀ (by linarith) hτ]
+    rw [le_inv_comm₀ (by positivity) hτ]
     rwa [one_div] at hτH
   obtain ⟨σ, hσ, hσ1, hk⟩ := exists_sign_raw_alignment_real_complete_BCG1 hτ hτ1 hν hν1 ha ha2
   obtain ⟨η, hη, hk⟩ := hk 0 le_rfl
@@ -377,7 +379,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
   have hη2 : η ≤ 1 / 2 := min_le_right _ _
   have hηη₀ : η ≤ η₀ := min_le_left _ _
   have hρj : 0 < ρ j := hρ j
-  have hβ14 : β 1 ≤ 1 / 4 := by linarith
+  have hβ14 : β 1 ≤ 1 / 4 := by linarith only [hβη, hη2]
   have hβ3pos : 0 < β 1 ^ 3 := pow_pos hβ1 3
   have hb2 : β 1 ^ 2 ≤ 1 / 16 := by nlinarith only [hβ1, hβ14]
   have hεB4 : εB ≤ 1 / 4 := by linarith only [hεβ, hb2]
@@ -385,9 +387,9 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
-    linarith
+    linarith only [this, hβ3pos]
   obtain ⟨hρ2, hband⟩ := P.bcg01_reference_domain hεB4 hρ hΛ hlip hsmall (L := 1000000 * Δ)
-    (C := 950000 * Δ) (by linarith) (by linarith)
+    (C := 950000 * Δ) (by linarith only [hΔ]) (by linarith only [hΔ])
     (by linarith only [hΛC] : Λ * (950000 * Δ) ≤ 1 / 2)
     (by linarith only [hβΔ] : β 1 ^ 3 / 1000 * (1000 * (1000000 * Δ)) < 1) hmeet
   have hjD : riemannianEDistOf g j.val j.val < ENNReal.ofReal (950000 * Δ * ρ j) := by
@@ -405,9 +407,14 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
     have h4 : (2 * β 1) ^ 2 ≤ η ^ 2 := pow_le_pow_left₀ (by positivity) hβη 2
     linarith only [hεβ, h4, (by ring : (2 * β 1) ^ 2 = 4 * β 1 ^ 2), sq_nonneg (β 1)]
   have hε1000 : εB ≤ 1 / 1000 := by linarith only [hεβ, hb2]
-  have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by rw [hq₀j]; linarith
-  have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by rw [hq₀j]; linarith
-  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη (by linarith) hwη hεη hρη
+  have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by
+    rw [hq₀j]
+    linarith only [hη19]
+  have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by
+    rw [hq₀j]
+    linarith only [hη91]
+  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
+    (by linarith only [hη2]) hwη hεη hρη
     (by linarith) (by linarith) hηj5 hηj95
   let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
@@ -417,7 +424,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
   obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
   obtain ⟨himgC, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := η⁻¹ / 4)
-    (by positivity) hbcp (by linarith) j hj5
+    (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
   have hballN : @ball (W.pieceInterior ⊤)

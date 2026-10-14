@@ -75,39 +75,28 @@ theorem nonempty_normalSingularCellData_of_isBoundarySurgeryCell
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
     {Gd : SingularTwoCell M} (hGd : hD.IsBoundarySurgeryCell c Gd) :
     Nonempty (NormalSingularCellData Gd BdM B) := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, hN, -⟩ := hGd
-  exact hN
+  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
+  exact hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem image_subset_of_isBoundarySurgeryCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {Gd : SingularTwoCell M}
     (hGd : hD.IsBoundarySurgeryCell c Gd) : ⇑Gd '' Gd.domain ⊆ ⇑D '' D.domain := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, him, -⟩ := hGd
-  exact him
+  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
+  exact hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem doublePointSet_subset_of_isBoundarySurgeryCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {Gd : SingularTwoCell M}
     (hGd : hD.IsBoundarySurgeryCell c Gd) :
     doublePointSet Gd Gd.domain ⊆ doublePointSet D D.domain := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, hsub, -⟩ := hGd
-  exact hsub
+  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
+  exact hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem disjoint_doublePointSet_branchCarrier_of_isBoundarySurgeryCell
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
     {Gd : SingularTwoCell M} (hGd : hD.IsBoundarySurgeryCell c Gd) :
     Disjoint (doublePointSet Gd Gd.domain) (hD.singularSet.branchCarrier c) := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, hmissc, -⟩ := hGd
-  exact hmissc
+  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
+  exact hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem not_isBoundarySurgeryCell_self (hD : NormalSingularCellData D BdM B)
     (c : hD.singularSet.Branch) : ¬ hD.IsBoundarySurgeryCell c D := by
@@ -132,12 +121,10 @@ theorem exists_injective_boundaryArcs_of_isBoundarySurgeryCell
       Set.range (fun t => ((κ t : frontier Gd.domain) :
         EuclideanSpace ℝ (Fin 2))) = T ∧
       (∀ θ, e θ = pathToCircle (ρ.trans κ) θ) := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -,
-    x, y, σ, ω, e, hσ, hω, hparam, R, T, a', b', ρ, κ,
-    hfront, hRim, hTim, hρinj, hκinj, hρrange, hκrange, heparam, -⟩ := hGd
+  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, _, hrest⟩
+  rcases hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 with
+    ⟨x, y, σ, ω, e, hσ, hω, hparam, R, T, a', b', ρ, κ,
+    hfront, hRim, hTim, hρinj, hκinj, hρrange, hκrange, heparam, -⟩
   exact ⟨R, T, x, y, σ, ω, e, a', b', ρ, κ, hfront, hσ.trans hRim.symm, hω.trans hTim.symm,
     hparam, hρinj, hκinj, hρrange, hκrange, heparam⟩
 
@@ -147,13 +134,17 @@ theorem exists_branchOrigin_of_isBoundarySurgeryCell [T2Space M]
     (hG : NormalSingularCellData Gd BdM B) :
     ∃ origin : hG.singularSet.Branch → hD.singularSet.Branch,
       Function.Injective origin ∧ ∀ b, origin b ≠ c := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, pb,
-    -, -, -, hpre, -, -, -, -, -, -,
-    -, -, -, -, hmaps, hinjp, heqp, -, -, -,
-    -, -, -, -, -, hsub, hmissc, -, -,
-    _, _, _, _, _, -, -, -, _, _, _, _, _, _,
-    -, -, -, -, -, -, -, -,
-    U₁, U₂, U₃, h₁, h₂, h₃, hunion, h₁₂, h₂₃, hout, hin⟩ := hGd
+  rcases hGd with ⟨_, _, _, _, _, _, _, _, _, pb, hrest⟩
+  have hpre := hrest.2.2.2.1
+  have hmaps := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hinjp := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have heqp := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsub := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hmissc := hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  rcases hrest.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 with
+    ⟨_, _, _, _, _, -, -, -, _, _, _, _, _, _,
+      -, -, -, -, -, -, -, -,
+      U₁, U₂, U₃, h₁, h₂, h₃, hunion, h₁₂, h₂₃, hout, hin⟩
   have hPD : pb '' Gd.domain ⊆ D.domain := by
     rintro _ ⟨x, hx, rfl⟩
     exact hmaps hx

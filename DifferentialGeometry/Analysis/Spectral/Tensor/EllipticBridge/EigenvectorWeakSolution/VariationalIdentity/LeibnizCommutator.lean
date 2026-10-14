@@ -681,7 +681,7 @@ theorem chartBilinear_diff_variational_identity
       (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) - N_C + N_D + N_E := by
     have h := h_level0'
     rw [h_swap_principal0, h_sum_principal, h_mass_ibp, h_rhs_ibp] at h
-    linarith
+    linarith only [h]
   set goal_LHS_principal : ℝ :=
     ∫ y in Ω,
       (∑ i : Fin (Module.finrank ℝ E),
@@ -798,7 +798,7 @@ theorem chartBilinear_diff_variational_identity
     ring
   change goal_LHS_principal + N_mass_C2 = goal_RHS
   rw [h_goal_principal_eq, h_goal_RHS_decomp]
-  linarith [h_combine]
+  exact h_combine
 
 def tensorDiffVariationalSource
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}

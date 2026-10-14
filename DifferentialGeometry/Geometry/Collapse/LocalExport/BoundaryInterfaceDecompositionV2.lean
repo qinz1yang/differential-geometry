@@ -227,13 +227,13 @@ def emptySlimChoiceV2_BIFc : BoundaryCompactSlimChoiceV2 (C.emptyBasesV2_BIFc hc
   arc_subset_base := fun k => k.elim0
   slabs_subset := by
     rw [S.slimSlabs_eq_empty_BIF (hc 2)]
-    simp
+    simp only [image_empty, empty_subset]
   faces_subset := by
     change C.stageMap 2 '' (frontier _ ∩ ∅) ⊆ _
-    simp
+    simp only [inter_empty, image_empty, empty_subset]
   piece_regular := by
     change closure (interior ((∅ : Set W.Carrier) ∩ _)) = (∅ : Set W.Carrier) ∩ _
-    simp
+    simp only [empty_inter, interior_empty, closure_empty]
 
 /-- The labelled edge restriction on the empty v2 bases (no base point; face functions `0`). -/
 def emptyEdgeRestrictionV2_BIFc :
@@ -241,10 +241,10 @@ def emptyEdgeRestrictionV2_BIFc :
   faceFun := fun _ _ => 0
   saturated := by
     change _ ∩ (∅ : Set W.Carrier) = (∅ : Set W.Carrier) ∩ _
-    simp
+    simp only [inter_empty, empty_inter]
   base_eq := by
     change C.stageMap 1 '' (_ ∩ (∅ : Set W.Carrier)) = {y | y ∈ (∅ : Set _) ∧ _}
-    simp
+    simp only [inter_empty, image_empty, mem_empty_iff_false, false_and, setOf_false]
   face_continuousOn := fun _ => by
     change ContinuousOn _ (∅ : Set W.Carrier)
     exact continuousOn_empty _

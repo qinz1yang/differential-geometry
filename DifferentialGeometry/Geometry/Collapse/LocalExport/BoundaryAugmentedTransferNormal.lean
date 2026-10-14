@@ -561,7 +561,7 @@ theorem normal_slot_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 1
         (fun i => fderiv ℝ (bmBlocks_BAUGC (fun i => S.packet.height i a) (S.rho a) (row a)
           (eta a a) i) z) i (mvfderiv 𝓘(ℝ, E3) (eta a) q w))‖ ≤
       6 * bmConst_BAUGC * θ * Real.sqrt (S.completion.metric.inner q w w) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   by_cases hi : i ∈ S.boundaryList_BIF st a
   · have hfacts := (S.boundaryList_facts_BAUGC hsep hΛ hΔ1 hβ1 hΛΔ hreq st a).2 i hi
     have h := normal_listed_slot_BAUGC hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he Φ st (eta a) (row a i)
@@ -610,7 +610,7 @@ theorem normal_at_preimage_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ �
         (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w)))‖ ≤
       e' * Real.sqrt (S.completion.metric.inner q w w) +
         6 * bmConst_BAUGC * θ * Real.sqrt (S.completion.metric.inner q w w) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   refine norm_starProjection_le_of_augDeriv_BAUGC Tm _ K _ (S.rho a)
     (mvfderiv 𝓘(ℝ, E3) (eta a) q w) (hK _ _)
     (by have := one_le_bmConst_BAUGC; positivity)
@@ -680,9 +680,8 @@ theorem normal_at_preimage_original_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (h�
   have h5 : e' * Real.sqrt (S.completion.metric.inner q w w) +
       6 * bmConst_BAUGC * θ * Real.sqrt (S.completion.metric.inner q w w) ≤
       eg * Real.sqrt (g.inner q.val v v) := by
-    rw [h3]
-    have := Real.sqrt_nonneg (S.completion.metric.inner q w w)
-    nlinarith
+    rw [h3, ← add_mul]
+    exact mul_le_mul_of_nonneg_right heg (Real.sqrt_nonneg _)
   exact h2.trans_le (h1.trans h5)
 
 end NormalParts
@@ -777,7 +776,7 @@ theorem portTable_normal_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 
   intro x hx q hq v
   have ha : ref ⟨x, hx⟩ ∈ S.stageCentres_BIF st := href ⟨x, hx⟩
   have hPq := hPREq x hx q hq
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   have hC0 := (stageDomain_BIF_bounds_BAUGC hΔ1 st).1
   have hC := (stageDomain_BIF_bounds_BAUGC hΔ1 st).2
   have h4 := S.four_lt_distanceToBoundary_of_dist_lt_BAUGC hV hβ1 hb hΔ0.le (hcent _ ha) hC0 hC

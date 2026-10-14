@@ -1754,6 +1754,20 @@ theorem mobiusSlab_split_quarter :
   intro col hsrc hlev htgt hcov
   obtain ⟨e, he⟩ := exists_ospPants_shift.{u}
   obtain ⟨jc, hjc0, hFjc, hUo⟩ := exists_jc e he
+  have hlevel_injective : ∀ i j : Fin 3, i ≠ jc → j ≠ jc →
+      decide (i = 0) = decide (j = 0) → i = j := by
+    intro i j hi hj hij
+    by_cases hi0 : i = 0
+    · have hj0 : j = 0 := by simpa [hi0] using hij.symm
+      exact hi0.trans hj0.symm
+    · have hj0 : j ≠ 0 := by simpa [hi0] using hij.symm
+      apply Fin.ext
+      have hi_val : i.val ≠ jc.val := fun h => hi (Fin.ext h)
+      have hj_val : j.val ≠ jc.val := fun h => hj (Fin.ext h)
+      have hi0_val : i.val ≠ 0 := fun h => hi0 (Fin.ext h)
+      have hj0_val : j.val ≠ 0 := fun h => hj0 (Fin.ext h)
+      have hjc0_val : jc.val ≠ 0 := fun h => hjc0 (Fin.ext h)
+      omega
   have hside : ∀ b, ∀ x ∈ (col b).target,
       if b then 7 / 4 < mobiusHeight x.val else mobiusHeight x.val < 1 / 4 := fun b =>
     col_target_side (col b) (hsrc b) (htgt b) b (hlev b)
@@ -1857,8 +1871,7 @@ theorem mobiusSlab_split_quarter :
       have hne : decide (i = 0) ≠ decide (j = 0) := by
         intro hdec
         apply hij
-        revert hi1 hj1 hjc0 hdec
-        fin_cases i <;> fin_cases j <;> fin_cases jc <;> simp
+        exact hlevel_injective i j hi1 hj1 hdec
       cases hdi : decide (i = 0) <;> cases hdj : decide (j = 0) <;> rw [hdi] at h1 <;>
         rw [hdj] at h2 <;> simp only [Bool.false_eq_true, ↓reduceIte] at h1 h2 <;>
         first | exact absurd (hdi.trans hdj.symm) hne | linarith
@@ -1925,9 +1938,7 @@ theorem mobiusSlab_split_quarter :
     change ospPantsMap (e (newcol j (t, halfPoint s hs))) = _
     rw [hnewl j hj, pantsCollarOf_apply e _ (hFlev j hj)
       (by rw [levelKappa_source _ _ (hsrc _)]; exact hs1), levelKappa_apply]
-  · intro j j' hj hj' hlv
-    revert hj hj' hjc0 hlv
-    fin_cases j <;> fin_cases j' <;> fin_cases jc <;> simp
+  · exact hlevel_injective
   · intro x hx
     have hU : ospU (e x).val.val = 0 ∨ ospU (e x).val.val = 2 := by
       rw [← pantsMap_height]

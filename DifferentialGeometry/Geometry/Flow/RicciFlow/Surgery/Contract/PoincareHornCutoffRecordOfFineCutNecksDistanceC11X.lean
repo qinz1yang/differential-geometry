@@ -237,6 +237,10 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
   have hBdeep : ∀ j, Nonempty (IncomingBackwardNeckDeep_C12X K.toHistory i
       (((NOriginal j).monoDelta (hδOriginal j) hδ1').lowerOrder (horderN j)) (Real.sqrt Q⁻¹)
       (5 / 4)) := by
+    clear hfactory hmake hthreshold hrecord hvol hcapNew hDistance
+      hprotected hretained hNrecord hTube hpδ hpR hpρ hpFixed hpC hpM hpD hpAcc
+      hprefix hhor hcount hlasttime hlaststage hlastmetric hsrc hsrcTime hout houtTime hEvent
+      hQ hQscale hQnominal hQc hL hBoundary
     obtain ⟨Eappend, hOldAppend, hInitial, hEappend, hK⟩ := happend
     have hEqE : Eappend = E := eq_of_heq hEappend
     subst Eappend

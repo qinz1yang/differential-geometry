@@ -151,7 +151,7 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
           ∀ x ∈ ball i (30 * (1000000 * Δ) * ρ i),
             |ρ j / ρ i * sgpRaw_BAUGP Q.slim j x - a * sgpRaw_BAUGP Q.slim i x -
               ρ j / ρ i * sgpRaw_BAUGP Q.slim j i| < E := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   set H : ℝ := 30 * (1000000 * Δ) with hH
   set τ : ℝ := min (E / 100) (1 / (2 * (H + 1))) with hτ
   obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ := sgp02_parameters_SGP hΔ hE hH hτ
@@ -171,7 +171,7 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
   have hβη : β 1 ≤ η := hβ1.trans (min_le_left _ _)
   have hβσ : 3 * β 1 ≤ σ := by
     have := hβ1.trans ((min_le_right _ _).trans (min_le_left _ _))
-    linarith
+    linarith only [this]
   have hβH : β 1 ≤ 1 / (2 * (H + 1)) :=
     hβ1.trans ((min_le_right _ _).trans (min_le_right _ _))
   -- physical facts, before the reference metric is introduced
@@ -183,26 +183,26 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     have hy' : y ∈ ball i (σ⁻¹ * ρ i) := by
       rw [mem_ball]
       rw [inv_mul_lt_iff₀ hri] at hy
-      linarith
+      linarith only [hy]
     have hb := Q.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hLc i (Q.slim.centres_subset hi).1 y hy'
     rw [hgR, sectionalBoundedBelowAt_scaleMetric_iff]
     refine hb.mono ?_
-    have hσ2 : σ ^ 2 ≤ σ := by nlinarith
+    have hσ2 : σ ^ 2 ≤ σ := by nlinarith only [hσ, hσ1]
     have he : -((σ⁻¹ * ρ i) ^ 2)⁻¹ = -(σ ^ 2 * (ρ i)⁻¹ ^ 2) := by
       rw [mul_pow, mul_inv, inv_pow, inv_inv, ← inv_pow]
     rw [he]
     have hr2 : 0 ≤ (ρ i)⁻¹ ^ 2 := by positivity
-    nlinarith
+    nlinarith only [mul_le_mul_of_nonneg_right hσ2 hr2]
   have hstrat := (Q.slim.centres_subset hi).2.1
   have hrank := (scaledSplittingRank_eq_iff.mp hstrat).2.2 2 (by norm_num) (by norm_num)
   rw [hβ2] at hrank
   have hdR : (ρ i)⁻¹ * dist i j ≤ 2 * (1000000 * Δ) := by
     rw [inv_mul_le_iff₀ hri]
-    linarith
+    linarith only [hd]
   set c : ℝ := ρ j / ρ i with hcdef
   have hc : 0 < c := div_pos hrj hri
-  have hcmin : (1 / 2 : ℝ) ≤ c := by linarith
-  have hcmax : c ≤ 2 := by linarith
+  have hcmin : (1 / 2 : ℝ) ≤ c := by linarith only [hs1]
+  have hcmax : c ≤ 2 := by linarith only [hs2]
   let Si := Q.slim.centre i hi
   let Sj := Q.slim.centre j hjc
   let _ := Si.instZ
@@ -233,18 +233,18 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     rw [inv_mul_lt_iff₀ hri]
     have : dist x i < 30 * (1000000 * Δ) * ρ i := hx
     rw [hH]
-    linarith
+    linarith only [this]
   have hb0 : 0 < β 1 := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Si.Z))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ (β 1) Si.split
   have hβinv : 2 * (H + 1) ≤ (β 1)⁻¹ := by
-    rw [le_inv_comm₀ (by linarith) hb0]
+    rw [le_inv_comm₀ (by positivity) hb0]
     simpa only [one_div] using hβH
   -- `|u_i(x)| ≤ H + 1`
   have hui : |sgpRaw_BAUGP Q.slim i x| ≤ H + 1 := by
     rw [sgpRaw_of_mem_BAUGP Q.slim hi]
     have hdist := @KleinerLottApprox.distortion X (WithLp 2 (ℝ × Si.Z))
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ (β 1) Si.split x
-      (show (ρ i)⁻¹ * dist x i < (β 1)⁻¹ by linarith) i
+      (show (ρ i)⁻¹ * dist x i < (β 1)⁻¹ by linarith only [hxR, hβinv, hΔ, hH]) i
       (show (ρ i)⁻¹ * dist i i < (β 1)⁻¹ by rw [dist_self, mul_zero]; positivity)
     have hdii : (ρ i)⁻¹ * dist i i = 0 := by rw [dist_self, mul_zero]
     change |dist (sgpSplitMap_BAUGP Si x) (sgpSplitMap_BAUGP Si i) - (ρ i)⁻¹ * dist x i| ≤ β 1 at hdist
@@ -255,10 +255,10 @@ theorem sgp02_row_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     rw [sub_zero] at hfst
     have hb1 : β 1 ≤ 1 := by
       have : 1 / (2 * (H + 1)) ≤ 1 := by
-        rw [div_le_one (by linarith)]
-        linarith
-      linarith
-    linarith [(abs_le.mp hdist).2]
+        rw [div_le_one (by positivity)]
+        linarith only [hΔ, hH]
+      linarith only [hβH, this]
+    linarith only [hfst, hxR, hb1, (abs_le.mp hdist).2]
   have hxτ : (ρ i)⁻¹ * dist x i < τ⁻¹ := hxR.trans hHτ
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ (β 1)
       ψ x).fst = realFinOneIso_SGP (sgpRaw_BAUGP Q.slim i x) := by

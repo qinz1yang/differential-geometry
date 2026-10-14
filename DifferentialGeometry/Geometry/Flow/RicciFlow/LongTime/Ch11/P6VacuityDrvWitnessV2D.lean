@@ -201,11 +201,16 @@ theorem hfinTel_of_E_DW_V2D
     DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, Q,
-    -, -, -, cs, -, -, csl, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h
     A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11
     h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨r₀, w, hrw⟩ := hCst.2.2
+  obtain ⟨Phi, hPhi⟩ := hrw.2.2.2
+  obtain ⟨κU, phi, hpinch⟩ := hPhi.2.2
+  obtain ⟨Q, a₀K, hQ⟩ := hpinch.2.2
+  obtain ⟨hfin, _⟩ := hQ.2.2.2.2.2.2.1
   exact hfin
 
 /-- **条件反例（hfin，GAP e）**：hfin 望远镜不成立（某反证实例访问到末事件 = horizon 的层）
@@ -229,12 +234,16 @@ theorem qslabTel_of_E_DW_V2D
     DrvQSlabE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, Q,
-    -, -, -, cs, -, -, csl, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h
     A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11
     h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  exact ⟨qK, T₀K, recK, c2, Q, cs, csl⟩
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨r₀, w, hrw⟩ := hCst.2.2
+  obtain ⟨Phi, hPhi⟩ := hrw.2.2.2
+  obtain ⟨κU, phi, hpinch⟩ := hPhi.2.2
+  obtain ⟨Q, a₀K, hQ⟩ := hpinch.2.2
+  exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.2.2.1, hQ.2.2.2.2.2.1⟩
 
 /-- **条件反例（Q 元组冲突，DRV-TRUNC）**：Q-slab 望远镜不成立 ⇒ `¬ DrvResE_DW`。 -/
 theorem not_E_DW_of_qslabFail_V2D
@@ -256,11 +265,16 @@ theorem hfinTel_of_E_DT_V2D
     DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
-    -, -, cs, -, -, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h
     A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11
     h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨r₀, w, hrw⟩ := hCst.2.2
+  obtain ⟨Phi, hPhi⟩ := hrw.2.2.2
+  obtain ⟨κU, phi, hpinch⟩ := hPhi.2.2
+  obtain ⟨a₀K, ha₀K⟩ := hpinch.2.2
+  obtain ⟨hfin, _⟩ := ha₀K.2.2.2.2.2.1
   exact hfin
 
 /-- **条件反例（hfin，GAP e）**：hfin 望远镜不成立（某反证实例访问到末事件 = horizon 的层）
@@ -284,10 +298,13 @@ theorem hfinTel_of_E2_DW_V2D
     DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, Q, cs, -, csl, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h A hA
     ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11 h12
     h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨Q, hQ⟩ := hCst.2.2
+  obtain ⟨hfin, _⟩ := hQ.2.2.2.1
   exact hfin
 
 /-- **条件反例（hfin，GAP e）**：hfin 望远镜不成立（某反证实例访问到末事件 = horizon 的层）
@@ -311,11 +328,13 @@ theorem qslabTel_of_E2_DW_V2D
     DrvQSlabE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, Q, cs, -, csl, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h A hA
     ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11 h12
     h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  exact ⟨qK, T₀K, recK, c2, Q, cs, csl⟩
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨Q, hQ⟩ := hCst.2.2
+  exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.1, hQ.2.2.1⟩
 
 /-- **条件反例（Q 元组冲突，DRV-TRUNC）**：Q-slab 望远镜不成立 ⇒ `¬ DrvResE2_DW`。 -/
 theorem not_E2_DW_of_qslabFail_V2D
@@ -337,10 +356,12 @@ theorem hfinTel_of_E2_DT_V2D
     DrvHfinE_V2D F q 4 ε C1 C2 Ctime ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, cs, -, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h A hA ind Tno
     pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11 h12 h13 h14
     h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨hfin, _⟩ := hCst.2.2.2.2.1
   exact hfin
 
 /-- **条件反例（hfin，GAP e）**：hfin 望远镜不成立（某反证实例访问到末事件 = horizon 的层）
@@ -364,11 +385,16 @@ theorem hfinTel_of_E_Cg_DC_V2D
     DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, Q,
-    -, -, -, cs, -, -, csl, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h
     A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11
     h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨r₀, w, hrw⟩ := hCst.2.2
+  obtain ⟨Phi, hPhi⟩ := hrw.2.2.2
+  obtain ⟨κU, phi, hpinch⟩ := hPhi.2.2
+  obtain ⟨Q, a₀K, hQ⟩ := hpinch.2.2
+  obtain ⟨hfin, _⟩ := hQ.2.2.2.2.2.2.1
   exact hfin
 
 /-- **条件反例（hfin，GAP e）**：hfin 望远镜不成立（某反证实例访问到末事件 = horizon 的层）
@@ -392,12 +418,16 @@ theorem qslabTel_of_E_Cg_DC_V2D
     DrvQSlabE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, Q,
-    -, -, -, cs, -, -, csl, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h
     A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11
     h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  exact ⟨qK, T₀K, recK, c2, Q, cs, csl⟩
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨r₀, w, hrw⟩ := hCst.2.2
+  obtain ⟨Phi, hPhi⟩ := hrw.2.2.2
+  obtain ⟨κU, phi, hpinch⟩ := hPhi.2.2
+  obtain ⟨Q, a₀K, hQ⟩ := hpinch.2.2
+  exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.2.2.1, hQ.2.2.2.2.2.1⟩
 
 /-- **条件反例（Q 元组冲突，DRV-TRUNC）**：Q-slab 望远镜不成立 ⇒ `¬ DrvResE_Cg_DC`。 -/
 theorem not_E_Cg_DC_of_qslabFail_V2D
@@ -419,11 +449,16 @@ theorem hfinTel_of_E_DT_Cg_DC_V2D
     DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
-    -, -, cs, -, -, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h
     A hA ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11
     h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨r₀, w, hrw⟩ := hCst.2.2
+  obtain ⟨Phi, hPhi⟩ := hrw.2.2.2
+  obtain ⟨κU, phi, hpinch⟩ := hPhi.2.2
+  obtain ⟨a₀K, ha₀K⟩ := hpinch.2.2
+  obtain ⟨hfin, _⟩ := ha₀K.2.2.2.2.2.1
   exact hfin
 
 /-- **条件反例（hfin，GAP e）**：hfin 望远镜不成立（某反证实例访问到末事件 = horizon 的层）
@@ -447,10 +482,13 @@ theorem hfinTel_of_E2_Cg_DC_V2D
     DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, Q, cs, -, csl, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h A hA
     ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11 h12
     h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨Q, hQ⟩ := hCst.2.2
+  obtain ⟨hfin, _⟩ := hQ.2.2.2.1
   exact hfin
 
 /-- **条件反例（hfin，GAP e）**：hfin 望远镜不成立（某反证实例访问到末事件 = horizon 的层）
@@ -474,11 +512,13 @@ theorem qslabTel_of_E2_Cg_DC_V2D
     DrvQSlabE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, Q, cs, -, csl, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h A hA
     ind Tno pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11 h12
     h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  exact ⟨qK, T₀K, recK, c2, Q, cs, csl⟩
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨Q, hQ⟩ := hCst.2.2
+  exact ⟨qK, T₀K, recK, hbase.2.1, Q, hQ.1, hQ.2.2.1⟩
 
 /-- **条件反例（Q 元组冲突，DRV-TRUNC）**：Q-slab 望远镜不成立 ⇒ `¬ DrvResE2_Cg_DC`。 -/
 theorem not_E2_Cg_DC_of_qslabFail_V2D
@@ -500,10 +540,12 @@ theorem hfinTel_of_E2_DT_Cg_DC_V2D
     DrvHfinE_V2D F q Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr h1 h2 h3 h4 c hc K Kh Tn pT aSeed haT h5 h6 h7 h8 seedTrace σ y R
     hsT has L h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
-  obtain ⟨qK, T₀K, recK, -, c2, -, -, -, -, -, -, -, cs, -, ⟨hfin, -⟩, -⟩ :=
+  obtain ⟨qK, T₀K, recK, hbase⟩ :=
     h A hA ind Tno
     pTo r hr h1 h2 h3 h4 aSeed haT h5 h6 h7 h8 seedTrace σ y R hsT has L h9 h10 h11 h12 h13 h14
     h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25
+  obtain ⟨Cst, hCst⟩ := hbase.2.2.2.2.2.2
+  obtain ⟨hfin, _⟩ := hCst.2.2.2.2.1
   exact hfin
 
 /-- **条件反例（hfin，GAP e）**：hfin 望远镜不成立（某反证实例访问到末事件 = horizon 的层）
@@ -545,7 +587,8 @@ theorem qslab_refuted_V2D (K : ℕ → RetainedCoreHistory.{u}) (Ctime : ℝ≥0
   rintro ⟨qK, T₀K, recK, hT, Q, hsc, hsl⟩
   obtain ⟨n, hn1, hn2⟩ := ((hT 1 one_pos).and hD).exists
   have hpos : 0 < 1 / R n := div_pos one_pos (hR n)
-  have hi : T₀K n ≤ (K n).time (j n).succ := by linarith [hj n]
+  have hi : T₀K n ≤ (K n).time (j n).succ :=
+    ((hn1.trans (sub_le_self _ hpos.le)).trans_lt (hj n)).le
   obtain ⟨b, hb⟩ := hS n (qK n) (recK n (j n) hi)
   have h1 := hsc n (j n) hi b
   have hn0 : (0 : ℝ) < (n : ℝ) + 1 := by positivity
@@ -553,7 +596,7 @@ theorem qslab_refuted_V2D (K : ℕ → RetainedCoreHistory.{u}) (Ctime : ℝ≥0
     mul_le_mul_of_nonneg_left (le_max_right _ _) hn0.le
   have hQ : Q n ≤ S n / ((n : ℝ) + 1) := by
     rw [le_div_iff₀ hn0]
-    linarith
+    simpa only [mul_comm] using hmx.trans (h1.trans hb)
   exact hn2 (eventSlabsDerivative_mono_V2D (hsl n) hQ)
 
 /-- F 族：`hevF` 自带 hfin（GAP e 在 final 不存在）。 -/
@@ -569,14 +612,13 @@ theorem T₀K_eventually_V2D (T₀ c aSeed s R : ℕ → ℝ) (hc : ∀ k, 0 < c
     (h8 : ∀ k, T₀ k ≤ c k * aSeed k)
     (h16 : ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, aSeed k ≤ s k - T / R k) :
     ∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, T₀ k / c k ≤ s k - T / R k := fun T hT =>
-  (h16 T hT).mono fun k hk => (div_le_iff₀ (hc k)).2 <| by
-    have := mul_le_mul_of_nonneg_left hk (hc k).le
-    linarith [h8 k]
+  (h16 T hT).mono fun k hk => (div_le_iff₀ (hc k)).2 <|
+    (h8 k).trans (by
+      simpa only [mul_comm] using mul_le_mul_of_nonneg_left hk (hc k).le)
 
 /-- **正例（守卫）**：`1 < Cg`（DW: 4；Cg 族: 8）时守卫 `Cg·R ≤ R(z)` 不覆盖反证点 `(σ, y)` 本身。 -/
 theorem guard_excludes_center_V2D {Cg R : ℝ} (hCg : 1 < Cg) (hR : 0 < R) : ¬ Cg * R ≤ R := by
-  intro h
-  nlinarith
+  exact not_le.mpr (by simpa only [one_mul] using mul_lt_mul_of_pos_right hCg hR)
 
 /-- `T / R k ≤ 1/4` 终于成立（`R k = 4(k+1)² + 4`）。 -/
 theorem small_div_V2D (T : ℝ) (hT : 0 < T) :
@@ -666,16 +708,19 @@ theorem conj1_of_recent_ceiling_V2D (R S ρ2 : ℕ → ℝ) (K₀ : ℝ) (hK₀ 
   intro C hC
   refine (hrec (2 * (3 / ((1 : ℝ) / 100) ^ 2 + C * K₀) + 1)).mono fun k hk => ?_
   have hCR : C * R k ≤ C * K₀ * ρ2 k := by
-    have := mul_le_mul_of_nonneg_left (hceil k) hC
-    linarith
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (hceil k) hC
   have hρ0 : (0 : ℝ) ≤ C * K₀ := mul_nonneg hC hK₀
   have h3 : (3 / ((1 : ℝ) / 100) ^ 2) ≤ (3 / ((1 : ℝ) / 100) ^ 2) * ρ2 k := by
-    have : (0 : ℝ) ≤ 3 / ((1 : ℝ) / 100) ^ 2 := by norm_num
-    nlinarith [hρ1 k]
+    simpa only [mul_one] using
+      mul_le_mul_of_nonneg_left (hρ1 k) (by norm_num : (0 : ℝ) ≤ 3 / ((1 : ℝ) / 100) ^ 2)
   have hmax : max (3 / ((1 : ℝ) / 100) ^ 2) (C * R k) ≤
       (3 / ((1 : ℝ) / 100) ^ 2 + C * K₀) * ρ2 k := by
-    refine max_le ?_ ?_ <;> nlinarith [hρ1 k]
-  nlinarith [hρ1 k]
+    have hρ : 0 ≤ ρ2 k := zero_le_one.trans (hρ1 k)
+    refine max_le ?_ ?_
+    · exact h3.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hρ0) hρ)
+    · exact hCR.trans (mul_le_mul_of_nonneg_right
+        (le_add_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 3 / ((1 : ℝ) / 100) ^ 2)) hρ)
+  nlinarith only [hk, hmax, hρ1 k]
 
 /-- **正例（任意 record 尺度下界，引用 PROVED）**：θ₀ 合取对引擎 `records` 的 ∀ 量化无害——
 任意 `GeometricCutoffRecord` 在天花板 + δ 门槛下即有尺度分离。 -/

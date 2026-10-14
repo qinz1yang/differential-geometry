@@ -142,7 +142,7 @@ theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcad
   have hCg : ∀ j, 0 < boundaryChoiceGraphConst_BAUGD j := fun j => by
     rw [boundaryChoiceGraphConst_eq_BAUGD]
     have := boundaryPlaneGraphConst_pos_BAUGD j
-    linarith
+    linarith only [this]
   have hΩ := one_le_gafGraphOmega_BAS
   have hcadj' : 0 < min cadj (1 / 100000) := lt_min hcadj (by norm_num)
   obtain ⟨c, Γ, S, eg, h⟩ := exists_three_stage_adjustment_choice_below Ξf θ hθ hpos
@@ -189,7 +189,7 @@ theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcad
     exact ⟨rfl, hΞpos j, hΞ10, hat, hint, hS, hmo j, hcj, hc512 j⟩
   · have hΓ1 : ∀ j, Γ j ≤ 1 := fun j => by
       obtain ⟨-, -, -, -, hΓc, -⟩ := (hj j).1
-      linarith [hc512 j]
+      linarith only [hΓc, hc512 j]
     have hsz : ∀ j, S j < Γ j / 250 ∧ S j < Γ j ^ 3 / (125 * boundaryPlaneGraphConst_BAUGD j) :=
       fun j => by
         obtain ⟨-, -, -, hΓ, -, -, -, -, -, -, -, -, hSC, -⟩ := (hj j).1
@@ -199,31 +199,31 @@ theorem boundaryChain_choice_V2_BAUGD (Kj : ℕ) {cadj bcut κ L₀ : ℝ} (hcad
       fun j ν hνe => ?_, fun j => (hj j).1.2.2.2.2.2.2.2.2.2.2.1, hcw,
       hA.1.trans_le (min_le_left _ _), hA.2.1, hA.1.trans_le (min_le_right _ _)⟩
     · obtain ⟨-, -, -, hΓ, -, -, -, -, -, -, -, -, -, he, he1, heΓ, -⟩ := (hj j).1
-      exact ⟨hΓ, by linarith [hΓ1 j, hc512 j, (hj j).1.2.2.2.2.1], (hsz j).1, he, he1, heΓ⟩
+      exact ⟨hΓ, by linarith only [hΓ1 j, hc512 j, (hj j).1.2.2.2.2.1], (hsz j).1, he, he1, heΓ⟩
     · obtain ⟨-, -, -, -, -, -, -, hΞΩ, -, -, -, -, -, -, -, -, heS, he48⟩ := (hj j).1
       exact ⟨hΞΩ, heS, he48⟩
     · obtain ⟨-, -, -, -, -, -, -, hΞΩ, hS, -, -, -, -, he, -, -, heS, -⟩ := (hj j).1
       have hΞj := hΞpos j
-      have hΩ1 : 0 < gafGraphOmega_BAS + 1 := by linarith
+      have hΩ1 : 0 < gafGraphOmega_BAS + 1 := by linarith only [hΩ]
       have hΞ' : (1 + gafGraphOmega_BAS) * Ξf j (Γ j) < 1 / 1000 := by
         rw [lt_div_iff₀ (by positivity : (0 : ℝ) < 1000 * (gafGraphOmega_BAS + 1))] at hΞΩ
-        nlinarith
+        nlinarith only [hΞΩ]
       have hSR : 0 < S j * Rr := mul_pos hS hRr
       refine ⟨?_, ?_, ?_⟩
       · have h1 : 25 / 12 * (1 + gafGraphOmega_BAS) * Ξf j (Γ j) * S j ≤
             25 / 12 * (1 / 1000) * S j := by
           have := mul_le_mul_of_nonneg_right hΞ'.le hS.le
-          nlinarith
+          nlinarith only [this]
         have h2 : 2 * eg j + 25 / 12 * (1 + gafGraphOmega_BAS) * Ξf j (Γ j) * S j < S j / 100 := by
-          nlinarith
+          nlinarith only [heS, h1, hS]
         have := mul_lt_mul_of_pos_right h2 hRr
-        nlinarith
-      · nlinarith
+        nlinarith only [this]
+      · nlinarith only [hrx, hSR]
       · rw [lt_div_iff₀ (by positivity : (0 : ℝ) < 1000 * (gafGraphOmega_BAS + 1))] at hΞΩ
         rw [lt_div_iff₀ (by positivity : (0 : ℝ) < 2 * gafGraphOmega_BAS)]
-        nlinarith
+        nlinarith only [hΞΩ, hΞj, hΩ]
     · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, he48⟩ := (hj j).1
-      linarith
+      linarith only [he48, hνe]
   · exact ⟨fun j => ⟨hΞpos j, (hj j).1.2.2.2.2.2.2.2.2.1, hmo j,
         (hj j).1.2.2.2.2.2.2.2.2.2.2.2.2.2.1.le, (hj j).1.2.2.2.2.2.2.2.2.2.2.1.le, hcw j⟩,
       k₀v, hC.2.2.2.2, k₀d, hC.2.2.1, hC.2.1.trans (min_le_left _ _), k₁.1, hB.2.2.2.2, k₁.2.1,

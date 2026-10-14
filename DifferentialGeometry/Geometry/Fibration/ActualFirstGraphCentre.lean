@@ -137,16 +137,20 @@ theorem tcp05_budget_lt_KA7 {eg θ Δ Λ c : ℝ} (heg : 0 < eg) (hθ0 : 0 ≤ �
   set q := Real.sqrt (NB + 1) with hq
   have hr0 : 0 ≤ r := Real.sqrt_nonneg _
   have hq0 : 0 ≤ q := Real.sqrt_nonneg _
+  have hNB0 : 0 ≤ NB + 1 := by linarith only [hN]
+  have hNB3 : 0 ≤ NB + 3 := by linarith only [hN]
+  have hTB0 : 0 ≤ TB := by linarith only [hB]
   have hcr : Real.sqrt c ≤ r := Real.sqrt_le_sqrt hc
-  have hr2 : r ^ 2 = NB + 3 := Real.sq_sqrt (by linarith)
-  have hq2 : q ^ 2 = NB + 1 := Real.sq_sqrt (by linarith)
-  have hr1 : 1 ≤ r := by rw [hr, Real.one_le_sqrt]; linarith
-  have hrN : r ≤ NB + 3 := by nlinarith
+  have hr2 : r ^ 2 = NB + 3 := Real.sq_sqrt hNB3
+  have hr1 : 1 ≤ r := by
+    rw [hr, Real.one_le_sqrt]
+    linarith only [hN]
+  have hrN : r ≤ NB + 3 := by nlinarith only [hr2, hr1]
   have hqr : q * r ≤ NB + 3 := by
-    rw [hq, hr, ← Real.sqrt_mul (by linarith)]
-    calc Real.sqrt ((NB + 1) * (NB + 3)) ≤ Real.sqrt ((NB + 3) ^ 2) :=
-          Real.sqrt_le_sqrt (by nlinarith)
-      _ = NB + 3 := Real.sqrt_sq (by linarith)
+    have hqr' : q ≤ r := Real.sqrt_le_sqrt (by linarith only [hN])
+    calc
+      q * r ≤ r * r := mul_le_mul_of_nonneg_right hqr' hr0
+      _ = NB + 3 := by simpa only [pow_two] using hr2
   have hb0 := tcpTagBudget_nonneg_KA7 hθ0 hΔ hΛ
   have hstep : Real.sqrt c * tcpTagBudget θ Δ Λ ≤ r * tcpTagBudget θ Δ Λ :=
     mul_le_mul_of_nonneg_right hcr hb0
@@ -154,30 +158,45 @@ theorem tcp05_budget_lt_KA7 {eg θ Δ Λ c : ℝ} (heg : 0 < eg) (hθ0 : 0 ≤ �
       5 * TB * ((NB + 1) * r) * θ + 200 * TB * (q * r) * (Δ * Λ) := by
     rw [tcpTagBudget]
     ring
-  have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg (by linarith) hΛ
+  have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg (by linarith only [hΔ]) hΛ
   have h1 : 5 * TB * ((NB + 1) * r) * θ ≤ 5 * (tcpGraphConst ^ 2 * θ) := by
-    have ha : (NB + 1) * r ≤ (NB + 3) ^ 2 := by nlinarith
+    have ha : (NB + 1) * r ≤ (NB + 3) ^ 2 := by
+      calc
+        (NB + 1) * r ≤ (NB + 1) * (NB + 3) :=
+          mul_le_mul_of_nonneg_left hrN hNB0
+        _ ≤ (NB + 3) * (NB + 3) :=
+          mul_le_mul_of_nonneg_right (by linarith only [hN]) hNB3
+        _ = (NB + 3) ^ 2 := (pow_two _).symm
     have hb : TB * (NB + 3) ^ 2 ≤ tcpGraphConst ^ 2 := by
       rw [hC, mul_pow]
-      have hsq : 0 ≤ (NB + 3) ^ 2 := sq_nonneg _
-      have hTT : TB ≤ TB ^ 2 := by nlinarith
-      nlinarith
-    have hc' : 5 * TB * ((NB + 1) * r) * θ ≤ 5 * (TB * (NB + 3) ^ 2) * θ := by
-      have := mul_le_mul_of_nonneg_left ha (by positivity : (0 : ℝ) ≤ 5 * TB)
-      nlinarith
-    nlinarith
+      have hTT : TB ≤ TB ^ 2 := by nlinarith only [hB]
+      calc
+        TB * (NB + 3) ^ 2 ≤ TB ^ 2 * (NB + 3) ^ 2 :=
+          mul_le_mul_of_nonneg_right hTT (sq_nonneg _)
+        _ = (NB + 3) ^ 2 * TB ^ 2 := mul_comm _ _
+    calc
+      5 * TB * ((NB + 1) * r) * θ ≤ 5 * TB * (NB + 3) ^ 2 * θ :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left ha (mul_nonneg (by norm_num) hTB0)) hθ0
+      _ = 5 * (TB * (NB + 3) ^ 2) * θ := by simp only [mul_assoc]
+      _ ≤ 5 * tcpGraphConst ^ 2 * θ :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hb (by norm_num)) hθ0
+      _ = 5 * (tcpGraphConst ^ 2 * θ) := by simp only [mul_assoc]
   have h2 : 200 * TB * (q * r) * (Δ * Λ) ≤ 200 * (tcpGraphConst * Δ * Λ) := by
-    have := mul_le_mul_of_nonneg_left hqr (by positivity : (0 : ℝ) ≤ 200 * TB)
-    have h' : 200 * TB * (q * r) * (Δ * Λ) ≤ 200 * TB * (NB + 3) * (Δ * Λ) :=
-      mul_le_mul_of_nonneg_right this hΔΛ0
-    rw [hC]
-    nlinarith
+    calc
+      200 * TB * (q * r) * (Δ * Λ) ≤ 200 * TB * (NB + 3) * (Δ * Λ) :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hqr (mul_nonneg (by norm_num) hTB0)) hΔΛ0
+      _ = 200 * (tcpGraphConst * Δ * Λ) := by rw [hC]; ring
   have hθC : tcpGraphConst ^ 2 * θ ≤ eg / 100 := by
-    have hC2 : 0 < 100 * tcpGraphConst ^ 2 := by positivity
+    have hC2 : 0 < 100 * tcpGraphConst ^ 2 :=
+      mul_pos (by norm_num) (sq_pos_of_pos (lt_of_lt_of_le zero_lt_one hC1))
     rw [le_div_iff₀ hC2] at hθ
-    nlinarith
-  have h3 : 200 * (tcpGraphConst * Δ * Λ) < eg / 5 := by nlinarith
-  linarith
+    nlinarith only [hθ]
+  have h3 : 200 * (tcpGraphConst * Δ * Λ) < eg / 5 := by
+    nlinarith only [hΔΛ]
+  linarith only [hstep, hexp, h1, h2, hθC, h3, heg]
 
 end Budget
 

@@ -258,21 +258,32 @@ theorem zsp04_row_ZSP35
               C.slimPiece_ZSP35 K₃.carrier).Nonempty},
           frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) ∧
       (P.slim.centres = ∅ → C.slimPiece_ZSP35 K₃.carrier = ∅) := by
-  obtain ⟨-, hC3B, -, -, hfront⟩ := C.zsp03_slim_saturated_ZSP35 hεr
-  obtain ⟨-, hI, -⟩ := C.toChain.zsp04_slab_image_ZSP35
+  have hsat := C.zsp03_slim_saturated_ZSP35 hεr
+  have hC3B := hsat.2.1
+  have hfront := hsat.2.2.2.2
+  have hI := C.toChain.zsp04_slab_image_ZSP35.2.1
   have hFfin := (C.zsp03_slim_face_points_ZSP35 hεr).2
   have hFB : C.slimFacePoints_ZSP35 ⊆ C.slimBs_ZSP35 := by
     intro w hw
     obtain ⟨k, p, ⟨-, hpU⟩, rfl⟩ := mem_iUnion.mp hw
     exact hpU
-  obtain ⟨K₃, hKs, hKF, hKreg⟩ := C.slimAtlas_ZSP35.exists_compact_oneManifold_choice_BCF
+  obtain ⟨K₃, hK⟩ := C.slimAtlas_ZSP35.exists_compact_oneManifold_choice_BCF
     (hI.union hFfin.isCompact)
     (union_subset C.slimSlabImage_subset_slimBs_ZSP35 hFB) hFfin
     (C.zsp03_slim_regular_ZSP35 hεr) (hfront.trans subset_union_right)
+  have hKs := hK.1
+  have hKF := hK.2.1
+  have hKreg := hK.2.2
   have hKc := K₃.isCompact_carrier_BCF
   have hKB := K₃.subset_base
-  obtain ⟨hSeq, hSc, hreg, himg, hcollar, hfaces, -⟩ := C.slimPiece_spec_ZSP35 hεr hKc hKB
+  have hspec := C.slimPiece_spec_ZSP35 hεr hKc hKB
     (subset_union_right.trans hKs) hKreg
+  have hSeq := hspec.1
+  have hSc := hspec.2.1
+  have hreg := hspec.2.2.1
+  have himg := hspec.2.2.2.1
+  have hcollar := hspec.2.2.2.2.1
+  have hfaces := hspec.2.2.2.2.2.1
   have hDc : IsCompact (K₃.carrier ∩ C.slimC3_ZSP35) := by
     rw [← himg]
     exact hSc.image C.continuous_slimMap_ZSP35
@@ -318,10 +329,11 @@ theorem zsp05_row_ZSP35
         Disjoint (interior C.zeroUnion_ZSP35) (interior (C.slimPiece_ZSP35 K₃.carrier)) ∧
         Disjoint (interior (C.slimPiece_ZSP35 K₃.carrier)) (interior M₂) ∧
         Disjoint (interior C.zeroUnion_ZSP35) (interior M₂)) := by
-  obtain ⟨K₃, hKs, hKF, -, hKreg, -, hSc, hreg, -⟩ := C.zsp04_row_ZSP35 hεr
-  obtain ⟨-, -, -, -, -, -, h05⟩ := C.slimPiece_spec_ZSP35 hεr K₃.isCompact_carrier_BCF
-    K₃.subset_base (subset_union_right.trans hKs) hKreg
-  exact ⟨K₃, hKs, hKF, hSc, hreg, h05⟩
+  obtain ⟨K₃, h04⟩ := C.zsp04_row_ZSP35 hεr
+  have hspec := C.slimPiece_spec_ZSP35 hεr K₃.isCompact_carrier_BCF
+    K₃.subset_base (subset_union_right.trans h04.1) h04.2.2.2.1
+  exact ⟨K₃, h04.1, h04.2.1, h04.2.2.2.2.2.1, h04.2.2.2.2.2.2.1,
+    hspec.2.2.2.2.2.2⟩
 
 end Gaf02ChainEJA
 
@@ -343,7 +355,8 @@ theorem zsp0405_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : 
         ((interior C.zeroUnion_ZSP35)ᶜ \ Subtype.val '' interior
           (Subtype.val ⁻¹' C.slimPiece_ZSP35 K₃.carrier : Set ↥(interior C.zeroUnion_ZSP35)ᶜ)) =
         univ := by
-  obtain ⟨K₃, hKs, -, hSc, -, hM₂, hcov, -⟩ := C.zsp05_row_ZSP35 hεr
-  exact ⟨K₃, subset_union_left.trans hKs, hSc, hM₂, hcov⟩
+  obtain ⟨K₃, h05⟩ := C.zsp05_row_ZSP35 hεr
+  exact ⟨K₃, subset_union_left.trans h05.1, h05.2.2.1,
+    h05.2.2.2.2.1, h05.2.2.2.2.2.1⟩
 
 end DifferentialGeometry.Geometry.Collapse

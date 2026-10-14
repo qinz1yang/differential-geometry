@@ -46,6 +46,39 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
 
+private theorem boundaryEdge_beta_cube_bound_BAUGC {x Δ : ℝ}
+    (hx : 0 < x) (hΔ : 1200 ≤ Δ) (hbound : x ≤ 1 / (2 * (1000000 * Δ))) :
+    x ^ 3 * (1000000 * Δ) < 1 := by
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1200) hΔ
+  have hx1 : x ≤ 1 := hbound.trans (by
+    rw [div_le_one (by positivity)]
+    linarith only [hΔ])
+  have hx3 : x ^ 3 ≤ x := by
+    simpa only [pow_one] using
+      (pow_le_pow_of_le_one hx.le hx1 (by norm_num : 1 ≤ 3))
+  have hprod : x * (2 * (1000000 * Δ)) ≤ 1 :=
+    (le_div_iff₀ (by positivity)).mp hbound
+  have hhalf : x * (1000000 * Δ) ≤ 1 / 2 := by
+    nlinarith only [hprod]
+  exact lt_of_le_of_lt
+    ((mul_le_mul_of_nonneg_right hx3 (by positivity)).trans hhalf) (by norm_num)
+
+private theorem boundaryEdge_sigma_bound_BAUGC {eg σc : ℝ}
+    (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hσc : σc ≤ (eg / 2 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8) : σc ≤ 1 := by
+  have hC : 1 ≤ egpGraphConst := one_le_egpGraphConst_KC5
+  have hCpos : 0 < egpGraphConst := lt_of_lt_of_le zero_lt_one hC
+  have hx : eg / 2 / (20 * egpGraphConst) ≤ 1 := by
+    rw [div_le_one (by positivity)]
+    linarith only [heg1, hC]
+  have hx0 : 0 ≤ eg / 2 / (20 * egpGraphConst) := by positivity
+  have hx2 : (eg / 2 / (20 * egpGraphConst)) ^ 2 ≤ 1 := pow_le_one₀ hx0 hx
+  have hx3 : (eg / 2 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 ≤ 1 := by
+    rw [div_le_one (by positivity)]
+    exact hx2.trans (by norm_num)
+  exact hσc.trans hx3
+
+
 /-- **The EDGE (`edgeB`) stage table of the actual slot v2 with its spec V3** (ProducerDP v3.1 with
 N76-7 `0 ≤ θ`, N76-8 `0 ≤ σc`, (R2) and `eg < Σ/1000` dropped as unused): the boundary
 `exists_edgeStagePlanes_PLN`, from the edge port theorem at `(Γ, 5Σ/4, eg/2)` and the edge
@@ -84,34 +117,18 @@ theorem exists_boundaryEdgeTable_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : �
   intro β₂ hβ₂ hβ₂1 Δ hΔ
   obtain ⟨Lc, η₀, hLc, hη₀, h⟩ :=
     port_edge_interior_table_transfer_BPE hΓ hsg hsgΓ heg heg1 β₂ hβ₂ hβ₂1 Δ hΔ
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1200) hΔ
   refine ⟨Lc, min η₀ (1 / (2 * (1000000 * Δ))), hLc, lt_min hη₀ (by positivity), ?_⟩
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
     hΛ hμ hτ hΛΔ he40 hT hΛz hbη hs hβ1η hLcL hσc0 hσc hμΔ hσs0 hσs hvs hζ0 hζθ hζΔ hεr hβ2
     hΔ0' hΔΛ hV hβ1 hb he hθ h16 hsep
   have hβ1' : β 1 ≤ 1 / (2 * (1000000 * Δ)) := hβ1η.trans (min_le_right _ _)
-  have hβ1le : β 1 ≤ 1 := hβ1'.trans (by rw [div_le_one (by positivity)]; nlinarith)
-  have hreq : β 1 ^ 3 * (1000000 * Δ) < 1 := by
-    have h3 : β 1 ^ 3 ≤ β 1 := by
-      have := pow_le_pow_of_le_one hβ1.le hβ1le (by norm_num : 1 ≤ 3)
-      simpa using this
-    have hk : 1 / (2 * (1000000 * Δ)) * (1000000 * Δ) = 1 / 2 := by field_simp
-    have h4 : β 1 * (1000000 * Δ) ≤ 1 / 2 :=
-      (mul_le_mul_of_nonneg_right hβ1' (by positivity : (0 : ℝ) ≤ 1000000 * Δ)).trans_eq hk
-    nlinarith [pow_pos hβ1 3]
-  have hΛΔ' : 1000000 * Δ * Λ < 1 / 100000 := by norm_num at hΛΔ ⊢; linarith
-  have hσc1 : σc ≤ 1 := by
-    have hC : 1 ≤ egpGraphConst := one_le_egpGraphConst_KC5
-    have hCpos : 0 < egpGraphConst := by linarith
-    have hx : eg / 2 / (20 * egpGraphConst) ≤ 1 := by
-      rw [div_le_one (by positivity)]
-      linarith
-    have hx0 : 0 ≤ eg / 2 / (20 * egpGraphConst) := by positivity
-    have hx2 : (eg / 2 / (20 * egpGraphConst)) ^ 2 ≤ 1 := pow_le_one₀ hx0 hx
-    have hx3 : (eg / 2 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 ≤ 1 := by
-      rw [div_le_one (by positivity)]
-      linarith
-    linarith
+  have hreq : β 1 ^ 3 * (1000000 * Δ) < 1 :=
+    boundaryEdge_beta_cube_bound_BAUGC hβ1 hΔ hβ1'
+  have hΛΔ' : 1000000 * Δ * Λ < 1 / 100000 := by
+    norm_num only at hΛΔ
+    exact hΛΔ
+  have hσc1 : σc ≤ 1 := boundaryEdge_sigma_bound_BAUGC heg heg1 hσc
   exact S.exists_boundaryEdgeSpec_of_port_BAUGC hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ hΛ (by linarith) hμ
     hτ hΔΛ hV hβ1 hb he hΛΔ' hreq hσc0 hσc1 hθ h16 hsep
     (h S hΛ hμ hτ hΛΔ he40 hT hΛz (hbη.trans (min_le_left _ _)) hs (hβ1η.trans (min_le_left _ _))

@@ -540,7 +540,8 @@ theorem slim_value_comparison_KA5
       ρ j / ρ i * vs + E₀ + γ := by
   let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
   have hxi : x ∈ ball i (200 * ρ i) := by
-    rw [mem_ball]; have := mem_ball.mp hx; have := hρ i; linarith
+    rw [mem_ball]
+    linarith only [mem_ball.mp hx, hρ i]
   have hvj := slim_value_KA5 P hj hxL
   have hvi : ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P' i x‖ < γ := by
     have h := (circleAdapted_physical_KA2 P' hγ hi).1 x hxi
@@ -565,8 +566,9 @@ theorem slim_value_comparison_KA5
   rw [hdec]
   have h3 : ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P' i x)‖ < γ := by
     refine lt_of_le_of_lt ?_ hvi
-    have := A.le_opNorm (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P' i x)
-    nlinarith [norm_nonneg (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P' i x)]
+    exact (A.le_opNorm _).trans (by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hAn
+        (norm_nonneg (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P' i x)))
   have h1 : ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ ≤ ρ j / ρ i * vs := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0, PiLp.norm_single, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_left hvj.le hs0.le
@@ -579,7 +581,7 @@ theorem slim_value_comparison_KA5
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i)‖) +
         ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw_KA3 P' i x)‖ := by
         gcongr; exact norm_add_le _ _
-    _ < ρ j / ρ i * vs + E₀ + γ := by linarith
+    _ < ρ j / ρ i * vs + E₀ + γ := by linarith only [h1, hTR, h3]
 
 /-- **TCP03 (slim blocks)** (`lem:fibration-first-constant-comparison`, B:5370) on the
 value-tolerance family `LocalChartPacketsRV … vs`: for an early `0 < θ < 1` (and `ν`,
@@ -625,7 +627,7 @@ theorem tcp03_slim_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
   have hE₀ : (0 : ℝ) < θ ^ 2 / 2000 := by positivity
   obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := tcp02_pair_KA3 hE₀ hν hν1 (j := 1) le_rfl one_le_two
   refine ⟨σ₁, hσ₁, hσ₁1, θ ^ 2 / 1000, by positivity, fun Δ hΔ => ?_⟩
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨η, hη, hk1⟩ := h1 (10 + 2 * (91 / 100 * (10 ^ 6 * Δ))) (by positivity)
   refine ⟨min η (min (θ ^ 2 / 2000) (1 / (100 * (10 ^ 6 * Δ)))),
     lt_min hη (lt_min hE₀ (by positivity)), ?_⟩
@@ -633,17 +635,17 @@ theorem tcp03_slim_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
     hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hγ hb hσs hσsθ hvs hσL i hi j hj hmeet
   let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
   have hγ0 := circle_quality_nonneg_KA4 P' hi
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ.le, hθ1.le]
   have hbη : β 1 ≤ η := hb.trans (min_le_left _ _)
   have hbθ : β 1 ≤ θ ^ 2 / 2000 := hb.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hbΔ : β 1 ≤ 1 / (100 * (10 ^ 6 * Δ)) :=
     hb.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hσs12 : σs ≤ 1 / 12 := hσsθ.trans (by nlinarith)
-  have hsec₁ := tcp02_sectional_KA3 P' hσ₁ (by linarith) hσL i
+  have hσs12 : σs ≤ 1 / 12 := hσsθ.trans (by linarith only [hθ2, hθ1])
+  have hsec₁ := tcp02_sectional_KA3 P' hσ₁ (by linarith only [hσ₁1]) hσL i
   have hno := circle_no_three_KA3 P'.circle hi hν3 hβ3
-  obtain ⟨-, -, hslim, -, -, -⟩ := fc07_input_packet P' hΛ (by linarith) hμ hτ hLΛ hLmax he hT i
+  obtain ⟨-, -, hslim, -, -, -⟩ := fc07_input_packet P' hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT i
   obtain ⟨-, hratio, hdist, hsub1, -, -⟩ := hslim j hj hmeet
-  obtain ⟨-, -, hS1, -, -⟩ := tcp01_row P' hΛ (by linarith) hμ hτ hLΛ hLmax he hT hγ0 hi
+  obtain ⟨-, -, hS1, -, -⟩ := tcp01_row P' hΛ (by linarith only [hΔ]) hμ hτ hLΛ hLmax he hT hγ0 hi
   obtain ⟨hs, -⟩ := hS1 j hj hmeet
   let Ai := P'.circleAdapted i hi
   let Sj := P'.slim.centre j hj
@@ -666,28 +668,29 @@ theorem tcp03_slim_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
   refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
   · have hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) := hsub1 hx
     have hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j) := by
-      rw [mem_ball]; have := mem_ball.mp hxj; have := hρ j; nlinarith
+      rw [mem_ball]
+      nlinarith only [mem_ball.mp hxj, hρ j, hΔ]
     have hv := slim_value_comparison_KA5 P hγ0 hi hj hx hxL A hA
-      (hTR x (by have := mem_ball.mp hx; have := hρ i; linarith))
+      (hTR x (by linarith only [mem_ball.mp hx, hρ i]))
     have hs2 : ρ j / ρ i < 101 / 100 := hs.2
     have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
     have hvs0 : 0 ≤ vs := by
       have := slim_value_KA5 P hj (mem_ball_self (by have := hρ j; positivity))
       exact (abs_nonneg _).trans this.le
-    have : ρ j / ρ i * vs ≤ 101 / 100 * (θ / 100) := by
-      nlinarith
-    linarith
+    have hscaled : ρ j / ρ i * vs ≤ 101 / 100 * (θ / 100) :=
+      mul_le_mul hs2.le hvs hvs0 (by norm_num)
+    linarith only [hv, hscaled, hγ, hθ2, hθ]
   · have hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) := hsub1 hx
     have hd := slim_derivative_comparison_KA5 P' hi hj hs hx hxj hΔ hσs hσs12 hbΔ A hA hTR w
     set ε' := γ + σs + θ ^ 2 / 2000 + β 1 with hε'
     have hbpos : 0 < β 1 :=
       @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ Sj.split
     have hε0 : 0 ≤ ε' := by positivity
-    have hbud := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0 (by linarith)
+    have hbud := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0
+      (by linarith only [hγ, hσsθ, hbθ, hε', sq_nonneg θ])
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
-      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith
-      have := Real.sqrt_le_sqrt this
-      linarith
+      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith only [hε0]
+      exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt this) (by norm_num)
     exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hbud) (Real.sqrt_nonneg _))
 
 end DifferentialGeometry.Geometry.Collapse

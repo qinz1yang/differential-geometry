@@ -131,6 +131,10 @@ theorem register_yields_bases_R74 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   obtain ⟨M, hne, hS⟩ := ht m hm
   refine ⟨M, hne, fun x₀ => ?_⟩
   obtain ⟨S, hS0⟩ := hS x₀
-  exact ⟨S, hS0, S.bases74, rfl, S.bases74.stageMap_ident_R74, S.bases74.final_mapsTo_R74⟩
+  refine ⟨S, hS0, S.bases74, rfl, ?_, ?_⟩
+  · intro j p
+    exact S.bases74.stageMap_ident_R74 j p
+  · intro j
+    exact S.bases74.final_mapsTo_R74 j
 
 end DifferentialGeometry.Geometry.Collapse

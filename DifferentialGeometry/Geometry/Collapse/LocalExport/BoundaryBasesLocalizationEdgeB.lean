@@ -91,7 +91,7 @@ theorem edge_final_loc_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
       BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) →L[ℝ] ℝ)‖ ≤ 1 :=
     norm_blockMarkerCLM_le _
   obtain ⟨hζ97, ha⟩ := loc_of_piece_BBP hR hΔ1 (S.norm_edgeKappa_le_BBP j) hv1 herr hzv hzk hy
-  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ := by linarith
+  have hη8 : |S.edgeEta_BIF j.1 q| < 8 * Δ := by linarith only [ha, hΔ]
   have hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1 := by
     let _ := inducedMetricSpace S.completion.metric
     let _ := S.completion.complete
@@ -99,7 +99,7 @@ theorem edge_final_loc_BBP (j : S.EdgeIdx_BAUGD) {p : W.Carrier}
       rw [← S.edgeCutoffW_val_BAUGP2]; exact hζ'
     obtain ⟨-, hball, -, -⟩ := S.family.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hpos.ne'
     have hh := (inv_mul_lt_iff₀ hR).mp hball
-    linarith
+    linarith only [hh]
   exact ⟨q, rfl, hd, ha, C.edge_height_loc_BBP j hd hη8 hζ97 hT⟩
 
 include C in
@@ -112,7 +112,7 @@ theorem edge_orig_piece_BBP (j : S.EdgeIdx_BAUGD) {q : W.pieceInterior ⊤}
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
   have hone : S.edgeCutoffW_BAUGP2 j q.val = 1 :=
     S.markerCutoffW_eq_one_of_core7_BAUGD hΔ (Sum.inr (Sum.inr j))
-      ⟨hq, by nlinarith, hh⟩
+      ⟨hq, by nlinarith only [hη, hΔ], hh⟩
   have hζ : 0 < S.markerCutoffW_BAUGD (Sum.inr (Sum.inr j)) q.val := by
     change 0 < S.edgeCutoffW_BAUGP2 j q.val
     rw [hone]; exact one_pos
@@ -152,7 +152,7 @@ theorem edge_orig_height_BBP {q : W.pieceInterior ⊤}
   obtain ⟨-, hsd, hspos⟩ := C.scale_pos_BAUGD q.val
   have hsρ : (1 - c 0) * S.rho q.val < C.toChain.scale q.val := by
     have := (abs_lt.mp hsd).1
-    linarith
+    linarith only [this]
   have hAF := C.stage_error_lt_BAUGD 2 q.val
   have hAerr : |C.toChain.height q.val - S.heightCoord_BIF (S.boundaryOriginalMap q.val)| <
       c 2 * S.rho q.val := by
@@ -171,8 +171,9 @@ theorem edge_orig_height_BBP {q : W.pieceInterior ⊤}
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hc0 hρq.le) hΔ.le
   have h3 : 4 * Δ * ((1 - c 0) * S.rho q.val) < 4 * Δ * C.toChain.scale q.val :=
     mul_lt_mul_of_pos_left hsρ (by positivity)
-  have h4 : S.rho q.val ≤ Δ * S.rho q.val := by nlinarith
-  have hlt : C.toChain.height q.val < 4 * Δ * C.toChain.scale q.val := by nlinarith
+  have h4 : S.rho q.val ≤ Δ * S.rho q.val := by nlinarith only [hΔ1, hρq]
+  have hlt : C.toChain.height q.val < 4 * Δ * C.toChain.scale q.val := by
+    nlinarith only [hA, hAP, hF, h1, h2, h3, h4, hΔ, hρq]
   change C.toChain.height q.val / C.toChain.scale q.val < 4 * Δ
   rwa [div_lt_iff₀ hspos]
 

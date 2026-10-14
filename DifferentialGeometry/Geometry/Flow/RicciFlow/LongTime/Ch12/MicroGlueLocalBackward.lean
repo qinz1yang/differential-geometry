@@ -265,10 +265,10 @@ theorem exists_local_backward_limit_local_O3
   have hqk1 (m : ℕ) : 1 ≤ qk m := hqk m
   have hQ₂ (m : ℕ) : 1 ≤ Q₂ m := by
     rw [hQ₂eq]
-    nlinarith [hqk1 m, hQ (f (k m))]
+    nlinarith only [hqk1 m, hQ (f (k m))]
   have hQQ₂ (m : ℕ) : Q (f (k m)) ≤ Q₂ m := by
     rw [hQ₂eq]
-    nlinarith [hqk1 m, hQpos (f (k m))]
+    nlinarith only [hqk1 m, hQpos (f (k m))]
   have hqQ₂ (m : ℕ) : q (f (k m)) ≤ Q₂ m := (hqQ _).trans (hQQ₂ m)
   have hfk : StrictMono (fun m => f (k m)) := hf.comp hk
   have hqklim : Tendsto qk atTop atTop := by
@@ -276,19 +276,19 @@ theorem exists_local_backward_limit_local_O3
       hratio.eventually (eventually_gt_nhds (by norm_num))
     apply tendsto_atTop_mono' atTop _ ((hQWlim.atTop_div_const (by norm_num : (0 : ℝ) < 2)))
     filter_upwards [hhalf] with m hm
-    have hR := (by linarith [hQW m] : (0 : ℝ) < metricScalarAt Pl.metric (xW m : Pl.M))
+    have hR := (by linarith only [hQW m] : (0 : ℝ) < metricScalarAt Pl.metric (xW m : Pl.M))
     have := (lt_div_iff₀ hR).mp hm
-    linarith
+    linarith only [this]
   have hQ₂lim : Tendsto Q₂ atTop atTop :=
     tendsto_atTop_mono (fun m =>
-      (le_mul_of_one_le_right (by linarith [hqk1 m]) (hQ (f (k m)))).trans_eq
+      (le_mul_of_one_le_right (zero_le_one.trans (hqk1 m)) (hQ (f (k m)))).trans_eq
       (hQ₂eq m).symm) hqklim
   have hqy : ∀ᶠ m in atTop, q (f (k m)) < (A (f (k m))).flow.scalar (time (f (k m))) (y m).val := by
     filter_upwards [hqklim.eventually_gt_atTop 1] with m hm
     rw [← hLscalar]
     change q (f (k m)) < Q₂ m
     rw [hQ₂eq]
-    nlinarith [hqQ (f (k m)), hQpos (f (k m))]
+    nlinarith only [hm, hqQ (f (k m)), hQpos (f (k m))]
   obtain ⟨m₀, hm₀⟩ := hqy.exists
   obtain ⟨W₀, _⟩ := hW _ _ hm₀
   have hC2 : 1 ≤ C2 := W₀.one_le_comparison_constant
@@ -313,7 +313,7 @@ theorem exists_local_backward_limit_local_O3
       by_contra hneg
       push Not at hneg
       have := mul_neg_of_neg_of_pos hneg hsq
-      linarith
+      linarith only [this, hid, hm]
     have hsq₂ : Real.sqrt (Q (f (k m))) ≤ Real.sqrt (Q₂ m) := Real.sqrt_le_sqrt (hQQ₂ m)
     calc σ (f (k m)) * Real.sqrt (Q (f (k m))) + -D = σ' m * Real.sqrt (Q (f (k m))) := by
           rw [hid]; ring
@@ -508,7 +508,7 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
       (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)))) := by
     intro n
     obtain ⟨h1, h2, _, h4⟩ := hN' n
-    have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) := by linarith
+    have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) := by linarith only [h1]
     have hsR := Real.sqrt_pos.mpr hRn
     have hdn : 0 < dist (xW' n : UniformSpace.Completion W) qW := by
       rcases (dist_nonneg (x := (xW' n : UniformSpace.Completion W)) (y := qW)).lt_or_eq
@@ -519,7 +519,7 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
           dist (xW' n : UniformSpace.Completion W) qW ^ 2 at h2
         rw [← heq] at h2
         simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero] at h2
-        linarith
+        linarith only [hc, h2]
     have hcd : Real.sqrt c ≤ Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M)) *
         dist (xW' n : UniformSpace.Completion W) qW := by
       rw [← Real.sqrt_sq hdn.le, ← Real.sqrt_mul hRn.le]
@@ -528,7 +528,7 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
         dist (xW' n : UniformSpace.Completion W) qW / 2 := by
       rw [div_le_iff₀ hsR]
       have hR8 : R₀ ≤ Real.sqrt c / 8 := min_le_right _ _
-      nlinarith
+      nlinarith only [hR8, hcd]
     have hball : riemannianClosedBallOf (Pl.metric.restrictOpen W) (xW' n)
         (4 * R₀ / Real.sqrt (metricScalarAt Pl.metric (xW' n : Pl.M))) =
           Metric.closedBall (xW' n)
@@ -538,7 +538,8 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
       rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) (by linarith) (by linarith)
+    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n)
+      (by linarith only [hrad, hdn]) (by linarith only [hrad, h4', hdn])
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
   -- re-index the first convergence so that the second centres stay near the first ones
@@ -597,10 +598,11 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
       A₂ n ≤ 2 * metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by
     filter_upwards [hratio.eventually (Ioo_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1)
       (by norm_num : (1 : ℝ) < 2))] with n hn
-    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) := by linarith [(hN' (j n)).1]
+    have hRpos : 0 < metricScalarAt Pl.metric (xW' (j n) : Pl.M) :=
+      by linarith only [(hN' (j n)).1]
     have hl := (lt_div_iff₀ hRpos).mp hn.1
     have hu := (div_lt_iff₀ hRpos).mp hn.2
-    exact ⟨by linarith, hu.le⟩
+    exact ⟨by linarith only [hl], hu.le⟩
   have hAtop : Tendsto A₂ atTop atTop :=
     tendsto_atTop_mono' atTop (hcmp.mono fun _ h => h.1)
       (hRj.atTop_div_const (by norm_num : (0 : ℝ) < 2))
@@ -656,15 +658,15 @@ theorem final_slab_punctured_cone_end_exclusion_local_O3
     · have hlow : c / 2 ≤ (Real.sqrt (A₂ n) * d) ^ 2 := by
         rw [hsq]
         have := mul_le_mul_of_nonneg_right hn.1 (sq_nonneg d)
-        nlinarith
+        nlinarith only [this, h2]
       calc Real.sqrt (c / 2) ≤ Real.sqrt ((Real.sqrt (A₂ n) * d) ^ 2) := Real.sqrt_le_sqrt hlow
         _ = Real.sqrt (A₂ n) * d := Real.sqrt_sq hz
     · have hup : (Real.sqrt (A₂ n) * d) ^ 2 ≤ max 1 (2 * B) := by
         rw [hsq]
         have := mul_le_mul_of_nonneg_right hn.2 (sq_nonneg d)
-        exact (by nlinarith : A₂ n * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
+        exact (by nlinarith only [this, h3] : A₂ n * d ^ 2 ≤ 2 * B).trans (le_max_right _ _)
       have := Real.le_sqrt_of_sq_le hup
-      linarith
+      linarith only [this]
   · filter_upwards [hcap] with n hn
     rw [← hballH n, ← hballP]
     exact hn.2

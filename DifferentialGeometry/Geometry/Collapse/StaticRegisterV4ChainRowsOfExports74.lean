@@ -53,9 +53,8 @@ theorem closed_rows_of_geometric_exports_at74_of_assembler {K : ℕ}
   obtain ⟨Rw, L⟩ := hJ1 G.stages.A G.stages.cut
     (G.stages.geometry G.slim G.edge G.final G.faces G.rims)
   have hz : ZeroLink_LND74 M.ψ.toEquiv Rw.zero S.zeroDom74 S.zeroInner74 S.zeroOuter74
-      S.zeroUV74 := by
-    rw [L.zeroSlim.zero_eq]
-    exact G.zero.link
+      S.zeroUV74 :=
+    L.zeroSlim.zero_eq.symm ▸ G.zero.link
   have hslim := slimLink_of_stage_LND74 L.zeroSlim G.stages.slim_ident G.stages.cut_D₃
     G.stages.comp G.stages.comp_eq
   have hedge := edgeLink_of_stage_LND74 L.edge G.stages.edge_ident G.stages.edge_height
@@ -76,10 +75,11 @@ theorem closed_rows_of_geometric_exports_at74_of_assembler {K : ℕ}
       have hD3 : G.stages.cut.M₃ = M.ψ '' G.choice.M₃ :=
         L.regions.regionM3_eq.symm.trans hreg.2.2
       have hcr : G.stages.cut.circleRegion =
-          M.ψ '' (S.chain.toGaf02ChainE.cutQ_R74 0 ⁻¹' G.choice.C₁) := by
-        rw [← G.stages.cut_C₁]
-        exact stageSet_LND74 G.stages.circle_ident G.stages.cut.C₁
-      rw [← hD3, G.final.facts.saturation, hcr]
+          M.ψ '' (S.chain.toGaf02ChainE.cutQ_R74 0 ⁻¹' G.choice.C₁) :=
+        (stageSet_LND74 G.stages.circle_ident G.stages.cut.C₁).trans
+          (congrArg (fun C => M.ψ '' (S.chain.toGaf02ChainE.cutQ_R74 0 ⁻¹' C))
+            G.stages.cut_C₁)
+      exact hD3.symm.trans (G.final.facts.saturation.trans hcr)
     exact M.ψ.toEquiv.injective.image_injective h1
   exact ⟨Rw, ⟨hz, hslim, hedge,
     circleLink_of_stage_LND74 L.circle G.stages.circle_ident G.stages.cut_circleOpen

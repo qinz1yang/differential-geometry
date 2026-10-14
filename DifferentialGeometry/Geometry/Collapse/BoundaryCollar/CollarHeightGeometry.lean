@@ -226,7 +226,7 @@ theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K �
       (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p
         ((0, 0), EuclideanSpace.single 0 1)) < 101 / 100 := by
   set ζ : W.Carrier → ℝ := fun y => (invFunOn e.toFun cuspDomain y).2.val 0 with hζ
-  have hδ1 : δ < 1 := by linarith
+  have hδ1 : δ < 1 := by linarith only [hδ]
   have hηd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) η (e.toFun p) := (hη _).mdifferentiableAt (by simp)
   have hζd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) ζ (e.toFun p) :=
     (e.contMDiffOn_height_invFunOn.contMDiffAt
@@ -238,7 +238,7 @@ theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K �
     rw [mvfderiv_fun_sub hηd hζd, sub_apply]
     ring
   have hs : (0.9994 : ℝ) ≤ Real.sqrt (1 - δ) :=
-    Real.le_sqrt_of_sq_le (by nlinarith)
+    Real.le_sqrt_of_sq_le (by nlinarith only [hδ])
   have hs0 : 0 < Real.sqrt (1 - δ) := lt_of_lt_of_le (by norm_num) hs
   have hsinv : (Real.sqrt (1 - δ))⁻¹ ≤ 1 / 0.9994 := by
     rw [inv_eq_one_div]
@@ -253,7 +253,7 @@ theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K �
   have h3 : 99 / 100 < (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p dz) ∧
       (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p dz) < 101 / 100 := by
     have key : ∀ d : ℝ, |d - 1| ≤ ε → 99 / 100 < d ∧ d < 101 / 100 := fun d hd => by
-      constructor <;> linarith [abs_le.mp hd]
+      constructor <;> linarith only [hε, (abs_le.mp hd).1, (abs_le.mp hd).2]
     exact key _ hvert
   refine ⟨fun u => ?_, ?_, h3⟩
   · have h1 := e.abs_mvfderiv_sub_height_le hδ1 hη hε0 hp hC1 u
@@ -264,11 +264,20 @@ theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K �
     calc _ ≤ |mvfderiv W.model (fun y => η y - ζ y) (e.toFun p) u| +
           |mvfderiv W.model ζ (e.toFun p) u| := abs_add_le _ _
       _ ≤ (ε * (Real.sqrt (1 - δ))⁻¹ + (Real.sqrt (1 - δ))⁻¹) *
-          Real.sqrt (g.inner (e.toFun p) u u) := by nlinarith
+          Real.sqrt (g.inner (e.toFun p) u u) := by
+          calc
+            _ ≤ ε * (Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) +
+                (Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) :=
+              add_le_add h1 h2
+            _ = _ := (add_mul _ _ _).symm
       _ ≤ (1 + 1 / 200) * Real.sqrt (g.inner (e.toFun p) u u) := by
           refine mul_le_mul_of_nonneg_right ?_ hg
           have hi0 : 0 ≤ (Real.sqrt (1 - δ))⁻¹ := inv_nonneg.mpr hs0.le
-          nlinarith
+          calc
+            _ = (ε + 1) * (Real.sqrt (1 - δ))⁻¹ := (add_one_mul _ _).symm
+            _ ≤ (1 / 1000 + 1) * (1 / 0.9994) :=
+              mul_le_mul (add_le_add hε (le_refl (1 : ℝ))) hsinv hi0 (by norm_num)
+            _ ≤ _ := by norm_num
   · set u₀ := mfderiv halfCollarModel W.model e.toFun p dz with hu₀
     have hζu : mvfderiv W.model ζ (e.toFun p) u₀ = 1 := by
       have h := e.mfderiv_height_invFunOn_mfderiv hp dz
@@ -280,16 +289,16 @@ theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K �
     have hηu : mvfderiv W.model η (e.toFun p) u₀ ≥ 1 - ε := by
       rw [hsplit, hζu, ← hsub]
       have key : ∀ d : ℝ, |d - 1| ≤ ε → d - 1 + 1 ≥ 1 - ε := fun d hd => by
-        linarith [abs_le.mp hd]
+        linarith only [(abs_le.mp hd).1]
       exact key _ hvert
     have hgu : g.inner (e.toFun p) u₀ u₀ ≤ 1 + δ := by
       have h := e.pullback_inner_vertical_le hp dz rfl
       rwa [hdz2, one_pow, mul_one] at h
     have hsq : Real.sqrt (g.inner (e.toFun p) u₀ u₀) ≤ 1.0005 := by
       rw [Real.sqrt_le_left (by norm_num)]
-      nlinarith
-    refine ⟨u₀, by linarith, ?_⟩
-    nlinarith
+      nlinarith only [hgu, hδ]
+    refine ⟨u₀, by linarith only [hηu, hε], ?_⟩
+    linarith only [hsq, hηu, hε]
 
 
 /-- The differential of a `C²` function is a differentiable section of the cotangent bundle. -/
@@ -422,14 +431,17 @@ theorem CuspEmbedding.bcp01b_hessian_le_of_contract (e : CuspEmbedding W g K δ 
     (u w : TangentSpace W.model (e.toFun p)) :
     |(CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) η (e.toFun p) u w| ≤
       3 / 2 * Real.sqrt (g.inner (e.toFun p) u u) * Real.sqrt (g.inner (e.toFun p) w w) := by
-  refine (e.bcp01b_hessian_of_contract hK (by linarith) hη hε0 hc0 hp hz hC2 hζ u w).trans ?_
+  refine (e.bcp01b_hessian_of_contract hK (by linarith only [hδ]) hη hε0 hc0 hp hz hC2 hζ u w).trans ?_
   have hu := Real.sqrt_nonneg (g.inner (e.toFun p) u u)
   have hw := Real.sqrt_nonneg (g.inner (e.toFun p) w w)
   refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ hu) hw
   have h1 : (1 - δ)⁻¹ ≤ 1000 / 999 := by
-    rw [inv_eq_one_div, div_le_div_iff₀ (by linarith) (by norm_num)]
-    linarith
-  have h2 : 0 ≤ (1 - δ)⁻¹ := inv_nonneg.mpr (by linarith)
-  nlinarith
+    rw [inv_eq_one_div, div_le_div_iff₀ (by linarith only [hδ]) (by norm_num)]
+    linarith only [hδ]
+  have h2 : 0 ≤ (1 - δ)⁻¹ := inv_nonneg.mpr (by linarith only [hδ])
+  calc
+    _ ≤ (1 / 1000 + 1) * (1000 / 999) :=
+      mul_le_mul (add_le_add hε hc) h1 h2 (by norm_num)
+    _ ≤ _ := by norm_num
 
 end DifferentialGeometry.Geometry.Collapse

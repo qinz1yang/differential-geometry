@@ -2774,7 +2774,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
   · obtain ⟨x₀⟩ := hMne
     have hs0 : (0 : ℝ) ≤ s := hs.1
     have hs1 : s ≤ 1 := hs.2
-    have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+    have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
     have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
     have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
     have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -2782,10 +2782,11 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
         ((1 - s) * δ' + s * δ) :=
       convexPerturbation_gFibreOpBound (I := I) (M := M) g₀ T T' hδ hδ' hs0 hs1
     have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
-      have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
-      have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-      have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-      linarith [e1, e2, e3]
+      calc (1 - s) * δ' + s * δ
+          ≤ (1 - s) * δ₀ + s * δ₀ :=
+            add_le_add (mul_le_mul_of_nonneg_left hδ'_le h1ms)
+              (mul_le_mul_of_nonneg_left hδ_le hs0)
+        _ = δ₀ := by ring
     have htie : ∀ (y : M) (v w : TangentSpace I y),
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
           g₀.inner y v w +
@@ -2824,9 +2825,6 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
             + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
         rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
           iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
-      have hy_nn : 0 ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-          + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
-        add_nonneg (mul_nonneg h1ms (norm_nonneg _)) (mul_nonneg hs0 (norm_nonneg _))
       have hnorm_le : ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ≤
           (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
             + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
@@ -2839,13 +2837,25 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
                 + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
               rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
                 abs_of_nonneg h1ms, abs_of_nonneg hs0]
-      nlinarith only [mul_le_mul hnorm_le hnorm_le (norm_nonneg
-          (iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s))) hy_nn,
-        mul_nonneg (mul_nonneg hs0 h1ms)
-          (sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ -
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)),
-        mul_nonneg h1ms (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖),
-        mul_nonneg hs0 (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)]
+      calc ‖iteratedCovGrad (I := I) g₀ 0 2 j
+            (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2
+          ≤ ((1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ +
+              s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖) ^ 2 :=
+            pow_le_pow_left₀ (norm_nonneg _) hnorm_le 2
+        _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 +
+              s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 -
+              s * (1 - s) * (‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ -
+                ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖) ^ 2 := by ring
+        _ ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 +
+              s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 :=
+            sub_le_self _ (mul_nonneg (mul_nonneg hs0 h1ms) (sq_nonneg _))
+        _ ≤ 1 * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 +
+              1 * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 :=
+            add_le_add (mul_le_mul_of_nonneg_right (sub_le_self 1 hs0) (sq_nonneg _))
+              (mul_le_mul_of_nonneg_right hs1 (sq_nonneg _))
+        _ = ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+              ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2 := by
+            rw [one_mul, one_mul, add_comm]
     have hδP0 : 0 ≤ (1 - s) * δ' + s * δ := by
       obtain ⟨v, hv⟩ : ∃ v : TangentSpace I x₀, v ≠ 0 := by
         have : Nontrivial (TangentSpace I x₀) := by
@@ -2866,7 +2876,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
         have h1 : ((1 - s) * δ' + s * δ) * Real.sqrt (g₀.inner x₀ v v) < 0 :=
           mul_neg_of_neg_of_pos hδc' hsqrt_pos
         exact mul_neg_of_neg_of_pos h1 hsqrt_pos
-      linarith [le_trans habs_nn hbound]
+      exact (not_lt_of_ge (le_trans habs_nn hbound)) hrhs_neg
     rw [deTurckVectorFieldCovariantDerivativeEndomorphismInsert_iteratedCovGrad_norm_eq_bilin (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg i]
     have hbase := ha (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -2880,11 +2890,14 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
     have hrem_le : C_a i ≤ C_a i * (1 + ∑ j ∈ Finset.range (i + 3),
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
-      nlinarith only [hC_a_nn i, hsum_nn,
-        Finset.sum_nonneg (fun j (_ : j ∈ Finset.range (i + 3)) =>
-          add_nonneg (sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖))
-            (sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)))]
-    linarith [hbase, htop_le, hrem_le]
+      calc C_a i = C_a i * 1 := (mul_one _).symm
+        _ ≤ C_a i * (1 + ∑ j ∈ Finset.range (i + 3),
+              (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
+                ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) :=
+            mul_le_mul_of_nonneg_left
+              (le_add_of_nonneg_right (Finset.sum_nonneg (fun j _ =>
+                add_nonneg (sq_nonneg _) (sq_nonneg _)))) (hC_a_nn i)
+    exact hbase.trans (add_le_add htop_le hrem_le)
   · have hem : IsEmpty M := not_nonempty_iff.mp hMne
     have hz : ‖iteratedCovGrad (I := I) g₀ 1 1 i
         (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀
@@ -2899,7 +2912,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_iteratedCov
             ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) :=
       add_nonneg (mul_nonneg hKtop_a_nn (add_nonneg (sq_nonneg _) (sq_nonneg _)))
         (mul_nonneg (hC_a_nn i) hsum_nn)
-    nlinarith only [hrhs]
+    simpa only [zero_pow (by decide : (2 : ℕ) ≠ 0)] using hrhs
 
 theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_covariantJetNormSq_top_order_bound
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)

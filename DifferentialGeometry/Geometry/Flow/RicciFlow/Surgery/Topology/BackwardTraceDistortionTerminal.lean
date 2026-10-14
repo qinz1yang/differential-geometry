@@ -88,14 +88,15 @@ private theorem normSq_stageMetric_le_of_backwardPointTrace_of_final
     have := hphi.pos 1
     positivity
   have hscal := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds hut A hslabs
-    hcurrent hfinal (by linarith) hqcan hscalar htime v huv hvt
+    hcurrent hfinal (by linarith only [hM]) hqcan hscalar htime v huv hvt
   have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched hphi hpinch v
     (fun h => hlast (le_antisymm (Fin.le_last _) (h ▸ H.toHistory.activeStage_mono hvt)))
     (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvt))
   have hmax : max (metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
       (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
-        (H.toHistory.activeStage_mono hvt))) 1 ≤ 2 * M := max_le hscal (by linarith)
+        (H.toHistory.activeStage_mono hvt))) 1 ≤ 2 * M :=
+    max_le hscal (by linarith only [hM])
   have h1 := hs.trans (mul_le_mul_of_nonneg_left hmax hC)
   have hN := normSq0S_nonneg (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
     (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
@@ -216,8 +217,9 @@ private theorem exists_cap_capture_of_ball_point_without_trace_of_comparison
     exact (H.toHistory.time_strictMono.monotone hlj).trans (H.toHistory.activeStage_time_le t)
   have htime' : Ctime * M * ((t : ℝ) - u') ≤ 1 / 2 := by
     have hu : (u : ℝ) ≤ u' := hu'u
-    have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg (by linarith)
-    nlinarith
+    have hC : 0 ≤ (Ctime : ℝ) * M :=
+      mul_nonneg Ctime.coe_nonneg (by linarith only [hM])
+    exact (mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ)) hC).trans htime
   have hRm : ∀ q ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y r,
       ∀ Aq : BackwardPointTrace H.toHistory j.succ (H.toHistory.activeStage t) hlj q,
       ∀ (v : Icc (0 : ℝ) H.toHistory.horizon) (huv : u' ≤ v) (hvt : v ≤ t),
@@ -240,7 +242,7 @@ private theorem exists_cap_capture_of_ball_point_without_trace_of_comparison
   have hsM : ((records j).static b).neck.scale ≤ 4 * M := by
     have hb := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds hu't
       (As.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't)) hslabs hcur
-      hfinal (by linarith) hqcan (hspace zs hzs) htime' u' le_rfl hu't
+      hfinal (by linarith only [hM]) hqcan (hspace zs hzs) htime' u' le_rfl hu't
     have heq := BackwardPointTrace.apply_point_eq_of_stage_eq As
       (fun m q => metricScalarAt (H.toHistory.stageMetric m (H.toHistory.time j.succ)) q)
       hau' ((le_of_eq hau'.symm).trans (H.toHistory.activeStage_mono (le_refl u')))
@@ -250,16 +252,20 @@ private theorem exists_cap_capture_of_ball_point_without_trace_of_comparison
       rw [((records j).static b).scalar_eq, ← hzc, H.toHistory.event_output j,
         ← H.toHistory.stageMetric_initial]
       exact heq.symm.le.trans hb
-    linarith [hscale j b zc]
+    linarith only [h2, hscale j b zc]
   have hage : ((records j).static b).neck.scale * ((t : ℝ) - H.time j.succ) ≤
       4 * M * ((t : ℝ) - u) := by
     have hu : (u : ℝ) ≤ H.time j.succ := hu'u
     have hT : H.time j.succ ≤ (t : ℝ) := hu't
-    nlinarith [mul_le_mul_of_nonneg_left hsM (sub_nonneg.mpr hT)]
+    calc
+      _ ≤ 4 * M * ((t : ℝ) - H.time j.succ) :=
+        mul_le_mul_of_nonneg_right hsM (sub_nonneg.mpr hT)
+      _ ≤ _ := mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ))
+        (by linarith only [hM])
   have hΛ0 : 0 ≤ 8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M := by
     have := hphi.pos 0
     have := hphi.pos 1
-    have : 0 ≤ M := by linarith
+    have : 0 ≤ M := by linarith only [hM]
     positivity
   have hlocal : ∀ q : H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj,
       q.val ∈ riemannianBallOf (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y r →
@@ -382,7 +388,7 @@ private theorem exists_cap_capture_of_ball_point_without_trace_of_comparison
       ((t : ℝ) - u)) * r := by
     have hu : (u : ℝ) ≤ H.toHistory.time j.succ := hu'u
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hr.le
-    exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    exact mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ)) (by positivity)
   obtain ⟨x, hxn', hxeq⟩ := RetainedCoreHistory.exists_window_point_of_edist_le H records hcan
     hacc j b hsM hDstar hDmodel xz hxzn _ (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
     (mul_nonneg (Real.exp_pos _).le hr.le) hwin'
@@ -480,9 +486,9 @@ theorem capWindowPoint_of_ball_point_without_trace_of_activeStage_eq_last
     H.exists_cap_capture_of_ball_point_without_trace_of_activeStage_eq_last records hcan hscale
       hacc hphi hpinch hut h hlastA hfinalPinch y z hz hzt hslabs hfinal hM hqcan hspace htime
       hDstar hDmodel hwin
-  refine ⟨j, hl, A, b, x, hx, by linarith, ?_⟩
+  refine ⟨j, hl, A, b, x, hx, by linarith only [hxn], ?_⟩
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
-  linarith
+  linarith only [hage, hθ]
 
 private theorem scalar_le_four_mul_max_on_ball_of_gradient_bound_of_activeStage_eq_last
     (t : Icc (0 : ℝ) H.toHistory.horizon) (h : H.time (Fin.last H.eventCount) < H.horizon)
@@ -556,7 +562,7 @@ theorem exists_parabolicallyRmControlledBall_or_capWindowPoint_of_activeStage_eq
   · exact Or.inr hcw
   refine Or.inl ?_
   set R := metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) y with hRdef
-  have hRpos : 0 < R := by linarith
+  have hRpos : 0 < R := by linarith only [hR]
   have hsq : 0 < Real.sqrt R := Real.sqrt_pos.mpr hRpos
   have hsqsq : Real.sqrt R ^ 2 = R := Real.sq_sqrt hRpos.le
   have hmax : max R qcan = R := max_eq_left hqR
@@ -579,10 +585,10 @@ theorem exists_parabolicallyRmControlledBall_or_capWindowPoint_of_activeStage_eq
     absurd (hj.trans hlastA) (Fin.castSucc_ne_last j)
   apply H.isParabolicallyRmControlledBall_of_forall_nonempty_backwardPointTrace hphi hpinch
     (M := 4 * R) hut (by positivity) (by rw [hu, hr2]) (fun _ => ⟨h, hfinalPinch⟩) y hslabs
-    hcur (fun _ _ => hfinal) hR (by linarith [le_max_right R qcan]) hspace
+    hcur (fun _ _ => hfinal) hR (by linarith only [hqR, hRpos]) hspace
   · rw [hr2]
     field_simp
-    nlinarith
+    nlinarith only [hctime, mul_le_mul_of_nonneg_right hctime hRpos.le]
   · rw [hr4]
     have hK : (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (4 * R)) ^ 2 =
         3072 * (1 + phi 1 + phi 0) ^ 2 * R ^ 2 := by
@@ -592,19 +598,19 @@ theorem exists_parabolicallyRmControlledBall_or_capWindowPoint_of_activeStage_eq
       ring
     rw [hK]
     field_simp
-    nlinarith
+    nlinarith only [hcpinch, mul_le_mul_of_nonneg_right hcpinch (sq_nonneg R)]
   intro x hx
   by_contra hn
   apply hcw
   apply H.capWindowPoint_of_ball_point_without_trace_of_activeStage_eq_last records hcan hscale
     hacc hphi hpinch hut h hlastA hfinalPinch y x hx (not_nonempty_iff.mp hn) hslabs hfinal hR
-    (by linarith) hspace (hDstar := hDstar) (hDmodel := hDmodel)
+    (by linarith only [hqR, hRpos]) hspace (hDstar := hDstar) (hDmodel := hDmodel)
   · rw [htu]
     field_simp
-    nlinarith
+    nlinarith only [hctime, mul_le_mul_of_nonneg_right hctime hRpos.le]
   · rw [htu]
     field_simp
-    nlinarith
+    nlinarith only [hθ, mul_le_mul_of_nonneg_right hθ hRpos.le]
   · have h32 : Real.sqrt (8 * (4 * R)) = Real.sqrt 32 * Real.sqrt R := by
       rw [show 8 * (4 * R) = 32 * R by ring, Real.sqrt_mul (by norm_num)]
     have harg : 9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (4 * R)) * ((t : ℝ) - u) =

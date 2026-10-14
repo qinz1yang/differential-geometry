@@ -154,7 +154,7 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
   have hclosed : RiemannianMetricComplete P.metric := ⟨hcomplete⟩
   obtain ⟨O,hO,hcharts⟩ := exists_eventually_fixed_domain_diffeomorph_capturing_balls
     Phi Cm hcanonical e P.basepoint hA hR.le
-    (by linarith : 2 * (2 * A + R) < 2 * (2 * A + R) + 1)
+    (lt_add_one (2 * (2 * A + R)))
     (hclosed.closedEBall_isCompact P.basepoint (2 * (2 * A + R) + 1))
   refine ⟨θ,ε₀,δ₀,hθ,hε₀,hδ₀,?_⟩
   intro parameters records hfixed hlower hdelta haccuracy hmargin hm q₀ hq₀ hderiv hfinal
@@ -167,10 +167,10 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
       hQsub.eventually (eventually_ge_atTop (θ / a))] with i h₁ h₂ h₃
     refine ⟨h₁,?_,?_⟩
     · have hh := (div_lt_iff₀ hc).mp h₂
-      nlinarith
+      simpa only [mul_comm] using hh
     · apply (div_le_iff₀ (hQ (subseq i))).mpr
       have hh := (div_le_iff₀ ha).mp h₃
-      nlinarith
+      simpa only [mul_comm] using hh
   filter_upwards [hscalar,hcharts 2 εprod hεprod,hlarge,
     hsubseq.tendsto_atTop.eventually hdelta,hsubseq.tendsto_atTop.eventually haccuracy]
       with i hsc hchart hlargei hdi hacc
@@ -206,9 +206,10 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
   · intro j hf hj b z
     obtain ⟨v,hv,hvmark⟩ := hmark (subseq i) j hj b z
     have hD : StandardCap.transitionEnd < D + 1 := by
-      have hri : 0 < r := by linarith [StandardCap.transitionEnd_pos,inv_pos.mpr heps]
+      have hri : 0 < r := by
+        linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
       have hi : 0 < eps⁻¹ := inv_pos.mpr heps
-      nlinarith [StandardCap.transitionEnd_pos]
+      linarith only [hr, hfit, StandardCap.transitionEnd_pos, hri, hi]
     let u : standardCapWindow D := ⟨v.val,hv.trans_lt hD⟩
     exact ⟨u,hv,hvmark⟩
   · intro z hz
@@ -312,7 +313,7 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
           (Phi.map i y).val) := by
   obtain ⟨θ,ε₀,δ₀,hθ,hε₀,hεhalf,hδ₀,hall⟩ :=
     ObservedHistory.exists_uniform_backward_trace_of_prepared_caps_and_product_chart_of_scalar_upper_bound
-      D r eps a₀ (B₀ + 1) Ctime ha₀ (by positivity) heps hepssmall hr hfit
+      D r eps a₀ (B₀ + 1) Ctime ha₀ (add_pos hB₀ zero_lt_one) heps hepssmall hr hfit
   refine ⟨θ,ε₀,δ₀,hθ,hε₀,hδ₀,?_⟩
   intro H last s G L hinit x Q hQ hQlim a ha hsa X P subseq hsubseq Phi Cm hcanonical
     hcomplete F H' M hnorm hspace hfinite htop J hboundary hMtop hMchart hMsmooth hMt2
@@ -346,7 +347,7 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
   have hclosed : RiemannianMetricComplete P.metric := ⟨hcomplete⟩
   obtain ⟨O,hO,hcharts⟩ := exists_eventually_fixed_domain_diffeomorph_capturing_balls
     Phi Cm hcanonical e P.basepoint hA hR.le
-    (by linarith : 2 * (2 * A + R) < 2 * (2 * A + R) + 1)
+    (lt_add_one (2 * (2 * A + R)))
     (hclosed.closedEBall_isCompact P.basepoint (2 * (2 * A + R) + 1))
   intro parameters records hfixed hlower hdelta haccuracy hmargin hm q₀ hq₀ hderiv hfinal
     hcap center precision order d w Jbig hJbig hzero hmark
@@ -358,10 +359,10 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
       hQsub.eventually (eventually_ge_atTop (θ / a))] with i h₁ h₂ h₃
     refine ⟨h₁,?_,?_⟩
     · have hh := (div_lt_iff₀ hc).mp h₂
-      nlinarith
+      simpa only [mul_comm] using hh
     · apply (div_le_iff₀ (hQ (subseq i))).mpr
       have hh := (div_le_iff₀ ha).mp h₃
-      nlinarith
+      simpa only [mul_comm] using hh
   filter_upwards [hscalar,eventually_ge_atTop Nupper,hcharts 2 εprod hεprod,hlarge,
     hsubseq.tendsto_atTop.eventually hdelta,hsubseq.tendsto_atTop.eventually haccuracy]
       with i hsc hiUpper hchart hlargei hdi hacc
@@ -380,7 +381,7 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
   have hhi : metricScalarAt (L (subseq i)).metric (Phi.map i y) ≤ (B₀ + 1) * Q (subseq i) := by
     have herr := (abs_lt.mp ((hNupper i hiUpper).2 y hy)).2
     have hh : metricScalarAt (X.obj (subseq i)).metric (Phi.map i y) ≤ B₀ + 1 := by
-      linarith [hupper y]
+      linarith only [herr, hupper y]
     change metricScalarAt (scaleMetric (Q (subseq i)) (hQ (subseq i)) (L (subseq i)).metric) (Phi.map i y) ≤ B₀ + 1 at hh
     rw [metricScalarAt_scaleMetric,← div_eq_inv_mul] at hh
     exact (div_le_iff₀ (hQ (subseq i))).mp hh
@@ -399,9 +400,10 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
   · intro j hf hj b z
     obtain ⟨v,hv,hvmark⟩ := hmark (subseq i) j hj b z
     have hD : StandardCap.transitionEnd < D + 1 := by
-      have hri : 0 < r := by linarith [StandardCap.transitionEnd_pos,inv_pos.mpr heps]
+      have hri : 0 < r := by
+        linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
       have hi : 0 < eps⁻¹ := inv_pos.mpr heps
-      nlinarith [StandardCap.transitionEnd_pos]
+      linarith only [hr, hfit, StandardCap.transitionEnd_pos, hri, hi]
     let u : standardCapWindow D := ⟨v.val,hv.trans_lt hD⟩
     exact ⟨u,hv,hvmark⟩
   · intro z hz

@@ -585,8 +585,13 @@ theorem hderivL_of_hgood_firstExit_deepBall_P6BB :
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp Cgrid ρ hC2 hDm hacc hm hδlim hfamT hballT hballGrid hthick
   have hb := betaStar_P6BB (Ctime := Ctime) (Cball := Cball) (Cgrid := Cgrid)
-  exact hG2 (Cgrid := Cgrid) (β := fun r T => gridStep_P6BB Ctime Cball Cgrid r T)
-    hC2 hDm hacc hm hδlim hb.1 hb.2 hfamT hballT (hgridTr_of_ballGrid_P6BB hballGrid hthick)
+  exact hG2 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
+    (Ctime := Ctime) (Cball := Cball) (qp := qp) (Cgrid := Cgrid)
+    (β := fun r T => gridStep_P6BB Ctime Cball Cgrid r T)
+    hC2 hDm hacc hm hδlim hb.1 hb.2 hfamT hballT
+    (hgridTr_of_ballGrid_P6BB (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
+      (C2 := C2) (Ctime := Ctime) (Cball := Cball) (Cgrid := Cgrid) (ρ := ρ)
+      hballGrid hthick)
 
 /-- **转换引理 2 的塔层形（`_P6BB`，PROVED）traced-region 合同 ⇒ trace 形格点 anchor（任意网格 `β`）**：
 `∀ᶠ t ↑ σ`，端点 `(tt, y′ ≍ p′)` 处 `isTracedRegion tt y′ (r/√R_k) (T/R_k) (Ktr(r,T)·R_k)`
@@ -934,9 +939,13 @@ theorem hderivL_of_hgood_firstExit_deepTR_P6BB :
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp Ktr hC2 hDm hacc hm hδlim hK hfamT hballT hTR
   have hb := betaStar_P6BB (Ctime := Ctime) (Cball := Cball) (Cgrid := fun r T => 9 * Ktr r T)
-  exact hG2 (Cgrid := fun r T => 9 * Ktr r T)
+  exact hG2 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
+    (Ctime := Ctime) (Cball := Cball) (qp := qp) (Cgrid := fun r T => 9 * Ktr r T)
     (β := fun r T => gridStep_P6BB Ctime Cball (fun r T => 9 * Ktr r T) r T)
-    hC2 hDm hacc hm hδlim hb.1 hb.2 hfamT hballT (hgridTr_of_tracedRegion_P6BB hK hTR)
+    hC2 hDm hacc hm hδlim hb.1 hb.2 hfamT hballT
+    (hgridTr_of_tracedRegion_P6BB (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
+      (C2 := C2) (Ctime := Ctime) (Ktr := Ktr)
+      (β := fun r T => gridStep_P6BB Ctime Cball (fun r T => 9 * Ktr r T) r T) hK hTR)
 
 /-- **`hballσ` ⇐ traced-region 合同（`_P6BB`，PROVED）**：`hTR` 在 `T := 1` 处的 traced region 在端点时刻
 `tt = t` 本身给 `|Rm| ≤ Ktr r 1·R_k`（trace 的 `endpoint_eq`）⇒ 端点球 `B_t(p′, r/√R_k)` 上
@@ -1235,10 +1244,17 @@ theorem hderivL_of_hgood_firstExit_TRonly_P6BB :
   intro P g F ε C1 C2 Ctime qp Ktr hC2 hDm hacc hm hδlim hK hfamT hTR
   have hb := betaStar_P6BB (Ctime := Ctime) (Cball := fun r => 9 * Ktr r 1)
     (Cgrid := fun r T => 9 * Ktr r T)
-  exact hG2 (Cball := fun r => 9 * Ktr r 1) (Cgrid := fun r T => 9 * Ktr r T)
+  exact hG2 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
+    (Ctime := Ctime) (Cball := fun r => 9 * Ktr r 1) (qp := qp)
+    (Cgrid := fun r T => 9 * Ktr r T)
     (β := fun r T => gridStep_P6BB Ctime (fun r => 9 * Ktr r 1) (fun r T => 9 * Ktr r T) r T)
-    hC2 hDm hacc hm hδlim hb.1 hb.2 hfamT (hballT_of_tracedRegion_P6BB hK hTR)
-    (hgridTr_of_tracedRegion_P6BB hK hTR)
+    hC2 hDm hacc hm hδlim hb.1 hb.2 hfamT
+    (hballT_of_tracedRegion_P6BB (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
+      (C2 := C2) (Ctime := Ctime) (Ktr := Ktr) hK hTR)
+    (hgridTr_of_tracedRegion_P6BB (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
+      (C2 := C2) (Ctime := Ctime) (Ktr := Ktr)
+      (β := fun r T => gridStep_P6BB Ctime (fun r => 9 * Ktr r 1)
+        (fun r T => 9 * Ktr r T) r T) hK hTR)
 
 /-- **consumer（DepthExtendable ⇒ G1 对接，单 history）**：traced region `isTracedRegion σ y ρ τ (K·R)`
 （DepthExtendable 的 `∀ A ∃ K` 的一项，中心取 G2a 的 `(tt, y′ ≍ p′)`）经转换引理 2 给 G1 的全部格点

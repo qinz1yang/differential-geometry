@@ -1073,14 +1073,19 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.pushforwardOfInjective {f : 
     (hW : W.capTubeHasNeckChart alpha) {R : ℝ} (hR : 2 * W.radius < R)
     (hcpt : IsCompact (riemannianClosedBallOf (localPullMetric g f hf) x R)) :
     (W.pushforwardOfInjective hf hinj hR hcpt).capTubeHasNeckChart alpha := by
-  have hspec := Classical.choose_spec (exists_partialDiffeomorph_of_injective hf hinj x)
-  have hmem : ∀ y : N,
-      y ∈ (Classical.choose (exists_partialDiffeomorph_of_injective hf hinj x)).source := by
-    intro y
-    rw [hspec.1]
-    exact mem_univ y
-  exact SpatialCanonicalWitness.capTubeHasNeckChart_cast _
-    (hW.pushforward _ _ hR hcpt (fun y _ => hmem y) _ _ fun _ _ _ _ _ _ z _ => hmem _)
+  let e := Classical.choose (exists_partialDiffeomorph_of_injective hf hinj x)
+  have hspec : e.source = univ ∧ (e : N → M) = f :=
+    Classical.choose_spec (exists_partialDiffeomorph_of_injective hf hinj x)
+  have hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace I3 z,
+      g.inner (e z) (mfderiv I3 I3 e z v) (mfderiv I3 I3 e z w) =
+        (localPullMetric g f hf).inner z v w := by
+    intro z _ v w
+    rw [hspec.2, localPullMetric_inner]
+  have hmem : ∀ y : N, y ∈ e.source := fun y => hspec.1 ▸ mem_univ y
+  have hpush := hW.pushforward e hiso hR hcpt (fun y _ => hmem y)
+    (fun _ _ z _ => hmem _) (fun _ _ _ _ z _ => hmem _)
+    (fun _ _ _ _ _ _ z _ => hmem _)
+  exact SpatialCanonicalWitness.capTubeHasNeckChart_cast (congrFun hspec.2 x) hpush
 
 omit [SigmaCompactSpace M] in
 private theorem subtypeVal_symm_isometry (O : TopologicalSpace.Opens M)
@@ -1144,9 +1149,16 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.restrictOpen {x : M}
   let i := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) O ⟨⟨x, hx⟩⟩
   have hsource : i.symm.source = (O : Set M) :=
     O.openPartialHomeomorphSubtypeCoe_target ⟨⟨x, hx⟩⟩
-  exact SpatialCanonicalWitness.capTubeHasNeckChart_cast _
-    (hW.pushforward _ _ hR hcpt _ _ _ fun c d hc v nk hnk z hz =>
-      hsource.symm ▸ hchart c d hc v nk hnk ⟨z, hz, rfl⟩)
+  have hix : i.symm x = ⟨x, hx⟩ := Subtype.ext (i.right_inv' (by
+    change x ∈ i.symm.source
+    rw [hsource]
+    exact hx))
+  have hpush := hW.pushforward i.symm (subtypeVal_symm_isometry O i fun _ => rfl)
+    hR hcpt (hsource.symm ▸ hsrc)
+    (fun n hn z hz => hsource.symm ▸ hneck n hn ⟨z, hz, rfl⟩)
+    (fun c d hc k z hz => hsource.symm ▸ hcap c d hc k ⟨z, hz, rfl⟩)
+    (fun c d hc v nk hnk z hz => hsource.symm ▸ hchart c d hc v nk hnk ⟨z, hz, rfl⟩)
+  exact SpatialCanonicalWitness.capTubeHasNeckChart_cast hix hpush
 
 end Corollaries
 

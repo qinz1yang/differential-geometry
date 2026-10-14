@@ -211,7 +211,9 @@ theorem exists_interior_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
   have hσ1 : σ < 1 := hση.trans_lt (threeSplittingExclusionThreshold_lt.trans (by norm_num))
   obtain ⟨w₀, hw₀, -, Lm, hLm, hmodel⟩ := model_completion_BDRY5.{0} hσ hσ1
   refine ⟨w₀, hw₀, fun w hw hww => ?_⟩
-  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := by positivity
+  have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) :=
+    div_pos hw (mul_pos zero_lt_two (pow_pos (add_pos zero_lt_one
+      (div_pos zero_lt_two hΛ)) 3))
   have hv : 0 < w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
     div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
   obtain ⟨bd₀, hbd₀, h⟩ := h σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 _ hv
@@ -231,8 +233,9 @@ theorem exists_interior_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
   have hL₀b : L₀ ≤ Lbig := (le_max_left _ _).trans hLbig
   have hLmb : Lm ≤ Lbig := (le_max_right _ _).trans hLbig
   have hLbig0 : 0 ≤ Lbig := hL₀.le.trans hL₀b
-  have hnLm : 8 * Lm ≤ n := by linarith only [hLmb, hn8]
-  have hn8' : (8 : ℝ) ≤ n := by linarith only [hn16]
+  have hnLm : 8 * Lm ≤ n :=
+    (mul_le_mul_of_nonneg_left hLmb (by norm_num : (0 : ℝ) ≤ 8)).trans hn8
+  have hn8' : (8 : ℝ) ≤ n := (by norm_num : (8 : ℝ) ≤ 16).trans hn16
   have hbcp : ∀ p, 0 < distanceToBoundary W g p →
       n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p := fun p => (hdata p).2.2.2
@@ -245,8 +248,16 @@ theorem exists_interior_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
       (Aprof := fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
         (w / (2 * (1 + 2 / Λ) ^ 3)))
       (hbcp q ((zero_le).trans_lt (hpos5 q hq))) (hdata q).1 (hdata q).2.1 (hdata q).2.2.1 hn8 hn8'
-  have hΔn : 13 * Δ ≤ 10 * n := by linarith only [hn2300, hΔpos]
-  have hΔn' : 23 * Δ ≤ 15 * n := by linarith only [hn2300, hΔpos]
+  have hΔn : 13 * Δ ≤ 10 * n := calc
+    13 * Δ ≤ (10 * 2300) * Δ :=
+      mul_le_mul_of_nonneg_right (by norm_num : (13 : ℝ) ≤ 10 * 2300) hΔpos.le
+    _ = 10 * (2300 * Δ) := mul_assoc _ _ _
+    _ ≤ 10 * n := mul_le_mul_of_nonneg_left hn2300 (by norm_num : (0 : ℝ) ≤ 10)
+  have hΔn' : 23 * Δ ≤ 15 * n := calc
+    23 * Δ ≤ (15 * 2300) * Δ :=
+      mul_le_mul_of_nonneg_right (by norm_num : (23 : ℝ) ≤ 15 * 2300) hΔpos.le
+    _ = 15 * (2300 * Δ) := mul_assoc _ _ _
+    _ ≤ 15 * n := mul_le_mul_of_nonneg_left hn2300 (by norm_num : (0 : ℝ) ≤ 15)
   obtain ⟨L, hL⟩ := h Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
     (fun x => ρ x) (fun x => hρ x) (contMDiff_comp_val_BDRY5 W hρsm)
     (lipschitzWith_comp_val_completion_BDRY5 W g ĝ hle hlip)

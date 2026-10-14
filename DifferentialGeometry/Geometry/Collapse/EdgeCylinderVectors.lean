@@ -221,9 +221,8 @@ theorem edgeCylinder_vectors_of_covector_bounds [IsManifold 𝓘(ℝ, E3) ∞ N]
   · rw [hw]
     have h := h3 (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))
     rw [hVY Y, sub_zero] at h
-    exact h.trans (by nlinarith [Real.sqrt_nonneg (G.inner (Θ x)
-      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))
-      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y)))])
+    exact h.trans (by simpa only [mul_one] using
+      mul_le_mul_of_nonneg_left hsY (show (0 : ℝ) ≤ 1 / 1000 by norm_num))
   · rw [hw]
     have h := h4 (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((1 : ℝ), (0 : E2)))
     rw [hGN, hdh0, mul_zero, sub_zero, hVV, Real.sqrt_one, mul_one] at h
@@ -232,8 +231,7 @@ theorem edgeCylinder_vectors_of_covector_bounds [IsManifold 𝓘(ℝ, E3) ∞ N]
     dsimp only
     have h := h4 (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))
     rw [hGN] at h
-    exact h.trans (by nlinarith [Real.sqrt_nonneg (G.inner (Θ x)
-      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y))
-      (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, E3) Θ (x : ℝ × S) ((0 : ℝ), Y)))])
+    exact h.trans ((mul_le_mul_of_nonneg_left hsY hc0).trans
+      (by simpa only [mul_one] using hc))
 
 end DifferentialGeometry.Geometry.Collapse

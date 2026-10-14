@@ -427,17 +427,15 @@ theorem cutoffOne_binding_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
           ((1 - t) • S.boundaryOriginalMap p + t • f p)‖ ≤ bcut / S.rho p := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   have hψ : (actualSlotsV2_BAUGD S).cutoff 1 = S.cutoffOne_BAUGD :=
     (actualSlotsV2_cutoff_BAUGD S).2.1
   have hpert' : ∀ p, ‖f p - S.boundaryOriginalMap p‖ ≤
       4 * (1 / (1000 * ((edgeCount_BAUGP2 : ℝ) + 1) * cgpProfileBound ^ 2)) / 5 * S.rho p := by
     intro p
     refine (hpert p).trans (mul_le_mul_of_nonneg_right ?_ (S.rho_pos p).le)
-    have := min_le_left (1 / (1000 * ((edgeCount_BAUGP2 : ℝ) + 1) * cgpProfileBound ^ 2))
-      (1 / (1000 * ((slimCount_BAUGP2 : ℝ) + 1) * cgpProfileBound ^ 2))
-    unfold cutoffKappa_BAUGP2
-    linarith
+    exact div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (min_le_left _ _) (by norm_num)) (by norm_num)
   obtain ⟨h1, h2, h3, h4, h5⟩ := cfs23_row (fun j : S.EdgeIdx_BAUGD => S.rho j.1)
     S.edgeVector_BAUGD S.edgeMarker_BAUGD S.scaleMarker_BIF S.heightVector_BAUGD
     S.heightMarker_BAUGD lc87EdgeTransition_contDiff

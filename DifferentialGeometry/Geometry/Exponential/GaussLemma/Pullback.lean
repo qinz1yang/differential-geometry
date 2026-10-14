@@ -1570,8 +1570,8 @@ private theorem gauss_radial_lower_bound
     have key : B u β + α * B u u = B u ζ := by
       calc B u β + α * B u u = B u (β + α • u) := by rw [map_add, map_smul, smul_eq_mul]
         _ = B u ζ := by rw [← hdecomp]
-    have hb : B u β = B u ζ - α * B u u := by linarith [key]
-    rw [hb, hα]; field_simp; ring
+    have hb : B u β = B u ζ - α * B u u := eq_sub_of_add_eq key
+    rw [hb, hα, div_mul_cancel₀ _ hune', sub_self]
   have hDζ : D ζ = D β + α • D u := by
     rw [show ζ = β + α • u from hdecomp, map_add, map_smul]
   change B u ζ ^ 2 / B u u ≤ Bq (D ζ) (D ζ)
@@ -1590,9 +1590,12 @@ private theorem gauss_radial_lower_bound
     rcases eq_or_ne (D β) 0 with h | h
     · rw [h]; simp
     · exact (g.pos q (D β) h).le
-  have hlhs : B u ζ ^ 2 / B u u = α^2 * B u u := by rw [hα]; field_simp
+  have hlhs : B u ζ ^ 2 / B u u = α^2 * B u u := by
+    rw [hα]
+    field_simp [hune']
   rw [hlhs]
-  nlinarith [hββ_nn, mul_nonneg (sq_nonneg α) hupos.le]
+  simp only [mul_zero, add_zero]
+  exact le_add_of_nonneg_left hββ_nn
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem gauss_radial_lower_bound_eq_iff
@@ -1628,8 +1631,8 @@ theorem gauss_radial_lower_bound_eq_iff
     have key : B u β + α * B u u = B u ζ := by
       calc B u β + α * B u u = B u (β + α • u) := by rw [map_add, map_smul, smul_eq_mul]
         _ = B u ζ := by rw [← hdecomp]
-    have hb : B u β = B u ζ - α * B u u := by linarith [key]
-    rw [hb, hα]; field_simp; ring
+    have hb : B u β = B u ζ - α * B u u := eq_sub_of_add_eq key
+    rw [hb, hα, div_mul_cancel₀ _ hune', sub_self]
   have hDζ : D ζ = D β + α • D u := by
     rw [show ζ = β + α • u from hdecomp, map_add, map_smul]
   have hexpand : Bq (D ζ) (D ζ)
@@ -1641,13 +1644,17 @@ theorem gauss_radial_lower_bound_eq_iff
     have hdiag' : Bq (D u) (D u) = B u u := hdiag
     have hcross' : Bq (D u) (D β) = 0 := hcross hβ_orth
     rw [hsym, hdiag', hcross']; ring
-  have hlhs : B u ζ ^ 2 / B u u = α^2 * B u u := by rw [hα]; field_simp
+  have hlhs : B u ζ ^ 2 / B u u = α^2 * B u u := by
+    rw [hα]
+    field_simp [hune']
   have hiff_seminorm :
       (B u ζ ^ 2 / B u u = Bq (D ζ) (D ζ)) ↔ Bq (D β) (D β) = 0 := by
     rw [hlhs, hexpand]
     constructor
-    · intro h; linarith
-    · intro h; rw [h]; ring
+    · intro h
+      exact add_right_cancel (h.symm.trans (zero_add _).symm)
+    · intro h
+      rw [h, zero_add]
   have hiff_zero : Bq (D β) (D β) = 0 ↔ D β = 0 := by
     constructor
     · intro h

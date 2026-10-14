@@ -418,7 +418,6 @@ theorem dihedralMovingSmooth :
       (fun i => hL (k i)) (fun i => z (k i)) GC.GraphManifold.Assembly.northPole
     have hg := dihedralCylinder_pointedGH.{u} ε hε (fun i => L (k i))
       (fun i => dihedralAxis (L (k i)) (z (k i))) (fun i => hL (k i)) hd.2.2.1 hd.2.2.2 A
-    dsimp only at hg
     have heq : (fun i => dihedralCylinderMap (L (k i)) (hL (k i))
         (dihedralAxis (L (k i)) (z (k i))) (A i)
         (sphereCylinderRechartDiffeomorph (GC.GraphManifold.Assembly.northPole, 0))) =
@@ -427,7 +426,6 @@ theorem dihedralMovingSmooth :
     have hj := dihedralInterior_nativeCharts.{u} ε hε (fun i => L (k i))
       (fun i => dihedralAxis (L (k i)) (z (k i))) (fun i => hL (k i))
       hd.1 hd.2.1 hd.2.2.1 hd.2.2.2 A
-    dsimp only at hj
     obtain ⟨jm, ha, hb⟩ := hj
     exact ⟨k, hk, Or.inl ⟨⟨jm, fun i => (ha i).trans (hA i), hb⟩, hg⟩⟩
   · obtain ⟨b, c, hc, ht⟩ := hf
@@ -438,7 +436,6 @@ theorem dihedralMovingSmooth :
     have hg := dihedralEnd_pointedGH.{u} ε hε (fun i => L (k i)) cs
       (fun i => hL (k i)) b GC.GraphManifold.Assembly.northPole c
       (hLt.comp hk.tendsto_atTop) ht A
-    dsimp only at hg
     have heq : (fun i => dihedralEndMap (L (k i)) (hL (k i)) b (A i)
         (dihedralEndProjection (sphereCylinderRechartDiffeomorph
           (GC.GraphManifold.Assembly.northPole, cs i)))) = (fun i => z (k i)) :=
@@ -447,7 +444,6 @@ theorem dihedralMovingSmooth :
     have hj := exists_dihedralEnd_nativeCharts.{u} ε hε (fun i => L (k i)) cs
       (fun i => hL (k i)) b GC.GraphManifold.Assembly.northPole c
       (hLt.comp hk.tendsto_atTop) ht A
-    dsimp only at hj
     obtain ⟨jm, ha, hb⟩ := hj
     exact ⟨k, hk, Or.inr ⟨c, hc, ⟨jm, fun i => (ha i).trans (hA i b), hb⟩, hg⟩⟩
 

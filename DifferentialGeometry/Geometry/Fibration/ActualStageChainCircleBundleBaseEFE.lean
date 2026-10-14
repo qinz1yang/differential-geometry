@@ -289,24 +289,22 @@ theorem circleProj_fibre_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
 theorem circleProj_connected_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (cc : C.circleBaseOpens_EFE) :
     IsConnected {x : C.circleDomain_EFE | C.circleProj_EFE x = cc} := by
-  obtain ⟨-, -, -, -, -, -, h7, -⟩ := C.gaf07_circle_row_GAFD hβ hd
+  have h7 := (C.gaf07_circle_row_GAFD hβ hd).2.2.2.2.2.2.1
   obtain ⟨i, hi⟩ := mem_iUnion.mp cc.2
-  obtain ⟨-, -, -, hcon, -⟩ := h7 cc.1.1 cc.1.2 i hi.1 hi.2
-  refine ⟨?_, ?_⟩
-  · obtain ⟨x, hx⟩ := C.circleProj_surjective_EFE cc
-    exact ⟨x, hx⟩
-  · exact (Topology.IsInducing.subtypeVal.isPreconnected_image).mp
-      ((C.circleProj_fibre_EFE cc) ▸ hcon.isPreconnected)
+  have hcon := (h7 cc.1.1 cc.1.2 i hi.1 hi.2).2.2.2.1
+  exact ⟨C.circleProj_surjective_EFE cc,
+    (Topology.IsInducing.subtypeVal.isPreconnected_image).mp
+      ((C.circleProj_fibre_EFE cc) ▸ hcon.isPreconnected)⟩
 
 /-- **The whole fibre of `proj` is a smooth embedded circle** in `X`. -/
 theorem circleProj_circle_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (cc : C.circleBaseOpens_EFE) :
     ∃ f : Circle → X, IsSmoothEmbedding (𝓡 1) 𝓘(ℝ, E3) ∞ f ∧
       range f = Subtype.val '' {x : C.circleDomain_EFE | C.circleProj_EFE x = cc} := by
-  obtain ⟨-, -, -, -, -, -, h7, -⟩ := C.gaf07_circle_row_GAFD hβ hd
+  have h7 := (C.gaf07_circle_row_GAFD hβ hd).2.2.2.2.2.2.1
   obtain ⟨i, hi⟩ := mem_iUnion.mp cc.2
-  obtain ⟨-, -, -, -, ⟨f, hf, hrf⟩, -⟩ := h7 cc.1.1 cc.1.2 i hi.1 hi.2
-  exact ⟨f, hf, by rw [C.circleProj_fibre_EFE cc]; exact hrf⟩
+  obtain ⟨f, hf, hrf⟩ := (h7 cc.1.1 cc.1.2 i hi.1 hi.2).2.2.2.2.1
+  exact ⟨f, hf, hrf.trans (C.circleProj_fibre_EFE cc).symm⟩
 
 /-- **`cbase` is compact** (`CircleBundle.cbase_compact`): the image `π₁E(M₃)` of a closed set
 `M₃ ⊆ domain` (the actual remainder is closed in the compact `X`). -/

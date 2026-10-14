@@ -419,7 +419,7 @@ theorem exists_edgeB_link_BAUGA (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ 
     change WithLp.toLp 2 ((Qn x).fst, max 0 (Qn x).snd) = Qn x
     rw [max_eq_right h]
     rfl
-  have hτΔ : τ * Δ < Δ / 10 := by nlinarith
+  have hτΔ : τ * Δ < Δ / 10 := by nlinarith only [hτ, hΔ]
   refine ⟨Q, ?_, fun x => le_max_left _ _, ?_, ?_, ?_⟩
   · rw [hQ j (by rw [@dist_self X mX.toPseudoMetricSpace j, mul_zero]; positivity)]
     exact h0
@@ -427,11 +427,12 @@ theorem exists_edgeB_link_BAUGA (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ 
     rw [hQ x hx, hQ y hy]
     exact hdist x hx y hy
   · intro z hz hzj
-    have hz' : (ρ j)⁻¹ * @dist X mX.toDist z j < 200 * Δ := by linarith
+    have hz' : (ρ j)⁻¹ * @dist X mX.toDist z j < 200 * Δ := by linarith only [hzj, hΔ]
     rw [hQ z hz']
-    exact (hlow z ⟨hz, show (ρ j)⁻¹ * @dist X mX.toDist z j < 190 * Δ by linarith⟩).trans_lt hτΔ
+    exact (hlow z ⟨hz, show (ρ j)⁻¹ * @dist X mX.toDist z j < 190 * Δ by
+      linarith only [hzj, hΔ]⟩).trans_lt hτΔ
   · intro x hx
-    have hx' : (ρ j)⁻¹ * @dist X mX.toDist x j < 200 * Δ := by linarith
+    have hx' : (ρ j)⁻¹ * @dist X mX.toDist x j < 200 * Δ := by linarith only [hx, hΔ]
     rw [hQ x hx', hcoordeq]
     unfold EdgeFamilyOn.coord_BCG1
     have hxc : x ∈ @ball X mR.toPseudoMetricSpace C.center (100 * Δ) := by
@@ -439,9 +440,9 @@ theorem exists_edgeB_link_BAUGA (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ 
       exact hx
     have hv := C.value x hxc
     rw [← C.Qn_fst x] at hv
-    have hμΔ : μ * Δ ≤ Δ / 100 := by nlinarith
+    have hμΔ : μ * Δ ≤ Δ / 100 := by nlinarith only [hμ, hΔ]
     change |C.coord x - (Qn x).fst| ≤ Δ / 100
-    linarith
+    linarith only [hv, hμΔ]
 
 /-- **FC18 (ii) for `edgeB`** (the zero-extension margin, unconditional on the family): the closed
 support of every actual `edgeB` cutoff lies in `B̄(j, 14Δρ(j)) ⊆ B(j, 20Δρ(j)) ⊆ B(j, 100Δρ(j))`. -/
@@ -451,7 +452,7 @@ theorem tsupport_edgeB_cutoff_subset_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ 
       closedBall j (14 * Δ * ρ j) ⊆ ball j (20 * Δ * ρ j) ∧
       tsupport (F.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j) := by
   obtain ⟨Q, hQ0, hQnn, hQdist, hQlow, hlink⟩ :=
-    F.exists_edgeB_link_BAUGA hΔ hμ (by linarith) hj
+    F.exists_edgeB_link_BAUGA hΔ hμ (by linarith only [hτ]) hj
   have hrj := hρ j
   have hpE := F.edgeB.mem_closure_weakEdge_BDRY5 hj
   have hpt : ∀ x, F.edgeB.cutoff_BAUGA j x ≠ 0 → dist x j ≤ 14 * Δ * ρ j := by
@@ -460,13 +461,14 @@ theorem tsupport_edgeB_cutoff_subset_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ 
     have hrx := hρ x
     have hdxj : dist x j < 100 * Δ * ρ j := by
       rw [inv_mul_lt_iff₀ hrj] at hball
-      linarith
+      linarith only [hball]
     have hρx : ρ x ≤ 101 / 100 * ρ j := by
       have hlip := F.lipschitz_scale.dist_le_mul x j
       rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hlip
       have h1 : Λ * dist x j ≤ Λ * (100 * Δ * ρ j) := mul_le_mul_of_nonneg_left hdxj.le hΛ
-      have h2 : Λ * (100 * Δ * ρ j) ≤ 1 / 100 * ρ j := by nlinarith
-      linarith [(abs_le.mp hlip).2]
+      have h2 : Λ * (100 * Δ * ρ j) ≤ 1 / 100 * ρ j := by
+        nlinarith only [mul_le_mul_of_nonneg_right hΔΛ hrj.le]
+      linarith only [(abs_le.mp hlip).2, h1, h2]
     have hval := F.edgeB.smoothing_value j hj x
     have hFx : F.edgeB.smoothing x < 9 * Δ * ρ x := by
       rwa [div_lt_iff₀ hrx] at hheight
@@ -475,27 +477,27 @@ theorem tsupport_edgeB_cutoff_subset_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ 
       have h9 : 9 * Δ * ρ x ≤ 9 * Δ * (101 / 100 * ρ j) :=
         mul_le_mul_of_nonneg_left hρx (by positivity)
       have hμ' : μ * (Δ * ρ j) ≤ 1 / 10 * (Δ * ρ j) :=
-        mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+        mul_le_mul_of_nonneg_right (by linarith only [hμ]) (by positivity)
       have := mul_pos hΔ hrj
-      linarith [(abs_lt.mp hval).1]
+      linarith only [hFx, h9, hμ', this, (abs_lt.mp hval).1]
     obtain ⟨z, hz, hxz⟩ := (infDist_lt_iff ⟨j, hpE⟩).mp hinf
     have hk := @fc18_edge_support_kernel X
       (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))).toPseudoMetricSpace
       Q (F.edgeB.coord_BAUGA j) (closure {y : X | @isEdgePoint.{0, 0} X
         (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρ y))) y Δ b' s'}) j Δ (τ * Δ) hΔ
-      (by nlinarith) hQ0 hQnn (fun x hx y hy => hQdist x y hx hy)
+      (by nlinarith only [hτ, hΔ]) hQ0 hQnn (fun x hx y hy => hQdist x y hx hy)
       (fun z hz => hQlow z hz.1 hz.2) (fun x hx => hlink x hx) x hball hcoord
       ⟨z, hz, (show (ρ j)⁻¹ * dist x z < 46 * Δ / 5 by
-        rw [inv_mul_lt_iff₀ hrj]; linarith)⟩
+        rw [inv_mul_lt_iff₀ hrj]; linarith only [hxz])⟩
     have hk' : (ρ j)⁻¹ * dist x j < 14 * Δ := hk
     rw [inv_mul_lt_iff₀ hrj] at hk'
-    linarith
+    linarith only [hk']
   have hS : tsupport (F.edgeB.cutoff_BAUGA j) ⊆ closedBall j (14 * Δ * ρ j) :=
     closure_minimal (fun x hx => mem_closedBall.mpr (hpt x hx)) isClosed_closedBall
   have hpos := mul_pos hΔ hrj
   have hB : closedBall j (14 * Δ * ρ j) ⊆ ball j (20 * Δ * ρ j) :=
-    closedBall_subset_ball (by nlinarith)
-  exact ⟨hS, hB, hS.trans (hB.trans (ball_subset_ball (by nlinarith)))⟩
+    closedBall_subset_ball (by nlinarith only [hpos])
+  exact ⟨hS, hB, hS.trans (hB.trans (ball_subset_ball (by nlinarith only [hpos])))⟩
 
 /-- **Consumer**: every actual `edgeB` cutoff is smooth on the carrier. -/
 theorem contMDiff_edgeB_cutoff_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)

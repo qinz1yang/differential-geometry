@@ -2116,7 +2116,7 @@ theorem normal_transition_isometry
     have hderiv := Filter.EventuallyEq.mfderiv_eq
       (I := 𝓘(Real, E')) (I' := I) heq
     rw [mfderiv_comp z hdy hT] at hderiv
-    convert hderiv using 1; rfl
+    exact hderiv
   rw [normal_coord_metric_apply (I := I), normal_coord_metric_apply (I := I), hbase]
   have hu := DFunLike.congr_fun hcomp u
   have hv := DFunLike.congr_fun hcomp v
@@ -2247,13 +2247,9 @@ theorem normal_bounds_on
       (normalTransition (I := I) (X.obj k) (x k) (y k)) U V) :
     iteratedFDerivBoundsOnCompactsWithin U
       (fun k => normalTransition (I := I) (X.obj k) (x k) (y k)) := by
-  apply isom_bounds_on
-    (CB := h.metricC) (CC := h.metricC)
-    (fun k => normalCoordMetric (I := I) (X.obj k) (x k))
-    (fun k => normalCoordMetric (I := I) (X.obj k) (y k))
-    (fun k => normalTransition (I := I) (X.obj k) (x k) (y k))
-    U V hU hV hVnorm
-  · intro k
+  have hBsm : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
+      (normalCoordMetric (I := I) (X.obj k) (x k)) U := by
+    intro k
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -2261,7 +2257,9 @@ theorem normal_bounds_on
       (X.obj k).t2TangentBundle
     exact (normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (x k)).mono
       (hUexp k)
-  · intro k
+  have hCsm : ∀ k, ContDiffOn Real (⊤ : ℕ∞)
+      (normalCoordMetric (I := I) (X.obj k) (y k)) V := by
+    intro k
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -2269,9 +2267,13 @@ theorem normal_bounds_on
       (X.obj k).t2TangentBundle
     exact (normal_coord_metric_cont_diff_on_exp_ball (I := I) (X.obj k) (y k)).mono
       (hVexp k)
-  · exact hPhi
-  · exact hmap
-  · intro k z hz u v
+  have hiso : ∀ k, ∀ z ∈ U, ∀ u v : E',
+      normalCoordMetric (I := I) (X.obj k) (x k) z u v =
+        normalCoordMetric (I := I) (X.obj k) (y k)
+          (normalTransition (I := I) (X.obj k) (x k) (y k) z)
+          (fderiv Real (normalTransition (I := I) (X.obj k) (x k) (y k)) z u)
+          (fderiv Real (normalTransition (I := I) (X.obj k) (x k) (y k)) z v) := by
+    intro k z hz u v
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -2279,7 +2281,10 @@ theorem normal_bounds_on
       (X.obj k).t2TangentBundle
     exact (normal_transition_isometry (X.obj k) (x k) (y k)
       (hovl k z hz).1 (hovl k z hz).2 u v).symm
-  · intro k z _ a b
+  have hCsymm : ∀ k, ∀ z ∈ V, ∀ a b : E',
+      normalCoordMetric (I := I) (X.obj k) (y k) z a b =
+        normalCoordMetric (I := I) (X.obj k) (y k) z b a := by
+    intro k z _ a b
     let : TopologicalSpace (X.obj k).M := (X.obj k).topology
     let : ChartedSpace H (X.obj k).M := (X.obj k).charted
     let : IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
@@ -2287,16 +2292,16 @@ theorem normal_bounds_on
       (X.obj k).t2TangentBundle
     rw [normal_coord_metric_apply (I := I), normal_coord_metric_apply (I := I)]
     exact (X.obj k).metric.symm _ _ _
-  · intro k z hz q
-    exact h.metric_equiv k (x k) z (hUmetric k hz) q
-  · intro k z hz q
-    exact h.metric_equiv k (y k) z (hVmetric k hz) q
-  · exact h.metricC_nonneg
-  · exact h.metricC_nonneg
-  · intro k i z hz
-    exact h.metric_deriv k i (x k) z (hUmetric k hz)
-  · intro k i z hz
-    exact h.metric_deriv k i (y k) z (hVmetric k hz)
+  exact isom_bounds_on (E0 := E')
+    (fun k => normalCoordMetric (I := I) (X.obj k) (x k))
+    (fun k => normalCoordMetric (I := I) (X.obj k) (y k))
+    (fun k => normalTransition (I := I) (X.obj k) (x k) (y k))
+    U V hU hV hVnorm hBsm hCsm hPhi hmap hiso hCsymm
+    (fun k z hz q => h.metric_equiv k (x k) z (hUmetric k hz) q)
+    (fun k z hz q => h.metric_equiv k (y k) z (hVmetric k hz) q)
+    h.metricC h.metricC h.metricC_nonneg h.metricC_nonneg
+    (fun k i z hz => h.metric_deriv k i (x k) z (hUmetric k hz))
+    (fun k i z hz => h.metric_deriv k i (y k) z (hVmetric k hz))
 
 end NormalBounds
 

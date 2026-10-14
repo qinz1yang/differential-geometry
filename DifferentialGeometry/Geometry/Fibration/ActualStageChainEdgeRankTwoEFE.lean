@@ -359,21 +359,12 @@ theorem edge_corner_independence_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   have hr := Ĉ.edge_rank_two_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 x hx
   have hpd : MDifferentiableAt 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj_EFE x :=
     ((Ĉ.edgeProj_contMDiff_EFE A) x).mdifferentiableAt (by simp)
-  have hcomp : ∀ v, mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (φ ∘ Ĉ.edgeProj_EFE) x v =
-      mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ (Ĉ.edgeProj_EFE x)
-        (mfderiv 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj_EFE x v) := fun v => by
-    rw [mfderiv_comp x hφ hpd]
-    rfl
-  have h := surjective_pair_comp_functional_EFE
+  rw [mfderiv_comp x hφ hpd]
+  exact surjective_pair_comp_functional_EFE
     (mfderiv 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj_EFE x).toLinearMap
     (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) Ĉ.edgeHeight_EFE x).toLinearMap hr
     (mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ (Ĉ.edgeProj_EFE x)).toLinearMap
     (fun h0 => hφ0 (ContinuousLinearMap.ext fun v => LinearMap.congr_fun h0 v))
-  intro p
-  obtain ⟨v, hv⟩ := h p
-  have h1 := congrArg Prod.fst hv
-  have h2 := congrArg Prod.snd hv
-  exact ⟨v, Prod.ext ((hcomp v).trans h1) h2⟩
 
 end Gaf02ChainE
 

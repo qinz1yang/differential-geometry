@@ -1100,7 +1100,7 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
         fC * ((1 - t) * δ / ((1 - t * δ) * (1 - δ))) := by
       rw [htpn_val (Δt - Δ1)]
       exact hdev_sqrt
-    linarith [t1, t2, t3, t4, b1, b2, b3, b4, b5]
+    linarith only [t1, t2, t3, t4, b1, b2, b3, b4, b5]
   have hrate1 : t * δ / (1 - t * δ) ≤ t * κ := by
     rw [hκ_def]
     exact metricPerturbationPath_ratio_le t δ ht0 ht1 hδ0 hδ_lt
@@ -1159,11 +1159,11 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_sub_principalCometricCoe
   have hfC_nn : (0 : ℝ) ≤ deTurckTermFibreConst (Module.finrank ℝ E) :=
     de_turck_term_fibre_const_nonneg _
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num)
-  have h1δ : (0 : ℝ) < 1 - δ := by linarith
+  have h1δ : (0 : ℝ) < 1 - δ := sub_pos.mpr hδ_lt
   rcases isEmpty_or_nonempty M with hM | hM
   · refine ⟨0, le_refl 0, fun hδ0' => ?_, fun T₀ hTsymm hball x => (hM.false x).elim⟩
     have hκ_nn : (0 : ℝ) ≤ δ / (1 - δ) := div_nonneg hδ0' (le_of_lt h1δ)
-    positivity
+    exact mul_nonneg (mul_nonneg (by norm_num) hfC_nn) hκ_nn
   · have hδ0 : 0 ≤ δ :=
       delta_nonneg_of_ball_gFibreOpBound (I := I) (M := M) g₀ a hR₀ hδ_fibre
     have hκ_nn : (0 : ℝ) ≤ δ / (1 - δ) := div_nonneg hδ0 (le_of_lt h1δ)

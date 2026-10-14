@@ -2148,8 +2148,8 @@ theorem expJacobianDensity_smul_mul_pow_of_orthonormal
               (fun i => intrinsicJacobi (I := I) g hEnorm x u (w i)) r) * r ^ d
                 = (r⁻¹ ^ d * r ^ d) * curveDensity (I := I) g (intrinsicGeodesic
                   (I := I) g hEnorm x u)
-                  (fun i => intrinsicJacobi (I := I) g hEnorm x u (w i)) r := by
-                  ring
+                  (fun i => intrinsicJacobi (I := I) g hEnorm x u (w i)) r :=
+                  mul_right_comm _ _ _
             _ = curveDensity (I := I) g (intrinsicGeodesic (I := I) g hEnorm x u)
                   (fun i => intrinsicJacobi (I := I) g hEnorm x u (w i)) r := by
                   rw [hmult, one_mul]
@@ -2220,7 +2220,7 @@ theorem segmentBall_area_eq [ConnectedSpace M] [PseudoEMetricSpace M]
       (measurableSet_gBall (I := I) g x R)
   have hpre :
       L ⁻¹' gBall (I := I) g x R = Metric.ball (0 : E) R := by
-    with_unfolding_all exact preimage_gBall (I := I) (E := E) g x R
+    exact preimage_gBall (I := I) (E := E) g x R
   have hKiKc : Ki ⊆ Kc := by
     intro v hv
     have hwopen : L.symm v ∈ Metric.ball (0 : E) R := by
@@ -2264,7 +2264,7 @@ theorem segmentBall_area_eq [ConnectedSpace M] [PseudoEMetricSpace M]
       (volume : Measure E) (L ⁻¹' Kc \ L ⁻¹' Ki) = 0 := by
     apply measure_mono_null hdiff_sub
     apply measure_union_null
-    · with_unfolding_all exact segmentEnd_zero (I := I) (E := E) g hEnorm x
+    · exact segmentEnd_zero (I := I) (E := E) g hEnorm x
     · exact Measure.addHaar_sphere (volume : Measure E) (0 : E) R
   have hpre_ae :
       L ⁻¹' Kc =ᵐ[(volume : Measure E)] L ⁻¹' Ki := by
@@ -2288,7 +2288,7 @@ theorem segmentBall_area_eq [ConnectedSpace M] [PseudoEMetricSpace M]
                   ((normalBasis (I := I) g x) i) t)
               1)
           ∂(volume : Measure E) := by
-        with_unfolding_all exact
+        exact
           expJacobian_normal_int (I := I) (E := E) g hEnorm x Kc
       _ = ∫⁻ w in L ⁻¹' Ki,
           ENNReal.ofReal
@@ -2303,7 +2303,7 @@ theorem segmentBall_area_eq [ConnectedSpace M] [PseudoEMetricSpace M]
       _ = ∫⁻ v in Ki,
           ENNReal.ofReal (expJacobianDensity (I := I) g hEnorm x v)
           ∂(modelHaar (E := E)) := by
-        with_unfolding_all exact
+        exact
           (expJacobian_normal_int (I := I) (E := E) g hEnorm x Ki).symm
   have hcover :
       {y : M | riemannianEDist I x y < ENNReal.ofReal R} ⊆
@@ -2485,7 +2485,7 @@ theorem segmentBall_vol_rel
       Dn w =
         |(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).det B| *
           expJacobianDensity (I := I) g hEnorm x (L w) := by
-    with_unfolding_all exact
+    exact
       (jacobianDens_basis (I := I) g hEnorm x (L w) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) B)
   have hDn_cont : Continuous Dn := by
     rw [show Dn = fun w =>
@@ -2819,7 +2819,9 @@ theorem segmentBall_vol_rel
             (a.1 ^ d * b.1 ^ d) *
                 (Dn (b.1 • u.1) * hyperbolicDensity (q * a.1) d 1) =
                 (b.1 ^ d * Dn (b.1 • u.1)) *
-                  (a.1 ^ d * hyperbolicDensity (q * a.1) d 1) := by ring
+                  (a.1 ^ d * hyperbolicDensity (q * a.1) d 1) := by
+                  rw [mul_comm (a.1 ^ d) (b.1 ^ d)]
+                  exact mul_mul_mul_comm _ _ _ _
             _ = Dt b.1 * hyperbolicDensity q d a.1 := by
               rw [hDb, hGa]
             _ ≤ Dt a.1 * hyperbolicDensity q d b.1 := htrans
@@ -2827,7 +2829,8 @@ theorem segmentBall_vol_rel
                 (b.1 ^ d * hyperbolicDensity (q * b.1) d 1) := by
               rw [hDa, hGb]
             _ = (a.1 ^ d * b.1 ^ d) *
-                (Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1) := by ring
+                (Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1) :=
+                mul_mul_mul_comm _ _ _ _
         simp only [F, G, Set.indicator_of_mem hbS,
           Set.indicator_of_mem haS]
         rw [← ENNReal.ofReal_mul (hDn_nonneg (b.1 • u.1)),

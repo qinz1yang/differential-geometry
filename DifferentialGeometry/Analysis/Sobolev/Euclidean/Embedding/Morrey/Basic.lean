@@ -831,7 +831,7 @@ theorem mean_value_inequality_W1p
       apply mul_nonneg
       · exact mul_nonneg (by norm_num) hd_pos.le
       · exact hC₀_nn
-    linarith
+    linarith only [this]
   refine ⟨C, hC_pos, ?_⟩
   intro x y hx hy
   obtain ⟨η, hη_smooth, hη_compact, hη_range, hη_one, hη_support⟩ :=
@@ -841,7 +841,7 @@ theorem mean_value_inequality_W1p
     have hz_close : z ∈ Metric.closedBall x₀ (7 * R / 8) := hη_support hz
     rw [Metric.mem_closedBall] at hz_close
     rw [Metric.mem_ball]
-    linarith
+    linarith only [hz_close, hR]
   have hΩ_open : IsOpen (Metric.ball x₀ R) := Metric.isOpen_ball
   set hw' := cutoffWitness (d := d) hp_one.le hΩ_open hu hη_smooth hη_compact hη_range
   set K : Set (EuclideanSpace ℝ (Fin d)) := Metric.closedBall x₀ (7 * R / 8) with hK_def
@@ -849,7 +849,7 @@ theorem mean_value_inequality_W1p
   have hKΩ : K ⊆ Metric.ball x₀ R := by
     intro z hz
     rw [Metric.mem_closedBall] at hz
-    rw [Metric.mem_ball]; linarith
+    rw [Metric.mem_ball]; linarith only [hz, hR]
   obtain ⟨φ, hφ_smooth, hφ_compact, hφ_sub, hφ_fun, hφ_grad⟩ :=
     exists_smooth_cutoff_approx (d := d) hp_one hΩ_open hK_compact hKΩ hu
       hη_smooth hη_compact hη_range hη_support
@@ -865,7 +865,7 @@ theorem mean_value_inequality_W1p
     rw [h_zero, mul_zero, zero_mul]
   · have h_dist_pos : 0 < dist x y := dist_pos.mpr h_xy_eq
     set ρ : ℝ := dist x y / 2 with hρ_def
-    have hρ_pos : 0 < ρ := by rw [hρ_def]; linarith
+    have hρ_pos : 0 < ρ := by rw [hρ_def]; linarith only [h_dist_pos]
     set m : EuclideanSpace ℝ (Fin d) := (1 / 2 : ℝ) • (x + y) with hm_def
     have h_x_minus_m : x - m = (1 / 2 : ℝ) • (x - y) := by
       rw [hm_def, smul_add]
@@ -913,34 +913,34 @@ theorem mean_value_inequality_W1p
         rw [show ‖x - x₀‖ = dist x x₀ from (dist_eq_norm _ _).symm,
           show ‖y - x₀‖ = dist y x₀ from (dist_eq_norm _ _).symm] at hsum
         exact hsum
-      linarith
+      linarith only [h_mid, hxR4, hyR4]
     have h_dist_xy_lt : dist x y < R / 2 := by
       have hxR4 : dist x x₀ < R / 4 := by rw [Metric.mem_ball] at hx; exact hx
       have hyR4 : dist y x₀ < R / 4 := by rw [Metric.mem_ball] at hy; exact hy
       have : dist x y ≤ dist x x₀ + dist x₀ y := dist_triangle x x₀ y
       rw [dist_comm x₀ y] at this
-      linarith
+      linarith only [this, hxR4, hyR4]
     have h_ball_m_sub : Metric.ball m (dist x y) ⊆ Metric.ball x₀ (3 * R / 4) := by
       intro z hz
       rw [Metric.mem_ball] at hz ⊢
       calc dist z x₀ ≤ dist z m + dist m x₀ := dist_triangle _ _ _
         _ < dist x y + R / 4 := add_lt_add hz h_m_dist
-        _ < R / 2 + R / 4 := by linarith
+        _ < R / 2 + R / 4 := by linarith only [h_dist_xy_lt]
         _ = 3 * R / 4 := by ring
     have h_ball_m_sub_full : Metric.ball m (dist x y) ⊆ Metric.ball x₀ R := by
       refine h_ball_m_sub.trans ?_
-      intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith
+      intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR]
     have h_ball_x_sub_m : Metric.ball x ρ ⊆ Metric.ball m (dist x y) := by
       intro z hz
       rw [Metric.mem_ball] at hz ⊢
       calc dist z m ≤ dist z x + dist x m := dist_triangle _ _ _
-        _ < ρ + ρ := by rw [h_dx_m]; linarith
+        _ < ρ + ρ := by rw [h_dx_m]; linarith only [hz]
         _ = dist x y := by rw [hρ_def]; ring
     have h_ball_y_sub_m : Metric.ball y ρ ⊆ Metric.ball m (dist x y) := by
       intro z hz
       rw [Metric.mem_ball] at hz ⊢
       calc dist z m ≤ dist z y + dist y m := dist_triangle _ _ _
-        _ < ρ + ρ := by rw [h_dy_m]; linarith
+        _ < ρ + ρ := by rw [h_dy_m]; linarith only [hz]
         _ = dist x y := by rw [hρ_def]; ring
     have h_ball_x_sub_full : Metric.ball x ρ ⊆ Metric.ball x₀ (3 * R / 4) :=
       h_ball_x_sub_m.trans h_ball_m_sub
@@ -950,7 +950,7 @@ theorem mean_value_inequality_W1p
       intro z hz
       apply hη_one
       rw [Metric.mem_ball] at hz
-      rw [Metric.mem_closedBall]; linarith
+      rw [Metric.mem_closedBall]; linarith only [hz]
     have h_eta_u_eq_u : ∀ z ∈ Metric.ball x₀ (3 * R / 4), η z * u z = u z := by
       intro z hz
       rw [h_eta_one_on_ball z hz, one_mul]
@@ -1004,8 +1004,8 @@ theorem mean_value_inequality_W1p
               (eLpNorm (fun z => ‖fderiv ℝ (φ n) z‖) (ENNReal.ofReal p)
                 (volume.restrict (Metric.ball m (dist x y)))).toReal) := by
         have h := h_triangle.trans (add_le_add h_bound_x h_bound_y_sym)
-        linarith
-      have hR'_pos : (0 : ℝ) < 3 * R / 4 := by linarith
+        linarith only [h]
+      have hR'_pos : (0 : ℝ) < 3 * R / 4 := by linarith only [hR]
       have h_phi_grad_memLp_R34_local :
           MemLp (fun z => ‖fderiv ℝ (φ n) z‖)
           (ENNReal.ofReal p) (volume.restrict (Metric.ball x₀ (3 * R / 4))) :=
@@ -1125,19 +1125,19 @@ theorem mean_value_inequality_W1p
     have h_phi_memLp_x : ∀ n, MemLp (φ n) (ENNReal.ofReal p)
         (volume.restrict (Metric.ball x ρ)) := fun n =>
       (h_phi_memLp n).mono_measure (Measure.restrict_mono_set _ (h_ball_x_sub_full.trans
-        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith)))
+        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR])))
     have h_phi_memLp_y : ∀ n, MemLp (φ n) (ENNReal.ofReal p)
         (volume.restrict (Metric.ball y ρ)) := fun n =>
       (h_phi_memLp n).mono_measure (Measure.restrict_mono_set _ (h_ball_y_sub_full.trans
-        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith)))
+        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR])))
     have h_eta_u_memLp_x : MemLp (fun z => η z * u z) (ENNReal.ofReal p)
         (volume.restrict (Metric.ball x ρ)) :=
       h_eta_u_memLp.mono_measure (Measure.restrict_mono_set _ (h_ball_x_sub_full.trans
-        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith)))
+        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR])))
     have h_eta_u_memLp_y : MemLp (fun z => η z * u z) (ENNReal.ofReal p)
         (volume.restrict (Metric.ball y ρ)) :=
       h_eta_u_memLp.mono_measure (Measure.restrict_mono_set _ (h_ball_y_sub_full.trans
-        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith)))
+        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR])))
     have h_diff_x : Tendsto
         (fun n => eLpNorm (fun z => φ n z - η z * u z) (ENNReal.ofReal p)
           (volume.restrict (Metric.ball x ρ))) atTop (𝓝 0) := by
@@ -1147,7 +1147,7 @@ theorem mean_value_inequality_W1p
       intro n
       refine eLpNorm_mono_measure _ ?_
       exact Measure.restrict_mono_set _ (h_ball_x_sub_full.trans
-        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith))
+        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR]))
     have h_diff_y : Tendsto
         (fun n => eLpNorm (fun z => φ n z - η z * u z) (ENNReal.ofReal p)
           (volume.restrict (Metric.ball y ρ))) atTop (𝓝 0) := by
@@ -1157,7 +1157,7 @@ theorem mean_value_inequality_W1p
       intro n
       refine eLpNorm_mono_measure _ ?_
       exact Measure.restrict_mono_set _ (h_ball_y_sub_full.trans
-        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith))
+        (by intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR]))
     have h_avg_x_to_eta_u : Tendsto
         (fun n => ⨍ z in Metric.ball x ρ, φ n z ∂volume) atTop
         (𝓝 (⨍ z in Metric.ball x ρ, η z * u z ∂volume)) := by
@@ -1187,9 +1187,9 @@ theorem mean_value_inequality_W1p
           (𝓝 ‖(⨍ z in Metric.ball x ρ, u z ∂volume) -
               (⨍ z in Metric.ball y ρ, u z ∂volume)‖) := by
       refine (h_avg_x_to_eta_u.sub h_avg_y_to_eta_u).norm
-    have h_R34_pos : (0 : ℝ) < 3 * R / 4 := by linarith
+    have h_R34_pos : (0 : ℝ) < 3 * R / 4 := by linarith only [hR]
     have h_ball_R34_sub : Metric.ball x₀ (3 * R / 4) ⊆ Metric.ball x₀ R := by
-      intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith
+      intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR]
     have h_R34_open : Metric.ball x₀ (3 * R / 4) = Metric.ball x₀ (3 * R / 4) := rfl
     have h_eta_eq_on : ∀ z ∈ Metric.ball x₀ (3 * R / 4), η z = 1 := h_eta_one_on_ball
     have h_R34_open' : IsOpen (Metric.ball x₀ (3 * R / 4)) := Metric.isOpen_ball
@@ -1446,7 +1446,7 @@ theorem mean_value_inequality_W1p
         (2 * (d : ℝ) * smoothHolderConst d p) * (dist x y) ^ (1 - (d : ℝ) / p) * N := by ring
     rw [h_eq_form] at h_lim_LHS_le_C_d_N
     have h_C_le : 2 * (d : ℝ) * smoothHolderConst d p ≤ C := by
-      rw [hC_def]; linarith
+      rw [hC_def]; linarith only []
     have h_step_final :
         (2 * (d : ℝ) * smoothHolderConst d p) * (dist x y) ^ (1 - (d : ℝ) / p) * N ≤
           C * (dist x y) ^ (1 - (d : ℝ) / p) * N := by
@@ -1639,7 +1639,7 @@ private theorem morrey_representative_of_W1pWitness_uniform
             (eLpNorm (fun z => ‖hu.weakGrad z‖) (ENNReal.ofReal p)
               (volume.restrict (Metric.ball x₀ R))).toReal)) := by
   classical
-  have hR34 : 0 < 3 * R / 4 := by linarith
+  have hR34 : 0 < 3 * R / 4 := by linarith only [hR]
   obtain ⟨C_sup_smooth, hC_sup_nn, h_sup_bound⟩ :=
     smooth_morrey_sup_bound_uniform (d := d) hp hR34 (x₀ := x₀)
   obtain ⟨C_pair_smooth, hC_pair_nn, h_pair_bound⟩ :=
@@ -1664,50 +1664,50 @@ private theorem morrey_representative_of_W1pWitness_uniform
     exists_smooth_cutoff_inner (d := d) (x₀ := x₀) hR
   have hχ_cont : Continuous χ := hχ_smooth.continuous
   have hΩ_open : IsOpen (Metric.ball x₀ R) := Metric.isOpen_ball
-  have h_R34_pos : (0 : ℝ) < 3 * R / 4 := by linarith
-  have h_R38_pos : (0 : ℝ) < 3 * R / 8 := by linarith
-  have h_R3_pos : (0 : ℝ) < R / 3 := by linarith
-  have h_R4_pos : (0 : ℝ) < R / 4 := by linarith
+  have h_R34_pos : (0 : ℝ) < 3 * R / 4 := by linarith only [hR]
+  have h_R38_pos : (0 : ℝ) < 3 * R / 8 := by linarith only [hR]
+  have h_R3_pos : (0 : ℝ) < R / 3 := by linarith only [hR]
+  have h_R4_pos : (0 : ℝ) < R / 4 := by linarith only [hR]
   have h_ball_R34_sub_R : Metric.ball x₀ (3 * R / 4) ⊆ Metric.ball x₀ R := by
-    intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith
+    intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR]
   have h_closedBall_R3_sub_R38 :
       Metric.closedBall x₀ (R / 3) ⊆ Metric.ball x₀ (3 * R / 8) := by
     intro z hz
-    rw [Metric.mem_closedBall] at hz; rw [Metric.mem_ball]; linarith
+    rw [Metric.mem_closedBall] at hz; rw [Metric.mem_ball]; linarith only [hz, hR]
   have h_ball_R4_sub_closedBall_R4 :
       Metric.ball x₀ (R / 4) ⊆ Metric.closedBall x₀ (R / 4) := Metric.ball_subset_closedBall
   have h_closedBall_R4_sub_R3 :
       Metric.closedBall x₀ (R / 4) ⊆ Metric.closedBall x₀ (R / 3) := by
-    intro z hz; rw [Metric.mem_closedBall] at hz ⊢; linarith
+    intro z hz; rw [Metric.mem_closedBall] at hz ⊢; linarith only [hz, hR]
   have h_ball_R4_sub_R34 :
       Metric.ball x₀ (R / 4) ⊆ Metric.ball x₀ (3 * R / 4) := by
-    intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith
+    intro z hz; rw [Metric.mem_ball] at hz ⊢; linarith only [hz, hR]
   have h_ball_R4_sub_R : Metric.ball x₀ (R / 4) ⊆ Metric.ball x₀ R :=
     h_ball_R4_sub_R34.trans h_ball_R34_sub_R
   have h_closedBall_R3_sub_R34 :
       Metric.closedBall x₀ (R / 3) ⊆ Metric.ball x₀ (3 * R / 4) := by
-    intro z hz; rw [Metric.mem_closedBall] at hz; rw [Metric.mem_ball]; linarith
+    intro z hz; rw [Metric.mem_closedBall] at hz; rw [Metric.mem_ball]; linarith only [hz, hR]
   have h_x_in_R38 : ∀ x ∈ Metric.ball x₀ (R / 4), x ∈ Metric.ball x₀ (3 * R / 4 / 2) := by
     intro x hx
     have h_eq : (3 * R / 4) / 2 = 3 * R / 8 := by ring
     rw [h_eq]
-    rw [Metric.mem_ball] at hx ⊢; linarith
+    rw [Metric.mem_ball] at hx ⊢; linarith only [hx, hR]
   have hK_compact : IsCompact (Metric.closedBall x₀ (7 * R / 8)) :=
     isCompact_closedBall x₀ (7 * R / 8)
   have hKΩ : Metric.closedBall x₀ (7 * R / 8) ⊆ Metric.ball x₀ R := by
-    intro z hz; rw [Metric.mem_closedBall] at hz; rw [Metric.mem_ball]; linarith
+    intro z hz; rw [Metric.mem_closedBall] at hz; rw [Metric.mem_ball]; linarith only [hz, hR]
   obtain ⟨φ, hφ_smooth, hφ_compact, hφ_sub, hφ_fun, hφ_grad⟩ :=
     exists_smooth_cutoff_approx (d := d) hp_one hΩ_open hK_compact hKΩ hu
       hη_smooth hη_compact hη_range hη_support
   let hw' := cutoffWitness (d := d) hp_one.le hΩ_open hu hη_smooth hη_compact hη_range
   have h_eta_one_on_R34 : ∀ z ∈ Metric.ball x₀ (3 * R / 4), η z = 1 := fun z hz => by
     apply hη_one
-    rw [Metric.mem_ball] at hz; rw [Metric.mem_closedBall]; linarith
+    rw [Metric.mem_ball] at hz; rw [Metric.mem_closedBall]; linarith only [hz]
   have h_eta_u_eq_u_on_R34 : ∀ z ∈ Metric.ball x₀ (3 * R / 4), η z * u z = u z := fun z hz => by
     rw [h_eta_one_on_R34 z hz, one_mul]
   have h_chi_one_on_R4 : ∀ z ∈ Metric.ball x₀ (R / 4), χ z = 1 := fun z hz => by
     apply hχ_one
-    rw [Metric.mem_ball] at hz; rw [Metric.mem_closedBall]; linarith
+    rw [Metric.mem_ball] at hz; rw [Metric.mem_closedBall]; linarith only [hz]
   have h_eta_u_memLp_R : MemLp (fun z => η z * u z) (ENNReal.ofReal p)
       (volume.restrict (Metric.ball x₀ R)) := hw'.memLp
   have h_phi_memLp_R : ∀ n, MemLp (φ n) (ENNReal.ofReal p)
@@ -1899,7 +1899,7 @@ private theorem morrey_representative_of_W1pWitness_uniform
           (volume.restrict (Metric.ball x₀ (3 * R / 4)))).toReal ≤ a n + a m := by
       rw [ha_def]
       have h_grad_le := h_grad_le_components_phi_nm.trans h_grad_le_sum_dev
-      linarith
+      linarith only [h_lp_diff, h_grad_le]
     have h_target : ‖φ n x - φ m x‖ ≤ C_sup_smooth * (
         (eLpNorm (fun z => φ n z - φ m z) (ENNReal.ofReal p)
           (volume.restrict (Metric.ball x₀ (3 * R / 4)))).toReal +
@@ -1911,7 +1911,7 @@ private theorem morrey_representative_of_W1pWitness_uniform
   have h_uniform_cauchy : ∀ ε > 0, ∃ N, ∀ n ≥ N, ∀ m ≥ N, ∀ x ∈ Metric.closedBall x₀ (R / 3),
       |φ n x - φ m x| < ε := by
     intro ε hε
-    have h_eps2_pos : 0 < ε / 2 := by linarith
+    have h_eps2_pos : 0 < ε / 2 := by linarith only [hε]
     have h_C_a_to_zero : Tendsto (fun n => C_sup_smooth * a n) atTop (𝓝 0) := by
       have h_eq : (0 : ℝ) = C_sup_smooth * 0 := by ring
       rw [h_eq]
@@ -1935,7 +1935,7 @@ private theorem morrey_representative_of_W1pWitness_uniform
     have h_Cam_nn : 0 ≤ C_sup_smooth * a m := mul_nonneg hC_sup_nn (ha_nn m)
     rw [abs_of_nonneg h_Can_nn] at h_C_an
     rw [abs_of_nonneg h_Cam_nn] at h_C_am
-    have h_total : C_sup_smooth * a n + C_sup_smooth * a m < ε := by linarith
+    have h_total : C_sup_smooth * a n + C_sup_smooth * a m < ε := by linarith only [h_C_an, h_C_am]
     have h_norm_eq : ‖φ n x - φ m x‖ = |φ n x - φ m x| := rfl
     rw [← h_norm_eq]
     exact h_ineq.trans_lt h_total
@@ -2225,7 +2225,7 @@ private theorem morrey_representative_of_W1pWitness_uniform
         ∑ i : Fin d, (eLpNorm (fun z => (fderiv ℝ (φ n) z) (EuclideanSpace.single i 1))
           (ENNReal.ofReal p) (volume.restrict (Metric.ball x₀ (3 * R / 4)))).toReal := by
       have := h_grad_norm_le_sum_components n
-      linarith
+      linarith only [this]
     exact mul_le_mul_of_nonneg_left h_inner hC_sup_nn
   have h_sup_ũ_pre : ∀ x ∈ Metric.ball x₀ (R / 4),
       ‖ũ x‖ ≤ C_sup_smooth * (
@@ -2269,11 +2269,11 @@ private theorem morrey_representative_of_W1pWitness_uniform
           (volume.restrict (Metric.ball x₀ (3 * R / 4)))).toReal) ≤
         Nu + (d : ℝ) * N := by
       have h_sum_le := h_sum_weakGrad_le_dN
-      linarith
+      linarith only [h_u_R34_le_R, h_sum_le]
     have h_factor_le :
         Nu + (d : ℝ) * N ≤ ((d : ℝ) + 1) * (Nu + N) := by
       have h_d_nn : (0 : ℝ) ≤ d := hd_pos.le
-      nlinarith [hN_nn, hNu_nn]
+      nlinarith only [mul_nonneg h_d_nn hNu_nn, hN_nn]
     have h_C_left :
         C_sup_smooth * ((eLpNorm u (ENNReal.ofReal p)
             (volume.restrict (Metric.ball x₀ (3 * R / 4)))).toReal +
@@ -2284,11 +2284,11 @@ private theorem morrey_representative_of_W1pWitness_uniform
     have h_C_right : C_sup_smooth * (Nu + (d : ℝ) * N) ≤
         ((d : ℝ) + 1) * C_sup_smooth * (Nu + N) := by
       have h_C_factor_nn : 0 ≤ ((d : ℝ) + 1) * C_sup_smooth :=
-        mul_nonneg (by linarith) hC_sup_nn
+        mul_nonneg (by linarith only [hd_pos]) hC_sup_nn
       have h_inner_chain : C_sup_smooth * (Nu + (d : ℝ) * N) ≤
           C_sup_smooth * ((d + 1) * (Nu + N)) :=
         mul_le_mul_of_nonneg_left h_factor_le hC_sup_nn
-      linarith
+      linarith only [h_inner_chain]
     exact h_C_left.trans h_C_right
   refine ⟨ũ, hũ_cont, h_ae_eq, ?_, ?_⟩
   · intro x hx y hy

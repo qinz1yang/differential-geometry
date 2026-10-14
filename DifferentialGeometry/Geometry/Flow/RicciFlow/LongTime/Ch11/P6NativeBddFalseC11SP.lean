@@ -351,11 +351,11 @@ theorem guard_regime_false_bdd_C11SP
   refine ⟨ε₁, hε₁, ?_⟩
   intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hb hε A hA Λ hΛ idx H t p x r
     htime hsmall hvol hx htlim hbad hguard hratio
-  obtain ⟨rho, hrho, Pl, ray, ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩, hflowPl⟩ :=
+  obtain ⟨rho, hrho, Pl, ray, hray, hflowPl⟩ :=
     hflow S F q hTower hdiag hacc hrad hord hb hε A hA Λ hΛ idx t p x r htime hsmall hvol hx htlim
       hbad hguard hratio
   obtain ⟨W, hWc, qW, delta, hdelta, hK, hcover, hcone, xW, hxW, hQW, c, hc, hlower, B, hB⟩ :=
-    hconeA1 Pl rho hrho ⟨ray, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
+    hconeA1 Pl rho hrho ⟨ray, hray⟩
   exact guard_cone_flow_exclusion_C11SP Pl W hWc (hflowPl W) qW delta hdelta hK hcover hcone
     xW hxW hQW c hc hlower ⟨B, hB⟩
 
@@ -756,8 +756,8 @@ theorem guard_flowAtConePoints_bdd_C11SP
     rfl
   have hhighSegment : Tendsto (fun n =>
       metricScalarAt (metric (f n)) (γ n (ell n)) / Q' (f n)) atTop atTop := by
-    convert hhigh using 1
-    funext n
+    apply hhigh.congr'
+    filter_upwards [] with n
     rw [(hends n).2.1]
   have hnecks := eventually_stage_ray_necks_of_timeCore_CXSP hb hε
     Awork hAwork idx' t' p' anchor' r' htime' hsmall' hvol' htlim'

@@ -314,7 +314,7 @@ theorem bufferedMap_image_volume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st �
     simp only [ContinuousLinearMap.comp_apply, mfderiv_subtype_val_apply]
     have hup := bufferedMap_metric_upper_O27 hst hD t ht x.val (hsub hx) v
     have hnn := metric_inner_self_nonneg (Hm).metric x.val v
-    have hδ' : (1 + acc t) ≤ 5 / 4 := by linarith
+    have hδ' : (1 + acc t) ≤ 5 / 4 := by linarith only [hδ]
     calc _ ≤ (1 + acc t) * (Hm).metric.inner x.val v v := hup
       _ ≤ _ := mul_le_mul_of_nonneg_right hδ' hnn
   have hle := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.riemannianVolumeMeasure_le_on ((Hm).metric.restrictOpen (dom t)) gp
@@ -346,7 +346,7 @@ theorem bufferedMap_ballVolume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ 
     ballVolume (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t))
         (mp t ht y) r ≤ ENNReal.ofReal 2 * ballVolume (Hm).metric y 4 := by
   have hδpos := hD.2.2.2.2.1 t ht
-  have hpos : 0 < 1 - acc t := by linarith
+  have hpos : 0 < 1 - acc t := by linarith only [hδ]
   have hsq : 0 < Real.sqrt (1 - acc t) := Real.sqrt_pos.mpr hpos
   have hn4 : 4 ≤ (acc t)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hδpos]
@@ -354,15 +354,15 @@ theorem bufferedMap_ballVolume_le_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ 
     exact hδ
   set R : ℝ := r / Real.sqrt (1 - acc t) with hR
   have hRr : R * Real.sqrt (1 - acc t) = r := by
-    rw [hR]; field_simp
+    exact div_mul_cancel₀ r hsq.ne'
   have hRpos : 0 < R := div_pos hr hsq
   have hR2 : R ^ 2 * (1 - acc t) = r ^ 2 := by
     rw [← hRr, mul_pow, Real.sq_sqrt hpos.le]
   have hR4 : R < 4 := by
-    have : R ^ 2 < 4 ^ 2 := by nlinarith [sq_nonneg R]
-    exact lt_of_pow_lt_pow_left₀ 2 (by norm_num) this
+    rw [hR, div_lt_iff₀ hsq]
+    nlinarith only [hr8, hδ, Real.sq_sqrt hpos.le, hsq]
   have hcap := bufferedMap_ball_subset_image_O27 hst hD t ht y hy hRpos (hR4.le.trans hn4)
-    (by linarith)
+    (by linarith only [hδ])
   rw [hRr] at hcap
   have hvol := bufferedMap_image_volume_le_O27 hst hD t ht y hy (hR4.le.trans hn4) hδ
   have hclosed : riemannianClosedBallOf (Hm).metric y R ⊆

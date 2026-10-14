@@ -102,11 +102,11 @@ theorem exists_strongNeck_of_shrinkingCylinderCover_trivialModel
           2 * (C.extinctionTime - t) *
             (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w + a * b := by
     have heq : (d : Cylinder → P.M) = C.projection := funext hd
-    rw [heq]
-    exact C.projection_metric
+    exact heq.symm ▸ C.projection_metric
   obtain ⟨p, e, hmarked, _, hmetric⟩ := exists_marked_normalized_cylinder
     P.S.base.metric C.extinctionTime C.extinctionTime_pos d hproduct P.basepoint hbase
-  have hscalar : P.S.scalar 0 (e (p, 0)) = 1 := by rw [hmarked]; exact hbase
+  have hscalar : P.S.scalar 0 (e (p, 0)) = 1 :=
+    (congrArg (P.S.scalar 0) hmarked).trans hbase
   have hinner : ∀ s : ℝ, s ≤ 0 → ∀ y : Cylinder, ∀ v w : TangentSpace IC y,
       (Diffeomorph.pullbackMetricCross (P.S.base.metric s) e).inner y v w =
         (cylinderReferenceMetric s).inner y v w := by
@@ -119,7 +119,7 @@ theorem exists_strongNeck_of_shrinkingCylinderCover_trivialModel
   · have hN : ∃ N : StrongNeck P.S eps (e (p, 0)) 0,
         N.map = e.toPartialDiffeomorph ∧ N.center = p :=
       ⟨strongNeckOfNormalizedCylinder P.S e p hscalar hinner heps hsmall, rfl, rfl⟩
-    rwa [hmarked] at hN
+    exact hmarked ▸ hN
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -275,7 +275,8 @@ theorem exists_spatialNeck_of_shrinkingCylinderCover_diagonalModel
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
     ∃ p : P.M, Nonempty (SpatialNeck (P.S.base.metric 0) eps p) := by
   obtain ⟨N, _⟩ := exists_spatialNeck_of_shrinkingCylinderCover_diagonalModel_at
-    P C hmodel hbase heps hsmall (sphereEquator 0) (eps⁻¹ + 1) (by linarith)
+    P C hmodel hbase heps hsmall (sphereEquator 0) (eps⁻¹ + 1)
+      (le_add_of_nonneg_right zero_le_one)
   exact ⟨_, ⟨N⟩⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

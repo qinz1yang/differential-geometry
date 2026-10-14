@@ -84,11 +84,14 @@ theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_trivial_EC_BCF2K {β₂ Δ :
     hΛ hΛs hs' hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hμΔ oM
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro _ F i hi q hq hηq htq hq35 hZ hS
-  have hΔ0 : 0 < Δ := by linarith
-  have hLΛ := bcf02_register_lipschitz_BCF2K (by linarith) hΛ hΛs hs'
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hΔ
+  have hLΛ := bcf02_register_lipschitz_BCF2K
+    (le_trans (by norm_num : (1 : ℝ) ≤ 2) hΔ) hΛ hΛs hs'
   obtain ⟨hERR, hFM⟩ := F.toLocalPacketsOnB.trivialChain_err_fm_BCF2K hΔ0
     (by norm_num : (0 : ℝ) < 1)
-  exact hR W g ĝ hle ρ hρ hbcp (c₃ := 1) hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 (by linarith)
+  have hc₃ : (1 : ℝ) ≤ Δ / 2 :=
+    (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).2 (by simpa only [one_mul] using hΔ)
+  exact hR W g ĝ hle ρ hρ hbcp (c₃ := 1) hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hc₃
     hσL hbη h3b hbH hLΛ hμΔ oM F
     (fun (x j : W.pieceInterior ⊤) => (ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x),
       ρ j * F.edgeB.cutoff_BAUGA j x)) id

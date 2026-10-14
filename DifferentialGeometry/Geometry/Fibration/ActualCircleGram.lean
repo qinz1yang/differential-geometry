@@ -116,15 +116,15 @@ theorem circleAdapted_gram_lower_KA2
   set t : ℝ := 1000000 with ht
   have hβinv : 10000000 ≤ (β 2)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hβpos]
-    linarith
+    linarith only [hβ]
   have hxB : x ∈ ball j (β 2)⁻¹ := by
     rw [mem_ball]
-    linarith
+    linarith only [hxj, hβinv]
   have hjB : j ∈ ball j (β 2)⁻¹ := mem_ball_self (by positivity)
   have hbase : sp.toFun j = WithLp.toLp 2 ((0 : ℝ²), a) := sp.basepoint
   have hsx : dist (sp.toFun x) (sp.toFun j) ≤ dist x j + β 2 := by
     have := sp.distortion x hxB j hjB
-    linarith [(abs_le.mp this).2]
+    linarith only [(abs_le.mp this).2]
   let ystar : WithLp 2 (ℝ² × Yt) :=
     WithLp.toLp 2 ((sp.toFun x).fst + t • ξ, (sp.toFun x).snd)
   have h1 : dist ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst = t := by
@@ -135,9 +135,10 @@ theorem circleAdapted_gram_lower_KA2
   have hy0 : dist ystar (WithLp.toLp 2 ((0 : ℝ²), a)) < (β 2)⁻¹ - β 2 := by
     rw [← hbase]
     have := dist_triangle ystar (sp.toFun x) (sp.toFun j)
-    nlinarith
+    linarith only [this, hy1, hsx, hxj, hβ, hβinv, ht]
   have hcov := sp.coverage ystar hy0
-  have hlt : infDist ystar (sp.toFun '' ball j (β 2)⁻¹) < 2 * β 2 := by linarith
+  have hlt : infDist ystar (sp.toFun '' ball j (β 2)⁻¹) < 2 * β 2 := by
+    linarith only [hcov, hβpos]
   obtain ⟨_, ⟨z, hzB, rfl⟩, hzd⟩ := (Metric.infDist_lt_iff sp.image_nonempty).mp hlt
   have hxz := sp.distortion x hxB z hzB
   have hdsx : |dist (sp.toFun x) (sp.toFun z) - t| ≤ 2 * β 2 := by
@@ -146,20 +147,20 @@ theorem circleAdapted_gram_lower_KA2
     have e3 := dist_comm ystar (sp.toFun x)
     have e4 := dist_comm (sp.toFun z) (sp.toFun x)
     rw [abs_le]
-    constructor <;> linarith
+    constructor <;> linarith only [e1, e2, e3, e4, hy1, hzd]
   have hdxz : |dist x z - t| ≤ 3 * β 2 := by
     rw [abs_le] at hxz hdsx ⊢
-    constructor <;> linarith [hxz.1, hxz.2, hdsx.1, hdsx.2]
+    constructor <;> linarith only [hxz.1, hxz.2, hdsx.1, hdsx.2]
   have hd0 : 201 < dist x z := by
     have := (abs_le.mp hdxz).1
-    linarith
+    linarith only [this, hβ, ht]
   have hzj : dist z j < 201 * 10000 := by
     have hzj' := sp.distortion z hzB j hjB
     have f1 := dist_triangle (sp.toFun z) ystar (sp.toFun j)
     have f2 := dist_triangle ystar (sp.toFun x) (sp.toFun j)
     have f3 := dist_comm (sp.toFun z) ystar
     have := (abs_le.mp hzj').1
-    linarith
+    linarith only [this, f1, f2, f3, hzd, hy1, hsx, hxj, hβ, ht]
   have hzB' : z ∈ ball j (201 * 10000) := hzj
   have hxB200 : x ∈ ball j 200 := hxj
   have hfin : riemannianEDist 𝓘(ℝ, E3) x z ≠ ⊤ := by
@@ -169,7 +170,7 @@ theorem circleAdapted_gram_lower_KA2
   have hdlen : (riemannianEDist 𝓘(ℝ, E3) x z).toReal = dist x z := by
     rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
   rw [hdlen] at hlen
-  have hdpos : 0 < dist x z := by linarith
+  have hdpos : 0 < dist x z := by linarith only [hd0]
   let w : TangentSpace 𝓘(ℝ, E3) x := (dist x z)⁻¹ • v
   have hvpos : 0 < gR.inner x v v := Real.sqrt_pos.mp (hlen ▸ hdpos)
   have hvv : gR.inner x v v = dist x z ^ 2 := by
@@ -211,15 +212,23 @@ theorem circleAdapted_gram_lower_KA2
       exact hdxz
     rw [div_eq_mul_inv]
     have hi : 0 < (dist x z)⁻¹ := inv_pos.mpr hdpos
-    nlinarith [norm_nonneg e]
+    calc
+      (dist x z)⁻¹ * |t - dist x z| + (dist x z)⁻¹ * ‖e‖ ≤
+          (dist x z)⁻¹ * (3 * β 2) + (dist x z)⁻¹ * (2 * β 2) :=
+        add_le_add (mul_le_mul_of_nonneg_left h3 hi.le)
+          (mul_le_mul_of_nonneg_left hen.le hi.le)
+      _ = 5 * β 2 * (dist x z)⁻¹ := by ring
   have hsmall : 5 * β 2 / dist x z ≤ β 2 := by
     rw [div_le_iff₀ hdpos]
-    nlinarith
+    calc
+      5 * β 2 ≤ dist x z * β 2 :=
+        mul_le_mul_of_nonneg_right (by linarith only [hd0]) hβpos.le
+      _ = β 2 * dist x z := mul_comm _ _
   calc ‖mvfderiv 𝓘(ℝ, E3) η x w - ξ‖
       ≤ ‖mvfderiv 𝓘(ℝ, E3) η x w - (dist x z)⁻¹ • ((sp.toFun z).fst - (sp.toFun x).fst)‖ +
           ‖(dist x z)⁻¹ • ((sp.toFun z).fst - (sp.toFun x).fst) - ξ‖ :=
         norm_sub_le_norm_sub_add_norm_sub _ _ _
-    _ < γ + β 2 := by linarith
+    _ < γ + β 2 := by linarith only [hT', hkey, hsmall]
 
 /-- **The upper Gram bound of the circle coordinate**: `‖dη_j(w)‖ ≤ (1 + γ)√(ρ(j)⁻² g(w, w))` on
 `B(j, 200ρ(j))`. -/
@@ -271,6 +280,6 @@ theorem tcp01_gram
       have := abs_real_inner_le_norm (u - ξ) ξ
       rwa [hξ, mul_one] at this
     rw [h1, h2]
-    linarith [(abs_le.mp h3).1]
+    linarith only [hlt, (abs_le.mp h3).1]
 
 end DifferentialGeometry.Geometry.Collapse

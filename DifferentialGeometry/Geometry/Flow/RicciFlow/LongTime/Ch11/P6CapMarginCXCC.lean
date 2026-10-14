@@ -273,8 +273,8 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
   obtain ⟨L, deep, hA⟩ := hcap
   obtain ⟨v, nk, hnk⟩ := hW L deep hA
   have hηpos : 0 < η := W.eps_pos
-  have hη'pos : 0 < η' := by linarith
-  have heta : 13000 * η < 1 / 11 := by linarith
+  have hη'pos : 0 < η' := by linarith only [hηpos, hη]
+  have heta : 13000 * η < 1 / 11 := by linarith only [hη, hη']
   obtain ⟨Ψ, hΨx, hUsub, hΨU, L', hL'tube, hfront', v', nk', hnk'⟩ :=
     L.exists_collar_extension_CXCC W.domain.compact nk hnk hη hη'
   have hQ : 0 < metricScalarAt g x := W.Q_pos
@@ -291,7 +291,7 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
   have hQvb := W.scalar_bounds v hvU
   have hsVle : Real.sqrt (metricScalarAt g v) ≤
       Real.sqrt C2 * Real.sqrt (metricScalarAt g x) := by
-    rw [← Real.sqrt_mul (by linarith)]
+    rw [← Real.sqrt_mul (by linarith only [hC2])]
     exact Real.sqrt_le_sqrt hQvb.2
   obtain ⟨a, ha_def⟩ : ∃ a : ℝ, a = (Real.sqrt (metricScalarAt g x))⁻¹ := ⟨_, rfl⟩
   obtain ⟨b, hb_def⟩ : ∃ b : ℝ, b = (Real.sqrt (metricScalarAt g v))⁻¹ := ⟨_, rfl⟩
@@ -305,29 +305,29 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
   have hC1 : 1 ≤ C1 := by
     by_contra h
     have : C1 * a < 1 * a := mul_lt_mul_of_pos_right (lt_of_not_ge h) ha
-    linarith
+    linarith only [har, hrC, this]
   have hbca : b ≤ Real.sqrt C2 * a := by
     have hsQle : Real.sqrt (metricScalarAt g x) ≤
         Real.sqrt C2 * Real.sqrt (metricScalarAt g v) := by
-      rw [← Real.sqrt_mul (by linarith)]
+      rw [← Real.sqrt_mul (by linarith only [hC2])]
       apply Real.sqrt_le_sqrt
       have h := hQvb.1
-      rw [inv_mul_le_iff₀ (by linarith)] at h
+      rw [inv_mul_le_iff₀ (by linarith only [hC2])] at h
       exact h
     rw [ha_def, hb_def, ← div_eq_mul_inv, le_div_iff₀ hsQ, ← div_eq_inv_mul,
       div_le_iff₀ hsV]
-    linarith
+    linarith only [hsQle]
   have hacb : a ≤ Real.sqrt C2 * b := by
     rw [ha_def, hb_def, ← div_eq_mul_inv, le_div_iff₀ hsV, ← div_eq_inv_mul,
       div_le_iff₀ hsQ]
-    linarith
+    linarith only [hsVle]
   obtain ⟨m0, hm0_def⟩ : ∃ m0 : ℝ, m0 = 1 / (10 * C1 * Real.sqrt C2) := ⟨_, rfl⟩
   have hprod : 0 < 10 * C1 * Real.sqrt C2 := by positivity
   have hm0 : 0 < m0 := by rw [hm0_def]; positivity
   have hm1 : m0 ≤ 1 / 10 := by
     have hc2 : 1 ≤ Real.sqrt C2 := Real.one_le_sqrt.mpr hC2
     rw [hm0_def, div_le_div_iff₀ hprod (by norm_num)]
-    nlinarith
+    nlinarith only [hC1, hc2]
   have hmr : m0 * r ≤ b / 10 := by
     have h1 : m0 * r ≤ m0 * (C1 * a) := mul_le_mul_of_nonneg_left hrC hm0.le
     have h2 : m0 * (C1 * a) = a / (10 * Real.sqrt C2) := by
@@ -335,8 +335,8 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
       field_simp
     have h3 : a / (10 * Real.sqrt C2) ≤ b / 10 := by
       rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-      nlinarith [hacb]
-    linarith
+      nlinarith only [hacb]
+    linarith only [h1, h2, h3]
   obtain ⟨hN1, hN2, hN4, hN5⟩ := margin_numerics_CXCC ha hb har hmr hm0 hm1
   have hγ_eq : 4 / 5 * b = (4 / 5) / Real.sqrt (metricScalarAt g v) := by
     rw [hb_def, ← div_eq_mul_inv]
@@ -350,12 +350,12 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
   have hinner : riemannianBallOf g x (r + 4 / 5 * b) ⊆ Ψ '' W.domain.carrier := by
     rw [hγ_eq]
     refine L.ball_subset_of_level_two_CXCC nk hnk heta W.domain.compact.isClosed
-      (by linarith) ?_ hxint hfront'
+      (by linarith only [ha, har]) ?_ hxint hfront'
     rw [hr_def]
     exact W.ball_inside
   have houter : Ψ '' W.domain.carrier ⊆ riemannianBallOf g x (2 * r + 101 / 100 * b) := by
     rw [hδ_eq]
-    refine nk.subset_ball_of_levels_CXCC heta (by linarith) ?_ hlev1 hΨU
+    refine nk.subset_ball_of_levels_CXCC heta (by linarith only [ha, har]) ?_ hlev1 hΨU
     rw [hr_def]
     exact W.inside_ball
   have hdepth : ∀ y ∈ L'.tube,
@@ -370,32 +370,32 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
       field_simp
     rw [h2]
     rw [← hγ_eq] at h
-    linarith
+    linarith only [h, hN4]
   have hdeep' : ∀ y ∈ L'.tube,
       10000 / Real.sqrt (metricScalarAt g x) ≤ metricDistance g x y := fun y hy =>
-    (div_le_div_of_nonneg_right (by linarith) hsQ.le).trans (hdepth y hy)
+    (div_le_div_of_nonneg_right (by linarith only [hm0]) hsQ.le).trans (hdepth y hy)
   have hvol : W.alternative.requiresVolume := by rw [hA]; trivial
   obtain ⟨hsc, hrm⟩ := nk.extension_bounds_CXCC heta hC2 hQ hQvb W.scalar_bounds W.rm_bound hΨU
   -- the new witness
   let D' : CompactDomain M := W.domain.map Ψ.toPartialDiffeomorph (fun y _ => mem_univ y)
   have hD'c : D'.carrier = Ψ '' W.domain.carrier := rfl
-  have hR0 : 0 ≤ R := le_trans (mul_pos (by linarith) ha).le hN1
+  have hR0 : 0 ≤ R := le_trans (mul_pos (by linarith only [hm0]) ha).le hN1
   have flower : (Real.sqrt (metricScalarAt g x))⁻¹ ≤ R := by
     rw [← ha_def]
-    exact le_trans (le_mul_of_one_le_left ha.le (by linarith)) hN1
+    exact le_trans (le_mul_of_one_le_left ha.le (by linarith only [hm0])) hN1
   have fupper : R ≤ (C1 + Real.sqrt C2) / Real.sqrt (metricScalarAt g x) := by
     rw [div_eq_mul_inv, ← ha_def]
     have h1 : 0 ≤ Real.sqrt C2 * a := by positivity
     have e : (C1 + Real.sqrt C2) * a = C1 * a + Real.sqrt C2 * a := by ring
     rw [e]
-    linarith
+    linarith only [hN5, hrC, hbca, hb]
   have fball : riemannianBallOf g x R ⊆ D'.carrier :=
     (riemannianBallOf_mono g x hN5).trans hinner
   have finside : D'.carrier ⊆ riemannianBallOf g x (2 * R) := by
     refine houter.trans (riemannianBallOf_mono g x ?_)
     have := mul_nonneg hm0.le hR0
     have e : (2 - m0) * R = 2 * R - m0 * R := by ring
-    linarith
+    linarith only [hN2, this, e]
   have fvol : ENNReal.ofReal ((1200 * C2)⁻¹ /
       (metricScalarAt g x * Real.sqrt (metricScalarAt g x))) ≤
         riemannianVolumeMeasure I3 M g D'.carrier := by
@@ -403,7 +403,7 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
     refine le_trans ?_ ((W.volume hvol).trans (MeasureTheory.measure_mono hUsub))
     apply ENNReal.ofReal_le_ofReal
     apply div_le_div_of_nonneg_right _ (by positivity)
-    exact inv_anti₀ (by linarith) (by linarith)
+    exact inv_anti₀ (by linarith only [hC2]) (by linarith only [hC2])
   have fgrad : ∀ w : TangentSpace I3 x,
       |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt g) x w)| ≤
         1200 * C2 * metricScalarAt g x * Real.sqrt (metricScalarAt g x) *
@@ -411,11 +411,11 @@ theorem exists_hasMargins_of_cap_CXCC {η η' C1 C2 m : ℝ} (hη : 13000 * η �
     apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
     apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)
     apply mul_le_mul_of_nonneg_right _ hQ.le
-    linarith)
+    linarith only [hC2])
   let W' : SpatialCanonicalWitness g η' (C1 + Real.sqrt C2) (1200 * C2) x :=
     { Q_pos := hQ
       eps_pos := hη'pos
-      eps_lt_one := by linarith
+      eps_lt_one := by linarith only [hη']
       domain := D'
       center_inside := hxint
       radius := R

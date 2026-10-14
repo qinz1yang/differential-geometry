@@ -429,29 +429,10 @@ theorem exists_integral_indicator_tsupp_raw_sq_le_const_mul_h1NormSq
       (I := I) (M := M) (E := E) g r s α
   refine ⟨C, hC_nn, ?_⟩
   intro S Idx Jdx
-  have h_smoothCc' :
-      eLpNorm (fun b : M =>
-          (tsupport (fun x : M =>
-              ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).indicator
-            (fun b' : M => scalarOnE (I := I) α
-              (tensorChartComponentRaw (I := I) (M := M)
-                g r s S.toCcTensor α Idx Jdx)
-              (extChartAt I α b')) b) 2
-        (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-        ENNReal.ofReal C *
-          ENNReal.ofReal
-            (tensorL2Norm (I := I) (M := M) g r s
-              S.toCcTensor.toFun) :=
-    h_smoothCc S.toCcTensor Idx Jdx
-  have h_rhs_le :
-      ENNReal.ofReal C *
-        ENNReal.ofReal
-          (tensorL2Norm (I := I) (M := M) g r s S.toCcTensor.toFun) ≤
-        ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) :=
-    mul_le_mul_of_nonneg_left
+  exact (h_smoothCc S.toCcTensor Idx Jdx).trans
+    (mul_le_mul_of_nonneg_left
       (ofReal_tensorL2Norm_le_norm_ennreal (I := I) (M := M) g r s S)
-      (by exact zero_le)
-  exact h_smoothCc'.trans h_rhs_le
+      (by exact zero_le))
 
 end RawAtoms
 
@@ -576,23 +557,15 @@ theorem exists_eLpNorm_sq_pou_mul_sqrt_sum_christoffel_correction_le_const_mul_h
             (fun b' => T.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b k‖ ^ 2 ≤
           M_F ^ 2 * ‖T.toSection b‖ ^ 2 := by
       intro k
-      have hbnd := hM_F_input T hb k
-      have hLHS_nn : 0 ≤ ‖chartTensorRSInputSlotCorrection (I := I) r s g α
-          (fun b' => T.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b k‖ :=
-        norm_nonneg _
-      have := mul_self_le_mul_self hLHS_nn hbnd
-      nlinarith [this, sq_nonneg M_F, norm_nonneg (T.toSection b)]
+      simpa only [← sq, mul_pow] using
+        (mul_self_le_mul_self (norm_nonneg _) (hM_F_input T hb k))
     have h_out_each : ∀ l : Fin s,
         ‖chartTensorRSOutputSlotCorrection (I := I) r s g α
             (fun b' => T.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b l‖ ^ 2 ≤
           M_F ^ 2 * ‖T.toSection b‖ ^ 2 := by
       intro l
-      have hbnd := hM_F_output T hb l
-      have hLHS_nn : 0 ≤ ‖chartTensorRSOutputSlotCorrection (I := I) r s g α
-          (fun b' => T.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b l‖ :=
-        norm_nonneg _
-      have := mul_self_le_mul_self hLHS_nn hbnd
-      nlinarith [this, sq_nonneg M_F, norm_nonneg (T.toSection b)]
+      simpa only [← sq, mul_pow] using
+        (mul_self_le_mul_self (norm_nonneg _) (hM_F_output T hb l))
     have h_in_sum : (∑ k : Fin r,
           ‖chartTensorRSInputSlotCorrection (I := I) r s g α
               (fun b' => T.toSection b') (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) b k‖ ^ 2) ≤

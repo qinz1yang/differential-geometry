@@ -206,7 +206,8 @@ theorem circleBase_chart_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
   rw [← h2, circleBase_BAS]
   ext y
   simp only [mem_inter_iff]
-  tauto
+  exact ⟨fun h => ⟨⟨h.1.1, h.2⟩, h.1.2⟩,
+    fun h => ⟨⟨h.1.1, h.2⟩, h.1.2⟩⟩
 
 /-- `Θ₂` is smooth at every point of the edge patch `V_j⁰`. -/
 theorem theta_contDiffAt_edgePatch_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
@@ -359,15 +360,15 @@ theorem slimBase_chart_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c
   rw [← h2, slimBase_BAS]
   ext y
   simp only [mem_inter_iff]
-  tauto
+  exact ⟨fun h => ⟨⟨h.1.1, h.2⟩, h.1.2⟩,
+    fun h => ⟨⟨h.1.1, h.2⟩, h.1.2⟩⟩
 
 /-- **No merging at every stage** (CGP08): `Θ_st` is injective on the marked base `V_st⁰`. -/
 theorem theta_injOn_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (st : Fin 3) : InjOn (C.Θ_BAS st) (C.markedBase_BAS st) := by
-  fin_cases st
-  · exact C.theta_injOn_circle_BAS R
-  · exact C.theta_injOn_edge_BAS R
-  · exact C.theta_injOn_slim_BAS
+  exact Fin.cases (C.theta_injOn_circle_BAS R) (fun i =>
+    Fin.cases (C.theta_injOn_edge_BAS R) (fun j =>
+      Fin.cases C.theta_injOn_slim_BAS (fun k => Fin.elim0 k) j) i) st
 
 /-- The restricted carrier `D_st = B⁶_st ∩ f_st⁻¹(V_st⁰)` (draft 59 §4 seventh step; D71-11). -/
 def carrier_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (st : Fin 3) : Set X :=

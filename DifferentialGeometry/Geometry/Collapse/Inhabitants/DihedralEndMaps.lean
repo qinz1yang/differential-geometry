@@ -716,10 +716,8 @@ theorem dihedralEndMap_projection_formula (L : ℝ) (hL : 0 < L) (b : Bool)
     dihedralEndMap.{u} L hL b A (dihedralEndProjection (sphereCylinderRechartDiffeomorph p)) =
       dihedralStandardPresentation.proj
         ((sphereDiffeo (n := 2) A) p.1, (if b then L - p.2 else p.2) / (2 * L)) := by
-  have h : dihedralEndMap L hL b A (dihedralEndProjection (sphereCylinderRechartDiffeomorph p)) =
-      dihedralEndRawMap L hL b A p := congrFun (dihedralEndMap_comp L hL b A)
-        (sphereCylinderRechartDiffeomorph p)
-  exact h.trans (dihedralEndRawMap_formula L hL b A p)
+  exact (congrFun (dihedralEndMap_comp L hL b A)
+    (sphereCylinderRechartDiffeomorph p)).trans (dihedralEndRawMap_formula L hL b A p)
 theorem dihedralEndMovingMap_anchor (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (σ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) (s c : ℝ) :
@@ -727,8 +725,8 @@ theorem dihedralEndMovingMap_anchor (L : ℝ) (hL : 0 < L) (b : Bool)
       (dihedralEndProjection (sphereCylinderRechartDiffeomorph (σ, c))) =
       dihedralStandardPresentation.proj
         ((sphereDiffeo (n := 2) A) σ, (if b then L - (c + s) else c + s) / (2 * L)) := by
-  change dihedralEndMap L hL b A (dihedralOddShearDiffeomorph σ s
-    (dihedralEndProjection (sphereCylinderRechartDiffeomorph (σ, c)))) = _
-  rw [dihedralOddShearDiffeomorph_anchor, dihedralEndMap_projection_formula]
+  exact (congrArg (dihedralEndMap L hL b A)
+    (dihedralOddShearDiffeomorph_anchor σ s c)).trans
+      (dihedralEndMap_projection_formula L hL b A (σ, c + s))
 
 end DifferentialGeometry.Geometry.Collapse

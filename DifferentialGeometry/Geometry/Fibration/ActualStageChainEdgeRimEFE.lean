@@ -89,12 +89,11 @@ theorem edge_rim_point_EFE (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤
   have hw : (cc : Ĉ.toChain.finalBase_BAS 1).1 ∈ Ĉ.edgeBase_EDP23 := ⟨cc.1.2, cc.2⟩
   obtain ⟨φ, -, -, hbd⟩ := Ĉ.edgeBase_fibre_disk_EDP23 hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
     hβc1 hw
-  have hx : (φ ∘ cellBoundaryInclusion 2) ⟨EuclideanSpace.single (0 : Fin 2) (1 : ℝ), by simp⟩ ∈
-      range (φ ∘ cellBoundaryInclusion 2) := mem_range_self _
+  let y := (φ ∘ cellBoundaryInclusion 2) ⟨EuclideanSpace.single (0 : Fin 2) (1 : ℝ), by simp⟩
+  have hx : y ∈ range (φ ∘ cellBoundaryInclusion 2) := mem_range_self _
   rw [hbd] at hx
   obtain ⟨h1, h2⟩ := hx
-  have hys : (φ (cellBoundaryInclusion 2 ⟨EuclideanSpace.single (0 : Fin 2) (1 : ℝ), by simp⟩)) ∈
-      Ĉ.edgeSource_EFE := Ĉ.mem_edgeSource_EFE hΔ2 (h1 ▸ cc.2) h2.le
+  have hys : y ∈ Ĉ.edgeSource_EFE := Ĉ.mem_edgeSource_EFE hΔ2 (h1 ▸ cc.2) h2.le
   refine ⟨⟨_, hys⟩, Subtype.ext (Subtype.ext h1), h2⟩
 
 /-- **The rank of `(T − 4Δ, F)` at a rim point, ambient form** (field `rank` of `CornerRank74`;

@@ -601,9 +601,7 @@ private theorem dLieCovGradVal_toNabla {d : ℕ} (g₀ : SmoothRiemannianMetric 
           (unitEvalSection (I := I) (M := M) g₀ d F) x v0) m := by
   rw [covGrad_apply_unit_eval (I := I) (M := M) g₀ d F x (Fin.cons v0 m)]
   have hzero : (Fin.cons v0 m : Fin (d + 1) → TangentSpace I x) 0 = v0 := rfl
-  have htail : Matrix.vecTail (Fin.cons v0 m) = m := by
-    funext j
-    simp [Matrix.vecTail]
+  have htail : Matrix.vecTail (Fin.cons v0 m) = m := rfl
   rw [hzero, htail, tensorCovDerivAt_def (I := I) (M := M) g₀ 0 d F x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x v0),
     ContinuousLinearEquiv.symm_apply_apply,
@@ -763,7 +761,7 @@ private theorem dLieNabla3_consEval_leibnizDefect
       Fin.cons u (fun i => Fin.elim0 i) := by
     intro u; funext k; refine Fin.cases rfl (fun j => j.elim0) k
   rw [hfin1 ((LeviCivita (I := I) g₀).toFun (fun b => C b) x v), hfin1 (C x)]
-  ring
+  abel
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -873,7 +871,7 @@ private theorem dLieFlatCovGradVal_eval (g₀ : SmoothRiemannianMetric I M)
   rw [dLie_eval_g0Flat (I := I) g₀ x (V x)
     ((LeviCivita (I := I) g₀).toFun (fun y => Tf y) x z)]
   rw [hTfx]
-  ring
+  exact add_sub_cancel_right _ _
 
 private noncomputable def dLieLoweredPack (g₀ gm gA gB : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 0 3 :=
@@ -1496,7 +1494,7 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
     abel
   rw [hsplit Af, hsplit Bf, hsplit Uf, hAfx, hBfx, hUfx]
   simp only [map_sub, sub_apply]
-  ring
+  abel
 
 omit [SigmaCompactSpace M] in
 private theorem dLieTheta_toModel (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)

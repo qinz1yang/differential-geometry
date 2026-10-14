@@ -747,17 +747,13 @@ theorem image_boundary_eq_shellMap_zero :
 theorem collarMap_eq_shellMap {z : ClosureSphere.{u}} {s : ℝ} (hs1 : -1 < s) (hs0 : s ≤ 0) :
     P.collarMap f c η (z, s) =
       P.shellMap f c η (z, ⟨1 + s / 4, by linarith only [hs1], by linarith only [hs0]⟩) := by
-  unfold collarMap shellMap pushCollarRadial pushShellRadial
-  congr 3
-  change 1 + η + η / 4 * s = 1 + η * (1 + s / 4)
-  ring
+  exact congrArg (fun a : ℝ => P.transfer f (c (a • (z.down : EuclideanSpace ℝ (Fin 3)))))
+    (show 1 + η + η / 4 * s = 1 + η * (1 + s / 4) by ring)
 
 theorem collarMap_zero (z : ClosureSphere.{u}) :
     P.collarMap f c η (z, 0) = P.shellMap f c η (z, iccOne) := by
-  unfold collarMap shellMap pushCollarRadial pushShellRadial
-  congr 3
-  change 1 + η + η / 4 * 0 = 1 + η * 1
-  ring
+  exact congrArg (fun a : ℝ => P.transfer f (c (a • (z.down : EuclideanSpace ℝ (Fin 3)))))
+    (show 1 + η + η / 4 * 0 = 1 + η * 1 by ring)
 
 include hf hc hr hη hη4 in
 theorem pushHeight_collarMap {p : ClosureSphere.{u} × ℝ} (hp : p.2 ∈ Ioo (-1 : ℝ) 1) :

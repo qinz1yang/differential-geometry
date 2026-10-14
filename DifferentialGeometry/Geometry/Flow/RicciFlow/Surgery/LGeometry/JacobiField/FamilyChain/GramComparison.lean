@@ -268,6 +268,21 @@ private theorem lGramDeriv_last (hn : 0 < ch.n) (hv : 0 < v) :
     exact ricciAt_congr_point _ _ hpt _ _ _ _ (hFd i) (hFd j)
   rw [hN, hR]
 
+private theorem half_trace_le_algebra (v L A R N : ℝ) (hv : 0 < v)
+    (hN : N ≤ 2 * ((v * L / 4 - v ^ 3 * R - A / 4) / v ^ 2 +
+      3 * v / (2 * v ^ 2))) :
+    (1 / 2) * ((1 / (2 * v)) * (N + N) + 2 * R) ≤
+      L / (4 * v ^ 2) - A / (4 * v ^ 3) + 3 / (2 * v ^ 2) := by
+  have hc : 0 ≤ 1 / (2 * v) := by positivity
+  have key := mul_le_mul_of_nonneg_left hN hc
+  have e : (1 / (2 * v)) *
+      (2 * ((v * L / 4 - v ^ 3 * R - A / 4) / v ^ 2 + 3 * v / (2 * v ^ 2))) =
+      L / (4 * v ^ 2) - A / (4 * v ^ 3) + 3 / (2 * v ^ 2) - R := by
+    field_simp [hv.ne']
+    <;> ring
+  rw [e] at key
+  nlinarith only [key]
+
 theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
     (hli : LinearIndependent ℝ fun i => ch.jacobiField i (ch.n - 1) v)
     (hnn : ∀ V : ch.toLWindowChain.Field, (∀ k < ch.n, ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent 8
@@ -333,21 +348,11 @@ theorem half_trace_le (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) (hv : 0 < v)
   rw [Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul, Matrix.mul_add, Matrix.trace_add,
     Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_add, htrT, hRtr, smul_eq_mul, smul_eq_mul]
   rw [hsum] at hmain
-  have hv2 : 0 < v ^ 2 := pow_pos hv 2
-  have hc : 0 ≤ 1 / (2 * v) := by positivity
-  have key := mul_le_mul_of_nonneg_left hmain hc
-  have e : (1 / (2 * v)) * (2 * ((v * lRegularizedLagrangian (ch.W k₀).S T (ch.γ k₀) v / 4 -
-      v ^ 3 * (ch.W k₀).S.scalar (T - v ^ 2) (ch.γ k₀ v) -
-      (∑ k ∈ Finset.range ch.n, lRegularizedAction (ch.W k).S T (ch.γ k) (ch.c k)
-        (ch.c (k + 1))) / 4) / v ^ 2 + 3 * v / (2 * v ^ 2))) =
-      lRegularizedLagrangian (ch.W k₀).S T (ch.γ k₀) v / (4 * v ^ 2) -
-        (∑ k ∈ Finset.range ch.n,
-          lRegularizedAction (ch.W k).S T (ch.γ k) (ch.c k) (ch.c (k + 1))) / (4 * v ^ 3) +
-        3 / (2 * v ^ 2) - (ch.W k₀).S.scalar (T - v ^ 2) (ch.γ k₀ v) := by
-    field_simp
-    ring
-  rw [e] at key
-  nlinarith [key]
+  exact half_trace_le_algebra v
+    (lRegularizedLagrangian (ch.W k₀).S T (ch.γ k₀) v)
+    (∑ k ∈ Finset.range ch.n,
+      lRegularizedAction (ch.W k).S T (ch.γ k) (ch.c k) (ch.c (k + 1)))
+    ((ch.W k₀).S.scalar (T - v ^ 2) x) (trace (G⁻¹ * N)) hv hmain
 
 end LFamilyChain
 

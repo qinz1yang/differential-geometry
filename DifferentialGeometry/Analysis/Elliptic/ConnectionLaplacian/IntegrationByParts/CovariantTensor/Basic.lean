@@ -485,7 +485,8 @@ private lemma divergence_dirichletVFCovariantTensor_summand_eq
           ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := by
     rw [tangentSectionAction_def]
-    rw [hleib]; ring
+    rw [hleib]
+    exact (add_sub_cancel_right _ _).symm
   change g.inner b
       ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
         ((B : ∀ y, TangentSpace I y) b))
@@ -507,7 +508,7 @@ private lemma divergence_dirichletVFCovariantTensor_summand_eq
   rw [hBb]
   rw [show (fun y : M => (B : ∀ z : M, TangentSpace I z) y) =
         (fun y : M => smoothOrthoFrame (I := I) g b i y) from rfl]
-  ring
+  rw [add_right_comm, add_sub_cancel_right]
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
@@ -682,7 +683,7 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap
           (TensorRSSpace.toModel
             (rawTensorConnLap (I := I) g 0 s (fun y : M => T.toSection y) b))
           (TensorRSSpace.toModel (v.toSection b)) ∂μ from ?_]
-  · linarith [hdiv_zero]
+  · exact eq_neg_of_add_eq_zero_left hdiv_zero
   · unfold tensorL2Inner
     rw [← hμ_def]
     refine integral_congr_ae (Filter.Eventually.of_forall (fun b => ?_))

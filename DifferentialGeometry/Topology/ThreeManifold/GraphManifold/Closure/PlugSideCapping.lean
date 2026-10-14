@@ -442,15 +442,24 @@ theorem plugSideBoundary_sphere_zero (i : Fin 2) (z : ClosureSphere.{u}) :
 
 theorem plugSideCapping_core (i : Fin 2) (x : (Cᵢ i).Carrier) :
     ((E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ i).core x).val =
-      (B₀).sphereCapCore x.val := rfl
+      (B₀).sphereCapCore x.val := by
+  change (E.plugSideCore h hlin d hs hI heq hc hn hρ hρ1 havρ i x).val =
+    (B₀).sphereCapCore x.val
+  rfl
 
 theorem plugSideCapping_cap (i : Fin 2) (x : ClosedCell 3) :
     ((E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ i).cap 0 x).val =
-      (B₀).sphereCapReparameterizedCap i x := rfl
+      (B₀).sphereCapReparameterizedCap i x := by
+  change (E.plugSideCap h hlin d hs hI heq hc hn hρ hρ1 havρ i x).val =
+    (B₀).sphereCapReparameterizedCap i x
+  rfl
 
 theorem plugSideCapping_attaching (i : Fin 2) :
     (E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ i).attaching 0 =
-      (B₀).sphereCapOrientationData.attaching i := rfl
+      (B₀).sphereCapOrientationData.attaching i := by
+  change (B₀).sphereCapOrientationData.attaching i =
+    (B₀).sphereCapOrientationData.attaching i
+  rfl
 
 theorem plugSideCapping_retained_apply (i : Fin 2) (p : Torus × EuclideanHalfSpace 1)
     (hp : p ∈ halfCollarSource) :
@@ -471,6 +480,9 @@ def plugSidePunctureHomeomorph (i : Fin 2) :
 
 theorem plugSidePunctureHomeomorph_apply (i : Fin 2) (x : (Cᵢ i).Carrier) :
     (E.plugSidePunctureHomeomorph h hlin d hs hI heq hc hn hρ hρ1 havρ i x).val.val =
-      (B₀).sphereCapCore x.val := rfl
+      (B₀).sphereCapCore x.val := by
+  change ((E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ i).core x).val =
+    (B₀).sphereCapCore x.val
+  exact E.plugSideCapping_core h hlin d hs hI heq hc hn hρ hρ1 havρ i x
 
 end GC.Seifert.ElementaryPresentation

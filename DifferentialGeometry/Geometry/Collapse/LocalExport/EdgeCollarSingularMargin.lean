@@ -77,12 +77,12 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
     exact ⟨a, ha, h⟩
   have hβinv : 100000 ≤ β⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hβ]
-    linarith
+    linarith only [hβ1]
   have hyx' : dist y x < 100 * ρ x := mem_ball.mp hy
   have hyx : (ρ x)⁻¹ * dist y x < 100 := by
     rw [inv_mul_lt_iff₀ hρx]
-    linarith
-  have hyB : (ρ x)⁻¹ * dist y x < β⁻¹ := by linarith
+    linarith only [hyx']
+  have hyB : (ρ x)⁻¹ * dist y x < β⁻¹ := by linarith only [hyx, hβinv]
   have hxB : (ρ x)⁻¹ * dist x x < β⁻¹ := by
     rw [dist_self, mul_zero]
     positivity
@@ -98,7 +98,7 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
   have hy0 : dist ystar q₀ < β⁻¹ - β := by
     have h2 := dist_triangle ystar (f y) q₀
     have h4 := (abs_le.mp hrad).2
-    linarith
+    linarith only [h2, h4, hyx, hβinv, hβ1, ht, hyst]
   obtain ⟨z, hzB, hzd⟩ := hfc ystar hy0
   have hdist := hfd y hyB z hzB
   have hdsx : |dist (f y) (f z) - t| ≤ 2 * β := by
@@ -107,26 +107,26 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
     have e3 := dist_comm ystar (f y)
     have e4 := dist_comm (f z) (f y)
     rw [abs_le]
-    constructor <;> linarith
+    constructor <;> linarith only [e1, e2, e3, e4, hzd, hyst]
   set D : ℝ := dist y z / ρ x with hD
   have hDeq : (ρ x)⁻¹ * dist y z = D := by rw [hD, div_eq_inv_mul]
   rw [hDeq] at hdist
   have hdD : |D - t| ≤ 3 * β := by
     rw [abs_le] at hdist hdsx ⊢
-    constructor <;> linarith [hdist.1, hdist.2, hdsx.1, hdsx.2]
+    constructor <;> linarith only [hdist.1, hdist.2, hdsx.1, hdsx.2]
   have hDpos : 5 < D := by
     have := (abs_le.mp hdD).1
-    linarith
+    linarith only [this, hβ1, ht]
   have hyz : ρ x < dist y z := by
     have h : 5 * ρ x < dist y z := by
       have := hDpos
       rw [hD, lt_div_iff₀ hρx] at this
       exact this
-    linarith
+    linarith only [h, hρx]
   have hzx : z ∈ ball x (100 * ρ x / γ) := by
     rw [mem_ball]
     have hxz := dist_triangle z y x
-    have hDu : D ≤ t + 3 * β := by linarith [(abs_le.mp hdD).2]
+    have hDu : D ≤ t + 3 * β := by linarith only [(abs_le.mp hdD).2]
     have hzy : dist z y ≤ (t + 3 * β) * ρ x := by
       rw [dist_comm]
       have := hDu
@@ -134,11 +134,11 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
       exact this
     have hγinv : 10000 ≤ 100 / γ := by
       rw [le_div_iff₀ hγ]
-      linarith
+      linarith only [hγ1]
     have hfinal : (t + 3 * β) * ρ x + 100 * ρ x < 100 * ρ x / γ := by
       rw [show 100 * ρ x / γ = (100 / γ) * ρ x by ring]
-      nlinarith
-    linarith
+      nlinarith only [hγinv, hβ1, hρx, ht]
+    linarith only [hxz, hzy, hyx', hfinal]
   have hfin : riemannianEDist I y z ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist]
     exact ENNReal.ofReal_ne_top
@@ -147,7 +147,7 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
   have hdlen : (riemannianEDist I y z).toReal = dist y z := by
     rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
   rw [hdlen] at hlen
-  have hdpos : 0 < dist y z := by linarith
+  have hdpos : 0 < dist y z := by linarith only [hyz, hρx]
   let W : TangentSpace I y := (dist y z)⁻¹ • v
   have hvpos : 0 < g.inner y v v := Real.sqrt_pos.mp (hlen ▸ hdpos)
   have hvv : g.inner y v v = dist y z ^ 2 := by
@@ -179,7 +179,7 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
       rw [hu, LinearIsometryEquiv.apply_symm_apply]
     rw [show f z - f y = t • u + (f z - (f y + t • u)) by abel,
       map_add, map_smul, hξu]
-  have hDne : D ≠ 0 := by linarith
+  have hDne : D ≠ 0 := by linarith only [hDpos]
   have hdec : D⁻¹ • (planeReferenceIsometry (f z) - planeReferenceIsometry (f y)) -
       ξ = (D⁻¹ * (t - D)) • ξ + D⁻¹ • planeReferenceIsometry e := by
     rw [hsplit, smul_add, smul_smul, mul_sub, inv_mul_cancel₀ hDne, sub_smul, one_smul]
@@ -188,7 +188,7 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
       ξ‖ ≤ 5 * β / D := by
     rw [hdec]
     refine (norm_add_le _ _).trans ?_
-    have hDp : 0 < D := by linarith
+    have hDp : 0 < D := by linarith only [hDpos]
     rw [norm_smul, norm_smul, hξ, mul_one, LinearIsometryEquiv.norm_map, Real.norm_eq_abs,
       Real.norm_eq_abs, abs_mul, abs_inv, abs_of_pos hDp]
     have h3 : |t - D| ≤ 3 * β := by
@@ -196,11 +196,11 @@ theorem EdgeChart.collar_lower_FAM {g : SmoothRiemannianMetric I M} {hEnorm : Is
       exact hdD
     rw [div_eq_mul_inv]
     have hi : 0 < D⁻¹ := inv_pos.mpr hDp
-    nlinarith [norm_nonneg e]
+    nlinarith only [hi, h3, hen]
   have hsmall : 5 * β / D ≤ β := by
-    rw [div_le_iff₀ (by linarith)]
+    rw [div_le_iff₀ (by linarith only [hDpos])]
     have := mul_le_mul_of_nonneg_left hDpos.le hβ.le
-    linarith
+    linarith only [this]
   calc ‖ρ x • mvfderiv (I := I) (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
         ξ‖
       ≤ ‖ρ x • mvfderiv (I := I) (edgeReferenceCoordinates ![c.coord, fun z => F z / ρ z]) y W -
@@ -238,8 +238,8 @@ theorem EdgeChart.collar_singular_margin_FAM {g : SmoothRiemannianMetric I M}
     rwa [hξ, mul_one] at this
   have hlow : 1 - (γ + β) < inner ℝ uJ ξ := by
     rw [h1, h2]
-    linarith [(abs_le.mp h3).1]
+    linarith only [hlt, (abs_le.mp h3).1]
   refine ⟨W, hW, hlow, ?_⟩
-  linarith
+  linarith only [hlow, hγ1, hβ1]
 
 end DifferentialGeometry.Geometry.Collapse

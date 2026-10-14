@@ -175,9 +175,9 @@ theorem zsp04_slab_image_ZSP35 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
       C.slimSlabImage_ZSP35) ∧
     (P.slim.centres = ∅ → zsp04SlimSlabs_ZSP35 P = ∅ ∧ C.slimSlabImage_ZSP35 = ∅) := by
   obtain ⟨-, hΔ1, -⟩ := C.std
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := by linarith only [hΔ1]
   have hS : IsCompact (zsp04SlimSlabs_ZSP35 P) :=
-    isCompact_iUnion_slimSlab_GAFS P.toLocalChartFamily hΔ (by nlinarith)
+    isCompact_iUnion_slimSlab_GAFS P.toLocalChartFamily hΔ (by nlinarith only [hΔ, hΔ1])
   have hcont : Continuous
       (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.E p)) :=
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection.continuous.comp
@@ -232,11 +232,11 @@ theorem zsp04_slab_image_C14Z_ZSP35
         Topology.IsEmbedding ι ∧ (∀ y, Injective (mfderiv 𝓘S 𝓘(ℝ, E3) ι y)) ∧
         range ι = {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ (P.slim.centre j hj).coord x = a} := by
   obtain ⟨-, hΔ1, -⟩ := C.std
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := by linarith only [hΔ1]
   obtain ⟨-, hI, hsub, -, -, h0⟩ := C.zsp04_slab_image_ZSP35
   refine ⟨hI, hsub, fun h => (h0 h).2, fun j hj => ?_⟩
   obtain ⟨F, tF, cF, hF, hc, hcon, htype, hemb⟩ := P.slim_fibre_smooth_type_FPRE hΔ hj
-  exact ⟨F, tF, cF, hF, hc, hcon, htype, fun a ha => hemb a (by nlinarith)⟩
+  exact ⟨F, tF, cF, hF, hc, hcon, htype, fun a ha => hemb a (by nlinarith only [ha, hΔ])⟩
 
 end Final
 

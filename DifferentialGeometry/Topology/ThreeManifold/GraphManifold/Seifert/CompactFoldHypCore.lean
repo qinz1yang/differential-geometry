@@ -1009,12 +1009,12 @@ theorem hypPreFold_eq_outer {L : HypLayout} (hgb : L.g < L.b) (hb1 : L.b < 1) (h
   have hn : canon σ 2 z < 0 := by
     change canonForm (tauThree σ) ‖z‖ < 0
     unfold canonForm
-    exact div_neg_of_neg_of_pos (by linarith)
-      (by nlinarith [norm_nonneg z, tauThree_lt_one (σ := σ)])
+    exact div_neg_of_neg_of_pos (sub_neg.2 hz1)
+      (by nlinarith only [norm_nonneg z, hz1, hτ.1, tauThree_lt_one (σ := σ)])
   have h0 : ¬ hd σ 0 z < L.g := not_lt.2 (lt_hd_of_canon_nonneg h 0
-    (by linarith [canon_zero_add_two_nonneg h hz]) hgb hb1 he hc1).le
+    (by linarith only [hn, canon_zero_add_two_nonneg h hz]) hgb hb1 he hc1).le
   have h1 : ¬ hd σ 1 z < L.g := not_lt.2 (lt_hd_of_canon_nonneg h 1
-    (by linarith [canon_one_add_two_nonneg h hz]) hgb hb1 he hc2).le
+    (by linarith only [hn, canon_one_add_two_nonneg h hz]) hgb hb1 he hc2).le
   unfold hypPreFold
   rw [ite_eq_right h0, ite_eq_right h1, ite_eq_left hzg]
 
@@ -1027,15 +1027,15 @@ theorem hypWallNbhd_far_core (i : Fin 3) {z : ℂ} (hz : z ∈ hypWallNbhd σ (h
   obtain ⟨a0, a1, l1, l2, -⟩ := core_separation h hz1 hc
   fin_cases i
   · rcases hypWallNbhd_zero_subset (hypLayout σ) hz with q | q
-    · linarith
-    · linarith
+    · exact lt_asymm a1 q
+    · exact lt_asymm l2 q
   · rcases hypWallNbhd_one_subset (hypLayout σ) hz with q | q
-    · linarith
-    · linarith
+    · exact lt_asymm a0 q
+    · exact lt_asymm l2 q
   · have q := hypWallNbhd_two_subset (hypLayout σ) hz
     have := le_abs_self (lensCoord σ z)
     change |lensCoord σ z| < (hypLayout σ).β / 2 at q
-    linarith
+    exact (not_lt_of_ge this) (q.trans l1)
 
 theorem exists_hypFoldCore_layout {G : Set ℂ} (hGo : IsOpen G) (hGd : ∀ z ∈ G, ‖z‖ < 1)
     (hGT : ∀ z ∈ σ.triangle, z ≠ 0 →

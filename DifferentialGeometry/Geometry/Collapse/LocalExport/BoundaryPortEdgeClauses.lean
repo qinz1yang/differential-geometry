@@ -105,7 +105,9 @@ theorem edge_domain_of_cutoff_ne_zero_BPE (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ :
   have h := S.edge_dist_le_of_cutoff_ne_zero_BPE hΛ hΔ hμ hτ hΔΛ j hq
   have hrj := S.rho_pos j.1
   rw [stageDomain_one_BPE]
-  have h2 : 14 * Δ * S.rho j.1 < 20 * Δ * S.rho j.1 := by nlinarith [mul_pos hΔ hrj]
+  have h2 : 14 * Δ * S.rho j.1 < 20 * Δ * S.rho j.1 :=
+    mul_lt_mul_of_pos_right
+      (mul_lt_mul_of_pos_right (by norm_num : (14 : ℝ) < 20) hΔ) hrj
   exact lt_of_le_of_lt h h2
 
 /-- **A threshold-`8` core point lies in `D_j`** (plateau + FC18 (ii)). -/
@@ -168,9 +170,10 @@ theorem edge_localization_BPE (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1
       dist q j.1 < stageDomain_BIF Δ 1 * S.rho j.1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   have hrj := S.rho_pos j.1
-  have hcp := S.edge_cutoff_eq_one_BPE hΔ j hd (by linarith) (by linarith)
+  have hcp := S.edge_cutoff_eq_one_BPE hΔ j hd
+    (by linarith only [hη, hΔ]) (by linarith only [ht, hΔ])
   have hblk := norm_inl_sub_le_augIntProj_BPS
     ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))
     ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p.val)) (.inr (.inr (.inl j)))
@@ -183,7 +186,7 @@ theorem edge_localization_BPE (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1
     have h' : S.rho j.1 * dist (WithLp.toLp 2 (S.family.edgeB.cutoff_BAUGA j.1 q •
         planeAxis (S.edgeEta_BIF j.1 q), S.family.edgeB.cutoff_BAUGA j.1 q))
         (WithLp.toLp 2 (planeAxis (S.edgeEta_BIF j.1 p), (1 : ℝ))) < S.rho j.1 * (1 / 100) := by
-      nlinarith
+      exact h.trans_lt (by simpa only [mul_comm] using mul_lt_mul_of_pos_right hR hrj)
     exact lt_of_mul_lt_mul_left h' hrj.le
   have hA : ‖planeAxis (S.edgeEta_BIF j.1 p)‖ ≤ 7 * Δ := by
     rw [norm_planeAxis]; exact hη
@@ -198,8 +201,8 @@ theorem edge_localization_BPE (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1
     have h1 := abs_sub_abs_le_abs_sub (S.edgeEta_BIF j.1 q) (S.edgeEta_BIF j.1 p)
     have h2 : (1 + 7 * Δ) * (1 / 100) / (1 - 1 / 100) ≤ Δ := by
       rw [div_le_iff₀ (by norm_num)]
-      nlinarith
-    linarith
+      linarith only [hΔ1]
+    linarith only [h1, hv, hη, h2]
   exact ⟨⟨hdq, hηq, htq⟩, S.edge_domain_of_cutoff_ne_zero_BPE hΛ hΔ hμ hτ hΔΛ j hcq⟩
 
 /-- **(COV) at one core witness** (the section step of closed `egp07_coverage`): for `p` in the
@@ -216,25 +219,29 @@ theorem edge_coverage_BPE (hΔ1 : 1 ≤ Δ) (j : S.EdgeIdx_BAUGD) {p : W.pieceIn
         (actualSlotsV2_BAUGD S).stageCloudEnlarged 1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   have hrj := S.rho_pos j.1
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hu8 : |u| ≤ 8 * Δ := by
     have := abs_sub_abs_le_abs_sub u (S.edgeEta_BIF j.1 p)
-    linarith
+    linarith only [this, hη, hu, hΔ1]
   obtain ⟨q, hqu, hqt, hqd⟩ :=
-    S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.edgeB_section_phys_BPE hj u (by linarith)
+    S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.edgeB_section_phys_BPE hj u
+      (by linarith only [hu8, hΔ])
   have hqη : S.edgeEta_BIF j.1 q = u := by rw [S.edgeEta_eq_coord_BAUGP2]; exact hqu
   have hqt' : S.edgeHeightRaw q ≤ 8 * Δ := by
     rw [S.edgeHeightRaw_apply]
-    have : Δ / 100 ≤ 8 * Δ := by linarith
+    have : Δ / 100 ≤ 8 * Δ := by linarith only [hΔ]
     exact (hqt.trans_le this).le
-  have hqd' : dist q j.1 < 100 * Δ * S.rho j.1 := by nlinarith [mul_pos hΔ hrj]
+  have hqd' : dist q j.1 < 100 * Δ * S.rho j.1 :=
+    hqd.trans (mul_lt_mul_of_pos_right
+      (mul_lt_mul_of_pos_right (by norm_num : (10 : ℝ) < 100) hΔ) hrj)
   have hηq : |S.edgeEta_BIF j.1 q| ≤ 8 * Δ := by rw [hqη]; exact hu8
   refine ⟨q, ⟨hqd', hηq, hqt'⟩, ?_, hqη,
     S.stageProj_mem_stageCloudEnlarged_one_BPE j hqd' hηq hqt'⟩
   rw [stageDomain_one_BPE]
-  nlinarith [mul_pos hΔ hrj]
+  exact hqd.trans (mul_lt_mul_of_pos_right
+    (mul_lt_mul_of_pos_right (by norm_num : (10 : ℝ) < 20) hΔ) hrj)
 
 end BoundarySupply
 

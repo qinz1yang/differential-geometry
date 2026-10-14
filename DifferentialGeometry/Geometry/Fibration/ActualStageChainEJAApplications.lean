@@ -145,7 +145,7 @@ theorem gaf06_final_family_EJA_GAFC {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
         4 * Δ * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl j))) (C.toChain.E p) →
       |P.edge.coord j.1 p| < 401 / 100 * Δ :=
-  gaf06_final_family_G47 C.toChain C.c_two_lt p
+  gaf06_final_family_G47 (P := P) C.toChain C.c_two_lt p
 
 /-- **Consumer: GAF07's interface for a chain with (JA) on the final family**
 `LocalChartPacketsC14Z`, for EVERY pair of base sets `W₁, W₃` (BASES' embedded bases): the whole
@@ -176,6 +176,6 @@ theorem gaf07_final_family_interface_EJA_GAFC {oM : ManifoldOrientation 𝓘(ℝ
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈ W₃ →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
         W₃ ∩ gaf07SlimRatio_G47 P.toLocalChartPackets :=
-  gaf07_final_family_interface_G47 C.toChain C.c_two_lt W₁ W₃
+  gaf07_final_family_interface_G47 (P := P) C.toChain C.c_two_lt W₁ W₃
 
 end DifferentialGeometry.Geometry.Collapse

@@ -71,7 +71,8 @@ theorem closedRowsNumerics_of_register_RNUM {K : ℕ}
     (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) : ClosedRowsNumericsAt74 S := by
   obtain ⟨-, -, hgram, -⟩ := hT.complete_caps_V4C
   obtain ⟨hγ0, hγ1, -⟩ := R.gram_request_of_below_V4C hgram
-  exact ⟨hεr, R.later.qe_le_half_R74, hγ0.le, by linarith,
+  exact ⟨hεr, R.later.qe_le_half_R74, hγ0.le,
+    hγ1.le.trans (by norm_num : (1 : ℝ) / 100 ≤ 3 / 4),
     (R.later.e₀_lt.trans_le (min_le_left _ _)).le, hT, hNb, hcw⟩
 
 /-- **The register yields `N` on every member** (D74-18's order, same strategy / `ε_r` / member as
@@ -97,6 +98,7 @@ theorem register_yields_numerics_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   obtain ⟨M, hne, hx⟩ := hm m hmt
   refine ⟨M, hne, fun x₀ => ?_⟩
   obtain ⟨S, hS, -⟩ := hx x₀
-  exact ⟨S, hS, ⟨closedRowsNumerics_of_register_RNUM hTU.below_VAL6 hNb hcw (by linarith) S⟩⟩
+  exact ⟨S, hS, ⟨closedRowsNumerics_of_register_RNUM hTU.below_VAL6 hNb hcw
+    (hεr14.trans (by norm_num : (1 : ℝ) / 4 < 1 / 2)) S⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

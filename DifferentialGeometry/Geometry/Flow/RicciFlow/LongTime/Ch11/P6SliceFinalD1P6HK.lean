@@ -192,12 +192,12 @@ theorem slabDeriv_final_D1_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
   have hm1 : (1 : ℝ) ≤ max (Ctime' : ℝ) 1 := le_max_right _ _
   have hc0 : (0 : ℝ) ≤ 1 / (2 * max (Ctime' : ℝ) 1) := by positivity
   have hc1 : 1 / (2 * max (Ctime' : ℝ) 1) ≤ 1 := by
-    rw [div_le_one (by linarith)]
-    linarith
+    rw [div_le_one (by linarith only [hm1])]
+    linarith only [hm1]
   have hCc : (Ctime' : ℝ) * (1 / (2 * max (Ctime' : ℝ) 1)) ≤ 1 / 2 := by
     rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-    linarith [le_max_left (Ctime' : ℝ) 1]
-  have hL0 : 0 ≤ L := by linarith
+    linarith only [le_max_left (Ctime' : ℝ) 1]
+  have hL0 : 0 ≤ L := by linarith only [hL2]
   have hv'v : v' < v := hv'.2.trans_le
     ((K.toHistory.time_strictMono.monotone (Fin.le_last i.succ)).trans hv1.le)
   have htv0 : 0 ≤ v - v' := sub_nonneg.mpr hv'v.le
@@ -212,7 +212,7 @@ theorem slabDeriv_final_D1_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
     rw [le_div_iff₀ hR]
     exact hRle.trans hc1
   have hNQ1 : Nn ≤ max Nn Q := le_max_left _ _
-  have hQ0 : 0 < max Nn Q := lt_of_lt_of_le (by linarith) hNQ1
+  have hQ0 : 0 < max Nn Q := lt_of_lt_of_le (by linarith only [hN9]) hNQ1
   have hslabQ : K.EventSlabsDerivative Ctime' (max Nn Q) (Fin.last K.eventCount) :=
     fun e he y' t' ht hR' => hslabK e he y' t' ht ((le_max_right _ _).trans_lt hR')
   have hderQ : ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).DerivativeBoundBefore
@@ -264,7 +264,7 @@ theorem slabDeriv_final_D1_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
       rw [hscJ]
       change (Ctime' : ℝ) * _ * (v - v') ≤ 1 / 2
       have h1' := mul_le_mul_of_nonneg_left hRz Ctime'.coe_nonneg
-      nlinarith [h1', hCc]
+      nlinarith only [h1', hCc]
     have hlow := BackwardPointTrace.scalar_gt_of_time_local_derivative_control_P6SB2 hvIJ A hQ0
       (K.hbound_of_slabs_final_P6HK hfin hslabQ hderQ hvIJ A) (by rw [hscJ]; exact hB) htime vI
       le_rfl hvIJ
@@ -279,7 +279,7 @@ theorem slabDeriv_final_D1_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
     ⟨_, rfl⟩
   obtain ⟨Tt, hTdef⟩ : ∃ Tt : ℝ, Tt = 1 / (2 * max (Ctime' : ℝ) 1) / Qb := ⟨_, rfl⟩
   have hQb1 : (1 : ℝ) ≤ Qb := by rw [hQbdef]; exact le_max_right _ _
-  have hQbpos : 0 < Qb := by linarith
+  have hQbpos : 0 < Qb := by linarith only [hQb1]
   have hQbM : Qb * R ≤
       max (Cg * R) (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z) := by
     have hCgR : R ≤ Cg * R := le_mul_of_one_le_left hR.le hCg
@@ -309,7 +309,7 @@ theorem slabDeriv_final_D1_P6HK {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ
     have hT : 2 * (Ctime' : ℝ) * Qb * Tt = (Ctime' : ℝ) / max (Ctime' : ℝ) 1 := by
       rw [hTdef]
       field_simp
-    rw [hT, div_le_one (by linarith)]
+    rw [hT, div_le_one (by linarith only [hm1])]
     exact le_max_left _ _
   have hQb : max (max (((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z /
       R) Cg) 1 ≤ Qb := le_of_eq hQbdef.symm

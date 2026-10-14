@@ -110,23 +110,37 @@ theorem exists_finite_limit_chart_data
     metricComplete_aligned (g i) (hmetric i) (p i)
   have hconn : ∀ i, letI : TopologicalSpace (P i).M := (P i).topology; ConnectedSpace (P i).M :=
     fun i => inferInstanceAs (ConnectedSpace (X i))
-  obtain ⟨φ, Y, m, hφ, hYp, hYc, hYpc, hYconn, q, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, qq, z,
-    Φ, τ, gg, ψ, hcover, b, hq, hΦ0, hτ, hU, h5, h6, h7, h8, h9, hM, G, hGb, hRG, 𝒜, κ, hrest⟩ :=
-    hmain P hcomplete hconn Q hvol hcurv
-  obtain ⟨hchart, -, hreg, -, -, -, ⟨f, hf, -⟩, -, -, G', hG', hblock⟩ := hrest
+  obtain ⟨φ, Y, m, hbase⟩ := hmain P hcomplete hconn Q hvol hcurv
+  have hφ := hbase.1
+  have hYp := hbase.2.1
+  have hYconn := hbase.2.2.2.2.1
+  obtain ⟨q, hpoint⟩ := hbase.2.2.2.2.2
+  have hGH := hpoint.1
+  obtain ⟨ν, R, ε, F, hseq⟩ := hpoint.2.2.2
+  have hν := hseq.1
+  have hR := hseq.2.1
+  have hε := hseq.2.2.1
+  obtain ⟨qq, z, Φ, τ, gg, ψ, hcover, b, hdata⟩ := hseq.2.2.2
+  have hq := hdata.1
+  have hΦ0 := hdata.2.1
+  have hτ := hdata.2.2.1
+  have h5 := hdata.2.2.2.2.1
+  have h6 := hdata.2.2.2.2.2.1
+  have h7 := hdata.2.2.2.2.2.2.1
+  obtain ⟨hM, G, hGb, hRG, 𝒜, κ, hrest⟩ := hdata.2.2.2.2.2.2.2.2.2
+  have hchart := hrest.1
+  have hreg := hrest.2.2.1
+  obtain ⟨f, hf, -⟩ := hrest.2.2.2.2.2.2.1
+  obtain ⟨G', hG', hblock⟩ := hrest.2.2.2.2.2.2.2.2.2
   have hRiemN := hblock.2.2.2.2.2.2
   have : ProperSpace Y := hYp
   have : ConnectedSpace Y := hYconn
   have hK0 : (K : ℕ∞ω) ≠ 0 := by exact_mod_cast Nat.one_le_iff_ne_zero.mp hK
   -- the per-chart clauses of the theorem
-  have hψsrc : ∀ j, (ψ j).source = ball 0 (rad (j.elim 0 Prod.fst) / 16) := by
-    intro j
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, h, -⟩ := h5 j
-    exact h
-  have hψ0 : ∀ j, ψ j 0 = qq j := by
-    intro j
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, h, -⟩ := h5 j
-    exact h
+  have hψsrc : ∀ j, (ψ j).source = ball 0 (rad (j.elim 0 Prod.fst) / 16) :=
+    fun j => (h5 j).2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hψ0 : ∀ j, ψ j 0 = qq j :=
+    fun j => (h5 j).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hΦsrc : ∀ j i, (Φ j i).source = ball 0 (2 * rad (j.elim 0 Prod.fst)) := fun j i =>
     ((h5 j).2.2.2.2.1 i).1
   -- the ball approximations, read with the given metric and post-composed with `ofBase`
@@ -180,7 +194,10 @@ theorem exists_finite_limit_chart_data
     exact carrierChartParam_inner 𝒜 hK (ψ a) a (κ a) (hchart a) (hreg a).1 (hreg a).2
       (by exact ⟨a, rfl⟩) hT G.inner G'.inner (b a) (fun x hx v w => hGb a x hx v w) hG' hu v w
   · intro a L hL hLsrc
-    obtain ⟨-, -, -, -, -, -, -, -, -, hcap, hunif, -, hsrc, -, -, -, -, hψg⟩ := h5 a
+    have hcap := (h5 a).2.2.2.2.2.2.2.2.2.1
+    have hunif := (h5 a).2.2.2.2.2.2.2.2.2.2.1
+    have hsrc := hψsrc a
+    have hψg := (h5 a).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
     have hLball : ∀ u ∈ L,
         u ∈ ball (0 : EuclideanSpace ℝ (Fin n)) (rad (a.elim 0 Prod.fst) / 16) := by
       intro u hu

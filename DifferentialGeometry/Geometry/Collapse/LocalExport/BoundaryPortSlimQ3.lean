@@ -74,11 +74,11 @@ theorem cgpProjMap_apply_of_notMem_BPS {t : Finset (CGPTag_BAUGP L Z)} {a : CGPT
   simp only [cgpProjMap_BPS, blockRestrict_apply, ha, ite_false]
 
 theorem cgpQ3Tags_slim_mem_BPS (j : L.slim.finite_centres.toFinset) :
-    (.inr (.inl j) : CGPTag_BAUGP L Z) ∈ cgpQ3Tags_BPS L Z :=
-  Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
+    (.inr (.inl j) : CGPTag_BAUGP L Z) ∈ cgpQ3Tags_BPS L Z := by
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 theorem cgpQ3Tags_zero_mem_BPS (k : Z.finite_centres.toFinset) :
-    (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z) ∈ cgpQ3Tags_BPS L Z :=
-  Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
+    (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP L Z) ∈ cgpQ3Tags_BPS L Z := by
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 end DifferentialGeometry.Geometry.Collapse

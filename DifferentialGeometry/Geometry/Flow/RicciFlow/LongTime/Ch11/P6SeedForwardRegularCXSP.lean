@@ -258,8 +258,8 @@ theorem exists_forward_regular_seed_in_history_CXSP
           metricScalarAt (H.stageMetric (H.activeStage τ) τ) xτ := by
   let k := H.activeStage t
   let s : ℝ := ((t : ℝ) + H.stageEndTime k) / 2
-  have hts : (t : ℝ) < s := by dsimp only [s]; linarith
-  have hs : s < H.stageEndTime k := by dsimp only [s]; linarith
+  have hts : (t : ℝ) < s := by dsimp only [s]; linarith only [hend]
+  have hs : s < H.stageEndTime k := by dsimp only [s]; linarith only [hend]
   obtain ⟨C, hCm, _⟩ :=
     ObservedHistory.exists_closedSlab_stageMetric_of_lt_stageEndTime H k s
       ((H.activeStage_time_le t).trans_lt hts) hs
@@ -286,28 +286,31 @@ theorem exists_forward_regular_seed_in_history_CXSP
     ((min_le_right _ _).trans (min_le_right _ _)).trans (min_le_left _ _)
   have hdr : d ≤ r ^ 2 / 16 :=
     ((min_le_right _ _).trans (min_le_right _ _)).trans (min_le_right _ _)
-  have hτs : (t : ℝ) + d < s := by linarith
+  have hτs : (t : ℝ) + d < s := by linarith only [hdδ, hδs, hδ]
   let τ : Icc (0 : ℝ) H.horizon :=
-    ⟨(t : ℝ) + d, by linarith, hτs.le.trans (hs.le.trans (H.stageEndTime_le_horizon k))⟩
-  have htt : t ≤ τ := by change (t : ℝ) ≤ (t : ℝ) + d; linarith
+    ⟨(t : ℝ) + d, add_nonneg t.2.1 hd.le, hτs.le.trans (hs.le.trans (H.stageEndTime_le_horizon k))⟩
+  have htt : t ≤ τ := by
+    change (t : ℝ) ≤ (t : ℝ) + d
+    exact le_add_of_nonneg_right hd.le
   have hkt : H.time k < (τ : ℝ) := (H.activeStage_time_le t).trans_lt (by
     change (t : ℝ) < (t : ℝ) + d
-    linarith)
+    exact lt_add_of_pos_right _ hd)
   have hτk : H.activeStage τ = k :=
     (H.mem_stageDomain_iff τ k).mp (H.mem_stageDomain_of_mem_Ioo ⟨hkt, hτs.trans hs⟩)
   have htin : (t : ℝ) ∈ Icc (max (H.time k) ((t : ℝ) - δ)) ((t : ℝ) + δ) :=
-    ⟨max_le (H.activeStage_time_le t) (by linarith), by linarith⟩
+    ⟨max_le (H.activeStage_time_le t) (sub_le_self _ hδ.le),
+      le_add_of_nonneg_right hδ.le⟩
   have hin (v : ℝ) (hv : v ∈ Icc (t : ℝ) τ) :
       v ∈ Icc (max (H.time k) ((t : ℝ) - δ)) ((t : ℝ) + δ) := by
     refine ⟨htin.1.trans hv.1, ?_⟩
     have hvu : v ≤ (t : ℝ) + d := hv.2
-    linarith
+    linarith only [hvu, hdδ, hδ]
   have hfour (v v' : ℝ) (hv : v ∈ Icc (t : ℝ) τ) (hv' : v' ∈ Icc (t : ℝ) τ)
       (z : (H.stage k).Carrier) (w : TangentSpace ThreeModel z) :
       (H.stageMetric k v).inner z w w ≤ 4 * (H.stageMetric k v').inner z w w := by
     have hc := (hclose v (hin v hv) v' (hin v' hv') z).2.2 w
     simp only [hG] at hc
-    exact hc.trans (mul_le_mul_of_nonneg_right (by linarith)
+    exact hc.trans (mul_le_mul_of_nonneg_right (by linarith only [hζ1])
       (metric_inner_self_nonneg (H.stageMetric k v') z w))
   have hfuture (v : ℝ) (hv : v ∈ Icc (t : ℝ) τ)
       (z : (H.stageAt t).Carrier)
@@ -323,7 +326,7 @@ theorem exists_forward_regular_seed_in_history_CXSP
     simp only [hG] at hc
     have hc' := (abs_sub_le_iff.mp hc).1
     change _ ≤ K at h0
-    linarith
+    linarith only [h0, hc', hζK]
   let pτ : (H.stageAt τ).Carrier :=
     cast (congrArg OrientedThreeStage.Carrier (congrArg H.stage hτk.symm)) p
   let xτ : (H.stageAt τ).Carrier :=
@@ -333,7 +336,7 @@ theorem exists_forward_regular_seed_in_history_CXSP
   have hseedτ := small_seed_forward_of_stage_bounds_CXSP H htt hτk hp hseed
     (by
       change (t : ℝ) + d - (t : ℝ) < r ^ 2 / 8
-      nlinarith [sq_pos_of_pos hr])
+      nlinarith only [hdr, sq_pos_of_pos hr])
     (hfour t τ ⟨le_rfl, htt⟩ ⟨htt, le_rfl⟩) hfuture
   have hv := forward_half_ball_volume_CXSP hA hseed hvol (H.stageMetric k τ)
     (hfour t τ ⟨le_rfl, htt⟩ ⟨htt, le_rfl⟩)
@@ -360,7 +363,7 @@ theorem exists_forward_regular_seed_in_history_CXSP
   have hAr : 2 * A * r ≤ (32768 * Real.exp 3 * A) * (r / 2) := by
     have hAr0 : 0 < A * r := mul_pos hA hr
     have hm := mul_le_mul_of_nonneg_right he3 hAr0.le
-    nlinarith
+    nlinarith only [hm, hAr0]
   have hxτ : xτ ∈ riemannianBallOf (H.stageMetric (H.activeStage τ) τ) pτ
       ((32768 * Real.exp 3 * A) * (r / 2)) := by
     apply (Ch12.metricBall_heq_CX2 (congrArg H.stage hτk)
@@ -373,19 +376,19 @@ theorem exists_forward_regular_seed_in_history_CXSP
   have hscalar' : R / 2 ≤ metricScalarAt (H.stageMetric k τ) x := by
     have hs' := (abs_sub_le_iff.mp hscalar).2
     change R - _ ≤ ζ at hs'
-    linarith
+    linarith only [hs', hζR]
   have heScalar := metricScalarAt_heq_C11S15 (congrArg H.stage hτk)
     (stage_metric_heq_forward_CXSP H hτk τ) hxx
-  refine ⟨τ, by change (t : ℝ) < (t : ℝ) + d; linarith, ?_, ?_, ?_, hτk,
+  refine ⟨τ, by change (t : ℝ) < (t : ℝ) + d; exact lt_add_of_pos_right _ hd, ?_, ?_, ?_, hτk,
     pτ, xτ, hp, hxx, ?_, hseedτ, hvolτ, hxτ, ?_⟩
   · change (t : ℝ) + d - (t : ℝ) < η
-    linarith
+    linarith only [hdη, hη]
   · change (t : ℝ) + d ≤ 2 * (t : ℝ)
-    linarith
+    linarith only [hdt, ht]
   · rw [hτk]
     exact hkt
   · change 2 * (r / 2) ^ 2 < (t : ℝ) + d
-    nlinarith [sq_nonneg r]
+    nlinarith only [htime, hd, sq_nonneg r]
   · exact hscalar'.trans_eq heScalar.symm
 
 /-- Original-history queries, including birth and horizon, yield an actual

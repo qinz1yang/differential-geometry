@@ -575,14 +575,15 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss
       m w ≤ Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) *
         (w / k) * m k ∧
       m w ≤ 2 * r * w * Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r)) := by
-  refine traced_weighted_minimum_restarts_on_fixed_incoming_stage a₀ Cderiv ha₀ request
+  exact traced_weighted_minimum_restarts_on_fixed_incoming_stage a₀ Cderiv ha₀ request
     H parameters records hfixed hscalar t p x r A hr hA hT
-    aSeed hSeedTime hSeedClock seedTrace ?_ k b hk hkb hbhalf
+    aSeed hSeedTime hSeedClock seedTrace
+    (fun a has hat v hv hhalf hclock hpast =>
+      hSupport H parameters records hrecenter hfixed hscalar t p x r A hr hA hT hseed
+        aSeed hSeedTime hSeedClock seedTrace a has hat v hv hhalf hclock hpole hpast)
+    k b hk hkb hbhalf
     eventIndex hfSeed hl hevent S hcanonical hε hD O z hOin hO hz L hinside hcost hcontact
     hclockEnd
-  intro _C _D a has hat v hv hhalf hclock hpast
-  exact hSupport H parameters records hrecenter hfixed hscalar t p x r A hr hA hT hseed
-    aSeed hSeedTime hSeedClock seedTrace a has hat v hv hhalf hclock hpole hpast
 
 theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_closed_poles
     (a₀ c : ℝ) (Cderiv : ℝ≥0) (ha₀ : 0 < a₀)
@@ -785,13 +786,14 @@ theorem traced_weighted_minimum_restarts_on_incoming_stage_without_loss_at_close
       m w ≤ Real.exp (C * (w ^ 2 - k ^ 2) / r ^ 2 + 32 * (w - k) / r) *
         (w / k) * m k ∧
       m w ≤ 2 * r * w * Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r)) := by
-  refine traced_weighted_minimum_restarts_on_fixed_incoming_stage a₀ Cderiv ha₀ request
+  exact traced_weighted_minimum_restarts_on_fixed_incoming_stage a₀ Cderiv ha₀ request
     H parameters records hfixed hscalar t p x r A hr hA hT
-    aSeed hSeedTime hSeedClock seedTrace ?_ k b hk hkb hbhalf
+    aSeed hSeedTime hSeedClock seedTrace
+    (fun a has hat v hv hhalf hclock hpast =>
+      hSupport H parameters records hrecenter hfixed hscalar t p x r A hr hA hT hseed
+        aSeed hSeedTime hSeedClock seedTrace a has hat v hv hhalf hclock hpast)
+    k b hk hkb hbhalf
     eventIndex hfSeed hl hevent S hcanonical hε hD O z hOin hO hz L hinside hcost hcontact
     hclockEnd
-  intro _C _D a has hat v hv hhalf hclock hpast
-  exact hSupport H parameters records hrecenter hfixed hscalar t p x r A hr hA hT hseed
-    aSeed hSeedTime hSeedClock seedTrace a has hat v hv hhalf hclock hpast
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

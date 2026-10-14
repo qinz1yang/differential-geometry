@@ -491,11 +491,18 @@ theorem transfer_numbers_BAUGC {Γ sg eg Cj θ : ℝ} (hΓ : 0 < Γ) (hCj : 0 < 
       eg / 2 + 2 * (bmConst_BAUGC * θ) < Γ * sg / 100 ∧ eg / 2 + 6 * bmConst_BAUGC * θ ≤ eg ∧
       0 ≤ eg / 2 := by
   have hP := one_le_bmConst_BAUGC
-  refine ⟨by linarith, ?_, by nlinarith, by nlinarith, by nlinarith, by positivity⟩
+  refine ⟨by linarith only [hsgΓ], ?_, by linarith only [hegΓ, heg],
+    by linarith only [h16, hegΓ, heg], by linarith only [h16, heg], by positivity⟩
   have h1 : Γ ^ 3 / (125 * (Cj + 2 * bmConst_BAUGC)) * (5 / 4) ≤ Γ ^ 3 / (100 * Cj) := by
-    rw [div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
-    have : 0 < Γ ^ 3 := by positivity
-    nlinarith
-  nlinarith
+    calc
+      Γ ^ 3 / (125 * (Cj + 2 * bmConst_BAUGC)) * (5 / 4) =
+          Γ ^ 3 / (100 * (Cj + 2 * bmConst_BAUGC)) := by
+        have hden : Cj + 2 * bmConst_BAUGC ≠ 0 :=
+          ne_of_gt (by linarith only [hCj, hP])
+        field_simp [hden] <;> ring
+      _ ≤ Γ ^ 3 / (100 * Cj) :=
+        div_le_div_of_nonneg_left (by positivity) (by positivity)
+          (by linarith only [hP])
+  linarith only [mul_lt_mul_of_pos_right hsgC (by norm_num : (0 : ℝ) < 5 / 4), h1]
 
 end DifferentialGeometry.Geometry.Collapse

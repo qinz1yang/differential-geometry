@@ -225,16 +225,16 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
     exact ⟨hθ, hΓ, hθΓ, hΞ, hat, hS, hSΞ, he, heΓ, hcj, hcw j⟩
   obtain ⟨η₁P, hη₁P, hrowP'⟩ := hrowP Δ hΔ
   obtain ⟨η₁T, hη₁T, hrowT'⟩ := hrowT Δ hΔ
-  have hΔ1 : 1 ≤ Δ := by linarith only [hΔ]
+  have hΔ1 : 1 ≤ Δ := (by norm_num : (1 : ℝ) ≤ 1200).trans hΔ
   obtain ⟨LcE, η₀E, hLcE, hη₀E, hrowE⟩ := exists_edgeStagePlanes_PLN (Γ := Γ 1) (Sg := S 1)
     (eg := eg 1) hΔ1 hβ₂ hβ₂1 ⟨hΓ₁, hΓ1₁⟩ hS₁ (lt_min hSΓ₁ hSC₁) he₁ (lt_min he1₁ (lt_min heΓ₁
         heS₁))
   obtain ⟨LcG, η₀G, -, hη₀G, hrowG⟩ := egp06_row_out_VAL3 (eg := eg 1) hΔ1 hβ₂ hβ₂1 he₁ he1₁
   obtain ⟨θS, hθS, hθS1, LcS, η₀S, hLcS, hη₀S, hrowS⟩ :=
-    exists_slimStagePlanes_PLN hΔ1 hβ₂ (by linarith only [hβ₂1]) hΓ₂ hΓ1₂ hS₂ hSΓ₂ hSC₂ he₂ he1₂
+    exists_slimStagePlanes_PLN hΔ1 hβ₂ (hβ₂1.trans (by norm_num)) hΓ₂ hΓ1₂ hS₂ hSΓ₂ hSC₂ he₂ he1₂
         heΓ₂
   obtain ⟨θR, hθR, -, LcR, η₀R, -, hη₀R, hrowR⟩ :=
-    sgp04_row_out_VAL3 (eg := eg 2) hΔ1 hβ₂ (by linarith only [hβ₂1]) he₂ he1₂
+    sgp04_row_out_VAL3 (eg := eg 2) hΔ1 hβ₂ (hβ₂1.trans (by norm_num)) he₂ he1₂
   refine ⟨min η₁P η₁T, max LcE LcG, min η₀E η₀G, min θS θR, max LcS LcR, min η₀S η₀R,
     lt_min hη₁P hη₁T, lt_max_of_lt_left hLcE, lt_min hη₀E hη₀G, lt_min hθS hθR,
     (min_le_left _ _).trans_lt hθS1, lt_max_of_lt_left hLcS, lt_min hη₀S hη₀R, ?_⟩
@@ -251,26 +251,26 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
   have hθR2 : min θS θR ^ 2 ≤ θR ^ 2 := pow_le_pow_left₀ hθs.le (min_le_right _ _) 2
   have hσPi : σP⁻¹ ≤ (min σP σT)⁻¹ := inv_anti₀ (lt_min hσP hσT) (min_le_left _ _)
   have hσTi : σT⁻¹ ≤ (min σP σT)⁻¹ := inv_anti₀ (lt_min hσP hσT) (min_le_right _ _)
-  have hD : (0 : ℝ) ≤ 100 * (1000000 * Δ) := by linarith only [hΔ1]
+  have hD : (0 : ℝ) ≤ 100 * (1000000 * Δ) := mul_nonneg (by norm_num) (mul_nonneg (by norm_num) (zero_le_one.trans hΔ1))
   have hθPl := min_le_left θP θT
   have hθTl := min_le_right θP θT
   have hθSl := min_le_left θS θR
   have hθRl := min_le_right θS θR
-  obtain ⟨A₀⟩ := hrowP' P f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 (by linarith only [f11, hθP2])
-    (by linarith only [f12, hθPl]) f13 f14 (f15.trans (min_le_left _ _)) (f16.trans (min_le_left _
+  obtain ⟨A₀⟩ := hrowP' P f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 (f11.trans (div_le_div_of_nonneg_right hθP2 (by norm_num)))
+    (f12.trans (div_le_div_of_nonneg_right hθPl (by norm_num))) f13 f14 (f15.trans (min_le_left _ _)) (f16.trans (min_le_left _
         _))
     (f17.trans ((min_le_left _ _).trans (min_le_left _ _))) f18
     (f19.trans ((min_le_left _ _).trans (min_le_left _ _))) (f20.trans (min_le_left _ _))
-    (f21.trans (min_le_left _ _)) (f22.trans (min_le_left _ _)) f23 (by linarith only [f24, hθP2])
-    (by linarith only [f25, hθPl]) f26 (by linarith only [f27, hθP2]) (by linarith only [f28, hθPl])
+    (f21.trans (min_le_left _ _)) (f22.trans (min_le_left _ _)) f23 (f24.trans (div_le_div_of_nonneg_right hθP2 (by norm_num)))
+    (f25.trans (div_le_div_of_nonneg_right hθPl (by norm_num))) f26 (f27.trans (div_le_div_of_nonneg_right hθP2 (by norm_num))) (f28.trans (div_le_div_of_nonneg_right hθPl (by norm_num)))
     f29 (hσPi.trans f30) f31
-  have hT05 := hrowT' P f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 (by linarith only [f11, hθT2])
-    (by linarith only [f12, hθTl]) f13 f14 (f15.trans (min_le_right _ _)) (f16.trans (min_le_right
+  have hT05 := hrowT' P f1 f2 f3 f4 f5 f6 f7 f8 f9 f10 (f11.trans (div_le_div_of_nonneg_right hθT2 (by norm_num)))
+    (f12.trans (div_le_div_of_nonneg_right hθTl (by norm_num))) f13 f14 (f15.trans (min_le_right _ _)) (f16.trans (min_le_right
         _ _))
     (f17.trans ((min_le_left _ _).trans (min_le_right _ _))) f18
     (f19.trans ((min_le_left _ _).trans (min_le_right _ _))) (f20.trans (min_le_right _ _))
-    (f21.trans (min_le_right _ _)) (f22.trans (min_le_right _ _)) f23 (by linarith only [f24, hθT2])
-    (by linarith only [f25, hθTl]) f26 (by linarith only [f27, hθT2]) (by linarith only [f28, hθTl])
+    (f21.trans (min_le_right _ _)) (f22.trans (min_le_right _ _)) f23 (f24.trans (div_le_div_of_nonneg_right hθT2 (by norm_num)))
+    (f25.trans (div_le_div_of_nonneg_right hθTl (by norm_num))) f26 (f27.trans (div_le_div_of_nonneg_right hθT2 (by norm_num))) (f28.trans (div_le_div_of_nonneg_right hθTl (by norm_num)))
     f29 (hσTi.trans f30) f31
   obtain ⟨A₁⟩ := hrowE X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
       P
@@ -283,13 +283,13 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
   obtain ⟨A₂⟩ := hrowS X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
       P
     m1 (m2.trans (min_le_left _ _)) ((le_max_left _ _).trans m3) f1 f4 f6 f7 f29 f23
-    (by linarith only [m4, hθS2]) (by linarith only [m5, hθSl]) f26 (by linarith only [m6, hθS2]) m7
+    (m4.trans_le (div_le_div_of_nonneg_right hθS2 (by norm_num))) (m5.trans_le (div_le_div_of_nonneg_right hθSl (by norm_num))) f26 (m6.trans_le (div_le_div_of_nonneg_right hθS2 (by norm_num))) m7
     (m8.trans_le (div_le_div_of_nonneg_right hθSl hD))
   have hS04 := hrowR X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     P.toLocalChartPacketsRVZ m1 (m2.trans (min_le_right _ _)) ((le_max_right _ _).trans m3) f1 f4 f6
-    f7 f29 f23 (by linarith only [m4, hθR2]) (by linarith only [m5, hθRl]) f26
-    (by linarith only [m6, hθR2]) m7 (m8.trans_le (div_le_div_of_nonneg_right hθRl hD))
-  have he8 : e ≤ 1 / 8 := by linarith only [f6]
+    f7 f29 f23 (m4.trans_le (div_le_div_of_nonneg_right hθR2 (by norm_num))) (m5.trans_le (div_le_div_of_nonneg_right hθRl (by norm_num))) f26
+    (m6.trans_le (div_le_div_of_nonneg_right hθR2 (by norm_num))) m7 (m8.trans_le (div_le_div_of_nonneg_right hθRl hD))
+  have he8 : e ≤ 1 / 8 := f6.le.trans (by norm_num)
   have O₀ := (hout₀ P f1 hΔ1 f2 f3 he8 f4 (A₀.rsel x₀) (A₀.cfs15_inputs x₀).1 (S 0) hS₀
     (hmo 0) A₀.plane (fun x hx => (A₀.dimension x hx).1)
     (A₀.cloudy (A₀.rsel x₀) (A₀.cfs15_inputs x₀).1)).some
@@ -300,12 +300,15 @@ theorem gaf02_chainE_row_GAF8 (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : 
     (hmo 2) A₂.plane (fun x hx => (A₂.dimension x hx).1)
     (A₂.cloudy (A₂.rsel x₀) (A₂.cfs15_inputs x₀).1)).some
   have hθt2 : min θP θT ^ 2 < 1 := by
-    nlinarith only [mul_lt_mul_of_pos_left ((min_le_left θP θT).trans_lt hθP1) hθm,
-      (min_le_left θP θT).trans_lt hθP1]
-  exact gaf02_chainE_mk_GAF8 P ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, by linarith only [f24,
-      hθt2],
-    ⟨f10, by linarith only [f11, hθt2]⟩, ⟨f18.le, f19.trans (min_le_right _ _)⟩,
-    ⟨hεr0, by linarith only [f28, hθPl, hθP1]⟩⟩ hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04
+    have hθlt : min θP θT < 1 := (min_le_left θP θT).trans_lt hθP1
+    calc
+      min θP θT ^ 2 = min θP θT * min θP θT := pow_two _
+      _ < min θP θT * 1 := mul_lt_mul_of_pos_left hθlt hθm
+      _ = min θP θT := mul_one _
+      _ < 1 := hθlt
+  exact gaf02_chainE_mk_GAF8 P ⟨f1, hΔ1, f2, f3, f4, f5, f6, f7, f23.le, (f24.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num))).trans (by norm_num),
+    ⟨f10, (f11.trans (div_le_div_of_nonneg_right hθt2.le (by norm_num))).trans (by norm_num)⟩, ⟨f18.le, f19.trans (min_le_right _ _)⟩,
+    ⟨hεr0, (f28.trans (div_le_div_of_nonneg_right (hθPl.trans hθP1.le) (by norm_num))).trans (by norm_num)⟩⟩ hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04
     (fun j => ⟨(hfull j).1, (hfull j).2.1, (hfull j).2.2.1⟩) (fun j => (hfull j).2.2.2.2.2.2.2)
     (fun j => (hfull j).2.2.2.2.2.2.1) (fun j => (hj j).2.2.2.2.2.2.2.2.1) hcw
 

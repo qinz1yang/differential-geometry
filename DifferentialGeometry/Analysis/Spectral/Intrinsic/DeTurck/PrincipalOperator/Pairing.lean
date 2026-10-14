@@ -199,7 +199,7 @@ private theorem symm_iteratedCovGrad_norm
     exact perm_iteratedCovGrad_norm (I := I) (M := M) g
       (Equiv.swap (0 : Fin 2) 1) T k
   rw [hperm]
-  linarith [norm_nonneg (iteratedCovGrad (I := I) g 0 2 k T)]
+  exact le_of_eq (by ring)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem raise_iteratedCovGrad_norm
@@ -277,9 +277,8 @@ private theorem insert3_iteratedCovGrad_le
           (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ^ 2 := hsq
     _ ≤ (27 * ‖iteratedCovGrad (I := I) g 1 1 i
         (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖) ^ 2 := by
-      nlinarith [sq_nonneg
-        ‖iteratedCovGrad (I := I) g 1 1 i
-          (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖]
+      rw [mul_pow]
+      exact mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _)
 
 private theorem pcoeff_iteratedCovGrad_le
     (hDim : Module.finrank ℝ E = 3)
@@ -402,39 +401,28 @@ private theorem pcoeff1_bound
       _ ≤ B ^ 2 := pow_le_pow_left₀
         (Finset.sum_nonneg (fun j _ => norm_nonneg _)) hWsum 2
   have hprod := hmul Φ W A B hA hB hΦsq hWsq
+  have hYsq :
+      ‖(⟨Y⟩ : SmoothCcTensorH1 g 0 4)‖ ^ 2 =
+        ‖Y‖ ^ 2 +
+          ‖covGrad (I := I) (M := M) g 0 4 Y‖ ^ 2 := by
+    rw [SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
+      tensorH1Inner_def,
+      ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) Y,
+      ← tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
+        (I := I) (M := M) g 0 4 Y Y,
+      ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
+        (covGrad (I := I) (M := M) g 0 4 Y)]
   have hY0 :
       ‖Y‖ ≤ ‖(⟨Y⟩ : SmoothCcTensorH1 g 0 4)‖ := by
-    have hsq :
-        ‖(⟨Y⟩ : SmoothCcTensorH1 g 0 4)‖ ^ 2 =
-          ‖Y‖ ^ 2 +
-            ‖covGrad (I := I) (M := M) g 0 4 Y‖ ^ 2 := by
-      rw [SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
-        tensorH1Inner_def,
-        ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) Y,
-        ← tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
-          (I := I) (M := M) g 0 4 Y Y,
-        ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
-          (covGrad (I := I) (M := M) g 0 4 Y)]
-    nlinarith [norm_nonneg Y,
-      norm_nonneg (⟨Y⟩ : SmoothCcTensorH1 g 0 4),
-      sq_nonneg ‖covGrad (I := I) (M := M) g 0 4 Y‖]
+    refine le_of_sq_le_sq ?_ (norm_nonneg _)
+    rw [hYsq]
+    exact le_add_of_nonneg_right (sq_nonneg _)
   have hY1 :
       ‖covGrad (I := I) (M := M) g 0 4 Y‖ ≤
         ‖(⟨Y⟩ : SmoothCcTensorH1 g 0 4)‖ := by
-    have hsq :
-        ‖(⟨Y⟩ : SmoothCcTensorH1 g 0 4)‖ ^ 2 =
-          ‖Y‖ ^ 2 +
-            ‖covGrad (I := I) (M := M) g 0 4 Y‖ ^ 2 := by
-      rw [SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
-        tensorH1Inner_def,
-        ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) Y,
-        ← tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
-          (I := I) (M := M) g 0 4 Y Y,
-        ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
-          (covGrad (I := I) (M := M) g 0 4 Y)]
-    nlinarith [norm_nonneg (covGrad (I := I) (M := M) g 0 4 Y),
-      norm_nonneg (⟨Y⟩ : SmoothCcTensorH1 g 0 4),
-      sq_nonneg ‖Y‖]
+    refine le_of_sq_le_sq ?_ (norm_nonneg _)
+    rw [hYsq]
+    exact le_add_of_nonneg_left (sq_nonneg _)
   have houtY :
       ‖ccTensorToHs (I := I) (M := M) g 4 ((1 : ℕ) : ℝ) Y‖ ≤
         Cout * (‖Y‖ +
@@ -449,8 +437,9 @@ private theorem pcoeff1_bound
     _ ≤ Cout * (‖Y‖ +
         ‖covGrad (I := I) (M := M) g 0 4 Y‖) := houtY
     _ ≤ Cout * (2 * ‖(⟨Y⟩ : SmoothCcTensorH1 g 0 4)‖) := by
-      gcongr
-      linarith
+      apply mul_le_mul_of_nonneg_left _ hCout
+      rw [two_mul]
+      exact add_le_add hY0 hY1
     _ ≤ Cout * (2 * (Cmul * A * B)) := by
       gcongr
       convert hprod using 1
@@ -563,13 +552,12 @@ private lemma inv_add_sub_one_le
         ‖Ring.inverse (1 + B)‖ ≤
           ‖(1 : R)‖ - 1 + (1 - ‖B‖)⁻¹ := by
       simpa only [sub_neg_eq_add, norm_neg] using hseries
-    exact hseries'.trans (by linarith)
-  have hden : 0 < 1 - ‖B‖ := by
-    linarith
+    exact hseries'.trans (by linarith only [hnorm1])
+  have hden : 0 < 1 - ‖B‖ := sub_pos.mpr hlt
   have hinv2 : (1 - ‖B‖)⁻¹ ≤ 2 := by
     have h : (1 : ℝ) * (1 - ‖B‖)⁻¹ ≤ 2 := by
       rw [mul_inv_le_iff₀ hden]
-      linarith
+      linarith only [hhalf]
     simpa only [one_mul] using h
   have hcorr :
       Ring.inverse (1 + B) - 1 =
@@ -619,7 +607,7 @@ private theorem invPerturbH1_norm
   have hCrho : C₀ * ρ ≤ (1 : ℝ) / 2 := by
     dsimp only [ρ]
     rw [mul_inv_le_iff₀ hden]
-    nlinarith
+    linarith only
   have hsmall :
       ‖perturbH1 (I := I) (M := M) g T‖ ≤ (1 : ℝ) / 2 := by
     calc
@@ -716,7 +704,7 @@ theorem lowRegularityPrincipalOperatorH1_continuousOn
     (hinv T hT).1
   have hlt : ‖-perturbH1 (I := I) (M := M) g T‖ < 1 := by
     rw [norm_neg]
-    linarith
+    exact hhalf.trans_lt (by norm_num)
   have hbase : ContinuousAt
       (fun S : metricH2 (I := I) (M := M) g =>
         (1 : rank4End1 (I := I) (M := M) g) +

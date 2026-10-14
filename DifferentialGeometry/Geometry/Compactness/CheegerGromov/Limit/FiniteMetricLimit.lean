@@ -352,11 +352,12 @@ theorem exists_finite_metric_limit_of_approximations
     g (fun j => hσB.tendsto_atTop.eventually (hmem j))
     (fun j => tendstoUniformly_comp_strictMono (hconvA j) hσB) ψ hψs hcover hψmap b
     (fun j => (hb1 j).1) (fun j => (hb1 j).2.2.2) hb3 hb4
-  refine ⟨q, z, Φ, fun i => σA (σB i), g, ψ, hcover, b, hq0, hbase, hσA.comp hσB, hsmall,
-    fun j => ?_, hb1, hb2, hb3, hb4, hman, hreal⟩
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18⟩ :=
-    hdata j
-  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, hσB.tendsto_atTop.eventually h10,
-    tendstoUniformly_comp_strictMono h11 hσB, h12, h13, h14, h15, h16, h17, h18⟩
+  exact ⟨q, z, Φ, fun i => σA (σB i), g, ψ, hcover, b, hq0, hbase, hσA.comp hσB, hsmall,
+    fun j => ⟨(hdata j).1, (hdata j).2.1, (hdata j).2.2.1, (hdata j).2.2.2.1,
+      (hdata j).2.2.2.2.1, (hdata j).2.2.2.2.2.1, (hdata j).2.2.2.2.2.2.1,
+      (hdata j).2.2.2.2.2.2.2.1, (hdata j).2.2.2.2.2.2.2.2.1,
+      hσB.tendsto_atTop.eventually ((hdata j).2.2.2.2.2.2.2.2.2.1),
+      tendstoUniformly_comp_strictMono ((hdata j).2.2.2.2.2.2.2.2.2.2.1) hσB,
+      (hdata j).2.2.2.2.2.2.2.2.2.2.2⟩, hb1, hb2, hb3, hb4, hman, hreal⟩
 
 end DifferentialGeometry.CheegerGromovCompactness

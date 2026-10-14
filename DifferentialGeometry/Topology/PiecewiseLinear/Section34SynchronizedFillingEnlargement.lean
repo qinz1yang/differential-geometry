@@ -229,20 +229,18 @@ theorem Section34SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
       apply iUnion_congr
       intro k
       exact (hηimage k r ⟨hr.1.le, hr.2⟩).2.symm
-  refine ⟨P, u, R, g, H, a, A₀, A₁, δ₀, δ₁, C, f, α, β, ρ, L.space, W, c, θ, e, ν,
-    ?_, havoid⟩
-  refine ⟨hP, hu, hcell, hRfin, hR, hRP, hg, hends, hside, hδ₀, hδ₁, hδ₀₀, hδ₀₁, hδ₁₀, hδ₁₁,
-    hcover, hinter, hface₀, hface₁, hCdis, ?_, hc, hc1,
+  exact ⟨P, u, R, g, H, a, A₀, A₁, δ₀, δ₁, C, f, α, β, ρ, L.space, W, c, θ, e, ν,
+    ⟨hP, hu, hcell, hRfin, hR, hRP, hg, hends, hside, hδ₀, hδ₁, hδ₀₀, hδ₀₁, hδ₁₀, hδ₁₁,
+    hcover, hinter, hface₀, hface₁, hCdis,
+    fun k => ⟨(hfamily k).2.2.1, (hfamily k).2.1.trans interior_subset,
+      (hfamily k).2.2.2.1, (hfamily k).2.2.2.2.1⟩, hc, hc1,
     union_subset hRint (hWW.trans hWP₀),
     (image_mono (union_subset_union_right _ hWW)).trans hsupport₀, hρ, hzero, hWR,
-    hH, hHends, hHeq, hshell, ?_, hfeet, hshellread, htraceA, htraceB⟩
-  · intro k
-    exact ⟨(hfamily k).2.2.1, (hfamily k).2.1.trans interior_subset,
-      (hfamily k).2.2.2.1, (hfamily k).2.2.2.2.1⟩
-  · intro k
-    exact ⟨(hframe k).1, (hframe k).2.1, (hframe k).2.2.1, (hframe k).2.2.2.1,
+    hH, hHends, hHeq, hshell,
+    fun k => ⟨(hframe k).1, (hframe k).2.1, (hframe k).2.2.1, (hframe k).2.2.2.1,
       hce k, (hframe k).2.2.2.2.1, hγ k, (hγsides k).1, (hγsides k).2, hPg k,
-      (hframe k).2.2.2.2.2.1, (hframe k).2.2.2.2.2.2⟩
+      (hframe k).2.2.2.2.2.1, (hframe k).2.2.2.2.2.2⟩,
+    hfeet, hshellread, htraceA, htraceB⟩, havoid⟩
 
 open Classical in
 theorem Section34SeamMarkedBandFilling.exists_synchronized_enlargement
@@ -307,9 +305,8 @@ theorem Section34SeamMarkedBandFilling.exists_synchronized_enlargement
         (u ∘ H) '' ((A₀ ∪ ⋃ k, η₀ k '' Icc (0 : ℝ) c) ×ˢ Icc (0 : ℝ) 1) ∧
       u '' (R.space ∪ W) ∩ Bs =
         (u ∘ H) '' ((A₁ ∪ ⋃ k, η₁ k '' Icc (0 : ℝ) c) ×ˢ Icc (0 : ℝ) 1) := by
-  obtain ⟨P, u, R, g, H, a, A₀, A₁, δ₀, δ₁, C, f, α, β, ρ, L, W, c, θ, e, ν,
-    hdata, -⟩ := h.exists_synchronized_enlargement_avoiding isClosed_empty
+  simpa only [disjoint_empty, and_true] using
+    h.exists_synchronized_enlargement_avoiding isClosed_empty
       (empty_subset _) (empty_disjoint _)
-  exact ⟨P, u, R, g, H, a, A₀, A₁, δ₀, δ₁, C, f, α, β, ρ, L, W, c, θ, e, ν, hdata⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -106,13 +106,25 @@ theorem curvatureTensorReaction3_eq_rm (K12 K13 K23 : Real)
         (sectionalReaction13 K12 K13 K23)
         (sectionalReaction23 K12 K13 K23)) a b c d := by
   let R := ricciFromSectional3 K12 K13 K23
+  let S := ricciFromSectional3
+    (sectionalReaction12 K12 K13 K23)
+    (sectionalReaction13 K12 K13 K23)
+    (sectionalReaction23 K12 K13 K23)
   have hsym : ∀ i j, R i j = R j i := by
     exact ricciFromSectional3_symm K12 K13 K23
+  have hCc (i j : Fin 3) : Cc R i j = -(S i j) / 2 := by
+    rw [cc_closed hsym]
+    fin_cases i <;> fin_cases j <;>
+      simp [R, S, ricciFromSectional3, sectionalReaction12, sectionalReaction13,
+        sectionalReaction23, sc, Rsq, normSq, kd, Fin.sum_univ_three] <;> ring
+  have hsc : sc S = 2 * normSq R := by
+    simp [sc, S, R, ricciFromSectional3, sectionalReaction12, sectionalReaction13,
+      sectionalReaction23, normSq, Fin.sum_univ_three]
+    ring
   rw [curvatureTensorReaction3, bsharp_eq_knC hsym]
-  fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
-    simp [knC, cc_closed hsym, R, rm, ricciFromSectional3,
-      sectionalReaction12, sectionalReaction13, sectionalReaction23, sc, Rsq, normSq, kd,
-      Fin.sum_univ_three] <;> ring
+  change -2 * knC R a b c d = rm S a b c d
+  simp only [knC, rm, hCc, hsc]
+  ring
 
 theorem sectionalReaction12_nonneg (K12 K13 K23 : Real)
     (h13 : 0 ≤ K13) (h23 : 0 ≤ K23) :

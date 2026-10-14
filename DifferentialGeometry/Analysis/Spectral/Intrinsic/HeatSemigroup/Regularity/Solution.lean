@@ -4691,7 +4691,7 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
         rw [smoothCcToTensorHs_coeff, hpin, tensorHsToL2_tensorL2Coeff]
       have hdist : dist t (0 : ℝ) < d := by
         rw [Real.dist_eq, sub_zero, abs_of_pos ht.1]
-        exact lt_of_le_of_lt (le_trans ht.2 hT₁_le_d) (by linarith)
+        exact lt_of_le_of_lt (le_trans ht.2 hT₁_le_d) (by linarith only [hd_pos])
       have hnorm_lt : dist (timeH1.toFun u t) (timeH1.toFun u 0) < 1 / (2 * C) :=
         hd ht_icc hdist
       have hnorm_le : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Fdef t)‖ ≤
@@ -4705,7 +4705,9 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
       have hCN_le : C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Fdef t)‖ ≤ 1 / 2 := by
         calc C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Fdef t)‖
             ≤ C * (1 / (2 * C)) := mul_le_mul_of_nonneg_left hnorm_le hC_pos.le
-          _ = 1 / 2 := by field_simp
+          _ = 1 / 2 := by
+            rw [mul_comm (2 : ℝ) C, ← div_div, ← mul_div_assoc, ← mul_div_assoc,
+              mul_one, div_self (ne_of_gt hC_pos)]
       have hsv_nn : 0 ≤ Real.sqrt (g₀.inner x v v) := Real.sqrt_nonneg _
       have hsw_nn : 0 ≤ Real.sqrt (g₀.inner x w w) := Real.sqrt_nonneg _
       have hmul_nn : 0 ≤ Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) :=
@@ -4713,10 +4715,11 @@ theorem maxreg_solution_jointly_smooth_representative_of_nemytskii
       calc (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Fdef t)‖) *
             Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)
           = (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Fdef t)‖) *
-              (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) := by ring
+              (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) := mul_assoc _ _ _
         _ ≤ (1 / 2 : ℝ) * (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) :=
             mul_le_mul_of_nonneg_right hCN_le hmul_nn
-        _ = (1 / 2 : ℝ) * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by ring
+        _ = (1 / 2 : ℝ) * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) :=
+            (mul_assoc _ _ _).symm
     · have hFt : F t = 0 := by simp only [hF_def, ite_eq_right ht]
       intro x v w
       rw [hFt, ccTensorBilinSymm_zero_apply]
@@ -4979,7 +4982,9 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
       have hCN_le : C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Fdef t)‖ ≤ 1 / 2 := by
         calc C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Fdef t)‖
             ≤ C * (1 / (2 * C)) := mul_le_mul_of_nonneg_left hnorm_le hC_pos.le
-          _ = 1 / 2 := by field_simp
+          _ = 1 / 2 := by
+            rw [mul_comm (2 : ℝ) C, ← div_div, ← mul_div_assoc, ← mul_div_assoc,
+              mul_one, div_self (ne_of_gt hC_pos)]
       have hsv_nn : 0 ≤ Real.sqrt (g₀.inner x v v) := Real.sqrt_nonneg _
       have hsw_nn : 0 ≤ Real.sqrt (g₀.inner x w w) := Real.sqrt_nonneg _
       have hmul_nn : 0 ≤ Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) :=
@@ -4987,10 +4992,11 @@ theorem maxreg_solution_jointly_smooth_representative_of_tame_nemytskii
       calc (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Fdef t)‖) *
             Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)
           = (C * ‖smoothCcToTensorHs (I := I) (M := M) g₀ (a : ℝ) (Fdef t)‖) *
-              (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) := by ring
+              (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) := mul_assoc _ _ _
         _ ≤ (1 / 2 : ℝ) * (Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w)) :=
             mul_le_mul_of_nonneg_right hCN_le hmul_nn
-        _ = (1 / 2 : ℝ) * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by ring
+        _ = (1 / 2 : ℝ) * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) :=
+            (mul_assoc _ _ _).symm
     · have hFt : F t = 0 := by simp only [hF_def, ite_eq_right ht]
       intro x v w
       rw [hFt, ccTensorBilinSymm_zero_apply]

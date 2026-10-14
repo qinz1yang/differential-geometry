@@ -356,28 +356,30 @@ theorem exists_edge_tangential_pinning {ι : ℝ} (hι : 0 < ι) :
   have h2 := abs_inner_sub_inner_le_of_inner_ge g hEnorm hwP hU hUw X
   have h3 := abs_inner_sub_inner_le_of_inner_ge g hEnorm hU hv hUv X
   -- the numerical choice
-  have hε₁ : σ + eb ≤ η₀ / 2 := by linarith
+  have hε₁ : σ + eb ≤ η₀ / 2 := by linarith only [hσ₀, hebη]
   have hk1 : Real.sqrt (4 * (σ + eb) + (σ + eb) ^ 2) ≤ ι / 3 := by
     apply sqrt_le_third hι
-    have h0 : 0 ≤ σ + eb := by linarith
+    have h0 : 0 ≤ σ + eb := by linarith only [hσ, heb0]
     have hsq : (σ + eb) ^ 2 ≤ (σ + eb) * (1 / 2) := by
-      rw [sq]; exact mul_le_mul_of_nonneg_left (by linarith) h0
-    linarith
-  have hk2 : Real.sqrt (2 * (eb + τ)) ≤ ι / 3 := sqrt_le_third hι (by linarith)
-  have hk3 : Real.sqrt (2 * (θ + τ)) ≤ ι / 3 := sqrt_le_third hι (by linarith)
+      rw [sq]
+      exact mul_le_mul_of_nonneg_left (by linarith only [hε₁, hη₀one]) h0
+    linarith only [hε₁, hsq, hη₀ι, sq_nonneg ι]
+  have hk2 : Real.sqrt (2 * (eb + τ)) ≤ ι / 3 :=
+    sqrt_le_third hι (by linarith only [hebη, hτ, hη₀ι, sq_nonneg ι])
+  have hk3 : Real.sqrt (2 * (θ + τ)) ≤ ι / 3 :=
+    sqrt_le_third hι (by linarith only [hθ, hτ, hη₀ι, sq_nonneg ι])
   have hX := Real.sqrt_nonneg (g.inner y X X)
   calc |mvfderiv (I := I) f y X - g.inner y v X|
       ≤ |mvfderiv (I := I) f y X - g.inner y wP X| + |g.inner y wP X - g.inner y U X| +
           |g.inner y U X - g.inner y v X| := by
-        have := abs_sub_le (mvfderiv (I := I) f y X) (g.inner y wP X) (g.inner y v X)
-        have := abs_sub_le (g.inner y wP X) (g.inner y U X) (g.inner y v X)
-        linarith
+        linarith only [abs_sub_le (mvfderiv (I := I) f y X) (g.inner y wP X) (g.inner y v X),
+          abs_sub_le (g.inner y wP X) (g.inner y U X) (g.inner y v X)]
     _ ≤ (ι / 3) * Real.sqrt (g.inner y X X) + (ι / 3) * Real.sqrt (g.inner y X X) +
           (ι / 3) * Real.sqrt (g.inner y X X) := by
-        gcongr
-        · exact hR.trans (mul_le_mul_of_nonneg_right hk1 hX)
-        · exact h2.trans (mul_le_mul_of_nonneg_right hk2 hX)
-        · exact h3.trans (mul_le_mul_of_nonneg_right hk3 hX)
+        exact add_le_add
+          (add_le_add (hR.trans (mul_le_mul_of_nonneg_right hk1 hX))
+            (h2.trans (mul_le_mul_of_nonneg_right hk2 hX)))
+          (h3.trans (mul_le_mul_of_nonneg_right hk3 hX))
     _ = ι * Real.sqrt (g.inner y X X) := by ring
 
 end DifferentialGeometry.Geometry.Collapse

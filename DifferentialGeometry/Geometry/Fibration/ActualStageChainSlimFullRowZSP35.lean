@@ -297,12 +297,17 @@ theorem zsp04_full_row_ZSP35
   obtain ⟨K₃, D₃, hD, hKs, hKF, hDreg, hdD⟩ := C.zsp04_D3_ZSP35 hεr
   obtain ⟨hSD, hSeq, hSc, hreg, himg, hcollar, h4, hfaces, hfp⟩ :=
     C.slim_piece_facts_ZSP35 hεr K₃ D₃ hD hKs hKF hDreg
-  exact ⟨K₃, D₃, hD, hKs, hKF, hdD, hSD, hSeq, hSc, hreg, himg,
-    C.slim_piece_slab_ZSP35 K₃ hKs hSeq, hcollar, h4, hfaces, hfp,
-    C.slim_piece_empty_ZSP35 hεr K₃.carrier, fun k => C.slim_arc_product_EFE hK (D₃.arc_EFE k),
-    fun k y hy => C.slim_arc_end_kinds_ZSP35 K₃ D₃ hKF hSD hdD h4 hfp k hy,
-    fun j => ⟨C.slim_loop_preimage_interior_ZSP35 hK K₃ D₃ hSD j,
-      C.slim_loop_circle_ZSP35 hK D₃ j⟩⟩
+  refine ⟨K₃, D₃, hD, hKs, hKF, hdD, hSD, hSeq, hSc, hreg, himg,
+    ?_, hcollar, h4, hfaces, hfp, ?_, ?_, ?_, ?_⟩
+  · exact C.slim_piece_slab_ZSP35 K₃ hKs hSeq
+  · exact C.slim_piece_empty_ZSP35 hεr K₃.carrier
+  · intro k
+    exact C.slim_arc_product_EFE hK (D₃.arc_EFE k)
+  · intro k y hy
+    exact C.slim_arc_end_kinds_ZSP35 K₃ D₃ hKF hSD hdD h4 hfp k hy
+  · intro j
+    exact ⟨C.slim_loop_preimage_interior_ZSP35 hK K₃ D₃ hSD j,
+      C.slim_loop_circle_ZSP35 hK D₃ j⟩
 
 end Final
 
@@ -346,11 +351,13 @@ theorem zsp04_full_row_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {
             Surjective (mfderiv 𝓘(ℝ, E3) (𝓡 1) p x)) := by
   obtain ⟨K₃, D₃, hD, -, hKF, hdD, hSD, -, hSc, -, himg, -, -, h4, -, hfp, -, harc, hend, hloop⟩ :=
     C.zsp04_full_row_ZSP35 hεr hK
-  refine ⟨K₃, D₃, hD, hSc, himg, fun k => ?_, fun k y hy => ?_, fun j => ?_⟩
-  · rcases harc k with ⟨F₀, ⟨W⟩⟩ | ⟨F₀, ⟨W⟩⟩
+  refine ⟨K₃, D₃, hD, hSc, himg, ?_, ?_, ?_⟩
+  · intro k
+    rcases harc k with ⟨F₀, ⟨W⟩⟩ | ⟨F₀, ⟨W⟩⟩
     · exact Or.inl ⟨W.map, W.smooth, W.injective, W.fullRank, W.proj_eq, W.range_eq⟩
     · exact Or.inr ⟨W.map, W.smooth, W.injective, W.fullRank, W.proj_eq, W.range_eq⟩
-  · rcases hend k y hy with ⟨-, -, hz⟩ | ⟨-, -, hfr, -⟩
+  · intro k y hy
+    rcases hend k y hy with ⟨-, -, hz⟩ | ⟨-, -, hfr, -⟩
     · have hyb : y ∈ D₃.carrier \ Subtype.val '' interior
           (Subtype.val ⁻¹' D₃.carrier : Set C.slimBs_ZSP35) := by
         rw [D₃.relFrontier_eq]
@@ -361,7 +368,8 @@ theorem zsp04_full_row_C14Z_ZSP35 {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {
       simp only [mem_preimage, hxy]
       exact hyb
     · exact hfr
-  · obtain ⟨hin, hOo, hOc, p, hp, hsub, -⟩ := hloop j
+  · intro j
+    obtain ⟨hin, hOo, hOc, p, hp, hsub, -⟩ := hloop j
     exact ⟨hOo, hOc, hin, p, hp, hsub⟩
 
 end Consumer

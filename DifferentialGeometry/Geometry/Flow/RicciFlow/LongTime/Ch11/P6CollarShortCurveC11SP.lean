@@ -675,9 +675,9 @@ theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
   have hTE1 : 1 < 𝒯 := by
     have h := StandardCap.transitionStart_pos
     have h' : 𝒯 = StandardCap.transitionStart + 1 := rfl
-    linarith
-  have hKpos : 0 < 𝒯 + 11 := by linarith
-  have hD0 : 0 < D - (𝒯 + 10) := by linarith
+    linarith only [h, h']
+  have hKpos : 0 < 𝒯 + 11 := by linarith only [hTE0]
+  have hD0 : 0 < D - (𝒯 + 10) := by linarith only [hD]
   have hc0 : 0 < c := by
     rw [hcdef]
     exact lt_min (by positivity) (by positivity)
@@ -689,18 +689,18 @@ theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
     exact min_le_right _ _
   have hc1 : 2 * (𝒯 + 11) * c ≤ 1 := by
     have h := (le_div_iff₀ (by positivity : (0 : ℝ) < 2 * (𝒯 + 11))).mp hcle1
-    linarith
+    linarith only [h]
   have hc2 : (𝒯 + 11) ^ 2 * c ≤ D - (𝒯 + 10) := by
     have h := (le_div_iff₀ (by positivity : (0 : ℝ) < (𝒯 + 11) ^ 2)).mp hcle2
-    linarith
+    linarith only [h]
   have h4c1 : 4 * c ≤ 1 := by
-    have h := mul_le_mul_of_nonneg_right (by linarith : (2 : ℝ) ≤ 𝒯 + 11) hc0.le
-    linarith
+    have h := mul_le_mul_of_nonneg_right (by linarith only [hTE0] : (2 : ℝ) ≤ 𝒯 + 11) hc0.le
+    linarith only [h, hc1]
   have h4c2 : 4 * c ≤ D - (𝒯 + 10) := by
-    have h4 : (4 : ℝ) ≤ (𝒯 + 11) ^ 2 := by nlinarith
+    have h4 : (4 : ℝ) ≤ (𝒯 + 11) ^ 2 := by nlinarith only [hTE0]
     have h := mul_le_mul_of_nonneg_right h4 hc0.le
-    linarith
-  have hRD : 𝒯 + 10 + 2 * c < D := by linarith
+    linarith only [h, hc2]
+  have hRD : 𝒯 + 10 + 2 * c < D := by linarith only [hc0, h4c2]
   have hsc : 0 < (S b₀).neck.scale := (S b₀).neck.scale_pos
   have hσ : 0 < Real.sqrt (S b₀).neck.scale := Real.sqrt_pos.mpr hsc
   have hσsq : Real.sqrt (S b₀).neck.scale ^ 2 = (S b₀).neck.scale := Real.sq_sqrt hsc.le
@@ -711,41 +711,41 @@ theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
   have hzTE : 𝒯 < ‖z.val‖ := by
     rcases hw with hprot | ⟨b₁, x', hx'1, _, hx'w⟩
     · by_contra hle
-      exact hprot b₀ ⟨z, (by change ‖z.val‖ ≤ 𝒯 + 10; linarith [not_lt.mp hle]), hη1⟩
+      exact hprot b₀ ⟨z, (by change ‖z.val‖ ≤ 𝒯 + 10; linarith only [not_lt.mp hle]), hη1⟩
     · by_cases hb : b₁ = b₀
       · subst hb
         have h : x' = z := hinj (hx'w.trans hη1.symm)
         rw [← h]
         exact hx'1
       · by_contra hle
-        exact hdisj b₁ b₀ hb x' z (by linarith [not_lt.mp hle]) (hx'w.trans hη1.symm)
+        exact hdisj b₁ b₀ hb x' z (by linarith only [not_lt.mp hle]) (hx'w.trans hη1.symm)
   have hKσ : 2 * (𝒯 + 11) * (Real.sqrt (S b₀).neck.scale * c₀) < 2 * (𝒯 + 11) * c :=
     mul_lt_mul_of_pos_left hσc (by positivity)
   have hhK : ‖z.val - x.val‖ < 2 * (𝒯 + 11) * c := lt_of_le_of_lt hdisp hKσ
-  have hh1 : ‖z.val - x.val‖ ≤ 1 := by linarith
-  have hm1 : 1 ≤ min ‖x.val‖ ‖z.val‖ := le_min (by linarith) (by linarith)
+  have hh1 : ‖z.val - x.val‖ ≤ 1 := by linarith only [hhK, hc1]
+  have hm1 : 1 ≤ min ‖x.val‖ ‖z.val‖ := le_min (by linarith only [hTE1, hx1]) (by linarith only [hTE1, hzTE])
   obtain ⟨p, hp, hp0, hp1, hpb⟩ := exists_collarPath_C11SP (R := 𝒯 + 10 + 2 * c)
-    (by linarith) hzR hm1 (min_le_left _ _) (min_le_right _ _) hh1
-  have hRK : 𝒯 + 10 + 2 * c ≤ 𝒯 + 11 := by linarith
+    (by linarith only [hx2, hc0]) hzR hm1 (min_le_left _ _) (min_le_right _ _) hh1
+  have hRK : 𝒯 + 10 + 2 * c ≤ 𝒯 + 11 := by linarith only [h4c1]
   have hphi (t : ℝ) : ‖p t‖ < D := by
     have h1 := (hpb t).2.1
     have hhh : ‖z.val - x.val‖ ^ 2 ≤ ‖z.val - x.val‖ := by
-      nlinarith [norm_nonneg (z.val - x.val)]
+      nlinarith only [norm_nonneg (z.val - x.val), hh1]
     have h2 : ‖z.val - x.val‖ ^ 2 * (𝒯 + 10 + 2 * c) ≤ ‖z.val - x.val‖ * (𝒯 + 11) :=
-      mul_le_mul hhh hRK (by linarith) (norm_nonneg _)
+      mul_le_mul hhh hRK (by linarith only [hTE0, hc0]) (norm_nonneg _)
     have h3 : ‖z.val - x.val‖ * (𝒯 + 11) < 2 * (𝒯 + 11) * c * (𝒯 + 11) :=
       mul_lt_mul_of_pos_right hhK hKpos
-    have h4 : 2 * (𝒯 + 11) * c * (𝒯 + 11) ≤ 2 * (D - (𝒯 + 10)) := by linarith
-    linarith
+    have h4 : 2 * (𝒯 + 11) * c * (𝒯 + 11) ≤ 2 * (D - (𝒯 + 10)) := by linarith only [hc2]
+    linarith only [h1, h2, h3, h4, h4c2]
   have hder (t : ℝ) : ∃ V : ThreeSpace, HasDerivAt p V t ∧
       ‖V‖ ≤ Real.pi / 2 * (‖z.val - x.val‖ * (𝒯 + 13)) := by
     obtain ⟨V, hV, hVn⟩ := (hpb t).2.2
     refine ⟨V, hV, hVn.trans ?_⟩
     have h2 : ‖z.val - x.val‖ * (𝒯 + 10 + 2 * c + 2) ≤ ‖z.val - x.val‖ * (𝒯 + 13) :=
-      mul_le_mul_of_nonneg_left (by linarith) (norm_nonneg _)
+      mul_le_mul_of_nonneg_left (by linarith only [h4c1]) (norm_nonneg _)
     exact mul_le_mul_of_nonneg_left h2 (by positivity)
   obtain ⟨γ, hγ, hγ0, hγ1, hmap, hspeed⟩ := window_curve_of_path_C11SP E S hOld hcanonical hε
-    hdisj b₀ hp (fun t => lt_of_lt_of_le (lt_min (by linarith) hzTE) (hpb t).1) hphi hder x z
+    hdisj b₀ hp (fun t => lt_of_lt_of_le (lt_min hx1 hzTE) (hpb t).1) hphi hder x z
     hp0 hp1
   refine ⟨γ, hγ, hγ0, hγ1.trans hη1, hmap, ?_⟩
   have hspeed' (t : ℝ) : riemannianCurveSpeed E.outputMetric γ t ≤
@@ -755,8 +755,8 @@ theorem hshort_of_collar_C11SP (E : MetricCutCapEvent P Q a s)
       have h2 : (2 * (𝒯 + 11) * (Real.sqrt (S b₀).neck.scale * c₀)) ^ 2 =
           4 * (𝒯 + 11) ^ 2 * (Real.sqrt (S b₀).neck.scale ^ 2 * c₀ ^ 2) := by ring
       rw [h2, hσsq] at h
-      linarith
-    exact speed_arith_C11SP hsc hc₀ hKpos.le (by linarith) (riemannianCurveSpeed_nonneg _ _ _)
+      linarith only [h]
+    exact speed_arith_C11SP hsc hc₀ hKpos.le (by linarith only [hTE0]) (riemannianCurveSpeed_nonneg _ _ _)
       hh2 (hspeed t)
   have hle : riemannianCurveELength E.outputMetric γ 0 1 ≤
       ∫⁻ _ in Icc (0 : ℝ) 1, ENNReal.ofReal (4 * (𝒯 + 11) * (𝒯 + 13) * c₀) := by

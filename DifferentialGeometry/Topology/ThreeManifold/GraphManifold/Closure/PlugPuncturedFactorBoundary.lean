@@ -140,40 +140,39 @@ theorem plugPuncturedFactor_boundary_cross
     ∀ {x y}, L (eL.symm x) = R (eR.symm y) ↔ ∃ z,
       c.toBallChart.boundaryMap z = x ∧
       d1.toBallChart.boundaryMap (boundaryAttachment.1 z) = y := by
+  let a0 := (Kᵢ (0 : Fin 2)).attaching 0
+  let a1 := (Kᵢ (1 : Fin 2)).attaching 0
+  have hleft := E.puncturedLeft_coordinate h hlin d hs hI heq hc hn hρ hρ1 havρ
+    M c K0 hK0 P0 eL heL
+  have hright := E.puncturedRight_coordinate h hlin d hs hI heq hc hn hρ hρ1 havρ
+    N d1 K1 hK1 P1 eR heR
+  have hanti := E.plugPuncturedFactor_attaching_antipodal
+    h hlin d hs hI heq hc hn hρ hρ1 havρ
   intro x y
   constructor
   · intro hxy
     rcases (hcross _ _).mp hxy with ⟨z, hl, hr⟩
-    let a := ((Kᵢ (0 : Fin 2)).attaching 0).symm z
+    let a := a0.symm z
     refine ⟨a.down, ?_, ?_⟩
-    · have hh := E.puncturedLeft_coordinate h hlin d hs hI heq hc hn hρ hρ1 havρ
-        M c K0 hK0 P0 eL heL z
-      exact hh.symm.trans ((congrArg eL hl).symm.trans (eL.apply_symm_apply x))
-    · have hh := E.puncturedRight_coordinate h hlin d hs hI heq hc hn hρ hρ1 havρ
-        N d1 K1 hK1 P1 eR heR z
-      have ha := E.plugPuncturedFactor_attaching_antipodal
-        h hlin d hs hI heq hc hn hρ hρ1 havρ a
-      have hz : (Kᵢ (0 : Fin 2)).attaching 0 a = z := Diffeomorph.apply_symm_apply _ z
-      rw [hz] at ha
-      rw [ha] at hh
-      exact hh.symm.trans ((congrArg eR hr).symm.trans (eR.apply_symm_apply y))
+    · exact (hleft z).symm.trans
+        ((congrArg eL hl).symm.trans (eL.apply_symm_apply x))
+    · have ha : a1.symm z = ULift.up (boundaryAttachment.1 a.down) :=
+        (congrArg a1.symm (a0.apply_symm_apply z)).symm.trans (hanti a)
+      exact (congrArg (fun w : ClosureSphere.{u} => d1.toBallChart.boundaryMap w.down)
+        ha).symm.trans ((hright z).symm.trans
+          ((congrArg eR hr).symm.trans (eR.apply_symm_apply y)))
   · rintro ⟨z, rfl, rfl⟩
-    let raw := (Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z)
+    let raw := a0 (ULift.up z)
     apply (hcross _ _).mpr
     refine ⟨raw, ?_, ?_⟩
     · apply eL.injective
-      rw [eL.apply_symm_apply]
-      have hh := E.puncturedLeft_coordinate h hlin d hs hI heq hc hn hρ hρ1 havρ
-        M c K0 hK0 P0 eL heL raw
-      simpa only [raw, Diffeomorph.symm_apply_apply] using hh.symm
+      exact (eL.apply_symm_apply _).trans
+        ((congrArg (fun w : ClosureSphere.{u} => c.toBallChart.boundaryMap w.down)
+          (a0.symm_apply_apply (ULift.up z))).symm.trans (hleft raw).symm)
     · apply eR.injective
-      rw [eR.apply_symm_apply]
-      have hh := E.puncturedRight_coordinate h hlin d hs hI heq hc hn hρ hρ1 havρ
-        N d1 K1 hK1 P1 eR heR raw
-      rw [show ((Kᵢ (1 : Fin 2)).attaching 0).symm raw =
-        ULift.up (boundaryAttachment.1 z) from E.plugPuncturedFactor_attaching_antipodal
-          h hlin d hs hI heq hc hn hρ hρ1 havρ (ULift.up z)] at hh
-      exact hh.symm
+      exact (eR.apply_symm_apply _).trans
+        ((congrArg (fun w : ClosureSphere.{u} => d1.toBallChart.boundaryMap w.down)
+          (hanti (ULift.up z))).symm.trans (hright raw).symm)
 
 theorem plugPuncturedFactor_transport
     (hiL : Injective L) (hiR : Injective R) (hcover : range L ∪ range R = univ) :

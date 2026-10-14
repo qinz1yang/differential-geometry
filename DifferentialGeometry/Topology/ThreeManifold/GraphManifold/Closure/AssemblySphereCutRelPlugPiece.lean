@@ -455,7 +455,7 @@ theorem contMDiffAt_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a)
     ContMDiffAt P.model W.model ∞ (Y.placedPlugMap F Ψ φ Θ h) y ∧
       Bijective (mfderiv P.model W.model (Y.placedPlugMap F Ψ φ Θ h) y) := by
   have hη := Y.germ_pos
-  rcases Y.mem_neckSet_or_offSet (a := a) (by linarith) y with hy | hy
+  rcases Y.mem_neckSet_or_offSet (a := a) (by linarith only [haη, hη]) y with hy | hy
   · let N := Y.seam.collar.symm.trans (S.neckCollar h)
     have hyN : y ∈ N.source := Y.neck_mem_source hμ h hsμ haη hmono h₀ h₁ hy
     have hev : Y.placedPlugMap F Ψ φ Θ h =ᶠ[𝓝 y] N := by
@@ -465,7 +465,7 @@ theorem contMDiffAt_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a)
     refine ⟨(N.contMDiffOn.contMDiffAt (N.open_source.mem_nhds hyN)).congr_of_eventuallyEq hev, ?_⟩
     rw [hev.mfderiv_eq]
     exact bijective_mfderiv_of_mem_source N hyN
-  · have ha1 : a < 1 := by linarith [Y.germ_le]
+  · have ha1 : a < 1 := by linarith only [haη, Y.germ_le]
     let G := F ∘ (Y.placedMap Ψ φ Θ ∘ Y.cut.capComplementFold.symm)
     have hev : Y.placedPlugMap F Ψ φ Θ h =ᶠ[𝓝 y] G := by
       filter_upwards [(Y.isOpen_offSet ha1).mem_nhds hy] with y' hy'
@@ -516,7 +516,7 @@ theorem injective_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a) (
       Y.placedPlugMap F Ψ φ Θ h y ∉
         neckW S (-(s₀ 1 + μ 1 * Y.germ)) (s₀ 0 + μ 0 * Y.germ) := by
     intro y hy
-    have hyo := (Y.mem_neckSet_or_offSet (a := a) (by linarith) y).resolve_left hy
+    have hyo := (Y.mem_neckSet_or_offSet (a := a) (by linarith only [haη, hη]) y).resolve_left hy
     have heq := Y.placedPlugMap_of_not_mem F Ψ φ Θ h hy
     refine ⟨hyo.1, heq, ?_⟩
     rw [heq]
@@ -538,7 +538,7 @@ theorem injective_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a) (
         h σ < s₀ 0 + μ 0 * Y.germ → (z, h σ) ∈ S.collar.source := by
       intro z σ hl hu
       rw [S.source_eq]
-      exact ⟨mem_univ _, by nlinarith [hsμ 1, hμ 1], by nlinarith [hsμ 0, hμ 0]⟩
+      exact ⟨mem_univ _, by nlinarith only [hl, hsμ 1, hμ 1, hη1], by nlinarith only [hu, hsμ 0, hμ 0, hη1]⟩
     have hp := S.collar.injOn (hs z₁ σ₁ hb₁.1 hb₁.2) (hs z₂ σ₂ hb₂.1 hb₂.2) he
     simp only [Prod.mk.injEq] at hp
     rw [hp.1, hmono.injective hp.2]
@@ -574,17 +574,19 @@ theorem range_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (haη : a ≤ Y.ge
     have hfin : ∀ (t : Fin 2) (w : E3), ‖w‖ < 1 + Y.germ → c t w ∈ F.source →
         c t w ∈ range (Y.placedMap Ψ φ Θ) ∩ F.source := by
       intro t w hw hcw
-      have hw2 : w ∈ closedBall (0 : E3) 2 := mem_closedBall_zero_iff.mpr (by linarith)
+      have hw2 : w ∈ closedBall (0 : E3) 2 := mem_closedBall_zero_iff.mpr (by linarith only [hw, hη1])
       exact ⟨⟨Y.capChart t w, Y.placedMap_capChart hmatch t hw2⟩, hcw⟩
     rcases lt_or_gt_of_ne hτ0 with hneg | hpos
     · obtain ⟨w, hw, hcw, hFw⟩ := X.exists_shellChart_of_neck hFs hF (hs₀ 1) (hμ 1) (hshell 1)
-        (hball 1) hη.le (by linarith) (by nlinarith [hsμ 1, hμ 1]) z (τ := -τ) (by linarith)
-        (by linarith)
+        (hball 1) hη.le (by linarith only [hη1])
+        (by nlinarith only [hsμ 1, hμ 1, hη1]) z (τ := -τ) (by linarith only [hneg])
+        (by linarith only [hl])
       refine ⟨c 1 w, hfin 1 w hw hcw, ?_⟩
       rw [hFw]
       simp
     · obtain ⟨w, hw, hcw, hFw⟩ := X.exists_shellChart_of_neck hFs hF (hs₀ 0) (hμ 0) (hshell 0)
-        (hball 0) hη.le (by linarith) (by nlinarith [hsμ 0, hμ 0]) z hpos hu
+        (hball 0) hη.le (by linarith only [hη1])
+        (by nlinarith only [hsμ 0, hμ 0, hη1]) z hpos hu
       exact ⟨c 0 w, hfin 0 w hw hcw, by rw [hFw]; simp⟩
   ext v
   constructor
@@ -596,7 +598,7 @@ theorem range_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (haη : a ≤ Y.ge
       · exact Or.inr ⟨z, by rw [h0]⟩
       · obtain ⟨hl, hu⟩ := Y.profile_bounds h haη hmono h₀ h₁ hσ
         exact Or.inl (hneckW z (h σ) h0 hl hu)
-    · have hyo := (Y.mem_neckSet_or_offSet (a := a) (by linarith) y).resolve_left hy
+    · have hyo := (Y.mem_neckSet_or_offSet (a := a) (by linarith only [haη, hη]) y).resolve_left hy
       rw [Y.placedPlugMap_of_not_mem F Ψ φ Θ h hy]
       have hxs := Y.cut.capComplementFold.map_target hyo.1
       exact Or.inl ⟨_, ⟨mem_range_self _, Y.placedMap_mem_source hFs h3 hφd hball hmatch hxs⟩, rfl⟩
@@ -618,7 +620,7 @@ theorem range_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (haη : a ≤ Y.ge
           Y.cut.capComplementFold.left_inv hx
         rw [Y.placedPlugMap_of_not_mem F Ψ φ Θ h hy, hl]
     · obtain ⟨σ, hσ, hστ⟩ := Y.exists_profile_eq h haη hmono h₀ h₁ (τ := 0)
-        (by nlinarith [hs₀ 1, hμ 1]) (by nlinarith [hs₀ 0, hμ 0])
+        (by nlinarith only [hs₀ 1, hμ 1, hη]) (by nlinarith only [hs₀ 0, hμ 0, hη])
       refine ⟨Y.seam.collar (z, σ), ?_⟩
       rw [Y.placedPlugMap_neck F Ψ φ Θ h hσ, hστ]
 

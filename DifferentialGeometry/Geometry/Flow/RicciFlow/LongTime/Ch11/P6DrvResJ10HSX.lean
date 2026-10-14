@@ -523,7 +523,11 @@ theorem hDrvJ_of_drvRes_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DW hε hεX hεN hεle hC2 hanti hder hfresh records hfine (drvResE_DW_of_HSX hres)
+  hDrvJ_of_drvRes_DW (P := P) (g := g) (F := F) (q := q)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt)
+    hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (drvResE_DW_of_HSX (P := P) (g := g) (F := F) (q := q) (records := records)
+      (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) hres)
 
 /-- **hDext 桥孪生（`_HSX`）**：`hDext_of_drvRes_DW` 陈述逐字，`hres : DrvResE_HSX`。 -/
 theorem hDext_of_drvRes_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -605,6 +609,10 @@ theorem hDext_of_drvRes_HSX {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_DW hε hεX hεN hεle hC2 hanti hder hfresh records hfine (drvResE_DW_of_HSX hres)
+  hDext_of_drvRes_DW (P := P) (g := g) (F := F) (q := q)
+    (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt)
+    hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (drvResE_DW_of_HSX (P := P) (g := g) (F := F) (q := q) (records := records)
+      (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) hres)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -183,7 +183,8 @@ theorem splicePost_band_points_C12X {H : RetainedCoreHistory.{u}} {p : CutoffPar
   obtain ⟨σ, hσdef⟩ : ∃ σ : ℝ, (if d.b.1.2 then (1 : ℝ) else -1) = σ := ⟨_, rfl⟩
   have hσ2 : σ ^ 2 = 1 := by rw [← hσdef]; split_ifs <;> norm_num
   have hσabs : |σ| = 1 := by rw [← hσdef]; split_ifs <;> norm_num
-  have hxT : StandardCap.transitionEnd < ‖d.x.val‖ := by linarith
+  have hxT : StandardCap.transitionEnd < ‖d.x.val‖ := by
+    linarith only [hxbig, hL, hLcap]
   obtain ⟨hx0, hc0, hwx0⟩ := s16j_window_radial _ hcan hcoord hxT
   have hys1 : ys.1 = (s16j_dir d.x.val hx0, ‖d.x.val‖ - standardCapL) := by
     obtain ⟨-, hemb⟩ := ((records d.j).static d.b).witness.retained_smooth
@@ -201,33 +202,35 @@ theorem splicePost_band_points_C12X {H : RetainedCoreHistory.{u}} {p : CutoffPar
   have hρhi : ρ < ‖d.x.val‖ + (L + 1) := by
     have := le_abs_self (σ * (w'.1.2 - u.1.1.2))
     linarith
-  have hnorm : ‖ρ • (w'.1.1 : ThreeSpace)‖ = ρ := s16j_polar_norm (by linarith) w'.1.1
+  have hnorm : ‖ρ • (w'.1.1 : ThreeSpace)‖ = ρ :=
+    s16j_polar_norm (by linarith only [hρlo, hxbig, hLcap, hTE]) w'.1.1
   have hv : ρ • (w'.1.1 : ThreeSpace) ∈ standardCapWindow Dc := by
     change ‖ρ • (w'.1.1 : ThreeSpace)‖ < Dc + 1
     rw [hnorm]
-    linarith
+    linarith only [hρhi, hfit]
   have hvm : ρ • (w'.1.1 : ThreeSpace) ∈ standardCapWindow p.modelRadius := by
     change ‖ρ • (w'.1.1 : ThreeSpace)‖ < p.modelRadius + 1
     rw [hnorm]
-    linarith
+    linarith only [hρhi, hmod]
   have hvT : StandardCap.transitionEnd <
       ‖(⟨_, hvm⟩ : standardCapWindow p.modelRadius).val‖ := by
     change _ < ‖ρ • (w'.1.1 : ThreeSpace)‖
     rw [hnorm]
-    linarith
+    linarith only [hρlo, hxbig, hLcap]
   obtain ⟨hv0, hcv, hwv⟩ := s16j_window_radial _ hcan hcoord hvT
   have hdir : s16j_dir (ρ • (w'.1.1 : ThreeSpace)) hv0 = w'.1.1 := by
     apply Subtype.ext
     change ‖ρ • (w'.1.1 : ThreeSpace)‖⁻¹ • (ρ • (w'.1.1 : ThreeSpace)) = w'.1.1
-    rw [hnorm, smul_smul, inv_mul_cancel₀ (by linarith : ρ ≠ 0), one_smul]
+    rw [hnorm, smul_smul,
+      inv_mul_cancel₀ (by linarith only [hρlo, hxbig, hLcap, hTE] : ρ ≠ 0), one_smul]
   have hz2 : ‖ρ • (w'.1.1 : ThreeSpace)‖ - standardCapL = σ * w'.1.2 - 1 := by
     rw [hnorm, hρ, hu2]
     linear_combination (-(1 + (‖d.x.val‖ - standardCapL))) * hσ2
   have hcv' : 0 < σ * w'.1.2 - 1 ∧ σ * w'.1.2 - 1 < (((records d.j).static d.b).delta)⁻¹ := by
     rw [← hz2]
-    exact ⟨by rw [hnorm]; linarith, hcv.2⟩
+    exact ⟨by rw [hnorm]; linarith only [hρlo, hxbig], hcv.2⟩
   let ysb : neckBuffer ((records d.j).static d.b).delta :=
-    ⟨(w'.1.1, σ * w'.1.2 - 1), by constructor <;> linarith [hcv'.1, hcv'.2]⟩
+    ⟨(w'.1.1, σ * w'.1.2 - 1), by constructor <;> linarith only [hcv'.1, hcv'.2]⟩
   have hret : ((records d.j).static d.b).witness.retained ⟨ysb.1, hcv'.1.le, hcv'.2⟩ =
       ((records d.j).static d.b).witness.window ⟨_, hvm⟩ := by
     rw [hwv]

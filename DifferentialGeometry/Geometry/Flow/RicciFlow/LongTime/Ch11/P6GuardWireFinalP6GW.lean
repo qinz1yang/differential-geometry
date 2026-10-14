@@ -1149,13 +1149,15 @@ theorem hdistW_finalSlab_guarded_P6GW :
               ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)) := by
-  intro Ctime phi hphi K t htl htK G hG D θcap qcan T₀ p δb records yG hcan hqcan hpar hscale hθcap
-    hpinch hnot hT₀ hRt β hβ hβ2 Kh hKh σ y R hσ hyG hRn hR hRlim κ hκ ρnc hradii hkappa hdepthAF
-    Tn aSeed haT hsT has pT seedTrace L r Cg εg C1g C2g Ctg hCg hεg hgood hslabSel Cgrad hC2
-    hseedG hL hsmall hclock hRr hwin a₁ ha₁ hpin
-  subst hKh
+  intro Ctime phi hphi K t htl htK G hG
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
+  intro D θcap qcan T₀ p δb records yG hcan hqcan hpar hscale hθcap hpinch hnot hT₀ hRt β hβ hβ2
+    Kh hKh
+  subst hKh
+  intro σ y R hσ hyG hRn hR hRlim κ hκ ρnc hradii hkappa hdepthAF Tn aSeed haT hsT has pT
+    seedTrace L r Cg εg C1g C2g Ctg hCg hεg hgood hslabSel Cgrad hC2 hseedG hL hsmall hclock hRr
+    hwin a₁ ha₁ hpin
   have hin := topAnchorInputsGuarded_final_of_hgood_P6GW hβ hβ2 htl htK (fun _ => rfl) hcan hqcan
     hpar hscale hθcap hphi hpinch hnot hT₀ hRt hCg hgood hσ hyG hRn hR hRlim hslabSel hL hεg hκ
     hradii hC2 hwin hseedG hkappa

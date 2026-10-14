@@ -117,16 +117,21 @@ theorem gafStage_package_GAF6
           ρ (cgpMarkerCentre P.toLocalChartFamily a) < ρ q / 16 →
           blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
             ((gafStageQ P.toLocalChartFamily P.zero st).starProjection (pn z)) = 0 := by
-  have hproj := projected_stage_map_GAF6 (gafStageQ P.toLocalChartFamily P.zero st)
+  obtain ⟨hmem, hsmooth, hbounds⟩ :=
+    projected_stage_map_GAF6 (gafStageQ P.toLocalChartFamily P.zero st)
     (gafCloud P.toLocalChartFamily P.zero st) (fun x => sg * ρ (sel x)) plane hplaneQ
     (gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero st) pn
-    (fun x hx z hz => ⟨(hab x hx z hz).1, (hab x hx z hz).2.1, (hab x hx z hz).2.2.1⟩)
+    (fun x hx z hz => by
+      have h := hab x hx z hz
+      exact ⟨h.1, h.2.1, h.2.2.1⟩)
   have hopen : IsOpen (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (sg * ρ (sel x))) :=
     isOpen_biUnion fun x _ => isOpen_ball
-  have hnear := gafStage_hnear_GAF4 P hΔ hΛ hLΛ st sel hsel hsg hΞ hmo plane hpp pn
-    (fun x hx z hz => (hab x hx z hz).2.2.2)
-  refine ⟨hproj.1, fun x hx z hz => hproj.2.1 z ?_, fun x hx z hz => (hproj.2.2 x hx z hz).1,
-    fun x hx z hz => (hproj.2.2 x hx z hz).2, hnear⟩
-  exact hsm.contDiffAt (hopen.mem_nhds (mem_biUnion hx hz))
+  refine ⟨hmem, ?_, ?_, ?_, ?_⟩
+  · intro x hx z hz
+    exact hsmooth z (hsm.contDiffAt (hopen.mem_nhds (mem_biUnion hx hz)))
+  · exact fun x hx z hz => (hbounds x hx z hz).1
+  · exact fun x hx z hz => (hbounds x hx z hz).2
+  · exact gafStage_hnear_GAF4 P hΔ hΛ hLΛ st sel hsel hsg hΞ hmo plane hpp pn
+      (fun x hx z hz => (hab x hx z hz).2.2.2)
 
 end DifferentialGeometry.Geometry.Collapse

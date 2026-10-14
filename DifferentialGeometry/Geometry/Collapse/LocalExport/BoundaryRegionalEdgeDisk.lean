@@ -226,9 +226,9 @@ theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβ
   refine ⟨min σ₀ (1 / 10 ^ 10), lt_min hσ₀ (by norm_num), Δ₀, hΔ₀,
     fun β₂ Δ hβ₂ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  have hΔpos : 0 < Δ := by linarith
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
+  have hΔpos : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, hE⟩ := hE Δ hΔ₀Δ hΔ1
   refine ⟨min τ₀ (1 / 10 ^ 30), lt_min hτ₀ (by norm_num), κ₀, hκ₀, bc₀, hbc₀,
     fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s' hs hssmall hsb' hss' hb'd
@@ -245,9 +245,9 @@ theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβ
     (by rw [hΛc]; exact hΛ8) K hK 1 v one_pos hv Aprof
   refine ⟨bd₀, hbd₀, fun b hb hbs hbc hbb₁ hsource hbd => ?_⟩
   have hb100 : b < 1 / 100 := by
-    have h1 : 100 < b⁻¹ := lt_of_le_of_lt (by linarith) hsource
+    have h1 : 100 < b⁻¹ := lt_of_le_of_lt (by linarith only [hΔ1]) hsource
     have h2 := (lt_inv_comm₀ (by norm_num) hb).mp h1
-    linarith
+    linarith only [h2]
   have hE := hE b hb hbc hbb₁ hbd hb100 hsource hbs
   obtain ⟨b₀, hb₀, hdens⟩ := hdens b hb hb100
   refine ⟨b₀, hb₀, fun X mX _ _ _ _ _ _ g hmetric o ρ hρpos hρsm hρlip β hβ2 hβ1 σ hσa₀ U₁ U₂ Kc
@@ -266,7 +266,7 @@ theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβ
   have instT2 : T2Space (TangentBundle 𝓘(ℝ, E3) X) := inferInstance
   have hsmall : ((Real.toNNReal Λ : NNReal) : ℝ) * Δ ≤ 1 / 100 := by
     rw [hΛc]
-    linarith [mul_pos hΔpos hΛ]
+    linarith only [hΛΔ]
   -- LFR44's strong-edge selection: candidates the strong edges of `U₁`
   let Es : Set X := {a | a ∈ U₁ ∧
     @isEdgePoint.{0, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s}
@@ -297,7 +297,7 @@ theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβ
   -- the multiplicity
   have hbudgetM : ((Real.toNNReal Λ : NNReal) : ℝ) * (2000000 * Δ) ≤ 1 / 4 := by
     rw [hΛc]
-    linarith [mul_pos hΔpos hΛ]
+    linarith only [hΛΔ]
   -- ONE call of the disk/section kernel: ONE smoothing, the charts, the coarse-border composite,
   -- the disk packets over the charts and the sections, at every selected centre
   obtain ⟨F, hF0, hFL, hF⟩ : ∃ F : X → ℝ, (∀ x, 0 ≤ F x) ∧

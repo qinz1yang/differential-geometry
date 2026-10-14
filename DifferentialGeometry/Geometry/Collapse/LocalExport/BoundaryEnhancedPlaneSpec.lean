@@ -484,13 +484,16 @@ theorem exists_boundaryEnhancedPlaneSpec_stored_BAUGC (Γ sg eg : Fin 3 → ℝ)
     ∃ (Φ : BoundaryInteriorSlots_BIF S)
       (R : BoundaryStageReferences_BIF Φ 2 ℝ S.slimEta_BIF S.slimRow_BIF),
         BoundaryEnhancedPlaneSpec R (Γ 2) (sg 2) (eg 2) := by
-  obtain ⟨Φc, Rc, hc, -⟩ := exists_boundaryEnhancedPlaneSpec_BAUGC S 0 S.circleEta_BIF
-    S.circleRow_BIF (Γ 0) (sg 0) (eg 0)
-  obtain ⟨Φe, Re, he, -⟩ := exists_boundaryEnhancedPlaneSpec_BAUGC S 1 S.edgeEta_BIF
-    S.edgeRow_BIF (Γ 1) (sg 1) (eg 1)
-  obtain ⟨Φs, Rs, hs, -⟩ := exists_boundaryEnhancedPlaneSpec_BAUGC S 2 S.slimEta_BIF
-    S.slimRow_BIF (Γ 2) (sg 2) (eg 2)
-  exact ⟨⟨Φc, Rc, hc⟩, ⟨Φe, Re, he⟩, ⟨Φs, Rs, hs⟩⟩
+  refine ⟨?_, ?_, ?_⟩
+  · obtain ⟨Φc, Rc, hc, -⟩ := exists_boundaryEnhancedPlaneSpec_BAUGC S 0 S.circleEta_BIF
+      S.circleRow_BIF (Γ 0) (sg 0) (eg 0)
+    exact ⟨Φc, Rc, hc⟩
+  · obtain ⟨Φe, Re, he, -⟩ := exists_boundaryEnhancedPlaneSpec_BAUGC S 1 S.edgeEta_BIF
+      S.edgeRow_BIF (Γ 1) (sg 1) (eg 1)
+    exact ⟨Φe, Re, he⟩
+  · obtain ⟨Φs, Rs, hs, -⟩ := exists_boundaryEnhancedPlaneSpec_BAUGC S 2 S.slimEta_BIF
+      S.slimRow_BIF (Γ 2) (sg 2) (eg 2)
+    exact ⟨Φs, Rs, hs⟩
 
 end Inhabitant
 

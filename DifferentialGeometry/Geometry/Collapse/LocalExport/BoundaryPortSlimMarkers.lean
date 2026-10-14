@@ -128,7 +128,8 @@ theorem slim_cutoff_eq_one_BPS (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   rw [S.family.slim.cutoff_BCNT_of_mem hj]
   rw [S.slimEta_eq_coord_BAUGP2] at hη
-  refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_ (by linarith)
+  refine (S.family.slim.centre j.1 hj).cutoff_eq_one_of_abs_coord_le_BAUGP2 ?_
+    (by linarith only [hη])
   rw [mem_ball]
   have h : (10 : ℝ) ^ 6 * Δ * S.rho j.1 = 1000000 * Δ * S.rho j.1 := by norm_num
   rw [h]
@@ -213,7 +214,7 @@ theorem slim_marker_scale_BPS (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 100000
   have hrj := S.rho_pos j.1
   have hc : 0 < S.slimCutoffW_BAUGP2 j q.val := pos_of_mul_pos_right hpos hrj.le
   obtain ⟨h1, h2, -⟩ := S.slim_scale_comparable_BAUGP2 hΛ hΔ1 hΛΔ hV hβ1 hb j q.val hc
-  constructor <;> linarith
+  simpa only [div_mul_eq_mul_div] using (And.intro h1 h2)
 
 /-- The slim markers are `1`-Lipschitz on `H^∂`. -/
 theorem lipschitzWith_slimMarker_BPS (j : S.SlimIdx_BAUGD) :
@@ -244,7 +245,8 @@ theorem slim_scale_ratio_BPS (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000
     (fun p : W.pieceInterior ⊤ => S.rho p.val) (fun j : S.SlimIdx_BAUGD => S.slimMarker_BAUGD j)
     (fun j : S.SlimIdx_BAUGD => S.rho j.1) (fun j => S.rho_pos j.1)
     (fun j => S.lipschitzWith_slimMarker_BPS j)
-    (fun j q h => S.slim_marker_scale_BPS hΛ hΔ1 hΛΔ hV hβ1 hb j q h) hσ hL' hLσ hi hj hd
+    (fun j q h => S.slim_marker_scale_BPS hΛ hΔ1 hΛΔ hV hβ1 hb j q h) hσ hL' hLσ
+    (p := p) (q := q) (i := i) (j := j) hi hj hd
 
 end BoundarySupply
 

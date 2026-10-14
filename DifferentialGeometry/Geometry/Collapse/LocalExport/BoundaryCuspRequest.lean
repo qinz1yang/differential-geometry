@@ -332,7 +332,7 @@ theorem lc88_cusp_adapted_req_BCUSP1
   obtain ⟨V, hTV, δ1, -, -, hev⟩ := hR T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B hcoll hder
   have hw' : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hrL : ∀ L : ℝ, 0 ≤ L → 0 < βd ^ 3 / (2000 * (1 + L)) := fun L hL =>
-    div_pos (pow_pos hβd 3) (by linarith)
+    div_pos (pow_pos hβd 3) (by linarith only [hL])
   refine ⟨V, hTV, ?_, fun L hL =>
     eventually_thousand_mul_boundaryCounterexampleRatio_sq_lt hδ₀
       (mul_pos hw' (pow_pos (lt_min (by norm_num) (div_pos (hrL L hL) (by norm_num))) 2))⟩
@@ -343,7 +343,7 @@ theorem lc88_cusp_adapted_req_BCUSP1
   have hz96 : q₀.2.val 0 ≤ 96 := by
     have h := abs_lt.mp (P.height_contract i q₀ hq₀ hz2 hz98).1
     have h1000 := cuspTolerance_le_thousandth_BCUSP1 (β 1) βd εN
-    linarith
+    linarith only [h.1, h1000, h95]
   have hρL : ρ ((P.cusp.collar i).toFun q₀) ≤ βd ^ 3 / (2000 * (1 + L)) :=
     (hcert _ (hrL L hL) hcond i q₀ hz96).le
   obtain ⟨hsplit, -, -, -, -, hbound⟩ := P.adapted i βd γd L (ρ ((P.cusp.collar i).toFun q₀)) q₀

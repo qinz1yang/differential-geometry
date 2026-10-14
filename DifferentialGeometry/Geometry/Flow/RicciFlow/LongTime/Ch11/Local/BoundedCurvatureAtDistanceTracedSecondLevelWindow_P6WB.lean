@@ -212,8 +212,9 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
   · rw [hflow k]
     have h1 := mul_le_mul_of_nonneg_left (hptR k hk) hQpos.le
     have h2 : A.flow.scalar T x.val * (K * L + 1) ≤ (K + 1) * L * A.flow.scalar T x.val := by
-      have : 0 ≤ A.flow.scalar T x.val * (L - 1) := mul_nonneg hQpos.le (by linarith)
-      nlinarith
+      have : 0 ≤ A.flow.scalar T x.val * (L - 1) :=
+        mul_nonneg hQpos.le (by linarith only [hL])
+      linarith only [this]
     exact h1.trans h2
   · have h := hptd k hk
     rw [A.scaled_endpoint_edist_eq] at h
@@ -224,10 +225,10 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_cha
     exact h
   · rw [hflow N]
     have := (abs_lt.mp hyX).1
-    nlinarith
+    nlinarith only [hQpos, hL, this]
   · rw [hflow N]
     have := (abs_lt.mp hyX).2
-    nlinarith
+    nlinarith only [hQpos, hL, this]
 
 /-- **`_P6WB`（`TSL:231` = TSL:170 窗口形）**：`hgradient` 只在窗口 `[a i, time i)` 内要
 （guard `a i ≤ t`，序列层窗口数据 `(a : ℕ → ℝ) (ha : ∀ i, a i < time i)` 紧跟 `U` 之后，F6）；
@@ -402,10 +403,11 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_windo
     have h := (abs_lt.mp hyXn).1
     rw [(A (f n)).scaled_endpoint_scalar_eq hQn] at h
     have h2 : 2 < ((A (f n)).flow.scalar (time (f n)) (x (f n)).val)⁻¹ *
-        (A (f n)).flow.scalar (time (f n)) (F.map n (g (sk N))).val := by linarith
+        (A (f n)).flow.scalar (time (f n)) (F.map n (g (sk N))).val := by
+      linarith only [h, hL3]
     have h3 := mul_lt_mul_of_pos_left h2 hQn
     rw [← mul_assoc, mul_inv_cancel₀ hQn.ne', one_mul] at h3
-    linarith
+    linarith only [h3, hQn]
   have hlastU : riemannianBallOf ((A (f n)).flow.base.metric (time (f n)))
       (F.map n (g (sk N))).val
       (Real.sqrt ((A (f n)).flow.scalar (time (f n)) (F.map n (g (sk N))).val))⁻¹ ⊆ U (f n) := by
@@ -417,15 +419,12 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_windo
       exact Real.sqrt_le_sqrt hRQ
     exact terminal_ball_subset_of_scaled_dist_lt_P6WB (A (f n)) hQn (x (f n))
       (F.map n (g (sk N))) (U (f n)) hrho0.le (inv_nonneg.mpr hsR.le) (hd N le_rfl)
-      (by linarith) (hU (f n))
+      (by linarith only [hRad, hle]) (hU (f n))
   have key := RetainedCoreHistory.exists_trace_first_on_witness_ball_of_scaled_ray_chain_window_P6WB
     (H (f n)) (A (f n)) (x (f n)) (hQ (f n)) hPhi hlam hθ (U (f n)) (a (f n)) (ha (f n))
     (htrace (f n)) (hqQ (f n)) (hgradient (f n)) (hW (f n)) hK1 hL3 (N := N)
     (fun k => F.map n (g (sk k)))
-    (by
-      change F.map n (g (sk 0)) = x (f n)
-      rw [hsk0, hg0]
-      simpa only [PointedRiemannianConvergenceMaps.map] using F.basepoint_map n)
+    (by simpa only [hsk0] using hx0)
     (fun k _ => by
       have h1 := hscal _ (hmem k)
       have h2 := hK m (sk k) (hskle k)
@@ -437,13 +436,15 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_windo
         (zero_lt_one.trans_le (hQ (f n))) ((A (f n)).endpointTerminalLimitMetric
           ((H (f n)).stage (Fin.last (H (f n)).eventCount))).metric) (F.map n (g (sk k))) -
           metricScalarAt Pl.metric (g (sk k)) < 1 at h3
-      linarith)
+      linarith only [h2, h3])
     (fun k hk => hE k (Finset.mem_range.mpr hk))
     hyXn
     (fun k hk => terminal_ball_subset_of_scaled_dist_lt_P6WB (A (f n)) hQn (x (f n))
-      (F.map n (g (sk k))) (U (f n)) hrho0.le hr0 (hd k hk.le) (by linarith)
+      (F.map n (g (sk k))) (U (f n)) hrho0.le hr0 (hd k hk.le)
+      (by linarith only [hRad, hrad])
       (hU (f n)))
-    (hU (f n) _ ((hd N le_rfl).trans_le (ENNReal.ofReal_le_ofReal (by linarith))))
+    (hU (f n) _ ((hd N le_rfl).trans_le
+      (ENNReal.ofReal_le_ofReal (by linarith only [hRad]))))
     hlastU hTn hDn
   have hpN : F.map n (g (sk N)) = F.map n (xs m) := by rw [hskN, hxs m]
   obtain ⟨first, hfirst, hball⟩ := key

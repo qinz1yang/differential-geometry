@@ -35,7 +35,7 @@ private theorem germScale_derivative {ρ : ℝ} (hρ : 0 < ρ)
   rw [he] at h
   have hc := mfderiv_comp_apply x
     (hasMFDerivAt_halfSpaceOneCoordinate (halfSpaceScale hρ x)).mdifferentiableAt
-    ((halfSpaceScale hρ).contMDiff.mdifferentiableAt (by simp)) v
+    ((halfSpaceScale hρ).contMDiff.mdifferentiableAt (by decide)) v
   have hv := congrArg (fun L => L v) h.mfderiv
   change A (mfderiv (𝓡∂ 1) (𝓡∂ 1) (halfSpaceScale hρ) x v) = A (ρ • v)
   have hc' : mfderiv (𝓡∂ 1) 𝓘(ℝ)
@@ -54,7 +54,7 @@ private theorem germShrink_positive {ρ : ℝ} (hρ : 0 < ρ) (t : Torus)
   let L : TangentSpace halfCollarModel (t, halfZero) ≃ₗ[ℝ]
       TangentSpace halfCollarModel (t, halfZero) :=
     ((halfShrink (IX := torusModel) hρ).mfderivToContinuousLinearEquiv
-      (by simp) (t, halfZero)).toLinearEquiv
+      (by decide) (t, halfZero)).toLinearEquiv
   have he : L.toLinearMap =
       LinearMap.prodMap
         (LinearMap.id : (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) →ₗ[ℝ] _)
@@ -63,7 +63,7 @@ private theorem germShrink_positive {ρ : ℝ} (hρ : 0 < ρ) (t : Torus)
     change mfderiv halfCollarModel halfCollarModel
       (Prod.map id (halfSpaceScale hρ)) (t, halfZero) v = _
     rw [mfderiv_prodMap mdifferentiableAt_id
-      ((halfSpaceScale hρ).contMDiff.mdifferentiableAt (by simp)), mfderiv_id]
+      ((halfSpaceScale hρ).contMDiff.mdifferentiableAt (by decide)), mfderiv_id]
     change (v.1, mfderiv (𝓡∂ 1) (𝓡∂ 1) (halfSpaceScale hρ) halfZero v.2) = _
     change (v.1, mfderiv (𝓡∂ 1) (𝓡∂ 1) (halfSpaceScale hρ) halfZero v.2) =
       (v.1, ρ • v.2)
@@ -94,7 +94,7 @@ private theorem germRight_transfer (C : CompactCarrier.{u})
   let N : TangentSpace halfCollarModel (t, halfZero) ≃ₗ[ℝ]
       TangentSpace halfCollarModel (t, halfZero) :=
     ((halfShrink (IX := torusModel) hρ).mfderivToContinuousLinearEquiv
-      (by simp) (t, halfZero)).toLinearEquiv
+      (by decide) (t, halfZero)).toLinearEquiv
   let B' : TangentSpace halfCollarModel (t, halfZero) ≃ₗ[ℝ]
       TangentSpace C.model (R (t, halfZero)) :=
     carrierSurgeryPatchTangentEquiv R (hR.symm ▸ zero_mem_halfCollarSource t)
@@ -107,8 +107,8 @@ private theorem germRight_transfer (C : CompactCarrier.{u})
     intro v
     have hd := congrArg (fun D => D v) ((hgerm t).mfderiv_eq (I := halfCollarModel) (I' := C.model))
     have hc := mfderiv_comp_apply (t, halfZero)
-      (R.mdifferentiableAt (by simp) (by rw [hfix]; exact hR.symm ▸ zero_mem_halfCollarSource t))
-      ((halfShrink (IX := torusModel) hρ).contMDiff.mdifferentiableAt (by simp)) v
+      (R.mdifferentiableAt (by decide) (by rw [hfix]; exact hR.symm ▸ zero_mem_halfCollarSource t))
+      ((halfShrink (IX := torusModel) hρ).contMDiff.mdifferentiableAt (by decide)) v
     change mfderiv halfCollarModel C.model r (t, halfZero) v =
       mfderiv halfCollarModel C.model
         (R ∘ halfShrink (IX := torusModel) hρ) (t, halfZero) v at hd

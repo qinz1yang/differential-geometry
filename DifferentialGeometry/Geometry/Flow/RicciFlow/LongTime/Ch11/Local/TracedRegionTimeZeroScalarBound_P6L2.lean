@@ -73,7 +73,7 @@ private theorem eventually_scalar_le_on_ball_of_limit_scalar_le_P6L2
   have hKc : IsCompact (riemannianClosedBallOf P.metric P.basepoint (2 * A)) :=
     hcompl.closedEBall_isCompact P.basepoint (2 * A)
   have hballI := F.eventually_ball_subset_image_closed_ball Cd href hPc P.basepoint (A := A)
-    (R := 2 * A) (L := 3 / 2) (by norm_num) (by linarith)
+    (R := 2 * A) (L := 3 / 2) (by norm_num) (by linarith only [hA])
   obtain ⟨k0, hk0⟩ :=
     Perelman.KappaSolutions.pointedScalar_uniform_on_compact_of_canonical_domains Cd hcan _ hKc 1
       one_pos
@@ -85,7 +85,7 @@ private theorem eventually_scalar_le_on_ball_of_limit_scalar_le_P6L2
   obtain ⟨w, hw, hwx⟩ := hi.2 hx'
   have hsc := (hk0 i hik).2 w hw
   rw [hwx] at hsc
-  linarith [(abs_lt.mp hsc).2, hC' w]
+  linarith only [(abs_lt.mp hsc).2, hC' w]
 
 end LimitPullback
 
@@ -177,8 +177,10 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
     have h1 : ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) ≤ 1 := by
       rw [div_le_one (by positivity)]
       push_cast
-      linarith
-    nlinarith [hτ k]
+      linarith only []
+    calc
+      _ ≤ 1 * τ k := mul_le_mul_of_nonneg_right h1 (hτ k).le
+      _ = τ k := one_mul _
   have hconv0 := fun k (K' : Set (V k)) (hK' : IsCompact K') p η (hη : 0 < η) =>
     (hconv k K' hK' p η hη).imp fun _ hj i hi => (hj i hi).imp fun _ hb => by
       have h1 := hb 0 ⟨neg_nonpos.mpr (hβτ k).le, le_rfl⟩
@@ -211,14 +213,13 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
     rcases hs with hs | ⟨i, hi⟩
     · refine absurd ⟨?_, hs0⟩ hsI
       have hs1 : (t m : ℝ) ≤ t m + s / R m := hs
-      have hsR : 0 ≤ s / R m := by linarith
+      have hsR : 0 ≤ s / R m := by linarith only [hs1]
       have hsn : 0 ≤ s := by
         by_contra hneg
-        have := div_neg_of_neg_of_pos (not_le.mp hneg) hRm
-        linarith
-      linarith
+        exact (not_lt_of_ge hsR) (div_neg_of_neg_of_pos (not_le.mp hneg) hRm)
+      linarith only [hsn]
     · refine ⟨i, ?_⟩
-      have : s / R m = (H m).time i - t m := by linarith
+      have : s / R m = (H m).time i - t m := by linarith only [hi]
       change R m * ((H m).time i - t m) = s
       rw [← this, mul_div_assoc']
       exact mul_div_cancel_left₀ s hRm.ne'
@@ -229,12 +230,13 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
   have hC1 : 1 ≤ C := hC ▸ le_max_left _ _
   have hC0 : max (2 * |C1|) C2 ≤ C := hC ▸ le_max_right _ _
   have hC00 : 0 ≤ max (2 * |C1|) C2 := le_max_of_le_left (by positivity)
-  have hDe : 0 ≤ D + 2 * eps⁻¹ := by have := inv_pos.mpr heps0; linarith
+  have hDe : 0 ≤ D + 2 * eps⁻¹ := by
+    linarith only [hD, inv_pos.mpr heps0]
   obtain ⟨qW, hqW⟩ : ∃ qW : ℝ,
       qW = max Cq ((Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C)) ^ 2) := ⟨_, rfl⟩
   have hxnn : 0 ≤ Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C) :=
     mul_nonneg (Real.exp_pos 1).le
-      (add_nonneg (by linarith) (mul_nonneg hDe (Real.sqrt_nonneg _)))
+      (add_nonneg (by linarith only [hC1]) (mul_nonneg hDe (Real.sqrt_nonneg _)))
   have hqWsq : (Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C)) ^ 2 ≤ qW :=
     hqW ▸ le_max_right _ _
   have hqWs : Cq ≤ qW := hqW ▸ le_max_left _ _
@@ -249,13 +251,13 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
   set alpha := min (η₀ / 2) (1 / 44) with halpha_def
   have halpha : 0 < alpha := lt_min (by positivity) (by norm_num)
   have h2α : 2 * alpha ≤ η₀ := by
-    have := min_le_left (η₀ / 2) (1 / 44 : ℝ)
-    linarith
+    have hαle : alpha ≤ η₀ / 2 := min_le_left _ _
+    linarith only [hαle]
   have hsmall2 : 2 * alpha < 1 / 11 := by
-    have := min_le_right (η₀ / 2) (1 / 44 : ℝ)
-    linarith
+    have hαle : alpha ≤ (1 / 44 : ℝ) := min_le_right _ _
+    linarith only [hαle]
   have hnmt : neckModelTolerance alpha < 1 / 11 :=
-    (neckModelTolerance_le alpha).trans_lt (by linarith)
+    (neckModelTolerance_le alpha).trans_lt (by linarith only [hsmall2, halpha])
   have hεα : eps ≤ neckModelTolerance alpha := heps
   obtain ⟨C', hC'⟩ := hslice P.metric hcompl hcone h2α (by
     refine neck_alternatives_of_local_flow_limit_at_shifted_times halpha hsmall2 hf F Cd hcan
@@ -265,7 +267,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
           hPc hV hφF hψ₁ hconv0 hβτ hlip hσ₀ (fun m => (hσ₀E m).1) k K' hK' p hη).imp
           fun _ hj i hi => (hj i hi).imp fun _ hb =>
             ⟨⟨le_trans (neg_le_neg (le_trans (hβτle k) ((hτ1 k).trans (by
-              push_cast; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)])))) hb.1.1, hb.1.2⟩,
+              push_cast; linarith only [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)])))) hb.1.1, hb.1.2⟩,
               hb.2⟩)
       (fun _ _ => hcompl) (E := fun m => {s | s ≠ σ₀ m})
       (fun _ _ => Eventually.of_forall fun m => by simp) (q := qW) hC1 ?_ 0 le_rfl
@@ -328,8 +330,8 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
     · exact Or.inl (nk.map fun n => n.mono hεα hnmt)
     · have hw0 : 0 < metricScalarAt (h k m (σ₀ m)) w := by
         by_contra hneg
-        have := mul_nonpos_of_nonneg_of_nonpos hC00 (not_lt.mp hneg)
-        linarith
+        have hprod := mul_nonpos_of_nonneg_of_nonpos hC00 (not_lt.mp hneg)
+        linarith only [h2, hzpos, hprod]
       refine Or.inr (Or.inl ⟨w, nk.map fun n => n.mono hεα hnmt,
         h2.trans (mul_le_mul_of_nonneg_right hC0 hw0.le),
         h3.trans (mul_le_mul_of_nonneg_right hC0 hzpos.le), h4.trans_le ?_⟩)
@@ -342,8 +344,8 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
   intro x hx
   have hR0 := hR (f i)
   have hsR : Real.sqrt (R (f i)) * (A / Real.sqrt (R (f i))) = A := by
-    have := Real.sqrt_pos.mpr hR0
-    field_simp
+    rw [mul_div_assoc']
+    exact mul_div_cancel_left₀ A (Real.sqrt_pos.mpr hR0).ne'
   have hxX := riemannianBallOf_scaleMetric (R (f i)) hR0
     ((H (f i)).stageMetric ((H (f i)).activeStage (t (f i))) (t (f i))) (y (f i))
     (A / Real.sqrt (R (f i)))

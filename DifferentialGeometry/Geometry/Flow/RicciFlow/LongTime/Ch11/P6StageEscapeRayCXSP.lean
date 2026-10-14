@@ -209,7 +209,11 @@ theorem exists_stage_escape_scalar_ray_CXSP
       (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
       (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v) -
         Pl.metric.inner x v v ≤ (D ^ 2 - 1) * Pl.metric.inner x v v at hh
-    nlinarith
+    calc
+      _ ≤ (D ^ 2 - 1) * Pl.metric.inner x v v + Pl.metric.inner x v v :=
+        sub_le_iff_le_add.mp hh
+      _ = D ^ 2 * Pl.metric.inner x v v := by
+        rw [sub_mul, one_mul, sub_add_cancel]
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   obtain ⟨φ, ray, hφ, hray, hbase, hconv, hescape, hmissing⟩ :=
     maps.exists_isometric_segment_subseq_limit_with_missing_endpoint hrho rad ell
@@ -239,12 +243,11 @@ theorem exists_stage_escape_scalar_ray_CXSP
     have hh := pointedScalar_tendsto_of_inverse_tendsto (M.compSubseq φ hφ) hcanonical'
       (fun n => γ (φ n) v) (hstay v)
       ((hconv {v} isCompact_singleton).tendsto_at (mem_singleton v))
-    convert hh using 1
-    funext n
-    change metricScalarAt (metric (σ (φ n))) (γ (φ n) v) / Q (σ (φ n)) =
+    change Tendsto (fun n =>
       metricScalarAt (scaleMetric (Q (σ (φ n))) (hQ (σ (φ n)))
-        (metric (σ (φ n)))) (γ (φ n) v)
-    rw [metricScalarAt_scaleMetric, inv_mul_eq_div]
+        (metric (σ (φ n)))) (γ (φ n) v))
+      atTop (𝓝 (metricScalarAt Pl.metric (ray v))) at hh
+    simpa only [metricScalarAt_scaleMetric, inv_mul_eq_div] using hh
   refine ⟨ell, γ, fun _ => rfl, helllim, fun n =>
     ⟨hstart n, hend n, hsmooth n⟩, hmin, hsegment, φ, ray, hφ, hray, hbase,
     hconv, hstay, hlimit, hescape, hmissing, ?_⟩

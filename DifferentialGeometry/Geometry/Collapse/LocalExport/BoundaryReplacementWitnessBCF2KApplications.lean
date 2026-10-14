@@ -87,7 +87,7 @@ theorem LocalPacketsOnBFRZ.bcf02_steps_one_three_BCF2K (W : CompactCarrier.{0})
           ∃ j ∈ F.edgeB.centres, dist a j < Δ * ρ j := by
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro _ F i hi q hq hηq htq hq35 hZ hS
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hlam' : 100 * Δ * Λ ≤ 1 / 100 := hlam.trans (by norm_num)
   have hqi : dist q i < 6 * Δ * ρ i :=
     (F.toLocalPacketsOnB.edgeB_enclosure_BCF2K hΔ0 hμ hτ hlam hi (by norm_num) (by norm_num)

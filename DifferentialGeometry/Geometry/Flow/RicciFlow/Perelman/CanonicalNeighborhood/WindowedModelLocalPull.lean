@@ -438,25 +438,30 @@ theorem OrientedWitness.ofLocalPull {oN : TangentOrientationSection N}
   obtain ⟨W, oP, hoP⟩ := h
   let Ψ : ULift.{u} W.model.M ≃ₘ⟮I3, I3⟯ W.model.M :=
     (DifferentialGeometry.Topology.uliftDiffeomorph I3 W.model.M).symm
-  refine ⟨W.ofLocalPull Φ hΦ ht hwin hmetric, oP.pullback Ψ.isLocalDiffeomorph, ?_⟩
-  intro y hy
-  have hy' : Ψ y ∈ W.embedding.source := by
-    change y ∈ univ ∧ Ψ y ∈ W.embedding.source ∧ W.embedding (Ψ y) ∈ Φ.source at hy
-    exact hy.2.1
-  obtain ⟨hb₁, hp₁⟩ := oP.preservesTangentOrientationAt_pullback Ψ.isLocalDiffeomorph y
-  obtain ⟨hb₂, hp₂⟩ := hoP (Ψ y) hy'
-  obtain ⟨hb₃, hp₃⟩ := hor (W.embedding (Ψ y))
-  have hΨd : MDifferentiableAt I3 I3 Ψ y := (Ψ.contMDiff y).mdifferentiableAt (by decide)
-  have hFd : MDifferentiableAt I3 I3 W.embedding (Ψ y) :=
-    W.embedding.mdifferentiableAt (by decide) hy'
-  have hΦd : MDifferentiableAt I3 I3 Φ (W.embedding (Ψ y)) :=
-    Φ.mdifferentiableAt (by decide) (by rw [hΦ]; exact mem_univ _)
-  obtain ⟨hb₄, hp₄⟩ := preservesTangentOrientationAt_comp (A := ULift.{u} W.model.M) hΨd hFd
-    hb₁ hb₂ hp₁ hp₂
-  have hFΨd : MDifferentiableAt I3 I3 (W.embedding ∘ Ψ) y := hFd.comp y hΨd
-  obtain ⟨hb₅, hp₅⟩ := preservesTangentOrientationAt_comp (A := ULift.{u} W.model.M)
-    hFΨd hΦd hb₄ hb₃ hp₄ hp₃
-  exact ⟨hb₅, hp₅⟩
+  let G : PartialDiffeomorph I3 I3 (ULift.{u} W.model.M) M ∞ :=
+    Ψ.toPartialDiffeomorph.trans (W.embedding.trans Φ)
+  have hpres : ∀ y ∈ G.source,
+      ∃ hb : Function.Bijective (mfderiv I3 I3 G y),
+        PreservesTangentOrientationAt (oP.pullback Ψ.isLocalDiffeomorph) o G y hb := by
+    intro y hy
+    have hy' : Ψ y ∈ W.embedding.source := by
+      change y ∈ univ ∧ Ψ y ∈ W.embedding.source ∧ W.embedding (Ψ y) ∈ Φ.source at hy
+      exact hy.2.1
+    obtain ⟨hb₁, hp₁⟩ := oP.preservesTangentOrientationAt_pullback Ψ.isLocalDiffeomorph y
+    obtain ⟨hb₂, hp₂⟩ := hoP (Ψ y) hy'
+    obtain ⟨hb₃, hp₃⟩ := hor (W.embedding (Ψ y))
+    have hΨd : MDifferentiableAt I3 I3 Ψ y := (Ψ.contMDiff y).mdifferentiableAt (by decide)
+    have hFd : MDifferentiableAt I3 I3 W.embedding (Ψ y) :=
+      W.embedding.mdifferentiableAt (by decide) hy'
+    have hΦd : MDifferentiableAt I3 I3 Φ (W.embedding (Ψ y)) :=
+      Φ.mdifferentiableAt (by decide) (by rw [hΦ]; exact mem_univ _)
+    obtain ⟨hb₄, hp₄⟩ := preservesTangentOrientationAt_comp (A := ULift.{u} W.model.M) hΨd hFd
+      hb₁ hb₂ hp₁ hp₂
+    have hFΨd : MDifferentiableAt I3 I3 (W.embedding ∘ Ψ) y := hFd.comp y hΨd
+    obtain ⟨hb₅, hp₅⟩ := preservesTangentOrientationAt_comp (A := ULift.{u} W.model.M)
+      hFΨd hΦd hb₄ hb₃ hp₄ hp₃
+    exact ⟨hb₅, hp₅⟩
+  exact ⟨W.ofLocalPull Φ hΦ ht hwin hmetric, oP.pullback Ψ.isLocalDiffeomorph, hpres⟩
 
 theorem OrientedWitness.ofLocalPull_of_pullback {o : TangentOrientationSection M}
     (Φ : PartialDiffeomorph I3 I3 N M ∞) (hΦ : Φ.source = univ)

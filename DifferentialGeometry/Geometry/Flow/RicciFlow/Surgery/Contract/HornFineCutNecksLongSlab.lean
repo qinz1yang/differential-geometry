@@ -28,17 +28,17 @@ theorem TerminalLimitMetric.ofReal_lt_riemannianEDistOf_of_gradientBoundBefore
     ENNReal.ofReal (2 * A / Real.sqrt (metricScalarAt L.metric x)) <
       riemannianEDistOf L.metric x w := by
   set R := metricScalarAt L.metric x with hRdef
-  have hR : 0 < R := by linarith
+  have hR : 0 < R := by linarith only [hx7, hM]
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hρ0 : 0 < localPropagationRadius Cgrad := localPropagationRadius_pos Cgrad.coe_nonneg
-  have h2M : 0 < 2 * M := by linarith
+  have h2M : 0 < 2 * M := by linarith only [hM]
   have hs2M : 0 < Real.sqrt (2 * M) := Real.sqrt_pos.mpr h2M
   have hrad : 3 * A / Real.sqrt R ≤ localPropagationRadius Cgrad / Real.sqrt (2 * M) := by
     rw [div_le_div_iff₀ hsR hs2M]
     have hsq : (3 * A * Real.sqrt (2 * M)) ^ 2 ≤
         (localPropagationRadius Cgrad * Real.sqrt R) ^ 2 := by
       simp only [mul_pow, Real.sq_sqrt h2M.le, Real.sq_sqrt hR.le]
-      nlinarith
+      nlinarith only [hx]
     exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp hsq
   by_contra hle
   push Not at hle
@@ -46,8 +46,9 @@ theorem TerminalLimitMetric.ofReal_lt_riemannianEDistOf_of_gradientBoundBefore
     hle.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
       (div_lt_div_of_pos_right (by linarith) hsR))
   have hwlim := (L.tendsto_metricScalarAt w).eventually_lt_const
-    (show metricScalarAt L.metric w < 2 * M by linarith)
-  have hxlim := (L.tendsto_metricScalarAt x).eventually_const_lt (show 6 * M < R by linarith)
+    (show metricScalarAt L.metric w < 2 * M by linarith only [hw, hM])
+  have hxlim := (L.tendsto_metricScalarAt x).eventually_const_lt
+    (show 6 * M < R by linarith only [hx7, hM])
   have hev : ∀ᶠ t in 𝓝[<] s, False := by
     filter_upwards [Ioo_mem_nhdsLT G.lt, hwlim, hxlim, L.eventually_riemannianEDistOf_lt x w hlt]
       with t ht hwt hxt hd
@@ -56,8 +57,8 @@ theorem TerminalLimitMetric.ofReal_lt_riemannianEDistOf_of_gradientBoundBefore
           2 * (Cgrad : ℝ) * (G.flow.scalar t z * Real.sqrt (G.flow.scalar t z)) *
             Real.sqrt ((G.flow.base.metric t).inner z v v) := by
       intro z hz v
-      have hb := hgrad z t ht (by linarith) v
-      have hz0 : 0 ≤ G.flow.scalar t z := by linarith
+      have hb := hgrad z t ht (by linarith only [hqM, hz, hM]) v
+      have hz0 : 0 ≤ G.flow.scalar t z := by linarith only [hz, hM]
       have hnn : 0 ≤ (Cgrad : ℝ) * G.flow.scalar t z * Real.sqrt (G.flow.scalar t z) *
           Real.sqrt ((G.flow.base.metric t).inner z v v) :=
         mul_nonneg (mul_nonneg (mul_nonneg Cgrad.coe_nonneg hz0) (Real.sqrt_nonneg _))
@@ -67,7 +68,7 @@ theorem TerminalLimitMetric.ofReal_lt_riemannianEDistOf_of_gradientBoundBefore
         2 * ((Cgrad : ℝ) * G.flow.scalar t z * Real.sqrt (G.flow.scalar t z) *
           Real.sqrt ((G.flow.base.metric t).inner z v v)) := by ring
       rw [heq]
-      linarith
+      linarith only [hb, hnn]
     have hball : (x : P.Carrier) ∈ riemannianClosedBallOf (G.flow.base.metric t) (w : P.Carrier)
         (localPropagationRadius Cgrad / Real.sqrt (2 * M)) := by
       change riemannianEDistOf (G.flow.base.metric t) (w : P.Carrier) (x : P.Carrier) ≤ _
@@ -76,7 +77,7 @@ theorem TerminalLimitMetric.ofReal_lt_riemannianEDistOf_of_gradientBoundBefore
     have hwt' : G.flow.scalar t (w : P.Carrier) ≤ 2 * M := hwt.le
     have h3 := scalar_le_on_ball_of_gradient_bound G.flow Cgrad.coe_nonneg h2M hgrad' hwt' hball
     have hxt' : 6 * M < G.flow.scalar t (x : P.Carrier) := hxt
-    linarith
+    linarith only [h3, hxt']
   obtain ⟨t, ht⟩ := hev.exists
   exact ht
 
@@ -148,40 +149,42 @@ theorem exists_terminal_scalar_bound_on_ball_of_final_slab :
   intro H hend s G L hG q ρ hq1 hρ hderivH hderivG hgradG hpinchH hpinchG hcan hnc x hxq
     hxρ hxwin z hz
   set R := metricScalarAt L.metric x with hRdef
-  have hR : 0 < R := by nlinarith
+  have hR : 0 < R := by nlinarith only [hxq, hΛ1, hq1]
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hgap : 2 * Λ / R < s - H.time (Fin.last H.eventCount) :=
-    (div_lt_iff₀ hR).mpr (by linarith)
+    (div_lt_iff₀ hR).mpr (by linarith only [hxwin])
   have hscal := Metric.tendsto_nhds.mp (L.tendsto_metricScalarAt x) (R / 10) (by positivity)
   apply le_of_tendsto (L.tendsto_metricScalarAt z)
   filter_upwards [hscal, L.eventually_riemannianEDistOf_lt x z hz,
-    Ioo_mem_nhdsLT (show H.time (Fin.last H.eventCount) + 2 * Λ / R < s by linarith)]
+    Ioo_mem_nhdsLT
+      (show H.time (Fin.last H.eventCount) + 2 * Λ / R < s by linarith only [hgap])]
     with t ht hdt hlate
   rw [Real.dist_eq] at ht
   have hts : t < s := hlate.2
   have hΛR : 0 < 2 * Λ / R := by positivity
-  have hT : H.time (Fin.last H.eventCount) < t := by linarith [hlate.1]
+  have hT : H.time (Fin.last H.eventCount) < t := by linarith only [hlate.1, hΛR]
   have hRt1 := abs_lt.mp ht
   set Rt := metricScalarAt (G.flow.base.metric t) (x : (H.stage (Fin.last H.eventCount)).Carrier)
     with hRt
-  have hRtlo : 9 / 10 * R ≤ Rt := by linarith [hRt1.1]
-  have hRthi : Rt ≤ 11 / 10 * R := by linarith [hRt1.2]
-  have hRtpos : 0 < Rt := by linarith
+  have hRtlo : 9 / 10 * R ≤ Rt := by linarith only [hRt1.1]
+  have hRthi : Rt ≤ 11 / 10 * R := by linarith only [hRt1.2]
+  have hRtpos : 0 < Rt := by linarith only [hRtlo, hR]
   let S := G.closedPrefix t hT hts
   have hΛq : Λ * q < S.flow.scalar t x.1 := by
     change Λ * q < Rt
-    linarith
+    linarith only [hRtlo, hxq, hR]
   have hwin : H.time (Fin.last H.eventCount) ≤ t - Λ / S.flow.scalar t x.1 := by
     change H.time (Fin.last H.eventCount) ≤ t - Λ / Rt
     have hdiv : Λ / Rt ≤ 2 * Λ / R := by
       rw [div_le_div_iff₀ hRtpos hR]
-      nlinarith
-    linarith [hlate.1]
+      nlinarith only [hRtlo, hΛ1, hR]
+    linarith only [hlate.1, hdiv]
   have hρt : Λ ≤ ρ * Real.sqrt (S.flow.scalar t x.1) := by
     change Λ ≤ ρ * Real.sqrt Rt
     have hsq : Λ ^ 2 ≤ (ρ * Real.sqrt Rt) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt hRtpos.le]
-      nlinarith
+      have hρRt := mul_le_mul_of_nonneg_left hRtlo (sq_nonneg ρ)
+      nlinarith only [hxρ, hρRt]
     exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp hsq
   have hzball : z.1 ∈ riemannianBallOf (S.flow.base.metric t) x.1
       (6 * A / Real.sqrt (S.flow.scalar t x.1)) := by
@@ -191,11 +194,11 @@ theorem exists_terminal_scalar_bound_on_ball_of_final_slab :
     have hsqrt : Real.sqrt Rt ≤ 6 / 5 * Real.sqrt R := by
       have hsq : Real.sqrt Rt ^ 2 ≤ (6 / 5 * Real.sqrt R) ^ 2 := by
         rw [mul_pow, Real.sq_sqrt hRtpos.le, Real.sq_sqrt hR.le]
-        nlinarith
+        linarith only [hRthi, hR]
       exact (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).mp hsq
     have hrad : 5 * A / Real.sqrt R ≤ 6 * A / Real.sqrt Rt := by
       rw [div_le_div_iff₀ hsR hsRt]
-      nlinarith
+      nlinarith only [hsqrt, hA]
     exact hdt.trans_le (ENNReal.ofReal_le_ofReal hrad)
   have hball := hQ H hend S hG x.1 q ρ hq1 hΛq hwin
     (fun y hy => hcan y t ⟨hT, hts⟩ hy) hderivH
@@ -205,7 +208,11 @@ theorem exists_terminal_scalar_bound_on_ball_of_final_slab :
     (fun T hT' hTs hTle => hnc t ⟨hT, hts⟩ T hT' (hTs.trans hts) hTle) hρt z.1 hzball
   change metricScalarAt (G.flow.base.metric t) z.1 ≤ Q * Rt at hball
   change metricScalarAt (G.flow.base.metric t) z.1 ≤ 2 * Q * R
-  nlinarith
+  calc
+    metricScalarAt (G.flow.base.metric t) z.1 ≤ Q * Rt := hball
+    _ ≤ Q * (2 * R) := mul_le_mul_of_nonneg_left
+      (by linarith only [hRthi, hR]) (by linarith only [hQ1])
+    _ = 2 * Q * R := by ring
 
 theorem eventually_strongNeck_of_terminal_window
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
@@ -232,24 +239,27 @@ theorem eventually_strongNeck_of_terminal_window
   have hlate : H.time (Fin.last H.eventCount) + 2 * θ / R < s := by
     have h : 2 * θ / R < s - H.time (Fin.last H.eventCount) := by
       rw [div_lt_iff₀ hR]
-      linarith
-    linarith
+      linarith only [hlong, hθ]
+    linarith only [h]
   have hscal := Metric.tendsto_nhds.mp (L.tendsto_metricScalarAt x) (R / 10) (by positivity)
   filter_upwards [hev, hscal, Ioo_mem_nhdsLT hlate] with τ h hτ hl
   rw [Real.dist_eq] at hτ
   have hτ1 := abs_lt.mp hτ
   have hRτlo : 9 / 10 * R ≤ G.flow.scalar τ x.1 := by
     change 9 / 10 * R ≤ metricScalarAt (G.flow.base.metric τ) x.1
-    linarith [hτ1.1]
-  have hRτpos : 0 < G.flow.scalar τ x.1 := by linarith
+    linarith only [hτ1.1]
+  have hRτpos : 0 < G.flow.scalar τ x.1 := by linarith only [hRτlo, hR]
   have hθ' : θ / G.flow.scalar τ x.1 ≤ 2 * θ / R := by
     rw [div_le_div_iff₀ hRτpos hR]
-    nlinarith
+    have hhalf : R ≤ 2 * G.flow.scalar τ x.1 := by linarith only [hRτlo, hR]
+    have hmul := mul_le_mul_of_nonneg_left hhalf hθ.le
+    linarith only [hmul]
   have hwin : H.time (Fin.last H.eventCount) ≤ τ - θ / G.flow.scalar τ x.1 := by
-    linarith [hl.1]
+    linarith only [hl.1, hθ']
   have hat : H.time (Fin.last H.eventCount) < τ :=
     lt_of_le_of_lt hwin (sub_lt_self _ (div_pos hθ hRτpos))
-  exact h (by linarith) hwin (fun t ht => hpinch t ⟨hwin.trans ht.1, ht.2.trans_lt hl.2⟩)
+  exact h (by linarith only [hQ₀, hRτlo, hR]) hwin
+    (fun t ht => hpinch t ⟨hwin.trans ht.1, ht.2.trans_lt hl.2⟩)
     (fun τ' B _ hτ' hr hB => H.isKappaNoncollapsed_of_terminalNoncollapsedBefore hend G hG hκ
       (hnc τ ⟨hat, hl.2⟩) τ' B hτ' hr hB)
 

@@ -523,7 +523,7 @@ theorem curvatureDerivative_evolution
         (c.normSq g V x t + (g t).inner (c.lift x t) (Hc x t) (W x t))) + _ at hsplit
     change (g t).inner (c.lift x t) (c.Dt g (Icc s u) Hc x t) (W x t) =
       c.normSq g W x t + _ + _ + _ at hPW
-    nlinarith [hsplit, hPW]
+    linear_combination hsplit - hPW
   have hcomm := c.Dt_Ds_commutator B hsu hwindow hc Hc hH x t ht
   have hvpos := c.speed_pos g hc.immersed x t ht
   have hX : c.X x t = c.speed g x t • T x t := by
@@ -546,7 +546,7 @@ theorem curvatureDerivative_evolution
     (_ + _) - _) - _ - _ at hn
   rw [hvv] at hn
   dsimp only
-  nlinarith [hcore, hn]
+  linear_combination hn + 2 * hcore
 
 theorem curvatureDerivative_evolution_le_of_tensor_bounds
     (B : RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)

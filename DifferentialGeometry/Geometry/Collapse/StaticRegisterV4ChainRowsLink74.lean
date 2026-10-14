@@ -127,12 +127,8 @@ theorem circle_region_subset (L : ClosedRowsLinkAt74 S B D Rw)
     Rw.circle.region ⊆ S.stageProjW_R74 0 ⁻¹' (S.chain.toChain.finalBase_BAS 0 ∩
       gaf07CircleRatio_G47 S.F.family.toLocalChartPacketsC14.toLocalChartPackets) := by
   obtain ⟨ι, -, -, -, -, -, -, hreg⟩ := L.circle
-  rw [hreg]
-  rintro _ ⟨x, hx, rfl⟩
-  have h := hM3 hx
-  have e : M.ψ.symm (M.ψ.toEquiv x) = x := M.ψ.symm_apply_apply x
-  rw [mem_preimage, ClosedChainEZRowsSource_RGC.stageProjW_R74, comp_apply, e]
-  exact h
+  exact hreg.subset.trans ((Set.image_mono hM3).trans
+    (preimage_symm_R74 M.ψ (S.chain.toGaf02ChainE.cutQ_R74 0) _).symm.subset)
 
 end ClosedRowsLinkAt74
 

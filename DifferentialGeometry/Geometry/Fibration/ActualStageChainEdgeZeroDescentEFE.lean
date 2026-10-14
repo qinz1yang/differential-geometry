@@ -163,9 +163,10 @@ theorem zero_face_pointwise_gen_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hε
     have hr0 : ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 = 0 := le_antisymm hyZ hry
     have hv := (hOprop y hyV.1).1
-    have hv0 : 0 < (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd := by nlinarith
+    have hv0 : 0 < (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd := by
+      linarith only [hv, hR]
     have hyF : y ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E := by
-      refine ⟨by nlinarith, ?_⟩
+      refine ⟨by linarith only [hv, hR], ?_⟩
       rw [sub_eq_zero, div_eq_iff hv0.ne'] at hr0
       exact hr0
     exact hfrk k (hfr ▸ hyF) hyi

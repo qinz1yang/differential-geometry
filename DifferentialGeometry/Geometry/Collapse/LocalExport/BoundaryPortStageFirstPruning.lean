@@ -120,7 +120,7 @@ theorem firstKeep_own_GAF5_BAUGP (j : L.circle.finite_centres.toFinset) :
   · have hj : j' = j := Sum.inl_injective ha
     subst hj
     change ρ j'.1 / 2 < ρ j'.1
-    linarith
+    linarith only [hr]
   · exact absurd ha (by simp [cgpMarkerTag_BAUGP])
   · exact absurd ha (by simp [cgpMarkerTag_BAUGP])
 
@@ -163,7 +163,7 @@ theorem firstPrune_globalMap_GAF5_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       have h1 := cgpMarkerCutoff_scale_lip_GAF4_BAUGP L hΔ hΛ hsmall a x hne
       have h2 := scale_mem_of_dist_lt_KC L.lipschitz_scale hΛ (hρ i) (mem_ball.mp hx) hΛ200
       have hri := hρ i
-      linarith [h1.2, h2.1]
+      linarith only [hri, ha, h1.2, h2.1]
     have hb := cgpGlobalMap_markerBlock_GAF2_BAUGP L Z a x
     rw [hcut, mul_zero, zero_smul] at hb
     rw [blockVectorCLM_apply] at hb

@@ -662,39 +662,71 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
   obtain ⟨εcap, cBG, hεcap, hcBG, reserveVolume⟩ :=
     exists_test_volume_or_reserve_in_same_observation_of_retained_class_quality.{u}
       Dstar hDstar
-  obtain ⟨Cdist, hCdist, constants, makeInitial⟩ :=
-    prepared_spatial_closed_physical_request_chains_with_window_scale_bound.{u}
-      Dstar εcap (StandardCap.transitionEnd_pos.trans hDstar) hεcap
-  refine ⟨εcap, cBG, hεcap, hcBG, Cdist, hCdist, constants, ?_⟩
-  intro P g
-  obtain ⟨a₀, ha₀, initialControl, makeBase⟩ := makeInitial P g
+  refine ⟨εcap, cBG, hεcap, hcBG, ?_⟩
+  refine Exists.imp (fun Cdist => ?_)
+    (prepared_spatial_closed_physical_request_chains_with_window_scale_bound.{u}
+      Dstar εcap (StandardCap.transitionEnd_pos.trans hDstar) hεcap)
+  refine And.imp_right ?_
+  refine Exists.imp (fun constants => ?_)
+  intro makeInitial P g
+  refine Exists.imp (fun a₀ => ?_) (makeInitial P g)
+  intro hInitialControl
+  have ha₀ := hInitialControl.1
+  have initialControl := hInitialControl.2.1
+  refine And.imp_right (And.imp_right ?_) hInitialControl
+  intro makeBase
   obtain ⟨cMax, hcMax, makeVolume⟩ := reserveVolume P g constants
   choose κOf hκOf volumeOf using (fun A : Ioi (0 : ℝ) => makeVolume A A.2)
   let κVol : ℝ → ℝ := fun A => if hA : 0 < A then κOf ⟨A, hA⟩ else 1
-  refine ⟨a₀, ha₀, initialControl, cMax, hcMax, κVol, ?_, ?_⟩
+  refine ⟨cMax, hcMax, κVol, ?_, ?_⟩
   · intro A hA
     simpa only [κVol, dite_eq_left hA] using hκOf ⟨A, hA⟩
   intro cMargin hcMargin hMargin
-  obtain ⟨pBase, base, hHistory, hInitial, hShift, hOffset, hRadius,
-    hRadiusConstant, hBaseFit, hBaseQuality, hBaseDistance,
-    request, hRequest, hCof, hWindowScale, hWindow, hSupport, hChain⟩ := makeBase cMargin hcMargin
-  obtain ⟨S, future, rNext, hFutureQuality, hStateQuality, hZero, hAllFit,
-    hDistance, hState, hQuarter, hRequested, hW⟩ := hChain
+  refine Exists.imp (fun pBase => ?_) (makeBase cMargin hcMargin)
+  refine Exists.imp (fun base => ?_)
+  intro hBase
+  have hShift := hBase.2.2.1
+  have hRadiusConstant := hBase.2.2.2.2.2.1
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_)))))))) hBase
+  refine Exists.imp (fun request => ?_)
+  intro hRequestData
+  have hRequest := hRequestData.1
+  have hWindow := hRequestData.2.2.2.1
+  have hSupport := hRequestData.2.2.2.2.1
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right ?_)))) hRequestData
+  refine Exists.imp (fun S => ?_)
+  refine Exists.imp (fun future => ?_)
+  refine Exists.imp (fun rNext => ?_)
+  intro hStates
+  have hStateQuality := hStates.2.1
+  have hZero := hStates.2.2.1
+  have hAllFit := hStates.2.2.2.1
+  have hDistance := hStates.2.2.2.2.1
+  have hState := hStates.2.2.2.2.2.1
+  have hQuarter := hStates.2.2.2.2.2.2.1
+  have hRequested := hStates.2.2.2.2.2.2.2.1
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))))))) hStates
+  intro hW
   obtain ⟨W⟩ := hW
-  refine ⟨pBase, base, hHistory, hInitial, hShift, hOffset, hRadius,
-    hRadiusConstant, hBaseFit, hBaseQuality, hBaseDistance, request,
-    hRequest, hCof, hWindowScale, hWindow, hSupport, S, future, rNext, hFutureQuality,
-    hStateQuality, hZero, hAllFit, hDistance, hState, hQuarter, hRequested, W, ?_⟩
-  obtain ⟨F, q, κ, records, hOld, hBirthStage⟩ :=
-    S.exists_surgery_with_closed_start_physical_requests_and_birth_pole_stage hDistance
+  refine ⟨W, ?_⟩
+  refine Exists.imp (fun F => ?_)
+    (S.exists_surgery_with_closed_start_physical_requests_and_birth_pole_stage hDistance
       (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).1)
       (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.1)
       (fun n => (preparedSpatialPhysicalQualityRequest request n (rNext n)).2.2.1) W
       (fun n => (hState n).2.2.2.1) (fun n => (hState n).2.2.2.2.1)
       hQuarter a₀ initialControl request rNext
       (fun n => ⟨(hState n).1, (hState n).2.1⟩)
-      (fun n => ⟨rfl, rfl, rfl, hRequested n⟩) ha₀ hRequest hWindow hSupport
-  refine ⟨F, q, κ, records, ⟨hOld, ?_⟩, hBirthStage⟩
+      (fun n => ⟨rfl, rfl, rfl, hRequested n⟩) ha₀ hRequest hWindow hSupport)
+  refine Exists.imp (fun q => ?_)
+  refine Exists.imp (fun κ => ?_)
+  refine Exists.imp (fun records => ?_)
+  refine And.imp_left ?_
+  intro hOld
+  refine ⟨hOld, ?_⟩
   have hTower : F.tower = S.tower := hOld.1.1.1.1
   have hDiagonal := hOld.1.1.2.1
   have hshift0 : (S.state 0).shift = 0 := by
@@ -1376,20 +1408,27 @@ theorem exists_surgery_with_physical_requests_and_test_volume_or_reserve_at_clos
       (∀ w ∈ Ioc (0 : ℝ) b, f w ≤ 2 * r) ∧
       Tendsto (fun w : ℝ => m w / w) (𝓝[>] (0 : ℝ)) (𝓝 (2 * r)) ∧
       Tendsto f (𝓝[>] (0 : ℝ)) (𝓝 (2 * r)) := by
-  obtain ⟨εcap, cBG, hεcap, hcBG, Cdist, hCdist, constants, makeInitial⟩ :=
-    closed_pole_volume_or_reserve_with_saved_window_scale_bound.{u} Dstar hDstar
-  refine ⟨εcap, cBG, hεcap, hcBG, Cdist, hCdist, constants, ?_⟩
-  intro P g
-  obtain ⟨a₀, ha₀, initialControl, cMax, hcMax, κVol, hκVol, makeAtMargin⟩ :=
-    makeInitial P g
-  refine ⟨a₀, ha₀, initialControl, cMax, hcMax, κVol, hκVol, ?_⟩
-  intro cMargin hcMargin hMargin
-  obtain ⟨pBase, base, hHistory, hInitial, hShift, hOffset, hRadius,
-      hRadiusConstant, hBaseFit, hBaseQuality, hBaseDistance,
-      request, hRequest, _hCof, _hWindowScale, hWindow, hSupport, hChain⟩ :=
-    makeAtMargin cMargin hcMargin hMargin
-  exact ⟨pBase, base, hHistory, hInitial, hShift, hOffset, hRadius,
-    hRadiusConstant, hBaseFit, hBaseQuality, hBaseDistance,
-    request, hRequest, hWindow, hSupport, hChain⟩
+  refine Exists.imp (fun εcap => ?_)
+    (closed_pole_volume_or_reserve_with_saved_window_scale_bound.{u} Dstar hDstar)
+  refine Exists.imp (fun cBG => ?_)
+  refine And.imp_right (And.imp_right ?_)
+  refine Exists.imp (fun Cdist => ?_)
+  refine And.imp_right ?_
+  refine Exists.imp (fun constants => ?_)
+  intro h P g
+  refine Exists.imp (fun a₀ => ?_) (h P g)
+  refine And.imp_right (And.imp_right ?_)
+  refine Exists.imp (fun cMax => ?_)
+  refine And.imp_right ?_
+  refine Exists.imp (fun κVol => ?_)
+  refine And.imp_right ?_
+  intro h cMargin hcMargin hMargin
+  refine Exists.imp (fun pBase => ?_) (h cMargin hcMargin hMargin)
+  refine Exists.imp (fun base => ?_)
+  refine And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))))))))
+  refine Exists.imp (fun request => ?_)
+  intro h
+  exact ⟨h.1, h.2.2.2⟩
 
 end GC.GeneralFlow

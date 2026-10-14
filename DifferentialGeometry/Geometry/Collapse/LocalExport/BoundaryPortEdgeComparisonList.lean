@@ -273,13 +273,13 @@ theorem egp02_row_BAUGP
           dist k x < 19 / 20 * (Z.zero k hk).radius) ∧
         ∃ O : Set X, IsOpen O ∧ ball i (20 * Δ * ρ i) ⊆ O ∧
           ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Z.zero k hk).radial O := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := L.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by linarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
-  have hT0 : 0 < T := by nlinarith
+  have hT0 : 0 < T := by linarith only [hT, hΔ]
   refine ⟨egp02_list_count_BAUGP L hΛ hΔ0 hLΛ i, ⟨hi, i, ?_, ?_⟩,
     fun j hj => ?_, fun j hj hmeet => ?_, fun x hx hcx hFx => ?_, ?_⟩
   · -- `i ∈ J_e`: the cutoff is one at its centre
@@ -293,10 +293,10 @@ theorem egp02_row_BAUGP
     have h14 := (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
       refine ⟨y, closedBall_subset_closedBall ?_ h14, hy2⟩
-      nlinarith [hρ j]
+      linarith only [mul_pos hΔ0 (hρ j)]
     obtain ⟨h1, h2, h3, h4⟩ := edge_comparison_list_edge_bounds hρL (hρ i) (hρ j) hΔ hLΛ' hm
     refine ⟨h1, h2, h3, h4, (L.edgeB.contMDiffOn_coord_BAUGA hjc).mono (ball_subset_ball ?_)⟩
-    nlinarith [hρ j]
+    linarith only [mul_pos hΔ0 (hρ j)]
   · -- slim line
     obtain ⟨y, hy1, hy2⟩ := hmeet
     have hsl1 : tsupport (L.slim.cutoff_BCNT j) ⊆ closedBall j ((910000 * Δ) * ρ j) := by
@@ -305,15 +305,15 @@ theorem egp02_row_BAUGP
     have hm : (closedBall j ((910000 * Δ) * ρ j) ∩ ball i ((20 * Δ) * ρ i)).Nonempty :=
       ⟨y, hsl1 hy1, hy2⟩
     obtain ⟨h1, h2, h3, h4⟩ := support_meeting_sharp_bounds hρL (hρ i) (hρ j) (a := 20 * Δ)
-      (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; nlinarith)
-      (by rw [hc]; nlinarith) hm
+      (c := 910000 * Δ) (by positivity) (by positivity) (by rw [hc]; linarith only [hLΛ])
+      (by rw [hc]; linarith only [hLΛ]) hm
     have hpi := mul_pos hΔ0 (hρ i)
     have hpj := mul_pos hΔ0 (hρ j)
     have hsub : ball i (20 * Δ * ρ i) ⊆ ball j (92 / 100 * (1000000 * Δ) * ρ j) :=
-      (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball (by nlinarith))
-    refine ⟨h1, h2, h3.trans_le (by nlinarith), hsub,
+      (h4 (20 * Δ) (by positivity)).trans (ball_subset_ball (by linarith only [hpj]))
+    refine ⟨h1, h2, h3.trans_le (by linarith only [hpi]), hsub,
       (L.slim.centre j hj).contMDiffOn_coord_BAUGA.mono (ball_subset_ball ?_)⟩
-    nlinarith
+    linarith only [hpj]
   · -- the original enlargement
     have hcut := L.edgeB.cutoff_eq_one_of_le_BCF2K hΔ0 hi hx hcx hFx
     have hsupp : x ∈ tsupport (L.edgeB.cutoff_BAUGA i) := by
@@ -323,14 +323,14 @@ theorem egp02_row_BAUGP
     have h14 := (L.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ0 hμ hτ hΔΛ hi).1 hsupp
     rw [mem_closedBall] at h14
     rw [mem_ball]
-    nlinarith [mul_pos hΔ0 (hρ i)]
+    linarith only [h14, mul_pos hΔ0 (hρ i)]
   · -- the zero assertions (FC09/FC13 on the SAME zero family)
     have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
       rw [hc]
       have hq : 20 * Δ / T ≤ 1 / 80000000 := by
         rw [div_le_iff₀ hT0]
-        nlinarith
-      nlinarith
+        linarith only [hT]
+      linarith only [hq, hLΛ]
     exact zero_supports_meeting_ball_shell_BAUGP Z hρL he hT0 i (by positivity) hsmall
 
 end Row

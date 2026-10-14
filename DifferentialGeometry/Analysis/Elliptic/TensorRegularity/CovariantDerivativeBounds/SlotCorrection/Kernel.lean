@@ -1048,25 +1048,9 @@ theorem inputSlotChartKernel_chart_pulled_contDiffOn
       (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
                       ((extChartAt I α).symm y))
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
-  classical
-  have hL_smooth := ContinuousLinearMap.contDiff (n := ∞)
-    (ContinuousLinearMap.compL ℝ (Tensor0SModel r ℝ E)
-      (Tensor0SModel r ℝ E) (Tensor0SModel s ℝ E)).flip
-  intro y hy
-  obtain ⟨b, hb_good, hyb⟩ := hy
-  subst hyb
-  have h_precomp_at := inputSlotPrecompCLM_chart_pulled_contDiffAt
-    (I := I) (M := M) g r α B k hb_good
-  have hcomposed := hL_smooth.contDiffAt.comp (x := extChartAt I α b) h_precomp_at
-  have h_at : ContDiffAt ℝ ∞
-      (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
-                      ((extChartAt I α).symm y))
-      (extChartAt I α b) := by
-    refine hcomposed.congr_of_eventuallyEq ?_
-    refine Filter.Eventually.of_forall ?_
-    intro y
-    rfl
-  exact h_at.contDiffWithinAt
+  rintro y ⟨b, hb_good, rfl⟩
+  exact (inputSlotChartKernel_contDiffAt_chart_pulled (I := I) (M := M)
+    g r s α B k hb_good).contDiffWithinAt
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1077,25 +1061,9 @@ theorem outputSlotChartKernel_chart_pulled_contDiffOn
       (fun y : E => outputSlotChartKernel (I := I) g r s α B.toFun l
                       ((extChartAt I α).symm y))
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
-  classical
-  have hL_smooth := ContinuousLinearMap.contDiff (n := ∞)
-    (ContinuousLinearMap.compL ℝ (Tensor0SModel r ℝ E)
-      (Tensor0SModel s ℝ E) (Tensor0SModel s ℝ E))
-  intro y hy
-  obtain ⟨b, hb_good, hyb⟩ := hy
-  subst hyb
-  have h_postcomp_at := outputSlotPostcompCLM_chart_pulled_contDiffAt
-    (I := I) (M := M) g s α B l hb_good
-  have hcomposed := hL_smooth.contDiffAt.comp (x := extChartAt I α b) h_postcomp_at
-  have h_at : ContDiffAt ℝ ∞
-      (fun y : E => outputSlotChartKernel (I := I) g r s α B.toFun l
-                      ((extChartAt I α).symm y))
-      (extChartAt I α b) := by
-    refine hcomposed.congr_of_eventuallyEq ?_
-    refine Filter.Eventually.of_forall ?_
-    intro y
-    rfl
-  exact h_at.contDiffWithinAt
+  rintro y ⟨b, hb_good, rfl⟩
+  exact (outputSlotChartKernel_contDiffAt_chart_pulled (I := I) (M := M)
+    g r s α B l hb_good).contDiffWithinAt
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1142,6 +1110,34 @@ private lemma outputSlotChartKernel_fderiv_continuousOn
   exact continuous_norm.comp_continuousOn hfd_cd.continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] in
+private lemma chart_pulled_le_uniform_on_pouTsupport (α : M) {f : E → ℝ}
+    (hf : ContinuousOn f
+      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α)) :
+    ∃ K : ℝ, 0 ≤ K ∧
+      ∀ {b : M}, b ∈ tsupport (fun x : M =>
+          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
+          chartLeviCivitaGoodSet (I := I) α →
+        f (extChartAt I α b) ≤ K := by
+  classical
+  let S : Set M := tsupport (fun x : M =>
+    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
+  have hcompact : IsCompact S := pouTsupport_isCompact (I := I) (M := M) α
+  have hsource : S ⊆ (chartAt H α).source := (chartAtlasPOU_isSubordinate I M) α
+  have hgood : S ⊆ chartLeviCivitaGoodSet (I := I) α := by
+    intro b hb
+    rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α,
+      extChartAt_source_eq_chartAt_source (I := I)]
+    exact hsource hb
+  have hchart : ContinuousOn (extChartAt I α) S :=
+    (contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)).continuousOn.mono hsource
+  have hcomp : ContinuousOn (fun b : M => f (extChartAt I α b)) S :=
+    hf.comp hchart (fun b hb => ⟨b, hgood hb, rfl⟩)
+  obtain ⟨C, hC⟩ := hcompact.bddAbove_image hcomp
+  refine ⟨max C 0, le_max_right _ _, ?_⟩
+  intro b hb
+  exact (hC ⟨b, hb.1, rfl⟩).trans (le_max_left _ _)
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem inputSlotChartKernel_fderiv_opNorm_uniform_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (k : Fin r) :
@@ -1153,39 +1149,8 @@ theorem inputSlotChartKernel_fderiv_opNorm_uniform_on_pouTsupport
             (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
                             ((extChartAt I α).symm y))
             (extChartAt I α b)‖ ≤ K := by
-  classical
-  set K_set : Set M := tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_set_def
-  have hK_compact : IsCompact K_set :=
-    pouTsupport_isCompact (I := I) (M := M) α
-  have hcont := inputSlotChartKernel_fderiv_continuousOn (I := I) (M := M)
-    g r s α B k
-  have hK_sub : K_set ⊆ (chartAt H α).source :=
-    (chartAtlasPOU_isSubordinate I M) α
-  have hK_sub_good : K_set ⊆ chartLeviCivitaGoodSet (I := I) α := by
-    intro b hb
-    have h_eq :=
-      chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α
-    rw [h_eq, extChartAt_source_eq_chartAt_source (I := I)]
-    exact hK_sub hb
-  have hmaps : Set.MapsTo (extChartAt I α) K_set
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    fun b hb => ⟨b, hK_sub_good hb, rfl⟩
-  have hφ_cm : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α) (chartAt H α).source :=
-    contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)
-  have hφ_cont : ContinuousOn (extChartAt I α) K_set :=
-    (hφ_cm.continuousOn).mono hK_sub
-  have hcont_M : ContinuousOn (fun b : M =>
-      ‖fderiv ℝ
-        (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
-                        ((extChartAt I α).symm y)) (extChartAt I α b)‖) K_set :=
-    hcont.comp hφ_cont hmaps
-  obtain ⟨C, hC_mem⟩ := hK_compact.bddAbove_image hcont_M
-  refine ⟨max C 0, le_max_right _ _, ?_⟩
-  intro b hb
-  have hb_K : b ∈ K_set := hb.1
-  have h := hC_mem ⟨b, hb_K, rfl⟩
-  exact le_trans h (le_max_left _ _)
+  exact chart_pulled_le_uniform_on_pouTsupport (I := I) (M := M) α
+    (inputSlotChartKernel_fderiv_continuousOn (I := I) (M := M) g r s α B k)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem outputSlotChartKernel_fderiv_opNorm_uniform_on_pouTsupport
@@ -1199,39 +1164,8 @@ theorem outputSlotChartKernel_fderiv_opNorm_uniform_on_pouTsupport
             (fun y : E => outputSlotChartKernel (I := I) g r s α B.toFun l
                             ((extChartAt I α).symm y))
             (extChartAt I α b)‖ ≤ K := by
-  classical
-  set K_set : Set M := tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_set_def
-  have hK_compact : IsCompact K_set :=
-    pouTsupport_isCompact (I := I) (M := M) α
-  have hcont := outputSlotChartKernel_fderiv_continuousOn (I := I) (M := M)
-    g r s α B l
-  have hK_sub : K_set ⊆ (chartAt H α).source :=
-    (chartAtlasPOU_isSubordinate I M) α
-  have hK_sub_good : K_set ⊆ chartLeviCivitaGoodSet (I := I) α := by
-    intro b hb
-    have h_eq :=
-      chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α
-    rw [h_eq, extChartAt_source_eq_chartAt_source (I := I)]
-    exact hK_sub hb
-  have hmaps : Set.MapsTo (extChartAt I α) K_set
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    fun b hb => ⟨b, hK_sub_good hb, rfl⟩
-  have hφ_cm : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α) (chartAt H α).source :=
-    contMDiffOn_extChartAt (I := I) (n := ∞) (x := α)
-  have hφ_cont : ContinuousOn (extChartAt I α) K_set :=
-    (hφ_cm.continuousOn).mono hK_sub
-  have hcont_M : ContinuousOn (fun b : M =>
-      ‖fderiv ℝ
-        (fun y : E => outputSlotChartKernel (I := I) g r s α B.toFun l
-                        ((extChartAt I α).symm y)) (extChartAt I α b)‖) K_set :=
-    hcont.comp hφ_cont hmaps
-  obtain ⟨C, hC_mem⟩ := hK_compact.bddAbove_image hcont_M
-  refine ⟨max C 0, le_max_right _ _, ?_⟩
-  intro b hb
-  have hb_K : b ∈ K_set := hb.1
-  have h := hC_mem ⟨b, hb_K, rfl⟩
-  exact le_trans h (le_max_left _ _)
+  exact chart_pulled_le_uniform_on_pouTsupport (I := I) (M := M) α
+    (outputSlotChartKernel_fderiv_continuousOn (I := I) (M := M) g r s α B l)
 
 end Elliptic
 end Analysis

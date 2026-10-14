@@ -170,8 +170,7 @@ theorem wholeProduct_range_end74
     range (fun z : F => Wp.map (z, iccEnd b)) = Pr.toFun ⁻¹' {γ.toFun (iccEnd b)} := by
   cases b
   · change range (fun x => Wp.map (x, ⟨0, left_mem_Icc.mpr zero_le_one⟩)) = _
-    rw [funext Wp.start_eq]
-    exact F₀.range_eq
+    exact (congrArg Set.range (funext Wp.start_eq)).trans F₀.range_eq
   · exact Wp.end_range
 
 omit [IsManifold I3 ∞ X] in
@@ -182,8 +181,8 @@ theorem wholeProduct_range_end_comp74
     (b : Bool) :
     range (fun z : F => (φ ∘ Wp.map) (z, iccEnd b)) =
       φ '' (Pr.toFun ⁻¹' {γ.toFun (iccEnd b)}) := by
-  rw [← wholeProduct_range_end74 Wp b, ← range_comp]
-  rfl
+  exact (Set.range_comp φ (fun z : F => Wp.map (z, iccEnd b))).trans
+    (congrArg (fun s : Set X => φ '' s) (wholeProduct_range_end74 Wp b))
 
 omit [IsManifold I3 ∞ X] in
 /-- The range of the carried product map is the `φ`-image of the whole preimage of the arc. -/
@@ -191,7 +190,8 @@ theorem wholeProduct_range_comp74
     {F₀ : StandardWholeSurfaceFibre_EFE Pr IF F (γ.toFun 0)}
     (Wp : WholeSurfaceIntervalProduct_EFE Pr γ F₀) (φ : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) :
     range (φ ∘ Wp.map) = φ '' (Pr.toFun ⁻¹' (γ.toFun '' Icc 0 1)) := by
-  rw [range_comp, Wp.range_eq]
+  exact (Set.range_comp φ Wp.map).trans
+    (congrArg (fun s : Set X => φ '' s) Wp.range_eq)
 
 end Product
 

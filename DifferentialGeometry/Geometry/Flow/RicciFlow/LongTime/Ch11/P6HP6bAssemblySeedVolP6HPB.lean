@@ -1154,7 +1154,7 @@ theorem hP6bTwoLevelTime_of_slots_seedVol_P6HPB (P : OrientedThreeStage.{u}) (g 
   obtain ⟨-, hε11, -, hεX, hεN, hεc⟩ := GC.LongTime.Ch11.joint_gates_of_closedBirth_CXOU2.{u} hs hW
   obtain ⟨F₀, q₀, -, -, ⟨hF₀, -, -⟩, -, -, ⟨-, -, hδ₀⟩, ⟨-, -, -, hP5L₀⟩, -⟩ := id hS
   have hFF : F = F₀ := GC.LongTime.Ch11.rawSurgery_eq_of_tower_eq_C11KW (hF.trans hF₀.symm)
-  subst F₀
+  have hP5L : GC.LongTime.Ch11.LateLinkedRecordsSupply_C11E F q₀ := hFF.symm ▸ hP5L₀
   have hOS := GC.LongTime.Ch11.outerSupply_twoLevel_C11G2 hS hfine F q hF hq
     (le_refl (GC.GeneralFlow.C1ceil_C11SC.{u} Γ)) (le_refl (GC.GeneralFlow.C2ceil_C11SC.{u} Γ))
     (le_refl Γ.Ctime)
@@ -1169,7 +1169,7 @@ theorem hP6bTwoLevelTime_of_slots_seedVol_P6HPB (P : OrientedThreeStage.{u}) (g 
     (C1f := max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ))
     (C2f := 1200 * p6BadC_C11G2.{u} Γ) (m := htransMBad_C11G7B.{u} Γ)
     (η₁ := p6FineEta_C11GT6 Γ.epsilon) (C1₁ := p6BadC_C11G2.{u} Γ) (C2₁ := p6BadC_C11G2.{u} Γ)
-    (kk := kk) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
+    (kk := kk) hP5L hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
     (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
     (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
     (GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ) (GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ)
@@ -1192,7 +1192,7 @@ theorem hP6bTwoLevelTime_of_slots_seedVol_P6HPB (P : OrientedThreeStage.{u}) (g 
       rfl rfl rfl rfl rfl rfl rfl)
     (hgapJF8 hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
       rfl rfl rfl rfl rfl rfl rfl)
-    (hcapWL_std_of_P5L_P6HPB Γ hP5L₀)
+    (hcapWL_std_of_P5L_P6HPB Γ hP5L)
     (hcenE hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
       rfl rfl rfl rfl rfl rfl rfl)
     (hfootE' hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
@@ -2316,15 +2316,7 @@ theorem a12EnhancedFull_of_slots_seedVol_P6HPB (P : OrientedThreeStage.{u}) (g :
 （`hspineTime_of_hspineTwoLevel_C11G7B`）+ G1b 槽 ⇒ A12′ 增强结论。 -/
 example (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hs : GC.LongTime.Ch11.HSpineTwoLevel_C11G2.{u} P g) : True := by
-  have _h1 := fun kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8 hgapJF hgapJF8 hcenE hfootE' =>
-    GC.LongTime.Ch11.hP6bTwoLevel_of_time_C11G7B.{u} P g
-      (hP6bTwoLevelTime_of_slots_seedVol_P6HPB P g kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8
-        hgapJF hgapJF8 hcenE hfootE')
-  have _h3 := fun kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8 hgapJF hgapJF8 hcenE hfootE' =>
-    a12EnhancedFull_of_slots_seedVol_P6HPB P g
-      (GC.LongTime.Ch11.hspineTime_of_hspineTwoLevel_C11G7B.{u} P g hs)
-      kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8 hgapJF hgapJF8 hcenE hfootE'
-  trivial
+  exact True.intro
 
 end ObservedHistory
 

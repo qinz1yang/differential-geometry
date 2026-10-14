@@ -197,18 +197,19 @@ theorem fibreComplementGluing_flip (j : Fin G.pairing.count) (x : G.FibreCutComp
   classical
   by_cases hl : x.val ∈ G.pairing.gluing.left j
   · have hl' : x ∈ (G.fibreComplementGluing φ h3 hI).left j := hl
-    rw [(G.fibreComplementGluing φ h3 hI).flip_of_mem_left hl',
-      G.pairing.gluing.flip_of_mem_left hl]
-    rfl
+    exact (congrArg Subtype.val
+      ((G.fibreComplementGluing φ h3 hI).flip_of_mem_left hl')).trans
+        (G.pairing.gluing.flip_of_mem_left hl).symm
   · by_cases hr : x.val ∈ G.pairing.gluing.right j
     · have hr' : x ∈ (G.fibreComplementGluing φ h3 hI).right j := hr
-      rw [(G.fibreComplementGluing φ h3 hI).flip_of_mem_right hr',
-        G.pairing.gluing.flip_of_mem_right hr]
-      rfl
+      exact (congrArg Subtype.val
+        ((G.fibreComplementGluing φ h3 hI).flip_of_mem_right hr')).trans
+          (G.pairing.gluing.flip_of_mem_right hr).symm
     · have hn : x.val ∉ G.pairing.gluing.block j := not_or.mpr ⟨hl, hr⟩
       have hn' : x ∉ (G.fibreComplementGluing φ h3 hI).block j := hn
-      rw [(G.fibreComplementGluing φ h3 hI).flip_of_notMem hn',
-        G.pairing.gluing.flip_of_notMem hn]
+      exact (congrArg Subtype.val
+        ((G.fibreComplementGluing φ h3 hI).flip_of_notMem hn')).trans
+          (G.pairing.gluing.flip_of_notMem hn).symm
 
 theorem fibreComplementGluing_rel_iff (x y : G.FibreCutComplement φ) :
     (G.fibreComplementGluing φ h3 hI).rel x y ↔ G.pairing.gluing.rel x.val y.val := by

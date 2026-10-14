@@ -221,7 +221,7 @@ theorem
       rw [← heq]
       exact M.converges K hK 0
     filter_upwards [pointed_metric_eventually_quadratic_bounds hK hconv
-      (by nlinarith : 0 < C ^ 2 - 1)] with i hi
+      (by nlinarith only [hC] : 0 < C ^ 2 - 1)] with i hi
     intro z hz v
     simpa only [add_sub_cancel] using (hi.2 z hz v).2
   have hbuffer' : ∀ R : ℝ, 0 < R → R < 1 → ∃ r Amax θ : ℝ,
@@ -257,8 +257,8 @@ theorem
     filter_upwards [(hQc.comp hf₂.tendsto_atTop).eventually_ge_atTop θ] with i hi
     have hQp : 0 < Q (f₂ i) := zero_lt_one.trans_le (hQ (f₂ i))
     change θ ≤ Q (f₂ i) * (s (f₂ i) - c (f₂ i)) at hi
-    have h1 : θ / Q (f₂ i) ≤ s (f₂ i) - c (f₂ i) := (div_le_iff₀ hQp).mpr (by linarith)
-    linarith
+    have h1 : θ / Q (f₂ i) ≤ s (f₂ i) - c (f₂ i) := (div_le_iff₀ hQp).mpr (by simpa only [mul_comm] using hi)
+    linarith only [h1]
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hev.and hwin)
   have hwin' : ∀ j : ℕ, c (f₂ (j + N)) ≤ s (f₂ (j + N)) - θ / Q (f₂ (j + N)) :=
     fun j => (hN (j + N) (Nat.le_add_left N j)).2
@@ -305,7 +305,7 @@ theorem
         (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi
           (metricScalarAt ((S j).base.metric t) z)) := by
     intro t ht
-    exact Eventually.of_forall fun j z => hpa j t ⟨by linarith [ht.1], ht.2⟩ z
+    exact Eventually.of_forall fun j z => hpa j t ⟨by linarith only [ht.1, hθ], ht.2⟩ z
   have hBconv' : ∀ eta : ℝ, 0 < eta → ∀ᶠ j in atTop,
       ∀ y ∈ riemannianClosedBallOf (Hn (f₂ (j + N))) (xN (f₂ (j + N))) R,
       ∀ v : TangentSpace ThreeModel y,
@@ -322,8 +322,8 @@ theorem
     fun eta heta => (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
   obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
     DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
-      F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith)
-      (fun t ht => ⟨by linarith [ht.1], ht.2⟩) (fun t ht => ⟨by linarith [ht.1], ht.2⟩)
+      F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith only [hθ])
+      (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩) (fun t ht => ⟨by linarith only [ht.1, hθ], ht.2⟩)
       hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
       (hQlim.comp (hf₂.comp hsh).tendsto_atTop) hpinching
       (fun j => Hn (f₂ (j + N))) (fun j => xN (f₂ (j + N))) (fun j => B (f₂ (j + N))) hR

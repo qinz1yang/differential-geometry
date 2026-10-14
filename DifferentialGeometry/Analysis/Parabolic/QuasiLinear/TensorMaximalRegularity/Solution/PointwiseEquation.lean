@@ -73,6 +73,28 @@ private theorem ae_spatial_time_derivative
       rw [hlo] at h
       exact h
 
+private theorem scalarH1PiToContinuous_mul_add
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    (a : TensorHs g 0 0 ((1 : ℕ) : ℝ))
+    (w b : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)))
+    (x : AddCircle (1 : ℝ)) :
+    let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
+      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))
+    let C := ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
+    scalarH1PiToContinuous g
+        (C (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+          scalarHsMul g 1 (by norm_num) a) w + b)) x =
+      scalarH1ToContinuous g (J a) x • scalarH1PiToContinuous g (C w) x +
+        scalarH1PiToContinuous g (C b) x := by
+  intro J C
+  funext i
+  change scalarH1ToContinuous g (J (_ + b i)) x = _
+  rw [map_add, map_add]
+  change scalarH1ToContinuous g (J (scalarHsMul g 1 (by norm_num) a (w i))) x +
+    scalarH1ToContinuous g (J (b i)) x = _
+  rw [scalarH1ToContinuous_scalarHsMul]
+  rfl
+
 theorem ae_hasDerivAt_of_circle_sobolev_equation
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (u : timeH1 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T)
@@ -108,16 +130,9 @@ theorem ae_hasDerivAt_of_circle_sobolev_equation
         deriv (deriv (f t)) x + scalarH1PiToContinuous g (C (b t))
           (x : AddCircle (1 : ℝ)) := by
     rw [hpde, hsecond]
-    ext i
-    change scalarH1ToContinuous g (J (_ + b t i)) _ = _
-    rw [map_add, map_add]
-    change scalarH1ToContinuous g (J (scalarHsMul g 1 (by norm_num) (a t)
-      (AddCircle.parameterSecondDerivativeHsPi g 1 (v t) i))) _ +
-        scalarH1ToContinuous g (J (b t i)) _ = _
-    rw [scalarH1ToContinuous_scalarHsMul]
-    rfl
-  rw [heq] at hder
-  exact hder
+    exact scalarH1PiToContinuous_mul_add g (a t)
+      (AddCircle.parameterSecondDerivativeHsPi g 1 (v t)) (b t) (x : AddCircle (1 : ℝ))
+  exact heq ▸ hder
 
 theorem ae_hasDerivAt_of_circle_sobolev_evolution
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
@@ -225,15 +240,9 @@ theorem hasDerivWithinAt_of_circle_sobolev_equation
           deriv (deriv (f t)) x + scalarH1PiToContinuous g (C (b t))
             (x : AddCircle (1 : ℝ)) := by
       rw [hsecond]
-      ext i
-      change scalarH1ToContinuous g (J (_ + b t i)) _ = _
-      rw [map_add, map_add]
-      change scalarH1ToContinuous g (J (scalarHsMul g 1 (by norm_num) (a t)
-        (AddCircle.parameterSecondDerivativeHsPi g 1 (v t) i))) _ +
-          scalarH1ToContinuous g (J (b t i)) _ = _
-      rw [scalarH1ToContinuous_scalarHsMul]
-      rfl
-    rw [heq] at hder
-    exact hder
+      exact scalarH1PiToContinuous_mul_add g (a t)
+        (AddCircle.parameterSecondDerivativeHsPi g 1 (v t)) (b t)
+        (x : AddCircle (1 : ℝ))
+    exact heq ▸ hder
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

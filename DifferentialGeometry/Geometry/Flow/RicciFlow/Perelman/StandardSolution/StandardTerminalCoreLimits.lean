@@ -33,7 +33,7 @@ private theorem ricci_bound_of_mixed_zero
     Nat.reduceAdd, pow_succ, pow_zero] at hh
   change ricciNorm Z t y ≤ 81 *
     normSq0S (Z.base.metric t) y 4 (nablaKRm04Field Z t 0 y) at hh
-  nlinarith only [hRsq, hh]
+  exact hh.trans (mul_le_mul_of_nonneg_left hRsq (by norm_num))
 
 theorem standard_uniform_terminal_core_limits :
     ∃ α : ℝ, 0 < α ∧ ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ C L D A : ℕ → ℝ,
@@ -185,6 +185,7 @@ theorem standard_uniform_terminal_core_limits :
                     metricDerivNorm a (co.gInf s) (co.gInf t) (G T) x ≤ Lp * |s - t|) ∧
                 ∀ t ∈ Icc 0 τ, ∀ x : E3,
                   Real.sqrt (normSq0S (co.gInf t) x 4 (metricRm04 (co.gInf t) x)) ≤ 567 * B 0 := by
+  classical
   obtain ⟨α, hα, Λ, hΛ, C, L, D, A, hC, hL, hD, hA, ell, hell,
     τ, hτ, B, hB, ΛZ, hΛZ, CZ, LZ, hCZ, hLZ, hfamily⟩ :=
       standard_uniform_terminal_compact_metric_bounds
@@ -196,11 +197,18 @@ theorem standard_uniform_terminal_core_limits :
   refine ⟨G, hEq, hzero, hc, he, hCov, hLip, hj, hpde, hgram, hclosed,
     htrunc, hjets, hflows, ?_⟩
   intro north
-  choose Z hZ hz hcomp hg hp hm hfull hcore heZ hcZ hlZ using
-    (fun j : ℕ => hflows north (compactCapApproximationRadius (j + 2))
-      (compactCapApproximationRadius_large (j + 2)) (compactCapCoreApproximationRadius_large j))
-  refine ⟨Z, hZ, (fun j => ⟨hz j, hcomp j, hg j, hp j, hm j,
-    hfull j, hcore j, heZ j, hcZ j, hlZ j⟩), ?_⟩
+  let hstage := fun j : ℕ => hflows north (compactCapApproximationRadius (j + 2))
+    (compactCapApproximationRadius_large (j + 2)) (compactCapCoreApproximationRadius_large j)
+  let Z := fun j => Classical.choose (hstage j)
+  have hdata := fun j => Classical.choose_spec (hstage j)
+  have hZ : ∀ j, IsSolutionOn (Z j) := fun j => (hdata j).1
+  have hz := fun j => (hdata j).2.1
+  have hm := fun j => (hdata j).2.2.2.2.2.1
+  have hmetrics := fun j => (hdata j).2.2.2.2.2.2.2.2
+  have heZ := fun j => (hmetrics j).1
+  have hcZ := fun j => (hmetrics j).2.1
+  have hlZ := fun j => (hmetrics j).2.2
+  refine ⟨Z, hZ, (fun j => (hdata j).2), ?_⟩
   let Φ := compactCorePointedMaps (G T) north Z hZ
   let hsrc := compactCorePointedMaps_sourceSigma (G T) north Z hZ
   let htgt := compactCorePointedMaps_targetSigma (G T) north Z hZ
@@ -221,8 +229,15 @@ theorem standard_uniform_terminal_core_limits :
     exact Filter.Eventually.of_forall (fun j => hRicSeq (co.φ j) t ht _)
   have hsqrt : Real.sqrt (normSq0S (co.gInf t) x 2 (metricRicci (co.gInf t) x)) ≤ 9 * B 0 := by
     apply Real.sqrt_le_iff.mpr
-    exact ⟨mul_nonneg (by norm_num) (hB 0), by nlinarith only [hRic]⟩
+    refine ⟨mul_nonneg (by norm_num) (hB 0), ?_⟩
+    calc
+      normSq0S (co.gInf t) x 2 (metricRicci (co.gInf t) x) ≤ 81 * (B 0) ^ 2 := hRic
+      _ = (9 * B 0) ^ 2 := by ring
   have hthree := sqrt_normSq_metricRm04_le_ricci_three (co.gInf t) x
     (by change Module.finrank ℝ E3 = 3; exact finrank_euclideanSpace_fin)
-  nlinarith only [hsqrt, hthree]
+  calc
+    Real.sqrt (normSq0S (co.gInf t) x 4 (metricRm04 (co.gInf t) x)) ≤
+        63 * Real.sqrt (normSq0S (co.gInf t) x 2 (metricRicci (co.gInf t) x)) := hthree
+    _ ≤ 63 * (9 * B 0) := mul_le_mul_of_nonneg_left hsqrt (by norm_num)
+    _ = 567 * B 0 := by ring
 end DifferentialGeometry.PDE.RicciFlow

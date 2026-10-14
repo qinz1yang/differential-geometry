@@ -166,8 +166,8 @@ theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets_reordered
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
+    have hβ₂100 : β₂ ≤ 100 := hβ₂small.le.trans (by norm_num)
+    exact ((le_div_iff₀ hβ₂).mpr (by simpa only [one_mul] using hβ₂100)).trans hΔ.le
   obtain ⟨βs₀, hβs₀, hslimc⟩ :=
     exists_slimChart_at_centre.{uE, uH, u, 0} (E := E) (H := H) (I := I) hΔ1 hσs hσs1
   obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
@@ -196,8 +196,9 @@ theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets_reordered
     hJsS, hJsdisj, hJscov, hJsmult, fun j hj => ?_, Je, hJefin, hJeE, hJecovE, F, hF0, hFL,
     fun p hp => ?_⟩
   · obtain ⟨-, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
-    have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := fun y y' =>
-      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith)
+    have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := by
+      norm_num only
+      exact fun y y' => (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans hdiam.le
     have hsecj : ∀ x ∈ ball j ((β 1)⁻¹ * ρ j),
         SectionalBoundedBelowAt (g i) x (-(β 1 / ρ j) ^ 2) := by
       intro x hx

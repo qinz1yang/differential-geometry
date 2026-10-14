@@ -575,14 +575,25 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
     exact sub_le_self _ (sq_nonneg b)
   have hPhysicalAt := hPhysical n t x r A b rhoTest hr hA hb.le hhalf hT
     hAccuracy htest hTest poleEvent.castSucc hle hpast
-  obtain ⟨hE, hrTerm, hqDeriv, hRadiusCap, hbE, hPoleTest, hdelta, hRadius,
-    _hLater, _hDerivative, _hIndividualCaps⟩ :=
+  have hPhysicalData :=
     hPhysicalAt.1 poleEvent poleEvent.castSucc_le_succ hactive.symm.le hstart
+  have hE := hPhysicalData.1
+  have hrTerm := hPhysicalData.2.1
+  have hqDeriv := hPhysicalData.2.2.1
+  have hRadiusCap := hPhysicalData.2.2.2.1
+  have hbE := hPhysicalData.2.2.2.2.1
+  have hPoleTest := hPhysicalData.2.2.2.2.2.1
+  have hdelta := hPhysicalData.2.2.2.2.2.2.1
+  have hRadius := hPhysicalData.2.2.2.2.2.2.2.1
   have hfit : preparedSpatialPhysicalActionFactor A * r ≤ Aact :=
     hPhysicalAt.2 poleEvent poleEvent.castSucc_le_succ hactive.symm.le hstart
-  obtain ⟨_hmn, i, _hCountLo, _hCountHi, _hIndex, hBirth, _hBirthBand,
-    _hPresentation, _hDelta, hRawRadius, hRawOrder, hRawAccuracy, hCap⟩ :=
-    hBlockRaw n poleEvent
+  obtain ⟨_hmn, i, hRaw⟩ := hBlockRaw n poleEvent
+  have hBirth := hRaw.2.2.2.1
+  have hRawQuality := hRaw.2.2.2.2.2.2.2
+  have hRawRadius := hRawQuality.1
+  have hRawOrder := hRawQuality.2.1
+  have hRawAccuracy := hRawQuality.2.2.1
+  have hCap := hRawQuality.2.2.2
   have hEntry := hForward m i
   dsimp only at hEntry
   have hEntryRadius := hEntry.2.2.2.1
@@ -608,10 +619,8 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
           (W m).fineParameters.modelAccuracy z,
         raw.hasCanonicalWindow ∧ raw.neck.scale = ((records n poleEvent).static z).neck.scale := by
     intro z
-    obtain ⟨_zNative, raw, _hLabel, hCanonical, _hDelta, _hOrder, _hNeck, _hWitness,
-      _hOutput, _hMetric, _hInclusion, _hCap, _hRetained, _hCollapse,
-      _hWindowMetric, _hWindowPoints, hScale, _hRemaining⟩ := hCap z
-    exact ⟨raw, hCanonical, hScale⟩
+    obtain ⟨_zNative, raw, hRaw⟩ := hCap z
+    exact ⟨raw, hRaw.2.1, hRaw.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
   choose caps hcanonical hscale using hCaps
   obtain ⟨_hfSeed, hStage⟩ :=
     ObservedHistory.distinct_pole_birth_minimum_receives_first_incoming_stage

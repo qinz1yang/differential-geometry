@@ -166,7 +166,7 @@ theorem bcg02_joint_BA_of_data_BIND {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
               a * mvfderiv 𝓘(ℝ, E3) (F.slim.centre j hj).coord_BCG2 x u| ≤
               θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                 (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner x u u) := by
-  refine (bcg02_circle_differential_BCG7 hθ hθ1 hν (by linarith)).elim fun σC c1 => ?_
+  refine (bcg02_circle_differential_BCG7 hθ hθ1 hν (by linarith only [hν1])).elim fun σC c1 => ?_
   refine c1.2.2.elim fun ηC c2 => ?_
   refine ⟨σC, c1.1, ηC, c2.1, fun Δ νS hΔ1 hνS hνS1 => ?_⟩
   refine (bcg02_edge_differential_on_BCG7 hθ hθ1 hν hν1 hΔ1).elim fun σE e1 => ?_
@@ -180,20 +180,21 @@ theorem bcg02_joint_BA_of_data_BIND {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     hcN U₁ U₂ Ue₁ Ue₂ hU₁ F
   let instM_BIND : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   -- the inputs that BCG8 passed separately, derived from the ones above
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ1]
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ1
-  have hΔΛ0 : 0 ≤ Δ * Λ := by positivity
-  have hΛ10 : 10 * Λ ≤ 1 / 2 := by linarith
-  have hΛ20 : 20 * Δ * Λ ≤ 1 / 2 := by linarith
+  have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg (le_of_lt hΔ0) hΛ
+  have hΛ10 : 10 * Λ ≤ 1 / 2 := by linarith only [hΛΔ, hΔΛ0, hΛC]
+  have hΛ20 : 20 * Δ * Λ ≤ 1 / 2 := by linarith only [hΔΛ0, hΛC]
   have hβΔ : 22 * Δ * β 1 ^ 3 < 1 := by
-    have : 0 ≤ Δ * β 1 ^ 3 := by positivity
-    linarith
-  have hθ2 : θ ^ 2 < 1 := by nlinarith
-  have hβ2' : β 2 < 1 := by linarith
-  have hb6 : b < 1 / 1000000 := by linarith
-  have hn130 : 32 * 130 ≤ n := by linarith
-  have hn106 : 32 * (106 * Δ) ≤ n := by linarith
-  have hLb0 : (0 : ℝ) ≤ 1000000 * Δ := by positivity
+    have hβΔ0 : 0 ≤ Δ * β 1 ^ 3 :=
+      mul_nonneg (le_of_lt hΔ0) (le_of_lt (pow_pos hβ1 3))
+    linarith only [hβΔ0, hβL]
+  have hθ2 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
+  have hβ2' : β 2 < 1 := by linarith only [hβ2θ, hθ2]
+  have hb6 : b < 1 / 1000000 := by linarith only [hbθ, hθ2]
+  have hn130 : 32 * 130 ≤ n := by linarith only [hnL, hΔ1]
+  have hn106 : 32 * (106 * Δ) ≤ n := by linarith only [hnL, hΔ1]
+  have hLb0 : (0 : ℝ) ≤ 1000000 * Δ := mul_nonneg (by norm_num) (le_of_lt hΔ0)
   refine ⟨fun j hj bb hmeet => ?_, fun j hj bb hmeet => ?_, fun j hj bb hmeet => ?_⟩
   · -- circle references (BCG-7 G6)
     exact c2.2.2 W g P ρ hρ ĝ hK hΛ hlip hcol heq hbcp hnC hβ1 hβηC hwβ hεβ hΛ10 hν3 hβ31 hβ2σ

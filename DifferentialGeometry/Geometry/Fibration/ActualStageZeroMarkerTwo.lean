@@ -161,10 +161,7 @@ theorem gaf02_stageTwo_zeroMarker_GAF7
       (Function.mem_support.mpr (by convert hq using 2))))
     (fun q => by convert hcum₁ q using 1) hnear₀ hnear₁ hc₁0 hc₁
     (fun q => by convert hcum₂ q using 1)
-  refine ⟨fun q a ha => ?_, fun q a ha => ?_, fun a p hp z hz => ?_⟩
-  · convert key.1 q a ha using 2
-  · convert key.2.1 q a ha using 2
-  · convert key.2.2 a p hp z hz using 2
+  exact key
 
 /-- **(AM0) on the segment to `E`, prefix contract for three stages** (CFS29/CFS30 on the actual
 data): stage three's localization is CFS22's closed-support clause at `g₂`, fed by the stage-two
@@ -334,10 +331,6 @@ theorem gaf02_stageThree_zeroMarker_GAF7
       (Function.mem_support.mpr (by convert hq using 2))))
     (fun q => by convert hcum₁ q using 1) (fun q => by convert hcum₂ q using 1)
     hnear₀ hnear₁ hnear₂ hc₂0 hc₂ (fun q => by convert hcum₃ q using 1)
-  refine ⟨fun q a ha => ?_, fun q a ha => ?_, fun q a ha => ?_, fun a p hp z hz => ?_⟩
-  · convert key.1 q a ha using 2
-  · convert key.2.1 q a ha using 2
-  · convert key.2.2.1 q a ha using 2
-  · convert key.2.2.2 a p hp z hz using 2
+  exact key
 
 end DifferentialGeometry.Geometry.Collapse

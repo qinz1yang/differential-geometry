@@ -147,10 +147,10 @@ theorem fdc01_border_witness_FDC1
   have hiA : i ∈ A := L.edge.centre_mem_closure_weak hi
   have hval := L.edge.smoothing_value i hi
   have hlip := L.lipschitz_scale
-  have hΔΛ : Δ * Λ ≤ 1 / 10 ^ 10 := by nlinarith
+  have hΔΛ : Δ * Λ ≤ 1 / 10 ^ 10 := by linarith only [hlam]
   have hD : 0 < Δ * ρ i := mul_pos hΔ hr
-  have hμΔ : μ * Δ ≤ Δ / 10 ^ 8 := by nlinarith
-  have hτΔ : τ * Δ ≤ Δ / 10 ^ 8 := by nlinarith
+  have hμΔ : μ * Δ ≤ Δ / 10 ^ 8 := by nlinarith only [hμ, hΔ]
+  have hτΔ : τ * Δ ≤ Δ / 10 ^ 8 := by nlinarith only [hτ, hΔ]
   -- normalized distances
   have hqd : (ρ i)⁻¹ * dist q i < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hr hq
   have hii : (ρ i)⁻¹ * dist i i < 200 * Δ := by rw [dist_self, mul_zero]; positivity
@@ -164,36 +164,37 @@ theorem fdc01_border_witness_FDC1
   have htb : |t| < 401 / 100 * Δ + μ * Δ := by
     have h1 := abs_sub_abs_le_abs_sub t (L.edge.coord i q)
     rw [abs_sub_comm] at h1
-    linarith
-  obtain ⟨a, haA, haB, hat⟩ := hQcov t (by linarith)
+    linarith only [h1, hqv, hηq]
+  obtain ⟨a, haA, haB, hat⟩ := hQcov t (by linarith only [htb, hμΔ, hΔ])
   -- the witness `a` is close to the centre
   have hai : (ρ i)⁻¹ * dist a i ≤ |t| + 2 * (τ * Δ) := by
-    have h1 := (abs_le.mp (hQd a i (by linarith) hii)).1
+    have h1 := (abs_le.mp (hQd a i (by linarith only [haB, hΔ]) hii)).1
     rw [hQ0] at h1
     have h2 := dist_triangle (Q a) (WithLp.toLp 2 (t, (0 : ℝ))) 0
     rw [dist_toLp_zero_FDC1] at h2
-    linarith
+    linarith only [h1, h2, hat]
   -- an actual weak edge point `q'` near `a`
   obtain ⟨q', hq'E, hq'a⟩ := Metric.mem_closure_iff.mp haA (Δ * ρ i / 1000) (by positivity)
   have hq'a' : (ρ i)⁻¹ * dist q' a < Δ / 1000 := by
     rw [dist_comm, inv_mul_lt_iff₀ hr]
-    linarith
+    linarith only [hq'a]
   have hq'i : (ρ i)⁻¹ * dist q' i < 41 / 10 * Δ := by
     have h1 := dist_triangle q' a i
     have h2 : (ρ i)⁻¹ * dist q' i ≤ (ρ i)⁻¹ * dist q' a + (ρ i)⁻¹ * dist a i := by
       rw [← mul_add]
       exact mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
-    linarith
+    linarith only [h2, hq'a', hai, htb, hμΔ, hτΔ, hΔ]
   have hq'i' : dist q' i < 41 / 10 * Δ * ρ i := by
     rw [inv_mul_lt_iff₀ hr] at hq'i
-    linarith
+    linarith only [hq'i]
   -- the tangential coordinate at `q'`
   have hcoord : |L.edge.coord i q' - L.edge.coord i q| < Δ / 100 := by
-    have h1 := hQval q' (by linarith)
+    have h1 := hQval q' (by linarith only [hq'i, hΔ])
     have h2 : |(Q q').fst - (Q a).fst| ≤ (ρ i)⁻¹ * dist q' a + τ * Δ := by
       have h := WithLp.dist_fst_le (Q q') (Q a)
       rw [Real.dist_eq] at h
-      linarith [(abs_le.mp (hQd q' a (by linarith) (by linarith))).2]
+      linarith only [h, (abs_le.mp (hQd q' a
+        (by linarith only [hq'i, hΔ]) (by linarith only [haB, hΔ]))).2]
     have h3 : |(Q a).fst - t| ≤ τ * Δ := by
       have h := WithLp.dist_fst_le (Q a) (WithLp.toLp 2 (t, (0 : ℝ)))
       rw [Real.dist_eq] at h
@@ -202,14 +203,15 @@ theorem fdc01_border_witness_FDC1
     have h5 := abs_sub_le (L.edge.coord i q') ((Q a).fst) t
     have h6 := abs_sub_le (L.edge.coord i q') t (L.edge.coord i q)
     rw [abs_sub_comm t] at h6
-    linarith
+    linarith only [h1, h2, h3, h4, h5, h6, hqv, hq'a', hμΔ, hτΔ, hΔ]
   -- the height of `q` bounds `Q₂(q)`
   have hρq : ρ q ≤ ρ i * (1 + 1 / 10 ^ 8) := by
     have h1 := hlip.dist_le_mul q i
     rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h1
     have h2 : Λ * dist q i ≤ Λ * (100 * Δ * ρ i) := mul_le_mul_of_nonneg_left (le_of_lt hq) hΛ
-    have h3 : Λ * (100 * Δ * ρ i) ≤ ρ i / 10 ^ 8 := by nlinarith
-    linarith [(abs_le.mp h1).2]
+    have h3 : Λ * (100 * Δ * ρ i) ≤ ρ i / 10 ^ 8 := by
+      linarith only [mul_le_mul_of_nonneg_right hlam hr.le]
+    linarith only [(abs_le.mp h1).2, h2, h3]
   have hinf : (ρ i)⁻¹ * infDist q A < 4011 / 1000 * Δ := by
     have h1 := (abs_lt.mp (hval q)).1
     have h2 : L.edge.smoothing q ≤ 401 / 100 * Δ * ρ q := by
@@ -217,43 +219,45 @@ theorem fdc01_border_witness_FDC1
     have h3 : 401 / 100 * Δ * ρ q ≤ 401 / 100 * Δ * (ρ i * (1 + 1 / 10 ^ 8)) :=
       mul_le_mul_of_nonneg_left hρq (by positivity)
     rw [inv_mul_lt_iff₀ hr]
-    nlinarith
+    linarith only [h1, h2, h3, mul_le_mul_of_nonneg_right hμΔ hr.le, hD]
   have hsnd : (Q q).snd ≤ 4011 / 1000 * Δ + 2 * (τ * Δ) := by
     by_contra hlt
     push Not at hlt
     have hlt' : infDist q A < ρ i * (4011 / 1000 * Δ) := by
       rw [inv_mul_lt_iff₀ hr] at hinf
-      linarith
+      linarith only [hinf]
     obtain ⟨z, hzA, hz⟩ := (infDist_lt_iff ⟨i, hiA⟩).mp hlt'
     have hzq : (ρ i)⁻¹ * dist q z < 4011 / 1000 * Δ := by
       rw [inv_mul_lt_iff₀ hr]
-      linarith
+      linarith only [hz]
     have hzi : (ρ i)⁻¹ * dist z i < 190 * Δ := by
       have h1 := dist_triangle z q i
       rw [dist_comm z q] at h1
       have h2 : (ρ i)⁻¹ * dist z i ≤ (ρ i)⁻¹ * dist q z + (ρ i)⁻¹ * dist q i := by
         rw [← mul_add]
         exact mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hr).le
-      linarith
-    have h1 := (abs_le.mp (hQd q z (by linarith) (by linarith))).2
+      linarith only [h2, hzq, hqd, hΔ]
+    have h1 := (abs_le.mp (hQd q z
+      (by linarith only [hqd, hΔ]) (by linarith only [hzi, hΔ]))).2
     have h2 : (Q q).snd - (Q z).snd ≤ dist (Q q) (Q z) := by
       have h := WithLp.dist_snd_le (Q q) (Q z)
       rw [Real.dist_eq] at h
-      linarith [le_abs_self ((Q q).snd - (Q z).snd)]
-    linarith [hQlow z hzA hzi]
+      linarith only [h, le_abs_self ((Q q).snd - (Q z).snd)]
+    linarith only [h1, h2, hQlow z hzA hzi, hzq, hlt]
   -- the distance from `q` to `q'`
   have hqq' : dist q q' < 42 / 10 * Δ * ρ i := by
-    have h1 := (abs_le.mp (hQd q q' (by linarith) (by linarith))).1
+    have h1 := (abs_le.mp (hQd q q' (by linarith only [hqd, hΔ]) (by linarith only [hq'i, hΔ]))).1
     have h2 := dist_triangle (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) (Q q')
     have h3 := dist_triangle (WithLp.toLp 2 (t, (0 : ℝ))) (Q a) (Q q')
     have h4 : dist (Q q) (WithLp.toLp 2 (t, (0 : ℝ))) = (Q q).snd := by
       rw [htdef, dist_toLp_fst_FDC1, abs_of_nonneg (hQnn q)]
-    have h5 := (abs_le.mp (hQd a q' (by linarith) (by linarith))).2
+    have h5 := (abs_le.mp (hQd a q' (by linarith only [haB, hΔ]) (by linarith only [hq'i, hΔ]))).2
     rw [dist_comm a q'] at h5
     rw [dist_comm] at hat
-    have h6 : (ρ i)⁻¹ * dist q q' < 42 / 10 * Δ := by linarith
+    have h6 : (ρ i)⁻¹ * dist q q' < 42 / 10 * Δ := by
+      linarith only [h1, h2, h3, h4, h5, hat, hsnd, hq'a', hτΔ, hΔ]
     rw [inv_mul_lt_iff₀ hr] at h6
-    linarith
+    linarith only [h6]
   -- the height of `q'`
   have htq' : L.edge.smoothing q' / ρ q' < Δ / 100 := by
     have hq'A : q' ∈ A := subset_closure hq'E
@@ -264,13 +268,14 @@ theorem fdc01_border_witness_FDC1
       rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h2
       have h3 : Λ * dist q' i ≤ Λ * (41 / 10 * Δ * ρ i) :=
         mul_le_mul_of_nonneg_left hq'i'.le hΛ
-      have h4 : Λ * (41 / 10 * Δ * ρ i) ≤ ρ i / 10 ^ 8 := by nlinarith
-      linarith [(abs_le.mp h2).1]
+      have h4 : Λ * (41 / 10 * Δ * ρ i) ≤ ρ i / 10 ^ 8 := by
+        linarith only [mul_le_mul_of_nonneg_right hlam hr.le, hr]
+      linarith only [(abs_le.mp h2).1, h3, h4]
     rw [div_lt_iff₀ (hρ q')]
     have h5 : μ * (Δ * ρ i) ≤ 1 / 10 ^ 8 * (Δ * ρ i) := mul_le_mul_of_nonneg_right hμ hD.le
     have h6 : Δ / 100 * (ρ i * (1 - 1 / 10 ^ 8)) ≤ Δ / 100 * ρ q' :=
       mul_le_mul_of_nonneg_left hρq' (by positivity)
-    linarith
+    linarith only [h1, h5, h6, hD]
   exact ⟨q', hq'E, hq'i', hqq', hcoord, htq'⟩
 
 end Family

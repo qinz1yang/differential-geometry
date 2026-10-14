@@ -589,7 +589,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) < Tstar := fun k => (hcτ k).trans (hτsT k)
   have hcT : ∀ s ∈ Ioc (-Tstar) 0, ∃ k : ℕ, -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) < s := fun s hs =>
-    (hcex (-s) (by linarith [hs.1])).imp fun _ hk => by linarith
+    (hcex (-s) (by linarith only [hs.1])).imp fun _ hk => by linarith only [hk]
   have hR := tendsto_scalar_at_bad_point_atTop hq hbad
   have hRσ : Tendsto (fun m => (G (σ m)).flow.scalar (t (σ m)) (y (σ m))) atTop atTop :=
     hR.comp hσ.tendsto_atTop
@@ -597,7 +597,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
     have hup : ∀ n, (G n).flow.scalar (t n) (y n) * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
       intro n
       have h1 := ((hsliver n).2.2.2.1 (t n) ⟨(hbad n).2.1, (hbad n).2.2.1.le⟩ (y n)).1
-      have hgap : t n - t₀ n ≤ η n := by linarith [(hbad n).2.2.1]
+      have hgap : t n - t₀ n ≤ η n := by linarith only [(hbad n).2.2.1]
       exact (mul_le_mul_of_nonneg_left hgap (hRpos n).le).trans h1
     have hlow : ∀ n, 0 ≤ (G n).flow.scalar (t n) (y n) * (t n - t₀ n) := fun n =>
       mul_nonneg (hRpos n).le (sub_nonneg.mpr (hbad n).2.1)
@@ -628,7 +628,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     obtain ⟨k, hk⟩ := hVcover x
-    have heq := (hGlres k 0 ⟨by linarith [hc0 k], le_rfl⟩).trans (hG0 k)
+    have heq := (hGlres k 0 ⟨neg_nonpos.mpr (hc0 k).le, le_rfl⟩).trans (hG0 k)
     exact congrArg (fun q : SmoothRiemannianMetric ThreeModel (V k) => q.inner ⟨x, hk⟩ v w) heq
   have hconvG : ∀ k (K' : Set (V k)), IsCompact K' → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ₁ i,
@@ -676,14 +676,14 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
         (le_div_iff₀ hRm).mp (show t₀ (σ m) - t (σ m) ≤
             s / (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) by
           have : t₀ (σ m) ≤ t (σ m) + s / (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) := hs
-          linarith)
-      linarith
+          linarith only [this])
+      linarith only [hs']
     · refine ⟨i, ?_⟩
       have hi' : t (σ m) + s / (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) =
           (K (σ m)).toHistory.time i := hi
       have : s / (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) =
           (K (σ m)).toHistory.time i - t (σ m) := by
-        linarith
+        linarith only [hi']
       change (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) *
         ((K (σ m)).toHistory.time i - t (σ m)) = s
       rw [← this, mul_div_assoc']
@@ -700,7 +700,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
   have hqWs : Cs ≤ qW := hqW ▸ le_max_left _ _
   have hqs' : ∀ m, qs (σ m) ≤ (G (σ m)).flow.scalar (t (σ m)) (y (σ m)) * qW := fun m =>
     ((hq (σ m)).2.2.trans (mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le
-      (by linarith))).trans
+      (zero_le_one.trans hCs))).trans
       (by rw [mul_comm]; exact mul_le_mul_of_nonneg_left hqWs (hRpos (σ m)).le)
   have hW := hL1 (Hs := fun m => (K (σ m)).toHistory) (ts := fun m => τ (σ m))
     (ys := fun m => ŷ (σ m)) (hR := fun m => hRpos (σ m)) (W := W) (h := h)
@@ -722,25 +722,17 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
       obtain ⟨a, hat, ha, fs, hfs, -, -, -, hp⟩ := hn.2.2.2.1
       exact ⟨a, hat, ha, fs, hfs, hp⟩) (E := E')
     (Ct := ((2 * Ctime : ℝ≥0) : ℝ)) (qD := 2) (NNReal.coe_nonneg _)
-    (qst := fun m => 2 * qcan (σ m)) (fun m => by nlinarith [(hbad (σ m)).2.2.2.1])
-    (fun m v hv hvk p hpq =>
-      (K (σ m)).abs_derivWithin_stageMetric_scalar_le_of_derivative_bounds_of_lt
+    (qst := fun m => 2 * qcan (σ m)) (fun m => by nlinarith only [(hbad (σ m)).2.2.2.1])
+    (fun m v hv hvk p hpq => by
+      have hinputs := (H (σ m)).derivativeBound_inputs_extendAt
+        (hH (σ m)).2.1 (G (σ m)) (hG (σ m)).2 (hbad (σ m)).1 (hts (σ m))
+        (by linarith only [(hq (σ m)).1,
+          (Nat.cast_nonneg (σ m) : (0 : ℝ) ≤ σ m)]) (hslabs (σ m)).2.1
+        ((G (σ m)).derivativeBoundBefore_mono (hbad (σ m)).2.2.1.le
+          (hsliver (σ m)).2.2.1)
+      exact (K (σ m)).abs_derivWithin_stageMetric_scalar_le_of_derivative_bounds_of_lt
         (t := τ (σ m)) (t₀ := (τ (σ m) : ℝ)) le_rfl
-        ((H (σ m)).derivativeBound_inputs_extendAt (hH (σ m)).2.1 (G (σ m)) (hG (σ m)).2
-          (hbad (σ m)).1 (hts (σ m)) (by linarith [(hq (σ m)).1,
-            (Nat.cast_nonneg (σ m) : (0 : ℝ) ≤ σ m)]) (hslabs (σ m)).2.1
-          ((G (σ m)).derivativeBoundBefore_mono (hbad (σ m)).2.2.1.le
-            (hsliver (σ m)).2.2.1)).1
-        ((H (σ m)).derivativeBound_inputs_extendAt (hH (σ m)).2.1 (G (σ m)) (hG (σ m)).2
-          (hbad (σ m)).1 (hts (σ m)) (by linarith [(hq (σ m)).1,
-            (Nat.cast_nonneg (σ m) : (0 : ℝ) ≤ σ m)]) (hslabs (σ m)).2.1
-          ((G (σ m)).derivativeBoundBefore_mono (hbad (σ m)).2.2.1.le
-            (hsliver (σ m)).2.2.1)).2.1
-        ((H (σ m)).derivativeBound_inputs_extendAt (hH (σ m)).2.1 (G (σ m)) (hG (σ m)).2
-          (hbad (σ m)).1 (hts (σ m)) (by linarith [(hq (σ m)).1,
-            (Nat.cast_nonneg (σ m) : (0 : ℝ) ≤ σ m)]) (hslabs (σ m)).2.1
-          ((G (σ m)).derivativeBoundBefore_mono (hbad (σ m)).2.2.1.le
-            (hsliver (σ m)).2.2.1)).2.2 v hv hvk p hpq)
+        hinputs.1 hinputs.2.1 hinputs.2.2 v hv hvk p hpq)
     (fun m s hs hsE => (hEs m s hs hsE).2)
   have hX4d := eventually_scalar_le_at_normalized_distance_of_anchor hε hεcone hκ hphi hH hG
     hrec hq hpar hscale hpinch hslabs hbefore hsliver hbad
@@ -766,7 +758,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
       rw [hj.1] at hx'
       exact hb (show riemannianEDistOf _ _ _ ≤ _ from le_of_lt hx'))
     hT hτs0 hcτ hcmono hcT hGl0 hGlsol hψ₁ hconvG hsol hRσ hphi
-    (fun k => (hpinchW k).mono fun _ hn s hs x => hn s ⟨by linarith [hs.1, hcτ k], hs.2⟩ x)
+    (fun k => (hpinchW k).mono fun _ hn s hs x => hn s ⟨(neg_le_neg (hcτ k).le).trans hs.1, hs.2⟩ x)
     hlip hgapσ hE' hεX hC1 (by positivity : (0 : ℝ) < κ / 250) hW hderiv
     (fun hcomplete =>
       parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClosed

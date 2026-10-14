@@ -243,7 +243,9 @@ theorem capWindow_trace_localDt_P6HN :
   obtain ⟨c₀, hc₀, hQlow⟩ := exists_standard_scalar_lower_bound
   set Θ₃ := 2 * τQ / (c₀ + 2 * τQ) with hΘ₃def
   have hΘ₃ : 0 < Θ₃ := by positivity
-  have hΘ₃1 : Θ₃ < 1 := by rw [hΘ₃def, div_lt_one (by positivity)]; linarith
+  have hΘ₃1 : Θ₃ < 1 := by
+    rw [hΘ₃def, div_lt_one (by positivity)]
+    linarith only [hc₀]
   obtain ⟨cB, CB, hcB, hCB, hyoung⟩ := capWindow_trace_localDt_theta_P6HN.{u} Θ₃ hΘ₃ hΘ₃1
   set Ctime₀ : ℝ≥0 := ⟨max CA CB, le_max_of_le_left hCA.le⟩ with hC₀def
   have hC₀ : (Ctime₀ : ℝ) = max CA CB := rfl
@@ -260,7 +262,7 @@ theorem capWindow_trace_localDt_P6HN :
   refine ⟨min Cb1 Cb2, lt_min hCb1 hCb2, fun Dcap hDcap => ?_⟩
   obtain ⟨DW, NW, eW, hDW, heW, hwit⟩ := hL6 Θ (Dcap + 1) hΘ1
   obtain ⟨R1, hR1, m1, -, ζ1, δ1, hζ1, -, hδ1', hbr⟩ :=
-    hbridge DW eW eta (by linarith) heW heta NW
+    hbridge DW eW eta (by linarith only [hDW, hDcap]) heW heta NW
   obtain ⟨R2, hR2, m2, -, ζ2, δ2, hζ2, -, hδ2, hyc⟩ := hy2 Dcap hDcap
   refine ⟨max R1 R2, max m1 m2, hR2.trans_le (le_max_right _ _),
     min ζ1 ζ2, min δ1 δ2, lt_min hζ1 hζ2, lt_min hδ1' hδ2, ?_⟩
@@ -270,7 +272,7 @@ theorem capWindow_trace_localDt_P6HN :
   have hq : 0 < q := ((records j hj).static b).neck.scale_pos
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
   have hθΘ : θcap ≤ Θ := le_max_left _ _
-  have hxD' : ‖x.val‖ < DW + 1 := by linarith
+  have hxD' : ‖x.val‖ < DW + 1 := by linarith only [hxD, hDW]
   have hbirth1 : qcan ≤ Cb1 * q :=
     hbirth.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
   have hbirth2 : qcan ≤ Cb2 * q :=
@@ -284,7 +286,7 @@ theorem capWindow_trace_localDt_P6HN :
   have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
   set T := q * (t - H.time j.succ) with hTdef
   have hjt : H.time j.succ < t := hba.trans_lt hkt
-  have hT0 : 0 ≤ T := mul_nonneg hq.le (by linarith)
+  have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr hjt.le)
   have hTθ : T ≤ θcap := by
     have h1 := mul_le_mul_of_nonneg_left hage hq.le
     rwa [mul_comm θcap, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
@@ -293,7 +295,7 @@ theorem capWindow_trace_localDt_P6HN :
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
   have hST := H.capWindow_flow_metric_eq Gk hl hΞ hq hG hL hS2 hS5 T hTmem
-    (by rw [htT]; linarith)
+    (by rw [htT]; linarith only [hkt])
   rw [htT] at hST
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hCAt : CA ≤ (Ctime₀ : ℝ) := by rw [hC₀]; exact le_max_left _ _
@@ -310,7 +312,7 @@ theorem capWindow_trace_localDt_P6HN :
   · have hTΘ₃ : Θ₃ ≤ T := by
       have h1 := mul_le_mul_of_nonneg_left (not_le.mp hyng).le hq.le
       rwa [mul_comm Θ₃, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
-    have hT1 : T < 1 := by linarith only [hTθ, hθcap]
+    have hT1 : T < 1 := hTθ.trans_lt hθcap
     have hlow := (hlower Q (standardCapWindow DW) (S.base.metric T) T
       ⟨hT0, hTθ.trans hθΘ⟩ z (fun i hi => ((hclose T hTmem).2 i hi z).le)).2
     rw [metricScalarAt_restrictOpen] at hlow
@@ -318,7 +320,7 @@ theorem capWindow_trace_localDt_P6HN :
       (hQlow Q z.val T ⟨hT0, hT1⟩) hlow hTΘ₃
     have hw : ∀ o, OrientedWitness S o (1 / 4) standardModelKappa z T := fun o =>
       hwit Q T hT0 (hTθ.trans hθΘ) S hS3 (fun τ hτ' => (hclose τ hτ').1) o z
-        (by rw [hzx]; linarith) hτ
+        (by rw [hzx]; linarith only [hxD]) hτ
     have h := hA Gk S hS3 hΦ hq hkt hts le_rfl hST hw le_rfl Ctime₀ Ctime₀ hCAt hCAt
     subst hyz
     exact h

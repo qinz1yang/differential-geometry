@@ -102,7 +102,19 @@ theorem LocalChartPacketsC14Z.zero_sublevel_carrier_FAMZ
       IsClosed (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) ∧
       Ψ '' frontier {x | (P.zero.zero c hc).radial x ≤ a} =
         frontier (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) := by
-  have hA := P.isClosed_zero_sublevel_FAMZ hc a
+  let A : Set X := {x | (P.zero.zero c hc).radial x ≤ a}
+  have hA : IsClosed A := P.isClosed_zero_sublevel_FAMZ hc a
+  have hcarrier (Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) X
+      (P.N (P.zero.zero c hc).model) ∞) (hΨs : A ⊆ Ψ.source)
+      {r : (P.N (P.zero.zero c hc).model) → ℝ} {t : ℝ}
+      (hr : Continuous r) (hΨi : Ψ '' A = {y | r y ≤ t}) :
+      A = univ ∨ ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) X
+        (P.N (P.zero.zero c hc).model) ∞,
+        A ⊆ Ψ.source ∧ IsClosed (Ψ '' A) ∧
+          Ψ '' frontier A = frontier (Ψ '' A) := by
+    have hcl : IsClosed (Ψ '' A) := hΨi ▸ isClosed_le hr continuous_const
+    exact Or.inr ⟨Ψ, hΨs, hcl,
+      partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
   rcases P.zero_sublevel_types c hc a ha with ⟨hu, -⟩ |
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
@@ -112,10 +124,6 @@ theorem LocalChartPacketsC14Z.zero_sublevel_carrier_FAMZ
         hΨs, hΨi, -⟩
   · exact Or.inl hu
   all_goals
-    have hcl : IsClosed (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) := by
-      rw [hΨi]
-      exact isClosed_le (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D)
-        continuous_const
-    exact Or.inr ⟨Ψ, hΨs, hcl, partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
+    exact hcarrier Ψ hΨs (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D) hΨi
 
 end DifferentialGeometry.Geometry.Collapse

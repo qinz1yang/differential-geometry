@@ -135,17 +135,17 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
   have hβ₃1 : R.later.excl.β₃ < 1 :=
     R.later.β₃_lt.trans_le (hT.lc18_le.trans (min_le_right _ _))
   have hν : 0 < R.later.excl.β₃ / 3 := by positivity
-  have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith
+  have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith only [hβ₃1]
   have hΔ0 := R.later.Δ_pos_VAL6
   have hΔbig : 10 ^ 6 < R.later.excl.Δ := (le_max_left _ _).trans_lt R.later.Δ_gt
-  have hΔ1200 : 1200 ≤ R.later.excl.Δ := by linarith
-  have hΔ1 : 1 ≤ R.later.excl.Δ := by linarith
+  have hΔ1200 : 1200 ≤ R.later.excl.Δ := by linarith only [hΔbig]
+  have hΔ1 : 1 ≤ R.later.excl.Δ := by linarith only [hΔbig]
   have hβ₂ := R.later.β₂_pos
   have hβ₂a : R.later.excl.β₂ < 1 / 1000000 := by
     have := R.later.β₂_lt_audit_VAL6
     norm_num at this ⊢
     exact this
-  have hβ₂1 : R.later.excl.β₂ < 1 := by linarith
+  have hβ₂1 : R.later.excl.β₂ < 1 := by linarith only [hβ₂a]
   -- the merged thresholds at the register
   have hθm : 0 < min (θP R.stage (R.later.excl.β₃ / 3)) (θT R.stage (R.later.excl.β₃ / 3)) :=
     lt_min (hθP R.stage (R.later.excl.β₃ / 3) hν hν1) (hθT R.stage (R.later.excl.β₃ / 3) hν hν1)
@@ -208,24 +208,24 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
       3) hν hν1)) (min_le_right _ _)
   -- register facts used by the producers
   have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
-  have hμ : R.later.err.bd.μ ≤ 1 / 100 := by linarith [R.later.μ_lt_VAL6]
-  have hτ : R.later.err.bd.τ ≤ 1 / 100 := by linarith [R.later.τ_lt_VAL6]
+  have hμ : R.later.err.bd.μ ≤ 1 / 100 := by linarith only [R.later.μ_lt_VAL6]
+  have hτ : R.later.err.bd.τ ≤ 1 / 100 := by linarith only [R.later.τ_lt_VAL6]
   have h4 : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
     have h := R.later.regScale_L
     unfold closedLongLength at h
     norm_num at h ⊢
-    linarith
+    linarith only [h]
   have hT₀ : 1600 * (1000000 * R.later.excl.Δ) ≤ R.later.split.T₀ := by
     have h := R.later.longLength_le_T₀_VAL6
     unfold closedLongLength at h
     norm_num at h ⊢
-    linarith
+    linarith only [h]
   have hTV := R.later.T₀_le_V_VAL6
   have hVL := R.later.Lmax_gt_VAL6
   have hT₀p := R.later.T₀_pos_VAL6
-  have hT₀L : R.later.split.T₀ ≤ R.later.Lmax := by linarith
+  have hT₀L : R.later.split.T₀ ≤ R.later.Lmax := by linarith only [hTV, hVL, hT₀p]
   have h5 : 4 * (10 + 2 * (2000000 * R.later.excl.Δ) + R.later.excl.Δ / 3) ≤ R.later.Lmax := by
-    linarith
+    linarith only [hT₀, hT₀L, hΔbig]
   have he₀ := R.later.e₀_lt_VAL6
   have hΛzT : 20 * Λz ≤ R.later.split.T₀ := hΛz.trans ((le_max_right _ _).trans R.later.T₀_ge)
   have h31 : 1000 * tcpGraphConst * R.later.excl.Δ * R.later.scale.Λ < R.stage.e 0 := by
@@ -233,8 +233,8 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     have hC : (0 : ℝ) < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
     have hC' : (earlyDataSharedV4 K).C 0 = tcpGraphConst := rfl
     rw [hC', lt_div_iff₀ (by positivity)] at h
-    linarith
-  have hβ3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by rw [R.β_three_VAL6]; linarith
+    linarith only [h]
+  have hβ3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by rw [R.β_three_VAL6]; linarith only
   have hβ3' : R.β 3 < 1 := by rw [R.β_three_VAL6]; exact hβ₃1
   have hβ2 : R.β 2 = R.later.excl.β₂ := R.β_two_VAL6
   have hb₁ : R.later.split.b < min (η₁P R.stage (R.later.excl.β₃ / 3) R.later.excl.Δ) (η₁T R.stage
@@ -323,7 +323,7 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     R.later.ζ_pos (by linarith only [hζS, hθR2]) hζΔ'
     (hεrS.trans_le (div_le_div_of_nonneg_right hθR' hD))
   -- the three native outputs at the planes' slots and radii, at the register's `Ξ_j(Γ_j)`, `c_w`
-  have he8 : R.later.err.co.e₀ ≤ 1 / 8 := by linarith
+  have he8 : R.later.err.co.e₀ ≤ 1 / 8 := by linarith only [he₀]
   have O₀ := (R.stage.stageOutput_RGC 0 P hΛ hΔ1 hμ hτ he8 h4 (A₀.rsel x₀) (A₀.cfs15_inputs x₀).1
     A₀.plane (fun x hx => (A₀.dimension x hx).1)
     (A₀.cloudy (A₀.rsel x₀) (A₀.cfs15_inputs x₀).1)).some
@@ -335,7 +335,7 @@ theorem exists_chainEStrategy_RGC (K : ℕ) (U : ClosedThresholdsV4 (earlyDataSh
     (A₂.cloudy (A₂.rsel x₀) (A₂.cfs15_inputs x₀).1)).some
   have hεr1 : εr ≤ 1 := by
     have := R.later.ε₀_lt.trans_le (min_le_left _ _)
-    linarith
+    linarith only [hεr, this]
   obtain ⟨hos, hone, hrank, hsig, hcw⟩ := R.stage.choice_RGC
   obtain ⟨C, hC⟩ := gaf02_chainE_mk_GAF8 P
     ⟨hΛ, hΔ1, hμ, hτ, h4, h5, he₀, hT₀, R.later.qs_pos.le, R.later.qs_le_hundredth_VAL6,

@@ -173,12 +173,15 @@ theorem plugSphereCollarChart_positive (z : SphereTwo) (s : ℝ)
     qN ((aᵢ (0 : Fin 2)) z, 2 * s) = foldN ((uᵢ (0 : Fin 2))
       ((Bᵢ (0 : Fin 2)).sphere 0
         ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity)))) := by
-  rw [plugSphereCollarChart_apply K0 W K1 hK0 hW hK1 hN T1 hcut1 hcomp1
-    Q T2 hcut2 hcomp2 d hs hI ((aᵢ (0 : Fin 2)) z) (2 * s) (by linarith) hs1]
-  rw [E.plugSphereAttaching_up]
-  exact congrArg (foldN) (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (0 : Fin 2)
-    ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity))
-    hs1).symm
+  refine (plugSphereCollarChart_apply K0 W K1 hK0 hW hK1 hN T1 hcut1 hcomp1
+    Q T2 hcut2 hcomp2 d hs hI ((aᵢ (0 : Fin 2)) z) (2 * s)
+    (lt_of_lt_of_le (neg_lt_zero.mpr zero_lt_one) (mul_nonneg zero_le_two hs0)) hs1).trans ?_
+  exact congrArg (foldN)
+    ((congrArg (fun w : ClosureSphere.{u} => d (w, 2 * s))
+      (E.plugSphereAttaching_up h hlin d hs hI heq hc hn hρ hρ1 havρ (0 : Fin 2) z)).trans
+      (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (0 : Fin 2)
+        ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity))
+        hs1).symm)
 
 include heq hc hn havρ in
 theorem plugSphereCollarChart_negative (z : SphereTwo) (s : ℝ)
@@ -186,11 +189,15 @@ theorem plugSphereCollarChart_negative (z : SphereTwo) (s : ℝ)
     qN ((aᵢ (1 : Fin 2)) z, -(2 * s)) = foldN ((uᵢ (1 : Fin 2))
       ((Bᵢ (1 : Fin 2)).sphere 0
         ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity)))) := by
-  rw [plugSphereCollarChart_apply K0 W K1 hK0 hW hK1 hN T1 hcut1 hcomp1
-    Q T2 hcut2 hcomp2 d hs hI ((aᵢ (1 : Fin 2)) z) (-(2 * s)) (by linarith) (by linarith)]
-  rw [E.plugSphereAttaching_up]
-  exact congrArg (foldN) (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (1 : Fin 2)
-    ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity))
-    hs1).symm
+  refine (plugSphereCollarChart_apply K0 W K1 hK0 hW hK1 hN T1 hcut1 hcomp1
+    Q T2 hcut2 hcomp2 d hs hI ((aᵢ (1 : Fin 2)) z) (-(2 * s))
+    (neg_lt_neg hs1)
+    (lt_of_le_of_lt (neg_nonpos.mpr (mul_nonneg zero_le_two hs0)) zero_lt_one)).trans ?_
+  exact congrArg (foldN)
+    ((congrArg (fun w : ClosureSphere.{u} => d (w, -(2 * s)))
+      (E.plugSphereAttaching_up h hlin d hs hI heq hc hn hρ hρ1 havρ (1 : Fin 2) z)).trans
+      (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (1 : Fin 2)
+        ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfPoint (2 * s) (by positivity))
+        hs1).symm)
 
 end GC.Seifert.ElementaryPresentation

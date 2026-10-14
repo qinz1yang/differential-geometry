@@ -186,8 +186,11 @@ theorem exists_dihedralEndCone (ε : ℝ) (hε : 0 < ε) (p : dihedralEndCarrier
   let modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
   let modelComplete : CompleteSpace dihedralEndCarrier :=
     riemannianMetricComplete_iff_inducedMetricSpace.mp (dihedralEndMetric_complete ε hε)
-  exact exists_cone_at_infinity_package_of_sectional_nonneg (dihedralEndMetric ε hε)
-    (inducedMetricSpace_hmetric _) (dihedralEndMetric_sectional_nonneg ε hε) p
+  exact exists_cone_at_infinity_package_of_sectional_nonneg
+    (M := dihedralEndCarrier) (I := 𝓡 3) (mM := modelMetric)
+    (dihedralEndMetric ε hε)
+    (inducedMetricSpace_hmetric (dihedralEndMetric ε hε))
+    (dihedralEndMetric_sectional_nonneg ε hε) p
 
 open Bundle DifferentialGeometry.Topology.VectorBundle
 
@@ -294,7 +297,8 @@ theorem dihedralEndMetric_one_end (ε : ℝ) (hε : 0 < ε) :
   let _modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
   let modelProper : ProperSpace dihedralEndCarrier :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (dihedralEndMetric_complete ε hε)
-  exact ZeroModel.exactly_one_end_of_connected_unit_cover dihedralEndUnitCover
+  exact ZeroModel.exactly_one_end_of_connected_unit_cover
+    (F := ℝ) (V := EndFiber) (N := dihedralEndCarrier) dihedralEndUnitCover
     dihedralEndUnitCover_continuous
     dihedralEndUnitCover_norm dihedralEndUnitCover_surjective
     (cylinderDiagonalQuotientTautologicalTotalSpaceHomeomorph.symm.trans

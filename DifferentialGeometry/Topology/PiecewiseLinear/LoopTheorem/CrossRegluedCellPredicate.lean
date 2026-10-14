@@ -74,52 +74,67 @@ theorem exists_isCrossRegluedCell_of_boundaryBranch [T2Space M]
 theorem image_subset_of_isCrossRegluedCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {G : SingularTwoCell M} (hG : hD.IsCrossRegluedCell c G) :
     ⇑G '' G.domain ⊆ ⇑D '' D.domain := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -, -, -, -, hGim, -, _, _, _, _, _, -, -, -, -⟩ := hG
-  exact hGim
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _, _, _, _, _, hdata⟩ := hG
+  have hdata10 := hdata.2.2.2.2.2.2.2.2.2.2
+  have hdata20 := hdata10.2.2.2.2.2.2.2.2.2.2
+  have hdata30 := hdata20.2.2.2.2.2.2.2.2.2.2
+  have hdata40 := hdata30.2.2.2.2.2.2.2.2.2.2
+  exact hdata40.2.2.2.2.2.2.2.1
 
 theorem branchCarrier_subset_of_isCrossRegluedCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {G : SingularTwoCell M} (hG : hD.IsCrossRegluedCell c G) :
     hD.singularSet.branchCarrier c ⊆ doublePointSet G G.domain := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -, -, -, -, -, hbranch, _, _, _, _, _, -, -, -, -⟩ := hG
-  exact hbranch
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _, _, _, _, _, hdata⟩ := hG
+  have hdata10 := hdata.2.2.2.2.2.2.2.2.2.2
+  have hdata20 := hdata10.2.2.2.2.2.2.2.2.2.2
+  have hdata30 := hdata20.2.2.2.2.2.2.2.2.2.2
+  have hdata40 := hdata30.2.2.2.2.2.2.2.2.2.2
+  exact hdata40.2.2.2.2.2.2.2.2.1
 
 theorem doublePointSet_eq_of_isCrossRegluedCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {G : SingularTwoCell M} (hG : hD.IsCrossRegluedCell c G) :
     doublePointSet G G.domain = doublePointSet D D.domain := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, -, -, hAC,
-    hcover, hg, hcompat, -, -, -, -, -, hdomains, hinter₁₂, hinter₂₃, hdisjoint₁₃, -, -,
-    hHdomain, hf₁, hf₂, -, hf₂seam, hH₁, hH₂, -, -, -, -, -, -, -, hGdomain, hh, hf₃, -,
-    hf₃seam, hGH, hG₃, -, -, -, -, -, -, -, -, -, -, hbranch, _, _, _, _, _, -, -, -,
-    -⟩ := hG
-  exact hD.doublePointSet_crossReglued_eq hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
-    hdisjoint₁₃ hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃ hbranch
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _, _, _, _, _, hdata⟩ := hG
+  have hdata10 := hdata.2.2.2.2.2.2.2.2.2.2
+  have hdata20 := hdata10.2.2.2.2.2.2.2.2.2.2
+  have hdata30 := hdata20.2.2.2.2.2.2.2.2.2.2
+  have hdata40 := hdata30.2.2.2.2.2.2.2.2.2.2
+  exact hD.doublePointSet_crossReglued_eq hdata.2.2.1 hdata.2.2.2.1 hdata.2.2.2.2.1 hdata.2.2.2.2.2.1 hdata10.2.1 hdata10.2.2.1 hdata10.2.2.2.1
+    hdata10.2.2.2.2.1 hdata10.2.2.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.2.2.2.1
+    hdata20.2.1 hdata20.2.2.1 hdata20.2.2.2.1 hdata30.2.1 hdata30.2.2.1 hdata30.2.2.2.1 hdata30.2.2.2.2.2.1
+    hdata30.2.2.2.2.2.2.1 hdata30.2.2.2.2.2.2.2.1 hdata40.2.2.2.2.2.2.2.2.1
 
 theorem locallyInjective_of_isCrossRegluedCell [T2Space M]
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
     {G : SingularTwoCell M} (hG : hD.IsCrossRegluedCell c G) :
     ∀ x ∈ G.domain, ∃ V ∈ 𝓝[G.domain] x, InjOn (⇑G) V := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, -, -, hAC,
-    hcover, hg, hcompat, -, -, -, -, -, hdomains, hinter₁₂, hinter₂₃, hdisjoint₁₃, hP, hQ,
-    hHdomain, hf₁, hf₂, hf₁seam, hf₂seam, hH₁, hH₂, hA'def, -, hA'seam, -, -, hP', hQ',
-    hGdomain, hh, hf₃, hhseam, hf₃seam, hGH, hG₃, -, -, -, -, -, -, -, -, -, -, -, _, _, _,
-    _, _, -, -, -, -⟩ := hG
-  exact hD.locallyInjective_crossReglued hAC hcover hg hcompat hdomains hinter₁₂ hinter₂₃
-    hdisjoint₁₃ hP hQ hHdomain hf₁ hf₂ hf₁seam hf₂seam hH₁ hH₂ hA'def hA'seam hP' hQ'
-    hGdomain hh hf₃ hhseam hf₃seam hGH hG₃
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _, _, _, _, _, hdata⟩ := hG
+  have hdata10 := hdata.2.2.2.2.2.2.2.2.2.2
+  have hdata20 := hdata10.2.2.2.2.2.2.2.2.2.2
+  have hdata30 := hdata20.2.2.2.2.2.2.2.2.2.2
+  exact hD.locallyInjective_crossReglued hdata.2.2.1 hdata.2.2.2.1 hdata.2.2.2.2.1 hdata.2.2.2.2.2.1 hdata10.2.1 hdata10.2.2.1 hdata10.2.2.2.1
+    hdata10.2.2.2.2.1 hdata10.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.2.1
+    hdata10.2.2.2.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.2.2.2.1 hdata20.1 hdata20.2.1 hdata20.2.2.1 hdata20.2.2.2.1
+    hdata20.2.2.2.2.1 hdata20.2.2.2.2.2.2.1 hdata20.2.2.2.2.2.2.2.2.2.1 hdata30.1
+    hdata30.2.1 hdata30.2.2.1 hdata30.2.2.2.1 hdata30.2.2.2.2.1 hdata30.2.2.2.2.2.1 hdata30.2.2.2.2.2.2.1
+    hdata30.2.2.2.2.2.2.2.1
 
 theorem fiber_le_two_of_isCrossRegluedCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {G : SingularTwoCell M} (hG : hD.IsCrossRegluedCell c G) :
     ∀ y, (G.domain ∩ ⇑G ⁻¹' {y}).encard ≤ 2 := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, -, -, hAC,
-    -, hg, hcompat, -, -, -, -, -, hdomains, hinter₁₂, hinter₂₃, hdisjoint₁₃, -, -, hHdomain,
-    hf₁, hf₂, -, hf₂seam, hH₁, hH₂, -, -, -, -, -, -, -, hGdomain, hh, hf₃, -, hf₃seam, hGH,
-    hG₃, -, -, -, -, -, -, -, -, -, -, -, _, _, _, _, _, -, -, -, -⟩ := hG
-  exact hD.fiber_le_two_crossReglued hAC hg hcompat hdomains hinter₁₂ hinter₂₃ hdisjoint₁₃
-    hHdomain hf₁ hf₂ hf₂seam hH₁ hH₂ hGdomain hh hf₃ hf₃seam hGH hG₃
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _, _, _, _, _, hdata⟩ := hG
+  have hdata10 := hdata.2.2.2.2.2.2.2.2.2.2
+  have hdata20 := hdata10.2.2.2.2.2.2.2.2.2.2
+  have hdata30 := hdata20.2.2.2.2.2.2.2.2.2.2
+  exact hD.fiber_le_two_crossReglued hdata.2.2.1 hdata.2.2.2.2.1 hdata.2.2.2.2.2.1 hdata10.2.1 hdata10.2.2.1 hdata10.2.2.2.1 hdata10.2.2.2.2.1
+    hdata10.2.2.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.2.2.2.1 hdata20.2.1 hdata20.2.2.1
+    hdata20.2.2.2.1 hdata30.2.1 hdata30.2.2.1 hdata30.2.2.2.1 hdata30.2.2.2.2.2.1 hdata30.2.2.2.2.2.2.1
+    hdata30.2.2.2.2.2.2.2.1
 
 theorem crossing_of_isCrossRegluedCell [T2Space M] (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {G : SingularTwoCell M} (hG : hD.IsCrossRegluedCell c G) :
@@ -127,14 +142,18 @@ theorem crossing_of_isCrossRegluedCell [T2Space M] (hD : NormalSingularCellData 
       ∃ e ∈ atlas (EuclideanSpace ℝ (Fin 3)) M, y ∈ e.source ∧
         HasPLNormalDoubleCrossingAt (⇑e ∘ ⇑G) (G.domain ∩ ⇑G ⁻¹' e.source)
           (⇑e '' (e.source ∩ BdM)) (e y) := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, -, -, hAC,
-    hcover, hg, hcompat, -, -, -, -, -, hdomains, hinter₁₂, hinter₂₃, hdisjoint₁₃, hP, hQ,
-    hHdomain, hf₁, hf₂, hf₁seam, hf₂seam, hH₁, hH₂, hA'def, -, -, -, -, hP', hQ', hGdomain,
-    hh, hf₃, hhseam, hf₃seam, hGH, hG₃, -, -, -, -, -, -, -, -, -, -, hbranch, _, _, _, _, _,
-    -, -, -, -⟩ := hG
-  exact hD.crossing_crossReglued_of_notMem_branchCarrier hAC hcover hg hcompat hdomains
-    hinter₁₂ hinter₂₃ hdisjoint₁₃ hP hQ hHdomain hf₁ hf₂ hf₁seam hf₂seam hH₁ hH₂ hA'def hP'
-    hQ' hGdomain hh hf₃ hhseam hf₃seam hGH hG₃ hbranch
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _, _, _, _, _, hdata⟩ := hG
+  have hdata10 := hdata.2.2.2.2.2.2.2.2.2.2
+  have hdata20 := hdata10.2.2.2.2.2.2.2.2.2.2
+  have hdata30 := hdata20.2.2.2.2.2.2.2.2.2.2
+  have hdata40 := hdata30.2.2.2.2.2.2.2.2.2.2
+  exact hD.crossing_crossReglued_of_notMem_branchCarrier hdata.2.2.1 hdata.2.2.2.1 hdata.2.2.2.2.1 hdata.2.2.2.2.2.1 hdata10.2.1
+    hdata10.2.2.1 hdata10.2.2.2.1 hdata10.2.2.2.2.1 hdata10.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.1
+    hdata10.2.2.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.2.2.1 hdata10.2.2.2.2.2.2.2.2.2.1 hdata20.1 hdata20.2.1
+    hdata20.2.2.1 hdata20.2.2.2.1 hdata20.2.2.2.2.1 hdata20.2.2.2.2.2.2.2.2.2.1
+    hdata30.1 hdata30.2.1 hdata30.2.2.1 hdata30.2.2.2.1 hdata30.2.2.2.2.1 hdata30.2.2.2.2.2.1
+    hdata30.2.2.2.2.2.2.1 hdata30.2.2.2.2.2.2.2.1 hdata40.2.2.2.2.2.2.2.2.1
 
 theorem crossing_outside_of_isCrossRegluedCell [T2Space M]
     (hD : NormalSingularCellData D BdM B) {c : hD.singularSet.Branch}
@@ -153,19 +172,26 @@ theorem exists_boundaryArcs_of_isCrossRegluedCell (hD : NormalSingularCellData D
       ∃ (x y : M) (σ : Path x y) (ω : Path y x) (e : loopCircle ≃ₜ frontier G.domain),
         Set.range σ = ⇑G '' R ∧ Set.range ω = ⇑G '' T ∧
           ∀ θ, ⇑G (e θ) = pathToCircle (σ.trans ω) θ := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, R, T, _, _, _, _, _, _, _, _, _, _, _, _, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, hR, hT, hfrontG, -, -, -, -, -, -, x, y, σ, ω, e, hσrange, hωrange,
-    hparam, -⟩ := hG
-  exact ⟨R, T, hR, hT, hfrontG, x, y, σ, ω, e, hσrange, hωrange, hparam⟩
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, R, T,
+    _, _, _, _, _, _, _, _, _, _, _, _, hdata⟩ := hG
+  have hdata10 := hdata.2.2.2.2.2.2.2.2.2.2
+  have hdata20 := hdata10.2.2.2.2.2.2.2.2.2.2
+  have hdata30 := hdata20.2.2.2.2.2.2.2.2.2.2
+  have hdata40 := hdata30.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨x, y, σ, ω, e, hboundary⟩ := hdata40.2.2.2.2.2.2.2.2.2
+  exact ⟨R, T, hdata40.1, hdata40.2.1, hdata40.2.2.1, x, y, σ, ω, e, hboundary.1, hboundary.2.1, hboundary.2.2.1⟩
 
 theorem image_frontier_eq_of_isCrossRegluedCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {G : SingularTwoCell M} (hG : hD.IsCrossRegluedCell c G) :
     ⇑G '' frontier G.domain = ⇑D '' frontier D.domain := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, _, _, _, _, _, -, -, -, -, -, hfront, -⟩ := hG
-  exact hfront
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _,
+    _, _, _, _, _, _, _, _, _, _, _, _, hdata⟩ := hG
+  have hdata10 := hdata.2.2.2.2.2.2.2.2.2.2
+  have hdata20 := hdata10.2.2.2.2.2.2.2.2.2.2
+  have hdata30 := hdata20.2.2.2.2.2.2.2.2.2.2
+  have hdata40 := hdata30.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨_, _, _, _, _, hboundary⟩ := hdata40.2.2.2.2.2.2.2.2.2
+  exact hboundary.2.2.2.2.2.1
 
 theorem range_boundary_subset_of_isCrossRegluedCell (hD : NormalSingularCellData D BdM B)
     {c : hD.singularSet.Branch} {G : SingularTwoCell M} (hG : hD.IsCrossRegluedCell c G) :
@@ -207,13 +233,17 @@ theorem exists_injective_boundaryArcs_of_isCrossRegluedCell
       Set.range (fun t => ((κ t : frontier G.domain) : EuclideanSpace ℝ (Fin 2))) = T ∧
       (∀ θ, e θ = pathToCircle (ρ.trans κ) θ) ∧
       ⇑G '' R ∪ ⇑G '' T = ⇑D '' frontier D.domain := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, R, T, _, _, _, _, _, _, _, _, _, _, _, _, -, -, -, -,
-    -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -,
-    -, -, -, -, -, -, hR, hT, hfrontG, -, -, -, -, -, -, _, _, _, _, e, -, -, -, -, -, hfront,
-    a', b', ρ, κ, hρinj, hκinj, hρrange, hκrange, heparam⟩ := hG
-  refine ⟨R, T, a', b', ρ, κ, e, hR, hT, hfrontG, hρinj, hκinj, hρrange, hκrange, heparam, ?_⟩
-  rw [← image_union, ← hfrontG]
-  exact hfront
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, R, T,
+    _, _, _, _, _, _, _, _, _, _, _, _, hdata⟩ := hG
+  have hdata10 := hdata.2.2.2.2.2.2.2.2.2.2
+  have hdata20 := hdata10.2.2.2.2.2.2.2.2.2.2
+  have hdata30 := hdata20.2.2.2.2.2.2.2.2.2.2
+  have hdata40 := hdata30.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨_, _, _, _, e, hboundary⟩ := hdata40.2.2.2.2.2.2.2.2.2
+  obtain ⟨a', b', ρ, κ, hpaths⟩ := hboundary.2.2.2.2.2.2
+  refine ⟨R, T, a', b', ρ, κ, e, hdata40.1, hdata40.2.1, hdata40.2.2.1, hpaths.1, hpaths.2.1, hpaths.2.2.1, hpaths.2.2.2.1, hpaths.2.2.2.2, ?_⟩
+  rw [← image_union, ← hdata40.2.2.1]
+  exact hboundary.2.2.2.2.2.1
 
 theorem exists_descendingSurgery_of_crossSeamTube_reversing_of_isCrossRegluedCell [T2Space M]
     {U : Set M} {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}

@@ -911,8 +911,7 @@ private theorem chartFiberNorm_le_hsNorm_on_superlevel
     have hgoal : c / 2 < (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
       rw [hpull]
-      have hx_ge : c ≤ (chartAtlasPOU I M α : M → ℝ) x := hx_K
-      linarith [hc_pos, hx_ge]
+      exact (half_lt_self hc_pos).trans_le hx_K
     exact hgoal
   have hρ_on_O : ∀ y ∈ O,
       c / 2 ≤ (chartAtlasPOU I M α : M → ℝ)
@@ -920,7 +919,7 @@ private theorem chartFiberNorm_le_hsNorm_on_superlevel
     intro y hy
     rw [hO_def] at hy
     exact le_of_lt hy.2
-  have hc2_pos : 0 < c / 2 := by linarith
+  have hc2_pos : 0 < c / 2 := half_pos hc_pos
   have h_comp : ∀ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E)),
       ∃ Dij : ℝ, 0 ≤ Dij ∧ ∀ (T' : SmoothCcTensor g r s), ∀ y ∈ Kc,
@@ -986,7 +985,8 @@ private theorem chartFiberNorm_le_hsNorm_on_superlevel
       _ = (Real.sqrt (C₁ * npairs) * Dmax) ^ 2 * hsn ^ 2 := by
           have hsq : Real.sqrt (C₁ * npairs) ^ 2 = C₁ * npairs :=
             Real.sq_sqrt (by positivity)
-          nlinarith [hsq]
+          simp only [mul_pow, hsq]
+          ring
   have hsec_nn : 0 ≤ ‖T.toSection x‖ := norm_nonneg _
   have hconst_nn : 0 ≤ Real.sqrt (C₁ * npairs) * Dmax := by positivity
   have h_rhs_sq : (Real.sqrt (C₁ * npairs) * Dmax) ^ 2 * hsn ^ 2 =
@@ -1039,7 +1039,7 @@ theorem tensorPouSobolevHilbert_embedding_Ck_gNorm
   have hSsup_nn : 0 ≤ S.sup' hS_ne Dfun := by
     obtain ⟨β, hβ⟩ := hS_ne
     exact le_trans (hDfun_nn β) (Finset.le_sup' Dfun hβ)
-  have hC_pos : 0 < C := by rw [hC_def]; linarith
+  have hC_pos : 0 < C := add_pos_of_nonneg_of_pos hSsup_nn one_pos
   refine ⟨C, hC_pos, fun T x => ?_⟩
   have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
   rw [← hS_def] at hsum
@@ -1056,7 +1056,7 @@ theorem tensorPouSobolevHilbert_embedding_Ck_gNorm
   refine h_bound.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
   rw [hC_def]
   have hDα_le : Dfun α ≤ S.sup' hS_ne Dfun := Finset.le_sup' Dfun hα_S
-  linarith
+  exact hDα_le.trans (le_add_of_nonneg_right zero_le_one)
 
 end DifferentialGeometry.Analysis.Sobolev
 

@@ -524,56 +524,7 @@ private theorem fibreExcisionBoundary_exhausted (O : ManifoldOrientation (𝓡 3
 
 end Excision
 
-theorem exists_regularFibreExcision
-    (C : ConnectedClosedOrientedManifold.{u} 3)
-    (F : CircleFibration (NoCuts.carrier C) ⊤) :
-    ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
-        PlaneLift.{u} F.base.Carrier ∞,
-    ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
-        (PlaneLift.{u} × Circle) C.Carrier ∞,
-      {z | ‖z.down‖ ≤ 3} ⊆ β.source ∧
-      φ.source = β.source ×ˢ Set.univ ∧
-      (∀ z t, z ∈ β.source → F.projection ⟨φ (z, t), trivial⟩ = β z) ∧
-      ∃ K : CompactCarrier.{u}, ∃ ι : K.Carrier → C.Carrier,
-      ∃ E : BoundaryTori K 1,
-        K.kind = .withBoundary ∧
-        IsSmoothEmbedding K.model (𝓡 3) ∞ ι ∧
-        Set.range ι = (φ '' {p | ‖p.1.down‖ < 1})ᶜ ∧
-        K.model.boundary K.Carrier = E.image ∧
-        (∀ x, Function.Bijective (mfderiv K.model (𝓡 3) ι x)) ∧
-        (∀ x, ∃ D : TangentSpace K.model x ≃L[ℝ] TangentSpace (𝓡 3) (ι x),
-          D.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
-          Orientation.map (Fin 3) D.toLinearEquiv (K.orientation.orientation x) =
-            C.orientation.orientation (ι x)) ∧
-        ∀ (t : Torus) (s : EuclideanHalfSpace 1), s.val 0 < 1 →
-          ι (E.collar 0 (t, s)) =
-            φ (ULift.up ((1 + s.val 0 / 2) • (t.1 : ℂ)), t.2) := by
-  obtain ⟨β, φ, hβ, hsource, htarget, hbase, hprojection⟩ := F.exists_regularFibreTube
-  let : SecondCountableTopology C.Carrier := (NoCuts.carrier C).secondCountable
-  have hφ : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source := by
-    intro p hp
-    rw [hsource]
-    exact ⟨hβ hp, mem_univ p.2⟩
-  let K := fibreExcisionCarrier φ hφ C.orientation
-  let ι : K.Carrier → C.Carrier := Subtype.val
-  let E := fibreExcisionBoundary φ hφ C.orientation
-  refine ⟨β, φ, hβ, hsource, ?_, K, ι, E, rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro z t hz
-    obtain ⟨hu, he⟩ := hprojection z t hz
-    exact he
-  · exact (fibreExcisionAtlas φ hφ).isSmoothEmbedding_subtype_val
-  · exact Subtype.range_coe
-  · exact fibreExcisionBoundary_exhausted φ hφ C.orientation
-  · exact (fibreExcisionAtlas φ hφ).mfderiv_subtypeVal_bijective
-  · intro x
-    refine ⟨(fibreExcisionAtlas φ hφ).inclusionDifferentialEquiv x, rfl, ?_⟩
-    exact (fibreExcisionAtlas φ hφ).orientation_map_inclusion C.orientation x
-  · intro t s hs
-    change (fibreExcisionCollarMap φ hφ (t, s)).val = _
-    rw [fibreExcisionCollarMap_val φ hφ hs]
-    rfl
-
-theorem exists_fibreExcision_of_tube
+private theorem fibreExcision_of_tube_package
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M] [CompactSpace M] [SecondCountableTopology M]
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
@@ -608,5 +559,63 @@ theorem exists_fibreExcision_of_tube
     change (fibreExcisionCollarMap φ hφ (t, s)).val = _
     rw [fibreExcisionCollarMap_val φ hφ hs]
     rfl
+
+theorem exists_regularFibreExcision
+    (C : ConnectedClosedOrientedManifold.{u} 3)
+    (F : CircleFibration (NoCuts.carrier C) ⊤) :
+    ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
+        PlaneLift.{u} F.base.Carrier ∞,
+    ∃ φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
+        (PlaneLift.{u} × Circle) C.Carrier ∞,
+      {z | ‖z.down‖ ≤ 3} ⊆ β.source ∧
+      φ.source = β.source ×ˢ Set.univ ∧
+      (∀ z t, z ∈ β.source → F.projection ⟨φ (z, t), trivial⟩ = β z) ∧
+      ∃ K : CompactCarrier.{u}, ∃ ι : K.Carrier → C.Carrier,
+      ∃ E : BoundaryTori K 1,
+        K.kind = .withBoundary ∧
+        IsSmoothEmbedding K.model (𝓡 3) ∞ ι ∧
+        Set.range ι = (φ '' {p | ‖p.1.down‖ < 1})ᶜ ∧
+        K.model.boundary K.Carrier = E.image ∧
+        (∀ x, Function.Bijective (mfderiv K.model (𝓡 3) ι x)) ∧
+        (∀ x, ∃ D : TangentSpace K.model x ≃L[ℝ] TangentSpace (𝓡 3) (ι x),
+          D.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
+          Orientation.map (Fin 3) D.toLinearEquiv (K.orientation.orientation x) =
+            C.orientation.orientation (ι x)) ∧
+        ∀ (t : Torus) (s : EuclideanHalfSpace 1), s.val 0 < 1 →
+          ι (E.collar 0 (t, s)) =
+            φ (ULift.up ((1 + s.val 0 / 2) • (t.1 : ℂ)), t.2) := by
+  obtain ⟨β, φ, hβ, hsource, htarget, hbase, hprojection⟩ := F.exists_regularFibreTube
+  let : SecondCountableTopology C.Carrier := (NoCuts.carrier C).secondCountable
+  have hφ : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source := by
+    intro p hp
+    rw [hsource]
+    exact ⟨hβ hp, mem_univ p.2⟩
+  obtain ⟨K, ι, E, hK⟩ := fibreExcision_of_tube_package φ hφ C.orientation
+  refine ⟨β, φ, hβ, hsource, ?_, K, ι, E, hK⟩
+  intro z t hz
+  obtain ⟨hu, he⟩ := hprojection z t hz
+  exact he
+
+theorem exists_fibreExcision_of_tube
+    {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [IsManifold (𝓡 3) ∞ M] [T2Space M] [CompactSpace M] [SecondCountableTopology M]
+    (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
+      (PlaneLift.{u} × Circle) M ∞)
+    (hφ : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source)
+    (O : ManifoldOrientation (𝓡 3) M 3) :
+    ∃ K : CompactCarrier.{u}, ∃ ι : K.Carrier → M, ∃ E : BoundaryTori K 1,
+      K.kind = .withBoundary ∧
+      IsSmoothEmbedding K.model (𝓡 3) ∞ ι ∧
+      Set.range ι = (φ '' {p | ‖p.1.down‖ < 1})ᶜ ∧
+      K.model.boundary K.Carrier = E.image ∧
+      (∀ x, Function.Bijective (mfderiv K.model (𝓡 3) ι x)) ∧
+      (∀ x, ∃ D : TangentSpace K.model x ≃L[ℝ] TangentSpace (𝓡 3) (ι x),
+        D.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
+        Orientation.map (Fin 3) D.toLinearEquiv (K.orientation.orientation x) =
+          O.orientation (ι x)) ∧
+      ∀ (t : Torus) (s : EuclideanHalfSpace 1), s.val 0 < 1 →
+        ι (E.collar 0 (t, s)) =
+          φ (ULift.up ((1 + s.val 0 / 2) • (t.1 : ℂ)), t.2) := by
+  exact fibreExcision_of_tube_package φ hφ O
 
 end GC.GraphManifold.CircleFibration

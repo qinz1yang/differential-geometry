@@ -557,23 +557,24 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
   have htime : ∀ᶠ t in 𝓝[<] s, t ∈ Ioo a s := Ioo_mem_nhdsLT G.lt
   obtain ⟨t, ht, hqt⟩ := (htime.and hhigh).exists
   obtain ⟨W₀, _⟩ := hcanonical t ht hqt
-  have hδ : 0 < δ := by linarith [W₀.eps_pos]
+  have hδ : 0 < δ := by linarith only [W₀.eps_pos]
   have hC2 : 1 ≤ C2 := W₀.one_le_comparison_constant
   let eps := δ / 4
-  have hepsδ : eps < δ := by dsimp [eps]; linarith
+  have hepsδ : eps < δ := by dsimp [eps]; linarith only [hδ]
   have hfit : δ⁻¹ + 1 ≤ eps⁻¹ := by
     have hδ1 : δ < 1 := hδsmall.trans (by norm_num)
     have hdiv : δ⁻¹ + 1 ≤ (δ / 4)⁻¹ := by
       rw [inv_div]
       apply (le_div_iff₀ hδ).mpr
-      field_simp
-      linarith
+      rw [add_mul, inv_mul_cancel₀ hδ.ne', one_mul]
+      linarith only [hδ1]
     exact hdiv
   have hx : 0 < metricScalarAt L.metric x := by rw [hscale]; positivity
   have hscalar : C2 * metricScalarAt L.metric y < metricScalarAt L.metric x := by
     rw [hscale]
     have hm := mul_le_mul_of_nonneg_left hyA (zero_le_one.trans hC2)
-    nlinarith
+    have hCA : 0 < C2 * A := mul_pos (zero_lt_one.trans_le hC2) hA
+    nlinarith only [hm, hCA]
   have hbranch := L.eventually_canonical_neck_or_cap x y hy (eps := eps)
     (C1 := C1) (C2 := C2) hscalar
   obtain ⟨τ, _, _, hτ, W, hW, hcases⟩ :=
@@ -593,8 +594,7 @@ theorem TerminalLimitMetric.exists_spherical_barrier_at_level_of_canonical
       (L.eventually_cap_spherical_barrier hτ x hx hδ hδsmall hepsδ hfit W hW cap depth hcap).exists
     have hlow : metricScalarAt L.metric x / (2 * C2) = 2 * A := by
       rw [hscale]
-      field_simp
-      ring
+      field_simp [ne_of_gt (zero_lt_one.trans_le hC2)] <;> ring
     have hhigh' : 2 * C2 * metricScalarAt L.metric x = 8 * C2 ^ 2 * A := by
       rw [hscale]
       ring
@@ -642,7 +642,7 @@ theorem exists_uniform_spherical_barrier_at_level
                 c.toFun q = nk.map (q.1, 1 / 2 + (q.2 : ℝ)) ∧
                   (c.toFun q ∈ K.carrier ↔ (q.2 : ℝ) ≤ 0))) := by
   have heps : 0 < δ / 4 := by positivity
-  have hepsSmall : δ / 4 < 1 / 11 := by linarith
+  have hepsSmall : δ / 4 < 1 / 11 := by linarith only [hδsmall]
   obtain ⟨C2, hC2, hmain⟩ :=
     exists_uniform_canonical_constants_with_cap_neck_charts.{u} heps hepsSmall
   refine ⟨C2, hC2, ?_⟩
@@ -707,7 +707,7 @@ theorem TerminalLimitMetric.nonempty_spatialNeck_of_canonical_along_minimizer
     (hleft : 2 * C2 * metricScalarAt L.metric (γ l) < metricScalarAt L.metric (γ t))
     (hright : 2 * C2 * metricScalarAt L.metric (γ t) ≤ metricScalarAt L.metric (γ r)) :
     Nonempty (SpatialNeck L.metric α (γ t)) := by
-  have hδsmall : δ < 1 / 20000 := by linarith
+  have hδsmall : δ < 1 / 20000 := by linarith only [hα, hreserve]
   have hxpos : 0 < metricScalarAt L.metric (γ t) := hq.trans hx
   have hy : (γ l).val ∈ connectedComponent (γ t).val := by
     have hfinite : riemannianEDistOf L.metric (γ t) (γ l) ≠ ⊤ := by
@@ -722,12 +722,12 @@ theorem TerminalLimitMetric.nonempty_spatialNeck_of_canonical_along_minimizer
     exact continuous_subtype_val.mapsTo_connectedComponent (γ t) hmem
   have hscalar : C2 * metricScalarAt L.metric (γ l) < metricScalarAt L.metric (γ t) := by
     by_cases hnonneg : 0 ≤ metricScalarAt L.metric (γ l)
-    · nlinarith
+    · nlinarith only [hleft, mul_nonneg hC2.le hnonneg]
     · exact (mul_neg_of_pos_of_neg hC2 (lt_of_not_ge hnonneg)).trans hxpos
   rcases L.spatial_neck_or_cap_of_canonical_neighborhoods hδ hδsmall hepsδ hfit hq
       (γ t) (γ l) hcanonical hx hy hscalar with hneck | hcap
   · obtain ⟨N⟩ := hneck
-    exact ⟨N.mono (by linarith) hα⟩
+    exact ⟨N.mono (by linarith only [hδ, hreserve]) hα⟩
   · obtain ⟨v, nk, K, hK, hxK, hball, hupper, hscalarK, hscalarN, hfront, hemb, hcollar⟩ := hcap
     apply nk.exists_at_minimizing_point_of_frontier_eq_slice hα hreserve hfront hlt htr hmin
     · intro hlK
@@ -735,7 +735,7 @@ theorem TerminalLimitMetric.nonempty_spatialNeck_of_canonical_along_minimizer
       have hcontra : metricScalarAt L.metric (γ l) <
           metricScalarAt L.metric (γ t) / (2 * C2) := by
         apply (lt_div_iff₀ (by positivity : 0 < 2 * C2)).mpr
-        nlinarith
+        nlinarith only [hleft]
       exact (not_lt_of_ge hcontra.le) hh
     · intro hrK
       exact (not_lt_of_ge hright) (hscalarK (γ r) (interior_subset hrK)).2

@@ -291,7 +291,7 @@ theorem edge_marker_scale_BPE (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 100000
   have hrj := S.rho_pos j.1
   have hc : 0 < S.edgeCutoffW_BAUGP2 j q.val := pos_of_mul_pos_right hpos hrj.le
   obtain ⟨h1, h2, -⟩ := S.edge_scale_comparable_BAUGP2 hΛ hΔ1 hΛΔ hV hβ1 hb j q.val hc
-  constructor <;> linarith
+  simpa only [div_mul_eq_mul_div] using And.intro h1 h2
 
 /-- The edge markers are `1`-Lipschitz on `H^∂`. -/
 theorem lipschitzWith_edgeMarker_BPE (j : S.EdgeIdx_BAUGD) :
@@ -314,7 +314,7 @@ theorem edge_scale_ratio_BPE (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000
         ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p.val)) ≤
       L' * max (σ * S.rho q.val) (σ * S.rho p.val)) :
     3 / 5 * S.rho p.val ≤ S.rho q.val ∧ S.rho q.val ≤ 5 / 3 * S.rho p.val := by
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   obtain ⟨i, hi⟩ := S.edge_full_marker_BPE hΔ hp
   obtain ⟨j, hj⟩ := S.edge_full_marker_BPE hΔ hq
   exact scale_ratio_of_any_preimages_KA3

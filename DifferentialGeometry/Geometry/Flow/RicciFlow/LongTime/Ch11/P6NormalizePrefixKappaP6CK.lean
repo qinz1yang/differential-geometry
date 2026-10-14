@@ -410,14 +410,16 @@ theorem canonicalLateCore_of_jointW_P6CK :
       have hB1 : B / R n ≤ max B 1 / R n :=
         div_le_div_of_nonneg_right (le_max_left _ _) (hRpos n).le
       have hLB : max B 1 / R n ≤ L n / R n := div_le_div_of_nonneg_right hLn (hRpos n).le
-      have h2 : (aSeed n : ℝ) ≤ (σ n : ℝ) - B / R n := hn.trans (by linarith)
+      have h2 : (aSeed n : ℝ) ≤ (σ n : ℝ) - B / R n :=
+        hn.trans (sub_le_sub_left hB1 (σ n : ℝ))
       refine max_le ((h1 n).trans h2) ?_
       rw [div_le_iff₀ (hc n)]
       refine max_le ?_ ?_
       · calc T₀ n ≤ c n * (aSeed n : ℝ) := hT₀l n
           _ ≤ c n * ((σ n : ℝ) - B / R n) := mul_le_mul_of_nonneg_left h2 (hc n).le
           _ = ((σ n : ℝ) - B / R n) * c n := mul_comm _ _
-      · have h3 : (σ n : ℝ) - L n / R n ≤ (σ n : ℝ) - B / R n := by linarith
+      · have h3 : (σ n : ℝ) - L n / R n ≤ (σ n : ℝ) - B / R n :=
+          sub_le_sub_left (hB1.trans hLB) (σ n : ℝ)
         exact (mul_le_mul_of_nonneg_left h3 (hc n).le).trans_eq (mul_comm _ _)
     -- κ-only C2：迟窗 pinching（`aP = 1`）⇐ G3 `hpin_rescale_P6X3`（年龄 `0 + v`）+ `1 ≤ aSeed ≤ σ − T/R`
     have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
@@ -427,12 +429,11 @@ theorem canonicalLateCore_of_jointW_P6CK :
       intro T hT
       filter_upwards [hwin T hT] with n hn
       intro v _ hv x
-      exact ⟨0 + (v : ℝ), by linarith [h1 n],
+      exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv),
         (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
     have hR1 : ∀ n, 1 ≤ R n := fun n => by
-      have := hRr n
-      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-      linarith
+      have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+      linarith only [hRr n, hn]
     have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
       simp only [one_pow, mul_one]
       exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -440,8 +441,9 @@ theorem canonicalLateCore_of_jointW_P6CK :
       intro T hT
       filter_upwards [hwin T hT] with n hn
       have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-      calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-        _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+      calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+        _ ≤ R n * ((σ n : ℝ) - T / R n) :=
+          mul_le_mul_of_nonneg_left ha1 (zero_le_one.trans (hR1 n))
     have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
       (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl
       (fun n => (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n)) hscalU
@@ -515,7 +517,7 @@ theorem canonicalLateCore_of_jointW_P6CK :
     have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
     have hk2 := hRr (ψ (k + 1))
     push_cast at hk1
-    linarith
+    linarith only [hk1, hk2]
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 

@@ -196,7 +196,7 @@ theorem gaf02_slim_stage_hnear_GAF4 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ)
     have h2 : 128 * (Ξ 2 Γ)⁻¹ * (Ξ 2 Γ / 640) = 1 / 5 := by
       field_simp
       norm_num
-    linarith
+    linarith only [h1, h2]
   have hslim := fc27_slim_test_pp_C14_GAF4 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
   obtain ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, hrow⟩ := hslim
   refine ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, ?_⟩
@@ -206,7 +206,7 @@ theorem gaf02_slim_stage_hnear_GAF4 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ)
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
   obtain ⟨plane, hdimQ, hcloud, -, hpp⟩ := hP
   have ha := hmain X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P hΛ hΔ hμ hτ (by linarith) hLΛ sel hsel sg hsg hsgΞ plane (fun x hx => (hdimQ x hx).1)
+    P hΛ hΔ hμ hτ (by linarith only [he]) hLΛ sel hsel sg hsg hsgΞ plane (fun x hx => (hdimQ x hx).1)
     (hcloud sel hsel)
   obtain ⟨a, hsm, hpt⟩ := ha
   have hproj := stage_projection_of_nearest_GAF3 (gafStageQ P.toLocalChartFamily P.zero 2)

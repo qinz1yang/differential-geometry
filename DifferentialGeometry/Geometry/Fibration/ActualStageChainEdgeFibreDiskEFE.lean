@@ -84,7 +84,7 @@ theorem edp04_fibre_disk_EFE
         (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) = w ∧
           EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
             (Ĉ.toChain.E x)) / Ĉ.toChain.scale x = 4 * Δ} := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ2]
   have hk : k.1 ∈ L.edge.centres := (Set.Finite.mem_toFinset _).mp k.2
   have hrk := hρ k.1
   have hmark : gafEdgeMarker L.toLocalChartFamily L.zero k w = ρ k.1 :=
@@ -96,7 +96,7 @@ theorem edp04_fibre_disk_EFE
         (.inr (.inr (.inl k))) w) := rfl
   have ha : |a| < 4 * Δ := by
     rw [ha_eq, abs_mul, abs_inv, abs_of_pos hrk, inv_mul_lt_iff₀ hrk]
-    exact (abs_proj_zero_le_norm_EFC _).trans_lt (by linarith)
+    exact (abs_proj_zero_le_norm_EFC _).trans_lt (by linarith only [hu])
   obtain ⟨φ, hφ, hr, hb'⟩ := Ĉ.toChain.edp04_whole_disk_EFE (Ĉ.rough.cw_nonneg 0)
     (Ĉ.rough.sigma_le 0).le hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 hk ha
   -- one point `x` with `T x ≤ 4Δ`: being in `Y_k` with `g_k = a` is the same as `π₂E x = w`
@@ -142,7 +142,7 @@ theorem edp04_fibre_disk_EFE
         exact hu
       obtain ⟨hball, hη, ht, -⟩ := Ĉ.toChain.stageTwo_ratio_localization_FDC hΔ2 k hv hu'
         (Or.inr ⟨(Ĉ.toChain.scale_pos x).2, hTx⟩)
-      refine ⟨hball, by linarith, by linarith, ?_⟩
+      refine ⟨hball, by linarith only [hη, hΔ2], by linarith only [ht, hΔ2], ?_⟩
       have hvec : blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
           (.inr (.inr (.inl k))) ((gafStageQ L.toLocalChartFamily L.zero 1).starProjection
             (Ĉ.toChain.E x)) = blockVectorCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero
@@ -217,8 +217,9 @@ theorem edp04_fibre_disk_of_mem_EFE
   have hmk : blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
       (.inr (.inr (.inl k))) (Ĉ.toChain.E q₀) = ρ k.1 :=
     Ĉ.marker_eq_of_ratio_ge_EFC hΔ2 k hv'.le hu' hV
-  have hmem := Ĉ.toChain.final_submersion_edge_BAS Ĉ.rough k hball (by linarith)
-    (by change L.edge.smoothing q₀ / ρ q₀ < 5 * Δ; linarith)
+  have hmem := Ĉ.toChain.final_submersion_edge_BAS Ĉ.rough k hball
+    (by linarith only [hη, hΔ2])
+    (by change L.edge.smoothing q₀ / ρ q₀ < 5 * Δ; linarith only [ht, hΔ2])
   refine Ĉ.edp04_fibre_disk_EFE hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 k hmem.1 ?_
   rw [gafStageQ_edgeVector_FDC]
   rw [hmk] at hu'

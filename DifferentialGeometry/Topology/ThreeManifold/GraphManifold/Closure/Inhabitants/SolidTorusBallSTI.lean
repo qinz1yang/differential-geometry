@@ -272,21 +272,25 @@ theorem ratioBall_regular_STI (p : Wc.Carrier) (hp : ratioBall_STI p = 0) :
 
 /-! ## Range and boundary of the ball piece -/
 
+private lemma cap_inverse_scale_bound_STI {a b : ℝ}
+    (hb : 4 / 5 ≤ b) (hab : a ^ 2 = 1 - b ^ 2) :
+    (5 / 3 : ℝ) * a ≤ 1 := by
+  have hb_sq : (4 / 5 : ℝ) ^ 2 ≤ b ^ 2 :=
+    pow_le_pow_left₀ (by norm_num) hb 2
+  have ha_sq : a ^ 2 ≤ (3 / 5 : ℝ) ^ 2 := by
+    nlinarith only [hab, hb_sq]
+  nlinarith only [ha_sq]
+
 theorem exists_cap_preimage_STI {p : Wc.Carrier} (h : 4 / 5 ≤ (sphereSecond p.val).re) :
     ∃ x : ClosedCell 3, capW_STI x = p ∧
       ‖x.val‖ ^ 2 = (25 / 9) * (1 - (sphereSecond p.val).re ^ 2) := by
-  have hpos : 0 < (sphereSecond p.val).re := by linarith
+  have hpos : 0 < (sphereSecond p.val).re :=
+    lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4 / 5) h
   have htarget : p.val ∈ graphChart_STI.target := hpos
   have hnorm := norm_sq_graphInv_STI p.val
-  have hsq : (16 / 25 : ℝ) ≤ (sphereSecond p.val).re ^ 2 := by nlinarith
   have hle : ‖(5 / 3 : ℝ) • graphInv_STI p.val‖ ≤ 1 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 5 / 3)]
-    have h1 : ‖graphInv_STI p.val‖ ^ 2 ≤ 9 / 25 := by nlinarith
-    have h2 : ‖graphInv_STI p.val‖ ≤ 3 / 5 := by
-      by_contra hcon
-      have := not_le.mp hcon
-      nlinarith [norm_nonneg (graphInv_STI p.val)]
-    nlinarith
+    exact cap_inverse_scale_bound_STI h hnorm
   refine ⟨⟨(5 / 3 : ℝ) • graphInv_STI p.val, hle⟩, ?_, ?_⟩
   · apply Subtype.ext
     change capS_STI ⟨(5 / 3 : ℝ) • graphInv_STI p.val, hle⟩ = p.val

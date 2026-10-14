@@ -272,18 +272,29 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
   have hM0 : 0 < M := by
     by_contra hM
     have h2 := mul_le_mul_of_nonneg_left (hMs.trans (not_lt.mp hM)) h1τ.le
-    nlinarith
+    have hnonpos : (1 - τ) *
+        metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
+          (A.point (H.toHistory.activeStage v) hjv hkt) ≤ 0 := by
+      simpa only [mul_zero] using h2
+    exact (not_le_of_gt (mul_pos hc hq)) (hkey.trans hnonpos)
   have htu : (0 : ℝ) ≤ (t : ℝ) - u := sub_nonneg.mpr hut
-  have hqtu : τ ≤ q * ((t : ℝ) - u) := by nlinarith
+  have hqtu : τ ≤ q * ((t : ℝ) - u) :=
+    hτage.le.trans (mul_le_mul_of_nonneg_left (sub_le_sub_left huj _) hq.le)
   have hcq : c * q ≤ (1 - τ) * M := hkey.trans (mul_le_mul_of_nonneg_left hMs h1τ.le)
   have h3 : c * τ ≤ (1 - τ) * M * ((t : ℝ) - u) := by
     calc c * τ ≤ c * (q * ((t : ℝ) - u)) := mul_le_mul_of_nonneg_left hqtu hc.le
       _ = c * q * ((t : ℝ) - u) := by ring
       _ ≤ (1 - τ) * M * ((t : ℝ) - u) := mul_le_mul_of_nonneg_right hcq htu
   have h4 : (1 - τ) * M * ((t : ℝ) - u) ≤ (1 - θcap) * M * ((t : ℝ) - u) :=
-    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by linarith [hτ.1]) hM0.le) htu
+    mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (sub_le_sub_left hτ.1.le 1) hM0.le) htu
   have h5 : c * θcap < c * τ := mul_lt_mul_of_pos_left hτ.1 hc
-  nlinarith
+  apply (not_le_of_gt h5)
+  calc
+    c * τ ≤ (1 - τ) * M * ((t : ℝ) - u) := h3
+    _ ≤ (1 - θcap) * M * ((t : ℝ) - u) := h4
+    _ = M * ((t : ℝ) - u) * (1 - θcap) := by ring
+    _ ≤ c * θcap := hMθ
 
 end RetainedCoreHistory
 

@@ -2035,18 +2035,7 @@ private theorem exists_local_product_chart_of_common_gradient_potential
       have hprod : K ×ˢ J ∈ 𝓝 (k, t) :=
         prod_mem_nhds (hKopen.mem_nhds hk) (hJopen.mem_nhds ht)
       filter_upwards [hprod] with z hz
-      calc
-        globalFlowDiffeomorph X hX hXcompact z.2 (Y z.1) =
-            globalFlowDiffeomorph X hX hXcompact z.2
-              (correctedFlowMap X hX hXcompact (g a₀) x (s x) f (z.1, 0)) := by
-          have hEqPhi0 : correctedFlowMap X hX hXcompact (g a₀) x (s x) f (z.1, 0) =
-              phi (z.1, 0) := hEqPhi (show (z.1, (0 : ℝ)) ∈ K ×ˢ J from
-                ⟨hz.1, hzeroJ⟩)
-          simpa [Y] using congrArg (globalFlowDiffeomorph X hX hXcompact z.2)
-            hEqPhi0.symm
-        _ = correctedFlowMap X hX hXcompact (g a₀) x (s x) f (z.1, z.2) := by
-          exact (correctedFlowMap_eq_flow_of_base (g a₀) x s f X hX hXcompact z.1 z.2).symm
-        _ = phi z := hEqPhi ⟨hz.1, hz.2⟩
+      exact hflowEq z.1 hz.1 z.2 hz.2
     exact hEqFlow.mfderiv_eq
   have hformula a := globalFlow_inner_product_product_formula (g a₀) (g a) x hUopen s f
     (hunit a) hf (hdf a) X hX hXcompact hWU hWEq (hXparallel a) hKopen Y hY hYlevel hflowPath'
@@ -2058,7 +2047,7 @@ private theorem exists_local_product_chart_of_common_gradient_potential
   · intro a k hk t ht u v r q
     have hformula' := hformula a k hk t ht u v r q
     rw [hflowEq k hk t ht, hderivEq k hk t ht] at hformula'
-    simpa [Y, Function.comp_def] using hformula'
+    exact hformula'
   · intro y hy
     have hySource := phi.map_target hy
     rw [hphiSource] at hySource
@@ -2538,18 +2527,7 @@ theorem exists_local_flow_coordinates_of_unit_gradient
       have hprod : K ×ˢ J ∈ 𝓝 (k, t) :=
         prod_mem_nhds (hKopen.mem_nhds hk) (hJopen.mem_nhds ht)
       filter_upwards [hprod] with z hz
-      calc
-        globalFlowDiffeomorph X hX hXcompact z.2 (Y z.1) =
-            globalFlowDiffeomorph X hX hXcompact z.2
-              (correctedFlowMap X hX hXcompact g x (s x) f (z.1, 0)) := by
-          have hEqPhi0 : correctedFlowMap X hX hXcompact g x (s x) f (z.1, 0) =
-              phi (z.1, 0) := hEqPhi (show (z.1, (0 : ℝ)) ∈ K ×ˢ J from
-                ⟨hz.1, hzeroJ⟩)
-          simpa [Y] using congrArg (globalFlowDiffeomorph X hX hXcompact z.2)
-            hEqPhi0.symm
-        _ = correctedFlowMap X hX hXcompact g x (s x) f (z.1, z.2) := by
-          exact (correctedFlowMap_eq_flow_of_base g x s f X hX hXcompact z.1 z.2).symm
-        _ = phi z := hEqPhi ⟨hz.1, hz.2⟩
+      exact hflowEq z.1 hz.1 z.2 hz.2
     exact hEqFlow.mfderiv_eq
   have hphiW (k : perpSpace g x (s x)) (hk : k ∈ K) (t : ℝ) (ht : t ∈ J) :
       phi (k, t) ∈ W := by

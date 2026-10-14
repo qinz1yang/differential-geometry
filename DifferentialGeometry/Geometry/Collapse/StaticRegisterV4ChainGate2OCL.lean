@@ -129,8 +129,7 @@ theorem register_yields_closed_rows_gate2_OCL (K : ℕ) (hK : 10 ≤ K) (A : ℝ
   obtain ⟨M, hne, hS⟩ := hn m hm
   refine ⟨M, hne, fun x₀ => ?_⟩
   obtain ⟨S, hx, N, hB⟩ := hS x₀
-  exact ⟨S, hx, N, fun B Ab zero X facts cf faces rims hdesc hrank =>
-    hB B Ab zero X facts (S.goodCut_edgeSet_eq_OCL B N.strategy_below N.eps_lt N.nb_eq N.cw_eq) cf
-      faces rims hdesc hrank⟩
+  exact ⟨S, hx, N, fun B Ab zero =>
+    S.closed_rows_gate2_OCL B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab zero⟩
 
 end DifferentialGeometry.Geometry.Collapse

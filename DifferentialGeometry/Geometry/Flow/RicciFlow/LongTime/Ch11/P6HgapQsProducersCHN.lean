@@ -600,14 +600,14 @@ theorem hgapJ8_loc_of_producers_q0kTD_Q_V11_CHN {P : OrientedThreeStage.{u}} {g 
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
+    have hrc : 0 < q.recenterConstant := by linarith only [q.recenterConstant_ge_four]
     obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
       (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
     refine ⟨Tδ, fun n τ hτ => ?_⟩
     rw [hprc n, hpδ n]
     have h := hTδ τ hτ
     rw [le_div_iff₀ (by positivity)] at h
-    nlinarith
+    nlinarith only [h]
   have hscW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale =
         ((records (ind n) i).static b).neck.scale :=

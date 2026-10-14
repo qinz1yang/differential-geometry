@@ -143,27 +143,28 @@ theorem heightHalf_lt_of_heightOne {x y : ℝ} (hy : 0 < y) (h : 599 / 1000 ≤ 
   by_contra hc
   have hc' := not_lt.1 hc
   have hs : 4 * (599 / 1000) * (2 * y ^ 2 + 1 / 8) ≤ 2 * y := by
-    nlinarith [sq_nonneg (x - 1 / 4)]
-  nlinarith [sq_nonneg (8 * (599 / 1000) * y - 1)]
+    nlinarith only [h, hc', sq_nonneg (x - 1 / 4)]
+  nlinarith only [hs, sq_nonneg (8 * (599 / 1000) * y - 1)]
 
 theorem lens_boundary_heightHalf {x y : ℝ} (hy : 0 < y) (h : x ^ 2 + y ^ 2 = 1 / 4)
     (hw : wallTwo x y ≤ 1 / 25) : 3 / 5 < heightOne (1 / 2 - x) y := by
   unfold wallTwo at hw
   unfold heightOne
-  have hx1 : 21 / 50 ≤ x := by linarith
-  have hx2 : x < 1 / 2 := by nlinarith
-  have hS : (1 / 2 - x) ^ 2 + y ^ 2 = 1 / 2 - x := by nlinarith
+  have hx1 : 21 / 50 ≤ x := by linarith only [hw, h]
+  have hx2 : x < 1 / 2 := by nlinarith only [hy, h]
+  have hS : (1 / 2 - x) ^ 2 + y ^ 2 = 1 / 2 - x := by linear_combination h
   rw [hS, lt_div_iff₀ (by linarith)]
-  have hy2 : (12 / 5 * (1 / 2 - x)) ^ 2 < y ^ 2 := by nlinarith
-  nlinarith
+  have hy2 : (12 / 5 * (1 / 2 - x)) ^ 2 < y ^ 2 := by nlinarith only [h, hx1, hx2]
+  nlinarith only [hy, hy2]
 
 theorem middle_box_inside {x y : ℝ} (hy : 0 < y) (h1 : 23 / 100 < x) (h2 : x < 27 / 100)
     (h3 : y ≤ 11 / 25) (hw : 1 / 25 ≤ wallTwo x y) :
     (x - 1 / 4) ^ 2 + (y - 37 / 100) ^ 2 < (12 / 125) ^ 2 := by
   unfold wallTwo at hw
-  have hy2 : (31 / 100) ^ 2 ≤ y ^ 2 := by nlinarith
-  have hy3 : 31 / 100 ≤ y := by nlinarith
-  nlinarith [mul_nonneg (sub_nonneg.2 hy3) (sub_nonneg.2 h3), mul_pos (sub_pos.2 h1) (sub_pos.2 h2)]
+  have hy2 : (31 / 100) ^ 2 ≤ y ^ 2 := by nlinarith only [hw, h1, h2]
+  have hy3 : 31 / 100 ≤ y := by nlinarith only [hy, hy2]
+  nlinarith only [h3, mul_nonneg (sub_nonneg.2 hy3) (sub_nonneg.2 h3),
+    mul_pos (sub_pos.2 h1) (sub_pos.2 h2)]
 
 theorem lens_arc_inside {x y : ℝ} (hy : 0 < y) (hw : wallTwo x y = 1 / 25)
     (h1 : x ^ 2 + y ^ 2 < 1 / 4) (h2 : (x - 1 / 2) ^ 2 + y ^ 2 < 1 / 4)
@@ -172,24 +173,24 @@ theorem lens_arc_inside {x y : ℝ} (hy : 0 < y) (hw : wallTwo x y = 1 / 25)
   unfold wallTwo at hw
   unfold heightOne at h3 h4
   rw [div_le_iff₀ (by positivity)] at h3 h4
-  have hc : (x - 1 / 4) ^ 2 + y ^ 2 = 41 / 400 := by nlinarith
+  have hc : (x - 1 / 4) ^ 2 + y ^ 2 = 41 / 400 := by linear_combination hw
   have hu : (x - 1 / 4) ^ 2 ≤ (3 / 40) ^ 2 := by
     rcases le_total (1 / 4) x with hx | hx
-    · have k : y ≤ 99 / 250 - 6 / 5 * (x - 1 / 4) := by nlinarith
-      have k2 : y ^ 2 ≤ (99 / 250 - 6 / 5 * (x - 1 / 4)) ^ 2 := by nlinarith
-      have k3 : x - 1 / 4 < 17 / 100 := by nlinarith
+    · have k : y ≤ 99 / 250 - 6 / 5 * (x - 1 / 4) := by nlinarith only [h4, hw]
+      have k2 : y ^ 2 ≤ (99 / 250 - 6 / 5 * (x - 1 / 4)) ^ 2 := by nlinarith only [hy, k]
+      have k3 : x - 1 / 4 < 17 / 100 := by nlinarith only [h1, hw]
       by_contra hn
       have hn' := lt_of_not_ge hn
-      have k4 : 3 / 40 < x - 1 / 4 := by nlinarith
-      nlinarith [mul_pos (sub_pos.2 k4) (sub_pos.2 k3)]
-    · have k : y ≤ 99 / 250 + 6 / 5 * (x - 1 / 4) := by nlinarith
-      have k2 : y ^ 2 ≤ (99 / 250 + 6 / 5 * (x - 1 / 4)) ^ 2 := by nlinarith
-      have k3 : -(17 / 100) < x - 1 / 4 := by nlinarith
+      have k4 : 3 / 40 < x - 1 / 4 := by nlinarith only [hx, hn']
+      nlinarith only [hc, k2, k4, mul_pos (sub_pos.2 k4) (sub_pos.2 k3)]
+    · have k : y ≤ 99 / 250 + 6 / 5 * (x - 1 / 4) := by nlinarith only [h3, hw]
+      have k2 : y ^ 2 ≤ (99 / 250 + 6 / 5 * (x - 1 / 4)) ^ 2 := by nlinarith only [hy, k]
+      have k3 : -(17 / 100) < x - 1 / 4 := by nlinarith only [h2, hw]
       by_contra hn
       have hn' := lt_of_not_ge hn
-      have k4 : x - 1 / 4 < -(3 / 40) := by nlinarith
-      nlinarith [mul_pos (sub_pos.2 k4) (sub_pos.2 k3)]
-  have hy2 : 3111 / 10000 < y := by nlinarith
-  nlinarith
+      have k4 : x - 1 / 4 < -(3 / 40) := by nlinarith only [hx, hn']
+      nlinarith only [hc, k2, k4, mul_pos (sub_pos.2 k4) (sub_pos.2 k3)]
+  have hy2 : 3111 / 10000 < y := by nlinarith only [hy, hc, hu]
+  nlinarith only [hc, hy2]
 
 end GC.Seifert

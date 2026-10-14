@@ -142,11 +142,11 @@ theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
     have h2 : ∑ j' ∈ Finset.range (k + 1), τ i j' ≤ ∑ i', ∑ j' ∈ Finset.range (k + 1), τ i' j' :=
       Finset.single_le_sum (f := fun i' => ∑ j' ∈ Finset.range (k + 1), τ i' j')
         (fun i' _ => Finset.sum_nonneg fun j' _ => hτ0 i' j') (Finset.mem_univ i)
-    linarith
+    exact h1.trans (h2.trans (le_add_of_nonneg_left zero_le_one))
   have hQ0 : 0 < Q := by
     have : 0 ≤ ∑ i, ∑ j ∈ Finset.range (k + 1), τ i j :=
       Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hτ0 i j
-    linarith
+    exact add_pos_of_pos_of_nonneg zero_lt_one this
   set P : ℝ := ∏ i, min 1 (δm i) with hP
   have hP0 : 0 < P := Finset.prod_pos fun i _ => lt_min one_pos (hδm i)
   have hPle : ∀ i, P ≤ δm i := by
@@ -177,10 +177,10 @@ theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
   have hmod := hm i F O hO hF _ hxK (hDO hxD) hsrc hjet'
   have h1 := ckErr_le_chart_O43 H (A.ctr i) (K i) j k (Cr i j) (Cm i) δ (hCr i j) (hCm i)
     (hr i j) F O hO hF (fun y hy => hDO hy.2) q hqs hxK
-    (hm i F O hO hF _ hxK (hDO hxD) hsrc hjet') (fun l hl => hjet l hl) hj
+    hmod (fun l hl => hjet l hl) hj
   refine h1.trans ?_
-  calc Cr i j * ((j + 1 : ℝ) * (Cm i * ((k + 2 : ℝ) * δ))) = τ i j * δ := by rw [hτ]; ring
+  calc Cr i j * ((j + 1 : ℝ) * (Cm i * ((k + 2 : ℝ) * δ))) = τ i j * δ := by simp only [hτ, mul_assoc]
     _ ≤ Q * (ε / Q) := mul_le_mul (hτQ i j hj) (min_le_left _ _) hδ0.le hQ0.le
-    _ = ε := by field_simp
+    _ = ε := mul_div_cancel₀ ε (ne_of_gt hQ0)
 
 end GC.LongTime.Ch12

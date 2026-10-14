@@ -113,7 +113,8 @@ theorem slim_exclusion_of_mem_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) 
   set R : Set (W.pieceInterior ⊤) := {p | dist p k < 9 * Δ * S.rho k ∧
     |(S.family.slim.centre k hk).coord_BCG2 p| < 10 * Δ} with hR
   have hcoord : Continuous (S.family.slim.centre k hk).coord_BCG2 := by
-    have hc0 : 0 ≤ (1 + σs) * (S.rho k)⁻¹ := by positivity
+    have hc0 : 0 ≤ (1 + σs) * (S.rho k)⁻¹ :=
+      mul_nonneg (add_nonneg zero_le_one hσs) (inv_nonneg.mpr hrk.le)
     have hL : LipschitzWith (Real.toNNReal ((1 + σs) * (S.rho k)⁻¹))
         (S.family.slim.centre k hk).coord_BCG2 :=
       LipschitzWith.of_dist_le_mul fun y z => by
@@ -129,8 +130,8 @@ theorem slim_exclusion_of_mem_M₂_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) 
   have hslab : ∀ p ∈ R, p ∈ S.slimSlabs_BIF := by
     rintro p ⟨hp1, hp2⟩
     refine ⟨k, hkc, ?_, ?_⟩
-    · have : 9 * Δ * S.rho k ≤ 1000000 * Δ * S.rho k := by nlinarith
-      linarith
+    · exact hp1.trans_le (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (by norm_num : (9 : ℝ) ≤ 1000000) hΔ) hrk.le)
     · have he : S.slimEta_BIF k p = (S.family.slim.centre k hk).coord_BCG2 p := by
         unfold BoundarySupplyCore.slimEta_BIF
         rw [dite_eq_left hk]

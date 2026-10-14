@@ -100,6 +100,7 @@ theorem register_yields_edgeStage_R74 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   obtain ⟨M, hne, hS⟩ := ht m hm
   refine ⟨M, hne, fun x₀ => ?_⟩
   obtain ⟨S, hS0⟩ := hS x₀
-  exact ⟨S, hS0, S.edgeStage74 S.smoothBases74, rfl, rfl⟩
+  exact ⟨S, hS0, S.edgeStage74 S.smoothBases74,
+    S.edgeStage74_parent S.smoothBases74, S.edgeStage74_level S.smoothBases74⟩
 
 end DifferentialGeometry.Geometry.Collapse

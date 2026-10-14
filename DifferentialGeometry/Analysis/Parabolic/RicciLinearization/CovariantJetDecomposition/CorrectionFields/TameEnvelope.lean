@@ -208,6 +208,39 @@ theorem linearizedRicciConnectionDifferenceOrder1CoeffField_perOrder_l2_tameEnve
         ring
 
 
+private theorem norm_convexCombination_le_of_le {V : Type*} [SeminormedAddCommGroup V]
+    [NormedSpace ℝ V] (x y : V) {s R : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
+    (hx : ‖x‖ ≤ R) (hy : ‖y‖ ≤ R) :
+    ‖(1 - s) • x + s • y‖ ≤ R := by
+  have h1ms : 0 ≤ 1 - s := sub_nonneg.mpr hs1
+  calc
+    ‖(1 - s) • x + s • y‖ ≤ ‖(1 - s) • x‖ + ‖s • y‖ := norm_add_le _ _
+    _ = (1 - s) * ‖x‖ + s * ‖y‖ := by
+      rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
+        abs_of_nonneg h1ms, abs_of_nonneg hs0]
+    _ ≤ (1 - s) * R + s * R :=
+      add_le_add (mul_le_mul_of_nonneg_left hx h1ms)
+        (mul_le_mul_of_nonneg_left hy hs0)
+    _ = R := by rw [sub_mul, one_mul, sub_add_cancel]
+
+private theorem norm_sq_convexCombination_le {V : Type*} [SeminormedAddCommGroup V]
+    [NormedSpace ℝ V] (x y : V) {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1) :
+    ‖(1 - s) • x + s • y‖ ^ 2 ≤ ‖y‖ ^ 2 + ‖x‖ ^ 2 := by
+  rcases le_total ‖x‖ ‖y‖ with hxy | hyx
+  · have h := norm_convexCombination_le_of_le x y hs0 hs1 hxy (le_refl ‖y‖)
+    exact le_trans ((sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).2 h)
+      (le_add_of_nonneg_right (sq_nonneg ‖x‖))
+  · have h := norm_convexCombination_le_of_le x y hs0 hs1 (le_refl ‖x‖) hyx
+    exact le_trans ((sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).2 h)
+      (le_add_of_nonneg_left (sq_nonneg ‖y‖))
+
+private theorem norm_sub_sq_le_of_sq_le {V : Type*} [SeminormedAddCommGroup V]
+    (x y : V) {A B W : ℝ} (hx : ‖x‖ ^ 2 ≤ A * W) (hy : ‖y‖ ^ 2 ≤ B * W) :
+    ‖x - y‖ ^ 2 ≤ (2 * A + 2 * B) * W := by
+  nlinarith only [norm_sub_le x y, hx, hy, norm_nonneg x, norm_nonneg y,
+    norm_nonneg (x - y), sq_nonneg (‖x‖ - ‖y‖)]
+
+
 theorem exists_correctionTerm1Field_metricPerturbationPath_jetL2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -239,7 +272,7 @@ theorem exists_correctionTerm1Field_metricPerturbationPath_jetL2_tameEnvelope
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+  have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -247,10 +280,11 @@ theorem exists_correctionTerm1Field_metricPerturbationPath_jetL2_tameEnvelope
       ((1 - s) * δ' + s * δ) :=
     convexPerturbation_gFibreOpBound (I := I) (M := M) g₀ T T' hδ hδ' hs0 hs1
   have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
-    have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
-    have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
+    calc
+      (1 - s) * δ' + s * δ ≤ (1 - s) * δ₀ + s * δ₀ :=
+        add_le_add (mul_le_mul_of_nonneg_left hδ'_le h1ms)
+          (mul_le_mul_of_nonneg_left hδ_le hs0)
+      _ = δ₀ := by rw [sub_mul, one_mul, sub_add_cancel]
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
         g₀.inner y v w +
@@ -267,18 +301,7 @@ theorem exists_correctionTerm1Field_metricPerturbationPath_jetL2_tameEnvelope
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
         iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
     rw [heq]
-    calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-            + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-        ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-      _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-            abs_of_nonneg h1ms, abs_of_nonneg hs0]
-      _ ≤ (1 - s) * R + s * R :=
-          add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
-            (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
+    exact norm_convexCombination_le_of_le _ _ hs0 hs1 (hT'ball j hj) (hTball j hj)
   have hwin : ∀ j : ℕ,
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
@@ -289,29 +312,8 @@ theorem exists_correctionTerm1Field_metricPerturbationPath_jetL2_tameEnvelope
           + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
         iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
-    have hy_nn : 0 ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-        + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
-      add_nonneg (mul_nonneg h1ms (norm_nonneg _)) (mul_nonneg hs0 (norm_nonneg _))
-    have hnorm_le : ‖iteratedCovGrad (I := I) g₀ 0 2 j
-          (convexPerturbation (I := I) g₀ T T' s)‖ ≤
-        (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-          + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-      rw [heq]
-      calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-              + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-          ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-              + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-        _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-              + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-            rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-              abs_of_nonneg h1ms, abs_of_nonneg hs0]
-    nlinarith only [mul_le_mul hnorm_le hnorm_le (norm_nonneg
-        (iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s))) hy_nn,
-      mul_nonneg (mul_nonneg hs0 h1ms)
-        (sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ -
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)),
-      mul_nonneg h1ms (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖),
-      mul_nonneg hs0 (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)]
+    rw [heq]
+    exact norm_sq_convexCombination_le _ _ hs0 hs1
   have hA : ‖iteratedCovGrad (I := I) g₀ 3 2 i
         (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2 ≤
       KA i * (1 + ∑ j ∈ Finset.range (i + 2),
@@ -330,48 +332,20 @@ theorem exists_correctionTerm1Field_metricPerturbationPath_jetL2_tameEnvelope
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
     Finset.sum_le_sum (fun j _ => hwin j)
-  have hW_nn : 0 ≤ ∑ j ∈ Finset.range (i + 2),
-      (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
-    Finset.sum_nonneg (fun j _ => add_nonneg (sq_nonneg _) (sq_nonneg _))
-  have hWP_nn : 0 ≤ ∑ j ∈ Finset.range (i + 2),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 :=
-    Finset.sum_nonneg (fun j _ => sq_nonneg _)
   have hA' : ‖iteratedCovGrad (I := I) g₀ 3 2 i
         (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2 ≤
       KA i * (1 + ∑ j ∈ Finset.range (i + 2),
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
-    refine le_trans hA (mul_le_mul_of_nonneg_left (by linarith [hwinsum]) (hKA_nn i))
+    refine le_trans hA (mul_le_mul_of_nonneg_left (add_le_add (le_refl (1 : ℝ)) hwinsum) (hKA_nn i))
   have hB' : ‖iteratedCovGrad (I := I) g₀ 3 2 i
         (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖ ^ 2 ≤
       KB i * (1 + ∑ j ∈ Finset.range (i + 2),
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
-    refine le_trans hB (mul_le_mul_of_nonneg_left (by linarith [hwinsum]) (hKB_nn i))
+    refine le_trans hB (mul_le_mul_of_nonneg_left (add_le_add (le_refl (1 : ℝ)) hwinsum) (hKB_nn i))
   rw [iteratedCovGrad_sub]
-  have htri : ‖iteratedCovGrad (I := I) g₀ 3 2 i
-        (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s)
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖ ≤
-      ‖iteratedCovGrad (I := I) g₀ 3 2 i
-        (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s)‖ +
-      ‖iteratedCovGrad (I := I) g₀ 3 2 i
-        (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖ :=
-    norm_sub_le _ _
-  nlinarith only [htri, hA', hB',
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 3 2 i
-      (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s)),
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 3 2 i
-      (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)),
-    norm_nonneg (iteratedCovGrad (I := I) g₀ 3 2 i
-        (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s)
-      - iteratedCovGrad (I := I) g₀ 3 2 i
-        (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)),
-    sq_nonneg (‖iteratedCovGrad (I := I) g₀ 3 2 i
-        (linearizedRicciConnectionDifferenceOrder1Coeff (I := I) g₀ T T' hδ hδ' s)‖ -
-      ‖iteratedCovGrad (I := I) g₀ 3 2 i
-        (linearizedRicciFirstOrderBaseCoeff (I := I) g₀ T T' hδ hδ' s)‖)]
+  exact norm_sub_sq_le_of_sq_le _ _ hA' hB'
 
 omit [SigmaCompactSpace M] in
 theorem correctionTerm0Combination_eq_order0_add_halfRiemann
@@ -1596,7 +1570,7 @@ theorem exists_correctionTerm0Field_metricPerturbationPath_jetL2_tameEnvelope
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i hi s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+  have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -1604,10 +1578,11 @@ theorem exists_correctionTerm0Field_metricPerturbationPath_jetL2_tameEnvelope
       ((1 - s) * δ' + s * δ) :=
     convexPerturbation_gFibreOpBound (I := I) (M := M) g₀ T T' hδ hδ' hs0 hs1
   have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
-    have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
-    have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
+    calc
+      (1 - s) * δ' + s * δ ≤ (1 - s) * δ₀ + s * δ₀ :=
+        add_le_add (mul_le_mul_of_nonneg_left hδ'_le h1ms)
+          (mul_le_mul_of_nonneg_left hδ_le hs0)
+      _ = δ₀ := by rw [sub_mul, one_mul, sub_add_cancel]
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
         g₀.inner y v w +
@@ -1624,18 +1599,7 @@ theorem exists_correctionTerm0Field_metricPerturbationPath_jetL2_tameEnvelope
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
         iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
     rw [heq]
-    calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-            + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-        ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-      _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-            + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-            abs_of_nonneg h1ms, abs_of_nonneg hs0]
-      _ ≤ (1 - s) * R + s * R :=
-          add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
-            (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
+    exact norm_convexCombination_le_of_le _ _ hs0 hs1 (hT'ball j hj) (hTball j hj)
   have hwin : ∀ j : ℕ,
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s)‖ ^ 2 ≤
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
@@ -1646,29 +1610,8 @@ theorem exists_correctionTerm0Field_metricPerturbationPath_jetL2_tameEnvelope
           + s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
         iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
-    have hy_nn : 0 ≤ (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-        + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
-      add_nonneg (mul_nonneg h1ms (norm_nonneg _)) (mul_nonneg hs0 (norm_nonneg _))
-    have hnorm_le : ‖iteratedCovGrad (I := I) g₀ 0 2 j
-          (convexPerturbation (I := I) g₀ T T' s)‖ ≤
-        (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-          + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-      rw [heq]
-      calc ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'
-              + s • iteratedCovGrad (I := I) g₀ 0 2 j T‖
-          ≤ ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-              + ‖s • iteratedCovGrad (I := I) g₀ 0 2 j T‖ := norm_add_le _ _
-        _ = (1 - s) * ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖
-              + s * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ := by
-            rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-              abs_of_nonneg h1ms, abs_of_nonneg hs0]
-    nlinarith only [mul_le_mul hnorm_le hnorm_le (norm_nonneg
-        (iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T T' s))) hy_nn,
-      mul_nonneg (mul_nonneg hs0 h1ms)
-        (sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ -
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)),
-      mul_nonneg h1ms (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖),
-      mul_nonneg hs0 (sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖)]
+    rw [heq]
+    exact norm_sq_convexCombination_le _ _ hs0 hs1
   rw [correctionTerm0Combination_eq_order0_add_halfRiemann (I := I) (M := M) g₀ T T' hδ hδ' s]
   have hmain := hK0 (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) hδP_le hδP htie hPball i hi
@@ -1679,7 +1622,7 @@ theorem exists_correctionTerm0Field_metricPerturbationPath_jetL2_tameEnvelope
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
     Finset.sum_le_sum (fun j _ => hwin j)
-  exact mul_le_mul_of_nonneg_left (by linarith [hwinsum]) (hK0_nn i)
+  exact mul_le_mul_of_nonneg_left (add_le_add (le_refl (1 : ℝ)) hwinsum) (hK0_nn i)
 
 end TensorSpectral
 end Parabolic

@@ -1020,7 +1020,7 @@ private lemma covDerivConnectionDifference_metricPerturbationPath_eq_smul_covDer
       (covApply (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀))
         (fun b => X b) (fun b => Z b) x) (Y x)]
   rw [covDerivSharp]
-  module
+  rw [smul_sub, smul_sub]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma pathValue_sub_eq_mul_slopeCore
@@ -1150,7 +1150,7 @@ private lemma pathValue_sub_eq_mul_slopeCore
   rw [show ∀ (A B qa qb : TangentSpace I x),
       ((s - s₀) • A - (s - s₀) • B) + ((s - s₀) • ((s - s₀) • qa) - (s - s₀) • ((s - s₀) • qb))
         = (s - s₀) • (A - B + (s - s₀) • qa - (s - s₀) • qb) from
-    fun A B qa qb => by module]
+    fun A B qa qb => by simp only [smul_sub, smul_add, add_sub_assoc]]
   rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

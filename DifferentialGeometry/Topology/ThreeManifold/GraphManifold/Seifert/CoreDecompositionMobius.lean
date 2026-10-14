@@ -784,11 +784,13 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     have hxe : sd.e (sd.e.symm x) = x := sd.e.apply_symm_apply x
     by_contra hcon
     push Not at hcon
-    have hb := hη (sd.e.symm x) (by rw [hxe]; exact hcon.1) (by rw [hxe]; linarith [hcon.2])
+    have hb := hη (sd.e.symm x) (by rw [hxe]; exact hcon.1)
+      (by rw [hxe]; linarith only [hcon.2])
     have hb1 : D.level i.castSucc + D.κ < D.f (opensVal _ (sd.e.symm x).val) := hb.1
     have hb2 : D.f (opensVal _ (sd.e.symm x).val) < D.level i.succ - D.κ := hb.2
     rw [abs_lt] at habs
-    cases b <;> simp [lvlOf] at habs hκ <;> linarith [habs.1, habs.2]
+    cases b <;> simp [lvlOf] at habs hκ <;>
+      linarith only [hκ, hb1, hb2, habs.1, habs.2]
   have hcovC : ∀ b (x : slabSet mobiusHeight 0 2), mobiusHeight x = (if b then 2 else 0) →
       ∃ t, col b (t, halfZero) = x := by
     intro b x hx
@@ -865,15 +867,15 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     · rintro ⟨h1, h2⟩
       refine ⟨lt_of_le_of_ne hK.1 fun h => ?_, lt_of_le_of_ne hK.2 fun h => ?_⟩
       · have := (hlevS w).1.mpr h.symm
-        linarith
+        exact h1.ne' this
       · have := (hlevS w).2.mpr h
-        linarith
+        exact h2.ne this
     · rintro ⟨h1, h2⟩
       refine ⟨lt_of_le_of_ne hwS.1 fun h => ?_, lt_of_le_of_ne hwS.2 fun h => ?_⟩
       · have := (hlevS w).1.mp h.symm
-        linarith
+        exact h1.ne' this
       · have := (hlevS w).2.mp h
-        linarith
+        exact h2.ne this
   have hctp : ∀ w : compSet D i x₀, pieceToCore D hab hreg x₀ ha w ∈ coreLocalSet D hab hreg x₀ →
       coreToPiece D hab hreg x₀ z₀ (pieceToCore D hab hreg x₀ ha w) = w := fun w hw =>
     injective_pieceToCore D hab hreg x₀ ha (pieceToCore_coreToPiece D hab hreg x₀ ha z₀ hw)
@@ -904,7 +906,7 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
       ((contMDiffOn_coreToPiece_shift D hab hreg x₀ z₀).mono inter_subset_left)
   have hMU : ∀ x, ιM₀ x ∈ U := fun x => by
     have h := hband (ιM₀ x) (Or.inr ⟨x, rfl⟩)
-    exact ⟨by linarith [h.1], by linarith [h.2]⟩
+    exact ⟨by linarith only [h.1], by linarith only [h.2]⟩
   have hMemb : Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind)
       (𝓡∂ 2) ∞ (G ∘ ιM₀) :=
     isSmoothEmbedding_comp_of_localDiffeo (S' := mobiusBase.{u}.surface) rfl ιM₀ hembM G hG hUo
@@ -937,7 +939,7 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
         D.level i.castSucc + D.κ < D.f (G y).val ∧ D.f (G y).val < D.level i.succ - D.κ := by
     intro y h1 h2
     have hy : sd.e (sd.e.symm y) = y := sd.e.apply_symm_apply y
-    exact hη (sd.e.symm y) (by rw [hy]; exact h1) (by rw [hy]; linarith)
+    exact hη (sd.e.symm y) (by rw [hy]; exact h1) (by rw [hy]; linarith only [h2])
   let cc : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ) D.core.Carrier ∞ :=
     (cK.trans sd.e.symm.toPartialDiffeomorph).trans (pieceToCorePD D i x₀ z₀)
   have hccapp : ∀ p, cc p = G (cK p) := fun p => rfl
@@ -952,7 +954,7 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
       have hb := hband (cK p) (Or.inl (cK.map_source hpK))
       have hw : sd.e.symm (cK p) ∈ intS := (hintIff _).mpr (by
         rw [sd.e.apply_symm_apply]
-        exact ⟨by linarith [hb.1], by linarith [hb.2]⟩)
+        exact ⟨by linarith only [hb.1], by linarith only [hb.2]⟩)
       exact ⟨⟨hpK, mem_univ _⟩, hlocS _ hw⟩
   have hccT : ∀ y ∈ cc.target, ∃ p, p ∈ cc.source ∧ cc p = y := fun y hy =>
     ⟨cc.toPartialEquiv.symm y, cc.toPartialEquiv.map_target hy, cc.toPartialEquiv.right_inv hy⟩

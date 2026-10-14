@@ -113,17 +113,15 @@ theorem gafCloud_mcb_GAF2_BAUGP
   fin_cases st
   · intro x hx y hy hd
     have huniv := cgpProjMap_univ_GAF_BAUGP L Z
-    have hx' : cgpGlobalMap_BAUGP L Z (sel x) = x := by
-      rw [← huniv]
-      exact hsel x hx
-    have hy' : cgpGlobalMap_BAUGP L Z (sel y) = y := by
-      rw [← huniv]
-      exact hsel y hy
+    have hx' : cgpGlobalMap_BAUGP L Z (sel x) = x :=
+      (congrFun huniv (sel x)).symm.trans (hsel x hx)
+    have hy' : cgpGlobalMap_BAUGP L Z (sel y) = y :=
+      (congrFun huniv (sel y)).symm.trans (hsel y hy)
     obtain ⟨hr, -, hmc⟩ := fc04_first_cloud_scale_BAUGP L Z hsg hLsg
-    have hrx : scaleRadius (cgpScaleTag_BAUGP L Z) sg x = sg * ρ (sel x) := by
-      rw [← hr, hx']
-    have hry : scaleRadius (cgpScaleTag_BAUGP L Z) sg y = sg * ρ (sel y) := by
-      rw [← hr, hy']
+    have hrx : scaleRadius (cgpScaleTag_BAUGP L Z) sg x = sg * ρ (sel x) :=
+      (congrArg (scaleRadius (cgpScaleTag_BAUGP L Z) sg) hx').symm.trans (hr (sel x))
+    have hry : scaleRadius (cgpScaleTag_BAUGP L Z) sg y = sg * ρ (sel y) :=
+      (congrArg (scaleRadius (cgpScaleTag_BAUGP L Z) sg) hy').symm.trans (hr (sel y))
     have h := hmc x ⟨sel x, hx'⟩ y ⟨sel y, hy'⟩ (by rw [hrx, hry]; exact hd)
     rwa [hrx, hry] at h
   · exact fc27_edge_cloud_mcb_BAUGP L Z hΔ hΛ hsmall sel hsel hsg hL' hLsg

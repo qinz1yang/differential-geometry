@@ -158,12 +158,19 @@ theorem exists_restoredPlugPuncture :
       exact hk0 ▸ hk
     · intro hx
       exact mem_iUnion.mpr ⟨0, hx⟩
+  let R : (Sᵢ).Carrier → M.Carrier :=
+    regularFibreRestorationFill M φ ∘ (markedRestorationSolidMap (Sᵢ) g ε).symm
   have hi : c.chart '' Metric.ball 0 1 = H '' qopen := by
-    rw [hcimage, E.plugCapChart_openUnit_image h hlin d hs hI heq hc hn hρ hρ1 havρ i]
-    rw [hsingle, Set.image_image, Set.image_image]
-    apply Set.image_congr
-    intro a ha
-    exact (hH ((E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ i).cap 0 a)).symm
+    calc
+      c.chart '' Metric.ball 0 1 = R '' ((pᵢ).chart '' Metric.ball 0 1) := hcimage _
+      _ = R '' ((Kᵢ).cap 0 '' {a : ClosedCell 3 | ‖a.val‖ < 1}) :=
+        congrArg (fun A => R '' A)
+          (E.plugCapChart_openUnit_image h hlin d hs hI heq hc hn hρ hρ1 havρ i)
+      _ = H '' (qcap 0 '' {a : ClosedCell 3 | ‖a.val‖ < 1}) :=
+        (Set.image_image R ((Kᵢ).cap 0) _).trans
+          ((Set.image_congr (fun a _ => (hH ((Kᵢ).cap 0 a)).symm)).trans
+            (Set.image_image H (qcap 0) _).symm)
+      _ = H '' qopen := congrArg (fun A => H '' A) hsingle.symm
   let e0 := boundaryCappingCorePunctureHomeomorph
     C1 (E.plugComponentCutCarrier h hlin d hs heq hc hn i) (E.plugComponentCapCarrier h hlin d hs
       hI heq hc hn hρ hρ1 havρ i) hC1 rfl rfl (E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1
@@ -172,17 +179,21 @@ theorem exists_restoredPlugPuncture :
     change x ∉ qopen ↔ H x ∉ c.chart '' Metric.ball 0 1
     rw [hi, H.injective.mem_set_image])
   let e := e0.trans e1
-  refine ⟨c, hcs, hcx, e, fun x => rfl, ?_⟩
+  have he : ∀ x, (e x).val = H (core x) := by
+    intro x
+    exact congrArg H (boundaryCappingCorePunctureHomeomorph_apply
+      C1 (Cᵢ) (Sᵢ) hC1 rfl rfl (Bᵢ) rfl (Kᵢ) E1 f hr0 hr1 x)
+  refine ⟨c, hcs, hcx, e, he, ?_⟩
   intro z
   apply Subtype.ext
-  change H ((boundaryCappingCappedPairing C1 (E.plugComponentCutCarrier h hlin d hs heq hc hn i)
-    (E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ i) hC1 rfl (E.plugSideBoundary
-    h hlin d hs hI heq hc hn hρ hρ1 havρ i) rfl (E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1
-    havρ i) E1 f hr1).quotientMap (Sum.inr ((E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1
-    havρ i).core
-    ((E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i).sphere 0 ((E.plugSideCapping h
-      hlin d hs hI heq hc hn hρ hρ1 havρ i).attaching 0 z, halfZero))))) = c.chart z.down.val
-  rw [← (E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ i).boundary_eq 0 z, hH, hcx,
-    E.plugCapChart_boundary_cap h hlin d hs hI heq hc hn hρ hρ1 havρ i z]
+  exact (he _).trans
+    ((congrArg H (boundaryCappingCore_right
+      C1 (Cᵢ) (Sᵢ) hC1 rfl rfl (Bᵢ) rfl (Kᵢ) E1 f hr0 hr1 _)).trans
+      ((congrArg (fun y => H ((P1).quotientMap (Sum.inr y)))
+        ((Kᵢ).boundary_eq 0 z).symm).trans
+        ((hH ((Kᵢ).cap 0 (closureSphereToBall z))).trans
+          ((congrArg R (E.plugCapChart_boundary_cap
+            h hlin d hs hI heq hc hn hρ hρ1 havρ i z)).symm.trans
+            (hcx z.down.val).symm))))
 
 end GC.Seifert.ElementaryPresentation

@@ -330,7 +330,7 @@ theorem stage_rank_eq_circle_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 
     (C.final_submersion_circle_BBP hβ2 hγ j hq hη)
   have e : Module.finrank ℝ ℝ² = gafStageDim 0 := by
     simp [gafStageDim]
-  exact e ▸ h
+  exact e.ge.trans h
 
 /-- **G2, edge: `rank Df₁ = 1`** at every point of the original edge plateau. -/
 theorem stage_rank_eq_edge_BBP (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ))
@@ -351,7 +351,7 @@ theorem stage_rank_eq_edge_BBP (hσ : σc ≤ 1 / 4) (hb' : b ≤ 1 / (1000 * Δ
     (C.final_submersion_edge_BBP hσ hb' j hq hη hh)
   have e : Module.finrank ℝ ℝ = gafStageDim 1 := by
     simp [gafStageDim]
-  exact e ▸ h
+  exact e.ge.trans h
 
 /-- **G2, slim: `rank Df₂ = 1`** at every point of the original slim plateau. -/
 theorem stage_rank_eq_slim_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
@@ -371,7 +371,7 @@ theorem stage_rank_eq_slim_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
   have h := C.stage_rank_ge_BBP 2 (S.slimKappa_BBP j) (C.stage_submersion_slim_final_BBP j hq hη)
   have e : Module.finrank ℝ ℝ = gafStageDim 2 := by
     simp [gafStageDim]
-  exact e ▸ h
+  exact e.ge.trans h
 
 end BoundaryGaf02ChainE
 

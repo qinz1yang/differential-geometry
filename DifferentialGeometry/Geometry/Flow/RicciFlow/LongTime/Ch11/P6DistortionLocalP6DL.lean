@@ -382,7 +382,7 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ((8 / ℓ) * (v - s)) := by
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hLcL : ENNReal.ofReal (Lc / Real.sqrt R) ≤ ENNReal.ofReal (L / Real.sqrt R) :=
-    ENNReal.ofReal_le_ofReal (by linarith)
+    ENNReal.ofReal_le_ofReal ((le_add_of_nonneg_right hℓ.le).trans hLc)
   refine H.firstExit_distance_stopped_C11SC2 j hℓ hτv hτ1 hv2 _ x hmargin ?_
   intro s hs hG z ξ hz
   have hs1 : H.time j.castSucc < s := hτ1.trans hs.1
@@ -405,7 +405,7 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
   have hbud' : (Ctime' : ℝ) * M * (v - s) ≤ 1 / 2 := by
     have hCM : (0 : ℝ) ≤ Ctime' * M := mul_nonneg Ctime'.coe_nonneg hM.le
     calc (Ctime' : ℝ) * M * (v - s) ≤ Ctime' * M * (v - τ) :=
-          mul_le_mul_of_nonneg_left (by linarith [hs.1]) hCM
+          mul_le_mul_of_nonneg_left (sub_le_sub_left hs.1.le v) hCM
       _ ≤ 1 / 2 := hbud
   have hxs : (H.event j).incoming.flow.scalar s x ≤ 2 * M :=
     H.scalar_le_two_mul_of_localDeriv_C11SC2 j hM hs1.le hs.2.le hv2 x hloc hxv hbud' s
@@ -428,10 +428,11 @@ theorem ObservedHistory.hdistL_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : ℝ
             (H.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt R) :=
           add_le_add le_rfl (ENNReal.ofReal_le_ofReal hLc)
   have hQs : 1 ≤ 2 * M * s := by
-    have := mul_le_mul_of_nonneg_left hs.1.le (by linarith : (0 : ℝ) ≤ 2 * M)
-    linarith
+    exact hMτ.trans (mul_le_mul_of_nonneg_left hs.1.le (mul_nonneg zero_le_two hM.le))
   exact H.endpointRicci_of_witness_P6DL haT hsT has hsmall hclock seedTrace ha₀ hpin y hgood j
-    hs1 hs2 haS hsσ hLs h1 h2 x (by linarith) (by linarith) hC2 hxs hℓ hℓM hℓr hKℓ hKr hKC hQs
+    hs1 hs2 haS hsσ hLs h1 h2 x (mul_pos zero_lt_two hM)
+    (hCgM.trans (by simpa only [two_mul] using
+      (le_add_of_nonneg_right hM.le : M ≤ M + M))) hC2 hxs hℓ hℓM hℓr hKℓ hKr hKC hQs
     hGx z ξ hz
 
 /-- **G2 `footprint_of_witness_P6DL`（`_P6DL`，PROVED）**：G1c + 顶时刻距离
@@ -490,7 +491,7 @@ theorem ObservedHistory.footprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : 
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hv0 : 0 ≤ Lv / Real.sqrt R := div_nonneg hLv0 hsR.le
   have hd0 : 0 ≤ (8 / ℓ) * (v - τ) :=
-    mul_nonneg (div_nonneg (by norm_num) hℓ.le) (by linarith)
+    mul_nonneg (div_nonneg (by norm_num) hℓ.le) (sub_nonneg.mpr hτv)
   have hmargin : riemannianEDistOf ((H.event j).incoming.flow.base.metric v)
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal ((8 / ℓ) * (v - τ)) <
       riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
@@ -515,7 +516,7 @@ theorem ObservedHistory.footprint_of_witness_P6DL {eps C1' C2' : ℝ} {Ctime' : 
     hmargin
   intro s hs
   have hvs : (8 / ℓ) * (v - s) ≤ (8 / ℓ) * (v - τ) :=
-    mul_le_mul_of_nonneg_left (by linarith [hs.1]) (div_nonneg (by norm_num) hℓ.le)
+    mul_le_mul_of_nonneg_left (sub_le_sub_left hs.1 v) (div_nonneg (by norm_num) hℓ.le)
   exact (hdist s hs).trans ((add_le_add le_rfl (ENNReal.ofReal_le_ofReal hvs)).trans hmargin.le)
 
 end Window

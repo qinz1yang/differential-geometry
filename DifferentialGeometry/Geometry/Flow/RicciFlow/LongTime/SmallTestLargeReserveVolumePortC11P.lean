@@ -64,6 +64,11 @@ private theorem closed_ball_iff {P₀ P₁ : OrientedThreeStage.{u}} {r : ℝ} (
   cases eq_of_heq hz
   rfl
 
+private theorem scaled_sqrt_sq {r q : ℝ} (hq : 0 ≤ q) :
+    r ^ 4 * q = (r ^ 2 * Real.sqrt q) ^ 2 := by
+  rw [mul_pow, Real.sq_sqrt hq]
+  ring
+
 /-- An existing test below the seed scale has uniform volume when the same
 pre-fine reserve is at least that scale. The low-center case uses the actual
 spatial gradient and pinching at the query, including surgery births. -/
@@ -185,12 +190,13 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
     have hMr : M * r ^ 2 ≤ cSpatial ^ 2 := by
       calc
         M * r ^ 2 = (r * Real.sqrt M) ^ 2 := by
-          rw [mul_pow, Real.sq_sqrt hMpos.le]
-          ring
-        _ ≤ cSpatial ^ 2 := pow_le_pow_left₀ (by positivity) hfitr 2
+          rw [mul_pow, Real.sq_sqrt hMpos.le, mul_comm]
+        _ ≤ cSpatial ^ 2 :=
+          pow_le_pow_left₀ (mul_nonneg hr.le (Real.sqrt_nonneg M)) hfitr 2
     have hgradScale : (C.Cgrad : ℝ) * r * Real.sqrt M ≤ 1 / 4 := by
       calc
-        (C.Cgrad : ℝ) * r * Real.sqrt M = C.Cgrad * (r * Real.sqrt M) := by ring
+        (C.Cgrad : ℝ) * r * Real.sqrt M = C.Cgrad * (r * Real.sqrt M) :=
+          mul_assoc _ _ _
         _ ≤ C.Cgrad * cSpatial := mul_le_mul_of_nonneg_left hfitr C.Cgrad.coe_nonneg
         _ ≤ 1 / 4 := hGradCap
     have hpinchN := hpinch W (S.successor j) hshift hoffset hshift_nonneg
@@ -258,19 +264,19 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
         calc
           _ ≤ Kphi * max (metricScalarAt gN z) 1 := hRm z
           _ ≤ Kphi * (4 * M) := mul_le_mul_of_nonneg_left hmaxBound hKphi.le
-          _ = 4 * Kphi * M := by ring
+          _ = 4 * Kphi * M := by ac_rfl
       have hscaled : r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z)) ≤ 1 / 2 := by
         calc
           _ ≤ r ^ 2 * (4 * Kphi * M) := mul_le_mul_of_nonneg_left hsqrt (sq_nonneg r)
-          _ = 4 * (Kphi * (M * r ^ 2)) := by ring
+          _ = 4 * (Kphi * (M * r ^ 2)) := by ac_rfl
           _ ≤ 4 * (Kphi * cSpatial ^ 2) :=
             mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hMr hKphi.le) (by norm_num)
           _ ≤ 1 / 2 := by linarith only [hPhiCap]
       calc
-        _ = (r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z))) ^ 2 := by
-          rw [mul_pow, Real.sq_sqrt (normSq0S_nonneg _ _ _ _)]
-          ring
-        _ ≤ ((1 : ℝ) / 2) ^ 2 := pow_le_pow_left₀ (by positivity) hscaled 2
+        _ = (r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z))) ^ 2 :=
+          scaled_sqrt_sq (normSq0S_nonneg _ _ _ _)
+        _ ≤ ((1 : ℝ) / 2) ^ 2 :=
+          pow_le_pow_left₀ (mul_nonneg (sq_nonneg r) (Real.sqrt_nonneg _)) hscaled 2
         _ = 1 / 4 := by norm_num
     have hcontactN (z : (N.toHistory.stageAt τ).Carrier)
         (hz : r ^ 4 * normSq0S gN z 4 (metricRm04At gN z) = 1) :
@@ -284,17 +290,17 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
         have hscaled : r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z)) ≤ 1 / 8 := by
           calc
             _ ≤ r ^ 2 * (Kphi * M) := mul_le_mul_of_nonneg_left hsqrt (sq_nonneg r)
-            _ = Kphi * (M * r ^ 2) := by ring
+            _ = Kphi * (M * r ^ 2) := by ac_rfl
             _ ≤ Kphi * cSpatial ^ 2 := mul_le_mul_of_nonneg_left hMr hKphi.le
             _ ≤ 1 / 8 := hPhiCap
         have hsq : (r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z))) ^ 2 = 1 := by
           calc
-            _ = r ^ 4 * normSq0S gN z 4 (metricRm04At gN z) := by
-              rw [mul_pow, Real.sq_sqrt (normSq0S_nonneg _ _ _ _)]
-              ring
+            _ = r ^ 4 * normSq0S gN z 4 (metricRm04At gN z) :=
+              (scaled_sqrt_sq (normSq0S_nonneg _ _ _ _)).symm
             _ = 1 := hz
-        have hup := pow_le_pow_left₀ (by positivity :
-          0 ≤ r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z))) hscaled 2
+        have hup := pow_le_pow_left₀
+          (mul_nonneg (sq_nonneg r) (Real.sqrt_nonneg
+            (normSq0S gN z 4 (metricRm04At gN z)))) hscaled 2
         rw [hsq] at hup
         norm_num at hup
       exact PreparedSpatialStepRetention.exists_spatialWitness_at_own_threshold W τ htop z hhigh

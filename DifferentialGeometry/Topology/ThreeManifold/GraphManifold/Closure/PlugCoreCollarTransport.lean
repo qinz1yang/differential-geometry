@@ -224,12 +224,14 @@ theorem plugCoreCollarTransport_collar_target (i : Fin 2) :
   let A := ((Bᵢ i).tori.collar 0).trans
     (E.plugCoreCollarTransport h hlin d hs hI heq hc hn hρ hρ1 havρ i)
   let R := (Kᵢ i).retained.collar 0
-  rw [← A.image_source_eq_target, ← R.image_source_eq_target]
-  rw [E.plugCoreCollarTransport_collar_source h hlin d hs hI heq hc hn hρ hρ1 havρ i,
-    (Kᵢ i).retained.source_eq 0]
-  apply image_congr
-  intro p hp
-  exact E.plugCoreCollarTransport_collar_apply h hlin d hs hI heq hc hn hρ hρ1 havρ i p hp
+  calc
+    A.target = A '' halfCollarSource := A.image_source_eq_target.symm.trans
+      (congrArg (Set.image A)
+        (E.plugCoreCollarTransport_collar_source h hlin d hs hI heq hc hn hρ hρ1 havρ i))
+    _ = R '' halfCollarSource := image_congr
+      (E.plugCoreCollarTransport_collar_apply h hlin d hs hI heq hc hn hρ hρ1 havρ i)
+    _ = R.target := (congrArg (Set.image R) ((Kᵢ i).retained.source_eq 0).symm).trans
+      R.image_source_eq_target
 
 variable {E h hlin d hs hI heq hc hn hρ hρ1 havρ}
 

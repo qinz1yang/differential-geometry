@@ -178,12 +178,13 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
   have hC1 : 1 ≤ C := hC ▸ le_max_left _ _
   have hC0 : max (2 * |C1|) C2 ≤ C := hC ▸ le_max_right _ _
   have hC00 : 0 ≤ max (2 * |C1|) C2 := le_max_of_le_left (by positivity)
-  have hDe : 0 ≤ D + 2 * eps⁻¹ := by have := inv_pos.mpr heps; linarith
+  have hDe : 0 ≤ D + 2 * eps⁻¹ := by
+    linarith only [hD, inv_pos.mpr heps]
   obtain ⟨qW, hqW⟩ : ∃ qW : ℝ,
       qW = max Cs ((Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C)) ^ 2) := ⟨_, rfl⟩
   have hxnn : 0 ≤ Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C) :=
     mul_nonneg (Real.exp_pos 1).le
-      (add_nonneg (by linarith) (mul_nonneg hDe (Real.sqrt_nonneg _)))
+      (add_nonneg (by linarith only [hC1]) (mul_nonneg hDe (Real.sqrt_nonneg _)))
   have hqWsq : (Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C)) ^ 2 ≤ qW :=
     hqW ▸ le_max_right _ _
   have hqWs : Cs ≤ qW := hqW ▸ le_max_left _ _
@@ -208,10 +209,10 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
       have hs' : (t₀ n - t n) * R n ≤ s :=
         (le_div_iff₀ (hR n)).mp (show t₀ n - t n ≤ s / R n by
           have : t₀ n ≤ (t n : ℝ) + s / R n := hs
-          linarith)
-      linarith
+          linarith only [this])
+      linarith only [hs']
     · refine ⟨i, ?_⟩
-      have : s / R n = (H n).time i - t n := by linarith
+      have : s / R n = (H n).time i - t n := by linarith only [hi]
       change R n * ((H n).time i - t n) = s
       rw [← this, mul_div_assoc']
       exact mul_div_cancel_left₀ s (hR n).ne'
@@ -227,7 +228,10 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     filter_upwards [hblock k] with n hn q hq x
     obtain ⟨-, -, -, ⟨a, -, ha, fs, hfs, -, -, -, hp⟩, -⟩ := hn
     have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by have := hq.1; push_cast at this ⊢; linarith, hq.2⟩
+      ⟨by
+        have hqlo := hq.1
+        push_cast at hqlo ⊢
+        linarith only [hqlo, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hq.2⟩
     have hv := ObservedHistory.mem_Icc_of_mem_window (hR n) ha hqθ
     let v : Icc (0 : ℝ) (H n).horizon :=
       ⟨(t n : ℝ) + q / R n, a.2.1.trans hv.1, hv.2.trans (t n).2.2⟩
@@ -262,7 +266,10 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     obtain ⟨hWset, -, h0eq, ⟨a, -, ha, fs, hfs, hinj, -, -, hp⟩, -⟩ := hn
     obtain ⟨hst₀, hne⟩ := hEs n s hs.2 hsE
     have hs' : s ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=
-      ⟨by have := hs.1; push_cast at this ⊢; linarith, hs.2⟩
+      ⟨by
+        have hslo := hs.1
+        push_cast at hslo ⊢
+        linarith only [hslo, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hs.2⟩
     have hzpos : 0 < metricScalarAt (h k n s) z := hqW0.trans_lt hqz
     have hcpt : IsCompact (riemannianClosedBallOf (h k n 0) z 1) := by
       have hdom : (t n : ℝ) + 0 / R n ∈ (H n).stageDomain ((H n).activeStage (t n)) := by
@@ -285,7 +292,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
         _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) + 1) :=
             (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
         _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
-            (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
+            (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith only)
     have hsmall : Real.exp 1 * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) *
         Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k n s) z) := by
       refine lt_of_le_of_lt ?_ ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
@@ -299,7 +306,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     · have hw0 : 0 < metricScalarAt (h k n s) w := by
         by_contra hneg
         have := mul_nonpos_of_nonneg_of_nonpos hC00 (not_lt.mp hneg)
-        linarith
+        linarith only [hzpos, h2, this]
       refine Or.inr (Or.inl ⟨w, hw, h2.trans (mul_le_mul_of_nonneg_right hC0 hw0.le),
         h3.trans (mul_le_mul_of_nonneg_right hC0 hzpos.le), h4.trans_le ?_⟩)
       exact ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hC0 (Real.sqrt_nonneg _))
@@ -314,7 +321,10 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before 
     obtain ⟨hst₀, hne⟩ := hEs n s hs.2.le hsE
     exact abs_derivWithin_scalar_le_of_survivor_maps_of_lt (H n) (t n) (hR n) Ctime.2
       (by rw [mul_comm]; exact hqcan n) a ha fs hfs hp (hderiv n)
-      ⟨by have := hs.1; push_cast at this ⊢; linarith, hs.2.le⟩ hst₀ (hreg n s hne) z hz
+      ⟨by
+        have hslo := hs.1
+        push_cast at hslo ⊢
+        linarith only [hslo, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hs.2.le⟩ hst₀ (hreg n s hne) z hz
   exact hB11 hf F Cd hcan hPc hconn hV hVF hφF hG0 hG hψ hconv
     (fun k => (hblock k).mono fun n hn => hn.2.1) hRlim hPhi hpinchW hlip hsliver hE heps hepsW'
     hC1 hW hder

@@ -488,8 +488,27 @@ theorem circle_isManifold (A : SmoothStageBasesOn74 C) :
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ²)
         𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase_BAS 0 → _) y) :=
-  ⟨linearIsManifold_R74 _ _ _ _ _ _ _ _ _ _, contMDiff_linearInclusion_R74 _ _ _ _ _ _ _ _ _ _,
-    mfderiv_linearInclusion_injective_R74 _ _ _ _ _ _ _ _ _ _⟩
+  ⟨linearIsManifold_R74 (C.finalBase_BAS 0)
+      (fun j => (ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
+      (fun j => C.Θ_BAS 0 ∘ A.circleChart j)
+      (fun j => markedCondition_BPRE (gafCircleVector P.toLocalChartPackets j)
+        (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1) (11 / 2 * 1)
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.circle_smooth A.charts.circle_param
+      A.charts.circle_coord A.charts.circle_cover,
+    contMDiff_linearInclusion_R74 (C.finalBase_BAS 0)
+      (fun j => (ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
+      (fun j => C.Θ_BAS 0 ∘ A.circleChart j)
+      (fun j => markedCondition_BPRE (gafCircleVector P.toLocalChartPackets j)
+        (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1) (11 / 2 * 1)
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.circle_smooth A.charts.circle_param
+      A.charts.circle_coord A.charts.circle_cover,
+    fun y => mfderiv_linearInclusion_injective_R74 (C.finalBase_BAS 0)
+      (fun j => (ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
+      (fun j => C.Θ_BAS 0 ∘ A.circleChart j)
+      (fun j => markedCondition_BPRE (gafCircleVector P.toLocalChartPackets j)
+        (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1) (11 / 2 * 1)
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.circle_smooth A.charts.circle_param
+      A.charts.circle_coord A.charts.circle_cover y⟩
 
 /-- `W₂` is a smooth manifold of dimension 1 and its inclusion is a smooth immersion. -/
 theorem edge_isManifold (A : SmoothStageBasesOn74 C) :
@@ -500,8 +519,30 @@ theorem edge_isManifold (A : SmoothStageBasesOn74 C) :
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ)
         𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase_BAS 1 → _) y) :=
-  ⟨linearIsManifold_R74 _ _ _ _ _ _ _ _ _ _, contMDiff_linearInclusion_R74 _ _ _ _ _ _ _ _ _ _,
-    mfderiv_linearInclusion_injective_R74 _ _ _ _ _ _ _ _ _ _⟩
+  ⟨linearIsManifold_R74 (C.finalBase_BAS 1)
+      (fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+      (fun j => C.Θ_BAS 1 ∘ A.edgeChart j)
+      (fun j => markedCondition_BPRE
+        (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+        (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ) (11 / 2 * Δ)
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.edge_smooth A.charts.edge_param
+      A.charts.edge_coord A.charts.edge_cover,
+    contMDiff_linearInclusion_R74 (C.finalBase_BAS 1)
+      (fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+      (fun j => C.Θ_BAS 1 ∘ A.edgeChart j)
+      (fun j => markedCondition_BPRE
+        (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+        (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ) (11 / 2 * Δ)
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.edge_smooth A.charts.edge_param
+      A.charts.edge_coord A.charts.edge_cover,
+    fun y => mfderiv_linearInclusion_injective_R74 (C.finalBase_BAS 1)
+      (fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+      (fun j => C.Θ_BAS 1 ∘ A.edgeChart j)
+      (fun j => markedCondition_BPRE
+        (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
+        (gafEdgeMarker P.toLocalChartFamily P.zero j) (ρ j.1) Δ) (11 / 2 * Δ)
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.edge_smooth A.charts.edge_param
+      A.charts.edge_coord A.charts.edge_cover y⟩
 
 /-- `W₃` is a smooth manifold of dimension 1 and its inclusion is a smooth immersion. -/
 theorem slim_isManifold (A : SmoothStageBasesOn74 C) :
@@ -512,8 +553,30 @@ theorem slim_isManifold (A : SmoothStageBasesOn74 C) :
       ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ)
         𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
         (Subtype.val : C.finalBase_BAS 2 → _) y) :=
-  ⟨linearIsManifold_R74 _ _ _ _ _ _ _ _ _ _, contMDiff_linearInclusion_R74 _ _ _ _ _ _ _ _ _ _,
-    mfderiv_linearInclusion_injective_R74 _ _ _ _ _ _ _ _ _ _⟩
+  ⟨linearIsManifold_R74 (C.finalBase_BAS 2)
+      (fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+      (fun j => C.Θ_BAS 2 ∘ A.slimChart j)
+      (fun j => markedCondition_BPRE
+        (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+        (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)) (11 / 2 * (10 ^ 5 * Δ))
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.slim_smooth A.charts.slim_param
+      A.charts.slim_coord A.charts.slim_cover,
+    contMDiff_linearInclusion_R74 (C.finalBase_BAS 2)
+      (fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+      (fun j => C.Θ_BAS 2 ∘ A.slimChart j)
+      (fun j => markedCondition_BPRE
+        (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+        (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)) (11 / 2 * (10 ^ 5 * Δ))
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.slim_smooth A.charts.slim_param
+      A.charts.slim_coord A.charts.slim_cover,
+    fun y => mfderiv_linearInclusion_injective_R74 (C.finalBase_BAS 2)
+      (fun j => (ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+      (fun j => C.Θ_BAS 2 ∘ A.slimChart j)
+      (fun j => markedCondition_BPRE
+        (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily P.zero j))
+        (gafSlimMarker P.toLocalChartFamily P.zero j) (ρ j.1) (10 ^ 5 * Δ)) (11 / 2 * (10 ^ 5 * Δ))
+      (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.slim_smooth A.charts.slim_param
+      A.charts.slim_coord A.charts.slim_cover y⟩
 
 /-- Row 2: on a native patch, `Θ_st` is the smooth parametrization `Θ ∘ chart_j` after the linear
 coordinate `κ_j`, with values in `W₁ ∩ {marked j}` — the later map is a smooth embedding of the

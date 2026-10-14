@@ -286,22 +286,21 @@ theorem exists_regional_slimFamily_BDRY4 {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
       properSpace_rescale_of_properSpace mX (ρ j)⁻¹ (inv_pos.mpr (hρpos j)) ‹_›
     let c' := c.withFormulaCutoffProper_BDRY4 hΔpos
     obtain ⟨-, hP⟩ := hfib (β 1) hβ1 hβf1 X gR hnR o j hvol hcurv hsecR Z z αs hD
-    have hM := hmod (β 1) hβ1 hβm1 X gR hnR o j hvol hcurv hsecR Z z αs hD c'
     obtain ⟨P, hPc⟩ := hP c'
-    obtain ⟨Mod⟩ := hM
+    obtain ⟨Mod⟩ := hmod (β 1) hβ1 hβm1 X gR hnR o j hvol hcurv hsecR Z z αs hD c'
     have hcut : P.cutoff = P.toSlimChart.formulaCutoff := by
       have h1 : P.cutoff = P.toSlimChart.cutoff := rfl
       rw [h1, hPc]
       rfl
     exact ⟨@SlimCentreOn.mk X mX _ _ _ _ g hmetric ρ hρpos (β 1) Δ σs K j Z mZ z hD αs P
       (hPc ▸ Mod), hcut⟩
-  choose sc hsc using hscent
+  let sc := fun j (hj : j ∈ Js) => (hscent j hj).choose
   exact ⟨{ centres := Js
            finite_centres := hJsfin
            centres_subset := hJsS
            disjoint_centres := hJsdisj
            covers := fun p hp hsl => hJscov p ⟨hp.1, hp.2, hsl⟩
            centre := sc
-           multiplicity := hJsmult }, hsc⟩
+           multiplicity := hJsmult }, fun j hj => (hscent j hj).choose_spec⟩
 
 end DifferentialGeometry.Geometry.Collapse

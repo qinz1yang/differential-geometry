@@ -107,7 +107,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) < Tstar := fun k => (hcτ k).trans (hτsT k)
   have hcT : ∀ s ∈ Ioc (-Tstar) 0, ∃ k : ℕ, -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) < s := fun s hs =>
-    (hcex (-s) (by linarith [hs.1])).imp fun _ hk => by linarith
+    (hcex (-s) (by linarith only [hs.1])).imp fun _ hk => by linarith only [hk]
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono
     (fun n => ((hq n).1.trans_lt (hq n).2).le)
     (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
@@ -136,7 +136,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     obtain ⟨k, hk⟩ := hVcover x
-    have heq := (hGlres k 0 ⟨by linarith [hc0 k], le_rfl⟩).trans (hG0 k)
+    have heq := (hGlres k 0 ⟨by linarith only [hc0 k], le_rfl⟩).trans (hG0 k)
     exact congrArg (fun q : SmoothRiemannianMetric ThreeModel (V k) => q.inner ⟨x, hk⟩ v w) heq
   have hconvG : ∀ k (K' : Set (V k)), IsCompact K' → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j₀ : ℕ, ∀ i ≥ j₀, ∃ hi : N k ≤ ψ₁ i,
@@ -184,14 +184,14 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
         (le_div_iff₀ hRm).mp (show (t (σ m) : ℝ) - t (σ m) ≤
             s / R (σ m) by
           have : (t (σ m) : ℝ) ≤ (t (σ m) : ℝ) + s / R (σ m) := hs
-          linarith)
-      linarith
+          linarith only [this])
+      linarith only [hs']
     · refine ⟨i, ?_⟩
       have hi' : (t (σ m) : ℝ) + s / R (σ m) =
           (H (σ m)).toHistory.time i := hi
       have : s / R (σ m) =
           (H (σ m)).toHistory.time i - t (σ m) := by
-        linarith
+        linarith only [hi']
       change R (σ m) *
         ((H (σ m)).toHistory.time i - t (σ m)) = s
       rw [← this, mul_div_assoc']
@@ -259,7 +259,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
       rw [hj.1] at hx'
       exact hb (show riemannianEDistOf _ _ _ ≤ _ from le_of_lt hx'))
     hT hτs0 hcτ hcmono hcT hGl0 hGlsol hψ₁ hconvG hsol hRσ hphi
-    (fun k => (hpinchW k).mono fun _ hn s hs x => hn s ⟨by linarith [hs.1, hcτ k], hs.2⟩ x)
+    (fun k => (hpinchW k).mono fun _ hn s hs x => hn s ⟨by linarith only [hs.1, hcτ k], hs.2⟩ x)
     hlip hgapσ hE' hεX hC1 (by positivity : (0 : ℝ) < κ / 250) hW hderiv
     (fun hcomplete =>
       parabolicallyKappaNoncollapsedBelowScale_of_local_flow_limit_on_openClosed
@@ -340,8 +340,8 @@ theorem exists_subseq_all_depth_or_maximal_window_at_birth
         ObservedHistory.DepthExtendable.comp (hext T hTpos hTT) hψ₁
     · intro χ hχ T hTT he
       apply hmax (ψ₁ ∘ χ) (hψ₁.comp hχ) T hTT
-      simpa only [Function.comp_assoc] using he
-    · simpa only [Function.comp_apply] using hanc
+      exact he
+    · exact hanc
 
 end RetainedCoreHistory
 

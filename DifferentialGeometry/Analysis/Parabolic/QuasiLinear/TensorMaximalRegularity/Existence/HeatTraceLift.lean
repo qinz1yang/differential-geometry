@@ -269,9 +269,7 @@ theorem exists_heat_vector_trace_lift_of_l2_coefficients
       have hdT : d ≤ T := min_le_right _ _
       have hDc : 0 ≤ d - c := sub_nonneg.mpr hcd.le
       have hDδ : d - c ≤ δ := by
-        have h := min_le_left (c + δ) T
-        dsimp only [d]
-        linarith
+        exact (sub_le_iff_le_add').2 (min_le_left (c + δ) T)
       have hsmallh := hwindowh c d hcI.1 hdT hDc (hDδ.trans (min_le_left _ _))
       have hsmalll := hwindowl c d hcI.1 hdT hDc (hDδ.trans (min_le_right _ _))
       obtain ⟨FH, _, _, htrace⟩ := exists_heat_vector_trace_lift_on_Icc
@@ -374,8 +372,10 @@ theorem exists_heat_vector_forcing_lift_of_l2_coefficients
     · have heq : d i = c i := le_antisymm (le_of_not_gt hpos) (hcd i)
       refine ⟨0, ?_⟩
       rw [map_zero]
+      have hμ : timeMeasure (d i - c i) = 0 := by
+        simp [timeMeasure, heq]
       apply Lp.ext
-      simp [timeMeasure, heq, Filter.EventuallyEq]
+      simp only [hμ, Filter.EventuallyEq, ae_zero, Filter.eventually_bot]
   choose v hv using hlocal
   have hcover : ∀ᵐ t ∂timeMeasure T,
       t ∈ ⋃ i : Fin (n + 1), Icc (c i) (d i) := by

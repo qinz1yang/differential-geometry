@@ -192,12 +192,12 @@ theorem egp06_tags_KC4_BAUGP
       (¬ egpModelListed_BAUGP P.toLocalPacketsOnB P.zero i t →
         x ∉ tsupport (cgpCutoff_BAUGP P.toLocalPacketsOnB P.zero t) ∨
           t ∉ cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   have hmargin : ∀ j ∈ P.edgeB.centres, tsupport (P.edgeB.cutoff_BAUGA j) ⊆
       ball j (100 * Δ * ρ j) := fun j hj => (LocalPacketsOnB.tsupport_edgeB_cutoff_subset_BAUGA
@@ -215,22 +215,22 @@ theorem egp06_tags_KC4_BAUGP
       |mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x w| ≤ 2 := by
     intro w hw
     refine (P.edgeB.abs_deriv_le_max_KC4_BAUGP hi hx w hw).trans ?_
-    exact max_le (by linarith) (by norm_num)
+    exact max_le (by linarith only [hσc]) (by norm_num)
   -- zero clauses on `D_i`
   have hT0 : 0 < T := by
     have : (0 : ℝ) < 1600 * (1000000 * Δ) := by positivity
-    linarith
+    linarith only [this, hT]
   have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * Λ) ≤ 1 / 40 := by
     have h1 : 20 * Δ / T ≤ 1 / 80000 := by
       rw [div_le_iff₀ hT0]
-      linarith
-    have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith
-    linarith
+      linarith only [hT, hΔ0]
+    have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith only [hLΛ]
+    linarith only [h1, h2]
   obtain ⟨-, hcl⟩ := zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i (by positivity) hsmall
   have hT20 : 1 ≤ T / 20 := by
     rw [le_div_iff₀ (by norm_num)]
-    have : (20 : ℝ) ≤ 1600 * (1000000 * Δ) := by nlinarith
-    linarith
+    have : (20 : ℝ) ≤ 1600 * (1000000 * Δ) := by linarith only [hΔ]
+    linarith only [this, hT]
   obtain ⟨sgn, hsgn⟩ : ∃ f : CGPTag_BAUGP P.toLocalPacketsOnB P.zero → ℝ,
       f = egpTagSign_KC4_BAUGP P.toLocalPacketsOnB P.zero aS aE aZ := ⟨_, rfl⟩
   obtain ⟨c, hcdef⟩ : ∃ f : CGPTag_BAUGP P.toLocalPacketsOnB P.zero → ℝ,
@@ -251,10 +251,10 @@ theorem egp06_tags_KC4_BAUGP
         ⟨y₀, hsl.1 hy1, hy2⟩
       have hΛ1 : 250 * (Λ * (20 * Δ)) ≤ 1 := by
         have e : Λ * (20 * Δ) = 1 / 50000 * (1000000 * Δ * Λ) := by ring
-        linarith
+        linarith only [e, hLΛ]
       have hΛ2 : 250 * (Λ * (910000 * Δ)) ≤ 1 := by
         have e : Λ * (910000 * Δ) = 91 / 100 * (1000000 * Δ * Λ) := by ring
-        linarith
+        linarith only [e, hLΛ]
       exact (support_meeting_sharp_bounds hρL hri (hρ j.1) (a := 20 * Δ) (c := 910000 * Δ)
         (by positivity) (by positivity) (by rw [hc]; exact hΛ1) (by rw [hc]; exact hΛ2) hm).1.le
     obtain ⟨ha, hEC⟩ := hEs j.1 hjc hjl.2
@@ -289,12 +289,12 @@ theorem egp06_tags_KC4_BAUGP
         hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j.1 (15 * Δ * ρ j.1) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
       refine ⟨y₀, closedBall_subset_closedBall ?_ h14, hy2⟩
-      nlinarith [hρ j.1]
+      nlinarith only [hΔ0, hρ j.1]
     obtain ⟨hs1, -, -, hsub⟩ := edge_comparison_list_edge_bounds hρL hri (hρ j.1) hΔ hLΛ' hm
     have hxj : x ∈ ball j.1 (100 * Δ * ρ j.1) := by
       have h57 : dist x j.1 < 57 * Δ * ρ j.1 := hsub hxD
       have hΔρj : 0 < Δ * ρ j.1 := mul_pos hΔ0 (hρ j.1)
-      exact mem_ball.mpr (by linarith)
+      exact mem_ball.mpr (by linarith only [h57, hΔρj])
     have hjl' : j.1 ∈ egpEdgeList_BAUGP P.toLocalPacketsOnB i := hl.resolve_left hji
     obtain ⟨ha, hEC⟩ := hEe j.1 hjl'
     have hsg : sgn (.inr (.inr (.inl j))) = aE j.1 := by
@@ -396,13 +396,13 @@ theorem egp06_point_KC4_BAUGP
             (egpTagShift_KC4_BAUGP P.toLocalPacketsOnB P.zero i)) (P.edgeB.coord_BAUGA i x)
             (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x w)‖ ≤
           (egp02ListBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   have hF : MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²))
       (cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero) x :=
-    (contMDiff_cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero hΔ0 (by linarith)
+    (contMDiff_cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero hΔ0 (by linarith only [he])
       (fun j hj => (LocalPacketsOnB.tsupport_edgeB_cutoff_subset_BAUGA P.toLocalPacketsOnB hΛ hΔ0
           hμ hτ hΔΛ hj).2.2) x).mdifferentiableAt (by simp)
   have htag := fun t => egp06_tags_KC4_BAUGP P hΛ hΔ hLΛ hμ hτ he hT hσc hθ0 hθ1 hi aS aE aZ hEe hEs

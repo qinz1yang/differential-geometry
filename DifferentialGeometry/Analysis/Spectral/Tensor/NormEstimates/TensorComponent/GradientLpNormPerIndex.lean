@@ -153,8 +153,11 @@ private lemma norm_sq_map_neg_sum_add_sum_le
   classical
   set u : X := - (∑ i : Fin r', a i) + (∑ l : Fin s', c l) with hu_def
   have hFu_sq : ‖F u‖ ^ 2 ≤ C ^ 2 * ‖u‖ ^ 2 := by
-    have hsq := mul_self_le_mul_self (norm_nonneg (F u)) (hF u)
-    nlinarith [hsq, sq_nonneg C, norm_nonneg u]
+    calc
+      ‖F u‖ ^ 2 ≤ (C * ‖u‖) ^ 2 := by
+        simpa only [pow_two] using
+          mul_self_le_mul_self (norm_nonneg (F u)) (hF u)
+      _ = C ^ 2 * ‖u‖ ^ 2 := mul_pow C ‖u‖ 2
   have hu_split : ‖u‖ ^ 2 ≤
       2 * (‖∑ i : Fin r', a i‖ ^ 2 + ‖∑ l : Fin s', c l‖ ^ 2) := by
     simpa [hu_def] using norm_sq_neg_sum_add_sum_le_two_mul a c
@@ -168,12 +171,18 @@ private lemma norm_sq_map_neg_sum_add_sum_le
       (s := (Finset.univ : Finset (Fin s'))) c
   have ha_each : ∀ i, ‖a i‖ ^ 2 ≤ M ^ 2 * t ^ 2 := by
     intro i
-    have hsq := mul_self_le_mul_self (norm_nonneg (a i)) (ha i)
-    nlinarith [hsq]
+    calc
+      ‖a i‖ ^ 2 ≤ (M * t) ^ 2 := by
+        simpa only [pow_two] using
+          mul_self_le_mul_self (norm_nonneg (a i)) (ha i)
+      _ = M ^ 2 * t ^ 2 := mul_pow M t 2
   have hc_each : ∀ l, ‖c l‖ ^ 2 ≤ M ^ 2 * t ^ 2 := by
     intro l
-    have hsq := mul_self_le_mul_self (norm_nonneg (c l)) (hc l)
-    nlinarith [hsq]
+    calc
+      ‖c l‖ ^ 2 ≤ (M * t) ^ 2 := by
+        simpa only [pow_two] using
+          mul_self_le_mul_self (norm_nonneg (c l)) (hc l)
+      _ = M ^ 2 * t ^ 2 := mul_pow M t 2
   have ha_total : ∑ i : Fin r', ‖a i‖ ^ 2 ≤
       (r' : ℝ) * (M ^ 2 * t ^ 2) := by
     have hle := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin r')))
@@ -187,11 +196,29 @@ private lemma norm_sq_map_neg_sum_add_sum_le
   have hMt : 0 ≤ M ^ 2 * t ^ 2 := mul_nonneg (sq_nonneg M) (sq_nonneg t)
   have hu_bound : ‖u‖ ^ 2 ≤
       2 * ((r' : ℝ) + (s' : ℝ)) * (((r' : ℝ) + (s' : ℝ)) * M ^ 2 * t ^ 2) := by
-    nlinarith [hu_split, ha_sum, hc_sum, ha_total, hc_total,
-      Finset.sum_nonneg (s := (Finset.univ : Finset (Fin r')))
-        (fun i _ => sq_nonneg ‖a i‖),
-      Finset.sum_nonneg (s := (Finset.univ : Finset (Fin s')))
-        (fun l _ => sq_nonneg ‖c l‖), hMt]
+    have hr : 0 ≤ (r' : ℝ) := Nat.cast_nonneg r'
+    have hs : 0 ≤ (s' : ℝ) := Nat.cast_nonneg s'
+    have ha_bound := ha_sum.trans (mul_le_mul_of_nonneg_left ha_total hr)
+    have hc_bound := hc_sum.trans (mul_le_mul_of_nonneg_left hc_total hs)
+    have h_card_sq : (r' : ℝ) ^ 2 + (s' : ℝ) ^ 2 ≤
+        ((r' : ℝ) + (s' : ℝ)) ^ 2 := by
+      calc
+        (r' : ℝ) ^ 2 + (s' : ℝ) ^ 2 ≤
+            (r' : ℝ) ^ 2 + (s' : ℝ) ^ 2 + 2 * (r' : ℝ) * (s' : ℝ) :=
+          le_add_of_nonneg_right (mul_nonneg (mul_nonneg (by norm_num) hr) hs)
+        _ = ((r' : ℝ) + (s' : ℝ)) ^ 2 := by ring
+    calc
+      ‖u‖ ^ 2 ≤ 2 * (‖∑ i : Fin r', a i‖ ^ 2 + ‖∑ l : Fin s', c l‖ ^ 2) :=
+        hu_split
+      _ ≤ 2 * ((r' : ℝ) * ((r' : ℝ) * (M ^ 2 * t ^ 2)) +
+          (s' : ℝ) * ((s' : ℝ) * (M ^ 2 * t ^ 2))) :=
+        mul_le_mul_of_nonneg_left (add_le_add ha_bound hc_bound) (by norm_num)
+      _ = 2 * (((r' : ℝ) ^ 2 + (s' : ℝ) ^ 2) * (M ^ 2 * t ^ 2)) := by ring
+      _ ≤ 2 * (((r' : ℝ) + (s' : ℝ)) ^ 2 * (M ^ 2 * t ^ 2)) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_right h_card_sq hMt) (by norm_num)
+      _ = 2 * ((r' : ℝ) + (s' : ℝ)) *
+          (((r' : ℝ) + (s' : ℝ)) * M ^ 2 * t ^ 2) := by ring
   calc
     ‖F (- (∑ i : Fin r', a i) + (∑ l : Fin s', c l))‖ ^ 2
         = ‖F u‖ ^ 2 := by rw [hu_def]

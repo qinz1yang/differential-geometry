@@ -230,7 +230,7 @@ theorem FirstStagePlanes_PLN.zero_block
               (ℝ² × ℝ)) :
                   BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                       (ℝ² × ℝ)) := by
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hk := (Set.Finite.mem_toFinset _).mp k.2
   have hR := (P.zero.zero k.1 hk).radius_pos
   have hRT : 0 < (P.zero.zero k.1 hk).radius / T := div_pos hR hT
@@ -245,14 +245,15 @@ theorem FirstStagePlanes_PLN.zero_block
   have hρp' : 200 * ((P.zero.zero k.1 hk).radius / T) < ρ p := by
     have : 200 * (P.zero.zero k.1 hk).radius / T = 200 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
-    linarith
+    linarith only [hρp, this]
   have hρq : 20 * (P.zero.zero k.1 hk).radius / T < ρ q := by
     have : 20 * (P.zero.zero k.1 hk).radius / T = 20 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
-    nlinarith
+    linarith only [hchain, hρp', hRT, this]
   have hsa := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
-    (by nlinarith : Λ * (200) ≤ 1 / 4)
-  have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by nlinarith
+    (by nlinarith only [hLΛ, hΔ, hΛ] : Λ * (200) ≤ 1 / 4)
+  have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by
+    linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
   · have hz := zsp01_original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
     rw [blockProjCLM_apply_PLN, ← hqy']
@@ -266,7 +267,7 @@ theorem FirstStagePlanes_PLN.zero_block
     intro h
     obtain ⟨z, hz, hza⟩ := (mem_tcpListedTags_KA7 (i := a.1)).mp h
     exact zero_meet_absurd_PLN P.toLocalChartPacketsR hΛ hT he hεr hk hz (mem_ball.mp hza)
-      (by nlinarith) hρa
+      (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
   rw [A.toStagePlaneData_PLN.plane_of_mem hy]
   refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord a q _ ?_
     (Eventually.of_forall fun u => ?_)
@@ -308,7 +309,7 @@ theorem EdgeStagePlanes_PLN.zero_block
               (ℝ² × ℝ)) :
                   BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                       (ℝ² × ℝ)) := by
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hk := (Set.Finite.mem_toFinset _).mp k.2
   have hR := (P.zero.zero k.1 hk).radius_pos
   have hRT : 0 < (P.zero.zero k.1 hk).radius / T := div_pos hR hT
@@ -321,14 +322,15 @@ theorem EdgeStagePlanes_PLN.zero_block
   have hρp' : 200 * ((P.zero.zero k.1 hk).radius / T) < ρ p := by
     have : 200 * (P.zero.zero k.1 hk).radius / T = 200 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
-    linarith
+    linarith only [hρp, this]
   have hρq : 20 * (P.zero.zero k.1 hk).radius / T < ρ q := by
     have : 20 * (P.zero.zero k.1 hk).radius / T = 20 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
-    nlinarith
+    linarith only [hchain, hρp', hRT, this]
   have hsa := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
-    (by nlinarith : Λ * (100 * Δ) ≤ 1 / 4)
-  have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by nlinarith
+    (by nlinarith only [hLΛ] : Λ * (100 * Δ) ≤ 1 / 4)
+  have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by
+    linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
   · -- ZSP01's original zero block at the model preimage
     have hz := zsp01_original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
@@ -344,7 +346,7 @@ theorem EdgeStagePlanes_PLN.zero_block
   have habs : k.1 ∉ zeroMeetingList P.zero a.1 (20 * Δ) := by
     rintro ⟨hk', z, hz, hza⟩
     exact zero_meet_absurd_PLN P.toLocalChartPacketsR hΛ hT he hεr hk' hz (mem_ball.mp hza)
-      (by nlinarith) hρa
+      (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
   rw [A.toStagePlaneData_PLN.plane_of_mem hy]
   refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord a q _ ?_
     (Eventually.of_forall fun u => ?_)
@@ -382,7 +384,7 @@ theorem SlimStagePlanes_PLN.zero_block
               (ℝ² × ℝ)) :
                   BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] WithLp 2
                       (ℝ² × ℝ)) := by
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith only [hLΛ]
   have hk := (Set.Finite.mem_toFinset _).mp k.2
   have hR := (P.zero.zero k.1 hk).radius_pos
   have hRT : 0 < (P.zero.zero k.1 hk).radius / T := div_pos hR hT
@@ -397,14 +399,15 @@ theorem SlimStagePlanes_PLN.zero_block
   have hρp' : 200 * ((P.zero.zero k.1 hk).radius / T) < ρ p := by
     have : 200 * (P.zero.zero k.1 hk).radius / T = 200 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
-    linarith
+    linarith only [hρp, this]
   have hρq : 20 * (P.zero.zero k.1 hk).radius / T < ρ q := by
     have : 20 * (P.zero.zero k.1 hk).radius / T = 20 * ((P.zero.zero k.1 hk).radius / T) := by
       ring
-    nlinarith
+    linarith only [hchain, hρp', hRT, this]
   have hsa := scale_mem_of_dist_lt_KC P.lipschitz_scale hΛ (hρ a.1) (mem_ball.mp hqa)
-    (by nlinarith : Λ * (10 ^ 6 * Δ) ≤ 1 / 4)
-  have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by nlinarith
+    (by nlinarith only [hLΛ] : Λ * (10 ^ 6 * Δ) ≤ 1 / 4)
+  have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by
+    linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
   · have hz := zsp01_original_zero_block P.toLocalChartPacketsR hT he hεr k hρq
     rw [blockProjCLM_apply_PLN, ← hqy']
@@ -417,7 +420,7 @@ theorem SlimStagePlanes_PLN.zero_block
       ((Set.Finite.mem_toFinset _).mp k.2) := by
     rintro ⟨z, hz, hza⟩
     exact zero_meet_absurd_PLN P.toLocalChartPacketsR hΛ hT he hεr hk hz (mem_ball.mp hza)
-      (by nlinarith) hρa
+      (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
   rw [A.toStagePlaneData_PLN.plane_of_mem hy]
   refine stagePlane_le_ker_proj_PLN A.model A.prune A.coord a q _ ?_
     (Eventually.of_forall fun u => ?_)

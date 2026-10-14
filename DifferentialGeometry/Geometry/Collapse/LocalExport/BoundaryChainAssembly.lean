@@ -93,7 +93,7 @@ theorem step_error_raw_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAU
           ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) := by
       have h3 := mul_le_mul_of_nonneg_right he hρ.le
       have h4 : 3 * Sg st / 10 * S.rho p = 3 / 10 * (Sg st * S.rho p) := by ring
-      linarith
+      linarith only [hwx, hr1, h3, h4, hpos]
     have h := adjust_sub_le_BAUGD σ hx rfl hz' (hψ _)
     have h2 : Ξs * DP.stageRadius st (Sg st)
         ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) ≤
@@ -104,13 +104,13 @@ theorem step_error_raw_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlotsV2_BAU
           (y p - S.boundaryOriginalMap p)‖ := by abel_nf
       _ ≤ ‖(actualSlotsV2_BAUGD S).adjust st σ.map (y p) - y p‖ +
           ‖y p - S.boundaryOriginalMap p‖ := norm_add_le _ _
-      _ ≤ _ := by linarith
+      _ ≤ _ := by linarith only [h, h2, hwx, hyp, hexp]
   · rw [adjust_eq_of_notMem_BAUGD st _ hz]
     have : e * S.rho p ≤ (5 / 3 * Ξs * Sg st + 2 * e) * S.rho p := by
       apply mul_le_mul_of_nonneg_right _ hρ.le
       have := mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 5 / 3) hΞ) hsg.le
-      linarith
-    linarith
+      linarith only [this, he0]
+    exact hyp.trans this
 
 /-- **The chain from its three slots** (A2-mk part (c)): for every supply with the six register
 inequalities of the bindings, every `DP` over the actual v2 slot, every three slots `σ` and GAF01's
@@ -148,7 +148,7 @@ theorem exists_chain_of_slots_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlot
   have hΞ1 := (hN.1 1).1
   have hc0p : 0 ≤ c 0 := by
     have := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 5 / 3) hΞ0) (hN.1 0).2.1
-    linarith
+    exact le_of_lt (this.trans hv0)
   -- ψ₀
   have hB0 := S.cutoffZero_binding_of_le_BAUGD hΛ hΔ1 hΛΔ hV hβ1 hb hb0
   have hloc0 : ∀ p : W.Carrier,
@@ -164,7 +164,7 @@ theorem exists_chain_of_slots_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlot
     have h := step_error_raw_BAUGD DP (σ 0) hΞ0.le (hN.1 0).2.1 hB0.2.1 S.boundaryOriginalMap
       hloc0 le_rfl (by have := (hN.1 0).2.1; positivity) (fun p => by simp) p
     have h' : (5 / 3 * Ξ 0 * Sg 0 + 2 * 0) * S.rho p ≤ c 0 * S.rho p :=
-      mul_le_mul_of_nonneg_right (by linarith) (hρ p).le
+      mul_le_mul_of_nonneg_right (by simpa only [mul_zero, add_zero] using hv0.le) (hρ p).le
     exact h.trans h'
   -- ψ₁
   have hB1 := S.cutoffOne_binding_BAUGP2 hΛ hΔ1 hΛΔ hV hβ1 hb
@@ -188,12 +188,12 @@ theorem exists_chain_of_slots_BAUGD (DP : BoundaryAugmentedDataPV3 S (actualSlot
       (fun p => (actualSlotsV2_BAUGD S).adjust 0 (σ 0).map (S.boundaryOriginalMap p))
       hloc1 hc0p hc0s he1 p
     have h' : (5 / 3 * Ξ 1 * Sg 1 + 2 * c 0) * S.rho p ≤ c 1 * S.rho p :=
-      mul_le_mul_of_nonneg_right (by nlinarith [mul_nonneg hΞ1.le hc0p]) (hρ p).le
+      mul_le_mul_of_nonneg_right (by nlinarith only [hv1, mul_nonneg hΞ1.le hc0p]) (hρ p).le
     exact h.trans h'
   have hc1p : 0 ≤ c 1 := by
     have h5 : 0 < 5 / 3 * Ξ 1 * Sg 1 :=
       mul_pos (mul_pos (by norm_num) hΞ1) (hN.1 1).2.1
-    nlinarith [mul_nonneg hΞ1.le hc0p]
+    nlinarith only [hv1, h5, hc0p, mul_nonneg hΞ1.le hc0p]
   -- ψ₂
   have hB2 := S.cutoffTwo_binding_BAUGP2 hΛ hΔ1 hΛΔ hV hβ1 hb
     (fun p => (actualSlotsV2_BAUGD S).adjust 1 (σ 1).map

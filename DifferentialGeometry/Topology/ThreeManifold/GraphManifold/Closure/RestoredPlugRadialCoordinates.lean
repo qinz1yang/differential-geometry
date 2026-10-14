@@ -124,10 +124,16 @@ theorem exists_restoredPlugRadialCoordinates :
   change H ((P1).quotientMap (Sum.inr ((Kᵢ).core ((Bᵢ).sphere 0
     ((Kᵢ).attaching 0 (ULift.up z), halfPoint (2 * s) (by linarith)))))) =
       c.chart ((1 + s) • z.val)
-  rw [hH]
   have hp := hg i (ULift.up z) (1 + s) (by linarith) (by linarith)
-  have hv : 2 * (1 + s) - 2 = 2 * s := by ring
-  simp only [hv] at hp
-  rw [← hp, ← hcx]
+  have ht : halfPoint (2 * (1 + s) - 2) (by linarith) =
+      halfPoint (2 * s) (by linarith) := by
+    apply Subtype.ext
+    ext k
+    change 2 * (1 + s) - 2 = 2 * s
+    ring
+  have hp' := hp.trans (congrArg (fun t =>
+    (Kᵢ).core ((Bᵢ).sphere 0 ((Kᵢ).attaching 0 (ULift.up z), t))) ht)
+  exact (hH _).trans ((congrArg (fun y => regularFibreRestorationFill M φ
+    ((markedRestorationSolidMap (Sᵢ) g ε).symm y)) hp'.symm).trans (hcx _).symm)
 
 end GC.Seifert.ElementaryPresentation

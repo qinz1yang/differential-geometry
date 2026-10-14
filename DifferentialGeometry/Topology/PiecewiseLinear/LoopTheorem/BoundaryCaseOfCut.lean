@@ -262,12 +262,7 @@ theorem exists_boundary_case_data_of_cut [T2Space M]
     x, y, σ, ω, e, hσrange, hωrange, hboundaryParam,
     a', b', ρG, κG, hρGinj, hκGinj, hρGrange, hκGrange, heparam⟩ :=
     exists_cross_reglued_source_segments_of_cut_with_source_data hD hcutCopy
-  obtain ⟨Gd, pullback, ⟨hA, hC, hAC, hcover, hU, hV, hUV, hg, hpA, hqA, hrC, hsC,
-    hcompat, horientation, hmaps, hinj, hfactor, hmissC, hGdimage, hrange,
-    himageBoundary, hrangeB, hinterB, hlocal, hfiber, hdouble, hremove,
-    htriangulated, hnormal, xd', yd', αd', ωd', ed', hαd', hωd', hparamd',
-    R₀, T₀, a₀, b₀, ρ₀, κ₀, hfrontGd, hGdR, hGdT, hρ₀inj, hκ₀inj, hρ₀range, hκ₀range,
-    he₀, hclosed₁, hclosed₂, hclosed₃, hdomains, hinter₁₂, hinter₂₃, hkept, hband⟩,
+  obtain ⟨Gd, -, -,
     xd, yd, αd, ωd, ed, hαd, hωd, hparamd, hendd⟩ :=
     hD.exists_boundary_surgery_cell_of_cut hcutCopy
   have houter : ∀ z ∈ D₂.domain ∩ frontier D.domain, z ∈ A₂ ∪ A₄ := by
@@ -285,11 +280,11 @@ theorem exists_boundary_case_data_of_cut [T2Space M]
       · exact Or.inr (by
           rw [← hrφ]
           refine ⟨1, ?_⟩
-          simp [hp', φ₀.target])
+          exact (congrArg Subtype.val φ₀.target).trans hp')
       · exact Or.inl (by
           rw [← hrτ]
           refine ⟨0, ?_⟩
-          simp [hq', τ₀.source])
+          exact (congrArg Subtype.val τ₀.source).trans hq')
     · exact Or.inr hzA₄
   exact ⟨
     ⟨A₂, A₄, u, v, p', q', u', v', σ₀, τ₀, υ₀, φ₀, ev,
@@ -356,15 +351,15 @@ theorem exists_boundaryWordWitness_direct_of_cut [T2Space M]
   have huu : u₁ = u' := Subtype.ext (hu₁.trans hu'.symm)
   have hvv : v₁ = v' := Subtype.ext (hv₁.trans hv'.symm)
   subst p₁ q₁ u₁ v₁
-  have ha : a = f p' := by simpa using hσ 0
-  have hb : b = f q' := by simpa using hσ 1
-  have hu : b = f u' := by simpa using hυ 0
-  have hv : a = f v' := by simpa using hυ 1
+  have ha : a = f p' := by simpa only [Path.source] using hσ 0
+  have hb : b = f q' := by simpa only [Path.target] using hσ 1
+  have hu : b = f u' := by simpa only [Path.source] using hυ 0
+  have hv : a = f v' := by simpa only [Path.target] using hυ 1
   have hx : x = ρ a := by
-    have hx' : x = D p' := by simpa using hα 0
+    have hx' : x = D p' := by simpa only [Path.source] using hα 0
     exact hx'.trans ((hfρ p').symm.trans (congrArg ρ ha.symm))
   have hy : y = ρ b := by
-    have hy' : y = D q' := by simpa using hα 1
+    have hy' : y = D q' := by simpa only [Path.target] using hα 1
     exact hy'.trans ((hfρ q').symm.trans (congrArg ρ hb.symm))
   subst x y
   have hσ₁ : Set.range σ₁ ⊆ Set.range σ₀ := by
@@ -541,9 +536,13 @@ theorem exists_boundaryWordWitnesses_of_cut [T2Space M]
     rw [← hηimage]
     exact ⟨t, ht, rfl⟩
   have hη0 : η 0 = Function.invFunOn f₂ Q p := by
-    simpa [η, haG] using hha
+    change h (πG.extend (0 : unitInterval)) = _
+    rw [Path.extend_extends', Path.source, haG]
+    exact hha
   have hη1 : η 1 = Function.invFunOn f₂ Q q := by
-    simpa [η, hbG] using hhb
+    change h (πG.extend (1 : unitInterval)) = _
+    rw [Path.extend_extends', Path.target, hbG]
+    exact hhb
   obtain ⟨t₁, t₂, hηt₁, hηt₂, ht₁, ht₂, hne, hparts⟩ :=
     exists_three_segment_parameters_of_injective_param η hηc.continuousOn hηi hηimage
       hcutP.snd hR₀SH hSHsplit hcutQ.snd.left_mem hcutQ.snd.right_mem

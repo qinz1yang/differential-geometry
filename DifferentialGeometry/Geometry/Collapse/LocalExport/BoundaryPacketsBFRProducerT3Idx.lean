@@ -444,8 +444,8 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
     have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
     have hz96 : q₀.2.val 0 ≤ 96 := by
       have h := abs_lt.mp (P.height_contract i q₀ hq₀ hz2 hz98).1
-      linarith
-    have hrL : 0 < βd ^ 3 / (2000 * (1 + L)) := div_pos (pow_pos hβd 3) (by linarith)
+      linarith only [h.1, h.2, h95, h1000]
+    have hrL : 0 < βd ^ 3 / (2000 * (1 + L)) := div_pos (pow_pos hβd 3) (by linarith only [hL])
     have hρL : ρ ((P.cusp.collar i).toFun q₀) ≤ βd ^ 3 / (2000 * (1 + L)) :=
       (hcert _ hrL hcond i q₀ hz96).le
     exact (P.cusp_splitting_BCUSP1 hK1 h1000 i βd γd L (ρ ((P.cusp.collar i).toFun q₀)) q₀
@@ -458,7 +458,7 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
     have hN := cuspTolerance_le_norm_BCUSP1 (β 1) βd εN
     have hg := Real.sqrt_nonneg ((g n).inner ((P.cusp.collar i).toFun p) u u)
     refine (hNH.2.1 u).trans (mul_le_mul_of_nonneg_right ?_ hg)
-    linarith
+    linarith only [hN, hratio]
   · -- B4, Taylor
     intro H hH hcond i pa p hpa h19 h91 a c x₀ ℓ hℓ hℓH hc hgeo hspeed hpc
     have hR := hρpos ((P.cusp.collar i).toFun pa)
@@ -468,20 +468,20 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
             mul_le_mul_of_nonneg_left hℓH hR.le
         _ < H⁻¹ * H := mul_lt_mul_of_pos_right hRH hH
         _ = 1 := inv_mul_cancel₀ hH.ne'
-    exact P.cusp_taylor_BCUSP1 hK1 h1000 i hR c x₀ ℓ hℓ hc hgeo hspeed hpc (by linarith)
-      (by linarith)
+    exact P.cusp_taylor_BCUSP1 hK1 h1000 i hR c x₀ ℓ hℓ hc hgeo hspeed hpc (by linarith only [h19, h91, hRℓ])
+      (by linarith only [h19, h91, hRℓ])
   · -- B5
     intro L H ϑ c₃ hL hH hϑ hc₃ hcond
     have hr0 := cuspPhysicalScale_pos_BCUSP1 hβd hL hH hϑ hc₃
     have hsm5 := hcert _ hr0 hcond
     refine ⟨fun i q hq => ?_, fun C p bb hC hΛC hmeet =>
-      P.toBoundaryCollarPacket.bcg01_reference_domain (by linarith) hρpos hΛ.le hlip hsm5 hL hC
+      P.toBoundaryCollarPacket.bcg01_reference_domain (by linarith only [h1000]) hρpos hΛ.le hlip hsm5 hL hC
         hΛC (cuspPhysicalScale_mul_L_BCUSP1 hβd hL hH hϑ hc₃) hmeet⟩
     have h := hsm5 i q hq
     have hrH := cuspPhysicalScale_mul_H_BCUSP1 hβd hL hH hϑ hc₃
     have hrT := cuspPhysicalScale_taylor_BCUSP1 hβd hL hH hϑ hc₃
     have hrE := cuspPhysicalScale_eps_BCUSP1 hβd hL hH hϑ hc₃
-    have hA12 : 0 < 12 * L + 1000 := by linarith
+    have hA12 : 0 < 12 * L + 1000 := by linarith only [hL]
     have hh1 : ρ ((P.cusp.collar i).toFun q) * H ≤ cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ * H :=
       mul_le_mul_of_nonneg_right h.le hH.le
     have hh2 : 2 * ρ ((P.cusp.collar i).toFun q) * (12 * L + 1000) ≤

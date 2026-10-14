@@ -1503,6 +1503,18 @@ private lemma tsmConvex_normSq_le (g₀ : SmoothRiemannianMetric I M)
   nlinarith [hP2, sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ -
     ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖)]
 
+private lemma tsmAffineCombination_eq (s x : ℝ) :
+    (1 - s) * x + s * x = x := by
+  ring
+
+private lemma tsmScaledPair_eq (k x y : ℝ) :
+    k * (2 * x + 2 * y) = 2 * k * (x + y) := by
+  ring
+
+private lemma tsmScaledEnvelope_le (k v : ℝ) (hk : 0 ≤ k) :
+    k * (1 + 2 * v) ≤ 2 * k * (1 + v) := by
+  nlinarith only [hk]
+
 theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_topOrderSeparated
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -1534,12 +1546,12 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
   obtain ⟨Kt, hKt_nn, Kc, hKc_nn, hgen⟩ :=
     ricciOrderZeroBaseCoeff_perOrder_l2_topOrderSeparated_up_to_order (I := I) (M := M) g₀ a
       ha_super hR hδ₀
-  refine ⟨2 * Kt, by linarith, ?_⟩
-  refine ⟨fun i => 2 * Kc i, fun i => by have := hKc_nn i; linarith, ?_⟩
+  refine ⟨2 * Kt, mul_nonneg zero_le_two hKt_nn, ?_⟩
+  refine ⟨fun i => 2 * Kc i, fun i => mul_nonneg zero_le_two (hKc_nn i), ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i hi s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+  have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -1549,8 +1561,8 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
   have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
     have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
     have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
+    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := tsmAffineCombination_eq s δ₀
+    exact (add_le_add e1 e2).trans_eq e3
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
         g₀.inner y v w +
@@ -1573,7 +1585,7 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
       _ ≤ (1 - s) * R + s * R :=
           add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
             (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
+      _ = R := tsmAffineCombination_eq s R
   obtain ⟨Hd, hpt, hL2h, hres⟩ := hgen (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) hδP_le hδP htie hPball i hi
   refine ⟨Hd, ?_, ?_, ?_⟩
@@ -1591,7 +1603,7 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
       _ = 2 * Kt * (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T').toSection x)) := by ring
+            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T').toSection x)) := tsmScaledPair_eq _ _ _
   · refine le_trans hL2h ?_
     have hsplit := tsmConvex_normSq_le (I := I) (M := M) g₀ T T' hs (i + 2)
     calc Kt * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2)
@@ -1600,7 +1612,7 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
             2 * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T'‖ ^ 2) :=
           mul_le_mul_of_nonneg_left hsplit hKt_nn
       _ = 2 * Kt * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T'‖ ^ 2) := by ring
+            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T'‖ ^ 2) := tsmScaledPair_eq _ _ _
   · refine le_trans hres ?_
     have hsum : (∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j
@@ -1617,7 +1629,7 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
           (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
             ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) := by
       rw [Finset.mul_sum]
-      exact Finset.sum_congr rfl (fun j _ => by ring)
+      exact Finset.sum_congr rfl (fun j _ => (mul_add (2 : ℝ) _ _).symm)
     have hsum_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
@@ -1630,11 +1642,11 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
           refine mul_le_mul_of_nonneg_left ?_ hKc_i
           rw [← hsum2]
-          linarith [hsum]
+          exact add_le_add (le_refl (1 : ℝ)) hsum
       _ ≤ 2 * Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
             (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
-          nlinarith only [hKc_i, hsum_nn]
+          exact tsmScaledEnvelope_le _ _ hKc_i
 
 theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder_topOrderSeparated
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1667,12 +1679,12 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
   obtain ⟨Kt, hKt_nn, Kc, hKc_nn, hgen⟩ :=
     ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order (I := I) (M := M) g₀ a
       ha_super hR hδ₀
-  refine ⟨2 * Kt, by linarith, ?_⟩
-  refine ⟨fun i => 2 * Kc i, fun i => by have := hKc_nn i; linarith, ?_⟩
+  refine ⟨2 * Kt, mul_nonneg zero_le_two hKt_nn, ?_⟩
+  refine ⟨fun i => 2 * Kc i, fun i => mul_nonneg zero_le_two (hKc_nn i), ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i hi s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+  have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -1682,8 +1694,8 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
   have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
     have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
     have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
+    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := tsmAffineCombination_eq s δ₀
+    exact (add_le_add e1 e2).trans_eq e3
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
         g₀.inner y v w +
@@ -1706,7 +1718,7 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
       _ ≤ (1 - s) * R + s * R :=
           add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
             (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
+      _ = R := tsmAffineCombination_eq s R
   obtain ⟨Hd, hpt, hL2h, hres⟩ := hgen (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) hδP_le hδP htie hPball i hi
   refine ⟨Hd, ?_, ?_, ?_⟩
@@ -1724,7 +1736,7 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
       _ = 2 * Kt * (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) +
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T').toSection x)) := by ring
+            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T').toSection x)) := tsmScaledPair_eq _ _ _
   · refine le_trans hL2h ?_
     have hsplit := tsmConvex_normSq_le (I := I) (M := M) g₀ T T' hs (i + 1)
     calc Kt * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1)
@@ -1733,7 +1745,7 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
             2 * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) :=
           mul_le_mul_of_nonneg_left hsplit hKt_nn
       _ = 2 * Kt * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) := by ring
+            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) := tsmScaledPair_eq _ _ _
   · refine le_trans hres ?_
     have hsum : (∑ j ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j
@@ -1750,7 +1762,7 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
           (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
             ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) := by
       rw [Finset.mul_sum]
-      exact Finset.sum_congr rfl (fun j _ => by ring)
+      exact Finset.sum_congr rfl (fun j _ => (mul_add (2 : ℝ) _ _).symm)
     have hsum_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 1),
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
@@ -1763,11 +1775,11 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
           refine mul_le_mul_of_nonneg_left ?_ hKc_i
           rw [← hsum2]
-          linarith [hsum]
+          exact add_le_add (le_refl (1 : ℝ)) hsum
       _ ≤ 2 * Kc i * (1 + ∑ j ∈ Finset.range (i + 1),
             (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
-          nlinarith only [hKc_i, hsum_nn]
+          exact tsmScaledEnvelope_le _ _ hKc_i
 
 theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_topOrderSeparated_allOrders
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1802,12 +1814,12 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
   obtain ⟨Kt, hKt_nn, Kc, hKc_nn, hgen⟩ :=
     ricciOrderZeroBaseCoeff_perOrder_l2_topOrderSeparated (I := I) (M := M) g₀ a
       ha_super hR hδ₀
-  refine ⟨2 * Kt, by linarith, ?_⟩
-  refine ⟨fun i => 2 * Kc i, fun i => by have := hKc_nn i; linarith, 0, le_refl 0, ?_⟩
+  refine ⟨2 * Kt, mul_nonneg zero_le_two hKt_nn, ?_⟩
+  refine ⟨fun i => 2 * Kc i, fun i => mul_nonneg zero_le_two (hKc_nn i), 0, le_refl 0, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+  have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -1817,8 +1829,8 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
   have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
     have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
     have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
+    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := tsmAffineCombination_eq s δ₀
+    exact (add_le_add e1 e2).trans_eq e3
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
         g₀.inner y v w +
@@ -1841,7 +1853,7 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
       _ ≤ (1 - s) * R + s * R :=
           add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
             (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
+      _ = R := tsmAffineCombination_eq s R
   obtain ⟨Hd, hpt, hL2h, hres⟩ := hgen (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) hδP_le hδP htie hPball i
   refine ⟨Hd, ?_, ?_, ?_⟩
@@ -1859,7 +1871,7 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
       _ = 2 * Kt * (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T').toSection x)) := by ring
+            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T').toSection x)) := tsmScaledPair_eq _ _ _
   · refine le_trans hL2h ?_
     have hsplit := tsmConvex_normSq_le (I := I) (M := M) g₀ T T' hs (i + 2)
     calc Kt * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2)
@@ -1868,7 +1880,7 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
             2 * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T'‖ ^ 2) :=
           mul_le_mul_of_nonneg_left hsplit hKt_nn
       _ = 2 * Kt * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T'‖ ^ 2) := by ring
+            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T'‖ ^ 2) := tsmScaledPair_eq _ _ _
   · rw [zero_mul, add_zero]
     refine le_trans hres ?_
     have hsum : (∑ j ∈ Finset.range (i + 2),
@@ -1886,7 +1898,7 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
           (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
             ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) := by
       rw [Finset.mul_sum]
-      exact Finset.sum_congr rfl (fun j _ => by ring)
+      exact Finset.sum_congr rfl (fun j _ => (mul_add (2 : ℝ) _ _).symm)
     have hsum_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
@@ -1899,11 +1911,11 @@ theorem linearizedRicciOrderZeroBaseCoeff_metricPerturbationPath_jetL2_perOrder_
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
           refine mul_le_mul_of_nonneg_left ?_ hKc_i
           rw [← hsum2]
-          linarith [hsum]
+          exact add_le_add (le_refl (1 : ℝ)) hsum
       _ ≤ 2 * Kc i * (1 + ∑ j ∈ Finset.range (i + 2),
             (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
               ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) := by
-          nlinarith only [hKc_i, hsum_nn]
+          exact tsmScaledEnvelope_le _ _ hKc_i
 
 theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder_topOrderSeparated_allOrders
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1938,13 +1950,13 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
   obtain ⟨Kt, hKt_nn, Kc, hKc_nn, Kleak, hKleak_nn, hgen⟩ :=
     ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with_top_order_leak (I := I) (M := M) g₀ a
       ha_super hR hδ₀
-  refine ⟨2 * Kt, by linarith, ?_⟩
-  refine ⟨fun i => 2 * Kc i, fun i => by have := hKc_nn i; linarith, 2 * Kleak,
-    by linarith, ?_⟩
+  refine ⟨2 * Kt, mul_nonneg zero_le_two hKt_nn, ?_⟩
+  refine ⟨fun i => 2 * Kc i, fun i => mul_nonneg zero_le_two (hKc_nn i), 2 * Kleak,
+    mul_nonneg zero_le_two hKleak_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball i s hs
   have hs0 : (0 : ℝ) ≤ s := hs.1
   have hs1 : s ≤ 1 := hs.2
-  have h1ms : (0 : ℝ) ≤ 1 - s := by linarith
+  have h1ms : (0 : ℝ) ≤ 1 - s := sub_nonneg.mpr hs1
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hδ'_lt : δ' < 1 := lt_of_le_of_lt hδ'_le hδ₀
   have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -1954,8 +1966,8 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
   have hδP_le : (1 - s) * δ' + s * δ ≤ δ₀ := by
     have e1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le h1ms
     have e2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := by ring
-    linarith [e1, e2, e3]
+    have e3 : (1 - s) * δ₀ + s * δ₀ = δ₀ := tsmAffineCombination_eq s δ₀
+    exact (add_le_add e1 e2).trans_eq e3
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner y v w =
         g₀.inner y v w +
@@ -1978,7 +1990,7 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
       _ ≤ (1 - s) * R + s * R :=
           add_le_add (mul_le_mul_of_nonneg_left (hT'ball j hj) h1ms)
             (mul_le_mul_of_nonneg_left (hTball j hj) hs0)
-      _ = R := by ring
+      _ = R := tsmAffineCombination_eq s R
   obtain ⟨Hd, hpt, hL2h, hres⟩ := hgen (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) hδP_le hδP htie hPball i
   refine ⟨Hd, ?_, ?_, ?_⟩
@@ -1996,7 +2008,7 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
       _ = 2 * Kt * (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T).toSection x) +
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 1)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T').toSection x)) := by ring
+            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T').toSection x)) := tsmScaledPair_eq _ _ _
   · refine le_trans hL2h ?_
     have hsplit := tsmConvex_normSq_le (I := I) (M := M) g₀ T T' hs (i + 1)
     calc Kt * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1)
@@ -2005,7 +2017,7 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
             2 * ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) :=
           mul_le_mul_of_nonneg_left hsplit hKt_nn
       _ = 2 * Kt * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) := by ring
+            ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) := tsmScaledPair_eq _ _ _
   · refine le_trans hres ?_
     have hsum : (∑ j ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j
@@ -2027,7 +2039,7 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
           (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
             ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) := by
       rw [Finset.mul_sum]
-      exact Finset.sum_congr rfl (fun j _ => by ring)
+      exact Finset.sum_congr rfl (fun j _ => (mul_add (2 : ℝ) _ _).symm)
     have hsum_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 1),
         (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2) :=
@@ -2048,13 +2060,14 @@ theorem linearizedRicciFirstOrderBaseCoeff_metricPerturbationPath_jetL2_perOrder
           refine add_le_add (mul_le_mul_of_nonneg_left ?_ hKc_i)
             (mul_le_mul_of_nonneg_left hleak hKleak_nn)
           rw [← hsum2]
-          linarith [hsum]
+          exact add_le_add (le_refl (1 : ℝ)) hsum
       _ ≤ 2 * Kc i * (1 + ∑ j ∈ Finset.range (i + 1),
               (‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T'‖ ^ 2)) +
             2 * Kleak * (‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T‖ ^ 2 +
               ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 1) T'‖ ^ 2) := by
-          nlinarith only [hKc_i, hsum_nn, hKleak_nn, hleakT_nn]
+          exact add_le_add (tsmScaledEnvelope_le _ _ hKc_i)
+            (le_of_eq (tsmScaledPair_eq _ _ _))
 
 end TopOrderSeparatedMetricPerturbationPath
 

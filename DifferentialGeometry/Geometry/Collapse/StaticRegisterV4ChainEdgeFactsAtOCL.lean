@@ -172,10 +172,10 @@ theorem edgeSublevel_at_OCL (Kc : Set (S.closedStagesAt_OCL B hT hεr A zero).cu
       M.ψ '' {p | S.chain.toGaf02ChainE.cutQ_R74 1 p ∈
           (S.closedStagesAt_OCL B hT hεr A zero).ιedge '' (Subtype.val '' Kc) ∧
         S.toE_RGC.toRowsSource_RGC.height p ≤ R.edgeLevel_R74} := by
-  rw [edgeSublevelSet_OCL (S.closedStagesAt_OCL B hT hεr A zero).edge_ident
+  refine (edgeSublevelSet_OCL (S.closedStagesAt_OCL B hT hεr A zero).edge_ident
     (S.closedStagesAt_OCL B hT hεr A zero).edge_height
-    (S.closedStagesAt_OCL B hT hεr A zero).edge_level Kc]
-  congr 1
+    (S.closedStagesAt_OCL B hT hεr A zero).edge_level Kc).trans ?_
+  apply congrArg (fun t : Set M.X => M.ψ '' t)
   refine inter_eq_right.mpr fun p hp => S.goodCut_edge_local_OCL B hT hεr ?_ hp.2
   rw [← (S.closedStagesAt_OCL B hT hεr A zero).cut_edgeOpen]
   obtain ⟨b, ⟨c, -, rfl⟩, hb⟩ := hp.1
@@ -189,9 +189,9 @@ theorem edge_proper_at_OCL (Kc : Set (S.closedStagesAt_OCL B hT hεr A zero).cut
           (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen x ∈ Kc ∧
         (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x ≤
           (S.closedStagesAt_OCL B hT hεr A zero).A.edge.level}) := by
-  rw [S.edgeSublevel_at_OCL B hT hεr A zero Kc]
-  exact (S.isCompact_edgeSublevel_OCL ((hK.image continuous_subtype_val).image
-    (S.closedStagesAt_OCL B hT hεr A zero).edge_ident.emb.continuous)).image M.ψ.continuous
+  exact Eq.mpr (congrArg IsCompact (S.edgeSublevel_at_OCL B hT hεr A zero Kc))
+    ((S.isCompact_edgeSublevel_OCL ((hK.image continuous_subtype_val).image
+      (S.closedStagesAt_OCL B hT hεr A zero).edge_ident.emb.continuous)).image M.ψ.continuous)
 
 /-- **`fibre_disk`** of the edge facts at `D_R`: EDP04's whole smooth disk over every point of the
 good edge base, carried to `W` by `M.ψ`. -/
@@ -211,13 +211,8 @@ theorem edge_fibre_disk_at_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
   refine ⟨M.ψ ∘ φ, isSmoothEmbedding_comp_closedModel_OCL M.ψ hφ, ?_⟩
   have h := S.edgeSublevel_at_OCL B hT hεr A zero {c}
   simp only [image_singleton] at h
-  change _ = Subtype.val '' {x : (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSource |
-    (S.closedStagesAt_OCL B hT hεr A zero).A.edge.restrictProj
-      (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeBaseOpen x ∈ ({c} : Set _) ∧
-    (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeHeight x ≤
-      (S.closedStagesAt_OCL B hT hεr A zero).A.edge.level}
-  rw [h, range_comp, hr]
-  rfl
+  exact (range_comp M.ψ φ).trans
+    ((congrArg (fun t : Set M.X => M.ψ '' t) hr).trans h.symm)
 
 /-- `C₂` of `D_R` is compact (FDC04's `edge_compact` and the continuity of `q₁`). -/
 theorem goodCut_C₂_compact_OCL (Htail : ClosedFdcFacts74 (S.goodCut_OCL B hT hεr)) :

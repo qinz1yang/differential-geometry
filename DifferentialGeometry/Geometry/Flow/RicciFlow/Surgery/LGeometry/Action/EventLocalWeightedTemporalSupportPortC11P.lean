@@ -740,10 +740,10 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
         (∀ᶠ w in 𝓝 v, M w ≠ ⊤ ∧ 0 ≤ m w ∧ m w ≤ W (q, t.val - w ^ 2)) ∧
         ∃ psi : ℝ → ℝ, ∃ d : ℝ,
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0 := by
-  obtain ⟨request, hrequest, _hwindowScale, hwindow, hsupport⟩ :=
+  obtain ⟨request, hrequest⟩ :=
     exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles_with_window_scale_bound.{u}
       a₀ c Rbirth Cderiv ha₀ hc hRbirth
-  exact ⟨request, hrequest, hwindow, hsupport⟩
+  exact ⟨request, hrequest.1, hrequest.2.2.1, hrequest.2.2.2⟩
 
 theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests
     (a₀ c Rbirth : ℝ) (Cderiv : ℝ≥0)
@@ -1065,13 +1065,13 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_requests
         (∀ᶠ w in 𝓝 v, M w ≠ ⊤ ∧ 0 ≤ m w ∧ m w ≤ W (q, t.val - w ^ 2)) ∧
         ∃ psi : ℝ → ℝ, ∃ d : ℝ,
           psi v = f v ∧ f ≤ᶠ[𝓝[>] v] psi ∧ HasDerivAt psi d v ∧ d ≤ 0 := by
-  obtain ⟨request, hmargin, _hwindow, hsupport⟩ :=
+  obtain ⟨request, hrequests⟩ :=
     exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests.{u}
       a₀ c Rbirth Cderiv ha₀ hc hRbirth
-  refine ⟨request, ?_, hsupport⟩
+  refine ⟨request, ?_, hrequests.2.2⟩
   intro Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
   obtain ⟨hε, _hεhalf, hR, _hRbirthR, _hm, hδ⟩ :=
-    hmargin Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
+    hrequests.1 Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
   exact ⟨hε, hR, hδ⟩
 
 theorem distinct_pole_initializer_receives_event_local_half_clock_support
@@ -1189,18 +1189,19 @@ theorem distinct_pole_initializer_receives_event_local_half_clock_support
     rw [hmv] at hbootstrapReal
     have hh := (div_lt_iff₀ hv.1).mp hbootstrapReal
     nlinarith only [hh]
-  obtain ⟨_Lsupport, _hcostSupport, _hLbound, _hLact, _hinside,
-      gamma, _hgamma, _hgammaAC, _hgammaInt, _hstart, hEnd,
-      _hnodes, _hattain, _hcross, U, F, _hU, _hqU, _hFC2, _hFcontact,
-      _hupper, _hgradient, _hclockJet, _hlap, _hfiniteSupport, _hlocalMin,
-      W, _hWcontact, _hWspace, _hWtime, _hWmin, _hWdiff, _hWlap, _hWheat,
-      _hStage, _hMv, _hmv, _hNear, psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩ :=
+  have hclockSupport :=
     hSupport H parameters records hrecenter hfixed hscalar t p x r A hr hA hT hseedAgain
       aSeed hSeedTime hSeedClock seedTrace a has hat v hv.1 hhalf hclock hpole hpast
       (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 0)
       (by intro i hf hl; exact (hNoNode i hf hl).elim)
       (by intro i hf hl; exact (hNoNode i hf hl).elim)
       q hminimum hbootstrap
+  have hclockSupport := hclockSupport.choose_spec.2.2.2.2
+  have hclockSupport := hclockSupport.choose_spec.2.2.2.2
+  have hclockSupport := hclockSupport.choose_spec.2.2.2
+  have hclockSupport := hclockSupport.choose_spec.choose_spec.2.2.2.2.2.2.2.2.2.2
+  have hclockSupport := hclockSupport.choose_spec.2.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩ := hclockSupport
   exact ⟨hv.1, hvE.le, hhalf, hvFinite,
     a, has, hat, hclock, hstage, hpast, q, L, hcost, hminimum, hbootstrap,
     psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩

@@ -98,15 +98,17 @@ theorem exists_unit_mvfderiv_gt_of_edge_test {Δ σ b : ℝ} (hΔ : 1 ≤ Δ) (h
   let kR : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
   intro gR hnR htest x hx
   have hb0 : 0 < b := Fp.error_pos
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨w, hw, hlt⟩ := exists_unit_lt_mvfderiv_of_rankOne gR hnR Fp htest (r := 100 * Δ) le_rfl
-    (by linarith) (by linarith) (by linarith) hx
+    (by linarith only [hΔ, hbΔ, hb1, hb0])
+    (by linarith only [hΔ, hbΔ, hb1, hb0])
+    (by linarith only [hΔ, hbΔ, hb1, hb0]) hx
   refine ⟨w, hw, lt_of_le_of_lt ?_ hlt⟩
-  have hden : 0 < 2 * (100 * Δ) + 3 * b := by linarith
+  have hden : 0 < 2 * (100 * Δ) + 3 * b := by linarith only [hΔ0, hb0]
   have hle : 1 - b ≤ (2 * (100 * Δ) - 2 * b) / (2 * (100 * Δ) + 3 * b) := by
     rw [le_div_iff₀ hden]
-    nlinarith
-  linarith
+    nlinarith only [hb0, mul_nonneg hb0.le (sub_nonneg.mpr hΔ), sq_nonneg b]
+  exact sub_le_sub_right hle σ
 
 /-- **The slim packets and the regular actual edge slabs on ONE tail.** See the module
 docstring. -/
@@ -252,8 +254,9 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
+    have h100 : 100 < 100 / β₂ :=
+      (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
   obtain ⟨βs₀, hβs₀, hslimc⟩ :=
     exists_slimChart_at_centre.{uE, uH, u, 0} (E := E) (H := H) (I := I) hΔ1 hσs hσs1
   obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
@@ -262,17 +265,19 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs
   obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁, fun b hb hbs hbc hbb₁ hsource => ?_⟩
-  have hb'pos : 0 < b' := by linarith
+  have hb'pos : 0 < b' := by linarith only [hs, hsb']
   have hb'Δ : b' * (1000000 * Δ) < 1 := by
     rw [lt_div_iff₀ (by positivity)] at hb'd
-    linarith
-  have hbb' : b < b' / 10000000000 := by linarith
+    exact hb'd
+  have hbb' : b < b' / 10000000000 := by linarith only [hbs, hsb']
   have hkey : b * (300 * Δ + 2) < 1 := by
-    nlinarith [mul_lt_mul_of_pos_right hbb' (show 0 < 302 * Δ by positivity)]
-  have hb1 : b < 1 := by nlinarith
+    have hΔb : b ≤ b * Δ := le_mul_of_one_le_right hb.le hΔ1
+    have h302 := mul_lt_mul_of_pos_right hbb' (show 0 < 302 * Δ by positivity)
+    linarith only [hb'Δ, hΔb, h302]
+  have hb1 : b < 1 := by nlinarith only [hkey, hb, hΔ1]
   have hbinv : 300 * Δ + 2 < b⁻¹ := by
     rw [lt_inv_comm₀ (by positivity) hb, inv_eq_one_div, lt_div_iff₀ (by positivity)]
-    linarith
+    exact hkey
   obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource
   refine ⟨min b₀ βs₀, lt_min hb₀ hβs₀, fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   have hβ1s : β 1 < βs₀ := hβ1b.trans_le (min_le_right _ _)
@@ -294,7 +299,8 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs
     fun p hp => ?_⟩
   · obtain ⟨-, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
     have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := fun y y' =>
-      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith)
+      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans
+        (by linarith only [hdiam])
     have hsecj : ∀ x ∈ ball j ((β 1)⁻¹ * ρ j),
         SectionalBoundedBelowAt (g i) x (-(β 1 / ρ j) ^ 2) := by
       intro x hx

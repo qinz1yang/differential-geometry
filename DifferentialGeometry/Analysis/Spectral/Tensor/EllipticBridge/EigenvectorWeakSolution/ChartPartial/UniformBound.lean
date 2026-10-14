@@ -1047,13 +1047,15 @@ private theorem exists_const_eLpNorm_leibnizCrossTerm_le_uniform
           (ENNReal.ofReal C_bridge *
             eLpNorm (rawComponentCutoff (I := I) (M := M) g r s S.toCcTensor α
               Idx Jdx) 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :=
-        mul_le_mul_of_nonneg_left h_bridge (by positivity)
+        mul_le_mul_of_nonneg_left h_bridge (zero_le)
     _ ≤ ENNReal.ofReal Cχ *
           (ENNReal.ofReal C_bridge *
-            (ENNReal.ofReal C_cut * (‖S‖₊ : ℝ≥0∞))) := by gcongr
+            (ENNReal.ofReal C_cut * (‖S‖₊ : ℝ≥0∞))) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left h_cut_h1 (zero_le)) (zero_le)
     _ = ENNReal.ofReal (Cχ * (C_bridge * C_cut)) * (‖S‖₊ : ℝ≥0∞) := by
         rw [ENNReal.ofReal_mul hCχ_nn, ENNReal.ofReal_mul hC_bridge_pos.le]
-        ring
+        simp only [mul_assoc]
 
 omit [CompleteSpace E] in
 theorem exists_const_sum_eLpNorm_chosenWeakPartialOrZero_tensorChartComponent_le_uniform
@@ -1091,7 +1093,7 @@ theorem exists_const_sum_eLpNorm_chosenWeakPartialOrZero_tensorChartComponent_le
   have hC_cross_nn : 0 ≤ C_cross :=
     Finset.sum_nonneg (fun k _ => (h_cross_const k).choose_spec.1)
   refine ⟨C_cov + C_low + C_cross,
-    by positivity, ?_⟩
+    add_nonneg (add_nonneg hC_cov_nn hC_low_nn) hC_cross_nn, ?_⟩
   intro S Idx Jdx
   set μ : Measure EuclN :=
     (volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)
@@ -1145,19 +1147,13 @@ theorem exists_const_sum_eLpNorm_chosenWeakPartialOrZero_tensorChartComponent_le
         eLpNorm (pouCovDerivComponent (I := I) (M := M) g r s S.toCcTensor α
           k Idx Jdx) 2 μ ≤
         ENNReal.ofReal C_cov * (‖S‖₊ : ℝ≥0∞) := by
-    have h := hC_cov S Idx Jdx
-    refine le_of_eq_of_le ?_ h
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rfl
+    exact hC_cov S Idx Jdx
   have h_low_sum :
       ∑ k : Fin n,
         eLpNorm (pouLowerOrderTerm (I := I) (M := M) g r s S.toCcTensor α
           k Idx Jdx) 2 μ ≤
         ENNReal.ofReal C_low * (‖S‖₊ : ℝ≥0∞) := by
-    have h := hC_low S Idx Jdx
-    refine le_of_eq_of_le ?_ h
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rfl
+    exact hC_low S Idx Jdx
   have h_cross_sum :
       ∑ k : Fin n,
         eLpNorm (leibnizCrossTerm (I := I) (M := M) g r s S.toCcTensor α
@@ -1186,11 +1182,13 @@ theorem exists_const_sum_eLpNorm_chosenWeakPartialOrZero_tensorChartComponent_le
       ≤ (ENNReal.ofReal C_cov * (‖S‖₊ : ℝ≥0∞)
             + ENNReal.ofReal C_cross * (‖S‖₊ : ℝ≥0∞))
           + ENNReal.ofReal C_low * (‖S‖₊ : ℝ≥0∞) := by
-        gcongr
+        exact add_le_add (add_le_add h_cov_sum h_cross_sum) h_low_sum
     _ = ENNReal.ofReal (C_cov + C_low + C_cross) * (‖S‖₊ : ℝ≥0∞) := by
-        rw [ENNReal.ofReal_add (by positivity) hC_cross_nn,
+        rw [ENNReal.ofReal_add (add_nonneg hC_cov_nn hC_low_nn) hC_cross_nn,
           ENNReal.ofReal_add hC_cov_nn hC_low_nn]
-        ring
+        rw [← add_mul, ← add_mul,
+          add_right_comm (ENNReal.ofReal C_cov) (ENNReal.ofReal C_cross)
+            (ENNReal.ofReal C_low)]
 
 end TensorSpectral
 end Parabolic

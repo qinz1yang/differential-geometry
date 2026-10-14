@@ -81,16 +81,16 @@ theorem cgpMarkerCutoff_scale_lip_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : CGPMarkerIndex_BAUGP L) (p : X)
     (hp : cgpMarkerCutoff_BAUGP L a p ≠ 0) :
     3 * ρ (cgpMarkerCentre_BAUGP L a) / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ (cgpMarkerCentre_BAUGP L a) / 4 := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hball := cgpMarkerCutoff_ne_zero_BAUGP L hΔ0 a p hp
   rw [mem_ball] at hball
   have hD : cgpMarkerDomain_BAUGP L a ≤ 1000000 * Δ := by
     rcases a with j | j | j
     · change (200 : ℝ) ≤ 1000000 * Δ
-      linarith
+      linarith only [hΔ]
     · exact le_rfl
     · change 100 * Δ ≤ 1000000 * Δ
-      linarith
+      exact mul_le_mul_of_nonneg_right (by norm_num) hΔ0.le
   have hc0 := hρ (cgpMarkerCentre_BAUGP L a)
   have hlip := L.lipschitz_scale.dist_le_mul p (cgpMarkerCentre_BAUGP L a)
   rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hlip
@@ -101,10 +101,13 @@ theorem cgpMarkerCutoff_scale_lip_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     mul_le_mul_of_nonneg_left hd hΛ
   have h2 : Λ * (1000000 * Δ * ρ (cgpMarkerCentre_BAUGP L a)) ≤ ρ (cgpMarkerCentre_BAUGP L a) /
       4 := by
-    have := mul_le_mul_of_nonneg_right hsmall hc0.le
-    nlinarith
+    rw [← mul_assoc]
+    simpa only [div_mul_eq_mul_div, one_mul] using
+      mul_le_mul_of_nonneg_right hsmall hc0.le
   have habs := (abs_le.mp (hlip.trans (h1.trans h2)))
-  constructor <;> linarith [habs.1, habs.2]
+  constructor
+  · linarith only [habs.1]
+  · linarith only [habs.2]
 
 /-- **Two preimages of a core cloud point** (CFS26): for every selection over `S̃_st`, every
 preimage `q` of `x ∈ S_st` has `(3/5)ρ(q) ≤ ρ(sel x)` (stage `0`: equality, from FC04's exact
@@ -117,7 +120,7 @@ theorem gafCloud_preimage_ratio_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     ∀ x ∈ gafCloud_BAUGP L Z st, ∀ q, (gafStageQ_BAUGP L Z st).starProjection (cgpGlobalMap_BAUGP L
         Z q) = x →
       3 / 5 * ρ q ≤ ρ (sel x) := by
-  have hΔ0 : 0 ≤ Δ := by linarith
+  have hΔ0 : 0 ≤ Δ := zero_le_one.trans hΔ
   intro x hx q hq
   rw [gafStageQ_starProjection_globalMap_BAUGP] at hq
   have hxe := gafCloud_subset_enlarged_BAUGP L Z hΔ0 st hx
@@ -130,32 +133,35 @@ theorem gafCloud_preimage_ratio_GAF4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     have hs' : cgpGlobalMap_BAUGP L Z (sel x) = x := by
       rw [← huniv]
       exact hsx
-    have hr := (fc04_first_cloud_scale_BAUGP L Z (L' := 0) (sg := 1) zero_le_one (by norm_num)).1
+    have hr := (fc04_first_cloud_scale_BAUGP L Z (L' := 0) (sg := 1) zero_le_one
+      (by norm_num only)).1
     have h1 := hr q
     have h2 := hr (sel x)
     rw [hq'] at h1
     rw [hs'] at h2
-    have heq : ρ q = ρ (sel x) := by linarith
-    have := hρ q
+    have heq : ρ q = ρ (sel x) := by
+      simpa only [one_mul] using h1.symm.trans h2
     rw [← heq]
-    linarith
+    linarith only [hρ q]
   · have hx8 : x ∈ cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) '' fc27EdgeSet_BAUGP L 8 := hxe
-    have hmc := (fc27_edge_cloud_scale_BAUGP L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
+    have hmc := (fc27_edge_cloud_scale_BAUGP L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl
+      (by norm_num only)
       q (sel x) (by rw [show cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) q = x from hq]; exact hx8)
       (by rw [show cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) (sel x) = x from hsx]; exact hx8)
       (by
         rw [show cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) q = x from hq,
-          show cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) (sel x) = x from hsx, dist_self]
-        simp)
+          show cgpProjMap_BAUGP L Z (cgpQ2Tags_BAUGP L Z) (sel x) = x from hsx, dist_self,
+          zero_mul])
     exact hmc.1
   · have hx8 : x ∈ cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) '' fc27SlimSet_BAUGP L 8 := hxe
-    have hmc := (fc27_slim_cloud_scale_BAUGP L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl (by norm_num)
+    have hmc := (fc27_slim_cloud_scale_BAUGP L Z hΔ hΛ hsmall).2.2.2 0 0 le_rfl le_rfl
+      (by norm_num only)
       q (sel x) (by rw [show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) q = x from hq]; exact hx8)
       (by rw [show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) (sel x) = x from hsx]; exact hx8)
       (by
         rw [show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) q = x from hq,
-          show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) (sel x) = x from hsx, dist_self]
-        simp)
+          show cgpProjMap_BAUGP L Z (cgpQ3Tags_BAUGP L Z) (sel x) = x from hsx, dist_self,
+          zero_mul])
     exact hmc.1
 
 

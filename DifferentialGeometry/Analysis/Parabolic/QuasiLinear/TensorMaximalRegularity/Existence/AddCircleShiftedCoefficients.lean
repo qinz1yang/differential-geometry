@@ -941,6 +941,15 @@ private local instance vectorTensorHsNormedSpace
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
     NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
 
+private theorem coordinateMultiplication_eq_piLpMapL
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (m : X →L[ℝ] X →L[ℝ] X) :
+    coordinateMultiplication (ι := ι) m =
+      (ContinuousLinearMap.piLpMapL (ι := ι) 2).comp
+        (ContinuousLinearMap.pi (fun _ : ι => m)) := by
+  ext x v i
+  rfl
+
 theorem exists_shifted_circle_solution_of_coefficient_bounds
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     (hn : 1 ≤ n)
@@ -1013,10 +1022,19 @@ theorem exists_shifted_circle_solution_of_coefficient_bounds
                   reaction t (J (field t))) := by
   intro m₀ m q d D Q J hsmallA hsmallC
   have hAlg : Module.finrank ℝ ℝ / 2 + 1 ≤ n := by simpa using hn
+  have hm : coordinateMultiplication (ι := ι) m₀ = m :=
+    coordinateMultiplication_eq_piLpMapL m₀
+  have hsmallA' : (‖coordinateMultiplication (ι := ι) m₀‖ * K * ‖Q‖) * R ≤ 1 / 16 := by
+    rw [hm]
+    exact hsmallA
+  have hsmallC' : (‖coordinateMultiplication (ι := ι) m₀‖ * L * ‖Q‖) * R ≤ 1 / 16 := by
+    rw [hm]
+    exact hsmallC
   have hsol :=
     circle_shifted_solution_of_coefficient_bounds (ι := ι) g n hAlg f₀ alpha reaction
       hR hτ K L M A₀ B₀ halip haclose hreaction halpha_zero hreaction_zero
-      halpha_cont hreaction_cont hsmallA hsmallC
+      halpha_cont hreaction_cont hsmallA' hsmallC'
+  simp only [hm] at hsol
   obtain ⟨T, hT, hTτ, u, F, hu, hstate, hforce, hcons, htrace, hpde, hnorm, hpoint⟩ := hsol
   refine ⟨T, hT, hTτ, u, F, hu, hstate, hcons, htrace, hpde, hnorm, ?_, hpoint⟩
   let field := maximalRegularityDuhamelVectorField (I := 𝓘(ℝ, ℝ))

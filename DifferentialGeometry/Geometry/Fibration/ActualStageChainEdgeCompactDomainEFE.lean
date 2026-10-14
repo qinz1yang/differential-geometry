@@ -367,20 +367,17 @@ theorem edgeBase_descent_EFE
     (C.slim_piece_facts_ZSP35 hεr K₃ D₃ hD hKs hKF hDreg).1
   have hKc : IsClosed K₃.carrier := K₃.isCompact_carrier_BCF.isClosed
   obtain ⟨x, hxc, -, hxF⟩ := hfp
+  subst c₀
   rcases C.frontier_cutM2_cases_EFE hεr K₃ D₃ hD hKs hKF hDreg hdD hxF with
     ⟨k, hk, hK⟩ | ⟨y, hy, hyC, hxy⟩
   · obtain ⟨N, hNo, hxN, hh, hhN, hdef, F, hF, hFne, hFeq⟩ :=
       C.toGaf02ChainE.edge_zero_face_descent_EFE hεr hKc k hk hK
-    obtain ⟨U, hxU, bb, hbb, hbdef, x', hx', F', hF', hF'ne, hF'eq⟩ :=
-      C.toGaf02ChainE.edge_descent_wrap_EFE A (C.toGaf02ChainE.cutM2_R74 K₃.carrier) (4 * Δ) x
-        hNo hxN hhN hdef hF hFne hFeq
-    exact ⟨U, hxc ▸ hxU, bb, hbb, hbdef, x', hx'.trans hxc, F', hF', hF'ne, hF'eq⟩
+    exact C.toGaf02ChainE.edge_descent_wrap_EFE A
+      (C.toGaf02ChainE.cutM2_R74 K₃.carrier) (4 * Δ) x hNo hxN hhN hdef hF hFne hFeq
   · obtain ⟨-, N, hNo, hxN, hh, hhs, hdef, F, hF, hFne, hFeq⟩ :=
       C.edge_slim_face_descent_EFE hεr K₃ D₃ hSD hy hyC hxy
-    obtain ⟨U, hxU, bb, hbb, hbdef, x', hx', F', hF', hF'ne, hF'eq⟩ :=
-      C.toGaf02ChainE.edge_descent_wrap_EFE A (C.toGaf02ChainE.cutM2_R74 K₃.carrier) (4 * Δ) x
-        hNo hxN hhs.contDiffOn hdef hF hFne hFeq
-    exact ⟨U, hxc ▸ hxU, bb, hbb, hbdef, x', hx'.trans hxc, F', hF', hF'ne, hF'eq⟩
+    exact C.toGaf02ChainE.edge_descent_wrap_EFE A
+      (C.toGaf02ChainE.cutM2_R74 K₃.carrier) (4 * Δ) x hNo hxN hhs.contDiffOn hdef hF hFne hFeq
 
 /-- **FDC02 / EDP05 on the actual chain: the compact edge base and its smooth faces** (E1 head
 `edgeCompactDomain_of_actual_faces74` applied to the actual objects; see the module docstring).
@@ -435,12 +432,13 @@ theorem edgeCompactDomain_EFE
     obtain ⟨φ, hφ, hr⟩ := C.toGaf02ChainE.edgeProj_disk_EFE hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc
       hγc1 hβc1 cc
     exact ⟨φ, hφ.isEmbedding.continuous, hr⟩
-  exact EdgeDisk.edgeCompactDomain_of_actual_faces74 (I := 𝓘(ℝ, E3)) (IB := 𝓡 1)
+  refine EdgeDisk.edgeCompactDomain_of_actual_faces74 (I := 𝓘(ℝ, E3)) (IB := 𝓡 1)
     C.edgeSource_EFE C.edgeProj_EFE hproj C.edgeHeight_EFE (4 * Δ)
-    (C.toGaf02ChainE.cutM2_R74 K₃.carrier) hdisk
-    (fun cc => C.edgeDisk_face_saturated_EFE hεr hΔ2 K₃ D₃ hD hKs hKF hDreg hdD cc) hcpt
-    (fun c₀ hc₀ => C.edgeBase_descent_EFE A hεr K₃ D₃ hD hKs hKF hDreg hdD
-      (C.toGaf02ChainE.edgeBase_frontier_facePoint_EFE hΔ2 hdisk hproj.continuous hcpt hc₀))
+    (C.toGaf02ChainE.cutM2_R74 K₃.carrier) hdisk ?_ hcpt ?_
+  · exact fun cc => C.edgeDisk_face_saturated_EFE hεr hΔ2 K₃ D₃ hD hKs hKF hDreg hdD cc
+  · intro c₀ hc₀
+    apply C.edgeBase_descent_EFE A hεr K₃ D₃ hD hKs hKF hDreg hdD
+    exact C.toGaf02ChainE.edgeBase_frontier_facePoint_EFE hΔ2 hdisk hproj.continuous hcpt hc₀
 
 end Assembly
 

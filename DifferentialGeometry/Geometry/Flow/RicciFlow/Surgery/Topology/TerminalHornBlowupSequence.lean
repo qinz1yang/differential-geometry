@@ -95,16 +95,17 @@ theorem exists_tolerance_false_of_deep_horn_slices :
   have hat : ∀ n, (H n).time (Fin.last (H n).eventCount) < τ n := fun n => (hτmem n).1
   have hτs : ∀ n, τ n < s n := fun n => (hτmem n).2
   have hRlpos : ∀ n, 0 < metricScalarAt (L n).metric (x n) := fun n =>
-    (by positivity : (0 : ℝ) < n + 1).trans_le (hRl1 n)
+    (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one).trans_le (hRl1 n)
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
-    tendsto_atTop_mono (fun n => by linarith) tendsto_natCast_atTop_atTop
+    tendsto_atTop_mono (fun n => le_add_of_nonneg_right zero_le_one)
+      tendsto_natCast_atTop_atTop
   have hRllim : Tendsto (fun n => metricScalarAt (L n).metric (x n)) atTop atTop :=
     tendsto_atTop_mono hRl1 hnat
   obtain ⟨hRpos, hRlim, hRC, -⟩ := exists_rescaling_factor_normalization
     (R := fun n => (G n).flow.scalar (τ n) (x n).val)
     (Rl := fun n => metricScalarAt (L n).metric (x n)) hRlpos hRllim hcl hτs hgap
   have hRlow : ∀ n, metricScalarAt (L n).metric (x n) / 2 ≤ (G n).flow.scalar (τ n) (x n).val :=
-    fun n => by linarith [(abs_le.mp (hcl n)).1]
+    fun n => by linarith only [(abs_le.mp (hcl n)).1]
   obtain ⟨Cq, hqC⟩ := hRC qcan
   have hτlow : ∀ᶠ n in atTop, a / 2 ≤ τ n := by
     filter_upwards [tendsto_one_div_add_atTop_nhds_zero_nat.eventually_lt_const (half_pos ha)]
@@ -112,15 +113,15 @@ theorem exists_tolerance_false_of_deep_horn_slices :
     have h1 := hgap n
     have h2 : s n - τ n ≤ (s n - τ n) * metricScalarAt (L n).metric (x n) :=
       le_mul_of_one_le_right (sub_nonneg.mpr (hτs n).le)
-        (by linarith [hRl1 n, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)])
-    linarith [hs n]
+        (by linarith only [hRl1 n, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)])
+    linarith only [h1, h2, hs n, hn]
   have hRt : Tendsto (fun n => (G n).flow.scalar (τ n) (x n).val * τ n) atTop atTop := by
     refine tendsto_atTop_mono' atTop ?_
       ((hnat.atTop_div_const (by norm_num : (0 : ℝ) < 2)).atTop_mul_const (half_pos ha))
     filter_upwards [hτlow] with n hn
     have h1 : ((n : ℝ) + 1) / 2 ≤ (G n).flow.scalar (τ n) (x n).val := by
-      linarith [hRl1 n, hRlow n]
-    exact mul_le_mul h1 hn (by linarith) (hRpos n).le
+      linarith only [hRl1 n, hRlow n]
+    exact mul_le_mul h1 hn (half_pos ha).le (hRpos n).le
   choose y hy using fun n =>
     (H n).exists_heq_extendAt_stageAt (hend n) (G n) (hG n) (hat n) (hτs n) (x n).val
   have hscal : ∀ n, metricScalarAt
@@ -140,7 +141,7 @@ theorem exists_tolerance_false_of_deep_horn_slices :
     have hsq : Real.sqrt (metricScalarAt (L n).metric (x n)) / 2 ≤
         Real.sqrt ((G n).flow.scalar (τ n) (x n).val) := by
       have h4 : metricScalarAt (L n).metric (x n) / 4 ≤ (G n).flow.scalar (τ n) (x n).val := by
-        linarith [hRlow n, hRlpos n]
+        linarith only [hRlow n, hRlpos n]
       calc Real.sqrt (metricScalarAt (L n).metric (x n)) / 2
           = Real.sqrt (metricScalarAt (L n).metric (x n) / 4) := by
             rw [Real.sqrt_div (hRlpos n).le, show (4 : ℝ) = 2 ^ 2 by norm_num,
@@ -199,7 +200,9 @@ theorem exists_tolerance_false_of_deep_horn_slices :
       (fun w hw => hn.1 w (hw.trans_le (ENNReal.ofReal_le_ofReal ?_))) hn.2.1 hn.2.2
       (hradA A hA n) (hRlow n)
     rw [← mul_div_assoc]
-    exact div_le_div_of_nonneg_right (by linarith) (by positivity)
+    exact div_le_div_of_nonneg_right
+      (by linarith only [(Nat.cast_nonneg ⌊A⌋₊ : (0 : ℝ) ≤ (⌊A⌋₊ : ℝ))])
+      (Real.sqrt_nonneg _)
   have htopneck : ∀ A c' : ℝ, 0 < A → 0 < c' → ∀ᶠ n in atTop,
       ∀ z ∈ riemannianBallOf
           (((H n).extendAt (hend n) (G n) (hG n) (hat n) (hτs n)).toHistory.stageMetric

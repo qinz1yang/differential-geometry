@@ -94,13 +94,12 @@ theorem ClosedRegisterV4.fdcCaps_RNUM {D : ClosedEarlyData} {U T : ClosedThresho
   -- the section slot
   have hsu := h.sectionUp_le R.stage R.later.circle R.later.excl R.later.err.co
   change _ ≤ min _ (posOr_VAL3 _) at hsu
-  rw [posOr_eq_VAL3 (by positivity : 0 < 1 / (10 ^ 4 * R.later.excl.Δ))] at hsu
+  rw [posOr_eq_VAL3 (div_pos zero_lt_one
+    (mul_pos (pow_pos (by norm_num : (0 : ℝ) < 10) 4) hΔ))] at hsu
   have hμ : R.later.err.bd.μ < 1 / (10 ^ 4 * R.later.excl.Δ) :=
     (R.later.μ_lt.trans_le (min_le_right _ _)).trans_le (hsu.trans (min_le_right _ _))
-  have hμΔ : R.later.err.bd.μ * R.later.excl.Δ < 1 / 10 ^ 4 := by
-    have := mul_lt_mul_of_pos_right hμ hΔ
-    have e : 1 / (10 ^ 4 * R.later.excl.Δ) * R.later.excl.Δ = 1 / 10 ^ 4 := by field_simp
-    rwa [e] at this
+  have hμΔ : R.later.err.bd.μ * R.later.excl.Δ < 1 / 10 ^ 4 :=
+    (lt_div_iff₀ hΔ).mp (by simpa only [div_mul_eq_div_div] using hμ)
   -- the scale slot
   have hwu := h.wUp_le R.stage R.later.circle R.later.excl R.later.err R.later.scale.Λ
   change _ ≤ min _ (posOr_VAL3 _) at hwu

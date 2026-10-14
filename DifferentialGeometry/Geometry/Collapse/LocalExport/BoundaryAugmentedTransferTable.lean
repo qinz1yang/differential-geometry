@@ -451,7 +451,7 @@ theorem preimage_comparable_of_scale_kept_BAUGC {st : Fin 3}
     rw [← scaleMarker_stageProj_BAUGC hsc q₁.val, ← scaleMarker_stageProj_BAUGC hsc q₂.val, h₁, h₂]
   have hp := S.rho_pos q₂
   rw [he]
-  linarith
+  linarith only [hp]
 
 /-- **`radius_mcb` from the port (MCb) called at `5Σ/4`** (stages `1, 2`): the port's buffer
 `L'' = 4L'/5` gives the spec's buffer `L'`. -/
@@ -472,7 +472,10 @@ theorem radius_mcb_of_port_BAUGC {st : Fin 3} {sg : ℝ}
         sg * S.rho (sel x) / (5 / 3) ≤ sg * S.rho (sel y) ∧
           sg * S.rho (sel y) ≤ 5 / 3 * (sg * S.rho (sel x)) := by
   intro sel hsel L' hL0 hL x hx y hy hd
-  have hL'' : 4 / 5 * L' * (5 / 4 * sg) ≤ 1 / 5 := by nlinarith
+  have hL'' : 4 / 5 * L' * (5 / 4 * sg) ≤ 1 / 5 := by
+    calc
+      4 / 5 * L' * (5 / 4 * sg) = L' * sg := by ring
+      _ ≤ 1 / 5 := hL
   have hmax : max (5 / 4 * sg * S.rho (sel y)) (5 / 4 * sg * S.rho (sel x)) =
       5 / 4 * max (sg * S.rho (sel y)) (sg * S.rho (sel x)) := by
     rw [mul_assoc (5 / 4 : ℝ) sg, mul_assoc (5 / 4 : ℝ) sg,
@@ -484,8 +487,8 @@ theorem radius_mcb_of_port_BAUGC {st : Fin 3} {sg : ℝ}
       _ = 4 / 5 * L' * (5 / 4 * max (sg * S.rho (sel y)) (sg * S.rho (sel x))) := by ring
   have h := hMCb sel hsel (4 / 5 * L') (by positivity) hL'' x hx y hy hd'
   constructor
-  · nlinarith [h.1]
-  · nlinarith [h.2]
+  · nlinarith only [h.1]
+  · nlinarith only [h.2]
 
 end Scale
 

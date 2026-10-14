@@ -390,7 +390,7 @@ theorem heatVectorTrace_near_initial (hT : 0 < T)
   have htT : t ∈ Icc (0 : ℝ) T := ⟨ht.1, ht.2.trans (min_le_left _ _)⟩
   have htd : dist t (0 : ℝ) < δ := by
     rw [Real.dist_eq, sub_zero, abs_of_nonneg ht.1]
-    exact lt_of_le_of_lt (ht.2.trans (min_le_right _ _)) (by linarith)
+    exact lt_of_le_of_lt (ht.2.trans (min_le_right _ _)) (half_lt_self hδ)
   have hn := hclose htT htd
   rw [heatVectorTrace_initial hT hc u₀, dist_eq_norm] at hn
   exact hn
@@ -421,16 +421,12 @@ theorem heatVectorField_near_initial
   refine ⟨δ, hδ, ?_⟩
   intro T hT
   have hTτ : T ≤ τ := hT.2.trans hδ.2
-  have hfield := heatVectorField_eq_ae hT.1 hTτ hc u₀
-  have htrace := heatVectorTrace_ae hτ hc u₀
   have hmono : timeMeasure T ≤ timeMeasure τ :=
     Measure.restrict_mono (Icc_subset_Icc le_rfl hTτ) le_rfl
-  have htraceT := htrace.filter_mono (ae_mono hmono)
-  have hnearT : ∀ᵐ t ∂timeMeasure T, ‖heatVectorTrace hτ.le hc u₀ t - u₀‖ < ε := by
-    filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-    exact hnear t ⟨ht.1, ht.2.trans hT.2⟩
-  filter_upwards [hfield, htraceT, hnearT] with t hf ht hn
+  filter_upwards [heatVectorField_eq_ae hT.1 hTτ hc u₀,
+    (heatVectorTrace_ae hτ hc u₀).filter_mono (ae_mono hmono),
+    ae_restrict_mem measurableSet_Icc] with t hf ht hmem
   rw [hf, ← ht]
-  exact hn
+  exact hnear t ⟨hmem.1, hmem.2.trans hT.2⟩
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end

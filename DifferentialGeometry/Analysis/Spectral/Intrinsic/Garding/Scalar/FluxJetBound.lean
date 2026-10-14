@@ -471,39 +471,36 @@ theorem metricDifference_slab
   let K : Set ℝ := Set.Icc ((T : ℝ) - tau) (T : ℝ)
   let P : ℝ → SmoothCcTensor q 0 2 := fun t =>
     metricDifferenceCcTensor (I := I) (M := M) q (g_fam t)
-  have hK : IsCompact K := by
-    simpa only [K] using isCompact_Icc
+  have hK : IsCompact K := isCompact_Icc
   have hKreg : K ⊆ D.regular := by
     intro t ht
+    change (T : ℝ) - tau ≤ t ∧ t ≤ (T : ℝ) at ht
     have hs : (T : ℝ) - t ∈ Set.Icc (0 : ℝ) tau := by
-      constructor <;> dsimp only [K] at ht <;> linarith [ht.1, ht.2]
+      constructor <;> linarith only [ht.1, ht.2]
     have hreg := (hshort ((T : ℝ) - t) hs).1
-    convert hreg using 1
-    all_goals ring
+    simpa only [sub_sub_cancel] using hreg
   have hPjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
       (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
       (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel 0 2 ℝ E)
         (E := fun z : M => TensorRSSpace 0 2 I z) p.1
         ((P p.2).toSection p.1))
       ((Set.univ : Set M) ×ˢ D.regular) := by
-    simpa only [P, q] using metricDifference_joint (I := I) (M := M) g_fam hG q
+    exact metricDifference_joint (I := I) (M := M) g_fam hG q
   obtain ⟨B, hB, hjet⟩ := joint_jet_bdd (I := I) (M := M) q 0 2 P
     hK hKreg hPjoint
   refine ⟨tau, htau, htau_one, B, hB, ?_⟩
   intro s hs
   have htK : (T : ℝ) - s ∈ K := by
     change (T : ℝ) - tau ≤ (T : ℝ) - s ∧ (T : ℝ) - s ≤ T
-    constructor <;> linarith [hs.1, hs.2]
+    constructor <;> linarith only [hs.1, hs.2]
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     intro y v w
     rw [metricDifference_bilin (I := I) (M := M)]
-    simpa only [q, sub_apply] using
-      (hshort s hs).2 y v w
-  refine ⟨(hshort s hs).1, ?_, ?_⟩
-  · simpa only [q, P] using hbound
-  · intro i x
-    simpa only [q, P] using hjet i ((T : ℝ) - s) htK x
+    exact (hshort s hs).2 y v w
+  refine ⟨(hshort s hs).1, hbound, ?_⟩
+  intro i x
+  exact hjet i ((T : ℝ) - s) htK x
 
 omit [SigmaCompactSpace M] in
 theorem scalarFlux_slab
@@ -538,11 +535,10 @@ theorem scalarFlux_slab
       (g_fam ((T : ℝ) - s)).inner y v w =
         q.inner y v w + ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s)) y v w := by
     intro y v w
-    rw [metricDifference_bilin (I := I) (M := M)]
-    ring
+    rw [metricDifference_bilin (I := I) (M := M), add_comm, sub_add_cancel]
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
-    simpa only [q, P] using hsdata.2.1
+    exact hsdata.2.1
   have hlocal := hflux (g_fam ((T : ℝ) - s)) (P ((T : ℝ) - s)) htie
     (by norm_num : (1 / 4 : ℝ) ≤ 1 / 2) (by norm_num : (0 : ℝ) ≤ 1 / 4)
     hbound i x
@@ -555,7 +551,7 @@ theorem scalarFlux_slab
     · intro j
       exact riemannianFiberNormSq_nonneg (I := I) (M := M) q 0 (2 + j) x _
     · intro j
-      simpa only [q, P] using hsdata.2.2 j x
+      exact hsdata.2.2 j x
   exact hlocal.trans (mul_le_mul_of_nonneg_left hgrid (hC i))
 
 end DifferentialGeometry.Analysis.Spectral

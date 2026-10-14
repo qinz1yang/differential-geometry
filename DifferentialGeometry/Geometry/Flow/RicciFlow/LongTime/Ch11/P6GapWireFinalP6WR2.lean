@@ -927,11 +927,9 @@ theorem hgapJF_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro T hT
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
-    exact ⟨0 + (v : ℝ), by linarith [h1 n], hpin n v x⟩
+    exact ⟨0 + (v : ℝ), by linarith only [h1 n, hn, hv], hpin n v x⟩
   have hR1 : ∀ n, 1 ≤ R n := fun n => by
-    have := hRr n
-    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+    linarith only [hRr n, Nat.cast_nonneg (α := ℝ) n]
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -939,8 +937,9 @@ theorem hgapJF_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+      _ ≤ R n * ((σ n : ℝ) - T / R n) :=
+        mul_le_mul_of_nonneg_left ha1 (zero_le_one.trans (hR1 n))
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
@@ -962,7 +961,7 @@ theorem hgapJF_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
         hTower (ind n)),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_rescale_P6WR2 (hc n)
       (finalSlabDerivative_qcanSup_P6WR2 S εcut Dcut mcut W hshift hoffset F hTower (ind n)) hK,
-    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
+    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith only [hT₀l n]),
     hJ10, hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
@@ -1685,11 +1684,9 @@ theorem hgapJF8_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro T hT
     filter_upwards [hwin T hT] with n hn
     intro v _ hv x
-    exact ⟨0 + (v : ℝ), by linarith [h1 n], hpin n v x⟩
+    exact ⟨0 + (v : ℝ), by linarith only [h1 n, hn, hv], hpin n v x⟩
   have hR1 : ∀ n, 1 ≤ R n := fun n => by
-    have := hRr n
-    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+    linarith only [hRr n, Nat.cast_nonneg (α := ℝ) n]
   have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
     simp only [one_pow, mul_one]
     exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -1697,8 +1694,9 @@ theorem hgapJF8_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     intro T hT
     filter_upwards [hwin T hT] with n hn
     have ha1 : (1 : ℝ) ≤ (σ n : ℝ) - T / R n := (h1 n).trans hn
-    calc (1 : ℝ) ≤ R n * 1 := by linarith [hR1 n]
-      _ ≤ R n * ((σ n : ℝ) - T / R n) := mul_le_mul_of_nonneg_left ha1 (by linarith [hR1 n])
+    calc (1 : ℝ) ≤ R n * 1 := by simpa only [mul_one] using hR1 n
+      _ ≤ R n * ((σ n : ℝ) - T / R n) :=
+        mul_le_mul_of_nonneg_left ha1 (zero_le_one.trans (hR1 n))
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
@@ -1720,7 +1718,7 @@ theorem hgapJF8_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
         hTower (ind n)),
     fun n hK => (Ho n).derivativeBoundBefore_finalSlab_rescale_P6WR2 (hc n)
       (finalSlabDerivative_qcanSup_P6WR2 S εcut Dcut mcut W hshift hoffset F hTower (ind n)) hK,
-    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith [hT₀l n]),
+    fun n => max_le (h1 n) (by rw [div_le_iff₀ (hc n)]; linarith only [hT₀l n]),
     hJ10, hCWS, ⟨κd, hκd, hvolK_of_orig_P6CK (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 

@@ -993,11 +993,11 @@ theorem tensorComponentWeakRHS_tsupport_subset
             (hφ_support_V hyφ).2
           have := hu_partial_zero i y hyu
           rw [euclidPartial_def] at this
-          rw [this]; ring
+          rw [this]; simp only [mul_zero, zero_mul]
         · have := euclidPartial_eq_zero_of_notMem_tsupport (E := E) j hyφ
           rw [euclidPartial_def] at this
-          rw [this]; ring
-      rw [hprinc0]; ring
+          rw [this]; simp only [mul_zero, zero_mul]
+      rw [hprinc0]; simp only [zero_mul, mul_zero, add_zero]
     have hint0 : ∫ y, tensorComponentWeakRHS (I := I) (M := M)
         g r s T F α P₀ y * φ y ∂(volume : Measure EuclN) = 0 := by
       rw [← hbilin, hbilin_zero]
@@ -1041,18 +1041,10 @@ theorem tensorComponentWeakRHS_hasCompactSupport
         tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) :
     HasCompactSupport
       (tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀) := by
-  classical
-  have hcomp_cs : HasCompactSupport
-      (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) :=
-    tensorComponentEuclid_hasCompactSupport (I := I) (M := M)
-      g r s T α P₀ hT_support
-  have hRHS_support : tsupport (tensorComponentWeakRHS (I := I) (M := M)
-      g r s T F α P₀) ⊆
-      tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) :=
-    tensorComponentWeakRHS_tsupport_subset (I := I) (M := M) g r s T F α hK
-      hK_target P₀ hT_support hF_support hT_K hweak
-  exact HasCompactSupport.of_support_subset_isCompact hcomp_cs
-    (subset_trans (subset_tsupport _) hRHS_support)
+  exact HasCompactSupport.of_support_subset_isCompact hK
+    ((subset_tsupport _).trans
+      ((tensorComponentWeakRHS_tsupport_subset (I := I) (M := M) g r s T F α hK
+        hK_target P₀ hT_support hF_support hT_K hweak).trans hT_K))
 
 omit [CompleteSpace E] in
 theorem tensorComponent_isSmoothWeakSolution
@@ -1155,8 +1147,8 @@ theorem tensorComponent_isSmoothWeakSolution
         refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
         have := hu_partial_zero i y hyu
         rw [euclidPartial_def] at this
-        rw [this]; ring
-    rw [hprinc]; ring
+        rw [this]; simp only [mul_zero, zero_mul]
+    rw [hprinc]; simp only [zero_mul, mul_zero, add_zero]
   have hRHS_eq :
       ∫ y, tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀ y
         * ψ y ∂(volume : Measure EuclN) =
@@ -1169,8 +1161,8 @@ theorem tensorComponent_isSmoothWeakSolution
       tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀ y * φ y
     by_cases hyR : y ∈ tsupport (tensorComponentWeakRHS (I := I) (M := M)
         g r s T F α P₀)
-    · rw [hζ_one_on y (hRHS_support hyR)]; ring
-    · rw [image_eq_zero_of_notMem_tsupport hyR]; ring
+    · rw [hζ_one_on y (hRHS_support hyR), one_mul]
+    · rw [image_eq_zero_of_notMem_tsupport hyR, zero_mul, zero_mul]
   rw [MeasureTheory.setIntegral_univ, hbilin_eq,
     tensorComponent_chartBilinIdentity (I := I) (M := M) g r s T F α hK hK_target
       P₀ hT_support hT_K hweak hψ_cd hψ_cs hψ_support, hRHS_eq]

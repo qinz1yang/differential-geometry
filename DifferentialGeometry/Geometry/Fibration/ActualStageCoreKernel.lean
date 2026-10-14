@@ -991,10 +991,26 @@ theorem gaf02_core_kernel_GAF8
     sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ heg₁ plane₁ hplaneQ₁ hpp₁ hrank₁ a₁ hsm₁ hab₁
     sel₂ hsel₂ hsg₂ hΞ₂ hmo₂ heg₂ plane₂ hplaneQ₂ hpp₂ hrank₂ a₂ hsm₂ hab₂
     hv₁ hc₀ hd₁ hc₀κ hc₀s hv₂ hc₁ hd₂ hc₁κ hc₁s hv₃ hc₂
-  exact ⟨h1.1, h2.1, h3.1, h1.2.1, h2.2.1, h3.2.1, ⟨_, hd₁, h1.2.2.1⟩, ⟨_, hd₂, h2.2.2.1⟩,
-    ⟨_, hd₃, h3.2.2.1⟩, h1.2.2.2.1, h2.2.2.2.1, h3.2.2.2.1,
-    fun a p hp => h1.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _),
-    fun a p hp => h2.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _),
-    fun a p hp => h3.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _), h3.2.2.2.2⟩
+  refine ⟨h1.1, ?_⟩
+  refine ⟨h2.1, ?_⟩
+  refine ⟨h3.1, ?_⟩
+  refine ⟨h1.2.1, ?_⟩
+  refine ⟨h2.2.1, ?_⟩
+  refine ⟨h3.2.1, ?_⟩
+  refine ⟨⟨5 / 3 * Ξ₀ * sg₀ * gafCutoffConstant * gafDerivativeBound +
+    Ξ₀ * gafDerivativeBound + eg₀, hd₁, h1.2.2.1⟩, ?_⟩
+  refine ⟨⟨(5 / 3 * Ξ₁ * sg₁ + (1 + Ξ₁) * c₀) * gafCutoffConstant *
+    (gafDerivativeBound + c₀) + Ξ₁ * (gafDerivativeBound + c₀) + eg₁ + 2 * c₀,
+    hd₂, h2.2.2.1⟩, ?_⟩
+  refine ⟨⟨(5 / 3 * Ξ₂ * sg₂ + (1 + Ξ₂) * c₁) * gafCutoffConstant *
+    (gafDerivativeBound + c₁) + Ξ₂ * (gafDerivativeBound + c₁) + eg₂ + 2 * c₁,
+    hd₃, h3.2.2.1⟩, ?_⟩
+  refine ⟨h1.2.2.2.1, ?_⟩
+  refine ⟨h2.2.2.2.1, ?_⟩
+  refine ⟨h3.2.2.2.1, ?_⟩
+  refine ⟨fun a p hp => h1.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _), ?_⟩
+  refine ⟨fun a p hp => h2.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _), ?_⟩
+  refine ⟨fun a p hp => h3.2.2.2.2 a p hp _ (right_mem_segment ℝ _ _), ?_⟩
+  exact h3.2.2.2.2
 
 end DifferentialGeometry.Geometry.Collapse

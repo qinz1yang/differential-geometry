@@ -1977,7 +1977,11 @@ theorem intrinsicExt_not_conj_of_shortLaunch
     have hv' : Real.sqrt (gExt.inner x v v) ≤ L := hv
     have hsqrt0 := Real.sqrt_nonneg (gExt.inner x v v)
     have hL0 : 0 ≤ L := hsqrt0.trans hv'
-    nlinarith [Real.sq_sqrt hvnn]
+    calc
+      gExt.inner x v v = Real.sqrt (gExt.inner x v v) ^ 2 :=
+        (Real.sq_sqrt hvnn).symm
+      _ ≤ L ^ 2 := by
+        simpa only [pow_two] using mul_le_mul hv' hv' hsqrt0 hL0
   have hcurv : ∀ t ∈ Ioo (0 : ℝ) 1, ∀ W : TangentSpace 𝓘(ℝ, E) (γ t),
       gExt.inner (γ t)
         (Geometry.Curvature.riemannOp
@@ -2003,7 +2007,7 @@ theorem intrinsicExt_not_conj_of_shortLaunch
       _ = K * gExt.inner (γ t) W W * gExt.inner x v v := by rw [hspeed]
       _ ≤ K * gExt.inner (γ t) W W * L ^ 2 :=
         mul_le_mul_of_nonneg_left hvL (mul_nonneg hK hWn)
-      _ = (K * L ^ 2) * gExt.inner (γ t) W W := by ring
+      _ = (K * L ^ 2) * gExt.inner (γ t) W W := mul_right_comm K _ _
   have hxdom : (show TangentSpace 𝓘(ℝ, E) x from vModel) ∈
       expDomain (I := 𝓘(ℝ, E)) gExt x := by
     rw [expDomain_eq_univ_of_completeSpace (I := 𝓘(ℝ, E)) gExt hExt x]
@@ -2159,8 +2163,7 @@ theorem intrinsicExt_pair_pos
   have hvnn : 0 ≤ gExt.inner x u u :=
     metric_inner_self_nonneg gExt x u
   have hsqLe : ell ^ 2 ≤ L ^ 2 := by
-    have hL0 : 0 ≤ L := hell0.trans hellL
-    nlinarith
+    simpa only [pow_two] using mul_le_mul hellL hellL hell0 (hell0.trans hellL)
   have hellSq : gExt.inner x u u = ell ^ 2 := by
     dsimp only [ell]
     exact (Real.sq_sqrt hvnn).symm
@@ -2208,7 +2211,7 @@ theorem intrinsicExt_pair_pos
       _ = κ * gExt.inner (γ t) (J t) (J t) := by
         rw [hspeedEq, hellSq]
         dsimp only [κ]
-        ring
+        exact mul_right_comm K _ _
   exact Variation.jacobi_pair_pos
     (I := 𝓘(Real, E)) gExt γ J zero_le_one isOpen_univ (subset_univ _)
     (hγ.of_le (by decide : (2 : WithTop ℕ∞) ≤ ∞)).contMDiffOn
@@ -2403,7 +2406,8 @@ theorem intrinsicBranch_hess_pos
   have hell0 : 0 ≤ ell := Real.sqrt_nonneg _
   have hellL : ell ≤ L := huL
   have hL0 : 0 ≤ L := hell0.trans hellL
-  have hsqLe : ell ^ 2 ≤ L ^ 2 := by nlinarith
+  have hsqLe : ell ^ 2 ≤ L ^ 2 := by
+    simpa only [pow_two] using mul_le_mul hellL hellL hell0 hL0
   have hvnn : 0 ≤ gExt.inner x u u := metric_inner_self_nonneg gExt x u
   have hellSq : gExt.inner x u u = ell ^ 2 := (Real.sq_sqrt hvnn).symm
   let κ : Real := K * ell ^ 2
@@ -2428,7 +2432,7 @@ theorem intrinsicBranch_hess_pos
     _ = κ * gExt.inner (γ t) v v := by
       rw [hspeed, hellSq]
       dsimp only [κ]
-      ring
+      exact mul_right_comm K _ _
 
 end CheegerGromovTaylor
 end Riemannian

@@ -109,9 +109,9 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hE⟩ := exists_edgeCharts_of_strong_edge_family_Q hβc hβγ hγc hγc1
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  have hΔpos : 0 < Δ := by linarith
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
+  have hΔpos : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, hE⟩ := hE Δ hΔ₀Δ hΔ1
   refine ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
@@ -125,9 +125,9 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
     (by rw [hΛc]; exact hΛ44) (by rw [hΛc]; exact hend)
   refine fun b hb hbs hbc hbb₁ hsource => ?_
   have hb100 : b < 1 / 100 := by
-    have h1 : 100 < b⁻¹ := lt_of_le_of_lt (by linarith) hsource
+    have h1 : 100 < b⁻¹ := lt_of_le_of_lt (by linarith only [hΔ1]) hsource
     have h2 := (lt_inv_comm₀ (by norm_num) hb).mp h1
-    linarith
+    simpa only [one_div] using h2
   have hE := hE b hb hbc hbb₁ hb100 hsource hbs
   obtain ⟨b₀, hb₀, hdens⟩ := hdens b hb hb100
   refine ⟨b₀, hb₀, fun X mX _ _ _ _ _ _ g hmetric ρ hρpos hρsm hρlip β hβ2 hβ1 σ hσa₀ U₁ U₂ Kc hKc
@@ -146,7 +146,7 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
   have instT2 : T2Space (TangentBundle 𝓘(ℝ, E3) X) := inferInstance
   have hsmall : ((Real.toNNReal Λ : NNReal) : ℝ) * Δ ≤ 1 / 100 := by
     rw [hΛc]
-    nlinarith
+    nlinarith only [hΛΔ]
   -- LFR44's strong-edge selection: candidates the strong edges of `U₁`
   let Es : Set X := {a | a ∈ U₁ ∧
     @isEdgePoint.{0, 0} X (mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρpos a))) a Δ b s}
@@ -177,7 +177,7 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
   -- the multiplicity
   have hbudgetM : ((Real.toNNReal Λ : NNReal) : ℝ) * (2000000 * Δ) ≤ 1 / 4 := by
     rw [hΛc]
-    nlinarith
+    nlinarith only [hΛΔ]
   -- ONE smoothing with the edge charts and the coarse-border composite
   obtain ⟨F, hF0, hFL, hF⟩ : ∃ F : X → ℝ, (∀ x, 0 ≤ F x) ∧
       LipschitzWith (Real.toNNReal (1 + ε)) F ∧

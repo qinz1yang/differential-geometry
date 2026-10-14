@@ -136,8 +136,8 @@ theorem stageMap_eq_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (j : Fi
 theorem smooth_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.axis ∧ ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.scale ∧
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ S.height := by
-  obtain ⟨hA, hs, -, hT, -⟩ := S.chain.final_smooth_EDPE
-  exact ⟨hA, hs, hT⟩
+  have h := S.chain.final_smooth_EDPE
+  exact ⟨h.1, h.2.1, h.2.2.2.1⟩
 
 /-- (AE) for the rows' axis: `|A − z₀P| < c₃ρ` with `c₃ = c_3` of the register's stage. -/
 theorem axis_value_RGC (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (p : M.X) :
@@ -150,8 +150,8 @@ theorem scale_value_RGC (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     (S : ClosedChainRowsSource_RGC K R M δ εr Λz) (p : M.X) :
     |S.scale p - S.F.ρ p| ≤
       closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ * S.F.ρ p := by
-  obtain ⟨-, hed⟩ := S.chain.edp01_GAF8 (P := S.F.family.toLocalChartPacketsC14)
-    (stageCwAt_nonneg_V4C R.stage 0) R.stage.sig_zero_le_RGC
+  have hed := (S.chain.edp01_GAF8 (P := S.F.family.toLocalChartPacketsC14)
+    (stageCwAt_nonneg_V4C R.stage 0) R.stage.sig_zero_le_RGC).2
   have hdom := R.stage.chain_scaleConstant_le_RGC hNb hcw
   have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   exact (hed p).2.1.trans
@@ -163,8 +163,8 @@ theorem scale_deriv_RGC (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
     |mvfderiv 𝓘(ℝ, E3) S.scale p v| ≤
       closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ *
         Real.sqrt (M.gX.inner p v v) := by
-  obtain ⟨-, hed⟩ := S.chain.edp01_GAF8 (P := S.F.family.toLocalChartPacketsC14)
-    (stageCwAt_nonneg_V4C R.stage 0) R.stage.sig_zero_le_RGC
+  have hed := (S.chain.edp01_GAF8 (P := S.F.family.toLocalChartPacketsC14)
+    (stageCwAt_nonneg_V4C R.stage 0) R.stage.sig_zero_le_RGC).2
   have hdom := R.stage.chain_scaleConstant_le_RGC hNb hcw
   have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   exact ((hed p).2.2.1 v).trans
@@ -185,8 +185,8 @@ theorem facts_RGC (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
         ∀ v : TangentSpace 𝓘(ℝ, E3) p, |mvfderiv 𝓘(ℝ, E3) S.scale p v| ≤
           closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ *
             Real.sqrt (M.gX.inner p v v) := by
-  obtain ⟨hA, hs, hT⟩ := S.smooth_RGC
-  exact ⟨hA, hs, hT, fun p => ⟨(S.chain.scale_pos p).2, S.axis_value_RGC p,
+  have h := S.smooth_RGC
+  exact ⟨h.1, h.2.1, h.2.2, fun p => ⟨(S.chain.scale_pos p).2, S.axis_value_RGC p,
     S.scale_value_RGC hNb hcw p, S.scale_deriv_RGC hNb hcw p⟩⟩
 
 end ClosedChainRowsSource_RGC
@@ -207,15 +207,15 @@ theorem exists_closedChainRowsSource_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
       ∀ R : ClosedRegisterV4 (earlyDataSharedV4 K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m),
           Nonempty (ClosedChainRowsSource_RGC K R M δ εr Λz) := by
-  obtain ⟨T, hv, hTU, -, hNb, hcw, hR⟩ := register_yields_chain_RGC K hK A hA Wseq gseq hf hg
-  refine ⟨T, hTU, hv, hNb, hcw, fun R => ?_⟩
-  obtain ⟨-, εr, -, Λz, δc, -, -, ht⟩ := hR R
+  obtain ⟨T, hT⟩ := register_yields_chain_RGC K hK A hA Wseq gseq hf hg
+  refine ⟨T, hT.2.1, hT.1, hT.2.2.2.1, hT.2.2.2.2.1, fun R => ?_⟩
+  obtain ⟨εr, δ'cone, Λz, δc, hδ⟩ := (hT.2.2.2.2.2 R).2
   refine ⟨εr, δc, Λz, fun m hm => ?_⟩
-  obtain ⟨M, F, -, -, -, -, -, -, hchain⟩ := ht m hm
+  obtain ⟨M, F, hF⟩ := hδ.2.2 m hm
   have : ConnectedSpace (Wseq m).Carrier := (hf m).connected
   have : Nonempty M.X := ⟨M.ψ.symm (Classical.arbitrary (Wseq m).Carrier)⟩
   obtain ⟨sel, hsel⟩ := exists_gafSelection_RGC F.family.toLocalChartPackets
-  obtain ⟨C, hC, -⟩ := hchain sel hsel
-  exact ⟨M, ⟨⟨F, sel, hsel, C, hC⟩⟩⟩
+  obtain ⟨C, hC⟩ := hF.2.2.2.2.2.2 sel hsel
+  exact ⟨M, ⟨⟨F, sel, hsel, C, hC.1⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

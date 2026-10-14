@@ -437,11 +437,33 @@ theorem drvDJ_of_HNR {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
-    hcurv, κU, phi, hκ, hphi, Q, a₀K, hHI, hδ, hb, hbA, hrest⟩ :=
+  obtain ⟨qK, T₀K, recK, hdata⟩ :=
     h' A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  have hsep := hdata.1
+  have hT₀K := hdata.2.1
+  have hcanK := hdata.2.2.1
+  have hacc := hdata.2.2.2.1
+  have hrad := hdata.2.2.2.2.1
+  have hord := hdata.2.2.2.2.2.1
+  have hJ := hdata.2.2.2.2.2.2.1
+  obtain ⟨r₀, w, hrw⟩ := hdata.2.2.2.2.2.2.2
+  have hr0 := hrw.1
+  have hw := hrw.2.1
+  have hvol := hrw.2.2.1
+  obtain ⟨Phi, hPhiData⟩ := hrw.2.2.2
+  have hPhi := hPhiData.1
+  have hcurv := hPhiData.2.1
+  obtain ⟨κU, phi, hκData⟩ := hPhiData.2.2
+  have hκ := hκData.1
+  have hphi := hκData.2.1
+  obtain ⟨Q, a₀K, hQData⟩ := hκData.2.2
+  have hHI := hQData.1
+  have hδ := hQData.2.1
+  have hb := hQData.2.2.1
+  have hbA := hQData.2.2.2.1
+  have hrest := hQData.2.2.2.2
   refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
     hcurv, κU, phi, hκ, hphi, Q, a₀K, hHI, hδ, fun n i hi b => ?_,
     Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hrest⟩
@@ -474,11 +496,35 @@ theorem drvDJ_HNO_of_HNR {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
-    hcurv, κU, phi, hκ, hphi, Q, a₀K, hHI, hδ, hb, hbA, hPhiA, hslab, hrest2⟩ :=
+  obtain ⟨qK, T₀K, recK, hdata⟩ :=
     h' A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  have hsep := hdata.1
+  have hT₀K := hdata.2.1
+  have hcanK := hdata.2.2.1
+  have hacc := hdata.2.2.2.1
+  have hrad := hdata.2.2.2.2.1
+  have hord := hdata.2.2.2.2.2.1
+  have hJ := hdata.2.2.2.2.2.2.1
+  obtain ⟨r₀, w, hrw⟩ := hdata.2.2.2.2.2.2.2
+  have hr0 := hrw.1
+  have hw := hrw.2.1
+  have hvol := hrw.2.2.1
+  obtain ⟨Phi, hPhiData⟩ := hrw.2.2.2
+  have hPhi := hPhiData.1
+  have hcurv := hPhiData.2.1
+  obtain ⟨κU, phi, hκData⟩ := hPhiData.2.2
+  have hκ := hκData.1
+  have hphi := hκData.2.1
+  obtain ⟨Q, a₀K, hQData⟩ := hκData.2.2
+  have hHI := hQData.1
+  have hδ := hQData.2.1
+  have hb := hQData.2.2.1
+  have hbA := hQData.2.2.2.1
+  have hPhiA := hQData.2.2.2.2.1
+  have hslab := hQData.2.2.2.2.2.1
+  have hrest2 := hQData.2.2.2.2.2.2
   have hQp : ∀ n : ℕ, 0 < max ((n : ℝ) + 1) (Q n) := fun n =>
     lt_of_lt_of_le (by positivity) (le_max_left _ _)
   have hslab' : ∀ n : ℕ, (K n).EventSlabsDerivative Ctime (max ((n : ℝ) + 1) (Q n))

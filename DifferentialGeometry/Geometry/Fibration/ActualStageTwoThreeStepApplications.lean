@@ -96,7 +96,8 @@ theorem gaf02_stageOne_output_GAF6
           Real.sqrt (g.inner p w w) := by
   have hstep := gaf02_stageOne_step_GAF5 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr sel
     hsel plane Pst hΞ hsg heg hPst hPd hrank
-  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT ⟨hσs, by linarith⟩ hσc hγc
+  have hder := gaf01_derivative_bound P hΛ hΔ hμ hτ hLΛ hLmax he hT
+    ⟨hσs, by linarith only [hσs1]⟩ hσc hγc
     hεr
   refine ⟨fun p => ?_, fun p => (hstep p).1, fun p w => (hstep p).2.2 w⟩
   exact (hstep p).2.1.mdifferentiableAt.comp p ((hder.1 p).mdifferentiableAt (by simp))

@@ -194,10 +194,11 @@ theorem mem_cgpEdgeDomain_of_BAUGP (hΔ : 0 < Δ) {j x : X} (hjx : L.edgeB.cutof
     (h1 : Δ / 5 ≤ cgpHeight_BAUGP L x) (h2 : cgpHeight_BAUGP L x ≤ 9 * Δ) : x ∈ cgpEdgeDomain_BAUGP L := by
   obtain ⟨hj, hball, hcoord, -⟩ := L.edgeB.mem_of_cutoff_ne_zero_BAUGA hΔ hjx
   have hrj := hρ j
-  refine ⟨j, hj, ?_, by linarith, by linarith, by linarith⟩
+  refine ⟨j, hj, ?_, by linarith only [hcoord, hΔ],
+    by linarith only [h1, hΔ], by linarith only [h2, hΔ]⟩
   have h := (inv_mul_lt_iff₀ hrj).mp hball
   rw [mem_ball]
-  linarith
+  linarith only [h]
 
 /-- The `E'` marker `z₀` is smooth on all of `X` and its closed support lies in the collar
 domain. -/
@@ -229,10 +230,10 @@ theorem contMDiff_cgpEdgeMarker_BAUGP (hΔ : 0 < Δ)
   rw [not_lt] at hlow hhigh
   have h1 : Δ / 5 ≤ cgpHeight_BAUGP L x := by
     rw [le_div_iff₀ hΔ] at hlow
-    linarith
+    linarith only [hlow]
   have h2 : cgpHeight_BAUGP L x ≤ 9 * Δ := by
     rw [div_le_iff₀ hΔ] at hhigh
-    linarith
+    exact hhigh
   obtain ⟨k, hk, hxk, hck, hk1, hk2⟩ := mem_cgpEdgeDomain_of_BAUGP L hΔ hjx h1 h2
   have hH : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (cgpHeight_BAUGP L) x :=
     L.edgeB.contMDiffAt_height_of_collar_BAUGA hk hxk hck.le hk1.le hk2.le
@@ -264,12 +265,12 @@ theorem tsupport_cgpEdgeMarker_subset_BAUGP (hΔ : 0 < Δ)
       apply hH
       refine cgpEdgeH_eq_zero_of_le ?_
       rw [div_le_iff₀ hΔ]
-      linarith [not_le.mp hlt]
+      linarith only [not_le.mp hlt]
     · by_contra hlt
       apply hH
       refine cgpEdgeH_eq_zero_of_ge ?_
       rw [le_div_iff₀ hΔ]
-      linarith [not_le.mp hlt]
+      linarith only [not_le.mp hlt]
     · by_contra hlt
       exact hR (cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num)
         (not_le.mp hlt).le)
@@ -353,7 +354,7 @@ theorem contMDiff_cgpGlobalMap_BAUGP
     rcases i with j | j | j | i | bb
     · exact L.circle.tsupport_subset_ball j.1 ((Set.Finite.mem_toFinset _).mp j.2)
     · have hpos := mul_pos hΔ (hρ j.1)
-      exact (L.slim.tsupport_cutoff_subset_BCNT j.1).trans (closedBall_subset_ball (by nlinarith))
+      exact (L.slim.tsupport_cutoff_subset_BCNT j.1).trans (closedBall_subset_ball (by nlinarith only [hpos]))
     · exact hmargin j.1 ((Set.Finite.mem_toFinset _).mp j.2)
     · have hO := Classical.choose_spec
         (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radial_spec.2.1
@@ -411,19 +412,23 @@ theorem cgpEdgeCutoff_mem_Icc_BAUGP (hΔ : 0 < Δ) (j x : X) : L.edgeB.cutoff_BA
   have hx : x ∈ ball j (100 * Δ * ρ j) := by
     have hh := (inv_mul_lt_iff₀ (hρ j)).mp hball
     rw [mem_ball]
-    linarith
+    linarith only [hh]
   rw [L.edgeB.cutoff_eq_formula_BAUGA hj hx]
   have h1 := intervalPlateauProfile_mem_Icc (-9) (-8) 8 9 (L.edgeB.coord_BAUGA j x / Δ)
   have h2 := descendingIntervalProfile_mem_Icc 8 9 (L.edgeB.smoothing x / ρ x / Δ)
   change intervalPlateauProfile (-9) (-8) 8 9 (L.edgeB.coord_BAUGA j x / Δ) *
     descendingIntervalProfile 8 9 (L.edgeB.smoothing x / ρ x / Δ) ∈ Icc (0 : ℝ) 1
-  constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
+  exact ⟨mul_nonneg h1.1 h2.1,
+    (mul_le_mul_of_nonneg_right h1.2 h2.1).trans (by
+      simpa only [one_mul] using h2.2)⟩
 
 theorem cgpEdgeMarker_mem_Icc_BAUGP (p : X) : cgpEdgeMarker_BAUGP L p ∈ Icc (0 : ℝ) 1 := by
   have h1 := cgpEdgeH_mem_Icc (cgpHeight_BAUGP L p / Δ)
   have h2 := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (cgpEdgeSum_BAUGP L p)
   rw [cgpEdgeMarker_BAUGP]
-  constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2]
+  exact ⟨mul_nonneg h1.1 h2.1,
+    (mul_le_mul_of_nonneg_right h1.2 h2.1).trans (by
+      simpa only [one_mul] using h2.2)⟩
 
 /-- The `E'` block of `𝓔⁰` is `(ρ t z₀, ρ z₀)` with `‖x'‖ = ρ t z₀` (CFS23's block identity). -/
 theorem norm_cgpGlobalMap_edgeCoord_BAUGP (p : X) :
@@ -431,7 +436,7 @@ theorem norm_cgpGlobalMap_edgeCoord_BAUGP (p : X) :
   rw [cgpGlobalMap_edgeCoord_BAUGP, norm_smul, norm_planeAxis, Real.norm_eq_abs,
     abs_of_nonneg (mul_nonneg (hρ p).le (cgpEdgeMarker_mem_Icc_BAUGP L p).1),
     abs_of_nonneg (cgpHeight_nonneg_BAUGP L p)]
-  ring
+  exact mul_right_comm _ _ _
 
 /-- **CFS23's joint edge identity on the original domain**: on the chart ball, where
 `|η_j| < 8Δ`, the actual edge cutoff is `g(t/Δ) = 1 − χ_{8,9}(t/Δ)`. -/
@@ -443,7 +448,7 @@ theorem cgp01_edge_identity_BAUGP {j : X} (hj : j ∈ L.edgeB.centres) {p : X}
   have h0 : cfsRamp lc87EdgeTransition 8 9 |L.edgeB.coord_BAUGA j p / Δ| = 0 := by
     refine cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy) (by norm_num) ?_
     rw [abs_div, abs_of_pos hΔ, div_le_iff₀ hΔ]
-    linarith
+    exact hη.le
   rw [h0, sub_zero, one_mul]
   rfl
 
@@ -455,7 +460,7 @@ theorem edgeCutoff_eq_zero_of_not_mem_BAUGP (hΔ : 0 < Δ) {j p : X}
   apply hp
   have hh := (inv_mul_lt_iff₀ (hρ j)).mp hball
   rw [mem_ball]
-  linarith
+  linarith only [hh]
 
 end Identities
 

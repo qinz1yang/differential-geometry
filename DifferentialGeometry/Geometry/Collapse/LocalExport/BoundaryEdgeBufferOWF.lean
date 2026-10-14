@@ -103,7 +103,7 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
       {p | p ∈ ball j (100 * Δ * ρ j) ∧ |F.edgeB.coord_BAUGA j p| < 21 / 5 * Δ ∧
         F.edgeB.smoothing p / ρ p < 21 / 5 * Δ} ⊆ interior Q := by
   intro Y
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hrj := hρ j
   have hcoordc := F.continuous_edgeBCoord_OWF hj
   have htc := F.continuous_edgeBHeight_OWF
@@ -123,10 +123,11 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
       have he : edgeRowHeight Δ F.edgeB.smoothing ρ =ᶠ[𝓝 p] fun _ => (0 : ℝ) := by
         filter_upwards [hev] with y hy
         unfold edgeRowHeight
-        rw [edgeSublevelProfile_eq_zero (by rw [div_le_iff₀ hΔ0]; linarith), mul_zero]
+        rw [edgeSublevelProfile_eq_zero (by rw [div_le_iff₀ hΔ0]; linarith only [hy]), mul_zero]
       exact (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq he
-    · have ht := F.edgeB.contMDiffAt_height_of_collar_BAUGA hj hp.1 (by linarith [hp.2.1])
-        (by linarith) (by linarith [hp.2.2])
+    · have ht := F.edgeB.contMDiffAt_height_of_collar_BAUGA hj hp.1
+        (by linarith only [hp.2.1, hΔ0])
+        (by linarith only [hhigh, hΔ0]) (by linarith only [hp.2.2, hΔ0])
       have hH : edgeRowHeight Δ F.edgeB.smoothing ρ =
           fun y => Δ * edgeSublevelProfile (F.edgeB.smoothing y / ρ y / Δ) := rfl
       rw [hH]
@@ -154,17 +155,18 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     let _ := C.instY
     have hb0 : 0 < b := C.split.error_pos
     have hbΔ : b ≤ 1 / 1000 := by
-      have : b * 1000 ≤ b * (1000 * Δ) := by nlinarith
-      linarith
+      have : b * 1000 ≤ b * (1000 * Δ) := by
+        exact mul_le_mul_of_nonneg_left (by linarith only [hΔ]) hb0.le
+      linarith only [this, hb]
     have hinv : 300 * Δ + 2 * b < b⁻¹ := by
       have h1 : 1000 * Δ ≤ b⁻¹ := by
         rw [le_inv_comm₀ (by positivity) hb0]
         rw [div_eq_inv_mul] at hbΔ
         have : b ≤ 1 / (1000 * Δ) := by
           rw [le_div_iff₀ (by positivity)]
-          linarith
+          linarith only [hb]
         rwa [one_div] at this
-      linarith
+      linarith only [h1, hbΔ, hΔ]
     have hpC : p ∈ ball C.center (100 * Δ) := by rw [hcen']; exact hd
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
     have htest := C.test
@@ -174,7 +176,7 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     · have hw' : (ρ j)⁻¹ ^ 2 * g.inner p w w = 1 := hw
       have hr2 : 0 < ρ j ^ 2 := by positivity
       field_simp at hw'
-      linarith
+      linarith only [hw', hr2]
     · refine lt_of_le_of_lt ?_ hlt
       rw [le_sub_iff_add_le, le_div_iff₀ (by positivity)]
       nlinarith
@@ -188,8 +190,9 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     have hQk : IsCompact Qb :=
       (isCompact_closedBall j (7 * Δ * ρ j)).of_isClosed_subset hQc
         (fun p hp => mem_closedBall.mpr hp.1)
-    refine ⟨Qb, hQk, fun p hp => ⟨mem_ball.mpr (by nlinarith [hp.1]), by
-      linarith [hp.2.1], by linarith [hp.2.2]⟩, fun p hp => ?_⟩
+    refine ⟨Qb, hQk, fun p hp =>
+      ⟨mem_ball.mpr (by nlinarith only [hp.1, mul_pos hΔ0 hrj]),
+        by linarith only [hp.2.1, hΔ0], by linarith only [hp.2.2, hΔ0]⟩, fun p hp => ?_⟩
     let O : Set X := {p | dist p j < 7 * Δ * ρ j ∧ |F.edgeB.coord_BAUGA j p| < 21 / 5 * Δ ∧
       F.edgeB.smoothing p / ρ p < 21 / 5 * Δ}
     have hO : IsOpen O :=
@@ -199,7 +202,7 @@ theorem LocalPacketsOnB.edgeB_buffer_OWF [ProperSpace X]
     have h6 := (hencl (a := 21 / 5) (by norm_num) (by norm_num) hp.1 hp.2.1.le hp.2.2.le).2
       le_rfl
     have hΔρ : 0 < Δ * ρ j := mul_pos hΔ0 hrj
-    have hpO : p ∈ O := ⟨by nlinarith, by linarith [hp.2.1], by linarith [hp.2.2]⟩
+    have hpO : p ∈ O := ⟨by nlinarith only [h6, hΔρ], hp.2.1, hp.2.2⟩
     exact interior_maximal (fun y (hy : y ∈ O) => (⟨hy.1.le, hy.2.1.le, hy.2.2.le⟩ : y ∈ Qb)) hO
       hpO
 
@@ -226,7 +229,7 @@ theorem LocalPacketsOnBF.edgeB_smoothDisk_OWF
   set Bp : Set X := ball j (100 * Δ * ρ j) with hBp
   have hball : ∀ y, (ρ j)⁻¹ * dist y j < 100 * Δ ↔ y ∈ Bp := fun y => by
     rw [hBp, mem_ball, inv_mul_lt_iff₀ hrj]
-    constructor <;> intro h <;> linarith
+    constructor <;> intro h <;> linarith only [h]
   have hD := F.edgeDiskB j hj
   have hcc := F.edgeB.chart_center j hj
   set η := F.edgeB.coord_BAUGA j with hηdef

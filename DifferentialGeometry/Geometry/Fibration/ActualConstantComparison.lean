@@ -610,12 +610,15 @@ theorem circle_quality_nonneg_KA4
 /-- TCP03's Riesz budget: `0 ≤ ε ≤ 3θ²/1000`, `0 < θ < 1` give `2√(2(4ε + ε²)) ≤ θ/2`. -/
 theorem riesz_budget_KA4 {θ ε : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hε0 : 0 ≤ ε)
     (hε : ε ≤ 3 * θ ^ 2 / 1000) : 2 * Real.sqrt (2 * (4 * ε + ε ^ 2)) ≤ θ / 2 := by
-  have hε1 : ε ≤ 1 := by nlinarith
-  have h1 : 2 * (4 * ε + ε ^ 2) ≤ (θ / 4) ^ 2 := by nlinarith
+  have hθsq : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
+  have hε1 : ε ≤ 1 := by linarith only [hε, hθsq, hθ1]
+  have hεsq : ε ^ 2 ≤ ε := by nlinarith only [hε0, hε1]
+  have h1 : 2 * (4 * ε + ε ^ 2) ≤ (θ / 4) ^ 2 := by
+    linarith only [hε, hεsq, sq_nonneg θ]
   have h2 : Real.sqrt (2 * (4 * ε + ε ^ 2)) ≤ θ / 4 := by
     calc Real.sqrt (2 * (4 * ε + ε ^ 2)) ≤ Real.sqrt ((θ / 4) ^ 2) := Real.sqrt_le_sqrt h1
       _ = θ / 4 := Real.sqrt_sq (by positivity)
-  linarith
+  linarith only [h2]
 
 /-- **TCP03 (circle blocks)** (`lem:fibration-first-constant-comparison`, B:5370) on
 `LocalChartPackets`: for an early `0 < θ < 1` (and the exclusion quality `ν`, `3ν ≤ β₃ < 1`) there
@@ -659,9 +662,9 @@ theorem tcp03_circle_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
   intro X mX _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V P hΛ hΔ
     hμ hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hβ2 hγ hσL i hi j hj hmeet
   have hγ0 := circle_quality_nonneg_KA4 P hi
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
   have hβθ : β 2 ≤ θ ^ 2 / 1000 := hβ2.trans (min_le_right _ _)
-  have hβ1000 : β 2 ≤ 1 / 1000 := by nlinarith
+  have hβ1000 : β 2 ≤ 1 / 1000 := by linarith only [hβθ, hθ2, hθ1]
   have hsec₂ := tcp02_sectional_KA3 P hσ₂ (by linarith) hσL i
   have hno := circle_no_three_KA3 P.circle hi hν3 hβ3
   obtain ⟨-, hcirc, -, -, -, -⟩ := fc07_input_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
@@ -683,19 +686,19 @@ theorem tcp03_circle_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
   refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
   · have hxj : x ∈ ball j (200 * ρ j) := hsub2 (hsub1 hx)
     have hv := circle_value_comparison_KA4 P hγ0 hi hj hx hxj A hA
-      (hTR x (by have := mem_ball.mp hx; have := hρ i; linarith))
+      (hTR x (by linarith only [mem_ball.mp hx, hρ i]))
     have hs2 : ρ j / ρ i < 101 / 100 := hs.2
-    have : ρ j / ρ i * γ ≤ 101 / 100 * (θ ^ 2 / 1000) := by
-      have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
-      nlinarith
-    linarith
+    have : ρ j / ρ i * γ ≤ 101 / 100 * (θ ^ 2 / 1000) :=
+      mul_le_mul hs2.le hγ hγ0 (by norm_num)
+    linarith only [hv, this, hγ, hθ2, hθ]
   · have hxj : x ∈ ball j (200 * ρ j) := hsub2 (hsub1 hx)
     have hd := circle_derivative_comparison_KA4 P hγ0 hi hj hs hdist' hx hxj hβ1000
-      (E₀ := θ ^ 2 / 1000) (by nlinarith) A hA hTR w
+      (E₀ := θ ^ 2 / 1000) (by linarith only [hθ2, hθ1]) A hA hTR w
     let _ := Ai.instY
     have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ _ _ _ Ai.split
-    have hb := riesz_budget_KA4 hθ hθ1 (ε := γ + θ ^ 2 / 1000 + β 2) (by linarith) (by linarith)
+    have hb := riesz_budget_KA4 hθ hθ1 (ε := γ + θ ^ 2 / 1000 + β 2)
+      (by linarith only [hγ0, hE₀, hβpos]) (by linarith only [hγ, hβθ])
     exact hd.trans (mul_le_mul_of_nonneg_right hb (Real.sqrt_nonneg _))
 
 end DifferentialGeometry.Geometry.Collapse

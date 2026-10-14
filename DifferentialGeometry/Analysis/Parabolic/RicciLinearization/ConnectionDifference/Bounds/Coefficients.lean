@@ -474,7 +474,7 @@ theorem exists_uniformBound_sqrt_riemannianFiberNormSq_linRicciConnectionDiffere
   obtain ⟨C, hC0, hcore⟩ :=
     exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnectionDifferenceFib_of_jetEnvelope (I := I)
       (M := M) g₀ hδ₀ (Csob * R)
-      (by positivity)
+      (mul_nonneg hCsob_nn hR)
   refine ⟨Real.sqrt C, Real.sqrt_nonneg _, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs x
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
@@ -489,13 +489,16 @@ theorem exists_uniformBound_sqrt_riemannianFiberNormSq_linRicciConnectionDiffere
   have hδs_raw := convexPerturbation_gFibreOpBound_abs (I := I) g₀ T T' hδ hδ' s
   obtain ⟨hs0, hs1⟩ := hs
   have habs_eq : |1 - s| * δ' + |s| * δ = (1 - s) * δ' + s * δ := by
-    rw [abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 - s), abs_of_nonneg hs0]
+    rw [abs_of_nonneg (sub_nonneg.mpr hs1), abs_of_nonneg hs0]
   have hsmall_le : |1 - s| * δ' + |s| * δ ≤ max δ₀ 0 := by
     rw [habs_eq]
-    have h1 : (1 - s) * δ' ≤ (1 - s) * δ₀ := mul_le_mul_of_nonneg_left hδ'_le (by linarith)
+    have h1 : (1 - s) * δ' ≤ (1 - s) * δ₀ :=
+      mul_le_mul_of_nonneg_left hδ'_le (sub_nonneg.mpr hs1)
     have h2 : s * δ ≤ s * δ₀ := mul_le_mul_of_nonneg_left hδ_le hs0
-    have hδ₀_le : δ₀ ≤ max δ₀ 0 := le_max_left _ _
-    nlinarith [h1, h2, hδ₀_le]
+    calc
+      (1 - s) * δ' + s * δ ≤ (1 - s) * δ₀ + s * δ₀ := add_le_add h1 h2
+      _ = δ₀ := by ring
+      _ ≤ max δ₀ 0 := le_max_left _ _
   have henv := hCsob T T' hR hTball hT'ball s ⟨hs0, hs1⟩ x
   have hmain := hcore (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
     (convexPerturbation (I := I) g₀ T T' s) htie hsmall_le hδs_raw x henv

@@ -256,7 +256,7 @@ theorem chartTransition_smoothDiffeoBoundedAtOrder_strict
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
       (d := Module.finrank ℝ E)
       hKEγ_compact hOverlap_γα_open hKEγ_subset_overlap_γα
-  have hδ_γ_half_pos : 0 < δ_γ / 2 := by linarith
+  have hδ_γ_half_pos : 0 < δ_γ / 2 := half_pos hδ_γ_pos
   set Ω_γα : Set EuclN := Metric.thickening (δ_γ / 2) K_E_γ with hΩγα_def
   have hΩγα_open : IsOpen Ω_γα := Metric.isOpen_thickening
   have hKEγ_subset_Ωγα : K_E_γ ⊆ Ω_γα := Metric.self_subset_thickening hδ_γ_half_pos K_E_γ
@@ -265,7 +265,7 @@ theorem chartTransition_smoothDiffeoBoundedAtOrder_strict
     Metric.closure_thickening_subset_cthickening (δ_γ / 2) K_E_γ
   have hcthick_half_subset_full :
       Metric.cthickening (δ_γ / 2) K_E_γ ⊆ Metric.cthickening δ_γ K_E_γ :=
-    Metric.cthickening_mono (by linarith : δ_γ / 2 ≤ δ_γ) K_E_γ
+    Metric.cthickening_mono (half_le_self hδ_γ_pos.le : δ_γ / 2 ≤ δ_γ) K_E_γ
   have hΩγα_closure_subset_cthick :
       closure Ω_γα ⊆ Metric.cthickening δ_γ K_E_γ :=
     hΩγα_closure_subset_cthick_half.trans hcthick_half_subset_full
@@ -662,7 +662,7 @@ theorem chartTransition_smoothDiffeoBoundedAtOrder_strict
         Metric.thickening_subset_cthickening δ_γ K_E_γ hy
       exact hη_γ_one y hy_cthick
     have hΩγα_subset_thick_γ : Ω_γα ⊆ Metric.thickening δ_γ K_E_γ := by
-      refine subset_trans ?_ (Metric.thickening_mono (by linarith : δ_γ / 2 ≤ δ_γ) K_E_γ)
+      refine subset_trans ?_ (Metric.thickening_mono (half_le_self hδ_γ_pos.le : δ_γ / 2 ≤ δ_γ) K_E_γ)
       rfl
     have hT_γα_fderiv_eq : ∀ y ∈ Ω_γα,
         fderiv ℝ T_γα y = fderiv ℝ (chartTransitionEuclid (I := I) (M := M) γ α) y := by
@@ -738,7 +738,7 @@ lemma chartPushed_chartPullback_zero_of_K_M_empty
   set z : M := (extChartAt I γ).symm ((toEuclidean (E := E)).symm y) with hz_def
   by_cases hρ_zero : (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M γ
       : C^∞⟮I, M; ℝ⟯) z = 0
-  · rw [hρ_zero]; ring
+  · rw [hρ_zero]; simp only [mul_zero, zero_mul, one_mul]
   · have hz_in_support_γ : z ∈ tsupport
         ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M γ
           : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
@@ -748,7 +748,7 @@ lemma chartPushed_chartPullback_zero_of_K_M_empty
         simp only [Function.mem_support, ne_eq]; exact hρ_zero
       exact subset_tsupport _ h_in
     by_cases hpb_zero : chartPullback I α χ z = 0
-    · rw [hpb_zero]; ring
+    · rw [hpb_zero]; simp only [mul_zero, zero_mul, one_mul]
     · exfalso
       have hz_chartα : z ∈ (chartAt H α).source := by
         by_contra hcontra
@@ -985,7 +985,7 @@ theorem cross_chart_bound_strict_strong
       have : ‖ργE y‖ * ‖fderiv ℝ η_γ_local y‖ ≤ 1 * C_η_γ_grad :=
         mul_le_mul (hργE_norm_one y) (hC_η_γ_grad y) (norm_nonneg _) zero_le_one
       simpa using this
-    linarith [h1, h2]
+    exact (add_le_add h1 h2).trans_eq (add_comm _ _)
   set Cmax_combined : ℝ := max 1 C_combined_grad with hCmax_combined_def
   have hCmax_combined_norm : ∀ y : EuclN, ‖η_combined y‖ ≤ Cmax_combined :=
     fun y => (hη_combined_bound y).trans (le_max_left _ _)
@@ -1048,7 +1048,7 @@ theorem cross_chart_bound_strict_strong
         (f := fun j => (Fintype.card (Fin j → Fin (Module.finrank ℝ E)) : ℝ))
         (fun j _ => by positivity) h_zero_in
       rw [h_at_zero] at h_le
-      linarith
+      exact lt_of_lt_of_le zero_lt_one h_le
     have h_kfact_D_pos : 0 < ((1 : ℕ).factorial : ℝ) * Φ.derivBoundMaxOne ^ 1 := by
       refine mul_pos ?_ ?_
       · exact_mod_cast Nat.factorial_pos 1
@@ -1069,7 +1069,7 @@ theorem cross_chart_bound_strict_strong
       intro h0
       apply hy
       change η_α_local y * χ y = 0
-      rw [h0]; ring
+      rw [h0]; simp only [mul_zero, zero_mul, one_mul]
     exact Function.mem_support.mpr h_η_ne
   have hχ_local_support_in_Ωαγ : tsupport χ_local ⊆ Ω_αγ :=
     hχ_local_support_in_η_α.trans hη_α_local_support_Ωαγ
@@ -1094,7 +1094,7 @@ theorem cross_chart_bound_strict_strong
       intro h0
       apply hy
       change η_combined y * χ_local (Φ.toFun y) = 0
-      rw [h0]; ring
+      rw [h0]; simp only [mul_zero, zero_mul, one_mul]
     exact Function.mem_support.mpr h_η_ne
   have hη_combined_support_in_η_γ : tsupport η_combined ⊆ tsupport η_γ_local := by
     refine closure_mono ?_
@@ -1104,7 +1104,7 @@ theorem cross_chart_bound_strict_strong
       intro h0
       apply hy
       change η_γ_local y * ργE y = 0
-      rw [h0]; ring
+      rw [h0]; simp only [mul_zero, zero_mul, one_mul]
     exact Function.mem_support.mpr h_η_γ_ne
   have hψ_total_support_in_Ωγα : tsupport ψ_total ⊆ Ω_γα :=
     (hψ_total_support_in_η_combined.trans hη_combined_support_in_η_γ).trans hη_γ_local_support_Ωγα
@@ -1146,7 +1146,7 @@ theorem cross_chart_bound_strict_strong
     by_cases h_y_in_support_η_γ : y ∈ tsupport η_γ_local
     · have hy_in_Ωγα : y ∈ Ω_γα := hη_γ_local_support_Ωγα h_y_in_support_η_γ
       by_cases hρ_zero : ρ_γ_M z = 0
-      · rw [hρ_zero, hργE_y, hρ_zero]; ring
+      · rw [hρ_zero, hργE_y, hρ_zero]; simp only [mul_zero, zero_mul, one_mul]
       · have hz_in_tsupp_ρ : z ∈ tsupport ρ_γ_M := by
           have h_in : z ∈ Function.support ρ_γ_M := by
             simp only [Function.mem_support, ne_eq]; exact hρ_zero
@@ -1183,9 +1183,9 @@ theorem cross_chart_bound_strict_strong
             have hχ_local_Φy : χ_local ((toEuclidean (E := E)) (extChartAt I α z)) =
                 χ ((toEuclidean (E := E)) (extChartAt I α z)) := by
               change η_α_local _ * χ _ = χ _
-              rw [hη_α_local_Φy]; ring
+              rw [hη_α_local_Φy]; simp only [mul_zero, zero_mul, one_mul]
             rw [hχ_local_Φy, hη_γ_local_y, hργE_y]
-            ring
+            simp only [one_mul]
           · have hχα_z_eq : (toEuclidean (E := E)) (extChartAt I α z) ∉ tsupport χ := by
               intro hin
               have := hχ_support hin
@@ -1219,8 +1219,8 @@ theorem cross_chart_bound_strict_strong
               exact chartTransitionEuclid_eq_chartα_image (I := I) (M := M) γ α hz_chartγ
             have hχ_local_zero : χ_local ((toEuclidean (E := E)) (extChartAt I α z)) = 0 := by
               change η_α_local _ * χ _ = 0
-              rw [hχ_z]; ring
-            rw [hΦ_y, hχ_local_zero, hχ_z]; ring
+              rw [hχ_z]; simp only [mul_zero, zero_mul, one_mul]
+            rw [hΦ_y, hχ_local_zero, hχ_z]; simp only [mul_zero, zero_mul, one_mul]
         · rw [chartPullback_apply_of_notMem (I := I) (M := M) α χ hz_in_α]
           exfalso
           have hy_in_overlap : y ∈ chartOverlapEuclid (I := I) (M := M) γ α :=
@@ -1242,13 +1242,13 @@ theorem cross_chart_bound_strict_strong
     · have h_zero : η_γ_local y = 0 := image_eq_zero_of_notMem_tsupport h_y_in_support_η_γ
       rw [h_zero]; simp only [zero_mul]
       by_cases hρ_zero : ρ_γ_M z = 0
-      · rw [hρ_zero]; ring
+      · rw [hρ_zero]; simp only [mul_zero, zero_mul, one_mul]
       · have hz_in_tsupp_ρ : z ∈ tsupport ρ_γ_M := by
           have h_in : z ∈ Function.support ρ_γ_M := by
             simp only [Function.mem_support, ne_eq]; exact hρ_zero
           exact subset_tsupport _ h_in
         by_cases hpb_zero : chartPullback I α χ z = 0
-        · rw [hpb_zero]; ring
+        · rw [hpb_zero]; simp only [mul_zero, zero_mul, one_mul]
         · exfalso
           have hz_chartα : z ∈ (chartAt H α).source := by
             by_contra hcontra
@@ -1429,7 +1429,7 @@ theorem cross_chart_bound_strict_strong
     rw [hK_def]
     rw [ENNReal.ofReal_mul (mul_pos hK_leib_pos hK_chain_pos).le]
     rw [ENNReal.ofReal_mul hK_leib_pos.le]
-    ring
+    simp only [mul_assoc]
   exact h_K_eq ▸ le_refl _
 
 end Chart

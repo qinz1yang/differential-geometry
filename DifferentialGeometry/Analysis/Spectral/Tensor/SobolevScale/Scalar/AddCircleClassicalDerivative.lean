@@ -271,8 +271,7 @@ theorem deriv_deriv_scalarH1PiToContinuous
     intro i
     exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v i)).symm
   rw [hlo] at h
-  convert h using 1
-  congr 2
+  exact h
 
 end AddCircle
 

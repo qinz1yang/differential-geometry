@@ -190,8 +190,8 @@ theorem isCompact_edgePiece_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   obtain ⟨-, -, -, hR⟩ := bcf02_constants_spec_BCF2K hΔ
-  have hΔ0 : 0 < Δ := by linarith
-  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith only [hLΛ]
   -- the BIFACE vocabulary in the family's terms
   have heta : ∀ j (hj : j ∈ S.family.edgeB.centres) (p : W.pieceInterior ⊤),
       S.edgeEta_BIF j p = S.family.edgeB.coord_BAUGA j p := by
@@ -234,7 +234,8 @@ theorem isCompact_edgePiece_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 
       x ∈ (Subtype.val ⁻¹' Kc.edgePiece : Set (W.pieceInterior ⊤)) := by
     rintro x hxM hxV i hi ⟨hxi, hηi, hti⟩
     have hri := S.rho_pos i
-    have hxi' : dist x i < 100 * Δ * S.rho i := by nlinarith
+    have hxi' : dist x i < 100 * Δ * S.rho i := by
+      nlinarith only [hxi, mul_pos hΔ0 hri]
     obtain ⟨h35, hS⟩ := Kc.M₂_original_consequences_BCF2K hΔ0.le hσs x hxM
     have hZ := Kc.zero_exclusion_of_mem_M₂_BCF2K x hxM
     obtain ⟨j, hj, hxj, hηj, -⟩ := hR W g S.completion.metric S.completion.inner_le S.rho
@@ -242,9 +243,9 @@ theorem isCompact_edgePiece_BCF2K (Kc : BoundaryCompactSlimChoice Bs ZC) (hΔ : 
       hμΔ oM S.family i hi x hxi' hηi hti h35 hZ hS
     refine ⟨hxM, Bs.edge_entry x j hj (mem_ball.mp hxj) ?_ ?_ hxV⟩
     · rw [heta j hj]
-      linarith
+      linarith only [hηj, hΔ]
     · rw [hht]
-      linarith
+      linarith only [hti, hΔ]
   obtain ⟨-, hcl⟩ := isClosed_of_finite_cover_BCF2K S.family.edgeB.finite_centres hM hV
     (fun i hi => S.family.toLocalPacketsOnB.isClosed_edgeOriginalDomain_BCF2K hi _ _) hbase hre
   have hK := isCompact_le_distanceToBoundary_BDRY1 W g (by norm_num : (0 : ℝ) < 35)

@@ -106,9 +106,8 @@ lemma chartInvGramPrincipal_plus_LeibnizRemainder_eq_frameWeighted
         chartLeibnizRemainder (I := I) (M := M) g r s α T₀ Idx Jdx b =
       chartFrameCoordMatrixWeightedDoubleSum (I := I) (M := M)
         g r s α T₀ Idx Jdx b := by
-  classical
   unfold chartLeibnizRemainder
-  ring
+  exact (add_comm _ _).trans (sub_add_cancel _ _)
 
 omit [I.Boundaryless] in
 theorem chartPushed_rawConnLap_chart_α_proj_eq_chartInvGram_secondCovDeriv_plus_corrections
@@ -125,45 +124,14 @@ theorem chartPushed_rawConnLap_chart_α_proj_eq_chartInvGram_secondCovDeriv_plus
       (chartInvGramPrincipalSum (I := I) (M := M) g r s α T₀ Idx Jdx b +
         chartLeibnizRemainder (I := I) (M := M) g r s α T₀ Idx Jdx b) -
       chartFrameTraceΓCorrection (I := I) (M := M) g r s α T₀ Idx Jdx b := by
-  classical
-  have hPred :=
-    chartPushed_rawConnLap_chart_α_proj_eq_weighted_secondCovDeriv_minus_frameTraceΓ
-      (I := I) (M := M) g r s α T₀ Idx Jdx (b := b) hb
-  rw [hPred]
-  have hFrameWeighted_eq :
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ l : Fin (Module.finrank ℝ E),
-          chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i l b *
-            tensorChartComponentProjection (E := E) r s Idx Jdx
-              ((trivializationAt (TensorRSModel r s ℝ E)
-                  (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-                ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                    (LeviCivita (I := I) g)).toFun
-                  (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                    (LeviCivita (I := I) g))
-                    (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
-                    (fun z : M => T₀.toSection z)) b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))) =
-        chartFrameCoordMatrixWeightedDoubleSum (I := I) (M := M)
-          g r s α T₀ Idx Jdx b := rfl
-  rw [hFrameWeighted_eq]
-  have hΓ_eq :
-      (∑ i : Fin (Module.finrank ℝ E),
-        tensorChartComponentProjection (E := E) r s Idx Jdx
-          ((trivializationAt (TensorRSModel r s ℝ E)
-              (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-            ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g)).toFun
-              (fun z : M => T₀.toSection z) b
-              ((LeviCivita (I := I) g).toFun
-                (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b
-                ((chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun b))))) =
-        chartFrameTraceΓCorrection (I := I) (M := M) g r s α T₀ Idx Jdx b := rfl
-  rw [hΓ_eq]
-  have hSplit :=
-    chartInvGramPrincipal_plus_LeibnizRemainder_eq_frameWeighted
-      (I := I) (M := M) g r s α T₀ Idx Jdx b
-  linarith
+  exact
+    (chartPushed_rawConnLap_chart_α_proj_eq_weighted_secondCovDeriv_minus_frameTraceΓ
+      (I := I) (M := M) g r s α T₀ Idx Jdx (b := b) hb).trans
+      (congrArg
+        (fun x : ℝ => x -
+          chartFrameTraceΓCorrection (I := I) (M := M) g r s α T₀ Idx Jdx b)
+        (chartInvGramPrincipal_plus_LeibnizRemainder_eq_frameWeighted
+          (I := I) (M := M) g r s α T₀ Idx Jdx b).symm)
 
 end Elliptic
 end Analysis

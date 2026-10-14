@@ -129,9 +129,9 @@ theorem closed_rows_of_chain_outputs_OCL
     (faces : EDP05HorizontalExitU74 (S.closedStagesAt_OCL B hT hεr A zero) slim edge final)
     (rims : EDP06CircleAgreementU74 (S.closedStagesAt_OCL B hT hεr A zero) slim edge final
       faces) :
-    ∃ Rw : FC39RowsV2 W (BoundaryTori.empty W), ClosedRowsLinkU74 S B Rw := by
-  obtain ⟨Rw, L⟩ := S.closed_rows_at_OCL B hT hεr A zero slim edge final faces rims
-  exact ⟨Rw, S.goodCut_OCL B hT hεr, L⟩
+    ∃ Rw : FC39RowsV2 W (BoundaryTori.empty W), ClosedRowsLinkU74 S B Rw :=
+  Exists.elim (S.closed_rows_at_OCL B hT hεr A zero slim edge final faces rims)
+    (fun Rw L => ⟨Rw, S.goodCut_OCL B hT hεr, L⟩)
 
 /-- **FC39 gate 1A at `D_R`**: GROUP G's strong certificate from the rows of the chain
 (`exists_strongCertificate_of_rows_GFIN`). -/
@@ -142,9 +142,9 @@ theorem closed_strongCertificate_at_OCL
     (faces : EDP05HorizontalExitU74 (S.closedStagesAt_OCL B hT hεr A zero) slim edge final)
     (rims : EDP06CircleAgreementU74 (S.closedStagesAt_OCL B hT hεr A zero) slim edge final
       faces) :
-    Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
-  obtain ⟨Rw, -⟩ := S.closed_rows_at_OCL B hT hεr A zero slim edge final faces rims
-  exact exists_strongCertificate_of_rows_GFIN Rw
+    Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
+  Exists.elim (S.closed_rows_at_OCL B hT hεr A zero slim edge final faces rims)
+    (fun Rw _ => exists_strongCertificate_of_rows_GFIN Rw)
 
 end At
 

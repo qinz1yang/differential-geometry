@@ -20368,66 +20368,34 @@ theorem morseSublevelIsotopyFamily_le_neg_eta_of_deep {m k : ℕ} (hk : k ≤ m 
     ∀ s : ℝ, s ∈ Set.Icc 0 1 →
       morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s x ≤ -η := by
   intro s hs
-  by_cases hb : x ∈ data.χ '' {y : MorseModel (m + 1) | morseNorm (m + 1) y ≤ R₁}
-  · rcases hb with ⟨y, hy, hxy⟩
-    have hsrc : y ∈ data.χ.source := data.closedBall_subset_source y (le_trans hy (le_trans (le_of_lt hR₁₂) hR₁₂R))
-    have hsymm : data.χ.symm x = y := by
-      rw [← hxy]
-      exact data.χ.left_inv hsrc
-    have hyRs : morseNorm (m + 1) y < data.R :=
-      lt_of_lt_of_le (lt_of_le_of_lt hy hR₁₂) hR₁₂R
-    have hN : f x = morseNormalForm hk c y := by
-      rw [← hxy]
-      exact data.normalForm_on y (le_of_lt hyRs)
-    have hNle : morseNormalForm hk c y ≤ c - ε - η := by
-      rwa [hN] at hx
-    have hneg : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2 := by
-      rw [morseNormalForm_split] at hNle
-      have h : ‖posPart hk y‖ ^ 2 ≤ ‖negPart hk y‖ ^ 2 - 2 * ε - 2 * η := by nlinarith
-      nlinarith only [h, hη]
-    have hround : morseRoundedFunction hk c ε r δ R₀ R₁ data x = morseNormalForm hk c y + ε := by
-      have hmod := morseRoundedFunction_eq_model_of_mem_closedBall hk c ε r δ R₀ R₁ data ⟨y, hy, hxy⟩
-      have hmod' : CellAttachment.modelRoundedFunction hk c ε r δ R₀ R₁ (data.χ.symm x) =
-          morseNormalForm hk c y + ε := by
-        rw [hsymm]
-        exact CellAttachment.modelRoundedFunction_eq_morse_add_eps_of_negPart_large hk c ε r δ R₀ R₁
-          hδ hneg
-      rw [hmod]
-      exact hmod'
-    have hF0le : morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data 0 x ≤ -η := by
-      dsimp [morseSublevelIsotopyFamily]
-      rw [hround]
-      nlinarith only [hNle]
-    have hF1le : morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data 1 x ≤ -η := by
-      dsimp [morseSublevelIsotopyFamily]
-      nlinarith only [hx, hε]
-    have hFs : morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s x =
-        (1 - s) * morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data 0 x +
-          s * morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data 1 x := by
-      dsimp [morseSublevelIsotopyFamily]
-      ring
-    have hFsle : morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s x ≤ -η := by
-      rw [hFs]
-      exact affine_interp_le_of_endpoints_le hs.1 hs.2 hF0le hF1le
-    exact hFsle
-  · have hround : morseRoundedFunction hk c ε r δ R₀ R₁ data x = f x + ε :=
-      morseRoundedFunction_eq_f_add_eps_of_not_mem_closedBall hk c ε r δ R₀ R₁ data hb
-    have hF0le : morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data 0 x ≤ -η := by
-      dsimp [morseSublevelIsotopyFamily]
-      rw [hround]
-      nlinarith only [hx]
-    have hF1le : morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data 1 x ≤ -η := by
-      dsimp [morseSublevelIsotopyFamily]
-      nlinarith only [hx, hε]
-    have hFs : morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s x =
-        (1 - s) * morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data 0 x +
-          s * morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data 1 x := by
-      dsimp [morseSublevelIsotopyFamily]
-      ring
-    have hFsle : morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s x ≤ -η := by
-      rw [hFs]
-      exact affine_interp_le_of_endpoints_le hs.1 hs.2 hF0le hF1le
-    exact hFsle
+  have hround : morseRoundedFunction hk c ε r δ R₀ R₁ data x = f x + ε := by
+    by_cases hb : x ∈ data.χ '' {y : MorseModel (m + 1) | morseNorm (m + 1) y ≤ R₁}
+    · rcases hb with ⟨y, hy, hxy⟩
+      have hyR : morseNorm (m + 1) y ≤ data.R :=
+        le_trans hy (le_trans (le_of_lt hR₁₂) hR₁₂R)
+      have hsrc : y ∈ data.χ.source := data.closedBall_subset_source y hyR
+      have hsymm : data.χ.symm x = y := by
+        rw [← hxy]
+        exact data.χ.left_inv hsrc
+      have hN : f x = morseNormalForm hk c y := by
+        rw [← hxy]
+        exact data.normalForm_on y hyR
+      have hNle : morseNormalForm hk c y ≤ c - ε - η := by
+        rwa [hN] at hx
+      have hneg : r ^ 2 + 2 * ε + δ ≤ ‖negPart hk y‖ ^ 2 := by
+        rw [morseNormalForm_split] at hNle
+        nlinarith only [hNle, hη, sq_nonneg ‖posPart hk y‖]
+      rw [morseRoundedFunction_eq_model_of_mem_closedBall hk c ε r δ R₀ R₁ data
+        ⟨y, hy, hxy⟩, hsymm]
+      rw [CellAttachment.modelRoundedFunction_eq_morse_add_eps_of_negPart_large
+        hk c ε r δ R₀ R₁ hδ hneg, ← hN]
+    · exact morseRoundedFunction_eq_f_add_eps_of_not_mem_closedBall
+        hk c ε r δ R₀ R₁ data hb
+  change (1 - s) * (morseRoundedFunction hk c ε r δ R₀ R₁ data x - c) +
+    s * (f x - c - ε) ≤ -η
+  rw [hround]
+  exact affine_interp_le_of_endpoints_le hs.1 hs.2
+    (by linarith only [hx]) (by linarith only [hx, hε])
 
 theorem morseSublevelIsotopyFamily_strip_of_deep {m k : ℕ} (hk : k ≤ m + 1)
     (c ε r δ R₀ R₁ R₁' η ε₀ : ℝ) {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]

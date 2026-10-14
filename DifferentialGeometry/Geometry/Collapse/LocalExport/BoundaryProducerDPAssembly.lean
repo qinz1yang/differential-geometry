@@ -82,11 +82,10 @@ theorem exists_boundaryAugmentedDataP_BAUGC
       0 ≤ θ → (∀ j, 16 * bmConst_BAUGC * θ ≤ eg j) →
       S.SeparatedCollarZero_BIF →
       Nonempty (BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg) :=
-  exists_boundaryAugmentedDataP_of_circlePort_BAUGC
-    (by
-      intro ν' Γ' sg' eg' hΓ' _ hsg' hsgΓ' _ heg' heg1' _ hν' hν1'
-      exact port_circle_interior_table_BAUGP hΓ' hsg' hsgΓ' heg' heg1' hν' hν1')
-    hΓ hΓ1 hsg
+  @exists_boundaryAugmentedDataP_of_circlePort_BAUGC
+    (fun {ν' Γ' sg' eg'} hΓ' _ hsg' hsgΓ' _ heg' heg1' _ hν' hν1' =>
+      @port_circle_interior_table_BAUGP ν' Γ' sg' eg' hΓ' hsg' hsgΓ' heg' heg1' hν' hν1')
+    ν Γ Sg eg hΓ hΓ1 hsg
     hsgΓ hsgC0 hsgC1 hsgC2 heg heg1 hegΓ hν hν1
 
 /-- The frozen ProducerDP v3.1 form (with `eg 1 < Σ₁/1000`) from the strengthened theorem. -/
@@ -135,7 +134,7 @@ example
       0 ≤ θ → (∀ j, 16 * bmConst_BAUGC * θ ≤ eg j) →
       S.SeparatedCollarZero_BIF →
       Nonempty (BoundaryAugmentedDataPV3 S (actualSlotsV2_BAUGD S) Γ Sg eg) :=
-  (fun _ => exists_boundaryAugmentedDataP_BAUGC hΓ hΓ1 hsg hsgΓ hsgC0 hsgC1 hsgC2 heg heg1 hegΓ
-    hν hν1) hegS1
+  @exists_boundaryAugmentedDataP_BAUGC ν Γ Sg eg hΓ hΓ1 hsg hsgΓ hsgC0 hsgC1 hsgC2 heg heg1 hegΓ
+    hν hν1
 
 end DifferentialGeometry.Geometry.Collapse

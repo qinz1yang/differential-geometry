@@ -358,11 +358,11 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
   have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
   have hvr : v < 3 * r / 4 := by
     apply (sq_lt_sq₀ hv.le (by positivity : 0 ≤ 3 * r / 4)).mp
-    nlinarith only [hhalf, hr2]
+    linarith only [hhalf, hr2]
   have hcube : 2 * v ^ 3 / r ^ 2 ≤ v := by
     apply (div_le_iff₀ hr2).mpr
     have hh := mul_le_mul_of_nonneg_right hhalf hv.le
-    nlinarith only [hh]
+    linarith only [hh]
   have hshifted (L : ℝ)
       (hL : H.regularizedCost first last hle t.val (3 / a₀) 0 v x q = (L : WithTop ℝ)) :
       0 < L + r := by
@@ -478,13 +478,14 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
   let Mstage : ℝ → WithTop ℝ := fun w => sInf (Set.range
     (H.physicalWeightedCost first last hle t.val (3 / a₀) r A w x O))
   let m : ℝ → ℝ := fun w => (M w).untopD 0
-  have hclockCont : ContinuousAt (fun w : ℝ => t.val - w ^ 2) v := by fun_prop
+  have hclockCont : ContinuousAt (fun w : ℝ => t.val - w ^ 2) v :=
+    continuousAt_const.sub (continuousAt_id.pow 2)
   have hpastNear : ∀ᶠ w in 𝓝 v,
       t.val - w ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first) :=
     hclockCont.eventually (Ioo_mem_nhds hpast.1 hpast.2)
   have hseedMargin : (aSeed : ℝ) < t.val - v ^ 2 := by
     rw [hSeedClock]
-    nlinarith only [hhalf, hr2]
+    linarith only [hhalf, hr2]
   have hseedNear : ∀ᶠ w in 𝓝 v, (aSeed : ℝ) < t.val - w ^ 2 :=
     hclockCont.eventually (Ioi_mem_nhds hseedMargin)
   have hMstage : ∀ᶠ w in 𝓝 v, M w = Mstage w := by
@@ -507,8 +508,9 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
     rw [dite_eq_left hsw.le]
     exact hwhole (H.activeStage aw) (H.activeStage_mono hawseed)
       (H.activeStage_mono hawt) hstage
-  have h4v : 4 * v ^ 2 < t.val := by nlinarith only [hhalf, hT]
-  have h4Cont : ContinuousAt (fun w : ℝ => 4 * w ^ 2) v := by fun_prop
+  have h4v : 4 * v ^ 2 < t.val := by linarith only [hhalf, hT]
+  have h4Cont : ContinuousAt (fun w : ℝ => 4 * w ^ 2) v :=
+    continuousAt_const.mul (continuousAt_id.pow 2)
   have h4Near : ∀ᶠ w in 𝓝 v, 4 * w ^ 2 < t.val :=
     h4Cont.eventually (Iio_mem_nhds h4v)
   have hclockNear : ∀ᶠ w in 𝓝 v, 0 < w ∧ w < 3 * r / 4 := Ioo_mem_nhds hv hvr
@@ -523,7 +525,7 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
         have hd := ENNReal.toReal_lt_of_lt_ofReal hins
         apply (sub_lt_iff_lt_add).mpr
         apply (div_lt_iff₀ hr).mpr
-        nlinarith only [hd]
+        linarith only [hd]
       have hphi := DifferentialGeometry.Analysis.SingularBarrier.pos harg
       generalize hc : H.regularizedCost first last hle t.val (3 / a₀) 0 w x y = cost
       cases cost using WithTop.recTopCoe with
@@ -536,7 +538,7 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
         have hroom : 0 ≤ ell + r := by linarith only [hlowReal, hwr, hr]
         have hz : 0 ≤ 2 * w * ell + 2 * r * w := by
           have hh := mul_nonneg (show 0 ≤ 2 * w by positivity) hroom
-          nlinarith only [hh]
+          linarith only [hh]
         rw [WithTop.map_coe]
         exact WithTop.coe_le_coe.mpr (mul_nonneg hphi.le hz)
     · exact le_top
@@ -599,8 +601,10 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
     simpa only [hGmetric] using hcomp
   have hthresholdCont : ContinuousAt
       (fun w : ℝ => ENNReal.ofReal (r * (A * (1 - 2 * w ^ 2 / r ^ 2) + 1 / 10))) v := by
-    have hreal : ContinuousAt (fun w : ℝ => r * (A * (1 - 2 * w ^ 2 / r ^ 2) + 1 / 10)) v := by
-      fun_prop
+    have hreal : ContinuousAt (fun w : ℝ => r * (A * (1 - 2 * w ^ 2 / r ^ 2) + 1 / 10)) v :=
+      continuousAt_const.mul ((continuousAt_const.mul (continuousAt_const.sub
+        ((continuousAt_const.mul (continuousAt_id.pow 2)).div_const (r ^ 2)))).add
+          continuousAt_const)
     exact ENNReal.continuous_ofReal.continuousAt.comp hreal
   have hinsideNear := hdistCont.eventually_lt hthresholdCont hinside
   have hUNear : ∀ᶠ w in 𝓝 v, (q, w) ∈ U :=
@@ -786,7 +790,7 @@ theorem distinct_pole_initializer_receives_half_clock_bootstrap_support
   have hhalf : v ^ 2 ≤ r ^ 2 / 2 := by
     have hvr : v ≤ r / 4 := hv.2.le.trans her
     have hh := pow_le_pow_left₀ hv.1.le hvr 2
-    nlinarith only [hh, sq_nonneg r]
+    linarith only [hh, sq_nonneg r]
   have hpast : t.val - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first) := by
     dsimp only [first]
     rw [hstage]
@@ -794,7 +798,7 @@ theorem distinct_pole_initializer_receives_half_clock_bootstrap_support
     · have hve := (pow_le_pow_left₀ hv.1.le hv.2.le 2).trans_lt heage
       linarith only [hve]
     · have htEnd := H.le_stageEndTime_of_mem_stageDomain (H.activeStage_mem t)
-      nlinarith only [htEnd, sq_pos_of_pos hv.1]
+      linarith only [htEnd, sq_pos_of_pos hv.1]
   have hwindow (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last)
       (b : (H.event i).RetainedBoundaryIndex) : ((records i).static b).hasCanonicalWindow := by
     have hf' : last ≤ i.castSucc := by simpa only [first, last, hstage] using hf
@@ -809,7 +813,7 @@ theorem distinct_pole_initializer_receives_half_clock_bootstrap_support
     apply WithTop.coe_le_coe.mpr
     rw [hmv] at hbootstrapReal
     have hh := (div_lt_iff₀ hv.1).mp hbootstrapReal
-    nlinarith only [hh]
+    linarith only [hh]
   obtain ⟨_Lsupport, _hcostSupport, _hLbound, _hLact, _hinside,
       gamma, _hgamma, _hgammaAC, _hgammaInt, _hstart, hEnd,
       _hnodes, _hattain, _hcross, U, F, _hU, _hqU, _hFC2, _hFcontact,

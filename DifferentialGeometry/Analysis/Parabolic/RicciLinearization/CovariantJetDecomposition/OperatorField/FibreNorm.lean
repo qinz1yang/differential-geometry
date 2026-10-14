@@ -97,7 +97,7 @@ lemma gFibreOpBound_mono_local
   have hsw : 0 ≤ Real.sqrt (g₀.inner x w w) := Real.sqrt_nonneg _
   have hprod : 0 ≤ Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) :=
     mul_nonneg hsv hsw
-  nlinarith [hle, hprod]
+  simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hle hprod
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -318,12 +318,12 @@ private lemma ricciCovariantTerm_compSq_le_indicator {A C R : ℝ} (hAbound : |A
   have hχc01 : χc = 0 ∨ χc = 1 := by
     rw [hχc]; by_cases h1 : K 2 = J 0 <;> by_cases h2 : K 3 = J 1 <;> simp [h1, h2]
   have hA2 : A ^ 2 ≤ R ^ 2 := by
-    have := sq_abs A; nlinarith [hAbound, abs_nonneg A]
+    nlinarith only [sq_abs A, hAbound, abs_nonneg A]
   have hC2 : C ^ 2 ≤ R ^ 2 := by
-    have := sq_abs C; nlinarith [hCbound, abs_nonneg C]
+    nlinarith only [sq_abs C, hCbound, abs_nonneg C]
   have hR2nn : 0 ≤ R ^ 2 := sq_nonneg R
   rcases hχa01 with ha | ha <;> rcases hχb01 with hb | hb <;> rcases hχc01 with hc | hc <;>
-    rw [ha, hb, hc] <;> nlinarith [hA2, hC2, hR2nn, sq_nonneg (A - C),
+    rw [ha, hb, hc] <;> nlinarith only [hA2, hC2, hR2nn, sq_nonneg (A - C),
       sq_nonneg (A + A), sq_nonneg (A + A - C), sq_nonneg A, sq_nonneg C]
 
 private lemma ricciCovariantTerm_indicatorSum_le {nn : ℕ} (K : Fin 4 → Fin nn) (R : ℝ) :
@@ -409,8 +409,8 @@ private lemma ricciCovariantTerm_dim1_compSq_le {A C R : ℝ} (hAbound : |A| ≤
   rw [hACeq, Finset.sum_const]
   simp only [Finset.card_univ, hcard, one_smul]
   have hA2 : A ^ 2 ≤ R ^ 2 := by
-    have := sq_abs A; nlinarith [hAbound, abs_nonneg A]
-  nlinarith [hA2, sq_nonneg A]
+    nlinarith only [sq_abs A, hAbound, abs_nonneg A]
+  nlinarith only [hA2, sq_nonneg A]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -617,8 +617,8 @@ theorem ricciDeTurckPrincipalCoefficientFiber_fiberComponent_Ksum_sq_le
             (K := K) (J := J))).trans (ricciCovariantTerm_indicatorSum_le (K := K) (R := R))
       refine hstep.trans ?_
       have hge2R : (2 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by exact_mod_cast hge2
-      have hfin2 : (4 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 := by nlinarith [hge2R]
-      nlinarith [hfin2, hRnn, sq_nonneg R, mul_le_mul_of_nonneg_right hfin2 (sq_nonneg R)]
+      have hfin2 : (4 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 := by nlinarith only [hge2R]
+      nlinarith only [sq_nonneg R, mul_le_mul_of_nonneg_right hfin2 (sq_nonneg R)]
   exact hbound9
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
@@ -643,7 +643,7 @@ theorem riemannianFiberNormSq_ricciDeTurckPrincipalCoefficientFiber_le
       ricciDeTurckPrincipalCoefficientFiber_fiberComponent_Ksum_sq_le (I := I) (M := M) g₀ g₁ h htie hδ_lt
         hδ_nn hδ x e horth K)
   refine hbound.trans (le_of_eq ?_)
-  ring
+  simp only [mul_pow, ← pow_mul, ← mul_assoc, ← pow_add]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -809,15 +809,15 @@ theorem traceHessianFib_fiberComponent_Ksum_sq_le
   have hcoeff : 0 < 1 - δ := by linarith
   have hRnn : 0 ≤ R := by rw [hR]; positivity
   have hKsq : g₀.inner x (e (K 2)) fK3 ^ 2 ≤ R ^ 2 := by
-    have habs := sq_abs (g₀.inner x (e (K 2)) fK3)
-    nlinarith [hKbound, abs_nonneg (g₀.inner x (e (K 2)) fK3)]
+    nlinarith only [sq_abs (g₀.inner x (e (K 2)) fK3),
+      hKbound, abs_nonneg (g₀.inner x (e (K 2)) fK3)]
   refine hKsq.trans ?_
   have hn_ge : (1 : ℝ) ≤ ((Module.finrank ℝ E : ℝ)) := by
     exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne (Module.finrank ℝ E))
   have hRle : R ≤ ((Module.finrank ℝ E : ℝ)) * R := by
-    nlinarith [mul_le_mul_of_nonneg_right hn_ge hRnn]
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hn_ge hRnn
   have hfinR_nn : 0 ≤ ((Module.finrank ℝ E : ℝ)) * R := by positivity
-  nlinarith [hRle, hRnn, hfinR_nn, mul_le_mul hRle hRle hRnn hfinR_nn]
+  simpa only [pow_two] using mul_le_mul hRle hRle hRnn hfinR_nn
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -839,7 +839,7 @@ theorem riemannianFiberNormSq_traceHessianFib_le
       traceHessianFib_fiberComponent_Ksum_sq_le (I := I) (M := M) g₀ g₁ h htie hδ_lt
         hδ_nn hδ x e horth K)
   refine hbound.trans (le_of_eq ?_)
-  ring
+  simp only [mul_pow, ← pow_mul, ← mul_assoc, ← pow_add]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -971,8 +971,7 @@ private lemma cometricDoubleTraceFib_fiberComponent_Ksum_sq_le
   have hcoeff : 0 < 1 - δ := by linarith
   have hRnn : 0 ≤ R := by rw [hR]; positivity
   have hqsq : q ^ 2 ≤ R ^ 2 := by
-    have habs := sq_abs q
-    nlinarith [hqbound, abs_nonneg q]
+    nlinarith only [sq_abs q, hqbound, abs_nonneg q]
   exact hqsq
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]

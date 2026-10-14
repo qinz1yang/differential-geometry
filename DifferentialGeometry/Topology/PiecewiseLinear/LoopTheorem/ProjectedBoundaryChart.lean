@@ -57,10 +57,12 @@ private theorem exists_boundary_chart_of_open_product_piece
       ∀ z ∈ e.source, z ∈ S ↔ ℓ (e z) = 0 := by
   classical
   let _ : Finite T.piece.complex.faces := T.piece.finite_faces.to_subtype
-  let _ := combinatorialChartedSpace T.piece.complex hT
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) T.piece.complex.space :=
+    combinatorialChartedSpace T.piece.complex hT
   obtain ⟨u, hu, huy⟩ := T.piece.bijOn.surjOn hy
   let x : T.piece.complex.space := ⟨u, hu⟩
-  let a := chartAt (EuclideanSpace ℝ (Fin 2)) x
+  let a : OpenPartialHomeomorph T.piece.complex.space (EuclideanSpace ℝ (Fin 2)) :=
+    chartAt (EuclideanSpace ℝ (Fin 2)) x
   have hxa : x ∈ a.source := mem_chart_source _ x
   have hpa : IsPiecewiseAffineOn
       (fun z : EuclideanSpace ℝ (Fin 2) => (a.symm z : EuclideanSpace ℝ (Fin T.ambientDim)))
@@ -107,7 +109,7 @@ private theorem exists_boundary_chart_of_open_product_piece
     have h := hopen.comp
       ((a.symm.isOpenEmbedding_restrict.prodMap IsOpenEmbedding.id).comp j.isOpenEmbedding)
     exact h
-  let z₀ := L (a x, 0)
+  let z₀ : EuclideanSpace ℝ (Fin 3) := L (a x, 0)
   have hz₀ : z₀ ∈ U := by
     change (L.symm (L (a x, 0))).1 ∈ a.target ∧
       (L.symm (L (a x, 0))).2 ∈ Ioo (-ε) ε
@@ -119,10 +121,12 @@ private theorem exists_boundary_chart_of_open_product_piece
     rw [L.symm_apply_apply, a.left_inv hxa]
     exact (hcenter x).trans huy
   let _ : Nonempty U := ⟨⟨z₀, hz₀⟩⟩
-  let q := hf.toOpenPartialHomeomorph (U.domRestrict f)
-  let r := hU.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph
+  let q : OpenPartialHomeomorph U X :=
+    hf.toOpenPartialHomeomorph (U.domRestrict f)
+  let r : OpenPartialHomeomorph U (EuclideanSpace ℝ (Fin 3)) :=
+    hU.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph
     ((↑) : U → EuclideanSpace ℝ (Fin 3))
-  let e := q.symm.trans r
+  let e : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin 3)) := q.symm.trans r
   have htarget : e.target ⊆ U := by
     intro z hz
     have hz' : z ∈ ((↑) : U → EuclideanSpace ℝ (Fin 3)) '' univ := hz.1
@@ -144,7 +148,8 @@ private theorem exists_boundary_chart_of_open_product_piece
     rw [hB]
     exact ⟨(a.symm (L.symm z).1).property,
       (neg_le_neg hε1).trans (htarget hz).2.1.le, (htarget hz).2.2.le.trans hε1⟩
-  let ℓ := (LinearMap.snd ℝ (EuclideanSpace ℝ (Fin 2)) ℝ).comp L.symm.toLinearMap
+  let ℓ : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ :=
+    (LinearMap.snd ℝ (EuclideanSpace ℝ (Fin 2)) ℝ).comp L.symm.toLinearMap
   have hℓ : ℓ ≠ 0 := by
     intro h
     have hv := congrArg (fun l : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ => l (L (0, 1))) h
@@ -178,14 +183,17 @@ theorem exists_boundary_chart_glued₂_space_in_double
         e ∈ (plGroupoid 3).maximalAtlas (double 3 K).space ∧ ℓ ≠ 0 ∧ y ∈ e.source ∧
         ∀ z ∈ e.source, z ∈ frontier C ↔ ℓ (e z) = 0 := by
   classical
-  let _ := combinatorialChartedSpace (double 3 K)
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (double 3 K).space :=
+    combinatorialChartedSpace (double 3 K)
     (isCombinatorialManifold_double_succ_succ K hK)
-  let ι := simplicialMap K (glueEmbed₂ (boundaryComplex 3 K) id)
-  let C := ((↑) : (double 3 K).space → E × E × ℝ) ⁻¹' (ι '' K.space)
+  let ι : E → E × E × ℝ := simplicialMap K (glueEmbed₂ (boundaryComplex 3 K) id)
+  let C : Set (double 3 K).space :=
+    ((↑) : (double 3 K).space → E × E × ℝ) ⁻¹' (ι '' K.space)
   change ∀ y ∈ frontier C, _
   intro y hy
   obtain ⟨T, W, B, ε, hε, hε1, -, hT, hB, hopen, hcenter, hzero⟩ :=
     exists_open_bicollar_glued₂_space_in_double K hK p univ Filter.univ_mem
-  exact exists_boundary_chart_of_open_product_piece T B hT hε hε1 hB hopen hcenter hzero hy
+  exact exists_boundary_chart_of_open_product_piece (S := frontier C) (W := W)
+    T B hT hε hε1 hB hopen hcenter hzero hy
 
 end DifferentialGeometry.Topology.PiecewiseLinear

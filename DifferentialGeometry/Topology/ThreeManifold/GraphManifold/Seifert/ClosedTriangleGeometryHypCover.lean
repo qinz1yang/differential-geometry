@@ -132,11 +132,11 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     rw [hnz]
     have := kap_lt_three D
     rw [e0] at hk0
-    nlinarith
+    nlinarith only [hk0, this, s3]
   have e2 := HypFold.wallSide_two_ray hσ t
-  have hd : σ.sideTanOne * t ≤ σ.sideTanOne := by nlinarith
+  have hd : σ.sideTanOne * t ≤ σ.sideTanOne := by nlinarith only [hs0, hs1, htl]
   have hR := rotOne_ray hσ (htl.trans hs1)
-  have hdpos : 0 < 1 - σ.sideTanOne * t := by nlinarith
+  have hdpos : 0 < 1 - σ.sideTanOne * t := by nlinarith only [hd, hs1]
   by_cases hk2 : σ.wallSide 2 ((t : ℂ) * exp ((σ.θ₃ : ℂ) * I)) ≤ kap D
   · left; left; right
     refine ⟨by rw [hnz]; linarith, ?_⟩
@@ -156,15 +156,15 @@ theorem mem_cover_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     have st1 : K * (σ.sideTanOne - t) * d ≤ w := by
       have : K * (σ.sideTanOne - t) * d = σ.sideTanOne * w := by rw [e2]
       rw [this]
-      nlinarith [mul_nonneg (show (0 : ℝ) ≤ 1 - σ.sideTanOne by linarith) hw2]
+      nlinarith only [mul_nonneg (show (0 : ℝ) ≤ 1 - σ.sideTanOne by linarith only [hs1]) hw2]
     have st2 : w < radOne D * (K * (1 - σ.sideTanOne) ^ 2) := by
       have := mul_le_mul_of_nonneg_left hc hrad.le
-      linarith
+      linarith only [hk2, hko, this]
     have st3 : (1 - σ.sideTanOne) ^ 2 ≤ d ^ 2 :=
-      pow_le_pow_left₀ (by linarith) (by nlinarith) 2
+      pow_le_pow_left₀ (by linarith only [hs1]) (by nlinarith only [hd]) 2
     have st4 : K * d * (σ.sideTanOne - t) < K * d * (radOne D * d) := by
       have := mul_le_mul_of_nonneg_left st3 (mul_nonneg hrad.le hK.le)
-      nlinarith
+      nlinarith only [st1, st2, this]
     exact lt_of_mul_lt_mul_left st4 (by positivity)
   left; left; left; left; right
   simp only [not_le] at hk0 hk2
@@ -233,11 +233,11 @@ theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
     rw [hnz]
     have := kap_lt_three D
     rw [e1] at hk1
-    nlinarith
+    nlinarith only [hk1, this, s3]
   have e2 : σ.wallSide 2 (x : ℂ) =
       Real.sin σ.θ₂ * ((σ.sideTanTwo - x) * (1 - σ.sideTanTwo * x)) := by
     rw [σ.wallSide_two_real, CompactShape.eps_of_hyp σ hσ, one_mul]
-  have hdpos : 0 < 1 - σ.sideTanTwo * x := by nlinarith
+  have hdpos : 0 < 1 - σ.sideTanTwo * x := by nlinarith only [hs1, hs2, hxl]
   have hR := exp_neg_mul_rotTwo_real hσ (hxl.trans hs1)
   have hnR : ‖σ.rotTwo (x : ℂ)‖ = (σ.sideTanTwo - x) / (1 - σ.sideTanTwo * x) := by
     have := congrArg norm hR
@@ -252,12 +252,12 @@ theorem mem_cover_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSi
     have hrad := radTwo_pos D
     have hko := kap_lt_two D hσ
     have st3 : (1 - σ.sideTanTwo) ^ 2 ≤ (1 - σ.sideTanTwo * x) ^ 2 :=
-      pow_le_pow_left₀ (by linarith) (by nlinarith) 2
+      pow_le_pow_left₀ (by linarith only [hs1]) (by nlinarith only [hs1, hs2, hxl]) 2
     have st4 : Real.sin σ.θ₂ * (1 - σ.sideTanTwo * x) * (σ.sideTanTwo - x) <
         Real.sin σ.θ₂ * (1 - σ.sideTanTwo * x) * (radTwo D * (1 - σ.sideTanTwo * x)) := by
       have := mul_le_mul_of_nonneg_left st3 (mul_nonneg hrad.le s2.le)
       unfold cTwo at hko
-      nlinarith
+      nlinarith only [e2, hk2, hko, this]
     exact lt_of_mul_lt_mul_left st4 (by positivity)
   left; left; left; left; left; right
   simp only [not_le] at hk1 hk2
@@ -294,7 +294,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have hr0 : 0 ≤ r := by
     have := (HypFold.sector_two hσ hz).2
     rw [hrot, im_exp_neg_mul_ofReal] at this
-    nlinarith
+    nlinarith only [this, s2]
   have hrne : r ≠ 0 := by
     intro h
     apply h2
@@ -311,7 +311,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   set s := HypFold.sideOneTwo σ with hsdef
   have hs0 : 0 < s := HypFold.sideOneTwo_pos hσ
   have hs1 : s < 1 := HypFold.sideOneTwo_lt_one hσ
-  have hdr : 0 < 1 - s * r := by nlinarith
+  have hdr : 0 < 1 - s * r := by nlinarith only [hs0, hs1, hr0, hr1]
   have hR1 : exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z = (((s - r) / (1 - s * r) : ℝ) : ℂ) := by
     rw [HypFold.exp_neg_mul_rotOne hσ hz1, hrot, HypFold.mob, conj_ofReal]
     have : (1 : ℂ) - (s : ℂ) * r ≠ 0 := by exact_mod_cast hdr.ne'
@@ -324,7 +324,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   have hR0 : 0 ≤ R := by
     have := (HypFold.sector_one hσ hz).1
     rw [hrotOne, im_exp_mul_ofReal] at this
-    nlinarith
+    nlinarith only [this, s1]
   have hRne : R ≠ 0 := by
     intro h
     apply h1
@@ -350,12 +350,14 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     have hrad := radTwo_pos D
     unfold cTwo at hko
     have st1 : r * Real.sin σ.θ₂ * normSq (1 - σ.vertexTwo * z) ≤ σ.wallSide 0 z := by
-      nlinarith [mul_nonneg (sq_nonneg σ.sideTanTwo) hw0]
+      change -(r * Real.sin σ.θ₂) * normSq (1 - σ.vertexTwo * z) =
+        -((1 - σ.sideTanTwo ^ 2) * σ.wallSide 0 z) at e
+      nlinarith only [e, mul_nonneg (sq_nonneg σ.sideTanTwo) hw0]
     have st2 : Real.sin σ.θ₂ * (1 - σ.sideTanTwo) ^ 2 * r <
         Real.sin σ.θ₂ * (1 - σ.sideTanTwo) ^ 2 * radTwo D := by
       have := mul_le_mul_of_nonneg_left hN (mul_nonneg hr0 s2.le)
-      nlinarith
-    exact lt_of_mul_lt_mul_left st2 (by nlinarith)
+      nlinarith only [st1, hk0, hko, this]
+    exact lt_of_mul_lt_mul_left st2 (by nlinarith only [s2, ht2])
   by_cases hk1 : σ.wallSide 1 z ≤ kap D
   · left; left; right
     refine ⟨hz1, ?_⟩
@@ -372,13 +374,13 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     change R * Real.sin σ.θ₁ * normSq (1 - conj σ.vertexOne * z) =
       (1 - σ.sideTanOne ^ 2) * σ.wallSide 1 z at e
     have st1 : R * Real.sin σ.θ₁ * normSq (1 - conj σ.vertexOne * z) ≤ σ.wallSide 1 z := by
-      nlinarith [mul_nonneg (sq_nonneg σ.sideTanOne) hw1]
+      nlinarith only [e, mul_nonneg (sq_nonneg σ.sideTanOne) hw1]
     have st2 : Real.sin σ.θ₁ * (1 - σ.sideTanOne) ^ 2 * R <
         Real.sin σ.θ₁ * (1 - σ.sideTanOne) ^ 2 * radOne D := by
-      have := mul_le_mul_of_nonneg_left hN (mul_nonneg hR0 s1.le)
-      have := mul_le_mul_of_nonneg_left hc hrad.le
-      nlinarith
-    exact lt_of_mul_lt_mul_left st2 (by nlinarith)
+      have hbound := mul_le_mul_of_nonneg_left hN (mul_nonneg hR0 s1.le)
+      have hradbound := mul_le_mul_of_nonneg_left hc hrad.le
+      nlinarith only [st1, hk1, hko, hbound, hradbound]
+    exact lt_of_mul_lt_mul_left st2 (by nlinarith only [s1, ht1])
   left; left; left; right
   simp only [not_le] at hk0 hk1
   have hr : σ.refl 2 z = z := HypFold.refl_eq_self hσ 2 hz1 hw
@@ -387,7 +389,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
   refine ⟨D.foldWall_diff_subset_V 2 ⟨⟨hz, hw⟩, h0⟩, hk0, hk1, by rwa [hr], by rwa [hr],
     hre.1, hre.2, ?_, Or.inr ?_, Or.inr ?_⟩
   · rw [normSq_apply, hfim, mul_zero, add_zero]
-    nlinarith [hre.1, hre.2]
+    nlinarith only [hre.1, hre.2]
   · rw [hR1]
     exact ofReal_mem_wedgeSet hRp (by linarith [σ.θ₁_pos])
   · rw [hrot]

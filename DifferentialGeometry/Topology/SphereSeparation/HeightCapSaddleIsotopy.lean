@@ -75,17 +75,17 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
   have hra : r ≤ Real.sqrt (c - a) / 4 := (min_le_right _ _).trans (min_le_right _ _)
   have hrτsq : r ^ 2 ≤ τ / 4 := by
     have hsq := (sq_le_sq₀ hr.le (by positivity : 0 ≤ Real.sqrt τ / 2)).mpr hrτ
-    nlinarith [Real.sq_sqrt hτ.le]
+    nlinarith only [hsq, Real.sq_sqrt hτ.le]
   have hrasq : r ^ 2 ≤ (c - a) / 16 := by
     have hsq := (sq_le_sq₀ hr.le (by positivity : 0 ≤ Real.sqrt (c - a) / 4)).mpr hra
-    nlinarith [Real.sq_sqrt hca.le]
+    nlinarith only [hsq, Real.sq_sqrt hca.le]
   let b := c - r ^ 2 / 2
-  have hab : a < b := by dsimp [b]; nlinarith
-  have hbc : b < c := by dsimp [b]; nlinarith [sq_pos_of_pos hr]
+  have hab : a < b := by dsimp [b]; nlinarith only [hrasq, hca]
+  have hbc : b < c := by dsimp [b]; nlinarith only [sq_pos_of_pos hr]
   let δ := r ^ 2 / 32
   have hδ : 0 < δ := by dsimp [δ]; positivity
   have hδr : δ = r ^ 2 / 32 := rfl
-  have hbcδ : b + δ < c := by dsimp [b]; nlinarith [sq_pos_of_pos hr]
+  have hbcδ : b + δ < c := by dsimp [b]; nlinarith only [hδr, sq_pos_of_pos hr]
   let L := EuclideanSpace.equivProdLast (𝕜 := ℝ) 2
   let A := L.symm.toDiffeomorph.trans (B.trans L.toDiffeomorph)
   have hA (z : EuclideanSpace ℝ (Fin 2) × ℝ) : (A z).2 = z.2 :=
@@ -100,13 +100,13 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
       range (fun x => A.symm (L (e x)))) =
         (fun y => (y, c + (-1) / 2 * ‖y‖ ^ 2)) '' closedBall 0 R₀ := by
     simpa only [hAinv] using hgraph
-  have hrR₀ : r < R₀ := by linarith
-  have hrτ₀ : r ^ 2 / 2 < τ := by linarith
+  have hrR₀ : r < R₀ := by linarith only [hrR, hR₀]
+  have hrτ₀ : r ^ 2 / 2 < τ := by linarith only [hrτsq, hτ]
   let C : Set (EuclideanSpace ℝ (Fin 2)) := closedBall 0 (2 * r) \ ball 0 (r / 2)
   have hC : IsCompact C := (isCompact_closedBall 0 (2 * r)).diff isOpen_ball
   have hCχ : C ⊆ χ.source \ {0} := by
     intro x hx
-    refine ⟨hsource ((closedBall_subset_closedBall (by linarith : 2 * r ≤ R₀)) hx.1), ?_⟩
+    refine ⟨hsource ((closedBall_subset_closedBall (by linarith only [hrR, hR₀] : 2 * r ≤ R₀)) hx.1), ?_⟩
     rintro rfl
     exact hx.2 (mem_ball_self (half_pos hr))
   have hf : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (fun x => e x 2) :=
@@ -131,13 +131,13 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
       hC₀ hC₁
       (by rintro x ⟨z, hz, rfl⟩; exact ⟨z, ⟨hKUβ hz, hKreg z hz⟩, rfl⟩)
       (image_mono hCχ)
-      (by rintro x ⟨z, hz, rfl⟩; change e (β z) 2 < (a + c) / 2; rw [hβlevel z hz]; linarith)
+      (by rintro x ⟨z, hz, rfl⟩; change e (β z) 2 < (a + c) / 2; rw [hβlevel z hz]; linarith only [hca])
       (by
         rintro x ⟨z, hz, rfl⟩
         rw [hn z (hCχ hz).1, hA]
         have hnorm := mem_closedBall_zero_iff.mp hz.1
         have hnormsq := (sq_le_sq₀ (norm_nonneg z) (by positivity : 0 ≤ 2 * r)).mpr hnorm
-        nlinarith)
+        nlinarith only [hnormsq, hrasq, hca])
   have hra (x : SphereTwo) (hx : e x 2 = a) :
       mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun y => e y 2) x ≠ 0 :=
     hregular x ⟨hx.ge, hx ▸ ha⟩
@@ -174,7 +174,7 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
   have hUc (z : ℝ × EuclideanSpace ℝ (Fin 2)) (hz : z ∈ U) : z.1 ≠ c := by
     have hz' := hz.1.2
     dsimp [b] at hz'
-    nlinarith [sq_pos_of_pos hr]
+    nlinarith only [hz', hδr, sq_pos_of_pos hr]
   have hJU (t : ℝ) (ht : t ∈ Icc a b) (x : T) (hx : (t, J (t, x)) ∈ U) :
       F t x.val ∈ χ '' C := by
     let y := (A.symm (J (t, x), t)).1
@@ -192,13 +192,13 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
         (closedBall 0 R₀ ×ˢ closedBall c τ) ∩
           range (fun x => L (B.symm (e x))) := by
       refine ⟨⟨?_, ?_⟩, ⟨F t x.val, hcoord'⟩⟩
-      · exact (closedBall_subset_closedBall (by linarith : 2 * r ≤ R₀))
+      · exact (closedBall_subset_closedBall (by linarith only [hrR, hR₀] : 2 * r ≤ R₀))
           (ball_subset_closedBall hy)
       · rw [mem_closedBall, Real.dist_eq, abs_le]
         have htlo := hx.1.1
         have hthi := hx.1.2
         dsimp [b] at htlo hthi
-        constructor <;> nlinarith
+        constructor <;> nlinarith only [htlo, hthi, hδr, hrτsq, hτ, sq_nonneg r]
     obtain ⟨w, hw, hwyt⟩ := hgraph.subset hytarget
     have hwy : w = y := congrArg Prod.fst hwyt
     subst w
@@ -215,7 +215,7 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
     have hsq := (sq_lt_sq₀ (norm_nonneg y) (half_pos hr).le).mpr hsmall
     have htupper := hx.1.2
     dsimp [b] at htupper
-    nlinarith
+    nlinarith only [hsq, htupper, hδr, hqyt, sq_nonneg r]
   have hvJ (t : ℝ) (ht : t ∈ Icc a b) (x : T) (hx : (t, J (t, x)) ∈ U) :
       HasDerivWithinAt (fun s => J (s, x))
         (A.quadraticFiberVectorField c (t, J (t, x))) (Icc a b) t :=
@@ -223,25 +223,25 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
   have hKU (t : ℝ) (ht : t ∈ Icc (b - δ) (b + δ))
       (x : EuclideanSpace ℝ (Fin 2)) (hx : x ∈ closedBall 0 (3 * r / 2)) :
       (t, (A (quadraticLevelScaling b c x t, t)).1) ∈ U := by
-    refine ⟨⟨by linarith [ht.1], by linarith [ht.2]⟩, ?_⟩
+    refine ⟨⟨by linarith only [ht.1, hδ], by linarith only [ht.2, hδ]⟩, ?_⟩
     have hpair : ((A (quadraticLevelScaling b c x t, t)).1, t) =
         A (quadraticLevelScaling b c x t, t) :=
       Prod.ext rfl (hA (quadraticLevelScaling b c x t, t)).symm
     rw [hpair, A.symm_apply_apply, mem_ball_zero_iff]
     have hpos : 0 < (t - c) / (b - c) :=
-      div_pos_of_neg_of_neg (by dsimp [b] at ht; nlinarith [ht.2, sq_pos_of_pos hr])
+      div_pos_of_neg_of_neg (by dsimp [b] at ht; nlinarith only [ht.2, hδr, sq_pos_of_pos hr])
         (sub_neg.mpr hbc)
     have hratio : (t - c) / (b - c) < 3 / 2 := by
       rw [div_lt_iff_of_neg (sub_neg.mpr hbc)]
-      dsimp [b] at *
-      nlinarith [ht.1, sq_pos_of_pos hr]
+      dsimp [b] at ht ⊢
+      nlinarith only [ht.1, hδr, sq_pos_of_pos hr]
     have hnorm : ‖x‖ ^ 2 ≤ (3 * r / 2) ^ 2 :=
       (sq_le_sq₀ (norm_nonneg x) (by positivity)).mpr (mem_closedBall_zero_iff.mp hx)
     have hscale := norm_sq_quadraticLevelScaling b c x hpos.le
     have hbound := mul_le_mul_of_nonneg_left hnorm hpos.le
     have hbound' := mul_lt_mul_of_pos_right hratio (sq_pos_of_pos (by positivity : 0 < 3 * r / 2))
     apply (sq_lt_sq₀ (norm_nonneg _) (by positivity : 0 ≤ 2 * r)).mp
-    nlinarith
+    nlinarith only [hscale, hbound, hbound', sq_pos_of_pos hr]
   have hLe : Topology.IsInducing (fun x => L (e x)) :=
     L.toHomeomorph.isEmbedding.isInducing.comp he.isEmbedding.isInducing
   obtain ⟨V₀, hV₀, hpreV₀⟩ := hLe.isOpen_iff.mp hO₀
@@ -255,7 +255,7 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
           (B₀.symm.continuous.comp continuous_snd).snd) continuous_const).inter
             (isOpen_Iio.preimage continuous_fst))
   have hKU₀ (z : ℝ × ℝ) (hz : z ∈ K) : (a, B₀ z) ∈ U₀ := by
-    refine ⟨?_, ?_, by linarith⟩
+    refine ⟨?_, ?_, by linarith only [hca]⟩
     · have hx : β z ∈ (fun x => L (e x)) ⁻¹' V₀ :=
         hpreV₀.symm ▸ hC₀O (mem_image_of_mem _ hz)
       change L (e (β z)) ∈ V₀ at hx
@@ -277,7 +277,7 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
     have hlo := hz₁.1.1
     have hhi := hz₀.2.2
     dsimp [b] at hlo
-    nlinarith
+    nlinarith only [hlo, hhi, hδr, hrasq, hca]
   obtain ⟨Φ, hΦ, hΦinv, hΦa, hΦJ, hΦsaddle, hΦcap, hsupport⟩ :=
     exists_contDiff_compact_ambient_isotopy_eqOn_saddle_quadratic_models hab hδ
       (by
@@ -329,14 +329,14 @@ theorem exists_height_level_isotopy_saddle_cap_normal_form
       hQlevel, image_image, image_image] at hQbase
     exact hQbase
   refine ⟨r, hr, hab, A, hA, ⟨R₀, τ, hrR₀, hτ, hrτ₀, hnormalbox⟩, ?_, Φ, hΦ, hΦinv, hΦa, hlevels, hseparation, hsupport, hΦsaddle,
-    δ, hδ, 3 * r / 2, by linarith, hΦcap⟩
+    δ, hδ, 3 * r / 2, by linarith only [hr], hΦcap⟩
   · have hcut : c + (-1) / 2 * r ^ 2 = c - r ^ 2 / 2 := by ring
-    have hcapr := (hcap r hr.le (by linarith)).1
+    have hcapr := (hcap r hr.le (by linarith only [hrR₀])).1
     rw [hcut] at hcapr
     rw [← hcapr, image_image]
     apply image_congr
     intro y hy
-    exact hn y (hsource ((closedBall_subset_closedBall (by linarith : r ≤ R₀)) hy))
+    exact hn y (hsource ((closedBall_subset_closedBall (by linarith only [hrR₀] : r ≤ R₀)) hy))
 
 theorem exists_height_level_isotopy_eqOn_saddle_and_local_maximum_neighborhoods
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)

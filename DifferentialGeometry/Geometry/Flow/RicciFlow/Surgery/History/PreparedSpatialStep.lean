@@ -948,7 +948,6 @@ theorem exists_prepared_spatial_step
     (by intro H K J c hp A hH hK; exact True.intro) pBase C (PreparedClassProviderWithNative.of_weak
       prepareClass) analytic P g E B Bnext activation eta L True.intro True.intro
       L.prepared.extension.withTrue hBBnext hEactivation hactivationB heta
-  dsimp only at distanceResult ⊢
   obtain ⟨nextClass, rNext, distanceProjectionh1⟩ := distanceResult
   refine ⟨nextClass, rNext, ?_⟩
   obtain ⟨distanceProjectionfield2, distanceProjectionfield3, distanceProjectionfield4,
@@ -1040,7 +1039,6 @@ theorem exists_prepared_spatial_step_with_distance_scalars
       exact hasUniformDistanceScalar_at_affine_join hp A hH hK) pBase C prepareClass.toNative
         analytic P g E B Bnext activation eta L hL.full hL.native hL.extension hBBnext hEactivation
         hactivationB heta
-  dsimp only at distanceResult ⊢
   obtain ⟨nextClass, rNext, distanceProjectionh1⟩ := distanceResult
   refine ⟨nextClass, rNext, ?_⟩
   refine ⟨?_, ?_⟩

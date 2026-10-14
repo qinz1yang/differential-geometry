@@ -217,7 +217,7 @@ theorem fdc03_relative_removal_C14Z_EFC
           ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
               P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
             4 * Δ * ρ k.1}) := by
-  rw [mem_relInterior_iff_of_mem_interior_EFC hx,
-    Ĉ.interior_edgeBase_eq_EFC hΔ hc hϑ hε0 hε hγc hγc1 hβc1]
+  refine (mem_relInterior_iff_of_mem_interior_EFC hx).trans ?_
+  exact Set.ext_iff.mp (Ĉ.interior_edgeBase_eq_EFC hΔ hc hϑ hε0 hε hγc hγc1 hβc1) x
 
 end DifferentialGeometry.Geometry.Collapse

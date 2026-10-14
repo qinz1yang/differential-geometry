@@ -442,10 +442,11 @@ theorem drvRX_of_HNR {P : OrientedThreeStage.{u}} {g : P.Metric}
     h' A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
-    hcurv, κU, phi, hκ, hphi, Q, a₀K, hHI, hδ, fun n i hi b => ?_,
+  exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
+    hcurv, κU, phi, hκ, hphi, Q, a₀K, hHI, hδ,
+    fun n i hi b => (le_of_eq (congrArg (fun x : ℝ => x * max ((n : ℝ) + 1) (Q n))
+      (max_self ((n : ℝ) + 1)).symm)).trans (hb n i hi b),
     Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hrest⟩
-  simpa only [max_self] using hb n i hi b
 
 /-- **`hnot` 项由 hnotK producer 付（`_HNR`，PROVISIONAL[`DrvResE_RX_HSX_HNR`（档参数化 + `Nf` 因子 +
 `a₀`·scale ∀ n）；
@@ -503,11 +504,8 @@ theorem drvRX_HNO_of_HNR {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     (fun n => (le_max_left _ _).trans (hord n)) hQp
     (fun n => ((K n).prefixDt_of_lastDt_HNF (j n) (hslab' n) le_rfl).1)
     (fun n => ((K n).prefixDt_of_lastDt_HNF (j n) (hslab' n) (htj n).le).2)
-    (fun n i hi b _ _ => by
-      have h1 := hb n i hi b
-      have h2 : (Cb n)⁻¹ * max ((n : ℝ) + 1) (Q n) ≤ ((recK n i hi).static b).neck.scale :=
-        ((mul_le_mul_of_nonneg_right (le_max_right _ _) (le_of_lt (hQp n))).trans h1)
-      exact (inv_mul_le_iff₀ (hCb n)).mp h2)
+    (fun n i hi b _ _ => (inv_mul_le_iff₀ (hCb n)).mp
+      ((mul_le_mul_of_nonneg_right (le_max_right _ _) (le_of_lt (hQp n))).trans (hb n i hi b)))
     (fun n i hi b _ _ => hbA n i hi b) y hyG hsel
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

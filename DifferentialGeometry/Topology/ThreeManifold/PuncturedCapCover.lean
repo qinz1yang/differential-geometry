@@ -39,6 +39,15 @@ theorem image_coreComponent_union_caps_eq_componentSet_of_finite_ball_complement
   rw [← h]
   ext y
   simp only [mem_union,mem_iUnion,mem_insert_iff,Finset.mem_coe]
-  aesop
+  constructor
+  · rintro ((hcore | ⟨b, hb, hcap⟩) | houter)
+    · exact Or.inl hcore
+    · exact Or.inr ⟨b, Or.inr hb, hcap⟩
+    · exact Or.inr ⟨outer, Or.inl rfl, houter⟩
+  · rintro (hcore | ⟨b, hb, hcap⟩)
+    · exact Or.inl (Or.inl hcore)
+    · rcases hb with rfl | hb
+      · exact Or.inr hcap
+      · exact Or.inl (Or.inr ⟨b, hb, hcap⟩)
 
 end DifferentialGeometry.Topology.SphericalCapping

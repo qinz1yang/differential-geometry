@@ -764,47 +764,8 @@ theorem curvatureDecompositionKernelCoeffField_toSection_eq_kernelFib_sum
         - (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₃ a b)
         - (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₄ a b)) =
     ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      curvatureActionKernelCLM (I := I) (M := M) x
-        (Tensor0SSpace.toModel (𝕜 := ℝ) (W x)
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)])
-        σ₁ σ₂ σ₃ σ₄
-        (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
-  have hker : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      curvatureActionKernelCLM (I := I) (M := M) x
-        (Tensor0SSpace.toModel (𝕜 := ℝ) (W x)
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)])
-        σ₁ σ₂ σ₃ σ₄
-        (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)) =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (1 / 2 : ℝ) • (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b) :=
-    Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => rfl))
-  have hsplit : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      (1 / 2 : ℝ) • (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b)) =
-      (1 / 2 : ℝ) • ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b) := by
-    rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [Finset.smul_sum]
-  have hdist : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b)) =
-      (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₁ a b)
-        + (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₂ a b)
-        - (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₃ a b)
-        - (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), F σ₄ a b) := by
-    have hinner : ∀ a : Fin (Module.finrank ℝ E),
-        (∑ b : Fin (Module.finrank ℝ E),
-          (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b)) =
-        (∑ b : Fin (Module.finrank ℝ E), F σ₁ a b)
-          + (∑ b : Fin (Module.finrank ℝ E), F σ₂ a b)
-          - (∑ b : Fin (Module.finrank ℝ E), F σ₃ a b)
-          - (∑ b : Fin (Module.finrank ℝ E), F σ₄ a b) := by
-      intro a
-      rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-    rw [Finset.sum_congr rfl (fun a _ => hinner a), Finset.sum_sub_distrib,
-      Finset.sum_sub_distrib, Finset.sum_add_distrib]
-  rw [hker, hsplit, hdist]
+      (1 / 2 : ℝ) • (F σ₁ a b + F σ₂ a b - F σ₃ a b - F σ₄ a b)
+  simp only [← Finset.smul_sum, Finset.sum_sub_distrib, Finset.sum_add_distrib]
 
 abbrev curvatureDecompositionMonomialFib (x : M) (tw : ℝ) (σ : Equiv.Perm (Fin 4))
     (p q : TangentSpace I x) :

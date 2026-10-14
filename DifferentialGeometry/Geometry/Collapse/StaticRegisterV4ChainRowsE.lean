@@ -78,13 +78,14 @@ theorem ClosedRegisterV4.chain_scale_small_RGC {K : ℕ} {T : ClosedThresholdsV4
   have hC := R.later.regScale_Cρ
   have hΛ := R.later.Λ_pos
   have hΔ := R.later.Δ_pos_VAL6
-  have hΛΔ : 0 ≤ R.later.scale.Λ * R.later.excl.Δ := by positivity
+  have hΛΔ : 0 ≤ R.later.scale.Λ * R.later.excl.Δ := mul_nonneg hΛ.le hΔ.le
   have h1 := mul_le_mul_of_nonneg_right hdom hΛΔ
   have h2 : closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage *
       (R.later.scale.Λ * R.later.excl.Δ) < 1 / 1000000 := by
     have e : closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage *
         (R.later.scale.Λ * R.later.excl.Δ) = closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage *
-          R.later.excl.Δ * R.later.scale.Λ := by ring
+          R.later.excl.Δ * R.later.scale.Λ := by
+      rw [← mul_assoc, mul_right_comm]
     rw [e]
     norm_num at hC ⊢
     exact hC
@@ -92,7 +93,7 @@ theorem ClosedRegisterV4.chain_scale_small_RGC {K : ℕ} {T : ClosedThresholdsV4
         (1 + gafCutoffConstant + 1 * stageCwAt_V4C R.stage 0 / R.stage.Sig 0) *
         R.later.scale.Λ * R.later.excl.Δ = 100 * (gafDerivativeBound + 1) *
         (1 + gafCutoffConstant + 1 * stageCwAt_V4C R.stage 0 / R.stage.Sig 0) *
-        (R.later.scale.Λ * R.later.excl.Δ) := by ring
+        (R.later.scale.Λ * R.later.excl.Δ) := mul_assoc _ _ _
   rw [e2]
   exact h1.trans_lt h2
 

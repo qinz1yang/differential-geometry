@@ -136,7 +136,7 @@ theorem edgeBase_marker_exact_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ
   rw [gafStageQ_edgeMarker_FDC] at hv hu ⊢
   rw [gafStageQ_edgeVector_FDC] at hu
   obtain ⟨hball, -, hη⟩ := Ĉ.toChain.ratio_original_ge_EFC hΔ i hv hu
-  exact (Ĉ.gaf05_edge_stage_plateau_GAFD i hball (by linarith) htk).2
+  exact (Ĉ.gaf05_edge_stage_plateau_GAFD i hball (by linarith only [hΔ, hη]) htk).2
 
 /-- **The two marker conventions give the same base** (B:6762, B:6783–6796), at BASE level (for
 every `w ∈ W₂`, not only for images of points of `V`; `Δ ≥ 2`): `B₂^≥ = B₂`. -/
@@ -156,7 +156,7 @@ theorem edgeBase_ge_eq_base_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ :
     have hrk := hρ k.1
     refine ⟨hw, k, ?_, hu⟩
     rw [hm]
-    linarith
+    linarith only [hrk]
   · rintro ⟨hw, k, hv, hu⟩
     exact ⟨hw, k, hv.le, hu⟩
 
@@ -182,7 +182,7 @@ theorem edgeBase_mem_patch_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 
         (.inr (.inr (.inl k))) w‖ < 4 * Δ * ρ k.1 := by
   have hm := Ĉ.edgeBase_marker_exact_EDP23 hΔ k hw hv.le hu
   have hrk := hρ k.1
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   rw [hm] at hu
   refine ⟨⟨hw, hv, ?_⟩, hm, hu⟩
   have hax : ‖(axisCoordCLM_BAS.comp (gafEdgeVector L.toLocalChartFamily L.zero k)) w‖ ≤
@@ -190,8 +190,8 @@ theorem edgeBase_mem_patch_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 
         (.inr (.inr (.inl k))) w‖ := by
     rw [Real.norm_eq_abs]
     exact abs_proj_zero_le_norm_EFC _
-  have h2 : 4 * Δ * ρ k.1 < 11 / 2 * Δ * ρ k.1 := by nlinarith
-  linarith
+  have h2 : 4 * Δ * ρ k.1 < 11 / 2 * Δ * ρ k.1 := by nlinarith only [hΔ0, hrk]
+  linarith only [hax, hu, h2]
 
 /-- **The converse patch clause** (B:6753–6755, second half; `Δ ≥ 2`): a point of `W₂` in the patch
 `{v_k > .9R_k, |u_k| < 5.5ΔR_k}` with `‖u_k(w)‖ < 4ΔR_k` belongs to `B₂`, with `v_k(w) = R_k`. -/
@@ -210,7 +210,7 @@ theorem edgeBase_patch_iff_EDP23 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
   refine ⟨⟨hw.1, k, ?_, ?_⟩, hm⟩
   · rw [hm]
     have hrk := hρ k.1
-    linarith
+    linarith only [hrk]
   · rw [hm]
     exact hu
 

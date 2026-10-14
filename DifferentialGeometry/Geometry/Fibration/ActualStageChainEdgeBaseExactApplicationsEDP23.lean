@@ -208,11 +208,10 @@ theorem exists_edgeBase_exact_row_dihedralTiny_EDP23 (Kj : ℕ) :
         (dihedralRowZ_CHI β₂ γc Lmax σs ζ h).edge.centres = ∅ ∧
         (dihedralRowZ_CHI β₂ γc Lmax σs ζ h).slim.centres = ∅ ∧
         type_of% (C.toGaf02ChainE.edgeBase_exact_row_EDP23 (by norm_num : (2 : ℝ) ≤ 1200)) := by
-  exact (exists_gaf02ChainEJA_rowsZ_dihedralTiny_CHI Kj).imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun C _ => ⟨rfl, rfl, rfl,
-      C.toGaf02ChainE.edgeBase_exact_row_EDP23 (by norm_num : (2 : ℝ) ≤ 1200)⟩
+  obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, _⟩ :=
+    exists_gaf02ChainEJA_rowsZ_dihedralTiny_CHI Kj
+  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, rfl, rfl, rfl,
+    C.toGaf02ChainE.edgeBase_exact_row_EDP23 (by norm_num : (2 : ℝ) ≤ 1200)⟩
 
 end Dihedral
 

@@ -81,6 +81,6 @@ theorem sgpRaw_center_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U�
 theorem sgp02_self_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (i x : X) :
     ρ i / ρ i * sgpRaw_BAUGP S i x - 1 * sgpRaw_BAUGP S i x - ρ i / ρ i * sgpRaw_BAUGP S i i = 0 := by
   rw [div_self (hρ i).ne', sgpRaw_center_BAUGP]
-  ring
+  simp only [one_mul, mul_zero, sub_self, sub_zero]
 
 end DifferentialGeometry.Geometry.Collapse

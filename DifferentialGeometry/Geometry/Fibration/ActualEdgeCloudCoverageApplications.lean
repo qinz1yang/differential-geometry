@@ -188,11 +188,11 @@ theorem egp07_coverage {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
     have h := (lt_min_iff.mp hSmin).2
     rw [lt_div_iff₀ (by positivity)] at h
     rw [lt_div_iff₀ (by norm_num)]
-    linarith
+    linarith only [h]
   have heg1 : eg < 1 / 100 := (lt_min_iff.mp hemin).1
   have hegΓ : eg < Γ * Sg / 100 := (lt_min_iff.mp (lt_min_iff.mp hemin).2).1
   have hsm : ∀ Λ : ℝ, 1000000 * Δ * Λ < 1 / 100000 → Λ * (1000000 * Δ) ≤ 1 / 4 :=
-    fun Λ h => by linarith
+    fun Λ h => by linarith only [h]
   obtain ⟨Lc, η₀, hLc, hη₀, hrk⟩ := egp07_rank hΔ hβ₂ hβ₂1 heg heg1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
@@ -340,7 +340,7 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   · intro select hselect x hx
     have hx8 : x ∈ cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) ''
         fc27EdgeSet P.toLocalChartFamily 8 :=
-      image_mono (fc27EdgeSet_mono P.toLocalChartFamily (by linarith) (by norm_num)) hx
+      image_mono (fc27EdgeSet_mono P.toLocalChartFamily (by linarith only [hΔ]) (by norm_num)) hx
     have hp' := hselect x hx8
     obtain ⟨hq100, hη7, ht7, hqx⟩ := hjq x hx
     have hm := hmod (jx x hx).1 (hmem (jx x hx))
@@ -360,7 +360,7 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
       (P.edge.coord (jx x hx).1 (qx x hx)), hplane x hx, fun q hq => ?_⟩
     have hm := hmod (jx x hx).1 (hmem (jx x hx))
     obtain ⟨-, -, -, -, -, -, hrank, -⟩ := hm
-    have h := hrank (qx x hx) hq100 (by linarith) (by linarith) q (hq.trans hqx.symm)
+    have h := hrank (qx x hx) hq100 (by linarith only [hη7, hΔ]) (by linarith only [ht7, hΔ]) q (hq.trans hqx.symm)
     obtain ⟨-, h1, h2, h3, h4⟩ := h
     exact ⟨h1, h2, h3, h4⟩
 
@@ -408,7 +408,7 @@ theorem egp07_edge_coherence_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ
               ‖(plane x)ᗮ.starProjection (y - x)‖ ≤ Γ * (Sg * ρ (select x)) ∧
                 ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * Γ := by
   have hsm : ∀ Λ : ℝ, 1000000 * Δ * Λ < 1 / 100000 → Λ * (1000000 * Δ) ≤ 1 / 4 :=
-    fun Λ h => by linarith
+    fun Λ h => by linarith only [h]
   obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := egp07_row_C14 hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb

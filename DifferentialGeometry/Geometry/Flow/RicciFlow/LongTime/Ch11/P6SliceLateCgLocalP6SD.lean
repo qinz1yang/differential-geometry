@@ -1237,12 +1237,13 @@ theorem ObservedHistory.hbcadC_of_hclosC_local_P6SD
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
             (tr₂.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ≤
           C * R n := by
-  have hUVC := ObservedHistory.hUVC_of_selection_Cg_local_P6SD (Ctime' := Ctime') (Cg := Cg) hC2 Kh
+  refine ObservedHistory.hbcadC_lateHI_of_slice_data_local_P6SD
+    (C1 := C1) (C2 := C2) (Cgrad := C2.toNNReal) hεle hκ hphi hCg htj recordsF hHI
+    hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed
+    haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC ?_
+  exact ObservedHistory.hUVC_of_selection_Cg_local_P6SD (Ctime' := Ctime') (Cg := Cg) hC2 Kh
     Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR hclosC
     hstaySlC
-  exact ObservedHistory.hbcadC_lateHI_of_slice_data_local_P6SD hεle hκ hphi hCg htj recordsF hHI
-    hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed
-    haT hsT has pT seedTrace L hL hwin ρV hρV hdistQC hUVC
 
 /-- **consumer（期 4 调用形，`_P6SD`）**：L7 的输出逐字付 κ 条件形 driver
 `exists_subseq_forall_depthExtendable_kappaC_P6KA` 的 `hbcadC` 槽（= DEPTH4A G2 driver 的 hbcadC 槽，
@@ -1514,12 +1515,12 @@ example
             Ctimed * metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
               (tr.point ((Kh n).activeStage v) le_rfl ((Kh n).activeStage_mono hvt)) ^ 2) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R ψ T := by
-  have hb := ObservedHistory.hbcadC_of_hclosC_local_P6SD hεle hκ hphi hCg htj recordsF hHI hcanK hδF
+  refine ObservedHistory.exists_subseq_forall_depthExtendable_kappaC_P6KA Kh σ y R hRpos hRlim
+    hsurvive hanchor0 hextend hr₀ hw hseed hκd ρnc hradii hkappaC hPhi hpinch hεd hεXd hεNd hqs
+    hwitC hqcan hderivC ?_
+  exact ObservedHistory.hbcadC_of_hclosC_local_P6SD hεle hκ hphi hCg htj recordsF hHI hcanK hδF
     hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed haT hsT
     has pT seedTrace L hL hwin ρV hρV hdistQC hC2 r hgood hroom hdistσ hκR hclosC hstaySlC
-  exact ObservedHistory.exists_subseq_forall_depthExtendable_kappaC_P6KA Kh σ y R hRpos hRlim
-    hsurvive hanchor0 hextend hr₀ hw hseed hκd ρnc hradii hkappaC hPhi hpinch hεd hεXd hεNd hqs
-    hwitC hqcan hderivC hb
 
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

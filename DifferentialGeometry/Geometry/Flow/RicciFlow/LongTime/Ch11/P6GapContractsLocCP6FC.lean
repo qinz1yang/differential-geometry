@@ -548,14 +548,16 @@ theorem hgapJF_locC_of_loc_P6FC
   intro A _h0 ind Ho Tno pTo r hr _h1 _h2 _h3 _h4 c hc K Kh Tn pT aSeed haT _h5 _h6 _h7 _h8
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24
-  obtain ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
-    c12, c13, c14, c15, c16, c17, c18, c19, c20, c21⟩ :=
-    h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8 seedTrace σ y R hsT has L _h9
-      hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21 _h22 _h23 _h24
-  exact ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
-    c12, c13, c14, c15, c16, c17,
-    (fun φ hφ D T Kc hD hT _ _ =>
-      Filter.Eventually.filter_mono hφ.tendsto_atTop (c18 D T hD hT)), c19, c20, c21⟩
+  rcases h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8
+    seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18
+    _h19 _h20 _h21 _h22 _h23 _h24 with ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, contracts⟩
+  refine ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, ?_⟩
+  refine (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_left ?_))))))))))))))))))) contracts
+  intro c18 φ hφ D T Kc hD hT _ _
+  exact Filter.Eventually.filter_mono hφ.tendsto_atTop (c18 D T hD hT)
 
 /-- **旧 ⇒ 新（`_P6FC`）**：`hgapJF8_loc_P6KT2` 蕴含 `hgapJF8_locC_P6FC`（`hdistQ` ⇒
 `hdistC`，`Filter.Eventually.filter_mono`）。 -/
@@ -568,14 +570,16 @@ theorem hgapJF8_locC_of_loc_P6FC
   intro A _h0 ind Ho Tno pTo r hr _h1 _h2 _h3 _h4 c hc K Kh Tn pT aSeed haT _h5 _h6 _h7 _h8
     seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21
     _h22 _h23 _h24
-  obtain ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
-    c12, c13, c14, c15, c16, c17, c18, c19, c20, c21⟩ :=
-    h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8 seedTrace σ y R hsT has L _h9
-      hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18 _h19 _h20 _h21 _h22 _h23 _h24
-  exact ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11,
-    c12, c13, c14, c15, c16, c17,
-    (fun φ hφ D T Kc hD hT _ _ =>
-      Filter.Eventually.filter_mono hφ.tendsto_atTop (c18 D T hD hT)), c19, c20, c21⟩
+  rcases h A _h0 ind Tno pTo r hr _h1 _h2 _h3 _h4 aSeed haT _h5 _h6 _h7 _h8
+    seedTrace σ y R hsT has L _h9 hRpos _h10 _h11 _h12 _h13 _h14 _h15 _h16 _h17 _h18
+    _h19 _h20 _h21 _h22 _h23 _h24 with ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, contracts⟩
+  refine ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, ?_⟩
+  refine (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right
+    (And.imp_right (And.imp_right (And.imp_right (And.imp_left ?_))))))))))))))))))) contracts
+  intro c18 φ hφ D T Kc hD hT _ _
+  exact Filter.Eventually.filter_mono hφ.tendsto_atTop (c18 D T hD hT)
 
 
 /-- consumer：旧 loc 合同经桥喂 locC。 -/

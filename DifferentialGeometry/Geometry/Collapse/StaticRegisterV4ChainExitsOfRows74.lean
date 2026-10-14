@@ -122,9 +122,8 @@ theorem closed_geometric_exports_of_rows74 {K : ℕ} {T : ClosedThresholdsV4 (ea
     (S : ClosedChainEZRowsSource_RGC K R M δ εr Λz) (B : ClosedBases74 S)
     (N : ClosedRowsNumericsAt74 S) (Htail : ClosedFdcMemberFacts74 S B)
     (Hrows : RemainingActualRowExits74 S B) : Nonempty (ClosedGeometricExports74 S B) := by
-  obtain ⟨D, -⟩ := exists_closedCutChoice74 S B N.eps_lt N.qe_le N.gamma_nonneg N.gamma_le
-  obtain ⟨O⟩ := Hrows.exits D (Htail.facts D)
-  exact ⟨O.toExports⟩
+  exact (exists_closedCutChoice74 S B N.eps_lt N.qe_le N.gamma_nonneg N.gamma_le).elim
+    fun D _ => (Hrows.exits D (Htail.facts D)).map ClosedExitsOver74.toExports
 
 /-- **Consumer: from the records to linked rows** (the closed route end to end modulo the three
 development-stage records and the assembler): `N`, `Htail`, `Hrows` and `hJ1` give rows
@@ -139,7 +138,7 @@ theorem closed_rows_of_rows74_of_assembler {K : ℕ} {T : ClosedThresholdsV4 (ea
     (N : ClosedRowsNumericsAt74 S) (Htail : ClosedFdcMemberFacts74 S B)
     (Hrows : RemainingActualRowExits74 S B) :
     ∃ Rw : FC39RowsV2 W (BoundaryTori.empty W), ClosedRowsLink S B Rw := by
-  obtain ⟨G⟩ := closed_geometric_exports_of_rows74 S B N Htail Hrows
-  exact closed_rows_of_chain_outputs74_of_assembler hJ1 S B G
+  exact (closed_geometric_exports_of_rows74 S B N Htail Hrows).elim
+    fun G => closed_rows_of_chain_outputs74_of_assembler hJ1 S B G
 
 end DifferentialGeometry.Geometry.Collapse

@@ -421,11 +421,8 @@ theorem gaf02_core_scale_exit_GAF8
           (cgpGlobalMap P.toLocalChartFamily P.zero p) *
           gafScaleMarker P.toLocalChartFamily P.zero
             (a₀ (cgpGlobalMap P.toLocalChartFamily P.zero p)) := by
-  have k := gaf02_core_kernel_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
-    sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀
-    sel₁ hsel₁ hsg₁ hΞ₁ hmo₁ heg₁ plane₁ hplaneQ₁ hpp₁ hrank₁ a₁ hsm₁ hab₁
-    sel₂ hsel₂ hsg₂ hΞ₂ hmo₂ heg₂ plane₂ hplaneQ₂ hpp₂ hrank₂ a₂ hsm₂ hab₂
-    hv₁ hc₀ hd₁ hc₀κ hc₀s hv₂ hc₁ hd₂ hc₁κ hc₁s hv₃ hc₂ hd₃
+  have k := gaf02_core_stageOne_GAF8 P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1 hσc hγc hεr
+    sel₀ hsel₀ hsg₀ hΞ₀ hmo₀ heg₀ plane₀ hplaneQ₀ hpp₀ hrank₀ a₀ hsm₀ hab₀ hv₁ hc₀
   have ht := gafStage_kept_tags_GAF8 P.toLocalChartFamily P.zero
   have hkeep : ∀ q, ((adjustmentMap (gafStageQ P.toLocalChartFamily P.zero 2)
             (fun y => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (a₂ y))
@@ -446,7 +443,7 @@ theorem gaf02_core_scale_exit_GAF8
     (gafStage_adjust_kept_GAF8 _ _ 2 _ _ _ ht.2.1).trans
       (gafStage_adjust_kept_GAF8 _ _ 1 _ _ _ ht.1)
   have hex := gafScale_exit_GAF8 P.toLocalChartFamily P.zero (hc₀.trans (by norm_num)) _ _
-    k.2.2.2.1 hkeep p
+    k.2.1 hkeep p
   exact ⟨hex.1, hex.2.1, hex.2.2, gafStageOne_scale_blend_GAF8 _ _ _ _ p⟩
 
 end DifferentialGeometry.Geometry.Collapse

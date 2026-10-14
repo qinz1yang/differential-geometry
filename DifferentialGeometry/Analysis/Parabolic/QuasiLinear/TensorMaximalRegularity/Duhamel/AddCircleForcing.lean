@@ -487,9 +487,16 @@ theorem parameterDerivativeDuhamelForcing_ae_eq
   filter_upwards [heq, hG, hVa] with t ht hgt hvt
   intro i
   have hvti : Dhv (U t) i = V t i := congrArg (fun v => v i) hvt
-  rw [hgt, ← hvti]
-  exact AddCircle.parameterDerivative_parabolic_equation g (f₀ i) (U t i) (a t) (b t i)
-    (F t i) (ht i)
+  calc
+    Z (G t i) = Z ((Dv (F t) + (Dv.comp L₁v - L₀v.comp Dhv) (U t)) i) :=
+      congrArg (fun v => Z (v i)) hgt
+    _ = AddCircle.parameterDerivativeParabolicForcing g (a t) (b t i) (f₀ i)
+        (Dhv (U t) i) :=
+      AddCircle.parameterDerivative_parabolic_equation g (f₀ i) (U t i) (a t) (b t i)
+        (F t i) (ht i)
+    _ = AddCircle.parameterDerivativeParabolicForcing g (a t) (b t i) (f₀ i)
+        (V t i) :=
+      congrArg (AddCircle.parameterDerivativeParabolicForcing g (a t) (b t i) (f₀ i)) hvti
 
 theorem parameterDerivativeDuhamelForcing_ae_eq_of_one_le
     {ι : Type*} [Fintype ι]
@@ -534,9 +541,16 @@ theorem parameterDerivativeDuhamelForcing_ae_eq_of_one_le
   filter_upwards [heq, hG, hVa] with t ht hgt hvt
   intro i
   have hvti : Dh (U t) i = V t i := congrArg (fun v => v i) hvt
-  rw [hgt, ← hvti]
-  exact AddCircle.parameterDerivative_parabolic_equation_of_one_le g hn
-    (f₀ i) (U t i) (a t) (b t i) (F t i) (ht i)
+  calc
+    G t i = (D (F t) + K (U t)) i := congrArg (fun v => v i) hgt
+    _ = AddCircle.parameterDerivativeParabolicForcingHs g n hn
+        (a t) (b t i) (f₀ i) (Dh (U t) i) :=
+      AddCircle.parameterDerivative_parabolic_equation_of_one_le g hn
+        (f₀ i) (U t i) (a t) (b t i) (F t i) (ht i)
+    _ = AddCircle.parameterDerivativeParabolicForcingHs g n hn
+        (a t) (b t i) (f₀ i) (V t i) :=
+      congrArg (AddCircle.parameterDerivativeParabolicForcingHs g n hn
+        (a t) (b t i) (f₀ i)) hvti
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

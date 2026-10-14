@@ -146,36 +146,7 @@ theorem exists_slimExit_rel2_OCL (hK : 5 ≤ K) :
             ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
               S.chain.slimMap_ZSP35 (M.ψ.symm y) = (S.chain.slimD₃_OCL hεr).loop j t)) :=
   exists_slimExit74_of_exits P.slim_ident (S.chain.slimD₃_OCL hεr) P.comp P.comp_eq
-    (fun k x => (∃ a : SphereArcExit74 P.A.zero P.A.cusp, x = .sphereArc a ∧
-        (∀ z, S.chain.slimMap_ZSP35 (M.ψ.symm (a.F z)) = (S.chain.slimD₃_OCL hεr).arc k z.2) ∧
-        (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-          {(S.chain.slimD₃_OCL hεr).arc k (iccEnd b)})) ∧
-        ∀ b : Bool, a.ends.kind b = none →
-          ∃ (Ne : Set S.blockSpace_R74) (e : S.blockSpace_R74 → ℝ),
-            IsOpen Ne ∧ ContDiffOn ℝ ∞ e Ne ∧
-            (∀ y ∈ (a.ends.near b : Set W.Carrier),
-              S.chain.slimMap_ZSP35 (M.ψ.symm y) ∈ Ne) ∧
-            ∀ y ∈ (a.ends.near b : Set W.Carrier),
-              a.ends.fn b y = e (S.chain.slimMap_ZSP35 (M.ψ.symm y))) ∨
-      (∃ a : TorusArcExit74 P.A.zero P.A.cusp, x = .torusArc a ∧
-        (∀ z, S.chain.slimMap_ZSP35 (M.ψ.symm (a.F z)) = (S.chain.slimD₃_OCL hεr).arc k z.2) ∧
-        (∀ b, range (fun z => a.F (z, iccEnd b)) = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹'
-          {(S.chain.slimD₃_OCL hεr).arc k (iccEnd b)})) ∧
-        ∀ b : Bool, a.ends.kind b = none →
-          ∃ (Ne : Set S.blockSpace_R74) (e : S.blockSpace_R74 → ℝ),
-            IsOpen Ne ∧ ContDiffOn ℝ ∞ e Ne ∧
-            (∀ y ∈ (a.ends.near b : Set W.Carrier),
-              S.chain.slimMap_ZSP35 (M.ψ.symm y) ∈ Ne) ∧
-            ∀ y ∈ (a.ends.near b : Set W.Carrier),
-              a.ends.fn b y = e (S.chain.slimMap_ZSP35 (M.ψ.symm y))))
-    (fun j x => (∃ l : SphereLoopExit74 W, x = .sphereLoop l ∧
-        l.region.O = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹' range ((S.chain.slimD₃_OCL hεr).loop j)) ∧
-        ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
-          S.chain.slimMap_ZSP35 (M.ψ.symm y) = (S.chain.slimD₃_OCL hεr).loop j t) ∨
-      (∃ l : TorusLoopExit74 W, x = .torusLoop l ∧
-        l.region.O = M.ψ '' (S.chain.slimMap_ZSP35 ⁻¹' range ((S.chain.slimD₃_OCL hεr).loop j)) ∧
-        ∀ y ∈ l.region.O, ∀ t : ℝ, l.p y = Circle.exp (2 * Real.pi * t) ↔
-          S.chain.slimMap_ZSP35 (M.ψ.symm y) = (S.chain.slimD₃_OCL hεr).loop j t))
+    _ _
     (fun k => S.exists_slimArcExit2_OCL B hT hεr zero P hK k)
     (fun j => S.exists_slimLoopExit_OCL B hT hεr zero P hK j)
 

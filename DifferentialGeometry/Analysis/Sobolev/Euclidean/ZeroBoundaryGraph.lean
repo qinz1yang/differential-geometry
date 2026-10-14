@@ -204,7 +204,10 @@ theorem exists_weakly_convergent_gradients_of_tendsto_L2
         (mul_le_mul_of_nonneg_right (hbound (σ n)) (norm_nonneg G)))
     rw [real_inner_self_eq_norm_sq] at hvv
     have hC : 0 ≤ C := (norm_nonneg (V 0)).trans (hbound 0)
-    nlinarith [norm_nonneg G]
+    by_cases hzero : ‖G‖ = 0
+    · simpa only [hzero] using hC
+    · have hpos : 0 < ‖G‖ := lt_of_le_of_ne (norm_nonneg G) (Ne.symm hzero)
+      exact (mul_le_mul_iff_of_pos_right hpos).mp (by simpa only [pow_two] using hvv)
   exact ⟨hv0, σ, G, hσ, hGC, hG, hvG⟩
 
 theorem memW01p_sub_of_tendsto_L2
@@ -238,7 +241,8 @@ theorem memW01p_sub_of_tendsto_L2
     apply eLpNorm_mono_ae
       ((hu i n).1.1.aestronglyMeasurable.fun_sub hvb.aestronglyMeasurable)
     filter_upwards with x
-    have heq : (u n x i - b x i) - (v x i - b x i) = u n x i - v x i := by ring
+    have heq : (u n x i - b x i) - (v x i - b x i) = u n x i - v x i :=
+      sub_sub_sub_cancel_right _ _ _
     rw [heq]
     exact PiLp.norm_apply_le (u n x - v x) i
   exact (exists_weakly_convergent_gradients_of_tendsto_L2 hΩ (hu i) hvb hnorm ht).1

@@ -56,49 +56,54 @@ theorem cstar_numerics_P6SP {r ρ c Qb R Rad L κ : ℝ} (hr : 0 < r) (hρ : 0 <
       rw [show (1 : ℝ) = Real.sqrt 1 by simp]
       exact Real.sqrt_le_sqrt (by norm_num)
     rw [hC₁]
-    nlinarith
+    nlinarith only [this, he]
   have hκpos : 0 < κ := by
     rw [hκdef]
     refine lt_min (lt_min (by positivity) (by positivity)) (lt_min one_pos ?_)
-    exact one_div_pos.mpr (by linarith)
+    exact one_div_pos.mpr (by linarith only [hC₁1])
   have hκr : κ ≤ r / 50 := hκdef ▸ (min_le_left _ _).trans (min_le_left _ _)
   have hκρ : κ ≤ ρ / 2 := hκdef ▸ (min_le_left _ _).trans (min_le_right _ _)
   have hκ1 : κ ≤ 1 := hκdef ▸ (min_le_right _ _).trans (min_le_left _ _)
   have hκC : κ ≤ 1 / C₁ := hκdef ▸ (min_le_right _ _).trans (min_le_right _ _)
-  have hQR1 : 1 ≤ Qb * R := by nlinarith
-  have hQR0 : 0 < Qb * R := by linarith
+  have hQR1 : 1 ≤ Qb * R := by nlinarith only [hQb, hR]
+  have hQR0 : 0 < Qb * R := zero_lt_one.trans_le hQR1
   have hsQR : 0 < Real.sqrt (Qb * R) := Real.sqrt_pos.mpr hQR0
   have hsQR1 : 1 ≤ Real.sqrt (Qb * R) := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]
     exact Real.sqrt_le_sqrt hQR1
-  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr (by linarith)
+  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr (zero_lt_one.trans_le hR)
   have hsq : Real.sqrt (Qb * R) ^ 2 = Qb * R := Real.sq_sqrt hQR0.le
-  have hκ2 : κ ^ 2 ≤ 1 / C₁ := by nlinarith
+  have hκ2 : κ ^ 2 ≤ 1 / C₁ := by nlinarith only [hκpos, hκ1, hκC]
   refine ⟨div_pos hκpos hsQR, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [div_pow, hsq]
     have : Qb * R / κ ^ 2 * (κ ^ 2 / (Qb * R)) = 1 := by field_simp
     rw [this]
   · exact (div_le_self hκpos.le hsQR1).trans hκr
   · have hκr' : κ ^ 2 ≤ r ^ 2 := by
-      have : κ ≤ r := hκr.trans (by linarith)
-      nlinarith
+      have : κ ≤ r := hκr.trans (by linarith only [hr])
+      nlinarith only [hκpos, hr, this]
     rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    nlinarith
+    calc 1 * κ ^ 2 = κ ^ 2 := one_mul _
+      _ ≤ r ^ 2 := hκr'
+      _ = 1 * r ^ 2 := (one_mul _).symm
+      _ ≤ Qb * R * r ^ 2 := mul_le_mul_of_nonneg_right hQR1 (sq_nonneg r)
   · have hmax : 6 * Qb / 2 + max (6 * Qb) (2 * Real.exp 4) ≤ (9 + 2 * Real.exp 4) * Qb := by
       have : max (6 * Qb) (2 * Real.exp 4) ≤ 6 * Qb + 2 * Real.exp 4 :=
-        max_le (by linarith) (by linarith)
-      nlinarith
+        max_le (by linarith only [he]) (by linarith only [hQb])
+      nlinarith only [this, hQb, he]
     have h1 : 2 * Real.sqrt 3 * (6 * Qb / 2 + max (6 * Qb) (2 * Real.exp 4)) * R ≤
         C₁ * (Qb * R) := by
       rw [hC₁]
-      have hR0 : 0 ≤ R := by linarith
+      have hR0 : 0 ≤ R := zero_le_one.trans hR
       have := mul_le_mul_of_nonneg_left hmax (by positivity : (0 : ℝ) ≤ 2 * Real.sqrt 3)
-      nlinarith
+      calc _ ≤ (2 * Real.sqrt 3 * ((9 + 2 * Real.exp 4) * Qb)) * R :=
+          mul_le_mul_of_nonneg_right this hR0
+        _ = 2 * Real.sqrt 3 * (9 + 2 * Real.exp 4) * (Qb * R) := by ring
     have h2 : C₁ ≤ 1 / κ ^ 2 := by
       rw [le_div_iff₀ (by positivity)]
-      have := mul_le_mul_of_nonneg_left hκ2 (by linarith : (0 : ℝ) ≤ C₁)
-      rw [mul_one_div_cancel (by linarith)] at this
-      linarith
+      have := mul_le_mul_of_nonneg_left hκ2 (by linarith only [hC₁1] : (0 : ℝ) ≤ C₁)
+      rw [mul_one_div_cancel (by linarith only [hC₁1])] at this
+      exact this
     calc _ ≤ C₁ * (Qb * R) := h1
       _ ≤ 1 / κ ^ 2 * (Qb * R) := mul_le_mul_of_nonneg_right h2 hQR0.le
       _ = Qb * R / κ ^ 2 := by ring
@@ -112,15 +117,17 @@ theorem cstar_numerics_P6SP {r ρ c Qb R Rad L κ : ℝ} (hr : 0 < r) (hρ : 0 <
     rw [hs2, ← div_div]
     apply div_le_div_of_nonneg_right _ hsQR.le
     rw [le_div_iff₀ hs20]
-    nlinarith
-  · have hle : Real.sqrt R ≤ Real.sqrt (2 * (Qb * R)) := Real.sqrt_le_sqrt (by nlinarith)
+    nlinarith only [hκpos, hκρ, hs2le]
+  · have hle : Real.sqrt R ≤ Real.sqrt (2 * (Qb * R)) :=
+      Real.sqrt_le_sqrt (by nlinarith only [hQb, hR])
     have h1 : ρ / Real.sqrt (2 * (Qb * R)) ≤ ρ / Real.sqrt R :=
       div_le_div_of_nonneg_left hρ.le hsR hle
     have h2 : 2 * (ρ / Real.sqrt R) ≤ L / 2 / Real.sqrt R := by
       rw [← mul_div_assoc]
       exact div_le_div_of_nonneg_right hL1 hsR.le
-    linarith
-  · have hsle : Real.sqrt R ≤ Real.sqrt (Qb * R) := Real.sqrt_le_sqrt (by nlinarith)
+    linarith only [h1, h2]
+  · have hsle : Real.sqrt R ≤ Real.sqrt (Qb * R) :=
+      Real.sqrt_le_sqrt (by nlinarith only [hQb, hR])
     have hterm : 8 / (κ / Real.sqrt (Qb * R)) * (c / Qb / R) =
         8 * c / κ / Real.sqrt (Qb * R) := by
       set s := Real.sqrt (Qb * R) with hs
@@ -130,7 +137,7 @@ theorem cstar_numerics_P6SP {r ρ c Qb R Rad L κ : ℝ} (hr : 0 < r) (hρ : 0 <
       div_le_div_of_nonneg_left (by positivity) hsR hsle
     rw [hterm]
     calc Rad / Real.sqrt R + 8 * c / κ / Real.sqrt (Qb * R)
-        ≤ Rad / Real.sqrt R + 8 * c / κ / Real.sqrt R := by linarith
+        ≤ Rad / Real.sqrt R + 8 * c / κ / Real.sqrt R := by linarith only [hterm2]
       _ = (Rad + 8 * c / κ) / Real.sqrt R := by ring
       _ < L / 2 / Real.sqrt R := div_lt_div_of_pos_right hL2 hsR
 
@@ -263,8 +270,8 @@ theorem ObservedHistory.hstayLocStar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctim
   have hm1 : (1 : ℝ) ≤ max (Ctime' : ℝ) 1 := le_max_right _ _
   have hc0 : (0 : ℝ) ≤ 1 / (2 * max (Ctime' : ℝ) 1) := by positivity
   have hc1 : 1 / (2 * max (Ctime' : ℝ) 1) ≤ 1 := by
-    rw [div_le_one (by linarith)]
-    linarith
+    rw [div_le_one (by linarith only [hm1])]
+    linarith only [hm1]
   have hL4 : 4 * localPropagationRadius C2' ≤ L n :=
     ((le_max_left _ _).trans (le_max_left _ _)).trans hLn
   have hL5 : 2 * (Rad + 8 * (1 / (2 * max (Ctime' : ℝ) 1)) / κ) + 2 ≤ L n :=
@@ -276,28 +283,29 @@ theorem ObservedHistory.hstayLocStar_of_firstExit_P6SP {eps C1' C2' : ℝ} {Ctim
   have hvt : (v' : ℝ) < t n := hv.2.trans_le (hlast.trans (hjt n).le)
   have htv0 : 0 ≤ t n - v' := by linarith
   have hRle : (t n - v') * R n ≤ 1 := by
-    have h3 := mul_le_mul_of_nonneg_left ((show R n ≤ Cg * R n by nlinarith [hR n]).trans
+    have h3 := mul_le_mul_of_nonneg_left ((show R n ≤ Cg * R n by
+      nlinarith only [hCg, hR n]).trans
       (le_max_left (Cg * R n) (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z)))
       htv0
-    linarith
+    exact h3.trans (hcv.trans hc1)
   have hTv : t n - v' ≤ 1 / R n := by
     rw [le_div_iff₀ (hR n)]
     exact hRle
   have hLR : 1 / R n ≤ L n ^ 2 / R n :=
-    div_le_div_of_nonneg_right (by nlinarith) (hR n).le
+    div_le_div_of_nonneg_right (by nlinarith only [hL6]) (hR n).le
   have haL : (σ n : ℝ) - L n ^ 2 / R n ≤ v' := by
     rw [hσ n]
-    linarith
+    linarith only [hTv, hLR]
   have hav' : (aSeed n : ℝ) ≤ v' := hav
   have hRa' : 1 ≤ R n * v' := by
     have := mul_le_mul_of_nonneg_left hav' (hR n).le
-    linarith [hRa n]
+    exact (hRa n).trans this
   have hT₀' : T₀ n ≤ (v' : ℝ) := (hT₀ n).trans hav'
   rw [← hRn n] at hz
   obtain ⟨hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ := cstar_numerics_P6SP
     (Qb := max (max (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z / R n) Cg) 1)
-    (R := R n) (Rad := Rad) (L := L n) hr hρ hc0 (le_max_right _ _) (hR1 n) hκdef (by linarith)
-    (by linarith)
+    (R := R n) (Rad := Rad) (L := L n) hr hρ hc0 (le_max_right _ _) (hR1 n) hκdef
+    (by linarith only [hL4]) (by linarith only [hL5])
   exact ObservedHistory.stay_cstar_prefix_of_firstExit_P6SP hC2 hCg (K n) (j n) (hjt n) (htj n)
     (hσ n) (haT n) (hsmall n) (hclock n) (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n) (y n)
     (yG n) (hyG n) (L n) (hR n) (hgood n) i first hf z hz Btr v' hv.1 hv.2 hav hvs haL hRa' rfl

@@ -96,7 +96,7 @@ theorem slim_final_loc_BBP (j : S.SlimIdx_BAUGD) {p : W.Carrier}
         dist q j.1 < 1000000 * Δ * S.rho j.1) ∧
       |S.slimEta_BIF j.1 q| < 401 / 100 * (10 ^ 5 * Δ) := by
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
-  have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith
+  have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ1]
   have hm : S.slimMarker_BAUGD j ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.E p)) =
       S.slimMarker_BAUGD j (C.toChain.E p) :=
     marker_stageProj_own_BBP (Sum.inr (Sum.inl j)) (C.toChain.E p)
@@ -145,10 +145,10 @@ theorem slim_orig_piece_BBP (j : S.SlimIdx_BAUGD) {q : W.pieceInterior ⊤}
     C.toChain.stageMap 2 q.val ∈ ratioPiece_BBP (S.slimKappa_BBP j) (S.slimMarker_BAUGD j)
       (S.rho j.1) (10 ^ 5 * Δ) := by
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, hΔ1, -⟩ := C.std
-  have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith
+  have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ1]
   have hone : S.slimCutoffW_BAUGP2 j q.val = 1 :=
     S.markerCutoffW_eq_one_of_core7_BAUGD hΔ (Sum.inr (Sum.inl j))
-      ⟨hq, by nlinarith⟩
+      ⟨hq, by nlinarith only [hη, hΔ]⟩
   have hζ : 0 < S.markerCutoffW_BAUGD (Sum.inr (Sum.inl j)) q.val := by
     change 0 < S.slimCutoffW_BAUGP2 j q.val
     rw [hone]; exact one_pos

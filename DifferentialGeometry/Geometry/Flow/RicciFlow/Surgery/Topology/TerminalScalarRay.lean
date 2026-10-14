@@ -49,13 +49,13 @@ theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup
   have hA : 0 < A := by
     have hb : (0 : ℝ) ≤ max qbar (max B 0) := (le_max_right B 0).trans (le_max_right _ _)
     dsimp only [A]
-    linarith
+    linarith only [hb]
   have hqA : qbar ≤ A := by
     dsimp only [A]
-    linarith [le_max_left qbar (max B 0)]
+    linarith only [le_max_left qbar (max B 0)]
   have hBA : B < A := by
     dsimp only [A]
-    linarith [(le_max_left B 0).trans (le_max_right qbar (max B 0))]
+    linarith only [(le_max_left B 0).trans (le_max_right qbar (max B 0))]
   let d := localPropagationRadius C / (2 * Real.sqrt (2 * A))
   have hd : 0 < d := div_pos (localPropagationRadius_pos C.coe_nonneg) (by positivity)
   have hgap : Tendsto (fun t : Ico 0 rho => rho - (t : ℝ))
@@ -149,8 +149,7 @@ theorem terminal_pointed_scalar_tendsto_atTop_of_endpoint_blowup
   funext n
   change metricScalarAt (L n).metric (γ n t) / Q n =
     metricScalarAt (scaleMetric (Q n) (hQ n) (L n).metric) (γ n t)
-  rw [metricScalarAt_scaleMetric]
-  ring
+  rw [metricScalarAt_scaleMetric, inv_mul_eq_div]
 
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
@@ -229,14 +228,15 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
       Tendsto (fun i => metricScalarAt (L i).metric (x i) / Q i) atTop (𝓝 (R tau)) →
       Tendsto (fun i => metricScalarAt (L i).metric (γ i (ell i)) / Q i) atTop atTop → False := by
   let r₁ := r + eps⁻¹ + 1
-  have hepssmall' : eps < 1 / 11 := by linarith
+  have hepssmall' : eps < 1 / 11 := by linarith only [hepssmall]
   have hr₁ : StandardCap.transitionEnd + eps⁻¹ + 1 < r₁ := by
     dsimp [r₁]
-    linarith [inv_pos.mpr heps]
-  have hfit₁ : 64 * (r₁ + eps⁻¹) < D := by dsimp [r₁]; linarith
+    linarith only [hr, inv_pos.mpr heps]
+  have hfit₁ : 64 * (r₁ + eps⁻¹) < D := by dsimp [r₁]; linarith only [hfit]
   have hfit' : r + eps⁻¹ + 1 ≤ D := by
-    have hrpos : 0 < r := by linarith [StandardCap.transitionEnd_pos, inv_pos.mpr heps]
-    linarith [inv_pos.mpr heps]
+    have hrpos : 0 < r := by
+      linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
+    linarith only [hfit, hrpos, inv_pos.mpr heps]
   obtain ⟨C₀, B, Cderiv, hC₀, _, _, hproducer⟩ :=
     exists_uniform_canonical_cap_window_convergence_and_uniform_scalar_derivative_bounds_at_vanishing_age
       N D r₁ eps heps hepssmall hr₁ hfit₁
@@ -295,7 +295,7 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
         norm_num only [Nat.reducePow]
         exact hqr
       have hn := mul_nonneg (Real.sqrt_nonneg ((cap i).neck.scale)) hi.1.le
-      nlinarith
+      nlinarith only [hs, hn]
     rw [edistOf_scale]
     apply le_of_lt
     change ENNReal.ofReal (Real.sqrt ((cap i).neck.scale)) *
@@ -311,7 +311,7 @@ theorem exists_terminal_ray_cap_offset_exclusion_of_vanishing_age
       metricScalarAt (h i) z = metricScalarAt (L i).metric z / Q i := by
     dsimp [h]
     rw [metricScalarAt_scaleMetric, inv_mul_eq_div]
-  exact hbad N hN g (hconvergence (r + eps⁻¹) (by dsimp [r₁]; linarith))
+  exact hbad N hN g (hconvergence (r + eps⁻¹) (by dsimp [r₁]; linarith only))
     (fun i => (G i).terminalRegularOpen) h qnorm hqnorm Φ hΦ hinj hmetric' u
     (Eventually.of_forall hu) x hnear' γ ell hell hmin hpoint
     (by simpa only [hscalar] using hmark) (by simpa only [hscalar] using hend)
@@ -405,7 +405,8 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments
             D ^ 2 * limit.metric.inner x v v := by
     intro K hK D hD
     obtain ⟨N, hN⟩ := Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control
-      Mconv (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
+      Mconv (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1)
+      (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v
     have hh := (abs_le.mp ((hN n hn).2 x hx v)).2
@@ -413,7 +414,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments
       (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v)
       (mfderiv ThreeModel ThreeModel (maps.partialDiffeomorph n) x v) - limit.metric.inner x v v ≤
         (D ^ 2 - 1) * limit.metric.inner x v v at hh
-    nlinarith
+    nlinarith only [hh]
   let _ : EMetricSpace limit.M := limit.emetricSpace
   obtain ⟨φ, g, hφ, hg, hbase, hconv, hescape, hmissing⟩ :=
     maps.exists_isometric_segment_subseq_limit_with_missing_endpoint hrho r ell hr hell hrconv hellconv
@@ -444,8 +445,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments
     funext n
     change metricScalarAt (L (σ (φ n))).metric (γ (φ n) t) / Q (σ (φ n)) =
       metricScalarAt (scaleMetric (Q (σ (φ n))) (hQ (σ (φ n))) (L (σ (φ n))).metric) (γ (φ n) t)
-    rw [metricScalarAt_scaleMetric]
-    ring
+    rw [metricScalarAt_scaleMetric, inv_mul_eq_div]
   have hdist (t : Ico 0 rho) : ∀ᶠ n in atTop,
       riemannianEDistOf (scaleMetric (Q (σ (φ n))) (hQ (σ (φ n))) (L (σ (φ n))).metric)
         (γ (φ n) t) (γ (φ n) (ell (φ n))) ≤ ENNReal.ofReal (ell (φ n) - t) := by

@@ -153,35 +153,40 @@ theorem fc07_input_packet
         dist k x < 19 / 20 * (P.zero.zero k hk).radius) ∧
       ∃ O : Set X, IsOpen O ∧ ball p (10 * ρ p) ⊆ O ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.zero.zero k hk).radial O := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
-  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
+  have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
-  have hT0 : 0 < T := by nlinarith
+  have hT0 : 0 < T := by nlinarith only [hT, hΔ]
   have hsmall : 2 * (10 / T) + 2 * (10 * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
     rw [hc]
     have hq : 10 / T ≤ 1 / 160000000 := by
       rw [div_le_iff₀ hT0]
-      nlinarith
-    nlinarith
+      nlinarith only [hT, hΔ]
+    nlinarith only [hq, hLΛ, hΛΔ]
   have hzero := zero_supports_meeting_ball_shell P.zero hρL he hT0 p (ℓ := 10) (by norm_num)
     hsmall
-  have hcirc := P.toLocalChartFamilyQ.circle_active_count hΛ (by nlinarith) (by nlinarith) p
-  have hslim := P.toLocalChartFamilyQ.slim_active_count hΔ hΛ (by nlinarith) hLmax p
-  have hedge := P.toLocalChartFamilyQ.edge_active_count hΔ hΛ (by nlinarith) (by nlinarith) p
+  have hcirc := P.toLocalChartFamilyQ.circle_active_count hΛ
+    (by nlinarith only [hLΛ, hΛΔ]) (by nlinarith only [hLmax, hΔ]) p
+  have hslim := P.toLocalChartFamilyQ.slim_active_count hΔ hΛ
+    (by nlinarith only [hLΛ]) hLmax p
+  have hedge := P.toLocalChartFamilyQ.edge_active_count hΔ hΛ
+    (by nlinarith only [hLΛ]) (by nlinarith only [hLmax, hΔ]) p
   have hz := ncard_zeroMeetingList_le_one P.zero hρL he hT0 p (ℓ := 10) (by norm_num) hsmall
   have hz' : ((zeroMeetingList P.zero p 10).ncard : ℝ) ≤ 1 := by exact_mod_cast hz
   refine ⟨?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, fun j hj hmeet => ?_, ?_, hzero.2⟩
   · unfold fc07ActiveBound
-    linarith
+    exact add_le_add (add_le_add (add_le_add hcirc hslim) hedge) hz'
   · exact P.toLocalChartFamily.circle_support_scale_buffer hΛ hj (R := 10) (by norm_num)
-      (by rw [max_eq_right (by norm_num)]; nlinarith) (by norm_num) hmeet
+      (by rw [max_eq_right (by norm_num)]; nlinarith only [hLΛ, hΛΔ]) (by norm_num) hmeet
   · exact P.toLocalChartFamily.slim_support_scale_buffer hΛ hΔ0 hj (R := 10) (by norm_num)
-      (by rw [max_eq_right (by nlinarith)]; nlinarith) (by nlinarith) hmeet
+      (by rw [max_eq_right (by nlinarith only [hΔ])]; nlinarith only [hLΛ])
+      (by nlinarith only [hΔ]) hmeet
   · exact fc12_edge_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hj (R := 10) (by norm_num)
-      (by rw [max_eq_right (by nlinarith)]; nlinarith) (by nlinarith) hmeet
+      (by rw [max_eq_right (by nlinarith only [hΔ])]; nlinarith only [hLΛ])
+      (by nlinarith only [hΔ]) hmeet
   · rintro k₁ ⟨hk₁, h₁⟩ k₂ ⟨hk₂, h₂⟩
     exact hzero.1 k₁ hk₁ k₂ hk₂ h₁ h₂
 

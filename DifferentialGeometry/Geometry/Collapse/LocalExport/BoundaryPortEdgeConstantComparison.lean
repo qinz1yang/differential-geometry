@@ -592,9 +592,9 @@ theorem edge_derivative_comparison_KA4_BAUGP
   set ε' := γ + σc + E₀ + b with hε'
   have hε0 : 0 ≤ ε' := by positivity
   have hxi : x ∈ ball i (200 * ρ i) := by
-    rw [mem_ball]; have := mem_ball.mp hx; linarith
+    rw [mem_ball]; linarith only [mem_ball.mp hx, hri]
   have hx100 : x ∈ ball j (100 * Δ * ρ j) := by
-    rw [mem_ball]; have := mem_ball.mp hxj; nlinarith
+    rw [mem_ball]; nlinarith only [mem_ball.mp hxj, hΔ, hrj]
   set f : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ¹ := (ρ j / ρ i) •
     (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA j) x).smulRight (EuclideanSpace.single (0 : Fin 1) (1 :
         ℝ))
@@ -610,7 +610,8 @@ theorem edge_derivative_comparison_KA4_BAUGP
   have hlipd : ∀ v, |mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA j) x v| ≤
       (1 + σc) / ρ j * Real.sqrt (g.inner x v v) := fun v =>
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hdiff
-      (fun y _ z _ => EdgeFamilyOn.coord_lipschitz_KA2_BAUGP P.edgeB (by linarith) hj y z) v
+      (fun y _ z _ => EdgeFamilyOn.coord_lipschitz_KA2_BAUGP P.edgeB
+        (by linarith only [hσc]) hj y z) v
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
     intro a
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -631,7 +632,7 @@ theorem edge_derivative_comparison_KA4_BAUGP
           mul_le_mul_of_nonneg_left (hlipd v) (div_pos hrj hri).le
       _ = (1 + σc) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := hsq
       _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
-          have : 1 + σc ≤ 1 + ε' := by linarith
+          have : 1 + σc ≤ 1 + ε' := by linarith only [hγ0, hE0, hbpos, hε']
           exact mul_le_mul_of_nonneg_right this hv0
   have hgb : ‖gg‖ ≤ 1 + ε' := by
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -640,7 +641,7 @@ theorem edge_derivative_comparison_KA4_BAUGP
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
       _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
-          have : 1 + γ ≤ 1 + ε' := by linarith
+          have : 1 + γ ≤ 1 + ε' := by linarith only [hσc, hE0, hbpos, hε']
           exact mul_le_mul_of_nonneg_right this hv0
   have htests : ∀ a : Fin 1, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
@@ -697,7 +698,7 @@ theorem edge_value_comparison_KA4_BAUGP
         (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j i)‖ <
       ρ j / ρ i * (μ * Δ) + E₀ + γ := by
   have hxi : x ∈ ball i (200 * ρ i) := by
-    rw [mem_ball]; have := mem_ball.mp hx; have := hρ i; linarith
+    rw [mem_ball]; linarith only [mem_ball.mp hx, hρ i]
   have hvj := edge_value_KA4_BAUGP P hj hx100
   have hvi : ‖cgpCircleCoord_BAUGP P i hi x - circleRaw_KA3_BAUGP P i x‖ < γ := by
     have h := (circleAdapted_physical_KA2_BAUGP P hγ hi).1 x hxi
@@ -723,7 +724,8 @@ theorem edge_value_comparison_KA4_BAUGP
   have h3 : ‖A (cgpCircleCoord_BAUGP P i hi x - circleRaw_KA3_BAUGP P i x)‖ < γ := by
     refine lt_of_le_of_lt ?_ hvi
     have := A.le_opNorm (cgpCircleCoord_BAUGP P i hi x - circleRaw_KA3_BAUGP P i x)
-    nlinarith [norm_nonneg (cgpCircleCoord_BAUGP P i hi x - circleRaw_KA3_BAUGP P i x)]
+    nlinarith only [this, hAn,
+      norm_nonneg (cgpCircleCoord_BAUGP P i hi x - circleRaw_KA3_BAUGP P i x)]
   have h1 : ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ ≤ ρ j / ρ i * (μ * Δ) := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0, PiLp.norm_single, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_left hvj.le hs0.le
@@ -736,7 +738,7 @@ theorem edge_value_comparison_KA4_BAUGP
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i)‖) +
         ‖A (cgpCircleCoord_BAUGP P i hi x - circleRaw_KA3_BAUGP P i x)‖ := by
         gcongr; exact norm_add_le _ _
-    _ < ρ j / ρ i * (μ * Δ) + E₀ + γ := by linarith
+    _ < ρ j / ρ i * (μ * Δ) + E₀ + γ := by linarith only [h1, hTR, h3]
 
 /-- **TCP03 (edge blocks)** (`lem:fibration-first-constant-comparison`, B:5370) on
 `LocalChartPackets`: for an early `0 < θ < 1` (and `ν`, `3ν ≤ β₃ < 1`) there are an early `σ` and an
@@ -781,18 +783,19 @@ theorem tcp03_edge_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
   have hE₀ : (0 : ℝ) < θ ^ 2 / 2000 := by positivity
   obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := tcp02_pair_complete_BCG1 hE₀ hν hν1 (j := 1) le_rfl one_le_two
   refine ⟨σ₁, hσ₁, hσ₁1, θ ^ 2 / 1000, by positivity, fun Δ hΔ => ?_⟩
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨η, hη, hk1⟩ := h1 (10 + 2 * (14 * Δ)) (by positivity)
   refine ⟨min η (min (θ ^ 2 / 2000) (1 / (1000 * Δ))), lt_min hη (lt_min hE₀ (by positivity)), ?_⟩
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂
       Ue₁ Ue₂ P hΛ hμ hτ
     hLΛ hLmax he hT hν3 hβ3 hβ2σ hγ hb hσc hμΔ hσL i hi j hj hmeet
   have hγ0 := circle_quality_nonneg_KA4_BAUGP P hi
-  have hθ2 : θ ^ 2 ≤ θ := by nlinarith
+  have hθ2 : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
   have hbη : b ≤ η := hb.trans (min_le_left _ _)
   have hbθ : b ≤ θ ^ 2 / 2000 := hb.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hbΔ : b ≤ 1 / (1000 * Δ) := hb.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hsec₁ := tcp02_sectional_KA3_BAUGP P hσ₁ (by linarith) hσL i (P.circle.centres_subset hi).1
+  have hsec₁ := tcp02_sectional_KA3_BAUGP P hσ₁ (by linarith only [hσ₁1]) hσL i
+    (P.circle.centres_subset hi).1
   have hno := circle_no_three_KA3_BAUGP P.circle hi hν3 hβ3
   obtain ⟨-, -, -, hedge, -, -⟩ := fc07_input_packet_BAUGP P hΛ (by linarith) hμ hτ hLΛ hLmax he hT
       i
@@ -818,17 +821,17 @@ theorem tcp03_edge_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
   refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
   · have hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j) := hsub1 hx
     have hx100 : x ∈ ball j (100 * Δ * ρ j) := by
-      rw [mem_ball]; have := mem_ball.mp hxj; have := hρ j; nlinarith
+      rw [mem_ball]; nlinarith only [mem_ball.mp hxj, hρ j, hΔ]
     have hv := edge_value_comparison_KA4_BAUGP P hγ0 hi hj hx hx100 A hA
-      (hTR x (by have := mem_ball.mp hx; have := hρ i; linarith))
+      (hTR x (by linarith only [mem_ball.mp hx, hρ i]))
     have hs2 : ρ j / ρ i < 101 / 100 := hs.2
     have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
     have hμ0 : 0 ≤ μ * Δ := by
       have := edge_value_KA4_BAUGP P hj hx100
       exact (abs_nonneg _).trans this.le
     have : ρ j / ρ i * (μ * Δ) ≤ 101 / 100 * (θ / 100) := by
-      nlinarith
-    linarith
+      exact mul_le_mul hs2.le hμΔ hμ0 (by norm_num)
+    linarith only [hv, this, hγ, hθ2, hθ]
   · have hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j) := hsub1 hx
     have hd := edge_derivative_comparison_KA4_BAUGP P hi hj hs hx hxj hΔ hbΔ A hA hTR w
     have hbpos : 0 < b := by
@@ -838,9 +841,9 @@ theorem tcp03_edge_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
     have hε0 : 0 ≤ ε' := by positivity
     have hb := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0 (by linarith)
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
-      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith
+      have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith only [hε0, sq_nonneg ε']
       have := Real.sqrt_le_sqrt this
-      linarith
+      linarith only [this]
     exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hb) (Real.sqrt_nonneg _))
 
 

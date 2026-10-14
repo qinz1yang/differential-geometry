@@ -75,9 +75,9 @@ theorem ray_scalar_mul_sq_le_of_spatialNeck_sequence
     have hle : ((2 * alpha)⁻¹ / 40) / Real.sqrt (metricScalarAt metric (g (t k))) ≤
         r * Real.sqrt (1 - 2 * alpha) / Real.sqrt (metricScalarAt metric (g (t k))) := by
       apply div_le_div_of_nonneg_right _ hsqk.le
-      have : 0 < (2 * alpha)⁻¹ := by positivity
-      dsimp only [r]
-      nlinarith
+      calc
+        (2 * alpha)⁻¹ / 40 = r * (1 / 2) := by dsimp only [r]; ring
+        _ ≤ r * Real.sqrt (1 - 2 * alpha) := mul_le_mul_of_nonneg_left hsq1 hr.le
     linarith
   have himg := (nk k).ball_subset_image_slab hr hrsmall hball
   have hwin : g s ∈ (nk k).map '' (univ ×ˢ Ioo (-(2 * alpha)⁻¹) (2 * alpha)⁻¹) := by
@@ -85,20 +85,18 @@ theorem ray_scalar_mul_sq_le_of_spatialNeck_sequence
     exact ⟨z, ⟨hz.1, by linarith [hz.2.1], by linarith [hz.2.2]⟩, hzs⟩
   have hbd := ((nk k).scalar_bounds_on_image_window hwin).2
   have h2 : metricScalarAt metric (g s) ≤ 2 * metricScalarAt metric (g (t k)) := by
-    have : 1 + 4323 * (2 * alpha) ≤ 2 := by linarith
-    nlinarith
+    have hfactor : 1 + 4323 * (2 * alpha) ≤ 2 := by linarith only [hsmall]
+    exact hbd.trans (mul_le_mul_of_nonneg_right hfactor hRk.le)
   have hup := hupper k hNk
   have hbt : 0 ≤ b - (s : ℝ) := (sub_pos.mpr s.2.2).le
   have hbk : b - (s : ℝ) ≤ b - (t k : ℝ) := by linarith
   have hsq : (b - (s : ℝ)) ^ 2 ≤ (b - (t k : ℝ)) ^ 2 := pow_le_pow_left₀ hbt hbk 2
-  have hR0 : 0 ≤ metricScalarAt metric (g s) := by
-    have := ((nk k).scalar_bounds_on_image_window hwin).1
-    have : 0 ≤ 1 - 4323 * (2 * alpha) := by linarith
-    nlinarith
   calc metricScalarAt metric (g s) * (b - (s : ℝ)) ^ 2
       ≤ (2 * metricScalarAt metric (g (t k))) * (b - (t k : ℝ)) ^ 2 :=
         mul_le_mul h2 hsq (sq_nonneg _) (by positivity)
-    _ ≤ 2 * C := by nlinarith
+    _ ≤ 2 * C := by
+      simpa only [mul_assoc] using
+        mul_le_mul_of_nonneg_left hup (show (0 : ℝ) ≤ 2 by norm_num)
 
 theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -248,11 +246,15 @@ theorem exists_punctured_cone_end_of_spatial_necks_with_ray_scalar_bound
     have hA : metricScalarAt metric (g s) * (b - (times n : ℝ)) ^ 2 ≤ 2 * C := by
       rcases le_or_gt 0 (metricScalarAt metric (g s)) with hR0 | hR0
       · exact (mul_le_mul_of_nonneg_left hsq hR0).trans hs1
-      · nlinarith [sq_nonneg (b - (times n : ℝ))]
+      · exact (mul_nonpos_of_nonpos_of_nonneg hR0.le (sq_nonneg _)).trans
+          (mul_nonneg (by norm_num) hCpos.le)
     have hB : 2 * C ≤ (2 * C / (((2 * alpha)⁻¹) ^ 2 / 8)) *
         (metricScalarAt metric (g (times n)) * (b - (times n : ℝ)) ^ 2) := by
-      rw [div_mul_eq_mul_div, le_div_iff₀ hc₀]
-      nlinarith [hlow]
+      have hratio : 0 ≤ 2 * C / (((2 * alpha)⁻¹) ^ 2 / 8) := by positivity
+      calc
+        2 * C = (2 * C / (((2 * alpha)⁻¹) ^ 2 / 8)) * (((2 * alpha)⁻¹) ^ 2 / 8) :=
+          (div_mul_cancel₀ _ (ne_of_gt hc₀)).symm
+        _ ≤ _ := mul_le_mul_of_nonneg_left hlow hratio
     have hpos : 0 < (b - (times n : ℝ)) ^ 2 := by positivity
     have hC : metricScalarAt metric (g s) ≤ 2 * C / (((2 * alpha)⁻¹) ^ 2 / 8) *
         metricScalarAt metric (g (times n)) := by

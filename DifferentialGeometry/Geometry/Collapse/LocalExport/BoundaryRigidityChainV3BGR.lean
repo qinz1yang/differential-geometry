@@ -728,7 +728,7 @@ theorem BoundaryGaf02Chain.bcg04_actualSlotsV2_BGR
           20 * c 2 * rd ∧
       |(augmentedBoundaryCoord_BC7C i z).2 - (S.packet.toBoundaryCollarPacket.block i p).2| <
           20 * c 2 * rd :=
-  C.bcg04_kernel_V3_BGR (fun st => (actualSlotsV2_stageCore_BAUGD S st).superset) hrd hprem hΛ hΔ
+  C.bcg04_kernel_V3_BGR (fun _ _ hx => hx) hrd hprem hΛ hΔ
     hΛΔ
 
 /-- **BCG05 (BFM), whole row on the actual chain** (frozen target E3 on every chain over the
@@ -745,7 +745,7 @@ theorem BoundaryGaf02Chain.bcg05_actualSlotsV2_BGR
     ∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
       ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand_BAUGA i,
         (augmentedBoundaryCoord_BC7C i (C.stage k p)).2 = 1 :=
-  C.bcg05_kernel_V3_BGR (fun st => (actualSlotsV2_stageCore_BAUGD S st).superset) hθ hrd hrd4
+  C.bcg05_kernel_V3_BGR (fun _ _ hx => hx) hθ hrd hrd4
     hprem hΛ hΔ hΛΔ
 
 end DifferentialGeometry.Geometry.Collapse

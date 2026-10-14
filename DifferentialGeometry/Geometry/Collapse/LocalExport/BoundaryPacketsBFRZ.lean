@@ -107,6 +107,30 @@ theorem LocalPacketsOnBFRZ.isClosed_zero_sublevel_BFZD
   exact isClosed_le (@LipschitzWith.continuous X ℝ (mX.rescale ((P.zero.zero c hc).radius)⁻¹
     (inv_pos.mpr (P.zero.zero c hc).radius_pos)).toPseudoEMetricSpace _ _ _ hlip) continuous_const
 
+private theorem boundaryPacketsBFRZ_carrier_of_sublevel_types
+    {M Nc : Type} [TopologicalSpace M] [ChartedSpace E3 M]
+    [IsManifold 𝓘(ℝ, E3) ∞ M] [TopologicalSpace Nc] [ChartedSpace E3 Nc]
+    (o : ManifoldOrientation 𝓘(ℝ, E3) M 3) {A : Set M} (hA : IsClosed A)
+    (h : CompactModelSublevel o Nc A ∨ PointSoulCoreSublevel Nc A ∨
+      CircleSoulCoreSublevel Nc A ∨ ProjectiveSoulCoreSublevel Nc A ∨
+      KleinSoulCoreSublevel Nc A) :
+    A = univ ∨ ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) M Nc ∞,
+      A ⊆ Ψ.source ∧ IsClosed (Ψ '' A) ∧ Ψ '' frontier A = frontier (Ψ '' A) := by
+  rcases h with ⟨hu, -⟩ |
+      ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
+      ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
+      ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ,
+        hΨs, hΨi, -⟩ |
+      ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ,
+        hΨs, hΨi, -⟩
+  · exact Or.inl hu
+  all_goals
+    have hcl : IsClosed (Ψ '' A) := by
+      rw [hΨi]
+      exact isClosed_le (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D)
+        continuous_const
+    exact Or.inr ⟨Ψ, hΨs, hcl, partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
+
 /-- **The type carrier of a zero sublevel, boundary onto boundary.** By `zero_sublevel_types`, every
 actual sublevel `A = {η_c ≤ a}`, `a ∈ [1/5, 2]`, is the whole source (compact model) or lies in the
 source of an ambient partial diffeomorphism `Ψ` into the model `N_c` whose image is a closed disc
@@ -121,21 +145,8 @@ theorem LocalPacketsOnBFRZ.zero_sublevel_carrier_BFZD
       IsClosed (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) ∧
       Ψ '' frontier {x | (P.zero.zero c hc).radial x ≤ a} =
         frontier (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) := by
-  have hA := P.isClosed_zero_sublevel_BFZD hc a
-  rcases P.zero_sublevel_types c hc a ha with ⟨hu, -⟩ |
-      ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
-      ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
-      ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ,
-        hΨs, hΨi, -⟩ |
-      ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ,
-        hΨs, hΨi, -⟩
-  · exact Or.inl hu
-  all_goals
-    have hcl : IsClosed (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) := by
-      rw [hΨi]
-      exact isClosed_le (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D)
-        continuous_const
-    exact Or.inr ⟨Ψ, hΨs, hcl, partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
+  exact boundaryPacketsBFRZ_carrier_of_sublevel_types oM
+    (P.isClosed_zero_sublevel_BFZD hc a) (P.zero_sublevel_types c hc a ha)
 
 /-- **The finite form of (BD) on the revised edge family.** For a nonslim one-stratum point `p` of
 `U₁` and a weak edge `q` with `d(q, p) < 10Δρ(p)`, `weak_edge_density` gives a strong edge `a` with

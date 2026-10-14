@@ -1218,17 +1218,29 @@ theorem exists_fin_le_rm04_at
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from x))
           (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) 1)
           (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) 1)) ≤ B := by
-  obtain ⟨r, hr, hdata, hderiv⟩ := exists_rm04_pack (I := I) g p
-  refine ⟨r, hr, ?_⟩
+  obtain ⟨r₀, hr₀, hdata⟩ :=
+    exists_radial_jacobi_regularity_and_second_derivative_bound (I := I) g p
+  obtain ⟨r₁, hr₁, hderiv⟩ := exists_radialJacobi_deriv_radius (I := I) g p
+  refine ⟨min r₀ r₁, lt_min hr₀ hr₁, ?_⟩
   intro x hx a K R Vb b A B ha hK hVb hb0 hb1 h1b hsmall hlaunch hKbound hRm
     hγ ι _ _ _ hcard F hpar hON hFdiff hinit hmodel hxrad
   let : Fintype ι := ‹Fintype ι›
   let : DecidableEq ι := ‹DecidableEq ι›
   let : Nonempty ι := ‹Nonempty ι›
+  intro k
+  have hx₀ : ‖x‖ < r₀ := lt_of_lt_of_le hx (min_le_left _ _)
+  have hx₁ : ‖x‖ < r₁ := lt_of_lt_of_le hx (min_le_right _ _)
+  have hw₀ : ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < r₀ :=
+    lt_of_lt_of_le (hsmall k) (min_le_left _ _)
+  have hw₁ : ‖a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ < r₁ :=
+    lt_of_lt_of_le (hsmall k) (min_le_right _ _)
   obtain ⟨hJdiff, hDJdiff, hODE⟩ :=
-    hdata x hx hK hVb hb1 hsmall hlaunch hKbound hRm
-  exact radialJacobi_fin_le_of_scaled_radius_at (I := I) g p x ha hK hb0 h1b hγ
-    hcard F hpar hON hFdiff hJdiff hDJdiff hODE hderiv hx hsmall hinit hmodel hxrad
+    hdata x (a • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+      hx₀ hw₀ hK hVb hb1 hlaunch hKbound hRm
+  exact radialJacobi_one_le_of_scaled_radius_at (I := I) g p x
+    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+    ha hK hb0 h1b hγ hcard F hpar hON hFdiff hJdiff hDJdiff hODE
+    hderiv hx₁ hw₁ (hinit k) hmodel hxrad
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_fin_le_rm04
@@ -1331,6 +1343,11 @@ theorem exists_dir_ge_rm04_at
   let : Nonempty ι := ‹Nonempty ι›
   have hx₀ : ‖x‖ < r₀ := lt_of_lt_of_le hx (min_le_left _ _)
   have hx₁ : ‖x‖ < r₁ := lt_of_lt_of_le hx (min_le_right _ _)
+  have hscaledData :=
+    fun (v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) (hv : ‖v‖ = 1) =>
+      hdata x (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
+        hx₀ (lt_of_lt_of_le (hsmall v hv) (min_le_left _ _))
+        hK hVb hb1 hlaunch hKbound hRm
   have hderiv' : ∀ x w : E, ‖x‖ < min r₀ r₁ → ‖w‖ < min r₀ r₁ →
       (covDerivAlong (I := I) g
         (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M))
@@ -1340,18 +1357,9 @@ theorem exists_dir_ge_rm04_at
       (lt_of_lt_of_le hz (min_le_right _ _))
   refine radialJacobi_dir_ge_of_scaled_radius_at (I := I) g p x ha hB hK hb0 h1b hγ
     hcard F hpar hON hFdiff ?_ ?_ ?_ hderiv' hx hsmall hmodel hxrad
-  · intro v hv
-    exact (hdata x (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) hx₀
-      (lt_of_lt_of_le (hsmall v hv) (min_le_left _ _))
-      hK hVb hb1 hlaunch hKbound hRm).1
-  · intro v hv
-    exact (hdata x (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) hx₀
-      (lt_of_lt_of_le (hsmall v hv) (min_le_left _ _))
-      hK hVb hb1 hlaunch hKbound hRm).2.1
-  · intro v hv
-    exact (hdata x (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)) hx₀
-      (lt_of_lt_of_le (hsmall v hv) (min_le_left _ _))
-      hK hVb hb1 hlaunch hKbound hRm).2.2
+  · exact fun v hv => (hscaledData v hv).1
+  · exact fun v hv => (hscaledData v hv).2.1
+  · exact fun v hv => (hscaledData v hv).2.2
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_dir_ge_rm04

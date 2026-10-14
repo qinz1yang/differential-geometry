@@ -305,9 +305,14 @@ theorem lt_distanceToBoundary_of_consumer_BCG7 [ConnectedSpace W.Carrier]
   have hyb : y.val ∈ riemannianBallOf g j.val (4 * C * ρ j) := by
     rw [← himg]
     exact ⟨y, hy, rfl⟩
-  have hr : 0 ≤ 4 * C * ρ j := by have := hρ j; positivity
+  have hr : 0 ≤ 4 * C * ρ j :=
+    mul_nonneg (mul_nonneg (by norm_num) hC) (hρ j).le
+  have hsum : 4 * C * ρ j + 4 ≤ 5 := by
+    calc
+      4 * C * ρ j + 4 ≤ 1 + 4 := add_le_add hCρ le_rfl
+      _ = 5 := by norm_num
   have hp : ENNReal.ofReal (4 * C * ρ j + 4) ≤ distanceToBoundary W g j :=
-    le_of_lt (lt_of_le_of_lt (ENNReal.ofReal_le_ofReal (by linarith)) hj)
+    le_of_lt (lt_of_le_of_lt (ENNReal.ofReal_le_ofReal hsum) hj)
   exact riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g hr (by norm_num) hp hyb
 
 section Rescaled
@@ -363,7 +368,8 @@ theorem radialScaled_geodesic_facts_BCG7 (g : SmoothRiemannianMetric 𝓘(ℝ, E
     change R⁻¹ ^ 2 * g.inner _ _ _ = R⁻¹ ^ 2 * g.inner x w w at h
     have hw' : R⁻¹ ^ 2 * g.inner x w w = 1 := hw
     rw [hw'] at h
-    have hR2 : R ^ 2 * R⁻¹ ^ 2 = 1 := by field_simp
+    have hR2 : R ^ 2 * R⁻¹ ^ 2 = 1 := by
+      rw [inv_pow, mul_inv_cancel₀ (pow_ne_zero 2 hR.ne')]
     calc _ = R ^ 2 * (R⁻¹ ^ 2 * g.inner (intrinsicGeodesic gR hnR x w t)
           (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E3) (intrinsicGeodesic gR hnR x w) t 1)
           (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E3) (intrinsicGeodesic gR hnR x w) t 1)) := by
@@ -426,11 +432,13 @@ theorem bcg02_taylor_test_BCG7 [ConnectedSpace W.Carrier] (P : BoundaryCollarPac
   have hD : ∀ t ∈ Icc 0 ℓ, ENNReal.ofReal 4 < distanceToBoundary W g (Γ t) := by
     intro t ht
     refine lt_distanceToBoundary_of_consumer_BCG7 W g ĝ heq ρ hρ hC hbcp hn j hj hCρ (Γ t) ?_
-    have h1 := hd t ht.1
-    have h2' : R * t ≤ R * ℓ := mul_le_mul_of_nonneg_left ht.2 hR.le
-    have h3 := dist_triangle (Γ t) x j
-    rw [dist_comm] at h1
-    linarith
+    calc
+      dist (Γ t) j ≤ dist (Γ t) x + dist x j := dist_triangle (Γ t) x j
+      _ ≤ R * t + dist x j := add_le_add ((dist_comm (Γ t) x).trans_le (hd t ht.1)) le_rfl
+      _ ≤ R * ℓ + dist x j :=
+        add_le_add (mul_le_mul_of_nonneg_left ht.2 hR.le) le_rfl
+      _ = dist x j + R * ℓ := add_comm _ _
+      _ < 4 * C * ρ j := hdist
   exact cusp_taylor_completion_BCG7 W g ĝ P hK hε heq i hR Γ ℓ hℓ (fun t _ => hsm t)
     (fun t _ => hgeo t) hD (fun t _ => le_of_eq (hsp t)) x h0 w hvel hp h2 h98
 

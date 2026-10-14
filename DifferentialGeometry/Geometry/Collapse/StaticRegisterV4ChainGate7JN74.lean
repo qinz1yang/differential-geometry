@@ -71,15 +71,16 @@ theorem closed_rows_gate7_JN74 (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
               b ((S.rows3At_JN74 B hT hεr A hK hNb hcw Htail).edge.proj ⟨x, hx⟩)) :
     ∃ Rw : FC39RowsV2 W (BoundaryTori.empty W),
       ClosedRowsLinkAtU74 S B (S.goodCut_OCL B hT hεr) Rw ∧
-      Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate_prim3_JN74 B hT hεr A hK hNb hcw Htail
-    (S.facesAt3_JN74 B hT hεr A hK hNb hcw Htail)
-    (Classical.choice (S.exists_rims_of_faces3_JN74 B hT hεr A hK
-      (S.edgeExitAtZ_OCL B hT hNb hcw hεr A Htail)
-      (S.finalExitAtZ_OCL B hT hNb hcw hεr A Htail
-        (S.cut_M₃_eq_circleRegion_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw))
-      hNb hcw (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail) rfl
-      (S.facesAt3_JN74 B hT hεr A hK hNb hcw Htail).facts hprim)) hprim
+      Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
+  refine S.closed_rows_gate_prim3_JN74 B hT hεr A hK hNb hcw Htail
+    (S.facesAt3_JN74 B hT hεr A hK hNb hcw Htail) ?_ hprim
+  apply Classical.choice
+  exact S.exists_rims_of_faces3_JN74 B hT hεr A hK
+    (S.edgeExitAtZ_OCL B hT hNb hcw hεr A Htail)
+    (S.finalExitAtZ_OCL B hT hNb hcw hεr A Htail
+      (S.cut_M₃_eq_circleRegion_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw))
+    hNb hcw (S.rows3At_JN74 B hT hεr A hK hNb hcw Htail) rfl
+    (S.facesAt3_JN74 B hT hεr A hK hNb hcw Htail).facts hprim
 
 end At
 

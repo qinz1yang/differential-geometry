@@ -197,7 +197,7 @@ private lemma chartPushed_rawConnLapComponent_eq_principal_add_LO
       principalSecondDerivSum (I := I) (M := M) g r s α T₀ Idx Jdx y +
         lowerOrderCorrection (I := I) (M := M) g r s α T₀ Idx Jdx y := by
   unfold lowerOrderCorrection
-  ring
+  exact ((add_comm _ _).trans (sub_add_cancel _ _)).symm
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -268,18 +268,11 @@ theorem tensorChartComponentRaw_rawTensorConnLap_eq_chart_α_coord_formula
     exact weightedInvGramEuclid_contDiffOn (I := I) (M := M) g α k l
   · exact lowerOrderCorrection_contDiffOn (I := I) (M := M) g r s α T₀ Idx Jdx
   · intro b hb
-    set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-      (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
-    have hLHS_eq :
-        tensorChartComponentRaw (I := I) (M := M) g r s
-            (rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b =
-          chartPushed_rawConnLapComponent (I := I) (M := M) g r s α T₀ Idx Jdx y :=
-      (chartPushed_rawConnLapComponent_apply_of_good
-        (I := I) (M := M) g r s α T₀ Idx Jdx hb).symm
-    rw [hLHS_eq]
-    rw [chartPushed_rawConnLapComponent_eq_principal_add_LO
-        (I := I) (M := M) g r s α T₀ Idx Jdx y]
-    rfl
+    exact (chartPushed_rawConnLapComponent_apply_of_good
+      (I := I) (M := M) g r s α T₀ Idx Jdx hb).symm.trans
+      (chartPushed_rawConnLapComponent_eq_principal_add_LO
+        (I := I) (M := M) g r s α T₀ Idx Jdx
+        ((toEuclidean (E := E)) ((extChartAt I α) b)))
 
 end Elliptic
 end Analysis

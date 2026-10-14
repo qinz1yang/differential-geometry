@@ -102,16 +102,7 @@ theorem homTensorRSFieldApply_add_left (g : SmoothRiemannianMetric I M) (r a c :
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [show ((homTensorRSFieldApply (I := I) (M := M) g r a c Qa W +
-        homTensorRSFieldApply (I := I) (M := M) g r a c Qb W).toSection x) =
-      (homTensorRSFieldApply (I := I) (M := M) g r a c Qa W).toSection x +
-        (homTensorRSFieldApply (I := I) (M := M) g r a c Qb W).toSection x from rfl]
-  rw [homTensorRSFieldApply_toSection, homTensorRSFieldApply_toSection, homTensorRSFieldApply_toSection]
-  rw [show ((Qa + Qb) x : TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) =
-      (Qa x : TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) +
-        (Qb x : TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) from by
-    rw [ContMDiffSection.coe_add, Pi.add_apply]]
-  rw [add_apply]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     in
@@ -122,11 +113,6 @@ theorem homTensorRSFieldApply_zero_left (g : SmoothRiemannianMetric I M) (r a c 
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [homTensorRSFieldApply_toSection]
-  rw [show ((0 : HomTensorRSField (E := E) (M := M) r a c I) x :
-      TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) = 0 from by
-    rw [ContMDiffSection.coe_zero, Pi.zero_apply]]
-  rw [zero_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
@@ -139,17 +125,8 @@ theorem homTensorRSFieldApply_sub_left (g : SmoothRiemannianMetric I M) (r a c :
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [show ((homTensorRSFieldApply (I := I) (M := M) g r a c Qa W -
-        homTensorRSFieldApply (I := I) (M := M) g r a c Qb W).toSection x) =
-      (homTensorRSFieldApply (I := I) (M := M) g r a c Qa W).toSection x -
-        (homTensorRSFieldApply (I := I) (M := M) g r a c Qb W).toSection x from by
-    rw [SmoothCcTensor.toSection_sub]; rfl]
-  rw [homTensorRSFieldApply_toSection, homTensorRSFieldApply_toSection, homTensorRSFieldApply_toSection]
-  rw [show ((Qa - Qb) x : TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) =
-      (Qa x : TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) -
-        (Qb x : TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x) from by
-    rw [ContMDiffSection.coe_sub, Pi.sub_apply]]
-  rw [sub_apply]
+  rw [SmoothCcTensor.toSection_sub]
+  rfl
 
 noncomputable def homTensorRSCovGradSec (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Q : HomTensorRSField (E := E) (M := M) r a c I) : HomTensorRSField (E := E) (M := M) r a

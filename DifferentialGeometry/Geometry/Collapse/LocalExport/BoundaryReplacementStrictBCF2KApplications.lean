@@ -60,7 +60,10 @@ theorem LocalPacketsOnB.trivialChain_err_fm_BCF2K
     rw [sub_self, abs_zero]
     exact mul_pos hc₃ (hρ x)
   · change ρ j * F.edgeB.cutoff_BAUGA j x = ρ j
-    rw [F.edgeB.cutoff_eq_one_of_le_BCF2K hΔ hj (mem_ball.mpr hx) (by linarith) (by linarith),
+    have h68 : 6 * Δ ≤ 8 * Δ :=
+      mul_le_mul_of_nonneg_right (by norm_num : (6 : ℝ) ≤ 8) hΔ.le
+    rw [F.edgeB.cutoff_eq_one_of_le_BCF2K hΔ hj (mem_ball.mpr hx)
+      (hη.le.trans h68) (ht.le.trans h68),
       mul_one]
 
 end Generic
@@ -118,12 +121,14 @@ theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_trivial_BCF2K (W : CompactCa
               |ρ j * (F.edgeB.coord_BAUGA j q * F.edgeB.cutoff_BAUGA j q)| / ρ j < 3 * Δ := by
   let _ : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro _ F i hi q hq hηq htq hq35 hZ hS
-  have hΔ : 2 ≤ Δ := bcf02_register_delta_BCF2K hβ₂ (by linarith) hΔβ
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ : 2 ≤ Δ := bcf02_register_delta_BCF2K hβ₂ (hβ2.trans (by norm_num)) hΔβ
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 2) hΔ
+  have hc₃ : (1 : ℝ) ≤ Δ / 2 :=
+    (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).2 (by simpa only [one_mul] using hΔ)
   obtain ⟨hERR, hFM⟩ := F.toLocalPacketsOnB.trivialChain_err_fm_BCF2K hΔ0
     (by norm_num : (0 : ℝ) < 1)
   exact F.bcf02_strict_replacement_of_comparison_BCF2K W g ĝ hle ρ hρ hbcp hΔ hΛ hμ hτ hlam hσc
-    hn hT hσs hσs1 hb hs hβ2 (by linarith) oM
+    hn hT hσs hσs1 hb hs hβ2 hc₃ oM
     (fun (x j : W.pieceInterior ⊤) => (ρ j * (F.edgeB.coord_BAUGA j x * F.edgeB.cutoff_BAUGA j x),
       ρ j * F.edgeB.cutoff_BAUGA j x)) id
     (fun (j : W.pieceInterior ⊤) (y : W.pieceInterior ⊤ → ℝ × ℝ) => (y j).1)

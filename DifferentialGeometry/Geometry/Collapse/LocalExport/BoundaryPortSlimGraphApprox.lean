@@ -453,7 +453,7 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord_BCG2 x w)‖ ≤
         4 * sgpBlockBound * θ * ν * sgpTagWeight_BAUGP Q Z i t := by
   classical
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
   have hri := hρ i.1
   have hB := one_le_sgpBlockBound
   have hκ : 0 ≤ 4 * sgpBlockBound * θ := by positivity
@@ -506,7 +506,7 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
       rw [hw, mul_one, mul_one]
       have hss : ρ j.1 / ρ j.1 = 1 := div_self hri.ne'
       have ha8 : |1 * (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x + 0| ≤
-          8 * (10 ^ 5 * Δ) := by rw [one_mul, add_zero]; linarith
+          8 * (10 ^ 5 * Δ) := by rw [one_mul, add_zero]; linarith only [hη]
       obtain ⟨h1, h2⟩ := sgp04_slim_tag_SGP4_BAUGP Q Z hΔ j j hxL (by rw [hss]; norm_num)
         (σ := 1) (c := 0) (θ := 0)
         (a := (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x)
@@ -543,7 +543,8 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x w)
       rw [fderiv_ownScalar_apply_SGP4] at hd
       rw [hmodel, hd]
-      exact ⟨h1.trans (by nlinarith), h2.trans (by nlinarith)⟩
+      simp only [mul_zero, zero_mul] at h1 h2
+      exact ⟨h1.trans hκ, h2.trans hκν⟩
     rw [hfull]
     by_cases hjl : j.1 ∈ sgpSlimList_BAUGP Q.slim i.1
     · have hw : sgpTagWeight_BAUGP Q Z i (.inr (.inl j)) = 1 := by
@@ -670,7 +671,7 @@ theorem sgp04_approx_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 100000
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord_BCG2 x
           w)‖ ≤
       Real.sqrt ((((sgpSlimList_BAUGP Q.slim i.1).ncard : ℝ) + 2) * (4 * sgpBlockBound * θ * ν) ^ 2) := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
   have htag := sgp04_tag_bounds_SGP4_BAUGP Q Z hΔ hΛ hLΛ i sgn c zsgn zc hsgn hzsgn hxD hxL hη hθ0 hθ1
     w hν hdη hslim hsupp hzero
   constructor
@@ -774,15 +775,15 @@ theorem sgp04_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   have hθ : 0 < θ := by rw [hθdef]; positivity
   have hθ1 : θ < 1 := by
     rw [hθdef, div_lt_one (by positivity)]
-    linarith
+    linarith only [heg1, hG]
   have hE : (0 : ℝ) < θ ^ 2 / (2 * 10 ^ 6) := by positivity
   have hEθ : θ ^ 2 / (2 * 10 ^ 6) < θ ^ 2 / 10 ^ 6 :=
     div_lt_div_of_pos_left (by positivity) (by positivity) (by norm_num)
   have hθ2 : θ ^ 2 / 10 ^ 6 < 1 / 100 := by
-    have : θ ^ 2 < 1 := by nlinarith
+    have : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
     rw [div_lt_iff₀ (by norm_num)]
-    linarith
-  have heg25 : 2 / 5 * eg < eg := by linarith
+    linarith only [this]
+  have heg25 : 2 / 5 * eg < eg := by linarith only [heg]
   obtain ⟨Lc₁, η₁, hLc₁, hη₁, hrow₁⟩ := sgp03_row_BAUGP hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
   obtain ⟨Lc₂, η₂, hLc₂, hη₂, hrow₂⟩ := sgp03_zero_row_BAUGP hΔ hβ₂ hβ₂1 hθ hθ1 hE hEθ
   refine ⟨θ, hθ, hθ1, max Lc₁ Lc₂, min η₁ η₂, lt_max_of_lt_left hLc₁, lt_min hη₁ hη₂, ?_⟩
@@ -794,7 +795,7 @@ theorem sgp04_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
   have hri := hρ i.1
   have hσ1 : σs ≤ 1 / 100 := (hσθ.trans hθ2).le
-  have hσ2 : 1 + σs ≤ 2 := by linarith
+  have hσ2 : 1 + σs ≤ 2 := by linarith only [hσ1]
   have he8 : e ≤ 1 / 8 := he.le.trans (by norm_num)
   have hT20 : 1 ≤ T / 20 := one_le_div_twenty_SGP4 hΔ hT
   have hS := hrow₁ X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -838,7 +839,7 @@ theorem sgp04_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   have h106 : (10 : ℝ) ^ 6 * Δ = 1000000 * Δ := by norm_num
   have hL0 : 0 < 1000000 * Δ := by positivity
   have hxD : x ∈ ball i.1 (95 / 100 * (1000000 * Δ) * ρ i.1) := by
-    have h := hcore x hxL (by rw [← h105]; linarith)
+    have h := hcore x hxL (by rw [← h105]; linarith only [hη])
     refine ball_subset_ball ?_ h
     rw [h106]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by norm_num) hL0.le) hri.le
@@ -856,7 +857,7 @@ theorem sgp04_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
     have hk : 0 ≤ (ρ i.1)⁻¹ * Real.sqrt (g.inner x w w) := by positivity
     calc |mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1 hi).coord_BCG2 x w|
         ≤ (1 + σs) * (ρ i.1)⁻¹ * Real.sqrt (g.inner x w w) := hb
-      _ = (1 + σs) * ((ρ i.1)⁻¹ * Real.sqrt (g.inner x w w)) := by ring
+      _ = (1 + σs) * ((ρ i.1)⁻¹ * Real.sqrt (g.inner x w w)) := mul_assoc _ _ _
       _ ≤ 2 * ((ρ i.1)⁻¹ * Real.sqrt (g.inner x w w)) := mul_le_mul_of_nonneg_right hσ2 hk
   have hsupp : ∀ j ∈ sgpSlimList_BAUGP P.slim i.1,
       slimCutoffProfile_LC87 ((sgn j * (P.slim.centre i.1 hi).coord_BCG2 x +
@@ -870,8 +871,7 @@ theorem sgp04_row_BAUGP {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
     refine ball_subset_ball ?_ h
     rw [h106]
     have h1 : 91 / 100 * (1000000 * Δ) ≤ 1000000 * Δ := by
-      have := hL0.le
-      linarith
+      linarith only [hL0.le]
     exact mul_le_mul_of_nonneg_right h1 (hρ j).le
   have hslim : ∀ w : TangentSpace 𝓘(ℝ, E3) x, ∀ j (hj : j ∈ sgpSlimList_BAUGP P.slim i.1),
       x ∈ ball j (10 ^ 6 * Δ * ρ j) →

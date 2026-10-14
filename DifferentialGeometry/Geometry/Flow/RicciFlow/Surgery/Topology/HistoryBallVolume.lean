@@ -1796,10 +1796,10 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
               (H.stageMetric (H.activeStage t) t.val)
               (riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p r) := by
   have hE := StandardCap.transitionEnd_pos
-  have hD' : StandardCap.transitionEnd < D := by linarith
+  have hD' : StandardCap.transitionEnd < D := by linarith only [hD, hE]
   let R₁ := 4 * StandardCap.transitionEnd + 4
-  have hR₁ : 0 < R₁ := by dsimp [R₁]; linarith
-  have hmargin : R₁ + 1 < D := by dsimp [R₁]; linarith
+  have hR₁ : 0 < R₁ := by dsimp [R₁]; linarith only [hE]
+  have hmargin : R₁ + 1 < D := by dsimp [R₁]; linarith only [hD]
   obtain ⟨εs, hεs, hscale⟩ := exists_cap_contact_scale_bound D hD'
   obtain ⟨κ₀, hκ₀, hstatic⟩ := StandardCap.exists_uniform_nearby_scaled_window_ball_volume_lower R₁ hR₁
   let θ := Real.exp (-9) / 100
@@ -1808,17 +1808,17 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
   have hθsmall : θ ≤ 1 / 100 := by
     have he := Real.exp_le_one_iff.mpr (by norm_num : (-9 : ℝ) ≤ 0)
     dsimp only [θ]
-    linarith
+    linarith only [he]
   have hα : 0 < α := by dsimp [α]; positivity
   have hαsmall : α ≤ 1 / 800 := by
     have he := mul_le_mul_of_nonneg_right
       (Real.exp_le_one_iff.mpr (by norm_num : (-9 : ℝ) ≤ 0)) hθ.le
     dsimp only [α]
-    linarith
+    linarith only [he, hθsmall]
   have hsqrt18 : Real.sqrt 18 ≤ 5 := (Real.sqrt_le_iff.mpr ⟨by norm_num, by norm_num⟩)
   have hαfit : α * Real.sqrt 18 ≤ 1 := by
     have he := mul_le_mul_of_nonneg_left hsqrt18 hα.le
-    linarith
+    linarith only [he, hαsmall]
   let κ := Real.exp (-27) * κ₀ * α ^ 3
   refine ⟨min εs (1 / 2), κ / (8 * Real.exp 6), lt_min hεs (by norm_num), min_le_right _ _, ?_, ?_⟩
   · dsimp [κ]
@@ -1830,7 +1830,7 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
   let r := θ * σ
   have hr : 0 < r := mul_pos hθ hσ
   have hrσ : r ≤ σ := by
-    have hh := mul_le_mul_of_nonneg_right (show θ ≤ 1 by linarith) hσ.le
+    have hh := mul_le_mul_of_nonneg_right (show θ ≤ 1 by linarith only [hθsmall]) hσ.le
     simpa only [one_mul] using hh
   let gT := H.stageMetric (H.activeStage t) t.val
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -1838,7 +1838,7 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
   have hcompact : IsCompact (riemannianClosedBallOf gT p (σ + 1)) :=
     (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gT p) continuous_const).isCompact
   obtain ⟨γ, d, hzero, hend, hsmooth, hparam, hd, hdσ, hdr, _, hprotect⟩ :=
-    Geometry.Riemannian.exists_inward_point_and_minimizer_of_isCompact_closedBall gT p x hr hrσ hx (by linarith) hcompact
+    Geometry.Riemannian.exists_inward_point_and_minimizer_of_isCompact_closedBall gT p x hr hrσ hx (by linarith only) hcompact
   let tb := H.stageTime i.succ
   have hstage : H.activeStage tb = i.succ := H.activeStage_stageTime i.succ
   have hsegment (j : Fin (H.eventCount + 1)) (hj : j = H.activeStage tb)
@@ -1877,11 +1877,11 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
       dsimp [r, θ]
       have hh : Real.exp 9 * Real.exp (-9) = 1 := by rw [← Real.exp_add]; norm_num
       field_simp
-      nlinarith [hh]
+      nlinarith only [hh]
     simpa only [he] using hnear
   have hreserve : 2 * ‖u.val‖ + (1 / 100 : ℝ) * Real.sqrt 18 < R₁ / 2 := by
     dsimp only [R₁]
-    nlinarith
+    nlinarith only [hu, hsqrt18]
   have hmetricBounds (v : standardCapWindow D) (hv : ‖v.val‖ < D)
       (X : TangentSpace ThreeModel v) :
       (1 / 4 : ℝ) * StandardCap.metric.inner v.val X X ≤
@@ -1895,7 +1895,7 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
     rw [hmetric v X X, H.event_output i] at hb
     rw [scaleMetric_inner]
     have hn := metric_inner_self_nonneg StandardCap.metric v.val X
-    constructor <;> nlinarith [hb.1, hb.2]
+    constructor <;> nlinarith only [hb.1, hb.2, hn]
   have hstaticVol := hstatic (H.initialMetric i.succ) S.window S.window_smooth
     S.neck.scale Q 18 S.neck.scale_pos hQ (by norm_num) hscaleQ hmetricBounds hmargin
     u y (1 / 100) (by norm_num) hdistance hreserve α hα hαfit
@@ -1958,7 +1958,7 @@ private theorem terminal_ball_volume_lower_of_initial_time_contact
       riemannianClosedBallOf (H.stageMetric (H.activeStage t) t.val) p (σ / 2) ⊆
         riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ := by
     intro x hx
-    exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hσ).mpr (by linarith))
+    exact hx.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hσ).mpr (by linarith only [hσ]))
   let tb := H.stageTime 0
   have hstage : H.activeStage tb = 0 := H.activeStage_stageTime 0
   have htransport (j : Fin (H.eventCount + 1)) (hj : j = H.activeStage tb)
@@ -1983,13 +1983,13 @@ private theorem terminal_ball_volume_lower_of_initial_time_contact
   have hrρ : Real.exp (-9) * σ / 8 ≤ ρ := by
     have he : Real.exp (-9) ≤ 1 := Real.exp_le_one_iff.mpr (by norm_num)
     have heσ := mul_le_mul_of_nonneg_right he hσ.le
-    linarith
+    linarith only [heσ, hσ, hσρ]
   have hinit := hvolume
     (H.backwardSurvivorMap 0 (H.activeStage t) (Fin.zero_le _) 0 le_rfl (Fin.zero_le _) ⟨p, hz⟩)
     _ hr hrρ
   have hsub : riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p (σ / 2) ⊆
       riemannianBallOf (H.stageMetric (H.activeStage t) t.val) p σ :=
-    riemannianBallOf_mono _ _ (by linarith)
+    riemannianBallOf_mono _ _ (by linarith only [hσ])
   have hbound := (mul_le_mul_right hinit (ENNReal.ofReal (Real.exp (-27)))).trans
     (hv.trans (MeasureTheory.measure_mono hsub))
   have he :

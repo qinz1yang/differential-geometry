@@ -230,17 +230,17 @@ theorem planarFunction_three_neg_iff (u : ℂ) : planarFunction 3 u < 0 ↔
     have h3 : (u + 3 / 2) - (u - 3 / 2) = 3 := by ring
     rw [h3] at this
     have h4 : ‖(3 : ℂ)‖ = 3 := by norm_num
-    linarith
+    linarith only [this, h4]
   have t1 : ‖u‖ ≤ ‖u - 3 / 2‖ + 3 / 2 := by
     have := norm_add_le (u - 3 / 2) (3 / 2 : ℂ)
     have h4 : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by norm_num
     simp only [sub_add_cancel] at this
-    linarith
+    linarith only [this, h4]
   have t2 : ‖u‖ ≤ ‖u + 3 / 2‖ + 3 / 2 := by
     have := norm_sub_le (u + 3 / 2) (3 / 2 : ℂ)
     have h4 : ‖(3 / 2 : ℂ)‖ = 3 / 2 := by norm_num
     simp only [add_sub_cancel_right] at this
-    linarith
+    linarith only [this, h4]
   have hn := norm_nonneg u
   have ha := norm_nonneg (u - 3 / 2)
   have hb := norm_nonneg (u + 3 / 2)
@@ -249,31 +249,31 @@ theorem planarFunction_three_neg_iff (u : ℂ) : planarFunction 3 u < 0 ↔
     by_contra hc
     simp only [not_and_or, not_lt] at hc
     rcases hc with hc | hc | hc
-    · have h1 : 0 ≤ ‖u‖ ^ 2 - 3 ^ 2 := by nlinarith
-      have h2' : 3 / 2 ≤ ‖u - 3 / 2‖ := by linarith
-      have h3' : 3 / 2 ≤ ‖u + 3 / 2‖ := by linarith
-      have h2 : 0 < ‖u - 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith
-      have h3 : 0 < ‖u + 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith
+    · have h1 : 0 ≤ ‖u‖ ^ 2 - 3 ^ 2 := by nlinarith only [hc, hn]
+      have h2' : 3 / 2 ≤ ‖u - 3 / 2‖ := by linarith only [hc, t1]
+      have h3' : 3 / 2 ≤ ‖u + 3 / 2‖ := by linarith only [hc, t2]
+      have h2 : 0 < ‖u - 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith only [h2', ha]
+      have h3 : 0 < ‖u + 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith only [h3', hb]
       have := mul_nonneg h1 (mul_pos h2 h3).le
-      linarith
-    · have h3' : 5 / 2 ≤ ‖u + 3 / 2‖ := by linarith
-      have h1' : ‖u‖ ≤ 2 := by linarith
-      have h2 : ‖u - 3 / 2‖ ^ 2 - (1 / 2) ^ 2 ≤ 0 := by nlinarith
-      have h3 : 0 < ‖u + 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith
-      have h1 : ‖u‖ ^ 2 - 3 ^ 2 < 0 := by nlinarith
+      exact (not_lt_of_ge this) h
+    · have h3' : 5 / 2 ≤ ‖u + 3 / 2‖ := by linarith only [hc, hsep]
+      have h1' : ‖u‖ ≤ 2 := by linarith only [hc, t1]
+      have h2 : ‖u - 3 / 2‖ ^ 2 - (1 / 2) ^ 2 ≤ 0 := by nlinarith only [hc, ha]
+      have h3 : 0 < ‖u + 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith only [h3', hb]
+      have h1 : ‖u‖ ^ 2 - 3 ^ 2 < 0 := by nlinarith only [h1', hn]
       have := mul_nonneg_of_nonpos_of_nonpos h1.le (mul_nonpos_of_nonpos_of_nonneg h2 h3.le)
-      linarith
-    · have h2' : 5 / 2 ≤ ‖u - 3 / 2‖ := by linarith
-      have h1' : ‖u‖ ≤ 2 := by linarith
-      have h3 : ‖u + 3 / 2‖ ^ 2 - (1 / 2) ^ 2 ≤ 0 := by nlinarith
-      have h2 : 0 < ‖u - 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith
-      have h1 : ‖u‖ ^ 2 - 3 ^ 2 < 0 := by nlinarith
+      exact (not_lt_of_ge this) h
+    · have h2' : 5 / 2 ≤ ‖u - 3 / 2‖ := by linarith only [hc, hsep]
+      have h1' : ‖u‖ ≤ 2 := by linarith only [hc, t2]
+      have h3 : ‖u + 3 / 2‖ ^ 2 - (1 / 2) ^ 2 ≤ 0 := by nlinarith only [hc, hb]
+      have h2 : 0 < ‖u - 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith only [h2', ha]
+      have h1 : ‖u‖ ^ 2 - 3 ^ 2 < 0 := by nlinarith only [h1', hn]
       have := mul_nonneg_of_nonpos_of_nonpos h1.le (mul_nonpos_of_nonneg_of_nonpos h2.le h3)
-      linarith
+      exact (not_lt_of_ge this) h
   · rintro ⟨h1, h2, h3⟩
-    have a1 : ‖u‖ ^ 2 - 3 ^ 2 < 0 := by nlinarith
-    have a2 : 0 < ‖u - 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith
-    have a3 : 0 < ‖u + 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith
+    have a1 : ‖u‖ ^ 2 - 3 ^ 2 < 0 := by nlinarith only [h1, hn]
+    have a2 : 0 < ‖u - 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith only [h2, ha]
+    have a3 : 0 < ‖u + 3 / 2‖ ^ 2 - (1 / 2) ^ 2 := by nlinarith only [h3, hb]
     exact mul_neg_of_neg_of_pos a1 (mul_pos a2 a3)
 
 private def arcSet : Set ℂ :=

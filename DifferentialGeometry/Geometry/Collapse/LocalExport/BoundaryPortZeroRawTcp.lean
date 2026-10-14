@@ -116,11 +116,12 @@ theorem tcp02_zero_supplier_ZERO_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 
     hΛ hΔ hLΛ he hT hν3 hβ3 hβ2σ hβ1 hσL i hi k hk hmeet
   have hri := hρ i
   let P' := P.toLocalPacketsOnB
-  have hsec := tcp02_sectional_KA3_BAUGP P' hσ (by linarith) hσL i (P'.circle.centres_subset hi).1
+  have hsec := tcp02_sectional_KA3_BAUGP P' hσ (by linarith only [hσ1]) hσL i
+    (P'.circle.centres_subset hi).1
   have hno := circle_no_three_KA3_BAUGP P.circle hi hν3 hβ3
-  have hii : i ∈ ball i (10 * ρ i) := mem_ball_self (by positivity)
+  have hii : i ∈ ball i (10 * ρ i) := mem_ball_self (mul_pos (by norm_num) hri)
   obtain ⟨h1, h2, -⟩ := tcp01_zero_lc73_inputs_ZERO_BAUGP P hΛ hΔ hLΛ he hT
-    (Λz' := 0) (by linarith) i hk hmeet i hii
+    (Λz' := 0) (by linarith only [hΔ, hT]) i hk hmeet i hii
   obtain ⟨Zf, mZ, z, F, hF⟩ := P.zero_shell_split k hk i h1 h2
   let Ai := P'.circleAdapted i hi
   have hc12 : (1 / 2 : ℝ) ≤ ρ i / ρ i := by rw [div_self hri.ne']; norm_num

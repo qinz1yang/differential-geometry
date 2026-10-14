@@ -743,35 +743,37 @@ theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_canonica
       (stepParameters.withNeckRadius ρ hρ) hinit hderiv hfinal P le_rfl le_rfl hfloor
   obtain ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows⟩ := hrecord
   have htopE : ∀ x t, t ∈ Ioo D.startTime D.endTime → qcan < E.incoming.flow.scalar t x →
-      ∃ W : CanonicalWitness E.incoming.flow epsTop C1 C2 x t, W.capTubeHasNeckChart epsTop := by
-    rw [hG]
-    exact htop
+      ∃ W : CanonicalWitness E.incoming.flow epsTop C1 C2 x t, W.capTubeHasNeckChart epsTop :=
+    canonical_neighborhoods_of_incoming_heq rfl rfl rfl (heq_of_eq hG) htop
   have hderivE : ∀ x, ∀ t ∈ Ioo D.startTime D.endTime, qcan < E.incoming.flow.scalar t x →
       |derivWithin (fun v => E.incoming.flow.scalar v x) (Iic t) t| ≤
-        Ctime * E.incoming.flow.scalar t x ^ 2 := by
-    rw [hG]
-    exact hderivCan
+        Ctime * E.incoming.flow.scalar t x ^ 2 :=
+    derivative_bound_of_incoming_heq rfl rfl rfl (heq_of_eq hG) hderivCan
   obtain ⟨hstdE, hstdK⟩ := htopology epsTop (min_le_left _ _) E
     hsrc hout hsrcTime houtTime hOld hEvent hBoundary parameters Record C1 C2 qcan
     (P.coreRadius ^ 2)⁻¹ Q hC2 hqcan hqcore hQtop
     (by rw [hpR]) (by intro j; rw [hRecordDelta]; exact hδTop) hRecordScale htopE Ctime hderivE
-  refine ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
+  have hcarry : p₀.fixed = fixed → p₀.recenterConstant = c →
+      p₀.modelOrder = m → p₀.modelAccuracy = accuracy → ηrecord ≤ δold →
+      D.parameters.neckRadius D.endTime ≤ ρold →
+      K.hasCanonicalCutoffRecords p₀ δold ρold := by
+    intro hfixed hrecenter hmodelOrder hmodelAccuracy hηold hρold
+    obtain ⟨Eappend, hOldAppend, hInitial, _, hK⟩ := happend
+    apply H.hasCanonicalCutoffRecords_of_appendEvent_eq K Eappend hOldAppend hInitial hK i hi
+      hInv Record (hpFixed.trans hfixed.symm) (hpDnew.trans hpD.symm)
+      (hpM.trans hmodelOrder.symm) (hpAcc.trans hmodelAccuracy.symm)
+      (hpC.trans hrecenter.symm) hRecordWindows
+    · rw [hpδ]
+      exact hδrecord.trans hηold
+    · rw [hpρ]
+      exact (hρle D.endTime (D.startTime_nonneg.trans D.startTime_lt_endTime.le)).trans hρold
+  exact ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
     hδOriginal, rotation, hmark, side, horder, hδ1', Nrecord, eOriginal,
     hQpos, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
     hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC,
     hpM, hpDnew, hpAcc, hprotectedNew, hretained, hNscale, hsource, hNrecord, hTube,
     ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows,
-      hstdE, hstdK, ?_⟩, hvol, hcap⟩
-  intro hfixed hrecenter hmodelOrder hmodelAccuracy hηold hρold
-  obtain ⟨Eappend, hOldAppend, hInitial, _, hK⟩ := happend
-  apply H.hasCanonicalCutoffRecords_of_appendEvent_eq K Eappend hOldAppend hInitial hK i hi
-    hInv Record (hpFixed.trans hfixed.symm) (hpDnew.trans hpD.symm)
-    (hpM.trans hmodelOrder.symm) (hpAcc.trans hmodelAccuracy.symm)
-    (hpC.trans hrecenter.symm) hRecordWindows
-  · rw [hpδ]
-    exact hδrecord.trans hηold
-  · rw [hpρ]
-    exact (hρle D.endTime (D.startTime_nonneg.trans D.startTime_lt_endTime.le)).trans hρold
+      hstdE, hstdK, hcarry⟩, hvol, hcap⟩
 
 
 theorem exists_horn_cutoff_with_volume_decrease_and_standard_discard_of_spatial_neighborhoods

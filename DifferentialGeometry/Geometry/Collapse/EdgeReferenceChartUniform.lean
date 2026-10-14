@@ -124,7 +124,7 @@ theorem exists_coarse_edge_reference_parameters_uniform {β ε R : ℝ}
     dsimp [ν]
     rw [div_lt_iff₀ hΔpos]
     have hh := (div_lt_iff₀ hν₀).mp hνΔ
-    nlinarith
+    nlinarith only [hh]
   have hν1 : ν < 1 := by dsimp [ν]; rw [div_lt_iff₀ hΔpos]; linarith
   let τ₀ := min (1 / 100000 : ℝ) (min (ν / (8 * Δ)) (β / (8 * Δ)))
   have hτ₀ : 0 < τ₀ := by dsimp [τ₀]; positivity
@@ -138,27 +138,29 @@ theorem exists_coarse_edge_reference_parameters_uniform {β ε R : ℝ}
     have hh : τ ≤ ν / (8 * Δ) :=
       hττ₀.trans ((min_le_right _ _).trans (min_le_left _ _))
     rw [le_div_iff₀ (by positivity)] at hh
-    nlinarith
+    nlinarith only [hh, hν]
   have hτβ : 4 * (τ * Δ) < β := by
     have hh : τ ≤ β / (8 * Δ) :=
       hττ₀.trans ((min_le_right _ _).trans (min_le_right _ _))
     rw [le_div_iff₀ (by positivity)] at hh
-    nlinarith
+    nlinarith only [hh, hβ]
   have hinv : ν⁻¹ = Δ / 30 := by dsimp [ν]; field_simp
   have hradius : ν⁻¹ ≤ Δ / 20 := by rw [hinv]; linarith
   have hanchors : Δ / 40 + 2 * (τ * Δ) < ν⁻¹ := by
     rw [hinv]
     have hh : τ ≤ (1 / 100000 : ℝ) := hττ₀.trans (min_le_left _ _)
-    nlinarith
+    nlinarith only [mul_le_mul_of_nonneg_right hh hΔpos.le, hΔpos]
   intro E hnorm hspace hfinite hne H htop I hboundary M mM hcharts hmanifold hsigma
     hcomplete hRB hRiem hcontinuous g hEnorm Q p A hsec hQp hdist hheight hcover hpA
     hborder hbordercover x hx hxA hxA'
   have hb := coarseBorder_abs_infDist_sub_height_le hΔpos
     (hτbound.trans (by norm_num)) hQp hdist hheight hpA hborder hbordercover
     (ball_subset_ball (by linarith) hx)
-  have hτΔ : τ * Δ ≤ Δ / 10000 := by nlinarith
-  have hlow : 8 / 100 * Δ ≤ (Q x).snd := by linarith [(abs_le.mp hb).2]
-  have hhigh : (Q x).snd ≤ 102 / 10 * Δ := by linarith [(abs_le.mp hb).1]
+  have hτΔ : τ * Δ ≤ Δ / 10000 := by
+    have hh := mul_le_mul_of_nonneg_right hτbound hΔpos.le
+    linarith only [hh]
+  have hlow : 8 / 100 * Δ ≤ (Q x).snd := by linarith only [hxA, (abs_le.mp hb).2, hτΔ, hΔpos]
+  have hhigh : (Q x).snd ≤ 102 / 10 * Δ := by linarith only [hxA', (abs_le.mp hb).1, hτΔ, hΔpos]
   obtain ⟨F, hF, anchors, negatives, ha, hb'⟩ := exists_planeReference_rankTwo_source
     hΔpos hν hν1 hτbound hradius hanchors hτν hQp hdist hcover hx hlow hhigh
   have hcurv : ∀ y ∈ ball x (8 * (Δ / 40 + R + 4)),
@@ -169,7 +171,7 @@ theorem exists_coarse_edge_reference_parameters_uniform {β ε R : ℝ}
     have hx' := Metric.mem_ball.mp hx
     have hy' := Metric.mem_ball.mp hy
     change dist y p < 10000 * Δ
-    linarith
+    linarith only [hh, hx', hy', hRΔ, hΔpos]
   obtain ⟨f, hf, hf0, hg, hv, ht, hGram⟩ := hproduce ν κ hν hνsmall hκ le_rfl
     E H I M g hEnorm PUnit.{1} x (PUnit.unit : PUnit.{1}) F anchors negatives hcurv
     (fun j => (ha j).2.1) (fun j => (hb' j).2.1)
@@ -280,11 +282,11 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
   let ε := min (γ / 100000000 : ℝ) (ι / 2)
   have hε : 0 < ε := by dsimp [ε]; positivity
   have hεγ : ε ≤ γ / 100000000 := min_le_left _ _
-  have hει : ε < ι := (min_le_right _ _).trans_lt (by linarith)
-  have hε1 : ε < 1 := by linarith
+  have hει : ε < ι := (min_le_right _ _).trans_lt (by linarith only [hι])
+  have hε1 : ε < 1 := by linarith only [hεγ, hγ1]
   let R := 500 / γ
-  have hR : 400 < R := by dsimp [R]; rw [lt_div_iff₀ hγ]; nlinarith
-  have hβsmall : β < 1 / 100 := by linarith
+  have hR : 400 < R := by dsimp [R]; rw [lt_div_iff₀ hγ]; linarith only [hγ1]
+  have hβsmall : β < 1 / 100 := by linarith only [hβγ, hγ1]
   obtain ⟨Δ₀, hΔ₀, hparameters⟩ :=
     exists_coarse_edge_reference_parameters_uniform.{uE, uH, uM} hβ hβsmall hε hε1 hR
   refine ⟨Δ₀, hΔ₀, ?_⟩
@@ -294,7 +296,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
   intro τ hττ₀ E hnorm hspace hfinite hne H htop I hboundary M mM hcharts hmanifold hsigma
     hcomplete hRB hRiem hcontinuous g hEnorm Q p A hsec hQp hdist hheight hcover hpA
     hborder hbordercover x hx hxA hxA' q hq hq'
-  have hqpos : 0 < q := by linarith
+  have hqpos : 0 < q := by linarith only [hq]
   obtain ⟨anchors, f, hanchors, hf, hf0, hgrad, hvalue, htest, hgram, hPhi⟩ :=
     hparametersτ τ hττ₀ E H I M g hEnorm Q p A hsec hQp hdist hheight hcover hpA hborder hbordercover
       x hx hxA hxA'
@@ -302,13 +304,13 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
   let χ : M → EuclideanSpace ℝ (Fin 2) := q⁻¹ • F
   let c := ε ^ 2 / 40 + 2 * ε + ε ^ 2
   have hc : 0 ≤ c := by dsimp [c]; positivity
-  have hcε : c < 4 * ε := by dsimp [c]; nlinarith
-  have hcγ : 4 * c < γ / 4 := by nlinarith
+  have hcε : c < 4 * ε := by dsimp [c]; nlinarith only [hε, hε1]
+  have hcγ : 4 * c < γ / 4 := by linarith only [hcε, hεγ, hγ]
   have hsqrt : Real.sqrt (1 + 4 * c) ≤ 1 + γ / 4 := by
     have hh := Real.sq_sqrt (by positivity : 0 ≤ 1 + 4 * c)
-    nlinarith [Real.sqrt_nonneg (1 + 4 * c)]
-  have h300 : 300 * q < 305 := by linarith
-  have h100 : 100 * q < 305 := by linarith
+    nlinarith only [hh, Real.sqrt_nonneg (1 + 4 * c), hcγ, hγ]
+  have h300 : 300 * q < 305 := by linarith only [hq']
+  have h100 : 100 * q < 305 := by linarith only [hq']
   have hF : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ F (ball x 305) :=
     edgeReferenceCoordinates_smooth hf
   have hFAt (y : M) (hy : y ∈ ball x 305) :=
@@ -350,7 +352,8 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
   have hclose : ∀ y ∈ ball x (100 * q),
       ‖χ y - planeReferenceIsometry (planeComparisonMap Q p x Δ q y)‖ < γ := by
     intro y hy
-    have hRy : y ∈ ball x (R + 3) := ball_subset_ball (by linarith) hy
+    have hRy : y ∈ ball x (R + 3) :=
+      ball_subset_ball (by linarith only [hR, hq']) hy
     have he : ‖F y - planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y)‖ ≤
         2 * (ε * dist y x + ε ^ 2 / 40) := by
       apply uniformReference_pair_norm (by positivity)
@@ -362,8 +365,11 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
     rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hqpos)]
     rw [← div_eq_inv_mul, div_lt_iff₀ hqpos]
     have hdisty : dist y x < 100 * q := Metric.mem_ball.mp hy
-    have hsmall : ε ^ 2 < ε := by nlinarith
-    nlinarith [mul_lt_mul_of_pos_left hdisty hε]
+    have hsmall : ε ^ 2 < ε := by nlinarith only [hε, hε1]
+    have hεγq := mul_le_mul_of_nonneg_right hεγ hqpos.le
+    have hγq := mul_le_mul_of_nonneg_left hq hγ.le
+    nlinarith only [he, hsmall, hεγ, hεγq, hγq, hγ,
+      mul_lt_mul_of_pos_left hdisty hε]
   have hImages :
       (∀ y ∈ ball x (100 * q),
         infDist (χ y) (ball (0 : EuclideanSpace ℝ (Fin 2)) 100) < 25 * γ) ∧
@@ -441,8 +447,8 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
       apply ball_subset_ball _ hz
       dsimp [R]
       have hh : 400 * q / γ ≤ 500 / γ :=
-        div_le_div_of_nonneg_right (by nlinarith) hγ.le
-      linarith
+        div_le_div_of_nonneg_right (by linarith only [hq']) hγ.le
+      linarith only [hh]
     have hder : q • mvfderiv (I := I) χ y W = mvfderiv (I := I) F y W := by
       rw [← smul_apply, hD y hy305]
     have htarget : (dist y z / q)⁻¹ •
@@ -457,9 +463,9 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
       field_simp
     rw [hder, htarget]
     apply lt_of_le_of_lt
-      (uniformReference_pair_norm (a := ε + ε ^ 2 / 40) (by positivity) ?_) (by nlinarith)
+      (uniformReference_pair_norm (a := ε + ε ^ 2 / 40) (by positivity) ?_) (by nlinarith only [hε, hε1, hεγ, hγ])
     intro j
-    have ht := htest j y hy305 z hzR (by linarith : 1 / 2 < dist y z) W hW hWz
+    have ht := htest j y hy305 z hzR (by linarith only [hyz, hq] : 1 / 2 < dist y z) W hW hWz
     change |mvfderiv (I := I) (edgeReferenceCoordinates f) y W j -
       (dist y z)⁻¹ * (planeReferenceIsometry (planeComparisonMap Q p x Δ 1 z) j -
         planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y) j)| ≤ _

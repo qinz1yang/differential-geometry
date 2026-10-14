@@ -135,11 +135,14 @@ theorem gafStage_hnear_GAF4
         blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a)
           ((gafStageQ P.toLocalChartFamily P.zero st).starProjection (pn z)) = 0 := by
   classical
-  have hΔ0 : 0 < Δ := by linarith
-  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+  have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := calc
+    Λ * (1000000 * Δ) = 1000000 * Δ * Λ := mul_comm _ _
+    _ ≤ 1 / 100000 := hLΛ.le
+    _ ≤ 1 / 4 := by norm_num
   have hSS := gafCloud_subset_enlarged P.toLocalChartFamily P.zero hΔ0.le st
   have hmcb := gafCloud_mcb_GAF2 P.toLocalChartFamily P.zero hΔ hΛ hsmall st sel hsel hsg.le
-    (by positivity) hmo
+    (mul_nonneg (by norm_num) (inv_nonneg.mpr hΞ.le)) hmo
   refine stage_small_marker_near_block_GAF4
     (fun a => blockMarkerCLM (cgpMarkerTag P.toLocalChartFamily P.zero a))
     (fun a => ρ (cgpMarkerCentre P.toLocalChartFamily a)) (fun a => hρ _) ρ hρ

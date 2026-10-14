@@ -117,18 +117,19 @@ theorem hceil_of_firstExit_extendAt_sepT_HSX {eps C1' C2' : ℝ} {Ctime' : ℝ�
     hL.eventually_gt_atTop (2 * (D + 8 * T / c)),
     hL.eventually_ge_atTop (4 * (localPropagationRadius C2' / Real.sqrt (2 * Qb))),
     hL.eventually_ge_atTop (T + 1),
-    hsepT T hT (2 * Qb) (by linarith)] with n hεn hwn hRn hL1 hL2 hL3 hsc
+    hsepT T hT (2 * Qb) (by linarith only [hQ1])] with n hεn hwn hRn hL1 hL2 hL3 hsc
   intro hball uu huu x hx w huw hwσ B v hwv hvσ
   have huw' : (uu : ℝ) ≤ w := huw
   have hTw : (σ n : ℝ) - T / R n ≤ w := huu ▸ huw'
   obtain ⟨ℓ, K, hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hmarg⟩ :=
-    hnum (R := R n) (L := L n) (D := D) (T := T) hRn (by linarith) (by linarith)
-  have haS : (aSeed n : ℝ) ≤ w := by linarith
-  have hTL : T ≤ L n ^ 2 := by nlinarith [sq_nonneg (L n - 1)]
+    hnum (R := R n) (L := L n) (D := D) (T := T) hRn
+      (by linarith only [hL1]) (by linarith only [hL2])
+  have haS : (aSeed n : ℝ) ≤ w := hwn.trans hTw
+  have hTL : T ≤ L n ^ 2 := by nlinarith only [hL3, hT, sq_nonneg (L n - 1)]
   have haL : (σ n : ℝ) - L n ^ 2 / R n ≤ w := by
     have h := (div_le_div_iff_of_pos_right (hR n)).2 hTL
-    linarith
-  have hdepth : (σ n : ℝ) - w ≤ T / R n := by linarith
+    linarith only [h, hTw]
+  have hdepth : (σ n : ℝ) - w ≤ T / R n := by linarith only [hTw]
   have hRa' : 1 ≤ R n * w := (hRa n).trans (mul_le_mul_of_nonneg_left haS (hR n).le)
   exact hCX hC2 (H n) (hend n) (G n) (hGi n) (hat n) (hts n) (haT n) (hsmall n) (hclock n)
     (seedTrace n) (ha₀ n) (hpin n) (hsT n) (has n) (y n) (L n) (hR n) (hgood n) hQb hstep haS hwσ
@@ -370,43 +371,45 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
   have hC0 : (0 : ℝ) ≤ Ctime' := Ctime'.coe_nonneg
   have hm1 : (1 : ℝ) ≤ max Cg 1 := le_max_right _ _
   set Ce : ℝ := (Ctime' : ℝ) * max Cg 1 with hCedef
-  have hCe0 : 0 ≤ Ce := mul_nonneg hC0 (by linarith)
+  have hCe0 : 0 ≤ Ce := mul_nonneg hC0 ((zero_le_one).trans hm1)
   set Tg : ℝ := Tstar + 1 / (32 * (Ce + 1) * (M + 1)) with hTg
   set Δ : ℝ := 1 / (8 * (Ce + 1) * (M + 1)) with hΔ
   have hΔ0 : 0 < Δ := by positivity
   set T' : ℝ := max (Tstar - Δ / 2) (Tstar / 2) with hT'
   have hT'0 : 0 < T' := lt_max_of_lt_right (half_pos hT)
-  have hT'lt : T' < Tstar := max_lt (by linarith) (by linarith)
+  have hT'lt : T' < Tstar :=
+    max_lt (by linarith only [hΔ0]) (by linarith only [hT])
   have hTgΔ : Tg = Tstar + Δ / 4 := by
     rw [hTg, hΔ]
     field_simp
     ring
   have hgap : Tg - T' ≤ 3 * Δ / 4 := by
     have := le_max_left (Tstar - Δ / 2) (Tstar / 2)
-    linarith
+    linarith only [this, hTgΔ]
   have hgap0 : 0 ≤ Tg - T' := by
     have : T' < Tstar := hT'lt
-    linarith
+    linarith only [this, hTgΔ, hΔ0]
   have hTg0 : 0 < Tg := by positivity
   set Qa : ℝ := max (max M Cg) 1 with hQadef
   have hQa1 : 1 ≤ Qa := le_max_right _ _
   have hQaCe : (Ctime' : ℝ) * Qa ≤ (Ce + 1) * (M + 1) := by
     have h1 : Qa ≤ max Cg 1 * (M + 1) := by
-      refine max_le (max_le ?_ ?_) ?_ <;> nlinarith [le_max_left Cg 1]
+      refine max_le (max_le ?_ ?_) ?_ <;>
+        nlinarith only [hm1, hM, le_max_left Cg 1]
     have h2 : (Ctime' : ℝ) * Qa ≤ Ce * (M + 1) := by
       rw [hCedef, mul_assoc]
       exact mul_le_mul_of_nonneg_left h1 hC0
-    nlinarith
+    nlinarith only [h2, hM, hCe0]
   have hstep : 2 * (Ctime' : ℝ) * Qa * (Tg - T') ≤ 1 := by
     have hpos : 0 < (Ce + 1) * (M + 1) := by positivity
     have e1 : 2 * (Ctime' : ℝ) * Qa * (Tg - T') ≤ 2 * ((Ce + 1) * (M + 1)) * (3 * Δ / 4) := by
       have := mul_le_mul hQaCe hgap hgap0 hpos.le
-      nlinarith
+      nlinarith only [this]
     have e2 : 2 * ((Ce + 1) * (M + 1)) * (3 * Δ / 4) = 3 / 16 := by
       rw [hΔ]
       field_simp
       ring
-    linarith
+    linarith only [e1, e2]
   obtain ⟨K₁, hK₁, hev1⟩ := hext T' hT'0 hT'lt A hA
   have hev2 := hanc T' hT'0 hT'lt A hA
   set Qb : ℝ := max Qa (9 * K₁) with hQbdef
@@ -414,7 +417,7 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
   have hQb1 : 1 ≤ Qb := hQa1.trans hQaQb
   have hK₁9 : 9 * K₁ ≤ 2 * Qb := by
     have := le_max_right Qa (9 * K₁)
-    linarith
+    linarith only [this, hQb1]
   have hCgQb : max Cg 1 ≤ Qb :=
     (max_le ((le_max_right _ _).trans (le_max_left _ _)) (le_max_right _ _)).trans hQaQb
   obtain ⟨K₀, hK₀, hev3⟩ := RetainedCoreHistory.crossingTracedHI_noJ10_P6JC hphi recordsF hHI
@@ -441,7 +444,8 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
     filter_upwards [hacc0, hwin Tg hTg0, hRlim.eventually_ge_atTop 1,
       hL.eventually_gt_atTop (2 * (A + 8 * Tg / c)),
       hL.eventually_ge_atTop (4 * (localPropagationRadius C2' / Real.sqrt (2 * Qb))),
-      hL.eventually_ge_atTop (Tg + 1), hsepT Tg hTg0 (2 * Qb) (by linarith),
+      hL.eventually_ge_atTop (Tg + 1),
+      hsepT Tg hTg0 (2 * Qb) (by linarith only [hQb1]),
       hRt.eventually_gt_atTop Tg] with n h1 h2 h3 h4 h5 h6 h7 h8
     exact ⟨⟨h1, h2⟩, ⟨h3, h4⟩, ⟨h5, h6⟩, h7, h8⟩
   refine ⟨K₀, hK₀, ?_⟩
@@ -454,7 +458,7 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
   have hR' : 0 < Rn := by linarith only [hRn1]
   have hut0 : 0 ≤ t n - Tg / Rn := by
     rw [sub_nonneg, div_le_iff₀ hR']
-    linarith
+    linarith only [hRtn]
   let uu : Icc (0 : ℝ) KH.toHistory.horizon :=
     ⟨t n - Tg / Rn, hut0, show t n - Tg / Rn ≤ t n from sub_le_self _ (div_pos hTg0 hR').le⟩
   refine h3 (ys n) (hys n) uu rfl ?_

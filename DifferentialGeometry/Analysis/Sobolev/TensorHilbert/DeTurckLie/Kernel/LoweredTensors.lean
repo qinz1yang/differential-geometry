@@ -75,12 +75,6 @@ lemma interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (s :
         (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x vv D) w =
       Tensor0SSpace.toModel D
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x vv) w) := by
-  have h1 : Tensor0SSpace.toModel
-      (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x vv D) =
-      Tensor0SBundle.modelInteriorProduct (𝕜 := ℝ) (E := E) s
-        (tangentSpaceModelContinuousLinearEquiv (I := I) x vv)
-        (Tensor0SSpace.toModel D) := rfl
-  rw [h1]
   rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -113,9 +107,7 @@ lemma cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative (x : M) (
     (a b : TangentSpace I x) :
     cotangentToDual (I := I) (x := x) om (a - b) =
       cotangentToDual (I := I) (x := x) om a - cotangentToDual (I := I) (x := x) om b := by
-  simp only [show ∀ v : TangentSpace I x, cotangentToDual (I := I) (x := x) om v =
-      cotangentToDualLinear (I := I) (x := x) om v from fun v => rfl]
-  exact map_sub _ a b
+  exact map_sub (cotangentToDualLinear (I := I) (x := x) om) a b
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -123,9 +115,7 @@ lemma cotangentToDual_map_add_deTurckLieConnectionDifferenceDerivative (x : M) (
     (a b : TangentSpace I x) :
     cotangentToDual (I := I) (x := x) om (a + b) =
       cotangentToDual (I := I) (x := x) om a + cotangentToDual (I := I) (x := x) om b := by
-  simp only [show ∀ v : TangentSpace I x, cotangentToDual (I := I) (x := x) om v =
-      cotangentToDualLinear (I := I) (x := x) om v from fun v => rfl]
-  exact map_add _ a b
+  exact map_add (cotangentToDualLinear (I := I) (x := x) om) a b
 
 private noncomputable def deTurckLieConnectionDifferenceDerivKernelCLM (g₁ g_bg : SmoothRiemannianMetric I M)
     (x : M) :
@@ -388,18 +378,21 @@ lemma deTurckLieConnectionDifferenceDerivativeQuadCc_toModel (g₀ g_arm g_out :
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))) := by
-  rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (deTurckLieConnectionDifferenceDerivativeQuadCc (I := I) (M := M) g₀ g_arm g_out).toSection x) om) =
+  change Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
         (ccOperatorFieldComp (I := I) (M := M) g₀ 1 2 3
           (termSlotEndoPassZeroCc (I := I) (M := M) g₀
             (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g_arm))
-          (connectionDifferenceSection (I := I) g_out g₀)).toSection x) om) from rfl]
+          (connectionDifferenceSection (I := I) g_out g₀)).toSection x) om) w = _
   rw [toModel_operatorFieldComposition_termSlotEndoPassZeroCc_eval (I := I) (M := M) g₀
     (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g_arm) (connectionDifferenceSection (I := I) g_out g₀) x om w]
-  rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (connectionDifferenceSection (I := I) g_out g₀).toSection x) om) =
-      connectionDifferencePairing (I := I) g_out g₀ x om from rfl]
+  change Tensor0SSpace.toModel (connectionDifferencePairing (I := I) g_out g₀ x om)
+    (fun j : Fin 2 => if j = 0 then
+      tangentSpaceModelContinuousLinearEquiv (I := I) x
+        (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ g_arm x
+          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 1))
+          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 2)))
+      else w 0) = _
   rw [Tensor0SSpace.toModel_apply_model_vector]
   rw [show (fun j : Fin 2 =>
         (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm

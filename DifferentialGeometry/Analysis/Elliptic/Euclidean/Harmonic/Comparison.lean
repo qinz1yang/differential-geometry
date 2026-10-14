@@ -214,7 +214,7 @@ theorem integral_weakGrad_difference_sq_le_of_harmonic_comparison
     rw [← norm_gradLpOfWitness_sq_eq_integral (hh i),
       ← norm_gradLpOfWitness_sq_eq_integral (hz i),
       hEq, norm_add_sq_real, hLp']
-    nlinarith [sq_nonneg ‖DeGiorgi.gradLpOfWitness (hd i)‖]
+    linarith only [sq_nonneg ‖DeGiorgi.gradLpOfWitness (hd i)‖]
   let G (j : Fin d) (x : E) : F := WithLp.toLp 2 (fun i => (hz i).weakGrad x j)
   let H (j : Fin d) (x : E) : F := WithLp.toLp 2 (fun i => (hh i).weakGrad x j)
   have hG (j : Fin d) : MemLp (G j) 2 (volume.restrict Ω) :=
@@ -289,7 +289,8 @@ theorem integral_weakGrad_sq_le_of_harmonic_comparison_error
       (Metric.ball b R) := ((hz i).weakGrad_memLp.sub (hh i).weakGrad_memLp).norm.integrable_sq
   have hpoint (v w : V) : ‖v‖ ^ 2 ≤ 2 * ‖v - w‖ ^ 2 + 2 * ‖w‖ ^ 2 := by
     have hnorm : ‖v‖ ≤ ‖v - w‖ + ‖w‖ := by simpa only [sub_add_cancel] using norm_add_le (v - w) w
-    nlinarith [sq_nonneg (‖v - w‖ - ‖w‖), norm_nonneg v, norm_nonneg (v - w), norm_nonneg w]
+    nlinarith only [hnorm, sq_nonneg (‖v - w‖ - ‖w‖),
+      norm_nonneg v, norm_nonneg (v - w), norm_nonneg w]
   have hsplit (i : ι) : Ei i r ≤ 2 * Di i r + 2 * Hi i r := by
     rw [← integral_const_mul, ← integral_const_mul,
       ← integral_add ((hdi i).mono_set hsub |>.const_mul 2) ((hhi i).mono_set hsub |>.const_mul 2)]
@@ -314,11 +315,12 @@ theorem integral_weakGrad_sq_le_of_harmonic_comparison_error
   have hreverseSum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hreverse i)
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum] at hreverseSum
   change (∑ i, Di i R) ≤ δ * ∑ i, Ei i R at herror
-  have henergy : (∑ i, Hi i R) ≤ 2 * (1 + δ) * ∑ i, Ei i R := by linarith
+  have henergy : (∑ i, Hi i R) ≤ 2 * (1 + δ) * ∑ i, Ei i R := by
+    linarith only [hreverseSum, herror]
   have h1 := mul_le_mul_of_nonneg_left herror (by norm_num : (0 : ℝ) ≤ 2)
   have h2 := mul_le_mul_of_nonneg_left henergy (by positivity : 0 ≤ 128 * (r / R) ^ 2)
   change (∑ i, Ei i r) ≤ _
-  nlinarith
+  linarith only [hsum, h1, h2]
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
@@ -373,7 +375,7 @@ theorem integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison
       dsimp only [ε]
       have hN := Nat.cast_nonneg (α := ℝ) (Fintype.card ι)
       have ht : 0 ≤ (L : ℝ) * Lz * R ^ α := by positivity
-      nlinarith
+      linarith only [mul_nonneg hN ht]
     exact hh.trans he
   have hhClose : ∀ᵐ x ∂volume.restrict (Metric.ball b R), ‖B (h x) - B (z b)‖ ≤ ε := by
     filter_upwards [hhK, hhBound] with x hxK hxB
@@ -381,7 +383,7 @@ theorem integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison
     have he : (L : ℝ) * (Fintype.card ι * (Lz * R ^ α)) ≤ ε := by
       dsimp only [ε]
       have ht : 0 ≤ (L : ℝ) * Lz * R ^ α := by positivity
-      nlinarith
+      linarith only [ht]
     exact hh.trans he
   classical
   have hBm : Measurable (K.piecewise B 0) :=
@@ -463,7 +465,7 @@ theorem integral_weakGrad_sub_average_sq_le_of_harmonic_comparison
     rw [hrevereq] at hreverse
     have hmult := mul_le_mul_of_nonneg_left hreverse (by positivity : 0 ≤ 4096 * (r / R) ^ 4)
     have hresult := hmin.trans hsplit
-    nlinarith
+    linarith only [hresult, ha, hmult, hdiff]
   have hs := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hcomponent i)
   simpa only [Finset.sum_add_distrib, ← Finset.mul_sum] using hs
 

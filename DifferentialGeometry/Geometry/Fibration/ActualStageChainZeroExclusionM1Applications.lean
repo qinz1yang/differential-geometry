@@ -117,7 +117,8 @@ theorem eventually_fdc01_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc01_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
-  filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
+  refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
+  intro n hn
   intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw Ĉ j hj q hq hηq htq hM₁ hS
   exact hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
@@ -218,7 +219,8 @@ theorem eventually_fdc02_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc02_actual_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
-  filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
+  refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
+  intro n hn
   intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw Ĉ Z Sl M₁ M₂ hZ hM₁ hM₂ hS
   have hM := Ĉ.relative_removal_zero_far_EFC hεr he hZ hM₁ hM₂
@@ -285,7 +287,8 @@ theorem eventually_fdc04_M1_C14Z_EFC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc04_cover_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
-  filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
+  refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
+  intro n hn
   intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ hεr he P Kj Ξ Γ S eg c cw Ĉ Z Sl M₁ M₂ A M₃ hZ hM₁ hM₂ hA hM₃
     hSM hreg hcollar hS

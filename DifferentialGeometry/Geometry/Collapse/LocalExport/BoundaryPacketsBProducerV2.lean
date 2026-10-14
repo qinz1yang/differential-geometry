@@ -327,7 +327,7 @@ theorem eventually_nonempty_boundaryPacketsBF_BCG3
   refine y5.elim fun o y6 => ?_
   refine y6.elim fun Fz y7 => ?_
   let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
-  refine ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, connectedSpace_pieceInterior_top_BDRY1 (W n),
+  exact ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, connectedSpace_pieceInterior_top_BDRY1 (W n),
     ĝ n, O n, hO n, hKO n, heqO n, hle n, hcN,
     { toLocalPacketsOnB :=
         { toLocalPacketsOn :=
@@ -351,20 +351,16 @@ theorem eventually_nonempty_boundaryPacketsBF_BCG3
       zero_local_comparison := y7.2.1
       zero_shell_split := y7.2.2.2.1
       zero_adapted := y7.2.2.2.2.1
-      zero_curvature := y7.2.2.1 }, ?_, ?_, y7.1, ?_, ?_, y7.2.2.2.2.2.1, y7.2.2.2.2.2.2.1,
-    y7.2.2.2.2.2.2.2.1, y7.2.2.2.2.2.2.2.2⟩
-  · exact scaledSplittingRank_completion_eq_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (ρ n) hρpos β hbcp
-      hnRβ
-  · intro j hj
-    exact consumer_domain_completion_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (ρ n) hρpos hCb0 hbcp hnC j
-      (hpos5 j hj)
-  · intro j hj x hx
-    have hm := L.edge.mem_closure_weakEdge_BDRY5 hj
-    exact infDist_weakEdge_completion_eq_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (hle n) (ρ n) hρpos
-      hΔpos hb'pos hΛ.le hΔΛ hlip hbcp hnE j (hpos5 j (L.edge.centres_subset hj)) hm x hx
-  · intro j hj x hx
-    have hm := edgeB.mem_closure_weakEdge_BDRY5 hj
-    exact infDist_weakEdge_completion_eq_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (hle n) (ρ n) hρpos
-      hΔpos hb'pos hΛ.le hΔΛ hlip hbcp hnE j (hpos20 j (edgeB.centres_subset hj)) hm x hx
+      zero_curvature := y7.2.2.1 },
+    scaledSplittingRank_completion_eq_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (ρ n) hρpos β hbcp hnRβ,
+    (fun j hj => consumer_domain_completion_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (ρ n) hρpos hCb0
+      hbcp hnC j (hpos5 j hj)), y7.1,
+    (fun j hj x hx => infDist_weakEdge_completion_eq_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (hle n)
+      (ρ n) hρpos hΔpos hb'pos hΛ.le hΔΛ hlip hbcp hnE j
+      (hpos5 j (L.edge.centres_subset hj)) (L.edge.mem_closure_weakEdge_BDRY5 hj) x hx),
+    (fun j hj x hx => infDist_weakEdge_completion_eq_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (hle n)
+      (ρ n) hρpos hΔpos hb'pos hΛ.le hΔΛ hlip hbcp hnE j
+      (hpos20 j (edgeB.centres_subset hj)) (edgeB.mem_closure_weakEdge_BDRY5 hj) x hx),
+    y7.2.2.2.2.2.1, y7.2.2.2.2.2.2.1, y7.2.2.2.2.2.2.2.1, y7.2.2.2.2.2.2.2.2⟩
 
 end DifferentialGeometry.Geometry.Collapse

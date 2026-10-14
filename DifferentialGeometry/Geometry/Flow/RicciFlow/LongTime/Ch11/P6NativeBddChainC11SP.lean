@@ -943,7 +943,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
   obtain ⟨KG, TG, _hKG, _hTG, hGood⟩ :=
     seedGoodWindow_of_timeCore_P6TC hb (zero_lt_one.trans hA)
   obtain ⟨H0, hH0, hpointA⟩ := hpoint S F q hTower hdiag hacc hrad hord hb Afac hA Λ hΛ
-  have hHpos : 0 < H0 := by linarith
+  have hHpos : 0 < H0 := by linarith only [hH0]
   let L0 : ℝ := max (max 3 (1 + Kcan / H0)) (1 + 10000 * KG / H0)
   have hL03 : 3 ≤ L0 := (le_max_left _ _).trans (le_max_left _ _)
   refine ⟨H0, L0, hH0, hL03, ?_⟩
@@ -961,23 +961,23 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
   refine ⟨lam0, β0, hlam0, hβ0, ?_⟩
   intro C hC hC2
   let θ : ℝ := β0 / (2 * (C + 1))
-  have hθpos : 0 < θ := div_pos hβ0 (by linarith)
+  have hθpos : 0 < θ := div_pos hβ0 (by linarith only [hC])
   refine ⟨θ, hθpos, rfl, ?_⟩
   intro L hL
   have hL3 : 3 ≤ L := hL03.trans hL
   have hmL : L ≤ C * L := by
-    simpa only [one_mul] using mul_le_mul_of_nonneg_right hC (by linarith : 0 ≤ L)
-  have hm : 1 / 2 ≤ C * L := by linarith
-  have hden : 0 < C * L + 1 := by linarith
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hC (by linarith only [hL3] : 0 ≤ L)
+  have hm : 1 / 2 ≤ C * L := by linarith only [hL3, hmL]
+  have hden : 0 < C * L + 1 := by linarith only [hm]
   have hthreshold : Kcan ≤ H0 * (L - 1) := by
     have h := (le_max_right 3 (1 + Kcan / H0)).trans
       ((le_max_left _ _).trans hL)
-    have hratio : Kcan / H0 ≤ L - 1 := by linarith
+    have hratio : Kcan / H0 ≤ L - 1 := by linarith only [h]
     have hh := (div_le_iff₀ hHpos).mp hratio
     nlinarith only [hh]
   have hGoodCoef : 10000 * KG ≤ H0 * (C * L) := by
     have h := (le_max_right (max 3 (1 + Kcan / H0)) _).trans hL
-    have hratio : 10000 * KG / H0 ≤ C * L := by linarith
+    have hratio : 10000 * KG / H0 ≤ C * L := by linarith only [h, hmL]
     have hh := (div_le_iff₀ hHpos).mp hratio
     nlinarith only [hh]
   obtain ⟨TS, _hTS, hpointN⟩ := hpointM (C * L) hm
@@ -987,7 +987,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
     y dCenter hdCenter hfit hcenter Rn hlower hupper U
   have hr : 0 < r := hsmall.1
   have hQ : 0 < Q := mul_pos hHpos (inv_pos.mpr (sq_pos_of_pos hr))
-  have hM : 0 < (C * L) * Q := mul_pos (by linarith) hQ
+  have hM : 0 < (C * L) * Q := mul_pos (by linarith only [hm]) hQ
   have hradH : 0 < 1 / Real.sqrt H0 := one_div_pos.mpr (Real.sqrt_pos.mpr hHpos)
   have hcenterA : dCenter < Afac := by linarith only [hfit, hbuffer, hradH, hΔ, hγ]
   have hyA : y ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p (Afac * r) := by
@@ -1017,7 +1017,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
   have hβ : 0 < β := div_pos hβ0 hden
   have hβle : β ≤ βold / (C * L + 1) := div_le_div_of_nonneg_right hβoldle hden.le
   have hβH' : β ≤ H0 / 4 :=
-    (div_le_self hβ0.le (by linarith : 1 ≤ C * L + 1)).trans hβH
+    (div_le_self hβ0.le (by linarith only [hm] : 1 ≤ C * L + 1)).trans hβH
   have htau : 0 < β / Q := div_pos hβ hQ
   have htauR : β / Q ≤ r ^ 2 / 4 := calc
     β / Q ≤ (H0 / 4) / Q := div_le_div_of_nonneg_right hβH' hQ.le
@@ -1086,7 +1086,7 @@ theorem exists_prepared_time_secondary_ball_bdd_C11SP
           (seedTrace.point (H.activeStage v) (H.activeStage_mono (haa.trans hav))
             (H.activeStage_mono hvt)) (Afac * r) :=
         (hdistance v hav hvt).1.trans_le (ENNReal.ofReal_le_ofReal
-          (mul_le_mul_of_nonneg_right (by linarith : d0 + Δ ≤ Afac) hr.le))
+          (mul_le_mul_of_nonneg_right (by linarith only [hbuffer, hγ] : d0 + Δ ≤ Afac) hr.le))
       have hGoodV := hGood n t p r
         ((le_max_right _ _).trans ((le_max_left _ _).trans ht))
         htime hsmall hvol aSeed haT hclock seedTrace v (haa.trans hav) hvt
@@ -1165,10 +1165,10 @@ theorem exists_prepared_time_traced_region_bdd_C11SP
   intro n H t p r Q ht htime hsmall hvol hguard y dCenter hdCenter hfit hcenter
     Rn hlower hupper
   have hr : 0 < r := hsmall.1
-  have hQ : 0 < Q := mul_pos (by linarith) (inv_pos.mpr (sq_pos_of_pos hr))
+  have hQ : 0 < Q := mul_pos (by linarith only [hH0]) (inv_pos.mpr (sq_pos_of_pos hr))
   have hL3 : 3 ≤ L := hL0.trans hL
-  have hRn : 0 < Rn := (mul_pos hQ (by linarith)).trans hlower
-  have hQR : Q ≤ Rn := by nlinarith
+  have hRn : 0 < Rn := (mul_pos hQ (by linarith only [hL3])).trans hlower
+  have hQR : Q ≤ Rn := by nlinarith only [hQ, hL3, hlower]
   have hsmallCopy := hsmall
   obtain ⟨_hr, aSeed, haT, hclock, hseed⟩ := hsmallCopy
   have hp : p ∈ riemannianBallOf (H.stageMetric (H.activeStage t) t) p r := by
@@ -1197,7 +1197,7 @@ theorem exists_prepared_time_traced_region_bdd_C11SP
     hQa.trans ((mul_le_mul_of_nonneg_left (show (a : ℝ) ≤ b from hab) hQ.le).trans
       (mul_le_mul_of_nonneg_right hQR b.2.1))
   have hscalarCompare : 2 * ((C * L) * Q) ≤ (4 * C) * Rn := by
-    have hLQ : L * Q ≤ 2 * Rn := by nlinarith
+    have hLQ : L * Q ≤ 2 * Rn := by nlinarith only [hQ, hL3, hlower]
     have hmul := mul_le_mul_of_nonneg_left hLQ (by positivity : 0 ≤ 2 * C)
     nlinarith only [hmul]
   refine ⟨inv_pos.mpr (Real.sqrt_pos.mpr hRn), div_pos hθ hRn, b, hbt', rfl, ?_⟩

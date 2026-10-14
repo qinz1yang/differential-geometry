@@ -148,14 +148,12 @@ theorem slim_preimage_core_BPS (hΔ : 0 < Δ) (j : S.SlimIdx_BAUGD) {p q : W.pie
     planeAxis_injective_SGP3 (smul_right_injective _ hrj.ne' hv)
   have hdq := S.slim_dist_le_of_cutoff_ne_zero_BPS j (q := q) (by rw [hcq]; exact one_ne_zero)
   have h1 : 910000 * Δ * S.rho j.1 < 950000 * Δ * S.rho j.1 := by
-    have := mul_pos hΔ hrj
-    nlinarith
+    nlinarith only [mul_pos hΔ hrj]
   have h2 : 950000 * Δ * S.rho j.1 < 1000000 * Δ * S.rho j.1 := by
-    have := mul_pos hΔ hrj
-    nlinarith
-  refine ⟨⟨⟨by linarith, by rw [hηq]; exact hη⟩, ?_, hηq⟩, hcq⟩
+    nlinarith only [mul_pos hΔ hrj]
+  refine ⟨⟨⟨by linarith only [hdq, h1, h2], by rw [hηq]; exact hη⟩, ?_, hηq⟩, hcq⟩
   rw [stageDomain_two_BPS]
-  linarith
+  linarith only [hdq, h1]
 
 /-- **(LOC) at one core witness** (closed `sgp06_localization`): if `p` is in the threshold-`7` core of
 the slim chart `j` and `‖pr_int(f(q) − f(p))‖ ≤ Rρ_j` with `0 ≤ R < 1/100`, then `q` is in the
@@ -170,9 +168,9 @@ theorem slim_localization_BPS (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx_BAUGD) {p q : W.p
       dist q j.1 < stageDomain_BIF Δ 2 * S.rho j.1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := by linarith only [hΔ1]
   have hrj := S.rho_pos j.1
-  have hcp := S.slim_cutoff_eq_one_BPS j hd (by linarith)
+  have hcp := S.slim_cutoff_eq_one_BPS j hd (by linarith only [hη, hΔ1])
   have hblk := norm_inl_sub_le_augIntProj_BPS
     ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val))
     ((actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap p.val)) (.inr (.inl j))
@@ -185,7 +183,7 @@ theorem slim_localization_BPS (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx_BAUGD) {p q : W.p
     have h' : S.rho j.1 * dist (WithLp.toLp 2 (S.family.slim.cutoff_BCNT j.1 q •
         planeAxis (S.slimEta_BIF j.1 q), S.family.slim.cutoff_BCNT j.1 q))
         (WithLp.toLp 2 (planeAxis (S.slimEta_BIF j.1 p), (1 : ℝ))) < S.rho j.1 * (1 / 100) := by
-      nlinarith
+      nlinarith only [h, hR, hrj]
     exact lt_of_mul_lt_mul_left h' hrj.le
   have hA : ‖planeAxis (S.slimEta_BIF j.1 p)‖ ≤ 7 * (100000 * Δ) := by
     rw [norm_planeAxis]; exact hη
@@ -200,17 +198,15 @@ theorem slim_localization_BPS (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx_BAUGD) {p q : W.p
     have h1 := abs_sub_abs_le_abs_sub (S.slimEta_BIF j.1 q) (S.slimEta_BIF j.1 p)
     have h2 : (1 + 7 * (100000 * Δ)) * (1 / 100) / (1 - 1 / 100) ≤ 100000 * Δ := by
       rw [div_le_iff₀ (by norm_num)]
-      nlinarith
-    linarith
+      nlinarith only [hΔ1]
+    linarith only [h1, h2, hv, hη]
   have h1 : 910000 * Δ * S.rho j.1 < 950000 * Δ * S.rho j.1 := by
-    have := mul_pos hΔ hrj
-    nlinarith
+    nlinarith only [mul_pos hΔ hrj]
   have h2 : 950000 * Δ * S.rho j.1 < 1000000 * Δ * S.rho j.1 := by
-    have := mul_pos hΔ hrj
-    nlinarith
-  refine ⟨⟨by linarith, hηq⟩, ?_⟩
+    nlinarith only [mul_pos hΔ hrj]
+  refine ⟨⟨by linarith only [hdq, h1, h2], hηq⟩, ?_⟩
   rw [stageDomain_two_BPS]
-  linarith
+  linarith only [hdq, h1]
 
 /-- **(COV) at one core witness** (closed `sgp06_coordinate_coverage`): for `p` in the threshold-`7`
 core of the slim chart `j` and `|u − η_j(p)| ≤ 1/100` there is `q` in the threshold-`8` core of `j`
@@ -226,15 +222,14 @@ theorem slim_coverage_BPS (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx_BAUGD) {p : W.pieceIn
         (actualSlotsV2_BAUGD S).stageCloudEnlarged 2 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
-  have hΔ : 0 < Δ := by linarith
+  have hΔ : 0 < Δ := by linarith only [hΔ1]
   have hrj := S.rho_pos j.1
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hu8 : |u| ≤ 8 * (100000 * Δ) := by
-    have := abs_sub_abs_le_abs_sub u (S.slimEta_BIF j.1 p)
-    nlinarith
+    nlinarith only [abs_sub_abs_le_abs_sub u (S.slimEta_BIF j.1 p), hu, hη, hΔ1]
   have hmem : u ∈ Icc (-(905 * 10 ^ 3 * Δ)) (905 * 10 ^ 3 * Δ) := by
     rw [abs_le] at hu8
-    constructor <;> nlinarith
+    constructor <;> nlinarith only [hu8.1, hu8.2, hΔ1]
   obtain ⟨q, hq, hqu⟩ := (S.family.slim.centre j.1 hj).Icc_subset_image_coord_BPS hmem
   have hqη : S.slimEta_BIF j.1 q = u := by rw [S.slimEta_eq_coord_BAUGP2]; exact hqu
   have hqd : dist q j.1 < 1000000 * Δ * S.rho j.1 := by
@@ -242,14 +237,13 @@ theorem slim_coverage_BPS (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx_BAUGD) {p : W.pieceIn
     have h : (10 : ℝ) ^ 6 * Δ * S.rho j.1 = 1000000 * Δ * S.rho j.1 := by norm_num
     rw [h] at hq
     exact hq
-  have hq91 := S.slimEta_abs_le_ZERO_BPS j hqd (by rw [hqη]; linarith)
+  have hq91 := S.slimEta_abs_le_ZERO_BPS j hqd (by rw [hqη]; linarith only [hu8, hΔ1])
   have hηq : |S.slimEta_BIF j.1 q| ≤ 8 * (100000 * Δ) := by rw [hqη]; exact hu8
   have h1 : 910000 * Δ * S.rho j.1 < 950000 * Δ * S.rho j.1 := by
-    have := mul_pos hΔ hrj
-    nlinarith
+    nlinarith only [mul_pos hΔ hrj]
   refine ⟨q, ⟨hqd, hηq⟩, ?_, hqη, S.stageProj_mem_stageCloudEnlarged_two_BPS j hqd hηq⟩
   rw [stageDomain_two_BPS]
-  linarith
+  linarith only [hq91, h1]
 
 end BoundarySupply
 

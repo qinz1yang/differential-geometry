@@ -438,19 +438,19 @@ theorem familyBFR_edgeB :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     S.familyBFR.edgeB = S.activeEdge :=
-  rfl
+  Eq.refl S.activeEdge
 
 theorem activeEdge_eq :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     S.activeEdge = S.family.edgeB :=
-  rfl
+  Eq.refl S.activeEdge
 
 theorem edgeHeightRaw_apply (x : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     S.edgeHeightRaw x = S.family.edgeB.smoothing x / S.rho x :=
-  rfl
+  Eq.refl (S.edgeHeightRaw x)
 
 end BoundarySupplyCore
 

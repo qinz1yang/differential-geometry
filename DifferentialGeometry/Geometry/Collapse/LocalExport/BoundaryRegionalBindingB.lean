@@ -198,16 +198,20 @@ theorem exists_interior_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
             ∃ j ∈ E.centres, dist x j < 2 * Δ * ρ j := by
   obtain ⟨a₂, ha₂, h⟩ := exists_regional_chartFamilyEAB_BCG2 K hK
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
+  specialize h γ hγ hγ1
+  rcases h with ⟨β₀, hβ₀, hβ₀a, h⟩
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
+  specialize h βc γc hβc hβγ hγc hγc1
+  rcases h with ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔpos : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  specialize h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  rcases h with ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
     hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b'
+  specialize h σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b'
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
+  rcases h with ⟨a₀, b₁, ha₀, hb₁, h⟩
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
   have hσ1 : σ < 1 := hση.trans_lt (threeSplittingExclusionThreshold_lt.trans (by norm_num))
   obtain ⟨w₀, hw₀, -, Lm, hLm, hmodel⟩ := model_completion_BDRY5.{0} hσ hσ1
@@ -215,13 +219,16 @@ theorem exists_interior_chartFamilyEAB_BCG2 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
   have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := by positivity
   have hv : 0 < w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
     div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
-  obtain ⟨bd₀, hbd₀, h⟩ := h σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 _ hv
+  specialize h σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 _ hv
     (fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
       (w / (2 * (1 + 2 / Λ) ^ 3)))
+  rcases h with ⟨bd₀, hbd₀, h⟩
   refine ⟨bd₀, hbd₀, fun b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs => ?_⟩
-  obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs
+  specialize h b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs
+  rcases h with ⟨b₀, hb₀, h⟩
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ3 Lmax => ?_⟩
-  obtain ⟨L₀, hL₀, h⟩ := h β hβ2 hβ1 hβ1b hβ3 Lmax
+  specialize h β hβ2 hβ1 hβ1b hβ3 Lmax
+  rcases h with ⟨L₀, hL₀, h⟩
   refine ⟨max L₀ Lm, lt_max_of_lt_left hL₀, fun Lbig hLbig hLmax W _ g ĝ hcomp heq hle ρ hρ hρsm
     hlip hfirst n hn8 hn2300 hn16 hdata => ?_⟩
   let mX : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ

@@ -287,15 +287,23 @@ theorem exists_slimChartIntervals_OBD {Bs : BoundaryGaf02BasesV2 C.toChain}
     have hx : x = x' := by
       by_contra hne
       refine hdist r ?_
-      cases x <;> cases x' <;> first | exact absurd rfl hne | simpa using hxx | simpa using hxx.symm
+      cases x <;> cases x'
+      · exact (hne rfl).elim
+      · exact hxx
+      · exact hxx.symm
+      · exact (hne rfl).elim
     rw [hx]
   · exfalso
     have hmem : At.param (ch r) (if x then hi r else lo r) ∈
         ({At.param (ch r) (lo r), At.param (ch r) (hi r)} : Set _) := by
-      cases x <;> simp
+      cases x
+      · exact Or.inl rfl
+      · exact Or.inr rfl
     have hmem' : At.param (ch r') (if x' then hi r' else lo r') ∈
         ({At.param (ch r') (lo r'), At.param (ch r') (hi r')} : Set _) := by
-      cases x' <;> simp
+      cases x'
+      · exact Or.inl rfl
+      · exact Or.inr rfl
     have hxx' : At.param (ch r) (if x then hi r else lo r) =
         At.param (ch r') (if x' then hi r' else lo r') := hxx
     exact hdisj r r' hrr _ hmem (by rw [hxx']; exact hmem')

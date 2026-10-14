@@ -189,7 +189,7 @@ private theorem exists_horn_cutoff_record_of_fineCutNecks_of_le
   have hεbarTop : εbar ≤ eta := by
     have hPeta : min (min εcoarse eta) η ≤ eta :=
       (min_le_left _ _).trans (min_le_right _ _)
-    linarith
+    linarith only [hεbarP, hPeta, hεbar]
   refine ⟨fixed, c, hc, min (min εcoarse eta) η, εbar, hεP, min_le_right _ _, hεbar,
     hεbarSmall, ?_⟩
   intro Dtrace Dbig r tol Ctime hmargin htol htolsmall hr hfit
@@ -321,7 +321,7 @@ theorem uniformDebitSurgeryStepStrong_of_long_slabs
   obtain ⟨Φ, hΦ, hpinch⟩ :=
     Perelman.exists_admissiblePinchingFunction_for_identified_incomingSlabs P₀ g₀
   intro B εbar hB hεbar
-  refine ⟨c, by linarith, ?_⟩
+  refine ⟨c, by linarith only [hc], ?_⟩
   intro Ctime
   have hε : 0 < min εbar (min εF εcone) := lt_min hεbar (lt_min hεF hεcone)
   have hεεF : min εbar (min εF εcone) ≤ εF := (min_le_right _ _).trans (min_le_left _ _)
@@ -407,6 +407,7 @@ theorem uniformDebitSurgeryStepStrong_of_long_slabs
             (hQθ H initial hhor s G hs hG hsing Q hQθQ)))
   obtain ⟨Record, -, -, -, -, hwin, hstdE, -, -⟩ := hrecord
   obtain ⟨Eappend, hOldAppend, hInitial, hHEq, hK⟩ := happend
+  clear hδO hmark hord hδ1 eO Nrec NO rot side δO kO n initialK hOld P
   have hEE := eq_of_heq hHEq
   subst hEE
   subst hK

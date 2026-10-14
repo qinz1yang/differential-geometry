@@ -531,12 +531,14 @@ theorem hdistW_finalSlab_of_pickedBall_P6AN4 :
     hεp κp C1p C2p Cqp hκp Cgradp qthr ρp hqthr hradp hpb Kh hKh σ y R hσ hyG hRn r₀ w hr₀ hw
     hseed κ hκ ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace
     L r hL hsmall hclock hRr hwin a₁ ha₁ hpin
-  have hin := topAnchorInputs_final_of_pickedBall_P6AN4 hβ2 htl htK hG hcan hqcan hpar hscale
-    hθcap hphi hpinch hslab hderG hqR hnot hT₀ hRt hεp hκp hqthr hradp hpb
-  exact hscalW_finalSlab_to_hdistW_P6AN3 hε hεX hεN hphi htl htK hG recordsF hHI hcan hδF hqcan
-    hpar hscale hbirthA hθcap hpinch hslab hderG hqR hnot hT₀ hRt hβ hin Kh hKh σ y R hσ hyG hRn
-    hr₀ hw hseed hκ ρnc hradii hkappa hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace L r hL
-    hsmall hclock hRr hwin ha₁ hpin
+  have hin := @topAnchorInputs_final_of_pickedBall_P6AN4 β hβ2 K t htl htK G hG yG D θcap qcan
+    T₀ p δb records hcan hqcan hpar hscale hθcap Ctime phi hphi hpinch hslab hderG hqR hnot
+    hT₀ hRt εp hεp κp C1p C2p Cqp hκp Cgradp qthr ρp hqthr hradp hpb
+  exact @hscalW_finalSlab_to_hdistW_P6AN3 Ctime phi ε hε hεX hεN hphi K t htl htK G hG D θcap
+    qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF hqcan hpar hscale hbirthA hθcap hpinch
+    hslab hderG hqR hnot hT₀ hRt β hβ hin Kh hKh σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ
+    ρnc hradii hkappa C1s C2s Cs qs hqs hwitC hbcadC Tn aSeed haT hsT has pT seedTrace L r hL
+    hsmall hclock hRr hwin a₁ ha₁ hpin
 
 /-- consumer（G2，`_P6AN4`）：final 合同在 `Rad = 0` 处由 inhabitant 付——`hpb` 的形与
 `pickedBallShortWindow_final_zero_P6AN4` 同型（只作定义一致性；实际 `hpb` 需对所有 `Rad`）。 -/
