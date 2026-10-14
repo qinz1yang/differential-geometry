@@ -290,52 +290,54 @@ private theorem curvature_kernel_covariantly_invariant_metric_of_constant_rank
         (fun x => curvatureOperatorKernelAt (S.family.metric t) x
           ⟨metricRm04At (S.family.metric t) x,
             metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩) := by
-  let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
+  have : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let : RiemannianBundle V := ⟨h.toRiemannianMetric⟩
   let sourceNorm : ∀ y, NormedAddCommGroup (V y) := fun y =>
     Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal y
   let : ∀ y, NormedAddCommGroup (V y) := sourceNorm
   let : ∀ y, SeminormedAddCommGroup (V y) := fun y => (sourceNorm y).toSeminormedAddCommGroup
   let : ∀ y, InnerProductSpace ℝ (V y) := fun y => Bundle.instInnerProductSpaceReal y
-  let : IsContMDiffRiemannianBundle I ∞ F V := ⟨h.inner, h.contMDiff, fun _ _ _ => rfl⟩
+  have : IsContMDiffRiemannianBundle I ∞ F V := ⟨h.inner, h.contMDiff, fun _ _ _ => rfl⟩
   let m := MetricFiberData.ofFiniteDimensional F
   have hιwithin := fun y =>
     (contMDiffWithinAt_hom_totalSpace_domain_model_metric_iff
       (IA := I) (IB := I) (F := E) (V := TangentSpace I) (W := V) m
       (n := ∞) (f := fun z => TotalSpace.mk' (F →L[ℝ] E) z (ι₀ z).toContinuousLinearMap)
       (s := Set.univ) (x := y)).mpr ((hι₀ y).contMDiffWithinAt (s := Set.univ))
-  let vb := vector_bundle_model_metric (V := V) m
-  let svb := contMDiffVectorBundle_model_metric (IB := I) (V := V) (n := ∞) m
-  let rm := isContMDiffRiemannianBundle_model_metric (IB := I) (V := V) (n := ∞) m
+  have vb := vector_bundle_model_metric (V := V) m
+  have svb := contMDiffVectorBundle_model_metric (IB := I) (V := V) (n := ∞) m
+  have rm := isContMDiffRiemannianBundle_model_metric (IB := I) (V := V) (n := ∞) m
   let : NormedAddCommGroup F := m.toNormedAddCommGroupOfTopology
   let : InnerProductSpace ℝ F := @MetricFiberData.toInnerProductSpaceOfTopology F oldNorm.toAddCommGroup oldSpace.toModule
       _ _ (by let : SeminormedAddCommGroup F := oldNorm.toSeminormedAddCommGroup
               let : NormedSpace ℝ F := oldSpace
               infer_instance) _ _ m
-  let : VectorBundle ℝ F V := vb
-  let : ContMDiffVectorBundle ∞ F V I := svb
-  let : IsContMDiffRiemannianBundle I ∞ F V := rm
+  have : VectorBundle ℝ F V := vb
+  have : ContMDiffVectorBundle ∞ F V I := svb
+  have : IsContMDiffRiemannianBundle I ∞ F V := rm
   have hιnew : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι₀ y).toContinuousLinearMap) :=
     fun y => contMDiffWithinAt_univ.mp (hιwithin y)
   obtain ⟨ι, -, hι, -, hode, hm, -⟩ :=
     exists_uhlenbeck_isometry_with_traceNormalizedCurvatureEndomorphism_evolution
       (F := F) (V := V) S hS hdim Set.ordConnected_Ioo ht hreg ι₀ hιnew h₀
-  have hιt := hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id)
-    (fun y => ⟨ht, Set.mem_univ y⟩)
+  have hιt : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
+      (fun y => TotalSpace.mk' (F →L[ℝ] E) y (ι t y).toContinuousLinearMap) :=
+    hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id)
+      (fun y => ⟨ht, Set.mem_univ y⟩)
   have hK := traceNormalizedCurvatureEndomorphism_pullback_kernel_covariantly_invariant_of_constant_rank
     (F := F) S hS hdim ι hreg hι hm (fun r hr x v => hode x v r hr) hR k hrank ht
   have hD := CovariantDerivative.isMetricCompatible_pullback_leviCivita
     (S.family.metric t) (ι t) (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)) (hm t ht)
   have htransfer := isCovariantlyInvariantSubmoduleFamily_musical_pullback
     (LeviCivita (S.family.metric t)) (ι t) hιt 2 _ hD hK
-  convert htransfer using 1
-  funext x
-  exact (map_traceNormalizedCurvatureEndomorphism_ker
+  have hker := funext fun x => map_traceNormalizedCurvatureEndomorphism_ker
     ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (S.family.metric t) x
     ⟨metricRm04At (S.family.metric t) x,
       metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩
-    (ι t x) (hm t ht x)).symm
+    (ι t x) (hm t ht x)
+  exact (congrArg (IsCovariantlyInvariantSubmoduleFamily
+    (CovariantDerivative.alternating (LeviCivita (S.family.metric t)) 2)) hker).mp htransfer
 
 theorem curvatureOperatorKernelAt_covariantly_invariant_of_constant_rank
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

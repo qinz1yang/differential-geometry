@@ -99,6 +99,35 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
+private theorem linear_add_mem_ball_of_closedBall
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (D : X →L[ℝ] Y) (u : X) {r : ℝ} (hr : 0 < r)
+    (v : Metric.closedBall (0 : X) (r / (2 * (‖D‖ + 1)))) :
+    D (u + v.val) ∈ Metric.ball (D u) r := by
+  have hv : ‖v.val‖ ≤ r / (2 * (‖D‖ + 1)) := by
+    simpa only [Metric.mem_closedBall, dist_zero_right] using v.property
+  have hmul : ‖D‖ * (r / (2 * (‖D‖ + 1))) < r := by
+    have hden : 0 < 2 * (‖D‖ + 1) := by positivity
+    rw [← mul_div_assoc, div_lt_iff₀ hden]
+    have hlt : ‖D‖ < 2 * (‖D‖ + 1) := by
+      linarith only [norm_nonneg D]
+    simpa only [mul_comm] using (mul_lt_mul_of_pos_right hlt hr)
+  rw [Metric.mem_ball, dist_eq_norm, map_add, add_sub_cancel_left]
+  exact (D.le_opNorm v.val).trans_lt
+    ((mul_le_mul_of_nonneg_left hv (norm_nonneg D)).trans_lt hmul)
+
+private theorem lipschitzWith_linear_add_subtype
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {s : Set X} {t : Set Y} (D : X →L[ℝ] Y) (u : X)
+    (hmap : ∀ v : s, D (u + v.val) ∈ t) :
+    LipschitzWith ‖D‖₊ (fun v : s => (⟨D (u + v.val), hmap v⟩ : t)) := by
+  apply LipschitzWith.of_dist_le_mul
+  intro v w
+  change dist (D (u + v.val)) (D (u + w.val)) ≤ ‖D‖ * dist v.val w.val
+  exact (D.dist_le_opNorm _ _).trans_eq (by rw [dist_add_left])
+
 theorem exists_graphDiffusionCoefficient_h1_on_closedBall
     {ι : Type*} [Fintype ι] (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) :
@@ -126,23 +155,11 @@ theorem exists_graphDiffusionCoefficient_h1_on_closedBall
   have hR : 0 < R := div_pos hr (by positivity)
   let S := Metric.closedBall
     (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1))) R
-  have hmap (v : S) : D (f₀ + v.val) ∈ Metric.ball (D f₀) r := by
-    have hv : ‖v.val‖ ≤ R := by
-      simpa only [S, Metric.mem_closedBall, dist_zero_right] using v.property
-    have hmul : ‖D‖ * R < r := by
-      have hden : 0 < 2 * (‖D‖ + 1) := by positivity
-      dsimp only [R]
-      rw [← mul_div_assoc, div_lt_iff₀ hden]
-      nlinarith only [hr, norm_nonneg D, mul_pos hr (show 0 < ‖D‖ + 2 by positivity)]
-    rw [Metric.mem_ball, dist_eq_norm, map_add, add_sub_cancel_left]
-    exact (D.le_opNorm v.val).trans_lt
-      ((mul_le_mul_of_nonneg_left hv (norm_nonneg D)).trans_lt hmul)
+  have hmap (v : S) : D (f₀ + v.val) ∈ Metric.ball (D f₀) r :=
+    linear_add_mem_ball_of_closedBall D f₀ hr v
   let A : S → Metric.ball (D f₀) r := fun v => ⟨D (f₀ + v.val), hmap v⟩
-  have hA : LipschitzWith ‖D‖₊ A := by
-    apply LipschitzWith.of_dist_le_mul
-    intro v w
-    change dist (D (f₀ + v.val)) (D (f₀ + w.val)) ≤ ‖D‖ * dist v.val w.val
-    exact (D.dist_le_opNorm _ _).trans_eq (by rw [dist_add_left])
+  have hA : LipschitzWith ‖D‖₊ A :=
+    lipschitzWith_linear_add_subtype D f₀ hmap
   refine ⟨R, hR, C * ‖D‖₊, fun v => N (A v), hN.comp hA, ?_⟩
   intro v x
   exact hNe (A v) x

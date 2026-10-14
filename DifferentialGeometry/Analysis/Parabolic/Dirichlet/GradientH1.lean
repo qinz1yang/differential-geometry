@@ -66,40 +66,43 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_gradient_chartPullback_mul
   obtain ⟨Ω₀, hΩ₀, hKΩ₀, hΩ₀Ω, hΩ₀c⟩ :=
     exists_open_between_and_isCompact_closure hηc.isCompact hΩ hηs
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
-  have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
-    hΩ₀Ω.trans (subset_closure.trans hΩs)
-  let uμ : Lp (H1ComplDirichlet q) 2 μ := ((Lp.memLp u).mono_measure hμle).toLp u
+  have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)
+  let uμ := ((Lp.memLp u).mono_measure hμle).toLp u
   let A := dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k
-  let P : Lp (Lp ℝ 2 (volume.restrict Ω₀)) 2 μ := A.compLpL 2 μ uμ
+  let B := dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k
+  let P := A.compLpL 2 μ uμ
   choose dv hdv using hu.exists_ae_hasWeakPartialDeriv_localWeakPartial_on hXcont hacont
     α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
-  let W : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 (μ.prod (volume.restrict Ω₀)) := fun i => dv k i
+  let W := fun i => dv k i
   have hPae : ∀ᵐ t ∂μ, (P t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
-      (A (u t) : EuStd → ℝ) := by
-    filter_upwards [A.coeFn_compLpL uμ, MemLp.coeFn_toLp ((Lp.memLp u).mono_measure hμle)] with t ht hu_t
-    rw [show P t = A (uμ t) from ht, hu_t]
+      (A (u t) : EuStd → ℝ) :=
+    ((A.coeFn_compLpL uμ).and
+      (MemLp.coeFn_toLp ((Lp.memLp u).mono_measure hμle))).mono fun t ht =>
+        Filter.Eventually.of_forall fun z =>
+          congrArg (fun f : Lp ℝ 2 (volume.restrict Ω₀) => f z)
+            (ht.1.trans (congrArg A ht.2))
   have hgrad (t : ℝ) :
-      (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
-        dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k (u t) := by
+      (B (u t) : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
+        A (u t) := by
     have ho := DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ hsub
       (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t))
     have hi := hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k (u t)
-    have hLo := ((Lp.memLp (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t))).mono_measure
-      (Measure.restrict_mono hsub le_rfl)).locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    have hLi := (Lp.memLp (dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k (u t))).locallyIntegrable
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    have hLo := ((Lp.memLp (B (u t))).mono_measure
+      (Measure.restrict_mono hsub le_rfl)).locallyIntegrable (one_le_two : (1 : ℝ≥0∞) ≤ 2)
+    have hLi := (Lp.memLp (A (u t))).locallyIntegrable
+      (one_le_two : (1 : ℝ≥0∞) ≤ 2)
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀ ho hi hLo hLi
   have hweak : ∀ i, ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i (fun z => W i (t,z)) (P t) Ω₀ := by
     intro i
-    filter_upwards [hdv k i, hPae] with t ht hp
-    exact DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
-      hΩ₀ i ((hgrad t).trans hp.symm) ht
+    exact ((hdv k i).and hPae).mono fun t ht =>
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.hasWeakPartialDeriv_congr_ae
+        hΩ₀ i ((hgrad t).trans ht.2.symm) ht.1
   obtain ⟨v, hv⟩ := exists_lp_h1ComplDirichlet_chartPullback_mul_of_weak_partials
     q α hΩ₀ hΩ₀c hΩ₀s hη hηc hKΩ₀ P W hweak
   refine ⟨v, ?_⟩
   filter_upwards [hv, hPae] with t ht hp
   have hfg : (P t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀]
-      dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k (u t) := hp.trans (hgrad t).symm
+      B (u t) := hp.trans (hgrad t).symm
   have hall := (ae_restrict_iff' hΩ₀.measurableSet).mp hfg
   apply ht.trans
   apply DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback_ae_eq_of_ae_eq q α
@@ -107,6 +110,6 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_gradient_chartPullback_mul
   by_cases hz' : z ∈ tsupport η
   · exact congrArg (fun r => η z * r) (hz (hKΩ₀ hz'))
   · have he : η z = 0 := image_eq_zero_of_notMem_tsupport hz'
-    simp [he]
+    simp only [he, zero_mul]
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

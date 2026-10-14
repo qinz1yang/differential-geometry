@@ -70,6 +70,15 @@ theorem exists_minimizing_path_in_ball
     simpa only [edist_dist, ENNReal.ofReal_le_ofReal_iff dist_nonneg] using hd
   exact hh.trans_lt (by simpa only [mem_ball, dist_comm] using hx)
 
+private theorem enorm_apply_le_of_opNorm_le {U W : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (A : U →L[ℝ] W) {c : ℝ} (hc : 0 ≤ c) (hA : ‖A‖ ≤ c) (v : U) :
+    ‖A v‖ₑ ≤ ENNReal.ofReal c * ‖v‖ₑ := by
+  rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul hc]
+  exact ENNReal.ofReal_le_ofReal
+    ((A.le_opNorm v).trans (mul_le_mul_of_nonneg_right hA (norm_nonneg v)))
+
 /-- One-point C0 control and an actual mfderiv bound integrate on a complete manifold. -/
 theorem norm_map_le_of_mfderiv_ball_bound {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V]
@@ -94,22 +103,18 @@ theorem norm_map_le_of_mfderiv_ball_bound {V : Type*}
       ‖mfderiv I 𝓘(ℝ, V) f (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)‖ₑ ≤
         (C : ℝ≥0∞) * ‖mfderiv 𝓘(ℝ, ℝ) I γ t 1‖ₑ := by
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-    have hn := ((mvfderiv I f (γ t)).le_opNorm
-      (mfderiv 𝓘(ℝ, ℝ) I γ t 1)).trans
-        (mul_le_mul_of_nonneg_right (hdf _ (hmem (mem_Icc_of_Ioo ht))) (norm_nonneg _))
-    rw [enorm_tangentSpace_vectorSpace]
-    change ‖mvfderiv I f (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)‖ₑ ≤ _
-    rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_coe_nnreal]
-    change ENNReal.ofReal _ ≤ ENNReal.ofReal c * ENNReal.ofReal _
-    rw [← ENNReal.ofReal_mul hc]
-    exact
-      ENNReal.ofReal_le_ofReal hn
-  have hcomp := hf.comp hγ hmem
+    rw [enorm_tangentSpace_vectorSpace, ← ENNReal.ofReal_coe_nnreal]
+    change ‖mvfderiv I f (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)‖ₑ ≤
+      ENNReal.ofReal c * ‖mfderiv 𝓘(ℝ, ℝ) I γ t 1‖ₑ
+    exact enorm_apply_le_of_opNorm_le (mvfderiv I f (γ t)) hc
+      (hdf (γ t) (hmem (mem_Icc_of_Ioo ht))) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)
+  have hcomp : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, V) 1 (f ∘ γ) (Icc 0 1) :=
+    hf.comp hγ hmem
   have hd : edist (f p) (f x) ≤ (C : ℝ≥0∞) * edist p x := by
     rw [IsRiemannianManifold.out (I := 𝓘(ℝ, V))]
     calc
       _ ≤ pathELength 𝓘(ℝ, V) (f ∘ γ) 0 1 :=
-        riemannianEDist_le_pathELength hcomp (by simp [h0]) (by simp [h1]) zero_le_one
+        riemannianEDist_le_pathELength hcomp (congrArg f h0) (congrArg f h1) zero_le_one
       _ ≤ (C : ℝ≥0∞) * pathELength I γ 0 1 :=
         pathELength_comp_le_of_enorm_mfderiv_le f C hγd hfd hs
       _ = _ := by rw [hlen]

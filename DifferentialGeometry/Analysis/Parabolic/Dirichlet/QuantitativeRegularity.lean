@@ -74,17 +74,12 @@ private theorem exists_ae_hasWeakPartialDeriv_localWeakPartial_norm_le_of_diffQu
       (Metric.cthickening_mono hh _).trans hroom
     have heq := DifferentialGeometry.Analysis.Sobolev.integral_sq_cutoff_diffQuot_uncurry_compLpL
       hΩ.measurableSet A uμ η k h hroomh
-    change (∫ t, (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
-      (fun y => Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) (A.compLpL 2 μ uμ) (t, y)) z) ^ 2) ∂μ) ≤ _
-    rw [heq]
     have hcoe : (∫ t, (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (A (uμ t)) z) ^ 2) ∂μ) =
         ∫ t, (∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (A (u t)) z) ^ 2) ∂μ := by
-      apply integral_congr_ae
-      filter_upwards [huμeq] with t ht
-      rw [ht]
-    rw [hcoe]
+      exact integral_congr_ae (huμeq.fun_comp (fun x =>
+        ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h (A x) z) ^ 2))
     have hηLp : MemLp η ∞ volume := hη.continuous.memLp_of_hasCompactSupport hηc
     have hI (j) : Integrable (fun t => ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
       (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j (u t)) z) ^ 2) μ :=
@@ -102,14 +97,14 @@ private theorem exists_ae_hasWeakPartialDeriv_localWeakPartial_norm_le_of_diffQu
         (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j (u t)) z) ^ 2
       have hf : ∀ j ∈ Finset.univ, 0 ≤ f j := fun _ _ => integral_nonneg fun z => sq_nonneg _
       exact Finset.single_le_sum (s := Finset.univ) hf (Finset.mem_univ i)
-    exact hmono.trans (hbound k h hh)
+    exact heq.le.trans (hcoe.le.trans (hmono.trans (hbound k h hh)))
   obtain ⟨v, hv, hvweak⟩ := hinverse hΩ.measurableSet hΩ₀ hηone hw k
     hδ hroom hnorm
   have hunorm : ‖uμ‖ ≤ ‖u‖ := by
     rw [Lp.norm_toLp, Lp.norm_def]
     exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top _) (eLpNorm_mono_measure _ Measure.restrict_le_self)
   have hwnorm : ‖w‖ ≤ ‖A‖ * ‖u‖ :=
-    (norm_uncurry_compLpL_le A uμ).trans (mul_le_mul_of_nonneg_left hunorm (norm_nonneg _))
+    (norm_uncurry_compLpL_le A uμ).trans (mul_le_mul_of_nonneg_left hunorm (norm_nonneg A))
   refine ⟨v, ?_, ?_⟩
   · apply hv.trans
     change Real.sqrt _ + L * ‖w‖ ≤ _
@@ -129,9 +124,8 @@ private theorem exists_ae_hasWeakPartialDeriv_localWeakPartial_norm_le_of_diffQu
   have heq : (∫ z in Ω₀, w (t, z) * fderiv ℝ ψ z (EuclideanSpace.single k 1)) =
       ∫ z in Ω₀, dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) z *
         fderiv ℝ ψ z (EuclideanSpace.single k 1) := by
-    apply integral_congr_ae
-    filter_upwards [hsource] with z hz
-    rw [hz]
+    exact integral_congr_ae (hsource.mono fun z hz =>
+      congrArg (fun y : ℝ => y * fderiv ℝ ψ z (EuclideanSpace.single k 1)) hz)
   exact heq.symm.trans he
 
 theorem exists_uniform_ae_hasWeakPartialDeriv_localWeakPartial_norm_le

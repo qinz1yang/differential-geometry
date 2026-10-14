@@ -309,6 +309,63 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+/-- The norm estimate for the acceleration of a pushed forward vertical field. -/
+private theorem vert_acceleration_norm_le (e : CuspEmbedding W g K δ X)
+    (hK : 1 ≤ K) (hδ0 : 0 ≤ δ) (hδ : δ ≤ 1 / 4) {q : CuspHalfSpace}
+    (hq : q ∈ cuspDomain)
+    (V : Ec → ContMDiffSection halfCollarModel Ec ∞
+      (TangentSpace halfCollarModel : CuspHalfSpace → Type _))
+    (hV : ∀ᶠ r in 𝓝 q, ∀ c : Ec, V c r = FiberBundle.extend
+      (E := (TangentSpace halfCollarModel : CuspHalfSpace → Type _)) Ec (x := q) c r) :
+    Real.sqrt (g.inner (e.toFun q)
+      (leviCivitaConnectionOfMetric g
+        (VectorField.mpullback W.model halfCollarModel (invFunOn e.toFun cuspDomain)
+          (fun r => V cuspUnitVertical r)) (e.toFun q)
+        (mfderiv halfCollarModel W.model e.toFun q cuspUnitVertical))
+      (leviCivitaConnectionOfMetric g
+        (VectorField.mpullback W.model halfCollarModel (invFunOn e.toFun cuspDomain)
+          (fun r => V cuspUnitVertical r)) (e.toFun q)
+        (mfderiv halfCollarModel W.model e.toFun q cuspUnitVertical))) ≤ 3 * δ := by
+  set P := VectorField.mpullback W.model halfCollarModel (invFunOn e.toFun cuspDomain)
+    (fun r => V cuspUnitVertical r) with hPdef
+  set v : TangentSpace W.model (e.toFun q) :=
+    mfderiv halfCollarModel W.model e.toFun q cuspUnitVertical with hvdef
+  set w : TangentSpace W.model (e.toFun q) := leviCivitaConnectionOfMetric g P (e.toFun q) v
+    with hwdef
+  obtain ⟨A₀, hA⟩ := e.isInvertible_mfderiv hq
+  let A : Ec ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := A₀
+  have hAD : ∀ c : Ec, A c = mfderiv halfCollarModel W.model e.toFun q c := fun c =>
+    congrArg (fun T : TangentSpace halfCollarModel q →L[ℝ] TangentSpace W.model (e.toFun q) => T c)
+      hA
+  let γ : Ec := A.symm w
+  have hγ : mfderiv halfCollarModel W.model e.toFun q γ = w := by
+    rw [← hAD]
+    exact A.apply_symm_apply w
+  have hΓ0 := cusp_leviCivita_vertical_vertical e.cusp q V hV
+  have hbound := e.connection_pushforward_sub_model_le hK hδ0 hδ hq V hV cuspUnitVertical
+    cuspUnitVertical γ hγ 0 hΓ0.symm
+  have hH1 : e.cusp.metric.inner q cuspUnitVertical cuspUnitVertical = 1 :=
+    (vert_model_inner_vertical e.cusp q cuspUnitVertical).trans (by simp [cuspUnitVertical])
+  rw [sub_zero, hH1, Real.sqrt_one, mul_one, mul_one] at hbound
+  have hw : Real.sqrt (g.inner (e.toFun q) w w) ≤ 3 * δ := by
+    have h1 := e.pullback_inner_le_one_add_mul hq γ
+    rw [hγ] at h1
+    have h2 : Real.sqrt (g.inner (e.toFun q) w w) ≤
+        Real.sqrt (1 + δ) * Real.sqrt (e.cusp.metric.inner q γ γ) := by
+      rw [← Real.sqrt_mul (by linarith only [hδ0])]
+      exact Real.sqrt_le_sqrt h1
+    have h3 : Real.sqrt (1 + δ) ≤ 3 / 2 := by
+      rw [show (3 / 2 : ℝ) = Real.sqrt ((3 / 2) ^ 2) from (Real.sqrt_sq (by norm_num)).symm]
+      exact Real.sqrt_le_sqrt (by linarith only [hδ])
+    have h4 : 0 ≤ Real.sqrt (e.cusp.metric.inner q γ γ) := Real.sqrt_nonneg _
+    calc Real.sqrt (g.inner (e.toFun q) w w)
+        ≤ Real.sqrt (1 + δ) * Real.sqrt (e.cusp.metric.inner q γ γ) := h2
+      _ ≤ 3 / 2 * (2 * δ) := mul_le_mul h3 hbound h4 (by norm_num)
+      _ = 3 * δ := by ring
+  exact hw
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
 /-- **A1: cusp verticals are almost geodesic.** For every smooth `f` on `W` with
 `|df(u)| ≤ L |u|_g` at `e(t, s)`, `0 < s < 100`, the second derivative of `f` along the vertical
 `σ ↦ e(t, σ)` differs from `Hess_g f(De ∂_z, De ∂_z)` by at most `3δ L` (`K ≥ 1`,
@@ -345,38 +402,8 @@ theorem CuspEmbedding.abs_iteratedDeriv_two_vertical_sub_hessian_le (e : CuspEmb
     mfderiv halfCollarModel W.model e.toFun q cuspUnitVertical with hvdef
   set w : TangentSpace W.model (e.toFun q) := leviCivitaConnectionOfMetric g P (e.toFun q) v
     with hwdef
-  -- the bound `|w|_g ≤ 3δ`
-  obtain ⟨A₀, hA⟩ := e.isInvertible_mfderiv hq
-  let A : Ec ≃L[ℝ] EuclideanSpace ℝ (Fin 3) := A₀
-  have hAD : ∀ c : Ec, A c = mfderiv halfCollarModel W.model e.toFun q c := fun c =>
-    congrArg (fun T : TangentSpace halfCollarModel q →L[ℝ] TangentSpace W.model (e.toFun q) => T c)
-      hA
-  let γ : Ec := A.symm w
-  have hγ : mfderiv halfCollarModel W.model e.toFun q γ = w := by
-    rw [← hAD]
-    exact A.apply_symm_apply w
-  have hΓ0 := cusp_leviCivita_vertical_vertical e.cusp q V hV
-  have hbound := e.connection_pushforward_sub_model_le hK hδ0 hδ hq V hV cuspUnitVertical
-    cuspUnitVertical γ hγ 0 hΓ0.symm
-  have hH1 : e.cusp.metric.inner q cuspUnitVertical cuspUnitVertical = 1 :=
-    (vert_model_inner_vertical e.cusp q cuspUnitVertical).trans (by simp [cuspUnitVertical])
-  rw [sub_zero, hH1, Real.sqrt_one, mul_one, mul_one] at hbound
-  have hw : Real.sqrt (g.inner (e.toFun q) w w) ≤ 3 * δ := by
-    have h1 := e.pullback_inner_le_one_add_mul hq γ
-    rw [hγ] at h1
-    have hHγ : 0 ≤ e.cusp.metric.inner q γ γ := metric_inner_self_nonneg _ _ _
-    have h2 : Real.sqrt (g.inner (e.toFun q) w w) ≤
-        Real.sqrt (1 + δ) * Real.sqrt (e.cusp.metric.inner q γ γ) := by
-      rw [← Real.sqrt_mul (by linarith)]
-      exact Real.sqrt_le_sqrt h1
-    have h3 : Real.sqrt (1 + δ) ≤ 3 / 2 := by
-      rw [show (3 / 2 : ℝ) = Real.sqrt ((3 / 2) ^ 2) from (Real.sqrt_sq (by norm_num)).symm]
-      exact Real.sqrt_le_sqrt (by linarith)
-    have h4 : 0 ≤ Real.sqrt (e.cusp.metric.inner q γ γ) := Real.sqrt_nonneg _
-    calc Real.sqrt (g.inner (e.toFun q) w w)
-        ≤ Real.sqrt (1 + δ) * Real.sqrt (e.cusp.metric.inner q γ γ) := h2
-      _ ≤ 3 / 2 * (2 * δ) := mul_le_mul h3 hbound h4 (by norm_num)
-      _ = 3 * δ := by ring
+  have hw : Real.sqrt (g.inner (e.toFun q) w w) ≤ 3 * δ :=
+    vert_acceleration_norm_le e hK hδ0 hδ hq V hV
   -- the Hessian on the pushforward slot
   have hinvC2 := e.contMDiffAt_invFunOn_two hK hq
   have hP : MDifferentiableAt W.model (W.model.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))

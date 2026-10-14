@@ -945,10 +945,10 @@ theorem evolving_bombieri_giusti_reciprocal_reverse_bound_of_cutoff_gradient_bou
     haInnerc.trans (hcd.trans hdbInner)
   have haOuterPivot : aOuter < pivot := by
     dsimp only [pivot, bombieriGiustiLatePivot]
-    linarith
+    linarith only [haOuterInner]
   have hpivotInner : pivot < aInner := by
     dsimp only [pivot, bombieriGiustiLatePivot]
-    linarith
+    linarith only [haOuterInner]
   have hpivotbOuter : pivot ≤ bOuter :=
     hpivotInner.le.trans (haInnerbInner.trans hbInnerOuter.le)
   have hmeasureLocalizer : localizedSpacetimeMeasure (I := I) (M := M)

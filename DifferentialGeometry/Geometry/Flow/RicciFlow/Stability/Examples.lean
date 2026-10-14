@@ -142,33 +142,20 @@ theorem flatBall_localStability_tendsto :
             ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i))) = r})
         atTop (𝓝 0) := by
   intro A _ m _
-  have h : (fun i : ℕ => sSup {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (flatBallTime i),
-        metricDerivNormSupOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i)))
-          (Subtype.val ⁻¹' A) m ((flatBallSolution i).base.metric u)
-          ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i)))
-          ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i))) = r})
-      = fun _ => (0 : ℝ) := by
-    funext i
-    have hset : {r : ℝ | ∃ u ∈ Set.Icc (0 : ℝ) (flatBallTime i),
-        metricDerivNormSupOn (I := (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))) (M := ↥(ModelBall (flatBallRadius i)))
-          (Subtype.val ⁻¹' A) m ((flatBallSolution i).base.metric u)
-          ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i)))
-          ((euclideanMetric (E := (EuclideanSpace ℝ (Fin 3)))).restrictOpen (ModelBall (flatBallRadius i))) = r}
-        = {0} := by
-      ext r
-      constructor
-      · rintro ⟨u, _hu, hr⟩
-        rw [← hr, Set.mem_singleton_iff]
-        simpa only [flatBallMetric] using metricDerivNormSupOn_flatBallSolution_eq_zero i A m u
-      · intro hr
-        rw [Set.mem_singleton_iff] at hr
-        subst hr
-        exact ⟨0, ⟨le_rfl, (flatBallTime_pos i).le⟩,
-          by simpa only [flatBallMetric] using
-            metricDerivNormSupOn_flatBallSolution_eq_zero i A m 0⟩
-    rw [hset, csSup_singleton]
-  rw [h]
-  exact tendsto_const_nhds
+  convert (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0)) using 1
+  funext i
+  trans sSup {(0 : ℝ)}
+  · congr 1
+    ext r
+    constructor
+    · rintro ⟨u, _hu, hr⟩
+      exact Set.mem_singleton_iff.mpr
+        (hr.symm.trans (metricDerivNormSupOn_flatBallSolution_eq_zero i A m u))
+    · intro hr
+      exact ⟨0, ⟨le_rfl, (flatBallTime_pos i).le⟩,
+        (metricDerivNormSupOn_flatBallSolution_eq_zero i A m 0).trans
+          (Set.mem_singleton_iff.mp hr).symm⟩
+  · exact csSup_singleton (0 : ℝ)
 
 def flatBallRescale (i : ℕ) : ℝ := 1 + 1 / ((i : ℝ) + 1)
 

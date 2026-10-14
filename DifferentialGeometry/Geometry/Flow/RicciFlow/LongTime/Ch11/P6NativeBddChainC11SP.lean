@@ -338,6 +338,7 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
   obtain ⟨β0, hβ0, hboundedM⟩ := hboundedA d0 Δ gamma hd0 hΔ hgamma hbuffer
   intro chi hchi hscale Rad dAnchor hdAnchor hfit idx H time p anchor r htime hsmall hvol
     hguard htlim stage metric Qbase hQbase Xall hanchorR hanchorDist hfailure
+  let scalarAt (i : ℕ) : (stage i).Carrier → ℝ := metricScalarAt (metric i)
   have hchip : 0 < chi := zero_lt_one.trans_le hchi
   have hHpos : 0 < Haux := by linarith only [hHaux]
   have hHbase : 0 < chi * Haux := mul_pos hchip hHpos
@@ -353,15 +354,15 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
     apply (ENNReal.ofReal_lt_ofReal_iff (mul_pos (zero_lt_one.trans hA) (hr i))).mpr
     exact mul_lt_mul_of_pos_right hcenterA (hr i)
   have hhigh (i : ℕ) : max Kb (4 * max C2 1) * (r i ^ 2)⁻¹ ≤
-      metricScalarAt (metric i) (anchor i) := by
+      scalarAt i (anchor i) := by
     have hmul := mul_le_mul_of_nonneg_right hscale (inv_nonneg.mpr (sq_nonneg (r i)))
+    dsimp only [scalarAt]
     rw [hanchorR i]
-    dsimp only [Qbase]
-    nlinarith only [hmul]
+    simpa only [Qbase, mul_assoc] using hmul
   have hbase : ∀ᶠ i in atTop,
       ∃ W : SpatialCanonicalWitness (metric i) ε C1 C2 (anchor i),
         W.capTubeHasNeckChart ε ∧ ∃ y ∈ connectedComponent (anchor i),
-          C2 * metricScalarAt (metric i) y < metricScalarAt (metric i) (anchor i) := by
+          C2 * scalarAt i y < scalarAt i (anchor i) := by
     filter_upwards [htlim.eventually_ge_atTop Tb] with i hi
     obtain ⟨W, hchart, hpcomp, hgap⟩ := exists_seed_volume_base_CXSP
       (hsmall i) (hanchorBall i) (hhigh i)
@@ -436,17 +437,17 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
     have hradius : RadAux / Real.sqrt Qaux = Rwide / Real.sqrt (Qbase i) :=
       escape_primary_radius_bdd_C11SP hchip hQaux Rwide
     have hterminal : ∀ w ∈ riemannianBallOf (metric i) (anchor i)
-        (RadAux / Real.sqrt Qaux), metricScalarAt (metric i) w ≤ m * Qaux := by
+        (RadAux / Real.sqrt Qaux), scalarAt i w ≤ m * Qaux := by
       intro w hw
       have hwN : w ∈ riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
           (anchor i) Rwide := by
         rw [escape_scaled_ball_eq_bdd_C11SP (metric i) (anchor i) (hQbase i) Rwide, ← hradius]
         exact hw
-      have hR : metricScalarAt (metric i) w ≤ B * Qbase i :=
+      have hR : scalarAt i w ≤ B * Qbase i :=
         (div_le_iff₀ (hQbase i)).mp (hi w hwN)
       refine hR.trans ?_
       rw [hprimary]
-      calc B * (chi * Qaux) = (B * chi) * Qaux := by ring
+      calc B * (chi * Qaux) = (B * chi) * Qaux := (mul_assoc B chi Qaux).symm
            _ ≤ m * Qaux := mul_le_mul_of_nonneg_right hBm hQaux.le
     have htr : (H i).isTracedRegion (time i) (anchor i) (RadAux / Real.sqrt Qaux)
         ((β0 / (m + 1)) / Qaux) (Km * Qaux) :=
@@ -469,8 +470,6 @@ theorem exists_prepared_time_scalar_escape_bdd_C11SP
     Perelman.KappaSolutions.pointedScalar_base_eq_of_metricCG_canonical_domains M
       hcanonicalDomain (by
         intro n
-        change metricScalarAt (scaleMetric (Qbase (ind (f n))) (hQbase (ind (f n)))
-          (metric (ind (f n)))) (anchor (ind (f n))) = 1
         rw [metricScalarAt_scaleMetric, hanchorR (ind (f n)),
           inv_mul_cancel₀ (hQbase (ind (f n))).ne'])
   refine ⟨rho, hrho, hrhoRad, ind, hind, z, ?_⟩

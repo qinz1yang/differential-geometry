@@ -148,10 +148,13 @@ theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
     refine (norm_iteratedFDeriv_pair_le_S112 huAt hduAt i).trans ?_
     have h1 := hjet i (by omega)
     have h2 := hjet (i + 1) (by omega)
-    linarith
+    calc
+      _ ≤ (1 / 2 : ℝ) + 1 / 2 := add_le_add (h1.le.trans hδ1) (h2.le.trans hδ1)
+      _ = 1 := by norm_num
   have heq : tensor0SModelInChart (I := 𝓡 3) 2 c (fun q : H.Carrier =>
         ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
-          ((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q)).uncurryLeft) =ᶠ[𝓝 x]
+          (((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q) :
+            TangentSpace (𝓡 3) q →L[ℝ] TangentSpace (𝓡 3) q →L[ℝ] ℝ)).uncurryLeft) =ᶠ[𝓝 x]
       fun y => thetaS112 P' (y, ζ y) := by
     filter_upwards [hV.mem_nhds hxV] with y hy
     have hycth : y ∈ cthickening r K :=
@@ -161,7 +164,8 @@ theorem hmodel_S112 (H : FiniteVolumeHyperbolicModel.{u}) :
       have h1 : dist (y + u y) (x + u x) < r / 2 := hy.1.2
       have h2 : dist (x + u x) x = ‖u x‖ := by rw [dist_eq_norm]; congr 1; abel
       calc dist (y + u y) x ≤ dist (y + u y) (x + u x) + dist (x + u x) x := dist_triangle _ _ _
-        _ ≤ r := by linarith
+        _ ≤ r / 2 + r / 2 := add_le_add h1.le (h2.le.trans (hu0.le.trans hδr))
+        _ = r := add_halves r
     exact model_eq_theta_S112 H c hO hF hy.1.1.1 hy.1.1.2.1 hy.1.1.2.2
       ((hu.differentiableOn (by simp)).differentiableAt (hV₀.mem_nhds hy.1.1)) P'
       (hP'eq y hycth) (hP'eq _ hΨcth)

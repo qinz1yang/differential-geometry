@@ -170,6 +170,15 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
   [SigmaCompactSpace M] [ConnectedSpace M]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
 
+private theorem po_subgroup_smul_regular
+    (P : Subgroup (ProjectiveOrthogonalGroup.PO 3 1)) :
+    let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
+    ContinuousConstSMul P H₃ ∧ ContMDiffConstSMul I₃ ∞ P H₃ := by
+  let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
+  exact ⟨⟨fun a =>
+    (HyperbolicAction.contMDiff_po_smul 2 ∞ (a : ProjectiveOrthogonalGroup.PO 3 1)).continuous⟩,
+    ⟨fun a => HyperbolicAction.contMDiff_po_smul 2 ∞ (a : ProjectiveOrthogonalGroup.PO 3 1)⟩⟩
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem abs_sub_height_le_of_captured_tangent_geodesic_in_cusp
@@ -259,14 +268,13 @@ theorem abs_sub_height_le_of_captured_tangent_geodesic_in_cusp
       g hg (-1 / 4) (by norm_num) x₀ hsec i
   let : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
     (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
-  let : ContinuousConstSMul P H₃ :=
-    ⟨fun a => (HyperbolicAction.contMDiff_po_smul 2 ∞ (a : ProjectiveOrthogonalGroup.PO 3 1)).continuous⟩
+  have hregular := po_subgroup_smul_regular P
+  let := hregular.1
   obtain ⟨hΓ, hχexists⟩ := exists_normalizedUniversalCoverCuspPartialDiffeomorph
     g hg (-1 / 4) (by norm_num) x₀ hsec i D ξ
   let := OrbifoldCompactness.properlyDiscontinuous_subAction
     (Nat.le_add_left 1 2) P (hΓ.mono inf_le_left)
-  let : ContMDiffConstSMul I₃ ∞ P H₃ :=
-    ⟨fun a => HyperbolicAction.contMDiff_po_smul 2 ∞ (a : ProjectiveOrthogonalGroup.PO 3 1)⟩
+  let := hregular.2
   obtain ⟨χ, _, hχtarget, _, hχrep, hχinverse, _⟩ := hχexists
   let QP := MulAction.orbitRel.Quotient P H₃
   let coverPlus : C(H₃, QP) := ⟨Quotient.mk (MulAction.orbitRel P H₃), continuous_quot_mk⟩

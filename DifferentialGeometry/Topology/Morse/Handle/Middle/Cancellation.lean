@@ -728,18 +728,17 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
       C.α ≤ F x ∧ (F x ≤ C.c → F x = C.α ∧ morseIndex I F x = ℓ) := by
     intro F C x hx
     have hm := C.hmin x hx
-    have h1 := C.hαc
-    have h2 := C.hcβ
-    have h3 := C.hε
+    have hαc : C.α < C.c := by linarith only [C.hαc, C.hε]
+    have hcβ : C.c < C.β := by linarith only [C.hcβ, C.hε]
     rcases Nat.lt_or_ge (ℓ + 1) (morseIndex I F x) with hlt | hle
-    · have := C.hhigh x hx hlt
-      exact ⟨by linarith, fun h => absurd h (by linarith)⟩
+    · have hcFx : C.c < F x := hcβ.trans (C.hhigh x hx hlt)
+      exact ⟨(hαc.trans hcFx).le, fun h => (not_le_of_gt hcFx h).elim⟩
     · rcases Nat.eq_or_lt_of_le hm with heq | hlt
       · have := C.hP x hx heq.symm
         exact ⟨this.ge, fun _ => ⟨this, heq.symm⟩⟩
       · have hq : morseIndex I F x = ℓ + 1 := by omega
-        have := C.hQ x hx hq
-        exact ⟨by linarith, fun h => absurd h (by linarith)⟩
+        rw [C.hQ x hx hq]
+        exact ⟨(hαc.trans hcβ).le, fun h => (not_le_of_gt hcβ h).elim⟩
   have hlow : ∀ (F : M → ℝ) (C : BlockConfig I F a b ℓ) (y : M), F y ≤ C.α - C.ε →
       ∀ x (hx : x ∈ C.crit), y ∉ C.D.smallBall x hx := by
     intro F C y hy x hx hmem
@@ -747,12 +746,12 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
     have h2 := C.hr₀ x hx
     have h3 := (hlevel F C x hx).1
     rw [abs_lt] at h1
-    linarith
+    linarith only [h1.1, h2, h3, hy]
   obtain ⟨ε₁, hε₁, hε₁ε, hε₁a⟩ : ∃ ε₁ : ℝ, 0 < ε₁ ∧ ε₁ ≤ B.ε ∧ a < B.α - ε₁ :=
-    ⟨min B.ε ((B.α - a) / 2), lt_min B.hε (by linarith [B.haα]), min_le_left _ _,
-      by have := min_le_right B.ε ((B.α - a) / 2); linarith [B.haα]⟩
+    ⟨min B.ε ((B.α - a) / 2), lt_min B.hε (by linarith only [B.haα]), min_le_left _ _,
+      by have := min_le_right B.ε ((B.α - a) / 2); linarith only [this, B.haα]⟩
   obtain ⟨B₀, hcrit₀, hα₀, -, -, hεB₀, -, -, -, -, -, -, hpair₀⟩ :=
-    B.exists_shrink hf hε₁ hε₁ε (ρ := 8 * ε₁ + 1) (by linarith) (by nlinarith)
+    B.exists_shrink hf hε₁ hε₁ε (ρ := 8 * ε₁ + 1) (by linarith only [hε₁]) (by nlinarith only [hε₁])
   have hP₀ : B₀.lowerIndexCriticalPoints = B.lowerIndexCriticalPoints := BlockConfig.lowerIndexCriticalPoints_eq_of_crit_eq B hcrit₀
   have hQ₀ : B₀.upperIndexCriticalPoints = B.upperIndexCriticalPoints := BlockConfig.upperIndexCriticalPoints_eq_of_crit_eq B hcrit₀
   have htr₀ : B₀.transverse := by
@@ -778,7 +777,7 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
   obtain ⟨B'', hcrit'', htr'', hc'', hα'', -, hε'', hchart'', hsph'', hφ''⟩ :=
     B'.exists_transverse hg
   obtain ⟨s₂, hs₂, hsum₂⟩ := B''.sphereClass_eq_sum hg htr'' (by omega)
-    (by rw [hα'', hα', hα₀]; linarith) (Handle.boundaryGen gD') hgS gD hgD
+    (by rw [hα'', hα', hα₀]; linarith only [hε₁a, hε', hε'', hεB₀]) (Handle.boundaryGen gD') hgS gD hgD
   have hgf : ∀ y, f y ≤ B₀.c → g y = f y := fun y hy =>
     hmodc.eqOn (show y ∈ (f ⁻¹' Ioo B₀.c b)ᶜ from fun h => absurd hy (not_le.2 h.1))
   have hXc : g ⁻¹' Icc a B₀.c = f ⁻¹' Icc a B₀.c := by
@@ -791,7 +790,9 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
         by_cases hyb : f y < b
         · exact (hmodc.mapsTo (show y ∈ f ⁻¹' Ioo B₀.c b from ⟨hy, hyb⟩)).1
         · rw [hmodc.eqOn (show y ∈ (f ⁻¹' Ioo B₀.c b)ᶜ from fun h => hyb h.2)]; exact hy
-      constructor <;> intro h <;> exfalso <;> linarith [h.2]
+      constructor
+      · intro h; exact (not_le_of_gt hgy h.2).elim
+      · intro h; exact (not_le_of_gt hy h.2).elim
   have hV : g ⁻¹' {a} = f ⁻¹' {a} := hmod.preimage_singleton_left
   have hidx : ∀ x ∈ B.crit, morseIndex I g x = morseIndex I f x := fun x hx =>
     hsame.2 x ((B.hcrit x).1 hx).1 ((B.hcrit x).1 hx).2
@@ -828,13 +829,13 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
     have hfp : f p = B₀.α := B₀.hP p hpc hpidx
     have hαc₀ := B₀.hαc
     have hε₀ := B₀.hε
-    have hfg : ∀ y, f y ≤ f p → g y = f y := fun y hy => hgf y (by linarith)
+    have hfg : ∀ y, f y ≤ f p → g y = f y := fun y hy => hgf y (by linarith only [hy, hfp, hαc₀, hε₀])
     have hgp : g p = f p := hfg p le_rfl
     obtain ⟨φ, hφc, hφb, hφV⟩ := hφ
     refine GradientLikeStrip.discClass_leftDisc_eq_of_rescale hf.smooth hg.smooth B₀.D D₂
       (fun x hx => hχ x hx hx) hpc ((B₀.D.chart p hpc).hkidx.symm.trans hpidx) B₀.hε hε₂
       (B₀.hrm p hpc) (hrm₂ p hpc) hgp hfg ⟨φ, hφc, hφb, fun z hz => hφV z (hz.trans hfp.le)⟩
-      ?_ (by linarith) (fun y hy x hx => hlow f B₀ y (by rw [← hfp]; exact hy.2) x hx)
+      ?_ (by linarith only [hε₂, hε₂B, hfp, hαc₀, hε₀]) (fun y hy x hx => hlow f B₀ y (by rw [← hfp]; exact hy.2) x hx)
       (fun y hy x hx => hU₂ y (by rw [hgp, hfp] at hy; exact hy.2) x hx) gD
     rw [max_eq_left hε₂B, hfp, hα₀, hεB₀]
     exact hε₁a
@@ -854,7 +855,7 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
             ((hm₂.le.trans (hb₂ x).1).trans (hb₂ x).2)⟩⟩, fun z hz => ?_⟩
       have hαc₀ := B₀.hαc
       have hε₀ := B₀.hε
-      have hz' : f z ≤ B₀.c := by linarith
+      have hz' : f z ≤ B₀.c := by linarith only [hz, hαc₀, hε₀]
       have hgz : g z = f z := hgf z hz'
       rw [hφ₂ z (by rw [hgz, hα']; exact hz), hφ₁ z hz', smul_smul]
   have hmain : ∀ q ∈ B.upperIndexCriticalPoints,
@@ -909,14 +910,15 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
   have hε₀ := B₀.hε
   obtain ⟨-, hind⟩ := GradientLikeStrip.slab_discClass_basis hf.smooth B₀.D B₀.hcrit B₀.hε
     (fun x hx => ⟨B₀.hr₀ x hx, B₀.hrm x hx⟩) (t := a) (τ := B₀.α) (t' := B₀.c) le_rfl
-    (by rw [hεB₀, hα₀]; exact hε₁a) hαc₀ (by linarith)
+    (by rw [hεB₀, hα₀]; exact hε₁a) hαc₀
+    (by linarith only [hcβ₀, hβb₀, hε₀])
     (fun x hx h => ((hlevel f B₀ x hx).2 h.2).1)
     (fun y hy w hw => by
       rcases hy with hy | hy
       · exact hlow f B₀ y hy.2 w hw
-      · exact B₀.hlev y ⟨hy.1, by linarith [hy.2]⟩ w hw)
+      · exact B₀.hlev y ⟨hy.1, by linarith only [hy.2, hcβ₀]⟩ w hw)
     (μ := ℓ) (fun x hx h => (B₀.D.chart x hx).hkidx.symm.trans
-      ((hlevel f B₀ x hx).2 (by linarith)).2) (by omega) gD hgD
+      ((hlevel f B₀ x hx).2 (by linarith only [h, hαc₀, hε₀])).2) (by omega) gD hgD
   rw [Set.Icc_self] at hind
   have hfilt : B₀.crit.filter (fun x => f x = B₀.α) = B.lowerIndexCriticalPoints := by
     rw [← hP₀]
@@ -924,7 +926,7 @@ theorem exists_slide (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) (ht
     rw [Finset.mem_filter, BlockConfig.mem_lowerIndexCriticalPoints]
     constructor
     · rintro ⟨hx, h⟩
-      exact ⟨hx, ((hlevel f B₀ x hx).2 (by linarith)).2⟩
+      exact ⟨hx, ((hlevel f B₀ x hx).2 (by linarith only [h, hαc₀, hε₀])).2⟩
     · rintro ⟨hx, h⟩
       exact ⟨hx, B₀.hP x hx h⟩
   rw [hfilt] at hind

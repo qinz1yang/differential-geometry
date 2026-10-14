@@ -256,7 +256,7 @@ theorem exists_phase_scale
     herrQ.trans_le heps_le
   have hqRadius : 6 * (q : Real) < d.phaseRadius R := by
     have haRatio : 6 * aq < d.ratio / 4 := by
-      nlinarith [d.ratio_pos]
+      nlinarith only [haqRatio, d.ratio_pos]
     calc
       6 * (q : Real) = (6 * aq) * hd.mu R := by
         change 6 * qReal = _
@@ -275,13 +275,13 @@ theorem exists_phase_scale
         dsimp only [accelBound]
         field_simp [ne_of_gt hden]
   have hlinear : 18 * C * qReal ≤ 1 := by
-    nlinarith [mul_nonneg hC hqReal.le]
+    nlinarith only [hqProd, mul_nonneg hC hqReal.le, hqReal.le]
   have hmul : 0 ≤ qReal * (1 - 18 * C * qReal) :=
     mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
   have hqAcc : 3 * d.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real) := by
     change 3 * C * (2 * qReal) ^ 2 ≤ (2 / 3 : Real) * qReal
-    nlinarith
+    nlinarith only [hmul]
   have herrOut : PhaseFlow.phaseErr (d.phaseK (2 * q)) < T := by
     calc
       PhaseFlow.phaseErr (d.phaseK (2 * q)) < T / 2 := herrHalf
@@ -296,7 +296,7 @@ theorem exists_phase_scale
       apply (lt_div_iff₀ hdenInv).mp
       simpa only [c, epsInv] using herrQ
     have hfac : 24 * N + 1 ≤ 48 * (N + 1) := by
-      nlinarith [N.2]
+      nlinarith only [N.2]
     have hcFac : c * (24 * N + 1) < T :=
       (mul_le_mul_of_nonneg_left hfac c.2).trans_lt hsmall
     have honeFac : (1 : NNReal) ≤ 24 * N + 1 :=

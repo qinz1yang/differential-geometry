@@ -76,16 +76,20 @@ theorem finiteFullPreparedMetric_retainedCore_collar (b : RetTensorGB) :
   let κ := finiteRetainedCollarCoreMap transitionEnd_pos hδ f hf hdisj R b (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le
   let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
   let Ψ := retainedCoreDomainMap f R U hRet
+  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   have hκ : ContMDiff RetTensorIR RetTensorIR ∞ κ := finiteRetainedCollarCoreMap_contMDiff I Fact.out transitionEnd_pos hδ f hf hdisj hs R b hB (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le
   have hΦ : ContMDiff RetTensorIR (𝓡 3) ∞ Φ := (finiteRetainedCoreInclusion_isSmoothEmbedding I Fact.out transitionEnd_pos hδ f hf hdisj hs R).contMDiff
   have hΨ : ContMDiff RetTensorIR I ∞ Ψ := (retainedCoreDomainMap_isSmoothEmbedding I Fact.out hδ f hf hdisj hs R U hRet).contMDiff
-  dsimp only
+  change ∀ (q : RetTensorS2 × Ico (0 : ℝ) (c * precision b.val.1)⁻¹)
+    (v z : TangentSpace RetTensorIR (κ q)),
+    gRet.inner (Φ (κ q)) (mfderiv RetTensorIR (𝓡 3) Φ (κ q) v) (mfderiv RetTensorIR (𝓡 3) Φ (κ q) z) =
+      g.inner (Ψ (κ q)) (mfderiv RetTensorIR I Ψ (κ q) v) (mfderiv RetTensorIR I Ψ (κ q) z)
   intro q v z
   have hb : Surjective (mfderiv RetTensorIR RetTensorIR κ q) :=
     (finiteRetainedCollarCoreMap_mfderiv_bijective I Fact.out transitionEnd_pos hδ f hf hdisj hs R b hB
       (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le q).2
-  obtain ⟨v₀, rfl⟩ := hb v
-  obtain ⟨z₀, rfl⟩ := hb z
+  obtain ⟨v₀, hv⟩ := hb v
+  obtain ⟨z₀, hz⟩ := hb z
   have hΦd (u : TangentSpace RetTensorIR q) :
       mfderiv RetTensorIR (𝓡 3) (Φ ∘ κ) q u =
         mfderiv RetTensorIR (𝓡 3) Φ (κ q) (mfderiv RetTensorIR RetTensorIR κ q u) :=
@@ -96,7 +100,13 @@ theorem finiteFullPreparedMetric_retainedCore_collar (b : RetTensorGB) :
         mfderiv RetTensorIR I Ψ (κ q) (mfderiv RetTensorIR RetTensorIR κ q u) :=
     congrArg (fun A : (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) →L[ℝ] E => A u)
       (mfderiv_comp q (hΨ.mdifferentiableAt (by simp)) (hκ.mdifferentiableAt (by simp)))
-  have h := finiteFullPreparedMetric_closed_collar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b q v₀ z₀
-  rw [hΦd, hΦd, hΨd, hΨd] at h
-  exact h
+  have h :
+      gRet.inner (Φ (κ q))
+        (mfderiv RetTensorIR (𝓡 3) (Φ ∘ κ) q v₀)
+        (mfderiv RetTensorIR (𝓡 3) (Φ ∘ κ) q z₀) =
+      g.inner (Ψ (κ q))
+        (mfderiv RetTensorIR I (Ψ ∘ κ) q v₀)
+        (mfderiv RetTensorIR I (Ψ ∘ κ) q z₀) :=
+    finiteFullPreparedMetric_closed_collar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b q v₀ z₀
+  simpa only [hΦd, hΨd, hv, hz] using h
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

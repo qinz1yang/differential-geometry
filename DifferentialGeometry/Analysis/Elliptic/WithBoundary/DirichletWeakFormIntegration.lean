@@ -390,7 +390,11 @@ theorem eq_dirichletWeakFormCompl_of_heat_adjoint
       inner ℝ (smoothMulLp q a (H1ComplDirichletToLp q u)) (H1ComplDirichletToLp q v) +
       F v := by
   refine UniformSpace.Completion.induction_on (α := SmoothScalarDirichlet q) v
-    (isClosed_eq (by fun_prop) (by fun_prop)) ?_
+    (isClosed_eq ℓ.continuous
+      ((((dirichletWeakFormCompl h 0 0 0 (by intro x; simp) hCg hequiv
+        Cv hCv0 hCvtop hvol u).continuous.comp
+          (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap h q)).continuous).sub
+            (continuous_const.inner (H1ComplDirichletToLp q).continuous)).add F.continuous)) ?_
   intro v
   change ℓ (smoothToH1ComplDirichlet q v) =
     dirichletWeakFormCompl h 0 0 0 (by intro x; simp) hCg hequiv Cv hCv0 hCvtop hvol u

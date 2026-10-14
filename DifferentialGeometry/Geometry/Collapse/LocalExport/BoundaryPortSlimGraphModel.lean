@@ -302,10 +302,12 @@ theorem sum_cgpTag_le_SGP3_BAUGP (i : L.slim.finite_centres.toFinset) (f : CGPTa
             j = i ∨ j.1 ∈ sgpSlimList_BAUGP L.slim i.1).card : ℝ) * c := by
           rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
       _ ≤ (Nc + 1) * c := by
-          refine mul_le_mul_of_nonneg_right ?_ hc
-          have := card_slim_listed_le_SGP3_BAUGP L i
-          linarith
-  nlinarith
+          exact mul_le_mul_of_nonneg_right
+            ((card_slim_listed_le_SGP3_BAUGP L i).trans (add_le_add hN le_rfl)) hc
+  calc
+    _ ≤ 0 + ((Nc + 1) * c + (0 + (c + 0))) :=
+      add_le_add h1 (add_le_add h2 (add_le_add h3 (add_le_add hzero h5)))
+    _ = (Nc + 2) * c := by ring
 
 
 omit [CompleteSpace X] [SigmaCompactSpace X] in
@@ -369,27 +371,26 @@ theorem sgpSlimModelBlock_iteratedFDeriv_le_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ 
   have hB := one_le_sgpBlockBound
   by_cases hji : j = i
   · have hf : sgpSlimModelBlock_BAUGP L i sgn c j = fun a => WithLp.toLp 2 (planeAxis a, (1 : ℝ)) :=
-      funext fun a => by simp [sgpSlimModelBlock_BAUGP, hji]
+      funext fun a => by simp only [sgpSlimModelBlock_BAUGP, ite_eq_left hji]
     rw [hf, ite_eq_left (Or.inl hji)]
     exact (own_block_derivative_bounds_SGP3 a hn1 hn).trans hB
   by_cases hjl : j.1 ∈ sgpSlimList_BAUGP L.slim i.1
   · have hf : sgpSlimModelBlock_BAUGP L i sgn c j = fun a => sgpBlockEmbed
         (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (sgn j.1 * a + c j.1)) :=
-      funext fun a => by simp [sgpSlimModelBlock_BAUGP, hji, hjl]
+      funext fun a => by simp only [sgpSlimModelBlock_BAUGP, ite_eq_right hji, ite_eq_left hjl]
     rw [hf, ite_eq_left (Or.inr hjl)]
-    have hs := (sgpSlimList_bounds_BAUGP L (by linarith) hΛ hLΛ hjl).2.1
-    have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
+    have hs := (sgpSlimList_bounds_BAUGP L (lt_of_lt_of_le zero_lt_one hΔ) hΛ hLΛ hjl).2.1
+    have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
     have hP := le_max_left sgpProfileBound zeroProfileBound
     refine (affine_block_derivative_bounds_SGP3 ((contDiff_sgpModelBlock _ _).of_le (by simp))
-      (by linarith [sgpProfileBound_spec.1])
+      (by linarith only [sgpProfileBound_spec.1])
       (fun y => (sgpModelBlock_derivative_bounds hℓ hs.le y).1)
       (fun y => (sgpModelBlock_derivative_bounds hℓ hs.le y).2) (hsgn j.1) a hn1 hn).trans ?_
     unfold sgpBlockBound
-    linarith
+    linarith only [hP]
   · have hf : sgpSlimModelBlock_BAUGP L i sgn c j = fun _ => 0 :=
-      funext fun a => by simp [sgpSlimModelBlock_BAUGP, hji, hjl]
-    rw [hf, zero_block_iteratedFDeriv_SGP3 a hn1]
-    split_ifs <;> linarith
+      funext fun a => by simp only [sgpSlimModelBlock_BAUGP, ite_eq_right hji, ite_eq_right hjl]
+    rw [hf, zero_block_iteratedFDeriv_SGP3 a hn1, ite_eq_right (not_or.mpr ⟨hji, hjl⟩)]
 
 
 
@@ -408,23 +409,29 @@ theorem sgpZeroModelBlock_iteratedFDeriv_le_BAUGP (i : L.slim.finite_centres.toF
   · have hf : sgpZeroModelBlock_BAUGP L Z i zsgn zc k = fun a => sgpBlockEmbed (zeroModelBlock
         ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i.1)
         (zsgn k.1 * a + zc k.1)) :=
-      funext fun a => by simp [sgpZeroModelBlock_BAUGP, hm]
+      funext fun a => by simp only [sgpZeroModelBlock_BAUGP, ite_eq_left hm]
     rw [hf, ite_eq_left hm]
     have hs := hs0 hm
     have hP := le_max_right sgpProfileBound zeroProfileBound
     refine (affine_block_derivative_bounds_SGP3 ((contDiff_zeroModelBlock _).of_le (by simp))
-      (by linarith [zeroProfileBound_spec.1])
+      (by linarith only [zeroProfileBound_spec.1])
       (fun y => (zeroModelBlock_derivative_bounds hs y).1)
       (fun y => (zeroModelBlock_derivative_bounds hs y).2) (hzsgn k.1) a hn1 hn).trans ?_
     unfold sgpBlockBound
-    linarith
+    linarith only [hP]
   · have hf : sgpZeroModelBlock_BAUGP L Z i zsgn zc k = fun _ => 0 :=
-      funext fun a => by simp [sgpZeroModelBlock_BAUGP, hm]
+      funext fun a => by simp only [sgpZeroModelBlock_BAUGP, ite_eq_right hm]
     rw [hf, zero_block_iteratedFDeriv_SGP3 a hn1, ite_eq_right hm]
 
 
 
 
+
+private theorem sgp_sq_ite_zero_BAUGP (p : Prop) [Decidable p] (B : ℝ) :
+    (if p then B else 0) ^ 2 = if p then B ^ 2 else 0 := by
+  by_cases hp : p
+  · simp only [ite_eq_left hp]
+  · simp only [ite_eq_right hp, zero_pow (by decide : (2 : ℕ) ≠ 0)]
 
 /-- The iterated derivatives of the full model graph (kernel of the two `sgp04_*model_bounds`). -/
 theorem sgpFullGraph_iteratedFDeriv_le_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
@@ -437,13 +444,14 @@ theorem sgpFullGraph_iteratedFDeriv_le_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       k₁ = k₂) (a : ℝ) {n : ℕ} (hn1 : 1 ≤ n) (hn : n ≤ 2) :
     ‖iteratedFDeriv ℝ n (sgpFullGraph_BAUGP L Z i sgn c zsgn zc) a‖ ≤ sgpGraphBound := by
   classical
-  have hΔ0 : 0 < Δ := by linarith
-  have hB := one_le_sgpBlockBound
-  let bd : CGPTag_BAUGP L Z → ℝ
-    | .inr (.inl j) => if j = i ∨ j.1 ∈ sgpSlimList_BAUGP L.slim i.1 then sgpBlockBound else 0
-    | .inr (.inr (.inr (.inl k))) => if sgpZeroMeets_BAUGP Z (Δ := Δ) (ρ := ρ) i.1 k.1
-        ((Set.Finite.mem_toFinset _).mp k.2) then sgpBlockBound else 0
-    | _ => 0
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
+  let bd : CGPTag_BAUGP L Z → ℝ :=
+    Sum.elim (fun _ => 0) (Sum.elim
+      (fun j => if j = i ∨ j.1 ∈ sgpSlimList_BAUGP L.slim i.1 then sgpBlockBound else 0)
+      (Sum.elim (fun _ => 0) (Sum.elim
+        (fun k => if sgpZeroMeets_BAUGP Z (Δ := Δ) (ρ := ρ) i.1 k.1
+          ((Set.Finite.mem_toFinset _).mp k.2) then sgpBlockBound else 0)
+        (fun _ => 0))))
   have hbd : ∀ t, ‖iteratedFDeriv ℝ n (sgpFullTag_BAUGP L Z i sgn c zsgn zc t) a‖ ≤ bd t := by
     intro t
     rcases t with j | j | j | k | bb
@@ -457,15 +465,16 @@ theorem sgpFullGraph_iteratedFDeriv_le_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hN := sgpSlimList_ncard_le_ZERO_BAUGP L hΔ0 hΛ hLΛ i.1
   have hN0 : (0 : ℝ) ≤ ((sgpSlimList_BAUGP L.slim i.1).ncard : ℝ) := Nat.cast_nonneg _
   have hsum : ∑ t, bd t ^ 2 ≤ (((sgpSlimList_BAUGP L.slim i.1).ncard : ℝ) + 2) * sgpBlockBound ^ 2 := by
-    refine sum_cgpTag_le_SGP3_BAUGP L Z i (fun t => bd t ^ 2) (by positivity) (fun j => by simp [bd])
-      (fun j => ?_) (fun j => by simp [bd]) ?_ (fun bb => by simp [bd]) le_rfl
+    have hzero_sq : (0 : ℝ) ^ 2 ≤ 0 := le_of_eq (zero_pow (by decide : (2 : ℕ) ≠ 0))
+    refine sum_cgpTag_le_SGP3_BAUGP L Z i (fun t => bd t ^ 2) (sq_nonneg sgpBlockBound)
+      (fun _ => hzero_sq) (fun j => ?_) (fun _ => hzero_sq) ?_ (fun _ => hzero_sq) le_rfl
     · change (if j = i ∨ j.1 ∈ sgpSlimList_BAUGP L.slim i.1 then sgpBlockBound else 0) ^ 2 ≤ _
-      split_ifs <;> simp
-    · refine sum_zeroTag_le_SGP3_BAUGP Z i.1 _ (by positivity) (fun k => ?_)
+      exact le_of_eq (sgp_sq_ite_zero_BAUGP _ sgpBlockBound)
+    · refine sum_zeroTag_le_SGP3_BAUGP Z i.1 _ (sq_nonneg sgpBlockBound) (fun k => ?_)
         (fun k₁ k₂ h₁ h₂ => Subtype.ext (huniq _ _ _ _ h₁ h₂))
       change (if sgpZeroMeets_BAUGP Z (Δ := Δ) (ρ := ρ) i.1 k.1 ((Set.Finite.mem_toFinset _).mp k.2)
         then sgpBlockBound else 0) ^ 2 ≤ _
-      split_ifs <;> simp
+      exact le_of_eq (sgp_sq_ite_zero_BAUGP _ sgpBlockBound)
   exact hmain.trans ((Real.sqrt_le_sqrt hsum).trans (sqrt_count_le_sgpGraphBound hN0 hN))
 
 

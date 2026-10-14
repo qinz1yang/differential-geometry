@@ -384,10 +384,11 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_energy
   have hexForm := exists_local_dirichlet_bilinear_form_family q hG
     isCompact_Icc (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s
   let form := Classical.choose hexForm
-  have hform := (Classical.choose_spec hexForm).1
-  have hformm := (Classical.choose_spec hexForm).2.1
-  let CF := Classical.choose (Classical.choose_spec hexForm).2.2
-  have hCF := (Classical.choose_spec (Classical.choose_spec hexForm).2.2).2
+  have hformData := Classical.choose_spec hexForm
+  have hform := hformData.1
+  have hformm := hformData.2.1
+  let CF := Classical.choose hformData.2.2
+  have hCF := (Classical.choose_spec hformData.2.2).2
   have hexCoerc := exists_local_dirichlet_integral_lower_bound q hG
     isCompact_Icc (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s
   let c := Classical.choose hexCoerc
@@ -395,12 +396,11 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_energy
   have hcoerc := (Classical.choose_spec hexCoerc).2
   intro μ ν ρ σ r A U V
   classical
-  have hex := hu.exists_timeH1_cutoff_gradient_dual_deriv hXcont hacont α hΩ hΩc hΩs hXsmooth
-    ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs
-  let R := hex.choose
-  let H := hex.choose_spec.choose
-  let F := hex.choose_spec.choose_spec.choose
-  have hp := hex.choose_spec.choose_spec.choose_spec
+  obtain ⟨R, hRpacket⟩ :=
+    hu.exists_timeH1_cutoff_gradient_dual_deriv hXcont hacont α hΩ hΩc hΩs hXsmooth
+      ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs
+  obtain ⟨H, hHpacket⟩ := hRpacket
+  obtain ⟨F, hp⟩ := hHpacket
   have hR := hp.1
   have hH := hp.2.1
   have hHsym := hp.2.2.1
@@ -409,7 +409,9 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_energy
   have hsource := hp.2.2.2.2.2
   refine ⟨R, H, F, hR, hH, hHsym, hF, hfixed, ?_⟩
   intro C Q B E
-  obtain ⟨hQ, hB, htimeH1⟩ := hsource
+  have hQ := hsource.1
+  have hB := hsource.2.1
+  have htimeH1 := hsource.2.2
   refine ⟨hQ, hB, c, hc, ?_⟩
   intro k
   have hμ : μ = volume.restrict (Icc t₀ t₁) := Measure.restrict_restrict_of_subset htime

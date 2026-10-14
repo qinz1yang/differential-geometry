@@ -30,9 +30,9 @@ private theorem mfderiv_proj_comp
     (v : TangentSpace I₃ x) :
     mfderiv I₃ I ((UniversalCover.proj : UniversalCover M → M) ∘ f) x v =
       mfderiv I₃ I f x v := by
-  rw [mfderiv_comp_apply x (UniversalCover.hasMFDerivAt_proj (I := I) (f x)).mdifferentiableAt
-    hf v, (UniversalCover.hasMFDerivAt_proj (I := I) (f x)).mfderiv]
-  rfl
+  have hp := UniversalCover.hasMFDerivAt_proj (I := I) (f x)
+  exact (mfderiv_comp_apply x hp.mdifferentiableAt hf v).trans
+    (congrArg (fun L : E₃ →L[ℝ] E₃ => L (mfderiv I₃ I f x v)) hp.mfderiv)
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

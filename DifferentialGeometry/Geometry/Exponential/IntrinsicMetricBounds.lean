@@ -54,7 +54,7 @@ theorem intrFrameMetric_bound_of_rm04
   let κ : ℝ := 1 / (4 * (Real.exp 1 + 1))
   have hC : 0 ≤ C := mul_nonneg (Real.sqrt_nonneg _) hK
   have hκ : 0 < κ := by dsimp only [κ]; positivity
-  have hC1 : 0 < C + 1 := by linarith
+  have hC1 : 0 < C + 1 := add_pos_of_nonneg_of_pos hC zero_lt_one
   have hexp : 0 < Real.exp 1 + 1 := by positivity
   have hκeval : κ * (Real.exp 1 + 1) = 1 / 4 := by
     dsimp only [κ]
@@ -62,7 +62,7 @@ theorem intrFrameMetric_bound_of_rm04
   have hκ1 : κ ≤ 1 := by
     dsimp only [κ]
     apply (div_le_iff₀ (show 0 < 4 * (Real.exp 1 + 1) by positivity)).2
-    nlinarith [Real.exp_pos (1 : ℝ)]
+    linarith only [Real.exp_pos (1 : ℝ)]
   have hr : 0 < intrinsicNormalMetricRadius (Module.finrank ℝ E) K :=
     intrinsicNormalMetricRadius_pos _ _ hK
   have hzNorm : ‖z‖ < intrinsicNormalMetricRadius (Module.finrank ℝ E) K := by
@@ -85,7 +85,8 @@ theorem intrFrameMetric_bound_of_rm04
     calc
       C * ‖z‖ ^ 2 ≤ C * (κ / (C + 1)) := mul_le_mul_of_nonneg_left hsq hC
       _ ≤ (C + 1) * (κ / (C + 1)) :=
-        mul_le_mul_of_nonneg_right (by linarith) (div_pos hκ hC1).le
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one)
+          (div_pos hκ hC1).le
       _ = κ := by field_simp [hC1.ne']
   have hk1 : k ≤ 1 := hkκ.trans hκ1
   have herr : gronwallBound 0 (max k 1) k 1 ≤ 1 / 4 := by
@@ -94,7 +95,7 @@ theorem intrFrameMetric_bound_of_rm04
       div_one, one_mul]
     calc
       k * (Real.exp 1 - 1) ≤ k * (Real.exp 1 + 1) :=
-        mul_le_mul_of_nonneg_left (by linarith) hk0
+        mul_le_mul_of_nonneg_left (by linarith only) hk0
       _ ≤ κ * (Real.exp 1 + 1) := mul_le_mul_of_nonneg_right hkκ hexp.le
       _ = 1 / 4 := hκeval
   have hscale : gronwallBound 0 (max k 1) (k * ‖v‖) 1 =
@@ -120,10 +121,10 @@ theorem intrFrameMetric_bound_of_rm04
   let J : TangentSpace I q := intrinsicJacobi (I := I) g hEnorm p u w 1
   have hsqrtU : Real.sqrt (g.inner q J J) ≤ (5 / 4 : ℝ) * ‖v‖ := by
     change Real.sqrt (g.inner q J J) ≤ _ at hu1
-    linarith
+    linarith only [hu1, herror]
   have hsqrtL : (3 / 4 : ℝ) * ‖v‖ ≤ Real.sqrt (g.inner q J J) := by
     change _ ≤ Real.sqrt (g.inner q J J) at hl1
-    linarith
+    linarith only [hl1, herror]
   have hnonneg : 0 ≤ g.inner q J J := by
     rcases eq_or_ne J 0 with hJ | hJ
     · simp [hJ]
@@ -139,7 +140,9 @@ theorem intrFrameMetric_bound_of_rm04
     rw [intrinsicFrameCLM_apply]
     rfl
   rw [heq]
-  constructor <;> nlinarith [sq_nonneg ‖v‖]
+  constructor
+  · nlinarith only [hLsq, sq_nonneg ‖v‖]
+  · nlinarith only [hUsq, sq_nonneg ‖v‖]
 
 end DifferentialGeometry.Geometry.Riemannian
 

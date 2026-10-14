@@ -152,34 +152,32 @@ theorem exists_lp_weak_gradient_source_spatial_derivative
     change S k p = DF k p +
       (∑ i, ∑ j, (B k i j p * H i j p + C k i j p * K i p)) -
         (r k p * R p + s k p * U p) at hp
-    rw [hp]
+    refine hp.trans ?_
     change _ = ∑ i : ((Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)) ⊕
       (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN))) ⊕ (Unit ⊕ Bool),
         Q k i p * Y k i p
-    rw [Fintype.sum_sum_type, Fintype.sum_sum_type, Fintype.sum_sum_type]
-    simp only [Q, Y, Fintype.sum_prod_type,
+    simp only [Fintype.sum_sum_type, Q, Y, Fintype.sum_prod_type,
       Fintype.sum_bool, Fintype.sum_unique, Sum.elim_inl, Sum.elim_inr,
       Bool.false_eq_true, ↓reduceIte, one_mul]
-    simp_rw [Finset.sum_add_distrib]
-    ring
+    simp_rw [Finset.sum_add_distrib, neg_mul]
+    abel
   obtain ⟨DS, hDS, hDSformula, _⟩ :=
     Sobolev.Euclidean.exists_lp_spatial_weak_partials_of_ae_eq_finite_sum_family
       hΩ S Y DY Q hQ hDQ hQslice hY hSsum
   refine ⟨DS, hDS, ?_⟩
   intro k l
   filter_upwards [hDSformula k l] with p hp
-  rw [hp]
+  refine hp.trans ?_
   change (∑ i : ((Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN)) ⊕
     (Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN))) ⊕ (Unit ⊕ Bool),
       (Q k i p * DY k i l p + fderiv ℝ (fun x => Q k i (p.1, x)) p.2
         (EuclideanSpace.single l 1) * Y k i p)) = _
-  rw [Fintype.sum_sum_type, Fintype.sum_sum_type, Fintype.sum_sum_type]
-  simp only [Q, Y, DY, Fintype.sum_prod_type,
+  simp only [Fintype.sum_sum_type, Q, Y, DY, Fintype.sum_prod_type,
     Fintype.sum_bool, Fintype.sum_unique, Sum.elim_inl, Sum.elim_inr,
       Bool.false_eq_true, ↓reduceIte,
     fderiv_const_apply, zero_apply, zero_mul, one_mul, add_zero,
     fderiv_fun_neg, neg_apply, neg_mul]
   simp_rw [Finset.sum_add_distrib]
-  ring
+  abel
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

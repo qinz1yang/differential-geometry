@@ -118,10 +118,13 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   have hstrong := strong_necks_of_cutoff_class P₀ g₀
   have hfine := fineCutNeckSupplyStrong_holds P₀ g₀
   obtain ⟨ε₁, hε₁, hε₁', eta, εcone, heta, hεcone, hsupply⟩ := hfine
-  obtain ⟨εs, hεs, -, hstrong⟩ := hstrong ε₁ hε₁ hε₁'
-  obtain ⟨εP, εF, hεP, hεPη, hεF, hεF11, hF⟩ := hF P₀ g₀ eta heta
+  specialize hstrong ε₁ hε₁ hε₁'
+  obtain ⟨εs, hεs, -, hstrong⟩ := hstrong
+  specialize hF P₀ g₀ eta heta
+  obtain ⟨εP, εF, hεP, hεPη, hεF, hεF11, hF⟩ := hF
   intro B εbar hB hεbar
-  obtain ⟨phi, δA, ρA, εA, hphi, hδA, hρA, hεA, hpinch⟩ := hpinch B hB
+  specialize hpinch B hB
+  obtain ⟨phi, δA, ρA, εA, hphi, hδA, hρA, hεA, hpinch⟩ := hpinch
   intro Ctime
   obtain ⟨ε, hε, hεbarε, hεεF, hεcone', hεs'⟩ :
       ∃ ε : ℝ, 0 < ε ∧ ε ≤ εbar ∧ ε ≤ εF ∧ ε ≤ εcone ∧ ε ≤ εs :=
@@ -132,11 +135,12 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   refine ⟨ε, hε, hεεF.trans_lt hεF11, hεbarε, ?_⟩
   intro C1 C2 C1s C2s qcan τmin δmax ρmax εcap Dcap mcap Cgrad κ a₀ hC1 hC2 hC1s hC2s hqcan hτ
     hδmax hρmax hεcap hDcap hκ ha₀
+  specialize hstrong B ε hB hε hεs' C1 C2 C1s C2s qcan τmin Ctime Cgrad κ phi hC1 hC2
+    hC1s hC2s hqcan hτ hκ hphi
   obtain ⟨C1h, C2h, qh, δh, ρh, εh, Dh, mh, hC1h, hC2h, hqh, hδh, hρh, hεh, -, hstrong⟩ :=
-    hstrong B ε hB hε hεs' C1 C2 C1s C2s qcan τmin Ctime Cgrad κ phi hC1 hC2 hC1s hC2s hqcan hτ
-      hκ hphi
+    hstrong
   have hqh0 : 0 < qh := hqcan.trans_le hqh
-  have hsupply := hsupply κ C1h C2h qh a₀ Ctime Cgrad ε hκ hC1h hC2h hqh0 ha₀ hε hεcone'
+  specialize hsupply κ C1h C2h qh a₀ Ctime Cgrad ε hκ hC1h hC2h hqh0 ha₀ hε hεcone'
   obtain ⟨r, hr⟩ : ∃ r : ℝ, StandardCap.transitionEnd + (1 / 1000 : ℝ)⁻¹ + 1 < r :=
     ⟨_, lt_add_one _⟩
   obtain ⟨Dtrace, hDtrace⟩ : ∃ Dtrace : ℝ, 64 * (r + (1 / 1000 : ℝ)⁻¹) < Dtrace :=
@@ -145,18 +149,19 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
       ∃ Dbig : ℝ, Dtrace + 1 ≤ Dbig ∧ Dcap ≤ Dbig ∧ Dh ≤ Dbig :=
     ⟨max (max Dcap (Dtrace + 1)) Dh, (le_max_right _ _).trans (le_max_left _ _),
       (le_max_left _ _).trans (le_max_left _ _), le_max_right _ _⟩
-  obtain ⟨εold, δold, hεold, hδold, hF⟩ :=
-    hF Dtrace Dbig r (1 / 1000) Ctime hDbigT (by norm_num) le_rfl hr hDtrace
+  specialize hF Dtrace Dbig r (1 / 1000) Ctime hDbigT (by norm_num) le_rfl hr hDtrace
+  obtain ⟨εold, δold, hεold, hδold, hF⟩ := hF
   obtain ⟨acc, hacc, haccold, hacccap, hacch, haccA⟩ :
       ∃ acc : ℝ, 0 < acc ∧ acc ≤ εold ∧ acc ≤ εcap ∧ acc ≤ εh ∧ acc ≤ εA :=
     ⟨min (min εold εcap) (min εh εA), lt_min (lt_min hεold hεcap) (lt_min hεh hεA),
       (min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _),
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
-  have hc0 : 0 < c := by linarith
+  have hc0 : 0 < c := (by norm_num : (0 : ℝ) < 4).trans_le hc.1
   obtain ⟨δb, hδb, hδbold, hδbmax, hδbh, hδbA, hδbc⟩ :
       ∃ δb : ℝ, 0 < δb ∧ δb ≤ δold ∧ δb ≤ δmax ∧ δb ≤ δh ∧ δb ≤ δA ∧ δb ≤ (2 * c)⁻¹ :=
     ⟨min (min δold δmax) (min δh (min δA (2 * c)⁻¹)),
-      lt_min (lt_min hδold hδmax) (lt_min hδh (lt_min hδA (by positivity))),
+      lt_min (lt_min hδold hδmax)
+        (lt_min hδh (lt_min hδA (inv_pos.mpr (mul_pos (by norm_num) hc0)))),
       (min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _),
       (min_le_right _ _).trans (min_le_left _ _),
       (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)),
@@ -165,17 +170,20 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
       ∃ m : ℕ, mcap ≤ m ∧ ⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2 ≤ m ∧ mh ≤ m :=
     ⟨max (max mcap (⌈(1 / 1000 : ℝ)⁻¹⌉₊ + 2)) mh, (le_max_left _ _).trans (le_max_left _ _),
       (le_max_right _ _).trans (le_max_left _ _), le_max_right _ _⟩
-  obtain ⟨δ, εcut, -, -, hδη, hεcut, -, hF⟩ := hF mord acc hacc δb hδb
+  specialize hF mord acc hacc δb hδb
+  obtain ⟨δ, εcut, -, -, hδη, hεcut, -, hF⟩ := hF
   have hεc : 0 < min εcut (1 / 4) := lt_min hεcut (by norm_num)
-  obtain ⟨Kfine, hK, hsupply⟩ :=
-    hsupply (min εcut (1 / 4)) hεc ((min_le_right _ _).trans_lt (by norm_num))
-  obtain ⟨C, Λ, -, -, hF⟩ := hF C1s C2s hC2s
+  specialize hsupply (min εcut (1 / 4)) hεc ((min_le_right _ _).trans_lt (by norm_num))
+  obtain ⟨Kfine, hK, hsupply⟩ := hsupply
+  specialize hF C1s C2s hC2s
+  obtain ⟨C, Λ, -, -, hF⟩ := hF
   obtain ⟨ρb, hρb, hρbmax, hρbh, hρbA⟩ :
       ∃ ρb : ℝ, 0 < ρb ∧ ρb ≤ ρmax ∧ ρb ≤ ρh ∧ ρb ≤ ρA :=
     ⟨min ρmax (min ρh ρA), lt_min hρmax (lt_min hρh hρA), min_le_left _ _,
       (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
-  obtain ⟨Q, v, -, hv, -, hF⟩ := hF qh (1 / 2 * ρb) 1 Kfine hqh0 (by positivity) one_pos
+  specialize hF qh (1 / 2 * ρb) 1 Kfine hqh0 (mul_pos (by norm_num) hρb) one_pos
     (zero_le_one.trans hK)
+  obtain ⟨Q, v, -, hv, -, hF⟩ := hF
   obtain ⟨p₀, hpf, hpD, hpm, hpa, hpc, hpδ, hpρ, hpp⟩ : ∃ p₀ : CutoffParameters,
       p₀.fixed = fixed ∧ p₀.modelRadius = Dbig ∧ p₀.modelOrder = mord ∧
       p₀.modelAccuracy = acc ∧ p₀.recenterConstant = c ∧
@@ -216,11 +224,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
   have hspatF : G.SpatiallyCanonicalBefore εF C1s C2s qh s := fun y t ht hR =>
     G.spatiallyCanonicalBefore_mono_eps hεεF hεF11 hspatG y t ht (hqh.trans_lt hR)
   have hs0 : 0 ≤ s := (H.toHistory.time_nonneg _).trans G.lt.le
-  obtain ⟨ρ, hρ, hρle, -, -, -, -, P, -, -, -, -, -, Qout, E, hOld, K', initialK, i, parameters,
-      n, δO, kO, NO, hδO, rot, hmark, side, hord, hδ1, Nrec, eO, -, hEG, hEL, hbfr, -, -, -, -,
-      -, -, hi, -, -, -, -, -, happend, hpδ', -, hpρ', hpf', hpc', hpm', hpD', hpa', -, -, -,
-      -, -, -, hrecord, hvol, -, hDistance⟩ :=
-    hF p₀ hpD (hpm ▸ hmtol) (hpa ▸ haccold) H initial hend ρb hclassF s G L hsing p₀ hG
+  specialize hF p₀ hpD (hpm ▸ hmtol) (hpa ▸ haccold) H initial hend ρb hclassF s G L hsing p₀ hG
       (fun j y t ht hy => hderH j y t ht (hqh.trans_lt hy))
       (fun y t ht hy => hderG y t ht (hqh.trans_lt hy))
       (by change _ ≤ p₀.delta s * p₀.neckRadius s; rw [hpδ, hpρ])
@@ -231,8 +235,19 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
           (fun j y t ht hy => hgradH j y t ht (hqh.trans_lt hy)) hstrongEv hncH G L hsing
           (p₀.withNeckRadius ρ' hρ') hG (fun y t ht hy => hderG y t ht (hqh.trans_lt hy))
           (fun y t ht hy => hgradG y t ht (hqh.trans_lt hy)) hstrongG hncG P' hεPη Q hKQ))
+  clear * - hF hpf hpD hpm hpa hpc hclass hδη hpρ hs0
+  obtain ⟨ρ, hρ, hρle, -, -, -, -, P, -, -, -, -, -, Qout, E, hOld, K', initialK, i, parameters,
+      n, δO, kO, NO, hδO, rot, hmark, side, hord, hδ1, Nrec, eO, -, hEG, hEL, hbfr, -, -, -, -,
+      -, -, hi, -, -, -, -, -, happend, hpδ', -, hpρ', hpf', hpc', hpm', hpD', hpa', -, -, -,
+      -, -, -, hrecord, hvol, -, hDistance⟩ := hF
   obtain ⟨Record, -, -, -, -, hwin, hcoordinates, hdeep, hstdE, -, -⟩ := hrecord
   obtain ⟨Eappend, hOldAppend, hInitial, hHEq, hK⟩ := happend
+  have hDistanceE : parameters.modelAccuracy ≤ 1 / 2 →
+      standardCapL + 1 ≤ parameters.modelRadius → E.HasUniformDistanceScalar Cdist :=
+    fun hacc hD => (hDistance hacc hD).1
+  clear * - hpf hpD hpm hpa hpc hclass hδη hpρ hs0 hρle hpδ' hpρ' hpf' hpc' hpm'
+    hpD' hpa' hvol hDistanceE hEG hEL hbfr hi hwin hcoordinates hdeep hstdE hHEq hK
+    hInitial hOldAppend
   have hEE := eq_of_heq hHEq
   subst hEE
   subst hK
@@ -250,7 +265,7 @@ theorem exists_uniform_scaffold_surgery_step_with_radial_coordinates_with_distan
       ((congrFun hpδ' s).le.trans hδη)
       ((congrFun hpρ' s).le.trans ((hρle s hs0).trans (congrFun hpρ s).le))
   · intro hacc hD
-    exact distanceScalar_toRetainedCoreEvent Eappend hOldAppend (hDistance hacc hD).1
+    exact distanceScalar_toRetainedCoreEvent Eappend hOldAppend (hDistanceE hacc hD)
   · exact exists_compact_volume_debit_of_incoming_eq Eappend G L hEG hEL _ hvol
 
 /-- Forget the distance certificate from the same producer result. -/

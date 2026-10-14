@@ -645,6 +645,50 @@ theorem lExp_mem_ball
     hdom hE hEC
   exact hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 hreach)
 
+private theorem regularized_metric_argument_le {A rho eps r : Real}
+    (hA : 0 ≤ A) (heps : 0 ≤ eps)
+    (hepsM : eps ≤ 1 / (8 * (A * rho ^ 2 + 1)))
+    (hrSq : r ^ 2 ≤ rho ^ 2) :
+    2 * A * eps * r ^ 2 ≤ 1 / 4 := by
+  have hden : 0 < A * rho ^ 2 + 1 :=
+    add_pos_of_nonneg_of_pos (mul_nonneg hA (sq_nonneg rho)) zero_lt_one
+  have hscale : eps * (A * rho ^ 2 + 1) ≤ 1 / 8 := by
+    calc
+      eps * (A * rho ^ 2 + 1) ≤
+          (1 / (8 * (A * rho ^ 2 + 1))) * (A * rho ^ 2 + 1) :=
+        mul_le_mul_of_nonneg_right hepsM hden.le
+      _ = 1 / 8 := by field_simp [hden.ne']
+  have hAr : A * r ^ 2 ≤ A * rho ^ 2 :=
+    mul_le_mul_of_nonneg_left hrSq hA
+  have hsmall : eps * (A * r ^ 2) ≤ 1 / 8 := by
+    calc
+      eps * (A * r ^ 2) ≤ eps * (A * rho ^ 2) :=
+        mul_le_mul_of_nonneg_left hAr heps
+      _ ≤ eps * (A * rho ^ 2 + 1) :=
+        mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) heps
+      _ ≤ 1 / 8 := hscale
+  nlinarith only [hsmall]
+
+private theorem sqrt_lt_two_of_le_four_thirds {Q : Real}
+    (hQ : 0 ≤ Q) (hQle : Q ≤ 4 / 3) : Real.sqrt Q < 2 := by
+  have hsq := Real.sq_sqrt hQ
+  nlinarith only [hQle, hsq, Real.sqrt_nonneg Q]
+
+private theorem regularized_energy_reach_lt_half {eps r t : Real}
+    (heps : 0 < eps) (hr : 0 < r) (ht : 0 < t)
+    (htSq : t ^ 2 ≤ eps * r ^ 2) :
+    Real.sqrt (Real.sqrt (t ^ 2)) * Real.sqrt (t / (6 * eps)) < r / 2 := by
+  have hC0 : 0 ≤ t / (6 * eps) :=
+    div_nonneg ht.le (mul_nonneg (by norm_num) heps.le)
+  have hepsr : 0 < eps * r ^ 2 := mul_pos heps (sq_pos_of_pos hr)
+  have hleft0 : 0 ≤ Real.sqrt (Real.sqrt (t ^ 2)) * Real.sqrt (t / (6 * eps)) :=
+    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  apply (sq_lt_sq₀ hleft0 (half_pos hr).le).1
+  rw [mul_pow, Real.sqrt_sq_eq_abs, abs_of_pos ht,
+    Real.sq_sqrt ht.le, Real.sq_sqrt hC0]
+  field_simp [heps.ne']
+  nlinarith only [htSq, hepsr]
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem lRegularizedRange_scale
@@ -677,7 +721,7 @@ theorem lRegularizedRange_scale
     lMetric_scale (I := J) S hS (time : Real) hrho hreg
   let epsM : Real := 1 / (8 * (A * rho ^ 2 + 1))
   have hden : 0 < A * rho ^ 2 + 1 := by
-    nlinarith [mul_nonneg hA (sq_nonneg rho)]
+    exact add_pos_of_nonneg_of_pos (mul_nonneg hA (sq_nonneg rho)) zero_lt_one
   have hepsM : 0 < epsM :=
     one_div_pos.mpr (mul_pos (by norm_num) hden)
   let eps₀ : Real := min epsS (min 1 epsM)
@@ -707,7 +751,7 @@ theorem lRegularizedRange_scale
     intro t ht
     apply hreg
     rw [hbSq] at ht
-    exact ⟨by linarith [ht.1, hepsr], ht.2⟩
+    exact ⟨(sub_le_sub_left hepsr (time : Real)).trans ht.1, ht.2⟩
   have hbdom : b ∈ lRegularizedDomain S (time : Real) B.center Z :=
     mem_lRegularizedDomain_of_time_slab S hS (time : Real) B.center Z b hbpos.le hslab
   let alpha : Real → N := lRegularizedCurve S (time : Real) B.center Z
@@ -715,26 +759,11 @@ theorem lRegularizedRange_scale
     simpa only [alpha] using
       (lRegularizedCurve_c1On S hS (time : Real) B.center Z hbdom).continuousOn
   let Q : Real := Real.exp (2 * A * eps * B.radius ^ 2)
-  have harg0 : 0 ≤ 2 * A * eps * B.radius ^ 2 := by positivity
-  have harg : 2 * A * eps * B.radius ^ 2 ≤ 1 / 4 := by
-    have hscale : eps * (A * rho ^ 2 + 1) ≤ 1 / 8 := by
-      calc
-        eps * (A * rho ^ 2 + 1) ≤ epsM * (A * rho ^ 2 + 1) :=
-          mul_le_mul_of_nonneg_right hepsM' hden.le
-        _ = 1 / 8 := by
-          dsimp only [epsM]
-          field_simp [hden.ne']
-    have hAr : A * B.radius ^ 2 ≤ A * rho ^ 2 :=
-      mul_le_mul_of_nonneg_left hrSq hA
-    have hsmall : eps * (A * B.radius ^ 2) ≤ 1 / 8 := by
-      calc
-        eps * (A * B.radius ^ 2) ≤ eps * (A * rho ^ 2) :=
-          mul_le_mul_of_nonneg_left hAr heps.le
-        _ ≤ eps * (A * rho ^ 2 + 1) := by
-          gcongr
-          linarith
-        _ ≤ 1 / 8 := hscale
-    nlinarith [hsmall]
+  have harg0 : 0 ≤ 2 * A * eps * B.radius ^ 2 :=
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hA) heps.le)
+      (sq_nonneg B.radius)
+  have harg : 2 * A * eps * B.radius ^ 2 ≤ 1 / 4 :=
+    regularized_metric_argument_le hA heps.le hepsM' hrSq
   have hQpos : 0 < Q := by
     dsimp only [Q]
     exact Real.exp_pos _
@@ -743,11 +772,11 @@ theorem lRegularizedRange_scale
       Q ≤ 1 / (1 - 2 * A * eps * B.radius ^ 2) :=
         by
           dsimp only [Q]
-          exact Real.exp_bound_div_one_sub_of_interval harg0 (by linarith [harg])
+          exact Real.exp_bound_div_one_sub_of_interval harg0
+            (harg.trans_lt (by norm_num))
       _ ≤ 4 / 3 := div_one_sub_le harg
-  have hsqrtQ : Real.sqrt Q < 2 := by
-    have hsq := Real.sq_sqrt hQpos.le
-    nlinarith [Real.sqrt_nonneg Q]
+  have hsqrtQ : Real.sqrt Q < 2 :=
+    sqrt_lt_two_of_le_four_thirds hQpos.le hQle
   let : RiemannianBundle (fun x : N ↦ TangentSpace J x) :=
     ⟨(S.base.metric (time : Real)).toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle F
@@ -793,7 +822,7 @@ theorem lRegularizedRange_scale
       exact (sq_le_sq₀ hq.1 hbpos.le).2 hq.2
     have hqt : (time : Real) - q ^ 2 ∈
         Icc ((time : Real) - eps * B.radius ^ 2) (time : Real) :=
-      ⟨by linarith [hqSq], by nlinarith [sq_nonneg q]⟩
+      ⟨sub_le_sub_left hqSq (time : Real), sub_le_self _ (sq_nonneg q)⟩
     have hquad : ∀ x (v : TangentSpace J x),
         (S.base.metric ((time : Real) - q ^ 2)).inner x v v ≤
           Q * (S.base.metric (time : Real)).inner x v v := by
@@ -820,7 +849,10 @@ theorem lRegularizedRange_scale
         rw [ENNReal.ofReal_mul (Real.sqrt_nonneg Q)]
       _ < ENNReal.ofReal B.radius :=
         (ENNReal.ofReal_lt_ofReal_iff B.radius_pos).2 (by
-          nlinarith [B.radius_pos, hsqrtQ])
+          calc
+            Real.sqrt Q * (B.radius / 2) < 2 * (B.radius / 2) :=
+              mul_lt_mul_of_pos_right hsqrtQ (half_pos B.radius_pos)
+            _ = B.radius := by ring)
   intro s hs
   have hsK : alpha s ∈ K := by
     by_contra hsK
@@ -849,7 +881,7 @@ theorem lRegularizedRange_scale
         constructor
         · have htSq : t ^ 2 ≤ b ^ 2 :=
             (sq_le_sq₀ ht.1.le hbpos.le).2 (ht.2.trans hs.2)
-          linarith [hq.1]
+          exact (sub_le_sub_left htSq (time : Real)).trans hq.1
         · exact hq.2
       exact mem_lRegularizedDomain_of_time_slab S hS (time : Real) B.center Z t ht.1.le htslab
     have hE := integrableOn_inner_lVelocity_lRegularizedCurve (I := J)
@@ -866,7 +898,7 @@ theorem lRegularizedRange_scale
           (hq.2.trans (ht.2.trans hs.2))
       have hqt : (time : Real) - q ^ 2 ∈
           Icc ((time : Real) - eps * B.radius ^ 2) (time : Real) :=
-        ⟨by linarith [hqSq], by nlinarith [sq_nonneg q]⟩
+        ⟨sub_le_sub_left hqSq (time : Real), sub_le_self _ (sq_nonneg q)⟩
       have hqSpeed := hspeed eps heps hepsS' B hBrho hB Z hZ q
         ⟨hq.1, hq.2.trans (ht.2.trans hs.2)⟩ (fun u hu ↦
           hmove u ⟨hu.1, hu.2.trans hq.2⟩)
@@ -913,22 +945,10 @@ theorem lRegularizedRange_scale
       ⟨B.center, B.radius / 2, half_pos B.radius_pos⟩
     have hreach : Real.sqrt (Real.sqrt (t ^ 2)) *
         Real.sqrt (t / (6 * eps)) < Bhalf.radius := by
-      have hC0 : 0 ≤ t / (6 * eps) :=
-        div_nonneg ht.1.le (mul_nonneg (by norm_num) heps.le)
       have htSq : t ^ 2 ≤ eps * B.radius ^ 2 := by
         rw [← hbSq]
         exact (sq_le_sq₀ ht.1.le hbpos.le).2 (ht.2.trans hs.2)
-      have hepsr : 0 < eps * B.radius ^ 2 :=
-        mul_pos heps (sq_pos_of_pos B.radius_pos)
-      have hleft0 : 0 ≤ Real.sqrt (Real.sqrt (t ^ 2)) *
-          Real.sqrt (t / (6 * eps)) := by positivity
-      have hright0 : 0 ≤ Bhalf.radius := Bhalf.radius_pos.le
-      apply (sq_lt_sq₀ hleft0 hright0).1
-      dsimp only [Bhalf]
-      rw [mul_pow, Real.sqrt_sq_eq_abs, abs_of_pos ht.1,
-        Real.sq_sqrt ht.1.le, Real.sq_sqrt hC0]
-      field_simp [heps.ne']
-      nlinarith [htSq]
+      exact regularized_energy_reach_lt_half heps B.radius_pos ht.1 htSq
     have hhalf := lExp_mem_ball (I := J) S hS time Bhalf Z (t ^ 2)
       (t / (6 * eps)) (by
         simpa only [Real.sqrt_sq_eq_abs, abs_of_pos ht.1] using htDom)

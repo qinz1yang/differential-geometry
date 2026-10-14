@@ -32,6 +32,37 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
+private theorem contMDiff_metric_mfderiv_pairing
+    [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
+    (g : SmoothRiemannianMetric I M) (f : E → M)
+    (hf : ContMDiff (modelWithCornersSelf ℝ E) I ∞ f) (v w : E) :
+    ContMDiff (modelWithCornersSelf ℝ E) 𝓘(ℝ, ℝ) ∞
+      (fun z : E => g.inner (f z)
+        (mfderiv (modelWithCornersSelf ℝ E) I f z v)
+        (mfderiv (modelWithCornersSelf ℝ E) I f z w)) := by
+  let D := modelWithCornersSelf ℝ E
+  have htangent : ContMDiff D.tangent I.tangent ∞ (tangentMap D I f) :=
+    hf.contMDiff_tangentMap (le_refl _)
+  have hsection (a : E) : ContMDiff D I.tangent ∞
+      (fun z : E => TotalSpace.mk' E (f z) (mfderiv D I f z a)) := by
+    have hconst : ContMDiff D D.tangent ∞ (fun z : E =>
+        (TotalSpace.mk' E z a : TangentBundle D E)) :=
+      (contMDiff_vectorSpace_iff_contDiff (V := fun _ : E => a)).mpr
+        contDiff_const
+    have hcomp := htangent.comp hconst
+    exact hcomp.congr fun _ => rfl
+  let rb : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
+    ⟨g.toRiemannianMetric⟩
+  let _ := rb
+  have hinner := ContMDiff.inner_bundle
+    (F := E) (B := M) (E := (TangentSpace I : M → Type _))
+    (b := f) (v := fun z => mfderiv D I f z v)
+    (w := fun z => mfderiv D I f z w) (hsection v) (hsection w)
+  exact hinner.congr (fun _ => rfl)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [T2Space (TangentBundle I M)] in
 theorem intrinsicFrameMetric_apply_contDiff
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
@@ -40,54 +71,14 @@ theorem intrinsicFrameMetric_apply_contDiff
     ContDiff ℝ ∞ (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z v w) := by
   let D := modelWithCornersSelf ℝ E
   let F : E → M := intrinsicFramedExp (I := I) g hEnorm p
-  let V : E → TangentBundle I M := fun z =>
-    TotalSpace.mk' E (F z) (mfderiv D I F z v)
-  let W : E → TangentBundle I M := fun z =>
-    TotalSpace.mk' E (F z) (mfderiv D I F z w)
   have hF : ContMDiff D I ∞ F :=
     intrinsicFrame_smooth (I := I) g hEnorm p
-  have hvconst : ContMDiff D D.tangent ∞ (fun z : E =>
-      (TotalSpace.mk' E z v : TangentBundle D E)) := by
-    exact (contMDiff_vectorSpace_iff_contDiff (V := fun _ : E => v)).mpr
-      contDiff_const
-  have hwconst : ContMDiff D D.tangent ∞ (fun z : E =>
-      (TotalSpace.mk' E z w : TangentBundle D E)) := by
-    exact (contMDiff_vectorSpace_iff_contDiff (V := fun _ : E => w)).mpr
-      contDiff_const
-  have htangent : ContMDiff D.tangent I.tangent ∞ (tangentMap D I F) :=
-    hF.contMDiff_tangentMap (le_refl _)
-  have hV : ContMDiff D I.tangent ∞ V := by
-    have hcomp := htangent.comp hvconst
-    have hfun : V = (tangentMap D I F) ∘ fun z : E =>
-        (TotalSpace.mk' E z v : TangentBundle D E) := rfl
-    rw [hfun]
-    exact hcomp
-  have hW : ContMDiff D I.tangent ∞ W := by
-    have hcomp := htangent.comp hwconst
-    have hfun : W = (tangentMap D I F) ∘ fun z : E =>
-        (TotalSpace.mk' E z w : TangentBundle D E) := rfl
-    rw [hfun]
-    exact hcomp
-  have hscalar : ContMDiff D 𝓘(ℝ, ℝ) ∞
-      (fun z : E => g.inner (F z) (mfderiv D I F z v)
-        (mfderiv D I F z w)) := by
-    let rb : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
-      ⟨g.toRiemannianMetric⟩
-    let _ := rb
-    have hinner := ContMDiff.inner_bundle
-      (F := E) (B := M) (E := (TangentSpace I : M → Type _))
-      (b := F) (v := fun z => mfderiv D I F z v)
-      (w := fun z => mfderiv D I F z w) hV hW
-    exact hinner.congr (fun _ => rfl)
-  rw [contMDiff_iff_contDiff] at hscalar
-  have hfun :
-      (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z v w) =
-        fun z : E => g.inner (F z) (mfderiv D I F z v)
-          (mfderiv D I F z w) := by
-    funext z
-    exact intrinsicFrameMetric_apply (I := I) g hEnorm p z v w
-  rw [hfun]
-  exact hscalar
+  have hscalar := contMDiff_metric_mfderiv_pairing (I := I) g F hF v w
+  have hmetric : ContMDiff D 𝓘(ℝ, ℝ) ∞
+      (fun z : E => intrinsicFrameMetric (I := I) g hEnorm p z v w) :=
+    hscalar.congr fun z => intrinsicFrameMetric_apply (I := I) g hEnorm p z v w
+  rw [contMDiff_iff_contDiff] at hmetric
+  exact hmetric
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

@@ -3047,28 +3047,33 @@ theorem lie0_order0_eq (hδ_lt : δ < 1)
             (extChartAt I x x) * DifferentialGeometry.Tensor.Coordinates.partialDeriv
             (E := E) j (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x l r)
             (extChartAt I x x))))))) := by
-  refine (lieCorrectionZero_phi0b_value_split (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg s x
-    i j).trans ?_
-  rw [lieCorrectionZero_totalfib_split (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x _ i j]
-  rw [lieCorrectionZero_committed (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg s x i j]
-  rw [lieCorrectionZero_insert_piece (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-    g_bg x i j]
-  rw [lieCorrectionZero_vb_piece (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i
-    j]
-  rw [lieCorrectionZero_amix_piece (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-    g_bg x i j]
-  rw [lieCorrectionZero_riem_piece (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x
-    i j]
-  rw [lieCorrectionZero_O0_center (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x
-    (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) i j]
-  rw [lieCorrectionZero_tail2 (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j]
-  rw [lieCorrectionZero_d1r (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg s x i j]
-  rw [lieCorrectionZero_tailpf (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j]
-  exact lieCorrectionZero_reassociate _ _ _ _ _ _ _ _ _
-    (lieCorrectionZero_master_inst (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x
-    (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x)
-    (fun a b => lieTerm_realizedGramDeriv_symm (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b)
-    i j)
+  have hpieces := congrArg₂ (fun a b : ℝ => a + b)
+    (congrArg₂ (fun a b : ℝ => a + b)
+      (congrArg₂ (fun a b : ℝ => a + b)
+        (lieCorrectionZero_insert_piece (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j)
+        (lieCorrectionZero_vb_piece (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j))
+      (lieCorrectionZero_amix_piece (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x i j))
+    (lieCorrectionZero_riem_piece (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j)
+  have htotal := (lieCorrectionZero_totalfib_split (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x _ i j).trans hpieces
+  have hleft := congrArg₂ (fun a b : ℝ => a + b)
+    (lieCorrectionZero_committed (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg s x i j) htotal
+  have hright := congrArg₂ (fun a b : ℝ => a - b)
+    (congrArg₂ (fun a b : ℝ => a - b)
+      (lieCorrectionZero_O0_center (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) i j)
+      (lieCorrectionZero_tail2 (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j))
+    (congrArg₂ (fun a b : ℝ => a - b)
+      (lieCorrectionZero_d1r (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g_bg s x i j)
+      (lieCorrectionZero_tailpf (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x i j))
+  have hnormal := lieCorrectionZero_reassociate _ _ _ _ _ _ _ _ _
+    (lieCorrectionZero_master_inst (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x)
+      (fun a b => lieTerm_realizedGramDeriv_symm (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b)
+      i j)
+  have hnormal_raw := hnormal.trans hright.symm
+  have hleft_raw := hleft.trans hnormal_raw
+  have hfinal := (lieCorrectionZero_phi0b_value_split (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+    g_bg s x i j).trans hleft_raw
+  exact hfinal
+
 
 end LieCorrectionZeroMasterValue
 

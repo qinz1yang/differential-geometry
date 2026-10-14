@@ -260,8 +260,9 @@ private theorem chartSectional_eq [FiniteDimensional ℝ E]
     DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g f.symm)
       (T (e p)) (fderiv ℝ T (e p) (mfderiv I 𝓘(ℝ, E) e p v))
         (fderiv ℝ T (e p) (mfderiv I 𝓘(ℝ, E) e p w)) at h
-  rw [hr, hv, hw] at h
-  exact h
+  exact h.trans (congr (congr (congrArg
+    (DifferentialGeometry.Analysis.coefficientSectional (pullbackCoefficients g f.symm)) hr)
+    hv) hw)
 
 def sectionalCurvature [FiniteDimensional ℝ E]
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))

@@ -121,10 +121,17 @@ theorem Gaf02Chain.edp04_whole_disk_EFE
     refine surjective_mfderiv_of_mvfderiv_ne_zero_EFE (I := 𝓘(ℝ, E3))
       (f := fun z => (1 - θ) * L.edge.coord j z + θ * gq z) (x := y) w ?_
     rw [mvfderiv_homotopy_scalar_EFE θ (hηY y hy) hgq.contMDiffAt w]
+    change |mvfderiv 𝓘(ℝ, E3) gq y w - mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) y w| ≤ Hd at h0
     have h1 := abs_le.mp h0
-    have h2 : 0 ≤ Hd := (abs_nonneg _).trans h0
-    intro hz
-    nlinarith only [hθ.1, hθ.2, h1.1, h1.2, h2, hHd, hc, hw, hz]
+    have hηpos : 0 < mvfderiv 𝓘(ℝ, E3) (L.edge.coord j) y w := by
+      linarith only [hw]
+    have hgpos : 0 < mvfderiv 𝓘(ℝ, E3) gq y w := by
+      linarith only [h1.1, hHd, hc, hw]
+    by_cases hθ1 : θ = 1
+    · simpa only [hθ1, sub_self, zero_mul, one_mul, zero_add] using ne_of_gt hgpos
+    · exact ne_of_gt (add_pos_of_pos_of_nonneg
+        (mul_pos (sub_pos.mpr (lt_of_le_of_ne hθ.2 hθ1)) hηpos)
+        (mul_nonneg hθ.1 hgpos.le))
   have hface : ∀ θ ∈ Icc (0 : ℝ) 1, ∀ y ∈ (O : Set X),
       (1 - θ) * L.edge.coord j y + θ * gq y = a →
       (1 - θ) * edgeRowHeight Δ L.edge.smoothing ρ y + θ * Tq y = 4 * Δ →

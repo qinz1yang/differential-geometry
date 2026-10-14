@@ -1057,9 +1057,6 @@ theorem CurveMap.Dt_curvatureVector
       (fun y : ℝ => c.q B.family y t • c.unitTangent B.family.metric y t) x) x := by
     rw [chartRepAt_smulFun]
     exact hq_diff.smul hu_rep
-  have hDtκ : c.Dt B.family.metric (Icc s u) (c.curvatureVector B.family.metric) x t =
-      c.Dt B.family.metric (Icc s u)
-        (c.Ds B.family.metric (c.unitTangent B.family.metric)) x t := rfl
   have hcomm := CurveMap.Dt_Ds_commutator B hsu hwindow c hc
     (c.unitTangent B.family.metric) hu_sm x t ht
   have hDxDt : c.Dx B.family.metric
@@ -1080,19 +1077,7 @@ theorem CurveMap.Dt_curvatureVector
       c.Ds B.family.metric (fun y r =>
         c.Ds B.family.metric (c.curvatureVector B.family.metric) y r +
         c.q B.family y r • c.unitTangent B.family.metric y r) x t := by
-    have h1 : c.Ds B.family.metric
-        (c.Dt B.family.metric (Icc s u) (c.unitTangent B.family.metric)) =
-        (fun y r => (c.speed B.family.metric y r)⁻¹ • c.Dx B.family.metric
-          (c.Dt B.family.metric (Icc s u) (c.unitTangent B.family.metric)) y r) := rfl
-    have h2 : c.Ds B.family.metric (fun y r =>
-        c.Ds B.family.metric (c.curvatureVector B.family.metric) y r +
-        c.q B.family y r • c.unitTangent B.family.metric y r) =
-        (fun y r => (c.speed B.family.metric y r)⁻¹ • c.Dx B.family.metric (fun y r =>
-          c.Ds B.family.metric (c.curvatureVector B.family.metric) y r +
-          c.q B.family y r • c.unitTangent B.family.metric y r) y r) := rfl
-    rw [h1, h2]
-    dsimp only []
-    rw [hDxDt]
+    exact congrArg (fun v => (c.speed B.family.metric x t)⁻¹ • v) hDxDt
   have hsplit : c.Ds B.family.metric (fun y r =>
         c.Ds B.family.metric (c.curvatureVector B.family.metric) y r +
         c.q B.family y r • c.unitTangent B.family.metric y r) x t =
@@ -1120,13 +1105,14 @@ theorem CurveMap.Dt_curvatureVector
         (c.unitTangent B.family.metric x t) (c.unitTangent B.family.metric x t) := by
     rw [connectionVariation_congr_set B hsu hwindow t ht, hX,
       (connectionVariation_tensor B t (hwindow ht) (c.lift x t)).2.2]
-  rw [hDtκ, hcomm, hDsDt, hsplit, hleib2, hR, hCV, ← smul_add, smul_smul,
+  refine hcomm.trans ?_
+  rw [hDsDt, hsplit, hleib2, hR, hCV, ← smul_add, smul_smul,
     inv_mul_cancel₀ hvpos.ne', one_smul]
   change c.Ds B.family.metric (c.Ds B.family.metric (c.curvatureVector B.family.metric)) x t +
     (c.ds B.family.metric (c.q B.family) x t • c.unitTangent B.family.metric x t +
       c.q B.family x t • c.curvatureVector B.family.metric x t) +
     c.q B.family x t • c.curvatureVector B.family.metric x t + _ = _
-  module
+  simp only [two_mul, add_smul, add_assoc]
 
 theorem CurveMap.Dt_curvatureVector_inner
     (B : RicciBackground (I := I) (M := M) D a b)

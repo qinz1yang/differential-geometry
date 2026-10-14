@@ -161,7 +161,7 @@ private theorem hessian_conformal_pair
     (g.inner x (LeviCivita g W x (V x)) (LeviCivita g X x (Z x)) +
     g.inner x (W x) (LeviCivita g (fun y => LeviCivita g X y (Z y)) x (V x))) = _ at hd
   rw [mul_add] at hd
-  linarith
+  linear_combination hd - ha - hb
 
 private theorem hessian_conformal_inner
     (g : SmoothRiemannianMetric I M)
@@ -192,7 +192,7 @@ private theorem hessian_conformal_inner
   simp only [g.symm x (W x) (X x), g.symm x (V x) (X x),
     g.symm x (Z x) (X x), g.symm x (W x) (V x),
     g.symm x (Z x) (V x), g.symm x (Z x) (W x)] at h₄ h₅ h₆
-  linarith
+  linear_combination (h₁ + h₂ - h₃ + h₄ - h₅ - h₆) / 2
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M] in
 private theorem derivative_expression
@@ -292,28 +292,28 @@ private theorem hessian_conformal_derivative_inner
   let HVW : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨fun y => (LeviCivita g).hessian (LeviCivita g) X y (V y) (W y),
       (hH.clm_bundle_apply V.contMDiff).clm_bundle_apply W.contMDiff⟩
-  have heq := congrArg (fun f : M → Real => mvfderiv I f x (U x))
-    (funext fun y => hessian_conformal_inner g X V W Z φ κ hX hR y)
-  have hd := derivative_expression κ (pair X W) (pair V Z) (pair V W) (pair X Z)
-    (df V) (pair W Z) (df W) (df Z) x (U x)
-  change mvfderiv I (fun y => g.inner y (HVW y) (Z y)) x (U x) = _ at heq
-  rw [normal_inner_derivative g HVW Z x (U x) hZ] at heq
-  change _ = mvfderiv I
-    (fun y => κ y * (pair X W y * pair V Z y - pair V W y * pair X Z y) +
-      (df V y * pair W Z y + df W y * pair V Z y - df Z y * pair V W y) / 2) x (U x) at heq
-  rw [hd] at heq
-  simp only [pair, df, ContMDiffMap.coeFn_mk] at heq
-  rw [normal_inner_derivative g X W x (U x) hW,
-    normal_inner_derivative g V Z x (U x) hZ,
-    normal_inner_derivative g V W x (U x) hW,
-    normal_inner_derivative g X Z x (U x) hZ,
-    normal_inner_derivative g W Z x (U x) hZ,
-    normal_mvfderiv_derivative g φ V x (U x) hV,
-    normal_mvfderiv_derivative g φ W x (U x) hW,
-    normal_mvfderiv_derivative g φ Z x (U x) hZ] at heq
-  change g.inner x (LeviCivita g
-    (fun y => (LeviCivita g).hessian (LeviCivita g) X y (V y) (W y)) x (U x)) (Z x) = _ at heq
-  simpa only [hV, hW, zero_apply, map_zero, zero_mul, mul_zero, add_zero, zero_add] using heq
+  calc
+    _ = mvfderiv I (fun y => g.inner y (HVW y) (Z y)) x (U x) :=
+      (normal_inner_derivative g HVW Z x (U x) hZ).symm
+    _ = mvfderiv I
+        (fun y => κ y * (pair X W y * pair V Z y - pair V W y * pair X Z y) +
+          (df V y * pair W Z y + df W y * pair V Z y - df Z y * pair V W y) / 2)
+        x (U x) :=
+      congrArg (fun f : M → Real => mvfderiv I f x (U x))
+        (funext fun y => hessian_conformal_inner g X V W Z φ κ hX hR y)
+    _ = _ := by
+      simpa only [pair, df, ContMDiffMap.coeFn_mk,
+        normal_inner_derivative g X W x (U x) hW,
+        normal_inner_derivative g V Z x (U x) hZ,
+        normal_inner_derivative g V W x (U x) hW,
+        normal_inner_derivative g X Z x (U x) hZ,
+        normal_inner_derivative g W Z x (U x) hZ,
+        normal_mvfderiv_derivative g φ V x (U x) hV,
+        normal_mvfderiv_derivative g φ W x (U x) hW,
+        normal_mvfderiv_derivative g φ Z x (U x) hZ,
+        hV, hW, zero_apply, map_zero, zero_mul, mul_zero, add_zero, zero_add] using
+        (derivative_expression κ (pair X W) (pair V Z) (pair V W) (pair X Z)
+          (df V) (pair W Z) (df W) (df Z) x (U x))
 
 
 end Hessian

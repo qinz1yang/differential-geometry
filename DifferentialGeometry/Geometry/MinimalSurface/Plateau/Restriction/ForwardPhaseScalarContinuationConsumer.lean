@@ -419,8 +419,33 @@ theorem actual_morrey_forward_phase_scalar_continuation
   have hdata := actual_morrey_forward_phase_graph_cauchy_data G hq aOrig hr hrb hb hd3
     haOrig QOriginal A hQOriginal hA ψ aForward φ hφ hp D hbranch F hFLip hFtrace hFarea
     t₀ α χ hseam
-  rcases hdata with ⟨N, hNN, hPN, hsplit, eOuter, eAlt, O, h0eOuter, h0eAlt,
-    heOuterBall, heAltBall, heOuter, heAlt, hInvOuter, hInvAlt, hO, hy0, hOt, hrest⟩
+  obtain ⟨N, hNdata⟩ := hdata
+  have hNN := hNdata.1
+  have hPN := hNdata.2.1
+  have hsplit := hNdata.2.2.1
+  obtain ⟨eOuter, eAlt, O, hchartData⟩ := hNdata.2.2.2
+  have h0eOuter := hchartData.1
+  have hchartData1 := hchartData.2
+  have h0eAlt := hchartData1.1
+  have hchartData2 := hchartData1.2
+  have heOuterBall := hchartData2.1
+  have hchartData3 := hchartData2.2
+  have heAltBall := hchartData3.1
+  have hchartData4 := hchartData3.2
+  have heOuter := hchartData4.1
+  have hchartData5 := hchartData4.2
+  have heAlt := hchartData5.1
+  have hchartData6 := hchartData5.2
+  have hInvOuter := hchartData6.1
+  have hchartData7 := hchartData6.2
+  have hInvAlt := hchartData7.1
+  have hchartData8 := hchartData7.2
+  have hO := hchartData8.1
+  have hchartData9 := hchartData8.2
+  have hy0 := hchartData9.1
+  have hchartData10 := hchartData9.2
+  have hOt := hchartData10.1
+  have hrest := hchartData10.2
   let rOuter := ψOuter ∘ eOuter.symm
   let rAlt := D ∘ ψAlt ∘ eAlt.symm
   let x0 := extChartAt 𝓘(ℝ, E) p p
@@ -430,14 +455,50 @@ theorem actual_morrey_forward_phase_scalar_continuation
     (extChartAt 𝓘(ℝ, E) p (A (rAlt y)) - x0)
   let S := O ∩ eAlt '' (eAlt.source ∩ {z : ℂ | 0 < z.im})
   let w : ℂ → ℝ := hOuter - hAlt
-  rcases hrest with ⟨hhOuter, hhAlt, hrOuter, hrAlt, hchartOuter, hchartAlt,
-    hrightOuter, hrightAlt, hsegment, hS, hSO, hSne, happroach, hfront,
-    hparameters, hjets, hcurve, hInner, hProper, hUnit, hScaled⟩
+  have hhOuter := hrest.1
+  have hgraphData1 := hrest.2
+  have hhAlt := hgraphData1.1
+  have hgraphData2 := hgraphData1.2
+  have hrOuter := hgraphData2.1
+  have hgraphData3 := hgraphData2.2
+  have hrAlt := hgraphData3.1
+  have hgraphData4 := hgraphData3.2
+  have hchartOuter := hgraphData4.1
+  have hgraphData5 := hgraphData4.2
+  have hchartAlt := hgraphData5.1
+  have hgraphData6 := hgraphData5.2
+  have hrightOuter := hgraphData6.1
+  have hgraphData7 := hgraphData6.2
+  have hrightAlt := hgraphData7.1
+  have hgraphData8 := hgraphData7.2
+  have hsegment := hgraphData8.1
+  have hgraphData9 := hgraphData8.2
+  have hS := hgraphData9.1
+  have hgraphData10 := hgraphData9.2
+  have hSO := hgraphData10.1
+  have hgraphData11 := hgraphData10.2
+  have hSne := hgraphData11.1
+  have hgraphData12 := hgraphData11.2
+  have happroach := hgraphData12.1
+  have hgraphData13 := hgraphData12.2
+  have hfront := hgraphData13.1
+  have hgraphData14 := hgraphData13.2
+  have hparameters := hgraphData14.1
+  have hgraphData15 := hgraphData14.2
+  have hjets := hgraphData15.1
+  have hgraphData16 := hgraphData15.2
+  have hcurve := hgraphData16.1
+  have hgraphData17 := hgraphData16.2
+  have hInner := hgraphData17.1
+  have hgraphData18 := hgraphData17.2
+  have hProper := hgraphData18.1
+  have hgraphData19 := hgraphData18.2
+  have hUnit := hgraphData19.1
+  have hScaled := hgraphData19.2
   have hbase : A (D (ψAlt 0)) = QOriginal aOriginal := by
     have hs := hseam
     dsimp only at hs
-    rcases hs with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _,
-      _, _, _, _, htrace⟩
+    have htrace := hs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
     exact htrace 0 (by constructor <;> norm_num)
   have hOuterGraph (y : ℂ) (hy : y ∈ O) :
       extChartAt 𝓘(ℝ, E) p (QOriginal (rOuter y)) =

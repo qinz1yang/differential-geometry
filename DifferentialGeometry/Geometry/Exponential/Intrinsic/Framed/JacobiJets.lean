@@ -1063,36 +1063,7 @@ theorem intrinsicLaunch_dmix0
     exact intrinsicGeodesic_zero (I := I) g hEnorm p _
   have hA0 : ∀ᶠ r in 𝓝 (0 : Real), (A r : E) = b := by
     filter_upwards with r
-    let gamma : Real → M := fun t =>
-      intrinsicLaunch3 (I := I) g hEnorm p u a b ((r, 0), t)
-    let gamma' : Real → M := fun t =>
-      intrinsicGeodesic (I := I) g hEnorm p
-        (show TangentSpace I p from u + r • a) t
-    let J' : ∀ t : Real, TangentSpace I (gamma' t) := fun t =>
-      mfderiv (modelWithCornersSelf Real Real) I
-        (fun s : Real =>
-          intrinsicGeodesic (I := I) g hEnorm p
-            (show TangentSpace I p from u + r • a + s • b) t)
-        0 (1 : Real)
-    have hcurve : gamma =ᶠ[𝓝 (0 : Real)] gamma' := by
-      filter_upwards with t
-      simp only [gamma, gamma', intrinsicLaunch3, zero_smul, add_zero]
-    have hfield : ∀ᶠ t in 𝓝 (0 : Real),
-        (intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t) : E) =
-          (J' t : E) := by
-      filter_upwards with t
-      unfold J'
-      convert intrinsicLaunchJ_eq (I := I) g hEnorm p u a b (r, t) using 1
-      rfl
-    have hcongr :=
-      covDerivAlong_congr_curve (I := I) g
-        (γ := gamma) (γ' := gamma')
-        (fun t => intrinsicLaunchJ (I := I) g hEnorm p u a b (r, t))
-        J' hcurve hfield
-    have hd0 :=
-      intrinsic_jacobi_d0 (I := I) g hEnorm p (u + r • a) b
-    simpa only [A, Variation.covSnd, f, V, gamma, gamma', J'] using
-      hcongr.trans hd0
+    exact intrinsicLaunchDJ_time0 (I := I) g hEnorm p u a b r
   have hleftCongr :=
     covDerivAlong_congr_curve (I := I) g A
       (fun _ : Real => (show TangentSpace I p from b)) hf0 hA0
@@ -1122,17 +1093,8 @@ theorem intrinsicLaunch_dmix0
       (DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.covDerivAlong
         (I := I) g (fun r : Real => f r 0) A 0 : E) = 0
     exact hleftCongr'.trans (hconst'.trans hderiv)
-  have hV00 : V 0 0 = 0 := by
-    change intrinsicLaunchJ (I := I) g hEnorm p u a b (0, 0) = 0
-    rw [intrinsicLaunchJ_eq]
-    have hconst :
-        (fun s : Real =>
-          intrinsicLaunch3 (I := I) g hEnorm p u a b ((0, s), 0)) =
-          fun _ : Real => p := by
-      funext s
-      exact intrinsicGeodesic_zero (I := I) g hEnorm p _
-    rw [hconst, mfderiv_const]
-    rfl
+  have hV00 : V 0 0 = 0 :=
+    intrinsicLaunchJ_time0 (I := I) g hEnorm p u a b 0
   have hcurv :
       ((DifferentialGeometry.Geometry.Curvature.riemannOp
         (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g)

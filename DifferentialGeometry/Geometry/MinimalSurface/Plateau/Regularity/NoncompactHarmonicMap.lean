@@ -78,8 +78,7 @@ theorem exists_smooth_canonical_chart_of_continuous_component_limit
   have hwz (x : D) : w x = z x + y₀ := by
     change L (c (V (e (b + x)) : M)) =
       L ((c (V (e (b + x)) : M)) + -(c p)) + L (c p)
-    rw [L.map_add, L.map_neg]
-    abel
+    rw [L.map_add, L.map_neg, add_assoc, neg_add_cancel, add_zero]
   have hz0 : z 0 = 0 := by
     have hi : Φ.symm (Φ 0) = 0 := Φ.toOpenPartialHomeomorph.left_inv hΦsource
     change L (Φ.symm (V (e (b + 0)) : M)) = 0
@@ -91,7 +90,7 @@ theorem exists_smooth_canonical_chart_of_continuous_component_limit
     rw [e.norm_map]
     have hn := norm_add_le b x
     have hxnorm := mem_ball_zero_iff.mp hx
-    linarith
+    exact hn.trans_lt ((add_lt_add_of_le_of_lt (le_refl ‖b‖) hxnorm).trans hbR)
   have hUc : ContinuousOn (fun x => (V (e (b + x)) : M)) (ball (0 : D) R) :=
     continuous_subtype_val.comp_continuousOn
       (hV.comp (e.continuous.comp (continuous_const.add continuous_id)).continuousOn hmap)
@@ -132,7 +131,8 @@ theorem exists_smooth_canonical_chart_of_continuous_component_limit
   have hwsm : ContDiffOn ℝ ∞ w (ball (0 : D) r) := by
     rw [← heq]
     exact hzsm.add contDiffOn_const
-  refine ⟨r, hr, by linarith, fun x hx => hsource x (hrr hx), hwsm, hw, ?_⟩
+  refine ⟨r, hr, (add_lt_add_of_le_of_lt (le_refl ‖b‖) (hrR₁.trans hR₁R)).trans hbR,
+    fun x hx => hsource x (hrr hx), hwsm, hw, ?_⟩
   intro k
   have hg (i : Fin (Module.finrank ℝ E)) : (hw i).weakGrad = (hz₁ i).weakGrad := hgrad i
   change DeGiorgi.HasWeakDiv (fun x => -(∑ j : Fin 2, ∑ i, ∑ l,

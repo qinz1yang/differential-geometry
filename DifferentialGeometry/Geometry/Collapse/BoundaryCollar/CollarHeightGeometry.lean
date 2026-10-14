@@ -207,6 +207,46 @@ theorem cusp_inner_unitVertical (H : HyperbolicCusp) (p : CuspHalfSpace) :
   rw [h]
   simp
 
+private theorem bcp01b_differential_coefficient_bound {δ ε : ℝ}
+    (hδ : δ ≤ 1 / 1000) (hε : ε ≤ 1 / 1000) :
+    ε * (Real.sqrt (1 - δ))⁻¹ + (Real.sqrt (1 - δ))⁻¹ ≤ 1 + 1 / 200 := by
+  have hs : (0.9994 : ℝ) ≤ Real.sqrt (1 - δ) :=
+    Real.le_sqrt_of_sq_le (by nlinarith only [hδ])
+  have hs0 : 0 < Real.sqrt (1 - δ) := lt_of_lt_of_le (by norm_num) hs
+  have hsinv : (Real.sqrt (1 - δ))⁻¹ ≤ 1 / 0.9994 := by
+    rw [inv_eq_one_div]
+    exact one_div_le_one_div_of_le (by norm_num) hs
+  have hi0 : 0 ≤ (Real.sqrt (1 - δ))⁻¹ := inv_nonneg.mpr hs0.le
+  calc
+    _ = (ε + 1) * (Real.sqrt (1 - δ))⁻¹ := (add_one_mul _ _).symm
+    _ ≤ (1 / 1000 + 1) * (1 / 0.9994) :=
+      mul_le_mul (add_le_add hε (le_refl (1 : ℝ))) hsinv hi0 (by norm_num)
+    _ ≤ _ := by norm_num
+
+private theorem bcp01b_differential_vertical_bounds {ε d : ℝ}
+    (hε : ε ≤ 1 / 1000) (hd : |d - 1| ≤ ε) :
+    1 - ε ≤ d ∧ 99 / 100 < d ∧ d < 101 / 100 := by
+  rcases abs_le.mp hd with ⟨hlo, hhi⟩
+  refine ⟨?_, ?_, ?_⟩ <;> linarith only [hε, hlo, hhi]
+
+private theorem bcp01b_differential_add_bound {a b ε s q : ℝ}
+    (h₁ : |a| ≤ ε * s * q) (h₂ : |b| ≤ s * q)
+    (hc : ε * s + s ≤ 1 + 1 / 200) (hq : 0 ≤ q) :
+    |a + b| ≤ (1 + 1 / 200) * q := by
+  calc
+    _ ≤ |a| + |b| := abs_add_le _ _
+    _ ≤ ε * s * q + s * q := add_le_add h₁ h₂
+    _ = (ε * s + s) * q := (add_mul _ _ _).symm
+    _ ≤ _ := mul_le_mul_of_nonneg_right hc hq
+
+private theorem bcp01b_differential_witness_bound {δ ε d q : ℝ}
+    (hδ : δ ≤ 1 / 1000) (hε : ε ≤ 1 / 1000) (hd : 1 - ε ≤ d)
+    (hq : q ≤ 1 + δ) : 0 < d ∧ 199 / 200 * Real.sqrt q ≤ d := by
+  have hsq : Real.sqrt q ≤ 1.0005 := by
+    rw [Real.sqrt_le_left (by norm_num)]
+    nlinarith only [hq, hδ]
+  constructor <;> linarith only [hsq, hd, hε]
+
 /-- **BCP01.b, first and third clauses.** For `δ ≤ 1/1000` and `ε ≤ 1/1000`, the E8
 `C¹` contract at `p` gives `.99 < ‖dη‖_g < 1.01` (in `g`-dual form: an upper bound by
 `(1 + 1/200)|u|_g` for all `u`, and some `u` with `(199/200)|u|_g ≤ dη(u)`) and
@@ -236,48 +276,21 @@ theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K �
       mvfderiv W.model (fun y => η y - ζ y) (e.toFun p) u + mvfderiv W.model ζ (e.toFun p) u := by
     intro u
     rw [mvfderiv_fun_sub hηd hζd, sub_apply]
-    ring
-  have hs : (0.9994 : ℝ) ≤ Real.sqrt (1 - δ) :=
-    Real.le_sqrt_of_sq_le (by nlinarith only [hδ])
-  have hs0 : 0 < Real.sqrt (1 - δ) := lt_of_lt_of_le (by norm_num) hs
-  have hsinv : (Real.sqrt (1 - δ))⁻¹ ≤ 1 / 0.9994 := by
-    rw [inv_eq_one_div]
-    exact one_div_le_one_div_of_le (by norm_num) hs
+    exact (sub_add_cancel _ _).symm
   set dz : TangentSpace halfCollarModel p := ((0, 0), EuclideanSpace.single 0 1) with hdz
   have hH1 : e.cusp.metric.inner p dz dz = 1 := cusp_inner_unitVertical e.cusp p
   have hdz2 : dz.2 0 = 1 := by simp [hdz]
   have hvert := hC1 dz
   rw [hH1, Real.sqrt_one, mul_one, hdz2] at hvert
   dsimp only at hvert
-  have hv := abs_le.mp hvert
-  have h3 : 99 / 100 < (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p dz) ∧
-      (show ℝ from mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ e.toFun) p dz) < 101 / 100 := by
-    have key : ∀ d : ℝ, |d - 1| ≤ ε → 99 / 100 < d ∧ d < 101 / 100 := fun d hd => by
-      constructor <;> linarith only [hε, (abs_le.mp hd).1, (abs_le.mp hd).2]
-    exact key _ hvert
-  refine ⟨fun u => ?_, ?_, h3⟩
+  have hvertical := bcp01b_differential_vertical_bounds hε hvert
+  have hcoef := bcp01b_differential_coefficient_bound hδ hε
+  refine ⟨fun u => ?_, ?_, hvertical.2⟩
   · have h1 := e.abs_mvfderiv_sub_height_le hδ1 hη hε0 hp hC1 u
     have h2 := e.abs_mfderiv_height_invFunOn_le hδ1 hp u
     change |mvfderiv W.model ζ (e.toFun p) u| ≤ _ at h2
-    have hg := Real.sqrt_nonneg (g.inner (e.toFun p) u u)
     rw [hsplit]
-    calc _ ≤ |mvfderiv W.model (fun y => η y - ζ y) (e.toFun p) u| +
-          |mvfderiv W.model ζ (e.toFun p) u| := abs_add_le _ _
-      _ ≤ (ε * (Real.sqrt (1 - δ))⁻¹ + (Real.sqrt (1 - δ))⁻¹) *
-          Real.sqrt (g.inner (e.toFun p) u u) := by
-          calc
-            _ ≤ ε * (Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) +
-                (Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) :=
-              add_le_add h1 h2
-            _ = _ := (add_mul _ _ _).symm
-      _ ≤ (1 + 1 / 200) * Real.sqrt (g.inner (e.toFun p) u u) := by
-          refine mul_le_mul_of_nonneg_right ?_ hg
-          have hi0 : 0 ≤ (Real.sqrt (1 - δ))⁻¹ := inv_nonneg.mpr hs0.le
-          calc
-            _ = (ε + 1) * (Real.sqrt (1 - δ))⁻¹ := (add_one_mul _ _).symm
-            _ ≤ (1 / 1000 + 1) * (1 / 0.9994) :=
-              mul_le_mul (add_le_add hε (le_refl (1 : ℝ))) hsinv hi0 (by norm_num)
-            _ ≤ _ := by norm_num
+    exact bcp01b_differential_add_bound h1 h2 hcoef (Real.sqrt_nonneg _)
   · set u₀ := mfderiv halfCollarModel W.model e.toFun p dz with hu₀
     have hζu : mvfderiv W.model ζ (e.toFun p) u₀ = 1 := by
       have h := e.mfderiv_height_invFunOn_mfderiv hp dz
@@ -288,17 +301,12 @@ theorem CuspEmbedding.bcp01b_differential_of_contract (e : CuspEmbedding W g K �
     change _ = mvfderiv W.model (fun y => η y - ζ y) (e.toFun p) u₀ at hsub
     have hηu : mvfderiv W.model η (e.toFun p) u₀ ≥ 1 - ε := by
       rw [hsplit, hζu, ← hsub]
-      have key : ∀ d : ℝ, |d - 1| ≤ ε → d - 1 + 1 ≥ 1 - ε := fun d hd => by
-        linarith only [(abs_le.mp hd).1]
-      exact key _ hvert
+      rw [sub_add_cancel]
+      exact hvertical.1
     have hgu : g.inner (e.toFun p) u₀ u₀ ≤ 1 + δ := by
       have h := e.pullback_inner_vertical_le hp dz rfl
       rwa [hdz2, one_pow, mul_one] at h
-    have hsq : Real.sqrt (g.inner (e.toFun p) u₀ u₀) ≤ 1.0005 := by
-      rw [Real.sqrt_le_left (by norm_num)]
-      nlinarith only [hgu, hδ]
-    refine ⟨u₀, by linarith only [hηu, hε], ?_⟩
-    linarith only [hsq, hηu, hε]
+    exact ⟨u₀, bcp01b_differential_witness_bound hδ hε hηu hgu⟩
 
 
 /-- The differential of a `C²` function is a differentiable section of the cotangent bundle. -/

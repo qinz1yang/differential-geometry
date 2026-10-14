@@ -39,17 +39,28 @@ theorem product_flow_metric_eq_of_terminal_scalar_constant
       metricScalarAt_eq_zero_of_finrank_le_one (euclideanMetric (E := ℝ))
         (by simp : Module.finrank ℝ ℝ ≤ 1),add_zero] at hh
     exact hh
-  have hmetric := surface_metric_eq_scale_of_terminal_scalar_constant T hT hdim hab hσ
-    Subset.rfl Subset.rfl hscalar
+  have hmetric (t : ℝ) (ht : t ∈ Icc a b) (x : M) (v w : TangentSpace I x) :
+      ((S.family.metric t).sliceFst (0 : ℝ)).inner x v w =
+        (1 + σ * (b - t)) * ((S.family.metric b).sliceFst (0 : ℝ)).inner x v w :=
+    surface_metric_eq_scale_of_terminal_scalar_constant T hT hdim hab hσ
+      Subset.rfl Subset.rfl hscalar t ht x v w
   intro t ht x z v w c d
-  rw [hprod t ht]
-  erw [SmoothRiemannianMetric.prod_inner]
-  have hs := hmetric t ht x v w
-  change ((S.family.metric t).sliceFst (0 : ℝ)).inner x v w =
-    (1 + σ * (b-t)) * ((S.family.metric b).sliceFst (0 : ℝ)).inner x v w at hs
-  rw [hs,SmoothRiemannianMetric.sliceFst_inner]
-  congr 1
-  exact (DifferentialGeometry.euclideanMetric_inner z c d).trans (by change d * c = c * d; exact mul_comm _ _)
+  have hinner : (S.family.metric t).inner (x, z) (v, c) (w, d) =
+      ((S.family.metric t).sliceFst (0 : ℝ)).inner x v w +
+        (euclideanMetric (E := ℝ)).inner z c d := by
+    conv_lhs => rw [hprod t ht]
+    erw [SmoothRiemannianMetric.prod_inner]
+  have hline : (euclideanMetric (E := ℝ)).inner z c d = c * d :=
+    (DifferentialGeometry.euclideanMetric_inner z c d).trans
+      (by change d * c = c * d; exact mul_comm _ _)
+  calc
+    (S.family.metric t).inner (x, z) (v, c) (w, d) =
+        ((S.family.metric t).sliceFst (0 : ℝ)).inner x v w +
+          (euclideanMetric (E := ℝ)).inner z c d := hinner
+    _ = (1 + σ * (b - t)) * ((S.family.metric b).sliceFst (0 : ℝ)).inner x v w +
+        c * d := congrArg₂ (fun p q : ℝ => p + q) (hmetric t ht x v w) hline
+    _ = (1 + σ * (b - t)) * (S.family.metric b).inner (x, 0) (v, 0) (w, 0) +
+        c * d := by rw [SmoothRiemannianMetric.sliceFst_inner]
 
 end DifferentialGeometry.PDE.RicciFlow
 

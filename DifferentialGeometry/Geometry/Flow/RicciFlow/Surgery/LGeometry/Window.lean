@@ -1239,7 +1239,10 @@ theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
   obtain ⟨F, Splus, hFsrc, _, hFcross, _, hpull, _, hS, _, _⟩ :=
     (H.event i).exists_survivor_solution_across_event G hG W x₀ hW
       (c := (H.time i.castSucc + (T - b ^ 2)) / 2) (d := (T - a ^ 2 + e) / 2)
-      (by linarith) (by linarith) (by linarith) (by linarith)
+      (by linarith only [hdown₀, hdown₁, hsa, hupe])
+      (by linarith only [hdown₀, hdown₁, hsa, hupe])
+      (by linarith only [hdown₀, hdown₁, hsa, hupe])
+      (by linarith only [hdown₀, hdown₁, hsa, hupe])
   let fo : W → (H.stage i.castSucc).Carrier := fun z => z.val.val
   let fn : W → (H.stage i.succ).Carrier := fun z => F z.val
   have hfo : IsLocalDiffeomorph ThreeModel ThreeModel ∞ fo :=
@@ -1264,21 +1267,28 @@ theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
       k.val = i.castSucc ∨ k.val = i.succ := by
     by_cases h : k.val = i.castSucc
     exacts [Or.inl h, Or.inr (hval k h).symm]
-  have hloc : ∀ k, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f k) := by
+  have hmap : ∀ k, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f k) ∧
+      Function.Injective (f k) := by
     rintro ⟨k, h1, h2⟩
     rcases hcases ⟨k, h1, h2⟩ with h | h <;> change k = _ at h <;> subst h
     · rw [hf₀ h1 h2]
-      exact hfo
+      exact ⟨hfo, Subtype.val_injective.comp Subtype.val_injective⟩
     · rw [hf₁ h1 h2]
-      exact hfn
-  have hinj : ∀ k, Function.Injective (f k) := by
-    rintro ⟨k, h1, h2⟩
-    rcases hcases ⟨k, h1, h2⟩ with h | h <;> change k = _ at h <;> subst h
-    · rw [hf₀ h1 h2]
-      exact Subtype.val_injective.comp Subtype.val_injective
-    · rw [hf₁ h1 h2]
-      intro z y hzy
+      refine ⟨hfn, fun z y hzy => ?_⟩
       exact Subtype.ext (F.toPartialEquiv.injOn (hFsrc ▸ z.property) (hFsrc ▸ y.property) hzy)
+  have hloc : ∀ k, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f k) := fun k => (hmap k).1
+  have hinj : ∀ k, Function.Injective (f k) := fun k => (hmap k).2
+  have hdown : T - b ^ 2 ∈ H.stageDomain i.castSucc := by
+    simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico]
+    exact ⟨hdown₀.le, hdown₁⟩
+  have hdo (z : W) : mfderiv ThreeModel ThreeModel fo z = ContinuousLinearMap.id ℝ ThreeSpace :=
+    (mfderiv_subtypeVal_comp (I := ThreeModel) (J := ThreeModel)
+      (Subtype.val : W → (H.event i).incoming.terminalRegularOpen) z).trans
+      (mfderiv_subtype_val W z)
+  have hdn (z : W) : mfderiv ThreeModel ThreeModel fn z =
+      mfderiv ThreeModel ThreeModel F z.val :=
+    mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel)
+      (F : (H.event i).incoming.terminalRegularOpen → (H.stage i.succ).Carrier) W z
   have hSa : H.regularizedStageStart T a i.castSucc = Real.sqrt (T - H.time i.succ) := by
     simp only [regularizedStageStart, H.stageEndTime_castSucc, min_eq_right hsa]
   have hEb : H.regularizedStageEnd T b i.succ = Real.sqrt (T - H.time i.succ) := by
@@ -1291,7 +1301,7 @@ theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
     lt := hab
     le := i.castSucc_lt_succ.le
     upper := hup
-    lower := ?_
+    lower := hdown
     D := _
     S := _
     solution := hS
@@ -1301,12 +1311,10 @@ theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
     injective := hinj
     crossing := ?_
     metric := ?_ }, rfl, rfl, ?_⟩
-  · simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico]
-    exact ⟨hdown₀.le, hdown₁⟩
   · intro t ht
     have h₁ : a ^ 2 ≤ t ^ 2 := pow_le_pow_left₀ ha ht.1 2
     have h₂ : t ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ (ha.trans ht.1) ht.2 2
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [hdown₀, h₂], by linarith only [hupe, h₁]⟩
   · intro i' hl hh z
     obtain rfl : i' = i := by
       apply Fin.ext
@@ -1320,47 +1328,39 @@ theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
     · change H.regularizedStageStart T a i.castSucc < t ∧ _ at ht
       rw [hSa] at ht
       have hts : T - t ^ 2 < H.time i.succ := by
-        have := (Real.sqrt_lt' ((Real.sqrt_nonneg _).trans_lt ht.1)).1 ht.1
-        linarith
+        have hsquare := (Real.sqrt_lt' ((Real.sqrt_nonneg _).trans_lt ht.1)).1 ht.1
+        linarith only [hsquare]
+      change (if T - t ^ 2 ≤ H.time i.succ then
+        ((H.event i).terminal.extendedMetric (T - t ^ 2)).restrictOpen W else
+        Splus.base.metric (T - t ^ 2)) = _
+      rw [ite_eq_left hts.le, (H.event i).terminal.extendedMetric_before hts]
       apply SmoothRiemannianMetric.ext_inner
       intro z v w
-      rw [localPullMetric_inner, hf₀ h1 h2]
-      change ((if T - t ^ 2 ≤ H.time i.succ then
-        ((H.event i).terminal.extendedMetric (T - t ^ 2)).restrictOpen W else
-        Splus.base.metric (T - t ^ 2)).inner z v w) = _
-      rw [ite_eq_left hts.le, (H.event i).terminal.extendedMetric_before hts]
-      have hd : mfderiv ThreeModel ThreeModel fo z = ContinuousLinearMap.id ℝ ThreeSpace :=
-        (mfderiv_subtypeVal_comp (I := ThreeModel) (J := ThreeModel)
-          (Subtype.val : W → (H.event i).incoming.terminalRegularOpen) z).trans
-          (mfderiv_subtype_val W z)
-      rw [hd, show H.stageMetric i.castSucc (T - t ^ 2) =
-        (H.event i).incoming.flow.base.metric (T - t ^ 2) by
-          simp only [stageMetric, Fin.lastCases_castSucc]]
+      simp only [localPullMetric_inner, hf₀ h1 h2, hdo z, ContinuousLinearMap.id_apply,
+        stageMetric, Fin.lastCases_castSucc]
       rfl
     · change _ ∧ t < H.regularizedStageEnd T b i.succ at ht
       rw [hEb] at ht
       have ht0 : 0 ≤ t := (Real.sqrt_nonneg _).trans ht.1.le
       have hts : H.time i.succ < T - t ^ 2 := by
-        have := (Real.lt_sqrt ht0).1 ht.2
-        linarith
+        have hsquare := (Real.lt_sqrt ht0).1 ht.2
+        linarith only [hsquare]
       have hte : T - t ^ 2 < e := by
         have hat : a ≤ t := (H.regularizedStage_bounds ha hab.le
           ⟨H.time_le_of_mem_stageDomain hup, H.le_stageEndTime_of_mem_stageDomain hup⟩
-          (by simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico]; exact ⟨hdown₀.le, hdown₁⟩)
+          hdown
           (⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩ :
             H.StageInterval i.castSucc i.succ)).1.trans ht.1.le
-        nlinarith
+        exact (sub_le_sub_left (pow_le_pow_left₀ ha hat 2) T).trans_lt hupe
+      rw [hGstage _ ⟨hts, hte⟩]
+      change (if T - t ^ 2 ≤ H.time i.succ then
+        ((H.event i).terminal.extendedMetric (T - t ^ 2)).restrictOpen W else
+        Splus.base.metric (T - t ^ 2)) = _
+      rw [ite_eq_right (not_le.2 hts)]
       apply SmoothRiemannianMetric.ext_inner
       intro z v w
-      rw [localPullMetric_inner, hf₁ h1 h2, hGstage _ ⟨hts, hte⟩]
-      change ((if T - t ^ 2 ≤ H.time i.succ then
-        ((H.event i).terminal.extendedMetric (T - t ^ 2)).restrictOpen W else
-        Splus.base.metric (T - t ^ 2)).inner z v w) = _
-      rw [ite_eq_right (not_le.2 hts), hpull]
-      have hd := mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel)
-        (F : (H.event i).incoming.terminalRegularOpen → (H.stage i.succ).Carrier) W z
-      change mfderiv ThreeModel ThreeModel fn z = mfderiv ThreeModel ThreeModel F z.val at hd
-      rw [hd]
+      rw [hpull (T - t ^ 2) z v w]
+      simp only [localPullMetric_inner, hf₁ h1 h2, hdn z]
       rfl
   · change range (f ⟨i.castSucc, le_rfl, i.castSucc_lt_succ.le⟩) = _
     rw [hf₀ le_rfl i.castSucc_lt_succ.le]

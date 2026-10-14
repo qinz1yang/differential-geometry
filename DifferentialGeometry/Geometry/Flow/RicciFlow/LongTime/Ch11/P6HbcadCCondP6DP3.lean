@@ -1140,8 +1140,10 @@ theorem ObservedHistory.hclosGF_of_hclosCF_depthExt_P6DP3 (Kh : ℕ → Observed
                   ((Kh n).activeStage_mono (hsT n))) (y n) +
               ENNReal.ofReal (L n / Real.sqrt (R n)) := by
   intro Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
-  obtain ⟨Kc, hKc, hev⟩ := hext (-σ₁ + 1) (by linarith) (2 * Dw) (by positivity)
-  exact hclosCF Rad B σ₁ σ₂ h12 hσ₂ ψ hψ Dw Dd (-σ₁ + 1) Kc hDw hDd (by linarith) hKc hev
+  have hT : -σ₁ < -σ₁ + 1 := lt_add_one _
+  obtain ⟨Kc, hKc, hev⟩ := hext (-σ₁ + 1)
+    ((neg_pos.mpr (h12.trans_lt hσ₂)).trans hT) (2 * Dw) (mul_pos zero_lt_two hDw)
+  exact hclosCF Rad B σ₁ σ₂ h12 hσ₂ ψ hψ Dw Dd (-σ₁ + 1) Kc hDw hDd hT hKc hev
 
 /-- **(e) 方向一（旧槽 ⇐ 新 producer，event）**：JK2 G3b slice 槽的用法（前提含**无条件** `hclosG`，
 P6KernelAssembleP6JK2:570/623）由 §3 付：`hclosG ⇒ hclosC` 经 `hclosC_of_hclosG_P6M4`。 -/

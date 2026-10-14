@@ -87,8 +87,22 @@ theorem exists_local_lp_third_weak_derivative_of_weighted_weak_equation
   classical
   by_cases hcd : c ≤ d
   swap
-  · refine ⟨(fun _ _ => 0), 0, (fun _ _ _ => 0), (fun _ => 0), ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-      simp [ν, Icc_eq_empty_of_lt (lt_of_not_ge hcd), Filter.EventuallyEq]
+  · have hμzero : volume.restrict (Icc c d) = 0 := by
+      rw [Icc_eq_empty_of_lt (lt_of_not_ge hcd), Measure.restrict_empty]
+    have hνzero : ν = 0 := by
+      dsimp only [ν]
+      rw [hμzero, Measure.zero_prod]
+    refine ⟨(fun _ _ => 0), 0, (fun _ _ _ => 0), (fun _ => 0), ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · intro i j
+      simp only [hμzero, ae_zero, Filter.eventually_bot]
+    · intro i j k
+      simp only [hμzero, ae_zero, Filter.eventually_bot]
+    · simp only [hμzero, ae_zero, Filter.eventually_bot]
+    · intro φ hφ hφc hφs
+      simp only [hνzero, integral_zero_measure, neg_zero]
+    · simp only [Filter.EventuallyEq, hνzero, ae_zero, Filter.eventually_bot]
+    · intro k φ hφ hφc hφs
+      simp only [hνzero, integral_zero_measure, neg_zero]
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   obtain ⟨Ω₁, hΩ₁, hΩ₀₁, hΩ₁Ω⟩ :=
@@ -98,10 +112,10 @@ theorem exists_local_lp_third_weak_derivative_of_weighted_weak_equation
   have hΩ₁s := hΩ₁Ω.trans (subset_closure.trans hΩs)
   let c₁ := (a + c) / 2
   let d₁ := (d + b) / 2
-  have hac₁ : a < c₁ := by dsimp [c₁]; linarith
-  have hc₁c : c₁ < c := by dsimp [c₁]; linarith
-  have hdd₁ : d < d₁ := by dsimp [d₁]; linarith
-  have hd₁b : d₁ < b := by dsimp [d₁]; linarith
+  have hac₁ : a < c₁ := by dsimp only [c₁]; linarith only [hac]
+  have hc₁c : c₁ < c := by dsimp only [c₁]; linarith only [hac]
+  have hdd₁ : d < d₁ := by dsimp only [d₁]; linarith only [hdb]
+  have hd₁b : d₁ < b := by dsimp only [d₁]; linarith only [hdb]
   have hc₁d₁ : c₁ < d₁ := hc₁c.trans_le (hcd.trans hdd₁.le)
   have hI₁ : Icc c₁ d₁ ⊆ Icc a b := Icc_subset_Icc hac₁.le hd₁b.le
   have hI₀ : Icc c d ⊆ Icc c₁ d₁ := Icc_subset_Icc hc₁c.le hdd₁.le

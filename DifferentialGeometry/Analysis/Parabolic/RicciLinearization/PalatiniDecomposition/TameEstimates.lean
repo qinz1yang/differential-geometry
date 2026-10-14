@@ -120,6 +120,92 @@ private lemma coeffOpApply_slotSwapField_eq_apply_of_symm (g₀ : SmoothRiemanni
   rw [hswapfix]
   rfl
 
+private lemma palatini_fiber_inner_le
+    {x q y d h b b0 t f Q B B0 S F : ℝ}
+    (hq : q ≤ Q) (hb : b ≤ B) (ht : t ≤ S) (hf : f ≤ F) (hb0 : b0 ≤ B0)
+    (h1 : x ≤ 2 * q + 2 * y) (h2 : y ≤ 2 * d + 2 * f)
+    (h3 : d ≤ 2 * h + 2 * ((1 / 4 : ℝ) * t))
+    (h4 : h ≤ 2 * b + 2 * b0) (ht_nn : 0 ≤ t) :
+    x ≤ 2 * Q + 2 * (2 * (2 * (2 * B + 2 * B0) + 2 * S) + 2 * F) := by
+  linarith only [hq, hb, ht, hf, hb0, h1, h2, h3, h4, ht_nn]
+
+private lemma palatini_fiber_outer_le {z u c x C X : ℝ}
+    (h1 : z ≤ 2 * c + 2 * u) (h2 : u = 4 * x) (hc : c ≤ C) (hx : x ≤ X) :
+    z ≤ 2 * C + 8 * X := by
+  linarith only [h1, h2, hc, hx]
+
+private lemma palatini_jet_le {z c u x q y d h t f C Q D S F W : ℝ}
+    (h1 : z ≤ 2 * c + 2 * u) (h2 : u = 4 * x)
+    (h3 : x ≤ 2 * q + 2 * y) (h4 : y ≤ 2 * d + 2 * f)
+    (h5 : d ≤ 2 * h + 2 * ((1 / 4 : ℝ) * t)) (ht_nn : 0 ≤ t)
+    (hq : q ≤ Q * W) (hd : h ≤ D * W) (ht : t ≤ S * W)
+    (hf : f ≤ F * W) (hc : c ≤ C * W) :
+    z ≤ (2 * C + 8 * (2 * Q + 2 * (2 * (2 * D + 2 * S) + 2 * F))) * W := by
+  linarith only [h1, h2, h3, h4, h5, ht_nn, hq, hd, ht, hf, hc]
+
+private lemma palatini_fiber_combination_le (g₀ : SmoothRiemannianMetric I M) (x : M)
+    (c q b b0 t f : Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x)
+    {C Q B B0 S F : ℝ}
+    (hc : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x c ≤ C)
+    (hq : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x q ≤ Q)
+    (hb : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x b ≤ B)
+    (hb0 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x b0 ≤ B0)
+    (ht : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x t ≤ S)
+    (hf : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x f ≤ F) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
+        (c + (2 : ℝ) • (q + ((b - b0 + (1 / 2 : ℝ) • t) - f))) ≤
+      2 * C + 8 * (2 * Q + 2 * (2 * (2 * (2 * B + 2 * B0) + 2 * S) + 2 * F)) := by
+  have h1 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x
+    q ((b - b0 + (1 / 2 : ℝ) • t) - f)
+  have h2 := riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 2 2 x
+    (b - b0 + (1 / 2 : ℝ) • t) f
+  have h3 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x
+    (b - b0) ((1 / 2 : ℝ) • t)
+  have h4 := riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 2 2 x b b0
+  have hhalf : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
+      ((1 / 2 : ℝ) • t) = (1 / 4 : ℝ) *
+        riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x t := by
+    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 2 x]
+    norm_num
+  rw [hhalf] at h3
+  have hinner := palatini_fiber_inner_le hq hb ht hf hb0 h1 h2 h3 h4
+    (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x t)
+  have houter := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x c
+    ((2 : ℝ) • (q + ((b - b0 + (1 / 2 : ℝ) • t) - f)))
+  have htwo : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
+      ((2 : ℝ) • (q + ((b - b0 + (1 / 2 : ℝ) • t) - f))) =
+        4 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
+          (q + ((b - b0 + (1 / 2 : ℝ) • t) - f)) := by
+    rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 2 x]
+    norm_num
+  exact palatini_fiber_outer_le houter htwo hc hinner
+
+private lemma palatini_jet_combination_le {r s : ℕ} (g₀ : SmoothRiemannianMetric I M)
+    (c q d t f : SmoothCcTensor g₀ r s) {C Q D S F W : ℝ}
+    (hq : ‖q‖ ^ 2 ≤ Q * W) (hd : ‖d‖ ^ 2 ≤ D * W)
+    (ht : ‖t‖ ^ 2 ≤ S * W) (hf : ‖f‖ ^ 2 ≤ F * W)
+    (hc : ‖c‖ ^ 2 ≤ C * W) :
+    ‖c + (2 : ℝ) • (q + ((d + (1 / 2 : ℝ) • t) - f))‖ ^ 2 ≤
+      (2 * C + 8 * (2 * Q + 2 * (2 * (2 * D + 2 * S) + 2 * F))) * W := by
+  have h1 := norm_add_sq_le_local (I := I) (M := M) g₀ c
+    ((2 : ℝ) • (q + ((d + (1 / 2 : ℝ) • t) - f)))
+  have h2 : ‖(2 : ℝ) • (q + ((d + (1 / 2 : ℝ) • t) - f))‖ ^ 2 =
+      4 * ‖q + ((d + (1 / 2 : ℝ) • t) - f)‖ ^ 2 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+    ring
+  have h3 := norm_add_sq_le_local (I := I) (M := M) g₀ q ((d + (1 / 2 : ℝ) • t) - f)
+  have h4 : ‖(d + (1 / 2 : ℝ) • t) - f‖ ^ 2 ≤
+      2 * ‖d + (1 / 2 : ℝ) • t‖ ^ 2 + 2 * ‖f‖ ^ 2 := by
+    have h := norm_add_sq_le_local (I := I) (M := M) g₀ (d + (1 / 2 : ℝ) • t) (-f)
+    rw [← sub_eq_add_neg, norm_neg] at h
+    exact h
+  have h5 := norm_add_sq_le_local (I := I) (M := M) g₀ d ((1 / 2 : ℝ) • t)
+  have hhalf : ‖(1 / 2 : ℝ) • t‖ ^ 2 = (1 / 4) * ‖t‖ ^ 2 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
+    ring
+  rw [hhalf] at h5
+  exact palatini_jet_le h1 h2 h3 h4 h5 (sq_nonneg _) hq hd ht hf hc
+
 theorem exists_riemannPalatini_decomposition_identity_with_bounds
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -191,7 +277,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
       g₀ a ha_super hR hδ₀
   have hΛSQ_nn : (0 : ℝ) ≤
       2 * KRm + 8 * (2 * ΛQ + 2 * (2 * (2 * (2 * ΛB + 2 * KB0) + 2 * ΛS) + 2 * ΛF)) := by
-    linarith [hΛQ_nn, hΛB_nn, hΛS_nn, hΛF_nn, hKRm_nn, hKB0_nn]
+    linarith only [hΛQ_nn, hΛB_nn, hΛS_nn, hΛF_nn, hKRm_nn, hKB0_nn]
   refine ⟨Real.sqrt
       (2 * KRm + 8 * (2 * ΛQ + 2 * (2 * (2 * (2 * ΛB + 2 * KB0) + 2 * ΛS) + 2 * ΛF))),
     Real.sqrt_nonneg _,
@@ -201,7 +287,7 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
     fun i => by
       have h5 : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ 2 2 i
           (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀)‖ ^ 2 := sq_nonneg _
-      linarith [hKQw_nn i, hKBw_nn i, hKSw_nn i, hKFw_nn i],
+      linarith only [h5, hKQw_nn i, hKBw_nn i, hKSw_nn i, hKFw_nn i],
     ![Equiv.swap (0 : Fin 4) 2, Equiv.swap (1 : Fin 4) 3,
       Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3, 1],
     fun k => Equiv.swap (0 : Fin 4) 1 *
@@ -347,115 +433,10 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
     have hB0 := hKB0 x
     beta_reduce
     rw [Real.sq_sqrt hΛSQ_nn]
-    rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
-      SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply]
-    have houter := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x
-      ((ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀).toSection x)
-      ((2 : ℝ) • ((ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-        + ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-            - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)
-            + (1 / 2 : ℝ) • ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)
-            - ricciContractionRemainderField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))).toSection x))
-    have hsm : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((2 : ℝ) • ((ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-          + ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-              - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)
-              + (1 / 2 : ℝ) • ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)
-              - ricciContractionRemainderField (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))).toSection x)) =
-        4 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-          ((ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-          + ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-              - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)
-              + (1 / 2 : ℝ) • ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)
-              - ricciContractionRemainderField (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))).toSection x) := by
-      rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 2 x]
-      norm_num
-    have hX : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-          + ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-              - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)
-              + (1 / 2 : ℝ) • ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)
-              - ricciContractionRemainderField (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))).toSection x) ≤
-        2 * ΛQ + 2 * (2 * (2 * (2 * ΛB + 2 * KB0) + 2 * ΛS) + 2 * ΛF) := by
-      rw [show ((ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-          + ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-              - ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀)
-              + (1 / 2 : ℝ) • ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)
-              - ricciContractionRemainderField (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T))).toSection x) =
-          (ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x
-          + ((((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x
-              - (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀).toSection x)
-              + (1 / 2 : ℝ) • (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-                  (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x)
-            - (ricciContractionRemainderField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x) from by
-        simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
-          SmoothCcTensor.toSection_smul, ContMDiffSection.coe_add, ContMDiffSection.coe_sub,
-          ContMDiffSection.coe_smul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]]
-      have h1 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x
-        ((ricciOrderZeroAACommCoeffField (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x)
-        (((((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x
-            - (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀).toSection x)
-            + (1 / 2 : ℝ) • (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x)
-          - (ricciContractionRemainderField (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x))
-      have h2 := riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 2 2 x
-        ((((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x
-            - (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀).toSection x)
-            + (1 / 2 : ℝ) • (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-                (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x))
-        ((ricciContractionRemainderField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x)
-      have h3 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x
-        (((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x
-          - (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀).toSection x))
-        ((1 / 2 : ℝ) • (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x)
-      have h4 := riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 2 2 x
-        ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x)
-        ((ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g₀ g₀).toSection x)
-      have h5 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-          ((1 / 2 : ℝ) • (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x) =
-          (1 / 4 : ℝ) * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-            ((ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x) := by
-        rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 2 x]
-        norm_num
-      have h6 : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-          ((ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)).toSection x) :=
-        riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x _
-      linarith [hQ, hB, hS, hF, hB0, h1, h2, h3, h4, h5, h6, hΛS_nn]
-    linarith [houter, hsm, hRm, hX]
+    simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
+      SmoothCcTensor.toSection_smul, ContMDiffSection.coe_add, ContMDiffSection.coe_sub,
+      ContMDiffSection.coe_smul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
+    exact palatini_fiber_combination_le g₀ x _ _ _ _ _ _ hRm hQ hB hB0 hS hF
   · intro i s hs
     have hQ := hwinQ T hδ_le hδ hδZ hball i s hs
     have hD := hwinB T hδ_le hδ hδZ hball i s hs
@@ -479,33 +460,16 @@ theorem exists_riemannPalatini_decomposition_identity_with_bounds
     set jr := iteratedCovGrad (I := I) g₀ 2 2 i
       (ricciContractionRemainderField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T)) with hjr_def
-    have t1 := norm_add_sq_le_local (I := I) (M := M) g₀ jc
-      ((2 : ℝ) • (jq + ((jd + (1 / 2 : ℝ) • js) - jr)))
-    have t2 : ‖(2 : ℝ) • (jq + ((jd + (1 / 2 : ℝ) • js) - jr))‖ ^ 2 =
-        4 * ‖jq + ((jd + (1 / 2 : ℝ) • js) - jr)‖ ^ 2 := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
-      ring
-    have t3 := norm_add_sq_le_local (I := I) (M := M) g₀ jq ((jd + (1 / 2 : ℝ) • js) - jr)
-    have t4 : ‖(jd + (1 / 2 : ℝ) • js) - jr‖ ^ 2 ≤
-        2 * ‖jd + (1 / 2 : ℝ) • js‖ ^ 2 + 2 * ‖jr‖ ^ 2 := by
-      have h := norm_add_sq_le_local (I := I) (M := M) g₀ (jd + (1 / 2 : ℝ) • js) (-jr)
-      rw [← sub_eq_add_neg, norm_neg] at h
-      exact h
-    have t5 := norm_add_sq_le_local (I := I) (M := M) g₀ jd ((1 / 2 : ℝ) • js)
-    have t6 : ‖(1 / 2 : ℝ) • js‖ ^ 2 = (1 / 4) * ‖js‖ ^ 2 := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2)]
-      ring
-    have hjs_nn : (0 : ℝ) ≤ ‖js‖ ^ 2 := sq_nonneg _
     have hW1 : (1 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by
       have hsum : (0 : ℝ) ≤ ∑ j ∈ Finset.range (i + 2),
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 :=
         Finset.sum_nonneg (fun j _ => sq_nonneg _)
-      linarith
+      linarith only [hsum]
     have hcW : ‖jc‖ ^ 2 ≤ ‖jc‖ ^ 2 * (1 + ∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2) :=
       le_mul_of_one_le_right (sq_nonneg _) hW1
-    linarith [t1, t2, t3, t4, t5, t6, hjs_nn, hQ, hD, hS, hF, hcW]
+    exact palatini_jet_combination_le g₀ jc jq jd js jr hQ hD hS hF hcW
 omit [BoundarylessManifold I M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem riemannPalatiniDecompositionC2Family_riemannianFiberNormSq_le

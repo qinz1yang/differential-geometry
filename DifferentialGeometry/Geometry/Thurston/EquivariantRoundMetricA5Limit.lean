@@ -1712,9 +1712,11 @@ theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
     intro j
     have hj : (0 : ℝ) < (j : ℝ) + 2 := by positivity
     have h1 : (T - t₀) / ((j : ℝ) + 2) ≤ (T - t₀) / 2 :=
-      div_le_div_of_nonneg_left hd.le (by norm_num) (by linarith [(Nat.cast_nonneg j : (0:ℝ) ≤ j)])
+      div_le_div_of_nonneg_left hd.le (by norm_num)
+        (by linarith only [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)])
     have h2 : 0 < (T - t₀) / ((j : ℝ) + 2) := div_pos hd hj
-    exact ⟨by simp only [htj]; linarith, by simp only [htj]; linarith⟩
+    exact ⟨by simp only [htj]; linarith only [h1, hd],
+      by simp only [htj]; linarith only [h2]⟩
   have htjlt : ∀ j, tj j < Tst := fun j => hTeq ▸ (htjmem j).2
   set k : ℕ → SmoothRiemannianMetric I M :=
     fun j => Diffeomorph.pullbackMetric (normalizedFlowMetric S (tj j)) (ψ (tj j)) with hk
@@ -1798,7 +1800,7 @@ theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
             exact gauge_tracelessHess_normSq_le S (f (tj j)) (Mf (tj j))
               (hM (tj j) ⟨ht₀.1.trans_le (htjmem j).1, (htjmem j).2⟩) (ψ (tj j)) (htjlt j)
               (hdec0 (tj j) (htjmem j)) x
-        _ = _ := by rw [integral_const, smul_eq_mul, hvol j]; ring
+        _ = _ := by rw [integral_const, smul_eq_mul, hvol j]; exact mul_comm _ _
     have hlo0 : ∀ j, 0 ≤ ∫ x, normSq0S (k j) x 2 (tracelessHessAt (k j) (fb j) x)
         ∂riemannianVolumeMeasure I M (k j) :=
       fun j => integral_nonneg fun x => normSq0S_nonneg (I := I) _ _ _ _
@@ -1819,14 +1821,15 @@ theorem gauge_limit_round_scalar (hdim : Module.finrank ℝ E = 2)
     rw [one_div, inv_inv]
     change c ≤ 2 * (Tst - tj j) * S.scalar (tj j) (ψ (tj j) x₀)
     calc c ≤ S.scalar (tj j) (ψ (tj j) x₀) * (2 * (Tst - tj j)) := h1
-      _ = 2 * (Tst - tj j) * S.scalar (tj j) (ψ (tj j) x₀) := by ring
+      _ = 2 * (Tst - tj j) * S.scalar (tj j) (ψ (tj j) x₀) := mul_comm _ _
   obtain ⟨j₀, hj₀⟩ := hR (c / 2) (by positivity)
   have hpos : metricScalarAt kInf x₀ ≠ 0 := by
     have h1 := hj₀ j₀ le_rfl x₀
     have h2 := hRk j₀
     have h3 := (abs_le.1 h1).2
     intro h0
-    linarith
+    rw [h0, sub_zero] at h3
+    exact (not_le_of_gt (half_lt_self hc)) (h2.trans h3)
   exact scalar_eq_two_of_tracelessHess_eq_zero hdim kInf fInf hfInf'.2 hMinf ⟨x₀, hpos⟩
 
 theorem surfaceFlow_gauge_limit_round (hdim : Module.finrank ℝ E = 2)

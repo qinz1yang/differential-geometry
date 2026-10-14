@@ -104,7 +104,8 @@ theorem tendstoUniformly_initial_duhamel_realization
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (show (1 : ℝ) ≤ (1 : ℝ) + 2 by norm_num))
   have hlink : ∀ᵐ t ∂timeMeasure T, Q (v t) = u.toFun t := by
-    have hpin := maximalRegularityDuhamelVectorField_toFunL2 hT
+    have hpin : Q.compLpL 2 (timeMeasure T) v = u.toFunL2 :=
+      maximalRegularityDuhamelVectorField_toFunL2 hT
       (tensorResolventL2_isCompactOperator
         (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0)
       (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℝ) + 2))) F
@@ -113,7 +114,7 @@ theorem tendstoUniformly_initial_duhamel_realization
     filter_upwards [ha, hb] with t hta htb
     change (Q.compLpL 2 (timeMeasure T) v) t = _ at hta
     change u.toFunL2 t = _ at htb
-    rw [show Q.compLpL 2 (timeMeasure T) v = u.toFunL2 from hpin] at hta
+    rw [hpin] at hta
     exact hta.symm.trans htb
   have htrace : timeH1.trace0 _ T u = 0 := by
     simp only [u, maximalRegularityDuhamelVectorMap_trace0, map_zero]

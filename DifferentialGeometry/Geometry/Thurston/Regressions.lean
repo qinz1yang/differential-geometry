@@ -287,10 +287,31 @@ theorem not_complete_restrictOpen_of_ray [SigmaCompactSpace M] (g : SmoothRieman
       (mfderiv 𝓘(ℝ, ℝ) I c t 1) ≤ Real.exp t ^ 2) :
     ¬ RiemannianMetricComplete (g.restrictOpen U) := by
   intro hcomp
+  have hexp (n : ℕ) : ENNReal.ofReal (Real.exp (-(n : ℝ))) =
+      ENNReal.ofReal (Real.exp (-1)) ^ n := by
+    rw [← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul]
+    congr 2
+    ring
   let : IsManifold I 1 U := IsManifold.of_le (I := I) (M := U) (n := ∞)
     (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   let : TopologicalSpace.MetrizableSpace U := Manifold.metrizableSpace I U
   let : T3Space U := inferInstance
+  have hdist (n : ℕ) :
+      riemannianEDistOf (g.restrictOpen U) (c (-((n : ℝ) + 1))) (c (-(n : ℝ))) ≤
+        ENNReal.ofReal (Real.exp (-1)) ^ n := by
+    have hab : -((n : ℝ) + 1) ≤ -(n : ℝ) := by linarith
+    have hbound := DifferentialGeometry.Geometry.riemannianEDistOf_le_of_curve_speed_bound
+      (g.restrictOpen U) (C := Real.exp (-(n : ℝ))) hab hc.contMDiffOn (by
+        intro t ht
+        calc Real.sqrt _ ≤ Real.sqrt (Real.exp t ^ 2) := Real.sqrt_le_sqrt (hspeed t)
+          _ = Real.exp t := Real.sqrt_sq (Real.exp_pos t).le
+          _ ≤ Real.exp (-(n : ℝ)) := Real.exp_le_exp.mpr ht.2.le)
+    calc
+      _ ≤ ENNReal.ofReal (Real.exp (-(n : ℝ))) *
+          ENNReal.ofReal (-(n : ℝ) - -((n : ℝ) + 1)) := hbound
+      _ = ENNReal.ofReal (Real.exp (-1)) ^ n := by
+        rw [show -(n : ℝ) - -((n : ℝ) + 1) = 1 by ring, ENNReal.ofReal_one, mul_one,
+          hexp]
   let : RiemannianBundle (fun x : U => TangentSpace I x) :=
     ⟨(g.restrictOpen U).toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : U => TangentSpace I x) :=
@@ -300,26 +321,9 @@ theorem not_complete_restrictOpen_of_ray [SigmaCompactSpace M] (g : SmoothRieman
   let : CompleteSpace U := hcomp.complete
   let s : ℕ → U := fun n => c (-(n : ℝ))
   have hstep (n : ℕ) : edist (s n) (s (n + 1)) ≤ 1 * ENNReal.ofReal (Real.exp (-1)) ^ n := by
-    have hab : -((n : ℝ) + 1) ≤ -(n : ℝ) := by linarith
-    have hbound := DifferentialGeometry.Geometry.riemannianEDistOf_le_of_curve_speed_bound
-      (g.restrictOpen U) (C := Real.exp (-(n : ℝ))) hab hc.contMDiffOn (by
-        intro t ht
-        calc Real.sqrt _ ≤ Real.sqrt (Real.exp t ^ 2) := Real.sqrt_le_sqrt (hspeed t)
-          _ = Real.exp t := Real.sqrt_sq (Real.exp_pos t).le
-          _ ≤ Real.exp (-(n : ℝ)) := Real.exp_le_exp.mpr ht.2.le)
-    have hs : s (n + 1) = c (-((n : ℝ) + 1)) := by
-      simp only [s, Nat.cast_add, Nat.cast_one]
-    calc edist (s n) (s (n + 1)) =
-          riemannianEDistOf (g.restrictOpen U) (c (-((n : ℝ) + 1))) (c (-(n : ℝ))) := by
-          rw [hs, edist_comm]
-          rfl
-      _ ≤ ENNReal.ofReal (Real.exp (-(n : ℝ))) *
-          ENNReal.ofReal (-(n : ℝ) - -((n : ℝ) + 1)) := hbound
-      _ = 1 * ENNReal.ofReal (Real.exp (-1)) ^ n := by
-          rw [show -(n : ℝ) - -((n : ℝ) + 1) = 1 by ring, ENNReal.ofReal_one, mul_one,
-            one_mul, ← ENNReal.ofReal_pow (Real.exp_pos _).le, ← Real.exp_nat_mul]
-          congr 2
-          ring
+    rw [one_mul, edist_comm]
+    change riemannianEDistOf (g.restrictOpen U) (s (n + 1)) (s n) ≤ _
+    simpa only [s, Nat.cast_add, Nat.cast_one] using hdist n
   have hcauchy : CauchySeq s :=
     cauchySeq_of_edist_le_geometric _ 1 (by
       rw [ENNReal.ofReal_lt_one]

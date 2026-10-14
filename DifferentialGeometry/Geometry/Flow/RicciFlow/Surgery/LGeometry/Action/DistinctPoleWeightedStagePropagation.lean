@@ -300,7 +300,7 @@ private theorem weighted_infimum_antitone_on_fixed_regular_stage
       dsimp only [E]
       congr 1
       funext z
-      ring
+      simp only [add_zero, div_mul_eq_mul_div]
     change LowerSemicontinuous (fun w : Icc a b => E w.val)
     rw [hfun]
     exact hh
@@ -324,13 +324,13 @@ private theorem weighted_infimum_antitone_on_fixed_regular_stage
       apply (div_le_div_iff₀ hr hsqrt).mpr
       have hsq : (w * Real.sqrt 2) ^ 2 ≤ r ^ 2 := by
         rw [mul_pow, hsqrt2]
-        nlinarith only [hhalf w hw]
+        exact (le_div_iff₀ (by norm_num : (0 : ℝ) < 2)).mp (hhalf w hw)
       simpa only [one_mul] using
         (sq_le_sq₀ (mul_nonneg hw0.le hsqrt.le) hr.le).mp hsq
     have hquad : C * w ^ 2 / r ^ 2 ≤ C / 2 := by
       apply (div_le_iff₀ hr2).mpr
       have hh := mul_le_mul_of_nonneg_left (hhalf w hw) hC
-      nlinarith only [hh]
+      simpa only [← mul_div_assoc, div_mul_eq_mul_div] using hh
     have hlin : 32 * w / r ≤ 32 / Real.sqrt 2 := by
       simpa only [← mul_div_assoc, mul_one] using
         mul_le_mul_of_nonneg_left hwr (by norm_num : (0 : ℝ) ≤ 32)
@@ -345,7 +345,7 @@ private theorem weighted_infimum_antitone_on_fixed_regular_stage
             (2 * r * D) * Real.exp
               ((C * w ^ 2 / r ^ 2 + 32 * w / r) + (-C / 2 - 32 / Real.sqrt 2)) := by
           rw [Real.exp_add (C * w ^ 2 / r ^ 2 + 32 * w / r) (-C / 2 - 32 / Real.sqrt 2)]
-          ring
+          ac_rfl
         _ ≤ (2 * r * D) * Real.exp 0 := by
           apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (by linarith only [hchi]))
           positivity
@@ -360,8 +360,10 @@ private theorem weighted_infimum_antitone_on_fixed_regular_stage
         (Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) * guard) * w := by
       simpa only [← mul_assoc, hcancel, one_mul] using hmul
     refine ⟨hfinite, hm.trans_le ?_⟩
-    simpa only [mul_assoc, mul_left_comm, mul_comm] using
-      mul_le_mul_of_nonneg_right hfactorBound hw0.le
+    calc
+      (Real.exp (C * w ^ 2 / r ^ 2 + 32 * w / r) * guard) * w ≤
+          (2 * r * D) * w := mul_le_mul_of_nonneg_right hfactorBound hw0.le
+      _ = 2 * r * w * D := by ac_rfl
   have hEsupport (w : ℝ) (hw : w ∈ Ico a b)
       (hsmall : E w < (guard : WithTop ℝ)) :
       ∃ psi : ℝ → ℝ, ∃ d : ℝ, E w = (psi w : WithTop ℝ) ∧
@@ -395,6 +397,7 @@ private theorem weighted_infimum_antitone_on_fixed_regular_stage
       (H.mem_stageDomain_iff aw first).mp (H.mem_stageDomain_of_mem_Ioo hpast)
     -- `aw` no longer depends on `first`, so the receiving callback can be moved by `subst`
     -- (its carrier, metric, trace point and every node binder move together).
+    clear hStageLsc hStageNonneg hMin hMstage hMvalue hglobalValue hclock Mstage
     subst hfirst
     have hs := hSupport aw haws hawt w hw0 (hhalf w hwab) rfl hpast
     dsimp only at hs
@@ -457,12 +460,15 @@ private theorem weighted_infimum_antitone_on_fixed_regular_stage
       (mul_pos (Real.exp_pos (-C * w ^ 2 / r ^ 2 - 32 * w / r)) ha)
     calc
       m w * (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * a) =
-          (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w) * a := by ring
+          (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * m w) * a := by ac_rfl
       _ ≤ (Real.exp (-C * a ^ 2 / r ^ 2 - 32 * a / r) * m a) * w := hmul
       _ = (Real.exp (C * (w ^ 2 - a ^ 2) / r ^ 2 + 32 * (w - a) / r) * (w / a) * m a) *
           (Real.exp (-C * w ^ 2 / r ^ 2 - 32 * w / r) * a) := by
         rw [← hexp]
-        field_simp [ha.ne']
+        conv_lhs =>
+          arg 2
+          rw [← div_mul_cancel₀ w ha.ne']
+        ac_rfl
   · intro w hw
     obtain ⟨q, hvalue, hmin⟩ := hMin w hw
     exact ⟨q, (hMstage w hw).trans hvalue, hmin⟩

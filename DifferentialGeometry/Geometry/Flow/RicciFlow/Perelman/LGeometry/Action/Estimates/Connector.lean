@@ -156,13 +156,14 @@ theorem exists_lRegularizedAction_le_of_backward_ball
   have hb : 0 ≤ b := Real.sqrt_nonneg _
   have ha2 : a^2 = T-s := Real.sq_sqrt (sub_nonneg.mpr hsT)
   have hb2 : b^2 = T-s+r^2 := Real.sq_sqrt (by positivity)
-  have hab : a < b := Real.sqrt_lt_sqrt (sub_nonneg.mpr hsT) (by nlinarith [sq_pos_of_pos hr])
+  have hab : a < b := Real.sqrt_lt_sqrt (sub_nonneg.mpr hsT)
+    (by linarith only [sq_pos_of_pos hr])
   have hbE : b ≤ Real.sqrt Emax := Real.sqrt_le_sqrt hE
   have htime : ∀ t ∈ Icc a b, T-t^2 ∈ Icc u s := by
     intro t ht
     have hta := pow_le_pow_left₀ ha ht.1 2
     have htb := pow_le_pow_left₀ (ha.trans ht.1) ht.2 2
-    exact ⟨by nlinarith,by nlinarith⟩
+    exact ⟨by linarith only [hb2, htb, hroom], by linarith only [ha2, hta]⟩
   obtain ⟨α,hα,hap,hbq,hstay,hact⟩ := exists_lRegularizedAction_le_of_curvature_bound
     S hS hK hus hcarrier hregular hRm p q hab hdist hcompact htime
   refine ⟨α,hα,hap,hbq,hstay,le_trans hact ?_⟩
@@ -176,24 +177,35 @@ theorem exists_lRegularizedAction_le_of_backward_ball
   have hΛ : 0 < Λ := Real.exp_pos _
   have hC : 0 ≤ C := by dsimp [C]; positivity
   have hkin : Λ * (riemannianEDistOf (S.base.metric s) p q).toReal^2 / (2*(b-a)) ≤ Λ*b := by
-    apply (div_le_iff₀ (by linarith : 0 < 2*(b-a))).mpr
-    have hdprod := mul_le_mul_of_nonneg_left hd2 hΛ.le
-    have habprod : 0 ≤ (b-a)^2 := sq_nonneg _
-    nlinarith
+    apply (div_le_iff₀ (by linarith only [hab] : 0 < 2*(b-a))).mpr
+    have hgap : r^2 ≤ 2*(b-a)*b := by
+      nlinarith only [ha2, hb2, sq_nonneg (b-a)]
+    calc
+      Λ * (riemannianEDistOf (S.base.metric s) p q).toReal^2 ≤ Λ*r^2 :=
+        mul_le_mul_of_nonneg_left hd2 hΛ.le
+      _ ≤ Λ*(2*(b-a)*b) := mul_le_mul_of_nonneg_left hgap hΛ.le
+      _ = Λ*b*(2*(b-a)) := by ring
   have hsc : (2*C/3)*(b^3-a^3) ≤ 2*C*r^2*b := by
     have hpoly : b^3-a^3 ≤ 3*b*(b^2-a^2) := by
       have h1 : 0 ≤ (b-a)^2*(2*b+a) := mul_nonneg (sq_nonneg _) (by positivity)
-      nlinarith
+      have h2 : 0 ≤ a*b*(b-a) :=
+        mul_nonneg (mul_nonneg ha hb) (sub_nonneg.mpr hab.le)
+      nlinarith only [h1, h2]
     have hh := mul_le_mul_of_nonneg_left hpoly (by positivity : 0 ≤ 2*C/3)
-    have heq : b^2-a^2 = r^2 := by linarith
+    have heq : b^2-a^2 = r^2 := by linarith only [ha2, hb2]
     rw [heq] at hh
-    nlinarith only [hh]
+    calc
+      (2*C/3)*(b^3-a^3) ≤ (2*C/3)*(3*b*r^2) := hh
+      _ = 2*C*r^2*b := by ring
   have hcoef : 2 * (Module.finrank ℝ E : ℝ)^2 * K = 2*C := by dsimp [C]; ring
   change Λ * _ / (2*(b-a)) + (2*C/3)*(b^3-a^3) ≤ _
   conv_rhs => rw [hcoef]
   have hexp : Real.exp (2*C*(s-u)) = Λ := by dsimp [Λ,C]; congr 1; ring
   rw [hexp]
-  exact (add_le_add hkin hsc).trans
-    (by nlinarith [mul_le_mul_of_nonneg_left hbE (show 0 ≤ Λ+2*C*r^2 by positivity)])
+  calc
+    Λ * _ / (2*(b-a)) + (2*C/3)*(b^3-a^3) ≤ Λ*b + 2*C*r^2*b := add_le_add hkin hsc
+    _ = (Λ+2*C*r^2)*b := by ring
+    _ ≤ (Λ+2*C*r^2)*Real.sqrt Emax :=
+      mul_le_mul_of_nonneg_left hbE (by positivity)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman

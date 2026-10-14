@@ -183,19 +183,21 @@ private theorem continuousOn_dirichletDriftSubPotentialForm_smooth
     ContinuousOn (fun t => dirichletDriftSubPotentialForm q (Y t) (a t)
       (smoothToLpDirichlet q u) (smoothToH1ComplDirichlet q v))
       (Icc (0 : ℝ) T) := by
-  let μ := riemannianVolumeMeasure (I := I_half n) (M := M) q
+  let μ : Measure M := riemannianVolumeMeasure (I := I_half n) (M := M) q
   let _ : IsFiniteMeasure μ :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I_half n) (M := M) q
-  have haction := tangentSectionAction_family_continuousOn Y hY u.smooth
+  have haction : ContinuousOn
+      (fun p : ℝ × M => tangentSectionAction (I := I_half n) (Y p.1) u.toFun p.2)
+      (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)) :=
+    tangentSectionAction_family_continuousOn (n := n) (M := M)
+      (K := Icc (0 : ℝ) T) (f := u.toFun) Y hY u.smooth
   have hv : ContinuousOn (fun p : ℝ × M => v.toFun p.2)
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)) :=
-    v.smooth.continuous.continuousOn.comp continuousOn_snd
-      (fun _ _ => Set.mem_univ _)
+    (v.smooth.continuous.comp continuous_snd).continuousOn
   have hu : ContinuousOn (fun p : ℝ × M => u.toFun p.2)
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)) :=
-    u.smooth.continuous.continuousOn.comp continuousOn_snd
-      (fun _ _ => Set.mem_univ _)
+    (u.smooth.continuous.comp continuous_snd).continuousOn
   have hdrift : ContinuousOn
       (fun t : ℝ => ∫ x,
         tangentSectionAction (I := I_half n) (Y t) u.toFun x * v.toFun x ∂μ)

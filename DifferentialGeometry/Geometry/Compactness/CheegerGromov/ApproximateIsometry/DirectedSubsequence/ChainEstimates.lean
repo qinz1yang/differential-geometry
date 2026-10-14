@@ -181,13 +181,13 @@ theorem chain_metric_approximation_on_buffered_radii
         have hsmall : sepBeta B * sepTail s l ≤ 1 :=
           le_trans (hjβ s (le_trans hjβj hs) l) (by norm_num)
         rw [le_div_iff₀ hβpos]
-        nlinarith
+        simpa only [one_mul, mul_comm] using hsmall
       have hTRsmall : sepTail (s + 1) l ≤ 1 / sepBeta B := by
         have hs1 : j ≤ s + 1 := le_trans hs (Nat.le_succ s)
         have hsmall : sepBeta B * sepTail (s + 1) l ≤ 1 :=
           le_trans (hjβ (s + 1) (le_trans hjβj hs1) l) (by norm_num)
         rw [le_div_iff₀ hβpos]
-        nlinarith
+        simpa only [one_mul, mul_comm] using hsmall
       have hc0NFbudget : c0NF ≤ 2 * sepTail s (l + 1) := by
         dsimp [c0NF]
         calc
@@ -212,7 +212,7 @@ theorem chain_metric_approximation_on_buffered_radii
           _ = 2 * sepTail s (l + 1) := by
             dsimp [δR]
             rw [sepTail_succ_left]
-            ring
+            exact congrArg (fun t : ℝ => 2 * t) (add_comm _ _)
       have hcovNRbudget : covNR ≤ sepBeta B * sepTail s (l + 1) := by
         dsimp [covNR]
         calc
@@ -221,7 +221,7 @@ theorem chain_metric_approximation_on_buffered_radii
           _ = sepBeta B * sepTail s (l + 1) := by
             dsimp [δR]
             rw [sepTail_succ_left]
-            ring
+            exact congrArg (fun t : ℝ => sepBeta B * t) (add_comm _ _)
       have hc0NextBudget : c0Next ≤ 2 * sepTail s (l + 1) := by
         dsimp [c0Next]
         exact max_le hc0NFbudget hc0NRbudget
@@ -370,7 +370,7 @@ theorem chain_metric_approximation_on_buffered_radii
             (hforward s (le_trans hjN hs) l)
             hdata_mid hsrc_mid
         intro y hy
-        simpa [hcenter] using htmp hy
+        simpa only [hcenter] using htmp hy
       have hKcompactF : IsCompact
           (Metric.closedBall ((X.obj (σ s)).basepoint) Rnext) := by
         have hcompact :
@@ -379,7 +379,7 @@ theorem chain_metric_approximation_on_buffered_radii
               (Metric.closedBall ((X.obj (σ s)).basepoint) Rnext) := by
           let : MetricSpace (X.obj (σ s)).M := (P (σ s)).ms
           have : ProperSpace (X.obj (σ s)).M := (P (σ s)).proper
-          simpa using (isCompact_closedBall ((X.obj (σ s)).basepoint) Rnext)
+          exact isCompact_closedBall ((X.obj (σ s)).basepoint) Rnext
         rw [ProperMetricOn.top_eq (X.obj (σ s)) (P (σ s))] at hcompact
         exact hcompact
       have hKU₁F : Metric.closedBall ((X.obj (σ s)).basepoint) Rnext ⊆
@@ -391,15 +391,8 @@ theorem chain_metric_approximation_on_buffered_radii
         dsimp [B]
         exact le_max_left C 2
       have hcovF_out : sepEnvelope c0F covF + δF * C ≤ covNext := by
-        calc
-          sepEnvelope c0F covF + δF * C = δF * C + sepEnvelope c0F covF := by ring
-          _ ≤ δF * B + sepEnvelope c0F covF := by
-            exact add_le_add_left (mul_le_mul_of_nonneg_left hC_le_B hδF0) _
-          _ = sepEnvelope c0F covF + δF * B := by ring
-          _ = covNF := by rfl
-          _ ≤ covNext := by
-            dsimp [covNext]
-            exact le_max_left _ _
+        exact le_trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hC_le_B hδF0))
+          (le_max_left covNF covNR)
       have hFclosedSep : MapMetricApproximationBoundsOn (I := I)
           (Metric.closedBall ((X.obj (σ s)).basepoint) Rnext) c0Next covNext p
           (_root_.PartialDiffeomorph.trans (I := I)
@@ -489,15 +482,8 @@ theorem chain_metric_approximation_on_buffered_radii
       have hqR1 : sepEnvelope c0R covR ≤ 1 :=
         sepEnvelope_le_one hc0R2 (le_trans hcovR2 (by norm_num : (1 / 2 : ℝ) ≤ 1))
       have hcovR_out : sepEnvelope c0R covR + δR * C ≤ covNext := by
-        calc
-          sepEnvelope c0R covR + δR * C = δR * C + sepEnvelope c0R covR := by ring
-          _ ≤ δR * B + sepEnvelope c0R covR := by
-            exact add_le_add_left (mul_le_mul_of_nonneg_left hC_le_B hδR0) _
-          _ = sepEnvelope c0R covR + δR * B := by ring
-          _ = covNR := by rfl
-          _ ≤ covNext := by
-            dsimp [covNext]
-            exact le_max_right _ _
+        exact le_trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hC_le_B hδR0))
+          (le_max_right covNF covNR)
       have hRclosedSep : MapMetricApproximationBoundsOn (I := I)
           ((_root_.PartialDiffeomorph.trans (I := I) (Ψ s)
               (chainCompOfAddEq (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ l (s + 1) (s + (l + 1))
@@ -581,7 +567,7 @@ theorem chain_metric_approximation_on_buffered_radii
             (s + (l + 1)) rfl).symm :
             (X.obj (σ (s + (l + 1)))).M → (X.obj (σ s)).M)
           (X.obj (σ (s + (l + 1)))).metric (X.obj (σ s)).metric := by
-        simpa [hfoldR_eq] using
+        simpa only [hfoldR_eq] using
           hRclosedSep.congrEq hfoldR_symm_eq
       have hLR_eq :
           (chainCompOfAddEq (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ (l + 1) s
@@ -642,7 +628,7 @@ theorem chain_metric_approximation_on_buffered_radii
             (s + (l + 1)) rfl).symm :
             (X.obj (σ (s + (l + 1)))).M → (X.obj (σ s)).M)
           (X.obj (σ (s + (l + 1)))).metric (X.obj (σ s)).metric := by
-        simpa [hLR_eq] using hRclosed
+        simpa only [hLR_eq] using hRclosed
       have hLeftReverse : MapMetricApproximationBoundsOn (I := I)
           ((chainComp (I := I) (Mf := fun i => (X.obj (σ i)).M) Ψ s (l + 1) :
               (X.obj (σ s)).M → (X.obj (σ (s + (l + 1)))).M) ''
@@ -670,9 +656,9 @@ theorem chain_metric_approximation_on_buffered_radii
               (s + (l + 1)) rfl)
             (X.obj (σ s)).metric (X.obj (σ (s + (l + 1)))).metric :=
         hRightClosed.mono Metric.ball_subset_closedBall le_rfl le_rfl
-      exact ⟨⟨by simpa [Rnext] using hLeftOpen⟩, fun m hm => by
+      exact ⟨⟨hLeftOpen⟩, fun m hm => by
         cases hm
-        exact ⟨by simpa [Rnext] using hRightOpen⟩⟩
+        exact ⟨hRightOpen⟩⟩
 
 
 end Endpoint

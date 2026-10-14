@@ -459,7 +459,7 @@ theorem hgapJF_loc_of_producers_P6KT2c {P : OrientedThreeStage.{u}} {g : P.Metri
       T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJF_P6WR2 at h
-    simp only [eq_true ha₀, dite_true] at h
+    rw [dif_pos ha₀] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -511,7 +511,7 @@ theorem hgapJF_loc_of_producers_P6KT2c {P : OrientedThreeStage.{u}} {g : P.Metri
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
-  refine ⟨Ctime₀, Phi, fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
+  exact ⟨Ctime₀, Phi, fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale_P6N (c n) (hc n),
     fun n => q.rescale_P6N (c n) (hc n), fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n),
     fun n => a₀ / c n, ⟨fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)⟩, hPhi,
@@ -975,7 +975,7 @@ theorem hgapJF8_loc_of_producers_P6KT2c {P : OrientedThreeStage.{u}} {g : P.Metr
       T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJF_P6WR2 at h
-    simp only [eq_true ha₀, dite_true] at h
+    rw [dif_pos ha₀] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -1027,7 +1027,7 @@ theorem hgapJF8_loc_of_producers_P6KT2c {P : OrientedThreeStage.{u}} {g : P.Metr
   -- event `hclosG` ⇐ J16 `hscalU` + first exit（同 jointD）
   have hclosG := hclosG_of_firstExit_P6M4 Kh Tn aSeed σ haT hsT has pT seedTrace y R L hRpos
     (fun _ => 1) hL hsm hclock hRr1 hwin hlateR le_rfl hpin hJ16
-  refine ⟨Ctime₀, Phi, fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
+  exact ⟨Ctime₀, Phi, fun n => c n * max (((n : ℝ) + 1) / c n) (q.neckRadius (Tno n) ^ 2)⁻¹,
     fun n => max 1 (T₀ n / c n), fun n => (p n).rescale_P6N (c n) (hc n),
     fun n => q.rescale_P6N (c n) (hc n), fun n => (Ho n).recordsKRescale_P6X3 (hc n) (recordsK n),
     fun n => a₀ / c n, ⟨fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)⟩, hPhi,

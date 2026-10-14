@@ -101,7 +101,7 @@ theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hqp : q ≠ p := Ne.symm hpq
   obtain ⟨a', b', haa', ha'p, hqb', hb'b, hreg, hsub⟩ :=
     exists_regular_substrip hf hinj hp hq hcp hcq hadj
-  have hab' : a' < b' := by linarith
+  have hab' : a' < b' := ha'p.trans (hlt.trans hqb')
   set crit : Finset M := {p, q} with hcritdef
   have hpc : p ∈ crit := by simp [hcritdef]
   have hqc : q ∈ crit := by simp [hcritdef]
@@ -112,8 +112,8 @@ theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     constructor
     · intro hx
       rcases hcrit' x hx with rfl | rfl
-      · exact ⟨⟨ha'p, by linarith⟩, hcp⟩
-      · exact ⟨⟨by linarith, hqb'⟩, hcq⟩
+      · exact ⟨⟨ha'p, hlt.trans hqb'⟩, hcp⟩
+      · exact ⟨⟨ha'p.trans hlt, hqb'⟩, hcq⟩
     · rintro ⟨hx, hc⟩
       rcases hsub x hx hc with rfl | rfl
       · exact hpc
@@ -146,13 +146,17 @@ theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have hDrm : D.rm = D₀.rm := by rw [← hD]; rfl
   have hDrmp : D.rm p hpc = (D₀.chart p hpc).R := by rw [hDrm, hD₀rm]
   have hDrmq : D.rm q hqc = (D₀.chart q hqc).R := by rw [hDrm, hD₀rm]
-  have hr₀p : (D.chart p hpc).r₀ ^ 2 < 2 * ε := by rw [hDr₀p]; linarith
-  have hr₀q : (D.chart q hqc).r₀ ^ 2 < 2 * ε := by rw [hDr₀q]; linarith
-  have hrmp : 24 * ε < D.rm p hpc ^ 2 := by rw [hDrmp]; nlinarith
-  have hrmq : 4 * ε < D.rm q hqc ^ 2 := by rw [hDrmq]; nlinarith
+  have hr₀p : (D.chart p hpc).r₀ ^ 2 < 2 * ε := by
+    rw [hDr₀p]; linarith only [hr₁ε, hε]
+  have hr₀q : (D.chart q hqc).r₀ ^ 2 < 2 * ε := by
+    rw [hDr₀q]; linarith only [hr₁ε, hε]
+  have hrmp : 24 * ε < D.rm p hpc ^ 2 := by
+    rw [hDrmp]; linarith only [hεRp, hε]
+  have hrmq : 4 * ε < D.rm q hqc ^ 2 := by
+    rw [hDrmq]; linarith only [hεRq, hε]
   set c : ℝ := (f p + 8 * ε + (f q - ε)) / 2 with hcdef
-  have hc : f p + 8 * ε < c := by rw [hcdef]; linarith
-  have hcq' : c < f q - ε := by rw [hcdef]; linarith
+  have hc : f p + 8 * ε < c := by rw [hcdef]; linarith only [hεpq, hε]
+  have hcq' : c < f q - ε := by rw [hcdef]; linarith only [hεpq, hε]
   have hlev : ∀ y, f y ∈ Icc (f p + ε) (f q - ε) → ∀ p' hp', y ∉ D.smallBall p' hp' :=
     D.levels_avoid_pair hpc hqc hcrit' hr₀p.le hr₀q.le
   obtain ⟨D', -, -, hD'rmp, hD'rmne, -, -, -, -, r', hr'0, hr'p, hr'q, hr'ε, hnocommon, -⟩ :=
@@ -168,21 +172,26 @@ theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip I f a b)
       _ < ε := hr'ε
   have hD'rmq : D'.rm q hqc = D.rm q hqc := hD'rmne q hqc hqp
   have hε2 : 0 < ε / 2 := by positivity
-  have hcab' : c ∈ Ioo a' b' := ⟨by linarith, by linarith⟩
+  have hcab' : c ∈ Ioo a' b' :=
+    ⟨by linarith only [ha'p, hc, hε], by linarith only [hcq', hqb', hε]⟩
   have hlev' : ∀ y, f y ∈ Icc (f p + ε / 2) (f q - ε / 2) → ∀ p' hp', y ∉ D'.smallBall p' hp' :=
-    D'.levels_avoid_pair hpc hqc hcrit' (by linarith) (by linarith)
+    D'.levels_avoid_pair hpc hqc hcrit'
+      (by linarith only [hD'r₀p]) (by linarith only [hD'r₀q])
   have hcU : ∀ p' hp', ∀ y ∈ D'.smallBall p' hp', f y ≠ c := fun p' hp' y hy hyc =>
-    hlev' y ⟨by rw [hyc]; linarith, by rw [hyc]; linarith⟩ p' hp' hy
+    hlev' y ⟨by rw [hyc]; linarith only [hc, hε],
+      by rw [hyc]; linarith only [hcq', hε]⟩ p' hp' hy
   have hεr : ∀ p' hp', (D'.chart p' hp').r₀ ^ 2 < 2 * (ε / 2) ∧ 8 * (ε / 2) < D'.rm p' hp' ^ 2 := by
     intro p' hp'
     rcases hcrit' p' hp' with rfl | rfl
-    · exact ⟨by linarith, by rw [hD'rmp]; linarith⟩
-    · exact ⟨by linarith, by rw [hD'rmq]; linarith⟩
+    · exact ⟨by linarith only [hD'r₀p], by rw [hD'rmp]; linarith⟩
+    · exact ⟨by linarith only [hD'r₀q], by rw [hD'rmq]; linarith only [hrmq]⟩
   have hcε : ∀ p' ∈ crit, (f p' < c → f p' + ε / 2 < c) ∧ (c < f p' → c < f p' - ε / 2) := by
     intro p' hp'
     rcases hcrit' p' hp' with rfl | rfl
-    · exact ⟨fun _ => by linarith, fun h => by linarith⟩
-    · exact ⟨fun h => by linarith, fun _ => by linarith⟩
+    · exact ⟨fun _ => by linarith only [hc, hε],
+        fun h => by linarith only [hc, hε, h]⟩
+    · exact ⟨fun h => by linarith only [hcq', hε, h],
+        fun _ => by linarith only [hcq', hε]⟩
   have hr' : ∀ p' hp', (D'.chart p' hp').r₀ < (fun _ _ => r' : ∀ p ∈ crit, ℝ) p' hp' := by
     intro p' hp'
     rcases hcrit' p' hp' with rfl | rfl
@@ -203,14 +212,15 @@ theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   set a₃ : ℝ := (a' + f p) / 2 with ha₃
   set b₃ : ℝ := (f q + b') / 2 with hb₃
   set y₀ : ℝ := (a₃ + f p) / 2 with hy₀
-  have h₃ : a' < a₃ ∧ b₃ < b' := ⟨by rw [ha₃]; linarith, by rw [hb₃]; linarith⟩
-  have ha₃p : a₃ < f p := by rw [ha₃]; linarith
-  have hqb₃ : f q < b₃ := by rw [hb₃]; linarith
-  have hy₀a : a₃ < y₀ := by rw [hy₀]; linarith
-  have hy₀p : y₀ < f p := by rw [hy₀]; linarith
+  have h₃ : a' < a₃ ∧ b₃ < b' :=
+    ⟨by rw [ha₃]; linarith only [ha'p], by rw [hb₃]; linarith only [hqb']⟩
+  have ha₃p : a₃ < f p := by rw [ha₃]; linarith only [ha'p]
+  have hqb₃ : f q < b₃ := by rw [hb₃]; linarith only [hqb']
+  have hy₀a : a₃ < y₀ := by rw [hy₀]; linarith only [ha₃p]
+  have hy₀p : y₀ < f p := by rw [hy₀]; linarith only [ha₃p]
   obtain ⟨ρ, hρ, hρ', -, hρid, hρmaps₃, hρq, -⟩ :=
     MonotoneShift.exists_monotoneShift (c₀ := a₃) (x₀ := f q) (y₀ := y₀) (c₁ := b₃)
-      ⟨by linarith, hqb₃⟩ ⟨hy₀a, by linarith⟩
+      ⟨ha₃p.trans hlt, hqb₃⟩ ⟨hy₀a, hy₀p.trans (hlt.trans hqb₃)⟩
   have hρmaps : MapsTo ρ (Ioo a' b') (Ioo a' b') := by
     intro t ht
     by_cases ht' : t ∈ Ioo a₃ b₃
@@ -240,13 +250,16 @@ theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     intro x hx hc hgx
     refine le_of_not_gt fun hcon => ?_
     rw [hgq] at hgx
-    have hx' : f x ∈ Ioo a' b' := ⟨by linarith [h₃.1], by linarith⟩
+    have hx' : f x ∈ Ioo a' b' :=
+      ⟨h₃.1.trans (hy₀a.trans hgx), hcon.trans (hlt.trans hqb')⟩
     rcases hsub x hx' hc with rfl | rfl
     · exact lt_irrefl _ hcon
     · exact absurd (hcon.trans hlt) (lt_irrefl _)
   have hpre : ∀ x, g x ∈ Ioo a b ↔ f x ∈ Ioo a b := fun x =>
     Set.ext_iff.1 hmod.preimage_Ioo x
-  refine ⟨g, hmod, hstrip, hcritIff, hidxEq, hgp, hgq', ⟨by linarith [h₃.1, hy₀a], by linarith⟩,
+  refine ⟨g, hmod, hstrip, hcritIff, hidxEq, hgp, hgq',
+    ⟨by rw [hgq]; exact haa'.trans (h₃.1.trans hy₀a),
+      by rw [hgq]; exact hy₀p.trans hp.2⟩,
     hother, hsep, ?_⟩
   intro x hx y hy hxy
   have hcx : DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x := (hcritIff x).1 hx.2
@@ -256,9 +269,11 @@ theorem exists_swap [T2Space M] [SigmaCompactSpace M] (hf : MorseStrip I f a b)
   have key : ∀ z, DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f z → z ≠ q → g z = y₀ → False := by
     intro z hz hzq hgz
     rw [hother z hz hzq] at hgz
-    have hz' : f z ∈ Ioo a' b' := ⟨by rw [hgz]; linarith [h₃.1], by rw [hgz]; linarith⟩
+    have hz' : f z ∈ Ioo a' b' :=
+      ⟨by rw [hgz]; exact h₃.1.trans hy₀a,
+        by rw [hgz]; exact hy₀p.trans (hlt.trans hqb')⟩
     rcases hsub z hz' hz with rfl | rfl
-    · exact absurd hgz (by linarith)
+    · exact absurd hgz hy₀p.ne'
     · exact hzq rfl
   by_cases hxq : x = q
   · by_cases hyq : y = q

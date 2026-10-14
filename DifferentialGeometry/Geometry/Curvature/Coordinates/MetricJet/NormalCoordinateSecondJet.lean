@@ -653,7 +653,7 @@ theorem curvDerivNorm_zero_le_of_normalFrame_second_jet_bound
   rw [CheegerGromovCompactness.curvDerivNorm, CheegerGromovCompactness.curvDerivNormSq]
   refine le_trans (Tensor0SBundle.sqrt_normSq0S_le_card_of_component_bound (I := I) g p 4
     basis hinv (CheegerGromovCompactness.curvCovDeriv (I := I) (M := M) g 0 p) (2 * C)
-    (by linarith) ?_) ?_
+    (mul_nonneg (by norm_num) hC0) ?_) ?_
   · intro slots
     rw [Tensor0SBundle.component0S_apply]
     have hvec : (fun a : Fin 4 => basis (slots a)) =
@@ -663,31 +663,20 @@ theorem curvDerivNorm_zero_le_of_normalFrame_second_jet_bound
       fin_cases a <;> rfl
     rw [hvec, CheegerGromovCompactness.curvZero_apply]
     simp only [hbasis]
-    have hconv : g.inner p
-        (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) (slots 3)))
-        (riemannOp (LeviCivita (I := I) g) p
-          (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) (slots 0)))
-          (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) (slots 1)))
-          (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) (slots 2)))) =
-        metricRm04StandardAt (I := I) g p
-          (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) (slots 0)))
-          (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) (slots 1)))
-          (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) (slots 2)))
-          (normalFrame (I := I) g p ((stdOrthonormalBasis ℝ E) (slots 3))) :=
-      (g.symm p _ _).symm.trans (inner_riemannOp_eq_metricRm04StandardAt (I := I) g p _ _ _ _)
-    rw [hconv]
     have h := abs_metricRm04StandardAt_normalFrame_le_of_second_jet_bound (I := I) g hEnorm p hC
       ((stdOrthonormalBasis ℝ E) (slots 0)) ((stdOrthonormalBasis ℝ E) (slots 1))
       ((stdOrthonormalBasis ℝ E) (slots 2)) ((stdOrthonormalBasis ℝ E) (slots 3))
-    simpa only [OrthonormalBasis.norm_eq_one, mul_one] using h
+    simpa only [DifferentialGeometry.CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp,
+      OrthonormalBasis.norm_eq_one, mul_one] using h
   · rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, Nat.cast_pow]
     have hroot : Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 4) =
         (Module.finrank ℝ E : ℝ) ^ 2 := by
       rw [show (Module.finrank ℝ E : ℝ) ^ 4 =
-          ((Module.finrank ℝ E : ℝ) ^ 2) ^ 2 from by ring,
-        Real.sqrt_sq_eq_abs, abs_of_nonneg (by positivity)]
+          ((Module.finrank ℝ E : ℝ) ^ 2) ^ 2 from pow_mul _ 2 2,
+        Real.sqrt_sq_eq_abs, abs_of_nonneg (sq_nonneg _)]
     rw [hroot]
-    exact le_of_eq (by ring)
+    exact le_of_eq ((mul_assoc _ _ _).symm.trans
+      (congrArg (fun t : ℝ => t * C) (mul_comm _ _)))
 
 end Curvature
 end Geometry

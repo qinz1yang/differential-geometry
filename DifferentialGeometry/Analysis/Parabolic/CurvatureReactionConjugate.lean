@@ -105,14 +105,8 @@ private theorem selfAdjoint_reaction_heat_conjugate_iff
     reaction_conjugate e (R t x) (B x) hB
   have hsum := (congrArg₂ (fun a b : V₁ x →L[ℝ] V₁ x => a + b) hLap hQ).trans
     (L.map_add _ _).symm
-  constructor
-  · intro hd
-    have hmapped := hd.congr_deriv hsum
-    have hback := L.symm.hasFDerivAt.comp_hasDerivWithinAt t hmapped
-    exact (hback.congr_deriv (L.symm_apply_apply _)).congr
-      (fun s _ => (L.symm_apply_apply _).symm) (L.symm_apply_apply _).symm
-  · intro hd
-    exact (L.hasFDerivAt.comp_hasDerivWithinAt t hd).congr_deriv hsum.symm
+  rw [hsum]
+  exact L.toContinuousLinearMap.hasDerivWithinAt_comp_iff_of_injective L.injective
 
 theorem selfAdjoint_reaction_heat_eqOn_conjugate_iff
     (φ : ∀ x, V₁ x ≃ₗᵢ[ℝ] V₂ x)

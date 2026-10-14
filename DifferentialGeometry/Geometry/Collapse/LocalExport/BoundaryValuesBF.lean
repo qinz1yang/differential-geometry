@@ -49,6 +49,44 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
+-- Scalar side conditions are proved before entering the large producer context.
+private theorem delta_ge_one_BCG4 {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
+    (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ) : 1 ≤ Δ := by
+  have h100 : 1 < 100 / β₂ := by
+    rw [lt_div_iff₀ hβ₂]
+    linarith only [hβ₂small]
+  exact le_of_lt (h100.trans hΔ)
+
+private theorem lambda_value_bounds_BCG4 {Δ Λ : ℝ} (hΔ1 : 1 ≤ Δ) (hΛ : 0 < Λ)
+    (hsmall : 100 * Δ * Λ ≤ 1 / 1000000) :
+    10 * Λ ≤ 1 / 2 ∧ 20 * Δ * Λ ≤ 1 / 2 := by
+  have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ.le hΔ1
+  constructor
+  · linarith only [hΛΔ, hsmall]
+  · linarith only [hsmall]
+
+private theorem scale_value_bounds_BCG4 {Δ b s b' : ℝ} (hΔ1 : 1 ≤ Δ) (hb : 0 < b)
+    (hl1 : b < s / 100000) (hl4 : 100 * Δ < b⁻¹) (hi2 : s < 1 / 100)
+    (hi3 : s < b' / 100000) (hi5 : b' < 1 / (1000000 * Δ)) :
+    b * (2 * (20 * Δ + 1)) ≤ 1 ∧ b < 1 / 1000000 ∧ s < 1 / 1000000 := by
+  have hb100 : b * (100 * Δ) < 1 := by
+    have h := mul_lt_mul_of_pos_left hl4 hb
+    rwa [mul_inv_cancel₀ hb.ne'] at h
+  have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb.le hΔ1
+  have hb'6 : 1 / (1000000 * Δ) ≤ 1 / 1000000 :=
+    one_div_le_one_div_of_le (by norm_num) (by linarith only [hΔ1])
+  refine ⟨?_, ?_, ?_⟩
+  · linarith only [hb100, hbb]
+  · linarith only [hl1, hi2]
+  · linarith only [hi3, hi5, hb'6]
+
+private theorem tail_index_ge_one_BCG4 {n : ℕ} (hn : (1 : ℝ) ≤ n) : 1 ≤ n := by
+  exact_mod_cast hn
+
+private theorem interior_value_threshold_BCG4 :
+    ENNReal.ofReal 5 < ENNReal.ofReal 10 := by
+  exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
+
 /-- **BCG02's value clauses on the ONE family of T3B** (lane BCG-4). T3B's prefix with the value
 requests; on one tail every clause of T3B for the SAME `P`, `ρ`, `ĝ`, `F`, and BCG02's value
 clause at every circle reference and at every revised edge reference `F.edgeB`. -/
@@ -326,11 +364,7 @@ theorem lc88_boundary_values_BF_BCG4
   refine (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => ?_
   refine t4.2.elim fun Δ₀ t5 => ?_
   refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hβ₂σ => ?_⟩
-  have hΔ1 : 1 ≤ Δ := by
-    have h100 : 1 < 100 / β₂ := by
-      rw [lt_div_iff₀ hβ₂]
-      linarith only [hβ₂small]
-    exact le_of_lt (h100.trans hΔ)
+  have hΔ1 : 1 ≤ Δ := delta_ge_one_BCG4 hβ₂ hβ₂small hΔ
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   refine (bcg02_edge_value_on_BCG2 hθ hν hν1 hΔ1).elim fun σE e1 => ?_
   refine e1.2.2.elim fun ηE e2 => ?_
@@ -360,21 +394,16 @@ theorem lc88_boundary_values_BF_BCG4
   -- the parameter facts used by both value clauses
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
   have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) (by norm_num)
-  have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ.le hΔ1
-  have hΛ10 : 10 * Λ ≤ 1 / 2 := by linarith only [hΛΔ, k3]
-  have hΛ20 : 20 * Δ * Λ ≤ 1 / 2 := by linarith only [k3]
+  have hΛbounds := lambda_value_bounds_BCG4 hΔ1 hΛ k3
+  have hΛ10 : 10 * Λ ≤ 1 / 2 := hΛbounds.1
+  have hΛ20 : 20 * Δ * Λ ≤ 1 / 2 := hΛbounds.2
   have hβ31 : β 3 < 1 :=
     lt_of_le_of_lt hβ3 (threeSplittingExclusionThreshold_lt.{0, 0}.trans (by norm_num))
   have hβ₂3 : 3 * β 2 ≤ σC := by rw [hβ2]; exact hβ₂σ
-  have hb100 : b * (100 * Δ) < 1 := by
-    have h := mul_lt_mul_of_pos_left l4 hb
-    rwa [mul_inv_cancel₀ hb.ne'] at h
-  have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb.le hΔ1
-  have hbΔ : b * (2 * (20 * Δ + 1)) ≤ 1 := by linarith only [hb100, hbb]
-  have hb6 : b < 1 / 1000000 := by linarith only [l1, i2]
-  have hb'6 : 1 / (1000000 * Δ) ≤ 1 / 1000000 :=
-    one_div_le_one_div_of_le (by norm_num) (by linarith only [hΔ1])
-  have hs6 : s < 1 / 1000000 := by linarith only [i3, i5, hb'6]
+  have hscale := scale_value_bounds_BCG4 hΔ1 hb l1 l4 i2 i3 i5
+  have hbΔ : b * (2 * (20 * Δ + 1)) ≤ 1 := hscale.1
+  have hb6 : b < 1 / 1000000 := hscale.2.1
+  have hs6 : s < 1 / 1000000 := hscale.2.2
   have hεB := cuspTolerance_le_beta_BCUSP1 (β 1) βd εN
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   -- `filter_upwards` would `dsimp` the (large) goal: combine the tail facts by hand instead
@@ -382,7 +411,7 @@ theorem lc88_boundary_values_BF_BCG4
     ((hnR.eventually_ge_atTop (32 * ηE⁻¹)).and ((hnR.eventually_ge_atTop 1).and
     (hnR.eventually_ge_atTop (1 / (16 * (β 1 ^ 2 / 1000)))))))
   refine hev.mono fun n hn => ?_
-  have hn1 : 1 ≤ n := by exact_mod_cast hn.2.2.2.1
+  have hn1 : 1 ≤ n := tail_index_ge_one_BCG4 hn.2.2.2.1
   have hw : boundaryCounterexampleRatio δ₀ n ≤ β 1 ^ 2 / 1000 :=
     boundaryCounterexampleRatio_le_of_BDRY5 δ₀ hβsq hn1
       (one_le_sixteen_mul_of_ge_BDRY5 hβsq hn.2.2.2.2)
@@ -402,7 +431,7 @@ theorem lc88_boundary_values_BF_BCG4
   have hU₁ : ∀ x ∈ {x : (W n).pieceInterior ⊤ |
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x := fun _ hx =>
-    lt_trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)) hx
+    lt_trans interior_value_threshold_BCG4 hx
   refine ⟨P, v1.1, v1.2.1, ρ, hρpos, v3.1, v3.2.1, v3.2.2.1, v3.2.2.2.1, v3.2.2.2.2.1,
     v3.2.2.2.2.2.1, v3.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.2.1,
     v3.2.2.2.2.2.2.2.2.2.1, hconn, ĝ, O, v6.1, v6.2.1, v6.2.2.1, v6.2.2.2.1, hcN, F, v8.1,

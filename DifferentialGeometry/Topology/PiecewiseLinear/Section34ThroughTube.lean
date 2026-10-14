@@ -68,7 +68,7 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
   set r := min ρb rU with hr
   have hr0 : 0 < r := lt_min hρb hrU
   set μ := min ((1 - tb) / 2) (r / (2 * (‖d k‖ + 1))) with hμ
-  have hμ0 : 0 < μ := lt_min (by linarith) (div_pos hr0 (by positivity))
+  have hμ0 : 0 < μ := lt_min (by linarith only [htb1]) (div_pos hr0 (by positivity))
   have hμ1 : μ ≤ (1 - tb) / 2 := min_le_left _ _
   have hμ2 : μ * ‖d k‖ < r := by
     calc μ * ‖d k‖ ≤ r / (2 * (‖d k‖ + 1)) * ‖d k‖ := by
@@ -76,11 +76,20 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
           exact min_le_right _ _
       _ < r := by
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-        nlinarith [norm_nonneg (d k)]
+        exact mul_lt_mul_of_pos_left (by linarith only [norm_nonneg (d k)]) hr0
   set tp := tb + μ with htp
-  have htp1 : tp < 1 := by linarith
+  have htp1 : tp < 1 := by linarith only [hμ1, htb1, htp]
   set m := k - j with hm
   have hjm : j + m = k := by omega
+  have hidxN : ∀ i ≤ m, j + i < N := by
+    intro i hi'
+    calc j + i ≤ j + m := Nat.add_le_add_left hi' j
+      _ = k := hjm
+      _ < N := hkN
+  have hidxk : ∀ i < m, j + i < k := by
+    intro i him
+    rw [← hjm]
+    exact Nat.add_lt_add_left him j
   set lo : ℕ → ℝ := fun i => if i = 0 then ta else 0 with hlo
   set hi : ℕ → ℝ := fun i => if i = m then tp else 1 with hhi
   set u' : ℕ → E3 := fun i => if i ≤ m then w (j + i) + lo i • d (j + i)
@@ -94,7 +103,7 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
       rw [hu'i (i + 1) hle]
       simp only [hlo, hhi, ite_eq_right (Nat.succ_ne_zero i), ite_eq_right (Nat.ne_of_lt him), zero_smul,
         add_zero]
-      rw [show j + (i + 1) = j + i + 1 by omega, hwd]
+      rw [show j + (i + 1) = j + i + 1 from (Nat.add_assoc j i 1).symm, hwd]
     · have him' : i = m := le_antisymm hi' him
       subst him'
       simp only [hu', hhi, ite_eq_right (Nat.not_succ_le_self m), ite_eq_left rfl]
@@ -102,14 +111,19 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
   have hlohi : ∀ i ≤ m, 0 ≤ lo i ∧ lo i < hi i ∧ hi i ≤ 1 := by
     intro i hi'
     simp only [hlo, hhi]
-    refine ⟨by split_ifs <;> linarith, ?_, by split_ifs <;> linarith⟩
-    split_ifs with h0 hm'
-    · have hk : k = j := by omega
-      have := hkj hk
-      linarith
-    · linarith
-    · linarith
-    · linarith
+    refine ⟨?_, ?_, ?_⟩
+    · split_ifs
+      · exact hta0.le
+      · exact le_rfl
+    · split_ifs with h0 hm'
+      · have hk : k = j := by omega
+        linarith only [hkj hk, hμ0, htp]
+      · exact hta1
+      · linarith only [htb0, hμ0, htp]
+      · norm_num
+    · split_ifs
+      · exact htp1.le
+      · exact le_rfl
   have hseg' : ∀ i ≤ m, segment ℝ (u' i) (u' (i + 1)) ⊆ segment ℝ (w (j + i)) (w (j + i + 1)) := by
     intro i hi'
     rw [hu'i i hi', hu'succ i hi', hwd, one_smul]
@@ -122,7 +136,7 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
     intro i
     by_cases h : i = 0
     · subst h
-      simp [hlo]
+      simp only [hlo, Nat.add_zero, ite_eq_left rfl, ite_true]
     · rw [ite_eq_right (by omega)]
       simp only [hlo, ite_eq_right h]
   have hlok : (if k = j then ta else 0) = lo m := by
@@ -138,9 +152,9 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
   have hbis : ∀ i, 1 ≤ i → i ≤ m →
       0 < inner ℝ (ν i) (d (j + i)) ∧ 0 < inner ℝ (ν i) (d (j + i - 1)) := by
     intro i hi1 him
-    have hjiN : j + i < N := by omega
+    have hjiN : j + i < N := hidxN i him
     have hidx : j + i - 1 + 1 = j + i := by omega
-    have h1 := hwne (j + i - 1) (by omega)
+    have h1 := hwne (j + i - 1) ((Nat.sub_le (j + i) 1).trans_lt hjiN)
     rw [hidx] at h1
     have hx : d (j + i - 1) ≠ 0 := by
       simp only [hd, hidx]
@@ -156,7 +170,7 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
     exact this
   have hu0 : u' 0 = w j + ta • (w (j + 1) - w j) := by
     rw [hu'i 0 (Nat.zero_le _)]
-    simp [hlo, hd]
+    simp only [hlo, hd, Nat.add_zero, ite_eq_left rfl]
   have hum : u' m = w k + lo m • d k := by rw [hu'i m le_rfl, hjm]
   have hum1 : u' (m + 1) = w k + tp • d k := by rw [hu'succ m le_rfl, hhim, hjm]
   have hlom : lo m < tb := by
@@ -166,14 +180,15 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
     · simp only [hlo, ite_eq_right h]
       exact htb0
   have hlo0 : 0 ≤ lo m := (hlohi m le_rfl).1
+  have hltp : lo m < tp := by linarith only [hlom, hμ0, htp]
   have hcsegO : ∀ i ≤ m, segment ℝ (u' i) (u' (i + 1)) ⊆ O ∩ U := by
     intro i hi' x hx
-    refine ⟨hsegO (j + i) (by omega) (hseg' i hi' hx), ?_⟩
+    refine ⟨hsegO (j + i) (hidxN i hi') (hseg' i hi' hx), ?_⟩
     rw [hu'i i hi', hu'succ i hi'] at hx
     obtain ⟨s, ⟨hs1, hs2⟩, rfl⟩ := exists_param_of_mem_segment_affine (hlohi i hi').2.1.le hx
     rcases Nat.lt_or_ge i m with him | him
     · rw [hhilt i him] at hs2
-      exact hWU (interior_subset (hmid (j + i) (by omega) (by omega) s (by rw [hloj]; exact hs1)
+      exact hWU (interior_subset (hmid (j + i) (Nat.le_add_right j i) (hidxk i him) s (by rw [hloj]; exact hs1)
         hs2))
     · have him' : i = m := le_antisymm hi' him
       subst him'
@@ -185,31 +200,31 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
         apply hrUsub
         rw [mem_ball, dist_eq_norm, hbdef]
         have : w k + s • d k - (w k + tb • d k) = (s - tb) • d k := by rw [sub_smul]; abel
-        rw [this, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith)]
-        have : (s - tb) * ‖d k‖ ≤ μ * ‖d k‖ := by gcongr; linarith
-        have := min_le_right ρb rU
-        linarith
+        rw [this, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr hsb)]
+        have hsμ : s - tb ≤ μ := by linarith only [hs2, htp]
+        exact (mul_le_mul_of_nonneg_right hsμ (norm_nonneg (d k))).trans_lt
+          (hμ2.trans_le (min_le_right ρb rU))
   have hcsegW : ∀ i < m, segment ℝ (u' i) (u' (i + 1)) ⊆ interior W := by
     intro i him x hx
     rw [hu'i i him.le, hu'succ i him.le, hhilt i him] at hx
     obtain ⟨s, ⟨hs1, hs2⟩, rfl⟩ := exists_param_of_mem_segment_affine
       (by have := hlohi i him.le; rw [hhilt i him] at this; exact this.2.1.le) hx
-    exact hmid (j + i) (by omega) (by omega) s (by rw [hloj]; exact hs1) hs2
+    exact hmid (j + i) (Nat.le_add_right j i) (hidxk i him) s (by rw [hloj]; exact hs1) hs2
   have hcb : b ∈ openSegment ℝ (u' m) (u' (m + 1)) := by
     rw [hum, hum1, openSegment_eq_image']
-    refine ⟨(tb - lo m) / (tp - lo m), ⟨div_pos (by linarith) (by linarith),
-      (div_lt_one (by linarith)).mpr (by linarith)⟩, ?_⟩
+    refine ⟨(tb - lo m) / (tp - lo m), ⟨div_pos (sub_pos.mpr hlom) (sub_pos.mpr hltp),
+      (div_lt_one (sub_pos.mpr hltp)).mpr (by linarith only [hμ0, htp])⟩, ?_⟩
     change w k + lo m • d k + ((tb - lo m) / (tp - lo m)) •
       (w k + tp • d k - (w k + lo m • d k)) = b
     have : w k + tp • d k - (w k + lo m • d k) = (tp - lo m) • d k := by rw [sub_smul]; abel
-    rw [this, smul_smul, div_mul_cancel₀ _ (by linarith : tp - lo m ≠ 0), hbdef, add_assoc,
+    rw [this, smul_smul, div_mul_cancel₀ _ (ne_of_gt (sub_pos.mpr hltp)), hbdef, add_assoc,
       ← add_smul]
     congr 2
     ring
   have hcsegW' : ∀ x ∈ segment ℝ (u' m) (u' (m + 1)), x ∈ frontier W → x = b := by
     intro x hx hxW
     rw [hum, hum1] at hx
-    obtain ⟨s, ⟨hs1, hs2⟩, rfl⟩ := exists_param_of_mem_segment_affine (by linarith) hx
+    obtain ⟨s, ⟨hs1, hs2⟩, rfl⟩ := exists_param_of_mem_segment_affine hltp.le hx
     rcases lt_trichotomy s tb with hsb | hsb | hsb
     · exact absurd (hbefore s (by rw [hlok]; exact hs1) hsb) hxW.2
     · rw [hsb]
@@ -217,30 +232,29 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
       have hxball : w k + s • d k ∈ ball b ρb := by
         rw [mem_ball, dist_eq_norm, hbdef]
         have : w k + s • d k - (w k + tb • d k) = (s - tb) • d k := by rw [sub_smul]; abel
-        rw [this, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith)]
-        have : (s - tb) * ‖d k‖ ≤ μ * ‖d k‖ := by gcongr; linarith
-        have := min_le_left ρb rU
-        linarith
+        rw [this, norm_smul, Real.norm_eq_abs, abs_of_pos (sub_pos.mpr hsb)]
+        have hsμ : s - tb ≤ μ := by linarith only [hs2, htp]
+        exact (mul_le_mul_of_nonneg_right hsμ (norm_nonneg (d k))).trans_lt
+          (hμ2.trans_le (min_le_left ρb rU))
       have hle := (hflatW.subset ⟨hW.isPolyhedron.isClosed.frontier_subset hxW, hxball⟩).1
       change inner ℝ nb (w k + s • d k - (w k + tb • d k)) ≤ 0 at hle
       have : w k + s • d k - (w k + tb • d k) = (s - tb) • d k := by rw [sub_smul]; abel
       rw [this, real_inner_smul_right] at hle
-      have := mul_pos (by linarith : 0 < s - tb) hnb
-      linarith
+      exact (not_le_of_gt (mul_pos (sub_pos.mpr hsb) hnb)) hle
   have hcν : ∀ i ≤ m, 0 < inner ℝ (ν i) (u' (i + 1) - u' i) := by
     intro i hi'
     rw [hdir i hi', real_inner_smul_right]
-    refine mul_pos (by linarith [(hlohi i hi').2.1]) ?_
+    refine mul_pos (sub_pos.mpr (hlohi i hi').2.1) ?_
     by_cases h : i = 0
     · subst h
-      simpa [hνdef, hd] using hna
-    · exact (hbis i (by omega) hi').1
+      simpa only [hνdef, hd, ite_eq_left rfl, Nat.add_zero] using hna
+    · exact (hbis i (Nat.pos_of_ne_zero h) hi').1
   have hcν' : ∀ i < m, 0 < inner ℝ (ν (i + 1)) (u' (i + 1) - u' i) := by
     intro i him
     rw [hdir i him.le, real_inner_smul_right]
-    refine mul_pos (by linarith [(hlohi i him.le).2.1]) ?_
-    have := (hbis (i + 1) (by omega) him).2
-    rwa [show j + (i + 1) - 1 = j + i by omega] at this
+    refine mul_pos (sub_pos.mpr (hlohi i him.le).2.1) ?_
+    have := (hbis (i + 1) (Nat.succ_pos i) him).2
+    rwa [show j + (i + 1) - 1 = j + i by rw [← Nat.add_assoc, Nat.add_sub_cancel]] at this
   have hcXA : ∀ i ≤ m, ∀ x ∈ segment ℝ (u' i) (u' (i + 1)), x ∈ X → x = u' 0 := by
     intro i hi' x hx hxX
     rw [hu'i i hi', hu'succ i hi'] at hx
@@ -252,31 +266,33 @@ theorem isPLBall_sdiff_interior_tube_of_crossing {X W O U : Set E3} (hX : IsPLBa
       · exact absurd hxX (hafter s hlt (hs2.trans (hlohi 0 hi').2.2))
       · rw [hu0, ← heq]
     · exfalso
-      exact hlater (j + i) (by omega) (by omega) s ⟨(hlohi i hi').1.trans hs1,
+      exact hlater (j + i) (by omega) (hidxN i hi') s ⟨(hlohi i hi').1.trans hs1,
         hs2.trans (hlohi i hi').2.2⟩ hxX
   have hcdisj : ∀ i i', i' ≤ m → i + 1 < i' →
       Disjoint (segment ℝ (u' i) (u' (i + 1))) (segment ℝ (u' i') (u' (i' + 1))) := by
     intro i i' hi' hii'
-    exact (hnonadj (j + i) (j + i') (by omega) (by omega)).mono (hseg' i (by omega))
+    exact (hnonadj (j + i) (j + i') (hidxN i' hi')
+      (by simpa only [Nat.add_assoc] using Nat.add_lt_add_left hii' j)).mono
+      (hseg' i (by omega))
       (hseg' i' hi')
   have hcadj : ∀ i < m, segment ℝ (u' i) (u' (i + 1)) ∩ segment ℝ (u' (i + 1)) (u' (i + 2)) ⊆
       {u' (i + 1)} := by
     intro i him x hx
     have h1 := hseg' i him.le hx.1
     have h2 := hseg' (i + 1) him hx.2
-    rw [show j + (i + 1) = j + i + 1 by omega] at h2
-    have := hadj (j + i) (by omega) ⟨h1, h2⟩
+    rw [show j + (i + 1) = j + i + 1 from (Nat.add_assoc j i 1).symm] at h2
+    have := hadj (j + i) (by simpa only [Nat.add_assoc] using hidxN (i + 1) him) ⟨h1, h2⟩
     rw [mem_singleton_iff] at this ⊢
-    rw [this, hu'i (i + 1) him, show j + (i + 1) = j + i + 1 by omega]
-    simp [hlo]
+    rw [this, hu'i (i + 1) him, show j + (i + 1) = j + i + 1 from (Nat.add_assoc j i 1).symm]
+    simp only [hlo, ite_eq_right (Nat.succ_ne_zero i), zero_smul, add_zero]
   have hcnb : 0 < inner ℝ nb (u' (m + 1) - u' m) := by
     rw [hum1, hum]
     have : w k + tp • d k - (w k + lo m • d k) = (tp - lo m) • d k := by rw [sub_smul]; abel
     rw [this, real_inner_smul_right]
-    exact mul_pos (by linarith) hnb
+    exact mul_pos (sub_pos.mpr hltp) hnb
   have hcflat : X ∩ ball (u' 0) ρa = {x | inner ℝ (ν 0) (x - u' 0) ≤ 0} ∩ ball (u' 0) ρa := by
     rw [hu0]
-    simpa [hνdef] using hflatX
+    simpa only [hνdef, ite_eq_left rfl] using hflatX
   exact isPLBall_sdiff_interior_union_prismChain (m := m) (u := u') (ν := ν) (b := b)
     (nb := nb) (ρ := ρa) (ρb := ρb) (O := O ∩ U) hX hW hXW (hO.inter hU) hρa hcflat hρb hflatW
     hcsegO hcsegW hcb hcsegW' hcν hcν' hcnb hcXA hcdisj hcadj

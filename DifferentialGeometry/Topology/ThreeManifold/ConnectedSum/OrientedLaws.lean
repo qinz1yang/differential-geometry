@@ -305,12 +305,12 @@ theorem nonempty_orientedDiffeomorph_connectedSum_sphere_right_unit
         hA₂ (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P) hbA₂
         (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P)
         (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph x
-      erw [hcomp]
-      have hinner : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
-          (fun v : SphereUnitFilling.E3 => SphereUnitFilling.sphereChartPartialIso A₁ P v)
-          (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P)
-          (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph = oF := rfl
-      rw [hinner, hneg, hApull]
+      have hpull : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3)
+          𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hA₂ hbA₂ oF = oE :=
+        (congrArg (pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3)
+          𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hA₂ hbA₂) hneg).trans hApull
+      exact hcomp.trans (congrArg (fun o : SmoothOrientation
+        𝓘(ℝ, SphereUnitFilling.E3) SphereUnitFilling.E3 => o.1 x) hpull)
     refine nonempty_orientedDiffeomorph_connectedSum_sphere_right_iso X P A₂
       ⟨orientedBallChartLiftIso A₂ P h₂, ?_⟩
     intro u

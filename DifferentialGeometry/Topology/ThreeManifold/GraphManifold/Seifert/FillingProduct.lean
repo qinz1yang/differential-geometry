@@ -485,13 +485,15 @@ theorem cappingBaseFunction_regular (z : PlaneLift.{u})
     (hz : ConeFilling.filledFunction z.down = 0) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ)
       (fun w : PlaneLift.{u} => ConeFilling.filledFunction w.down) z ≠ 0 := by
-  refine mfderiv_ne_zero_of_comp (J := 𝓘(ℝ, ℂ))
-    (s := ULift.up) (y := z.down)
-    (cappingBaseFunction_smooth.mdifferentiableAt (by simp))
-    (contMDiff_planeLift_up.mdifferentiableAt (by simp)) ?_
-  change mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ConeFilling.filledFunction z.down ≠ 0
-  rw [mfderiv_eq_fderiv]
-  exact ConeFilling.filledFunction_regular hz
+  have hregular :
+      mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ConeFilling.filledFunction z.down ≠ 0 := by
+    rw [mfderiv_eq_fderiv]
+    exact ConeFilling.filledFunction_regular hz
+  exact mfderiv_ne_zero_of_comp (I := 𝓘(ℝ, ℂ)) (J := 𝓘(ℝ, ℂ))
+    (f := fun w : PlaneLift.{u} => ConeFilling.filledFunction w.down)
+    (s := (ULift.up : ℂ → PlaneLift.{u})) (y := z.down)
+    (cappingBaseFunction_smooth.{u}.mdifferentiableAt (by simp))
+    (contMDiff_planeLift_up.{u}.mdifferentiableAt (by simp)) hregular
 
 def cappingBaseAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℂ) 2 cappingBaseSet.{u} :=
   SmoothBoundaryAtlas.regularSublevel 𝓘(ℝ, ℂ) (n := 1) Complex.finrank_real_complex

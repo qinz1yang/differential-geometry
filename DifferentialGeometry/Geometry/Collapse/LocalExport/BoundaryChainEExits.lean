@@ -126,17 +126,20 @@ theorem current_input_generic_BAUGD
       (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)‖ ≤
       DP.stageRadius st (Sg st)
         ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) / 2 := by
-    have h3 := mul_le_mul_of_nonneg_right he hρ.le
-    have h4 : 3 * Sg st / 10 * S.rho q = 3 / 10 * (Sg st * S.rho q) := by ring
-    linarith [hr.1]
+    calc
+      _ ≤ e * S.rho q := hwx
+      _ ≤ (3 * Sg st / 10) * S.rho q := mul_le_mul_of_nonneg_right he hρ.le
+      _ = (3 / 5 * (Sg st * S.rho q)) / 2 := by ring
+      _ ≤ _ := div_le_div_of_nonneg_right hr.1 (by norm_num)
   have hrpos : 0 < DP.stageRadius st (Sg st)
       ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) := by
-    have : 0 < Sg st * S.rho q := mul_pos hsg hρ
-    linarith [hr.1]
+    exact lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 3 / 5)
+      (mul_pos hsg hρ)) hr.1
   have hz' : ‖(actualSlotsV2_BAUGD S).stageProj st y -
       (actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)‖ <
       DP.stageRadius st (Sg st)
-        ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) := by linarith
+        ((actualSlotsV2_BAUGD S).stageProj st (S.boundaryOriginalMap q.val)) :=
+    lt_of_le_of_lt htube (half_lt_self hrpos)
   refine ⟨q, hq, hcore, hx, hr.1, hr.2, htube, ?_, adjust_sub_le_BAUGD σ hx rfl hz' (hψ _)⟩
   refine (convex_ball _ _).segment_subset (mem_ball_self hrpos) ?_
   rw [mem_ball, dist_eq_norm]

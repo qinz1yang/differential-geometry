@@ -236,38 +236,44 @@ theorem cusp_taylor_completion_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε) (
     (h2 : 2 + 2 * R * ℓ ≤ p.2.val 0) (h98 : p.2.val 0 + 2 * R * ℓ ≤ 98) :
     |mvfderiv (𝓡 3) (fun y : W.pieceInterior ⊤ => (P.height i y - a) / R) x v -
       ((P.height i (c ℓ) - a) / R - (P.height i x - a) / R) / ℓ| ≤ R * ℓ := by
-  subst hx0
-  subst hv
+  let cW : ℝ → W.Carrier := fun s => (c s).val
+  let dc (t : ℝ) : TangentSpace (𝓡 3) (c t) := mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c t 1
+  let dcW (t : ℝ) : TangentSpace W.model (cW t) :=
+    mfderiv 𝓘(ℝ, ℝ) W.model cW t ((NormedSpace.fromTangentSpace t).symm 1)
+  let dval (t : ℝ) : TangentSpace (𝓡 3) (c t) →L[ℝ] TangentSpace W.model (cW t) :=
+    mfderiv (𝓡 3) W.model Subtype.val (c t)
+  let F (y : W.pieceInterior ⊤) (u : E3) : ℝ :=
+    |mvfderiv (𝓡 3) (fun z : W.pieceInterior ⊤ => (P.height i z - a) / R) y u -
+      ((P.height i (c ℓ) - a) / R - (P.height i y - a) / R) / ℓ|
+  have hp0 : (P.cusp.collar i).toFun p = (c 0).val :=
+    hp.trans (congrArg (fun y : W.pieceInterior ⊤ => y.val) hx0).symm
   have hIcc : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), t ∈ Icc 0 ℓ := fun t ht => by rwa [zero_add] at ht
   have hvalc : ContMDiff (𝓡 3) W.model ∞ (Subtype.val : W.pieceInterior ⊤ → W.Carrier) :=
     (isLocalDiffeomorph_pieceInterior_val W ⊤).contMDiff
-  have hc' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ),
-      ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 (fun s => (c s).val) t := fun t ht =>
+  have hc' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 cW t := fun t ht =>
     ((hvalc (c t)).comp t (hc t (hIcc t ht))).of_le (by simp)
-  have hgeo' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), HasGeodesicEquationAt g (fun s => (c s).val) t :=
+  have hgeo' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), HasGeodesicEquationAt g cW t :=
     fun t ht => hasGeodesicEquationAt_val_of_completion_BCG7 W g ĝ heq c t (hc t (hIcc t ht))
       (hgeo t (hIcc t ht)) (hD t (hIcc t ht))
-  have hvel : ∀ t ∈ Icc (0 : ℝ) ℓ,
-      mfderiv 𝓘(ℝ, ℝ) W.model (fun s => (c s).val) t ((NormedSpace.fromTangentSpace t).symm 1) =
-        mfderiv (𝓡 3) W.model Subtype.val (c t) (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) c t 1) := by
+  have hvel : ∀ t ∈ Icc (0 : ℝ) ℓ, dcW t = dval t (dc t) := by
     intro t ht
     have hcd : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) c t := (hc t ht).mdifferentiableAt (by simp)
     have hcomp := mfderiv_comp t (mdifferentiableAt_val_BCG7 W (c t)) hcd
     change mfderiv 𝓘(ℝ, ℝ) W.model (Subtype.val ∘ c) t 1 = _
-    rw [hcomp]
-    rfl
-  have hspeed' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), g.inner ((fun s => (c s).val) t)
-      (mfderiv 𝓘(ℝ, ℝ) W.model (fun s => (c s).val) t ((NormedSpace.fromTangentSpace t).symm 1))
-      (mfderiv 𝓘(ℝ, ℝ) W.model (fun s => (c s).val) t ((NormedSpace.fromTangentSpace t).symm 1)) ≤
-        R ^ 2 := by
+    exact congrArg (fun B : TangentSpace 𝓘(ℝ, ℝ) t →L[ℝ]
+      TangentSpace W.model (cW t) => B 1) hcomp
+  have hspeed' : ∀ t ∈ Icc (0 : ℝ) (0 + ℓ), g.inner (cW t) (dcW t) (dcW t) ≤ R ^ 2 := by
     intro t ht
     have ht' := hIcc t ht
-    rw [hvel t ht']
-    change g.inner (c t).val _ _ ≤ R ^ 2
-    rw [inner_mfderiv_val_BCG7 W g ĝ heq (c t) (le_of_lt (hD t ht'))]
-    exact hspeed t ht'
-  obtain ⟨-, htay⟩ := P.cusp_taylor_BCUSP1 hK hε i (a := a) hR (fun s => (c s).val) 0 ℓ hℓ hc'
-    hgeo' hspeed' hp h2 h98
+    calc
+      g.inner (cW t) (dcW t) (dcW t) =
+          g.inner (cW t) (dval t (dc t)) (dval t (dc t)) :=
+        congrArg (fun u : TangentSpace W.model (cW t) => g.inner (cW t) u u) (hvel t ht')
+      _ = ĝ.inner (c t) (dc t) (dc t) :=
+        inner_mfderiv_val_BCG7 W g ĝ heq (c t) (le_of_lt (hD t ht')) (dc t) (dc t)
+      _ ≤ R ^ 2 := hspeed t ht'
+  have htay := (P.cusp_taylor_BCUSP1 hK hε i (a := a) hR cW 0 ℓ hℓ hc'
+    hgeo' hspeed' hp0 h2 h98).2
   have h0 : (0 : ℝ) ∈ Icc 0 ℓ := ⟨le_rfl, hℓ.le⟩
   have hU : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ)
       (fun y : W.pieceInterior ⊤ => (P.height i y - a) / R) (c 0) := by
@@ -282,9 +288,11 @@ theorem cusp_taylor_completion_BCG7 (P : BoundaryCollarPacket W g K A w₀ ε) (
       hφ hηv
   have hderiv := deriv_comp_eq_mvfderiv_BCG7 (fun y : W.pieceInterior ⊤ => (P.height i y - a) / R)
     c 0 hU ((hc 0 h0).mdifferentiableAt (by simp))
-  rw [← hderiv]
   rw [zero_add] at htay
-  exact htay
+  have hbound : F (c 0) (dc 0) ≤ R * ℓ :=
+    (congrArg (fun z : ℝ =>
+      |z - ((P.height i (c ℓ) - a) / R - (P.height i (c 0) - a) / R) / ℓ|) hderiv).symm.le.trans htay
+  exact (congrArg₂ F hx0 hv).symm.le.trans hbound
 
 /-- **Test domains stay in `{D > 4}`**: with T2's consumer-domain clause (BCP04.a, `32C ≤ n`), every
 point of `B_ĝ(j, 4Cρ(j))` has `D > 4` when `D(j) > 5` and `4Cρ(j) ≤ 1`. -/

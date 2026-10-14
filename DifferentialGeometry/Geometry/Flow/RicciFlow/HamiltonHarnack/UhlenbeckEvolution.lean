@@ -280,13 +280,10 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
   rw [show clock.elapsed = clock.time - clock.origin from rfl, ← hlap] at hderiv
   have hR : R = ricciSharp (S.family.metric clock.time) x :=
     ricciEndAt_metricRicci_eq_ricciSharp (S.base.metric clock.time) x
-  simp only [oneTimeUhlenbeckVector, sub_self, zero_smul, add_zero] at hderiv
-  rw [hR] at hderiv
   have hBv (i : Fin 2) : B (![a, b] i) = ι clock.time (v i) := by
     fin_cases i <;> rfl
-  simp_rw [hBv] at hderiv
-  convert hderiv using 1
-  rfl
+  simp only [oneTimeUhlenbeckVector, sub_self, zero_smul, add_zero, hR, hBv] at hderiv
+  exact hderiv
 
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]

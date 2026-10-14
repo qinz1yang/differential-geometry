@@ -336,9 +336,9 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
       (∀ x ∈ J.source, dist (J x) x < 3 * e / (1 - ε)) ∧ p ∈ J.source ∧ J p = p := by
   have he0 : 0 < e := lt_of_le_of_lt (abs_nonneg _) (hclose p)
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
-  have hm : 0 < 1 - (ε : ℝ) := by linarith
+  have hm : 0 < 1 - (ε : ℝ) := by linarith only [hε]
   obtain ⟨Φ, hΦ0, hΦc, -, hΦadd, hval, -, hvel, hspeed, htrack, -⟩ :=
-    radialBand_gradient_diffeomorph hdim g hEnorm (by linarith) he hclose hlip hW hCW hηW hgrad
+    radialBand_gradient_diffeomorph hdim g hEnorm (by linarith only [hε]) he hclose hlip hW hCW hηW hgrad
   have hΦ0' : ∀ x, Φ 0 x = x := fun x => by rw [hΦ0]; rfl
   have hη : Continuous η :=
     (hlip.continuous.add (continuous_const.dist continuous_id)).congr
@@ -355,20 +355,20 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     intro x hx
     apply mfderiv_ne_zero_of_mvfderiv_pos' (v := gradientFun (I := I) g η x)
     rw [← inner_gradientFun (I := I) g η x]
-    exact lt_of_lt_of_le (by positivity) (hgrad x (hKann hx).1.le (hKann hx).2.le)
+    exact lt_of_lt_of_le (sq_pos_of_pos hm) (hgrad x (hKann hx).1.le (hKann hx).2.le)
   -- constants
   set c := ρ - 2 * e with hcdef
-  have hac : (1 / 8 : ℝ) < c := by rw [hcdef]; linarith [hρ.1]
-  have hcρ : c < ρ := by rw [hcdef]; linarith
-  have hρb : ρ + e < 3 := by linarith [hρ.2]
-  have hρa : 1 / 8 + e < ρ := by linarith [hρ.1]
+  have hac : (1 / 8 : ℝ) < c := by rw [hcdef]; linarith only [he, hρ.1]
+  have hcρ : c < ρ := by rw [hcdef]; linarith only [he0]
+  have hρb : ρ + e < 3 := by linarith only [he, hρ.2]
+  have hρa : 1 / 8 + e < ρ := by linarith only [he, hρ.1]
   -- the crossing height of LC34 for the SAME flow
   have hR : ∀ y, η y ∈ Icc (1 / 8 : ℝ) 3 → η (Φ (1 - η y) y) = 1 := fun y hy =>
     hval y hy 1 ⟨by norm_num, by norm_num⟩
   have hcomp : ∀ y u, Φ (u - 1) (Φ (1 - η y) y) = Φ (u - η y) y := by
     intro y u
     rw [← hΦadd, show 1 - η y + (u - 1) = u - η y by ring]
-  have hcε : 0 < (1 - 2 * (ε : ℝ)) / (1 - ε) := div_pos (by linarith) hm
+  have hcε : 0 < (1 - 2 * (ε : ℝ)) / (1 - ε) := div_pos (by linarith only [hε]) hm
   have hslope : ∀ y, η y ∈ Icc (1 / 8 : ℝ) 3 → ∀ s t, 1 / 8 ≤ s → s ≤ t → t ≤ 3 →
       (1 - 2 * (ε : ℝ)) / (1 - ε) * (t - s) ≤
         dist p (Φ (t - η y) y) - dist p (Φ (s - η y) y) := by
@@ -387,22 +387,24 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     intro y hy
     have h := abs_lt.mp (hclose y)
     by_cases hlo : η y ≤ 1 / 8
-    · exact ⟨fun _ => by linarith, fun _ => by linarith⟩
+    · exact ⟨fun _ => by linarith only [h.1, hlo, hρa],
+        fun _ => by linarith only [hlo, hρ.1]⟩
     · have hhi : 3 ≤ η y := by
         by_contra hcon
         exact hy ⟨lt_of_not_ge hlo, lt_of_not_ge hcon⟩
-      exact ⟨fun h' => by linarith, fun h' => by linarith⟩
+      exact ⟨fun h' => by linarith only [h', hhi, hρ.2],
+        fun h' => by linarith only [h', hhi, h.2, hρb]⟩
   have hU : IsOpen {x : M | η x < ρ} := isOpen_lt hη continuous_const
   have hint : interior {x | η x ≤ ρ} = {x | η x < ρ} :=
     interior_setOf_le_of_band_flow (Φ := fun t x => Φ t x) hη hΦc.continuous hΦ0'
       (a := 1 / 8) (b := 3)
-      ⟨by linarith [hρ.1], by linarith [hρ.2]⟩ hval
+      ⟨by linarith only [hρ.1], by linarith only [hρ.2]⟩ hval
   have hpη : η p < c := by
     have h := abs_lt.mp (hclose p)
     rw [dist_self, sub_zero] at h
     rw [hcdef]
-    linarith [hρ.1]
-  have hpos : 0 < 3 * e / (1 - ε) := by positivity
+    linarith only [h.2, he, hρ.1]
+  have hpos : 0 < 3 * e / (1 - ε) := div_pos (mul_pos (by norm_num) he0) hm
   by_cases hne : ∃ x, η x = 1
   swap
   · -- empty level: the open band is empty and the identity is the required map
@@ -448,10 +450,10 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
   have hcL : ∀ x, c < hL x := fun x => by
     have := abs_lt.mp (hρL x)
     rw [hcdef]
-    linarith
+    linarith only [this.1, he0]
   have hLb : ∀ x, hL x < 3 := fun x => by
     have := abs_lt.mp (hρL x)
-    linarith
+    linarith only [this.2, hρb]
   have hcross : ∀ x : ↥({x : M | η x = 1} : Set M), ∀ u ∈ Icc (1 / 8 : ℝ) 3,
       (dist p (Φ (u - 1) x) < ρ ↔ u < hL x) := by
     intro x u hu
@@ -499,7 +501,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
       P (bc y) ∈ bc.target ∧ (P (bc y)).1 = (bc y).1 ∧ 1 / 8 < (P (bc y)).2 ∧
       (P (bc y)).2 < hL (bc y).1 := by
     intro y h1 h2
-    have hs := hbc_src y h1 (by linarith)
+    have hs := hbc_src y h1 (by linarith only [h2, hρ.2])
     have hPs' := hP_src (bc y) (by rw [hbc2 y hs]; exact h1) (by rw [hbc2 y hs]; exact h2)
     have ht := hP_tgt _ hPs'
     have hf := hPfst _ hPs'
@@ -515,7 +517,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     intro y hy
     by_cases h : 1 / 8 < η y ∧ η y < ρ
     · rw [hJf_band y h.1 h.2]
-      have hs := hbc_src y h.1 (by linarith)
+      have hs := hbc_src y h.1 (by linarith only [h.2, hρ.2])
       have hPs' := hP_src (bc y) (by rw [hbc2 y hs]; exact h.1) (by rw [hbc2 y hs]; exact h.2)
       rw [hPid _ hPs' (by rw [hbc2 y hs]; exact hy)]
       exact hbc_left y hs
@@ -535,7 +537,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
           (isOpen_lt hη continuous_const)).mem_nhds ⟨h1, hy'⟩] with z hz
         exact hJf_band z hz.1 hz.2
       exact IsLocalDiffeomorphAt.of_eventuallyEq hev ⟨G, hG_src y h1 hy', fun _ _ => rfl⟩
-    · have hyc : η y < c := by linarith
+    · have hyc : η y < c := lt_of_le_of_lt (le_of_not_gt h1) hac
       have hev : Jf =ᶠ[𝓝 y] id := by
         filter_upwards [(isOpen_lt hη continuous_const).mem_nhds hyc] with z hz
         exact hJf_id z (le_of_lt hz)
@@ -557,11 +559,11 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     · exfalso
       have h3 := hlevJ y₂ h₂ hy₂'
       rw [← heq, hJf_id y₁ h₁] at h3
-      linarith
+      exact (not_lt_of_ge h₁) h3
     · exfalso
       have h3 := hlevJ y₁ h₁ hy₁'
       rw [heq, hJf_id y₂ h₂] at h3
-      linarith
+      exact (not_lt_of_ge h₂) h3
     · have hb₁ := hband_data y₁ (lt_trans hac h₁) hy₁'
       have hb₂ := hband_data y₂ (lt_trans hac h₂) hy₂'
       rw [hJf_band y₁ (lt_trans hac h₁) hy₁', hJf_band y₂ (lt_trans hac h₂) hy₂'] at heq
@@ -580,7 +582,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
       rcases le_or_gt (η y) c with h | h
       · rw [hJf_id y h]
         have := abs_lt.mp (hclose y)
-        linarith
+        linarith only [this.1, h, hcdef, he0]
       · have h1 : 1 / 8 < η y := lt_trans hac h
         obtain ⟨-, -, -, hf, hlo, hhi⟩ := hband_data y h1 hy'
         rw [hJf_band y h1 hy', hbcsymm, hf]
@@ -589,9 +591,9 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
       rw [Metric.mem_ball, dist_comm] at hw
       have hw' := abs_lt.mp (hclose w)
       rcases le_or_gt (η w) c with h | h
-      · exact ⟨w, show η w < ρ by linarith, hJf_id w h⟩
+      · exact ⟨w, show η w < ρ from lt_of_le_of_lt h hcρ, hJf_id w h⟩
       · have h1 : 1 / 8 < η w := lt_trans hac h
-        have h3 : η w < 3 := by linarith
+        have h3 : η w < 3 := by linarith only [hw, hw'.2, hρb]
         have hs := hbc_src w h1 h3
         have hz2 : (bc w).2 = η w := hbc2 w hs
         have hwz : bc.symm (bc w) = w := hbc_left w hs
@@ -611,7 +613,7 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
           exact h4
         have hz₀t : P.symm (bc w) ∈ bc.target := by
           rw [hbct]
-          exact ⟨hz₀2.1, by linarith [hz₀2.2]⟩
+          exact ⟨hz₀2.1, by linarith only [hz₀2.2, hρ.2]⟩
         have hη0 : η (bc.symm (P.symm (bc w))) = (P.symm (bc w)).2 := hηsymm _ hz₀t
         refine ⟨bc.symm (P.symm (bc w)), ?_, ?_⟩
         · change η (bc.symm (P.symm (bc w))) < ρ
@@ -641,9 +643,12 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
       have hvu : |(P (bc y)).2 - η y| < 3 * e := by
         have := abs_lt.mp (hρL (bc y).1)
         rw [abs_lt]
-        constructor <;> linarith
+        constructor
+        · linarith only [hcv, hy, hcdef, he0]
+        · linarith only [hhi, this.2, h, hcdef]
       have hvb : (P (bc y)).2 ≤ 3 := (hhi.trans (hLb _)).le
-      have hd := hdist y ⟨h1.le, by linarith⟩ ((P (bc y)).2 - η y) ⟨by linarith, by linarith⟩
+      have hd := hdist y ⟨h1.le, by linarith only [hy, hρ.2]⟩ ((P (bc y)).2 - η y)
+        ⟨by linarith only [hcv, hac], by linarith only [hvb]⟩
       rw [hJrep]
       calc dist (Φ ((P (bc y)).2 - η y) y) y ≤ (1 - (ε : ℝ))⁻¹ * |(P (bc y)).2 - η y| := hd
         _ < (1 - (ε : ℝ))⁻¹ * (3 * e) := mul_lt_mul_of_pos_left hvu (inv_pos.mpr hm)

@@ -201,10 +201,10 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
       hL.eventually_ge_atTop (dist x' q + 1)] with i hi₁ hi₂ hi₃ a b
     have hx'src : x' ∈ (j i).source := hi₁ (mem_singleton x')
     have hjx : dist (j i x') (p i) < L i := by
-      have hd := hi₂ x' (mem_ball.mpr (by linarith)) q
-        (mem_ball_self (by linarith [dist_nonneg (x := x') (y := q)]))
+      have hd := hi₂ x' (mem_ball.mpr (by linarith only)) q
+        (mem_ball_self (by linarith only [dist_nonneg (x := x') (y := q)]))
       rw [(hbase i).2] at hd
-      linarith [(abs_sub_lt_iff.mp hd).1]
+      linarith only [hi₃, (abs_sub_lt_iff.mp hd).1]
     have hU₀ : IsOpen (e.target ∩ e.symm ⁻¹' (j i).source) :=
       (continuousOn_extChartAt_symm x₀).isOpen_inter_preimage (isOpen_extChartAt_target x₀)
         (j i).open_source
@@ -240,9 +240,7 @@ theorem sectionalCurvature_nonneg_of_finite_comparison
       -ε (k + k₁) * (B k y a a * B k y b b - (B k y a b) ^ 2) ≤
         coefficientRm04 (B k) y a b b a := by
     filter_upwards [(tendsto_add_atTop_nat k₁).eventually hlow₀] with k hk y hy a b
-    rw [mem_singleton_iff] at hy
-    subst hy
-    exact hk a b
+    exact (mem_singleton_iff.mp hy).symm ▸ hk a b
   exact DifferentialGeometry.Analysis.nonneg_coefficientRm04_of_eventual_sectional_lower_bound
     isOpen_ball hwD hB hb hconvB hpos (hε.comp (tendsto_add_atTop_nat k₁)) hlow w
     (mem_singleton w) V W

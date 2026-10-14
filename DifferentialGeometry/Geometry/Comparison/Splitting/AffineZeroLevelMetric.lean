@@ -32,10 +32,10 @@ private theorem immersionPullInner_pos
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) :
     0 < localPullInner (I := I) (J := J) g f x v v := by
-  rw [localPullInner_apply]
-  apply g.pos (f x)
-  intro hz
-  exact hv (hinj x (hz.trans (map_zero _).symm))
+  exact Eq.mpr
+    (congrArg (fun r : ℝ => 0 < r) (localPullInner_apply (I := I) (J := J) g f x v v))
+    (g.pos (f x) (mfderiv I J f x v)
+      (fun hz => hv (hinj x (hz.trans (map_zero (mfderiv I J f x)).symm))))
 
 private def immersionPullbackMetric
     (g : SmoothRiemannianMetric J N) (f : M → N)

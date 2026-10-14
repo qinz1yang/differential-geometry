@@ -737,11 +737,13 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
   have hγ : ContMDiffOn (modelWithCornersSelf ℝ ℝ) I 1 γ (Set.Icc 0 1) := by
     exact ((contMDiffOn_comp_projIcc_iff (x := (0 : ℝ)) (y := 1)).2
       (hγISmooth.of_le (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))))
+  have hFcoe (z : MetricSourceDomain (I := I) Φ k) :
+      (F z : Y.M) = Φ.map k (z : L.M) :=
+    metric_source_target_diffeomorph_apply (I := I) Φ k z
   have hγmap (t : ℝ) : (F (γ t) : Y.M) =
-      join (Set.projIcc 0 1 zero_le_one t) := by
-    change (F (F.symm (joinT (Set.projIcc 0 1 zero_le_one t))) : Y.M) = _
-    simp only [Diffeomorph.apply_symm_apply]
-    rfl
+      join (Set.projIcc 0 1 zero_le_one t) :=
+    congrArg (Subtype.val : MetricTargetDomain (I := I) Φ k → Y.M)
+      (F.apply_symm_apply (joinT (Set.projIcc 0 1 zero_le_one t)))
   have hγK : ∀ t : ℝ, γ t ∈ metricSourceSet (I := I) Φ k K := by
     intro t
     let u : Set.Icc (0 : ℝ) 1 := Set.projIcc 0 1 zero_le_one t
@@ -749,44 +751,31 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
     change (γ t : L.M) ∈ K
     have hzsrc : z ∈ Φ.source k := hKsrc hzK
     let z' : MetricSourceDomain (I := I) Φ k := ⟨z, hzsrc⟩
-    have hF : F (γ t) = F z' := by
-      apply Subtype.ext
-      rw [hγmap]
-      exact hmap.symm
-    have : γ t = z' := F.injective hF
-    rw [this]
-    exact hzK
+    have hF : F (γ t) = F z' :=
+      Subtype.ext ((hγmap t).trans (hmap.symm.trans (hFcoe z').symm))
+    exact (F.injective hF) ▸ hzK
   let baseS : MetricSourceDomain (I := I) Φ k :=
     ⟨L.basepoint, show L.basepoint ∈ Φ.source k from Φ.base_mem k⟩
   have hγ0 : γ 0 = baseS := by
     apply F.injective
     apply Subtype.ext
-    change (F (γ 0) : Y.M) = (F baseS : Y.M)
-    rw [hγmap]
-    have hbaseMap : (F baseS : Y.M) = Φ.map k L.basepoint := by
-      have hbaseCoe : (baseS : L.M) = L.basepoint := rfl
-      rw [← hbaseCoe]
-      change ((metricSourceTargetDiffeomorph (I := I) Φ k baseS :
-        MetricTargetDomain (I := I) Φ k) : Y.M) = Φ.map k (baseS : L.M)
-      exact metric_source_target_diffeomorph_apply (I := I) Φ k baseS
-    rw [hbaseMap]
-    simp only [Set.projIcc_left, join, minJoin_zero]
-    exact (Φ.basepoint_map k).symm
+    calc
+      (F (γ 0) : Y.M) = join (Set.projIcc (0 : ℝ) 1 zero_le_one 0) := hγmap 0
+      _ = Y.basepoint := by simp only [Set.projIcc_left, join, minJoin_zero]
+      _ = Φ.map k L.basepoint := (Φ.basepoint_map k).symm
+      _ = (F baseS : Y.M) := (hFcoe baseS).symm
   have hγ1 : γ 1 = x := by
     apply F.injective
     apply Subtype.ext
-    change (F (γ 1) : Y.M) = (F x : Y.M)
-    rw [hγmap]
-    have hxMap : (F x : Y.M) = Φ.map k (x : L.M) := by
-      change ((metricSourceTargetDiffeomorph (I := I) Φ k x :
-        MetricTargetDomain (I := I) Φ k) : Y.M) = Φ.map k (x : L.M)
-      exact metric_source_target_diffeomorph_apply (I := I) Φ k x
-    rw [hxMap]
-    simp only [Set.projIcc_right, join, minJoin_one, y]
+    calc
+      (F (γ 1) : Y.M) = join (Set.projIcc (0 : ℝ) 1 zero_le_one 1) := hγmap 1
+      _ = y := by simp only [Set.projIcc_right, join, minJoin_one]
+      _ = (F x : Y.M) := (hFcoe x).symm
   have harcComp : Variation.arcLength (I := I) D.limitMetric γ 0 1 ≤
       Real.sqrt Q * Variation.arcLength (I := I) D.pullbackMetric γ 0 1 :=
     arcLength_le_sqrt_mul_arcLength_of_inner_le_along
-      (I := I) D.pullbackMetric D.limitMetric
+      (I := I) (M := MetricSourceDomain (I := I) Φ k)
+        D.pullbackMetric D.limitMetric
         (le_trans zero_le_one hQ.le) zero_le_one hγ
         (fun t _ v ↦ hinner (γ t) (hγK t) v)
   let gT : SmoothRiemannianMetric I (MetricTargetDomain (I := I) Φ k) :=
@@ -795,7 +784,9 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
       Variation.arcLength (I := I) gT (F ∘ γ) 0 1 := by
     change Variation.arcLength (I := I)
         (Diffeomorph.pullbackMetric (I := I) gT F) γ 0 1 = _
-    exact arcLength_localPullMetric_eq (I := I) gT F
+    exact arcLength_localPullMetric_eq (I := I)
+      (M := MetricSourceDomain (I := I) Φ k)
+      (N := MetricTargetDomain (I := I) Φ k) gT F
       F.isLocalDiffeomorph zero_le_one hγ
   have hFγ : F ∘ γ = joinT ∘ Set.projIcc 0 1 zero_le_one := by
     funext t
@@ -810,7 +801,7 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
       Variation.arcLength (I := I) Y.metric
         ((Subtype.val : MetricTargetDomain (I := I) Φ k → Y.M) ∘
           (joinT ∘ Set.projIcc 0 1 zero_le_one)) 0 1 :=
-    arcLength_restrictOpen_eq (I := I) Y.metric
+    arcLength_restrictOpen_eq (I := I) (M := Y.M) Y.metric
       (metricTargetOpenSubset (I := I) Φ k) zero_le_one hjoinTγ
   let joinClamp : ℝ → Y.M :=
     (Subtype.val : MetricTargetDomain (I := I) Φ k → Y.M) ∘
@@ -829,18 +820,26 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
     (hjoinSmooth.of_le (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))).contMDiffOn
   have htargetJoin : Variation.arcLength (I := I) Y.metric joinClamp 0 1 =
       Variation.arcLength (I := I) Y.metric join 0 1 :=
-    arcLength_congr_of_eqOn (I := I) Y.metric zero_le_one
+    arcLength_congr_of_eqOn (I := I) (M := Y.M) Y.metric zero_le_one
       hjoinClamp hjoinC1 hclampEq
   have hpull : Variation.arcLength (I := I) D.pullbackMetric γ 0 1 =
       (riemannianEDist I Y.basepoint y).toReal := by
-    rw [hpullTarget, hFγ, htargetAmbient, htargetJoin]
-    exact minJoin_arcLength (I := I) Y.metric hEnorm Y.basepoint y
+    calc
+      Variation.arcLength (I := I) D.pullbackMetric γ 0 1 =
+          Variation.arcLength (I := I) gT (F ∘ γ) 0 1 := hpullTarget
+      _ = Variation.arcLength (I := I) gT
+          (joinT ∘ Set.projIcc 0 1 zero_le_one) 0 1 :=
+        congrArg (fun η : ℝ → MetricTargetDomain (I := I) Φ k ↦
+          Variation.arcLength (I := I) gT η 0 1) hFγ
+      _ = Variation.arcLength (I := I) Y.metric joinClamp 0 1 := htargetAmbient
+      _ = Variation.arcLength (I := I) Y.metric join 0 1 := htargetJoin
+      _ = (riemannianEDist I Y.basepoint y).toReal :=
+        minJoin_arcLength (I := I) Y.metric hEnorm Y.basepoint y
   have hpull_lt : Variation.arcLength (I := I) D.pullbackMetric γ 0 1 < s := by
-    rw [hpull]
     have htop : riemannianEDist I Y.basepoint y ≠ (∞ : ℝ≥0∞) :=
       Exponential.riemannianEDist_ne_top (I := I) Y.basepoint y
     have hy : riemannianEDist I Y.basepoint y < ENNReal.ofReal s := hx
-    exact ENNReal.toReal_lt_of_lt_ofReal hy
+    exact hpull.trans_lt (ENNReal.toReal_lt_of_lt_ofReal hy)
   have harcLimit : Variation.arcLength (I := I) D.limitMetric γ 0 1 < r := by
     refine lt_of_le_of_lt harcComp ?_
     exact (mul_lt_mul_of_pos_left hpull_lt (Real.sqrt_pos.2 (zero_lt_one.trans hQ))).trans
@@ -852,7 +851,7 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
         (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))).comp_contMDiffOn hγ
   have hlimitAmbient : Variation.arcLength (I := I) D.limitMetric γ 0 1 =
       Variation.arcLength (I := I) L.metric valγ 0 1 :=
-    arcLength_restrictOpen_eq (I := I) L.metric
+    arcLength_restrictOpen_eq (I := I) (M := L.M) L.metric
       (metricSourceOpenSubset (I := I) Φ k) zero_le_one hγ
   have hed := edistOf_le_arcLength (I := I) L.metric zero_le_one hvalγ
   change riemannianEDistOf (I := I) L.metric L.basepoint (x : L.M) < ENNReal.ofReal r

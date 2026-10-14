@@ -130,7 +130,7 @@ theorem redVolume_anti_Ico_of_base_eq_of_mem_regular
     DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume S T x tau₂ ≤
       DifferentialGeometry.PDE.RicciFlow.Perelman.redVolume S T x tau₁ :=
   redVolume_anti_Ico_of_base_eq S S' hbase hS' T x htau₁ h12
-    ((Set.Icc_subset_iff_Ico_subset_and_mem (by linarith only [htau₁, h12])).mpr
+    ((Set.Icc_subset_iff_Ico_subset_and_mem (sub_le_self T (htau₁.le.trans h12))).mpr
       ⟨hslab, hT⟩)
 
 end IcoBaseEq

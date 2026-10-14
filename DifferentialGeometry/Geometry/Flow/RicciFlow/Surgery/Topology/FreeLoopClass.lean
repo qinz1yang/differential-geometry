@@ -197,21 +197,22 @@ private lemma tendsto_sphereCubeVector_of_boundary (x : I^(Fin 2)) (i : Fin 2)
         (openCubeCoordinate ((x' 1 : I) : ℝ)) ^ 2 + 1) < ε ^ 2 := by
       have hmono : 4 / ((openCubeCoordinate ((x' 0 : I) : ℝ)) ^ 2 +
           (openCubeCoordinate ((x' 1 : I) : ℝ)) ^ 2 + 1) ≤ 4 / (1 / (2 * δ)) ^ 2 :=
-        div_le_div_of_nonneg_left (by norm_num) hpos (by linarith)
+        div_le_div_of_nonneg_left (by norm_num) hpos
+          (le_trans hsum (le_add_of_nonneg_right zero_le_one))
       have h16 : 4 / (1 / (2 * δ)) ^ 2 = 16 * δ ^ 2 := by
         field_simp
         ring
-      have hδ2 : 16 * δ ^ 2 ≤ ε ^ 2 / 4 := by nlinarith [hδε, hδpos, hε]
-      have hfin : ε ^ 2 / 4 < ε ^ 2 := by nlinarith [hε]
-      linarith [hmono, h16 ▸ hmono, hδ2, hfin]
+      have hδ2 : 16 * δ ^ 2 ≤ ε ^ 2 / 4 := by
+        have hδsq : δ ^ 2 ≤ (ε / 8) ^ 2 := pow_le_pow_left₀ hδpos.le hδε 2
+        nlinarith only [hδsq]
+      have hfin : ε ^ 2 / 4 < ε ^ 2 := by nlinarith only [sq_pos_of_pos hε]
+      exact lt_of_le_of_lt (h16 ▸ hmono) (lt_of_le_of_lt hδ2 hfin)
     rw [hval, dist_eq_norm]
     have hsq : ‖sphereCubeInteriorParam (openCubeCoordinate ((x' 0 : I) : ℝ),
         openCubeCoordinate ((x' 1 : I) : ℝ)) - EuclideanSpace.single 2 1‖ ^ 2 < ε ^ 2 := by
       rw [norm_sq_sphereCubeInteriorParam_sub_single]
       exact h4
-    nlinarith [norm_nonneg (sphereCubeInteriorParam
-      (openCubeCoordinate ((x' 0 : I) : ℝ), openCubeCoordinate ((x' 1 : I) : ℝ)) -
-        EuclideanSpace.single 2 1)]
+    exact (sq_lt_sq₀ (norm_nonneg _) hε.le).mp hsq
   rcases hi with hi | hi
   · have hU : {x' : I^(Fin 2) | ((x' i : I) : ℝ) < δ} ∈ 𝓝 x := by
       refine IsOpen.mem_nhds ?_ ?_
@@ -230,15 +231,15 @@ private lemma tendsto_sphereCubeVector_of_boundary (x : I^(Fin 2)) (i : Fin 2)
       have hge : (0 : ℝ) ≤ ((x' i : I) : ℝ) := (x' i).2.1
       have hgt : 0 < ((x' i : I) : ℝ) := lt_of_le_of_ne hge (Ne.symm hne)
       have h1 : 1 / (2 * δ) ≤ 1 / (2 * ((x' i : I) : ℝ)) :=
-        one_div_le_one_div_of_le (by positivity) (by linarith)
+        one_div_le_one_div_of_le (by positivity) (by linarith only [hx'i])
       exact le_trans h1
-        (one_div_two_mul_le_abs_openCubeCoordinate_left _ hgt (by linarith [hx'i, hδ1]))
+        (one_div_two_mul_le_abs_openCubeCoordinate_left _ hgt (by linarith only [hx'i, hδ1]))
   · have hU : {x' : I^(Fin 2) | 1 - δ < ((x' i : I) : ℝ)} ∈ 𝓝 x := by
       refine IsOpen.mem_nhds ?_ ?_
       · exact isOpen_lt continuous_const (continuous_subtype_val.comp (continuous_apply i))
       · simp only [Set.mem_ofPred_eq]
         rw [hi]
-        linarith
+        linarith only [hδpos]
     filter_upwards [hU] with x' hx'i
     by_cases hb' : x' ∈ Cube.boundary (Fin 2)
     · have hbval : sphereCubeVector x' = EuclideanSpace.single 2 1 := by
@@ -249,11 +250,11 @@ private lemma tendsto_sphereCubeVector_of_boundary (x : I^(Fin 2)) (i : Fin 2)
       have hne : ((x' i : I) : ℝ) ≠ 1 := fun hc => hb' ⟨i, Or.inr (Subtype.ext hc)⟩
       have hle : ((x' i : I) : ℝ) ≤ 1 := (x' i).2.2
       have hlt : ((x' i : I) : ℝ) < 1 := lt_of_le_of_ne hle hne
-      have h1m : 1 - ((x' i : I) : ℝ) < δ := by linarith
+      have h1m : 1 - ((x' i : I) : ℝ) < δ := by linarith only [hx'i]
       have h1 : 1 / (2 * δ) ≤ 1 / (2 * (1 - ((x' i : I) : ℝ))) :=
-        one_div_le_one_div_of_le (by positivity) (by linarith)
+        one_div_le_one_div_of_le (by positivity) (by linarith only [h1m])
       exact le_trans h1
-        (one_div_two_mul_le_abs_openCubeCoordinate_right _ hlt (by linarith [h1m, hδ1]))
+        (one_div_two_mul_le_abs_openCubeCoordinate_right _ hlt (by linarith only [h1m, hδ1]))
 
 theorem sphereCubeVector_continuous : Continuous sphereCubeVector := by
   rw [continuous_iff_continuousAt]

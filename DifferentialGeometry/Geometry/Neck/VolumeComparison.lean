@@ -124,6 +124,9 @@ theorem volume_image_ge (d : normalizedDatum g x₀ δ k)
         riemannianVolumeMeasure IC (bufferedCylinder δ)
           ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (bufferedCylinder δ)) S ≤
       riemannianVolumeMeasure I M g (d.map '' S) := by
+  letI : IsManifold IC ∞ (bufferedCylinder δ) := inferInstance
+  letI : T2Space (bufferedCylinder δ) := inferInstance
+  letI : IsManifold I 1 M := inferInstance
   let g₀ := (roundCylinderMetric (E := E3) (n := 2)).restrictOpen (bufferedCylinder δ)
   have hpos : 0 < 1 - δ := sub_pos.mpr d.precision_lt_one
   have hinner (q : bufferedCylinder δ) (hq : q ∈ S) (v : TangentSpace IC q) :

@@ -554,15 +554,19 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
   have hrmppos := c.D.rm_pos p hp
   have hRq := (c.D.hrm q hq).2
   have hRp := (c.D.hrm p hp).2
-  have hs2pos : 0 < Real.sqrt (2 * c.ε) := Real.sqrt_pos.2 (by linarith)
-  have hs2sq : Real.sqrt (2 * c.ε) ^ 2 = 2 * c.ε := Real.sq_sqrt (by linarith)
-  have hs2q : Real.sqrt (2 * c.ε) < c.D.rm q hq := (Real.sqrt_lt' hrmqpos).2 (by linarith)
-  have hs2p : Real.sqrt (2 * c.ε) < c.D.rm p hp := (Real.sqrt_lt' hrmppos).2 (by linarith)
+  have hs2pos : 0 < Real.sqrt (2 * c.ε) := Real.sqrt_pos.2 (by linarith only [hε])
+  have hs2sq : Real.sqrt (2 * c.ε) ^ 2 = 2 * c.ε := Real.sq_sqrt (by linarith only [hε])
+  have hs2q : Real.sqrt (2 * c.ε) < c.D.rm q hq := (Real.sqrt_lt' hrmqpos).2 (by linarith only [hε, hrmq])
+  have hs2p : Real.sqrt (2 * c.ε) < c.D.rm p hp := (Real.sqrt_lt' hrmppos).2 (by linarith only [hε, hrmp])
+  have hεRq : 2 * c.ε < c.dq.R ^ 2 :=
+    lt_of_lt_of_le (by linarith only [hε, hrmq]) (pow_le_pow_left₀ hrmqpos.le hRq 2)
+  have hεRp : 2 * c.ε < c.dp.R ^ 2 :=
+    lt_of_lt_of_le (by linarith only [hε, hrmp]) (pow_le_pow_left₀ hrmppos.le hRp 2)
   set u := negPart c.dq.hk y with hudef
   have hyu : y = recombine c.dq.hk u 0 := by
     rw [← hv]; exact (DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose c.dq.hk y).symm
   have hmn0 : 0 ≤ morseNorm n y := le_trans (norm_nonneg _) (DifferentialGeometry.Topology.Morse.CellAttachment.norm_negPart_le_morseNorm c.dq.hk y)
-  have hmn : morseNorm n y < c.D.rm q hq := by nlinarith
+  have hmn : morseNorm n y < c.D.rm q hq := by nlinarith only [hy, hmn0, hrmqpos]
   have hurm : ‖u‖ < c.D.rm q hq := lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.CellAttachment.norm_negPart_le_morseNorm c.dq.hk y) hmn
   have hupos : 0 < ‖u‖ := norm_pos_iff.2 hu
   set e := ‖u‖⁻¹ • u with hedef
@@ -589,7 +593,7 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
       rw [hT, hs', c.D.flow_flow]
   have hzcap : z ∈ c.D.captured p hp := (c.D.flow_mem_captured_iff σ).1 (hσ ▸ hcap)
   have hfz : f z = f q - c.ε :=
-    c.dq.f_chart_of_mem_leftModelSphere (by nlinarith)
+    c.dq.f_chart_of_mem_leftModelSphere hεRq.le
       (c.dq.sphereParam_mem_leftModelSphere hε.le hw0)
   obtain ⟨T1, hT1⟩ := GradientLikeStrip.mem_captured_iff_eventually.1 hzcap
   obtain ⟨y1, ⟨hy1n, hy1u⟩, hy1⟩ := hT1 T1 le_rfl
@@ -604,7 +608,7 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
     have hz' : z = p := by
       rw [← c.D.flow_neg_flow z T1, hpz, c.D.flow_crit hp]
     rw [hz'] at hfz
-    linarith
+    linarith only [hfz, hc₁, hc₂, hε]
   have hv1pos : 0 < ‖v1‖ := norm_pos_iff.2 hv1
   have hv1rm : ‖v1‖ < c.D.rm p hp :=
     lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.CellAttachment.posPart_norm_le_morseNorm c.dp.hk y1) hy1n
@@ -627,28 +631,28 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
     refine ⟨DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine _ _ _, ?_⟩
     rw [DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine, norm_smul, he',
       mul_one, Real.norm_of_nonneg hs2pos.le, hs2sq]
-  have hfL' : f L' = f p + c.ε := c.dp.f_chart_of_mem_rightModelSphere (by nlinarith) hL'mem
+  have hfL' : f L' = f p + c.ε := c.dp.f_chart_of_mem_rightModelSphere hεRp.le hL'mem
   have hinj : ∀ s₁ s₂ : ℝ, s₁ < s₂ → f (c.D.flow s₁ z) = f p + c.ε →
       f (c.D.flow s₂ z) = f p + c.ε → False := by
     intro s₁ s₂ h12 h1 h2
     have hunit : dfV I f c.D.V (c.D.flow s₁ z) = -1 :=
       c.D.dfV_eq_neg_one_of_mem_unitRegion
-        ⟨by rw [h1]; exact ⟨by linarith [hpI.1], by linarith [hqI.2]⟩,
-          fun p' hp' => c.hlev _ (by rw [h1]; exact ⟨le_rfl, by linarith⟩) p' hp'⟩
+        ⟨by rw [h1]; exact ⟨by linarith only [hpI.1, hε], by linarith only [hqI.2, hc₁, hc₂, hε]⟩,
+          fun p' hp' => c.hlev _ (by rw [h1]; exact ⟨le_rfl, by linarith only [hc₁, hc₂]⟩) p' hp'⟩
     obtain ⟨t, ht, ht0⟩ :=
       ((GradientLikeStrip.eventually_f_flow_lt hfs hunit).and
         (Ioo_mem_nhdsGT (sub_pos.2 h12))).exists
     have hanti := GradientLikeStrip.f_flow_antitone (D := c.D) hfs z
-      (show s₁ + t ≤ s₂ by linarith [ht0.2])
+      (show s₁ + t ≤ s₂ by linarith only [ht0.2])
     rw [c.D.flow_flow] at ht
     simp only at hanti
-    linarith
+    linarith only [ht, hanti, h1, h2]
   set TL := (f q - c.ε - c.c) + (c.c - (f p + c.ε)) with hTL
   have hland : c.D.landing p hq c.ε c.c c.ε w = c.D.flow TL z := by
     rw [GradientLikeStrip.landing, c.D.flow_flow]
   have hfland : f (c.D.flow TL z) = f p + c.ε := by
     rw [← hland]
-    exact GradientLikeStrip.f_landing hp hfs hε hε (by nlinarith) hc₁.le hc₂.le c.hlev hw0
+    exact GradientLikeStrip.f_landing hp hfs hε hε hεRq.le hc₁.le hc₂.le c.hlev hw0
   have hLL : c.D.landing p hq c.ε c.c c.ε w = L' := by
     rw [hland]
     rcases lt_trichotomy TL σ' with h | h | h
@@ -657,7 +661,7 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
     · exact (hinj _ _ h (hσ' ▸ hfL') hfland).elim
   have hnL' : morseNorm n (recombine c.dp.hk 0 (Real.sqrt (2 * c.ε) • e')) < c.dp.R := by
     have h := c.dp.morseNorm_sq_of_mem_rightModelSphere hL'mem
-    exact lt_of_pow_lt_pow_left₀ 2 (by linarith) (by rw [h]; nlinarith)
+    exact lt_of_pow_lt_pow_left₀ 2 (hrmppos.le.trans hRp) (by rw [h]; exact hεRp)
   have hdom : w ∈ c.D.sardDom p hq c.ε c.c c.ε hp := ⟨hw0, by rw [mem_preimage, hLL]; exact ⟨_, hnL', rfl⟩⟩
   have hzero : c.D.sardMap p hq c.ε c.c c.ε hp w = 0 := by
     rw [GradientLikeStrip.sardMap, hLL, hL'def, c.dp.χ.left_inv (c.dp.hsrc _ hnL'.le),

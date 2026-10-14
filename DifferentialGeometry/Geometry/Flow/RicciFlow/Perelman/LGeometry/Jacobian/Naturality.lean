@@ -283,6 +283,25 @@ private theorem nablaRicci_of_localPullMetric
   rw [← hg, vec3_map] at key
   exact key.symm
 
+private theorem iterCov_two_of_localPullMetric
+    [CompleteSpace E] [CompleteSpace F]
+    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold J 1 N] [IsManifold J 2 N]
+    (g : SmoothRiemannianMetric I M) (g' : SmoothRiemannianMetric J N)
+    {f : M → N} {hf : IsLocalDiffeomorph I J ∞ f}
+    (hg : g = localPullMetric g' f hf)
+    (A : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) (n := ∞) 0)
+    (B : Tensor0SField (𝕜 := ℝ) (I := J) (M := N) (n := ∞) 0)
+    (hAB : ∀ (y : M) (v : Fin 0 → TangentSpace I y),
+      A y v = B (f y) (fun i => mfderiv I J f y (v i)))
+    (x : M) (u w : TangentSpace I x) :
+    CheegerGromovCompactness.iterCov g' 0 B 2 (f x)
+        (vec2 (mfderiv I J f x u) (mfderiv I J f x w)) =
+      CheegerGromovCompactness.iterCov g 0 A 2 x (vec2 u w) := by
+  have key := DifferentialGeometry.Geometry.Tensor.iter_cov_localPullMetric g' f hf A B hAB 2 x
+    (vec2 u w)
+  rw [← hg, vec2_map] at key
+  exact key.symm
+
 private theorem hessianScalar_of_localPullMetric
     (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
     {f : M → N} {hf : IsLocalDiffeomorph I J ∞ f} {t : ℝ}
@@ -319,19 +338,13 @@ private theorem hessianScalar_of_localPullMetric
       show (fun i => mfderiv I J f y ((Fin.elim0 : Fin 0 → TangentSpace I y) i)) = Fin.elim0
         from Subsingleton.elim _ _, hB, scalar_eq_comp_of_localPullMetric S S' hg]
     rfl
-  have key := DifferentialGeometry.Geometry.Tensor.iter_cov_localPullMetric g' f hf A B hAB 2 x
-    (vec2 u w)
-  rw [← hg, vec2_map] at key
+  have key := iterCov_two_of_localPullMetric g g' hg A B hAB x u w
   have e1 := CanonicalNeighborhood.iterCov_zeroTensor_two_eq_hessianSec g A (S.scalar t)
     (scalarSmoothOfSolution S t) hA
   have e2 := CanonicalNeighborhood.iterCov_zeroTensor_two_eq_hessianSec g' B (S'.scalar t)
     (scalarSmoothOfSolution S' t) hB
-  change hessianSec (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric g') _
-      (S'.scalar t) _ (f x) _ =
-    hessianSec (DifferentialGeometry.Geometry.Connection.leviCivitaConnectionOfMetric g) _
-      (S.scalar t) _ x _
-  rw [← e1, ← e2]
-  exact key.symm
+  rw [e1, e2] at key
+  exact key
 
 theorem lRegularizedIndexIntegrand_comp_of_localPullMetric
     (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')

@@ -195,26 +195,19 @@ private theorem bilinear_trace_eq_inverse_gram
     Complex.real_smul, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
     Complex.ofReal_im, zero_mul, add_zero, sub_zero, Complex.one_re,
     Complex.one_im, Complex.I_re, Complex.I_im] at hr1 hi1 hrI hiI
-  have h00 : a * xx + d * xy = 1 := by dsimp only [xx, xy]; nlinarith only [hr1]
-  have h01 : a * xy + d * yy = 0 := by dsimp only [xy, yy]; nlinarith only [hi1]
-  have h10 : d * xx + c * xy = 0 := by dsimp only [xx, xy]; nlinarith only [hrI]
-  have h11 : d * xy + c * yy = 1 := by dsimp only [xy, yy]; nlinarith only [hiI]
-  have ha : 0 < a := gN.pos z (1 : ℂ) (show (1 : ℂ) ≠ 0 from one_ne_zero)
-  let w : ℂ := Complex.I - (d / a) • (1 : ℂ)
-  have hw : w ≠ 0 := by
-    intro h
-    have hi := congrArg Complex.im h
-    simp [w, Complex.real_smul] at hi
-  have hdet : a * G w w = Δ := by
-    simp only [w, map_sub, sub_apply, map_smul, smul_apply, smul_eq_mul, hd]
-    change a * (c - d / a * d - d / a * (d - d / a * a)) = a * c - d ^ 2
-    field_simp [ne_of_gt ha]
-    ring
-  have hΔ : 0 < Δ := hdet ▸ mul_pos ha (gN.pos z w hw)
+  have h00 : a * xx + d * xy = 1 := by dsimp only [xx, xy]; linear_combination hr1
+  have h01 : a * xy + d * yy = 0 := by dsimp only [xy, yy]; linear_combination hi1
+  have h10 : d * xx + c * xy = 0 := by dsimp only [xx, xy]; linear_combination hrI
+  have h11 : d * xy + c * yy = 1 := by dsimp only [xy, yy]; linear_combination hiI
   have hxxmul : Δ * xx = c := by
     calc
       _ = c * (a * xx + d * xy) - d * (d * xx + c * xy) := by dsimp only [Δ]; ring
       _ = c := by rw [h00, h10]; ring
+  have hc : 0 < c := gN.pos z Complex.I Complex.I_ne_zero
+  have hΔ : Δ ≠ 0 := by
+    intro h
+    rw [h, zero_mul] at hxxmul
+    exact (ne_of_gt hc) hxxmul.symm
   have hyymul : Δ * yy = a := by
     calc
       _ = a * (d * xy + c * yy) - d * (a * xy + d * yy) := by dsimp only [Δ]; ring
@@ -225,15 +218,15 @@ private theorem bilinear_trace_eq_inverse_gram
       _ = -d := by rw [h01, h11]; ring
   have hxx : xx = Δ⁻¹ * c := by
     calc
-      xx = Δ⁻¹ * (Δ * xx) := by rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hΔ), one_mul]
+      xx = Δ⁻¹ * (Δ * xx) := by rw [← mul_assoc, inv_mul_cancel₀ hΔ, one_mul]
       _ = Δ⁻¹ * c := congrArg (fun r => Δ⁻¹ * r) hxxmul
   have hyy : yy = Δ⁻¹ * a := by
     calc
-      yy = Δ⁻¹ * (Δ * yy) := by rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hΔ), one_mul]
+      yy = Δ⁻¹ * (Δ * yy) := by rw [← mul_assoc, inv_mul_cancel₀ hΔ, one_mul]
       _ = Δ⁻¹ * a := congrArg (fun r => Δ⁻¹ * r) hyymul
   have hxy : xy = Δ⁻¹ * (-d) := by
     calc
-      xy = Δ⁻¹ * (Δ * xy) := by rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hΔ), one_mul]
+      xy = Δ⁻¹ * (Δ * xy) := by rw [← mul_assoc, inv_mul_cancel₀ hΔ, one_mul]
       _ = Δ⁻¹ * (-d) := congrArg (fun r => Δ⁻¹ * r) hxymul
   have hQ (v : ℂ) : Q v v =
       v.re ^ 2 • Q 1 1 + v.im ^ 2 • Q Complex.I Complex.I +

@@ -171,7 +171,6 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
   let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (show n ≠ 0 by omega)⟩
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-  dsimp only
   have H (t : ℕ) :=
     exists_uniform_pointed_limit_normal_charts_of_approximations.{u, w}
       n K hn hr hv (show 0 < (t : ℝ) + 1 by positivity)
@@ -200,6 +199,7 @@ theorem exists_countable_pointed_limit_normal_charts_of_approximations
   let _ : ∀ i, ConnectedSpace (P i).M := hconn
   let _ : ∀ i, MetricSpace (P i).M := fun i =>
     HopfRinow.riemMetricSpace (I := 𝓘(ℝ, E)) (M := (P i).M)
+  change ∀ (Q : ∀ i, (P i).M → (E ≃ₗᵢ[ℝ] E)), _
   intro Q hvol hcurv X _ _ p R ε F hR hε
   obtain ⟨q, hq0, hq, hcover⟩ := exists_shell_centers p
   have hqs (j : Option (ℕ × ℕ)) : q j ∈ ball p (((j.elim 0 Prod.fst : ℕ) : ℝ) + 1) := by

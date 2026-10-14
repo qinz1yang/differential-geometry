@@ -207,13 +207,13 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
         rcases lt_or_gt_of_ne hrne with hr' | hr'
         · exact hr'
         · exact absurd (hsign.mp hr') (not_lt.mpr hd0.le)
-      have hq : q < 0 := by nlinarith
-      have hd1 : d1 < 0 := by nlinarith
-      nlinarith
+      have hq : q < 0 := by nlinarith only [hinv, hr]
+      have hd1 : d1 < 0 := by nlinarith only [hori, hd0]
+      exact mul_pos_of_neg_of_neg hq hd1
     · have hr : 0 < r := hsign.mpr hd0
-      have hq : 0 < q := by nlinarith
-      have hd1 : 0 < d1 := by nlinarith
-      positivity
+      have hq : 0 < q := by nlinarith only [hinv, hr]
+      have hd1 : 0 < d1 := by nlinarith only [hori, hd0]
+      exact mul_pos hq hd1
   -- the sphere chart of the second disk after `F₁'`
   have hne : (φ₁.source ∩ (fun x => (φ₁ x : E3)) ⁻¹' F₁'.source).Nonempty :=
     ⟨0, hφ₁ h0R, (hF₁'s _).mpr (hF₁ 0 h0R)⟩
@@ -231,7 +231,7 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
     rw [← hQ₀F hV, hψ₁ x (hψ₁src hx), hF₁', Q₀.apply_symm_apply]
   have hne_p (θ : S) (hθ : ⟪(θ : E3), (p₀ : E3)⟫_ℝ < a) : θ ≠ p₀ := by
     rintro rfl
-    linarith
+    linarith only [hθ, hpp, ha']
   have hori2 := det_stereoChart_comp_mul_pos p₀ F₁' hbd₁' hside₁' φ₁ ψ₁ (hφ₁ h0R)
     (hne_p _ (hφ₁cap 0 h0R)) (hne_p _ (hψ₁cap 0 h0R)) ((hF₁'s _).mpr (hF₁ 0 h0R))
     (by
@@ -328,7 +328,7 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
   -- a half-space separating `K₁` from the cap
   obtain ⟨a₂, ha₂, hK₁a₂⟩ : ∃ a₂ < a, ∀ z ∈ K₁, ⟪z, (p₀ : E3)⟫_ℝ < a₂ := by
     rcases K₁.eq_empty_or_nonempty with hemp | hK₁ne
-    · exact ⟨a - 1, by linarith, fun z hz => by rw [hemp] at hz; exact hz.elim⟩
+    · exact ⟨a - 1, sub_lt_self a one_pos, fun z hz => by rw [hemp] at hz; exact hz.elim⟩
     · have hcont : Continuous (fun z : E3 => ⟪z, (p₀ : E3)⟫_ℝ) :=
         continuous_id.inner continuous_const
       obtain ⟨z₀, hz₀, hmax⟩ := hK₁.exists_isMaxOn hK₁ne hcont.continuousOn
@@ -336,10 +336,10 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
         obtain ⟨θ, ⟨x, hx, hxθ⟩, hθz⟩ := hK₁φ hz₀
         rw [← hθz, ← hxθ]
         exact hφ₁cap x (ball_subset_closedBall hx)
-      refine ⟨(⟪z₀, (p₀ : E3)⟫_ℝ + a) / 2, by linarith, fun z hz => ?_⟩
+      refine ⟨(⟪z₀, (p₀ : E3)⟫_ℝ + a) / 2, by linarith only [hz₀a], fun z hz => ?_⟩
       have := hmax hz
       simp only [mem_ofPred_eq] at this
-      linarith
+      linarith only [hz₀a, this]
   let O : Set E3 := {z | ⟪z, (p₀ : E3)⟫_ℝ < a₂}
   let N₀ : Set E3 := {z | a₂ < ⟪z, (p₀ : E3)⟫_ℝ}
   have hcontp : Continuous (fun z : E3 => ⟪z, (p₀ : E3)⟫_ℝ) :=
@@ -368,7 +368,7 @@ theorem exists_diffeomorph_closedBall_eqOn_two_boundary_disks
       have h2 : z ∈ N₀ := hz.2
       change ⟪z, (p₀ : E3)⟫_ℝ < a₂ at h1
       change a₂ < ⟪z, (p₀ : E3)⟫_ℝ at h2
-      linarith
+      exact (not_lt_of_ge h1.le) h2
     rw [hQ, (hLfix 1).1 hzL, id, hC₁fix z hz.1.2]
     exact hQ₀F hz.1.1
   · intro z hz

@@ -264,6 +264,10 @@ theorem exists_local_lp_weak_time_deriv_of_heat_timeH1
     hρinv (hρinv.fun_mul (r := ∞) hDρ) hR
   exact ⟨R₀, hR₀⟩
 
+private theorem inv_mul_density_source_sub_eq {r b t u f : ℝ} (hr : r ≠ 0) :
+    r⁻¹ * (b + r * (t * u + f)) - (r⁻¹ * (t * r)) * u = r⁻¹ * b + f := by
+  field_simp [hr] <;> ring
+
 theorem weak_time_derivative_eq_source_of_heat_timeH1
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
@@ -358,8 +362,7 @@ theorem weak_time_derivative_eq_source_of_heat_timeH1
         congrArg₂ (fun s d => (ρ p)⁻¹ * s - ((ρ p)⁻¹ * d) * U p) hp hd
       _ = Q p := by
         dsimp only [Q]
-        field_simp [hρne p hz]
-        ring
+        exact inv_mul_density_source_sub_eq (hρne p hz)
   have hQweak : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ p, U p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, hQ.toLp Q p * φ p ∂ν := by
@@ -374,8 +377,11 @@ theorem weak_time_derivative_eq_source_of_heat_timeH1
     filter_upwards [hQval, hQ.coeFn_toLp] with p hp hqp
     rw [hp, hqp]
   have he : R = hQ.toLp Q := lp_eq_of_weak_time_deriv_integral hΩ₀ (by norm_num) hR hQweak
-  rw [he]
-  filter_upwards [hQ.coeFn_toLp, hBval] with p hp hbp
+  have hRQ : R =ᵐ[ν] Q :=
+    Filter.EventuallyEq.trans
+      (Filter.Eventually.of_forall fun p => congrArg (fun z : Lp ℝ 2 ν => z p) he)
+      hQ.coeFn_toLp
+  filter_upwards [hRQ, hBval] with p hp hbp
   rw [hp]
   dsimp only [Q]
   rw [hbp]

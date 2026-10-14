@@ -151,27 +151,21 @@ theorem compactLimit_global_pullback_metric_convergence
             (X.obj (subseq (k0 + k))).metric (e k)) L.metric L.metric := by
   classical
   obtain ⟨k0, hk0⟩ := compactLimit_eventually_globalizes Phi hcompact hconnected
-  have hex (k : ℕ) :
-      ∃ e : Diffeomorph I I L.M (X.obj (subseq (k0 + k))).M (∞ : WithTop ℕ∞),
-        (∀ x : L.M, e x = Phi.map (k0 + k) x) ∧
-        (∀ y, e.symm y = (Phi.partialDiffeomorph (k0 + k)).symm y) ∧
-        e L.basepoint = (X.obj (subseq (k0 + k))).basepoint ∧
-        CompactSpace (X.obj (subseq (k0 + k))).M :=
-    (hk0 (k0 + k) (by omega)).2.2
-  choose e he hinverse hbase hcompactApprox using hex
+  have hglobal (k : ℕ) := hk0 (k0 + k) (Nat.le_add_right k0 k)
+  let e (k : ℕ) := Classical.choose (hglobal k).2.2
+  have he (k : ℕ) := Classical.choose_spec (hglobal k).2.2
   refine ⟨k0, e, ?_, ?_⟩
   · intro k
-    exact ⟨(hk0 (k0 + k) (by omega)).1, (hk0 (k0 + k) (by omega)).2.1,
-      he k, hinverse k, hbase k, hcompactApprox k⟩
+    exact ⟨(hglobal k).1, (hglobal k).2.1, he k⟩
   · intro K hK p eps heps
     obtain ⟨k1, hk1⟩ := C.converges K hK p eps heps
     refine ⟨k1, fun k hk => ?_⟩
-    have hc := hk1 (k0 + k) (by omega)
-    have hs : (canonicalSourceData Phi (k0 + k)).derivNormSupOn (I := I) K p < eps := by
-      rw [← hcanonical (k0 + k)]
-      exact hc.2
-    rw [canonicalSource_sup_eq_global_pullback Phi (k0 + k) (e k) (he k) K p hc.1] at hs
-    exact hs
+    have hc := hk1 (k0 + k) (Nat.le_trans hk (Nat.le_add_left k k0))
+    have hnorm := congrArg (fun D => D.derivNormSupOn (I := I) K p)
+      (hcanonical (k0 + k))
+    exact lt_of_eq_of_lt
+      ((canonicalSource_sup_eq_global_pullback Phi (k0 + k) (e k) (he k).1 K p hc.1).symm.trans
+        hnorm.symm) hc.2
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

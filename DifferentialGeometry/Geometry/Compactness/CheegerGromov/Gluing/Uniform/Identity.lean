@@ -257,7 +257,9 @@ theorem uniformHatIdOn
       (fun x : (X.obj (L.φ n)).M => TangentSpace I x) :=
     ⟨(X.obj (L.φ n)).metric.inner,
       (X.obj (L.φ n)).metric.contMDiff.continuous, fun _ _ _ => rfl⟩
-  exact centerAverage.uniformTwoIdDataOn (I := I)
+  let : MetricSpace (X.obj (L.φ n)).M :=
+    HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
+  have h := centerAverage.uniformTwoIdDataOn (I := I)
     (g := (X.obj (L.φ n)).metric) (join := join)
     (s := NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
     (USeq := fun _ _ gamma =>
@@ -271,6 +273,7 @@ theorem uniformHatIdOn
         (P := P) (L := L) (pb := pb) (r := r) (n := n) (rho := rho)
         (hrho := hrho) hy)
     hstrict hpts
+  exact h
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem uniformHatIdSelfOn

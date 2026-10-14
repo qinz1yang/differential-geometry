@@ -483,8 +483,7 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
       GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
   intro epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB'
   obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
-  refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
-  intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
+  intro C1 C2 Ctime hC1 hC2 hCt P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   have evb : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
           let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
           ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -614,45 +613,48 @@ theorem canonicalLateTimeCore_of_jointWN_exp_C11G7B :
         (∀ k, ¬ ∃ W : SpatialCanonicalWitness ((Kh (φ k)).stageMetric
             ((Kh (φ k)).activeStage (σ (φ k))) (σ (φ k))) ε C1 C2 (y (φ k)),
           W.capTubeHasNeckChart ε) → False := by
-    intro φ hφ hcls
-    have hφt := hφ.tendsto_atTop
-    have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hlate (φ k))
-    have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
-    have hT₀l' : ∀ k, T₀ k ≤ c (φ k) * (aSeed (φ k) : ℝ) := fun k =>
-      (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
-    have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
-    rcases hcls with ⟨hev, hlt⟩ | hcls'
-    · exact evb A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
-        (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
-        (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
-        (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k))
-        hT₀l' (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
-        (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
-        (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
-        (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
-        (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
-        (fun k => hball (φ k)) (hφt.eventually hdistσ) hev hlt
-    · exact hrest A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
-        (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
-        (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
-        (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k))
-        hT₀l' (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
-        (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
-        (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
-        (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
-        (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
-        (fun k => hball (φ k)) (hφt.eventually hdistσ) hcls'
+    try clear_value evb
+    as_aux_lemma =>
+      intro φ hφ hcls
+      have hφt := hφ.tendsto_atTop
+      have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
+        (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hlate (φ k))
+      have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
+        (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
+      have hT₀l' : ∀ k, T₀ k ≤ c (φ k) * (aSeed (φ k) : ℝ) := fun k =>
+        (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
+      have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
+      rcases hcls with ⟨hev, hlt⟩ | hcls'
+      · exact evb A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
+          (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
+          (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
+          (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k))
+          hT₀l' (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
+          (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
+          (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
+          (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
+          (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
+          (fun k => hball (φ k)) (hφt.eventually hdistσ) hev hlt
+      · exact hrest A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
+          (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
+          (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
+          (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k))
+          hT₀l' (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
+          (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
+          (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
+          (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
+          (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
+          (fun k => hball (φ k)) (hφt.eventually hdistσ) hcls'
   obtain ⟨ψ, hψ, hcls⟩ := exists_strictMono_interior_or_boundary_P6S (Kh := Kh) σ y hsel
   rcases hcls with hev | hfin | hbd
   · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => hev (k + 1), fun k => ?_⟩)
-    have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
-    have hk2 := hRr (ψ (k + 1))
-    push_cast at hk1
-    linarith only [hk1, hk2]
+    have hk : (k : ℝ) + 1 < ((k + 1 : ℕ) : ℝ) + 1 := by
+      simpa only [Nat.cast_add, Nat.cast_one] using lt_add_one ((k : ℝ) + 1)
+    exact hk.trans_le
+      ((GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hψ (k + 1)).trans
+        (hRr (ψ (k + 1))))
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 

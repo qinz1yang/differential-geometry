@@ -102,56 +102,42 @@ lemma slotExtendIter_two_toModel_deTurckLieConnectionDifferenceDerivative (g₀ 
         unitModel (I := I) (M := M) g₀ 4 X x
           (fun k : Fin 4 => tangentSpaceModelContinuousLinearEquiv (I := I) x
             (u (Fin.natAdd 2 k))) := by
-  rw [show ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X).toSection x) D) =
-      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 5 x).symm
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x).comp
-          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D)) from rfl]
-  rw [Tensor0SSpace.toModel_apply_tangent]
-  have hkey1 := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 5)
-    (T := (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 5 x).symm
-      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x).comp
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D)))
-    (v0 := u 0) (vs := Matrix.vecTail u)
-  rw [ContinuousLinearEquiv.apply_symm_apply] at hkey1
-  rw [show (Fin.cons (u 0) (Matrix.vecTail u) : Fin 6 → TangentSpace I x) = u from by
+  have huncurry (n : ℕ) (F : TangentSpace I x →L[ℝ] Tensor0SSpace n I x)
+      (v : TangentSpace I x) (vs : Fin n → TangentSpace I x) :
+      ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) n x).symm F).eval
+          (Fin.cons v vs) = (F v).eval vs := by
+    have h := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := n)
+      (T := (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) n x).symm F)
+      (v0 := v) (vs := vs)
+    rw [ContinuousLinearEquiv.apply_symm_apply] at h
+    exact h.symm
+  have hu : (Fin.cons (u 0) (Matrix.vecTail u) : Fin 6 → TangentSpace I x) = u := by
     funext k
-    refine Fin.cases rfl (fun i => rfl) k] at hkey1
-  rw [← hkey1]
-  rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x).comp
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D) (u 0)) =
-      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 4 x).symm
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from X.toSection x).comp
-          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x
-            (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0)))) from rfl]
-  rw [show (Matrix.vecTail u : Fin 5 → TangentSpace I x) =
-      Fin.cons (u 1) (fun k : Fin 4 => u (Fin.natAdd 2 k)) from by
+    exact Fin.cases rfl (fun i => rfl) k
+  have htail : (Matrix.vecTail u : Fin 5 → TangentSpace I x) =
+      Fin.cons (u 1) (fun k : Fin 4 => u (Fin.natAdd 2 k)) := by
     funext k
-    refine Fin.cases ?_ (fun i => ?_) k
-    · rfl
-    · change u (Fin.succ (Fin.succ i)) = u (Fin.natAdd 2 i)
-      congr 1
-      exact Fin.ext (by simp [Fin.succ, Fin.natAdd]; omega)]
-  have hkey2 := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 4)
-    (T := (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 4 x).symm
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from X.toSection x).comp
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x
-          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0)))))
-    (v0 := u 1) (vs := fun k : Fin 4 => u (Fin.natAdd 2 k))
-  rw [ContinuousLinearEquiv.apply_symm_apply] at hkey2
-  rw [← hkey2]
-  rw [show ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from X.toSection x).comp
-      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0))) (u 1)) =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from X.toSection x)
-        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x
-          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0)) (u 1)) from rfl]
-  set t : Tensor0SSpace 0 I x :=
+    refine Fin.cases rfl (fun i => ?_) k
+    change u (Fin.succ (Fin.succ i)) = u (Fin.natAdd 2 i)
+    congr 1
+    exact Fin.ext (by simp [Fin.succ, Fin.natAdd]; omega)
+  let t : Tensor0SSpace 0 I x :=
     tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x
-      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0)) (u 1) with ht_def
+      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0)) (u 1)
+  rw [Tensor0SSpace.toModel_apply_tangent]
+  change ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 5 x).symm
+    ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 5 I x from
+      (slotExtendIter (I := I) (M := M) g₀ 0 4 1 X).toSection x).comp
+      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D))).eval u = _
+  conv_lhs => rw [← hu, huncurry 5]
+  change ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 4 x).symm
+    ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from X.toSection x).comp
+      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x
+        (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0))))).eval
+          (Matrix.vecTail u) = _
+  conv_lhs => rw [htail, huncurry 4]
+  change ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
+    X.toSection x) t).eval (fun k : Fin 4 => u (Fin.natAdd 2 k)) = _
   have htval : Tensor0SSpace.toModel t (fun i : Fin 0 => i.elim0) =
       Tensor0SSpace.toModel D
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x (u 0),
@@ -160,20 +146,24 @@ lemma slotExtendIter_two_toModel_deTurckLieConnectionDifferenceDerivative (g₀ 
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
           ((fun j : Fin 0 => j.elim0) i)) from Subsingleton.elim _ _]
     rw [Tensor0SSpace.toModel_apply_tangent]
-    rw [ht_def]
-    have h1 := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 0)
-      (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0)) (v0 := u 1)
-      (vs := fun i : Fin 0 => i.elim0)
-    rw [h1]
-    have h2 := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 1)
-      (T := D) (v0 := u 0) (vs := Fin.cons (u 1) (fun i : Fin 0 => i.elim0))
-    rw [h2]
-    rw [← Tensor0SSpace.toModel_apply_tangent]
-    refine congrArg _ ?_
-    funext k
-    refine Fin.cases rfl (fun i => ?_) k
-    refine Fin.cases rfl (fun i2 => i2.elim0) i
-  have hdecomp := tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x t
+    change (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x
+      (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0)) (u 1)).eval
+        (fun i : Fin 0 => i.elim0) = _
+    calc
+      _ = D.eval (Fin.cons (u 0) (Fin.cons (u 1) (fun i : Fin 0 => i.elim0))) :=
+        (TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 0)
+          (T := tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x D (u 0))
+          (v0 := u 1) (vs := fun i : Fin 0 => i.elim0)).trans
+          (TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M) (n := 1)
+            (T := D) (v0 := u 0) (vs := Fin.cons (u 1) (fun i : Fin 0 => i.elim0)))
+      _ = _ := by
+        rw [← Tensor0SSpace.toModel_apply_tangent]
+        refine congrArg _ ?_
+        funext k
+        refine Fin.cases rfl (fun i => ?_) k
+        refine Fin.cases rfl (fun i2 => i2.elim0) i
+  have hdecomp := tensor0S_zero_rank_decomp_deTurckLieConnectionDifferenceDerivative
+    (I := I) (M := M) x t
   rw [htval] at hdecomp
   rw [hdecomp, map_smul]
   rw [Tensor0SSpace.eval_smul, smul_eq_mul, ← Tensor0SSpace.toModel_apply_tangent]

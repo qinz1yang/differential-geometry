@@ -88,7 +88,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     intro p hp h2 h98
     obtain ⟨h0, h1, h2'⟩ := hZ p hp h2 h98
     obtain ⟨hb1, hb2, hb3⟩ := e.bcp01b_differential_of_contract hδ hη hε.le hε1 hp h1
-    have hz : 0 < p.2.val 0 := by linarith
+    have hz : 0 < p.2.val 0 := by linarith only [h2]
     have hH := e.bcp01b_hessian_le_of_contract hK hδ hη hε.le hε1 (by linarith) (by linarith) hp
       hz h2' (e.abs_hessian_height_le hK hδ0 (by linarith) hp)
     exact ⟨h0, hb1, hb2, hb3, hH⟩
@@ -122,7 +122,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     have hn : e.toFun p ∉ E1 := fun h => by
       have := (hmemI hE1d hp).mp h
       change p.2.val 0 < 45 at this
-      linarith
+      exact (not_lt_of_ge h1) this
     have : e.toFun p ∈ E2 := (hmemI hE2d hp).mpr h2
     simp [hG, hn, this]
   have hG3 : ∀ y, y ∉ E2 → G y = 100 := by
@@ -138,17 +138,19 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     push Not at hcon
     rcases le_or_gt (p.2.val 0) 2 with h2 | h2
     · exact absurd ((hchar _).mpr ⟨p, hp, rfl, Or.inl h2⟩) (not_le.mpr hcon)
-    · have hFη := hmid p h2.le (by linarith)
-      have hηz := (hband p hp h2.le (by linarith)).1
-      have : F (e.toFun p) < 51 := by rw [hFη]; linarith [(abs_lt.mp hηz).2]
-      linarith
+    · have hFη := hmid p h2.le (by linarith only [hz])
+      have hηz := (hband p hp h2.le (by linarith only [hz])).1
+      have : F (e.toFun p) < 51 := by
+        rw [hFη]
+        linarith only [hz, hε1, (abs_lt.mp hηz).2]
+      linarith only [this, hcon]
   -- the blend is `η` in the middle range
   have hblend_mid : ∀ p ∈ cuspDomain, 40 < p.2.val 0 → p.2.val 0 < 97 →
       collarLevelBlend η (e.toFun p) = η (e.toFun p) := by
     intro p hp h1 h2
-    have hηz := (hband p hp (by linarith) (by linarith)).1
-    exact collarLevelBlend_of_mid (by linarith [(abs_lt.mp hηz).1])
-      (by linarith [(abs_lt.mp hηz).2])
+    have hηz := (hband p hp (by linarith only [h1]) (by linarith only [h2])).1
+    exact collarLevelBlend_of_mid (by linarith only [h1, hε1, (abs_lt.mp hηz).1])
+      (by linarith only [h2, hε1, (abs_lt.mp hηz).2])
   -- local forms of `G`
   set E50 : Set W.Carrier := e.toFun '' {q : CuspHalfSpace | q.2.val 0 < 50} with hE50
   have hE50o : IsOpen E50 := e.isOpen_image_height_lt (by unfold cuspDepth; norm_num)
@@ -160,8 +162,9 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     have hpd := hE50d hp
     rcases lt_or_ge (p.2.val 0) 45 with h | h
     · exact hG1 p hpd h
-    · rw [hG2 p hpd h (by linarith), hblend_mid p hpd (by linarith) (by linarith),
-        hmid p (by linarith) (by linarith)]
+    · rw [hG2 p hpd h (by linarith only [hp']),
+        hblend_mid p hpd (by linarith only [h]) (by linarith only [hp']),
+        hmid p (by linarith only [h]) (by linarith only [hp'])]
   set R2 : Set W.Carrier := e.toFun '' {q : CuspHalfSpace | 40 < q.2.val 0 ∧ q.2.val 0 < 98}
     with hR2
   have hR2d : {q : CuspHalfSpace | 40 < q.2.val 0 ∧ q.2.val 0 < 98} ⊆ cuspDomain := fun q hq =>
@@ -174,8 +177,9 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     rintro y ⟨p, hp, rfl⟩
     have hpd := hR2d hp
     rcases lt_or_ge (p.2.val 0) 45 with h | h
-    · rw [hG1 p hpd h, hblend_mid p hpd hp.1 (by linarith), hmid p (by linarith [hp.1])
-        (by linarith)]
+    · rw [hG1 p hpd h, hblend_mid p hpd hp.1 (by linarith only [h]),
+        hmid p (by linarith only [hp.1])
+        (by linarith only [h])]
     · exact hG2 p hpd h hp.2
   set C3 : Set W.Carrier := e.toFun '' {q : CuspHalfSpace | 0 ≤ q.2.val 0 ∧ q.2.val 0 ≤ 979 / 10}
     with hC3
@@ -190,9 +194,9 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
         by_contra hle
         push Not at hle
         exact hy ⟨p, ⟨p.2.2, hle⟩, rfl⟩
-      rw [hG2 p hpd (by linarith) hp']
-      have hηz := (hband p hpd (by linarith) (by linarith)).1
-      exact collarLevelBlend_of_high (by linarith [(abs_lt.mp hηz).1])
+      rw [hG2 p hpd (by linarith only [h979]) hp']
+      have hηz := (hband p hpd (by linarith only [h979]) hp'.le).1
+      exact collarLevelBlend_of_high (by linarith only [h979, hε1, (abs_lt.mp hηz).1])
     · exact hG3 y hy2
   -- smoothness
   have hGs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ G := by
@@ -207,7 +211,7 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
       rintro ⟨p, hp, rfl⟩
       rcases lt_or_ge (p.2.val 0) 50 with h | h
       · exact h1 ⟨p, h, rfl⟩
-      · exact h2 ⟨p, ⟨by linarith, by linarith [hp.2]⟩, rfl⟩
+      · exact h2 ⟨p, ⟨by linarith only [h], by linarith only [hp.2]⟩, rfl⟩
     exact contMDiffAt_const.congr_of_eventuallyEq
       (Filter.eventuallyEq_of_mem (hC3c.isOpen_compl.mem_nhds h3) fun y' hy' => hL3 y' hy')
   refine ⟨η, G, a, har, hη, hGs, fun p hp h2 h98 => (hband p hp h2 h98).1,
@@ -223,23 +227,24 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
     exact hXa _ hx
   · -- `G = η` near collar points of height `3 ≤ z ≤ 94`
     intro p hp h3 h94
-    have hηz := (hband p hp (by linarith) (by linarith)).1
+    have hηz := (hband p hp (by linarith only [h3]) (by linarith only [h94])).1
     rcases lt_or_ge (p.2.val 0) 50 with h | h
     · have hO : IsOpen (e.toFun '' {q : CuspHalfSpace | 2 < q.2.val 0 ∧ q.2.val 0 < 50}) := by
         refine e.isOpen_image_of_pos ?_ (fun q hq => hdom (by unfold cuspDepth; norm_num)
           (le_of_lt hq.2)) fun q hq => lt_trans (by norm_num) hq.1
         exact (isOpen_lt continuous_const continuous_cusp_height).inter
           (isOpen_lt continuous_cusp_height continuous_const)
-      refine Filter.eventuallyEq_of_mem (hO.mem_nhds ⟨p, ⟨by linarith, h⟩, rfl⟩) ?_
+      refine Filter.eventuallyEq_of_mem (hO.mem_nhds ⟨p, ⟨by linarith only [h3], h⟩, rfl⟩) ?_
       rintro y ⟨q, hq, rfl⟩
       have hqd : q ∈ cuspDomain := hdom (by unfold cuspDepth; norm_num) (le_of_lt hq.2)
       rw [hL1 _ ⟨q, hq.2, rfl⟩]
-      exact hmid q hq.1.le (by linarith [hq.2])
+      exact hmid q hq.1.le (by linarith only [hq.2])
     · have hO : IsOpen (R2 ∩ η ⁻¹' Ioo (23 / 10) (977 / 10)) :=
         hR2o.inter (isOpen_Ioo.preimage hη.continuous)
       have hmem : e.toFun p ∈ R2 ∩ η ⁻¹' Ioo (23 / 10) (977 / 10) :=
-        ⟨⟨p, ⟨by linarith, by linarith⟩, rfl⟩,
-          ⟨by linarith [(abs_lt.mp hηz).1], by linarith [(abs_lt.mp hηz).2]⟩⟩
+        ⟨⟨p, ⟨by linarith only [h], by linarith only [h94]⟩, rfl⟩,
+          ⟨by linarith only [h, hε1, (abs_lt.mp hηz).1],
+            by linarith only [h94, hε1, (abs_lt.mp hηz).2]⟩⟩
       refine Filter.eventuallyEq_of_mem (hO.mem_nhds hmem) ?_
       rintro y ⟨hy2, hy3⟩
       rw [hL2 y hy2]
@@ -260,15 +265,16 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
         by_contra hlt
         push Not at hlt
         exact h1 ⟨p, hlt, rfl⟩
-      have hb := hband p hpd (by linarith) hp'.le
+      have hb := hband p hpd (by linarith only [h50]) hp'.le
       have hηz := hb.1
-      have hGp := hG2 p hpd (by linarith) hp'
+      have hGp := hG2 p hpd (by linarith only [h50]) hp'
       rcases lt_or_ge (η (e.toFun p)) (977 / 10) with hlt | hge
       · -- `G = η` near `e p`
         have hO : IsOpen (R2 ∩ η ⁻¹' Ioo (23 / 10) (977 / 10)) :=
           hR2o.inter (isOpen_Ioo.preimage hη.continuous)
         have hmem : e.toFun p ∈ R2 ∩ η ⁻¹' Ioo (23 / 10) (977 / 10) :=
-          ⟨⟨p, ⟨by linarith, hp'⟩, rfl⟩, ⟨by linarith [(abs_lt.mp hηz).1], hlt⟩⟩
+          ⟨⟨p, ⟨by linarith only [h50], hp'⟩, rfl⟩,
+            ⟨by linarith only [h50, hε1, (abs_lt.mp hηz).1], hlt⟩⟩
         have heq : G =ᶠ[𝓝 (e.toFun p)] η := by
           refine Filter.eventuallyEq_of_mem (hO.mem_nhds hmem) ?_
           rintro y ⟨hy2, hy3⟩
@@ -280,36 +286,38 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
         have h := congrArg (fun L : TangentSpace W.model (e.toFun p) →L[ℝ]
           TangentSpace 𝓘(ℝ, ℝ) (G (e.toFun p)) => L u) h0
         have : mvfderiv W.model η (e.toFun p) u = 0 := h
-        linarith
+        linarith only [this, hu]
       · exfalso
-        have hle := le_collarLevelBlend (η := η) (y := e.toFun p) (by linarith)
-          (by linarith [(abs_lt.mp hηz).2])
+        have hle := le_collarLevelBlend (η := η) (y := e.toFun p) (by linarith only [hge])
+          (by linarith only [hp', hε1, (abs_lt.mp hηz).2])
         rw [← hGp] at hle
-        linarith
+        linarith only [hle, hge, hy]
     · exfalso
       rw [hG3 y h2] at hy
-      linarith
+      linarith only [hy]
   · -- `G < 97` forces the collar below height `98`
     intro y hy
     by_contra h2
     rw [hG3 y h2] at hy
-    linarith
+    linarith only [hy]
   · -- `G ≤ 93` on `e{z ≤ 92.99}`
     intro p hp hz
     rcases lt_or_ge (p.2.val 0) 45 with h | h
     · rw [hG1 p hp h]
-      linarith [hFlow p hp (by linarith)]
-    · have hηz := (hband p hp (by linarith) (by linarith)).1
-      rw [hG2 p hp h (by linarith), hblend_mid p hp (by linarith) (by linarith)]
-      linarith [(abs_lt.mp hηz).2]
+      linarith only [hFlow p hp (by linarith only [h])]
+    · have hηz := (hband p hp (by linarith only [h]) (by linarith only [hz])).1
+      rw [hG2 p hp h (by linarith only [hz]),
+        hblend_mid p hp (by linarith only [h]) (by linarith only [hz])]
+      linarith only [hz, hε1, (abs_lt.mp hηz).2]
   · -- `G < 96` on `e{z < 95.9}`
     intro p hp hz
     rcases lt_or_ge (p.2.val 0) 45 with h | h
     · rw [hG1 p hp h]
-      linarith [hFlow p hp (by linarith)]
-    · have hηz := (hband p hp (by linarith) (by linarith)).1
-      rw [hG2 p hp h (by linarith), hblend_mid p hp (by linarith) (by linarith)]
-      linarith [(abs_lt.mp hηz).2]
+      linarith only [hFlow p hp (by linarith only [h])]
+    · have hηz := (hband p hp (by linarith only [h]) (by linarith only [hz])).1
+      rw [hG2 p hp h (by linarith only [hz]),
+        hblend_mid p hp (by linarith only [h]) (by linarith only [hz])]
+      linarith only [hz, hε1, (abs_lt.mp hηz).2]
   · -- the band `92 ≤ G ≤ 93`
     intro y hy1 hy2
     by_cases hE : y ∈ E2
@@ -318,17 +326,19 @@ theorem CuspEmbedding.exists_global_height (e : CuspEmbedding W g K δ X) (hK : 
       have hpd := hE2d hp
       rcases lt_or_ge (p.2.val 0) 45 with h | h
       · rw [hG1 p hpd h] at hy1
-        linarith [hFlow p hpd (by linarith)]
-      · have hηz := (hband p hpd (by linarith) hp'.le).1
+        linarith only [hy1, hFlow p hpd (by linarith only [h])]
+      · have hηz := (hband p hpd (by linarith only [h]) hp'.le).1
         rw [hG2 p hpd h hp'] at hy1 hy2
         rcases le_or_gt (η (e.toFun p)) (977 / 10) with hle | hgt
-        · rw [collarLevelBlend_of_mid (by linarith [(abs_lt.mp hηz).1]) hle] at hy1 hy2
-          exact ⟨p, hpd, rfl, by linarith [(abs_lt.mp hηz).2], by linarith [(abs_lt.mp hηz).1]⟩
+        · rw [collarLevelBlend_of_mid (by linarith only [h, hε1, (abs_lt.mp hηz).1]) hle]
+            at hy1 hy2
+          exact ⟨p, hpd, rfl, by linarith only [hy1, hε1, (abs_lt.mp hηz).2],
+            by linarith only [hy2, hε1, (abs_lt.mp hηz).1]⟩
         · exfalso
-          have hle := le_collarLevelBlend (η := η) (y := e.toFun p) (by linarith)
-            (by linarith [(abs_lt.mp hηz).2])
-          linarith
+          have hle := le_collarLevelBlend (η := η) (y := e.toFun p) (by linarith only [hgt])
+            (by linarith only [hp', hε1, (abs_lt.mp hηz).2])
+          linarith only [hle, hgt, hy2]
     · rw [hG3 y hE] at hy1 hy2
-      linarith
+      linarith only [hy2]
 
 end DifferentialGeometry.Geometry.Collapse

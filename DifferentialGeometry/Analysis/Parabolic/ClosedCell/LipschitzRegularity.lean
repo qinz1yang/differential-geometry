@@ -74,27 +74,18 @@ theorem contDiffOn_affineImage_of_locallyLipschitzOn_weighted_weak_equation
     exists_lp_spatial_weak_derivatives_of_locallyLipschitzOn hΩ hΩc hu 2
   have hucont : ContinuousOn u (Ioo a b ×ˢ Ω) := hu.continuousOn.mono <|
     fun _ hq => ⟨⟨hq.1.1.le, hq.1.2.le⟩, subset_closure hq.2⟩
-  have hweakLp (φ : ℝ × W → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
-      (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ω) :
-      (∫ q, Real.sqrt (Q q).det * U q * fderiv ℝ φ q (1, 0) ∂ν) =
-        ∑ j, ∫ q, (∑ i, (Real.sqrt (Q q).det * (Q q)⁻¹ i j) * K i q) *
-          fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν := by
-    calc
-      _ = ∫ q, Real.sqrt (Q q).det * u q * fderiv ℝ φ q (1, 0) ∂ν := by
-        apply integral_congr_ae
-        filter_upwards [hU] with q hq
-        rw [hq]
-      _ = ∑ j, ∫ q, (∑ i, (Real.sqrt (Q q).det * (Q q)⁻¹ i j) *
-          fderiv ℝ (fun y => u (q.1, y)) q.2 (EuclideanSpace.single i 1)) *
-            fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν := hweak φ hφ hφc hφs
-      _ = _ := by
-        apply Finset.sum_congr rfl
-        intro j _
-        apply integral_congr_ae
-        filter_upwards [ae_all_iff.mpr hK] with q hq
-        simp only [hq]
-  exact contDiffOn_affineImage_of_continuousOn_weighted_weak_equation
+  refine contDiffOn_affineImage_of_continuousOn_weighted_weak_equation
     D g hg Φ c hr hsource α hα hab hreg Ω hΩ hΩhc hΩhs U K u hU hucont
-    hspatial hweakLp haa hbb hΩ₀ hΩ₀Ω
+    hspatial ?_ haa hbb hΩ₀ hΩ₀Ω
+  intro φ hφ hφc hφs
+  refine (integral_congr_ae ?_).trans ((hweak φ hφ hφc hφs).trans ?_)
+  · filter_upwards [hU] with q hq
+    rw [hq]
+  · apply Finset.sum_congr rfl
+    intro j _
+    apply integral_congr_ae
+    filter_upwards [ae_all_iff.mpr hK] with q hq
+    simp only [hq]
+    rfl
 
 end DifferentialGeometry.Analysis.Parabolic

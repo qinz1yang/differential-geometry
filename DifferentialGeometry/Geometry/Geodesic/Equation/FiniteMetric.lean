@@ -278,19 +278,31 @@ theorem mfderiv_geodesicSpray_chart {n : ℕ∞ω}
         (mfderiv 𝓘(ℝ, E × E) I.tangent c.symm z v) at hd
     erw [hselfinv] at hd
     exact hd
-  have hspray := g.fderiv_tangent_lift_chart_metricSpray hn e.symm f.symm hzT
-  change fderiv ℝ (fun w : E × E => (T w.1, fderiv ℝ T w.1 w.2)) z
+  have hspray : fderiv ℝ (fun w : E × E => (T w.1, fderiv ℝ T w.1 w.2)) z
       (metricSpray (pullbackCoefficients g e.symm) z) =
-    metricSpray (pullbackCoefficients g f.symm) (T z.1, fderiv ℝ T z.1 z.2) at hspray
+      metricSpray (pullbackCoefficients g f.symm) (T z.1, fderiv ℝ T z.1 z.2) :=
+    g.fderiv_tangent_lift_chart_metricSpray hn e.symm f.symm hzT
   have htarget : (T z.1, fderiv ℝ T z.1 z.2) = extChartAt I.tangent q p := by
     have h := hchart.eq_of_nhds
     dsimp only [Function.comp_apply] at h
     rw [(extChartAt I.tangent p).left_inv (mem_extChartAt_source p)] at h
     exact h.symm
-  rw [hderiv, htarget] at hspray
-  exact (congrArg (fun w : E × E =>
-    mfderiv I.tangent 𝓘(ℝ, E × E) (extChartAt I.tangent q) p
-      (metricSpray (pullbackCoefficients g e.symm) w)) hz).symm.trans hspray
+  have hinput :
+      mfderiv I.tangent 𝓘(ℝ, E × E) (extChartAt I.tangent q) p (g.geodesicSpray p) =
+        mfderiv I.tangent 𝓘(ℝ, E × E) (extChartAt I.tangent q) p
+          (metricSpray (pullbackCoefficients g e.symm) z) :=
+    (congrArg (fun w : E × E =>
+      mfderiv I.tangent 𝓘(ℝ, E × E) (extChartAt I.tangent q) p
+        (metricSpray (pullbackCoefficients g e.symm) w)) hz).symm
+  have hpush :
+      mfderiv I.tangent 𝓘(ℝ, E × E) (extChartAt I.tangent q) p
+          (metricSpray (pullbackCoefficients g e.symm) z) =
+        fderiv ℝ (fun w : E × E => (T w.1, fderiv ℝ T w.1 w.2)) z
+          (metricSpray (pullbackCoefficients g e.symm) z) :=
+    congrArg (fun L : (E × E) →L[ℝ] E × E =>
+      L (metricSpray (pullbackCoefficients g e.symm) z)) hderiv.symm
+  exact hinput.trans (hpush.trans (hspray.trans
+    (congrArg (metricSpray (pullbackCoefficients g f.symm)) htarget)))
 
 theorem contMDiff_geodesicSpray {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) :

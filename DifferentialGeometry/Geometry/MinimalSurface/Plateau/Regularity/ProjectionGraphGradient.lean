@@ -102,12 +102,10 @@ theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_
   obtain ⟨m, B, hB, hBne, hfactor, hpositive, hrest⟩ :=
     DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_normalized_gradient_bounds
       hu hγ ha
-  dsimp only at hrest
   obtain ⟨r, δ, hr, hδ, hsub, hchart, hreg, hcenter, hgap, hcover, hcard,
     ρ, hρ, hρr, e, hesource, he, hea, hederiv, heC1, heiC1,
     heSmooth, heiSmooth, hepower, hheight⟩ := hrest
   refine ⟨m, B, hB, hBne, hfactor, hpositive, ?_⟩
-  dsimp only
   refine ⟨r, δ, hr, hδ, hsub, hchart, hreg, hcenter, hgap, hcover, hcard,
     ρ, hρ, hρr, e, hesource, he, hea, hederiv, heC1, heiC1,
     heSmooth, heiSmooth, hepower, hheight, ?_⟩
@@ -119,7 +117,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_
       (Metric.ball a r) := hu.smoothInterior.mono (Metric.ball_subset_closedBall.trans hsub)
   have hnull := chartComplexGradient_leading_isotropic (E := E) (M := M) g
     (U := diskExtension u) (s := Metric.ball (0 : ℂ) 1) Metric.isOpen_ball
-    (hu.smoothInterior.of_le (by norm_num)) hu.conformal
+    (hu.smoothInterior.of_le (WithTop.coe_le_coe.mpr le_top)) hu.conformal
     (a := a) ha (p := p) (mem_chart_source E p) (m := m) (B := B)
     hB.continuousAt hfactor
   obtain ⟨N, hNN, hN, hsplit, hgerms⟩ :=
@@ -143,7 +141,7 @@ theorem DiskRegularity.ConsumerAudit.morrey_branched_coordinate_with_projection_
   have hpower (v : ℂ) (hv : v ∈ e.target) :
       F (e.symm v) = F a + v ^ (m + 1) / ((m + 1 : ℕ) : ℂ) := by
     have hp := hepower (e.symm v) (e.map_target hv)
-    rw [← congrFun he (e.symm v), e.right_inv hv] at hp
+    rw [← he, e.right_inv hv] at hp
     exact hp
   exact chartLeadingPlaneProjection_graph_fderiv_eq_normalized_gradient
     g p (diskExtension u) a (B a) N m e eGraph heGraph hpower hh w hw hw0 hwGraph

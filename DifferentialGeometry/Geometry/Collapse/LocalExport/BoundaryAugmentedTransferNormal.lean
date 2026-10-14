@@ -667,7 +667,7 @@ theorem normal_at_preimage_original_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (h�
     ‖Kᗮ.starProjection (Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val v))‖ ≤
       eg * Real.sqrt (g.inner q.val v v) := by
   refine (exists_mfderiv_val_eq_BAUGC q v).elim fun w hw => ?_
-  have h1 := normal_at_preimage_BAUGC hΛ hΔ1 hμ hτ hΔΛ hV hβ1 hb he hΛΔ hreq hsep hθ Φ st eta row
+  have h1 := normal_at_preimage_BAUGC (S := S) hΛ hΔ1 hμ hτ hΔΛ hV hβ1 hb he hΛΔ hreq hsep hθ Φ st eta row
     hrow Tm K a q z hηe hK hqa hBAv hBAd hη w (hTG w)
   have h2 : ‖Kᗮ.starProjection (Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val v))‖ =
       ‖Kᗮ.starProjection (Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val
@@ -680,8 +680,10 @@ theorem normal_at_preimage_original_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (h�
   have h5 : e' * Real.sqrt (S.completion.metric.inner q w w) +
       6 * bmConst_BAUGC * θ * Real.sqrt (S.completion.metric.inner q w w) ≤
       eg * Real.sqrt (g.inner q.val v v) := by
-    rw [h3, ← add_mul]
-    exact mul_le_mul_of_nonneg_right heg (Real.sqrt_nonneg _)
+    exact ((add_mul e' (6 * bmConst_BAUGC * θ)
+      (Real.sqrt (S.completion.metric.inner q w w))).symm.le.trans
+      (mul_le_mul_of_nonneg_right heg (Real.sqrt_nonneg _))).trans_eq
+      (congrArg (fun t : ℝ => eg * Real.sqrt t) h3.symm)
   exact h2.trans_le (h1.trans h5)
 
 end NormalParts

@@ -16,6 +16,39 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 
+private theorem sum_mul_add_bound_mono {ι : Type*} [Fintype ι]
+    {v : ι → ι → ℝ} {q : ι → ℝ}
+    (c : ι → ι → ℝ) (b d e : ℝ)
+    (hv : ∀ i j, v i j ≤ q i) (hc : ∀ i j, 0 ≤ c i j) :
+    (∑ i, ∑ j, c i j * v i j) + b + d + e ≤
+      (∑ i, ∑ j, c i j * q i) + b + d + e := by
+  exact add_le_add
+    (add_le_add
+      (add_le_add
+        (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
+          mul_le_mul_of_nonneg_left (hv i j) (hc i j)) le_rfl) le_rfl) le_rfl
+
+private theorem sum_mul_add_sum_mul_bound_mono {ι : Type*} [Fintype ι]
+    {v : ι → ι → ℝ} {q : ι → ℝ} {r s : ℝ}
+    (A : ι → ι → ℝ) (C : ι → ℝ) (b d e f g h : ℝ)
+    (hv : ∀ i j, v i j ≤ q i) (hr : r ≤ s)
+    (hA : ∀ i j, 0 ≤ A i j) (hC : ∀ i, 0 ≤ C i) (hg : 0 ≤ g) (k : ι) :
+    (∑ i, ∑ j, A i j * v i j) + b + (∑ i, C i * v i k) + d + e + f + g * r + h ≤
+      (∑ i, ∑ j, A i j * q i) + b + (∑ i, C i * q i) + d + e + f + g * s + h := by
+  exact add_le_add
+    (add_le_add
+      (add_le_add
+        (add_le_add
+          (add_le_add
+            (add_le_add
+              (add_le_add
+                (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
+                  mul_le_mul_of_nonneg_left (hv i j) (hA i j)) le_rfl)
+              (Finset.sum_le_sum fun i _ =>
+                mul_le_mul_of_nonneg_left (hv i k) (hC i)))
+            le_rfl) le_rfl) le_rfl)
+      (mul_le_mul_of_nonneg_left hr hg)) le_rfl
+
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
@@ -169,18 +202,16 @@ theorem exists_uniform_lp_weak_gradient_equation_source_bound_of_cutoff
   have hRnorm' : ‖R‖ ≤ KR := by
     apply hRnorm.trans
     dsimp only [KR]
-    gcongr
-    · exact lpNorm_nonneg
-    · exact hHnorm _ _
+    exact sum_mul_add_bound_mono
+      (fun i j => lpNorm (fun p => (ρ p)⁻¹ * A i j p) ∞ ν) _ _ _
+      hHnorm (fun _ _ => lpNorm_nonneg)
   refine ⟨R, H, F, hR, hH, hHsym, hFormula, hHnorm, hRnorm', ?_, hF⟩
   intro k
   apply (hsource k).trans
-  gcongr
-  · exact lpNorm_nonneg
-  · exact hHnorm _ _
-  · exact lpNorm_nonneg
-  · exact hHnorm _ _
-  · exact lpNorm_nonneg
+  exact sum_mul_add_sum_mul_bound_mono
+    (fun i j => lpNorm (DA k i j) ∞ ν) (fun i => lpNorm (C i) ∞ ν)
+    _ _ _ _ _ _ hHnorm hRnorm'
+    (fun _ _ => lpNorm_nonneg) (fun _ => lpNorm_nonneg) lpNorm_nonneg k
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_bound_of_cutoff
     {q : SmoothRiemannianMetric I_hs M}

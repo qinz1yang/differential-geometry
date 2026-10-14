@@ -281,6 +281,64 @@ theorem tsupport_cgpEdgeMarker_subset_BAUGP (hΔ : 0 < Δ)
 
 end Pieces
 
+private theorem cgpBlockConditions_BAUGP
+    (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
+    (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j)) :
+    ∀ i : CGPTag_BAUGP L Z,
+      IsOpen (cgpDomain_BAUGP L Z i) ∧
+      ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (cgpCoord_BAUGP L Z i) (cgpDomain_BAUGP L Z i) ∧
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (cgpCutoff_BAUGP L Z i) ∧
+      ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (cgpRadius_BAUGP L Z i) ∧
+      tsupport (cgpCutoff_BAUGP L Z i) ⊆ cgpDomain_BAUGP L Z i := by
+  have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
+  intro i
+  rcases i with j | j | j | i | bb
+  · have hj := (Set.Finite.mem_toFinset _).mp j.2
+    refine ⟨isOpen_ball, ?_, L.circle.contMDiff_cutoff j.1 hj,
+      contMDiff_const, L.circle.tsupport_subset_ball j.1 hj⟩
+    have hc := L.circle.chart_center j.1 hj
+    have hrj := hρ j.1
+    let c := L.circle.chart j.1 hj
+    let mR : MetricSpace X := mX.rescale (ρ j.1)⁻¹ (inv_pos.mpr (hρ j.1))
+    have hc' : c.center = j.1 := hc
+    change ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ c.coord (@ball X mX.toPseudoMetricSpace j.1
+      (200 * ρ j.1))
+    refine c.contMDiffOn_coord.mono fun x hx => ?_
+    have hd := @inv_mul_dist_lt_of_mem_ball_LC87 X mX ρ j.1 x 200 hrj hx
+    change (ρ j.1)⁻¹ * @dist X mX.toDist x c.center < 200
+    rw [hc']
+    exact hd
+  · have hj := (Set.Finite.mem_toFinset _).mp j.2
+    refine ⟨isOpen_ball,
+      hplane.comp_contMDiffOn (L.slim.centre j.1 hj).contMDiffOn_coord_BAUGA,
+      L.slim.contMDiff_cutoff_BCNT j.1, contMDiff_const, ?_⟩
+    have hpos := mul_pos hΔ (hρ j.1)
+    exact (L.slim.tsupport_cutoff_subset_BCNT j.1).trans
+      (closedBall_subset_ball (by nlinarith only [hpos]))
+  · have hj := (Set.Finite.mem_toFinset _).mp j.2
+    exact ⟨isOpen_ball, hplane.comp_contMDiffOn (L.edgeB.contMDiffOn_coord_BAUGA hj),
+      L.edgeB.contMDiff_cutoff_of_margin_BAUGA hΔ L.contMDiff_scale.continuous (hmargin j.1 hj),
+      contMDiff_const, hmargin j.1 hj⟩
+  · let z := Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)
+    have hO := Classical.choose_spec z.radial_spec.2.1
+    have hspec := z.radial_spec.2.2.2.2.2.2.2.2.2.2.2
+    refine ⟨hO.1, hplane.comp_contMDiffOn hO.2.2,
+      hspec.choose_spec.2.2.1, contMDiff_const, ?_⟩
+    have hts := hspec.choose_spec.2.2.2.2.2.1
+    refine hts.trans (fun x hx => hO.2.1 ⟨?_, ?_⟩)
+    · linarith only [hx.1, he]
+    · linarith only [hx.2, he]
+  · cases bb
+    · exact ⟨isOpen_univ, contMDiffOn_const, contMDiff_const,
+        L.contMDiff_scale, subset_univ _⟩
+    · refine ⟨isOpen_cgpEdgeDomain_BAUGP L, ?_,
+        contMDiff_cgpEdgeMarker_BAUGP L hΔ hmargin, L.contMDiff_scale,
+        tsupport_cgpEdgeMarker_subset_BAUGP L hΔ hmargin⟩
+      refine hplane.comp_contMDiffOn fun x hx => ?_
+      obtain ⟨k, hk, hxk, hck, h1, h2⟩ := hx
+      exact (L.edgeB.contMDiffAt_height_of_collar_BAUGA hk hxk hck.le h1.le h2.le).contMDiffWithinAt
+
 /-- **CGP01, smoothness**: with LC87's packet-(iv) margin `hmargin` (closed edge supports inside the
 OPEN chart balls) and the zero-shell tolerance `e ≤ 1/8`, the actual global block map is smooth;
 every block's closed support lies in its open smooth domain (FC01's construction check). -/
@@ -289,84 +347,10 @@ theorem contMDiff_cgpGlobalMap_BAUGP
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff_BAUGA j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²)) ∞ (cgpGlobalMap_BAUGP L Z) := by
-  have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
-  refine contMDiff_blockMap (U := cgpDomain_BAUGP L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
-    (fun i => ?_) (fun i => ?_)
-  · -- open domains
-    rcases i with j | j | j | i | bb
-    · exact isOpen_ball
-    · exact isOpen_ball
-    · exact isOpen_ball
-    · exact (Classical.choose_spec
-        (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radial_spec.2.1).1
-    · cases bb
-      · exact isOpen_univ
-      · exact isOpen_cgpEdgeDomain_BAUGP L
-  · -- smooth coordinates
-    rcases i with j | j | j | i | bb
-    · have hj := (Set.Finite.mem_toFinset _).mp j.2
-      have hc := L.circle.chart_center j.1 hj
-      have hrj := hρ j.1
-      let c := L.circle.chart j.1 hj
-      let mR : MetricSpace X := mX.rescale (ρ j.1)⁻¹ (inv_pos.mpr (hρ j.1))
-      have hc' : c.center = j.1 := hc
-      change ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ c.coord (@ball X mX.toPseudoMetricSpace j.1
-        (200 * ρ j.1))
-      refine c.contMDiffOn_coord.mono fun x hx => ?_
-      have hd := @inv_mul_dist_lt_of_mem_ball_LC87 X mX ρ j.1 x 200 hrj hx
-      change (ρ j.1)⁻¹ * @dist X mX.toDist x c.center < 200
-      rw [hc']
-      exact hd
-    · have hj := (Set.Finite.mem_toFinset _).mp j.2
-      exact hplane.comp_contMDiffOn (L.slim.centre j.1 hj).contMDiffOn_coord_BAUGA
-    · have hj := (Set.Finite.mem_toFinset _).mp j.2
-      exact hplane.comp_contMDiffOn (L.edgeB.contMDiffOn_coord_BAUGA hj)
-    · have hO := Classical.choose_spec
-        (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radial_spec.2.1
-      exact hplane.comp_contMDiffOn hO.2.2
-    · cases bb
-      · exact contMDiffOn_const
-      · refine hplane.comp_contMDiffOn fun x hx => ?_
-        obtain ⟨k, hk, hxk, hck, h1, h2⟩ := hx
-        exact (L.edgeB.contMDiffAt_height_of_collar_BAUGA hk hxk hck.le h1.le h2.le).contMDiffWithinAt
-  · -- smooth cutoffs
-    rcases i with j | j | j | i | bb
-    · exact L.circle.contMDiff_cutoff j.1 ((Set.Finite.mem_toFinset _).mp j.2)
-    · exact L.slim.contMDiff_cutoff_BCNT j.1
-    · exact L.edgeB.contMDiff_cutoff_of_margin_BAUGA hΔ L.contMDiff_scale.continuous
-        (hmargin j.1 ((Set.Finite.mem_toFinset _).mp j.2))
-    · have hspec :=
-        (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radial_spec.2.2.2.2.2.2.2.2.2.2.2
-      exact hspec.choose_spec.2.2.1
-    · cases bb
-      · exact contMDiff_const
-      · exact contMDiff_cgpEdgeMarker_BAUGP L hΔ hmargin
-  · -- smooth radii
-    rcases i with j | j | j | i | bb
-    · exact contMDiff_const
-    · exact contMDiff_const
-    · exact contMDiff_const
-    · exact contMDiff_const
-    · cases bb
-      · exact L.contMDiff_scale
-      · exact L.contMDiff_scale
-  · -- closed supports inside the domains
-    rcases i with j | j | j | i | bb
-    · exact L.circle.tsupport_subset_ball j.1 ((Set.Finite.mem_toFinset _).mp j.2)
-    · have hpos := mul_pos hΔ (hρ j.1)
-      exact (L.slim.tsupport_cutoff_subset_BCNT j.1).trans (closedBall_subset_ball (by nlinarith only [hpos]))
-    · exact hmargin j.1 ((Set.Finite.mem_toFinset _).mp j.2)
-    · have hO := Classical.choose_spec
-        (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radial_spec.2.1
-      have hspec :=
-        (Z.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radial_spec.2.2.2.2.2.2.2.2.2.2.2
-      have hts := hspec.choose_spec.2.2.2.2.2.1
-      refine hts.trans (fun x hx => hO.2.1 ⟨?_, ?_⟩)
-      · linarith [hx.1]
-      · linarith [hx.2]
-    · cases bb
-      · exact subset_univ _
-      · exact tsupport_cgpEdgeMarker_subset_BAUGP L hΔ hmargin
+  have h := cgpBlockConditions_BAUGP L Z hΔ he hmargin
+  exact contMDiff_blockMap (U := cgpDomain_BAUGP L Z)
+    (fun i => (h i).1) (fun i => (h i).2.1) (fun i => (h i).2.2.1)
+    (fun i => (h i).2.2.2.1) (fun i => (h i).2.2.2.2)
 
 section Identities
 

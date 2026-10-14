@@ -1979,11 +1979,14 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     3 * L / 16 < y B.i₀ ∧ y B.i₀ < 13 * L / 16} with hQodef
   have hQoQ : Qo ⊆ Q := fun y hy => ⟨fun j hj => (hy.1 j hj).le, hy.2.1.le, hy.2.2.le⟩
   have hQmid : Q ⊆ midBox B.i₀ ρ L := fun y hy =>
-    ⟨fun j hj => by linarith [hy.1 j hj], by linarith [hy.2.1], by linarith [hy.2.2]⟩
+    ⟨fun j hj => by linarith only [hρ, hy.1 j hj], by linarith only [hL, hρ, hy.2.1],
+      by linarith only [hL, hρ, hy.2.2]⟩
   have hmidbox : midBox B.i₀ ρ L ⊆ boxSet B.i₀ ρ L := fun y hy =>
-    ⟨fun j hj => by linarith [hy.1 j hj], by linarith [hy.2.1], by linarith [hy.2.2]⟩
+    ⟨fun j hj => by linarith only [hρ, hy.1 j hj], by linarith only [hL, hρ, hy.2.1],
+      by linarith only [hL, hρ, hy.2.2]⟩
   have hinQo : innerBox B.i₀ ρ L ⊆ Qo := fun y hy =>
-    ⟨fun j hj => by linarith [hy.1 j hj], by linarith [hy.2.1], by linarith [hy.2.2]⟩
+    ⟨fun j hj => by linarith only [hρ, hy.1 j hj], by linarith only [hL, hρ, hy.2.1],
+      by linarith only [hL, hρ, hy.2.2]⟩
   have hKbox : K ⊆ boxSet B.i₀ ρ L :=
     hKin.trans (hinQo.trans (hQoQ.trans (hQmid.trans hmidbox)))
   have hQbox : Q ⊆ boxSet B.i₀ ρ L := hQmid.trans hmidbox
@@ -1991,7 +1994,7 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     have hEq : Q = (⋂ j, {y : Fin n → ℝ | j ≠ B.i₀ → |y j| ≤ 5 * ρ / 8}) ∩
         ({y | 3 * L / 16 ≤ y B.i₀} ∩ {y | y B.i₀ ≤ 13 * L / 16}) := by
       ext y
-      simp [hQdef]
+      simp only [hQdef, mem_iInter, mem_inter_iff, mem_setOf_eq]
     have hcl : IsClosed Q := by
       rw [hEq]
       refine (isClosed_iInter fun j => ?_).inter
@@ -2007,22 +2010,22 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     · by_cases hj : j = B.i₀
       · subst hj
         change -C ≤ y B.i₀
-        linarith [hy.2.1]
+        linarith only [hL, hρ, hCdef, hy.2.1]
       · have := abs_le.1 (hy.1 j hj)
         change -C ≤ y j
-        linarith [this.1]
+        linarith only [hL, hCdef, this.1]
     · by_cases hj : j = B.i₀
       · subst hj
         change y B.i₀ ≤ C
-        linarith [hy.2.2]
+        linarith only [hL, hρ, hCdef, hy.2.2]
       · have := abs_le.1 (hy.1 j hj)
         change y j ≤ C
-        linarith [this.2]
+        linarith only [hL, hCdef, this.2]
   have hQoo : IsOpen Qo := by
     have hEq : Qo = (⋂ j, {y : Fin n → ℝ | j ≠ B.i₀ → |y j| < 5 * ρ / 8}) ∩
         ({y | 3 * L / 16 < y B.i₀} ∩ {y | y B.i₀ < 13 * L / 16}) := by
       ext y
-      simp [hQodef]
+      simp only [hQodef, mem_iInter, mem_inter_iff, mem_setOf_eq]
     rw [hEq]
     refine (isOpen_iInter_of_finite fun j => ?_).inter
       ((isOpen_lt continuous_const (continuous_apply B.i₀)).inter
@@ -2034,7 +2037,7 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     have hEq : midBox B.i₀ ρ L = (⋂ j, {y : Fin n → ℝ | j ≠ B.i₀ → |y j| < 3 * ρ / 4}) ∩
         ({y | L / 8 < y B.i₀} ∩ {y | y B.i₀ < 7 * L / 8}) := by
       ext y
-      simp [midBox]
+      simp only [midBox, mem_iInter, mem_inter_iff, mem_setOf_eq]
     rw [hEq]
     refine (isOpen_iInter_of_finite fun j => ?_).inter
       ((isOpen_lt continuous_const (continuous_apply B.i₀)).inter
@@ -2065,9 +2068,9 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     · obtain ⟨y', hy', hyy⟩ := hyK
       rw [← hyy]
       obtain ⟨h1, h2⟩ := hf₁Kv y' hy'
-      constructor <;> linarith [hab.1, hab.2]
+      constructor <;> linarith only [hL, hρ, h1, h2, hab.1, hab.2]
     · rw [hf₁K _ hyK, B.level y hy]
-      constructor <;> linarith [hy.2.1, hy.2.2, hab.1, hab.2]
+      constructor <;> linarith only [hy.2.1, hy.2.2, hab.1, hab.2]
   have hqab : f₁ q ∈ Ioo a b := by
     obtain ⟨y, hy, rfl⟩ := hqK
     exact hf₁box y (hKbox hy)
@@ -2084,7 +2087,7 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     rintro x ⟨y, hy, rfl⟩ hc
     have hmem : B.ψ y ∈ crit := (hcrit _).2 ⟨by
       rw [B.level y hy]
-      constructor <;> linarith [hy.2.1, hy.2.2, hab.1, hab.2], hc⟩
+      constructor <;> linarith only [hy.2.1, hy.2.2, hab.1, hab.2], hc⟩
     exact hcrit_out _ hmem ⟨y, hy, rfl⟩
   have hcritO : ∀ x ∈ O, DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f₁ x ↔ x = q ∨ x = r := by
     intro x hx
@@ -2144,10 +2147,10 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     rfl
   have hV₁out : ∀ x, κ x = 0 → V₁ x = D.V x := by
     intro x hx
-    simp [hV₁def, hx]
+    simp only [hV₁def, hx, zero_smul, sub_zero, one_smul, zero_add]
   have hV₁in : ∀ x, κ x = 1 → V₁ x = V x := by
     intro x hx
-    simp [hV₁def, hx]
+    simp only [hV₁def, hx, one_smul, sub_self, zero_smul, add_zero]
   have hold_nK : ∀ p (hp : p ∈ crit), ∀ x ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R',
       x ∉ B.ψ '' K := fun p hp x hx hxK => hold_out p hp x hx (image_mono hKbox hxK)
   have hold_nint : ∀ p (hp : p ∈ crit), ∀ x ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R',
@@ -2220,14 +2223,20 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     obtain ⟨h3, h4⟩ := hVrate x
     by_cases hk1 : κ x = 1
     · rw [hk1]
-      constructor <;> linarith
+      simpa only [one_mul, sub_self, zero_mul, add_zero] using And.intro h3 h4
     · rw [hdfeq x (hκnK x hk1)]
       obtain ⟨h5, h6⟩ := D.dfV_rate x
-      have e1 : 0 ≤ κ x * (dfV I f₁ V x + 1) := mul_nonneg h1 (by linarith)
-      have e2 : 0 ≤ (1 - κ x) * (dfV I f D.V x + 1) := mul_nonneg (by linarith) (by linarith)
+      have e1 : 0 ≤ κ x * (dfV I f₁ V x + 1) := mul_nonneg h1 (by linarith only [h3])
+      have e2 : 0 ≤ (1 - κ x) * (dfV I f D.V x + 1) := mul_nonneg (by linarith only [h2]) (by linarith only [h5])
       have e3 : κ x * dfV I f₁ V x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h1 h4
-      have e4 : (1 - κ x) * dfV I f D.V x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) h6
-      constructor <;> nlinarith
+      have e4 : (1 - κ x) * dfV I f D.V x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith only [h2]) h6
+      constructor
+      · calc
+          -1 = κ x * (-1) + (1 - κ x) * (-1) := by ring
+          _ ≤ κ x * dfV I f₁ V x + (1 - κ x) * dfV I f D.V x :=
+            add_le_add (mul_le_mul_of_nonneg_left h3 h1)
+              (mul_le_mul_of_nonneg_left h5 (sub_nonneg.mpr h2))
+      · exact add_nonpos e3 e4
   have hunit₁ : ∀ x ∈ f₁ ⁻¹' Icc a b,
       (∀ p hp, x ∉ (ch p hp).χ '' {y | morseNorm n y < (ch p hp).r₀}) → dfV I f₁ V₁ x = -1 := by
     intro x hx hxB
@@ -2278,16 +2287,16 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     by_cases hk0 : κ x = 0
     · rw [hk0]
       have := hB (by rw [hk0]; norm_num)
-      linarith
+      simpa only [zero_mul, sub_zero, one_mul, zero_add] using this
     by_cases hk1 : κ x = 1
     · rw [hk1]
       have := hA (by rw [hk1]; norm_num)
-      linarith
+      simpa only [one_mul, sub_self, zero_mul, add_zero] using this
     have e1 : κ x * dfV I f₁ V x < 0 :=
       mul_neg_of_pos_of_neg (lt_of_le_of_ne h1 (Ne.symm hk0)) (hA hk0)
     have e2 : (1 - κ x) * dfV I f₁ D.V x < 0 :=
-      mul_neg_of_pos_of_neg (by have := lt_of_le_of_ne h2 hk1; linarith) (hB hk1)
-    linarith
+      mul_neg_of_pos_of_neg (by have := lt_of_le_of_ne h2 hk1; exact sub_pos.mpr this) (hB hk1)
+    simpa only [add_zero] using add_lt_add e1 e2
   have hqbox : dq.χ '' Metric.ball 0 dq.R' ⊆ B.ψ '' boxSet B.i₀ ρ L := hdqK.trans hintbox
   have hrbox : dr.χ '' Metric.ball 0 dr.R' ⊆ B.ψ '' boxSet B.i₀ ρ L := hdrK.trans hintbox
   have hdisj_old : ∀ p (hp : p ∈ crit) (S : Set M), S ⊆ B.ψ '' boxSet B.i₀ ρ L →
@@ -2331,9 +2340,9 @@ theorem exists_gradientLike_insert [SigmaCompactSpace M] [DecidableEq M]
     intro p hp
     rcases hsplit p hp with rfl | rfl | ⟨hpq, hpr, hpc⟩
     · rw [hchq, hrmq]
-      exact ⟨by linarith [dq.hr₀R, dq.hr₀], le_rfl⟩
+      exact ⟨by linarith only [dq.hr₀R, dq.hr₀], le_rfl⟩
     · rw [hchr, hrmr]
-      exact ⟨by linarith [dr.hr₀R, dr.hr₀], le_rfl⟩
+      exact ⟨by linarith only [dr.hr₀R, dr.hr₀], le_rfl⟩
     · rw [hcho p hpc, (hold p hpc).2.2.2.2, (hold p hpc).2.2.1, hrmo p hpc]
       exact D.hrm p hpc
   have hmodel₁ : ∀ p hp, ∀ y, morseNorm n y < rmf p hp →

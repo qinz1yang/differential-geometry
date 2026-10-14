@@ -99,6 +99,24 @@ theorem isCompact_bufferedRetainedCore [CompactSpace M] : IsCompact S := by
   exact (bufferedCutCoreHomeomorph hδ hδ1 f hf hdisj).isCompact_preimage.mpr
     (isCompact_retained_discardedCore hδ f hf hdisj R).1
 
+private theorem inner_mfderiv_comp
+    {HX HY HZ : Type*} [TopologicalSpace HX] [TopologicalSpace HY] [TopologicalSpace HZ]
+    {EX EY EZ : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX]
+    [NormedAddCommGroup EY] [NormedSpace ℝ EY] [NormedAddCommGroup EZ] [NormedSpace ℝ EZ]
+    (IX : ModelWithCorners ℝ EX HX) (IY : ModelWithCorners ℝ EY HY)
+    (IZ : ModelWithCorners ℝ EZ HZ)
+    {X Y Z : Type*} [TopologicalSpace X] [ChartedSpace HX X]
+    [TopologicalSpace Y] [ChartedSpace HY Y] [TopologicalSpace Z] [ChartedSpace HZ Z]
+    (inner : ∀ z : Z, TangentSpace IZ z → TangentSpace IZ z → ℝ)
+    (F : Y → Z) (D : X → Y) (x : X)
+    (hF : MDifferentiableAt IY IZ F (D x)) (hD : MDifferentiableAt IX IY D x)
+    (v w : TangentSpace IX x) :
+    inner (F (D x)) (mfderiv IX IZ (F ∘ D) x v) (mfderiv IX IZ (F ∘ D) x w) =
+      inner (F (D x)) (mfderiv IY IZ F (D x) (mfderiv IX IY D x v))
+        (mfderiv IY IZ F (D x) (mfderiv IX IY D x w)) := by
+  exact congrArg (fun d : TangentSpace IX x →L[ℝ] TangentSpace IZ (F (D x)) =>
+    inner (F (D x)) (d v) (d w)) (mfderiv_comp x hF hD)
+
 include hs in
 theorem bufferedRetainedCore_metric_eq
     (U : TopologicalSpace.Opens M)
@@ -143,11 +161,12 @@ theorem bufferedRetainedCore_metric_eq
     hδ f hf hdisj hs R U hRet).contMDiff.mdifferentiableAt (by simp) (x := D x)
   have hΦ := (finiteRetainedCoreInclusion_isSmoothEmbedding ThreeModel finrank_threeSpace_eq_three
     hL hδ f hf hdisj hs R).contMDiff.mdifferentiableAt (by simp) (x := D x)
-  change g.inner _ (mfderiv (𝓡∂ 3) ThreeModel (retainedCoreDomainMap f R U hRet ∘ D) x v)
-      (mfderiv (𝓡∂ 3) ThreeModel (retainedCoreDomainMap f R U hRet ∘ D) x w) =
-    gRet.inner _ (mfderiv (𝓡∂ 3) ThreeModel (finiteRetainedCoreInclusion hL hδ f hf hdisj R ∘ D) x v)
-      (mfderiv (𝓡∂ 3) ThreeModel (finiteRetainedCoreInclusion hL hδ f hf hdisj R ∘ D) x w)
-  rw [mfderiv_comp x hΨ hD, mfderiv_comp x hΦ hD]
-  exact hTensor (D x) _ _
+  have hLeft := inner_mfderiv_comp (𝓡∂ 3) ((𝓡 2).prod (𝓡∂ 1)) ThreeModel
+    (fun p a b => g.inner p a b) (retainedCoreDomainMap f R U hRet) D x hΨ hD v w
+  have hRight := inner_mfderiv_comp (𝓡∂ 3) ((𝓡 2).prod (𝓡∂ 1)) ThreeModel
+    (fun p a b => gRet.inner p a b) (finiteRetainedCoreInclusion hL hδ f hf hdisj R) D x hΦ hD v w
+  exact hLeft.trans ((hTensor (D x)
+    (mfderiv (𝓡∂ 3) ((𝓡 2).prod (𝓡∂ 1)) D x v)
+    (mfderiv (𝓡∂ 3) ((𝓡 2).prod (𝓡∂ 1)) D x w)).trans hRight.symm)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

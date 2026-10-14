@@ -180,10 +180,18 @@ theorem capProductEDist_zero_le (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
       riemannianEDistOf_standardEuclideanMetric, edist_dist, dist_zero_left, Real.norm_eq_abs]
   have hs := scaledCapEDist_le ε hε 0 p.2
   simp only [dist_zero_left] at hs
-  have ht := riemannianEDistOf_triangle (capProductMetric ε hε) (0, 0) (p.1, 0) p
-  rw [capProductMetric, riemannianEDistOf_prod_left, riemannianEDistOf_prod_right, hl] at ht
+  have hleft : riemannianEDistOf (capProductMetric ε hε) (0, 0) (p.1, 0) =
+      riemannianEDistOf (euclideanMetric (E := ℝ)) 0 p.1 := by
+    apply riemannianEDistOf_prod_left
+  have hright : riemannianEDistOf (capProductMetric ε hε) (p.1, 0) p =
+      riemannianEDistOf (scaledCapMetric ε hε) 0 p.2 := by
+    apply riemannianEDistOf_prod_right
   calc
-    _ ≤ ENNReal.ofReal |p.1| + riemannianEDistOf (scaledCapMetric ε hε) 0 p.2 := ht
+    _ ≤ riemannianEDistOf (capProductMetric ε hε) (0, 0) (p.1, 0) +
+        riemannianEDistOf (capProductMetric ε hε) (p.1, 0) p :=
+      riemannianEDistOf_triangle (capProductMetric ε hε) (0, 0) (p.1, 0) p
+    _ = ENNReal.ofReal |p.1| + riemannianEDistOf (scaledCapMetric ε hε) 0 p.2 :=
+      congrArg₂ (fun a b : ENNReal => a + b) (hleft.trans hl) hright
     _ ≤ ENNReal.ofReal |p.1| + ENNReal.ofReal (ε * ‖p.2‖) := add_le_add le_rfl hs
     _ = _ := (ENNReal.ofReal_add (abs_nonneg _) (mul_nonneg hε.le (norm_nonneg _))).symm
 

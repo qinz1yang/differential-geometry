@@ -151,9 +151,11 @@ private theorem trans_subtypeVal_symm_mfderiv {N : Type*} [TopologicalSpace N]
       (I := I3) U ⟨x⟩).symm).source) :
     mfderiv I3 I3 (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
       (I := I3) U ⟨x⟩).symm) y = mfderiv I3 I3 Φ y := by
-  refine mfderiv_eq_of_coe_eqOn _ Φ (fun z hz => ?_) hy
-  have hz' : z ∈ Φ.source ∩ Φ ⁻¹' (U : Set M) := trans_subtypeVal_symm_source U x Φ ▸ hz
-  exact trans_subtypeVal_symm_coe U x Φ hz'.2
+  exact mfderiv_eq_of_coe_eqOn
+    (Φ.trans (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
+      (I := I3) U ⟨x⟩).symm) (Φ : N → M)
+    (fun z hz => trans_subtypeVal_symm_coe U x Φ (y := z)
+      ((trans_subtypeVal_symm_source U x Φ).le hz).2) hy
 
 variable {U : TopologicalSpace.Opens M} {x : U}
 

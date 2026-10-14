@@ -150,10 +150,9 @@ private theorem not_mem_trivializationAt_sumInl_inr_aux (p : M) (y : M') :
 private theorem not_mem_trivializationAt_sumInr_inl_aux (p : M') (y : M) :
     (Sum.inl y : M ⊕ M') ∉ (trivializationAt (EuclideanSpace ℝ (Fin n))
       (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (Sum.inr p)).baseSet := by
-  rw [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inr,
-    OpenPartialHomeomorph.lift_openEmbedding_source]
-  rintro ⟨z, -, hz⟩
-  exact Sum.inr_ne_inl hz
+  simp only [TangentBundle.trivializationAt_baseSet, ChartedSpace.sum_chartAt_inr,
+    OpenPartialHomeomorph.lift_openEmbedding_source, Set.mem_image, Sum.inr_ne_inl,
+    and_false, exists_false, not_false_eq_true]
 
 def manifoldOrientationSum (o : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M n)
     (o' : ManifoldOrientation 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M' n) :

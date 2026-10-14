@@ -144,6 +144,25 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
             ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
               (neckBuffer (δ n)))
             (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η := by
+  have hNeckManifold : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
+  have hNeckT2 : T2Space NeckCylinder := inferInstance
+  have hModelFinite : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+  have hModelComplete : CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+  have hBufferManifold (n : ℕ) : IsManifold NeckCylinderModel ∞ (neckBuffer (δ n)) :=
+    inferInstance
+  have hBufferManifold1 (n : ℕ) : IsManifold NeckCylinderModel 1 (neckBuffer (δ n)) :=
+    inferInstance
+  have hBufferManifold2 (n : ℕ) : IsManifold NeckCylinderModel 2 (neckBuffer (δ n)) :=
+    inferInstance
+  have hBufferManifold3 (n : ℕ) : IsManifold NeckCylinderModel 3 (neckBuffer (δ n)) :=
+    inferInstance
+  have hBufferT2 (n : ℕ) : T2Space (neckBuffer (δ n)) := inferInstance
+  have hBufferInfT2 (n m : ℕ) :
+      T2Space ↥(neckBuffer (δ n) ⊓ neckBuffer (δ m) : TopologicalSpace.Opens NeckCylinder) :=
+    inferInstance
+  let base (n i : ℕ) :=
+    @SolutionOn.base _ _ _ _ _ NeckCylinderModel (neckBuffer (δ n))
+      _ _ (hBufferManifold n) D (S n i)
   have hhpos : 0 < h := by rw [hh]; positivity
   have he : (12 * ((C : ℝ) + 1))⁻¹ = 2 * h := by rw [hh]; ring
   have hsource : 2 * h ≤ T := by
@@ -152,18 +171,18 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
   let Conv := fun (rho : ℕ → ℕ) (a : ℝ) =>
     ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ, ∀ η : ℝ, 0 < η →
       ∃ j : ℕ, ∀ i ≥ j, ∀ t ∈ Icc a 0,
-        metricDerivNormSupOn K p ((S n (rho i)).base.metric t)
+        metricDerivNormSupOn K p ((base n (rho i)).metric t)
           ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) t).restrictOpen
             (neckBuffer (δ n)))
           (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) < η
   let Curv := fun (rho : ℕ → ℕ) (a : ℝ) =>
     ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ p : ℕ,
       ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ i in atTop,
-        ∀ t ∈ Icc a 0, ∀ x ∈ K, curvDerivNorm p ((S n (rho i)).base.metric t) x ≤ B
+        ∀ t ∈ Icc a 0, ∀ x ∈ K, curvDerivNorm p ((base n (rho i)).metric t) x ≤ B
   let Bound := fun (rho : ℕ → ℕ) (a : ℝ) =>
     ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → ∀ᶠ i in atTop,
       ∀ t ∈ Icc a 0, ∀ x ∈ K,
-        curvDerivNormSq 0 ((S n (rho i)).base.metric t) x ≤ (12 * Real.sqrt 3) ^ 2
+        curvDerivNormSq 0 ((base n (rho i)).metric t) x ≤ (12 * Real.sqrt 3) ^ 2
   have hreset := cylinder_reset_bounds_on_subinterval hδ S hS hslab hreg C q Q hq hQ
     hderiv hPhi hpinch he
   have hind : ∀ k : ℕ, k ≤ N → ∃ rho : ℕ → ℕ, StrictMono rho ∧
@@ -172,8 +191,9 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
     induction k with
     | zero =>
       intro hk
-      have hc : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → MetricCPConvergenceOn K 2
-          (fun i => (S n i).base.metric 0)
+      have hc : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → @MetricCPConvergenceOn _ _ _ hModelFinite hModelComplete _ _
+          NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferT2 n) (hBufferManifold n) K 2
+          (fun i => (base n i).metric 0)
           ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen
             (neckBuffer (δ n))) (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) := by
         intro n K hK
@@ -208,8 +228,9 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
       have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
       have hb : -(k : ℝ) * h ≤ 0 := by nlinarith
       have hbT : -T ≤ -(k : ℝ) * h - 2 * h := by nlinarith
-      have hc : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → MetricCPConvergenceOn K 2
-          (fun i => (S n (rho i)).base.metric (-(k : ℝ) * h))
+      have hc : ∀ n, ∀ K : Set (neckBuffer (δ n)), IsCompact K → @MetricCPConvergenceOn _ _ _ hModelFinite hModelComplete _ _
+          NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferT2 n) (hBufferManifold n) K 2
+          (fun i => (base n (rho i)).metric (-(k : ℝ) * h))
           ((PDE.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) (-(k : ℝ) * h)).restrictOpen
             (neckBuffer (δ n))) (roundCylinderMetric.restrictOpen (neckBuffer (δ n))) := by
         intro n K hK η hη
@@ -234,35 +255,52 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
         · exact hiB t ⟨by linarith [ht.1], htk⟩ x hx
         · exact hiA t ⟨(lt_of_not_ge htk).le, ht.2⟩ x hx
       have hcompat' : ∀ n m t, t ∈ Icc (-(k + 1 : ℝ) * h) 0 →
-          (fun i => ((S n (rho (i - 0))).base.metric t).restrictOpenOfSubset
-            (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))) =ᶠ[atTop]
-          (fun i => ((S m (rho (i - 0))).base.metric t).restrictOpenOfSubset
-            (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))) := by
+          (fun i => @SmoothRiemannianMetric.restrictOpenOfSubset _ _ _ _ _
+            NeckCylinderModel NeckCylinder _ _ hNeckManifold hModelFinite
+            (neckBuffer (δ n)) (neckBuffer (δ n) ⊓ neckBuffer (δ m))
+            ((base n (rho (i - 0))).metric t)
+            (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n))
+            (hBufferInfT2 n m)) =ᶠ[atTop]
+          (fun i => @SmoothRiemannianMetric.restrictOpenOfSubset _ _ _ _ _
+            NeckCylinderModel NeckCylinder _ _ hNeckManifold hModelFinite
+            (neckBuffer (δ m)) (neckBuffer (δ n) ⊓ neckBuffer (δ m))
+            ((base m (rho (i - 0))).metric t)
+            (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m))
+            (hBufferInfT2 n m)) := by
         intro n m t ht
         filter_upwards [hrho.tendsto_atTop.eventually
           (hcompat n m t ⟨hnewT.le.trans ht.1, ht.2⟩)] with i hi
         exact hi
       have hpinch' : ∀ n, ∀ t ∈ Icc (-(k + 1 : ℝ) * h) 0, ∀ᶠ i in atTop,
-          ∀ x : neckBuffer (δ n), curvatureOperatorLowerBoundAt ((S n (rho i)).base.metric t) x
-            (metricAlgebraicCurvatureTensorAt ((S n (rho i)).base.metric t) x)
+          ∀ x : neckBuffer (δ n), @curvatureOperatorLowerBoundAt _ _ _ _ _
+            NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferManifold n) ((base n (rho i)).metric t) x
+            (@metricAlgebraicCurvatureTensorAt _ _ _ hModelFinite hModelComplete _ _
+              NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferManifold n)
+              (hBufferManifold1 n) (hBufferManifold2 n) (hBufferManifold3 n) (hBufferT2 n) ((base n (rho i)).metric t) x)
             (rescalePinchingFunction (Q (rho (i + 0))) Phi
-              (metricScalarAt ((S n (rho i)).base.metric t) x)) := by
+              (@metricScalarAt _ _ _ hModelFinite _ _
+                NeckCylinderModel (neckBuffer (δ n)) _ _ (hBufferManifold n)
+                (hBufferManifold1 n) hModelComplete ((base n (rho i)).metric t) x)) := by
         intro n t ht
         exact (hrho.tendsto_atTop.eventually (hpinch n)).mono
           fun i hi x => hi t ⟨hnewT.le.trans ht.1, ht.2⟩ x
       have hbound'' : ∀ n, ∀ t ∈ Icc (-(k + 1 : ℝ) * h) 0,
           ∀ x : neckBuffer (δ n), ∀ᶠ i in atTop,
-            normSq0S ((S n (rho i)).base.metric t) x 4
-              (metricRm04At ((S n (rho i)).base.metric t) x) ≤ (12 * Real.sqrt 3) ^ 2 := by
+            normSq0S ((base n (rho i)).metric t) x 4
+              (metricRm04At ((base n (rho i)).metric t) x) ≤ (12 * Real.sqrt 3) ^ 2 := by
         intro n t ht x
         exact (hbound' n {x} isCompact_singleton).mono
           fun i hi => hi t ht x (mem_singleton x)
       obtain ⟨psi, hpsi, hpsiConv⟩ :=
         exists_subsequence_converges_to_shrinkingCylinder_of_neck_terminal_convergence
+          (δ := δ) (D := D) (a := -(k + 1 : ℝ) * h) (Phi := Phi)
+          (C := (12 * Real.sqrt 3) ^ 2)
           hδ hδlim (fun n i => S n (rho i)) (fun n i => hS n (rho i)) hnew
           (fun t ht => hslab ⟨hnewT.le.trans ht.1, ht.2⟩)
           (fun t ht => hreg ⟨hnewT.trans_le ht.1, ht.2⟩)
-          (fun n => (hterminal n).comp_subseq hrho) hcurv' (fun _ => 0) hcompat'
+          (fun n => @MetricCInfConvergenceOnCompacts.comp_subseq _ _ _
+            hModelFinite hModelComplete _ _ NeckCylinderModel (neckBuffer (δ n))
+            _ _ (hBufferManifold n) (hBufferT2 n) _ _ _ (hterminal n) rho hrho) hcurv' (fun _ => 0) hcompat'
           hPhi (fun i => Q (rho i)) (fun i => hQpos (rho i))
           (hQ.comp hrho.tendsto_atTop) hpinch' hbound''
       refine ⟨rho ∘ psi, hrho.comp hpsi, ?_, ?_, ?_⟩

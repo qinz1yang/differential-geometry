@@ -556,55 +556,10 @@ theorem eqOnSource
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : IsManifold I ∞ Y.M := Y.smooth
-  let : IsManifold I 1 Y.M := IsManifold.of_le
-    (I := I) (M := Y.M) (n := ∞) (by decide)
-  let : SigmaCompactSpace Y.M := Y.sigmaCompact
-  let : T2Space Y.M := Y.t2
-  let : ConnectedSpace Y.M := hconn
   let : T2Space (TangentBundle I Y.M) := Y.t2TangentBundle
-  let : TopologicalSpace.MetrizableSpace Y.M :=
-    Manifold.metrizableSpace I Y.M
-  let : T3Space Y.M := inferInstance
-  let : RiemannianBundle (fun y : Y.M ↦ TangentSpace I y) :=
-    Y.riemBundle (I := I)
-  let : (y : Y.M) → InnerProductSpace Real (TangentSpace I y) :=
-    Y.riemInner (I := I)
-  let : IsContinuousRiemannianBundle E
-      (fun y : Y.M ↦ TangentSpace I y) := Y.riemBundle_cont (I := I)
-  let : EMetricSpace Y.M := Y.emetricSpace (I := I)
-  let : CompleteSpace Y.M := MetricComplete.complete (I := I) Y hcomplete
-  change e.source = Metric.ball (0 : E × E) q ∧
-    e 0 = 0 ∧
-    ContDiffOn Real ∞ (e : E × E → E × E) e.source ∧
-    Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
-    ContDiffOn Real ∞ e.symm e.target ∧
-    ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e z) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) at h
-  change e'.source = Metric.ball (0 : E × E) q ∧
-    e' 0 = 0 ∧
-    ContDiffOn Real ∞ (e' : E × E → E × E) e'.source ∧
-    Metric.closedBall (0 : E × E) δ' ⊆ e'.target ∧
-    ContDiffOn Real ∞ e'.symm e'.target ∧
-    ∀ z ∈ Metric.closedBall (0 : E × E) q,
-      normalPair (I := I) Y x (e' z) (c := c) =
-        diagExp (I := I) Y.metric (normal_enorm (I := I) Y)
-          (normalTangent (I := I) Y x z (c := c)) at h'
-  change ∀ z ∈ Metric.closedBall (0 : E × E) q,
-    z.1 ∈ Metric.ball (0 : E) c.radius ∧
-    (e z).1 ∈ Metric.ball (0 : E) c.radius ∧
-    (e z).2 ∈ Metric.ball (0 : E) c.radius at hf
-  change ∀ z ∈ Metric.closedBall (0 : E × E) q,
-    z.1 ∈ Metric.ball (0 : E) c.radius ∧
-    (e' z).1 ∈ Metric.ball (0 : E) c.radius ∧
-    (e' z).2 ∈ Metric.ball (0 : E) c.radius at hf'
-  rcases h with ⟨hsource, _, _, _, _, hdiag⟩
-  rcases h' with ⟨hsource', _, _, _, _, hdiag'⟩
-  refine ⟨hsource.trans hsource'.symm, ?_⟩
+  refine ⟨h.1.trans h'.1.symm, ?_⟩
   intro z hz
-  have hzBall : z ∈ Metric.ball (0 : E × E) q := by
-    rwa [← hsource]
+  have hzBall : z ∈ Metric.ball (0 : E × E) q := h.1 ▸ hz
   have hzClosed : z ∈ Metric.closedBall (0 : E × E) q :=
     Metric.ball_subset_closedBall hzBall
   have hzFence := hf z hzClosed
@@ -615,7 +570,7 @@ theorem eqOnSource
   · rw [c.pairHome_source]
     exact ⟨hzFence'.2.1, hzFence'.2.2⟩
   · rw [c.pairHome_apply, c.pairHome_apply]
-    exact (hdiag z hzClosed).trans (hdiag' z hzClosed).symm
+    exact (h.2.2.2.2.2 z hzClosed).trans (h'.2.2.2.2.2 z hzClosed).symm
 
 noncomputable def toBranch
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))

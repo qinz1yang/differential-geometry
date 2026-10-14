@@ -103,6 +103,46 @@ private lemma iteratedPartial_wkpNorm_le_of_chart_perK
     wkpNorm_mono_order (d := Module.finrank ℝ E) h_order_le _ _
   exact h_partial.trans (h_mono.trans h_chart_compact)
 
+private lemma ofReal_mul_pow_succ_bound
+    {A B R : ℝ≥0∞} {C D x : ℝ} {e : ℕ}
+    (hC : 0 ≤ C) (hx : 0 ≤ x)
+    (hA : A ≤ ENNReal.ofReal (x * C) * B)
+    (hB : B ≤ ENNReal.ofReal (D * x ^ e) * R) :
+    A ≤ ENNReal.ofReal ((C * D) * x ^ (e + 1)) * R := by
+  calc
+    A ≤ ENNReal.ofReal (x * C) * (ENNReal.ofReal (D * x ^ e) * R) :=
+      hA.trans (mul_le_mul' (le_refl _) hB)
+    _ = ENNReal.ofReal ((C * D) * x ^ (e + 1)) * R := by
+      rw [← mul_assoc, ← ENNReal.ofReal_mul (mul_nonneg hx hC)]
+      congr 2
+      rw [pow_succ]
+      ring
+
+omit [CompleteSpace E] in
+private lemma tensorResolventEigenvalue_inv_nonneg
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    0 ≤ (i.fst.val)⁻¹ := by
+  classical
+  have hμ_unit : i.fst.val ∈ Set.Ioc (0 : ℝ) 1 := by
+    have h_norm :
+        ‖tensorResolventEigenbasisVec (I := I) (M := M)
+          (tensorResolventL2_isCompactOperator (I := I) (M := M)
+            g r s) i‖ = 1 :=
+      (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
+        (g := g) (r := r) (s := s)
+        (tensorResolventL2_isCompactOperator (I := I) (M := M)
+          g r s)).norm_eq_one i
+    exact tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
+      (tensorResolventEigenbasisVec_mem (I := I) (M := M)
+        (tensorResolventL2_isCompactOperator (I := I) (M := M)
+          g r s) i)
+      (by
+        intro h_zero
+        rw [h_zero, norm_zero] at h_norm
+        exact one_ne_zero h_norm.symm)
+  exact le_of_lt (inv_pos.mpr hμ_unit.1)
+
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHSDiff_eLpNorm_le_chartcpt
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -229,24 +269,6 @@ theorem eigenvectorChartRHSDiff_eLpNorm_le_chartcpt
   obtain ⟨Cwk, hCwk_nn, hCwk_bd⟩ :=
     eigenvectorChartRHSDiff_eLpNorm_le_uniform (I := I) (M := M)
       g r s α P₀ m l h_pou
-  set Citer : ℕ → ℝ := fun K' => eigenvectorConstant (K' + m + 3) with hCiter_def
-  set eIter : ℕ → ℕ := fun K' => eigenvectorExponent (K' + m + 3) with heIter_def
-  have hCiter_nn : ∀ K', 0 ≤ Citer K' := fun K' => eigenvectorConstant_nonneg (K' + m + 3)
-  have hCiter_bd :
-      ∀ (i : TensorEigenIdx (I := I) (M := M) g r s) (j : ℕ),
-        j ≤ m + 1 →
-        ∀ (idx : Fin j → Fin (Module.finrank ℝ E)) (K' : ℕ),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) (2 + K') 2
-              (eigenvectorChartIteratedPartial (I := I) (M := M)
-                g r s i α P₀ j idx)
-              (chartTargetEuclid (I := I) (M := M) α)
-            ≤ ENNReal.ofReal (Citer K' * (i.fst.val)⁻¹ ^ (eIter K')) *
-              ENNReal.ofReal
-                ‖tensorResolventEigenbasisVec (I := I) (M := M)
-                  (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                    g r s) i‖ :=
-    iteratedPartial_wkpNorm_le_of_chart_perK (I := I) (M := M)
-      g r s α P₀ m eigenvectorConstant eigenvectorExponent eigenvector_bound
   obtain ⟨Caggr, eAggr, hCaggr_nn, hCaggr_bd⟩ :=
     diffRHSAggregate_le_energy_perK (I := I) (M := M)
       g r s α P₀ m 0 l
@@ -257,49 +279,15 @@ theorem eigenvectorChartRHSDiff_eLpNorm_le_chartcpt
       componentConstant componentExponent componentConstant_nonneg component_bound
       crossRightConstant crossRightExponent crossRightConstant_nonneg crossRight_bound
       cutoffConstant cutoffExponent cutoffConstant_nonneg cutoff_bound
-      Citer eIter hCiter_nn hCiter_bd
+      (fun K' => eigenvectorConstant (K' + m + 3))
+      (fun K' => eigenvectorExponent (K' + m + 3))
+      (fun K' => eigenvectorConstant_nonneg (K' + m + 3))
+      (iteratedPartial_wkpNorm_le_of_chart_perK (I := I) (M := M)
+        g r s α P₀ m eigenvectorConstant eigenvectorExponent eigenvector_bound)
   refine ⟨Cwk * Caggr, eAggr + 1, mul_nonneg hCwk_nn hCaggr_nn, fun i => ?_⟩
-  have hμ_unit : i.fst.val ∈ Set.Ioc (0 : ℝ) 1 := by
-    have h_norm :
-        ‖tensorResolventEigenbasisVec (I := I) (M := M)
-          (tensorResolventL2_isCompactOperator (I := I) (M := M)
-            g r s) i‖ = 1 :=
-      (tensorResolventEigenbasisVec_orthonormal (I := I) (M := M)
-        (g := g) (r := r) (s := s)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s)).norm_eq_one i
-    exact tensorResolvent_eigenvalue_mem_unit_interval (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec_mem (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i)
-      (by
-        intro h_zero
-        rw [h_zero, norm_zero] at h_norm
-        exact one_ne_zero h_norm.symm)
-  have hμ_pos : 0 < i.fst.val := hμ_unit.1
-  have hμ_le_one : i.fst.val ≤ 1 := hμ_unit.2
-  have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
-  have hμ_inv_ge_one : (1 : ℝ) ≤ (i.fst.val)⁻¹ := by
-    rw [le_inv_comm₀ (by norm_num) hμ_pos]; simpa using hμ_le_one
-  set Rhs : ℝ≥0∞ := ENNReal.ofReal
-      ‖tensorResolventEigenbasisVec (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M)
-          g r s) i‖ with hRhs_def
-  calc eLpNorm (eigenvectorChartRHSDiff (I := I) (M := M)
-          g r s i α P₀ m l) 2
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α))
-      ≤ ENNReal.ofReal ((i.fst.val)⁻¹ * Cwk) *
-          diffRHSAggregate (I := I) (M := M)
-            g r s i α P₀ m 0 l := hCwk_bd i
-    _ ≤ ENNReal.ofReal ((i.fst.val)⁻¹ * Cwk) *
-          (ENNReal.ofReal (Caggr * (i.fst.val)⁻¹ ^ eAggr) * Rhs) :=
-        mul_le_mul' (le_refl _) (hCaggr_bd i)
-    _ = ENNReal.ofReal ((Cwk * Caggr) * (i.fst.val)⁻¹ ^ (eAggr + 1)) * Rhs := by
-        rw [← mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
-        congr 2
-        rw [pow_succ, mul_comm ((i.fst.val)⁻¹ ^ eAggr) (i.fst.val)⁻¹]
-        ring
+  exact ofReal_mul_pow_succ_bound hCwk_nn
+    (tensorResolventEigenvalue_inv_nonneg (I := I) (M := M) g r s i)
+    (hCwk_bd i) (hCaggr_bd i)
 
 omit [CompleteSpace E] in
 theorem eigenvectorChartRHSDiff_wkpNormOne_le_chartcpt

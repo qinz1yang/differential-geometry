@@ -195,7 +195,7 @@ theorem rm04NormTimeDerivativeComponentsOn_of_rawDerivative
       (D := D) (rm04NormSqInFrame (I := I) Rm04 gInv frame)
       roughLapInner reaction := by
   intro t x
-  simpa [h_simplify t x] using h_raw t x
+  exact (h_simplify t x) ▸ h_raw t x
 
 def Rm04NormLaplacianComponentsOn
     (rmNormLap roughLapInner nablaRmNormSq : Real -> M -> Real) : Prop :=

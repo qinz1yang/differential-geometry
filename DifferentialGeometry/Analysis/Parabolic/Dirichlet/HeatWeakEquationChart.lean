@@ -359,7 +359,7 @@ theorem integral_spacetime_test_divergence_of_heat_timeH1
     apply integral_congr_ae
     exact Eventually.of_forall fun p => by dsimp only [R, K, S, L]; ring
   rw [heq] at hzero
-  linarith
+  linarith only [hzero]
 
 theorem integral_spacetime_test_divergence_restrict_of_heat_timeH1
     (q : SmoothRiemannianMetric I_hs M) (g : ℝ → SmoothRiemannianMetric I_hs M)

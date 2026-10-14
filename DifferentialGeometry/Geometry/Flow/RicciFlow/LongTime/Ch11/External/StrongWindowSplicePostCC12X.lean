@@ -33,6 +33,43 @@ universe u
 
 namespace RetainedCoreHistory
 
+private theorem splicePost_radius_bounds_C12X {Cb qcan a₀ : ℝ}
+    (hCb : 0 < Cb) (hqcan : 0 < qcan) (ha₀ : 0 < a₀) :
+    0 < min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) ∧
+      (min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2))) ^ 2 ≤ Cb / (4 * qcan) ∧
+      (min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2))) ^ 2 ≤ a₀ / 2 := by
+  have hρ : 0 < min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) :=
+    lt_min (Real.sqrt_pos.mpr (by positivity)) (Real.sqrt_pos.mpr (by positivity))
+  refine ⟨hρ, ?_, ?_⟩
+  · have h := pow_le_pow_left₀ hρ.le (min_le_left _ _) 2
+    rwa [Real.sq_sqrt (by positivity)] at h
+  · have h := pow_le_pow_left₀ hρ.le (min_le_right _ _) 2
+    rwa [Real.sq_sqrt (by positivity)] at h
+
+private theorem splicePost_window_bounds_C12X {x Dw L : ℝ} (hx : x < Dw + 1)
+    (hL : 0 ≤ L) : x < Dw + L + 3 + 1 ∧ x + L + 1 ≤ Dw + L + 3 + 1 := by
+  constructor <;> linarith only [hx, hL]
+
+private theorem splicePost_far_bounds_C12X {a b x : ℝ} (hx : max a b + 1 ≤ x) :
+    a ≤ x ∧ b + 1 ≤ x := by
+  constructor <;> linarith only [hx, le_max_left a b, le_max_right a b]
+
+private theorem splicePost_rescaled_time_C12X {q t a : ℝ} (hq : q ≠ 0) :
+    a + (q * (t - a)) / q = t := by
+  rw [mul_div_cancel_left₀ _ hq]
+  ring
+
+private theorem splicePost_rescaled_interval_C12X {q τ t a s : ℝ} (hq : 0 < q)
+    (hτ : τ ∈ Icc 0 (q * (t - a))) (hts : t < s) : a + τ / q ∈ Ico a s := by
+  have h0 : 0 ≤ τ / q := div_nonneg hτ.1 hq.le
+  have h1 : τ / q ≤ t - a := (div_le_iff₀ hq).mpr (by
+    simpa only [mul_comm] using hτ.2)
+  exact ⟨by linarith only [h0], by linarith only [h1, hts]⟩
+
+private theorem splicePost_sign_C12X (b : Bool) :
+    (if b then (1 : ℝ) else -1) ^ 2 = 1 ∧ |(if b then (1 : ℝ) else -1)| = 1 := by
+  cases b <;> norm_num
+
 /-- **Splice, post part (G4e-post).**  Far-early window datum `d` (`D₀ + 1 ≤ ‖d.x‖`, standard
 time `T_t = q (t - t_j) ≤ θ₀`), deep neck `D`, survivor pull-in `Sv`, package `P`, and the
 survivor output `u, ys`: the scalar curvature at `(y, t)` is `η`-close to that of `cylFam T_t`,
@@ -100,14 +137,7 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
     hbridge (Dw + L + 3) εc 1 hDc hεc one_pos (max r 2)
   refine ⟨R, m, by linarith only [hR, hL], fun qcan hqcan => ?_⟩
   set ρmax := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) with hρdef
-  have hρmax : 0 < ρmax := lt_min (Real.sqrt_pos.mpr (by positivity))
-    (Real.sqrt_pos.mpr (by positivity))
-  have hρ₁ : ρmax ^ 2 ≤ Cb / (4 * qcan) := by
-    have h := pow_le_pow_left₀ hρmax.le (min_le_left _ _) 2
-    rwa [Real.sq_sqrt (by positivity)] at h
-  have hρ₂ : ρmax ^ 2 ≤ a₀ / 2 := by
-    have h := pow_le_pow_left₀ hρmax.le (min_le_right _ _) 2
-    rwa [Real.sq_sqrt (by positivity)] at h
+  obtain ⟨hρmax, hρ₁, hρ₂⟩ := splicePost_radius_bounds_C12X hCb hqcan ha₀
   refine ⟨δ₀, ρmax, ζ, hδ₀, hρmax, hζ, ?_⟩
   intro p₀ δbound ρbound hacc hrad hord hδb hρb H hId hΛδ p records hrec hradial k s Gk hGk
     hderiv hderG y t ht d hfar hT θ D Sv P u ys hys hwin hu
@@ -120,28 +150,22 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
     change qcan ≤ Cb * ((records d.j).static d.b).neck.scale
     linarith only [hbirth, hqcan]
   have hθΘ : θw ≤ Θc := le_max_left _ _
-  have hxD' : ‖d.x.val‖ < Dw + L + 3 + 1 := by linarith only [d.hnorm, hL]
-  obtain ⟨G, L', hG, -, hL', -, -, -, -, -, -, hDD, z, hzx, hy, Ξ, -, hΞwin, hΞmark, hΞ, gflow,
-      S, hS1, hS2, -, -, hS5, -, -, Q, -, hclose⟩ :=
+  obtain ⟨hxD', hfit⟩ := splicePost_window_bounds_C12X d.hnorm hL
+  obtain ⟨G, L', hG, _, hL', _, _, _, _, _, _, hDD, z, hzx, hy, Ξ, _, hΞwin, hΞmark, hΞ, gflow,
+      S, hS1, hS2, _, _, hS5, _, _, Q, _, hclose⟩ :=
     hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θw hqcan hθΘ hHI1 hHI2 k s
       Gk hGk hderiv t hkt hts hcur d.j d.hl y d.A d.b d.x d.hx d.htime hxD' hbirth1 haq
   set q := d.scale with hqdef
   have hjk : H.time d.j.succ ≤ H.time k := H.time_strictMono.monotone d.hl
   set T := q * (t - H.time d.j.succ) with hTdef
-  have hT0 : 0 ≤ T := mul_nonneg hq.le (by linarith only [hjk, hkt])
+  have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr (hjk.trans hkt.le))
   have hTθ : T ≤ θ₀ := by
     have h1 := mul_le_mul_of_nonneg_left hT hq.le
     rwa [mul_comm θ₀, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
   have hTΘ : T ≤ Θ := hTθ.trans (le_max_left _ _)
   have hTmem : T ∈ Icc 0 T := ⟨hT0, le_rfl⟩
-  have htT : H.time d.j.succ + T / q = t := by
-    rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
-    ring
-  have hxD₁ : D₁ ≤ ‖d.x.val‖ := by
-    linarith only [hfar, le_max_left D₁ (standardCapL + L + 2)]
-  have hxbig : standardCapL + L + 2 + 1 ≤ ‖d.x.val‖ := by
-    linarith only [hfar, le_max_right D₁ (standardCapL + L + 2)]
-  have hfit : ‖d.x.val‖ + L + 1 ≤ Dw + L + 3 + 1 := by linarith only [d.hnorm]
+  have htT : H.time d.j.succ + T / q = t := splicePost_rescaled_time_C12X hq.ne'
+  obtain ⟨hxD₁, hxbig⟩ := splicePost_far_bounds_C12X hfar
   have hΞ' := H.isLocalDiffeomorph_incoming_val_C12X d.hl hΞ
   obtain ⟨P'⟩ := H.toHistory.nonempty_survivorNeckPackage_C12X Gk d.j.succ d.hl hGk
   have hSw : ∀ τ ∈ Icc 0 T, S.base.metric τ = localPullMetric (scaleMetric q hq
@@ -162,10 +186,9 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
       rw [hST, metricScalarAt_localPullMetric_scaleMetric, hyz]
       rfl
     rw [hz, hRS] at h2
-    linarith only [h2, hη]
+    exact h2.trans (half_lt_self hη).le
   refine ⟨hscal, fun τ hτ w hw => ?_⟩
-  have hσ2 : (if d.b.1.2 then (1 : ℝ) else -1) ^ 2 = 1 := by split_ifs <;> norm_num
-  have hσabs : |(if d.b.1.2 then (1 : ℝ) else -1)| = 1 := by split_ifs <;> norm_num
+  obtain ⟨hσ2, hσabs⟩ := splicePost_sign_C12X d.b.1.2
   have hmod : ‖d.x.val‖ + L + 1 ≤ p.modelRadius + 1 := by
     linarith only [hR, hrad, d.hnorm, hrec.2.1]
   have hpts := splicePost_band_points_C12X d hL (hrec.2.2.2.2.2.1 d.j d.b) (hradial d.j d.b) hxbig
@@ -179,21 +202,16 @@ theorem exists_splicePost_C12X {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η 
   obtain ⟨f, hf, hform, hcl⟩ := hcore Q τ hτΘ d.x.val hxD₁ (Dw + L + 3) hfit
   have hcl1 := (hcl (S.base.metric τ) fun i hi v => (hclose τ hτ).1 i hi v).1
   rw [hSw τ hτ] at hcl1
-  have hτ' : H.time d.j.succ + τ / q ∈ Ico (H.time d.j.succ) s := by
-    have h0 : 0 ≤ τ / q := div_nonneg hτ.1 hq.le
-    have h1 : τ / q ≤ t - H.time d.j.succ := by
-      rw [div_le_iff₀ hq]
-      have h2 : τ ≤ q * (t - H.time d.j.succ) := hτ.2
-      linarith only [h2]
-    exact ⟨by linarith only [h0], by linarith only [h1, hts]⟩
-  have key := splicePost_band_transfer_C12X r hq hτ1 hσ2 hσabs
+  have hτ' : H.time d.j.succ + τ / q ∈ Ico (H.time d.j.succ) s :=
+    splicePost_rescaled_interval_C12X hq hτ hts
+  apply lt_of_le_of_lt ?_ (half_lt_self hη)
+  exact splicePost_band_transfer_C12X r hq hτ1 hσ2 hσabs
     (StandardCap.pointedInitialRotation d.x.val)
     Sv.Ψ Sv.Ψ_diffeo _ (H.toHistory.backwardSurvivorDomain_inclusion_isLocalDiffeomorph
       (hfirst := Sv.hle) (hnext := d.hl) (Sv.first_le.trans d.j.castSucc_lt_succ.le))
     (fun v => (Ξ v).val) hΞ' _ _ (Sv.metric_post P P' hτ') f hf hform hcl1
     (fun w' hw' => ⟨(hpts w'.1 hw').fst, Subtype.ext (hpts w'.1 hw').snd.snd⟩)
     ⟨w, hwU⟩ hwb q' hq'
-  exact lt_of_le_of_lt key (by linarith only [hη])
 
 end RetainedCoreHistory
 

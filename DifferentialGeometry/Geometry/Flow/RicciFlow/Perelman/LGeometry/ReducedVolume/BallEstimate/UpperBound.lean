@@ -325,14 +325,22 @@ theorem redVolume_ball_eta [ConnectedSpace M]
     lSourceGaussian_uniform_tail (E := E) (I := I) (M := M)
       eta heta
   let d : Real := 1 / (8 * (R + 1))
-  have hRone : 0 < R + 1 := by linarith
+  have hRone : 0 < R + 1 := by linarith only [hR]
   have hd : 0 < d := one_div_pos.mpr (mul_pos (by norm_num) hRone)
   let eps₀ : Real := min epsJ (min epsV (min 1 (d ^ 2)))
   have heps₀ : 0 < eps₀ :=
     lt_min hepsJ (lt_min hepsV (lt_min zero_lt_one (sq_pos_of_pos hd)))
   refine ⟨eps₀, heps₀, ?_⟩
   intro eps heps heps₀ B hBrho hB
-  dsimp only
+  let tau : Real := eps * B.radius ^ 2
+  let c : Real := Real.exp
+    ((Module.finrank Real E : Real) ^ 2 * eps -
+      ((Module.finrank Real E : Real) / 2) * Real.log tau -
+      ((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi))
+  change redVolume S (time : Real) B.center tau ≤
+    ENNReal.ofReal c *
+      (ENNReal.ofReal
+        (Real.sqrt ((4 / 3 : Real) ^ Module.finrank Real E)) * B.volume) + eta
   have hepsJ' : eps ≤ epsJ :=
     heps₀.trans (min_le_left epsJ (min epsV (min 1 (d ^ 2))))
   have hepsV' : eps ≤ epsV :=
@@ -345,25 +353,20 @@ theorem redVolume_ball_eta [ConnectedSpace M]
     heps₀.trans ((min_le_right epsJ (min epsV (min 1 (d ^ 2)))).trans
       ((min_le_right epsV (min 1 (d ^ 2))).trans (min_le_right 1 (d ^ 2))))
   have hsqrteps : 0 < Real.sqrt eps := Real.sqrt_pos.2 heps
-  have hsqrtd : Real.sqrt eps ≤ d := by
-    rw [Real.sqrt_le_iff]
-    exact ⟨hd.le, hepsd⟩
+  have hsqrtd : Real.sqrt eps ≤ d := Real.sqrt_le_iff.2 ⟨hd.le, hepsd⟩
   have hcut : R ≤ 1 / (8 * Real.sqrt eps) := by
     apply (le_div_iff₀ (mul_pos (by norm_num) hsqrteps)).2
     calc
       R * (8 * Real.sqrt eps) ≤ (R + 1) * (8 * Real.sqrt eps) :=
-        mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one)
+          (mul_nonneg (by norm_num) hsqrteps.le)
       _ ≤ (R + 1) * (8 * d) :=
         mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left hsqrtd (by norm_num)) hRone.le
       _ = 1 := by
         dsimp only [d]
-        field_simp [hRone.ne']
-  let tau : Real := eps * B.radius ^ 2
-  let c : Real := Real.exp
-    ((Module.finrank Real E : Real) ^ 2 * eps -
-      ((Module.finrank Real E : Real) / 2) * Real.log tau -
-      ((Module.finrank Real E : Real) / 2) * Real.log (4 * Real.pi))
+        rw [← mul_assoc, mul_one_div, mul_comm (R + 1) 8]
+        exact div_self (mul_ne_zero (by norm_num) hRone.ne')
   let q : E → Real := fun Z ↦
     Real.sqrt ((S.base.metric (time : Real)).inner B.center Z Z)
   let U : Set E := lInjDomain S (time : Real) B.center tau
@@ -373,28 +376,22 @@ theorem redVolume_ball_eta [ConnectedSpace M]
     ENNReal.ofReal
       (lReducedJacobian S (time : Real) B.center Z tau *
         lSourceDensity S (time : Real) B.center)
-  have htau : 0 < tau := by
-    dsimp only [tau]
-    exact mul_pos heps (sq_pos_of_pos B.radius_pos)
-  have hCmeas : MeasurableSet C := by
-    apply (lInj_isOpen S hS (time : Real) B.center tau).measurableSet.inter
-    dsimp only [q]
-    exact source_norm_superlevel_measurable S (time : Real) B.center
-      (1 / (8 * Real.sqrt eps))
+  have htau : 0 < tau := mul_pos heps (sq_pos_of_pos B.radius_pos)
+  have hCmeas : MeasurableSet C :=
+    (lInj_isOpen S hS (time : Real) B.center tau).measurableSet.inter
+      (source_norm_superlevel_measurable S (time : Real) B.center
+        (1 / (8 * Real.sqrt eps)))
   have hunion : A ∪ C = U := by
-    ext Z
-    simp only [A, C, Set.mem_union, Set.mem_inter_iff, Set.mem_ofPred_eq]
-    constructor
-    · rintro (hZ | hZ) <;> exact hZ.1
-    · intro hZ
+    apply Set.Subset.antisymm
+    · exact Set.union_subset inter_subset_left inter_subset_left
+    · intro Z hZ
       exact (le_or_gt (q Z) (1 / (8 * Real.sqrt eps))).elim
         (fun h ↦ Or.inl ⟨hZ, h⟩) (fun h ↦ Or.inr ⟨hZ, h⟩)
-  have hdisj : Disjoint A C := by
-    rw [Set.disjoint_left]
+  have hdisj : Disjoint A C := Set.disjoint_left.2 (by
     intro Z hZA hZC
     exact (not_lt_of_ge
       (show q Z ≤ 1 / (8 * Real.sqrt eps) from hZA.2))
-      (show 1 / (8 * Real.sqrt eps) < q Z from hZC.2)
+      (show 1 / (8 * Real.sqrt eps) < q Z from hZC.2))
   have hsmall' : (∫⁻ Z in A, f Z ∂(modelHaar (E := E))) ≤
       ENNReal.ofReal c *
         (ENNReal.ofReal
@@ -405,8 +402,7 @@ theorem redVolume_ball_eta [ConnectedSpace M]
           ENNReal.ofReal c *
             riemannianVolumeMeasure (I := I) (M := M)
               (S.base.metric ((time : Real) - tau)) B.set := by
-        simpa only [A, U, q, f, tau, c] using
-          hsmall eps heps hepsJ' B hBrho hB
+        exact hsmall eps heps hepsJ' B hBrho hB
       _ ≤ ENNReal.ofReal c *
           (ENNReal.ofReal
               (Real.sqrt ((4 / 3 : Real) ^ Module.finrank Real E)) *
@@ -420,9 +416,8 @@ theorem redVolume_ball_eta [ConnectedSpace M]
             {Z | 1 / (8 * Real.sqrt eps) < q Z},
             ENNReal.ofReal (lSourceGaussian S (time : Real) B.center Z)
               ∂(modelHaar (E := E)) := by
-        simpa only [C, U, q, f] using
-          lReducedJacobian_tail_le S hS (time : Real) B.center tau
-            (1 / (8 * Real.sqrt eps)) htau
+        exact lReducedJacobian_tail_le S hS (time : Real) B.center tau
+          (1 / (8 * Real.sqrt eps)) htau
       _ ≤ ∫⁻ Z : E in {Z | R < q Z},
           ENNReal.ofReal (lSourceGaussian S (time : Real) B.center Z)
             ∂(modelHaar (E := E)) := by
@@ -430,26 +425,24 @@ theorem redVolume_ball_eta [ConnectedSpace M]
         intro Z hZ
         exact lt_of_le_of_lt hcut hZ
       _ ≤ eta := by
-        simpa only [q] using htail S (time : Real) B.center
-  rw [redVolume_lint S hS (time : Real) B.center tau htau (by
+        exact htail S (time : Real) B.center
+  have hregtau : Icc ((time : Real) - tau) (time : Real) ⊆ D.regular := by
     intro t ht
     apply hreg
     have hrSq : B.radius ^ 2 ≤ rho ^ 2 :=
       (sq_le_sq₀ B.radius_pos.le hrho.le).2 hBrho
-    have htauR : tau ≤ rho ^ 2 := by
-      dsimp only [tau]
-      calc
-        eps * B.radius ^ 2 ≤ 1 * B.radius ^ 2 :=
-          mul_le_mul_of_nonneg_right heps1 (sq_nonneg B.radius)
-        _ ≤ rho ^ 2 := by simpa only [one_mul] using hrSq
-    exact ⟨by linarith [ht.1], ht.2⟩)]
-  change (∫⁻ Z in U, f Z ∂(modelHaar (E := E))) ≤ _
+    have htauR : tau ≤ rho ^ 2 :=
+      (mul_le_of_le_one_left (sq_nonneg B.radius) heps1).trans hrSq
+    exact ⟨(sub_le_sub_left htauR (time : Real)).trans ht.1, ht.2⟩
   calc
-    (∫⁻ Z in U, f Z ∂(modelHaar (E := E))) =
+    redVolume S (time : Real) B.center tau =
+        (∫⁻ Z in U, f Z ∂(modelHaar (E := E))) :=
+      redVolume_lint S hS (time : Real) B.center tau htau hregtau
+    _ =
         (∫⁻ Z in A, f Z ∂(modelHaar (E := E))) +
-          ∫⁻ Z in C, f Z ∂(modelHaar (E := E)) := by
-      rw [← hunion]
-      exact MeasureTheory.lintegral_union hCmeas hdisj
+          ∫⁻ Z in C, f Z ∂(modelHaar (E := E)) :=
+      (congrArg (fun V : Set E ↦ ∫⁻ Z in V, f Z ∂(modelHaar (E := E)))
+        hunion.symm).trans (MeasureTheory.lintegral_union hCmeas hdisj)
     _ ≤ ENNReal.ofReal c *
           (ENNReal.ofReal
               (Real.sqrt ((4 / 3 : Real) ^ Module.finrank Real E)) *

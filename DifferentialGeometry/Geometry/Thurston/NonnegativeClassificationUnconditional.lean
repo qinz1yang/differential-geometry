@@ -78,13 +78,19 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
       change inner ℝ u.2 v.2 = _
       rw [RCLike.inner_apply]
       simp only [conj_trivial]
-      ring
+      exact mul_comm _ _
     rw [hflat]
     exact hiso z.1 z.2 u.1 v.1 u.2 v.2
   have hdim2 : Module.finrank ℝ MM2 = 2 := by
     simp [DifferentialGeometry.Topology.Morse.MorseModel]
   let : CompleteSpace MM3 := FiniteDimensional.complete ℝ _
   let : CompleteSpace MM2 := FiniteDimensional.complete ℝ _
+  have : IsManifold J 1 M := inferInstance
+  have : IsManifold J 1 (UniversalCover M) := inferInstance
+  have : IsManifold 𝓘(ℝ, MM2) 1 N := inferInstance
+  have : IsManifold ((𝓘(ℝ, MM2)).prod 𝓘(ℝ, ℝ)) 1 (N × ℝ) := inferInstance
+  have : IsManifold (𝓡 2) ∞ SpatialNeckSphere := inferInstance
+  have : IsManifold CI ∞ SpatialNeckCylinder := inferInstance
   have hfactor : ∀ y : N, metricScalarAt h y = metricScalarAt g (proj (F (y, 0))) := by
     intro y
     have hprod' : metricScalarAt (h.prod (euclideanMetric (E := ℝ))) (y, (0 : ℝ)) =
@@ -106,7 +112,7 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
       (((Module.finrank ℝ MM2 : ℝ) - 1) * (metricScalarAt g x₁ / 2)) := by
     intro y v
     rw [hdim2]
-    norm_num
+    norm_num only [Nat.cast_ofNat, one_mul]
     rw [ricciTensor_eq_half_metricScalarAt_mul_inner_of_finrank_eq_two h hdim2]
     have hlower : metricScalarAt g x₁ ≤ metricScalarAt h y := by
       rw [hfactor y]
@@ -114,12 +120,12 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
     have hinner : 0 ≤ h.inner y v v := by
       by_cases hv : v = 0
       · subst v
-        simp
+        simp only [map_zero, le_refl]
       · exact (h.pos y v hv).le
-    exact mul_le_mul_of_nonneg_right (by linarith) hinner
+    exact mul_le_mul_of_nonneg_right (by linarith only [hlower]) hinner
   let : NeZero (Module.finrank ℝ MM2) := ⟨by rw [hdim2]; norm_num⟩
   let : CompactSpace N := Riemannian.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric h
-    hcompl (by rw [hdim2]) (by linarith [hscal x₁]) hRic
+    hcompl (by rw [hdim2]) (by linarith only [hscal x₁]) hRic
   obtain ⟨h₁, hsec₁, hinv₁⟩ := exists_isometryInvariant_roundMetric_proved h hposN
   obtain ⟨Φ, hΦ⟩ := exists_isometry_round_sphere_of_constant_positive_sectional_curvature
     (I := 𝓘(ℝ, MM2)) (M := N) (n := 2) (by norm_num) hdim2 h₁ 1 one_pos hsec₁
@@ -147,7 +153,8 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
   have hatlas : HasThurstonAtlas gU .sphericalProduct :=
     ModelAtlas.of_surjective_localDiffeomorph sphericalProductModelMetric gU
       Ψ.isLocalDiffeomorph Ψ.surjective fun x v w => by
-        have hx := congrArg (fun q => q.inner x v w) hΨ
+        have hx := congrArg
+          (fun q : SmoothRiemannianMetric CI SpatialNeckCylinder => q.inner x v w) hΨ
         simpa only [Diffeomorph.pullbackMetricCross_inner] using hx
   have hdeck : ∀ a : FundamentalGroup M (default : M),
       Diffeomorph.pullbackMetric gU (deckDiffeo (I := J) a) = gU := by
@@ -176,7 +183,8 @@ theorem exists_sphericalProductStructure_of_parallelLine_unconditional
     have hrel : D.trans F.symm = F.symm.trans Θ := by
       apply Diffeomorph.ext
       intro z
-      simp [Θ]
+      change F.symm (D z) = F.symm (D (F (F.symm z)))
+      rw [F.apply_symm_apply]
     rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     change Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross P F.symm) D = gU
     rw [Diffeomorph.pullbackMetricCross_trans, hrel, ← Diffeomorph.pullbackMetricCross_trans, hPΘ]

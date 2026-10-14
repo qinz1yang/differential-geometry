@@ -482,7 +482,7 @@ theorem scalar_le_of_good_locus
     S.scalar v y ≤ 4 * (Q * L) := by
   have hLpos : (0 : Real) < L := lt_of_lt_of_le zero_lt_one hL1
   have hP : (0 : Real) < Q * L := mul_pos hQ hLpos
-  have hQL : Q ≤ Q * L := by nlinarith
+  have hQL : Q ≤ Q * L := by nlinarith only [hQ, hL1]
   have hcpos : 0 < localPropagationRadius CStar := localPropagationRadius_pos hCStar
   have hcsmall : CStar * localPropagationRadius CStar < 1 / 20 :=
     mul_localPropagationRadius_lt hCStar
@@ -497,33 +497,34 @@ theorem scalar_le_of_good_locus
       div_eq_mul_inv _ _
     have e3 : Hd / Q = Hd * Q⁻¹ := div_eq_mul_inv _ _
     rw [e1, e2, e3, ← add_mul]
-    exact mul_le_mul_of_nonneg_right (by linarith) hQinv.le
+    exact mul_le_mul_of_nonneg_right (by linarith only [hHd]) hQinv.le
   have hsJ : s ∈ Set.Icc (t0 - Hd / Q) t0 := by
     refine ⟨?_, hs.2⟩
     have h1 := hs.1
-    linarith
+    linarith only [h1, hhalf, hcQpos]
   have hwin : Set.Icc (s - localPropagationRadius CStar / (Q * L)) s ⊆
       Set.Icc (t0 - Hd / Q) t0 := by
     intro w hw
     refine ⟨?_, le_trans hw.2 hs.2⟩
     have h1 := hs.1
     have h2 := hw.1
-    linarith
+    linarith only [h1, h2, hshift, hhalf]
   have hstep1 : S.scalar s y ≤ 3 * (Q * L) := by
     apply scalar_le_on_ball_of_gradient_bound S hCStar hP
     · intro w hw v
-      exact (hbnd w s (hgood w s hsJ (by nlinarith [hQL]))).1 v
-    · nlinarith [hz, hQ]
+      exact (hbnd w s (hgood w s hsJ (by linarith only [hw, hQL]))).1 v
+    · nlinarith only [hz, hQ]
     · exact hy
   have hvs : v ≤ s := hv.2
-  have hsv : (0 : Real) ≤ s - v := by linarith
+  have hsv : (0 : Real) ≤ s - v := sub_nonneg.mpr hvs
   have hsvle : s - v ≤ localPropagationRadius CStar / (Q * L) := by
     have h1 := hv.1
-    linarith
+    linarith only [h1]
   have htimes : ∀ sg ∈ Set.Icc (0 : Real) 1,
       s - sg * (s - v) ∈ Set.Icc (s - localPropagationRadius CStar / (Q * L)) s := by
     intro sg hsg
-    exact ⟨by nlinarith [hsg.1, hsg.2], by nlinarith [hsg.1]⟩
+    exact ⟨by nlinarith only [hsg.2, hsv, hsvle],
+      sub_le_self _ (mul_nonneg hsg.1 hsv)⟩
   have hdiffy : ∀ rho ∈ Set.Icc (s - localPropagationRadius CStar / (Q * L)) s,
       DifferentiableAt Real (fun sigma : Real => S.scalar sigma y) rho := by
     intro rho hrho
@@ -539,12 +540,12 @@ theorem scalar_le_of_good_locus
       (Set.Icc 0 1) := fun sg hsg => ((hftd sg hsg).continuousAt).continuousWithinAt
   have hkeyT : ∀ t ∈ Set.Icc (0 : Real) 1,
       (fun sig : Real => S.scalar (s - sig * (s - v)) y) t ≤ 4 * (Q * L) := by
-    refine forall_le_of_no_crossing (B := 2 * Q) (by linarith) hcontT ?_
+    refine forall_le_of_no_crossing (B := 2 * Q) (by linarith only [hQL, hP]) hcontT ?_
     intro uu vv h0u huv hv1 hge hstart hend
     have hsub : Set.Icc uu vv ⊆ Set.Icc (0 : Real) 1 := Set.Icc_subset_Icc h0u hv1
     have hpos : ∀ w ∈ Set.Icc uu vv, 0 < S.scalar (s - w * (s - v)) y := by
       intro w hw
-      exact lt_of_lt_of_le (by linarith) (hge w hw)
+      exact lt_of_lt_of_le (by linarith only [hQ]) (hge w hw)
     have hderiv : ∀ w ∈ Set.Icc uu vv,
         HasDerivWithinAt (fun sig : Real => (S.scalar (s - sig * (s - v)) y)⁻¹)
           (-(deriv (fun rho : Real => S.scalar rho y) (s - w * (s - v)) *
@@ -564,29 +565,33 @@ theorem scalar_le_of_good_locus
           = |deriv (fun rho : Real => S.scalar rho y) (s - w * (s - v))| * (s - v) := by
         rw [abs_mul, abs_neg, abs_of_nonneg hsv]
       rw [habs]
-      nlinarith [htb, hsv, sq_nonneg (S.scalar (s - w * (s - v)) y)]
+      calc
+        |deriv (fun rho : Real => S.scalar rho y) (s - w * (s - v))| * (s - v) ≤
+            (CStar * S.scalar (s - w * (s - v)) y ^ 2) * (s - v) :=
+          mul_le_mul_of_nonneg_right htb hsv
+        _ = (CStar * (s - v)) * S.scalar (s - w * (s - v)) y ^ 2 := by ring
     have hmvt := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hderiv hbdd
       (convex_Icc uu vv) (Set.left_mem_Icc.2 huv) (Set.right_mem_Icc.2 huv)
     have hlen : ‖vv - uu‖ ≤ 1 := by
-      rw [Real.norm_eq_abs, abs_of_nonneg (by linarith : (0 : Real) ≤ vv - uu)]
-      linarith
+      rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr huv)]
+      linarith only [h0u, hv1]
     have hCnn : (0 : Real) ≤ CStar * (s - v) := mul_nonneg hCStar hsv
     have hbud : ‖(S.scalar (s - vv * (s - v)) y)⁻¹ - (S.scalar (s - uu * (s - v)) y)⁻¹‖ ≤
         CStar * (s - v) := by
-      refine le_trans hmvt ?_
-      nlinarith [hlen, hCnn]
+      exact hmvt.trans (mul_le_of_le_one_right hCnn hlen)
     have huupos : 0 < S.scalar (s - uu * (s - v)) y := hpos uu (Set.left_mem_Icc.2 huv)
     have hstart' : S.scalar (s - uu * (s - v)) y ≤
         max (2 * Q) (S.scalar (s - 0 * (s - v)) y) := hstart
     rw [zero_mul, sub_zero] at hstart'
     have hend' : 4 * (Q * L) ≤ S.scalar (s - vv * (s - v)) y := hend
     have hstart2 : S.scalar (s - uu * (s - v)) y ≤ 3 * (Q * L) :=
-      le_trans hstart' (max_le (by linarith) hstep1)
+      le_trans hstart' (max_le (by linarith only [hQL, hP]) hstep1)
     have hA : (3 * (Q * L))⁻¹ ≤ (S.scalar (s - uu * (s - v)) y)⁻¹ := by
       have h2 := one_div_le_one_div_of_le huupos hstart2
       rwa [one_div, one_div] at h2
     have hB : (S.scalar (s - vv * (s - v)) y)⁻¹ ≤ (4 * (Q * L))⁻¹ := by
-      have h2 := one_div_le_one_div_of_le (by linarith : (0 : Real) < 4 * (Q * L)) hend'
+      have h2 := one_div_le_one_div_of_le
+        (by linarith only [hP] : (0 : Real) < 4 * (Q * L)) hend'
       rwa [one_div, one_div] at h2
     have hgapEq : (3 * (Q * L))⁻¹ - (4 * (Q * L))⁻¹ = 1 / 12 * (Q * L)⁻¹ := by
       rw [mul_inv, mul_inv]
@@ -595,16 +600,16 @@ theorem scalar_le_of_good_locus
       have h1 : s - v ≤ localPropagationRadius CStar * (Q * L)⁻¹ := by
         rw [← div_eq_mul_inv]
         exact hsvle
-      nlinarith [hCStar, h1]
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_left h1 hCStar
     have hfin : CStar * localPropagationRadius CStar * (Q * L)⁻¹ < 1 / 12 * (Q * L)⁻¹ :=
-      mul_lt_mul_of_pos_right (by linarith) (inv_pos.2 hP)
+      mul_lt_mul_of_pos_right (by linarith only [hcsmall]) (inv_pos.2 hP)
     have hdrop : (3 * (Q * L))⁻¹ - (4 * (Q * L))⁻¹ ≤ CStar * (s - v) := by
       refine le_trans ?_ hbud
       rw [Real.norm_eq_abs]
-      linarith [hA, hB, neg_le_abs ((S.scalar (s - vv * (s - v)) y)⁻¹ -
+      linarith only [hA, hB, neg_le_abs ((S.scalar (s - vv * (s - v)) y)⁻¹ -
         (S.scalar (s - uu * (s - v)) y)⁻¹)]
     rw [hgapEq] at hdrop
-    linarith
+    exact (not_le_of_gt hfin) (hdrop.trans hbudLe)
   have hfinal : S.scalar (s - 1 * (s - v)) y ≤ 4 * (Q * L) := hkeyT 1 ⟨by norm_num, le_rfl⟩
   rwa [one_mul, sub_sub_cancel] at hfinal
 

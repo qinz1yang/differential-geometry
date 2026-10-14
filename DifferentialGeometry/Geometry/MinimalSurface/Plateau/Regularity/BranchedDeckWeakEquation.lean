@@ -282,10 +282,12 @@ theorem chartLeadingPlaneProjection_root_pair_weak_equation
         g hs hU hconformal htension hchart N hunit hprojN hsplit L hL hm
         eRoot e₁ e₂ hs₁ hs₂ he₁ he₂ hei₁ hei₂ hpower
         ζ w hζ hw0 hwtarget hζwtarget hw₁ hw₂ ((hnear' w hw).2.2.2 ζ hζ)
-    refine ⟨hW0, hDW0, hDDW0, hWball, ?_, hpde, ?_⟩
-    · intro w hw
-      exact ⟨((hlower ζ hζ).2.2 w (hεL hw)).2.1,
+    have hlowerBall (w : ℂ) (hw : w ∈ ball (0 : ℂ) ε) :
+        ‖bTilde ζ w‖ ≤ C * ‖w‖ ∧ ‖cTilde ζ w‖ ≤ C * ‖w‖ ^ m :=
+      ⟨((hlower ζ hζ).2.2 w (hεL hw)).2.1,
         ((hlower ζ hζ).2.2 w (hεL hw)).2.2⟩
+    clear_value K bTilde cTilde W
+    refine ⟨hW0, hDW0, hDDW0, hWball, hlowerBall, hpde, ?_⟩
     · intro φ hφ hφc hφs
       exact Analysis.planarScalarOperator_zero_weak_divergence isOpen_ball K
         (fun v => ![(bTilde ζ v).re, (bTilde ζ v).im]) (cTilde ζ)

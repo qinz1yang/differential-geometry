@@ -98,7 +98,7 @@ theorem normal_scalar_secondFundamentalForm_disk_trace_eq_sum_orthonormal
     fin_cases i <;> fin_cases j <;> constructor <;>
       simp [Fin.sum_univ_two, hq00, hq01, hq10, hq11,
         hc0, hc1, h00, h01, h10, h11] <;>
-      ring_nf at hcancel ⊢ <;> linarith only [hcancel]
+      solve | ring | linear_combination hcancel
   let Hν : TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ]
       TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] ℝ :=
     (ContinuousLinearMap.compL ℝ (TangentSpace 𝓘(ℝ, ℂ) z)

@@ -1015,6 +1015,31 @@ theorem cov_expand
   with_unfolding_all
     exact hcov
 
+private theorem hess_lower_real_estimate
+    {eta CB q r s a k : Real}
+    (heta : 0 ≤ eta) (hCB : 0 ≤ CB) (hq : 0 ≤ q)
+    (hquad : (1 / 2 : Real) * r ^ 2 ≤ s)
+    (hA : |a| ≤ 2 * (eta * r) * r)
+    (hK : |k| ≤ 2 * (3 * CB * r * q) * r) :
+    (1 - 4 * eta - 12 * CB * q) * s ≤ s - a - k := by
+  have hr2 : r ^ 2 ≤ 2 * s := by linarith only [hquad]
+  have hscaleA := mul_le_mul_of_nonneg_left hr2
+    (mul_nonneg (by norm_num : (0 : Real) ≤ 2) heta)
+  have hscaleK := mul_le_mul_of_nonneg_left hr2
+    (mul_nonneg (mul_nonneg (by norm_num : (0 : Real) ≤ 6) hCB) hq)
+  have ha : a ≤ 4 * eta * s := by
+    nlinarith only [le_abs_self a, hA, hscaleA]
+  have hk : k ≤ 12 * CB * q * s := by
+    nlinarith only [le_abs_self k, hK, hscaleK]
+  nlinarith only [ha, hk]
+
+private theorem hess_lower_bilinear_decomp
+    (g : E →L[Real] E →L[Real] Real) (A : E →L[Real] E) (v K : E) :
+    -g (A v + K) v =
+      g v v - g ((A + ContinuousLinearMap.id Real E) v) v - g K v := by
+  simp only [map_add, add_apply, ContinuousLinearMap.id_apply]
+  ring
+
 theorem hess_lower
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}
@@ -1169,18 +1194,13 @@ theorem hess_lower
       mul_le_mul_of_nonneg_left hVnorm
         (mul_nonneg (mul_nonneg (by norm_num) hC0) (norm_nonneg v))
     have hstep2 : 3 * mb.C 1 * ‖v‖ ≤ 3 * CB * ‖v‖ :=
-      mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg v)
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hCB (by norm_num)) (norm_nonneg v)
     exact hstep.trans (mul_le_mul_of_nonneg_right hstep2 (NNReal.coe_nonneg q))
   have hquad := mb.equiv z hzMetric v
-  have hg0 : 0 ≤ g v v := by
-    dsimp only [g]
-    exact (mul_nonneg (by norm_num) (sq_nonneg ‖v‖)).trans hquad.1
-  have hvSq : ‖v‖ ^ 2 ≤ 2 * g v v := by
-    dsimp only [g]
-    nlinarith [hquad.1]
   have hAabs :
       |g ((A + ContinuousLinearMap.id Real E) v) v| ≤
-        4 * (eta : Real) * g v v := by
+        2 * ((eta : Real) * ‖v‖) * ‖v‖ := by
     calc
       |g ((A + ContinuousLinearMap.id Real E) v) v| ≤
           2 * ‖(A + ContinuousLinearMap.id Real E) v‖ * ‖v‖ := by
@@ -1188,46 +1208,18 @@ theorem hess_lower
             exact mb.equiv.abs_apply_le
               (X.obj k).metric hzMetric _ _
       _ ≤ 2 * ((eta : Real) * ‖v‖) * ‖v‖ := by
-        gcongr
-      _ ≤ 4 * (eta : Real) * g v v := by
-        have heta0 : 0 ≤ (eta : Real) := NNReal.coe_nonneg eta
-        nlinarith
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hAeval (by norm_num)) (norm_nonneg v)
   have hKabs :
-      |g K v| ≤ 12 * CB * (q : Real) * g v v := by
+      |g K v| ≤ 2 * (3 * CB * ‖v‖ * (q : Real)) * ‖v‖ := by
     calc
       |g K v| ≤ 2 * ‖K‖ * ‖v‖ := by
         dsimp only [g]
         exact mb.equiv.abs_apply_le
           (X.obj k).metric hzMetric _ _
       _ ≤ 2 * (3 * CB * ‖v‖ * (q : Real)) * ‖v‖ := by
-        gcongr
-      _ ≤ 12 * CB * (q : Real) * g v v := by
-        have hC0 : 0 ≤ CB := (mb.C_nonneg 1).trans hCB
-        have hq0 : 0 ≤ (q : Real) := NNReal.coe_nonneg q
-        calc
-          2 * (3 * CB * ‖v‖ * (q : Real)) * ‖v‖ =
-              6 * CB * (q : Real) * ‖v‖ ^ 2 := by ring
-          _ ≤ 6 * CB * (q : Real) * (2 * g v v) := by
-            gcongr
-          _ = 12 * CB * (q : Real) * g v v := by ring
-  have hdecomp :
-      -g (A v + K) v =
-        g v v - g ((A + ContinuousLinearMap.id Real E) v) v - g K v := by
-    have hAg : g (A v) v =
-        g ((A + ContinuousLinearMap.id Real E) v) v - g v v := by
-      have hsum :
-          (A + ContinuousLinearMap.id Real E) v = A v + v := by
-        simp only [add_apply,
-          ContinuousLinearMap.id_apply]
-      rw [hsum, map_add, add_apply]
-      ring
-    calc
-      -g (A v + K) v = -(g (A v) v + g K v) := by
-        rw [map_add, add_apply]
-      _ = -(g ((A + ContinuousLinearMap.id Real E) v) v -
-          g v v + g K v) := by rw [hAg]
-      _ = g v v - g ((A + ContinuousLinearMap.id Real E) v) v -
-          g K v := by ring
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hKnorm (by norm_num)) (norm_nonneg v)
   have hhess := d.hess_coord k hcomplete hconn x hq he hf mb hw v v
     hzInner hmb hρ hρq hρInner hpairs
   have hcov := d.cov_expand k hcomplete hconn x he mb hw v hzInner hmb
@@ -1237,13 +1229,9 @@ theorem hess_lower
           (dHom v) (dHom v) =
         -g (A v + K) v := by
     rw [hhess, hcov]
-  rw [hhess', hdecomp]
-  have hAupper : g ((A + ContinuousLinearMap.id Real E) v) v ≤
-      4 * (eta : Real) * g v v := (le_abs_self _).trans hAabs
-  have hKupper : g K v ≤
-      12 * CB * (q : Real) * g v v :=
-    (le_abs_self _).trans hKabs
-  nlinarith
+  rw [hhess', hess_lower_bilinear_decomp]
+  exact hess_lower_real_estimate (NNReal.coe_nonneg eta)
+    ((mb.C_nonneg 1).trans hCB) (NNReal.coe_nonneg q) hquad.1 hAabs hKabs
 
 theorem hess_sixth
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

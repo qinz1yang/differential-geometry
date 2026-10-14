@@ -69,22 +69,26 @@ theorem exists_vector_fixed_forcing_of_tame_timeL2
       (show a + 1 ≤ a + 2 by linarith))
   let L := maximalRegularityVectorFieldL (I := I) (M := M) (g := g)
     (r := r) (s := s) (ι := ι) a hT.le
-  have hL (F) : ‖L F‖ ≤ (1 + T) * ‖F‖ := by
+  have hLF (F : timeL2 (PiLp 2 (fun _ : ι =>
+      TensorHs (I := I) (M := M) g r s a)) T) :
+      L F = maximalRegularityDuhamelVectorField hT 0 F :=
+    maximalRegularityVectorFieldL_eq_duhamel hT F
+  have hL (F : timeL2 (PiLp 2 (fun _ : ι =>
+      TensorHs (I := I) (M := M) g r s a)) T) : ‖L F‖ ≤ (1 + T) * ‖F‖ := by
     exact (L.le_opNorm F).trans (mul_le_mul_of_nonneg_right
       (maximalRegularityVectorFieldL_norm_le hT) (norm_nonneg F))
-  have hp (F) : ∀ᵐ t ∂(timeMeasure T), ‖J (L F t)‖ ≤ Real.sqrt (1 + T) * ‖F‖ := by
-    dsimp only [L]
-    rw [maximalRegularityVectorFieldL_eq_duhamel hT F]
+  have hp (F : timeL2 (PiLp 2 (fun _ : ι =>
+      TensorHs (I := I) (M := M) g r s a)) T) :
+      ∀ᵐ t ∂(timeMeasure T), ‖J (L F t)‖ ≤ Real.sqrt (1 + T) * ‖F‖ := by
+    rw [hLF F]
     exact maximalRegularityDuhamelVectorField_Ha1_ae_pointwise_le hT F
   obtain ⟨F, hF, hstate, hforce⟩ := exists_fixed_forcing_of_tame_timeL2 hR hρ
-    (show 0 ≤ 1 + T by linarith) (Real.sqrt_nonneg _) J L hL hp hPR
+    (add_nonneg zero_le_one hT.le) (Real.sqrt_nonneg _) J L hL hp hPR
       N A C B F0 hzero htame (fun f hf => hmeas le_rfl f hf) hκ hstay
   refine ⟨F, hF, ?_, ?_⟩
-  · dsimp only [L] at hstate
-    rw [maximalRegularityVectorFieldL_eq_duhamel hT F] at hstate
+  · rw [← hLF F]
     exact hstate
-  · dsimp only [L] at hforce
-    rw [maximalRegularityVectorFieldL_eq_duhamel hT F] at hforce
+  · rw [← hLF F]
     exact hforce
 
 

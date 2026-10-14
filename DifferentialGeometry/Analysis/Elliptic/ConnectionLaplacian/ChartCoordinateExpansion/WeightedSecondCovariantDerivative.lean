@@ -110,37 +110,13 @@ private lemma chart_α_proj_covRS_covApply_B_i_T₀_at_B_i_eq_coord_sum_outer
                     (fun z : M => T₀.toSection z)) b
                   (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) := by
   classical
-  rw [covRS_covApply_B_i_T₀_at_B_i_eq_coord_sum_outer
-      (I := I) (M := M) g r s α T₀ i (b := b) hb]
-  set L : TensorRSSpace r s I b →L[ℝ] ℝ :=
+  let L : TensorRSSpace r s I b →L[ℝ] ℝ :=
     (tensorChartComponentProjection (E := E) r s Idx Jdx).comp
       ((trivializationAt (TensorRSModel r s ℝ E)
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b)
-    with hL_def
-  have hApply :
-      L (∑ l : Fin (Module.finrank ℝ E),
-            chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i l b •
-              (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g)).toFun
-                (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g))
-                  (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
-                  (fun z : M => T₀.toSection z)) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)) =
-        ∑ l : Fin (Module.finrank ℝ E),
-          chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i l b •
-            L ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                (LeviCivita (I := I) g)).toFun
-                (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-                  (LeviCivita (I := I) g))
-                  (chartFrameNormGlobalSmooth (I := I) (M := M) g α i).toFun
-                  (fun z : M => T₀.toSection z)) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)) := by
-    rw [map_sum]
-    refine Finset.sum_congr rfl ?_
-    intro l _
-    rw [L.map_smul]
-  simp only [hL_def, ContinuousLinearMap.comp_apply, smul_eq_mul] at hApply
+  have hApply := congrArg L (covRS_covApply_B_i_T₀_at_B_i_eq_coord_sum_outer
+    (I := I) (M := M) g r s α T₀ i (b := b) hb)
+  simp only [map_sum, map_smul, smul_eq_mul] at hApply
   exact hApply
 
 omit [I.Boundaryless] in

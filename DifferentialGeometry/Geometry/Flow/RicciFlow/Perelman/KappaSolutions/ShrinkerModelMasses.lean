@@ -259,9 +259,18 @@ theorem normalizedShrinkerMass_roundThreeCylinderShrinker :
     rw [roundThreeCylinderShrinkerPotential_apply, roundTwoSphereShrinkerPotential_apply,
       gaussianPotential_apply, Real.norm_eq_abs, sq_abs]
   rw [← hpot, roundThreeCylinderShrinkerMetric,
-    normalizedShrinkerMass_prod_real (h := roundTwoSphereShrinkerMetric)
+    normalizedShrinkerMass_prod_real (I := 𝓡 2) (M := S2)
+      (h := roundTwoSphereShrinkerMetric)
       (f := fun x => roundTwoSphereShrinkerPotential x) (φ := gaussianPotential)
-      (by fun_prop) (by fun_prop)]
+      (by
+        convert (measurable_const : Measurable (fun _ : S2 => (1 : ℝ))) using 1
+        funext x
+        exact roundTwoSphereShrinkerPotential_apply x)
+      (by
+        convert (measurable_id.pow_const 2).div_const (4 : ℝ) using 1
+        funext t
+        rw [gaussianPotential_apply, Real.norm_eq_abs, sq_abs]
+        rfl)]
   rw [lintegral_congr (fun x => by rw [roundTwoSphereShrinkerPotential_apply]),
     lintegral_const, riemannianVolumeMeasure_roundTwoSphereShrinkerMetric_univ_eq,
     lintegral_congr (fun t => by rw [gaussianPotential_apply, Real.norm_eq_abs, sq_abs]),
@@ -284,7 +293,17 @@ theorem normalizedShrinkerMass_roundThreeCylinderShrinker :
   rw [show (4 * Real.pi) ^ ((↑(3:ℕ) : ℝ) / 2) = 8 * Real.pi * Real.sqrt Real.pi by
     simpa only [Nat.cast_ofNat] using h32]
   have hs : (0 : ℝ) < Real.sqrt Real.pi := Real.sqrt_pos.mpr Real.pi_pos
-  field_simp
+  have hne : 8 * Real.pi * Real.sqrt Real.pi ≠ 0 :=
+    ne_of_gt (mul_pos (mul_pos (by norm_num) Real.pi_pos) hs)
+  calc
+    (8 * Real.pi * Real.sqrt Real.pi)⁻¹ *
+        (Real.exp (-1) * (8 * Real.pi) * (2 * Real.sqrt Real.pi)) =
+        (8 * Real.pi * Real.sqrt Real.pi)⁻¹ *
+          ((8 * Real.pi * Real.sqrt Real.pi) * (2 * Real.exp (-1))) := by
+      congr 1
+      ring
+    _ = 2 * Real.exp (-1) := by
+      rw [← mul_assoc, inv_mul_cancel₀ hne, one_mul]
 
 theorem normalizedShrinkerMass_realProjectivePlaneProduct :
     normalizedShrinkerMass (I := CylI) (M := RealProjectivePlane × ℝ)

@@ -225,6 +225,11 @@ theorem abs_dirichletMassVariationCompl_smoothMulH1ComplDirichlet_le
       mul_le_mul_of_nonneg_left hmass (le_max_right _ _)
     _ = _ := by rw [hnorm]; ring
 
+private theorem two_mul_add_le_of_weighted_bounds
+    {v w kv kw c s : ℝ} (hv : v ≤ kv * c * s) (hw : 2 * w ≤ kw * c * s) :
+    2 * (v + w) ≤ (2 * kv + kw) * c * s := by
+  linarith only [hv, hw]
+
 theorem exists_uniform_volumeDensity_energy_bound
     {q : SmoothRiemannianMetric (I_half n) M}
     {D : RealTimeInterval}
@@ -299,7 +304,11 @@ theorem exists_uniform_volumeDensity_energy_bound
     have hlo : L⁻¹ ≤ riemannianVolumeDensity q (G.metric t) x := by
       rw [← one_div]
       apply (div_le_iff₀ hLpos).2
-      nlinarith
+      calc
+        1 = riemannianVolumeDensity (G.metric t) q x *
+            riemannianVolumeDensity q (G.metric t) x := hρσ.symm
+        _ ≤ L * riemannianVolumeDensity q (G.metric t) x := hmul
+        _ = _ := mul_comm _ _
     refine ⟨hlo, (le_abs_self _).trans (hρbound.trans
       ((le_max_left Cρ _).trans (le_max_right 1 _))), ?_⟩
     exact (le_abs_self _).trans (hgbound.trans
@@ -335,7 +344,9 @@ theorem exists_uniform_volumeDensity_energy_bound
     exact h.trans (le_max_left _ _)
   have hcoeff : max ((2 * L ^ 2 * Bx + 2 * L) / L⁻¹ + 2 * |a t| * L) 0 ≤ Kw := by
     apply max_le_max _ le_rfl
-    gcongr
+    exact add_le_add le_rfl
+      (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hCa' (show (0 : ℝ) ≤ 2 by norm_num)) hLpos.le)
   have hw' : 2 * dirichletWeakFormCompl (G.metric t) (X t) (a t) Bx (hX t ht)
       hCg (hequiv t htc) Cv hCv0 hCvtop (hvol t htc) u
       (smoothMulH1ComplDirichlet q φ u) ≤ Kw * Cv.toReal * ‖H1ComplDirichletToLp q u‖ ^ 2 :=
@@ -351,18 +362,18 @@ theorem exists_uniform_volumeDensity_energy_bound
       have h := mul_le_mul_of_nonneg_left hlo hLpos.le
       rw [mul_inv_cancel₀ hLpos.ne'] at h
       exact h
-    nlinarith [mul_nonneg (sub_nonneg.mpr hmul) (norm_nonneg (H1ComplDirichletToLp q u x))]
+    simpa only [one_mul, mul_assoc] using
+      mul_le_mul_of_nonneg_right hmul (norm_nonneg (H1ComplDirichletToLp q u x))
   rw [dirichletMassVariationComplOnIco, dite_eq_left ht,
     dirichletWeakFormComplOnIco, dite_eq_left ht]
   have hv' := (le_abs_self _).trans hv
   calc
     _ ≤ B * ‖H1ComplDirichletToLp q u‖ ^ 2 := by
-      dsimp only [B, Kv]
-      nlinarith
+      exact two_mul_add_le_of_weighted_bounds hv' hw'
     _ ≤ B * (L * ‖smoothMulLp q φ (H1ComplDirichletToLp q u)‖) ^ 2 :=
       mul_le_mul_of_nonneg_left
         ((sq_le_sq₀ (norm_nonneg _) (mul_nonneg hLpos.le (norm_nonneg _))).2 hnorm) hB
-    _ = _ := by ring
+    _ = _ := by simp only [φ, mul_pow, mul_assoc]
 
 theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_energy_bound
     {q : SmoothRiemannianMetric (I_half n) M}

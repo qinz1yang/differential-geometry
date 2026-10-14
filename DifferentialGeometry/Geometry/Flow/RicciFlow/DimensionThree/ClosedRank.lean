@@ -59,9 +59,11 @@ private theorem curvature_rank_spreading_on_closed_interval
   obtain ⟨ι, _, hmetric, A, hA, _, _, hAcont, hevol⟩ :=
     exists_uhlenbeck_curvatureOperator_sections_evolution_on_closed_interval
       (F := F) (V := V) S hS ha hT hslab hreg ⟨le_rfl, hT.le⟩ hdim ι₀ hι₀ h₀
-  let cov₀ (q : ℝ) (hq : q ∈ Ioo 0 T) := (hevol q hq).choose
+  let cov₀ (q : ℝ) (hq : q ∈ Ioo 0 T) :
+      CovariantDerivative I (⋀[ℝ]^2 F) (fun z => ⋀[ℝ]^2 (V z)) := (hevol q hq).choose
   have hmid : T / 2 ∈ Ioo 0 T := ⟨half_pos hT, half_lt_self hT⟩
-  let cov := fun q => if hq : q ∈ Ioo 0 T then cov₀ q hq else cov₀ (T / 2) hmid
+  let cov : ℝ → CovariantDerivative I (⋀[ℝ]^2 F) (fun z => ⋀[ℝ]^2 (V z)) :=
+    fun q => if hq : q ∈ Ioo 0 T then cov₀ q hq else cov₀ (T / 2) hmid
   have hcovsmooth : ∀ q ∈ Ioo 0 T, ContMDiffCovariantDerivative (cov q) ∞ := by
     intro q hq
     simpa only [cov, dite_eq_left hq, cov₀] using (hevol q hq).choose_spec.1
@@ -74,7 +76,9 @@ private theorem curvature_rank_spreading_on_closed_interval
     exact traceNormalizedCurvatureEndomorphism_pullback_isPositive_of_mem_nonnegativeCone
       (metricAlgebraicCurvatureTensorAt (S.family.metric q) x) (hR q hq x)
       (ι q x).toContinuousLinearMap
-  let reaction := fun (_ : ℝ) (x : M) (B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x)) =>
+  let reaction : ℝ → (x : M) →
+      ((⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x)) →
+      (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) := fun _ x B =>
     (curvatureOperatorReactionEndomorphism3 B.toLinearMap).toContinuousLinearMap
   have hzero : ContinuousOn (fun p : ℝ × M =>
       (TotalSpace.mk' E p.2 (0 : TangentSpace I p.2) : TangentBundle I M))
@@ -82,7 +86,9 @@ private theorem curvature_rank_spreading_on_closed_interval
     ((Bundle.contMDiff_zeroSection ℝ (TangentSpace I) (IB := I) (F := E)
       (n := ∞)).continuous.comp continuous_snd).continuousOn
   intro s t hs hst ht x y
-  have hmain := PositiveSystem.finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
+  have hmain : Module.finrank ℝ (A s x).range ≤ Module.finrank ℝ (A t y).range :=
+    PositiveSystem.finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
+    (F := ⋀[ℝ]^2 F) (V := fun z => ⋀[ℝ]^2 (V z))
     S.family.metric cov (solution_metricCLMSection_contMDiffOn_closed S hS ha hT hslab hreg)
     hcovsmooth hcovmetric A hpos hAcont (fun _ _ => 0) hzero reaction
     (fun q _ z B hB v _ =>
@@ -102,14 +108,17 @@ private theorem curvature_rank_spreading_on_closed_interval
         (hevol q hq).choose_spec.2.2 z) hs hst ht x y
   have hsT : s ∈ Icc 0 T := ⟨hs, hst.le.trans ht⟩
   have htT : t ∈ Icc 0 T := ⟨hs.trans hst.le, ht⟩
-  rw [hA s hsT x, hA t htT y] at hmain
-  have hx := traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-    ((VectorBundle.finrank_eq ℝ F V x).trans hdim) (S.family.metric s) x
-    (metricAlgebraicCurvatureTensorAt (S.family.metric s) x) (ι s x) (hmetric s hsT x)
-  have hy := traceNormalizedCurvatureEndomorphism_pullback_finrank_range
-    ((VectorBundle.finrank_eq ℝ F V y).trans hdim) (S.family.metric t) y
-    (metricAlgebraicCurvatureTensorAt (S.family.metric t) y) (ι t y) (hmetric t htT y)
-  exact hx ▸ hy ▸ hmain
+  have hrank : ∀ q ∈ Icc 0 T, ∀ z,
+      Module.finrank ℝ (A q z).range =
+        Module.finrank ℝ (curvatureOperatorImageAt (S.family.metric q) z
+          (metricAlgebraicCurvatureTensorAt (S.family.metric q) z)) := by
+    intro q hq z
+    exact (congrArg (fun B : (⋀[ℝ]^2 (V z)) →L[ℝ] ⋀[ℝ]^2 (V z) =>
+      Module.finrank ℝ B.range) (hA q hq z)).trans
+      (traceNormalizedCurvatureEndomorphism_pullback_finrank_range
+        ((VectorBundle.finrank_eq ℝ F V z).trans hdim) (S.family.metric q) z
+        (metricAlgebraicCurvatureTensorAt (S.family.metric q) z) (ι q z) (hmetric q hq z))
+  exact (hrank s hsT x).symm.trans_le (hmain.trans_eq (hrank t htT y))
 
 end IsometricBundle
 

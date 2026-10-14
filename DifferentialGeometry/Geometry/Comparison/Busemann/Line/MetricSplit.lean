@@ -150,22 +150,7 @@ theorem mfderiv_busemannProdDiffeomorph
             (fun r : ℝ ↦ Φ (z, r)) t s =
           -s • gradFun (I := I) g b
             (busemannFlow (I := I) g hEnorm hγ hd hRic (-t) z.1) := by
-      change mfderiv 𝓘(ℝ, ℝ) I
-          (fun r : ℝ ↦ busemannFlow (I := I) g hEnorm hγ hd hRic (-r) z.1) t s =
-        -s • gradFun (I := I) g b
-          (busemannFlow (I := I) g hEnorm hγ hd hRic (-t) z.1)
-      change (mfderiv 𝓘(ℝ, ℝ) I
-          ((fun u : ℝ ↦ busemannFlow (I := I) g hEnorm hγ hd hRic u z.1) ∘ Neg.neg)
-          t) s =
-        -s • gradFun (I := I) g b
-          (busemannFlow (I := I) g hEnorm hγ hd hRic (-t) z.1)
-      rw [hchain.mfderiv]
-      change ((1 : ℝ →L[ℝ] ℝ) ((-1 : ℝ →L[ℝ] ℝ) s)) •
-          gradFun (I := I) g (busemann (I := I) γ)
-          (busemannFlow (I := I) g hEnorm hγ hd hRic (-t) z.1) =
-        -s • gradFun (I := I) g b
-          (busemannFlow (I := I) g hEnorm hγ hd hRic (-t) z.1)
-      simp [b]
+      exact congrArg (fun L : ℝ →L[ℝ] E ↦ L s) hchain.mfderiv
     rw [hsplit, hhorizontal, htime]
     simp only [sub_eq_add_neg, neg_smul]
     dsimp [b]

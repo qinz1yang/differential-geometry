@@ -22,9 +22,62 @@ namespace DifferentialGeometry.Geometry
 
 open Riemannian Riemannian.Variation Riemannian.CovariantDerivativeAlong
 
+private theorem normalSecondVariation_polarization
+    (N : TopologicalSpace.Opens ℂ) (z : N)
+    (G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)
+    (H : ℂ → ℂ → ℝ) (c : ℝ)
+    (hcoefdiag : ∀ v : ℂ, HasDerivAt (fun t => (G t).inner z v v) (-2 * c * H v v) 0)
+    (hHsum : ∀ v w : ℂ, H (v + w) (v + w) = H v v + 2 * H v w + H w w)
+    (v w : ℂ) :
+    HasDerivAt (fun t => (G t).inner z v w) (-2 * c * H v w) 0 := by
+  have hd := (((hcoefdiag (v + w)).sub (hcoefdiag v)).sub (hcoefdiag w)).div_const 2
+  have heq : (fun t => (G t).inner z v w) =ᶠ[𝓝 (0 : ℝ)]
+      fun t => ((G t).inner z (v + w) (v + w) - (G t).inner z v v -
+        (G t).inner z w w) / 2 := by
+    apply Eventually.of_forall
+    intro t
+    let L : ℂ →L[ℝ] ℂ →L[ℝ] ℝ := (G t).inner z
+    have hsymm : L w v = L v w := (G t).symm z w v
+    change L v w = (L (v + w) (v + w) - L v v - L w w) / 2
+    simp only [map_add, _root_.add_apply, hsymm]
+    ring
+  apply (hd.congr_of_eventuallyEq heq).congr_deriv
+  change ((-2 * c * H (v + w) (v + w) - (-2 * c * H v v)) -
+    (-2 * c * H w w)) / 2 = -2 * c * H v w
+  rw [hHsum]
+  ring
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
+
+private theorem normalSecondVariation_mfderiv_slice
+    (F : ℝ × ℂ → M) (t : ℝ) (q : ℂ)
+    (hFd : MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℂ)) 𝓘(ℝ, E) F (t, q))
+    (a : ℂ) :
+    (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y => F (t, y)) q a : E) =
+      (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, E) F (t, q) (0, a) : E) := by
+  have h := mfderiv_parameter_slice hFd a
+  rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
+
+private theorem normalSecondVariation_flow_velocity
+    (X : ∀ x : M, TangentSpace 𝓘(ℝ, E) x)
+    (hX : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+      (fun x : M => (⟨x, X x⟩ : TangentBundle 𝓘(ℝ, E) M)))
+    (hXc : HasCompactSupport X) (x : M) :
+    (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E)
+      (fun t : ℝ => Diffeomorph.compactSupportFlow X hX hXc t x) 0 (1 : ℝ) : E) = X x := by
+  let Φ := Diffeomorph.compactSupportFlow X hX hXc
+  have hΦ₀ : Φ 0 = Diffeomorph.refl 𝓘(ℝ, E) M ∞ :=
+    Diffeomorph.compactSupportFlow_zero (I := 𝓘(ℝ, E)) X hX hXc
+  have hd := (Diffeomorph.isMIntegralCurve_compactSupportFlow X hX hXc x 0).mfderiv
+  have hv := congrArg (fun L : ℝ →L[ℝ] E => L (1 : ℝ)) hd
+  have hv' : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => Φ t x) 0 (1 : ℝ) : E) =
+      X (Φ 0 x) := by
+    change (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => Φ t x) 0 (1 : ℝ) : E) =
+      (1 : ℝ) • X (Φ 0 x) at hv
+    simpa only [one_smul] using hv
+  exact hv'.trans (congrArg (fun p : M => (X p : E)) (DFunLike.congr_fun hΦ₀ x))
 
 theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
@@ -93,8 +146,7 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
   have hspace (t : ℝ) (q : N) (a : ℂ) :
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y => F (t, y)) q a : E) =
         P (0, a) (t, q) := by
-    have h := mfderiv_parameter_slice (hFd t q) a
-    rwa [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at h
+    exact normalSecondVariation_mfderiv_slice F t q (hFd t q) a
   have hΦ₀ : Φ 0 = Diffeomorph.refl 𝓘(ℝ, E) M ∞ :=
     Diffeomorph.compactSupportFlow_zero (I := 𝓘(ℝ, E)) X hX hXc
   have hcentral : (fun q => F (0, q)) = U := by
@@ -179,32 +231,10 @@ theorem hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     ring
   have hcoefmixed (v w : ℂ) : HasDerivAt (fun t => (G t).inner z v w)
       (-2 * φ z * H v w) 0 := by
-    have hd := (((hcoefdiag (v + w)).sub (hcoefdiag v)).sub (hcoefdiag w)).div_const 2
-    have heq : (fun t => (G t).inner z v w) =ᶠ[𝓝 (0 : ℝ)]
-        fun t => ((G t).inner z (v + w) (v + w) - (G t).inner z v v -
-          (G t).inner z w w) / 2 := by
-      apply Eventually.of_forall
-      intro t
-      let L : ℂ →L[ℝ] ℂ →L[ℝ] ℝ := (G t).inner z
-      have hsymm : L w v = L v w := (G t).symm z w v
-      change L v w = (L (v + w) (v + w) - L v v - L w w) / 2
-      simp only [map_add, _root_.add_apply, hsymm]
-      ring
-    apply (hd.congr_of_eventuallyEq heq).congr_deriv
-    change ((-2 * φ z * H (v + w) (v + w) - (-2 * φ z * H v v)) -
-      (-2 * φ z * H w w)) / 2 = -2 * φ z * H v w
-    rw [hHsum]
-    ring
+    exact normalSecondVariation_polarization N z G H (φ z) hcoefdiag hHsum v w
   have hflowvelocity (x : M) :
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => Φ t x) 0 (1 : ℝ) : E) = X x := by
-    have hd := (Diffeomorph.isMIntegralCurve_compactSupportFlow X hX hXc x 0).mfderiv
-    have hv := congrArg (fun L : ℝ →L[ℝ] E => L (1 : ℝ)) hd
-    have hv' : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => Φ t x) 0 (1 : ℝ) : E) =
-        X (Φ 0 x) := by
-      change (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => Φ t x) 0 (1 : ℝ) : E) =
-        (1 : ℝ) • X (Φ 0 x) at hv
-      simpa only [one_smul] using hv
-    exact hv'.trans (congrArg (fun p : M => (X p : E)) (DFunLike.congr_fun hΦ₀ x))
+    exact normalSecondVariation_flow_velocity X hX hXc x
   have hXnormal : (X (U z) : E) = φ z • (ν z : E) :=
     (hflowvelocity (U z)).symm.trans (hvelocity z)
   let T : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z

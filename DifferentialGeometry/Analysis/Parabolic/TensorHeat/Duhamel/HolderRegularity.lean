@@ -295,20 +295,7 @@ theorem tensorHeatMildSolutionHsHolderDeriv_coeff_of_holderOn
     (Real.sqrt_pos.mpr
       (tensorSobolevWeight_pos (I := I) (M := M) i σ)).ne'
   apply mul_left_cancel₀ hsqrt_ne
-  calc
-    Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-          (tensorHeatMildSolutionHsHolderDeriv (I := I) (M := M)
-            g r s σ T₀ F t).coeff i =
-        -(TensorEigenIdx.lambda (I := I) (M := M) i) *
-            (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-              (tensorHeatMildSolutionHs (I := I) (M := M)
-                g r s σ T₀ F t).coeff i) +
-          Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-            (F t).coeff i := hrepr
-    _ = Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) *
-            (tensorHeatMildSolutionHs (I := I) (M := M)
-              g r s σ T₀ F t).coeff i + (F t).coeff i) := by ring
+  simpa only [tensorHeatMildSolutionHsHolderDeriv, mul_add, mul_left_comm] using hrepr
 
 def tensorHeatMildSolutionHsLiftOfHolderOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ)

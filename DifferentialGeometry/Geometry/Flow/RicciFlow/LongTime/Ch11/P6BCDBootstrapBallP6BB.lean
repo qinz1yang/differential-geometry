@@ -581,17 +581,15 @@ theorem hderivL_of_hgood_firstExit_deepBall_P6BB :
                 |derivWithin (fun w' => ((Kh k).event (i k)).incoming.flow.scalar w' z)
                     (Iic v') v'| ≤
                   Ctime * ((Kh k).event (i k)).incoming.flow.scalar v' z ^ 2 := by
-  obtain ⟨ε₀, hε₀, hG2⟩ := hderivL_of_hgood_firstExit_deep_P6BB.{u}
-  refine ⟨ε₀, hε₀, ?_⟩
+  refine hderivL_of_hgood_firstExit_deep_P6BB.{u}.imp ?_
+  intro ε₀ hG2
+  refine ⟨hG2.1, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp Cgrid ρ hC2 hDm hacc hm hδlim hfamT hballT hballGrid hthick
-  have hb := betaStar_P6BB (Ctime := Ctime) (Cball := Cball) (Cgrid := Cgrid)
-  exact hG2 (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2)
-    (Ctime := Ctime) (Cball := Cball) (qp := qp) (Cgrid := Cgrid)
-    (β := fun r T => gridStep_P6BB Ctime Cball Cgrid r T)
-    hC2 hDm hacc hm hδlim hb.1 hb.2 hfamT hballT
-    (hgridTr_of_ballGrid_P6BB (P := P) (g := g) (F := F) (ε := ε) (C1 := C1)
-      (C2 := C2) (Ctime := Ctime) (Cball := Cball) (Cgrid := Cgrid) (ρ := ρ)
-      hballGrid hthick)
+  exact hG2.2 (β := fun r T => gridStep_P6BB Ctime Cball Cgrid r T)
+    hC2 hDm hacc hm hδlim
+    (betaStar_P6BB (Ctime := Ctime) (Cball := Cball) (Cgrid := Cgrid)).1
+    (betaStar_P6BB (Ctime := Ctime) (Cball := Cball) (Cgrid := Cgrid)).2
+    hfamT hballT (hgridTr_of_ballGrid_P6BB hballGrid hthick)
 
 /-- **转换引理 2 的塔层形（`_P6BB`，PROVED）traced-region 合同 ⇒ trace 形格点 anchor（任意网格 `β`）**：
 `∀ᶠ t ↑ σ`，端点 `(tt, y′ ≍ p′)` 处 `isTracedRegion tt y′ (r/√R_k) (T/R_k) (Ktr(r,T)·R_k)`

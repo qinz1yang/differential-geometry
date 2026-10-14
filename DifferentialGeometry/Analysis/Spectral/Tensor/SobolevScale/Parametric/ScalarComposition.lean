@@ -621,7 +621,8 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact
     rw [hcast] at h
     simpa only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
       Sobolev.iteratedCovGrad_zero, Sobolev.iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero, one_mul] using h
-  refine ⟨Ch * ((L + A + B) * Cj), mul_nonneg hCh (mul_nonneg (by positivity) hCj), ?_⟩
+  refine ⟨Ch * ((L + A + B) * Cj),
+    mul_nonneg hCh (mul_nonneg (add_nonneg (add_nonneg hL hA) hB) hCj), ?_⟩
   intro u v hu hv D hD huv
   let X := ∑ i, ‖ccTensorToHs g 0 1 (u i - v i)‖
   let Y := ∑ i, ‖ccTensorToHs g 0 1 (v i)‖
@@ -656,8 +657,16 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact
       change _ ≤ Ch * ((L + A + B) * Cj) * (X + D * Y)
       rw [mul_assoc Ch]
       apply mul_le_mul_of_nonneg_left _ hCh
-      nlinarith [mul_nonneg (mul_nonneg hB hCj) hX,
-        mul_nonneg (mul_nonneg (add_nonneg hL hA) hCj) (mul_nonneg hD hY)]
+      have hcoef : L + A ≤ L + A + B := le_add_of_nonneg_right hB
+      have hcoef' : B ≤ L + A + B := le_add_of_nonneg_left (add_nonneg hL hA)
+      calc
+        _ = (L + A) * Cj * X + B * Cj * (D * Y) := by ring
+        _ ≤ (L + A + B) * Cj * X + (L + A + B) * Cj * (D * Y) :=
+          add_le_add
+            (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcoef hCj) hX)
+            (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcoef' hCj)
+              (mul_nonneg hD hY))
+        _ = _ := by ring
 end DifferentialGeometry.Analysis.Spectral
 end
 

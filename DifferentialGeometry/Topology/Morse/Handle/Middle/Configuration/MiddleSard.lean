@@ -701,7 +701,28 @@ theorem joinedIn_det_pos {k : ℕ} {A B : Matrix (Fin k) (Fin k) ℝ} (hA : 0 < 
       ext a b
       simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.single_apply, Matrix.one_apply,
         Matrix.diagonal_apply]
-      split_ifs <;> subst_vars <;> simp_all <;> aesop
+      by_cases hai : a = i
+      · subst a
+        by_cases hbi : b = i
+        · subst b
+          simp [hij, hij.symm]
+        · by_cases hbj : b = j
+          · subst b
+            simp [hij, hij.symm]
+          · simp [hij, hij.symm, Ne.symm hbi, Ne.symm hbj]
+      · by_cases haj : a = j
+        · subst a
+          by_cases hbi : b = i
+          · subst b
+            simp [hij, hij.symm]
+          · by_cases hbj : b = j
+            · subst b
+              simp [hij, hij.symm]
+            · simp [hij, hij.symm, Ne.symm hbi, Ne.symm hbj]
+        · by_cases hab : a = b
+          · subst b
+            simp [hai, Ne.symm hai, haj, Ne.symm haj]
+          · simp [hai, Ne.symm hai, haj, Ne.symm haj, hab]
     simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, Matrix.mul_one,
       Matrix.TransvectionStruct.toMatrix_mk]
     rw [← hRR, ← hR, Matrix.mul_assoc, Matrix.mul_assoc]

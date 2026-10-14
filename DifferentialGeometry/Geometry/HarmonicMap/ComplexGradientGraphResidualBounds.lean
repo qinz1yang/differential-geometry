@@ -54,6 +54,101 @@ private theorem residualPrincipal_matrix (T : ℂ →L[ℝ] ℂ →L[ℝ] ℝ)
     map_add, map_smul]
   ring
 
+private theorem residualPrincipal_slice_jet_bounds
+    (Aop : ((ℂ × ℝ) × (ℂ →L[ℝ] ℝ)) → (ℂ →L[ℝ] ℂ))
+    (Curved : ((ℂ × ℝ) × (ℂ →L[ℝ] ℝ)) → ℝ)
+    (q q0 : (ℂ × ℝ) × (ℂ →L[ℝ] ℝ)) (CA M C : ℝ)
+    (hAq : ContDiffAt ℝ 1 Aop q) (hCq : ContDiffAt ℝ 1 Curved q)
+    (hAbound : ‖fderiv ℝ Aop q‖ ≤ CA)
+    (hAlbound : ‖(fderiv ℝ Aop q).comp
+      (ContinuousLinearMap.inr ℝ (ℂ × ℝ) (ℂ →L[ℝ] ℝ))‖ ≤ CA * ‖q - q0‖)
+    (hDCq : ‖fderiv ℝ Curved q‖ ≤ M)
+    (hCA2 : 2 * CA ≤ C) (hMC : M ≤ C) (T : ℂ →L[ℝ] ℂ →L[ℝ] ℝ) :
+    let Phi := fun q => residualPrincipal T (Aop q) + Curved q
+    ContDiffAt ℝ 1 Phi q ∧
+      let D := fderiv ℝ
+        (fun j : ℝ × (ℂ →L[ℝ] ℝ) => Phi ((q.1.1, j.1), j.2)) (q.1.2, q.2)
+      ‖D (1, 0)‖ ≤ C * (‖T‖ + 1) ∧
+      ‖D.comp (ContinuousLinearMap.inr ℝ ℝ (ℂ →L[ℝ] ℝ))‖ ≤
+        C * (‖q - q0‖ * ‖T‖ + 1) := by
+  intro Phi
+  have hPhismooth : ContDiffAt ℝ 1 (Phi) q := by
+    exact ((residualPrincipal T).contDiff.contDiffAt.comp q hAq).add hCq
+  refine ⟨hPhismooth, ?_⟩
+  let J : (ℝ × (ℂ →L[ℝ] ℝ)) →L[ℝ] ((ℂ × ℝ) × (ℂ →L[ℝ] ℝ)) :=
+    ((ContinuousLinearMap.inr ℝ ℂ ℝ).comp
+      (ContinuousLinearMap.fst ℝ ℝ (ℂ →L[ℝ] ℝ))).prod
+        (ContinuousLinearMap.snd ℝ ℝ (ℂ →L[ℝ] ℝ))
+  have hJ : HasFDerivAt
+      (fun j : ℝ × (ℂ →L[ℝ] ℝ) => ((q.1.1, j.1), j.2)) J (q.1.2, q.2) := by
+    have hc : HasFDerivAt (fun _ : ℝ × (ℂ →L[ℝ] ℝ) => q.1.1)
+        (0 : (ℝ × (ℂ →L[ℝ] ℝ)) →L[ℝ] ℂ) (q.1.2, q.2) :=
+      hasFDerivAt_const q.1.1 (q.1.2, q.2)
+    have hf : HasFDerivAt (fun j : ℝ × (ℂ →L[ℝ] ℝ) => j.1)
+        (ContinuousLinearMap.fst ℝ ℝ (ℂ →L[ℝ] ℝ)) (q.1.2, q.2) :=
+      hasFDerivAt_fst
+    have hs : HasFDerivAt (fun j : ℝ × (ℂ →L[ℝ] ℝ) => j.2)
+        (ContinuousLinearMap.snd ℝ ℝ (ℂ →L[ℝ] ℝ)) (q.1.2, q.2) :=
+      hasFDerivAt_snd
+    convert (hc.prodMk hf).prodMk hs using 1
+    ext v <;> rfl
+  have hDphi : fderiv ℝ (Phi) q =
+      (residualPrincipal T).comp (fderiv ℝ Aop q) + fderiv ℝ Curved q := by
+    exact (((residualPrincipal T).hasFDerivAt.comp q
+      (hAq.differentiableAt one_ne_zero).hasFDerivAt).add
+        (hCq.differentiableAt one_ne_zero).hasFDerivAt).fderiv
+  have hD : fderiv ℝ
+      (fun j : ℝ × (ℂ →L[ℝ] ℝ) => Phi ((q.1.1, j.1), j.2)) (q.1.2, q.2) =
+        (fderiv ℝ (Phi) q).comp J := by
+    have hPhiAt : HasFDerivAt (Phi) (fderiv ℝ (Phi) q) q :=
+      (hPhismooth.differentiableAt one_ne_zero).hasFDerivAt
+    simpa only [Function.comp_def] using (hPhiAt.comp (q.1.2, q.2) hJ).fderiv
+  dsimp only
+  rw [hD]
+  have hnT := residualPrincipal_norm T
+  have hfull : ‖fderiv ℝ (Phi) q‖ ≤ 2 * ‖T‖ * CA + M := by
+    rw [hDphi]
+    exact (norm_add_le _ _).trans (add_le_add
+      ((ContinuousLinearMap.opNorm_comp_le _ _).trans
+        (mul_le_mul hnT hAbound (norm_nonneg _) (by positivity))) hDCq)
+  constructor
+  · have hunitJ : ‖J (1, 0)‖ = 1 := by simp [J]
+    calc
+      _ ≤ ‖fderiv ℝ (Phi) q‖ * ‖J (1, 0)‖ := (fderiv ℝ (Phi) q).le_opNorm _
+      _ ≤ 2 * ‖T‖ * CA + M := by simpa only [hunitJ, mul_one] using hfull
+      _ ≤ C * (‖T‖ + 1) := by
+        calc
+          _ = (2 * CA) * ‖T‖ + M := by ring
+          _ ≤ C * ‖T‖ + C :=
+            add_le_add (mul_le_mul_of_nonneg_right hCA2 (norm_nonneg T)) hMC
+          _ = _ := by ring
+  · let I := ContinuousLinearMap.inr ℝ (ℂ × ℝ) (ℂ →L[ℝ] ℝ)
+    have hcomp : ((fderiv ℝ (Phi) q).comp J).comp
+        (ContinuousLinearMap.inr ℝ ℝ (ℂ →L[ℝ] ℝ)) =
+          (residualPrincipal T).comp ((fderiv ℝ Aop q).comp I) +
+            (fderiv ℝ Curved q).comp I := by
+      rw [hDphi]
+      ext v
+      rfl
+    rw [hcomp]
+    have hcurveBound : ‖(fderiv ℝ Curved q).comp I‖ ≤ M :=
+      ((ContinuousLinearMap.opNorm_comp_le _ _).trans
+        (mul_le_of_le_one_right (norm_nonneg _) (ContinuousLinearMap.norm_inr_le_one ℝ (ℂ × ℝ) (ℂ →L[ℝ] ℝ)))).trans hDCq
+    calc
+      _ ≤ ‖(residualPrincipal T).comp ((fderiv ℝ Aop q).comp I)‖ +
+          ‖(fderiv ℝ Curved q).comp I‖ := norm_add_le _ _
+      _ ≤ (2 * ‖T‖) * (CA * ‖q - q0‖) + M :=
+        add_le_add ((ContinuousLinearMap.opNorm_comp_le _ _).trans
+          (mul_le_mul hnT hAlbound (norm_nonneg _) (by positivity))) hcurveBound
+      _ ≤ C * (‖q - q0‖ * ‖T‖ + 1) := by
+        change (2 * ‖T‖) * (CA * ‖q - q0‖) + M ≤ C * (‖q - q0‖ * ‖T‖ + 1)
+        calc
+          _ = (2 * CA) * (‖q - q0‖ * ‖T‖) + M := by ring
+          _ ≤ C * (‖q - q0‖ * ‖T‖) + C :=
+            add_le_add (mul_le_mul_of_nonneg_right hCA2
+              (mul_nonneg (norm_nonneg (q - q0)) (norm_nonneg T))) hMC
+          _ = _ := by ring
+
 end DifferentialGeometry.Geometry
 
 theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_graph_residual_jet_bounds
@@ -145,7 +240,7 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_graph_residual
   have hM : 0 < M := by dsimp [M]; positivity
   have hMnear : ∀ᶠ q in 𝓝 J0, ‖fderiv ℝ Curved q‖ < M :=
     (hCurved.continuousAt_fderiv one_ne_zero).norm.eventually
-      (gt_mem_nhds (by dsimp [M]; linarith))
+      (gt_mem_nhds (by dsimp only [M]; exact lt_add_one _))
   have hnear : ∀ᶠ q in 𝓝 J0,
       ContDiffAt ℝ 1 Aop q ∧ ContDiffAt ℝ 1 Curved q ∧ ‖fderiv ℝ Curved q‖ ≤ M := by
     filter_upwards [hA.eventually (by norm_num), hCurved.eventually (by norm_num), hMnear]
@@ -156,8 +251,11 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_graph_residual
   let C := 2 * CA + M + 1
   have hr : 0 < r := lt_min hrA hs
   have hC : 0 < C := by dsimp [C]; positivity
-  have hCA2 : 2 * CA ≤ C := by dsimp [C]; linarith
-  have hMC : M ≤ C := by dsimp [C]; linarith
+  have hCA2 : 2 * CA ≤ C := by
+    exact (le_add_of_nonneg_right hM.le).trans (le_add_of_nonneg_right zero_le_one)
+  have hMC : M ≤ C := by
+    exact (le_add_of_nonneg_left (mul_nonneg (by norm_num) hCA.le)).trans
+      (le_add_of_nonneg_right zero_le_one)
   refine ⟨r, C, hr, (min_le_left rA s).trans hrA1, hC, ?_⟩
   intro q hq
   have hqA : q ∈ ball J0 rA := ball_subset_ball (min_le_left rA s) hq
@@ -171,73 +269,6 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_graph_residual
     dsimp only [Phi, Curved, Aop]
     rw [residualPrincipal_matrix]
     simp only [dirs, mul_add, Finset.sum_add_distrib]
-  have hPhismooth : ContDiffAt ℝ 1 (Phi T) q := by
-    rw [hPhi]
-    exact ((residualPrincipal T).contDiff.contDiffAt.comp q hAq).add hCq
-  refine ⟨hPhismooth, ?_⟩
-  let J : (ℝ × (ℂ →L[ℝ] ℝ)) →L[ℝ] ((ℂ × ℝ) × (ℂ →L[ℝ] ℝ)) :=
-    ((ContinuousLinearMap.inr ℝ ℂ ℝ).comp
-      (ContinuousLinearMap.fst ℝ ℝ (ℂ →L[ℝ] ℝ))).prod
-        (ContinuousLinearMap.snd ℝ ℝ (ℂ →L[ℝ] ℝ))
-  have hJ : HasFDerivAt
-      (fun j : ℝ × (ℂ →L[ℝ] ℝ) => ((q.1.1, j.1), j.2)) J (q.1.2, q.2) := by
-    have hc : HasFDerivAt (fun _ : ℝ × (ℂ →L[ℝ] ℝ) => q.1.1)
-        (0 : (ℝ × (ℂ →L[ℝ] ℝ)) →L[ℝ] ℂ) (q.1.2, q.2) :=
-      hasFDerivAt_const q.1.1 (q.1.2, q.2)
-    have hf : HasFDerivAt (fun j : ℝ × (ℂ →L[ℝ] ℝ) => j.1)
-        (ContinuousLinearMap.fst ℝ ℝ (ℂ →L[ℝ] ℝ)) (q.1.2, q.2) :=
-      hasFDerivAt_fst
-    have hs : HasFDerivAt (fun j : ℝ × (ℂ →L[ℝ] ℝ) => j.2)
-        (ContinuousLinearMap.snd ℝ ℝ (ℂ →L[ℝ] ℝ)) (q.1.2, q.2) :=
-      hasFDerivAt_snd
-    convert (hc.prodMk hf).prodMk hs using 1
-    ext v <;> rfl
-  have hDphi : fderiv ℝ (Phi T) q =
-      (residualPrincipal T).comp (fderiv ℝ Aop q) + fderiv ℝ Curved q := by
-    rw [hPhi]
-    exact (((residualPrincipal T).hasFDerivAt.comp q
-      (hAq.differentiableAt one_ne_zero).hasFDerivAt).add
-        (hCq.differentiableAt one_ne_zero).hasFDerivAt).fderiv
-  have hD : fderiv ℝ
-      (fun j : ℝ × (ℂ →L[ℝ] ℝ) => Phi T ((q.1.1, j.1), j.2)) (q.1.2, q.2) =
-        (fderiv ℝ (Phi T) q).comp J := by
-    have hPhiAt : HasFDerivAt (Phi T) (fderiv ℝ (Phi T) q) q :=
-      (hPhismooth.differentiableAt one_ne_zero).hasFDerivAt
-    simpa only [Function.comp_def] using (hPhiAt.comp (q.1.2, q.2) hJ).fderiv
-  dsimp only
-  rw [hD]
-  have hnT := residualPrincipal_norm T
-  have hfull : ‖fderiv ℝ (Phi T) q‖ ≤ 2 * ‖T‖ * CA + M := by
-    rw [hDphi]
-    exact (norm_add_le _ _).trans (add_le_add
-      ((ContinuousLinearMap.opNorm_comp_le _ _).trans
-        (mul_le_mul hnT hAqbound.1 (norm_nonneg _) (by positivity))) hDCq)
-  constructor
-  · have hunitJ : ‖J (1, 0)‖ = 1 := by simp [J]
-    calc
-      _ ≤ ‖fderiv ℝ (Phi T) q‖ * ‖J (1, 0)‖ := (fderiv ℝ (Phi T) q).le_opNorm _
-      _ ≤ 2 * ‖T‖ * CA + M := by simpa only [hunitJ, mul_one] using hfull
-      _ ≤ C * (‖T‖ + 1) := by
-        nlinarith [norm_nonneg T, mul_nonneg (sub_nonneg.mpr hCA2) (norm_nonneg T)]
-  · let I := ContinuousLinearMap.inr ℝ (ℂ × ℝ) (ℂ →L[ℝ] ℝ)
-    have hcomp : ((fderiv ℝ (Phi T) q).comp J).comp
-        (ContinuousLinearMap.inr ℝ ℝ (ℂ →L[ℝ] ℝ)) =
-          (residualPrincipal T).comp ((fderiv ℝ Aop q).comp I) +
-            (fderiv ℝ Curved q).comp I := by
-      rw [hDphi]
-      ext v
-      rfl
-    rw [hcomp]
-    have hcurveBound : ‖(fderiv ℝ Curved q).comp I‖ ≤ M :=
-      ((ContinuousLinearMap.opNorm_comp_le _ _).trans
-        (mul_le_of_le_one_right (norm_nonneg _) (ContinuousLinearMap.norm_inr_le_one ℝ (ℂ × ℝ) (ℂ →L[ℝ] ℝ)))).trans hDCq
-    calc
-      _ ≤ ‖(residualPrincipal T).comp ((fderiv ℝ Aop q).comp I)‖ +
-          ‖(fderiv ℝ Curved q).comp I‖ := norm_add_le _ _
-      _ ≤ (2 * ‖T‖) * (CA * ‖q - J0‖) + M :=
-        add_le_add ((ContinuousLinearMap.opNorm_comp_le _ _).trans
-          (mul_le_mul hnT hAqbound.2 (norm_nonneg _) (by positivity))) hcurveBound
-      _ ≤ C * (‖q - ((c, 0), 0)‖ * ‖T‖ + 1) := by
-        change (2 * ‖T‖) * (CA * ‖q - J0‖) + M ≤ C * (‖q - J0‖ * ‖T‖ + 1)
-        nlinarith [norm_nonneg T, norm_nonneg (q - J0),
-          mul_nonneg (sub_nonneg.mpr hCA2) (mul_nonneg (norm_nonneg (q - J0)) (norm_nonneg T))]
+  rw [hPhi]
+  exact residualPrincipal_slice_jet_bounds Aop Curved q J0 CA M C hAq hCq
+    hAqbound.1 hAqbound.2 hDCq hCA2 hMC T

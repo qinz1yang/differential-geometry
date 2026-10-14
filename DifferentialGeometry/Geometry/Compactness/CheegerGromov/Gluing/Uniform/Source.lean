@@ -276,13 +276,10 @@ theorem uniform_hat_source_of_composition
   exact
     NetLimitData.uniformHatIdOn (I := I) (X := X) hd P L pb r n rho hrho join
       pointsSeq pSeq radSeq hconn hcomplete hrad hqstar
-      (by simpa [pointsSeq] using hactive_mem)
-      (by simpa [pointsSeq] using hstrict)
-      (by
-        simpa [pointsSeq, decodedCompPoints] using
-          NetLimitData.hat_source_points_of_composition (I := I) (X := X) hd P L pb r n center
-            sourceK U V B Binf A Ainf hconn hKsrc hSsub hsrcK hVopen hB hA
-            hBcont hAcont hid hKU hKV)
+      hactive_mem hstrict
+      (NetLimitData.hat_source_points_of_composition (I := I) (X := X) hd P L pb r n center
+        sourceK U V B Binf A Ainf hconn hKsrc hSsub hsrcK hVopen hB hA
+        hBcont hAcont hid hKU hKV)
 
 omit [Module.Finite ℝ E] in
 theorem uniform_hat_source_self_composition

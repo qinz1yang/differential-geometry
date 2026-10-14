@@ -144,14 +144,13 @@ theorem integral_pullback_metric_energy_variation_eq_zero_of_disk_energy_minimiz
         continuous_zero.continuousOn hUt.measurableSet
     have hbaseA : AEStronglyMeasurable (fun x => A (w x))
         (volume.restrict (Metric.ball (0 : V) a)) := by
-      apply (hAm.comp_aemeasurable hbaseM.aemeasurable).aestronglyMeasurable.congr
-      filter_upwards [hwKa] with x hx
-      exact Set.piecewise_eq_of_mem Ut A 0 (hKUt hx)
+      exact (hAm.comp_aemeasurable hbaseM.aemeasurable).aestronglyMeasurable.congr
+        (hwKa.mono fun x hx => Set.piecewise_eq_of_mem Ut A 0 (hKUt hx))
     have haffA : AEStronglyMeasurable (fun x => A (w x + t • φ x))
         (volume.restrict (Metric.ball (0 : V) a)) := by
-      apply (hAm.comp_aemeasurable haffM.aemeasurable).aestronglyMeasurable.congr
-      filter_upwards [hwKa] with x hx
-      exact Set.piecewise_eq_of_mem Ut A 0 (hbound (w x) hx (φ x) (hPφ x) t htδ).1
+      exact (hAm.comp_aemeasurable haffM.aemeasurable).aestronglyMeasurable.congr
+        (hwKa.mono fun x hx =>
+          Set.piecewise_eq_of_mem Ut A 0 (hbound (w x) hx (φ x) (hPφ x) t htδ).1)
     have hbaseBound : ∀ᵐ x ∂volume.restrict (Metric.ball (0 : V) a), ‖A (w x)‖ ≤ C := by
       filter_upwards [hwKa] with x hx
       simpa only [zero_smul, add_zero] using
@@ -200,7 +199,8 @@ theorem integral_pullback_metric_energy_variation_eq_zero_of_disk_energy_minimiz
           (fderiv ℝ φ x (EuclideanSpace.single j 1)))) = 0 := by
     have hxφ : x ∉ tsupport φ := fun hx' => hx (hφa hx')
     rw [image_eq_zero_of_notMem_tsupport hxφ, fderiv_of_notMem_tsupport ℝ hxφ]
-    simp only [map_zero, zero_apply, mul_zero, add_zero, Finset.sum_const_zero]
+    simp only [ContinuousLinearMap.map_zero, ContinuousLinearMap.zero_apply,
+      mul_zero, add_zero, Finset.sum_const_zero]
   change (∫ x in Metric.ball (0 : V) 1, ∑ j : Fin 2,
     ((fderiv ℝ A (w x) (φ x)) (DeGiorgi.weakGradientColumn hw x j)
       (DeGiorgi.weakGradientColumn hw x j) + 2 * A (w x) (DeGiorgi.weakGradientColumn hw x j)

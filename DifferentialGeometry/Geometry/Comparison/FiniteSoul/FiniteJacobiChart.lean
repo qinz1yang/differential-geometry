@@ -173,14 +173,12 @@ theorem hasDerivAt_chart_jacobi_of_geodesic_family {Γ : E → E →L[ℝ] E →
   have hslice : ∀ (G : ℝ × ℝ → E), DifferentiableAt ℝ (fderiv ℝ G) z₀ →
       HasDerivAt (fun s => fderiv ℝ G (t₀, s) e₁) (fderiv ℝ (fderiv ℝ G) z₀ e₂ e₁) h₀ := by
     intro G hG
-    have h := (hG.hasFDerivAt.comp_hasDerivAt h₀ (hsl z₀)).clm_apply (hasDerivAt_const h₀ e₁)
-    simpa using h
+    exact ((ContinuousLinearMap.apply ℝ E e₁).hasFDerivAt.comp z₀ hG.hasFDerivAt).comp_hasDerivAt
+      h₀ (hsl z₀)
   refine ⟨?_, ?_⟩
-  · have h := hslice Y hDY
-    convert h using 1
+  · refine (hslice Y hDY).congr_deriv ?_
     rw [hsymY e₂ e₁, ← happ Y hDY e₁, hAY.fderiv_eq]
-  · have h := hslice V hDV
-    convert h using 1
+  · refine (hslice V hDV).congr_deriv ?_
     rw [hsymV e₂ e₁, ← happ V hDV e₁, hAV.fderiv_eq]
     -- the directional derivative of `z ↦ −Γ(Y z)(V z, V z)` along `e₁`, through the line `t ↦ (t, h₀)`
     have hYd : DifferentiableAt ℝ Y z₀ := hYev.self_of_nhds

@@ -126,14 +126,62 @@ theorem exists_saddle_minimum_common_coordinates {f : M → ℝ}
                         ∃ K : Set M, IsCompact K ∧ K ⊆ d.target ∩ χ.target ∩ W ∧
                           ∀ t y, y ∉ K → Φ t y = y ∧ (Φ t).symm y = y := by
   classical
-  obtain ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn,
-    ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos,
-    d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield,
-    κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse,
-    W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical,
-    D, hDi, hCs, hCf, hCimage, η, hη, hηδ, hηs, hκsmall, hCsmall, hends⟩ :=
+  obtain ⟨χₚ, χq, hcharts⟩ :=
     exists_saddle_minimum_aligned_coordinates hf hv hp hq hpindex hqindex hγ hunique
       hO hpO hqO hγO hOₚ hpOₚ hOq hqOq
+  have hχₚ0 := hcharts.1
+  have hχₚp := hcharts.2.1
+  have hχq0 := hcharts.2.2.1
+  have hχqq := hcharts.2.2.2.1
+  have hpn := hcharts.2.2.2.2.1
+  have hqn := hcharts.2.2.2.2.2.1
+  obtain ⟨ε, a, b, s₀, δ, side, hflow⟩ := hcharts.2.2.2.2.2.2
+  have hε := hflow.1
+  have hab := hflow.2.1
+  have hδ := hflow.2.2.1
+  obtain ⟨w, hw, hwc, hsupport⟩ := hflow.2.2.2
+  have hwO := hsupport.1
+  obtain ⟨τ, htime⟩ := hsupport.2
+  have hτ := htime.1
+  have hτ₀ := htime.2.1
+  have hτpos := htime.2.2.1
+  obtain ⟨d, hstrip⟩ := htime.2.2.2
+  have hd := hstrip.1
+  have hds := hstrip.2.1
+  have hdt := hstrip.2.2.1
+  have hheight := hstrip.2.2.2.1
+  have hrays := hstrip.2.2.2.2.1
+  have hcentral := hstrip.2.2.2.2.2.1
+  have hover := hstrip.2.2.2.2.2.2.1
+  have hfield := hstrip.2.2.2.2.2.2.2.1
+  obtain ⟨κ, hheightchart⟩ := hstrip.2.2.2.2.2.2.2.2
+  have hκs := hheightchart.1
+  have hκt := hheightchart.2.1
+  have hκ := hheightchart.2.2.1
+  have hκi := hheightchart.2.2.2.1
+  have hκd := hheightchart.2.2.2.2.1
+  have hκimage := hheightchart.2.2.2.2.2.1
+  have hκinverse := hheightchart.2.2.2.2.2.2.1
+  obtain ⟨W₀, W₁, hregions⟩ := hheightchart.2.2.2.2.2.2.2
+  have hW₀ := hregions.1
+  have hW₁ := hregions.2.1
+  have hWdisj := hregions.2.2.1
+  have hWO := hregions.2.2.2.1
+  have hga := hregions.2.2.2.2.1
+  have hgb := hregions.2.2.2.2.2.1
+  have hcritical := hregions.2.2.2.2.2.2.1
+  obtain ⟨D, hcomplex⟩ := hregions.2.2.2.2.2.2.2
+  have hDi := hcomplex.1
+  have hCs := hcomplex.2.1
+  have hCf := hcomplex.2.2.1
+  have hCimage := hcomplex.2.2.2.1
+  obtain ⟨η, hcollar⟩ := hcomplex.2.2.2.2
+  have hη := hcollar.1
+  have hηδ := hcollar.2.1
+  have hηs := hcollar.2.2.1
+  have hκsmall := hcollar.2.2.2.1
+  have hCsmall := hcollar.2.2.2.2.1
+  have hends := hcollar.2.2.2.2.2
   let C := (κ.trans Complex.equivRealProdCLM.symm.toDiffeomorph.toPartialDiffeomorph).trans
     D.toPartialDiffeomorph
   let χ (i : Bool) := if i then χq else χₚ

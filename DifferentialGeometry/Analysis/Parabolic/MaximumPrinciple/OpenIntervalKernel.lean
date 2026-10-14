@@ -242,6 +242,58 @@ theorem exists_smooth_parallel_kernel_on_open_interval
   intro x
   rw [hK x, ← (hApos t ht x).isSymmetric.orthogonal_range, Submodule.orthogonal_orthogonal]
 
+private theorem contDiffOn_time_of_contMDiffOn_spacetimeEndomorphism
+    {J : Set ℝ} (hJopen : IsOpen J)
+    (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M ↦ V x →L[ℝ] V x)⟯)
+    (hA : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
+      (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
+      (fun p : ℝ × M => TotalSpace.mk' (F →L[ℝ] F) p.2 (A p.1 p.2) :
+        ℝ × M → TotalSpace (F →L[ℝ] F) (fun x => V x →L[ℝ] V x))
+      (J ×ˢ (Set.univ : Set M)))
+    (y : M) : ContDiffOn ℝ 1 (fun t ↦ A t y) J := by
+  classical
+  have hAspace := contMDiffOnSpacetimeEndomorphism_of_contMDiffOn_hom_bundle
+    (I := I) (F := F) (V := V) (n := ∞) (A := fun t x => A t x) hA
+  let _ : FiniteDimensional ℝ (V y) := VectorBundle.finiteDimensional ℝ F V y
+  let c : C^∞⟮𝓘(ℝ, ℝ).prod I, ℝ × M; I, M⟯ := ContMDiffMap.snd
+  let _ : TopologicalSpace (TotalSpace F (fun p : ℝ × M => V p.2)) := by
+    change TopologicalSpace (TotalSpace F (c *ᵖ V)); infer_instance
+  let _ : FiberBundle F (fun p : ℝ × M => V p.2) := by
+    change FiberBundle F (c *ᵖ V); infer_instance
+  let _ : VectorBundle ℝ F (fun p : ℝ × M => V p.2) := by
+    change VectorBundle ℝ F (c *ᵖ V); infer_instance
+  let _ : ContMDiffVectorBundle ∞ F (fun p : ℝ × M => V p.2)
+      (𝓘(ℝ, ℝ).prod I) := by
+    change ContMDiffVectorBundle ∞ F (c *ᵖ V) (𝓘(ℝ, ℝ).prod I); infer_instance
+  apply contDiffOn_clm_apply.mpr
+  intro v
+  obtain ⟨w, hw⟩ := ContMDiffSection.exists_eq_at
+    (I := I) (F := F) (V := V) (n := (⊤ : ℕ∞)) y v
+  have hwsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
+      ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, F)) ∞
+      (fun p : ℝ × M => TotalSpace.mk' F p (w p.2) :
+        ℝ × M → TotalSpace F (c *ᵖ V)) (J ×ˢ (Set.univ : Set M)) := by
+    intro p hp
+    let e₀ := trivializationAt F V p.2
+    let e := e₀.pullback c
+    let _ : MemTrivializationAtlas e := ⟨⟨e₀, inferInstance, rfl⟩⟩
+    have hpe : p ∈ e.baseSet := mem_baseSet_trivializationAt F V p.2
+    apply (e.contMDiffWithinAt_section _ hpe).mpr
+    have hwcoord := (e₀.contMDiffAt_section_iff
+      (mem_baseSet_trivializationAt F V p.2)).mp (w.contMDiff p.2)
+    exact (hwcoord.comp p contMDiffAt_snd).contMDiffWithinAt
+  have hAsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
+      ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, F →L[ℝ] F)) ∞
+      (fun p : ℝ × M => TotalSpace.mk' (F →L[ℝ] F) p (A p.1 p.2))
+      (J ×ˢ (Set.univ : Set M)) := hAspace
+  have happ := hAsmooth.clm_bundle_apply hwsmooth
+  have htime := contDiffOn_fixed_spatial_of_contMDiffOn_pullback_section
+    (I := I) (F := F) (V := V)
+    (w := fun p => A p.1 p.2 (w p.2))
+    (hJopen.prod isOpen_univ) happ
+    (x := y) (fun t (ht : t ∈ J) => ⟨ht, mem_univ y⟩)
+  simpa only [hw] using htime.of_le (show (1 : WithTop ℕ∞) ≤ ∞ by simp)
+
 theorem kernel_time_constant_on_open_interval
     {J : Set ℝ}
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -314,48 +366,8 @@ theorem kernel_time_constant_on_open_interval
           reaction' t x (A t x) := by
     intro t ht x
     simpa only [reaction', ite_eq_left ht, heq t ht] using (hevolution t ht x).deriv
-  have hA_time (y : M) : ContDiffOn ℝ 1 (fun t ↦ A t y) J := by
-    let _ : FiniteDimensional ℝ (V y) := VectorBundle.finiteDimensional ℝ F V y
-    let c : C^∞⟮𝓘(ℝ, ℝ).prod I, ℝ × M; I, M⟯ := ContMDiffMap.snd
-    let _ : TopologicalSpace (TotalSpace F (fun p : ℝ × M => V p.2)) := by
-      change TopologicalSpace (TotalSpace F (c *ᵖ V)); infer_instance
-    let _ : FiberBundle F (fun p : ℝ × M => V p.2) := by
-      change FiberBundle F (c *ᵖ V); infer_instance
-    let _ : VectorBundle ℝ F (fun p : ℝ × M => V p.2) := by
-      change VectorBundle ℝ F (c *ᵖ V); infer_instance
-    let _ : ContMDiffVectorBundle ∞ F (fun p : ℝ × M => V p.2)
-        (𝓘(ℝ, ℝ).prod I) := by
-      change ContMDiffVectorBundle ∞ F (c *ᵖ V) (𝓘(ℝ, ℝ).prod I); infer_instance
-    apply contDiffOn_clm_apply.mpr
-    intro v
-    obtain ⟨w, hw⟩ := ContMDiffSection.exists_eq_at
-      (I := I) (F := F) (V := V) (n := (⊤ : ℕ∞)) y v
-    have hwsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
-        ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, F)) ∞
-        (fun p : ℝ × M => TotalSpace.mk' F p (w p.2) :
-          ℝ × M → TotalSpace F (c *ᵖ V)) (J ×ˢ (Set.univ : Set M)) := by
-      intro p hp
-      let e₀ := trivializationAt F V p.2
-      let e := e₀.pullback c
-      let _ : MemTrivializationAtlas e := ⟨⟨e₀, inferInstance, rfl⟩⟩
-      have hpe : p ∈ e.baseSet := mem_baseSet_trivializationAt F V p.2
-      apply (e.contMDiffWithinAt_section _ hpe).mpr
-      have hwcoord := (e₀.contMDiffAt_section_iff
-        (mem_baseSet_trivializationAt F V p.2)).mp (w.contMDiff p.2)
-      convert (hwcoord.comp p contMDiffAt_snd).contMDiffWithinAt using 1
-      funext y
-      rfl
-    have hAsmooth : ContMDiffOn (𝓘(ℝ, ℝ).prod I)
-        ((𝓘(ℝ, ℝ).prod I).prod 𝓘(ℝ, F →L[ℝ] F)) ∞
-        (fun p : ℝ × M => TotalSpace.mk' (F →L[ℝ] F) p (A p.1 p.2))
-        (J ×ˢ (Set.univ : Set M)) := hAspace
-    have happ := hAsmooth.clm_bundle_apply hwsmooth
-    have htime := contDiffOn_fixed_spatial_of_contMDiffOn_pullback_section
-      (I := I) (F := F) (V := V)
-      (w := fun p => A p.1 p.2 (w p.2))
-      (hJopen.prod isOpen_univ) happ
-      (x := y) (fun t (ht : t ∈ J) => ⟨ht, mem_univ y⟩)
-    simpa only [hw] using htime.of_le (show (1 : WithTop ℕ∞) ≤ ∞ by simp)
+  have hA_time (y : M) : ContDiffOn ℝ 1 (fun t ↦ A t y) J :=
+    contDiffOn_time_of_contMDiffOn_spacetimeEndomorphism hJopen A hA y
   obtain ⟨a, b, has, hbt, hsub⟩ :=
     exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ hs ht
   exact kernel_time_constant_of_constant_range_rank g cov' hcov' A

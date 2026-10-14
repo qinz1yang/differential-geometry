@@ -663,44 +663,31 @@ theorem SmoothDisk.boundaryCurvatureDensity_comp_diffeomorph [I.Boundaryless]
         (Diffeomorph.pullbackMetricCross g Φ.symm) (γ.postcomposeDiffeomorph Φ) sigma
         htrace' x =
       u.boundaryCurvatureDensity g γ sigma htrace x := by
+  have hp : γ (sigma.lift x) = u.map (diskBoundary (x : Surgery.Topology.Circle)) := by
+    rw [← sigma.lift_eq x]
+    exact (htrace (x : Surgery.Topology.Circle)).symm
+  have hnat := CurveMap.curvatureVector_postcomposeDiffeomorph (fun θ _ => γ θ) Φ (fun _ => g)
+    (CurveMap.smoothOn_regularLoop γ hγ)
+    (CurveMap.immersedOn_regularLoop γ himm) (sigma.lift x) 0
+  have hW : CurveMap.curvatureVector (fun θ _ => (γ.postcomposeDiffeomorph Φ) θ)
+        (fun _ => Diffeomorph.pullbackMetricCross g Φ.symm) (sigma.lift x) 0 =
+      mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (u.map (diskBoundary (x : Surgery.Topology.Circle)))
+        (CurveMap.curvatureVector (fun θ _ => γ θ) (fun _ => g) (sigma.lift x) 0) :=
+    hnat.trans (congrArg (fun p : Q => (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) p
+      (CurveMap.curvatureVector (fun θ _ => γ θ) (fun _ => g) (sigma.lift x) 0) : E)) hp)
   rw [SmoothDisk.boundaryCurvatureDensity_eq (u := SmoothDisk.compDiffeomorph Φ u)
         (g := Diffeomorph.pullbackMetricCross g Φ.symm) (γ := γ.postcomposeDiffeomorph Φ)
         (sigma := sigma) (htrace := htrace') (x := x),
       SmoothDisk.boundaryCurvatureDensity_eq (u := u) (g := g) (γ := γ) (sigma := sigma)
         (htrace := htrace) (x := x)]
   simp only []
-  have hW : CurveMap.curvatureVector (fun θ _ => (γ.postcomposeDiffeomorph Φ) θ)
-        (fun _ => Diffeomorph.pullbackMetricCross g Φ.symm) (sigma.lift x) 0 =
-      mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (u.map (diskBoundary (x : Surgery.Topology.Circle)))
-        (CurveMap.curvatureVector (fun θ _ => γ θ) (fun _ => g) (sigma.lift x) 0) := by
-    have hnat := CurveMap.curvatureVector_postcomposeDiffeomorph (fun θ _ => γ θ) Φ (fun _ => g)
-      (CurveMap.smoothOn_regularLoop γ hγ)
-      (CurveMap.immersedOn_regularLoop γ himm) (sigma.lift x) 0
-    refine hnat.trans ?_
-    have key : ∀ X : TangentSpace I (γ (sigma.lift x)),
-        (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (γ (sigma.lift x)) X : E) =
-          (mfderiv I 𝓘(ℝ, E) (Φ : Q → A)
-            (u.map (diskBoundary (x : Surgery.Topology.Circle))) X : E) := by
-      intro X
-      rw [show γ (sigma.lift x) = u.map (diskBoundary (x : Surgery.Topology.Circle)) from by
-        rw [← sigma.lift_eq x]
-        exact (htrace (x : Surgery.Topology.Circle)).symm]
-    exact key _
   rw [hW, SmoothDisk.comp_diffeomorph_map, SmoothDisk.inwardConormal_comp_diffeomorph,
     SmoothDisk.boundarySpeed_comp_diffeomorph]
-  rw [show (Diffeomorph.pullbackMetricCross g Φ.symm).inner
-        (Φ (u.map (diskBoundary (x : Surgery.Topology.Circle))))
-        (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (u.map (diskBoundary (x : Surgery.Topology.Circle)))
-          (CurveMap.curvatureVector (fun θ _ => γ θ) (fun _ => g) (sigma.lift x) 0))
-        (mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (u.map (diskBoundary (x : Surgery.Topology.Circle)))
-          (u.inwardConormal g (diskBoundary (x : Surgery.Topology.Circle)))) =
-      g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
-        (CurveMap.curvatureVector (fun θ _ => γ θ) (fun _ => g) (sigma.lift x) 0)
-        (u.inwardConormal g (diskBoundary (x : Surgery.Topology.Circle))) from
-    Diffeomorph.inner_pullbackMetricCross_comp (Φ := Φ) (g := g)
-      (p := u.map (diskBoundary (x : Surgery.Topology.Circle)))
-      (v := CurveMap.curvatureVector (fun θ _ => γ θ) (fun _ => g) (sigma.lift x) 0)
-      (w := u.inwardConormal g (diskBoundary (x : Surgery.Topology.Circle)))]
+  exact congrArg (fun a : ℝ => a * u.boundarySpeed g x)
+    (Diffeomorph.inner_pullbackMetricCross_comp g Φ
+      (u.map (diskBoundary (x : Surgery.Topology.Circle)))
+      (CurveMap.curvatureVector (fun θ _ => γ θ) (fun _ => g) (sigma.lift x) 0)
+      (u.inwardConormal g (diskBoundary (x : Surgery.Topology.Circle))))
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [IsManifold 𝓘(ℝ, E) ∞ A] in
 theorem loopVelocity_postcomposeDiffeomorph

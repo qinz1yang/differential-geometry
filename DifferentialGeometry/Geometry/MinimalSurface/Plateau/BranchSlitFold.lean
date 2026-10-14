@@ -313,6 +313,11 @@ private theorem slit_fold_contradiction
   change EqOn (diskExtension d) (diskExtension u ∘ ψ₁) (closedHalfDisk 0 (1 / 4)) →
     EqOn (diskExtension d ∘ conj) (diskExtension u ∘ ψ₂) (closedHalfDisk 0 (1 / 4)) → False
   intro hF₁ hF₂
+  have hinj_of_eq : ∀ {D₁ D₂ : ℂ →L[ℝ] E}, D₁ = D₂ →
+      Function.Injective D₂ → Function.Injective D₁ := by
+    intro D₁ D₂ hD hi
+    cases hD
+    exact hi
   have hquarter : (0 : ℝ) < 1 / 4 := by norm_num
   have hzbuffer : (0 : ℂ) ∈ Metric.closedBall (0 : ℂ) (2 * (1 / 4 : ℝ)) := by
     simp only [Metric.mem_closedBall, dist_self]
@@ -337,27 +342,21 @@ private theorem slit_fold_contradiction
     (fun _ hz => (hHsrc hz).1) htarget₁
   obtain ⟨hreg₂, hi₂⟩ := slit_fold_sheet_regular hu.smoothInterior ψ₂ hrank₂ hquarter
     (fun _ hz => (hHsrc hz).2) htarget₂
-  have hd₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension d)
+  have hd₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (↑(⊤ : ℕ∞) : ℕ∞ω) (diskExtension d)
       (closedHalfDisk 0 (1 / 4)) := hreg₁.congr hF₁
-  have hd₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension d ∘ conj)
+  have hd₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (↑(⊤ : ℕ∞) : ℕ∞ω) (diskExtension d ∘ conj)
       (closedHalfDisk 0 (1 / 4)) := hreg₂.congr hF₂
   have hdi₁ : ∀ z ∈ closedHalfDisk 0 (1 / 4), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk 0 (1 / 4)) z) := by
     intro z hz
     have hD := slit_fold_mfderivWithin_congr (E := E) hF₁ hz
-    intro x y hxy
-    apply hi₁ z hz
-    exact (congrArg (fun L : ℂ →L[ℝ] E => L x) hD).symm.trans
-      (hxy.trans (congrArg (fun L : ℂ →L[ℝ] E => L y) hD))
+    exact hinj_of_eq hD (hi₁ z hz)
   have hdi₂ : ∀ z ∈ closedHalfDisk 0 (1 / 4), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj)
         (closedHalfDisk 0 (1 / 4)) z) := by
     intro z hz
     have hD := slit_fold_mfderivWithin_congr (E := E) hF₂ hz
-    intro x y hxy
-    apply hi₂ z hz
-    exact (congrArg (fun L : ℂ →L[ℝ] E => L x) hD).symm.trans
-      (hxy.trans (congrArg (fun L : ℂ →L[ℝ] E => L y) hD))
+    exact hinj_of_eq hD (hi₂ z hz)
   have hzero : (0 : ℂ) ∈ closedHalfDisk 0 (1 / 4) := by
     refine ⟨(show 0 ≤ (0 : ℂ).im from le_rfl), ?_⟩
     simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_self] using hquarter.le
@@ -367,9 +366,13 @@ private theorem slit_fold_contradiction
     change (fun x y : E => x + y)
       (inwardConormalWithin g (diskExtension d) (closedHalfDisk 0 (1 / 4)) 0)
       (inwardConormalWithin g (diskExtension d ∘ conj) (closedHalfDisk 0 (1 / 4)) 0) ≠ 0
-    rw [slit_fold_conormal_congr g hF₁ hzero, slit_fold_conormal_congr g hF₂ hzero]
-    exact hnonzero
-  have hdcenter : diskExtension d 0 ∈ interior (Set.univ : Set M) := by simp
+    intro hzeroFold
+    apply hnonzero
+    exact (congrArg₂ (fun x y : E => x + y)
+      (slit_fold_conormal_congr g hF₁ hzero)
+      (slit_fold_conormal_congr g hF₂ hzero)).symm.trans hzeroFold
+  have hdcenter : diskExtension d 0 ∈ interior (Set.univ : Set M) := by
+    simp only [interior_univ, mem_univ]
   have hopenClosed : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ closedHalfDisk 0 (1 / 4) :=
     fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩
   have hψsrc : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ ψ₁.source ∩ ψ₂.source :=
@@ -382,9 +385,9 @@ private theorem slit_fold_contradiction
       (ψ₂.contMDiffOn_toFun.mono (fun _ hz => (hψsrc hz).2))
       (fun _ hz => htarget₁ (ψ₁.map_source' (hψsrc hz).1))
       (fun _ hz => htarget₂ (ψ₂.map_source' (hψsrc hz).2))
-      (fun _ hz => ((ψ₁.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsrc hz).1).mfderivToContinuousLinearEquiv
+      (fun _ hz => ((ψ₁.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (↑(⊤ : ℕ∞) : ℕ∞ω) (hψsrc hz).1).mfderivToContinuousLinearEquiv
         (by simp)).bijective)
-      (fun _ hz => ((ψ₂.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsrc hz).2).mfderivToContinuousLinearEquiv
+      (fun _ hz => ((ψ₂.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (↑(⊤ : ℕ∞) : ℕ∞ω) (hψsrc hz).2).mfderivToContinuousLinearEquiv
         (by simp)).bijective)
       (hF₁.mono hopenClosed) (hF₂.mono hopenClosed) hdcenter hfold
   have hopen : Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im} ⊆
@@ -406,7 +409,9 @@ private theorem slit_fold_contradiction
   obtain ⟨w, K, hwLip, hwtrace, _, hwarea⟩ :=
     exists_disk_area_lt_of_chart_fold_divergence_neg g v hvLip χ (by simp) hχsrc hχinside
       (Set.subset_univ _) Φ hΦ hΦzero Y hY hvelocity 0 r
-      (by simp only [Complex.ofReal_zero, norm_zero, zero_add]; linarith)
+      (by
+        simp only [Complex.ofReal_zero, norm_zero, zero_add]
+        exact hrsmall.trans_lt (by norm_num))
       hfix hΦW (hd₁.mono (hopen.trans hopenClosed)) (hd₂.mono (hopen.trans hopenClosed))
       hrankd₁ hrankd₂ hnegative
   have hwJordan : DiskWeakJordanTrace γ w := by

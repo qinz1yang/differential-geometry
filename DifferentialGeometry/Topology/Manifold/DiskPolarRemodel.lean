@@ -254,10 +254,10 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     have hz0 : (z : EuclideanSpace ℝ (Fin (m + 1))) ≠ 0 := by
       intro h
       rw [h, norm_zero] at hz
-      linarith
+      linarith only [hz, hδ₀1]
     have habs : |‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ - 1| < δ₀' := by
-      rw [abs_sub_comm, abs_of_nonneg (by linarith)]
-      linarith [min_le_left δ₀' (1 / 2)]
+      rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hz1)]
+      linarith only [hz, hδ₀def, min_le_left δ₀' (1 / 2)]
     have hzU : (z : EuclideanSpace ℝ (Fin (m + 1))) ∈ U :=
       hthick (mem_thickening_sphere_of_abs_norm_sub_one_lt hz0 habs)
     rw [← hUs]
@@ -265,24 +265,24 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
   -- 2. the cut-off and the half-space extension `G`
   set a : ℝ := 1 - δ₀ / 2 with hadef
   set b : ℝ := 1 - δ₀ / 4 with hbdef
-  have ha0 : 0 < a := by rw [hadef]; linarith
-  have hab : a < b := by rw [hadef, hbdef]; linarith
+  have ha0 : 0 < a := by rw [hadef]; linarith only [hδ₀1]
+  have hab : a < b := by rw [hadef, hbdef]; linarith only [hδ₀]
   let χ : EuclideanSpace ℝ (Fin (m + 1)) → ℝ :=
     fun x => Real.smoothTransition ((‖x‖ ^ 2 - a ^ 2) / (b ^ 2 - a ^ 2))
   have hχs : ContDiff ℝ ∞ χ := by
     refine Real.smoothTransition.contDiff.comp ?_
     exact ((contDiff_norm_sq ℝ).sub contDiff_const).div_const _
-  have hba2 : 0 < b ^ 2 - a ^ 2 := by nlinarith
+  have hba2 : 0 < b ^ 2 - a ^ 2 := by nlinarith only [ha0, hab]
   have hχ1 : ∀ x : EuclideanSpace ℝ (Fin (m + 1)), b ≤ ‖x‖ → χ x = 1 := by
     intro x hx
     apply Real.smoothTransition.one_of_one_le
     rw [le_div_iff₀ hba2]
-    nlinarith [norm_nonneg x]
+    nlinarith only [hx, norm_nonneg x, ha0, hab]
   have hχ0 : ∀ x : EuclideanSpace ℝ (Fin (m + 1)), ‖x‖ ≤ a → χ x = 0 := by
     intro x hx
     apply Real.smoothTransition.zero_of_nonpos
     apply div_nonpos_of_nonpos_of_nonneg _ hba2.le
-    nlinarith [norm_nonneg x]
+    nlinarith only [hx, norm_nonneg x, ha0]
   let ũ : ClosedCell (m + 1) → ℝ := fun z => χ (z : EuclideanSpace ℝ (Fin (m + 1))) • u z
   have hval : ContMDiff (𝓡∂ (m + 1)) (𝓡 (m + 1)) ∞
       (Subtype.val : ClosedCell (m + 1) → EuclideanSpace ℝ (Fin (m + 1))) :=
@@ -293,7 +293,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     · exact ((hχs.contMDiff.comp hval) z).smul ((hu z hz).contMDiffAt (hW.mem_nhds hz))
     · have hza : ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ < a := by
         by_contra h
-        exact hz (hcollar z (by push Not at h; linarith))
+        exact hz (hcollar z (by push Not at h; linarith only [h, hadef, hδ₀]))
       have hev : ũ =ᶠ[𝓝 z] fun _ => (0 : ℝ) := by
         have hop : IsOpen {w : ClosedCell (m + 1) | ‖(w : EuclideanSpace ℝ (Fin (m + 1)))‖ < a} :=
           isOpen_lt (continuous_norm.comp continuous_subtype_val) continuous_const
@@ -317,7 +317,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     rw [h, hχ1 _ hz, one_smul]
   have hGc : ∀ y : EuclideanSpace ℝ (Fin (m + 1)), ‖y‖ = 1 → G y = c := by
     intro y hy
-    have h1 := hGeq ⟨y, hy.le⟩ (by change b ≤ ‖y‖; rw [hy, hbdef]; linarith)
+    have h1 := hGeq ⟨y, hy.le⟩ (by change b ≤ ‖y‖; rw [hy, hbdef]; linarith only [hδ₀])
     rw [huc ⟨y, hy.le⟩ hy] at h1
     exact h1
   -- 3. regularity of `G` on the sphere
@@ -331,7 +331,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       have hxb : xc ∈ {w : ClosedCell (m + 1) | b < ‖(w : EuclideanSpace ℝ (Fin (m + 1)))‖} := by
         change b < ‖x‖
         rw [hx, hbdef]
-        linarith
+        linarith only [hδ₀]
       filter_upwards [hop.mem_nhds hxb] with w hw
       exact (hGeq w hw.le).symm
     have h0' : fderiv ℝ G (xc : EuclideanSpace ℝ (Fin (m + 1))) = 0 := h0
@@ -375,7 +375,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     intro x hx
     change |G x - c| < κ / 2
     rw [hGc x (mem_sphere_zero_iff_norm.mp hx), sub_self, abs_zero]
-    linarith
+    linarith only [hκ]
   obtain ⟨δ₁', hδ₁', hthick₁⟩ :=
     (isCompact_sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1).exists_thickening_subset_open hO₁ hSO₁
   set δ₁ := min δ₁' (δ₀ / 4) with hδ₁def
@@ -390,16 +390,16 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       intro h0
       have := hz.1
       rw [h0, norm_zero] at this
-      linarith
-    refine ⟨hz0, ?_, by rw [hbdef]; linarith [hz.1]⟩
+      linarith only [this, hδ₁4, hδ₀1]
+    refine ⟨hz0, ?_, by rw [hbdef]; linarith only [hz.1, hδ₁4]⟩
     have habs : |‖z‖ - 1| < δ₁' := by
       rw [abs_lt]
-      constructor <;> linarith [hz.1, hz.2, min_le_left δ₁' (δ₀ / 4)]
+      constructor <;> linarith only [hz.1, hz.2, hδ₁def, min_le_left δ₁' (δ₀ / 4)]
     exact hthick₁ (mem_thickening_sphere_of_abs_norm_sub_one_lt hz0 habs)
   have hSAnn : sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ⊆ Ann := by
     intro x hx
     have hx1 := mem_sphere_zero_iff_norm.mp hx
-    exact ⟨by rw [hx1]; linarith, by rw [hx1]; linarith⟩
+    exact ⟨by rw [hx1]; linarith only [hδ₁], by rw [hx1]; linarith only [hδ₁]⟩
   have hpos : ∀ z ∈ Ann, 0 ≤ 1 + κ⁻¹ * (G z - c) := by
     intro z hz
     have h1 := (abs_lt.mp (hAnnp z hz).2.1).1
@@ -407,7 +407,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       mul_le_mul_of_nonneg_right h1.le (inv_pos.mpr hκ).le
     have h3 : -(κ / 2) * κ⁻¹ = -(1 / 2) := by field_simp
     rw [h3] at h2
-    linarith [mul_comm (G z - c) κ⁻¹]
+    linarith only [h2, mul_comm (G z - c) κ⁻¹]
   -- 6. the inverse germ `F`
   let φA := DifferentialGeometry.Topology.PartialDiffeomorph.restrict φ Ann hAnn
   have hφAapp : ∀ z, φA z = h z := fun z => congrFun hφh z
@@ -444,7 +444,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       exact hw1 (mem_ball_zero_iff.mpr (lt_of_not_ge hcon))
     obtain ⟨hz0, -, hzb'⟩ := hAnnp _ hzA
     have hzW : (⟨F w, hz1.le⟩ : ClosedCell (m + 1)) ∈ W :=
-      hcollar _ (by change 1 - δ₀ < ‖F w‖; rw [hbdef] at hzb'; linarith)
+      hcollar _ (by change 1 - δ₀ < ‖F w‖; rw [hbdef] at hzb'; linarith only [hzb', hδ₀])
     have hGz : G (F w) ≤ c := by
       rw [show G (F w) = u ⟨F w, hz1.le⟩ from hGeq ⟨F w, hz1.le⟩ hzb']
       exact hule _ hzW
@@ -455,9 +455,9 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       exact h1
     have hGz' : G (F w) = c := by
       have hk : 0 < κ⁻¹ := inv_pos.mpr hκ
-      have h1 : 0 ≤ κ⁻¹ * (G (F w) - c) := by linarith
-      have h2 : 0 ≤ G (F w) - c := nonneg_of_mul_nonneg_right (by linarith [mul_comm κ⁻¹ (G (F w) - c)]) hk
-      linarith
+      have h1 : 0 ≤ κ⁻¹ * (G (F w) - c) := by linarith only [hw1', hnw]
+      have h2 : 0 ≤ G (F w) - c := nonneg_of_mul_nonneg_right h1 hk
+      linarith only [h2, hGz]
     set n := ‖F w‖⁻¹ • F w with hndef
     have hn1 : ‖n‖ = 1 := by
       rw [hndef, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz0)]
@@ -469,7 +469,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       apply φ.toPartialEquiv.injOn hzφ hnφ
       rw [hφh, hhz', hhS n hn1]
     have : ‖F w‖ = 1 := by rw [heq, hn1]
-    linarith
+    linarith only [this, hz1]
   -- 7. the ambient isotopy and the cell diffeomorphism
   have hOo : IsOpen {x : EuclideanSpace ℝ (Fin (m + 1)) | 1 - η < ‖x‖} :=
     isOpen_lt continuous_const continuous_norm
@@ -477,7 +477,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
       {x : EuclideanSpace ℝ (Fin (m + 1)) | 1 - η < ‖x‖} := fun x hx => by
     change 1 - η < ‖x‖
     rw [mem_sphere_zero_iff_norm.mp hx]
-    linarith
+    linarith only [hη0]
   obtain ⟨V, hVo, hSV, hVF, Φ, -, -, -, hΦ1, hfixΦ, hball, L, -, hLO, hLid⟩ :=
     F.exists_contDiff_compact_isotopy_eqOn_sphere_neighborhood_of_mapsTo_compl_ball one_pos hSF
       hFfix hFmap hOo hSO
@@ -486,7 +486,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
   let ψ := closedCellDiffeomorph (m := m) (Φ 1) (hball 1 ⟨zero_le_one, le_rfl⟩)
   set δ : ℝ := min δ₂ (η / 2) with hδdef
   have hδ0 : 0 < δ := lt_min hδ₂ (by positivity)
-  have hδη : δ < η := (min_le_right _ _).trans_lt (by linarith)
+  have hδη : δ < η := (min_le_right _ _).trans_lt (by linarith only [hη0])
   have hδ2 : δ ≤ δ₂ := min_le_left _ _
   refine ⟨δ, hδ0, hδη, ψ, ?_, ?_, ?_⟩
   · intro z hz
@@ -494,18 +494,18 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     have hz0 : (z : EuclideanSpace ℝ (Fin (m + 1))) ≠ 0 := by
       intro h0
       rw [h0, norm_zero] at hz
-      linarith [min_le_right δ₂ (η / 2)]
+      linarith only [hz, hδdef, hη1, min_le_right δ₂ (η / 2)]
     have hzV : (z : EuclideanSpace ℝ (Fin (m + 1))) ∈ V :=
       hthickV (mem_thickening_sphere_of_abs_norm_sub_one_lt hz0 (by
-        rw [abs_sub_comm, abs_of_nonneg (by linarith)]
-        linarith))
+        rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hz1)]
+        linarith only [hz, hδ2]))
     have hψz : ((ψ z : ClosedCell (m + 1)) : EuclideanSpace ℝ (Fin (m + 1))) = F z := hΦ1 hzV
     obtain ⟨-, hFA, hhF⟩ := hFspec _ (hVF hzV)
     obtain ⟨hF0, -, hFb⟩ := hAnnp _ hFA
     have hψb : b ≤ ‖((ψ z : ClosedCell (m + 1)) : EuclideanSpace ℝ (Fin (m + 1)))‖ := by
       rw [hψz]
       exact hFb
-    refine ⟨hcollar _ (by rw [hbdef] at hψb; linarith), ?_⟩
+    refine ⟨hcollar _ (by rw [hbdef] at hψb; linarith only [hψb, hδ₀]), ?_⟩
     rw [← hGeq _ hψb, hψz]
     have hnz : ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ = 1 + κ⁻¹ * (G (F z) - c) := by
       have h1 := norm_boundaryPolarMap (κ := κ) hF0 (hpos _ hFA)
@@ -523,7 +523,7 @@ theorem exists_closedCellDiffeomorph_polar {m : ℕ} {u : ClosedCell (m + 1) →
     have hzL : (z : EuclideanSpace ℝ (Fin (m + 1))) ∈ Lᶜ := fun hL => by
       have := hLO hL
       change 1 - η < ‖(z : EuclideanSpace ℝ (Fin (m + 1)))‖ at this
-      linarith
+      linarith only [this, hz]
     exact (hLid 1).1 hzL
 
 /-- **R1 item (3) (review 44): polar re-modelling of a disk along an arbitrary regular

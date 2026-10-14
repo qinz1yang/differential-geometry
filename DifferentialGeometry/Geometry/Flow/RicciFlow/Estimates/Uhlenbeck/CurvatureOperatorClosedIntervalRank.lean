@@ -86,12 +86,12 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
   have hmid : T / 2 ∈ Ioo 0 T := ⟨half_pos hT, half_lt_self hT⟩
   let cov := fun t => if ht : t ∈ Ioo 0 T then (pull t ht).exteriorPower 2
     else (pull (T / 2) hmid).exteriorPower 2
-  have hcovsmooth : ∀ t ∈ Ioo 0 T, ContMDiffCovariantDerivative (cov t) ∞ := by
-    intro t ht
-    simpa only [cov, dite_eq_left ht, pull] using (hp t ht).1
-  have hcovmetric : ∀ t ∈ Ioo 0 T, (cov t).IsMetricCompatible := by
-    intro t ht
-    simpa only [cov, dite_eq_left ht, pull] using (hp t ht).2.1
+  have hcoveq (t : ℝ) (ht : t ∈ Ioo 0 T) :
+      cov t = (pull t ht).exteriorPower 2 := dite_eq_left ht
+  have hcovsmooth (t : ℝ) (ht : t ∈ Ioo 0 T) :=
+    (hcoveq t ht).symm ▸ (hp t ht).1
+  have hcovmetric (t : ℝ) (ht : t ∈ Ioo 0 T) :=
+    (hcoveq t ht).symm ▸ (hp t ht).2.1
   have hApos : ∀ t ∈ Icc 0 T, ∀ x, (A t x).IsPositive := by
     intro t ht x
     rw [hA t ht x]
@@ -99,12 +99,10 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
       ⟨metricRm04At (S.family.metric t) x,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩
       (hR t ht x) (ι t x).toContinuousLinearMap
-  have hevolution : ∀ t ∈ Ioo 0 T, ∀ x, HasDerivAt (fun s => A s x)
-      (rawBundleEndomorphismConnLap (S.family.metric t) (cov t) (fun y => A t y) x +
-        (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap) t := by
-    intro t ht x
-    have hd := (hp t ht).2.2 A (fun s hs y => hA s (hsub hs) y) x
-    simpa only [cov, dite_eq_left ht, pull] using hd.hasDerivAt (isOpen_Ioo.mem_nhds ht)
+  have hevolution (t : ℝ) (ht : t ∈ Ioo 0 T) (x : M) :=
+    (hcoveq t ht).symm ▸
+      ((hp t ht).2.2 A (fun s hs y => hA s (hsub hs) y) x).hasDerivAt
+        (isOpen_Ioo.mem_nhds ht)
   have hrank := DifferentialGeometry.Analysis.Parabolic.curvatureOperator_rank_spatially_constant_and_locally_constant_from_left_on_Icc
       S.family.metric cov hT hg hcovsmooth hcovmetric A hApos hAcont hevolution
   have hArank (t : ℝ) (ht : t ∈ Icc 0 T) (x : M) :

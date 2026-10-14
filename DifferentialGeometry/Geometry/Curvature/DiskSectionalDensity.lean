@@ -43,26 +43,23 @@ theorem contDiffOn_diskMapCurvatureNumerator
       (fun z => TotalSpace.mk' E (U z) (diskMapPartial (E := E) U z v)) s :=
     contMDiffOn_source_partial hs hU (by simp) v
   intro z hz
+  have hVone := hV 1 z hz
+  have hVI := hV Complex.I z hz
   have hR : ContMDiffWithinAt 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
       (fun q => TotalSpace.mk' E (U q)
         (riemannOp (LeviCivita g) (U q) (diskMapPartial U q 1)
           (diskMapPartial U q Complex.I) (diskMapPartial U q Complex.I))) s z := by
-    apply ContMDiffWithinAt.clm_bundle_apply (F₁ := E) (F₂ := E)
-    · apply ContMDiffWithinAt.clm_bundle_apply (F₁ := E) (F₂ := E →L[ℝ] E)
-      · apply ContMDiffWithinAt.clm_bundle_apply (F₁ := E) (F₂ := E →L[ℝ] E →L[ℝ] E)
-        · exact (riemannOp_section_contMDiff g).contMDiffAt.comp_contMDiffWithinAt z (hU z hz)
-        · exact hV 1 z hz
-      · exact hV Complex.I z hz
-    · exact hV Complex.I z hz
+    refine ContMDiffWithinAt.clm_bundle_apply (F₁ := E) (F₂ := E) ?_ hVI
+    refine ContMDiffWithinAt.clm_bundle_apply (F₁ := E) (F₂ := E →L[ℝ] E) ?_ hVI
+    refine ContMDiffWithinAt.clm_bundle_apply (F₁ := E) (F₂ := E →L[ℝ] E →L[ℝ] E) ?_ hVone
+    exact (riemannOp_section_contMDiff g).contMDiffAt.comp_contMDiffWithinAt z (hU z hz)
   have hscalar : ContMDiffWithinAt 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, ℝ)) ∞
       (fun q => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) (U q)
         (g.inner (U q) (diskMapPartial U q 1)
           (riemannOp (LeviCivita g) (U q) (diskMapPartial U q 1)
             (diskMapPartial U q Complex.I) (diskMapPartial U q Complex.I)))) s z := by
-    apply ContMDiffWithinAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E)
-    · exact g.contMDiff.contMDiffAt.comp_contMDiffWithinAt z (hU z hz)
-    · exact hV 1 z hz
-    · exact hR
+    refine ContMDiffWithinAt.clm_bundle_apply₂ (F₁ := E) (F₂ := E) ?_ hVone hR
+    exact g.contMDiff.contMDiffAt.comp_contMDiffWithinAt z (hU z hz)
   exact (contMDiffWithinAt_totalSpace.mp hscalar).2.contDiffWithinAt
 
 

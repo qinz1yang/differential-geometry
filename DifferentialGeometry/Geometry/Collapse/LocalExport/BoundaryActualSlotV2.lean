@@ -135,7 +135,8 @@ theorem edgeBTag_notMem_stageTagsV2_two_BAUGD (j : S.EdgeIdx_BAUGD) :
 /-- The slim tags are tags of every stage. -/
 theorem slimTag_mem_stageTagsV2_BAUGD (st : Fin 3) (j : S.SlimIdx_BAUGD) :
     (.inr (.inl j) : S.IntTag_BAUGA) ∈ S.stageTagsV2_BAUGD st := by
-  fin_cases st
+  refine Fin.cases ?_
+    (fun i => Fin.cases ?_ (fun k => Fin.cases ?_ (fun q => Fin.elim0 q) k) i) st
   · exact Finset.mem_univ _
   · exact mem_stageTagsV2_one_BAUGD.mpr rfl
   · exact mem_stageTagsV2_two_BAUGD.mpr rfl

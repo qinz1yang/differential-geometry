@@ -928,10 +928,13 @@ private theorem parameterDerivative_field_lift_of_forcing_lift :
   have hder : Dh.compLpL 2 (timeMeasure T) field = V :=
     (parameterDerivative_duhamel_vector_eq g₀ 0 hT gforce).1
   have hi := heatDuhamel_zero_inclusion_eq_maximalRegularity g₀ hT FH
-  change J₂.compLpL 2 (timeMeasure T) _ =
-    maximalRegularityDuhamelVectorField hT 0 (J₀.compLpL 2 (timeMeasure T) FH) at hi
-  rw [← hG] at hi
-  exact hder.trans hi.symm
+  have hmap : V = maximalRegularityDuhamelVectorField
+      (g := g₀) (r := 0) (s := 0) (a := ((0 : ℕ) : ℝ))
+        hT 0 (J₀.compLpL 2 (timeMeasure T) FH) :=
+    congrArg (fun F : timeL2 (CircleHsPi g₀ (Fin n) ((0 : ℕ) : ℝ)) T =>
+      maximalRegularityDuhamelVectorField
+        (g := g₀) (r := 0) (s := 0) (a := ((0 : ℕ) : ℝ)) hT 0 F) hG
+  exact hder.trans (hmap.trans hi.symm)
 
 end
 

@@ -955,10 +955,8 @@ theorem movingMetricDifferenceNormSq_smooth
   intro p hp
   let x₀ : M := p.2
   let e := trivializationAt E (TangentSpace I : M → Type _) x₀
-  let b : Module.Basis (Fin (Module.finrank Real E)) Real E := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
   have hx : x₀ ∈ e.baseSet := by
-    simpa only [e, x₀] using
-      mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) p.2
+    exact mem_baseSet_trivializationAt E (TangentSpace I : M → Type _) p.2
   let G₀ : Real × M →
       Matrix (Fin (Module.finrank Real E)) (Fin (Module.finrank Real E)) Real :=
     fun q ↦ DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₀ q.1) x₀ q.2
@@ -968,15 +966,13 @@ theorem movingMetricDifferenceNormSq_smooth
   have hG₀ (i j : Fin (Module.finrank Real E)) :
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun q ↦ G₀ q i j) p := by
-    simpa only [G₀] using
-      (h₀ x₀ i j).contMDiffAt
-        ((hU.prod e.open_baseSet).mem_nhds ⟨hp.1, hx⟩)
+    exact (h₀ x₀ i j).contMDiffAt
+      ((hU.prod e.open_baseSet).mem_nhds ⟨hp.1, hx⟩)
   have hG₁ (i j : Fin (Module.finrank Real E)) :
       ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun q ↦ G₁ q i j) p := by
-    simpa only [G₁] using
-      (h₁ x₀ i j).contMDiffAt
-        ((hU.prod e.open_baseSet).mem_nhds ⟨hp.1, hx⟩)
+    exact (h₁ x₀ i j).contMDiffAt
+      ((hU.prod e.open_baseSet).mem_nhds ⟨hp.1, hx⟩)
   have det_smooth
       (G : Real × M →
         Matrix (Fin (Module.finrank Real E)) (Fin (Module.finrank Real E)) Real)
@@ -990,7 +986,7 @@ theorem movingMetricDifferenceNormSq_smooth
           ((Equiv.Perm.sign σ : Int) : Real) * ∏ i, G q (σ i) i := by
       funext q
       rw [Matrix.det_apply]
-      simp [Units.smul_def]
+      simp only [Units.smul_def, zsmul_eq_mul]
     rw [heq]
     refine ContMDiffAt.sum fun σ _ ↦ ?_
     exact (contMDiffAt_const (c := ((Equiv.Perm.sign σ : ℤ) : Real))).mul
@@ -1044,15 +1040,12 @@ theorem movingMetricDifferenceNormSq_smooth
     have hinv : MetricInverseInBasis (I := I) (g₀ q.1) q.2
         (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) p.2 hq.2)
         (fun i j ↦ (G₀ q)⁻¹ i j) := by
-      simpa only [G₀, x₀, chartInvGramMatrix] using
-        chartInvGram_inverse (I := I) (g₀ q.1) p.2 hq.2
+      exact chartInvGram_inverse (I := I) (g₀ q.1) p.2 hq.2
     rw [movingMetricDifferenceNormSq,
       normSq0S_eq_coord (I := I) (g₀ q.1) q.2 2
         (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) p.2 hq.2)
         (fun i j ↦ (G₀ q)⁻¹ i j) hinv
         (metricDifference02Field (I := I) (g₁ q.1) (g₀ q.1) q.2)]
-    unfold coordInner0S rhs
-    refine Finset.sum_congr rfl fun I₀ _ ↦ Finset.sum_congr rfl fun J₀ _ ↦ ?_
     have hcomp (K₀ : Fin 2 → Fin (Module.finrank Real E)) :
         tensor0SComponent (I := I)
             (metricDifference02Field (I := I) (g₁ q.1) (g₀ q.1) q.2)
@@ -1068,6 +1061,8 @@ theorem movingMetricDifferenceNormSq_smooth
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) p.2 (K₀ a) q.2 := by
         exact DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) p.2 hq.2 (K₀ a)
       rw [hslot 0, hslot 1, ← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, ← DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply]
+    unfold coordInner0S rhs
+    refine Finset.sum_congr rfl fun I₀ _ ↦ Finset.sum_congr rfl fun J₀ _ ↦ ?_
     rw [hcomp I₀, hcomp J₀]
   exact (hrhs.congr_of_eventuallyEq heq).contMDiffWithinAt
 

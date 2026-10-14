@@ -84,128 +84,37 @@ private lemma chosenChartFirstWeakPartial_ae_zero_off_support
       (fun _ : EuclN => (0 : ℝ)) := by
   classical
   set V : Set EuclN := chartTargetEuclid (I := I) (M := M) α \
-    chartImagePOUTsupport (I := I) (M := M) α with hV_def
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hK_closed : IsClosed (chartImagePOUTsupport (I := I) (M := M) α) :=
+    chartImagePOUTsupport (I := I) (M := M) α
+  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
+  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hV_open : IsOpen V := hΩ_open.sdiff
     (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
-  have hΩ_open : IsOpen Ω :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have hV_open : IsOpen V := hΩ_open.sdiff hK_closed
   have hV_subset : V ⊆ Ω := Set.sdiff_subset
+  let f : EuclN → ℝ := DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
+    (I := I) (M := M) (chartAtlasPOU I M) α
+    ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
   unfold chosenChartFirstWeakPartial
-  have h_chart_pushed_vanishes :
-      (fun y : EuclN => DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-          (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) y)
-        =ᵐ[(volume : Measure EuclN).restrict V]
-      (fun _ : EuclN => (0 : ℝ)) := by
-    refine (ae_restrict_iff' hV_open.measurableSet).mpr ?_
-    refine Filter.Eventually.of_forall ?_
+  change DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
+      (d := Module.finrank ℝ E) 2 j f Ω
+    =ᵐ[(volume : Measure EuclN).restrict V] (fun _ : EuclN => (0 : ℝ))
+  have h_memW1p_Ω : DeGiorgi.MemW1p 2 f Ω :=
+    (chartPushed_memWkp_two_of_laplacianDomain
+      (I := I) (M := M) g hu_h α).memW1p
+  have h_zero : ∀ y ∈ V, f y = 0 := by
     intro y hy
     exact chartPushed_eq_zero_off_chartImagePOUTsupport (I := I) (M := M) α _
       hy.1 hy.2
-  have h_partial_V_ae_zero : DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-      (d := Module.finrank ℝ E) 2 j
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) V
-        =ᵐ[(volume : Measure EuclN).restrict V]
-      (fun _ : EuclN => (0 : ℝ)) :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_ae_zero_of_ae_zero
-      (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hV_open
-      h_chart_pushed_vanishes j
-  have h_memWkp_2 : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) 2 2
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    exact chartPushed_memWkp_two_of_laplacianDomain
-      (I := I) (M := M) g hu_h α
-  have h_memW1p_Ω : DeGiorgi.MemW1p 2
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
-      Ω := h_memWkp_2.memW1p
-  have h_memW1p_V : DeGiorgi.MemW1p 2
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ))
-      V := by
-    refine ⟨?_, ?_⟩
-    · exact h_memW1p_Ω.1.mono_measure (Measure.restrict_mono_set volume hV_subset)
-    · intro k
-      obtain ⟨gk, hgk_memLp, hgk_weak⟩ := h_memW1p_Ω.2 k
-      refine ⟨gk, ?_, ?_⟩
-      · exact hgk_memLp.mono_measure (Measure.restrict_mono_set volume hV_subset)
-      · exact DeGiorgi.HasWeakPartialDeriv.restrict hV_open hV_subset hgk_weak
-  have h_partial_Ω : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) j
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        (d := Module.finrank ℝ E) 2 j
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-          (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) Ω)
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) Ω :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
-      h_memW1p_Ω j
-  have h_partial_Ω_on_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) j
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        (d := Module.finrank ℝ E) 2 j
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-          (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) Ω)
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) V :=
-    DeGiorgi.HasWeakPartialDeriv.restrict hV_open hV_subset h_partial_Ω
-  have h_partial_V : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) j
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        (d := Module.finrank ℝ E) 2 j
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-          (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) V)
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) V :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
-      h_memW1p_V j
-  have h_local_Ω : LocallyIntegrable
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        (d := Module.finrank ℝ E) 2 j
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-          (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) Ω)
-      ((volume : Measure EuclN).restrict V) := by
-    have hLp := DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
-      h_memW1p_Ω j
-    exact (hLp.mono_measure (Measure.restrict_mono_set volume hV_subset)).locallyIntegrable
-      (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have h_local_V : LocallyIntegrable
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        (d := Module.finrank ℝ E) 2 j
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-          (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) V)
-      ((volume : Measure EuclN).restrict V) := by
-    have hLp := DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
-      h_memW1p_V j
-    exact hLp.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  have h_ae_eq : DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-      (d := Module.finrank ℝ E) 2 j
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M) (chartAtlasPOU I M) α
-        ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) Ω
-        =ᵐ[(volume : Measure EuclN).restrict V]
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        (d := Module.finrank ℝ E) 2 j
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-          (I := I) (M := M) (chartAtlasPOU I M) α
-          ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)) V :=
-    DeGiorgi.HasWeakPartialDeriv.ae_eq hV_open h_partial_Ω_on_V h_partial_V
-      h_local_Ω h_local_V
-  exact h_ae_eq.trans h_partial_V_ae_zero
+  have hV_off_support : V ⊆ Ω \ tsupport f := by
+    intro y hy
+    refine ⟨hV_subset hy, ?_⟩
+    change y ∉ closure (Function.support f)
+    intro hy_support
+    rcases mem_closure_iff.1 hy_support V hV_open hy with ⟨z, hzV, hz_support⟩
+    exact hz_support (h_zero z hzV)
+  exact ae_restrict_of_ae_restrict_of_subset hV_off_support
+    (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_ae_zero_on_sdiff_tsupport
+      (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+      hΩ_open h_memW1p_Ω j)
 
 private lemma chartChristoffelCorrectionWeak_ae_zero_off_support
     (g : SmoothRiemannianMetric I M) (α : M)

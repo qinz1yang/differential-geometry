@@ -68,6 +68,26 @@ noncomputable def covariantDerivativeStepAccumulationTwoComparisonConstant (r : 
         (r : ℝ) * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ (r + 2)) *
           (3 / 2 * Λ ^ 4 * (Λ'' + Λ * Λ' ^ 2) +
             (3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ')) + 1))
+
+private theorem covariant_derivative_step_accumulation_scalar_bound
+    (C₂ CA1 cs0 CA0 p0 p1 p2 : ℝ)
+    (hCA1nn : 0 ≤ CA1) (hcs0nn : 0 ≤ cs0) (hCA0nn : 0 ≤ CA0)
+    (hp0nn : 0 ≤ p0) (hp1nn : 0 ≤ p1) (hp2nn : 0 ≤ p2) :
+    C₂ * (p0 + p1 + p2) + CA1 * (cs0 * p0 + CA0 * (p0 + p1)) + CA1 * (p1 + p2)
+      ≤ (C₂ + CA1 * (cs0 + CA0 + 1)) * (p0 + p1 + p2) := by
+  have hdiff :
+      (C₂ + CA1 * (cs0 + CA0 + 1)) * (p0 + p1 + p2) -
+          (C₂ * (p0 + p1 + p2) + CA1 * (cs0 * p0 + CA0 * (p0 + p1)) + CA1 * (p1 + p2))
+        = CA1 * cs0 * p1 + CA1 * cs0 * p2 + CA1 * CA0 * p2 + CA1 * p0 := by
+    ring
+  rw [← sub_nonneg, hdiff]
+  exact add_nonneg
+    (add_nonneg
+      (add_nonneg (mul_nonneg (mul_nonneg hCA1nn hcs0nn) hp1nn)
+        (mul_nonneg (mul_nonneg hCA1nn hcs0nn) hp2nn))
+      (mul_nonneg (mul_nonneg hCA1nn hCA0nn) hp2nn))
+    (mul_nonneg hCA1nn hp0nn)
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem covariant_derivative_step_accumulation_two_le_comparison_constant
     {K : Set M} (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
@@ -122,7 +142,7 @@ theorem covariant_derivative_step_accumulation_two_le_comparison_constant
         = covStep (I := I) g₂ (r + 1) (diffStep (I := I) g₁ g₂ r T)
           + diffStep (I := I) g₁ g₂ (r + 1) (diffStep (I := I) g₁ g₂ r T) := by
       simp only [diffStep]
-      abel
+      exact ((add_comm _ _).trans (sub_add_cancel _ _)).symm
     rw [h2, covStep_add, hg1, covStep_add]
   have hsplitx : covStep (I := I) g₂ (r + 2) (telescAccum (I := I) g₁ g₂ r T 2) x
       = covStep (I := I) g₂ (r + 2)
@@ -131,7 +151,7 @@ theorem covariant_derivative_step_accumulation_two_le_comparison_constant
             (diffStep (I := I) g₁ g₂ (r + 1) (diffStep (I := I) g₁ g₂ r T)) x
         + covStep (I := I) g₂ (r + 2)
             (diffStep (I := I) g₁ g₂ (r + 1) (iterCov (I := I) g₂ r T 1)) x := by
-    rw [hsplit]; rfl
+    exact congrArg (fun S => S x) hsplit
   obtain ⟨basis, hON⟩ :=
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₂ x
   have hinv : MetricInverseInBasis (I := I) g₂ x basis
@@ -184,17 +204,8 @@ theorem covariant_derivative_step_accumulation_two_le_comparison_constant
   clear_value av bv cv
   have hSle : C₂ * (p0 + p1 + p2) + CA1 * (cs0 * p0 + CA0 * (p0 + p1)) + CA1 * (p1 + p2)
       ≤ (C₂ + CA1 * (cs0 + CA0 + 1)) * (p0 + p1 + p2) := by
-    have h1 : 0 ≤ CA1 * cs0 * p1 := by positivity
-    have h2 : 0 ≤ CA1 * cs0 * p2 := by positivity
-    have h3 : 0 ≤ CA1 * CA0 * p2 := by positivity
-    have h4 : 0 ≤ CA1 * p0 := by positivity
-    have hdiff :
-        (C₂ + CA1 * (cs0 + CA0 + 1)) * (p0 + p1 + p2) -
-            (C₂ * (p0 + p1 + p2) + CA1 * (cs0 * p0 + CA0 * (p0 + p1)) + CA1 * (p1 + p2))
-          = CA1 * cs0 * p1 + CA1 * cs0 * p2 + CA1 * CA0 * p2 + CA1 * p0 := by
-      ring
-    rw [← sub_nonneg, hdiff]
-    exact add_nonneg (add_nonneg (add_nonneg h1 h2) h3) h4
+    exact covariant_derivative_step_accumulation_scalar_bound C₂ CA1 cs0 CA0 p0 p1 p2
+      hCA1nn hcs0nn hCA0nn hp0nn hp1nn hp2nn
   have hfin : (C₂ + CA1 * (cs0 + CA0 + 1)) * (p0 + p1 + p2)
       ≤ max 0 (C₂ + CA1 * (cs0 + CA0 + 1)) * (p0 + p1 + p2) :=
     mul_le_mul_of_nonneg_right (le_max_right _ _)

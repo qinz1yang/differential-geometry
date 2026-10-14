@@ -67,6 +67,47 @@ theorem exists_addLevelField {f : M → ℝ} (D : GradientLikeStrip I f a b crit
   rw [image_eq_zero_of_notMem_tsupport h.1, image_eq_zero_of_notMem_tsupport h.2]
   exact add_zero (0 : Fin n → ℝ)
 
+private theorem sardAgree_rescale_core {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+    (D : GradientLikeStrip I f a b crit) {p : M} (hp : p ∈ crit) {ε : ℝ} (hε : 0 < ε)
+    (hunitD : ∀ y, f y = f p + ε → dfV I f D.V y = -1) :
+    ∀ (y' : Fin n → ℝ) (x₀ : M) (τ : ℝ),
+      2 * ε + 2 * ‖negPart (D.chart p hp).hk y'‖ ^ 2 < D.rm p hp ^ 2 →
+      posPart (D.chart p hp).hk y' ≠ 0 →
+      morseNormalForm (D.chart p hp).hk (f p) y' ≤ f p + ε →
+      f x₀ = f p + ε → D.flow τ x₀ = (D.chart p hp).χ y' →
+      x₀ ∈ (D.chart p hp).χ '' {z | morseNorm n z < D.rm p hp} ∧
+        ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm x₀) =
+          ModelField.scaledNegativePart (D.chart p hp).hk y' := by
+  have hrmp0 := D.rm_pos p hp
+  intro y' x₀ τ hB hv hlevel hfx₀ hτ
+  obtain ⟨t, ht0, hft, hball, -⟩ := exists_exit_asc (D := D) hf hp hε hB hv hlevel
+  have hx₀ : x₀ = D.flow (-τ) ((D.chart p hp).χ y') := by rw [← hτ, flow_neg_flow]
+  have hτt : -τ = -t := flow_level_unique hf hunitD (x := (D.chart p hp).χ y')
+    (by rw [← hx₀]; exact hfx₀) hft
+  rw [hτt] at hx₀
+  have hsub : {z : Fin n → ℝ | morseNorm n z ^ 2 ≤
+      2 * ε + 2 * ‖negPart (D.chart p hp).hk y'‖ ^ 2} ⊆ {z | morseNorm n z < D.rm p hp} :=
+    fun z hz => lt_of_pow_lt_pow_left₀ 2 hrmp0.le (lt_of_le_of_lt hz hB)
+  have hmem : ∀ s ∈ uIcc 0 (-t), D.flow s ((D.chart p hp).χ y') ∈
+      (D.chart p hp).χ '' {z | morseNorm n z < D.rm p hp} := by
+    intro s hs
+    rw [uIcc_of_ge (by linarith only [ht0])] at hs
+    exact image_mono hsub (hball s hs)
+  have hy'rm : morseNorm n y' < D.rm p hp := by
+    have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
+      (D.chart p hp).hk y'
+    have h2 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split
+      (D.chart p hp).hk (f p) y'
+    refine lt_of_pow_lt_pow_left₀ 2 hrmp0.le ?_
+    linarith only [h1, h2, hlevel, hB]
+  obtain ⟨l, hl0, -, -, hscale⟩ := CrossField.model_flow_scaling D hp hy'rm hmem
+  refine ⟨hx₀ ▸ hmem (-t) right_mem_uIcc, ?_⟩
+  rw [hx₀, hscale]
+  simp only [ModelField.scaledNegativePart, ModelField.negPart_recombine, ModelField.posPart_recombine, norm_smul,
+    Real.norm_eq_abs, abs_inv, abs_of_pos hl0, smul_smul]
+  congr 1
+  field_simp
+
 theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g) (D : GradientLikeStrip I f a b crit)
     (D' : GradientLikeStrip I g a b crit) (hresc : D'.isRescaleOf D)
@@ -106,13 +147,13 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
   have hRp' : D'.rm p hp ≤ (D'.chart p hp).R := (D'.hrm p hp).2
   have hRq' : D'.rm q hq ≤ (D'.chart q hq).R := (D'.hrm q hq).2
   have hRq2 : 2 * ε ≤ (D.chart q hq).R ^ 2 := by
-    nlinarith only [mul_le_mul hRq hRq hrmq0.le (hrmq0.le.trans hRq), hrmq, hε]
+    linarith only [hrmq, hε, pow_le_pow_left₀ hrmq0.le hRq 2]
   have hRq2' : 2 * ε' ≤ (D'.chart q hq).R ^ 2 := by
-    nlinarith only [mul_le_mul hRq' hRq' hrmq0'.le (hrmq0'.le.trans hRq'), hrmq', hε']
+    linarith only [hrmq', hε', pow_le_pow_left₀ hrmq0'.le hRq' 2]
   have hRp2 : D.rm p hp ^ 2 ≤ (D.chart p hp).R ^ 2 := by
-    nlinarith only [mul_le_mul hRp hRp hrmp0.le (hrmp0.le.trans hRp)]
+    exact pow_le_pow_left₀ hrmp0.le hRp 2
   have hRp2' : D'.rm p hp ^ 2 ≤ (D'.chart p hp).R ^ 2 := by
-    nlinarith only [mul_le_mul hRp' hRp' hrmp0'.le (hrmp0'.le.trans hRp')]
+    exact pow_le_pow_left₀ hrmp0'.le hRp' 2
   have hfpa : a < f p := (D.f_mem_Ioo p hp).1
   have hfqb : f q < b := (D.f_mem_Ioo q hq).2
   have hgpa : a < g p := (D'.f_mem_Ioo p hp).1
@@ -209,42 +250,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
     rw [hL', ← hu, ← hσ, hL, flow_flow, ← hs₁, flow_flow]
     congr 1
     ring
-  have hCORE : ∀ (y' : Fin n → ℝ) (x₀ : M) (τ : ℝ),
-      2 * ε + 2 * ‖negPart (D.chart p hp).hk y'‖ ^ 2 < D.rm p hp ^ 2 →
-      posPart (D.chart p hp).hk y' ≠ 0 →
-      morseNormalForm (D.chart p hp).hk (f p) y' ≤ f p + ε →
-      f x₀ = f p + ε → D.flow τ x₀ = (D.chart p hp).χ y' →
-      x₀ ∈ (D.chart p hp).χ '' {z | morseNorm n z < D.rm p hp} ∧
-        ModelField.scaledNegativePart (D.chart p hp).hk ((D.chart p hp).χ.symm x₀) =
-          ModelField.scaledNegativePart (D.chart p hp).hk y' := by
-    intro y' x₀ τ hB hv hlevel hfx₀ hτ
-    obtain ⟨t, ht0, hft, hball, -⟩ := exists_exit_asc (D := D) hf hp hε hB hv hlevel
-    have hx₀ : x₀ = D.flow (-τ) ((D.chart p hp).χ y') := by rw [← hτ, flow_neg_flow]
-    have hτt : -τ = -t := flow_level_unique hf hunitD (x := (D.chart p hp).χ y')
-      (by rw [← hx₀]; exact hfx₀) hft
-    rw [hτt] at hx₀
-    have hsub : {z : Fin n → ℝ | morseNorm n z ^ 2 ≤
-        2 * ε + 2 * ‖negPart (D.chart p hp).hk y'‖ ^ 2} ⊆ {z | morseNorm n z < D.rm p hp} :=
-      fun z hz => lt_of_pow_lt_pow_left₀ 2 hrmp0.le (lt_of_le_of_lt hz hB)
-    have hmem : ∀ s ∈ uIcc 0 (-t), D.flow s ((D.chart p hp).χ y') ∈
-        (D.chart p hp).χ '' {z | morseNorm n z < D.rm p hp} := by
-      intro s hs
-      rw [uIcc_of_ge (by linarith only [ht0])] at hs
-      exact image_mono hsub (hball s hs)
-    have hy'rm : morseNorm n y' < D.rm p hp := by
-      have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
-        (D.chart p hp).hk y'
-      have h2 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split
-        (D.chart p hp).hk (f p) y'
-      refine lt_of_pow_lt_pow_left₀ 2 hrmp0.le ?_
-      linarith only [h1, h2, hlevel, hB]
-    obtain ⟨l, hl0, -, -, hscale⟩ := CrossField.model_flow_scaling D hp hy'rm hmem
-    refine ⟨hx₀ ▸ hmem (-t) right_mem_uIcc, ?_⟩
-    rw [hx₀, hscale]
-    simp only [ModelField.scaledNegativePart, ModelField.negPart_recombine, ModelField.posPart_recombine, norm_smul,
-      Real.norm_eq_abs, abs_inv, abs_of_pos hl0, smul_smul]
-    congr 1
-    field_simp
+  have hCORE := sardAgree_rescale_core hf D hp hε hunitD
   have hcast0 : ∀ w : Fin (D.chart q hq).k → ℝ, w ∘ Fin.cast hkq ≠ 0 ↔ w ≠ 0 := by
     intro w
     constructor
@@ -340,7 +346,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       · rw [hz'L, hχp, (D.chart p hp).χ.left_inv ((D.chart p hp).hsrc z'
           (lt_of_pow_lt_pow_left₀ 2 (D.chart p hp).R_pos.le (by rw [hz'n]; linarith only [hεε', hrmp, hRp2, hε'])).le)]
         have := (Gpart _ _ hkp (D'.chart p hp).hk (D.chart p hp).hk z').2.2.1.2 hz'u
-        simp [ModelField.scaledNegativePart, this]
+        simp only [ModelField.scaledNegativePart, this, smul_zero]
     · rintro ⟨⟨hw'0, hL'mem⟩, hJ'⟩
       have hw0 : w ≠ 0 := (hcast0 w).1 hw'0
       obtain ⟨y', hy'R, hy'L⟩ := hL'mem
@@ -368,7 +374,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       refine ⟨⟨hw0, image_mono (fun z (hz : morseNorm n z < D.rm p hp) => lt_of_lt_of_le hz hRp)
         hmemL⟩, ?_⟩
       rw [hJeq]
-      simp [ModelField.scaledNegativePart, hu]
+      simp only [ModelField.scaledNegativePart, hu, smul_zero]
   have hloc : ∀ w ∈ D.sardDom p hq ε c ε hp, D.sardMap p hq ε c ε hp w = 0 →
       ∀ᶠ v in 𝓝 w, v ∘ Fin.cast hkq ∈ D'.sardDom p hq ε' c' ε' hp ∧
         ∀ j, (D'.sardMap p hq ε' c' ε' hp (v ∘ Fin.cast hkq)).ofLp j =

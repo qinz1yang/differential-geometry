@@ -1282,17 +1282,12 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
       (ccTensorUnitValueSection_contMDiff (I := I) (M := M) g₀ W)
       (iteratedCovGrad (I := I) g₀ 0 2 2 P) x v]
   simp only [tangentSpaceModelContinuousLinearEquiv_apply]
-  have hWkernel : ∀ a b : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.toModel
-          (ccTensorUnitValueSection (I := I) (M := M) g₀ W x)
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)] =
-      Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)] := fun a b => rfl
+  let donor : Tensor0SBundle.Tensor0SSpace 2 I x :=
+    (show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
+        Tensor0SBundle.Tensor0SSpace 2 I x from W.toSection x)
+      (unitTensor (I := I) (M := M) x)
+  let D := unitModel (I := I) (M := M) g₀ 4
+    (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
   have hdonor1 : (2 : ℝ) * (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
       g₁.inner x
           (riemannOp (LeviCivita (I := I) g₁) x (v 0)
@@ -1303,9 +1298,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
             else smoothOrthoFrame (I := I) g₁ x b x)) =
       (2 : ℝ) * (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-                Tensor0SBundle.Tensor0SSpace 2 I x from
-              W.toSection x) (unitTensor (I := I) (M := M) x))
+            donor
             ![(smoothOrthoFrame (I := I) g₁ x a x : E),
               (smoothOrthoFrame (I := I) g₁ x b x : E)] *
           g₁.inner x
@@ -1327,9 +1320,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
             else smoothOrthoFrame (I := I) g₀ x b x)) =
       (2 : ℝ) * (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-                Tensor0SBundle.Tensor0SSpace 2 I x from
-              W.toSection x) (unitTensor (I := I) (M := M) x))
+            donor
             ![(smoothOrthoFrame (I := I) g₀ x a x : E),
               (smoothOrthoFrame (I := I) g₀ x b x : E)] *
           g₀.inner x
@@ -1348,40 +1339,37 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
           ![(smoothOrthoFrame (I := I) g₁ x a x : E),
             (smoothOrthoFrame (I := I) g₁ x b x : E)] *
         ((1 / 2 : ℝ) *
-          (unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+          (D
               ![v 0, smoothOrthoFrame (I := I) g₁ x b x,
                 smoothOrthoFrame (I := I) g₁ x a x, v 1]
-            + unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+            + D
                 ![smoothOrthoFrame (I := I) g₁ x a x, v 1, v 0,
                   smoothOrthoFrame (I := I) g₁ x b x]
-            - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+            - D
                 ![v 0, v 1, smoothOrthoFrame (I := I) g₁ x a x,
                   smoothOrthoFrame (I := I) g₁ x b x]
-            - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+            - D
                 ![smoothOrthoFrame (I := I) g₁ x a x,
                   smoothOrthoFrame (I := I) g₁ x b x, v 0, v 1]))) =
       ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-                Tensor0SBundle.Tensor0SSpace 2 I x from
-              W.toSection x) (unitTensor (I := I) (M := M) x))
+            donor
             ![(smoothOrthoFrame (I := I) g₁ x a x : E),
               (smoothOrthoFrame (I := I) g₁ x b x : E)] *
           ((1 / 2 : ℝ) *
-            (unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+            (D
                 ![v 0, smoothOrthoFrame (I := I) g₁ x b x,
                   smoothOrthoFrame (I := I) g₁ x a x, v 1]
-              + unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+              + D
                   ![smoothOrthoFrame (I := I) g₁ x a x, v 1, v 0,
                     smoothOrthoFrame (I := I) g₁ x b x]
-              - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+              - D
                   ![v 0, v 1, smoothOrthoFrame (I := I) g₁ x a x,
                     smoothOrthoFrame (I := I) g₁ x b x]
-              - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+              - D
                   ![smoothOrthoFrame (I := I) g₁ x a x,
                     smoothOrthoFrame (I := I) g₁ x b x, v 0, v 1])) :=
-    Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => by
-      rw [hWkernel a b]))
+    rfl
   rw [hker2]
   have hfold : ∀ a b : Fin (Module.finrank ℝ E),
       g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x (v 0)
@@ -1389,23 +1377,23 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
         g₁.inner x (riemannOp (LeviCivita (I := I) g₀) x (v 0)
             (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)) (v 1)
         + (1 / 2 : ℝ) *
-            (unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+            (D
                 ![v 0, smoothOrthoFrame (I := I) g₁ x a x,
                   smoothOrthoFrame (I := I) g₁ x b x, v 1]
-              - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+              - D
                   ![smoothOrthoFrame (I := I) g₁ x a x, v 0,
                     smoothOrthoFrame (I := I) g₁ x b x, v 1])
         + (1 / 2 : ℝ) *
-            (unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+            (D
                 ![v 0, smoothOrthoFrame (I := I) g₁ x b x,
                   smoothOrthoFrame (I := I) g₁ x a x, v 1]
-              + unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+              + D
                   ![smoothOrthoFrame (I := I) g₁ x a x, v 1, v 0,
                     smoothOrthoFrame (I := I) g₁ x b x]
-              - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+              - D
                   ![v 0, v 1, smoothOrthoFrame (I := I) g₁ x a x,
                     smoothOrthoFrame (I := I) g₁ x b x]
-              - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+              - D
                   ![smoothOrthoFrame (I := I) g₁ x a x,
                     smoothOrthoFrame (I := I) g₁ x b x, v 0, v 1])
         + (connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x
@@ -1446,10 +1434,10 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
     exact residualCoefficient_scalar_fold _ _ _ _ _ _ _ _ _ _ _ _ h hq
   have hric : ∀ a b : Fin (Module.finrank ℝ E),
       (1 / 2 : ℝ) *
-          (unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+          (D
               ![v 0, smoothOrthoFrame (I := I) g₁ x a x,
                 smoothOrthoFrame (I := I) g₁ x b x, v 1]
-            - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+            - D
                 ![smoothOrthoFrame (I := I) g₁ x a x, v 0,
                   smoothOrthoFrame (I := I) g₁ x b x, v 1]) =
         ricciContractionKernelBilin (I := I) g₀ P x
@@ -1461,12 +1449,10 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
     let v1T : TangentSpace I x := e.symm (v 1)
     with_unfolding_all
       change (1 / 2 : ℝ) *
-          (unitModel (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+          (D
                 ![v 0, e (smoothOrthoFrame (I := I) g₁ x a x),
                   e (smoothOrthoFrame (I := I) g₁ x b x), v 1]
-            - unitModel (I := I) (M := M) g₀ 4
-                (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+            - D
                 ![e (smoothOrthoFrame (I := I) g₁ x a x), v 0,
                   e (smoothOrthoFrame (I := I) g₁ x b x), v 1]) =
         ricciContractionKernelBilin (I := I) g₀ P x
@@ -1480,12 +1466,10 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
       x (smoothOrthoFrame (I := I) g₁ x b x) v1T
     rw [smoothExtensionTangent_eq (I := I) x v0T] at h
     have h' :
-        unitModel (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+        D
               ![v 0, e (smoothOrthoFrame (I := I) g₁ x a x),
                 e (smoothOrthoFrame (I := I) g₁ x b x), v 1]
-          - unitModel (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+          - D
               ![e (smoothOrthoFrame (I := I) g₁ x a x), v 0,
                 e (smoothOrthoFrame (I := I) g₁ x b x), v 1] =
         -(smoothCcTensorBilinForm (I := I) g₀ P x
@@ -1497,131 +1481,33 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
               (riemannOp (LeviCivita (I := I) g₀) x v0T
                 (smoothOrthoFrame (I := I) g₁ x a x) v1T)) := by
       with_unfolding_all
-        change unitModel (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+        change D
               ![e v0T, e (smoothOrthoFrame (I := I) g₁ x a x),
                 e (smoothOrthoFrame (I := I) g₁ x b x), e v1T]
-          - unitModel (I := I) (M := M) g₀ 4
-              (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
+          - D
               ![e (smoothOrthoFrame (I := I) g₁ x a x), e v0T,
                 e (smoothOrthoFrame (I := I) g₁ x b x), e v1T] = _
       exact h
     rw [ricciContractionKernelBilin_apply]
     linarith only [h']
-  have hcomb : ∀ a b : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-        g₁.inner x (riemannOp (LeviCivita (I := I) g₁) x (v 0)
-          (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) =
-      Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-        g₁.inner x (riemannOp (LeviCivita (I := I) g₀) x (v 0)
-          (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)) (v 1)
-      + Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-          ricciContractionKernelBilin (I := I) g₀ P x
-            (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
-            (v 0) (v 1)
-      + Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-          ((1 / 2 : ℝ) *
-            (unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
-                ![v 0, smoothOrthoFrame (I := I) g₁ x b x,
-                  smoothOrthoFrame (I := I) g₁ x a x, v 1]
-              + unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
-                  ![smoothOrthoFrame (I := I) g₁ x a x, v 1, v 0,
-                    smoothOrthoFrame (I := I) g₁ x b x]
-              - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
-                  ![v 0, v 1, smoothOrthoFrame (I := I) g₁ x a x,
-                    smoothOrthoFrame (I := I) g₁ x b x]
-              - unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 P) x
-                  ![smoothOrthoFrame (I := I) g₁ x a x,
-                    smoothOrthoFrame (I := I) g₁ x b x, v 0, v 1]))
-      + (Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-          connectionDifferenceIteratedCommKernelBilin (I := I) g₀ g₁ x
-            (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
-            (v 0) (v 1)
-        + Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-          sharpGradKoszulKernelBilin (I := I) g₀ g₁ P x
-            (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
-            (v 0) (v 1)) := by
-    intro a b
-    have e := hfold a b
-    rw [hric a b] at e
-    rw [e]
-    simp only [mul_add]
+  have hcomb (a b : Fin (Module.finrank ℝ E)) :=
+    congrArg
+      (fun r : ℝ => Tensor0SBundle.Tensor0SSpace.toModel donor
+        ![(smoothOrthoFrame (I := I) g₁ x a x : E),
+          (smoothOrthoFrame (I := I) g₁ x b x : E)] * r)
+      (hfold a b)
+  simp only [hric, mul_add] at hcomb
   have hS1 := Finset.sum_congr rfl
     (fun a (_ : a ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) =>
     Finset.sum_congr rfl (fun b (_ : b ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) =>
       hcomb a b))
   simp only [Finset.sum_add_distrib] at hS1
-  have hrow1 : ∀ a : Fin (Module.finrank ℝ E),
-      ∑ b : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-            ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-              (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-          g₁.inner x (riemannOp (LeviCivita (I := I) g₀) x (v 0)
-            (smoothOrthoFrame (I := I) g₁ x a x)
-            (smoothOrthoFrame (I := I) g₁ x b x)) (v 1) =
-        Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-            ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-              (riemannOp (LeviCivita (I := I) g₀) x
-                (smoothOrthoFrame (I := I) g₁ x a x) (v 0) (v 1) : E)] +
-        ∑ b : Fin (Module.finrank ℝ E),
-          Tensor0SBundle.Tensor0SSpace.toModel
-              ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-              ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-                (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-            (smoothCcTensorBilinForm (I := I) g₀ P x (smoothOrthoFrame (I := I) g₁ x b x)
-                (riemannOp (LeviCivita (I := I) g₀) x (v 0)
-                  (smoothOrthoFrame (I := I) g₁ x a x) (v 1))
-              + smoothCcTensorBilinForm (I := I) g₀ P x
-                  (riemannOp (LeviCivita (I := I) g₀) x (v 0)
-                    (smoothOrthoFrame (I := I) g₁ x a x)
-                    (smoothOrthoFrame (I := I) g₁ x b x)) (v 1)) :=
-    fun a => movingTraceRow_decomposition (I := I) (M := M) g₀ g₁ P htie hPsymm x
-      ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x)) (v 0) (v 1) a
+  have hrow1 (a : Fin (Module.finrank ℝ E)) :=
+    movingTraceRow_decomposition (I := I) (M := M) g₀ g₁ P htie hPsymm x
+      donor (v 0) (v 1) a
   have hpt : ∀ a b : Fin (Module.finrank ℝ E),
       Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
+          donor
           ![(smoothOrthoFrame (I := I) g₁ x a x : E),
             (smoothOrthoFrame (I := I) g₁ x b x : E)] *
         (smoothCcTensorBilinForm (I := I) g₀ P x (smoothOrthoFrame (I := I) g₁ x b x)
@@ -1633,9 +1519,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
                 (smoothOrthoFrame (I := I) g₁ x b x)) (v 1)) =
       (-2 : ℝ) *
         (Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
+            donor
             ![(smoothOrthoFrame (I := I) g₁ x a x : E),
               (smoothOrthoFrame (I := I) g₁ x b x : E)] *
           ricciContractionKernelBilin (I := I) g₀ P x
@@ -1662,71 +1546,36 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
             ricciContractionKernelBilin (I := I) g₀ P x p q v0T v1T)
       rw [ricciContractionKernelBilin_apply]
       ring
-  have hrowsum1 : (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-      Tensor0SBundle.Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-          ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-            (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-        g₁.inner x (riemannOp (LeviCivita (I := I) g₀) x (v 0)
-          (smoothOrthoFrame (I := I) g₁ x a x)
-          (smoothOrthoFrame (I := I) g₁ x b x)) (v 1)) =
-      (∑ a : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-            ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-              (riemannOp (LeviCivita (I := I) g₀) x
-                (smoothOrthoFrame (I := I) g₁ x a x) (v 0) (v 1) : E)])
-      + (-2 : ℝ) * (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
-            ![(smoothOrthoFrame (I := I) g₁ x a x : E),
-              (smoothOrthoFrame (I := I) g₁ x b x : E)] *
-          ricciContractionKernelBilin (I := I) g₀ P x
-            (smoothOrthoFrame (I := I) g₁ x a x) (smoothOrthoFrame (I := I) g₁ x b x)
-            (v 0) (v 1)) := by
-    rw [Finset.sum_congr rfl (fun a (_ : a ∈ Finset.univ) => hrow1 a)]
-    rw [Finset.sum_add_distrib]
-    congr 1
-    rw [Finset.sum_congr rfl (fun a (_ : a ∈ Finset.univ) =>
-      Finset.sum_congr rfl (fun b (_ : b ∈ Finset.univ) => hpt a b))]
-    rw [Finset.sum_congr rfl (fun a (_ : a ∈ Finset.univ) =>
-      (Finset.mul_sum Finset.univ _ (-2 : ℝ)).symm)]
-    rw [(Finset.mul_sum Finset.univ _ (-2 : ℝ)).symm]
+  have hrowsum1 := Finset.sum_congr rfl
+    (fun a (_ : a ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) => hrow1 a)
+  simp only [Finset.sum_add_distrib] at hrowsum1
+  have hcorr := Finset.sum_congr rfl
+    (fun a (_ : a ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) =>
+      Finset.sum_congr rfl
+        (fun b (_ : b ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) => hpt a b))
+  simp only [← Finset.mul_sum] at hcorr
+  rw [hcorr] at hrowsum1
   have hrow0 : ∀ a : Fin (Module.finrank ℝ E),
       ∑ b : Fin (Module.finrank ℝ E),
         Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
+            donor
             ![(smoothOrthoFrame (I := I) g₀ x a x : E),
               (smoothOrthoFrame (I := I) g₀ x b x : E)] *
           g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x (v 0)
             (smoothOrthoFrame (I := I) g₀ x a x)
             (smoothOrthoFrame (I := I) g₀ x b x)) (v 1) =
         Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
+            donor
             ![(smoothOrthoFrame (I := I) g₀ x a x : E),
               (riemannOp (LeviCivita (I := I) g₀) x
                 (smoothOrthoFrame (I := I) g₀ x a x) (v 0) (v 1) : E)] := by
     intro a
     have h := movingTraceRow_decomposition (I := I) (M := M) g₀ g₀ (0 : SmoothCcTensor g₀ 0 2)
       (metric_eq_self_add_zero_symm (I := I) (M := M) g₀) (zero_tensor_bilinear_symm (I := I) (M := M) g₀) x
-      ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x)) (v 0) (v 1) a
+      donor (v 0) (v 1) a
     have hz : (∑ b : Fin (Module.finrank ℝ E),
         Tensor0SBundle.Tensor0SSpace.toModel
-            ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I x from
-            W.toSection x) (unitTensor (I := I) (M := M) x))
+            donor
             ![(smoothOrthoFrame (I := I) g₀ x a x : E),
               (smoothOrthoFrame (I := I) g₀ x b x : E)] *
           (smoothCcTensorBilinForm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) x

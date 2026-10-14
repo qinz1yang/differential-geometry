@@ -174,13 +174,13 @@ theorem emptySlimCut_BIFc : BoundarySlimCut_BIFc (C.emptyBasesV2_BIFc hc hF) ∅
   isCompact := isCompact_empty
   slabs_subset := by
     rw [S.slimSlabs_eq_empty_BIF (hc 2)]
-    simp
+    simp only [image_empty, empty_subset]
   faces_subset := by
     change C.stageMap 2 '' (frontier _ ∩ ∅) ⊆ _
-    simp
+    simp only [inter_empty, image_empty, empty_subset]
   piece_regular := by
     change closure (interior ((∅ : Set W.Carrier) ∩ _)) = (∅ : Set W.Carrier) ∩ _
-    simp
+    simp only [empty_inter, interior_empty, closure_empty]
 
 /-- **Inhabitant**: no chart interval, for any graph atlas of the (empty) slim base. -/
 def emptySlimChartIntervals_BIFc {ι : Type*}

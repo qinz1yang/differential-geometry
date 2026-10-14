@@ -149,7 +149,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
       apply hdf
       rw [hGdef, h0] at hp
       have hfp : f p.1 = s' := by simpa using hp
-      exact ⟨by linarith, hfp.le⟩
+      exact ⟨hss'.le.trans hfp.ge, hfp.le⟩
     · exact Or.inl h0
   let S := {p : Wo × ℝ // G p = s'}
   let _ : ChartedSpace (Fin (Module.finrank ℝ (E × ℝ) - Module.finrank ℝ ℝ) → ℝ) S :=
@@ -165,7 +165,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
   let ht : Disk 2 → ℝ := fun x => √(s' - f (φ' x))
   have hht : ∀ x, f (φ' x) + ht x ^ 2 = s' := fun x => by
     simp only [ht]
-    rw [Real.sq_sqrt (by linarith [hφ'le x])]
+    rw [Real.sq_sqrt (sub_nonneg.mpr (hφ'le x))]
     ring
   let up : Disk 2 → S := fun x => ⟨(⟨φ' x, hφ'W x⟩, ht x), hht x⟩
   let lo : Disk 2 → S := fun x => ⟨(⟨φ' x, hφ'W x⟩, -ht x), by
@@ -180,12 +180,14 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
   have hcov : range up ∪ range lo = univ := by
     refine eq_univ_of_forall fun p => ?_
     have hp : f p.1.1 + p.1.2 ^ 2 = s' := p.2
-    have hle : f p.1.1 ≤ s' := by nlinarith [sq_nonneg p.1.2]
+    have hle : f p.1.1 ≤ s' := calc
+      f p.1.1 ≤ f p.1.1 + p.1.2 ^ 2 := le_add_of_nonneg_right (sq_nonneg p.1.2)
+      _ = s' := hp
     obtain ⟨x, hx⟩ : (p.1.1 : Z) ∈ range φ' := by rw [hφ'r]; exact hle
     have hsq : p.1.2 ^ 2 = ht x ^ 2 := by
       have := hht x
       rw [hx] at this
-      linarith
+      linarith only [hp, this]
     rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq with h | h
     · exact Or.inl ⟨x, Subtype.ext (Prod.ext (Subtype.ext hx) h.symm)⟩
     · exact Or.inr ⟨x, Subtype.ext (Prod.ext (Subtype.ext hx) h.symm)⟩
@@ -201,7 +203,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
       have h4 : f (φ' x) = s' := by
         have := hht x
         rw [h0] at this
-        linarith
+        linarith only [this]
       have h5 : φ' x ∈ φ' '' diskSphere 2 := by rw [hφ'b]; exact h4
       obtain ⟨z, hz, hzx⟩ := h5
       rwa [← hφ'i hzx]
@@ -218,7 +220,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
       have hxy := hφ'i h1
       subst hxy
       have h2 : -ht y = ht y := congrArg (fun p : S => p.1.2) hy
-      exact ⟨y, (hseam y).mpr (by linarith), rfl⟩
+      exact ⟨y, (hseam y).mpr (by linarith only [h2]), rfl⟩
     · rintro _ ⟨x, hx, rfl⟩
       exact ⟨⟨x, rfl⟩, ⟨x, (hupl x hx).symm⟩⟩
   have hbdry : up '' diskSphere 2 = lo '' diskSphere 2 := image_congr hupl
@@ -233,12 +235,12 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
   have hLreg : ∀ x : Wo, fW x = s → Surjective (mfderiv I 𝓘(ℝ, ℝ) fW x) := fun x hx =>
     surjective_mfderiv_restrict_opens hfWo x (hdf x ⟨hx.ge, by
       change f x = s at hx
-      linarith⟩)
+      exact hx.le.trans hss'.le⟩)
   have hφle : ∀ x, f (φ x) ≤ s := fun x => by
     have hx : φ x ∈ range φ := mem_range_self x
     rw [hrange] at hx
     exact hx
-  have hlevW : ∀ y : Z, f y = s → y ∈ W := fun y hy => hsub (show f y ≤ s' by linarith)
+  have hlevW : ∀ y : Z, f y = s → y ∈ W := fun y hy => hsub (hy.le.trans hss'.le)
   have hLimage : (Subtype.val : Wo → Z) '' {x : Wo | fW x = s} = {x | f x = s} := by
     ext y
     constructor
@@ -251,7 +253,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     exact hcpt.of_isClosed_subset (isClosed_eq hf continuous_const) fun x hx => by
       change f x = s at hx
       change f x ≤ s'
-      linarith
+      exact hx.le.trans hss'.le
   have hLconn : IsConnected {x : Wo | fW x = s} := by
     have hc : IsConnected {x : Z | f x = s} := by
       rw [← hbd]
@@ -269,7 +271,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
   let _ : ChartedSpace (Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ) L :=
     DifferentialGeometry.Topology.Manifold.regularFiberChartedSpace fW s hfWs hLreg
   let D' := AddCircle.diffeomorphCircle.trans Dc
-  have hss : 0 ≤ s' - s := by linarith
+  have hss : 0 ≤ s' - s := sub_nonneg.mpr hss'.le
   let c₁ : L → S := fun x => ⟨(x.1, √(s' - s)), by
     rw [hGdef]
     have hx : f x.1 = s := x.2
@@ -339,13 +341,14 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
   obtain ⟨b₀, b₁, hb₀, hb₁, hb₀C, hb₁C, hcov', hint'⟩ :=
     Handle.exists_two_smooth_disks_sphere_of_circle hγ
   ------------------------------------------------------------------ step 5: the side of `D_s`
-  have hφW : ∀ x, φ x ∈ W := fun x => hsub (show f (φ x) ≤ s' by linarith [hφle x])
+  have hφW : ∀ x, φ x ∈ W := fun x => hsub ((hφle x).trans hss'.le)
   let hφt : Disk 2 → ℝ := fun x => √(s' - f (φ x))
-  have hφpos : ∀ x, 0 < hφt x := fun x => Real.sqrt_pos.mpr (by linarith [hφle x])
+  have hφpos : ∀ x, 0 < hφt x := fun x =>
+    Real.sqrt_pos.mpr (sub_pos.mpr ((hφle x).trans_lt hss'))
   let jφ : Disk 2 → S := fun x => ⟨(⟨φ x, hφW x⟩, hφt x), by
     rw [hGdef]
     change f (φ x) + √(s' - f (φ x)) ^ 2 = s'
-    rw [Real.sq_sqrt (by linarith [hφle x])]
+    rw [Real.sq_sqrt (sub_nonneg.mpr ((hφle x).trans hss'.le))]
     ring⟩
   have hjφc : Continuous jφ :=
     ((hφ.subtype_mk hφW).prodMk (Real.continuous_sqrt.comp (continuous_const.sub
@@ -409,7 +412,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
       have hp : f p.1.1 + p.1.2 ^ 2 = s' := p.2
       change √(s' - f (φ x)) = p.1.2
       rw [hx]
-      have hsq : s' - f p.1.1 = p.1.2 ^ 2 := by linarith
+      have hsq : s' - f p.1.1 = p.1.2 ^ 2 := by linarith only [hp]
       rw [hsq, Real.sqrt_sq h2.le]
   have hPopen : IsOpen (Ψ '' (jφ '' diskInterior 2)) := by
     have hcS : Continuous (fun p : S => f p.1.1) :=
@@ -479,7 +482,7 @@ theorem exists_smooth_disk_of_sublevel [T2Space Z] [SigmaCompactSpace Z]
     have hu3 : w.2 = 0 := by
       rcases mul_eq_zero.mp hu2 with h | h
       · exfalso
-        linarith
+        linarith only [hq, h]
       · exact h
     have hw0 : w = 0 := Prod.ext hu1 hu3
     apply DifferentialGeometry.Topology.Manifold.mfderiv_regularFiberInclusion_injective G s' hG

@@ -113,7 +113,7 @@ lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
     rw [h_t_sq, h_s_sq]; exact h_tsum_le
   have h1 : 0 ≤ ‖inclusionFun (I := I) (M := M) hτσ T‖ := norm_nonneg _
   have h2 : 0 ≤ ‖T‖ := norm_nonneg T
-  nlinarith [h_sq_le, h1, h2]
+  exact (sq_le_sq₀ h1 h2).mp h_sq_le
 
 end TensorHs
 

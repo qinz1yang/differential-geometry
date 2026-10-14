@@ -310,10 +310,10 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
     have hΩ₁s := hΩ₁Ω.trans (subset_closure.trans hΩs)
     let c₁ := (a + c) / 2
     let d₁ := (d + b) / 2
-    have hac₁ : a < c₁ := by dsimp [c₁]; linarith
-    have hc₁c : c₁ < c := by dsimp [c₁]; linarith
-    have hdd₁ : d < d₁ := by dsimp [d₁]; linarith
-    have hd₁b : d₁ < b := by dsimp [d₁]; linarith
+    have hac₁ : a < c₁ := left_lt_add_div_two.mpr hac
+    have hc₁c : c₁ < c := add_div_two_lt_right.mpr hac
+    have hdd₁ : d < d₁ := left_lt_add_div_two.mpr hdb
+    have hd₁b : d₁ < b := add_div_two_lt_right.mpr hdb
     have hc₁d₁ : c₁ < d₁ := hc₁c.trans (hcd.trans hdd₁)
     have hI₁ : Icc c₁ d₁ ⊆ Icc a b := Icc_subset_Icc hac₁.le hd₁b.le
     let μ₁ := volume.restrict (Icc c₁ d₁)
@@ -339,25 +339,27 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
     have hsub₁ : Ω₁ ⊆ Ω := subset_closure.trans hΩ₁Ω
     have hν₁le : ν₁ ≤ ν := Measure.prod_mono hμ₁le (Measure.restrict_mono hsub₁ le_rfl)
     have hKalign (i) : P₁ 1 (Fin.cons i e) =ᵐ[ν₁] K i := by
-      apply (Measure.ae_prod_iff_ae_ae
-        (measurableSet_eq_fun (Lp.stronglyMeasurable (P₁ 1 (Fin.cons i e))).measurable
-          (Lp.stronglyMeasurable (K i)).measurable)).mpr
-      filter_upwards [hP₁weak 0 (by omega) e i, Measure.ae_ae_of_ae_prod hP₁,
-        (hK i).filter_mono (ae_mono hμ₁le),
-        (Lp.memLp (P₁ 1 (Fin.cons i e))).prodMk_left (by norm_num),
-        ((Lp.memLp (K i)).mono_measure hν₁le).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
-      exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₁
-        (hasWeakPartialDeriv_congr_ae hΩ₁ i hu ht) (hk.restrict hΩ₁ hsub₁)
-        (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
+      as_aux_lemma =>
+        apply (Measure.ae_prod_iff_ae_ae
+          (measurableSet_eq_fun (Lp.stronglyMeasurable (P₁ 1 (Fin.cons i e))).measurable
+            (Lp.stronglyMeasurable (K i)).measurable)).mpr
+        filter_upwards [hP₁weak 0 (by omega) e i, Measure.ae_ae_of_ae_prod hP₁,
+          (hK i).filter_mono (ae_mono hμ₁le),
+          (Lp.memLp (P₁ 1 (Fin.cons i e))).prodMk_left (by norm_num),
+          ((Lp.memLp (K i)).mono_measure hν₁le).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
+        exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₁
+          (hasWeakPartialDeriv_congr_ae hΩ₁ i hu ht) (hk.restrict hΩ₁ hsub₁)
+          (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
     have hHalign (i j) : P₁ 2 (Fin.cons j (Fin.cons i e)) = H i j := by
-      apply Lp.ext_curry
-      filter_upwards [hP₁weak 1 (by omega) (Fin.cons i e) j,
-        Measure.ae_ae_of_ae_prod (hKalign i), hH i j,
-        (Lp.memLp (P₁ 2 (Fin.cons j (Fin.cons i e)))).prodMk_left (by norm_num),
-        (Lp.memLp (H i j)).prodMk_left (by norm_num)] with t ht hk hh hm hhm
-      exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₁
-        (hasWeakPartialDeriv_congr_ae hΩ₁ j hk ht) hh
-        (hm.locallyIntegrable (by norm_num)) (hhm.locallyIntegrable (by norm_num))
+      as_aux_lemma =>
+        apply Lp.ext_curry
+        filter_upwards [hP₁weak 1 (by omega) (Fin.cons i e) j,
+          Measure.ae_ae_of_ae_prod (hKalign i), hH i j,
+          (Lp.memLp (P₁ 2 (Fin.cons j (Fin.cons i e)))).prodMk_left (by norm_num),
+          (Lp.memLp (H i j)).prodMk_left (by norm_num)] with t ht hk hh hm hhm
+        exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₁
+          (hasWeakPartialDeriv_congr_ae hΩ₁ j hk ht) hh
+          (hm.locallyIntegrable (by norm_num)) (hhm.locallyIntegrable (by norm_num))
     have hmem : ∀ᵐ p ∂ν₁, p ∈ Ioo c₁ d₁ ×ˢ Ω₁ := by
       have htime : μ₁ = volume.restrict (Ioo c₁ d₁) :=
         Measure.restrict_congr_set Ioo_ae_eq_Icc.symm
@@ -395,11 +397,12 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
             (0, EuclideanSpace.single j 1) * P₁ 1 (Fin.cons i e) p)) -
         (fderiv ℝ ρ p (0, EuclideanSpace.single k 1) * Q₁ 0 e p +
           fderiv ℝ (fun y => fderiv ℝ ρ y (0, EuclideanSpace.single k 1)) p (1, 0) * P₁ 0 e p) := by
-      filter_upwards [hC k, hP₁, ae_all_iff.mpr hKalign] with p hc hu hk
-      change P₁ 0 e p = U p at hu
-      rw [hc]
-      simp only [← hHalign, ← hQalign, ← hk, ← hu]
-      rfl
+      as_aux_lemma =>
+        filter_upwards [hC k, hP₁, ae_all_iff.mpr hKalign] with p hc hu hk
+        change P₁ 0 e p = U p at hu
+        rw [hc]
+        simp only [← hHalign, ← hQalign, ← hk, ← hu]
+        rfl
     have hCtree (k) := exists_lp_weak_partial_tree_of_second_order_sum
       (μ := volume) isCompact_Icc hW hΩ₁ hΩ₁c hΩ₁s N
       (fun m β p => F (m + 1) (Fin.snoc β k) p) (fun m β p => P₁ m β p) (fun m β p => Q₁ m β p)
@@ -494,33 +497,34 @@ theorem exists_local_weak_partial_trees_of_metric_divergence_equation
         (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν₀) =
           (∑ i, ∑ j, ∫ p, A i j p * V₀ i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν₀) -
             ∫ p, F 0 e p * φ p ∂ν₀ := by
-      have hw := hweak φ hφ hφc
-        (hφs.trans (prod_mono (fun t ht => ⟨hac.trans ht.1, ht.2.trans hdb⟩) (hsub₀₁.trans hsub₁)))
-      have hφsupport : tsupport φ ⊆ Icc c d ×ˢ Ω₀ :=
-        hφs.trans (prod_mono Ioo_subset_Icc_self Subset.rfl)
-      have hres (v : ℝ × EuStd) (B : ℝ × EuStd → ℝ) :
-          (∫ p, B p * fderiv ℝ φ p v ∂ν) = ∫ p, B p * fderiv ℝ φ p v ∂ν₀ := by
-        apply integral_eq_integral_restrict_prod_of_support_subset hΩ₀.measurableSet (hsub₀₁.trans hsub₁)
-        intro p hp
-        rw [image_eq_zero_of_notMem_tsupport (f := fun p => fderiv ℝ φ p v)
-          (fun hs => hp (hφsupport (tsupport_fderiv_apply_subset ℝ v hs))), mul_zero]
-      have hresφ : (∫ p, F 0 e p * φ p ∂ν) = ∫ p, F 0 e p * φ p ∂ν₀ := by
-        apply integral_eq_integral_restrict_prod_of_support_subset hΩ₀.measurableSet (hsub₀₁.trans hsub₁)
-        intro p hp
-        rw [image_eq_zero_of_notMem_tsupport (fun hs => hp (hφsupport hs)), mul_zero]
-      change (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν) =
-        (∑ i, ∑ j, ∫ p, A i j p * K i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) -
-          ∫ p, F 0 e p * φ p ∂ν at hw
-      simp_rw [hres, hresφ] at hw
-      refine hw.trans ?_
-      congr 1
-      apply Finset.sum_congr rfl
-      intro i hi
-      apply Finset.sum_congr rfl
-      intro j hj
-      apply integral_congr_ae
-      filter_upwards [hV₀ i] with p hp
-      rw [hp]
+      as_aux_lemma =>
+        have hw := hweak φ hφ hφc
+          (hφs.trans (prod_mono (fun t ht => ⟨hac.trans ht.1, ht.2.trans hdb⟩) (hsub₀₁.trans hsub₁)))
+        have hφsupport : tsupport φ ⊆ Icc c d ×ˢ Ω₀ :=
+          hφs.trans (prod_mono Ioo_subset_Icc_self Subset.rfl)
+        have hres (v : ℝ × EuStd) (B : ℝ × EuStd → ℝ) :
+            (∫ p, B p * fderiv ℝ φ p v ∂ν) = ∫ p, B p * fderiv ℝ φ p v ∂ν₀ := by
+          apply integral_eq_integral_restrict_prod_of_support_subset hΩ₀.measurableSet (hsub₀₁.trans hsub₁)
+          intro p hp
+          rw [image_eq_zero_of_notMem_tsupport (f := fun p => fderiv ℝ φ p v)
+            (fun hs => hp (hφsupport (tsupport_fderiv_apply_subset ℝ v hs))), mul_zero]
+        have hresφ : (∫ p, F 0 e p * φ p ∂ν) = ∫ p, F 0 e p * φ p ∂ν₀ := by
+          apply integral_eq_integral_restrict_prod_of_support_subset hΩ₀.measurableSet (hsub₀₁.trans hsub₁)
+          intro p hp
+          rw [image_eq_zero_of_notMem_tsupport (fun hs => hp (hφsupport hs)), mul_zero]
+        change (∫ p, ρ p * U p * fderiv ℝ φ p (1, 0) ∂ν) =
+          (∑ i, ∑ j, ∫ p, A i j p * K i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) -
+            ∫ p, F 0 e p * φ p ∂ν at hw
+        simp_rw [hres, hresφ] at hw
+        refine hw.trans ?_
+        congr 1
+        apply Finset.sum_congr rfl
+        intro i hi
+        apply Finset.sum_congr rfl
+        intro j hj
+        apply integral_congr_ae
+        filter_upwards [hV₀ i] with p hp
+        rw [hp]
     have hF₀ (m) (hm : m < N + 1) (β i) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
         (fun z => F (m + 1) (Fin.cons i β) (t, z)) (fun z => F m β (t, z)) Ω₀ := by
       filter_upwards [ae_restrict_of_ae (s := Icc c d) (hF m hm β i)] with t ht

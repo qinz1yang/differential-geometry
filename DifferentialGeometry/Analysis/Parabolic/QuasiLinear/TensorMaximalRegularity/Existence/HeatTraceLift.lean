@@ -282,6 +282,35 @@ theorem exists_heat_vector_trace_lift_of_l2_coefficients
         (ht.2.trans ((min_le_right _ _).trans hcT'.ge)) ht.1
       simpa only [htc] using hPc
 
+private theorem exists_finite_short_time_cover {T δ : ℝ} (hT : 0 < T) (hδ : 0 < δ) :
+    ∃ (n : ℕ) (c d : Fin (n + 1) → ℝ),
+      (∀ i, 0 ≤ c i) ∧ (∀ i, d i ≤ T) ∧ (∀ i, c i ≤ d i) ∧
+      (∀ i, d i - c i ≤ δ) ∧
+      ∀ᵐ t ∂timeMeasure T, t ∈ ⋃ i : Fin (n + 1), Icc (c i) (d i) := by
+  let grid (i : ℕ) : ℝ := Set.Icc.addNSMul hT.le δ i
+  have hgrid0 : grid 0 = 0 := Set.Icc.addNSMul_zero hT.le
+  have hmono : Monotone grid := Set.Icc.monotone_addNSMul hT.le hδ.le
+  obtain ⟨n, hn⟩ := Set.Icc.addNSMul_eq_right hT.le hδ
+  have hgridN : grid (n + 1) = T := hn _ (Nat.le_succ n)
+  let c (i : Fin (n + 1)) := grid i.val
+  let d (i : Fin (n + 1)) := grid (i.val + 1)
+  have hc0 (i : Fin (n + 1)) : 0 ≤ c i := (Set.Icc.addNSMul hT.le δ i.val).property.1
+  have hdT (i : Fin (n + 1)) : d i ≤ T :=
+    (Set.Icc.addNSMul hT.le δ (i.val + 1)).property.2
+  have hcd (i : Fin (n + 1)) : c i ≤ d i := hmono (Nat.le_succ i.val)
+  have hlength (i : Fin (n + 1)) : d i - c i ≤ δ := by
+    have h := Set.Icc.abs_sub_addNSMul_le hT.le hδ.le
+      (t := Set.Icc.addNSMul hT.le δ (i.val + 1)) i.val
+      ⟨hmono (Nat.le_succ i.val), le_rfl⟩
+    exact (le_abs_self (d i - c i)).trans h
+  refine ⟨n, c, d, hc0, hdT, hcd, hlength, ?_⟩
+  filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht
+  have ht' : t ∈ Icc (grid 0) (grid (n + 1)) := by
+    simpa only [hgrid0, hgridN] using ht
+  obtain ⟨i, hi, hti⟩ :=
+    (Set.mem_Icc_iff_exists_mem_Icc_adjacent hmono (Nat.succ_pos n)).mp ht'
+  exact mem_iUnion.mpr ⟨⟨i, hi⟩, hti⟩
+
 theorem exists_heat_vector_forcing_lift_of_l2_coefficients
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
@@ -330,22 +359,8 @@ theorem exists_heat_vector_forcing_lift_of_l2_coefficients
     exists_pos_l2_slice_contraction_lt hT (hA1l.toLp A1l) C2l hC2l_lt
   let δ := min δh δl
   have hδ : 0 < δ := lt_min hδh hδl
-  let grid (i : ℕ) : ℝ := Set.Icc.addNSMul hT.le δ i
-  have hgrid0 : grid 0 = 0 := Set.Icc.addNSMul_zero hT.le
-  have hmono : Monotone grid := Set.Icc.monotone_addNSMul hT.le hδ.le
-  obtain ⟨n, hn⟩ := Set.Icc.addNSMul_eq_right hT.le hδ
-  have hgridN : grid (n + 1) = T := hn _ (Nat.le_succ n)
-  let c (i : Fin (n + 1)) := grid i.val
-  let d (i : Fin (n + 1)) := grid (i.val + 1)
-  have hc0 (i : Fin (n + 1)) : 0 ≤ c i := (Set.Icc.addNSMul hT.le δ i.val).property.1
-  have hdT (i : Fin (n + 1)) : d i ≤ T :=
-    (Set.Icc.addNSMul hT.le δ (i.val + 1)).property.2
-  have hcd (i : Fin (n + 1)) : c i ≤ d i := hmono (Nat.le_succ i.val)
-  have hlength (i : Fin (n + 1)) : d i - c i ≤ δ := by
-    have h := Set.Icc.abs_sub_addNSMul_le hT.le hδ.le
-      (t := Set.Icc.addNSMul hT.le δ (i.val + 1)) i.val
-      ⟨hmono (Nat.le_succ i.val), le_rfl⟩
-    exact (le_abs_self (d i - c i)).trans h
+  obtain ⟨n, c, d, hc0, hdT, hcd, hlength, hcover⟩ :=
+    exists_finite_short_time_cover hT hδ
   let J : HsPi b →L[ℝ] HsPi a :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := r) (s := s) hab)
@@ -377,14 +392,6 @@ theorem exists_heat_vector_forcing_lift_of_l2_coefficients
       apply Lp.ext
       simp only [hμ, Filter.EventuallyEq, ae_zero, Filter.eventually_bot]
   choose v hv using hlocal
-  have hcover : ∀ᵐ t ∂timeMeasure T,
-      t ∈ ⋃ i : Fin (n + 1), Icc (c i) (d i) := by
-    filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Icc] with t ht
-    have ht' : t ∈ Icc (grid 0) (grid (n + 1)) := by
-      simpa only [hgrid0, hgridN] using ht
-    obtain ⟨i, hi, hti⟩ :=
-      (Set.mem_Icc_iff_exists_mem_Icc_adjacent hmono (Nat.succ_pos n)).mp ht'
-    exact mem_iUnion.mpr ⟨⟨i, hi⟩, hti⟩
   obtain ⟨FH, hFH, _⟩ := timeL2.exists_lift_of_finite_slices
     J hJ FL c d hc0 hdT hcover v hv
   exact ⟨FH, hFH.symm⟩

@@ -2407,15 +2407,8 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
   let D01 : Set (M × ℝ) := D ×ˢ Set.Icc (-1) 2
   have hD01closed : IsClosed D01 := hDcl.prod isClosed_Icc
   have hKsubD01 : K ⊆ Set.compl D01 := by
-    intro q hq
-    by_cases hnot : q ∈ D01
-    · exfalso
-      have hxD : q.1 ∈ D := hnot.1
-      have hs : q.2 ∈ Set.Icc (-1) 2 := hnot.2
-      have hs01 : q.2 ∈ Set.Icc 0 1 := hq.2
-      have hsep := hDsep q.1 hxD q.2 hs01
-      nlinarith [hq.1, hsep]
-    · exact hnot
+    intro q hq hD01
+    exact (not_le_of_gt (hDsep q.1 hD01.1 q.2 hq.2)) hq.1
   have hD01open : IsOpen (Set.compl D01) := hD01closed.isOpen_compl
   rcases exists_open_between_and_isCompact_closure hK hD01open hKsubD01 with
     ⟨U₀, hU₀open, hKU₀, hU₀cl, hU₀compact⟩
@@ -2452,8 +2445,8 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     have hfin : (∑ᶠ i : Fin 2, ρsp i q) = ρsp 0 q + ρsp 1 q := by
       rw [finsum_eq_sum_of_fintype]
       simp
-    rw [hfin, hρ1] at hsum
-    linarith
+    rw [hfin, hρ1, add_zero] at hsum
+    exact hsum
   have hχs_support : IsCompact (tsupport χs) := by
     have hts : tsupport χs ⊆ closure U₀ := by
       exact (hρspsub 0).trans subset_closure
@@ -2464,7 +2457,7 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
       intro hts
       have hcl : (x, s) ∈ closure U₀ := (hρspsub 0).trans subset_closure hts
       have hc : (x, s) ∈ Set.compl D01 := hU₀cl hcl
-      exact hc ⟨hxD, by constructor <;> linarith [hs.1, hs.2]⟩
+      exact hc ⟨hxD, by constructor <;> linarith only [hs.1, hs.2]⟩
     exact image_eq_zero_of_notMem_tsupport hnot
   let χt : ℝ → ℝ := fun s => Real.smoothTransition (2 - s) * Real.smoothTransition (s + 1)
   have hχt_sm : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) χt := by
@@ -2474,8 +2467,8 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
   have hχt_one : ∀ s : ℝ, s ∈ Set.Icc 0 1 → χt s = 1 := by
     intro s hs
     dsimp [χt]
-    have h1 : 1 ≤ 2 - s := by nlinarith [hs.2]
-    have h2 : 1 ≤ s + 1 := by nlinarith [hs.1]
+    have h1 : 1 ≤ 2 - s := by nlinarith only [hs.2]
+    have h2 : 1 ≤ s + 1 := by nlinarith only [hs.1]
     rw [Real.smoothTransition.one_of_one_le h1]
     rw [Real.smoothTransition.one_of_one_le h2]
     norm_num
@@ -2506,7 +2499,7 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
         by_contra h
         have hle : s + 1 ≤ 0 := le_of_not_gt h
         exact hτ2ne (Real.smoothTransition.zero_of_nonpos hle)
-      constructor <;> linarith
+      constructor <;> linarith only [harg1, harg2]
     have hts : tsupport χt ⊆ Set.Icc (-1) 2 := by
       intro s hs
       have hcl : s ∈ closure (Set.Icc (-1) 2) :=
@@ -2580,8 +2573,8 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     have hfin : (∑ᶠ i : Fin 2, ρM i q) = ρM 0 q + ρM 1 q := by
       rw [finsum_eq_sum_of_fintype]
       simp
-    rw [hfin, hρM1] at hsum
-    linarith
+    rw [hfin, hρM1, add_zero] at hsum
+    exact hsum
   have hρ_support : IsCompact (tsupport ρ) := by
     have hts : tsupport ρ ⊆ closure W := by
       exact (hρMsub 0).trans subset_closure
@@ -2778,7 +2771,7 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     have hβ1 : β q = 1 := by
       dsimp [β]
       have hρ1 : ρ q = 1 := hρ_SA q (by
-        exact ⟨hK1subA ⟨q, hq, rfl⟩, by constructor <;> linarith [hq.2.1, hq.2.2]⟩)
+        exact ⟨hK1subA ⟨q, hq, rfl⟩, by constructor <;> linarith only [hq.2.1, hq.2.2]⟩)
       have hχt1 : χt q.2 = 1 := hχt_one q.2 hq.2
       rw [hρ1, hχt1]
       norm_num
@@ -2920,7 +2913,7 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
       have hAt : (curveAt Vsusp hcomplete (x, 0) t).1 ∈ A := hA_inv_fwd x hxA t ht
       have hs01t : (curveAt Vsusp hcomplete (x, 0) t).2 ∈ Set.Icc 0 1 := hs01 x t ht
       have hSA : curveAt Vsusp hcomplete (x, 0) t ∈ SA := ⟨hAt,
-        by constructor <;> linarith [hs01t.1, hs01t.2]⟩
+        by constructor <;> linarith only [hs01t.1, hs01t.2]⟩
       have hρ1 : ρ (curveAt Vsusp hcomplete (x, 0) t) = 1 := hρ_SA _ hSA
       have hχt1 : χt (curveAt Vsusp hcomplete (x, 0) t).2 = 1 := hχt_one _ hs01t
       rw [hρ1, hχt1]
@@ -2978,12 +2971,12 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
               (by simpa [curveAt_zero Vsusp hcomplete (x, 0)] using hdeep) (hf_deriv0 x)
               (t₁ := (1 : ℝ)) (by norm_num)
           have hγ1 : curveAt Vsusp hcomplete (x, 0) 1 = (Φ x, 1) := by
-            ext <;> simp [Φ, hs1 x hxA]
+            exact Prod.ext rfl (hs1 x hxA)
           have hΦ : F (Φ x) 1 ≤ -(2 * ε₀) := by
             change (fun q : M × ℝ => F q.1 q.2) (Φ x, 1) ≤ -(2 * ε₀)
             rw [← hγ1]
             simpa using hb
-          exact le_trans hΦ (by linarith [hε₀])
+          exact le_trans hΦ (by linarith only [hε₀])
         · have hxK : x ∉ Prod.fst '' K := by
             intro hmem
             exact hxA (hK1subA hmem)
@@ -2994,11 +2987,11 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
       · have hval0 : F x 0 ∈ Set.Ioo (-(2 * ε₀)) (2 * ε₀) := by
           constructor
           · exact lt_of_not_ge hdeep
-          · exact lt_of_le_of_lt hx (by linarith [hε₀])
+          · exact lt_of_le_of_lt hx (by linarith only [hε₀])
         have hxA : x ∈ A := hK1subA ⟨(x, 0), ⟨abs_le.mpr ⟨le_of_lt hval0.1, le_of_lt hval0.2⟩, by norm_num⟩, rfl⟩
         have hconst := hFconst x 1 (by norm_num) hval0
         have hγ1 : curveAt Vsusp hcomplete (x, 0) 1 = (Φ x, 1) := by
-          ext <;> simp [Φ, hs1 x hxA]
+          exact Prod.ext rfl (hs1 x hxA)
         have hΦ : F (Φ x) 1 = F x 0 := by
           change (fun q : M × ℝ => F q.1 q.2) (Φ x, 1) = F x 0
           rw [← hγ1]
@@ -3009,77 +3002,22 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     intro x hx
     have hval0 : F x 0 ∈ Set.Ioo (-(2 * ε₀)) (2 * ε₀) := by
       rw [hx]
-      constructor <;> linarith [hε₀]
+      constructor <;> linarith only [hε₀]
     have hxA : x ∈ A := hK1subA ⟨(x, 0), ⟨abs_le.mpr ⟨le_of_lt hval0.1, le_of_lt hval0.2⟩, by norm_num⟩, rfl⟩
     have hconst := hFconst x 1 (by norm_num) hval0
     have hγ1 : curveAt Vsusp hcomplete (x, 0) 1 = (Φ x, 1) := by
-      ext <;> simp [Φ, hs1 x hxA]
+      exact Prod.ext rfl (hs1 x hxA)
     have hΦ : F (Φ x) 1 = F x 0 := by
       change (fun q : M × ℝ => F q.1 q.2) (Φ x, 1) = F x 0
       rw [← hγ1]
       exact hconst
     rw [hΦ]
     exact hx
-  have hstrict_fwd : ∀ x : M, F x 0 < 0 → F (Φ x) 1 < 0 := by
-    intro x hx
-    by_cases hxD : x ∈ D
-    · have hfix := (hDfixprop x hxD).1
-      rw [hfix]
-      have hle : F x 1 ≤ 0 := (hDsign x hxD).1 (le_of_lt hx)
-      have hne : F x 1 ≠ 0 := by
-        intro hzero
-        have hsep := hDsep x hxD 1 (by norm_num)
-        rw [hzero] at hsep
-        have hsep' : 2 * ε₀ < 0 := by simpa using hsep
-        nlinarith [hε₀, hsep']
-      exact lt_of_le_of_ne hle hne
-    · by_cases hdeep : F x 0 ≤ -(2 * ε₀)
-      · by_cases hxA : x ∈ A
-        · have hb : (fun t : ℝ => F (curveAt Vsusp hcomplete (x, 0) t).1 (curveAt Vsusp hcomplete (x, 0) t).2) 1 ≤
-              -(2 * ε₀) :=
-            sublevel_const_of_deriv_eq_zero_below (hf_sm x) (by positivity : (0 : ℝ) < 2 * ε₀)
-              (by simpa [curveAt_zero Vsusp hcomplete (x, 0)] using hdeep) (hf_deriv0 x)
-              (t₁ := (1 : ℝ)) (by norm_num)
-          have hγ1 : curveAt Vsusp hcomplete (x, 0) 1 = (Φ x, 1) := by
-            ext <;> simp [Φ, hs1 x hxA]
-          have hΦ : F (Φ x) 1 ≤ -(2 * ε₀) := by
-            change (fun q : M × ℝ => F q.1 q.2) (Φ x, 1) ≤ -(2 * ε₀)
-            rw [← hγ1]
-            simpa using hb
-          exact lt_of_le_of_lt hΦ (by linarith [hε₀])
-        · have hxK : x ∉ Prod.fst '' K := by
-            intro hmem
-            exact hxA (hK1subA hmem)
-          have hfix := houtside_orbit_const x hxA 0 1
-          change F ((curveAt Vsusp hcomplete (x, 0) 1).1) 1 < 0
-          rw [hfix]
-          have hle : F x 1 ≤ 0 := (hsign_outside x hxK).1 (le_of_lt hx)
-          have hne : F x 1 ≠ 0 := by
-            intro hzero
-            have habs := houtside_strip_abs x hxK 1 (by norm_num)
-            rw [hzero] at habs
-            have habs' : 2 * ε₀ < 0 := by simpa using habs
-            nlinarith [hε₀, habs']
-          exact lt_of_le_of_ne hle hne
-      · have hval0 : F x 0 ∈ Set.Ioo (-(2 * ε₀)) (2 * ε₀) := by
-          constructor
-          · exact lt_of_not_ge hdeep
-          · exact lt_trans hx (by linarith [hε₀])
-        have hxA : x ∈ A := hK1subA ⟨(x, 0), ⟨abs_le.mpr ⟨le_of_lt hval0.1, le_of_lt hval0.2⟩, by norm_num⟩, rfl⟩
-        have hconst := hFconst x 1 (by norm_num) hval0
-        have hγ1 : curveAt Vsusp hcomplete (x, 0) 1 = (Φ x, 1) := by
-          ext <;> simp [Φ, hs1 x hxA]
-        have hΦ : F (Φ x) 1 = F x 0 := by
-          change (fun q : M × ℝ => F q.1 q.2) (Φ x, 1) = F x 0
-          rw [← hγ1]
-          exact hconst
-        rw [hΦ]
-        exact hx
   have hinv_fwd : ∀ x : M, F x 0 ≤ 0 → Ψ (Φ x) = x := by
     intro x hx
     by_cases hxA : x ∈ A
     · have hγ1 : curveAt Vsusp hcomplete (x, 0) 1 = (Φ x, 1) := by
-        ext <;> simp [Φ, hs1 x hxA]
+        exact Prod.ext rfl (hs1 x hxA)
       have hγ0 : curveAt Vsusp hcomplete (x, 0) 0 = (x, 0) := curveAt_zero Vsusp hcomplete (x, 0)
       have hgrp : curveAt Vsusp hcomplete (curveAt Vsusp hcomplete (x, 0) 1) (-1) = curveAt Vsusp hcomplete (x, 0) 0 := by
         rw [← curveAt_add Vsusp (hVsuspsec.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)) hcomplete (x, 0) 1 (-1)]
@@ -3135,8 +3073,8 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     have hs01u : s u ∈ Set.Icc 0 1 := hsmain
     dsimp [s] at hs01u
     constructor
-    · linarith [hs01u.2]
-    · linarith [hs01u.1]
+    · linarith only [hs01u.2]
+    · linarith only [hs01u.1]
   have hf_back_sm : ∀ y : M, DifferentiableOn ℝ (fun t : ℝ =>
       F (curveAt Vsusp hcomplete (y, 1) (-t)).1 (curveAt Vsusp hcomplete (y, 1) (-t)).2) Set.univ := by
     intro y t ht
@@ -3223,10 +3161,10 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
       rw [hd1]
       dsimp [β]
       have hAt : (curveAt Vsusp hcomplete (y, 1) (-t)).1 ∈ A :=
-        hA_inv_back y hyA (-t) (by constructor <;> linarith [ht.1, ht.2])
+        hA_inv_back y hyA (-t) (by constructor <;> linarith only [ht.1, ht.2])
       have hsbackt : (curveAt Vsusp hcomplete (y, 1) (-t)).2 ∈ Set.Icc 0 1 := hsback y t ht
       have hSA : curveAt Vsusp hcomplete (y, 1) (-t) ∈ SA := ⟨hAt,
-        by constructor <;> linarith [hsbackt.1, hsbackt.2]⟩
+        by constructor <;> linarith only [hsbackt.1, hsbackt.2]⟩
       have hρ1 : ρ (curveAt Vsusp hcomplete (y, 1) (-t)) = 1 := hρ_SA _ hSA
       have hχt1 : χt (curveAt Vsusp hcomplete (y, 1) (-t)).2 = 1 := hχt_one _ hsbackt
       rw [hρ1, hχt1]
@@ -3240,7 +3178,7 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     have hφ1 : (fun t : ℝ => 1 - s t) 1 = 1 :=
       eq_self_of_deriv_one_on_unit (φ := fun t : ℝ => 1 - s t) hφdiff hφderiv hφ0
     dsimp [s] at hφ1
-    linarith
+    linarith only [hφ1]
   have hsub_back : ∀ y : M, F y 1 ≤ 0 → F (Ψ y) 0 ≤ 0 := by
     intro y hy
     by_cases hyD : y ∈ D
@@ -3255,12 +3193,12 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
               (by simpa [curveAt_zero Vsusp hcomplete (y, 1)] using hdeep) (hf_back_deriv0 y)
               (t₁ := (1 : ℝ)) (by norm_num)
           have hγ1 : curveAt Vsusp hcomplete (y, 1) (-1) = (Ψ y, 0) := by
-            ext <;> simp [Ψ, hsb1 y hyA]
+            exact Prod.ext rfl (hsb1 y hyA)
           have hΨ : F (Ψ y) 0 ≤ -(2 * ε₀) := by
             change (fun q : M × ℝ => F q.1 q.2) (Ψ y, 0) ≤ -(2 * ε₀)
             rw [← hγ1]
             simpa using hb
-          exact le_trans hΨ (by linarith [hε₀])
+          exact le_trans hΨ (by linarith only [hε₀])
         · have hyK : y ∉ Prod.fst '' K := by
             intro hmem
             exact hyA (hK1subA hmem)
@@ -3271,11 +3209,11 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
       · have hval0 : F y 1 ∈ Set.Ioo (-(2 * ε₀)) (2 * ε₀) := by
           constructor
           · exact lt_of_not_ge hdeep
-          · exact lt_of_le_of_lt hy (by linarith [hε₀])
+          · exact lt_of_le_of_lt hy (by linarith only [hε₀])
         have hyA : y ∈ A := hK1subA ⟨(y, 1), ⟨abs_le.mpr ⟨le_of_lt hval0.1, le_of_lt hval0.2⟩, by norm_num⟩, rfl⟩
         have hconst := hFconstBack y 1 (by norm_num) hval0
         have hγ1 : curveAt Vsusp hcomplete (y, 1) (-1) = (Ψ y, 0) := by
-          ext <;> simp [Ψ, hsb1 y hyA]
+          exact Prod.ext rfl (hsb1 y hyA)
         have hΨ : F (Ψ y) 0 = F y 1 := by
           change (fun q : M × ℝ => F q.1 q.2) (Ψ y, 0) = F y 1
           rw [← hγ1]
@@ -3286,77 +3224,22 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     intro y hy
     have hval0 : F y 1 ∈ Set.Ioo (-(2 * ε₀)) (2 * ε₀) := by
       rw [hy]
-      constructor <;> linarith [hε₀]
+      constructor <;> linarith only [hε₀]
     have hyA : y ∈ A := hK1subA ⟨(y, 1), ⟨abs_le.mpr ⟨le_of_lt hval0.1, le_of_lt hval0.2⟩, by norm_num⟩, rfl⟩
     have hconst := hFconstBack y 1 (by norm_num) hval0
     have hγ1 : curveAt Vsusp hcomplete (y, 1) (-1) = (Ψ y, 0) := by
-      ext <;> simp [Ψ, hsb1 y hyA]
+      exact Prod.ext rfl (hsb1 y hyA)
     have hΨ : F (Ψ y) 0 = F y 1 := by
       change (fun q : M × ℝ => F q.1 q.2) (Ψ y, 0) = F y 1
       rw [← hγ1]
       exact hconst
     rw [hΨ]
     exact hy
-  have hstrict_back : ∀ y : M, F y 1 < 0 → F (Ψ y) 0 < 0 := by
-    intro y hy
-    by_cases hyD : y ∈ D
-    · have hfix := (hDfixprop y hyD).2
-      rw [hfix]
-      have hle : F y 0 ≤ 0 := (hDsign y hyD).2 (le_of_lt hy)
-      have hne : F y 0 ≠ 0 := by
-        intro hzero
-        have hsep := hDsep y hyD 0 (by norm_num)
-        rw [hzero] at hsep
-        have hsep' : 2 * ε₀ < 0 := by simpa using hsep
-        nlinarith [hε₀, hsep']
-      exact lt_of_le_of_ne hle hne
-    · by_cases hdeep : F y 1 ≤ -(2 * ε₀)
-      · by_cases hyA : y ∈ A
-        · have hb : (fun t : ℝ => F (curveAt Vsusp hcomplete (y, 1) (-t)).1 (curveAt Vsusp hcomplete (y, 1) (-t)).2) 1 ≤
-              -(2 * ε₀) :=
-            sublevel_const_of_deriv_eq_zero_below (hf_back_sm y) (by positivity : (0 : ℝ) < 2 * ε₀)
-              (by simpa [curveAt_zero Vsusp hcomplete (y, 1)] using hdeep) (hf_back_deriv0 y)
-              (t₁ := (1 : ℝ)) (by norm_num)
-          have hγ1 : curveAt Vsusp hcomplete (y, 1) (-1) = (Ψ y, 0) := by
-            ext <;> simp [Ψ, hsb1 y hyA]
-          have hΨ : F (Ψ y) 0 ≤ -(2 * ε₀) := by
-            change (fun q : M × ℝ => F q.1 q.2) (Ψ y, 0) ≤ -(2 * ε₀)
-            rw [← hγ1]
-            simpa using hb
-          exact lt_of_le_of_lt hΨ (by linarith [hε₀])
-        · have hyK : y ∉ Prod.fst '' K := by
-            intro hmem
-            exact hyA (hK1subA hmem)
-          have hfix := houtside_orbit_const y hyA 1 (-1)
-          change F ((curveAt Vsusp hcomplete (y, 1) (-1)).1) 0 < 0
-          rw [hfix]
-          have hle : F y 0 ≤ 0 := (hsign_outside y hyK).2 (le_of_lt hy)
-          have hne : F y 0 ≠ 0 := by
-            intro hzero
-            have habs := houtside_strip_abs y hyK 0 (by norm_num)
-            rw [hzero] at habs
-            have habs' : 2 * ε₀ < 0 := by simpa using habs
-            nlinarith [hε₀, habs']
-          exact lt_of_le_of_ne hle hne
-      · have hval0 : F y 1 ∈ Set.Ioo (-(2 * ε₀)) (2 * ε₀) := by
-          constructor
-          · exact lt_of_not_ge hdeep
-          · exact lt_trans hy (by linarith [hε₀])
-        have hyA : y ∈ A := hK1subA ⟨(y, 1), ⟨abs_le.mpr ⟨le_of_lt hval0.1, le_of_lt hval0.2⟩, by norm_num⟩, rfl⟩
-        have hconst := hFconstBack y 1 (by norm_num) hval0
-        have hγ1 : curveAt Vsusp hcomplete (y, 1) (-1) = (Ψ y, 0) := by
-          ext <;> simp [Ψ, hsb1 y hyA]
-        have hΨ : F (Ψ y) 0 = F y 1 := by
-          change (fun q : M × ℝ => F q.1 q.2) (Ψ y, 0) = F y 1
-          rw [← hγ1]
-          exact hconst
-        rw [hΨ]
-        exact hy
   have hinv_back : ∀ y : M, F y 1 ≤ 0 → Φ (Ψ y) = y := by
     intro y hy
     by_cases hyA : y ∈ A
     · have hγ1 : curveAt Vsusp hcomplete (y, 1) (-1) = (Ψ y, 0) := by
-        ext <;> simp [Ψ, hsb1 y hyA]
+        exact Prod.ext rfl (hsb1 y hyA)
       have hγ0 : curveAt Vsusp hcomplete (y, 1) 0 = (y, 1) := curveAt_zero Vsusp hcomplete (y, 1)
       have hgrp : curveAt Vsusp hcomplete (curveAt Vsusp hcomplete (y, 1) (-1)) 1 = curveAt Vsusp hcomplete (y, 1) 0 := by
         rw [← curveAt_add Vsusp (hVsuspsec.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)) hcomplete (y, 1) (-1) 1]
@@ -3368,6 +3251,20 @@ theorem exists_relDiffeomorph_sublevel_of_regularFamily
     · have hfx : Φ y = y := houtside_orbit_const y hyA 0 1
       have hfy : Ψ y = y := houtside_orbit_const y hyA 1 (-1)
       rw [hfy, hfx]
+  have hstrict_fwd : ∀ x : M, F x 0 < 0 → F (Φ x) 1 < 0 := by
+    intro x hx
+    refine lt_of_le_of_ne (hsub_fwd x (le_of_lt hx)) ?_
+    intro hzero
+    have hzero' : F (Ψ (Φ x)) 0 = 0 := hbnd_back (Φ x) hzero
+    rw [hinv_fwd x (le_of_lt hx)] at hzero'
+    exact (ne_of_lt hx) hzero'
+  have hstrict_back : ∀ y : M, F y 1 < 0 → F (Ψ y) 0 < 0 := by
+    intro y hy
+    refine lt_of_le_of_ne (hsub_back y (le_of_lt hy)) ?_
+    intro hzero
+    have hzero' : F (Φ (Ψ y)) 1 = 0 := hbnd_fwd (Ψ y) hzero
+    rw [hinv_back y (le_of_lt hy)] at hzero'
+    exact (ne_of_lt hy) hzero'
   refine ⟨Φ, Ψ, hΦsm, hΨsm, hDfixprop, hsub_fwd, hsub_back, hbnd_fwd, hbnd_back,
     hstrict_fwd, hstrict_back, hinv_fwd, hinv_back⟩
 

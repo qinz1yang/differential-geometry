@@ -215,15 +215,14 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
     (hstart2 (j + offset n)) (hderivative (j + offset n)) (hfinal (j + offset n))
     hphi.contDiff.continuous (hpinching (j + offset n)) (hpinchFinal (j + offset n))
   choose F hF GG SS hmap hS hzero hmetric hslabs hlast hderiv hpinch using hrow
-  have hNscale (i : ℕ) : (N i).scale = (O i).scale := by rw [hN]; rfl
+  have hNscale (i : ℕ) : (N i).scale = (O i).scale :=
+    congrArg (fun A : NormalizedNeck (L i).metric (δ 0) k => A.scale) (hN i)
   have hNchart (i : ℕ) : (N i).chart =
       ((O i).monoDelta (by simpa only [hoffset,Nat.add_zero] using hprecision 0 i) (hδ1 0)).chart := by
-    rw [hN]
-    rfl
+    exact congrArg (fun A : NormalizedNeck (L i).metric (δ 0) k => A.chart) (hN i)
   have hNmetric (i : ℕ) : (N i).normalizedMetric =
       ((O i).monoDelta (by simpa only [hoffset,Nat.add_zero] using hprecision 0 i) (hδ1 0)).normalizedMetric := by
-    rw [hN]
-    rfl
+    exact congrArg (fun A : NormalizedNeck (L i).metric (δ 0) k => A.normalizedMetric) (hN i)
   let K : ∀ i, Set (J i).terminalRegularOpen := fun i => Footprint 0 i
   let F0 : ∀ i, neckBuffer (δ 0) → (H i).backwardSurvivorIncomingFootprint (first i) (last i) (hle i) (J i) (K i) := fun i => F 0 i
   have hF0 : ∀ i, IsLocalDiffeomorph NeckCylinderModel ThreeModel ∞ (F0 i) := fun i => hF 0 i
@@ -234,8 +233,7 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
     rw [hNchart]
     exact hmap 0 i
   · intro i
-    rw [hNmetric]
-    exact hzero 0 i
+    exact (hzero 0 i).trans (hNmetric i).symm
   · intro i t
     rw [hN]
     exact hmetric 0 i t
@@ -264,7 +262,16 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
     have hjm : offset m ≤ j := (le_max_right _ _).trans hj
     have hn : j - offset n + offset n = j := Nat.sub_add_cancel hjn
     have hm : j - offset m + offset m = j := Nat.sub_add_cancel hjm
-    rw [hmetric n (j - offset n) t, hmetric m (j - offset m) t]
+    have hnmetric := congrArg
+      (fun g : SmoothRiemannianMetric NeckCylinderModel (neckBuffer (δ n)) =>
+        g.restrictOpenOfSubset
+          (inf_le_left : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ n)))
+      (hmetric n (j - offset n) t)
+    have hmmetric := congrArg
+      (fun g : SmoothRiemannianMetric NeckCylinderModel (neckBuffer (δ m)) =>
+        g.restrictOpenOfSubset
+          (inf_le_right : neckBuffer (δ n) ⊓ neckBuffer (δ m) ≤ neckBuffer (δ m)))
+      (hmetric m (j - offset m) t)
     let jn := j - offset n
     let jm := j - offset m
     have htime : s j + t / (O j).scale ∈
@@ -272,9 +279,10 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
       have hlo : -2 / (O j).scale ≤ t / (O j).scale :=
         div_le_div_of_nonneg_right ht.1 (O j).scale_pos.le
       have hhi : t / (O j).scale ≤ 0 := div_nonpos_of_nonpos_of_nonneg ht.2 (O j).scale_pos.le
-      have hstart := hstart2 j
-      rw [neg_div] at hlo
-      constructor <;> linarith
+      constructor
+      · exact (hstart2 j).trans (by
+          simpa only [sub_eq_add_neg, neg_div] using add_le_add (le_refl (s j)) hlo)
+      · exact add_le_of_nonpos_right hhi
     have hrowsame : ∀ (an am : ℕ) (hpn : eps an ≤ δ n) (hpm : eps am ≤ δ m),
         an = j → am = j →
         ∀ (Kn : Set (J an).terminalRegularOpen)
@@ -319,10 +327,13 @@ private theorem exists_same_chart_prospective_historical_rows_from_survivor_foot
       intro Kn Km Fn Fm hFn hFm Gn Gm hmapn hmapm hslabn hslabm hlastn hlastm
       exact prospective_historical_normalized_pullback_overlap (O j) hpn hpm (hδ1 n) (hδ1 m)
         Kn Km Fn Fm hFn hFm hmapn hmapm Gn Gm hslabn hslabm hlastn hlastm htime
-    exact hrowsame (jn + offset n) (jm + offset m) (hprecision n jn) (hprecision m jm)
-      hn hm (Footprint n jn) (Footprint m jm) (F n jn) (F m jm) (hF n jn) (hF m jm)
-      (GG n jn) (GG m jm) (hmap n jn) (hmap m jm) (hslabs n jn) (hslabs m jm)
-      (hlast n jn) (hlast m jm)
+    apply hnmetric.trans
+    apply Eq.trans (b := _)
+    · exact hrowsame (jn + offset n) (jm + offset m) (hprecision n jn) (hprecision m jm)
+        hn hm (Footprint n jn) (Footprint m jm) (F n jn) (F m jm) (hF n jn) (hF m jm)
+        (GG n jn) (GG m jm) (hmap n jn) (hmap m jm) (hslabs n jn) (hslabs m jm)
+        (hlast n jn) (hlast m jm)
+    · exact hmmetric.symm
   · intro n A hA
     exact Eventually.of_forall fun j x hx t ht hh => hderiv n j t ht x hh
   · intro n

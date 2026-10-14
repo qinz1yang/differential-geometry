@@ -957,7 +957,7 @@ theorem christoffel_difference_contraction_eq_of_levi_civita {u : Set M} (hu : I
   have hsymmg := g.symm y (frame (idx 2) y)
     (((CovariantDerivative.difference covG covH y) (frame (idx 1) y)) (frame (idx 0) y))
   rw [hLHS, h1, h2, h3]
-  linarith [hK, hsymmg]
+  linarith only [hK, hsymmg]
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] in
 theorem iterated_covariant_contraction_bound_of_koszul {u : Set M} (hu : IsOpen u)

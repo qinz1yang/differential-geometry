@@ -79,12 +79,12 @@ theorem lfr49A_carrier_package_pointedGHConverges
       ∃ (_ : IsManifold I3 ∞ N') (κ : N' ≃ᵢ N) (jt : ∀ i, PartialDiffeomorph I3 I3 N' (X i) ∞),
         (∀ i, κ.symm q ∈ (jt i).source ∧ jt i (κ.symm q) = jN i q) ∧
         PointedGHConverges (fun i => jt i (κ.symm q)) (κ.symm q) := by
-  obtain ⟨N', mN', cN', hMN', -, -, -, -, -, κ, -, -, jt, -, -, -, -, -, -, -, -, hjtpt, -, -, -,
-      -⟩ := lfr49A_carrier_package hr G hGnorm g hmetric q jN hexh hconv hdist hdimP e W hW hdu
+  obtain ⟨N', mN', cN', hMN', _, _, _, _, _, κ, _, _, jt, hpackage⟩ :=
+    lfr49A_carrier_package hr G hGnorm g hmetric q jN hexh hconv hdist hdimP e W hW hdu
+  have hjtpt := hpackage.2.2.2.2.2.2.2.2.1
   refine ⟨N', mN', cN', hMN', κ, jt, hjtpt, ?_⟩
   have hfun : (fun i => jt i (κ.symm q)) = fun i => jN i q := funext fun i => (hjtpt i).2
-  rw [hfun]
-  exact pointedGHConverges_of_isometryEquiv κ hGH
+  exact hfun.symm ▸ pointedGHConverges_of_isometryEquiv κ hGH
 
 -- The frozen form (LFR49-A's `Targets.lean`, `6 ≤ r`) follows from the stripped theorem.
 example

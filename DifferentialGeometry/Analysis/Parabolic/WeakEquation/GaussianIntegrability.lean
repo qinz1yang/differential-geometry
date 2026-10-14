@@ -132,8 +132,9 @@ private theorem integrable_toEuclidean_chartGaussianResidual
       rw [Measure.prod_restrict]
       exact (hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩc)
         (measurableSet_Icc.prod hΩ.measurableSet) (prod_mono Subset.rfl subset_closure))
-    simpa only [mul_assoc, mul_left_comm, mul_comm] using
-      memLp_one_iff_integrable.mp (hdf.fun_mul (r := 1) hcMem)
+    apply (memLp_one_iff_integrable.mp (hdf.fun_mul (r := 1) hcMem)).congr
+    exact Filter.Eventually.of_forall fun q =>
+      (mul_left_comm _ _ _).trans (mul_assoc _ _ _).symm
   have hgrad : Integrable
       (fun q : ℝ × V => densityOnEuclid (I := I) (g q.1) α q.2 *
         u (q.1, (toEuclidean (E := E)).symm q.2) *
@@ -155,12 +156,12 @@ private theorem integrable_toEuclidean_chartGaussianResidual
       apply integrable_finsetSum Finset.univ
       intro j _
       simpa only [mul_assoc] using hterm i j
-    convert hs using 1
-    funext q
-    simp only [Finset.mul_sum, mul_assoc]
-  convert htime.add hgrad using 1
-  funext q
-  simp only [Pi.add_apply, mul_add]
+    apply hs.congr
+    apply Filter.Eventually.of_forall
+    intro q
+    simp only [Finset.mul_sum]
+  apply (htime.add hgrad).congr
+  exact Filter.Eventually.of_forall fun q => (mul_add _ _ _).symm
 
 theorem integrable_chartGaussianResidual_of_locallyLipschitzOn
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)

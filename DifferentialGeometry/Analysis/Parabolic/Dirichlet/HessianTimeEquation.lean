@@ -32,6 +32,37 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
+private theorem integrable_cutoff_product
+    {X : Type*} [MeasurableSpace X] {ν : Measure X} [IsFiniteMeasure ν]
+    {f g h : X → ℝ}
+    (hf : MemLp f 2 ν) (hg : MemLp g (∞ : ℝ≥0∞) ν)
+    (hh : MemLp h (∞ : ℝ≥0∞) ν) :
+    Integrable (fun p => g p * f p * h p) ν := by
+  refine Integrable.congr
+    (((hf.mul (r := 2) hg).mul (r := 2) hh).integrable (by norm_num)) ?_
+  filter_upwards [] with p
+  simp only [Pi.mul_apply]
+  ring
+
+private theorem integral_matrix_flux
+    {X : Type*} [MeasurableSpace X] {ν : Measure X} [IsFiniteMeasure ν]
+    {ι : Type*} [Fintype ι]
+    (A : ι → ι → X → ℝ) (K : ι → Lp ℝ 2 ν) (d : ι → X → ℝ)
+    (hA : ∀ i j, MemLp (A i j) (∞ : ℝ≥0∞) ν)
+    (hd : ∀ j, MemLp (d j) (∞ : ℝ≥0∞) ν) :
+    (∑ j, ∫ p, (∑ i, A i j p * K i p) * d j p ∂ν) =
+      ∑ i, ∑ j, ∫ p, A i j p * K i p * d j p ∂ν := by
+  classical
+  have hin (i j) : Integrable (fun p => A i j p * K i p * d j p) ν :=
+    (((hA i j).fun_mul (r := 2) (Lp.memLp (K i))).fun_mul (r := 2)
+      (hd j)).integrable (by norm_num)
+  have heach (j) : (∫ p, (∑ i, A i j p * K i p) * d j p ∂ν) =
+      ∑ i, ∫ p, A i j p * K i p * d j p ∂ν := by
+    simp only [Finset.sum_mul]
+    exact integral_finsetSum _ (fun i _ => hin i j)
+  simp_rw [heach]
+  exact Finset.sum_comm
+
 omit [T2Space M] [CompactSpace M] in
 private theorem integral_chart_cutoff_tensor_test
     {q : SmoothRiemannianMetric I_hs M}
@@ -72,12 +103,11 @@ private theorem integral_chart_cutoff_tensor_test
             ∫ p, τ p.1 * B p * ψ p.2 ∂ν := by
   intro μ ν ρ σ r A V K C P Q B hC hP hQ hdηr hfixed
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
-  have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
-    subset_closure.trans (hΩs.trans (image_mono interior_subset))
+  have hchart := (show Ω ⊆ closure Ω from subset_closure).trans
+    (hΩs.trans (image_mono interior_subset))
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
-  have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
-    hΩ₀Ω.trans (subset_closure.trans hΩs)
+  have hΩ₀s := hΩ₀Ω.trans (subset_closure.trans hΩs)
   have hηc : HasCompactSupport η :=
     hΩ₀c.of_isClosed_subset (isClosed_tsupport _) (hηs.trans subset_closure)
   let : IsFiniteMeasure (volume.restrict Ω₀) := by
@@ -94,11 +124,10 @@ private theorem integral_chart_cutoff_tensor_test
     (MetricExtension.densityOnEuclid_pos q α (hchart hp)).ne'
   have hρne (p : ℝ × EuStd) (hp : p.2 ∈ Ω) : ρ p ≠ 0 :=
     (MetricExtension.densityOnEuclid_pos (G.metric p.1) α (hchart hp)).ne'
-  have hrall : ContDiffOn ℝ (⊤ : ℕ∞) r (D.regular ×ˢ Ω) :=
-    hρall.div hσall (fun p hp => hσne p hp.2)
+  have hrall := hρall.div hσall (fun p hp => hσne p hp.2)
   have hrne (p : ℝ × EuStd) (hp : p ∈ D.regular ×ˢ Ω) : r p ≠ 0 :=
     div_ne_zero (hρne p hp.2) (hσne p hp.2)
-  have hAmem (i j) : MemLp (A i j) ∞ ν := by
+  have hAmem (i j) : MemLp (A i j) (∞ : ℝ≥0∞) ν := by
     have hc := MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
       (subset_closure.trans hΩs) i j
     have hb := (hc.continuousOn.mono (prod_mono hreg hΩ₀Ω)).memLp_top_of_subset_isCompact
@@ -119,16 +148,16 @@ private theorem integral_chart_cutoff_tensor_test
     rintro y ⟨x, hx, rfl⟩
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using interior_subset hx
   have hψ := hψU.mono (subset_closure.trans hΩ₀s)
-  have hψmem : MemLp ψ ∞ (volume.restrict Ω₀) :=
+  have hψmem :=
     (hψU.continuousOn.mono hΩ₀s).memLp_top_of_subset_isCompact
-      hΩ₀c hΩ₀.measurableSet subset_closure
-  have hdψmem (j) : MemLp (fun x => fderiv ℝ ψ x (EuclideanSpace.single j 1)) ∞
+      (μ := volume) hΩ₀c hΩ₀.measurableSet subset_closure
+  have hdψmem (j) : MemLp (fun x => fderiv ℝ ψ x (EuclideanSpace.single j 1)) (∞ : ℝ≥0∞)
       (volume.restrict Ω₀) :=
     ((((hψU.fderiv_of_isOpen hU (m := (⊤ : ℕ∞)) (by simp)).clm_apply
       (g := fun _ => EuclideanSpace.single j 1) contDiffOn_const).continuousOn).mono hΩ₀s).memLp_top_of_subset_isCompact hΩ₀c hΩ₀.measurableSet subset_closure
-  have hτmem : MemLp τ ∞ μ := hτ.continuous.memLp_top_of_hasCompactSupport hτc μ
-  have hηmem : MemLp η ∞ (volume.restrict Ω₀) :=
-    hη.continuous.memLp_top_of_hasCompactSupport hηc _
+  have hτmem := hτ.continuous.memLp_top_of_hasCompactSupport hτc μ
+  have hηmem :=
+    hη.continuous.memLp_top_of_hasCompactSupport hηc (volume.restrict Ω₀)
   have hQeq (j) (p : ℝ × EuStd) : (η p.2 / r p) * P j p = Q j p := by
     simp only [P, Q, Finset.mul_sum, mul_assoc]
   have hBeq (p : ℝ × EuStd) : (η p.2 * C p - ∑ j, P j p * fderiv ℝ
@@ -138,26 +167,15 @@ private theorem integral_chart_cutoff_tensor_test
   have hmain (j) : Integrable (fun p => τ p.1 * ((η p.2 / r p) * P j p) *
       fderiv ℝ ψ p.2 (EuclideanSpace.single j 1)) ν := by
     simp_rw [hQeq]
-    convert (((hQ j).mul (r := 2) (hτmem.comp_fst (volume.restrict Ω₀))).mul
-      (r := 2) ((hdψmem j).comp_snd μ)).integrable (by norm_num) using 1
-    ext p
-    simp only [Pi.mul_apply]
-    ring
+    exact integrable_cutoff_product (hQ j)
+      (hτmem.comp_fst (volume.restrict Ω₀)) ((hdψmem j).comp_snd μ)
   have herr (j) : Integrable (fun p => τ p.1 * (P j p * fderiv ℝ
-      (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) * ψ p.2) ν := by
-    convert ((((hdηr j).mul (r := 2) (hP j)).mul (r := 2)
-      (hτmem.comp_fst (volume.restrict Ω₀))).mul (r := 2)
-      (hψmem.comp_snd μ)).integrable (by norm_num) using 1
-    ext p
-    simp only [Pi.mul_apply]
-    ring
-  have hsource : Integrable (fun p => τ p.1 * (η p.2 * C p) * ψ p.2) ν := by
-    convert ((((hC).mul (r := 2) (hηmem.comp_snd μ)).mul (r := 2)
-      (hτmem.comp_fst (volume.restrict Ω₀))).mul (r := 2)
-      (hψmem.comp_snd μ)).integrable (by norm_num) using 1
-    ext p
-    simp only [Pi.mul_apply]
-    ring
+      (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) * ψ p.2) ν :=
+    integrable_cutoff_product ((hP j).fun_mul (r := 2) (hdηr j))
+      (hτmem.comp_fst (volume.restrict Ω₀)) (hψmem.comp_snd μ)
+  have hsource : Integrable (fun p => τ p.1 * (η p.2 * C p) * ψ p.2) ν :=
+    integrable_cutoff_product ((hηmem.comp_snd μ).fun_mul (r := 2) hC)
+      (hτmem.comp_fst (volume.restrict Ω₀)) (hψmem.comp_snd μ)
   have hmem : ∀ᵐ p ∂ν, p.1 ∈ Icc t₀ t₁ ∧ p.2 ∈ Ω₀ := by
     apply (Measure.ae_prod_iff_ae_ae (measurableSet_Icc.prod hΩ₀.measurableSet)).mpr
     filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
@@ -187,22 +205,11 @@ private theorem integral_chart_cutoff_tensor_test
         simpa only [div_eq_mul_inv] using
           (tsupport_mul_subset_left (f := φ) (g := fun z => (r z)⁻¹)))
     have hdφ (j) : MemLp (fun p => fderiv ℝ (fun z => φ z / r z) p
-        (0, EuclideanSpace.single j 1)) ∞ ν :=
+        (0, EuclideanSpace.single j 1)) (∞ : ℝ≥0∞) ν :=
       ((hφr.continuous_fderiv (by simp)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
         (hφrc.fderiv_apply ℝ (0, EuclideanSpace.single j 1)) ν
-    have hin (i j) : Integrable (fun p => A i j p * K i p *
-        fderiv ℝ (fun z => φ z / r z) p (0, EuclideanSpace.single j 1)) ν :=
-      (((hAmem i j).fun_mul (r := 2) (Lp.memLp (K i))).fun_mul (r := 2)
-        (hdφ j)).integrable (by norm_num)
-    have heach (j) : (∫ p, P j p * fderiv ℝ (fun z => φ z / r z) p
-        (0, EuclideanSpace.single j 1) ∂ν) =
-        ∑ i, ∫ p, A i j p * K i p *
-          fderiv ℝ (fun z => φ z / r z) p (0, EuclideanSpace.single j 1) ∂ν := by
-      simp only [P, Finset.sum_mul]
-      exact integral_finsetSum _ (fun i _ => hin i j)
-    simp_rw [heach]
-    rw [Finset.sum_comm]
-    exact hfixed φ hφ hφc hφs
+    have heq := integral_matrix_flux A K _ hAmem hdφ
+    simpa only [P, ← heq] using hfixed φ hφ hφc hφs
   have he := integral_fixed_density_tensor_test (fun j => EuclideanSpace.single j 1)
     hΩ₀ hη hηc hηs hψ hgood hweak hτ hτc hτs hmain herr hsource
   simpa only [hQeq, hBeq] using he

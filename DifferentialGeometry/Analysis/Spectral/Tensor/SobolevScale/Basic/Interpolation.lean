@@ -29,6 +29,33 @@ private theorem tsum_rpow_mul_rpow_le {ι : Type*} (f g : ι → ℝ)
     (by simpa only [hf'] using hfs) (by simpa only [hg'] using hgs)
   simpa only [hf', hg', one_div, inv_inv] using H
 
+private theorem norm_piLpMap_interpolation_of_norm_sq
+    {ι X Y Z : Type*} [Fintype ι]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (A : X →L[ℝ] Y) (B : X →L[ℝ] Z)
+    {θ : ℝ} (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1)
+    (h : ∀ x : X, ‖A x‖ ^ 2 ≤ (‖B x‖ ^ 2) ^ (1 - θ) * (‖x‖ ^ 2) ^ θ)
+    (u : PiLp 2 (fun _ : ι => X)) :
+    ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => A) u‖ ≤
+      ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => B) u‖ ^ (1 - θ) * ‖u‖ ^ θ := by
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg
+    (Real.rpow_nonneg (norm_nonneg _) _) (Real.rpow_nonneg (norm_nonneg _) _))).mp
+  rw [mul_pow, Real.rpow_pow_comm (norm_nonneg _) (1 - θ) 2,
+    Real.rpow_pow_comm (norm_nonneg _) θ 2]
+  rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2]
+  change (∑ i, ‖A (u i)‖ ^ 2) ≤
+    (∑ i, ‖B (u i)‖ ^ 2) ^ (1 - θ) * (∑ i, ‖u i‖ ^ 2) ^ θ
+  calc
+    _ ≤ ∑ i, (‖B (u i)‖ ^ 2) ^ (1 - θ) * (‖u i‖ ^ 2) ^ θ :=
+      Finset.sum_le_sum fun i _ => h (u i)
+    _ ≤ _ := by
+      simpa only [tsum_fintype] using tsum_rpow_mul_rpow_le
+        (fun i : ι => ‖B (u i)‖ ^ 2) (fun i : ι => ‖u i‖ ^ 2)
+        (fun _ => sq_nonneg _) (fun _ => sq_nonneg _)
+        (hasSum_fintype _).summable (hasSum_fintype _).summable hθ hθ1
+
 namespace DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -77,10 +104,11 @@ private theorem norm_sq_inclusion_interpolation {a b θ : ℝ} (hab : a ≤ b)
   rcases eq_or_lt_of_le hθ with heq | hθ
   · have hθ0 : θ = 0 := heq.symm
     subst θ
-    simp
+    simp only [sub_zero, one_mul, zero_mul, add_zero, Real.rpow_one, Real.rpow_zero,
+      mul_one, le_refl]
   rcases eq_or_lt_of_le hθ1 with heq | hθ1
   · subst θ
-    simp
+    simp only [sub_self, zero_mul, one_mul, zero_add, Real.rpow_zero, Real.rpow_one, le_refl]
   simp_rw [weight_interpolation _ a b θ _]
   exact tsum_rpow_mul_rpow_le _ _
     (fun i => mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i a) (sq_nonneg _))
@@ -109,21 +137,10 @@ theorem norm_piLpMap_inclusion_interpolation {ι : Type*} [Fintype ι]
       ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab) u‖ ^ (1 - θ) *
           ‖u‖ ^ θ := by
-  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg
-    (Real.rpow_nonneg (norm_nonneg _) _) (Real.rpow_nonneg (norm_nonneg _) _))).mp
-  rw [mul_pow, Real.rpow_pow_comm (norm_nonneg _) (1 - θ) 2,
-    Real.rpow_pow_comm (norm_nonneg _) θ 2]
-  rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2]
-  change (∑ i, ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
-    (show (1 - θ) * a + θ * b ≤ b by nlinarith) (u i)‖ ^ 2) ≤ _
-  calc
-    _ ≤ ∑ i, (‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab (u i)‖ ^ 2) ^
-        (1 - θ) * (‖u i‖ ^ 2) ^ θ :=
-      Finset.sum_le_sum fun i _ => norm_sq_inclusion_interpolation hab hθ hθ1 (u i)
-    _ ≤ _ := by
-      simpa only [tsum_fintype, ContinuousLinearMap.piLpMap_apply] using tsum_rpow_mul_rpow_le
-        (fun i : ι => ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab (u i)‖ ^ 2)
-        (fun i : ι => ‖u i‖ ^ 2) (fun _ => sq_nonneg _) (fun _ => sq_nonneg _)
-        (hasSum_fintype _).summable (hasSum_fintype _).summable hθ hθ1
+  exact norm_piLpMap_interpolation_of_norm_sq
+    (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
+      (show (1 - θ) * a + θ * b ≤ b by nlinarith))
+    (tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s) hab)
+    hθ hθ1 (fun v => norm_sq_inclusion_interpolation hab hθ hθ1 v) u
 
 end DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorHs

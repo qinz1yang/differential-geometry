@@ -655,10 +655,10 @@ theorem exists_flow_at
         (E × E) →L[Real] (E × E))‖₊⁻¹ -
           PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) :=
     tsub_pos_iff_lt.mpr herr
-  have hqReal : (0 : Real) < q := by exact_mod_cast hq
+  have hqReal : (0 : Real) < q := NNReal.coe_pos.mpr hq
   have hδ : 0 < δ := by
     dsimp only [δ]
-    exact mul_pos (by exact_mod_cast hmargin) (div_pos hqReal (by norm_num))
+    exact mul_pos (NNReal.coe_pos.mpr hmargin) (div_pos hqReal zero_lt_two)
   refine ⟨δ, hδ, rfl, ?_⟩
   intro k x hx
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -693,15 +693,13 @@ theorem exists_flow_at
       hqWide hqAccel
   obtain ⟨e, δ', _hδ', hsource, hcoe, htarget, hδeq⟩ :=
     PhaseFlow.exists_quant_inv hq happrox herr
-  have hδ'eq : δ' = δ := by
-    simpa only [δ] using hδeq
+  have hδ'eq : δ' = δ := hδeq
   have heSmooth : ContDiffOn Real ∞ (e : E × E → E × E) e.source := by
     rw [hsource, hcoe]
     exact hΦsmooth
   have heZero : e 0 = 0 := by
     rw [hcoe]
-    simp only [Prod.fst_zero, hΦzero]
-    rfl
+    exact Prod.ext rfl (congrArg Prod.fst hΦzero)
   have htargetE : Metric.closedBall (e 0) δ' ⊆ e.target := by
     simpa only [hcoe] using htarget
   have htarget' : Metric.closedBall (0 : E × E) δ ⊆ e.target := by
@@ -710,9 +708,8 @@ theorem exists_flow_at
       (fun z ↦ (z.1, (Φ z 1).1))
       (PhaseFlow.freeDiagCLE (E := E) : (E × E) →L[Real] (E × E))
       (Metric.ball (0 : E × E) q)
-      (PhaseFlow.phaseErr (normalPhaseK hb (2 * q))) := by
-    simpa only [PhaseFlow.freeDiagCLE_coe] using
-      happrox.mono_set Metric.ball_subset_closedBall
+      (PhaseFlow.phaseErr (normalPhaseK hb (2 * q))) :=
+    happrox.mono_set Metric.ball_subset_closedBall
   have hinvSmooth : ContDiffOn Real ∞ e.symm e.target :=
     PhaseFlow.inv_smooth_of_approx happroxOpen (Or.inr herr)
       Metric.isOpen_ball hΦsmooth e hsource hcoe
@@ -727,9 +724,8 @@ theorem exists_flow_at
       (hΦcont z hz) (hΦwithin z hz) (hΦbox z hz)
     rw [hcoe]
     simpa only [hΦ0 z hz] using hzdiag
-  have hsmall : Icc (0 : Real) 1 ⊆ Icc (-1) 1 := by
-    intro t ht
-    exact ⟨by linarith [ht.1], ht.2⟩
+  have hsmall : Icc (0 : Real) 1 ⊆ Icc (-1) 1 :=
+    Icc_subset_Icc (by norm_num) le_rfl
   have hstay : ∀ z ∈ Metric.closedBall (0 : E × E) q,
       ∀ t ∈ Icc (0 : Real) 1,
         (Φ z t).1 ∈ Metric.ball (0 : E) (h.phaseRadius R) := by
@@ -756,23 +752,13 @@ theorem exists_flow_at
     exact (hΦwithin z hz t htWide).mono hsmall
   have heDiag : IsNormalDiag (I := I) (X.obj k)
       (hcomplete.complete k) (hconn k) x q δ e := by
-    change e.source = Metric.ball (0 : E × E) q ∧
-      e 0 = 0 ∧
-      ContDiffOn Real ∞ (e : E × E → E × E) e.source ∧
-      Metric.closedBall (0 : E × E) δ ⊆ e.target ∧
-      ContDiffOn Real ∞ e.symm e.target ∧
-      ∀ z ∈ Metric.closedBall (0 : E × E) q,
-        normalPair (I := I) (X.obj k) x (e z) =
-          diagExp (I := I) (X.obj k).metric
-            (normal_enorm (I := I) (X.obj k))
-            (normalTangent (I := I) (X.obj k) x z)
     exact ⟨hsource, heZero, heSmooth, htarget', hinvSmooth, hdiag⟩
   have hfence : NormalDiagFence (I := I) (X.obj k) x q e := by
     intro z hz
     have hzNorm : ‖z‖ ≤ (q : Real) := by
       simpa only [Metric.mem_closedBall, dist_zero_right] using hz
     have hqr : (q : Real) < h.phaseRadius R := by
-      nlinarith [hqWide]
+      linarith only [hqWide, hqReal]
     have hzFirst : z.1 ∈ Metric.ball (0 : E) (h.phaseRadius R) := by
       rw [Metric.mem_ball, dist_zero_right]
       exact (norm_fst_le z).trans_lt (hzNorm.trans_lt hqr)
@@ -786,7 +772,7 @@ theorem exists_flow_at
       have hvQuarter := hrQuarter hv
       change v ∈ Metric.ball (0 : E)
         (expMapC2Radius (I := I) (X.obj k).metric x)
-      exact Metric.ball_subset_ball (by nlinarith) hvQuarter
+      exact Metric.ball_subset_ball (div_le_self hExpPos.le (by norm_num)) hvQuarter
     have hzFirst' := hrNormal hzFirst
     have hzEnd' := hrNormal hzEnd
     rw [hcoe]

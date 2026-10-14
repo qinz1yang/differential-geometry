@@ -140,7 +140,7 @@ theorem normalVariation_covariantDerivative_norm_sq
     have hpair : fderiv ℝ p z a = B z (Dν a) (n z) + B z (n z) (Dν a) :=
       fderiv_sourceSectionPairing g N.isOpen hUon hν hν z.property a
     rw [hd, zero_apply, hsymm (n z)] at hpair
-    linarith
+    linarith only [hpair]
   have hWν (a : A) : B z (DW a) (n z) = fderiv ℝ φ z a := by
     let p : A → ℝ := fun q => B q (W₀ q) (n q)
     have heq : p =ᶠ[𝓝 (z : A)] φ := by
@@ -197,9 +197,10 @@ theorem normalVariation_covariantDerivative_norm_sq
       Finset.sum_const_zero, add_zero]
   have hpoint (a : A) : B z (DW a) (DW a) = (fderiv ℝ φ z a) ^ 2 +
       φ z ^ 2 * ∑ j, B z (Q a (b₀ j)) (Q a (b₀ j)) := by
-    rw [hnorm, hsymm (n z), hWν]
-    simp_rw [hsymm (P _), hWpair, neg_sq, mul_pow, hIInorm]
-    rw [Finset.mul_sum]
+    rw [hnorm, hsymm (n z), hWν, Finset.mul_sum]
+    apply congrArg (fun t : ℝ => (fderiv ℝ φ z a) ^ 2 + t)
+    exact Finset.sum_congr rfl fun j _ => by
+      rw [hsymm (P _), hWpair, neg_sq, mul_pow, hIInorm]
   let Dφ : A →L[ℝ] ℝ := mfderiv 𝓘(ℝ, A) 𝓘(ℝ, ℝ) (fun q : N => φ q) z
   have hDφ : Dφ = fderiv ℝ φ z :=
     (DifferentialGeometry.mfderiv_restrict_open φ N z).trans (mfderiv_eq_fderiv (f := φ) (x := (z : A)))
@@ -210,7 +211,11 @@ theorem normalVariation_covariantDerivative_norm_sq
   change (∑ i, B z (DW (b₀ i)) (DW (b₀ i))) =
     gN.inner z (gradFun gN (fun q : N => φ q) z) (gradFun gN (fun q : N => φ q) z) +
       φ z ^ 2 * ∑ i, ∑ j, B z (Q (b₀ i) (b₀ j)) (Q (b₀ i) (b₀ j))
-  simp_rw [hpoint]
-  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← hgrad]
+  calc
+    (∑ i, B z (DW (b₀ i)) (DW (b₀ i))) =
+        ∑ i, ((fderiv ℝ φ z (b₀ i)) ^ 2 +
+          φ z ^ 2 * ∑ j, B z (Q (b₀ i) (b₀ j)) (Q (b₀ i) (b₀ j))) :=
+      Finset.sum_congr rfl fun i _ => hpoint (b₀ i)
+    _ = _ := by rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← hgrad]
 
 end DifferentialGeometry.Geometry

@@ -135,7 +135,7 @@ theorem exists_local_unitNormal_field
     have hpos : 0 < ‖N y e‖ := norm_pos_iff.mpr hNe
     have := hcoer (N y e)
     change b * ‖N y e‖ * ‖N y e‖ ≤ κ y at this
-    nlinarith [mul_pos (mul_pos hb hpos) hpos]
+    exact (mul_pos (mul_pos hb hpos) hpos).trans_le this
   set a : E → E := fun y => (Real.sqrt (κ y))⁻¹ • N y e with ha
   -- smoothness of the coefficient field on the chart target
   have hBc := contDiffOn_slicePullbackFinite g c hmn hm1
@@ -162,8 +162,13 @@ theorem exists_local_unitNormal_field
     change (Real.sqrt (κ (c x)))⁻¹ * ((Real.sqrt (κ (c x)))⁻¹ * κ (c x)) = 1
     have hs := Real.sq_sqrt (hκpos (c x) hxt).le
     have hs0 := (Real.sqrt_pos.mpr (hκpos (c x) hxt)).ne'
-    field_simp
-    nlinarith [hs]
+    let q : ℝ := Real.sqrt (κ (c x))
+    change q⁻¹ * (q⁻¹ * κ (c x)) = 1
+    calc
+      _ = q⁻¹ * (q⁻¹ * (q * q)) :=
+        congrArg (fun z : ℝ => q⁻¹ * (q⁻¹ * z)) (by simpa only [pow_two] using hs.symm)
+      _ = 1 := by
+        rw [← mul_assoc q⁻¹ q q, inv_mul_cancel₀ hs0, one_mul, inv_mul_cancel₀ hs0]
   refine ⟨c.source, c.open_source, hs₀c, ν, ?_, hunit, ?_, ?_⟩
   · -- smoothness
     intro x hx

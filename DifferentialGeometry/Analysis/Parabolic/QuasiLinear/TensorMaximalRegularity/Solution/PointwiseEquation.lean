@@ -210,39 +210,61 @@ theorem hasDerivWithinAt_of_circle_sobolev_equation
   have hlo : ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)) (v t) = C (f₀ + u t) := by
-    rw [← hlink t ht]
-    apply PiLp.ext
-    intro i
-    exact tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v t i)
+    have hcomp : ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        (g := g) (r := 0) (s := 0)
+          (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)) (v t) =
+        C (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          (g := g) (r := 0) (s := 0)
+            (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)) (v t)) := by
+      apply PiLp.ext
+      intro i
+      exact tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v t i)
+    exact hcomp.trans (congrArg C (hlink t ht))
   let V := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
     (g := g) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)) (v t)
   have hV : ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
       (g := g) (r := 0) (s := 0)
         (by norm_num : (1 : ℝ) ≤ ((2 : ℕ) : ℝ) + 1)) V = C (f₀ + u t) := by
-    rw [← hlo]
-    apply PiLp.ext
-    intro i
-    exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v t i)).symm
+    have hcomp : ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+        (g := g) (r := 0) (s := 0)
+          (by norm_num : (1 : ℝ) ≤ ((2 : ℕ) : ℝ) + 1)) V =
+        ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+          (g := g) (r := 0) (s := 0)
+            (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)) (v t) := by
+      apply PiLp.ext
+      intro i
+      exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v t i)).symm
+    exact hcomp.trans hlo
   refine ⟨?_, fun x => ?_⟩
   · have h := AddCircle.contDiff_two_scalarH1PiToContinuous g V
-    rw [hV] at h
-    exact h
+    exact Eq.mp (congrArg (fun w => ContDiff ℝ 2 (fun x : ℝ =>
+      scalarH1PiToContinuous g w (x : AddCircle (1 : ℝ)))) hV) h
   · let L := (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp
       ((scalarH1PiToContinuous (ι := ι) g).comp C)
-    have hder := L.hasFDerivAt.comp_hasDerivWithinAt t ((hpde t ht).const_add f₀)
-    have hsecond := AddCircle.deriv_deriv_scalarH1PiToContinuous g (v t) x
-    rw [hlo] at hsecond
+    have hder : HasDerivWithinAt (fun τ => f τ x)
+        (L (ContinuousLinearMap.piLpMap 2
+          (fun _ : ι => scalarHsMul g 1 (by norm_num) (a t))
+            (AddCircle.parameterSecondDerivativeHsPi g 1 (v t)) + b t)) s t :=
+      L.hasFDerivAt.comp_hasDerivWithinAt t ((hpde t ht).const_add f₀)
+    have hsecond : deriv (deriv (f t)) x = scalarH1PiToContinuous g
+        (C (AddCircle.parameterSecondDerivativeHsPi g 1 (v t)))
+          (x : AddCircle (1 : ℝ)) :=
+      (congrArg (fun w => deriv (deriv (fun y : ℝ =>
+        scalarH1PiToContinuous g w (y : AddCircle (1 : ℝ)))) x) hlo).symm.trans
+          (AddCircle.deriv_deriv_scalarH1PiToContinuous g (v t) x)
     have heq : L
         (ContinuousLinearMap.piLpMap 2 (fun _ : ι => scalarHsMul g 1 (by norm_num) (a t))
           (AddCircle.parameterSecondDerivativeHsPi g 1 (v t)) + b t) =
         scalarH1ToContinuous g (J (a t)) (x : AddCircle (1 : ℝ)) •
           deriv (deriv (f t)) x + scalarH1PiToContinuous g (C (b t))
             (x : AddCircle (1 : ℝ)) := by
-      rw [hsecond]
-      exact scalarH1PiToContinuous_mul_add g (a t)
+      exact (scalarH1PiToContinuous_mul_add g (a t)
         (AddCircle.parameterSecondDerivativeHsPi g 1 (v t)) (b t)
-        (x : AddCircle (1 : ℝ))
-    exact heq ▸ hder
+        (x : AddCircle (1 : ℝ))).trans
+          (congrArg (fun z => scalarH1ToContinuous g (J (a t))
+            (x : AddCircle (1 : ℝ)) • z + scalarH1PiToContinuous g (C (b t))
+              (x : AddCircle (1 : ℝ))) hsecond.symm)
+    exact Eq.mp (congrArg (fun d => HasDerivWithinAt (fun τ => f τ x) d s t) heq) hder
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

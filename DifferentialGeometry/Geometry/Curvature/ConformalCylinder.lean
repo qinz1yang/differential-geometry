@@ -97,7 +97,9 @@ theorem sectionalCurvature_conformal_roundCylinder_radial {f : ℝ → ℝ}
   have haxis : (gC).inner q (cylinderAxis q) (cylinderAxis q) = 1 :=
     cylinderMetric_axis_unit gS2 q
   have horth : (gC).inner q (cylinderAxis q) v = 0 := (axis_inner q v).trans hvz
-  erw [sectionalCurvature_conformalMetric_of_unit_orthogonal _ _ _ _ _ _ haxis hv horth,
+  erw [sectionalCurvature_conformalMetric_of_unit_orthogonal gC
+      (fun y : S2 × ℝ => f y.2) (hf.contMDiff.comp contMDiff_snd) q
+      (cylinderAxis q) v haxis hv horth,
     sectionalCurvature_roundCylinder_radial q v hv hvz,
     hessFun_comp_height_cylinderMetric gS2 hf, hessFun_comp_height_cylinderMetric gS2 hf,
     differential_comp_height hf, differential_comp_height hf,
@@ -105,7 +107,8 @@ theorem sectionalCurvature_conformal_roundCylinder_radial {f : ℝ → ℝ}
   change Real.exp (-(2 * f q.2)) *
     (0 - deriv (deriv f) q.2 * 1 * 1 - deriv (deriv f) q.2 * 0 * 0 +
       (deriv f q.2 * 1) ^ 2 + (deriv f q.2 * 0) ^ 2 - (deriv f q.2) ^ 2) = _
-  ring
+  simp only [mul_one, mul_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), sub_zero,
+    zero_sub, add_zero, add_sub_cancel_right, mul_neg, neg_mul]
 
 theorem sectionalCurvature_conformal_roundCylinder_tangential {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (q : S2 × ℝ) (u v : TangentSpace IC q)

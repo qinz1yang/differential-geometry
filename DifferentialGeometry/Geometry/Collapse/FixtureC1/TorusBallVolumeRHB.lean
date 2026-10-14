@@ -314,16 +314,16 @@ theorem ballVolume_torMetric_toReal_le_slab_RHB (Λ : TorusPeriods_FXC1) (p : To
       change x 0 - s 0 / 2 ≤ (y + latticeVec_FXC1 Λ n) 0 ∧
         (y + latticeVec_FXC1 Λ n) 0 ≤ x 0 + s 0 / 2
       rw [e0, hs0]
-      constructor <;> linarith [this.1, this.2]
+      constructor <;> linarith only [this.1, this.2]
     · have := abs_le.mp ((hcoord 1).trans hy.le)
       change x 1 - s 1 / 2 ≤ (y + latticeVec_FXC1 Λ n) 1 ∧
         (y + latticeVec_FXC1 Λ n) 1 ≤ x 1 + s 1 / 2
       rw [e1, hs1]
-      constructor <;> linarith [this.1, this.2]
+      constructor <;> linarith only [this.1, this.2]
     · change x 2 - s 2 / 2 ≤ (y + latticeVec_FXC1 Λ n) 2 ∧
         (y + latticeVec_FXC1 Λ n) 2 ≤ x 2 + s 2 / 2
       rw [e2, hs2]
-      constructor <;> nlinarith [ha]
+      constructor <;> nlinarith only [h1', h2', ha]
   have hle : ballVolume (torMetric_FXC1 Λ) (torPi_FXC1 Λ x) r ≤
       ENNReal.ofReal (2 * r) * ENNReal.ofReal (2 * r) * ENNReal.ofReal (Λ.L 2) :=
     (measure_mono hsub).trans ((torVolume_image_le_RHB Λ (isCompact_torBox_RHB x s)).trans

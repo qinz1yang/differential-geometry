@@ -726,61 +726,6 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
           eLpNorm f 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
             (chartTargetEuclid (I := I) (M := M) α)) := fun f =>
     (eLpNorm_mono_measure f h_vol_Ω_le_K).trans (hC_vol_bd f)
-  have h_func_tendsto :=
-    chartPushed_lp_tendsto_of_smoothApprox (I := I) (M := M) g α h_tendsto
-  have h_partial_tendsto :=
-    chartPushedWeakPartial_lp_tendsto_of_smoothApprox
-      (I := I) (M := M) g α j h_tendsto
-  have h_func_tendsto_vol :
-      Tendsto (fun n => eLpNorm
-        (fun y =>
-          chartPushed (I := I) (M := M) (chartAtlasPOU I M) α (v n).toFun y -
-            chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-              ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) y) 2
-        ((volume : Measure EuclN).restrict Ω))
-      atTop (𝓝 0) := by
-    have h_const_mul_tendsto :
-        Tendsto (fun n => ENNReal.ofReal C_vol *
-          eLpNorm
-            (fun y =>
-              chartPushed (I := I) (M := M) (chartAtlasPOU I M) α (v n).toFun y -
-                chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
-                  ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) y) 2
-            ((chartPulledWeightedMeasure (I := I) g α).restrict
-              (chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
-      have h := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal C_vol)
-        (b := 0) h_func_tendsto
-        (Or.inr ENNReal.ofReal_ne_top)
-      simpa using h
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
-      tendsto_const_nhds h_const_mul_tendsto
-      (fun _ => zero_le) (fun n => hC_vol_Ω _)
-  have h_partial_tendsto_vol :
-      Tendsto (fun n => eLpNorm
-        (fun y =>
-          chartPushedPartial (I := I) (M := M) g α j (v n) y -
-            ((chartPushedWeakPartialLp (I := I) (M := M) g α j
-              (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j)
-              u_h) : EuclN → ℝ) y) 2
-        ((volume : Measure EuclN).restrict Ω))
-      atTop (𝓝 0) := by
-    have h_const_mul_tendsto :
-        Tendsto (fun n => ENNReal.ofReal C_vol *
-          eLpNorm
-            (fun y =>
-              chartPushedPartial (I := I) (M := M) g α j (v n) y -
-                ((chartPushedWeakPartialLp (I := I) (M := M) g α j
-                  (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j)
-                  u_h) : EuclN → ℝ) y) 2
-              ((chartPulledWeightedMeasure (I := I) g α).restrict
-                (chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
-      have h := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal C_vol)
-        (b := 0) h_partial_tendsto
-        (Or.inr ENNReal.ofReal_ne_top)
-      simpa using h
-    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
-      tendsto_const_nhds h_const_mul_tendsto
-      (fun _ => zero_le) (fun n => hC_vol_Ω _)
   set u_n_chart : ℕ → EuclN → ℝ := fun n =>
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α (v n).toFun
     with hu_n_chart_def
@@ -796,23 +741,32 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
       (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α j) u_h
      ) : EuclN → ℝ)
     with hg_lim_chart_def
-  have hu_n_aestrong_w : ∀ n,
-      AEStronglyMeasurable (u_n_chart n)
+  have h_func_tendsto :=
+    chartPushed_lp_tendsto_of_smoothApprox (I := I) (M := M) g α h_tendsto
+  have h_partial_tendsto :=
+    chartPushedWeakPartial_lp_tendsto_of_smoothApprox
+      (I := I) (M := M) g α j h_tendsto
+  have h_tendsto_vol_of_weighted : ∀ (f : ℕ → EuclN → ℝ),
+      Tendsto (fun n => eLpNorm (f n) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := by
-    intro n
-    exact aestronglyMeasurable_of_eLpNorm_ne_top
-      (ne_of_lt (chartPushed_memLp_chartPulledWeightedMeasure_restrict_of_memLp
-        (I := I) (M := M) g α (v n).smooth.continuous.measurable
-        (v n).memLp_two))
-  have hu_lim_aestrong_w :
-      AEStronglyMeasurable u_lim_chart
-        ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := by
-    exact aestronglyMeasurable_of_eLpNorm_ne_top
-      (ne_of_lt (chartPushed_memLp_chartPulledWeightedMeasure_restrict_of_memLp
-        (I := I) (M := M) g α ((Lp.stronglyMeasurable _).measurable)
-        (Lp.memLp _)))
+          (chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) →
+      Tendsto (fun n => eLpNorm (f n) 2
+        ((volume : Measure EuclN).restrict Ω)) atTop (𝓝 0) := by
+    intro f hf
+    have h_scaled : Tendsto (fun n => ENNReal.ofReal C_vol *
+        eLpNorm (f n) 2
+          ((chartPulledWeightedMeasure (I := I) g α).restrict
+            (chartTargetEuclid (I := I) (M := M) α))) atTop (𝓝 0) := by
+      have h := ENNReal.Tendsto.const_mul (a := ENNReal.ofReal C_vol)
+        (b := 0) hf (Or.inr ENNReal.ofReal_ne_top)
+      simpa only [mul_zero] using h
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le
+      tendsto_const_nhds h_scaled
+      (fun _ => zero_le) (fun n => hC_vol_Ω (f n))
+  have h_func_tendsto_vol := h_tendsto_vol_of_weighted
+    (fun n y => u_n_chart n y - u_lim_chart y) h_func_tendsto
+  have h_partial_tendsto_vol := h_tendsto_vol_of_weighted
+    (fun n y => g_n_chart n y - g_lim_chart y) h_partial_tendsto
   have hu_n_memLp_w : ∀ n,
       MemLp (u_n_chart n) 2
         ((chartPulledWeightedMeasure (I := I) g α).restrict
@@ -836,99 +790,6 @@ theorem hasWeakPartialDeriv_chartPushedWeakPartialLp_on_compact
         ((chartPulledWeightedMeasure (I := I) g α).restrict
           (chartTargetEuclid (I := I) (M := M) α)) :=
     MeasureTheory.Lp.memLp _
-  have hu_n_aestrong : ∀ n,
-      AEStronglyMeasurable (u_n_chart n) ((volume : Measure EuclN).restrict Ω) := by
-    intro n
-    have h_w : AEStronglyMeasurable (u_n_chart n)
-        ((chartPulledWeightedMeasure (I := I) g α).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
-      aestronglyMeasurable_of_eLpNorm_ne_top (ne_of_lt (hu_n_memLp_w n))
-    set ψ : EuclN → ℝ := fun y =>
-        ((chartAtlasPOU I M α : M → ℝ)
-          (extChartAtSymmExt (I := I) (M := M) α ((toEuclidean (E := E)).symm y))) *
-        (v n).toFun (extChartAtSymmExt (I := I) (M := M) α ((toEuclidean (E := E)).symm y))
-      with hψ_def
-    have hψ_meas : Measurable ψ := by
-      refine Measurable.mul ?_ ?_
-      · exact ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff.continuous.measurable).comp
-          ((extChartAtSymmExt_measurable (I := I) (M := M) α).comp
-            (toEuclidean (E := E)).symm.continuous.measurable)
-      · exact ((v n).smooth.continuous.measurable).comp
-          ((extChartAtSymmExt_measurable (I := I) (M := M) α).comp
-            (toEuclidean (E := E)).symm.continuous.measurable)
-    have h_ψ_eq : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
-        ψ y = u_n_chart n y := by
-      intro y hy
-      have h_toE_symm_in : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-        rcases hy with ⟨w, hw_target, hwy⟩
-        have h_eq : (toEuclidean (E := E)).symm y = w := by
-          rw [← hwy]; exact (toEuclidean (E := E)).symm_apply_apply w
-        rw [h_eq]; exact hw_target
-      change ((chartAtlasPOU I M α : M → ℝ)
-          (extChartAtSymmExt (I := I) (M := M) α ((toEuclidean (E := E)).symm y))) *
-        (v n).toFun (extChartAtSymmExt (I := I) (M := M) α ((toEuclidean (E := E)).symm y)) =
-        u_n_chart n y
-      rw [extChartAtSymmExt_eq_on_target (I := I) (M := M) α h_toE_symm_in]
-      rfl
-    have h_aeEq : u_n_chart n =ᵐ[(volume : Measure EuclN).restrict Ω] ψ := by
-      refine (MeasureTheory.ae_restrict_iff' hΩ_open.measurableSet).mpr ?_
-      refine Filter.Eventually.of_forall (fun y hy => ?_)
-      exact (h_ψ_eq y (hK_in (hΩ_in_K hy))).symm
-    exact hψ_meas.aestronglyMeasurable.congr h_aeEq.symm
-  have hu_lim_aestrong :
-      AEStronglyMeasurable u_lim_chart ((volume : Measure EuclN).restrict Ω) := by
-    set u_lim_M : M → ℝ := ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ)
-      with hu_lim_M_def
-    have hu_lim_M_meas : Measurable u_lim_M :=
-      (Lp.stronglyMeasurable _).measurable
-    set ψ : EuclN → ℝ := fun y =>
-        ((chartAtlasPOU I M α : M → ℝ)
-          (extChartAtSymmExt (I := I) (M := M) α ((toEuclidean (E := E)).symm y))) *
-        u_lim_M (extChartAtSymmExt (I := I) (M := M) α ((toEuclidean (E := E)).symm y))
-      with hψ_def
-    have hψ_meas : Measurable ψ := by
-      refine Measurable.mul ?_ ?_
-      · exact ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff.continuous.measurable).comp
-          ((extChartAtSymmExt_measurable (I := I) (M := M) α).comp
-            (toEuclidean (E := E)).symm.continuous.measurable)
-      · exact hu_lim_M_meas.comp
-          ((extChartAtSymmExt_measurable (I := I) (M := M) α).comp
-            (toEuclidean (E := E)).symm.continuous.measurable)
-    have h_ψ_eq : ∀ y ∈ chartTargetEuclid (I := I) (M := M) α,
-        ψ y = u_lim_chart y := by
-      intro y hy
-      have h_toE_symm_in : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-        rcases hy with ⟨w, hw_target, hwy⟩
-        have h_eq : (toEuclidean (E := E)).symm y = w := by
-          rw [← hwy]; exact (toEuclidean (E := E)).symm_apply_apply w
-        rw [h_eq]; exact hw_target
-      change ((chartAtlasPOU I M α : M → ℝ)
-          (extChartAtSymmExt (I := I) (M := M) α ((toEuclidean (E := E)).symm y))) *
-        u_lim_M (extChartAtSymmExt (I := I) (M := M) α ((toEuclidean (E := E)).symm y)) =
-        u_lim_chart y
-      rw [extChartAtSymmExt_eq_on_target (I := I) (M := M) α h_toE_symm_in]
-      rfl
-    have h_aeEq : u_lim_chart =ᵐ[(volume : Measure EuclN).restrict Ω] ψ := by
-      refine (MeasureTheory.ae_restrict_iff' hΩ_open.measurableSet).mpr ?_
-      refine Filter.Eventually.of_forall (fun y hy => ?_)
-      exact (h_ψ_eq y (hK_in (hΩ_in_K hy))).symm
-    exact hψ_meas.aestronglyMeasurable.congr h_aeEq.symm
-  have hg_n_aestrong : ∀ n,
-      AEStronglyMeasurable (g_n_chart n) ((volume : Measure EuclN).restrict Ω) := by
-    intro n
-    have h_smooth_strong : StronglyMeasurable
-        (smoothChartExtPartial (I := I) (M := M) g α j (v n)) :=
-      (smoothChartExtPartial_continuous (I := I) (M := M) g α j (v n)).stronglyMeasurable
-    have h_aeEq : g_n_chart n =ᵐ[(volume : Measure EuclN).restrict Ω]
-        smoothChartExtPartial (I := I) (M := M) g α j (v n) := by
-      refine (MeasureTheory.ae_restrict_iff' hΩ_open.measurableSet).mpr ?_
-      refine Filter.Eventually.of_forall (fun y hy => ?_)
-      exact chartPushedPartial_eq_smoothChartExtPartial_on_target
-        (I := I) (M := M) g α j (v n) (hΩ_in_K hy |> hK_in)
-    exact h_smooth_strong.aestronglyMeasurable.congr h_aeEq.symm
-  have hg_lim_aestrong :
-      AEStronglyMeasurable g_lim_chart ((volume : Measure EuclN).restrict Ω) :=
-    (Lp.stronglyMeasurable _).aestronglyMeasurable
   have hu_n_memLp : ∀ n, MemLp (u_n_chart n) 2 ((volume : Measure EuclN).restrict Ω) := by
     intro n
     refine lt_of_le_of_lt (hC_vol_Ω _) ?_

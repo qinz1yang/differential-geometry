@@ -2966,7 +2966,7 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have h2 : z.1 ≤ z₂.1 := hmax hz
       have h3 := hNθ z₂ hz₂ z₁ hz₁
       rw [abs_lt] at h3 ⊢
-      constructor <;> linarith
+      constructor <;> linarith only [h1, h2, h3.1, h3.2]
   have huniq : ∀ (z : ℝ × ℝ) (k k' : ℤ), z + ((k : ℝ), (0 : ℝ)) ∈ closure N →
       z + ((k' : ℝ), (0 : ℝ)) ∈ closure N → k = k' := by
     intro z k k' hk hk'
@@ -2976,7 +2976,7 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       push_cast
       have : z.1 + (k : ℝ) - (z.1 + (k' : ℝ)) = (k : ℝ) - k' := by ring
       rw [this] at h3
-      linarith
+      linarith only [h3]
     have h5 : |k - k'| < 1 := by
       rw [← Int.cast_abs] at h4
       exact_mod_cast h4
@@ -2997,8 +2997,8 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     rw [abs_le] at a1
     rw [abs_lt] at a2
     constructor
-    · exact Int.floor_le_iff.mpr (by linarith)
-    · exact Int.le_ceil_iff.mpr (by linarith)
+    · exact Int.floor_le_iff.mpr (by linarith only [a1.1, a2.2])
+    · exact Int.le_ceil_iff.mpr (by linarith only [a1.2, a2.1])
   obtain ⟨f₀, hf₀s, hf₀t, hf₀I⟩ :=
     exists_contMDiffMap_zero_one_nhds_of_isClosed (n := (⊤ : ℕ∞)) 𝓘(ℝ, ℝ × ℝ)
       hN.isClosed_compl hC.isClosed (disjoint_compl_left_iff_subset.mpr hCN)
@@ -3090,7 +3090,9 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     rw [abs_lt] at hb
     have hcos : 0 < Real.cos (2 * Real.pi * (z.1 - θC)) := by
       apply Real.cos_pos_of_mem_Ioo
-      constructor <;> nlinarith [Real.pi_pos]
+      constructor
+      · nlinarith only [hb.1, Real.pi_pos]
+      · nlinarith only [hb.2, Real.pi_pos]
     have := Real.pi_pos
     positivity
   have hτinj : ∀ z ∈ A₀ ∩ N, ∀ z' : ℝ × ℝ, β z' = 1 → τ z' = τ z →
@@ -3107,15 +3109,16 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have := Real.sin_add_int_mul_two_pi (2 * Real.pi * (z'.1 - θC)) k
       rw [← this]; congr 1; ring
     rw [e1, hτdef] at hτe
-    have := Real.injOn_sin ⟨by nlinarith [Real.pi_pos], by nlinarith [Real.pi_pos]⟩
-      ⟨by nlinarith [Real.pi_pos], by nlinarith [Real.pi_pos]⟩ hτe
+    have := Real.injOn_sin
+      ⟨by nlinarith only [hb'.1, Real.pi_pos], by nlinarith only [hb'.2, Real.pi_pos]⟩
+      ⟨by nlinarith only [hb.1, Real.pi_pos], by nlinarith only [hb.2, Real.pi_pos]⟩ hτe
     refine ⟨-k, ?_⟩
     have hpi := Real.pi_pos
     have : z'.1 + k - θC = z.1 - θC := by
       have h2 : (2 * Real.pi) * (z'.1 + k - θC) = (2 * Real.pi) * (z.1 - θC) := by
         simpa [mul_assoc] using this
       exact mul_left_cancel₀ (by positivity) h2
-    push_cast; linarith
+    push_cast; linarith only [this]
   have hhc : Continuous (fun z : ℝ × ℝ => h z.1 z.2) := hsm.continuous
   have hK : IsCompact (ψ.symm '' ((fun z : ℝ × ℝ => h z.1 z.2) '' closure N)) := by
     refine (hNc.image hhc).image_of_continuousOn (hψs.continuousOn.mono ?_)
@@ -3126,7 +3129,7 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   set r₀ : ℝ := δ / 8 with hr₀
   have hr₀pos : 0 < r₀ := by positivity
   let lam : ContDiffBump (0 : (Fin n → ℝ) × (Fin n → ℝ)) :=
-    ⟨r₀, 2 * r₀, hr₀pos, by linarith⟩
+    ⟨r₀, 2 * r₀, hr₀pos, by linarith only [hr₀pos]⟩
   have hlamsm : ContDiff ℝ ∞ (fun w => lam w) := lam.contDiff
   have hlamI : ∀ w, lam w ∈ Icc (0 : ℝ) 1 := fun w => ⟨lam.nonneg, lam.le_one⟩
   have hlam0 : ∀ w, lam w ≠ 0 → ‖w‖ < 2 * r₀ := by
@@ -3164,9 +3167,9 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
           · rw [Real.norm_eq_abs]; exact hτI z
           · exact hpr _
       _ ≤ 4 * ‖w‖ := by
-          have := norm_fst_le w
-          have := norm_snd_le w
-          linarith
+          have hfst := norm_fst_le w
+          have hsnd := norm_snd_le w
+          linarith only [hfst, hsnd]
   obtain ⟨G, hGdef⟩ : ∃ G : ℝ × ℝ → (Fin n → ℝ) × (Fin n → ℝ) → (Fin n → ℝ),
       G = fun z w => ψ.symm (h z.1 z.2) + (β z * lam w) • V z w := ⟨_, rfl⟩
   have hGper : ∀ z w, G (z + ((1 : ℝ), (0 : ℝ))) w = G z w := by
@@ -3224,7 +3227,7 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have h2 := hlam0 w hl
       calc ‖β z * lam w‖ * ‖V z w‖ ≤ 1 * (4 * ‖w‖) :=
             mul_le_mul h1 (hVb z w) (norm_nonneg _) zero_le_one
-        _ < δ := by rw [hr₀] at h2; linarith
+        _ < δ := by rw [hr₀] at h2; linarith only [h2]
   have hβU : ∀ z, z ∉ U → β z = 0 := by
     intro z hz
     exact hβ_zero z (fun k hk => hz (by rw [hUdef]; exact ⟨k, hk⟩))
@@ -3263,7 +3266,7 @@ theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       have h0 : (ψ.symm (h z.1 z.2)) i₀ = 0 := by
         have := hψf _ (ψ.map_target (hUt z hz))
         rw [ψ.right_inv (hUt z hz), hlev] at this
-        linarith
+        linarith only [this]
       rw [hGdef]
       simp only [Pi.add_apply, Pi.smul_apply, hVi₀, h0, smul_zero, add_zero]
     · rw [hHfnU z w hz, hlev]

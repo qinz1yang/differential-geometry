@@ -208,7 +208,7 @@ theorem integral_adjoint_test_eq_integral_chart
   rw [voss_weyl_laplacian_with_boundary_formula h α v.smooth v.interior_support hsrc hi,
     tangentSectionAction_chartLocal α X v.smooth hsrc (hright.symm ▸ hy), hdiv, hright]
   simp only [chartDensityOnE, scalarOnE, chartCoeffOnE]
-  ring
+  simp only [mul_assoc]
 
 theorem integral_mul_smooth_test_eq_integral_chart
     {q : SmoothRiemannianMetric I_hs M}

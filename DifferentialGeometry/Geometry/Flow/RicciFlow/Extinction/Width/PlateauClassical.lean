@@ -274,14 +274,6 @@ theorem classical_plateau_boundary_regularity
       Width.diskArea g u.map ≤ Width.diskArea g w.map) :
     ∃ w : Width.SmoothDisk (I := I) (Q := Q),
       w.map = u.map ∧ w.IsConformal g ∧ w.IsHarmonic g := by
-  suffices ∃ w : SmoothDisk (I := I) (Q := Q),
-      w.map = u.map ∧ w.IsConformal g ∧ w.IsHarmonic g ∧
-      IntegrableOn (diskJacobian g w.map) (Metric.closedBall (0 : ℂ) 1) ∧
-      (∀ v : SmoothDisk (I := I) (Q := Q),
-        (∀ theta, v.map (diskBoundary theta) = gamma theta) →
-        diskArea g w.map ≤ diskArea g v.map) by
-    obtain ⟨w, heq, hc, hh, _, _⟩ := this
-    exact ⟨w, heq, hc, hh⟩
   let U := diskExtension u.map
   have hUc : ContinuousOn U (Metric.closedBall (0 : ℂ) 1) := by
     apply continuousOn_iff_continuous_domRestrict.mpr
@@ -378,7 +370,7 @@ theorem classical_plateau_boundary_regularity
     have h2 := mfderivWithin_eq_mfderiv (disk_uniqueDiffWithinAt q).uniqueMDiffWithinAt hmd
     change mfderivWithin 𝓘(ℝ, ℂ) I U (Metric.closedBall (0 : ℂ) 1) q v = _
     exact congrArg (fun D : ℂ →L[ℝ] E => D v) (h1.trans h2)
-  refine ⟨w, rfl, ?_, ?_, ?_, ?_⟩
+  refine ⟨w, rfl, ?_, ?_⟩
   · intro q
     have hp : V q = u.map q := (hVU q.property).trans (diskExtension_coe _ q)
     change G (u.map q) (w.differential q (1 : ℂ)) (w.differential q Complex.I) = 0 ∧
@@ -402,8 +394,6 @@ theorem classical_plateau_boundary_regularity
       smooth := F.smooth
       agrees := F.agrees }
     exact hharm _ hr.2 Fr
-  · exact hfinite
-  · exact hmin
 
 namespace ComponentTopology
 

@@ -31,6 +31,25 @@ variable {M : Type*} [TopologicalSpace M]
 
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 
+private theorem cutoff_diffQuot_energy_bound
+    {lam CE CF k j w v : ℝ}
+    (hlam : 0 < lam) (hCE : 0 ≤ CE) (hCF : 0 ≤ CF) (hk : 0 ≤ k)
+    (hv : 0 ≤ v) (hlower : lam / 2 * j ≤ w + CF * v)
+    (hupper : w ≤ CE * k * v) :
+    j ≤ 2 * (CE + CF) / lam * (k + 1) * v := by
+  have hcoef : CE * k + CF ≤ (CE + CF) * (k + 1) := by
+    nlinarith only [hCE, hCF, hk]
+  have hb := hlower.trans (add_le_add hupper le_rfl)
+  have hc := mul_le_mul_of_nonneg_right hcoef hv
+  have htarget : lam / 2 * j ≤ (CE + CF) * (k + 1) * v := by
+    nlinarith only [hb, hc]
+  have hfinal : j ≤ ((CE + CF) * (k + 1) * v) / (lam / 2) := by
+    apply (le_div_iff₀ (show 0 < lam / 2 by positivity)).mpr
+    rw [mul_comm]
+    exact htarget
+  convert hfinal using 1
+  field_simp
+
 theorem exists_uniform_integral_cutoff_diffQuot_weakPartial_le
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -175,24 +194,18 @@ theorem exists_uniform_integral_cutoff_diffQuot_weakPartial_le
     have hb := mul_le_mul_of_nonneg_left ht (hζpos t)
     have herr := mul_le_mul_of_nonneg_right (hζone t) (mul_nonneg hCF (sq_nonneg ‖u t‖))
     change lam / 2 * (ζ t * E t) ≤ ζ t * W t + CF * ‖u t‖ ^ 2
-    nlinarith
+    calc
+      lam / 2 * (ζ t * E t) = ζ t * (lam / 2 * E t) := mul_left_comm _ _ _
+      _ ≤ ζ t * (W t + CF * ‖u t‖ ^ 2) := hb
+      _ = ζ t * W t + ζ t * (CF * ‖u t‖ ^ 2) := mul_add _ _ _
+      _ ≤ ζ t * W t + CF * ‖u t‖ ^ 2 :=
+        add_le_add le_rfl (by simpa only [one_mul] using herr)
   have htest' : (∫ t, ζ t * W t ∂timeMeasure T) ≤ CE * (K : ℝ) * ∫ t, ‖u t‖^2 ∂timeMeasure T := by
     change (∫ t, ζ t * F₀ t (u t) (S t (L (u t))) ∂timeMeasure T) ≤ _
     simp_rw [hpair]
     exact htest
-  have hnormpos : 0 ≤ ∫ t, ‖u t‖^2 ∂timeMeasure T := integral_nonneg fun _ => sq_nonneg _
-  have hcoef : CE * (K : ℝ) + CF ≤ (CE + CF) * ((K : ℝ) + 1) := by nlinarith [K.coe_nonneg]
-  have hb := hInt.trans (add_le_add htest' le_rfl)
-  have hc := mul_le_mul_of_nonneg_right hcoef hnormpos
-  have htarget : lam / 2 * (∫ t, ζ t * E t ∂timeMeasure T) ≤
-      (CE + CF) * ((K : ℝ) + 1) * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by nlinarith
-  have hfinal : (∫ t, ζ t * E t ∂timeMeasure T) ≤
-      ((CE + CF) * ((K : ℝ) + 1) * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T) / (lam / 2) := by
-    apply (le_div_iff₀ (show 0 < lam / 2 by positivity)).mpr
-    rw [mul_comm]
-    exact htarget
-  convert hfinal using 1
-  field_simp
+  exact cutoff_diffQuot_energy_bound hlam hCE hCF K.coe_nonneg
+    (integral_nonneg fun _ => sq_nonneg _) hInt htest'
 
 theorem IsWeakEvolutionSolution.exists_integral_cutoff_diffQuot_weakPartial_le
     {q : SmoothRiemannianMetric I_hs M}

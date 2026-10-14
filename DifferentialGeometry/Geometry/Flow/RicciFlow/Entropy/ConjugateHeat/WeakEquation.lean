@@ -47,9 +47,12 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
   have hU : ContDiffOn ℝ ∞ U Ω := scalarOnE_contDiffOn_prod a hu
   have hmap : ContDiff ℝ ∞ (fun p : ℝ × E => (T - p.1, p.2)) :=
     (contDiff_const.sub contDiff_fst).prodMk contDiff_snd
-  have hρ : ContDiffOn ℝ ∞ ρ Ω :=
-    (chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a).comp hmap.contDiffOn
-      (fun p hp => ⟨hreg p.1 hp.1, hp.2⟩)
+  have hρ : ContDiffOn ℝ ∞ ρ Ω := by
+    have hdensity := chartDensityOnE_family_contDiffOn hS.smoothMetric Subset.rfl a
+    have hmapOn : ContDiffOn ℝ ∞ (fun p : ℝ × E => (T - p.1, p.2)) Ω :=
+      hmap.contDiffOn
+    have hcomp := hdensity.comp hmapOn (fun p hp => ⟨hreg p.1 hp.1, hp.2⟩)
+    exact hcomp
   have hA (i j : Fin (Module.finrank ℝ E)) : ContDiffOn ℝ ∞ (A i j) Ω := by
     apply ContDiffOn.mul _ hρ
     apply (MetricFamilySmoothOn.chartInvGramOnE_contDiffOn hS.smoothMetric Subset.rfl a i j).comp hmap.contDiffOn
@@ -125,10 +128,10 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
       simpa only [U, b, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply] using
         congrArg (fun L : E →L[ℝ] ℝ => L (chartModelBasis E j)) hd
     rw [hdir]
-    ring
+    exact mul_right_comm _ _ _
   have hflux (i) : fderiv ℝ (B i) (t, z) (b i) =
       partialDeriv i (chartVossWeylIntegrand (S.base.metric (T - t)) a (u t) i) z := by
-    have hd := Analysis.fderiv_const_prod (((hB i).contDiffAt (hΩ.mem_nhds htz)).differentiableAt (by norm_num))
+    have hd := Analysis.fderiv_const_prod (((hB i).contDiffAt (hΩ.mem_nhds htz)).differentiableAt one_ne_zero)
     have he := congrArg (fun L : E →L[ℝ] ℝ => L (chartModelBasis E i)) hd
     rw [(hBslice i).fderiv_eq] at he
     simpa only [b, partialDeriv, ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply] using he.symm
@@ -139,7 +142,7 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
     rw [show B i = (fun q => ∑ j, A i j q * fderiv ℝ U q (b j)) from rfl,
       fderiv_fun_sum (fun j _ =>
         ((((hA i j).of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).mul (hDU j)).contDiffAt
-          (hΩ.mem_nhds htz)).differentiableAt (by norm_num)), sum_apply]
+          (hΩ.mem_nhds htz)).differentiableAt one_ne_zero), sum_apply]
   have hlap := voss_weyl_laplacian_formula_pointwise (S.base.metric (T - t)) a hsmooth
     (mem_chart_source H x)
   have hprod := ((hρ.mul hU).contDiffAt (hΩ.mem_nhds htz)).differentiableAt (by simp)
@@ -164,6 +167,8 @@ theorem hasDerivAt_of_conjugate_heat_weak_equation
   rw [hlap']
   apply (eq_sub_iff_add_eq).mpr
   apply (eq_div_iff hρpos.ne').mpr
-  nlinarith [heq]
+  rw [heq, add_mul, mul_comm (fderiv ℝ U (t, z) (1, 0)) (ρ (t, z)),
+    mul_right_comm (S.scalar (T - t) x) (u t x) (ρ (t, z))]
+  exact add_comm _ _
 
 end DifferentialGeometry.PDE.RicciFlow.Entropy

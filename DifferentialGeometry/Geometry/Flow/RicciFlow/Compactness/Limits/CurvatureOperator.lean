@@ -232,6 +232,26 @@ theorem algebraicCurvatureOperatorQuadraticEval_converges
   exact (tendsto_const_nhds.mul tendsto_const_nhds).mul
     (h.rm_converges hdim t ht x (v i) (w i) (w j) (v j))
 
+private theorem eventually_lt_add_of_rayleigh_bounds
+    {u v eigenvalue : Nat → Real} {a b l ε : Real}
+    (hu : Tendsto u atTop (nhds a))
+    (hv : Tendsto v atTop (nhds b))
+    (ha : a = l) (hb : b = 1) (hε : 0 < ε)
+    (hle : ∀ k, 0 < v k → eigenvalue k ≤ u k / v k) :
+    ∀ᶠ k in atTop, eigenvalue k < l + ε := by
+  subst a
+  subst b
+  have hquotient := hu.div hv (one_ne_zero : (1 : Real) ≠ 0)
+  rw [div_one] at hquotient
+  have hquotientTendsto : Tendsto (fun k => u k / v k) atTop (nhds l) :=
+    hquotient.congr' (Eventually.of_forall (fun k => rfl))
+  have hpositive : ∀ᶠ k in atTop, 0 < v k :=
+    hv (Ioi_mem_nhds zero_lt_one)
+  have hquotientLt : ∀ᶠ k in atTop, u k / v k < l + ε :=
+    hquotientTendsto (Iio_mem_nhds (lt_add_of_pos_right _ hε))
+  filter_upwards [hpositive, hquotientLt] with k hk hlt
+  exact (hle k hk).trans_lt hlt
+
 theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
     {X : PointedFlowSeq (I := I)}
     {L : PointedFlowData (I := I) X.D}
@@ -301,10 +321,10 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   let v : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).1
   let w : Fin 3 → TangentSpace I x := fun i => basis (bivectorIndex3 i).2
   have hidentity' : algebraicCurvatureIdentityQuadraticEval (I := I) g c v w = 1 := by
-    simpa [v, w] using hidentity
+    exact hidentity
   have hoperator' : algebraicCurvatureOperatorQuadraticEval (I := I) A c v w =
       leastCurvatureOperatorEigenvalueAt (I := I) g x A := by
-    simpa [v, w] using hoperator
+    exact hoperator
   let identitySeq : Nat → Real := fun k =>
     letI : TopologicalSpace (X.term (subseq k)).M :=
       (X.term (subseq k)).topology
@@ -344,20 +364,9 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   have hoperatorTendsto : Tendsto operatorSeq atTop
       (nhds (algebraicCurvatureOperatorQuadraticEval (I := I) A c v w)) := by
     exact h.algebraicCurvatureOperatorQuadraticEval_converges hdim t ht x c v w
-  have hquotientTendsto : Tendsto (fun k => operatorSeq k / identitySeq k) atTop
-      (nhds (leastCurvatureOperatorEigenvalueAt (I := I) g x A)) := by
-    have hquotient := hoperatorTendsto.div hidentityTendsto (by
-      rw [hidentity']
-      norm_num)
-    rw [hidentity', hoperator', div_one] at hquotient
-    exact hquotient
-  have hidentityPositive : ∀ᶠ k in atTop, 0 < identitySeq k :=
-    hidentityTendsto (Ioi_mem_nhds (by rw [hidentity']; norm_num))
-  have hquotientLt : ∀ᶠ k in atTop,
-      operatorSeq k / identitySeq k <
-        leastCurvatureOperatorEigenvalueAt (I := I) g x A + ε :=
-    hquotientTendsto (Iio_mem_nhds (lt_add_of_pos_right _ hε))
-  filter_upwards [hidentityPositive, hquotientLt] with k hkIdentity hkQuotient
+  apply eventually_lt_add_of_rayleigh_bounds hoperatorTendsto hidentityTendsto
+    hoperator' hidentity' hε
+  intro k hkIdentity
   let : TopologicalSpace (X.term (subseq k)).M :=
     (X.term (subseq k)).topology
   let : ChartedSpace H (X.term (subseq k)).M :=
@@ -382,9 +391,6 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
   let wk : Fin 3 → TangentSpace I xk :=
     fun i => mfderiv I I (h.spatial.maps.map k) x (w i)
   change 0 < algebraicCurvatureIdentityQuadraticEval (I := I) gk c vk wk at hkIdentity
-  change algebraicCurvatureOperatorQuadraticEval (I := I) Ak c vk wk /
-      algebraicCurvatureIdentityQuadraticEval (I := I) gk c vk wk <
-    leastCurvatureOperatorEigenvalueAt (I := I) g x A + ε at hkQuotient
   obtain ⟨basisk, horthk⟩ := exists_orthonormalBasisAt (I := I) gk xk
     (by change Module.finrank Real E = 3; exact hdim)
   have hrayleigh := leastCurvatureOperatorEigenvalueAt_mul_identity_le
@@ -393,7 +399,7 @@ theorem leastCurvatureOperatorEigenvalueAt_eventually_lt_add
       algebraicCurvatureOperatorQuadraticEval (I := I) Ak c vk wk /
         algebraicCurvatureIdentityQuadraticEval (I := I) gk c vk wk :=
     (le_div_iff₀ hkIdentity).2 hrayleigh
-  exact hleastLe.trans_lt hkQuotient
+  exact hleastLe
 
 end SmoothCGHConverges
 

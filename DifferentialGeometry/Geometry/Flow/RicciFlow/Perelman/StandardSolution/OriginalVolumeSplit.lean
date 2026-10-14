@@ -266,7 +266,7 @@ theorem redVolume_fixed_terminal_ball_split
         mul_lt_mul_of_pos_right heps1 (sq_pos_of_pos B.radius_pos)
     intro t ht
     apply hreg
-    exact ⟨by linarith [ht.1], ht.2⟩
+    exact ⟨(sub_lt_sub_left hh T).trans_le ht.1, ht.2⟩
   obtain ⟨Φ, hsource, _himage, hmap⟩ :=
     exists_lExpPartial_of_rm S hS T hgT B.center hRmQual tau htau
   let Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1 :=
@@ -282,12 +282,15 @@ theorem redVolume_fixed_terminal_ball_split
     change Z ∈ U
     rwa [← hΨsource]
   have hUmeas : MeasurableSet U := by rw [← hΨsource]; exact Ψ.open_source.measurableSet
+  have hnormMeas : Measurable
+      (fun Z : E ↦ Real.sqrt ((S.base.metric T).inner B.center Z Z)) := by
+    fun_prop
   have hAmeas : MeasurableSet A := by
     apply hUmeas.inter
-    apply measurableSet_le <;> fun_prop
+    exact measurableSet_le hnormMeas measurable_const
   have hCmeas : MeasurableSet C := by
     apply hUmeas.inter
-    apply measurableSet_lt <;> fun_prop
+    exact measurableSet_lt measurable_const hnormMeas
   have hAsource : A ⊆ Ψ.source := by rw [hΨsource]; exact inter_subset_left
   have hImageMeas : MeasurableSet (Ψ '' A) :=
     measurableSet_image_param_global (I := I) Ψ hAmeas hAsource
@@ -307,7 +310,9 @@ theorem redVolume_fixed_terminal_ball_split
     change -(n ^ 2 * eps) ≤ redLength S T B.center (lExp S T B.center Z tau) tau at hlen
     dsimp only [redDensity, c]
     apply Real.exp_le_exp.mpr
-    linarith
+    have hneg := neg_le_neg hlen
+    rw [neg_neg] at hneg
+    exact sub_le_sub_right (sub_le_sub_right hneg _) _
   have hsmallEq : (∫⁻ Z in A, f Z ∂modelHaar (E := E)) =
       ∫⁻ y in Ψ '' A, ENNReal.ofReal (redDensity S T B.center y tau)
         ∂riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau)) := by
@@ -353,7 +358,7 @@ theorem redVolume_fixed_terminal_ball_split
           (n / 2) * Real.log (4 * Real.pi))) * B.volume := by
     calc
       _ ≤ ENNReal.ofReal c * (ENNReal.ofReal v * B.volume) :=
-        hsmall.trans (mul_le_mul le_rfl hmove (by positivity) (by positivity))
+        hsmall.trans (mul_le_mul le_rfl hmove zero_le zero_le)
       _ = _ := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le]
         have hcv : c * v = Real.exp

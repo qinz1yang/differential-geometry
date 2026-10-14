@@ -74,6 +74,18 @@ local notation "I₃" => 𝓘(ℝ, E₃)
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E₃ M]
   [IsManifold I₃ ∞ M] [T2Space M] [SigmaCompactSpace M]
 
+private theorem model_chart_injective_of_inner_preservation
+    (A : E₃ →L[ℝ] E₃) (B C : E₃ →L[ℝ] E₃ →L[ℝ] ℝ)
+    (hB : ∀ v : E₃, v ≠ 0 → 0 < B v v)
+    (hA : ∀ v : E₃, C (A v) (A v) = B v v) : Function.Injective A := by
+  rw [injective_iff_map_eq_zero]
+  intro v hv
+  have hz : B v v = 0 := by
+    rw [← hA v, hv]
+    exact congrArg (fun L : E₃ →L[ℝ] ℝ => L 0) (map_zero C)
+  by_contra hne
+  exact (ne_of_gt (hB v hne)) hz
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem model_chart_of_complete_curvature_neg_one_on
@@ -139,17 +151,12 @@ private theorem model_chart_of_complete_curvature_neg_one_on
       g hg p i y (fun t ht => hR _ (hstay y hy t ht)) v w
   have hloc : IsLocalDiffeomorphOn I₃ I₃ ∞ F U := by
     have hs := Riemannian.Exponential.contMDiff_hyperbolicComparison g hg p i
-    apply hs.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hU (by simp)
+    apply hs.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hU (by decide)
     intro y hy
-    have hinj : Function.Injective (mfderiv I₃ I₃ F y) := by
-      rw [injective_iff_map_eq_zero]
-      intro v hv
-      have h := hmetric y hy v v
-      rw [hv] at h
-      have hz : Hyperboloid.riemannianMetric.inner y v v = 0 := by
-        simpa only [map_zero, zero_apply] using h.symm
-      by_contra hne
-      exact (ne_of_gt (Hyperboloid.riemannianMetric.pos y v hne)) hz
+    have hinj : Function.Injective (mfderiv I₃ I₃ F y) :=
+      model_chart_injective_of_inner_preservation (mfderiv I₃ I₃ F y)
+        (Hyperboloid.riemannianMetric.inner y) (g.inner (F y))
+        (Hyperboloid.riemannianMetric.pos y) (fun v => hmetric y hy v v)
     have hsurj := LinearMap.surjective_of_injective hinj
     let D : E₃ ≃L[ℝ] E₃ := ContinuousLinearEquiv.ofBijective (mfderiv I₃ I₃ F y)
       (LinearMap.ker_eq_bot.mpr hinj) (LinearMap.range_eq_top.mpr hsurj)
@@ -172,9 +179,8 @@ private theorem model_chart_of_complete_curvature_neg_one_on
     have he : F =ᶠ[nhds y] Ψ := by
       filter_upwards [Ψ.open_source.mem_nhds hy] with z hz
       exact hΦ hz.1
-    have hd : (mfderiv I₃ I₃ F y : E₃ →L[ℝ] E₃) = mfderiv I₃ I₃ Ψ y := by
-      ext u
-      exact congrArg (fun L : E₃ →L[ℝ] E₃ => L u) he.mfderiv_eq
+    have hd : (mfderiv I₃ I₃ F y : E₃ →L[ℝ] E₃) = mfderiv I₃ I₃ Ψ y :=
+      he.mfderiv_eq
     have hm := hmetric y hy.2 v w
     rw [hd] at hm
     exact (congrArg (fun q : M => g.inner q (mfderiv I₃ I₃ Ψ y v)

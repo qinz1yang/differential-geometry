@@ -85,6 +85,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
   let z : V → H := fun x => χ (v x) - z₀
   let Ψ : H → M := fun y => (extChartAt 𝓘(ℝ, E) p).symm ((toEuclidean (E := E)).symm (y + z₀))
   let B := pullbackMetricCoefficients g Ψ
+  have hBsymm (y v₁ v₂ : H) : B y v₁ v₂ = B y v₂ v₁ := g.symm _ _ _
   obtain ⟨ρ, τ, hρ, hτ, hρB, hbox, hzc, hzbox, hz, hzgrad, hbase, hcomp⟩ :=
     exists_chart_harmonic_replacement_comparison_of_minimizing_sequence
       g hΦ hU hr hΦU hleft u hu hmin hs w hw hrep hL2 hae hweak v hv hvc hvw hvK hx₀
@@ -94,7 +95,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
     exists_chart_weak_gradient_power_bound_of_exponent_lt_two
       g hΦ hU hr hΦU hleft u hu hmin hs w hw hrep hL2 hae hweak v hv hvc hvw hvK hx₀
       (by norm_num : (0 : ℝ) < 3 / 2) (by norm_num : (3 / 2 : ℝ) < 2)
-  have hηρq : Metric.ball x₀ ηq ⊆ Metric.ball x₀ ρq := Metric.ball_subset_ball (by linarith)
+  have hηρq : Metric.ball x₀ ηq ⊆ Metric.ball x₀ ρq := Metric.ball_subset_ball (by linarith only [hηqρ, hηq])
   let hzη (k : Fin (Module.finrank ℝ E)) :=
     DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hηρq (hzq k)
   have hpCamp (b : DeGiorgi.CampanatoBall x₀ ηq) :
@@ -102,44 +103,53 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
         Kq * b.radius ^ (2 * ((3 : ℝ) / 4)) := by
     have hh := hpower b.center (b.subset_ball (Metric.mem_ball_self b.radius_pos))
       b.radius b.radius_pos b.radius_le
-    norm_num at hh ⊢
-    exact hh
+    simpa only [hzη, DeGiorgi.MemW1pWitness.restrict,
+      show (2 : ℝ) * (3 / 4) = 3 / 2 by norm_num] using hh
   obtain ⟨Lz, hLz, hHolder⟩ := exists_holder_bound_of_continuous_weak_gradient_power_bound
     hηq (by norm_num : (0 : ℝ) < 3 / 4) (by norm_num : (3 / 4 : ℝ) ≤ 1) hzη
     (hzqc.mono (Metric.ball_subset_closedBall.trans
-      (Metric.closedBall_subset_closedBall (by linarith)))) hKq hpCamp
+      (Metric.closedBall_subset_closedBall (by linarith only [hηqρ, hηq])))) hKq hpCamp
   have hxnorm : ‖x₀‖ < 1 := by simpa only [Metric.mem_ball, dist_zero_right] using hx₀
   let σ := min (min (ρ / 4) (ηq / 4)) ((1 - ‖x₀‖) / 4)
-  have hσ : 0 < σ := lt_min (lt_min (by positivity) (by positivity)) (by linarith)
+  have hσ : 0 < σ :=
+    lt_min (lt_min (div_pos hρ (by norm_num)) (div_pos hηq (by norm_num)))
+      (div_pos (sub_pos.mpr hxnorm) (by norm_num))
   have hσρ : σ ≤ ρ / 4 := (min_le_left _ _).trans (min_le_left _ _)
   have hση : σ ≤ ηq / 4 := (min_le_left _ _).trans (min_le_right _ _)
   have hσx : ‖x₀‖ + 2 * σ < 1 := by
     have hh := min_le_right (min (ρ / 4) (ηq / 4)) ((1 - ‖x₀‖) / 4)
     dsimp only [σ]
-    linarith
+    linarith only [hh, hxnorm]
   let Cerr := 2 * (L : ℝ) * (Module.finrank ℝ E + 1) * Lz / lam
-  have hCerr : 0 ≤ Cerr := by dsimp only [Cerr]; positivity
+  have hCerr : 0 ≤ Cerr := by
+    exact div_nonneg
+      (mul_nonneg
+        (mul_nonneg (mul_nonneg (by norm_num) L.coe_nonneg)
+          (add_nonneg (Nat.cast_nonneg _) (by norm_num))) hLz) hlam.le
   let A := 16386 * Cerr * Kq
-  have hA : 0 ≤ A := by dsimp only [A]; positivity
+  have hA : 0 ≤ A := mul_nonneg (mul_nonneg (by norm_num) hCerr) hKq
   let K := {y : H | ∀ k, |y k| ≤ τ}
   have hK : IsCompact K := isCompact_coordinate_box (fun _ => τ)
   refine ⟨ρ, σ, A, hρ, hσ, hA, hρB, hz, hzgrad,
-    Metric.ball_subset_ball (by linarith), ?_⟩
+    Metric.ball_subset_ball (by linarith only [hσρ, hρ]), ?_⟩
   intro b hb R hR hRσ s hs hsR
   have hbDist : dist b x₀ < σ := Metric.mem_ball.mp hb
   have hbNorm : ‖b‖ + R < 1 := by
     have hn : ‖b‖ ≤ dist b x₀ + ‖x₀‖ := by
       simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (b - x₀) x₀
-    linarith
+    linarith only [hn, hbDist, hRσ, hσx]
   have hballρ : Metric.ball b R ⊆ Metric.ball x₀ ρ := by
     intro x hx
-    exact Metric.mem_ball.mpr (by linarith [Metric.mem_ball.mp hx, dist_triangle x b x₀])
+    exact Metric.mem_ball.mpr (by
+      linarith only [Metric.mem_ball.mp hx, dist_triangle x b x₀, hbDist, hRσ, hσρ, hρ])
   have hballη : Metric.ball b R ⊆ Metric.ball x₀ (ηq / 2) := by
     intro x hx
-    exact Metric.mem_ball.mpr (by linarith [Metric.mem_ball.mp hx, dist_triangle x b x₀])
-  have hbη : b ∈ Metric.ball x₀ (ηq / 2) := Metric.mem_ball.mpr (by linarith)
+    exact Metric.mem_ball.mpr (by
+      linarith only [Metric.mem_ball.mp hx, dist_triangle x b x₀, hbDist, hRσ, hση])
+  have hbη : b ∈ Metric.ball x₀ (ηq / 2) :=
+    Metric.mem_ball.mpr (by linarith only [hbDist, hση, hηq])
   have hballq : Metric.ball b R ⊆ Metric.ball x₀ ρq := hballη.trans
-    ((Metric.ball_subset_ball (by linarith)).trans hηρq)
+    ((Metric.ball_subset_ball (by linarith only [hηq])).trans hηρq)
   let hza (k : Fin (Module.finrank ℝ E)) :=
     DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hballρ (hz k)
   let hzqa (k : Fin (Module.finrank ℝ E)) :=
@@ -153,7 +163,8 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
       intro k hk
       exact integral_congr_ae ((hGq k).mono fun x hx => congrArg (fun a : V => ‖a‖ ^ 2) hx)
     rw [heq]
-    exact hpower b (Metric.ball_subset_ball (by linarith) hbη) R hR (hRσ.trans (by linarith))
+    exact hpower b (Metric.ball_subset_ball (by linarith only [hηq]) hbη) R hR
+      (hRσ.trans (by linarith only [hση, hηq]))
   obtain ⟨h, hh, htrace, hhK, hEuler, _, hmetric⟩ := hcomp b R hR hbNorm hballρ
   have hzK : ∀ᵐ x ∂volume.restrict (Metric.ball b R), z x ∈ K := by
     filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx
@@ -178,7 +189,7 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
     exact heq.trans_le hmetric
   have herr := integral_weakGrad_difference_sq_le_of_holder_harmonic_comparison hR
     (by norm_num : (0 : ℝ) ≤ 3 / 4) hLz hza hh htrace hEuler B hK hzK hhK hzb hBLip
-    (fun v₁ v₂ => g.symm _ _ _) hlam (hcoerce (z b) hzb)
+    (hBsymm (z b)) hlam (hcoerce (z b) hzb)
     (fun x hx => hHolder x (hballη hx) b hbη) hminz
   have hD : (∑ k, ∫ x in Metric.ball b R, ‖(hza k).weakGrad x - (hh k).weakGrad x‖ ^ 2) ≤
       Cerr * Kq * R ^ ((9 : ℝ) / 4) := by
@@ -194,10 +205,12 @@ theorem exists_chart_gradient_excess_comparison_of_minimizing_sequence
       ring
     exact hp.trans_eq hid
   have hexcess := integral_weakGrad_sub_average_sq_le_of_harmonic_comparison hR hs hsR hza hh hEuler
-  have hratio : 0 ≤ s / R ∧ s / R ≤ 1 := ⟨div_nonneg hs hR.le, (div_le_one hR).mpr (by linarith)⟩
+  have hratio : 0 ≤ s / R ∧ s / R ≤ 1 := ⟨div_nonneg hs hR.le, (div_le_one hR).mpr (by linarith only [hsR, hR])⟩
   have hpow : (s / R) ^ 4 ≤ 1 := pow_le_one₀ hratio.1 hratio.2
-  have hcoef : 2 + 16384 * (s / R) ^ 4 ≤ 16386 := by linarith
-  have hstep := mul_le_mul_of_nonneg_left hD (by positivity : 0 ≤ 2 + 16384 * (s / R) ^ 4)
+  have hcoef : 2 + 16384 * (s / R) ^ 4 ≤ 16386 := by linarith only [hpow]
+  have hstep := mul_le_mul_of_nonneg_left hD
+    (show 0 ≤ 2 + 16384 * (s / R) ^ 4 from
+      add_nonneg (by norm_num) (mul_nonneg (by norm_num) (pow_nonneg hratio.1 4)))
   have hstep' := mul_le_mul_of_nonneg_right hcoef
     (mul_nonneg (mul_nonneg hCerr hKq) (Real.rpow_nonneg hR.le ((9 : ℝ) / 4)))
   have hsum := add_le_add_right (hstep.trans hstep')

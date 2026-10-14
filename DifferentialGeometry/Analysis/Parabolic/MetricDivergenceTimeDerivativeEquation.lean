@@ -401,7 +401,8 @@ theorem exists_local_weak_partial_trees_of_time_derivative_equation_of_metric_di
       Sum.elim_inr, Fintype.sum_bool, Bool.false_eq_true, ↓reduceIte, Fintype.sum_prod_type,
       hsnoc, hsnoc₂, one_mul]
     simp_rw [Finset.sum_add_distrib]
-    ring
+    simp only [sub_eq_add_neg, neg_add_rev, neg_mul]
+    ac_rfl
   have hfinite (N : ℕ) := exists_lp_weak_partial_tree_of_finite_sum_of_contDiffOn
     (μ := μ) isCompact_Icc hW hΩ₀
     (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))

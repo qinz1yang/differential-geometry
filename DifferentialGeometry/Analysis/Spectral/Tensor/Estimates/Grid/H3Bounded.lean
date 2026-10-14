@@ -146,22 +146,22 @@ private theorem bfg_four_le
   have hGQ2 : G <= Q ^ 2 * G := hGQ.trans hQG
   have h13 : b 1 * b 3 <= G := by
     dsimp [G]
-    nlinarith only [mul_nonneg (hb 1) (hb 1), mul_nonneg (hb 1) (hb 2),
+    linarith only [mul_nonneg (hb 1) (hb 1), mul_nonneg (hb 1) (hb 2),
       mul_nonneg (hb 2) (hb 1), mul_nonneg (hb 2) (hb 2),
       mul_nonneg (hb 3) (hb 1)]
   have h22 : b 2 ^ 2 <= G := by
     dsimp [G]
-    nlinarith only [mul_nonneg (hb 1) (hb 1), mul_nonneg (hb 1) (hb 2),
+    linarith only [mul_nonneg (hb 1) (hb 1), mul_nonneg (hb 1) (hb 2),
       mul_nonneg (hb 1) (hb 3), mul_nonneg (hb 2) (hb 1),
       mul_nonneg (hb 3) (hb 1)]
   have h12 : b 1 * b 2 <= G := by
     dsimp [G]
-    nlinarith only [mul_nonneg (hb 1) (hb 1), mul_nonneg (hb 1) (hb 3),
+    linarith only [mul_nonneg (hb 1) (hb 1), mul_nonneg (hb 1) (hb 3),
       mul_nonneg (hb 2) (hb 1), mul_nonneg (hb 2) (hb 2),
       mul_nonneg (hb 3) (hb 1)]
   have h11 : b 1 ^ 2 <= G := by
     dsimp [G]
-    nlinarith only [mul_nonneg (hb 1) (hb 2), mul_nonneg (hb 1) (hb 3),
+    linarith only [mul_nonneg (hb 1) (hb 2), mul_nonneg (hb 1) (hb 3),
       mul_nonneg (hb 2) (hb 1), mul_nonneg (hb 2) (hb 2),
       mul_nonneg (hb 3) (hb 1)]
   have hb0sq : b 0 ^ 2 <= Q ^ 2 :=
@@ -208,7 +208,7 @@ private theorem bfg_four_le
         mul_le_mul hb1sq h11 (sq_nonneg (b 1)) (sq_nonneg Q)
   change Combinatorics.boundedFactorGrid b 3 4 <= 46 * Q ^ 2 * G
   rw [bfg_four_eq]
-  nlinarith only [t13, t22, t013, t022, t112, t0013, t0022, t0112, t1111]
+  linarith only [t13, t22, t013, t022, t112, t0013, t0022, t0112, t1111]
 
 private theorem h3_bfg_four_int
     (hDim : Module.finrank Real E = 3)
@@ -291,7 +291,7 @@ private theorem h3_bfg_four_int
     rw [grad_shift_norm (I := I) (M := M) g 2 0 P,
       grad_shift_norm (I := I) (M := M) g 2 1 P,
       grad_shift_norm (I := I) (M := M) g 2 2 P]
-    nlinarith [hPjet', sq_nonneg
+    linarith only [hPjet', sq_nonneg
       (norm (iteratedCovGrad (I := I) g 0 2 0 P))]
   have hb1 : forall x : M, b x 1 <= (C1 * A) ^ 2 := by
     intro x
@@ -336,7 +336,7 @@ private theorem h3_bfg_four_int
       _ <= Cp * (2 * (C1 * A) ^ 2 * A ^ 2) := by
         apply mul_le_mul_of_nonneg_left _ hCp
         have hmul := mul_le_mul_of_nonneg_left hVjet (sq_nonneg (C1 * A))
-        nlinarith
+        linarith only [hmul]
       _ = G A := by rfl
   have hshift : forall m x,
       riemannianFiberNormSq (I := I) (M := M) g 0 (3 + m) x
@@ -355,7 +355,8 @@ private theorem h3_bfg_four_int
     intro x
     simp only [pair]
     simp_rw [hshift]
-    norm_num [Finset.sum_range_succ]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero,
+      Nat.reduceSub, Nat.reduceAdd, zero_add]
   have hfour_le : forall x,
       Combinatorics.boundedFactorGrid (b x) 3 4 <=
         46 * (Q A) ^ 2 * pair x := by

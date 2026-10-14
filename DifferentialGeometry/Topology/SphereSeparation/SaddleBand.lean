@@ -133,14 +133,14 @@ theorem exists_ambient_isotopy_saddle_band {e : SphereTwo → EuclideanThree}
   have hhessian (x : SphereTwo) (hx : IsCriticalPointAt I (fun y => e y 2) x) :
       chartHessianAt (fun y => Φ 1 (e ((extChartAt I x).symm y)) 2) (extChartAt I x x) =
         chartHessianAt (fun y => e ((extChartAt I x).symm y) 2) (extChartAt I x x) := by
-    by_cases hxp : x = p
-    · subst x
+    as_aux_lemma =>
+      have hconst : ∃ c : ℝ, (fun y => Φ 1 (e y) 2) =ᶠ[𝓝 x] (fun y => e y 2 + c) := by
+        by_cases hxp : x = p
+        · exact ⟨s, by simpa only [hxp] using hpgerm'⟩
+        · exact ⟨0, by simpa only [add_zero] using hgerm' x hx hxp⟩
+      obtain ⟨c, hc⟩ := hconst
       exact DifferentialGeometry.Morse.chartHessianAt_eq_of_eventuallyEq_add_const
-        BoundarylessManifold.isInteriorPoint hpgerm'
-    · have hgerm0 : (fun y => Φ 1 (e y) 2) =ᶠ[𝓝 x] (fun y => e y 2 + 0) := by
-        simpa only [add_zero] using hgerm' x hx hxp
-      exact DifferentialGeometry.Morse.chartHessianAt_eq_of_eventuallyEq_add_const
-        (I := I) BoundarylessManifold.isInteriorPoint hgerm0
+        (I := I) BoundarylessManifold.isInteriorPoint hc
   have hregular (x : SphereTwo) (hx : Φ 1 (e x) 2 = e p 2) :
       mfderiv I 𝓘(ℝ, ℝ) (fun y => Φ 1 (e y) 2) x ≠ 0 := by
     intro hc
@@ -178,13 +178,14 @@ theorem exists_ambient_isotopy_saddle_band {e : SphereTwo → EuclideanThree}
     rfl
   have hβedge (z : ℝ × ℝ) (hz : z ∈ Icc (-1 : ℝ) 1 ×ˢ Icc (-h) h)
       (hedge : z.1 = -1 ∨ z.1 = 1) : Φ 1 (e (β z)) = P.symm (B z, e p 2) := by
-    apply P.injective
-    change P (P.symm (H 1 (P (e (β z))))) = P (P.symm (B z, e p 2))
-    rw [P.apply_symm_apply, P.apply_symm_apply]
-    change H 1 ((P ∘ e) (χ (saddleBandChart hs z))) = _
-    rw [hgraph z hz, hB]
-    apply congrArg A
-    rcases hedge with hedge | hedge <;> simp [hedge, P]
+    as_aux_lemma =>
+      apply P.injective
+      change P (P.symm (H 1 (P (e (β z))))) = P (P.symm (B z, e p 2))
+      rw [P.apply_symm_apply, P.apply_symm_apply]
+      change H 1 ((P ∘ e) (χ (saddleBandChart hs z))) = _
+      rw [hgraph z hz, hB]
+      apply congrArg A
+      rcases hedge with hedge | hedge <;> simp [hedge, P]
   have hβopen : ∃ G : (Schoenflies.Plane × ℝ) ≃ₘ[ℝ] (Schoenflies.Plane × ℝ),
       (∀ z, (G z).2 = z.2) ∧ (∀ x, G (x, e p 2) = (x, e p 2)) ∧
       ∃ U : Set (ℝ × ℝ), IsOpen U ∧ (Icc (-1 : ℝ) 1 ×ˢ Icc (-h) h) ⊆ U ∧
@@ -285,19 +286,20 @@ theorem exists_ambient_isotopy_saddle_band {e : SphereTwo → EuclideanThree}
     fun _ _ h => hdisj (ι.injective.ne h)
   have hband' : ∀ z ∈ Icc (-1 : ℝ) 1 ×ˢ Icc (-h) h,
       B z ∈ ⋃ i, range (γ' i) ↔ z.1 = -1 ∨ z.1 = 1 := by
-    intro z hz
-    rw [hcover', hcover]
-    change P.symm (B z, e p 2) ∈ range (Φ 1 ∘ e) ↔ _
-    rw [hB]
-    have hrange : P.symm (A (saddleBandChart hs z, e p 2)) ∈ range (Φ 1 ∘ e) ↔
-        A (saddleBandChart hs z, e p 2) ∈ range (H 1 ∘ (P ∘ e)) := by
-      constructor
-      · rintro ⟨x, hx⟩
-        exact ⟨x, P.symm.injective hx⟩
-      · rintro ⟨x, hx⟩
-        exact ⟨x, congrArg P.symm hx⟩
-    rw [hrange]
-    exact hband z hz
+    as_aux_lemma =>
+      intro z hz
+      rw [hcover', hcover]
+      change P.symm (B z, e p 2) ∈ range (Φ 1 ∘ e) ↔ _
+      rw [hB]
+      have hrange : P.symm (A (saddleBandChart hs z, e p 2)) ∈ range (Φ 1 ∘ e) ↔
+          A (saddleBandChart hs z, e p 2) ∈ range (H 1 ∘ (P ∘ e)) := by
+        constructor
+        · rintro ⟨x, hx⟩
+          exact ⟨x, P.symm.injective hx⟩
+        · rintro ⟨x, hx⟩
+          exact ⟨x, congrArg P.symm hx⟩
+      rw [hrange]
+      exact hband z hz
   have hcircles (i) : Schoenflies.IsJordanCurve (range (γ' i)) :=
     PlanarJordan.isJordanCurve_range_of_isEmbedding_addCircle one_ne_zero (hγ (ι i)).isEmbedding
   obtain ⟨hedges, hregions⟩ := PlanarJordan.exists_band_edge_components
@@ -305,40 +307,41 @@ theorem exists_ambient_isotopy_saddle_band {e : SphereTwo → EuclideanThree}
   have hsame (hlo : IsPreconnected {x | Φ 1 (e x) 2 < e p 2}) : ∃ i,
       (fun u => B (-1, u)) '' Icc (-h) h ⊆ range (γ' i) ∧
       (fun u => B (1, u)) '' Icc (-h) h ⊆ range (γ' i) := by
-    obtain ⟨i₀, hi₀, _⟩ := hedges (-1) (by simp)
-    obtain ⟨i₁, hi₁, _⟩ := hedges 1 (by simp)
-    have hzero : (0 : ℝ) ∈ Icc (-h) h := ⟨neg_nonpos.mpr hh.le, hh.le⟩
-    have hηlevel (i) : range (η (ι i)) ⊆ {x | Φ 1 (e x) 2 = e p 2} := by
-      rintro x ⟨θ, rfl⟩
-      change Φ 1 (e (η (ι i) θ)) 2 = e p 2
-      exact (congrArg (fun z => z 2) (hcompat (ι i) θ)).trans
-        (EuclideanSpace.equivProdLast_symm_last 2 _)
-    have hpoint (a : ℝ) (ha : a = -1 ∨ a = 1) (i)
-        (hedge : (fun u => B (a, u)) '' Icc (-h) h ⊆ range (γ' i)) :
-        β (a, 0) ∈ range (η (ι i)) := by
-      obtain ⟨θ, hθ⟩ := hedge ⟨0, hzero, rfl⟩
-      have haI : a ∈ Icc (-1 : ℝ) 1 := by rcases ha with rfl | rfl <;> norm_num
-      refine ⟨θ, (he.diffeomorph_comp (Φ 1)).isEmbedding.injective ?_⟩
-      change Φ 1 (e (η (ι i) θ)) = Φ 1 (e (β (a, 0)))
-      have hc : Φ 1 (e (η (ι i) θ)) = P.symm (γ (ι i) θ, e p 2) := hcompat (ι i) θ
-      have hpair : (γ (ι i) θ, e p 2) = (B (a, 0), e p 2) := Prod.ext hθ rfl
-      exact hc.trans ((congrArg P.symm hpair).trans (hβedge (a, 0) ⟨haI, hzero⟩ ha).symm)
-    have hηeq : range (η (ι i₀)) = range (η (ι i₁)) :=
-      range_eq_of_mem_closure_superlevel_component hfg hregular (hη (ι i₀)) (hη (ι i₁))
-        (hηlevel i₀) (hηlevel i₁) hlo
-        (hpoint (-1) (Or.inl rfl) i₀ hi₀) (hpoint 1 (Or.inr rfl) i₁ hi₁)
-        (hβclosure ⟨(-1, 0), ⟨by norm_num, hzero⟩, rfl⟩)
-        (hβclosure ⟨(1, 0), ⟨by norm_num, hzero⟩, rfl⟩)
-    have hηimage (i) : range (γ' i) =
-        (fun x => (P (Φ 1 (e x))).1) '' range (η (ι i)) := by
-      rw [← range_comp]
-      apply congrArg range
-      funext θ
-      change γ (ι i) θ = (P (Φ 1 (e (η (ι i) θ)))).1
-      have hc : Φ 1 (e (η (ι i) θ)) = P.symm (γ (ι i) θ, e p 2) := hcompat (ι i) θ
-      rw [hc, P.apply_symm_apply]
-    have heq : range (γ' i₀) = range (γ' i₁) := by rw [hηimage, hηimage, hηeq]
-    exact ⟨i₀, hi₀, hi₁.trans heq.symm.subset⟩
+    as_aux_lemma =>
+      obtain ⟨i₀, hi₀, _⟩ := hedges (-1) (by simp)
+      obtain ⟨i₁, hi₁, _⟩ := hedges 1 (by simp)
+      have hzero : (0 : ℝ) ∈ Icc (-h) h := ⟨neg_nonpos.mpr hh.le, hh.le⟩
+      have hηlevel (i) : range (η (ι i)) ⊆ {x | Φ 1 (e x) 2 = e p 2} := by
+        rintro x ⟨θ, rfl⟩
+        change Φ 1 (e (η (ι i) θ)) 2 = e p 2
+        exact (congrArg (fun z => z 2) (hcompat (ι i) θ)).trans
+          (EuclideanSpace.equivProdLast_symm_last 2 _)
+      have hpoint (a : ℝ) (ha : a = -1 ∨ a = 1) (i)
+          (hedge : (fun u => B (a, u)) '' Icc (-h) h ⊆ range (γ' i)) :
+          β (a, 0) ∈ range (η (ι i)) := by
+        obtain ⟨θ, hθ⟩ := hedge ⟨0, hzero, rfl⟩
+        have haI : a ∈ Icc (-1 : ℝ) 1 := by rcases ha with rfl | rfl <;> norm_num
+        refine ⟨θ, (he.diffeomorph_comp (Φ 1)).isEmbedding.injective ?_⟩
+        change Φ 1 (e (η (ι i) θ)) = Φ 1 (e (β (a, 0)))
+        have hc : Φ 1 (e (η (ι i) θ)) = P.symm (γ (ι i) θ, e p 2) := hcompat (ι i) θ
+        have hpair : (γ (ι i) θ, e p 2) = (B (a, 0), e p 2) := Prod.ext hθ rfl
+        exact hc.trans ((congrArg P.symm hpair).trans (hβedge (a, 0) ⟨haI, hzero⟩ ha).symm)
+      have hηeq : range (η (ι i₀)) = range (η (ι i₁)) :=
+        range_eq_of_mem_closure_superlevel_component hfg hregular (hη (ι i₀)) (hη (ι i₁))
+          (hηlevel i₀) (hηlevel i₁) hlo
+          (hpoint (-1) (Or.inl rfl) i₀ hi₀) (hpoint 1 (Or.inr rfl) i₁ hi₁)
+          (hβclosure ⟨(-1, 0), ⟨by norm_num, hzero⟩, rfl⟩)
+          (hβclosure ⟨(1, 0), ⟨by norm_num, hzero⟩, rfl⟩)
+      have hηimage (i) : range (γ' i) =
+          (fun x => (P (Φ 1 (e x))).1) '' range (η (ι i)) := by
+        rw [← range_comp]
+        apply congrArg range
+        funext θ
+        change γ (ι i) θ = (P (Φ 1 (e (η (ι i) θ)))).1
+        have hc : Φ 1 (e (η (ι i) θ)) = P.symm (γ (ι i) θ, e p 2) := hcompat (ι i) θ
+        rw [hc, P.apply_symm_apply]
+      have heq : range (γ' i₀) = range (γ' i₁) := by rw [hηimage, hηimage, hηeq]
+      exact ⟨i₀, hi₀, hi₁.trans heq.symm.subset⟩
   refine ⟨s, hs, hsη, Φ, hΦ, hΦi, ?_, hregular, hcritical, hhessian, hpgerm', hgerm', ?_,
     h, hh, B, β, hβzero, hβ, hβinj, hβcomponent, hβclosure, hβheight, hβedge, hβopen, Fintype.card C, γ',
     fun i => hγ (ι i), hdisj', hcover'.trans hcover, hband', hedges, hsame, hregions⟩

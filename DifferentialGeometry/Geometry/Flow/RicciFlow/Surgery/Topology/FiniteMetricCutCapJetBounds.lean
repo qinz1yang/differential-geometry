@@ -195,15 +195,14 @@ theorem exists_uniform_metricCutCapEvent_curvature_jet_bounds :
   let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
   let : CompactSpace Ret := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
   let : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
-  dsimp only
   obtain ⟨hrec, d, hmap, hside, w, hratio, hw, oQ, oRet, oDisc, F, B, a, hboundary,
     hchoice, hB, event, hDisc, hCap, htrace, hG, hL, hout, hOld, hBoundary, hpin, hscalar⟩ :=
       hmake o G L precision hδ hle x₀ d₀ f hf hdisj hs hOriginal R hRet hnontrivial
-  refine ⟨hrec, d, hmap, hside, w, hratio, hw, oRet,
-    event, hG, hL, hout, hOld, hBoundary, hpin, hscalar, ?_⟩
-  intro K Qmax hQmax hin hscale q j hj
-  exact finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound ThreeModel hδ f hf hdisj hs
-    G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀
-    hOriginal hrec d hmap hside w hw (fun j _ => (hC j).le) hratio K Qmax hQmax hin hscale q j hj
+  exact ⟨hrec, d, hmap, hside, w, hratio, hw, oRet,
+    event, hG, hL, hout, hOld, hBoundary, hpin, hscalar,
+    fun K Qmax hQmax hin hscale q j hj =>
+      finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound ThreeModel hδ f hf hdisj hs
+        G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀
+        hOriginal hrec d hmap hside w hw (fun j _ => (hC j).le) hratio K Qmax hQmax hin hscale q j hj⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

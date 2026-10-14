@@ -418,6 +418,18 @@ private lemma sum_range_shift_le (n : ℕ) (f : ℕ → ℝ)
   rw [Finset.sum_range_succ' f n]
   exact le_add_of_nonneg_right (hf 0 (Finset.mem_range.2 (Nat.succ_pos n)))
 
+private lemma grid_four_factor_bound_lg (j : ℕ) (A B T : ℝ)
+    (hA : A ≤ (4 : ℝ) ^ j * T) (hB : B ≤ (4 : ℝ) ^ j * T) :
+    (2 : ℝ) * A + (2 : ℝ) * B ≤ (4 : ℝ) ^ (j + 1) * T := by
+  calc
+    (2 : ℝ) * A + (2 : ℝ) * B ≤
+        (2 : ℝ) * ((4 : ℝ) ^ j * T) + (2 : ℝ) * ((4 : ℝ) ^ j * T) :=
+      add_le_add (mul_le_mul_of_nonneg_left hA (by norm_num))
+        (mul_le_mul_of_nonneg_left hB (by norm_num))
+    _ = (4 : ℝ) ^ (j + 1) * T := by
+      rw [pow_succ]
+      ring
+
 section GridInduction
 
 variable {kappa : ℕ → ℕ → ℝ} (hkappa_nn : ∀ p r, 0 ≤ kappa p r)
@@ -541,12 +553,10 @@ theorem riemannianFiberNormSq_iteratedCovGrad_diffCurvOp_grid (j : ℕ) :
       have hprodB : kB * sB ≤ K * S := mul_le_mul hkB_le hsB_le hsB_nn hK_nn
       have hgoal : (2 : ℝ) * ((4 : ℝ) ^ j * (kA * sA)) +
             (2 : ℝ) * ((4 : ℝ) ^ j * (kB * sB)) ≤
-          (4 : ℝ) ^ (j + 1) * (K * S) := by
-        have h4 : (4 : ℝ) ^ (j + 1) = 4 * (4 : ℝ) ^ j := by rw [pow_succ]; ring
-        rw [h4]
-        nlinarith [hprodA, hprodB, hpow_nn,
-          mul_le_mul_of_nonneg_left hprodA hpow_nn,
-          mul_le_mul_of_nonneg_left hprodB hpow_nn]
+          (4 : ℝ) ^ (j + 1) * (K * S) :=
+        grid_four_factor_bound_lg j _ _ _
+          (mul_le_mul_of_nonneg_left hprodA hpow_nn)
+          (mul_le_mul_of_nonneg_left hprodB hpow_nn)
       have htarget : (4 : ℝ) ^ (j + 1) * (K * S) =
           (4 : ℝ) ^ (j + 1) * gridWindowSum kappa p r (j + 1) *
             ∑ q ∈ Finset.range (p + (j + 1) + 1),

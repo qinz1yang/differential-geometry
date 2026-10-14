@@ -33,38 +33,36 @@ theorem ricciSharp_restricted_roundCylinder_normalized_axis_bound
   have hmodel (z : TangentSpace IC x) :
       ricciSharp gRef x z = (1 / 2 : ℝ) • (z - (gRef.inner x v z) • v) := by
     have haxis : gRef.inner x v z = z.2 := by
-      change (cylinderMetric gS).inner (x : Metric.sphere (0 : E) 1 × ℝ)
-        (cylinderAxis (x : Metric.sphere (0 : E) 1 × ℝ))
-        (show TangentSpace IC (x : Metric.sphere (0 : E) 1 × ℝ) from z) = z.2
+      change (cylinderMetric gS).inner x.val (cylinderAxis x.val)
+        (show TangentSpace IC x.val from z) = z.2
       rw [cylinderMetric_inner]
-      change gS.inner (x : Metric.sphere (0 : E) 1 × ℝ).1 0 z.1 + (1 : ℝ) * z.2 = z.2
+      change gS.inner x.val.1 0 z.1 + (1 : ℝ) * z.2 = z.2
       rw [map_zero]
       change (0 : ℝ) + 1 * z.2 = z.2
-      ring
+      simp only [zero_add, one_mul]
     rw [haxis]
     refine (ricciSharp_restricted_roundCylinder (E := E) (n := 2) U x z).trans ?_
     apply Prod.ext
     · change (((2 : ℝ) - 1) / 2) • z.1 = (1 / 2 : ℝ) •
-        (z.1 - z.2 • (0 : EuclideanSpace ℝ (Fin 2)))
-      norm_num
+        (z.1 - z.2 • 0)
+      norm_num only [smul_zero, sub_zero]
     · change (0 : ℝ) = (1 / 2 : ℝ) * (z.2 - z.2 * 1)
-      ring
-  have hreference (z : TangentSpace IC x) :
-      let d := ricciSharp g x z - (1 / 2 : ℝ) • (z - (gRef.inner x v z) • v)
-      Real.sqrt (gRef.inner x d d) ≤ 1441 * ε * Real.sqrt (gRef.inner x z z) := by
-    dsimp only
-    rw [← hmodel z]
-    exact ricciSharp_restricted_roundCylinder_difference_bound U g x ε hε hsmall z
+      simp only [mul_one, sub_self, mul_zero]
+  dsimp only [gRef] at hmodel
+  have hreference := ricciSharp_restricted_roundCylinder_difference_bound U g x ε hε hsmall
+  simp_rw [hmodel] at hreference
   obtain ⟨heunit, heproj, _⟩ :=
-    normalized_axis_for_perturbed_metric g gRef x ε hε (hsmall 0 (by norm_num)) v hv
+    normalized_axis_for_perturbed_metric g gRef x ε hε (hsmall 0 (by decide)) v hv
   refine ⟨heunit, ?_⟩
   intro z
   dsimp only
   rw [heproj]
   have h := axis_operator_error_for_perturbed_metric g gRef x ε (1441 * ε) (1 / 2)
-    hε (hsmall 0 (by norm_num)) v hv (ricciSharp g x).toLinearMap hreference z
-  norm_num only [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)] at h
-  convert h using 1; first | rfl | ring
+    hε (hsmall 0 (by decide)) v hv (ricciSharp g x).toLinearMap hreference z
+  rw [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)] at h
+  have hc : 4 * (1441 * ε + 4 * (1 / 2 : ℝ) * ε) = 5772 * ε := by ring
+  rw [hc] at h
+  exact h
 
 theorem exists_unit_ricciTensor_bound_of_small_metric_derivatives_on_restricted_roundCylinder
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

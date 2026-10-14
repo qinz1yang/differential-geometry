@@ -161,7 +161,12 @@ theorem exists_fixed_forcing_of_tame
       _ ≤ (A : ℝ) * R * (H * ‖(F : timeL2 Y T) - G‖) +
           (B : ℝ) * (Real.sqrt T * (P * ‖(F : timeL2 Y T) - G‖)) +
           (C : ℝ) * (P * ‖(F : timeL2 Y T) - G‖) * (H * ρ + H * ρ) := by
-            gcongr
+            exact add_le_add
+              (add_le_add
+                (mul_le_mul_of_nonneg_left hLn (mul_nonneg A.coe_nonneg hR))
+                (mul_le_mul_of_nonneg_left hJL B.coe_nonneg))
+              (mul_le_mul_of_nonneg_left (add_le_add hLF hLG)
+                (mul_nonneg C.coe_nonneg (mul_nonneg hP (norm_nonneg _))))
       _ = κ * ‖(F : timeL2 Y T) - G‖ := by dsimp only [κ]; ring
   let zeroBall : ball := ⟨0, by simpa only [ball, Metric.mem_closedBall, dist_self] using hρ⟩
   have hΦ0 : ‖Φ zeroBall‖ ≤ Real.sqrt T * D := by

@@ -155,6 +155,6 @@ theorem scale_pointwiseMetric_eq_pullback {L : ℝ}
         (mfderiv IC IC (pointwiseCylinderMap e z₀ hfit hBL) x v))
       (mfderiv IC I Φ (pointwiseCylinderMap e z₀ hfit hBL x)
         (mfderiv IC IC (pointwiseCylinderMap e z₀ hfit hBL) x w))
-  field_simp [ne_of_gt hq]
+  rw [← mul_assoc, div_mul_cancel₀ qNew (ne_of_gt hq)]
 
 end DifferentialGeometry.Geometry.Neck

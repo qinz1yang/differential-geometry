@@ -18176,7 +18176,6 @@ theorem no_critical_morseSublevelIsotopyFamily_strip {m k : ℕ} (hk : k ≤ m +
       exact lt_of_le_of_lt (CellAttachment.morseNorm_piNorm_le y) hyR
     have hyRs : CellAttachment.morseNorm (m + 1) y < data.R :=
       lt_of_lt_of_le (lt_of_le_of_lt hy hR₁₂) hR₁₂R
-    have hsrc' : y ∈ data.χ.source := data.closedBall_subset_source y (le_of_lt hyRs)
     have hmodelVal : |CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s y| ≤ 2 * ε₀ := by
       have heq : morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s x =
           CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s y := by
@@ -18189,242 +18188,95 @@ theorem no_critical_morseSublevelIsotopyFamily_strip {m k : ℕ} (hk : k ≤ m +
           exact data.normalForm_on y (le_of_lt hyRs)
         dsimp [morseSublevelIsotopyFamily, CellAttachment.modelSublevelFamily]
         rw [h1, h2]
-      simpa [heq] using hx
+      rw [heq] at hx
+      exact hx
     have hFder : fderiv ℝ (fun z : MorseModel (m + 1) =>
         CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) y ≠ 0 :=
       CellAttachment.modelSublevelFamily_notCritical_of_strip hk c ε r δ R₀ R₁ ε₀
         hε hδ hδr hR hR0 hbig hδR hε₀le s hs y hmodelVal
-    have hχmd : ContMDiffAt 𝓘(ℝ, MorseModel (m + 1)) I (↑(⊤ : ℕ∞) : WithTop ℕ∞) data.χ y :=
-      (data.contMDiffOn y hyRball).contMDiffAt (Metric.isOpen_ball.mem_nhds hyRball)
-    have hχsmd : ContMDiffAt I 𝓘(ℝ, MorseModel (m + 1)) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-        data.χ.symm x := by
-      have hxball : x ∈ data.χ '' (data.χ.source ∩ Metric.ball (0 : MorseModel (m + 1)) data.smoothRadius) := by
-        exact ⟨y, ⟨hsrc', hyRball⟩, hxy⟩
-      have hopen : IsOpen (data.χ '' (data.χ.source ∩ Metric.ball (0 : MorseModel (m + 1)) data.smoothRadius)) := by
-        exact data.χ.isOpen_image_of_subset_source (data.χ.open_source.inter Metric.isOpen_ball)
-          Set.inter_subset_left
-      have hsub : data.χ '' (data.χ.source ∩ Metric.ball (0 : MorseModel (m + 1)) data.smoothRadius) ⊆
-          data.χ '' Metric.ball (0 : MorseModel (m + 1)) data.smoothRadius := by
-        intro z hz
-        rcases hz with ⟨w, hw, hzw⟩
-        exact ⟨w, hw.2, hzw⟩
-      exact (data.symm_contMDiffOn.mono hsub x hxball).contMDiffAt (hopen.mem_nhds hxball)
-    have hsmd : ContMDiffAt I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-        (fun z : M => CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s (data.χ.symm z)) x := by
-      have hmd : ContMDiffAt 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-          (fun z : MorseModel (m + 1) => CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) y := by
-        have hc1 : ContDiffAt ℝ (⊤ : ℕ∞)
-            (CellAttachment.modelRoundedFunction hk c ε r δ R₀ R₁) y :=
-          (CellAttachment.contDiff_modelRoundedFunction hk c ε r δ R₀ R₁).contDiffAt
-        have hc2 : ContDiffAt ℝ (⊤ : ℕ∞) (fun z : MorseModel (m + 1) => morseNormalForm hk c z) y :=
-          (contDiff_morseNormalForm hk c).contDiffAt
-        have hc3 : ContDiffAt ℝ (⊤ : ℕ∞)
-            (fun z : MorseModel (m + 1) =>
-              (1 - s) * (CellAttachment.modelRoundedFunction hk c ε r δ R₀ R₁ z - c) +
-                s * (morseNormalForm hk c z - c - ε)) y := by
-          exact ((hc1.sub contDiffAt_const).const_smul (1 - s)).add
-            ((hc2.sub contDiffAt_const).sub contDiffAt_const |>.const_smul s)
-        have hEq : (fun z : MorseModel (m + 1) =>
-            CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) =
-            fun z : MorseModel (m + 1) =>
-              (1 - s) * (CellAttachment.modelRoundedFunction hk c ε r δ R₀ R₁ z - c) +
-                s * (morseNormalForm hk c z - c - ε) := by
-          funext z
-          rfl
-        exact (hEq ▸ hc3).contMDiffAt
-      exact ContMDiffAt.comp_of_eq hmd hχsmd hsymm
-    intro hcrit
-    change mfderiv I 𝓘(ℝ, ℝ) (fun z : M =>
-      morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) x = 0 at hcrit
-    have hloc : Filter.Eventually (fun z : M =>
-        morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z =
-          CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s (data.χ.symm z)) (nhds x) := by
-      have hcontNorm : Continuous (fun w : MorseModel (m + 1) => CellAttachment.morseNorm (m + 1) w) := by
+    have hχmd : MDifferentiableAt 𝓘(ℝ, MorseModel (m + 1)) I data.χ y :=
+      ((data.contMDiffOn y hyRball).contMDiffAt
+        (Metric.isOpen_ball.mem_nhds hyRball)).mdifferentiableAt (by simp)
+    have hFmd : MDifferentiableAt I 𝓘(ℝ, ℝ)
+        (fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) x := by
+      have hF : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
+          (fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) :=
+        (contMDiff_morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ R₁' data hf
+          hR hR0 hR₁₂ hR₁₂R hR₁₂R').comp (contMDiff_id.prodMk contMDiff_const)
+      exact hF.contMDiffAt.mdifferentiableAt (by simp)
+    have hlocal : (fun z : MorseModel (m + 1) =>
+        morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s (data.χ z)) =ᶠ[nhds y]
+        (fun z : MorseModel (m + 1) =>
+          CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) := by
+      have hcontNorm : Continuous (fun z : MorseModel (m + 1) =>
+          CellAttachment.morseNorm (m + 1) z) := by
         dsimp [CellAttachment.morseNorm]
-        exact continuous_norm.comp (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin (m + 1) => ℝ))
-      have hopen : IsOpen (data.χ '' {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w < R₁'}) := by
-        exact data.χ.isOpen_image_of_subset_source (isOpen_lt hcontNorm continuous_const) (by
-          intro w hw
-          exact data.closedBall_subset_source w (le_of_lt (lt_of_lt_of_le hw hR₁₂R)))
-      have hmem : x ∈ data.χ '' {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w < R₁'} := by
-        exact ⟨y, lt_of_le_of_lt hy hR₁₂, hxy⟩
-      refine Filter.mem_of_superset (hopen.mem_nhds hmem) ?_
+        exact continuous_norm.comp
+          (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin (m + 1) => ℝ))
+      have hnh : {z : MorseModel (m + 1) |
+          CellAttachment.morseNorm (m + 1) z < R₁'} ∈ nhds y :=
+        (isOpen_lt hcontNorm continuous_const).mem_nhds (lt_of_le_of_lt hy hR₁₂)
+      refine Filter.mem_of_superset hnh ?_
       intro z hz
-      rcases hz with ⟨w, hw, hzw⟩
-      have hsrcw : w ∈ data.χ.source := data.closedBall_subset_source w (le_of_lt (lt_of_lt_of_le hw hR₁₂R))
-      have h1 : morseRoundedFunction hk c ε r δ R₀ R₁ data z =
-          CellAttachment.modelRoundedFunction hk c ε r δ R₀ R₁ (data.χ.symm z) := by
-        exact morseRoundedFunction_eq_model_of_mem_openBall hk c ε r δ R₀ R₁ R₁' data hR hR0 hR₁₂ hR₁₂R
-          ⟨w, hw, hzw⟩
-      have h2 : f z = CellAttachment.morseNormalForm hk c w := by
-        rw [← hzw]
-        exact data.normalForm_on w (le_of_lt (lt_of_lt_of_le hw hR₁₂R))
+      have hzR : CellAttachment.morseNorm (m + 1) z ≤ data.R :=
+        le_of_lt (lt_of_lt_of_le hz hR₁₂R)
+      have h1 := morseRoundedFunction_eq_model_of_mem_openBall hk c ε r δ R₀ R₁ R₁'
+        data hR hR0 hR₁₂ hR₁₂R (show data.χ z ∈ data.χ ''
+          {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w < R₁'} from ⟨z, hz, rfl⟩)
+      have h2 := data.normalForm_on z hzR
+      have hsymmz := data.χ.left_inv (data.closedBall_subset_source z hzR)
       dsimp [morseSublevelIsotopyFamily, CellAttachment.modelSublevelFamily]
-      rw [h1]
-      rw [h2]
-      congr 1
-      rw [← hzw]
-      rw [data.χ.left_inv hsrcw]
-    have hcrit' : mfderiv I 𝓘(ℝ, ℝ) (fun z : M =>
-        CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s (data.χ.symm z)) x = 0 := by
-      have hge0 : mfderiv I 𝓘(ℝ, ℝ) (fun z : M =>
-          morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) x =
-          mfderiv I 𝓘(ℝ, ℝ) (fun z : M =>
-            CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s (data.χ.symm z)) x :=
-        Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(ℝ, ℝ)) (x := x)
-          (f₁ := fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z)
-          (f := fun z : M => CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s (data.χ.symm z)) hloc
-      rw [hge0] at hcrit
-      exact hcrit
-    have hmdχ : MDifferentiableAt 𝓘(ℝ, MorseModel (m + 1)) I data.χ y :=
-      hχmd.mdifferentiableAt (by simp)
-    have hmdcomp : mfderiv I 𝓘(ℝ, ℝ) (fun z : M =>
-        CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s (data.χ.symm z)) x =
-        (fderiv ℝ (fun z : MorseModel (m + 1) =>
-          CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) y).comp
-          (mfderiv I 𝓘(ℝ, MorseModel (m + 1)) data.χ.symm x) := by
-      have hm := mfderiv_comp (x := x) (f := data.χ.symm)
-        (g := fun z : MorseModel (m + 1) =>
-          CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z)
-        (hf := hχsmd.mdifferentiableAt (by simp))
-        (hg := by
-          simpa [hsymm] using (CellAttachment.differentiableAt_modelSublevelFamily hk c ε r δ R₀ R₁ s y).mdifferentiableAt)
-      change mfderiv I 𝓘(ℝ, ℝ)
-          ((fun z : MorseModel (m + 1) =>
-            CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) ∘ data.χ.symm) x = _
-      rw [hm, hsymm, mfderiv_eq_fderiv]
-      rfl
-    have hzero : (fderiv ℝ (fun z : MorseModel (m + 1) =>
-        CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) y).comp
-          (mfderiv I 𝓘(ℝ, MorseModel (m + 1)) data.χ.symm x) = 0 := by
-      rw [← hmdcomp]
-      exact hcrit'
-    have hleft : (mfderiv I 𝓘(ℝ, MorseModel (m + 1)) data.χ.symm x).comp
-        (mfderiv 𝓘(ℝ, MorseModel (m + 1)) I data.χ y) = ContinuousLinearMap.id ℝ (MorseModel (m + 1)) := by
-      have hcomp2 := mfderiv_comp (x := y) (f := data.χ)
-        (g := fun z : M => data.χ.symm z)
-        (hf := hmdχ)
-        (hg := by
-          have hsmd' : ContMDiffAt I 𝓘(ℝ, MorseModel (m + 1)) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-              data.χ.symm (data.χ y) := by
-            simpa [hxy] using hχsmd
-          exact hsmd'.mdifferentiableAt (by simp))
-      have hid0 : mfderiv 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, MorseModel (m + 1))
-          (fun z : MorseModel (m + 1) => data.χ.symm (data.χ z)) y =
-          mfderiv 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, MorseModel (m + 1)) (fun z : MorseModel (m + 1) => z) y :=
-        Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, MorseModel (m + 1))) (I' := 𝓘(ℝ, MorseModel (m + 1)))
-          (x := y) (f₁ := fun z : MorseModel (m + 1) => data.χ.symm (data.χ z))
-          (f := fun z : MorseModel (m + 1) => z) (by
-            have hcontNorm : Continuous (fun z : MorseModel (m + 1) => CellAttachment.morseNorm (m + 1) z) := by
-              dsimp [CellAttachment.morseNorm]
-              exact continuous_norm.comp (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin (m + 1) => ℝ))
-            have hnh : {z : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) z < data.R} ∈ nhds y :=
-              (isOpen_lt hcontNorm continuous_const).mem_nhds hyRs
-            refine Filter.mem_of_superset hnh ?_
-            intro z hz
-            exact data.χ.left_inv (data.closedBall_subset_source z (le_of_lt hz)))
-      have hid' : mfderiv 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, MorseModel (m + 1))
-          (fun z : MorseModel (m + 1) => data.χ.symm (data.χ z)) y =
-          ContinuousLinearMap.id ℝ (MorseModel (m + 1)) := by
-        rw [hid0]
-        exact mfderiv_id
-      have hcomp' : (mfderiv I 𝓘(ℝ, MorseModel (m + 1)) data.χ.symm (data.χ y)).comp
-          (mfderiv 𝓘(ℝ, MorseModel (m + 1)) I data.χ y) =
-          ContinuousLinearMap.id ℝ (MorseModel (m + 1)) := hcomp2.symm.trans hid'
-      rw [hxy] at hcomp'
-      exact hcomp'
-    have hcontr : fderiv ℝ (fun z : MorseModel (m + 1) =>
-        CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) y = 0 := by
-      have hreassoc : ((fderiv ℝ (fun z : MorseModel (m + 1) =>
-          CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) y).comp
-            (mfderiv I 𝓘(ℝ, MorseModel (m + 1)) data.χ.symm x)).comp
-            (mfderiv 𝓘(ℝ, MorseModel (m + 1)) I data.χ y) =
-          (fderiv ℝ (fun z : MorseModel (m + 1) =>
-            CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) y).comp
-            ((mfderiv I 𝓘(ℝ, MorseModel (m + 1)) data.χ.symm x).comp
-              (mfderiv 𝓘(ℝ, MorseModel (m + 1)) I data.χ y)) := by
-        ext v
+      rw [h1, hsymmz, h2]
+    intro hcrit
+    change mfderiv I 𝓘(ℝ, ℝ)
+      (fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) x = 0 at hcrit
+    have hzeroM : mfderiv 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, ℝ)
+        (fun z : MorseModel (m + 1) =>
+          morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s (data.χ z)) y = 0 := by
+      change mfderiv 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, ℝ)
+        ((fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) ∘ data.χ) y = 0
+      rw [mfderiv_comp (x := y) (f := data.χ)
+        (g := fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z)
+        (hf := hχmd) (hg := by simpa only [hxy] using hFmd), hxy, hcrit]
+      exact ContinuousLinearMap.zero_comp _
+    have hzero : fderiv ℝ (fun z : MorseModel (m + 1) =>
+        morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s (data.χ z)) y = 0 := by
+      have heq : mfderiv 𝓘(ℝ, MorseModel (m + 1)) 𝓘(ℝ, ℝ)
+          (fun z : MorseModel (m + 1) =>
+            morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s (data.χ z)) y =
+          fderiv ℝ (fun z : MorseModel (m + 1) =>
+            morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s (data.χ z)) y := by
+        rw [mfderiv_eq_fderiv]
         rfl
-      have hfinal : (fderiv ℝ (fun z : MorseModel (m + 1) =>
-          CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) y).comp
-          (ContinuousLinearMap.id ℝ (MorseModel (m + 1))) = 0 := by
-        have hrew : ((fderiv ℝ (fun z : MorseModel (m + 1) =>
-            CellAttachment.modelSublevelFamily hk c ε r δ R₀ R₁ s z) y).comp
-              (mfderiv I 𝓘(ℝ, MorseModel (m + 1)) data.χ.symm x)).comp
-              (mfderiv 𝓘(ℝ, MorseModel (m + 1)) I data.χ y) = 0 := by
-            rw [hzero]
-            exact ContinuousLinearMap.zero_comp _
-        rw [hreassoc, hleft] at hrew
-        exact hrew
-      ext v
-      have hv := congrArg (fun L : (MorseModel (m + 1) →L[ℝ] ℝ) => L v) hfinal
-      simpa using hv
-    exact hFder hcontr
+      exact heq.symm.trans hzeroM
+    rw [Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) (x := y) hlocal] at hzero
+    exact hFder hzero
   · have hval : f x ∈ Set.Icc (c - a) (c + a) := by
       have h1 : morseRoundedFunction hk c ε r δ R₀ R₁ data x = f x + ε :=
         morseRoundedFunction_eq_f_add_eps_of_not_mem_closedBall hk c ε r δ R₀ R₁ data hb
       dsimp [morseSublevelIsotopyFamily] at hx
       have hFval : (1 - s) * (f x + ε - c) + s * (f x - c - ε) = f x - c + (1 - 2 * s) * ε := by ring
+      rw [h1, hFval] at hx
       have hb1 : |1 - 2 * s| ≤ 1 := by
         rw [abs_le]
-        constructor <;> nlinarith only [hs.1, hs.2]
-      have hbnd : |f x - c| ≤ 2 * ε₀ + ε := by
-        have hmain : |f x - c + (1 - 2 * s) * ε| ≤ 2 * ε₀ := by
-          rw [← hFval]
-          simpa [h1] using hx
-        have hsub' : f x - c = (f x - c + (1 - 2 * s) * ε) - (1 - 2 * s) * ε := by ring
-        have htri : |f x - c| ≤ |f x - c + (1 - 2 * s) * ε| + |(1 - 2 * s) * ε| := by
-          calc
-            |f x - c| = |(f x - c + (1 - 2 * s) * ε) + (-((1 - 2 * s) * ε))| := by
-              apply congrArg abs
-              ring
-            _ ≤ |f x - c + (1 - 2 * s) * ε| + |(1 - 2 * s) * ε| := by
-              simpa [abs_neg] using (abs_add_le (f x - c + (1 - 2 * s) * ε)
-                (-((1 - 2 * s) * ε)) : |(f x - c + (1 - 2 * s) * ε) + (-((1 - 2 * s) * ε))| ≤
-                  |f x - c + (1 - 2 * s) * ε| + |-((1 - 2 * s) * ε)|)
-        have hεb : |(1 - 2 * s) * ε| ≤ ε := by
-          rw [abs_mul, abs_of_pos hε]
-          simpa using (mul_le_mul_of_nonneg_right hb1 (le_of_lt hε))
-        nlinarith only [htri, hmain, hεb]
-      have habs := abs_le.mp hbnd
-      constructor <;> nlinarith only [habs.1, habs.2, haε]
+        constructor <;> linarith only [hs.1, hs.2]
+      have hshift : |(1 - 2 * s) * ε| ≤ ε := by
+        rw [abs_mul, abs_of_pos hε]
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right hb1 (le_of_lt hε)
+      have hmain := abs_le.mp hx
+      have hshiftBounds := abs_le.mp hshift
+      constructor <;> linarith only [hmain.1, hmain.2, hshiftBounds.1, hshiftBounds.2, haε]
     rcases hunique x hval with hxp | hnc
     · have hpimg : data.p ∈ data.χ '' {y : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) y ≤ R₁} := by
         refine ⟨0, ?_, data.map_zero⟩
         simpa [CellAttachment.morseNorm] using (le_of_lt (lt_of_le_of_lt hR0 hR))
       exact False.elim (hb (by simpa [hxp] using hpimg))
-    · have hconst : f x - c + (1 - 2 * s) * ε = -c + (1 - 2 * s) * ε + f x := by ring
-      have heqF : (fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) =ᶠ[nhds x]
+    · have heqF : (fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) =ᶠ[nhds x]
           (fun z : M => f z - c + (1 - 2 * s) * ε) := by
-        have hcontNorm : Continuous (fun w : MorseModel (m + 1) => CellAttachment.morseNorm (m + 1) w) := by
-          dsimp [CellAttachment.morseNorm]
-          exact continuous_norm.comp (PiLp.continuous_toLp (p := (2 : ENNReal)) (β := fun _ : Fin (m + 1) => ℝ))
-        have hcmp : IsCompact ({w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w ≤ R₁} : Set (MorseModel (m + 1))) := by
-          have hbounded : Bornology.IsBounded {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w ≤ R₁} := by
-            rw [Metric.isBounded_iff]
-            refine ⟨2 * R₁, ?_⟩
-            intro a ha b hb
-            have ha' : ‖a‖ ≤ R₁ := le_trans (CellAttachment.morseNorm_piNorm_le a) ha
-            have hb' : ‖b‖ ≤ R₁ := le_trans (CellAttachment.morseNorm_piNorm_le b) hb
-            rw [dist_eq_norm]
-            calc
-              ‖a - b‖ ≤ ‖a‖ + ‖b‖ := norm_sub_le a b
-              _ ≤ R₁ + R₁ := add_le_add ha' hb'
-              _ = 2 * R₁ := (two_mul R₁).symm
-          have hclosed' : IsClosed {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w ≤ R₁} := by
-            have hpre : IsClosed ((fun w : MorseModel (m + 1) => CellAttachment.morseNorm (m + 1) w) ⁻¹' Set.Iic R₁) :=
-              by simpa using (hcontNorm.continuousOn.preimage_isClosed_of_isClosed isClosed_univ isClosed_Iic)
-            change IsClosed ((fun w : MorseModel (m + 1) =>
-              CellAttachment.morseNorm (m + 1) w) ⁻¹' Set.Iic R₁)
-            exact hpre
-          exact Metric.isCompact_iff_isClosed_bounded.2 ⟨hclosed', hbounded⟩
-        have hsrc' : {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w ≤ R₁} ⊆ data.χ.source := by
-          intro w hw
-          exact data.closedBall_subset_source w (le_trans hw (le_trans (le_of_lt hR₁₂) hR₁₂R))
-        have hclosedimg : IsClosed (data.χ '' {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w ≤ R₁}) := by
-          have himg : IsCompact (data.χ '' {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w ≤ R₁}) :=
-            hcmp.image_of_continuousOn (data.χ.continuousOn.mono hsrc')
-          exact himg.isClosed
+        have hclosedimg : IsClosed (data.χ ''
+            {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w ≤ R₁}) :=
+          isClosed_chartBallImage data.χ R₁ (fun w hw =>
+            data.closedBall_subset_source w (le_trans hw (le_trans (le_of_lt hR₁₂) hR₁₂R)))
         have hopen : IsOpen (data.χ '' {w : MorseModel (m + 1) | CellAttachment.morseNorm (m + 1) w ≤ R₁})ᶜ :=
           isOpen_compl_iff.mpr hclosedimg
         refine Filter.mem_of_superset (hopen.mem_nhds hb) ?_
@@ -18439,15 +18291,6 @@ theorem no_critical_morseSublevelIsotopyFamily_strip {m k : ℕ} (hk : k ≤ m +
         change mfderiv I 𝓘(ℝ, ℝ) (fun z : M =>
           morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) x = 0 at hcrit
         change mfderiv I 𝓘(ℝ, ℝ) (fun z : M => f z - c + (1 - 2 * s) * ε) x = 0
-        have hfmdF : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z : M =>
-            morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) x := by
-          have hF : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-              (fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z) := by
-            exact (contMDiff_morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ R₁' data hf hR hR0 hR₁₂ hR₁₂R hR₁₂R').comp
-              (contMDiff_id.prodMk contMDiff_const)
-          exact hF.contMDiffAt.mdifferentiableAt (by simp)
-        have hfmdF' : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun z : M => f z - c + (1 - 2 * s) * ε) x := by
-          exact (hf.contMDiffAt.sub contMDiffAt_const).add contMDiffAt_const |>.mdifferentiableAt (by simp)
         have heq := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(ℝ, ℝ)) (x := x)
           (f₁ := fun z : M => morseSublevelIsotopyFamily hk c ε r δ R₀ R₁ data s z)
           (f := fun z : M => f z - c + (1 - 2 * s) * ε) heqF
@@ -18456,7 +18299,7 @@ theorem no_critical_morseSublevelIsotopyFamily_strip {m k : ℕ} (hk : k ≤ m +
       have hcritf : IsCriticalPointAt I f x := by
         exact (constant_shift_criticalPoint (m := m) (H := H) (M := M) (I := I)
           (f := f) (x := x) (a := -c + (1 - 2 * s) * ε) hf (by
-            simpa [sub_eq_add_neg, add_assoc, add_comm, add_left_comm] using hcrit'))
+            simpa only [sub_eq_add_neg, add_assoc] using hcrit'))
       exact hnc hcritf
 
 theorem morseSublevelIsotopyFamily_sublevel_zero {m k : ℕ} (hk : k ≤ m + 1)

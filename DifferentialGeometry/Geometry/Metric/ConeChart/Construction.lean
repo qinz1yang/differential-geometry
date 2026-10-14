@@ -155,9 +155,9 @@ theorem exists_cone_metric_coordinates_of_local_riemannian_distance_cone
   have hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U := (hr.mono hUe).sub contMDiffOn_const
   have hdf : ∀ y ∈ U, ∀ v : TangentSpace I y, mvfderiv I f y v = g.inner y (s y) v := by
     intro y hy v
-    change mvfderiv I (r - fun _ => r x) y v = _
+    rw [show f = r - (fun _ : M => r x) from rfl]
     rw [mvfderiv_sub (((hr y (hUe hy)).contMDiffAt
-      (e.open_source.mem_nhds (hUe hy))).mdifferentiableAt (by simp)) mdifferentiableAt_const,
+      (e.open_source.mem_nhds (hUe hy))).mdifferentiableAt (by decide)) mdifferentiableAt_const,
       mvfderiv_const, sub_zero, hs y hy, inner_gradientFun]
   obtain ⟨K, J, phi, hK, h0K, hJ, h0J, hsource, hcenter, htarget, hconn,
       hfphi, hrad, _⟩ := exists_local_flow_coordinates_of_unit_gradient g x hU hxU s hunit f
@@ -169,16 +169,16 @@ theorem exists_cone_metric_coordinates_of_local_riemannian_distance_cone
   have hradius (k : A) (hk : k ∈ K) (t : ℝ) (ht : t ∈ J) : r (phi (k, t)) = r x + t := by
     have h := hfphi k hk t ht
     change r (phi (k, t)) - r x = t at h
-    linarith
+    exact (sub_eq_iff_eq_add.mp h).trans (add_comm t (r x))
   have hcurve (k : A) (hk : k ∈ K) : ContMDiffOn 𝓘(ℝ, ℝ) I 1 (fun t => phi (k, t)) J := by
     intro t ht
     have hkt : (k, t) ∈ phi.source := hsource.symm ▸ ⟨hk, ht⟩
     have hpt := (phi.contMDiffOn_toFun _ hkt).contMDiffAt
       (phi.open_source.mem_nhds hkt)
-    exact ((hpt.comp t (contMDiffAt_const.prodMk contMDiffAt_id)).of_le (by simp)).contMDiffWithinAt
+    exact ((hpt.comp t (contMDiffAt_const.prodMk contMDiffAt_id)).of_le (by decide)).contMDiffWithinAt
   have hvelocity (k : A) (hk : k ∈ K) (t : ℝ) (ht : t ∈ J) :
       mfderiv 𝓘(ℝ, ℝ) I (fun q => phi (k, q)) t 1 = gradientFun g r (phi (k, t)) := by
-    have h := mfderiv_comp t (phi.mdifferentiableAt (by simp) (hsource.symm ▸ ⟨hk, ht⟩))
+    have h := mfderiv_comp t (phi.mdifferentiableAt (by decide) (hsource.symm ▸ ⟨hk, ht⟩))
       (mdifferentiableAt_const.prodMk mdifferentiableAt_id :
         MDifferentiableAt 𝓘(ℝ, ℝ) (L.prod 𝓘(ℝ, ℝ)) (fun q => (k, q)) t)
     rw [mfderiv_prod_right] at h
@@ -204,7 +204,7 @@ theorem exists_cone_metric_coordinates_of_local_riemannian_distance_cone
         (mfderiv (L.prod 𝓘(ℝ, ℝ)) I phi (k, t) (0, a))
         (mfderiv (L.prod 𝓘(ℝ, ℝ)) I phi (k, t) (u, b)) = a * b :=
     inner_mfderiv_radial_of_gradient_coordinate g s f phi hK hJ (by rw [hsource])
-      ((hf.mdifferentiableOn (by simp)).mono htarget) (fun y hy => hdf y (htarget hy)) hfphi hrad
+      ((hf.mdifferentiableOn (by decide)).mono htarget) (fun y hy => hdf y (htarget hy)) hfphi hrad
         hk ht u a b
   refine ⟨s, hunit x hxU, K, J, phi, hK, h0K, hJ, h0J, hsource, hcenter, htarget.trans hUe, ?_, ?_⟩
   · intro t ht

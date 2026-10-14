@@ -263,9 +263,9 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       rw [show (1 : Real) = Real.exp 0 from Real.exp_zero.symm]
       exact Real.exp_le_exp.mpr
         (mul_nonneg inp.decay.C_nonneg
-          (by nlinarith [(inp.decay.lambda_pos inp.divisor_pos 0).le]))
+          (mul_nonneg (by norm_num) (inp.decay.lambda_pos inp.divisor_pos 0).le))
     rw [exponentialBallRadiusFactor]
-    nlinarith
+    nlinarith only [hExp]
   have hopen : ∀ alpha, IsOpen (U alpha) := by
     intro alpha
     have hquad : Continuous (fun v : E => gInf 0 alpha v v) :=
@@ -282,7 +282,8 @@ theorem MetricCompactnessAssumptions.exists_live_cores
     rw [Metric.mem_ball, dist_zero_right]
     by_contra hnot
     have hge : 8 * L.lamInf (alpha.1 : Nat) ≤ ‖v‖ := le_of_not_gt hnot
-    nlinarith [sq_nonneg (‖v‖ - 8 * L.lamInf (alpha.1 : Nat))]
+    nlinarith only [hlower, hvlt, hge, hlambda,
+      sq_nonneg (‖v‖ - 8 * L.lamInf (alpha.1 : Nat))]
   have hC01 : ∀ alpha, C0 alpha ⊆ interior (C1 alpha) := by
     intro alpha
     have hquad : Continuous (fun v : E => gInf 0 alpha v v) :=
@@ -304,7 +305,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       (49 / 8 : Real) * L.lamInf (alpha.1 : Nat) ^ 2 at hv
     have hlambda : 0 < L.lamInf (alpha.1 : Nat) :=
       inp.decay.lambda_pos inp.divisor_pos (L.rInf (alpha.1 : Nat))
-    nlinarith [sq_pos_of_pos hlambda]
+    nlinarith only [hv, sq_pos_of_pos hlambda]
   have hC1U : ∀ alpha, C1 alpha ⊆ U alpha := by
     intro alpha v hv
     change gInf 0 alpha v v <
@@ -313,7 +314,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
       (99 / 16 : Real) * L.lamInf (alpha.1 : Nat) ^ 2 at hv
     have hlambda : 0 < L.lamInf (alpha.1 : Nat) :=
       inp.decay.lambda_pos inp.divisor_pos (L.rInf (alpha.1 : Nat))
-    nlinarith [sq_pos_of_pos hlambda]
+    nlinarith only [hv, sq_pos_of_pos hlambda]
   have hC0compact : ∀ alpha, IsCompact (C0 alpha) := by
     intro alpha
     have hquad : Continuous (fun v : E => gInf 0 alpha v v) :=
@@ -364,7 +365,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
           add_apply, sub_apply,
           smul_apply, smul_eq_mul]
         rw [hsymm alpha y x]
-        have hb_eq : b = 1 - a := by linarith
+        have hb_eq : b = 1 - a := by linarith only [hab]
         rw [hb_eq]
         ring
       _ ≤ a * gInf 0 alpha x x + b * gInf 0 alpha y y :=
@@ -449,7 +450,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
     have hstage : normalCoordMetric (I := I) Y c 0 v v <
         (3 * L.lamInf (alpha.1 : Nat)) ^ 2 := by
       rw [abs_le] at herr
-      nlinarith
+      nlinarith only [herr.2, hlower, hvlt, hlambda]
     rw [normal_coord_metric_zero] at hstage
     have hzero : (0 : E) ∈ Metric.ball 0
         (inp.normalBounds.radius (L.φ (psi k)) c) := by
@@ -468,8 +469,7 @@ theorem MetricCompactnessAssumptions.exists_live_cores
     have hsmall : Real.sqrt (Y.metric.inner c v v) <
         metricCoerciveExpRadius (I := I) Y.metric c :=
       hsqrt.trans <| (by
-        have := hgpk alpha.1 c hcenterk
-        nlinarith)
+        nlinarith only [hgpk alpha.1 c hcenterk, hlambda])
     have hvnorm : ‖v‖ <
         expMapC2Radius (I := I) Y.metric c :=
       norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) Y.metric c hsmall
@@ -565,11 +565,11 @@ theorem MetricCompactnessAssumptions.exists_live_cores
                 hmetricSq
         have hqInfLe : gInf 0 alpha w w ≤
             (6 / 5 : Real) * dist c y ^ 2 := by
-          nlinarith [hgInfLe, hnormSqLe]
+          nlinarith only [hgInfLe, hnormSqLe]
         have hscale0 : (6 / 5 : Real) * dist c y ^ 2 <
             (243 / 40 : Real) * L.lamInf gamma ^ 2 := by
           have hlamSq : 0 < L.lamInf gamma ^ 2 := sq_pos_of_pos hlambda
-          nlinarith
+          nlinarith only [hdistSq]
         exact (hqInfLe.trans_lt hscale0).le
       refine ⟨alpha, w, hvdeep, ?_⟩
       simp only [alpha]

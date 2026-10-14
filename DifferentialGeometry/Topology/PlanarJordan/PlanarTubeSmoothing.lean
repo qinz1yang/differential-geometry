@@ -230,12 +230,12 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
     fun x hx => ⟨hx.1.le, hx.2.1.le, hx.2.2.1.le, hx.2.2.2.le⟩
   have hRoopen : IsOpen Ro := isOpen_planeOpenRect _ _ _ _
   have hpaRo : pa ∈ Ro := show τa - 3 * ρ < τa ∧ τa < τb + 3 * ρ ∧ -W < (0 : ℝ) ∧ (0 : ℝ) < W
-    from ⟨by linarith, by linarith, by linarith, hW⟩
+    from ⟨by linarith only [hρ], by linarith only [hρ, hab], by linarith only [hW], hW⟩
   have hpbRo : pb ∈ Ro := show τa - 3 * ρ < τb ∧ τb < τb + 3 * ρ ∧ -W < (0 : ℝ) ∧ (0 : ℝ) < W
-    from ⟨by linarith, by linarith, by linarith, hW⟩
+    from ⟨by linarith only [hρ, hab], by linarith only [hρ], by linarith only [hW], hW⟩
   have hAB := det_mul_det_pos_of_injOn_affine hRoopen
     (convex_planeOpenRect _ _ _ _).isPreconnected (hcont.mono hRoR) (hinj.mono hRoR) hpaRo hpbRo
-    hA hB (by linarith : (0 : ℝ) < 4 * ρ) hea heb
+    hA hB (by linarith only [hρ] : (0 : ℝ) < 4 * ρ) hea heb
   have hdecomp : ∀ (x : Plane) (τ : ℝ), x - Plane.mk τ 0 = (x 0 - τ) • e₀ + x 1 • e₁ := by
     intro x τ
     ext i
@@ -271,14 +271,14 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
     rw [hlinB _ (hball _ _ (by simpa using ht))]
     simp
   obtain ⟨γ, hγs, hγd, hγl, hγr, hγsw, hγO⟩ := exists_smooth_core_curve
-    (α := τa - 3 * ρ) (β := τb + 3 * ρ) hW hρ (by linarith) hab (by linarith) hcont hinj hva hvb
-    (fun t ht => hcoreA t (by linarith)) (fun t ht => hcoreB t (by linarith))
+    (α := τa - 3 * ρ) (β := τb + 3 * ρ) hW hρ (by linarith only [hρ, hab]) hab (by linarith only [hρ, hab]) hcont hinj hva hvb
+    (fun t ht => hcoreA t (by linarith only [hρ, ht])) (fun t ht => hcoreB t (by linarith only [hρ, ht]))
   have hγe : ∀ t ∈ Icc (τa - 3 * ρ) (τb + 3 * ρ), (t ≤ τa - ρ / 2 ∨ τb + ρ / 2 ≤ t) →
       γ t = e (Plane.mk t 0) := by
     intro t ht h
     rcases h with h | h
-    · rw [hγl t h, hcoreA t (by rw [abs_lt]; constructor <;> linarith [ht.1])]
-    · rw [hγr t h, hcoreB t (by rw [abs_lt]; constructor <;> linarith [ht.2])]
+    · rw [hγl t h, hcoreA t (by rw [abs_lt]; constructor <;> linarith only [hρ, h, ht.1])]
+    · rw [hγr t h, hcoreB t (by rw [abs_lt]; constructor <;> linarith only [hρ, h, ht.2])]
   have hγinj : InjOn γ (Icc (τa - 3 * ρ) (τb + 3 * ρ)) := by
     have hsw : ∀ t ∈ Icc (τa - 3 * ρ) (τb + 3 * ρ),
         (if t ∈ Icc (τa - ρ) (τb + ρ) then γ t else e (Plane.mk t 0)) = γ t := by
@@ -288,8 +288,8 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
       · refine (hγe t ht ?_).symm
         simp only [mem_Icc, not_and_or, not_le] at h
         rcases h with h | h
-        · exact Or.inl (by linarith)
-        · exact Or.inr (by linarith)
+        · exact Or.inl (by linarith only [hρ, h])
+        · exact Or.inr (by linarith only [hρ, h])
     intro s hs t ht hst
     refine hγsw hs ht ?_
     change (if s ∈ Icc (τa - ρ) (τb + ρ) then γ s else e (Plane.mk s 0)) =
@@ -309,7 +309,7 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
     rw [hev.deriv_eq]
     have := (((hasDerivAt_id' t).sub_const τb).smul_const (B e₀)).const_add (e pb)
     rw [this.deriv, one_smul]
-  obtain ⟨ν, hνs, hνa, hνb, hνt⟩ := exists_transverse_field hγs hρ (by linarith) hγda hγdb hγd
+  obtain ⟨ν, hνs, hνa, hνb, hνt⟩ := exists_transverse_field hγs hρ (by linarith only [hρ, hab]) hγda hγdb hγd
     (na := A e₁) (nb := B e₁) (by rw [← det_eq_planeDet, ← det_eq_planeDet]; exact hAB)
   set σ := planeTube γ ν with hσdef
   have hσs : ContDiff ℝ ∞ σ := contDiff_planeTube hγs hνs
@@ -320,17 +320,17 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
     intro x hx0 hx
     rw [hlinA x hx]
     change γ (x 0) + x 1 • ν (x 0) = _
-    rw [hγl _ (by linarith), hνa _ hx0, add_assoc]
+    rw [hγl _ (by linarith only [hρ, hx0]), hνa _ hx0, add_assoc]
   have hσeb : ∀ x : Plane, τb + ρ ≤ x 0 → x ∈ ball pb (4 * ρ) → σ x = e x := by
     intro x hx0 hx
     rw [hlinB x hx]
     change γ (x 0) + x 1 • ν (x 0) = _
-    rw [hγr _ (by linarith), hνb _ hx0, add_assoc]
+    rw [hγr _ (by linarith only [hρ, hx0]), hνb _ hx0, add_assoc]
   obtain ⟨κe, hκes, hκee⟩ :=
     exists_openPartialHomeomorph_of_continuousOn_injOn hRoopen (hcont.mono hRoR) (hinj.mono hRoR)
   set P := planeOpenRect (τa - 2 * ρ) (τb + 2 * ρ) (-W) W with hP
   have hPRo : P ⊆ Ro := fun x hx =>
-    ⟨by linarith [hx.1], by linarith [hx.2.1], hx.2.2.1, hx.2.2.2⟩
+    ⟨by linarith only [hρ, hx.1], by linarith only [hρ, hx.2.1], hx.2.2.1, hx.2.2.2⟩
   have hOeq : e '' P = κe '' P := (hκee.mono hPRo).image_eq.symm
   have hOopen : IsOpen (e '' P) := by
     rw [hOeq]
@@ -354,7 +354,7 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
   have hsinj : InjOn σ s := by
     rintro _ ⟨u, hu, rfl⟩ _ ⟨v, hv, rfl⟩ huv
     rw [hσmk, hσmk] at huv
-    have := hγinj ⟨by linarith [hu.1], by linarith [hu.2]⟩ ⟨by linarith [hv.1], by linarith [hv.2]⟩
+    have := hγinj ⟨by linarith only [hρ, hα₂, hu.1], by linarith only [hρ, hβ₂, hu.2]⟩ ⟨by linarith only [hρ, hα₂, hv.1], by linarith only [hρ, hβ₂, hv.2]⟩
       huv
     rw [this]
   have hdetcore : ∀ t, LinearMap.det (fderiv ℝ σ (Plane.mk t 0) : Plane →ₗ[ℝ] Plane) ≠ 0 := by
@@ -403,23 +403,23 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
       (hσs.continuous.isOpen_preimage _ hOopen)
   have hmkRo : ∀ t, τa - 3 * ρ < t → t < τb + 3 * ρ → Plane.mk t 0 ∈ Ro := fun t h1 h2 =>
     show τa - 3 * ρ < t ∧ t < τb + 3 * ρ ∧ -W < (0 : ℝ) ∧ (0 : ℝ) < W
-    from ⟨h1, h2, by linarith, hW⟩
+    from ⟨h1, h2, by linarith only [hW], hW⟩
   have hsU₃₄ : s ⊆ U₃ ∩ U₄ := by
     rintro _ ⟨t, ht, rfl⟩
     rcases lt_or_ge t (τa - ρ) with h1 | h1
-    · have hmem := hmkRo t (by linarith [ht.1]) (by linarith)
+    · have hmem := hmkRo t (by linarith only [hρ, hα₂, ht.1]) (by linarith only [hρ, hβ₂, ht.2])
       have hσe : σ (Plane.mk t 0) = κe (Plane.mk t 0) := by
         rw [hσea _ (show t ≤ τa - ρ from h1.le) (hball _ _ (show |t - τa| + |(0 : ℝ)| < 4 * ρ by
-          rw [abs_zero, add_zero, abs_lt]; constructor <;> linarith [ht.1])), hκee hmem]
+          rw [abs_zero, add_zero, abs_lt]; constructor <;> linarith only [hρ, hα₂, ht.1, h1])), hκee hmem]
       refine ⟨?_, Or.inl (Or.inl (show t < τa - ρ from h1))⟩
       change σ (Plane.mk t 0) ∈ κe.target
       rw [hσe]
       exact κe.map_source (hκes ▸ hmem)
     rcases lt_or_ge (τb + ρ) t with h2 | h2
-    · have hmem := hmkRo t (by linarith) (by linarith [ht.2])
+    · have hmem := hmkRo t (by linarith only [hρ, hα₂, ht.1]) (by linarith only [hρ, hβ₂, ht.2])
       have hσe : σ (Plane.mk t 0) = κe (Plane.mk t 0) := by
         rw [hσeb _ (show τb + ρ ≤ t from h2.le) (hball _ _ (show |t - τb| + |(0 : ℝ)| < 4 * ρ by
-          rw [abs_zero, add_zero, abs_lt]; constructor <;> linarith [ht.2])), hκee hmem]
+          rw [abs_zero, add_zero, abs_lt]; constructor <;> linarith only [hρ, hβ₂, ht.2, h2])), hκee hmem]
       refine ⟨?_, Or.inl (Or.inr (show τb + ρ < t from h2))⟩
       change σ (Plane.mk t 0) ∈ κe.target
       rw [hσe]
@@ -433,8 +433,8 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
   have hsV : s ⊆ V := fun x hx => ⟨⟨hsU₁ hx, hsU₂ hx⟩, hsU₃₄ hx⟩
   obtain ⟨δ₀, hδ₀, hthick⟩ := hsc.exists_thickening_subset_open hVopen hsV
   set δ : ℝ := min (δ₀ / 2) (min (ρ / 2) (W / 2)) with hδdef
-  have hδpos : 0 < δ := lt_min (by linarith) (lt_min (by linarith) (by linarith))
-  have hδδ₀ : δ < δ₀ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  have hδpos : 0 < δ := lt_min (by linarith only [hδ₀]) (lt_min (by linarith only [hρ]) (by linarith only [hW]))
+  have hδδ₀ : δ < δ₀ := lt_of_le_of_lt (min_le_left _ _) (by linarith only [hδ₀])
   have hδρ : δ ≤ ρ / 2 := (min_le_right _ _).trans (min_le_left _ _)
   have hδW : δ ≤ W / 2 := (min_le_right _ _).trans (min_le_right _ _)
   set T := planeRect α₂ β₂ (-δ) δ with hT
@@ -445,9 +445,9 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
     change |x 0 - x 0| + |x 1 - 0| < δ₀
     rw [sub_self, abs_zero, zero_add, sub_zero]
     have : |x 1| ≤ δ := abs_le.mpr ⟨hx.2.2.1, hx.2.2.2⟩
-    linarith
+    linarith only [this, hδδ₀]
   have hTRo : T ⊆ Ro := fun x hx =>
-    ⟨by linarith [hx.1], by linarith [hx.2.1], by linarith [hx.2.2.1], by linarith [hx.2.2.2]⟩
+    ⟨by linarith only [hρ, hα₂, hx.1], by linarith only [hρ, hβ₂, hx.2.1], by linarith only [hW, hδW, hx.2.2.1], by linarith only [hW, hδW, hx.2.2.2]⟩
   let g : Plane → Plane := fun x => κe.symm (σ x)
   have hgc : ContinuousOn g V :=
     κe.continuousOn_symm.comp hσs.continuous.continuousOn fun x hx => hx.2.1
@@ -456,14 +456,14 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
     have h1 : σ x = σ y := κe.symm.injOn hx.2.1 hy.2.1 hxy
     exact hU₁inj hx.1.1 hy.1.1 h1
   obtain ⟨κg, hκgs, hκgg⟩ := exists_openPartialHomeomorph_of_continuousOn_injOn hVopen hgc hginj
-  have hαβ₂ : α₂ < β₂ := by linarith
-  have hTc : IsCompact T := isCompact_planeRect hαβ₂ (by linarith)
+  have hαβ₂ : α₂ < β₂ := by linarith only [hρ, hab, hα₂, hβ₂]
+  have hTc : IsCompact T := isCompact_planeRect hαβ₂ (by linarith only [hδpos])
   have hTint : (interior T).Nonempty := by
-    rw [hT, interior_planeRect hαβ₂ (by linarith)]
+    rw [hT, interior_planeRect hαβ₂ (by linarith only [hδpos])]
     exact ⟨Plane.mk ((α₂ + β₂) / 2) 0, show α₂ < (α₂ + β₂) / 2 ∧ (α₂ + β₂) / 2 < β₂ ∧
-      -δ < (0 : ℝ) ∧ (0 : ℝ) < δ from ⟨by linarith, by linarith, by linarith, hδpos⟩⟩
+      -δ < (0 : ℝ) ∧ (0 : ℝ) < δ from ⟨by linarith only [hαβ₂], by linarith only [hαβ₂], by linarith only [hδpos], hδpos⟩⟩
   obtain ⟨F, hFκ⟩ := OpenPartialHomeomorph.exists_homeomorph_eqOn_of_isJordanCurve_frontier κg hTc
-    (isJordanCurve_frontier_planeRect hαβ₂ (by linarith)) hTint (hκgs ▸ hTV)
+    (isJordanCurve_frontier_planeRect hαβ₂ (by linarith only [hδpos])) hTint (hκgs ▸ hTV)
   have hFg : ∀ x ∈ T, F x = κe.symm (σ x) := fun x hx => (hFκ hx).trans (hκgg (hTV hx))
   have hFid : ∀ x ∈ T, (x 0 ≤ τa - ρ ∨ τb + ρ ≤ x 0) → F x = x := by
     intro x hx h
@@ -472,13 +472,13 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
     rw [hFg x hx]
     rcases h with h | h
     · have hxb : x ∈ ball pa (4 * ρ) := hball _ _ (by
-        rw [abs_of_nonpos (by linarith)]
-        linarith [hx.1])
+        rw [abs_of_nonpos (by linarith only [hρ, h])]
+        linarith only [hρ, hα₂, hx.1, hx1, hδρ])
       rw [hσea x h hxb, ← hκee hxRo]
       exact κe.left_inv (hκes ▸ hxRo)
     · have hxb : x ∈ ball pb (4 * ρ) := hball _ _ (by
-        rw [abs_of_nonneg (by linarith)]
-        linarith [hx.2.1])
+        rw [abs_of_nonneg (by linarith only [hρ, h])]
+        linarith only [hρ, hβ₂, hx.2.1, hx1, hδρ])
       rw [hσeb x h hxb, ← hκee hxRo]
       exact κe.left_inv (hκes ▸ hxRo)
   have hFmid : ∀ x ∈ T, τa - ρ ≤ x 0 → x 0 ≤ τb + ρ → F x ∈ P := by
@@ -491,38 +491,38 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
       rw [← hye, ← hκee (hPRo hy), κe.left_inv (hκes ▸ hPRo hy)]
       exact hy
   obtain ⟨H, hHF, hHid⟩ := exists_homeomorph_eqOn_strip (α := α₂) (β := β₂) (δ := δ) (W := W)
-    (η := ρ / 2) (by linarith) (by linarith) hδpos (by linarith) F
+    (η := ρ / 2) (by linarith only [hρ]) (by linarith only [hρ, hab, hα₂, hβ₂]) hδpos (by linarith only [hW, hδW]) F
     (fun x hx h => hFid x hx (by
       rcases h with h | h
-      · exact Or.inl (by linarith)
-      · exact Or.inr (by linarith)))
+      · exact Or.inl (by linarith only [hρ, hα₂, h])
+      · exact Or.inr (by linarith only [hρ, hβ₂, h])))
     (fun x hx h1 h2 => by
       rcases lt_or_ge (x 0) (τa - ρ) with h3 | h3
       · rw [hFid x hx (Or.inl h3.le)]
-        exact ⟨h1, h2, by linarith [hx.2.2.1], by linarith [hx.2.2.2]⟩
+        exact ⟨h1, h2, by linarith only [hW, hδW, hx.2.2.1], by linarith only [hW, hδW, hx.2.2.2]⟩
       rcases lt_or_ge (τb + ρ) (x 0) with h4 | h4
       · rw [hFid x hx (Or.inr h4.le)]
-        exact ⟨h1, h2, by linarith [hx.2.2.1], by linarith [hx.2.2.2]⟩
+        exact ⟨h1, h2, by linarith only [hW, hδW, hx.2.2.1], by linarith only [hW, hδW, hx.2.2.2]⟩
       have := hFmid x hx h3 h4
-      exact ⟨by linarith [this.1], by linarith [this.2.1], this.2.2.1, this.2.2.2⟩)
+      exact ⟨by linarith only [hρ, hα₂, this.1], by linarith only [hρ, hβ₂, this.2.1], this.2.2.1, this.2.2.2⟩)
     (fun x hx h1 h2 => by
       rcases lt_or_ge (x 0) (τa - ρ) with h3 | h3
       · rw [hFid x hx (Or.inl h3.le)]
-        linarith
+        linarith only [hρ, hab, hα₂, hβ₂, h1, h2, h3]
       rcases lt_or_ge (τb + ρ) (x 0) with h4 | h4
       · rw [hFid x hx (Or.inr h4.le)]
-        linarith
+        linarith only [hρ, hab, hα₂, hβ₂, h1, h2, h3, h4]
       have := hFmid x hx h3 h4
-      linarith [this.1])
+      linarith only [hρ, hab, hα₂, hβ₂, h1, h2, this.1])
   have hends : ∀ x : Plane, |x 1| < δ → (x 0 ≤ τa - ρ ∨ τb + ρ ≤ x 0) → H x = x := by
     intro x hx1 h
     by_cases hx : x ∈ planeOpenRect α₂ β₂ (-W) W
-    · have hxT : x ∈ T := ⟨hx.1.le, hx.2.1.le, by linarith [(abs_lt.mp hx1).1],
-        by linarith [(abs_lt.mp hx1).2]⟩
+    · have hxT : x ∈ T := ⟨hx.1.le, hx.2.1.le, by linarith only [(abs_lt.mp hx1).1],
+        by linarith only [(abs_lt.mp hx1).2]⟩
       rw [hHF hxT]
       exact hFid x hxT h
     · exact hHid hx
-  refine ⟨H, fun x hx => hHid fun hx' => hx ⟨by linarith [hx'.1], by linarith [hx'.2.1],
+  refine ⟨H, fun x hx => hHid fun hx' => hx ⟨by linarith only [hρ, hα₂, hx'.1], by linarith only [hρ, hβ₂, hx'.2.1],
     hx'.2.2.1, hx'.2.2.2⟩, δ, hδpos, hends, ?_⟩
   have key : ∀ x ∈ planeOpenRect (τa - 3 * ρ) (τb + 3 * ρ) (-δ) δ, ∃ φ : Plane → Plane,
       (e ∘ H) =ᶠ[𝓝 x] φ ∧ ContDiffAt ℝ ∞ φ x ∧
@@ -539,8 +539,8 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
         change e (H y) = _
         rw [hends y hy1 (Or.inl hy.2.1.le)]
         refine hea y (hball _ _ ?_)
-        rw [abs_of_nonpos (by linarith [hy.2.1])]
-        linarith [hy.1]
+        rw [abs_of_nonpos (by linarith only [hρ, hy.2.1])]
+        linarith only [hρ, hδρ, hy.1, hy1]
       · have hd : HasFDerivAt (fun y : Plane => e pa + A (y - pa)) A x := by
           have h3 := A.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const pa)
           rw [ContinuousLinearMap.comp_id] at h3
@@ -558,8 +558,8 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
         change e (H y) = _
         rw [hends y hy1 (Or.inr hy.1.le)]
         refine heb y (hball _ _ ?_)
-        rw [abs_of_nonneg (by linarith [hy.1])]
-        linarith [hy.2.1]
+        rw [abs_of_nonneg (by linarith only [hρ, hy.1])]
+        linarith only [hρ, hδρ, hy.2.1, hy1]
       · have hd : HasFDerivAt (fun y : Plane => e pb + B (y - pb)) B x := by
           have h3 := B.hasFDerivAt.comp x ((hasFDerivAt_id x).sub_const pb)
           rw [ContinuousLinearMap.comp_id] at h3
@@ -568,7 +568,7 @@ theorem exists_homeomorph_smooth_tube {e : Plane → Plane} {τa τb ρ W : ℝ}
         exact hB
     · have hN : IsOpen (planeOpenRect α₂ β₂ (-δ) δ) := isOpen_planeOpenRect _ _ _ _
       have hxN : x ∈ planeOpenRect α₂ β₂ (-δ) δ :=
-        ⟨by linarith, by linarith, hx.2.2.1, hx.2.2.2⟩
+        ⟨by linarith only [hρ, hα₂, h1], by linarith only [hρ, hβ₂, h2], hx.2.2.1, hx.2.2.2⟩
       have hNT : planeOpenRect α₂ β₂ (-δ) δ ⊆ T :=
         fun y hy => ⟨hy.1.le, hy.2.1.le, hy.2.2.1.le, hy.2.2.2.le⟩
       refine ⟨σ, Filter.eventuallyEq_of_mem (hN.mem_nhds hxN) fun y hy => ?_,

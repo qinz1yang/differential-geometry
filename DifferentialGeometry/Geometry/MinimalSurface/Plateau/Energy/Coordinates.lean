@@ -240,6 +240,11 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
   let e : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
   let μ : Measure (EuclideanSpace ℝ (Fin 2)) := volume.restrict (ball 0 1)
   let : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr measure_ball_ne_top
+  have hball : e ⁻¹' ball (0 : ℂ) 1 = ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
+    ext x
+    simp only [mem_preimage, mem_ball_zero_iff, e.norm_map]
+  have he := e.measurePreserving.restrict_preimage (s := ball (0 : ℂ) 1) measurableSet_ball
+  rw [hball] at he
   have hPsmooth : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) 1 P :=
     L.toContinuousLinearMap.contMDiff.comp (hF.of_le (by simp))
   have hPcompact : HasCompactSupport P := hFc.comp_left L.map_zero
@@ -316,11 +321,6 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
   have hBn (n : ℕ) : AEStronglyMeasurable (Bn n) μ :=
     (hBcont.comp ((hUcont (k n)).comp e.continuous)).aestronglyMeasurable
   have hBconv : ∀ᵐ x ∂μ, Tendsto (fun n => Bn n x) atTop (𝓝 (Bv x)) := by
-    have hball : e ⁻¹' ball (0 : ℂ) 1 = ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
-      ext x
-      simp only [mem_preimage, mem_ball_zero_iff, e.norm_map]
-    have he := e.measurePreserving.restrict_preimage (s := ball (0 : ℂ) 1) measurableSet_ball
-    rw [hball] at he
     filter_upwards [he.quasiMeasurePreserving.ae hae] with x hx
     exact (hBcont.tendsto (v (e x))).comp (hx.comp (hτ.comp hσ).tendsto_atTop)
   have hls :=
@@ -335,11 +335,6 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
           (fderiv ℝ (f n) x (EuclideanSpace.single j 1))) = 2 * q (k n) := by
     have hmd : ∀ᵐ x ∂μ, MDifferentiableAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
         𝓘(ℝ, E) (U (k n) ∘ e) x := by
-      have he := e.measurePreserving.restrict_preimage (s := ball (0 : ℂ) 1) measurableSet_ball
-      have hball : e ⁻¹' ball (0 : ℂ) 1 = ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
-        ext x
-        simp only [mem_preimage, mem_ball_zero_iff, e.norm_map]
-      rw [hball] at he
       have hdiff := ae_mdifferentiableAt_of_metric_lipschitz (μ := (volume : Measure ℂ)) g
         (diskExtension_riemannian_lipschitz g (hu (k n)))
       filter_upwards [he.quasiMeasurePreserving.ae
@@ -370,7 +365,7 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
           (EuclideanSpace.single j 1) (EuclideanSpace.single j 1)
       simp_rw [hi]
       rw [← Finset.mul_sum, sum_metric_mfderiv_plane_isometry]
-      ring
+      exact mul_left_comm _ _ _
     have hjMem (j : Fin 2) : MemLp
         (fun x => fderiv ℝ (f n) x (EuclideanSpace.single j 1)) 2 μ := by
       refine MemLp.of_bound
@@ -389,9 +384,6 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
     rw [← integral_finsetSum _ (fun j _ => hiInt j)]
     rw [integral_congr_ae hpoint, integral_const_mul]
     congr 1
-    have hball : e ⁻¹' ball (0 : ℂ) 1 = ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
-      ext x
-      simp only [mem_preimage, mem_ball_zero_iff, e.norm_map]
     have hchange := e.measurePreserving.setIntegral_preimage_emb
       e.toHomeomorph.measurableEmbedding
       (fun z => ρ (U (k n) z) * diskMapEnergyDensity g (U (k n)) z) (ball (0 : ℂ) 1)
@@ -413,7 +405,8 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
   change (1 / 2 : ℝ) * (∑ j : Fin 2, ∫ x in ball 0 1,
     Bv x (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))
       (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))) ≤ liminf q atTop
-  linarith
+  have hhalf := mul_le_mul_of_nonneg_left hls (by norm_num : (0 : ℝ) ≤ 1 / 2)
+  simpa only [← mul_assoc, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_mul] using hhalf
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

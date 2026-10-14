@@ -236,14 +236,16 @@ theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
       Real.sqrt N.scale) * ‖v‖) ^ 2 = 2 * ((capRadialDerivativeConstant : ℝ) * ‖v‖) ^ 2
     rw [mul_pow, div_pow, mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2),
       Real.sq_sqrt N.scale_pos.le]
-    field_simp [N.scale_pos.ne'] <;> ring
+    field_simp [N.scale_pos.ne']
   have hupper : g.inner (N.annulusPoint x.val)
       (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v)
       (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v) ≤
         (N.annulusDerivativeConstant * ‖v‖) ^ 2 := by
     apply (mul_le_mul_iff_right₀ N.scale_pos).mp
     rw [hconstant]
-    nlinarith [mul_nonneg (sub_nonneg.mpr N.delta_lt_one.le) hρnn]
+    have hδ : 1 + δ ≤ (2 : ℝ) := by linarith only [N.delta_lt_one]
+    exact hb.trans ((mul_le_mul_of_nonneg_right hδ hρnn).trans
+      (mul_le_mul_of_nonneg_left hρsq (by norm_num)))
   exact (Real.sqrt_le_sqrt hupper).trans_eq
     (Real.sqrt_sq (mul_nonneg N.annulusDerivativeConstant.coe_nonneg (norm_nonneg v)))
 

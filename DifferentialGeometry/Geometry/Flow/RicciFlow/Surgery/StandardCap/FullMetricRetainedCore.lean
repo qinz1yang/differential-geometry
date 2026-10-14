@@ -101,10 +101,14 @@ theorem finiteFullPreparedMetric_retainedCore_inner :
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let Φ := finiteRetainedCoreInclusion transitionEnd_pos hδ f hf hdisj R
   let Ψ := retainedCoreDomainMap f R U hRet
-  dsimp only
-  intro p v z
+  let metricAgreement (p : retainedCore f R) : Prop :=
+    ∀ (v z : TangentSpace FullCoreTensorIR p),
+      gRet.inner (Φ p) (mfderiv FullCoreTensorIR (𝓡 3) Φ p v) (mfderiv FullCoreTensorIR (𝓡 3) Φ p z) =
+        g.inner (Ψ p) (mfderiv FullCoreTensorIR I Ψ p v) (mfderiv FullCoreTensorIR I Ψ p z)
+  change ∀ p, metricAgreement p
+  intro p
   by_cases hp : p.val.val ∈ interior (cutCore f)
-  · exact finiteFullPreparedMetric_retainedCore_interior I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w p hp v z
+  · exact finiteFullPreparedMetric_retainedCore_interior I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w p hp
   · have hfront : p.val ∈ range (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) := by
       rw [range_cuttingSphereAttachment hδ f hf hdisj]
       exact ⟨subset_closure p.val.property, hp⟩
@@ -118,10 +122,7 @@ theorem finiteFullPreparedMetric_retainedCore_inner :
     have hq : κ q = p := Subtype.ext
       ((finiteRetainedCollarCoreMap_zero transitionEnd_pos hδ f hf hdisj R b'
         (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).2.le hB y).trans he)
-    have h : ∀ (v' z' : TangentSpace FullCoreTensorIR (κ q)),
-        gRet.inner (Φ (κ q)) (mfderiv FullCoreTensorIR (𝓡 3) Φ (κ q) v') (mfderiv FullCoreTensorIR (𝓡 3) Φ (κ q) z') =
-          g.inner (Ψ (κ q)) (mfderiv FullCoreTensorIR I Ψ (κ q) v') (mfderiv FullCoreTensorIR I Ψ (κ q) z') :=
+    have h : metricAgreement (κ q) :=
       finiteFullPreparedMetric_retainedCore_collar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b' q
-    rw [hq] at h
-    exact h v z
+    exact hq ▸ h
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

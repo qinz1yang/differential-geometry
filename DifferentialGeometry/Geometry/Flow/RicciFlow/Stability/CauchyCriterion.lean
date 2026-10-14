@@ -51,15 +51,11 @@ private theorem sSup_image_Icc_eq_max {g : ℝ → ℝ} {v δ : ℝ} (hv : 0 < v
 
 private theorem sSup_eq_of_const_on_nonempty {s : Set ℝ} (hs : s.Nonempty) {c : ℝ} :
     sSup {r : ℝ | ∃ u ∈ s, c = r} = c := by
-  have hset : {r : ℝ | ∃ u ∈ s, c = r} = {c} := by
-    ext r
-    constructor
-    · rintro ⟨u, hu, hcur⟩
-      exact hcur.symm
-    · intro h
-      obtain ⟨u, hu⟩ := hs
-      exact ⟨u, hu, h.symm⟩
-  rw [hset, csSup_singleton]
+  have hset : {r : ℝ | ∃ u ∈ s, c = r} = {c} :=
+    Set.ext fun _ =>
+      ⟨fun ⟨_, _, hcur⟩ => hcur.symm,
+        fun h => hs.elim fun u hu => ⟨u, hu, h.symm⟩⟩
+  exact (congrArg sSup hset).trans (csSup_singleton c)
 
 def localStabilityTimeZeroJetControl
     (L : ℕ → ℝ) (v : ℕ → ℝ) (hv : ∀ i, 0 < v i)

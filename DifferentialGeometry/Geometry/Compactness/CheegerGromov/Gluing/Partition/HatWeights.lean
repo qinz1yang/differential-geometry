@@ -215,10 +215,7 @@ theorem exists_hat_radius
         intro gamma eps heps
         obtain ⟨N, hN⟩ := hpts gamma eps heps
         refine ⟨N, fun a ha b hb x hx hne => ?_⟩
-        exact hN a ha b hb x hx
-          ((NetLimitData.hatPOUDataTwo (I := I) (X := X) (hd := hd) (D := D)
-            (P := P) (L := L) (pb := pb) (r := r) (n := n) (rho := rho)
-            (hrho := hrho) hx).2 gamma hne))
+        exact hN a ha b hb x hx (hrho gamma (subset_tsupport (rho gamma) hne)))
   exact ⟨radSeq, fun a b x _hx => hpos a b x, hactive, htail⟩
 
 end NetLimitData

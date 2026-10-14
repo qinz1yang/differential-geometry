@@ -363,33 +363,19 @@ theorem exists_orthonormal_curvature_eigenframe
   classical
   have hsymm :
       RicciSymAt (I := I) (metricRicciAt (I := I) (M := M) g x) := by
-    intro U V
-    let basis := DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis
-      (I := I) x
-    let gInv : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E →
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E → Real :=
-      fun i j =>
-        DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
-          (I := I) g x i j (extChartAt I x x)
-    have hinv : MetricInverseInBasis (I := I) (M := M) g x basis gInv := by
-      simpa [basis, gInv] using
-        (DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
-          (I := I) g x)
-    have hcomp :
-        ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
-          metricRicciAt (I := I) (M := M) g x
-              (fun q : Fin 2 => if q = 0 then basis i else basis j) =
-            metricRicciAt (I := I) (M := M) g x
-              (fun q : Fin 2 => if q = 0 then basis j else basis i) := by
-      intro i j
-      change metricRicciAt (I := I) (M := M) g x
-          (vec2 (I := I) (basis i) (basis j)) =
+    obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I) g x hdim
+    have hinv : MetricInverseInBasis (I := I) g x basis delta3 :=
+      orthonormal_invBasis3 (I := I) g basis horth
+    have hcomp : ∀ i j : Fin 3,
         metricRicciAt (I := I) (M := M) g x
-          (vec2 (I := I) (basis j) (basis i))
-      exact metricRicciSymm (I := I) (M := M) g basis gInv hinv i j
+            (fun q : Fin 2 => if q = 0 then basis i else basis j) =
+          metricRicciAt (I := I) (M := M) g x
+            (fun q : Fin 2 => if q = 0 then basis j else basis i) := by
+      intro i j
+      exact metricRicciSymm (I := I) (M := M) g basis delta3 hinv i j
     exact
       DifferentialGeometry.Tensor.Coordinates.tensor0S_two_symm_of_coordFrame
-        (I := I) basis (metricRicciAt (I := I) (M := M) g x) hcomp U V
+        (I := I) basis (metricRicciAt (I := I) (M := M) g x) hcomp
   obtain ⟨basis, l1, l2, l3, horth, hdiag⟩ :=
     ricciEigen3 (I := I) g
       (metricRicciAt (I := I) (M := M) g x) hdim hsymm
@@ -411,16 +397,18 @@ theorem exists_orthonormal_curvature_eigenframe
   let lambda := l2 + l3 - l1
   let mu := l1 + l3 - l2
   let nu := l1 + l2 - l3
-  refine ⟨basis, lambda, mu, nu, horth, ?_⟩
-  constructor
-  · rw [hscalar]
-    unfold ricciEigenScalar3
-    dsimp [lambda, mu, nu]
+  have hl1 : (mu + nu) / 2 = l1 := by
+    dsimp [mu, nu]
     ring
-  · intro i j
-    rw [hdiag.2 i j]
-    fin_cases i <;> fin_cases j <;>
-      simp [ricciDiag3, lambda, mu, nu] <;> ring
+  have hl2 : (lambda + nu) / 2 = l2 := by
+    dsimp [lambda, nu]
+    ring
+  have hl3 : (lambda + mu) / 2 = l3 := by
+    dsimp [lambda, mu]
+    ring
+  refine ⟨basis, lambda, mu, nu, horth, ?_⟩
+  rw [hl1, hl2, hl3]
+  exact ⟨hscalar, hdiag.2⟩
 
 theorem ricciReactionDefectAt_nonneg_of_finrank_eq_three
     (g : SmoothRiemannianMetric I M) (x : M)

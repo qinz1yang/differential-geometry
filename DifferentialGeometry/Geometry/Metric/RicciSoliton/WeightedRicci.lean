@@ -226,8 +226,7 @@ private theorem gradientRicciSoliton_nablaRic_codazzi_field
   have hRm13 : rm13RealizesConnection (I := I) cov Rm13 :=
     rm13Section_realizes (I := I) (M := M) (cov := cov) (hcov := hcov)
   have hRm04 : rm04RealizesConnection (I := I) g cov Rm04 := by
-    simpa [Rm04, metricRm04, cov, LeviCivita, metricCov] using
-      (rm04Section_realizes (I := I) (M := M) g cov hcov)
+    exact rm04Section_realizes (I := I) (M := M) g cov hcov
   have hLower := rm04LowersRm13At_of_realizes
     (I := I) g cov Rm13 Rm04 hRm13 hRm04 x
   have hdu : duSec (I := I) f f.contMDiff x =
@@ -239,7 +238,7 @@ private theorem gradientRicciSoliton_nablaRic_codazzi_field
     exact differential1FormFun_eq_metric_dual_gradientFun (I := I) g f x
   rw [hdu] at hcomm
   have hlower := hLower (slots 0) (slots 1) (slots 2) (gradSection x)
-  simpa [cov, hcov, Ric, nablaRic, Rm13, Rm04] using hcomm.trans hlower.symm
+  exact hcomm.trans hlower.symm
 
 omit [SigmaCompactSpace M] in
 omit [SigmaCompactSpace M] in
@@ -291,9 +290,8 @@ private theorem gradientRicciSoliton_nabla2Ric_comm
     totalNabla0S_realizes (I := I) 4 cov Rm04 _
   have hNablaRotated : TotalNabla0SRealizes (I := I) 4 cov
       rotatedRm nablaRotatedRm := by
-    simpa [rotatedRm, nablaRotatedRm] using
-      (totalNabla0SRealizes_domDomCongr (I := I) cov rmGradSlots
-        Rm04 nablaRm04 hNablaRm)
+    exact totalNabla0SRealizes_domDomCongr (I := I) cov rmGradSlots
+      Rm04 nablaRm04 hNablaRm
   have hfield := gradientRicciSoliton_nablaRic_codazzi_field
     (I := I) (M := M) h
   have hder := congrArg
@@ -441,7 +439,8 @@ private theorem gradientRicciSoliton_hessian_scalar
         HessScalar x (vec2 (I := I) X Y) := by
     have hHess := hessianSec_realizesAt (I := I) cov hcov scalar hscalar x
     have hreal := hHess Xsec Y
-    simpa [nablaDuAt, hXsec, HessScalar] using hreal.symm
+    rw [hXsec] at hreal
+    exact hreal.symm
   have hNablaRic : TotalNabla0SRealizes (I := I) 2 cov Ric nablaRic :=
     totalNabla0S_realizes (I := I) 2 cov Ric _
   have hrightTensor := nabla_partialEval0S (I := I) cov Ric nablaRic
@@ -510,15 +509,12 @@ private theorem gradientRicciSoliton_trace_nablaRm
   have htrace := levi_civita_covariant_ricci_eq_riemann_trace
     (I := I) (M := M) g basis (identityInvMetric (Idx := Idx)) hinv
   have hsymm' : NablaRmSymmAt (I := I) (nablaRm04 x) := by
-    simpa [cov, hcov, Rm04, nablaRm04, metricRm04, LeviCivita,
-      metricCov, metricCov_smooth] using hsymm
+    exact hsymm
   have hbianchi' : SecondBianchiAt (I := I) (nablaRm04 x) := by
-    simpa [cov, hcov, Rm04, nablaRm04, metricRm04, LeviCivita,
-      metricCov, metricCov_smooth] using hbianchi
+    exact hbianchi
   have htrace' : NablaRicTraceAt (I := I) basis
       (identityInvMetric (Idx := Idx)) (nablaRm04 x) (nablaRic x) := by
-    simpa [cov, hcov, Rm04, nablaRm04, Ric, nablaRic, metricRm04,
-      metricRicci, LeviCivita, metricCov, metricCov_smooth] using htrace
+    exact htrace
   have htrace_apply (A B C : TangentSpace I x) :
       nablaRic x (vec3 (I := I) A B C) =
         ∑ i : Idx, nablaRm04 x
@@ -541,7 +537,7 @@ private theorem gradientRicciSoliton_trace_nablaRm
     rw [← hfirst] at hb
     rw [hsecondIn, hsecondOut] at hb
     rw [hthird] at hb
-    linarith
+    linarith only [hb]
   have hsum :
       (∑ i : Idx,
         (nablaRm04 x
@@ -562,8 +558,7 @@ private theorem gradientRicciSoliton_trace_nablaRm
       (CovariantDerivative.rm13Section (I := I) (M := M) cov hcov) :=
     rm13Section_realizes (I := I) (M := M) (cov := cov) (hcov := hcov)
   have hRm04 : rm04RealizesConnection (I := I) g cov Rm04 := by
-    simpa [Rm04, metricRm04, cov, LeviCivita, metricCov] using
-      (rm04Section_realizes (I := I) (M := M) g cov hcov)
+    exact rm04Section_realizes (I := I) (M := M) g cov hcov
   have hlower := rm04LowersRm13At_of_realizes
     (I := I) g cov
       (CovariantDerivative.rm13Section (I := I) (M := M) cov hcov)
@@ -580,10 +575,10 @@ private theorem gradientRicciSoliton_trace_nablaRm
       nablaRic x (vec3 (I := I) (gradSection x) w v) -
           nablaRic x (vec3 (I := I) w (gradSection x) v) =
         Rm04 x (vec4 (I := I) (gradSection x) w v (gradSection x)) := by
-    simpa [cov, hcov, Ric, nablaRic] using hcodazzi.trans hlower.symm
+    exact hcodazzi.trans hlower.symm
   have hRm04LC : rm04RealizesConnection (I := I) g
       (leviCivitaConnectionOfMetric (I := I) g) Rm04 := by
-    simpa [cov, LeviCivita] using hRm04
+    exact hRm04
   have hpair := rm04PairSymmAt_of_leviCivita_realizes
     (I := I) g Rm04 hRm04LC (x := x)
       (gradSection x) w v (gradSection x)
@@ -596,7 +591,7 @@ private theorem gradientRicciSoliton_trace_nablaRm
   rw [show (∑ i : Idx, nablaRm04 x
       (vec5 (I := I) (basis i) (basis i) v w (gradSection x))) =
       nablaRic x (vec3 (I := I) (gradSection x) w v) -
-        nablaRic x (vec3 (I := I) w (gradSection x) v) by linarith]
+        nablaRic x (vec3 (I := I) w (gradSection x) v) by linarith only [hsum]]
   rw [hcurv]
   rw [show Rm04 x
       (vec4 (I := I) (gradSection x) w v (gradSection x)) =
@@ -653,13 +648,13 @@ private theorem curvatureAction0SAt_metricRicci_symm
     have hleft : Function.update (vec2 (I := I) U V) 0 (W 0) =
         vec2 (I := I) (W 0) V := by
       funext q
-      fin_cases q <;> simp [vec2, Curvature.vec2]
+      fin_cases q <;> rfl
     have hright : Function.update (vec2 (I := I) V U) 1 (W 0) =
         vec2 (I := I) V (W 0) := by
       funext q
-      fin_cases q <;> simp [vec2, Curvature.vec2]
+      fin_cases q <;> rfl
     rw [hleft, hright]
-    simpa [Ric, metricRicciAt_apply_eq_ricciTensor] using
+    simpa only [Ric, metricRicciAt_apply_eq_ricciTensor] using
       ricciTensor_symm (I := I) g x (W 0) V
   have hone : oneFormAtSlot0S (I := I) Ric (vec2 (I := I) U V) 1 =
       oneFormAtSlot0S (I := I) Ric (vec2 (I := I) V U) 0 := by
@@ -673,13 +668,13 @@ private theorem curvatureAction0SAt_metricRicci_symm
     have hleft : Function.update (vec2 (I := I) U V) 1 (W 0) =
         vec2 (I := I) U (W 0) := by
       funext q
-      fin_cases q <;> simp [vec2, Curvature.vec2]
+      fin_cases q <;> rfl
     have hright : Function.update (vec2 (I := I) V U) 0 (W 0) =
         vec2 (I := I) (W 0) U := by
       funext q
-      fin_cases q <;> simp [vec2, Curvature.vec2]
+      fin_cases q <;> rfl
     rw [hleft, hright]
-    simpa [Ric, metricRicciAt_apply_eq_ricciTensor] using
+    simpa only [Ric, metricRicciAt_apply_eq_ricciTensor] using
       ricciTensor_symm (I := I) g x U (W 0)
   unfold curvatureAction0SAt
   rw [Fin.sum_univ_two, Fin.sum_univ_two]
@@ -717,8 +712,10 @@ private theorem ricEndoRaisedFib_eq_sum_orthonormalBasis
     · simp only [identityInvMetric, diagonalInvMetric, ite_eq_left, one_mul]
       rw [inner_ricEndoRaisedFib (I := I) (M := M)]
     · intro k _ hkj
-      simp [identityInvMetric, diagonalInvMetric, Ne.symm hkj]
-    · simp
+      simp only [identityInvMetric, diagonalInvMetric,
+        ite_eq_right (Ne.symm hkj), zero_mul]
+    · intro hj
+      exact (hj (Finset.mem_univ j)).elim
   calc
     ricEndoRaisedFib (I := I) g x (basis i) =
         ∑ k : Idx,
@@ -783,8 +780,7 @@ private theorem gradientRicciSoliton_roughRicci_component
   have hRm13 : rm13RealizesConnection (I := I) cov Rm13 :=
     rm13Section_realizes (I := I) (M := M) (cov := cov) (hcov := hcov)
   have hRm04 : rm04RealizesConnection (I := I) g cov Rm04 := by
-    simpa [Rm04, metricRm04, cov, LeviCivita, metricCov] using
-      (rm04Section_realizes (I := I) (M := M) g cov hcov)
+    exact rm04Section_realizes (I := I) (M := M) g cov hcov
   have hLower : Rm04LowersRm13At (I := I) g x (Rm13 x) (Rm04 x) :=
     rm04LowersRm13At_of_realizes (I := I) g cov Rm13 Rm04 hRm13 hRm04 x
   have hCodazziTerm (i : Idx) :
@@ -811,9 +807,8 @@ private theorem gradientRicciSoliton_roughRicci_component
             Rm04 x
               (vec4 (I := I) (basis i) (basis a) (basis b)
                 (cov gradSection x (basis i))) := by
-      simpa [cov, hcov, Rm04, nablaRm04, Ric, nablaRic, nabla2Ric,
-        gradSection] using hc
-    linarith
+      exact hc
+    linarith only [hc']
   have hCodazziSum :
       (∑ i : Idx, nabla2Ric x
           (vec4 (I := I) (basis i) (basis i) (basis a) (basis b))) =
@@ -837,7 +832,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       exact totalNabla0SFun_apply_section (I := I) 3 cov X nablaRic x slots
   have hRm13LC : rm13RealizesConnection (I := I)
       (leviCivitaConnectionOfMetric (I := I) g) Rm13 := by
-    simpa [cov, LeviCivita] using hRm13
+    exact hRm13
   have hRicciIdentity := tensor0S_ricciIdentity_of_leviCivita
     (I := I) g Rm13 Ric nablaRic (Ric x) (nablaRic x) (nabla2Ric x)
       hRm13LC rfl rfl hNabla20
@@ -871,7 +866,7 @@ private theorem gradientRicciSoliton_roughRicci_component
           (I := I) (M := M) g Rm13
             (basis i) (basis a) (basis i) (basis b)
     rw [hact] at hc
-    linarith
+    linarith only [hc]
   have hRicciSum :
       (∑ i : Idx, nabla2Ric x
           (vec4 (I := I) (basis i) (basis a) (basis i) (basis b))) =
@@ -898,18 +893,16 @@ private theorem gradientRicciSoliton_roughRicci_component
         2 * (nablaRic x
             (vec3 (I := I) (basis a) (gradSection x) (basis b)) +
           Ric x (vec2 (I := I) (cov gradSection x (basis a)) (basis b))) := by
-    simpa [cov, hcov, Ric, nablaRic, gradSection, scalar, hscalar, HessScalar]
-      using gradientRicciSoliton_hessian_scalar
-        (I := I) (M := M) h x (basis a) (basis b)
+    exact gradientRicciSoliton_hessian_scalar
+      (I := I) (M := M) h x (basis a) (basis b)
   have hTraceNablaRm :
       (∑ i : Idx, nablaRm04 x
           (vec5 (I := I) (basis i) (basis i) (basis a) (basis b)
             (gradSection x))) =
         -Rm04 x (vec4 (I := I) (basis a) (gradSection x)
           (basis b) (gradSection x)) := by
-    simpa [cov, hcov, Rm04, nablaRm04, gradSection] using
-      gradientRicciSoliton_trace_nablaRm
-        (I := I) (M := M) h x basis horth (basis a) (basis b)
+    exact gradientRicciSoliton_trace_nablaRm
+      (I := I) (M := M) h x basis horth (basis a) (basis b)
   have hdu : duSec (I := I) f f.contMDiff x =
       dualToCotangent (I := I)
         ((tangentFlatLinear (I := I) g x) (gradSection x)) := by
@@ -928,7 +921,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       (I := I) (M := M) h x (basis a) (gradSection x) (basis b)
     rw [hdu] at hc
     have hlower := hLower (basis a) (gradSection x) (basis b) (gradSection x)
-    simpa [cov, hcov, Rm13, Ric, nablaRic] using hc.trans hlower.symm
+    exact hc.trans hlower.symm
   have hStructure :
       (∑ i : Idx, nabla2Ric x
           (vec4 (I := I) (basis i) (basis i) (basis a) (basis b))) -
@@ -940,21 +933,21 @@ private theorem gradientRicciSoliton_roughRicci_component
             (vec4 (I := I) (basis i) (basis a) (basis b)
               (cov gradSection x (basis i)))) +
           Ric x (vec2 (I := I) (cov gradSection x (basis a)) (basis b)) := by
-    linarith [hCodazziSum, hRicciSum, hBianchiTrace, hScalarTrace,
+    linarith only [hCodazziSum, hRicciSum, hBianchiTrace, hScalarTrace,
       hTraceNablaRm, hFirstCodazzi]
   have hRicRm13 : ricciTensorRealizesRm13Trace (I := I) Ric Rm13 := by
     have h := (metricCurvatureSections (I := I) (M := M) g).ricciRealizes
     change ricciTensorRealizesRm13Trace (I := I)
       (metricRicci (I := I) (M := M) g)
       (metricRm13 (I := I) (M := M) g) at h
-    simpa only [Ric, Rm13, metricRm13, cov, LeviCivita, metricCov] using h
+    exact h
   have hTrace : RicciRealizesRm04FirstTraceAt (I := I)
       (Ric x) (Rm04 x) (identityInvMetric (Idx := Idx)) basis :=
     ricciFirstTraceAt_of_rm13_section (I := I) g basis
       (identityInvMetric (Idx := Idx)) hinv Ric Rm13 Rm04 hRicRm13 hLower
   have hRm04LC : rm04RealizesConnection (I := I) g
       (leviCivitaConnectionOfMetric (I := I) g) Rm04 := by
-    simpa [cov, LeviCivita] using hRm04
+    exact hRm04
   have hPair := rm04PairSymmAt_of_leviCivita_realizes
     (I := I) g Rm04 hRm04LC (x := x)
   have hOutput := rm04OutputSkewAt_of_leviCivita_realizes
@@ -1070,7 +1063,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       funext q
       fin_cases q <;> rfl
     rw [hleft, hright] at hm
-    simpa [smul_eq_mul] using hm
+    simpa only [smul_eq_mul] using hm
   have hRmMapSum (i : Idx) (c : Idx -> Real) :
       Rm04 x (vec4 (I := I) (basis i) (basis a) (basis b)
           (∑ k : Idx, c k • basis k)) =
@@ -1102,7 +1095,7 @@ private theorem gradientRicciSoliton_roughRicci_component
         funext q
         fin_cases q <;> rfl
       rw [hvec] at hmap
-      simpa [smul_eq_mul] using hmap] at hm
+      simpa only [smul_eq_mul] using hmap] at hm
     exact hm
   have hRiemann :
       (∑ i : Idx, Rm04 x
@@ -1204,7 +1197,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       funext q
       fin_cases q <;> rfl
     rw [hleft, hright] at hm
-    simpa [smul_eq_mul] using hm
+    simpa only [smul_eq_mul] using hm
   have hRicTerm :
       Ric x (vec2 (I := I) ((cov gradSection x) (basis a)) (basis b)) =
         (σ / 2 : Real) * Ric x (vec2 (I := I) (basis a) (basis b)) -

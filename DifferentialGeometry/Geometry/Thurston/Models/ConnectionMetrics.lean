@@ -352,6 +352,8 @@ theorem fderiv_inverseStereoAmbient_apply (p v : ModelCoordinates) :
     rfl
   have hinv := hasFDerivAt_stereoDenom_inv p
   have hpos := (stereoDenom_pos p).ne'
+  have hInv : (stereoDenom p)⁻¹ = stereoDenom p * (stereoDenom p ^ 2)⁻¹ := by
+    rw [← inv_pow, pow_two, ← mul_assoc, mul_inv_cancel₀ hpos, one_mul]
   have e0 : (fderiv ℝ inverseStereoAmbient p v) 0 =
       (2 * v 0 * stereoDenom p - 2 * p 0 * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
         stereoDenom p ^ 2 := by
@@ -360,8 +362,9 @@ theorem fderiv_inverseStereoAmbient_apply (p v : ModelCoordinates) :
     have hf : (fun q => inverseStereoAmbient q 0) = fun q => 2 * q 0 * (stereoDenom q)⁻¹ := by
       funext q; simp [inverseStereoAmbient, div_eq_mul_inv]
     rw [hcomp, hf, h.fderiv]
-    simp
-    field_simp
+    change 2 * p 0 * (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1)) +
+      (stereoDenom p)⁻¹ * (2 * v 0) = _
+    rw [hInv, div_eq_mul_inv]
     ring
   have e1 : (fderiv ℝ inverseStereoAmbient p v) 1 =
       (2 * v 1 * stereoDenom p - 2 * p 1 * (2 * p 0 * v 0 + 2 * p 1 * v 1)) /
@@ -371,8 +374,9 @@ theorem fderiv_inverseStereoAmbient_apply (p v : ModelCoordinates) :
     have hf : (fun q => inverseStereoAmbient q 1) = fun q => 2 * q 1 * (stereoDenom q)⁻¹ := by
       funext q; simp [inverseStereoAmbient, div_eq_mul_inv]
     rw [hcomp, hf, h.fderiv]
-    simp
-    field_simp
+    change 2 * p 1 * (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1)) +
+      (stereoDenom p)⁻¹ * (2 * v 1) = _
+    rw [hInv, div_eq_mul_inv]
     ring
   have e2 : (fderiv ℝ inverseStereoAmbient p v) 2 =
       2 * (2 * p 0 * v 0 + 2 * p 1 * v 1) / stereoDenom p ^ 2 := by
@@ -383,8 +387,12 @@ theorem fderiv_inverseStereoAmbient_apply (p v : ModelCoordinates) :
         fun q => (q 0 ^ 2 + q 1 ^ 2 - 1) * (stereoDenom q)⁻¹ := by
       funext q; simp [inverseStereoAmbient, div_eq_mul_inv]
     rw [hcomp, hf, h.fderiv]
-    simp
-    field_simp
+    change (p 0 ^ 2 + p 1 ^ 2 - 1) *
+        (-(stereoDenom p ^ 2)⁻¹ * (2 * p 0 * v 0 + 2 * p 1 * v 1)) +
+      (stereoDenom p)⁻¹ * (((2 : ℕ) • p 0 ^ (2 - 1)) * v 0 +
+        ((2 : ℕ) • p 1 ^ (2 - 1)) * v 1) = _
+    simp only [Nat.reduceSub, pow_one, two_nsmul]
+    rw [hInv, div_eq_mul_inv]
     unfold stereoDenom
     ring
   ext i

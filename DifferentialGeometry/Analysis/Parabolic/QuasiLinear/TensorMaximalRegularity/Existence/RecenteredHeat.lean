@@ -332,7 +332,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
   have hhmem : ∀ᵐ t ∂timeMeasure T, J (h t) ∈ Metric.closedBall u₀ (2 * R) := by
     filter_upwards [hhnear] with t ht
     rw [Metric.mem_closedBall, dist_eq_norm]
-    linarith
+    linarith only [ht, hR]
   have haz := aestronglyMeasurable_of_continuous_time_cylinder
     ⟨u₀, Metric.mem_closedBall_self (by positivity)⟩ hτ.le hTτ alpha ha
     (J.continuous.comp_aestronglyMeasurable (Lp.aestronglyMeasurable h)) hhmem
@@ -348,7 +348,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
   have hFbound : ∀ᵐ t ∂timeMeasure T, ‖N t (h t) - Δ (h t)‖ ≤ Kf * ‖h t‖ + Df := by
     filter_upwards [hhnear, htime] with t ht hτt
     have hclose : ‖alpha t (J (h t)) - q‖ ≤ (K : ℝ) * R :=
-      haclose t hτt _ (by linarith)
+      haclose t hτt _ (by linarith only [ht, hR])
     have hzero := recentered_remainder_zero_norm_le m Q J D d q alpha reaction (h t) t hclose
     have heq0 : N t (h t) - Δ (h t) = recenteredRemainder m Q J D d q alpha reaction (h t) t 0 := by
       simpa only [add_zero] using heq t (h t) 0
@@ -360,7 +360,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
           ‖d‖ * ‖D‖ * (‖J‖ * ‖h t‖) := by
         gcongr
         · exact Q.le_opNorm _
-        · exact hbnd t hτt _ (by linarith)
+        · exact hbnd t hτt _ (by linarith only [ht, hR])
         · exact J.le_opNorm _
       _ = Kf * ‖h t‖ + Df := by dsimp only [Kf, Df]; ring
   let hFm := memLp_of_ae_norm_le_mul_norm_add_const h hFmeas hFbound
@@ -397,7 +397,8 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
       (show 0 ≤ ‖m‖ * (L : ℝ) by positivity)
     have hcoef : ‖m‖ * (L : ℝ) * ‖Q (h t)‖ + (B : ℝ) + ‖d‖ * ‖D‖ ≤
         ‖m‖ * (L : ℝ) * ‖Q‖ * ‖h t‖ + ((B : ℝ) + ‖d‖ * ‖D‖) := by
-      nlinarith only [hQ]
+      simpa only [mul_assoc, add_assoc] using
+        add_le_add (add_le_add hQ (le_refl (B : ℝ))) (le_refl (‖d‖ * ‖D‖))
     exact add_le_add (add_le_add le_rfl
       (mul_le_mul_of_nonneg_right hcoef (norm_nonneg _))) le_rfl
   have hmeas : TimeNemyMeas
@@ -427,7 +428,7 @@ theorem exists_heatDuhamelVectorEvolution_of_recentered_coefficients
     hR.le hT1 Aconst Cconst hbn hfn hsmallA hsmallC
   obtain ⟨F, hF, hstate, hderiv, htrace, hfield⟩ :=
     exists_heatDuhamelVectorEvolution_of_tame_timeL2 hT.1 hR.le
-      (show 0 ≤ R / 4 by positivity) u₀ N Aconst Cconst Bt F0 hPR (by linarith) hstay
+      (show 0 ≤ R / 4 by positivity) u₀ N Aconst Cconst Bt F0 hPR (by linarith only [hκ]) hstay
       hzero htame hmeas
   refine ⟨F, hF, ?_, hderiv, htrace, hfield⟩
   have hsum := Lp.coeFn_add h (maximalRegularityDuhamelVectorField hT.1 0 F)

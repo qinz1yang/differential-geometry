@@ -342,15 +342,10 @@ theorem lCost_hasDeriv_of_rm
     (lExpTime_local S hS T x Z tau hdom hconj).localInverse (q r)
   let A : E × Real → Real := fun z ↦
     lRegularizedAction S T (lRegularizedCurve S T x z.1) 0 (Real.sqrt z.2)
-  let hloc : IsLocalDiffeomorphAt J K ∞ F (Z, tau) := by
-    simpa only [J, K, F, f] using
-      lExpTime_local S hS T x Z tau hdom hconj
-  have hp0 : p tau = (Z, tau) := by
-    have hp0' :=
-      hloc.localInverse_left_inv hloc.localInverse_mem_target
-    change hloc.localInverse (F (Z, tau)) = (Z, tau) at hp0'
-    change p tau = (Z, tau)
-    exact hp0'
+  let hloc : IsLocalDiffeomorphAt J K ∞ F (Z, tau) :=
+    lExpTime_local S hS T x Z tau hdom hconj
+  have hp0 : p tau = (Z, tau) :=
+    hloc.localInverse_left_inv hloc.localInverse_mem_target
   let b : Real := Real.sqrt tau
   let endMap : E → M := fun W ↦ lExp S T x W tau
   let Lz : E →L[Real] Real :=
@@ -372,9 +367,8 @@ theorem lCost_hasDeriv_of_rm
       (fun r ↦ (y, id r)) tau _
     exact (hasMFDerivAt_const (c := y) (x := tau)).prodMk
       (hasMFDerivAt_id tau)
-  have hInv : MDifferentiableAt K J hloc.localInverse (q tau) := by
-    simpa only [q, y, F, f] using
-      hloc.mdifferentiableAt_localInverse (by simp)
+  have hInv : MDifferentiableAt K J hloc.localInverse (q tau) :=
+    hloc.mdifferentiableAt_localInverse (by simp)
   have hpM : HasMFDerivAt (modelWithCornersSelf Real Real) J p tau
       ((mfderiv K J hloc.localInverse (q tau)).comp
         ((0 : TangentSpace (modelWithCornersSelf Real Real) tau →L[Real]
@@ -386,21 +380,21 @@ theorem lCost_hasDeriv_of_rm
     exact hInv.hasMFDerivAt.comp tau hq
   let eT : E × Real := ((0 : E), (1 : Real))
   let v : E × Real := mfderiv K J hloc.localInverse (q tau) eT
-  have hJointP : HasMFDerivAt J (modelWithCornersSelf Real Real)
-      A (p tau) L := by
+  have hJointP : HasFDerivAt A L (p tau) := by
     rw [hp0]
-    exact hJoint.hasMFDerivAt
+    exact hJoint
   have hbranch : HasDerivAt (fun r : Real ↦ A (p r)) (L v) tau := by
-    have hcomp := hJointP.hasFDerivAt.comp tau hpM.hasFDerivAt
+    have hpF : HasFDerivAt p
+        ((mfderiv K J hloc.localInverse (q tau)).comp
+          ((0 : Real →L[Real] E).prod (ContinuousLinearMap.id Real Real))) tau :=
+      (show HasMFDerivAt (modelWithCornersSelf Real Real)
+        (modelWithCornersSelf Real (E × Real)) p tau _ from hpM).hasFDerivAt
+    have hcomp := hJointP.comp tau hpF
     have hraw := hcomp.hasDerivAt
     change HasDerivAt (A ∘ p) (L v) tau
     exact hraw
-  have hright : mfderiv J K F (Z, tau) v = eT := by
-    have hright' :=
-      (hloc.mfderivToContinuousLinearEquiv (by simp)).right_inv eT
-    change mfderiv J K F (Z, tau)
-      (mfderiv K J hloc.localInverse (q tau) eT) = eT at hright'
-    exact hright'
+  have hright : mfderiv J K F (Z, tau) v = eT :=
+    (hloc.mfderivToContinuousLinearEquiv (by simp)).right_inv eT
   have hfdiff : MDifferentiableAt J I f (Z, tau) := by
     have hf := ((lExp_smoothOn S hS T x).contMDiffAt
       ((lExpPosDom_open S hS T x).mem_nhds hdom)).mdifferentiableAt
@@ -409,14 +403,12 @@ theorem lCost_hasDeriv_of_rm
     exact hf
   have hsndDiff : MDifferentiableAt J (modelWithCornersSelf Real Real)
       (@Prod.snd E Real) (Z, tau) := by
-    simpa only [J] using
-      (mdifferentiableAt_snd : MDifferentiableAt J
-        (modelWithCornersSelf Real Real) (@Prod.snd E Real) (Z, tau))
+    exact mdifferentiableAt_snd
   have hFderiv : mfderiv J K F (Z, tau) =
       (mfderiv J I f (Z, tau)).prod
         (mfderiv J (modelWithCornersSelf Real Real) (@Prod.snd E Real)
           (Z, tau)) := by
-    simpa only [F] using mfderiv_prodMk hfdiff hsndDiff
+    exact mfderiv_prodMk hfdiff hsndDiff
   have hsndDeriv :=
     (mfderiv_snd : mfderiv
       ((modelWithCornersSelf Real E).prod
@@ -453,10 +445,10 @@ theorem lCost_hasDeriv_of_rm
       lVelocity (I := I) (lRegularizedCurve S T x Z) b =
         (2 * b) • lVelocity (I := I)
           (fun r : Real ↦ lExp S T x Z r) tau := by
-    simpa only [b] using lExp_velocity_sqrt S T x Z htau
+    exact lExp_velocity_sqrt S T x Z htau
   have hb0 : b ≠ 0 := (Real.sqrt_pos.2 htau).ne'
   have hbsq : b ^ 2 = tau := by
-    simpa only [b] using Real.sq_sqrt htau.le
+    exact Real.sq_sqrt htau.le
   have hLv : L v =
       b * (S.scalar (T - tau) y -
         lSpeedSq S T (fun r : Real ↦ lExp S T x Z r) tau) := by
@@ -508,12 +500,11 @@ theorem lCost_hasDeriv_of_rm
     filter_upwards [hsrc, hpos, hlt, hinj] with r hrSource hrpos hrRho hpr
     have hright' := hloc.localInverse_right_inv hrSource
     have hp2 : (p r).2 = r := by
-      simpa only [F, f, q] using congrArg Prod.snd hright'
+      exact congrArg Prod.snd hright'
     have hend : lExp S T x (p r).1 r = y := by
-      have hend' := congrArg Prod.fst hright'
-      have hend'' : lExp S T x (p r).1 (p r).2 = y := by
-        simpa only [F, f, q, p, hloc] using hend'
-      rwa [hp2] at hend''
+      have hend' : lExp S T x (p r).1 (p r).2 = y :=
+        congrArg Prod.fst hright'
+      rwa [hp2] at hend'
     obtain ⟨theta, hRhoTheta, hWmin⟩ := hpr
     have hrt : r ≤ theta := (hrRho.trans hRhoTheta).le
     have hWminr : ((p r).1, r) ∈ lMinDomain S T x :=
@@ -533,7 +524,7 @@ theorem lCost_hasDeriv_of_rm
       _ = lCost S T x y r := by rw [hend]
   have hcost := hbranch.congr_of_eventuallyEq hEq.symm
   rw [hLv] at hcost
-  simpa only [A, p, y, b] using hcost
+  exact hcost
 
 theorem redLength_hasDeriv_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)

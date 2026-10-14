@@ -17,6 +17,11 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
+private theorem collarLocalization_gram_div_identity (A C D : ℝ) (hA : A ≠ 0) :
+    A * (D - C / A * C - C / A * (C - C / A * A)) = A * D - C ^ 2 := by
+  field_simp
+  ring
+
 theorem exists_collar_localization_of_distanceToBoundary_le
     {K : ℕ} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {δ : ℝ}
@@ -63,8 +68,8 @@ theorem exists_collar_localization_of_distanceToBoundary_le
       (by norm_num : (0 : ℝ) ≤ 0) (by norm_num : (0 : ℝ) ≤ 1)
       (by norm_num [cuspDepth] : (1 : ℝ) < cuspDepth)).2
     have hsqrt : Real.sqrt (1 + δ) < 2 := by
-      have hs := Real.sqrt_lt_sqrt (by linarith : 0 ≤ 1 + δ)
-        (by linarith : 1 + δ < 4)
+      have hs := Real.sqrt_lt_sqrt (by linarith only [hδ0] : 0 ≤ 1 + δ)
+        (by linarith only [hδ] : 1 + δ < 4)
       norm_num at hs
       exact hs
     have hd' : riemannianEDistOf g (e.toFun (y, halfZero)) (e.toFun z) ≤
@@ -105,14 +110,14 @@ theorem exists_collar_localization_of_distanceToBoundary_le
     have hu0 : u ≠ 0 := by
       intro h
       rw [h] at hu
-      simpa using hu
+      simpa only [map_zero, zero_ne_one] using hu
     have hvsmul (c : ℝ) : v ≠ c • u := by
       intro h
       have hc : c = 0 := by
         simpa only [h, map_smul, smul_eq_mul, hu, mul_one] using huv
       rw [hc, zero_smul] at h
       rw [h] at hv
-      simpa using hv
+      simpa only [map_zero, zero_ne_one] using hv
     let a := mfderiv halfCollarModel W.model e.toFun z u
     let b' := mfderiv halfCollarModel W.model e.toFun z v
     have ha0 : a ≠ 0 := by
@@ -138,8 +143,7 @@ theorem exists_collar_localization_of_distanceToBoundary_le
       simp only [map_sub, map_smul, ContinuousLinearMap.sub_apply,
         ContinuousLinearMap.smul_apply, smul_eq_mul]
       rw [g.symm (e.toFun z) b' a]
-      field_simp [ne_of_gt haa]
-      ring
+      exact collarLocalization_gram_div_identity _ _ _ (ne_of_gt haa)
     have hgram : 0 < g.inner (e.toFun z) a a * g.inner (e.toFun z) b' b' -
         g.inner (e.toFun z) a b' ^ 2 := by
       rw [← hgram_eq]
@@ -151,25 +155,26 @@ theorem exists_collar_localization_of_distanceToBoundary_le
         g.inner (e.toFun z) a b' ^ 2) at hcurv
     intro h
     have hplane := h a b'
-    norm_num at hplane
     have hcurv' : metricRm04At g (e.toFun z) (vec4 a b' b' a) <
         -(1 / 8 : ℝ) * (g.inner (e.toFun z) a a * g.inner (e.toFun z) b' b' -
           g.inner (e.toFun z) a b' ^ 2) := hcurv
-    nlinarith
+    exact (not_lt_of_ge hplane) (hcurv'.trans
+      (mul_lt_mul_of_pos_right
+        (by norm_num : -(1 / 8 : ℝ) < -((13 : ℝ) ^ 2)⁻¹) hgram))
   have hR : curvatureRadius g p ≤ ENNReal.ofReal 13 :=
     curvatureRadius_le_of_not_sectionalBoundedBelowAt g (by norm_num) hdist.le hsec
-  have hδ1 : δ < 1 := by linarith
+  have hδ1 : δ < 1 := by linarith only [hδ]
   have hden : 0 < 1 - δ := sub_pos.mpr hδ1
   have hinv : (1 - δ)⁻¹ ≤ (100 : ℝ) / 99 := by
     rw [inv_eq_one_div, div_le_iff₀ hden]
-    linarith
+    linarith only [hδ]
   have hmargin : (24 : ℝ) ≤ 25 / Real.sqrt ((1 - δ)⁻¹) := by
     have hspos : 0 < Real.sqrt ((1 - δ)⁻¹) := Real.sqrt_pos.mpr (inv_pos.mpr hden)
     have hsbound : Real.sqrt ((1 - δ)⁻¹) ≤ (25 : ℝ) / 24 := by
       apply (Real.sqrt_le_left (by norm_num)).mpr
       exact hinv.trans (by norm_num)
     apply (le_div_iff₀ hspos).mpr
-    nlinarith
+    linarith only [hsbound]
   have hcapture : riemannianBallOf g (e.toFun (y, halfZero)) 24 ⊆
       e.toFun '' {x : CuspHalfSpace | x.2.val 0 < 25} := by
     exact e.riemannianBallOf_subset_image_height_lt_of_lt_one hδ1

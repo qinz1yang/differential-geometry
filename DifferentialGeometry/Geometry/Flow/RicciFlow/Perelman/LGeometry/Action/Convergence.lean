@@ -476,6 +476,17 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
+private theorem regularized_metric_inner_nonneg
+    {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I ∞ M]
+    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
+    0 ≤ (1 / 2 : Real) * g.inner x v v := by
+  apply mul_nonneg (by norm_num)
+  by_cases hv : v = 0
+  · simp only [hv, map_zero]
+    exact le_rfl
+  · exact (g.pos x v hv).le
+
 theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
@@ -1092,20 +1103,11 @@ theorem FlowMetricConvergenceData.lRegularizedAction_le_liminf_of_timeH1
       (X.term (subseq (co.φ n))).smooth
     let : SigmaCompactSpace (X.term (subseq (co.φ n))).M :=
       (X.term (subseq (co.φ n))).sigmaCompact
-    change 0 ≤ ∫ s in a..b, (1 / 2 : Real) *
-      ((X.term (subseq (co.φ n))).S.base.metric (T - s ^ 2)).inner
-        (mapped n s) (lVelocity (I := I) (mapped n) s)
-        (lVelocity (I := I) (mapped n) s)
+    change 0 ≤ ∫ s in a..b, kinFun n s
     apply intervalIntegral.integral_nonneg hab
     intro s _hs
-    exact mul_nonneg (by norm_num)
-      (by
-        by_cases hv : lVelocity (I := I) (mapped n) s = 0
-        · simp only [hv, map_zero]
-          exact le_rfl
-        · exact (((X.term (subseq (co.φ n))).S.base.metric
-            (T - s ^ 2)).pos (mapped n s)
-              (lVelocity (I := I) (mapped n) s) hv).le)
+    dsimp only [kinFun]
+    exact regularized_metric_inner_nonneg _ _ _
   have hKinLo : IsBoundedUnder (· ≥ ·) atTop kin :=
     isBoundedUnder_of_eventually_ge (Eventually.of_forall hKinNonneg)
   have hKinHi : IsBoundedUnder (· ≤ ·) atTop kin := by

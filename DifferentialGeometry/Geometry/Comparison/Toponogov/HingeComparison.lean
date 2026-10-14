@@ -458,33 +458,15 @@ theorem hingeComparison_of_realizedConnectors
           2 * a * g.inner (sigma 0)
             (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))
-        have hinnerNeg :
-            g.inner (sigma 0)
-              (-(mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)))
-              (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) =
-            -g.inner (sigma 0)
-              (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-              (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) := by
+        have hinnerNeg (x : M) (u v : TangentSpace I x) :
+            g.inner x (-u) v = -g.inner x u v := by
           calc
-            g.inner (sigma 0)
-                (-(mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)))
-                (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) =
-              g.inner (sigma 0)
-                (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))
-                (-(mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))) :=
-                  g.symm _ _ _
-            _ = -g.inner (sigma 0)
-                (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))
-                (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)) := by
-                  rw [map_neg]
-            _ = -g.inner (sigma 0)
-                (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-                (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) := by
-                  exact congrArg Neg.neg
-                    (g.symm (sigma 0)
-                      (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))
-                      (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ)))
-        rw [hinnerNeg]
+            g.inner x (-u) v = g.inner x v (-u) := g.symm x (-u) v
+            _ = -g.inner x v u := map_neg (g.inner x v) u
+            _ = -g.inner x u v := congrArg Neg.neg (g.symm x v u)
+        rw [hinnerNeg (sigma 0)
+          (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
+          (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))]
         ring
   obtain ⟨delta, hdelta, hdeltaSub⟩ :=
     Metric.mem_nhds_iff.mp S.domain_mem_nhds
@@ -521,22 +503,15 @@ theorem hingeComparison_of_realizedConnectors
   unfold F squaredRiemannianDistanceDefect at hendpoint
   rw [htau0, riemannianDistance_comm (I := I), hfirst] at hendpoint
   rw [hcos]
-  calc
-    riemannianDistance (I := I) g (sigma a) (tau b) ^ 2 ≤
-        b ^ 2 -
-          (-a ^ 2 + b *
-            (2 * a * g.inner (sigma 0)
-              (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-              (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)))) := by
-      apply (le_sub_iff_add_le).2
-      have h := (le_sub_iff_add_le).mp hendpoint
-      norm_num at h
-      rw [add_comm] at h
-      exact h
-    _ = a ^ 2 + b ^ 2 -
-        2 * a * b * g.inner (sigma 0)
-          (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
-          (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ)) := by ring
+  have endpointAlgebra (d A B c : ℝ)
+      (h : 0 ^ 2 - A ^ 2 + B * (2 * A * c) ≤ B ^ 2 - d ^ 2) :
+      d ^ 2 ≤ A ^ 2 + B ^ 2 - 2 * A * B * c := by
+    nlinarith only [h]
+  exact endpointAlgebra
+    (riemannianDistance (I := I) g (sigma a) (tau b)) a b
+    (g.inner (sigma 0)
+      (mfderiv 𝓘(ℝ, ℝ) I sigma 0 (1 : ℝ))
+      (mfderiv 𝓘(ℝ, ℝ) I tau 0 (1 : ℝ))) hendpoint
 
 theorem hingeComparison_of_complete
     [ConnectedSpace M]

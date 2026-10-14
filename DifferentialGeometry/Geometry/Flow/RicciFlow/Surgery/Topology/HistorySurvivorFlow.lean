@@ -208,11 +208,8 @@ theorem exists_backwardSurvivor_isSolutionOn :
     have := j.isLt
     omega
   have hstage (j : Fin (n + 1)) : stageIndex j.castSucc = (eventIndex j).castSucc := rfl
-  have hsucc (j : Fin (n + 1)) : stageIndex j.succ = (eventIndex j).succ := by
-    apply Fin.ext
-    simp only [stageIndex, eventIndex, Fin.val_succ]
-    omega
-  have hstart : stageIndex 0 = first := by apply Fin.ext; simp [stageIndex]
+  have hsucc (j : Fin (n + 1)) : stageIndex j.succ = (eventIndex j).succ := rfl
+  have hstart : stageIndex 0 = first := rfl
   have hend : stageIndex (Fin.last (n + 1)) = last := by
     apply Fin.ext
     simp only [stageIndex, Fin.val_last]
@@ -222,31 +219,33 @@ theorem exists_backwardSurvivor_isSolutionOn :
     intro j k hjk
     change first.val + j.val < first.val + k.val
     exact Nat.add_lt_add_left hjk _
-  let g (j : Fin (n + 1)) :=
+  let g (j : Fin (n + 1)) : ℝ →
+      SmoothRiemannianMetric ThreeModel (H.backwardSurvivorDomain first last hlt.le) :=
     H.backwardSurvivorSlabMetric first last hlt.le (eventIndex j) (hfirst j) (hlast j)
+  have hg (j : Fin (n + 1)) (t : ℝ) :
+      g j t = H.backwardSurvivorSlabMetric first last hlt.le
+        (eventIndex j) (hfirst j) (hlast j) t := rfl
   have hsmooth (j : Fin (n + 1)) :=
     H.backwardSurvivorSlabMetric_jointContMDiffOn first last hlt.le
       (eventIndex j) (hfirst j) (hlast j)
-  have hpde (j : Fin (n + 1)) (t : ℝ) :=
-    H.backwardSurvivorSlabMetric_hasDerivAt first last hlt.le
-      (eventIndex j) (hfirst j) (hlast j) (t := t)
+  have hpde (j : Fin (n + 1)) :
+      ∀ t ∈ Ioo (H.time (stageIndex j.castSucc)) (H.time (stageIndex j.succ)),
+        ∀ x : H.backwardSurvivorDomain first last hlt.le, ∀ v w : TangentSpace ThreeModel x,
+          HasDerivAt (fun s => (g j s).inner x v w)
+            (-2 * ricciTensor (g j t) x v w) t := by
+    intro t ht x v w
+    exact H.backwardSurvivorSlabMetric_hasDerivAt first last hlt.le
+      (eventIndex j) (hfirst j) (hlast j) ht x v w
   have hmatch (j : Fin n) :
       g j.castSucc (H.time (stageIndex j.succ.castSucc)) =
         g j.succ (H.time (stageIndex j.succ.castSucc)) := by
-    have he : (eventIndex j.castSucc).succ = (eventIndex j.succ).castSucc := by
-      apply Fin.ext
-      simp only [eventIndex, Fin.val_succ, Fin.val_castSucc]
-      omega
-    change H.backwardSurvivorSlabMetric _ _ _ _ _ _ _ =
-      H.backwardSurvivorSlabMetric _ _ _ _ _ _ _
-    rw [hstage, ← he, H.backwardSurvivorSlabMetric_terminal]
-    simpa only [he] using
-      (H.backwardSurvivorSlabMetric_initial first last hlt.le
-        (eventIndex j.succ) (hfirst j.succ) (hlast j.succ)).symm
+    exact (H.backwardSurvivorSlabMetric_terminal first last hlt.le
+      (eventIndex j.castSucc) (hfirst j.castSucc) (hlast j.castSucc)).trans
+        (H.backwardSurvivorSlabMetric_initial first last hlt.le
+          (eventIndex j.succ) (hfirst j.succ) (hlast j.succ)).symm
   obtain ⟨G, heq, hsm, hsol⟩ := exists_isSolutionOn_finite_gluing n
-    (fun j => H.time (stageIndex j)) hmono g
-    (fun j => by simpa only [hstage, hsucc] using hsmooth j)
-    (fun j t ht x v w => hpde j t (by simpa only [hstage, hsucc] using ht) x v w) hmatch
+    (fun j => H.time (stageIndex j)) hmono g hsmooth hpde hmatch
+  clear_value g
   have hslabs : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
       ∀ t ∈ Icc (H.time i.castSucc) (H.time i.succ),
         G t = H.backwardSurvivorSlabMetric first last hlt.le i hf hl t := by
@@ -260,28 +259,29 @@ theorem exists_backwardSurvivor_isSolutionOn :
       change first.val + (i.val - first.val) = i.val
       have hfi : first.val ≤ i.val := hf
       omega
-    have hx := heq j t
-    apply (by simpa only [g, hstage, hsucc, he] using hx)
-    exact ht
+    have ht' : t ∈ Icc (H.time (stageIndex j.castSucc))
+        (H.time (stageIndex j.succ)) := by
+      simpa only [hstage, hsucc, he] using ht
+    exact (heq j t ht').trans (by simpa only [he] using hg j t)
   refine ⟨G, hslabs, ?_, ?_, ?_⟩
   · intro j hj hl
     by_cases he : j = last
     · subst j
-      have hg := heq (Fin.last n) (H.time last)
-      have hs : stageIndex (Fin.last n).succ = last := by
+      let i : Fin H.eventCount := ⟨last.val - 1, by have := last.isLt; omega⟩
+      have his : i.succ = last := by
         apply Fin.ext
-        simp only [stageIndex, Fin.val_succ, Fin.val_last]
+        change last.val - 1 + 1 = last.val
         omega
-      have ht : H.time last ∈
-          Icc (H.time (stageIndex (Fin.last n).castSucc))
-            (H.time (stageIndex (Fin.last n).succ)) := by
-        rw [hs]
-        exact ⟨H.time_strictMono.monotone
-          ((eventIndex (Fin.last n)).castSucc_lt_succ.le.trans (hlast _)), le_rfl⟩
-      have hterm := H.backwardSurvivorSlabMetric_terminal first last hlt.le
-        (eventIndex (Fin.last n)) (hfirst (Fin.last n)) (hlast (Fin.last n))
-      have hs' : (eventIndex (Fin.last n)).succ = last := (hsucc _).symm.trans hs
-      simpa only [g, hs'] using (hg ht).trans (by simpa only [hs'] using hterm)
+      have hif : first ≤ i.castSucc := by
+        change first.val ≤ last.val - 1
+        omega
+      have hiLast : i.succ ≤ last := his.le
+      have ht : H.time last ∈ Icc (H.time i.castSucc) (H.time i.succ) := by
+        rw [his]
+        exact ⟨H.time_strictMono.monotone (i.castSucc_lt_succ.le.trans hiLast), le_rfl⟩
+      exact (hslabs i hif hiLast (H.time last) ht).trans (by
+        simpa only [his] using
+          H.backwardSurvivorSlabMetric_terminal first last hlt.le i hif hiLast)
     · have hjl : j < last := lt_of_le_of_ne hl he
       let i : Fin H.eventCount := ⟨j.val, by have := last.isLt; omega⟩
       have hi : i.castSucc = j := rfl

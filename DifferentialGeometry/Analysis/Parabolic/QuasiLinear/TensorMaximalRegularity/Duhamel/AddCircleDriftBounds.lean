@@ -63,14 +63,21 @@ theorem norm_parameterDriftOperatorH0Pi_le
     ‖parameterDriftOperatorH0Pi (ι := ι) g a‖ ≤
       (‖m‖ * ‖C‖ * ‖D‖ * ‖D₀‖) * ‖a‖ + ‖m‖ * ‖C‖ * ‖d‖ * ‖D₀‖ := by
   intro C Z D D₀ m d
+  have hm : ‖m (C (D a - d))‖ ≤ ‖m‖ * (‖C‖ * ‖D a - d‖) :=
+    (m.le_opNorm (C (D a - d))).trans
+      (mul_le_mul_of_nonneg_left (C.le_opNorm (D a - d)) (norm_nonneg m))
+  have hcomp : ‖(m (C (D a - d))).comp D₀‖ ≤
+      ‖m‖ * (‖C‖ * ‖D a - d‖) * ‖D₀‖ :=
+    (ContinuousLinearMap.opNorm_comp_le (m (C (D a - d))) D₀).trans
+      (mul_le_mul_of_nonneg_right hm (norm_nonneg D₀))
   have hbase : ‖parameterDriftOperatorH0Pi (ι := ι) g a‖ ≤
       ‖m‖ * (‖C‖ * ‖D a - d‖) * ‖D₀‖ := by
-    apply ContinuousLinearMap.norm_piLpMap_le _ (by positivity)
-    intro i
-    refine (ContinuousLinearMap.opNorm_comp_le _ _).trans
-      (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
-    exact (m.le_opNorm _).trans
-      (mul_le_mul_of_nonneg_left (C.le_opNorm _) (norm_nonneg _))
+    change ‖ContinuousLinearMap.piLpMap 2
+      (fun _ : ι => (m (C (D a - d))).comp D₀)‖ ≤ _
+    exact ContinuousLinearMap.norm_piLpMap_le _
+      (mul_nonneg (mul_nonneg (norm_nonneg m)
+        (mul_nonneg (norm_nonneg C) (norm_nonneg (D a - d)))) (norm_nonneg D₀))
+      (fun _ => hcomp)
   calc
     _ ≤ ‖m‖ * (‖C‖ * ‖D a - d‖) * ‖D₀‖ := hbase
     _ ≤ ‖m‖ * (‖C‖ * (‖D‖ * ‖a‖ + ‖d‖)) * ‖D₀‖ := by

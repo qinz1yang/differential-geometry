@@ -743,10 +743,9 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
     obtain ⟨Ccomm, hCcomm_nn, hcomm⟩ :=
       exists_iteratedRoughLapGrad_commutator_l2Norm_le (I := I) (M := M) g s (2 * n)
     set P : ℝ := Cn + Ccomm * ((2 * n + 1 : ℕ) : ℝ) * Cn with hP_def
-    have hP_nn : 0 ≤ P := by
-      have : 0 ≤ Ccomm * ((2 * n + 1 : ℕ) : ℝ) * Cn :=
-        mul_nonneg (mul_nonneg hCcomm_nn (by positivity)) hCn_nn
-      positivity
+    have hP_nn : 0 ≤ P :=
+      add_nonneg hCn_nn
+        (mul_nonneg (mul_nonneg hCcomm_nn (Nat.cast_nonneg (2 * n + 1))) hCn_nn)
     set C2 : ℝ := Real.sqrt (Cg * (P ^ 2 + Cn ^ 2)) with hC2_def
     set C1 : ℝ := Real.sqrt (P * Cn) with hC1_def
     refine ⟨max Cn (max C2 C1), le_trans hCn_nn (le_max_left _ _), fun j hj S => ?_⟩
@@ -756,8 +755,7 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
       simp only [hlapSum_def]
       rw [Finset.sum_range_succ
         (fun i => ‖rawTensorConnLapIter (I := I) g 0 s i S‖) (n + 1)]
-      have := norm_nonneg (rawTensorConnLapIter (I := I) g 0 s (n + 1) S)
-      linarith
+      exact le_add_of_nonneg_right (norm_nonneg _)
     have hgrad_le : ∀ i : ℕ, i ≤ 2 * n → ‖iteratedCovGrad g 0 s i S‖ ≤ Cn * lapSum n S := by
       intro i hi
       have := hCn i hi S
@@ -779,8 +777,7 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
         rw [hlapSum_def]
         simp only
         rw [Finset.sum_range_succ' (fun i => ‖rawTensorConnLapIter (I := I) g 0 s i S‖) (n + 1)]
-        have : (0 : ℝ) ≤ ‖rawTensorConnLapIter (I := I) g 0 s 0 S‖ := norm_nonneg _
-        linarith
+        exact le_add_of_nonneg_right (norm_nonneg _)
       calc ‖iteratedCovGrad g 0 s (2 * n) (rawTensorConnLapSmooth (I := I) g 0 s S)‖
           ≤ Cn * ∑ i ∈ Finset.range (n + 1),
               ‖rawTensorConnLapIter (I := I) g 0 s i (rawTensorConnLapSmooth (I := I) g 0 s S)‖ :=
@@ -808,7 +805,7 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
             mul_le_mul_of_nonneg_left hsum_le hCcomm_nn
         _ ≤ Ccomm * ((2 * n + 1 : ℕ) : ℝ) * Cn * lapSum (n + 1) S := by
             have hmono := mul_le_mul_of_nonneg_left hlapSum_mono
-              (by positivity : (0 : ℝ) ≤ Ccomm * ((2 * n + 1 : ℕ) : ℝ) * Cn)
+              (mul_nonneg (mul_nonneg hCcomm_nn (Nat.cast_nonneg (2 * n + 1))) hCn_nn)
             simpa only [mul_assoc] using hmono
     have hrawlap_grad_le :
         ‖rawTensorConnLapSmooth (I := I) g 0 (s + 2 * n) (iteratedCovGrad g 0 s (2 * n) S)‖ ≤
@@ -824,7 +821,8 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
               iteratedCovGrad g 0 s (2 * n) (rawTensorConnLapSmooth (I := I) g 0 s S)‖
           ≤ Cn * lapSum (n + 1) S +
               Ccomm * ((2 * n + 1 : ℕ) : ℝ) * Cn * lapSum (n + 1) S := this
-        _ = (Cn + Ccomm * ((2 * n + 1 : ℕ) : ℝ) * Cn) * lapSum (n + 1) S := by ring
+        _ = (Cn + Ccomm * ((2 * n + 1 : ℕ) : ℝ) * Cn) * lapSum (n + 1) S :=
+            (add_mul _ _ _).symm
     have hgrad2n_le : ‖iteratedCovGrad g 0 s (2 * n) S‖ ≤ Cn * lapSum (n + 1) S :=
       le_trans (hgrad_le (2 * n) (le_refl _))
         (mul_le_mul_of_nonneg_left hlapSum_mono hCn_nn)
@@ -837,7 +835,7 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
             simp only [hlapSum_def]
         _ ≤ max Cn (max C2 C1) *
               ∑ i ∈ Finset.range (n + 1 + 1), ‖rawTensorConnLapIter (I := I) g 0 s i S‖ :=
-            mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
+            mul_le_mul_of_nonneg_right (le_max_left _ _) (hlapSum_nn (n + 1))
     · have hjcase : j = 2 * n + 1 ∨ j = 2 * n + 2 := by omega
       rcases hjcase with hj1 | hj2
       · subst hj1
@@ -858,7 +856,8 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
                 ‖iteratedCovGrad g 0 s (2 * n) S‖ ≤
                 (P * lapSum (n + 1) S) * (Cn * lapSum (n + 1) S) :=
               mul_le_mul h1 h2 (norm_nonneg _) (mul_nonneg hP_nn hL)
-            _ = (P * Cn) * lapSum (n + 1) S ^ 2 := by ring
+            _ = (P * Cn) * lapSum (n + 1) S ^ 2 := by
+              rw [mul_mul_mul_comm, ← pow_two]
         have hle : ‖iteratedCovGrad g 0 s (2 * n + 1) S‖ ≤ C1 * lapSum (n + 1) S := by
           rw [hC1_def]
           have hfinal : ‖iteratedCovGrad g 0 s (2 * n + 1) S‖ ^ 2 ≤
@@ -896,13 +895,13 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
               ‖rawTensorConnLapSmooth (I := I) g 0 (s + 2 * n)
                   (iteratedCovGrad g 0 s (2 * n) S)‖ ^ 2 ≤
                   (P * lapSum (n + 1) S) ^ 2 := pow_le_pow_left₀ hnn h1 2
-              _ = P ^ 2 * lapSum (n + 1) S ^ 2 := by ring
+              _ = P ^ 2 * lapSum (n + 1) S ^ 2 := mul_pow _ _ _
           have hb2 : ‖iteratedCovGrad g 0 s (2 * n) S‖ ^ 2 ≤ Cn ^ 2 * lapSum (n + 1) S ^ 2 := by
             have hnn := norm_nonneg (iteratedCovGrad g 0 s (2 * n) S)
             calc
               ‖iteratedCovGrad g 0 s (2 * n) S‖ ^ 2 ≤
                   (Cn * lapSum (n + 1) S) ^ 2 := pow_le_pow_left₀ hnn h2 2
-              _ = Cn ^ 2 * lapSum (n + 1) S ^ 2 := by ring
+              _ = Cn ^ 2 * lapSum (n + 1) S ^ 2 := mul_pow _ _ _
           calc
             Cg * (‖rawTensorConnLapSmooth (I := I) g 0 (s + 2 * n)
                 (iteratedCovGrad g 0 s (2 * n) S)‖ ^ 2 +
@@ -910,7 +909,8 @@ theorem exists_iteratedCovGrad_l2Norm_le_sum_rawConnLapIter
                 Cg * (P ^ 2 * lapSum (n + 1) S ^ 2 +
                   Cn ^ 2 * lapSum (n + 1) S ^ 2) :=
               mul_le_mul_of_nonneg_left (add_le_add hb1 hb2) hCg_nn
-            _ = (Cg * (P ^ 2 + Cn ^ 2)) * lapSum (n + 1) S ^ 2 := by ring
+            _ = (Cg * (P ^ 2 + Cn ^ 2)) * lapSum (n + 1) S ^ 2 := by
+              rw [← add_mul, mul_assoc]
         have hle : ‖iteratedCovGrad g 0 s (2 * n + 2) S‖ ≤ C2 * lapSum (n + 1) S := by
           rw [hC2_def]
           have hfinal : ‖iteratedCovGrad g 0 s (2 * n + 2) S‖ ^ 2 ≤

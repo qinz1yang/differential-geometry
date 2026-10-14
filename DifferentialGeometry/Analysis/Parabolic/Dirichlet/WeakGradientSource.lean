@@ -390,7 +390,8 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
   intro μ ν ρ A U V B τ C C₀
   classical
   obtain ⟨R, H, hR, hH, hHsym, hcomm⟩ :=
-    hu.exists_lp_weak_gradient_commutator hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
+    hu.exists_lp_weak_gradient_commutator (q := q) (G := G) (u := u)
+      hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
@@ -398,6 +399,10 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
     exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
+  let : IsFiniteMeasure μ := inferInstance
+  let : IsFiniteMeasure ν := inferInstance
+  let : SFinite μ := inferInstance
+  let : SFinite ν := inferInstance
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hU : MemLp U 2 ν := (Lp.memLp U).mono_measure hmeasure
@@ -437,12 +442,14 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
           (∑ i, ∑ j, ∫ p, A i j p * H k i p *
             fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, F p * φ p ∂ν := by
     obtain ⟨Fdiv, hFdiv⟩ := hu.exists_lp_divergence_coefficient_fderiv_localWeakPartial
-      hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
+      (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
     obtain ⟨Flower, hFlower⟩ := hu.exists_lp_weakPartial_localLowerSource
-      hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
-    have hFdivFormula := ae_divergence_source_of_weak_derivatives (hG := hG) (hreg := hreg)
+      (q := q) (G := G) (u := u) hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω k
+    have hFdivFormula := ae_divergence_source_of_weak_derivatives
+      (q := q) (G := G) (u := u) (hG := hG) (hreg := hreg)
       α hΩ hΩc hΩs hΩ₀ hΩ₀Ω H hH k Fdiv hFdiv
-    have hFlowerFormula := ae_lower_source_of_weak_derivatives (hG := hG) (hreg := hreg) hXcont hacont α hΩ hΩc hΩs
+    have hFlowerFormula := ae_lower_source_of_weak_derivatives
+      (q := q) (G := G) (u := u) (hG := hG) (hreg := hreg) hXcont hacont α hΩ hΩc hΩs
       hXsmooth hΩ₀ hΩ₀Ω H hH k Flower hFlower
     let Dρ := fun p => fderiv ℝ ρ p (0, EuclideanSpace.single k 1)
     let DDρ := fun p => fderiv ℝ Dρ p (1, 0)
@@ -450,8 +457,8 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
       (hρall.fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const
     have hDDρc : ContDiffOn ℝ (⊤ : ℕ∞) DDρ (D.regular ×ˢ Ω) :=
       (hDρc.fderiv_of_isOpen (D.regular_isOpen.prod hΩ) (by simp)).clm_apply contDiffOn_const
-    have hDρ := hlift _ hDρc.continuousOn
-    have hDDρ := hlift _ hDDρc.continuousOn
+    have hDρ : MemLp Dρ ∞ ν := hlift Dρ hDρc.continuousOn
+    have hDDρ : MemLp DDρ ∞ ν := hlift DDρ hDDρc.continuousOn
     let corr := fun p => Dρ p * R p + DDρ p * U p
     have hCorr : MemLp corr 2 ν := (hDρ.fun_mul (r := 2) (Lp.memLp R)).add (hDDρ.fun_mul (r := 2) hU)
     let f := fun p => Fdiv p + Flower p - corr p
@@ -527,8 +534,6 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
       rw [hc]
       have hsumint : Integrable (fun p => Fdiv p * φ p + Flower p * φ p) ν :=
         (hint _ (Lp.memLp Fdiv)).add (hint _ (Lp.memLp Flower))
-      have hsubint : Integrable (fun p => Fdiv p * φ p + Flower p * φ p - corr p * φ p) ν :=
-        hsumint.sub (hint _ hCorr)
       simp only [f, sub_mul, add_mul]
       rw [integral_sub hsumint (hint _ hCorr), integral_add (hint _ (Lp.memLp Fdiv)) (hint _ (Lp.memLp Flower))]
     change (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) = _

@@ -776,8 +776,8 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
     rw [hdGs c a b, hdHs c a b] at h3
     rw [hdGs b c a, hdGs c a b] at h4
     rw [hdHs b c a, hdHs c a b] at h5
-    rw [e1]
-    linarith
+    rw [e1, h4, h1, h2, h3, h5]
+    ring
   -- the bound on `γ - Γ a b`
   set Dv : Ec := γ - Γ a b with hDvdef
   have hnT : ∀ x y z : Ec, |nT x y z| ≤ δ * Real.sqrt (Hp x x) * Real.sqrt (Hp y y) *
@@ -797,7 +797,7 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
   have b3 := abs_le.mp (hnT Dv a b)
   have hup : Gp Dv Dv ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
     rw [hDD]
-    linarith [b1.2, b2.2, b3.1]
+    linarith only [b1.2, b2.2, b3.1]
   have hquad : (1 - δ) * nD ^ 2 ≤ (3 / 2 : ℝ) * (δ * na * nb * nD) := by
     rw [← hDsq]
     exact hlow.trans hup

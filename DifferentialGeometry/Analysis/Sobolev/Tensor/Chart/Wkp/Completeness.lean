@@ -378,6 +378,32 @@ theorem tensorNorm_eq_sum
   exact wkpNorm_zero_fun_zero (d := Module.finrank ℝ E) hp
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
 
+private lemma tendsto_zero_of_le_sum_mul
+    {ι κ : Type*} (s : Finset ι) (t : Finset κ)
+    (C : ι → κ → ℝ) (e : ℕ → ι → κ → ℝ≥0∞) (g : ℕ → ℝ≥0∞)
+    (he : ∀ i ∈ s, ∀ j ∈ t, Tendsto (fun n => e n i j) atTop (nhds 0))
+    (hg : ∀ n, g n ≤ ∑ i ∈ s, ∑ j ∈ t, ENNReal.ofReal (C i j) * e n i j) :
+    Tendsto g atTop (nhds 0) := by
+  have hmul : ∀ i ∈ s, ∀ j ∈ t,
+      Tendsto (fun n => ENNReal.ofReal (C i j) * e n i j) atTop (nhds 0) := by
+    intro i hi j hj
+    simpa only [mul_zero] using ENNReal.Tendsto.const_mul
+      (a := ENNReal.ofReal (C i j)) (b := 0) (he i hi j hj)
+      (Or.inr ENNReal.ofReal_ne_top)
+  have hinner : ∀ i ∈ s,
+      Tendsto (fun n => ∑ j ∈ t, ENNReal.ofReal (C i j) * e n i j)
+        atTop (nhds 0) := by
+    intro i hi
+    simpa only [Finset.sum_const_zero] using tendsto_finsetSum t (hmul i hi)
+  have hsum : Tendsto
+      (fun n => ∑ i ∈ s, ∑ j ∈ t, ENNReal.ofReal (C i j) * e n i j)
+      atTop (nhds 0) := by
+    simpa only [Finset.sum_const_zero] using tendsto_finsetSum s hinner
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le'
+    tendsto_const_nhds hsum
+    (Filter.Eventually.of_forall (fun _ => zero_le))
+    (Filter.Eventually.of_forall hg)
+
 theorem targetErr_tendsto
     (r s k : ℕ)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
@@ -452,48 +478,18 @@ theorem targetErr_tendsto
         (chartTargetEuclid_isOpen (I := I) (M := M) α) Finset.univ
         (q n β) (fun Q _ => (hq n β Q).1)).trans
           (Finset.sum_le_sum (fun Q _ => (hq n β Q).2))
-  have h_pair : ∀ β ∈ Sf, ∀ Q : TensorCompIdx (E := E) r s,
-      Tendsto
-        (fun n => ENNReal.ofReal (C β Q) *
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-            (secCompErr (I := I) (M := M) r s k hp u
-              h_cauchy n β Q)
-            (chartTargetEuclid (I := I) (M := M) β))
-        atTop (nhds 0) := by
-    intro β _ Q
-    have herr := secCompErr_tendsto (I := I) (M := M) r s k hp hp_top u
-      h_cauchy β Q
-    have hC_ne_top : ENNReal.ofReal (C β Q) ≠ (⊤ : ℝ≥0∞) :=
-      ENNReal.ofReal_ne_top
-    have hmul := ENNReal.Tendsto.const_mul
-      (a := ENNReal.ofReal (C β Q)) (b := 0) herr
-      (Or.inr hC_ne_top)
-    simpa using hmul
-  have h_inner : ∀ β ∈ Sf,
-      Tendsto
-        (fun n => ∑ Q : TensorCompIdx (E := E) r s,
-          ENNReal.ofReal (C β Q) *
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-              (secCompErr (I := I) (M := M) r s k hp u
-                h_cauchy n β Q)
-              (chartTargetEuclid (I := I) (M := M) β))
-        atTop (nhds 0) := by
-    intro β hβ
-    simpa using tendsto_finsetSum Finset.univ
-      (fun Q _ => h_pair β hβ Q)
-  have h_rhs : Tendsto
-      (fun n => ∑ β ∈ Sf, ∑ Q : TensorCompIdx (E := E) r s,
-        ENNReal.ofReal (C β Q) *
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-            (secCompErr (I := I) (M := M) r s k hp u
-              h_cauchy n β Q)
-            (chartTargetEuclid (I := I) (M := M) β))
-      atTop (nhds 0) := by
-    simpa using tendsto_finsetSum Sf h_inner
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le'
-    tendsto_const_nhds h_rhs
-    (Filter.Eventually.of_forall (fun _ => zero_le))
-    (Filter.Eventually.of_forall h_bound)
+  exact tendsto_zero_of_le_sum_mul Sf Finset.univ C
+    (fun n β Q => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
+      (secCompErr (I := I) (M := M) r s k hp u h_cauchy n β Q)
+      (chartTargetEuclid (I := I) (M := M) β))
+    (fun n => iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
+      (secChartComp (I := I) (M := M) r s
+        ((u n).1 - tensorLimitSec (I := I) (M := M) r s k hp u h_cauchy)
+        α P.1 P.2)
+      (chartTargetEuclid (I := I) (M := M) α))
+    (fun β _ Q _ => secCompErr_tendsto (I := I) (M := M) r s k hp hp_top u
+      h_cauchy β Q)
+    h_bound
 
 theorem tensorLimit_tendsto
     (r s k : ℕ)

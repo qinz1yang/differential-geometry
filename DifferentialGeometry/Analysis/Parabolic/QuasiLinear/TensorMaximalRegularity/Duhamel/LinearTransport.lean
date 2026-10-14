@@ -19,6 +19,20 @@ private theorem compLpL_comp_apply
     A.coeFn_compLpL (B.compLpL 2 (timeMeasure T) f), B.coeFn_compLpL f] with t h₁ h₂ h₃
   rw [h₁, h₂, h₃, ContinuousLinearMap.comp_apply]
 
+private theorem compLpL_sub_apply
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] {T : ℝ}
+    (A B : X →L[ℝ] Y) (f : timeL2 X T) :
+    (A - B).compLpL 2 (timeMeasure T) f =
+      A.compLpL 2 (timeMeasure T) f - B.compLpL 2 (timeMeasure T) f := by
+  apply Lp.ext
+  filter_upwards [(A - B).coeFn_compLpL f, A.coeFn_compLpL f,
+    B.coeFn_compLpL f,
+    Lp.coeFn_sub (A.compLpL 2 (timeMeasure T) f)
+      (B.compLpL 2 (timeMeasure T) f)] with t h₁ h₂ h₃ h₄
+  rw [h₁, h₄, Pi.sub_apply, h₂, h₃]
+  rfl
+
 section
 
 private theorem compLpL_injective_of_injective
@@ -115,15 +129,7 @@ theorem duhamel_vector_comp_eq (hT : 0 < T)
     have hcomm : (D.comp Lb - La.comp Dh).compLpL 2 (timeMeasure T) U =
         D.compLpL 2 (timeMeasure T) (Lb.compLpL 2 (timeMeasure T) U) -
           La.compLpL 2 (timeMeasure T) V := by
-      apply Lp.ext
-      filter_upwards [(D.comp Lb - La.comp Dh).coeFn_compLpL U,
-        D.coeFn_compLpL (Lb.compLpL 2 (timeMeasure T) U), Lb.coeFn_compLpL U,
-        La.coeFn_compLpL V, Dh.coeFn_compLpL U,
-        Lp.coeFn_sub (D.compLpL 2 (timeMeasure T) (Lb.compLpL 2 (timeMeasure T) U))
-          (La.compLpL 2 (timeMeasure T) V)] with t h₁ h₂ h₃ h₄ h₅ h₆
-      rw [h₁, h₆, Pi.sub_apply, h₂, h₃, h₄]
-      change D (Lb (U t)) - La (Dh (U t)) = D (Lb (U t)) - La (V t)
-      rw [show V t = Dh (U t) from h₅]
+      rw [compLpL_sub_apply, compLpL_comp_apply, compLpL_comp_apply]
     change _ = La.compLpL 2 (timeMeasure T) V +
       (D.compLpL 2 (timeMeasure T) F + _)
     rw [hcomm]

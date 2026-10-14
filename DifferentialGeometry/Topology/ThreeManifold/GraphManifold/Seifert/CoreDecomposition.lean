@@ -3324,11 +3324,14 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
         exact range_eq_of_meet D sp hmeet
       · rw [pLvl_eq_of_meet D sp hmeet, (lev_eq_of_pLvl D sp).mp hl]
         simp only [hl, ↓reduceIte]
-    · have hl' : (pSp D sp (eP j)).lev l = false := by simpa using hl
+    · have hl' : (pSp D sp (eP j)).lev l = false := Bool.eq_false_iff.mpr hl
       by_cases hb : (pSp D sp (eP j)).lev l = false ∧ (eP j).1.val = 0
       · have hU : U j l = Classical.choose (D.exists_levelBicollar 0 (hbl j l hb)) := by
-          simp [U, hl', hb]
-        have hI : I j l = 0 := by simp [I, hl', hb]
+          dsimp only [U]
+          rw [dif_neg hl, dif_pos hb]
+        have hI : I j l = 0 := by
+          dsimp only [I]
+          rw [dif_neg hl, if_pos hb]
         rw [hU, hI]
         obtain ⟨h1, h2, h3, h4⟩ := Classical.choose_spec (D.exists_levelBicollar 0 (hbl j l hb))
         refine ⟨h1, ?_, h3, h4, ?_⟩
@@ -3340,14 +3343,17 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           simp only [Bool.false_eq_true, ↓reduceIte]
           congr 1
           exact Fin.ext (by simp [hb.2])
-      · have hb' : ¬ (eP j).1.val = 0 := fun h => hb ⟨hl', h⟩
-        have hU : U j l = bc (eP j) l := by simp [U, hl', hb']
-        have hI : I j l = pLvl D sp (eP j) l := by simp [I, hl', hb']
+      · have hU : U j l = bc (eP j) l := by
+          dsimp only [U]
+          rw [dif_neg hl, dif_neg hb]
+        have hI : I j l = pLvl D sp (eP j) l := by
+          dsimp only [I]
+          rw [dif_neg hl, if_neg hb]
         rw [hU, hI]
         refine ⟨hbcs _ _, ?_, hbcf _ _, hbcc _ _, ?_⟩
         · rw [hbcr, ← range_pGam]
         · rw [pLvl, hl']
-          simp
+          simp only [Bool.false_eq_true, ↓reduceIte]
   choose Q ι hιe hιc hιK hιs hιb hιz using fun j : Fin n =>
     exists_recollared_of_data D (eP j).1 (pSp D sp (eP j)) hlam0 hlam1 hlamb hlamg (U j) (I j)
       (lam' j) (fun l => rfl) (fun l => (hdata j l).1) (fun l => (hdata j l).2.1)
@@ -3367,7 +3373,8 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
     intro q
     apply D.level_strictMono.monotone
     rw [Fin.le_def]
-    have hm : 1 < D.m + 1 := by have := (eP q.1.1).1.2; omega
+    have hm : 1 < D.m + 1 :=
+      Nat.succ_lt_succ (lt_of_le_of_lt (Nat.zero_le _) (eP q.1.1).1.2)
     simp only [Fin.val_one', Nat.mod_eq_of_lt hm]
     exact (hcutlev q).1
   have hpos : ∀ q : CIdx D sp eP, ∀ t s, -1 < s → s < 1 →
@@ -3375,11 +3382,18 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
     intro q t s h1 h2
     have hb : |lam * s| < 1 := by
       rw [abs_mul, abs_of_pos hlam0]
-      have : |s| < 1 := abs_lt.mpr ⟨h1, h2⟩
-      nlinarith [abs_nonneg s]
+      exact (mul_le_mul_of_nonneg_right hlam1 (abs_nonneg s)).trans_lt
+        (by simpa only [one_mul] using (abs_lt.mpr ⟨h1, h2⟩ : |s| < 1))
     rw [hbcf _ _ t _ (abs_lt.mp hb).1 (abs_lt.mp hb).2]
-    have := hlev1 q
-    nlinarith [mul_pos hκ hlam0]
+    have hs := mul_lt_mul_of_pos_left h1 (mul_pos hκ hlam0)
+    simp only [mul_neg_one, mul_assoc] at hs
+    calc
+      D.level 0 < D.level 1 - D.κ * lam := (lt_add_of_pos_right _ hκ).trans hlamb
+      _ ≤ D.level (pLvl D sp (eP q.1.1) q.1.2) - D.κ * lam :=
+        sub_le_sub_right (hlev1 q) _
+      _ < D.level (pLvl D sp (eP q.1.1) q.1.2) + D.κ * (lam * s) := by
+        simpa only [sub_eq_add_neg, add_comm] using
+          add_lt_add_left hs (D.level (pLvl D sp (eP q.1.1) q.1.2))
   let cut : Fin nc → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ)
       D.core.Carrier ∞ := fun k =>
     coreCut D (bc (eP (eC k).1.1) (eC k).1.2) lam (hbcs _ _) hlam0 hlam1 (hpos (eC k))
@@ -3403,13 +3417,15 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
     exact Subtype.ext (eq_of_meet_same_slab D sp eP h hi)
   have hlevgap : ∀ a b : Fin (D.m + 1), a < b → 2 * (D.κ * lam) < D.level b - D.level a := by
     intro a b hab
-    have ha : a.val < D.m := by have := b.2; omega
+    have ha : a.val < D.m :=
+      lt_of_lt_of_le (Fin.lt_def.mp hab) (Nat.le_of_lt_succ b.2)
     have h1 := hlamg ⟨a.val, ha⟩
     have e1 : (⟨a.val, ha⟩ : Fin D.m).castSucc = a := Fin.ext rfl
-    have e2 : (⟨a.val, ha⟩ : Fin D.m).succ ≤ b := by rw [Fin.le_def]; simp; omega
+    have e2 : (⟨a.val, ha⟩ : Fin D.m).succ ≤ b := by
+      change a.val + 1 ≤ b.val
+      exact Nat.succ_le_of_lt (Fin.lt_def.mp hab)
     rw [e1] at h1
-    have := D.level_strictMono.monotone e2
-    linarith
+    exact h1.trans_le (sub_le_sub_right (D.level_strictMono.monotone e2) _)
   have hshrink : ∀ (q : CIdx D sp eP) (y : B.Carrier), y ∈ (bc (eP q.1.1) q.1.2).target →
       |((bc (eP q.1.1) q.1.2).symm y).2| < lam →
         |D.f y - D.level (pLvl D sp (eP q.1.1) q.1.2)| < D.κ * lam := by
@@ -3442,7 +3458,7 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
       have hL := pLvl_eq_of_meet D sp hmeet
       rw [(lev_eq_of_pLvl D sp).mp (hbelow1 _), (lev_eq_of_pLvl D sp).mp hl] at hL
       exact eq_of_meet_same_slab D sp eP hmeet (Fin.succ_injective _ hL)
-    · have hl' : (pSp D sp (eP j)).lev l = false := by simpa using hl
+    · have hl' : (pSp D sp (eP j)).lev l = false := Bool.eq_false_iff.mpr hl
       have h0 : (eP j).1.val ≠ 0 := fun h => hnb ⟨hl', h⟩
       apply hns (eC.symm ⟨⟨j, l⟩, hl', h0⟩) true
       exact congrArg Subtype.val (Equiv.apply_symm_apply eC ⟨⟨j, l⟩, hl', h0⟩)
@@ -3457,7 +3473,7 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
         have hne : D.f y.val ≠ D.level 0 := by
           intro h0
           rw [h0, abs_lt] at h
-          nlinarith [mul_pos hκ hlam0]
+          linarith only [h.1, h1, hlamb, mul_pos hκ hlam0]
         exact ((SurfaceModel.model D.core.kind).isInteriorPoint_iff_not_isBoundaryPoint y).mpr
           fun hb => hne ((D.core_isBoundaryPoint_iff y).mp hb)
       cut_disjoint := by
@@ -3485,10 +3501,8 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           have h2 := hshrink q' y.val hy'.1 hy'.2
           rw [abs_lt] at h1 h2
           rcases lt_or_gt_of_ne hL with h | h
-          · have := hlevgap _ _ h
-            linarith
-          · have := hlevgap _ _ h
-            linarith
+          · linarith only [h1.2, h2.1, hlevgap _ _ h]
+          · linarith only [h2.2, h1.1, hlevgap _ _ h]
       pieceCount := n
       piece := fun j => ElementaryBase.planar (pSp D sp (eP j)).k (pSp D sp (eP j)).hk (Q j)
       inclusion := ι
@@ -3543,24 +3557,26 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           have hU : U (below (eC k)).1 (below (eC k)).2 = bc (eP (eC k).1.1) (eC k).1.2 := by
             simp only [U, hl, ↓reduceDIte]
             rw [hab]
-          have hlam : lam' (below (eC k)).1 (below (eC k)).2 = lam := by simp [lam', hl]
+          have hlam : lam' (below (eC k)).1 (below (eC k)).2 = lam := by
+            simp only [lam', hl, Bool.true_eq_false, false_and, ↓reduceIte]
           have h := hσ t s hs hs1
           rw [hU, hlam] at h
-          simp only [hl, ↓reduceIte] at h
+          simp only [hl, ↓reduceIte, neg_one_mul] at h
           apply Subtype.ext
           change (ι (below (eC k)).1 ((Q (below (eC k)).1).collar (below (eC k)).2
             (t, halfPoint s hs))).val = (cut k (σ t, -s)).val
-          rw [h, hcutval (σ t) (-s) (by linarith) (by linarith)]
-          ring_nf
+          rw [h, hcutval (σ t) (-s) (by linarith only [hs1])
+            (by linarith only [hs])]
         · obtain ⟨σ, hσ⟩ := hιc (eC k).1.1 (eC k).1.2
           refine ⟨σ, fun t s hs hs1 => ?_⟩
           have hl : (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = false := (eC k).2.1
-          have hl' : ¬ (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = true := by simp [hl]
+          have hl' : ¬ (pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = true :=
+            Bool.eq_false_iff.mp hl
           have hb : ¬ ((pSp D sp (eP (eC k).1.1)).lev (eC k).1.2 = false ∧
               (eP (eC k).1.1).1.val = 0) := fun h => (eC k).2.2 h.2
-          have hb' : ¬ (eP (eC k).1.1).1.val = 0 := (eC k).2.2
           have hU : U (eC k).1.1 (eC k).1.2 = bc (eP (eC k).1.1) (eC k).1.2 := by
-            simp [U, hl, hb']
+            dsimp only [U]
+            rw [dif_neg hl', dif_neg hb]
           have hlam : lam' (eC k).1.1 (eC k).1.2 = lam := by simp only [lam', hb, ↓reduceIte]
           have h := hσ t s hs hs1
           rw [hU, hlam] at h
@@ -3568,7 +3584,7 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           apply Subtype.ext
           change (ι (eC k).1.1 ((Q (eC k).1.1).collar (eC k).1.2
             (t, halfPoint s hs))).val = (cut k (σ t, s)).val
-          rw [h, hcutval (σ t) s (by linarith) hs1]
+          rw [h, hcutval (σ t) s (by linarith only [hs]) hs1]
       boundary_side := by
         intro j l hns t
         have hbot := hbotOf j l hns
@@ -3612,21 +3628,22 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           · have hle : D.level (eP j).1.succ ≤ D.level (eP j').1.castSucc :=
               D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hlt)
             have hfa : D.f (ι j' x').val = D.level (eP j').1.castSucc := by
-              rw [← hy']; linarith [hfy.2, hfy'.1]
-            have h0 : (eP j').1.val ≠ 0 := by
-              have := Fin.lt_def.mp hlt; omega
+              rw [← hy']
+              exact le_antisymm (hfy.2.trans hle) hfy'.1
+            have h0 : (eP j').1.val ≠ 0 :=
+              Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le _) (Fin.lt_def.mp hlt))
             obtain ⟨k, t, hk⟩ := hlow j' x' hfa h0
             exact ⟨k, t, h.trans hk⟩
           · have hle : D.level (eP j').1.succ ≤ D.level (eP j).1.castSucc :=
               D.level_strictMono.monotone (Fin.succ_le_castSucc_iff.mpr hgt)
             have hfa : D.f (ι j x).val = D.level (eP j).1.castSucc := by
-              linarith [hfy.1, hfy'.2]
-            have h0 : (eP j).1.val ≠ 0 := by
-              have := Fin.lt_def.mp hgt; omega
+              exact le_antisymm (hfy'.2.trans hle) hfy.1
+            have h0 : (eP j).1.val ≠ 0 :=
+              Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le _) (Fin.lt_def.mp hgt))
             exact hlow j x hfa h0 }
   refine ⟨P, fun j l hns => ?_⟩
   have hb := hbotOf j l hns
-  have hl' : ¬ (pSp D sp (eP j)).lev l = true := by simp [hb.1]
+  have hl' : ¬ (pSp D sp (eP j)).lev l = true := Bool.eq_false_iff.mp hb.1
   refine ⟨pGam D sp (eP j) l 1, hbl j l hb, ?_⟩
   obtain ⟨σ, hσ⟩ := hιc j l
   refine ⟨σ, fun t s hs hs1 => ?_⟩

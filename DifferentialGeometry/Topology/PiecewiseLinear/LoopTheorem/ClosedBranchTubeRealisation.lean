@@ -69,6 +69,35 @@ theorem exists_loopCircle_homeomorph_of_loop {X Y : Type*} [TopologicalSpace X]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
+private theorem closedBranchTube_affine_mem_Icc {x y t : ℝ}
+    (hx : x ∈ Icc (-1 : ℝ) 1) (hy : y ∈ Icc (-1 : ℝ) 1)
+    (ht : t ∈ Icc (0 : ℝ) 1) : (1 - t) * x + t * y ∈ Icc (-1 : ℝ) 1 := by
+  have h1 := mul_nonneg (sub_nonneg.mpr ht.2) (sub_nonneg.mpr hx.1)
+  have h2 := mul_nonneg ht.1 (sub_nonneg.mpr hy.1)
+  have h3 := mul_nonneg (sub_nonneg.mpr ht.2) (sub_nonneg.mpr hx.2)
+  have h4 := mul_nonneg ht.1 (sub_nonneg.mpr hy.2)
+  constructor
+  · nlinarith only [h1, h2]
+  · nlinarith only [h3, h4]
+
+private theorem closedBranchTube_affine_ne_zero {x y t : ℝ}
+    (hx : x ≠ 0) (hy : y ≠ 0) (hsign : 0 < x ↔ 0 < y)
+    (ht : t ∈ Icc (0 : ℝ) 1) : (1 - t) * x + t * y ≠ 0 := by
+  rcases lt_or_eq_of_le ht.2 with ht1 | ht1
+  · rcases lt_or_gt_of_ne hx with hneg | hpos
+    · have hneg' : y < 0 := by
+        rcases lt_or_gt_of_ne hy with h | h
+        · exact h
+        · exact absurd (hsign.mpr h) (not_lt.mpr hneg.le)
+      have h1 := mul_neg_of_pos_of_neg (sub_pos.mpr ht1) hneg
+      have h2 := mul_nonpos_of_nonneg_of_nonpos ht.1 hneg'.le
+      exact ne_of_lt (by linarith only [h1, h2])
+    · have h1 := mul_pos (sub_pos.mpr ht1) hpos
+      have h2 := mul_nonneg ht.1 (hsign.mp hpos).le
+      exact ne_of_gt (by linarith only [h1, h2])
+  · rw [ht1, sub_self, zero_mul, one_mul, zero_add]
+    exact hy
+
 open Classical in
 theorem isSourceTrackedBranchTube_of_cylinder {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M] {D : SingularTwoCell M}
@@ -263,37 +292,8 @@ theorem isSourceTrackedBranchTube_of_cylinder {M : Type u} [TopologicalSpace M]
     exact ⟨σ i, (huσ i).symm⟩
   · convert hgb using 2
     convert boundaryComplex_space_of_space_eq_spliceSquare Pc hPc using 3
-  · have ht0 : (0 : ℝ) ≤ t := t.2.1
-    have ht1 : (t : ℝ) ≤ 1 := t.2.2
-    obtain ⟨hvi0, hvi1⟩ := hv i
-    obtain ⟨hvj0, hvj1⟩ := hv (σe.symm i)
-    have h1 := mul_nonneg (sub_nonneg.mpr ht1) (by linarith : (0 : ℝ) ≤ v i + 1)
-    have h2 := mul_nonneg ht0 (by linarith : (0 : ℝ) ≤ v (σe.symm i) + 1)
-    have h3 := mul_nonneg (sub_nonneg.mpr ht1) (by linarith : (0 : ℝ) ≤ 1 - v i)
-    have h4 := mul_nonneg ht0 (by linarith : (0 : ℝ) ≤ 1 - v (σe.symm i))
-    change (1 - (t : ℝ)) * v i + (t : ℝ) * v (σe.symm i) ∈ Icc (-1 : ℝ) 1
-    constructor <;> nlinarith
-  · have ht0 : (0 : ℝ) ≤ t := t.2.1
-    have ht1 : (t : ℝ) ≤ 1 := t.2.2
-    change (1 - (t : ℝ)) * v i + (t : ℝ) * v (σe.symm i) ≠ 0
-    rcases lt_or_gt_of_ne (hvne i) with hneg | hpos
-    · have hneg' : v (σe.symm i) < 0 := by
-        rcases lt_or_gt_of_ne (hvne (σe.symm i)) with h | h
-        · exact h
-        · exact absurd ((hsign i).mpr h) (not_lt.mpr hneg.le)
-      apply ne_of_lt
-      rcases le_total (v i) (v (σe.symm i)) with hab | hab
-      · have h5 : (t : ℝ) * (v (σe.symm i) - v i) ≤ v (σe.symm i) - v i := by nlinarith
-        nlinarith
-      · have h5 : (t : ℝ) * (v (σe.symm i) - v i) ≤ 0 := by nlinarith
-        nlinarith
-    · have hpos' : 0 < v (σe.symm i) := (hsign i).mp hpos
-      apply ne_of_gt
-      rcases le_total (v i) (v (σe.symm i)) with hab | hab
-      · have h5 : 0 ≤ (t : ℝ) * (v (σe.symm i) - v i) := by nlinarith
-        nlinarith
-      · have h5 : v (σe.symm i) - v i ≤ (t : ℝ) * (v (σe.symm i) - v i) := by nlinarith
-        nlinarith
+  · exact closedBranchTube_affine_mem_Icc (hv i) (hv (σe.symm i)) t.2
+  · exact closedBranchTube_affine_ne_zero (hvne i) (hvne (σe.symm i)) (hsign i) t.2
   · change D (Γ i t : EuclideanSpace ℝ (Fin 2)) = _
     rw [hΓD]
     rfl

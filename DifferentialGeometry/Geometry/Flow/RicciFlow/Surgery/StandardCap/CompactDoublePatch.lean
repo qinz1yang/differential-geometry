@@ -81,14 +81,14 @@ private theorem patch_overlap (north : S3) (R : ℝ)
   obtain ⟨x, hx, rfl⟩ := hp
   have hn : R - 1 ≤ ‖x‖ := by
     by_contra! hn
-    exact hq ⟨x, by simpa using hn.le, rfl⟩
-  obtain ⟨a, ha⟩ := ((compactDoubleCapChart north R).mfderivToContinuousLinearEquiv (by simp) x).surjective v
-  obtain ⟨b, hb⟩ := ((compactDoubleCapChart north R).mfderivToContinuousLinearEquiv (by simp) x).surjective w
-  change mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x a = v at ha
-  change mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapChart north R) x b = w at hb
-  rw [capChart_mfderiv] at ha hb
-  dsimp only [TangentSpace] at ha hb ⊢
-  erw [← ha, ← hb]
+    exact hq ⟨x, by simpa only [Metric.mem_closedBall, dist_zero_right] using hn.le, rfl⟩
+  have hs : Function.Surjective
+      (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x) := by
+    rw [← capChart_mfderiv]
+    exact ((compactDoubleCapChart north R).mfderivToContinuousLinearEquiv
+      (by decide) x).surjective
+  obtain ⟨a, rfl⟩ := hs v
+  obtain ⟨b, rfl⟩ := hs w
   exact (patchChartMetric_pullback north R g x ⟨x, hx, rfl⟩ a b).trans
     ((hend x hn a b).trans (compactDoubleMetric_cap_pullback north R hR x hx a b).symm)
 

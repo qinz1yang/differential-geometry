@@ -908,9 +908,24 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
   have hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf.smooth
   have hfc : Continuous f := hfs.continuous
   have hpab : f p ∈ Ioo a b := ((hcrit p).1 hp).1
-  have hc : c₂ ∈ Ioo a b := ⟨by linarith [hpab.1], hc₂⟩
+  have hc : c₂ ∈ Ioo a b := ⟨by linarith only [hpab.1, hε, hpc], hc₂⟩
   set T : ℝ := c₂ - (f p + ε) with hTdef
   have hT : 0 < T := sub_pos.2 hpc
+  have hsmall : ∀ {r s t : ℝ}, r < s → t ∈ Icc (-r) r → t ∈ Ioo (-s) s := by
+    intro r s t hrs ht
+    exact ⟨lt_of_lt_of_le (neg_lt_neg hrs) ht.1, lt_of_le_of_lt ht.2 hrs⟩
+  have h32_16 : Icc (-(1 / 32) : ℝ) (1 / 32) ⊆ Ioo (-(1 / 16) : ℝ) (1 / 16) := by
+    intro t ht
+    exact hsmall (r := 1 / 32) (s := 1 / 16) (by norm_num) ht
+  have h16_8 : Icc (-(1 / 16) : ℝ) (1 / 16) ⊆ Ioo (-(1 / 8) : ℝ) (1 / 8) := by
+    intro t ht
+    exact hsmall (r := 1 / 16) (s := 1 / 8) (by norm_num) ht
+  have hscale8 : ∀ t ∈ Icc (-(1 / 8) : ℝ) (1 / 8), 8 * t ∈ Icc (-1 : ℝ) 1 := by
+    intro t ht
+    exact ⟨by linarith only [ht.1], by linarith only [ht.2]⟩
+  have hquarter : ∀ s ∈ Icc (-1 : ℝ) 1, s / 4 ∈ Icc (-1 : ℝ) 1 := by
+    intro s hs
+    exact ⟨by linarith only [hs.1], by linarith only [hs.2]⟩
   have hopen : ∀ r : ℝ, IsOpen {t : ℝ | ∃ k : ℤ, t - k ∈ Ioo (-r) r} := by
     intro r
     have hset : {t : ℝ | ∃ k : ℤ, t - k ∈ Ioo (-r) r} =
@@ -962,22 +977,22 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
       filter_upwards [this] with θ' hθ'
       exact hγ₀loc θ' k (Ioo_subset_Icc_self hθ')
     refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
-    have h8 : 8 * (θ - k) ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [hk.1], by linarith [hk.2]⟩
+    have h8 : 8 * (θ - k) ∈ Icc (-1 : ℝ) 1 := hscale8 _ (Ioo_subset_Icc_self hk)
     exact ((D.contMDiff_flow (-T)).contMDiffAt).comp θ
       (((D.chart p hp).contMDiffAt_chart (hyR _ h8)).comp θ ((hwsm k).contMDiff.contMDiffAt))
   have hγ₀arcbot : ∀ t ∈ Icc (-(1 / 8) : ℝ) (1 / 8), t ≠ 0 → γ₀ t ∈ D.bottom := by
     intro t ht ht0
     rw [harc t ht, GradientLikeStrip.flow_mem_bottom_iff hfs]
-    exact hybot _ ⟨by linarith [ht.1], by linarith [ht.2]⟩ (by intro h; apply ht0; linarith)
+    exact hybot _ (hscale8 t ht) (by intro h; apply ht0; linarith only [h])
   have hγ₀bot : ∀ t ∈ Icc (1 / 32 : ℝ) (31 / 32), γ₀ t ∈ D.bottom := by
     intro t ht
     rcases le_or_gt t (1 / 8) with h1 | h1
-    · exact hγ₀arcbot t ⟨by linarith [ht.1], h1⟩ (by linarith [ht.1])
+    · exact hγ₀arcbot t ⟨by linarith only [ht.1], h1⟩ (by linarith only [ht.1])
     rcases le_or_gt (7 / 8) t with h2 | h2
     · have := hper (t - 1)
       rw [sub_add_cancel] at this
       rw [this]
-      exact hγ₀arcbot (t - 1) ⟨by linarith, by linarith [ht.2]⟩ (by linarith [ht.2])
+      exact hγ₀arcbot (t - 1) ⟨by linarith only [h2], by linarith only [ht.2]⟩ (by linarith only [ht.2])
     · exact hbot t ⟨h1.le, h2.le⟩
   have hU₀ : IsOpen {t : ℝ | ∃ k : ℤ, t - k ∈ Ioo (-(1 / 8) : ℝ) (1 / 8)} := hopen (1 / 8)
   have hP₁ : IsClosed {t : ℝ | ∃ k : ℤ, t - k ∈ Icc (-(1 / 16) : ℝ) (1 / 16)} := hclosed (1 / 16)
@@ -986,7 +1001,7 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
   have hP₁U₀ : {t : ℝ | ∃ k : ℤ, t - k ∈ Icc (-(1 / 16) : ℝ) (1 / 16)} ⊆
       {t : ℝ | ∃ k : ℤ, t - k ∈ Ioo (-(1 / 8) : ℝ) (1 / 8)} := by
     rintro t ⟨k, hk⟩
-    exact ⟨k, by linarith [hk.1], by linarith [hk.2]⟩
+    exact ⟨k, h16_8 hk⟩
   have hKb : IsCompact (γ₀ '' Icc (1 / 32 : ℝ) (31 / 32)) := isCompact_Icc.image hγ₀
   have hKbbot : γ₀ '' Icc (1 / 32 : ℝ) (31 / 32) ⊆ D.bottom := by
     rintro _ ⟨t, ht, rfl⟩
@@ -1018,8 +1033,8 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
   have himm : ∀ θ : ℝ, ∀ k : ℤ, θ - k ∈ Ioo (-(1 / 16) : ℝ) (1 / 16) →
       mfderiv 𝓘(ℝ, ℝ) I γ₁ θ (1 : ℝ) ≠ 0 := by
     intro θ k hk
-    have hk8 : θ - k ∈ Ioo (-(1 / 8) : ℝ) (1 / 8) := ⟨by linarith [hk.1], by linarith [hk.2]⟩
-    have h8 : 8 * (θ - k) ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [hk.1], by linarith [hk.2]⟩
+    have hk8 : θ - k ∈ Ioo (-(1 / 8) : ℝ) (1 / 8) := h16_8 (Ioo_subset_Icc_self hk)
+    have h8 : 8 * (θ - k) ∈ Icc (-1 : ℝ) 1 := hscale8 _ (Ioo_subset_Icc_self hk8)
     have hev1 : γ₁ =ᶠ[𝓝 θ] γ₀ := by
       have : ∀ᶠ θ' : ℝ in 𝓝 θ, θ' - (k : ℝ) ∈ Ioo (-(1 / 16) : ℝ) (1 / 16) :=
         (isOpen_Ioo.preimage (continuous_id.sub continuous_const)).mem_nhds hk
@@ -1042,7 +1057,7 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
       have : ∀ᶠ θ' : ℝ in 𝓝 θ, θ' - (k : ℝ) ∈ Ioo (-(1 / 8) : ℝ) (1 / 8) :=
         (isOpen_Ioo.preimage (continuous_id.sub continuous_const)).mem_nhds hk8
       filter_upwards [this] with θ' hθ'
-      have h8' : 8 * (θ' - k) ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [hθ'.1], by linarith [hθ'.2]⟩
+      have h8' : 8 * (θ' - k) ∈ Icc (-1 : ℝ) 1 := hscale8 _ (Ioo_subset_Icc_self hθ')
       simp only [Function.comp_apply]
       rw [hγ₀loc θ' k (Ioo_subset_Icc_self hθ'), GradientLikeStrip.flow_flow_neg,
         (D.chart p hp).χ.left_inv ((D.chart p hp).hball (hyR _ h8'))]
@@ -1061,16 +1076,18 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
   have hinj : ∀ θ θ' : ℝ, ∀ k₁ k₂ : ℤ, θ - k₁ ∈ Ioo (-(1 / 16) : ℝ) (1 / 16) →
       θ' - k₂ ∈ Ioo (-(1 / 16) : ℝ) (1 / 16) → γ₁ θ = γ₁ θ' → ∃ k : ℤ, θ' = θ + k := by
     intro θ θ' k₁ k₂ h₁ h₂ heq
-    have h₁' : θ - k₁ ∈ Icc (-(1 / 8) : ℝ) (1 / 8) := ⟨by linarith [h₁.1], by linarith [h₁.2]⟩
-    have h₂' : θ' - k₂ ∈ Icc (-(1 / 8) : ℝ) (1 / 8) := ⟨by linarith [h₂.1], by linarith [h₂.2]⟩
-    have e₁ : 8 * (θ - k₁) ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [h₁.1], by linarith [h₁.2]⟩
-    have e₂ : 8 * (θ' - k₂) ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [h₂.1], by linarith [h₂.2]⟩
+    have h₁' : θ - k₁ ∈ Icc (-(1 / 8) : ℝ) (1 / 8) :=
+      Ioo_subset_Icc_self (h16_8 (Ioo_subset_Icc_self h₁))
+    have h₂' : θ' - k₂ ∈ Icc (-(1 / 8) : ℝ) (1 / 8) :=
+      Ioo_subset_Icc_self (h16_8 (Ioo_subset_Icc_self h₂))
+    have e₁ : 8 * (θ - k₁) ∈ Icc (-1 : ℝ) 1 := hscale8 _ h₁'
+    have e₂ : 8 * (θ' - k₂) ∈ Icc (-1 : ℝ) 1 := hscale8 _ h₂'
     rw [hγ₁eq θ k₁ (Ioo_subset_Icc_self h₁), hγ₁eq θ' k₂ (Ioo_subset_Icc_self h₂),
       hγ₀loc θ k₁ h₁', hγ₀loc θ' k₂ h₂'] at heq
     have heq2 := (D.chart p hp).χ.injOn ((D.chart p hp).hball (hyR _ e₁))
       ((D.chart p hp).hball (hyR _ e₂)) (D.flow_injective (-T) heq)
     have heq3 := hyinj e₁ e₂ heq2
-    exact ⟨k₂ - k₁, by push_cast; linarith⟩
+    exact ⟨k₂ - k₁, by push_cast; linarith only [heq3]⟩
   have hK₁ : IsCompact (γ₁ '' Icc (1 / 32 : ℝ) (31 / 32)) :=
     isCompact_Icc.image hγ₁sm.continuous
   have hK₁bot : γ₁ '' Icc (1 / 32 : ℝ) (31 / 32) ⊆ D.bottom := by
@@ -1094,7 +1111,7 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
   have hP₂U₂ : {z : ℝ × ℝ | ∃ k : ℤ, z.1 - k ∈ Icc (-(1 / 32) : ℝ) (1 / 32)} ⊆
       {z : ℝ × ℝ | ∃ k : ℤ, z.1 - k ∈ Ioo (-(1 / 16) : ℝ) (1 / 16)} := by
     rintro z ⟨k, hk⟩
-    exact ⟨k, by linarith [hk.1], by linarith [hk.2]⟩
+    exact ⟨k, h32_16 hk⟩
   obtain ⟨h', hh'sm, hh'per, hh'lev, hh'P, hh'O, hemb⟩ :=
     exists_embedded_slices h5 hfs hreg hsm₁ (fun θ _ => hγ₁per θ) (fun θ _ => hγ₁lev θ) hU₂
       (fun θ _ => hpermem (Ioo (-(1 / 16) : ℝ) (1 / 16)) θ) hP₂
@@ -1112,7 +1129,7 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
     intro θ hθ
     have e1 := hh'P θ 0 ⟨0, by simpa using hθ⟩
     rw [e1]
-    exact hγ₁eq θ 0 ⟨by simp; linarith [hθ.1], by simp; linarith [hθ.2]⟩
+    exact hγ₁eq θ 0 (by simpa only [Int.cast_zero, sub_zero] using Ioo_subset_Icc_self (h32_16 hθ))
   have hγbot : ∀ θ ∈ Icc (1 / 32 : ℝ) (31 / 32), h' θ 0 ∈ D.bottom := by
     intro θ hθ
     rcases hh'O θ 0 with h | h
@@ -1127,12 +1144,12 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
       intro hzc
       by_cases hzp : (D.chart p hp).χ (y 0) = p
       · rw [hzp] at hfz
-        linarith
+        linarith only [hfz, hε]
       · exact Set.disjoint_left.1 (D.disjoint p hp _ hzc (fun h => hzp h.symm))
           ⟨y 0, hyR 0 h0mem, rfl⟩ (D.chart _ hzc).p_mem_image_ball
     have hzab : (D.chart p hp).χ (y 0) ∈ f ⁻¹' Icc a b := by
       rw [mem_preimage, hfz]
-      exact ⟨by linarith [hpab.1], by linarith⟩
+      exact ⟨by linarith only [hpab.1, hε], by linarith only [hpc, hc₂]⟩
     have hneg := D.neg _ hzab hzc
     have hd := GradientLikeStrip.hasDerivAt_f_flow (D := D) hfs ((D.chart p hp).χ (y 0)) 0
     rw [GradientLikeStrip.flow_zero] at hd
@@ -1147,14 +1164,14 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
     have hs0' : (0 : ℝ) < s := hs0
     rw [slope_def_field, sub_zero, GradientLikeStrip.flow_zero] at hs
     have := (div_lt_iff₀ hs0').1 hs
-    exact ⟨s, hs0'.le, by linarith⟩
+    exact ⟨s, hs0'.le, by linarith only [this, hfz]⟩
   have hKdn : IsCompact (range fun θ => h' θ 0) :=
     hγper.compact_of_continuous one_ne_zero hγsm.continuous
   have hdn : ∀ x ∈ range (fun θ => h' θ 0), a ≤ f x - T ∧ f x ≤ b ∧
       ∃ t, 0 ≤ t ∧ f (D.flow t x) < f x - T := by
     rintro _ ⟨θ, rfl⟩
     rw [hγlev θ]
-    refine ⟨by rw [hTdef]; linarith [hpab.1], hc₂.le, ?_⟩
+    refine ⟨by rw [hTdef]; linarith only [hpab.1, hε], hc₂.le, ?_⟩
     have hfT : c₂ - T = f p + ε := by rw [hTdef]; ring
     rw [hfT]
     set k : ℤ := ⌊θ + 1 / 32⌋ with hkdef
@@ -1167,22 +1184,23 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
     change ∃ t, 0 ≤ t ∧ f (D.flow t (h' θ 0)) < f p + ε
     rw [hθk]
     rcases le_or_gt (1 / 32 : ℝ) (θ - k) with hu | hu
-    · obtain ⟨t, ht, hlt⟩ := hγbot (θ - k) ⟨hu, by linarith⟩
-      exact ⟨t, ht, by linarith [hpab.1]⟩
-    · have hu' : θ - k ∈ Icc (-(1 / 32) : ℝ) (1 / 32) := ⟨by linarith, hu.le⟩
-      have hu8 : θ - k ∈ Icc (-(1 / 8) : ℝ) (1 / 8) := ⟨by linarith, by linarith⟩
+    · obtain ⟨t, ht, hlt⟩ := hγbot (θ - k) ⟨hu, by linarith only [hk2]⟩
+      exact ⟨t, ht, by linarith only [hlt, hpab.1, hε]⟩
+    · have hu' : θ - k ∈ Icc (-(1 / 32) : ℝ) (1 / 32) := ⟨by linarith only [hk1], hu.le⟩
+      have hu8 : θ - k ∈ Icc (-(1 / 8) : ℝ) (1 / 8) :=
+        Ioo_subset_Icc_self (h16_8 (Ioo_subset_Icc_self (h32_16 hu')))
       rw [hγeq _ hu', harc _ hu8]
       suffices hz : ∃ s, 0 ≤ s ∧ f (D.flow s ((D.chart p hp).χ (y (8 * (θ - k))))) < f p + ε by
         obtain ⟨s, hs, hlt⟩ := hz
-        refine ⟨T + s, by linarith, ?_⟩
+        refine ⟨T + s, by linarith only [hT, hs], ?_⟩
         rw [GradientLikeStrip.flow_add, GradientLikeStrip.flow_flow_neg]
         exact hlt
       by_cases h0 : θ - k = 0
       · rw [h0, mul_zero]
         exact hz0
-      · obtain ⟨s, hs, hlt⟩ := hybot (8 * (θ - k)) ⟨by linarith, by linarith⟩
+      · obtain ⟨s, hs, hlt⟩ := hybot (8 * (θ - k)) (hscale8 _ hu8)
           (mul_ne_zero (by norm_num) h0)
-        exact ⟨s, hs, by linarith [hpab.1]⟩
+        exact ⟨s, hs, by linarith only [hlt, hpab.1, hε]⟩
   obtain ⟨D₂, hch₂, hrm₂, hVeq₂, ⟨φ, hφc, ⟨m, M₀, hm, hφb⟩, hφV⟩, hfree₂, -⟩ :=
     exists_shrink_free hfs D (Kdn := range fun θ => h' θ 0) (Kup := ∅) hKdn isCompact_empty
       (Tdn := T) (Tup := 0) hT.le le_rfl hdn (fun x hx => absurd hx (Set.notMem_empty x)) one_pos
@@ -1214,13 +1232,14 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
   have hy₂ : ∀ s ∈ Icc (-1 : ℝ) 1, morseNorm n (y (s / 4)) < D₂.rm p hp := by
     intro s hs
     rw [hrm₂]
-    exact (hyball _ ⟨by linarith [hs.1], by linarith [hs.2]⟩).1
+    exact (hyball _ (hquarter s hs)).1
   have harc₂ : ∀ t ∈ Icc (-(1 / 32) : ℝ) (1 / 32),
       D₂.flow T (h' t 0) = (D₂.chart p hp).χ (y (t / (1 / 32) / 4)) := by
     intro t ht
     have hte : t / (1 / 32) / 4 = 8 * t := by ring
-    have ht8 : t ∈ Icc (-(1 / 8) : ℝ) (1 / 8) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
-    have h8 : 8 * t ∈ Icc (-1 : ℝ) 1 := ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    have ht8 : t ∈ Icc (-(1 / 8) : ℝ) (1 / 8) :=
+      Ioo_subset_Icc_self (h16_8 (Ioo_subset_Icc_self (h32_16 ht)))
+    have h8 : 8 * t ∈ Icc (-1 : ℝ) 1 := hscale8 t ht8
     rw [(hch₂ p hp).1, hte, hγeq t ht, harc t ht8]
     rw [flow_eq_of_agree_along D D₂ ?_]
     · exact D.flow_flow_neg _ _
@@ -1229,13 +1248,13 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
     apply hVeq₂
     intro q hq
     rw [GradientLikeStrip.flow_flow]
-    exact hyasc (8 * t) h8 (-T + s) ⟨by linarith [hs.1], by linarith [hs.2]⟩ q hq
+    exact hyasc (8 * t) h8 (-T + s) ⟨by linarith only [hs.1], by linarith only [hs.2]⟩ q hq
   have hbot₂ : ∀ s ∈ Icc (-1 : ℝ) 1, s ≠ 0 → (D₂.chart p hp).χ (y (s / 4)) ∈ D₂.bottom := by
     intro s hs hs0
     rw [(hch₂ p hp).1, hbotiff]
-    exact hybot _ ⟨by linarith [hs.1], by linarith [hs.2]⟩ (div_ne_zero hs0 four_ne_zero)
+    exact hybot _ (hquarter s hs) (div_ne_zero hs0 four_ne_zero)
   have hrest₂ : ∀ t ∈ Icc (1 / 32 : ℝ) (1 - 1 / 32), h' t 0 ∈ D₂.bottom := fun t ht =>
-    (hbotiff _).2 (hγbot t ⟨ht.1, by linarith [ht.2]⟩)
+    (hbotiff _).2 (hγbot t ⟨ht.1, by linarith only [ht.2]⟩)
   have hmeet : meetsRightOnce D₂ p hp ε c₂ (fun θ => h' θ 0) :=
     meetsRightOnce_of_arc hfs D₂ hp hε hεp₂ hpc.le hc₂.le hγper hγlev hfree
       (by norm_num : (0 : ℝ) < 1 / 32) (by norm_num) hy₂ hy0₂ hJ₂ harc₂ hbot₂ hrest₂

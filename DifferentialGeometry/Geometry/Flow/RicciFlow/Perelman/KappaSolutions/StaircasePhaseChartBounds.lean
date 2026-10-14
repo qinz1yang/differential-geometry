@@ -226,6 +226,8 @@ theorem exists_phase_scale_of_chartBounds
     ‖((PhaseFlow.freeDiagCLE (E := E)).symm :
       (E × E) →L[Real] (E × E))‖₊
   let T : NNReal := N⁻¹
+  let err : NNReal → NNReal := fun q =>
+    PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q))
   have hT : 0 < T := PhaseFlow.freeDiagInv_pos (E := E)
   have hTReal : (0 : Real) < T := by exact_mod_cast hT
   let epsInv : NNReal := T / (48 * (N + 1))
@@ -239,14 +241,14 @@ theorem exists_phase_scale_of_chartBounds
         (nhds ((fun q : NNReal ↦ 2 * q) 0)) := hcont.continuousAt
     simpa using hAt
   have herrEv : ∀ᶠ q : NNReal in nhds 0,
-      PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)) < epsInv :=
+      err q < epsInv :=
     htwo (chartPhaseErr_lt_ev (I := I) (X.obj j).metric b hepsInv)
   obtain ⟨eps, heps, herr⟩ := Metric.eventually_nhds_iff_ball.mp herrEv
   let C : Real := C1
   have hC : 0 ≤ C := hC1
   have hμ0 : 0 < hd.mu 0 := hd.mu_pos 0
   let accelBound : Real := 1 / (36 * (C + 1))
-  have hden : 0 < 36 * (C + 1) := mul_pos (by norm_num) (by linarith)
+  have hden : 0 < 36 * (C + 1) := mul_pos (by norm_num) (by linarith only [hC])
   have haccel : 0 < accelBound := one_div_pos.mpr hden
   let aq : Real := min (d.ratio / 48)
     (min (eps / (2 * hd.mu 0)) (accelBound / hd.mu 0))
@@ -290,7 +292,7 @@ theorem exists_phase_scale_of_chartBounds
     change |qReal - 0| < eps
     rw [sub_zero, abs_of_pos hqReal]
     exact hqEps.trans_lt (half_lt_self heps)
-  have herrQ : PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)) < epsInv :=
+  have herrQ : err q < epsInv :=
     herr q hqBall
   have hN1 : (1 : NNReal) ≤ N + 1 := le_add_of_nonneg_left N.2
   have hden_ge : (2 : NNReal) ≤ 48 * (N + 1) := by
@@ -302,11 +304,11 @@ theorem exists_phase_scale_of_chartBounds
   have heps_le : epsInv ≤ T / 2 := by
     dsimp only [epsInv]
     exact div_le_div_of_nonneg_left T.2 (by norm_num) hden_ge
-  have herrHalf : PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)) < T / 2 :=
+  have herrHalf : err q < T / 2 :=
     herrQ.trans_le heps_le
   have hqRadius : 6 * (q : Real) < d.phaseRadius R := by
     have haRatio : 6 * aq < d.ratio / 4 := by
-      nlinarith [d.ratio_pos]
+      nlinarith only [haqRatio, d.ratio_pos]
     calc
       6 * (q : Real) = (6 * aq) * hd.mu R := by
         change 6 * qReal = _
@@ -325,28 +327,28 @@ theorem exists_phase_scale_of_chartBounds
         dsimp only [accelBound]
         field_simp [ne_of_gt hden]
   have hlinear : 18 * C * qReal ≤ 1 := by
-    nlinarith [mul_nonneg hC hqReal.le]
+    nlinarith only [hqProd, hqReal.le, mul_nonneg hC hqReal.le]
   have hmul : 0 ≤ qReal * (1 - 18 * C * qReal) :=
     mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
   have hqAcc : 3 * C1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real) := by
     change 3 * C * (2 * qReal) ^ 2 ≤ (2 / 3 : Real) * qReal
-    nlinarith
-  have herrOut : PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)) < T := by
+    nlinarith only [hmul]
+  have herrOut : err q < T := by
     calc
-      PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)) < T / 2 := herrHalf
+      err q < T / 2 := herrHalf
       _ < T := by exact_mod_cast (half_lt_self hTReal)
   have hinvErr :
-      N * (T - PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)))⁻¹ *
-          PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)) < 1 / 24 := by
-    let c : NNReal := PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q))
+      N * (T - err q)⁻¹ *
+          err q < 1 / 24 := by
+    let c : NNReal := err q
     have hdenInv : 0 < 48 * (N + 1) :=
       mul_pos (by norm_num) (by positivity)
     have hsmall : c * (48 * (N + 1)) < T := by
       apply (lt_div_iff₀ hdenInv).mp
       simpa only [c, epsInv] using herrQ
     have hfac : 24 * N + 1 ≤ 48 * (N + 1) := by
-      nlinarith [N.2]
+      nlinarith only [N.2]
     have hcFac : c * (24 * N + 1) < T :=
       (mul_le_mul_of_nonneg_left hfac c.2).trans_lt hsmall
     have honeFac : (1 : NNReal) ≤ 24 * N + 1 :=
@@ -371,25 +373,23 @@ theorem exists_phase_scale_of_chartBounds
     exact (lt_div_iff₀ (by norm_num : (0 : NNReal) < 24)).2 <| by
       simpa only [mul_comm] using hnum
   have herrReal :
-      (PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)) : Real) < (T : Real) / 2 := by
+      (err q : Real) < (T : Real) / 2 := by
     exact_mod_cast herrHalf
   have hmargin : (T : Real) / 2 ≤
-      ((T - PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)) : NNReal) : Real) := by
+      ((T - err q : NNReal) : Real) := by
     rw [NNReal.coe_sub herrOut.le]
-    linarith
+    linarith only [herrReal]
   have hδlower : aδ * hd.mu R ≤
-      ((T - PhaseFlow.phaseErr (chartPhaseK (X.obj j).metric b (2 * q)) : NNReal) : Real) *
+      ((T - err q : NNReal) : Real) *
         ((q : Real) / 2) := by
     calc
       aδ * hd.mu R = ((T : Real) / 2) * (qReal / 2) := by
         dsimp only [aδ, qReal]
         ring
-      _ ≤ ((T - PhaseFlow.phaseErr
-              (chartPhaseK (X.obj j).metric b (2 * q)) : NNReal) : Real) *
+      _ ≤ ((T - err q : NNReal) : Real) *
           (qReal / 2) :=
         mul_le_mul_of_nonneg_right hmargin (div_nonneg hqReal.le (by norm_num))
-      _ = ((T - PhaseFlow.phaseErr
-              (chartPhaseK (X.obj j).metric b (2 * q)) : NNReal) : Real) *
+      _ = ((T - err q : NNReal) : Real) *
           ((q : Real) / 2) := rfl
   exact ⟨q, rfl, hqRadius, hqAcc, herrOut, hinvErr, hδlower⟩
 

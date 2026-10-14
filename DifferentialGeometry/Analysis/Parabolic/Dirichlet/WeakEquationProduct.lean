@@ -467,6 +467,37 @@ private theorem weak_form_integrand_eq
   rw [hq', hb]
   ring
 
+private theorem integral_eq_sum_integral_sub_of_weak_form
+    {Z ι κ : Type*} [MeasurableSpace Z] [Fintype ι] [Fintype κ]
+    {ν : Measure Z} {f F R : Z → ℝ} {Q : ι → κ → Z → ℝ}
+    (hf : Integrable f ν) (hF : Integrable F ν)
+    (hQ : ∀ i j, Integrable (Q i j) ν)
+    (heq : ∀ p, f p = F p + R p - ∑ i, ∑ j, Q i j p)
+    (hw : (∫ p, f p ∂ν) = 0) :
+    (∫ p, F p ∂ν) = (∑ i, ∑ j, ∫ p, Q i j p ∂ν) - ∫ p, R p ∂ν := by
+  have hrow (i) : Integrable (fun p => ∑ j, Q i j p) ν :=
+    integrable_finsetSum Finset.univ fun j _ => hQ i j
+  have hsum : Integrable (fun p => ∑ i, ∑ j, Q i j p) ν :=
+    integrable_finsetSum Finset.univ fun i _ => hrow i
+  have hR : Integrable R ν := by
+    refine ((hf.add hsum).sub hF).congr (Filter.Eventually.of_forall fun p => ?_)
+    change f p + (∑ i, ∑ j, Q i j p) - F p = R p
+    rw [heq]
+    simp only [sub_add_cancel, add_sub_cancel_left]
+  have hFR : Integrable (fun p => F p + R p) ν := hF.add hR
+  have hi : (∫ p, f p ∂ν) =
+      (∫ p, F p ∂ν) + (∫ p, R p ∂ν) - ∑ i, ∑ j, ∫ p, Q i j p ∂ν := by
+    calc
+      _ = (∫ p, F p + R p - ∑ i, ∑ j, Q i j p ∂ν) :=
+        integral_congr_ae (Filter.Eventually.of_forall heq)
+      _ = _ := by
+        rw [integral_sub hFR hsum, integral_add hF hR,
+          integral_finsetSum Finset.univ (fun i _ => hrow i)]
+        congr 1
+        exact Finset.sum_congr rfl fun i _ =>
+          integral_finsetSum Finset.univ (fun j _ => hQ i j)
+  exact eq_sub_iff_add_eq.mpr (sub_eq_zero.mp (hi.symm.trans hw))
+
 theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -515,7 +546,9 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
       (∑ i, ∑ j, ∫ p, A i j p * V i p *
         fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, L p * φ p ∂ν := by
   intro x ρ A B U V L ν
-  let Q := fun i j p => A i j p * V i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1)
+  let Q : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) →
+      (ℝ × EuStd) → ℝ :=
+    fun i j p => A i j p * V i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1)
   let f := fun p : ℝ × EuStd => ρ p * (U p * fderiv ℝ φ p (1, 0)) +
       (ρ p * ((1 / 2 : ℝ) * traceTimeDerivMetric (I := I_hs) G.metric p.1 (x p.2) *
           (U p * φ p)) -
@@ -524,12 +557,13 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
             fderiv ℝ (fun y => φ (p.1, y)) p.2 (EuclideanSpace.single j 1)) * ρ p -
               B i p * ρ p * φ p)) -
         ρ p * U p * (a p.1 * φ p))
-  have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
-    Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hΩ₀Ω le_rfl)
   let : IsFiniteMeasure (volume.restrict Ω₀) := by
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
     exact (measure_mono (hΩ₀Ω.trans subset_closure)).trans_lt hΩc.measure_lt_top
+  have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) := by
+    dsimp only [ν]
+    exact Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hΩ₀Ω le_rfl)
   obtain ⟨_, h₀, h₁, h₂, h₃⟩ := local_spacetime_weak_form_terms_memLp hG hreg X α
     (hXcont.mono (Set.prod_mono Subset.rfl (subset_univ _))) hacont
     hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) φ
@@ -539,45 +573,29 @@ theorem IsWeakEvolutionSolution.integral_spacetime_test_divergence
   have hf : Integrable f ν :=
     ((h₀.add ((h₁.sub (memLp_finsetSum Finset.univ (fun i _ => h₂ i))).sub h₃)).mono_measure
       hmeasure).integrable (by norm_num)
-  have hA (i j) : MemLp (A i j) ∞ ν := by
+  have hA (i j : Fin (Module.finrank ℝ EuN)) : MemLp (A i j) ∞ ν := by
     have hb := weightedInvGramOnEuclid_family_memLp_top hG isCompact_Icc hreg α
-      hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i j (volume.prod volume)
+      hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i j
+      ((volume : Measure ℝ).prod (volume : Measure EuStd))
     rw [← Measure.prod_restrict] at hb
     exact hb.mono_measure hmeasure
-  have hQ (i j) : Integrable (Q i j) ν := by
+  have hQ (i j : Fin (Module.finrank ℝ EuN)) : Integrable (Q i j) ν := by
     have hd : MemLp (fun p => fderiv ℝ φ p (0, EuclideanSpace.single j 1)) ∞ ν :=
       ((hφ.continuous_fderiv (by norm_num)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
         (hφc.fderiv_apply ℝ (0, EuclideanSpace.single j 1)) ν
-    have hprod := ((Lp.memLp (V i)).mono_measure hmeasure).fun_mul
-      (r := 2) (hA i j)
-    have hfull := (hd.fun_mul (r := 2) hprod).integrable (by norm_num)
-    exact hfull.congr (Filter.Eventually.of_forall fun p => by
-      dsimp only [Q]
-      ring)
-  have hQsum : Integrable (fun p => ∑ i, ∑ j, Q i j p) ν :=
-    integrable_finsetSum Finset.univ fun i _ => integrable_finsetSum Finset.univ fun j _ => hQ i j
+    have hprod : MemLp (fun p : ℝ × EuStd => A i j p * V i p) 2 ν :=
+      (hA i j).fun_mul (p := ∞) (q := 2) (r := 2)
+        ((Lp.memLp (V i)).mono_measure hmeasure)
+    exact (hprod.fun_mul (p := 2) (q := ∞) (r := 2) hd).integrable (by norm_num)
   have heq (p) : f p = ρ p * U p * fderiv ℝ φ p (1, 0) + L p * φ p - ∑ i, ∑ j, Q i j p := by
-    dsimp only [f, L, Q, ρ, A, B, U, V, x]
+    dsimp only [f, L, Q]
     rw [weak_form_integrand_eq]
     simp only [fderiv_spatial_slice_apply (hφ.differentiable (by norm_num))]
     rfl
-  have hL : Integrable (fun p => L p * φ p) ν := by
-    refine ((hf.add hQsum).sub htime).congr (Filter.Eventually.of_forall fun p => ?_)
-    change f p + (∑ i, ∑ j, Q i j p) - ρ p * U p * fderiv ℝ φ p (1, 0) = L p * φ p
-    rw [heq]
-    ring
   have hw := hu.integral_spacetime_test_interior hXcont hacont α hΩ hΩc hΩs hφ hφc
     hΩ₀ hΩ₀Ω ht₀ ht₁ hφi
   change (∫ p, f p ∂ν) = 0 at hw
-  simp_rw [heq] at hw
-  have htimeL : Integrable (fun p => ρ p * U p * fderiv ℝ φ p (1, 0) + L p * φ p) ν := htime.add hL
-  rw [integral_sub htimeL hQsum, integral_add htime hL,
-    integral_finsetSum Finset.univ (fun i _ => integrable_finsetSum Finset.univ (fun j _ => hQ i j))] at hw
-  have hsum : (∑ i, ∫ p, ∑ j, Q i j p ∂ν) = ∑ i, ∑ j, ∫ p, Q i j p ∂ν := by
-    apply Finset.sum_congr rfl
-    intro i hi
-    exact integral_finsetSum Finset.univ (fun j _ => hQ i j)
-  rw [hsum] at hw
-  linarith
+  exact integral_eq_sum_integral_sub_of_weak_form (Q := Q)
+    (R := fun p => L p * φ p) hf htime hQ heq hw
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

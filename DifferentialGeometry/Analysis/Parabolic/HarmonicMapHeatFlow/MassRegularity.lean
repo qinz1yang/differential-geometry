@@ -157,9 +157,11 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
                 p.1).symm.toContinuousLinearMap (dir a))) : TangentBundle I M))
         (Metric.ball 0 R ×ˢ (Set.univ : Set M)) := by
     intro a
-    simpa only [P] using
-      harmonicMapFlowSpectralCoefficient_contMDiff (I := I) (M := M) q S (dir a)
-  choose rad hrad hsec using hdir
+    exact harmonicMapFlowSpectralCoefficient_contMDiff (I := I) (M := M) q S (dir a)
+  let rad := fun a : Option {i // i ∈ S} ↦ (hdir a).choose
+  have hrad : ∀ a : Option {i // i ∈ S}, 0 < rad a :=
+    fun a ↦ (hdir a).choose_spec.1
+  have hsec := fun a : Option {i // i ∈ S} ↦ (hdir a).choose_spec.2
   let R : ℝ := (Finset.univ : Finset (Option {i // i ∈ S})).inf'
     Finset.univ_nonempty rad
   have hR : 0 < R := by
@@ -170,7 +172,7 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
   have hRle : ∀ a : Option {i // i ∈ S}, R ≤ rad a := by
     intro a
     dsimp only [R]
-    exact Finset.inf'_le (s := Finset.univ) (f := rad) (by simp)
+    exact Finset.inf'_le (s := Finset.univ) (f := rad) (Finset.mem_univ a)
   let D : Set (EuclideanSpace ℝ {i // i ∈ S} × M) :=
     Metric.ball 0 R ×ˢ (Set.univ : Set M)
   have hsecR : ∀ a : Option {i // i ∈ S},
@@ -202,9 +204,8 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
             TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
           (harmonicMapFlowSpectralMap (I := I) (M := M) q S p.2 p.1)
           (q.inner (harmonicMapFlowSpectralMap (I := I) (M := M) q S p.2 p.1))) D := by
-    with_unfolding_all
-      exact (q.contMDiff.of_le (by simp)).comp_contMDiffOn
-        (hmap.of_le (by norm_num))
+    exact (q.contMDiff.of_le (by simp)).comp_contMDiffOn
+      (hmap.of_le (by decide))
   have hcoeff : ∀ i j : {i // i ∈ S}, ContMDiffOn P 𝓘(ℝ) (1 : ℕ∞)
       (fun p : EuclideanSpace ℝ {i // i ∈ S} × M ↦
         harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S p.1 p.2 (b i) (b j)) D := by
@@ -216,8 +217,8 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
       (E₃ := fun _ : M ↦ ℝ)
       (b := fun p : EuclideanSpace ℝ {i // i ∈ S} × M ↦
         harmonicMapFlowSpectralMap (I := I) (M := M) q S p.2 p.1) hmetric
-      ((hsecR (some i)).of_le (by norm_num))
-      ((hsecR (some j)).of_le (by norm_num))
+      ((hsecR (some i)).of_le (by decide))
+      ((hsecR (some j)).of_le (by decide))
     intro p hp
     have hat := happ p hp
     rw [Bundle.contMDiffWithinAt_totalSpace] at hat
@@ -226,10 +227,10 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
       Bundle.Trivial.trivialization_apply] at hraw
     apply hraw.congr
     · intro y hy
-      simpa only [dir] using
+      exact
         harmonicMapFlowSpectralMassPointwise_mfderiv_apply (I := I) (M := M)
           q S y.1 (b i) (b j) y.2
-    · simpa only [dir] using
+    · exact
         harmonicMapFlowSpectralMassPointwise_mfderiv_apply (I := I) (M := M)
           q S p.1 (b i) (b j) p.2
   have hsum : ContMDiffOn P
@@ -242,10 +243,9 @@ theorem harmonicMapFlowSpectralMassPointwise_contMDiff
     refine contMDiffOn_finsetSum (fun j _ ↦ ?_)
     exact (hcoeff i j).smul contMDiffOn_const
   refine ⟨R, hR, ?_⟩
-  simpa only [P, D] using hsum.congr (by
+  exact hsum.congr (by
     intro p hp
-    simpa only [b] using
-      (harmonicMapFlowBilin_eq_sum {i // i ∈ S}
+    exact (harmonicMapFlowBilin_eq_sum {i // i ∈ S}
         (harmonicMapFlowSpectralMassPointwise (I := I) (M := M) q S p.1 p.2)))
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M]

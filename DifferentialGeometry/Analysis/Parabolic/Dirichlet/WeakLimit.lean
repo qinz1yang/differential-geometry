@@ -398,8 +398,7 @@ private theorem dirichlet_weak_limit_identity_basis
     let w : EuclideanSpace ℝ s := EuclideanSpace.single j 1
     let J := smoothDirichletBasisFinIncl s
     have hw : J w = smoothDirichletBasisFunction q i := by
-      simpa only [s, j, w, J] using
-        smoothDirichletBasisFinIncl_single s i him
+      exact smoothDirichletBasisFinIncl_single s i him
     have hv : smoothToH1ComplDirichlet q (J w) = v := by
       rw [hw]
     have hmassIntegrable :=
@@ -445,14 +444,14 @@ private theorem dirichlet_weak_limit_identity_basis
       rw [intervalIntegrable_iff_integrableOn_Icc_of_le hT.le]
       change Integrable (fun t ↦ dη t * dirichletMass (G.metric t)
         (J (γ (φ m) t)) (J w)) (volume.restrict (Icc (0 : ℝ) T))
-      simpa only [timeMeasure] using hmassIntegrable.congr hmassEq
+      exact hmassIntegrable.congr hmassEq
     have hvariationInt : IntervalIntegrable
         (fun t ↦ η t * dirichletMassVariation G.metric t
           (J (γ (φ m) t)) (J w)) volume 0 T := by
       rw [intervalIntegrable_iff_integrableOn_Icc_of_le hT.le]
       change Integrable (fun t ↦ η t * dirichletMassVariation G.metric t
         (J (γ (φ m) t)) (J w)) (volume.restrict (Icc (0 : ℝ) T))
-      simpa only [timeMeasure] using hvariationIntegrable.congr hvariationEq
+      exact hvariationIntegrable.congr hvariationEq
     have hweakInt : IntervalIntegrable
         (fun t ↦ η t * dirichletWeakForm (G.metric t) (X t) (a t)
           (J (γ (φ m) t)) (J w)) volume 0 T := by
@@ -460,13 +459,13 @@ private theorem dirichlet_weak_limit_identity_basis
       change Integrable (fun t ↦ η t *
         dirichletWeakForm (G.metric t) (X t) (a t)
           (J (γ (φ m) t)) (J w)) (volume.restrict (Icc (0 : ℝ) T))
-      simpa only [timeMeasure] using hweakIntegrable.congr hweakEq
+      exact hweakIntegrable.congr hweakEq
     have hgalerkin := dirichletGalerkin_integrated_weak_identity hG hT.le hreg
       (fun k : s ↦ smoothDirichletBasisFunction q k) X a
       (hγcont (φ m)) (hγweak (φ m)) w η dη hηcont hηderiv hηT
-      (by simpa only [J, s, smoothDirichletBasisFinIncl] using hmassInt)
-      (by simpa only [J, s, smoothDirichletBasisFinIncl] using hvariationInt)
-      (by simpa only [J, s, smoothDirichletBasisFinIncl] using hweakInt)
+      hmassInt
+      hvariationInt
+      hweakInt
     have hgalerkin' :
         -(∫ t in (0 : ℝ)..T, dη t * dirichletMass (G.metric t)
             (J (γ (φ m) t)) (J w)) -
@@ -477,28 +476,28 @@ private theorem dirichlet_weak_limit_identity_basis
           ∫ t in (0 : ℝ)..T, η t *
             dirichletWeakForm (G.metric t) (X t) (a t)
               (J (γ (φ m) t)) (J w) := by
-      simpa only [J, s, smoothDirichletBasisFinIncl] using hgalerkin
+      exact hgalerkin
     have hmassIntegral :
         (∫ t in (0 : ℝ)..T, dη t * dirichletMass (G.metric t)
           (J (γ (φ m) t)) (J w)) =
         ∫ t in Icc (0 : ℝ) T, dη t * massForm t (U (φ m) t) v := by
       rw [intervalIntegral.integral_of_le hT.le,
         ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-      simpa only [timeMeasure] using integral_congr_ae hmassEq.symm
+      exact integral_congr_ae hmassEq.symm
     have hvariationIntegral :
         (∫ t in (0 : ℝ)..T, η t * dirichletMassVariation G.metric t
           (J (γ (φ m) t)) (J w)) =
         ∫ t in Icc (0 : ℝ) T, η t * variationForm t (U (φ m) t) v := by
       rw [intervalIntegral.integral_of_le hT.le,
         ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-      simpa only [timeMeasure] using integral_congr_ae hvariationEq.symm
+      exact integral_congr_ae hvariationEq.symm
     have hweakIntegral :
         (∫ t in (0 : ℝ)..T, η t * dirichletWeakForm (G.metric t) (X t) (a t)
           (J (γ (φ m) t)) (J w)) =
         ∫ t in Icc (0 : ℝ) T, η t * weakForm t (U (φ m) t) v := by
       rw [intervalIntegral.integral_of_le hT.le,
         ← MeasureTheory.integral_Icc_eq_integral_Ioc]
-      simpa only [timeMeasure] using integral_congr_ae hweakEq.symm
+      exact integral_congr_ae hweakEq.symm
     have hinitial : dirichletMass (G.metric 0)
         (J (γ (φ m) 0)) (J w) =
         initialForm (smoothToLpDirichlet q
@@ -523,8 +522,7 @@ private theorem dirichlet_weak_limit_identity_basis
   have hleftLimit := (hmassLimit.neg.sub hvariationLimit).sub hinitialLimit
   have hleftAsRight := hleftLimit.congr' hsequenceIdentity
   have hidentity := tendsto_nhds_unique hleftAsRight hweakLimit
-  simpa only [massForm, variationForm, weakForm, initialForm, v,
-    ContinuousLinearMap.flip_apply] using hidentity
+  exact hidentity
 
 private theorem exists_uniform_dirichlet_integrated_weak_solution_aux
     {q : SmoothRiemannianMetric (I_half n) M}

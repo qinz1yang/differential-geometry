@@ -107,6 +107,32 @@ theorem exists_pos_parameterDerivativeHsPi_contraction_radius
     _ ≤ K * (C * (Real.sqrt T + (1 + T) * r / 4)) + Real.sqrt T * B := by gcongr
     _ = _ := by ring
 
+private theorem principal_coefficient_mul_le
+    (m c z α r x : ℝ) (hm : 0 ≤ m) (hc : 0 ≤ c) (hz : 0 ≤ z)
+    (hx : x ≤ α * r) :
+    m * (c * x) * z ≤ (m * c * z * α) * r := by
+  calc
+    _ ≤ m * (c * (α * r)) * z :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hx hc) hm) hz
+    _ = _ := by ring
+
+private theorem contraction_of_drift_bound
+    {A K C B r T a d : ℝ} (hK : 0 ≤ K)
+    (ha : a ≤ C * (Real.sqrt T + (1 + T) * r / 4))
+    (hd : d ≤ K * a + Real.sqrt T * B)
+    (hsmall : A * r * (1 + T) + Real.sqrt (1 + T) *
+      ((K * C) * (Real.sqrt T + (1 + T) * r / 4) + B * Real.sqrt T) < 1) :
+    A * r * (1 + T) + Real.sqrt (1 + T) * d < 1 := by
+  apply lt_of_le_of_lt _ hsmall
+  apply add_le_add le_rfl
+  apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
+  calc
+    _ ≤ K * a + Real.sqrt T * B := hd
+    _ ≤ K * (C * (Real.sqrt T + (1 + T) * r / 4)) + Real.sqrt T * B :=
+      add_le_add (mul_le_mul_of_nonneg_left ha hK) le_rfl
+    _ = _ := by ring
+
 theorem exists_pos_parameterDerivativeH0Pi_contraction_radius
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (Cα C : ℝ≥0) {R : ℝ} (hR : 0 < R) :
@@ -135,33 +161,25 @@ theorem exists_pos_parameterDerivativeH0Pi_contraction_radius
   let A : ℝ≥0 := ‖M‖₊ * ‖c‖₊ * ‖Z.comp (parameterSecondDerivativeHs g 0)‖₊ * Cα
   let K := ‖M‖ * ‖c‖ * ‖D‖ * ‖D₀‖
   let B := ‖M‖ * ‖c‖ * ‖d‖ * ‖D₀‖
+  have hK : 0 ≤ K :=
+    mul_nonneg (mul_nonneg (mul_nonneg (norm_nonneg M) (norm_nonneg c))
+      (norm_nonneg D)) (norm_nonneg D₀)
+  have hB : 0 ≤ B :=
+    mul_nonneg (mul_nonneg (mul_nonneg (norm_nonneg M) (norm_nonneg c))
+      (norm_nonneg d)) (norm_nonneg D₀)
   obtain ⟨δ, hδ, hδR, hδ1, hsmall⟩ := exists_pos_contraction_radius
-    A (K * C) B A.coe_nonneg (by positivity) (by positivity) hR
+    A (K * C) B A.coe_nonneg (mul_nonneg hK C.coe_nonneg) hB hR
   refine ⟨δ, hδ, hδR, hδ1, ?_⟩
   intro r T hT hTr hrδ a₂ hclose hnorm hl
   have hr : 0 ≤ r := hT.le.trans hTr
   let C2 : ℝ≥0 := A * ⟨r, hr⟩
-  have hbound : ∀ᵐ t ∂timeMeasure T,
-      ‖parameterPrincipalOperatorH0Pi (ι := ι) g (J (a₂ t))‖ ≤ C2 := by
+  refine ⟨C2, ?_, ?_⟩
+  ·
     filter_upwards [hclose] with t ht
-    calc
-      _ ≤ ‖M‖ * (‖c‖ * ‖J (a₂ t) - q‖) * ‖Z.comp (parameterSecondDerivativeHs g 0)‖ :=
-        norm_parameterPrincipalOperatorH0Pi_le g (J (a₂ t))
-      _ ≤ ‖M‖ * (‖c‖ * (Cα * r)) * ‖Z.comp (parameterSecondDerivativeHs g 0)‖ := by gcongr
-      _ = C2 := by
-        change ‖M‖ * (‖c‖ * (Cα * r)) * ‖Z.comp (parameterSecondDerivativeHs g 0)‖ =
-          (‖M‖ * ‖c‖ * ‖Z.comp (parameterSecondDerivativeHs g 0)‖ * Cα) * r
-        ring
-  refine ⟨C2, hbound, ?_⟩
-  have hn : ‖hl.toLp (fun t => parameterDriftOperatorH0Pi (ι := ι) g (a₂ t))‖ ≤
-      K * ‖a₂‖ + Real.sqrt T * B := norm_toLp_parameterDriftOperatorH0Pi_le g a₂
-  apply lt_of_le_of_lt _ (hsmall hT.le hTr hrδ)
-  change (A : ℝ) * r * (1 + T) + _ ≤ _
-  apply add_le_add le_rfl
-  apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
-  calc
-    _ ≤ K * ‖a₂‖ + Real.sqrt T * B := hn
-    _ ≤ K * (C * (Real.sqrt T + (1 + T) * r / 4)) + Real.sqrt T * B := by gcongr
-    _ = _ := by ring
+    exact (norm_parameterPrincipalOperatorH0Pi_le (ι := ι) g (J (a₂ t))).trans
+      (principal_coefficient_mul_le ‖M‖ ‖c‖ ‖Z.comp (parameterSecondDerivativeHs g 0)‖
+        Cα r ‖J (a₂ t) - q‖ (norm_nonneg M) (norm_nonneg c) (norm_nonneg _) ht)
+  · have hn := norm_toLp_parameterDriftOperatorH0Pi_le (ι := ι) g a₂
+    exact contraction_of_drift_bound hK hnorm hn (hsmall hT.le hTr hrδ)
 
 end AddCircle

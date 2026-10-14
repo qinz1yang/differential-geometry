@@ -25,19 +25,21 @@ private theorem radius_bound
     field_simp
   have hd2 : d ^ 2 ≤ r ^ 2 / 16 := by
     have hh := (sq_le_sq₀ hd (by positivity : 0 ≤ r / 4)).mpr hdist
-    nlinarith
-  have hQ2 : Q ^ 2 ≤ 4 := by nlinarith
+    nlinarith only [hh]
+  have hQ2 : Q ^ 2 ≤ 4 := by nlinarith only [hQ, hQtwo]
   have hpart : Q ^ 2 * d ^ 2 ≤ r ^ 2 / 4 := by
     have hh := mul_le_mul hQ2 hd2 (sq_nonneg d) (by norm_num : (0 : ℝ) ≤ 4)
-    nlinarith
+    nlinarith only [hh]
   have htail : 8 * Q * b ^ 4 * R ≤ r ^ 2 / 2 := by
     have hh := mul_le_mul_of_nonneg_right hQtwo (by positivity : 0 ≤ 8 * b ^ 4 * R)
-    nlinarith
+    nlinarith only [hh, hsmall]
   have htotal : Q ^ 2 * d ^ 2 + 8 * Q * b ^ 4 * R < r ^ 2 := by
-    nlinarith [sq_pos_of_pos hr]
+    linarith only [hpart, htail, sq_pos_of_pos hr]
   have hnn := mul_nonneg (Real.sqrt_nonneg b)
     (Real.sqrt_nonneg (Q * (Q * (d ^ 2 / b) + 8 * b ^ 3 * R)))
-  nlinarith
+  apply (sq_lt_sq₀ hnn hr.le).mp
+  rw [hsquare]
+  exact htotal
 
 section ComparisonCurve
 

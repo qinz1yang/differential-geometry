@@ -257,6 +257,23 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
+private theorem rescale_unit_factor (r d : ℝ) (hr : r ≠ 0) (hd : d ≠ 0) :
+    r⁻¹ ^ 2 * ((r / d) ^ 2 * d ^ 2) = 1 := by
+  field_simp [hr, hd] <;> ring
+
+private theorem rescale_length_inverse (r d : ℝ) (hr : r ≠ 0) (hd : d ≠ 0) :
+    r / d = (r⁻¹ * d)⁻¹ := by
+  field_simp [hr, hd] <;> ring
+
+private theorem rescale_radius_factor (R r d z : ℝ) (hr : r ≠ 0) (hd : d ≠ 0) :
+    R / r * (r / d * z) = R / d * z := by
+  field_simp [hr, hd] <;> ring
+
+private theorem radial_alignment_increment (c a dx dy di ux uy : ℝ) :
+    c * (dy - dx) - a * (uy - ux) =
+      (c * (dy - di) - a * uy) - (c * (dx - di) - a * ux) := by
+  ring
+
 /-- **The original edge test in physical form.** For `x ∈ B(j, 100Δρ(j))`, `y ∈ B(j, 1000Δρ(j))`
 with `d(x, y) > 100Δρ(j)` and a minimizing initial velocity `v` from `x` to `y` (as produced by
 `exists_rescaled_minimizing_SGP2_BAUGP`): `|dη_j(v) − (u_j(y) − u_j(x))| < σ ρ(j)⁻¹ d(x, y)`. -/
@@ -292,13 +309,15 @@ theorem EdgeFamilyOn.test_phys_KC3_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β
   set r := (ρ j)⁻¹ * d with hrdef
   have hrpos : 0 < r := by positivity
   have hct : ρ j / d * r = 1 := by rw [hrdef]; field_simp
-  have hcr : ρ j / d = r⁻¹ := by rw [hrdef]; field_simp
+  have hcr : ρ j / d = r⁻¹ := by
+    rw [hrdef]
+    exact rescale_length_inverse _ _ hr.ne' hd.ne'
   have hw1 : (ρ j)⁻¹ ^ 2 * g.inner x ((ρ j / d) • v) ((ρ j / d) • v) = 1 := by
     rw [gInner_smul_self, hvv]
-    field_simp
+    exact rescale_unit_factor _ _ hr.ne' hd.ne'
   have hsm : mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x ((ρ j / d) • v) =
       r⁻¹ * mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x v := by
-    rw [map_smul, smul_eq_mul, hcr]
+    rw [(mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x).map_smul, smul_eq_mul, hcr]
   suffices hT' : |mvfderiv 𝓘(ℝ, E3) (F.coord_BAUGA j) x ((ρ j / d) • v) -
       (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x) / r| < σc by
     rw [hsm] at hT'
@@ -367,7 +386,9 @@ theorem egp04_zero_saturation_KC3_BAUGP
         (P.zero.zero k hk).radius / ρ i * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v ∧
       1 - (σc + (3 * (7 * b / 4) + 2 * E) / (400 * Δ - 4 * b)) ≤
         a₀ * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x v := by
-  have hΔ0 : 0 < Δ := by linarith
+  let D₀ := mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x
+  let Dᵢ := mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord_BAUGA i) x
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
   have hrx := hρ x
   have hE0 : 0 ≤ E := (abs_nonneg _).trans (hal i (mem_ball_self (by positivity))).le
@@ -381,9 +402,9 @@ theorem egp04_zero_saturation_KC3_BAUGP
     simpa only [one_div] using hbL
   have hbΔ : b * (1000 * (1000000 * Δ)) ≤ 1 := by
     rw [le_div_iff₀ (by positivity)] at hbL
-    linarith
+    exact hbL
   have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
-  have hb1 : 5 * b ≤ Δ := by linarith
+  have hb1 : 5 * b ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
   have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
   have habs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> simp
   have h400 : |400 * Δ * a₀| = 400 * Δ := by
@@ -392,7 +413,7 @@ theorem egp04_zero_saturation_KC3_BAUGP
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a₀) (by
       change |400 * Δ * a₀| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
       rw [h400]
-      linarith)
+      linarith only [hbinv, hxiR, hb1, hΔ0])
   change (ρ i)⁻¹ * dist y i < |400 * Δ * a₀| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b at hyR
   change abs ((ρ i)⁻¹ * dist x y - |400 * Δ * a₀|) < 3 * b at hyd
   rw [hψx, hψx] at hyu
@@ -400,40 +421,41 @@ theorem egp04_zero_saturation_KC3_BAUGP
   -- the lift data in reference units
   obtain ⟨d, hd⟩ : ∃ d, d = dist x y := ⟨_, rfl⟩
   obtain ⟨r, hr⟩ : ∃ r, r = (ρ i)⁻¹ * d := ⟨_, rfl⟩
-  have hr1 : 400 * Δ - 3 * b < r := by rw [hr, hd]; linarith [(abs_lt.mp hyd).1]
-  have hr2 : r < 400 * Δ + 3 * b := by rw [hr, hd]; linarith [(abs_lt.mp hyd).2]
-  have hdeq : d = ρ i * r := by rw [hr]; field_simp
+  have hr1 : 400 * Δ - 3 * b < r := by rw [hr, hd]; linarith only [(abs_lt.mp hyd).1]
+  have hr2 : r < 400 * Δ + 3 * b := by rw [hr, hd]; linarith only [(abs_lt.mp hyd).2]
+  have hdeq : d = ρ i * r := by
+    rw [hr, ← mul_assoc, mul_inv_cancel₀ hri.ne', one_mul]
   have hA : 400 * Δ - 2 * b < a₀ * (egpRaw_BAUGP P.edgeB i y - egpRaw_BAUGP P.edgeB i x) := by
     have h := abs_lt.mp hyu
     rcases ha₀ with rfl | rfl
-    · linarith [h.1]
-    · linarith [h.2]
+    · linarith only [h.1]
+    · linarith only [h.2]
   obtain ⟨hD, hD1, hD2, hV⟩ := egp04_zero_lift_arith_KC3 hb0 hb1 hr1 hr2 hA
   -- the domains of the two original tests and of (ER0)
-  have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by linarith
+  have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by linarith only [hyR, hxiR, hb1]
   have hyi : dist y i < 441 * Δ * ρ i := by
     rw [inv_mul_lt_iff₀ hri] at hyiR
-    linarith
+    linarith only [hyiR]
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hxi : dist x i < 20 * Δ * ρ i := hx
-  have hx100 : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hy1000 : y ∈ ball i (1000 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hy600 : y ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hrd : 399 * Δ < r := by linarith
+  have hx100 : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
+  have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith only [hxi, hΔρi])
+  have hy1000 : y ∈ ball i (1000 * Δ * ρ i) := mem_ball.mpr (by linarith only [hyi, hΔρi])
+  have hy600 : y ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith only [hyi, hΔρi])
+  have hrd : 399 * Δ < r := by linarith only [hr1, hb1, hΔ0]
   have hρΔ : ρ i ≤ Δ * ρ i := le_mul_of_one_le_left hri.le hΔ
   have hd399 : 399 * Δ * ρ i < d := by
     rw [hdeq]
     have h := mul_lt_mul_of_pos_left hrd hri
     linarith only [h]
-  have hsep : 100 * Δ * ρ i < dist x y := by rw [← hd]; linarith
+  have hsep : 100 * Δ * ρ i < dist x y := by rw [← hd]; linarith only [hd399, hΔρi]
   -- one minimizing segment and the two original tests along it
   obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_SGP2_BAUGP g hmetric x y
   have Ti := P.edgeB.test_phys_KC3_BAUGP hi hx100 hy1000 hsep hvv (hgeo (ρ i) hri)
   rw [← hd, ← hr] at Ti
   have hσc0 : 0 < σc := by
     have h0 := (abs_nonneg _).trans_lt Ti
-    have hr0 : 0 < r := by linarith
+    have hr0 : 0 < r := by linarith only [hrd, hΔ0]
     exact pos_of_mul_pos_left h0 hr0.le
   have hρd : ρ x < dist x y := by
     rw [← hd]
@@ -443,7 +465,7 @@ theorem egp04_zero_saturation_KC3_BAUGP
     simpa only [one_div] using hζL
   have hdζ : dist x y < ζ⁻¹ * ρ x := by
     rw [← hd, hdeq]
-    have h1' : ρ i * r < ρ i * (401 * Δ) := mul_lt_mul_of_pos_left (by linarith) hri
+    have h1' : ρ i * r < ρ i * (401 * Δ) := mul_lt_mul_of_pos_left (by linarith only [hr2, hb1, hΔ0]) hri
     have h2' : (1000 * (1000000 * Δ)) * (99 / 100 * ρ i) ≤ ζ⁻¹ * ρ x :=
       mul_le_mul hζinv hρx1.le (by positivity) (by positivity)
     linarith only [h1', h2', hΔρi]
@@ -455,7 +477,8 @@ theorem egp04_zero_saturation_KC3_BAUGP
       a₀ * (egpRaw_BAUGP P.edgeB i y - egpRaw_BAUGP P.edgeB i x)| < 2 * E := by
     have he : (ρ i)⁻¹ * (dist k y - dist k x) - a₀ * (egpRaw_BAUGP P.edgeB i y - egpRaw_BAUGP P.edgeB i x) =
         ((ρ i)⁻¹ * (dist k y - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i y) -
-          ((ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x) := by ring
+          ((ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x) :=
+      radial_alignment_increment _ _ _ _ _ _ _
     rw [he]
     calc _ ≤ |(ρ i)⁻¹ * (dist k y - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i y| +
           |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x| := abs_sub _ _
@@ -467,16 +490,18 @@ theorem egp04_zero_saturation_KC3_BAUGP
   have hd0 : 0 < d := by linarith only [hd399, hΔρi]
   refine ⟨hb0, hE0, hσc0, (ρ i / d) • v, ?_, ?_, ?_⟩
   · rw [gInner_smul_self, hvv, ← hd]
-    field_simp
-  · rw [map_smul, smul_eq_mul]
+    exact rescale_unit_factor _ _ hri.ne' hd0.ne'
+  · rw [(D₀).map_smul, smul_eq_mul]
     have he : (P.zero.zero k hk).radius / ρ i *
-        (ρ i / d * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) =
-        (P.zero.zero k hk).radius / d * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v := by
-      field_simp
+        (ρ i / d * D₀ v) =
+        (P.zero.zero k hk).radius / d * D₀ v := by
+      exact rescale_radius_factor _ _ _ _ hri.ne' hd0.ne'
     rw [he]
     exact hl0
-  · rw [map_smul, smul_eq_mul]
-    have hcr : ρ i / d = r⁻¹ := by rw [hr]; field_simp
+  · rw [(Dᵢ).map_smul, smul_eq_mul]
+    have hcr : ρ i / d = r⁻¹ := by
+      rw [hr]
+      exact rescale_length_inverse _ _ hri.ne' hd0.ne'
     rw [hcr]
     exact hli
 

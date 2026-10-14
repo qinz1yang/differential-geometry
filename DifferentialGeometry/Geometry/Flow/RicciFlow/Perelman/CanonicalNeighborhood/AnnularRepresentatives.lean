@@ -106,32 +106,29 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold I3
 
 attribute [local instance] EndAngles.metric
 
-theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
+private theorem tendsto_of_compact_zero
+    {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    (f : X → ℝ) (hf : Continuous f) (x : X)
+    (hzero : ∀ z, f z = 0 → z = x)
+    (y : ℕ → X) (hy : Tendsto (fun i => f (y i)) atTop (𝓝 0)) :
+    Tendsto y atTop (𝓝 x) := by
+  apply (isCompact_univ : IsCompact (univ : Set X)).tendsto_nhds_of_unique_mapClusterPt
+    (Eventually.of_forall fun _ => mem_univ _)
+  intro z _ hz
+  have hcluster := hz.continuousAt_comp hf.continuousAt
+  exact hzero z (eq_of_nhds_neBot (hcluster.clusterPt.mono hy))
+
+private theorem exists_convergent_annular_representatives
     {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
     {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
-    {a b lambda A : ℝ} (ha : 0 < a) (ha1 : a < 1) (h1b : 1 < b)
-    (hd : ∀ i, d i ∈ Ioc 0 ray.length)
-    (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))
-    (hscale : Tendsto (fun i => Real.sqrt
-      (metricScalarAt g (ray.point (d i)) * d i ^ 2)) atTop (𝓝 lambda))
-    (x : ℝ × UniformSpace.Completion angles.quotient) (hx : x.1 ∈ Icc a b)
-    (hA : lambda * Metric.coneDistance
-      (1, (angles.classOf ray : UniformSpace.Completion angles.quotient)) x < A) :
+    {a b : ℝ} (ha : 0 < a) (hab : a < b)
+    (x : ℝ × UniformSpace.Completion angles.quotient) (hx : x.1 ∈ Icc a b) :
     ∃ (y : ℕ → ℝ × UniformSpace.Completion angles.quotient) (w : ℕ → W),
       Tendsto y atTop (𝓝 x) ∧
       (∀ᶠ i in atTop, (y i, w i) ∈ C.relation a b i ∧
-        Metric.coneDistance x (y i) < C.error a b i) ∧
-      Tendsto (fun i => metricDistance
-        (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
-          (ray.point (d i)) (w i)) atTop
-        (𝓝 (lambda * Metric.coneDistance
-          (1, (angles.classOf ray : UniformSpace.Completion angles.quotient)) x)) ∧
-      ∀ᶠ i in atTop, metricDistance
-        (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
-          (ray.point (d i)) (w i) < A := by
+        Metric.coneDistance x (y i) < C.error a b i) := by
   classical
-  have hab : a < b := ha1.trans h1b
   let B := Icc a b × UniformSpace.Completion angles.quotient
   let P : B → ℝ × UniformSpace.Completion angles.quotient := fun z => (z.1.1, z.2)
   let xB : B := (⟨x.1, hx⟩, x.2)
@@ -160,34 +157,58 @@ theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
       (C.error_zero a b ha hab)
     exact hrel.mono fun _ hi => hi.2.le
   have hyB : Tendsto y atTop (𝓝 xB) := by
-    apply (isCompact_univ : IsCompact (univ : Set B)).tendsto_nhds_of_unique_mapClusterPt
-      (Eventually.of_forall fun _ => mem_univ _)
-    intro z _ hz
-    have hc : Continuous (fun z : B => Metric.coneDistance x (P z)) :=
-      Metric.continuous_coneDistance.comp (continuous_const.prodMk hP)
-    have hcluster := hz.continuousAt_comp hc.continuousAt
-    have heq : Metric.coneDistance x (P z) = 0 :=
-      eq_of_nhds_neBot (hcluster.clusterPt.mono hnear)
+    apply tendsto_of_compact_zero (fun z : B => Metric.coneDistance x (P z))
+      (Metric.continuous_coneDistance.comp (continuous_const.prodMk hP)) xB ?_ y hnear
+    intro z heq
     have hzpos : 0 < (P z).1 := ha.trans_le z.1.2.1
     have hp := (Metric.coneDistance_eq_zero_iff (ha.trans_le hx.1) hzpos).mp heq
     exact Prod.ext (Subtype.ext (congrArg Prod.fst hp).symm)
       (congrArg Prod.snd hp).symm
   have hyx : Tendsto (fun i => P (y i)) atTop (𝓝 x) := hP.continuousAt.tendsto.comp hyB
+  exact ⟨fun i => P (y i), w, hyx, hrel⟩
+
+theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
+    {g : SmoothRiemannianMetric I3 W} {H : FiniteHorn g} {angles : EndAngles H}
+    [CompactSpace (UniformSpace.Completion angles.quotient)]
+    {ray : EndRay H.endpoint} {d : ℕ → ℝ} (C : AnnularConvergence H angles ray d)
+    {a b lambda A : ℝ} (ha : 0 < a) (ha1 : a < 1) (h1b : 1 < b)
+    (hd : ∀ i, d i ∈ Ioc 0 ray.length)
+    (hQ : ∀ i, 0 < metricScalarAt g (ray.point (d i)))
+    (hscale : Tendsto (fun i => Real.sqrt
+      (metricScalarAt g (ray.point (d i)) * d i ^ 2)) atTop (𝓝 lambda))
+    (x : ℝ × UniformSpace.Completion angles.quotient) (hx : x.1 ∈ Icc a b)
+    (hA : lambda * Metric.coneDistance
+      (1, (angles.classOf ray : UniformSpace.Completion angles.quotient)) x < A) :
+    ∃ (y : ℕ → ℝ × UniformSpace.Completion angles.quotient) (w : ℕ → W),
+      Tendsto y atTop (𝓝 x) ∧
+      (∀ᶠ i in atTop, (y i, w i) ∈ C.relation a b i ∧
+        Metric.coneDistance x (y i) < C.error a b i) ∧
+      Tendsto (fun i => metricDistance
+        (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
+          (ray.point (d i)) (w i)) atTop
+        (𝓝 (lambda * Metric.coneDistance
+          (1, (angles.classOf ray : UniformSpace.Completion angles.quotient)) x)) ∧
+      ∀ᶠ i in atTop, metricDistance
+        (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
+          (ray.point (d i)) (w i) < A := by
+  classical
+  have hab : a < b := ha1.trans h1b
+  obtain ⟨y, w, hyx, hrel⟩ := exists_convergent_annular_representatives C ha hab x hx
   let o : ℝ × UniformSpace.Completion angles.quotient :=
     (1, (angles.classOf ray : UniformSpace.Completion angles.quotient))
-  have hcone : Tendsto (fun i => Metric.coneDistance o (P (y i))) atTop
+  have hcone : Tendsto (fun i => Metric.coneDistance o (y i)) atTop
       (𝓝 (Metric.coneDistance o x)) :=
     Metric.continuous_coneDistance.continuousAt.tendsto.comp
       (tendsto_const_nhds.prodMk_nhds hyx)
   have hdist : Tendsto (fun i => dist (ray.point (d i)) (w i) / d i) atTop
       (𝓝 (Metric.coneDistance o x)) := by
-    have hdiff : Tendsto (fun i => Metric.coneDistance o (P (y i)) -
+    have hdiff : Tendsto (fun i => Metric.coneDistance o (y i) -
         dist (ray.point (d i)) (w i) / d i) atTop (𝓝 0) := by
       apply tendsto_zero_iff_norm_tendsto_zero.mpr
       apply squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_
         (C.error_zero a b ha hab)
       filter_upwards [C.annuli a b ha hab, hrel] with i hi hri
-      exact (hi.2.2.2.2.1 o (ray.point (d i)) (P (y i)) (w i)
+      exact (hi.2.2.2.2.1 o (ray.point (d i)) (y i) (w i)
         (hi.2.2.2.2.2.2 ha1 h1b) hri.1).le
     simpa only [sub_sub_cancel, sub_zero] using hcone.sub hdiff
   have hscaled := hscale.mul hdist
@@ -203,7 +224,7 @@ theorem AnnularConvergence.exists_curvature_rescaled_marked_representatives
       exact rescaled_distance_eq_radial_scale_mul H (hQ i) (hd i).1 _ _
     rw [hfun]
     exact hscaled
-  exact ⟨fun i => P (y i), w, hyx, hrel, hscaled',
+  exact ⟨y, w, hyx, hrel, hscaled',
     hscaled'.eventually (eventually_lt_nhds hA)⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

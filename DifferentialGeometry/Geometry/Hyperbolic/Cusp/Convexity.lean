@@ -239,10 +239,12 @@ private theorem actualPullbackMetric_inner_pos
   let v₀ : TorusE × ℝ := v
   let w₀ : TorusE × ℝ := w
   have hmetric : (actualPullbackMetric H T i d).inner p v w = C (A v₀) (A w₀) := by
-    rw [actualPullbackMetric, Diffeomorph.pullbackMetricCross_inner, hΦ]
-    change H.metric.inner (F p) (A v₀) (A w₀) = _
-    rw [hpF]
-    rfl
+    exact (Diffeomorph.pullbackMetricCross_inner
+      (H.metric.restrictOpen d.neighborhood) Φ p v w).trans
+      ((congrArg₂ (fun a b : EuclideanSpace ℝ (Fin 3) => H.metric.inner (F p) a b)
+        (congrArg (fun P : TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => P v₀) hΦ)
+        (congrArg (fun P : TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => P w₀) hΦ)).trans
+        (congrArg (fun q : H.Carrier => H.metric.inner q (A v₀) (A w₀)) hpF))
   have hisom : C (B (R v₀)) (B (R w₀)) =
       (T.cusp i).metric.inner (L p.val) (R v₀) (R w₀) :=
     T.cuspIsometry i (L p.val) (R v₀) (R w₀)
@@ -257,8 +259,11 @@ private theorem actualPullbackMetric_inner_pos
         change v₀.2 * w₀.2 + Real.exp (-max p.val.2 0) *
           (T.cusp i).torusMetric.inner p.val.1 v₀.1 w₀.1 = _
         rw [max_eq_left hp.le]
-  rw [hmetric, hA]
-  exact hisom.trans hformula
+  exact hmetric.trans
+    ((congrArg₂ (fun a b : EuclideanSpace ℝ (Fin 3) => C a b)
+      (congrArg (fun P : TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => P v₀) hA)
+      (congrArg (fun P : TorusE × ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => P w₀) hA)).trans
+      (hisom.trans hformula))
 
 
 private theorem actualPullback_barrier_data

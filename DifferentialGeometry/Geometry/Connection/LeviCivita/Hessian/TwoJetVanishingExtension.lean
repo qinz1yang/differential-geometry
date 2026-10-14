@@ -369,6 +369,9 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
                 chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
                 chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀)) •
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
+  set B := DifferentialGeometry.Tensor.Coordinates.chartModelBasis E
+  set Γ := chartChristoffel (I := I) g x₀
+  set c := extChartAt I x₀ x₀
   classical
   set V : E := tangentCoord (I := I) x₀ v with hV_def
   set W : E := tangentCoord (I := I) x₀ w with hW_def
@@ -402,9 +405,9 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
       chartESectionRepr (I := I) x₀ S x₀ =
         ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-              (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m := by
+            ((B.repr V) i * (B.repr W) j *
+                Γ i j m c) •
+              B m := by
     have h0 := hev.self_of_nhds
     simp only [Function.comp_apply] at h0
     rw [(extChartAt I x₀).left_inv hx₀source_ext] at h0
@@ -413,107 +416,110 @@ theorem covApply_covApply_linearExtensionTangent_basepoint_eq
   rw [christoffelCorrection_apply (I := I) g x₀ x₀
     (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
       ∑ m : Fin (Module.finrank ℝ E),
-        (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-            chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-          (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) v]
+        ((B.repr V) i * (B.repr W) j *
+            Γ i j m c) •
+          B m) v]
   rw [trivToE_self_apply (I := I) x₀ v]
   rw [← tangentCoord_eq_centeredChartTangentEquiv (I := I) x₀ v]
   rw [map_add]
   have hv_basis : V =
-      ∑ k : Fin (Module.finrank ℝ E), ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
-    exact ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr V).symm
+      ∑ k : Fin (Module.finrank ℝ E), (B.repr V) k • B k := by
+    exact (B.sum_repr V).symm
   congr 1
   · have hLHS1 :
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           ∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                  (extChartAt I x₀ x₀)) (tangentCoord (I := I) x₀ v)) •
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) =
+            ((B.repr V) i * (B.repr W) j *
+                (fderiv ℝ (fun y : E => Γ i j m y)
+                  c) (tangentCoord (I := I) x₀ v)) •
+                B m) =
           ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             ∑ k : Fin (Module.finrank ℝ E), ∑ m : Fin (Module.finrank ℝ E),
-              (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i *
-                  ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j) •
-                ((fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                    (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
+              ((B.repr V) k * (B.repr V) i *
+                  (B.repr W) j) •
+                ((fderiv ℝ (fun y : E => Γ i j m y)
+                    c) (B k) • B m) := by
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
       have hfd : ∀ m : Fin (Module.finrank ℝ E),
-          (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-              (extChartAt I x₀ x₀)) (tangentCoord (I := I) x₀ v) =
+          (fderiv ℝ (fun y : E => Γ i j m y)
+              c) (tangentCoord (I := I) x₀ v) =
             ∑ k : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k *
-                (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                  (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := by
+              (B.repr V) k *
+                (fderiv ℝ (fun y : E => Γ i j m y)
+                  c) (B k) := by
         intro m
         conv_lhs => rw [← hV_def, hv_basis]
         rw [map_sum]
         refine Finset.sum_congr rfl (fun k _ => ?_)
         rw [map_smul, smul_eq_mul]
       rw [show (∑ m : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                  (extChartAt I x₀ x₀)) (tangentCoord (I := I) x₀ v)) •
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) =
+            ((B.repr V) i * (B.repr W) j *
+                (fderiv ℝ (fun y : E => Γ i j m y)
+                  c) (tangentCoord (I := I) x₀ v)) •
+                B m) =
           ∑ m : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
-            (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k *
-                  (fderiv ℝ (fun y : E => chartChristoffel (I := I) g x₀ i j m y)
-                    (extChartAt I x₀ x₀)) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))) • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m from by
+            ((B.repr V) i * (B.repr W) j *
+                ((B.repr V) k *
+                  (fderiv ℝ (fun y : E => Γ i j m y)
+                    c) (B k))) • B m from by
         refine Finset.sum_congr rfl (fun m _ => ?_)
         rw [hfd m, Finset.mul_sum, Finset.sum_smul]]
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun m _ => ?_))
       rw [smul_smul]
       congr 1
-      ring
+      ac_rfl
     rw [hLHS1]
   · refine congrArg (trivFromE (I := I) x₀ x₀) ?_
     rw [sum3_collect_basis_inner (fun p q r =>
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) p *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+      (B.repr V) p *
+        (B.repr
           (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
             ∑ m : Fin (Module.finrank ℝ E),
-              (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                  chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-                (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) q *
-        chartChristoffel (I := I) g x₀ p q r (extChartAt I x₀ x₀))]
+              ((B.repr V) i * (B.repr W) j *
+                  Γ i j m c) •
+                B m)) q *
+        Γ p q r c)]
     rw [sum5_collect_basis_inner (fun i j k l m =>
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) k *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-        chartChristoffel (I := I) g x₀ k l m (extChartAt I x₀ x₀) *
-        chartChristoffel (I := I) g x₀ i j l (extChartAt I x₀ x₀))]
+      (B.repr V) i * (B.repr V) k *
+        (B.repr W) j *
+        Γ k l m c *
+        Γ i j l c)]
     refine Finset.sum_congr rfl (fun z _ => ?_)
-    refine congrArg (fun t : ℝ => t • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) z) ?_
+    refine congrArg (fun t : ℝ => t • B z) ?_
     have hLHScoeff :
         (∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) p *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+          (B.repr V) p *
+            (B.repr
               (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
                 ∑ m : Fin (Module.finrank ℝ E),
-                  (((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                      chartChristoffel (I := I) g x₀ i j m (extChartAt I x₀ x₀)) •
-                    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m)) q *
-            chartChristoffel (I := I) g x₀ p q z (extChartAt I x₀ x₀)) =
+                  ((B.repr V) i * (B.repr W) j *
+                      Γ i j m c) •
+                    B m)) q *
+            Γ p q z c) =
           ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E),
             ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) p * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i *
-                ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-                chartChristoffel (I := I) g x₀ i j q (extChartAt I x₀ x₀) *
-                chartChristoffel (I := I) g x₀ p q z (extChartAt I x₀ x₀) := by
+              (B.repr V) p * (B.repr V) i *
+                (B.repr W) j *
+                Γ i j q c *
+                Γ p q z c := by
       refine Finset.sum_congr rfl (fun p _ => Finset.sum_congr rfl (fun q _ => ?_))
-      rw [chartModelBasis_repr_christoffelVWSum (I := I) g x₀ V W (extChartAt I x₀ x₀) q]
+      rw [chartModelBasis_repr_christoffelVWSum (I := I) g x₀ V W c q]
       simp only [Finset.sum_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-      ring
+      change (B.repr V) p * ((B.repr V) i * (B.repr W) j * Γ i j q c) *
+          Γ p q z c =
+        (B.repr V) p * (B.repr V) i * (B.repr W) j * Γ i j q c * Γ p q z c
+      simp only [mul_assoc]
     rw [hLHScoeff]
     rw [sum4_scalar_swap_pairs (fun p q i j =>
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) p * ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr V) i *
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr W) j *
-        chartChristoffel (I := I) g x₀ i j q (extChartAt I x₀ x₀) *
-        chartChristoffel (I := I) g x₀ p q z (extChartAt I x₀ x₀))]
+      (B.repr V) p * (B.repr V) i *
+        (B.repr W) j *
+        Γ i j q c *
+        Γ p q z c)]
     refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ =>
       Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ => ?_))))
-    ring
+    ac_rfl
 
 def polyCoordExtensionTangent (x₀ : M) (P : E → E) :
     Π b : M, TangentSpace I b :=

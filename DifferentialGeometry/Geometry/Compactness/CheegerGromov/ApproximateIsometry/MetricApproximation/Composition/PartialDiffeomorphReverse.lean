@@ -151,6 +151,21 @@ theorem PartialDiffeomorphMetricApproximation.trans_reverse
     refine ⟨?_, ?_, hyt⟩
     · rw [hsymm]; exact hΦm
     · rw [hsymm]; exact Set.mem_image_of_mem _ hmU
+  have hP₂r_eq : ∀ y ∈ (VP : Set P), P₂r y = D₂.reverse.pullback y := by
+    intro y hyVP
+    obtain ⟨hyK₂, _, hyt⟩ := hVPimgK₂ y hyVP
+    have hyΦ'K₂ : y ∈ (Φ' : N → P) '' (K₂ : Set N) :=
+      ⟨(Φ'.symm : P → N) y, hyK₂, Φ'.right_inv' hyt⟩
+    apply (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 y).injective
+    apply ContinuousMultilinearMap.ext
+    intro w
+    change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w =
+      Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w
+    have hleft := hP₂rapply y (hVPKG hyVP) w
+    change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w = _ at hleft
+    have hright := D₂.reverse.pullback_apply y hyΦ'K₂ w
+    change Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w = _ at hright
+    rw [hleft, hright]
   have hc0Tr : ∀ y ∈ (VP : Set P),
       metricTensorErrorNorm (I := I) P₂r h' y ≤ ε' := by
     intro y hyVP
@@ -159,17 +174,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_reverse
     have hyΦ'K₂ : y ∈ (Φ' : N → P) '' (K₂ : Set N) := by
       refine ⟨(Φ'.symm : P → N) y, hyK₂, ?_⟩
       exact Φ'.right_inv' hyt
-    have hval : P₂r y = D₂.reverse.pullback y := by
-      apply (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 y).injective
-      apply ContinuousMultilinearMap.ext
-      intro w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w =
-        Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w
-      have hleft := hP₂rapply y hyKG w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w = _ at hleft
-      have hright := D₂.reverse.pullback_apply y hyΦ'K₂ w
-      change Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w = _ at hright
-      rw [hleft, hright]
+    have hval : P₂r y = D₂.reverse.pullback y := hP₂r_eq y hyVP
     unfold metricTensorErrorNorm
     rw [hval]
     exact D₂.reverse.c0_small y hyΦ'K₂
@@ -378,16 +383,9 @@ theorem PartialDiffeomorphMetricApproximation.trans_reverse
           (I := I) (M := VP) (n := (∞ : WithTop ℕ∞)) 2) q w
           = (P₂r - D₂.reverse.pullback) (q : P) w := by
       intro q w
-      obtain ⟨hqK₂, _, hqt⟩ := hVPimgK₂ (q : P) q.2
-      have hqΦ'K₂ : (q : P) ∈ (Φ' : N → P) '' (K₂ : Set N) :=
-        ⟨(Φ'.symm : P → N) q, hqK₂, Φ'.right_inv' hqt⟩
-      have hv : P₂r (q : P) w = D₂.reverse.pullback (q : P) w := by
-        with_unfolding_all
-          rw [hP₂rapply _ (hVPKG q.2) w, D₂.reverse.pullback_apply _ hqΦ'K₂ w]
-      simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
-      with_unfolding_all
-        change 0 = P₂r (q : P) w - D₂.reverse.pullback (q : P) w
-      rw [hv, sub_self]
+      have hv : P₂r (q : P) = D₂.reverse.pullback (q : P) := hP₂r_eq q q.2
+      simp only [ContMDiffSection.coe_sub, Pi.sub_apply, hv, sub_self]
+      rfl
     have hres := covDerivOfField_restrictOpen (I := I) h' VP
       (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := VP) (n := (∞ : WithTop ℕ∞)) 2)
@@ -460,22 +458,11 @@ theorem PartialDiffeomorphMetricApproximation.trans_reverse
     obtain ⟨hyK₂, _, hyt⟩ := hVPimgK₂ y hyVP
     have hyΦ'K₂ : y ∈ (Φ' : N → P) '' (K₂ : Set N) :=
       ⟨(Φ'.symm : P → N) y, hyK₂, Φ'.right_inv' hyt⟩
-    have h3 : P₂r y = D₂.reverse.pullback y := by
-      apply (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 y).injective
-      apply ContinuousMultilinearMap.ext
-      intro w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w =
-        Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w
-      have hleft := hP₂rapply y (hVPKG hyVP) w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₂r y) w = _ at hleft
-      have hright := D₂.reverse.pullback_apply y hyΦ'K₂ w
-      change Tensor0SBundle.Tensor0SSpace.eval (D₂.reverse.pullback y) w = _ at hright
-      rw [hleft, hright]
+    have h3 : P₂r y = D₂.reverse.pullback y := hP₂r_eq y hyVP
     have hval : Pr y - Tensor0SBundle.metricTensorField (I := I) h' y
         = δ₀r y + δ₁r y := by
       simp only [hδ₀rdef, hδ₁rdef, ContMDiffSection.coe_sub, Pi.sub_apply]
-      rw [← h3]
-      abel
+      rw [← h3, add_comm, sub_add_sub_cancel]
     unfold metricTensorErrorNorm
     rw [hval]
     obtain ⟨basis, hON⟩ :=
@@ -488,26 +475,26 @@ theorem PartialDiffeomorphMetricApproximation.trans_reverse
       unfold metricTensorErrorNorm at hc
       have h1 : δ₀r y = D₂.reverse.pullback y
           - Tensor0SBundle.metricTensorField (I := I) h' y := by
-        simp [hδ₀rdef, ContMDiffSection.coe_sub, Pi.sub_apply]
+        simp only [hδ₀rdef, ContMDiffSection.coe_sub, Pi.sub_apply]
       rw [h1]
       exact hc
     have ht1 : Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₁r y))
         ≤ (1 + ε₀') * ε := by
       have hMUE : MetricUniformEquivalentOn (I := I) (VP : Set P) G₂r h' (1 + ε₀') :=
-        ⟨by linarith, fun z hz v => hequivF5r z hz v⟩
+        ⟨le_add_of_nonneg_right hε₀'0, fun z hz v => hequivF5r z hz v⟩
       have hcompn := MetricUniformEquivalentOn.sqrt_normSq0S_le (I := I) hMUE hyVP (δ₁r y)
       have hG₂δ : Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₂r y 2 (δ₁r y)) ≤ ε := by
         have h := hδ₁rF5 ⟨⟨y, hyVP⟩⟩ y hyVP 0 (Nat.zero_le p)
         change Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₂r y 2 (δ₁r y)) ≤ ε at h
         exact h
       have hsq : Real.sqrt ((1 + ε₀') ^ 2) = 1 + ε₀' := by
-        rw [Real.sqrt_sq (by linarith)]
+        rw [Real.sqrt_sq (add_nonneg zero_le_one hε₀'0)]
       calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₁r y))
           ≤ Real.sqrt ((1 + ε₀') ^ 2)
             * Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₂r y 2 (δ₁r y)) := hcompn
         _ = (1 + ε₀') * Real.sqrt (Tensor0SBundle.normSq0S (I := I) G₂r y 2 (δ₁r y)) := by
             rw [hsq]
-        _ ≤ (1 + ε₀') * ε := mul_le_mul_of_nonneg_left hG₂δ (by linarith)
+        _ ≤ (1 + ε₀') * ε := mul_le_mul_of_nonneg_left hG₂δ (add_nonneg zero_le_one hε₀'0)
     calc Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₀r y + δ₁r y))
         ≤ Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₀r y))
           + Real.sqrt (Tensor0SBundle.normSq0S (I := I) h' y 2 (δ₁r y)) := htri
@@ -517,7 +504,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_reverse
   have hCm0 : (0 : ℝ) ≤ max C 2 := le_trans hC0 (le_max_left _ _)
   have hC_le : C ≤ max C 2 := le_max_left _ _
   have h1ε₀'le : 1 + ε₀' ≤ max C 2 := by
-    have htwo : 1 + ε₀' ≤ 2 := by nlinarith [hε₀'2ε', hε'2]
+    have htwo : 1 + ε₀' ≤ 2 := by linarith only [hε₀'1]
     exact htwo.trans (le_max_right _ _)
   have hlb' : ε₀' + ε * max C 2 ≤ ε'' := by
     rw [hε₀'def]

@@ -16,6 +16,16 @@ namespace DifferentialGeometry.Geometry
 local notation "D" =>
   TopologicalSpace.Opens.mk (Metric.ball (0 : ℂ) 1) Metric.isOpen_ball
 
+private theorem normalJacobiSecondVariation_shape_identity (a b c : ℝ) :
+    (a - c) ^ 2 + 4 * b ^ 2 =
+      2 * (a ^ 2 + b ^ 2 + (b ^ 2 + c ^ 2)) - (a + c) ^ 2 := by
+  ring
+
+private theorem normalJacobiSecondVariation_density_identity (ρ e f s c m a : ℝ) :
+    ρ * (e + f ^ 2 * s + a - f ^ 2 * c - f ^ 2 * (2 * s - m ^ 2)) =
+      ρ * (e - f ^ 2 * (c + s) + f ^ 2 * m ^ 2 + a) := by
+  ring
+
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
 
@@ -175,7 +185,7 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
             (∑ i : Fin 2, ℓ (Q (β i) (β i))) ^ 2
     simp_rw [hIInorm]
     simp only [Fin.sum_univ_two, hsymModel]
-    ring
+    exact normalJacobiSecondVariation_shape_identity _ _ _
   have hsecond := hasDerivAt_deriv_compactSupportFlow_areaDensity_of_normal_velocity
     D g U hf hi ν hnormalU φ X hX hXc hvelocity z b hb
   apply hsecond.congr_deriv
@@ -189,6 +199,6 @@ theorem original_disk_normal_second_density_with_mean_and_acceleration
         φ z ^ 2 * (∑ i : Fin 2, ℓ (Q (b i) (b i))) ^ 2 +
         ∑ i : Fin 2, B (DA i) (T (b i)))
   rw [Finset.sum_add_distrib, henergy, hshape]
-  ring
+  exact normalJacobiSecondVariation_density_identity _ _ _ _ _ _ _
 
 end DifferentialGeometry.Geometry

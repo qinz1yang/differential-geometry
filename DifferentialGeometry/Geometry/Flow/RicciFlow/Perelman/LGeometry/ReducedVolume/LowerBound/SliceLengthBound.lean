@@ -81,7 +81,8 @@ theorem redLen_slice_bound
                 (S.base.metric a₀) A ∧
               ∀ y ∈ A, redLength S T x y (T - a₀) ≤ K := by
   classical
-  have ha₀omega : a₀ ≤ omega := by linarith
+  have ha₀omega : a₀ ≤ omega := by
+    linarith only [ha₀a₁, ha₁a, haomega]
   obtain ⟨Cg, Cs, R, v, hCg, hCs, hR, hv, hcover⟩ :=
     redLen_cover_bound (I := I) S hS (t₀ := a₀) (t₁ := a₁)
       (omega := omega) ha₀omega hregFwd a₀ x₀
@@ -92,9 +93,9 @@ theorem redLen_slice_bound
     (Cg / 2) * ((2 * R) ^ 2 / delta) + Cs * B
   let K : Real := N / (2 * beta)
   have hbeta : 0 < beta := by
-    exact Real.sqrt_pos.2 (by linarith)
+    exact Real.sqrt_pos.2 (by linarith only [ha₀a₁, ha₁a])
   have hB : 0 < B := by
-    exact Real.sqrt_pos.2 (by linarith)
+    exact Real.sqrt_pos.2 (by linarith only [ha₀a₁, ha₁a, haomega])
   have hdelta : 0 < delta := by
     dsimp only [delta]
     exact div_pos (sub_pos.mpr ha₀a₁) (mul_pos (by norm_num) hB)
@@ -107,14 +108,14 @@ theorem redLen_slice_bound
   intro T haT hTomega x W hslab hbdom hmin hred
   let b : Real := Real.sqrt (T - a₀)
   let c : Real := Real.sqrt (T - a₁)
-  have hTa₀ : 0 < T - a₀ := by linarith
-  have hTa₁ : 0 < T - a₁ := by linarith
+  have hTa₀ : 0 < T - a₀ := by linarith only [ha₀a₁, ha₁a, haT]
+  have hTa₁ : 0 < T - a₁ := by linarith only [ha₁a, haT]
   have hb : 0 < b := Real.sqrt_pos.2 hTa₀
   have hc : 0 < c := Real.sqrt_pos.2 hTa₁
   have hbsq : b ^ 2 = T - a₀ := Real.sq_sqrt hTa₀.le
   have hcsq : c ^ 2 = T - a₁ := Real.sq_sqrt hTa₁.le
   have hcb : c < b := by
-    exact Real.sqrt_lt_sqrt hTa₁.le (by linarith)
+    exact Real.sqrt_lt_sqrt hTa₁.le (by linarith only [ha₀a₁])
   have hEarly : T - b ^ 2 = a₀ := by rw [hbsq]; ring
   have hslab' : Icc (T - b ^ 2) T ⊆ D.regular := by
     rw [hEarly]
@@ -123,12 +124,12 @@ theorem redLen_slice_bound
       T - (c + r) ^ 2 ∈ Icc a₀ a₁ := by
     intro r hr
     have hcr0 : 0 ≤ c + r := add_nonneg hc.le hr.1
-    have hcrle : c + r ≤ b := by linarith [hr.2]
+    have hcrle : c + r ≤ b := by linarith only [hr.2]
     have hcSqLe : c ^ 2 ≤ (c + r) ^ 2 :=
-      (sq_le_sq₀ hc.le hcr0).2 (by linarith [hr.1])
+      (sq_le_sq₀ hc.le hcr0).2 (by linarith only [hr.1])
     have hSqLe : (c + r) ^ 2 ≤ b ^ 2 :=
       (sq_le_sq₀ hcr0 hb.le).2 hcrle
-    constructor <;> linarith
+    constructor <;> linarith only [hcsq, hbsq, hcSqLe, hSqLe]
   have hmin' : (W, c ^ 2) ∈ lMinDomain S T x := by
     rw [hcsq]
     exact hmin
@@ -146,10 +147,10 @@ theorem redLen_slice_bound
     have hgap := (sqrt_gap_low ha₀a₁ ha₁a haomega haT hTomega.le).2
     change delta ≤ b - c at hgap
     have hbB : b ≤ B := by
-      exact Real.sqrt_le_sqrt (by linarith)
+      exact Real.sqrt_le_sqrt (by linarith only [hTomega])
     have hbetaB : beta ≤ b := by
-      exact Real.sqrt_le_sqrt (by linarith)
-    have hgapB : b - c ≤ B := by linarith
+      exact Real.sqrt_le_sqrt (by linarith only [haT])
+    have hgapB : b - c ≤ B := by linarith only [hbB, hc]
     have hcl₀ : c * l₀ ≤ B * |l₀| := by
       calc
         c * l₀ ≤ c * |l₀| :=
@@ -157,7 +158,8 @@ theorem redLen_slice_bound
         _ ≤ B * |l₀| :=
           mul_le_mul_of_nonneg_right (hcb.le.trans hbB) (abs_nonneg l₀)
     have hfirst : 2 * c * l₀ ≤ 2 * B * |l₀| := by
-      nlinarith
+      simpa only [mul_assoc] using
+        mul_le_mul_of_nonneg_left hcl₀ (show (0 : Real) ≤ 2 by norm_num)
     have hdiv : (2 * R) ^ 2 / (b - c) ≤ (2 * R) ^ 2 / delta :=
       div_le_div_of_nonneg_left (sq_nonneg _) hdelta hgap
     have hgram :
@@ -170,7 +172,7 @@ theorem redLen_slice_bound
         2 * c * l₀ + (Cg / 2) * ((2 * R) ^ 2 / (b - c)) +
             Cs * (b - c) ≤ N := by
       dsimp only [N]
-      linarith
+      exact add_le_add (add_le_add hfirst hgram) hscalar
     have hfrac :
         (2 * c * l₀ + (Cg / 2) * ((2 * R) ^ 2 / (b - c)) +
               Cs * (b - c)) /

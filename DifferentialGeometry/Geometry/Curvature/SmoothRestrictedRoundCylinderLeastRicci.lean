@@ -13,6 +13,25 @@ open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Curvature
 
+private theorem contMDiffOn_metric_pairing
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F]
+    {H : Type*} [TopologicalSpace H]
+    {I : ModelWithCorners ℝ F H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    (g : SmoothRiemannianMetric I M)
+    {V : Set M} {v w : ∀ x : M, TangentSpace I x}
+    (hv : ContMDiffOn I I.tangent ∞
+      (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) V)
+    (hw : ContMDiffOn I I.tangent ∞
+      (fun x ↦ (⟨x, w x⟩ : TangentBundle I M)) V) :
+    ContMDiffOn I 𝓘(ℝ) ∞ (fun x ↦ g.inner x (v x) (w x)) V := by
+  have ht := ContMDiffOn.clm_bundle_apply₂ (E₁ := TangentSpace I) (E₂ := TangentSpace I)
+    (E₃ := fun _ : M ↦ ℝ) (b := id) (ψ := g.inner)
+    (v := v) (w := w) g.contMDiff.contMDiffOn hv hw
+  intro x hx
+  exact (contMDiffWithinAt_totalSpace.mp (ht x hx)).2
+
 theorem exists_smooth_least_ricci_direction_on_restricted_roundCylinder
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [Fact (Module.finrank ℝ E = 2 + 1)]
@@ -39,20 +58,15 @@ theorem exists_smooth_least_ricci_direction_on_restricted_roundCylinder
           Real.sqrt (((roundCylinderMetric (E := E) (n := 2)).restrictOpen O).inner x
             (w x - restrictedCylinderAxis O x) (w x - restrictedCylinderAxis O x)) ≤ 92354 * ε := by
   let IC := (𝓡 2).prod 𝓘(ℝ)
-  let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
-  let gRef := (roundCylinderMetric (E := E) (n := 2)).restrictOpen O
+  let gS : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : E) 1) := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
+  let gRef : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) O := (roundCylinderMetric (E := E) (n := 2)).restrictOpen O
   obtain ⟨μ₀, w₀, hw₀, heig₀, _, hμ₀, hsimple₀, hpos₀, _⟩ :=
     exists_least_ricci_direction_on_restricted_roundCylinder O g x₀ ε hε (hsmall x₀ hx₀)
   obtain ⟨V, hVo, hxV, hVU, μ, w, hμ, hw, hμbase, hwbase, heq⟩ :=
     exists_smooth_ricci_eigenpair_near_simple g hU hx₀ μ₀ w₀ hw₀ heig₀ hsimple₀
   let f : O → ℝ := fun x ↦ gRef.inner x (restrictedCylinderAxis O x) (w x)
-  have hf : ContMDiffOn IC 𝓘(ℝ) ∞ f V := by
-    have ht := ContMDiffOn.clm_bundle_apply₂ (E₁ := TangentSpace IC) (E₂ := TangentSpace IC)
-      (E₃ := fun _ : O ↦ ℝ) (b := id) (ψ := gRef.inner)
-      (v := restrictedCylinderAxis O) (w := w) gRef.contMDiff.contMDiffOn
-      (contMDiff_restrictedCylinderAxis O).contMDiffOn hw
-    intro x hx
-    exact (contMDiffWithinAt_totalSpace.mp (ht x hx)).2
+  have hf : ContMDiffOn IC 𝓘(ℝ) ∞ f V :=
+    contMDiffOn_metric_pairing gRef (contMDiff_restrictedCylinderAxis O).contMDiffOn hw
   have hfderiv (x : O) :
       f x = mvfderiv IC (fun y : O ↦ (y : Metric.sphere (0 : E) 1 × ℝ).2) x (w x) := restrictedCylinderAxis_inner gS O x (w x)
   let W := (V ∩ μ ⁻¹' Iio (1 / 2 - 5772 * ε)) ∩ (V ∩ f ⁻¹' Ioi 0)

@@ -193,7 +193,6 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
   let : CompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
   let : CompactSpace (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) :=
     (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  dsimp only
   classical
   let _ : Fintype ι := Fintype.ofFinite ι
   let _ : Fintype {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} := Fintype.ofFinite {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
@@ -216,7 +215,15 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
   have hbase := houtput.trans (add_le_add_right hcaps _)
   have hsource := retained_core_add_negative_bands_volume_le U g x₀ order d₀ f hf hdisj hOriginal R hRet
     hquarter (fun i => (hone i).2)
-  simp_rw [hscale] at hsource
+  have hscale_sum :
+      (∑' i : ι, ENNReal.ofReal (2 * Real.pi / precision i) *
+        ENNReal.ofReal ((metricScalarAt g (x₀ i)) ^ (-3 / 2 : ℝ))) =
+      ∑' i : ι, ENNReal.ofReal (2 * Real.pi / precision i) *
+        ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)) :=
+    tsum_congr fun i => congrArg
+      (fun q : ℝ => ENNReal.ofReal (2 * Real.pi / precision i) *
+        ENNReal.ofReal (q ^ (-3 / 2 : ℝ))) (hscale i)
+  rw [hscale_sum] at hsource
   have hm : (∑' i : ι, capConst) + (Nat.card ι : ℝ≥0∞) * η ≤
       ∑' i : ι, ENNReal.ofReal (2 * Real.pi / precision i) * ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)) := by
     rw [Nat.card_eq_fintype_card]

@@ -25,6 +25,15 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
+private theorem weakDensityMixedDerivative_weightedSum
+    {ι : Type*} [Fintype ι] (r f d u : ℝ)
+    (a h da : ι → ι → ℝ) (k : ι → ℝ) :
+    r * ((∑ i, ∑ j, (a i j * h i j + da i j * k i)) + f - d * u) =
+      (∑ i, ∑ j, (r * a i j) * h i j) +
+        ((∑ i, ∑ j, (r * da i j) * k i) + (r * f + -(r * d) * u)) := by
+  simp only [mul_add, Finset.mul_sum, Finset.sum_add_distrib, mul_assoc,
+    neg_mul, mul_neg, sub_eq_add_neg, add_assoc]
+
 theorem ae_hasWeakPartialDeriv_time_derivative_of_weighted_source
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
@@ -151,8 +160,10 @@ theorem ae_hasWeakPartialDeriv_time_derivative_of_weighted_source
     rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
     simp only [B, Y, Fintype.sum_prod_type, Fintype.sum_bool, Sum.elim_inl, Sum.elim_inr,
       Bool.false_eq_true, ↓reduceIte]
-    simp only [mul_sub, mul_add, Finset.mul_sum, Finset.sum_add_distrib, mul_assoc]
-    ring
+    exact weakDensityMixedDerivative_weightedSum
+      ((ρ p)⁻¹) (F p) (fderiv ℝ ρ p (1, 0)) (U p)
+      (fun i j => A i j p) (fun i j => H i j p)
+      (fun i j => DA i j p) (fun i => K i p)
   obtain ⟨DR, hDR, _, _, _, _⟩ :=
     Sobolev.Euclidean.exists_lp_spatial_weak_partials_of_ae_eq_finite_sum
       hΩ R Y DY B hB hDB hBslice hY hRsum

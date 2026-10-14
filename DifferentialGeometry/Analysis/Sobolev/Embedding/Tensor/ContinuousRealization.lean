@@ -238,8 +238,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 lemma toHsTensor_injective :
     Function.Injective
-      (fun S : CSupTensor g r s k => S.toHsTensor) := by
-  intro S T h; exact ext h
+      (fun S : CSupTensor g r s k => S.toHsTensor) :=
+  fun _ _ h => ext h
 
 instance : Zero (CSupTensor g r s k) := ⟨⟨0⟩⟩
 instance : Add (CSupTensor g r s k) :=

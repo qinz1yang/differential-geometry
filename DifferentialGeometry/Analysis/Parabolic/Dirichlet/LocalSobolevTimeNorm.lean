@@ -58,14 +58,12 @@ theorem ae_memWkp_add_two_and_memLp_wkpNorm_chartInverse_of_weak_second_partials
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) := by
     filter_upwards [dirichletLocalSpacetimeLp_coeFn q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) μ vLp, hv.coeFn_toLp] with t ht hvt
-    rw [hvt] at ht
-    exact ht.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))
+    exact (hvt ▸ ht).filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))
   have heqW (i) : ∀ᵐ t ∂μ, (fun z => W i (t, z)) =ᵐ[volume.restrict Ω₀]
       dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (v t) := by
     filter_upwards [dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs μ i vLp,
       hv.coeFn_toLp] with t ht hvt
-    rw [hvt] at ht
-    exact ht.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))
+    exact (hvt ▸ ht).filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))
   have hsecond (i k) : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
       (fun z => H i k (t, z)) (fun z => W i (t, z)) Ω₀ := by
     filter_upwards [hH i k, heqW i] with t ht he

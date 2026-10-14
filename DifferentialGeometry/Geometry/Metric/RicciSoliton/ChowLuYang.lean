@@ -48,7 +48,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
     have hp1 : 0 < f x ^ (-1 : Real) := Real.rpow_pos_of_pos (hfpos x) _
     have hp2 : 0 < f x ^ (-2 : Real) := Real.rpow_pos_of_pos (hfpos x) _
     have hn : 0 ≤ n := by positivity
-    positivity
+    exact add_pos_of_pos_of_nonneg hp1 (mul_nonneg hn hp2.le)
   let p : M := Classical.choice (inferInstance : Nonempty M)
   let F : Real := max (f p) (2 * n + 1)
   let K : Set M := {x | f x ≤ F}
@@ -71,13 +71,13 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
     hKcompact.exists_isMinOn ⟨p, hpK⟩ hQcont.continuousOn
   let c : Real := Q z / 2
   have hQzpos : 0 < Q z := div_pos (hRpos z) (hBpos z)
-  have hcpos : 0 < c := by dsimp only [c]; linarith
+  have hcpos : 0 < c := by dsimp only [c]; linarith only [hQzpos]
   have hcore (x : M) (hx : x ∈ K) : c * B x < R x := by
     have hzle := hzmin hx
     change Q z ≤ Q x at hzle
     have hcQ : c < Q x := by
       dsimp only [c]
-      linarith
+      linarith only [hzle, hQzpos]
     change c < R x / B x at hcQ
     exact (lt_div_iff₀ (hBpos x)).mp hcQ
   have hbarrier : ∀ x : M, c * B x ≤ R x := by
@@ -87,7 +87,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
     let Φ : C^∞⟮I, M; Real⟯ := R + (-c) • B
     have hyΦ : Φ y < 0 := by
       change R y + -c * B y < 0
-      linarith
+      linarith only [hy]
     have hlim1 : Tendsto (fun t : Real => t ^ (-1 : Real)) atTop (nhds 0) := by
       simpa using tendsto_rpow_neg_atTop (show (0 : Real) < 1 by norm_num)
     have hlim2 : Tendsto (fun t : Real => t ^ (-2 : Real)) atTop (nhds 0) := by
@@ -105,7 +105,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       simpa using Tendsto.const_mul c hsum
     have hsmall : ∀ᶠ t : Real in atTop,
         c * (t ^ (-1 : Real) + n * t ^ (-2 : Real)) < -Φ y / 2 :=
-      (tendsto_order.mp hlim).2 (-Φ y / 2) (by linarith)
+      (tendsto_order.mp hlim).2 (-Φ y / 2) (by linarith only [hyΦ])
     have hlarge : ∀ᶠ t : Real in atTop, max F (f y) < t :=
       eventually_gt_atTop (max F (f y))
     obtain ⟨T, hTsmall, hTlarge⟩ := (hsmall.and hlarge).exists
@@ -114,13 +114,13 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
     have hn : 0 ≤ n := by positivity
     have hFlarge : 2 * n < F := by
       have hlarge : 2 * n + 1 ≤ F := le_max_right _ _
-      linarith
+      linarith only [hlarge]
     have hTpos : 0 < T := by
       have hn1 : 1 ≤ n := by
         dsimp only [n]
         exact_mod_cast Nat.one_le_iff_ne_zero.mpr
           (NeZero.ne (Module.finrank Real E))
-      linarith
+      linarith only [hn1, hFlarge, hFT]
     let L : Set M := {x | f x ≤ T}
     have hL_eq : L = (f : M → Real) ⁻¹' Set.Icc 0 T := by
       ext x
@@ -143,12 +143,13 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
         Real.rpow_le_rpow_of_nonpos hTpos hx.le (by norm_num)
       have hBx : B x ≤ T ^ (-1 : Real) + n * T ^ (-2 : Real) := by
         rw [hBval]
-        nlinarith
+        exact add_le_add hp1 (mul_le_mul_of_nonneg_left hp2 hn)
       change Φ y < R x + -c * B x
       have hBnonneg : 0 ≤ B x := (hBpos x).le
       have hTbarrier : 0 ≤ T ^ (-1 : Real) + n * T ^ (-2 : Real) := by
         positivity
-      nlinarith [hRnonneg x]
+      have hscaledBx := mul_le_mul_of_nonneg_left hBx hcpos.le
+      linarith only [hyΦ, hTsmall, hscaledBx, hRnonneg x, hBnonneg, hTbarrier]
     have hx₀global : IsMinOn (Φ : M → Real) Set.univ x₀ := by
       intro x hx
       by_cases hxL : x ∈ L
@@ -165,8 +166,8 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       change c * B x₀ < R x₀ at hpositive
       have hΦpositive : 0 < Φ x₀ := by
         change 0 < R x₀ + -c * B x₀
-        linarith
-      linarith
+        linarith only [hpositive]
+      linarith only [hΦpositive, hx₀neg]
     have hx₀F : F < f x₀ := by
       change ¬ f x₀ ≤ F at hx₀notK
       exact lt_of_not_ge hx₀notK
@@ -206,7 +207,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
         1 * metricScalarAt (I := I) g x₀ -
           2 * Tensor0SBundle.normSq0S (I := I) g x₀ 2
             (metricRicciAt (I := I) (M := M) g x₀)
-      ring
+      rw [one_mul]
     have hweightedB :=
       normalizedGradientRicciSoliton_weightedLaplacian_reciprocalPotentialBarrier_ge
         (I := I) h hfpos x₀ hx₀large
@@ -221,8 +222,13 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       change weightedLaplacian (I := I) g f R x₀ +
           -c * weightedLaplacian (I := I) g f B x₀ ≤
         R x₀ + -c * B x₀
-      nlinarith
-    linarith
+      have hscalar_le : weightedLaplacian (I := I) g f R x₀ ≤ R x₀ := by
+        rw [hweightedR']
+        exact sub_le_self _ (mul_nonneg (by norm_num) hric)
+      have hbarrier_le : -c * weightedLaplacian (I := I) g f B x₀ ≤ -c * B x₀ :=
+        mul_le_mul_of_nonpos_left hweightedB (neg_nonpos.mpr hcpos.le)
+      exact add_le_add hscalar_le hbarrier_le
+    linarith only [hweightedΦnonneg, hweightedΦle, hx₀neg]
   refine ⟨c, hcpos, ?_⟩
   intro x
   have hmain := hbarrier x

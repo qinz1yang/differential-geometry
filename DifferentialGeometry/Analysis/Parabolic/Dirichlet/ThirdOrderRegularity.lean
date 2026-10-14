@@ -77,10 +77,16 @@ theorem IsWeakEvolutionSolution.ae_memWkp_three_and_memLp_wkpNorm_interior
     hηone z (Metric.self_subset_cthickening (closure Ω₀) (subset_closure hz))
   let s₀ := t₀ / 2
   let s₁ := (t₁ + T) / 2
-  have hs₀ : 0 < s₀ := by dsimp [s₀]; linarith
-  have hs₁ : s₁ < T := by dsimp [s₁]; linarith
-  have hs₀t₀ : s₀ < t₀ := by dsimp [s₀]; linarith
-  have ht₁s₁ : t₁ < s₁ := by dsimp [s₁]; linarith
+  have hs₀ : 0 < s₀ := div_pos ht₀ zero_lt_two
+  have hs₁ : s₁ < T := by
+    apply (div_lt_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)).2
+    simpa only [mul_two] using add_lt_add_left ht₁ T
+  have hs₀t₀ : s₀ < t₀ := by
+    apply (div_lt_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)).2
+    simpa only [mul_two, add_zero] using add_lt_add_right ht₀ t₀
+  have ht₁s₁ : t₁ < s₁ := by
+    apply (lt_div_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)).2
+    simpa only [mul_two] using add_lt_add_right ht₁ t₁
   have hs₀₁ : s₀ < s₁ := lt_of_lt_of_le hs₀t₀ (ht₀₁.trans ht₁s₁.le)
   have hI : Icc s₀ s₁ ⊆ Icc (0 : ℝ) T :=
     Icc_subset_Icc hs₀.le hs₁.le
@@ -92,14 +98,18 @@ theorem IsWeakEvolutionSolution.ae_memWkp_three_and_memLp_wkpNorm_interior
   obtain ⟨H, _, _, B, _, _, hpacket⟩ :=
     hu.exists_timeH1_cutoff_gradient_scalar_source hXcont hacont α hΩ hΩc hΩs
       hXsmooth hs₀ hs₁ hs₀₁ hΩ₁ hΩ₁Ω hη hηc hηs
-  choose v w ℓ β f hrep hwmass hwderiv hweak hβ hpair hf hsource using hpacket
+  choose v w ℓ β f hproperties using hpacket
   have h3 := ae_memWkp_three_and_memLp_wkpNorm_of_cutoff_gradient_timeH1
     hG hs₀₁.le (hI.trans hreg) hs₀t₀ ht₁s₁ q α hΩ₁ hΩ₁c hΩ₁s
     hΩ₀ hΩ₀₁ hηone' hμ
     ((Lp.memLp u).mono_measure (Measure.restrict_le_self.trans Measure.restrict_le_self))
     v f ℓ β w
-    (fun i => ae_restrict_of_ae (hrep i)) hwmass hwderiv hpair hsource
-  rwa [hμ, Measure.restrict_restrict_of_subset htarget] at h3
+    (fun i => ae_restrict_of_ae (hproperties i).1)
+    (fun i => (hproperties i).2.1)
+    (fun i => (hproperties i).2.2.1)
+    (fun i => (hproperties i).2.2.2.2.2.1)
+    (fun i => (hproperties i).2.2.2.2.2.2.2)
+  simpa only [hμ, Measure.restrict_restrict_of_subset htarget] using h3
 
 theorem IsWeakEvolutionSolution.ae_memWkp_three_interior
     {q : SmoothRiemannianMetric I_hs M}

@@ -136,6 +136,32 @@ private lemma add_le_product_growth
       exact mul_le_mul_of_nonneg_left (by nlinarith) (le_trans zero_le_one hc)
     _ = c * (n + 1) * (q + 1) := by ring
 
+private lemma euclidPartial_sum_sq_le_iteratedFDeriv_two_sq
+    {f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
+    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
+    (hf : ContDiffAt ℝ 2 f y) :
+    (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
+      (euclidPartial (E := E) l (euclidPartial (E := E) k f) y) ^ 2) ≤
+        (Module.finrank ℝ E : ℝ) ^ 2 * ‖iteratedFDeriv ℝ 2 f y‖ ^ 2 := by
+  calc
+    _ ≤ ∑ _k : Fin (Module.finrank ℝ E), ∑ _l : Fin (Module.finrank ℝ E),
+        ‖iteratedFDeriv ℝ 2 f y‖ ^ 2 :=
+      Finset.sum_le_sum (fun k _ => Finset.sum_le_sum (fun l _ =>
+        euclidPartial_sq_le_iteratedFDeriv_two_sq hf k l))
+    _ = _ := by
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+        nsmul_eq_mul, pow_two, mul_assoc]
+
+private lemma tensor_index_sum_mul_add_one
+    (n r s : ℕ) (K : ℝ)
+    (f : (Fin r → Fin n) → (Fin s → Fin n) → ℝ) :
+    (∑ Idx, ∑ Jdx, K * (f Idx Jdx + 1)) =
+      K * ((∑ Idx, ∑ Jdx, f Idx Jdx) + (n : ℝ) ^ r * (n : ℝ) ^ s) := by
+  simp_rw [mul_add, mul_one, Finset.sum_add_distrib, ← Finset.mul_sum]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun,
+    Fintype.card_fin, nsmul_eq_mul, Nat.cast_pow]
+  ring
+
 theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on_pou_tsupport
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -160,6 +186,10 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
                     ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) + 1) := by
   classical
   set n : ℕ := Module.finrank ℝ E with hn_def
+  let pushed : (Fin r → Fin n) → (Fin s → Fin n) →
+      EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ := fun Idx Jdx =>
+    chartPushedRaw I α
+      (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)
   obtain ⟨C_H, hC_H_nn, hH⟩ :=
     riemannianFiberNormSq_le_raw_components_on_pouTsupport
       (I := I) (M := M) g r s α
@@ -176,9 +206,7 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
             K * (∑ k : Fin n, ∑ l : Fin n,
                   (euclidPartial (E := E) l
                     (euclidPartial (E := E) k
-                      (chartPushedRaw I α
-                        (tensorChartComponentRaw
-                          (I := I) (M := M) g r s T₀ α Idx Jdx)))
+                      (pushed Idx Jdx))
                     ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2 + 1) := by
     intro Idx Jdx
     exact rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport
@@ -201,7 +229,7 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
   have hnSq_nn : 0 ≤ nSq := pow_nonneg (Nat.cast_nonneg n) 2
   set C : ℝ := C_H * cardIJ * K_max * (nSq + 1) with hC_def
   have hC_nn : 0 ≤ C :=
-    mul_nonneg (mul_nonneg (mul_nonneg hC_H_nn hcardIJ_nn) hKmax_nn) (by linarith)
+    mul_nonneg (mul_nonneg (mul_nonneg hC_H_nn hcardIJ_nn) hKmax_nn) (add_nonneg hnSq_nn zero_le_one)
   refine ⟨C, hC_nn, ?_⟩
   intro b hb_inter
   have hH_at := hH (S := S) (b := b) hb_inter.1
@@ -226,37 +254,26 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
         K_max * (∑ k : Fin n, ∑ l : Fin n,
             (euclidPartial (E := E) l
               (euclidPartial (E := E) k
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2
+                (pushed Idx Jdx)) y) ^ 2
           + 1) := by
     intro Idx Jdx
     have h_sum_nn :
         0 ≤ (∑ k : Fin n, ∑ l : Fin n,
             (euclidPartial (E := E) l
               (euclidPartial (E := E) k
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2
+                (pushed Idx Jdx)) y) ^ 2
           + 1) := by
       have h_inner :
           0 ≤ (∑ k : Fin n, ∑ l : Fin n,
             (euclidPartial (E := E) l
               (euclidPartial (E := E) k
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2) :=
+                (pushed Idx Jdx)) y) ^ 2) :=
         Finset.sum_nonneg (fun _ _ =>
           Finset.sum_nonneg (fun _ _ => sq_nonneg _))
-      linarith
-    calc (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b) ^ 2
-        = (tensorChartComponentRaw (I := I) (M := M) g r s
-            (rawTensorConnLapSmooth (I := I) g r s T₀) α Idx Jdx b) ^ 2 := by rw [hS_def]
-      _ ≤ K_fn Idx Jdx *
-            (∑ k : Fin n, ∑ l : Fin n,
-                (euclidPartial (E := E) l
-                  (euclidPartial (E := E) k
-                    (chartPushedRaw I α
-                      (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2
-              + 1) := hK_fn_bd Idx Jdx b hb_inter
-      _ ≤ K_max * _ := mul_le_mul_of_nonneg_right (hKmax_bd Idx Jdx) h_sum_nn
+      exact add_nonneg h_inner zero_le_one
+    rw [hS_def]
+    exact (hK_fn_bd Idx Jdx b hb_inter).trans
+      (mul_le_mul_of_nonneg_right (hKmax_bd Idx Jdx) h_sum_nn)
   have hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α := by
     have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α := hb_inter.2
     have hb_source : b ∈ (extChartAt I α).source :=
@@ -272,80 +289,45 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
       (∑ k : Fin n, ∑ l : Fin n,
         (euclidPartial (E := E) l
           (euclidPartial (E := E) k
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2) ≤
+            (pushed Idx Jdx)) y) ^ 2) ≤
       nSq * ‖iteratedFDeriv ℝ 2
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y‖ ^ 2 := by
+        (pushed Idx Jdx) y‖ ^ 2 := by
     intro Idx Jdx
     have h_cd_on : ContDiffOn ℝ ∞
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))
+        (pushed Idx Jdx)
         (chartTargetEuclid (I := I) (M := M) α) :=
       chartPushedRaw_tensorChartComponentRaw_contDiffOn
         (I := I) (M := M) g r s T₀ α Idx Jdx
     have h_cd_at_inf : ContDiffAt ℝ ∞
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y :=
+        (pushed Idx Jdx) y :=
       h_cd_on.contDiffAt h_y_mem_nhds
     have h_cd_at_2 : ContDiffAt ℝ 2
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y := by
+        (pushed Idx Jdx) y := by
       apply h_cd_at_inf.of_le
       decide
-    set f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
-      chartPushedRaw I α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)
-      with hf_def
-    have h_each : ∀ k l : Fin n,
-        (euclidPartial (E := E) l (euclidPartial (E := E) k f) y) ^ 2 ≤
-          ‖iteratedFDeriv ℝ 2 f y‖ ^ 2 := by
-      intro k l
-      exact euclidPartial_sq_le_iteratedFDeriv_two_sq h_cd_at_2 k l
-    have h_sum :
-        (∑ k : Fin n, ∑ l : Fin n,
-          (euclidPartial (E := E) l (euclidPartial (E := E) k f) y) ^ 2) ≤
-        (∑ k : Fin n, ∑ l : Fin n, ‖iteratedFDeriv ℝ 2 f y‖ ^ 2) := by
-      refine Finset.sum_le_sum (fun k _ => ?_)
-      refine Finset.sum_le_sum (fun l _ => ?_)
-      exact h_each k l
-    have h_const_sum :
-        (∑ _k : Fin n, ∑ _l : Fin n, ‖iteratedFDeriv ℝ 2 f y‖ ^ 2) =
-          nSq * ‖iteratedFDeriv ℝ 2 f y‖ ^ 2 := by
-      rw [Finset.sum_const, Finset.sum_const]
-      simp only [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      rw [hnSq_def]
-      ring
-    calc (∑ k : Fin n, ∑ l : Fin n,
-          (euclidPartial (E := E) l (euclidPartial (E := E) k f) y) ^ 2)
-        ≤ (∑ k : Fin n, ∑ l : Fin n, ‖iteratedFDeriv ℝ 2 f y‖ ^ 2) := h_sum
-      _ = nSq * ‖iteratedFDeriv ℝ 2 f y‖ ^ 2 := h_const_sum
+    simpa only [hnSq_def] using
+      euclidPartial_sum_sq_le_iteratedFDeriv_two_sq (E := E) h_cd_at_2
   set bigSumPartial : ℝ :=
     ∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
       (∑ k : Fin n, ∑ l : Fin n,
         (euclidPartial (E := E) l
           (euclidPartial (E := E) k
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2)
+            (pushed Idx Jdx)) y) ^ 2)
     with hBigSumPartial_def
   set bigSumIterFD : ℝ :=
     ∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
       ‖iteratedFDeriv ℝ 2
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y‖ ^ 2
+        (pushed Idx Jdx) y‖ ^ 2
     with hBigSumIterFD_def
   set bigSumChartPushed : ℝ :=
     ∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
-      (chartPushedRaw I α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx) y) ^ 2
+      (pushed Idx Jdx y) ^ 2
     with hBigSumChartPushed_def
   set bigSumGoal : ℝ :=
     ∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
       (‖iteratedFDeriv ℝ 2
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y‖ ^ 2 +
-        (chartPushedRaw I α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx) y) ^ 2)
+        (pushed Idx Jdx) y‖ ^ 2 +
+        (pushed Idx Jdx y) ^ 2)
     with hBigSumGoal_def
   have hBigSumGoal_eq : bigSumGoal = bigSumIterFD + bigSumChartPushed := by
     rw [hBigSumGoal_def, hBigSumIterFD_def, hBigSumChartPushed_def]
@@ -353,13 +335,6 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
     refine Finset.sum_congr rfl ?_
     intro Idx _
     rw [← Finset.sum_add_distrib]
-  have hBigSumPartial_nn : 0 ≤ bigSumPartial := by
-    rw [hBigSumPartial_def]
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    exact sq_nonneg _
   have hBigSumIterFD_nn : 0 ≤ bigSumIterFD := by
     rw [hBigSumIterFD_def]
     refine Finset.sum_nonneg (fun _ _ => ?_)
@@ -372,74 +347,26 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
     exact sq_nonneg _
   have hBigSumGoal_nn : 0 ≤ bigSumGoal := by
     rw [hBigSumGoal_eq]
-    linarith [hBigSumIterFD_nn, hBigSumChartPushed_nn]
+    exact add_nonneg hBigSumIterFD_nn hBigSumChartPushed_nn
   have hSumOverIJ_constSum :
       (∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n, K_max *
         ((∑ k : Fin n, ∑ l : Fin n,
           (euclidPartial (E := E) l
             (euclidPartial (E := E) k
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2)
+              (pushed Idx Jdx)) y) ^ 2)
           + 1)) =
         K_max * (bigSumPartial + cardIJ) := by
     rw [hBigSumPartial_def, hcardIJ_def]
-    have h_inner_jdx : ∀ Idx : Fin r → Fin n,
-        (∑ Jdx : Fin s → Fin n, K_max *
-          ((∑ k : Fin n, ∑ l : Fin n,
-            (euclidPartial (E := E) l
-              (euclidPartial (E := E) k
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2)
-            + 1)) =
-        K_max * (∑ Jdx : Fin s → Fin n,
-          (∑ k : Fin n, ∑ l : Fin n,
-            (euclidPartial (E := E) l
-              (euclidPartial (E := E) k
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2))
-        + K_max * (n : ℝ) ^ s := by
-      intro Idx
-      rw [Finset.sum_congr rfl (fun Jdx _ => by ring :
-        ∀ Jdx ∈ (Finset.univ : Finset (Fin s → Fin n)), K_max *
-          ((∑ k : Fin n, ∑ l : Fin n,
-            (euclidPartial (E := E) l
-              (euclidPartial (E := E) k
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2)
-            + 1) =
-          K_max *
-            (∑ k : Fin n, ∑ l : Fin n,
-              (euclidPartial (E := E) l
-                (euclidPartial (E := E) k
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2)
-          + K_max)]
-      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const]
-      simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
-      push_cast; ring
-    rw [Finset.sum_congr rfl (fun Idx _ => h_inner_jdx Idx)]
-    rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const]
-    simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, nsmul_eq_mul]
-    push_cast; ring
+    exact tensor_index_sum_mul_add_one n r s K_max _
   have hSumIJ_rawCompSq :
       (∑ Idx : Fin r → Fin n,
         ∑ Jdx : Fin s → Fin n,
           (tensorChartComponentRaw (I := I) (M := M) g r s
             S α Idx Jdx b) ^ 2) ≤
       K_max * (bigSumPartial + cardIJ) := by
-    calc (∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
-            (tensorChartComponentRaw (I := I) (M := M) g r s
-              S α Idx Jdx b) ^ 2)
-        ≤ (∑ Idx : Fin r → Fin n, ∑ Jdx : Fin s → Fin n,
-            K_max * ((∑ k : Fin n, ∑ l : Fin n,
-              (euclidPartial (E := E) l
-                (euclidPartial (E := E) k
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw
-                      (I := I) (M := M) g r s T₀ α Idx Jdx))) y) ^ 2) + 1)) := by
-          refine Finset.sum_le_sum (fun Idx _ => ?_)
-          refine Finset.sum_le_sum (fun Jdx _ => ?_)
-          exact hPerIJ Idx Jdx
+    calc
+      _ ≤ _ := Finset.sum_le_sum (fun Idx _ =>
+        Finset.sum_le_sum (fun Jdx _ => hPerIJ Idx Jdx))
       _ = K_max * (bigSumPartial + cardIJ) := hSumOverIJ_constSum
   have hBigSumPartial_le :
       bigSumPartial ≤ nSq * bigSumIterFD := by
@@ -458,25 +385,24 @@ theorem rawTensorConnLap_riemannianFiberNormSq_le_second_derivative_and_value_on
       _ ≤ (n : ℝ) ^ r * (n : ℝ) ^ s :=
           mul_le_mul h1 h2 zero_le_one (le_trans zero_le_one h1)
   have hBigSumIterFD_le_Goal : bigSumIterFD ≤ bigSumGoal := by
-    rw [hBigSumGoal_eq]; linarith [hBigSumChartPushed_nn]
+    rw [hBigSumGoal_eq]
+    exact le_add_of_nonneg_right hBigSumChartPushed_nn
   have h_key :
       bigSumPartial + cardIJ ≤ cardIJ * (nSq + 1) * (bigSumGoal + 1) := by
     have h_bsp_le_goal : bigSumPartial ≤ nSq * bigSumGoal :=
       hBigSumPartial_le.trans (mul_le_mul_of_nonneg_left hBigSumIterFD_le_Goal hnSq_nn)
     exact add_le_product_growth h_bsp_le_goal hCard_one_le hnSq_nn hBigSumGoal_nn
-  calc riemannianFiberNormSq (I := I) (M := M) g r s b
-        (rawTensorConnLap (I := I) g r s (fun z : M => T₀.toSection z) b)
-      ≤ C_H *
-          (∑ Idx : Fin r → Fin n,
-            ∑ Jdx : Fin s → Fin n,
-              (tensorChartComponentRaw (I := I) (M := M) g r s
-                S α Idx Jdx b) ^ 2) := hH_rewritten
+  refine hH_rewritten.trans ?_
+  calc
     _ ≤ C_H * (K_max * (bigSumPartial + cardIJ)) :=
         mul_le_mul_of_nonneg_left hSumIJ_rawCompSq hC_H_nn
     _ ≤ C_H * (K_max * (cardIJ * (nSq + 1) * (bigSumGoal + 1))) :=
         mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_left h_key hKmax_nn) hC_H_nn
-    _ = C * (bigSumGoal + 1) := by rw [hC_def]; ring
+    _ = C * (bigSumGoal + 1) := by
+      rw [hC_def]
+      simp only [mul_assoc]
+      rw [mul_left_comm K_max cardIJ]
 
 end Elliptic
 end Analysis

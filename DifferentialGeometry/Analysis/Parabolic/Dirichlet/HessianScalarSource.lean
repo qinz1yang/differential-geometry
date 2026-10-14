@@ -125,38 +125,20 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_hessian_scalar_source
                   ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x))) ∂μ) := by
   intro μ ν ρ σ r A
   classical
-  have hex := hu.exists_timeH1_cutoff_hessian_dual_deriv hXcont hacont α hΩ hΩc hΩs hXsmooth
-    ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηs
-  let H := hex.choose
-  let K := hex.choose_spec.choose
-  let S := hex.choose_spec.choose_spec.choose
-  have hp := hex.choose_spec.choose_spec.choose_spec
-  have hH := hp.1
-  have hHsym := hp.2.1
-  have hK := hp.2.2.1
-  have hKsym := hp.2.2.2.1
-  have hS := hp.2.2.2.2.1
-  have hsource := hp.2.2.2.2.2.2
+  obtain ⟨H, K, S, hH, hHsym, hK, hKsym, hS, _, hsource⟩ :=
+    hu.exists_timeH1_cutoff_hessian_dual_deriv hXcont hacont α hΩ hΩc hΩs hXsmooth
+      ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηs
   refine ⟨H, K, S, hH, hHsym, hK, hKsym, hS, ?_⟩
   intro C B P
   let Q := fun k l j p => ∑ i, (η p.2 / r p) * A i j p * K k l i p
-  have hQ := hsource.1
-  have hB := hsource.2.1
-  let v := hsource.2.2.choose
-  have hv := hsource.2.2.choose_spec.1
-  have htime := hsource.2.2.choose_spec.2
+  obtain ⟨hQ, hB, v, hv, htime⟩ := hsource
   refine ⟨v, hv, ?_⟩
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
     hΩ₀Ω.trans (subset_closure.trans hΩs)
   intro k l
-  let ℓ := (htime k l).choose
-  let w := (htime k l).choose_spec.choose
-  have htime' := (htime k l).choose_spec.choose_spec
-  have hℓ := htime'.1
-  have hw := htime'.2.1
-  have hd := htime'.2.2.1
+  obtain ⟨ℓ, w, hℓ, hw, hd, _⟩ := htime k l
   have hflux := ae_cutoff_flux_eq_density_ratio q G.metric α hΩ₀ hΩ₀c hΩ₀s
     (H k l) (fun j p => K k l j p) (Lp.memLp (H k l)) (fun j => Lp.memLp (K k l j))
     (fun t => v k l t) (hv k l) (hK k l) hη

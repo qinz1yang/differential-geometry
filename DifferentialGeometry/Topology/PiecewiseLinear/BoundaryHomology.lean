@@ -453,14 +453,16 @@ theorem orderedNormalizedBoundary_boundaryComponentCombination
   · apply Finset.sum_eq_zero
     intro s hs
     obtain ⟨hsB, hscard, hts⟩ := (mem_faceCofaces B).mp hs
-    have hcard : s.card = 3 := by omega
+    have hcard : s.card = 3 := hscard
     have hcomp := connectedComponentOfFace_eq_of_subset B hsB t.2.1 hts
     have hsbase : connectedComponentOfFace B hsB = c₀ := hcomp.symm.trans hd
-    simp [boundaryComponentCombinationCoeff, hsB, hcard, hsbase]
+    rw [boundaryComponentCombinationCoeff, dite_eq_left ⟨hsB, hcard⟩,
+      dite_eq_right (show ¬ connectedComponentOfFace B hsB ≠ c₀ from fun h => h hsbase),
+      zero_mul]
   · let d' : OtherBoundaryComponent B c₀ := ⟨d, hd⟩
     have hzero := o.coherent t.1 t.2.1 t.2.2 (by
       rw [hB.card_faceCofaces_eq_two B t.2.1 t.2.2]
-      omega)
+      decide)
     calc
       (∑ s ∈ faceCofaces B t.1 (1 + 2),
           boundaryComponentCombinationCoeff B o c₀ a s *
@@ -471,22 +473,21 @@ theorem orderedNormalizedBoundary_boundaryComponentCombination
           apply Finset.sum_congr rfl
           intro s hs
           obtain ⟨hsB, hscard, hts⟩ := (mem_faceCofaces B).mp hs
-          have hcard : s.card = 3 := by omega
+          have hcard : s.card = 3 := hscard
           have hcomp := connectedComponentOfFace_eq_of_subset B hsB t.2.1 hts
           have hsc : connectedComponentOfFace B hsB = d := hcomp.symm
           have hsnot : connectedComponentOfFace B hsB ≠ c₀ := hsc.trans_ne hd
           have hsub : (⟨connectedComponentOfFace B hsB, hsnot⟩ :
               OtherBoundaryComponent B c₀) = d' := Subtype.ext hsc
-          simp [boundaryComponentCombinationCoeff, hsB, hcard, hsnot, hsub]
-          ring
+          rw [boundaryComponentCombinationCoeff, dite_eq_left ⟨hsB, hcard⟩,
+            dite_eq_left hsnot, hsub, mul_assoc]
       _ = a d' * ∑ s ∈ faceCofaces B t.1 3,
           (o.sign s : k) *
             (simplexBoundaryCoefficient o.vertexOrder s t.1 : k) := by
           rw [Finset.mul_sum]
       _ = a d' * (orientedBoundary o.vertexOrder B 2 o.sign t.1 : k) := by
-          rw [orientedBoundary_eq_sum_faceCofaces]
-          push_cast
-          rfl
+          rw [orientedBoundary_eq_sum_faceCofaces, Int.cast_sum]
+          simp only [Int.cast_mul]
       _ = 0 := by rw [hzero, Int.cast_zero, mul_zero]
 
 open Classical in

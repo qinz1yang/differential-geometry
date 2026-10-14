@@ -756,6 +756,90 @@ private lemma correctionField_raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
   refine Finset.sum_congr rfl (fun r _ => ?_)
   rw [map_smul, smul_eq_mul, hφapply, mul_comm]
 
+omit [BoundarylessManifold I M] [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private lemma correctionField_tensor2Section_jointContMDiffOn_of_chartCoord
+    (K : (p : M × ℝ) → Tensor0SBundle.Tensor0SSpace 2 I p.1)
+    (S : Set ℝ) (hS : IsOpen S)
+    (hK : ∀ (α : M) (σ : Fin 2 → Fin (Module.finrank ℝ E)),
+      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
+        (fun p : M × ℝ => Tensor0SSpace.eval (K p) (fun j : Fin 2 =>
+          DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ j) p.1))
+        ((chartAt H α).source ×ˢ S)) :
+    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E)) ∞
+      (fun p : M × ℝ => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 2 ℝ E)
+        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) p.1 (K p))
+      ((Set.univ : Set M) ×ˢ S) := by
+  classical
+  intro p₀ hp₀
+  set α := p₀.1 with hα
+  set e := trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
+    (fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) α with he
+  set Bcmm := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) 2 with hBcmm
+  rw [Bundle.contMDiffWithinAt_totalSpace]
+  refine ⟨contMDiffWithinAt_fst, ?_⟩
+  change ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
+    𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
+    (fun p : M × ℝ => (e ⟨p.1, K p⟩).2) ((Set.univ : Set M) ×ˢ S) p₀
+  have hαsource : α ∈ (chartAt H α).source := mem_chart_source H α
+  have hαbaseT : α ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    mem_baseSet_trivializationAt E (TangentSpace I) α
+  have hαbase : α ∈ e.baseSet := by
+    rw [he]; exact mem_baseSet_trivializationAt _ _ α
+  have hnhd : (chartAt H α).source ×ˢ S ∈ nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S) := by
+    refine mem_nhdsWithin.mpr ⟨(chartAt H α).source ×ˢ S,
+      (chartAt H α).open_source.prod hS, ⟨hαsource, hp₀.2⟩, fun q hq => hq.1⟩
+  have hcoordEach : ∀ σ : Fin 2 → Fin (Module.finrank ℝ E),
+      ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
+        (fun p : M × ℝ => Bcmm.repr
+          (e ⟨p.1, K p⟩).2 σ)
+        ((Set.univ : Set M) ×ˢ S) p₀ := by
+    intro σ
+    have hscalAt := (hK α σ p₀ ⟨hαsource, hp₀.2⟩).mono_of_mem_nhdsWithin hnhd
+    have hcoordinates : ∀ {q : M × ℝ}, q.1 ∈ e.baseSet →
+        Bcmm.repr (e ⟨q.1, K q⟩).2 σ =
+          Tensor0SSpace.eval (K q) (fun j : Fin 2 =>
+            DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ j) q.1) := by
+      intro q hqbase
+      rw [continuousMultilinearMap_basis_repr]
+      have hcoe : (e ⟨q.1, K q⟩).2 =
+          (e.linearMapAt ℝ q.1) (K q) :=
+        (congrFun (Trivialization.coe_linearMapAt_of_mem (R := ℝ) (e := e) hqbase) _).symm
+      rw [hcoe]
+      have happly := TensorMultilinear.tensor0SBundle_linearMapAt_apply_of_mem (I := I) α q.1 hqbase
+        (Tensor0SSpace.toModel
+          (K q))
+        (fun j => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σ j))
+      rw [Tensor0SSpace.toModel,
+        (tensor0SSpaceContinuousLinearEquiv (I := I) 2 q.1).symm_apply_apply] at happly
+      rw [happly]
+      rfl
+    refine hscalAt.congr_of_eventuallyEq ?_ ?_
+    · filter_upwards [hnhd] with q hq
+      have hqbaseT : q.1 ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
+        rw [trivializationAt_baseSet_eq_chartAt_source (I := I)]; exact hq.1
+      have hqbase : q.1 ∈ e.baseSet := by rw [he]; exact hqbaseT
+      exact hcoordinates hqbase
+    · exact hcoordinates hαbase
+  have hcoordVec : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
+      𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ) ∞
+      (fun p : M × ℝ => fun σ : Fin 2 → Fin (Module.finrank ℝ E) =>
+        Bcmm.repr (e ⟨p.1, K p⟩).2 σ)
+      ((Set.univ : Set M) ×ˢ S) p₀ :=
+    contMDiffWithinAt_pi_space.mpr (fun σ => hcoordEach σ)
+  have hfinal : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
+      (fun p : M × ℝ => (e ⟨p.1, K p⟩).2)
+      ((Set.univ : Set M) ×ˢ S) p₀ := by
+    have hequiv := (Bcmm.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt
+      (x := Bcmm.equivFun
+        (e ⟨p₀.1, K p₀⟩).2)).comp_contMDiffWithinAt
+      p₀ hcoordVec
+    refine hequiv.congr_of_eventuallyEq ?_ ?_
+    · filter_upwards [self_mem_nhdsWithin] with q _
+      exact (Bcmm.equivFun.symm_apply_apply _).symm
+    · exact (Bcmm.equivFun.symm_apply_apply _).symm
+  exact hfinal
+
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -773,105 +857,24 @@ private lemma correctionField_raisedKoszulFibAppOm_metricPerturbationPath_jointC
             raisedKoszulFib (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) p.1) (om p.1)))
       ((Set.univ : Set M) ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
   classical
-  set gfam : ℝ → SmoothRiemannianMetric I M := fun s => metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
-    with hgfam
-  set S := metricPerturbationPathDomain (δ := δ) (δ' := δ') with hS
-  intro p₀ hp₀
-  set α := p₀.1 with hα
-  set e := trivializationAt (Tensor0SBundle.Tensor0SModel 2 ℝ E)
-    (fun z : M => Tensor0SBundle.Tensor0SSpace 2 I z) α with he
-  set Bcmm := continuousMultilinearMapBasis (𝕜 := ℝ) (F := E) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) 2 with hBcmm
-  rw [Bundle.contMDiffWithinAt_totalSpace]
-  refine ⟨contMDiffWithinAt_fst, ?_⟩
-  have hαsource : α ∈ (chartAt H α).source := mem_chart_source H α
-  have hαbaseT : α ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    mem_baseSet_trivializationAt E (TangentSpace I) α
-  have hαbase : α ∈ e.baseSet := by
-    rw [he]; exact mem_baseSet_trivializationAt _ _ α
-  have hnhd : (chartAt H α).source ×ˢ S ∈ nhdsWithin p₀ ((Set.univ : Set M) ×ˢ S) := by
-    refine mem_nhdsWithin.mpr ⟨(chartAt H α).source ×ˢ S,
-      (chartAt H α).open_source.prod metricPerturbationPathDomain_isOpen, ⟨hαsource, hp₀.2⟩, fun q hq => hq.1⟩
-  have hcoordEach : ∀ σ : Fin 2 → Fin (Module.finrank ℝ E),
-      ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-        (fun p : M × ℝ => Bcmm.repr
-          (e ⟨p.1, (show Tensor0SBundle.Tensor0SSpace 1 I p.1 →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I p.1 from
-            raisedKoszulFib (I := I) g₀ (gfam p.2) p.1) (om p.1)⟩).2 σ)
-        ((Set.univ : Set M) ×ˢ S) p₀ := by
-    intro σ
-    have hscal := correctionField_raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
-      (I := I) g₀ T T' hδ hδ' om α σ
-    have hscalAt := (hscal p₀ ⟨hαsource, hp₀.2⟩).mono_of_mem_nhdsWithin hnhd
-    have hcoordinates : ∀ {q : M × ℝ}, q.1 ∈ e.baseSet →
-        Bcmm.repr (e ⟨q.1, (show Tensor0SBundle.Tensor0SSpace 1 I q.1 →L[ℝ]
-            Tensor0SBundle.Tensor0SSpace 2 I q.1 from
-          raisedKoszulFib (I := I) g₀ (gfam q.2) q.1) (om q.1)⟩).2 σ =
-          Tensor0SSpace.eval (om q.1) (fun _ : Fin 1 =>
-            raisedKoszulVec (I := I) g₀ (gfam q.2) q.1
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 0) q.1)
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ 1) q.1)) := by
-      intro q hqbase
-      rw [continuousMultilinearMap_basis_repr]
-      have hcoe : (e ⟨q.1, (show Tensor0SBundle.Tensor0SSpace 1 I q.1 →L[ℝ]
-            Tensor0SBundle.Tensor0SSpace 2 I q.1 from
-          raisedKoszulFib (I := I) g₀ (gfam q.2) q.1) (om q.1)⟩).2 =
-          (e.linearMapAt ℝ q.1) ((show Tensor0SBundle.Tensor0SSpace 1 I q.1 →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I q.1 from
-            raisedKoszulFib (I := I) g₀ (gfam q.2) q.1) (om q.1)) :=
-        (congrFun (Trivialization.coe_linearMapAt_of_mem (R := ℝ) (e := e) hqbase) _).symm
-      rw [hcoe]
-      have happly := TensorMultilinear.tensor0SBundle_linearMapAt_apply_of_mem (I := I) α q.1 hqbase
-        (Tensor0SSpace.toModel
-          ((show Tensor0SBundle.Tensor0SSpace 1 I q.1 →L[ℝ]
-              Tensor0SBundle.Tensor0SSpace 2 I q.1 from
-            raisedKoszulFib (I := I) g₀ (gfam q.2) q.1) (om q.1)))
-        (fun j => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σ j))
-      rw [Tensor0SSpace.toModel,
-        (tensor0SSpaceContinuousLinearEquiv (I := I) 2 q.1).symm_apply_apply] at happly
-      rw [happly]
-      rw [raisedKoszulFib_apply]
-      change Tensor0SSpace.eval (raisedKoszulPairing (I := I) g₀ (gfam q.2) q.1 (om q.1))
-        (fun j => (trivializationAt E (TangentSpace I) α).symmL ℝ q.1
-          ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σ j))) = _
-      rw [Tensor0SSpace.eval_eq, raisedKoszulPairing_apply]
-      change Tensor0SSpace.eval (om q.1) (fun _ : Fin 1 =>
-        raisedKoszulVec (I := I) g₀ (gfam q.2) q.1
-          ((trivializationAt E (TangentSpace I) α).symmL ℝ q.1
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σ 0)))
-          ((trivializationAt E (TangentSpace I) α).symmL ℝ q.1
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (σ 1)))) = _
-      rfl
-    refine hscalAt.congr_of_eventuallyEq ?_ ?_
-    · filter_upwards [hnhd] with q hq
-      have hqbaseT : q.1 ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-        rw [trivializationAt_baseSet_eq_chartAt_source (I := I)]; exact hq.1
-      have hqbase : q.1 ∈ e.baseSet := by rw [he]; exact hqbaseT
-      exact hcoordinates hqbase
-    · exact hcoordinates hαbase
-  have hcoordVec : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
-      𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ) ∞
-      (fun p : M × ℝ => fun σ : Fin 2 → Fin (Module.finrank ℝ E) =>
-        Bcmm.repr (e ⟨p.1, (show Tensor0SBundle.Tensor0SSpace 1 I p.1 →L[ℝ]
-            Tensor0SBundle.Tensor0SSpace 2 I p.1 from
-          raisedKoszulFib (I := I) g₀ (gfam p.2) p.1) (om p.1)⟩).2 σ)
-      ((Set.univ : Set M) ×ˢ S) p₀ :=
-    contMDiffWithinAt_pi_space.mpr (fun σ => hcoordEach σ)
-  have hfinal : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
-      (fun p : M × ℝ => (e ⟨p.1, (show Tensor0SBundle.Tensor0SSpace 1 I p.1 →L[ℝ]
-          Tensor0SBundle.Tensor0SSpace 2 I p.1 from
-        raisedKoszulFib (I := I) g₀ (gfam p.2) p.1) (om p.1)⟩).2)
-      ((Set.univ : Set M) ×ˢ S) p₀ := by
-    have hequiv := (Bcmm.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt
-      (x := Bcmm.equivFun
-        (e ⟨p₀.1, (show Tensor0SBundle.Tensor0SSpace 1 I p₀.1 →L[ℝ]
-            Tensor0SBundle.Tensor0SSpace 2 I p₀.1 from
-          raisedKoszulFib (I := I) g₀ (gfam p₀.2) p₀.1) (om p₀.1)⟩).2)).comp_contMDiffWithinAt
-      p₀ hcoordVec
-    refine hequiv.congr_of_eventuallyEq ?_ ?_
-    · filter_upwards [self_mem_nhdsWithin] with q _
-      exact (Bcmm.equivFun.symm_apply_apply _).symm
-    · exact (Bcmm.equivFun.symm_apply_apply _).symm
-  exact hfinal
+  let gfam : ℝ → SmoothRiemannianMetric I M :=
+    fun s => metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
+  let K (p : M × ℝ) : Tensor0SBundle.Tensor0SSpace 2 I p.1 :=
+    raisedKoszulFib (I := I) g₀ (gfam p.2) p.1 (om p.1)
+  refine correctionField_tensor2Section_jointContMDiffOn_of_chartCoord (I := I) K
+    (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
+    metricPerturbationPathDomain_isOpen ?_
+  intro α σ
+  have hscal := correctionField_raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
+    (I := I) g₀ T T' hδ hδ' om α σ
+  refine hscal.congr (fun p _ => ?_)
+  dsimp only [K]
+  rw [raisedKoszulFib_apply]
+  change Tensor0SSpace.eval (raisedKoszulPairing (I := I) g₀ (gfam p.2) p.1 (om p.1))
+    (fun j : Fin 2 =>
+      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (σ j) p.1) = _
+  rw [Tensor0SSpace.eval_eq, raisedKoszulPairing_apply]
+  rfl
 
 noncomputable def correctionFieldChristoffelCoeff0Fib (g₁ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SBundle.Tensor0SSpace 2 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x :=

@@ -35,10 +35,29 @@ theorem Section34SeamMarkedBandFilling.exists_crosscut_neighborhood_avoiding
         ∀ s ∈ Ioo (-r k) (r k), e k (0, s) ∈ Y)) ∧
       Disjoint (u '' V) Z := by
   obtain ⟨P, u, R, g, H, a, A₀, A₁, δ₀, δ₁, C, f, α, β, ρ, L, W, c, θ, b, ν,
-    ⟨hP, hu, hcell, -, -, -, _, _, _, hδ₀, hδ₁, hδ₀₀, hδ₀₁, hδ₁₀, hδ₁₁,
-    hcover, hinter, _, _, hCdis, hfamily, hc, _, hVP, hsupport, _, _, _,
-    hH, hHends, hHeq, _, hframe, _, _, htraceA, htraceB⟩, havoid⟩ :=
-      h.exists_synchronized_enlargement_avoiding hZ hZsheet hZfaces
+    hdata, havoid⟩ := h.exists_synchronized_enlargement_avoiding hZ hZsheet hZfaces
+  have hP := hdata.1
+  have hu := hdata.2.1
+  have hcell := hdata.2.2.1
+  have hδ₀ := hdata.2.2.2.2.2.2.2.2.2.1
+  have hδ₁ := hdata.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₀₀ := hdata.2.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₀₁ := hdata.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₁₀ := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₁₁ := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hcover := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hinter := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hCdis := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hfamily := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hc := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hVP := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsupport := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hH := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hHends := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hHeq := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hframe := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have htraceA := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have htraceB := hdata.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   let Q := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
   let N := Icc (-c) (1 + c) ×ˢ Icc (-c) (1 + c)
   let d := min (b 0) (b 1)
@@ -47,7 +66,7 @@ theorem Section34SeamMarkedBandFilling.exists_crosscut_neighborhood_avoiding
   let η₁ := fun (k : Fin 2) (t : ℝ) => section34SquareShellFlatten c (γ k (t / 2), t)
   let X := A₀ ∪ (η₀ 0 '' Icc 0 c ∪ η₀ 1 '' Icc 0 c)
   let Y := A₁ ∪ (η₁ 0 '' Icc 0 c ∪ η₁ 1 '' Icc 0 c)
-  obtain ⟨_, hdb, hγ, hγbd, hγzero, hdis⟩ := synchronized_base_arcs
+  obtain ⟨hd, hdb, hγ, hγbd, hγzero, hdis⟩ := synchronized_base_arcs
     (fun k => (hframe k).1) (fun k => (hframe k).2.1)
     (fun k => (hframe k).2.2.1) (fun k => (hframe k).2.2.2.1)
     (fun k => (hframe k).2.2.2.2.2.1.bijOn.mapsTo)
@@ -57,7 +76,9 @@ theorem Section34SeamMarkedBandFilling.exists_crosscut_neighborhood_avoiding
   change ∀ k, γ k 0 = a k at hγzero
   have hcd : c ≤ 2 * d := by
     have h : c / 2 ≤ d := le_min (hframe 0).2.2.2.2.1 (hframe 1).2.2.2.2.1
-    linarith
+    calc
+      c ≤ d * 2 := (div_le_iff₀ (by norm_num : (0 : ℝ) < 2)).mp h
+      _ = 2 * d := mul_comm _ _
   have hAbd : A₀ ⊆ frontier Q := subset_union_left.trans hcover.subset
   have hBbd : A₁ ⊆ frontier Q := subset_union_right.trans hcover.subset
   obtain ⟨δ, ε, hδ, hε, -, -, -, -, hXN, hYN, -, -, hXends, hYends, hXY⟩ :=
@@ -74,22 +95,26 @@ theorem Section34SeamMarkedBandFilling.exists_crosscut_neighborhood_avoiding
   have hex := exists_swapped_axis_charts_of_expanded_square_paths hc hcd hγ hγbd hdis
     hAbd hpair hpos hneg
   choose e r hr he hcenter hsource hcurve haxis using hex
+  have hleft : -c < 0 := neg_lt_zero.mpr hc
+  have hright : 1 < 1 + c := lt_add_of_pos_right 1 hc
+  have hinterval : -c < 1 + c := hleft.trans (zero_lt_one.trans hright)
   have hN : IsPLBall 2 N :=
-    isPLBall_two_prod (isPLBall_Icc (by linarith)) (isPLBall_Icc (by linarith))
+    isPLBall_two_prod (isPLBall_Icc hinterval) (isPLBall_Icc hinterval)
   have hQint : Q ⊆ interior N := by
     rw [interior_prod_eq, interior_Icc]
     rintro p hp
-    exact ⟨by constructor <;> linarith [hp.1.1, hp.1.2],
-      by constructor <;> linarith [hp.2.1, hp.2.2]⟩
+    exact ⟨⟨hleft.trans_le hp.1.1, hp.1.2.trans_lt hright⟩,
+      ⟨hleft.trans_le hp.2.1, hp.2.2.trans_lt hright⟩⟩
   have haQ (k : Fin 2) : a k ∈ Q := by
     rw [← hγzero k]
     exact (isClosed_Icc.prod isClosed_Icc).frontier_subset
-      (hγbd k (mem_image_of_mem _ (by constructor <;> linarith [hc, hcd])))
+      (hγbd k (mem_image_of_mem _ ⟨neg_nonpos.mpr hd.le, hd.le⟩))
   have hane : a 0 ≠ a 1 := by
     intro heq
-    have hh := hδ₀.bijOn.injOn (by norm_num : (0 : ℝ) ∈ Icc 0 1)
-      (by norm_num : (1 : ℝ) ∈ Icc 0 1) (hδ₀₀.trans (heq.trans hδ₀₁.symm))
-    norm_num at hh
+    have hh := hδ₀.bijOn.injOn (show (0 : ℝ) ∈ Icc 0 1 from ⟨le_rfl, zero_le_one⟩)
+      (show (1 : ℝ) ∈ Icc 0 1 from ⟨zero_le_one, le_rfl⟩)
+      (hδ₀₀.trans (heq.trans hδ₀₁.symm))
+    exact zero_ne_one hh
   have hunion (T : Fin 2 → Set (ℝ × ℝ)) : (⋃ k, T k) = T 0 ∪ T 1 := by
     ext x
     simp only [mem_iUnion, mem_union]

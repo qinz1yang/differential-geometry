@@ -301,6 +301,98 @@ theorem scalarHsTimeCoordinate_firstJetHs_inclusion_ae_eq
     rw [map_add, ← ht] at hh
     exact hh.symm
 
+private theorem piLpMap_tensorHsInclusion_comp_apply
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c)
+    (v : PiLp 2 (fun _ : ι => TensorHs g 0 0 c)) :
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0) hab)
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+        tensorHsInclusion (g := g) (r := 0) (s := 0) hbc) v) =
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0) (hab.trans hbc)) v := by
+  apply PiLp.ext
+  intro i
+  apply TensorHs.ext
+  rfl
+
+private theorem exists_timeL2_scalarHs_composition_of_continuous_lower_order
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
+    (v : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2)))
+    (hv : MemLp v 2 (timeMeasure T))
+    (w : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)))
+    (hw : ContinuousOn w (Icc 0 T))
+    (F : (ι → ℝ) → ℝ) {S : Set (ι → ℝ)}
+    (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S)
+    (a : ℝ → TensorHs g 0 0 ((k : ℝ) + 1))
+    (ha : AEStronglyMeasurable a (timeMeasure T)) :
+    let A : TensorHs g 0 0 ((k : ℝ) + 2) →L[ℝ] TensorHs g 0 0 ((k : ℝ) + 1) :=
+      tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (by linarith only [] : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
+    let J : TensorHs g 0 0 ((k : ℝ) + 1) →L[ℝ] TensorHs g 0 0 1 :=
+      tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (by linarith only [Nat.cast_nonneg (α := ℝ) k] : (1 : ℝ) ≤ (k : ℝ) + 1)
+    let P : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1)) →L[ℝ]
+        PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+      ContinuousLinearMap.piLpMap 2 (fun _ : ι => J)
+    (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : ι => A) (v t)) =ᵐ[timeMeasure T] w →
+    (∀ t ∈ Icc 0 T, range (scalarH1PiToContinuous g (P (w t))) ⊆ S) →
+    (∀ᵐ t ∂timeMeasure T, ∀ x, scalarH1ToContinuous g (J (a t)) x =
+      F (scalarH1PiToContinuous g (P (w t)) x)) →
+    ∃ aHigh : timeL2 (TensorHs g 0 0 ((k : ℝ) + 2)) T,
+      (fun t => A (aHigh t)) =ᵐ[timeMeasure T] a := by
+  classical
+  intro A J P hwv hRange hEval
+  have hA : (k : ℝ) + 1 ≤ (k : ℝ) + 2 := by linarith only []
+  have hJ : (1 : ℝ) ≤ (k : ℝ) + 1 := by
+    linarith only [Nat.cast_nonneg (α := ℝ) k]
+  let Q : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0) (hJ.trans hA))
+  have hqv : (fun t => Q (v t)) =ᵐ[timeMeasure T] (fun t => P (w t)) :=
+    hwv.mono fun t ht =>
+      (piLpMap_tensorHsInclusion_comp_apply g hJ hA (v t)).symm.trans
+      (congrArg P ht)
+  have hq : ContinuousOn (fun t => P (w t)) (Icc 0 T) :=
+    P.continuous.comp_continuousOn hw
+  let e : Icc (0 : ℝ) T × AddCircle (1 : ℝ) → (ι → ℝ) :=
+    fun p => scalarH1PiToContinuous g (P (w p.1)) p.2
+  have he : Continuous e := by
+    have hqr : Continuous (fun t : Icc (0 : ℝ) T => P (w t)) :=
+      continuousOn_iff_continuous_domRestrict.mp hq
+    exact continuous_eval.comp
+      (((scalarH1PiToContinuous g).continuous.comp (hqr.comp continuous_fst)).prodMk continuous_snd)
+  have hcompact : IsCompact (range e) := isCompact_range he
+  have hsub : range e ⊆ S := by
+    rintro y ⟨⟨t, x⟩, rfl⟩
+    exact hRange t t.2 (mem_range_self x)
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hw
+  have ht : ∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 T := ae_restrict_mem measurableSet_Icc
+  apply exists_lp_scalarHs_composition_of_lower_order_bound (ι := ι)
+    (timeMeasure T) g k F hF hS hcompact hsub hv ha (R := (Fintype.card ι : ℝ) * C)
+  · filter_upwards [ht, hqv] with t htt hqt
+    change range (scalarH1PiToContinuous g (Q (v t))) ⊆ range e
+    rintro y ⟨x, rfl⟩
+    exact ⟨(⟨t, htt⟩, x),
+      congrArg (fun z => scalarH1PiToContinuous g z x) hqt.symm⟩
+  · filter_upwards [ht, hwv] with t htt hwt
+    change (∑ i, ‖ContinuousLinearMap.piLpMap 2 (fun _ : ι => A) (v t) i‖) ≤ _
+    have hsum : (∑ i, ‖w t i‖) ≤ (Fintype.card ι : ℝ) * C := by
+      calc
+        _ ≤ ∑ _i : ι, ‖w t‖ := Finset.sum_le_sum (fun i _ => PiLp.norm_apply_le _ i)
+        _ = (Fintype.card ι : ℝ) * ‖w t‖ := by simp only [Finset.sum_const,
+          Finset.card_univ, nsmul_eq_mul]
+        _ ≤ _ := mul_le_mul_of_nonneg_left (hC t htt) (Nat.cast_nonneg _)
+    calc
+      _ = ∑ i, ‖w t i‖ := congrArg (fun z => ∑ i, ‖z i‖) hwt
+      _ ≤ _ := hsum
+  · filter_upwards [hEval, hqv] with t het hqt
+    change ∀ x, scalarH1ToContinuous g (J (a t)) x =
+      F (scalarH1PiToContinuous g (Q (v t)) x)
+    intro x
+    exact (het x).trans (congrArg (fun z => F (scalarH1PiToContinuous g z x)) hqt.symm)
+
 theorem exists_timeL2_scalarHs_composition_firstJet
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (f₀ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((k + 2 : ℕ) : ℝ) + 1)))
@@ -331,94 +423,63 @@ theorem exists_timeL2_scalarHs_composition_firstJet
         (aHigh t)) =ᵐ[timeMeasure T] a := by
   classical
   intro K J L q hwu hRange hEval
-  let V := fun t => scalarHsTimeCoordinate g ((k + 2 : ℕ) : ℝ)
+  have hHigh : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ) := by push_cast; rfl
+  have hLow : (k : ℝ) + 1 ≤ ((k + 1 : ℕ) : ℝ) := by push_cast; rfl
+  have hStep : ((k + 1 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) := by
+    exact_mod_cast (show k + 1 ≤ k + 2 by omega)
+  have hA : (k : ℝ) + 1 ≤ (k : ℝ) + 2 := by linarith only []
+  have hJ : (1 : ℝ) ≤ (k : ℝ) + 1 := by
+    linarith only [Nat.cast_nonneg (α := ℝ) k]
+  let V : ℝ → PiLp 2 (fun _ : Option (ι ⊕ ι) =>
+      TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) :=
+    fun t => scalarHsTimeCoordinate g ((k + 2 : ℕ) : ℝ)
     (t, firstJetHs g (k + 2) (f₀ + u t))
-  let P := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by push_cast; rfl : (k : ℝ) + 2 ≤ ((k + 2 : ℕ) : ℝ)))
-  let v := fun t => P (V t)
-  have hV := memLp_scalarHsTimeCoordinate_firstJetHs g (k + 2) T f₀ u
-  have hv := P.comp_memLp' hV
-  let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by linarith : (k : ℝ) + 1 ≤ (k : ℝ) + 2)
-  let B := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by push_cast; rfl : (k : ℝ) + 1 ≤ ((k + 1 : ℕ) : ℝ)))
-  let qLow := fun t => B (scalarHsTimeCoordinate g ((k + 1 : ℕ) : ℝ)
+  let P : PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k + 2 : ℕ) : ℝ)) →L[ℝ]
+      PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 2)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0) hHigh)
+  let v : ℝ → PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 2)) :=
+    fun t => P (V t)
+  have hV : MemLp V 2 (timeMeasure T) :=
+    memLp_scalarHsTimeCoordinate_firstJetHs g (k + 2) T f₀ u
+  have hv : MemLp v 2 (timeMeasure T) := P.comp_memLp' hV
+  let A : TensorHs g 0 0 ((k : ℝ) + 2) →L[ℝ] TensorHs g 0 0 ((k : ℝ) + 1) :=
+    tensorHsInclusion (g := g) (r := 0) (s := 0) hA
+  let B : PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k + 1 : ℕ) : ℝ)) →L[ℝ]
+      PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 1)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
+      tensorHsInclusion (g := g) (r := 0) (s := 0) hLow)
+  let qLow : ℝ → PiLp 2 (fun _ : Option (ι ⊕ ι) => TensorHs g 0 0 ((k : ℝ) + 1)) :=
+    fun t => B (scalarHsTimeCoordinate g ((k + 1 : ℕ) : ℝ)
     (t, firstJetHs g (k + 1) (K f₀ + w t)))
   have hlow := scalarHsTimeCoordinate_firstJetHs_inclusion_ae_eq g
     (by omega : k + 1 ≤ k + 2) T f₀ u w hwu
   have hqLow : (fun t => ContinuousLinearMap.piLpMap 2
-      (fun _ : Option (ι ⊕ ι) => A) (v t)) =ᵐ[timeMeasure T] qLow := by
-    filter_upwards [hlow] with t ht
-    refine Eq.trans ?_ (congrArg B ht)
-    apply PiLp.ext
-    intro j
-    apply TensorHs.ext
-    rfl
+      (fun _ : Option (ι ⊕ ι) => A) (v t)) =ᵐ[timeMeasure T] qLow :=
+    hlow.mono fun t ht =>
+      ((piLpMap_tensorHsInclusion_comp_apply g hA hHigh (V t)).trans
+        (piLpMap_tensorHsInclusion_comp_apply g hLow hStep (V t)).symm).trans
+        (congrArg B ht)
   have hqLowContinuous : ContinuousOn qLow (Icc 0 T) :=
-    B.continuous.comp_continuousOn ((scalarHsTimeCoordinate g _).continuous.comp_continuousOn
+    B.continuous.comp_continuousOn
+      ((scalarHsTimeCoordinate g ((k + 1 : ℕ) : ℝ)).continuous.comp_continuousOn
       (continuousOn_id.prodMk
         ((firstJetHs g (k + 1)).continuous.comp_continuousOn (continuousOn_const.add hw))))
-  let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (ι ⊕ ι) =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (1 : ℝ) ≤ (k : ℝ) + 2))
   have hproject (t : ℝ) : ContinuousLinearMap.piLpMap 2
       (fun _ : Option (ι ⊕ ι) => J) (qLow t) = q t := by
-    have hh := tensorHsInclusion_scalarHsTimeCoordinate g
-      (by push_cast; have := Nat.cast_nonneg (α := ℝ) k; linarith :
-        (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ))
-      (t, firstJetHs g (k + 1) (K f₀ + w t))
-    refine Eq.trans ?_ hh
-    apply PiLp.ext
-    intro j
-    apply TensorHs.ext
-    rfl
-  have hqv : (fun t => Q (v t)) =ᵐ[timeMeasure T] q := by
-    filter_upwards [hqLow] with t ht
-    rw [← hproject t, ← ht]
-    apply PiLp.ext
-    intro j
-    apply TensorHs.ext
-    rfl
-  have hq : ContinuousOn q (Icc 0 T) := by
-    exact (scalarH1TimeCoordinate g).continuous.comp_continuousOn
-      (continuousOn_id.prodMk (L.continuous.comp_continuousOn
-        ((firstJetHs g (k + 1)).continuous.comp_continuousOn (continuousOn_const.add hw))))
-  let e : Icc (0 : ℝ) T × AddCircle (1 : ℝ) → (Option (ι ⊕ ι) → ℝ) :=
-    fun p => scalarH1PiToContinuous g (q p.1) p.2
-  have he : Continuous e := by
-    have hqr : Continuous (fun t : Icc (0 : ℝ) T => q t) :=
-      continuousOn_iff_continuous_domRestrict.mp hq
-    exact continuous_eval.comp
-      (((scalarH1PiToContinuous g).continuous.comp (hqr.comp continuous_fst)).prodMk continuous_snd)
-  have hcompact : IsCompact (range e) := isCompact_range he
-  have hsub : range e ⊆ S := by
-    rintro y ⟨⟨t, x⟩, rfl⟩
-    exact hRange t t.2 (mem_range_self x)
-  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hqLowContinuous
-  have ht : ∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 T := ae_restrict_mem measurableSet_Icc
-  apply exists_lp_scalarHs_composition_of_lower_order_bound (timeMeasure T) g k F hF hS
-    hcompact hsub hv ha (R := (Fintype.card (Option (ι ⊕ ι)) : ℝ) * C)
-  · filter_upwards [ht, hqv] with t htt hqt
-    change range (scalarH1PiToContinuous g (Q (v t))) ⊆ range e
-    rw [hqt]
-    rintro y ⟨x, rfl⟩
-    exact ⟨(⟨t, htt⟩, x), rfl⟩
-  · filter_upwards [ht, hqLow] with t htt hqt
-    change (∑ i, ‖ContinuousLinearMap.piLpMap 2
-      (fun _ : Option (ι ⊕ ι) => A) (v t) i‖) ≤ _
-    rw [hqt]
-    calc
-      _ ≤ ∑ _i : Option (ι ⊕ ι), ‖qLow t‖ :=
-        Finset.sum_le_sum (fun i _ => PiLp.norm_apply_le _ i)
-      _ = (Fintype.card (Option (ι ⊕ ι)) : ℝ) * ‖qLow t‖ := by simp
-      _ ≤ _ := mul_le_mul_of_nonneg_left (hC t htt) (by positivity)
-  · filter_upwards [hEval, hqv] with t het hqt
-    change ∀ x, scalarH1ToContinuous g (J (a t)) x =
-      F (scalarH1PiToContinuous g (Q (v t)) x)
-    rw [hqt]
-    exact het
+    exact (piLpMap_tensorHsInclusion_comp_apply g hJ hLow
+      (scalarHsTimeCoordinate g ((k + 1 : ℕ) : ℝ)
+        (t, firstJetHs g (k + 1) (K f₀ + w t)))).trans
+      (tensorHsInclusion_scalarHsTimeCoordinate g (hJ.trans hLow)
+        (t, firstJetHs g (k + 1) (K f₀ + w t)))
+  apply exists_timeL2_scalarHs_composition_of_continuous_lower_order
+    g k T v hv qLow hqLowContinuous F hF hS a ha hqLow
+  · intro t htt
+    exact Eq.mpr (congrArg (fun z => range (scalarH1PiToContinuous g z) ⊆ S)
+      (hproject t)) (hRange t htt)
+  · exact hEval.mono fun t het x =>
+      (het x).trans (congrArg (fun z => F (scalarH1PiToContinuous g z x))
+        (hproject t).symm)
 
 theorem exists_timeL2_scalarH2_composition_firstJet_norm_le_of_norm_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

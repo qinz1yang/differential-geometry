@@ -233,6 +233,19 @@ theorem exists_vectorHs_time_composition_on_closedBall
     exact hEval (some j) t ⟨ht.1, ht.2.trans (hRle (some j))⟩ (incl (some j) u) x
 
 
+private theorem timeClosedBallRestriction_lipschitz
+    {E Z : Type*} [PseudoMetricSpace E] [PseudoMetricSpace Z]
+    {x : E} {R r : ℝ} {C : ℝ≥0} (hR : R ≤ r)
+    (N : ℝ → Metric.closedBall x r → Z)
+    (hN : LipschitzWith C (fun p : ℝ × Metric.closedBall x r => N p.1 p.2)) :
+    LipschitzWith C (fun p : ℝ × Metric.closedBall x R =>
+      N p.1 ⟨p.2.1, (Metric.closedBall_subset_closedBall hR) p.2.2⟩) := by
+  apply LipschitzWith.of_dist_le_mul
+  intro p q
+  exact hN.dist_le_mul
+    (p.1, ⟨p.2.1, (Metric.closedBall_subset_closedBall hR) p.2.2⟩)
+    (q.1, ⟨q.2.1, (Metric.closedBall_subset_closedBall hR) q.2.2⟩)
+
 theorem exists_scalar_vectorHs_time_composition_on_closedBall
     {κ : Type*} [Fintype κ]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -280,12 +293,8 @@ theorem exists_scalar_vectorHs_time_composition_on_closedBall
   let inclB : S → Metric.closedBall (0 : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((k : ℝ) + 1))) s :=
     fun u => ⟨u.1, (Metric.closedBall_subset_closedBall (min_le_right r s)) u.2⟩
   refine ⟨R, hR, Cα, CB, fun t u => α t (inclα u), fun t u => B t (inclB u), ?_, ?_, ?_, ?_, ?_⟩
-  · apply LipschitzWith.of_dist_le_mul
-    intro p q
-    exact hα.dist_le_mul (p.1, inclα p.2) (q.1, inclα q.2)
-  · apply LipschitzWith.of_dist_le_mul
-    intro p q
-    exact hB.dist_le_mul (p.1, inclB p.2) (q.1, inclB q.2)
+  · exact timeClosedBallRestriction_lipschitz (min_le_left r s) α hα
+  · exact timeClosedBallRestriction_lipschitz (min_le_right r s) B hB
   · intro t ht u hu
     exact hRange t ⟨ht.1, ht.2.trans (min_le_left r s)⟩ u
       ((Metric.closedBall_subset_closedBall (min_le_left r s)) hu)

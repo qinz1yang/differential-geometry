@@ -54,25 +54,8 @@ lemma chartChristoffelBilin_apply
                 chartChristoffel (I := I) g α i j k (extChartAt I α b)) •
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
   classical
-  unfold chartChristoffelBilin
-  rw [sum_apply]
-  rw [sum_apply]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [sum_apply]
-  rw [sum_apply]
-  refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [sum_apply]
-  rw [sum_apply]
-  refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [ContinuousLinearMap.smulRight_apply]
-  rw [smul_apply]
-  rw [ContinuousLinearMap.smulRight_apply]
-  have hcoord_i : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap v =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr v) i := rfl
-  have hcoord_j : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap w =
-      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr w) j := rfl
-  rw [hcoord_i, hcoord_j]
-  rw [smul_smul, smul_smul]
+  simp only [chartChristoffelBilin, sum_apply, ContinuousLinearMap.smulRight_apply,
+    smul_apply, smul_smul, mul_assoc] <;> rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

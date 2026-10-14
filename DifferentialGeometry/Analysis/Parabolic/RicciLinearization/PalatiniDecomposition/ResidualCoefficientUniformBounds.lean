@@ -298,6 +298,29 @@ theorem exists_sobolevConst_riemannianFiberNormSq_covGrad_T_le_sq (g₀ : Smooth
   nlinarith only [h0', hb, hnn, mul_nonneg hCsob_nn hR]
 
 
+private lemma koszulResidual_comp_normSq_le
+    (g₀ : SmoothRiemannianMetric I M) (r b c : ℕ)
+    (P : SmoothCcTensor g₀ b c) (T : SmoothCcTensor g₀ r b) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ r c x
+        ((ccOperatorFieldComp (I := I) (M := M) g₀ r b c P T).toSection x) ≤
+      riemannianFiberNormSq (I := I) (M := M) g₀ b c x (P.toSection x) *
+        riemannianFiberNormSq (I := I) (M := M) g₀ r b x (T.toSection x) := by
+  rw [operatorFieldComposition_toSection]
+  exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ r b c x _ _
+
+private lemma koszulResidual_permutation_normSq_eq
+    (g₀ : SmoothRiemannianMetric I M) (r s : ℕ) (τ : Equiv.Perm (Fin s))
+    (T : SmoothCcTensor g₀ r s) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ r s x
+        ((rsDomDomCongrSection (I := I) (M := M) g₀ r s τ T).toSection x) =
+      riemannianFiberNormSq (I := I) (M := M) g₀ r s x (T.toSection x) := by
+  have h := riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
+    (I := I) (M := M) g₀ r s τ T
+    (rsDomDomCongrSection (I := I) (M := M) g₀ r s τ T)
+    (fun y d => by
+      rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) 0 x
+  rwa [iteratedCovGrad_zero, iteratedCovGrad_zero] at h
+
 theorem koszul_residual_uniform_bound_on_metric_path
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -329,6 +352,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     mul_nonneg (by norm_num) (mul_nonneg (hCP_nn 0) (mul_nonneg hfr_nn (mul_nonneg hfr_nn
       (mul_nonneg (by norm_num) (mul_nonneg (hC4_nn 0) hZB_nn))))), ?_⟩
   intro T δ hδ_le hδ hδZ hball s hs x
+  let g : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s
   by_cases hM : Nonempty M
   swap
   · exact ((not_nonempty_iff.mp hM).false x).elim
@@ -340,7 +364,7 @@ theorem koszul_residual_uniform_bound_on_metric_path
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt hs
   obtain ⟨hs0, hs1⟩ := hs
   have htie0 : ∀ (y : M) (v w : TangentSpace I y),
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner y v w =
+      g.inner y v w =
         g₀.inner y v w +
           ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T 0 s) y v w :=
     fun y v w => metricPerturbationPath_inner_of_mem (I := I) g₀ T 0 hδ hδZ hs_mem y v w
@@ -353,117 +377,65 @@ theorem koszul_residual_uniform_bound_on_metric_path
       ring
     rwa [heq] at hraw
   have htie : ∀ (y : M) (v w : TangentSpace I y),
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner y v w =
+      g.inner y v w =
         g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ (s • T) y v w := by
     intro y v w
     have h0 := htie0 y v w
     rwa [show convexPerturbation (I := I) g₀ T 0 s = s • T from by
       rw [convexPerturbation, smul_zero, zero_add]] at h0
+  let W : Equiv.Perm (Fin 6) → SmoothCcTensor g₀ 0 4 := fun τ =>
+    sharpGradKoszulWeightedTerm (I := I) (M := M) g₀ g τ T T
+  let X : SmoothCcTensor g₀ 0 4 :=
+    (W sharpGradKoszulPermutationOne + W sharpGradKoszulPermutationTwo) -
+      (W sharpGradKoszulPermutationThree + W sharpGradKoszulPermutationFour)
+  let P : SmoothCcTensor g₀ 6 2 :=
+    cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ g
+  let Xi : SmoothCcTensor g₀ 2 6 :=
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X)
+  let F : SmoothCcTensor g₀ 2 2 :=
+    ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 P Xi
   have hfield : ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (s • T) =
+      g (s • T) =
       ((2 : ℝ) * (s * s)) •
-        ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T)))) := by
-    rw [ricciCovariantTermSharpGradKoszulResidualField_eq_decomposition (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+        F := by
+    rw [ricciCovariantTermSharpGradKoszulResidualField_eq_decomposition (I := I) (M := M) g₀ g
       (s • T) (s • T) htie]
-    rw [sharpGradKoszulDecomposition_smul (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) T s]
+    rw [sharpGradKoszulDecomposition_smul (I := I) (M := M) g₀ g T s]
     rw [operatorFieldComposition_smul_right (I := I) (M := M) g₀ 2 6 2 (s * s)
-      (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))]
+      P
+      Xi]
     rw [smul_smul]
   rw [hfield]
   rw [show ((((2 : ℝ) * (s * s)) •
-      ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x) =
+      F).toSection x) =
       ((2 : ℝ) * (s * s)) •
-        ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x) from by
+        (F.toSection x) from by
     rw [SmoothCcTensor.toSection_smul]; rfl]
   rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 2 x]
   have hss : 0 ≤ s * s := mul_nonneg hs0 hs0
   have hs2 : s * s ≤ 1 := by nlinarith only [hs0, hs1]
   have hsq1 : ((2 : ℝ) * (s * s)) ^ 2 ≤ 4 := by nlinarith only [hss, hs2]
   have hcomp : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-      ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x) ≤
+      (F.toSection x) ≤
       riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-          ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection
-            x) *
+          (P.toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-          ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T)))).toSection x) := by
-    rw [operatorFieldComposition_toSection]
-    exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 2 6 2 x _ _
+          (Xi.toSection x) := by
+    exact koszulResidual_comp_normSq_le (I := I) (M := M) g₀ 2 6 2 P Xi x
   have hPTO : riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-      ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) ≤
+      (P.toSection x) ≤
         CP 0 := by
-    have h := hCP (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+    have h := hCP g
       (convexPerturbation (I := I) g₀ T 0 s) htie0 hδ_le' hδ0 hδP 0 x
     rw [iteratedCovGrad_zero] at h
     refine le_trans h (le_of_eq ?_)
     rw [Combinatorics.antidiagonalTupleGridWindow, Finset.sum_range_one,
       Combinatorics.antidiagonalTupleGrid_zero, mul_one]
   have hDT4cap : riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-      ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+      ((cometricDoubleTraceCc (I := I) (M := M) g₀ g
         4).toSection x) ≤ C4 0 := by
-    have h := hC4 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+    have h := hC4 g
       (convexPerturbation (I := I) g₀ T 0 s) htie0 hδ_le' hδ0 hδP 0 x
     rw [iteratedCovGrad_zero] at h
     refine le_trans h (le_of_eq ?_)
@@ -529,18 +501,11 @@ theorem koszul_residual_uniform_bound_on_metric_path
           ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
             (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
             (koszulCovecCc (I := I) g₀ T)).toSection x) := by
-      have h := riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M)
-        g₀ 0 6 τ
+      exact koszulResidual_permutation_normSq_eq (I := I) (M := M) g₀ 0 6 τ
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-            (koszulCovecCc (I := I) g₀ T)))
-        (fun y d => by
-          rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) 0 x
-      rwa [iteratedCovGrad_zero, iteratedCovGrad_zero] at h
+          (slotExtendIter (I := I) (M := M) g₀ 0 3 3
+            (koszulCovGradRaw (I := I) (M := M) g₀ T))
+          (koszulCovecCc (I := I) g₀ T)) x
     rw [hperm]
     have hc2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
         ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
@@ -551,8 +516,10 @@ theorem koszul_residual_uniform_bound_on_metric_path
               (koszulCovGradRaw (I := I) (M := M) g₀ T)).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
             ((koszulCovecCc (I := I) g₀ T).toSection x) := by
-      rw [operatorFieldComposition_toSection]
-      exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 0 3 6 x _ _
+      exact koszulResidual_comp_normSq_le (I := I) (M := M) g₀ 0 3 6
+        (slotExtendIter (I := I) (M := M) g₀ 0 3 3
+          (koszulCovGradRaw (I := I) (M := M) g₀ T))
+        (koszulCovecCc (I := I) g₀ T) x
     refine le_trans hc2 ?_
     rw [hZB_def]
     have hknn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
@@ -560,365 +527,118 @@ theorem koszul_residual_uniform_bound_on_metric_path
       riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 3 x _
     have hslnn : (0 : ℝ) ≤ fr * (fr * (fr * (10 * (Csob1 * R) ^ 2))) := by positivity
     refine le_trans (mul_le_mul hslotK hKcap hknn hslnn) (le_of_eq (by ring))
+  have hWcap : ∀ τ : Equiv.Perm (Fin 6), riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
+      ((W τ).toSection x) ≤ C4 0 * ZB := by
+    intro τ
+    have hcw : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
+        ((W τ).toSection x) ≤
+        riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
+            ((cometricDoubleTraceCc (I := I) (M := M) g₀ g
+              4).toSection x) *
+          riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
+            ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
+        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
+          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
+          (koszulCovecCc (I := I) g₀ T))).toSection x) := by
+      exact koszulResidual_comp_normSq_le (I := I) (M := M) g₀ 0 6 4
+        (cometricDoubleTraceCc (I := I) (M := M) g₀ g 4)
+        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
+          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
+            (slotExtendIter (I := I) (M := M) g₀ 0 3 3
+              (koszulCovGradRaw (I := I) (M := M) g₀ T))
+            (koszulCovecCc (I := I) g₀ T))) x
+    refine le_trans hcw ?_
+    have hz := hZcap τ
+    have hznn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
+        ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 τ
+        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
+          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
+          (koszulCovecCc (I := I) g₀ T))).toSection x) :=
+      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 6 x _
+    refine le_trans (mul_le_mul_of_nonneg_right hDT4cap hznn) ?_
+    exact mul_le_mul_of_nonneg_left hz (hC4_nn 0)
   have hW1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T).toSection x) ≤ C4 0 * ZB := by
-    have hcw : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-        ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T).toSection x) ≤
-        riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-            ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-              4).toSection x) *
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-            ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) := by
-      rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))) from rfl]
-      rw [operatorFieldComposition_toSection]
-      exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 0 6 4 x _ _
-    refine le_trans hcw ?_
-    have hz := hZcap sharpGradKoszulPermutationOne
-    have hznn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-        ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationOne
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) :=
-      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 6 x _
-    refine le_trans (mul_le_mul_of_nonneg_right hDT4cap hznn) ?_
-    exact mul_le_mul_of_nonneg_left hz (hC4_nn 0)
+      ((W sharpGradKoszulPermutationOne).toSection x) ≤ C4 0 * ZB :=
+    hWcap sharpGradKoszulPermutationOne
   have hW2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T).toSection x) ≤ C4 0 * ZB := by
-    have hcw : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-        ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T).toSection x) ≤
-        riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-            ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-              4).toSection x) *
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-            ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) := by
-      rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))) from rfl]
-      rw [operatorFieldComposition_toSection]
-      exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 0 6 4 x _ _
-    refine le_trans hcw ?_
-    have hz := hZcap sharpGradKoszulPermutationTwo
-    have hznn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-        ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationTwo
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) :=
-      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 6 x _
-    refine le_trans (mul_le_mul_of_nonneg_right hDT4cap hznn) ?_
-    exact mul_le_mul_of_nonneg_left hz (hC4_nn 0)
+      ((W sharpGradKoszulPermutationTwo).toSection x) ≤ C4 0 * ZB :=
+    hWcap sharpGradKoszulPermutationTwo
   have hW3 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T).toSection x) ≤ C4 0 * ZB := by
-    have hcw : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-        ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T).toSection x) ≤
-        riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-            ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-              4).toSection x) *
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-            ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) := by
-      rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))) from rfl]
-      rw [operatorFieldComposition_toSection]
-      exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 0 6 4 x _ _
-    refine le_trans hcw ?_
-    have hz := hZcap sharpGradKoszulPermutationThree
-    have hznn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-        ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationThree
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) :=
-      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 6 x _
-    refine le_trans (mul_le_mul_of_nonneg_right hDT4cap hznn) ?_
-    exact mul_le_mul_of_nonneg_left hz (hC4_nn 0)
+      ((W sharpGradKoszulPermutationThree).toSection x) ≤ C4 0 * ZB :=
+    hWcap sharpGradKoszulPermutationThree
   have hW4 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T).toSection x) ≤ C4 0 * ZB := by
-    have hcw : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-        ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T).toSection x) ≤
-        riemannianFiberNormSq (I := I) (M := M) g₀ 6 4 x
-            ((cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-              4).toSection x) *
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-            ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) := by
-      rw [show sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4
-            (cometricDoubleTraceCc (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) 4)
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))) from rfl]
-      rw [operatorFieldComposition_toSection]
-      exact riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 0 6 4 x _ _
-    refine le_trans hcw ?_
-    have hz := hZcap sharpGradKoszulPermutationFour
-    have hznn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 6 x
-        ((rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 sharpGradKoszulPermutationFour
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (koszulCovGradRaw (I := I) (M := M) g₀ T))
-          (koszulCovecCc (I := I) g₀ T))).toSection x) :=
-      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 6 x _
-    refine le_trans (mul_le_mul_of_nonneg_right hDT4cap hznn) ?_
-    exact mul_le_mul_of_nonneg_left hz (hC4_nn 0)
-  have hXsplit : ((((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))).toSection x : TensorRSSpace 0 4 I x) =
-      (((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T).toSection x +
-        (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T).toSection x) -
-        ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T).toSection x +
-        (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T).toSection x)) := by
+      ((W sharpGradKoszulPermutationFour).toSection x) ≤ C4 0 * ZB :=
+    hWcap sharpGradKoszulPermutationFour
+  have hXsplit : ((X).toSection x : TensorRSSpace 0 4 I x) =
+      (((W sharpGradKoszulPermutationOne).toSection x +
+        (W sharpGradKoszulPermutationTwo).toSection x) -
+        ((W sharpGradKoszulPermutationThree).toSection x +
+        (W sharpGradKoszulPermutationFour).toSection x)) := by
     rw [SmoothCcTensor.toSection_sub, SmoothCcTensor.toSection_add,
       SmoothCcTensor.toSection_add]
     rfl
   have hXval : riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-      ((((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))).toSection x) ≤ 16 * (C4 0 * ZB) := by
+      (X.toSection x) ≤ 16 * (C4 0 * ZB) := by
     rw [hXsplit]
     have hadd12 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 4 x
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T).toSection x)
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T).toSection x)
+      ((W sharpGradKoszulPermutationOne).toSection x)
+      ((W sharpGradKoszulPermutationTwo).toSection x)
     have hadd34 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 4 x
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T).toSection x)
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T).toSection x)
+      ((W sharpGradKoszulPermutationThree).toSection x)
+      ((W sharpGradKoszulPermutationFour).toSection x)
     have hsub := riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 0 4 x
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T).toSection x +
-        (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T).toSection x)
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T).toSection x +
-        (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T).toSection x)
+      ((W sharpGradKoszulPermutationOne).toSection x +
+        (W sharpGradKoszulPermutationTwo).toSection x)
+      ((W sharpGradKoszulPermutationThree).toSection x +
+        (W sharpGradKoszulPermutationFour).toSection x)
     exact real_sixteen_K_bound hW1 hW2 hW3 hW4 hadd12 hadd34 hsub
   have hperm6 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T)))).toSection x) =
+      (Xi.toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
         ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))).toSection x) := by
-    have h := riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M)
-      g₀ 2 6 termPairTraceSlotPerm6
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T)))
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))
-      (fun y d => by
-        rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) 0 x
-    rwa [iteratedCovGrad_zero, iteratedCovGrad_zero] at h
+          X).toSection x) := by
+    exact koszulResidual_permutation_normSq_eq (I := I) (M := M) g₀ 2 6
+      termPairTraceSlotPerm6 (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X) x
   have hslot2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
       ((slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))).toSection x) ≤
+        X).toSection x) ≤
       fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 4 x
-        ((((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))).toSection x)) := by
+        (X.toSection x)) := by
     have h2 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 5
       (slotExtendIter (I := I) (M := M) g₀ 0 4 1
-        ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))) 0 x
+        X) 0 x
     rw [iteratedCovGrad_zero, iteratedCovGrad_zero] at h2
     have h1 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 4
-      ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T)) 0 x
+      X 0 x
     rw [iteratedCovGrad_zero, iteratedCovGrad_zero] at h1
     refine le_trans h2 ?_
     refine mul_le_mul_of_nonneg_left ?_ hfr_nn
     exact h1
   have hXi : riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T)))).toSection x) ≤
+      (Xi.toSection x) ≤
       fr * (fr * (16 * (C4 0 * ZB))) := by
     rw [hperm6]
     refine le_trans hslot2 ?_
     refine mul_le_mul_of_nonneg_left ?_ hfr_nn
     exact mul_le_mul_of_nonneg_left hXval hfr_nn
   have hcompnn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-      ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T)))).toSection x) :=
+      (Xi.toSection x) :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 6 x _
   have hfnn : (0 : ℝ) ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-      ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x) :=
+      (F.toSection x) :=
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x _
   have hXi_nn : (0 : ℝ) ≤ fr * (fr * (16 * (C4 0 * ZB))) := by
     refine mul_nonneg hfr_nn (mul_nonneg hfr_nn (mul_nonneg (by norm_num)
       (mul_nonneg (hC4_nn 0) hZB_nn)))
   calc ((2 : ℝ) * (s * s)) ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-        ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x)
+        (F.toSection x)
       ≤ 4 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
-          ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))).toSection x) :=
+          (F.toSection x) :=
         mul_le_mul_of_nonneg_right hsq1 hfnn
     _ ≤ 4 * (riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x
-            ((cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) *
+            (P.toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 6 x
-            ((rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                ((sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationOne T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationTwo T T) -
-      (sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationThree T T +
-      sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T)))).toSection x)) := by
+            (Xi.toSection x)) := by
         refine mul_le_mul_of_nonneg_left hcomp (by norm_num)
     _ ≤ 4 * (CP 0 * (fr * (fr * (16 * (C4 0 * ZB))))) := by
         refine mul_le_mul_of_nonneg_left ?_ (by norm_num)

@@ -114,13 +114,17 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
                       ∃ K : Set M, IsCompact K ∧ K ⊆ d.target ∩ χ.target ∩ W ∧
                         ∀ t y, y ∉ K → Φ t y = y ∧ (Φ t).symm y = y := by
   classical
-  obtain ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn,
-    ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos,
-    d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield,
-    κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse,
-    W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical, hends⟩ :=
-    exists_saddle_minimum_height_coordinates hf hv hp hq hpindex hqindex hγ hunique
-      hO hpO hqO hγO hOₚ hpOₚ hOq hqOq
+  have hcoordinates := exists_saddle_minimum_height_coordinates
+    (I := I) (f := f) (v := v) (p := p) (q := q) (γ := γ)
+    (O := O) (Oₚ := Oₚ) (Oq := Oq)
+    hf hv hp hq hpindex hqindex hγ hunique hO hpO hqO hγO hOₚ hpOₚ hOq hqOq
+  obtain ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn, hcoordinates⟩ := hcoordinates
+  obtain ⟨ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO,
+    τ, hτ, hτ₀, hτpos, hcoordinates⟩ := hcoordinates
+  obtain ⟨d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield,
+    hcoordinates⟩ := hcoordinates
+  obtain ⟨κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse, hcoordinates⟩ := hcoordinates
+  obtain ⟨W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical, hends⟩ := hcoordinates
   let χ (i : Bool) := if i then χq else χₚ
   let x (i : Bool) := γ (if i then b else a)
   let W (i : Bool) := if i then W₁ else W₀
@@ -138,7 +142,8 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
     exact and_iff_left (mem_univ (κ y))
   have hcf (y : M) (hy : y ∈ c.source) : (c y).im = f y :=
     congrArg Prod.snd (hκ y (hcs ▸ hy))
-  have hs₀ : s₀ ∈ Icc (s₀ - δ) (s₀ + δ) := ⟨by linarith, by linarith⟩
+  have hs₀ : s₀ ∈ Icc (s₀ - δ) (s₀ + δ) :=
+    ⟨sub_le_self _ hδ.le, le_add_of_nonneg_right hδ.le⟩
   have hpoint (i : Bool) : d (s₀, if i then 1 else 0) = x i := by
     cases i
     · change d (s₀, 0) = γ a
@@ -210,11 +215,12 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
         d (s, if i then 1 else 0) ∈ V := by
       apply hρV
       rw [Metric.mem_ball, Real.dist_eq]
-      have ha : |s - s₀| ≤ min δ (ρ / 2) := abs_le.mpr ⟨by linarith [hs.1], by linarith [hs.2]⟩
-      exact ha.trans_lt ((min_le_right δ (ρ / 2)).trans_lt (by linarith))
+      have ha : |s - s₀| ≤ min δ (ρ / 2) :=
+        abs_le.mpr ⟨by linarith only [hs.1], by linarith only [hs.2]⟩
+      exact ha.trans_lt ((min_le_right δ (ρ / 2)).trans_lt (half_lt_self hρ))
     refine ⟨ℓ i, e i, R, Φ, hxe i, heW i, hef i, hel i, hRi, hΦ, hΦi, hΦ0, hΦf, ?_, ?_,
       fun t z => hΦf t (χ i z), ⟨V, hV, hxV, ?_, hmatch,
-        min δ (ρ / 2), lt_min hδ (by positivity), min_le_left _ _, hsmall⟩,
+        min δ (ρ / 2), lt_min hδ (half_pos hρ), min_le_left _ _, hsmall⟩,
       K, hK, hKout, hfix⟩
     · intro t
       have hpK : p ∉ K := fun hpK => (hcritical p (hWin (hKout hpK).2)).1 rfl
@@ -225,9 +231,17 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
     · intro y hy
       have hs := hVs hy
       exact ⟨⟨hCsource.symm ▸ hs.1.1, (heW i hs.1.2).1⟩, hs.2⟩
-  choose ℓ' e' R Φ hx' he' hf' hl' hR hΦ hΦi hΦ0 hΦf hΦfix hΦsource hΦnormal
-    collar K hK hKs hfix using haux
-  choose V hV hxV hVs hmatch η hη hηδ hsmall using collar
+  obtain ⟨ℓ₀, e₀, R₀, Φ₀, hx₀, he₀, hf₀, hl₀, hR₀, hΦ₀, hΦi₀,
+    hΦ0₀, hΦf₀, hΦfix₀, hΦsource₀, hΦnormal₀,
+    ⟨V₀, hV₀, hxV₀, hVs₀, hmatch₀, ηfalse, hηfalse, hηδfalse, hsmallfalse⟩,
+    K₀, hK₀, hKs₀, hfix₀⟩ := haux false
+  obtain ⟨ℓ₁, e₁, R₁, Φ₁, hx₁, he₁, hf₁, hl₁, hR₁, hΦ₁, hΦi₁,
+    hΦ0₁, hΦf₁, hΦfix₁, hΦsource₁, hΦnormal₁,
+    ⟨V₁, hV₁, hxV₁, hVs₁, hmatch₁, ηtrue, hηtrue, hηδtrue, hsmalltrue⟩,
+    K₁, hK₁, hKs₁, hfix₁⟩ := haux true
+  let η (i : Bool) : ℝ := if i then ηtrue else ηfalse
+  have hη (i : Bool) : 0 < η i := by cases i <;> assumption
+  have hηδ (i : Bool) : η i ≤ δ := by cases i <;> assumption
   let η₀ := min (η false) (η true)
   have hη₀ : 0 < η₀ := lt_min (hη false) (hη true)
   have hηle (i : Bool) : η₀ ≤ η i := by
@@ -236,10 +250,12 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
     · exact min_le_right _ _
   have hηδ₀ : η₀ ≤ δ := (hηle false).trans (hηδ false)
   have hsub {s : ℝ} (hs : s ∈ Icc (s₀ - η₀) (s₀ + η₀)) :
-      s ∈ Icc (s₀ - δ) (s₀ + δ) := ⟨by linarith [hs.1], by linarith [hs.2]⟩
+      s ∈ Icc (s₀ - δ) (s₀ + δ) :=
+    ⟨(sub_le_sub_left hηδ₀ s₀).trans hs.1, hs.2.trans (add_le_add le_rfl hηδ₀)⟩
   have hsubend (i : Bool) {s : ℝ} (hs : s ∈ Icc (s₀ - η₀) (s₀ + η₀)) :
       s ∈ Icc (s₀ - η i) (s₀ + η i) :=
-    ⟨by linarith [hs.1, hηle i], by linarith [hs.2, hηle i]⟩
+    ⟨(sub_le_sub_left (hηle i) s₀).trans hs.1,
+      hs.2.trans (add_le_add le_rfl (hηle i))⟩
   have hκsmall : κ '' (d '' (Icc (s₀ - η₀) (s₀ + η₀) ×ˢ Icc (0 : ℝ) 1)) =
       Icc (s₀ - η₀) (s₀ + η₀) ×ˢ Icc (f (γ b)) (f (γ a)) := by
     ext z
@@ -261,17 +277,23 @@ theorem exists_saddle_minimum_aligned_coordinates {f : M → ℝ}
     change (fun y => D (Complex.equivRealProdCLM.symm (κ y))) '' _ = _
     rw [← hκsmall]
     simp only [image_image]
-  refine ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn,
-    ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO, τ, hτ, hτ₀, hτpos,
-    d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield,
-    κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse,
-    W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical,
-    D, hDi, hCs, hCf, hCimage, η₀, hη₀, hηδ₀,
+  refine ⟨χₚ, χq, hχₚ0, hχₚp, hχq0, hχqq, hpn, hqn, ?_⟩
+  refine ⟨ε, a, b, s₀, δ, side, hε, hab, hδ, w, hw, hwc, hwO,
+    τ, hτ, hτ₀, hτpos, ?_⟩
+  refine ⟨d, hd, hds, hdt, hheight, hrays, hcentral, hover, hfield, ?_⟩
+  refine ⟨κ, hκs, hκt, hκ, hκi, hκd, hκimage, hκinverse, ?_⟩
+  refine ⟨W₀, W₁, hW₀, hW₁, hWdisj, hWO, hga, hgb, hcritical, ?_⟩
+  refine ⟨D, hDi, hCs, hCf, hCimage, η₀, hη₀, hηδ₀,
     fun z hz => hds ⟨hsub hz.1, hz.2⟩, hκsmall, hCsmall, ?_⟩
   intro i
-  exact ⟨ℓ' i, e' i, R i, Φ i, hx' i, he' i, hf' i, hl' i, hR i, hΦ i, hΦi i,
-    hΦ0 i, hΦf i, hΦfix i, hΦsource i, hΦnormal i,
-    ⟨V i, hV i, hxV i, hVs i, hmatch i, fun s hs => hsmall i s (hsubend i hs)⟩,
-    K i, hK i, hKs i, hfix i⟩
+  cases i
+  · exact ⟨ℓ₀, e₀, R₀, Φ₀, hx₀, he₀, hf₀, hl₀, hR₀, hΦ₀, hΦi₀,
+      hΦ0₀, hΦf₀, hΦfix₀, hΦsource₀, hΦnormal₀,
+      ⟨V₀, hV₀, hxV₀, hVs₀, hmatch₀, fun s hs => hsmallfalse s (hsubend false hs)⟩,
+      K₀, hK₀, hKs₀, hfix₀⟩
+  · exact ⟨ℓ₁, e₁, R₁, Φ₁, hx₁, he₁, hf₁, hl₁, hR₁, hΦ₁, hΦi₁,
+      hΦ0₁, hΦf₁, hΦfix₁, hΦsource₁, hΦnormal₁,
+      ⟨V₁, hV₁, hxV₁, hVs₁, hmatch₁, fun s hs => hsmalltrue s (hsubend true hs)⟩,
+      K₁, hK₁, hKs₁, hfix₁⟩
 
 end DifferentialGeometry.Morse

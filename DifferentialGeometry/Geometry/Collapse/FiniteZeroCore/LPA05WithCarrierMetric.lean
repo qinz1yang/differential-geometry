@@ -227,8 +227,23 @@ theorem lpa05_selected_zero_packets_with_witnesses_withCarrierMetric
       fun c => (hX.false c).elim⟩
   have instConn_LPA02 : ConnectedSpace (X i) :=
     connectedSpace_of_aligned_metric (g i) (hmetric i) p₀
-  choose s hsI hs N mN cN hMN G q hprop hconn hRiem hsecG hfour hseg C mC o hRCD hCp hcone Ns tNs
-    cNs hNs hhom u hbuf hKL hη hball hcases using fun p => hi p (ρ p) (hρ p) (hρw p)
+  choose s hsI hs N mN cN hMN G q hmodel using fun p => hi p (ρ p) (hρ p) (hρw p)
+  have hprop := fun p => (hmodel p).1
+  have hconn := fun p => (hmodel p).2.1
+  have hRiem := fun p => (hmodel p).2.2.1
+  have hsecG := fun p => (hmodel p).2.2.2.1
+  have hfour := fun p => (hmodel p).2.2.2.2.1
+  have hseg := fun p => (hmodel p).2.2.2.2.2.1
+  choose C mC o hcone_model using fun p => (hmodel p).2.2.2.2.2.2
+  have hRCD := fun p => (hcone_model p).1
+  have hCp := fun p => (hcone_model p).2.1
+  have hcone := fun p => (hcone_model p).2.2.1
+  choose Ns tNs cNs hNs hhom u hpacket using fun p => (hcone_model p).2.2.2
+  have hbuf := fun p => (hpacket p).1
+  have hKL := fun p => (hpacket p).2.1
+  have hη := fun p => (hpacket p).2.2.1
+  have hball := fun p => (hpacket p).2.2.2.1
+  have hcases := fun p => (hpacket p).2.2.2.2
   -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)

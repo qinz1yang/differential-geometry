@@ -81,8 +81,8 @@ theorem zspDefiner_sub_eq_ZSP35
         (((f z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
           (f z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) := by
   have hR := (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  rw [zspDefiner_ZSP35, zspPsi_eq_self_ZSP35 (by linarith) (by linarith),
-    zspChi_eq_one_ZSP35 (by linarith) (by linarith), zspQCLM_apply_ZSP35]
+  rw [zspDefiner_ZSP35, zspPsi_eq_self_ZSP35 (by linarith only [h1]) (by linarith only [h2]),
+    zspChi_eq_one_ZSP35 (by linarith only [h1]) (by linarith only [h2]), zspQCLM_apply_ZSP35]
   field_simp
   ring
 
@@ -94,6 +94,24 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
+
+private theorem zspRatio_shift_regular_ZSP35 (H : X → ℝ) (a : ℝ)
+    (hH : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ H)
+    (hreg : ∀ x, H x = a → Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) H x)) :
+    ∀ x, H x - a = 0 →
+      mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => H z - a) x ≠ 0 := by
+  intro x hx h0
+  have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) H x :=
+    (hH x).mdifferentiableAt (by simp)
+  have hm := (hd.hasMFDerivAt.sub
+    (hasMFDerivAt_const (I := 𝓘(ℝ, E3)) (I' := 𝓘(ℝ, ℝ)) a x)).mfderiv
+  have heq : (fun z => H z - a) = H - fun _ => a := rfl
+  rw [heq, hm] at h0
+  obtain ⟨v, hv⟩ := hreg x (sub_eq_zero.mp hx) 1
+  have h1 := DFunLike.congr_fun h0 v
+  have h2 : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) H x v = 0 :=
+    (sub_zero _).symm.trans h1
+  exact (zero_ne_one : (0 : ℝ) ≠ 1) (show (0 : ℝ) = 1 from h2.symm.trans hv)
 
 /-- **ZSP02's global ratio on `Gaf02ChainE`** (D74-7, package Z0, closed instance `a = v/R`): for
 every zero index `k` there are a smooth `F : M → ℝ` and an open `N ⊇ ∂Z_k` (ZF) with
@@ -136,27 +154,8 @@ theorem Gaf02ChainE.zsp02_global_ratio_ZSP35
     rfl
   have hregG : ∀ x, zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E x - 2 / 5 = 0 →
       mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
-        (fun z => zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E z - 2 / 5) x ≠ 0 := by
-    intro x hx h0
-    have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
-        (zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) x :=
-      (hH' x).mdifferentiableAt (by simp)
-    have hm := (hd.hasMFDerivAt.sub (hasMFDerivAt_const (I := 𝓘(ℝ, E3)) (I' := 𝓘(ℝ, ℝ))
-      (2 / 5 : ℝ) x)).mfderiv
-    have heq : (fun z => zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E z - 2 / 5) =
-        zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E - fun _ => (2 / 5 : ℝ) := rfl
-    rw [heq, hm] at h0
-    obtain ⟨v, hv⟩ := hreg x (by rw [sub_eq_zero] at hx; exact hx) 1
-    have h1 := DFunLike.congr_fun h0 v
-    have h2 : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) x v =
-        0 := (sub_zero _).symm.trans h1
-    have h0' : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z =>
-        zspPsi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
-          zspChi_ZSP35 ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) *
-            (zspQCLM_ZSP35 P.toLocalChartFamily P.zero k (Ĉ.E z) + 2 / 5 -
-              (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z)) x v = 0 := h2
-    rw [h0'] at hv
-    exact absurd (show (0 : ℝ) = 1 from hv) zero_ne_one
+        (fun z => zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E z - 2 / 5) x ≠ 0 :=
+    zspRatio_shift_regular_ZSP35 _ (2 / 5) hH' hreg
   -- the positive factor `v_k/R_k` on the thin annulus
   have hband : ∀ z, 39 / 100 < (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z →
       (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 41 / 100 →
@@ -164,8 +163,8 @@ theorem Gaf02ChainE.zsp02_global_ratio_ZSP35
         (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd := by
     intro z h1 h2
     have hvz := zsp_band_marker_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E (hZE k) (z := z)
-      ⟨by linarith, by linarith⟩
-    nlinarith
+      ⟨by linarith only [h1], by linarith only [h2]⟩
+    nlinarith only [hvz, hR, hδ₀]
   have hv : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y => (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd) :=
     (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inr (.inl k))))).contDiff.comp_contMDiff hf
@@ -175,16 +174,16 @@ theorem Gaf02ChainE.zsp02_global_ratio_ZSP35
   have hzero : {x | zspDefiner_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E x - 2 / 5 = 0} ⊆ O := by
     intro z hz
     obtain ⟨h1, h2⟩ := abs_lt.mp (hface z ((hGeq z).mp hz))
-    exact ⟨by linarith, by linarith⟩
+    exact ⟨by linarith only [h1], by linarith only [h2]⟩
   obtain ⟨F, N, hNo, hZN, hNO, hFs, hFr, hFle, hF0, hFreg⟩ :=
     DifferentialGeometry.Topology.Manifold.exists_ratioCompatible_global_definer_ZSP35
       hG hregG hO hzero
       (r := fun z => ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
         (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5)
       (contMDiff_const.mul hv).contMDiffOn
-      (fun z hz => mul_pos (inv_pos.mpr hR) (by nlinarith [hband z hz.1 hz.2]))
+      (fun z hz => mul_pos (inv_pos.mpr hR) (by nlinarith only [hR, hband z hz.1 hz.2]))
       (fun z hz => zspDefiner_sub_eq_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E hz.1 hz.2
-        (by nlinarith [hband z hz.1 hz.2]))
+        (by nlinarith only [hR, hband z hz.1 hz.2]))
   refine ⟨F, N, hNo, fun z hz => hZN ((hGeq z).mpr hz), fun z hz => ?_, hFs, hFr, ?_, ?_, hFreg⟩
   · obtain ⟨h1, h2⟩ := hNO hz
     exact ⟨h1, h2, hband z h1 h2⟩

@@ -446,6 +446,14 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
   let Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨fun y : M => ricEndoRaisedFib (I := I) g y (Y y), hZ_smooth⟩
   set Φ := ricSlotOpField (I := I) (M := M) g s with hΦ
+  have hslot_curry (y : M) (Dw : Tensor0SSpace (s + 1) I y) :
+      tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
+          ((show Tensor0SSpace (s + 1) I y →L[ℝ] Tensor0SSpace (s + 1) I y from
+            Φ.toSection y) Dw) =
+        ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y) Dw).comp
+          (ricEndoRaisedFib (I := I) g y) := by
+    rw [hΦ, ricSlotOpField_toSection, ricSlotOpFib_apply,
+      ContinuousLinearEquiv.apply_symm_apply]
   have hU_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel (s + 1) ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
         (E := fun z : M => Tensor0SSpace (s + 1) I z) y
@@ -476,8 +484,7 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
           Φ.toSection y) (w y))) (Y y) =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y (w y))
         (ricEndoRaisedFib (I := I) g y (Y y))
-    rw [hΦ, ricSlotOpField_toSection, ricSlotOpFib_apply,
-      ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearMap.comp_apply]
+    rw [hslot_curry, ContinuousLinearMap.comp_apply]
   rw [← hw, ← hY,
     tensorCovDerivAt_def (I := I) (M := M) g (s + 1) (s + 1) Φ x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))]
@@ -500,8 +507,7 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from
           Φ.toSection x) (w x)))
         ((LeviCivita (I := I) g).toFun (fun y : M => Y y) x (X x)) = _
-    rw [hΦ, ricSlotOpField_toSection, ricSlotOpFib_apply,
-      ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearMap.comp_apply]
+    rw [hslot_curry, ContinuousLinearMap.comp_apply]
   have hΦgrad : (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
         ((show Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1) I x from Φ.toSection x)
           (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g)
@@ -510,14 +516,13 @@ private theorem ricSlotOp_core_curry_reading (g : SmoothRiemannianMetric I M) (s
           (Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g)
             (fun y : M => w y) x (X x)))
         (ricEndoRaisedFib (I := I) g x (Y x)) := by
-    rw [hΦ, ricSlotOpField_toSection, ricSlotOpFib_apply,
-      ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearMap.comp_apply]
+    rw [hslot_curry, ContinuousLinearMap.comp_apply]
   have hZx : Z x = ricEndoRaisedFib (I := I) g x (Y x) := rfl
   have hcurW : (Tensor0SNabla.curriedSection I M (fun y' : M => w y') x) =
       (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (w x)) := rfl
   rw [hcurU, hΦgrad, hZx, hcurW]
   rw [hEndo, map_add]
-  abel
+  rw [← add_assoc, add_sub_cancel_right, add_sub_cancel_left]
 
 set_option backward.isDefEq.respectTransparency false in
 omit [SigmaCompactSpace M] in

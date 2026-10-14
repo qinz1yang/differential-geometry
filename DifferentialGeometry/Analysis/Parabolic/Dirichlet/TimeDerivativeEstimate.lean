@@ -193,7 +193,21 @@ private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
       · exact hVnorm _
       · exact lpNorm_nonneg
     _ = K * ‖f₀‖ := by
-      simp only [K, add_mul, ← mul_assoc, Finset.sum_mul]
+      have hfactor {ι : Type} [Fintype ι]
+          (a b : ι → ι → ℝ) (c : ι → ℝ) (d s p r : ℝ) (q : ι → ℝ) :
+          (∑ i, ∑ j, a i j * (s * r)) +
+            (∑ i, ∑ j, b i j * (q i * r)) +
+            (∑ i, c i * (q i * r)) + d * (p * r) =
+          ((∑ i, ∑ j, a i j * s) +
+            (∑ i, ∑ j, b i j * q i) +
+            (∑ i, c i * q i) + d * p) * r := by
+        simp only [add_mul, ← mul_assoc, Finset.sum_mul]
+      exact hfactor
+        (fun i j => lpNorm (fun p => (ρ p)⁻¹ * A i j p) ∞ ν)
+        (fun i j => lpNorm (fun p => (ρ p)⁻¹ * DA i j p) ∞ ν)
+        (fun i => lpNorm (fun p => (ρ p)⁻¹ * C i p) ∞ ν)
+        (lpNorm (fun p => (ρ p)⁻¹ * (C₀ p - fderiv ℝ ρ p (1, 0))) ∞ ν)
+        Hc P ‖f₀‖ Q
 
 theorem exists_uniform_lp_weak_time_deriv_norm_le_initial
     {q : SmoothRiemannianMetric I_hs M}

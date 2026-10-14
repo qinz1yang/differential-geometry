@@ -131,18 +131,15 @@ theorem selfAttachmentConnectedSumHomeomorph_commonCore
   let φ := e.toBallChart.tripleBoundaryFirst c.toBallChart d.toBallChart hec hed ∘ a.val.toHomeomorph
   let ψ := SelfAttachment.tripleAttachingMap e.toBallChart c.toBallChart d.toBallChart hec hed hcd b
   let H := selfAttachmentFlatSourceHomeomorph m e c d a hec hed hcd c' d' hc' hd' hcd' b
-  have heq : SelfAttachment.coreInclusion c'.toBallChart d'.toBallChart hcd' b
-      (ConnectedSumQuotient.puncturedPairHomeomorph m e c d a hec hed c' d' hc' hd'
-        (adjunctionLower (i := m.toBallChart.boundaryMap) φ x)) =
-      H (adjunctionLower (i := SelfAttachment.boundaryInclusion)
-        (adjunctionLower (i := m.toBallChart.boundaryMap) φ ∘ ψ)
-        (adjunctionLower (i := m.toBallChart.boundaryMap) φ x)) := rfl
-  rw [heq]
-  change (selfAttachmentFlatTargetHomeomorph m e c d a hec hed hcd b e' he')
-    ((adjunctionAttachmentsHomeomorphComm m.toBallChart.boundaryMap φ SelfAttachment.boundaryInclusion ψ)
-      (H.symm (H _))) = _
-  rw [Homeomorph.symm_apply_apply, adjunctionAttachmentsHomeomorphComm_lower_lower]
-  rfl
+  let T := selfAttachmentFlatTargetHomeomorph m e c d a hec hed hcd b e' he'
+  let C := adjunctionAttachmentsHomeomorphComm m.toBallChart.boundaryMap φ
+    SelfAttachment.boundaryInclusion ψ
+  let q := adjunctionLower (i := SelfAttachment.boundaryInclusion)
+    (adjunctionLower (i := m.toBallChart.boundaryMap) φ ∘ ψ)
+    (adjunctionLower (i := m.toBallChart.boundaryMap) φ x)
+  exact (congrArg (fun y => T (C y)) (Homeomorph.symm_apply_apply H q)).trans
+    (congrArg T (adjunctionAttachmentsHomeomorphComm_lower_lower
+      m.toBallChart.boundaryMap φ SelfAttachment.boundaryInclusion ψ x))
 
 
 def connectedSumCoreCollar (p : ConnectedSumQuotient.CollarDomain) : c'.toBallChart.DoublePunctured d'.toBallChart :=

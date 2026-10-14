@@ -1183,34 +1183,33 @@ theorem late_localizedSpacetimeRpowNorm_inv_le_exp_tsum_bombieriGiustiThreshold_
   let v := exponentialTimeRescale rate center u
   let vinv : ℝ → M → ℝ := fun t x => (v t x)⁻¹
   let c₀ := 2 * C * cutoffMass (I := I) (M := M) averagingCutoff
-  have hc₀ : 0 < c₀ := mul_pos (mul_pos (by norm_num) hC) hmass
+  have hc₀ : 0 < c₀ := mul_pos (mul_pos zero_lt_two hC) hmass
   have hv := contMDiff_exponentialTimeRescale rate center u hu
   have hvpos := exponentialTimeRescale_pos rate center u hpos
   have hvinv : Continuous (fun z : ℝ × M => vinv z.1 z.2) :=
     hv.continuous.inv₀ fun z => (hvpos z.1 z.2).ne'
   have hvinvpos : ∀ t x, 0 < vinv t x := fun t x => inv_pos.mpr (hvpos t x)
-  apply localizedSpacetimeRpowNorm_le_exp_tsum_bombieriGiustiThreshold
+  refine localizedSpacetimeRpowNorm_le_exp_tsum_bombieriGiustiThreshold
     (I := I) (M := M) cutoff outer (fun z => vinv z.1 z.2) reverseCost a b
       (p₀ := p₀) (c₀ := c₀) (c := τ) (d := D) hp₀ hc₀ hreverseCost
       hvinv (fun z => hvinvpos z.1 z.2) hmeasure hmeasure_le_one
-      hstart hend hcutoff hτa hbD houter
-  · intro k r hr
-    let S : Set (ℝ × M) := {z | r < Real.log (vinv z.1 z.2)}
-    have hdom := localizedSpacetimeMeasure_mono (I := I) (M := M)
-      (hτa k) (hbD k) (houter k)
-    have hreal :
-        (localizedSpacetimeMeasure (I := I) (M := M)
-          (cutoff k) (a k) (b k)).real S ≤
-        (localizedSpacetimeMeasure (I := I) (M := M) outer τ D).real S :=
-      ENNReal.toReal_mono (measure_ne_top _ _) (hdom S)
-    exact hreal.trans (by
-      simpa only [S, vinv, v, rate, center, c₀, Real.log_inv] using
-        (late_localizedSpacetimeMeasure_neg_log_superlevel_tail_of_supersolution
-          (I := I) (M := M) g outer averagingCutoff C hC.le hP
-            u hu hpos hτD hr hmass hpde))
-  · intro k p hp hpp₀
-    simpa only [vinv, v, rate, center] using hreverse k hp hpp₀
-  · simpa only [c₀] using hsummable
+      hstart hend hcutoff hτa hbD houter ?_ hreverse hsummable
+  intro k r hr
+  change (localizedSpacetimeMeasure (I := I) (M := M)
+      (cutoff k) (a k) (b k)).real {z | r < Real.log ((v z.1 z.2)⁻¹)} ≤ c₀ / r
+  simp only [Real.log_inv]
+  let S : Set (ℝ × M) := {z | r < -Real.log (v z.1 z.2)}
+  have hdom := localizedSpacetimeMeasure_mono (I := I) (M := M)
+    (hτa k) (hbD k) (houter k)
+  have hreal :
+      (localizedSpacetimeMeasure (I := I) (M := M)
+        (cutoff k) (a k) (b k)).real S ≤
+      (localizedSpacetimeMeasure (I := I) (M := M) outer τ D).real S :=
+    ENNReal.toReal_mono (measure_ne_top _ _) (hdom S)
+  exact hreal.trans
+    (late_localizedSpacetimeMeasure_neg_log_superlevel_tail_of_supersolution
+      (I := I) (M := M) g outer averagingCutoff C hC.le hP
+        u hu hpos hτD hr hmass hpde)
 
 theorem early_integral_rpow_le_of_supersolution
     (g : SmoothRiemannianMetric I M)

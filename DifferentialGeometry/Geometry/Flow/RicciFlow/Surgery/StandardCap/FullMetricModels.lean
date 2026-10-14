@@ -146,6 +146,36 @@ theorem finiteFullPreparedMetric_window_close (b : ModelGB) :
     (w b).data.windowMap (w b).properties.window_local (w b).properties.window_embedding.isEmbedding.injective]
   exact (w b).properties.window_close
 
+private theorem positive_sectional_transport
+    {N P : Type*} [TopologicalSpace N] [ChartedSpace ModelGE3 N]
+    [IsManifold (𝓡 3) ∞ N] [T2Space N] [SigmaCompactSpace N]
+    [TopologicalSpace P] [ChartedSpace ModelGE3 P] [IsManifold (𝓡 3) ∞ P] [T2Space P]
+    (gN : SmoothRiemannianMetric (𝓡 3) N) (gP : SmoothRiemannianMetric (𝓡 3) P)
+    (F : N → P) (hF : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ F) (hiF : Injective F)
+    (hm : ∀ (q : N) (a z : TangentSpace (𝓡 3) q),
+      gP.inner (F q) (mfderiv (𝓡 3) (𝓡 3) F q a)
+        (mfderiv (𝓡 3) (𝓡 3) F q z) = gN.inner q a z)
+    (q : N)
+    (hpos : ∀ a z : TangentSpace (𝓡 3) q,
+      gN.inner q a a * gN.inner q z z - gN.inner q a z ^ 2 ≠ 0 →
+        0 < sectionalCurvature gN q a z)
+    (u v : TangentSpace (𝓡 3) (F q))
+    (hplane : gP.inner (F q) u u * gP.inner (F q) v v - gP.inner (F q) u v ^ 2 ≠ 0) :
+    0 < sectionalCurvature gP (F q) u v := by
+  have hsurj := (hF.mfderivToContinuousLinearEquiv (by simp) q).surjective
+  obtain ⟨u₀, hu⟩ := hsurj u
+  obtain ⟨v₀, hv⟩ := hsurj v
+  have hu' : mfderiv (𝓡 3) (𝓡 3) F q u₀ = u := hu
+  have hv' : mfderiv (𝓡 3) (𝓡 3) F q v₀ = v := hv
+  have hsrc : gN.inner q u₀ u₀ * gN.inner q v₀ v₀ - gN.inner q u₀ v₀ ^ 2 ≠ 0 := by
+    rw [← hm q u₀ u₀, ← hm q v₀ v₀, ← hm q u₀ v₀, hu', hv']
+    exact hplane
+  have he := sectional_of_injective_local_isometry gN gP F hF hiF
+    (fun p a z => (hm p a z).symm) q u₀ v₀
+  dsimp only [TangentSpace] at hu' hv' he ⊢
+  rw [hu', hv'] at he
+  exact (hpos u₀ v₀ hsrc).trans_eq he
+
 theorem finiteFullPreparedMetric_positive_sectional {C : ℕ → ℝ}
     (hw : ∀ b : ModelGB, StaticInsertionAdditionalProperties C (w b)) (b : ModelGB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -158,34 +188,16 @@ theorem finiteFullPreparedMetric_positive_sectional {C : ℕ → ℝ}
       gRet.inner (F ((w b).data.capMap x)) u u * gRet.inner (F ((w b).data.capMap x)) v v -
         gRet.inner (F ((w b).data.capMap x)) u v ^ 2 ≠ 0 →
       0 < sectionalCurvature gRet (F ((w b).data.capMap x)) u v := by
-  let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace ModelGE3 ModelGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
-  let : IsManifold (𝓡 3) ∞ ModelGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
-  let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
+  intro hLoc hChart hMan hT2 gRet F
+  letI := hLoc
+  letI := hChart
+  letI := hMan
+  letI := hT2
+  intro x hx
   let hF := isLocalDiffeomorph_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  dsimp only
-  intro x hx u v hplane
-  let q := (w b).data.capMap x
-  have hsurj := (hF.mfderivToContinuousLinearEquiv (by simp) q).surjective
-  obtain ⟨u₀, hu⟩ := hsurj u
-  obtain ⟨v₀, hv⟩ := hsurj v
-  have hu' : mfderiv (𝓡 3) (𝓡 3) F q u₀ = u := hu
-  have hv' : mfderiv (𝓡 3) (𝓡 3) F q v₀ = v := hv
-  have hm := finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b q
-  have hsrc : (w b).data.outMetric.inner q u₀ u₀ * (w b).data.outMetric.inner q v₀ v₀ -
-      (w b).data.outMetric.inner q u₀ v₀ ^ 2 ≠ 0 := by
-    rw [← hm u₀ u₀, ← hm v₀ v₀, ← hm u₀ v₀]
-    dsimp only [F] at hu' hv'
-    dsimp only [TangentSpace] at hu' hv' ⊢
-    rw [hu', hv']
-    exact hplane
-  have hpos := (hw b).positive_region x hx u₀ v₀ hsrc
-  have he := sectional_of_injective_local_isometry (w b).data.outMetric gRet F hF
+  exact positive_sectional_transport (w b).data.outMetric gRet F hF
     (injective_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
-    (fun p a z => (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b p a z).symm) q u₀ v₀
-  dsimp only [TangentSpace] at hu' hv' he ⊢
-  rw [hu', hv'] at he
-  exact hpos.trans_eq he
+    (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc
+      x₀ order d₀ hOriginal hrec d hmap hside w b)
+    ((w b).data.capMap x) ((hw b).positive_region x hx)
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

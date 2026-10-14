@@ -207,7 +207,7 @@ theorem exists_CkSmall_transfer_field_sub_S120 (A : CkAtlas_S15 I M)
         rw [(hcoord.iteratedFDeriv ℝ j).eq_of_nhds]
         refine lt_of_le_of_lt hjbound ?_
         have hmul := (le_div_iff₀ (mul_pos (by norm_num) (hC i))).mp hδC
-        nlinarith
+        nlinarith only [hmul, hε]
     · have hz : χ ((extChartAt I (A.ctr i)).symm x) = 0 :=
         (notMem_tsupport_iff_eventuallyEq.mp hp).eq_of_nhds
       constructor

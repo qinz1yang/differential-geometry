@@ -45,6 +45,13 @@ private theorem mfderiv_diffeomorphOfOpensEq {U₁ U₂ : Opens Y} (h : U₁ = U
   rw [Diffeomorph.coe_refl, mfderiv_id]
   rfl
 
+private theorem localPullProduct_inner_lower_arithmetic
+    {a b η : ℝ} (ha : 0 ≤ a) (hη : η ≤ 1 / 8) (hbound : (1 - η) * a ≤ b) :
+    a ≤ 2 * b := by
+  have hhalf : (1 / 2 : ℝ) ≤ 1 - η := by linarith only [hη]
+  have hhalfBound := (mul_le_mul_of_nonneg_right hhalf ha).trans hbound
+  linarith only [hhalfBound]
+
 theorem SpatialCanonicalWitness.exists_localNeck_of_localPull_product_close
     (g : SmoothRiemannianMetric I3 M) (gY : SmoothRiemannianMetric I3 Y)
     {V : Opens Y} {Fm : V → M} (hFm : IsLocalDiffeomorph I3 I3 ∞ Fm) (hinj : Injective Fm)
@@ -71,23 +78,17 @@ theorem SpatialCanonicalWitness.exists_localNeck_of_localPull_product_close
     have hb := Geometry.Metric.inner_bounds_of_metricDerivNorm_le (gY.restrictOpen V)
       (localPullMetric g Fm hFm) w (hclose w hw 0 (Nat.zero_le _)) u
     rw [SmoothRiemannianMetric.restrictOpen_inner, localPullMetric_inner] at hb
-    have hnn : 0 ≤ gY.inner w.val u u := metric_inner_self_nonneg gY w.val u
-    have hnn' : 0 ≤ g.inner (Fm w) (mfderiv I3 I3 Fm w u) (mfderiv I3 I3 Fm w u) :=
-      metric_inner_self_nonneg g _ _
     rw [Real.sq_sqrt (by norm_num)]
-    nlinarith [hb.1]
+    exact localPullProduct_inner_lower_arithmetic (metric_inner_self_nonneg gY w.val u) hη hb.1
   have himg := Geometry.Metric.ball_subset_image_of_metric_lower_on_opens g gY V Fm hFm hinj z
     hr hsq2 hcpt hsub hlower
   have hQ := W.Q_pos
   have hdom : W.domain.carrier ⊆ riemannianBallOf g (Fm z) (r / Real.sqrt 2) := by
     intro w hw
     refine (W.inside_ball hw).trans_le (ENNReal.ofReal_le_ofReal ?_)
-    have h2 : 2 * W.radius ≤ 2 * (C1 / Real.sqrt (metricScalarAt g (Fm z))) := by
-      linarith [W.radius_upper]
-    have h3 : 2 * (C1 / Real.sqrt (metricScalarAt g (Fm z))) ≤ r / Real.sqrt 2 := by
-      rw [le_div_iff₀ hsq2]
-      nlinarith [hrad, Real.sqrt_nonneg 2]
-    linarith
+    refine (mul_le_mul_of_nonneg_left W.radius_upper (by norm_num)).trans
+      ((le_div_iff₀ hsq2).mpr ?_)
+    nlinarith only [hrad]
   let O : Opens (N × ℝ) := ⟨e ⁻¹' (V : Set Y), V.isOpen.preimage e.continuous⟩
   have hOsrc : (O : Set (N × ℝ)) ⊆ e.toPartialDiffeomorph.source := Set.subset_univ _
   let d₁ := PartialDiffeomorph.toOpensDiffeo e.toPartialDiffeomorph hOsrc
@@ -142,24 +143,21 @@ theorem SpatialCanonicalWitness.exists_localNeck_of_localPull_product_close
     apply SmoothRiemannianMetric.ext_inner
     intro o v w
     rw [Diffeomorph.pullbackMetricCross_inner, localPullMetric_inner]
-    change g.inner (q o) (mfderiv (J.prod 𝓘(ℝ)) I3 q o v) (mfderiv (J.prod 𝓘(ℝ)) I3 q o w) = _
     have hd : ∀ u : TangentSpace (J.prod 𝓘(ℝ)) o, mfderiv (J.prod 𝓘(ℝ)) I3 q o u =
         mfderiv I3 I3 Fm (ι o) (mfderiv (J.prod 𝓘(ℝ)) I3 ι o u) := by
       intro u
       have h1 := mfderiv_comp o (hFm.contMDiff.mdifferentiableAt (by decide) (x := ι o))
         (ι.mdifferentiable (by decide) o)
       exact DFunLike.congr_fun h1 u
-    rw [hd v, hd w]
+    exact congrArg₂ (fun a b => g.inner (q o) a b) (hd v) (hd w)
   have hprodO : (h.prod (euclideanMetric (E := ℝ))).restrictOpen O =
       Diffeomorph.pullbackMetricCross (gY.restrictOpen V) ι := by
     apply SmoothRiemannianMetric.ext_inner
     intro o v w
     rw [SmoothRiemannianMetric.restrictOpen_inner, ← hemetric,
       Diffeomorph.pullbackMetricCross_inner (gY.restrictOpen V) ι,
-      SmoothRiemannianMetric.restrictOpen_inner, hιmfd, hιmfd]
-    refine (Diffeomorph.pullbackMetricCross_inner gY e o.val v w).trans ?_
-    exact congrArg (fun p => gY.inner p (mfderiv (J.prod 𝓘(ℝ)) I3 e o.val v)
-      (mfderiv (J.prod 𝓘(ℝ)) I3 e o.val w)) (hιval o).symm
+      SmoothRiemannianMetric.restrictOpen_inner, hιmfd, hιmfd, hιval]
+    exact Diffeomorph.pullbackMetricCross_inner gY e o.val v w
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen (J.prod 𝓘(ℝ)) O.isOpen)
   let _ : IsManifold (J.prod 𝓘(ℝ)) 1 O := IsManifold.of_le (n := ∞) (by decide)
@@ -170,7 +168,8 @@ theorem SpatialCanonicalWitness.exists_localNeck_of_localPull_product_close
   let _ : IsManifold I3 2 V := IsManifold.of_le (n := ∞) (by decide)
   let _ : IsManifold I3 ((∞ : WithTop ℕ∞) + 1) V := by
     simpa using (inferInstance : IsManifold I3 ∞ V)
-  refine W.exists_localNeck_of_product_chart hW heps h hdim O V' Φ hcapV (by linarith) hsmall ?_
+  refine W.exists_localNeck_of_product_chart hW heps h hdim O V' Φ hcapV
+    (by linarith only [hη]) hsmall ?_
   intro w hw m hm
   rw [hpull, hprodO, metricDerivNorm_pullbackCross]
   obtain ⟨x, hx, hxw⟩ := hpre w.val hw

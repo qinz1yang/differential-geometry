@@ -386,8 +386,9 @@ theorem BoundaryPacketsOutBA_BSTD2.toBFRZ_BSTD2 {idx : ℝ}
       δ εr e T V vs ζ Λ' βd εN θ) :
     BoundaryPacketsOutBFRZ_BSTD1 W g K A δn B idx Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ
       εr e T V vs ζ Λ' βd εN := by
-  obtain ⟨P, hcusp, hratio, ρ, hρpos, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, hconn, ĝ, O, hO,
-    hOsub, hOeq, hle, hcomp, hF⟩ := h
+  rcases h with ⟨P, hcusp, hratio, ρ, hρpos, hρdata⟩
+  rcases hρdata with ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, hcompletion⟩
+  rcases hcompletion with ⟨hconn, ĝ, O, hO, hOsub, hOeq, hle, hcomp, hF⟩
   refine ⟨P, hcusp, hratio, ρ, hρpos, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, hconn, ĝ, O, hO,
     hOsub, hOeq, hle, hcomp, fun oM => ?_⟩
   obtain ⟨F, r1, r2, r3, r4, r5, r6, r7, -⟩ := hF oM
@@ -494,52 +495,75 @@ theorem lc88_boundary_packets_BA_out_succ_BSTD2
         BoundaryPacketsOutBA_BSTD2 (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
           ((n + 1 : ℕ) : ℝ) Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN
           θ := by
-  obtain ⟨σC, hσC, ηC, hηC, δ3, hδ3, a₂, ha₂, hT3⟩ :=
-    lc88_boundary_packets_BA_out_BSTD2 K hK A hA hθ hθ1 hν hν1
-  obtain ⟨δP, hδP, hpair⟩ := bsa06_pair_BDRY2.{0}
-  refine ⟨σC, hσC, ηC, hηC, min δ3 δP, lt_min hδ3 hδP, a₂, ha₂, fun γ hγ hγ1 hγθ => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, hT3⟩ := hT3 γ hγ hγ1 hγθ
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hT3⟩ := hT3 βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hσC' hβθ => ?_⟩
-  obtain ⟨σE, hσE, ηE, hηE, σS, hσS, ηS, hηS, τ₀, hτ₀, bc₀, hbc₀, hT3⟩ :=
-    hT3 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hσC' hβθ
-  refine ⟨σE, hσE, ηE, hηE, σS, hσS, ηS, hηS, τ₀, hτ₀, bc₀, hbc₀,
-    fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 s b' s' i1 i2 i3 i4 i5 i6 i7 i8 =>
-      ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, hT3⟩ := hT3 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
-    s b' s' i1 i2 i3 i4 i5 i6 i7 i8
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
-  obtain ⟨w₀, hw₀, hT3⟩ := hT3 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
-  refine ⟨w₀, hw₀, fun w hw hww hwc => ?_⟩
-  obtain ⟨bd₀, hbd₀, hT3⟩ := hT3 w hw hww hwc
-  refine ⟨bd₀, hbd₀, fun b hb l1 l2 l3 l4 l5 l6 l7 l8 σs vs m1 m2 m3 m4 m5 => ?_⟩
-  obtain ⟨b₀, hb₀, hT3⟩ := hT3 b hb l1 l2 l3 l4 l5 l6 l7 l8 σs vs m1 m2 m3 m4 m5
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ11 hβ3 q1 q2 q3 q4 q5 q6 q7 q8 ζ cap hζ1 hζ2 hcap => ?_⟩
-  obtain ⟨εr, δ', Λ', hεr, hεr1, hεrcap, hδ', hΛ', hT3⟩ :=
-    hT3 β hβ2 hβ1 hβ1b hβ11 hβ3 q1 q2 q3 q4 q5 q6 q7 q8 ζ cap hζ1 hζ2 hcap
-  refine ⟨εr, δ', Λ', hεr, hεr1, hεrcap, hδ', hΛ', fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B
-    hcoll hder => ?_⟩
-  obtain ⟨V, hTV, δ, hδ, hδδ', hev⟩ :=
-    hT3 T hT hTΛ e he he1 δ₀ hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder
-  refine ⟨V, hTV, δ, hδ, hδδ', fun Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ => ?_⟩
-  obtain ⟨hw', hw'c⟩ := lpa01_volume_bounds_BDRY5 hΛ hw hwc
-  have hK2 : 2 ≤ K := le_trans (by norm_num) hK
-  have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  refine ((hev Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ).and ((hnR.eventually_ge_atTop 3).and
-    (hnR.eventually_ge_atTop (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹))).mono fun n hn => ?_
-  have hcast : ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1 := by push_cast; ring
-  have hn3 : (3 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by rw [hcast]; linarith only [hn.2.1]
-  have hn0 : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by linarith only [hn3]
-  have hinv : ((n + 1 : ℕ) : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by
-    refine (inv_le_comm₀ hn0 hw').mpr ?_
-    rw [hcast]
-    linarith only [hn.2.2]
-  exact BoundaryPacketsOutBA_BSTD2.mono_index_BSTD2 (idx := (n : ℝ))
-    (fun ρ hρ hρw p hp => (hpair (W n) (g n) K _ hK2
-      (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
-      ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
-      (hcoll n) (hder n) hA hn3 (boundaryCounterexampleRatio_mul_le δ₀ (Nat.le_add_left 1 n))
-      hinv hw'c p (hρ p) (hρw p).le).2.2.2 hp) hn.1
+  exact
+    let ⟨σC, hσC, ηC, hηC, δ3, hδ3, a₂, ha₂, hT3⟩ :=
+      lc88_boundary_packets_BA_out_BSTD2 K hK A hA hθ hθ1 hν hν1
+    let ⟨δP, hδP, hpair⟩ := bsa06_pair_BDRY2.{0}
+    ⟨σC, hσC, ηC, hηC, min δ3 δP, lt_min hδ3 hδP, a₂, ha₂, fun γ hγ hγ1 hγθ =>
+      let ⟨β₀, hβ₀, hβ₀a, hT3⟩ := hT3 γ hγ hγ1 hγθ
+      ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 =>
+        let ⟨σ₀, hσ₀, Δ₀, hΔ₀, hT3⟩ := hT3 βc γc hβc hβγ hγc hγc1
+        ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hσC' hβθ =>
+          let ⟨σE, hσE, ηE, hηE, σS, hσS, ηS, hηS, τ₀, hτ₀, bc₀, hbc₀, hT3⟩ :=
+            hT3 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ hσC' hβθ
+          ⟨σE, hσE, ηE, hηE, σS, hσS, ηS, hηS, τ₀, hτ₀, bc₀, hbc₀,
+            fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
+              s b' s' i1 i2 i3 i4 i5 i6 i7 i8 =>
+            let ⟨a₀, b₁, ha₀, hb₁, hT3⟩ :=
+              hT3 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14
+                s b' s' i1 i2 i3 i4 i5 i6 i7 i8
+            ⟨a₀, b₁, ha₀, hb₁, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 =>
+              let ⟨w₀, hw₀, hT3⟩ := hT3 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
+              ⟨w₀, hw₀, fun w hw hww hwc =>
+                let ⟨bd₀, hbd₀, hT3⟩ := hT3 w hw hww hwc
+                ⟨bd₀, hbd₀, fun b hb l1 l2 l3 l4 l5 l6 l7 l8 σs vs m1 m2 m3 m4 m5 =>
+                  let ⟨b₀, hb₀, hT3⟩ :=
+                    hT3 b hb l1 l2 l3 l4 l5 l6 l7 l8 σs vs m1 m2 m3 m4 m5
+                  ⟨b₀, hb₀,
+                    fun β hβ2 hβ1 hβ1b hβ11 hβ3 q1 q2 q3 q4 q5 q6 q7 q8 ζ cap hζ1 hζ2 hcap =>
+                    let ⟨εr, δ', Λ', hεr, hεr1, hεrcap, hδ', hΛ', hT3⟩ :=
+                      hT3 β hβ2 hβ1 hβ1b hβ11 hβ3 q1 q2 q3 q4 q5 q6 q7 q8 ζ cap hζ1 hζ2 hcap
+                    ⟨εr, δ', Λ', hεr, hεr1, hεrcap, hδ', hΛ',
+                      fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder =>
+                      let ⟨V, hTV, δ, hδ, hδδ', hev⟩ :=
+                        hT3 T hT hTΛ e he he1 δ₀ hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B
+                          hcoll hder
+                      ⟨V, hTV, δ, hδ, hδδ',
+                        fun Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ => by
+                        obtain ⟨hw', hw'c⟩ := lpa01_volume_bounds_BDRY5 hΛ hw hwc
+                        have hK2 : 2 ≤ K := le_trans (by norm_num) hK
+                        have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop :=
+                          tendsto_natCast_atTop_atTop
+                        refine ((hev Lmax hLmax o1 o2 o3 βd εN hβd hεN hεNθ).and
+                          ((hnR.eventually_ge_atTop 3).and
+                            (hnR.eventually_ge_atTop
+                              (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹))).mono fun n hn => ?_
+                        have hcast : ((n + 1 : ℕ) : ℝ) = (n : ℝ) + 1 := by push_cast; ring
+                        have hn3 : (3 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by
+                          rw [hcast]
+                          linarith only [hn.2.1]
+                        have hn0 : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by linarith only [hn3]
+                        have hinv : ((n + 1 : ℕ) : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by
+                          refine (inv_le_comm₀ hn0 hw').mpr ?_
+                          rw [hcast]
+                          linarith only [hn.2.2]
+                        exact BoundaryPacketsOutBA_BSTD2.mono_index_BSTD2 (idx := (n : ℝ))
+                          (fun ρ hρ hρw p hp => (hpair (W n) (g n) K _ hK2
+                            (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
+                            ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans
+                              (hδ₀S.trans (min_le_right _ _))) (B n)
+                            (hcoll n) (hder n) hA hn3
+                            (boundaryCounterexampleRatio_mul_le δ₀ (Nat.le_add_left 1 n))
+                            hinv hw'c p (hρ p) (hρw p).le).2.2.2 hp) hn.1
+                      ⟩
+                    ⟩
+                  ⟩
+                ⟩
+              ⟩
+            ⟩
+          ⟩
+        ⟩
+      ⟩
+    ⟩
 
 end DifferentialGeometry.Geometry.Collapse

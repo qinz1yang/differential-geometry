@@ -150,6 +150,14 @@ private theorem laplacian_gaussian_mul
   field_simp
   ring
 
+private theorem heatParametrix_residual_scalar
+    (c z e d b a l r k s t : ℝ) :
+    c * z * ((e / (2 * t ^ 2) - d / (2 * t)) * s + k * s / t) * a -
+        c * z * s * (l - r / t + (e / (2 * t ^ 2) - b / (2 * t)) * a) =
+      c * z * (s / t * (r + (k + (b - d) / 2) * a) - s * l) := by
+  simp only [div_eq_mul_inv, mul_inv_rev]
+  ring
+
 theorem heatParametrix_residual
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
@@ -192,10 +200,10 @@ theorem heatParametrix_residual
     have hfun : F k t = fun y => (c * t ^ k) * (Real.exp (-e y / (2 * t)) * a k y) := by
       funext y
       dsimp only [F, c]
-      ring
+      ac_rfl
     rw [hfun, laplacian_gaussian_mul B hq.1 (ha k) (c * t ^ k) ht.ne']
     dsimp only [L, R, e]
-    ring
+    ac_rfl
   have htransport (k : ℕ) : R k + ((k : ℝ) +
       (laplacian (LeviCivita g) g e q - d) / 2) * a k q =
       match k with | 0 => 0 | j + 1 => L j := by
@@ -220,23 +228,22 @@ theorem heatParametrix_residual
     have hstep : t ^ k / t * (match k with | 0 => 0 | j + 1 => L j) = P k := by
       cases k with
       | zero => simp [P]
-      | succ k => simp only [P, pow_succ]; field_simp
+      | succ k => simp only [P, pow_succ, mul_div_cancel_right₀ _ ht.ne']
     have hp : (k : ℝ) * t ^ (k - 1) = (k : ℝ) * t ^ k / t := by
       cases k with
       | zero => simp
-      | succ k => simp only [Nat.add_sub_cancel, pow_succ]; field_simp
+      | succ k =>
+        simp only [Nat.add_sub_cancel, pow_succ, mul_div_assoc, div_self ht.ne', mul_one]
     rw [hp]
-    rw [← hstep, ← htransport k]
-    change _ = c * Real.exp (-e q / (2 * t)) * (_ - t ^ k * L k)
-    have ht0 := ht.ne'
-    field_simp
-    ring
+    rw [heatParametrix_residual_scalar c (Real.exp (-e q / (2 * t))) (e q) d
+      (laplacian (LeviCivita g) g e q) (a k q) (L k) (R k) (k : ℝ) (t ^ k) t,
+      htransport k, hstep]
   have hsum (s : ℝ) : B.heatParametrix N s = fun y => ∑ k ∈ Finset.range (N + 1), F k s y := by
     funext y
     simp only [heatParametrix, Finset.mul_sum, F, d, a]
     apply Finset.sum_congr rfl
     intro k _
-    ring
+    simp only [e, mul_assoc]
   have htime : (fun s => B.heatParametrix N s q) = fun s => ∑ k ∈ Finset.range (N + 1), F k s q := by
     funext s
     exact congrFun (hsum s) q
@@ -258,6 +265,6 @@ theorem heatParametrix_residual
   rw [← Finset.mul_sum, Finset.sum_range_sub']
   simp only [P, zero_sub]
   dsimp only [c, d, e, L, a]
-  ring
+  simp only [mul_neg, neg_mul, mul_assoc]
 
 end DifferentialGeometry.Geometry.Riemannian.Exponential.ExponentialInverseBranch

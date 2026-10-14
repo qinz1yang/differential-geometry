@@ -52,11 +52,17 @@ theorem MetricCPConvergenceOn.tendstoUniformlyOn_metricScalarAt
   obtain ⟨B₁, hB₁⟩ := metricCovDerivNorm_bddOn hK 1 gInf gRef
   obtain ⟨B₂, hB₂⟩ := metricCovDerivNorm_bddOn hK 2 gInf gRef
   let B := max 0 (max B₀ (max B₁ B₂)) + 1
+  have hBbase : max B₀ (max B₁ B₂) ≤ B - 1 := by
+    dsimp only [B]
+    rw [add_sub_cancel_right]
+    exact le_max_right _ _
   have hBlim : ∀ x ∈ K, ∀ a : ℕ, a ≤ 2 → metricCovDerivNorm a gInf gRef x ≤ B - 1 := by
     intro x hx a ha
-    have h0 : B₀ ≤ B - 1 := by dsimp [B]; grind
-    have h1 : B₁ ≤ B - 1 := by dsimp [B]; grind
-    have h2 : B₂ ≤ B - 1 := by dsimp [B]; grind
+    have h0 : B₀ ≤ B - 1 := (le_max_left B₀ (max B₁ B₂)).trans hBbase
+    have h1 : B₁ ≤ B - 1 :=
+      (le_max_left B₁ B₂).trans ((le_max_right B₀ (max B₁ B₂)).trans hBbase)
+    have h2 : B₂ ≤ B - 1 :=
+      (le_max_right B₁ B₂).trans ((le_max_right B₀ (max B₁ B₂)).trans hBbase)
     interval_cases a
     · exact (hB₀ x hx).trans h0
     · exact (hB₁ x hx).trans h1

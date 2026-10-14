@@ -152,16 +152,8 @@ theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
           (P ∘ Complex.orthonormalBasisOneI.repr.symm)
           (Complex.orthonormalBasisOneI.repr '' ball (F a) (δ / 2)) := by
   classical
-  dsimp only
+  intro U p Q proj X F lift
   intro r δ hr hδ hsub hchart hcard N hunit hprojN hsplit V hV H hH hHoff hHone hgerms
-  let U := diskExtension u
-  let p := U a
-  let Q := chartGramBilin g p p
-  let proj := chartLeadingPlaneProjection g p p (B a)
-  let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-  let F : ℂ → ℂ := fun z => proj (X z)
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
-    (fun i => (2 : ℝ) * (w * B a i).re)
   let Ω := ball (F a) (δ / 2)
   let s := ball a r \ {a}
   have hs : IsOpen s := isOpen_ball.sdiff isClosed_singleton

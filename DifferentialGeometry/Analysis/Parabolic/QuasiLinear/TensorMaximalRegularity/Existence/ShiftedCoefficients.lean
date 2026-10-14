@@ -273,7 +273,7 @@ theorem exists_uniform_time_translated_vector_lipschitz
     (fun p t ht u v =>
       (huniform p.2 ((p.1 : ℝ) + t) (htime p t ht)).1 u v u.property v.property)
     K₀ K₁ hparam
-  simpa only [Aconst, Cconst, NNReal.coe_mul, coe_nnnorm] using hfamily
+  exact hfamily
 
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

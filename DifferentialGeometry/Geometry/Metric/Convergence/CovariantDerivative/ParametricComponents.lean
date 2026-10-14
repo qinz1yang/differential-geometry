@@ -30,22 +30,12 @@ theorem iterCovComp_joint_contMDiffOn {Idx : Type*} [Fintype Idx]
   induction a with
   | zero => exact hbase
   | succ a ih =>
-    intro n
-    have hd : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => mvfderiv (I := I)
-          (fun y => iterCovComp (I := I) frame (chr p.1) (base p.1) a y (Fin.tail n))
-          p.2 (frame (n 0) p.2)) (J ×ˢ u) := by
-      intro p hp
-      exact contMDiffWithinAt_partial_mvfderiv_apply hu hp.1 hp.2 (ih (Fin.tail n) p hp)
+    intro n p hp
+    simp only [iterCovComp_succ, covDerivStepComp, frameDirectionalDerivatives]
+    apply ContMDiffWithinAt.sub
+    · exact contMDiffWithinAt_partial_mvfderiv_apply hu hp.1 hp.2 (ih (Fin.tail n) p hp)
         ((hframe (n 0)).contMDiffAt (hu.mem_nhds hp.2))
-    have hs : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => ∑ s : Fin (r + a), ∑ j : Idx,
-          chr p.1 p.2 (n 0) (Fin.tail n s) j *
-            iterCovComp (I := I) frame (chr p.1) (base p.1) a p.2
-              (Function.update (Fin.tail n) s j)) (J ×ˢ u) := by
-      intro p hp
-      exact ContMDiffWithinAt.sum fun s _ => ContMDiffWithinAt.sum fun j _ =>
+    · exact ContMDiffWithinAt.sum fun s _ => ContMDiffWithinAt.sum fun j _ =>
         (hchr (n 0) (Fin.tail n s) j p hp).mul (ih (Function.update (Fin.tail n) s j) p hp)
-    simpa only [iterCovComp_succ, covDerivStepComp, frameDirectionalDerivatives] using hd.sub hs
 
 end DifferentialGeometry.PDE.RicciFlow

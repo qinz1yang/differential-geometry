@@ -210,7 +210,8 @@ theorem fc19_row_RFC {k m : ℕ} {Z : Type*} [PseudoMetricSpace Z]
     ∀ x ∈ ball p L,
       max ‖F x - (A (G x) + b)‖ ‖mvfderiv I F x - A.comp (mvfderiv I G x)‖ ≤
         2 * max 1 L * Real.sqrt (k * (4 * ε + ε ^ 2)) :=
-  centered_affine_c1_of_common_endpoints g hmetric F G u z Ψ A hA b₀ p z₀ hL hT hδ hE hα hs hH
+  centered_affine_c1_of_common_endpoints (I := I) (k := k) (m := m) (Z := Z)
+    g hmetric F G u z Ψ A hA b₀ p z₀ hL hT hδ hE hα hs hH
     hup hzp hdist hcover hΨ hF hG hDF hDG htestF htestG
 
 /-- FC19 with the blueprint's hypotheses verbatim (`1 ≤ k ≤ m` and `ε ≤ 1` included). -/

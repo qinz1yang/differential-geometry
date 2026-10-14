@@ -71,6 +71,7 @@ theorem exists_rawConnectedSumIdentification
       ∃ F : Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ (connectedSum M0 M1).Carrier,
         F.preservesOrientation Q.orientation (connectedSum M0 M1).orientation := by
   obtain ⟨W, E, j, hconnW, hW, hc, hn, hext, h, hlin⟩ := exists_connectedFibrePlug.{u}
+  clear hext
   let : ConnectedSpace W.Carrier := hconnW
   obtain ⟨d, hs, hI, heq, ρ, hρ, hρ1, hav⟩ := E.exists_boundedSplitSignedTube j true h hlin
   have havρ : ∀ r, Disjoint ((E.toTorus.external.shrink hρ hρ1).collar r).target d.target :=
@@ -79,10 +80,12 @@ theorem exists_rawConnectedSumIdentification
     hc0s, hc0x, hleft0, hright0, hcore0, hbound0, hrad0, hm0⟩ :=
     E.exists_canonicalRestoredPlugData h hlin d hs hI heq hc hn hρ hρ1 havρ true
       M0 φ0 h30 K0 ι0 Γ0 hK0 hι0 hr0 hΓ0 hb0 hbij0 hO0
+  clear hc0s hrad0 hm0
   obtain ⟨εs1, g1, ε1, σ1, hσ1, hσ11, hgc1, hrS1, hrC1, H1, c1, e1,
     hc1s, hc1x, hleft1, hright1, hcore1, hbound1, hrad1, hm1⟩ :=
     E.exists_canonicalRestoredPlugData h hlin d hs hI heq hc hn hρ hρ1 havρ false
       M1 φ1 h31 K1 ι1 Γ1 hK1 hι1 hr1 hΓ1 hb1 hbij1 hO1
+  clear hc1s hrad1 hm1
   let ψ0 := E.boundedPlugMeridionalMarking h hlin εs0
   let ψ1 := E.boundedPlugMeridionalMarking h hlin εs1
   let f0 := markedRestorationMatching ψ0 ε0
@@ -92,6 +95,7 @@ theorem exists_rawConnectedSumIdentification
     L, R, hiL, hiR, hL0, hL1, hR0, hR1, hcross, hcover⟩ :=
     E.exists_plugPhysicalFactorAssembly h hlin d hs hI heq hc hn hρ hρ1 havρ
       hW K0 K1 hK0 hK1 Γ0 Γ1 hb0 hb1 f0 f1 R0 R1 hrC0 hrC1
+  clear hzero
   let : ConnectedSpace N.Carrier := hconnN
   let fL : c0.Punctured → Q.Carrier := L ∘ e0.symm
   let fR : c1.Punctured → Q.Carrier := R ∘ e1.symm
@@ -158,6 +162,7 @@ theorem exists_rawConnectedSumIdentification
   obtain ⟨j1, j2, hj1, hj2, hqL, hqR, htL, htR, huL, huR⟩ :=
     exists_doubleBoundaryTorusCoordinates K0 W K1 hK0 hW hK1 hN T1 hcut1 Γ0 EW Γ1
       f0 f1 hrev0 hδ1 hδ11 hpair1 EN hEN hrev1 Q T2 hcut2 hcomp2 hδ2 hδ21 hpair2
+  clear hj1 hj2
   let qL := doubleBoundaryLeftSeamChart N K1 hN hK1 Q T2 hcut2 hcomp2 T1 j1
   let qR := seamFlipChart f1.symm (T2.seam j2)
   have hsp0 : ∀ (i : Fin B0.sphereCount) (z : ClosureSphere.{u}),
@@ -185,7 +190,7 @@ theorem exists_rawConnectedSumIdentification
     intro t s hs0 hsδ
     have hp : (f1 t, halfPoint s hs0) ∈ halfCollarSource :=
       hsδ.trans_le (by
-        nlinarith only [(mul_le_mul hδ11 hδ21 hδ2.le (by norm_num : (0 : ℝ) ≤ 1))])
+        simpa only [mul_one] using mul_le_mul hδ11 hδ21 hδ2.le zero_le_one)
     exact (congrArg Mid (E.plugCutFactor_collar h hlin d hs hI heq hc hn hρ hρ1 havρ
       1 (f1 t, halfPoint s hs0) hp)).trans (huR t s hs0 hsδ).symm
   have hsL : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (fL ∘ c0.toBallChart.interiorToPunctured) :=
@@ -221,12 +226,14 @@ theorem exists_rawConnectedSumIdentification
   let a1 := E.plugSphereAttaching h hlin d hs hI heq hc hn hρ hρ1 havρ 1
   let δ := min η0 η1
   have hδ : 0 < δ := lt_min hη0 hη1
-  have hδhalf : δ ≤ 1 / 2 := (min_le_left η0 η1).trans (by linarith only [hη01])
+  have hδhalf : δ ≤ 1 / 2 :=
+    (min_le_left η0 η1).trans (hη01.trans (by norm_num))
   have hqs : ∀ z : SphereTwo, ∀ s : ℝ, |s| < 2 * δ → (z, s) ∈ q.source := by
     intro z s hsmall
     rw [plugSphereCollarChart_source]
-    exact ⟨mem_univ _, (abs_lt.mp (hsmall.trans_le (by linarith only [hδhalf]))).1,
-      (abs_lt.mp (hsmall.trans_le (by linarith only [hδhalf]))).2⟩
+    have htwice : 2 * δ ≤ 1 := by linarith only [hδhalf]
+    exact ⟨mem_univ _, (abs_lt.mp (hsmall.trans_le htwice)).1,
+      (abs_lt.mp (hsmall.trans_le htwice)).2⟩
   have hangle : ∀ z, a1 (boundaryAttachment.1 z) = a0 z :=
     E.plugSphereAttaching_antipodal h hlin d hs hI heq hc hn hρ hρ1 havρ
   have hradL : ∀ (z : SphereTwo) (s : ℝ) (hs0 : 0 ≤ s) (hsδ : s < δ),
@@ -235,26 +242,22 @@ theorem exists_rawConnectedSumIdentification
         q (a0 z, 2 * s) := by
     intro z s hs0 hsδ
     have hsη : s < η0 := hsδ.trans_le (min_le_left η0 η1)
-    change L (e0.symm _) = _
-    rw [← hradial0 z s hs0 hsη]
-    apply (congrArg L (e0.symm_apply_apply _)).trans
-    exact (hL1 _).trans (E.plugSphereCollarChart_positive
+    exact (congrArg L ((congrArg e0.symm (hradial0 z s hs0 hsη).symm).trans
+      (e0.symm_apply_apply _))).trans ((hL1 _).trans (E.plugSphereCollarChart_positive
       h hlin d hs hI heq hc hn hρ hρ1 havρ K0 K1 hK0 hW hK1 hN
       T1 hcut1 hcomp1 Q T2 hcut2 hcomp2 z s hs0
-        (by linarith only [hsδ, hδhalf])).symm
+        (by linarith only [hsδ, hδhalf])).symm)
   have hradR : ∀ (z : SphereTwo) (s : ℝ) (hs0 : 0 ≤ s) (hsδ : s < δ),
       fR (c1.toBallChart.radialMap z (1 + s)
         ⟨by linarith only [hs0], by linarith only [hsδ, hδhalf]⟩) =
         q (a1 z, -(2 * s)) := by
     intro z s hs0 hsδ
     have hsη : s < η1 := hsδ.trans_le (min_le_right η0 η1)
-    change R (e1.symm _) = _
-    rw [← hradial1 z s hs0 hsη]
-    apply (congrArg R (e1.symm_apply_apply _)).trans
-    exact (hR1 _).trans (E.plugSphereCollarChart_negative
+    exact (congrArg R ((congrArg e1.symm (hradial1 z s hs0 hsη).symm).trans
+      (e1.symm_apply_apply _))).trans ((hR1 _).trans (E.plugSphereCollarChart_negative
       h hlin d hs hI heq hc hn hρ hρ1 havρ K0 K1 hK0 hW hK1 hN
       T1 hcut1 hcomp1 Q T2 hcut2 hcomp2 z s hs0
-        (by linarith only [hsδ, hδhalf])).symm
+        (by linarith only [hsδ, hδhalf])).symm)
   have hsC : IsLocalDiffeomorph ((𝓡 2).prod (𝓘(ℝ))) (𝓡 3) ∞
       (connectedSumFoldCollar M0 M1 Q c0 c1 boundaryAttachment fL fR) :=
     connectedSumFoldCollar_isLocalDiffeomorph M0 M1 Q c0 c1 boundaryAttachment fL fR
@@ -264,9 +267,8 @@ theorem exists_rawConnectedSumIdentification
       hrC0 hrS0 H0 c0 e0 hleft0 hright0 hc0x hcore0
   have hphys0 : ∀ k, (fL ∘ c0.toBallChart.interiorToPunctured) ⟨ι0 k, hmem0 k⟩ = A0 k := by
     intro k
-    change L (e0.symm _) = A0 k
-    rw [← heLeft0 k]
-    exact (congrArg L (e0.symm_apply_apply _)).trans (hL0 k)
+    exact (congrArg L ((congrArg e0.symm (heLeft0 k).symm).trans
+      (e0.symm_apply_apply _))).trans (hL0 k)
   let k0 := Γ0.collar 0 (torusBase, halfPoint (1 / 2) (by norm_num))
   have hp0 := restoredFactorPointOrientation M0 Q c0
     (fL ∘ c0.toBallChart.interiorToPunctured) hsL K0 ι0 hι0.contMDiff hO0

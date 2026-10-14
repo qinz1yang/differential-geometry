@@ -129,7 +129,6 @@ theorem exists_pos_sectional_pinching_of_metricDerivNorm_le
   apply (div_le_iff₀ hden).mpr
   have hcoef := mul_le_mul_of_nonneg_right (show -(κ - θ) ≤ -(κ - η) by linarith)
     hden.le
-  have hh := hhi u v
-  nlinarith
+  exact (hhi u v).trans (by simpa only [neg_mul] using hcoef)
 
 end DifferentialGeometry.Geometry.Curvature

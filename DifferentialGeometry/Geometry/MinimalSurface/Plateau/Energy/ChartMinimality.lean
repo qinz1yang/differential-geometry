@@ -80,11 +80,12 @@ theorem local_chart_energy_le_of_memW01p_sub
           (WithLp.toLp 2 (fun i => (hq i).weakGrad x j))
           (WithLp.toLp 2 (fun i => (hq i).weakGrad x j))) := by
   classical
-  let e := Complex.orthonormalBasisOneI.repr.symm
-  let ψ := fun p => Φ (L.symm p)
-  let z := fun x => L (Φ.symm (v (e (b + x))))
+  let e : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
+  let ψ : EuclideanSpace ℝ (Fin m) → M := fun p => Φ (L.symm p)
+  let z : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin m) :=
+    fun x => L (Φ.symm (v (e (b + x))))
   let P : M → EuclideanSpace ℝ (Fin m) := fun p => L (χ p • Φ.symm p)
-  let U := L.symm ⁻¹' Φ.source
+  let U : Set (EuclideanSpace ℝ (Fin m)) := L.symm ⁻¹' Φ.source
   have hU : IsOpen U := Φ.open_source.preimage L.symm.continuous
   have hψ : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) 𝓘(ℝ, E) ∞ ψ U :=
     Φ.contMDiffOn_toFun.comp L.symm.contDiff.contMDiff.contMDiffOn (fun _ hx => hx)
@@ -121,11 +122,11 @@ theorem local_chart_energy_le_of_memW01p_sub
     have h1 : ρ (ι (V y)) = 1 := (congrArg ρ (hVeq y)).trans h1raw
     have hne : ρ (ι (V y)) ≠ 0 := by rw [h1]; exact one_ne_zero
     exact hρsupport (subset_tsupport _ hne)
-  let O := ι ⁻¹' (interior {p | χ p = 1} ∩ Φ.target)
+  let O : Set X := ι ⁻¹' (interior {p | χ p = 1} ∩ Φ.target)
   have hO : IsOpen O := (isOpen_interior.inter Φ.open_target).preimage hιcont
   have hleft (x : X) (hx : x ∈ O) : ψ (P (ι x)) = ι x := by
     have h1 : χ (ι x) = 1 := (interior_subset (s := {p : M | χ p = 1})) hx.1
-    change Φ (L.symm (L (χ (ι x) • Φ.symm (ι x)))) = ι x
+    dsimp only [ψ, P]
     rw [L.symm_apply_apply, h1, one_smul]
     exact Φ.toOpenPartialHomeomorph.right_inv hx.2
   have hcoords (y : ℂ) (hy : y ∈ ball (0 : ℂ) R) : P (ι (V y)) = z (e.symm y) := by
@@ -151,7 +152,8 @@ theorem local_chart_energy_le_of_memW01p_sub
   obtain ⟨ρ₀, hρ₀, σ, hσ, ε, hε, hcompare⟩ :=
     exists_original_energy_comparison_of_sobolev_collar_competitor g ι hι hPsmooth hPc
       hU hψ hK hKconv h0 hKsource hO hleft u hu hmin uX V (e b) huX huLip
-      hr hrR₁ (by rw [e.norm_map]; linarith) (hV.mono hS) (fun y hy => hone y (hS hy))
+      hr hrR₁ (by rw [e.norm_map]; linarith only [hR₁R, hbR]) (hV.mono hS)
+      (fun y hy => hone y (hS hy))
       (fun y hy => by
         change P (ι (V y)) ∈ interior K
         rw [hcoords y (hS hy)]

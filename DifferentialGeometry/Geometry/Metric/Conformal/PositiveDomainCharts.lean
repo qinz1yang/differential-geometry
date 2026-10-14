@@ -262,6 +262,23 @@ private theorem cube_subset_ball_three :
   change dist y 0 < 3
   exact lt_of_le_of_lt hb (by norm_num)
 
+private theorem rescaled_coefficient_scale_bounds (dilation q : ℝ)
+    (hq : (1 / 2 : ℝ) < q ∧ q < 3 / 2) :
+    dilation ^ 2 / 3 ≤ dilation ^ 2 / q ^ 2 ∧
+      dilation ^ 2 / q ^ 2 ≤ 4 * dilation ^ 2 := by
+  have hqpos : 0 < q := lt_trans (by norm_num) hq.1
+  have hq2 : (1 / 4 : ℝ) ≤ q ^ 2 ∧ q ^ 2 ≤ 3 := by
+    have hlo := mul_self_le_mul_self (by norm_num : (0 : ℝ) ≤ 1 / 2) hq.1.le
+    have hhi := mul_self_le_mul_self hqpos.le hq.2.le
+    constructor
+    · nlinarith only [hlo]
+    · nlinarith only [hhi]
+  constructor
+  · apply (le_div_iff₀ (sq_pos_of_pos hqpos)).2
+    nlinarith only [mul_le_mul_of_nonneg_left hq2.2 (sq_nonneg dilation)]
+  · apply (div_le_iff₀ (sq_pos_of_pos hqpos)).2
+    nlinarith only [mul_le_mul_of_nonneg_left hq2.1 (sq_nonneg dilation)]
+
 /-- The actual conformal completion on a relatively compact positive domain
 has uniformly elliptic smooth coordinate coefficients of every order. All
 charts are constructed from finitely many buffered ambient charts. No
@@ -328,16 +345,17 @@ theorem homogeneouslyRegularMetric_positive_domain
   let η₀ : ℝ := Finset.univ.inf' Finset.univ_nonempty η
   have hη₀ : 0 < η₀ := (Finset.lt_inf'_iff _).mpr (fun i _ => hη i)
   let dilation : ℝ := min (η₀ / 2) (ε / (6 * b))
-  have hdilation : 0 < dilation := lt_min (by positivity) (by positivity)
+  have hdilation : 0 < dilation :=
+    lt_min (div_pos hη₀ (by norm_num)) (div_pos hε (mul_pos (by norm_num) hb))
   have hdilationη (i : t) : |dilation| < η i := by
     rw [abs_of_pos hdilation]
     have hiη : η₀ ≤ η i := Finset.inf'_le _ (Finset.mem_univ i)
     have hdilation₀ : dilation ≤ η₀ / 2 := min_le_left _ _
-    linarith
+    linarith only [hη i, hiη, hdilation₀]
   have hdilationb : dilation * b * 3 ≤ ε := by
     have hh : dilation ≤ ε / (6 * b) := min_le_right _ _
-    have hh' := (le_div_iff₀ (by positivity : 0 < 6 * b)).mp hh
-    nlinarith
+    have hh' := (le_div_iff₀ (mul_pos (by norm_num : (0 : ℝ) < 6) hb)).mp hh
+    nlinarith only [hh', mul_pos hdilation hb]
   have hR (i : t) (p) (hp : p ∈ P i) (z) (hz : z ∈ Z) :=
     hηR i dilation (hdilationη i) p hp z hz
   have hshift (i : t) (p) (hp : p ∈ P i) (z) (hz : z ∈ Z) :
@@ -417,27 +435,16 @@ theorem homogeneouslyRegularMetric_positive_domain
   have hscale (p : U) (z) (hz : z ∈ Z) :
       dilation ^ 2 / 3 ≤ dilation ^ 2 / (normalizedFactor (d (j p)) dilation (a p) (r p) z) ^ 2 ∧
       dilation ^ 2 / (normalizedFactor (d (j p)) dilation (a p) (r p) z) ^ 2 ≤ 4 * dilation ^ 2 := by
-    let q := normalizedFactor (d (j p)) dilation (a p) (r p) z
-    have hq := hR (j p) _ (hpar p) z hz
-    have hqpos : 0 < q := lt_trans (by norm_num) hq.1
-    have hq2 : (1 / 4 : ℝ) ≤ q ^ 2 ∧ q ^ 2 ≤ 3 := by
-      have hlo := mul_self_le_mul_self (by norm_num : (0 : ℝ) ≤ 1 / 2) hq.1.le
-      have hhi := mul_self_le_mul_self hqpos.le hq.2.le
-      constructor <;> nlinarith
-    change dilation ^ 2 / 3 ≤ dilation ^ 2 / q ^ 2 ∧ dilation ^ 2 / q ^ 2 ≤ 4 * dilation ^ 2
-    constructor
-    · apply (le_div_iff₀ (sq_pos_of_pos hqpos)).2
-      nlinarith [mul_le_mul_of_nonneg_left hq2.2 (sq_nonneg dilation)]
-    · apply (div_le_iff₀ (sq_pos_of_pos hqpos)).2
-      nlinarith [mul_le_mul_of_nonneg_left hq2.1 (sq_nonneg dilation)]
+    exact rescaled_coefficient_scale_bounds dilation _ (hR (j p) _ (hpar p) z hz)
   have hcube : plateauClosedCube ⊆ Z := cube_subset_ball_three.trans Metric.ball_subset_closedBall
-  refine ⟨dilation ^ 2 / 3 * m, 4 * dilation ^ 2 * M₀, by positivity, ?_, ψ, ?_, ?_⟩
+  refine ⟨dilation ^ 2 / 3 * m, 4 * dilation ^ 2 * M₀,
+    mul_pos (div_pos (sq_pos_of_pos hdilation) (by norm_num)) hm, ?_, ψ, ?_, ?_⟩
   · have hM : 0 < M₀ := hm.trans_le hmM
     calc
       dilation ^ 2 / 3 * m ≤ dilation ^ 2 / 3 * M₀ :=
-        mul_le_mul_of_nonneg_left hmM (by positivity)
+        mul_le_mul_of_nonneg_left hmM (div_nonneg (sq_nonneg dilation) (by norm_num))
       _ ≤ 4 * dilation ^ 2 * M₀ :=
-        mul_le_mul_of_nonneg_right (by nlinarith [sq_nonneg dilation]) hM.le
+        mul_le_mul_of_nonneg_right (by nlinarith only [sq_nonneg dilation]) hM.le
   · intro p
     refine ⟨hcube.trans (hsource p), hψzero p, (hψsmooth p).1, (hψsmooth p).2, ?_⟩
     intro z hz v
@@ -451,13 +458,13 @@ theorem homogeneouslyRegularMetric_positive_domain
         (a p + (dilation * r p) • z) v)
     constructor
     · calc
-        dilation ^ 2 / 3 * m * ‖v‖ ^ 2 = (dilation ^ 2 / 3) * (m * ‖v‖ ^ 2) := by ring
+        dilation ^ 2 / 3 * m * ‖v‖ ^ 2 = (dilation ^ 2 / 3) * (m * ‖v‖ ^ 2) := mul_assoc _ _ _
         _ ≤ _ := mul_le_mul hs.1 hq.1 (mul_nonneg hm.le (sq_nonneg _))
           (div_nonneg (sq_nonneg _) (sq_nonneg _))
     · calc
         _ ≤ (4 * dilation ^ 2) * (M₀ * ‖v‖ ^ 2) :=
-          mul_le_mul hs.2 hq.2 hgnonneg (by positivity)
-        _ = _ := by ring
+          mul_le_mul hs.2 hq.2 hgnonneg (mul_nonneg (by norm_num) (sq_nonneg dilation))
+        _ = _ := (mul_assoc _ _ _).symm
   · intro k
     let v : Fin 3 → plateauCoordinateSpace := fun i => EuclideanSpace.single i (1 : ℝ)
     have hbnd (i : t) (u w : Fin 3) := bound_normalized_coeff

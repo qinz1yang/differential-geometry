@@ -574,7 +574,7 @@ private theorem exists_local_sliceTangent_iff
     rw [hBdef]
     have : 0 ≤ ∑ i : Fin m, ∑ j : Fin m, |Hf i j t₀| :=
       Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => abs_nonneg _
-    linarith
+    exact add_nonneg zero_le_one this
   have hBle : ∀ i j : Fin m, |Hf i j t₀| + 1 ≤ B := by
     intro i j
     rw [hBdef]
@@ -584,7 +584,7 @@ private theorem exists_local_sliceTangent_iff
         (fun i' _ => Finset.sum_nonneg fun j' _ => abs_nonneg _) (Finset.mem_univ i))
       exact Finset.single_le_sum (f := fun j' : Fin m => |Hf i j' t₀|)
         (fun j' _ => abs_nonneg _) (Finset.mem_univ j)
-    linarith
+    linarith only [hsub]
   have hev1 : ∀ᶠ t in 𝓝 t₀, τ t ∈ W :=
     (hτsm.continuous.continuousAt).preimage_mem_nhds (hfam.isOpen.mem_nhds hτ₀)
   have hev2 : ∀ᶠ t in 𝓝 t₀, ∀ i j : Fin m, |Gf i j t - Gf i j t₀| < η := by
@@ -594,7 +594,8 @@ private theorem exists_local_sliceTangent_iff
     intro j
     have hc : ContinuousAt (fun t => |Gf i j t - Gf i j t₀|) t₀ :=
       ((hGcont i j).sub continuousAt_const).abs
-    have hlt : |Gf i j t₀ - Gf i j t₀| < η := by simpa using hηpos
+    have hlt : |Gf i j t₀ - Gf i j t₀| < η := by
+      simpa only [sub_self, abs_zero] using hηpos
     exact Filter.Tendsto.eventually_lt_const hlt hc
   have hev3 : ∀ᶠ t in 𝓝 t₀, ∀ i j : Fin m, |Hf i j t - Hf i j t₀| < 1 := by
     rw [Filter.eventually_all]
@@ -603,7 +604,8 @@ private theorem exists_local_sliceTangent_iff
     intro j
     have hc : ContinuousAt (fun t => |Hf i j t - Hf i j t₀|) t₀ :=
       ((hHcont i j).sub continuousAt_const).abs
-    have hlt : |Hf i j t₀ - Hf i j t₀| < 1 := by simp
+    have hlt : |Hf i j t₀ - Hf i j t₀| < 1 := by
+      simp only [sub_self, abs_zero, zero_lt_one]
     exact Filter.Tendsto.eventually_lt_const hlt hc
   obtain ⟨ε, hεpos, hεsub⟩ :=
     Metric.eventually_nhds_iff.mp (hev1.and (hev2.and hev3))
@@ -618,24 +620,24 @@ private theorem exists_local_sliceTangent_iff
     intro s hs
     rw [Real.dist_eq]
     rcases le_total t t₀ with hle | hle
-    · have h1 : t ≤ s := by simpa [ha'def, min_eq_left hle] using hs.1
-      have h2 : s ≤ t₀ := by simpa [hb'def, max_eq_right hle] using hs.2
-      have : |t - t₀| = t₀ - t := by rw [abs_of_nonpos (by linarith)]; ring
-      rw [abs_of_nonpos (by linarith)]
+    · have h1 : t ≤ s := by simpa only [ha'def, min_eq_left hle] using hs.1
+      have h2 : s ≤ t₀ := by simpa only [hb'def, max_eq_right hle] using hs.2
+      have : |t - t₀| = t₀ - t := by
+        rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hle)]
+      rw [abs_of_nonpos (sub_nonpos.mpr h2)]
       rw [this] at hdist
-      linarith
-    · have h1 : t₀ ≤ s := by simpa [ha'def, min_eq_right hle] using hs.1
-      have h2 : s ≤ t := by simpa [hb'def, max_eq_left hle] using hs.2
-      have : |t - t₀| = t - t₀ := by rw [abs_of_nonneg (by linarith)]
-      rw [abs_of_nonneg (by linarith)]
+      linarith only [h1, hdist]
+    · have h1 : t₀ ≤ s := by simpa only [ha'def, min_eq_right hle] using hs.1
+      have h2 : s ≤ t := by simpa only [hb'def, max_eq_left hle] using hs.2
+      have : |t - t₀| = t - t₀ := abs_of_nonneg (sub_nonneg.mpr hle)
+      rw [abs_of_nonneg (sub_nonneg.mpr h1)]
       rw [this] at hdist
-      linarith
+      linarith only [h2, hdist]
   have hprop : ∀ s ∈ Icc a' b',
       τ s ∈ W ∧ (∀ i j : Fin m, |Gf i j s - Gf i j t₀| < η) ∧
         (∀ i j : Fin m, |Hf i j s - Hf i j t₀| < 1) := by
     intro s hs
-    obtain ⟨h1, h2, h3⟩ := hεsub (hnear s hs)
-    exact ⟨h1, h2, h3⟩
+    exact hεsub (hnear s hs)
   have hgram : ∀ s ∈ Icc a' b', ∀ c : Fin m → ℝ,
       (δ₀ / 2) * ‖c‖ ≤ ‖(sliceGram (I := I) g F (τ s)).mulVec c‖ := by
     intro s hs c
@@ -649,13 +651,14 @@ private theorem exists_local_sliceTangent_iff
         rw [abs_mul]
         have h1 : |sliceGram (I := I) g F (τ s) i j
             - sliceGram (I := I) g F (τ t₀) i j| ≤ η := le_of_lt ((hprop s hs).2.1 i j)
-        have h2 : |c j| ≤ ‖c‖ := by simpa [Real.norm_eq_abs] using norm_le_pi_norm c j
+        have h2 : |c j| ≤ ‖c‖ := by
+          simpa only [Real.norm_eq_abs] using norm_le_pi_norm c j
         exact mul_le_mul h1 h2 (abs_nonneg _) hηpos.le
       have hrw : ((sliceGram (I := I) g F (τ s)).mulVec c
             - (sliceGram (I := I) g F (τ t₀)).mulVec c) i
           = ∑ j : Fin m,
             (sliceGram (I := I) g F (τ s) i j - sliceGram (I := I) g F (τ t₀) i j) * c j := by
-        simp [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib, sub_mul]
+        simp only [Matrix.mulVec, dotProduct, Pi.sub_apply, Finset.sum_sub_distrib, sub_mul]
       rw [Real.norm_eq_abs, hrw]
       calc |∑ j : Fin m,
             (sliceGram (I := I) g F (τ s) i j - sliceGram (I := I) g F (τ t₀) i j) * c j|
@@ -669,7 +672,7 @@ private theorem exists_local_sliceTangent_iff
             have hkey : (m : ℝ) * η ≤ δ₀ / 2 := by
               rw [hηdef, mul_div_assoc',
                 div_le_div_iff₀ (by positivity) (by norm_num : (0 : ℝ) < 2)]
-              nlinarith [hδ₀.le, Nat.cast_nonneg (α := ℝ) m]
+              nlinarith only [hδ₀.le, Nat.cast_nonneg (α := ℝ) m]
             calc (m : ℝ) * (η * ‖c‖) = ((m : ℝ) * η) * ‖c‖ := by ring
               _ ≤ (δ₀ / 2) * ‖c‖ := mul_le_mul_of_nonneg_right hkey (norm_nonneg c)
     have hbase := hδ₀bd c
@@ -679,19 +682,18 @@ private theorem exists_local_sliceTangent_iff
           - (sliceGram (I := I) g F (τ t₀)).mulVec c‖ := by
       rw [norm_sub_rev]
       exact norm_sub_norm_le _ _
-    linarith
+    linarith only [hbase, htri, hdiff]
   have hbnd : ∀ s ∈ Icc a' b', ∀ i j : Fin m,
       |hessFun (I := I) g (F i) (τ s) (curveVelocity (I := I) τ s)
         (gradFun (I := I) g (F j) (τ s))| ≤ B := by
     intro s hs i j
-    have := (hprop s hs).2.2 i j
     have h2 : hessFun (I := I) g (F i) (τ s) (curveVelocity (I := I) τ s)
         (gradFun (I := I) g (F j) (τ s)) = Hf i j s := hHess i j s
     rw [h2]
     have h3 : |Hf i j s| ≤ |Hf i j t₀| + 1 := by
-      have := abs_sub_abs_le_abs_sub (Hf i j s) (Hf i j t₀)
-      linarith [(hprop s hs).2.2 i j]
-    linarith [hBle i j]
+      have hsub := abs_sub_abs_le_abs_sub (Hf i j s) (Hf i j t₀)
+      linarith only [hsub, (hprop s hs).2.2 i j]
+    exact h3.trans (hBle i j)
   have hcore : ∀ t₂ ∈ Icc a' b', ξ t₂ ∈ sliceTangent I (maxSliceLocus I C) (τ t₂) →
       ∀ s ∈ Icc a' b', ξ s ∈ sliceTangent I (maxSliceLocus I C) (τ s) := by
     intro t₂ ht₂ hmem₂

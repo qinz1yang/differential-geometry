@@ -161,13 +161,13 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
   have hC : 0 < C := by dsimp [C]; positivity
   have hUC : U ≤ C := by
     dsimp [C]
-    nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) m) hCK.le]
+    nlinarith only [hU, mul_nonneg (Nat.cast_nonneg (α := ℝ) m) hCK.le]
   have hUb : B * (CJ * KR + 1) ≤ U := by
     dsimp [U]
-    nlinarith [mul_nonneg hB.le hKR.le]
+    nlinarith only [hB, mul_nonneg hB.le hKR.le]
   have hUc : B * (KR + 1) ≤ U := by
     dsimp [U]
-    nlinarith [mul_nonneg hB.le (mul_nonneg hCJ.le hKR.le)]
+    nlinarith only [hB, mul_nonneg hB.le (mul_nonneg hCJ.le hKR.le)]
   have hm0 : m ≠ 0 := Nat.ne_of_gt (lt_of_lt_of_le Nat.zero_lt_one hm)
   refine ⟨ε, C, lt_min hε0 zero_lt_one, min_le_right _ _, hC, ?_⟩
   intro ζ hζ
@@ -317,7 +317,7 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
         (mul_le_mul_of_nonneg_right hUC (pow_nonneg hr.le m))⟩, ?_, ?_⟩
   · change ‖_ - _‖ ≤ _
     exact (norm_sub_le _ _).trans ((add_le_add hprincipal hcorrection).trans
-      (by dsimp [C]; nlinarith))
+      (by dsimp [C]; nlinarith only [hr]))
   · change ‖‖w ^ m‖ ^ 2 * cRoot ζ w‖ ≤ _
     have heq : ‖‖w ^ m‖ ^ 2 * cRoot ζ w‖ = ‖w‖ ^ (2 * m) * ‖cRoot ζ w‖ := by
       rw [norm_mul, Real.norm_of_nonneg (sq_nonneg _), norm_pow]

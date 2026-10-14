@@ -210,9 +210,9 @@ theorem exists_lp_scalar_source_of_cutoff_pairing
   let : IsLocallyFiniteMeasure μ := Measure.isLocallyFiniteMeasure_of_le hμ
   have hηc : HasCompactSupport η :=
     hΩc.of_isClosed_subset (isClosed_tsupport η) (hηs.trans subset_closure)
-  let ν := μ.prod (volume.restrict Ω)
-  let σ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid q α p.2
-  let E := fun j p => ∑ i,
+  let ν : Measure (ℝ × EuStd) := μ.prod (volume.restrict Ω)
+  let σ : ℝ × EuStd → ℝ := fun (p : ℝ × EuStd) => MetricExtension.densityOnEuclid q α p.2
+  let E : Fin (Module.finrank ℝ EuN) → ℝ × EuStd → ℝ := fun j p => ∑ i,
     (σ p * MetricExtension.invGramOnEuclid (G.metric p.1) α i j p.2) *
       fderiv ℝ η p.2 (EuclideanSpace.single i 1) * V p
   let W : Lp ℝ 2 ν := hV.toLp V
@@ -229,26 +229,34 @@ theorem exists_lp_scalar_source_of_cutoff_pairing
         fderiv ℝ (fun x => P i j (p.1, x)) p.2 (EuclideanSpace.single j 1) * V p) := by
     filter_upwards [hf, hW, hBWeq] with p hp hWp hBp
     simpa only [hWp, hBp] using hp
+  have hflux (j : Fin (Module.finrank ℝ EuN)) :
+      (fun p => ∑ i, P i j p * W p) =ᵐ[ν] E j := by
+    filter_upwards [hW] with p hp
+    change (∑ i, P i j p * W p) = ∑ i, P i j p * V p
+    exact congrArg (fun a : ℝ => ∑ i, P i j p * a) hp
   have htest (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ (univ : Set ℝ) ×ˢ Ω) :
       (∫ p, f p * φ p ∂ν) = (∫ p, B p * φ p ∂ν) +
         ∑ j, ∫ p, E j p * fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν := by
-    rw [hftest φ hφ hφc hφs]
+    refine (hftest φ hφ hφc hφs).trans ?_
     apply congrArg₂ (fun a b : ℝ => a + b)
     · apply integral_congr_ae
       filter_upwards [hBWeq] with p hp
-      rw [hp]
+      exact congrArg (fun a : ℝ => a * φ p) hp
     · apply Finset.sum_congr rfl
       intro j _
       apply integral_congr_ae
-      filter_upwards [hW] with p hp
-      rw [hp]
-  have hPs (t : ℝ) (i j) : tsupport (fun x => P i j (t, x)) ⊆ tsupport η :=
+      filter_upwards [hflux j] with p hp
+      exact congrArg (fun a : ℝ => a * fderiv ℝ φ p (0, EuclideanSpace.single j 1)) hp
+  have hPs (t : ℝ) (i j : Fin (Module.finrank ℝ EuN)) :
+      tsupport (fun x => P i j (t, x)) ⊆ tsupport η :=
     tsupport_mul_subset_right.trans (tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i 1))
-  have hPzero (p : ℝ × EuStd) (hp : p.2 ∉ tsupport η) (i j) : P i j p = 0 := by
+  have hPzero (p : ℝ × EuStd) (hp : p.2 ∉ tsupport η)
+      (i j : Fin (Module.finrank ℝ EuN)) : P i j p = 0 := by
     exact image_eq_zero_of_notMem_tsupport (f := fun x => P i j (p.1, x))
       (fun hx => hp (hPs p.1 i j hx))
-  have hDPzero (p : ℝ × EuStd) (hp : p.2 ∉ tsupport η) (i j) :
+  have hDPzero (p : ℝ × EuStd) (hp : p.2 ∉ tsupport η)
+      (i j : Fin (Module.finrank ℝ EuN)) :
       fderiv ℝ (fun x => P i j (p.1, x)) p.2 (EuclideanSpace.single j 1) = 0 := by
     rw [fderiv_of_notMem_tsupport ℝ (fun hx => hp (hPs p.1 i j hx))]
     rfl

@@ -36,6 +36,26 @@ private local instance : T2Space V := inferInstance
 private local instance : MeasurableSpace W :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
 
+private theorem integral_mul_eq_zero_of_ae_zero {β : Type*} [MeasurableSpace β]
+    (μ : Measure β) (f g : β → ℝ) (hf : f =ᵐ[μ] fun _ => (0 : ℝ)) :
+    (∫ q, f q * g q ∂μ) = 0 := by
+  calc
+    _ = ∫ q, (0 : ℝ) ∂μ := by
+      apply integral_congr_ae
+      exact hf.mono fun q hq => by
+        change f q * g q = 0
+        change f q = 0 at hq
+        rw [hq, zero_mul]
+    _ = 0 := integral_zero _ _
+
+private theorem eq_sub_of_eq_of_zero_forcing {x y z : ℝ}
+    (h : x = y) (hz : z = 0) : x = y - z := by
+  simpa only [hz, sub_zero] using h
+
+private theorem eq_of_eq_sub_of_zero_forcing {x y z : ℝ}
+    (h : x = y - z) (hz : z = 0) : x = y := by
+  simpa only [hz, sub_zero] using h
+
 theorem exists_closedCell_time_weak_partial_trees
     (k l : ℕ) (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (hg : MetricFamilySmoothOn D g)
@@ -104,14 +124,8 @@ theorem exists_closedCell_time_weak_partial_trees
         (∑ j, ∫ q, (∑ i, (Real.sqrt (Q q).det * (Q q)⁻¹ i j) * K i q) *
           fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂μ.prod (volume.restrict Ω)) -
           ∫ q, F q * φ q ∂μ.prod (volume.restrict Ω) := by
-    have hz : (∫ q, F q * φ q ∂μ.prod (volume.restrict Ω)) = 0 := by
-      calc
-        _ = ∫ q, (0 : ℝ) ∂μ.prod (volume.restrict Ω) := by
-          apply integral_congr_ae
-          filter_upwards [hFzero] with q hq
-          rw [hq, zero_mul]
-        _ = 0 := integral_zero _ _
-    simpa only [hz, sub_zero] using hweak φ hφ hφc hφs
+    exact eq_sub_of_eq_of_zero_forcing (hweak φ hφ hφc hφs)
+      (integral_mul_eq_zero_of_ae_zero _ F φ hFzero)
   obtain ⟨Uh, Fh, Kh, hU, hF, hK, hspatialH, hweakH⟩ :=
     exists_closedCell_lp_weighted_weak_equation D g Φ c hr hsource α hα μ (Ioo a b) Ω
       (subset_closure.trans hΩhs) U F K hspatial hweakF
@@ -129,21 +143,8 @@ theorem exists_closedCell_time_weak_partial_trees
         ∑ j, ∫ q, (∑ i, MetricExtension.weightedInvGramOnEuclid
           (G.metric q.1) α i j q.2 * Kh i q) *
             fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂νh := by
-    have hz : (∫ q, Fh q * φ q ∂νh) = 0 := by
-      calc
-        _ = ∫ q, (0 : ℝ) ∂νh := by
-          apply integral_congr_ae
-          filter_upwards [hFhzero] with q hq
-          rw [hq, zero_mul]
-        _ = 0 := integral_zero _ _
-    have h := hweakH φ hφ hφc hφs
-    change (∫ q, MetricExtension.densityOnEuclid (G.metric q.1) α q.2 * Uh q *
-      fderiv ℝ φ q (1, 0) ∂νh) =
-        (∑ j, ∫ q, (∑ i, MetricExtension.weightedInvGramOnEuclid
-          (G.metric q.1) α i j q.2 * Kh i q) *
-            fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂νh) -
-              ∫ q, Fh q * φ q ∂νh at h
-    simpa only [hz, sub_zero] using h
+    exact eq_of_eq_sub_of_zero_forcing (hweakH φ hφ hφc hφs)
+      (integral_mul_eq_zero_of_ae_zero _ Fh φ hFhzero)
   have hΩh : IsOpen Ωh := hΩ.preimage (by fun_prop)
   obtain ⟨X, hXzero, hXone, hXweak, hXformula, hXtime⟩ :=
     Dirichlet.exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equation

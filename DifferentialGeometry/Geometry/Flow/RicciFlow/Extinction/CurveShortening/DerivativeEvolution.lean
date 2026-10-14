@@ -548,6 +548,112 @@ theorem curvatureDerivative_evolution
   dsimp only
   linear_combination hn + 2 * hcore
 
+private theorem curvatureDerivative_ricci_second_scalar
+    (C k z a₁ a₂ a₃ a₄ a₅ a₆ a₇ : ℝ)
+    (h₁ : |a₁| ≤ C) (h₂ : |a₂| ≤ C * k) (h₃ : |a₃| ≤ C * k)
+    (h₄ : |a₄| ≤ C * k) (h₅ : |a₅| ≤ C * z) (h₆ : |a₆| ≤ C * z)
+    (h₇ : |a₇| ≤ C * k * k) :
+    |a₁ + a₂ + 2 * a₃ + 2 * a₄ + a₅ + a₆ + 2 * a₇| ≤
+      C + 5 * C * k + 2 * C * z + 2 * C * k ^ 2 := by
+  rcases abs_le.mp h₁ with ⟨h₁l, h₁u⟩
+  rcases abs_le.mp h₂ with ⟨h₂l, h₂u⟩
+  rcases abs_le.mp h₃ with ⟨h₃l, h₃u⟩
+  rcases abs_le.mp h₄ with ⟨h₄l, h₄u⟩
+  rcases abs_le.mp h₅ with ⟨h₅l, h₅u⟩
+  rcases abs_le.mp h₆ with ⟨h₆l, h₆u⟩
+  rcases abs_le.mp h₇ with ⟨h₇l, h₇u⟩
+  apply abs_le.mpr
+  constructor
+  · linarith only [h₁l, h₂l, h₃l, h₄l, h₅l, h₆l, h₇l]
+  · linarith only [h₁u, h₂u, h₃u, h₄u, h₅u, h₆u, h₇u]
+
+private theorem curvatureDerivative_forcing_scalar
+    (C k z a₁ a₂ a₃ a₄ a₅ a₆ a₇ a₈ a₉ a₁₀ : ℝ)
+    (h₁ : |a₁| ≤ C * k * z) (h₂ : |a₂| ≤ C * z * z)
+    (h₃ : |a₃| ≤ C * k * k * z) (h₄ : |a₄| ≤ C * k * k * z)
+    (h₅ : |a₅| ≤ C * z) (h₆ : |a₆| ≤ C * z)
+    (h₇ : |a₇| ≤ C * k * z) (h₈ : |a₈| ≤ C * k * z)
+    (h₉ : |a₉| ≤ C * z * k) (h₁₀ : |a₁₀| ≤ C * z * k) :
+    |a₁ + a₂ + a₃ + a₄ - 2 * a₅ + a₆ - 2 * a₇ - 2 * a₈ + a₉ + a₁₀| ≤
+      7 * C * k * z + C * z ^ 2 + 2 * C * k ^ 2 * z + 3 * C * z := by
+  rcases abs_le.mp h₁ with ⟨h₁l, h₁u⟩
+  rcases abs_le.mp h₂ with ⟨h₂l, h₂u⟩
+  rcases abs_le.mp h₃ with ⟨h₃l, h₃u⟩
+  rcases abs_le.mp h₄ with ⟨h₄l, h₄u⟩
+  rcases abs_le.mp h₅ with ⟨h₅l, h₅u⟩
+  rcases abs_le.mp h₆ with ⟨h₆l, h₆u⟩
+  rcases abs_le.mp h₇ with ⟨h₇l, h₇u⟩
+  rcases abs_le.mp h₈ with ⟨h₈l, h₈u⟩
+  rcases abs_le.mp h₉ with ⟨h₉l, h₉u⟩
+  rcases abs_le.mp h₁₀ with ⟨h₁₀l, h₁₀u⟩
+  apply abs_le.mpr
+  constructor
+  · linarith only [h₁l, h₂l, h₃l, h₄l, h₅u, h₆l, h₇u, h₈u, h₉l, h₁₀l]
+  · linarith only [h₁u, h₂u, h₃u, h₄u, h₅l, h₆u, h₇l, h₈l, h₉u, h₁₀u]
+
+private theorem curvatureDerivative_tensor_bounds_scalar
+    (C Λ k z w P Q ρ dρ ddρ F R N₁ N₂ N₃ Ric : ℝ)
+    (hC0 : 0 ≤ C) (hΛ : 1 ≤ Λ) (hk0 : 0 ≤ k) (hz0 : 0 ≤ z)
+    (hkΛ : k ^ 2 ≤ Λ) (hk4 : k ^ 4 ≤ z ^ 2)
+    (hP : |P| ≤ z * k) (hQ : |Q| ≤ w * k)
+    (hρ : |ρ| ≤ C) (hdρ : |dρ| ≤ C + 2 * C * k)
+    (hddρ : |ddρ| ≤ C + 5 * C * k + 2 * C * z + 2 * C * k ^ 2)
+    (hF : |F| ≤ 7 * C * k * z + C * z ^ 2 + 2 * C * k ^ 2 * z + 3 * C * z)
+    (hconn : R - N₁ - N₂ + N₃ ≤ C * k ^ 2 * z + 3 * C * k * z)
+    (hRV : -(C * z ^ 2) ≤ Ric) :
+    -2 * w ^ 2 - 2 * k ^ 2 * (2 * Q + 2 * z ^ 2 + ddρ) +
+      6 * (2 * P + dρ) * P + 6 * (k ^ 2 + ρ) * z ^ 2 +
+      2 * F + 2 * R - 2 * N₁ - 2 * N₂ + 2 * N₃ - 2 * Ric ≤
+      -w ^ 2 + 64 * (1 + C) * Λ * z ^ 2 + 64 * (1 + C) * Λ ^ 2 := by
+  have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hΛ
+  have hkΛ' : k ≤ Λ := by nlinarith only [hkΛ, hΛ, sq_nonneg (k - 1)]
+  have hP2 : P ^ 2 ≤ k ^ 2 * z ^ 2 := by
+    have hh := sq_le_sq₀ (abs_nonneg P) (mul_nonneg hz0 hk0) |>.mpr hP
+    rw [sq_abs] at hh
+    nlinarith only [hh]
+  have hcross : -4 * k ^ 2 * Q ≤ w ^ 2 + 4 * k ^ 6 := by
+    have hh := mul_le_mul_of_nonneg_left (abs_le.mp hQ).1 (by positivity : 0 ≤ 4 * k ^ 2)
+    nlinarith only [hh, sq_nonneg (w - 2 * k ^ 3)]
+  have hk6 : k ^ 6 ≤ Λ * z ^ 2 := by
+    calc
+      k ^ 6 = k ^ 2 * k ^ 4 := by ring
+      _ ≤ Λ * z ^ 2 := mul_le_mul hkΛ hk4 (pow_nonneg hk0 4) hΛ0
+  have hkz : k ^ 2 * z ^ 2 ≤ Λ * z ^ 2 := mul_le_mul_of_nonneg_right hkΛ (sq_nonneg z)
+  have heuc : -2 * w ^ 2 - 4 * k ^ 2 * Q + 2 * k ^ 2 * z ^ 2 + 12 * P ^ 2 ≤
+      -w ^ 2 + 18 * Λ * z ^ 2 := by
+    linarith only [hP2, hcross, hk6, hkz]
+  have hρ0 := mul_le_mul_of_nonneg_right (abs_le.mp hρ).2 (sq_nonneg z)
+  have hρ1 : dρ * P ≤ (C + 2 * C * k) * (z * k) :=
+    (le_abs_self _).trans ((abs_mul _ _).le.trans
+      (mul_le_mul hdρ hP (abs_nonneg _) (by positivity)))
+  have hρ2 := mul_le_mul_of_nonneg_left (abs_le.mp hddρ).1 (sq_nonneg k)
+  have hSV := (abs_le.mp hF).2
+  have hamb : -2 * k ^ 2 * ddρ + 6 * dρ * P + 6 * ρ * z ^ 2 +
+      2 * F + 2 * R - 2 * N₁ - 2 * N₂ + 2 * N₃ - 2 * Ric ≤
+      C * (26 * k * z + 22 * k ^ 2 * z + 10 * z ^ 2 + 6 * z +
+        2 * k ^ 2 + 10 * k ^ 3 + 4 * k ^ 4) := by
+    linarith only [hρ0, hρ1, hρ2, hSV, hconn, hRV]
+  have hΛsq : Λ ≤ Λ ^ 2 := by nlinarith only [hΛ]
+  have hk2Λ : k ^ 2 ≤ Λ ^ 2 := hkΛ.trans hΛsq
+  have hk3Λ : k ^ 3 ≤ Λ ^ 2 := by
+    have hh := mul_le_mul hkΛ hkΛ' hk0 hΛ0
+    nlinarith only [hh]
+  have hk4Λ : k ^ 4 ≤ Λ ^ 2 := by
+    have hh := pow_le_pow_left₀ (sq_nonneg k) hkΛ 2
+    nlinarith only [hh]
+  have hzΛ : z ^ 2 ≤ Λ * z ^ 2 := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hΛ) (sq_nonneg z)]
+  have hpoly : 26 * k * z + 22 * k ^ 2 * z + 10 * z ^ 2 + 6 * z +
+      2 * k ^ 2 + 10 * k ^ 3 + 4 * k ^ 4 ≤ 37 * Λ * z ^ 2 + 43 * Λ ^ 2 := by
+    nlinarith only [sq_nonneg (k - z), sq_nonneg (k ^ 2 - z), sq_nonneg (z - 1),
+      hk2Λ, hk3Λ, hk4Λ, hzΛ, hΛ.trans hΛsq]
+  have hpolyC := mul_le_mul_of_nonneg_left hpoly hC0
+  have hc1 : 18 + 37 * C ≤ 64 * (1 + C) := by linarith only [hC0]
+  have hc2 : 43 * C ≤ 64 * (1 + C) := by linarith only [hC0]
+  have hc1' := mul_le_mul_of_nonneg_right hc1 (mul_nonneg hΛ0 (sq_nonneg z))
+  have hc2' := mul_le_mul_of_nonneg_right hc2 (sq_nonneg Λ)
+  linarith only [heuc, hamb, hpolyC, hc1', hc2']
+
 theorem curvatureDerivative_evolution_le_of_tensor_bounds
     (B : RicciBackground (I := I) (M := M) D a b) (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u)) (x t : ℝ) (ht : t ∈ Icc s u)
@@ -642,15 +748,8 @@ theorem curvatureDerivative_evolution_le_of_tensor_bounds
     have h6 := hRic (T x t) (V x t)
     have h7 := hRic (Hc x t) (Hc x t)
     simp only [hnT, mul_one] at h1 h2 h3 h4 h5 h6 h7
-    rcases abs_le.mp h1 with ⟨h1l, h1u⟩
-    rcases abs_le.mp h2 with ⟨h2l, h2u⟩
-    rcases abs_le.mp h3 with ⟨h3l, h3u⟩
-    rcases abs_le.mp h4 with ⟨h4l, h4u⟩
-    rcases abs_le.mp h5 with ⟨h5l, h5u⟩
-    rcases abs_le.mp h6 with ⟨h6l, h6u⟩
-    rcases abs_le.mp h7 with ⟨h7l, h7u⟩
-    apply abs_le.mpr
-    constructor <;> linarith only [h1l, h1u, h2l, h2u, h3l, h3u, h4l, h4u, h5l, h5u, h6l, h6u, h7l, h7u]
+    exact curvatureDerivative_ricci_second_scalar C k z _ _ _ _ _ _ _
+      h1 h2 h3 h4 h5 h6 h7
   let S : c.Field (I := I) → ℝ → ℝ → ℝ := fun Z y τ =>
     G.rm04At τ (c.lift y τ) (vec4 (Hc y τ) (T y τ) (T y τ) (Z y τ)) -
     2 * nablaRicci G τ (c.lift y τ) (T y τ) (T y τ) (Z y τ) +
@@ -673,49 +772,22 @@ theorem curvatureDerivative_evolution_le_of_tensor_bounds
     have h9 := hN (V x t) (Hc x t) (T x t)
     have h10 := hN (V x t) (T x t) (Hc x t)
     simp only [hnT, mul_one] at h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
-    rcases abs_le.mp h1 with ⟨h1l, h1u⟩
-    rcases abs_le.mp h2 with ⟨h2l, h2u⟩
-    rcases abs_le.mp h3 with ⟨h3l, h3u⟩
-    rcases abs_le.mp h4 with ⟨h4l, h4u⟩
-    rcases abs_le.mp h5 with ⟨h5l, h5u⟩
-    rcases abs_le.mp h6 with ⟨h6l, h6u⟩
-    rcases abs_le.mp h7 with ⟨h7l, h7u⟩
-    rcases abs_le.mp h8 with ⟨h8l, h8u⟩
-    rcases abs_le.mp h9 with ⟨h9l, h9u⟩
-    rcases abs_le.mp h10 with ⟨h10l, h10u⟩
-    apply abs_le.mpr
-    constructor <;> linarith only [h1l, h1u, h2l, h2u, h3l, h3u, h4l, h4u, h5l, h5u, h6l, h6u, h7l, h7u, h8l, h8u, h9l, h9u, h10l, h10u]
+    exact curvatureDerivative_forcing_scalar C k z _ _ _ _ _ _ _ _ _ _
+      h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
   let P := (g t).inner p (V x t) (Hc x t)
   let Q := (g t).inner p (W x t) (Hc x t)
   have hk0 : 0 ≤ k := hn _
   have hz0 : 0 ≤ z := hn _
-  have hΛ0 : 0 ≤ Λ := le_trans zero_le_one hΛ
   have hk2 : c.curvatureSq g x t = k ^ 2 := (hnsq _).symm
   have hz2 : c.normSq g V x t = z ^ 2 := (hnsq _).symm
   have hw2 : c.normSq g W x t = w ^ 2 := (hnsq _).symm
   have hkΛ : k ^ 2 ≤ Λ := by rw [← hk2]; exact hk
-  have hkΛ' : k ≤ Λ := by nlinarith only [hkΛ, hΛ, sq_nonneg (k - 1)]
   have hk4 : k ^ 4 ≤ z ^ 2 := by
     have hh := c.normSq_nonneg g (c.normalCurvatureDerivative g) x t
     rw [c.normSq_normalCurvatureDerivative g (Icc s u) hc.smooth hc.immersed x t ht, hk2, hz2] at hh
     nlinarith only [hh]
   have hP : |P| ≤ z * k := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (g t) p _ _
   have hQ : |Q| ≤ w * k := DifferentialGeometry.Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (g t) p _ _
-  have hP2 : P ^ 2 ≤ k ^ 2 * z ^ 2 := by
-    have hh := sq_le_sq₀ (abs_nonneg P) (mul_nonneg hz0 hk0) |>.mpr hP
-    rw [sq_abs] at hh
-    nlinarith only [hh]
-  have hcross : -4 * k ^ 2 * Q ≤ w ^ 2 + 4 * k ^ 6 := by
-    have hh := mul_le_mul_of_nonneg_left (abs_le.mp hQ).1 (by positivity : 0 ≤ 4 * k ^ 2)
-    nlinarith only [hh, sq_nonneg (w - 2 * k ^ 3)]
-  have hk6 : k ^ 6 ≤ Λ * z ^ 2 := by
-    calc
-      k ^ 6 = k ^ 2 * k ^ 4 := by ring
-      _ ≤ Λ * z ^ 2 := mul_le_mul hkΛ hk4 (pow_nonneg hk0 4) hΛ0
-  have hkz : k ^ 2 * z ^ 2 ≤ Λ * z ^ 2 := mul_le_mul_of_nonneg_right hkΛ (sq_nonneg z)
-  have heuc : -2 * w ^ 2 - 4 * k ^ 2 * Q + 2 * k ^ 2 * z ^ 2 + 12 * P ^ 2 ≤
-      -w ^ 2 + 18 * Λ * z ^ 2 := by
-    linarith only [hP2, hcross, hk6, hkz]
   have hconn :
       G.rm04At t p (vec4 (Hc x t) (T x t) (Hc x t) (V x t)) -
         nablaRicci G t p (T x t) (Hc x t) (V x t) -
@@ -731,42 +803,9 @@ theorem curvatureDerivative_evolution_le_of_tensor_bounds
     have h3l := (abs_le.mp h3).1
     have h4u := (abs_le.mp h4).2
     linarith only [h1u, h2l, h3l, h4u]
-  have hρ0 := mul_le_mul_of_nonneg_right (abs_le.mp hρ).2 (sq_nonneg z)
-  have hρ1 : c.ds g (c.ricciTangent G) x t * P ≤ (C + 2 * C * k) * (z * k) :=
-    (le_abs_self _).trans ((abs_mul _ _).le.trans
-      (mul_le_mul hdρ hP (abs_nonneg _) (by positivity)))
-  have hρ2 := mul_le_mul_of_nonneg_left (abs_le.mp hddρ).1 (sq_nonneg k)
-  have hSV := (abs_le.mp hDS).2
   have hRV : -(C * z ^ 2) ≤ G.ricciAt t p (vec2 (V x t) (V x t)) := by
     have hh := (abs_le.mp (hRic (V x t) (V x t))).1
     nlinarith only [hh]
-  have hamb : -2 * k ^ 2 * c.ds g (c.ds g (c.ricciTangent G)) x t +
-      6 * c.ds g (c.ricciTangent G) x t * P + 6 * c.ricciTangent G x t * z ^ 2 +
-      2 * c.ds g (S V) x t - 2 * S W x t +
-      2 * G.rm04At t p (vec4 (Hc x t) (T x t) (Hc x t) (V x t)) -
-      2 * nablaRicci G t p (T x t) (Hc x t) (V x t) -
-      2 * nablaRicci G t p (Hc x t) (T x t) (V x t) +
-      2 * nablaRicci G t p (V x t) (T x t) (Hc x t) -
-      2 * G.ricciAt t p (vec2 (V x t) (V x t)) ≤
-      C * (26 * k * z + 22 * k ^ 2 * z + 10 * z ^ 2 + 6 * z + 2 * k ^ 2 + 10 * k ^ 3 + 4 * k ^ 4) := by
-    linarith only [hρ0, hρ1, hρ2, hSV, hconn, hRV]
-  have hΛsq : Λ ≤ Λ ^ 2 := by nlinarith only [hΛ]
-  have hk2Λ : k ^ 2 ≤ Λ ^ 2 := hkΛ.trans hΛsq
-  have hk3Λ : k ^ 3 ≤ Λ ^ 2 := by
-    have hh := mul_le_mul hkΛ hkΛ' hk0 hΛ0
-    nlinarith only [hh]
-  have hk4Λ : k ^ 4 ≤ Λ ^ 2 := by
-    have hh := pow_le_pow_left₀ (sq_nonneg k) hkΛ 2
-    nlinarith only [hh]
-  have hzΛ : z ^ 2 ≤ Λ * z ^ 2 := by nlinarith only [mul_nonneg (sub_nonneg.mpr hΛ) (sq_nonneg z)]
-  have hpoly : 26 * k * z + 22 * k ^ 2 * z + 10 * z ^ 2 + 6 * z + 2 * k ^ 2 + 10 * k ^ 3 + 4 * k ^ 4 ≤
-      37 * Λ * z ^ 2 + 43 * Λ ^ 2 := by
-    nlinarith only [sq_nonneg (k - z), sq_nonneg (k ^ 2 - z), sq_nonneg (z - 1), hk2Λ, hk3Λ, hk4Λ, hzΛ, hΛ.trans hΛsq]
-  have hpolyC := mul_le_mul_of_nonneg_left hpoly hC0
-  have hc1 : 18 + 37 * C ≤ 64 * (1 + C) := by linarith only [hC0]
-  have hc2 : 43 * C ≤ 64 * (1 + C) := by linarith only [hC0]
-  have hc1' := mul_le_mul_of_nonneg_right hc1 (mul_nonneg hΛ0 (sq_nonneg z))
-  have hc2' := mul_le_mul_of_nonneg_right hc2 (sq_nonneg Λ)
   change derivWithin (c.normSq g V x) (Icc s u) t - c.ds g (c.ds g (c.normSq g V)) x t ≤ _
   rw [c.curvatureDerivative_evolution B hsu hwindow hc x t ht,
     c.ds_q G hc.smooth hc.immersed x t ht, c.ds_ds_q G hc.smooth hc.immersed x t ht]
@@ -782,7 +821,15 @@ theorem curvatureDerivative_evolution_le_of_tensor_bounds
       2 * G.ricciAt t p (vec2 (V x t) (V x t)) ≤
       -c.normSq g W x t + 64 * (1 + C) * Λ * c.normSq g V x t + 64 * (1 + C) * Λ ^ 2
   rw [hk2, hz2, hw2]
-  linarith only [heuc, hamb, hpolyC, hc1', hc2']
+  simpa only [mul_sub, ← add_sub_assoc] using curvatureDerivative_tensor_bounds_scalar
+    C Λ k z w P Q (c.ricciTangent G x t) (c.ds g (c.ricciTangent G) x t)
+    (c.ds g (c.ds g (c.ricciTangent G)) x t) (c.ds g (S V) x t - S W x t)
+    (G.rm04At t p (vec4 (Hc x t) (T x t) (Hc x t) (V x t)))
+    (nablaRicci G t p (T x t) (Hc x t) (V x t))
+    (nablaRicci G t p (Hc x t) (T x t) (V x t))
+    (nablaRicci G t p (V x t) (T x t) (Hc x t))
+    (G.ricciAt t p (vec2 (V x t) (V x t)))
+    hC0 hΛ hk0 hz0 hkΛ hk4 hP hQ hρ hdρ hddρ hDS hconn hRV
 
 end CurveMap
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening

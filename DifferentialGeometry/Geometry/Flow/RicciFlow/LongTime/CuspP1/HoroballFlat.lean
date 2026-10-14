@@ -50,7 +50,9 @@ theorem exists_flat_cover_metric_CPF3 {n : ℕ} (hn : Module.finrank ℝ E = n)
   obtain ⟨hF, hmetricF, hcovF, hsurjF⟩ :=
     flat_expMapIntrinsic_isLocalIsometry_isCoveringMap g hEnorm hR a
   let o := ((stdOrthonormalBasis ℝ (TangentSpace I a)).reindex (finCongr hn)).repr
-  let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin n) := o.toLinearEquiv.toContinuousLinearEquiv
+  let e : E ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
+    (show (E ≃ₗ[ℝ] EuclideanSpace ℝ (Fin n)) → E ≃L[ℝ] EuclideanSpace ℝ (Fin n)
+      from LinearEquiv.toContinuousLinearEquiv) o.toLinearEquiv
   let p : EuclideanSpace ℝ (Fin n) → M := F ∘ e.symm
   have hl : IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ p := by
     intro x

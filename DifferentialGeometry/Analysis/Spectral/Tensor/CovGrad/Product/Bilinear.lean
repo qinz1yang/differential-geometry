@@ -88,7 +88,7 @@ theorem norm_toSection_iteratedCovGrad_castRankCc (g : SmoothRiemannianMetric I 
     {a b : ℕ} (h : a = b) (Y : SmoothCcTensor g r a) (j : ℕ) (x : M) :
     ‖(iteratedCovGrad g r b j (castRankCc g r h Y)).toSection x‖ =
       ‖(iteratedCovGrad g r a j Y).toSection x‖ := by
-  subst h
+  cases h
   rfl
 
 structure ParallelTensorProduct (g : SmoothRiemannianMetric I M) (r₁ s₁ r₂ s₂ r₀ s₀ : ℕ) where

@@ -35,12 +35,12 @@ theorem exists_universal_neck_recenter_constants :
   intro M _ _ _ _ _ g k hk δ hδ hδle N side
   have hcpos : (0 : ℝ) < 20000 := by norm_num
   have hεpos : 0 < 20000 * δ := mul_pos hcpos hδ
-  have hδhalf : δ ≤ 1 / 2 := by linarith
+  have hδhalf : δ ≤ 1 / 2 := by linarith only [hδle]
   have hδinv : 40000 ≤ δ⁻¹ :=
-    (le_inv_comm₀ (by norm_num : (0 : ℝ) < 40000) hδ).mpr (by norm_num; linarith)
+    (le_inv_comm₀ (by norm_num : (0 : ℝ) < 40000) hδ).mpr (by norm_num; linarith only [hδle])
   have hfit : ((20000 : ℝ) * δ)⁻¹ + 1 ≤ δ⁻¹ := by
     rw [mul_inv_rev]
-    nlinarith [hδinv, inv_pos.mpr hδ]
+    linarith only [hδinv]
   set s : ℝ := if side then 1 else -1 with hs_def
   have hs : s ^ 2 = 1 := by rcases side <;> simp [hs_def]
   let hbuffer : ∀ x : neckBuffer (20000 * δ), (x.1.1, s * (1 + x.1.2)) ∈ neckBuffer δ :=
@@ -48,23 +48,23 @@ theorem exists_universal_neck_recenter_constants :
   refine ⟨hbuffer, ?_⟩
   have hcenterMem : (N.sphereMark, s) ∈ neckBuffer δ := by
     change -δ⁻¹ - 1 < s ∧ s < δ⁻¹ + 1
-    have hi : 1 ≤ δ⁻¹ := by linarith
-    obtain h | h := sq_eq_one_iff.mp hs <;> rw [h] <;> constructor <;> linarith
+    have hi : 1 ≤ δ⁻¹ := by linarith only [hδinv]
+    obtain h | h := sq_eq_one_iff.mp hs <;> rw [h] <;> constructor <;> linarith only [hi]
   let xc : neckBuffer δ := ⟨(N.sphereMark, s), hcenterMem⟩
   let center' : M := N.chart xc
   let lam : ℝ := metricScalarAt g center' / N.scale
   have hcltest : xc ∈ neckClosedTest δ := by
     change -δ⁻¹ ≤ s ∧ s ≤ δ⁻¹
-    have hi : 1 ≤ δ⁻¹ := by linarith
-    obtain h | h := sq_eq_one_iff.mp hs <;> rw [h] <;> constructor <;> linarith
+    have hi : 1 ≤ δ⁻¹ := by linarith only [hδinv]
+    obtain h | h := sq_eq_one_iff.mp hs <;> rw [h] <;> constructor <;> linarith only [hi]
   have hlam_bound : |lam - 1| ≤ 4323 * δ := by
     have h := NormalizedNeck.abs_scalar_ratio_sub_one_le N hk hδhalf xc hcltest
     simpa only [lam, center', xc] using h
-  have hsmall : 4323 * δ < 11353 := by nlinarith [hδle]
+  have hsmall : 4323 * δ < 11353 := by linarith only [hδle]
   have hlam_pos : 0 < lam := by
-    have h1 : 1 - 4323 * δ ≤ lam := by linarith [abs_le.mp hlam_bound]
-    have h2 : 4323 * δ < 1 := by nlinarith [hsmall]
-    linarith
+    have h1 : 1 - 4323 * δ ≤ lam := by linarith only [(abs_le.mp hlam_bound).1]
+    have h2 : 4323 * δ < 1 := by linarith only [hδle]
+    linarith only [h1, h2]
   let gε : SmoothRiemannianMetric NeckCylinderModel ↥(neckBuffer (20000 * δ)) :=
     Geometry.Neck.recenteringMetric hs hfit N.normalizedMetric
   let nmetric : SmoothRiemannianMetric NeckCylinderModel (neckBuffer (20000 * δ)) :=
@@ -82,7 +82,7 @@ theorem exists_universal_neck_recenter_constants :
       (Geometry.Neck.recenteringCylinderMap hs hfit) :=
     Geometry.Neck.isSmoothEmbedding_recenteringCylinderMap hs hfit
   refine ⟨{ delta_pos := hεpos
-            delta_lt_one := by linarith
+            delta_lt_one := by linarith only [hδle]
             sphereMark := N.sphereMark
             center := center'
             chart := N.chart.comp ψ
@@ -119,30 +119,14 @@ theorem exists_universal_neck_recenter_constants :
         mfderiv NeckCylinderModel ThreeModel chF (rcF x)
           (mfderiv NeckCylinderModel NeckCylinderModel rcF x W) :=
       mfderiv_comp_apply x (f := rcF) (g := chF) hchart_md hψ_md_x W
-    change nmetric.inner x V W = metricScalarAt g center' *
+    change _ = metricScalarAt g center' *
       g.inner (chF (rcF x))
         (mfderiv NeckCylinderModel ThreeModel (fun y => chF (rcF y)) x V)
         (mfderiv NeckCylinderModel ThreeModel (fun y => chF (rcF y)) x W)
-    calc nmetric.inner x V W
-        = lam * gε.inner x V W := scaleMetric_inner lam hlam_pos gε x V W
-      _ = lam * N.normalizedMetric.inner (rcF x)
-            (mfderiv NeckCylinderModel NeckCylinderModel rcF x V)
-            (mfderiv NeckCylinderModel NeckCylinderModel rcF x W) := by
-          exact congrArg (fun t : ℝ => lam * t)
-            (Geometry.Neck.recenteringMetric_inner hs hfit N.normalizedMetric x V W)
-      _ = lam * (N.scale * g.inner (chF (rcF x))
-            (mfderiv NeckCylinderModel ThreeModel chF (rcF x)
-              (mfderiv NeckCylinderModel NeckCylinderModel rcF x V))
-            (mfderiv NeckCylinderModel ThreeModel chF (rcF x)
-              (mfderiv NeckCylinderModel NeckCylinderModel rcF x W))) := by
-          exact congrArg (fun t : ℝ => lam * t)
-            (N.normalized_inner (rcF x)
-              (mfderiv NeckCylinderModel NeckCylinderModel rcF x V)
-              (mfderiv NeckCylinderModel NeckCylinderModel rcF x W))
-      _ = metricScalarAt g center' * g.inner (chF (rcF x))
-            (mfderiv NeckCylinderModel ThreeModel (fun y => chF (rcF y)) x V)
-            (mfderiv NeckCylinderModel ThreeModel (fun y => chF (rcF y)) x W) := by
-          rw [hV, hW, ← mul_assoc, hlamscale]
+    dsimp only [nmetric, gε]
+    erw [scaleMetric_inner, Geometry.Neck.recenteringMetric_inner, N.normalized_inner,
+      hV, hW, ← mul_assoc, hlamscale]
+    rfl
   · let gRefδ : SmoothRiemannianMetric NeckCylinderModel ↥(neckBuffer δ) :=
       Geometry.Neck.referenceMetric δ
     let gRefε : SmoothRiemannianMetric NeckCylinderModel ↥(neckBuffer (20000 * δ)) :=
@@ -172,16 +156,12 @@ theorem exists_universal_neck_recenter_constants :
       refine lt_of_le_of_lt ?_ hclos
       refine CheegerGromovCompactness.metricDerivNormSupOn_le_of_forall (I := NeckCylinderModel)
         (K := Kδ) (p := k) (gk := N.normalizedMetric) (gInf := gRefδ) (gRef := gRefδ)
-        (c := CheegerGromovCompactness.metricDerivNormSupOn (I := NeckCylinderModel)
-          (neckClosedTest δ) k N.normalizedMetric gRefδ gRefδ)
-        (metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
+        (c := _) (metricDerivNormSupOn_nonneg _ _ _ _ _) ?_
       intro a ha x hx
       exact CheegerGromovCompactness.derivNorm_le_sup (I := NeckCylinderModel)
         (isCompact_neckClosedTest δ) ha _ _ _
         (hsubset hx)
-    have hbound : CheegerGromovCompactness.metricDerivNormSupOn (I := NeckCylinderModel)
-        (neckClosedTest (20000 * δ)) k gε gRefε gRefε < δ :=
-      hrec.trans_lt hbnd
+    have hbound := hrec.trans_lt hbnd
     have hscaled := metricDerivNormSupOn_scaleMetric_left_lt (I := NeckCylinderModel)
       (M := ↥(neckBuffer (20000 * δ))) (K := neckClosedTest (20000 * δ)) (ε := δ)
       (isCompact_neckClosedTest (20000 * δ)) k lam hlam_pos gε gRefε hbound
@@ -200,7 +180,7 @@ theorem exists_universal_neck_recenter_constants :
     rw [Geometry.Neck.recenteringCylinderMap_val hs hfit]
   · exact ⟨hcenterMem, rfl⟩
   · change |lam - 1| ≤ 20000 * δ
-    nlinarith [hlam_bound, hδ.le]
+    exact hlam_bound.trans (mul_le_mul_of_nonneg_right (by norm_num : (4323 : ℝ) ≤ 20000) hδ.le)
 
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

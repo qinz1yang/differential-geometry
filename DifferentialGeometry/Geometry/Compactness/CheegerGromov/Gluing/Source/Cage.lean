@@ -427,6 +427,24 @@ theorem hat_source_cage_subset_normalChartAt_source
       exact NetLimitData.hat_source_cage_subset_normalChartAt_source_of_radius (I := I) (X := X) hd P L pb r n center
         gamma hc hrad
 
+private theorem compact_closure_support_properties
+    {Y Z : Type*} [TopologicalSpace Y] [T2Space Y] [TopologicalSpace Z]
+    {support cage : Set Y} {f : Y -> Z} {V : Set Z}
+    (hCage : IsCompact cage) (hSupport : support ⊆ cage)
+    (hf : ContinuousOn f cage) (hV : IsClosed V)
+    (hSupportV : ∀ x ∈ support, f x ∈ V) :
+    IsCompact (closure support) ∧ closure support ⊆ cage ∧
+      ∀ x ∈ closure support, f x ∈ V := by
+  have hsub : closure support ⊆ cage :=
+    closure_minimal hSupport hCage.isClosed
+  refine ⟨hCage.of_isClosed_subset isClosed_closure hsub, hsub, ?_⟩
+  have hclosed : IsClosed (cage ∩ f ⁻¹' V) :=
+    hf.preimage_isClosed_of_isClosed hCage.isClosed hV
+  have hsupp : support ⊆ cage ∩ f ⁻¹' V := fun x hx =>
+    ⟨hSupport hx, hSupportV x hx⟩
+  intro x hx
+  exact (closure_minimal hsupp hclosed hx).2
+
 omit [Module.Finite ℝ E] in
 theorem exists_compact_source_cages_for_weight_support
     [FiniteDimensional Real E]
@@ -517,42 +535,32 @@ theorem exists_compact_source_cages_for_weight_support
     {x | x ∈ sourceBall ∧ mu x gamma ≠ 0}
   let sourceK : ι -> Set (X.obj (L.φ n)).M := fun gamma =>
     closure (support gamma)
-  have hKsub (gamma : ι) : sourceK gamma ⊆ sourceCage gamma := by
-    apply closure_minimal
+  have hK (gamma : ι) : IsCompact (sourceK gamma) ∧
+      sourceK gamma ⊆ sourceCage gamma ∧
+      ∀ x ∈ sourceK gamma, Binf gamma (chart gamma x) ∈ V' gamma := by
+    refine compact_closure_support_properties (hCageCompact gamma) ?_ ?_
+      (hV'closed gamma) ?_
     · intro x hx
       exact hSupportCage gamma x hx.1 hx.2
-    · exact (hCageCompact gamma).isClosed
+    · have hchart : ContinuousOn (chart gamma) (sourceCage gamma) :=
+        (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
+          (center gamma)).contMDiffOn_toFun.continuousOn.mono (hsrc gamma)
+      exact (hBcont gamma).comp' hchart (fun y hy => hKU gamma ⟨y, hy, rfl⟩)
+    · intro x hx
+      exact hSupportV gamma x hx.1 hx.2
   refine ⟨sourceK, ?_, ?_, ?_, ?_, ?_⟩
   · intro gamma
-    exact (hCageCompact gamma).of_isClosed_subset isClosed_closure (hKsub gamma)
+    exact (hK gamma).1
   · intro gamma x hx hmu
     exact subset_closure ⟨hx, hmu⟩
   · intro gamma x hx
-    exact hsrc gamma (hKsub gamma hx)
+    exact hsrc gamma ((hK gamma).2.1 hx)
   · intro gamma v hv
     rcases hv with ⟨x, hx, rfl⟩
-    exact hKU gamma ⟨x, hKsub gamma hx, rfl⟩
+    exact hKU gamma ⟨x, (hK gamma).2.1 hx, rfl⟩
   · intro gamma v hv
     rcases hv with ⟨x, hx, rfl⟩
-    have hchart : ContinuousOn (chart gamma) (sourceCage gamma) :=
-      (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
-        (center gamma)).contMDiffOn_toFun.continuousOn.mono (hsrc gamma)
-    have hcomp : ContinuousOn (fun y => Binf gamma (chart gamma y))
-        (sourceCage gamma) :=
-      (hBcont gamma).comp' hchart (by
-        intro y hy
-        exact hKU gamma ⟨y, hy, rfl⟩)
-    have hclosed : IsClosed
-        (sourceCage gamma ∩
-          (fun y => Binf gamma (chart gamma y)) ⁻¹' V' gamma) :=
-      hcomp.preimage_isClosed_of_isClosed (hCageCompact gamma).isClosed
-        (hV'closed gamma)
-    have hsupp : support gamma ⊆
-        sourceCage gamma ∩
-          (fun y => Binf gamma (chart gamma y)) ⁻¹' V' gamma := by
-      intro y hy
-      exact ⟨hSupportCage gamma y hy.1 hy.2, hSupportV gamma y hy.1 hy.2⟩
-    exact (closure_minimal hsupp hclosed hx).2
+    exact (hK gamma).2.2 x hx
 
 end NetLimitData
 

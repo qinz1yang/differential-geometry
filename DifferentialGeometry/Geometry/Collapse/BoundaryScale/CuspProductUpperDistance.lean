@@ -124,8 +124,24 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
       rw [hm]; field_simp; ring
     obtain ⟨h1, h2⟩ := abs_le.mp hp
     obtain ⟨h3, h4⟩ := abs_le.mp hp'
+    have hzlow : z₀ - a ≤ (1 - r / L) * z + r / L * z' := by
+      calc
+        z₀ - a = (1 - r / L) * (z₀ - a) + r / L * (z₀ - a) := by ring
+        _ ≤ (1 - r / L) * z + r / L * z' :=
+          add_le_add
+            (mul_le_mul_of_nonneg_left (by linarith only [h1]) (sub_nonneg.mpr hθ1))
+            (mul_le_mul_of_nonneg_left (by linarith only [h3]) hθ0)
+    have hzup : (1 - r / L) * z + r / L * z' ≤ z₀ + a := by
+      calc
+        (1 - r / L) * z + r / L * z' ≤
+            (1 - r / L) * (z₀ + a) + r / L * (z₀ + a) :=
+          add_le_add
+            (mul_le_mul_of_nonneg_left (by linarith only [h2]) (sub_nonneg.mpr hθ1))
+            (mul_le_mul_of_nonneg_left (by linarith only [h4]) hθ0)
+        _ = z₀ + a := by ring
     rw [hrm]
-    refine ⟨abs_le.mpr ⟨by nlinarith, by nlinarith⟩, by nlinarith, by nlinarith⟩
+    exact ⟨abs_le.mpr ⟨by linarith only [hzlow], by linarith only [hzup]⟩,
+      lt_of_lt_of_le (sub_pos.mpr hlow) hzlow, lt_of_le_of_lt hzup hup⟩
   have hζval : ∀ r ∈ Icc 0 L, (ζ r).val 0 = z + r * m := by
     intro r hr
     simp [ζ, halfPoint, max_eq_left (hheight r hr).2.1.le]
@@ -190,7 +206,8 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_torus_path {W : CompactCarrier.{u}
         _ = _ := by ring
     · have hH0 : 0 ≤ e.cusp.metric.inner (σ r) w w := metric_inner_self_nonneg _ _ _
       have hneg : g.inner (e.toFun (σ r)) (mfderiv halfCollarModel W.model e.toFun (σ r) w)
-          (mfderiv halfCollarModel W.model e.toFun (σ r) w) ≤ 0 := by nlinarith
+          (mfderiv halfCollarModel W.model e.toFun (σ r) w) ≤ 0 :=
+        hg.trans (mul_nonpos_of_nonpos_of_nonneg hδ.le hH0)
       rw [Real.sqrt_eq_zero'.mpr hneg]
       exact Real.sqrt_nonneg _
   have hd := riemannianEDistOf_le_of_curve_speed_bound g hL.le hc hspeedC

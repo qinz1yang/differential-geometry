@@ -66,6 +66,14 @@ theorem trace_traceNormalizedCurvatureEndomorphism_metric_pullback
   rw [LinearMap.trace_conj']
   exact htrace
 
+private theorem trace_reaction_conj
+    {X Y : Type*} [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup Y] [Module ℝ Y] [FiniteDimensional ℝ Y]
+    (e : X ≃ₗ[ℝ] Y) (R : X →ₗ[ℝ] X) :
+    LinearMap.trace ℝ Y (curvatureOperatorReactionEndomorphism3 (e.conj R)) =
+      LinearMap.trace ℝ X (curvatureOperatorReactionEndomorphism3 R) := by
+  rw [curvatureOperatorReactionEndomorphism3_conj, LinearMap.trace_conj']
+
 theorem trace_curvatureOperatorReactionEndomorphism3_metric_pullback
     (g : SmoothRiemannianMetric I M) (h : RiemannianMetric V)
     (ι : ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -111,11 +119,10 @@ theorem trace_curvatureOperatorReactionEndomorphism3_metric_pullback
   let Rg := exteriorPower.traceNormalizedCurvatureEndomorphism T hT
   have heq : Rbar = F₂.symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
       (Rg.comp F₂.toContinuousLinearEquiv.toContinuousLinearMap) := hconj.2.1
-  rw [heq]
-  change LinearMap.trace ℝ _ (curvatureOperatorReactionEndomorphism3
-    (F₂.symm.toLinearEquiv.conj Rg.toLinearMap)) = _
-  rw [curvatureOperatorReactionEndomorphism3_conj]
-  rw [LinearMap.trace_conj']
-  exact htrace
+  have hlinear : Rbar.toLinearMap = F₂.symm.toLinearEquiv.conj Rg.toLinearMap :=
+    congrArg (fun A : (⋀[ℝ]^2 (V x)) →L[ℝ] (⋀[ℝ]^2 (V x)) => A.toLinearMap) heq
+  exact (congrArg (fun A : (⋀[ℝ]^2 (V x)) →ₗ[ℝ] (⋀[ℝ]^2 (V x)) =>
+    LinearMap.trace ℝ _ (curvatureOperatorReactionEndomorphism3 A)) hlinear).trans
+      ((trace_reaction_conj F₂.symm.toLinearEquiv Rg.toLinearMap).trans htrace)
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

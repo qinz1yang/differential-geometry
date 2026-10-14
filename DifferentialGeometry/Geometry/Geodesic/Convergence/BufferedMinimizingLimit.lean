@@ -92,7 +92,7 @@ theorem exists_subseq_inward_direction_limit
       (fun i x _hx v w => hmetric i x v w) (fun i => (hwSeq i).1)
   have hcpt := bufferedOpen_native_closedBall_compact g hNorm U n hbuffer
   have hbounds := (hconv0 (riemannianClosedBallOf hInf n 10) hcpt).eventually_quadratic_bounds
-    hcpt (by norm_num : (0 : ℝ) < 1 / 100)
+    hcpt (by norm_num1 : (0 : ℝ) < 1 / 100)
   obtain ⟨i0, hi0⟩ := eventually_atTop.1 hbounds
   have hshift : StrictMono (fun i : ℕ => i + i0) :=
     fun a b hab => Nat.add_lt_add_right hab i0
@@ -117,11 +117,13 @@ theorem exists_subseq_inward_direction_limit
       by_cases hv : v = 0
       · simp [hv]
       · exact (hInf.pos x v hv).le
-    constructor <;> nlinarith [hh.1, hh.2]
+    constructor
+    · nlinarith only [hn, hh.1]
+    · nlinarith only [hn, hh.2]
   have hdom (i : ℕ) (t : ℝ) (ht : t ∈ Icc 0 4) :
       (p i, t) ∈ (hSeq (psi i)).geodesicFlowDomain := by
     have hflow := bufferedUnitLift_eq_geodesicFlow hInf (hSeq (psi i)) (gSeq (psi i))
-      (hSeqNorm (psi i)) (j (psi i)) n (lam := 1 / 10) (by norm_num) le_rfl
+      (hSeqNorm (psi i)) (j (psi i)) n (lam := 1 / 10) (by norm_num1) le_rfl
       hcpt (fun x _hx => hsource (psi i) x)
       (fun x hx v => by rw [← hmetric]; exact (hquad i x hx v).1)
       (fun x hx v => by rw [← hmetric]; exact (hquad i x hx v).2)
@@ -133,7 +135,7 @@ theorem exists_subseq_inward_direction_limit
       (xInf, t) ∈ hInf.geodesicFlowDomain :=
     (bufferedOpenLimit_geodesicFlow_domain g hNorm U (n : N)
       (fun x hx => hbuffer (Metric.ball_subset_closedBall hx)) xInf.proj
-      (hCnear _ hxC) xInf.snd hxUnit (by norm_num) (by norm_num) t ht).1
+      (hCnear _ hxC) xInf.snd hxUnit (by norm_num1) (by norm_num1) t ht).1
   have hconvPsi (D : Set U) (hD : IsCompact D) :
       MetricCPConvergenceOn D 1 (fun i => hSeq (psi i)) hInf hInf := by
     intro epsilon hepsilon
@@ -167,7 +169,7 @@ theorem exists_subseq_inward_direction_limit
     refine ⟨dist_pos.mpr (hCaway _ hxC).symm, ?_⟩
     have hh := hCnear _ hxC
     rw [Metric.mem_ball, dist_comm] at hh
-    exact hh.trans (by norm_num)
+    exact hh.trans (by norm_num1)
   have hinit : Tendsto (fun i => (hSeq (psi i)).geodesicFlow (p i) 0)
       atTop (𝓝 (hInf.geodesicFlow xInf 0)) := by
     have hz (i : ℕ) : (hSeq (psi i)).geodesicFlow (p i) 0 = p i :=
@@ -182,7 +184,7 @@ theorem exists_subseq_inward_direction_limit
     apply Eventually.of_forall
     intro i
     have hflow := bufferedReferenceLift_eq_geodesicFlow hInf (hSeq (psi i)) (gSeq (psi i))
-      (hSeqNorm (psi i)) (j (psi i)) n (lam := 1 / 10) (by norm_num) le_rfl
+      (hSeqNorm (psi i)) (j (psi i)) n (lam := 1 / 10) (by norm_num1) le_rfl
       hcpt (fun x _hx => hsource (psi i) x)
       (fun x hx v => by rw [← hmetric]; exact (hquad i x hx v).1)
       (fun x hx v => by rw [← hmetric]; exact (hquad i x hx v).2)
@@ -201,7 +203,7 @@ theorem exists_subseq_inward_direction_limit
     exact tendsto_nhds_unique hh (tendsto_const_nhds.congr' (hendpoint.mono (fun _i hi => hi.symm)))
   have hambient := (bufferedOpenLimit_geodesicFlow_domain g hNorm U (n : N)
     (fun x hx => hbuffer (Metric.ball_subset_closedBall hx)) xInf.proj (hCnear _ hxC)
-    xInf.snd hxUnit (by norm_num) (by norm_num) ellInf (Ioo_subset_Icc_self hell)).2
+    xInf.snd hxUnit (by norm_num1) (by norm_num1) ellInf (Ioo_subset_Icc_self hell)).2
   have hunit : g.inner (xInf.proj : N) (xInf.snd : E) (xInf.snd : E) = 1 := hxUnit
   refine ⟨xInf, hxC, ⟨hunit, ?_⟩, psi, hpsi, hlimPsi⟩
   exact hambient.symm.trans (congrArg Subtype.val hlimitEndpoint)

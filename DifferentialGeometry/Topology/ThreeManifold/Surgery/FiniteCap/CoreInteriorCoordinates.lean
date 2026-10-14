@@ -144,9 +144,9 @@ theorem cutCoreInteriorHalfChart_comp_contMDiffAt
     ContMDiffAt J InteriorIR ∞ (fun y => cutCoreInteriorHalfChart I hdim f x (F y)) p := by
   let D := coreInteriorModelDiffeomorph I hdim
   let a := (D (chartAt H x x)).2 - 1
+  let C : P → InteriorE2 × ℝ := fun y => D (chartAt H x.val (F y).val)
   let G : P → InteriorIH := fun y =>
-    ((D (chartAt H x.val (F y).val)).1,
-      halfSpaceInteriorChart a (D (chartAt H x.val (F y).val)).2)
+    ((C y).1, halfSpaceInteriorChart a (C y).2)
   have hpin := hp
   rw [cutCoreInteriorHalfChart_source_original] at hpin
   obtain ⟨q, ⟨hq, hh⟩, he⟩ := hpin
@@ -156,24 +156,25 @@ theorem cutCoreInteriorHalfChart_comp_contMDiffAt
   have hchart : ContMDiffAt I I ∞ (chartAt H x.val) (F p).val :=
     (contMDiffOn_chart (I := I) (n := ∞) (x := x.val)).contMDiffAt
       ((chartAt H x.val).open_source.mem_nhds (hval ▸ hqM))
-  have hmod : ContMDiffAt J InteriorIC ∞ (fun y => D (chartAt H x.val (F y).val)) p :=
+  have hmod : ContMDiffAt J InteriorIC ∞ C p :=
     D.contMDiff.contMDiffAt.comp p (hchart.comp p hF)
-  have hfst : ContMDiffAt J (𝓡 2) ∞ (fun y => (D (chartAt H x.val (F y).val)).1) p :=
+  have hfst : ContMDiffAt J (𝓡 2) ∞ (fun y => (C y).1) p :=
     contMDiff_fst.contMDiffAt.comp p hmod
-  have hsnd : ContMDiffAt J 𝓘(ℝ) ∞ (fun y => (D (chartAt H x.val (F y).val)).2) p :=
+  have hsnd : ContMDiffAt J 𝓘(ℝ) ∞ (fun y => (C y).2) p :=
     contMDiff_snd.contMDiffAt.comp p hmod
-  have ht : a < (D (chartAt H x.val (F p).val)).2 := by
+  have ht : a < (C p).2 := by
+    change a < (D (chartAt H x.val (F p).val)).2
     rw [← hval]
     exact hh
   have hhalf : ContMDiffAt J (𝓡∂ 1) ∞
-      (fun y => halfSpaceInteriorChart a (D (chartAt H x.val (F y).val)).2) p :=
+      (fun y => halfSpaceInteriorChart a (C y).2) p :=
     ((halfSpaceInteriorChart_contMDiffOn a).contMDiffAt (isOpen_Ioi.mem_nhds ht)).comp p hsnd
   have hG : ContMDiffAt J InteriorIR ∞ G p := by
-    rw [contMDiffAt_iff_target]
+    apply contMDiffAt_iff_target.mpr
     refine ⟨hfst.continuousAt.prodMk hhalf.continuousAt, ?_⟩
     change ContMDiffAt J 𝓘(ℝ, InteriorE2 × EuclideanSpace ℝ (Fin 1)) ∞
-      (fun y => ((D (chartAt H x.val (F y).val)).1,
-        (halfSpaceInteriorChart a (D (chartAt H x.val (F y).val)).2).val)) p
+      (fun y => ((C y).1,
+        (halfSpaceInteriorChart a (C y).2).val)) p
     exact hfst.prodMk_space ((𝓡∂ 1).contMDiff.contMDiffAt.comp p hhalf)
   have hFc : ContinuousAt F p :=
     _root_.Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hF.continuousAt
@@ -181,7 +182,7 @@ theorem cutCoreInteriorHalfChart_comp_contMDiffAt
     filter_upwards [hFc.preimage_mem_nhds ((cutCoreInteriorHalfChart I hdim f x).open_source.mem_nhds hp)] with y hy
     rw [cutCoreInteriorHalfChart_source_original] at hy
     obtain ⟨qy, _, hqy⟩ := hy
-    dsimp only [G]
+    dsimp only [G, C]
     rw [← hqy, cutCoreInteriorHalfChart_apply_original]
     rfl
   exact hG.congr_of_eventuallyEq heq

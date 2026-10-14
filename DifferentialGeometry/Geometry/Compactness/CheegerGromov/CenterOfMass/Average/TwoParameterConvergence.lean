@@ -98,13 +98,14 @@ theorem uniformTwoIdRegularityOn {s : Set M} {USeq : ℕ → ℕ → ι → Set 
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  refine uniformTwoIdOfFillOn (I := I) (g := g) (join := join) hcomplete hr hqstar
+  exact uniformTwoIdOfFillOn (I := I) (g := g) (join := join) (s := s)
+    (μSeq := μSeq) (pointsSeq := pointsSeq) (pSeq := pSeq) (rSeq := rSeq)
+    hcomplete hr hqstar
     hactive_mem (fun k l x hx => (hμ k l x hx).1)
-    (fun k l x hx => (hμ k l x hx).2.1) hstrict ?_
-  intro i ε hε
-  obtain ⟨N, hN⟩ := hpts i ε hε
-  refine ⟨N, fun k hk l hl x hx hμx => ?_⟩
-  exact hN k hk l hl x hx (hregion k l x hx i hμx)
+    (fun k l x hx => (hμ k l x hx).2.1) hstrict
+    (fun i ε hε => (hpts i ε hε).elim (fun N hN =>
+      ⟨N, fun k hk l hl x hx hμx =>
+        hN k hk l hl x hx (hregion k l x hx i hμx)⟩))
 
 theorem uniformTwoIdDataOn {s : Set M} {USeq : ℕ → ℕ → ι → Set M}
     {μSeq : ℕ → ℕ → M → ι → ℝ} {pointsSeq : ℕ → ℕ → M → ι → M}

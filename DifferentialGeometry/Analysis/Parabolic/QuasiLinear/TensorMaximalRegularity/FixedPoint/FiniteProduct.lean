@@ -150,7 +150,7 @@ theorem time_partial_tame_vector
           ‖gforce‖ ≤ R / 4 := by
   set T₀ : ℝ := min τ (min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
     (((R / 4) / (2 * (D + 1))) ^ 2))) with hT₀def
-  have hD1 : 0 < D + 1 := by linarith
+  have hD1 : 0 < D + 1 := add_pos_of_nonneg_of_pos hD zero_lt_one
   have hT₀ : 0 < T₀ := by
     rw [hT₀def]
     refine lt_min hτ (lt_min one_pos (lt_min (by positivity) ?_))
@@ -175,7 +175,7 @@ theorem time_partial_tame_vector
     (show 0 ≤ R / 4 by positivity) Nfun A B C D hD hPR
     (by filter_upwards [htime] with t ht; exact hzero t ht)
     (by filter_upwards [htime] with t ht; exact hsingle t ht)
-    (fun {T'} hTT f hf => hNmeas (hTT.trans hTτ) f hf) (by linarith) hstay
+    (fun {T'} hTT f hf => hNmeas (hTT.trans hTτ) f hf) (by linarith only [hκ]) hstay
   refine ⟨maximalRegularityDuhamelVectorMap hT
       (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g₀ r s (a + 2))) F,
     F, rfl, hstate, hforce, ?_, ?_, ?_, hF⟩

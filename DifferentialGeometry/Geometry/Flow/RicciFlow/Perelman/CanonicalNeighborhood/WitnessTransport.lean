@@ -388,6 +388,33 @@ theorem modelComparison_riemannOp_sub_norm_le
     (metricSelfNonneg (I := I) _ _ _)
     (modelComparison_riemannOp_sub_sq_le (I := I) heps0 heps1 C hs hy v w u)
 
+private theorem sqrt_scale_triple_le
+    {L C D A B T v w u v' w' u' : ℝ}
+    (hL : 0 ≤ L) (hCD : 0 ≤ C + D)
+    (hT : T ≤ A + B) (hA : A ≤ C * v * w * u) (hB : B ≤ D * v * w * u)
+    (hv : v ≤ Real.sqrt L * v') (hw : w ≤ Real.sqrt L * w')
+    (hu : u ≤ Real.sqrt L * u')
+    (hw0 : 0 ≤ w) (hu0 : 0 ≤ u) (hv'0 : 0 ≤ v') (hw'0 : 0 ≤ w') :
+    Real.sqrt L * T ≤ L ^ 2 * (C + D) * v' * w' * u' := by
+  have hsum : T ≤ (C + D) * (v * w * u) := by
+    calc T ≤ A + B := hT
+      _ ≤ C * v * w * u + D * v * w * u := add_le_add hA hB
+      _ = (C + D) * (v * w * u) := by ring
+  have hprod : v * w * u ≤
+      (Real.sqrt L * v') * (Real.sqrt L * w') * (Real.sqrt L * u') :=
+    mul_le_mul (mul_le_mul hv hw hw0 (by positivity)) hu hu0 (by positivity)
+  have hr4 : Real.sqrt L ^ 4 = L ^ 2 := by
+    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, Real.sq_sqrt hL]
+  calc Real.sqrt L * T ≤ Real.sqrt L * ((C + D) * (v * w * u)) :=
+        mul_le_mul_of_nonneg_left hsum (Real.sqrt_nonneg L)
+    _ ≤ Real.sqrt L * ((C + D) *
+        ((Real.sqrt L * v') * (Real.sqrt L * w') * (Real.sqrt L * u'))) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hprod hCD)
+          (Real.sqrt_nonneg L)
+    _ = L ^ 2 * (C + D) * v' * w' * u' := by
+        rw [← hr4]
+        ring
+
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] in
 theorem modelComparison_riemannOp_norm_le
@@ -453,43 +480,11 @@ theorem modelComparison_riemannOp_norm_le
       (metricSelfNonneg (I := I) _ _ _) (metricSelfNonneg (I := I) _ _ _) ?_
     rw [Real.sq_sqrt hKb0]
     exact hKb v w u
-  have hsum : Real.sqrt (hU.inner y R R) ≤
-      (witnessRiemannC eps + Real.sqrt Kb) *
-        (Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-          Real.sqrt (hU.inner y u u)) := by
-    have := add_le_add hDb hRhb
-    calc Real.sqrt (hU.inner y R R) ≤
-          Real.sqrt (hU.inner y (R - Rh) (R - Rh)) + Real.sqrt (hU.inner y Rh Rh) := htri
-      _ ≤ witnessRiemannC eps * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-            Real.sqrt (hU.inner y u u) +
-          Real.sqrt Kb * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-            Real.sqrt (hU.inner y u u) := this
-      _ = (witnessRiemannC eps + Real.sqrt Kb) *
-            (Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-              Real.sqrt (hU.inner y u u)) := by ring
   have hCsum0 : 0 ≤ witnessRiemannC eps + Real.sqrt Kb :=
     add_nonneg (witnessRiemannC_nonneg heps0.le (by linarith)) (Real.sqrt_nonneg Kb)
-  have hr4 : Real.sqrt L ^ 4 = L ^ 2 := by
-    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, Real.sq_sqrt hL0]
-  calc Real.sqrt (pb.inner y R R) ≤ Real.sqrt L * Real.sqrt (hU.inner y R R) := hA R
-    _ ≤ Real.sqrt L * ((witnessRiemannC eps + Real.sqrt Kb) *
-          (Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
-            Real.sqrt (hU.inner y u u))) :=
-        mul_le_mul_of_nonneg_left hsum (Real.sqrt_nonneg L)
-    _ ≤ Real.sqrt L * ((witnessRiemannC eps + Real.sqrt Kb) *
-          ((Real.sqrt L * Real.sqrt (pb.inner y v v)) *
-            (Real.sqrt L * Real.sqrt (pb.inner y w w)) *
-            (Real.sqrt L * Real.sqrt (pb.inner y u u)))) := by
-        refine mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left ?_ hCsum0) (Real.sqrt_nonneg L)
-        exact mul_le_mul
-          (mul_le_mul (hB v) (hB w) (Real.sqrt_nonneg _) (by positivity)) (hB u)
-          (Real.sqrt_nonneg _) (by positivity)
-    _ = L ^ 2 * (witnessRiemannC eps + Real.sqrt Kb) *
-          Real.sqrt (pb.inner y v v) * Real.sqrt (pb.inner y w w) *
-          Real.sqrt (pb.inner y u u) := by
-        rw [← hr4]
-        ring
+  exact (hA R).trans (sqrt_scale_triple_le hL0 hCsum0 htri hDb hRhb
+    (hB v) (hB w) (hB u) (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+    (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
 
 
 

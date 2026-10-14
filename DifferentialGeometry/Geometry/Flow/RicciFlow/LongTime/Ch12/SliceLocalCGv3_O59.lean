@@ -310,18 +310,20 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
     obtain ⟨r₁, hr₁0, hr₁, hKr⟩ :=
       exists_radius_of_compact_O59 L.metric L.basepoint hK hRb (fun x _ => hradial x)
     obtain ⟨ε, hε0, hε1, hεR, hεr⟩ :=
-      exists_eps_O59 hr₁0 (by linarith : r₁ < (r₁ + Rb) / 2) hε'
-    filter_upwards [hsrc _ (hcl ((r₁ + Rb) / 2) (by linarith)), hbounds ε hε0] with k hk hkb
+      exists_eps_O59 hr₁0 (by linarith only [hr₁] : r₁ < (r₁ + Rb) / 2) hε'
+    filter_upwards [hsrc _ (hcl ((r₁ + Rb) / 2) (by linarith only [hr₁])),
+      hbounds ε hε0] with k hk hkb
     intro x hx
     have hxs : x ∈ F'.source k :=
-      hk (le_trans (hKr x hx) (ENNReal.ofReal_le_ofReal (by linarith)))
+      hk (le_trans (hKr x hx) (ENNReal.ofReal_le_ofReal (by linarith only [hr₁])))
     have hfin : riemannianEDistOf L.metric L.basepoint x ≠ ⊤ :=
       ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hKr x hx)
     have hle : (riemannianEDistOf L.metric L.basepoint x).toReal ≤ r₁ := by
       have := ENNReal.toReal_mono ENNReal.ofReal_ne_top (hKr x hx)
       rwa [ENNReal.toReal_ofReal hr₁0] at this
     have key := dist_two_sided_O59 L.metric (scaleMetric (Q (f k)) (hQ (f k)) (g (f k)))
-      (F'.partialDiffeomorph k) hε0 hε1 (hcl ((r₁ + Rb) / 2) (by linarith)) hk
+      (F'.partialDiffeomorph k) hε0 hε1
+      (hcl ((r₁ + Rb) / 2) (by linarith only [hr₁])) hk
       (fun z hz v => hkb z hz v) hxs hfin hle hεR
     have hb : (F'.partialDiffeomorph k) L.basepoint = y (f k) := F'.basepoint_map k
     rw [hb] at key
@@ -359,22 +361,26 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
   · -- PAIR
     intro K hK hK3 ε' hε'
     obtain ⟨r₁, hr₁0, hr₁, hKr⟩ :=
-      exists_radius_of_compact_O59 L.metric L.basepoint hK (by linarith) hK3
+      exists_radius_of_compact_O59 L.metric L.basepoint hK (by linarith only [hRb]) hK3
     set R := (r₁ + Rb) / 2 with hR_def
     set R₂ := (3 * r₁ + Rb) / 2 with hR₂_def
     obtain ⟨ε, hε0, hε1, hεR, hεr⟩ :=
-      exists_eps_O59 (by linarith : 0 ≤ 2 * r₁) (by linarith : 2 * r₁ < R) hε'
-    filter_upwards [hsrc _ (hcl R₂ (by linarith)), hbounds ε hε0] with k hk hkb
+      exists_eps_O59 (by linarith only [hr₁0] : 0 ≤ 2 * r₁)
+        (by linarith only [hr₁, hR_def] : 2 * r₁ < R) hε'
+    filter_upwards [hsrc _ (hcl R₂ (by linarith only [hr₁, hR₂_def])),
+      hbounds ε hε0] with k hk hkb
     intro x hx x' hx'
     have hball : riemannianClosedBallOf L.metric x R ⊆
         riemannianClosedBallOf L.metric L.basepoint R₂ :=
-      riemannianClosedBallOf_subset_of_add_radius_le L.metric hr₁0 (by linarith)
-        (by linarith) (hKr x hx)
+      riemannianClosedBallOf_subset_of_add_radius_le L.metric hr₁0
+        (by linarith only [hr₁0, hRb, hR_def])
+        (by linarith only [hR_def, hR₂_def]) (hKr x hx)
     have hcpt : IsCompact (riemannianClosedBallOf L.metric x R) :=
-      (hcl R₂ (by linarith)).of_isClosed_subset
+      (hcl R₂ (by linarith only [hr₁, hR₂_def])).of_isClosed_subset
         (DifferentialGeometry.Geometry.Metric.isClosed_riemannianClosedBallOf L.metric x R) hball
     have hxs' : x' ∈ F'.source k :=
-      hk (le_trans (hKr x' hx') (ENNReal.ofReal_le_ofReal (by linarith)))
+      hk (le_trans (hKr x' hx') (ENNReal.ofReal_le_ofReal
+        (by linarith only [hr₁0, hRb, hR₂_def])))
     have htri : riemannianEDistOf L.metric x x' ≤ ENNReal.ofReal (2 * r₁) := by
       calc riemannianEDistOf L.metric x x' ≤
             riemannianEDistOf L.metric x L.basepoint + riemannianEDistOf L.metric L.basepoint x' :=
@@ -388,7 +394,7 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       ne_top_of_le_ne_top ENNReal.ofReal_ne_top htri
     have hle : (riemannianEDistOf L.metric x x').toReal ≤ 2 * r₁ := by
       have := ENNReal.toReal_mono ENNReal.ofReal_ne_top htri
-      rwa [ENNReal.toReal_ofReal (by linarith)] at this
+      rwa [ENNReal.toReal_ofReal (by linarith only [hr₁0])] at this
     have key := dist_two_sided_O59 L.metric (scaleMetric (Q (f k)) (hQ (f k)) (g (f k)))
       (F'.partialDiffeomorph k) hε0 hε1 hcpt (hball.trans hk)
       (fun z hz v => hkb z hz v) hxs' hfin hle hεR
@@ -425,16 +431,17 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       intro η hη
       apply ge_of_tendsto hlim
       have hf' : Tendsto f atTop atTop := hf.tendsto_atTop
-      filter_upwards [hrad {x} isCompact_singleton ((Rb - d) / 2) (by linarith),
-        hf'.eventually (hsec ((Rb + d) / 2) (by linarith) η hη), hbounds 1 one_pos,
+      filter_upwards [hrad {x} isCompact_singleton ((Rb - d) / 2)
+        (by linarith only [hdRb]),
+        hf'.eventually (hsec ((Rb + d) / 2) (by linarith only [hdRb]) η hη), hbounds 1 one_pos,
         hsrc {x} isCompact_singleton] with k hk hks hkb hkx
       obtain ⟨hk1, hk2⟩ := hk x (Set.mem_singleton x)
       have hxs : x ∈ F'.source k := hkx (Set.mem_singleton x)
       have hdist : riemannianEDistOf (scaleMetric (Q (f k)) (hQ (f k)) (g (f k))) (y (f k))
           (F'.map k x) < ENNReal.ofReal ((Rb + d) / 2) := by
         rw [← ENNReal.ofReal_toReal hk1]
-        exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr
-          (by have := (abs_lt.mp hk2).2; linarith)
+        exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hRb, hd0])).mpr
+          (by have hdist' := (abs_lt.mp hk2).2; linarith only [hdist'])
       have hs := hks (F'.map k x) hdist
         (mfderiv ThreeModel ThreeModel (F'.map k) x v) (mfderiv ThreeModel ThreeModel (F'.map k) x w)
       have hv := hkb x hxs v
@@ -454,11 +461,13 @@ theorem sliceLocalCGv3_O59 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
       apply le_of_forall_pos_le_add
       intro δ hδ
       set P := L.metric.inner x v v * L.metric.inner x w w
-      have hη : 0 < δ / (4 * (P + 1)) := div_pos hδ (by linarith)
+      have hη : 0 < δ / (4 * (P + 1)) := div_pos hδ (by linarith only [hgram])
       have h1 := hge _ hη
       have h2 : 4 * (δ / (4 * (P + 1))) * P ≤ δ := by
         rw [show 4 * (δ / (4 * (P + 1))) * P = δ * (P / (P + 1)) by field_simp]
-        have hratio : P / (P + 1) ≤ 1 := by rw [div_le_one (by linarith)]; linarith
+        have hratio : P / (P + 1) ≤ 1 := by
+          rw [div_le_one (by linarith only [hgram])]
+          linarith only []
         simpa only [mul_one] using mul_le_mul_of_nonneg_left hratio hδ.le
       linarith only [h1, h2]
     rw [zero_mul]

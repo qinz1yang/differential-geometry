@@ -48,11 +48,15 @@ theorem IsMetricCompatible.multilinear_endomorphismTensor
   let D := homBundleCovariantDerivativeGen I M (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x))
     (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) c c
   intro R hR x X
+  have hRx := (hR x).mdifferentiableAt one_ne_zero
   have hT := Bundle.ExteriorPower.contMDiff_endomorphismTensor (IB := I) (n := 1) F V k R hR
   apply ContinuousMultilinearMap.ext
   intro v
   choose W hW hDW using fun i : Fin (k + k) =>
     exists_section_with_value_and_covariantDerivative_zero cov x (v i)
+  have hzero (i : Fin (k + k)) : cov (W i) x X = 0 := by
+    rw [hDW]
+    rfl
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
   let L (y : M) := _root_.exteriorPower.ιMulti ℝ k (fun i => W (Fin.castAdd k i) y)
@@ -63,26 +67,26 @@ theorem IsMetricCompatible.multilinear_endomorphismTensor
     (fun i y => W (Fin.natAdd k i) y) (fun i => (W (Fin.natAdd k i)).mdifferentiableAt)
   have hDL : c L x X = 0 := by
     rw [exteriorPower_ιMulti cov k _ (fun i => (W (Fin.castAdd k i)).mdifferentiableAt)]
-    simp only [hDW, zero_apply, AlternatingMap.map_update_zero, Finset.sum_const_zero]
+    simp only [hzero, AlternatingMap.map_update_zero, Finset.sum_const_zero]
   have hDN : c N x X = 0 := by
     rw [exteriorPower_ιMulti cov k _ (fun i => (W (Fin.natAdd k i)).mdifferentiableAt)]
-    simp only [hDW, zero_apply, AlternatingMap.map_update_zero, Finset.sum_const_zero]
+    simp only [hzero, AlternatingMap.map_update_zero, Finset.sum_const_zero]
   have hD := homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M
     (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x))
     (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) c c R
-    ((hR x).mdifferentiableAt one_ne_zero) Z.mdifferentiableAt hL
+    hRx Z.mdifferentiableAt hL
   rw [hZ] at hD
   change D R x X (L x) = c (fun y => R y (L y)) x X - R x (c L x X) at hD
   rw [hDL, map_zero, sub_zero] at hD
   have hInner := (hcov.exteriorPower k).mvfderiv_inner_eq (fun y => Z y)
-    (((hR x).mdifferentiableAt one_ne_zero).clm_bundle_apply hL) hN
+    (hRx.clm_bundle_apply hL) hN
   change mvfderiv I (fun y => ⟪R y (L y), N y⟫) x (Z x) =
     ⟪c (fun y => R y (L y)) x (Z x), N x⟫ + ⟪R x (L x), c N x (Z x)⟫ at hInner
   rw [hZ, hDN, inner_zero_right, add_zero, ← hD] at hInner
   have hslots : (fun i => W i x) = v := funext hW
   rw [← hslots, multilinear_apply cov (k + k) (fun i y => W i y)
     ((hT x).mdifferentiableAt one_ne_zero) (fun i => (W i).mdifferentiableAt)]
-  simp only [hDW, zero_apply, ContinuousMultilinearMap.map_coord_zero _ _
+  simp only [hzero, ContinuousMultilinearMap.map_coord_zero _ _
       (Function.update_self _ _ _),
     Finset.sum_const_zero, sub_zero]
   have hfun : (fun y => _root_.exteriorPower.endomorphismTensor k (R y)

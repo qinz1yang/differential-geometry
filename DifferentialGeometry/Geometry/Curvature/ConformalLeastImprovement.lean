@@ -116,8 +116,9 @@ private theorem restricted_height_geometry (U : TopologicalSpace.Opens (Cyl (E :
     rw [deriv_id', deriv_const] at h
     simpa only [id_eq, roundCylinderMetric, gS, zero_mul] using! h
 
-theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets
+private theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets_of_manifold
     (U : TopologicalSpace.Opens (Cyl (E := E)))
+    [IsManifold IC ∞ U] [T2Space U]
     (h : SmoothRiemannianMetric IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
@@ -145,7 +146,9 @@ theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets
   let t := Real.exp (-(2 * f (u x)))
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have hhalf : ε ≤ 1 / 2 := hε.trans (by norm_num)
-  have hD : 0 ≤ D := by change 0 ≤ -deriv (deriv f) (x : Cyl (E := E)).2; linarith
+  have hD : 0 ≤ D := by
+    change 0 ≤ -deriv (deriv f) (x : Cyl (E := E)).2
+    linarith only [hp0, hprel]
   let B : Module.Basis (Fin 3) ℝ (TangentSpace IC x) :=
     (DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis h x).choose.reindex (finCongr (by
       change Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3
@@ -173,7 +176,9 @@ theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets
     (metricUniformEquivalentOn_symm heq) u (Set.mem_singleton x)
   have hq := norm_sq_bivectorDifferentialAt h u x B hB
   rw [hunit, ← hq] at hl
-  have hs : 1 / 2 ≤ s := by change 1 / 2 ≤ ‖bivectorDifferentialAt u x B‖ ^ 2; linarith
+  have hs : 1 / 2 ≤ s := by
+    change 1 / 2 ≤ ‖bivectorDifferentialAt u x B‖ ^ 2
+    linarith only [hl]
   have hn := rounding_numeric_bounds hf0 hfsmall hfrel hp0 hpsmall hprel hD hdsmall hε0 hε hs
   simp only [neg_mul] at hn
   change 1 ≤ t ∧
@@ -212,9 +217,32 @@ theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets
     (traceNormalizedCurvatureOperatorAt_isSelfAdjoint h' x B') hv hcloseA hcloseB hn.1
     (show 0 ≤ 2 * t * D * s by dsimp only [t, s]; positivity) hinc
   have hfinal : (⨅ c : {c : E3 // c ≠ 0}, Aop.rayleighQuotient c) + D / 2 ≤
-      (⨅ c : {c : E3 // c ≠ 0}, Bop.rayleighQuotient c) := by linarith [hn.2.2]
+      (⨅ c : {c : E3 // c ≠ 0}, Bop.rayleighQuotient c) := by
+    linarith only [hgain, hn.2.2]
   rw [iInf_rayleigh_traceNormalizedCurvatureOperatorAt h x B hB,
     iInf_rayleigh_traceNormalizedCurvatureOperatorAt h' x B' hB'] at hfinal
   exact hfinal
+
+theorem least_curvature_conformal_improvement_of_roundCylinder_metric_jets
+    (U : TopologicalSpace.Opens (Cyl (E := E)))
+    (h : SmoothRiemannianMetric IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 100000000)
+    (hsmall : ∀ k : ℕ, k ≤ 2 →
+      metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
+        ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
+    (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f)
+    (hf0 : f (x : Cyl (E := E)).2 ≤ 0)
+    (hfsmall : |f (x : Cyl (E := E)).2| ≤ 1 / 10000)
+    (hfrel : |f (x : Cyl (E := E)).2| ≤ -deriv (deriv f) (x : Cyl (E := E)).2 / 10000)
+    (hp0 : 0 ≤ deriv f (x : Cyl (E := E)).2)
+    (hpsmall : deriv f (x : Cyl (E := E)).2 ≤ 1 / 10000)
+    (hprel : deriv f (x : Cyl (E := E)).2 ≤ -deriv (deriv f) (x : Cyl (E := E)).2 / 10000)
+    (hdsmall : -deriv (deriv f) (x : Cyl (E := E)).2 ≤ 1 / 10000) :
+    let h' := conformalMetricOfContDiff h (fun y : U => f (y : Cyl (E := E)).2)
+      (hf.contMDiff.comp (contMDiff_snd.comp (contMDiff_subtype_val (I := IC) (U := U))))
+    2 * leastCurvatureOperatorEigenvalueAt h x (metricAlgebraicCurvatureTensorAt h x) +
+        (-deriv (deriv f) (x : Cyl (E := E)).2) / 2 ≤
+      2 * leastCurvatureOperatorEigenvalueAt h' x (metricAlgebraicCurvatureTensorAt h' x) := by
+  exact least_curvature_conformal_improvement_of_roundCylinder_metric_jets_of_manifold
+    U h x ε hε hsmall f hf hf0 hfsmall hfrel hp0 hpsmall hprel hdsmall
 
 end DifferentialGeometry.Geometry.Curvature

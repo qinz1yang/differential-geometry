@@ -168,8 +168,14 @@ theorem leastUpperRicciAt_of_ordered_eigenframe
     simp [hdiag, ricciDiag3, Fin.sum_univ_three, pow_two]
   have hRupper (w : E3) : ricciTensor g x w w ≤ r1 * g.inner x w w := by
     rw [hRexp, hgexp]
-    nlinarith [mul_nonneg (sub_nonneg.mpr h21) (sq_nonneg (basis.repr w 1)),
-      mul_nonneg (sub_nonneg.mpr (h32.trans h21)) (sq_nonneg (basis.repr w 2))]
+    rw [mul_add, mul_add,
+      mul_comm r1 ((basis.repr w 0) ^ 2),
+      mul_comm r1 ((basis.repr w 1) ^ 2),
+      mul_comm r1 ((basis.repr w 2) ^ 2)]
+    exact add_le_add
+      (add_le_add (le_refl ((basis.repr w 0) ^ 2 * r1))
+        (mul_le_mul_of_nonneg_left h21 (sq_nonneg (basis.repr w 1))))
+      (mul_le_mul_of_nonneg_left (h32.trans h21) (sq_nonneg (basis.repr w 2)))
   have hunit : g.inner x (basis 0) (basis 0) = 1 := by
     simpa [delta3] using horth 0 0
   have hvalue :
@@ -181,7 +187,8 @@ theorem leastUpperRicciAt_of_ordered_eigenframe
       metricScalarAt g x / 2 - r1 ≤ upperRicciRayleighAt g x w := by
     unfold upperRicciRayleighAt
     apply (le_div_iff₀ (g.pos x w hw)).mpr
-    nlinarith only [hRupper w]
+    rw [sub_mul]
+    exact sub_le_sub_left (hRupper w) _
   obtain ⟨w, hw, _hmin⟩ := exists_unitSphere_minimizer_upperRicciRayleighAt g x
   have hminlower : metricScalarAt g x / 2 - r1 ≤ leastUpperRicciAt g x := by
     rw [hw]

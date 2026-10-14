@@ -269,13 +269,13 @@ theorem transverseSpeedSq_le_one_of_parallel
     have h := hnormj 0
     rw [transverseSpeedSq_zero g hr1 hdom p hp ξ t₀] at h
     have h0 : 0 ≤ ‖j 0‖ := norm_nonneg _
-    nlinarith
+    nlinarith only [h, h0]
   intro h hh
   have h1 := hjk h hh
   rw [hj0] at h1
   rw [← hnormj h]
   have h0 : 0 ≤ ‖j h‖ := norm_nonneg _
-  nlinarith
+  nlinarith only [h1, h0]
 
 
 /-- **Uniform transverse shift along parallel fields.** `ρ` depends on `x, L` only (a bound `Λ` of

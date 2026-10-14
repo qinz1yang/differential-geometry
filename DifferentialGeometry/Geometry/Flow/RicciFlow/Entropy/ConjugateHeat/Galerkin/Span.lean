@@ -159,7 +159,7 @@ theorem gallim_unit_span
   · right
     let _ : Nonempty M := hM
     obtain ⟨ρ, hρ, hρone, hspan⟩ :=
-      gallim_span (I := I) (M := M) S hS hab
+      gallim_span (I := I) (M := M) (a := a) (b := b) S hS hab
     refine ⟨ρ, hρ, hρone, ?_⟩
     intro T hT h hh hhρ hleft
     rcases unit_initial_or_empty (I := I) (M := M)
@@ -171,27 +171,29 @@ theorem gallim_unit_span
         scalarSpecSum (I := I) (M := M) (S.family.metric (T : Real))
           (fun i r => ulim r i) s x
       have hpos : ∀ s ∈ Set.Icc (0 : Real) h, ∀ x : M, 0 < u s x := by
-        simpa only [u] using
-          gallim_pos_on (I := I) (M := M) S hS hab T hT hh hleft
-            hlim hpot hinit
+        exact gallim_pos_on (I := I) (M := M) (tau := h)
+          (u0 := u0) (V := V) (phi := phi) (ulim := ulim)
+          S hS hab T hT hh hleft hlim hpot hinit
       have hreg : ∀ s ∈ Set.Icc (0 : Real) h,
           (T : Real) - s ∈ D.regular := by
         intro s hs
         apply hab
-        constructor <;> linarith [hs.1, hs.2, hT.1, hT.2]
-      have hmass := heatpot_mass_on (I := I) (M := M)
+        exact ⟨hleft.trans (sub_le_sub_left hs.2 _),
+          (sub_le_self _ hs.1).trans hT.2⟩
+      have hmass := heatpot_mass_on (I := I) (M := M) (tau := h) (u := u)
         S hS T hh hpot hreg
       have hmass0 :
           (∫ x, u 0 x ∂(volumeMeasureFamily (I := I) (M := M)
             (reverseFamily (I := I) (M := M)
               (flowG (I := I) S) (T : Real)) 0)) = 1 := by
         dsimp only [u]
-        rw [galerkinLim_initial (I := I) (M := M) hlim]
+        rw [galerkinLim_initial (I := I) (M := M) (S := S) (T := T) (tau := h)
+          (u0 := u0) (V := V) (phi := phi) (ulim := ulim) hlim]
         simpa only [volumeMeasureFamily, metricFamilyForMeasure,
           riemannianMeasureFamily, reverseFamily, flowG, sub_zero,
           SolutionOn.family_metric] using hunit
       refine ⟨u, ?_, hpos, ?_⟩
-      · simpa only [u] using hpot
+      · exact hpot
       · intro s hs
         exact (hmass s hs).trans hmass0
 

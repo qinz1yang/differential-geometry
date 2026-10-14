@@ -81,15 +81,19 @@ private theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep_
         (D.deepChart j hj ha (Φ x))
         (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ Φ) x V)
         (mfderiv NeckCylinderModel ThreeModel ((D.deepChart j hj ha) ∘ Φ) x W) := by
-  rw [Diffeomorph.pullbackMetricCross_inner,
-    D.deep_metric_on_slab j hj ha v hv htlo hthi]
   have hmd := (D.deepChart_smooth j hj ha).contMDiff.mdifferentiableAt
     (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := Φ x)
   have hmd' := Φ.contMDiff.mdifferentiableAt
     (by decide : (∞ : WithTop ℕ∞) ≠ 0) (x := x)
   have hV := mfderiv_comp_apply x hmd hmd' V
   have hW := mfderiv_comp_apply x hmd hmd' W
-  rw [hV, hW]
+  exact (Diffeomorph.pullbackMetricCross_inner (D.metric v) Φ x V W).trans
+    ((D.deep_metric_on_slab j hj ha v hv htlo hthi (Φ x)
+      (mfderiv NeckCylinderModel NeckCylinderModel Φ x V)
+      (mfderiv NeckCylinderModel NeckCylinderModel Φ x W)).trans
+      (congrArg₂ (fun V' W' => (r ^ 2)⁻¹ *
+        ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
+          (D.deepChart j hj ha (Φ x)) V' W') hV.symm hW.symm))
 
 /-- Deep analogue of `IncomingBackwardNeck.pullback`. -/
 def IncomingBackwardNeckDeep_C12X.pullback_C12X (D : IncomingBackwardNeckDeep_C12X H i N r θ)

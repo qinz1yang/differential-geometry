@@ -1313,6 +1313,20 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
         ![w0, w1, w2, w3] =
       g₁.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x w0 w1 w2) w3 := by
   classical
+  have hmetricEval (b : M) (u v z : TangentSpace I b) :
+      Tensor0SBundle.Tensor0SSpace.eval
+        (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg b)
+        (Fin.cons u (Fin.cons v ![z])) =
+      g₁.inner b (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b u v) z := by
+    rw [← Tensor0SBundle.Tensor0SSpace.toModel_apply_tangent,
+      metricConnectionDifferenceLoweredFib_toModel]
+    simp only [ContinuousLinearEquiv.symm_apply_apply]
+    rfl
+  have hmetricEvalVec (b : M) (u v z : TangentSpace I b) :
+      Tensor0SBundle.Tensor0SSpace.eval
+        (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg b) ![u, v, z] =
+      g₁.inner b (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b u v) z :=
+    hmetricEval b u v z
   set Af : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ⟨smoothExtensionTangent (I := I) x w1, smoothExtensionTangent_contMDiff (I := I) x w1⟩
     with hAfdef
@@ -1365,9 +1379,7 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
       Tensor0SBundle.Tensor0SSpace.eval (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
         ![w1, w2, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w3 w0] :=
     dLieCorrectionC_eval (I := I) g₀ g₁ g_bg x ![w0, w1, w2, w3]
-  rw [Tensor0SBundle.Tensor0SSpace.eval_sub, Tensor0SBundle.Tensor0SSpace.eval_sub,
-    Tensor0SBundle.Tensor0SSpace.eval_sub]
-  rw [hCa, hCb, hCu]
+  simp only [Tensor0SBundle.Tensor0SSpace.eval_sub, hCa, hCb, hCu]
   rw [show (![w0, w1, w2, w3] : Fin 4 → TangentSpace I x) =
       Fin.cons w0 ![w1, w2, w3] from rfl]
   rw [dLieCovGradVal_toNabla (I := I) g₀ (dLieLoweredPack (I := I) g₀ g₁ g₁ g_bg) x w0
@@ -1385,12 +1397,7 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
       (fun b : M => g₁.inner b
         (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b (Af b) (Bf b)) (Uf b)) := by
     funext b
-    change Tensor0SBundle.Tensor0SSpace.eval (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg b)
-      (Fin.cons (Af b) (Fin.cons (Bf b) ![Uf b])) = _
-    rw [← Tensor0SBundle.Tensor0SSpace.toModel_apply_tangent,
-      metricConnectionDifferenceLoweredFib_toModel]
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
+    exact hmetricEval b (Af b) (Bf b) (Uf b)
   rw [htri, directionalDeriv_eq]
   have hDsec := PDE.DeTurck.connectionDifference_contMDiff (I := I) g₁ g_bg
     (σ := fun b => Af b) (τ := fun b => Bf b) Af.contMDiff Bf.contMDiff
@@ -1407,64 +1414,7 @@ private theorem dLieTheta_eval (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x 
     (Y := fun b => PDE.DeTurck.connectionDifference (I := I) g₁ g_bg b (Af b) (Bf b))
     (Z := fun b => Uf b) hYm hUm (Set.mem_univ x) w0
   rw [hcompat]
-  have hc1 : Tensor0SBundle.Tensor0SSpace.eval
-      (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
-      (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => Af b) x w0)
-        (Fin.cons (Bf x) ![Uf x])) =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-        ((LeviCivita (I := I) g₀).toFun (fun b => Af b) x w0) (Bf x)) (Uf x) := by
-    rw [← Tensor0SBundle.Tensor0SSpace.toModel_apply_tangent,
-      metricConnectionDifferenceLoweredFib_toModel]
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
-  have hc2 : Tensor0SBundle.Tensor0SSpace.eval
-      (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
-      (Fin.cons (Af x)
-        (Fin.cons ((LeviCivita (I := I) g₀).toFun (fun b => Bf b) x w0) ![Uf x])) =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (Af x)
-        ((LeviCivita (I := I) g₀).toFun (fun b => Bf b) x w0)) (Uf x) := by
-    rw [← Tensor0SBundle.Tensor0SSpace.toModel_apply_tangent,
-      metricConnectionDifferenceLoweredFib_toModel]
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
-  have hc3 : Tensor0SBundle.Tensor0SSpace.eval
-      (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
-      (Fin.cons (Af x)
-        (Fin.cons (Bf x) ![(LeviCivita (I := I) g₀).toFun (fun b => Uf b) x w0])) =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x (Af x) (Bf x))
-        ((LeviCivita (I := I) g₀).toFun (fun b => Uf b) x w0) := by
-    rw [← Tensor0SBundle.Tensor0SSpace.toModel_apply_tangent,
-      metricConnectionDifferenceLoweredFib_toModel]
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
-  have hk1 : Tensor0SBundle.Tensor0SSpace.eval
-      (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
-      ![PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w1 w0, w2, w3] =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w1 w0) w2) w3 := by
-    rw [← Tensor0SBundle.Tensor0SSpace.toModel_apply_tangent,
-      metricConnectionDifferenceLoweredFib_toModel]
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
-  have hk2 : Tensor0SBundle.Tensor0SSpace.eval
-      (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
-      ![w1, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w2 w0, w3] =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x w1
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w2 w0)) w3 := by
-    rw [← Tensor0SBundle.Tensor0SSpace.toModel_apply_tangent,
-      metricConnectionDifferenceLoweredFib_toModel]
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
-  have hk3 : Tensor0SBundle.Tensor0SSpace.eval
-      (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g_bg x)
-      ![w1, w2, PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w3 w0] =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g_bg x w1 w2)
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x w3 w0) := by
-    rw [← Tensor0SBundle.Tensor0SSpace.toModel_apply_tangent,
-      metricConnectionDifferenceLoweredFib_toModel]
-    simp only [ContinuousLinearEquiv.symm_apply_apply]
-    rfl
-  rw [hc1, hc2, hc3, hk1, hk2, hk3]
+  simp only [hmetricEval, hmetricEvalVec]
   have hker : connectionDifferenceCovDerivOp (I := I) g₁ g_bg x w0 w1 w2 =
       deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg (fun b => V0f b) (fun b => Af b)
         (fun b => Bf b) x := by

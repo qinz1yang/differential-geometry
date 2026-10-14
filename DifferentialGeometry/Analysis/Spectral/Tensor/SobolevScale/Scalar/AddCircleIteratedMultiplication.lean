@@ -84,12 +84,16 @@ theorem iteratedParameterDerivativeHs_scalarHsMul
           (jet j.val (by omega) u) (jet (k - j.val) (Nat.sub_le _ _) v) := by
   classical
   intro jet
+  have hnk : 1 ≤ n + k := hn.trans (Nat.le_add_right n k)
+  have hmuln : Module.finrank ℝ ℝ / 2 + 1 ≤ n := by simpa using hn
+  have hmulnk : Module.finrank ℝ ℝ / 2 + 1 ≤ n + k :=
+    hmuln.trans (Nat.le_add_right n k)
   let C := (scalarH1ToContinuous g).comp (tensorHsInclusion
     (g := g) (r := 0) (s := 0)
       (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ)))
   let F := fun (w : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) (x : ℝ) =>
     scalarH1ToContinuous g (tensorHsInclusion
-      (by exact_mod_cast (show 1 ≤ n + k by omega) :
+      (by exact_mod_cast hnk :
         (1 : ℝ) ≤ ((n + k : ℕ) : ℝ)) w) (x : AddCircle (1 : ℝ))
   have hreg (w : TensorHs g 0 0 ((n + k : ℕ) : ℝ)) : ContDiff ℝ k (F w) := by
     have h := contDiff_scalarH1ToContinuous g k (tensorHsInclusion
@@ -107,20 +111,21 @@ theorem iteratedParameterDerivativeHs_scalarHsMul
   apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
     (by exact_mod_cast hn : (1 : ℝ) ≤ (n : ℝ))
   apply scalarH1ToContinuous_injective g
-  ext z
+  apply ContinuousMap.ext
+  intro z
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective z
   let E := (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp C
   change E (iteratedParameterDerivativeHs g n k
-    (scalarHsMul g (n + k) (by simpa using (show 1 ≤ n + k by omega)) u v)) = E _
+    (scalarHsMul g (n + k) hmulnk u v)) = E _
   have hprod : F (scalarHsMul g (n + k)
-      (by simpa using (show 1 ≤ n + k by omega)) u v) = F u * F v := by
+      hmulnk u v) = F u * F v := by
     funext t
-    exact scalarH1ToContinuous_inclusion_scalarHsMul g (by omega) u v t
+    exact scalarH1ToContinuous_inclusion_scalarHsMul g hnk u v t
   have hleft := congrFun (scalarH1ToContinuous_iteratedParameterDerivativeHs g hn k
-    (scalarHsMul g (n + k) (by simpa using (show 1 ≤ n + k by omega)) u v)) x
+    (scalarHsMul g (n + k) hmulnk u v)) x
   change E (iteratedParameterDerivativeHs g n k _) =
     iteratedDeriv k (F (scalarHsMul g (n + k)
-      (by simpa using (show 1 ≤ n + k by omega)) u v)) x at hleft
+      hmulnk u v)) x at hleft
   rw [hprod] at hleft
   rw [hleft, map_sum]
   rw [iteratedDeriv_mul (hreg u).contDiffAt (hreg v).contDiffAt,
@@ -130,14 +135,14 @@ theorem iteratedParameterDerivativeHs_scalarHsMul
   have hj : j.val ≤ k := by omega
   rw [map_smul]
   change _ = (k.choose (j : ℕ) : ℝ) *
-    C (scalarHsMul g n (by simpa using hn)
+    C (scalarHsMul g n hmuln
       (jet j.val hj u) (jet (k - j.val) (Nat.sub_le _ _) v)) x
-  rw [show C (scalarHsMul g n (by simpa using hn)
+  rw [show C (scalarHsMul g n hmuln
         (jet j.val hj u) (jet (k - j.val) (Nat.sub_le _ _) v)) x =
       C (jet j.val hj u) x * C (jet (k - j.val) (Nat.sub_le _ _) v) x from
         scalarH1ToContinuous_inclusion_scalarHsMul g hn _ _ _]
   rw [hjet j.val hj u x, hjet (k - j.val) (Nat.sub_le _ _) v x]
-  ring
+  simp only [smul_eq_mul, mul_assoc]
 
 end
 

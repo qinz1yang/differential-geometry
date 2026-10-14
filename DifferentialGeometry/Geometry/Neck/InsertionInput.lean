@@ -107,7 +107,7 @@ theorem controlledMetric_cylinder_lower (d : normalizedDatum g x₀ δ k) :
   constructor
   · apply sub_pos.mpr
     exact (Real.sqrt_lt d.precision_pos.le zero_le_one).mpr
-      (by simpa using d.precision_lt_one)
+      (by simpa only [one_mul, one_pow] using d.precision_lt_one)
   · intro q v
     have hl := (inner_bounds_of_metricDerivENormSupOn_lt
       ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (openCylinder δ⁻¹))
@@ -116,7 +116,7 @@ theorem controlledMetric_cylinder_lower (d : normalizedDatum g x₀ δ k) :
     apply le_trans _ hl
     apply mul_le_mul_of_nonneg_right _
       (metric_inner_self_nonneg (roundCylinderMetric (E := E3) (n := 2)) q.val v)
-    linarith [Real.le_sqrt_self_iff.mpr d.precision_lt_one.le]
+    exact sub_le_sub_left (Real.le_sqrt_self_iff.mpr d.precision_lt_one.le) 1
 
 end normalizedDatum
 end DifferentialGeometry.Geometry.Neck

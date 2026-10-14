@@ -210,9 +210,15 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
           (4 : ℝ) ^ (j + 1) * (K * S) := by
         have h4 : (4 : ℝ) ^ (j + 1) = 4 * (4 : ℝ) ^ j := by rw [pow_succ]; ring
         rw [h4]
-        nlinarith [hprodA, hprodB, hpow_nn,
-          mul_le_mul_of_nonneg_left hprodA hpow_nn,
-          mul_le_mul_of_nonneg_left hprodB hpow_nn]
+        calc
+          _ ≤ (2 : ℝ) * ((4 : ℝ) ^ j * (K * S)) +
+              (2 : ℝ) * ((4 : ℝ) ^ j * (K * S)) :=
+            add_le_add
+              (mul_le_mul_of_nonneg_left
+                (mul_le_mul_of_nonneg_left hprodA hpow_nn) (by norm_num))
+              (mul_le_mul_of_nonneg_left
+                (mul_le_mul_of_nonneg_left hprodB hpow_nn) (by norm_num))
+          _ = _ := by ring
       have htarget : (4 : ℝ) ^ (j + 1) * (K * S) =
           (4 : ℝ) ^ (j + 1) * gridWindowSum Φ.kappa p r (j + 1) *
             ∑ q ∈ Finset.range (p + (j + 1) + 1),

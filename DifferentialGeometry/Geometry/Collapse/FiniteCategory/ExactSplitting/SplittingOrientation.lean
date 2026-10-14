@@ -107,6 +107,55 @@ theorem mfderiv_val_comp_carrier
     (hφ.mdifferentiableAt one_ne_zero (x := s))
   exact congrArg (fun A => A v) h
 
+private theorem splittingFactor_derivative_injective_and_range
+    (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
+    (hr : 2 ≤ r)
+    (hnorm : ∀ (x : M) (v : TangentSpace I x),
+      ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))
+    (e : M ≃ᵢ WithLp 2 (F × Y)) (z : {x : M // (e x).fst = 0}) :
+    letI := splittingFactorChartedSpace g hr hnorm e
+    Injective (mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z) ∧
+      LinearMap.range
+          (mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) z).toLinearMap =
+        LinearMap.ker (mvfderiv I (fun y => (e y).fst) z.val).toLinearMap := by
+  let _ := splittingFactorChartedSpace g hr hnorm e
+  let _ := splittingFactor_isManifold_one g hr hnorm e
+  let _ : IsManifold I ((r : ℕ∞ω) + 2) M :=
+    IsManifold.of_le (by
+      rw [← WithTop.coe_ofNat, ← WithTop.coe_add, WithTop.coe_le_coe])
+  have h1 : (1 : ℕ∞ω) ≤ (r : ℕ∞ω) + 2 := le_add_left (by norm_num)
+  have hn : ((r : ℕ∞ω) + 2) ≠ 0 := ne_of_gt (zero_lt_one.trans_le h1)
+  have hinput := splitting_regularZero_input g hr hnorm e
+  exact ⟨RegularZero.injective_mfderiv_manifold_val hn (fun y : M => (e y).fst)
+      hinput.1 hinput.2 z,
+    RegularZero.range_mfderiv_manifold_val hn (fun y : M => (e y).fst) hinput.1 hinput.2 z⟩
+
+omit [FiniteDimensional ℝ E] [NeZero (finrank ℝ E)] in
+private theorem finrank_prod_eq_of_sum_equiv
+    (bF : Basis ιF ℝ F) (σ : ιF ⊕ Fin (finrank ℝ V) ≃ Fin (finrank ℝ E)) :
+    finrank ℝ (F × V) = finrank ℝ E := by
+  classical
+  let _ : Fintype ιF := by
+    let _ : Fintype (ιF ⊕ Fin (finrank ℝ V)) := Fintype.ofEquiv _ σ.symm
+    exact Fintype.ofInjective (Sum.inl : ιF → ιF ⊕ Fin (finrank ℝ V)) Sum.inl_injective
+  rw [Module.finrank_prod, Module.finrank_eq_card_basis bF]
+  simpa only [Fintype.card_sum, Fintype.card_fin] using Fintype.card_congr σ
+
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ V]
+  [NeZero (finrank ℝ E)] in
+private theorem splitFrame_eq_zero_of_projection
+    (X : F →L[ℝ] E) (D : V →L[ℝ] E) (dt : E →L[ℝ] F)
+    (hdtX : ∀ u, dt (X u) = u) (hdtD : ∀ v, dt (D v) = 0) (hinjD : Injective D)
+    (w : F × V) (hw : X w.1 + D w.2 = 0) : w = 0 := by
+  have hu : w.1 = 0 := by
+    have h := congrArg dt hw
+    rw [map_add, hdtX, hdtD, add_zero, map_zero] at h
+    exact h
+  have hv : w.2 = 0 := hinjD (by
+    rw [hu, map_zero, zero_add] at hw
+    exact hw.trans D.map_zero.symm)
+  exact Prod.ext hu hv
+
 omit [IsManifold IS ∞ S] in
 /-- **The frame `(u, v) ↦ X_u + dι dφ v` is bijective** for a carrier immersion of the right
 dimension. -/
@@ -123,52 +172,35 @@ theorem bijective_splittingFrame_carrier
     Bijective (ambientSplitFrame I IS (Subtype.val ∘ φ) (fun s => splittingFrame g e (φ s).val) s) := by
   let _ := splittingFactorChartedSpace g hr hnorm e
   let _ := splittingFactor_isManifold_one g hr hnorm e
-  obtain ⟨-, -, -, hinjι, hrange, -⟩ := exactSplitting_regularity g hr hnorm e
-  have hfin : Module.finrank ℝ (F × V) = Module.finrank ℝ E := by
-    classical
-    let _ : Fintype ιF := by
-      let _ : Fintype (ιF ⊕ Fin (finrank ℝ V)) := Fintype.ofEquiv _ σ.symm
-      exact Fintype.ofInjective (Sum.inl : ιF → ιF ⊕ Fin (finrank ℝ V)) Sum.inl_injective
-    rw [Module.finrank_prod, Module.finrank_eq_card_basis bF, ← Module.finrank_fin_fun ℝ
-      (n := finrank ℝ V), ← Module.finrank_fin_fun ℝ (n := finrank ℝ E)]
-    simp only [Module.finrank_fin_fun]
-    have h := Fintype.card_congr σ
-    simp only [Fintype.card_sum, Fintype.card_fin] at h
-    exact h
+  have hfin := finrank_prod_eq_of_sum_equiv bF σ
+  let dt : E →L[ℝ] F := mvfderiv I (fun y => (e y).fst) (φ s).val
+  let X : F →L[ℝ] E := splittingFrame g e (φ s).val
+  let D : V →L[ℝ] E := mfderiv IS I (Subtype.val ∘ φ) s
+  let Dι : P →L[ℝ] E :=
+    mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) (φ s)
+  let Dφ : V →L[ℝ] P := mfderiv IS IZ φ s
+  have hfacts := splittingFactor_derivative_injective_and_range g hr hnorm e (φ s)
+  have hinjι : Injective Dι := hfacts.1
+  have hdtX : ∀ u, dt (X u) = u := fun u =>
+    mvfderiv_splittingFrame g hr hnorm e (φ s).val u
+  have hD : ∀ v, D v = Dι (Dφ v) := fun v =>
+    mfderiv_val_comp_carrier g hr hnorm e φ hφ s v
+  have hrange' : LinearMap.range Dι.toLinearMap = LinearMap.ker dt.toLinearMap := hfacts.2
+  have hdtD : ∀ v, dt (D v) = 0 := by
+    intro v
+    have hmem : Dι (Dφ v) ∈ LinearMap.ker dt.toLinearMap :=
+      hrange' ▸ (show Dι (Dφ v) ∈ LinearMap.range Dι.toLinearMap from ⟨Dφ v, rfl⟩)
+    exact (congrArg dt (hD v)).trans hmem
+  have hinjD : Injective D := by
+    intro v w hvw
+    exact hinj s (hinjι ((hD v).symm.trans (hvw.trans (hD w))))
   have hinj' : Injective (ambientSplitFrame I IS (Subtype.val ∘ φ)
       (fun s => splittingFrame g e (φ s).val) s) := by
     rw [injective_iff_map_eq_zero]
     intro w hw
+    apply splitFrame_eq_zero_of_projection X D dt hdtX hdtD hinjD w
     rw [ambientSplitFrame_apply] at hw
-    let dt : E →L[ℝ] F := mvfderiv I (fun y => (e y).fst) (φ s).val
-    have hdtX : dt (splittingFrame g e (φ s).val w.1 : E) = w.1 :=
-      mvfderiv_splittingFrame g hr hnorm e (φ s).val w.1
-    have hD := mfderiv_val_comp_carrier g hr hnorm e φ hφ s w.2
-    have hdtD : dt (mfderiv IS I (Subtype.val ∘ φ) s w.2 : E) = 0 := by
-      have hmem : mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) (φ s)
-          (mfderiv IS IZ φ s w.2) ∈ LinearMap.range
-            (mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) (φ s)).toLinearMap :=
-        ⟨_, rfl⟩
-      rw [hrange (φ s)] at hmem
-      exact (congrArg dt hD).trans hmem
-    let X0 : E := splittingFrame g e (φ s).val w.1
-    let D0 : E := mfderiv IS I (Subtype.val ∘ φ) s w.2
-    change X0 + D0 = 0 at hw
-    have h0 : dt (X0 + D0) = 0 := (congrArg dt hw).trans dt.map_zero
-    rw [map_add, hdtX, hdtD, add_zero] at h0
-    have ha : D0 = 0 := by
-      have hX : X0 = 0 := by
-        change (splittingFrame g e (φ s).val w.1 : E) = 0
-        rw [h0, map_zero]
-      rw [hX, zero_add] at hw
-      exact hw
-    have h3 : mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) (φ s)
-        (mfderiv IS IZ φ s w.2) =
-        mfderiv IZ I (Subtype.val : {x : M // (e x).fst = 0} → M) (φ s) 0 :=
-      hD.symm.trans (ha.trans (map_zero _).symm)
-    have h4 : mfderiv IS IZ φ s w.2 = 0 := hinjι (φ s) h3
-    have h5 : w.2 = 0 := hinj s (h4.trans (map_zero _).symm)
-    exact Prod.ext h0 h5
+    exact hw
   exact ⟨hinj', (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp hinj'⟩
 
 /-- **LFR11, orientation clause (general rank), on a smooth carrier.** An orientation of `M` and

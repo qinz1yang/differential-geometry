@@ -440,73 +440,18 @@ theorem metricEnergy_min_dist_le (μ : ι -> Real) (points : ι -> X) {q qstar :
     (hmin : ∀ y : X, metricEnergy μ points q ≤ metricEnergy μ points y) :
     dist q qstar ≤ 2 * ε := by
   classical
-  set S : Real := ∑ i : ι, μ i
-  have hS_def : S = ∑ i : ι, μ i := rfl
-  have hS_pos : 0 < S := by
-    rcases hμ_pos with ⟨i₀, hi₀⟩
-    exact Finset.sum_pos' (fun i _ => hμ_nonneg i)
-      ⟨i₀, Finset.mem_univ i₀, hi₀⟩
-  have hupper_sum :
-      (∑ i : ι, μ i * dist qstar (points i) ^ 2) ≤ ∑ i : ι, μ i * ε ^ 2 := by
-    refine Finset.sum_le_sum ?_
-    intro i _
-    have hsq : dist qstar (points i) ^ 2 ≤ ε ^ 2 :=
-      (sq_le_sq₀ dist_nonneg hε).mpr (hpts i)
-    exact mul_le_mul_of_nonneg_left hsq (hμ_nonneg i)
-  have henergy_upper : metricEnergy μ points qstar ≤ (1 / 2 : Real) * S * ε ^ 2 := by
-    calc
-      metricEnergy μ points qstar =
-          (1 / 2 : Real) * ∑ i : ι, μ i * dist qstar (points i) ^ 2 := rfl
-      _ ≤ (1 / 2 : Real) * (∑ i : ι, μ i * ε ^ 2) :=
-          mul_le_mul_of_nonneg_left hupper_sum (by norm_num : (0 : Real) ≤ 1 / 2)
-      _ = (1 / 2 : Real) * S * ε ^ 2 := by
-          rw [← Finset.sum_mul, ← hS_def]
-          ring
-  by_cases hcase : ε ≤ dist q qstar
-  · have hdelta_nonneg : 0 ≤ dist q qstar - ε := sub_nonneg.mpr hcase
-    have hdist_lower : ∀ i : ι, dist q qstar - ε ≤ dist q (points i) := by
-      intro i
-      have htri : dist q qstar ≤ dist q (points i) + dist (points i) qstar :=
-        dist_triangle q (points i) qstar
-      have hptsi : dist (points i) qstar ≤ ε := by
-        simpa [dist_comm] using hpts i
-      linarith
-    have hlower_sum :
-        ∑ i : ι, μ i * (dist q qstar - ε) ^ 2 ≤
-          ∑ i : ι, μ i * dist q (points i) ^ 2 := by
-      refine Finset.sum_le_sum ?_
-      intro i _
-      have hsq : (dist q qstar - ε) ^ 2 ≤ dist q (points i) ^ 2 :=
-        (sq_le_sq₀ hdelta_nonneg dist_nonneg).mpr (hdist_lower i)
-      exact mul_le_mul_of_nonneg_left hsq (hμ_nonneg i)
-    have henergy_lower :
-        (1 / 2 : Real) * S * (dist q qstar - ε) ^ 2 ≤ metricEnergy μ points q := by
-      calc
-        (1 / 2 : Real) * S * (dist q qstar - ε) ^ 2 =
-            (1 / 2 : Real) * (∑ i : ι, μ i * (dist q qstar - ε) ^ 2) := by
-              rw [← Finset.sum_mul, ← hS_def]
-              ring
-        _ ≤ (1 / 2 : Real) * (∑ i : ι, μ i * dist q (points i) ^ 2) :=
-            mul_le_mul_of_nonneg_left hlower_sum
-              (by norm_num : (0 : Real) ≤ 1 / 2)
-        _ = metricEnergy μ points q := rfl
-    have hcoef_pos : 0 < (1 / 2 : Real) * S :=
-      mul_pos (by norm_num : (0 : Real) < 1 / 2) hS_pos
-    have hsquares : (dist q qstar - ε) ^ 2 ≤ ε ^ 2 := by
-      have hcombined :
-          (1 / 2 : Real) * S * (dist q qstar - ε) ^ 2 ≤
-            (1 / 2 : Real) * S * ε ^ 2 :=
-        le_trans henergy_lower (le_trans (hmin qstar) henergy_upper)
-      have hcombined' :
-          ((1 / 2 : Real) * S) * (dist q qstar - ε) ^ 2 ≤
-            ((1 / 2 : Real) * S) * ε ^ 2 := by
-        simpa [mul_assoc] using hcombined
-      exact le_of_mul_le_mul_left hcombined' hcoef_pos
-    have hdelta_le : dist q qstar - ε ≤ ε :=
-      (sq_le_sq₀ hdelta_nonneg hε).mp hsquares
-    linarith
-  · have hd_le : dist q qstar ≤ ε := le_of_not_ge hcase
-    linarith
+  by_contra hdist
+  have hdist_lt : 2 * ε < dist q qstar := lt_of_not_ge hdist
+  have hε_lt : ε < dist q qstar / 2 := by
+    linarith only [hdist_lt]
+  have hr : 0 < dist q qstar / 2 := lt_of_le_of_lt hε hε_lt
+  have hpts_lt : ∀ i : ι, dist qstar (points i) < dist q qstar / 2 :=
+    fun i => lt_of_le_of_lt (hpts i) hε_lt
+  have hfar : 2 * (dist q qstar / 2) ≤ dist qstar q := by
+    rw [dist_comm qstar q]
+    linarith only
+  exact (not_lt_of_ge (hmin qstar))
+    (metricEnergy_lt_far μ points hr hpts_lt hfar hμ_nonneg hμ_pos)
 
 end Metric
 

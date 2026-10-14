@@ -59,6 +59,80 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
+private theorem closed_event_restart_weight_nonneg (A : ℝ) (hA : 1 ≤ A) :
+    0 ≤ DifferentialGeometry.Analysis.SingularBarrier.bound
+      (2 * A + 160 * DifferentialGeometry.Analysis.CutoffProfile.derivBound ^ 2 + 3 / 40) := by
+  apply DifferentialGeometry.Analysis.SingularBarrier.bound_nonneg
+  nlinarith only [hA, sq_nonneg DifferentialGeometry.Analysis.CutoffProfile.derivBound]
+
+private theorem closed_event_restart_weight_bounds (C k r : ℝ)
+    (hC : 0 ≤ C) (hk : 0 < k) (hr : 0 < r) (hkhalf : k ^ 2 < r ^ 2 / 2) :
+    C * k ^ 2 / r ^ 2 + 32 * k / r ≤ C / 2 + 32 / Real.sqrt 2 ∧
+      3 ≤ Real.exp (C / 2 + 32 / Real.sqrt 2) + 1 := by
+  have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
+  have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have hsqrt2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hkr : k / r ≤ 1 / Real.sqrt 2 := by
+    apply (div_le_div_iff₀ hr hsqrt).mpr
+    have hsq : (k * Real.sqrt 2) ^ 2 ≤ r ^ 2 := by
+      rw [mul_pow, hsqrt2]
+      nlinarith only [hkhalf.le]
+    simpa only [one_mul] using
+      (sq_le_sq₀ (mul_nonneg hk.le hsqrt.le) hr.le).mp hsq
+  have hquad : C * k ^ 2 / r ^ 2 ≤ C / 2 := by
+    apply (div_le_iff₀ hr2).mpr
+    have hh := mul_le_mul_of_nonneg_left hkhalf.le hC
+    nlinarith only [hh]
+  have hlin : 32 * k / r ≤ 32 / Real.sqrt 2 := by
+    simpa only [← mul_div_assoc, mul_one] using
+      mul_le_mul_of_nonneg_left hkr (by norm_num : (0 : ℝ) ≤ 32)
+  refine ⟨add_le_add hquad hlin, ?_⟩
+  have hrootle : Real.sqrt 2 ≤ 2 := by nlinarith only [hsqrt2, hsqrt.le]
+  have hlinlo : 2 ≤ 32 / Real.sqrt 2 :=
+    (le_div_iff₀ hsqrt).mpr (by linarith only [hrootle])
+  have he := Real.add_one_le_exp (C / 2 + 32 / Real.sqrt 2)
+  linarith only [he, hC, hlinlo]
+
+private theorem closed_event_restart_upper_continuous (C r : ℝ) :
+    Continuous (fun w : ℝ =>
+      2 * r * w * Real.exp (C * w ^ (2 : ℕ) / r ^ (2 : ℕ) + 32 * w / r)) := by
+  fun_prop
+
+private theorem closed_event_restart_normalized_bound (C k r value : ℝ)
+    (hk : 0 < k)
+    (hvalue : value ≤ 2 * r * k * Real.exp (C * k ^ 2 / r ^ 2 + 32 * k / r)) :
+    Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * value / k ≤ 2 * r := by
+  have hExpCancel : Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) *
+      Real.exp (C * k ^ 2 / r ^ 2 + 32 * k / r) = 1 := by
+    rw [← Real.exp_add]
+    convert Real.exp_zero using 1
+    ring
+  apply (div_le_iff₀ hk).mpr
+  calc
+    Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) * value ≤
+        Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) *
+          (2 * r * k * Real.exp (C * k ^ 2 / r ^ 2 + 32 * k / r)) :=
+      mul_le_mul_of_nonneg_left hvalue (Real.exp_pos _).le
+    _ = 2 * r * k := by
+      calc
+        _ = (2 * r * k) * (Real.exp (-C * k ^ 2 / r ^ 2 - 32 * k / r) *
+          Real.exp (C * k ^ 2 / r ^ 2 + 32 * k / r)) := by ring
+        _ = _ := by rw [hExpCancel, mul_one]
+
+private theorem closed_event_restart_recent_clock (t k r : ℝ)
+    (hhalf : k ^ 2 ≤ r ^ 2 / 2) (hT : 2 * r ^ 2 < t) :
+    t / 2 < t - k ^ 2 := by
+  linarith only [hhalf, hT, sq_nonneg r]
+
+private theorem closed_event_restart_quality_request_eq
+    (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
+    (n : ℕ) (r : ℝ) (hr : 0 < r) :
+    preparedSpatialPhysicalQualityRequest request n r =
+      request (preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ n) *
+        Real.sqrt (2 * (3 : ℝ) ^ n))
+        (Real.sqrt ((3 : ℝ) ^ n)) (r / 100) ((r ^ 2)⁻¹) 1 := by
+  simp only [preparedSpatialPhysicalQualityRequest, ite_eq_left hr]
+
 /-- The same saved callbacks and the same selected raw family pass one
 positive-clock event. This bridge makes no new class, request, history or flow choice. -/
 private theorem closed_event_weighted_restart_of_query_support
@@ -465,45 +539,18 @@ private theorem closed_event_weighted_restart_of_query_support
     i hl hevent hentry hclockEnd Cweight Dweight M m f hpreceding
   have hk : 0 < k := ha.trans hak
   have hb : 0 < b := hk.trans hkb
-  have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
   have hkSq : k ^ 2 < b ^ 2 := pow_lt_pow_left₀ hkb hk.le two_ne_zero
   have hkhalf : k ^ 2 < r ^ 2 / 2 := hkSq.trans_le hbhalf
-  have hC : 0 ≤ Cweight := by
-    apply DifferentialGeometry.Analysis.SingularBarrier.bound_nonneg
-    nlinarith only [hA, sq_nonneg DifferentialGeometry.Analysis.CutoffProfile.derivBound]
-  have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
-  have hsqrt2 : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  have hkr : k / r ≤ 1 / Real.sqrt 2 := by
-    apply (div_le_div_iff₀ hr hsqrt).mpr
-    have hsq : (k * Real.sqrt 2) ^ 2 ≤ r ^ 2 := by
-      rw [mul_pow, hsqrt2]
-      nlinarith only [hkhalf.le]
-    simpa only [one_mul] using
-      (sq_le_sq₀ (mul_nonneg hk.le hsqrt.le) hr.le).mp hsq
-  have hquad : Cweight * k ^ 2 / r ^ 2 ≤ Cweight / 2 := by
-    apply (div_le_iff₀ hr2).mpr
-    have hh := mul_le_mul_of_nonneg_left hkhalf.le hC
-    nlinarith only [hh]
-  have hlin : 32 * k / r ≤ 32 / Real.sqrt 2 := by
-    simpa only [← mul_div_assoc, mul_one] using
-      mul_le_mul_of_nonneg_left hkr (by norm_num : (0 : ℝ) ≤ 32)
-  have hchi : Cweight * k ^ 2 / r ^ 2 + 32 * k / r ≤
-      Cweight / 2 + 32 / Real.sqrt 2 := add_le_add hquad hlin
-  have hDthree : 3 ≤ Dweight := by
-    have hrootle : Real.sqrt 2 ≤ 2 := by nlinarith only [hsqrt2, hsqrt.le]
-    have hlinlo : 2 ≤ 32 / Real.sqrt 2 :=
-      (le_div_iff₀ hsqrt).mpr (by linarith only [hrootle])
-    have he := Real.add_one_le_exp (Cweight / 2 + 32 / Real.sqrt 2)
-    dsimp only [Dweight]
-    linarith only [he, hC, hlinlo]
+  have hC : 0 ≤ Cweight := closed_event_restart_weight_nonneg A hA
+  obtain ⟨hchi, hDthree⟩ := closed_event_restart_weight_bounds Cweight k r hC hk hr hkhalf
   let upper : ℝ → ℝ := fun w => 2 * r * w *
     Real.exp (Cweight * w ^ (2 : ℕ) / r ^ (2 : ℕ) + 32 * w / r)
-  have hupper : ContinuousAt upper k := by
-    dsimp only [upper]
-    fun_prop
-  have hbudget : upper k ≤ 2 * r * k * Dweight := by
-    apply mul_le_mul_of_nonneg_left _ (by positivity : 0 ≤ 2 * r * k)
-    exact (Real.exp_le_exp.mpr hchi).trans (by dsimp only [Dweight]; linarith)
+  have hupper : ContinuousAt upper k :=
+    (closed_event_restart_upper_continuous Cweight r).continuousAt
+  have hbudget : upper k ≤ 2 * r * k * Dweight :=
+    mul_le_mul_of_nonneg_left
+      ((Real.exp_le_exp.mpr hchi).trans (le_add_of_nonneg_right zero_le_one))
+      (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hr.le) hk.le)
   obtain ⟨hfixed, hscalarInitial⟩ := hInitialData n
   obtain ⟨_hfPost, qEnd, L, mEvent, hMk, hWmin, hMinimum, hCost,
     hInside, hMargin, hmPositive, hmUpper, _hmBudget, hLbound, _hLstrict⟩ :=
@@ -539,9 +586,8 @@ private theorem closed_event_weighted_restart_of_query_support
     hscalar j.val _ (H.mapsTo_regularizedStage_Ioo t.val 0 k j.val hs) y
   have hCostC1 := H.regularizedCost_eq_regularizedC1Cost i.succ (H.activeStage t) hl
     t.val (3 / a₀) 0 k hupperDomain hscalarClock x qEnd
-  have hfiniteC1 : H.regularizedC1Cost i.succ (H.activeStage t) hl t.val 0 k x qEnd ≠ ⊤ := by
-    rw [← hCostC1, hCost]
-    exact WithTop.coe_ne_top
+  have hfiniteC1 : H.regularizedC1Cost i.succ (H.activeStage t) hl t.val 0 k x qEnd ≠ ⊤ :=
+    fun htop => WithTop.coe_ne_top ((hCostC1.symm.trans hCost).symm.trans htop)
   obtain ⟨gamma, hC1, hInt, hPole, hEnd, hNodes, hSumC1⟩ :=
     H.exists_regularizedC1Cost_minimizer_of_ne_top i.succ (H.activeStage t) hl
       t.val (3 / a₀) 0 k hupperDomain hscalarClock x qEnd hfiniteC1
@@ -555,11 +601,12 @@ private theorem closed_event_weighted_restart_of_query_support
     apply WithTop.coe_injective
     exact hSumC1.trans (hCostC1.symm.trans hCost)
   have hAction : H.regularizedExtendedAction i.succ (H.activeStage t)
-      t.val (3 / a₀) 0 k gamma = (L : WithTop ℝ) := by
-    rw [H.regularizedExtendedAction_eq_sum_action i.succ (H.activeStage t)
+      t.val (3 / a₀) 0 k gamma = (L : WithTop ℝ) :=
+    (H.regularizedExtendedAction_eq_sum_action i.succ (H.activeStage t)
       (le_refl 0) hk.le hupperIcc hpast gamma hInt (fun j => by
         filter_upwards [ae_restrict_mem measurableSet_Ioo] with s hs
-        exact hscalarClock j s hs (gamma j s)), hSum]
+        exact hscalarClock j s hs (gamma j s))).trans
+      (congrArg (fun value : ℝ => (value : WithTop ℝ)) hSum)
   let nodeA : Fin H.eventCount → ℝ := fun j =>
     preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ (block n j)) *
       Real.sqrt (2 * (3 : ℝ) ^ (block n j))
@@ -601,12 +648,12 @@ private theorem closed_event_weighted_restart_of_query_support
   let req := request (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i)
   obtain ⟨_hεpos, hεsmall, _hDpos, hDlarge, _hOrderFour, _hδpos⟩ :=
     hRequest (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i) hE hR hQ hRho
+  have hReqFull := closed_event_restart_quality_request_eq request blockIndex
+    (radii blockIndex) (hRadiiPos blockIndex)
   have hReq : εcut blockIndex = req.1 ∧ Dcut blockIndex = req.2.1 ∧
-      mcut blockIndex = req.2.2.1 := by
-    simpa only [εcut, Dcut, mcut, preparedSpatialPhysicalQualityRequest,
-      ite_eq_left (hRadiiPos blockIndex), req, nodeA, nodeE, nodeR, nodeQ, nodeRho, blockIndex]
-      using (show εcut blockIndex = εcut blockIndex ∧ Dcut blockIndex = Dcut blockIndex ∧
-        mcut blockIndex = mcut blockIndex from ⟨rfl, rfl, rfl⟩)
+      mcut blockIndex = req.2.2.1 :=
+    ⟨congrArg Prod.fst hReqFull, congrArg (fun a => a.2.1) hReqFull,
+      congrArg (fun a => a.2.2.1) hReqFull⟩
   have hCapRadius : req.2.1 ≤ Dcap := hReq.2.1.symm.le.trans hRawRadius
   have hCapOrder : req.2.2.1 ≤ ncap := hReq.2.2.symm.le.trans hRawOrder
   have hCapAccuracy : εcap ≤ req.1 := hRawAccuracy.trans hReq.1.le
@@ -616,7 +663,7 @@ private theorem closed_event_weighted_restart_of_query_support
     (H.time_strictMono.monotone hl).trans (H.activeStage_time_le t)
   have hRecent : t.val / 2 < H.time i.succ := by
     rw [← hevent]
-    nlinarith only [hkhalf.le, hT]
+    exact closed_event_restart_recent_clock t.val k r hkhalf.le hT
   have hForward := hRadiusForward blockIndex nativeIndex
   have hReserve : radii blockIndex ≤ q.neckRadius t.val := by
     rw [← hRadiiNext blockIndex]
@@ -655,7 +702,8 @@ private theorem closed_event_weighted_restart_of_query_support
       H.stageRegularizedAction j.val t.val (gamma j)
         (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val k j.val)) ≤ nodeA i := by
     rw [hSum]
-    exact hLbound.trans (by nlinarith only [hFitNode, hr.le])
+    exact hLbound.trans
+      ((mul_le_mul_of_nonneg_right (sub_le_self Dweight (by norm_num)) hr.le).trans hFitNode)
   obtain ⟨hfSeed, O, z, hOin, hOout, hzout, hOoutside, hzoutside⟩ :=
     DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows
       H q (records n)
@@ -683,7 +731,7 @@ private theorem closed_event_weighted_restart_of_query_support
       O z hOin hOoutside hzoutside L hInsideEvent hCostEvent hContact
   have hIncomingClock : t.val - b ^ 2 ∈ Ioo (H.time i.castSucc) (H.stageEndTime i.castSucc) := by
     rw [H.stageEndTime_castSucc, ← hevent]
-    exact ⟨hclockEnd, by linarith only [hkSq]⟩
+    exact ⟨hclockEnd, sub_lt_sub_left hkSq t.val⟩
   obtain ⟨hDataB, hFitB⟩ := hPhysical n t x r A b rhoTest hr hA hb.le hbhalf hT
     hAccuracy htest hTestScale i.castSucc (i.castSucc_le_succ.trans hl)
     (H.mem_stageDomain_of_mem_Ioo hIncomingClock)
@@ -695,28 +743,11 @@ private theorem closed_event_weighted_restart_of_query_support
       exact Nat.add_le_add_right hij 1
     exact hIncomingClock.2.le.trans
       (by simpa only [H.stageEndTime_castSucc] using H.time_strictMono.monotone hindices)
-  have hmAt : m k = mEvent := by
-    dsimp only [m, M]
-    rw [hMk, WithTop.untopD_coe]
+  have hmAt : m k = mEvent :=
+    congrArg (fun value : WithTop ℝ => value.untopD 0) hMk
   have hNormalized : f k ≤ 2 * r := by
-    have hExpCancel : Real.exp (-Cweight * k ^ 2 / r ^ 2 - 32 * k / r) *
-        Real.exp (Cweight * k ^ 2 / r ^ 2 + 32 * k / r) = 1 := by
-      rw [← Real.exp_add]
-      convert Real.exp_zero using 1
-      ring
-    dsimp only [f]
-    rw [hmAt]
-    apply (div_le_iff₀ hk).mpr
-    calc
-      Real.exp (-Cweight * k ^ 2 / r ^ 2 - 32 * k / r) * mEvent ≤
-          Real.exp (-Cweight * k ^ 2 / r ^ 2 - 32 * k / r) * upper k :=
-        mul_le_mul_of_nonneg_left hmUpper (Real.exp_pos _).le
-      _ = 2 * r * k := by
-        dsimp only [upper]
-        calc
-          _ = (2 * r * k) * (Real.exp (-Cweight * k ^ 2 / r ^ 2 - 32 * k / r) *
-            Real.exp (Cweight * k ^ 2 / r ^ 2 + 32 * k / r)) := by ring
-          _ = _ := by rw [hExpCancel, mul_one]
+    exact closed_event_restart_normalized_bound Cweight k r (m k) hk
+      (hmAt.symm ▸ hmUpper)
   have hRestart :=
     DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.traced_weighted_minimum_restarts_on_fixed_incoming_stage
     a₀ constants.Ctime ha₀ request H q (records n)
@@ -726,14 +757,13 @@ private theorem closed_event_weighted_restart_of_query_support
     hclockEnd nodeA nodeE nodeR nodeQ nodeRho
     (fun j hf hj => hDataB j (hf.trans j.castSucc_le_succ) hj (hStart j hf))
     (fun j hf hj => hFitB j (hf.trans j.castSucc_le_succ) hj (hStart j hf)) hNormalized
-  refine ⟨hfSeed, qEnd, L, mEvent, hMk, hWmin, hMinimum, hCost, hInside,
+  exact ⟨hfSeed, qEnd, L, mEvent, hMk, hWmin, hMinimum, hCost, hInside,
     hMargin, hmPositive, hmUpper, hLbound, gamma, hC1, hAC, hInt, hPole, hEnd,
     hNodes, hSum, hAction, nativeIndex, hIndex, hBirth, caps, hCanonical,
-    hCapSmall, hCapLarge, (fun c => (hCapIdentity c).1), ?_, O, z, hOin,
+    hCapSmall, hCapLarge, (fun c => (hCapIdentity c).1),
+    (fun c => ⟨cNative c, (hCapIdentity c).2⟩), O, z, hOin,
     hOout, hzEnd, hOoutside, hzoutside, hFiniteK, hmKpos, hNormalized,
     hUpperSemi Cweight, hRestart.1, hRestart.2.1, hRestart.2.2⟩
-  intro c
-  exact ⟨cNative c, (hCapIdentity c).2⟩
 
 private theorem closed_event_weighted_restart_of_fixed_saved_data
     (P : OrientedThreeStage.{u}) (g : P.Metric)

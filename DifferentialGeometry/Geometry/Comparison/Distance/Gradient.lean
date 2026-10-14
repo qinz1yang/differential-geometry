@@ -237,8 +237,7 @@ theorem dist_grad_radial
             ((1 - s₀) * 1 + s₀) := by
         simpa only [z, uTail] using htail
       _ = intrinsicGeodesic (I := I) g hEnorm p a 1 := by
-        congr 1
-        ring
+        rw [mul_one, sub_add_cancel]
       _ = x := by rfl
   have htail_no :
       ¬ IsConjVec (I := I) g hEnorm z.proj (uTail : E) := by
@@ -251,8 +250,7 @@ theorem dist_grad_radial
     simpa only [z₁, w] using
       (not_congr (conjVec_reverse (I := I) g hEnorm z.proj uTail)).mp htail_no
   have hspeed_z : g.inner z.proj z.snd z.snd = g.inner p a a := by
-    convert intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p a s₀ using 1 ;
-      rfl
+    exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p a s₀
   have hzvel0 : z.snd ≠ 0 := by
     intro hz0
     have : 0 < g.inner z.proj z.snd z.snd := hspeed_z.symm ▸ ha_pos
@@ -263,8 +261,7 @@ theorem dist_grad_radial
   have hspeed_tail :
       g.inner z₁.proj z₁.snd z₁.snd =
         g.inner z.proj uTail uTail := by
-    convert intrinsicGeodesic_speedSq_eq (I := I) g hEnorm z.proj uTail 1 using 1 ;
-      rfl
+    exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm z.proj uTail 1
   have hz₁vel0 : z₁.snd ≠ 0 := by
     intro hz0
     have hpos : 0 < g.inner z.proj uTail uTail :=
@@ -330,7 +327,7 @@ theorem dist_grad_radial
     exact hlenx.symm
   have hsum_q : U q + V q = ρ z₁.proj := by
     rw [hUq, hρq_scale, hVq, hρz₁]
-    ring
+    rw [← add_mul, ← add_sub_assoc, add_sub_cancel_left, one_mul]
   have hupper : ∀ᶠ y in 𝓝 q, ρ y ≤ U y := by
     filter_upwards [Bp.hom.open_target.mem_nhds hqBp] with y hy
     have hrad : 0 ≤ U y := Real.sqrt_nonneg _
@@ -347,12 +344,13 @@ theorem dist_grad_radial
       simpa only [V, ENNReal.toReal_ofReal hrad] using hmreal
     have htri := edist_toReal_tri (I := I) p y z₁.proj
     dsimp only [ρ]
-    linarith
+    exact sub_le_iff_le_add.mpr
+      (htri.trans (add_le_add le_rfl hyV))
   have hmin : IsLocalMin (fun y : M => U y + V y) q := by
     change ∀ᶠ y in 𝓝 q, U q + V q ≤ U y + V y
     filter_upwards [hlower, hupper] with y hly huy
     rw [hsum_q]
-    linarith
+    exact (sub_le_iff_le_add.mp hly).trans (add_le_add huy le_rfl)
   have hsum_diff : MDifferentiableAt I 𝓘(Real, Real)
       (fun y : M => U y + V y) q := hUdiff.add hVdiff
   have hsum_zero : mfderiv I 𝓘(Real, Real)
@@ -394,7 +392,7 @@ theorem dist_grad_radial
     apply hasMFDerivAt_of_le hLhas hUhas
     · dsimp only [L]
       rw [← hsum_q, hUq]
-      ring
+      exact add_sub_cancel_right _ _
     · exact hUq.symm
     · filter_upwards [hlower, hupper] with y hly huy
       exact ⟨hly, huy⟩

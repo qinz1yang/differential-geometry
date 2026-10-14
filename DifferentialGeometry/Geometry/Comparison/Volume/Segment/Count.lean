@@ -278,16 +278,21 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
         ENNReal.ofReal_add hmr.le hmr.le]
       exact hle
     have hr2 : r ≤ 2 * (m * r) :=
-      (ENNReal.ofReal_le_ofReal_iff (by linarith [hmr])).mp hle2
-    nlinarith [hr2, mul_pos (show (0 : ℝ) < 1 / 2 - m by linarith) hr]
+      (ENNReal.ofReal_le_ofReal_iff (by linarith only [hmr])).mp hle2
+    nlinarith only [hr2, mul_pos (show (0 : ℝ) < 1 / 2 - m by linarith only [hm]) hr]
   · rw [not_lt] at hm
     rcases J.eq_empty_or_nonempty with hJe | hJne
     · subst hJe; simp
-    have hm0 : 0 < m := by linarith
-    have hs_pos : (0 : ℝ) < r / 2 := by linarith
-    have hR'_pos : (0 : ℝ) < (4 * m + 2) * r := by nlinarith
-    have hbigR_pos : (0 : ℝ) < (m + 1 / 2) * r := by nlinarith
-    have hsR' : r / 2 ≤ (4 * m + 2) * r := by nlinarith
+    have hm0 : 0 < m := by linarith only [hm]
+    have hs_pos : (0 : ℝ) < r / 2 := by linarith only [hr]
+    have hR'_pos : (0 : ℝ) < (4 * m + 2) * r :=
+      mul_pos (by linarith only [hm]) hr
+    have hbigR_pos : (0 : ℝ) < (m + 1 / 2) * r :=
+      mul_pos (by linarith only [hm]) hr
+    have hsR' : r / 2 ≤ (4 * m + 2) * r := by
+      calc r / 2 = (1 / 2 : ℝ) * r := by ring
+        _ ≤ (4 * m + 2) * r :=
+          mul_le_mul_of_nonneg_right (by linarith only [hm]) hr.le
     have hvs_pos : 0 < hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) :=
       hyperbolicRadialVolume_pos hq hs_pos
     have hvR'_pos : 0 < hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r) :=
@@ -329,7 +334,9 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
             exact hJz j hj)
           (mul_nonneg hm0.le hr.le) hbigR_pos.le).trans
           (edistBall_mono (I := I) (centers j) ?_)
-        nlinarith
+        calc m * r + (m + 1 / 2) * r = (2 * m + 1 / 2) * r := by ring
+          _ ≤ (4 * m + 2) * r :=
+            mul_le_mul_of_nonneg_right (by linarith only [hm]) hr.le
       have hmono_big : μ big
           ≤ μ {y : M | riemannianEDist I (centers j) y < ENNReal.ofReal ((4 * m + 2) * r)} :=
         measure_mono hsub_big
@@ -385,14 +392,15 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
       have hRs : (4 * m + 2) * r / (r / 2 / 2) = 16 * m + 8 := by
         field_simp; ring
       have hcap8 : (4 * m + 2) * r ≤ 8 * r0 := by
-        nlinarith [hcap, mul_nonneg (show (0 : ℝ) ≤ m - 1 / 2 by linarith) hr.le]
+        nlinarith only [hcap,
+          mul_nonneg (show (0 : ℝ) ≤ m - 1 / 2 by linarith only [hm]) hr.le]
       have hqfr : (0 : ℝ) ≤ q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) :=
         mul_nonneg hq (Nat.cast_nonneg _)
       have hexp_le :
           Real.exp (q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * ((4 * m + 2) * r))
             ≤ Real.exp (8 * q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * r0) := by
         apply Real.exp_le_exp.mpr
-        nlinarith [mul_le_mul_of_nonneg_left hcap8 hqfr]
+        nlinarith only [mul_le_mul_of_nonneg_left hcap8 hqfr]
       have hcoef_le :
           Real.exp (q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * ((4 * m + 2) * r))
               * ((4 * m + 2) * r / (r / 2 / 2)) ^ (Module.finrank ℝ E - 1 + 1)
@@ -402,7 +410,7 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
               * (16 * m + 8) ^ Module.finrank ℝ E
             ≤ Real.exp (8 * q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * r0)
                 * (16 * m + 8) ^ Module.finrank ℝ E :=
-              mul_le_mul_of_nonneg_right hexp_le (pow_nonneg (by linarith) _)
+              mul_le_mul_of_nonneg_right hexp_le (pow_nonneg (by linarith only [hm]) _)
           _ ≤ (segmentImult (Module.finrank ℝ E) q r0 m : ℝ) := le_segmentImult _ _ _ _
       calc hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
           ≤ Real.exp (q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) * ((4 * m + 2) * r))
@@ -414,7 +422,7 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
     have hNvs : hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r)
         < ((segmentImult (Module.finrank ℝ E) q r0 m : ℝ) + 1)
           * hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (r / 2) := by
-      nlinarith [hvs_pos, hratio]
+      exact lt_of_le_of_lt hratio (mul_lt_mul_of_pos_right (lt_add_one _) hvs_pos)
     have hlt : (μ big).toReal <
         ((segmentImult (Module.finrank ℝ E) q r0 m + 1 : ℕ) : ℝ) * L := by
       have hexp : ((segmentImult (Module.finrank ℝ E) q r0 m + 1 : ℕ) : ℝ) * L
@@ -423,7 +431,7 @@ theorem segmentBall_card [ConnectedSpace M] [PseudoEMetricSpace M]
               / hyperbolicRadialVolume q (Module.finrank ℝ E - 1) ((4 * m + 2) * r) := by
         rw [hL]; push_cast; ring
       rw [hexp, lt_div_iff₀ hvR'_pos]
-      nlinarith [mul_lt_mul_of_pos_left hNvs hU_pos]
+      nlinarith only [mul_lt_mul_of_pos_left hNvs hU_pos]
     exact card_le_of_mul_lt hL_pos hle hlt
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

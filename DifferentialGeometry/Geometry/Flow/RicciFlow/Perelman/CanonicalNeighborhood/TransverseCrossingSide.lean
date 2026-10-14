@@ -344,73 +344,75 @@ private theorem zmod_two_eq_add_card_of_between (F : Finset ℝ) (a b : ℝ)
           have hTne : T ≠ s := (Finset.mem_erase.mp hTmem).1
           have hsT : s < T := lt_of_le_of_ne (hsmin T hTmemG) (Ne.symm hTne)
           have hTv : T < v := (Finset.mem_filter.mp hTmemG).2.2
-          have hpos : 0 < min ε' (T - s) := lt_min hε' (by linarith)
+          have hpos : 0 < min ε' (T - s) := lt_min hε' (sub_pos.mpr hsT)
           have hltε : min ε' (T - s) / 2 < ε' := by
             have h1 : min ε' (T - s) ≤ ε' := min_le_left _ _
-            linarith
+            linarith only [hpos, h1]
           have hltT : min ε' (T - s) / 2 < T - s := by
             have h1 : min ε' (T - s) ≤ T - s := min_le_right _ _
-            linarith
-          refine ⟨s + min ε' (T - s) / 2, by linarith, by linarith,
-            by linarith, ?_, ?_⟩
+            linarith only [hpos, h1]
+          refine ⟨s + min ε' (T - s) / 2, by linarith only [hpos],
+            by linarith only [hltε], by linarith only [hltT, hTv], ?_, ?_⟩
           · intro hwF
             have hwG : s + min ε' (T - s) / 2 ∈ F.filter (fun s => u < s ∧ s < v) :=
-              Finset.mem_filter.mpr ⟨hwF, ⟨by linarith, by linarith⟩⟩
+              Finset.mem_filter.mpr ⟨hwF, ⟨by linarith only [hsuv.1, hpos],
+                by linarith only [hltT, hTv]⟩⟩
             have hwmem : s + min ε' (T - s) / 2 ∈
                 (F.filter (fun s => u < s ∧ s < v)).erase s :=
-              Finset.mem_erase.mpr ⟨by linarith, hwG⟩
-            exact absurd (hTmin _ hwmem) (by linarith)
+              Finset.mem_erase.mpr ⟨by linarith only [hpos], hwG⟩
+            exact absurd (hTmin _ hwmem) (by linarith only [hltT])
           · intro x hxF hsx hxv
             have hxG : x ∈ F.filter (fun s => u < s ∧ s < v) :=
-              Finset.mem_filter.mpr ⟨hxF, ⟨by linarith, hxv⟩⟩
+              Finset.mem_filter.mpr ⟨hxF, ⟨lt_trans hsuv.1 hsx, hxv⟩⟩
             have hxmem : x ∈ (F.filter (fun s => u < s ∧ s < v)).erase s :=
-              Finset.mem_erase.mpr ⟨by linarith, hxG⟩
+              Finset.mem_erase.mpr ⟨ne_of_gt hsx, hxG⟩
             have hTx : T ≤ x := hTmin _ hxmem
-            linarith
+            linarith only [hltT, hTx]
         · have hempty : (F.filter (fun s => u < s ∧ s < v)).erase s = ∅ :=
             Finset.not_nonempty_iff_eq_empty.mp hnx
-          have hvs : 0 < v - s := by linarith
+          have hvs : 0 < v - s := sub_pos.mpr hsuv.2
           have hpos : 0 < min ε' (v - s) := lt_min hε' hvs
           have hltε : min ε' (v - s) / 2 < ε' := by
             have h1 : min ε' (v - s) ≤ ε' := min_le_left _ _
-            linarith
+            linarith only [hpos, h1]
           have hltT : min ε' (v - s) / 2 < v - s := by
             have h1 : min ε' (v - s) ≤ v - s := min_le_right _ _
-            linarith
-          refine ⟨s + min ε' (v - s) / 2, by linarith, by linarith,
-            by linarith, ?_, ?_⟩
+            linarith only [hpos, h1]
+          refine ⟨s + min ε' (v - s) / 2, by linarith only [hpos],
+            by linarith only [hltε], by linarith only [hltT], ?_, ?_⟩
           · intro hwF
             have hwG : s + min ε' (v - s) / 2 ∈ F.filter (fun s => u < s ∧ s < v) :=
-              Finset.mem_filter.mpr ⟨hwF, ⟨by linarith, by linarith⟩⟩
+              Finset.mem_filter.mpr ⟨hwF, ⟨by linarith only [hsuv.1, hpos],
+                by linarith only [hltT]⟩⟩
             have hwmem : s + min ε' (v - s) / 2 ∈
                 (F.filter (fun s => u < s ∧ s < v)).erase s :=
-              Finset.mem_erase.mpr ⟨by linarith, hwG⟩
+              Finset.mem_erase.mpr ⟨by linarith only [hpos], hwG⟩
             rw [hempty] at hwmem
             simp at hwmem
           · intro x hxF hsx hxv
             exfalso
             have hxG : x ∈ F.filter (fun s => u < s ∧ s < v) :=
-              Finset.mem_filter.mpr ⟨hxF, ⟨by linarith, hxv⟩⟩
+              Finset.mem_filter.mpr ⟨hxF, ⟨lt_trans hsuv.1 hsx, hxv⟩⟩
             have hxmem : x ∈ (F.filter (fun s => u < s ∧ s < v)).erase s :=
-              Finset.mem_erase.mpr ⟨by linarith, hxG⟩
+              Finset.mem_erase.mpr ⟨ne_of_gt hsx, hxG⟩
             rw [hempty] at hxmem
             simp at hxmem
       obtain ⟨w, hsw, hwsε, hwv, hwF, hwmin⟩ := hnext
-      have hδ : 0 < min ε (s - u) := lt_min hε (by linarith [hsuv.1])
+      have hδ : 0 < min ε (s - u) := lt_min hε (sub_pos.mpr hsuv.1)
       have hδu : min ε (s - u) ≤ s - u := min_le_right _ _
       have hδε : min ε (s - u) ≤ ε := min_le_left _ _
       have ht1 : s - min ε (s - u) / 2 ∈ Ioo (s - ε) s :=
-        ⟨by linarith, by linarith⟩
+        ⟨by linarith only [hδ, hδε], by linarith only [hδ]⟩
       have hgap : ∀ x ∈ F, ¬ (u ≤ x ∧ x ≤ s - min ε (s - u) / 2) := by
         intro x hxF hx
         have hxu : u ≠ x := fun h => huF (h ▸ hxF)
         have hxG : x ∈ F.filter (fun s => u < s ∧ s < v) :=
-          Finset.mem_filter.mpr ⟨hxF, ⟨lt_of_le_of_ne hx.1 hxu, by linarith [hx.2, hδ]⟩⟩
+          Finset.mem_filter.mpr ⟨hxF, ⟨lt_of_le_of_ne hx.1 hxu,
+            by linarith only [hx.2, hδ, hsuv.2]⟩⟩
         have hsm : s ≤ x := hsmin x hxG
-        have hlt : min ε (s - u) / 2 < s - u := by linarith
-        linarith
-      have ht1u : u ≤ s - min ε (s - u) / 2 := by linarith
-      have ht1b : s - min ε (s - u) / 2 ≤ b := le_trans (by linarith : s - min ε (s - u) / 2 ≤ s)
+        linarith only [hx.2, hsm, hδ]
+      have ht1u : u ≤ s - min ε (s - u) / 2 := by linarith only [hδ, hδu]
+      have ht1b : s - min ε (s - u) / 2 ≤ b := le_trans ht1.2.le
         (le_trans hsuv.2.le hv.2)
       have hfu : f u = A := by
         have h1 : f u = f (s - min ε (s - u) / 2) :=
@@ -422,8 +424,8 @@ private theorem zmod_two_eq_add_card_of_between (F : Finset ℝ) (a b : ℝ)
         intro x hx
         have hxF : x ∈ F := (Finset.mem_filter.mp hx).1
         have hxw : w < x ∧ x < v := (Finset.mem_filter.mp hx).2
-        exact Finset.mem_erase.mpr ⟨by linarith, Finset.mem_filter.mpr
-          ⟨hxF, ⟨by linarith, hxw.2⟩⟩⟩
+        exact Finset.mem_erase.mpr ⟨ne_of_gt (lt_trans hsw hxw.1), Finset.mem_filter.mpr
+          ⟨hxF, ⟨lt_trans hsuv.1 (lt_trans hsw hxw.1), hxw.2⟩⟩⟩
       have hG'eq : F.filter (fun x => w < x ∧ x < v) =
           (F.filter (fun s => u < s ∧ s < v)).erase s := by
         refine Finset.Subset.antisymm hsub ?_
@@ -438,20 +440,20 @@ private theorem zmod_two_eq_add_card_of_between (F : Finset ℝ) (a b : ℝ)
         rw [hG'eq, Finset.card_erase_of_mem hsG]
         have hpos : 0 < (F.filter (fun s => u < s ∧ s < v)).card :=
           Finset.card_pos.mpr ⟨s, hsG⟩
-        omega
+        exact Nat.sub_add_cancel (Nat.succ_le_of_lt hpos)
       have hcard' : ((F.filter (fun x => w < x ∧ x < v)).card : ZMod 2) + 1 =
           ((F.filter (fun s => u < s ∧ s < v)).card : ZMod 2) := by
-        rw [← hGN]
-        push_cast
-        ring
+        rw [← hGN, Nat.cast_add, Nat.cast_one]
       have hlt' : (F.filter (fun x => w < x ∧ x < v)).card < n := by
         have h1 : (F.filter (fun x => w < x ∧ x < v)).card ≤
             ((F.filter (fun s => u < s ∧ s < v)).erase s).card := Finset.card_le_card hsub
         have h2 : ((F.filter (fun s => u < s ∧ s < v)).erase s).card <
             (F.filter (fun s => u < s ∧ s < v)).card := Finset.card_erase_lt_of_mem hsG
-        omega
+        rw [← hcard]
+        exact lt_of_le_of_lt h1 h2
       have hIH := ih _ hlt' w v
-        ⟨by linarith [hu.1], by linarith [hwv, hv.2]⟩ hv hwF hvF (le_of_lt hwv) rfl
+        ⟨le_trans hu.1 (lt_trans hsuv.1 hsw).le, le_trans hwv.le hv.2⟩
+        hv hwF hvF (le_of_lt hwv) rfl
       have hcard'' : (1 : ZMod 2) + ((F.filter (fun x => w < x ∧ x < v)).card : ZMod 2) =
           ((F.filter (fun s => u < s ∧ s < v)).card : ZMod 2) := by
         rw [add_comm, hcard']

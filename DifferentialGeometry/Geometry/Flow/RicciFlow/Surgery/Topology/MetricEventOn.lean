@@ -112,10 +112,12 @@ theorem exists_metricCutCapEvent_boundaryFrameReversing_of_metricCutCapEventOn :
   let : IsManifold ThreeModel ∞ Q := finiteCapQuotient_isManifold finrank_threeSpace_eq_three hL hδ f hf hdisj hs
   let : T2Space Q := (finiteCapQuotient_topological_properties ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj).2.1
   let : CompactSpace Q := finiteCapQuotient_compactSpace hL hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Ret := (finiteCapSelected_isManifold ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj hs R).1
-  let : IsManifold ThreeModel ∞ Disc := (finiteCapSelected_isManifold ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj hs R).2
-  let : CompactSpace Ret := (finiteCapRetained_discarded_compactSpace hL hδ f hf hdisj R).1
-  let : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace hL hδ f hf hdisj R).2
+  have hSelected := finiteCapSelected_isManifold ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj hs R
+  let : IsManifold ThreeModel ∞ Ret := hSelected.1
+  let : IsManifold ThreeModel ∞ Disc := hSelected.2
+  have hSelectedCompact := finiteCapRetained_discarded_compactSpace hL hδ f hf hdisj R
+  let : CompactSpace Ret := hSelectedCompact.1
+  let : CompactSpace Disc := hSelectedCompact.2
   let : ChartedSpace EuclideanHalfSpaceProdModel (retainedCore f R) := retainedCoreChartedSpace ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj R
   intro gBar gRet hEvent
   obtain ⟨_, hTerminal, hGeometry, _, hTensor, _⟩ := hEvent
@@ -132,12 +134,11 @@ theorem exists_metricCutCapEvent_boundaryFrameReversing_of_metricCutCapEventOn :
     change p.val ∈ G.terminalRegularOpen
     rw [hU]
     exact hRet hp
-  have hTensor' := fun (p : retainedCore f R) (v w : TangentSpace ((𝓡 2).prod (𝓡∂ 1)) p) =>
-    (@codRestrict_metric_eq_of_heq M hTopology hCharts hSmooth (retainedCore f R) _ _ _ _ hU L.metric gBar hMetric (fun q : retainedCore f R => q.val.val)
-      (fun q => hRet' q.property) (fun q => hRet q.property) p v w).trans (hTensor p v w)
   obtain ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB, E, hD, hN, htrace, hG, hL, hOutput, hOld, hEboundary⟩ :=
     exists_metricCutCapEvent_boundaryFrameReversing_of_buffered_finite_caps hL hδ hδ1 f hf hdisj hs R o hnontrivial
-      G L hRet' gRet hTensor'
+      G L hRet' gRet (fun p v w =>
+        (@codRestrict_metric_eq_of_heq M hTopology hCharts hSmooth (retainedCore f R) _ _ _ _ hU L.metric gBar hMetric (fun q : retainedCore f R => q.val.val)
+          (fun q => hRet' q.property) (fun q => hRet q.property) p v w).trans (hTensor p v w))
   exact ⟨oQ, oRet, oDisc, A, B, a, hboundary, hchoice, hB, E, hD, hN, htrace, hG,
     (terminalLimitMetric_metric_heq hG hL).trans hMetric, hOutput, hOld, hEboundary⟩
 

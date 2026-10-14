@@ -18,7 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem normalVariation_covariantDerivative_norm_sq_complex
+private theorem normalVariation_covariantDerivative_norm_sq_complex_of_modelEquiv
+    (e : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] ℂ)
     (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (hdim : Module.finrank ℝ E = 3) (U : ℂ → M)
     (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
@@ -49,11 +50,6 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
   classical
   dsimp only
   let A := EuclideanSpace ℝ (Fin 2)
-  have hdimTwo : Module.finrank ℝ ℂ = 2 := by
-    rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
-  let L : ℂ ≃ₗᵢ[ℝ] A :=
-    ((stdOrthonormalBasis ℝ ℂ).reindex (finCongr hdimTwo)).repr
-  let e : A ≃L[ℝ] ℂ := L.symm.toContinuousLinearEquiv
   let O : TopologicalSpace.Opens A :=
     TopologicalSpace.Opens.mk (e ⁻¹' (N : Set ℂ)) (N.isOpen.preimage e.continuous)
   let ψ : O → N := fun q => ⟨e q, q.property⟩
@@ -348,5 +344,44 @@ theorem normalVariation_covariantDerivative_norm_sq_complex
   exact hsumDW.symm.trans (henergyModel.trans
     (congrArg (fun q : ℝ => gN.inner z (gradFun gN φ z) (gradFun gN φ z) +
       φ z ^ 2 * q) hsumQ))
+
+theorem normalVariation_covariantDerivative_norm_sq_complex
+    (N : TopologicalSpace.Opens ℂ) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (hdim : Module.finrank ℝ E = 3) (U : ℂ → M)
+    (hU : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : N => U q))
+    (hi : ∀ q : N, Function.Injective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q))
+    (ν : ∀ q : N, TangentSpace 𝓘(ℝ, E) (U q))
+    (hν : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, E).tangent) ∞
+      (fun q : N => (⟨U q, ν q⟩ : TangentBundle 𝓘(ℝ, E) M)))
+    (hunit : ∀ q : N, g.inner (U q) (ν q) (ν q) = 1)
+    (hnormal : ∀ (q : N) (v : ℂ), g.inner (U q) (ν q)
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun p : N => U p) q v) = 0)
+    (φ : N → ℝ) (hφ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ φ)
+    (W : ∀ q : ℂ, TangentSpace 𝓘(ℝ, E) (U q))
+    (hW : ContMDiffOn 𝓘(ℝ, ℂ) (𝓘(ℝ, E).prod 𝓘(ℝ, E)) ∞
+      (fun q : ℂ => (⟨U q, W q⟩ : TangentBundle 𝓘(ℝ, E) M)) (N : Set ℂ))
+    (hW_eq : ∀ q : N, (W q : E) = φ q • ν q)
+    (z : N) (b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) z))
+    (hb : ∀ i j, (g.pullback (fun q : N => U q) hU hi).inner z (b i) (b j) =
+      if i = j then 1 else 0) :
+    let gN := g.pullback (fun q : N => U q) hU hi
+    let II := secondFundamentalFormAmbientAt gN g (fun q : N => U q) z
+    (∑ i : Fin 2, g.inner (U z)
+      (sourceSectionCovariantDerivative g U W z (b i))
+      (sourceSectionCovariantDerivative g U W z (b i))) =
+      gN.inner z (gradFun gN φ z) (gradFun gN φ z) +
+        φ z ^ 2 * ∑ i : Fin 2, ∑ j : Fin 2,
+          g.inner (U z) (II (b i) (b j)) (II (b i) (b j)) := by
+  classical
+  dsimp only
+  let A := EuclideanSpace ℝ (Fin 2)
+  have hdimTwo : Module.finrank ℝ ℂ = 2 := by
+    rw [Module.finrank_eq_card_basis Complex.basisOneI, Fintype.card_fin]
+  let L : ℂ ≃ₗᵢ[ℝ] A :=
+    ((stdOrthonormalBasis ℝ ℂ).reindex (finCongr hdimTwo)).repr
+  let e : A ≃L[ℝ] ℂ := L.symm.toContinuousLinearEquiv
+  exact normalVariation_covariantDerivative_norm_sq_complex_of_modelEquiv e
+    N g hdim U hU hi ν hν hunit hnormal φ hφ W hW hW_eq z b hb
 
 end DifferentialGeometry.Geometry

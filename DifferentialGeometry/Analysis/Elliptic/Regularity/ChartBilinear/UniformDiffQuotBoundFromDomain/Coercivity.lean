@@ -40,6 +40,26 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+private theorem energy_error_triangle_le (a₁ a₂ a₃ af ac : ℝ) :
+    ac - a₁ - a₂ - a₃ - af ≤ |a₁| + |a₂| + |a₃| + |af| + |ac| := by
+  have h1 := le_abs_self (-a₁)
+  have h2 := le_abs_self (-a₂)
+  have h3 := le_abs_self (-a₃)
+  have hf := le_abs_self (-af)
+  have hc := le_abs_self ac
+  simp only [abs_neg] at h1 h2 h3 hf
+  linarith only [h1, h2, h3, hf, hc]
+
+private theorem shift_mem_cthickening_tsupport {d : ℕ}
+    (η : EuclideanSpace ℝ (Fin d) → ℝ) (k : Fin d) (h : ℝ)
+    (x : EuclideanSpace ℝ (Fin d)) (hx : x ∈ tsupport η) :
+    x + h • EuclideanSpace.single k 1 ∈ Metric.cthickening |h| (tsupport η) := by
+  refine Metric.mem_cthickening_of_dist_le _ _ |h| (tsupport η) hx ?_
+  rw [dist_eq_norm, add_sub_cancel_left, norm_smul]
+  have hsing : ‖(EuclideanSpace.single k (1 : ℝ) : EuclideanSpace ℝ (Fin d))‖ = 1 :=
+    by simp
+  rw [hsing, mul_one, Real.norm_eq_abs]
+
 
 theorem weighted_diffQuot_weakPartial_energy_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -125,10 +145,10 @@ theorem weighted_diffQuot_weakPartial_energy_le
     h_cthickR0_compact.exists_cthickening_subset_open h_chart_open
       h_cthickR0_in_chart
   set r : ℝ := R₀ + δ / 2 with hr_def
-  have hr_pos : 0 < r := by rw [hr_def]; linarith
-  have hr_gt_R0 : R₀ < r := by rw [hr_def]; linarith
+  have hr_pos : 0 < r := by rw [hr_def]; linarith only [hR₀_pos, hδ_pos]
+  have hr_gt_R0 : R₀ < r := by rw [hr_def]; linarith only [hδ_pos]
   have hr_ge_R0 : R₀ ≤ r := hr_gt_R0.le
-  have hr_le : r ≤ R₀ + δ := by rw [hr_def]; linarith
+  have hr_le : r ≤ R₀ + δ := by rw [hr_def]; linarith only [hδ_pos]
   have h_cthick_r_compact : IsCompact (Metric.cthickening r (tsupport η)) :=
     hη_tsupp_compact.cthickening
   have h_cthick_r_in_chart :
@@ -141,7 +161,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
         Metric.cthickening δ (Metric.cthickening R₀ (tsupport η)) := by
       have hδ_le : (0 : ℝ) ≤ δ := hδ_pos.le
       have hR0_le : (0 : ℝ) ≤ R₀ := hR₀_pos.le
-      rw [show (R₀ + δ) = (δ + R₀) from by ring,
+      rw [show (R₀ + δ) = (δ + R₀) from add_comm R₀ δ,
         ← cthickening_cthickening hδ_le hR0_le]
     rw [h_eq] at hx'
     exact hδ_in_chart hx'
@@ -230,7 +250,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
   have h_self_subset_cthick_h :
       tsupport η ⊆ Metric.cthickening |h| (tsupport η) :=
     Metric.self_subset_cthickening _
-  have hh_abs_lt_r : |h| < r := by rw [hr_def]; linarith
+  have hh_abs_lt_r : |h| < r := by rw [hr_def]; linarith only [hh_le, hδ_pos]
   have h_cthick_h_subset_thick_r :
       Metric.cthickening |h| (tsupport η) ⊆ Metric.thickening r (tsupport η) := by
     intro x hx
@@ -292,10 +312,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
     have h_shift_in_cthick_h :
         x + h • EuclideanSpace.single k 1 ∈
           Metric.cthickening |h| (tsupport η) := by
-      refine Metric.mem_cthickening_of_dist_le _ _ |h| (tsupport η) hx ?_
-      rw [dist_eq_norm, add_sub_cancel_left, norm_smul]
-      have hsing : ‖(EuclideanSpace.single k (1 : ℝ) : EuclN)‖ = 1 := by simp
-      rw [hsing, mul_one, Real.norm_eq_abs]
+      exact shift_mem_cthickening_tsupport η k h x hx
     have hG_at : G l x = D.weakPartial l x :=
       hG_eq_on_cthick_h l x hx_in_cthick_h
     have hG_shift : G l (x + h • EuclideanSpace.single k 1) =
@@ -319,10 +336,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
     have h_shift_in_cthick_h :
         x + h • EuclideanSpace.single k 1 ∈
           Metric.cthickening |h| (tsupport η) := by
-      refine Metric.mem_cthickening_of_dist_le _ _ |h| (tsupport η) hx ?_
-      rw [dist_eq_norm, add_sub_cancel_left, norm_smul]
-      have hsing : ‖(EuclideanSpace.single k (1 : ℝ) : EuclN)‖ = 1 := by simp
-      rw [hsing, mul_one, Real.norm_eq_abs]
+      exact shift_mem_cthickening_tsupport η k h x hx
     have hu_at : u_g x = D.uChart x :=
       hu_g_eq_on_cthick_h x hx_in_cthick_h
     have hu_shift : u_g (x + h • EuclideanSpace.single k 1) =
@@ -350,7 +364,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
       intro l _
       rw [h_diffQuot_G_eq_on_tsupport l x hx]
     · have hη_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-      rw [hη_zero]; ring
+      simp only [hη_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul]
   set K_0 : Set EuclN := tsupport η with hK_0_def
   have hK_0_compact : IsCompact K_0 := hη_tsupp_compact
   have hK_0_in_chart : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α := by
@@ -373,10 +387,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
     have h_shift_in_cthick_h :
         x + h • EuclideanSpace.single k 1 ∈
           Metric.cthickening |h| (tsupport η) := by
-      refine Metric.mem_cthickening_of_dist_le _ _ |h| (tsupport η) hx ?_
-      rw [dist_eq_norm, add_sub_cancel_left, norm_smul]
-      have hsing : ‖(EuclideanSpace.single k (1 : ℝ) : EuclN)‖ = 1 := by simp
-      rw [hsing, mul_one, Real.norm_eq_abs]
+      exact shift_mem_cthickening_tsupport η k h x hx
     have h_shift_in_cthickR0 :
         x + h • EuclideanSpace.single k 1 ∈
           Metric.cthickening R₀ (tsupport η) :=
@@ -397,10 +408,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
     have h_shift_in_cthick_h :
         x + h • EuclideanSpace.single k 1 ∈
           Metric.cthickening |h| (tsupport η) := by
-      refine Metric.mem_cthickening_of_dist_le _ _ |h| (tsupport η) hx ?_
-      rw [dist_eq_norm, add_sub_cancel_left, norm_smul]
-      have hsing : ‖(EuclideanSpace.single k (1 : ℝ) : EuclN)‖ = 1 := by simp
-      rw [hsing, mul_one, Real.norm_eq_abs]
+      exact shift_mem_cthickening_tsupport η k h x hx
     have h_shift_in_cthickR0 :
         x + h • EuclideanSpace.single k 1 ∈
           Metric.cthickening R₀ (tsupport η) :=
@@ -479,7 +487,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
       intro i _
       refine Finset.sum_eq_zero ?_
       intro j _
-      rw [hη_zero]; ring
+      simp only [hη_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul, mul_zero]
     have h_eq_zero_off_chartBilinear : ∀ x ∉ tsupport η,
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           DifferentialGeometry.Analysis.Sobolev.translate
@@ -496,7 +504,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
       intro i _
       refine Finset.sum_eq_zero ?_
       intro j _
-      rw [hη_zero]; ring
+      simp only [hη_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul, mul_zero]
     have h_compl_zero_LHS : ∀ x ∉ K_0,
         (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
           (DifferentialGeometry.Analysis.Sobolev.translate
@@ -555,7 +563,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
           - cross2TermChartBilinear (I := I) (M := M) D K_0 η k h
           - cross3TermChartBilinear (I := I) (M := M) D K_0 η k h
           - fTermChartBilinear (I := I) (M := M) D K_0 η k h := by
-    linarith
+    linarith only [h_subst]
   have h_test_support_in_cthick_h :
       Function.support
         (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
@@ -591,13 +599,12 @@ theorem weighted_diffQuot_weakPartial_energy_le
     · have hFx_zero : (η x)^2 *
           (DifferentialGeometry.Analysis.Sobolev.diffQuot
             (d := Module.finrank ℝ E) k h D.uChart x) = 0 := by
-        rw [show (η x)^2 = 0 from by rw [hηx]; ring, zero_mul]
+        simp only [hηx, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul]
       rw [hFx_zero, sub_zero] at h_num_ne
       have hηy_ne : η (x + (-h) • EuclideanSpace.single k 1) ≠ 0 := by
         intro h_zero
         apply h_num_ne
-        rw [show (η (x + (-h) • EuclideanSpace.single k 1))^2 = 0 from by
-          rw [h_zero]; ring, zero_mul]
+        simp only [h_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul]
       have hy_in_support :
           x + (-h) • EuclideanSpace.single k 1 ∈ tsupport η :=
         subset_tsupport η (Function.mem_support.mpr hηy_ne)
@@ -737,7 +744,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
       intro x hx
       rw [hK_0_def] at hx
       have hη_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-      rw [hη_zero]; ring
+      simp only [hη_zero, zero_mul, mul_zero]
     have hK_0_meas : MeasurableSet K_0 := by
       rw [hK_0_def]; exact (isClosed_tsupport η).measurableSet
     rw [← setIntegral_eq_integral_of_forall_compl_eq_zero h_compl_zero]
@@ -772,7 +779,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
       intro x hx
       rw [hK_0_def] at hx
       have hη_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-      rw [hη_zero]; ring
+      simp only [hη_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), zero_mul, mul_zero]
     have hK_0_meas : MeasurableSet K_0 := by
       rw [hK_0_def]; exact (isClosed_tsupport η).measurableSet
     rw [← setIntegral_eq_integral_of_forall_compl_eq_zero h_compl_zero]
@@ -809,7 +816,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
       intro x hx
       rw [hK_0_def] at hx
       have hη_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
-      rw [hη_zero]; ring
+      simp only [hη_zero, zero_mul, mul_zero]
     have hK_0_meas : MeasurableSet K_0 := by
       rw [hK_0_def]; exact (isClosed_tsupport η).measurableSet
     rw [← setIntegral_eq_integral_of_forall_compl_eq_zero h_compl_zero]
@@ -880,17 +887,7 @@ theorem weighted_diffQuot_weakPartial_energy_le
   have h_triangle :
       A_c - A_1 - A_2 - A_3 - A_f ≤
         |A_1| + |A_2| + |A_3| + |A_f| + |A_c| := by
-    calc A_c - A_1 - A_2 - A_3 - A_f
-        ≤ |A_c - A_1 - A_2 - A_3 - A_f| := le_abs_self _
-      _ = |(- A_1) + (-A_2) + (-A_3) + (-A_f) + A_c| := by ring_nf
-      _ ≤ |-A_1| + |-A_2| + |-A_3| + |-A_f| + |A_c| := by
-          have h1 := abs_add_le ((- A_1) + (-A_2) + (-A_3) + (-A_f)) A_c
-          have h2 := abs_add_le ((- A_1) + (-A_2) + (-A_3)) (-A_f)
-          have h3 := abs_add_le ((- A_1) + (-A_2)) (-A_3)
-          have h4 := abs_add_le (-A_1) (-A_2)
-          linarith
-      _ = |A_1| + |A_2| + |A_3| + |A_f| + |A_c| := by
-          rw [abs_neg, abs_neg, abs_neg, abs_neg]
+    exact energy_error_triangle_le A_1 A_2 A_3 A_f A_c
   exact h_LHS_le_principal_A.trans h_triangle
 
 end ChartBilinearH1Compl

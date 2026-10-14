@@ -56,6 +56,30 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
   connectedSpace_interior_BDRY2
 
+private theorem nat_tail_bounds_BCG3 (n : ℕ) (hn7 : (7 : ℝ) ≤ n) :
+    1 ≤ n ∧ (0 : ℝ) < n ∧ (3 : ℝ) ≤ n ∧ 1 ≤ 16 * (1 / 100 : ℝ) * n := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact_mod_cast (show (1 : ℝ) ≤ n by linarith only [hn7])
+  · linarith only [hn7]
+  · linarith only [hn7]
+  · linarith only [hn7]
+
+private theorem curvature_ratio_tail_BCG3 {n : ℝ} (hn : 6408 / 16 ≤ n) :
+    1 ≤ 16 * (1 / 6408 : ℝ) * n := by
+  linarith only [hn]
+
+private theorem lt_of_add_one_le_BCG3 {a b : ℝ} (h : a + 1 ≤ b) : a < b := by
+  linarith only [h]
+
+private theorem cusp_depth_le_BCG3 {height depth tolerance : ℝ}
+    (h : -tolerance < height - depth) (h95 : height ≤ 95) (h1000 : tolerance ≤ 1 / 1000) :
+    depth ≤ 96 := by
+  linarith only [h, h95, h1000]
+
+private theorem support_depth_lt_BCG3 {depth tolerance : ℝ}
+    (h : depth ≤ 90 + tolerance) (h1000 : tolerance ≤ 1 / 1000) : depth < 92 := by
+  linarith only [h, h1000]
+
 /-- **T3B: the boundary local-packet producer on the final boundary family** (reviews 51/52;
 ONE producer, ONE family). T2B v2's prefix with the cusp requests `β∂, εN` at T3's tolerance
 slot. On one tail: the export packet `P` at the requested tolerance with the supplied labels,
@@ -299,213 +323,223 @@ theorem lc88_boundary_packets_BF_BCG3
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
   -- every supplier is destructured by `Exists.elim` and projections (no `obtain`/`rintro` on the
   -- large goal: each `cases` motive would re-check it)
-  refine (eventually_nonempty_boundaryPacketsBF_BCG3 K hK A hA).elim fun δ2 t1 => ?_
-  refine (bsa04_row.{0}).elim fun δC hC => ?_
-  refine t1.2.elim fun a₂ t2 => ?_
-  refine ⟨min δ2 δC, lt_min t1.1 hC.1, a₂, t2.1, fun γ hγ hγ1 => ?_⟩
-  refine (t2.2 γ hγ hγ1).elim fun β₀ t3 => ?_
-  refine ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  refine (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => ?_
-  refine t4.2.elim fun Δ₀ t5 => ?_
-  refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  refine (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 => ?_
-  refine t6.2.elim fun bc₀ t7 => ?_
-  refine ⟨τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3
-    i4 i5 i6 i7 i8 => ?_⟩
-  refine (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7
-    i8).elim fun a₀ t8 => ?_
-  refine t8.elim fun b₁ t9 => ?_
-  refine ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
-  refine (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 => ?_
-  refine ⟨w₀, t10.1, fun w hw hww hwc => ?_⟩
-  refine (t10.2 w hw hww hwc).elim fun bd₀ t11 => ?_
-  refine ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3 => ?_⟩
-  refine (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3).elim fun b₀ t12 => ?_
-  refine ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap βd εN hβd hεN => ?_⟩
-  refine (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap).elim fun εr t13 => ?_
-  refine t13.elim fun δ' t14 => ?_
-  refine t14.elim fun Λ' t15 => ?_
-  refine ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
-    fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
-  refine (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll
-    hder).elim fun V t16 => ?_
-  refine t16.2.elim fun δ t17 => ?_
-  refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax => ?_⟩
-  have hV0 : 0 ≤ V := hT.le.trans t16.1
-  have hw' : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (lpa01_volume_bounds_BDRY5 hΛ hw hwc).1
-  have hβsq : 0 < β 1 ^ 2 / 1000 := by positivity
-  have hβd2 : 0 < βd ^ 2 / 1000 := by positivity
-  have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  -- `filter_upwards` would `dsimp` the (large) goal: combine the tail facts by hand instead
-  have hev := (t17.2.2 Lmax hLmax).and ((hnR.eventually_ge_atTop 7).and
-    ((hnR.eventually_ge_atTop (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹).and
-    ((hnR.eventually_ge_atTop (300 * V + 1)).and
-    ((hnR.eventually_ge_atTop (1 / (16 * (β 1 ^ 2 / 1000)))).and
-    ((hnR.eventually_ge_atTop (1 / (16 * (βd ^ 2 / 1000)))).and
-    (hnR.eventually_ge_atTop (6408 / 16)))))))
-  refine hev.mono fun n hn => ?_
-  have hn7 := hn.2.1
-  have hn1 : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ n by linarith only [hn7])
-  have hn0 : (0 : ℝ) < n := by linarith only [hn7]
-  have hn3 : (3 : ℝ) ≤ n := by linarith only [hn7]
-  have hK2 : 2 ≤ K := le_trans (by norm_num) hK
-  have hK1 : 1 ≤ K := le_trans (by norm_num) hK
-  have hδβ : boundaryCounterexampleRatio δ₀ n ≤ β 1 ^ 2 / 1000 :=
-    boundaryCounterexampleRatio_le_of_BDRY5 δ₀ hβsq hn1
-      (one_le_sixteen_mul_of_ge_BDRY5 hβsq hn.2.2.2.2.1)
-  have hratio : boundaryCounterexampleRatio δ₀ n ≤ βd ^ 2 / 1000 :=
-    boundaryCounterexampleRatio_le_of_BDRY5 δ₀ hβd2 hn1
-      (one_le_sixteen_mul_of_ge_BDRY5 hβd2 hn.2.2.2.2.2.1)
-  have hδ6408 : boundaryCounterexampleRatio δ₀ n ≤ 1 / 6408 :=
-    boundaryCounterexampleRatio_le_of_BDRY5 δ₀ (by norm_num) hn1 (by linarith only [hn.2.2.2.2.2.2])
-  have h100 : boundaryCounterexampleRatio δ₀ n ≤ 1 / 100 :=
-    boundaryCounterexampleRatio_le_of_BDRY5 δ₀ (by norm_num) hn1 (by linarith only [hn7])
-  have h300 : 300 * V < n := by linarith only [hn.2.2.2.1]
-  have hratio0 : 0 ≤ boundaryCounterexampleRatio δ₀ n :=
-    (boundaryCounterexampleRatio_pos hδ₀ hn1).le
-  have hnw' : (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (inv_le_comm₀ hn0 hw').mpr hn.2.2.1
-  have h1000 := cuspTolerance_le_thousandth_BCUSP1 (β 1) βd εN
-  -- T2B v2's data at `n`
-  refine Exists.elim hn.1 fun ρ u1 => ?_
-  refine Exists.elim u1 fun hρpos u2 => ?_
-  have hsm := u2.1
-  have hlip := u2.2.1
-  have hlc := u2.2.2.1
-  have hcol := u2.2.2.2.1
-  have hbcp := u2.2.2.2.2.1
-  refine Exists.elim u2.2.2.2.2.2 fun hconn u4 => ?_
-  refine Exists.elim u4 fun ĝ u5 => ?_
-  refine Exists.elim u5 fun O u6 => ?_
-  refine Exists.elim u6.2.2.2.2 fun hcN u7 => ?_
-  refine Exists.elim u7 fun F u8 => ?_
-  -- the export packet at the REQUESTED tolerance, with the supplied labels
-  refine (exists_boundaryExportPacket_req_BCUSP1 (B n) (hcoll n) (hder n) hK2 hδ6408 hβ1 hβd hεN
-    (A := A)).elim fun P hP => ?_
-  -- the curvature scale at every point (the original scale `ρ < 2 r(w')`)
-  have hscale : ∀ p : (W n).Carrier,
-      ENNReal.ofReal ((n : ℝ) * ρ p) < curvatureRadius (g n) p := by
-    intro p
-    have hst := (hC.2 (W n) (g n) K _ hK2 hratio0
-      ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
-      (hcoll n) (hder n) hn3 (boundaryCounterexampleRatio_mul_le δ₀ hn1) p).1
-    exact ofReal_mul_lt_of_scale_BDRY5 hst
-      (firstVolumeScale_anti_of_le (g n) p (inv_pos.mpr hn0) hnw') (hlc p).2 hn0
-  -- the collar smallness for `P`
-  have hcolP : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
-      ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
-    rw [hP]
-    exact hcol
-  have hsmall : ∀ (i : Fin P.cusp.count), ∀ q ∈ cuspDomain, q.2.val 0 ≤ 96 →
-      ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / (2000 * (1 + 0)) := by
-    intro i q _ hq
-    have h := hcolP i q hq
-    rwa [add_zero, mul_one]
-  -- BCUSP-1's late certificate for the same `ρ`
-  have hcert : ∀ r : ℝ, 0 < r →
-      1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
-        w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
-      ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
-        ρ ((P.cusp.collar i).toFun q) < r := by
-    rw [hP]
-    intro r hr hcond i q hq
-    exact (B n).lt_of_le_two_mul_firstVolumeScale h100 hw' hr hcond (fun p => (hlc p).2.le) i hq
-  let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ
-  let _ := F.instMetricN
-  let _ := F.instChartedN
-  let _ := F.instMetricC
-  -- every actual zero ball misses every full enlarged collar (T3's separation, same `F`)
-  have hsep : ∀ z (hz : z ∈ F.zero.centres) (i : Fin P.cusp.count),
-      Disjoint (riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-        ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := by
-    intro z hz i
-    have hz10 : ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) z := F.zero.centres_subset hz
-    have hR : (F.zero.zero z hz).radius ≤ V * ρ z := (F.zero.radius_mem z hz).2
-    have hRpos : 0 < (F.zero.zero z hz).radius := (F.zero.zero z hz).radius_pos
-    have hR5 := ofReal_radius_add_five_le_BDRY5 (W n) (g n) ρ hρpos hbcp h300 z.val hz10 hR
-    obtain ⟨y, hyball, hy0⟩ := F.zero.meets_stratum z hz
-    have hyg : y.val ∈ riemannianBallOf (g n) z.val (F.zero.zero z hz).radius := by
-      rw [← u8.2.2.1 z hz]
-      exact ⟨y, hyball, rfl⟩
-    have hy5 : ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) y :=
-      ofReal_five_lt_distanceToBoundary_BDRY1 (W n) (g n) hRpos.le hR5 hyg
-    have hyW : @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
-        y.val = 0 := by
-      rw [← u8.1 y hy5]
-      exact hy0
-    exact P.zeroBall_disjoint_enlargedCollar_96 i ρ hρpos β ζ 0 hβ1 hζ1 hζ2 le_rfl hδβ
-      (cuspTolerance_le_beta_BCUSP1 _ _ _) (hsmall i) z.val _ V n hV0 h300 hR (hscale z.val) hz10
-      ⟨y.val, hyg, hyW⟩
-  refine ⟨P, hP, hratio, ρ, hρpos, hsm, hlip, hlc, hcolP, hcert, ?_, ?_, ?_, ?_, hbcp, hconn, ĝ, O,
-    u6.1, u6.2.1, u6.2.2.1, u6.2.2.2.1, hcN, F, u8.1, u8.2.1, u8.2.2.1, u8.2.2.2.1, u8.2.2.2.2.1,
-    u8.2.2.2.2.2, ?_⟩
-  · -- B3
-    intro L γd hL hβγ hγ1 hcond i q₀ hz2 hz98 h5 h95
-    have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
-    have hz96 : q₀.2.val 0 ≤ 96 := by
-      have h := abs_lt.mp (P.height_contract i q₀ hq₀ hz2 hz98).1
-      linarith only [h.1, h95, h1000]
-    have hrL : 0 < βd ^ 3 / (2000 * (1 + L)) :=
-      div_pos (pow_pos hβd 3) (by linarith only [hL])
-    have hρL : ρ ((P.cusp.collar i).toFun q₀) ≤ βd ^ 3 / (2000 * (1 + L)) :=
-      (hcert _ hrL hcond i q₀ hz96).le
-    exact (P.cusp_splitting_BCUSP1 hK1 h1000 i βd γd L (ρ ((P.cusp.collar i).toFun q₀)) q₀
-      (hρpos _) hβd hβγ hγ1 hL hratio (cuspTolerance_le_request_BCUSP1 _ _ _) hρL hz2 hz98 h5
-      h95).1
-  · -- B4, norm and Hessian
-    intro i p hp h2 h98
-    have hNH := P.cusp_norm_hessian_BCUSP1 hK1 h1000 i hp h2 h98
-    refine ⟨fun u => ?_, hNH.2.2⟩
-    have hN := cuspTolerance_le_norm_BCUSP1 (β 1) βd εN
-    have hg := Real.sqrt_nonneg ((g n).inner ((P.cusp.collar i).toFun p) u u)
-    refine (hNH.2.1 u).trans (mul_le_mul_of_nonneg_right ?_ hg)
-    linarith only [hN, hratio]
-  · -- B4, Taylor
-    intro H hH hcond i pa p hpa h19 h91 a c x₀ ℓ hℓ hℓH hc hgeo hspeed hpc
-    have hR := hρpos ((P.cusp.collar i).toFun pa)
-    have hRH : ρ ((P.cusp.collar i).toFun pa) < H⁻¹ := hcert H⁻¹ (inv_pos.mpr hH) hcond i pa hpa
-    have hRℓ : ρ ((P.cusp.collar i).toFun pa) * ℓ < 1 := by
-      calc ρ ((P.cusp.collar i).toFun pa) * ℓ ≤ ρ ((P.cusp.collar i).toFun pa) * H :=
-            mul_le_mul_of_nonneg_left hℓH hR.le
-        _ < H⁻¹ * H := mul_lt_mul_of_pos_right hRH hH
-        _ = 1 := inv_mul_cancel₀ hH.ne'
-    exact P.cusp_taylor_BCUSP1 hK1 h1000 i hR c x₀ ℓ hℓ hc hgeo hspeed hpc
-      (by linarith only [hRℓ, h19]) (by linarith only [hRℓ, h91])
-  · -- B5
-    intro L H ϑ c₃ hL hH hϑ hc₃ hcond
-    have hr0 := cuspPhysicalScale_pos_BCUSP1 hβd hL hH hϑ hc₃
-    have hsm5 := hcert _ hr0 hcond
-    refine ⟨fun i q hq => ?_, fun C p bb hC hΛC hmeet =>
-      P.toBoundaryCollarPacket.bcg01_reference_domain (by linarith only [h1000])
-        hρpos hΛ.le hlip hsm5 hL hC
-        hΛC (cuspPhysicalScale_mul_L_BCUSP1 hβd hL hH hϑ hc₃) hmeet⟩
-    have h := hsm5 i q hq
-    have hrH := cuspPhysicalScale_mul_H_BCUSP1 hβd hL hH hϑ hc₃
-    have hrT := cuspPhysicalScale_taylor_BCUSP1 hβd hL hH hϑ hc₃
-    have hrE := cuspPhysicalScale_eps_BCUSP1 hβd hL hH hϑ hc₃
-    have hA12 : 0 < 12 * L + 1000 := by linarith only [hL]
-    have hh1 : ρ ((P.cusp.collar i).toFun q) * H ≤ cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ * H :=
-      mul_le_mul_of_nonneg_right h.le hH.le
-    have hh2 : 2 * ρ ((P.cusp.collar i).toFun q) * (12 * L + 1000) ≤
-        2 * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ * (12 * L + 1000) :=
-      mul_le_mul_of_nonneg_right (by linarith only [h]) hA12.le
-    have hh3 : 20 * c₃ * ρ ((P.cusp.collar i).toFun q) ≤
-        20 * c₃ * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ :=
-      mul_le_mul_of_nonneg_left h.le (by linarith only [hc₃])
-    exact ⟨h, h.le.trans (cuspPhysicalScale_le_bcp02_BCUSP1 hβd hL hH hϑ hc₃),
-      by linarith only [hh1, hrH], by linarith only [hh2, hrT], by linarith only [hh3, hrE]⟩
-  · -- T3's product alternative OR separation
-    rcases P.alternative with hprod | hdisj
-    · exact Or.inl hprod
-    · refine Or.inr ⟨hdisj, hsep, ?_⟩
-      apply Set.disjoint_left.mpr
-      intro x hx hb
-      obtain ⟨z, hx⟩ := mem_iUnion.mp hx
-      obtain ⟨hz, hx⟩ := mem_iUnion.mp hx
-      obtain ⟨i, hi⟩ := mem_iUnion.mp hb
-      obtain ⟨q, hq, hqx⟩ := P.toBoundaryCollarPacket.tsupport_block_subset i hi
-      have hq92 : q.2.val 0 < 92 := by
-        have hh : q.2.val 0 ≤ 90 + cuspTolerance_BCUSP1 (β 1) βd εN := hq.2
-        linarith only [hh, h1000]
-      exact Set.disjoint_left.mp (hsep z hz i) hx ⟨q, hq92, hqx⟩
+  exact (eventually_nonempty_boundaryPacketsBF_BCG3 K hK A hA).elim fun δ2 t1 =>
+    (bsa04_row.{0}).elim fun δC hC =>
+    t1.2.elim fun a₂ t2 =>
+    ⟨min δ2 δC, lt_min t1.1 hC.1, a₂, t2.1, fun γ hγ hγ1 =>
+    (t2.2 γ hγ hγ1).elim fun β₀ t3 =>
+    ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 =>
+    (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 =>
+    t4.2.elim fun Δ₀ t5 =>
+    ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ =>
+    (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 =>
+    t6.2.elim fun bc₀ t7 =>
+    ⟨τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3
+    i4 i5 i6 i7 i8 =>
+    (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7
+    i8).elim fun a₀ t8 =>
+    t8.elim fun b₁ t9 =>
+    ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 =>
+    (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 =>
+    ⟨w₀, t10.1, fun w hw hww hwc =>
+    (t10.2 w hw hww hwc).elim fun bd₀ t11 =>
+    ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3 =>
+    (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3).elim fun b₀ t12 =>
+    ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap βd εN hβd hεN =>
+    (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap).elim fun εr t13 =>
+    t13.elim fun δ' t14 =>
+    t14.elim fun Λ' t15 =>
+    ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
+    fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder =>
+    (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll
+    hder).elim fun V t16 =>
+    t16.2.elim fun δ t17 =>
+    ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax =>
+    by
+      have hV0 : 0 ≤ V := hT.le.trans t16.1
+      have hw' : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (lpa01_volume_bounds_BDRY5 hΛ hw hwc).1
+      have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) (by norm_num)
+      have hβd2 : 0 < βd ^ 2 / 1000 := div_pos (pow_pos hβd 2) (by norm_num)
+      have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
+      -- `filter_upwards` would `dsimp` the (large) goal: combine the tail facts by hand instead
+      have hev := (t17.2.2 Lmax hLmax).and ((hnR.eventually_ge_atTop 7).and
+        ((hnR.eventually_ge_atTop (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹).and
+        ((hnR.eventually_ge_atTop (300 * V + 1)).and
+        ((hnR.eventually_ge_atTop (1 / (16 * (β 1 ^ 2 / 1000)))).and
+        ((hnR.eventually_ge_atTop (1 / (16 * (βd ^ 2 / 1000)))).and
+        (hnR.eventually_ge_atTop (6408 / 16)))))))
+      refine hev.mono fun n hn => ?_
+      have hn7 := hn.2.1
+      have hnat := nat_tail_bounds_BCG3 n hn7
+      have hn1 : 1 ≤ n := hnat.1
+      have hn0 : (0 : ℝ) < n := hnat.2.1
+      have hn3 : (3 : ℝ) ≤ n := hnat.2.2.1
+      have hK2 : 2 ≤ K := le_trans (by norm_num) hK
+      have hK1 : 1 ≤ K := le_trans (by norm_num) hK
+      have hδβ : boundaryCounterexampleRatio δ₀ n ≤ β 1 ^ 2 / 1000 :=
+        boundaryCounterexampleRatio_le_of_BDRY5 δ₀ hβsq hn1
+          (one_le_sixteen_mul_of_ge_BDRY5 hβsq hn.2.2.2.2.1)
+      have hratio : boundaryCounterexampleRatio δ₀ n ≤ βd ^ 2 / 1000 :=
+        boundaryCounterexampleRatio_le_of_BDRY5 δ₀ hβd2 hn1
+          (one_le_sixteen_mul_of_ge_BDRY5 hβd2 hn.2.2.2.2.2.1)
+      have hδ6408 : boundaryCounterexampleRatio δ₀ n ≤ 1 / 6408 :=
+        boundaryCounterexampleRatio_le_of_BDRY5 δ₀ (by norm_num) hn1
+          (curvature_ratio_tail_BCG3 hn.2.2.2.2.2.2)
+      have h100 : boundaryCounterexampleRatio δ₀ n ≤ 1 / 100 :=
+        boundaryCounterexampleRatio_le_of_BDRY5 δ₀ (by norm_num) hn1 hnat.2.2.2
+      have h300 : 300 * V < n := lt_of_add_one_le_BCG3 hn.2.2.2.1
+      have hratio0 : 0 ≤ boundaryCounterexampleRatio δ₀ n :=
+        (boundaryCounterexampleRatio_pos hδ₀ hn1).le
+      have hnw' : (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (inv_le_comm₀ hn0 hw').mpr hn.2.2.1
+      have h1000 := cuspTolerance_le_thousandth_BCUSP1 (β 1) βd εN
+      -- T2B v2's data at `n`
+      exact Exists.elim hn.1 fun ρ u1 =>
+        Exists.elim u1 fun hρpos u2 =>
+        let hsm := u2.1
+        let hlip := u2.2.1
+        let hlc := u2.2.2.1
+        let hcol := u2.2.2.2.1
+        let hbcp := u2.2.2.2.2.1
+        Exists.elim u2.2.2.2.2.2 fun hconn u4 =>
+        Exists.elim u4 fun ĝ u5 =>
+        Exists.elim u5 fun O u6 =>
+        Exists.elim u6.2.2.2.2 fun hcN u7 =>
+        Exists.elim u7 fun F u8 =>
+        -- the export packet at the REQUESTED tolerance, with the supplied labels
+        (exists_boundaryExportPacket_req_BCUSP1 (B n) (hcoll n) (hder n) hK2 hδ6408 hβ1 hβd hεN
+        (A := A)).elim fun P hP =>
+        by
+          -- the curvature scale at every point (the original scale `ρ < 2 r(w')`)
+          have hscale : ∀ p : (W n).Carrier,
+              ENNReal.ofReal ((n : ℝ) * ρ p) < curvatureRadius (g n) p := by
+            intro p
+            have hst := (hC.2 (W n) (g n) K _ hK2 hratio0
+              ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
+              (hcoll n) (hder n) hn3 (boundaryCounterexampleRatio_mul_le δ₀ hn1) p).1
+            exact ofReal_mul_lt_of_scale_BDRY5 hst
+              (firstVolumeScale_anti_of_le (g n) p (inv_pos.mpr hn0) hnw') (hlc p).2 hn0
+          -- the collar smallness for `P`
+          have hcolP : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
+              ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
+            rw [hP]
+            exact hcol
+          have hsmall : ∀ (i : Fin P.cusp.count), ∀ q ∈ cuspDomain, q.2.val 0 ≤ 96 →
+              ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / (2000 * (1 + 0)) := by
+            intro i q _ hq
+            have h := hcolP i q hq
+            rwa [add_zero, mul_one]
+          -- BCUSP-1's late certificate for the same `ρ`
+          have hcert : ∀ r : ℝ, 0 < r →
+              1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
+                w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
+              ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
+                ρ ((P.cusp.collar i).toFun q) < r := by
+            rw [hP]
+            intro r hr hcond i q hq
+            exact (B n).lt_of_le_two_mul_firstVolumeScale h100 hw' hr hcond (fun p => (hlc p).2.le) i hq
+          let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ
+          let _ := F.instMetricN
+          let _ := F.instChartedN
+          let _ := F.instMetricC
+          -- every actual zero ball misses every full enlarged collar (T3's separation, same `F`)
+          have hsep : ∀ z (hz : z ∈ F.zero.centres) (i : Fin P.cusp.count),
+              Disjoint (riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
+                ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := by
+            intro z hz i
+            have hz10 : ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) z := F.zero.centres_subset hz
+            have hR : (F.zero.zero z hz).radius ≤ V * ρ z := (F.zero.radius_mem z hz).2
+            have hRpos : 0 < (F.zero.zero z hz).radius := (F.zero.zero z hz).radius_pos
+            have hR5 := ofReal_radius_add_five_le_BDRY5 (W n) (g n) ρ hρpos hbcp h300 z.val hz10 hR
+            refine (F.zero.meets_stratum z hz).elim fun y hy => ?_
+            have hyg : y.val ∈ riemannianBallOf (g n) z.val (F.zero.zero z hz).radius := by
+              rw [← u8.2.2.1 z hz]
+              exact ⟨y, hy.1, rfl⟩
+            have hy5 : ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) y :=
+              ofReal_five_lt_distanceToBoundary_BDRY1 (W n) (g n) hRpos.le hR5 hyg
+            have hyW : @scaledSplittingRank.{0, 0} (W n).Carrier (inducedMetricSpace (g n)) ρ hρpos β
+                y.val = 0 := by
+              rw [← u8.1 y hy5]
+              exact hy.2
+            exact P.zeroBall_disjoint_enlargedCollar_96 i ρ hρpos β ζ 0 hβ1 hζ1 hζ2 le_rfl hδβ
+              (cuspTolerance_le_beta_BCUSP1 _ _ _) (hsmall i) z.val _ V n hV0 h300 hR (hscale z.val) hz10
+              ⟨y.val, hyg, hyW⟩
+          refine ⟨P, hP, hratio, ρ, hρpos, hsm, hlip, hlc, hcolP, hcert, ?_, ?_, ?_, ?_, hbcp, hconn, ĝ, O,
+            u6.1, u6.2.1, u6.2.2.1, u6.2.2.2.1, hcN, F, u8.1, u8.2.1, u8.2.2.1, u8.2.2.2.1, u8.2.2.2.2.1,
+            u8.2.2.2.2.2, ?_⟩
+          · -- B3
+            intro L γd hL hβγ hγ1 hcond i q₀ hz2 hz98 h5 h95
+            have hq₀ : q₀ ∈ cuspDomain := cusp_mem_cuspDomain_of_le (by norm_num [cuspDepth]) hz98
+            have hz96 : q₀.2.val 0 ≤ 96 := by
+              have h := abs_lt.mp (P.height_contract i q₀ hq₀ hz2 hz98).1
+              exact cusp_depth_le_BCG3 h.1 h95 h1000
+            have hrL : 0 < βd ^ 3 / (2000 * (1 + L)) :=
+              div_pos (pow_pos hβd 3)
+                (mul_pos (by norm_num) (add_pos_of_pos_of_nonneg (by norm_num) hL))
+            have hρL : ρ ((P.cusp.collar i).toFun q₀) ≤ βd ^ 3 / (2000 * (1 + L)) :=
+              (hcert _ hrL hcond i q₀ hz96).le
+            exact (P.cusp_splitting_BCUSP1 hK1 h1000 i βd γd L (ρ ((P.cusp.collar i).toFun q₀)) q₀
+              (hρpos _) hβd hβγ hγ1 hL hratio (cuspTolerance_le_request_BCUSP1 _ _ _) hρL hz2 hz98 h5
+              h95).1
+          · -- B4, norm and Hessian
+            intro i p hp h2 h98
+            have hNH := P.cusp_norm_hessian_BCUSP1 hK1 h1000 i hp h2 h98
+            refine ⟨fun u => ?_, hNH.2.2⟩
+            have hN := cuspTolerance_le_norm_BCUSP1 (β 1) βd εN
+            have hg := Real.sqrt_nonneg ((g n).inner ((P.cusp.collar i).toFun p) u u)
+            refine (hNH.2.1 u).trans (mul_le_mul_of_nonneg_right ?_ hg)
+            exact add_le_add (le_rfl : (1 : ℝ) ≤ 1)
+              (mul_le_mul_of_nonneg_left (add_le_add hN hratio)
+                (show (0 : ℝ) ≤ 2 by norm_num))
+          · -- B4, Taylor
+            intro H hH hcond i pa p hpa h19 h91 a c x₀ ℓ hℓ hℓH hc hgeo hspeed hpc
+            have hR := hρpos ((P.cusp.collar i).toFun pa)
+            have hRH : ρ ((P.cusp.collar i).toFun pa) < H⁻¹ := hcert H⁻¹ (inv_pos.mpr hH) hcond i pa hpa
+            have hRℓ : ρ ((P.cusp.collar i).toFun pa) * ℓ < 1 := by
+              calc ρ ((P.cusp.collar i).toFun pa) * ℓ ≤ ρ ((P.cusp.collar i).toFun pa) * H :=
+                    mul_le_mul_of_nonneg_left hℓH hR.le
+                _ < H⁻¹ * H := mul_lt_mul_of_pos_right hRH hH
+                _ = 1 := inv_mul_cancel₀ hH.ne'
+            exact P.cusp_taylor_BCUSP1 hK1 h1000 i hR c x₀ ℓ hℓ hc hgeo hspeed hpc
+              (by linarith only [hRℓ, h19]) (by linarith only [hRℓ, h91])
+          · -- B5
+            intro L H ϑ c₃ hL hH hϑ hc₃ hcond
+            have hr0 := cuspPhysicalScale_pos_BCUSP1 hβd hL hH hϑ hc₃
+            have hsm5 := hcert _ hr0 hcond
+            refine ⟨fun i q hq => ?_, fun C p bb hC hΛC hmeet =>
+              P.toBoundaryCollarPacket.bcg01_reference_domain (by linarith only [h1000])
+                hρpos hΛ.le hlip hsm5 hL hC
+                hΛC (cuspPhysicalScale_mul_L_BCUSP1 hβd hL hH hϑ hc₃) hmeet⟩
+            have h := hsm5 i q hq
+            have hrH := cuspPhysicalScale_mul_H_BCUSP1 hβd hL hH hϑ hc₃
+            have hrT := cuspPhysicalScale_taylor_BCUSP1 hβd hL hH hϑ hc₃
+            have hrE := cuspPhysicalScale_eps_BCUSP1 hβd hL hH hϑ hc₃
+            have hA12 : 0 < 12 * L + 1000 :=
+              add_pos_of_nonneg_of_pos (mul_nonneg (by norm_num) hL.le) (by norm_num)
+            have hh1 : ρ ((P.cusp.collar i).toFun q) * H ≤ cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ * H :=
+              mul_le_mul_of_nonneg_right h.le hH.le
+            have hh2 : 2 * ρ ((P.cusp.collar i).toFun q) * (12 * L + 1000) ≤
+                2 * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ * (12 * L + 1000) :=
+              mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_left h.le (by norm_num)) hA12.le
+            have hh3 : 20 * c₃ * ρ ((P.cusp.collar i).toFun q) ≤
+                20 * c₃ * cuspPhysicalScale_BCUSP1 βd L H ϑ c₃ :=
+              mul_le_mul_of_nonneg_left h.le (mul_nonneg (by norm_num) hc₃)
+            exact ⟨h, h.le.trans (cuspPhysicalScale_le_bcp02_BCUSP1 hβd hL hH hϑ hc₃),
+              by linarith only [hh1, hrH], by linarith only [hh2, hrT], by linarith only [hh3, hrE]⟩
+          · -- T3's product alternative OR separation
+            rcases P.alternative with hprod | hdisj
+            · exact Or.inl hprod
+            · refine Or.inr ⟨hdisj, hsep, ?_⟩
+              apply Set.disjoint_left.mpr
+              intro x hx hb
+              obtain ⟨z, hx⟩ := mem_iUnion.mp hx
+              obtain ⟨hz, hx⟩ := mem_iUnion.mp hx
+              obtain ⟨i, hi⟩ := mem_iUnion.mp hb
+              obtain ⟨q, hq, hqx⟩ := P.toBoundaryCollarPacket.tsupport_block_subset i hi
+              have hq92 : q.2.val 0 < 92 := by
+                have hh : q.2.val 0 ≤ 90 + cuspTolerance_BCUSP1 (β 1) βd εN := hq.2
+                exact support_depth_lt_BCG3 hh h1000
+              exact Set.disjoint_left.mp (hsep z hz i) hx ⟨q, hq92, hqx⟩
+    ⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

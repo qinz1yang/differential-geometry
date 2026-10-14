@@ -136,7 +136,8 @@ theorem hCX3ext_core_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
   obtain ⟨ε₀, hε₀, hinv⟩ := exists_inverse_family_S102 g hEnorm A hD2 hD2A
   refine ⟨O, hO, hD2O, ρ, hρ, fun ε hε => ?_⟩
   let σ : ℝ := min ε₀ (min δ (min ε₁ (min ε (ε / (2 * B)))))
-  have hσ : 0 < σ := lt_min hε₀ (lt_min hδ (lt_min hε₁ (lt_min hε (by positivity))))
+  have hσ : 0 < σ :=
+    lt_min hε₀ (lt_min hδ (lt_min hε₁ (lt_min hε (div_pos hε (mul_pos (by norm_num) hB)))))
   have hσ₀ : σ ≤ ε₀ := min_le_left _ _
   have hσδ : σ ≤ δ := (min_le_right _ _).trans (min_le_left _ _)
   have hσ₁ : σ ≤ ε₁ := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -152,11 +153,13 @@ theorem hCX3ext_core_S109 [ConnectedSpace M] (A : CkAtlas_S15 I M)
   refine ⟨X, G, hXs, CkSmall_mono_CX3 g hsmall le_rfl hσε, CkSmall_mono_CX3 g hsmall hk hσ₁, hX0,
     hXΦ, hGs, hG1, hG2, ?_⟩
   intro t ht i x hx _
-  have hb := hbound X hXs σ hσ.le hσδ hsmall t (abs_le.mpr ⟨by linarith [ht.1], by linarith [ht.2]⟩)
-    i x hx
+  have hb := hbound X hXs σ hσ.le hσδ hsmall t
+    (abs_le.mpr ⟨le_trans (by norm_num) ht.1, le_trans ht.2 (by norm_num)⟩) i x hx
   refine ⟨hb.1, fun j hj => lt_of_le_of_lt (hb.2 j hj) ?_⟩
-  have := (le_div_iff₀ (mul_pos (by norm_num) hB)).mp hσB
-  nlinarith
+  have hσB' : σ * (2 * B) ≤ ε :=
+    (le_div_iff₀ (mul_pos (by norm_num) hB)).mp hσB
+  have hBσ : 0 < B * σ := mul_pos hB hσ
+  nlinarith only [hσB', hBσ]
 
 /-- **`hCX3ext` without the speed clause** (`[FROZEN v3] CH12-O40 hCX3ext` minus the speed conjunct),
 generic form with `riemannianEDistOf g` edist clauses; `C := D2`, `Ψ := psi_S109 X G`.  The binders

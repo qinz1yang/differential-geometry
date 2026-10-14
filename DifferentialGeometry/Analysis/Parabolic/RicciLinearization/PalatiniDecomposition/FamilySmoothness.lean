@@ -189,37 +189,41 @@ theorem exists_ricciOrderZeroRiemannCoeff_metricPerturbationPath_riemannianFiber
   have hsum_nn : (0 : ℝ) ≤ 2 * (CD 0 * (cnt * F)) + 2 * Kbg := by
     have h1 : (0 : ℝ) ≤ CD 0 * (cnt * F) :=
       mul_nonneg (hCD_nn 0) (mul_nonneg hcnt_nn hF_nn)
-    linarith
+    exact add_nonneg (mul_nonneg (by norm_num) h1)
+      (mul_nonneg (by norm_num) hKbg_nn)
   refine ⟨Real.sqrt (2 * (CD 0 * (cnt * F)) + 2 * Kbg), Real.sqrt_nonneg _, ?_⟩
   intro T δ hδ_le hδ hδZ hTball s hs x
+  let P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T 0 s
+  let gₛ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
     abs_convex_smallConstant_lt_one hδ_lt hδ_lt hs
   have htie : ∀ (y : M) (v w : TangentSpace I y),
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s).inner y v w =
+      gₛ.inner y v w =
         g₀.inner y v w +
-          ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T 0 s) y v w :=
+          ccTensorBilinSymm (I := I) g₀ P y v w :=
     fun y v w => metricPerturbationPath_inner_of_mem (I := I) g₀ T 0 hδ hδZ hs_mem y v w
   set m : ℝ := max δ₀ 0 with hm_def
   have hm0 : (0 : ℝ) ≤ m := le_max_right _ _
   have hδs_raw := convexPerturbation_gFibreOpBound_abs (I := I) g₀ T 0 hδ hδZ s
   obtain ⟨hs0, hs1⟩ := hs
   have habs_eq : |1 - s| * δ + |s| * δ = (1 - s) * δ + s * δ := by
-    rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ 1 - s), abs_of_nonneg hs0]
+    rw [abs_of_nonneg (sub_nonneg.mpr hs1), abs_of_nonneg hs0]
   have hsmall_le : (1 - s) * δ + s * δ ≤ m := by
     have hδ₀_le : δ₀ ≤ m := le_max_left _ _
     have heq : (1 - s) * δ + s * δ = δ := by ring
-    linarith
+    rw [heq]
+    exact hδ_le.trans hδ₀_le
   have hδP : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T 0 s)) m := by
+      (ccTensorBilinSymm (I := I) g₀ P) m := by
     intro y v w
     refine le_trans (hδs_raw y v w) ?_
     have hprod : 0 ≤ Real.sqrt (g₀.inner y v v) * Real.sqrt (g₀.inner y w w) :=
       mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
     have hle' : |1 - s| * δ + |s| * δ ≤ m := by rw [habs_eq]; exact hsmall_le
-    nlinarith [hle', hprod]
-  have hCD0 := hCD (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
-    (convexPerturbation (I := I) g₀ T 0 s) htie (le_of_eq hm_def) hm0 hδP 0 x
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hle' hprod
+  have hCD0 := hCD gₛ
+    P htie (le_of_eq hm_def) hm0 hδP 0 x
   have hiteratedCovGrad0 : ∀ j : ℕ,
       iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2) = 0 := by
     intro j
@@ -232,49 +236,39 @@ theorem exists_ricciOrderZeroRiemannCoeff_metricPerturbationPath_riemannianFiber
     rw [hiteratedCovGrad0 j, norm_zero]
     exact hR
   have hCsob_sum := hCsob T 0 hR hTball hZball s ⟨hs0, hs1⟩ x
-  have hterm_nn : ∀ j ∈ Finset.range 3, 0 ≤
-      (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-        Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-      ‖(iteratedCovGrad (I := I) g₀ 0 2 j
-          (convexPerturbation (I := I) g₀ T 0 s)).toSection x‖) := by
+  let J (j : ℕ) : SmoothCcTensor g₀ 0 (2 + j) := iteratedCovGrad (I := I) g₀ 0 2 j P
+  let q (j : ℕ) : ℝ := riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
+    ((J j).toSection x)
+  let ν (j : ℕ) : ℝ :=
+    letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
+      Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+    ‖(J j).toSection x‖
+  change (∑ j ∈ Finset.range 3, ν j) ≤ Csob * R at hCsob_sum
+  have hterm_nn : ∀ j ∈ Finset.range 3, 0 ≤ ν j := by
     intro j _
     let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
       Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-    exact norm_nonneg _
-  have hcell : ∀ j : ℕ, j < 3 →
-      riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 j
-            (convexPerturbation (I := I) g₀ T 0 s)).toSection x) ≤
-        1 + (Csob * R) ^ 2 := by
+    exact norm_nonneg ((J j).toSection x)
+  have hq_nn : ∀ j : ℕ, 0 ≤ q j := fun j =>
+    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
+  have hcell : ∀ j : ℕ, j < 3 → q j ≤ 1 + (Csob * R) ^ 2 := by
     intro j hj
     let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
       Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
     have hbridge := norm_toSection_eq_sqrt_riemannianFiberNormSq (I := I) (M := M)
-      g₀ 0 (2 + j) x
-      (iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T 0 s))
-    have hnorm_le : ‖((iteratedCovGrad (I := I) g₀ 0 2 j
-        (convexPerturbation (I := I) g₀ T 0 s)).toSection x :
-          TensorRSSpace 0 (2 + j) I x)‖ ≤ Csob * R :=
+      g₀ 0 (2 + j) x (J j)
+    have hnorm_le : ν j ≤ Csob * R :=
       le_trans (Finset.single_le_sum hterm_nn (Finset.mem_range.mpr hj)) hCsob_sum
-    have hsq : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j
-          (convexPerturbation (I := I) g₀ T 0 s)).toSection x) =
-        ‖((iteratedCovGrad (I := I) g₀ 0 2 j
-          (convexPerturbation (I := I) g₀ T 0 s)).toSection x :
-            TensorRSSpace 0 (2 + j) I x)‖ ^ 2 := by
-      rw [hbridge, Real.sq_sqrt
-        (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _)]
+    have hsq : q j = ν j ^ 2 := by
+      change riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
+        ((J j).toSection x) = ‖(J j).toSection x‖ ^ 2
+      rw [hbridge, Real.sq_sqrt (hq_nn j)]
     rw [hsq]
-    have h1 : ‖((iteratedCovGrad (I := I) g₀ 0 2 j
-        (convexPerturbation (I := I) g₀ T 0 s)).toSection x :
-          TensorRSSpace 0 (2 + j) I x)‖ ^ 2 ≤ (Csob * R) ^ 2 :=
-      pow_le_pow_left₀ (norm_nonneg _) hnorm_le 2
-    linarith
+    exact (pow_le_pow_left₀ (hterm_nn j (Finset.mem_range.mpr hj)) hnorm_le 2).trans
+      (le_add_of_nonneg_left zero_le_one)
   have hprodcell : ∀ k ∈ Finset.range 3, ∀ n ∈ Finset.range (k + 1),
       ∀ e ∈ Finset.Nat.antidiagonalTuple n k,
-      (∏ m' : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m') x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m')
-          (convexPerturbation (I := I) g₀ T 0 s)).toSection x)) ≤ F := by
+      (∏ m' : Fin n, q (e m')) ≤ F := by
     intro k hk n hn e he
     have hk2 : k ≤ 2 := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
     have hn2 : n ≤ 2 := le_trans (Nat.lt_succ_iff.mp (Finset.mem_range.mp hn)) hk2
@@ -286,36 +280,30 @@ theorem exists_ricciOrderZeroRiemannCoeff_metricPerturbationPath_riemannianFiber
               Finset.single_le_sum (fun i _ => Nat.zero_le _) (Finset.mem_univ m')
           _ = k := hsum_e
       omega
-    have hstep : (∏ m' : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m') x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m')
-          (convexPerturbation (I := I) g₀ T 0 s)).toSection x)) ≤
+    have hstep : (∏ m' : Fin n, q (e m')) ≤
         ∏ _m' : Fin n, (1 + (Csob * R) ^ 2) :=
       Finset.prod_le_prod₀
-        (fun m' _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + e m') x _)
+        (fun m' _ => hq_nn (e m'))
         (fun m' _ => hcell (e m') (hem m'))
     refine le_trans hstep ?_
     rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, hF_def]
     exact pow_le_pow_right₀ (le_add_of_nonneg_right (sq_nonneg (Csob * R))) hn2
   have hgrid_le : (∑ k ∈ Finset.range 3, ∑ n ∈ Finset.range (k + 1),
       ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-        ∏ m' : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m') x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m')
-            (convexPerturbation (I := I) g₀ T 0 s)).toSection x)) ≤ cnt * F := by
+        ∏ m' : Fin n, q (e m')) ≤ cnt * F := by
     rw [hcnt_def, Finset.sum_mul]
     refine Finset.sum_le_sum (fun k hk => ?_)
     rw [Finset.sum_mul]
     refine Finset.sum_le_sum (fun n hn => ?_)
     calc (∑ e ∈ Finset.Nat.antidiagonalTuple n k,
-          ∏ m' : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m') x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m')
-              (convexPerturbation (I := I) g₀ T 0 s)).toSection x))
+          ∏ m' : Fin n, q (e m'))
         ≤ ∑ _e ∈ Finset.Nat.antidiagonalTuple n k, F :=
           Finset.sum_le_sum (fun e he => hprodcell k hk n hn e he)
       _ = (Finset.Nat.antidiagonalTuple n k).card • F := Finset.sum_const F
       _ = ((Finset.Nat.antidiagonalTuple n k).card : ℝ) * F := nsmul_eq_mul _ _
   have hdiff_le : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+          gₛ
         - ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀).toSection x) ≤
       CD 0 * (cnt * F) :=
     le_trans hCD0 (mul_le_mul_of_nonneg_left hgrid_le (hCD_nn 0))
@@ -323,24 +311,26 @@ theorem exists_ricciOrderZeroRiemannCoeff_metricPerturbationPath_riemannianFiber
       ((ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀).toSection x) ≤ Kbg :=
     hKbg_bd x
   have hsplit : (ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀
-      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x =
+      gₛ).toSection x =
       ((ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+          gₛ
         - ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀).toSection x) +
       ((ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀).toSection x) := by
     rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
-    abel
+    exact (sub_add_cancel _ _).symm
   have hfin : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)).toSection x) ≤
+        gₛ).toSection x) ≤
       2 * (CD 0 * (cnt * F)) + 2 * Kbg := by
     rw [hsplit]
     have htri := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 2 x
       ((ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+          gₛ
         - ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀).toSection x)
       ((ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀).toSection x)
-    linarith
+    exact htri.trans (add_le_add
+      (mul_le_mul_of_nonneg_left hdiff_le (by norm_num))
+      (mul_le_mul_of_nonneg_left hbg_le (by norm_num)))
   rw [Real.sq_sqrt hsum_nn]
   exact hfin
 

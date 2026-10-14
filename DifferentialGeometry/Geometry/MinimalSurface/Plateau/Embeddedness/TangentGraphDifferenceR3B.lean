@@ -112,11 +112,14 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_elliptic_height_difference_
       hO₁ hO₂ hsegment
   with_reducible
     obtain ⟨hh₁, hh₂, hw, hrecon, _, hA, hbeta, hc, hpde⟩ := hdata
-  refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hei₁, hei₂, hOo, haO, hOsub, hh₁, hh₂, hw, ?_,
-    _, _, _, fun i j => (hA i j).1, hbeta, hc, ?_⟩
+  with_reducible
+    refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hei₁, hei₂, hOo, haO, hOsub, hh₁, hh₂, hw, ?_,
+      _, _, _, fun i j => (hA i j).1, hbeta, hc, ?_⟩
   · intro y hy
-    exact ⟨(hrecon y hy).1.symm, (hrecon y hy).2.1.symm⟩
+    with_reducible
+      exact ⟨(hrecon y hy).1.symm, (hrecon y hy).2.1.symm⟩
   · intro y hy
-    obtain ⟨_, _, hpos, _, _, _, _, _, hEq⟩ := hpde y hy
-    exact ⟨hpos, hEq⟩
+    have hpoint := hpde y hy
+    with_reducible
+      exact ⟨hpoint.2.2.1, hpoint.2.2.2.2.2.2.2.2⟩

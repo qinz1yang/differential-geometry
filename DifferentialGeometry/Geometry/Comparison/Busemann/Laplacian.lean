@@ -139,8 +139,8 @@ private theorem buse_rhs_tendsto
   let Q : Nat → M → Real := fun n x ↦ ((d : Nat) : Real) / ρ n x * φ x
   let _ : IsLocallyFiniteMeasure μ :=
     riemannianVolumeMeasure_isLocallyFiniteMeasure (I := I) (M := M) g
-  have hρ_cont (n : Nat) : Continuous (ρ n) := by
-    simpa only [ρ] using dist_real_cont (I := I) (γ (n : Real))
+  have hρ_cont (n : Nat) : Continuous (ρ n) :=
+    dist_real_cont (I := I) (γ (n : Real))
   obtain ⟨R, hR⟩ := bddAbove_def.mp
     ((show HasCompactSupport (φ : M → Real) from hφ).bddAbove_image
       (hρ_cont 0).continuousOn)
@@ -148,18 +148,31 @@ private theorem buse_rhs_tendsto
     hR (ρ 0 x) (mem_image_of_mem (ρ 0) hx)
   obtain ⟨N, hN⟩ := exists_nat_ge (max R 0 + 2)
   have hlower (n : Nat) (x : M) : (n : Real) ≤ ρ 0 x + ρ n x := by
-    have h := busemannApprox_lower_bound (I := I) hray x n
-    unfold busemannApprox at h
     have h' : -(ρ 0 x) ≤ ρ n x - (n : Real) := by
-      simpa only [ρ, Nat.cast_zero] using h
-    linarith
+      simpa only [ρ, busemannApprox, Nat.cast_zero] using
+        busemannApprox_lower_bound (I := I) hray x n
+    calc
+      (n : Real) = ρ 0 x + (-(ρ 0 x) + (n : Real)) := by
+        rw [← add_assoc, add_neg_cancel, zero_add]
+      _ ≤ ρ 0 x + ρ n x :=
+        add_le_add_right ((le_sub_iff_add_le).1 h') _
+  have hden_two (n : Nat) (hn : N ≤ n) : (2 : Real) ≤ (n : Real) - R := by
+    apply (le_sub_iff_add_le).2
+    calc
+      (2 : Real) + R = R + 2 := add_comm _ _
+      _ ≤ max R 0 + 2 := add_le_add_left (le_max_left _ _) _
+      _ ≤ (N : Real) := hN
+      _ ≤ (n : Real) := Nat.cast_le.mpr hn
+  have hden_le (n : Nat) {x : M}
+      (hx : x ∈ tsupport (φ : M → Real)) : (n : Real) - R ≤ ρ n x := by
+    apply (sub_le_iff_le_add).2
+    calc
+      (n : Real) ≤ ρ 0 x + ρ n x := hlower n x
+      _ ≤ R + ρ n x := add_le_add_left (hR_point hx) _
+      _ = ρ n x + R := add_comm _ _
   have hρ_one (n : Nat) (hn : N ≤ n) {x : M}
-      (hx : x ∈ tsupport (φ : M → Real)) : 1 ≤ ρ n x := by
-    have hNn : (N : Real) ≤ (n : Real) := by exact_mod_cast hn
-    have hRmax : R ≤ max R 0 := le_max_left _ _
-    have h := hlower n x
-    have hxR := hR_point hx
-    linarith
+      (hx : x ∈ tsupport (φ : M → Real)) : 1 ≤ ρ n x :=
+    one_le_two.trans ((hden_two n hn).trans (hden_le n hx))
   have haway : ∀ᶠ n : Nat in atTop,
       tsupport (φ : M → Real) ⊆ ({γ (n : Real)}ᶜ : Set M) := by
     filter_upwards [eventually_ge_atTop N] with n hn
@@ -169,60 +182,39 @@ private theorem buse_rhs_tendsto
     have hpos := hρ_one n hn hx
     subst x
     simp only [ρ, Manifold.riemannianEDist_self, ENNReal.toReal_zero] at hpos
-    linarith
+    exact (zero_lt_one : (0 : Real) < 1).not_ge hpos
   have hφ_int : Integrable (φ : M → Real) μ :=
     φ.contMDiff.continuous.integrable_of_hasCompactSupport hφ
+  have hQ_point_nonneg (n : Nat) (x : M) : 0 ≤ Q n x :=
+    mul_nonneg (div_nonneg (Nat.cast_nonneg d) ENNReal.toReal_nonneg) (hφ0 x)
   have hQ_nonneg : ∀ᶠ n : Nat in atTop,
-      0 ≤ ∫ x, Q n x ∂μ := by
-    filter_upwards [eventually_ge_atTop N] with n hn
-    apply integral_nonneg_of_ae
-    exact Filter.Eventually.of_forall fun x ↦ by
-      change (0 : Real) ≤ Q n x
-      by_cases hx : x ∈ tsupport (φ : M → Real)
-      · exact mul_nonneg
-          (div_nonneg (Nat.cast_nonneg d) (zero_le_one.trans (hρ_one n hn hx)))
-          (hφ0 x)
-      · have hφx : φ x = 0 := image_eq_zero_of_notMem_tsupport hx
-        simp only [Q, hφx, mul_zero]
-        exact le_rfl
+      0 ≤ ∫ x, Q n x ∂μ :=
+    Filter.Eventually.of_forall fun n ↦
+      integral_nonneg_of_ae (Filter.Eventually.of_forall (hQ_point_nonneg n))
   have hden_top : Tendsto (fun n : Nat ↦ (n : Real) - R) atTop atTop := by
     rw [tendsto_atTop]
     intro a
     obtain ⟨K, hK⟩ := exists_nat_ge (a + R)
     filter_upwards [eventually_ge_atTop K] with n hn
-    have hKn : (K : Real) ≤ (n : Real) := by exact_mod_cast hn
-    linarith
+    have hKn : (K : Real) ≤ (n : Real) := Nat.cast_le.mpr hn
+    exact (le_sub_iff_add_le).2 (hK.trans hKn)
   have hQ_upper : ∀ᶠ n : Nat in atTop,
       (∫ x, Q n x ∂μ) ≤
         (((d : Nat) : Real) / ((n : Real) - R)) * ∫ x, φ x ∂μ := by
     filter_upwards [eventually_ge_atTop N] with n hn
-    have hNn : (N : Real) ≤ (n : Real) := by exact_mod_cast hn
-    have hden_pos : 0 < (n : Real) - R := by
-      have hRmax : R ≤ max R 0 := le_max_left _ _
-      linarith
+    have hden_pos : 0 < (n : Real) - R :=
+      (zero_lt_two : (0 : Real) < 2).trans_le (hden_two n hn)
     calc
       (∫ x, Q n x ∂μ) ≤
           ∫ x, (((d : Nat) : Real) / ((n : Real) - R)) * φ x ∂μ := by
         apply integral_mono_of_nonneg
-        · exact Filter.Eventually.of_forall fun x ↦ by
-            change (0 : Real) ≤ Q n x
-            by_cases hx : x ∈ tsupport (φ : M → Real)
-            · exact mul_nonneg
-                (div_nonneg (Nat.cast_nonneg d)
-                  (zero_le_one.trans (hρ_one n hn hx)))
-                (hφ0 x)
-            · simp only [Q, image_eq_zero_of_notMem_tsupport hx, mul_zero]
-              exact le_rfl
+        · exact Filter.Eventually.of_forall (hQ_point_nonneg n)
         · exact hφ_int.const_mul _
         · exact Filter.Eventually.of_forall fun x ↦ by
             change Q n x ≤ (((d : Nat) : Real) / ((n : Real) - R)) * φ x
             by_cases hx : x ∈ tsupport (φ : M → Real)
-            · have hden_le : (n : Real) - R ≤ ρ n x := by
-                have h := hlower n x
-                have hxR := hR_point hx
-                linarith
-              have hdiv := div_le_div_of_nonneg_left
-                (Nat.cast_nonneg d) hden_pos hden_le
+            · have hdiv := div_le_div_of_nonneg_left
+                (Nat.cast_nonneg d) hden_pos (hden_le n hx)
               exact mul_le_mul_of_nonneg_right hdiv (hφ0 x)
             · simp only [Q, image_eq_zero_of_notMem_tsupport hx, mul_zero]
               exact le_rfl
@@ -234,8 +226,7 @@ private theorem buse_rhs_tendsto
       (hden_top.const_div_atTop ((d : Nat) : Real)).mul_const (∫ x, φ x ∂μ)
   have hlim : Tendsto (fun n : Nat ↦ ∫ x, Q n x ∂μ) atTop (nhds 0) :=
     squeeze_zero' hQ_nonneg hQ_upper hupper_lim
-  refine ⟨?_, haway⟩
-  simpa only [Q, ρ, μ] using hlim
+  exact ⟨hlim, haway⟩
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in

@@ -135,8 +135,8 @@ private theorem cap_antipodal_overlap (north : S3) (R : ℝ) (x : E3)
       rw [Real.exp_neg, Real.exp_sub, htwice]
       field_simp [hρ.ne', hr.ne']
       ring
-    change -(stereographic' 3 north).symm z = (stereographic' 3 north).symm _
-    rw [← stereographicInverse_antipodal north z hz, he]
+    exact (stereographicInverse_antipodal north z hz).symm.trans
+      (congrArg (fun u : E3 => (stereographic' 3 north).symm u) he)
   · intro v w
     rw [mfderiv_eq_fderiv]
     calc
@@ -150,7 +150,11 @@ private theorem cap_antipodal_overlap (north : S3) (R : ℝ) (x : E3)
         simp only [y, radialTranslation, inner_sub_left, inner_sub_right, real_inner_smul_left,
           real_inner_smul_right, real_inner_comm v x, real_inner_comm w x,
           real_inner_self_eq_norm_sq]
-        field_simp
+        generalize hnorm : ‖x‖ = r at hr hρ ⊢
+        generalize ⟪x, v⟫_ℝ = a
+        generalize ⟪x, w⟫_ℝ = b
+        generalize ⟪v, w⟫_ℝ = c
+        field_simp [hr.ne', hρ.ne']
         ring
       _ = _ := (metric_inner_cylindrical ((le_max_left _ _).trans hx) v w).symm
 

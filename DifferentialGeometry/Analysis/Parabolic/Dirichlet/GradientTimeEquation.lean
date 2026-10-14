@@ -200,9 +200,6 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_dual_deriv
               dirichletLocalWeakPartialLp q α hΩ₀
                 (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
                 (hΩ₀Ω.trans (subset_closure.trans hΩs)) j z p.2 ∂ν := by
-  have hmass := fun k => hu.exists_timeH1_cutoff_gradient_mass_dual hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs k
-  choose v w hv hw using hmass
   intro μ ν ρ σ r A U V
   classical
   obtain ⟨R, H, F, hR, hH, hHsym, hF, hfixed, hsource⟩ :=
@@ -213,14 +210,16 @@ theorem IsWeakEvolutionSolution.exists_timeH1_cutoff_gradient_dual_deriv
   obtain ⟨hQ, hB, hdual, htensor⟩ := hsource
   refine ⟨hQ, hB, ?_⟩
   intro k
+  obtain ⟨v, w, hv, hw⟩ := hu.exists_timeH1_cutoff_gradient_mass_dual hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω hη hηc hηs k
   obtain ⟨ℓ, hℓ⟩ := hdual k
   have hd := deriv_ae_eq_of_cutoff_gradient_tensor_identity α hΩ hΩc hΩs hΩ₀
     (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
     (hΩ₀Ω.trans (subset_closure.trans hΩs)) (subset_closure.trans hΩ₀Ω)
-    hη hηc hηs ht₀.le ht₁.le ht₀₁ u (v k) (w k) ℓ (Q k) (B k) k (hv k) (hw k) hℓ (htensor k)
-  exact ⟨v k, w k, ℓ, hv k, hw k, hd,
+    hη hηc hηs ht₀.le ht₁.le ht₀₁ u v w ℓ (Q k) (B k) k hv hw hℓ (htensor k)
+  exact ⟨v, w, ℓ, hv, hw, hd,
     fun ζ hζ0 hζ1 => integral_timeH1_test_of_mass_dual ht₀₁.le
       ((innerSL ℝ).bilinearComp (H1ComplDirichletToLp q) (H1ComplDirichletToLp q))
-      (v k) (w k) ℓ (hw k) hd ζ hζ0 hζ1, hℓ⟩
+      v w ℓ hw hd ζ hζ0 hζ1, hℓ⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

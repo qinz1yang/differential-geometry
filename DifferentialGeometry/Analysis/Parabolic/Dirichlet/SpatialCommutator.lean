@@ -361,7 +361,8 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_commutator
     intro ψ hψ hψc hψs
     have hb := hu.integral_spacetime_test_divergence hXcont hacont α hΩ hΩc hΩs hψ hψc
       hΩ₀.measurableSet hsub ht₀ ht₁ hψs
-    simpa only [Fintype.sum_prod_type] using hb
+    rw [Fintype.sum_prod_type]
+    exact hb
   have hcomm := Sobolev.integral_weak_deriv_weighted_divergence Finset.univ
     (isOpen_Ioo.prod hΩ₀) (0, EuclideanSpace.single k 1) (1, 0)
     (fun ij : Fin (Module.finrank ℝ EuN) × Fin (Module.finrank ℝ EuN) =>
@@ -369,7 +370,8 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_commutator
     ((Lp.memLp R).locallyIntegrable (by norm_num))
     (fun ij _ => hV ij.1) (fun ij _ => (Lp.memLp (H k ij.1)).locallyIntegrable (by norm_num))
     hρ (fun ij _ => hA ij.1 ij.2) hspace hR (fun ij _ => hflux ij) hbase hφ hφc hφs
-  simpa only [Fintype.sum_prod_type] using hcomm
+  rw [Fintype.sum_prod_type] at hcomm
+  exact hcomm
 
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

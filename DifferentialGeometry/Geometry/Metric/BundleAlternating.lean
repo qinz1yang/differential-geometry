@@ -109,8 +109,7 @@ theorem contMDiff_alternatingRiemannianMetric_inner (k : ℕ) :
     (U₅ := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) hi hi
   exact h.congr fun x => by
     apply TotalSpace.mk_inj.mpr
-    ext a b
-    rfl
+    exact ContinuousLinearMap.ext fun a => ContinuousLinearMap.ext fun b => rfl
 
 def alternatingContMDiffRiemannianMetric (k : ℕ) :
     ContMDiffRiemannianMetric IB n (F [⋀^Fin k]→L[ℝ] ℝ)

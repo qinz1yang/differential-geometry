@@ -517,8 +517,8 @@ private theorem compact_compression_of_shell_tube
       section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd' s ≤
         section34CompactCrossingCount (section34CompactSplitDiskImage srcBd f₁) fblBd s := by
   classical
-  obtain ⟨hfcell, hfrim, hfV, hf4, -, -, -, -, -, hsTs, -⟩ := id hinv
-  obtain ⟨-, hf₁, -, -, hmark, -, -, hrimT, hnest, hVcar, -⟩ := id hgraph
+  obtain ⟨hfcell, hfrim, hfV, -, -, -, -, -, -, -, -⟩ := id hinv
+  obtain ⟨-, hf₁, -, -, hmark, -, -, hrimT, hnest, -, -⟩ := id hgraph
   have hVcell := hcut.isPLCellOn_vertexBallImage hf₁
   have hEcell := hcut.isPLCellOn_splitDiskImage hf₁
   set T := section34CompactFaceTorus (section34CompactVertexBallImage src f₁) s
@@ -551,9 +551,6 @@ private theorem compact_compression_of_shell_tube
   have hwt : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
       Section34Incident w.1 t.1 :=
     fun t ht => hwinc.trans (convexHull_min ht (convex_convexHull ℝ _))
-  have hVwt : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
-      section34CompactVertexBallImage src f₁ w ⊆ interior (H t.1) :=
-    fun t ht x hx => hVcar w t.1 t.2.1 (hwt t ht) (Or.inr hx)
   have hDjV : ∀ u, u ≠ w → Disjoint Dj (section34CompactVertexBallImage src f₁ u) :=
     fun u hu => disjoint_left.mpr fun x hx hxV => hOMV x (hDO hx) u hu hxV
   have hy₀ : yJ ∈ fblBd s ∩ Sg := by
@@ -563,14 +560,51 @@ private theorem compact_compression_of_shell_tube
     rw [← hSgO₀] at hm
     exact hm.1
   have hcy₀ : yJ ∈ q '' stdSimplexBoundary 2 := hqJ.subset hyJ
-  obtain ⟨hW, hX, hXW, hPX, hWeq,
-    hWf, hXf, hEu, hEi, hEinB, hEoutB, hBAin, hBAout, hBinJ, hBoutJ, hEinc, hEoutc, hAinc,
-    hAoutc, hLinc, hLoutc, hBinc, hBoutc, hsubO, hAVF, hLVF, hLinP, hLoutP, hYs, hYsf, R, Lr, g,
-    hRo, hRO,
-    hLrO, hToutR, hclR, hgc, hgLr, hgR, hgT, hRP, hRVF, hRV, hRY, hclRY, R', Lr', g', hR'o,
-    hR'O, hLr'O, hTinR', hclR', hg'c, hg'Lr, hg'R, hg'T, hR'P, hR'VF, hR'V, hR'Y, hToutY,
-    hToutb, hToutf,
-    hToutP, hLinT⟩ := hShell
+  have hW := hShell.1
+  have hX := hShell.2.1
+  have hXW := hShell.2.2.1
+  have hPX := hShell.2.2.2.1
+  have hWeq := hShell.2.2.2.2.1
+  have hWf := hShell.2.2.2.2.2.1
+  have hXf := hShell.2.2.2.2.2.2.1
+  have hEu := hShell.2.2.2.2.2.2.2.1
+  have hEinB := hShell.2.2.2.2.2.2.2.2.2.1
+  have hEoutB := hShell.2.2.2.2.2.2.2.2.2.2.1
+  have hBinJ := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hBoutJ := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hAinc := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hAoutc := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hLinc := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hLoutc := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hBinc := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hBoutc := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsubO := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hYsf := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨R, Lr, g, hpush⟩ := hShell.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hRo := hpush.1
+  have hRO := hpush.2.1
+  have hToutR := hpush.2.2.2.1
+  have hclR := hpush.2.2.2.2.1
+  have hgc := hpush.2.2.2.2.2.1
+  have hgLr := hpush.2.2.2.2.2.2.1
+  have hgR := hpush.2.2.2.2.2.2.2.1
+  have hgT := hpush.2.2.2.2.2.2.2.2.1
+  have hRP := hpush.2.2.2.2.2.2.2.2.2.1
+  have hRV := hpush.2.2.2.2.2.2.2.2.2.2.2.1
+  have hRY := hpush.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨R', Lr', g', hpush'⟩ := hpush.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hR'o := hpush'.1
+  have hR'O := hpush'.2.1
+  have hTinR' := hpush'.2.2.2.1
+  have hclR' := hpush'.2.2.2.2.1
+  have hg'c := hpush'.2.2.2.2.2.1
+  have hg'Lr := hpush'.2.2.2.2.2.2.1
+  have hg'R := hpush'.2.2.2.2.2.2.2.1
+  have hg'T := hpush'.2.2.2.2.2.2.2.2.1
+  have hR'P := hpush'.2.2.2.2.2.2.2.2.2.1
+  have hR'V := hpush'.2.2.2.2.2.2.2.2.2.2.2.1
+  have hR'Y := hpush'.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hLinT := hpush'.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   have hAinO : Ain ⊆ O := fun x hx => hsubO (Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hx)))))
   have hAoutO : Aout ⊆ O := fun x hx => hsubO (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr hx)))))
   have hLinO : Lin ⊆ O := fun x hx => hsubO (Or.inl (Or.inl (Or.inl (Or.inr hx))))
@@ -589,21 +623,6 @@ private theorem compact_compression_of_shell_tube
   have hYfr : frontier (Xc ∪ Tin) ⊆ Dj ∪ fblBd s := by
     rw [hYsf]
     exact union_subset_union_right _ (fun x hx => hPfr.symm.subset (hEu.subset (Or.inl hx)))
-  have hpocketH : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
-      Xc ∪ Tin ⊆ interior (H t.1) := by
-    intro t ht
-    have hfrY : frontier (Xc ∪ Tin) ⊆ interior (H t.1) :=
-      hYfr.trans (union_subset (hDwV.trans (hVwt t ht)) (hfbs.trans (hsTs s t ht)))
-    have hsub := (hcar.2.2 t.1 t.2.1).isPLBall_three.subset_of_isCompact_frontier_subset
-      hYs.isPolyhedron.isCompact (hfrY.trans interior_subset)
-    intro x hx
-    by_cases hxi : x ∈ interior (Xc ∪ Tin)
-    · exact interior_mono hsub hxi
-    · exact hfrY ⟨subset_closure hx, hxi⟩
-  have hPkfr : ∀ t : Section34CompactSimplexIndex K 4, Section34Incident s.1 t.1 →
-      frontier (Xc ∪ Tin) ⊆
-        section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t :=
-    fun t ht => hYfr.trans (union_subset (hDwV.trans (hVobs t ht)) (hfbs.trans (hfobs t ht)))
   have hTinP : Disjoint Tin (interior (fbl s)) := by
     refine Set.disjoint_left.mpr fun x hxT hxi => ?_
     rcases hTinR' hxT with hxR | hxD | hxA
@@ -664,66 +683,67 @@ private theorem compact_compression_of_shell_tube
       (hPb.closure_interior_of_finrank (by simp)).symm ▸ hxP
     obtain ⟨z, hzY, hzP⟩ := mem_closure_iff.mp hxcl _ isOpen_interior hx
     exact disjoint_left.mp hYP hzP (interior_subset hzY)
-  have hz : ∃ z ∈ interior (Xc ∪ Tin), z ∉ T := by
-    rcases not_and_or.mp hclean with hbad | hbad
-    · rw [not_disjoint_iff] at hbad
-      obtain ⟨y, hyY, hyΘ⟩ := hbad
-      have hcl : y ∈ closure Tᶜ := by
-        change y ∈ frontier T at hyΘ
-        rw [frontier_eq_closure_inter_closure] at hyΘ
-        exact hyΘ.2
-      obtain ⟨z, hzY, hzT⟩ := mem_closure_iff.mp hcl _ isOpen_interior hyY
-      exact ⟨z, hzY, hzT⟩
-    · push Not at hbad
-      obtain ⟨u, hu, hne⟩ := hbad
-      rw [not_disjoint_iff] at hne
-      obtain ⟨y, hyY, hyu⟩ := hne
-      have hyfr : y ∉ frontier (Xc ∪ Tin) := by
-        intro hyf
-        rcases hYfr hyf with hyD | hyB
-        · exact disjoint_left.mp (hDjV u (hwne u hu)) hyD hyu
-        · exact notMem_empty y ((hfV s u hu) ▸ ⟨hfbs hyB, hyu⟩)
-      have hyi : y ∈ interior (Xc ∪ Tin) := by
-        by_contra hn
-        exact hyfr ⟨subset_closure hyY, hn⟩
-      have hycl := (hVcell u).subset_closure_interior hyu
-      obtain ⟨z, hzY, hzV⟩ := mem_closure_iff.mp hycl _ isOpen_interior hyi
-      refine ⟨z, hzY, fun hzT => ?_⟩
-      obtain ⟨v, hv, hzv⟩ := hTinc z hzT
-      have huv : u ≠ v := fun he => hu (he ▸ hv)
-      exact notMem_empty z ((hcut.interior_vertexBallImage_inter hf₁ huv) ▸ ⟨hzV, hzv⟩)
-  have hmainp : ∀ x ∈ Xc, x ∉ T → ∃ p ∈ interior Xc, p ∉ T := by
-    intro x hx hxT
-    have hxcl : x ∈ closure (interior Xc) :=
-      (hX.closure_interior_of_finrank (by simp)).symm ▸ hx
-    obtain ⟨p, hpT, hpX⟩ := mem_closure_iff.mp hxcl _ hTcl.isOpen_compl hxT
-    exact ⟨p, hpX, hpT⟩
   obtain ⟨p, hpX, hpT⟩ : ∃ p ∈ interior Xc, p ∉ T := by
-    obtain ⟨z, hzi, hzT⟩ := hz
-    rcases interior_subset hzi with hzX | hzTin
-    · exact hmainp z hzX hzT
-    have hzD : z ∉ Dj := fun h => hzT (hΘT (hDjT h))
-    have hzA : z ∉ Ain := fun h => disjoint_left.mp hYintP hzi
-      (hPcl.frontier_subset (hAinP h))
-    have hzR : z ∈ R' := by
-      rcases hTinR' hzTin with h | h | h
-      · exact h
-      · exact False.elim (hzD h)
-      · exact False.elim (hzA h)
-    have hR'V' : Disjoint R' (section34CompactVertexBallImage src f₁ w) := by
-      rcases hR'V with h | h
-      · exact False.elim (hzT (hVT w hwinc (h hzR)))
-      · exact h
-    have hz'R := hg'R hzR
-    have hz'X : g' z ∈ Xc := by
-      rcases interior_subset (hR'Y hz'R) with h | h
-      · exact h
-      · exact False.elim (hg'T z hzR h)
-    refine hmainp (g' z) hz'X fun hz'T => ?_
-    obtain ⟨u, -, hzu⟩ := hTinc (g' z) hz'T
-    by_cases huw : u = w
-    · exact disjoint_left.mp hR'V' hz'R (huw ▸ hzu)
-    · exact hOMV (g' z) (hR'O hz'R) u huw hzu
+    as_aux_lemma =>
+      have hz : ∃ z ∈ interior (Xc ∪ Tin), z ∉ T := by
+        rcases not_and_or.mp hclean with hbad | hbad
+        · rw [not_disjoint_iff] at hbad
+          obtain ⟨y, hyY, hyΘ⟩ := hbad
+          have hcl : y ∈ closure Tᶜ := by
+            change y ∈ frontier T at hyΘ
+            rw [frontier_eq_closure_inter_closure] at hyΘ
+            exact hyΘ.2
+          obtain ⟨z, hzY, hzT⟩ := mem_closure_iff.mp hcl _ isOpen_interior hyY
+          exact ⟨z, hzY, hzT⟩
+        · obtain ⟨u, hbadU⟩ := not_forall.mp hbad
+          obtain ⟨hu, hne⟩ := not_imp.mp hbadU
+          rw [not_disjoint_iff] at hne
+          obtain ⟨y, hyY, hyu⟩ := hne
+          have hyfr : y ∉ frontier (Xc ∪ Tin) := by
+            intro hyf
+            rcases hYfr hyf with hyD | hyB
+            · exact disjoint_left.mp (hDjV u (hwne u hu)) hyD hyu
+            · exact notMem_empty y ((hfV s u hu) ▸ ⟨hfbs hyB, hyu⟩)
+          have hyi : y ∈ interior (Xc ∪ Tin) := by
+            by_contra hn
+            exact hyfr ⟨subset_closure hyY, hn⟩
+          have hycl := (hVcell u).subset_closure_interior hyu
+          obtain ⟨z, hzY, hzV⟩ := mem_closure_iff.mp hycl _ isOpen_interior hyi
+          refine ⟨z, hzY, fun hzT => ?_⟩
+          obtain ⟨v, hv, hzv⟩ := hTinc z hzT
+          have huv : u ≠ v := fun he => hu (he ▸ hv)
+          exact notMem_empty z ((hcut.interior_vertexBallImage_inter hf₁ huv) ▸ ⟨hzV, hzv⟩)
+      have hmainp : ∀ x ∈ Xc, x ∉ T → ∃ p ∈ interior Xc, p ∉ T := by
+        intro x hx hxT
+        have hxcl : x ∈ closure (interior Xc) :=
+          (hX.closure_interior_of_finrank (by simp)).symm ▸ hx
+        obtain ⟨p, hpT, hpX⟩ := mem_closure_iff.mp hxcl _ hTcl.isOpen_compl hxT
+        exact ⟨p, hpX, hpT⟩
+      obtain ⟨z, hzi, hzT⟩ := hz
+      rcases interior_subset hzi with hzX | hzTin
+      · exact hmainp z hzX hzT
+      have hzD : z ∉ Dj := fun h => hzT (hΘT (hDjT h))
+      have hzA : z ∉ Ain := fun h => disjoint_left.mp hYintP hzi
+        (hPcl.frontier_subset (hAinP h))
+      have hzR : z ∈ R' := by
+        rcases hTinR' hzTin with h | h | h
+        · exact h
+        · exact False.elim (hzD h)
+        · exact False.elim (hzA h)
+      have hR'V' : Disjoint R' (section34CompactVertexBallImage src f₁ w) := by
+        rcases hR'V with h | h
+        · exact False.elim (hzT (hVT w hwinc (h hzR)))
+        · exact h
+      have hz'R := hg'R hzR
+      have hz'X : g' z ∈ Xc := by
+        rcases interior_subset (hR'Y hz'R) with h | h
+        · exact h
+        · exact False.elim (hg'T z hzR h)
+      refine hmainp (g' z) hz'X fun hz'T => ?_
+      obtain ⟨u, -, hzu⟩ := hTinc (g' z) hz'T
+      by_cases huw : u = w
+      · exact disjoint_left.mp hR'V' hz'R (huw ▸ hzu)
+      · exact hOMV (g' z) (hR'O hz'R) u huw hzu
   have hTconn := isConnected_compl_of_isCombinatorialSolidTorus hTsolid
   obtain ⟨qq, hqq⟩ : (Wc ∪ T)ᶜ.Nonempty :=
     nonempty_compl.mpr (hW.isPolyhedron.isCompact.union hTcomp).ne_univ
@@ -918,33 +938,34 @@ private theorem compact_compression_of_shell_tube
         (∀ x ∉ B, r x = x) ∧
         ∀ u : Section34CompactVertexIndex K K', ¬ Section34Incident u.1 t.1 →
           ∀ y ∈ h '' (u.1 : Set E3), r y = y := by
-    intro t ht
-    set Obs := section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t
-    obtain ⟨ri, hric, hrim, hriid, -⟩ := exists_compactPush hR'o hclR' (hBhG t ht Ain hAinP)
-      hg'c hg'Lr hg'R hg'T hTinR' (hRobsG t ht R' hR'O hR'P hR'V)
-    obtain ⟨ro, hroc, hrom, hroid, hroR⟩ := exists_compactPush hRo hclR (hBhG t ht Aout hAoutP)
-      hgc hgLr hgR hgT hToutR (hRobsG t ht R hRO hRP hRV)
-    have hriO : MapsTo ri Obsᶜ Obsᶜ :=
-      fun x hx ho => hrim hx (Or.inl ho)
-    have hid : ∀ x ∉ O, (ro ∘ ri) x = x := by
+    as_aux_lemma =>
+      intro t ht
+      set Obs := section34CompactTetraObstacle (section34CompactVertexBallImage src f₁) fbl t
+      obtain ⟨ri, hric, hrim, hriid, -⟩ := exists_compactPush hR'o hclR' (hBhG t ht Ain hAinP)
+        hg'c hg'Lr hg'R hg'T hTinR' (hRobsG t ht R' hR'O hR'P hR'V)
+      obtain ⟨ro, hroc, hrom, hroid, hroR⟩ := exists_compactPush hRo hclR (hBhG t ht Aout hAoutP)
+        hgc hgLr hgR hgT hToutR (hRobsG t ht R hRO hRP hRV)
+      have hriO : MapsTo ri Obsᶜ Obsᶜ :=
+        fun x hx ho => hrim hx (Or.inl ho)
+      have hid : ∀ x ∉ O, (ro ∘ ri) x = x := by
+        intro x hx
+        change ro (ri x) = x
+        rw [hriid x (fun h => hx (hR'O h)), hroid x (fun h => hx (hRO h))]
+      refine ⟨ro ∘ ri, ∅, O, isCompact_empty, hObdd t ht, by simp,
+        (hroc.comp hric hriO).mono sdiff_subset, ?_, hid,
+        fun u hu y hy => hid y (hMkO t ht u hu y hy)⟩
       intro x hx
-      change ro (ri x) = x
-      rw [hriid x (fun h => hx (hR'O h)), hroid x (fun h => hx (hRO h))]
-    refine ⟨ro ∘ ri, ∅, O, isCompact_empty, hObdd t ht, by simp,
-      (hroc.comp hric hriO).mono sdiff_subset, ?_, hid,
-      fun u hu y hy => hid y (hMkO t ht u hu y hy)⟩
-    intro x hx
-    have h1 := hrim hx.1
-    have h2 := hrom (hriO hx.1)
-    have hn : ro (ri x) ∉ Tin := by
-      by_cases hxR : ri x ∈ R
-      · exact fun h => disjoint_left.mp hRY (hroR hxR) (Or.inr h)
-      · rw [hroid (ri x) hxR]
-        exact fun h => h1 (Or.inr h)
-    rintro (ho | hTi | hTo)
-    · exact h2 (Or.inl ho)
-    · exact hn hTi
-    · exact h2 (Or.inr hTo)
+      have h1 := hrim hx.1
+      have h2 := hrom (hriO hx.1)
+      have hn : ro (ri x) ∉ Tin := by
+        by_cases hxR : ri x ∈ R
+        · exact fun h => disjoint_left.mp hRY (hroR hxR) (Or.inr h)
+        · rw [hroid (ri x) hxR]
+          exact fun h => h1 (Or.inr h)
+      rintro (ho | hTi | hTo)
+      · exact h2 (Or.inl ho)
+      · exact hn hTi
+      · exact h2 (Or.inr hTo)
   exact exists_compactCompression_of_ball hinv s hfO₀ hSgO₀ hG hGO₀ hrimG hGsub
     hZV hZs hZH hr hOc (by rw [hPfr]; exact hfrO) hk2 hk4
     (by rw [hPfr]; exact hk3) (hBinc.union hBoutc) hy₀

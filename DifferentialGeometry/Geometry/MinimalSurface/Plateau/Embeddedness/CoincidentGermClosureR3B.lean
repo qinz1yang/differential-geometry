@@ -273,16 +273,31 @@ theorem confHarm_image_germs_eq_of_regular_interior_collision_limit_R3B
   let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
     (fun i => (2 : ℝ) * (w * ξ i).re)
   with_reducible
-    obtain ⟨N, e₁, e₂, O, _hNN, _hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      _hdisj, he₁, he₂, _hOo, _haO, _hOsub, _hw0, _hDw0, _hrecon,
-      A, beta, c, e, lam, _hpdeOriginal, hep, _heO, he0, _he, _hei,
-      _hlam, _hlampos, _hv0, _hDv0, _hv, _hB, _hq, _hpde, hmap, _hzeros,
-      _hZ0, _hZ, _hlinear, _hconjugate, _hsystem, _hzero,
-      T, Cbound, _hTo, _h0T, _hTe, _hCbound, _hbound, R, _hR, _hRT, _hk,
-      K, _hKmeas, _hKeq, _hKbound, _hKzero, P, _hnear, _hunit,
-      _hH0, _hrep, _hPunit, _hweak, _hcontinuous, _hintegral, _hanalytic, halt⟩ :=
+    obtain ⟨N, e₁, e₂, O, hpacket⟩ :=
       confHarm_zero_germ_or_smooth_nodal_arcs_R3B hsmI hconfI hharmI hd3 ha hb hab hvalue
         hDa hDb hnot
+  have hsplit := hpacket.2.2.1
+  have hae₁ := hpacket.2.2.2.1
+  have hbe₂ := hpacket.2.2.2.2.1
+  have he₁s := hpacket.2.2.2.2.2.1
+  have he₂s := hpacket.2.2.2.2.2.2.1
+  have he₁ := hpacket.2.2.2.2.2.2.2.2.1
+  have he₂ := hpacket.2.2.2.2.2.2.2.2.2.1
+  with_reducible
+    obtain ⟨A, beta, c, e, lam, hisothermal⟩ := hpacket.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hep := hisothermal.2.1
+  have he0 := hisothermal.2.2.2.1
+  have hmap := hisothermal.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  with_reducible
+    obtain ⟨T, Cbound, hbound⟩ := hisothermal.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  with_reducible
+    obtain ⟨R, hradius⟩ := hbound.2.2.2.2.2
+  with_reducible
+    obtain ⟨K, hgauge⟩ := hradius.2.2.2
+  with_reducible
+    obtain ⟨P, hsection⟩ := hgauge.2.2.2.2
+  have halt := hsection.2.2.2.2.2.2.2.2.2
+  clear hpacket hisothermal hbound hradius hgauge hsection
   change (e₁ : ℂ → ℂ) = F at he₁
   change (e₂ : ℂ → ℂ) = F at he₂
   let height : E → ℝ := fun v => Q N (v - X a)

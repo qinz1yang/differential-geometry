@@ -1563,23 +1563,23 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     have h2 := D.rm_pos p hp
     have h3 := pow_le_pow_left₀ h2.le h1 2
     rw [show (D.chart p hp).R = Real.sqrt ((D.chart p hp).R ^ 2) from
-      (Real.sqrt_sq (by linarith)).symm]
-    exact Real.sqrt_le_sqrt (by linarith)
+      (Real.sqrt_sq (h2.le.trans h1)).symm]
+    exact Real.sqrt_le_sqrt (by linarith only [hε, hrm, h3])
   have hRD' : Real.sqrt (2 * ε') ≤ (D'.chart p hp).R := by
     have h1 := (D'.hrm p hp).2
     have h2 := D'.rm_pos p hp
     have h3 := pow_le_pow_left₀ h2.le h1 2
     rw [show (D'.chart p hp).R = Real.sqrt ((D'.chart p hp).R ^ 2) from
-      (Real.sqrt_sq (by linarith)).symm]
-    exact Real.sqrt_le_sqrt (by linarith)
+      (Real.sqrt_sq (h2.le.trans h1)).symm]
+    exact Real.sqrt_le_sqrt (by linarith only [hε', hrm', h3])
   have hfD := hnfgen f (D.chart p hp) rfl rfl
   have hgD' := hnfgen g (D'.chart p hp) (hχ p hp).1 (hχ p hp).2
   have hfpab : f p ∈ Ioo a b := D.inStrip p hp (D.chart p hp).p_mem_image_ball
   set η := max ε ε' with hηdef
   have hsqη : Real.sqrt (2 * η) = max (Real.sqrt (2 * ε)) (Real.sqrt (2 * ε')) := by
     rcases le_total ε ε' with h | h
-    · rw [hηdef, max_eq_right h, max_eq_right (Real.sqrt_le_sqrt (by linarith))]
-    · rw [hηdef, max_eq_left h, max_eq_left (Real.sqrt_le_sqrt (by linarith))]
+    · rw [hηdef, max_eq_right h, max_eq_right (Real.sqrt_le_sqrt (by linarith only [h]))]
+    · rw [hηdef, max_eq_left h, max_eq_left (Real.sqrt_le_sqrt (by linarith only [h]))]
   have hsrcη : ∀ u : EuclideanSpace ℝ (Fin (D.chart p hp).k), ‖u‖ ≤ Real.sqrt (2 * η) →
       recombine (D.chart p hp).hk u 0 ∈ (D.chart p hp).χ.source := by
     intro u hu
@@ -1612,7 +1612,7 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     have hxlt : f (γ x) < f p := by
       have h1 : g (γ x) = f (γ x) := hfg _ hx
       have h2 := hlt x (Ico_subset_Icc_self hxI)
-      linarith
+      linarith only [h1, h2]
     have hcw : ContinuousWithinAt (fun s => f (γ s)) (Icc A B) x := hfc x (Ico_subset_Icc_self hxI)
     have h1 : ∀ᶠ s in 𝓝[Icc A B] x, f (γ s) < f p := hcw (Iio_mem_nhds hxlt)
     have h2 : 𝓝[>] x ≤ 𝓝[Icc A B] x := nhdsWithin_le_of_mem (Icc_mem_nhdsGT_of_mem hxI)
@@ -1627,9 +1627,9 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
       rw [hsqη] at hu
       rcases le_total (Real.sqrt (2 * ε)) (Real.sqrt (2 * ε')) with h | h
       · rwa [max_eq_right h] at hu
-      · rw [max_eq_left h] at hu; linarith
+      · rw [max_eq_left h] at hu; exact (not_le_of_gt hue hu).elim
     have hupos : 0 < ‖u‖ := lt_of_le_of_lt (Real.sqrt_nonneg _) hue
-    have hsε : 0 < Real.sqrt (2 * ε) := Real.sqrt_pos.2 (by linarith)
+    have hsε : 0 < Real.sqrt (2 * ε) := Real.sqrt_pos.2 (mul_pos (by norm_num) hε)
     set s₀ := Real.sqrt (2 * ε) / ‖u‖ with hs₀
     have hs₀pos : 0 < s₀ := div_pos hsε hupos
     have hs₀1 : s₀ ≤ 1 := by rw [hs₀, div_le_one hupos]; exact hue.le
@@ -1648,11 +1648,11 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
       rw [(hgD' _ ((hle s hs).trans hRD')).2, hgp, hns s hs]
       have : 0 < s * ‖u‖ := mul_pos (hs₀pos.trans_le hs.1) hupos
       have := pow_pos this 2
-      linarith
+      linarith only [this]
     have hfA : f ((D.chart p hp).χ (recombine (D.chart p hp).hk (s₀ • u) 0)) ≤ f p := by
       have hn : ‖s₀ • u‖ = Real.sqrt (2 * ε) := by rw [hns s₀ ⟨le_rfl, hs₀1⟩, hs₀u]
       rw [(hfD _ (by rw [hn]; exact hRD)).2]
-      linarith [sq_nonneg ‖s₀ • u‖]
+      linarith only [sq_nonneg ‖s₀ • u‖]
     have h1 := hconn _ s₀ 1 hγc hglt hfA 1 ⟨hs₀1, le_rfl⟩
     simp only [one_smul] at h1
     have hg1 := (hgD' u (hu'.trans hRD')).2
@@ -1667,16 +1667,18 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     have hε1 : ε ≤ η := le_max_left _ _
     have hε2 : ε' ≤ η := le_max_right _ _
     have h1 : dfV I f D.V z = -1 :=
-      D.unit z ⟨hz2, by linarith [hfpab.2]⟩ fun x hx => hU z ⟨hz2, by linarith⟩ x hx
+      D.unit z ⟨hz2, by linarith only [hz1, hfpab.2]⟩ fun x hx =>
+        hU z ⟨hz2, by linarith only [hz3, hε1]⟩ x hx
     have h2 : dfV I g D'.V z = -1 :=
-      D'.unit z ⟨by rw [hgz]; exact hz2, by rw [hgz]; linarith [hfpab.2]⟩ fun x hx =>
-        hU' z ⟨by rw [hgz]; exact hz2, by rw [hgz, hgp]; linarith⟩ x hx
+      D'.unit z ⟨by rw [hgz]; exact hz2, by rw [hgz]; linarith only [hz1, hfpab.2]⟩
+        fun x hx => hU' z ⟨by rw [hgz]; exact hz2,
+          by rw [hgz, hgp]; linarith only [hz3, hε2]⟩ x hx
     have h3 : dfV I g D'.V z = φ z * dfV I f D.V z := by
       unfold dfV
       rw [hev.mfderiv_eq, hφV z hz1.le]
       simp only [map_smul, smul_eq_mul]
       rfl
-    have hφ1 : φ z = 1 := by rw [h3, h1] at h2; linarith
+    have hφ1 : φ z = 1 := by rw [h3, h1] at h2; linarith only [h2]
     rw [hφV z hz1.le, hφ1, one_smul]
   have hagree : ∀ (x : M) (T : ℝ), 0 < T →
       (∀ s ∈ Icc 0 T, D'.V (D.flow s x) = D.V (D.flow s x)) →
@@ -1724,13 +1726,13 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     have hint' : IsMIntegralCurveOn (fun t => D'.flow t x) D'.V (Ioo (-1) T) :=
       fun t _ => (D'.isMIntegralCurve_flow x t).hasMFDerivWithinAt
     have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless
-      (t₀ := -1 / 2) ⟨by norm_num, by linarith⟩ D'.smooth_one hint hint'
+      (t₀ := -1 / 2) ⟨by norm_num, by linarith only [hT]⟩ D'.smooth_one hint hint'
       (hγD' _ (by norm_num))
     have hcl : IsClosed {s : ℝ | D'.flow s x = D.flow s x} :=
       isClosed_eq (D'.continuous_flow_curve x) (D.continuous_flow_curve x)
     have hsub : Ioo 0 T ⊆ {s : ℝ | D'.flow s x = D.flow s x} := by
       intro s hs
-      have := heq ⟨by linarith [hs.1], hs.2⟩
+      have := heq ⟨by linarith only [hs.1], hs.2⟩
       change D'.flow s x = D.flow s x
       rw [← hγD s hs.1.le]
       exact this.symm
@@ -1747,49 +1749,53 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     rw [norm_smul, Real.norm_of_nonneg (div_nonneg (Real.sqrt_nonneg _) hy'.le)]
     field_simp
   have hsqle : ∀ e, e ≤ η → Real.sqrt (2 * e) ≤ Real.sqrt (2 * η) := fun e he =>
-    Real.sqrt_le_sqrt (by linarith)
+    Real.sqrt_le_sqrt (by linarith only [he])
   have hfx₀ : ∀ e, 0 ≤ e → e ≤ η → ∀ y : EuclideanSpace ℝ (Fin (D.chart p hp).k), y ≠ 0 →
       f (Ch (Real.sqrt (2 * e) / ‖y‖) y) = f p - e := by
     intro e he0 he y hy
     have := hfray _ ((hnsp e y hy).le.trans (hsqle e he))
-    rw [hnsp e y hy, Real.sq_sqrt (by linarith)] at this
+    rw [hnsp e y hy, Real.sq_sqrt (by linarith only [he0])] at this
     rw [show f p - e = f p - 2 * e / 2 by ring, ← this]
   have hflowD : ∀ e, ε ≤ e → e ≤ η → ∀ y : EuclideanSpace ℝ (Fin (D.chart p hp).k), y ≠ 0 →
       ∀ s ∈ Icc 0 (f p - e - a), f (D.flow s (Ch (Real.sqrt (2 * e) / ‖y‖) y)) = f p - e - s := by
     intro e he1 he2 y hy s hs
-    have hx := hfx₀ e (by linarith) he2 y hy
+    have hx := hfx₀ e (by linarith only [hε, he1]) he2 y hy
     have := GradientLikeStrip.f_flow_eq_sub_of_levels (D := D) hf
       (x := Ch (Real.sqrt (2 * e) / ‖y‖) y) (T := f p - e - a)
-      (by rw [hx]; exact ⟨by linarith, by linarith [hfpab.2]⟩)
-      (by rw [hx]; exact ⟨by linarith, by linarith [hfpab.2]⟩)
+      (by rw [hx]; exact ⟨by linarith only [hpa, he2],
+        by linarith only [hpa, hε, he1, he2, hfpab.2]⟩)
+      (by rw [hx]; exact ⟨by linarith only [hpa, he2],
+        by linarith only [hpa, hε, he1, he2, hfpab.2]⟩)
       (fun z hz x' hx' => hU z (by
-        rw [hx, uIcc_of_ge (by linarith)] at hz
-        exact ⟨by linarith [hz.1], by linarith [hz.2]⟩) x' hx')
-      s (by rw [uIcc_of_le (by linarith [hs.2, hs.1])]; exact hs)
+        rw [hx, uIcc_of_ge (by linarith only [hpa, he2])] at hz
+        exact ⟨by linarith only [hz.1], by linarith only [hz.2, he1]⟩) x' hx')
+      s (by rw [uIcc_of_le (by linarith only [hs.2, hs.1])]; exact hs)
     rw [this, hx]
   have hflowD' : ∀ e, ε' ≤ e → e ≤ η → ∀ y : EuclideanSpace ℝ (Fin (D.chart p hp).k), y ≠ 0 →
       ∀ s ∈ Icc 0 (f p - e - a), f (D'.flow s (Ch (Real.sqrt (2 * e) / ‖y‖) y)) = f p - e - s := by
     intro e he1 he2 y hy s hs
-    have hx := hfx₀ e (by linarith) he2 y hy
+    have hx := hfx₀ e (by linarith only [hε', he1]) he2 y hy
     have hgx : g (Ch (Real.sqrt (2 * e) / ‖y‖) y) = f p - e := by
-      rw [hfg _ (by rw [hx]; linarith), hx]
+      rw [hfg _ (by rw [hx]; linarith only [hε', he1]), hx]
     have hgs : ∀ s ∈ Icc 0 (f p - e - a),
         g (D'.flow s (Ch (Real.sqrt (2 * e) / ‖y‖) y)) = f p - e - s := by
       intro s hs
       have := GradientLikeStrip.f_flow_eq_sub_of_levels (D := D') hg
         (x := Ch (Real.sqrt (2 * e) / ‖y‖) y) (T := f p - e - a)
-        (by rw [hgx]; exact ⟨by linarith, by linarith [hfpab.2]⟩)
-        (by rw [hgx]; exact ⟨by linarith, by linarith [hfpab.2]⟩)
+        (by rw [hgx]; exact ⟨by linarith only [hpa, he2],
+          by linarith only [hpa, hε', he1, he2, hfpab.2]⟩)
+        (by rw [hgx]; exact ⟨by linarith only [hpa, he2],
+          by linarith only [hpa, hε', he1, he2, hfpab.2]⟩)
         (fun z hz x' hx' => hU' z (by
-          rw [hgx, uIcc_of_ge (by linarith)] at hz
-          exact ⟨by linarith [hz.1], by rw [hgp]; linarith [hz.2]⟩) x' hx')
-        s (by rw [uIcc_of_le (by linarith [hs.2, hs.1])]; exact hs)
+          rw [hgx, uIcc_of_ge (by linarith only [hpa, he2])] at hz
+          exact ⟨by linarith only [hz.1], by rw [hgp]; linarith only [hz.2, he1]⟩) x' hx')
+        s (by rw [uIcc_of_le (by linarith only [hs.2, hs.1])]; exact hs)
       rw [this, hgx]
     have hle := hconn (fun s => D'.flow s (Ch (Real.sqrt (2 * e) / ‖y‖) y)) 0 s
       (D'.continuous_flow_curve _).continuousOn
       (fun s' hs' => by
-        rw [hgs s' ⟨hs'.1, hs'.2.trans hs.2⟩]; linarith [hs'.1])
-      (by simp only [D'.flow_zero]; rw [hx]; linarith) s ⟨hs.1, le_rfl⟩
+        rw [hgs s' ⟨hs'.1, hs'.2.trans hs.2⟩]; linarith only [hε', he1, hs'.1])
+      (by simp only [D'.flow_zero]; rw [hx]; linarith only [hε', he1]) s ⟨hs.1, le_rfl⟩
     rw [← hfg _ hle, hgs s hs]
   have hE : ∀ y ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (D.chart p hp).k)) 1,
       D'.leftDiscMap p (D.chart p hp).k η a y = D.leftDiscMap p (D.chart p hp).k η a y := by
@@ -1798,14 +1804,15 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     split_ifs with h
     · rfl
     rw [not_le] at h
-    have hy0 : y ≠ 0 := fun h0 => by rw [h0, norm_zero] at h; linarith
+    have hy0 : y ≠ 0 := fun h0 => by rw [h0, norm_zero] at h; linarith only [h]
     have hy1 : ‖y‖ ≤ 1 := by simpa using hy
-    have hT : 0 < f p - η - a := by linarith
+    have hT : 0 < f p - η - a := by linarith only [hpa]
     refine hagree _ (f p - η - a) hT (fun s hs => ?_) _
-      ⟨mul_nonneg (by linarith) hT.le, mul_le_of_le_one_left hT.le (by linarith)⟩
+      ⟨mul_nonneg (by linarith only [h]) hT.le,
+        mul_le_of_le_one_left hT.le (by linarith only [hy1])⟩
     have hfz := hflowD η hε1 le_rfl y hy0 s hs
-    exact hVeq _ (by rw [hfz]; linarith [hs.1, hε]) (by rw [hfz]; linarith [hs.2])
-      (by rw [hfz]; linarith [hs.1])
+    exact hVeq _ (by rw [hfz]; linarith only [hs.1, hε, hε1])
+      (by rw [hfz]; linarith only [hs.2]) (by rw [hfz]; linarith only [hs.1])
   have hcontgen : ∀ (Fl : ℝ → M → M), Continuous (fun q : ℝ × M => Fl q.1 q.2) →
       (∀ x, Fl 0 x = x) → ∀ (e : ℝ → ℝ), Continuous e → (∀ t ∈ Icc (0 : ℝ) 1, 0 < e t ∧ e t ≤ η) →
       ContinuousOn (fun q : ℝ × EuclideanSpace ℝ (Fin (D.chart p hp).k) =>
@@ -1891,36 +1898,37 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
         have hf1 := hfray _ hn
         have hsq : ‖(2 * Real.sqrt (2 * e)) • y‖ ^ 2 ≤ 2 * η := by
           have h0 := pow_le_pow_left₀ (norm_nonneg _) hn 2
-          rwa [Real.sq_sqrt (by linarith)] at h0
+          rwa [Real.sq_sqrt (by linarith only [he0, heη])] at h0
         change f (Ch (2 * Real.sqrt (2 * e)) y) ∈ Icc a c
-        exact ⟨by rw [hf1]; linarith, by rw [hf1]; linarith [sq_nonneg ‖(2 * Real.sqrt (2 * e)) • y‖]⟩
+        exact ⟨by rw [hf1]; linarith only [hpa, hsq],
+          by rw [hf1]; linarith only [hpc, sq_nonneg ‖(2 * Real.sqrt (2 * e)) • y‖]⟩
       · rw [not_le] at h
-        have hy0 : y ≠ 0 := fun h0 => by rw [h0, norm_zero] at h; linarith
-        have hT : 0 ≤ f p - e - a := by linarith
-        have hs0 : 0 ≤ (2 * ‖y‖ - 1) * (f p - e - a) := mul_nonneg (by linarith) hT
+        have hy0 : y ≠ 0 := fun h0 => by rw [h0, norm_zero] at h; linarith only [h]
+        have hT : 0 ≤ f p - e - a := by linarith only [hpa, heη]
+        have hs0 : 0 ≤ (2 * ‖y‖ - 1) * (f p - e - a) := mul_nonneg (by linarith only [h]) hT
         have hs1 : (2 * ‖y‖ - 1) * (f p - e - a) ≤ f p - e - a :=
-          mul_le_of_le_one_left hT (by linarith)
+          mul_le_of_le_one_left hT (by linarith only [hy1])
         rw [hFl y hy0 _ ⟨hs0, hs1⟩]
-        exact ⟨by linarith, by linarith⟩
+        exact ⟨by linarith only [hs1], by linarith only [hpc, he0, hs0]⟩
     · intro y hy
       have hy1 : ‖y‖ = 1 := by simpa using hy
-      have hy0 : y ≠ 0 := fun h0 => by rw [h0, norm_zero] at hy1; linarith
+      have hy0 : y ≠ 0 := fun h0 => by rw [h0, norm_zero] at hy1; linarith only [hy1]
       have hn : ¬ ‖y‖ ≤ 1 / 2 := by rw [hy1]; norm_num
-      have hT : 0 ≤ f p - e - a := by linarith
+      have hT : 0 ≤ f p - e - a := by linarith only [hpa, heη]
       simp only [mem_preimage, mem_singleton_iff, hn, ↓reduceIte]
       rw [show (2 * ‖y‖ - 1) * (f p - e - a) = f p - e - a by rw [hy1]; ring,
         hFl y hy0 _ ⟨hT, le_rfl⟩]
       ring
   have he1 : ∀ t ∈ Icc (0 : ℝ) 1, 0 < ε' + t * (η - ε') ∧ ε' + t * (η - ε') ≤ η ∧
       ε' ≤ ε' + t * (η - ε') := fun t ht => by
-    have h1 : 0 ≤ t * (η - ε') := mul_nonneg ht.1 (by linarith)
-    have h2 : t * (η - ε') ≤ η - ε' := mul_le_of_le_one_left (by linarith) ht.2
-    exact ⟨by linarith, by linarith, by linarith⟩
+    have h1 : 0 ≤ t * (η - ε') := mul_nonneg ht.1 (by linarith only [hε2])
+    have h2 : t * (η - ε') ≤ η - ε' := mul_le_of_le_one_left (by linarith only [hε2]) ht.2
+    exact ⟨by linarith only [hε', h1], by linarith only [h2], by linarith only [h1]⟩
   have he2 : ∀ t ∈ Icc (0 : ℝ) 1, 0 < η + t * (ε - η) ∧ η + t * (ε - η) ≤ η ∧
       ε ≤ η + t * (ε - η) := fun t ht => by
-    have h1 : t * (ε - η) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ht.1 (by linarith)
-    have h2 : 1 * (ε - η) ≤ t * (ε - η) := mul_le_mul_of_nonpos_right ht.2 (by linarith)
-    exact ⟨by linarith, by linarith, by linarith⟩
+    have h1 : t * (ε - η) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ht.1 (by linarith only [hε1])
+    have h2 : 1 * (ε - η) ≤ t * (ε - η) := mul_le_mul_of_nonpos_right ht.2 (by linarith only [hε1])
+    exact ⟨by linarith only [hε, h2], by linarith only [h1], by linarith only [h2]⟩
   refine (Handle.discClass_eq_of_homotopy (f ⁻¹' Icc a c) (f ⁻¹' {a})
     (D'.leftDiscMap p (D.chart p hp).k ε' a) (D.leftDiscMap p (D.chart p hp).k η a)
     (fun t y => D'.leftDiscMap p (D.chart p hp).k (ε' + t * (η - ε')) a y) ?_ ?_ ?_ ?_ ?_ gD).trans

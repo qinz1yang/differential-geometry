@@ -444,18 +444,21 @@ private theorem source_spatial_derivative_of_weak_gradient_equation
         ∀ k, MemLp (fun t => (iteratedWeakSobolevNorm 1 2
           (fun x => F k (t, x)) Ω₀).toReal) 2 μ := by
   intro μ ν ρ A U V B τ C C₀ R H F hR hH hFinite
-  obtain ⟨K, hK⟩ := hu.exists_local_third_weak_derivative hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H hH
-  obtain ⟨DR, hDR, _, _⟩ := hu.exists_spatial_weak_derivative_time_derivative hXcont hacont
-    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω R hR
-  obtain ⟨U₀, V₀, hU₀, hV₀, hVweak, hUweak⟩ :=
-    exists_local_spatial_weak_jet q u α hΩ hΩc hΩs hΩ₀ hΩ₀Ω H hH
+  refine (hu.exists_local_third_weak_derivative hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H hH).elim (fun K hK => ?_)
+  refine (hu.exists_spatial_weak_derivative_time_derivative hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω R hR).elim (fun DR hDRData => ?_)
+  have hDR := hDRData.1
+  refine (exists_local_spatial_weak_jet q u α hΩ hΩc hΩs hΩ₀ hΩ₀Ω H hH).elim
+    (fun U₀ hV₀ => ?_)
+  refine hV₀.elim (fun V₀ hjet => ?_)
   let Co := gradientSourceCoefficient ρ A C C₀
   have hCo := local_gradient_source_coefficients_regular (hG := hG) (hreg := hreg)
     hacont α hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀Ω
-  obtain ⟨DF, hDF, hDFformula, hWkp, hNorm⟩ := exists_gradient_source_weak_partials hΩ₀
-    (fun p => U p) (fun i p => V i p) U₀ V₀ H R K DR F Co hU₀ hV₀ hUweak hVweak hK hDR hCo hFinite
-  exact ⟨K, DR, DF, hK, hDR, hDF, hDFformula, hWkp, hNorm⟩
+  refine (exists_gradient_source_weak_partials hΩ₀
+    (fun p => U p) (fun i p => V i p) U₀ V₀ H R K DR F Co
+      hjet.1 hjet.2.1 hjet.2.2.2 hjet.2.2.1 hK hDR hCo hFinite).elim (fun DF hDFData => ?_)
+  exact ⟨K, DR, DF, hK, hDR, hDFData.1, hDFData.2.1, hDFData.2.2.1, hDFData.2.2.2⟩
 
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_spatial_derivative
@@ -547,16 +550,18 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_spa
           (fun x => F k (t, x)) Ω₀).toReal) 2 μ := by
   intro μ ν ρ A U V B τ C C₀
   classical
-  obtain ⟨R, H, F, hR, hH, hHsym, hFormula, hF⟩ :=
-    hu.exists_lp_weak_gradient_equation_with_source_formula hXcont hacont
-      α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
+  refine (hu.exists_lp_weak_gradient_equation_with_source_formula hXcont hacont
+    α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω).elim (fun R hHData => ?_)
+  refine hHData.elim (fun H hFData => ?_)
+  refine hFData.elim (fun F hData => ?_)
   have hFinite (k) : F k =ᵐ[ν] fun p => ∑ s,
       gradientSourceCoefficient ρ A C C₀ k s p *
         gradientSourceField (fun p => U p) (fun i p => V i p)
           (fun i j p => H i j p) (fun p => R p) k s p := by
-    simpa only [sum_gradientSourceCoefficient_mul_field] using hFormula k
+    simpa only [sum_gradientSourceCoefficient_mul_field] using hData.2.2.2.1 k
   have hsource := source_spatial_derivative_of_weak_gradient_equation
-    hXcont hacont α hΩ hΩc hΩs hu hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω R H F hR hH hFinite
-  exact ⟨R, H, F, hR, hH, hHsym, hFinite, hF, hsource⟩
+    hXcont hacont α hΩ hΩc hΩs hu hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω R H F
+      hData.1 hData.2.1 hFinite
+  exact ⟨R, H, F, hData.1, hData.2.1, hData.2.2.1, hFinite, hData.2.2.2.2, hsource⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

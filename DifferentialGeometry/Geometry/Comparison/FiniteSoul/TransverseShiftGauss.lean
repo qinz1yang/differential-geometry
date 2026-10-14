@@ -63,6 +63,46 @@ theorem mfderiv_comp_const_add_apply {f : ℝ → M} {s₀ : ℝ}
 variable [T2Space M] {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
+private theorem gauss_pairing_eq_chart (hr1 : 1 ≤ r)
+    {Φ : ℝ × ℝ → TangentBundle I M} {q₀ : TangentBundle I M} {t : ℝ}
+    (hΦc : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent r Φ ((0 : ℝ), t))
+    (htsrc : (Φ ((0 : ℝ), t)).proj ∈ (chartAt H q₀.proj).source)
+    (htd : DifferentiableAt ℝ (fun p => extChartAt I.tangent q₀ (Φ p)) ((0 : ℝ), t)) :
+    g.inner (Φ (0, t)).proj (Φ (0, t)).snd
+        (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 1) =
+      g.chartInner q₀.proj (extChartAt I.tangent q₀ (Φ (0, t))).1
+        (extChartAt I.tangent q₀ (Φ (0, t))).2
+        (fderiv ℝ (fun p => extChartAt I.tangent q₀ (Φ p)) (0, t) (1, 0)).1 := by
+  set Z : ℝ × ℝ → E × E := fun p => extChartAt I.tangent q₀ (Φ p) with hZdef
+  have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 := by
+    have h1 : ContMDiffAt 𝓘(ℝ, ℝ) I r (fun s : ℝ => (Φ (s, t)).proj) 0 :=
+      (Bundle.contMDiff_proj (TangentSpace I)).contMDiffAt.comp 0
+        (hΦc.comp 0 ((contDiff_id.prodMk contDiff_const).contMDiff.contMDiffAt))
+    exact h1.mdifferentiableAt (by exact_mod_cast (zero_lt_one.trans_le hr1).ne')
+  have hV := Bundle.ContMDiffRiemannianMetric.hasDerivAt_chart_comp_curve hγ htsrc
+  have hV' : HasDerivAt (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj)
+      (fderiv ℝ Z ((0 : ℝ), t) ((1 : ℝ), (0 : ℝ))).1 0 := by
+    have h := (ContinuousLinearMap.fst ℝ E E).hasFDerivAt.comp_hasDerivAt 0
+      (htd.hasFDerivAt.comp_hasDerivAt 0
+        ((hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) t)))
+    have hfun : (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj) =
+        ⇑(ContinuousLinearMap.fst ℝ E E) ∘ Z ∘ fun s : ℝ => (id s, t) := by
+      funext s
+      exact (TangentBundle.extChartAt_tangent_apply_fst q₀ (p := Φ (s, t))).symm
+    rw [hfun]
+    exact h
+  have hVeq := hV.unique hV'
+  have h1 := TangentBundle.extChartAt_tangent_apply_fst q₀ (p := Φ ((0 : ℝ), t))
+  have h2 := TangentBundle.extChartAt_tangent_apply_snd q₀ (p := Φ ((0 : ℝ), t)) htsrc
+  rw [TangentBundle.continuousLinearMapAt_trivializationAt htsrc] at h2
+  change g.inner (Φ (0, t)).proj (Φ (0, t)).snd
+      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 1) =
+    g.chartInner q₀.proj (Z (0, t)).1 (Z (0, t)).2 (fderiv ℝ Z (0, t) (1, 0)).1
+  rw [g.inner_eq_chartInner htsrc, ← hVeq]
+  simp only [hZdef]
+  rw [h1, h2]
+  rfl
+
 /-- **Gauss pairing along a moving base point.** -/
 theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle I M}
     (hc : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r c 0) (hdom : g.geodesicFlowDomain = univ)
@@ -139,34 +179,7 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
     (hZ.eventually (by simp)).mono fun p hp => hp.differentiableAt (by simp)
   filter_upwards [hslice_t.eventually (hsrc.and hZd)] with t ht
   obtain ⟨htsrc, htd⟩ := ht
-  have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 := by
-    have h1 : ContMDiffAt 𝓘(ℝ, ℝ) I r (fun s : ℝ => (Φ (s, t)).proj) 0 :=
-      (Bundle.contMDiff_proj (TangentSpace I)).contMDiffAt.comp 0
-        ((hΦc t).comp 0 ((contDiff_id.prodMk contDiff_const).contMDiff.contMDiffAt))
-    exact h1.mdifferentiableAt (by exact_mod_cast (zero_lt_one.trans_le hr1).ne')
-  have hV := Bundle.ContMDiffRiemannianMetric.hasDerivAt_chart_comp_curve hγ htsrc
-  have hV' : HasDerivAt (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj)
-      (fderiv ℝ Z ((0 : ℝ), t) ((1 : ℝ), (0 : ℝ))).1 0 := by
-    have h := (ContinuousLinearMap.fst ℝ E E).hasFDerivAt.comp_hasDerivAt 0
-      (htd.hasFDerivAt.comp_hasDerivAt 0
-        ((hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) t)))
-    have hfun : (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj) =
-        ⇑(ContinuousLinearMap.fst ℝ E E) ∘ Z ∘ fun s : ℝ => (id s, t) := by
-      funext s
-      exact (TangentBundle.extChartAt_tangent_apply_fst q₀ (p := Φ (s, t))).symm
-    rw [hfun]
-    exact h
-  have hVeq := hV.unique hV'
-  have h1 := TangentBundle.extChartAt_tangent_apply_fst q₀ (p := Φ ((0 : ℝ), t))
-  have h2 := TangentBundle.extChartAt_tangent_apply_snd q₀ (p := Φ ((0 : ℝ), t)) htsrc
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt htsrc] at h2
-  change g.inner (Φ (0, t)).proj (Φ (0, t)).snd
-      (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ (s, t)).proj) 0 1) =
-    g.chartInner q₀.proj (Z (0, t)).1 (Z (0, t)).2 (fderiv ℝ Z (0, t) (1, 0)).1
-  rw [g.inner_eq_chartInner htsrc, ← hVeq]
-  simp only [hZdef]
-  rw [h1, h2]
-  rfl
+  exact gauss_pairing_eq_chart g hr1 (hΦc t) htsrc htd
 
 /-- **Gauss lemma for the transverse shift.** -/
 theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain = univ)

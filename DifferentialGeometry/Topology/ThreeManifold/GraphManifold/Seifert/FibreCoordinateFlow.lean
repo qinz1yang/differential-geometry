@@ -516,6 +516,8 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
       (Circle × ℝ) F.base.Carrier ∞) {R : ℝ} (hR : 0 < R)
     (hsrc : ∀ θ s, |s| ≤ R → (θ, s) ∈ c.source) :
     ∃ L : LiftedBicollar F c, L.width = R / 8 ∧ L.reach = R := by
+  have hwidth : R / 8 < R := div_lt_self hR (by norm_num)
+  have hhalf : R / 2 ≤ R := div_le_self hR.le (by norm_num)
   obtain ⟨X, hrel, hsupp⟩ :=
     DifferentialGeometry.Topology.Ehresmann.exists_smoothDerivativeLift_of_surjective
       (collarMap F c) contMDiff_collarMap surjective_mfderiv_collarMap (collarField R)
@@ -533,11 +535,15 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
   have hsm1 : ∀ r : ℝ, ContMDiff C.model C.model ∞ (collarLift X X.contMDiff hXc r) :=
     fun r => hsm.comp (contMDiff_const.prodMk contMDiff_id)
   have hinv : ∀ r x, collarLift X X.contMDiff hXc (-r) (collarLift X X.contMDiff hXc r x) = x :=
-    fun r x => by rw [← collarLift_add, neg_add_cancel, collarLift_zero]
+    fun r x => (collarLift_add X.contMDiff hXc (-r) r x).symm.trans
+      ((congrArg (fun t => collarLift X X.contMDiff hXc t x) (neg_add_cancel r)).trans
+        (collarLift_zero X.contMDiff hXc x))
   have hinv' : ∀ r x, collarLift X X.contMDiff hXc r (collarLift X X.contMDiff hXc (-r) x) = x :=
-    fun r x => by rw [← collarLift_add, add_neg_cancel, collarLift_zero]
+    fun r x => (collarLift_add X.contMDiff hXc r (-r) x).symm.trans
+      ((congrArg (fun t => collarLift X X.contMDiff hXc t x) (add_neg_cancel r)).trans
+        (collarLift_zero X.contMDiff hXc x))
   have hsrc' : ∀ θ s, |s| < R / 8 → (θ, s) ∈ c.source := fun θ s hs =>
-    hsrc θ s (by linarith)
+    hsrc θ s (hs.le.trans hwidth.le)
   let Φ : ℝ → (U ≃ₘ⟮C.model, C.model⟯ U) := fun r =>
     { toFun := collarLift X X.contMDiff hXc r
       invFun := collarLift X X.contMDiff hXc (-r)
@@ -552,9 +558,9 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
             baseFlow := collarBase hR
             projection_flow := projection_collarLift X.contMDiff hXc hR hflow
             width := R / 8
-            width_pos := by positivity
+            width_pos := div_pos hR (by norm_num)
             reach := R
-            width_lt_reach := by linarith
+            width_lt_reach := hwidth
             mem_source := hsrc
             baseFlow_apply := fun θ s r hs hsr => ?_
             baseFlow_eq_self := fun r b hb => ?_
@@ -568,7 +574,7 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
     · have hb' : R < |(c.symm b).2| := by
         by_contra h
         exact hb (c.symm b).1 (c.symm b).2 (not_lt.mp h) (c.toPartialEquiv.right_inv hbt).symm
-      rw [collarBase, ite_eq_left hbt, collarFlowZ_eq_self hR (by linarith) r]
+      rw [collarBase, ite_eq_left hbt, collarFlowZ_eq_self hR (hhalf.trans hb'.le) r]
       exact c.toPartialEquiv.right_inv hbt
     · rw [collarBase, ite_eq_right hbt]
   · refine collarLift_eq_self X.contMDiff hXc ?_ r
@@ -578,7 +584,7 @@ theorem CircleFibration.exists_liftFlow (F : CircleFibration C U)
     have he : c (collarMap F c y) = F.projection ((collarTotalEquiv F c).symm y).val :=
       collarMap_eq y
     exact hx (collarMap F c y).1 (collarMap F c y).2
-      (abs_le.mpr ⟨by linarith [hyA.2.1], by linarith [hyA.2.2]⟩) he.symm
+      (abs_le.mpr ⟨(neg_le_neg hhalf).trans hyA.2.1, hyA.2.2.trans hhalf⟩) he.symm
 
 end LiftFlow
 

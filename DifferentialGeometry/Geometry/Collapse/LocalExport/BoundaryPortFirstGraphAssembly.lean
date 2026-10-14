@@ -67,6 +67,24 @@ variable {κ : Type*} [Fintype κ] {W : κ → Type*} [∀ t, NormedAddCommGroup
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {Ep : Type*} [NormedAddCommGroup Ep] [NormedSpace ℝ Ep]
 
+/-- Orthogonal assembly specialized to the constant plane block used by TCP05. -/
+private theorem tcp05_plane_block_assembly
+    {F : M → PiLp 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ))} {x : M}
+    (hF : MDifferentiableAt I 𝓘(ℝ, PiLp 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ))) F x)
+    {φ : κ → ℝ² → WithLp 2 (ℝ² × ℝ)} (hφ : ∀ t, Differentiable ℝ (φ t))
+    (η : M → ℝ²) (R : ℝ) (A : Finset κ) {b : ℝ} (hb : 0 ≤ b)
+    (ν : TangentSpace I x → ℝ) (hν : ∀ w, 0 ≤ ν w)
+    (hin : ∀ t ∈ A, ‖R⁻¹ • F x t - φ t (η x)‖ ≤ b ∧
+      ∀ w, ‖R⁻¹ • mvfderiv I (fun y => F y t) x w -
+        fderiv ℝ (φ t) (η x) (mvfderiv I η x w)‖ ≤ b * ν w)
+    (hout : ∀ t, t ∉ A → R⁻¹ • F x t - φ t (η x) = 0 ∧
+      ∀ w, R⁻¹ • mvfderiv I (fun y => F y t) x w -
+        fderiv ℝ (φ t) (η x) (mvfderiv I η x w) = 0) :
+    ‖R⁻¹ • F x - orthogonalBlocks φ (η x)‖ ≤ Real.sqrt (A.card : ℝ) * b ∧
+      ∀ w, ‖R⁻¹ • mvfderiv I F x w - fderiv ℝ (orthogonalBlocks φ) (η x) (mvfderiv I η x w)‖ ≤
+        Real.sqrt (A.card : ℝ) * (b * ν w) := by
+  exact block_assembly_KA7 (W := fun _ : κ => WithLp 2 (ℝ² × ℝ)) hF hφ η R A hb ν hν hin hout
+
 end Generic
 
 section Budget
@@ -740,35 +758,62 @@ theorem tcp05_point_KA7_BAUGP
             (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w)‖ ≤
           Real.sqrt ((tcpModelActive_BAUGP P P.zero S Se).card : ℝ) *
             (tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) := by
-  set η := cgpCircleCoord_BAUGP P i hi with hη
   have hb := tcpTagBudget_nonneg_KA7 hθ hΔ hΛ
-  have hηb : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) η x w‖ ≤ 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) :=
+  have hηb : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P i hi) x w‖ ≤ 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) :=
     fun w => norm_mvfderiv_circleCoord_le_KA6_BAUGP P hi hxi w
   have hVs := contMDiffAt_tcpEdgeActual_KA7_BAUGP P Se τf hτ.1
     (fun k hk => (hE ⟨k, hk⟩).2.2.1)
   have hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (tcpEdgeActual_BAUGP P Se τf) x := hVs.mdifferentiableAt (by simp)
   obtain ⟨hcv, hcd, hcb⟩ := tcp_edgeActual_compare_KA7_BAUGP P P.zero Se τf A1 c1 Bτ
-    cτ η _ (fun w => Real.sqrt_nonneg _) hθ hV (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
+    cτ (cgpCircleCoord_BAUGP P i hi) _ (fun w => Real.sqrt_nonneg _) hθ hV (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
     ⟨hτ.2.2.1, hτ.2.2.2⟩ (fun k => (hE k).2.1) hτ.2.1 hηb
   have hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 := fun k => (hE k).1
-  refine block_assembly_KA7 hF (fun t => (contDiff_tcpModelComponent_BAUGP P P.zero
-    i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)) η (ρ i)
-    (tcpModelActive_BAUGP P P.zero S Se) hb _ (fun w => Real.sqrt_nonneg _)
+  dsimp only [tcpModelGraph_BAUGP]
+  refine tcp05_plane_block_assembly
+    (κ := CGPTag_BAUGP P P.zero)
+    (I := 𝓘(ℝ, E3)) (M := X) (F := cgpGlobalMap_BAUGP P P.zero) (x := x)
+    (φ := tcpModelComponent_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ)
+    (b := tcpTagBudget θ Δ Λ)
+    hF (fun t => (contDiff_tcpModelComponent_BAUGP P P.zero
+    i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)) (cgpCircleCoord_BAUGP P i hi) (ρ i)
+    (tcpModelActive_BAUGP P P.zero S Se) hb
+    (fun w => Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) (fun w => Real.sqrt_nonneg _)
     (fun t ht => ?_) (fun t ht => ?_)
   · rcases t with j | j | j | k | q
     · by_cases hji : j.1 = i
-      · exact tcp05_own_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hxi h8
+      · exact tcp05_own_case_KA7_BAUGP
+          (X := X) (mX := mX) (g := g) (hmetric := hmetric) (ρ := ρ) (hρ := hρ)
+          (Λ := Λ) (β := β) (Δ := Δ) (σs := σs) (K := K) (σc := σc)
+          (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε)
+          (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ)
+          (εr := εr) (e := e) (T := T) (V := V) (vs := vs) (U₁ := U₁)
+          (U₂ := U₂) (Ue₁ := Ue₁) (Ue₂ := Ue₂) (i := i) (x := x) (θ := θ)
+          P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hxi h8
       · have hjS : (.inl j : CGPTag_BAUGP P P.zero) ∈ S := by
           simpa [tcpModelActive_BAUGP] using ht
         obtain ⟨h1, h2, h3, h4, h5⟩ := hC j hji hjS
-        exact tcp05_circle_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hjS hxi h1 h2
+        exact tcp05_circle_case_KA7_BAUGP
+            (X := X) (mX := mX) (g := g) (hmetric := hmetric) (ρ := ρ) (hρ := hρ)
+            (Λ := Λ) (β := β) (Δ := Δ) (σs := σs) (K := K) (σc := σc)
+            (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε)
+            (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ)
+            (εr := εr) (e := e) (T := T) (V := V) (vs := vs) (U₁ := U₁)
+            (U₂ := U₂) (Ue₁ := Ue₁) (Ue₂ := Ue₂) (i := i) (x := x) (θ := θ)
+            P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hjS hxi h1 h2
             h3
           h4 h5
     · have hjS : (.inr (.inl j) : CGPTag_BAUGP P P.zero) ∈ S := by
         simpa [tcpModelActive_BAUGP] using ht
       obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hS j hjS
-      exact tcp05_slim_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hjS hxi h1 h2 h3 h4 h5
+      exact tcp05_slim_case_KA7_BAUGP
+          (X := X) (mX := mX) (g := g) (hmetric := hmetric) (ρ := ρ) (hρ := hρ)
+          (Λ := Λ) (β := β) (Δ := Δ) (σs := σs) (K := K) (σc := σc)
+          (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε)
+          (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ)
+          (εr := εr) (e := e) (T := T) (V := V) (vs := vs) (U₁ := U₁)
+          (U₂ := U₂) (Ue₁ := Ue₁) (Ue₂ := Ue₂) (i := i) (x := x) (θ := θ)
+          P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hjS hxi h1 h2 h3 h4 h5
           h6
     · have hj : j ∈ Se := by
         have h := ht
@@ -779,19 +824,54 @@ theorem tcp05_point_KA7_BAUGP
         · cases hae
           exact ha
         · rcases h with h | h <;> cases h
-      exact tcp05_edge_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hΔ hΛ j hj hx hcut hs hcard
+      exact tcp05_edge_case_KA7_BAUGP
+          (X := X) (mX := mX) (g := g) (hmetric := hmetric) (ρ := ρ) (hρ := hρ)
+          (Λ := Λ) (β := β) (Δ := Δ) (σs := σs) (K := K) (σc := σc)
+          (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε)
+          (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ)
+          (εr := εr) (e := e) (T := T) (V := V) (vs := vs) (U₁ := U₁)
+          (U₂ := U₂) (Ue₁ := Ue₁) (Ue₂ := Ue₂) (i := i) (x := x) (θ := θ)
+          P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hΔ hΛ j hj hx hcut hs hcard
           hV
         hcv hcd hcb
     · have hkS : (.inr (.inr (.inr (.inl k))) : CGPTag_BAUGP P P.zero) ∈ S := by
         simpa [tcpModelActive_BAUGP] using ht
       obtain ⟨h1, h2, h3, h4, h5⟩ := hZ k hkS
-      exact tcp05_zero_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ k hkS hxi h1 h2 h3 h4 h5
+      exact tcp05_zero_case_KA7_BAUGP
+          (X := X) (mX := mX) (g := g) (hmetric := hmetric) (ρ := ρ) (hρ := hρ)
+          (Λ := Λ) (β := β) (Δ := Δ) (σs := σs) (K := K) (σc := σc)
+          (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε)
+          (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ)
+          (εr := εr) (e := e) (T := T) (V := V) (vs := vs) (U₁ := U₁)
+          (U₂ := U₂) (Ue₁ := Ue₁) (Ue₂ := Ue₂) (i := i) (x := x) (θ := θ)
+          P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ k hkS hxi h1 h2 h3 h4 h5
     · cases q
-      · exact tcp05_scale_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ hx
-      · exact tcp05_marker_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hθ1 hΔ hΛ hx hcut hoff
+      · exact tcp05_scale_case_KA7_BAUGP
+          (X := X) (mX := mX) (g := g) (hmetric := hmetric) (ρ := ρ) (hρ := hρ)
+          (Λ := Λ) (β := β) (Δ := Δ) (σs := σs) (K := K) (σc := σc)
+          (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε)
+          (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ)
+          (εr := εr) (e := e) (T := T) (V := V) (vs := vs) (U₁ := U₁)
+          (U₂ := U₂) (Ue₁ := Ue₁) (Ue₂ := Ue₂) (i := i) (x := x) (θ := θ)
+          P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ hx
+      · exact tcp05_marker_case_KA7_BAUGP
+          (X := X) (mX := mX) (g := g) (hmetric := hmetric) (ρ := ρ) (hρ := hρ)
+          (Λ := Λ) (β := β) (Δ := Δ) (σs := σs) (K := K) (σc := σc)
+          (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε)
+          (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ)
+          (εr := εr) (e := e) (T := T) (V := V) (vs := vs) (U₁ := U₁)
+          (U₂ := U₂) (Ue₁ := Ue₁) (Ue₂ := Ue₂) (i := i) (x := x) (θ := θ)
+          P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hθ1 hΔ hΛ hx hcut hoff
           hτm
           hs hcard hV hcv hcd hcb
-  · refine tcp05_off_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hown t ht ?_
+  · refine tcp05_off_case_KA7_BAUGP
+      (X := X) (mX := mX) (g := g) (hmetric := hmetric) (ρ := ρ) (hρ := hρ)
+      (Λ := Λ) (β := β) (Δ := Δ) (σs := σs) (K := K) (σc := σc)
+      (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε)
+      (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ)
+      (εr := εr) (e := e) (T := T) (V := V) (vs := vs) (U₁ := U₁)
+      (U₂ := U₂) (Ue₁ := Ue₁) (Ue₂ := Ue₂) (i := i) (x := x)
+      P hi S Se Ac cc A1 c1 Bτ cτ hown t ht ?_
     rcases t with j | j | j | k | q
     · have hji : j.1 ≠ i := fun h => ht (by
         simp only [tcpModelActive_BAUGP, Finset.mem_union]

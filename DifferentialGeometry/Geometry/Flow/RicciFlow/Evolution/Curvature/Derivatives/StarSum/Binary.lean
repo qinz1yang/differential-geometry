@@ -695,64 +695,8 @@ theorem StarSum2.bound
             C * ∑ j ∈ Finset.range (k + 1),
               Real.sqrt (stNormSq (I := I) S t j x basis) *
                 Real.sqrt (stNormSq (I := I) S t (k - j) x basis) := by
-  classical
-  induction hT with
-  | zero =>
-      refine ⟨0, le_refl 0, fun x basis _ m => ?_⟩
-      simp [ContMDiffSection.coe_zero]
-  | @add A B hA hB ihA ihB =>
-      obtain ⟨Ca, hCa0, hCa⟩ := ihA
-      obtain ⟨Cb, hCb0, hCb⟩ := ihB
-      refine ⟨Ca + Cb, add_nonneg hCa0 hCb0, fun x basis horth m => ?_⟩
-      have h1 := hCa x basis horth m
-      have h2 := hCb x basis horth m
-      have hval : (A + B) x (fun p => basis (m p))
-          = A x (fun p => basis (m p)) + B x (fun p => basis (m p)) := rfl
-      rw [hval]
-      refine le_trans (abs_add_le _ _) (le_trans (add_le_add h1 h2) (le_of_eq (by ring)))
-  | @smul c A hA ih =>
-      obtain ⟨Ca, hCa0, hCa⟩ := ih
-      refine ⟨|c| * Ca, mul_nonneg (abs_nonneg c) hCa0, fun x basis horth m => ?_⟩
-      have h1 := hCa x basis horth m
-      have hval : (c • A) x (fun p => basis (m p))
-          = c * (A x (fun p => basis (m p))) := rfl
-      rw [hval, abs_mul]
-      exact le_trans (mul_le_mul_of_nonneg_left h1 (abs_nonneg c)) (le_of_eq (by ring))
-  | base a b r σ =>
-      have hcard := Fintype.card_congr σ
-      simp only [Fintype.card_fin] at hcard
-      have hab : a + b = k := by omega
-      refine ⟨(Fintype.card Idx : Real) ^ (2 + r), by positivity,
-        fun x basis horth m => ?_⟩
-      have hinner : ∀ mm : Fin ((4 + k) + 2 * (2 + r)) → Idx,
-          |(Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (I := I) (∞ : WithTop ℕ∞) σ
-              (starProd (I := I) S t a b r)) x (fun q => basis (mm q))| ≤
-            Real.sqrt (stNormSq (I := I) S t a x basis) *
-              Real.sqrt (stNormSq (I := I) S t b x basis) := by
-        intro mm
-        change
-          |Tensor0SSpace.eval
-              ((Tensor0SField.domDomCongr (𝕜 := Real) (E := E) (I := I)
-                (∞ : WithTop ℕ∞) σ (starProd (I := I) S t a b r)) x)
-              (fun q => basis (mm q))| ≤ _
-        rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.eval_domDomCongr]
-        exact starProdBd (I := I) S t a b basis horth r (fun p => mm (σ p))
-      have htop := mtIterOrthoBd (I := I) (S.family.metric t) basis horth
-        (s' := 4 + k) (2 + r) _ _ hinner m
-      have hmem : a ∈ Finset.range (k + 1) := Finset.mem_range.mpr (by omega)
-      have hb : k - a = b := by omega
-      have hsingle : Real.sqrt (stNormSq (I := I) S t a x basis) *
-            Real.sqrt (stNormSq (I := I) S t b x basis) ≤
-          ∑ j ∈ Finset.range (k + 1),
-            Real.sqrt (stNormSq (I := I) S t j x basis) *
-              Real.sqrt (stNormSq (I := I) S t (k - j) x basis) := by
-        have hs := Finset.single_le_sum
-          (f := fun j => Real.sqrt (stNormSq (I := I) S t j x basis) *
-            Real.sqrt (stNormSq (I := I) S t (k - j) x basis))
-          (fun j _ => mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)) hmem
-        simp only [hb] at hs
-        exact hs
-      exact le_trans htop (mul_le_mul_of_nonneg_left hsingle (by positivity))
+  obtain ⟨C, hC⟩ := StarSum2.cost (I := I) (Idx := Idx) hT
+  exact ⟨C, StarSum2Cost.nonneg hC, StarSum2Cost.bound hC⟩
 
 
 omit [Module.Finite ℝ E] in

@@ -146,15 +146,136 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_zero_germ_or_smooth_nodal_a
   classical
   intro U p s ξ Q proj X F lift
   with_reducible
-    obtain ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-      T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk,
-      K, hKmeas, hKeq, hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous,
-      hintegral⟩ :=
+    obtain ⟨N, e₁, e₂, O, hdata⟩ :=
       CuspIncompressibility.ConsumerAudit.confHarm_weak_inverse_gauge_with_contact_R3B
         hsmI hconfI hharmI hd3 ha hb hab hvalue hDa hDb hnot
+  refine ⟨N, e₁, e₂, O, ?_⟩
+  obtain ⟨hNN, hdata⟩ := hdata
+  refine ⟨hNN, ?_⟩
+  obtain ⟨hPN, hdata⟩ := hdata
+  refine ⟨hPN, ?_⟩
+  obtain ⟨hsplit, hdata⟩ := hdata
+  refine ⟨hsplit, ?_⟩
+  obtain ⟨hae₁, hdata⟩ := hdata
+  refine ⟨hae₁, ?_⟩
+  obtain ⟨hbe₂, hdata⟩ := hdata
+  refine ⟨hbe₂, ?_⟩
+  obtain ⟨he₁s, hdata⟩ := hdata
+  refine ⟨he₁s, ?_⟩
+  obtain ⟨he₂s, hdata⟩ := hdata
+  refine ⟨he₂s, ?_⟩
+  obtain ⟨hdisj, hdata⟩ := hdata
+  refine ⟨hdisj, ?_⟩
+  obtain ⟨he₁, hdata⟩ := hdata
+  refine ⟨he₁, ?_⟩
+  obtain ⟨he₂, hdata⟩ := hdata
+  refine ⟨he₂, ?_⟩
+  obtain ⟨hOo, hdata⟩ := hdata
+  refine ⟨hOo, ?_⟩
+  obtain ⟨haO, hdata⟩ := hdata
+  refine ⟨haO, ?_⟩
+  obtain ⟨hOsub, hdata⟩ := hdata
+  refine ⟨hOsub, ?_⟩
+  obtain ⟨hw0, hdata⟩ := hdata
+  refine ⟨hw0, ?_⟩
+  obtain ⟨hDw0, hdata⟩ := hdata
+  refine ⟨hDw0, ?_⟩
+  obtain ⟨hrecon, hdata⟩ := hdata
+  refine ⟨hrecon, ?_⟩
+  obtain ⟨A, beta, c, e, lam, hdata⟩ := hdata
+  refine ⟨A, beta, c, e, lam, ?_⟩
+  obtain ⟨hpdeOriginal, hdata⟩ := hdata
+  refine ⟨hpdeOriginal, ?_⟩
+  obtain ⟨hep, hdata⟩ := hdata
+  refine ⟨hep, ?_⟩
+  obtain ⟨heO, hdata⟩ := hdata
+  refine ⟨heO, ?_⟩
+  obtain ⟨he0, hdata⟩ := hdata
+  refine ⟨he0, ?_⟩
+  obtain ⟨he, hdata⟩ := hdata
+  refine ⟨he, ?_⟩
+  obtain ⟨hei, hdata⟩ := hdata
+  refine ⟨hei, ?_⟩
+  obtain ⟨hlam, hdata⟩ := hdata
+  refine ⟨hlam, ?_⟩
+  obtain ⟨hlampos, hdata⟩ := hdata
+  refine ⟨hlampos, ?_⟩
+  obtain ⟨hv0, hdata⟩ := hdata
+  refine ⟨hv0, ?_⟩
+  obtain ⟨hDv0, hdata⟩ := hdata
+  refine ⟨hDv0, ?_⟩
+  obtain ⟨hv, hdata⟩ := hdata
+  refine ⟨hv, ?_⟩
+  obtain ⟨hB, hdata⟩ := hdata
+  refine ⟨hB, ?_⟩
+  obtain ⟨hq, hdata⟩ := hdata
+  refine ⟨hq, ?_⟩
+  obtain ⟨hpde, hdata⟩ := hdata
+  refine ⟨hpde, ?_⟩
+  obtain ⟨hmap, hdata⟩ := hdata
+  refine ⟨hmap, ?_⟩
+  obtain ⟨hzeros, hdata⟩ := hdata
+  refine ⟨hzeros, ?_⟩
+  obtain ⟨hZ0, hdata⟩ := hdata
+  refine ⟨hZ0, ?_⟩
+  obtain ⟨hZ, hdata⟩ := hdata
+  refine ⟨hZ, ?_⟩
+  obtain ⟨hlinear, hdata⟩ := hdata
+  refine ⟨hlinear, ?_⟩
+  obtain ⟨hconjugate, hdata⟩ := hdata
+  refine ⟨hconjugate, ?_⟩
+  obtain ⟨hsystem, hdata⟩ := hdata
+  refine ⟨hsystem, ?_⟩
+  obtain ⟨hzero, hdata⟩ := hdata
+  refine ⟨hzero, ?_⟩
+  obtain ⟨T, C, hdata⟩ := hdata
+  refine ⟨T, C, ?_⟩
+  obtain ⟨hTo, hdata⟩ := hdata
+  refine ⟨hTo, ?_⟩
+  obtain ⟨h0T, hdata⟩ := hdata
+  refine ⟨h0T, ?_⟩
+  obtain ⟨hTe, hdata⟩ := hdata
+  refine ⟨hTe, ?_⟩
+  obtain ⟨hC, hdata⟩ := hdata
+  refine ⟨hC, ?_⟩
+  obtain ⟨hbound, hdata⟩ := hdata
+  refine ⟨hbound, ?_⟩
+  obtain ⟨R, hdata⟩ := hdata
+  refine ⟨R, ?_⟩
+  obtain ⟨hR, hdata⟩ := hdata
+  refine ⟨hR, ?_⟩
+  obtain ⟨hRT, hdata⟩ := hdata
+  refine ⟨hRT, ?_⟩
+  obtain ⟨hk, hdata⟩ := hdata
+  refine ⟨hk, ?_⟩
+  obtain ⟨K, hdata⟩ := hdata
+  refine ⟨K, ?_⟩
+  obtain ⟨hKmeas, hdata⟩ := hdata
+  refine ⟨hKmeas, ?_⟩
+  obtain ⟨hKeq, hdata⟩ := hdata
+  refine ⟨hKeq, ?_⟩
+  obtain ⟨hKbound, hdata⟩ := hdata
+  refine ⟨hKbound, ?_⟩
+  obtain ⟨hKzero, hdata⟩ := hdata
+  refine ⟨hKzero, ?_⟩
+  obtain ⟨P, hdata⟩ := hdata
+  refine ⟨P, ?_⟩
+  obtain ⟨hnear, hdata⟩ := hdata
+  refine ⟨hnear, ?_⟩
+  obtain ⟨hunit, hdata⟩ := hdata
+  refine ⟨hunit, ?_⟩
+  obtain ⟨hH0, hdata⟩ := hdata
+  refine ⟨hH0, ?_⟩
+  obtain ⟨hrep, hdata⟩ := hdata
+  refine ⟨hrep, ?_⟩
+  obtain ⟨hPunit, hdata⟩ := hdata
+  refine ⟨hPunit, ?_⟩
+  obtain ⟨hweak, hdata⟩ := hdata
+  refine ⟨hweak, ?_⟩
+  obtain ⟨hcontinuous, hdata⟩ := hdata
+  refine ⟨hcontinuous, ?_⟩
+  have hintegral := hdata
+  refine ⟨hintegral, ?_⟩
   let v : ℂ → ℝ := fun y => Q N (X (e₁.symm (e.symm y)) - X a) -
     Q N (X (e₂.symm (e.symm y)) - X a)
   let Z : ℂ → ℂ × ℂ := Analysis.planarGradientSection v
@@ -180,13 +301,7 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_zero_germ_or_smooth_nodal_a
     exact P.continuous.congr fun z => (hrep z).symm
   have hvsmall : ContDiffOn ℝ ∞ v (ball (0 : ℂ) (R / 2)) :=
     hv.mono ((hsmall.trans hRT).trans hTe)
-  refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-    hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-    T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
-    hKbound, hKzero, P, hnear, hunit, hH0, hrep, hPunit, hweak, hcontinuous, hintegral,
-    hanalytic, ?_⟩
+  refine ⟨hanalytic, ?_⟩
   by_cases hgerm : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0
   · exact Or.inl hgerm
   · apply Or.inr

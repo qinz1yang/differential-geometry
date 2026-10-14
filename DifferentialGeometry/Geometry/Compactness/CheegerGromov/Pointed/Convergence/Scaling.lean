@@ -101,11 +101,6 @@ private theorem MetricSourceData.scaleMetric_derivNormSupOn_le
     {K : Set L.M} (hK : IsCompact K) (hKsrc : K ⊆ Phi.source k) (p : ℕ) :
     (D.scaleMetric c hc).derivNormSupOn K p ≤
       metricJetScaleLoss c p * D.derivNormSupOn K p := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : TopologicalSpace (MetricSourceDomain Phi k) := D.topology
-  let : ChartedSpace H (MetricSourceDomain Phi k) := D.charted
-  let : IsManifold I ∞ (MetricSourceDomain Phi k) := D.smooth
-  let : T2Space (MetricSourceDomain Phi k) := D.t2
   exact @metricDerivNormSupOn_scale_all_le E _ _ _ H _ I (MetricSourceDomain Phi k)
     D.topology D.charted D.smooth D.t2 c hc (metricSourceCompactSet Phi k K)
     (D.compact_preimage K hK hKsrc) p D.pullbackMetric D.limitMetric D.referenceMetric

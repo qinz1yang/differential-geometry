@@ -77,13 +77,19 @@ theorem shrinkingCylinder_open_connectionEndomorphism_eq
     DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
       (leviCivitaConnectionOfMetric ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)) p y := by
   classical
+  let Cs := leviCivitaConnectionOfMetric
+    ((scalarOneShrinkingCylinderMetric s hs).restrictOpen U)
+  let Ct := leviCivitaConnectionOfMetric
+    ((scalarOneShrinkingCylinderMetric t ht).restrictOpen U)
+  change DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL Cs p y =
+    DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL Ct p y
   apply ContinuousLinearMap.ext
   intro X
   apply ContinuousLinearMap.ext
   intro v
   by_cases hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target
-  · rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem _ p hy,
-      DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem _ p hy]
+  · rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem Cs p hy,
+      DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem Ct p hy]
     have hbase : (extChartAt SpatialNeckCylinderModel p).symm y ∈
         (trivializationAt CylinderModel (TangentSpace SpatialNeckCylinderModel) p).baseSet := by
       simpa only [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
@@ -92,8 +98,8 @@ theorem shrinkingCylinder_open_connectionEndomorphism_eq
     exact shrinkingCylinder_open_leviCivita_apply_eq s t hs ht U _ _
       (DifferentialGeometry.TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
         v hbase) _
-  · rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem _ p hy,
-      DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem _ p hy]
+  · rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem Cs p hy,
+      DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_notMem Ct p hy]
 
 
 theorem shrinkingCylinder_open_metricCovDerivStep_eq

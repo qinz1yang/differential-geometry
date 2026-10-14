@@ -158,11 +158,9 @@ theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k
      letI : WeakPseudoEMetricSpace (insertionBall δ⁻¹) :=
        @PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall δ⁻¹) targetMetric
      eVariationOn (d.positiveSideCollapseMap hA hAB ∘ γ) (Icc a b) ≤ eVariationOn γ (Icc a b)) := by
-  let s := g.restrictOpen d.controlledImage
+  intro s cs h ch
   let n := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
-  let h := d.positiveSideCollapseMetric hA hAB
   let mi : PseudoEMetricSpace d.controlledImage := by
-    let cs := s.toContinuousRiemannianMetric
     letI : RiemannianBundle (TangentSpace I : d.controlledImage → Type _) :=
       ⟨cs.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (TangentSpace I : d.controlledImage → Type _) :=
@@ -183,7 +181,6 @@ theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k
       inferInstance
     exact .ofRiemannianMetric (𝓡 3) (insertionBall δ⁻¹)
   let mh : PseudoEMetricSpace (insertionBall δ⁻¹) := by
-    let ch := h.toContinuousRiemannianMetric
     letI : RiemannianBundle (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
       ⟨ch.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
@@ -197,42 +194,18 @@ theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k
   have hc := collapseMap_eVariationOn_le_of_cylinder_lower hA hAB
     d.controlledMetric_cylinder_lower.1 d.controlledMetric
     d.controlledMetric_cylinder_lower.2 ζ a b hζ
-  change @eVariationOn ℝ _ (insertionBall δ⁻¹) mn.toUniformSpace.toTopologicalSpace
-      (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall δ⁻¹) mn)
-      (collapseMap hA hAB ∘ ζ) (Icc a b) ≤
-    @eVariationOn ℝ _ (openCylinder δ⁻¹) mc.toUniformSpace.toTopologicalSpace
-      (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (openCylinder δ⁻¹) mc) ζ (Icc a b) at hc
-  have hs : @eVariationOn ℝ _ (openCylinder δ⁻¹) mc.toUniformSpace.toTopologicalSpace
-      (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (openCylinder δ⁻¹) mc) ζ (Icc a b) =
-      α * @eVariationOn ℝ _ d.controlledImage mi.toUniformSpace.toTopologicalSpace
-        (@PseudoEMetricSpace.toWeakPseudoEMetricSpace d.controlledImage mi) γ (Icc a b) := by
-    apply @eVariationOn_eq_mul_of_edist _ _ mc mi ζ γ (Icc a b) α
-    intro t u
-    exact controlledChart_symm_edist d (γ t) (γ u)
-  have ht : @eVariationOn ℝ _ (insertionBall δ⁻¹) mh.toUniformSpace.toTopologicalSpace
-      (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall δ⁻¹) mh)
-      (d.positiveSideCollapseMap hA hAB ∘ γ) (Icc a b) =
-      β * @eVariationOn ℝ _ (insertionBall δ⁻¹) mn.toUniformSpace.toTopologicalSpace
-        (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall δ⁻¹) mn)
-        (collapseMap hA hAB ∘ ζ) (Icc a b) := by
-    apply @eVariationOn_eq_mul_of_edist _ _ mh mn
-      (d.positiveSideCollapseMap hA hAB ∘ γ) (collapseMap hA hAB ∘ ζ) (Icc a b) β
-    intro t u
-    exact edistOf_scale (metricScalarAt g x₀)⁻¹ (inv_pos.mpr d.scalar_pos) n
-      (collapseMap hA hAB (ζ t)) (collapseMap hA hAB (ζ u))
+  have hs := @eVariationOn_eq_mul_of_edist _ _ mc mi ζ γ (Icc a b) α
+    (fun t u => controlledChart_symm_edist d (γ t) (γ u))
+  have ht := @eVariationOn_eq_mul_of_edist _ _ mh mn
+    (d.positiveSideCollapseMap hA hAB ∘ γ) (collapseMap hA hAB ∘ ζ) (Icc a b) β
+    (fun t u => edistOf_scale (metricScalarAt g x₀)⁻¹ (inv_pos.mpr d.scalar_pos) n
+      (collapseMap hA hAB (ζ t)) (collapseMap hA hAB (ζ u)))
   have hscale : β * α = 1 := by
     dsimp only [α, β]
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _),
       ← Real.sqrt_mul (inv_pos.mpr d.scalar_pos).le,
       inv_mul_cancel₀ d.scalar_pos.ne', Real.sqrt_one, ENNReal.ofReal_one]
-  change @eVariationOn ℝ _ (insertionBall δ⁻¹) mh.toUniformSpace.toTopologicalSpace
-    (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall δ⁻¹) mh)
-    (d.positiveSideCollapseMap hA hAB ∘ γ) (Icc a b) ≤
-      @eVariationOn ℝ _ d.controlledImage mi.toUniformSpace.toTopologicalSpace
-        (@PseudoEMetricSpace.toWeakPseudoEMetricSpace d.controlledImage mi) γ (Icc a b)
-  rw [ht]
-  exact (mul_right_mono hc).trans_eq (by
-    dsimp only
-    rw [hs, ← mul_assoc, hscale, one_mul])
+  exact ht.le.trans ((mul_right_mono hc).trans_eq
+    ((congrArg (β * ·) hs).trans (by rw [← mul_assoc, hscale, one_mul])))
 
 end DifferentialGeometry.Geometry.Neck.normalizedDatum

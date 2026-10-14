@@ -44,6 +44,23 @@ namespace RetainedCoreHistory
 
 universe u
 
+private theorem capWindow_radius_bound_P6HN {r ρ C : ℝ}
+    (hρ : 1 / 2 ≤ ρ) (hr : 0 ≤ r) (hup : r ≤ C / Real.sqrt ρ) :
+    2 * r < 4 * C + 1 := by
+  have hs : 1 / 2 ≤ Real.sqrt ρ := by
+    have h := Real.sqrt_le_sqrt (show (1 / 2 : ℝ) ^ 2 ≤ ρ by linarith only [hρ])
+    rwa [Real.sqrt_sq (by norm_num)] at h
+  rw [le_div_iff₀ (Real.sqrt_pos.mpr (by linarith only [hρ]))] at hup
+  linarith only [mul_le_mul_of_nonneg_left hs hr, hup]
+
+private theorem capWindow_inverse_window_bound_P6HN {δ ρ T : ℝ}
+    (hδ : 0 < δ) (hρ : 0 < ρ) (hage : δ⁻¹ ≤ T * ρ) :
+    (δ * ρ)⁻¹ ≤ T := by
+  rw [inv_le_iff_one_le_mul₀ (mul_pos hδ hρ)]
+  have h := mul_le_mul_of_nonneg_left hage hδ.le
+  rw [mul_inv_cancel₀ hδ.ne'] at h
+  linarith only [h]
+
 /-- **cap-window trace 点的 spatial witness，`Cs` 在年龄上界 `Θ` 之前（`_P6HN`，PROVED）**。 -/
 theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     ∃ Cs : ℝ, 1 ≤ Cs ∧ ∀ (Θ : ℝ), 0 < Θ → Θ < 1 →
@@ -176,12 +193,8 @@ theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε
   have hRS' : 0 < S.scalar T z := lt_of_lt_of_le (by norm_num) hRS
   have hreg : Ioo (T - (δ * S.scalar T z)⁻¹) T ⊆
       (RealTimeInterval.closed 0 T hT0).regular := by
-    have hinv : (δ * S.scalar T z)⁻¹ ≤ T := by
-      rw [inv_le_iff_one_le_mul₀ (mul_pos hδ hRS')]
-      have h1 : δ⁻¹ ≤ T * S.scalar T z := (le_max_right _ _).trans hτ
-      have h2 := mul_le_mul_of_nonneg_left h1 hδ.le
-      rw [mul_inv_cancel₀ hδ.ne'] at h2
-      linarith only [h2]
+    have hinv : (δ * S.scalar T z)⁻¹ ≤ T :=
+      capWindow_inverse_window_bound_P6HN hδ hRS' ((le_max_right _ _).trans hτ)
     intro v hv
     exact ⟨by linarith only [hv.1, hinv], hv.2⟩
   obtain ⟨B, hB⟩ := hbuf standardModelKappa (standardCapWindow DW) _ S hS3 δ
@@ -191,28 +204,22 @@ theorem capWindow_trace_spatialWitness_P6HN {ε : ℝ} (hε : 0 < ε) (hε' : ε
   have hzr : ‖(z : EuclideanSpace ℝ (Fin 3))‖ + Λ * (L + 1) < DW + 1 := by
     linarith only [hz, hrD]
   obtain ⟨hcpt, -⟩ := hplace DW L z hL0 hzr Q T hTΘ (S.base.metric T) (fun y' v => (hlow' y').1 v)
-  subst hyz
+  rw [← hyz]
   have key : ∃ W : SpatialCanonicalWitness (localPullMetric (scaleMetric q hq
       (Gk.flow.base.metric t)) (fun v => (Ξ v).val.val) hΦ) ε Cb Cb z,
       W.capTubeHasNeckChart ε ∧ 2 * W.radius < L := by
     rw [← hST]
     refine ⟨K.toSpatial, K.capTubeHasNeckChart_toSpatial hK, ?_⟩
-    have hs : 1 / 2 ≤ Real.sqrt (metricScalarAt (S.base.metric T) z) := by
-      have h := Real.sqrt_le_sqrt (show (1 / 2 : ℝ) ^ 2 ≤
-        metricScalarAt (S.base.metric T) z by linarith only [hRS])
-      rwa [Real.sqrt_sq (by norm_num)] at h
     have hr0 : 0 ≤ K.toSpatial.radius :=
       (inv_nonneg.mpr (Real.sqrt_nonneg _)).trans K.toSpatial.radius_lower
-    have hup := K.toSpatial.radius_upper
-    rw [le_div_iff₀ (Real.sqrt_pos.mpr (by linarith only [hRS]))] at hup
-    linarith only [mul_le_mul_of_nonneg_left hs hr0, hup, hLdef]
+    exact capWindow_radius_bound_P6HN hRS hr0 K.toSpatial.radius_upper
   obtain ⟨W, hW, hWr⟩ := key
   rw [hST] at hcpt
   have hscale : scaleMetric q⁻¹ (inv_pos.mpr hq) (scaleMetric q hq (Gk.flow.base.metric t)) =
       Gk.flow.base.metric t :=
     SmoothRiemannianMetric.ext_inner fun v w₁ w₂ => by
       simp only [scaleMetric_inner]
-      field_simp
+      rw [← mul_assoc, inv_mul_cancel₀ hq.ne', one_mul]
   have hC1' : Cb ≤ C1 := (le_max_left _ _).trans hC1
   have hC2' : Cb ≤ C2 := (le_max_left _ _).trans hC2
   rw [← hscale]

@@ -102,6 +102,29 @@ variable {EQ : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ]
   {HQ : Type*} [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace HQ Q]
 
+private theorem mfderivWithin_comp_curve_apply
+    {f : ℝ → P} {g : P → Q} {J : Set ℝ} {t : ℝ}
+    (hg : MDifferentiableAt IP IQ g (f t))
+    (hf : MDifferentiableWithinAt 𝓘(ℝ, ℝ) IP f J t)
+    (hgf : MDifferentiableWithinAt 𝓘(ℝ, ℝ) IQ (g ∘ f) J t)
+    (u : TangentSpace 𝓘(ℝ, ℝ) t) :
+    mfderivWithin 𝓘(ℝ, ℝ) IQ (g ∘ f) J t u =
+      mfderiv IP IQ g (f t) (mfderivWithin 𝓘(ℝ, ℝ) IP f J t u) := by
+  by_cases hJ : UniqueDiffWithinAt ℝ J t
+  · exact congrArg (fun L => L u)
+      (mfderiv_comp_mfderivWithin t hg hf hJ.uniqueMDiffWithinAt)
+  · have hn : ¬UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t :=
+      fun h => hJ h.uniqueDiffWithinAt
+    have hf0 : mfderivWithin 𝓘(ℝ, ℝ) IP f J t = 0 :=
+      hf.mfderivWithin.trans
+        (fderivWithin_zero_of_not_uniqueDiffWithinAt
+          (f := writtenInExtChartAt 𝓘(ℝ, ℝ) IP t f) hn)
+    have hgf0 : mfderivWithin 𝓘(ℝ, ℝ) IQ (g ∘ f) J t = 0 :=
+      hgf.mfderivWithin.trans
+        (fderivWithin_zero_of_not_uniqueDiffWithinAt
+          (f := writtenInExtChartAt 𝓘(ℝ, ℝ) IQ t (g ∘ f)) hn)
+    simp only [hf0, hgf0, zero_apply, ContinuousLinearMap.map_zero]
+
 theorem coframeConnectionForm_comp_apply (cov : CovariantDerivative I F V)
     {b : P → M} (q : ∀ z, V (b z) ≃ₗᵢ[ℝ] F) {f : Q → P} {x : Q}
     (hq : ∀ w : F, ContMDiffAt IP (I.prod 𝓘(ℝ, F)) 1
@@ -570,40 +593,28 @@ theorem orthonormalFrameConnectionForm_curveWithin_apply (cov : CovariantDerivat
   let := FiberBundle.orthonormalFrameChartedSpace (F := F) V I n
   intro w
   let Q := fun s => (⟨γ s, q s⟩ : TotalSpace (F ≃ₗᵢ[ℝ] F) (fun x => V x ≃ₗᵢ[ℝ] F))
+  let C := fun z : TotalSpace (F ≃ₗᵢ[ℝ] F) (fun x => V x ≃ₗᵢ[ℝ] F) =>
+    (⟨z.proj, z.snd.symm w⟩ : TotalSpace F V)
   have hQ := (FiberBundle.contMDiffWithinAt_orthonormalFrame_of_symm_of_le
     (F := F) V I n hn hq).mdifferentiableWithinAt (by simp)
+  have hc := ((contMDiff_orthonormalFrame_column (I := I) (n := n) w (Q t)).of_le hn).mdifferentiableAt
+    (by simp)
+  have hd := mfderivWithin_comp_curve_apply
+    (IP := I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F)))
+    (IQ := I.prod 𝓘(ℝ, F)) (f := Q) (g := C)
+    hc hQ ((hq w).mdifferentiableWithinAt (by simp))
+    ((NormedSpace.fromTangentSpace t).symm 1)
+  change mfderivWithin 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
+    (fun s => (⟨γ s, (q s).symm w⟩ : TotalSpace F V)) J t
+    ((NormedSpace.fromTangentSpace t).symm 1) = _ at hd
   rw [cov.orthonormalFrameConnectionForm_apply hn]
-  by_cases hJ : UniqueDiffWithinAt ℝ J t
-  · have hc := ((contMDiff_orthonormalFrame_column (I := I) (n := n) w (Q t)).of_le hn).mdifferentiableAt (by simp)
-    have hd := congrArg (fun L => L ((NormedSpace.fromTangentSpace t).symm 1))
-      (mfderiv_comp_mfderivWithin t hc hQ hJ.uniqueMDiffWithinAt)
-    change mfderivWithin 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
-      (fun s => (⟨γ s, (q s).symm w⟩ : TotalSpace F V)) J t
-      ((NormedSpace.fromTangentSpace t).symm 1) = _ at hd
-    change -q t (cov.connector _
-      ((mfderiv (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F)))
-        (I.prod 𝓘(ℝ, F)) (fun z : TotalSpace (F ≃ₗᵢ[ℝ] F)
-          (fun x => V x ≃ₗᵢ[ℝ] F) => (⟨z.proj, z.snd.symm w⟩ : TotalSpace F V)) (Q t)).comp
-        (mfderivWithin 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F)))
-          Q J t) ((NormedSpace.fromTangentSpace t).symm 1))) = _
-    rw [← hd, cov.connector_mfderivWithin_curve ((hq w).mdifferentiableWithinAt (by simp))]
-  · have hz : mfderivWithin 𝓘(ℝ, ℝ)
-        (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F))) Q J t = 0 :=
-      hQ.mfderivWithin.trans
-        (fderivWithin_zero_of_not_uniqueDiffWithinAt
-          (f := writtenInExtChartAt 𝓘(ℝ, ℝ)
-            (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F))) t Q)
-          (show ¬UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t from
-            fun h => hJ h.uniqueDiffWithinAt))
-    change -q t (cov.connector _
-      (mfderiv (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F)))
-        (I.prod 𝓘(ℝ, F)) (fun z : TotalSpace (F ≃ₗᵢ[ℝ] F)
-          (fun x => V x ≃ₗᵢ[ℝ] F) => (⟨z.proj, z.snd.symm w⟩ : TotalSpace F V)) (Q t)
-        (mfderivWithin 𝓘(ℝ, ℝ)
-          (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F))) Q J t
-            ((NormedSpace.fromTangentSpace t).symm 1)))) = _
-    rw [hz, zero_apply, ContinuousLinearMap.map_zero, ContinuousLinearMap.map_zero,
-      cov.derivAlongWithin_eq_zero_of_not_uniqueDiffWithinAt γ _ hJ]
+  change -q t (cov.connector _
+    ((mfderiv (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F)))
+      (I.prod 𝓘(ℝ, F)) C (Q t)).comp
+      (mfderivWithin 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F)))
+        Q J t) ((NormedSpace.fromTangentSpace t).symm 1))) = _
+  rw [ContinuousLinearMap.comp_apply, ← hd,
+    cov.connector_mfderivWithin_curve ((hq w).mdifferentiableWithinAt (by simp))]
 
 
 omit [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V] in

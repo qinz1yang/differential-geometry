@@ -853,12 +853,14 @@ private theorem pullbackDerivRHS_eq_evolutionRHS
                 Borig t x i k j l - Borig t x i l j k) -
               riemann04RicciDriftInFrame Rup Rm04 t x i j k l))
     have hE : E = L - 2 * Q - Drift := by
+      have hmul (w r b₁ b₂ b₃ b₄ d : Real) :
+          w * (r - 2 * (b₁ - b₂ + b₃ - b₄) - d) =
+            w * r - 2 * (w * b₁ - w * b₂ + w * b₃ - w * b₄) - w * d := by
+        ring
       dsimp [E, L, Q, Q1, Q2, Q3, Q4, Drift,
         uhlenbeckPullbackDriftInFrame]
-      simp [sub_eq_add_neg, mul_add, mul_neg, Finset.sum_add_distrib,
-        Finset.sum_neg_distrib]
-      ring_nf
-      repeat rw [sum4_mul_right]
+      simp only [hmul, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+        ← Finset.mul_sum]
     rw [hprod, hE]
   have hiotaDrift :
       I1 + I2 + I3 + I4 = Drift := by

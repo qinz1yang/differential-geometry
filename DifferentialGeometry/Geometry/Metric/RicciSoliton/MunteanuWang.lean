@@ -202,18 +202,18 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
   have huunit : g.inner y u u = 1 := by
     rw [show u = r⁻¹ • w by rfl, metric_smul2]
     field_simp [hrne]
-    linarith [hrr]
+    linarith only [hrr]
   have hru : r • u = w := by
     simp [u, hrne]
   have hyTneg : quad02 (I := I) (M := M) (T y) u < 0 := by
     have hywT : quad02 (I := I) (M := M) (T y) w < 0 := by
       rw [hTquad]
-      exact sub_neg.mpr (by simpa [B, hpos] using hyw)
+      exact sub_neg.mpr hyw
     have hscale : quad02 (I := I) (M := M) (T y) w =
         r * r * quad02 (I := I) (M := M) (T y) u := by
       rw [← hru, tensor02_smul2]
     rw [hscale] at hywT
-    nlinarith [mul_pos hrpos' hrpos']
+    nlinarith only [hywT, mul_pos hrpos' hrpos']
   let p₀ : MetricUnitTangent (I := I) (M := M) g :=
     ⟨(⟨y, u⟩ : TangentBundle I M), huunit⟩
   let q : MetricUnitTangent (I := I) (M := M) g → Real := fun z =>
@@ -221,7 +221,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
       (T (MetricUnitTangent.base (I := I) (M := M) z))
       (MetricUnitTangent.vec (I := I) (M := M) z)
   have hp₀neg : q p₀ < 0 := by
-    simpa [q, p₀] using hyTneg
+    exact hyTneg
   have hlim1 : Tendsto (fun t : Real => t ^ (-1 : Real)) atTop (nhds 0) := by
     simpa using tendsto_rpow_neg_atTop (show (0 : Real) < 1 by norm_num)
   have hlim2 : Tendsto (fun t : Real => t ^ (-2 : Real)) atTop (nhds 0) := by
@@ -239,7 +239,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
     simpa using Tendsto.const_mul c hsum
   have hsmall : ∀ᶠ t : Real in atTop,
       c * (t ^ (-1 : Real) + n * t ^ (-2 : Real)) < -q p₀ / 2 :=
-    (tendsto_order.mp hlim).2 (-q p₀ / 2) (by linarith)
+    (tendsto_order.mp hlim).2 (-q p₀ / 2) (by linarith only [hp₀neg])
   have hlarge : ∀ᶠ t : Real in atTop, max F (f y) < t :=
     eventually_gt_atTop (max F (f y))
   obtain ⟨R, hRsmall, hRlarge⟩ := (hsmall.and hlarge).exists
@@ -253,9 +253,9 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
   have hRpos : 0 < R := by
     have hFlarge : 1 ≤ F := by
       calc
-        1 ≤ 2 * n + 1 := by linarith
+        1 ≤ 2 * n + 1 := by linarith only [hn]
         _ ≤ F := le_max_right _ _
-    linarith
+    linarith only [hFlarge, hFR]
   let L : Set M := {x | f x ≤ R}
   have hL_eq : L = (f : M → Real) ⁻¹' Set.Icc 0 R := by
     ext x
@@ -287,7 +287,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
       Real.rpow_le_rpow_of_nonpos hRpos hz.le (by norm_num)
     have hBx : B x ≤ R ^ (-1 : Real) + n * R ^ (-2 : Real) := by
       change f x ^ (-1 : Real) + n * f x ^ (-2 : Real) ≤ _
-      nlinarith
+      exact add_le_add hp1 (mul_le_mul_of_nonneg_left hp2 hn)
     have hRicnonneg : 0 ≤ ricciTensor (I := I) g x v v :=
       ricciTensor_nonneg_of_sectionalNonnegative (I := I) g x (hsec x) v
     have hunit : g.inner x v v = 1 :=
@@ -297,7 +297,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
       mul_le_mul_of_nonneg_left hBx hc.le
     change q p₀ < quad02 (I := I) (M := M) (T x) v
     rw [hTquad, hunit, mul_one]
-    nlinarith
+    linarith only [hRsmall, hRicnonneg, hcB, hp₀neg]
   have hz₀global : ∀ z : MetricUnitTangent (I := I) (M := M) g,
       q z₀ ≤ q z := by
     intro z
@@ -340,14 +340,14 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
     have hlower := hcK x₀ hxK v₀
     have hTnonneg : 0 ≤ quad02 (I := I) (M := M) (T x₀) v₀ := by
       rw [hTquad]
-      simpa [B, hpos] using sub_nonneg.mpr hlower
+      exact sub_nonneg.mpr hlower
     change quad02 (I := I) (M := M) (T x₀) v₀ < 0 at hz₀neg
-    linarith
+    exact (not_lt_of_ge hTnonneg) hz₀neg
   have hx₀large : 2 * (Module.finrank Real E : Real) ≤ f x₀ := by
     have hFx₀ : F < f x₀ := lt_of_not_ge hx₀notK
     change 2 * n ≤ f x₀
     have hFlarge : 2 * n + 1 ≤ F := le_max_right _ _
-    linarith
+    linarith only [hFx₀, hFlarge]
   have hweightedB :=
     normalizedGradientRicciSoliton_weightedLaplacian_reciprocalPotentialBarrier_ge
       (I := I) h hpos x₀ hx₀large
@@ -405,7 +405,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
   have hcB_le : c * B x₀ ≤
       c * weightedLaplacian (I := I) g f B x₀ :=
     mul_le_mul_of_nonneg_left hweightedB hc.le
-  linarith
+  linarith only [hweightedT, hcurvnonneg, hcB_le, hTneg]
 
 theorem normalizedGradientRicciSoliton_ricci_reciprocalPotentialBarrier_lower
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}

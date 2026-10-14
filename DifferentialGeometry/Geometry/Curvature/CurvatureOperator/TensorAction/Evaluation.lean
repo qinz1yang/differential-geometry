@@ -157,10 +157,12 @@ theorem riemannOp_tensorCovRS_apply_eval
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
         riemannSec (tensorCov (I := I) g r s) (fun b => X b) (fun b => W b)
           (fun b => τ b) x) (Y x) := by
-    rw [hYx]
-    congr 1
-    rw [← hXx, ← hWx, ← hτx]
-    exact riemannOp_apply_smooth (cov := tensorCov (I := I) g r s) hX_smooth hW_smooth hA_smooth
+    have hop := riemannOp_apply_smooth (cov := tensorCov (I := I) g r s)
+      (X := fun b => X b) (Y := fun b => W b) (Z := fun b => τ b) (x := x)
+      hX_smooth hW_smooth hA_smooth
+    simpa only [hXx, hWx, hτx, hYx] using
+      congrArg (fun Q : TensorRSSpace r s I x =>
+        (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Q) (Y x)) hop
   have hpaired_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
       (T% (fun b : M => (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from τ b) (Y b))) := by
     have hϕ : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E)) ∞
@@ -173,21 +175,25 @@ theorem riemannOp_tensorCovRS_apply_eval
         (fun b => (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from τ b) (Y b)) x =
       riemannOp (tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)) x v w
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from T) Y₀) := by
-    rw [riemannSec_eq_riemannOp_smooth
+    simpa only [hXx, hWx, hτx, hYx] using riemannSec_eq_riemannOp_smooth
       (cov := tensor0SCovariantDerivative I M s (LeviCivita (I := I) g))
       (X := fun b => X b) (Y := fun b => W b)
       (Z := fun b => (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from τ b) (Y b))
-      hX_smooth hW_smooth hpaired_smooth]
-    rw [hXx, hWx, hτx, hYx]
+      (x := x) hX_smooth hW_smooth hpaired_smooth
   have hContra : riemannSec (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g))
         (fun b => X b) (fun b => W b) (fun b => Y b) x =
       riemannOp (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)) x v w Y₀ := by
-    rw [riemannSec_eq_riemannOp_smooth
+    simpa only [hXx, hWx, hYx] using riemannSec_eq_riemannOp_smooth
       (cov := tensor0SCovariantDerivative I M r (LeviCivita (I := I) g))
       (X := fun b => X b) (Y := fun b => W b) (Z := fun b => Y b)
-      hX_smooth hW_smooth hB_smooth]
-    rw [hXx, hWx, hYx]
-  rw [hLHS, hkey, hCov, hContra, hτx]
+      (x := x) hX_smooth hW_smooth hB_smooth
+  calc
+    _ = Tensor0SSpace.toModel
+        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
+            riemannSec (tensorCov (I := I) g r s) (fun b => X b) (fun b => W b)
+              (fun b => τ b) x) (Y x)) u :=
+      congrArg (fun Q : Tensor0SSpace s I x => Tensor0SSpace.toModel Q u) hLHS
+    _ = _ := by simpa only [hCov, hContra, hτx] using hkey
 
 end Curvature
 end Geometry

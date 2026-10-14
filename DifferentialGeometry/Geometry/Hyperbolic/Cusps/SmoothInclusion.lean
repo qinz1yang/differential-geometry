@@ -90,9 +90,7 @@ theorem exists_normalizedUniversalCoverCuspPartialDiffeomorph :
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  intro gN ĝ hĝ
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -104,12 +102,8 @@ theorem exists_normalizedUniversalCoverCuspPartialDiffeomorph :
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
+  intro i ρ σ r D ξ P
   dsimp only
-  intro i r D ξ
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
-  let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
   let : IsCancelSMul σ.range H₃ :=

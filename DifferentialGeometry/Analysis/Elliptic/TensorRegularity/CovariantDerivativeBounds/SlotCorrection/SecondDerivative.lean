@@ -64,23 +64,11 @@ private lemma input_slot_pulled_eq_kernel_repr_eventually
     rw [extChartAt_source]; exact hx_source
   have hx_inv : (extChartAt I α).symm y = x := by
     rw [← hxy]; exact (extChartAt I α).left_inv hx_extsrc
-  have h_factor :=
-    chartTensorRSInputSlotCorrection_chart_kernel_factorization
-      (I := I) (M := M) g r s α
-      (fun b' : M => T.toSection b') B.toFun
-      (b := (extChartAt I α).symm y)
-      (by rw [hx_inv]; exact hx_source) k
-  change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ
-      ((extChartAt I α).symm y)
-      (chartTensorRSInputSlotCorrection (I := I) r s g α
-        (fun y' : M => T.toSection y') B.toFun
-        ((extChartAt I α).symm y) k) =
-    inputSlotChartKernel (I := I) g r s α B.toFun k
-      ((extChartAt I α).symm y)
-      (tensorRSChartESectionRepr (I := I) r s α
-        (fun y' : M => T.toSection y') ((extChartAt I α).symm y))
-  exact h_factor
+  exact chartTensorRSInputSlotCorrection_chart_kernel_factorization
+    (I := I) (M := M) g r s α
+    (fun b' : M => T.toSection b') B.toFun
+    (b := (extChartAt I α).symm y)
+    (by rw [hx_inv]; exact hx_source) k
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

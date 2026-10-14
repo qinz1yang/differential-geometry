@@ -294,6 +294,44 @@ private theorem chart_divergence_test_le
   change (∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤ 0 at h_distrib
   rwa [h_coord] at h_distrib
 
+private theorem sum_mul_sum_symm
+    {ι : Type*} [Fintype ι] (s : ℝ) (w : ι → ι → ℝ) (u v : ι → ℝ)
+    (hw : ∀ i j, w i j = w j i) :
+    (∑ i, (∑ j, s * w i j * u j) * v i) =
+      s * ∑ j, u j * (∑ i, w j i * v i) := by
+  classical
+  calc
+    (∑ i, (∑ j, s * w i j * u j) * v i) =
+        s * ∑ i, ∑ j, w i j * u j * v i := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro i _
+      rw [Finset.sum_mul, Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro j _
+      simp only [mul_assoc]
+    _ = s * ∑ j, ∑ i, w i j * u j * v i := by
+      rw [Finset.sum_comm]
+    _ = s * ∑ j, u j * (∑ i, w j i * v i) := by
+      congr 1
+      refine Finset.sum_congr rfl ?_
+      intro j _
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro i _
+      rw [hw i j]
+      exact (mul_assoc _ _ _).trans (mul_left_comm _ _ _)
+
+private theorem integrable_mul_of_memLp_two
+    {X : Type*} [TopologicalSpace X] [T2Space X]
+    [MeasurableSpace X] [OpensMeasurableSpace X]
+    {μ : Measure X} [IsLocallyFiniteMeasure μ] {f q : X → ℝ}
+    (hf : MemLp f 2 μ) (hq : Continuous q) (hq_compact : HasCompactSupport q) :
+    Integrable (fun x => f x * q x) μ := by
+  have hf_loc : LocallyIntegrable f μ := hf.locallyIntegrable (by norm_num)
+  simpa only [smul_eq_mul] using
+    hf_loc.integrable_smul_right_of_hasCompactSupport hq hq_compact
+
 theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [NeZero (Module.finrank ℝ E)]
@@ -348,7 +386,7 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
       tsupport (q i) ⊆ K := by
     change tsupport (fun y => ∑ j : Fin (Module.finrank ℝ E),
       b i j y * euclidPartial (E := E) j psi y) ⊆ K
-    simpa using
+    exact
       tsupport_sum_subset (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
         (fun j y => b i j y * euclidPartial (E := E) j psi y)
         (isClosed_tsupport psi) (fun j _ =>
@@ -376,28 +414,7 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
       simp only [q, laplacianChartTestFlux, hpartial, mul_zero, Finset.sum_const_zero]
   have hq_eventuallyEq (i : Fin (Module.finrank ℝ E)) (y : EuclN) :
       q i =ᶠ[𝓝 y] laplacianChartTestFlux (I := I) g alpha psi i := by
-    by_cases hy : y ∈ K
-    · have hall : ∀ᶠ z in 𝓝 y, ∀ j ∈ (Finset.univ :
-          Finset (Fin (Module.finrank ℝ E))),
-          b i j z = weightedInvGramOnEuclid (I := I) g alpha i j z := by
-        refine (Filter.eventually_all_finset Finset.univ).mpr ?_
-        intro j _
-        filter_upwards
-          [Metric.isOpen_thickening.mem_nhds
-            (Metric.self_subset_thickening (hdelta i j) K hy)] with z hz
-        exact hb_eq i j z
-          (Metric.thickening_subset_cthickening (delta i j) K hz)
-      filter_upwards [hall] with z hz
-      unfold q laplacianChartTestFlux
-      exact Finset.sum_congr rfl fun j hj => by rw [hz j hj]
-    · filter_upwards
-        [(isClosed_tsupport psi).isOpen_compl.mem_nhds hy] with z hz
-      have hpartial : ∀ j : Fin (Module.finrank ℝ E),
-          euclidPartial (E := E) j psi z = 0 := by
-        intro j
-        exact image_eq_zero_of_notMem_tsupport fun hj =>
-          hz (euclidPartial_tsupport_subset (E := E) j hj)
-      simp only [q, laplacianChartTestFlux, hpartial, mul_zero, Finset.sum_const_zero]
+    exact Filter.Eventually.of_forall (hq_eq i)
   have hdiv_eq (i : Fin (Module.finrank ℝ E)) (y : EuclN) :
       euclidPartial (E := E) i (q i) y =
         euclidPartial (E := E) i
@@ -439,8 +456,6 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
       Integrable
         (fun y => v y * euclidPartial (E := E) i (q i) y)
         ((volume : Measure EuclN).restrict Omega) := by
-    have hv_loc : LocallyIntegrable v ((volume : Measure EuclN).restrict Omega) :=
-      hwv.memLp.locallyIntegrable (by norm_num)
     have hpartial_cont : Continuous (euclidPartial (E := E) i (q i)) :=
       (euclidPartial_contDiff (E := E) (hq_smooth i) i).continuous
     have hpartial_compact :
@@ -449,18 +464,12 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
         (fun y => (fderiv ℝ (q i) y) (EuclideanSpace.single i (1 : ℝ)))
       exact HasCompactSupport.fderiv_apply ℝ (hq_compact i)
         (EuclideanSpace.single i (1 : ℝ))
-    simpa [smul_eq_mul] using
-      hv_loc.integrable_smul_right_of_hasCompactSupport
-        hpartial_cont hpartial_compact
+    exact integrable_mul_of_memLp_two hwv.memLp hpartial_cont hpartial_compact
   have hright_int (i : Fin (Module.finrank ℝ E)) :
       Integrable (fun y => hwv.weakGrad y i * q i y)
         ((volume : Measure EuclN).restrict Omega) := by
-    have hw_loc : LocallyIntegrable (fun y => hwv.weakGrad y i)
-        ((volume : Measure EuclN).restrict Omega) :=
-      (hwv.weakGrad_component_memLp i).locallyIntegrable (by norm_num)
-    simpa [smul_eq_mul] using
-      hw_loc.integrable_smul_right_of_hasCompactSupport
-        (hq_smooth i).continuous (hq_compact i)
+    exact integrable_mul_of_memLp_two (hwv.weakGrad_component_memLp i)
+      (hq_smooth i).continuous (hq_compact i)
   have hibp (i : Fin (Module.finrank ℝ E)) :
       (∫ y in Omega, v y * euclidPartial (E := E) i (q i) y
           ∂(volume : Measure EuclN)) =
@@ -513,7 +522,7 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
         ∑ i : Fin (Module.finrank ℝ E), hwv.weakGrad y i * q i y
         ∂(volume : Measure EuclN) := by
     rw [hibp_sum] at hdiv_le
-    linarith
+    exact neg_nonpos.mp hdiv_le
   let hpsi_w : DeGiorgi.MemW1pWitness 2 psi Omega :=
     DeGiorgi.smoothTestWitness hOmega hpsi
   have hbilin_eq :
@@ -535,45 +544,11 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
     simp_rw [hA y hy_ball]
     simp_rw [hq_eq]
     unfold laplacianChartTestFlux
-    calc
-      (∑ i : Fin (Module.finrank ℝ E),
-          (∑ j : Fin (Module.finrank ℝ E),
-            s * weightedInvGramOnEuclid (I := I) g alpha i j y *
-              hwv.weakGrad y j) * euclidPartial (E := E) i psi y) =
-          s * ∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g alpha i j y *
-                hwv.weakGrad y j * euclidPartial (E := E) i psi y := by
-            simp_rw [Finset.sum_mul, Finset.mul_sum]
-            ring_nf
-      _ = s * ∑ j : Fin (Module.finrank ℝ E),
-            ∑ i : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g alpha i j y *
-                hwv.weakGrad y j * euclidPartial (E := E) i psi y := by
-            rw [Finset.sum_comm]
-      _ = s * ∑ j : Fin (Module.finrank ℝ E),
-            ∑ i : Fin (Module.finrank ℝ E),
-              weightedInvGramOnEuclid (I := I) g alpha j i y *
-                hwv.weakGrad y j * euclidPartial (E := E) i psi y := by
-            congr 1
-            refine Finset.sum_congr rfl ?_
-            intro j _
-            refine Finset.sum_congr rfl ?_
-            intro i _
-            rw [weightedInvGramOnEuclid_symm_of_mem (I := I) g alpha i j
-              (hOmega_chart hy)]
-      _ = s * ∑ j : Fin (Module.finrank ℝ E),
-            hwv.weakGrad y j *
-              (∑ i : Fin (Module.finrank ℝ E),
-                weightedInvGramOnEuclid (I := I) g alpha j i y *
-                  euclidPartial (E := E) i psi y) := by
-            congr 1
-            refine Finset.sum_congr rfl ?_
-            intro j _
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl ?_
-            intro i _
-            ring
+    exact sum_mul_sum_symm s
+      (fun i j => weightedInvGramOnEuclid (I := I) g alpha i j y)
+      (fun j => hwv.weakGrad y j) (fun i => euclidPartial (E := E) i psi y)
+      (fun i j => weightedInvGramOnEuclid_symm_of_mem (I := I) g alpha i j
+        (hOmega_chart hy))
   have hnonneg : 0 ≤ DeGiorgi.bilinFormOfCoeff A hwv hpsi_w := by
     rw [hbilin_eq]
     exact mul_nonneg hs.le henergy

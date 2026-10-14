@@ -147,8 +147,13 @@ theorem contDiff_bilinear : ContDiff ℝ ∞ P.bilinear := by
   have hb := contDiff_comp_planeDot P.contDiffOn_base
   have hr := contDiff_comp_planeDot P.contDiffOn_radial
   have ht := contDiff_comp_planeDot P.contDiffOn_twist
-  have hd : ContDiff ℝ ∞ dotForm := by unfold dotForm; fun_prop
-  have hf : ContDiff ℝ ∞ P.fibreForm := by unfold fibreForm; fun_prop
+  have hd : ContDiff ℝ ∞ dotForm := by
+    unfold dotForm
+    exact ((hc 0).smul contDiff_const).add ((hc 1).smul contDiff_const)
+  have hf : ContDiff ℝ ∞ P.fibreForm := by
+    unfold fibreForm
+    exact contDiff_const.add
+      (ht.smul (((hc 0).smul contDiff_const).sub ((hc 1).smul contDiff_const)))
   unfold bilinear
   exact ((hb.smul contDiff_const).add (hr.smul (hd.smulRight hd))).add (hf.smulRight hf)
 

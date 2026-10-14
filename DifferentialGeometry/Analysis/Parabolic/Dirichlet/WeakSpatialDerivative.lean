@@ -51,6 +51,12 @@ theorem exists_timeH1_weighted_weak_partial_dual
   let R : H1ComplDirichlet q →L[ℝ] Lp ℝ 2 (volume.restrict Ω) :=
     (chartRestrictionLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2).comp (H1ComplDirichletToLp q)
+  have hR (v : H1ComplDirichlet q) :
+      (R v : EuStd → ℝ) =ᵐ[volume.restrict Ω] fun x =>
+        H1ComplDirichletToLp q v
+          ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x)) :=
+    chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
+      (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q v)
   have hdual := exists_lp_dual_weak_partial_eq_integral
     (n := n) (M := M) (Ω := Ω) (c := c) q α hΩ hΩc hΩs hc hcs k
   obtain ⟨L, hL, hLweak⟩ := hdual
@@ -65,29 +71,19 @@ theorem exists_timeH1_weighted_weak_partial_dual
     have hweak : DeGiorgi.HasWeakPartialDeriv k Q (z.toFun t) Ω := by
       intro φ hφ hφc hφs
       refine (hHt φ hφ hφc hφs).trans ?_
-      congr 1
-      apply integral_congr_ae
-      filter_upwards [hQ] with x hx
-      rw [hx]
+      apply congrArg Neg.neg
+      exact integral_congr_ae (hQ.symm.mul Filter.EventuallyEq.rfl)
     intro v
     rw [hw t ht]
     refine (hLweak (z.toFun t) Q hweak v).trans ?_
-    apply integral_congr_ae
-    filter_upwards [hQ, chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
-      (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q v)] with x hx hRx
-    change Q x * c x * R v x = _
-    rw [hx]
-    exact congrArg (fun y => H (t, x) * c x * y) hRx
+    exact integral_congr_ae ((hQ.mul Filter.EventuallyEq.rfl).mul (hR v))
   · filter_upwards [hwd] with t hwt
     intro v
     refine (congrArg (fun A : H1ComplDirichlet q →L[ℝ] ℝ => A v) hwt).trans ?_
     refine (hL (z.deriv t) v).trans ?_
     apply congrArg (fun r : ℝ => -r - ∫ x in Ω, z.deriv t x * c x *
       dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k v x)
-    apply integral_congr_ae
-    filter_upwards [chartRestrictionLp_coeFn q α hΩ.measurableSet hΩc
-      (hΩs.trans (image_mono interior_subset)) 2 (H1ComplDirichletToLp q v)] with x hx
-    exact congrArg (fun y => z.deriv t x * fderiv ℝ c x (EuclideanSpace.single k 1) * y) hx
+    exact integral_congr_ae (Filter.EventuallyEq.rfl.mul (hR v))
 
 theorem exists_timeH1_mass_dual_of_chartPullback_weak_partial
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}

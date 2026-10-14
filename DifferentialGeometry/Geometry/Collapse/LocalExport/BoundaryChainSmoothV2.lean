@@ -178,6 +178,27 @@ theorem g₁_error_lt_V2_BAUGD (p : W.Carrier) :
   · rw [adjust_eq_of_notMem_BAUGD 0 _ hz, sub_self, norm_zero]
     exact mul_pos (lt_trans (mul_pos (mul_pos (by norm_num) hΞ) hsg) hv) hρ
 
+private theorem stage_tube_lt_of_error_V2_BAUGD {d cc sg rho radius : ℝ}
+    (herror : d < cc * rho) (hbudget : cc ≤ 3 * sg / 10) (hrho : 0 ≤ rho)
+    (hradius : 3 / 5 * (sg * rho) ≤ radius) (hscale : 0 ≤ sg * rho) : d < radius := by
+  have hbudget_rho := mul_le_mul_of_nonneg_right hbudget hrho
+  nlinarith only [herror, hbudget_rho, hradius, hscale]
+
+private theorem stage_value_error_lt_V2_BAUGD
+    {xi sg cc boundNext rho inc prev projected : ℝ}
+    (hxi : 0 ≤ xi) (hcc : 0 ≤ cc) (hrho : 0 < rho)
+    (hbudget : cc + (5 / 3 * xi * sg + (1 + xi) * cc) < boundNext)
+    (hinc : inc ≤ xi * (5 / 3 * (sg * rho)) + projected)
+    (hprojected : projected ≤ prev) (hprev : prev < cc * rho) :
+    inc + prev < boundNext * rho := by
+  have hcross := mul_nonneg hxi hcc
+  have hgap : 0 < boundNext - 5 / 3 * xi * sg - 2 * cc := by
+    nlinarith only [hbudget, hcross]
+  have hprod := mul_pos hgap hrho
+  have hexp : (boundNext - 5 / 3 * xi * sg - 2 * cc) * rho =
+      boundNext * rho - xi * (5 / 3 * (sg * rho)) - 2 * (cc * rho) := by ring
+  linarith only [hinc, hprojected, hprev, hprod, hexp]
+
 /-- **The stage-two value error** `‖g₂ p − F_∂ p‖ < c₁ρ(p)` on all of `W`. -/
 theorem g₂_error_lt_V2_BAUGD (p : W.Carrier) :
     ‖C.g₂ p - S.boundaryOriginalMap p‖ < c 1 * S.rho p := by
@@ -207,25 +228,21 @@ theorem g₂_error_lt_V2_BAUGD (p : W.Carrier) :
         (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)‖ <
         DP.stageRadius 1 (Sg 1) ((actualSlotsV2_BAUGD S).stageProj 1
           (S.boundaryOriginalMap q.val)) := by
-      have h3 := mul_le_mul_of_nonneg_right hc0s hρ.le
-      have h4 : 3 * Sg 1 / 10 * S.rho q = 3 / 10 * (Sg 1 * S.rho q) := by ring
-      have hpos : 0 < Sg 1 * S.rho q := mul_pos hsg1 hρ
-      linarith only [hwx, he1, h3, h4, hpos, hr.1]
+      exact stage_tube_lt_of_error_V2_BAUGD (hwx.trans_lt he1) hc0s hρ.le hr.1
+        (mul_pos hsg1 hρ).le
     have h := adjust_sub_le_BAUGD (C.slot 1) hx rfl hz' (hB.2.1.2.1 _)
     have h2 : Ξ 1 * DP.stageRadius 1 (Sg 1) ((actualSlotsV2_BAUGD S).stageProj 1
         (S.boundaryOriginalMap q.val)) ≤ Ξ 1 * (5 / 3 * (Sg 1 * S.rho q)) :=
       mul_le_mul_of_nonneg_left hr.2 hΞ1.le
-    have hgap : 0 < c 1 - 5 / 3 * Ξ 1 * Sg 1 - 2 * c 0 := by
-      nlinarith only [hv1, mul_pos hΞ1 hsg1, mul_pos hΞ1 hc0]
-    have hprod := mul_pos hgap hρ
-    have hexp : (c 1 - 5 / 3 * Ξ 1 * Sg 1 - 2 * c 0) * S.rho q =
-        c 1 * S.rho q - Ξ 1 * (5 / 3 * (Sg 1 * S.rho q)) - 2 * (c 0 * S.rho q) := by ring
+    have hstep : ‖(actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ q.val) -
+        C.g₁ q.val‖ ≤ Ξ 1 * (5 / 3 * (Sg 1 * S.rho q)) +
+          ‖(actualSlotsV2_BAUGD S).stageProj 1 (C.g₁ q.val) -
+            (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)‖ :=
+      h.trans (add_le_add h2 le_rfl)
     calc _ ≤ ‖(actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ q.val) - C.g₁ q.val‖ +
           ‖C.g₁ q.val - S.boundaryOriginalMap q.val‖ := norm_add_le _ _
-      _ ≤ Ξ 1 * (5 / 3 * (Sg 1 * S.rho q)) + 2 * ‖C.g₁ q.val - S.boundaryOriginalMap q.val‖ := by
-          linarith only [h, h2, hwx]
-      _ < Ξ 1 * (5 / 3 * (Sg 1 * S.rho q)) + 2 * (c 0 * S.rho q) := by linarith only [he1]
-      _ ≤ c 1 * S.rho q := by linarith only [hprod, hexp]
+      _ < c 1 * S.rho q := stage_value_error_lt_V2_BAUGD hΞ1.le hc0.le hρ hv1
+        hstep hwx he1
   · rw [adjust_eq_of_notMem_BAUGD 1 _ hz, sub_self, zero_add]
     have hle : c 0 ≤ c 1 := by
       nlinarith only [hv1, hc0, mul_pos hΞ1 hsg1, mul_pos hΞ1 hc0]
@@ -265,29 +282,96 @@ theorem E_error_lt_V2_BAUGD (p : W.Carrier) :
         (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)‖ <
         DP.stageRadius 2 (Sg 2) ((actualSlotsV2_BAUGD S).stageProj 2
           (S.boundaryOriginalMap q.val)) := by
-      have h3 := mul_le_mul_of_nonneg_right hc1s hρ.le
-      have h4 : 3 * Sg 2 / 10 * S.rho q = 3 / 10 * (Sg 2 * S.rho q) := by ring
-      have hpos : 0 < Sg 2 * S.rho q := mul_pos hsg2 hρ
-      linarith only [hwx, he2, h3, h4, hpos, hr.1]
+      exact stage_tube_lt_of_error_V2_BAUGD (hwx.trans_lt he2) hc1s hρ.le hr.1
+        (mul_pos hsg2 hρ).le
     have h := adjust_sub_le_BAUGD (C.slot 2) hx rfl hz' (hB.2.2.2.1 _)
     have h2 : Ξ 2 * DP.stageRadius 2 (Sg 2) ((actualSlotsV2_BAUGD S).stageProj 2
         (S.boundaryOriginalMap q.val)) ≤ Ξ 2 * (5 / 3 * (Sg 2 * S.rho q)) :=
       mul_le_mul_of_nonneg_left hr.2 hΞ2.le
-    have hgap : 0 < c 2 - 5 / 3 * Ξ 2 * Sg 2 - 2 * c 1 := by
-      nlinarith only [hv2, mul_pos hΞ2 hsg2, mul_pos hΞ2 hc1]
-    have hprod := mul_pos hgap hρ
-    have hexp : (c 2 - 5 / 3 * Ξ 2 * Sg 2 - 2 * c 1) * S.rho q =
-        c 2 * S.rho q - Ξ 2 * (5 / 3 * (Sg 2 * S.rho q)) - 2 * (c 1 * S.rho q) := by ring
+    have hstep : ‖(actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map (C.g₂ q.val) -
+        C.g₂ q.val‖ ≤ Ξ 2 * (5 / 3 * (Sg 2 * S.rho q)) +
+          ‖(actualSlotsV2_BAUGD S).stageProj 2 (C.g₂ q.val) -
+            (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)‖ :=
+      h.trans (add_le_add h2 le_rfl)
     calc _ ≤ ‖(actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map (C.g₂ q.val) - C.g₂ q.val‖ +
           ‖C.g₂ q.val - S.boundaryOriginalMap q.val‖ := norm_add_le _ _
-      _ ≤ Ξ 2 * (5 / 3 * (Sg 2 * S.rho q)) + 2 * ‖C.g₂ q.val - S.boundaryOriginalMap q.val‖ := by
-          linarith only [h, h2, hwx]
-      _ < Ξ 2 * (5 / 3 * (Sg 2 * S.rho q)) + 2 * (c 1 * S.rho q) := by linarith only [he2]
-      _ ≤ c 2 * S.rho q := by linarith only [hprod, hexp]
+      _ < c 2 * S.rho q := stage_value_error_lt_V2_BAUGD hΞ2.le hc1.le hρ hv2
+        hstep hwx he2
   · rw [adjust_eq_of_notMem_BAUGD 2 _ hz, sub_self, zero_add]
     have hle : c 1 ≤ c 2 := by
       nlinarith only [hv2, hc1, mul_pos hΞ2 hsg2, mul_pos hΞ2 hc1]
     exact he2.trans_le (mul_le_mul_of_nonneg_right hle hρ.le)
+
+private theorem stage_adjust_0_contDiffAt_V2_BAUGD (p : W.Carrier) : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map)
+        (S.boundaryOriginalMap p) := by
+  have hN := C.numbers
+  have hB := C.cutoff_bindings
+  by_cases hz : S.boundaryOriginalMap p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 0)
+  · obtain ⟨q, rfl, hq⟩ := C.interior_of_cutoff_zero_V2_BAUGD hz
+    have hx : (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
+        (actualSlotsV2_BAUGD S).stageCloud 0 := ⟨q, hq, rfl⟩
+    have hr := stageRadius_bounds_V2_BAUGD DP (hN.1 0).2.1.le hq
+    have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) -
+        (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val)‖ <
+        DP.stageRadius 0 (Sg 0) ((actualSlotsV2_BAUGD S).stageProj 0
+          (S.boundaryOriginalMap q.val)) := by
+      rw [sub_self, norm_zero]
+      exact (mul_pos (by norm_num : (0 : ℝ) < 3 / 5)
+        (mul_pos (hN.1 0).2.1 (S.rho_pos q.val))).trans_le hr.1
+    exact adjust_contDiffAt_BAUGD (C.slot 0) hx rfl hz' hB.1.1.contDiffAt
+  · exact adjust_contDiffAt_of_notMem_BAUGD 0 _ hz
+
+private theorem stage_adjust_1_contDiffAt_V2_BAUGD (p : W.Carrier) : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map) (C.g₁ p) := by
+  have hN := C.numbers
+  have hB := C.cutoff_bindings
+  by_cases hz : C.g₁ p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 1)
+  · obtain ⟨q, rfl, hq⟩ := C.interior_of_cutoff_one_V2_BAUGD hz
+    have hx : (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val) ∈
+        (actualSlotsV2_BAUGD S).stageCloud 1 := ⟨q, hq, rfl⟩
+    have hsg1 := (hN.1 1).2.1
+    have hr := stageRadius_bounds_V2_BAUGD DP hsg1.le hq
+    have hρ := S.rho_pos q.val
+    have hc0s : c 0 ≤ 3 * Sg 1 / 10 := hN.2.2.2.2.2.1
+    have he1 := C.g₁_error_lt_V2_BAUGD q.val
+    have hwx := norm_stageProj_sub_le_BAUGD (Φ := actualSlotsV2_BAUGD S) 1 (C.g₁ q.val)
+      (S.boundaryOriginalMap q.val)
+    have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 1 (C.g₁ q.val) -
+        (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)‖ <
+        DP.stageRadius 1 (Sg 1) ((actualSlotsV2_BAUGD S).stageProj 1
+          (S.boundaryOriginalMap q.val)) := by
+      exact stage_tube_lt_of_error_V2_BAUGD (hwx.trans_lt he1) hc0s hρ.le hr.1
+        (mul_pos hsg1 hρ).le
+    have hscale := (hB.2.1.2.2.2.2 q.val 1 ⟨zero_le_one, le_rfl⟩).1
+    rw [sub_self, zero_smul, zero_add, one_smul] at hscale
+    have hopen : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
+        0 < S.scaleMarker_BIF z} :=
+      isOpen_lt continuous_const S.scaleMarker_BIF.continuous
+    exact adjust_contDiffAt_BAUGD (C.slot 1) hx rfl hz'
+      (hB.2.1.1.contDiffAt (hopen.mem_nhds hscale))
+  · exact adjust_contDiffAt_of_notMem_BAUGD 1 _ hz
+
+private theorem stage_adjust_2_contDiffAt_V2_BAUGD (p : W.Carrier) : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map) (C.g₂ p) := by
+  have hN := C.numbers
+  have hB := C.cutoff_bindings
+  by_cases hz : C.g₂ p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 2)
+  · obtain ⟨q, rfl, hq⟩ := C.interior_of_cutoff_two_V2_BAUGD hz
+    have hx : (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
+        (actualSlotsV2_BAUGD S).stageCloud 2 := ⟨q, hq, rfl⟩
+    have hsg2 := (hN.1 2).2.1
+    have hr := stageRadius_bounds_V2_BAUGD DP hsg2.le hq
+    have hρ := S.rho_pos q.val
+    have hc1s : c 1 ≤ 3 * Sg 2 / 10 := hN.2.2.2.2.2.2.2.2.2.2.1
+    have he2 := C.g₂_error_lt_V2_BAUGD q.val
+    have hwx := norm_stageProj_sub_le_BAUGD (Φ := actualSlotsV2_BAUGD S) 2 (C.g₂ q.val)
+      (S.boundaryOriginalMap q.val)
+    have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 2 (C.g₂ q.val) -
+        (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)‖ <
+        DP.stageRadius 2 (Sg 2) ((actualSlotsV2_BAUGD S).stageProj 2
+          (S.boundaryOriginalMap q.val)) := by
+      exact stage_tube_lt_of_error_V2_BAUGD (hwx.trans_lt he2) hc1s hρ.le hr.1
+        (mul_pos hsg2 hρ).le
+    exact adjust_contDiffAt_BAUGD (C.slot 2) hx rfl hz' hB.2.2.1.contDiffAt
+  · exact adjust_contDiffAt_of_notMem_BAUGD 2 _ hz
 
 /-- **A3a on the v2 slot** (D72-3 (1)): with BAUG-A's smoothness inequalities, `g₀ = F_∂`, `g₁`,
 `g₂` and `g₃ = C.E` are smooth on the WHOLE original carrier `W`. -/
@@ -298,93 +382,16 @@ theorem stage_smooth_V2_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 
   have hF : ContMDiff W.model
       𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ S.boundaryOriginalMap :=
     S.boundaryOriginalMap_smooth hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
-  have hN := C.numbers
-  have hB := C.cutoff_bindings
   have h1 : ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ C.g₁ := by
-    intro p
-    have hΨ : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 0 (C.slot 0).map)
-        (S.boundaryOriginalMap p) := by
-      by_cases hz : S.boundaryOriginalMap p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 0)
-      · obtain ⟨q, rfl, hq⟩ := C.interior_of_cutoff_zero_V2_BAUGD hz
-        have hx : (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
-            (actualSlotsV2_BAUGD S).stageCloud 0 := ⟨q, hq, rfl⟩
-        have hr := stageRadius_bounds_V2_BAUGD DP (hN.1 0).2.1.le hq
-        have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) -
-            (actualSlotsV2_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val)‖ <
-            DP.stageRadius 0 (Sg 0) ((actualSlotsV2_BAUGD S).stageProj 0
-              (S.boundaryOriginalMap q.val)) := by
-          rw [sub_self, norm_zero]
-          have : 0 < 3 / 5 * (Sg 0 * S.rho q) := by
-            have := S.rho_pos q.val; have := (hN.1 0).2.1; positivity
-          linarith only [this, hr.1]
-        exact adjust_contDiffAt_BAUGD (C.slot 0) hx rfl hz' hB.1.1.contDiffAt
-      · exact adjust_contDiffAt_of_notMem_BAUGD 0 _ hz
-    exact hΨ.contMDiffAt.comp p (hF p)
+      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ C.g₁ :=
+    fun p => (C.stage_adjust_0_contDiffAt_V2_BAUGD p).contMDiffAt.comp p (hF p)
   have h2 : ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ C.g₂ := by
-    intro p
-    have hΨ : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 1 (C.slot 1).map) (C.g₁ p) := by
-      by_cases hz : C.g₁ p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 1)
-      · obtain ⟨q, rfl, hq⟩ := C.interior_of_cutoff_one_V2_BAUGD hz
-        have hx : (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val) ∈
-            (actualSlotsV2_BAUGD S).stageCloud 1 := ⟨q, hq, rfl⟩
-        have hsg1 := (hN.1 1).2.1
-        have hr := stageRadius_bounds_V2_BAUGD DP hsg1.le hq
-        have hρ := S.rho_pos q.val
-        have hc0s : c 0 ≤ 3 * Sg 1 / 10 := hN.2.2.2.2.2.1
-        have he1 := C.g₁_error_lt_V2_BAUGD q.val
-        have hwx := norm_stageProj_sub_le_BAUGD (Φ := actualSlotsV2_BAUGD S) 1 (C.g₁ q.val)
-          (S.boundaryOriginalMap q.val)
-        have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 1 (C.g₁ q.val) -
-            (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val)‖ <
-            DP.stageRadius 1 (Sg 1) ((actualSlotsV2_BAUGD S).stageProj 1
-              (S.boundaryOriginalMap q.val)) := by
-          have h3 := mul_le_mul_of_nonneg_right hc0s hρ.le
-          have h4 : 3 * Sg 1 / 10 * S.rho q = 3 / 10 * (Sg 1 * S.rho q) := by ring
-          have hpos : 0 < Sg 1 * S.rho q := mul_pos hsg1 hρ
-          linarith only [hwx, he1, h3, h4, hpos, hr.1]
-        have hscale := (hB.2.1.2.2.2.2 q.val 1 ⟨zero_le_one, le_rfl⟩).1
-        rw [sub_self, zero_smul, zero_add, one_smul] at hscale
-        have hopen : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
-            0 < S.scaleMarker_BIF z} :=
-          isOpen_lt continuous_const S.scaleMarker_BIF.continuous
-        exact adjust_contDiffAt_BAUGD (C.slot 1) hx rfl hz'
-          (hB.2.1.1.contDiffAt (hopen.mem_nhds hscale))
-      · exact adjust_contDiffAt_of_notMem_BAUGD 1 _ hz
-    exact hΨ.contMDiffAt.comp p (h1 p)
+      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ C.g₂ :=
+    fun p => (C.stage_adjust_1_contDiffAt_V2_BAUGD p).contMDiffAt.comp p (h1 p)
   have h3 : ContMDiff W.model
-      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ C.E := by
-    intro p
-    have hΨ : ContDiffAt ℝ ∞ ((actualSlotsV2_BAUGD S).adjust 2 (C.slot 2).map) (C.g₂ p) := by
-      by_cases hz : C.g₂ p ∈ tsupport ((actualSlotsV2_BAUGD S).cutoff 2)
-      · obtain ⟨q, rfl, hq⟩ := C.interior_of_cutoff_two_V2_BAUGD hz
-        have hx : (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
-            (actualSlotsV2_BAUGD S).stageCloud 2 := ⟨q, hq, rfl⟩
-        have hsg2 := (hN.1 2).2.1
-        have hr := stageRadius_bounds_V2_BAUGD DP hsg2.le hq
-        have hρ := S.rho_pos q.val
-        have hc1s : c 1 ≤ 3 * Sg 2 / 10 := hN.2.2.2.2.2.2.2.2.2.2.1
-        have he2 := C.g₂_error_lt_V2_BAUGD q.val
-        have hwx := norm_stageProj_sub_le_BAUGD (Φ := actualSlotsV2_BAUGD S) 2 (C.g₂ q.val)
-          (S.boundaryOriginalMap q.val)
-        have hz' : ‖(actualSlotsV2_BAUGD S).stageProj 2 (C.g₂ q.val) -
-            (actualSlotsV2_BAUGD S).stageProj 2 (S.boundaryOriginalMap q.val)‖ <
-            DP.stageRadius 2 (Sg 2) ((actualSlotsV2_BAUGD S).stageProj 2
-              (S.boundaryOriginalMap q.val)) := by
-          have h3 := mul_le_mul_of_nonneg_right hc1s hρ.le
-          have h4 : 3 * Sg 2 / 10 * S.rho q = 3 / 10 * (Sg 2 * S.rho q) := by ring
-          have hpos : 0 < Sg 2 * S.rho q := mul_pos hsg2 hρ
-          linarith only [hwx, he2, h3, h4, hpos, hr.1]
-        exact adjust_contDiffAt_BAUGD (C.slot 2) hx rfl hz' hB.2.2.1.contDiffAt
-      · exact adjust_contDiffAt_of_notMem_BAUGD 2 _ hz
-    exact hΨ.contMDiffAt.comp p (h2 p)
-  intro k
-  fin_cases k
-  · exact hF
-  · exact h1
-  · exact h2
-  · exact h3
+      𝓘(ℝ, BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) ∞ C.E :=
+    fun p => (C.stage_adjust_2_contDiffAt_V2_BAUGD p).contMDiffAt.comp p (h2 p)
+  exact Fin.cases hF (Fin.cases h1 (Fin.cases h2 (Fin.cases h3 (fun i => Fin.elim0 i))))
 
 /-- **Consumer** (BCG6-K's input on the v2 slot): `C.E` is smooth on the whole original carrier. -/
 theorem contMDiff_E_V2_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

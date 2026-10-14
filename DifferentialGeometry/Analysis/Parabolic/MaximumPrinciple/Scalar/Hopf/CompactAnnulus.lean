@@ -667,10 +667,6 @@ theorem scalar_hopf_boundary_comparison_on_compact_annulus
   let d : Real → M → Real := fun t x => u t x - v t x
   have hd_cont : ContinuousOn (fun p : Real × M => d p.1 p.2)
       (Set.Icc 0 T ×ˢ {x | r ≤ rho x ∧ rho x ≤ R}) := by
-    rw [show (fun p : Real × M => d p.1 p.2) =
-      (fun p => u p.1 p.2) - fun p => v p.1 p.2 by
-        funext p
-        rfl]
     exact hu_cont.sub hv_cont
   have hd_nonpos : ∀ t ∈ Set.Icc 0 T,
       ∀ x ∈ {x | r ≤ rho x ∧ rho x ≤ R}, d t x ≤ 0 := by
@@ -681,20 +677,14 @@ theorem scalar_hopf_boundary_comparison_on_compact_annulus
         rho x = r → d t x ≤ -eta := by
     intro t ht x hx hrho_x
     dsimp [d]
-    linarith [huv_inner t ht x hx hrho_x]
+    linarith only [huv_inner t ht x hx hrho_x]
   have hd_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       DifferentiableWithinAt Real (fun s => d s x) (Set.Icc 0 T) t := by
     intro t ht htpos x
-    rw [show (fun s => d s x) = (fun s => u s x) - fun s => v s x by
-      funext s
-      rfl]
     exact (hu_time t ht htpos x).sub (hv_time t ht htpos x)
   have hd_mdiff : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       MDifferentiableAt I (modelWithCornersSelf Real Real) (d t) x := by
     intro t ht htpos x
-    rw [show d t = u t - v t by
-      funext y
-      rfl]
     exact (hu_mdiff t ht htpos x).sub (hv_mdiff t ht htpos x)
   have hd_grad : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       MDiffAt (T% fun y : M =>
@@ -725,7 +715,7 @@ theorem scalar_hopf_boundary_comparison_on_compact_annulus
     rw [hsub]
     exact sub_nonpos.mpr (hoperator t ht htpos x hx)
   have hd_zero : d T p = 0 := by
-    simp [d, huv_eq]
+    simp only [d, huv_eq, sub_self]
   have hhopf := scalar_hopf_boundary_point_of_subsolution_on_compact_annulus
     (I := I) G hT X rho hrho hr hrR heta hK hkappa hinit halpha hdom
     hgrad_lower hheat_upper d hd_cont hd_nonpos hd_inner hd_time hd_mdiff
@@ -745,6 +735,6 @@ theorem scalar_hopf_boundary_comparison_on_compact_annulus
       (G.metric T).inner p
         (gradientFun (I := I) (G.metric T) (v T) p)
         (levelSetOutwardNormal (I := I) (G.metric T) rho p) at hhopf
-  linarith
+  exact sub_pos.mp hhopf
 
 end DifferentialGeometry.Analysis.Parabolic

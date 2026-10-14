@@ -85,7 +85,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     have hcancel : eps * eps⁻¹ = 1 := mul_inv_cancel₀ hepspos.ne'
     have hlt : eps * 11 < eps * eps⁻¹ := by
       rw [hcancel]
-      nlinarith [neck.eps_small]
+      nlinarith only [hepspos, neck.eps_small]
     exact lt_of_mul_lt_mul_left hlt hepspos.le
   obtain ⟨hk1, hk2⟩ := abs_lt.mp hk
   obtain ⟨hl1, hl2⟩ := abs_lt.mp hl
@@ -93,36 +93,36 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
   have hLb : ∀ τ ∈ Icc (1 / 3 : ℝ) (2 / 3),
       k + (l - k) * (3 * τ - 1) ∈ Ioo (-eps⁻¹) eps⁻¹ := by
     intro τ hτ
-    have h1 : (0 : ℝ) ≤ 3 * τ - 1 := by linarith [hτ.1]
-    have h2 : (0 : ℝ) ≤ 1 - (3 * τ - 1) := by linarith [hτ.2]
+    have h1 : (0 : ℝ) ≤ 3 * τ - 1 := by linarith only [hτ.1]
+    have h2 : (0 : ℝ) ≤ 1 - (3 * τ - 1) := by linarith only [hτ.2]
     rcases le_total k l with hle | hle
     · have p1 := mul_nonneg (sub_nonneg.mpr hle) h1
       have p2 := mul_nonneg (sub_nonneg.mpr hle) h2
-      exact ⟨by nlinarith, by nlinarith⟩
+      exact ⟨by nlinarith only [hk1, p1], by nlinarith only [hl2, p2]⟩
     · have p1 := mul_nonneg (sub_nonneg.mpr hle) h1
       have p2 := mul_nonneg (sub_nonneg.mpr hle) h2
-      exact ⟨by nlinarith, by nlinarith⟩
+      exact ⟨by nlinarith only [hl1, p2], by nlinarith only [hk2, p1]⟩
   have hLmem : ∀ τ ∈ Icc (1 / 3 : ℝ) (2 / 3),
       ((γ τ, k + (l - k) * (3 * τ - 1)) : Cylinder) ∈ neck.map.source := fun τ hτ =>
     neck.domain ⟨mem_univ _, hLb τ hτ⟩
   have hmapsA : ∀ τ ∈ Icc (0 : ℝ) (1 / 3),
       a.length - 3 * τ * (a.length - s) ∈ Icc s a.length := by
     intro τ hτ
-    have h0 : (0 : ℝ) ≤ a.length - s := by linarith [hs.2]
-    have h1 : (0 : ℝ) ≤ 3 * τ := by linarith [hτ.1]
-    have h2 : (0 : ℝ) ≤ 1 - 3 * τ := by linarith [hτ.2]
+    have h0 : (0 : ℝ) ≤ a.length - s := by linarith only [hs.2]
+    have h1 : (0 : ℝ) ≤ 3 * τ := by linarith only [hτ.1]
+    have h2 : (0 : ℝ) ≤ 1 - 3 * τ := by linarith only [hτ.2]
     have p1 := mul_nonneg h1 h0
     have p2 := mul_nonneg h2 h0
-    exact ⟨by nlinarith, by nlinarith⟩
+    exact ⟨by nlinarith only [p2], by nlinarith only [p1]⟩
   have hmapsB : ∀ τ ∈ Icc (2 / 3 : ℝ) 1,
       v + (3 * τ - 2) * (b.length - v) ∈ Icc v b.length := by
     intro τ hτ
-    have h0 : (0 : ℝ) ≤ b.length - v := by linarith [hv.2]
-    have h1 : (0 : ℝ) ≤ 3 * τ - 2 := by linarith [hτ.1]
-    have h2 : (0 : ℝ) ≤ 1 - (3 * τ - 2) := by linarith [hτ.2]
+    have h0 : (0 : ℝ) ≤ b.length - v := by linarith only [hv.2]
+    have h1 : (0 : ℝ) ≤ 3 * τ - 2 := by linarith only [hτ.1]
+    have h2 : (0 : ℝ) ≤ 1 - (3 * τ - 2) := by linarith only [hτ.2]
     have p1 := mul_nonneg h1 h0
     have p2 := mul_nonneg h2 h0
-    exact ⟨by nlinarith, by nlinarith⟩
+    exact ⟨by nlinarith only [p1], by nlinarith only [p2]⟩
   obtain ⟨c, hcA, hcM, hcB⟩ :
       ∃ c : ℝ → M,
         (∀ τ : ℝ, τ ≤ 1 / 3 → c τ = a.point (a.length - 3 * τ * (a.length - s))) ∧
@@ -134,7 +134,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
       else b.point (v + (3 * τ - 2) * (b.length - v)),
       fun τ hτ => ite_eq_left hτ, fun τ h1 h2 => ?_, fun τ h => ?_⟩
     · exact (ite_eq_right (not_le.mpr h1)).trans (ite_eq_left h2)
-    · exact (ite_eq_right (not_le.mpr (by linarith : (1 : ℝ) / 3 < τ))).trans (ite_eq_right (not_le.mpr h))
+    · exact (ite_eq_right (not_le.mpr (by linarith only [h] : (1 : ℝ) / 3 < τ))).trans (ite_eq_right (not_le.mpr h))
   have hcleft : ∀ τ ∈ Icc (0 : ℝ) (1 / 3),
       c τ = a.point (a.length - 3 * τ * (a.length - s)) := fun τ hτ => hcA τ hτ.2
   have hcmid : ∀ τ ∈ Icc (1 / 3 : ℝ) (2 / 3),
@@ -197,7 +197,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     refine neck.domain ⟨mem_univ _, ?_⟩
     have h1 : (-1 : ℝ) ≤ w := hw.1
     have h2 : w ≤ 1 := hw.2
-    constructor <;> linarith
+    constructor <;> linarith only [hepsinv, h1, h2]
   have hk0 : k ≠ 0 := by
     intro h
     rw [h, zero_mul] at hkl
@@ -208,18 +208,18 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     exact absurd hkl (lt_irrefl 0)
   have hlk : l - k ≠ 0 := by
     intro h
-    have hlek : l = k := by linarith
+    have hlek : l = k := by linarith only [h]
     rw [hlek] at hkl
-    nlinarith [mul_self_nonneg k]
+    nlinarith only [hkl, mul_self_nonneg k]
   have hkl' : k - l ≠ 0 := by
     intro h
-    exact hlk (by linarith)
+    exact hlk (by linarith only [h])
   obtain ⟨τ₀, hτ₀mem, hτ₀zero⟩ :
       ∃ τ₀ : ℝ, τ₀ ∈ Ioo (1 / 3 : ℝ) (2 / 3) ∧ k + (l - k) * (3 * τ₀ - 1) = 0 := by
     have key : ∀ u : ℝ, 0 < u → u < 1 → k + (l - k) * u = 0 →
         ∃ τ₀ : ℝ, τ₀ ∈ Ioo (1 / 3 : ℝ) (2 / 3) ∧ k + (l - k) * (3 * τ₀ - 1) = 0 := by
       intro u hu0 hu1 hueq
-      refine ⟨(1 + u) / 3, ⟨by linarith, by linarith⟩, ?_⟩
+      refine ⟨(1 + u) / 3, ⟨by linarith only [hu0], by linarith only [hu1]⟩, ?_⟩
       have h3 : 3 * ((1 + u) / 3) - 1 = u := by ring
       rw [h3]
       exact hueq
@@ -227,31 +227,32 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     · have hlpos : 0 < l := by
         by_contra hcon
         have hcon' : l ≤ 0 := not_lt.mp hcon
-        nlinarith [mul_nonneg (neg_nonneg.mpr hkneg.le) (neg_nonneg.mpr hcon')]
-      have hd : (0 : ℝ) < l - k := by linarith
+        nlinarith only [hkl, mul_nonneg (neg_nonneg.mpr hkneg.le) (neg_nonneg.mpr hcon')]
+      have hd : (0 : ℝ) < l - k := by linarith only [hkneg, hlpos]
       have hcancel : (l - k) * (-k / (l - k)) = -k := by
         field_simp
-      refine key (-k / (l - k)) (div_pos (by linarith) hd)
-        ((div_lt_one hd).mpr (by linarith)) ?_
+      refine key (-k / (l - k)) (div_pos (by linarith only [hkneg]) hd)
+        ((div_lt_one hd).mpr (by linarith only [hlpos])) ?_
       rw [hcancel]
       ring
     · exact absurd hkzero hk0
     · have hlneg : l < 0 := by
         by_contra hcon
         have hcon' : 0 ≤ l := not_lt.mp hcon
-        nlinarith [mul_nonneg hkpos.le hcon']
-      have hd : (0 : ℝ) < k - l := by linarith
+        nlinarith only [hkl, mul_nonneg hkpos.le hcon']
+      have hd : (0 : ℝ) < k - l := by linarith only [hkpos, hlneg]
       have hcancel : (l - k) * (k / (k - l)) = -k := by
         field_simp
         ring
-      refine key (k / (k - l)) (div_pos hkpos hd) ((div_lt_one hd).mpr (by linarith)) ?_
+      refine key (k / (k - l)) (div_pos hkpos hd) ((div_lt_one hd).mpr (by linarith only [hlneg])) ?_
       rw [hcancel]
       ring
   have hzero_unique : ∀ τ : ℝ, k + (l - k) * (3 * τ - 1) = 0 → τ = τ₀ := by
     intro τ hτ
-    have h : (l - k) * (3 * τ - 1) = (l - k) * (3 * τ₀ - 1) := by linarith
+    have h : (l - k) * (3 * τ - 1) = (l - k) * (3 * τ₀ - 1) := by
+      linarith only [hτ, hτ₀zero]
     have h2 : 3 * τ - 1 = 3 * τ₀ - 1 := mul_left_cancel₀ hlk h
-    linarith
+    linarith only [h2]
   have hsymm : ∀ z ∈ neck.map.source, neck.map.symm (neck.map z) = z := by
     intro z hz
     exact neck.map.left_inv' hz
@@ -265,7 +266,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
       have hzsrc : z ∈ neck.map.source := by
         refine neck.domain ⟨mem_univ _, ?_⟩
         rw [hz2]
-        constructor <;> linarith
+        constructor <;> linarith only [hepsinv]
       have h1 := hsymm z hzsrc
       rw [hzeq, hsymm _ (hLmem τ hτ)] at h1
       rw [← h1] at hz2
@@ -287,7 +288,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     intro σ hσ
     rw [Finset.mem_singleton] at hσ
     subst hσ
-    exact ⟨by linarith [hτ₀mem.1], by linarith [hτ₀mem.2]⟩
+    exact ⟨by linarith only [hτ₀mem.1], by linarith only [hτ₀mem.2]⟩
   have hcross : ∀ σ ∈ Icc (0 : ℝ) 1,
       (c σ ∈ neck.map '' (univ ×ˢ ({0} : Set ℝ)) ↔ σ ∈ ({τ₀} : Finset ℝ)) := by
     intro σ hσ
@@ -299,7 +300,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
       · intro he
         exfalso
         rw [he] at h
-        linarith [hτ₀mem.1]
+        linarith only [h, hτ₀mem.1]
     · rcases le_or_gt σ (2 / 3 : ℝ) with h2 | h2
       · rw [hcmid σ ⟨h.le, h2⟩]
         exact hsphere_mid σ ⟨h.le, h2⟩
@@ -309,7 +310,7 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
         · intro he
           exfalso
           rw [he] at h2
-          linarith [hτ₀mem.2]
+          linarith only [h2, hτ₀mem.2]
   have hevent : (fun w : ℝ => (neck.map.symm (c w)).2) =ᶠ[𝓝 τ₀]
       (fun w : ℝ => k + (l - k) * (3 * w - 1)) := by
     have hopen : Ioo (1 / 3 : ℝ) (2 / 3) ∈ 𝓝 τ₀ := isOpen_Ioo.mem_nhds hτ₀mem
@@ -329,22 +330,22 @@ theorem exists_transversePath_of_opposite_arms [T2Space M] {J : RealTimeInterval
     subst hσ
     rw [hderiv]
     intro h
-    exact hlk (by linarith)
+    exact hlk (by linarith only [h])
   refine ⟨⟨c, hcont, hstart, hfinish, neck.map, hcollar, rfl, {τ₀}, hint, hcross, htrans⟩,
     ?_, ?_⟩
   · intro hlpos
     have hkneg : k < 0 := by
       by_contra hcon
       have hcon' : 0 ≤ k := not_lt.mp hcon
-      nlinarith [mul_nonneg hcon' hlpos.le]
-    have hpos : (0 : ℝ) < (l - k) * 3 := by linarith
+      nlinarith only [hkl, mul_nonneg hcon' hlpos.le]
+    have hpos : (0 : ℝ) < (l - k) * 3 := by linarith only [hkneg, hlpos]
     simp only [TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_left hpos]
   · intro hlneg
     have hkpos : (0 : ℝ) < k := by
       by_contra hcon
       have hcon' : k ≤ 0 := not_lt.mp hcon
-      nlinarith [mul_nonneg (neg_nonneg.mpr hcon') (neg_nonneg.mpr hlneg.le)]
-    have hneg : ¬ (0 : ℝ) < (l - k) * 3 := not_lt.mpr (by linarith)
+      nlinarith only [hkl, mul_nonneg (neg_nonneg.mpr hcon') (neg_nonneg.mpr hlneg.le)]
+    have hneg : ¬ (0 : ℝ) < (l - k) * 3 := not_lt.mpr (by linarith only [hkpos, hlneg])
     simp only [TransversePath.intersection, Finset.sum_singleton, hderiv, ite_eq_right hneg]
 
 

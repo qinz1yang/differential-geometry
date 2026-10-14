@@ -550,7 +550,7 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
   have hdelta0half : delta0 < 1 / 2 := by
     dsimp only [delta0]
     apply (div_lt_iff₀ hden).2
-    nlinarith
+    linarith only [hC]
   refine ⟨delta0, hdelta0, hdelta0half, ?_⟩
   intro W hWsymm delta s hdelta0' hdeltaCap hWbound hs
   let P : SmoothCcTensor g 0 2 := s • W
@@ -583,12 +583,13 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
     exact hs.2
   have hs2 : s ^ 2 ≤ 1 := by
     have hprod : 0 ≤ (1 - s) * (1 + s) :=
-      mul_nonneg (sub_nonneg.mpr hs.2) (by linarith [hs.1])
-    nlinarith
+      mul_nonneg (sub_nonneg.mpr hs.2) (add_nonneg (by norm_num) hs.1)
+    nlinarith only [hprod]
   have hPraw := gFibreOpBound_ccTensorBilinSymm_smul
     (I := I) (M := M) g s W hWbound
   have hrad : |s| * delta ≤ delta := by
-    nlinarith [mul_nonneg (sub_nonneg.mpr hsabs) hdelta0']
+    simpa only [one_mul] using
+      mul_le_mul_of_nonneg_right hsabs hdelta0'
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
     one_bound_mono (I := I) (M := M) g P hrad
@@ -665,43 +666,22 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
         simpa only [SmoothCcTensor.norm_def] using
           congrArg (fun z : Real => C * delta * z) hnorm.symm
   have hsmall : 2 * C * delta ≤ 1 / 8 := by
-    calc
-      2 * C * delta ≤ 2 * C * delta0 :=
-        mul_le_mul_of_nonneg_left hdeltaCap (mul_nonneg (by norm_num) hC)
-      _ = C / (8 * (1 + C)) := by
-        dsimp only [delta0]
-        field_simp [ne_of_gt (show 0 < 1 + C by positivity)]
-        ; ring
-      _ ≤ 1 / 8 := by
-        apply (div_le_iff₀ (by positivity : (0 : Real) < 8 * (1 + C))).2
-        nlinarith
-  dsimp only [U, F, gm, D] at habs ⊢
+    have hcap : delta * (16 * (1 + C)) ≤ 1 :=
+      (le_div_iff₀ hden).mp hdeltaCap
+    nlinarith only [hcap, hdelta0']
+  change (-2 : Real) * tensorL2Inner (I := I) (M := M) g 0 2
+      W.toFun U.toFun ≤ (1 / 8 : Real) * ‖D‖ ^ 2
   calc
-    (-2 : Real) * tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
-        (operatorFieldApply (I := I) (M := M) g 3 2
-          (linearizedRicciConnectionDifferenceOrder1CoeffField
-            (I := I) (M := M) g
-            (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s))
-          (iteratedCovGrad (I := I) g 0 2 1 W)).toFun ≤
-      2 * |tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
-        (operatorFieldApply (I := I) (M := M) g 3 2
-          (linearizedRicciConnectionDifferenceOrder1CoeffField
-            (I := I) (M := M) g
-            (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s))
-          (iteratedCovGrad (I := I) g 0 2 1 W)).toFun| := by
-        nlinarith [neg_le_abs (tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
-          (operatorFieldApply (I := I) (M := M) g 3 2
-            (linearizedRicciConnectionDifferenceOrder1CoeffField
-              (I := I) (M := M) g
-              (metricPerturbationPathFromZero (I := I) (M := M) g W hWbound s))
-            (iteratedCovGrad (I := I) g 0 2 1 W)).toFun)]
-    _ ≤ 2 * (C * delta *
-        ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2) :=
+    (-2 : Real) * tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun =
+        2 * (-tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun) := by
+      rw [neg_mul, mul_neg]
+    _ ≤ 2 * |tensorL2Inner (I := I) (M := M) g 0 2 W.toFun U.toFun| :=
+      mul_le_mul_of_nonneg_left (neg_le_abs _) (by norm_num)
+    _ ≤ 2 * (C * delta * ‖D‖ ^ 2) :=
       mul_le_mul_of_nonneg_left habs (by norm_num)
-    _ = (2 * C * delta) *
-        ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 := by ring
-    _ ≤ (1 / 8 : Real) *
-        ‖iteratedCovGrad (I := I) g 0 2 1 W‖ ^ 2 :=
+    _ = (2 * C * delta) * ‖D‖ ^ 2 := by
+      simp only [mul_assoc]
+    _ ≤ (1 / 8 : Real) * ‖D‖ ^ 2 :=
       mul_le_mul_of_nonneg_right hsmall (sq_nonneg _)
 
 end Spectral

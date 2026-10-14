@@ -172,7 +172,7 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
+  dsimp -zetaDelta only
   intro i rSource D hfinite r hr hr1
   have hdeep := exists_depth_deck_displacement_lt_of_metric_approximation g hg κ hκ x₀ hsec i D hfinite r hr
   obtain ⟨T₀, hT₀, hthin⟩ := hdeep
@@ -251,7 +251,7 @@ theorem exists_depth_ball_subset_image_interior_thinRegion_of_metric_approximati
   have hresult := exists_subset_image_interior_thinRegion_of_isConnected_of_short_deck_displacement
     h hh (-1 / 4) (by norm_num) y₀ hcurv j r εMargulis hrMargulis hgeom
       (⋃ c, riemannianBallOf h (f c) 2) hconn
-  dsimp only at hresult
+  dsimp -zetaDelta only at hresult
   simp only [neg_div, neg_neg] at hresult
   have hshort : ∀ x : UniversalCover N, UniversalCover.proj x ∈ (⋃ c, riemannianBallOf h (f c) 2) →
       ∃ γ : FundamentalGroup N y₀, γ ≠ 1 ∧

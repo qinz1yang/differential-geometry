@@ -95,6 +95,41 @@ private theorem exists_fixed_timeResponse
   intro f hf
   exact hcontr.fixedPoint_unique hf.symm
 
+omit [CompleteSpace W] in
+private theorem timeResponse_forcing_norm_le
+    (L : timeL2 W T →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
+    (B : ℝ) (hL : ‖L‖ ≤ B)
+    (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
+    (A2 : ℝ → Z →L[ℝ] W) (hA2 : AEStronglyMeasurable A2 (timeMeasure T))
+    (C2 : ℝ≥0) (hC2 : ∀ᵐ t ∂timeMeasure T, ‖A2 t‖ ≤ C2)
+    (A1 : ℝ → Y →L[ℝ] W) (hA1 : MemLp A1 2 (timeMeasure T))
+    (f0 f : timeL2 W T)
+    (hsmall : (C2 : ℝ) * B + C * ‖hA1.toLp A1‖ < 1)
+    (hf : f = timeOp A2 hA2 C2 hC2 (L f) + timeResponse L J C hC A1 hA1 f + f0) :
+    ‖f‖ ≤ ‖f0‖ / (1 - ((C2 : ℝ) * B + C * ‖hA1.toLp A1‖)) := by
+  have hprincipal : ‖timeOp A2 hA2 C2 hC2 (L f)‖ ≤ ((C2 : ℝ) * B) * ‖f‖ := by
+    calc
+      _ ≤ ‖timeOp A2 hA2 C2 hC2‖ * ‖L f‖ := (timeOp A2 hA2 C2 hC2).le_opNorm _
+      _ ≤ (C2 : ℝ) * (B * ‖f‖) :=
+        mul_le_mul (timeOp_norm_le A2 hA2 C2 hC2)
+          ((L.le_opNorm f).trans (mul_le_mul_of_nonneg_right hL (norm_nonneg f)))
+          (norm_nonneg _) C2.coe_nonneg
+      _ = _ := (mul_assoc (C2 : ℝ) B ‖f‖).symm
+  have hdrift : ‖timeResponse L J C hC A1 hA1 f‖ ≤
+      (C : ℝ) * ‖hA1.toLp A1‖ * ‖f‖ :=
+    timeResponse_norm_le L J C hC A1 hA1 f
+  have hnorm : ‖f‖ ≤ ((C2 : ℝ) * B + C * ‖hA1.toLp A1‖) * ‖f‖ + ‖f0‖ := by
+    calc
+      ‖f‖ = ‖timeOp A2 hA2 C2 hC2 (L f) + timeResponse L J C hC A1 hA1 f + f0‖ :=
+        congrArg norm hf
+      _ ≤ (‖timeOp A2 hA2 C2 hC2 (L f)‖ + ‖timeResponse L J C hC A1 hA1 f‖) + ‖f0‖ :=
+        (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
+      _ ≤ _ := by
+        simpa only [add_mul] using add_le_add (add_le_add hprincipal hdrift) (le_refl ‖f0‖)
+  apply (le_div_iff₀ (sub_pos.mpr hsmall)).mpr
+  rw [mul_sub, mul_one, mul_comm ‖f‖]
+  exact (sub_le_iff_le_add').mpr hnorm
+
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
@@ -205,30 +240,8 @@ theorem vector_forcing_norm_le_of_l2_coefficients
       timeResponse_ae L J C hC A1 hA1 f] with t ht hout hadd h2 h1
     rw [hout, Pi.add_apply, hadd, Pi.add_apply, h2, h1, hfield]
     exact ht
-  have hprincipal : ‖timeOp A2 hA2 C2 hC2 (L f)‖ ≤
-      ((C2 : ℝ) * (1 + T)) * ‖f‖ := by
-    calc
-      _ ≤ ‖timeOp A2 hA2 C2 hC2‖ * ‖L f‖ := (timeOp A2 hA2 C2 hC2).le_opNorm _
-      _ ≤ (C2 : ℝ) * ((1 + T) * ‖f‖) :=
-        mul_le_mul (timeOp_norm_le A2 hA2 C2 hC2)
-          ((L.le_opNorm f).trans (mul_le_mul_of_nonneg_right hL (norm_nonneg f)))
-          (norm_nonneg _) C2.coe_nonneg
-      _ = _ := by ring
-  have hdrift : ‖timeResponse L J C hC A1 hA1 f‖ ≤
-      Real.sqrt (1 + T) * ‖hA1.toLp A1‖ * ‖f‖ :=
-    timeResponse_norm_le L J C hC A1 hA1 f
-  have hnorm : ‖f‖ ≤
-      ((C2 : ℝ) * (1 + T) + Real.sqrt (1 + T) * ‖hA1.toLp A1‖) * ‖f‖ + ‖f0‖ := by
-    calc
-      ‖f‖ = ‖timeOp A2 hA2 C2 hC2 (L f) + timeResponse L J C hC A1 hA1 f + f0‖ :=
-        congrArg norm heq
-      _ ≤ (‖timeOp A2 hA2 C2 hC2 (L f)‖ + ‖timeResponse L J C hC A1 hA1 f‖) + ‖f0‖ :=
-        (norm_add_le _ _).trans (add_le_add (norm_add_le _ _) le_rfl)
-      _ ≤ _ := by
-        have hsum := add_le_add (add_le_add hprincipal hdrift) (le_refl ‖f0‖)
-        simpa only [add_mul] using hsum
-  apply (le_div_iff₀ (sub_pos.mpr hsmall)).mpr
-  nlinarith
+  exact timeResponse_forcing_norm_le L J (1 + T) hL C hC
+    A2 hA2 C2 hC2 A1 hA1 f0 f hsmall heq
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end

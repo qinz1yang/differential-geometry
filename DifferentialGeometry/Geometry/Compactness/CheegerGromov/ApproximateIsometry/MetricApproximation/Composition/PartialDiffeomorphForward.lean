@@ -174,21 +174,22 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
   obtain ⟨P'', G'', hPG'', hG''inner, hP''apply⟩ :=
     exists_metric_tensor_field_eq_pullback_on_compact (I := I) Ψ hKGcpt
       (fun y hy => hsrcU (hKGU hy)) h' g
+  have hP₁eq : ∀ x ∈ KG, P₁ x = D₁.forward.pullback x := by
+    intro x hxKG
+    apply (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).injective
+    apply ContinuousMultilinearMap.ext
+    intro w
+    change Tensor0SBundle.Tensor0SSpace.eval (P₁ x) w =
+      Tensor0SBundle.Tensor0SSpace.eval (D₁.forward.pullback x) w
+    have hleft := hP₁apply x hxKG w
+    change Tensor0SBundle.Tensor0SSpace.eval (P₁ x) w = _ at hleft
+    have hright := D₁.forward.pullback_apply x (hKGU hxKG) w
+    change Tensor0SBundle.Tensor0SSpace.eval (D₁.forward.pullback x) w = _ at hright
+    rw [hleft, hright]
   have hc0T : ∀ x ∈ KG, metricTensorErrorNorm (I := I) P₁ g x ≤ ε := by
     intro x hxKG
-    have hval : P₁ x = D₁.forward.pullback x := by
-      apply (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).injective
-      apply ContinuousMultilinearMap.ext
-      intro w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₁ x) w =
-        Tensor0SBundle.Tensor0SSpace.eval (D₁.forward.pullback x) w
-      have hleft := hP₁apply x hxKG w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₁ x) w = _ at hleft
-      have hright := D₁.forward.pullback_apply x (hKGU hxKG) w
-      change Tensor0SBundle.Tensor0SSpace.eval (D₁.forward.pullback x) w = _ at hright
-      rw [hleft, hright]
     unfold metricTensorErrorNorm
-    rw [hval]
+    rw [hP₁eq x hxKG]
     exact D₁.forward.c0_small x (hKGU hxKG)
   have hG₁c0 : ∀ x ∈ KG, metricTensorErrorNorm (I := I)
       (Tensor0SBundle.metricTensorField (I := I) G₁) g x ≤ ε := by
@@ -211,12 +212,19 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
     have hxU : x ∈ (U₁ : Set M) := hKGU hxKG
     have hΦxK₂ : (Φ : M → N) x ∈ (K₂ : Set N) := himg (Set.mem_image_of_mem _ hxU)
     have hL : δ₁ x v = P'' x v - P₁ x v := by
-      simp [hδ₁def, ContMDiffSection.coe_sub, Pi.sub_apply]
+      simp only [hδ₁def, ContMDiffSection.coe_sub, Pi.sub_apply]
+      change Tensor0SBundle.Tensor0SSpace.eval (P'' x - P₁ x) v = _
+      exact Tensor0SBundle.Tensor0SSpace.eval_sub _ _ _
     have hR : δN₂ ((Φ : M → N) x) (fun q => mfderiv I I (Φ : M → N) x (v q))
         = D₂.forward.pullback ((Φ : M → N) x) (fun q => mfderiv I I (Φ : M → N) x (v q))
           - Tensor0SBundle.metricTensorField (I := I) h ((Φ : M → N) x)
               (fun q => mfderiv I I (Φ : M → N) x (v q)) := by
-      simp [hδN₂def, ContMDiffSection.coe_sub, Pi.sub_apply]
+      simp only [hδN₂def, ContMDiffSection.coe_sub, Pi.sub_apply]
+      change Tensor0SBundle.Tensor0SSpace.eval
+        (D₂.forward.pullback ((Φ : M → N) x)
+          - Tensor0SBundle.metricTensorField (I := I) h ((Φ : M → N) x))
+        (fun q => mfderiv I I (Φ : M → N) x (v q)) = _
+      exact Tensor0SBundle.Tensor0SSpace.eval_sub _ _ _
     rw [hL, hR, hP''apply x hxKG v, hP₁apply x hxKG v,
       D₂.forward.pullback_apply ((Φ : M → N) x) hΦxK₂
         (fun q => mfderiv I I (Φ : M → N) x (v q)),
@@ -378,14 +386,10 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
           (I := I) (M := V) (n := (∞ : WithTop ℕ∞)) 2) q w
           = (P₁ - D₁.forward.pullback) (q : M) w := by
       intro q w
-      have hv : P₁ (q : M) w = D₁.forward.pullback (q : M) w := by
-        with_unfolding_all
-          rw [hP₁apply _ (hVKG q.2) w,
-            D₁.forward.pullback_apply _ (hKGU (hVKG q.2)) w]
-      simp only [ContMDiffSection.coe_sub, Pi.sub_apply]
-      with_unfolding_all
-        change 0 = P₁ (q : M) w - D₁.forward.pullback (q : M) w
-      rw [hv, sub_self]
+      simp only [ContMDiffSection.coe_sub, Pi.sub_apply,
+        ContMDiffSection.coe_zero, Pi.zero_apply]
+      rw [hP₁eq (q : M) (hVKG q.2), sub_self]
+      exact Tensor0SBundle.Tensor0SSpace.eval_zero _
     have hres := covDerivOfField_restrictOpen (I := I) g V
       (0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
         (I := I) (M := V) (n := (∞ : WithTop ℕ∞)) 2)
@@ -450,21 +454,10 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
     intro x hxK
     have hxV : x ∈ (V : Set M) := hKV hxK
     have hxKG : x ∈ KG := hVKG hxV
-    have h3 : P₁ x = D₁.forward.pullback x := by
-      apply (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).injective
-      apply ContinuousMultilinearMap.ext
-      intro w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₁ x) w =
-        Tensor0SBundle.Tensor0SSpace.eval (D₁.forward.pullback x) w
-      have hleft := hP₁apply x hxKG w
-      change Tensor0SBundle.Tensor0SSpace.eval (P₁ x) w = _ at hleft
-      have hright := D₁.forward.pullback_apply x (hKGU hxKG) w
-      change Tensor0SBundle.Tensor0SSpace.eval (D₁.forward.pullback x) w = _ at hright
-      rw [hleft, hright]
     have hval : P'' x - Tensor0SBundle.metricTensorField (I := I) g x
         = δ₀ x + δ₁ x := by
       simp only [hδ₀def, hδ₁def, ContMDiffSection.coe_sub, Pi.sub_apply]
-      rw [h3]
+      rw [hP₁eq x hxKG]
       abel
     unfold metricTensorErrorNorm
     rw [hval]
@@ -478,7 +471,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_forward
       unfold metricTensorErrorNorm at hc
       have h1 : δ₀ x = D₁.forward.pullback x
           - Tensor0SBundle.metricTensorField (I := I) g x := by
-        simp [hδ₀def, ContMDiffSection.coe_sub, Pi.sub_apply]
+        simp only [hδ₀def, ContMDiffSection.coe_sub, Pi.sub_apply]
       rw [h1]
       exact hc
     have ht1 : Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 (δ₁ x))

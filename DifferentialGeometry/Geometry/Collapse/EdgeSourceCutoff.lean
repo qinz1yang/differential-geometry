@@ -165,9 +165,10 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
     have h2 : (Λ : ℝ) * dist x p ≤ Λ * (100 * Δ) :=
       mul_le_mul_of_nonneg_left hxp.le Λ.coe_nonneg
     have h3 : (Λ : ℝ) * (100 * Δ) = 100 * Δ * Λ := by ring
-    constructor <;> linarith [(abs_le.mp (h.trans h2)).1, (abs_le.mp (h.trans h2)).2]
+    constructor <;> linarith only [hlam, (abs_le.mp (h.trans h2)).1,
+      (abs_le.mp (h.trans h2)).2]
   have hρne (x : M) (hx : x ∈ ball p (100 * Δ)) : ρ x ≠ 0 := by
-    linarith [(hρb x hx).1]
+    linarith only [(hρb x hx).1]
   have hηc : ContinuousOn (fun x => F x / ρ x) (ball p (100 * Δ)) :=
     hFc.continuousOn.div hρs.continuousOn hρne
   have hfc : ContinuousOn f (ball p (100 * Δ)) := hfs.continuousOn
@@ -187,20 +188,22 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
       exact h2 (descendingIntervalProfile_zero (by norm_num) (le_of_not_gt h))
     rw [lt_div_iff₀ hΔ] at hlo
     rw [div_lt_iff₀ hΔ] at hhi hη
-    exact ⟨abs_lt.mpr ⟨by linarith, by linarith⟩, by linarith⟩
+    exact ⟨abs_lt.mpr ⟨by linarith only [hlo], by linarith only [hhi]⟩,
+      by linarith only [hη]⟩
   -- enclosure (LFR28.6 with 9)
   have henc (x : M) (hx : x ∈ ball p (100 * Δ)) (hPx : P x ≠ 0) : dist x p < 129 / 10 * Δ := by
     obtain ⟨hfx, hηx⟩ := hwin x hPx
     exact coarseBorder_source_slab_nine_subset_ball (f := f) (F := F) (ρ := ρ) hΔ hτ hμ
       (lam := 1 / 100) (by norm_num) hQp
       hdist hheight hpA hborder hf (fun y _ => hF y)
-      (fun y hy => ⟨by linarith [(hρb y hy).1], by linarith [(hρb y hy).2]⟩) hx
-      (by linarith) (by linarith)
+      (fun y hy => ⟨by linarith only [(hρb y hy).1],
+        by linarith only [(hρb y hy).2]⟩) hx
+      (by linarith only [hfx, hΔ]) (by linarith only [hηx, hΔ])
   have hζzero (x : M) (hx : 129 / 10 * Δ < dist x p) : ζ x = 0 := by
     by_cases hxb : x ∈ ball p (100 * Δ)
     · rw [hζ, indicator_of_mem hxb]
       by_contra hPx
-      linarith [henc x hxb hPx]
+      linarith only [hx, henc x hxb hPx]
     · rw [hζ, indicator_of_notMem hxb]
   have hfar : IsOpen {y : M | 129 / 10 * Δ < dist y p} :=
     isOpen_lt continuous_const (continuous_id.dist continuous_const)
@@ -212,7 +215,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
       exact (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq he
     have hxb : x ∈ ball p (100 * Δ) := by
       change dist x p < 100 * Δ
-      linarith [le_of_not_gt hxfar]
+      linarith only [hΔ, le_of_not_gt hxfar]
     have hζP : ζ =ᶠ[𝓝 x] P :=
       Filter.eventually_of_mem (hball.mem_nhds hxb) fun y hy => by rw [hζ, indicator_of_mem hy]
     have hc1 : ContDiff ℝ ∞ (fun t : ℝ => φ₁ (t / Δ)) :=
@@ -230,7 +233,7 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
         rw [hζ, indicator_of_mem hy.1]
         change φ₁ (f y / Δ) * φ₂ (F y / ρ y / Δ) = φ₁ (f y / Δ)
         rw [hφ₂, descendingIntervalProfile_one (by norm_num)
-          (by rw [div_le_iff₀ hΔ]; linarith [hy.2]), mul_one]
+          (by rw [div_le_iff₀ hΔ]; exact hy.2.le), mul_one]
       exact (hc1.comp_contMDiffAt hfx).congr_of_eventuallyEq he
     rcases lt_or_ge (89 / 10 * Δ) (F x / ρ x) with hhigh | hmid
     · -- the second profile vanishes near `x`
@@ -239,23 +242,37 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
         rw [hζ, indicator_of_mem hy]
         change φ₁ (f y / Δ) * φ₂ (F y / ρ y / Δ) = 0
         rw [hφ₂, descendingIntervalProfile_zero (by norm_num)
-          (by rw [le_div_iff₀ hΔ]; linarith), mul_zero]
+          (by rw [le_div_iff₀ hΔ]; exact hyη.le), mul_zero]
       exact (contMDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq he
     · -- the transition happens inside LFR27's smooth collar
       obtain ⟨hρ1, hρ2⟩ := hρb x hxb
-      have hρpos : 0 < ρ x := by linarith
-      have hFx : F x = F x / ρ x * ρ x := by field_simp
-      have hFlo : 792 / 100 * Δ ≤ F x := by rw [hFx]; nlinarith
-      have hFhi : F x ≤ 8989 / 1000 * Δ := by rw [hFx]; nlinarith
+      have hρpos : 0 < ρ x := by linarith only [hρ1]
+      have hFx : F x = F x / ρ x * ρ x :=
+        (div_mul_cancel₀ (F x) hρpos.ne').symm
+      have hFlo : 792 / 100 * Δ ≤ F x := by
+        rw [hFx]
+        calc
+          792 / 100 * Δ = (8 * Δ) * (99 / 100) := by ring
+          _ ≤ (F x / ρ x) * ρ x :=
+            mul_le_mul hge hρ1 (by norm_num) (by linarith only [hΔ, hge])
+      have hFhi : F x ≤ 8989 / 1000 * Δ := by
+        rw [hFx]
+        calc
+          (F x / ρ x) * ρ x ≤ (89 / 10 * Δ) * (101 / 100) :=
+            mul_le_mul hmid hρ2 hρpos.le (by positivity)
+          _ = 8989 / 1000 * Δ := by ring
       have hd := abs_le.mp (hF x)
-      have hμΔ : μ * Δ ≤ Δ / 100 := by nlinarith
+      have hμΔ : μ * Δ ≤ Δ / 100 := by
+        calc
+          μ * Δ ≤ (1 / 100) * Δ := mul_le_mul_of_nonneg_right hμ hΔ.le
+          _ = Δ / 100 := by ring
       have hxC : x ∈ closedBall p (20 * Δ) ∩
           {x | 3 / 4 * Δ ≤ infDist x A ∧ infDist x A ≤ 21 / 2 * Δ} := by
         refine ⟨?_, ?_, ?_⟩
         · change dist x p ≤ 20 * Δ
-          linarith [le_of_not_gt hxfar]
-        · linarith [hd.2]
-        · linarith [hd.1]
+          linarith only [hΔ, le_of_not_gt hxfar]
+        · linarith only [hFlo, hμΔ, hd.2, hΔ]
+        · linarith only [hFhi, hμΔ, hd.1, hΔ]
       have hFAt : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ F x := hFO.contMDiffAt (hO.mem_nhds (hCO hxC))
       have hρAt : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ ρ x := hρs.contMDiffAt (hball.mem_nhds hxb)
       have hηAt : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun y => F y / ρ y) x :=
@@ -287,14 +304,14 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
     have hf1 : f x / Δ ∈ Icc (-8 : ℝ) 8 := by
       have h := abs_le.mp hfx
       constructor
-      · rw [le_div_iff₀ hΔ]; linarith [h.1]
-      · rw [div_le_iff₀ hΔ]; linarith [h.2]
+      · rw [le_div_iff₀ hΔ]; linarith only [h.1]
+      · rw [div_le_iff₀ hΔ]; exact h.2
     rw [hφ₁, hφ₂, intervalPlateauProfile_one (by norm_num) (by norm_num) hf1,
-      descendingIntervalProfile_one (by norm_num) (by rw [div_le_iff₀ hΔ]; linarith), one_mul]
+      descendingIntervalProfile_one (by norm_num) (by rw [div_le_iff₀ hΔ]; exact hηx), one_mul]
   · -- the closed support stays strictly inside the windows
     let G : M → ℝ := fun x => max |f x| (F x / ρ x)
     have hcb : closedBall p (129 / 10 * Δ) ⊆ ball p (100 * Δ) :=
-      closedBall_subset_ball (by linarith)
+      closedBall_subset_ball (by linarith only [hΔ])
     have habs : ContinuousOn (fun x => |f x|) (closedBall p (129 / 10 * Δ)) :=
       continuous_abs.comp_continuousOn (hfc.mono hcb)
     have hGc : ContinuousOn G (closedBall p (129 / 10 * Δ)) :=
@@ -318,8 +335,8 @@ theorem exists_edge_source_cutoff (g : SmoothRiemannianMetric I M) (hEnorm : IsM
     have hxG : G x ≤ 89 / 10 * Δ := hx2
     refine ⟨?_, ?_, ?_⟩
     · change dist x p < 13 * Δ
-      linarith [mem_closedBall.mp hx1]
-    · linarith [le_max_left |f x| (F x / ρ x)]
-    · linarith [le_max_right |f x| (F x / ρ x)]
+      linarith only [hΔ, mem_closedBall.mp hx1]
+    · linarith only [hxG, hΔ, le_max_left |f x| (F x / ρ x)]
+    · linarith only [hxG, hΔ, le_max_right |f x| (F x / ρ x)]
 
 end DifferentialGeometry.Geometry.Collapse

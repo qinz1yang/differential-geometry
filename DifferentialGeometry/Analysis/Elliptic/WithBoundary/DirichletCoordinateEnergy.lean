@@ -73,25 +73,24 @@ theorem dirichletWeakFormCompl_zero_h1ComplDirichletChartPullback
     intro z hz
     obtain ⟨y, hy, rfl⟩ := hΩs (subset_closure hz)
     simpa only [ContinuousLinearEquiv.symm_apply_apply] using interior_subset hy
-  have hzero : ∀ i : Fin (Module.finrank ℝ EuN),
-      (∫ z in Ω, D i u z * (chartCoeffOnE (I := I_hs) α 0 i
-        ((toEuclidean (E := EuN)).symm z) * densityOnEuclid q α z) * ψ z) = 0 := by
-    intro i
+  have hmulzero (a b c d : ℝ) (hb : b = 0) : a * (b * c) * d = 0 := by
+    rw [hb, zero_mul, mul_zero, zero_mul]
+  have hzero : (∑ i, ∫ z in Ω, D i u z * (chartCoeffOnE (I := I_hs) α 0 i
+      ((toEuclidean (E := EuN)).symm z) * densityOnEuclid q α z) * ψ z) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i _
     apply integral_eq_zero_of_ae
     filter_upwards [ae_restrict_mem hΩ.measurableSet] with z hzm
-    rw [chartCoeffOnE_zero_on_chart α i (hz z hzm)]
-    simp only [zero_mul, mul_zero, Pi.zero_apply]
+    exact hmulzero _ _ _ _ (chartCoeffOnE_zero_on_chart α i (hz z hzm))
+  have hpotential : (∫ z in Ω, densityOnEuclid q α z * H1ComplDirichletToLp q u
+      ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) * (0 * ψ z)) = 0 := by
+    simp only [zero_mul, mul_zero, integral_zero]
+  have hcancel (a b c : ℝ) (hb : b = 0) (hc : c = 0) : a + b - c = a := by
+    rw [hb, hc, add_zero, sub_zero]
   have he := dirichletWeakFormCompl_apply_h1ComplDirichletChartPullback_eq_integral_chart
     q α hΩ hΩc hΩs 0 0 B hX hCg hequiv Cv hCv0 hCvtop hvol u hψ hψs
-  change dirichletWeakFormCompl q 0 0 B hX hCg hequiv Cv hCv0 hCvtop hvol u v =
-    -(∑ i, ∑ j, ∫ z in Ω, D i u z *
-      (densityOnEuclid q α z * invGramOnEuclid q α i j z) * D j v z) +
-      (∑ i, ∫ z in Ω, D i u z * (chartCoeffOnE (I := I_hs) α 0 i
-        ((toEuclidean (E := EuN)).symm z) * densityOnEuclid q α z) * ψ z) -
-      (∫ z in Ω, densityOnEuclid q α z * H1ComplDirichletToLp q u
-        ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) * (0 * ψ z)) at he
-  simpa only [hzero, Finset.sum_const_zero, zero_mul, mul_zero, integral_zero,
-    add_zero, sub_zero] using he
+  dsimp only at he
+  exact he.trans (hcancel _ _ _ hzero hpotential)
 
 theorem inner_sub_inner_eq_integral_dirichlet_chart
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}

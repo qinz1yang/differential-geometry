@@ -84,17 +84,7 @@ private theorem scaled_selfAdjoint_laplacian (c : ℝ) (hc : 0 < c) (g : SmoothR
       (c⁻¹ * c⁻¹) • rawBundleConnLap (F := Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V)).rank → ℝ)
         (V := fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y)
         g ((D.exteriorPower 2).selfAdjoint (hD.exteriorPower 2)) A x := by
-  let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
-  let hκ₁ := hκ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
-  let D := pullbackFiberwiseLinearEquiv (fun y => (ι y).toLinearEquiv)
-    hι₁.clm_bundle_map (LeviCivita g)
-  let C := pullbackFiberwiseLinearEquiv (fun y => (κ y).toLinearEquiv)
-    hκ₁.clm_bundle_map (LeviCivita (scaleMetric c hc g))
-  let hD := isMetricCompatible_pullback_leviCivita g ι hι₁ hmetric
-  let hC := isMetricCompatible_pullback_leviCivita (scaleMetric c hc g) κ hκ₁
-    (fun x v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric])
-  dsimp only
-  intro A x
+  intro hι₁ hκ₁ D C hD hC A x
   have hDC (σ : ∀ y, V y) (y : M)
       (hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y) : C σ y = D σ y := by
     apply ContinuousLinearMap.ext

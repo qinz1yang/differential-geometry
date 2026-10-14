@@ -179,7 +179,7 @@ theorem exists_lipschitz_time_partial_tame_vector
           ‖gforce p‖ ≤ R / 4 := by
   set T₀ : ℝ := min τ (min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
     (((R / 4) / (2 * (D + 1))) ^ 2))) with hT₀def
-  have hD1 : 0 < D + 1 := by linarith
+  have hD1 : 0 < D + 1 := add_pos_of_nonneg_of_pos hD zero_lt_one
   have hT₀ : 0 < T₀ := by
     rw [hT₀def]
     refine lt_min hτ (lt_min one_pos (lt_min (by positivity) ?_))
@@ -200,20 +200,22 @@ theorem exists_lipschitz_time_partial_tame_vector
   have htime : ∀ᵐ t ∂(timeMeasure T), t ∈ Icc (0 : ℝ) τ := by
     filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
     exact ⟨ht.1, ht.2.trans hTτ⟩
-  obtain ⟨F, hLip, hF⟩ := exists_lipschitz_vector_fixed_forcing_of_tame hT hR.le
-    (show 0 ≤ R / 4 by positivity) Nfun A B C D hD hPR
+  obtain ⟨F, hLip, hF⟩ := exists_lipschitz_vector_fixed_forcing_of_tame
+    (I := I) (M := M) (g := g₀) (r := r) (s := s) (a := a) (ι := ι) hT hR.le
+    (div_nonneg hR.le (by norm_num : (0 : ℝ) ≤ 4)) Nfun A B C D hD hPR
     (fun p => by filter_upwards [htime] with t ht; exact hzero p t ht)
     (fun p => by filter_upwards [htime] with t ht; exact hsingle p t ht)
-    (fun p f hf => hNmeas p hTτ f hf) (by linarith) hstay K₀ K₁
+    (fun p f hf => hNmeas p hTτ f hf) (by linarith only [hκ]) hstay K₀ K₁
     (fun p q => by filter_upwards [htime] with t ht; exact hparam p q t ht)
+  have hcompact := DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
+    (I := I) (M := M) g₀ r s
   refine ⟨fun p => maximalRegularityDuhamelVectorMap hT
       (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g₀ r s (a + 2))) (F p),
     F, hLip, ?_, ?_⟩
   · apply LipschitzWith.of_dist_le_mul
     intro p q
     have hmap := maximalRegularityDuhamelVectorMap_dist_le hT
-      (DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
-        (I := I) (M := M) g₀ r s)
+      hcompact
       (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g₀ r s (a + 2))) (F p) (F q)
     exact hmap.trans (by simpa only [NNReal.coe_mul, NNReal.coe_ofNat, mul_assoc] using
       mul_le_mul_of_nonneg_left (hLip.dist_le_mul p q) (by norm_num : (0 : ℝ) ≤ 2))
@@ -221,11 +223,9 @@ theorem exists_lipschitz_time_partial_tame_vector
   obtain ⟨hbound, hstate, hforce⟩ := hF p
   refine ⟨rfl, hstate, hforce, ?_, ?_, ?_, hbound⟩
   · exact (maximalRegularityDuhamelVectorField_toFunL2 hT
-      (DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
-        (I := I) (M := M) g₀ r s) _ (F p)).symm
-  · rw [maximalRegularityDuhamelVectorMap_trace0, map_zero]
+      hcompact _ (F p)).symm
+  · exact (maximalRegularityDuhamelVectorMap_trace0 hT 0 (F p)).trans (map_zero _)
   · exact maximalRegularityDuhamelVectorMap_timeDeriv_eq hT
-      (DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
-        (I := I) (M := M) g₀ r s) _ (F p)
+      hcompact _ (F p)
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

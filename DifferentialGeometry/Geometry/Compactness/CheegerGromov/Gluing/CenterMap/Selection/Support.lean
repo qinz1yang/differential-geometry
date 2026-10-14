@@ -793,229 +793,231 @@ theorem MetricCompactnessAssumptions.exists_atom_support_fin
         inp.pack r hr
         (fun k => seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
         (U alpha) (aInf alpha) := by
-    intro alpha
-    let beta : ∀ k : Nat, (X.obj (Lphi.φ k)).M := fun k =>
-      seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
-    have hgpPhi (k : Nat) : ExponentialRadiusScaleAt (I := I)
-        inp.decay inp.D P Lphi inp.pack r k := by
-      have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
-      simpa only [ExponentialRadiusScaleAt, Lphi, phi, L0, Function.comp_apply,
-        NetLimitData.subseq_phi, NetLimitData.subseq_lamInf] using hk.2.1
-    have hUexpPhi (k : Nat) :
-        letI : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
-        letI : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
-        letI : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
-        letI : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
+    as_aux_lemma =>
+      intro alpha
+      let beta : ∀ k : Nat, (X.obj (Lphi.φ k)).M := fun k =>
+        seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
+      have hgpPhi (k : Nat) : ExponentialRadiusScaleAt (I := I)
+          inp.decay inp.D P Lphi inp.pack r k := by
+        have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
+        simpa only [ExponentialRadiusScaleAt, Lphi, phi, L0, Function.comp_apply,
+          NetLimitData.subseq_phi, NetLimitData.subseq_lamInf] using hk.2.1
+      have hUexpPhi (k : Nat) :
+          letI : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
+          letI : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
+          letI : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
+          letI : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
+            (X.obj (Lphi.φ k)).t2TangentBundle
+          U alpha ⊆ Metric.ball 0
+            (expMapC2Radius (I := I) (X.obj (Lphi.φ k)).metric (beta k)) := by
+        have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
+        simpa only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
+          seqCenterD_subseq] using (hk.1.1 alpha).2.1
+      have hsourcePhi (k : Nat) :
+          letI : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
+          letI : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
+          letI : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
+          letI : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
+            (X.obj (Lphi.φ k)).t2TangentBundle
+          Set.MapsTo
+            (fun z => expMapDiffeo (I := I) (X.obj (Lphi.φ k)).metric (beta k) z)
+            (U alpha) (Lphi.hatBall inp.decay inp.D P inp.pack r k alpha.1) := by
+        let : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
+        let : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
+        let : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
+        let : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
           (X.obj (Lphi.φ k)).t2TangentBundle
-        U alpha ⊆ Metric.ball 0
-          (expMapC2Radius (I := I) (X.obj (Lphi.φ k)).metric (beta k)) := by
-      have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
-      simpa only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
-        seqCenterD_subseq] using (hk.1.1 alpha).2.1
-    have hsourcePhi (k : Nat) :
-        letI : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
-        letI : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
-        letI : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
-        letI : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
-          (X.obj (Lphi.φ k)).t2TangentBundle
-        Set.MapsTo
-          (fun z => expMapDiffeo (I := I) (X.obj (Lphi.φ k)).metric (beta k) z)
-          (U alpha) (Lphi.hatBall inp.decay inp.D P inp.pack r k alpha.1) := by
-      let : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
-      let : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
-      let : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
-      let : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
-        (X.obj (Lphi.φ k)).t2TangentBundle
-      have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
-      intro z hz
-      have hout := ((hk.1.1 alpha).2.2 hz).1
-      simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hout ⊢
-      convert hout using 1
-      all_goals
-        simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
-          seqCenterD_subseq, NetLimitData.hatBall_subseq]
-      all_goals rfl
-    have hcoverPhi (k : Nat) :
-        letI : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
-        letI : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
-        letI : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
-        letI : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
-          (X.obj (Lphi.φ k)).t2TangentBundle
-        Set.MapsTo
-          (fun z => expMapDiffeo (I := I) (X.obj (Lphi.φ k)).metric (beta k) z)
-          (U alpha)
-          (⋃ gamma : Fin (inp.pack.A r),
-            Lphi.innerBall inp.decay inp.D P inp.pack r k gamma) := by
-      let : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
-      let : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
-      let : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
-      let : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
-        (X.obj (Lphi.φ k)).t2TangentBundle
-      have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
-      intro z hz
-      have hmem := (hk.1.1 alpha).2.2 hz
-      simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hmem ⊢
-      convert hmem.2 using 1
-      all_goals
-        simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
-          seqCenterD_subseq, NetLimitData.innerBall_subseq]
-      all_goals rfl
-    have hgPhi : MapCInfConvergenceOnCompacts Set.univ
-        (fun k _ gamma => normalCoordMetric (I := I) (X.obj (Lphi.φ k))
-          (seqCenterD inp.decay P Lphi k (gamma.1 : Nat)) 0) gInf := by
-      simpa only [Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
-        seqCenterD_subseq] using hg.comp_subseq (htau.comp hshift)
-    have hgU : MapCInfConvergenceOnCompacts (U alpha)
-        (fun k _ gamma => normalCoordMetric (I := I) (X.obj (Lphi.φ k))
-          (seqCenterD inp.decay P Lphi k (gamma.1 : Nat)) 0) gInf := by
-      intro K hK hKU p
-      exact hgPhi K hK (hKU.trans (Set.subset_univ (U alpha))) p
-    have hginfU : ContDiffOn Real (∞ : WithTop ℕ∞) gInf (U alpha) :=
-      hginf.mono (Set.subset_univ (U alpha))
-    have hJInf (target : InterSlot L inp.pack r alpha) :
-        ContDiffOn Real (∞ : WithTop ℕ∞) (Jinf alpha target) (U alpha) :=
-      (hspec (⟨alpha, target⟩ : PairSlot)).1.mono (hU8 alpha)
-    have hJConvergence (target : InterSlot L inp.pack r alpha) :
-        MapCInfConvergenceOnCompacts (U alpha)
-          (fun k => normalTransition (I := I) (X.obj (Lphi.φ k))
-            (beta k) (seqCenterD inp.decay P Lphi k (target.1.1 : Nat)))
-          (Jinf alpha target) := by
-      intro K hK hKU p
-      have hconv :=
-        (hspec (⟨alpha, target⟩ : PairSlot)).2.2.2.2.1.comp_subseq hshift
-          K hK (hKU.trans (hU8 alpha)) p
-      simpa only [Jinf, beta, Lphi, phi, L0, live0, NetLimitData.subseq_phi,
-        Function.comp_apply, seqCenterD_subseq, NetLimitData.subseq_lamInf] using hconv
-    have hJStage (target : InterSlot L inp.pack r alpha) (k : Nat) :
-        ContDiffOn Real (∞ : WithTop ℕ∞)
-          (normalTransition (I := I) (X.obj (Lphi.φ k))
-            (beta k) (seqCenterD inp.decay P Lphi k (target.1.1 : Nat)))
-          (U alpha) := by
-      have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
-      have hsmooth := (hk.2.2.1 (⟨alpha, target⟩ : PairSlot)).1.mono (hU8 alpha)
-      simpa only [beta, Lphi, phi, L0, live0, NetLimitData.subseq_phi,
-        Function.comp_apply, seqCenterD_subseq, NetLimitData.subseq_lamInf] using hsmooth
-    have hOverlap (target : InterSlot L inp.pack r alpha) (k : Nat) :
-        NormalOverlapOn (I := I) (X.obj (Lphi.φ k))
-          (beta k) (seqCenterD inp.decay P Lphi k (target.1.1 : Nat))
-          (U alpha) := by
-      have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
-      have hover := (hk.2.2.1 (⟨alpha, target⟩ : PairSlot)).2
-      change NormalOverlapOn (I := I) (X.obj (L.φ (psi (tau (shift k)))))
-        (seqCenterD inp.decay P L (psi (tau (shift k))) (alpha.1 : Nat))
-        (seqCenterD inp.decay P L (psi (tau (shift k))) (target.1.1 : Nat))
-        (U alpha)
-      intro z hz
-      exact hover z (hU8 alpha hz)
-    have hatom (gamma : Fin (inp.pack.A r)) :
-        MapCInfConvergenceOnCompacts (U alpha)
-          (fun k => seqAtomChart (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
-            beta gamma k) (aInf alpha gamma) := by
-      by_cases htarget : ∃ target : InterSlot L inp.pack r alpha,
-          target.1.1 = gamma
-      · let target := Classical.choose htarget
-        have hslot : target.1.1 = gamma := Classical.choose_spec htarget
-        have hgamma : Lphi.alive (gamma : Nat) = true := by
-          simpa only [Lphi, NetLimitData.subseq, hslot] using target.1.2
-        have hraw := quadPiBump_convergence (hUopen alpha) hgU (hJConvergence target)
-          (fun _ => contDiffOn_const) hginfU (hJStage target) (hJInf target)
-          target.1 (gluingBump (L.lamInf (gamma : Nat))
-            (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat))))
-          (gluingBump (L.lamInf (gamma : Nat))
-            (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat)))).contDiff
-        have hstep : MapCInfConvergenceOnCompacts (U alpha)
-            (fun k => gluingAtomChart (I := I) (X.obj (Lphi.φ k)) (beta k)
-              (seqCenterD inp.decay P Lphi k (gamma : Nat))
-              (L.lamInf (gamma : Nat))
-              (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat))))
-            (aInf alpha gamma) := by
-          refine hraw.congr (hUopen alpha) (fun k z hz => ?_) (fun z _hz => ?_)
-          · simpa only [gluingAtomChart, gluingAtomOn, c2_radius_normal_ball_chart_apply, hslot] using
-              (gluingAtom_expMapDiffeo_apply (I := I) (X.obj (Lphi.φ k)) (beta k)
-                (seqCenterD inp.decay P Lphi k (target.1.1 : Nat))
-                (L.lamInf (gamma : Nat))
-                (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat)))
-                ((hOverlap target k) z hz).2)
-          · simp only [aInf, dite_eq_left htarget, target]
-        exact seqAtom_live_convergence (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
-          hgpPhi beta gamma (hUopen alpha) hgamma (by
-            simpa only [Lphi, NetLimitData.subseq_lamInf] using hstep)
-      · cases hgamma : L.alive (gamma : Nat) with
-        | false =>
-            have hgammaPhi : Lphi.alive (gamma : Nat) = false := by
-              simpa only [Lphi, NetLimitData.subseq] using hgamma
-            simpa only [aInf, dite_eq_right htarget] using
-              (seqAtom_dead_convergence (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
-                beta gamma (hUopen alpha) hgammaPhi)
-        | true =>
-            rcases hstable (alpha.1 : Nat) (gamma : Nat) with hinter | hdisjoint
-            · exact (htarget
-                ⟨⟨⟨gamma, hgamma⟩, hinter⟩, rfl⟩).elim
-            · have hdisjointPhi : ∀ᶠ k in Filter.atTop,
-                  ¬ BInter inp.decay inp.D P Lphi.lamInf
-                    (alpha.1 : Nat) (gamma : Nat) (Lphi.φ k) := by
-                simpa only [Lphi, NetLimitData.subseq_phi, Function.comp_apply,
-                  NetLimitData.subseq_lamInf] using
-                    hphi.tendsto_atTop.eventually hdisjoint
-              have hsourceTail : ∀ᶠ k in Filter.atTop,
-                  letI : TopologicalSpace (X.obj (Lphi.φ k)).M :=
-                    (X.obj (Lphi.φ k)).topology
-                  letI : ChartedSpace H (X.obj (Lphi.φ k)).M :=
-                    (X.obj (Lphi.φ k)).charted
-                  letI : IsManifold I ∞ (X.obj (Lphi.φ k)).M :=
-                    (X.obj (Lphi.φ k)).smooth
-                  letI : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
-                    (X.obj (Lphi.φ k)).t2TangentBundle
-                  Set.MapsTo
-                    (fun z => expMapDiffeo (I := I) (X.obj (Lphi.φ k)).metric
-                      (beta k) z)
-                    (U alpha)
-                    (Lphi.hatBall inp.decay inp.D P inp.pack r k alpha.1) :=
-                Filter.Eventually.of_forall hsourcePhi
-              simpa only [aInf, dite_eq_right htarget] using
-                (atom_disjoint_convergence (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
-                  beta alpha.1 gamma (hUopen alpha) hsourceTail
-                  hdisjointPhi)
-    have hdead (gamma : Fin (inp.pack.A r))
-        (hgamma : Lphi.alive (gamma : Nat) = false) :
-        aInf alpha gamma = 0 := by
-      have hnone : ¬ ∃ target : InterSlot L inp.pack r alpha,
-          target.1.1 = gamma := by
-        rintro ⟨target, hslot⟩
-        have htrue : Lphi.alive (gamma : Nat) = true := by
-          simpa only [Lphi, NetLimitData.subseq, hslot] using target.1.2
-        rw [hgamma] at htrue
-        contradiction
-      simp only [aInf, dite_eq_right hnone]
-      rfl
-    have hatomSmooth (k : Nat) (gamma : Fin (inp.pack.A r)) :
-        ContDiffOn Real (∞ : WithTop ℕ∞)
-          (seqAtomChart (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
-            beta gamma k) (U alpha) :=
-      seqAtomChart_smooth (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r k
-        (hgpPhi k) beta gamma (hUexpPhi k)
-    have hatomInfSmooth (gamma : Fin (inp.pack.A r)) :
-        ContDiffOn Real (∞ : WithTop ℕ∞) (aInf alpha gamma) (U alpha) := by
-      by_cases htarget : ∃ target : InterSlot L inp.pack r alpha,
-          target.1.1 = gamma
-      · let target := Classical.choose htarget
-        have hquad : ContDiffOn Real (∞ : WithTop ℕ∞)
-            (fun z => gInf z target.1 (Jinf alpha target z)
-              (Jinf alpha target z)) (U alpha) :=
-          ((contDiffOn_pi.mp hginfU target.1).clm_apply (hJInf target)).clm_apply
-            (hJInf target)
-        refine ContDiffOn.congr
-          ((gluingBump (L.lamInf (gamma : Nat))
-            (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat)))).contDiff.comp_contDiffOn
-              hquad) ?_
+        have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
         intro z hz
-        simp only [aInf, dite_eq_left htarget, target, Function.comp_apply]
-      · simpa only [aInf, dite_eq_right htarget] using
-          (contDiffOn_const : ContDiffOn Real (∞ : WithTop ℕ∞)
-            (fun _ : E => (0 : Real)) (U alpha))
-    exact HasAtomWeightLim.of_atoms (I := I) inp.divisor_pos P Lphi inp.realizes inp.pack
-      r hr beta (U alpha) (hUopen alpha) hcoverPhi (aInf alpha)
-      hdead hatom hatomSmooth hatomInfSmooth
+        have hout := ((hk.1.1 alpha).2.2 hz).1
+        simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hout ⊢
+        convert hout using 1
+        all_goals
+          simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
+            seqCenterD_subseq, NetLimitData.hatBall_subseq]
+        all_goals rfl
+      have hcoverPhi (k : Nat) :
+          letI : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
+          letI : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
+          letI : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
+          letI : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
+            (X.obj (Lphi.φ k)).t2TangentBundle
+          Set.MapsTo
+            (fun z => expMapDiffeo (I := I) (X.obj (Lphi.φ k)).metric (beta k) z)
+            (U alpha)
+            (⋃ gamma : Fin (inp.pack.A r),
+              Lphi.innerBall inp.decay inp.D P inp.pack r k gamma) := by
+        let : TopologicalSpace (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).topology
+        let : ChartedSpace H (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).charted
+        let : IsManifold I ∞ (X.obj (Lphi.φ k)).M := (X.obj (Lphi.φ k)).smooth
+        let : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
+          (X.obj (Lphi.φ k)).t2TangentBundle
+        have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
+        intro z hz
+        have hmem := (hk.1.1 alpha).2.2 hz
+        simp only [← c2_radius_normal_ball_chart_apply (I := I)] at hmem ⊢
+        convert hmem.2 using 1
+        all_goals
+          simp only [beta, Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
+            seqCenterD_subseq, NetLimitData.innerBall_subseq]
+        all_goals rfl
+      have hgPhi : MapCInfConvergenceOnCompacts Set.univ
+          (fun k _ gamma => normalCoordMetric (I := I) (X.obj (Lphi.φ k))
+            (seqCenterD inp.decay P Lphi k (gamma.1 : Nat)) 0) gInf := by
+        simpa only [Lphi, phi, NetLimitData.subseq_phi, Function.comp_apply,
+          seqCenterD_subseq] using hg.comp_subseq (htau.comp hshift)
+      have hgU : MapCInfConvergenceOnCompacts (U alpha)
+          (fun k _ gamma => normalCoordMetric (I := I) (X.obj (Lphi.φ k))
+            (seqCenterD inp.decay P Lphi k (gamma.1 : Nat)) 0) gInf := by
+        intro K hK hKU p
+        exact hgPhi K hK (hKU.trans (Set.subset_univ (U alpha))) p
+      have hginfU : ContDiffOn Real (∞ : WithTop ℕ∞) gInf (U alpha) :=
+        hginf.mono (Set.subset_univ (U alpha))
+      have hJInf (target : InterSlot L inp.pack r alpha) :
+          ContDiffOn Real (∞ : WithTop ℕ∞) (Jinf alpha target) (U alpha) :=
+        (hspec (⟨alpha, target⟩ : PairSlot)).1.mono (hU8 alpha)
+      have hJConvergence (target : InterSlot L inp.pack r alpha) :
+          MapCInfConvergenceOnCompacts (U alpha)
+            (fun k => normalTransition (I := I) (X.obj (Lphi.φ k))
+              (beta k) (seqCenterD inp.decay P Lphi k (target.1.1 : Nat)))
+            (Jinf alpha target) := by
+        intro K hK hKU p
+        have hconv :=
+          (hspec (⟨alpha, target⟩ : PairSlot)).2.2.2.2.1.comp_subseq hshift
+            K hK (hKU.trans (hU8 alpha)) p
+        simpa only [Jinf, beta, Lphi, phi, L0, live0, NetLimitData.subseq_phi,
+          Function.comp_apply, seqCenterD_subseq, NetLimitData.subseq_lamInf] using hconv
+      have hJStage (target : InterSlot L inp.pack r alpha) (k : Nat) :
+          ContDiffOn Real (∞ : WithTop ℕ∞)
+            (normalTransition (I := I) (X.obj (Lphi.φ k))
+              (beta k) (seqCenterD inp.decay P Lphi k (target.1.1 : Nat)))
+            (U alpha) := by
+        have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
+        have hsmooth := (hk.2.2.1 (⟨alpha, target⟩ : PairSlot)).1.mono (hU8 alpha)
+        simpa only [beta, Lphi, phi, L0, live0, NetLimitData.subseq_phi,
+          Function.comp_apply, seqCenterD_subseq, NetLimitData.subseq_lamInf] using hsmooth
+      have hOverlap (target : InterSlot L inp.pack r alpha) (k : Nat) :
+          NormalOverlapOn (I := I) (X.obj (Lphi.φ k))
+            (beta k) (seqCenterD inp.decay P Lphi k (target.1.1 : Nat))
+            (U alpha) := by
+        have hk := hN (shift k) (by simpa only [shift] using Nat.le_add_left N k)
+        have hover := (hk.2.2.1 (⟨alpha, target⟩ : PairSlot)).2
+        change NormalOverlapOn (I := I) (X.obj (L.φ (psi (tau (shift k)))))
+          (seqCenterD inp.decay P L (psi (tau (shift k))) (alpha.1 : Nat))
+          (seqCenterD inp.decay P L (psi (tau (shift k))) (target.1.1 : Nat))
+          (U alpha)
+        intro z hz
+        exact hover z (hU8 alpha hz)
+      have hatom (gamma : Fin (inp.pack.A r)) :
+          MapCInfConvergenceOnCompacts (U alpha)
+            (fun k => seqAtomChart (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
+              beta gamma k) (aInf alpha gamma) := by
+        as_aux_lemma =>
+          by_cases htarget : ∃ target : InterSlot L inp.pack r alpha,
+              target.1.1 = gamma
+          · let target := Classical.choose htarget
+            have hslot : target.1.1 = gamma := Classical.choose_spec htarget
+            have hgamma : Lphi.alive (gamma : Nat) = true := by
+              simpa only [Lphi, NetLimitData.subseq, hslot] using target.1.2
+            have hraw := quadPiBump_convergence (hUopen alpha) hgU (hJConvergence target)
+              (fun _ => contDiffOn_const) hginfU (hJStage target) (hJInf target)
+              target.1 (gluingBump (L.lamInf (gamma : Nat))
+                (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat))))
+              (gluingBump (L.lamInf (gamma : Nat))
+                (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat)))).contDiff
+            have hstep : MapCInfConvergenceOnCompacts (U alpha)
+                (fun k => gluingAtomChart (I := I) (X.obj (Lphi.φ k)) (beta k)
+                  (seqCenterD inp.decay P Lphi k (gamma : Nat))
+                  (L.lamInf (gamma : Nat))
+                  (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat))))
+                (aInf alpha gamma) := by
+              refine hraw.congr (hUopen alpha) (fun k z hz => ?_) (fun z _hz => ?_)
+              · simpa only [gluingAtomChart, gluingAtomOn, c2_radius_normal_ball_chart_apply, hslot] using
+                  (gluingAtom_expMapDiffeo_apply (I := I) (X.obj (Lphi.φ k)) (beta k)
+                    (seqCenterD inp.decay P Lphi k (target.1.1 : Nat))
+                    (L.lamInf (gamma : Nat))
+                    (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat)))
+                    ((hOverlap target k) z hz).2)
+              · simp only [aInf, dite_eq_left htarget, target]
+            exact seqAtom_live_convergence (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
+              hgpPhi beta gamma (hUopen alpha) hgamma (by
+                simpa only [Lphi, NetLimitData.subseq_lamInf] using hstep)
+          · cases hgamma : L.alive (gamma : Nat) with
+            | false =>
+                have hgammaPhi : Lphi.alive (gamma : Nat) = false := by
+                  simpa only [Lphi, NetLimitData.subseq] using hgamma
+                simpa only [aInf, dite_eq_right htarget] using
+                  (seqAtom_dead_convergence (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
+                    beta gamma (hUopen alpha) hgammaPhi)
+            | true =>
+                rcases hstable (alpha.1 : Nat) (gamma : Nat) with hinter | hdisjoint
+                · exact (htarget
+                    ⟨⟨⟨gamma, hgamma⟩, hinter⟩, rfl⟩).elim
+                · have hdisjointPhi : ∀ᶠ k in Filter.atTop,
+                      ¬ BInter inp.decay inp.D P Lphi.lamInf
+                        (alpha.1 : Nat) (gamma : Nat) (Lphi.φ k) := by
+                    simpa only [Lphi, NetLimitData.subseq_phi, Function.comp_apply,
+                      NetLimitData.subseq_lamInf] using
+                        hphi.tendsto_atTop.eventually hdisjoint
+                  have hsourceTail : ∀ᶠ k in Filter.atTop,
+                      letI : TopologicalSpace (X.obj (Lphi.φ k)).M :=
+                        (X.obj (Lphi.φ k)).topology
+                      letI : ChartedSpace H (X.obj (Lphi.φ k)).M :=
+                        (X.obj (Lphi.φ k)).charted
+                      letI : IsManifold I ∞ (X.obj (Lphi.φ k)).M :=
+                        (X.obj (Lphi.φ k)).smooth
+                      letI : T2Space (TangentBundle I (X.obj (Lphi.φ k)).M) :=
+                        (X.obj (Lphi.φ k)).t2TangentBundle
+                      Set.MapsTo
+                        (fun z => expMapDiffeo (I := I) (X.obj (Lphi.φ k)).metric
+                          (beta k) z)
+                        (U alpha)
+                        (Lphi.hatBall inp.decay inp.D P inp.pack r k alpha.1) :=
+                    Filter.Eventually.of_forall hsourcePhi
+                  simpa only [aInf, dite_eq_right htarget] using
+                    (atom_disjoint_convergence (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
+                      beta alpha.1 gamma (hUopen alpha) hsourceTail
+                      hdisjointPhi)
+      have hdead (gamma : Fin (inp.pack.A r))
+          (hgamma : Lphi.alive (gamma : Nat) = false) :
+          aInf alpha gamma = 0 := by
+        have hnone : ¬ ∃ target : InterSlot L inp.pack r alpha,
+            target.1.1 = gamma := by
+          rintro ⟨target, hslot⟩
+          have htrue : Lphi.alive (gamma : Nat) = true := by
+            simpa only [Lphi, NetLimitData.subseq, hslot] using target.1.2
+          rw [hgamma] at htrue
+          contradiction
+        simp only [aInf, dite_eq_right hnone]
+        rfl
+      have hatomSmooth (k : Nat) (gamma : Fin (inp.pack.A r)) :
+          ContDiffOn Real (∞ : WithTop ℕ∞)
+            (seqAtomChart (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r
+              beta gamma k) (U alpha) :=
+        seqAtomChart_smooth (I := I) inp.decay inp.divisor_pos P Lphi inp.pack r k
+          (hgpPhi k) beta gamma (hUexpPhi k)
+      have hatomInfSmooth (gamma : Fin (inp.pack.A r)) :
+          ContDiffOn Real (∞ : WithTop ℕ∞) (aInf alpha gamma) (U alpha) := by
+        by_cases htarget : ∃ target : InterSlot L inp.pack r alpha,
+            target.1.1 = gamma
+        · let target := Classical.choose htarget
+          have hquad : ContDiffOn Real (∞ : WithTop ℕ∞)
+              (fun z => gInf z target.1 (Jinf alpha target z)
+                (Jinf alpha target z)) (U alpha) :=
+            ((contDiffOn_pi.mp hginfU target.1).clm_apply (hJInf target)).clm_apply
+              (hJInf target)
+          refine ContDiffOn.congr
+            ((gluingBump (L.lamInf (gamma : Nat))
+              (inp.decay.lambda_pos inp.divisor_pos (L.rInf (gamma : Nat)))).contDiff.comp_contDiffOn
+                hquad) ?_
+          intro z hz
+          simp only [aInf, dite_eq_left htarget, target, Function.comp_apply]
+        · simpa only [aInf, dite_eq_right htarget] using
+            (contDiffOn_const : ContDiffOn Real (∞ : WithTop ℕ∞)
+              (fun _ : E => (0 : Real)) (U alpha))
+      exact HasAtomWeightLim.of_atoms (I := I) inp.divisor_pos P Lphi inp.realizes inp.pack
+        r hr beta (U alpha) (hUopen alpha) hcoverPhi (aInf alpha)
+        hdead hatom hatomSmooth hatomInfSmooth
   refine ⟨phi, hphi, U, C0, C1, aInf, Jinf, Jbarinf, ?_⟩
   dsimp only
   refine ⟨hUopen, hU8, hC0, hC1, hC01, hC1U, hC0convex, hC0zero,

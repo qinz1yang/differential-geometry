@@ -549,6 +549,51 @@ theorem tendsto_timeL2_scalarHs_composition_firstJet_timeShift
     rw [hqt]
     exact ht
 
+private theorem forall_ite_four
+    {X S V W A : Type*} (good : X → Prop) [DecidablePred good]
+    (s : X → S) (s₀ : S) (v : X → V) (v₀ : V)
+    (w : X → W) (w₀ : W) (a : X → A) (a₀ : A)
+    (P : S → V → W → A → Prop)
+    (h : ∀ x, good x → P (s x) (v x) (w x) (a x))
+    (h₀ : P s₀ v₀ w₀ a₀) :
+    ∀ x, P (if good x then s x else s₀) (if good x then v x else v₀)
+      (if good x then w x else w₀) (if good x then a x else a₀) := by
+  intro x
+  by_cases hx : good x
+  · simpa only [ite_eq_left hx] using h x hx
+  · simpa only [ite_eq_right hx] using h₀
+
+private theorem tendsto_of_eventually_four
+    {X S V W A : Type*} [TopologicalSpace S] [TopologicalSpace V]
+    [TopologicalSpace W] [TopologicalSpace A] {l : Filter X}
+    (good : X → Prop) [DecidablePred good] (hg : ∀ᶠ x in l, good x)
+    (s : X → S) (s₀ : S) (v : X → V) (v₀ : V)
+    (w : X → W) (w₀ : W) (a : X → A) (a₀ : A)
+    (hs : Tendsto s l (𝓝 s₀)) (hv : Tendsto v l (𝓝 v₀))
+    (hw : Tendsto w l (𝓝 w₀)) (P : S → V → W → A → Prop)
+    (hP : ∀ x, good x → P (s x) (v x) (w x) (a x))
+    (hP₀ : P s₀ v₀ w₀ a₀)
+    (hmain : ∀ sc vc wc bc,
+      Tendsto sc l (𝓝 s₀) → Tendsto vc l (𝓝 v₀) → Tendsto wc l (𝓝 w₀) →
+      (∀ x, P (sc x) (vc x) (wc x) (bc x)) → Tendsto bc l (𝓝 a₀)) :
+    Tendsto a l (𝓝 a₀) := by
+  let sc := fun x => if good x then s x else s₀
+  let vc := fun x => if good x then v x else v₀
+  let wc := fun x => if good x then w x else w₀
+  let bc := fun x => if good x then a x else a₀
+  have hsEq : s =ᶠ[l] sc := hg.mono fun x hx =>
+    (show sc x = s x from ite_eq_left hx).symm
+  have hvEq : v =ᶠ[l] vc := hg.mono fun x hx =>
+    (show vc x = v x from ite_eq_left hx).symm
+  have hwEq : w =ᶠ[l] wc := hg.mono fun x hx =>
+    (show wc x = w x from ite_eq_left hx).symm
+  have haEq : bc =ᶠ[l] a := hg.mono fun x hx =>
+    (show bc x = a x from ite_eq_left hx)
+  have hc : Tendsto bc l (𝓝 a₀) := hmain sc vc wc bc
+    (hs.congr' hsEq) (hv.congr' hvEq) (hw.congr' hwEq)
+    (forall_ite_four good s s₀ v v₀ w w₀ a a₀ P hP hP₀)
+  exact hc.congr' haEq
+
 private theorem tendsto_timeL2_scalarHs_composition_firstJet_timeShift_of_eventually
     {X ι : Type*} [Fintype ι] {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
@@ -599,29 +644,22 @@ private theorem tendsto_timeL2_scalarHs_composition_firstJet_timeShift_of_eventu
   let fc := fun x => if good x then f x else f₀
   let uc := fun x => if good x then u x else u₀
   let ac := fun x => if good x then a x else a₀
-  have hσEq : σ =ᶠ[l] σc := hg.mono fun x hx => by simp only [σc, ite_eq_left hx]
-  have hfEq : f =ᶠ[l] fc := hg.mono fun x hx => by simp only [fc, ite_eq_left hx]
-  have huEq : u =ᶠ[l] uc := hg.mono fun x hx => by simp only [uc, ite_eq_left hx]
-  have haEq : ac =ᶠ[l] a := hg.mono fun x hx => by simp only [ac, ite_eq_left hx]
-  have hc : Tendsto ac l (𝓝 a₀) := by
-    apply tendsto_timeL2_scalarHs_composition_firstJet_timeShift
-      g k T σc σ₀ (hσ.congr' hσEq) F hF hU hK hKU R
-      fc f₀ uc u₀ ac a₀ (hf.congr' hfEq) (hu.congr' huEq)
-    · intro x
-      by_cases hx : good x
-      · simpa only [σc, fc, uc, ite_eq_left hx] using hx.1
-      · simpa only [σc, fc, uc, ite_eq_right hx] using hRange₀
-    · exact hRange₀.mono fun t ht => ht.trans hKU
-    · intro x
-      by_cases hx : good x
-      · simpa only [σc, fc, uc, ite_eq_left hx] using hx.2.1
-      · simpa only [σc, fc, uc, ite_eq_right hx] using hBound₀
-    · intro x
-      by_cases hx : good x
-      · simpa only [σc, fc, uc, ac, ite_eq_left hx] using hx.2.2
-      · simpa only [σc, fc, uc, ac, ite_eq_right hx] using hEval₀
-    · exact hEval₀
-  exact hc.congr' haEq
+  exact tendsto_of_eventually_four good hg σ σ₀ f f₀ u u₀ a a₀ hσ hf hu
+    (fun s v w b =>
+      (∀ᵐ t ∂timeMeasure T,
+        range (scalarH1PiToContinuous g (Q (H (s + t, v + w t)))) ⊆ K) ∧
+      (∀ᵐ t ∂timeMeasure T, (∑ i, ‖A (H (s + t, v + w t) i)‖) ≤ R) ∧
+      (∀ᵐ t ∂timeMeasure T, ∀ z, scalarH1ToContinuous g (J (b t)) z =
+        F (scalarH1PiToContinuous g (Q (H (s + t, v + w t))) z)))
+    (fun x hx => hx) ⟨hRange₀, hBound₀, hEval₀⟩ (by
+      intro sc vc wc bc hsc hvc hwc hcond
+      exact tendsto_timeL2_scalarHs_composition_firstJet_timeShift
+        g k T sc σ₀ hsc F hF hU hK hKU R
+        vc f₀ wc u₀ bc a₀ hvc hwc
+        (fun x => (hcond x).1)
+        (hRange₀.mono fun t ht => ht.trans hKU)
+        (fun x => (hcond x).2.1)
+        (fun x => (hcond x).2.2) hEval₀)
 
 private theorem exists_eventually_firstJet_lower_order_bound_timeShift
     {X ι : Type*} [Fintype ι] {l : Filter X}

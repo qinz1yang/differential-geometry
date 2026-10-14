@@ -248,6 +248,40 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
   change inner ℝ (eI.symm v) (eI.symm w) = _
   rw [← eI.inner_map_map, eI.apply_symm_apply, eI.apply_symm_apply]
 
+private theorem fderiv_norm_eq_of_isometric_lift_LFR54Q0
+    (g : SmoothRiemannianMetric (𝓡 2) S) {c : E2 → S}
+    (hcloc : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ c)
+    (hciso : ∀ y v w : E2,
+      g.inner (c y) (mfderiv (𝓡 2) (𝓡 2) c y v) (mfderiv (𝓡 2) (𝓡 2) c y w) = ⟪v, w⟫_ℝ)
+    {τ : S → S} (hτ : ContMDiff (𝓡 2) (𝓡 2) ∞ τ)
+    (hτiso : ∀ x (v w : TangentSpace (𝓡 2) x),
+      g.inner (τ x) (mfderiv (𝓡 2) (𝓡 2) τ x v) (mfderiv (𝓡 2) (𝓡 2) τ x w) = g.inner x v w)
+    {σ : E2 → E2} (hσs : ContMDiff (𝓡 2) 𝓘(ℝ, E2) ∞ σ)
+    (hσ : ∀ y, c (σ y) = τ (c y)) : ∀ y v, ‖fderiv ℝ σ y v‖ = ‖v‖ := by
+  have hchain : ∀ y v, mfderiv (𝓡 2) (𝓡 2) c (σ y) (fderiv ℝ σ y v) =
+      mfderiv (𝓡 2) (𝓡 2) τ (c y) (mfderiv (𝓡 2) (𝓡 2) c y v) := by
+    intro y v
+    have h1 := mfderiv_comp_apply (x := y) ((hcloc.contMDiff (σ y)).mdifferentiableAt (by simp))
+      ((hσs y).mdifferentiableAt (by simp)) v
+    have h2 := mfderiv_comp_apply (x := y) ((hτ (c y)).mdifferentiableAt (by simp))
+      ((hcloc.contMDiff y).mdifferentiableAt (by simp)) v
+    have hcomp : c ∘ σ = τ ∘ c := funext hσ
+    rw [hcomp] at h1
+    have h3 : mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, E2) σ y = fderiv ℝ σ y := by rw [mfderiv_eq_fderiv]; rfl
+    rw [← h3]
+    exact h1.symm.trans h2
+  have key : ∀ (q q' : S) (a b a' b' : E2), q = q' → a = a' → b = b' →
+      g.inner q a b = g.inner q' a' b' := by
+    rintro q q' a b a' b' rfl rfl rfl
+    rfl
+  intro y v
+  have hin : ⟪fderiv ℝ σ y v, fderiv ℝ σ y v⟫_ℝ = ⟪v, v⟫_ℝ := by
+    rw [← hciso (σ y) (fderiv ℝ σ y v) (fderiv ℝ σ y v), ← hciso y v v,
+      ← hτiso (c y) (mfderiv (𝓡 2) (𝓡 2) c y v) (mfderiv (𝓡 2) (𝓡 2) c y v)]
+    exact key _ _ _ _ _ _ (hσ y) (hchain y v) (hchain y v)
+  rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at hin
+  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hin
+
 /-- **G3 (T6).** A free orientation-reversing isometric involution of a compact connected oriented
 surface with a smooth flat metric is conjugate to the Klein deck map `(x, y) ↦ (x + ½, -y)` of
 `ℝ²/ℤ²`. -/
@@ -307,30 +341,8 @@ theorem exists_klein_diffeomorph_of_flat_involution (o : SmoothOrientation (𝓡
     (contMDiff_iff_contDiff.mp hσs).differentiable (by simp)
   have hψd : Differentiable ℝ ψ := fun y =>
     (hσd (y - l₀)).comp y (differentiableAt_id.sub_const l₀)
-  have hchain : ∀ y v, mfderiv (𝓡 2) (𝓡 2) c (σ y) (fderiv ℝ σ y v) =
-      mfderiv (𝓡 2) (𝓡 2) τ (c y) (mfderiv (𝓡 2) (𝓡 2) c y v) := by
-    intro y v
-    have h1 := mfderiv_comp_apply (x := y) ((hcloc.contMDiff (σ y)).mdifferentiableAt (by simp))
-      ((hσs y).mdifferentiableAt (by simp)) v
-    have h2 := mfderiv_comp_apply (x := y) ((hτ (c y)).mdifferentiableAt (by simp))
-      ((hcloc.contMDiff y).mdifferentiableAt (by simp)) v
-    have hcomp : c ∘ σ = τ ∘ c := funext hσ
-    rw [hcomp] at h1
-    have h3 : mfderiv 𝓘(ℝ, E2) 𝓘(ℝ, E2) σ y = fderiv ℝ σ y := by rw [mfderiv_eq_fderiv]; rfl
-    rw [← h3]
-    exact h1.symm.trans h2
-  have key : ∀ (q q' : S) (a b a' b' : E2), q = q' → a = a' → b = b' →
-      g.inner q a b = g.inner q' a' b' := by
-    rintro q q' a b a' b' rfl rfl rfl
-    rfl
-  have hσn : ∀ y v, ‖fderiv ℝ σ y v‖ = ‖v‖ := by
-    intro y v
-    have hin : ⟪fderiv ℝ σ y v, fderiv ℝ σ y v⟫_ℝ = ⟪v, v⟫_ℝ := by
-      rw [← hciso (σ y) (fderiv ℝ σ y v) (fderiv ℝ σ y v), ← hciso y v v,
-        ← hτiso (c y) (mfderiv (𝓡 2) (𝓡 2) c y v) (mfderiv (𝓡 2) (𝓡 2) c y v)]
-      exact key _ _ _ _ _ _ (hσ y) (hchain y v) (hchain y v)
-    rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at hin
-    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hin
+  have hσn : ∀ y v, ‖fderiv ℝ σ y v‖ = ‖v‖ :=
+    fderiv_norm_eq_of_isometric_lift_LFR54Q0 g hcloc hciso hτ hτiso hσs hσ
   have hψn : ∀ y v, ‖fderiv ℝ ψ y v‖ = ‖v‖ := by
     intro y v
     have h : fderiv ℝ ψ y = fderiv ℝ σ (y - l₀) := fderiv_comp_sub (f := σ) l₀

@@ -82,6 +82,32 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 theorem stageDomain_one_BPE (Δ : ℝ) : stageDomain_BIF Δ 1 = 20 * Δ :=
   rfl
 
+private theorem edge_localization_coordinates_BPE {Δ r R u v c : ℝ}
+    (hΔ1 : 1 ≤ Δ) (hr : 0 < r) (hR : R < 1 / 100) (hu : |u| ≤ 7 * Δ)
+    (hblock : r * dist (WithLp.toLp 2 (c • planeAxis v, c))
+      (WithLp.toLp 2 (planeAxis u, (1 : ℝ))) ≤ R * r) :
+    c ≠ 0 ∧ |v| ≤ 8 * Δ := by
+  have hd : dist (WithLp.toLp 2 (c • planeAxis v, c))
+      (WithLp.toLp 2 (planeAxis u, (1 : ℝ))) < 1 / 100 := by
+    have h : r * dist (WithLp.toLp 2 (c • planeAxis v, c))
+        (WithLp.toLp 2 (planeAxis u, (1 : ℝ))) < r * (1 / 100) :=
+      hblock.trans_lt ((mul_lt_mul_of_pos_right hR hr).trans_eq (mul_comm _ _))
+    exact lt_of_mul_lt_mul_left h hr.le
+  have hA : ‖planeAxis u‖ ≤ 7 * Δ := by
+    rw [norm_planeAxis]
+    exact hu
+  obtain ⟨hc, hv⟩ := norm_coordinate_sub_lt_of_block_dist (by norm_num) (by norm_num) hA hd
+  rw [← map_sub, norm_planeAxis] at hv
+  refine ⟨?_, ?_⟩
+  · intro h
+    rw [h] at hc
+    norm_num at hc
+  · have h1 := abs_sub_abs_le_abs_sub v u
+    have h2 : (1 + 7 * Δ) * (1 / 100) / (1 - 1 / 100) ≤ Δ := by
+      rw [div_le_iff₀ (by norm_num)]
+      linarith only [hΔ1]
+    linarith only [h1, hv, hu, h2]
+
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -172,37 +198,17 @@ theorem edge_localization_BPE (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1
   let _ := S.completion.complete
   have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   have hrj := S.rho_pos j.1
-  have hcp := S.edge_cutoff_eq_one_BPE hΔ j hd
-    (by linarith only [hη, hΔ]) (by linarith only [ht, hΔ])
+  have h78 : 7 * Δ ≤ 8 * Δ :=
+    mul_le_mul_of_nonneg_right (by norm_num : (7 : ℝ) ≤ 8) hΔ.le
+  have hcp := S.edge_cutoff_eq_one_BPE hΔ j hd (hη.trans h78) (ht.trans h78)
   have hblk := norm_inl_sub_le_augIntProj_BPS
     ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))
     ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p.val)) (.inr (.inr (.inl j)))
   rw [S.edgeBlock_stageOne_BPE j q, S.edgeBlock_stageOne_BPE j p, hcp, ← dist_eq_norm,
     dist_block_scale_GAF hrj, one_smul] at hblk
-  have hd1 : dist (WithLp.toLp 2 (S.family.edgeB.cutoff_BAUGA j.1 q •
-      planeAxis (S.edgeEta_BIF j.1 q), S.family.edgeB.cutoff_BAUGA j.1 q))
-      (WithLp.toLp 2 (planeAxis (S.edgeEta_BIF j.1 p), (1 : ℝ))) < 1 / 100 := by
-    have h := hblk.trans hpq
-    have h' : S.rho j.1 * dist (WithLp.toLp 2 (S.family.edgeB.cutoff_BAUGA j.1 q •
-        planeAxis (S.edgeEta_BIF j.1 q), S.family.edgeB.cutoff_BAUGA j.1 q))
-        (WithLp.toLp 2 (planeAxis (S.edgeEta_BIF j.1 p), (1 : ℝ))) < S.rho j.1 * (1 / 100) := by
-      exact h.trans_lt (by simpa only [mul_comm] using mul_lt_mul_of_pos_right hR hrj)
-    exact lt_of_mul_lt_mul_left h' hrj.le
-  have hA : ‖planeAxis (S.edgeEta_BIF j.1 p)‖ ≤ 7 * Δ := by
-    rw [norm_planeAxis]; exact hη
-  obtain ⟨hζ, hv⟩ := norm_coordinate_sub_lt_of_block_dist (by norm_num) (by norm_num) hA hd1
-  rw [← map_sub, norm_planeAxis] at hv
-  have hcq : S.family.edgeB.cutoff_BAUGA j.1 q ≠ 0 := by
-    intro h
-    rw [h] at hζ
-    norm_num at hζ
+  obtain ⟨hcq, hηq⟩ :=
+    edge_localization_coordinates_BPE hΔ1 hrj hR hη (hblk.trans hpq)
   have hdq := S.edge_dist_lt_of_cutoff_ne_zero_BPE hΔ j hcq
-  have hηq : |S.edgeEta_BIF j.1 q| ≤ 8 * Δ := by
-    have h1 := abs_sub_abs_le_abs_sub (S.edgeEta_BIF j.1 q) (S.edgeEta_BIF j.1 p)
-    have h2 : (1 + 7 * Δ) * (1 / 100) / (1 - 1 / 100) ≤ Δ := by
-      rw [div_le_iff₀ (by norm_num)]
-      linarith only [hΔ1]
-    linarith only [h1, hv, hη, h2]
   exact ⟨⟨hdq, hηq, htq⟩, S.edge_domain_of_cutoff_ne_zero_BPE hΛ hΔ hμ hτ hΔΛ j hcq⟩
 
 /-- **(COV) at one core witness** (the section step of closed `egp07_coverage`): for `p` in the

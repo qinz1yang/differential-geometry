@@ -2110,7 +2110,11 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
   have hden : 0 < v₀ ^ 2 + 2 * s := by positivity
   have hlevel : (1 - u₀ ^ 2) * (v₀ ^ 2 + 2 * s) / 2 - s = a := by
     have hm := (eq_div_iff hden.ne').mp hu₀sq
-    nlinarith only [hm]
+    linear_combination -(1 / 2 : ℝ) * hm
+  have hparabola (u : ℝ) :
+      v₀ ^ 2 / 2 - (s + v₀ ^ 2 / 2) * u ^ 2 - a =
+        (u₀ ^ 2 - u ^ 2) * (s + v₀ ^ 2 / 2) := by
+    linear_combination hlevel
   have hcorners (x : ℝ) (hx : x ∈ ({-u₀, u₀} : Set ℝ)) :
       (a, x) ∈ χ.source ∧ β x = P (x, -(σ * v₀)) := by
     have hxabs : |x| = u₀ := by
@@ -2131,7 +2135,7 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
     have hratio : 2 * (a + s * x ^ 2) / (1 - x ^ 2) = v₀ ^ 2 := by
       rw [hxsq] at hdenx ⊢
       apply (div_eq_iff hdenx.ne').mpr
-      nlinarith only [hlevel]
+      linear_combination -2 * hlevel
     simp only [saddleBandLevelCurve, hratio, Real.sqrt_sq hv₀.le, neg_mul]
   let f : Schoenflies.Plane → ℝ := fun x => ψ.symm (gQ x) - ℓ
   have hf : ContDiffOn ℝ ∞ f OQ := (ψ.symm.contDiff.comp_contDiffOn hgQ).sub contDiffOn_const
@@ -2163,15 +2167,18 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
       (by fun_prop) (by linarith only [hu₀]) (fun u hu => by
         have hsq : u ^ 2 < u₀ ^ 2 := by nlinarith only [hu.1, hu.2]
         have hp := mul_pos (sub_pos.mpr hsq) (show 0 < s + v₀ ^ 2 / 2 by positivity)
-        nlinarith only [hp, hlevel])
+        exact sub_pos.mp ((hparabola u).symm ▸ hp))
       (Schoenflies.jordan_curve_theorem hJord) hβcut hβinj hDs hDb hDt hf hDf hfreg hsideHeight
       (hregion ▸ hχimage) (fun u hu => ⟨(hcorners u hu).1, hDχ u hu⟩)
   let H : ℝ → ℝ := fun u => v₀ ^ 2 / 2 - (s + v₀ ^ 2 / 2) * u ^ 2
   let K₀ : Set (ℝ × ℝ) := (fun u => (H u, u)) '' Icc (-u₀) u₀
   let K₁ : Set (ℝ × ℝ) := {a} ×ˢ Icc (-u₀) u₀
   have hHends : H (-u₀) = a ∧ H u₀ = a := by
-    dsimp only [H]
-    constructor <;> nlinarith only [hlevel]
+    have he : H u₀ = a := by
+      apply sub_eq_zero.mp
+      change v₀ ^ 2 / 2 - (s + v₀ ^ 2 / 2) * u₀ ^ 2 - a = 0
+      rw [hparabola u₀, sub_self, zero_mul]
+    exact ⟨(show H (-u₀) = H u₀ by simp only [H, neg_sq]).trans he, he⟩
   have hqH (u : ℝ) : q (u, -(σ * v₀)) = H u := by
     simp only [q, H, neg_sq, mul_pow, hσ, one_mul]
     ring
@@ -2205,8 +2212,11 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
     · rintro ⟨u, hu, rfl⟩
       exact ⟨(a, u), ⟨rfl, hu⟩, by rw [hED, hDb u hu]⟩
   have hχcut : Schoenflies.IsCutPair Cboundary (χ (a, -u₀)) (χ (a, u₀)) N Bottom := by
-    rw [← hHends.1, hχtop (-u₀) ⟨le_rfl, by linarith only [hu₀]⟩,
-      hHends.1, ← hHends.2, hχtop u₀ ⟨by linarith only [hu₀], le_rfl⟩]
+    have hl : χ (a, -u₀) = P (-u₀, -(σ * v₀)) := by
+      simpa only [hHends.1] using hχtop (-u₀) ⟨le_rfl, by linarith only [hu₀]⟩
+    have hr : χ (a, u₀) = P (u₀, -(σ * v₀)) := by
+      simpa only [hHends.2] using hχtop u₀ ⟨by linarith only [hu₀], le_rfl⟩
+    rw [hl, hr]
     exact hcut
   obtain ⟨η, hηsource, hηboundary, hηimage, hηf, hηχ, hηE⟩ :=
     PlanarJordan.exists_partialDiffeomorph_of_band_boundary_collars χ E
@@ -2215,7 +2225,7 @@ theorem exists_partialDiffeomorph_saddle_cutoff_boundary
         have hsq : u ^ 2 < u₀ ^ 2 := by nlinarith only [hu.1, hu.2]
         have hp := mul_pos (sub_pos.mpr hsq) (show 0 < s + v₀ ^ 2 / 2 by positivity)
         dsimp only [H]
-        nlinarith only [hp, hlevel])
+        exact sub_pos.mp ((hparabola u).symm ▸ hp))
       hχcut hχtopSource hEs hχN hEBottom hχimage (hregion.symm ▸ hEimage)
       (f := f) (fun p hp => by simp only [f, hχheight p hp, ψ.symm_apply_apply, add_sub_cancel_left])
       (fun p hp => by rw [hED]; exact hDf p (hEsD hp))

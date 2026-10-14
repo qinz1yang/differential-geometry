@@ -238,7 +238,9 @@ private theorem rhsTermBound (gBase g₀ : SmoothRiemannianMetric I M) {Λ C₀ 
   rcases abs_le.mp (hpair _ _ hQ1) with ⟨h2l, h2r⟩
   rcases abs_le.mp (hpair _ _ hQ2) with ⟨h3l, h3r⟩
   rcases abs_le.mp (hpair _ _ hQ3) with ⟨h4l, h4r⟩
-  refine abs_le.mpr ⟨by nlinarith, by nlinarith⟩
+  refine abs_le.mpr ⟨?_, ?_⟩
+  · nlinarith only [h1l, h2l, h3r, h4r]
+  · nlinarith only [h1r, h2r, h3l, h4l]
 
 
 noncomputable def vfZeroC (Λ : ℝ) : ℝ :=

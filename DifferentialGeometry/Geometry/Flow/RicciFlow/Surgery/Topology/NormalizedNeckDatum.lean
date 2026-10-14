@@ -124,18 +124,17 @@ theorem rotatedDatum_normalizedMetric (N : NormalizedNeck g δ k)
         (mfderiv ((𝓡 2).prod 𝓘(ℝ)) ThreeModel N.chart q w) := N.normalized_inner q v w
   let F : bufferedCylinder δ → M := N.chart
   have hF : ContMDiff ((𝓡 2).prod 𝓘(ℝ)) ThreeModel ∞ F := N.chart_smooth.contMDiff
-  change (N.rotatedDatum e he side).normalizedMetric = Diffeomorph.pullbackMetric H (bufferedCylinderRotation δ e)
-  apply SmoothRiemannianMetric.ext_inner
-  intro q v w
-  rw [normalizedDatum.normalizedMetric_inner]
-  change metricScalarAt g N.center * g.inner ((F ∘ bufferedCylinderRotation δ e) q)
-    (mfderiv ((𝓡 2).prod 𝓘(ℝ)) ThreeModel (F ∘ bufferedCylinderRotation δ e) q v)
-    (mfderiv ((𝓡 2).prod 𝓘(ℝ)) ThreeModel (F ∘ bufferedCylinderRotation δ e) q w) =
-      (Diffeomorph.pullbackMetric H (bufferedCylinderRotation δ e)).inner q v w
-  rw [Diffeomorph.pullbackMetric_inner, hH, N.scale_scalar]
-  rw [mfderiv_comp q (hF.mdifferentiable (by simp) _)
-    ((bufferedCylinderRotation δ e).contMDiff.mdifferentiable (by simp) _)]
-  rfl
+  have hmetric (d : normalizedDatum g N.center δ k)
+      (hd : d.map = F ∘ bufferedCylinderRotation δ e) :
+      d.normalizedMetric = Diffeomorph.pullbackMetric H (bufferedCylinderRotation δ e) := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro q v w
+    rw [normalizedDatum.normalizedMetric_inner, hd]
+    rw [Diffeomorph.pullbackMetric_inner, hH, N.scale_scalar]
+    rw [mfderiv_comp q (hF.mdifferentiable (by simp) _)
+      ((bufferedCylinderRotation δ e).contMDiff.mdifferentiable (by simp) _)]
+    rfl
+  exact hmetric (N.rotatedDatum e he side) (rotatedDatum_map N e he side)
 
 theorem rotatedDatum_offsetPoint (N : NormalizedNeck g δ k)
     (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace) (he : sphereDiffeo (n := 2) e spherePoint = N.sphereMark)

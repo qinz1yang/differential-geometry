@@ -271,12 +271,11 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian
   rw [hv] at hH
   have hcore := multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
     S hS t gSource φ hφ x hiso basis gInv hinv A B
-  dsimp only at hcore ⊢
-  rw [hamiltonRicciSquareAt_tensor0SPullbackCLE_apply
+  simp only [hamiltonRicciSquareAt_tensor0SPullbackCLE_apply
       gSource (S.family.metric t) (φ x).toLinearEquiv hiso basis gInv hinv,
     hamiltonCurvatureRicciAt_tensor0SPullbackCLE_apply
-      gSource (S.family.metric t) (φ x).toLinearEquiv hiso basis gInv hinv] at hcore
-  rw [← hH] at hcore
+      gSource (S.family.metric t) (φ x).toLinearEquiv hiso basis gInv hinv,
+    ← hH] at hcore
   exact hcore
 
 end DifferentialGeometry.PDE.RicciFlow

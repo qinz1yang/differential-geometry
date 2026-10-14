@@ -402,6 +402,7 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_bounded_gau
       hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
       T, C, hTo, h0T, hTe, hC, hbound⟩ :=
       CuspIncompressibility.ConsumerAudit.morrey_regular_collision_augmented_height_difference_with_contact
+        (E := E) (M := M) (g := g) (γ := γ) (u := u) (a := a) (b := b)
         hu hd3 ha hb hab hvalue hDa hDb hnot
   obtain ⟨K, hKmeas, hKeq, hKbound, hKzero⟩ :=
     Analysis.exists_measurable_pair_dbar_coefficient hTo

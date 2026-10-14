@@ -452,6 +452,158 @@ private theorem coeff_lag_meas
   refine hm.congr (Eventually.of_forall fun r ↦ ?_)
   rfl
 
+omit [NeZero (Module.finrank Real E)] in
+private theorem coeff_int_deriv_bound
+    [Nontrivial E] (B : E →L[Real] E)
+    (DB : E →L[Real] (E →L[Real] E))
+    (du dv val : E) (c CB CD V : Real)
+    (hCB0 : 0 ≤ CB) (hCD0 : 0 ≤ CD) (hV0 : 0 ≤ V)
+    (hcabs : ‖c‖ ≤ 1) (hb : ‖B‖ ≤ CB) (hvb : ‖val‖ ≤ V)
+    (hdb : ∀ x y : E, ‖DB x y‖ ≤ CD * ‖x‖ * ‖y‖) :
+    ‖inner Real (coeffForce DB (du + c • dv)) val +
+      2 * inner Real (B (du + c • dv)) dv‖ ≤
+      (2 * CD * V + 3 * CB) * (‖du‖ ^ 2 + ‖dv‖ ^ 2) := by
+  let z : E := du + c • dv
+  have hz : ‖z‖ ≤ ‖du‖ + ‖dv‖ := by
+    calc
+      ‖z‖ ≤ ‖du‖ + ‖c • dv‖ := norm_add_le _ _
+      _ = ‖du‖ + ‖c‖ * ‖dv‖ := by rw [norm_smul]
+      _ ≤ ‖du‖ + 1 * ‖dv‖ := by gcongr
+      _ = ‖du‖ + ‖dv‖ := by ring
+  have hforce :
+      ‖inner Real
+        (coeffForce
+          DB z)
+        val‖ ≤
+        CD * (‖du‖ + ‖dv‖) ^ 2 * V := by
+    rw [coeffForce_apply]
+    calc
+      ‖inner Real
+          (DB val z) z‖ ≤
+          ‖DB val z‖ *
+            ‖z‖ := norm_inner_le_norm _ _
+      _ ≤ (CD * ‖val‖ * ‖z‖) * ‖z‖ := by
+        gcongr
+        exact hdb val z
+      _ ≤ (CD * V * (‖du‖ + ‖dv‖)) *
+            (‖du‖ + ‖dv‖) := by gcongr
+      _ = (CD * (‖du‖ + ‖dv‖) ^ 2) * V := by ring
+      _ = CD * (‖du‖ + ‖dv‖) ^ 2 * V := rfl
+  have hmom :
+      ‖2 * inner Real
+        (B z) dv‖ ≤
+        2 * CB * (‖du‖ + ‖dv‖) * ‖dv‖ := by
+    rw [norm_mul, Real.norm_eq_abs,
+      abs_of_nonneg (by norm_num : (0 : Real) ≤ 2)]
+    calc
+      2 * ‖inner Real
+          (B z) dv‖ ≤
+          2 * (‖B z‖ *
+            ‖dv‖) := by gcongr; exact norm_inner_le_norm _ _
+      _ ≤ 2 * ((‖B‖ * ‖z‖) *
+            ‖dv‖) := by gcongr; exact ContinuousLinearMap.le_opNorm _ _
+      _ ≤ 2 * ((CB * (‖du‖ + ‖dv‖)) *
+            ‖dv‖) := by gcongr
+      _ = 2 * CB * (‖du‖ + ‖dv‖) * ‖dv‖ := by ring
+  change ‖inner Real
+      (coeffForce
+        DB z) val +
+    2 * inner Real
+      (B z) dv‖ ≤ (2 * CD * V + 3 * CB) * (‖du‖ ^ 2 + ‖dv‖ ^ 2)
+  have hsumSq : (‖du‖ + ‖dv‖) ^ 2 ≤
+      2 * (‖du‖ ^ 2 + ‖dv‖ ^ 2) := by
+    nlinarith only [sq_nonneg (‖du‖ - ‖dv‖)]
+  have hforceQuad :
+      CD * (‖du‖ + ‖dv‖) ^ 2 * V ≤
+        2 * CD * V * (‖du‖ ^ 2 + ‖dv‖ ^ 2) := by
+    calc
+      CD * (‖du‖ + ‖dv‖) ^ 2 * V =
+          (CD * V) * (‖du‖ + ‖dv‖) ^ 2 := by ring
+      _ ≤ (CD * V) *
+          (2 * (‖du‖ ^ 2 + ‖dv‖ ^ 2)) :=
+        mul_le_mul_of_nonneg_left hsumSq (mul_nonneg hCD0 hV0)
+      _ = _ := by ring
+  have hcrossBase :
+      2 * (‖du‖ + ‖dv‖) * ‖dv‖ ≤
+        3 * (‖du‖ ^ 2 + ‖dv‖ ^ 2) := by
+    nlinarith only [sq_nonneg (‖du‖ - ‖dv‖),
+      sq_nonneg ‖du‖]
+  have hmomQuad :
+      2 * CB * (‖du‖ + ‖dv‖) * ‖dv‖ ≤
+        3 * CB * (‖du‖ ^ 2 + ‖dv‖ ^ 2) := by
+    calc
+      2 * CB * (‖du‖ + ‖dv‖) * ‖dv‖ =
+          CB * (2 * (‖du‖ + ‖dv‖) * ‖dv‖) := by ring
+      _ ≤ CB * (3 * (‖du‖ ^ 2 + ‖dv‖ ^ 2)) :=
+        mul_le_mul_of_nonneg_left hcrossBase hCB0
+      _ = _ := by ring
+  calc
+    _ ≤ ‖inner Real
+        (coeffForce
+          DB z) val‖ +
+        ‖2 * inner Real
+          (B z) dv‖ :=
+      norm_add_le _ _
+    _ ≤ CD * (‖du‖ + ‖dv‖) ^ 2 * V +
+        2 * CB * (‖du‖ + ‖dv‖) * ‖dv‖ :=
+      add_le_add hforce hmom
+    _ ≤ 2 * CD * V * (‖du‖ ^ 2 + ‖dv‖ ^ 2) +
+        3 * CB * (‖du‖ ^ 2 + ‖dv‖ ^ 2) :=
+      add_le_add hforceQuad hmomQuad
+    _ = (2 * CD * V + 3 * CB) * (‖du‖ ^ 2 + ‖dv‖ ^ 2) := by ring
+
+omit [NeZero (Module.finrank Real E)] in
+private theorem coeff_int_deriv_meas
+    [Nontrivial E] {L : Real} (hL : 0 ≤ L)
+    (B : Real → E → E →L[Real] E)
+    (DB : Real → E → E →L[Real] (E →L[Real] E))
+    (u v : timeH1 E L)
+    (hA0 : AEStronglyMeasurable (fun r ↦ B r (u.toFun r)) (timeMeasure L))
+    (hD0Meas : AEStronglyMeasurable (fun r ↦ DB r (u.toFun r))
+      (timeMeasure L)) :
+    AEStronglyMeasurable (coeffLineDeriv B DB u v 0)
+      (volume.restrict (uIoc (0 : Real) L)) := by
+  have hpMeas := Lp.aestronglyMeasurable u.deriv
+  have hvMeas : AEStronglyMeasurable v.toFun (timeMeasure L) := by
+    simpa only [timeMeasure] using
+      v.continuousOn_toFun.aestronglyMeasurable measurableSet_Icc
+  have hvdMeas := Lp.aestronglyMeasurable v.deriv
+  have hcfCont : Continuous
+      (fun q : (E →L[Real] (E →L[Real] E)) × E ↦
+        coeffForce q.1 q.2) := by
+    unfold coeffForce
+    fun_prop
+  have hforce := hcfCont.comp_aestronglyMeasurable
+    (hD0Meas.prodMk hpMeas)
+  have hBvec : AEStronglyMeasurable
+      (fun r ↦ B r (u.toFun r) (u.deriv r))
+      (timeMeasure L) := by
+    have heval : Continuous (fun q : (E →L[Real] E) × E ↦ q.1 q.2) := by
+      fun_prop
+    exact heval.comp_aestronglyMeasurable (hA0.prodMk hpMeas)
+  have hinner : Continuous (fun q : E × E ↦ inner Real q.1 q.2) := by
+    fun_prop
+  have hfirst := hinner.comp_aestronglyMeasurable (hforce.prodMk hvMeas)
+  have hsecond := (hinner.comp_aestronglyMeasurable
+    (hBvec.prodMk hvdMeas)).const_mul 2
+  have hm := hfirst.add hsecond
+  have hm' : AEStronglyMeasurable
+      (fun r ↦
+        inner Real
+            (coeffForce
+              (DB r (u.toFun r)) (u.deriv r))
+            (v.toFun r) +
+          2 * inner Real
+            (B r (u.toFun r) (u.deriv r))
+            (v.deriv r))
+      (volume.restrict (uIoc (0 : Real) L)) := by
+    simp only [timeMeasure] at hm
+    rw [uIoc_of_le hL, restrict_Ioc_eq_restrict_Icc]
+    refine hm.congr (Eventually.of_forall fun r ↦ ?_)
+    rfl
+  refine hm'.congr (Eventually.of_forall fun r ↦ ?_)
+  simp only [coeffLineDeriv, zero_smul, add_zero]
+
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem coeff_int_deriv
     (S : SolutionOn (I := I) (M := M) D)
@@ -617,47 +769,10 @@ private theorem coeff_int_deriv
       (coeffLineDeriv
         (lWeakCoeff (I := I) S T a p)
         (lWeakCoeffD (I := I) S T a p) u v 0)
-      (volume.restrict (uIoc (0 : Real) L)) := by
-    have hpMeas := Lp.aestronglyMeasurable u.deriv
-    have hvMeas : AEStronglyMeasurable v.toFun (timeMeasure L) := by
-      simpa only [timeMeasure] using
-        v.continuousOn_toFun.aestronglyMeasurable measurableSet_Icc
-    have hvdMeas := Lp.aestronglyMeasurable v.deriv
-    have hcfCont : Continuous
-        (fun q : (E →L[Real] (E →L[Real] E)) × E ↦
-          coeffForce q.1 q.2) := by
-      unfold coeffForce
-      fun_prop
-    have hforce := hcfCont.comp_aestronglyMeasurable
-      (hD0Meas.prodMk hpMeas)
-    have hBvec : AEStronglyMeasurable
-        (fun r ↦ lWeakCoeff (I := I) S T a p r (u.toFun r) (u.deriv r))
-        (timeMeasure L) := by
-      have heval : Continuous (fun q : (E →L[Real] E) × E ↦ q.1 q.2) := by
-        fun_prop
-      exact heval.comp_aestronglyMeasurable (hA0.prodMk hpMeas)
-    have hinner : Continuous (fun q : E × E ↦ inner Real q.1 q.2) := by
-      fun_prop
-    have hfirst := hinner.comp_aestronglyMeasurable (hforce.prodMk hvMeas)
-    have hsecond := (hinner.comp_aestronglyMeasurable
-      (hBvec.prodMk hvdMeas)).const_mul 2
-    have hm := hfirst.add hsecond
-    have hm' : AEStronglyMeasurable
-        (fun r ↦
-          inner Real
-              (coeffForce
-                (lWeakCoeffD (I := I) S T a p r (u.toFun r)) (u.deriv r))
-              (v.toFun r) +
-            2 * inner Real
-              (lWeakCoeff (I := I) S T a p r (u.toFun r) (u.deriv r))
-              (v.deriv r))
-        (volume.restrict (uIoc (0 : Real) L)) := by
-      simp only [timeMeasure] at hm
-      rw [uIoc_of_le hL, restrict_Ioc_eq_restrict_Icc]
-      refine hm.congr (Eventually.of_forall fun r ↦ ?_)
-      rfl
-    refine hm'.congr (Eventually.of_forall fun r ↦ ?_)
-    simp only [coeffLineDeriv, zero_smul, add_zero]
+      (volume.restrict (uIoc (0 : Real) L)) :=
+    coeff_int_deriv_meas hL
+      (lWeakCoeff (I := I) S T a p) (lWeakCoeffD (I := I) S T a p)
+      u v hA0 hD0Meas
   let C : Real := 2 * CD * V + 3 * CB
   let bound : Real → Real := fun r ↦
     C * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2)
@@ -675,99 +790,12 @@ private theorem coeff_int_deriv
     have hcabs : ‖c‖ ≤ 1 := by
       rw [Real.norm_eq_abs, abs_le]
       exact hc
-    let q : Real × Real := (c, r)
-    let z : E := u.deriv r + c • v.deriv r
-    have hz : ‖z‖ ≤ ‖u.deriv r‖ + ‖v.deriv r‖ := by
-      calc
-        ‖z‖ ≤ ‖u.deriv r‖ + ‖c • v.deriv r‖ := norm_add_le _ _
-        _ = ‖u.deriv r‖ + ‖c‖ * ‖v.deriv r‖ := by rw [norm_smul]
-        _ ≤ ‖u.deriv r‖ + 1 * ‖v.deriv r‖ := by gcongr
-        _ = ‖u.deriv r‖ + ‖v.deriv r‖ := by ring
-    have hb := hCB q ⟨hc, hr'⟩
-    have hvb := hV r hr'
-    have hforce :
-        ‖inner Real
-          (coeffForce
-            (lWeakCoeffD (I := I) S T a p r (pos q)) z)
-          (v.toFun r)‖ ≤
-          CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 * V := by
-      rw [coeffForce_apply]
-      calc
-        ‖inner Real
-            (lWeakCoeffD (I := I) S T a p r (pos q) (v.toFun r) z) z‖ ≤
-            ‖lWeakCoeffD (I := I) S T a p r (pos q) (v.toFun r) z‖ *
-              ‖z‖ := norm_inner_le_norm _ _
-        _ ≤ (CD * ‖v.toFun r‖ * ‖z‖) * ‖z‖ := by
-          gcongr
-          exact hCD q ⟨hc, hr'⟩ (v.toFun r) z
-        _ ≤ (CD * V * (‖u.deriv r‖ + ‖v.deriv r‖)) *
-              (‖u.deriv r‖ + ‖v.deriv r‖) := by gcongr
-        _ = (CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2) * V := by ring
-        _ = CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 * V := rfl
-    have hmom :
-        ‖2 * inner Real
-          (lWeakCoeff (I := I) S T a p r (pos q) z) (v.deriv r)‖ ≤
-          2 * CB * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ := by
-      rw [norm_mul, Real.norm_eq_abs,
-        abs_of_nonneg (by norm_num : (0 : Real) ≤ 2)]
-      calc
-        2 * ‖inner Real
-            (lWeakCoeff (I := I) S T a p r (pos q) z) (v.deriv r)‖ ≤
-            2 * (‖lWeakCoeff (I := I) S T a p r (pos q) z‖ *
-              ‖v.deriv r‖) := by gcongr; exact norm_inner_le_norm _ _
-        _ ≤ 2 * ((‖lWeakCoeff (I := I) S T a p r (pos q)‖ * ‖z‖) *
-              ‖v.deriv r‖) := by gcongr; exact ContinuousLinearMap.le_opNorm _ _
-        _ ≤ 2 * ((CB * (‖u.deriv r‖ + ‖v.deriv r‖)) *
-              ‖v.deriv r‖) := by gcongr
-        _ = 2 * CB * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ := by ring
-    change ‖inner Real
-        (coeffForce
-          (lWeakCoeffD (I := I) S T a p r (pos q)) z) (v.toFun r) +
-      2 * inner Real
-        (lWeakCoeff (I := I) S T a p r (pos q) z) (v.deriv r)‖ ≤ bound r
-    have hsumSq : (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 ≤
-        2 * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) := by
-      nlinarith [sq_nonneg (‖u.deriv r‖ - ‖v.deriv r‖)]
-    have hforceQuad :
-        CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 * V ≤
-          2 * CD * V * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) := by
-      calc
-        CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 * V =
-            (CD * V) * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 := by ring
-        _ ≤ (CD * V) *
-            (2 * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2)) :=
-          mul_le_mul_of_nonneg_left hsumSq (mul_nonneg hCD0 hV0)
-        _ = _ := by ring
-    have hcrossBase :
-        2 * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ ≤
-          3 * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) := by
-      nlinarith [sq_nonneg (‖u.deriv r‖ - ‖v.deriv r‖),
-        sq_nonneg ‖u.deriv r‖]
-    have hmomQuad :
-        2 * CB * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ ≤
-          3 * CB * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) := by
-      calc
-        2 * CB * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ =
-            CB * (2 * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖) := by ring
-        _ ≤ CB * (3 * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2)) :=
-          mul_le_mul_of_nonneg_left hcrossBase hCB0
-        _ = _ := by ring
-    calc
-      _ ≤ ‖inner Real
-          (coeffForce
-            (lWeakCoeffD (I := I) S T a p r (pos q)) z) (v.toFun r)‖ +
-          ‖2 * inner Real
-            (lWeakCoeff (I := I) S T a p r (pos q) z) (v.deriv r)‖ :=
-        norm_add_le _ _
-      _ ≤ CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 * V +
-          2 * CB * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ :=
-        add_le_add hforce hmom
-      _ ≤ 2 * CD * V * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) +
-          3 * CB * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) :=
-        add_le_add hforceQuad hmomQuad
-      _ = bound r := by
-        dsimp only [bound, C]
-        ring
+    exact coeff_int_deriv_bound
+      (lWeakCoeff (I := I) S T a p r (pos (c, r)))
+      (lWeakCoeffD (I := I) S T a p r (pos (c, r)))
+      (u.deriv r) (v.deriv r) (v.toFun r) c CB CD V
+      hCB0 hCD0 hV0 hcabs (hCB (c, r) ⟨hc, hr'⟩) (hV r hr')
+      (hCD (c, r) ⟨hc, hr'⟩)
   have huSq : Integrable (fun r ↦ ‖u.deriv r‖ ^ 2) (timeMeasure L) :=
     (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable u.deriv)).mp
       (Lp.memLp u.deriv)

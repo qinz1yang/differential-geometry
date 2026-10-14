@@ -30,17 +30,8 @@ private theorem isOpenEmbedding_restrict_pos
     (f : A × Set.Ici (0 : ℝ) → B) (hf : _root_.Topology.IsEmbedding f)
     (hopen : IsOpen (f '' {z | 0 < z.2.val})) :
     _root_.Topology.IsOpenEmbedding (fun z : {z : A × Set.Ici (0 : ℝ) // 0 < z.2.val} => f z.val) := by
-  refine ⟨hf.comp _root_.Topology.IsEmbedding.subtypeVal, ?_⟩
-  have heq : Set.range (fun z : {z : A × Set.Ici (0 : ℝ) // 0 < z.2.val} => f z.val) =
-      f '' {z | 0 < z.2.val} := by
-    ext b
-    constructor
-    · rintro ⟨z, rfl⟩
-      exact ⟨z.val, z.property, rfl⟩
-    · rintro ⟨z, hz, rfl⟩
-      exact ⟨⟨z, hz⟩, rfl⟩
-  rw [heq]
-  exact hopen
+  exact ⟨hf.comp _root_.Topology.IsEmbedding.subtypeVal,
+    (Set.image_eq_range f {z | 0 < z.2.val}) ▸ hopen⟩
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

@@ -40,21 +40,7 @@ theorem cylinderReferenceMetric_inner (q : cylinderReferenceCopy.Q)
 theorem pullback_cylinderReferenceMetric :
     Diffeomorph.pullbackMetricCross cylinderReferenceMetric cylinderReferenceCopy.equiv =
       roundCylinderMetric (E := E3) (n := 2) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  let e := cylinderReferenceCopy.equiv
-  have hd := (e.toOpenPartialHomeomorph_mdifferentiable
-    (by decide : (∞ : ℕ∞ω) ≠ 0)).symm_comp_deriv
-      (show x ∈ e.toHomeomorph.toOpenPartialHomeomorph.source from mem_univ x)
-  have hv : mfderiv (𝓡 3) IC e.symm (e x) (mfderiv IC (𝓡 3) e x v) = v :=
-    congrArg (fun D => D v) hd
-  have hw : mfderiv (𝓡 3) IC e.symm (e x) (mfderiv IC (𝓡 3) e x w) = w :=
-    congrArg (fun D => D w) hd
-  change (Diffeomorph.pullbackMetricCross
-    (Diffeomorph.pullbackMetricCross (roundCylinderMetric (E := E3) (n := 2)) e.symm)
-      e).inner x v w = _
-  rw [Diffeomorph.pullbackMetricCross_inner, Diffeomorph.pullbackMetricCross_inner,
-    hv, hw, e.symm_apply_apply]
+  exact Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr rfl
 
 theorem cylinderReferenceMetric_edist (q r : cylinderReferenceCopy.Q) :
     riemannianEDistOf cylinderReferenceMetric q r =

@@ -156,7 +156,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
     have h2 := K.horizon_nonneg
     have h3 := L.horizon_eq
     change H.horizon = K.horizon + c at h1
-    linarith
+    linarith only [h1, h2, h3]
   have hstr : 1 ≤ C.C1 ∧ 1 ≤ C.C2 ∧ 1 ≤ C.C1s ∧ 1 ≤ C.C2s ∧ 0 < C.tauMin ∧
       C.epsilon ≤ εStrong_C12X.{u} :=
     ⟨C.C1_ge_one, C.C2_ge_one, C.C1s_ge_one, C.C2s_ge_one, C.tauMin_pos,
@@ -243,7 +243,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
   have hsqrt : 0 < Real.sqrt nextClass.Qall := Real.sqrt_pos.2 nextClass.Qall_pos
   obtain ⟨rNext, hrNext, hrNextR, hqrNext⟩ := exists_canonical_radius_below
     (R := min rSupply (100 * cMax / Real.sqrt nextClass.Qall))
-    (lt_min hrSupply (div_pos (by positivity) hsqrt))
+    (lt_min hrSupply (div_pos (mul_pos (by norm_num) hcMax) hsqrt))
     (lt_max_of_lt_left nextClass.Qall_pos : 0 < max nextClass.Qall nextClass.qStrong)
   have hrSupplyBound : rNext ≤ rSupply := hrNextR.trans (min_le_left _ _)
   have hrNextOld : rNext ≤ L.radius := hrSupplyBound.trans hrSupplyOld
@@ -265,368 +265,374 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
             R.prepared.parameters R.prepared.deltaBound R.prepared.radiusBound) ∧
         PreparedSpatialSuccessor L R activation eta d ∧
         Nonempty (PreparedSpatialStepRetention L R d eta εcut Dcut mcut) := by
-    intro d hd hdone hdOld
-    obtain ⟨N, IN, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
-      hDNew, hmNew, haccNew, Kplus, IKplus, AK, IoldK, joinedK,
-      J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hIN, hNB, hKplusB, hJB,
-      hIKplus, hIJ, hCertificateN, hcontrolN, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
-      hncN, hncKplus, hncJ, hfixedFine, hrcFine, haccFine, hradFine, horderFine,
-      hfineSupply, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ,
-      hOldK, hOldH, hTailK, hTailH, hsame, hestKplus, hbirthKplus, hestN, hbirthN,
-      closed, _⟩ :=
-      make d (min rNext (eta * rNext)) εcut Dcut mcut
-        hd (lt_min hrNext (mul_pos heta hrNext)) hεcut hDcut
-    have hfine : ∀ i : Fin N.eventCount,
-        pF.delta (N.time i.succ) ≤ d ∧
-          pF.neckRadius (N.time i.succ) ≤ min rNext (eta * rNext) := by
-      intro i
-      exact ⟨(hfineSupply i).1, (hfineSupply i).2.trans (min_le_right _ _)⟩
-    have hJoinedCertificates : certificate Kplus ∧ certificate J :=
-      ⟨joinCertificate hIKplus.1 AK hNative hCertificateN,
-        joinCertificate hIJ.1 AJ hFull hCertificateN⟩
-    have hJB' : J.horizon = B := by simpa only [sub_add_cancel] using hJB
-    have hNB' : N.horizon = B - b := by
-      have h := hNB
-      change N.horizon = (B - c) - a at h
-      rw [h, hba]
-      ring
-    let pCH := pF.withModelWindow L.parameters.modelRadius L.parameters.modelOrder
-      L.parameters.modelAccuracy L.parameters.modelRadius_pos
-      (pF.modelAccuracy_pos.trans_le haccH)
-    let q0 := L.parameters.spliceAfter (translate_cutoff_parameters pCH b) H.horizon
-    let qDelta := q0.spliceAfter { q0 with
-      delta := fun _ => d,
-      delta_pos := fun _ _ => hd, delta_lt_one := fun _ _ => hdone } H.horizon
-    have hdeltaFine : ∀ i : Fin N.eventCount, pCH.delta (N.time i.succ) ≤ d :=
-      fun i => (hfine i).1
-    have hradiusFine : ∀ i : Fin N.eventCount,
-        pCH.neckRadius (N.time i.succ) ≤ rNext :=
-      fun i => (hfine i).2.trans (min_le_left _ _)
-    have hradiusEta : ∀ i : Fin N.eventCount,
-        pCH.neckRadius (N.time i.succ) ≤ eta * rNext :=
-      fun i => (hfine i).2.trans (min_le_right _ _)
-    obtain ⟨hdeltaAnti, hDeltaNeck, hDeltaProtected, hDeltaPast, hDeltaAfter, accuracyRecords⟩ :=
-      exists_prescribed_accuracy_records_at_join (H := H) AJ L.parameters pCH hd hdone
-        (fun _ hs _ ht hst => L.delta_antitone hs.1 ht.1 hst)
-        (by
-          have h : H.horizon = E := L.horizon_eq
-          rw [h]
-          exact hdOld) hdeltaFine
-    have hlinkCoarseH : ∀ i b, (((native i).restrictModelWindow
-        (fun b => (hwin i b).hasCanonicalWindow) L.parameters.modelRadius_pos hDH hmH
-          haccH).static b).hasLinkedCanonicalWindow_C12X :=
-      fun i b => GeometricCutoffRecord.hasLinkedCanonicalWindow_restrictModelWindow_C11SL
-        (native i) (fun b => (hwin i b).hasCanonicalWindow) (hwin i)
-        L.parameters.modelRadius_pos hDH hmH haccH L.modelRadius_bound b
-    have hlinkJoined : ∀ j b, ((joinedH j).static b).hasLinkedCanonicalWindow_C12X :=
-      joined_static_linked_C11SL (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
-        ⟨rfl, rfl, rfl, rfl⟩
-        ⟨L.static_eq.1.trans hfixedFine.symm, rfl, rfl, rfl⟩ L.records
-        (fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
-          L.parameters.modelRadius_pos hDH hmH haccH)
-        joinedH (fun i => (hOldH i).2.2.2.2) (fun i => (hTailH i).2.2.2.2) L.linked
-        hlinkCoarseH
-    have hradJoined : RadialWindows_C12X J joinedH :=
-      joined_static_radial_C12X (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
-        ⟨rfl, rfl, rfl, rfl⟩
-        ⟨L.static_eq.1.trans hfixedFine.symm, rfl, rfl, rfl⟩ L.records
-        (fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
-          L.parameters.modelRadius_pos hDH hmH haccH)
-        joinedH (fun i => (hOldH i).2.2.2.2) (fun i => (hTailH i).2.2.2.2) L.radial
-        (radialWindows_restrictModelWindow_C12X native (fun i b => (hwin i b).hasCanonicalWindow)
-          L.parameters.modelRadius_pos hDH hmH haccH hrecK.2)
-    obtain ⟨recordsDelta, hrecordsDelta, hwindowsDelta⟩ := accuracyRecords joinedH hwinJ
-    have hradDelta : RadialWindows_C12X J recordsDelta :=
-      fun i => radial_of_record_static_heq_C12X (joinedH i) (recordsDelta i) rfl rfl rfl rfl
-        (hrecordsDelta i).2.2.2.2.2 (hradJoined i)
-    have hlinkDelta : ∀ i b, ((recordsDelta i).static b).hasLinkedCanonicalWindow_C12X :=
-      fun i => linked_of_record_static_heq_C11SL (joinedH i) (recordsDelta i) rfl rfl rfl rfl
-        (hrecordsDelta i).2.2.2.2.2 (hlinkJoined i)
-    let pFinal := ({ qDelta with
-      neckRadius := L.parameters.neckRadius,
-      neckRadius_pos := L.parameters.neckRadius_pos }).spliceAfter
-      { qDelta with
-        neckRadius := fun _ => rNext,
-        neckRadius_pos := fun _ _ => hrNext } activation
-    obtain ⟨hradiusAnti, hFinalDelta, hFinalProtected, hFinalFixed, hFinalModelRadius,
-      hFinalModelOrder, hFinalModelAccuracy, hFinalRecenter,
-      hRadiusBefore, hRadiusAfter, hFinalPast, hRadiusBudget, radiusRecords⟩ :=
-      exists_delayed_canonical_radius_records_at_join (H := H) AJ L.parameters pCH qDelta hDeltaNeck
-        hrNext hrNextOld L.radius_antitone
-        (fun t ht => L.radius_after t (L.horizon_eq.symm.trans_le ht))
-        (L.horizon_eq.trans_le hEactivation) hradiusFine
-    obtain ⟨recordsFinal, hrecordsFinal, hwindowsFinal⟩ :=
-      radiusRecords recordsDelta hwindowsDelta
-    have hlinkedFinal : ∀ i b, ((recordsFinal i).static b).hasLinkedCanonicalWindow_C12X :=
-      fun i => linked_of_record_static_heq_C11SL (recordsDelta i) (recordsFinal i)
-        hFinalFixed hFinalModelRadius hFinalModelOrder hFinalModelAccuracy
-        (hrecordsFinal i).2.2.2.2.2 (hlinkDelta i)
-    have hradFinal : RadialWindows_C12X J recordsFinal :=
-      fun i => radial_of_record_static_heq_C12X (recordsDelta i) (recordsFinal i)
-        hFinalFixed hFinalModelRadius hFinalModelOrder hFinalModelAccuracy
-        (hrecordsFinal i).2.2.2.2.2 (hradDelta i)
-    have hPast : ∀ t : ℝ, t ≤ E →
-        pFinal.delta t = L.parameters.delta t ∧
-        pFinal.neckRadius t = L.parameters.neckRadius t ∧
-        pFinal.protectedRadius t = L.parameters.protectedRadius t := by
-      intro t ht
-      have htH : t ≤ H.horizon := ht.trans_eq L.horizon_eq.symm
-      exact ⟨(hFinalPast t htH).1.trans (hDeltaPast t htH).1,
-        (hFinalPast t htH).2.1.trans (hDeltaPast t htH).2.1,
-        (hFinalPast t htH).2.2.trans (hDeltaPast t htH).2.2⟩
-    have hDeltaFinal : ∀ t : ℝ, E < t → pFinal.delta t = d := by
-      intro t ht
-      exact (congrFun hFinalDelta t).trans
-        (hDeltaAfter t (L.horizon_eq.trans_lt ht))
-    have hRadiusBound : ∀ t : ℝ, E ≤ t → pFinal.neckRadius t ≤ L.radius := by
-      intro t ht
-      have h := hradiusAnti hE (hE.trans ht) ht
-      rw [(hPast E le_rfl).2.1, L.radius_after E le_rfl] at h
-      exact h
-    have hcanonical : ∀ t : Icc (0 : ℝ) J.toHistory.horizon, (t : ℝ) < B →
-        ∀ x : (J.toHistory.stageAt t).Carrier,
-          (pFinal.neckRadius t ^ 2)⁻¹ < metricScalarAt
-            (J.toHistory.stageMetric (J.toHistory.activeStage t) t) x →
-          ∃ W : SpatialCanonicalWitness
-            (J.toHistory.stageMetric (J.toHistory.activeStage t) t)
-            C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
-            W.capTubeHasNeckChart C.epsilon := by
-      intro t htB x hx
-      by_cases htE : (t : ℝ) < E
-      · let tOld : Icc (0 : ℝ) H.horizon :=
-          ⟨(t : ℝ), t.property.1, htE.le.trans_eq L.horizon_eq.symm⟩
-        have hstage : H.toHistory.stageAt tOld = J.toHistory.stageAt t :=
-          hIJ.1.stageAt_eq tOld
-        have hmetric :
-            HEq (H.toHistory.stageMetric (H.toHistory.activeStage tOld) tOld)
-              (J.toHistory.stageMetric (J.toHistory.activeStage t) t) :=
-          hIJ.1.sliceMetric_heq tOld
-        let xOld := overlapCastPoint hstage.symm x
-        have hpoint : HEq xOld x := overlapCastPoint_heq hstage.symm x
-        have hscalar := overlap_scalar_eq hstage hmetric hpoint
-        rw [(hPast (t : ℝ) htE.le).2.1, ← hscalar] at hx
-        obtain ⟨W, hW⟩ := L.canonical tOld htE xOld hx
-        obtain ⟨W', hW', _⟩ := overlap_spatialWitness_transport hstage hmetric hpoint W hW
-        exact ⟨W', hW'⟩
-      · have hEt : E ≤ (t : ℝ) := le_of_not_gt htE
-        have hmaxB : max E (t : ℝ) < B := max_lt hEB htB
-        have hmaxT : max E (t : ℝ) < (max E (t : ℝ) + B) / 2 := by linarith
-        let T : Icc (0 : ℝ) J.horizon :=
-          ⟨(max E (t : ℝ) + B) / 2, by
-            have hnonneg := hE.trans (le_max_left E (t : ℝ))
-            linarith, by rw [hJB']; linarith⟩
-        have hbuffer : (T : ℝ) < J.horizon := by
-          change (max E (t : ℝ) + B) / 2 < J.horizon
-          rw [hJB']
-          linarith
-        have htT : (t : ℝ) ≤ (T : ℝ) := (le_max_right E (t : ℝ)).trans hmaxT.le
-        let tO : Icc (0 : ℝ) (J.restrict T).horizon := ⟨(t : ℝ), t.property.1, htT⟩
-        have hstage : (J.restrict T).toHistory.stageAt tO = J.toHistory.stageAt t :=
-          J.toHistory.restrict_stageAt T tO
-        have hmetric :
-            HEq ((J.restrict T).toHistory.stageMetric
-              ((J.restrict T).toHistory.activeStage tO) tO)
-              (J.toHistory.stageMetric (J.toHistory.activeStage t) t) :=
-          J.toHistory.restrict_sliceMetric T tO
-        let xO := overlapCastPoint hstage.symm x
-        have hpoint : HEq xO x := overlapCastPoint_heq hstage.symm x
-        have hscalar := overlap_scalar_eq hstage hmetric hpoint
-        have hradiusPos := pFinal.neckRadius_pos (t : ℝ) t.property.1
-        have hthreshold : L.prepared.Qall ≤ (pFinal.neckRadius t ^ 2)⁻¹ :=
-          L.threshold_le.trans (inv_anti₀ (sq_pos_of_pos hradiusPos)
-            (pow_le_pow_left₀ hradiusPos.le (hRadiusBound (t : ℝ) hEt) 2))
-        have hxO : L.prepared.Qall < metricScalarAt
-            ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage tO) tO)
-            xO := by
-          rw [hscalar]
-          exact hthreshold.trans_lt hx
-        obtain ⟨W, hW⟩ := closed T hbuffer tO
-          (H.time_le_horizon.trans (L.horizon_eq.trans_le hEt)) xO hxO
-        obtain ⟨W', hW', _⟩ := overlap_spatialWitness_transport hstage hmetric hpoint W hW
-        exact ⟨W', hW'⟩
-    have hRecent : ∀ i : Fin J.eventCount, E < J.time i.succ →
-        ∀ h, (recordsFinal i).nominalRadius h ≤ eta * rNext := by
-      intro i hi h
-      have htime := J.toHistory.time_nonneg i.succ
-      have hdeltaPos := q0.delta_pos (J.time i.succ) htime
-      have hdeltaOne := q0.delta_lt_one (J.time i.succ) htime
-      have hdeltaSq : q0.delta (J.time i.succ) ^ 2 ≤ 1 := by
-        simpa only [one_pow] using pow_le_pow_left₀ hdeltaPos.le hdeltaOne.le 2
-      have hsmall := (joinedH i).nominal_small h
-      have hproduct : q0.delta (J.time i.succ) ^ 2 * q0.neckRadius (J.time i.succ) ≤
-          q0.neckRadius (J.time i.succ) :=
-        mul_le_of_le_one_left (q0.neckRadius_pos _ htime).le hdeltaSq
-      have hfuture := affine_future_neckRadius_budget (H := H) AJ L.parameters pCH hradiusEta
-        i (L.horizon_eq.trans_lt hi)
-      calc
-        (recordsFinal i).nominalRadius h = (joinedH i).nominalRadius h :=
-          congrFun ((hrecordsFinal i).1.trans (hrecordsDelta i).1) h
-        _ ≤ q0.neckRadius (J.time i.succ) := hsmall.le.trans hproduct
-        _ ≤ eta * rNext := hfuture
-    let pReserve := pF.withModelWindow pNew.modelRadius pNew.modelOrder pNew.modelAccuracy
-      pNew.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccNew)
-    let reserved : ∀ i : Fin N.eventCount, GeometricCutoffRecord N.toHistory i pReserve :=
-      fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
-          pNew.modelRadius_pos hDNew hmNew haccNew
-    have hrecKplus : RecordHypFar_C12X (5 / 4) Kplus joinedK := by
-      refine ⟨?_, ?_⟩
-      · exact deepNecks_join_C12X AK (L.native.toHistory.time_nonneg _) IoldK IoldK.count_le
-          L.nativeRecords native joinedK
-          (fun i => ⟨(hOldK i).1, (hOldK i).2.1, (hOldK i).2.2.1, (hOldK i).2.2.2.1⟩)
-          (fun i => ⟨(hTailK i).1, (hTailK i).2.1, (hTailK i).2.2.1, (hTailK i).2.2.2.1⟩)
-          (fun i => L.nativeRecordHyp.1 i) (fun i => hrecK.1 i)
-      · let pCK5 := pF.withModelWindow L.nativeParameters.modelRadius
-          L.nativeParameters.modelOrder L.nativeParameters.modelAccuracy
-          L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)
-        exact GC.GeneralFlow.joined_static_radial_C12X (pH := L.nativeParameters) (pC := pCK5)
-          (q := L.nativeParameters.spliceAfter
-            (translate_cutoff_parameters pCK5 (K.time (Fin.last K.eventCount))) K.horizon)
-          IoldK AK ⟨rfl, rfl, rfl, rfl⟩
-          ⟨L.nativeClass.1.trans (L.prepared.fixed_eq.trans hfixedFine.symm), rfl, rfl, rfl⟩
-          L.nativeRecords
+    as_aux_lemma =>
+      intro d hd hdone hdOld
+      obtain ⟨N, IN, pF, native, hwin, hrecK, hDK, hmK, haccK, hDH, hmH, haccH,
+        hDNew, hmNew, haccNew, Kplus, IKplus, AK, IoldK, joinedK,
+        J, IJ, AJ, IoldH, joinedH, hKhor, hJhor, hIN, hNB, hKplusB, hJB,
+        hIKplus, hIJ, hCertificateN, hcontrolN, hcontrolKplus, hcontrolJ, hclassNew, hclassKplus,
+        hncN, hncKplus, hncJ, hfixedFine, hrcFine, haccFine, hradFine, horderFine,
+        hfineSupply, hfinalKplus, hfinalJ, hpastK, hpastH, hwinJ,
+        hOldK, hOldH, hTailK, hTailH, hsame, hestKplus, hbirthKplus, hestN, hbirthN,
+        closed, _⟩ :=
+        make d (min rNext (eta * rNext)) εcut Dcut mcut
+          hd (lt_min hrNext (mul_pos heta hrNext)) hεcut hDcut
+      have hfine : ∀ i : Fin N.eventCount,
+          pF.delta (N.time i.succ) ≤ d ∧
+            pF.neckRadius (N.time i.succ) ≤ min rNext (eta * rNext) := by
+        intro i
+        exact ⟨(hfineSupply i).1, (hfineSupply i).2.trans (min_le_right _ _)⟩
+      have hJoinedCertificates : certificate Kplus ∧ certificate J :=
+        ⟨joinCertificate hIKplus.1 AK hNative hCertificateN,
+          joinCertificate hIJ.1 AJ hFull hCertificateN⟩
+      have hJB' : J.horizon = B := by simpa only [sub_add_cancel] using hJB
+      have hNB' : N.horizon = B - b := by
+        have h := hNB
+        change N.horizon = (B - c) - a at h
+        rw [h, hba]
+        ring
+      let pCH := pF.withModelWindow L.parameters.modelRadius L.parameters.modelOrder
+        L.parameters.modelAccuracy L.parameters.modelRadius_pos
+        (pF.modelAccuracy_pos.trans_le haccH)
+      let q0 := L.parameters.spliceAfter (translate_cutoff_parameters pCH b) H.horizon
+      let qDelta := q0.spliceAfter { q0 with
+        delta := fun _ => d,
+        delta_pos := fun _ _ => hd, delta_lt_one := fun _ _ => hdone } H.horizon
+      have hdeltaFine : ∀ i : Fin N.eventCount, pCH.delta (N.time i.succ) ≤ d :=
+        fun i => (hfine i).1
+      have hradiusFine : ∀ i : Fin N.eventCount,
+          pCH.neckRadius (N.time i.succ) ≤ rNext :=
+        fun i => (hfine i).2.trans (min_le_left _ _)
+      have hradiusEta : ∀ i : Fin N.eventCount,
+          pCH.neckRadius (N.time i.succ) ≤ eta * rNext :=
+        fun i => (hfine i).2.trans (min_le_right _ _)
+      obtain ⟨hdeltaAnti, hDeltaNeck, hDeltaProtected, hDeltaPast, hDeltaAfter, accuracyRecords⟩ :=
+        exists_prescribed_accuracy_records_at_join (H := H) AJ L.parameters pCH hd hdone
+          (fun _ hs _ ht hst => L.delta_antitone hs.1 ht.1 hst)
+          (by
+            have h : H.horizon = E := L.horizon_eq
+            rw [h]
+            exact hdOld) hdeltaFine
+      have hlinkCoarseH : ∀ i b, (((native i).restrictModelWindow
+          (fun b => (hwin i b).hasCanonicalWindow) L.parameters.modelRadius_pos hDH hmH
+            haccH).static b).hasLinkedCanonicalWindow_C12X :=
+        fun i b => GeometricCutoffRecord.hasLinkedCanonicalWindow_restrictModelWindow_C11SL
+          (native i) (fun b => (hwin i b).hasCanonicalWindow) (hwin i)
+          L.parameters.modelRadius_pos hDH hmH haccH L.modelRadius_bound b
+      have hlinkJoined : ∀ j b, ((joinedH j).static b).hasLinkedCanonicalWindow_C12X :=
+        joined_static_linked_C11SL (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
+          ⟨rfl, rfl, rfl, rfl⟩
+          ⟨L.static_eq.1.trans hfixedFine.symm, rfl, rfl, rfl⟩ L.records
           (fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
-            L.nativeParameters.modelRadius_pos hDK hmK haccK)
-          joinedK (fun i => (hOldK i).2.2.2.2) (fun i => (hTailK i).2.2.2.2)
-          L.nativeRecordHyp.2
+            L.parameters.modelRadius_pos hDH hmH haccH)
+          joinedH (fun i => (hOldH i).2.2.2.2) (fun i => (hTailH i).2.2.2.2) L.linked
+          hlinkCoarseH
+      have hradJoined : RadialWindows_C12X J joinedH :=
+        joined_static_radial_C12X (pH := L.parameters) (pC := pCH) (q := q0) IoldH AJ
+          ⟨rfl, rfl, rfl, rfl⟩
+          ⟨L.static_eq.1.trans hfixedFine.symm, rfl, rfl, rfl⟩ L.records
+          (fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
+            L.parameters.modelRadius_pos hDH hmH haccH)
+          joinedH (fun i => (hOldH i).2.2.2.2) (fun i => (hTailH i).2.2.2.2) L.radial
           (radialWindows_restrictModelWindow_C12X native (fun i b => (hwin i b).hasCanonicalWindow)
-            L.nativeParameters.modelRadius_pos hDK hmK haccK hrecK.2)
-    have hKstr := L.prepared.strongControl Kplus IKplus _ joinedK hKplusB.le hclassKplus
-      hrecKplus
-    have hJhorK : J.horizon = Kplus.horizon + c := by
-      rw [hJhor, hKhor]
-      change N.horizon + b = N.horizon + a + c
-      rw [hba]
-      ring
-    have hstrong := step_strong_C11SG (H := H) (J := J) (Kp := Kplus) (c := c) (E := E) (B := B)
-      (r := L.radius) (qS := L.prepared.qStrong) (ε := C.epsilon) (C1 := L.C1S) (C2 := L.C2S)
-      (C1c := L.prepared.C1strong) (C2c := L.prepared.C2strong)
-      (C1' := max L.C1S L.prepared.C1strong) (C2' := max L.C2S L.prepared.C2strong)
-      L.parameters.neckRadius pFinal.neckRadius L.horizon_eq hJB' hIJ.1
-      (affineEventPrefix_join_C12X L.affine IoldH AJ IoldK AK hba) hJhorK
-      (finalMetric_join_C11SG hba hfinalJ hfinalKplus) hcE (fun t ht => (hPast t ht).2.1)
-      (fun t ht => pFinal.neckRadius_pos t ht) hRadiusBound L.strong_threshold_le
-      (le_max_left _ _) (le_max_left _ _) (le_max_right _ _) (le_max_right _ _)
-      (fun t ht hreg x hx => L.strong t ht hreg x hx) hKstr.1 hKstr.2
-    let R : PreparedSpatialState pBase C P g B Bnext := {
-      history := J
-      initial := IJ
-      horizon_eq := hJB'
-      parameters := pFinal
-      records := recordsFinal
-      static_eq := L.static_eq
-      modelRadius_bound := L.modelRadius_bound
-      eventControl := hcontrolJ
-      windows := hwindowsFinal
-      linked := hlinkedFinal
-      radial := hradFinal
-      kappa := κJ
-      kappa_pos := hκJ
-      noncollapsed := hncJ
-      nativeStage := K.stage (Fin.last K.eventCount)
-      nativeMetric := K.initialMetric (Fin.last K.eventCount)
-      native := N
-      nativeInitial := IN
-      nativeParameters := pReserve
-      nativeRecords := reserved
-      shift := b
-      offset := H.eventCount
-      prepared := nextClass
-      nativeClass := hclassNew
-      nativeRecordHyp := ⟨fun i => hrecK.1 i,
-        radialWindows_restrictModelWindow_C12X native (fun i b => (hwin i b).hasCanonicalWindow)
-          pNew.modelRadius_pos hDNew hmNew haccNew hrecK.2⟩
-      nativeEventControl := hcontrolN
-      affine := AJ
-      horizon_affine := hJhor
-      native_lt_capacity := by rw [hNB']; exact sub_lt_sub_right hBBnext b
-      finalMetric_heq := hfinalJ
-      radius := rNext
-      radius_pos := hrNext
-      threshold_le := hQallr
-      radius_antitone := hradiusAnti
-      radius_after := fun t ht => hRadiusAfter t (hactivationB.trans_le ht)
-      delta_antitone := by
-        intro s hs t ht hst
-        rw [congrFun hFinalDelta t, congrFun hFinalDelta s]
-        exact hdeltaAnti hs ht hst
-      canonical := hcanonical
-      C1S := max L.C1S L.prepared.C1strong
-      C2S := max L.C2S L.prepared.C2strong
-      C1S_ge_one := le_max_of_le_left L.C1S_ge_one
-      C2S_ge_one := le_max_of_le_left L.C2S_ge_one
-      C1S_le := max_le L.C1S_le L.prepared.C1strong_le
-      C2S_le := max_le L.C2S_le L.prepared.C2strong_le
-      strong_threshold_le := hqStrongr
-      strong := hstrong }
-    have hSuccessor : PreparedSpatialSuccessor L R activation eta d := by
-      refine {
-        initial_prefix := hIJ
-        count_le := IoldH.count_le
-        parameters_past := hPast
-        records_preserved := ?_
-        radius_le := hrNextOld
-        radius_before_activation := hRadiusBefore
-        radius_after_activation := hRadiusAfter
-        delta_after := hDeltaFinal
-        recent_records := hRecent }
+            L.parameters.modelRadius_pos hDH hmH haccH hrecK.2)
+      obtain ⟨recordsDelta, hrecordsDelta, hwindowsDelta⟩ := accuracyRecords joinedH hwinJ
+      have hradDelta : RadialWindows_C12X J recordsDelta :=
+        fun i => radial_of_record_static_heq_C12X (joinedH i) (recordsDelta i) rfl rfl rfl rfl
+          (hrecordsDelta i).2.2.2.2.2 (hradJoined i)
+      have hlinkDelta : ∀ i b, ((recordsDelta i).static b).hasLinkedCanonicalWindow_C12X :=
+        fun i => linked_of_record_static_heq_C11SL (joinedH i) (recordsDelta i) rfl rfl rfl rfl
+          (hrecordsDelta i).2.2.2.2.2 (hlinkJoined i)
+      let pFinal := ({ qDelta with
+        neckRadius := L.parameters.neckRadius,
+        neckRadius_pos := L.parameters.neckRadius_pos }).spliceAfter
+        { qDelta with
+          neckRadius := fun _ => rNext,
+          neckRadius_pos := fun _ _ => hrNext } activation
+      obtain ⟨hradiusAnti, hFinalDelta, hFinalProtected, hFinalFixed, hFinalModelRadius,
+        hFinalModelOrder, hFinalModelAccuracy, hFinalRecenter,
+        hRadiusBefore, hRadiusAfter, hFinalPast, hRadiusBudget, radiusRecords⟩ :=
+        exists_delayed_canonical_radius_records_at_join (H := H) AJ L.parameters pCH qDelta hDeltaNeck
+          hrNext hrNextOld L.radius_antitone
+          (fun t ht => L.radius_after t (L.horizon_eq.symm.trans_le ht))
+          (L.horizon_eq.trans_le hEactivation) hradiusFine
+      obtain ⟨recordsFinal, hrecordsFinal, hwindowsFinal⟩ :=
+        radiusRecords recordsDelta hwindowsDelta
+      have hlinkedFinal : ∀ i b, ((recordsFinal i).static b).hasLinkedCanonicalWindow_C12X :=
+        fun i => linked_of_record_static_heq_C11SL (recordsDelta i) (recordsFinal i)
+          hFinalFixed hFinalModelRadius hFinalModelOrder hFinalModelAccuracy
+          (hrecordsFinal i).2.2.2.2.2 (hlinkDelta i)
+      have hradFinal : RadialWindows_C12X J recordsFinal :=
+        fun i => radial_of_record_static_heq_C12X (recordsDelta i) (recordsFinal i)
+          hFinalFixed hFinalModelRadius hFinalModelOrder hFinalModelAccuracy
+          (hrecordsFinal i).2.2.2.2.2 (hradDelta i)
+      have hPast : ∀ t : ℝ, t ≤ E →
+          pFinal.delta t = L.parameters.delta t ∧
+          pFinal.neckRadius t = L.parameters.neckRadius t ∧
+          pFinal.protectedRadius t = L.parameters.protectedRadius t := by
+        intro t ht
+        have htH : t ≤ H.horizon := ht.trans_eq L.horizon_eq.symm
+        exact ⟨(hFinalPast t htH).1.trans (hDeltaPast t htH).1,
+          (hFinalPast t htH).2.1.trans (hDeltaPast t htH).2.1,
+          (hFinalPast t htH).2.2.trans (hDeltaPast t htH).2.2⟩
+      have hDeltaFinal : ∀ t : ℝ, E < t → pFinal.delta t = d := by
+        intro t ht
+        exact (congrFun hFinalDelta t).trans
+          (hDeltaAfter t (L.horizon_eq.trans_lt ht))
+      have hRadiusBound : ∀ t : ℝ, E ≤ t → pFinal.neckRadius t ≤ L.radius := by
+        intro t ht
+        have h := hradiusAnti hE (hE.trans ht) ht
+        rw [(hPast E le_rfl).2.1, L.radius_after E le_rfl] at h
+        exact h
+      have hcanonical : ∀ t : Icc (0 : ℝ) J.toHistory.horizon, (t : ℝ) < B →
+          ∀ x : (J.toHistory.stageAt t).Carrier,
+            (pFinal.neckRadius t ^ 2)⁻¹ < metricScalarAt
+              (J.toHistory.stageMetric (J.toHistory.activeStage t) t) x →
+            ∃ W : SpatialCanonicalWitness
+              (J.toHistory.stageMetric (J.toHistory.activeStage t) t)
+              C.epsilon (max C.C1s C.Cbirth) (max C.C2s (max C.Cbirth (C.Cgrad : ℝ))) x,
+              W.capTubeHasNeckChart C.epsilon := by
+        as_aux_lemma =>
+          intro t htB x hx
+          by_cases htE : (t : ℝ) < E
+          · let tOld : Icc (0 : ℝ) H.horizon :=
+              ⟨(t : ℝ), t.property.1, htE.le.trans_eq L.horizon_eq.symm⟩
+            have hstage : H.toHistory.stageAt tOld = J.toHistory.stageAt t :=
+              hIJ.1.stageAt_eq tOld
+            have hmetric :
+                HEq (H.toHistory.stageMetric (H.toHistory.activeStage tOld) tOld)
+                  (J.toHistory.stageMetric (J.toHistory.activeStage t) t) :=
+              hIJ.1.sliceMetric_heq tOld
+            let xOld := overlapCastPoint hstage.symm x
+            have hpoint : HEq xOld x := overlapCastPoint_heq hstage.symm x
+            have hscalar := overlap_scalar_eq hstage hmetric hpoint
+            rw [(hPast (t : ℝ) htE.le).2.1, ← hscalar] at hx
+            obtain ⟨W, hW⟩ := L.canonical tOld htE xOld hx
+            obtain ⟨W', hW', _⟩ := overlap_spatialWitness_transport hstage hmetric hpoint W hW
+            exact ⟨W', hW'⟩
+          · have hEt : E ≤ (t : ℝ) := le_of_not_gt htE
+            have hmaxB : max E (t : ℝ) < B := max_lt hEB htB
+            have hmaxT : max E (t : ℝ) < (max E (t : ℝ) + B) / 2 := by
+              linarith only [hmaxB]
+            let T : Icc (0 : ℝ) J.horizon :=
+              ⟨(max E (t : ℝ) + B) / 2, by
+                have hnonneg := hE.trans (le_max_left E (t : ℝ))
+                linarith only [hnonneg, hmaxB], by rw [hJB']; linarith only [hmaxB]⟩
+            have hbuffer : (T : ℝ) < J.horizon := by
+              change (max E (t : ℝ) + B) / 2 < J.horizon
+              rw [hJB']
+              linarith only [hmaxB]
+            have htT : (t : ℝ) ≤ (T : ℝ) := (le_max_right E (t : ℝ)).trans hmaxT.le
+            let tO : Icc (0 : ℝ) (J.restrict T).horizon := ⟨(t : ℝ), t.property.1, htT⟩
+            have hstage : (J.restrict T).toHistory.stageAt tO = J.toHistory.stageAt t :=
+              J.toHistory.restrict_stageAt T tO
+            have hmetric :
+                HEq ((J.restrict T).toHistory.stageMetric
+                  ((J.restrict T).toHistory.activeStage tO) tO)
+                  (J.toHistory.stageMetric (J.toHistory.activeStage t) t) :=
+              J.toHistory.restrict_sliceMetric T tO
+            let xO := overlapCastPoint hstage.symm x
+            have hpoint : HEq xO x := overlapCastPoint_heq hstage.symm x
+            have hscalar := overlap_scalar_eq hstage hmetric hpoint
+            have hradiusPos := pFinal.neckRadius_pos (t : ℝ) t.property.1
+            have hthreshold : L.prepared.Qall ≤ (pFinal.neckRadius t ^ 2)⁻¹ :=
+              L.threshold_le.trans (inv_anti₀ (sq_pos_of_pos hradiusPos)
+                (pow_le_pow_left₀ hradiusPos.le (hRadiusBound (t : ℝ) hEt) 2))
+            have hxO : L.prepared.Qall < metricScalarAt
+                ((J.restrict T).toHistory.stageMetric ((J.restrict T).toHistory.activeStage tO) tO)
+                xO := by
+              rw [hscalar]
+              exact hthreshold.trans_lt hx
+            obtain ⟨W, hW⟩ := closed T hbuffer tO
+              (H.time_le_horizon.trans (L.horizon_eq.trans_le hEt)) xO hxO
+            obtain ⟨W', hW', _⟩ := overlap_spatialWitness_transport hstage hmetric hpoint W hW
+            exact ⟨W', hW'⟩
+      have hRecent : ∀ i : Fin J.eventCount, E < J.time i.succ →
+          ∀ h, (recordsFinal i).nominalRadius h ≤ eta * rNext := by
+        as_aux_lemma =>
+          intro i hi h
+          have htime := J.toHistory.time_nonneg i.succ
+          have hdeltaPos := q0.delta_pos (J.time i.succ) htime
+          have hdeltaOne := q0.delta_lt_one (J.time i.succ) htime
+          have hdeltaSq : q0.delta (J.time i.succ) ^ 2 ≤ 1 := by
+            simpa only [one_pow] using pow_le_pow_left₀ hdeltaPos.le hdeltaOne.le 2
+          have hsmall := (joinedH i).nominal_small h
+          have hproduct : q0.delta (J.time i.succ) ^ 2 * q0.neckRadius (J.time i.succ) ≤
+              q0.neckRadius (J.time i.succ) :=
+            mul_le_of_le_one_left (q0.neckRadius_pos _ htime).le hdeltaSq
+          have hfuture := affine_future_neckRadius_budget (H := H) AJ L.parameters pCH hradiusEta
+            i (L.horizon_eq.trans_lt hi)
+          calc
+            (recordsFinal i).nominalRadius h = (joinedH i).nominalRadius h :=
+              congrFun ((hrecordsFinal i).1.trans (hrecordsDelta i).1) h
+            _ ≤ q0.neckRadius (J.time i.succ) := hsmall.le.trans hproduct
+            _ ≤ eta * rNext := hfuture
+      let pReserve := pF.withModelWindow pNew.modelRadius pNew.modelOrder pNew.modelAccuracy
+        pNew.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccNew)
+      let reserved : ∀ i : Fin N.eventCount, GeometricCutoffRecord N.toHistory i pReserve :=
+        fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
+            pNew.modelRadius_pos hDNew hmNew haccNew
+      have hrecKplus : RecordHypFar_C12X (5 / 4) Kplus joinedK := by
+        as_aux_lemma =>
+          refine ⟨?_, ?_⟩
+          · exact deepNecks_join_C12X AK (L.native.toHistory.time_nonneg _) IoldK IoldK.count_le
+              L.nativeRecords native joinedK
+              (fun i => ⟨(hOldK i).1, (hOldK i).2.1, (hOldK i).2.2.1, (hOldK i).2.2.2.1⟩)
+              (fun i => ⟨(hTailK i).1, (hTailK i).2.1, (hTailK i).2.2.1, (hTailK i).2.2.2.1⟩)
+              (fun i => L.nativeRecordHyp.1 i) (fun i => hrecK.1 i)
+          · let pCK5 := pF.withModelWindow L.nativeParameters.modelRadius
+              L.nativeParameters.modelOrder L.nativeParameters.modelAccuracy
+              L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)
+            exact GC.GeneralFlow.joined_static_radial_C12X (pH := L.nativeParameters) (pC := pCK5)
+              (q := L.nativeParameters.spliceAfter
+                (translate_cutoff_parameters pCK5 (K.time (Fin.last K.eventCount))) K.horizon)
+              IoldK AK ⟨rfl, rfl, rfl, rfl⟩
+              ⟨L.nativeClass.1.trans (L.prepared.fixed_eq.trans hfixedFine.symm), rfl, rfl, rfl⟩
+              L.nativeRecords
+              (fun i => (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
+                L.nativeParameters.modelRadius_pos hDK hmK haccK)
+              joinedK (fun i => (hOldK i).2.2.2.2) (fun i => (hTailK i).2.2.2.2)
+              L.nativeRecordHyp.2
+              (radialWindows_restrictModelWindow_C12X native (fun i b => (hwin i b).hasCanonicalWindow)
+                L.nativeParameters.modelRadius_pos hDK hmK haccK hrecK.2)
+      have hKstr := L.prepared.strongControl Kplus IKplus _ joinedK hKplusB.le hclassKplus
+        hrecKplus
+      have hJhorK : J.horizon = Kplus.horizon + c := by
+        rw [hJhor, hKhor]
+        change N.horizon + b = N.horizon + a + c
+        rw [hba]
+        ring
+      have hstrong := step_strong_C11SG (H := H) (J := J) (Kp := Kplus) (c := c) (E := E) (B := B)
+        (r := L.radius) (qS := L.prepared.qStrong) (ε := C.epsilon) (C1 := L.C1S) (C2 := L.C2S)
+        (C1c := L.prepared.C1strong) (C2c := L.prepared.C2strong)
+        (C1' := max L.C1S L.prepared.C1strong) (C2' := max L.C2S L.prepared.C2strong)
+        L.parameters.neckRadius pFinal.neckRadius L.horizon_eq hJB' hIJ.1
+        (affineEventPrefix_join_C12X L.affine IoldH AJ IoldK AK hba) hJhorK
+        (finalMetric_join_C11SG hba hfinalJ hfinalKplus) hcE (fun t ht => (hPast t ht).2.1)
+        (fun t ht => pFinal.neckRadius_pos t ht) hRadiusBound L.strong_threshold_le
+        (le_max_left _ _) (le_max_left _ _) (le_max_right _ _) (le_max_right _ _)
+        (fun t ht hreg x hx => L.strong t ht hreg x hx) hKstr.1 hKstr.2
+      let R : PreparedSpatialState pBase C P g B Bnext := {
+        history := J
+        initial := IJ
+        horizon_eq := hJB'
+        parameters := pFinal
+        records := recordsFinal
+        static_eq := L.static_eq
+        modelRadius_bound := L.modelRadius_bound
+        eventControl := hcontrolJ
+        windows := hwindowsFinal
+        linked := hlinkedFinal
+        radial := hradFinal
+        kappa := κJ
+        kappa_pos := hκJ
+        noncollapsed := hncJ
+        nativeStage := K.stage (Fin.last K.eventCount)
+        nativeMetric := K.initialMetric (Fin.last K.eventCount)
+        native := N
+        nativeInitial := IN
+        nativeParameters := pReserve
+        nativeRecords := reserved
+        shift := b
+        offset := H.eventCount
+        prepared := nextClass
+        nativeClass := hclassNew
+        nativeRecordHyp := ⟨fun i => hrecK.1 i,
+          radialWindows_restrictModelWindow_C12X native (fun i b => (hwin i b).hasCanonicalWindow)
+            pNew.modelRadius_pos hDNew hmNew haccNew hrecK.2⟩
+        nativeEventControl := hcontrolN
+        affine := AJ
+        horizon_affine := hJhor
+        native_lt_capacity := by rw [hNB']; exact sub_lt_sub_right hBBnext b
+        finalMetric_heq := hfinalJ
+        radius := rNext
+        radius_pos := hrNext
+        threshold_le := hQallr
+        radius_antitone := hradiusAnti
+        radius_after := fun t ht => hRadiusAfter t (hactivationB.trans_le ht)
+        delta_antitone := by
+          intro s hs t ht hst
+          rw [congrFun hFinalDelta t, congrFun hFinalDelta s]
+          exact hdeltaAnti hs ht hst
+        canonical := hcanonical
+        C1S := max L.C1S L.prepared.C1strong
+        C2S := max L.C2S L.prepared.C2strong
+        C1S_ge_one := le_max_of_le_left L.C1S_ge_one
+        C2S_ge_one := le_max_of_le_left L.C2S_ge_one
+        C1S_le := max_le L.C1S_le L.prepared.C1strong_le
+        C2S_le := max_le L.C2S_le L.prepared.C2strong_le
+        strong_threshold_le := hqStrongr
+        strong := hstrong }
+      have hSuccessor : PreparedSpatialSuccessor L R activation eta d := by
+        as_aux_lemma =>
+          refine {
+            initial_prefix := hIJ
+            count_le := IoldH.count_le
+            parameters_past := hPast
+            records_preserved := ?_
+            radius_le := hrNextOld
+            radius_before_activation := hRadiusBefore
+            radius_after_activation := hRadiusAfter
+            delta_after := hDeltaFinal
+            recent_records := hRecent }
+          intro i
+          have hd := hrecordsDelta (i.castLE IoldH.count_le)
+          have hr := hrecordsFinal (i.castLE IoldH.count_le)
+          have ho := hOldH i
+          exact ⟨(heq_of_eq (hr.1.trans hd.1)).trans ho.1,
+            (heq_of_eq (hr.2.1.trans hd.2.1)).trans ho.2.1,
+            (heq_of_eq (hr.2.2.1.trans hd.2.2.1)).trans ho.2.2.1,
+            (hr.2.2.2.1.trans hd.2.2.2.1).trans ho.2.2.2.1,
+            (hr.2.2.2.2.2.trans hd.2.2.2.2.2).trans ho.2.2.2.2⟩
+      refine ⟨R, rfl, rfl, rfl, rfl, HEq.rfl, HEq.rfl,
+        ⟨hJoinedCertificates.2, hCertificateN, hNextExtension⟩, hSuccessor, ?_⟩
+      refine ⟨{
+        fineParameters := pF
+        fineRecords := native
+        fineWindows := fun i b => (hwin i b).hasCanonicalWindow
+        fineLinked := hwin
+        fine_fixed := hfixedFine
+        fine_recenter := hrcFine
+        fine_accuracy := haccFine
+        fine_radius := hradFine
+        fine_order := horderFine
+        fine_cutoff := hfine
+        full_radius := hDH
+        full_order := hmH
+        full_accuracy := haccH
+        reserve_radius := hDNew
+        reserve_order := hmNew
+        reserve_accuracy := haccNew
+        native_parameters := rfl
+        native_records := fun _ => HEq.rfl
+        full_records := ?_
+        oldNative := Kplus
+        oldNativeInitial := IKplus
+        oldNativeParameters := L.nativeParameters.spliceAfter
+          (translate_cutoff_parameters
+            (pF.withModelWindow L.nativeParameters.modelRadius
+              L.nativeParameters.modelOrder L.nativeParameters.modelAccuracy
+              L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)) a)
+          K.horizon
+        oldNativeRecords := joinedK
+        oldNativeAffine := AK
+        oldNativeRawPrefix := IoldK
+        oldNativeInitial_prefix := hIKplus
+        oldNative_horizon := hKplusB
+        oldNative_horizon_affine := hKhor
+        oldNative_class := hclassKplus
+        oldNative_finalMetric := hfinalKplus
+        oldNative_records_preserved := hOldK
+        oldNative_estimates := hestKplus }⟩
       intro i
-      have hd := hrecordsDelta (i.castLE IoldH.count_le)
-      have hr := hrecordsFinal (i.castLE IoldH.count_le)
-      have ho := hOldH i
-      exact ⟨(heq_of_eq (hr.1.trans hd.1)).trans ho.1,
-        (heq_of_eq (hr.2.1.trans hd.2.1)).trans ho.2.1,
-        (heq_of_eq (hr.2.2.1.trans hd.2.2.1)).trans ho.2.2.1,
-        (hr.2.2.2.1.trans hd.2.2.2.1).trans ho.2.2.2.1,
-        (hr.2.2.2.2.2.trans hd.2.2.2.2.2).trans ho.2.2.2.2⟩
-    refine ⟨R, rfl, rfl, rfl, rfl, HEq.rfl, HEq.rfl,
-      ⟨hJoinedCertificates.2, hCertificateN, hNextExtension⟩, hSuccessor, ?_⟩
-    refine ⟨{
-      fineParameters := pF
-      fineRecords := native
-      fineWindows := fun i b => (hwin i b).hasCanonicalWindow
-      fineLinked := hwin
-      fine_fixed := hfixedFine
-      fine_recenter := hrcFine
-      fine_accuracy := haccFine
-      fine_radius := hradFine
-      fine_order := horderFine
-      fine_cutoff := hfine
-      full_radius := hDH
-      full_order := hmH
-      full_accuracy := haccH
-      reserve_radius := hDNew
-      reserve_order := hmNew
-      reserve_accuracy := haccNew
-      native_parameters := rfl
-      native_records := fun _ => HEq.rfl
-      full_records := ?_
-      oldNative := Kplus
-      oldNativeInitial := IKplus
-      oldNativeParameters := L.nativeParameters.spliceAfter
-        (translate_cutoff_parameters
-          (pF.withModelWindow L.nativeParameters.modelRadius
-            L.nativeParameters.modelOrder L.nativeParameters.modelAccuracy
-            L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)) a)
-        K.horizon
-      oldNativeRecords := joinedK
-      oldNativeAffine := AK
-      oldNativeRawPrefix := IoldK
-      oldNativeInitial_prefix := hIKplus
-      oldNative_horizon := hKplusB
-      oldNative_horizon_affine := hKhor
-      oldNative_class := hclassKplus
-      oldNative_finalMetric := hfinalKplus
-      oldNative_records_preserved := hOldK
-      oldNative_estimates := hestKplus }⟩
-    intro i
-    have hd := hrecordsDelta (AJ.eventIndex i)
-    have hr := hrecordsFinal (AJ.eventIndex i)
-    have ht := hTailH i
-    exact ⟨(heq_of_eq (hr.1.trans hd.1)).trans ht.1,
-      (heq_of_eq (hr.2.1.trans hd.2.1)).trans ht.2.1,
-      (heq_of_eq (hr.2.2.1.trans hd.2.2.1)).trans ht.2.2.1,
-      (hr.2.2.2.1.trans hd.2.2.2.1).trans ht.2.2.2.1,
-      (hr.2.2.2.2.2.trans hd.2.2.2.2.2).trans ht.2.2.2.2⟩
+      have hd := hrecordsDelta (AJ.eventIndex i)
+      have hr := hrecordsFinal (AJ.eventIndex i)
+      have ht := hTailH i
+      exact ⟨(heq_of_eq (hr.1.trans hd.1)).trans ht.1,
+        (heq_of_eq (hr.2.1.trans hd.2.1)).trans ht.2.1,
+        (heq_of_eq (hr.2.2.1.trans hd.2.2.1)).trans ht.2.2.1,
+        (hr.2.2.2.1.trans hd.2.2.2.1).trans ht.2.2.2.1,
+        (hr.2.2.2.2.2.trans hd.2.2.2.2.2).trans ht.2.2.2.2⟩
   refine ⟨makeState, ?_⟩
   intro accuracyCap haccuracyCap
   let d : ℝ := min (1 / 2) (min (L.parameters.delta E) accuracyCap)

@@ -24,16 +24,14 @@ theorem parameterDerivativeHs_comp_parameterSecondDerivativeHs
                 (show ((n + 2 : ℕ) : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) + 2 by
                   push_cast
                   linarith)))) := by
-  apply DFunLike.coe_injective
-  apply (ccToHsLin_dense g 0 (by positivity :
-    (0 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) + 2)).equalizer
-    (ContinuousLinearMap.continuous _) (ContinuousLinearMap.continuous _)
+  refine ContinuousLinearMap.coeFn_injective
+    ((ccToHsLin_dense g 0 (by positivity :
+      (0 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) + 2)).equalizer
+      (ContinuousLinearMap.continuous _) (ContinuousLinearMap.continuous _) ?_)
   funext S
-  simp only [Function.comp_apply, ContinuousLinearMap.comp_apply, ccToHsLin_apply]
-  rw [parameterSecondDerivativeHs_apply_ccTensorToHs,
-    tensorHsInclusion_ccTensorToHs, parameterDerivativeHs_apply_ccTensorToHs,
-    tensorHsInclusion_ccTensorToHs, parameterDerivativeHs_apply_ccTensorToHs,
-    tensorHsInclusion_ccTensorToHs, parameterSecondDerivativeHs_apply_ccTensorToHs]
+  simp only [Function.comp_apply, ContinuousLinearMap.comp_apply, ccToHsLin_apply,
+    parameterSecondDerivativeHs_apply_ccTensorToHs, tensorHsInclusion_ccTensorToHs,
+    parameterDerivativeHs_apply_ccTensorToHs]
 
 theorem parameterDerivativeHs_parameterSecondDerivativeHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)

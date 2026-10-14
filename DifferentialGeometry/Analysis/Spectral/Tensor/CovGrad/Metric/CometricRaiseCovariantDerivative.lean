@@ -130,20 +130,22 @@ theorem tensorCovDerivAt_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetr
             tensorCovDerivAt (I := I) (M := M) g₀ 0 (s + 2) S x v)
           (unitTensor (I := I) (M := M) x)) := by
   classical
+  let v0 : TangentSpace I x :=
+    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v
   apply ContinuousLinearMap.ext
   intro D
   obtain ⟨w, hw⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := Tensor0SModel 1 ℝ E) (V := fun y : M => Tensor0SSpace 1 I y) (n := (⊤ : ℕ∞)) x D
-  set Wsec : Π y : M, Tensor0SSpace (s + 2) I y :=
+  let Wsec : Π y : M, Tensor0SSpace (s + 2) I y :=
     fun y => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 2) I y from S.toSection y)
-      (unitTensor (I := I) (M := M) y) with hWsec
+      (unitTensor (I := I) (M := M) y)
   have hYsharp_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y
         (inverseMetricSharpFib (I := I) g₀ y (w y))) :=
     ContMDiff.clm_bundle_apply (b := id)
       (inverseMetricSharpField_contMDiff (I := I) g₀) w.contMDiff
-  set Ysharp : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨fun y => inverseMetricSharpFib (I := I) g₀ y (w y), hYsharp_smooth⟩ with hYsharp_def
+  let Ysharp : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
+    ⟨fun y => inverseMetricSharpFib (I := I) g₀ y (w y), hYsharp_smooth⟩
   have hYsharp_app : ∀ y : M, Ysharp y = inverseMetricSharpFib (I := I) g₀ y (w y) :=
     fun _ => rfl
   have hraiseToSection : ∀ y : M,
@@ -151,17 +153,24 @@ theorem tensorCovDerivAt_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetr
           (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection y) =
         cometricRaiseSlot0Fib (I := I) g₀ s y (Wsec y) := fun y =>
     cometricRaiseSlot0Field_toSection (I := I) (M := M) g₀ s S y
+  have hraise_apply (y : M) (α : Tensor0SSpace 1 I y) :
+      (show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
+        (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection y) α =
+      Tensor0SBundle.tensor0SCurry (I := I) (M := M) (s + 1) y (Wsec y)
+        (inverseMetricSharpFib (I := I) g₀ y α) := by
+    rw [hraiseToSection y, cometricRaiseSlot0Fib_clm_apply,
+      interior_product_eq_tensor0S_curry]
   have hWsec_at : TensorSectionMDiffAt (I := I) (s + 2) Wsec x :=
     (contMDiff_unitEvalSection (I := I) (M := M) g₀ (s + 2) S x).mdifferentiableAt (by norm_num)
   have hDderiv : Tensor0SNabla.tensor0SCovariantDerivative I M (s + 2)
       (LeviCivita (I := I) g₀) Wsec x
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v) =
+        v0 =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
           tensorCovDerivAt (I := I) (M := M) g₀ 0 (s + 2) S x v)
         (unitTensor (I := I) (M := M) x) := by
     rw [tensorCovDerivAt_def]
     exact (tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g₀ (s + 2)
-      S.toSection x ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)).symm
+      S.toSection x v0).symm
   rw [← hw]
   rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ s x _ (w x)]
   rw [interior_product_eq_tensor0S_curry (I := I) (M := M) (s + 1) x
@@ -170,46 +179,32 @@ theorem tensorCovDerivAt_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMetr
     (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S) x v]
   have hHL := TensorRSNabla.tensorRSCovariantDerivative_apply (I := I) (M := M) 1 (s + 1)
     (LeviCivita (I := I) g₀) (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection w x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
+      v0
   rw [hHL]
   have hfun : (fun y : M => (show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace (s + 1) I y from
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection y) (w y)) =
       (fun y : M => Tensor0SNabla.curriedSection I M Wsec y (Ysharp y)) := by
     funext y
-    rw [hraiseToSection y]
-    rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ s y (Wsec y) (w y)]
-    rw [interior_product_eq_tensor0S_curry (I := I) (M := M) (s + 1) y
-      (inverseMetricSharpFib (I := I) g₀ y (w y)) (Wsec y)]
-    rw [Tensor0SNabla.curriedSection_apply, hYsharp_app y]
+    exact hraise_apply y (w y)
   have hτD : (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection x)
         (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
           (fun y : M => w y) x
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)) =
+            v0) =
       Tensor0SNabla.curriedSection I M Wsec x
         (inverseMetricSharpFib (I := I) g₀ x
           (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
             (fun y : M => w y) x
-              ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v))) := by
-    rw [hraiseToSection x]
-    rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ s x (Wsec x)
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
-        (fun y : M => w y) x
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v))]
-    rw [interior_product_eq_tensor0S_curry (I := I) (M := M) (s + 1) x
-      (inverseMetricSharpFib (I := I) g₀ x
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
-          (fun y : M => w y) x
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v))) (Wsec x)]
-    rw [Tensor0SNabla.curriedSection_apply]
+              v0)) := by
+    exact hraise_apply x _
   rw [hfun]
   rw [tensor0SCovariantDerivative_curriedSection_hom_leibniz (I := I) (M := M) g₀ (s + 1)
-    Wsec hWsec_at Ysharp ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)]
+    Wsec hWsec_at Ysharp v0]
   rw [hτD]
   rw [show (fun y : M => Ysharp y) =
       (fun y : M => inverseMetricSharpFib (I := I) g₀ y (w y)) from funext hYsharp_app]
   rw [covDeriv_sharp_field_eq (I := I) (M := M) g₀ w
-    ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v)
+    v0
     (hYsharp_smooth.contMDiffAt.mdifferentiableAt (by simp))]
   rw [add_sub_cancel_right, hDderiv, hYsharp_app x]
 

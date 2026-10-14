@@ -58,7 +58,10 @@ theorem tendsto_parameterDerivativeBaselineForcingLp
       Lp.coeFn_add (A.compLpL₂ p μ f' a') (D.compLpL p μ b'),
       (A f').coeFn_compLp a', D.coeFn_compLpL b'] with t ht hadd hA hD
     change A.compLpL₂ p μ f' a' t = A f' (a' t) at hA
-    rw [ht, hadd, Pi.add_apply, hA, hD]
+    have hsum : (A.compLpL₂ p μ f' a' + D.compLpL p μ b') t =
+        A f' (a' t) + D (b' t) :=
+      hadd.trans (congrArg₂ (fun u v => u + v) hA hD)
+    refine ht.trans (Eq.trans ?_ hsum.symm)
     apply PiLp.ext
     intro i
     rfl

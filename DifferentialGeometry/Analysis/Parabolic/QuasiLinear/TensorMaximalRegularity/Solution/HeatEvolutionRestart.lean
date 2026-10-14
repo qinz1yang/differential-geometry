@@ -215,6 +215,40 @@ theorem heatDuhamelVectorTrace_toFun_add (hT : 0 < T)
 
 variable {b : ℝ}
 
+private theorem timeH1_toFun_comp_of_field
+    {X Y U V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [CompleteSpace U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    {T : ℝ} (hT : 0 < T)
+    (J : X →L[ℝ] Y) (K : U →L[ℝ] X) (L : V →L[ℝ] Y) (Q : U →L[ℝ] V)
+    (u : timeH1 X T) (v : timeH1 Y T) (f : timeL2 U T) (g : timeL2 V T)
+    (hf : Q.compLpL 2 (timeMeasure T) f = g)
+    (hu : K.compLpL 2 (timeMeasure T) f = u.toFunL2)
+    (hv : L.compLpL 2 (timeMeasure T) g = v.toFunL2)
+    (hcomm : ∀ x, J (K x) = L (Q x))
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) : J (u.toFun t) = v.toFun t := by
+  have hfAe : g =ᵐ[timeMeasure T] fun q => Q (f q) := by
+    rw [← hf]
+    exact Q.coeFn_compLpL (p := 2) (μ := timeMeasure T) f
+  have huAe : u.toFun =ᵐ[timeMeasure T] fun q => K (f q) := by
+    have hrep : u.toFunL2 =ᵐ[timeMeasure T] u.toFun :=
+      coeFn_ofContinuousOn u.continuousOn_toFun
+    rw [← hu] at hrep
+    exact hrep.symm.trans (K.coeFn_compLpL (p := 2) (μ := timeMeasure T) f)
+  have hvAe : v.toFun =ᵐ[timeMeasure T] fun q => L (g q) := by
+    have hrep : v.toFunL2 =ᵐ[timeMeasure T] v.toFun :=
+      coeFn_ofContinuousOn v.continuousOn_toFun
+    rw [← hv] at hrep
+    exact hrep.symm.trans (L.coeFn_compLpL (p := 2) (μ := timeMeasure T) g)
+  have hae : (fun q => J (u.toFun q)) =ᵐ[timeMeasure T] v.toFun := by
+    filter_upwards [hfAe, huAe, hvAe] with q hq hqu hqv
+    rw [hqu, hqv, hq]
+    exact hcomm (f q)
+  exact Measure.eqOn_Icc_of_ae_eq (μ := (volume : Measure ℝ)) (ne_of_lt hT) hae
+    (J.continuous.comp_continuousOn u.continuousOn_toFun) v.continuousOn_toFun ht
+
 theorem heatDuhamelVectorEvolution_toFun_tensorHsInclusion
     (hab : a ≤ b) (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
@@ -251,28 +285,12 @@ theorem heatDuhamelVectorEvolution_toFun_tensorHsInclusion
     heatDuhamelVectorField_toFunL2 hT hc u₀ FH
   have hlow : Ka.compLpL 2 (timeMeasure T) UL = uL.toFunL2 :=
     heatDuhamelVectorField_toFunL2 hT hc (J₁ u₀) FL
-  have hfieldAe : UL =ᵐ[timeMeasure T] fun q => J₂ (UH q) := by
-    rw [← hfield]
-    exact J₂.coeFn_compLpL (p := 2) (μ := timeMeasure T) UH
-  have hhighAe : uH.toFun =ᵐ[timeMeasure T] fun q => Kb (UH q) := by
-    have hrep : uH.toFunL2 =ᵐ[timeMeasure T] uH.toFun :=
-      coeFn_ofContinuousOn uH.continuousOn_toFun
-    rw [← hhigh] at hrep
-    exact hrep.symm.trans (Kb.coeFn_compLpL (p := 2) (μ := timeMeasure T) UH)
-  have hlowAe : uL.toFun =ᵐ[timeMeasure T] fun q => Ka (UL q) := by
-    have hrep : uL.toFunL2 =ᵐ[timeMeasure T] uL.toFun :=
-      coeFn_ofContinuousOn uL.continuousOn_toFun
-    rw [← hlow] at hrep
-    exact hrep.symm.trans (Ka.coeFn_compLpL (p := 2) (μ := timeMeasure T) UL)
-  have hae : (fun q => J₀ (uH.toFun q)) =ᵐ[timeMeasure T] uL.toFun := by
-    filter_upwards [hfieldAe, hhighAe, hlowAe] with q hf hh hl
-    rw [hh, hl, hf]
-    apply PiLp.ext
-    intro i
-    apply TensorHs.ext
-    rfl
-  exact Measure.eqOn_Icc_of_ae_eq (μ := (volume : Measure ℝ)) (ne_of_lt hT) hae
-    (J₀.continuous.comp_continuousOn uH.continuousOn_toFun) uL.continuousOn_toFun ht
+  apply timeH1_toFun_comp_of_field hT J₀ Kb Ka J₂ uH uL UH UL hfield hhigh hlow _ ht
+  intro v
+  apply PiLp.ext
+  intro i
+  apply TensorHs.ext
+  rfl
 
 theorem heatDuhamelVectorTrace_tensorHsInclusion
     (hab : a ≤ b) (hT : 0 < T)

@@ -1050,7 +1050,10 @@ theorem canonicalLateCore_of_jointWN_exp_noJ10_P6JB :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       GC.LongTime.Ch11.CanonicalLateCore_P6X F ε C1 C2 := by
   intro epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB'
-  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
+  have kdata := KdataRescale_P6X3.{u}
+  let Phi := kdata.choose
+  have hPhi := kdata.choose_spec.1
+  have hK := kdata.choose_spec.2
   refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   have evb : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -1115,16 +1118,58 @@ theorem canonicalLateCore_of_jointWN_exp_noJ10_P6JB :
     intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
       hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
       hQρ hroom hball hdistσ hev hlt
-    obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
-      hscaleK,
-      hbirthA, hslabK, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
-      hscalU⟩ :=
-      hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
+    have gapData := hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
         σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
         hdistσ hev hlt
-    obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
+    let p := gapData.choose
+    have gapDataSpec := gapData.choose_spec
+    let pF := gapDataSpec.choose
+    have gapDataSpecSpec := gapDataSpec.choose_spec
+    let Qs := gapDataSpecSpec.choose
+    have gapDataSpecSpecSpec := gapDataSpecSpec.choose_spec
+    let T₀g := gapDataSpecSpecSpec.choose
+    have gapDataSpecSpecSpecSpec := gapDataSpecSpecSpec.choose_spec
+    let recordsK := gapDataSpecSpecSpecSpec.choose
+    have gapDataSpecSpecSpecSpecSpec := gapDataSpecSpecSpecSpec.choose_spec
+    let a₀ := gapDataSpecSpecSpecSpecSpec.choose
+    have gapDataSpecSpecSpecSpecSpecSpec := gapDataSpecSpecSpecSpecSpec.choose_spec
+    have hT₀' := gapDataSpecSpecSpecSpecSpecSpec.1
+    have hrecordsF := gapDataSpecSpecSpecSpecSpecSpec.2.1
+    have ha₀ := gapDataSpecSpecSpecSpecSpecSpec.2.2.1
+    have hHI := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.1
+    have hcanK := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.1
+    have hδF := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.1
+    have hacc := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.1
+    have hrad := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.1
+    have hord := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.1
+    have hscaleK := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.1
+    have hbirthA := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.1
+    have hslabK := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.1
+    have hcwpL := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hvolData := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hdistC := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hdistW := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hκData := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have hscalU := gapDataSpecSpecSpecSpecSpecSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+    let recordsF := Classical.choice hrecordsF
+    let κd := hvolData.choose
+    have hκd := hvolData.choose_spec.1
+    have hvolK := hvolData.choose_spec.2
+    let κ := hκData.choose
+    let ρV := hκData.choose_spec.choose
+    have hκ := hκData.choose_spec.choose_spec.1
+    have hρV := hκData.choose_spec.choose_spec.2.1
+    have hκR := hκData.choose_spec.choose_spec.2.2
+    have rescaleData :=
       hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
         ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
+    have hHI' := rescaleData.1
+    have hcanK' := rescaleData.2.1
+    have hδF' := rescaleData.2.2.1
+    have hscaleK' := rescaleData.2.2.2.1
+    have hbirthA' := rescaleData.2.2.2.2.1
+    have hpinch' := rescaleData.2.2.2.2.2.1
+    have hslab' := rescaleData.2.2.2.2.2.2
     -- κ-only C2：迟窗 pinching（`aP = 1`）⇐ G3 `hpin_rescale_P6X3`（年龄 `0 + v`）+ `1 ≤ aSeed ≤ σ − T/R`
     have hpinL : ∀ T : ℝ, 0 < T → ∀ᶠ n in atTop,
         ∀ (v : Icc (0 : ℝ) (Kh n).horizon), v ≤ σ n → (σ n : ℝ) - T / R n ≤ v →

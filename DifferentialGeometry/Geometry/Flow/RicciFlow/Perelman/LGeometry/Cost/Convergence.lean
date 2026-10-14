@@ -22,6 +22,67 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
+private theorem lSegmentValue_eq_lCost_of_minimizer
+    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
+    (P : PointedFlowData.{u, uE, uH} (I := I) X.D)
+    (hPreconnected : let : TopologicalSpace P.M := P.topology
+      PreconnectedSpace P.M)
+    (T K0 tau : Real) (htau : 0 ≤ tau)
+    (hReg : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau), T - s ^ 2 ∈ X.D.regular)
+    (hScalar : let : TopologicalSpace P.M := P.topology
+      let : ChartedSpace H P.M := P.charted
+      let : T2Space P.M := P.t2
+      let : IsManifold I ∞ P.M := P.smooth
+      let : SigmaCompactSpace P.M := P.sigmaCompact
+      ∀ t ∈ Icc (T - tau) T, ∀ z, -K0 ≤ P.S.scalar t z)
+    (x y : P.M) (delta : Real → P.M)
+    (hAtt : let : TopologicalSpace P.M := P.topology
+      let : ChartedSpace H P.M := P.charted
+      let : IsManifold I ∞ P.M := P.smooth
+      let : T2Space P.M := P.t2
+      let : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional I
+      let : RegularSpace P.M := inferInstance
+      let : PreconnectedSpace P.M := hPreconnected
+      isLSegmentMinimizer P.S T Set.univ 0 tau x y delta) :
+    let : TopologicalSpace P.M := P.topology
+    let : ChartedSpace H P.M := P.charted
+    let : T2Space P.M := P.t2
+    let : IsManifold I ∞ P.M := P.smooth
+    let : SigmaCompactSpace P.M := P.sigmaCompact
+    let : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional I
+    let : RegularSpace P.M := inferInstance
+    let : PreconnectedSpace P.M := hPreconnected
+    lSegmentValue P.S T Set.univ 0 tau x y = (lCost P.S T x y tau : WithTop Real) := by
+  classical
+  let : TopologicalSpace P.M := P.topology
+  let : ChartedSpace H P.M := P.charted
+  let : T2Space P.M := P.t2
+  let : IsManifold I ∞ P.M := P.smooth
+  let : SigmaCompactSpace P.M := P.sigmaCompact
+  let : LocallyCompactSpace P.M := Manifold.locallyCompact_of_finiteDimensional I
+  let : RegularSpace P.M := inferInstance
+  let : PreconnectedSpace P.M := hPreconnected
+  let topM : TopologicalSpace P.M := inferInstance
+  let : PseudoMetricSpace P.M := (P.S.base.metric T).toPseudoMetricSpace
+  let : TopologicalSpace P.M := topM
+  have hMet : MetricFamilySmoothOn (I := I) (M := P.M) X.D P.S.family.metric :=
+    P.isSolution.smoothMetric
+  have hSc : ScalarSTContOn (I := I) (M := P.M) P.S := ⟨P.isSolution.scalarCont⟩
+  have hEq := lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
+    P.S hMet hSc T K0 0 (Real.sqrt tau) (le_refl 0) (Real.sqrt_nonneg tau)
+    (fun r hr z ↦ hScalar (T - r)
+      (by
+        have hr' : r ∈ Icc 0 tau := by
+          simpa only [zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] using hr
+        exact ⟨sub_le_sub_left hr'.2 T, sub_le_self T hr'.1⟩) z)
+    hReg x y delta
+    (by simpa only [zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] using hAtt.1)
+    (by simpa only [zero_pow (by decide : 2 ≠ 0)] using hAtt.2.1)
+    (by simpa only [Real.sq_sqrt htau] using hAtt.2.2.1)
+  simpa only [zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] using
+    hEq.trans (congrArg (fun r : Real ↦ (r : WithTop Real))
+      (lCost_eq_regularity (I := I) P.S T x y tau htau).symm)
+
 theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}
     {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
@@ -211,8 +272,6 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
   let : LocallyCompactSpace L.M := Manifold.locallyCompact_of_finiteDimensional I
   let : RegularSpace L.M := inferInstance
   let : PreconnectedSpace L.M := hLimPreconnected
-  let : PseudoMetricSpace L.M := (L.S.base.metric T).toPseudoMetricSpace
-  let : TopologicalSpace L.M := L.topology
   let (k : ℕ) : TopologicalSpace (X.term (subseq (co.φ k))).M :=
     (X.term (subseq (co.φ k))).topology
   let (k : ℕ) : ChartedSpace H (X.term (subseq (co.φ k))).M :=
@@ -301,24 +360,9 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
     fun s hs ↦ hReg (hBackSq hs)
   have hEqLim :
       lSegmentValue L.S T Set.univ 0 tau x y =
-        (C0 : WithTop Real) := by
-    let topM : TopologicalSpace L.M := inferInstance
-    let : PseudoMetricSpace L.M := (L.S.base.metric T).toPseudoMetricSpace
-    let : TopologicalSpace L.M := topM
-    have hMet : MetricFamilySmoothOn (I := I) (M := L.M) X.D
-        L.S.family.metric := L.isSolution.smoothMetric
-    have hSc : ScalarSTContOn (I := I) (M := L.M) L.S :=
-      ⟨L.isSolution.scalarCont⟩
-    have hEq := lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
-      L.S hMet hSc T K0 0 (Real.sqrt tau) (le_refl 0) hb
-      (fun r hr z ↦ hScalarLim (T - r)
-        (hwindow r (by simpa only [zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] using hr)) z) hregSq x y delta
-      (by simpa only [zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] using hDeltaAtt.1)
-      (by simpa only [zero_pow (by decide : 2 ≠ 0)] using hDeltaAtt.2.1)
-      (by simpa only [Real.sq_sqrt htau] using hDeltaAtt.2.2.1)
-    simpa only [zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] using
-      hEq.trans (congrArg (fun r : Real ↦ (r : WithTop Real))
-        (lCost_eq_regularity (I := I) L.S T x y tau htau).symm)
+        (C0 : WithTop Real) :=
+    lSegmentValue_eq_lCost_of_minimizer L hLimPreconnected T K0 tau htau
+      hregSq hScalarLim x y delta hDeltaAtt
   have hEqTerm : ∀ᶠ k in atTop,
       let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
         (X.term (subseq (co.φ k))).topology
@@ -339,45 +383,10 @@ theorem FlowMetricConvergenceData.tendsto_lCost_of_timeH1
         (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) =
           (C k : WithTop Real) := by
     filter_upwards [hScalar, hTermAtt] with k hScalarK hAttK
-    let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
-      (X.term (subseq (co.φ k))).topology
-    let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
-      (X.term (subseq (co.φ k))).charted
-    let : T2Space (X.term (subseq (co.φ k))).M :=
-      (X.term (subseq (co.φ k))).t2
-    let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
-      (X.term (subseq (co.φ k))).smooth
-    let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
-      (X.term (subseq (co.φ k))).sigmaCompact
-    let : LocallyCompactSpace (X.term (subseq (co.φ k))).M :=
-      Manifold.locallyCompact_of_finiteDimensional I
-    let : RegularSpace (X.term (subseq (co.φ k))).M := inferInstance
-    let : PreconnectedSpace (X.term (subseq (co.φ k))).M := hTermPreconnected k
-    let topM : TopologicalSpace (X.term (subseq (co.φ k))).M := inferInstance
-    let : PseudoMetricSpace (X.term (subseq (co.φ k))).M :=
-      ((X.term (subseq (co.φ k))).S.base.metric T).toPseudoMetricSpace
-    let : TopologicalSpace (X.term (subseq (co.φ k))).M := topM
-    have hMet : MetricFamilySmoothOn (I := I)
-        (M := (X.term (subseq (co.φ k))).M) X.D
-        (X.term (subseq (co.φ k))).S.family.metric :=
-      (X.term (subseq (co.φ k))).isSolution.smoothMetric
-    have hSc : ScalarSTContOn (I := I)
-        (M := (X.term (subseq (co.φ k))).M)
-        (X.term (subseq (co.φ k))).S :=
-      ⟨(X.term (subseq (co.φ k))).isSolution.scalarCont⟩
-    have hEq := lSegmentValue_eq_lRegularizedCostC1_of_isFiniteActionLCurve
-      (X.term (subseq (co.φ k))).S hMet hSc T K0 0 (Real.sqrt tau) (le_refl 0) hb
-      (fun r hr z ↦ hScalarK (T - r)
-        (hwindow r (by simpa only [zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] using hr)) z)
-      hregSq (Phi.map (co.φ k) x) (Phi.map (co.φ k) y)
-      (squareRootReparametrization (fun s ↦ Phi.map (co.φ k) (alpha k s)))
-      (by simpa only [zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] using hAttK.1)
-      (by simpa only [zero_pow (by decide : 2 ≠ 0)] using hAttK.2.1)
-      (by simpa only [Real.sq_sqrt htau] using hAttK.2.2.1)
-    simpa only [zero_pow (by decide : 2 ≠ 0), Real.sq_sqrt htau] using
-      hEq.trans (congrArg (fun r : Real ↦ (r : WithTop Real))
-        (lCost_eq_regularity (I := I) (X.term (subseq (co.φ k))).S T
-          (Phi.map (co.φ k) x) (Phi.map (co.φ k) y) tau htau).symm)
+    exact lSegmentValue_eq_lCost_of_minimizer (X.term (subseq (co.φ k)))
+      (hTermPreconnected k) T K0 tau htau hregSq hScalarK
+      (Phi.map (co.φ k) x) (Phi.map (co.φ k) y)
+      (squareRootReparametrization (fun s ↦ Phi.map (co.φ k) (alpha k s))) hAttK
   have hCoe : Tendsto (fun k ↦ (C k : WithTop Real)) atTop
       (nhds (C0 : WithTop Real)) := by
     rw [← hEqLim]

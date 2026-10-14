@@ -135,11 +135,9 @@ theorem GlobalNeckCrossSection.path_meets_center
     ∃ s ∈ Set.Icc (0 : ℝ) 1, c s ∈ Set.range (fun p : Sphere 2 => F (p, 0)) := by
   obtain ⟨s, hs, y, hy, heq⟩ := G.tube.path_meets_section
     (by norm_num : (1 / 2 : ℝ) ∈ Set.Ioo (0 : ℝ) 1) c hc hstart hend
-  have hyq : y.2 = 1 / 2 := hy.2
-  refine ⟨s, hs, y.1, ?_⟩
-  change F (y.1, 0) = c s
-  rw [← G.center_eq, ← hyq]
-  exact heq
+  have hpair : (y.1, (1 / 2 : ℝ)) = y := Prod.ext rfl hy.2.symm
+  exact ⟨s, hs, y.1, (G.center_eq y.1).symm.trans
+    ((congrArg G.tube.map hpair).trans heq)⟩
 
 structure _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
     (g : SmoothRiemannianMetric I3 W) where

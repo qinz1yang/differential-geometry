@@ -105,27 +105,25 @@ theorem exists_centered_chart_metric_bounds_on_coordinate_box
       ((toEuclidean (E := E)).symm.toDiffeomorph.isLocalDiffeomorph (y + z₀)).comp 𝓘(ℝ, E) M
         (chart.symm.isLocalDiffeomorphAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞
           (toEuclidean_symm_mem_target (hbox y hy)))
-    have hi := (hlocal.mfderivToContinuousLinearEquiv (by simp)).injective
+    have hi := (hlocal.mfderivToContinuousLinearEquiv (by decide)).injective
     have hdiff : MDifferentiableAt 𝓘(ℝ, H) 𝓘(ℝ, E) Ψ₀ (y + z₀) :=
-      (hΨ₀.contMDiffAt (hUc.mem_nhds (hbox y hy))).mdifferentiableAt (by simp)
+      (hΨ₀.contMDiffAt (hUc.mem_nhds (hbox y hy))).mdifferentiableAt (by decide)
     have heq : (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) Ψ y : H →L[ℝ] E) =
         (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) Ψ₀ (y + z₀) : H →L[ℝ] E) := by
       have hadd : MDifferentiableAt 𝓘(ℝ, H) 𝓘(ℝ, H) (fun z : H => z + z₀) y :=
-        (show DifferentiableAt ℝ (fun z : H => z + z₀) y from by fun_prop).mdifferentiableAt
-      have hm := mfderiv_comp y hdiff hadd
-      change (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) Ψ y : H →L[ℝ] E) =
-        (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) Ψ₀ (y + z₀) : H →L[ℝ] E).comp
-          (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, H) (fun z : H => z + z₀) y) at hm
-      rw [mfderiv_eq_fderiv, fderiv_add_const, fderiv_fun_id] at hm
-      ext v
-      exact congrArg (fun A : H →L[ℝ] E => A v) hm
+        (differentiableAt_id.add_const z₀).mdifferentiableAt
+      change (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) (Ψ₀ ∘ fun z : H => z + z₀) y : H →L[ℝ] E) =
+        (mfderiv 𝓘(ℝ, H) 𝓘(ℝ, E) Ψ₀ (y + z₀) : H →L[ℝ] E)
+      rw [mfderiv_comp y hdiff hadd, mfderiv_eq_fderiv, fderiv_add_const,
+        fderiv_fun_id]
+      rfl
     rwa [heq]
   have hK : IsCompact K := DifferentialGeometry.Analysis.isCompact_coordinate_box (fun _ => τ)
   obtain ⟨lam, _, hlam, _, hbound⟩ := exists_compact_source_metric_ellipticity g hU
-    (hΨ.of_le (by simp)) hK (fun y hy => hbox y hy) hinj
+    (hΨ.of_le (by decide)) hK (fun y hy => hbox y hy) hinj
   have hB : ContDiffOn ℝ ∞ (pullbackMetricCoefficients g Ψ) K :=
     (contDiffOn_pullback_metric_coefficients g hU hΨ).mono (fun y hy => hbox y hy)
-  obtain ⟨L, hL⟩ := hB.exists_lipschitzOnWith (by simp)
+  obtain ⟨L, hL⟩ := hB.exists_lipschitzOnWith (by decide)
     (DifferentialGeometry.Analysis.convex_coordinate_box (fun _ => τ)) hK
   exact ⟨lam, L, hlam, fun y hy v => (hbound y hy v).1, hL⟩
 

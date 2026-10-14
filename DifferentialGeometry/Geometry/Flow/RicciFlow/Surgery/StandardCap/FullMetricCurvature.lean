@@ -120,27 +120,34 @@ theorem finiteFullPreparedMetric_old_curvature [CompactSpace M] :
   let : SecondCountableTopology CurvGQ := ChartedSpace.secondCountable_of_sigmaCompact CurvGE3 CurvGQ
   let : SigmaCompactSpace CurvGOld := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGOld).isOpen)
-  let old := finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet
-  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+  let old : SmoothRiemannianMetric (𝓡 3) CurvGOld :=
+    finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet
+  let gRet : SmoothRiemannianMetric (𝓡 3) CurvGRet :=
+    finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let inc : CurvGOld → CurvGRet := Opens.inclusion inf_le_left
   have hi : Injective inc := fun _ _ he => Subtype.ext (congrArg (fun q : CurvGRet => q.val) he)
+  have hd (q : CurvGOld) : mfderiv (𝓡 3) (𝓡 3) inc q =
+      ContinuousLinearMap.id ℝ (TangentSpace (𝓡 3) q) := by
+    dsimp only [inc]
+    rw [mfderiv_opens_incl]
+    rfl
   have hl : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ inc := by
     apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
       (contMDiff_inclusion (n := ∞) (show CurvGOld ≤ CurvGRet from inf_le_left)) _ rfl
     intro q
-    rw [mfderiv_opens_incl]
+    rw [hd q]
     exact fun _ _ he => he
   have hm : ∀ (q : CurvGOld) (v z : TangentSpace (𝓡 3) q),
       old.inner q v z = gRet.inner (inc q) (mfderiv (𝓡 3) (𝓡 3) inc q v) (mfderiv (𝓡 3) (𝓡 3) inc q z) := by
     intro q v z
-    dsimp only [inc]
-    rw [mfderiv_opens_incl]
-    exact (finiteGluedMetric_inner_old I hδ f hf hdisj hs U g R hRet
+    have hinner := (finiteGluedMetric_inner_old I hδ f hf hdisj hs U g R hRet
       (fun b => (c * precision b.1)⁻¹) (fun b => (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).1)
       x₀ order d₀ hOriginal hrec d hmap hside w
       (fun b => (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le) (fun _ => le_rfl) q v z).symm
-  dsimp only
-  intro q
+    exact hinner.trans (congrArg
+      (fun L : TangentSpace (𝓡 3) q →L[ℝ] TangentSpace (𝓡 3) (inc q) =>
+        gRet.inner (inc q) (L v) (L z)) (hd q).symm)
+  refine fun q => ?_
   have hglobal := curvature_of_injective_local_isometry old gRet inc hl hi hm q
   have horiginal := curvature_of_injective_local_isometry old g (finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj U R hRet)
     (isLocalDiffeomorph_finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj I Fact.out hs U R hRet)

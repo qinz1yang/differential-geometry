@@ -111,25 +111,38 @@ private theorem mvfderiv_conjugation_one_apply
   have hw : MDifferentiableAt O 𝓘(ℝ, W)
       (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 :=
     (hi.clm_apply (contMDiff_const (c := w)) 1).mdifferentiableAt (by simp)
+  have hlin : MDifferentiableAt 𝓘(ℝ, W) 𝓘(ℝ, W)
+      (fun y : W => A y) ((1 : W ≃ₗᵢ[ℝ] W).symm w) :=
+    mdifferentiableAt_iff_differentiableAt.mpr A.differentiableAt
   have hAw : MDifferentiableAt O 𝓘(ℝ, W)
       (fun g : W ≃ₗᵢ[ℝ] W => A (g.symm w)) 1 :=
-    (mdifferentiableAt_const (c := (A : W →L[ℝ] W))).clm_apply hw
-  have hAwder := congrArg (fun D => D U)
-    ((mdifferentiableAt_const (c := (A : W →L[ℝ] W))).mvfderiv_clm_apply hw)
-  simp only [mvfderiv_const, ContinuousLinearMap.comp_zero, add_zero,
-    ContinuousLinearMap.comp_apply] at hAwder
-  change mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => (A : W →L[ℝ] W) (g.symm w)) 1 U =
-    (A : W →L[ℝ] W) (mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 U) at hAwder
+    hlin.comp (f := fun g : W ≃ₗᵢ[ℝ] W => g.symm w) (x := (1 : W ≃ₗᵢ[ℝ] W)) hw
+  have hAwder :
+      mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => A (g.symm w)) 1 U =
+        A (mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 U) := by
+    have h := hlin.mvfderiv_comp_apply (f := fun g : W ≃ₗᵢ[ℝ] W => g.symm w)
+      (x := (1 : W ≃ₗᵢ[ℝ] W)) hw U
+    simp only [mvfderiv_eq_fderiv, ContinuousLinearMap.fderiv,
+      ContinuousLinearMap.comp_apply] at h
+    change mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => A (g.symm w)) 1 U =
+      A (mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 U) at h
+    exact h
   rw [LinearIsometryEquiv.mvfderiv_symm_apply_one] at hAwder
+  have hb := congrArg (fun B : W →L[ℝ] W => B (A w))
+    (LinearIsometryEquiv.coe_groupLieAlgebraEquiv U).symm
   have hc := congrArg (fun D => D U) (hbase.mvfderiv_clm_apply hAw)
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
     add_apply] at hc
   change mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => g ((A : W →L[ℝ] W) (g.symm w))) 1 U =
     mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => (A : W →L[ℝ] W) (g.symm w)) 1 U +
       mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => (g : W →L[ℝ] W)) 1 U ((A : W →L[ℝ] W) w) at hc
-  rw [hAwder, ← LinearIsometryEquiv.coe_groupLieAlgebraEquiv U] at hc
-  rw [hc, map_neg]
-  exact neg_add_eq_sub _ _
+  have hs := congrArg₂ (fun v z : W => v + z) hAwder hb
+  calc
+    _ = A (-((LinearIsometryEquiv.groupLieAlgebraEquiv U : W →L[ℝ] W) w)) +
+        (LinearIsometryEquiv.groupLieAlgebraEquiv U : W →L[ℝ] W) (A w) := hc.trans hs
+    _ = _ := by
+      rw [map_neg]
+      exact neg_add_eq_sub _ _
 
 theorem coe_mvfderiv_selfAdjointConjugation_one_apply
     (U : GroupLieAlgebra 𝓘(ℝ, skewAdjoint.submodule ℝ (W →L[ℝ] W)) (W ≃ₗᵢ[ℝ] W))

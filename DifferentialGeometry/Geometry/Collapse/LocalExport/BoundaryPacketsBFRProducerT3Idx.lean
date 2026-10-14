@@ -293,40 +293,41 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
                 (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
-  -- every supplier is destructured by `Exists.elim` and projections (no `obtain`/`rintro` on the
-  -- large goal: each `cases` motive would re-check it)
-  refine (eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2 K hK A hA).elim fun δ2 t1 => ?_
-  refine (bsa04_row.{0}).elim fun δC hC => ?_
-  refine t1.2.elim fun a₂ t2 => ?_
-  refine ⟨min δ2 δC, lt_min t1.1 hC.1, a₂, t2.1, fun γ hγ hγ1 => ?_⟩
-  refine (t2.2 γ hγ hγ1).elim fun β₀ t3 => ?_
-  refine ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  refine (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => ?_
-  refine t4.2.elim fun Δ₀ t5 => ?_
-  refine ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
-  refine (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 => ?_
-  refine t6.2.elim fun bc₀ t7 => ?_
-  refine ⟨τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3
-    i4 i5 i6 i7 i8 => ?_⟩
-  refine (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7
-    i8).elim fun a₀ t8 => ?_
-  refine t8.elim fun b₁ t9 => ?_
-  refine ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => ?_⟩
-  refine (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 => ?_
-  refine ⟨w₀, t10.1, fun w hw hww hwc => ?_⟩
-  refine (t10.2 w hw hww hwc).elim fun bd₀ t11 => ?_
-  refine ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3 => ?_⟩
-  refine (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3).elim fun b₀ t12 => ?_
-  refine ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap => ?_⟩
-  refine (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap).elim fun εr t13 => ?_
-  refine t13.elim fun δ' t14 => ?_
-  refine t14.elim fun Λ' t15 => ?_
-  refine ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
-    fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
-  refine (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll
-    hder).elim fun V t16 => ?_
-  refine t16.2.elim fun δ t17 => ?_
-  refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax βd εN hβd hεN => ?_⟩
+  -- Keep the supplier witnesses abstract and assemble each elimination chain as one term,
+  -- avoiding repeated refinement of the large conclusion.
+  refine (eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2 K hK A hA).elim fun δ2 t1 => 
+    (bsa04_row.{0}).elim fun δC hC => 
+      t1.2.elim fun a₂ t2 => 
+        ⟨min δ2 δC, lt_min t1.1 hC.1, a₂, t2.1, fun γ hγ hγ1 => 
+          (t2.2 γ hγ hγ1).elim fun β₀ t3 => 
+            ⟨β₀, t3.1, t3.2.1, fun βc γc hβc hβγ hγc hγc1 => 
+              (t3.2.2 βc γc hβc hβγ hγc hγc1).elim fun σ₀ t4 => 
+                t4.2.elim fun Δ₀ t5 => 
+                  ⟨σ₀, t4.1, Δ₀, t5.1, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => 
+                    (t5.2 β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ).elim fun τ₀ t6 => 
+                      t6.2.elim fun bc₀ t7 => 
+                        ⟨τ₀, t6.1, bc₀, t7.1, fun σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3
+                            i4 i5 i6 i7 i8 => 
+                          (t7.2 σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7
+                              i8).elim fun a₀ t8 => 
+                            t8.elim fun b₁ t9 => 
+                              ⟨a₀, b₁, t9.1, t9.2.1, fun σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6 => 
+                                (t9.2.2 σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6).elim fun w₀ t10 => 
+                                  ⟨w₀, t10.1, fun w hw hww hwc => 
+                                    (t10.2 w hw hww hwc).elim fun bd₀ t11 => 
+                                      ⟨bd₀, t11.1, fun b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3 => 
+                                        (t11.2 b hb l1 l2 l3 l4 l5 σs vs m1 m2 m3).elim fun b₀ t12 => 
+                                          ⟨b₀, t12.1, fun β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap => 
+                                            (t12.2 β hβ2 hβ1 hβ1b hβ11 hβ3 ζ cap hζ1 hζ2 hcap).elim fun εr t13 => 
+                                              t13.elim fun δ' t14 => 
+                                                t14.elim fun Λ' t15 => 
+                                                  ⟨εr, δ', Λ', t15.1, t15.2.1, t15.2.2.1, t15.2.2.2.1, t15.2.2.2.2.1,
+                                                      fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder => 
+                                                    (t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll
+                                                        hder).elim fun V t16 => 
+                                                      t16.2.elim fun δ t17 => 
+                                                        ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax βd εN hβd hεN => 
+                                                          ?_⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩
   have hV0 : 0 ≤ V := hT.le.trans t16.1
   have hw' : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (lpa01_volume_bounds_BDRY5 hΛ hw hwc).1
   have hβsq : 0 < β 1 ^ 2 / 1000 := by positivity
@@ -359,29 +360,30 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
     boundaryCounterexampleRatio_le_of_BDRY5 δ₀ (by norm_num) hn1
       (by linarith only [hn.2.2.2.2.2.2])
   have h100 : boundaryCounterexampleRatio δ₀ (n + 1) ≤ 1 / 100 :=
-    (boundaryCounterexampleRatio_succ_le_IDX δ₀ hn1).trans <|
-    boundaryCounterexampleRatio_le_of_BDRY5 δ₀ (by norm_num) hn1 (by linarith only [hn7])
+    hδ6408.trans (by norm_num)
   have h300 : 300 * V < n := by linarith only [hn.2.2.2.1]
   have hratio0 : 0 ≤ boundaryCounterexampleRatio δ₀ (n + 1) :=
     (boundaryCounterexampleRatio_pos hδ₀ (Nat.le_add_left 1 n)).le
   have hnw' : (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (inv_le_comm₀ hn0 hw').mpr hn.2.2.1
   have h1000 := cuspTolerance_le_thousandth_BCUSP1 (β 1) βd εN
   -- T2B v2's data at `n`
-  refine Exists.elim hn.1 fun ρ u1 => ?_
-  refine Exists.elim u1 fun hρpos u2 => ?_
+  refine Exists.elim hn.1 fun ρ u1 => 
+    Exists.elim u1 fun hρpos u2 => 
+      ?_
   have hsm := u2.1
   have hlip := u2.2.1
   have hlc := u2.2.2.1
   have hcol := u2.2.2.2.1
   have hbcp := u2.2.2.2.2.1
-  refine Exists.elim u2.2.2.2.2.2 fun hconn u4 => ?_
-  refine Exists.elim u4 fun ĝ u5 => ?_
-  refine Exists.elim u5 fun O u6 => ?_
-  refine Exists.elim u6.2.2.2.2 fun hcN u7 => ?_
-  refine Exists.elim u7 fun F u8 => ?_
   -- the export packet at the REQUESTED tolerance, with the supplied labels
-  refine (exists_boundaryExportPacket_req_BCUSP1 (B n) (hcoll n) (hder n) hK2 hδ6408 hβ1 hβd hεN
-    (A := A)).elim fun P hP => ?_
+  refine Exists.elim u2.2.2.2.2.2 fun hconn u4 => 
+    Exists.elim u4 fun ĝ u5 => 
+      Exists.elim u5 fun O u6 => 
+        Exists.elim u6.2.2.2.2 fun hcN u7 => 
+          Exists.elim u7 fun F u8 => 
+            (exists_boundaryExportPacket_req_BCUSP1 (B n) (hcoll n) (hder n) hK2 hδ6408 hβ1 hβd hεN
+                (A := A)).elim fun P hP => 
+              ?_
   -- the curvature scale at every point (the original scale `ρ < 2 r(w')`)
   have hscale : ∀ p : (W n).Carrier,
       ENNReal.ofReal ((n : ℝ) * ρ p) < curvatureRadius (g n) p := by

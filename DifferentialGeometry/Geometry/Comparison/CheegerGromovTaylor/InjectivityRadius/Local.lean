@@ -168,8 +168,7 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (gU.inner y v v)) :=
     fun y v => DifferentialGeometry.Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) gU y v
   have hqnn : 0 ≤ q₀ / r := by
-    rw [hq₀]
-    exact div_nonneg (div_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)) hr.le
+    exact div_nonneg hq₀nn hr.le
   let : MeasurableSpace M := borel M
   let : BorelSpace M := ⟨rfl⟩
   let xU : U := connectedComponentPoint (I := I) x
@@ -217,9 +216,9 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
     exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
       (I := I) g U (hmeas ρ) (hsubset ρ)
   have hs : 0 < c₁ * r / 8 := by positivity
-  have hsR : c₁ * r / 8 ≤ r := by nlinarith [hc₁one, hr]
+  have hsR : c₁ * r / 8 ≤ r := by nlinarith only [hc₁one, hr]
   have hs2 : c₁ * r / 8 + c₁ * r / 8 = c₁ * r / 4 := by ring
-  have h4r : c₁ * r / 4 ≤ r := by nlinarith [hc₁one, hr]
+  have h4r : c₁ * r / 4 ≤ r := by nlinarith only [hc₁one, hr]
   have hRicU' : DifferentialGeometry.Geometry.Riemannian.VolumeComparison.ricciBoundedBelowOn
       (I := I) gU {y : U | Manifold.riemannianEDist I xU y < ENNReal.ofReal r}
       (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * (q₀ / r) ^ 2)) :=
@@ -264,7 +263,8 @@ private theorem ball_volume_lower_bound_of_ricci_lower_bound [I.Boundaryless] [N
         ≤ riemannianVolumeMeasure (I := I) (M := U) gU
             {y : U | Manifold.riemannianEDist I xU y < ENNReal.ofReal r} *
           ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
-            (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8)) := by gcongr
+            (q₀ / r) (Module.finrank ℝ E - 1) (c₁ * r / 8)) :=
+              mul_le_mul' hVlow le_rfl
       _ ≤ ENNReal.ofReal (DifferentialGeometry.Geometry.Riemannian.VolumeComparison.hyperbolicRadialVolume
             (q₀ / r) (Module.finrank ℝ E - 1) r) *
           riemannianVolumeMeasure (I := I) (M := U) gU

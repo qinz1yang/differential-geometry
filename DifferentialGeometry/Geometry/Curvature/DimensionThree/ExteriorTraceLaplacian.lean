@@ -45,7 +45,6 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
     LinearMap.trace ℝ (⋀[ℝ]^2 (V x))
       (rawBundleEndomorphismConnLap g (cov.exteriorPower 2) R x).toLinearMap =
       laplacian (LeviCivita g) g (metricScalarAt g) x := by
-  dsimp only
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -85,7 +84,10 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
       (RiemannianMetric.ofInnerProductSpace V) ι hmetric y
       ((VectorBundle.finrank_eq ℝ F V y).trans hdim)
   change LinearMap.trace ℝ _ (rawBundleEndomorphismConnLap g (cov.exteriorPower 2) R x).toLinearMap = _
-  rw [trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible g
-    (cov.exteriorPower 2) (hc.exteriorPower 2) inferInstance R (hRsmooth.of_le (by norm_cast)) x, htrace]
+  exact
+    (trace_rawBundleEndomorphismConnLap_eq_laplacian_of_isMetricCompatible g
+      (cov.exteriorPower 2) (hc.exteriorPower 2) inferInstance R
+      (hRsmooth.of_le (by norm_cast)) x).trans
+      (congrArg (fun f => laplacian (LeviCivita g) g f x) htrace)
 
 end DifferentialGeometry.Geometry.Curvature.DimensionThree

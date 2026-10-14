@@ -525,20 +525,16 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
       ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ w ∈ Metric.closedBall (0 : ℂ) 1, μ < ‖z‖ →
         diskExtension (u n) (s • z) = diskExtension (u n) (s • w) → z = w := by
   have hs0 : 0 < s := hρ₁.trans hρ₁s
-  have hs0 : 0 < s := hρ₁.trans hρ₁s
   obtain ⟨δ, hδ, hnear⟩ := second_trim_near_rank_R8 hs0 hs hqs hus hqrank hCk
   have hBc : IsCompact (Metric.closedBall (0 : ℂ) 1) := isCompact_closedBall 0 1
-  have hf₀ : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
-      ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (fun w : ℂ => diskExtension q (s • w)) z :=
-    fun z hz => (contMDiffAt_scaled_R8 hqs hs0 hs hz).of_le (by simp)
   -- 远处：μ ∈ (ρ₁ / s, 1)
   have hρs : ρ₁ / s < 1 := (div_lt_one hs0).mpr hρ₁s
   set μ : ℝ := (ρ₁ / s + 1) / 2 with hμ
   have hμ1 : μ < 1 := by rw [hμ]; linarith
   have hμρ : ρ₁ < s * μ := by
     have h1 : ρ₁ / s < μ := by rw [hμ]; linarith
-    have h2 := (div_lt_iff₀ hs0).mp h1
-    linarith
+    calc ρ₁ < μ * s := (div_lt_iff₀ hs0).mp h1
+      _ = s * μ := mul_comm _ _
   -- 极限盘在 `B` 上：`f₀ z = f₀ w`、`μ ≤ ‖z‖` ⇒ `z = w`
   have hlimcol : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, ∀ w ∈ Metric.closedBall (0 : ℂ) 1,
       μ ≤ ‖z‖ → diskExtension q (s • z) = diskExtension q (s • w) → z = w := by
@@ -548,7 +544,7 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
     have hcol := hqcol ⟨s • z, hzs⟩ ⟨s • w, hws⟩ (by
       change ρ₁ < ‖s • z‖
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0]
-      nlinarith) (by
+      exact hμρ.trans_le (mul_le_mul_of_nonneg_left hμz hs0.le)) (by
       rw [← diskExtension_coe q ⟨s • z, hzs⟩, ← diskExtension_coe q ⟨s • w, hws⟩]
       exact hzw)
     exact smul_right_injective ℂ hs0.ne' (congrArg Subtype.val hcol)
@@ -558,7 +554,8 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
     ((isClosed_le continuous_const (continuous_norm.comp continuous_fst)).inter
       (isClosed_le continuous_const (continuous_norm.comp (continuous_fst.sub continuous_snd))))
   have hf₀cont : ContinuousOn (fun w : ℂ => diskExtension q (s • w))
-      (Metric.closedBall (0 : ℂ) 1) := fun z hz => (hf₀ z hz).continuousAt.continuousWithinAt
+      (Metric.closedBall (0 : ℂ) 1) := fun z hz =>
+    (contMDiffAt_scaled_R8 hqs hs0 hs hz).continuousAt.continuousWithinAt
   have hne : ∀ p ∈ S, diskExtension q (s • p.1) ≠ diskExtension q (s • p.2) := by
     rintro ⟨z, w⟩ ⟨⟨hz, hw⟩, hμz, hδzw⟩ hfeq
     have hzw := hlimcol z hz w hw hμz hfeq
@@ -575,7 +572,7 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
   intro z hz w hw hμz hfeq
   by_cases hdist : dist z w < δ
   · exact hn1.1 z hz w hw hdist hfeq
-  · by_contra hzw
+  · exfalso
     have hmem : (z, w) ∈ S :=
       ⟨⟨hz, hw⟩, hμz.le, by simpa [dist_eq_norm] using not_lt.mp hdist⟩
     have hlow := hηlow (z, w) hmem
@@ -590,15 +587,9 @@ theorem second_trim_rank_collar_core_R8 [T2Space M]
         min η 1 / 2 := by
       rw [diskExtension_coe (u n) ⟨s • w, hws⟩, diskExtension_coe q ⟨s • w, hws⟩]
       exact hn2 _
-    have hmid : riemannianEDistOf G (diskExtension (u n) (s • z))
-        (diskExtension (u n) (s • w)) = 0 := by
-      rw [hfeq]
-      exact riemannianEDistOf_self G _
+    rw [hfeq] at hc1
     have htri := (riemannianEDistOf_triangle G (diskExtension q (s • z))
-      (diskExtension (u n) (s • z)) (diskExtension q (s • w))).trans
-      (add_le_add_right (riemannianEDistOf_triangle G (diskExtension (u n) (s • z))
-        (diskExtension (u n) (s • w)) (diskExtension q (s • w))) _)
-    rw [hmid, zero_add] at htri
+      (diskExtension (u n) (s • w)) (diskExtension q (s • w)))
     have hlt : riemannianEDistOf G (diskExtension q (s • z)) (diskExtension q (s • w)) <
         min η 1 := by
       calc _ ≤ _ := htri

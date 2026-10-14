@@ -181,6 +181,37 @@ private theorem exists_open_rank_neighborhood
 
 end RankHelpers
 
+private theorem forward_chart_bijective_fderiv
+    (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞)
+    {z : ℂ} (hz : z ∈ e.source) : Bijective (fderiv ℝ e z) := by
+  have hbij : Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e z) :=
+    ((e.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ hz).mfderivToContinuousLinearEquiv
+      (by simp)).bijective
+  rw [mfderiv_eq_fderiv] at hbij
+  change Bijective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (e z)).symm ∘
+    (fderiv ℝ e z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z)) at hbij
+  exact (Bijective.of_comp_iff _ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).bijective).mp
+    (((NormedSpace.fromTangentSpace (𝕜 := ℝ) (e z)).symm.bijective.of_comp_iff' _).mp hbij)
+
+private theorem forward_sheet_injective_mfderivWithin
+    {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+    {Q : ℂ → M} {ψ : ℂ → ℂ} {z : ℂ}
+    (hz : z ∈ closedHalfDisk 0 (1 / 4))
+    (hdQ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q (ψ z))
+    (hdψ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ z)
+    (hrank : Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q (ψ z)))
+    (hbij : Bijective (fderiv ℝ ψ z)) : Injective
+      (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Q ∘ ψ) (closedHalfDisk 0 (1 / 4)) z) := by
+  rw [mfderivWithin_eq_mfderiv (forward_halfdisk_uniqueMDiff z hz) (hdQ.comp z hdψ),
+    mfderiv_comp z hdQ hdψ]
+  apply hrank.comp
+  rw [mfderiv_eq_fderiv]
+  change Injective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψ z)).symm ∘
+    (fderiv ℝ ψ z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z))
+  exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψ z)).symm.injective.comp
+    (hbij.injective.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).injective)
+
 /-- The literal forward-phase splice has one common regular seam chart at a
 positive-speed point. Its outer sheet retains the supplied forward map. Rank
 of the alternate sheet is derived from its trace and same-metric conformality. -/
@@ -242,7 +273,7 @@ theorem exists_regular_forward_phase_seam_chart
   have htpos : 0 < deriv φ t₀ := by
     have hperiod : φ 1 = φ 0 + 1 := by simpa only [zero_add] using hp 0
     rw [hperiod] at htderiv
-    linarith
+    linarith only [htderiv]
   let B : ℝ → ℂ := fun t => diskBoundary (t : loopCircle)
   let p : ℂ := B t₀
   have hBnorm (t : ℝ) : ‖B t‖ = 1 := Circle.norm_coe _
@@ -325,7 +356,7 @@ theorem exists_regular_forward_phase_seam_chart
       exact hpVO
     have hnormκ : ‖κ 0‖ = r := by
       rw [hκpoint, norm_smul, Real.norm_of_nonneg hr.le, hpnorm, mul_one]
-    have hlo : r / 2 < ‖κ 0‖ := by rw [hnormκ]; linarith
+    have hlo : r / 2 < ‖κ 0‖ := by rw [hnormκ]; linarith only [hr]
     have hhi : ‖κ 0‖ < b := by rw [hnormκ]; exact hrb
     filter_upwards [κ.open_source.mem_nhds hκ0, hcc (hVA.mem_nhds hcVA),
       hκc (hVH.mem_nhds hκVH), hHκc (hVO.mem_nhds hHκVO),
@@ -333,7 +364,7 @@ theorem exists_regular_forward_phase_seam_chart
     exact ⟨hz, hza, hzh, hzo, hzl, hzu⟩
   obtain ⟨ε, hε, hεsub⟩ := Metric.mem_nhds_iff.mp hnear
   let α : ℝ := ε / 4
-  have hα : 0 < α := by dsimp only [α]; positivity
+  have hα : 0 < α := div_pos hε (by norm_num)
   let A : ℂ ≃ₘ[ℝ] ℂ :=
     (LinearEquiv.smulOfNeZero ℝ ℂ α hα.ne').toContinuousLinearEquiv.toDiffeomorph
   let η := A.toPartialDiffeomorph.trans c
@@ -350,7 +381,7 @@ theorem exists_regular_forward_phase_seam_chart
     rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_of_nonneg hα.le]
     have hzNorm : ‖z‖ ≤ 2 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hz
     dsimp only [α]
-    nlinarith
+    nlinarith only [hε, hzNorm]
   have hbar {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 2) :
       conj z ∈ Metric.closedBall (0 : ℂ) 2 := by
     simpa only [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj] using hz
@@ -393,14 +424,7 @@ theorem exists_regular_forward_phase_seam_chart
   have hAltBij (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
       Bijective (fderiv ℝ ψAlt z) := by
     rw [hAltEq]
-    have hbij : Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) η z) :=
-      ((η.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
-        (hηsource (hunitTwo hz))).mfderivToContinuousLinearEquiv (by simp)).bijective
-    rw [mfderiv_eq_fderiv] at hbij
-    change Bijective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (η z)).symm ∘
-      (fderiv ℝ η z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z)) at hbij
-    exact (Bijective.of_comp_iff _ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).bijective).mp
-      (((NormedSpace.fromTangentSpace (𝕜 := ℝ) (η z)).symm.bijective.of_comp_iff' _).mp hbij)
+    exact forward_chart_bijective_fderiv η (hηsource (hunitTwo hz))
   have hOuterBij (z : ℂ) (hz : z ∈ Metric.ball (0 : ℂ) 1) :
       Bijective (fderiv ℝ ψOuter z) := by
     have hdH : DifferentiableAt ℝ H (χr z) :=
@@ -410,14 +434,7 @@ theorem exists_regular_forward_phase_seam_chart
       (hχrSmooth.contDiffAt (Metric.isOpen_ball.mem_nhds hz)).differentiableAt (by simp)
     rw [hOuterEq, fderiv_comp z hdH hdχr]
     apply (hVHrank _ (hχrVH z hz)).comp
-    have hbij : Bijective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) χr z) :=
-      ((χr.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞
-        (hχrsource (hunitTwo hz))).mfderivToContinuousLinearEquiv (by simp)).bijective
-    rw [mfderiv_eq_fderiv] at hbij
-    change Bijective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (χr z)).symm ∘
-      (fderiv ℝ χr z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z)) at hbij
-    exact (Bijective.of_comp_iff _ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).bijective).mp
-      (((NormedSpace.fromTangentSpace (𝕜 := ℝ) (χr z)).symm.bijective.of_comp_iff' _).mp hbij)
+    exact forward_chart_bijective_fderiv χr (hχrsource (hunitTwo hz))
   have hAltClosed : MapsTo ψAlt (closedHalfDisk 0 (1 / 4))
       (Metric.closedBall (0 : ℂ) 1) := by
     intro z hz
@@ -440,7 +457,8 @@ theorem exists_regular_forward_phase_seam_chart
       change 0 < (α • conj z).im at him
       simp only [Complex.smul_im, smul_eq_mul, Complex.conj_im] at him
       have hzpos : 0 ≤ z.im := hz.1
-      nlinarith
+      exact (not_lt_of_ge
+        (mul_nonpos_of_nonneg_of_nonpos hα.le (neg_nonpos.mpr hzpos))) him
     rw [hχvalue, norm_smul, Real.norm_of_nonneg hr.le]
     simpa only [mul_one] using mul_le_mul_of_nonneg_left hn hr.le
   have hχlowerStrict (z : ℂ) (hz : z ∈ (openHalfDisk 0 (1 / 4) : Set ℂ)) :
@@ -453,7 +471,7 @@ theorem exists_regular_forward_phase_seam_chart
       change 0 ≤ (α • conj z).im at him
       simp only [Complex.smul_im, smul_eq_mul, Complex.conj_im] at him
       have hzpos : 0 < z.im := hz.1
-      nlinarith
+      exact (not_le_of_gt (mul_neg_of_pos_of_neg hα (neg_lt_zero.mpr hzpos))) him
     rw [hχvalue, norm_smul, Real.norm_of_nonneg hr.le]
     simpa only [mul_one] using mul_lt_mul_of_pos_left hn hr
   have hOuterNorm (z : ℂ) : ‖ψOuter z‖ = ‖χ (conj z)‖ :=
@@ -476,28 +494,16 @@ theorem exists_regular_forward_phase_seam_chart
     have hdQ := (hQVA.contMDiffAt (hVA.mem_nhds (hAltVA z hzu))).mdifferentiableAt (by simp)
     have hdψ := (hAltSmooth.contMDiffOn.contMDiffAt
       (Metric.isOpen_ball.mem_nhds hzu)).mdifferentiableAt (by simp)
-    rw [mfderivWithin_eq_mfderiv (forward_halfdisk_uniqueMDiff z hz) (hdQ.comp z hdψ),
-      mfderiv_comp z hdQ hdψ]
-    apply (hVArank _ (hAltVA z hzu)).comp
-    rw [mfderiv_eq_fderiv]
-    change Injective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψAlt z)).symm ∘
-      (fderiv ℝ ψAlt z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z))
-    exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψAlt z)).symm.injective.comp
-      ((hAltBij z hzu).injective.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).injective)
+    exact forward_sheet_injective_mfderivWithin hz hdQ hdψ
+      (hVArank _ (hAltVA z hzu)) (hAltBij z hzu)
   have hiOuter (z : ℂ) (hz : z ∈ closedHalfDisk 0 (1 / 4)) : Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UOuter (closedHalfDisk 0 (1 / 4)) z) := by
     have hzu := hHalfUnit hz
     have hdQ := (hQVO.contMDiffAt (hVO.mem_nhds (hOuterVO z hzu))).mdifferentiableAt (by simp)
     have hdψ := (hOuterSmooth.contMDiffOn.contMDiffAt
       (Metric.isOpen_ball.mem_nhds hzu)).mdifferentiableAt (by simp)
-    rw [mfderivWithin_eq_mfderiv (forward_halfdisk_uniqueMDiff z hz) (hdQ.comp z hdψ),
-      mfderiv_comp z hdQ hdψ]
-    apply (hVOrank _ (hOuterVO z hzu)).comp
-    rw [mfderiv_eq_fderiv]
-    change Injective ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψOuter z)).symm ∘
-      (fderiv ℝ ψOuter z) ∘ (NormedSpace.fromTangentSpace (𝕜 := ℝ) z))
-    exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) (ψOuter z)).symm.injective.comp
-      ((hOuterBij z hzu).injective.comp (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).injective)
+    exact forward_sheet_injective_mfderivWithin hz hdQ hdψ
+      (hVOrank _ (hOuterVO z hzu)) (hOuterBij z hzu)
   have heqAlt : EqOn (diskExtension F ∘ χ) UAlt (closedHalfDisk 0 (1 / 4)) := by
     intro z hz
     have hχsmall : ‖χ z‖ ≤ r := by

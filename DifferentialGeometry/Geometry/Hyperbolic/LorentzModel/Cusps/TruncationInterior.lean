@@ -102,6 +102,52 @@ private theorem exists_diffeomorph_interior_retained_quotient
     (D.horoballCylinderMap_isClosedEmbedding hΓ)
     (D.pairwise_disjoint_range_horoballCylinderMap hΓ) χ hχs hχt hχe R hR
 
+private theorem exists_diffeomorph_interior_image_of_retained
+    {F₁ H₁ M₁ F₂ H₂ M₂ : Type*}
+    [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
+    [TopologicalSpace H₁] [TopologicalSpace M₁] [ChartedSpace H₁ M₁]
+    [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
+    [TopologicalSpace H₂] [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
+    {I₁ : ModelWithCorners ℝ F₁ H₁} {I₂ : ModelWithCorners ℝ F₂ H₂}
+    (e : M₁ ≃ₜ M₂) (E : Diffeomorph I₁ I₂ M₁ M₂ ∞)
+    (hE : (E : M₁ → M₂) = (e : M₁ → M₂)) (core retained : Set M₁)
+    (ψ : Diffeomorph I₁ I₁
+      (⟨interior core, isOpen_interior⟩ : TopologicalSpace.Opens M₁) M₁ ∞)
+    (hψ : ∀ x, x.val ∈ retained → ψ x = x.val)
+    (hψi : ∀ y ∈ retained, (ψ.symm y).val = y) :
+    let U : TopologicalSpace.Opens M₂ := ⟨interior (e '' core), isOpen_interior⟩
+    ∃ f : Diffeomorph I₂ I₂ U M₂ ∞,
+      (∀ x : U, x.val ∈ e '' retained → f x = x.val) ∧
+      ∀ y ∈ e '' retained, (f.symm y).val = y := by
+  let U : TopologicalSpace.Opens M₁ := ⟨interior core, isOpen_interior⟩
+  let restriction := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo
+    E.toPartialDiffeomorph (U := U) (subset_univ _)
+  let V : TopologicalSpace.Opens M₂ :=
+    ⟨(E : M₁ → M₂) '' (U : Set M₁), DifferentialGeometry.image_opens_isOpen
+      E.toPartialDiffeomorph (subset_univ _)⟩
+  have hV : V = (⟨interior (e '' core), isOpen_interior⟩ :
+      TopologicalSpace.Opens M₂) := by
+    apply SetLike.coe_injective
+    change (E : M₁ → M₂) '' interior core = interior (e '' core)
+    rw [hE]
+    exact e.image_interior _
+  let f : Diffeomorph I₂ I₂ V M₂ ∞ := restriction.symm.trans (ψ.trans E)
+  have hretained (y : M₂) (hy : y ∈ e '' retained) : E.symm y ∈ retained := by
+    obtain ⟨q, hq, rfl⟩ := hy
+    rw [← congrFun hE q, E.symm_apply_apply]
+    exact hq
+  have hf (x : V) (hx : x.val ∈ e '' retained) : f x = x.val := by
+    have hs : (restriction.symm x).val = E.symm x.val := rfl
+    have hfix := hψ (restriction.symm x) (hs.symm ▸ hretained x hx)
+    change E (ψ (restriction.symm x)) = x.val
+    exact (congrArg E hfix).trans (E.apply_symm_apply x.val)
+  have hfi (y : M₂) (hy : y ∈ e '' retained) : (f.symm y).val = y := by
+    change E ((ψ.symm (E.symm y)).val) = y
+    exact (congrArg E (hψi (E.symm y) (hretained y hy))).trans (E.apply_symm_apply y)
+  dsimp only
+  rw [← hV]
+  exact ⟨f, hf, hfi⟩
+
 omit ξ in
 private theorem exists_diffeomorph_interior_retained_image
     {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -124,44 +170,11 @@ private theorem exists_diffeomorph_interior_retained_image
     obtain ⟨p, rfl⟩ := Quotient.mk_surjective q
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp (he p) (hπ p)
   let E := he'.diffeomorphOfBijective e.bijective
-  let U : TopologicalSpace.Opens QΓ :=
-    ⟨interior (Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) R),
-      isOpen_interior⟩
-  let restriction := DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo
-    E.toPartialDiffeomorph (U := U) (subset_univ _)
-  let V : TopologicalSpace.Opens N :=
-    ⟨(E : QΓ → N) '' (U : Set QΓ), DifferentialGeometry.image_opens_isOpen
-      E.toPartialDiffeomorph (subset_univ _)⟩
-  have hV : V = (⟨interior (e '' Topology.cylindricalCore
-      (fun ξ => D.horoballCylinderMap hΓ ξ) R), isOpen_interior⟩ :
-        TopologicalSpace.Opens N) := by
-    apply SetLike.coe_injective
-    exact e.image_interior _
   obtain ⟨ψ, hψ, hψi⟩ := exists_diffeomorph_interior_retained_quotient D R hR
-  let f : Diffeomorph L L V N ∞ := restriction.symm.trans (ψ.trans E)
-  have hretained (y : N)
-      (hy : y ∈ e '' Topology.cylindricalCore
-        (fun ξ => D.horoballCylinderMap hΓ ξ) (fun ξ => R ξ / 2)) :
-      E.symm y ∈ Topology.cylindricalCore
-        (fun ξ => D.horoballCylinderMap hΓ ξ) (fun ξ => R ξ / 2) := by
-    obtain ⟨q, hq, rfl⟩ := hy
-    change E.symm (E q) ∈ _
-    simpa only [E.symm_apply_apply] using hq
-  have hf (x : V)
-      (hx : x.val ∈ e '' Topology.cylindricalCore
-        (fun ξ => D.horoballCylinderMap hΓ ξ) (fun ξ => R ξ / 2)) : f x = x.val := by
-    have hs : (restriction.symm x).val = E.symm x.val := rfl
-    have hfix := hψ (restriction.symm x) (hs.symm ▸ hretained x hx)
-    change E (ψ (restriction.symm x)) = x.val
-    rw [hfix, hs, E.apply_symm_apply]
-  have hfi (y : N)
-      (hy : y ∈ e '' Topology.cylindricalCore
-        (fun ξ => D.horoballCylinderMap hΓ ξ) (fun ξ => R ξ / 2)) : (f.symm y).val = y := by
-    change E ((ψ.symm (E.symm y)).val) = y
-    rw [hψi (E.symm y) (hretained y hy), E.apply_symm_apply]
-  dsimp only
-  rw [← hV]
-  exact ⟨f, hf, hfi⟩
+  exact exists_diffeomorph_interior_image_of_retained e E rfl
+    (Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) R)
+    (Topology.cylindricalCore (fun ξ => D.horoballCylinderMap hΓ ξ) (fun ξ => R ξ / 2))
+    ψ hψ hψi
 
 
 end DifferentialGeometry.CuspTruncation.FiniteCuspTruncation

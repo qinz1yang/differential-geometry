@@ -134,21 +134,23 @@ private theorem exists_jensen_of_pullback_extension
       Filter.Eventually.filter_mono inf_le_left
         ((continuous_const.mul (continuous_id.pow 2)).continuousAt (Iio_mem_nhds hsmall))
     obtain ⟨L, hLsmall, hLlow, hLhigh⟩ :=
-      (hc.and (Ioo_mem_nhdsGT (by linarith : 2 * a < B - a))).exists
-    exact ⟨L, hLlow, by linarith, hLsmall⟩
+      (hc.and (Ioo_mem_nhdsGT (by linarith only [h3aB] : 2 * a < B - a))).exists
+    exact ⟨L, hLlow, by linarith only [hLhigh], hLsmall⟩
   obtain ⟨L, h2aL, hbudget, hsmallL⟩ := hscale
   have hdist (x y : E) (hx : ‖x‖ ≤ a) (hy : ‖y‖ ≤ a) :
       riemannianEDistOf gExt x y ≤ ENNReal.ofReal (2 * a) := by
     have ha := (norm_nonneg x).trans hx
     exact (riemannianEDistOf_le_norm_add_norm_of_pullback_extension
-      g p gExt hdom hmetric (hx.trans (by linarith)) (hy.trans (by linarith))).trans
-        (ENNReal.ofReal_le_ofReal (by linarith))
+      g p gExt hdom hmetric (hx.trans (by linarith only [ha, h3aB]))
+        (hy.trans (by linarith only [ha, h3aB]))).trans
+        (ENNReal.ofReal_le_ofReal (by linarith only [hx, hy]))
   have hpairBudget (x y : E) (hx : ‖x‖ ≤ a) (hy : ‖y‖ ≤ a) :
       ENNReal.ofReal ‖x‖ + riemannianEDistOf gExt x y < ENNReal.ofReal B := by
     have ha := (norm_nonneg x).trans hx
     apply (add_le_add (ENNReal.ofReal_le_ofReal hx) (hdist x y hx hy)).trans_lt
     rw [← ENNReal.ofReal_add ha (by positivity)]
-    exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith)
+    exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [ha, h3aB])).mpr
+      (by linarith only [h3aB])
   have hcore (x y : E) (hx : ‖x‖ ≤ a) (hy : ‖y‖ ≤ a) :
       ∀ t ∈ Icc (0 : ℝ) 1, ‖minJoin gExt hExt x y t‖ ≤ a := by
     have ha := (norm_nonneg x).trans hx
@@ -160,7 +162,7 @@ private theorem exists_jensen_of_pullback_extension
       by_cases hK : 0 ≤ K
       · apply lt_of_le_of_lt ?_ hsmallL
         apply mul_le_mul_of_nonneg_left _ hK
-        nlinarith
+        nlinarith only [ha, h2aL]
       · exact (mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hK) (sq_nonneg _)).trans_lt
           (sq_pos_of_pos (div_pos Real.pi_pos (by norm_num)))
     exact norm_intrinsicGeodesic_le_of_pullback_extension g p gExt hcomplete hdom hmetric hcurv
@@ -243,19 +245,20 @@ private theorem exists_jensen_of_pullback_extension
   have huLen : Real.sqrt (gExt.inner (pt : E) u u) ≤ 2 * a := by
     rw [minimizingVec_len]
     exact ENNReal.toReal_le_of_le_ofReal
-      (by linarith [norm_nonneg (pt : E)]) (hdist pt q hpt hq)
+      (by linarith only [hpt, norm_nonneg (pt : E)]) (hdist pt q hpt hq)
   have huSmall : K * gExt.inner (pt : E) u u < (Real.pi / 2) ^ 2 := by
     have huNonneg := metric_inner_self_nonneg gExt (pt : E) u
     by_cases hK : 0 ≤ K
     · apply lt_of_le_of_lt ?_ hsmall
       apply mul_le_mul_of_nonneg_left _ hK
-      nlinarith [Real.sq_sqrt huNonneg, Real.sqrt_nonneg (gExt.inner (pt : E) u u)]
+      nlinarith only [huLen, Real.sq_sqrt huNonneg,
+        Real.sqrt_nonneg (gExt.inner (pt : E) u u)]
     · exact (mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hK) huNonneg).trans_lt
         (sq_pos_of_pos (div_pos Real.pi_pos (by norm_num)))
   have huFence : ∀ s ∈ Ioo (0 : ℝ) 1, ‖intrinsicGeodesic gExt hExt (pt : E) u s‖ < B := by
     intro s hs
     exact (hcore pt q hpt hq s (Ioo_subset_Icc_self hs)).trans_lt
-      (by linarith [norm_nonneg (pt : E)])
+      (by linarith only [hpt, h3aB, norm_nonneg (pt : E)])
   have hpos := branch_hessian_pos gExt hcomplete hcurv (pt : E) u huSmall huFence β huβ
     (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t 1) (hvelocity t)
   have huEnd : expMapIntrinsic gExt hExt (pt : E) u = γ t :=
@@ -270,7 +273,9 @@ private theorem exists_jensen_of_pullback_extension
     let gp : E →L[ℝ] E →L[ℝ] ℝ := gExt.inner (pt : E)
     have hg : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) ∞
         (fun _ : E => gp) β.dom := contMDiffOn_const
-    with_unfolding_all exact contMDiffOn_const.mul ((hg.clm_apply hi).clm_apply hi)
+    change ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞
+      (fun z => (1 / 2 : ℝ) * gp (β.inv z) (β.inv z)) β.dom
+    exact contMDiffOn_const.mul ((hg.clm_apply hi).clm_apply hi)
   have hd2 := deriv2_geo_on_at gExt β.hom.open_target hbranch hγsmooth (hγgeo t) hβdom
   have hgermAlong : (fun s => branchEnergy gExt β (join x y s : E)) =ᶠ[𝓝 t]
       (fun s => φ (join x y s)) :=
@@ -285,7 +290,9 @@ private theorem exists_jensen_of_pullback_extension
   have hderiv : (deriv^[2] (fun s => φ (join x y s))) t =
       (deriv^[2] (branchEnergy gExt β ∘ γ)) t :=
     Filter.EventuallyEq.deriv_eq hcomp.symm.deriv
-  with_unfolding_all exact (hderiv.trans hd2) ▸ hpos
+  change 0 < (deriv^[2] (fun s => φ (join x y s))) t
+  rw [hderiv, hd2]
+  simpa only [curveVelocity] using hpos
 
 
 end PositiveRank

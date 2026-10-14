@@ -1006,6 +1006,67 @@ private lemma chartTarget_pouWeighted_fderiv_repr_pointwise
     rw [ENNReal.ofReal_sum_of_nonneg (fun Jdx _ => sq_nonneg _)]
   rw [h_fSum_eq, h_rSum_eq]
 
+private lemma lintegral_le_of_finite_component_bounds
+    {X A B : Type*} [MeasurableSpace X] [Fintype A] [Fintype B]
+    (μ : Measure X) (lhs : X → ℝ≥0∞) (f q : A → B → X → ℝ≥0∞)
+    (F R : A → B → ℝ≥0∞) (c d k : ℝ≥0∞)
+    (hc : c ≠ (⊤ : ℝ≥0∞)) (hd : d ≠ (⊤ : ℝ≥0∞)) (hck : c ≤ k) (hdk : d ≤ k)
+    (hf : ∀ i j, AEMeasurable (f i j) μ)
+    (hq : ∀ i j, AEMeasurable (q i j) μ)
+    (hpt : ∀ᵐ x ∂μ, lhs x ≤ c * (∑ i, ∑ j, f i j x) + d * (∑ i, ∑ j, q i j x))
+    (hF : ∀ i j, ∫⁻ x, f i j x ∂μ ≤ F i j)
+    (hR : ∀ i j, ∫⁻ x, q i j x ∂μ = R i j) :
+    ∫⁻ x, lhs x ∂μ ≤ k * ((∑ i, ∑ j, F i j) + ∑ i, ∑ j, R i j) := by
+  classical
+  have hf_inner : ∀ i, AEMeasurable (fun x => ∑ j, f i j x) μ := by
+    intro i
+    have h_eq : (∑ j, f i j) = (fun x => ∑ j, f i j x) := by
+      funext x
+      simp only [Finset.sum_apply]
+    rw [← h_eq]
+    exact Finset.aemeasurable_sum (Finset.univ : Finset B) (fun j _ => hf i j)
+  have hq_inner : ∀ i, AEMeasurable (fun x => ∑ j, q i j x) μ := by
+    intro i
+    have h_eq : (∑ j, q i j) = (fun x => ∑ j, q i j x) := by
+      funext x
+      simp only [Finset.sum_apply]
+    rw [← h_eq]
+    exact Finset.aemeasurable_sum (Finset.univ : Finset B) (fun j _ => hq i j)
+  have hf_sum : AEMeasurable (fun x => ∑ i, ∑ j, f i j x) μ := by
+    have h_eq : (∑ i, fun x => ∑ j, f i j x) = (fun x => ∑ i, ∑ j, f i j x) := by
+      funext x
+      simp only [Finset.sum_apply]
+    rw [← h_eq]
+    exact Finset.aemeasurable_sum (Finset.univ : Finset A) (fun i _ => hf_inner i)
+  have h_dist_f : (∫⁻ x, (∑ i, ∑ j, f i j x) ∂μ) =
+      ∑ i, ∑ j, ∫⁻ x, f i j x ∂μ := by
+    rw [lintegral_finsetSum' _ (fun i _ => hf_inner i)]
+    exact Finset.sum_congr rfl (fun i _ =>
+      lintegral_finsetSum' _ (fun j _ => hf i j))
+  have h_dist_q : (∫⁻ x, (∑ i, ∑ j, q i j x) ∂μ) =
+      ∑ i, ∑ j, ∫⁻ x, q i j x ∂μ := by
+    rw [lintegral_finsetSum' _ (fun i _ => hq_inner i)]
+    exact Finset.sum_congr rfl (fun i _ =>
+      lintegral_finsetSum' _ (fun j _ => hq i j))
+  have h_f_total : (∑ i, ∑ j, ∫⁻ x, f i j x ∂μ) ≤ ∑ i, ∑ j, F i j :=
+    Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => hF i j))
+  have h_q_total : (∑ i, ∑ j, ∫⁻ x, q i j x ∂μ) = ∑ i, ∑ j, R i j :=
+    Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => hR i j))
+  calc
+    ∫⁻ x, lhs x ∂μ
+        ≤ ∫⁻ x, c * (∑ i, ∑ j, f i j x) + d * (∑ i, ∑ j, q i j x) ∂μ :=
+      lintegral_mono_ae hpt
+    _ = c * (∑ i, ∑ j, ∫⁻ x, f i j x ∂μ) +
+        d * (∑ i, ∑ j, ∫⁻ x, q i j x ∂μ) := by
+      rw [lintegral_add_left' (hf_sum.const_mul c),
+        lintegral_const_mul' c _ hc, lintegral_const_mul' d _ hd, h_dist_f, h_dist_q]
+    _ ≤ c * (∑ i, ∑ j, F i j) + d * (∑ i, ∑ j, R i j) :=
+      add_le_add (mul_le_mul_right h_f_total c)
+        (le_of_eq (congrArg (fun z => d * z) h_q_total))
+    _ ≤ k * (∑ i, ∑ j, F i j) + k * (∑ i, ∑ j, R i j) :=
+      add_le_add (mul_le_mul_left hck _) (mul_le_mul_left hdk _)
+    _ = k * ((∑ i, ∑ j, F i j) + ∑ i, ∑ j, R i j) := (mul_add _ _ _).symm
+
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartTargetPouWeightedL2NormSq_fderiv_repr_le_sum_chartComp_bounds
@@ -1096,300 +1157,37 @@ theorem chartTargetPouWeightedL2NormSq_fderiv_repr_le_sum_chartComp_bounds
   have h_chartTarget_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
       (I := I) (M := M) α
-  have h_int_mono :
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, lhsIntegrand y
-          ∂(volume : Measure EuclN) ≤
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            (ENNReal.ofReal C1 *
-              (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-                ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                  fIntegrand Idx Jdx y) +
-              ENNReal.ofReal C2 *
-              (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-                ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                  rIntegrand Idx Jdx y))
-            ∂(volume : Measure EuclN) :=
-    setLIntegral_mono_ae' h_chartTarget_meas
-      (Filter.Eventually.of_forall (fun y hy => h_pt y hy))
-  have h_fInt_meas : ∀ Idx Jdx, Measurable (fIntegrand Idx Jdx) := fun Idx Jdx =>
-    fderiv_tensorChartComp_sq_ofReal_measurable
-      (I := I) (M := M) g r s T α Idx Jdx
-  have h_rInt_aeMeas : ∀ Idx Jdx,
-      AEMeasurable (rIntegrand Idx Jdx)
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := by
-    intro Idx Jdx
-    have := raw_sym_sq_ofReal_aeMeasurable_restrict
-      (I := I) (M := M) g r s T α Idx Jdx
-    simpa [hrInt_def, hsym_def] using this
-  have h_fInt_sum_aeMeas :
-      AEMeasurable
-        (fun y : EuclN =>
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              fIntegrand Idx Jdx y)
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := by
-    have : Measurable
-        (fun y : EuclN =>
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              fIntegrand Idx Jdx y) := by
-      refine Finset.measurable_sum _ (fun Idx _ => ?_)
-      refine Finset.measurable_sum _ (fun Jdx _ => ?_)
-      exact h_fInt_meas Idx Jdx
-    exact this.aemeasurable
-  have h_rInt_sum_aeMeas :
-      AEMeasurable
-        (fun y : EuclN =>
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rIntegrand Idx Jdx y)
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := by
-    have h_inner_ae : ∀ Idx,
-        AEMeasurable
-          (fun y : EuclN =>
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rIntegrand Idx Jdx y)
-          ((volume : Measure EuclN).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) := by
-      intro Idx
-      have h_funsum_ae : AEMeasurable
-          (∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            fun y : EuclN => rIntegrand Idx Jdx y)
-          ((volume : Measure EuclN).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) :=
-        Finset.aemeasurable_sum _ (fun Jdx _ => h_rInt_aeMeas Idx Jdx)
-      have h_eq : (∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            fun y : EuclN => rIntegrand Idx Jdx y) =
-          (fun y : EuclN =>
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rIntegrand Idx Jdx y) := by
-        funext y
-        simp [Finset.sum_apply]
-      rwa [h_eq] at h_funsum_ae
-    have h_funsum_ae : AEMeasurable
-        (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          fun y : EuclN =>
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rIntegrand Idx Jdx y)
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
-      Finset.aemeasurable_sum _ (fun Idx _ => h_inner_ae Idx)
-    have h_eq : (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          fun y : EuclN =>
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rIntegrand Idx Jdx y) =
-        (fun y : EuclN =>
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rIntegrand Idx Jdx y) := by
-      funext y
-      simp [Finset.sum_apply]
-    rwa [h_eq] at h_funsum_ae
-  have h_split :
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          (ENNReal.ofReal C1 *
-            (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-              ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                fIntegrand Idx Jdx y) +
-            ENNReal.ofReal C2 *
-            (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-              ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                rIntegrand Idx Jdx y))
-          ∂(volume : Measure EuclN) =
-        (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            ENNReal.ofReal C1 *
-              (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-                ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                  fIntegrand Idx Jdx y)
-            ∂(volume : Measure EuclN)) +
-          (∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal C2 *
-                (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-                  ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                    rIntegrand Idx Jdx y)
-              ∂(volume : Measure EuclN)) := by
-    have h_lhs_aeMeas : AEMeasurable
-        (fun y : EuclN =>
-          ENNReal.ofReal C1 *
-            (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-              ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                fIntegrand Idx Jdx y))
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) := by
-      exact AEMeasurable.const_mul h_fInt_sum_aeMeas _
-    exact lintegral_add_left' h_lhs_aeMeas _
-  rw [h_split] at h_int_mono
-  have h_const_C1 :
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal C1 *
-            (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-              ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                fIntegrand Idx Jdx y)
-          ∂(volume : Measure EuclN) =
-        ENNReal.ofReal C1 *
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-              ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                fIntegrand Idx Jdx y)
-            ∂(volume : Measure EuclN) :=
-    lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-  have h_const_C2 :
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal C2 *
-            (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-              ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                rIntegrand Idx Jdx y)
-          ∂(volume : Measure EuclN) =
-        ENNReal.ofReal C2 *
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-              ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                rIntegrand Idx Jdx y)
-            ∂(volume : Measure EuclN) :=
-    lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-  rw [h_const_C1, h_const_C2] at h_int_mono
-  have h_dist_f :
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              fIntegrand Idx Jdx y)
-          ∂(volume : Measure EuclN) =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                fIntegrand Idx Jdx y ∂(volume : Measure EuclN) := by
-    rw [lintegral_finsetSum _ (fun Idx _ => by
-      refine Finset.measurable_sum _ (fun Jdx _ => ?_)
-      exact h_fInt_meas Idx Jdx)]
-    refine Finset.sum_congr rfl (fun Idx _ => ?_)
-    exact lintegral_finsetSum _ (fun Jdx _ => h_fInt_meas Idx Jdx)
-  have h_dist_r :
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rIntegrand Idx Jdx y)
-          ∂(volume : Measure EuclN) =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                rIntegrand Idx Jdx y ∂(volume : Measure EuclN) := by
-    have h_inner_ae : ∀ Idx,
-        AEMeasurable
-          (fun y : EuclN =>
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rIntegrand Idx Jdx y)
-          ((volume : Measure EuclN).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) := by
-      intro Idx
-      have h_funsum_ae : AEMeasurable
-          (∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            fun y : EuclN => rIntegrand Idx Jdx y)
-          ((volume : Measure EuclN).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) :=
-        Finset.aemeasurable_sum _ (fun Jdx _ => h_rInt_aeMeas Idx Jdx)
-      have h_eq : (∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            fun y : EuclN => rIntegrand Idx Jdx y) =
-          (fun y : EuclN =>
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rIntegrand Idx Jdx y) := by
-        funext y
-        simp [Finset.sum_apply]
-      rwa [h_eq] at h_funsum_ae
-    rw [lintegral_finsetSum' _ (fun Idx _ => h_inner_ae Idx)]
-    refine Finset.sum_congr rfl (fun Idx _ => ?_)
-    exact lintegral_finsetSum' _ (fun Jdx _ => h_rInt_aeMeas Idx Jdx)
-  rw [h_dist_f, h_dist_r] at h_int_mono
-  have h_per_f : ∀ Idx Jdx,
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          fIntegrand Idx Jdx y ∂(volume : Measure EuclN) ≤
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 1 2
-          (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-          (chartTargetEuclid (I := I) (M := M) α) ^ 2 := by
-    intro Idx Jdx
-    simpa only [hfInt_def] using
-      chartTarget_fderiv_sq_lintegral_le_wkpNorm
-        (I := I) (M := M) g r s T α Idx Jdx
-  have h_per_r : ∀ Idx Jdx,
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          rIntegrand Idx Jdx y ∂(volume : Measure EuclN) =
-        eLpNorm
-            (fun y : EuclN =>
-              tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx (sym y)) 2
-            ((volume : Measure EuclN).restrict
-              (chartTargetEuclid (I := I) (M := M) α)) ^ 2 := by
-    intro Idx Jdx
-    simpa only [hrInt_def, hsym_def] using
-      chartTarget_raw_sq_lintegral_eq_eLpNorm
-        (I := I) (M := M) g r s T α Idx Jdx
-  refine h_int_mono.trans ?_
-  have h_f_total_le :
-      (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                fIntegrand Idx Jdx y ∂(volume : Measure EuclN)) ≤
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 1 2
-              (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-              (chartTargetEuclid (I := I) (M := M) α) ^ 2 := by
-    refine Finset.sum_le_sum (fun Idx _ => ?_)
-    refine Finset.sum_le_sum (fun Jdx _ => ?_)
-    exact h_per_f Idx Jdx
-  have h_r_total_eq :
-      (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                rIntegrand Idx Jdx y ∂(volume : Measure EuclN)) =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            eLpNorm
-                (fun y : EuclN =>
-                  tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx (sym y)) 2
-                ((volume : Measure EuclN).restrict
-                  (chartTargetEuclid (I := I) (M := M) α)) ^ 2 := by
-    refine Finset.sum_congr rfl (fun Idx _ => ?_)
-    refine Finset.sum_congr rfl (fun Jdx _ => ?_)
-    exact h_per_r Idx Jdx
-  set Xf : ℝ≥0∞ := ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-    ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+  refine lintegral_le_of_finite_component_bounds
+    ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α))
+    lhsIntegrand fIntegrand rIntegrand
+    (fun Idx Jdx =>
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 1 2
         (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-        (chartTargetEuclid (I := I) (M := M) α) ^ 2 with hXf_def
-  set Xr : ℝ≥0∞ := ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-    ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
+        (chartTargetEuclid (I := I) (M := M) α) ^ 2)
+    (fun Idx Jdx =>
       eLpNorm
-          (fun y : EuclN =>
-            tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx (sym y)) 2
-          ((volume : Measure EuclN).restrict
-            (chartTargetEuclid (I := I) (M := M) α)) ^ 2 with hXr_def
-  have h_C1_le : ENNReal.ofReal C1 ≤ ENNReal.ofReal (C1 + C2) :=
-    ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right hC2_nn)
-  have h_C2_le : ENNReal.ofReal C2 ≤ ENNReal.ofReal (C1 + C2) :=
-    ENNReal.ofReal_le_ofReal (le_add_of_nonneg_left hC1_nn)
-  calc
-    ENNReal.ofReal C1 *
-        (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                  fIntegrand Idx Jdx y ∂(volume : Measure EuclN)) +
-      ENNReal.ofReal C2 *
-        (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                  rIntegrand Idx Jdx y ∂(volume : Measure EuclN))
-        ≤ ENNReal.ofReal C1 * Xf + ENNReal.ofReal C2 * Xr := by
-          refine add_le_add ?_ ?_
-          · exact mul_le_mul_right h_f_total_le (ENNReal.ofReal C1)
-          · exact le_of_eq (by rw [h_r_total_eq])
-      _ ≤ ENNReal.ofReal (C1 + C2) * Xf + ENNReal.ofReal (C1 + C2) * Xr := by
-          refine add_le_add ?_ ?_
-          · exact mul_le_mul_left h_C1_le Xf
-          · exact mul_le_mul_left h_C2_le Xr
-      _ = ENNReal.ofReal (C1 + C2) * (Xf + Xr) := by
-          rw [mul_add]
+        (fun y : EuclN =>
+          tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx (sym y)) 2
+        ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)) ^ 2)
+    (ENNReal.ofReal C1) (ENNReal.ofReal C2) (ENNReal.ofReal (C1 + C2))
+    ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+    (ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right hC2_nn))
+    (ENNReal.ofReal_le_ofReal (le_add_of_nonneg_left hC1_nn)) ?_ ?_ ?_ ?_ ?_
+  · intro Idx Jdx
+    exact (fderiv_tensorChartComp_sq_ofReal_measurable
+      (I := I) (M := M) g r s T α Idx Jdx).aemeasurable
+  · intro Idx Jdx
+    simpa only [hrInt_def, hsym_def] using
+      raw_sym_sq_ofReal_aeMeasurable_restrict
+        (I := I) (M := M) g r s T α Idx Jdx
+  · exact (ae_restrict_mem h_chartTarget_meas).mono (fun y hy => h_pt y hy)
+  · intro Idx Jdx
+    exact chartTarget_fderiv_sq_lintegral_le_wkpNorm
+      (I := I) (M := M) g r s T α Idx Jdx
+  · intro Idx Jdx
+    exact chartTarget_raw_sq_lintegral_eq_eLpNorm
+      (I := I) (M := M) g r s T α Idx Jdx
 
 end Elliptic
 end Analysis

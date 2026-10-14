@@ -252,63 +252,16 @@ theorem iteratedFDeriv_two_rawTensorConnLap_chartComponentRaw_norm_sq_le_rawRepr
                 (extChartAt I α).symm)
               (extChartAt I α b)‖ ^ 2 := by
   classical
-  set Kp : ℝ := projectionNormMax (E := E) r s with hKp_def
-  have hKp_nn : 0 ≤ Kp := projectionNormMax_nonneg (E := E) r s
-  set K : ℝ := Kp ^ 2 with hK_def
-  have hK_nn : 0 ≤ K := sq_nonneg _
-  refine ⟨K, hK_nn, ?_⟩
+  refine ⟨projectionNormMax (E := E) r s ^ 2, sq_nonneg _, ?_⟩
   intro T b hb_chart Idx Jdx
-  set S : SmoothCcTensor g r s := rawTensorConnLapSmooth (I := I) g r s T with hS_def
   have h_norm_le := norm_iteratedFDeriv_two_chartComponentRaw_symm_le
-    (I := I) (M := M) g r s S α Idx Jdx hb_chart
-  have h_proj_le : ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ ≤ Kp :=
-    projection_norm_le_projectionNormMax (E := E) r s Idx Jdx
-  set R : ℝ :=
-    ‖iteratedFDeriv ℝ 2
-      ((tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => S.toSection y)) ∘ (extChartAt I α).symm)
-      (extChartAt I α b)‖ with hR_def
-  have hR_nn : 0 ≤ R := norm_nonneg _
-  have h_proj_nn : 0 ≤ ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ :=
-    norm_nonneg _
-  have h_lhs_le : ‖iteratedFDeriv ℝ 2
-      ((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
-        (extChartAt I α).symm)
-      (extChartAt I α b)‖ ≤
-      ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ * R := h_norm_le
-  have h_lhs_nn : 0 ≤ ‖iteratedFDeriv ℝ 2
-      ((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
-        (extChartAt I α).symm)
-      (extChartAt I α b)‖ := norm_nonneg _
-  have h_rhs_chain_nn : 0 ≤
-      ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ * R :=
-    mul_nonneg h_proj_nn hR_nn
-  have h_sq_le : ‖iteratedFDeriv ℝ 2
-      ((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
-        (extChartAt I α).symm)
-      (extChartAt I α b)‖ ^ 2 ≤
-      (‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ * R) ^ 2 :=
-    pow_le_pow_left₀ h_lhs_nn h_lhs_le 2
-  have h_proj_R_le : ‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ * R ≤
-      Kp * R :=
-    mul_le_mul_of_nonneg_right h_proj_le hR_nn
-  have h_step2 : (‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ * R) ^ 2 ≤
-      (Kp * R) ^ 2 :=
-    pow_le_pow_left₀ h_rhs_chain_nn h_proj_R_le 2
-  have h_eq_K : (Kp * R) ^ 2 = K * R ^ 2 := by
-    rw [hK_def]; ring
-  have h_chain : (‖iteratedFDeriv ℝ 2
-      ((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
-        (extChartAt I α).symm)
-      (extChartAt I α b)‖ : ℝ) ^ 2 ≤ K * R ^ 2 := by
-    calc (‖iteratedFDeriv ℝ 2
-            ((tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx) ∘
-              (extChartAt I α).symm)
-            (extChartAt I α b)‖ : ℝ) ^ 2
-        ≤ (‖tensorChartComponentProjection (E := E) r s Idx Jdx‖ * R) ^ 2 := h_sq_le
-      _ ≤ (Kp * R) ^ 2 := h_step2
-      _ = K * R ^ 2 := h_eq_K
-  exact h_chain
+    (I := I) (M := M) g r s (rawTensorConnLapSmooth (I := I) g r s T)
+      α Idx Jdx hb_chart
+  have h_bound := h_norm_le.trans
+    (mul_le_mul_of_nonneg_right
+      (projection_norm_le_projectionNormMax (E := E) r s Idx Jdx)
+      (norm_nonneg _))
+  exact (pow_le_pow_left₀ (norm_nonneg _) h_bound 2).trans_eq (mul_pow _ _ _)
 
 end Elliptic
 end Analysis

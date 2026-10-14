@@ -168,7 +168,7 @@ theorem exists_normalParametrization_data
     refine Finset.sum_congr rfl fun β _ => Finset.sum_congr rfl fun α _ => ?_
     congr 1
     change G s α β * a α = a α * G s α β
-    ring
+    exact mul_comm _ _
   have hPs : ContMDiff 𝓘(ℝ, EB) 𝓘(ℝ, EuclideanSpace ℝ (Fin K) →L[ℝ] EuclideanSpace ℝ (Fin K))
       mm P := by
     intro s
@@ -197,17 +197,9 @@ theorem exists_normalParametrization_data
     let L := JL ∘ₗ (normalSubFinite g S (b s)).subtype
     have hLinj : Injective L := by
       intro v v' hvv'
-      have hsub : L (v - v') = 0 := by rw [map_sub, hvv', sub_self]
-      set u : TangentSpace I (b s) := ((v - v' : normalSubFinite g S (b s)) :
-        TangentSpace I (b s)) with hu
-      have hLu : L (v - v') = Jv s u := rfl
-      have hw : u = 0 := by
-        have h1 : ⟪Jv s u, Jv s u⟫_ℝ = g.inner (b s) u u := by
-          rw [hJadj, hJsJv s u (v - v').2]
-        rw [← hLu, hsub, inner_zero_left] at h1
-        by_contra hne
-        exact (g.pos (b s) _ hne).ne' h1.symm
-      exact sub_eq_zero.mp (Subtype.ext hw)
+      change Jv s (v : TangentSpace I (b s)) = Jv s (v' : TangentSpace I (b s)) at hvv'
+      apply Subtype.ext
+      exact (hJsJv s v v.2).symm.trans ((congrArg (Js s) hvv').trans (hJsJv s v' v'.2))
     have hrange : LinearMap.range (P s : EuclideanSpace ℝ (Fin K) →ₗ[ℝ]
         EuclideanSpace ℝ (Fin K)) = LinearMap.range L := by
       apply le_antisymm

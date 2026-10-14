@@ -112,12 +112,13 @@ theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
     fun p => g.geodesicFlow (⟨x, v + p.1 • w⟩ : TangentBundle I M) p.2 with hΦ
   have hΦ0 : ∀ t : ℝ, Φ (0, t) = g.geodesicFlow (⟨x, v⟩ : TangentBundle I M) t := by
     intro t
-    simp [hΦ]
+    simp only [hΦ, zero_smul, add_zero]
   set Ω : Set (ℝ × ℝ) :=
     {p | ((⟨x, v + p.1 • w⟩ : TangentBundle I M), p.2) ∈ g.geodesicFlowDomain} with hΩdef
   have hΩ : IsOpen Ω := (g.isOpen_geodesicFlowDomain hr1).preimage
     (contMDiff_variation_initial (I := I) x v w).continuous
-  have h0Ω : ((0 : ℝ), t₀) ∈ Ω := by simpa [hΩdef] using ht₀
+  have h0Ω : ((0 : ℝ), t₀) ∈ Ω := by
+    simpa only [hΩdef, Set.mem_ofPred_eq, zero_smul, add_zero] using ht₀
   have hΦc : ∀ p ∈ Ω, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent r Φ p :=
     fun p hp => g.contMDiffAt_geodesicFlow_variation hr1 x v w hp
   set q₀ := Φ (0, t₀) with hq₀
@@ -167,11 +168,11 @@ theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
   have hq : HasDerivAt (fun s : ℝ => g.inner x (v + s • w) (v + s • w))
       (g.inner x w v + g.inner x v w) 0 := by
     have hu : HasDerivAt (fun s : ℝ => v + s • w) w 0 := by
-      simpa using ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add v
+      simpa only [id_eq, one_smul] using ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add v
     have hgu : HasDerivAt (fun s : ℝ => g.inner x (v + s • w)) (g.inner x w) 0 :=
       (g.inner x : E →L[ℝ] E →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt 0 hu
     have h := hgu.clm_apply hu
-    simpa using h
+    simpa only [zero_smul, add_zero] using h
   have hker := DifferentialGeometry.MetricKoszul.hasDerivAt_gauss_chart hZ hflow hB
     (g.isCoercive_chartInner q₀.proj htarget) (fun a b => g.chartInner_symm q₀.proj _ a b)
     hspeed hq
@@ -195,11 +196,14 @@ theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
   have hV := hasDerivAt_chart_comp_curve hγ htsrc
   have hV' : HasDerivAt (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj)
       (fderiv ℝ Z ((0 : ℝ), t) ((1 : ℝ), (0 : ℝ))).1 0 := by
-    have h := (ContinuousLinearMap.fst ℝ E E).hasFDerivAt.comp_hasDerivAt 0
-      (htd.hasFDerivAt.comp_hasDerivAt 0
-        ((hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) t)))
+    have hs : HasDerivAt (fun s : ℝ => (s, t)) ((1 : ℝ), (0 : ℝ)) 0 := by
+      have h := (hasDerivAt_id (0 : ℝ)).prodMk (hasDerivAt_const (0 : ℝ) t)
+      simpa only [id_eq] using h
+    have htd' := htd.hasFDerivAt
+    have hZs := htd'.comp_hasDerivAt 0 hs
+    have h := (ContinuousLinearMap.fst ℝ E E).hasFDerivAt.comp_hasDerivAt 0 hZs
     have hfun : (fun s : ℝ => extChartAt I q₀.proj (Φ (s, t)).proj) =
-        ⇑(ContinuousLinearMap.fst ℝ E E) ∘ Z ∘ fun s : ℝ => (id s, t) := by
+        (fun s : ℝ => (Z (s, t)).1) := by
       funext s
       exact (TangentBundle.extChartAt_tangent_apply_fst q₀ (p := Φ (s, t))).symm
     rw [hfun]

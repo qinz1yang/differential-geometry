@@ -125,29 +125,8 @@ theorem exists_conjugate_heat_coefficient_control
     norm_num
   have hfsmall : {t : Real | f t < 1} ∈ 𝓝 0 := by
     exact hfcont.eventually_lt_const hfzero
-  let graphGood : Set Real := {s |
-    ∀ u : TensorHs (I := I) (M := M)
-        (S.family.metric (T : Real)) 0 0 2,
-      (u,
-          tensorHsZeroEquivL2 (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator
-              (I := I) (M := M) (S.family.metric (T : Real)) 0 0)
-            (lapDiffA20 (I := I) (M := M) S.family.metric T s u)) ∈
-        closure
-          (Set.range fun
-            v : ScalarH2Core (I := I) (M := M)
-                (S.family.metric (T : Real)) =>
-              ((v.1 : TensorHs (I := I) (M := M)
-                  (S.family.metric (T : Real)) 0 0 2),
-                lapDiffCore (I := I) (M := M)
-                  (S.family.metric (T : Real))
-                  (S.family.metric ((T : Real) - s)) v))}
-  have hgraphNhds : graphGood ∈ 𝓝 (0 : Real) := by
-    change ∀ᶠ s in 𝓝 (0 : Real), s ∈ graphGood
-    simpa only [graphGood, Set.mem_ofPred_eq] using
-      (lapDiffA20_graph (I := I) (M := M) S.family.metric hS.smoothMetric T)
-  have hsafe : {t : Real | f t < 1} ∩ graphGood ∈ 𝓝 (0 : Real) :=
-    inter_mem hfsmall hgraphNhds
+  have hsafe := inter_mem hfsmall
+    (lapDiffA20_graph (I := I) (M := M) S.family.metric hS.smoothMetric T)
   obtain ⟨delta, hdelta, hball⟩ := Metric.mem_nhds_iff.mp hsafe
   let tau : Real := min (min tau1 tau2) (delta / 2)
   have htau : 0 < tau := by
@@ -185,11 +164,21 @@ theorem exists_conjugate_heat_coefficient_control
   have hmeas1' : AEStronglyMeasurable
       (fun s : Real => conjA1MR (I := I) (M := M) S T s)
       (timeMeasure tau) := by
+    letI : SecondCountableTopologyEither Real
+        (TensorHs (I := I) (M := M) (S.family.metric (T : Real))
+            0 0 (0 + 1) →L[Real]
+          TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0) :=
+      ⟨Or.inl inferInstance⟩
     unfold timeMeasure
     exact hcont1'.aestronglyMeasurable measurableSet_Icc
   have hmeas2' : AEStronglyMeasurable
       (fun s : Real => conjA2MR (I := I) (M := M) S T s)
       (timeMeasure tau) := by
+    letI : SecondCountableTopologyEither Real
+        (TensorHs (I := I) (M := M) (S.family.metric (T : Real))
+            0 0 (0 + 2) →L[Real]
+          TensorHs (I := I) (M := M) (S.family.metric (T : Real)) 0 0 0) :=
+      ⟨Or.inl inferInstance⟩
     unfold timeMeasure
     exact hcont2'.aestronglyMeasurable measurableSet_Icc
   have hbound1On : ∀ s ∈ Set.Icc (0 : Real) tau,
@@ -239,16 +228,17 @@ theorem exists_conjugate_heat_coefficient_control
       rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg htau.le]
       exact htaudelta
     exact (hball htauBall).1
-  have hgraphOn : ∀ s ∈ Set.Icc (0 : Real) tau, s ∈ graphGood := by
+  have hballOn : ∀ s ∈ Set.Icc (0 : Real) tau,
+      s ∈ Metric.ball (0 : Real) delta := by
     intro s hs
-    have hsBall : s ∈ Metric.ball (0 : Real) delta := by
-      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hs.1]
-      exact hs.2.trans_lt htaudelta
-    exact (hball hsBall).2
-  have hgraphAE : ∀ᵐ s ∂timeMeasure tau, s ∈ graphGood := by
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hs.1]
+    exact hs.2.trans_lt htaudelta
+  have hballAE : ∀ᵐ s ∂timeMeasure tau,
+      s ∈ Metric.ball (0 : Real) delta := by
     unfold timeMeasure
     exact (ae_restrict_iff' measurableSet_Icc).2
-      (Eventually.of_forall hgraphOn)
+      (Eventually.of_forall hballOn)
+  have hgraphAE := hballAE.mono (fun s hs => (hball hs).2)
   exact ⟨tau, C2, C1, htau, htauone, hmeas2', hbound2', hmeas1',
     hbound1', hf_tau, hgraphAE⟩
 

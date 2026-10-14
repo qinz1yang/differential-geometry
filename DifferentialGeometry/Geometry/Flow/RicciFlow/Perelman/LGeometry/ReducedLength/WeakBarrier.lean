@@ -139,7 +139,8 @@ theorem exists_endpoint_action_branch_of_minimal
     exact hreg ⟨(sub_le_sub_left htausigma.le T).trans hq.1, hq.2⟩
   have hregBack : ∀ s ∈ Icc 0 b, T - s ^ 2 ∈ D.regular := by
     intro s hs
-    exact hregTau ⟨by nlinarith [pow_le_pow_left₀ hs.1 hs.2 2], sub_le_self _ (sq_nonneg s)⟩
+    exact hregTau ⟨sub_le_sub_left
+      ((pow_le_pow_left₀ hs.1 hs.2 2).trans_eq hbSq) T, sub_le_self _ (sq_nonneg s)⟩
   have hvec := exists_lMinimizingVector_of_minimal
     S hS T hb hregBack η hη
       hmin
@@ -334,7 +335,7 @@ theorem exists_endpoint_action_branch_of_minimal
     exact (hgoodOpen.preimage hrawCont).inter (isOpen_univ.prod isOpen_Ioo)
   have haSqTau : a ^ 2 < tau := by
     rw [← hbSq]
-    nlinarith [ha0, hab]
+    exact (sq_lt_sq₀ ha0.le hb.le).2 hab
   have hNmem : (y, tau) ∈ N := by
     refine ⟨?_, Set.mem_prod.2 ⟨Set.mem_univ _, haSqTau, htausigma⟩⟩
     change (y, Real.sqrt tau) ∈
@@ -525,7 +526,7 @@ theorem exists_endpoint_action_branch_of_minimal
         rw [map_zero, zero_add, mul_one]
         have hLstd : Lstd 1 = ctime := by
           change ctime * 1 = ctime
-          ring
+          exact mul_one ctime
         exact hLstd.symm
   have hjointTime : HasDerivAt (fun r : Real ↦ joint (y, r))
       ctime b := by
@@ -534,7 +535,7 @@ theorem exists_endpoint_action_branch_of_minimal
     have hrawF := hcomp'.hasFDerivAt
     have hLstd : Lstd 1 = ctime := by
       change ctime * 1 = ctime
-      ring
+      exact mul_one ctime
     have hmap : Lstd = ContinuousLinearMap.toSpanSingleton Real ctime := by
       rw [← ContinuousLinearMap.toSpanSingleton_apply_map_one (R₁ := Real) Lstd, hLstd]
     have hrawF' := hrawF.congr_fderiv hmap
@@ -752,7 +753,7 @@ theorem exists_endpoint_action_branch_of_minimal
         _ = _ := by
           field_simp [hb.ne', hbma.ne']
     rw [hdNorm]
-    linarith [hscale']
+    linarith only [hscale']
   have hfinal : d + laplacian (I := I) (LeviCivita (I := I)
         (S.base.metric (T - tau))) (S.base.metric (T - tau))
         (fun z : M ↦ Phi z tau) y ≤
@@ -762,7 +763,7 @@ theorem exists_endpoint_action_branch_of_minimal
           Phi y tau / b ^ 2 + kval / (2 * b ^ 3) -
           lKTail S T gamma a b / (2 * b * (b - a) ^ 2) := hpre
       _ ≤ (Module.finrank Real E : Real) / (2 * b ^ 2) -
-          Phi y tau / b ^ 2 + eps := by linarith [herr]
+          Phi y tau / b ^ 2 + eps := by linarith only [herr]
       _ = ((Module.finrank Real E : Real) / 2 -
           lRegularizedAction S T (η) 0 (Real.sqrt tau) / (2 * Real.sqrt tau)) / tau + eps := by
         rw [htouch, hbSq]

@@ -35,45 +35,21 @@ theorem wkpNorm_secComp_le
         (secChartComp (I := I) (M := M) r s S α Idx Jdx)
         (chartTargetEuclid (I := I) (M := M) α) ≤
       wkpTensorNorm (I := I) (M := M) k p S := by
-  unfold wkpTensorNorm
-  have hJ :
+  let f : M → (Fin r → Fin (Module.finrank ℝ E)) →
+      (Fin s → Fin (Module.finrank ℝ E)) → ℝ≥0∞ :=
+    fun β Idx' Jdx' =>
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-          (secChartComp (I := I) (M := M) r s S α Idx Jdx)
-          (chartTargetEuclid (I := I) (M := M) α) ≤
-        ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-            (secChartComp (I := I) (M := M) r s S α Idx Jdx')
-            (chartTargetEuclid (I := I) (M := M) α) := by
-    exact Finset.single_le_sum
-      (f := fun Jdx' : Fin s → Fin (Module.finrank ℝ E) =>
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-          (secChartComp (I := I) (M := M) r s S α Idx Jdx')
-          (chartTargetEuclid (I := I) (M := M) α))
+        (secChartComp (I := I) (M := M) r s S β Idx' Jdx')
+        (chartTargetEuclid (I := I) (M := M) β)
+  change f α Idx Jdx ≤ ∑' β : M, ∑ Idx', ∑ Jdx', f β Idx' Jdx'
+  have hJ : f α Idx Jdx ≤ ∑ Jdx', f α Idx Jdx' :=
+    Finset.single_le_sum (f := f α Idx)
       (fun _ _ => zero_le) (Finset.mem_univ Jdx)
-  have hI :
-      (∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-            (secChartComp (I := I) (M := M) r s S α Idx Jdx')
-            (chartTargetEuclid (I := I) (M := M) α)) ≤
-        ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-              (secChartComp (I := I) (M := M) r s S α Idx' Jdx')
-              (chartTargetEuclid (I := I) (M := M) α) := by
-    exact Finset.single_le_sum
-      (f := fun Idx' : Fin r → Fin (Module.finrank ℝ E) =>
-        ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-            (secChartComp (I := I) (M := M) r s S α Idx' Jdx')
-            (chartTargetEuclid (I := I) (M := M) α))
-      (fun _ _ => Finset.sum_nonneg (fun _ _ => zero_le))
-      (Finset.mem_univ Idx)
-  exact hJ.trans (hI.trans (ENNReal.le_tsum (f := fun β : M =>
-    ∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
-      ∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-          (secChartComp (I := I) (M := M) r s S β Idx' Jdx')
-          (chartTargetEuclid (I := I) (M := M) β)) α))
+  have hI : (∑ Jdx', f α Idx Jdx') ≤ ∑ Idx', ∑ Jdx', f α Idx' Jdx' :=
+    Finset.single_le_sum (f := fun Idx' => ∑ Jdx', f α Idx' Jdx')
+      (fun _ _ => zero_le) (Finset.mem_univ Idx)
+  exact hJ.trans (hI.trans (ENNReal.le_tsum
+    (f := fun β => ∑ Idx', ∑ Jdx', f β Idx' Jdx') α))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem secComp_cauchy

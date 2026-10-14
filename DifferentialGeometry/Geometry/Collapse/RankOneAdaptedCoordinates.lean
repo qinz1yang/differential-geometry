@@ -193,10 +193,10 @@ theorem exists_rankOne_adapted_coordinate_parameters {γ : ℝ}
   have hR : 2 < R := by
     dsimp [R]
     have hi : 0 < γ⁻¹ := inv_pos.mpr hγ
-    linarith
+    linarith only [hi]
   have hε : 0 < ε := by dsimp [ε]; positivity
   have hτ : 0 < τ := by dsimp [τ]; positivity
-  have hτε : τ < ε / 4 := by dsimp [τ, ε]; linarith
+  have hτε : τ < ε / 4 := by dsimp [τ, ε]; linarith only [hγ]
   obtain ⟨s, hs, νStar, hνStar, hparameters⟩ :=
     exists_product_anchor_direction_parameters hR hτ
   let ν₀ : ℝ := min νStar (γ / 64) / 2
@@ -204,12 +204,13 @@ theorem exists_rankOne_adapted_coordinate_parameters {γ : ℝ}
   have hν₀Star : ν₀ < νStar := by
     have hm := min_le_left νStar (γ / 64)
     dsimp only [ν₀]
-    linarith
+    linarith only [hm, hνStar]
   have hν₀γ : ν₀ < γ / 64 := by
     have hm := min_le_right νStar (γ / 64)
     dsimp only [ν₀]
-    linarith
-  refine ⟨ν₀, hν₀, lt_min (by linarith) (by linarith), ?_⟩
+    linarith only [hm, hγ]
+  refine ⟨ν₀, hν₀,
+    lt_min (by linarith only [hν₀γ, hγ]) (by linarith only [hν₀γ, hγone]), ?_⟩
   intro ν hν hνsmall E instNorm instSpace instFinite instNe H instTop I instBoundary
     M instMetric instChart instManifold instSigma instComplete instRB instRiem instContinuous
     g hEnorm Y instY q y₀ α hsec
@@ -217,9 +218,9 @@ theorem exists_rankOne_adapted_coordinate_parameters {γ : ℝ}
   have hνγ : ν < γ / 64 := hνsmall.trans_lt hν₀γ
   have hνone : ν < 1 := α.error_lt_one
   obtain ⟨hbuffer, hanchors⟩ := hparameters ν hν hνs
-  have hs0 : 0 < s := by linarith
-  have hR0 : 0 < R := by linarith
-  have hcov : s < ν⁻¹ - ν := by linarith
+  have hs0 : 0 < s := by linarith only [hs, hR]
+  have hR0 : 0 < R := by linarith only [hR]
+  have hcov : s < ν⁻¹ - ν := by linarith only [hbuffer, hR0, hs0, hνone]
   have hdp : dist (WithLp.toLp 2 (s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) = s := by
     rw [(WithLp.isometry_prodMk_right (E := ℝ) y₀).dist_eq]
     simp only [Real.dist_eq, sub_zero, abs_of_pos hs0]
@@ -241,36 +242,36 @@ theorem exists_rankOne_adapted_coordinate_parameters {γ : ℝ}
     have hl := (abs_lt.mp hr).1
     have ha2d := Metric.mem_ball.mp ha2
     rw [dist_comm aPlus q] at ha2d
-    linarith
+    linarith only [hl, ha2d, hs, hR, hνone]
   obtain ⟨φ, hφ, hφq, hφl, hφvalue, hφtest⟩ :=
     smoothed_anchor_coordinate g hEnorm α hε hτε haAway hvalue hangle htest
-  have hεγ : ε ≤ γ := by dsimp [ε]; linarith
-  have hετγ : ε + τ < γ := by dsimp [ε, τ]; linarith
+  have hεγ : ε ≤ γ := by dsimp [ε]; linarith only [hγ]
+  have hετγ : ε + τ < γ := by dsimp [ε, τ]; linarith only [hγ]
   have hballR : Metric.ball q 1 ⊆ Metric.ball q R :=
-    Metric.ball_subset_ball (by linarith)
+    Metric.ball_subset_ball (by linarith only [hR])
   have hφrad (x : M) : |φ x| ≤ (1 + ε) * dist x q := by
     have hl := hφl.dist_le_mul x q
-    rw [hφq, Real.dist_eq, sub_zero, Real.coe_toNNReal _ (by linarith)] at hl
+    rw [hφq, Real.dist_eq, sub_zero, Real.coe_toNNReal _ (by linarith only [hε])] at hl
     exact hl
   refine ⟨φ, hφ, hφq, ?_, ?_, ?_, ?_⟩
   · intro x hx y hy
     have hl := hφl.dist_le_mul x y
-    rw [Real.dist_eq, Real.coe_toNNReal _ (by linarith)] at hl
-    exact hl.trans (mul_le_mul_of_nonneg_right (by linarith) dist_nonneg)
+    rw [Real.dist_eq, Real.coe_toNNReal _ (by linarith only [hε])] at hl
+    exact hl.trans (mul_le_mul_of_nonneg_right (by linarith only [hεγ]) dist_nonneg)
   · intro x hx
     have hx1 := Metric.mem_ball.mp hx
     have hrad := hφrad x
-    have hb : |φ x| < 1 + ε := by nlinarith
+    have hb : |φ x| < 1 + ε := by nlinarith only [hx1, hrad, hε]
     exact (image_Ioo_distance_bound hε hb).trans hεγ
   · intro t ht
     let t' : ℝ := (1 - 6 * ν) * t
-    have hνsix : 0 < 1 - 6 * ν := by linarith
+    have hνsix : 0 < 1 - 6 * ν := by linarith only [hνγ, hγone]
     have htabs : |t| < 1 := abs_lt.mpr ht
     have ht' : |t'| < 1 - 6 * ν := by
       dsimp [t']
       rw [abs_mul, abs_of_pos hνsix]
-      nlinarith
-    have ht0 : |t'| < ν⁻¹ - ν := by linarith
+      nlinarith only [htabs, hνsix]
+    have ht0 : |t'| < ν⁻¹ - ν := by linarith only [ht', hcov, hs, hR, hν]
     have hdt : dist (WithLp.toLp 2 (t', y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) = |t'| := by
       rw [(WithLp.isometry_prodMk_right (E := ℝ) y₀).dist_eq]
       simp only [Real.dist_eq, sub_zero]
@@ -280,27 +281,30 @@ theorem exists_rankOne_adapted_coordinate_parameters {γ : ℝ}
     have htri := dist_triangle (α.toFun x) (WithLp.toLp 2 (t', y₀))
       (WithLp.toLp 2 ((0 : ℝ), y₀))
     rw [hdt, dist_comm (α.toFun x) (WithLp.toLp 2 (t', y₀))] at htri
-    have hx1 : x ∈ Metric.ball q 1 := Metric.mem_ball.mpr (by linarith)
+    have hx1 : x ∈ Metric.ball q 1 :=
+      Metric.mem_ball.mpr (by linarith only [hr, htri, ht', hxim, hν])
     have hfst := (WithLp.dist_fst_le (WithLp.toLp 2 (t', y₀)) (α.toFun x)).trans_lt hxim
     simp only [WithLp.toLp_fst, Real.dist_eq] at hfst
     have hscale : |t' - t| ≤ 6 * ν := by
       have he : t' - t = -(6 * ν * t) := by dsimp [t']; ring
       rw [he, abs_neg, abs_mul, abs_of_pos (by positivity : 0 < 6 * ν)]
-      nlinarith
+      nlinarith only [htabs, hν]
     have hv := hφvalue x (hballR hx1)
     have hdistx := Metric.mem_ball.mp hx1
+    have hv' : |φ x - (α.toFun x).fst| < ε + τ := by
+      nlinarith only [hv, hdistx, hε]
     have hsump := abs_sub_le t t' (α.toFun x).fst
     have hsum := abs_sub_le t (α.toFun x).fst (φ x)
     have htotal : |t - φ x| < γ := by
       rw [abs_sub_comm t t'] at hsump
       rw [abs_sub_comm (α.toFun x).fst (φ x)] at hsum
-      dsimp [ε, τ] at hv
-      nlinarith
+      dsimp [ε, τ] at hv'
+      linarith only [hsump, hsum, hscale, hfst, hv', hνγ, hγ]
     exact (Metric.infDist_le_dist_of_mem (mem_image_of_mem φ hx1)).trans
       (by simpa only [Real.dist_eq] using htotal.le)
   · intro x hx z hz hxz w hw hwz
     have hzR : z ∈ Metric.ball q R :=
-      Metric.ball_subset_ball (by dsimp [R]; linarith) hz
+      Metric.ball_subset_ball (by dsimp [R]; linarith only []) hz
     exact (hφtest x hx z hzR hxz w hw hwz).trans hετγ
 
 end DifferentialGeometry.Geometry.Collapse

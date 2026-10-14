@@ -312,7 +312,7 @@ theorem exists_forall_mem_of_mem_nhds_zero {n : ℕ∞ω}
         _ ≤ c / 2 * ‖a‖ * ‖a‖ := by gcongr
     have h3 := neg_abs_le ((b (φ x) - b (φ s₀)) a a)
     simp only [sub_apply] at h2 h3
-    nlinarith
+    linarith only [h1, h2, h3]
   have hvg' : g.inner x v.snd v.snd < (η * Real.sqrt (c / 2)) ^ 2 :=
     lt_of_lt_of_le hvg (pow_le_pow_left₀ (le_min hδ₁.le (mul_pos hη (Real.sqrt_pos.mpr
       (by positivity))).le) (min_le_right _ _) 2)
@@ -321,7 +321,12 @@ theorem exists_forall_mem_of_mem_nhds_zero {n : ℕ∞ω}
   have haη : ‖a‖ < η := by
     rw [hsq] at hvg'
     have hc2 : 0 < c / 2 := by positivity
-    have : ‖a‖ ^ 2 < η ^ 2 := by nlinarith [norm_nonneg a]
+    have hnorm : ‖a‖ ^ 2 * (c / 2) ≤ g.inner x v.snd v.snd := by
+      calc
+        ‖a‖ ^ 2 * (c / 2) = c / 2 * ‖a‖ * ‖a‖ := by ring
+        _ ≤ g.inner x v.snd v.snd := hlow
+    have : ‖a‖ ^ 2 < η ^ 2 :=
+      (mul_lt_mul_iff_of_pos_right hc2).mp (lt_of_le_of_lt hnorm hvg')
     exact lt_of_pow_lt_pow_left₀ 2 hη.le this
   have hev : e v = (φ x, a) :=
     Bundle.ContMDiffRiemannianMetric.extChartAt_tangent_mk (I := I) s₀ hxc v.snd

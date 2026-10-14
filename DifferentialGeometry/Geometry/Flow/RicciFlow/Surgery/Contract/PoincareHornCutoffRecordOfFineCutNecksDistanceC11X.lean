@@ -219,13 +219,13 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
   have hεfactory' : εc ≤ εfactory := hεc₀.trans (min_le_left _ _)
   have hεη : 2 * εc ≤ ηstar := by
     have hh := hεc₀.trans ((min_le_right _ _).trans (min_le_left _ _))
-    linarith
+    linarith only [hh]
   have hεm : (mstar : ℝ) + 1 ≤ εc⁻¹ := by
     have hh : εc ≤ ((mstar : ℝ) + 1)⁻¹ :=
       hεc₀.trans ((min_le_right _ _).trans (min_le_right _ _))
     simpa only [inv_inv] using inv_anti₀ hεc hh
   have hmFloor : mstar ≤ ⌊εc⁻¹⌋₊ + 1 :=
-    (Nat.le_floor (by linarith : (mstar : ℝ) ≤ εc⁻¹)).trans (Nat.le_succ _)
+    (Nat.le_floor (by linarith only [hεm] : (mstar : ℝ) ≤ εc⁻¹)).trans (Nat.le_succ _)
   obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
     hδOriginal, rotation, hmarkN, side, horderN, hδ1', Nrecord, eOriginal,
     hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
@@ -241,6 +241,9 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
       hprotected hretained hNrecord hTube hpδ hpR hpρ hpFixed hpC hpM hpD hpAcc
       hprefix hhor hcount hlasttime hlaststage hlastmetric hsrc hsrcTime hout houtTime hEvent
       hQ hQscale hQnominal hQc hL hBoundary
+      initialK Nrecord eOriginal hmarkN rotation side parameters hOld
+      initial htime hinit hfine hεcε hε P Λ ε g₀ P₀
+      hεc₀ hεfactory' hεm hε₀ hεfactory ε₀ εfactory
     obtain ⟨Eappend, hOldAppend, hInitial, hEappend, hK⟩ := happend
     have hEqE : Eappend = E := eq_of_heq hEappend
     subst Eappend
@@ -279,7 +282,7 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
     GeometricCutoffRecord.deepNecks_of_selected_restrictions_C12X NOriginal hδOriginal hδ1' horderN
       rotation hmarkN side Nrecord eOriginal hNrecord hBdeep Record hRecordDelta hRecordOrder
       hRecordNeck hRecordScale
-  exact ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
+  refine ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
     hδOriginal, rotation, hmarkN, side, horderN, hδ1', Nrecord, eOriginal,
     hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
     hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD,

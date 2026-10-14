@@ -121,7 +121,9 @@ theorem NearlyCuspidalBoundary.collar_comparison (B : NearlyCuspidalBoundary W g
         field_simp
       have e2 : F (s / lp) * (b / lm) ^ 3 * (lp ^ 3 * lm ^ 3) = F (s / lp) * lp ^ 3 * b ^ 3 := by
         field_simp
-      nlinarith [mul_le_mul_of_nonneg_right hanti (by positivity : (0 : ℝ) ≤ lp ^ 3 * lm ^ 3)]
+      have hscaled := mul_le_mul_of_nonneg_right hanti
+        (mul_nonneg (pow_nonneg hlppos.le 3) (pow_nonneg hlmpos.le 3))
+      rwa [e1, e2] at hscaled
     have hX : F (s / lp) ≤ (ballVolume g q s).toReal / lm ^ 3 := by
       rw [le_div_iff₀ (pow_pos hlmpos 3), mul_comm]
       exact hVs

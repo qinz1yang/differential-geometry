@@ -69,6 +69,7 @@ theorem exists_positive_surface_local_product_on_ordConnected
       (∀ a ∈ J, ∀ k : K, 0 < metricScalarAt (h a) k) ∧
       ∀ a ∈ J, ∀ (k : K) (u v : TangentSpace (perpModel (S.family.metric t₀) x e) k),
         LinearIndependent ℝ ![u, v] → 0 < Geometry.Riemannian.sectionalCurvature (h a) k u v := by
+  let g : ℝ → SmoothRiemannianMetric I M := S.family.metric
   have hkernel r (hr : r ∈ interior J) :
       IsParallelContinuousAlternatingSubmoduleFamily (S.family.metric r)
         (fun y => curvatureOperatorKernelAt (S.family.metric r) y
@@ -109,16 +110,16 @@ theorem exists_positive_surface_local_product_on_ordConnected
       rw [hz, map_zero] at hu
       norm_num at hu), hdim]
   let Y : K → M := fun k => phi (k.1, 0)
-  have hYder (k : K) : mfderiv (perpModel (S.family.metric t₀) x (s x)) I Y k =
-      mfderiv (perpModel (S.family.metric t₀) x (s x)) I
-        (fun y : perpSpace (S.family.metric t₀) x (s x) => phi (y, 0)) k.1 := by
-    have hraw : MDifferentiableAt (perpModel (S.family.metric t₀) x (s x)) I
-        (fun y : perpSpace (S.family.metric t₀) x (s x) => phi (y, 0)) k.1 :=
+  have hYder (k : K) : mfderiv (perpModel (g t₀) x (s x)) I Y k =
+      mfderiv (perpModel (g t₀) x (s x)) I
+        (fun y : perpSpace (g t₀) x (s x) => phi (y, 0)) k.1 := by
+    have hraw : MDifferentiableAt (perpModel (g t₀) x (s x)) I
+        (fun y : perpSpace (g t₀) x (s x) => phi (y, 0)) k.1 :=
       (phi.mdifferentiableAt (by decide : (∞ : WithTop ℕ∞) ≠ 0)
         (by rw [hsource]; exact ⟨k.2, hO₀⟩)).comp k.1
         (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
     have hh := mfderiv_comp k hraw
-      ((contMDiff_subtype_val (I := perpModel (S.family.metric t₀) x (s x)) (U := K)).contMDiffAt.mdifferentiableAt
+      ((contMDiff_subtype_val (I := perpModel (g t₀) x (s x)) (U := K)).contMDiffAt.mdifferentiableAt
         (by decide : (∞ : WithTop ℕ∞) ≠ 0))
     rw [mfderiv_subtype_val] at hh
     exact hh
@@ -132,20 +133,20 @@ theorem exists_positive_surface_local_product_on_ordConnected
         exact subset_closure)
       (fun a ha y u v => (metricDerivAt S hS ⟨a, hreg ha⟩ y u v).continuousAt.continuousWithinAt)
       (fun _ _ _ _ _ => continuousWithinAt_const) hprod
-  have hHinner a (k : K) (u v : TangentSpace (perpModel (S.family.metric t₀) x (s x)) k) :
-      (H a).inner k u v = (S.family.metric a).inner (phi (k.1, 0))
-        (mfderiv (perpModel (S.family.metric t₀) x (s x)) I
-          (fun y : perpSpace (S.family.metric t₀) x (s x) => phi (y, 0)) k.1 u)
-        (mfderiv (perpModel (S.family.metric t₀) x (s x)) I
-          (fun y : perpSpace (S.family.metric t₀) x (s x) => phi (y, 0)) k.1 v) := by
+  have hHinner a (k : K) (u v : TangentSpace (perpModel (g t₀) x (s x)) k) :
+      (H a).inner k u v = (g a).inner (phi (k.1, 0))
+        (mfderiv (perpModel (g t₀) x (s x)) I
+          (fun y : perpSpace (g t₀) x (s x) => phi (y, 0)) k.1 u)
+        (mfderiv (perpModel (g t₀) x (s x)) I
+          (fun y : perpSpace (g t₀) x (s x) => phi (y, 0)) k.1 v) := by
     have hh := hHslice a k u v
-    change (H a).inner k u v = (S.family.metric a).inner (Y k)
-      (mfderiv (perpModel (S.family.metric t₀) x (s x)) I Y k u)
-      (mfderiv (perpModel (S.family.metric t₀) x (s x)) I Y k v) at hh
+    change (H a).inner k u v = (g a).inner (Y k)
+      (mfderiv (perpModel (g t₀) x (s x)) I Y k u)
+      (mfderiv (perpModel (g t₀) x (s x)) I Y k v) at hh
     rw [hYder] at hh
     exact hh
   have hHevol a (ha : a ∈ interior J) (k : K)
-      (u v : TangentSpace (perpModel (S.family.metric t₀) x (s x)) k) :
+      (u v : TangentSpace (perpModel (g t₀) x (s x)) k) :
       HasDerivWithinAt (fun b => (H b).inner k u v)
         (-2 * ricciTensor (H a) k u v) (interior J) a :=
     metric_hasDerivWithinAt_fst_of_local_product S hS
@@ -153,17 +154,17 @@ theorem exists_positive_surface_local_product_on_ordConnected
       (fun _ => (euclideanMetric (E := ℝ)).restrictOpen O) ha (hreg (interior_subset ha))
       (fun q hq => hHprod q (interior_subset hq)) k ⟨0, hO₀⟩ u v
   have hpos r (hr : r ∈ J) (k : K) : 0 < metricScalarAt (H r) k := by
-    have hn := metricScalarAt_localPull (S.family.metric r)
+    have hn := metricScalarAt_localPull (g r)
       (fun y : K × O => phi (y.1.1, y.2.1)) hPhi (k, ⟨0, hO₀⟩)
     rw [hHprod r hr, metricScalarAt_productMetric,
       metricScalarAt_eq_zero_of_finrank_le_one ((euclideanMetric (E := ℝ)).restrictOpen O)
         (by simp : Module.finrank ℝ ℝ ≤ 1), add_zero] at hn
     rw [hn]
     exact DimensionThree.metricScalarAt_pos_of_mem_nonnegativeCone_of_curvatureOperator_rank_one
-      hdim (S.family.metric r) _ (hR r hr _) (hrank r hr _)
+      hdim (g r) _ (hR r hr _) (hrank r hr _)
   have hHsol {α β a : ℝ} (ha : a ∈ Ioo α β) (hsub : Ioo α β ⊆ J) :
       IsSolutionOn ({ base := { metric := H } } :
-        SolutionOn (I := perpModel (S.family.metric t₀) x (s x)) (M := K)
+        SolutionOn (I := perpModel (g t₀) x (s x)) (M := K)
           (RealTimeInterval.openInterval α β a ha)) :=
     isSolutionOn_fst_of_local_product S hS H
       (fun _ => (euclideanMetric (E := ℝ)).restrictOpen O)

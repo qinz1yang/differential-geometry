@@ -242,9 +242,9 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
       ∀ x ∈ Metric.ball b r, ∀ x' ∈ Metric.ball b r,
         metricSeminormAt g b (extChartAt I b x' - extChartAt I b x) ≤ κ * dist x x' := by
   set e := trivializationAt E (TangentSpace I) b with he
-  have hκ2 : 1 < κ ^ 2 := by nlinarith
+  have hκ2 : 1 < κ ^ 2 := by nlinarith only [hκ]
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (eventually_chart_metric_comparison g b hκ2)
-  refine ⟨ε / 3, by positivity, fun z hz => (hball (Metric.ball_subset_ball (by linarith) hz)).1,
+  refine ⟨ε / 3, by positivity, fun z hz => (hball (Metric.ball_subset_ball (by linarith only [hε]) hz)).1,
     fun x hx x' hx' => ?_⟩
   have hκpos : 0 < κ := lt_trans zero_lt_one hκ
   set D := dist x x' with hD
@@ -252,7 +252,7 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
     have h1 := dist_triangle x b x'
     rw [Metric.mem_ball] at hx hx'
     rw [dist_comm b x'] at h1
-    linarith
+    linarith only [h1, hx, hx']
   have hfin : riemannianEDist I x x' ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top x x'
@@ -276,7 +276,7 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
     have := dist_triangle b x (γ t)
     rw [dist_comm b x] at this
     rw [dist_comm]
-    linarith
+    linarith only [hx, hDlt, hxt, this]
   set φ := extChartAt I b with hφ
   set V₀ : E := φ x' - φ x with hV₀
   let L₀ : E →L[ℝ] ℝ := metricFormAt g b V₀
@@ -326,10 +326,11 @@ theorem exists_ball_metricSeminormAt_chart_sub_le (g : SmoothRiemannianMetric I 
     simp only [ψ, hγ0, hγ1, metricSeminormAt_sq]
     rw [← map_sub]
   rw [hψ, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)] at hmv
-  have hN := apply_nonneg (metricSeminormAt g b) V₀
   have hKD : 0 ≤ κ * D := mul_nonneg hκpos.le dist_nonneg
   refine le_of_not_gt fun hcon => ?_
-  nlinarith
+  have hNpos : 0 < metricSeminormAt g b V₀ := lt_of_le_of_lt hKD hcon
+  exact not_lt_of_ge
+    (le_of_mul_le_mul_left (by simpa only [pow_two] using hmv) hNpos) hcon
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in

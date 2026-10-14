@@ -230,6 +230,8 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
         (∀ p q : Cylinder,
           UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
             q = p ∨ q = (-p.1, -p.2))) := by
+  have sphereManifold : IsManifold (𝓡 2) ∞ SphereTwo := inferInstance
+  have cylinderManifold : IsManifold CylinderI ∞ Cylinder := inferInstance
   obtain ⟨C, Psi, hmetric, hpotential⟩ := hclass
   have hspos : 0 < Real.sqrt sigma := Real.sqrt_pos.mpr hsigma
   have hsne : Real.sqrt sigma ≠ 0 := ne_of_gt hspos
@@ -340,13 +342,13 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
   · refine ⟨Psi, hmetric, Or.inl ?_⟩
     intro p q
     rw [← hcover_up p, ← hcover_up q,
-      coveringDeckGroup_apply_eq_iff (solitonModelCovering_isCoveringMap hmodel), hgrp,
+      coveringDeckGroup_apply_eq_iff hcoverCov, hgrp,
       mem_orbit_bot_iff]
     exact ⟨fun h => (up.injective h).symm, fun h => by rw [h]⟩
   · refine ⟨Psi, hmetric, Or.inr (Or.inl ?_)⟩
     intro p q
     rw [← hcover_up p, ← hcover_up q,
-      coveringDeckGroup_apply_eq_iff (solitonModelCovering_isCoveringMap hmodel), hgrp,
+      coveringDeckGroup_apply_eq_iff hcoverCov, hgrp,
       mem_orbit_cylinderAntipodalGroup_iff]
     constructor
     · rintro (h | h)
@@ -377,7 +379,7 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
   · refine ⟨Psi, hmetric, Or.inr (Or.inr ?_)⟩
     intro p q
     rw [← hcover_up p, ← hcover_up q,
-      coveringDeckGroup_apply_eq_iff (solitonModelCovering_isCoveringMap hmodel), hgrp,
+      coveringDeckGroup_apply_eq_iff hcoverCov, hgrp,
       mem_orbit_cylinderDiagonalGroup_iff]
     constructor
     · rintro (h | h)

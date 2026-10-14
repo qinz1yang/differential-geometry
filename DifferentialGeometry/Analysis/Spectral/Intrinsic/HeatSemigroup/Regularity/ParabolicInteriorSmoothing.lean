@@ -68,12 +68,12 @@ theorem solutionFieldMass_le_forcingMass (hT : 0 ≤ T)
           ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2 ≤
         (1 + T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i c *
           ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
-    have h := weighted_solutionModeCoeff_le (I := I) (M := M) (a := a) hT f i
     have hperMode := one_add_lambda_mul_norm_solutionModeCoeff_le (I := I) (M := M)
       (a := a) hT f i
     set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
     have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-    have hbase_pos : (0 : ℝ) < 1 + lam := by linarith
+    have hbase_pos : (0 : ℝ) < 1 + lam :=
+      add_pos_of_pos_of_nonneg zero_lt_one hlam_nn
     have hwc_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i c :=
       tensorSobolevWeight_nonneg (I := I) (M := M) i c
     have hsol_nn : 0 ≤ ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ :=
@@ -91,19 +91,20 @@ theorem solutionFieldMass_le_forcingMass (hT : 0 ≤ T)
           ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ :=
         mul_nonneg hbase_pos.le hsol_nn
       have hrhs_nn : 0 ≤ (1 + T) * ‖timeModeCoeff (I := I) (M := M) f i‖ :=
-        mul_nonneg (by linarith) (norm_nonneg _)
-      nlinarith [hperMode, hlhs_nn, hrhs_nn]
+        mul_nonneg (add_nonneg zero_le_one hT) (norm_nonneg _)
+      simpa only [pow_two] using mul_le_mul hperMode hperMode hlhs_nn hrhs_nn
     calc tensorSobolevWeight (I := I) (M := M) i (c + 2) *
             ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖ ^ 2
         = tensorSobolevWeight (I := I) (M := M) i c *
             (((1 + lam) *
               ‖solutionModeCoeff (I := I) (M := M) (a := a) hT f i‖) ^ 2) := by
-          rw [hweight_split]; ring
+          rw [hweight_split, mul_pow, mul_assoc]
       _ ≤ tensorSobolevWeight (I := I) (M := M) i c *
             (((1 + T) * ‖timeModeCoeff (I := I) (M := M) f i‖) ^ 2) :=
           mul_le_mul_of_nonneg_left hsq hwc_nn
       _ = (1 + T) ^ 2 * (tensorSobolevWeight (I := I) (M := M) i c *
-            ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by ring
+            ‖timeModeCoeff (I := I) (M := M) f i‖ ^ 2) := by
+          rw [mul_pow, mul_left_comm]
   simpa [solutionFieldMass, forcingMass] using hbound
 
 omit [NeZero (Module.finrank ℝ E)] in

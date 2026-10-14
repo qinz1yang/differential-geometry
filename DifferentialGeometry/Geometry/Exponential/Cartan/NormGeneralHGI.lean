@@ -135,6 +135,16 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
     mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)
   let V' : ∀ t : ℝ, TangentSpace I' (γ' t) := fun t =>
     mfderiv 𝓘(ℝ, ℝ) I' γ' t (1 : ℝ)
+  suffices hnormY :
+      g'.inner (γ' 1) (Y' 1) (Y' 1) =
+        g.inner (γ 1) (Y 1) (Y 1) by
+    have hYone := intrinsic_jacobi_one (I := I) g hEnorm p u w
+    have hYone' :=
+      intrinsic_jacobi_one (I := I') g' hEnorm' p' (i u) (i w)
+    dsimp only [Y, Y', Fvar, Fvar'] at hnormY
+    rw [hYone, hYone'] at hnormY
+    dsimp only [γ, γ', expMapIntrinsic] at hnormY
+    exact hnormY
   have hFvar : IsSmoothVariation (I := I) Fvar := by
     change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) I (8 : ℕ)
       (fun q : ℝ × ℝ => Fvar q.1 q.2)
@@ -435,24 +445,14 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
         hframe0 a, hframe0' a, hγ0, hγ0']
       with_unfolding_all
         exact (hi (basis a) w).symm
-  have hnormY :
-      g'.inner (γ' 1) (Y' 1) (Y' 1) =
-        g.inner (γ 1) (Y 1) (Y 1) := by
-    rw [inner_self_eq_sum_sq (I := I') g' (γ' 1)
-        (by rw [Fintype.card_fin]; rfl)
-        (fun a => frame' a 1) (hframeON' 1 (by norm_num)),
-      inner_self_eq_sum_sq (I := I) g (γ 1)
-        (by rw [Fintype.card_fin]; rfl)
-        (fun a => frame a 1) (hframeON 1 (by norm_num))]
-    exact Finset.sum_congr rfl fun a _ => by
-      rw [hcoord 1 (by norm_num) a]
-  have hYone := intrinsic_jacobi_one (I := I) g hEnorm p u w
-  have hYone' :=
-    intrinsic_jacobi_one (I := I') g' hEnorm' p' (i u) (i w)
-  dsimp only [Y, Y', Fvar, Fvar'] at hnormY
-  rw [hYone, hYone'] at hnormY
-  dsimp only [γ, γ', expMapIntrinsic] at hnormY
-  exact hnormY
+  rw [inner_self_eq_sum_sq (I := I') g' (γ' 1)
+      (by rw [Fintype.card_fin]; rfl)
+      (fun a => frame' a 1) (hframeON' 1 (by norm_num)),
+    inner_self_eq_sum_sq (I := I) g (γ 1)
+      (by rw [Fintype.card_fin]; rfl)
+      (fun a => frame a 1) (hframeON 1 (by norm_num))]
+  exact Finset.sum_congr rfl fun a _ => by
+    rw [hcoord 1 (by norm_num) a]
 
 variable [CompleteSpace E]
 

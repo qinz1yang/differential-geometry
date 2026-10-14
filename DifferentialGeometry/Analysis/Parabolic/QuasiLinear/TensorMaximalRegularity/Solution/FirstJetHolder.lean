@@ -79,12 +79,12 @@ private theorem holderOnWith_evaluation {X F : Type*} [TopologicalSpace X] [Comp
     [PseudoMetricSpace F] {J : Set ℝ} {A α : ℝ≥0} {f : ℝ → C(X, F)}
     (h : HolderOnWith A α f J) (x : X) :
     HolderOnWith A α (fun t => f t x) J := by
-  have hx : LipschitzWith 1 (fun u : C(X, F) => u x) := by
-    apply LipschitzWith.of_dist_le_mul
-    intro u v
-    simpa only [NNReal.coe_one, one_mul] using ContinuousMap.dist_apply_le_dist x
-  simpa only [Function.comp_apply, one_mul, NNReal.coe_one, NNReal.rpow_one] using!
-    hx.holderWith.comp_holderOnWith h
+  intro t ht s hs
+  have hdist : dist (f t x) (f s x) ≤ dist (f t) (f s) :=
+    ContinuousMap.dist_apply_le_dist x
+  have hedist : edist (f t x) (f s x) ≤ edist (f t) (f s) := by
+    simpa only [edist_dist] using ENNReal.ofReal_le_ofReal hdist
+  exact hedist.trans (h t ht s hs)
 
 private theorem exists_uniform_spatial_holder
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}

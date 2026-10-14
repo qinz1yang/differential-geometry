@@ -211,6 +211,7 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
       tensorScaleLaplacian (g := g) (r := 0) (s := 0) ((1 : ℕ) : ℝ)))
     aa bb hlink hderiv hpde
+  clear hu hforce hnorm hpde hr1 hTr hderiv hA hB hA0 hα hg hr
   refine ⟨T, hT, u, htrace, ?_, ?_, ?_⟩
   · intro x
     dsimp only
@@ -220,21 +221,9 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
     rw [AddCircle.coe_add_period]
   · let f := fun t (x : ℝ) => scalarH1PiToContinuous g (C (K f₀ + u.toFun t))
         (x : AddCircle (1 : ℝ))
-    change ∀ᵐ t ∂timeMeasure T, ContDiff ℝ 2 (f t) ∧ ∀ x,
-      HasDerivAt (fun s => f s x)
-        (graphDiffusionCoefficient (WithLp.toLp 2 (deriv (f t) x)) •
-          deriv (deriv (f t)) x) t
     have hcoe := K.coeFn_compLpL (p := 2) (μ := timeMeasure T) field
     have hufun := coeFn_ofContinuousOn u.continuousOn_toFun
     filter_upwards [hpoint, hstate, hcoe, hufun] with t ht hst hkt hut
-    change ContDiff ℝ 2 (f t) ∧ ∀ x : ℝ,
-      HasDerivAt (fun s => f s x)
-        (scalarH1ToContinuous g
-          (tensorHsInclusion (g := g) (r := 0) (s := 0)
-            (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)) (aa t))
-          (x : AddCircle (1 : ℝ)) • deriv (deriv (f t)) x +
-            scalarH1PiToContinuous g (C (bb t)) (x : AddCircle (1 : ℝ))) t at ht
-    clear hu hforce hnorm hpde hr1 hTr
     have hval : u.toFun t = K (field t) := by
       change u.toFunL2 t = u.toFun t at hut
       rw [hlink] at hut
@@ -254,8 +243,6 @@ theorem exists_graphical_curve_shortening_sobolev_solution_of_metric_coefficient
       rw [hf]
       exact he
     refine ⟨ht.1, fun x => ?_⟩
-    have hd := ht.2 x
-    rw [halpha x, hbb t, map_zero, map_zero] at hd
-    simpa only [ContinuousMap.zero_apply, add_zero] using hd
+    simpa only [halpha x, hbb t, map_zero, ContinuousMap.zero_apply, add_zero] using ht.2 x
 
 end DifferentialGeometry.Analysis.Parabolic

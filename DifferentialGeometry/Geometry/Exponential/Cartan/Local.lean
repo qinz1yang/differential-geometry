@@ -131,9 +131,8 @@ theorem cartanMap_sq
   have hUopen : IsOpen U := by
     exact B.hom.open_target.preimage (continuous_const.prodMk continuous_id)
   have hxU : x ∈ U := hx
-  have hinvOn : ContMDiffOn I 𝓘(ℝ, E) ∞ invf U := by
-    simpa only [invf, U] using
-      B.inv_fiberCoordinates_contMDiffOn_at_fixed_base (S := U) (fun z hz => hz)
+  have hinvOn : ContMDiffOn I 𝓘(ℝ, E) ∞ invf U :=
+    B.inv_fiberCoordinates_contMDiffOn_at_fixed_base (S := U) (fun z hz => hz)
   have hinv : MDifferentiableAt I 𝓘(ℝ, E) invf x :=
     (hinvOn.contMDiffAt (hUopen.mem_nhds hxU)).mdifferentiableAt
       (by simp)
@@ -160,42 +159,22 @@ theorem cartanMap_sq
   have hmapDeriv :
       mfderiv I I' (cartanMap B p g' hEnorm' p' i) x Y =
         mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w) := by
-    have hchain :=
-      mfderiv_comp_apply
-        (I := I) (I' := 𝓘(ℝ, E)) (I'' := I')
-        (g := expf') (f := midf) (x := x)
-        hexp' hmid Y
-    rw [hmidDeriv] at hchain
-    have hfun : cartanMap B p g' hEnorm' p' i = expf' ∘ midf := by
-      funext z
-      rfl
-    rw [hfun]
-    have hmidU : midf x = i u := by
-      rfl
-    rw [hmidU] at hchain
-    exact hchain
-  have htransfer :=
-    expDiff_sq_xfer (I := I) (I' := I')
-      g hEnorm g' hEnorm' p p' u w i hi hR hR'
-  have hbase : expf u = x := by
-    simpa only [expf, invf, u] using B.exp_eq hx
+    change mfderiv I I' (expf' ∘ midf) x Y =
+      mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w)
+    calc
+      _ = mfderiv 𝓘(ℝ, E) I' expf' (midf x)
+          (mfderiv I 𝓘(ℝ, E) midf x Y) :=
+        mfderiv_comp_apply
+          (I := I) (I' := 𝓘(ℝ, E)) (I'' := I')
+          (g := expf') (f := midf) (x := x) hexp' hmid Y
+      _ = _ := congrArg (mfderiv 𝓘(ℝ, E) I' expf' (midf x)) hmidDeriv
+  have hbase : expf u = x := B.exp_eq hx
   have hright :
       mfderiv 𝓘(ℝ, E) I expf u w = Y := by
     have hx' : x ∈ (B.fixed p).dom := by
       simpa only [DiagonalInverseBranch.fixed_target] using hx
     have h := exp_inv_mfderiv (I := I) (B.fixed p) hx' Y
-    have hinvFun : (B.fixed p).inv = invf := by
-      rfl
-    rw [hinvFun] at h
-    have hexp :
-        (fun z : E =>
-          expMapIntrinsic (I := I) g hEnorm p
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) p).symm z)) =
-          expf := by
-      funext z
-      simp only [expf, tangentSpaceModelContinuousLinearEquiv_symm_apply]
     dsimp only at h
-    rw [hexp] at h
     simp only [ContinuousLinearEquiv.symm_apply_apply] at h
     change
       tangentSpaceModelContinuousLinearEquiv (I := I) (expf u)
@@ -210,22 +189,12 @@ theorem cartanMap_sq
           (mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w)) =
         g.inner (expf u)
           (mfderiv 𝓘(ℝ, E) I expf u w)
-          (mfderiv 𝓘(ℝ, E) I expf u w) := by
-    simpa only [expf, expf'] using htransfer
-  have hsource :
-      g.inner (expf u)
-          (mfderiv 𝓘(ℝ, E) I expf u w)
-          (mfderiv 𝓘(ℝ, E) I expf u w) =
-        g.inner x Y Y := by
-    rw [hbase] at hright ⊢
-    rw [hright]
+          (mfderiv 𝓘(ℝ, E) I expf u w) :=
+    expDiff_sq_xfer (I := I) (I' := I')
+      g hEnorm g' hEnorm' p p' u w i hi hR hR'
+  rw [hright, hbase] at htransfer'
   rw [hmapDeriv]
-  change
-    g'.inner (expf' (i u))
-        (mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w))
-        (mfderiv 𝓘(ℝ, E) I' expf' (i u) (i w)) =
-      g.inner x Y Y
-  exact htransfer'.trans hsource
+  exact htransfer'
 
 omit [T2Space (TangentBundle I M)]
   [T2Space (TangentBundle I' M')]

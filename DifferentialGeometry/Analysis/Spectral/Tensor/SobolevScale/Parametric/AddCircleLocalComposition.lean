@@ -127,8 +127,9 @@ private theorem exists_scalar_composition_on_ball_of_order
   have heD : DenseRange (D.restrictPreimage e) := he.restrictPreimage_of_isOpen Metric.isOpen_ball
   have hfe (S T : e ⁻¹' D) :
       edist (f S) (f T) ≤ ENNReal.ofReal C * edist (D.restrictPreimage e S) (D.restrictPreimage e T) := by
+    change edist (f S) (f T) ≤ ENNReal.ofReal C * edist (e S.1) (e T.1)
     have hh := ENNReal.ofReal_le_ofReal (hf S T)
-    simpa [edist_dist, Subtype.dist_eq, dist_eq_norm, ENNReal.ofReal_mul hC] using hh
+    simpa only [edist_dist, dist_eq_norm, ENNReal.ofReal_mul hC] using hh
   obtain ⟨N, hN, hNe⟩ := heD.exists_lipschitz_extension f hfe
   refine ⟨r, hr, Real.toNNReal C, N, hN, fun u hu => (hrange hu).trans hKU, ?_, ?_⟩
   · intro u x

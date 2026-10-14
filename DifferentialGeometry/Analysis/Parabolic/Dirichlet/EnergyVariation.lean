@@ -43,6 +43,45 @@ def dirichletEnergyVariation
         (gradientFun (I := I_half n) (g t) v.toFun x)
     ∂(riemannianVolumeMeasure (I := I_half n) (M := M) (g t))
 
+private theorem deriv_gradient_inner_self
+    {q : SmoothRiemannianMetric (I_half n) M}
+    {D : RealTimeInterval}
+    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {t : ℝ} (ht : t ∈ D.regular) (u : SmoothScalarDirichlet q) (x : M) :
+    deriv (fun s => (G.metric s).inner x
+      (gradientFun (I := I_half n) (G.metric s) u.toFun x)
+      (gradientFun (I := I_half n) (G.metric s) u.toFun x)) t =
+      -deriv (fun s => (G.metric s).inner x) t
+        (gradientFun (I := I_half n) (G.metric t) u.toFun x)
+        (gradientFun (I := I_half n) (G.metric t) u.toFun x) := by
+  let Q : Tensor0SSpace 2 (I_half n) x :=
+    (- (1 / 2 : ℝ)) •
+      (((continuousMultilinearCurryFin1 ℝ (EuclideanSpace ℝ (Fin n)) ℝ).symm.toContinuousLinearMap).comp
+        (deriv (fun s => (G.metric s).inner x) t)).uncurryLeft
+  have hmetric (v w : TangentSpace (I_half n) x) :
+      HasDerivAt (fun s => (G.metric s).inner x v w)
+        (-2 * Q (fun i : Fin 2 => if i = 0 then v else w)) t := by
+    change HasDerivAt (fun s => (G.metric s).inner x v w)
+      (-2 * (- (1 / 2 : ℝ) * deriv (fun s => (G.metric s).inner x) t v w)) t
+    rw [← mul_assoc (-2 : ℝ) (-(1 / 2 : ℝ)),
+      show (-2 : ℝ) * (-(1 / 2 : ℝ)) = 1 by norm_num, one_mul]
+    exact hG.hasDerivAt_inner ht x v w
+  have hdf (v : TangentSpace (I_half n) x) :
+      HasDerivAt (fun _ : ℝ => mvfderiv (I := I_half n) u.toFun x v)
+        (mvfderiv (I := I_half n) (fun _ : M => (0 : ℝ)) x v) t := by
+    rw [mvfderiv_const, zero_apply]
+    exact hasDerivAt_const t (mvfderiv (I := I_half n) u.toFun x v)
+  have hd := normGradSq_time (I := I_half n) G.metric
+    (fun _ x => u.toFun x) (fun _ => 0) Q hmetric hdf
+  rw [hd.deriv, gradientFun_const, map_zero, zero_apply, mul_zero, add_zero]
+  change 2 * (- (1 / 2 : ℝ) *
+    deriv (fun s => (G.metric s).inner x) t
+      (gradientFun (I := I_half n) (G.metric t) u.toFun x)
+      (gradientFun (I := I_half n) (G.metric t) u.toFun x)) = _
+  rw [← mul_assoc (2 : ℝ) (-(1 / 2 : ℝ)),
+    show (2 : ℝ) * (-(1 / 2 : ℝ)) = -1 by norm_num, neg_one_mul]
+
 theorem hasDerivAt_dirichletEnergy_self
     {q : SmoothRiemannianMetric (I_half n) M}
     {D : RealTimeInterval}
@@ -66,29 +105,7 @@ theorem hasDerivAt_dirichletEnergy_self
   refine hfirst.congr_deriv ?_
   apply integral_congr_ae
   filter_upwards [] with x
-  let Q : Tensor0SSpace 2 (I_half n) x :=
-    (- (1 / 2 : ℝ)) •
-      (((continuousMultilinearCurryFin1 ℝ (EuclideanSpace ℝ (Fin n)) ℝ).symm.toContinuousLinearMap).comp
-        (deriv (fun s => (G.metric s).inner x) t)).uncurryLeft
-  have hmetric (v w : TangentSpace (I_half n) x) :
-      HasDerivAt (fun s => (G.metric s).inner x v w)
-        (-2 * Q (fun i : Fin 2 => if i = 0 then v else w)) t := by
-    convert hG.hasDerivAt_inner ht x v w using 1
-    change -2 * (- (1 / 2 : ℝ) * (deriv (fun s => (G.metric s).inner x) t v w)) = _
-    ring
-  have hdf (v : TangentSpace (I_half n) x) :
-      HasDerivAt (fun _ : ℝ => mvfderiv (I := I_half n) u.toFun x v)
-        (mvfderiv (I := I_half n) (fun _ : M => (0 : ℝ)) x v) t := by
-    simpa only [mvfderiv_const, zero_apply] using
-      hasDerivAt_const t (mvfderiv (I := I_half n) u.toFun x v)
-  have hd := normGradSq_time (I := I_half n) G.metric
-    (fun _ x => u.toFun x) (fun _ => 0) Q hmetric hdf
-  rw [hd.deriv, gradientFun_const, map_zero, zero_apply, mul_zero, add_zero]
-  change 2 * (- (1 / 2 : ℝ) *
-    deriv (fun s => (G.metric s).inner x) t
-      (gradientFun (I := I_half n) (G.metric t) u.toFun x)
-      (gradientFun (I := I_half n) (G.metric t) u.toFun x)) + _ = _
-  ring
+  rw [deriv_gradient_inner_self hG ht u x]
 
 theorem abs_dirichletEnergyVariation_self_le
     {q : SmoothRiemannianMetric (I_half n) M}

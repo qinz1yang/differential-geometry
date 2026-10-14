@@ -225,9 +225,9 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
   obtain ⟨R, hRpos, hRball⟩ := exists_roundSphereThree_ball_eq_univ x
   obtain ⟨RC⟩ := nonempty_roundComponent_roundSphereThree heps x
   have hQ : 0 < (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar 0 x := by
-    rw [roundSphereThree_solution_scalar]
-    norm_num
-  have hRnonneg : 0 ≤ R := hRpos.le
+    simpa only [roundSphereThree_solution_scalar] using (zero_lt_one : (0 : ℝ) < 1)
+  have hmax_one : 1 ≤ max R 1 := le_max_right R 1
+  have hmax_nonneg : 0 ≤ max R 1 := zero_le_one.trans hmax_one
   refine ⟨max R 1, Real.sqrt 3, le_max_right _ _, one_le_sqrt_three, ?_⟩
   refine ⟨{
     Q_pos := hQ
@@ -237,7 +237,7 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
     domain := roundSphereThreeCompactDomain
     center_inside := by
       change x ∈ interior (Set.univ : Set RoundSphereThree)
-      simp
+      simp only [interior_univ, Set.mem_univ]
     radius := max R 1
     radius_lower := ?_
     radius_upper := ?_
@@ -253,23 +253,23 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
     gradient := ?_
     time_derivative := ?_ }⟩
   · rw [roundSphereThree_solution_scalar]
-    simp
+    simpa only [Real.sqrt_one, inv_one, div_one] using hmax_one
   · rw [roundSphereThree_solution_scalar]
-    simp
+    simp only [Real.sqrt_one, div_one, le_refl]
   · intro y hy
     exact Set.mem_univ y
   · intro y hy
     exact riemannianBallOf_mono (I := I3) roundSphereThreeMetric x
       (by
-        have h1 : 0 ≤ max R 1 := le_trans zero_le_one (le_max_right _ _)
-        have h2 : max R 1 ≤ 2 * max R 1 := by linarith
-        exact (le_max_left R 1).trans h2)
+        apply (le_max_left R 1).trans
+        simpa only [one_mul] using
+          mul_le_mul_of_nonneg_right (show (1 : ℝ) ≤ 2 by norm_num) hmax_nonneg)
       (hRball hy)
   · intro y hy
     rw [roundSphereThree_solution_scalar, roundSphereThree_solution_scalar]
     constructor
-    · simpa using inv_le_one_of_one_le₀ one_le_sqrt_three
-    · nlinarith [one_le_sqrt_three]
+    · simpa only [mul_one] using inv_le_one_of_one_le₀ one_le_sqrt_three
+    · simpa only [mul_one] using one_le_sqrt_three
   · intro y hy
     rw [roundSphereThree_solution_scalar]
     have hnn : curvatureOperatorLowerBoundAt (I := I3)
@@ -285,15 +285,14 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
       0 y hnn
     simpa only [roundSphereThree_solution_scalar, one_mul] using hbound
   · intro v
-    rw [roundSphereThree_scalarDifferential_zero]
-    simp only [abs_zero]
-    positivity
+    rw [roundSphereThree_scalarDifferential_zero, roundSphereThree_solution_scalar]
+    simp only [abs_zero, Real.sqrt_one, mul_one]
+    exact mul_nonneg (Real.sqrt_nonneg 3) (Real.sqrt_nonneg _)
   · change |derivWithin
         (fun s => (roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar s x)
         (Set.Iic 0) 0| ≤ Real.sqrt 3 *
       ((roundSphereThreeSolution (RealTimeInterval.univ 0)).scalar 0 x) ^ 2
-    rw [roundSphereThree_time_derivative_zero]
-    simp only [abs_zero]
-    positivity
+    rw [roundSphereThree_time_derivative_zero, roundSphereThree_solution_scalar]
+    simpa only [abs_zero, one_pow, mul_one] using Real.sqrt_nonneg 3
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

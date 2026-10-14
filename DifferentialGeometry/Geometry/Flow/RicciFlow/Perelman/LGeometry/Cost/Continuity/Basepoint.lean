@@ -313,6 +313,82 @@ theorem chart_head_act_lim
   rw [heqAct] at hlim
   simpa only [beta, v] using hlim
 
+omit [NeZero (Module.finrank Real E)] in
+private theorem lCost_lt_of_joined_head
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (T t₀ t₁ tau : Real) (htau : 0 < tau)
+    (htime : Icc t₀ t₁ ⊆ D.carrier)
+    (hback : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
+      T - s ^ 2 ∈ Icc t₀ t₁)
+    (q y : M) (alpha beta : Real → M)
+    (halpha : ContMDiff (modelWithCornersSelf Real Real) I 1 alpha)
+    (hend : alpha (Real.sqrt tau) = y)
+    (hreg : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau),
+      T - s ^ 2 ∈ D.regular)
+    (c : Real) (hc : 0 < c) (hcb : c < Real.sqrt tau)
+    (hbetaC1 : ContMDiffOn (modelWithCornersSelf Real Real) I 1 beta
+      (Icc (0 : Real) c))
+    (hbeta₀ : beta 0 = q) (hbetaC : beta c = alpha c)
+    (A : Real)
+    (hsmall : lRegularizedAction S T beta 0 c +
+      lRegularizedAction S T alpha c (Real.sqrt tau) < A) :
+    lCost S T q y tau < A := by
+  classical
+  let b : Real := Real.sqrt tau
+  have hb : 0 < b := Real.sqrt_pos.2 htau
+  have hcb : c < b := hcb
+  have hreg₀c : ∀ s ∈ Icc (0 : Real) c, T - s ^ 2 ∈ D.regular := by
+    intro s hs
+    exact hreg s ⟨hs.1, hs.2.trans hcb.le⟩
+  have hregcb : ∀ s ∈ Icc c b, T - s ^ 2 ∈ D.regular := by
+    intro s hs
+    exact hreg s ⟨hc.le.trans hs.1, by simpa only [b] using hs.2⟩
+  obtain ⟨eta, m, t, p, w, heta₀, heta₁, htmono, htfirst, htlast,
+      _hcnode, hsrc, hrep⟩ :=
+    exists_chartH1_join (I := I) 0 c b hc hcb beta alpha
+      hbetaC1 halpha.contMDiffOn hbetaC
+  obtain ⟨delta, _u, hdelta, hdelta₀, hdeltab, _hsrcDelta, _hrepDelta,
+      _hu, _huniform, hdeltaAct⟩ :=
+    lAction_c1_dense (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩
+      T 0 b t htmono htfirst htlast p eta w hsrc hrep
+      (fun s hs ↦ hreg s (by simpa only [b] using hs))
+  have hetaHead : ContMDiffOn (modelWithCornersSelf Real Real) I 1 eta
+      (Icc (0 : Real) c) := hbetaC1.congr fun s hs ↦ heta₀ hs
+  have hetaTail : ContMDiffOn (modelWithCornersSelf Real Real) I 1 eta
+      (Icc c b) := halpha.contMDiffOn.congr fun s hs ↦ heta₁ hs
+  have hetaHeadInt := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hS.smoothMetric
+    ⟨hS.scalarCont⟩ T 0 c hc.le eta hetaHead hreg₀c
+  have hetaTailInt := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hS.smoothMetric
+    ⟨hS.scalarCont⟩ T c b hcb.le eta hetaTail hregcb
+  have hetaAdd := lRegularizedAction_add (I := I) S T eta 0 c b
+    hetaHeadInt hetaTailInt
+  have hetaHeadAct : lRegularizedAction S T eta 0 c = lRegularizedAction S T beta 0 c :=
+    lRegularizedAction_congr (I := I) S T eta beta 0 c (by
+      intro s hs
+      have hs' : s ∈ Ioo (0 : Real) c := by
+        simpa only [uIoo_of_le hc.le] using hs
+      exact heta₀ ⟨hs'.1.le, hs'.2.le⟩)
+  have hetaTailAct : lRegularizedAction S T eta c b = lRegularizedAction S T alpha c b :=
+    lRegularizedAction_congr (I := I) S T eta alpha c b (by
+      intro s hs
+      have hs' : s ∈ Ioo c b := by
+        simpa only [uIoo_of_le hcb.le] using hs
+      exact heta₁ ⟨hs'.1.le, hs'.2.le⟩)
+  have hetaLt : lRegularizedAction S T eta 0 b < A := by
+    rw [← hetaAdd, hetaHeadAct, hetaTailAct]
+    exact hsmall
+  have hdeltaSmall : ∀ᶠ k in atTop, lRegularizedAction S T (delta k) 0 b < A :=
+    hdeltaAct.eventually (Iio_mem_nhds hetaLt)
+  obtain ⟨k, hk⟩ := hdeltaSmall.exists
+  rw [lCost_eq_regularity (I := I) S T q y tau htau.le]
+  exact lt_of_le_of_lt
+    (lRegularizedCostC1_le (I := I) S hS T t₀ t₁ 0 b hb.le
+      htime (by simpa only [b] using hback) q y (delta k) (hdelta k)
+      ((hdelta₀ k).trans ((heta₀ ⟨le_rfl, hc.le⟩).trans hbeta₀))
+      ((hdeltab k).trans ((heta₁ ⟨hcb.le, le_rfl⟩).trans
+        (by simpa only [b] using hend)))
+      (by simpa only [b] using hreg)) hk
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
@@ -407,57 +483,13 @@ theorem lCost_lt_x_event
     (extChartAt I x).symm ((u₀ + timeH1.rampDown c (z' n)).toFun s)
   have hheadLim : Tendsto (fun n ↦ lRegularizedAction S T (beta n) 0 c) atTop
       (nhds (lRegularizedAction S T alpha 0 c)) := by
-    let u₀' : timeH1 E (c - 0) := (sub_zero c).symm ▸ u₀
-    have hu₀' : u₀'.toFun = u₀.toFun := by
-      exact toFun_cast (sub_zero c) u₀
-    have hrep₀' : EqOn u₀'.toFun
-        (fun r ↦ extChartAt I x (alpha (0 + r)))
-        (Icc (0 : Real) (c - 0)) := by
-      rw [hu₀']
-      simpa only [sub_zero, zero_add] using hrep₀
-    have hv'K' : ∀ n (r : Icc (0 : Real) (c - 0)),
-        (u₀' + timeH1.rampDown (c - 0) (z' n)).toFun r.1 ∈ K := by
-      intro n r
-      have hr : r.1 ∈ Icc (0 : Real) c := by simpa only [sub_zero] using r.2
-      have h := hv'K n ⟨r.1, hr⟩
-      rw [timeH1.toFun_add _ _ r.2,
-        timeH1.rampDown_apply (by simpa only [sub_zero] using hc.le) (z' n) r.2,
-        hu₀']
-      rw [timeH1.toFun_add _ _ hr, timeH1.rampDown_apply hc.le (z' n) hr] at h
-      simpa only [sub_zero] using h
-    have hK₀' : ∀ r : Icc (0 : Real) (c - 0), u₀'.toFun r.1 ∈ K := by
-      intro r
-      rw [hu₀']
-      exact hK₀ ⟨r.1, by simpa only [sub_zero] using r.2⟩
     have hlim :=
       chart_head_act_lim (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩
-        T 0 c hc x alpha u₀' hsrcHead hrep₀' z' hz' K hKc hKchart
-        hv'K' hK₀' (fun s hs ↦ hreg s ⟨hs.1, hs.2.trans hcb.le⟩)
-    have hactEq (n : Nat) :
-        lRegularizedAction S T
-          (fun s ↦ (extChartAt I x).symm
-            ((u₀' + timeH1.rampDown (c - 0) (z' n)).toFun (s - 0))) 0 c =
-          lRegularizedAction S T (beta n) 0 c := by
-      apply lRegularizedAction_congr (I := I) S T _ _ 0 c
-      intro s hs
-      have hs' : s ∈ Ioo (0 : Real) c := by
-        simpa only [uIoo_of_le hc.le] using hs
-      have hsc : s ∈ Icc (0 : Real) c := ⟨hs'.1.le, hs'.2.le⟩
-      have hsL : s - 0 ∈ Icc (0 : Real) (c - 0) := by
-        simpa only [sub_zero] using hsc
-      simp only [beta]
-      congr 1
-      rw [timeH1.toFun_add _ _ hsL,
-        timeH1.rampDown_apply (by simpa only [sub_zero] using hc.le) (z' n) hsL,
-        hu₀']
-      rw [timeH1.toFun_add _ _ hsc, timeH1.rampDown_apply hc.le (z' n) hsc]
-      simp only [sub_zero]
-    have hfun : (fun n ↦ lRegularizedAction S T
-        (fun s ↦ (extChartAt I x).symm
-          ((u₀' + timeH1.rampDown (c - 0) (z' n)).toFun (s - 0))) 0 c) =
-        (fun n ↦ lRegularizedAction S T (beta n) 0 c) := funext hactEq
-    rw [hfun] at hlim
-    exact hlim
+        T 0 c hc x alpha
+    rw [sub_zero c] at hlim
+    simp only [sub_zero, zero_add] at hlim
+    exact hlim u₀ hsrcHead hrep₀ z' hz' K hKc hKchart hv'K hK₀
+      (fun s hs ↦ hreg s ⟨hs.1, hs.2.trans hcb.le⟩)
   have hu₀c1 : ContDiffOn Real 1 u₀.toFun (Icc (0 : Real) c) := by
     exact (chartCoord_contDiff I x gamma hgamma hgammaSource).congr
       (fun r hr ↦ by simpa only [gamma, Function.comp_apply] using hrep₀ hr)
@@ -545,51 +577,9 @@ theorem lCost_lt_x_event
     hpiece.eventually (Iio_mem_nhds (by simpa only [b] using hA))
   have hcost' : ∀ᶠ n in atTop, lCost S T (q' n) y tau < A := by
     filter_upwards [hsmall] with n hn
-    obtain ⟨eta, m, t, p, w, heta₀, heta₁, htmono, htfirst, htlast,
-        _hcnode, hsrc, hrep⟩ :=
-      exists_chartH1_join (I := I) 0 c b hc hcb (beta n) alpha
-        (hbetaC1 n) halpha.contMDiffOn (hbetaC n)
-    obtain ⟨delta, _u, hdelta, hdelta₀, hdeltab, _hsrcDelta, _hrepDelta,
-        _hu, _huniform, hdeltaAct⟩ :=
-      lAction_c1_dense (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩
-        T 0 b t htmono htfirst htlast p eta w hsrc hrep
-        (fun s hs ↦ hreg s (by simpa only [b] using hs))
-    have hetaHead : ContMDiffOn (modelWithCornersSelf Real Real) I 1 eta
-        (Icc (0 : Real) c) := (hbetaC1 n).congr fun s hs ↦ heta₀ hs
-    have hetaTail : ContMDiffOn (modelWithCornersSelf Real Real) I 1 eta
-        (Icc c b) := halpha.contMDiffOn.congr fun s hs ↦ heta₁ hs
-    have hetaHeadInt := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hS.smoothMetric
-      ⟨hS.scalarCont⟩ T 0 c hc.le eta hetaHead hreg₀c
-    have hetaTailInt := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one (I := I) S hS.smoothMetric
-      ⟨hS.scalarCont⟩ T c b hcb.le eta hetaTail hregcb
-    have hetaAdd := lRegularizedAction_add (I := I) S T eta 0 c b
-      hetaHeadInt hetaTailInt
-    have hetaHeadAct : lRegularizedAction S T eta 0 c = lRegularizedAction S T (beta n) 0 c :=
-      lRegularizedAction_congr (I := I) S T eta (beta n) 0 c (by
-        intro s hs
-        have hs' : s ∈ Ioo (0 : Real) c := by
-          simpa only [uIoo_of_le hc.le] using hs
-        exact heta₀ ⟨hs'.1.le, hs'.2.le⟩)
-    have hetaTailAct : lRegularizedAction S T eta c b = lRegularizedAction S T alpha c b :=
-      lRegularizedAction_congr (I := I) S T eta alpha c b (by
-        intro s hs
-        have hs' : s ∈ Ioo c b := by
-          simpa only [uIoo_of_le hcb.le] using hs
-        exact heta₁ ⟨hs'.1.le, hs'.2.le⟩)
-    have hetaLt : lRegularizedAction S T eta 0 b < A := by
-      rw [← hetaAdd, hetaHeadAct, hetaTailAct]
-      exact hn
-    have hdeltaSmall : ∀ᶠ k in atTop, lRegularizedAction S T (delta k) 0 b < A :=
-      hdeltaAct.eventually (Iio_mem_nhds hetaLt)
-    obtain ⟨k, hk⟩ := hdeltaSmall.exists
-    rw [lCost_eq_regularity (I := I) S T (q' n) y tau htau.le]
-    exact lt_of_le_of_lt
-      (lRegularizedCostC1_le (I := I) S hS T t₀ t₁ 0 b hb.le
-        htime (by simpa only [b] using hback) (q' n) y (delta k) (hdelta k)
-        ((hdelta₀ k).trans ((heta₀ ⟨le_rfl, hc.le⟩).trans (hbeta₀ n)))
-        ((hdeltab k).trans ((heta₁ ⟨hcb.le, le_rfl⟩).trans
-          (by simpa only [b] using hend)))
-        (by simpa only [b] using hreg)) hk
+    exact lCost_lt_of_joined_head (I := I) S hS T t₀ t₁ tau htau
+      htime hback (q' n) y alpha (beta n) halpha hend hreg c hc hcb
+      (hbetaC1 n) (hbeta₀ n) (hbetaC n) A hn
   rw [← map_add_atTop_eq_nat N]
   change ∀ᶠ n in atTop, lCost S T (q (n + N)) y tau < A
   simpa only [q'] using hcost'

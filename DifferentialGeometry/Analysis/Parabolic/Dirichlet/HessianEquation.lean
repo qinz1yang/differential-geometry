@@ -208,10 +208,21 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_hessian_equation
                 fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, S k l p * φ p ∂ν := by
   intro μ ν ρ A U V B τ C C₀
   classical
-  obtain ⟨R, H, F, hR, hH, hHsym, hFormula, hF, K, DR, DF,
-    hK, hDR, hDF, hDFformula, hFW, hFLp⟩ :=
+  obtain ⟨R, H, F, hbase⟩ :=
     hu.exists_lp_weak_gradient_equation_with_source_spatial_derivative hXcont hacont
       α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω
+  have hR := hbase.1
+  have hH := hbase.2.1
+  have hHsym := hbase.2.2.1
+  have hFormula := hbase.2.2.2.1
+  have hF := hbase.2.2.2.2.1
+  obtain ⟨K, DR, DF, hderivatives⟩ := hbase.2.2.2.2.2
+  have hK := hderivatives.1
+  have hDR := hderivatives.2.1
+  have hDF := hderivatives.2.2.1
+  have hDFformula := hderivatives.2.2.2.1
+  have hFW := hderivatives.2.2.2.2.1
+  have hFLp := hderivatives.2.2.2.2.2
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hmeasure : ν ≤ (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)

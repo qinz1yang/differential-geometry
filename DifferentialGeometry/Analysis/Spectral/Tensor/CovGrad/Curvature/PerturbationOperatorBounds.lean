@@ -235,6 +235,75 @@ theorem exists_riemannOp_LeviCivita_perturbed_gQuadratic_le_of_jetEnvelope
     _ = (Real.sqrt Kbase + CD) ^ 2 * g₀.inner x v v * g₀.inner x w w * g₀.inner x u u := by
         rw [hp_def]; ring
 
+private lemma sqrt_le_of_mul_quadratic_le {a K p q : ℝ}
+    (hK : 0 ≤ K) (hp : 0 ≤ p) (h : a ≤ K ^ 2 * p * q) :
+    Real.sqrt a ≤ K * Real.sqrt p * Real.sqrt q := by
+  calc Real.sqrt a ≤ Real.sqrt (K ^ 2 * p * q) := Real.sqrt_le_sqrt h
+    _ = K * Real.sqrt p * Real.sqrt q := by
+      rw [Real.sqrt_mul (mul_nonneg (sq_nonneg K) hp),
+        Real.sqrt_mul (sq_nonneg K), Real.sqrt_sq hK]
+
+private lemma perturbed_quadratic_coefficient_le {m δ K p q : ℝ}
+    (hm0 : 0 ≤ m) (hmpos : 0 < 1 - m) (hδm : δ ≤ m)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) :
+    (1 + m) * (K ^ 2 * (1 - δ)⁻¹ * p * q) ≤
+      (K * Real.sqrt ((1 + m) * (1 - m)⁻¹)) ^ 2 * p * q := by
+  have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ :=
+    inv_le_inv_of_le_of_pos hmpos (sub_le_sub_left hδm 1)
+  have hmplus : 0 ≤ 1 + m := add_nonneg zero_le_one hm0
+  have hrad : 0 ≤ (1 + m) * (1 - m)⁻¹ :=
+    mul_nonneg hmplus (inv_nonneg.mpr hmpos.le)
+  rw [mul_pow, Real.sq_sqrt hrad]
+  have hstep : (1 + m) * (K ^ 2 * (1 - δ)⁻¹) ≤
+      K ^ 2 * ((1 + m) * (1 - m)⁻¹) := by
+    calc (1 + m) * (K ^ 2 * (1 - δ)⁻¹)
+        = K ^ 2 * ((1 + m) * (1 - δ)⁻¹) := by ring
+      _ ≤ K ^ 2 * ((1 + m) * (1 - m)⁻¹) :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left hinv_le hmplus) (sq_nonneg K)
+  calc (1 + m) * (K ^ 2 * (1 - δ)⁻¹ * p * q)
+      = ((1 + m) * (K ^ 2 * (1 - δ)⁻¹)) * (p * q) := by ring
+    _ ≤ (K ^ 2 * ((1 + m) * (1 - m)⁻¹)) * (p * q) :=
+      mul_le_mul_of_nonneg_right hstep (mul_nonneg hp hq)
+    _ = K ^ 2 * ((1 + m) * (1 - m)⁻¹) * p * q := by ring
+
+private lemma quadratic_le_of_lower_and_trace_bound {a m δ N K p q : ℝ}
+    (hmpos : 0 < 1 - m) (hδm : δ ≤ m) (hN : 0 ≤ N) (hK : 0 ≤ K)
+    (hp : 0 ≤ p) (hq : 0 ≤ q)
+    (hlower : (1 - δ) * q ≤ a)
+    (hupper : a ≤ N * (K * Real.sqrt p * Real.sqrt q)) :
+    q ≤ ((1 - m)⁻¹ * (N * K)) ^ 2 * p := by
+  have hsqrt : 0 ≤ Real.sqrt q := Real.sqrt_nonneg q
+  have hrhs : 0 ≤ N * K * Real.sqrt p :=
+    mul_nonneg (mul_nonneg hN hK) (Real.sqrt_nonneg p)
+  have hcombined : ((1 - m) * Real.sqrt q) * Real.sqrt q ≤
+      (N * K * Real.sqrt p) * Real.sqrt q := by
+    calc ((1 - m) * Real.sqrt q) * Real.sqrt q
+        = (1 - m) * q := by rw [mul_assoc, Real.mul_self_sqrt hq]
+      _ ≤ (1 - δ) * q :=
+        mul_le_mul_of_nonneg_right (sub_le_sub_left hδm 1) hq
+      _ ≤ a := hlower
+      _ ≤ N * (K * Real.sqrt p * Real.sqrt q) := hupper
+      _ = (N * K * Real.sqrt p) * Real.sqrt q := by ring
+  have hcancel : (1 - m) * Real.sqrt q ≤ N * K * Real.sqrt p := by
+    rcases eq_or_lt_of_le hsqrt with hzero | hpos
+    · rw [← hzero, mul_zero]
+      exact hrhs
+    · exact le_of_mul_le_mul_right hcombined hpos
+  have hbound : Real.sqrt q ≤ ((1 - m)⁻¹ * (N * K)) * Real.sqrt p := by
+    calc
+      Real.sqrt q = (1 - m)⁻¹ * ((1 - m) * Real.sqrt q) := by
+        rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hmpos), one_mul]
+      _ ≤ (1 - m)⁻¹ * (N * K * Real.sqrt p) :=
+        mul_le_mul_of_nonneg_left hcancel (inv_nonneg.mpr hmpos.le)
+      _ = ((1 - m)⁻¹ * (N * K)) * Real.sqrt p := (mul_assoc _ _ _).symm
+  have hbound_nn : 0 ≤ ((1 - m)⁻¹ * (N * K)) * Real.sqrt p :=
+    mul_nonneg (mul_nonneg (inv_nonneg.mpr hmpos.le) (mul_nonneg hN hK))
+      (Real.sqrt_nonneg p)
+  have hsq := mul_le_mul hbound hbound hsqrt hbound_nn
+  rw [← sq, ← sq, Real.sq_sqrt hq, mul_pow, Real.sq_sqrt hp] at hsq
+  exact hsq
+
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 theorem exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
@@ -311,8 +380,10 @@ theorem exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
       have hC1sq_nn : 0 ≤ C1 ^ 2 := sq_nonneg _
       calc g₀.inner x R R
           ≤ C1 ^ 2 * g₀.inner x (Bf i) (Bf i) * g₀.inner x v v * g₀.inner x Λ Λ := hR2
-        _ ≤ C1 ^ 2 * (1 - δ)⁻¹ * g₀.inner x v v * g₀.inner x Λ Λ := by
-            gcongr
+        _ ≤ C1 ^ 2 * (1 - δ)⁻¹ * g₀.inner x v v * g₀.inner x Λ Λ :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_left hfi hC1sq_nn) hg0v_nn) hg0Λ_nn
     have hg1RR : g₁.inner x R R ≤
         (1 + m) * (C1 ^ 2 * (1 - δ)⁻¹ * g₀.inner x v v * g₀.inner x Λ Λ) := by
       have h := hg1δ R
@@ -323,42 +394,13 @@ theorem exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
         _ ≤ (1 + m) * (C1 ^ 2 * (1 - δ)⁻¹ * g₀.inner x v v * g₀.inner x Λ Λ) :=
             mul_le_mul_of_nonneg_left hg0RR (by linarith)
     have hbnd : (1 + m) * (C1 ^ 2 * (1 - δ)⁻¹ * g₀.inner x v v * g₀.inner x Λ Λ) ≤
-        Kc ^ 2 * g₀.inner x v v * g₀.inner x Λ Λ := by
-      have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ :=
-        inv_le_inv_of_le_of_pos hmpos (by linarith)
-      have hKcsq : Kc ^ 2 = C1 ^ 2 * ((1 + m) * (1 - m)⁻¹) := by
-        rw [hKc, mul_pow, Real.sq_sqrt (by positivity)]
-      rw [hKcsq]
-      have hprod_nn : 0 ≤ g₀.inner x v v * g₀.inner x Λ Λ := mul_nonneg hg0v_nn hg0Λ_nn
-      have hstep : (1 + m) * (C1 ^ 2 * (1 - δ)⁻¹) ≤
-          C1 ^ 2 * ((1 + m) * (1 - m)⁻¹) := by
-        have : (1 + m) * (C1 ^ 2 * (1 - δ)⁻¹) =
-            C1 ^ 2 * ((1 + m) * (1 - δ)⁻¹) := by ring
-        rw [this]
-        apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
-        exact mul_le_mul_of_nonneg_left hinv_le (by linarith)
-      calc (1 + m) * (C1 ^ 2 * (1 - δ)⁻¹ * g₀.inner x v v * g₀.inner x Λ Λ)
-          = ((1 + m) * (C1 ^ 2 * (1 - δ)⁻¹)) * (g₀.inner x v v * g₀.inner x Λ Λ) := by ring
-        _ ≤ (C1 ^ 2 * ((1 + m) * (1 - m)⁻¹)) * (g₀.inner x v v * g₀.inner x Λ Λ) :=
-            mul_le_mul_of_nonneg_right hstep hprod_nn
-        _ = C1 ^ 2 * ((1 + m) * (1 - m)⁻¹) * g₀.inner x v v * g₀.inner x Λ Λ := by ring
+        Kc ^ 2 * g₀.inner x v v * g₀.inner x Λ Λ :=
+      perturbed_quadratic_coefficient_le hm0 hmpos hδ_le hg0v_nn hg0Λ_nn
     have hg1RR' : g₁.inner x R R ≤ Kc ^ 2 * g₀.inner x v v * g₀.inner x Λ Λ :=
       le_trans hg1RR hbnd
     have hsqrtRR : Real.sqrt (g₁.inner x R R) ≤
-        Kc * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x Λ Λ) := by
-      have hrhs_eq : Kc ^ 2 * g₀.inner x v v * g₀.inner x Λ Λ =
-          (Kc * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x Λ Λ)) ^ 2 := by
-        have e1 : Real.sqrt (g₀.inner x v v) ^ 2 = g₀.inner x v v := Real.sq_sqrt hg0v_nn
-        have e2 : Real.sqrt (g₀.inner x Λ Λ) ^ 2 = g₀.inner x Λ Λ := Real.sq_sqrt hg0Λ_nn
-        calc Kc ^ 2 * g₀.inner x v v * g₀.inner x Λ Λ
-            = Kc ^ 2 * Real.sqrt (g₀.inner x v v) ^ 2 *
-                Real.sqrt (g₀.inner x Λ Λ) ^ 2 := by rw [e1, e2]
-          _ = (Kc * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x Λ Λ)) ^ 2 := by ring
-      rw [hrhs_eq] at hg1RR'
-      have hrhs_nn : 0 ≤ Kc * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x Λ Λ) :=
-        mul_nonneg (mul_nonneg hKc_nn (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
-      have := Real.sqrt_le_sqrt hg1RR'
-      rwa [Real.sqrt_sq hrhs_nn] at this
+        Kc * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x Λ Λ) :=
+      sqrt_le_of_mul_quadratic_le hKc_nn hg0v_nn hg1RR'
     exact le_trans hCS hsqrtRR
   have htrace : g₁.inner x Λ Λ =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -382,57 +424,9 @@ theorem exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
     have h := gZeroInner_self_le_of_g1_self_le (I := I) (M := M) g₀ g₁ P hδ htie x Λ
       (c := g₁.inner x Λ Λ) (le_refl _)
     exact h
-  set S : ℝ := Real.sqrt (g₀.inner x Λ Λ) with hS
-  have hS_nn : 0 ≤ S := Real.sqrt_nonneg _
-  have hS_sq : S ^ 2 = g₀.inner x Λ Λ := Real.sq_sqrt hg0Λ_nn
-  have hcombined : (1 - δ) * S ^ 2 ≤
-      N * (Kc * Real.sqrt (g₀.inner x v v) * S) := by
-    rw [hS_sq]
-    exact le_trans hg0lower hg1ΛΛ_le
-  have hSbound : (1 - δ) * S ≤ N * (Kc * Real.sqrt (g₀.inner x v v)) := by
-    rcases eq_or_lt_of_le hS_nn with hS0 | hSpos
-    · rw [← hS0, mul_zero]
-      positivity
-    · have hSpos' : 0 < S := hSpos
-      have hdiv : (1 - δ) * S * S ≤ N * (Kc * Real.sqrt (g₀.inner x v v)) * S := by
-        have : (1 - δ) * S ^ 2 = (1 - δ) * S * S := by ring
-        rw [this] at hcombined
-        calc (1 - δ) * S * S ≤ N * (Kc * Real.sqrt (g₀.inner x v v) * S) := hcombined
-          _ = N * (Kc * Real.sqrt (g₀.inner x v v)) * S := by ring
-      exact le_of_mul_le_mul_right hdiv hSpos'
-  have hS_final : S ≤ (1 - δ)⁻¹ * (N * (Kc * Real.sqrt (g₀.inner x v v))) := by
-    have hmono : (1 - δ) * S ≤ N * (Kc * Real.sqrt (g₀.inner x v v)) := hSbound
-    calc
-      S = (1 - δ)⁻¹ * ((1 - δ) * S) := by field_simp
-      _ ≤ (1 - δ)⁻¹ * (N * (Kc * Real.sqrt (g₀.inner x v v))) :=
-        mul_le_mul_of_nonneg_left hmono (inv_nonneg.mpr hδpos.le)
-  have hSle_m : S ≤ (1 - m)⁻¹ * (N * Kc) * Real.sqrt (g₀.inner x v v) := by
-    have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ := inv_le_inv_of_le_of_pos hmpos (by linarith)
-    have hrhs_nn : 0 ≤ N * (Kc * Real.sqrt (g₀.inner x v v)) :=
-      mul_nonneg hN0 (mul_nonneg hKc_nn (Real.sqrt_nonneg _))
-    calc S ≤ (1 - δ)⁻¹ * (N * (Kc * Real.sqrt (g₀.inner x v v))) := hS_final
-      _ ≤ (1 - m)⁻¹ * (N * (Kc * Real.sqrt (g₀.inner x v v))) :=
-          mul_le_mul_of_nonneg_right hinv_le hrhs_nn
-      _ = (1 - m)⁻¹ * (N * Kc) * Real.sqrt (g₀.inner x v v) := by ring
-  set Cfin : ℝ := (1 - m)⁻¹ * (N * Kc) with hCfin
-  have hCfin_nn : 0 ≤ Cfin := by
-    rw [hCfin]; exact mul_nonneg hm_inv_nn (mul_nonneg hN0 hKc_nn)
-  have hCfin_eq : Cfin = (1 - m)⁻¹ * (N * (C1 * Real.sqrt ((1 + m) * (1 - m)⁻¹))) := by
-    rw [hCfin, hKc]
-  have hSv : S ≤ Cfin * Real.sqrt (g₀.inner x v v) := by
-    rw [hCfin]; exact hSle_m
-  have hRHS_nn : 0 ≤ Cfin * Real.sqrt (g₀.inner x v v) :=
-    mul_nonneg hCfin_nn (Real.sqrt_nonneg _)
-  have hgoal : g₀.inner x Λ Λ ≤ Cfin ^ 2 * g₀.inner x v v := by
-    have hSsq : g₀.inner x Λ Λ ≤ (Cfin * Real.sqrt (g₀.inner x v v)) ^ 2 := by
-      rw [← hS_sq]
-      have hmul := mul_le_mul hSv hSv hS_nn hRHS_nn
-      rw [← sq, ← sq] at hmul
-      exact hmul
-    calc g₀.inner x Λ Λ ≤ (Cfin * Real.sqrt (g₀.inner x v v)) ^ 2 := hSsq
-      _ = Cfin ^ 2 * (Real.sqrt (g₀.inner x v v)) ^ 2 := by ring
-      _ = Cfin ^ 2 * g₀.inner x v v := by rw [Real.sq_sqrt hg0v_nn]
-  rw [hCfin_eq] at hgoal
+  have hgoal : g₀.inner x Λ Λ ≤ ((1 - m)⁻¹ * (N * Kc)) ^ 2 * g₀.inner x v v :=
+    quadratic_le_of_lower_and_trace_bound hmpos hδ_le hN0 hKc_nn hg0v_nn hg0Λ_nn
+      hg0lower hg1ΛΛ_le
   exact hgoal
 
 end Curvature

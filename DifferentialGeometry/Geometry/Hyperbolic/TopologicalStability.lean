@@ -724,11 +724,11 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
   let δ : ℝ := 1 / ((n : ℝ) + 1)
   have hδsmall : δ ≤ 1 / 100 := by
     have hnR : (99 : ℝ) ≤ n := by exact_mod_cast hn99
-    exact one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 100) (by linarith)
+    exact one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 100) (by linarith only [hnR])
   have hp : 1 ≤ n + 1 := Nat.succ_pos n
   have hbaseApprox : PartialDiffeomorph.isMetricApproximationOn Φ
       (riemannianClosedBallOf g o 1) (n + 1) δ g h :=
-    hΦ.mono (riemannianClosedBallOf_mono g o (show (1 : ℝ) ≤ (n : ℝ) + 1 by linarith [Nat.cast_nonneg (α := ℝ) n])) le_rfl le_rfl
+    hΦ.mono (riemannianClosedBallOf_mono g o (show (1 : ℝ) ≤ (n : ℝ) + 1 by linarith only [Nat.cast_nonneg (α := ℝ) n])) le_rfl le_rfl
   let oTarget : N := Φ o
   let _ : Inhabited N := ⟨oTarget⟩
   let _ : LocallyPathConnectedSpace N := ChartedSpace.locallyPathConnectedSpace E₃ N
@@ -903,8 +903,8 @@ theorem hyperbolic_topological_stability_of_cusp_count_le
           (AxisGeometry.axis a b ∩ OrbifoldThinRegions.thinRegion (by decide : 1 ≤ 3) σTarget.range r {a,b}) := by
         apply not_mem_axial_core_of_metric_approximation_in_cusp g hg o hsec h hh oTarget hsecN
           Φ (e ξ (c,d)) hp hδsmall (happrox ξ c) i iTarget D ξ a b hab r
-        · linarith
-        · exact (riemannianClosedBallOf_mono g (e ξ (c,d)) (by linarith : 8 * r ≤ 8)).trans (hcollar ξ c)
+        · linarith only [hr, hr1]
+        · exact (riemannianClosedBallOf_mono g (e ξ (c,d)) (by linarith only [hr1] : 8 * r ≤ 8)).trans (hcollar ξ c)
       let PTarget := AP ⟨(a,b), hab⟩
       let _ : MulAction PTarget H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) PTarget
       let _ : DiscreteTopology PTarget := isDiscrete_iff_discreteTopology.mp (hΛ.mono (show PTarget ≤ σTarget.range from inf_le_left))

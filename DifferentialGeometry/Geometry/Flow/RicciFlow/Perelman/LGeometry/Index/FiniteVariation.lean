@@ -68,8 +68,7 @@ private theorem exists_compatible_lAdapted_frames
   classical
   by_cases hdim : Module.finrank ℝ E = 0
   · have hempty (k : Fin (Module.finrank ℝ E)) : False := by
-      have hk := k.isLt
-      omega
+      exact Fin.elim0 (Fin.cast hdim k)
     refine ⟨fun _ _ _ => 0, fun i => Ioo (lo i) (hi i), ?_, ?_, ?_, ?_, ?_, ?_⟩
     · intro i
       exact ⟨isOpen_Ioo, fun r hr => ⟨(hlo i).trans_le hr.1, hr.2.trans_lt (hhi i)⟩, Subset.rfl⟩
@@ -85,7 +84,7 @@ private theorem exists_compatible_lAdapted_frames
       exact (hempty k).elim
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   have hex (i : Fin (n + 1)) (W : TangentSpace I (alpha i (b i))) :=
-    exists_lAdaptedField_on_Icc (S i) (hS i) T (alpha i) (halpha i)
+    exists_lAdaptedField_on_Icc (I := I) (M := M i) (S i) (hS i) T (alpha i) (halpha i)
       (hab i) isOpen_Ioo
       (fun r hr => ⟨(hlo i).trans_le hr.1, hr.2.trans_lt (hhi i)⟩) (hreg i) W
   choose field dom hdomOpen hdomIcc hdomSub hfieldSmooth hfieldEnd hfieldAdapt using hex
@@ -148,7 +147,7 @@ private theorem exists_compatible_lAdapted_frames
         ((S i).base.metric (T - (b i) ^ 2)).inner (alpha i (b i))
           (P i k (b i)) (P i l (b i)) := by
     have hsub : Icc r (b i) ⊆ Icc (a i) (b i) := Icc_subset_Icc_left hr.1
-    exact metric_inner_eq_of_isLAdapted (S i) (hS i) T (alpha i) (P i k) (P i l) hr.2
+    exact metric_inner_eq_of_isLAdapted (I := I) (M := M i) (S i) (hS i) T (alpha i) (P i k) (P i l) hr.2
       (fun t ht => hreg i t (hOmSub i (hOmIcc i (hsub ht))))
       (fun t _ => (halpha i).mdifferentiableAt (by simp))
       (fun t ht => hdiff i k t (hsub ht)) (fun t ht => hdiff i l t (hsub ht))
@@ -245,7 +244,7 @@ private theorem exists_compatible_variations_of_lAdapted_frames
       (hpoint i)
     exact heq.symm.trans (hmetric i X Y)
   obtain ⟨P, Omega, hOmega, hP, hAdapt, hEnd, hMatch, hON⟩ :=
-    exists_compatible_lAdapted_frames S hS T alpha halpha a b lo hi hlo
+    exists_compatible_lAdapted_frames (E := E) (H := H) (I := I) (M := M) S hS T alpha halpha a b lo hi hlo
       (fun i => (hab i).le) hhi hreg Phi hPhi V hV
   refine ⟨hspan 0, P, Omega, hOmega, hP, hAdapt, hEnd, hMatch, hON, ?_⟩
   intro k
@@ -365,7 +364,7 @@ private theorem finite_piece_weighted_trace_bound
     have hchi (t : ℝ) (_ht : t ∈ Icc (s i.castSucc) (s i.succ)) :
         HasDerivAt chi (1 / delta) t :=
       ((hasDerivAt_id t).sub_const a).div_const delta
-    have htrace := lRegularizedIndex_trace_smul_function (S i) (hS i) T (alpha i)
+    have htrace := lRegularizedIndex_trace_smul_function (I := I) (M := M i) (S i) (hS i) T (alpha i)
       (P i) chi (fun _ => 1 / delta) (s i.castSucc) (s i.succ) (hpos i) (hordered i)
       hchi (hreg i) (halpha i) (hP i) (hDP i) (hON i) (hindexInt i)
       intervalIntegrable_const hHamChi
@@ -376,9 +375,8 @@ private theorem finite_piece_weighted_trace_bound
       rw [← intervalIntegral.integral_div]
       apply intervalIntegral.integral_congr
       intro t ht
-      have ht0 := hnonzero t (by simpa only [uIcc_of_le (hordered i)] using ht)
       dsimp only [chi]
-      field_simp [hd.ne', ht0]
+      rw [div_right_comm (t - a) delta t, div_pow, div_mul_eq_mul_div]
     have ht : 4 * delta ^ 2 * J i =
         2 * (Module.finrank ℝ E : ℝ) * (s i.succ - s i.castSucc) -
           4 * (Q i (s i.succ) - Q i (s i.castSucc)) -
@@ -390,12 +388,12 @@ private theorem finite_piece_weighted_trace_bound
       simp only [smul_eq_mul]
       field_simp [hd.ne']
       ring
-    have he := integral_lHamSq_mul_eq_of_geodesic (S i) (hS i) T (alpha i) (a := a)
+    have he := integral_lHamSq_mul_eq_of_geodesic (I := I) (M := M i) (S i) (hS i) T (alpha i) (a := a)
       (ha.trans_le (hleft i)) (hordered i) (hgeo i) (hLag i) (hHam i)
     change 4 * (∫ t in (s i.castSucc)..(s i.succ),
       ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) =
         A i - (F i (s i.succ) - F i (s i.castSucc)) at he
-    linarith
+    linarith only [ht, he]
   have telescope (f g : Fin (n + 1) → ℝ)
       (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
       (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by
@@ -439,7 +437,7 @@ private theorem finite_piece_weighted_trace_bound
   have hp := mul_nonneg (show 0 ≤ 4 * delta ^ 2 by positivity) hnonneg
   change (∑ i : Fin (n + 1), A i) +
     2 * v * R (Fin.last n) v * delta ^ 2 ≤ 2 * (Module.finrank ℝ E : ℝ) * delta
-  linarith
+  linarith only [hsum, hp]
 
 private theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -460,7 +458,7 @@ private theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
   let F : ℝ → ℝ := fun r => r * L r
   have hf : IsSmoothVariation (I := I) (fun _ : ℝ => alpha) :=
     halpha.comp contMDiff_snd
-  have hfamily := lRegularizedLagrangian_contDiffOn_two S hS T (fun _ : ℝ => alpha) hf
+  have hfamily := lRegularizedLagrangian_contDiffOn_two (I := I) (M := M) S hS T (fun _ : ℝ => alpha) hf
   have hpair : ContDiff ℝ 2 (fun r : ℝ => ((0 : ℝ), r)) :=
     contDiff_const.prodMk contDiff_id
   have hL : ContDiffOn ℝ 2 L (Ioo lo hi) := by
@@ -488,7 +486,7 @@ private theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
   intro r hr
   have hr' : r ∈ Icc a b := Ioc_subset_Icc_self (by simpa only [uIoc_of_le hab] using hr)
   have hderiv : deriv F r = L r - 4 * lHamSq S T alpha r :=
-    (lLagMul_deriv S hS T hcurve hr').deriv
+    (lLagMul_deriv (I := I) (M := M) S hS T hcurve hr').deriv
   change (L r - deriv F r) / 4 = lHamSq S T alpha r
   rw [hderiv]
   ring
@@ -552,9 +550,9 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
       have hv : lVelocity (I := I) (alpha i) r = 0 := by
         change (_ : E) = _
         exact Subsingleton.elim _ _
-      dsimp only [lRegularizedLagrangian]
+      dsimp only [lRegularizedLagrangian, lRegularizedSpeedSq]
       rw [hv, hscalarZero]
-      simp
+      simp only [map_zero, mul_zero, zero_add]
     simp only [hlagZero, hscalarZero, mul_zero, intervalIntegral.integral_zero,
       Finset.sum_const_zero, zero_add, hE, Nat.cast_zero, zero_mul, le_refl]
   · have : NeZero (Module.finrank ℝ E) := ⟨hE⟩
@@ -562,23 +560,15 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
         (S i.castSucc).scalar (T - (s i.castSucc.succ) ^ 2)
             (alpha i.castSucc (s i.castSucc.succ)) =
           (S i.succ).scalar (T - (s i.succ.castSucc) ^ 2)
-            (alpha i.succ (s i.succ.castSucc)) := by
-      have h := metricScalarAt_eq_of_partialDiffeomorph_inner
+            (alpha i.succ (s i.succ.castSucc)) :=
+      (metricScalarAt_eq_of_partialDiffeomorph_inner
         ((S i.castSucc).base.metric (T - (s i.castSucc.succ) ^ 2))
         ((S i.succ).base.metric (T - (s i.castSucc.succ) ^ 2))
         (F i) ⟨(F i).source, (F i).open_source⟩ (fun _ hx => hx)
-        (hmetric i) (hsource i)
-      calc
-        (S i.castSucc).scalar (T - (s i.castSucc.succ) ^ 2)
-            (alpha i.castSucc (s i.castSucc.succ)) =
-            metricScalarAt ((S i.castSucc).base.metric (T - (s i.castSucc.succ) ^ 2))
-              (alpha i.castSucc (s i.castSucc.succ)) := rfl
-        _ = metricScalarAt ((S i.succ).base.metric (T - (s i.castSucc.succ) ^ 2))
-              (F i (alpha i.castSucc (s i.castSucc.succ))) := h
-        _ = (S i.succ).scalar (T - (s i.succ.castSucc) ^ 2)
-              (alpha i.succ (s i.succ.castSucc)) := by
-          rw [hpoint i]
-          rfl
+        (hmetric i) (hsource i)).trans
+        (congrArg (fun x : M i.succ =>
+          metricScalarAt ((S i.succ).base.metric (T - (s i.castSucc.succ) ^ 2)) x)
+          (hpoint i))
     have hlag (i : Fin n) :
         lRegularizedLagrangian (S i.castSucc) T (alpha i.castSucc) (s i.castSucc.succ) =
           lRegularizedLagrangian (S i.succ) T (alpha i.succ) (s i.succ.castSucc) := by
@@ -596,22 +586,14 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
         ContinuousOn (lRegularizedLagrangian (S i) T (alpha i)) (Icc (a i) (b i)) ∧
           IntervalIntegrable (lHamSq (S i) T (alpha i)) volume (a i) (b i) :=
       lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
-        (S i) (hS i) T (alpha i)
+        (E := E) (H := H) (I := I) (M := M i) (S i) (hS i) T (alpha i)
         ((halpha i).of_le (by decide : (8 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)))
         (hlo i) (hab i).le (hhi i) (hreg i) (hgeo i)
-    have hpointMetric (i : Fin n) (X Y : TangentSpace I (alpha i.castSucc (b i.castSucc))) :
-        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner
-          (F i (alpha i.castSucc (b i.castSucc)))
-          (mfderiv I I (F i : M i.castSucc → M i.succ)
-            (alpha i.castSucc (b i.castSucc)) X)
-          (mfderiv I I (F i : M i.castSucc → M i.succ)
-            (alpha i.castSucc (b i.castSucc)) Y) =
-        ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner
-          (alpha i.castSucc (b i.castSucc)) X Y :=
-      (hmetric i _ (hsource i) X Y).symm
     obtain ⟨hspan, P, Omega, hOmega, hP, hAdapt, hEnd, hMatch, hON, hvar⟩ :=
-      exists_compatible_variations_of_lAdapted_frames S hS T alpha halpha
-        a b lo hi hlo hab hhi hadj hreg F hsource hpoint hpointMetric V hV
+      exists_compatible_variations_of_lAdapted_frames
+        (E := E) (H := H) (I := I) (M := M) S hS T alpha halpha
+        a b lo hi hlo hab hhi hadj hreg F hsource hpoint
+        (fun i X Y => (hmetric i _ (hsource i) X Y).symm) V hV
     let chi : ℝ → ℝ := fun r => (r - s 0) / (s (Fin.last (n + 1)) - s 0)
     let Y (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E)) (r : ℝ) := chi r • P i k r
     have hregClosed (i : Fin (n + 1)) (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
@@ -662,9 +644,7 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
         (fun i r => (S i).base.metric (T - r ^ 2)) a b f
         (fun i => ((hf i.castSucc : ContMDiff _ _ _ _).comp
           (contMDiff_id.prodMk contMDiff_const)).contMDiffAt.of_le (by norm_num)) F
-        (fun i x hx X Y => by
-        have hclock : s i.castSucc.succ = s i.succ.castSucc := rfl
-        simpa only [a, b, hclock] using hmetric i x hx X Y)
+        (fun i x hx X Y => hmetric i x hx X Y)
         hjoin hfvelocity (alpha 0 (s 0)) hfirst hflast
       have hnonneg := sum_lRegularizedIndex_nonneg_of_isLocalMin_sum_action
         S hS T a b f hf hfgeo (hmin f hf hcenter hfirst hjoin) hboundary
@@ -692,7 +672,7 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
       apply differentiableAt_chartRepAt_of_contMDiffAt_two
       exact ((hP i k).of_le (by decide : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)) r ((hOmega i).2.1 hr)).contMDiffAt
         ((hOmega i).1.mem_nhds ((hOmega i).2.1 hr))
-    exact finite_piece_weighted_trace_bound S hS T alpha s hs.monotone ha hspan P
+    exact finite_piece_weighted_trace_bound (E := E) (H := H) (I := I) (M := M) S hS T alpha s hs.monotone ha hspan P
       (fun i r hr => hgeo i r (Ioo_subset_Icc_self hr))
       (fun i => (hcoeff i).1) (fun i => (hcoeff i).2) hregClosed
       (fun i r _ => (halpha i).mdifferentiableAt (by simp)) hPdiff

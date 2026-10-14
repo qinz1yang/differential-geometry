@@ -247,6 +247,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 local notation "V" => EuclideanSpace ℝ (Fin 2)
 local notation "F" => EuclideanSpace ℝ ι
 
+private theorem norm_sq_le_sum_quadratic_of_column_bounds
+    {ι : Type*} [Fintype ι] (G : ι → EuclideanSpace ℝ (Fin 2))
+    (Q : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι → ℝ) (c : ℝ)
+    (h : ∀ j : Fin 2,
+      ‖(WithLp.toLp 2 (fun k => G k j) : EuclideanSpace ℝ ι)‖ ^ 2 ≤
+        c ^ 2 * Q (WithLp.toLp 2 (fun k => G k j))
+          (WithLp.toLp 2 (fun k => G k j))) (i : ι) :
+    ‖G i‖ ^ 2 ≤ c ^ 2 * ∑ j : Fin 2,
+      Q (WithLp.toLp 2 (fun k => G k j)) (WithLp.toLp 2 (fun k => G k j)) := by
+  rw [EuclideanSpace.norm_sq_eq, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro j hj
+  have hcol : ‖G i j‖ ≤ ‖(WithLp.toLp 2 (fun k => G k j) : EuclideanSpace ℝ ι)‖ :=
+    PiLp.norm_apply_le (WithLp.toLp 2 (fun k => G k j) : EuclideanSpace ℝ ι) i
+  exact (pow_le_pow_left₀ (norm_nonneg _) hcol 2).trans (h j)
+
 theorem exists_weak_gradient_power_bound_on_interior_balls_of_minimizing_sequence
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Φ : M → F}
     (hΦ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ Φ)
@@ -305,15 +321,18 @@ theorem exists_weak_gradient_power_bound_on_interior_balls_of_minimizing_sequenc
   refine ⟨α, hα, hα1, ?_⟩
   intro t ht ht1
   let δ := min δ₀ ((1 - t) / 2)
-  have hδ : 0 < δ := lt_min hδ₀ (by linarith)
+  have hδ : 0 < δ := lt_min hδ₀ (div_pos (sub_pos.mpr ht1) zero_lt_two)
   have hδ1 : δ < 1 := (min_le_left _ _).trans_lt hδ₀1
   have hδδ₀ : δ ≤ δ₀ := min_le_left _ _
   have htδ : t + δ < 1 := by
-    have hm := min_le_right δ₀ ((1 - t) / 2)
-    dsimp only [δ]
-    linarith
+    have hm : δ ≤ (1 - t) / 2 := min_le_right δ₀ ((1 - t) / 2)
+    have hh : δ + t < 1 :=
+      (lt_sub_iff_add_lt).mp (hm.trans_lt (half_lt_self (sub_pos.mpr ht1)))
+    simpa only [add_comm] using hh
   let B := (2 : ℝ) ^ (2 * α) * M / δ ^ (2 * α)
-  have hB : 0 ≤ B := by dsimp only [B]; positivity
+  have hB : 0 ≤ B :=
+    div_nonneg (mul_nonneg (Real.rpow_nonneg (by norm_num) _) hM)
+      (Real.rpow_nonneg hδ.le _)
   refine ⟨δ, (C : ℝ) ^ 2 * B, hδ, hδ1, mul_nonneg (sq_nonneg _) hB, ?_⟩
   intro b hb R hR hRδ i
   have hball (s : ℝ) (hs : s ≤ δ) : Metric.closedBall b s ⊆ Metric.ball (0 : V) 1 := by
@@ -322,7 +341,8 @@ theorem exists_weak_gradient_power_bound_on_interior_balls_of_minimizing_sequenc
     have hx' : ‖x - b‖ ≤ s := by simpa only [Metric.mem_closedBall, dist_eq_norm] using hx
     have hn : ‖x‖ ≤ ‖x - b‖ + ‖b‖ := by
       simpa only [sub_add_cancel] using norm_add_le (x - b) b
-    linarith
+    exact (hn.trans (add_le_add (hx'.trans hs) hb)).trans_lt
+      (by simpa only [add_comm] using htδ)
   let E := fun s => ∫ x in Metric.ball b s, e x
   have hmono : MonotoneOn E (Ioc (0 : ℝ) δ) := by
     intro s hs t ht hst
@@ -332,25 +352,15 @@ theorem exists_weak_gradient_power_bound_on_interior_balls_of_minimizing_sequenc
   have hEM : E δ ≤ M := setIntegral_mono_set hei (Eventually.of_forall hepos)
     (Eventually.of_forall (Metric.ball_subset_closedBall.trans (hball δ le_rfl)))
   have hrec (s : ℝ) (hs : s ∈ Ioc (0 : ℝ) δ) : E (s / 2) ≤ θ * E s :=
-    hstep b s hs.1 (hs.2.trans hδδ₀) (by linarith [hs.2])
+    hstep b s hs.1 (hs.2.trans hδδ₀) ((add_le_add hb hs.2).trans_lt htδ)
   have hEp : E R ≤ B * R ^ (2 * α) := hpower E δ M hδ hM hEM hmono hrec R ⟨hR, hRδ⟩
   have hcoer : ∀ᵐ x ∂volume.restrict (Metric.ball b R),
       ‖(hw i).weakGrad x‖ ^ 2 ≤ (C : ℝ) ^ 2 * e x := by
     have hall := ae_all_iff.mpr (fun j : Fin 2 =>
       hcoercive 2 (Metric.ball (0 : V) 1) Metric.isOpen_ball w hw hwK b R (hball R hRδ) j)
     filter_upwards [hall] with x hx
-    rw [EuclideanSpace.norm_sq_eq]
-    change (∑ j : Fin 2, ‖(hw i).weakGrad x j‖ ^ 2) ≤
-      (C : ℝ) ^ 2 * ∑ j : Fin 2, A (w x)
-        (WithLp.toLp 2 (fun k => (hw k).weakGrad x j))
-        (WithLp.toLp 2 (fun k => (hw k).weakGrad x j))
-    rw [Finset.mul_sum]
-    apply Finset.sum_le_sum
-    intro j hj
-    have hcol : ‖(hw i).weakGrad x j‖ ≤
-        ‖(WithLp.toLp 2 (fun k => (hw k).weakGrad x j) : F)‖ :=
-      PiLp.norm_apply_le (WithLp.toLp 2 (fun k => (hw k).weakGrad x j) : F) i
-    exact (pow_le_pow_left₀ (norm_nonneg _) hcol 2).trans (hx j)
+    exact norm_sq_le_sum_quadratic_of_column_bounds
+      (fun k => (hw k).weakGrad x) (fun v z => A (w x) v z) (C : ℝ) hx i
   have hGi : IntegrableOn (fun x => ‖(hw i).weakGrad x‖ ^ 2) (Metric.ball b R) :=
     (show IntegrableOn (fun x => ‖(hw i).weakGrad x‖ ^ 2) (Metric.ball (0 : V) 1) volume from
       (hw i).weakGrad_memLp.norm.integrable_sq).mono_set

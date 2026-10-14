@@ -69,12 +69,18 @@ theorem section34_corner_exterior_push_isPLHomeomorphOn (a b : Bool) :
     { toFun := section34CornerExteriorPush a b
       map_add' := by
         intro z w
-        cases a <;> cases b <;> ext <;>
-          simp [section34CornerExteriorPush, section34CornerPush] <;> ring
+        apply Prod.ext
+        · cases a <;> dsimp [section34CornerExteriorPush, section34CornerPush] <;>
+            simp only [neg_add, add_div, add_assoc, add_left_comm]
+        · cases b <;> dsimp [section34CornerExteriorPush, section34CornerPush] <;>
+            simp only [neg_add, add_div, add_assoc, add_left_comm]
       map_smul' := by
         intro c z
-        cases a <;> cases b <;> ext <;>
-          simp [section34CornerExteriorPush, section34CornerPush] <;> ring }
+        apply Prod.ext
+        · cases a <;> dsimp [section34CornerExteriorPush, section34CornerPush] <;>
+            simp only [neg_neg, mul_add, ← mul_div_assoc, mul_neg]
+        · cases b <;> dsimp [section34CornerExteriorPush, section34CornerPush] <;>
+            simp only [neg_neg, mul_add, ← mul_div_assoc, mul_neg] }
   have hP : IsPolyhedron (section34CornerBase a b ×ˢ Icc (0 : ℝ) 1) :=
     (section34_corner_base_isPolyhedron a b).prod isHPolytope_Icc.isPolyhedron
   exact isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hP

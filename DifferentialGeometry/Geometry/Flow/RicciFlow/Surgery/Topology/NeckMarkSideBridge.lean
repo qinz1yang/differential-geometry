@@ -308,10 +308,10 @@ theorem roundCylinderDatum_retainedSide_countermodel (δ : ℝ) (hδ : 0 < δ) (
         (roundCylinderDatum δ hδ hδ1 k true).retainedSign ∧
       (roundCylinderDatum δ hδ hδ1 k false).map =
         (roundCylinderDatum δ hδ hδ1 k true).map := by
-  refine ⟨?_, rfl⟩
-  · rw [normalizedDatum.retainedSign, normalizedDatum.retainedSign,
-      roundCylinderDatum_retainedSide, roundCylinderDatum_retainedSide]
-    norm_num
+  refine ⟨?_, ?_⟩
+  · norm_num [normalizedDatum.retainedSign, roundCylinderDatum_retainedSide]
+  · funext x
+    rw [roundCylinderDatum_map, roundCylinderDatum_map]
 
 end DifferentialGeometry.Geometry.Neck
 

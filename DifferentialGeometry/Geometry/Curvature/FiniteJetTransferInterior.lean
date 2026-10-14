@@ -147,6 +147,11 @@ theorem abs_metricRm04_sub_le_of_chart_jet_replacement_interior (G : SmoothRiema
   have hS : finiteMetricDifference g' (G.restrictOpen U) =
       fun z : U => Tensor0SSpace.ofModel (I := I) (x := z)
         (Tensor0SSpace.toModel (T' (z : M))) := funext hg'
+  have eS : tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) 2 x
+      (finiteMetricDifference g' (G.restrictOpen U)) =ᶠ[𝓝 (extChartAt I (x : M) x)]
+      tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2 (x : M) T' := by
+    rw [hS]
+    exact eT'
   obtain ⟨dT1, dT2⟩ := finiteJetI_fderivWithin (I := I)
     (f := tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) 2 x
       (fun z : U => Tensor0SSpace.ofModel (I := I) (x := z) (Tensor0SSpace.toModel (T (z : M)))))
@@ -159,26 +164,18 @@ theorem abs_metricRm04_sub_le_of_chart_jet_replacement_interior (G : SmoothRiema
     hmodel v w
   · rw [hc]
     exact (hT.congr_of_eventuallyEq eT).contDiffWithinAt
-  · rw [hc, hS]
-    exact (hT'.congr_of_eventuallyEq eT').contDiffWithinAt
-  · rw [hc, hS, eT.eq_of_nhds, eT'.eq_of_nhds]
-    exact h0
-  · rw [hc, dT1, dS1, hS, eT.fderiv_eq, eT'.fderiv_eq]
-    exact h1
-  · rw [hc, dT2, dS2, hS]
-    have e2 : fderiv ℝ (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) 2 x
-        (fun z : U => Tensor0SSpace.ofModel (I := I) (x := z)
-          (Tensor0SSpace.toModel (T (z : M))))) =ᶠ[𝓝 (extChartAt I (x : M) x)]
-        fderiv ℝ (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-          (x : M) T) :=
-      eT.eventuallyEq_nhds.mono fun y hy => Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) hy
-    have e2' : fderiv ℝ (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) 2 x
-        (fun z : U => Tensor0SSpace.ofModel (I := I) (x := z)
-          (Tensor0SSpace.toModel (T' (z : M))))) =ᶠ[𝓝 (extChartAt I (x : M) x)]
-        fderiv ℝ (tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 2
-          (x : M) T') :=
-      eT'.eventuallyEq_nhds.mono fun y hy => Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) hy
-    rw [e2.fderiv_eq, e2'.fderiv_eq]
-    exact h2
+  · rw [hc]
+    exact (hT'.congr_of_eventuallyEq eS).contDiffWithinAt
+  · rw [hc]
+    exact eT.eq_of_nhds.trans (h0.trans eS.eq_of_nhds.symm)
+  · rw [hc]
+    exact dT1.trans (eT.fderiv_eq.trans (h1.trans (eS.fderiv_eq.symm.trans dS1.symm)))
+  · rw [hc]
+    have e2 := eT.eventuallyEq_nhds.mono fun y hy =>
+      Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) hy
+    have e2' := eS.eventuallyEq_nhds.mono fun y hy =>
+      Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) hy
+    exact dT2.trans ((Filter.EventuallyEq.fderiv_eq e2).trans
+      (h2.trans ((Filter.EventuallyEq.fderiv_eq e2').symm.trans dS2.symm)))
 
 end DifferentialGeometry.Geometry.Curvature

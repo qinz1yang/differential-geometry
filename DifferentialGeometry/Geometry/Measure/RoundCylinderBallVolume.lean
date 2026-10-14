@@ -121,6 +121,7 @@ private theorem roundCylinder_ball_volume_mul_cube_le
         (riemannianBallOf (roundCylinderMetric (E := E) (n := 2)) p r) := by
   let I := (𝓡 2).prod 𝓘(ℝ)
   let M := Metric.sphere (0 : E) 1 × ℝ
+  let _ : IsManifold I ∞ M := inferInstance
   let g : SmoothRiemannianMetric I M := roundCylinderMetric (E := E) (n := 2)
   let _ : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
@@ -135,11 +136,11 @@ private theorem roundCylinder_ball_volume_mul_cube_le
       (euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
-    change (roundCylinderMetric (E := E) (n := 2)).inner x v w = _
+    dsimp only [g]
     rw [roundCylinderMetric, cylinderMetric_inner, SmoothRiemannianMetric.prod_inner]
     congr 1
     change v.2 * w.2 = w.2 * v.2
-    ring
+    exact mul_comm _ _
   have hcomplete : RiemannianMetricComplete g := by
     rw [hmetric]
     exact (RiemannianMetricComplete.of_compact _).prod euclideanMetric_complete
@@ -163,19 +164,20 @@ private theorem roundCylinder_ball_volume_mul_cube_le
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3 := by simp
   rw [hdim, show (3 : ℕ) - 1 = 2 by decide, hyperbolicRadialVolume_zero,
     hyperbolicRadialVolume_zero] at hbg
-  norm_num only [Nat.cast_ofNat, show (2 : ℕ) + 1 = 3 by decide, one_pow] at hbg
+  simp only [Nat.cast_ofNat, show (2 : ℕ) + 1 = 3 by decide,
+    show (2 : ℝ) + 1 = 3 by norm_num, one_pow] at hbg
   have hmul := mul_le_mul' hbg (le_rfl : ENNReal.ofReal (3 : ℝ) ≤ ENNReal.ofReal (3 : ℝ))
   have hcoef : ENNReal.ofReal (r ^ 3 / 3) * ENNReal.ofReal (3 : ℝ) = ENNReal.ofReal (r ^ 3) := by
     rw [← ENNReal.ofReal_mul (div_nonneg (pow_nonneg hr.le _) (by norm_num))]
     congr 1
-    ring
+    exact div_mul_cancel₀ _ (by norm_num : (3 : ℝ) ≠ 0)
   have hthird : ENNReal.ofReal (1 / 3 : ℝ) * ENNReal.ofReal (3 : ℝ) = 1 := by
     rw [← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 1 / 3)]
     norm_num
   rw [mul_assoc, hcoef] at hmul
   have hrhs (v : ℝ≥0∞) : ENNReal.ofReal (1 / 3 : ℝ) * v * ENNReal.ofReal (3 : ℝ) = v := by
     calc
-      _ = (ENNReal.ofReal (1 / 3 : ℝ) * ENNReal.ofReal (3 : ℝ)) * v := by ring
+      _ = (ENNReal.ofReal (1 / 3 : ℝ) * ENNReal.ofReal (3 : ℝ)) * v := mul_right_comm _ _ _
       _ = v := by rw [hthird, one_mul]
   rw [hrhs] at hmul
   exact hmul

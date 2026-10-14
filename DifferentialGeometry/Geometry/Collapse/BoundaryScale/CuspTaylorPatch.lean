@@ -202,8 +202,7 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
   have hφy₀ : φ y₀ = d (e.toFun p) := by
     simp only [hφdef, cuspChartMap, hy₀def, hcdef, extChartAt_to_inv, hddef]
   have hfp : f p = e.toFun p := by
-    change d.symm (ψ y₀) = e.toFun p
-    rw [hψ0, hφy₀, d.left_inv hepd]
+    exact (congrArg d.symm (hψ0.trans hφy₀)).trans (d.left_inv hepd)
   -- interior charts
   let c' := DifferentialGeometry.Manifold.interiorChart halfCollarModel ∞ p
   let d' := DifferentialGeometry.Manifold.interiorChart W.model ∞ (e.toFun p)
@@ -219,19 +218,18 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
   have hVo : IsOpen V := by
     refine (c'.open_target.inter (d'.open_target.preimage hψ.continuous)).inter ?_
     have hc := hψ.continuous_fderiv (by simp)
-    have ho := ContinuousLinearEquiv.isOpen (𝕜 := ℝ) (E := Ec) (F := EuclideanSpace ℝ (Fin 3))
-    rw [← hinvset] at ho
+    have ho : IsOpen {L : Ec →L[ℝ] EuclideanSpace ℝ (Fin 3) | L.IsInvertible} :=
+      hinvset.symm ▸ ContinuousLinearEquiv.isOpen (𝕜 := ℝ) (E := Ec)
+        (F := EuclideanSpace ℝ (Fin 3))
     exact ho.preimage hc
   have hctarget (z : Ec) (hz : z ∈ c'.target) : c (c.symm z) = z :=
     c.right_inv (interior_subset hz)
   have hdtarget (z : Ec) (hz : z ∈ V) : d (d.symm (ψ z)) = ψ z :=
     d.right_inv (interior_subset hz.1.2)
   have hfV (z : Ec) (hz : z ∈ V) : f (c'.symm z) = d.symm (ψ z) := by
-    change d.symm (ψ (c (c.symm z))) = d.symm (ψ z)
-    rw [hctarget z hz.1.1]
+    exact congrArg (fun w => d.symm (ψ w)) (hctarget z hz.1.1)
   have hdfV (z : Ec) (hz : z ∈ V) : d' (f (c'.symm z)) = ψ z := by
-    rw [hfV z hz]
-    exact hdtarget z hz
+    exact (congrArg d (hfV z hz)).trans (hdtarget z hz)
   -- the derivative of `φ` at `y₀` is invertible
   have hed : MDifferentiableAt halfCollarModel W.model e.toFun p :=
     hcm.mdifferentiableAt (by simp)
@@ -240,19 +238,15 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
     rfl
   have hφinv : (fderiv ℝ φ y₀).IsInvertible := by
     have hinj : Injective (fderiv ℝ φ y₀) := by
-      have h := e.immersion p hp
-      rw [hme] at h
-      exact h
+      exact hme ▸ e.immersion p hp
     exact ⟨((fderiv ℝ φ y₀).toLinearMap.linearEquivOfInjective hinj
       taylorPatch_finrank).toContinuousLinearEquiv, rfl⟩
   have hy₀V : y₀ ∈ V := by
     refine ⟨⟨c'.map_source hpc', ?_⟩, ?_⟩
     · change ψ y₀ ∈ d'.target
-      rw [hψ0, hφy₀]
-      exact d'.map_source hepd'
+      exact (hψ0.trans hφy₀).symm ▸ d'.map_source hepd'
     · change (fderiv ℝ ψ y₀).IsInvertible
-      rw [hψ1]
-      exact hφinv
+      exact hψ1.symm ▸ hφinv
   -- the patch
   let P : Opens CuspHalfSpace :=
     ⟨c'.source ∩ c' ⁻¹' V ∩ cuspDomain,
@@ -280,8 +274,7 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
       have hev : (fun w => d' (f (c'.symm w))) =ᶠ[𝓝 z] ψ := by
         filter_upwards [hVo.mem_nhds hz] with w hw
         exact hdfV w hw
-      rw [hev.fderiv_eq]
-      exact hz.2
+      exact (hev.fderiv_eq (𝕜 := ℝ)).symm ▸ hz.2
   -- the chart expression of `f` agrees with `ψ` near `y₀`
   have hPn : (P : Set CuspHalfSpace) ∈ 𝓝 p := P.isOpen.mem_nhds hpP
   have hfmap : cuspChartMap f p (e.toFun p) =ᶠ[𝓝 y₀] ψ := by
@@ -295,16 +288,14 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
     have hw : writtenInExtChartAt halfCollarModel W.model p f = cuspChartMap f p (e.toFun p) := by
       funext y
       simp only [writtenInExtChartAt, Function.comp_apply, cuspChartMap, hfp]
-    rw [hw]
-    exact hfmap.fderiv_eq
+    exact (congrArg (fun F => fderiv ℝ F y₀) hw).trans hfmap.fderiv_eq
   -- jets
   obtain ⟨j0, j1, j2, j3⟩ := taylorPatch_jet3 hfmap
   have hf3 : ContDiffAt ℝ 3 (cuspChartMap f p (e.toFun p)) y₀ :=
     (hψ.contDiffAt.of_le (by simp)).congr_of_eventuallyEq hfmap
   have hΘ : ContDiffAt ℝ 2 (cuspChartTheta g e.cusp p (e.toFun p)) (φ y₀, fderiv ℝ φ y₀, y₀) := by
-    rw [hφy₀]
-    exact (cuspChartTheta_contDiffAt g e.cusp hpI hepI (fderiv ℝ φ y₀)).of_le
-      (by simp)
+    exact hφy₀.symm ▸
+      (cuspChartTheta_contDiffAt g e.cusp hpI hepI (fderiv ℝ φ y₀)).of_le (by simp)
   obtain ⟨k1, k2, k0, k1', k2'⟩ := DifferentialGeometry.Analysis.jet2_comp_prolong_eq
     (cuspChartTheta g e.cusp p (e.toFun p)) hΘ hφ3 hf3 (hψ0.symm.trans j0.symm)
     (hψ1.symm.trans j1.symm) (hψ2.symm.trans j2.symm) (hψ3.symm.trans j3.symm)
@@ -314,18 +305,15 @@ theorem CuspEmbedding.exists_taylorPatch {W : CompactCarrier.{u}}
       exact (e.contMDiffOn.contMDiffAt (isOpen_cuspDomain.mem_nhds hz)).mdifferentiableAt
         (by simp))
   have hEf := cuspMetricError_chart_eventuallyEq g e.cusp f p (e.toFun p) hpI
-    hfd.continuousAt (by rw [hfp]; exact mem_chart_source _ _) (by
+    hfd.continuousAt (hfp.symm ▸ mem_chart_source _ _) (by
       filter_upwards [hPn] with z hz
       exact (hloc ⟨z, hz⟩).mdifferentiableAt (by simp))
   obtain ⟨e0, e1, e2, -⟩ := taylorPatch_jet3 hEe
   obtain ⟨f0, f1, f2, -⟩ := taylorPatch_jet3 hEf
   refine ⟨P, f, hpP, hPint, hloc, hfp, hmf.trans (hψ1.trans hme.symm),
     k1.congr_of_eventuallyEq hEe, k2.congr_of_eventuallyEq hEf, ?_, ?_, ?_⟩
-  · rw [e0, f0]
-    exact k0
-  · rw [e1, f1]
-    exact k1'
-  · rw [e2, f2]
-    exact k2'
+  · exact e0.trans (k0.trans f0.symm)
+  · exact e1.trans (k1'.trans f1.symm)
+  · exact e2.trans (k2'.trans f2.symm)
 
 end DifferentialGeometry.Geometry.Collapse

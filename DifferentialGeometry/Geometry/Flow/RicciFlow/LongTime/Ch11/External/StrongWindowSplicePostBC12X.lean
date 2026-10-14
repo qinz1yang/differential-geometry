@@ -287,12 +287,12 @@ theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ
     ((continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val)).sub
       continuous_const)) continuous_const⟩
   have hwW : w ∈ W := hw
-  obtain ⟨J, hJ⟩ : ∃ J : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
-      SpatialNeckCylinder, J = cylIso_C12X e.symm (-(σ * u₂)) σ hσ2 := ⟨_, rfl⟩
+  let J : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯
+      SpatialNeckCylinder := cylIso_C12X e.symm (-(σ * u₂)) σ hσ2
   have hJapp : ∀ y, J y = (sphereDiffeo (n := 2) e.symm y.1, -(σ * u₂) + σ * y.2) := fun y => by
-    rw [hJ, cylIso_apply_C12X]
-  have hJiso := localPullMetric_cylFam_cylIso_C12X hτ1 e.symm (-(σ * u₂)) σ hσ2
-  rw [← hJ] at hJiso
+    exact cylIso_apply_C12X e.symm (-(σ * u₂)) σ hσ2 y
+  have hJiso : localPullMetric (cylFam_C12X τ) J J.isLocalDiffeomorph = cylFam_C12X τ :=
+    localPullMetric_cylFam_cylIso_C12X hτ1 e.symm (-(σ * u₂)) σ hσ2
   let ι3 : W → SpatialNeckCylinder := fun w' => w'.1.1.1
   have hι3 : IsLocalDiffeomorph SpatialNeckCylinderModel SpatialNeckCylinderModel ∞ ι3 :=
     isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _)
@@ -320,36 +320,63 @@ theorem splicePost_band_transfer_C12X {δ L τ q ε a σ u₂ Dc : ℝ} (r : ℕ
   have hA : (localPullMetric (scaleMetric q hq gP) Ψ hΨ).restrictOpen W =
       localPullMetric (localPullMetric (localPullMetric (scaleMetric q hq gP') Ξ hΞ) f hf) jW
         hjW := by
-    rw [localPullMetric_scaleMetric, hpost, ← localPullMetric_scaleMetric,
-      ← localPullMetric_subtype_val _ W,
-      localPullMetric_comp _ _ _ (isLocalDiffeomorph_comp hι hΨ) (isLocalDiffeomorph_subtype_val W)
-        (isLocalDiffeomorph_comp (isLocalDiffeomorph_comp hι hΨ)
-          (isLocalDiffeomorph_subtype_val W)),
-      localPullMetric_comp _ _ _ hΞ hf (isLocalDiffeomorph_comp hΞ hf),
-      localPullMetric_comp _ _ _ (isLocalDiffeomorph_comp hΞ hf) hjW
-        (isLocalDiffeomorph_comp (isLocalDiffeomorph_comp hΞ hf) hjW)]
-    exact s16j_localPull_congr _ hfun _ _
+    have hscaled : localPullMetric (scaleMetric q hq gP) Ψ hΨ =
+        localPullMetric (scaleMetric q hq gP') (ι ∘ Ψ) (isLocalDiffeomorph_comp hι hΨ) := by
+      rw [localPullMetric_scaleMetric, hpost, ← localPullMetric_scaleMetric]
+    let hleft := isLocalDiffeomorph_comp (isLocalDiffeomorph_comp hι hΨ)
+      (isLocalDiffeomorph_subtype_val W)
+    let hright := isLocalDiffeomorph_comp (isLocalDiffeomorph_comp hΞ hf) hjW
+    calc
+      _ = (localPullMetric (scaleMetric q hq gP') (ι ∘ Ψ)
+          (isLocalDiffeomorph_comp hι hΨ)).restrictOpen W :=
+        congrArg (fun g : SmoothRiemannianMetric NeckCylinderModel U => g.restrictOpen W) hscaled
+      _ = localPullMetric (scaleMetric q hq gP')
+          ((ι ∘ Ψ) ∘ (Subtype.val : W → U)) hleft :=
+        (localPullMetric_subtype_val _ W).symm.trans
+          (localPullMetric_comp _ _ _ (isLocalDiffeomorph_comp hι hΨ)
+            (isLocalDiffeomorph_subtype_val W) hleft)
+      _ = localPullMetric (scaleMetric q hq gP') ((Ξ ∘ f) ∘ jW) hright :=
+        s16j_localPull_congr _ hfun _ _
+      _ = _ :=
+        (localPullMetric_comp _ _ _ (isLocalDiffeomorph_comp hΞ hf) hjW hright).symm.trans
+          (congrArg (fun g => localPullMetric g jW hjW)
+            (localPullMetric_comp _ _ _ hΞ hf (isLocalDiffeomorph_comp hΞ hf)).symm)
   have hC : (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U).restrictOpen W =
       localPullMetric ((cylFam_C12X τ).restrictOpen (cylBand_C12X L)) jW hjW := by
     have r1 : localPullMetric ((cylFam_C12X τ).restrictOpen (cylBand_C12X L)) jW hjW =
         localPullMetric (cylFam_C12X τ) (J ∘ ι3) hJι3 := by
-      rw [← localPullMetric_subtype_val (cylFam_C12X τ) (cylBand_C12X L)]
-      exact localPullMetric_comp (cylFam_C12X τ) Subtype.val jW
-        (isLocalDiffeomorph_subtype_val (cylBand_C12X L)) hjW hJι3
+      exact (congrArg (fun g => localPullMetric g jW hjW)
+        (localPullMetric_subtype_val (cylFam_C12X τ) (cylBand_C12X L)).symm).trans
+          (localPullMetric_comp (cylFam_C12X τ) Subtype.val jW
+            (isLocalDiffeomorph_subtype_val (cylBand_C12X L)) hjW hJι3)
     have r2 : localPullMetric (cylFam_C12X τ) (J ∘ ι3) hJι3 =
         localPullMetric (cylFam_C12X τ) ι3 hι3 := by
-      rw [← localPullMetric_comp (cylFam_C12X τ) J ι3 J.isLocalDiffeomorph hι3 hJι3, hJiso]
+      exact (localPullMetric_comp (cylFam_C12X τ) J ι3 J.isLocalDiffeomorph hι3 hJι3).symm.trans
+        (congrArg (fun g => localPullMetric g ι3 hι3) hJiso)
     have r3 : (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U).restrictOpen W =
         localPullMetric (cylFam_C12X τ) ι3 hι3 := by
-      rw [← localPullMetric_subtype_val (cylFam_C12X τ) (neckBuffer δ),
-        ← localPullMetric_subtype_val _ U, ← localPullMetric_subtype_val _ W,
-        localPullMetric_comp _ _ _ _ _ (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _)
-          (isLocalDiffeomorph_subtype_val U))]
-      exact localPullMetric_comp (cylFam_C12X τ)
-        ((Subtype.val : neckBuffer δ → SpatialNeckCylinder) ∘ (Subtype.val : U → neckBuffer δ))
-        (Subtype.val : W → U) (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _)
-          (isLocalDiffeomorph_subtype_val U)) (isLocalDiffeomorph_subtype_val W) hι3
-    rw [r3, ← r2, ← r1]
+      have hU : IsLocalDiffeomorph SpatialNeckCylinderModel SpatialNeckCylinderModel ∞
+          ((Subtype.val : neckBuffer δ → SpatialNeckCylinder) ∘
+            (Subtype.val : U → neckBuffer δ)) :=
+        isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val (neckBuffer δ))
+          (isLocalDiffeomorph_subtype_val U)
+      have hbase : ((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U =
+          localPullMetric (cylFam_C12X τ)
+            ((Subtype.val : neckBuffer δ → SpatialNeckCylinder) ∘
+              (Subtype.val : U → neckBuffer δ)) hU :=
+        (localPullMetric_subtype_val ((cylFam_C12X τ).restrictOpen (neckBuffer δ)) U).symm.trans
+          ((congrArg (fun g => localPullMetric g (Subtype.val : U → neckBuffer δ)
+              (isLocalDiffeomorph_subtype_val U))
+            (localPullMetric_subtype_val (cylFam_C12X τ) (neckBuffer δ)).symm).trans
+              (localPullMetric_comp _ _ _ (isLocalDiffeomorph_subtype_val (neckBuffer δ))
+                (isLocalDiffeomorph_subtype_val U) hU))
+      exact (congrArg (fun g : SmoothRiemannianMetric SpatialNeckCylinderModel U =>
+        g.restrictOpen W) hbase).trans
+        ((localPullMetric_subtype_val _ W).symm.trans
+          (localPullMetric_comp (cylFam_C12X τ)
+            ((Subtype.val : neckBuffer δ → SpatialNeckCylinder) ∘ (Subtype.val : U → neckBuffer δ))
+            (Subtype.val : W → U) hU (isLocalDiffeomorph_subtype_val W) hι3))
+    exact r3.trans (r2.symm.trans r1.symm)
   have h := metricDerivNorm_restrictOpen (localPullMetric (scaleMetric q hq gP) Ψ hΨ)
     (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U)
     (((cylFam_C12X τ).restrictOpen (neckBuffer δ)).restrictOpen U) W q' ⟨w, hwW⟩

@@ -127,12 +127,12 @@ private theorem cusp_metricRm04_lt_neg_one_eighth_of_small_errors
   have hδ0 : 0 ≤ δ := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have hbudget : δ * (360 + (2 : ℝ)) + (1 / 8 : ℝ) * (1 + δ) ^ 2 < 1 / 4 := by
     have hquad : δ ^ 2 ≤ δ / 10000 := by
-      nlinarith [mul_nonneg hδ0 (sub_nonneg.mpr hδ)]
+      nlinarith only [mul_nonneg hδ0 (sub_nonneg.mpr hδ)]
     have hsq : (1 + δ) ^ 2 = 1 + 2 * δ + δ ^ 2 := by ring
     rw [hsq]
-    linarith
+    linarith only [hδ, hquad]
   have hnegative := metricRm04_lt_neg_mul_gram_of_small_metric_derivatives
-    qP G pP (eps := δ) (c := 1 / 4) (a := 1 / 8) (K := 2) (by linarith) (by norm_num)
+    qP G pP (eps := δ) (c := 1 / 4) (a := 1 / 8) (K := 2) (by linarith only [hδ, hδ0]) (by norm_num)
     hsmall u v hunitU hunitV hcurv hmodel hbudget
   have hnegative' : metricRm04StandardAt q p u v v u <
       -(1 / 8 : ℝ) * (q.inner p u u * q.inner p v v - q.inner p u v ^ 2) := by
@@ -181,7 +181,7 @@ theorem CuspEmbedding.metricRm04_lt_neg_one_eighth_of_positive_height
       (continuous_subtype_val.comp continuous_snd)) continuous_const
   have hf : ContMDiffAt halfCollarModel W.model (2 + 1 : ℕ) e.toFun p :=
     (e.contMDiffOn.contMDiffAt (hdomain.mem_nhds hp)).of_le
-      (by exact_mod_cast (show 2 + 1 ≤ K + 1 by omega))
+      (by exact_mod_cast Nat.add_le_add_right hK 1)
   have hΦ : ContMDiffAt halfCollarModel W.model (2 + 1 : ℕ) Φ p :=
     (Φ.contMDiffOn_toFun.contMDiffAt (Φ.open_source.mem_nhds hpΦ)).of_le (by simp)
   have hjets : ∀ j ≤ 2 + 1,
@@ -192,16 +192,16 @@ theorem CuspEmbedding.metricRm04_lt_neg_one_eighth_of_positive_height
           (extChartAt W.model (e.toFun p) ∘ Φ ∘ (extChartAt halfCollarModel p).symm)
           (extChartAt halfCollarModel p p) := by
     intro j hj
-    exact (hΦjets j (by omega)).symm
+    exact (hΦjets j (hj.trans (Nat.add_le_add_right hK 1))).symm
   have hmetricGerm : ∀ᶠ z in 𝓝 p, q.inner z = localPullInner g Φ z := by
     filter_upwards [O.isOpen.mem_nhds hpO] with z hz
     ext a b
     exact hmetric z hz a b
   have herror (k : ℕ) (hk : k ≤ 2) :
       metricDerivNorm k q e.cusp.metric e.cusp.metric p ≤ δ := by
-    rw [metricDerivNorm_eq_raw_pullbackError_of_map_jets g e.cusp.metric q
-      hpint hepint hΦp.symm hf hΦ hjets hmetricGerm k hk]
-    exact e.metric_error k (hk.trans hK) p hp
+    exact (metricDerivNorm_eq_raw_pullbackError_of_map_jets g e.cusp.metric q
+      hpint hepint hΦp.symm hf hΦ hjets hmetricGerm k hk).trans_le
+        (e.metric_error k (hk.trans hK) p hp)
   have hnegative' := cusp_metricRm04_lt_neg_one_eighth_of_small_errors e.cusp q hδ p hpint
     herror u v hu hv huv
   have hcurvature : metricRm04StandardAt q p u v v u =
@@ -218,8 +218,10 @@ theorem CuspEmbedding.metricRm04_lt_neg_one_eighth_of_positive_height
           (mfderiv halfCollarModel W.model (Φ : CuspHalfSpace → W.Carrier) p u) :=
       metricRm04StandardAt_eq_of_partialDiffeomorph_restriction Φ O hO q g
         (fun z a b => hmetric z.val z.property a b) (⟨p, hpO⟩ : O) u v v u
-    rw [hΦp, hΦD] at h
-    exact h
+    exact h.trans (congrArg₂
+      (fun (y : W.Carrier)
+        (D : TangentSpace halfCollarModel p →L[ℝ] TangentSpace W.model (e.toFun p)) =>
+        metricRm04StandardAt g y (D u) (D v) (D v) (D u)) hΦp hΦD)
   have hinner (a b : TangentSpace halfCollarModel p) :
       q.inner p a b = g.inner (e.toFun p)
         (mfderiv halfCollarModel W.model e.toFun p a)
@@ -228,9 +230,21 @@ theorem CuspEmbedding.metricRm04_lt_neg_one_eighth_of_positive_height
         (mfderiv halfCollarModel W.model (Φ : CuspHalfSpace → W.Carrier) p a)
         (mfderiv halfCollarModel W.model (Φ : CuspHalfSpace → W.Carrier) p b) :=
       hmetric p hpO a b
-    rw [hΦp, hΦD] at h
-    exact h
-  rw [hcurvature, hinner, hinner, hinner] at hnegative'
-  exact hnegative'
+    exact h.trans (congrArg₂
+      (fun (y : W.Carrier)
+        (D : TangentSpace halfCollarModel p →L[ℝ] TangentSpace W.model (e.toFun p)) =>
+        g.inner y (D a) (D b)) hΦp hΦD)
+  calc
+    metricRm04StandardAt g (e.toFun p)
+        (mfderiv halfCollarModel W.model e.toFun p u)
+        (mfderiv halfCollarModel W.model e.toFun p v)
+        (mfderiv halfCollarModel W.model e.toFun p v)
+        (mfderiv halfCollarModel W.model e.toFun p u) =
+        metricRm04StandardAt q p u v v u := hcurvature.symm
+    _ < -(1 / 8 : ℝ) * (q.inner p u u * q.inner p v v - q.inner p u v ^ 2) := hnegative'
+    _ = _ := congrArg (fun x : ℝ => -(1 / 8 : ℝ) * x)
+      (congrArg₂ (fun x y : ℝ => x - y)
+        (congrArg₂ (fun x y : ℝ => x * y) (hinner u u) (hinner v v))
+        (congrArg (fun x : ℝ => x ^ 2) (hinner u v)))
 
 end DifferentialGeometry.Geometry.Collapse

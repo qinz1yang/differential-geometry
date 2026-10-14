@@ -54,30 +54,26 @@ theorem laplacianEigenfunction_smooth_representative
   set lam : ℝ := laplacianEigenvalueOf i.1.val with hlam_def
   obtain ⟨u_smooth, hu_smooth_smooth, hu_smooth_ae⟩ :=
     heatSemigroup_smooth_representative_of_closed
-      (I := I) (M := M) g (t := (1 : ℝ)) (by norm_num : (0 : ℝ) < 1) b_i
+      (I := I) (M := M) g (t := (1 : ℝ)) zero_lt_one b_i
   have h_heat_basis : heatSemigroup (I := I) (M := M) g 1 b_i =
       Real.exp (-lam * 1) • b_i := by
-    have h := heatSemigroup_apply_basis (I := I) (M := M) g (t := (1 : ℝ))
-      (by norm_num : (0 : ℝ) ≤ 1) i
-    have hlam_eq : EigenIdx.lambda (I := I) (M := M) i = lam := rfl
-    rw [hlam_eq] at h
-    exact h
+    exact heatSemigroup_apply_basis (I := I) (M := M) g (t := (1 : ℝ))
+      zero_le_one i
   have h_exp_smul_ae :
       ((Real.exp (-lam * 1) • b_i :
         Lp ℝ 2 μ_g) : M → ℝ) =ᵐ[μ_g] u_smooth := by
-    have h_replace : ((heatSemigroup (I := I) (M := M) g 1 b_i :
-          Lp ℝ 2 μ_g) : M → ℝ) =
-        ((Real.exp (-lam * 1) • b_i : Lp ℝ 2 μ_g) : M → ℝ) := by
-      rw [h_heat_basis]
-    rw [← h_replace]; exact hu_smooth_ae
+    have h_heat_ae : ((heatSemigroup (I := I) (M := M) g 1 b_i :
+        Lp ℝ 2 μ_g) : M → ℝ) =ᵐ[μ_g]
+        ((Real.exp (-lam * 1) • b_i : Lp ℝ 2 μ_g) : M → ℝ) :=
+      Filter.Eventually.of_forall (fun x =>
+        congrArg (fun v : Lp ℝ 2 μ_g => v x) h_heat_basis)
+    exact h_heat_ae.symm.trans hu_smooth_ae
   have h_exp_simp : Real.exp (-lam * 1) = Real.exp (-lam) := by
     rw [mul_one]
   rw [h_exp_simp] at h_exp_smul_ae
   set f : M → ℝ := Real.exp lam • u_smooth with hf_def
   have hf_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := by
-    have h_eq : f = (fun x : M => Real.exp lam * u_smooth x) := by
-      funext x; rfl
-    rw [h_eq]
+    change ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => Real.exp lam * u_smooth x)
     exact contMDiff_const.mul hu_smooth_smooth
   have h_bi_ae_f : ((b_i : Lp ℝ 2 μ_g) : M → ℝ) =ᵐ[μ_g] f := by
     have h_smul_coe : ((Real.exp (-lam) • b_i :
@@ -91,13 +87,9 @@ theorem laplacianEigenfunction_smooth_representative
       rw [← Real.exp_add, add_neg_cancel]
       exact Real.exp_zero
     filter_upwards [h_pointwise_ae] with x hx
-    have hx' : Real.exp (-lam) * ((b_i : Lp ℝ 2 μ_g) : M → ℝ) x = u_smooth x := by
-      simpa [Pi.smul_apply, smul_eq_mul] using hx
-    have h_f_apply : f x = Real.exp lam * u_smooth x := rfl
-    rw [h_f_apply, ← hx']
-    rw [show Real.exp lam * (Real.exp (-lam) * ((b_i : Lp ℝ 2 μ_g) : M → ℝ) x) =
-        (Real.exp lam * Real.exp (-lam)) * ((b_i : Lp ℝ 2 μ_g) : M → ℝ) x from by ring]
-    rw [h_exp_inv, one_mul]
+    have hx' : Real.exp (-lam) * ((b_i : Lp ℝ 2 μ_g) : M → ℝ) x = u_smooth x := hx
+    change ((b_i : Lp ℝ 2 μ_g) : M → ℝ) x = Real.exp lam * u_smooth x
+    rw [← hx', ← mul_assoc, h_exp_inv, one_mul]
   set f_smooth : SmoothScalar g := ⟨f, hf_smooth⟩ with hf_smooth_def
   have h_smoothToLp_eq_b_i :
       (smoothToLp (I := I) (M := M) g f_smooth :
@@ -146,9 +138,9 @@ theorem laplacianEigenfunction_smooth_representative
   have h_op_eq :
       smoothToLp (I := I) (M := M) g f_smooth -
         smoothToLp (I := I) (M := M) g f_smooth.oneSubLapClassical =
-      -(laplacianEigenvalueOf i.1.val) • b_i := by
-    rw [← h_op_smooth, ← h_op_eigen]
-    rw [h_lap_eq]
+      -(laplacianEigenvalueOf i.1.val) • b_i :=
+    h_op_smooth.symm.trans
+      ((congrArg (laplacianOp (I := I) (M := M) g) h_lap_eq).trans h_op_eigen)
   set Δf_smooth : SmoothScalar g :=
     ⟨ΔG (I := I) g ⟨_, hf_smooth⟩, Δ_g_contMDiff (I := I) g ⟨_, hf_smooth⟩⟩
     with hΔf_smooth_def
@@ -158,29 +150,25 @@ theorem laplacianEigenfunction_smooth_representative
     change (f_smooth.toFun - f_smooth.oneSubLapClassical.toFun) x =
       ΔG (I := I) g ⟨_, hf_smooth⟩ x
     rw [Pi.sub_apply, SmoothScalar.oneSubLapClassical_toFun, Pi.sub_apply]
-    ring
+    exact sub_sub_cancel _ _
   have h_smoothToLp_diff :
       smoothToLp (I := I) (M := M) g f_smooth -
         smoothToLp (I := I) (M := M) g f_smooth.oneSubLapClassical =
-      smoothToLp (I := I) (M := M) g Δf_smooth := by
-    rw [show smoothToLp (I := I) (M := M) g f_smooth -
-        smoothToLp (I := I) (M := M) g f_smooth.oneSubLapClassical =
-        smoothToLp (I := I) (M := M) g (f_smooth - f_smooth.oneSubLapClassical) from
-      (map_sub (smoothToLp (I := I) (M := M) g) _ _).symm]
-    rw [h_diff_eq]
+      smoothToLp (I := I) (M := M) g Δf_smooth :=
+    (map_sub (smoothToLp (I := I) (M := M) g) _ _).symm.trans
+      (congrArg (smoothToLp (I := I) (M := M) g) h_diff_eq)
   have h_Δlp_eq :
       smoothToLp (I := I) (M := M) g Δf_smooth =
-        -(laplacianEigenvalueOf i.1.val) • b_i := by
-    rw [← h_smoothToLp_diff]
-    exact h_op_eq
+        -(laplacianEigenvalueOf i.1.val) • b_i :=
+    h_smoothToLp_diff.symm.trans h_op_eq
   set neg_lam_f_smooth : SmoothScalar g :=
       (-(laplacianEigenvalueOf i.1.val)) • f_smooth with hneg_lam_f_def
   have h_smoothToLp_neg_lam_f :
       smoothToLp (I := I) (M := M) g neg_lam_f_smooth =
         -(laplacianEigenvalueOf i.1.val) • b_i := by
-    rw [hneg_lam_f_def]
-    rw [(smoothToLp (I := I) (M := M) g).map_smul]
-    rw [h_smoothToLp_eq_b_i]
+    exact ((smoothToLp (I := I) (M := M) g).map_smul _ _).trans
+      (congrArg (fun v : Lp ℝ 2 μ_g => -(laplacianEigenvalueOf i.1.val) • v)
+        h_smoothToLp_eq_b_i)
   have h_Lp_eq :
       smoothToLp (I := I) (M := M) g Δf_smooth =
         smoothToLp (I := I) (M := M) g neg_lam_f_smooth :=
@@ -206,8 +194,9 @@ theorem laplacianEigenfunction_smooth_representative
     have h_lp_ae : (smoothToLp (I := I) (M := M) g Δf_smooth :
         Lp ℝ 2 μ_g) =ᵐ[μ_g]
         (smoothToLp (I := I) (M := M) g neg_lam_f_smooth :
-        Lp ℝ 2 μ_g) := by
-      rw [h_Lp_eq]
+        Lp ℝ 2 μ_g) :=
+      Filter.Eventually.of_forall (fun x =>
+        congrArg (fun v : Lp ℝ 2 μ_g => v x) h_Lp_eq)
     exact h_lhs_ae.symm.trans (h_lp_ae.trans h_rhs_ae)
   have h_pos : (riemannianVolumeMeasure (I := I) (M := M) g).IsOpenPosMeasure :=
     riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g

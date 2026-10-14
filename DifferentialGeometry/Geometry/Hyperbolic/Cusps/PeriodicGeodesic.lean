@@ -146,9 +146,7 @@ theorem not_periodic_of_captured_geodesic_in_cusp
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr (by norm_num)) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  intro gN ĝ hĝ
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -160,8 +158,7 @@ theorem not_periodic_of_captured_geodesic_in_cusp
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i r D ξ hcollar hperiod
+  intro i ρ σ r D ξ hcollar hperiod
   have hall (t : ℝ) : γ t ∈ riemannianClosedBallOf gTarget (Φ o) A := by
     obtain ⟨s, hs, heq⟩ := hperiod.exists_mem_Ico₀ hT t
     rw [heq]
@@ -169,9 +166,6 @@ theorem not_periodic_of_captured_geodesic_in_cusp
   have hcpt : IsCompact (riemannianClosedBallOf g o R) := hg.closedEBall_isCompact o R
   have hcapture (t : ℝ) := PartialDiffeomorph.inverse_mem_closedBall_of_metric_approximation
     g gTarget Φ o hA hmargin (hε.trans (by norm_num : (1 / 100 : ℝ) ≤ 3 / 4)) hcpt hΦ (γ t) (hall t)
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) (by norm_num) x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
   let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) P

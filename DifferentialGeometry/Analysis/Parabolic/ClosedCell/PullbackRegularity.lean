@@ -64,7 +64,9 @@ theorem contDiffOn_of_locallyLipschitzOn_pullback_metric_weak_equation
         ContDiffOn ℝ (⊤ : ℕ∞) u (Ioo a' b' ×ˢ Ω₀) := by
   intro Ψ Q u hu hweak a' b' haa hbb Ω₀ hΩ₀ hΩ₀Ω
   let α : ClosedCell (m + 1) := ⟨0, by simp⟩
-  have hα : ‖α.val‖ < 1 := by simp [α]
+  have hα : ‖α.val‖ < 1 := by
+    change ‖(0 : V)‖ < (1 : ℝ)
+    simp only [norm_zero, zero_lt_one]
   let z : W := (toEuclidean (E := V)) c -
     r • (toEuclidean (E := V)) (EuclideanSpace.basisFun (Fin (m + 1)) ℝ 0)
   let A : W ≃ₜ W := (Homeomorph.smulOfNeZero r hr.ne').trans (Homeomorph.addLeft z)
@@ -89,14 +91,12 @@ theorem contDiffOn_of_locallyLipschitzOn_pullback_metric_weak_equation
   have hΩ₀sub : closure (A ⁻¹' Ω₀) ⊆ A ⁻¹' Ω := by
     rw [hcl]
     exact preimage_mono hΩ₀Ω
-  have hs := contDiffOn_affineImage_of_locallyLipschitzOn_weighted_weak_equation
-    D g hg Φ c hr hsource α hα hab hreg Ω hΩ hΩc hcompact htarget u hu hweak
-    haa hbb hΩ₀A hΩ₀sub
   have himage : (fun y : W => z + r • y) '' (A ⁻¹' Ω₀) = Ω₀ := by
     change A '' (A ⁻¹' Ω₀) = Ω₀
     exact A.surjective.image_preimage Ω₀
-  change ContDiffOn ℝ (⊤ : ℕ∞) u
-    (Ioo a' b' ×ˢ ((fun y : W => z + r • y) '' (A ⁻¹' Ω₀))) at hs
-  rwa [himage] at hs
+  rw [← himage]
+  exact contDiffOn_affineImage_of_locallyLipschitzOn_weighted_weak_equation
+    D g hg Φ c hr hsource α hα hab hreg Ω hΩ hΩc hcompact htarget u hu hweak
+    haa hbb hΩ₀A hΩ₀sub
 
 end DifferentialGeometry.Analysis.Parabolic

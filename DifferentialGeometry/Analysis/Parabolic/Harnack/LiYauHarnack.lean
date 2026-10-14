@@ -568,22 +568,9 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
           (fun t : ℝ => (t - a) / (b - a) * d) t (1 : ℝ) = d / (b - a) := by
         rw [mfderiv_eq_fderiv]
         have hd : deriv (fun t : ℝ => (t - a) / (b - a) * d) t = d / (b - a) := by
-          have h1 : HasDerivAt (fun t : ℝ => t - a) 1 t := by
-            simpa using (hasDerivAt_id t).sub_const a
-          have h2 : HasDerivAt (fun t : ℝ => (t - a) * (1 / (b - a)))
-              (1 * (1 / (b - a))) t := by
-            have hraw := h1.mul (hasDerivAt_const t (1 / (b - a)))
-            refine (hraw.congr_of_eventuallyEq
-              (Filter.Eventually.of_forall fun _ => rfl)).congr_deriv ?_
-            ring
-          have h3 : HasDerivAt (fun t : ℝ => (t - a) * (1 / (b - a)) * d)
-              ((1 * (1 / (b - a))) * d) t := by
-            have hraw := h2.mul (hasDerivAt_const t d)
-            refine (hraw.congr_of_eventuallyEq
-              (Filter.Eventually.of_forall fun _ => rfl)).congr_deriv ?_
-            ring
           have h4 : HasDerivAt (fun t : ℝ => (t - a) / (b - a) * d) (d / (b - a)) t := by
-            simpa [div_eq_mul_inv, mul_assoc, mul_comm] using h3
+            simpa only [id_eq, one_div, div_eq_mul_inv, one_mul, mul_one, mul_comm] using
+              (((hasDerivAt_id t).sub_const a).div_const (b - a)).mul_const d
           exact h4.deriv
         have hf : (fderiv ℝ (fun t : ℝ => (t - a) / (b - a) * d) t) (1 : ℝ) =
             deriv (fun t : ℝ => (t - a) / (b - a) * d) t :=
@@ -626,24 +613,7 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
           (d / (b - a)) ^ 2 * g.inner (τ t)
             (mfderiv 𝓘(ℝ, ℝ) I γ ((t - a) / (b - a) * d) (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I γ ((t - a) / (b - a) * d) (1 : ℝ)) := by
-        let c : ℝ := d / (b - a)
-        let w : TangentSpace I (τ t) :=
-          mfderiv 𝓘(ℝ, ℝ) I γ ((t - a) / (b - a) * d) (1 : ℝ)
-        have hms1 : g.inner (τ t) (c • w) (c • w) =
-            c • g.inner (τ t) w (c • w) := by
-          have hms := (g.inner (τ t)).map_smul c w
-          have happ := congrArg (fun L : TangentSpace I (τ t) →L[ℝ] ℝ => L (c • w)) hms
-          simp [smul_apply, smul_eq_mul]
-        have hms2 : g.inner (τ t) w (c • w) = c • g.inner (τ t) w w := by
-          have hms := ((g.inner (τ t)) w).map_smul c w
-          simp [smul_eq_mul]
-        calc
-          g.inner (τ t) (c • w) (c • w)
-              = c • g.inner (τ t) w (c • w) := hms1
-          _ = c • (c • g.inner (τ t) w w) := by rw [hms2]
-          _ = c ^ 2 * g.inner (τ t) w w := by
-            simp [smul_eq_mul]
-            ring
+        simp only [map_smul, smul_apply, smul_eq_mul, pow_two, mul_assoc]
       rw [hlin2]
       have hτγ : τ t = γ ((t - a) / (b - a) * d) := rfl
       rw [hτγ]
@@ -750,16 +720,16 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
       have hn : n / (2 * t) = n / 2 / t := by
         field_simp [ht_pos.ne']
       rw [hn] at hly'
-      linarith
+      linarith only [hly']
     have hquad : ∀ t ∈ Icc a b,
         -(1 / 4) * speedSq t ≤ gradSq t + innerGV t := by
       intro t ht
       have hq := metric_inner_add_inner_ge_neg_quarter g (τ t)
         (gradientFun (I := I) g (f t) (τ t))
         (mfderiv 𝓘(ℝ, ℝ) I τ t (1 : ℝ))
-      have hsp := hτ_speed t
-      simp [speedSq, gradSq, innerGV, τ', hτ'_def] at hq ⊢
-      nlinarith [hq, hsp]
+      dsimp only [speedSq, gradSq, innerGV, τ']
+      rw [← hτ_speed t]
+      exact hq
     have hbridge := harnack_endpoint_of_li_yau_bound_abstract
       (u := fun t => u t (τ t))
       (derivative := derivative)

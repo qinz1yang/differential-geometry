@@ -62,6 +62,19 @@ theorem nonautonomousMap_apply (hT : 0 < T)
           (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f) :=
   rfl
 
+private theorem nonautonomousMap_component_norm_sub_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (B : E →L[ℝ] F) {C r d : ℝ} (hB : ‖B‖ ≤ C) (hC : 0 ≤ C)
+    (x y : E) (hxy : ‖x - y‖ ≤ r * d) :
+    ‖B x - B y‖ ≤ C * r * d := by
+  rw [← map_sub]
+  calc
+    ‖B (x - y)‖ ≤ ‖B‖ * ‖x - y‖ := B.le_opNorm _
+    _ ≤ C * ‖x - y‖ := mul_le_mul_of_nonneg_right hB (norm_nonneg _)
+    _ ≤ C * (r * d) := mul_le_mul_of_nonneg_left hxy hC
+    _ = C * r * d := (mul_assoc C r d).symm
+
 theorem nonautonomousMap_dist_le
     (hT : 0 < T) (hT1 : T ≤ 1)
     (u₀ : DirichletHs g (a + 1))
@@ -78,100 +91,35 @@ theorem nonautonomousMap_dist_le
         A₁ hA₁ C₁ hC₁ f') ≤
       ((C₂ : ℝ) * (1 + T) + (C₁ : ℝ) * (2 * Real.sqrt T)) *
         dist f f' := by
-  have hfield₂ := maximalRegularityDuhamelSolField_norm_sub_le
-    (a := a) hT u₀ f f'
-  have hfield₁ := maximalRegularityDuhamelSolFieldHa1_norm_sub_le
-    (a := a) hT hT1 u₀ f f'
+  let B₂ := Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
+  let B₁ := Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
+  let U₂ := maximalRegularityDuhamelSolField a hT u₀
+  let U₁ := maximalRegularityDuhamelSolFieldHa1 a hT u₀
   have h₂ :
-      ‖Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-            (maximalRegularityDuhamelSolField a hT u₀ f) -
-          Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-            (maximalRegularityDuhamelSolField a hT u₀ f')‖ ≤
-        (C₂ : ℝ) * (1 + T) * ‖f - f'‖ := by
-    rw [← map_sub]
-    calc
-      ‖Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-          (maximalRegularityDuhamelSolField a hT u₀ f -
-            maximalRegularityDuhamelSolField a hT u₀ f')‖ ≤
-          ‖Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂‖ *
-            ‖maximalRegularityDuhamelSolField a hT u₀ f -
-              maximalRegularityDuhamelSolField a hT u₀ f'‖ :=
-        (Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂).le_opNorm _
-      _ ≤ (C₂ : ℝ) *
-            ‖maximalRegularityDuhamelSolField a hT u₀ f -
-              maximalRegularityDuhamelSolField a hT u₀ f'‖ :=
-        mul_le_mul_of_nonneg_right
-          (Lp.multiplicationOperator_norm_le (p := 2) A₂ hA₂ C₂ hC₂) (norm_nonneg _)
-      _ ≤ (C₂ : ℝ) * ((1 + T) * ‖f - f'‖) :=
-        mul_le_mul_of_nonneg_left hfield₂ C₂.coe_nonneg
-      _ = (C₂ : ℝ) * (1 + T) * ‖f - f'‖ := by ring
+      ‖B₂ (U₂ f) - B₂ (U₂ f')‖ ≤
+        (C₂ : ℝ) * (1 + T) * ‖f - f'‖ :=
+    nonautonomousMap_component_norm_sub_le B₂
+      (Lp.multiplicationOperator_norm_le (p := 2) A₂ hA₂ C₂ hC₂) C₂.coe_nonneg
+      (U₂ f) (U₂ f')
+      (maximalRegularityDuhamelSolField_norm_sub_le (a := a) hT u₀ f f')
   have h₁ :
-      ‖Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-            (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f) -
-          Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-            (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f')‖ ≤
-        (C₁ : ℝ) * (2 * Real.sqrt T) * ‖f - f'‖ := by
-    rw [← map_sub]
-    calc
-      ‖Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-          (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f -
-            maximalRegularityDuhamelSolFieldHa1 a hT u₀ f')‖ ≤
-          ‖Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁‖ *
-            ‖maximalRegularityDuhamelSolFieldHa1 a hT u₀ f -
-              maximalRegularityDuhamelSolFieldHa1 a hT u₀ f'‖ :=
-        (Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁).le_opNorm _
-      _ ≤ (C₁ : ℝ) *
-            ‖maximalRegularityDuhamelSolFieldHa1 a hT u₀ f -
-              maximalRegularityDuhamelSolFieldHa1 a hT u₀ f'‖ :=
-        mul_le_mul_of_nonneg_right
-          (Lp.multiplicationOperator_norm_le (p := 2) A₁ hA₁ C₁ hC₁) (norm_nonneg _)
-      _ ≤ (C₁ : ℝ) * ((2 * Real.sqrt T) * ‖f - f'‖) :=
-        mul_le_mul_of_nonneg_left hfield₁ C₁.coe_nonneg
-      _ = (C₁ : ℝ) * (2 * Real.sqrt T) * ‖f - f'‖ := by ring
+      ‖B₁ (U₁ f) - B₁ (U₁ f')‖ ≤
+        (C₁ : ℝ) * (2 * Real.sqrt T) * ‖f - f'‖ :=
+    nonautonomousMap_component_norm_sub_le B₁
+      (Lp.multiplicationOperator_norm_le (p := 2) A₁ hA₁ C₁ hC₁) C₁.coe_nonneg
+      (U₁ f) (U₁ f')
+      (maximalRegularityDuhamelSolFieldHa1_norm_sub_le (a := a) hT hT1 u₀ f f')
   rw [dist_eq_norm, dist_eq_norm]
-  unfold nonautonomousMap
-  have hsplit :
-      (Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-            (maximalRegularityDuhamelSolField a hT u₀ f) +
-          Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-            (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f)) -
-        (Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-            (maximalRegularityDuhamelSolField a hT u₀ f') +
-          Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-            (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f')) =
-      (Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-            (maximalRegularityDuhamelSolField a hT u₀ f) -
-          Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-            (maximalRegularityDuhamelSolField a hT u₀ f')) +
-        (Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-            (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f) -
-          Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-            (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f')) := by
-    abel
-  rw [hsplit]
+  change ‖(B₂ (U₂ f) + B₁ (U₁ f)) - (B₂ (U₂ f') + B₁ (U₁ f'))‖ ≤ _
+  rw [add_sub_add_comm]
   calc
-    ‖(Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-          (maximalRegularityDuhamelSolField a hT u₀ f) -
-        Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-          (maximalRegularityDuhamelSolField a hT u₀ f')) +
-      (Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-          (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f) -
-        Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-          (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f'))‖ ≤
-        ‖Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-            (maximalRegularityDuhamelSolField a hT u₀ f) -
-          Lp.multiplicationOperator (p := 2) A₂ hA₂ C₂ hC₂
-            (maximalRegularityDuhamelSolField a hT u₀ f')‖ +
-        ‖Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-            (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f) -
-          Lp.multiplicationOperator (p := 2) A₁ hA₁ C₁ hC₁
-            (maximalRegularityDuhamelSolFieldHa1 a hT u₀ f')‖ :=
-      norm_add_le _ _
+    ‖(B₂ (U₂ f) - B₂ (U₂ f')) + (B₁ (U₁ f) - B₁ (U₁ f'))‖ ≤
+        ‖B₂ (U₂ f) - B₂ (U₂ f')‖ + ‖B₁ (U₁ f) - B₁ (U₁ f')‖ := norm_add_le _ _
     _ ≤ (C₂ : ℝ) * (1 + T) * ‖f - f'‖ +
         (C₁ : ℝ) * (2 * Real.sqrt T) * ‖f - f'‖ :=
       add_le_add h₂ h₁
     _ = ((C₂ : ℝ) * (1 + T) +
-          (C₁ : ℝ) * (2 * Real.sqrt T)) * ‖f - f'‖ := by ring
+          (C₁ : ℝ) * (2 * Real.sqrt T)) * ‖f - f'‖ := (add_mul _ _ _).symm
 
 theorem nonautonomousMap_contractingWith
     (hT : 0 < T) (hT1 : T ≤ 1)

@@ -60,6 +60,15 @@ theorem fc18_slim_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs
   · have := mul_pos hΔ hrj
     nlinarith only [this]
 
+private theorem edgeHeightProfile_eq_one_of_normalized_le_BAUGP
+    {v a r d : ℝ} (ha : 0 < a) (hr : 0 < r) (hd : 0 < d) (hv : v / r ≤ 8 * d) :
+    DifferentialGeometry.Analysis.edgeHeightProfile (v / a / (d * (r / a))) = 1 := by
+  have hq : v / a / (d * (r / a)) = v / r / d := by
+    field_simp
+  rw [hq]
+  refine DifferentialGeometry.Analysis.descendingIntervalProfile_one (by norm_num) ?_
+  exact (div_le_iff₀ hd).2 hv
+
 /-- The actual edge cutoff at `j` equals its coordinate factor `f(η_j/Δ)` wherever the actual
 normalized height `F/ρ` is at most `8Δ`. -/
 theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le_BAUGP
@@ -69,22 +78,14 @@ theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le_BAUGP
     F.cutoff_BAUGA j x = DifferentialGeometry.Analysis.edgeCoordinateProfile (F.coord_BAUGA j x / Δ) := by
   have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 (hρ j) hx
   have hc := F.chart_center j hj
-  have hrj := hρ j
-  have hrx := hρ x
   let Fs := F.smoothing
-  have hF' : Fs x / ρ x ≤ 8 * Δ := hF
-  have hq : Fs x / ρ j / (Δ * (ρ x / ρ j)) = Fs x / ρ x / Δ := by
-    field_simp
   have hh : DifferentialGeometry.Analysis.edgeHeightProfile
-      (Fs x / ρ j / (Δ * (ρ x / ρ j))) = 1 := by
-    rw [hq]
-    refine DifferentialGeometry.Analysis.descendingIntervalProfile_one (by norm_num) ?_
-    rw [div_le_iff₀ hΔ]
-    exact hF'
-  rw [F.coord_BAUGA_of_mem hj]
-  unfold EdgeFamilyOn.coord_BCG1
-  unfold EdgeFamilyOn.cutoff_BAUGA
-  rw [dite_eq_left hj]
+      (Fs x / ρ j / (Δ * (ρ x / ρ j))) = 1 :=
+    edgeHeightProfile_eq_one_of_normalized_le_BAUGP (hρ j) (hρ x) hΔ hF
+  let cutoff : X → ℝ := F.cutoff_BAUGA j
+  let coord : X → ℝ := F.coord_BAUGA j
+  have hcoord : coord = F.coord_BCG1 j hj := F.coord_BAUGA_of_mem hj
+  change cutoff x = DifferentialGeometry.Analysis.edgeCoordinateProfile (coord x / Δ)
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -98,14 +99,19 @@ theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le_BAUGP
   have hmem : x ∈ ball C.center (100 * Δ) := by
     rw [hc']
     exact hd
-  change (Subtype.val : ball C.center (100 * Δ) → X).extend
-      (fun y => DifferentialGeometry.Analysis.edgeCoordinateProfile (C.coord y.val / Δ) *
-        DifferentialGeometry.Analysis.edgeHeightProfile
-          (Fs y.val / ρ j / (Δ * (ρ y.val / ρ j)))) 0
-      (⟨x, hmem⟩ : ball C.center (100 * Δ)).val =
-    DifferentialGeometry.Analysis.edgeCoordinateProfile (C.coord x / Δ)
-  rw [Subtype.val_injective.extend_apply]
-  simp only [hh, mul_one]
+  calc
+    cutoff x =
+        DifferentialGeometry.Analysis.edgeCoordinateProfile (C.coord x / Δ) *
+          DifferentialGeometry.Analysis.edgeHeightProfile
+            (Fs x / ρ j / (Δ * (ρ x / ρ j))) :=
+      (congrFun (dite_eq_left hj) x).trans
+        (Subtype.val_injective.extend_apply _ _ (⟨x, hmem⟩ : ball C.center (100 * Δ)))
+    _ = DifferentialGeometry.Analysis.edgeCoordinateProfile (C.coord x / Δ) :=
+      (congrArg (fun t : ℝ =>
+        DifferentialGeometry.Analysis.edgeCoordinateProfile (C.coord x / Δ) * t) hh).trans
+        (mul_one _)
+    _ = DifferentialGeometry.Analysis.edgeCoordinateProfile (coord x / Δ) := by
+      rw [hcoord] <;> rfl
 
 /-- **FC14** on the actual edge family: for the ONE shared smoothing `F` (`(1+ε)`-Lipschitz,
 `ε ≤ 1`) and the actual scale, the weak-edge alternative holds on `D = B(p, Rρ(p))`; in case (i)

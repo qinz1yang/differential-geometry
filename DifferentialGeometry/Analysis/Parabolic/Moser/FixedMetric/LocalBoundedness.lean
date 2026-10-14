@@ -952,6 +952,28 @@ theorem reciprocal_local_boundedness_of_supersolution_rpow
   rw [hvpower, hright] at hpower
   exact hpower
 
+private theorem rpow_reverse_holder_constant_mul
+    {B N p q : ℝ} (hB : 0 < B) (hN : 0 < N)
+    (hp : 0 < p) (hpq : p ≤ q) :
+    N ^ (p / q) * (B ^ (2 / p) * N) ^ (1 - p / q) =
+      (B ^ (2 : ℝ)) ^ (1 / p - 1 / q) * N := by
+  have hratio : 0 ≤ p / q := div_nonneg hp.le (hp.trans_le hpq).le
+  have hsratio : 0 ≤ 1 - p / q :=
+    sub_nonneg.mpr ((div_le_one (hp.trans_le hpq)).2 hpq)
+  rw [Real.mul_rpow (Real.rpow_nonneg hB.le _) hN.le]
+  rw [← Real.rpow_mul hB.le, ← Real.rpow_mul hB.le]
+  have hsum : p / q + (1 - p / q) = 1 := by ring
+  calc
+    N ^ (p / q) *
+          (B ^ (2 / p * (1 - p / q)) * N ^ (1 - p / q)) =
+        B ^ (2 / p * (1 - p / q)) *
+          (N ^ (p / q) * N ^ (1 - p / q)) := by ring
+    _ = B ^ (2 / p * (1 - p / q)) * N := by
+      rw [← Real.rpow_add_of_nonneg hN.le hratio hsratio, hsum, Real.rpow_one]
+    _ = B ^ (2 * (1 / p - 1 / q)) * N := by
+      congr 1
+      field_simp [hp.ne', (hp.trans_le hpq).ne']
+
 theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
     (g : SmoothRiemannianMetric I M)
     (hdim : 2 < (Module.finrank ℝ E : ℝ))
@@ -996,20 +1018,12 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
       contMDiff_rpow_of_pos hu hpos (-1 : ℝ)
   have hfpos : ∀ t x, 0 < f t x := fun t x => inv_pos.mpr (hpos t x)
   have hD_eq : D = localizedSpacetimeRpowMoment (I := I) (M := M)
-      (spatialMoserCutoff rho 0) f p a t₁ := by
-    calc
-      D = localizedSpacetimeRpowMoment (I := I) (M := M)
-          (spatialMoserCutoff rho 0) u (-p) a t₁ := by
-        simpa only [D, v, neg_div] using
-          (moserLocalizedMass_rpow_half_eq_localizedSpacetimeRpowMoment
-            (I := I) (M := M) (Module.finrank ℝ E) rho u hu hpos
-              (p := -p) (τ := τ) (haτ.le.trans hτt₁))
-      _ = localizedSpacetimeRpowMoment (I := I) (M := M)
-          (spatialMoserCutoff rho 0) f p a t₁ := by
-        symm
-        simpa only [f] using
-          (localizedSpacetimeRpowMoment_inv (I := I) (M := M)
-            (spatialMoserCutoff rho 0) u p a t₁)
+      (spatialMoserCutoff rho 0) f p a t₁ :=
+    (moserLocalizedMass_rpow_half_eq_localizedSpacetimeRpowMoment
+      (I := I) (M := M) (Module.finrank ℝ E) rho u hu hpos
+        (p := -p) (τ := τ) (haτ.le.trans hτt₁)).trans
+      (localizedSpacetimeRpowMoment_inv (I := I) (M := M)
+        (spatialMoserCutoff rho 0) u p a t₁).symm
   have hD : 0 < D := by
     rw [hD_eq]
     exact localizedSpacetimeRpowMoment_pos (I := I) (M := M)
@@ -1022,16 +1036,14 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
     have htInterior : t ∈ Ioo τ t₁ :=
       ⟨hτc.trans_le ht.1, ht.2.trans_lt hdt₁⟩
     change (u t x)⁻¹ ≤ B ^ (2 / p) * D ^ (1 / p)
-    simpa only [B, D, v] using
-      (reciprocal_local_boundedness_of_supersolution_rpow
-        (I := I) (M := M) g hdim rho u hu hpos hp haτ hτt₁ hpde
-          t htInterior x (hinner x hx))
+    exact reciprocal_local_boundedness_of_supersolution_rpow
+      (I := I) (M := M) g hdim rho u hu hpos hp haτ hτt₁ hpde
+        t htInterior x (hinner x hx)
   have hinterpolation := localizedSpacetimeRpowNorm_le_of_bound_on_cutoff
     (I := I) (M := M) inner f hf.continuous hfpos hp hpq hcd hS hpoint
-  have hmono : localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ≤ N := by
-    simpa only [N] using
-      (localizedSpacetimeRpowNorm_mono_measure
-        (I := I) (M := M) f hf.continuous hfpos hp hac hdt₁.le hcutoff)
+  have hmono : localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ≤ N :=
+    localizedSpacetimeRpowNorm_mono_measure
+      (I := I) (M := M) f hf.continuous hfpos hp hac hdt₁.le hcutoff
   have hratio : 0 ≤ p / q := div_nonneg hp.le (hp.trans_le hpq).le
   have hinnerNorm : 0 ≤
       localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d :=
@@ -1044,8 +1056,6 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
   have hfirst :
       localizedSpacetimeRpowNorm (I := I) (M := M) inner f p c d ^ (p / q) ≤
         N ^ (p / q) := Real.rpow_le_rpow hinnerNorm hmono hratio
-  have hsratio : 0 ≤ 1 - p / q := by
-    exact sub_nonneg.mpr ((div_le_one (hp.trans_le hpq)).2 hpq)
   have hDroot : D ^ (1 / p) = N := by
     dsimp only [N, localizedSpacetimeRpowNorm]
     rw [← hD_eq]
@@ -1057,20 +1067,8 @@ theorem localizedSpacetimeRpowNorm_inv_reverse_holder_of_supersolution
       mul_le_mul_of_nonneg_right hfirst (Real.rpow_nonneg hS.le _)
     _ = (B ^ (2 : ℝ)) ^ (1 / p - 1 / q) * N := by
       dsimp only [S]
-      rw [hDroot, Real.mul_rpow (Real.rpow_nonneg hB.le _) hN.le]
-      rw [← Real.rpow_mul hB.le, ← Real.rpow_mul hB.le]
-      have hsum : p / q + (1 - p / q) = 1 := by ring
-      calc
-        N ^ (p / q) *
-              (B ^ (2 / p * (1 - p / q)) * N ^ (1 - p / q)) =
-            B ^ (2 / p * (1 - p / q)) *
-              (N ^ (p / q) * N ^ (1 - p / q)) := by ring
-        _ = B ^ (2 / p * (1 - p / q)) * N := by
-          rw [← Real.rpow_add_of_nonneg hN.le hratio hsratio, hsum,
-            Real.rpow_one]
-        _ = B ^ (2 * (1 / p - 1 / q)) * N := by
-          congr 1
-          field_simp [hp.ne', (hp.trans_le hpq).ne']
+      rw [hDroot]
+      exact rpow_reverse_holder_constant_mul hB hN hp hpq
 
 end DifferentialGeometry.Analysis.Parabolic.Moser
 

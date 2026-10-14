@@ -696,6 +696,234 @@ theorem exists_level_path {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
   · intro x hx hxL hne t _
     exact hγL x hx hxL hne _
 
+private theorem exists_level_arc_segment {g : M → ℝ} {c₂ : ℝ}
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
+    (hregz : ∀ z, g z = c₂ → mfderiv I 𝓘(ℝ, ℝ) g z ≠ 0) :
+    ∀ (d : ℕ) (G : M → EuclideanSpace ℝ (Fin d)) (O : Set M) (p : M) (Z Sph : Set M),
+      0 < d → IsOpen O → p ∈ O → ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ G O → g p = c₂ →
+      p ∈ Sph → (∀ z, g z = c₂ → z ∈ Sph → G z = 0) → IsClosed Z → p ∉ Z →
+      (∀ w : EuclideanSpace ℝ (Fin d), ∃ v : TangentSpace I p, mfderiv I 𝓘(ℝ, ℝ) g p v = 0 ∧
+        mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G p v = w) →
+      ∃ σ : ℝ → M, ∃ ρ : ℝ, 0 < ρ ∧ Continuous σ ∧ σ 0 = p ∧ (∀ s, g (σ s) = c₂) ∧
+        (∀ s, σ s ∉ Z) ∧ ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ (Ioo (-ρ) ρ) ∧ InjOn σ (Icc (-ρ) ρ) ∧
+        (∀ s ∈ Ioo (-ρ) ρ, mfderiv 𝓘(ℝ, ℝ) I σ s 1 ≠ 0) ∧
+        (∀ s ∈ Icc (-ρ) ρ, σ s ∈ Sph ↔ s = 0) ∧
+        mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G p (mfderiv 𝓘(ℝ, ℝ) I σ 0 1) ≠ 0 := by
+  classical
+  intro d G O p Z Sph hd hO hpO hG hp hpS hmemS hZ hpZ hv
+  have : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin d)) := IsBoundedSMul.continuousSMul
+  obtain ⟨v', hv'g, hv'G⟩ := hv (EuclideanSpace.single (⟨0, hd⟩ : Fin d) 1)
+  clear hv
+  replace hv'G : mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G p v' ≠ 0 := by
+    rw [hv'G]
+    intro h
+    have := congrArg (fun w : EuclideanSpace ℝ (Fin d) => ‖w‖) h
+    simp only [PiLp.norm_single, norm_one] at this
+    exact one_ne_zero (this.trans (norm_zero (E := EuclideanSpace ℝ (Fin d))))
+  have hcrit : ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g p := hregz p hp
+  obtain ⟨ψ, i₀, r, hr, hball, hψ0, hψs, hψis, hψf⟩ := IndexOnePartner.exists_levelChart hf hcrit
+  clear hcrit
+  have h0src : (0 : Fin n → ℝ) ∈ ψ.source := hball (Metric.mem_ball_self hr)
+  have hptgt : p ∈ ψ.target := by rw [← hψ0]; exact ψ.map_source h0src
+  have hψmd : ∀ y ∈ ψ.source, MDifferentiableAt 𝓘(ℝ, Fin n → ℝ) I ψ y := fun y hy =>
+    (hψs.contMDiffAt (ψ.open_source.mem_nhds hy)).mdifferentiableAt (by simp)
+  have hψsmd : ∀ x ∈ ψ.target, MDifferentiableAt I 𝓘(ℝ, Fin n → ℝ) ψ.symm x := fun x hx =>
+    (hψis.contMDiffAt (ψ.open_target.mem_nhds hx)).mdifferentiableAt (by simp)
+  clear hψis
+  have hψinj : ∀ y ∈ ψ.source, ∀ w : Fin n → ℝ, mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ y w = 0 → w = 0 := by
+    intro y hy w hw
+    have hcomp := mfderiv_comp_apply y (hψsmd _ (ψ.map_source hy)) (hψmd y hy) w
+    have heq : (ψ.symm ∘ ψ) =ᶠ[𝓝 y] id := by
+      filter_upwards [ψ.open_source.mem_nhds hy] with z hz
+      exact ψ.left_inv hz
+    have h1 : mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Fin n → ℝ) (ψ.symm ∘ ψ) y w = w := by
+      rw [heq.mfderiv_eq, mfderiv_id]; rfl
+    rw [h1, hw, map_zero] at hcomp
+    exact hcomp
+  set v : Fin n → ℝ := mfderiv I 𝓘(ℝ, Fin n → ℝ) ψ.symm p v' with hvdef
+  have hψv : mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ 0 v = v' := by
+    have hcomp := mfderiv_comp_apply p (hψmd _ (ψ.map_target hptgt)) (hψsmd p hptgt) v'
+    have heq : (ψ ∘ ψ.symm) =ᶠ[𝓝 p] id := by
+      filter_upwards [ψ.open_target.mem_nhds hptgt] with z hz
+      exact ψ.right_inv hz
+    have h1 : mfderiv I I (ψ ∘ ψ.symm) p v' = v' := by
+      rw [heq.mfderiv_eq, mfderiv_id]; rfl
+    rw [h1] at hcomp
+    have h2 : ψ.symm p = 0 := by rw [← hψ0]; exact ψ.left_inv h0src
+    rw [hcomp, mfderiv_congr_point h2]
+    rfl
+  clear hptgt hψsmd
+  have hv'0 : v' ≠ 0 := by
+    intro h0; apply hv'G; rw [h0]; exact ContinuousLinearMap.map_zero _
+  have hv0 : v ≠ 0 := by
+    intro h0; apply hv'0
+    have h := congrArg (mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ 0) h0
+    rw [hψv] at h
+    rw [h]; exact (mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ 0).map_zero
+  clear hv'0
+  have hvi : v i₀ = 0 := by
+    have hgmd : MDifferentiableAt I 𝓘(ℝ, ℝ) g (ψ 0) := hf.mdifferentiableAt (by simp)
+    have hcomp := mfderiv_comp_apply (0 : Fin n → ℝ) hgmd (hψmd 0 h0src) v
+    have hgψ : (g ∘ ψ) =ᶠ[𝓝 (0 : Fin n → ℝ)] (fun y : Fin n → ℝ => c₂ + y i₀) := by
+      filter_upwards [ψ.open_source.mem_nhds h0src] with y hy
+      simp only [Function.comp_apply, hψf y hy, hp]
+    have hfd : HasFDerivAt (fun y : Fin n → ℝ => c₂ + y i₀)
+        (ContinuousLinearMap.proj i₀ : (Fin n → ℝ) →L[ℝ] ℝ) 0 :=
+      (hasFDerivAt_apply i₀ (0 : Fin n → ℝ)).const_add c₂
+    have h1 : mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, ℝ) (g ∘ ψ) 0 v = v i₀ := by
+      rw [hgψ.mfderiv_eq]
+      change mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, ℝ) (fun y : Fin n → ℝ => c₂ + y i₀) 0 v = v i₀
+      rw [mfderiv_eq_fderiv, hfd.fderiv]
+      rfl
+    rw [h1, hψv, mfderiv_congr_point hψ0] at hcomp
+    rw [hcomp]
+    exact hv'g
+  clear hv'g
+  set σ₀ : ℝ → M := fun s => ψ (s • v) with hσ₀def
+  have hsm : ContDiff ℝ ∞ (fun s : ℝ => s • v) := contDiff_id.smul contDiff_const
+  have hsmd : ∀ s : ℝ, HasDerivAt (fun s : ℝ => s • v) v s := by
+    intro s
+    simpa using (hasDerivAt_id s).smul_const v
+  have hσ₀md : ∀ s : ℝ, s • v ∈ ψ.source → MDifferentiableAt 𝓘(ℝ, ℝ) I σ₀ s := by
+    intro s hs
+    exact (hψmd _ hs).comp s (hsm.contMDiff.mdifferentiableAt (x := s) (by simp))
+  have hσ₀d : ∀ s : ℝ, s • v ∈ ψ.source →
+      mfderiv 𝓘(ℝ, ℝ) I σ₀ s 1 = mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ (s • v) v := by
+    intro s hs
+    have hcomp := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, Fin n → ℝ)) (I'' := I) s
+      (f := fun s : ℝ => s • v) (g := ψ) (hψmd _ hs)
+      (hsm.contMDiff.mdifferentiableAt (x := s) (by simp)) 1
+    have h1 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin n → ℝ) (fun s : ℝ => s • v) s 1 = v := by
+      rw [mfderiv_eq_fderiv]
+      exact (fderiv_apply_one_eq_deriv (f := fun s : ℝ => s • v) (x := s)).trans (hsmd s).deriv
+    rw [h1] at hcomp
+    exact hcomp
+  clear hψmd hsmd
+  have hσ₀0 : σ₀ 0 = p := by simp only [hσ₀def, zero_smul, hψ0]
+  clear hψ0
+  obtain ⟨w₀, hw₀⟩ : ∃ w₀ : EuclideanSpace ℝ (Fin d),
+      w₀ = mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G p v' := ⟨_, rfl⟩
+  have hw₀0 : w₀ ≠ 0 := by rw [hw₀]; exact hv'G
+  have hGd : HasDerivAt (fun s : ℝ => G (σ₀ s)) w₀ (0 : ℝ) := by
+    have hGmd : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G (σ₀ 0) := by
+      rw [hσ₀0]
+      exact (hG.contMDiffAt (hO.mem_nhds hpO)).mdifferentiableAt (by simp)
+    have h0v : (0 : ℝ) • v ∈ ψ.source := by rw [zero_smul]; exact h0src
+    have hmd := hGmd.comp (0 : ℝ) (hσ₀md 0 h0v)
+    have hdiff : DifferentiableAt ℝ (fun s => G (σ₀ s)) 0 :=
+      mdifferentiableAt_iff_differentiableAt.1 hmd
+    have hcomp := mfderiv_comp_apply (0 : ℝ) hGmd (hσ₀md 0 h0v) 1
+    rw [hσ₀d 0 h0v] at hcomp
+    have hval : deriv (fun s => G (σ₀ s)) 0 = w₀ := by
+      rw [hw₀]
+      rw [← fderiv_apply_one_eq_deriv]
+      rw [mfderiv_eq_fderiv] at hcomp
+      have hcomp' : fderiv ℝ (G ∘ σ₀) 0 1 = _ := hcomp
+      change fderiv ℝ (G ∘ σ₀) 0 1 = _
+      rw [hcomp', mfderiv_congr_point hσ₀0, ← hψv]
+      congr 2
+      rw [zero_smul]
+    rw [← hval]
+    exact hdiff.hasDerivAt
+  clear hG hσ₀md hw₀
+  have hσ₀c0 : ContinuousAt σ₀ 0 := by
+    have h0v : (0 : ℝ) • v ∈ ψ.source := by rw [zero_smul]; exact h0src
+    exact ContinuousAt.comp (f := fun s : ℝ => s • v) (g := ψ) (x := 0) (ψ.continuousAt h0v)
+      hsm.continuous.continuousAt
+  clear h0src
+  have hev : ∀ᶠ s in 𝓝 (0 : ℝ), s • v ∈ Metric.ball (0 : Fin n → ℝ) r ∧ σ₀ s ∈ O ∧
+      σ₀ s ∉ Z ∧ (s ≠ 0 → G (σ₀ s) ≠ 0) := by
+    have h1 : ∀ᶠ s in 𝓝 (0 : ℝ), s • v ∈ Metric.ball (0 : Fin n → ℝ) r := by
+      have hc : ContinuousAt (fun s : ℝ => s • v) 0 := hsm.continuous.continuousAt
+      have hm : Metric.ball (0 : Fin n → ℝ) r ∈ 𝓝 ((0 : ℝ) • v) := by
+        rw [zero_smul]; exact Metric.ball_mem_nhds _ hr
+      exact hc hm
+    have h2 : ∀ᶠ s in 𝓝 (0 : ℝ), σ₀ s ∈ O :=
+      hσ₀c0 (by rw [hσ₀0]; exact hO.mem_nhds hpO)
+    have h3 : ∀ᶠ s in 𝓝 (0 : ℝ), σ₀ s ∉ Z :=
+      hσ₀c0 (by rw [hσ₀0]; exact hZ.isOpen_compl.mem_nhds hpZ)
+    have h4 : ∀ᶠ s in 𝓝 (0 : ℝ), s ≠ 0 → G (σ₀ s) ≠ 0 := by
+      have := hGd.eventually_ne (c := 0) hw₀0
+      rw [eventually_nhdsWithin_iff] at this
+      filter_upwards [this] with s hs hs0
+      exact hs hs0
+    filter_upwards [h1, h2, h3, h4] with s a1 a2 a3 a4
+    exact ⟨a1, a2, a3, a4⟩
+  clear hO hpO hZ hpZ hr hw₀0 hGd hσ₀c0
+  obtain ⟨ρ₁, hρ₁, hρ₁P⟩ := Metric.eventually_nhds_iff.1 hev
+  clear hev
+  set ρ : ℝ := ρ₁ / 2 with hρdef
+  have hρ : 0 < ρ := by positivity
+  set cl : ℝ → ℝ := fun s => max (-ρ) (min ρ s) with hcldef
+  have hclI : ∀ s, cl s ∈ Icc (-ρ) ρ := fun s =>
+    ⟨le_max_left _ _, max_le (by linarith only [hρ]) (min_le_left _ _)⟩
+  have hclid : ∀ s ∈ Icc (-ρ) ρ, cl s = s := fun s hs => by
+    simp only [hcldef, min_eq_right hs.2, max_eq_right hs.1]
+  have hclc : Continuous cl := continuous_const.max (continuous_const.min continuous_id)
+  have hP : ∀ s ∈ Icc (-ρ) ρ, s • v ∈ Metric.ball (0 : Fin n → ℝ) r ∧ σ₀ s ∈ O ∧
+      σ₀ s ∉ Z ∧ (s ≠ 0 → G (σ₀ s) ≠ 0) := by
+    intro s hs
+    apply hρ₁P
+    rw [Real.dist_eq, sub_zero, abs_lt]
+    constructor <;> linarith only [hs.1, hs.2, hρ₁, hρdef]
+  clear hρ₁ hρ₁P
+  have hsrc : ∀ s ∈ Icc (-ρ) ρ, s • v ∈ ψ.source := fun s hs => hball (hP s hs).1
+  clear hball
+  have hσ₀cont : ContinuousOn σ₀ (Icc (-ρ) ρ) :=
+    ψ.continuousOn.comp hsm.continuous.continuousOn (fun s hs => hsrc s hs)
+  have hlevσ : ∀ s, g (σ₀ (cl s)) = c₂ := by
+    intro s
+    change g (ψ (cl s • v)) = c₂
+    rw [hψf _ (hsrc _ (hclI s)), hp]
+    simp [hvi]
+  clear hp hψf hvi
+  refine ⟨fun s => σ₀ (cl s), ρ, hρ, hσ₀cont.comp_continuous hclc hclI, ?_, ?_, ?_, ?_, ?_, ?_,
+    ?_, ?_⟩
+  · change σ₀ (cl 0) = p
+    rw [hclid 0 ⟨by linarith only [hρ], by linarith only [hρ]⟩, hσ₀0]
+  · exact hlevσ
+  · intro s
+    exact (hP _ (hclI s)).2.2.1
+  · have h1 : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ₀ (Ioo (-ρ) ρ) :=
+      hψs.comp hsm.contMDiff.contMDiffOn (fun s hs => hsrc s (Ioo_subset_Icc_self hs))
+    exact h1.congr fun s hs => by simp only [hclid s (Ioo_subset_Icc_self hs)]
+  · intro s hs s' hs' hss
+    simp only [hclid s hs, hclid s' hs'] at hss
+    have h1 := ψ.injOn (hsrc s hs) (hsrc s' hs') hss
+    exact smul_left_injective ℝ hv0 h1
+  · intro s hs
+    have heq : (fun s => σ₀ (cl s)) =ᶠ[𝓝 s] σ₀ := by
+      filter_upwards [isOpen_Ioo.mem_nhds hs] with u hu
+      rw [hclid u (Ioo_subset_Icc_self hu)]
+    rw [heq.mfderiv_eq]
+    change mfderiv 𝓘(ℝ, ℝ) I σ₀ s 1 ≠ 0
+    rw [hσ₀d s (hsrc s (Ioo_subset_Icc_self hs))]
+    intro h0
+    exact hv0 (hψinj _ (hsrc s (Ioo_subset_Icc_self hs)) v h0)
+  · intro s hs
+    constructor
+    · intro hmem
+      by_contra hs0
+      have h1 := hmemS _ (hlevσ s) hmem
+      rw [hclid s hs] at h1
+      exact (hP s hs).2.2.2 hs0 h1
+    · rintro rfl
+      change σ₀ (cl 0) ∈ Sph
+      rw [hclid 0 ⟨by linarith only [hρ], by linarith only [hρ]⟩, hσ₀0]
+      exact hpS
+  · have hs0 : (0 : ℝ) ∈ Ioo (-ρ) ρ := ⟨by linarith only [hρ], hρ⟩
+    have heq : (fun s => σ₀ (cl s)) =ᶠ[𝓝 0] σ₀ := by
+      filter_upwards [isOpen_Ioo.mem_nhds hs0] with u hu
+      rw [hclid u (Ioo_subset_Icc_self hu)]
+    have h1 : mfderiv 𝓘(ℝ, ℝ) I (fun s => σ₀ (cl s)) 0 1 = mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ 0 v := by
+      rw [heq.mfderiv_eq]
+      change mfderiv 𝓘(ℝ, ℝ) I σ₀ 0 1 = _
+      rw [hσ₀d 0 (hsrc 0 (Ioo_subset_Icc_self hs0))]
+      congr 2
+      rw [zero_smul]
+    rw [h1, hψv]
+    exact hv'G
+
 theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientLikeStrip I g a b crit)
     {q₁ q₂ : M} (hq₁ : q₁ ∈ crit) (hq₂ : q₂ ∈ crit) {ε : ℝ} {ℓ : ℕ} {c c₂ κ : ℝ}
     (hS : D.SlideSetup hq₁ hq₂ ε ℓ c c₂ κ) (L : Finset M)
@@ -723,13 +951,13 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
   have harg : ∀ ρ y : ℝ, 0 < ρ → |y| < 1 / 4 → ρ * (4 * y) ∈ Ioo (-ρ) ρ := by
     intro ρ y hρ hy
     rw [abs_lt] at hy
-    constructor <;> nlinarith
+    constructor <;> nlinarith only [hρ, hy.1, hy.2]
   have harI1 : ∀ ρ t : ℝ, 0 < ρ → 0 ≤ t → t ≤ 4 / 3 → ρ * (t - 1) ∈ Icc (-ρ) ρ := by
     intro ρ t hρ h0 h1
-    constructor <;> nlinarith
+    constructor <;> nlinarith only [hρ, h0, h1]
   have harI2 : ∀ ρ t : ℝ, 0 < ρ → 5 / 3 < t → t ≤ 3 → ρ * (t - 2) ∈ Icc (-ρ) ρ := by
     intro ρ t hρ h0 h1
-    constructor <;> nlinarith
+    constructor <;> nlinarith only [hρ, h0, h1]
   obtain ⟨J, hJdef⟩ : ∃ J : Set ℝ, J = Icc 0 (15 / 16) ∪ Icc (17 / 16) (31 / 16) ∪ Icc (33 / 16) 3 :=
     ⟨_, rfl⟩
   have hJc : IsCompact J := by
@@ -738,8 +966,8 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
     intro t ht
     rw [hJdef] at ht
     rcases ht with (h | h) | h <;> obtain ⟨h1, h2⟩ := h <;>
-      exact ⟨⟨by linarith, by linarith⟩, by intro h; subst h; norm_num at *,
-        by intro h; subst h; norm_num at *⟩
+      exact ⟨⟨by linarith only [h1, h2], by linarith only [h1, h2]⟩,
+        by intro h; linarith only [h1, h2, h], by intro h; linarith only [h1, h2, h]⟩
   have hJcov : ∀ t ∈ Icc (0 : ℝ) 3, t ∈ J ∨ |t - 1| < 1 / 16 ∨ |t - 2| < 1 / 16 := by
     intro t ht
     rw [hJdef]
@@ -877,229 +1105,7 @@ theorem exists_level_arc {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
       (fun p hp => hS.hunit z (Or.inr ⟨by linarith only [hz, hc₂lo], by linarith only [hz, hc₂hi]⟩) p hp)
     rw [h0] at hu
     simp at hu
-  have hseg : ∀ (d : ℕ) (G : M → EuclideanSpace ℝ (Fin d)) (O : Set M) (p : M) (Z Sph : Set M),
-      0 < d → IsOpen O → p ∈ O → ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ G O → g p = c₂ →
-      p ∈ Sph → (∀ z, g z = c₂ → z ∈ Sph → G z = 0) → IsClosed Z → p ∉ Z →
-      (∀ w : EuclideanSpace ℝ (Fin d), ∃ v : TangentSpace I p, mfderiv I 𝓘(ℝ, ℝ) g p v = 0 ∧
-        mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G p v = w) →
-      ∃ σ : ℝ → M, ∃ ρ : ℝ, 0 < ρ ∧ Continuous σ ∧ σ 0 = p ∧ (∀ s, g (σ s) = c₂) ∧
-        (∀ s, σ s ∉ Z) ∧ ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ (Ioo (-ρ) ρ) ∧ InjOn σ (Icc (-ρ) ρ) ∧
-        (∀ s ∈ Ioo (-ρ) ρ, mfderiv 𝓘(ℝ, ℝ) I σ s 1 ≠ 0) ∧
-        (∀ s ∈ Icc (-ρ) ρ, σ s ∈ Sph ↔ s = 0) ∧
-        mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G p (mfderiv 𝓘(ℝ, ℝ) I σ 0 1) ≠ 0 := by
-    intro d G O p Z Sph hd hO hpO hG hp hpS hmemS hZ hpZ hv
-    have : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin d)) := IsBoundedSMul.continuousSMul
-    obtain ⟨v', hv'g, hv'G⟩ := hv (EuclideanSpace.single (⟨0, hd⟩ : Fin d) 1)
-    clear hv
-    replace hv'G : mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G p v' ≠ 0 := by
-      rw [hv'G]
-      intro h
-      have := congrArg (fun w : EuclideanSpace ℝ (Fin d) => ‖w‖) h
-      simp only [PiLp.norm_single, norm_one] at this
-      exact one_ne_zero (this.trans (norm_zero (E := EuclideanSpace ℝ (Fin d))))
-    have hcrit : ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g p := hregz p hp
-    obtain ⟨ψ, i₀, r, hr, hball, hψ0, hψs, hψis, hψf⟩ := IndexOnePartner.exists_levelChart hf hcrit
-    clear hcrit
-    have h0src : (0 : Fin n → ℝ) ∈ ψ.source := hball (Metric.mem_ball_self hr)
-    have hptgt : p ∈ ψ.target := by rw [← hψ0]; exact ψ.map_source h0src
-    have hψmd : ∀ y ∈ ψ.source, MDifferentiableAt 𝓘(ℝ, Fin n → ℝ) I ψ y := fun y hy =>
-      (hψs.contMDiffAt (ψ.open_source.mem_nhds hy)).mdifferentiableAt (by simp)
-    have hψsmd : ∀ x ∈ ψ.target, MDifferentiableAt I 𝓘(ℝ, Fin n → ℝ) ψ.symm x := fun x hx =>
-      (hψis.contMDiffAt (ψ.open_target.mem_nhds hx)).mdifferentiableAt (by simp)
-    clear hψis
-    have hψinj : ∀ y ∈ ψ.source, ∀ w : Fin n → ℝ, mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ y w = 0 → w = 0 := by
-      intro y hy w hw
-      have hcomp := mfderiv_comp_apply y (hψsmd _ (ψ.map_source hy)) (hψmd y hy) w
-      have heq : (ψ.symm ∘ ψ) =ᶠ[𝓝 y] id := by
-        filter_upwards [ψ.open_source.mem_nhds hy] with z hz
-        exact ψ.left_inv hz
-      have h1 : mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Fin n → ℝ) (ψ.symm ∘ ψ) y w = w := by
-        rw [heq.mfderiv_eq, mfderiv_id]; rfl
-      rw [h1, hw, map_zero] at hcomp
-      exact hcomp
-    set v : Fin n → ℝ := mfderiv I 𝓘(ℝ, Fin n → ℝ) ψ.symm p v' with hvdef
-    have hψv : mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ 0 v = v' := by
-      have hcomp := mfderiv_comp_apply p (hψmd _ (ψ.map_target hptgt)) (hψsmd p hptgt) v'
-      have heq : (ψ ∘ ψ.symm) =ᶠ[𝓝 p] id := by
-        filter_upwards [ψ.open_target.mem_nhds hptgt] with z hz
-        exact ψ.right_inv hz
-      have h1 : mfderiv I I (ψ ∘ ψ.symm) p v' = v' := by
-        rw [heq.mfderiv_eq, mfderiv_id]; rfl
-      rw [h1] at hcomp
-      have h2 : ψ.symm p = 0 := by rw [← hψ0]; exact ψ.left_inv h0src
-      rw [hcomp, mfderiv_congr_point h2]
-      rfl
-    clear hptgt hψsmd
-    have hv'0 : v' ≠ 0 := by
-      intro h0; apply hv'G; rw [h0]; exact ContinuousLinearMap.map_zero _
-    have hv0 : v ≠ 0 := by
-      intro h0; apply hv'0
-      have h := congrArg (mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ 0) h0
-      rw [hψv] at h
-      rw [h]; exact (mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ 0).map_zero
-    clear hv'0
-    have hvi : v i₀ = 0 := by
-      have hgmd : MDifferentiableAt I 𝓘(ℝ, ℝ) g (ψ 0) := hf.mdifferentiableAt (by simp)
-      have hcomp := mfderiv_comp_apply (0 : Fin n → ℝ) hgmd (hψmd 0 h0src) v
-      have hgψ : (g ∘ ψ) =ᶠ[𝓝 (0 : Fin n → ℝ)] (fun y : Fin n → ℝ => c₂ + y i₀) := by
-        filter_upwards [ψ.open_source.mem_nhds h0src] with y hy
-        simp only [Function.comp_apply, hψf y hy, hp]
-      have hfd : HasFDerivAt (fun y : Fin n → ℝ => c₂ + y i₀)
-          (ContinuousLinearMap.proj i₀ : (Fin n → ℝ) →L[ℝ] ℝ) 0 :=
-        (hasFDerivAt_apply i₀ (0 : Fin n → ℝ)).const_add c₂
-      have h1 : mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, ℝ) (g ∘ ψ) 0 v = v i₀ := by
-        rw [hgψ.mfderiv_eq]
-        change mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, ℝ) (fun y : Fin n → ℝ => c₂ + y i₀) 0 v = v i₀
-        rw [mfderiv_eq_fderiv, hfd.fderiv]
-        rfl
-      rw [h1, hψv, mfderiv_congr_point hψ0] at hcomp
-      rw [hcomp]
-      exact hv'g
-    clear hv'g
-    set σ₀ : ℝ → M := fun s => ψ (s • v) with hσ₀def
-    have hsm : ContDiff ℝ ∞ (fun s : ℝ => s • v) := contDiff_id.smul contDiff_const
-    have hsmd : ∀ s : ℝ, HasDerivAt (fun s : ℝ => s • v) v s := by
-      intro s
-      simpa using (hasDerivAt_id s).smul_const v
-    have hσ₀md : ∀ s : ℝ, s • v ∈ ψ.source → MDifferentiableAt 𝓘(ℝ, ℝ) I σ₀ s := by
-      intro s hs
-      exact (hψmd _ hs).comp s (hsm.contMDiff.mdifferentiableAt (x := s) (by simp))
-    have hσ₀d : ∀ s : ℝ, s • v ∈ ψ.source →
-        mfderiv 𝓘(ℝ, ℝ) I σ₀ s 1 = mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ (s • v) v := by
-      intro s hs
-      have hcomp := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, Fin n → ℝ)) (I'' := I) s
-        (f := fun s : ℝ => s • v) (g := ψ) (hψmd _ hs)
-        (hsm.contMDiff.mdifferentiableAt (x := s) (by simp)) 1
-      have h1 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin n → ℝ) (fun s : ℝ => s • v) s 1 = v := by
-        rw [mfderiv_eq_fderiv]
-        exact (fderiv_apply_one_eq_deriv (f := fun s : ℝ => s • v) (x := s)).trans (hsmd s).deriv
-      rw [h1] at hcomp
-      exact hcomp
-    clear hψmd hsmd
-    have hσ₀0 : σ₀ 0 = p := by simp only [hσ₀def, zero_smul, hψ0]
-    clear hψ0
-    obtain ⟨w₀, hw₀⟩ : ∃ w₀ : EuclideanSpace ℝ (Fin d),
-        w₀ = mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G p v' := ⟨_, rfl⟩
-    have hw₀0 : w₀ ≠ 0 := by rw [hw₀]; exact hv'G
-    have hGd : HasDerivAt (fun s : ℝ => G (σ₀ s)) w₀ (0 : ℝ) := by
-      have hGmd : MDifferentiableAt I 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) G (σ₀ 0) := by
-        rw [hσ₀0]
-        exact (hG.contMDiffAt (hO.mem_nhds hpO)).mdifferentiableAt (by simp)
-      have h0v : (0 : ℝ) • v ∈ ψ.source := by rw [zero_smul]; exact h0src
-      have hmd := hGmd.comp (0 : ℝ) (hσ₀md 0 h0v)
-      have hdiff : DifferentiableAt ℝ (fun s => G (σ₀ s)) 0 :=
-        mdifferentiableAt_iff_differentiableAt.1 hmd
-      have hcomp := mfderiv_comp_apply (0 : ℝ) hGmd (hσ₀md 0 h0v) 1
-      rw [hσ₀d 0 h0v] at hcomp
-      have hval : deriv (fun s => G (σ₀ s)) 0 = w₀ := by
-        rw [hw₀]
-        rw [← fderiv_apply_one_eq_deriv]
-        rw [mfderiv_eq_fderiv] at hcomp
-        have hcomp' : fderiv ℝ (G ∘ σ₀) 0 1 = _ := hcomp
-        change fderiv ℝ (G ∘ σ₀) 0 1 = _
-        rw [hcomp', mfderiv_congr_point hσ₀0, ← hψv]
-        congr 2
-        rw [zero_smul]
-      rw [← hval]
-      exact hdiff.hasDerivAt
-    clear hG hσ₀md hw₀
-    have hσ₀c0 : ContinuousAt σ₀ 0 := by
-      have h0v : (0 : ℝ) • v ∈ ψ.source := by rw [zero_smul]; exact h0src
-      exact ContinuousAt.comp (f := fun s : ℝ => s • v) (g := ψ) (x := 0) (ψ.continuousAt h0v)
-        hsm.continuous.continuousAt
-    clear h0src
-    have hev : ∀ᶠ s in 𝓝 (0 : ℝ), s • v ∈ Metric.ball (0 : Fin n → ℝ) r ∧ σ₀ s ∈ O ∧
-        σ₀ s ∉ Z ∧ (s ≠ 0 → G (σ₀ s) ≠ 0) := by
-      have h1 : ∀ᶠ s in 𝓝 (0 : ℝ), s • v ∈ Metric.ball (0 : Fin n → ℝ) r := by
-        have hc : ContinuousAt (fun s : ℝ => s • v) 0 := hsm.continuous.continuousAt
-        have hm : Metric.ball (0 : Fin n → ℝ) r ∈ 𝓝 ((0 : ℝ) • v) := by
-          rw [zero_smul]; exact Metric.ball_mem_nhds _ hr
-        exact hc hm
-      have h2 : ∀ᶠ s in 𝓝 (0 : ℝ), σ₀ s ∈ O :=
-        hσ₀c0 (by rw [hσ₀0]; exact hO.mem_nhds hpO)
-      have h3 : ∀ᶠ s in 𝓝 (0 : ℝ), σ₀ s ∉ Z :=
-        hσ₀c0 (by rw [hσ₀0]; exact hZ.isOpen_compl.mem_nhds hpZ)
-      have h4 : ∀ᶠ s in 𝓝 (0 : ℝ), s ≠ 0 → G (σ₀ s) ≠ 0 := by
-        have := hGd.eventually_ne (c := 0) hw₀0
-        rw [eventually_nhdsWithin_iff] at this
-        filter_upwards [this] with s hs hs0
-        exact hs hs0
-      filter_upwards [h1, h2, h3, h4] with s a1 a2 a3 a4
-      exact ⟨a1, a2, a3, a4⟩
-    clear hO hpO hZ hpZ hr hw₀0 hGd hσ₀c0
-    obtain ⟨ρ₁, hρ₁, hρ₁P⟩ := Metric.eventually_nhds_iff.1 hev
-    clear hev
-    set ρ : ℝ := ρ₁ / 2 with hρdef
-    have hρ : 0 < ρ := by positivity
-    set cl : ℝ → ℝ := fun s => max (-ρ) (min ρ s) with hcldef
-    have hclI : ∀ s, cl s ∈ Icc (-ρ) ρ := fun s =>
-      ⟨le_max_left _ _, max_le (by linarith only [hρ]) (min_le_left _ _)⟩
-    have hclid : ∀ s ∈ Icc (-ρ) ρ, cl s = s := fun s hs => by
-      simp only [hcldef, min_eq_right hs.2, max_eq_right hs.1]
-    have hclc : Continuous cl := continuous_const.max (continuous_const.min continuous_id)
-    have hP : ∀ s ∈ Icc (-ρ) ρ, s • v ∈ Metric.ball (0 : Fin n → ℝ) r ∧ σ₀ s ∈ O ∧
-        σ₀ s ∉ Z ∧ (s ≠ 0 → G (σ₀ s) ≠ 0) := by
-      intro s hs
-      apply hρ₁P
-      rw [Real.dist_eq, sub_zero, abs_lt]
-      constructor <;> linarith only [hs.1, hs.2, hρ₁, hρdef]
-    clear hρ₁ hρ₁P
-    have hsrc : ∀ s ∈ Icc (-ρ) ρ, s • v ∈ ψ.source := fun s hs => hball (hP s hs).1
-    clear hball
-    have hσ₀cont : ContinuousOn σ₀ (Icc (-ρ) ρ) :=
-      ψ.continuousOn.comp hsm.continuous.continuousOn (fun s hs => hsrc s hs)
-    have hlevσ : ∀ s, g (σ₀ (cl s)) = c₂ := by
-      intro s
-      change g (ψ (cl s • v)) = c₂
-      rw [hψf _ (hsrc _ (hclI s)), hp]
-      simp [hvi]
-    clear hp hψf hvi
-    refine ⟨fun s => σ₀ (cl s), ρ, hρ, hσ₀cont.comp_continuous hclc hclI, ?_, ?_, ?_, ?_, ?_, ?_,
-      ?_, ?_⟩
-    · change σ₀ (cl 0) = p
-      rw [hclid 0 ⟨by linarith only [hρ], by linarith only [hρ]⟩, hσ₀0]
-    · exact hlevσ
-    · intro s
-      exact (hP _ (hclI s)).2.2.1
-    · have h1 : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ₀ (Ioo (-ρ) ρ) :=
-        hψs.comp hsm.contMDiff.contMDiffOn (fun s hs => hsrc s (Ioo_subset_Icc_self hs))
-      exact h1.congr fun s hs => by simp only [hclid s (Ioo_subset_Icc_self hs)]
-    · intro s hs s' hs' hss
-      simp only [hclid s hs, hclid s' hs'] at hss
-      have h1 := ψ.injOn (hsrc s hs) (hsrc s' hs') hss
-      exact smul_left_injective ℝ hv0 h1
-    · intro s hs
-      have heq : (fun s => σ₀ (cl s)) =ᶠ[𝓝 s] σ₀ := by
-        filter_upwards [isOpen_Ioo.mem_nhds hs] with u hu
-        rw [hclid u (Ioo_subset_Icc_self hu)]
-      rw [heq.mfderiv_eq]
-      change mfderiv 𝓘(ℝ, ℝ) I σ₀ s 1 ≠ 0
-      rw [hσ₀d s (hsrc s (Ioo_subset_Icc_self hs))]
-      intro h0
-      exact hv0 (hψinj _ (hsrc s (Ioo_subset_Icc_self hs)) v h0)
-    · intro s hs
-      constructor
-      · intro hmem
-        by_contra hs0
-        have h1 := hmemS _ (hlevσ s) hmem
-        rw [hclid s hs] at h1
-        exact (hP s hs).2.2.2 hs0 h1
-      · rintro rfl
-        change σ₀ (cl 0) ∈ Sph
-        rw [hclid 0 ⟨by linarith only [hρ], by linarith only [hρ]⟩, hσ₀0]
-        exact hpS
-    · have hs0 : (0 : ℝ) ∈ Ioo (-ρ) ρ := ⟨by linarith only [hρ], hρ⟩
-      have heq : (fun s => σ₀ (cl s)) =ᶠ[𝓝 0] σ₀ := by
-        filter_upwards [isOpen_Ioo.mem_nhds hs0] with u hu
-        rw [hclid u (Ioo_subset_Icc_self hu)]
-      have h1 : mfderiv 𝓘(ℝ, ℝ) I (fun s => σ₀ (cl s)) 0 1 = mfderiv 𝓘(ℝ, Fin n → ℝ) I ψ 0 v := by
-        rw [heq.mfderiv_eq]
-        change mfderiv 𝓘(ℝ, ℝ) I σ₀ 0 1 = _
-        rw [hσ₀d 0 (hsrc 0 (Ioo_subset_Icc_self hs0))]
-        congr 2
-        rw [zero_smul]
-      rw [h1, hψv]
-      exact hv'G
+  have hseg := exists_level_arc_segment (I := I) (g := g) (c₂ := c₂) hf hregz
   have hεR : ∀ x (hx : x ∈ crit), 2 * ε ≤ (D.chart x hx).R ^ 2 := by
     intro x hx
     have h1 := (hS.hεr x hx).2

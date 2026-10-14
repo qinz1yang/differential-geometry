@@ -57,7 +57,7 @@ theorem exists_closedCutChoice74 {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSha
       IsCompact D.slimSet ∧ S.chain.zeroUnion_ZSP35 ∪ D.slimSet ∪ D.M₂ = univ ∧
       D.M₃ ⊆ {x | S.chain.toGaf02ChainE.cutQ_R74 0 x ∈ S.chain.toChain.finalBase_BAS 0 ∩
         gaf07CircleRatio_G47 S.F.family.toLocalChartPacketsC14.toLocalChartPackets} := by
-  obtain ⟨D, hD⟩ := S.chain.exists_cutChoice_R74 hεr hσc hγ hγ1
-  exact ⟨⟨D⟩, hD⟩
+  exact (S.chain.exists_cutChoice_R74 hεr hσc hγ hγ1).elim
+    (fun D hD => ⟨{ toCutChoiceOn74 := D }, hD⟩)
 
 end DifferentialGeometry.Geometry.Collapse

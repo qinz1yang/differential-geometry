@@ -778,7 +778,7 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
     exact hz
   have hnonneg := lRegularizedIndex_piecewise_nonneg (E := E) (I := I) S hS T gammaG
     0 a b ha0 hab x Z hgeoG hminG Zg Qg hZg8 hQg8
-    (by dsimp only [Zg]; change (0 : Real) • (Jg 0 : E) = 0; module)
+    (by change (0 : Real) • (Jg 0 : E) = 0; exact zero_smul Real _)
     hQgb (by
       dsimp only [Zg]
       change (0 : Real) • (Jg a : E) = (Qg a : E)
@@ -923,11 +923,10 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
           chartRepAt (I := I) beta J s r := by
       rw [show Q = fun r ↦ W r + (-1 : Real) • J r by
         funext r
-        dsimp only [Q]
-        module]
+        simp only [Q, neg_one_smul, sub_eq_add_neg]]
       rw [chartRepAt_add, chartRepAt_smul]
       funext r
-      module
+      simp only [neg_one_smul, sub_eq_add_neg]
     rw [hrep]
     exact (hWdiff s hs).sub (hJdiff s hs)
   have hJQzero : lRegularizedIndex S T beta J Q a b = 0 := by
@@ -939,8 +938,8 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
     hJdiff hQdiff hJJInt hJQInt hQQInt
   have hfield : (fun s ↦ J s + (1 : Real) • Q s) = W := by
     funext s
-    dsimp only [Q]
-    module
+    change J s + (1 : Real) • (W s - J s) = W s
+    rw [one_smul, add_comm (J s), sub_add_cancel]
   rw [hfield] at hsquare
   have hdecomp : lRegularizedIndex S T beta W W a b =
       lRegularizedIndex S T beta J J a b + lRegularizedIndex S T beta Q Q a b := by
@@ -949,7 +948,7 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
   have hJleW : lRegularizedIndex S T beta J J a b ≤
       lRegularizedIndex S T beta W W a b := by
     rw [hdecomp]
-    linarith
+    exact le_add_of_nonneg_right hQQNonneg
   have hgreenJJ := lRegularizedIndex_eq_half_boundary_of_isLRegularizedJacobi (I := I) S hS T beta J J a b
     hregTail hBetaMdiff hA hJacobianTail hJdiff hJJInt
   have hJJend : 2 * lRegularizedIndex S T beta J J a b =
@@ -977,7 +976,10 @@ theorem hessFun_lRegularizedAction_endpointBranch_le_index
       hKconn haK hbK hstart halpha hreg
       (fun A hA s hs ↦ hEuler A hA s
         (hsegK ⟨ha0.le.trans hs.1, hs.2⟩)) hinj Y Y
-    simpa only [g, branch, y, beta, hloc, B, Jm, hcovEq] using hh
+    change hessFun (I := I) g branch y Y Y =
+      g.inner y (covDerivAlong (I := I) g beta Jm b) Y at hh
+    exact hh.trans (congrArg
+      (fun U : TangentSpace I y ↦ g.inner y U Y) hcovEq)
   calc
     hessFun (I := I) (S.base.metric (T - b ^ 2))
         (fun q ↦ lRegularizedAction S T

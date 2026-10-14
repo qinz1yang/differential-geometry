@@ -119,26 +119,11 @@ theorem supOn_resSource_eq
     letI : SigmaCompactSpace (SourceDomain (I := I) Φ k) := sourceDomSigmaOf (I := I) Φ k (hsrc k)
     metricDerivNormSupOn (I := I) C p (sourceMetricRestriction (I := I) Φ (k := k) g₁)
         (sourceMetricRestriction (I := I) Φ (k := k) g₂) (sourceMetricRestriction (I := I) Φ (k := k) g₃)
-      = metricDerivNormSupOn (I := I) (Subtype.val '' C) p g₁ g₂ g₃ := by
-  let : TopologicalSpace P.M := P.topology
-  let : ChartedSpace H P.M := P.charted
-  let : T2Space P.M := P.t2
-  let : IsManifold I ∞ P.M := P.smooth
-  let : SigmaCompactSpace P.M := P.sigmaCompact
-  let : TopologicalSpace (SourceDomain (I := I) Φ k) := sourceDomTop (I := I) Φ k
-  let : ChartedSpace H (SourceDomain (I := I) Φ k) := sourceDomCharted (I := I) Φ k
-  let : T2Space (SourceDomain (I := I) Φ k) := sourceDomT2 (I := I) Φ k
-  let : IsManifold I ∞ (SourceDomain (I := I) Φ k) := sourceDomSmooth (I := I) Φ k
-  let : SigmaCompactSpace (SourceDomain (I := I) Φ k) := sourceDomSigmaOf (I := I) Φ k (hsrc k)
-  let sourceSigma : SigmaCompactSpace ↥(sourceOpen (I := I) Φ k) := by
-    change SigmaCompactSpace (SourceDomain (I := I) Φ k)
-    exact sourceDomSigmaOf (I := I) Φ k (hsrc k)
-  let sourceT2 : T2Space ↥(sourceOpen (I := I) Φ k) := by
-    change T2Space (SourceDomain (I := I) Φ k)
-    exact sourceDomT2 (I := I) Φ k
-  exact @metricDerivNormSupOn_restrictOpen E _ _ finiteE _ H _ I
+      = metricDerivNormSupOn (I := I) (Subtype.val '' C) p g₁ g₂ g₃ :=
+  @metricDerivNormSupOn_restrictOpen E _ _ finiteE _ H _ I
     P.M P.topology P.charted P.t2 P.smooth
-    g₁ g₂ g₃ (sourceOpen (I := I) Φ k) sourceSigma sourceT2 C p
+    g₁ g₂ g₃ (sourceOpen (I := I) Φ k)
+    (sourceDomSigmaOf (I := I) Φ k (hsrc k)) (sourceDomT2 (I := I) Φ k) C p
 
 structure FlowMetricConvergenceData
     (R : letI : TopologicalSpace P.M := P.topology;

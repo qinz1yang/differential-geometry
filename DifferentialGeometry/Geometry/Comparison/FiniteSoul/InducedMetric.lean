@@ -194,10 +194,11 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
   have hcr : ∀ y ∈ c.target, c (c.symm y) = y := fun y hy => c.toPartialEquiv.right_inv hy
   set u₀ : EB := ψ s₀ with hu₀def
   have hps : ψ.symm u₀ = s₀ := hψl s₀ hψs₀
-  rw [gS.sectionalCurvature_eq_coefficientSectional hm ψ hψs₀ v w]
+  refine (gS.sectionalCurvature_eq_coefficientSectional hm ψ hψs₀ v w).trans ?_
   set c3 := DifferentialGeometry.PartialDiffeomorph.ofLE c h3r with hc3
-  rw [g.sectionalCurvature_eq_coefficientSectional (le_trans (by norm_num) (le_self_add.trans' h3r))
-    c3 hx₀c]
+  refine Eq.trans ?_ (g.sectionalCurvature_eq_coefficientSectional
+    (le_trans (by norm_num) (le_self_add.trans' h3r)) c3 hx₀c
+    (mfderiv 𝓘(ℝ, EB) I b s₀ v) (mfderiv 𝓘(ℝ, EB) I b s₀ w)).symm
   -- the transition map `Φ₀`
   set U : Set EB := ψ.target ∩ ψ.symm ⁻¹' (b ⁻¹' c.source) with hUdef
   have hUo : IsOpen U :=
@@ -231,8 +232,8 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     intro y hy
     have hev : Φ =ᶠ[𝓝 y] fun y => a₀ + J (Φ₀ y) := by
       filter_upwards [hUo.mem_nhds hy] with y' hy' using (hΦeq y' hy').symm
-    rw [hev.fderiv_eq]
-    exact ((J.hasFDerivAt.comp y (hΦ₀diff y hy).hasFDerivAt).const_add a₀).fderiv
+    exact hev.fderiv_eq.trans
+      ((J.hasFDerivAt.comp y (hΦ₀diff y hy).hasFDerivAt).const_add a₀).fderiv
   have hchain : ∀ y ∈ U, ∀ X : EB, fderiv ℝ Φ y X =
       mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y)) (mfderiv 𝓘(ℝ, EB) I b (ψ.symm y)
         (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y X)) := by
@@ -282,27 +283,23 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     have h1 : fderiv ℝ Φ y X = fderiv ℝ Φ y Y := by
       rw [hfd y hy, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, hXY]
     rw [hchain y hy, hchain y hy] at h1
-    have hcinj : Injective (mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y))) := fun a a' h => by
-      rw [← mfderiv_symm_apply_mfderiv_ofOrder hk0 hy.2 a,
-        ← mfderiv_symm_apply_mfderiv_ofOrder hk0 hy.2 a', h]
-    have hψinj : Injective (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y) := fun a a' h => by
-      rw [← mfderiv_apply_mfderiv_symm_ofOrder h30 hy.1 a,
-        ← mfderiv_apply_mfderiv_symm_ofOrder h30 hy.1 a', h]
+    have hcinj : Injective (mfderiv I 𝓘(ℝ, E) c (b (ψ.symm y))) :=
+      Function.LeftInverse.injective (mfderiv_symm_apply_mfderiv_ofOrder hk0 hy.2)
+    have hψinj : Injective (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ.symm y) :=
+      Function.LeftInverse.injective
+        (fun a : EB => mfderiv_apply_mfderiv_symm_ofOrder h30 hy.1 a)
     exact hψinj (hDbinj _ (hcinj h1))
   set z₀ : D := Φ₀ u₀ with hz₀def
-  have hcx₀ : c.symm (a₀ + J z₀) = x₀ := by
-    rw [hΦeq u₀ hu₀U]
-    change c.symm (c (b (ψ.symm u₀))) = x₀
-    rw [hps]
-    exact hcl x₀ hx₀c
+  have hcx₀ : c.symm (a₀ + J z₀) = x₀ :=
+    (congrArg c.symm (hΦeq u₀ hu₀U)).trans
+      ((congrArg (fun p => c.symm (c (b p))) hps).trans (hcl x₀ hx₀c))
   have hz₀W : z₀ ∈ W := by
     change a₀ + J z₀ ∈ c.target
     rw [hΦeq u₀ hu₀U]
     exact c.toPartialEquiv.map_source hu₀U.2
   set Ψ : D → EB := fun z => ψ (R (c.symm (a₀ + J z))) with hΨdef
-  have hΨz₀ : Ψ z₀ = u₀ := by
-    change ψ (R (c.symm (a₀ + J z₀))) = u₀
-    rw [hcx₀, hx₀, hRb]
+  have hΨz₀ : Ψ z₀ = u₀ :=
+    (congrArg (fun x => ψ (R x)) hcx₀).trans (congrArg ψ (hRb s₀))
   have hRc : ContinuousAt R x₀ := (hR x₀ (hbS' s₀)).continuousAt
   have hcsc : ContinuousAt (fun z : D => c.symm (a₀ + J z)) z₀ :=
     ContinuousAt.comp (g := c.symm) (f := fun z : D => a₀ + J z)
@@ -346,7 +343,7 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
     rw [hΦeq y hy]
     exact c.toPartialEquiv.map_source hy.2
   have hCAsymm : ∀ z ∈ W, ∀ u v : D, affineSliceCoeff C a₀ J z u v = affineSliceCoeff C a₀ J z v u :=
-    fun z hz u v => by rw [affineSliceCoeff_apply, affineSliceCoeff_apply, hCsymm _ (hWU hz)]
+    fun z hz u v => hCsymm _ (hWU hz) (J u) (J v)
   have hCAco : ∀ z ∈ W, IsCoercive (affineSliceCoeff C a₀ J z) := by
     intro z hz
     apply ContinuousLinearMap.isCoercive_of_posDef
@@ -379,12 +376,10 @@ theorem sectionalCurvature_eq_of_totallyGeodesic_carrier [T2Space M]
   have hJv : ∀ a : TangentSpace 𝓘(ℝ, EB) s₀,
       J (fderiv ℝ Φ₀ u₀ (mfderiv 𝓘(ℝ, EB) 𝓘(ℝ, EB) ψ s₀ a)) =
         mfderiv I 𝓘(ℝ, E) c x₀ (mfderiv 𝓘(ℝ, EB) I b s₀ a) := fun a => key s₀ hps a rfl
-  have hpt : a₀ + J (Φ₀ u₀) = a₀ := by
-    rw [hΦeq u₀ hu₀U]
-    change c (b (ψ.symm u₀)) = c x₀
-    rw [hps]
-  rw [hpt, hJv v, hJv w]
-  rfl
+  have hpt : a₀ + J (Φ₀ u₀) = a₀ :=
+    (hΦeq u₀ hu₀U).trans (congrArg (fun p => c (b p)) hps)
+  exact (congrArg (fun z => DifferentialGeometry.Analysis.coefficientSectional C z _ _) hpt).trans
+    (congrArg₂ (DifferentialGeometry.Analysis.coefficientSectional C a₀) (hJv v) (hJv w))
 
 end Pointwise
 

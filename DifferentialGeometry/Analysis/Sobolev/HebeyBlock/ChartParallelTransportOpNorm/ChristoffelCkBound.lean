@@ -68,21 +68,23 @@ private theorem exists_iteratedFDeriv_norm_bound_on_compact
     intro y hy
     exact (hKne ⟨y, hy⟩).elim
 
+private theorem smulRight_pair_smul
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (a b : F →L[ℝ] ℝ) (c : ℝ) (w : F) :
+    a.smulRight (b.smulRight (c • w)) = c • a.smulRight (b.smulRight w) := by
+  refine ContinuousLinearMap.ext (fun x => ContinuousLinearMap.ext (fun y => ?_))
+  change a x • (b y • (c • w)) = c • (a x • (b y • w))
+  rw [smul_comm (b y) c w, smul_comm (a x) c (b y • w)]
+
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem christoffel_Ck_bound_from_metric_Ck1 [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) (k : ℕ) (α : M)
-    {K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))}
-    (hK_compact : IsCompact K)
-    (hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ j ∈ Finset.range k,
-        ∀ y ∈ K,
-          ‖iteratedFDeriv ℝ j
-              (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-                chartChristoffelBilin (I := I) (M := M) g α
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
-              y‖ ≤ C := by
+private theorem christoffelBilin_contDiffOn_chartTargetEuclid [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M) (α : M) :
+    ContDiffOn ℝ ∞
+      (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
+        chartChristoffelBilin (I := I) (M := M) g α
+          ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
+      (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   let n : ℕ := Module.finrank ℝ E
   let Φ : EuclideanSpace ℝ (Fin n) → (E →L[ℝ] E →L[ℝ] E) := fun z =>
@@ -165,18 +167,11 @@ theorem christoffel_Ck_bound_from_metric_Ck1 [I.Boundaryless]
         chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z) •
           N i j κ := by
     intro i j κ z
-    set s : ℝ := chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z)
-    have h_inner : ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-        (s • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ) =
-        s • ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap.smulRight
-              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ) := by
-      ext w
-      simp [ContinuousLinearMap.smulRight_apply, smul_apply,
-        smul_smul, mul_comm]
-    rw [h_inner]
-    ext v w
-    simp [N, ContinuousLinearMap.smulRight_apply, smul_apply,
-      smul_smul, mul_comm]
+    exact smulRight_pair_smul
+      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
+      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord j).toContinuousLinearMap
+      (chartChristoffel (I := I) g α i j κ ((toEuclidean (E := E)).symm z))
+      ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) κ)
   have hΨ_contDiffOn : ContDiffOn ℝ ∞ Ψ U := by
     refine ContDiffOn.sum (fun i _ => ?_)
     refine ContDiffOn.sum (fun j _ => ?_)
@@ -195,6 +190,32 @@ theorem christoffel_Ck_bound_from_metric_Ck1 [I.Boundaryless]
     exact h_scalar.smul_const (N i j κ)
   have hΦ_contDiffOn : ContDiffOn ℝ ∞ Φ U :=
     hΨ_contDiffOn.congr (fun y hy => hΦΨ_on_U hy)
+  exact hΦ_contDiffOn
+
+omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem christoffel_Ck_bound_from_metric_Ck1 [I.Boundaryless]
+    (g : SmoothRiemannianMetric I M) (k : ℕ) (α : M)
+    {K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))}
+    (hK_compact : IsCompact K)
+    (hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ j ∈ Finset.range k,
+        ∀ y ∈ K,
+          ‖iteratedFDeriv ℝ j
+              (fun z : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
+                chartChristoffelBilin (I := I) (M := M) g α
+                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)))
+              y‖ ≤ C := by
+  classical
+  let n : ℕ := Module.finrank ℝ E
+  let Φ : EuclideanSpace ℝ (Fin n) → (E →L[ℝ] E →L[ℝ] E) := fun z =>
+    chartChristoffelBilin (I := I) (M := M) g α
+      ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
+  let U : Set (EuclideanSpace ℝ (Fin n)) := chartTargetEuclid (I := I) (M := M) α
+  have hU_open : IsOpen U := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hΦ_contDiffOn : ContDiffOn ℝ ∞ Φ U :=
+    christoffelBilin_contDiffOn_chartTargetEuclid g α
   have h_per_order : ∀ j_idx : ℕ, ∃ Cj : ℝ, 0 ≤ Cj ∧ ∀ y ∈ K,
       ‖iteratedFDeriv ℝ j_idx Φ y‖ ≤ Cj :=
     fun j_idx => exists_iteratedFDeriv_norm_bound_on_compact

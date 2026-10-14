@@ -270,7 +270,10 @@ theorem exists_poincare_const_of_uniformlyEquivalent [ConnectedSpace M]
   have hΛ'0 : 0 < Λ' := lt_of_lt_of_le one_pos hΛ'1
   set D : ℝ := Real.sqrt (Λ' ^ Module.finrank ℝ E) with hD
   have hD0 : 0 ≤ D := Real.sqrt_nonneg _
-  refine ⟨D * P * Λ' * D + 1, by positivity, fun g hg u hu => ?_⟩
+  refine ⟨D * P * Λ' * D + 1,
+    add_pos_of_nonneg_of_pos
+      (mul_nonneg (mul_nonneg (mul_nonneg hD0 hP.le) hΛ'0.le) hD0) zero_lt_one,
+    fun g hg u hu => ?_⟩
   have hnn : ∀ (q : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x),
       0 ≤ q.inner x v v := by
     intro q x v
@@ -285,11 +288,8 @@ theorem exists_poincare_const_of_uniformlyEquivalent [ConnectedSpace M]
     · subst hv; simp
     have hg0 := g₀.pos x v hv
     have hg1 := g.pos x v hv
-    have hΛpos : 0 < Λ := by
-      by_contra hneg
-      push Not at hneg
-      have := (hg x v).2
-      nlinarith
+    have hΛpos : 0 < Λ :=
+      (mul_pos_iff_of_pos_right hg0).mp (hg1.trans_le (hg x v).2)
     have h1 := (hg x v).1
     rw [inv_mul_le_iff₀ hΛpos] at h1
     exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hg1.le)
@@ -322,8 +322,9 @@ theorem exists_poincare_const_of_uniformlyEquivalent [ConnectedSpace M]
         exact ENNReal.toReal_pos (Measure.IsOpenPosMeasure.open_pos _ isOpen_univ univ_nonempty)
           (measure_ne_top _ _)
       have hcancel : μ₀.real Set.univ * c = ∫ x, u x ∂μ₀ := by
-        rw [hc]; field_simp
-      linarith
+        rw [hc, mul_comm]
+        exact div_mul_cancel₀ _ (ne_of_gt hpos)
+      exact sub_eq_zero.mpr hcancel.symm
   have hstep1 : (∫ x, u x ^ 2 ∂μ) ≤ ∫ x, (u x - c) ^ 2 ∂μ := by
     have hexp : ∀ x, (u x - c) ^ 2 = u x ^ 2 - 2 * c * u x + c ^ 2 := fun x => by ring
     simp_rw [hexp]
@@ -334,14 +335,15 @@ theorem exists_poincare_const_of_uniformlyEquivalent [ConnectedSpace M]
       (hI1.sub hI2) (integrable_const _),
       integral_sub (f := fun x => u x ^ 2) (g := fun x => 2 * c * u x) hI1 hI2,
       integral_const_mul, hu, integral_const, smul_eq_mul]
-    have : 0 ≤ μ.real Set.univ * c ^ 2 := mul_nonneg measureReal_nonneg (sq_nonneg c)
-    linarith
+    rw [mul_zero, sub_zero]
+    exact le_add_of_nonneg_right (mul_nonneg measureReal_nonneg (sq_nonneg c))
   have hstep2 : (∫ x, (u x - c) ^ 2 ∂μ) ≤ D * ∫ x, (u x - c) ^ 2 ∂μ₀ :=
     integral_le_of_volumeDensity (I := I) g₀ g hΛ'0 hup
       ((u.contMDiff.continuous.sub continuous_const).pow 2) (fun x => sq_nonneg _)
-  have hstep3 : (∫ x, (u x - c) ^ 2 ∂μ₀) ≤ P * ∫ x, g₀.inner x
-      ((gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ₀ := by
+  let energy (q : SmoothRiemannianMetric I M) (x : M) : ℝ := q.inner x
+    ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
+    ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
+  have hstep3 : (∫ x, (u x - c) ^ 2 ∂μ₀) ≤ P * ∫ x, energy g₀ x ∂μ₀ := by
     have h := hPo u' hu'mean
     have hgr : ∀ x, (gradG (I := I) g₀ u' : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x =
         (gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x := fun x => by
@@ -349,54 +351,35 @@ theorem exists_poincare_const_of_uniformlyEquivalent [ConnectedSpace M]
       exact gradFun_sub_const (I := I) g₀ (u.contMDiff.mdifferentiableAt (by simp)) c
     simp_rw [hgr] at h
     exact h
-  have hgcont : ∀ q : SmoothRiemannianMetric I M, Continuous fun x => q.inner x
-      ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) := by
+  have hgcont : ∀ q : SmoothRiemannianMetric I M, Continuous fun x => energy q x := by
     intro q
     have h := (tangentSectionAction_contMDiff (I := I) (gradG (I := I) q u)
       u.contMDiff).continuous
     refine h.congr fun x => ?_
     exact tangentSectionAction_eq_inner_grad_g (I := I) q u (gradG (I := I) q u) x
-  have hgnn : ∀ (q : SmoothRiemannianMetric I M) (x : M), 0 ≤ q.inner x
-      ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) q u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) :=
+  have hgnn : ∀ (q : SmoothRiemannianMetric I M) (x : M), 0 ≤ energy q x :=
     fun q x => hnn q x _
-  have hcont' : Continuous fun x => g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) := hgcont g
-  have hstep4 : (∫ x, g₀.inner x
-      ((gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g₀ u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ₀) ≤
-      Λ' * ∫ x, g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ₀ := by
+  have hcont' : Continuous fun x => energy g x := hgcont g
+  have hstep4 : (∫ x, energy g₀ x ∂μ₀) ≤
+      Λ' * ∫ x, energy g x ∂μ₀ := by
     rw [← integral_const_mul]
     refine integral_mono (hint g₀ (hgcont g₀)) (hint g₀ (continuous_const.mul hcont'))
       fun x => ?_
-    simp only [grad_g_apply]
+    simp only [energy, grad_g_apply]
     exact inner_gradFun_le_of_le (I := I) g g₀ hΛ'0.le u x (hup x)
-  have hstep5 : (∫ x, g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ₀) ≤
-      D * ∫ x, g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ :=
+  have hstep5 : (∫ x, energy g x ∂μ₀) ≤
+      D * ∫ x, energy g x ∂μ :=
     integral_le_of_volumeDensity (I := I) g g₀ hΛ'0 hdown hcont' (hgnn g)
-  have hJ0 : 0 ≤ ∫ x, g.inner x
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-      ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ :=
+  have hJ0 : 0 ≤ ∫ x, energy g x ∂μ :=
     integral_nonneg (hgnn g)
   have hDP : 0 ≤ D * P := mul_nonneg hD0 hP.le
-  calc (∫ x, u x ^ 2 ∂μ) ≤ D * (P * (Λ' * (D * ∫ x, g.inner x
-        ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ))) := by
+  calc (∫ x, u x ^ 2 ∂μ) ≤ D * (P * (Λ' * (D * ∫ x, energy g x ∂μ))) := by
         refine hstep1.trans (hstep2.trans (mul_le_mul_of_nonneg_left
           (hstep3.trans (mul_le_mul_of_nonneg_left (hstep4.trans
             (mul_le_mul_of_nonneg_left hstep5 hΛ'0.le)) hP.le)) hD0))
-    _ ≤ (D * P * Λ' * D + 1) * ∫ x, g.inner x
-        ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-        ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) ∂μ := by
-        nlinarith
+    _ ≤ (D * P * Λ' * D + 1) * ∫ x, energy g x ∂μ := by
+        simp only [add_mul, one_mul, mul_assoc]
+        exact le_add_of_nonneg_right hJ0
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
 private theorem ΔG_sub_const' (g : SmoothRiemannianMetric I M) {f : M → ℝ}

@@ -56,9 +56,10 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
         SpatialNeck g eps x →
         curvDerivNorm 0 g x ≤ B0 * metricScalarAt g x ∧
         curvDerivNorm 2 g x ≤ B2 * metricScalarAt g x ^ 2 := by
-  let U := neckBuffer (1 : ℝ)
-  let G := roundCylinderMetric.restrictOpen U
-  let K := neckClosedTest (1 : ℝ)
+  let U : TopologicalSpace.Opens NeckCylinder := neckBuffer (1 : ℝ)
+  let G : SmoothRiemannianMetric IC U :=
+    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.roundCylinderMetric.restrictOpen U
+  let K : Set U := neckClosedTest (1 : ℝ)
   have hK : IsCompact K := isCompact_neckClosedTest 1
   obtain ⟨B0, hB0, hb0⟩ :=
     exists_pos_bound_intrinsic_curvature_derivative_on_compact_of_metric_jets
@@ -70,18 +71,24 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
   intro M _ _ _ _ g eps x nk
   let Q := metricScalarAt g x
   have hQ : 0 < Q := nk.Q_pos
+  have heps : eps ≤ 1 / 11 := nk.eps_small.le
   have hinv : (4 : ℝ) ≤ eps⁻¹ := by
     rw [inv_eq_one_div]
     apply (le_div_iff₀ nk.eps_pos).mpr
-    linarith [nk.eps_small]
+    calc
+      4 * eps ≤ 4 * (1 / 11) := mul_le_mul_of_nonneg_left heps (by norm_num)
+      _ ≤ 1 := by norm_num
   have hfit : (1 : ℝ)⁻¹ + 1 ≤ eps⁻¹ := by
-    norm_num
-    linarith
+    calc
+      (1 : ℝ)⁻¹ + 1 = 2 := by norm_num
+      _ ≤ 4 := by norm_num
+      _ ≤ eps⁻¹ := hinv
   have h4 : 4 ≤ ⌈eps⁻¹⌉₊ := by
     exact_mod_cast hinv.trans (Nat.le_ceil eps⁻¹)
   obtain ⟨V, Phi, hPhi, hjets⟩ := nk.exists_neckBuffer_pullback_bound hfit
-  let P := Diffeomorph.pullbackMetricCross (g.restrictOpen V) Phi
-  let gN := scaleMetric Q hQ P
+  let P : SmoothRiemannianMetric IC U :=
+    Diffeomorph.pullbackMetricCross (g.restrictOpen V) Phi
+  let gN : SmoothRiemannianMetric IC U := scaleMetric Q hQ P
   let z : U := ⟨(nk.center, 0), by
     change -(1 : ℝ)⁻¹ - 1 < 0 ∧ 0 < (1 : ℝ)⁻¹ + 1
     norm_num⟩
@@ -94,12 +101,12 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
       (2 : ℝ)⁻¹ * G.inner z v v ≤ gN.inner z v v ∧
         gN.inner z v v ≤ 2 * G.inner z v v := by
     have hhalf : metricDerivNorm 0 gN G G z ≤ 1 / 2 :=
-      (herr 0 (by norm_num)).trans (by linarith [nk.eps_small])
+      (herr 0 (by norm_num)).trans (heps.trans (by norm_num))
     obtain ⟨hl, hu⟩ := inner_bounds_of_metricDerivNorm_le G gN z hhalf v
     have hn := metric_inner_self_nonneg G z v
     have hcoef : (1 : ℝ) - 1 / 2 = (2 : ℝ)⁻¹ := by norm_num
     rw [hcoef] at hl
-    exact ⟨hl, by nlinarith only [hu, hn]⟩
+    exact ⟨hl, hu.trans (mul_le_mul_of_nonneg_right (by norm_num) hn)⟩
   have hcov (a : ℕ) (ha : a ≤ 4) :
       metricCovDerivNorm a gN G z ≤ Real.sqrt 3 + 1 := by
     have hself : metricCovDerivNorm a G G z ≤ Real.sqrt 3 := by
@@ -111,18 +118,17 @@ private theorem exists_spatial_neck_curvature_constants_CXSP :
         rw [covNorm_self_succ]
         exact Real.sqrt_nonneg _
     have herror : metricDerivNorm a gN G G z ≤ 1 :=
-      (herr a ha).trans (by linarith [nk.eps_small])
+      (herr a ha).trans (heps.trans (by norm_num))
     exact (covNorm_le_add a gN G G z).trans (add_le_add hself herror)
   have hnorm (j : ℕ) : curvDerivNorm j gN z =
       Real.sqrt (normSq0S gN z (4 + j) (iterCov gN 4 (metricRm04 gN) j z)) := by
     unfold curvDerivNorm curvDerivNormSq
     rw [curvCovDeriv_normSq_eq]
   have h0 : curvDerivNorm 0 gN z ≤ B0 := by
-    rw [hnorm]
-    exact hb0 gN z hzK hequiv (fun a ha => hcov a (by omega))
+    exact (hnorm 0).trans_le
+      (hb0 gN z hzK hequiv (fun a ha => hcov a (ha.trans (by decide))))
   have h2 : curvDerivNorm 2 gN z ≤ B2 := by
-    rw [hnorm]
-    exact hb2 gN z hzK hequiv (fun a ha => hcov a (by omega))
+    exact (hnorm 2).trans_le (hb2 gN z hzK hequiv hcov)
   have hzmap : (Phi z : M) = x := (hPhi z).trans nk.center_eq
   have htransport (j : ℕ) : curvDerivNorm j gN z =
       curvDerivNorm j g x / (Q * Real.sqrt Q ^ j) := by

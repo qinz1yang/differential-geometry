@@ -155,28 +155,21 @@ private theorem exists_derivativePi_timeL2_lift
         tensorHsInclusion
           (by exact_mod_cast (show n + 1 ≤ n + 2 by omega) :
             ((n + 1 : ℕ) : ℝ) ≤ ((n + 2 : ℕ) : ℝ)) (z t i) := by
-    have hQL := QL.coeFn_compLpL y
-    have hK := K.coeFn_compLpL z
-    change QL.compLpL 2 (timeMeasure T) y = K.compLpL 2 (timeMeasure T) z at hyz
-    rw [hyz] at hQL
-    filter_upwards [hQL, hK] with t hQt hKt
+    filter_upwards [QL.coeFn_compLpL y, K.coeFn_compLpL z] with t hQt hKt
+    have ht : QL (y t) = K (z t) :=
+      hQt.symm.trans
+        ((congrArg (fun v : timeL2 (HsPi g ι (n + 1)) T => v t) hyz).trans hKt)
     intro i
     simpa only [QL, K, derivativePi, inclusionPi, ContinuousLinearMap.piLpMap_apply,
-      tensorHsInclusion_refl_apply] using congrArg (fun v => v i) (hQt.symm.trans hKt)
+      tensorHsInclusion_refl_apply] using congrArg (fun v => v i) ht
   obtain ⟨x, hx⟩ := exists_timeL2_tensorHsInclusion_eq_of_iteratedParameterDerivative_lift
-    g n m (σ := ((n + 1 : ℕ) : ℝ)) le_rfl y z hcompat
+    (ι := ι) g n m (T := T) (σ := ((n + 1 : ℕ) : ℝ)) le_rfl y z hcompat
   have hxJ : (inclusionPi g (show n + 1 + m ≤ n + 2 + m by omega)).compLpL
       2 (timeMeasure T) x = y := hx
   refine ⟨x, hxJ, ?_⟩
   apply inclusionPi_compLpL_injective g (show n + 1 ≤ n + 2 by omega) T
-  have hcomm := DFunLike.congr_fun (derivativePi_compLpL_inclusionPi g n m T) x
-  change (derivativePi g (n + 1) m).compLpL 2 (timeMeasure T)
-      ((inclusionPi g (show n + 1 + m ≤ n + 2 + m by omega)).compLpL
-        2 (timeMeasure T) x) =
-    (inclusionPi g (show n + 1 ≤ n + 2 by omega)).compLpL 2 (timeMeasure T)
-      ((derivativePi g (n + 2) m).compLpL 2 (timeMeasure T) x) at hcomm
-  rw [hxJ] at hcomm
-  exact hcomm.symm.trans hyz
+  exact (DFunLike.congr_fun (derivativePi_compLpL_inclusionPi g n m T) x).symm.trans
+    ((congrArg (QL.compLpL 2 (timeMeasure T)) hxJ).trans hyz)
 
 theorem exists_norm_timeL2_le_max_of_iteratedParameterDerivativeHs
     {ι : Type*} [Fintype ι]

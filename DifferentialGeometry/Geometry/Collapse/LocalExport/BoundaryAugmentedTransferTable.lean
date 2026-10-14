@@ -131,7 +131,7 @@ theorem augmented_plane_dimension_range_BAUGC [DecidableEq ι] [DecidableEq κ]
       LinearMap.range (blockRestrict (V := fun _ : ι ⊕ κ => ℝ²) (s.disjSum Finset.univ) :
         BlockSpace (fun _ : ι ⊕ κ => ℝ²) →ₗ[ℝ] BlockSpace (fun _ : ι ⊕ κ => ℝ²)) := by
   have h := augmented_plane_dimension_BAUGC Kint Φint J Φb Pc hPc s hQ hint hb
-  refine ⟨h.1, fun w hw => ⟨w, h.2 w hw⟩⟩
+  exact And.intro h.1 (fun w hw => LinearMap.mem_range.mpr ⟨w, h.2 w hw⟩)
 
 end Generic
 
@@ -243,8 +243,10 @@ theorem portTable_dimension_BAUGC (hdim : Module.finrank ℝ E = gafStageDim st)
     (z := eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) (Pc (ref ⟨x, hx⟩)) (hOWN _ ha) (Φ.stageTags st)
     (hQ _ ha) ((hM _ ha).differentiable (by norm_num) _)
     (portModel_blocks_differentiableAt_BAUGC st eta row _ _)
-  rw [portTable_plane_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx]
-  exact ⟨h.1.trans hdim, h.2⟩
+  have hplane := portTable_plane_BAUGC Φ st eta row Ψ Kint rpre pre ref href hrpre hpre hx
+  exact ⟨(congrArg (fun P : Submodule ℝ
+      (BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count)) => Module.finrank ℝ P)
+      hplane).trans (h.1.trans hdim), hplane.le.trans h.2⟩
 
 /-- Field `small_pp` of the port table (port (PP-int)). -/
 theorem portTable_small_pp_BAUGC (hM : ∀ a ∈ S.stageCentres_BIF st, ContDiff ℝ 2 (Kint a ∘ Ψ a))

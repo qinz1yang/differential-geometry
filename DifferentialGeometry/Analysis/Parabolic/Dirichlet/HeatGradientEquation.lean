@@ -382,7 +382,7 @@ theorem exists_lp_weak_gradient_equation_of_heat_timeH1
           (hint _ (((hlift hρ).fun_mul (r := 2) (Lp.memLp (Df k))).add
             ((hlift (hdiff hρ v)).fun_mul (r := 2) hF)))
     rw [hLsplit, hDLsplit]
-    linarith
+    rw [hleft, hright, neg_add]
   have hex (k : Fin (Module.finrank ℝ EuN)) :=
     Sobolev.exists_lp_weak_deriv_weighted_divergence Finset.univ hS (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (0, EuclideanSpace.single k 1) (1, 0)

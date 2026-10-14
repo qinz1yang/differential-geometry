@@ -89,11 +89,16 @@ private theorem original_projection_after_regular_source_map
   let s : Set ℂ := Metric.ball (0 : ℂ) 1 ∩ Q ⁻¹' (chartAt E p).source
   have hs : IsOpen s :=
     hQB.continuousOn.isOpen_inter_preimage Metric.isOpen_ball (chartAt E p).open_source
-  obtain ⟨hnorm, N, hNN, hPN, hsplit⟩ :=
+  have hNormalization :
+      P.comp (fderiv ℝ (fun z => extChartAt 𝓘(ℝ, E) p (Q z)) (ψ 0)) =
+          ContinuousLinearMap.id ℝ ℂ ∧
+      ∃ N : E, Qg N N = 1 ∧ P N = 0 ∧
+        ∀ v : E, v = lift (P v) + (Qg N v) • N :=
     chartLeadingPlaneProjection_regular_normalization_and_split G hd3 hs
       (hQB.mono inter_subset_left)
       (fun z hz => hq.conformal_of_extension hQ z hz.1) ⟨hinside, hp⟩
       (fun _ hz => hz.2) hiQ
+  obtain ⟨hnorm, N, hNN, hPN, hsplit⟩ := hNormalization
   refine ⟨?_, N, hNN, hPN, hsplit⟩
   let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (Q z)
   have hdX : DifferentiableAt ℝ X (ψ 0) :=
@@ -224,13 +229,13 @@ theorem actual_morrey_forward_phase_graph_cauchy_data
         MapsTo rOuter S (Metric.ball (0 : ℂ) 1) ∧
         MapsTo (fun y => (r⁻¹ : ℝ) • rOuter y) S (Metric.ball (0 : ℂ) 1) := by
   intro H ψAlt ψOuter UAlt UOuter aOriginal p B Qg P lift
-  have hcancel := actual_morrey_forward_phase_conormal_cancellation G hq aOrig haOrig
-    QOriginal A hQOriginal hA ψ aForward φ hφ hp D hbranch F hFLip hFtrace hFarea
-    t₀ α χ hseam
-  change ∀ x : ℝ, |x| < 1 / 16 → UAlt (x : ℂ) = UOuter (x : ℂ) ∧
-    inwardConormalWithin G UAlt (closedHalfDisk 0 (1 / 4)) (x : ℂ) +
-      tangentSpaceCast 𝓘(ℝ, E) (UOuter (x : ℂ)) (UAlt (x : ℂ))
-        (inwardConormalWithin G UOuter (closedHalfDisk 0 (1 / 4)) (x : ℂ)) = 0 at hcancel
+  have hcancel : ∀ x : ℝ, |x| < 1 / 16 → UAlt (x : ℂ) = UOuter (x : ℂ) ∧
+      inwardConormalWithin G UAlt (closedHalfDisk 0 (1 / 4)) (x : ℂ) +
+        tangentSpaceCast 𝓘(ℝ, E) (UOuter (x : ℂ)) (UAlt (x : ℂ))
+          (inwardConormalWithin G UOuter (closedHalfDisk 0 (1 / 4)) (x : ℂ)) = 0 :=
+    actual_morrey_forward_phase_conormal_cancellation G hq aOrig haOrig
+      QOriginal A hQOriginal hA ψ aForward φ hφ hp D hbranch F hFLip hFtrace hFarea
+      t₀ α χ hseam
   dsimp only at hseam
   rcases hseam with ⟨_, htpos, hα, hχformula, hχsrc, _, _, hχ0, _, _,
     hψAlt, hψOuter, _, _, _, hmapsAlt, hmapsOuter, _, hUAlt, hUOuter,
@@ -278,8 +283,13 @@ theorem actual_morrey_forward_phase_graph_cauchy_data
   have hdψ : DifferentiableAt ℝ ψOuter 0 :=
     (hψOuter.contDiffAt (Metric.isOpen_ball.mem_nhds h0ball)).differentiableAt (by simp)
   have hpChart : QOriginal (ψOuter 0) ∈ (chartAt E p).source := mem_chart_source E p
-  obtain ⟨hP, N, hNN, hPN, hsplit⟩ := original_projection_after_regular_source_map
-    hq hQOriginal hd3 ψOuter hdψ hbijψ hinside hiUOuter p hpChart
+  have hProjection :
+      (P.comp (fderiv ℝ (fun z => extChartAt 𝓘(ℝ, E) p (UOuter z)) 0)).IsInvertible ∧
+      ∃ N : E, Qg N N = 1 ∧ P N = 0 ∧
+        ∀ v : E, v = lift (P v) + (Qg N v) • N :=
+    original_projection_after_regular_source_map
+      hq hQOriginal hd3 ψOuter hdψ hbijψ hinside hiUOuter p hpChart
+  obtain ⟨hP, N, hNN, hPN, hsplit⟩ := hProjection
   let VOuter : Set ℂ := Metric.ball (0 : ℂ) 1 ∩ UOuter ⁻¹' (chartAt E p).source
   let VAlt : Set ℂ := Metric.ball (0 : ℂ) 1 ∩ UAlt ⁻¹' (chartAt E p).source
   have hVO : IsOpen VOuter := hUOuter.continuousOn.isOpen_inter_preimage

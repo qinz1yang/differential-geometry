@@ -343,12 +343,12 @@ theorem tensorFractionalPower_add_apply {g : SmoothRiemannianMetric I M}
         (by ring :
           σ - 2 * (θ + φ) = (σ - 2 * φ) - 2 * θ))
         (tensorFractionalPower (I := I) (M := M) (g := g) (r := r) (s := s) (θ + φ) T) := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [tensorFractionalPower_coeff, tensorFractionalPower_coeff,
-    TensorHs.cast_coeff, tensorFractionalPower_coeff,
-    TensorHs.tensorSobolevWeight_add (I := I) (M := M) i θ φ]
-  ring
+  refine TensorHs.ext (funext fun i => ?_)
+  exact
+    (mul_assoc (tensorSobolevWeight (I := I) (M := M) i θ)
+      (tensorSobolevWeight (I := I) (M := M) i φ) (T.coeff i)).symm.trans
+      (congrArg (fun w : ℝ => w * T.coeff i)
+        (TensorHs.tensorSobolevWeight_add (I := I) (M := M) i θ φ).symm)
 
 def tensorFractionalPowerEquiv {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (θ σ : ℝ) :

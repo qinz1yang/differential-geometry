@@ -285,9 +285,10 @@ private theorem metric_curvature_heat_gauge_iff
           (e x).toContinuousLinearEquiv.toContinuousLinearMap) := by
     intro s hs x
     exact exteriorPower.traceNormalizedCurvatureEndomorphism_pullback_conjugate (T s x) (hT s x) (ι s x) (κ s x) (φ x) (heq s hs x)
-  exact hasDerivWithinAt_selfAdjoint_reaction_heat_conjugate_iff e he
+  have hheat := hasDerivWithinAt_selfAdjoint_reaction_heat_conjugate_iff e he
     (d.exteriorPower 2) (hd.exteriorPower 2) (c.exteriorPower 2) (hc.exteriorPower 2)
     hparallel (g t) Rhat R J t ht hRsmooth hconj
+  exact hheat
 
 theorem hasDerivWithinAt_curvatureOperator_pullback_conjugate_iff
     (g : ℝ → SmoothRiemannianMetric I M)

@@ -930,26 +930,26 @@ private theorem connSpeed_arith
       200 * (n ^ 6 + 1) *
         (P + (1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac)) := by
   have hKnn : (0 : Real) ≤ n ^ 6 + 1 := by positivity
-  have hK1 : (1 : Real) ≤ n ^ 6 + 1 := by have := pow_nonneg hn 6; linarith
-  have hSBnn : (0 : Real) ≤ B₁ + B₃ := by linarith
-  have hWnn : (0 : Real) ≤ Hm + Ac := by linarith
-  have hQ1 : (1 : Real) ≤ (1 + Λ) ^ 2 := by nlinarith [sq_nonneg Λ]
+  have hK1 : (1 : Real) ≤ n ^ 6 + 1 := le_add_of_nonneg_left (pow_nonneg hn 6)
+  have hSBnn : (0 : Real) ≤ B₁ + B₃ := add_nonneg hB₁ hB₃
+  have hWnn : (0 : Real) ≤ Hm + Ac := add_nonneg hHm hAc
+  have hQ1 : (1 : Real) ≤ (1 + Λ) ^ 2 := by nlinarith only [hΛ0, sq_nonneg Λ]
   have hQnn : (0 : Real) ≤ (1 + Λ) ^ 2 := sq_nonneg _
   have hQ'nn : (0 : Real) ≤ (1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac) :=
     mul_nonneg (mul_nonneg hQnn hSBnn) hWnn
   have hprod1 : Ac * B₃ ≤ (1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac) := by
     have h1 : Ac * B₃ ≤ (Hm + Ac) * (B₁ + B₃) :=
-      mul_le_mul (by linarith) (by linarith) hB₃ hWnn
+      mul_le_mul (le_add_of_nonneg_left hHm) (le_add_of_nonneg_left hB₁) hB₃ hWnn
     have h2 : (Hm + Ac) * (B₁ + B₃) ≤
         (1 + Λ) ^ 2 * ((Hm + Ac) * (B₁ + B₃)) :=
       le_mul_of_one_le_left (mul_nonneg hWnn hSBnn) hQ1
     have h3 : (1 + Λ) ^ 2 * ((Hm + Ac) * (B₁ + B₃)) =
         (1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac) := by ring
-    linarith [h3 ▸ h2]
+    exact h1.trans (h3 ▸ h2)
   have hprod2 : Λ ^ 2 * (B₁ * Hm) ≤ (1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac) := by
-    have hΛ2 : Λ ^ 2 ≤ (1 + Λ) ^ 2 := by nlinarith
+    have hΛ2 : Λ ^ 2 ≤ (1 + Λ) ^ 2 := by nlinarith only [hΛ0]
     have h1 : B₁ * Hm ≤ (B₁ + B₃) * (Hm + Ac) :=
-      mul_le_mul (by linarith) (by linarith) hHm hSBnn
+      mul_le_mul (le_add_of_nonneg_right hB₃) (le_add_of_nonneg_right hAc) hHm hSBnn
     have h2 : Λ ^ 2 * (B₁ * Hm) ≤ Λ ^ 2 * ((B₁ + B₃) * (Hm + Ac)) :=
       mul_le_mul_of_nonneg_left h1 (sq_nonneg Λ)
     have h3 : Λ ^ 2 * ((B₁ + B₃) * (Hm + Ac)) ≤
@@ -957,20 +957,21 @@ private theorem connSpeed_arith
       mul_le_mul_of_nonneg_right hΛ2 (mul_nonneg hSBnn hWnn)
     have h4 : (1 + Λ) ^ 2 * ((B₁ + B₃) * (Hm + Ac)) =
         (1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac) := by ring
-    linarith [h4 ▸ h3]
+    exact h2.trans (h4 ▸ h3)
   have hfl : 8 * n ^ 3 * Ac * R2 ≤ 8 * n ^ 3 * Ac * B₃ :=
     mul_le_mul_of_nonneg_left hR2B (by positivity)
-  have hb1 : E1 ≤ 20 * (n ^ 5 * P) + 80 * (n ^ 3 * (Ac * B₃)) := by linarith
+  have hb1 : E1 ≤ 20 * (n ^ 5 * P) + 80 * (n ^ 3 * (Ac * B₃)) := by
+    linarith only [hE1, hX, hD, hfl]
   have hb2 : E2 ≤ 10 * (Λ ^ 2 * (B₁ * Hm)) := by
     have hc1 : Λ ^ 2 * L2 ≤ Λ ^ 2 * (10 * B₁) := mul_le_mul_of_nonneg_left hL2B (sq_nonneg Λ)
     have hc2 : Hm * L1 ≤ Hm * (Λ ^ 2 * (10 * B₁)) :=
       mul_le_mul_of_nonneg_left (le_trans hL1 hc1) hHm
-    linarith
+    linarith only [hE2, hc2]
   have hac : (0 : Real) ≤ Ac * B₃ := mul_nonneg hAc hB₃
   have hs1 : 40 * (n ^ 5 * P) ≤ 200 * ((n ^ 6 + 1) * P) := by
     have h1 : n ^ 5 * P ≤ (n ^ 6 + 1) * P := mul_le_mul_of_nonneg_right hp5 hP
     have h2 : (0 : Real) ≤ (n ^ 6 + 1) * P := mul_nonneg hKnn hP
-    linarith
+    linarith only [h1, h2]
   have hs2 : 160 * (n ^ 3 * (Ac * B₃)) ≤
       160 * ((n ^ 6 + 1) * ((1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac))) := by
     have h1 : n ^ 3 * (Ac * B₃) ≤ (n ^ 6 + 1) * (Ac * B₃) :=
@@ -978,7 +979,7 @@ private theorem connSpeed_arith
     have h2 : (n ^ 6 + 1) * (Ac * B₃) ≤
         (n ^ 6 + 1) * ((1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac)) :=
       mul_le_mul_of_nonneg_left hprod1 hKnn
-    linarith
+    linarith only [h1, h2]
   have hs3 : 20 * (Λ ^ 2 * (B₁ * Hm)) ≤
       40 * ((n ^ 6 + 1) * ((1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac))) := by
     have h1 : Λ ^ 2 * (B₁ * Hm) ≤ (1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac) := hprod2
@@ -987,13 +988,13 @@ private theorem connSpeed_arith
       le_mul_of_one_le_left hQ'nn hK1
     have h3 : (0 : Real) ≤ (n ^ 6 + 1) * ((1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac)) :=
       mul_nonneg hKnn hQ'nn
-    linarith
+    linarith only [h1, h2, h3]
   have hexp : 200 * (n ^ 6 + 1) *
         (P + (1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac)) =
       200 * ((n ^ 6 + 1) * P) +
         200 * ((n ^ 6 + 1) * ((1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac))) := by ring
   rw [hexp]
-  linarith
+  linarith only [hb1, hb2, hs1, hs2, hs3]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem normSq0S_sub_le (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
@@ -1159,7 +1160,8 @@ theorem connSpeedLow_normSq_le
           (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₂ nablaRic₂ t x i j k)))
       ≤ 10 * B₁ := by
     rw [hT₂]
-    exact le_trans (hamiltonConnectionDifferenceCombination_norm_sq_le (I := I) (g₁ t) _) (by linarith)
+    exact le_trans (hamiltonConnectionDifferenceCombination_norm_sq_le (I := I) (g₁ t) _)
+      (mul_le_mul_of_nonneg_left hB₁ (by norm_num))
   rw [← metricDiffSq_def (I := I) (g₁ t) (g₂ t) x] at hd1
   have htrace := nablaRicDiff_trace_le (I := I) (g₁ t) (g₂ t) S hS Ric₁ Ric₂ hRic₁ hRic₂ x
   have hnnn : (0 : Real) ≤ (Module.finrank Real E : Real) := by positivity
@@ -1173,8 +1175,8 @@ theorem connSpeedLow_normSq_le
       · rw [ha0]; norm_num
       · rw [zero_pow (by omega : a ≠ 0)]; norm_num
     · have hn1 : (1 : Real) ≤ (Module.finrank Real E : Real) := by exact_mod_cast hpos
-      have := pow_le_pow_right₀ hn1 ha
-      linarith
+      exact (pow_le_pow_right₀ hn1 ha).trans
+        (le_add_of_nonneg_right (show (0 : Real) ≤ 1 by norm_num))
   exact connSpeed_arith hnnn (nablaRmDiffSq_nonneg (I := I) (g₁ t) S x)
     (normSq0S_nonneg (I := I) (g₁ t) x 2 _) (normSq0S_nonneg (I := I) (g₁ t) x 3 _)
     (le_trans (normSq0S_nonneg (I := I) (g₁ t) x 3 _) hB₁)

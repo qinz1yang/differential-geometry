@@ -105,7 +105,8 @@ theorem eventually_exists_poleEndpoint_redLength_chart_upper_contacts
   have hbound := mul_lt_mul_of_pos_left hlap hrho
   have hcancel : rho * (epsilon / rho) = epsilon :=
     mul_div_cancel₀ epsilon (ne_of_gt hrho)
-  dsimp only [g, f, y, rho] at hbound hcancel ⊢
-  nlinarith
+  rw [mul_add, hcancel] at hbound
+  dsimp only [g, f, y, rho] at hbound ⊢
+  exact (sub_le_sub_right (le_of_lt hbound) _).trans_eq (add_sub_right_comm _ _ _)
 
 end DifferentialGeometry.CheegerGromovCompactness

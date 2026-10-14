@@ -315,7 +315,7 @@ theorem exists_local_dirichlet_heat_solution_with_interior_h2
     intro htm z
     rw [ht htm z, hft, inner_sub_left]
     change _ - inner ℝ (A t) (J z) + inner ℝ (f₀ t) (J z) = _
-    ring
+    exact (sub_add_eq_add_sub _ _ _).trans (add_sub_assoc _ _ _)
   refine ⟨w, V, U, hcont, hinit, hfield, hpoint, heq', ?_⟩
   intro α Ω Ω₀ hΩ hΩc hΩs hΩ₀ hΩ₀c hΩ₀Ω c d hc hd
   exact exists_local_second_weak_derivative_of_heat_timeH1 hG hT.le hreg q

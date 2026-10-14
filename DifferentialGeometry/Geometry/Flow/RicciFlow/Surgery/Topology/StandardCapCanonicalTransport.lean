@@ -39,26 +39,25 @@ theorem CanonicalWitness.exists_backward_window_or_isCompact_connectedComponent
     rw [← whole]
     cases data with
     | sphere F hs ht =>
-      have hc : IsCompact (F.toPartialEquiv '' F.source) := by
-        rw [hs]
-        exact isCompact_univ.image_of_continuousOn (hs ▸ F.contMDiffOn_toFun.continuousOn)
-      rwa [F.toPartialEquiv.image_source_eq_target, ht] at hc
+      have hsource : IsCompact F.source := hs.symm ▸ isCompact_univ
+      have hc : IsCompact (F.toPartialEquiv '' F.source) :=
+        hsource.image_of_continuousOn F.contMDiffOn_toFun.continuousOn
+      exact ht ▸ F.toPartialEquiv.image_source_eq_target ▸ hc
     | projective Z _ F hs ht =>
-      have hc : IsCompact (F.toPartialEquiv '' F.source) := by
-        rw [hs]
-        exact isCompact_univ.image_of_continuousOn (hs ▸ F.contMDiffOn_toFun.continuousOn)
-      rwa [F.toPartialEquiv.image_source_eq_target, ht] at hc
+      have hsource : IsCompact F.source := hs.symm ▸ isCompact_univ
+      have hc : IsCompact (F.toPartialEquiv '' F.source) :=
+        hsource.image_of_continuousOn F.contMDiffOn_toFun.continuousOn
+      exact ht ▸ F.toPartialEquiv.image_source_eq_target ▸ hc
   | round whole data =>
     right
     rw [← whole]
     let _ := data.topology
     let _ := data.charted
     let _ := data.compact
-    have hc : IsCompact (data.map.toPartialEquiv '' data.map.source) := by
-      rw [data.source_eq]
-      exact isCompact_univ.image_of_continuousOn
-        (data.source_eq ▸ data.map.contMDiffOn_toFun.continuousOn)
-    rwa [data.map.toPartialEquiv.image_source_eq_target, data.target_eq] at hc
+    have hsource : IsCompact data.map.source := data.source_eq.symm ▸ isCompact_univ
+    have hc : IsCompact (data.map.toPartialEquiv '' data.map.source) :=
+      hsource.image_of_continuousOn data.map.contMDiffOn_toFun.continuousOn
+    exact data.target_eq ▸ data.map.toPartialEquiv.image_source_eq_target ▸ hc
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

@@ -58,6 +58,30 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
+private theorem isOpen_norm_lt_on_R74 {A B : Type*} [TopologicalSpace A]
+    [NormedAddCommGroup B] (s : Set A) (f : A → B) (r : ℝ)
+    (hs : IsOpen s) (hf : ContinuousOn f s) : IsOpen {p | p ∈ s ∧ ‖f p‖ < r} := by
+  convert hf.isOpen_inter_preimage hs (isOpen_ball (x := (0 : B)) (ε := r)) using 1
+  ext p
+  simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_ball_zero_iff]
+
+private theorem isOpen_abs_lt_on_R74 {A : Type*} [TopologicalSpace A]
+    (s : Set A) (f : A → ℝ) (r : ℝ) (hs : IsOpen s) (hf : ContinuousOn f s) :
+    IsOpen {p | p ∈ s ∧ |f p| < r} := by
+  convert hf.isOpen_inter_preimage hs (isOpen_Ioo (a := -r) (b := r)) using 1
+  ext p
+  simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Ioo, abs_lt]
+
+private theorem isOpen_abs_lt_height_on_R74 {A : Type*} [TopologicalSpace A]
+    (s : Set A) (f h : A → ℝ) (r t : ℝ) (hs : IsOpen s)
+    (hf : ContinuousOn f s) (hh : Continuous h) :
+    IsOpen {p | p ∈ s ∧ |f p| < r ∧ h p < t} := by
+  have ho := (isOpen_abs_lt_on_R74 s f r hs hf).inter ((isOpen_Iio (a := t)).preimage hh)
+  convert ho using 1
+  ext p
+  simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Iio]
+  exact and_assoc.symm
+
 variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -74,36 +98,25 @@ theorem isOpen_gafStageDomain5_R74 (P : LocalChartPackets X g hmetric ρ hρ Λ 
         p ∈ ball j.1 (200 * ρ j.1) ∧ ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 5}
     rw [ofPred_exists]
     refine isOpen_iUnion fun j => ?_
-    have h := (cgpCircleCoord_contMDiffOn P.toLocalChartFamily
-      ((Set.Finite.mem_toFinset _).mp j.2)).continuousOn.isOpen_inter_preimage isOpen_ball
-      (isOpen_ball (x := (0 : ℝ²)) (ε := 5))
-    convert h using 1
-    ext p
-    simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_ball_zero_iff]
-    rfl
+    exact isOpen_norm_lt_on_R74 _ _ _ isOpen_ball
+      (cgpCircleCoord_contMDiffOn P.toLocalChartFamily
+        ((Set.Finite.mem_toFinset _).mp j.2)).continuousOn
   · change IsOpen {p | ∃ j : P.edge.finite_centres.toFinset, p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
         |P.edge.coord j.1 p| < 5 * Δ ∧ cgpHeight P.toLocalChartFamily p < 5 * Δ}
     rw [ofPred_exists]
     refine isOpen_iUnion fun j => ?_
-    have h := ((P.edge.contMDiffOn_coord ((Set.Finite.mem_toFinset _).mp j.2)
-      ).continuousOn.isOpen_inter_preimage isOpen_ball
-      (isOpen_Ioo (a := -(5 * Δ)) (b := 5 * Δ))).inter
-      ((isOpen_Iio (a := 5 * Δ)).preimage (continuous_cgpHeight P.toLocalChartFamily))
-    convert h using 1
-    ext p
-    simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Ioo, mem_Iio, abs_lt]
-    tauto
+    exact isOpen_abs_lt_height_on_R74 _ _ _ _ _ isOpen_ball
+      (P.edge.contMDiffOn_coord ((Set.Finite.mem_toFinset _).mp j.2)).continuousOn
+      (continuous_cgpHeight P.toLocalChartFamily)
   · change IsOpen {p | ∃ j : P.slim.finite_centres.toFinset, p ∈ ball j.1 (1000000 * Δ * ρ j.1) ∧
         |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 5 * (10 ^ 5 * Δ)}
     rw [ofPred_exists]
     refine isOpen_iUnion fun j => ?_
-    have h := ((P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).contMDiffOn_coord
-      ).continuousOn.isOpen_inter_preimage isOpen_ball
-      (isOpen_Ioo (a := -(5 * (10 ^ 5 * Δ))) (b := 5 * (10 ^ 5 * Δ)))
-    convert h using 1
-    · ext p
-      simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Ioo, abs_lt]
-      norm_num
+    apply isOpen_abs_lt_on_R74 _ _ _ isOpen_ball
+    have hf := (P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).contMDiffOn_coord.continuousOn
+    have hr : (10 : ℝ) ^ 6 = 1000000 := by norm_num
+    rw [hr] at hf
+    exact hf
 
 /-- D74-2 rows 1–2 (charts): the bases of dimensions `2, 1, 1` in chart form for given chart
 families, and the native patches parametrized by the same charts. -/

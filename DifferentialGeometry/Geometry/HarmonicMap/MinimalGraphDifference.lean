@@ -849,10 +849,11 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_two_graphs_hei
       ∀ y ∈ e₁.target,
         (H y (J₁ y)).PosDef ∧ (A y (J₁ y)).PosDef ∧
         A y (J₁ y) = Real.sqrt (H y (J₁ y)).det • (H y (J₁ y))⁻¹ ∧
-        P y (J₁ y) (fderiv ℝ (fderiv ℝ h₁) y) = 0 :=
-    graph_single_sheet_jet_equation (E := E) (M := M) g
-      hs hU hconformal htension (a := a) (p := p) hchart (b := b) N
-      hunit hprojN hsplit e₁ he₁source he₁ he₁inverse
+        P y (J₁ y) (fderiv ℝ (fderiv ℝ h₁) y) = 0 := by
+    with_reducible
+      exact graph_single_sheet_jet_equation (E := E) (M := M) g
+        hs hU hconformal htension (a := a) (p := p) hchart (b := b) N
+        hunit hprojN hsplit e₁ he₁source he₁ he₁inverse
   have hsheet₂ :
       ContDiffOn ℝ ∞ h₂ e₂.target ∧
       (∀ y ∈ e₂.target, Y y (J₂ y) = X (e₂.symm y)) ∧
@@ -861,10 +862,11 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_two_graphs_hei
       ∀ y ∈ e₂.target,
         (H y (J₂ y)).PosDef ∧ (A y (J₂ y)).PosDef ∧
         A y (J₂ y) = Real.sqrt (H y (J₂ y)).det • (H y (J₂ y))⁻¹ ∧
-        P y (J₂ y) (fderiv ℝ (fderiv ℝ h₂) y) = 0 :=
-    graph_single_sheet_jet_equation (E := E) (M := M) g
-      hs hU hconformal htension (a := a) (p := p) hchart (b := b) N
-      hunit hprojN hsplit e₂ he₂source he₂ he₂inverse
+        P y (J₂ y) (fderiv ℝ (fderiv ℝ h₂) y) = 0 := by
+    with_reducible
+      exact graph_single_sheet_jet_equation (E := E) (M := M) g
+        hs hU hconformal htension (a := a) (p := p) hchart (b := b) N
+        hunit hprojN hsplit e₂ he₂source he₂ he₂inverse
   obtain ⟨hh₁, hgraph₁, hinv₁, hA₁, hEnd₁⟩ := hsheet₁
   obtain ⟨hh₂, hgraph₂, hinv₂, hA₂, hEnd₂⟩ := hsheet₂
   have hh₁O := hh₁.mono hO₁

@@ -1270,6 +1270,49 @@ open DifferentialGeometry.Geometry.Curvature
 variable {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
+private theorem timeL2_piLp_of_coordinate_lifts
+    {α X Y : Type*} [Fintype α]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (T : ℝ) (P : X →L[ℝ] Y)
+    (b : ℝ → PiLp 2 (fun _ : α => Y)) (A : α → ℝ) (B : ℝ)
+    (h : ∀ j : α, ∃ v : timeL2 X T,
+      (fun t => P (v t)) =ᵐ[timeMeasure T] (fun t => b t j) ∧ ‖v‖ ≤ A j * B) :
+    ∃ b₂ : timeL2 (PiLp 2 (fun _ : α => X)) T,
+      (fun t => (ContinuousLinearMap.piLpMap 2 fun _ : α => P) (b₂ t)) =ᵐ[timeMeasure T] b ∧
+      ‖b₂‖ ≤ (∑ j, A j) * B := by
+  classical
+  obtain ⟨v, hvall⟩ := Classical.axiomOfChoice h
+  have hv (j : α) := (hvall j).1
+  have hvnorm (j : α) := (hvall j).2
+  let e₂ := Lp.piLpEquiv (𝕜 := ℝ) (X := fun _ : α => X) (timeMeasure T)
+  let vpi : PiLp 2 (fun _ : α => timeL2 X T) := WithLp.toLp 2 v
+  let b₂ := e₂.symm vpi
+  have hb₂ : ∀ᵐ t ∂timeMeasure T, ∀ j, b₂ t j = v j t := by
+    filter_upwards [Lp.piLpEquiv_symm_apply (𝕜 := ℝ) (timeMeasure T) vpi] with t ht
+    intro j
+    exact congrArg (fun z : PiLp 2 (fun _ : α => X) => z j) ht
+  have hb₂norm : ‖b₂‖ ≤ ∑ j, ‖v j‖ := by
+    change ‖e₂.symm vpi‖ ≤ _
+    rw [e₂.symm.norm_map]
+    have hs : vpi = ∑ j, PiLp.single 2 j (v j) := by
+      apply PiLp.ext
+      intro j
+      simp [vpi]
+    rw [hs]
+    simpa only [PiLp.norm_single] using norm_sum_le Finset.univ
+      (fun j : α => (PiLp.single 2 j (v j) : PiLp 2 (fun _ : α => timeL2 X T)))
+  refine ⟨b₂, ?_, hb₂norm.trans ?_⟩
+  · filter_upwards [hb₂, Filter.eventually_all.mpr hv] with t ht hvt
+    apply PiLp.ext
+    intro j
+    change P (b₂ t j) = b t j
+    rw [ht j]
+    exact hvt j
+  · calc
+      ∑ j, ‖v j‖ ≤ ∑ j, A j * B := Finset.sum_le_sum (fun j _ => hvnorm j)
+      _ = (∑ j, A j) * B := (Finset.sum_mul _ _ _).symm
+
 private theorem scalarVectorTimeCoefficients_reaction_h2_norm_le
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
@@ -1304,9 +1347,11 @@ private theorem scalarVectorTimeCoefficients_reaction_h2_norm_le
         ‖b₂‖ ≤ A * (Real.sqrt T + ‖field‖) := by
   classical
   intro J K
-  choose A hA hc using fun j : Fin n =>
+  obtain ⟨A, hAall⟩ := Classical.axiomOfChoice (fun j : Fin n =>
     circle_timeL2_h2_composition_norm_le g₀ f₀ (fun z => G z j)
-      (contDiffOn_pi.mp hG j) hS hK hKS R
+      (contDiffOn_pi.mp hG j) hS hK hKS R)
+  have hA (j : Fin n) : 0 ≤ A j := (hAall j).1
+  have hc (j : Fin n) := (hAall j).2
   refine ⟨∑ j, A j, Finset.sum_nonneg (fun j _ => hA j), ?_⟩
   intro T hT1 hT field w q hw hu₀ hwu hbound hRange hBound
   let b := fun t => extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le (ScalarVectorTimeCoefficients.reaction C) t (J (w t))
@@ -1340,37 +1385,9 @@ private theorem scalarVectorTimeCoefficients_reaction_h2_norm_le
   have hj (j : Fin n) := hc j T hT1 field w (fun t => b t j)
     (memLp_of_continuousOn ((PiLp.continuous_apply 2 (fun _ : Fin n => TensorHs g₀ 0 0 1) j).comp_continuousOn hb)).aestronglyMeasurable
     hwu hRange hBound (heval j)
-  choose v hv hvnorm using hj
-  let e₂ := Lp.piLpEquiv (𝕜 := ℝ)
-    (X := fun _ : Fin n => TensorHs g₀ 0 0 2) (timeMeasure T)
-  let vpi : PiLp 2 (fun _ : Fin n => timeL2 (TensorHs g₀ 0 0 2) T) := WithLp.toLp 2 v
-  let b₂ := e₂.symm vpi
-  have hb₂ : ∀ᵐ t ∂timeMeasure T, ∀ j, b₂ t j = v j t := by
-    filter_upwards [Lp.piLpEquiv_symm_apply (𝕜 := ℝ) (timeMeasure T) vpi] with t ht
-    intro j
-    exact congrArg (fun z : PiLp 2 (fun _ : Fin n => TensorHs g₀ 0 0 2) => z j) ht
-  have hb₂norm : ‖b₂‖ ≤ ∑ j, ‖v j‖ := by
-    change ‖e₂.symm vpi‖ ≤ _
-    rw [e₂.symm.norm_map]
-    have hs : vpi = ∑ j, PiLp.single 2 j (v j) := by
-      apply PiLp.ext
-      intro j
-      simp [vpi]
-    rw [hs]
-    simpa only [PiLp.norm_single] using norm_sum_le Finset.univ
-      (fun j : Fin n => (PiLp.single 2 j (v j) :
-        PiLp 2 (fun _ : Fin n => timeL2 (TensorHs g₀ 0 0 2) T)))
-  refine ⟨b₂, ?_, hb₂norm.trans ?_⟩
-  · filter_upwards [hb₂, Filter.eventually_all.mpr hv] with t ht hvt
-    apply PiLp.ext
-    intro j
-    change tensorHsInclusion (by norm_num : (1 : ℝ) ≤ 2) (b₂ t j) = b t j
-    rw [ht j]
-    exact hvt j
-  · calc
-      ∑ j, ‖v j‖ ≤ ∑ j, A j * (Real.sqrt T + ‖field‖) :=
-        Finset.sum_le_sum (fun j _ => hvnorm j)
-      _ = (∑ j, A j) * (Real.sqrt T + ‖field‖) := (Finset.sum_mul _ _ _).symm
+  exact timeL2_piLp_of_coordinate_lifts T
+    (tensorHsInclusion (g := g₀) (r := 0) (s := 0) (by norm_num : (1 : ℝ) ≤ 2))
+    b A (Real.sqrt T + ‖field‖) hj
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

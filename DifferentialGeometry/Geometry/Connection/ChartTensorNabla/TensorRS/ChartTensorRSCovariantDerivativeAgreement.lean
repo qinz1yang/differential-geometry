@@ -168,6 +168,341 @@ private lemma chartTensor0SSlotCorrection_partialEval_eq_chartTensorRSOutputSlot
     α_input m]
   rfl
 
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
+    [T2Space M] [BoundarylessManifold I M] in
+private lemma tensorRSChartESectionRepr_pull_differentiableAt
+    (r s : ℕ) (α : M) (T : Π b' : M, TensorRSSpace r s I b')
+    {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
+    (hT_at :
+      letI _h_top : TopologicalSpace
+          (TotalSpace (TensorRSModel r s ℝ E)
+            (fun x : M => TensorRSSpace r s I x)) :=
+        tensorRSBundleTopology r s
+      MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
+        (fun b' : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+          (E := fun x : M => TensorRSSpace r s I x) b' (T b')) b) :
+    DifferentiableAt ℝ
+      (tensorRSChartESectionRepr (I := I) r s α T ∘ (extChartAt I α).symm)
+      (extChartAt I α b) := by
+  classical
+  let _h_top : TopologicalSpace
+      (TotalSpace (TensorRSModel r s ℝ E)
+        (fun x : M => TensorRSSpace r s I x)) :=
+    tensorRSBundleTopology r s
+  let _h_fib : FiberBundle (TensorRSModel r s ℝ E)
+      (fun x : M => TensorRSSpace r s I x) :=
+    tensorRSBundleFiber r s
+  set e := trivializationAt (TensorRSModel r s ℝ E)
+    (fun y : M => TensorRSSpace r s I y) α with he_def
+  have hb_base_rs : b ∈ e.baseSet := by
+    change b ∈ ((trivializationAt (Tensor0SModel r ℝ E)
+        (fun y : M => Tensor0SSpace r I y) α).baseSet) ∩
+      ((trivializationAt (Tensor0SModel s ℝ E)
+        (fun y : M => Tensor0SSpace s I y) α).baseSet)
+    refine ⟨?_, ?_⟩
+    · change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
+      exact chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
+    · change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
+      exact chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
+  have hα_repr_diff : MDifferentiableAt I 𝓘(ℝ, TensorRSModel r s ℝ E)
+      (fun b' : M => (e ⟨b', T b'⟩).2) b :=
+    (Trivialization.mdifferentiableAt_section_iff (IB := I)
+      (e := e) T hb_base_rs).mp hT_at
+  have hα_repr_eq : ∀ {b' : M}, b' ∈ e.baseSet →
+      (e ⟨b', T b'⟩).2 =
+        tensorRSChartESectionRepr (I := I) r s α T b' := by
+    intro b' hb'
+    unfold tensorRSChartESectionRepr
+    have hcoe := e.coe_linearMapAt_of_mem (R := ℝ) (b := b') hb'
+    have happ := congrFun hcoe (T b')
+    exact happ.symm
+  have hbase_open : IsOpen e.baseSet := e.open_baseSet
+  have hbase_nhds : e.baseSet ∈ 𝓝 b := hbase_open.mem_nhds hb_base_rs
+  have h_funeq :
+      tensorRSChartESectionRepr (I := I) r s α T =ᶠ[𝓝 b]
+      (fun b' : M => (e ⟨b', T b'⟩).2) := by
+    filter_upwards [hbase_nhds] with b' hb' using (hα_repr_eq hb').symm
+  have hrepr_α_diff : MDifferentiableAt I 𝓘(ℝ, TensorRSModel r s ℝ E)
+      (tensorRSChartESectionRepr (I := I) r s α T) b :=
+    hα_repr_diff.congr_of_eventuallyEq h_funeq
+  have hb_source : b ∈ (chartAt H α).source :=
+    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
+  have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
+    chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
+  have hpb := mdifferentiableAt_iff_source_of_mem_source (I := I)
+    (E' := TensorRSModel r s ℝ E) (I' := 𝓘(ℝ, TensorRSModel r s ℝ E)) (x := α)
+    (f := tensorRSChartESectionRepr (I := I) r s α T) hb_source
+  have hwithin := hpb.mp hrepr_α_diff
+  have htgt_subset : (extChartAt I α).target ⊆ range I :=
+    extChartAt_target_subset_range α
+  have hint_open : IsOpen (interior ((extChartAt I α).target : Set E)) :=
+    isOpen_interior
+  have hrange_nhds : range I ∈ 𝓝 (extChartAt I α b) :=
+    Filter.mem_of_superset (hint_open.mem_nhds hb_int)
+      (interior_subset.trans htgt_subset)
+  rw [mdifferentiableWithinAt_iff_differentiableWithinAt] at hwithin
+  exact hwithin.differentiableAt hrange_nhds
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
+    [T2Space M] [BoundarylessManifold I M] in
+private lemma chartTensor0SCovariantDerivative_partialEval_parallel_apply
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
+    (T : Π b' : M, TensorRSSpace r s I b')
+    (X : Π b' : M, TangentSpace I b')
+    {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
+    (α_input : Tensor0SSpace r I b)
+    (hT_pull : DifferentiableAt ℝ
+      (tensorRSChartESectionRepr (I := I) r s α T ∘ (extChartAt I α).symm)
+      (extChartAt I α b))
+    (hPartialEval_at : TensorSectionMDiffAt (I := I) s
+      (tensorPartialEval (I := I) (M := M) r s T
+        (chartTensor0SParallelExtend (I := I) r α b α_input)) b)
+    (m : Fin s → TangentSpace I b) :
+    Tensor0SSpace.eval
+      (chartTensor0SCovariantDerivative (I := I) s g α
+        (tensorPartialEval (I := I) (M := M) r s T
+          (chartTensor0SParallelExtend (I := I) r α b α_input)) X b) m =
+    Tensor0SSpace.eval
+      (tensorRSIntrinsicChartCLM (I := I) r s α T b (X b) α_input) m
+    - ∑ l : Fin s,
+        Tensor0SSpace.eval
+          (chartTensorRSOutputSlotCorrection (I := I) r s g α T X b l
+            α_input) m := by
+  classical
+  let w : Π b' : M, Tensor0SSpace r I b' :=
+    chartTensor0SParallelExtend (I := I) r α b α_input
+  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
+  rcases s with _ | n
+  · simp only [Finset.sum_empty, Finset.univ_eq_empty, sub_zero]
+    have hm_empty : m = fun i : Fin 0 => Fin.elim0 i := by
+      funext i; exact i.elim0
+    rw [hm_empty]
+    rw [chartTensor0SCovariantDerivative_zero_apply (I := I) g α
+        (tensorPartialEval (I := I) (M := M) r 0 T w) X b
+        (fun i : Fin 0 => Fin.elim0 i)]
+    have hCurryFactor :=
+      tensorRSIntrinsicChartCLM_factor
+        (I := I) r 0 α T (b := b) hb α_input hT_pull X
+    have hRank0_raw :=
+      tensor0SIntrinsicChartCLM_zero_apply_empty_eq_mfderiv
+        (I := I) α (tensorPartialEval (I := I) (M := M) r 0 T w)
+        hb hPartialEval_at (X b)
+    rw [← hRank0_raw]
+    rw [hCurryFactor]
+  · rw [chartTensor0SCovariantDerivative_succ_apply (I := I) n g α
+        (tensorPartialEval (I := I) (M := M) r (n + 1) T w) X b m]
+    have hCurryFactor :=
+      tensorRSIntrinsicChartCLM_factor
+        (I := I) r (n + 1) α T (b := b) hb α_input hT_pull X
+    have hCurryFactor_at_m :
+        Tensor0SSpace.eval
+          (tensor0SIntrinsicChartCLM (I := I) (n + 1) α
+            (tensorPartialEval (I := I) (M := M) r (n + 1) T w) b
+            (X b)) m =
+        Tensor0SSpace.eval
+          (tensorRSIntrinsicChartCLM (I := I) r (n + 1) α T b (X b)
+            α_input) m := by
+      have hCurryFactor_w :
+          tensorRSIntrinsicChartCLM (I := I) r (n + 1) α T b (X b)
+              α_input =
+            tensor0SIntrinsicChartCLM (I := I) (n + 1) α
+              (tensorPartialEval (I := I) (M := M) r (n + 1) T w) b
+              (X b) := by
+        exact hCurryFactor
+      exact congrArg (fun A : Tensor0SSpace (n + 1) I b =>
+        Tensor0SSpace.eval A m) hCurryFactor_w.symm
+    rw [hCurryFactor_at_m]
+    have h_slot_l_id : ∀ l : Fin (n + 1),
+        Tensor0SSpace.eval
+          (chartTensor0SSlotCorrection (I := I) (n + 1) g α
+            (tensorPartialEval (I := I) (M := M) r (n + 1) T w)
+            X b l) m =
+        Tensor0SSpace.eval
+          (chartTensorRSOutputSlotCorrection (I := I) r (n + 1) g α T
+            X b l α_input) m := fun l =>
+      chartTensor0SSlotCorrection_partialEval_eq_chartTensorRSOutputSlotCorrection
+        (I := I) (M := M) r (n + 1) g α T X (b := b) hb_base
+        α_input l m
+    have h_slot_sum :
+        (∑ l : Fin (n + 1),
+            Tensor0SSpace.eval
+              (chartTensor0SSlotCorrection (I := I) (n + 1) g α
+                (tensorPartialEval (I := I) (M := M) r (n + 1) T w)
+                X b l) m) =
+        ∑ l : Fin (n + 1),
+          Tensor0SSpace.eval
+            (chartTensorRSOutputSlotCorrection (I := I) r (n + 1) g α T
+              X b l α_input) m :=
+      Finset.sum_congr rfl (fun l _ => h_slot_l_id l)
+    rw [h_slot_sum]
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private lemma chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
+    (T : Π b' : M, TensorRSSpace r s I b')
+    (X : Π b' : M, TangentSpace I b')
+    {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
+    (hT_at :
+      letI _h_top : TopologicalSpace
+          (TotalSpace (TensorRSModel r s ℝ E)
+            (fun x : M => TensorRSSpace r s I x)) :=
+        tensorRSBundleTopology r s
+      MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
+        (fun b' : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
+          (E := fun x : M => TensorRSSpace r s I x) b' (T b')) b)
+    (hX_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+      (fun b' : M => TotalSpace.mk' E
+        (E := fun x : M => TangentSpace I x) b' (X b')) b) :
+    chartTensorRSCovariantDerivative (I := I) r s g α T X b =
+      TensorRSNabla.tensorRSCovariantDerivative I M r s
+        (LeviCivita (I := I) g) T b (X b) := by
+  classical
+  let _h_top : TopologicalSpace
+      (TotalSpace (TensorRSModel r s ℝ E)
+        (fun x : M => TensorRSSpace r s I x)) :=
+    tensorRSBundleTopology r s
+  let _h_fib : FiberBundle (TensorRSModel r s ℝ E)
+      (fun x : M => TensorRSSpace r s I x) :=
+    tensorRSBundleFiber r s
+  have hT_pull :
+      DifferentiableAt ℝ
+        (tensorRSChartESectionRepr (I := I) r s α T ∘ (extChartAt I α).symm)
+        (extChartAt I α b) :=
+    tensorRSChartESectionRepr_pull_differentiableAt (I := I) r s α T hb hT_at
+  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
+  apply ContinuousLinearMap.ext
+  intro α_input
+  let w : Π b' : M, Tensor0SSpace r I b' :=
+    chartTensor0SParallelExtend (I := I) r α b α_input
+  have hw_at :
+      MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E))
+        (fun y : M => TotalSpace.mk' (Tensor0SModel r ℝ E)
+          (E := fun z : M => Tensor0SSpace r I z) y (w y)) b :=
+    chartTensor0SParallelExtend_mdifferentiableAt (I := I) r α hb α_input
+  have hwb_eq : w b = α_input :=
+    chartTensor0SParallelExtend_at_self (I := I) r α (b := b) hb_base α_input
+  have hPartialEval_at : TensorSectionMDiffAt (I := I) s
+      (tensorPartialEval (I := I) (M := M) r s T w) b :=
+    tensorSectionMDiffAt_tensorPartialEval (I := I) r s α T hb α_input
+      hT_at
+  have hRHS_psi :=
+    TensorRSNabla.tensorRSCovariantDerivative_apply_of_mdifferentiableAt
+      (I := I) (M := M) r s (LeviCivita (I := I) g) T w X
+      (x := b) hT_at hw_at hX_at
+  rw [hwb_eq] at hRHS_psi
+  rw [hRHS_psi]
+  have hpartialEval_def :
+      (fun y : M =>
+        (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from T y)
+          (w y)) =
+        tensorPartialEval (I := I) (M := M) r s T w := by
+    funext y; rfl
+  rw [hpartialEval_def]
+  have hLayerB_first :
+      Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
+        (tensorPartialEval (I := I) (M := M) r s T w) b (X b) =
+      chartTensor0SCovariantDerivative (I := I) s g α
+        (tensorPartialEval (I := I) (M := M) r s T w) X b := by
+    rcases s with _ | n
+    · exact (chartTensor0SCovariantDerivative_eq_abstract_zero (I := I) g α
+            (tensorPartialEval (I := I) (M := M) r 0 T w) X (b := b)).symm
+    · exact (chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
+            (I := I) (M := M) g α n
+            (tensorPartialEval (I := I) (M := M) r (n + 1) T w)
+            X hb hPartialEval_at hX_at).symm
+  rw [hLayerB_first]
+  have hLayerB_second :
+      Tensor0SNabla.tensor0SCovariantDerivative I M r (LeviCivita (I := I) g) w b
+        (X b) =
+      chartTensor0SCovariantDerivative (I := I) r g α w X b := by
+    rcases r with _ | n
+    · exact (chartTensor0SCovariantDerivative_eq_abstract_zero (I := I) g α
+            w X (b := b)).symm
+    · have hw_at_n : TensorSectionMDiffAt (I := I) (n + 1) w b := by
+        unfold TensorSectionMDiffAt
+        exact hw_at
+      exact (chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
+            (I := I) (M := M) g α n w X hb hw_at_n hX_at).symm
+  rw [hLayerB_second]
+  rw [chartTensor0SCovariantDerivative_chartTensor0SParallelExtend
+      (I := I) g r α hb α_input X]
+  have h_T_neg_sum :
+      (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
+        (-(∑ k : Fin r,
+          chartTensor0SSlotCorrection (I := I) r g α w X b k)) =
+      - ∑ k : Fin r,
+        (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
+          (chartTensor0SSlotCorrection (I := I) r g α w X b k) := by
+    rw [map_neg]
+    rw [map_sum (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
+      T b)]
+  rw [h_T_neg_sum]
+  have h_input_id : ∀ k : Fin r,
+      (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
+        (chartTensor0SSlotCorrection (I := I) r g α w X b k) =
+      (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
+        chartTensorRSInputSlotCorrection (I := I) r s g α T X b k)
+        α_input := fun k =>
+    tensorRSInputSlotCorrection_eq_compose_chartTensor0SSlotCorrection
+      (I := I) r s g α T X (b := b) hb_base α_input k
+  have h_input_sum :
+      (∑ k : Fin r,
+        (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T b)
+          (chartTensor0SSlotCorrection (I := I) r g α w X b k)) =
+      ∑ k : Fin r,
+        (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
+          chartTensorRSInputSlotCorrection (I := I) r s g α T X b k)
+          α_input :=
+    Finset.sum_congr rfl (fun k _ => h_input_id k)
+  rw [h_input_sum]
+  apply tensor0SSpace_ext
+  intro m
+  change Tensor0SSpace.eval
+      (chartTensorRSCovariantDerivative (I := I) r s g α T X b α_input) m =
+    Tensor0SSpace.eval
+      (chartTensor0SCovariantDerivative (I := I) s g α
+        (tensorPartialEval (I := I) (M := M) r s T w) X b
+      - - ∑ k : Fin r,
+        chartTensorRSInputSlotCorrection (I := I) r s g α T X b k
+          α_input) m
+  rw [chartTensorRSCovariantDerivative_apply (I := I) r s g α T X b
+      α_input m]
+  have hCMLM_subtract :
+      Tensor0SSpace.eval
+        (chartTensor0SCovariantDerivative (I := I) s g α
+          (tensorPartialEval (I := I) (M := M) r s T w) X b
+        - - ∑ k : Fin r,
+          chartTensorRSInputSlotCorrection (I := I) r s g α T X b k
+            α_input) m =
+      Tensor0SSpace.eval
+        (chartTensor0SCovariantDerivative (I := I) s g α
+          (tensorPartialEval (I := I) (M := M) r s T w) X b) m
+      + ∑ k : Fin r,
+        Tensor0SSpace.eval
+          (chartTensorRSInputSlotCorrection (I := I) r s g α T X b k
+            α_input) m := by
+    rw [sub_neg_eq_add]
+    rw [Tensor0SSpace.eval_add, Tensor0SSpace.eval_sum]
+  rw [hCMLM_subtract]
+  have h_chart0S_decomp :
+      Tensor0SSpace.eval
+        (chartTensor0SCovariantDerivative (I := I) s g α
+          (tensorPartialEval (I := I) (M := M) r s T w) X b) m =
+      Tensor0SSpace.eval
+        (tensorRSIntrinsicChartCLM (I := I) r s α T b (X b) α_input) m
+      - ∑ l : Fin s,
+          Tensor0SSpace.eval
+            (chartTensorRSOutputSlotCorrection (I := I) r s g α T X b l
+              α_input) m :=
+    chartTensor0SCovariantDerivative_partialEval_parallel_apply
+      (I := I) g r s α T X hb α_input hT_pull hPartialEval_at m
+  rw [h_chart0S_decomp]
+  first
+  | exact add_sub_right_comm _ _ _
+  | abel
+
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -200,257 +535,14 @@ theorem chartTensorRSCovariantDerivative_eq_abstract_on_chartLeviCivitaGoodSet
       MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
         (fun b' : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun x : M => TensorRSSpace r s I x) b' (T.toFun b')) b :=
-    T.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+    T.contMDiff.contMDiffAt.mdifferentiableAt (by first | decide | simp)
   have hX_at :
       MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun b' : M => TotalSpace.mk' E
           (E := fun x : M => TangentSpace I x) b' (X.toFun b')) b :=
-    X.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hT_pull :
-      DifferentiableAt ℝ
-        (tensorRSChartESectionRepr (I := I) r s α T.toFun ∘ (extChartAt I α).symm)
-        (extChartAt I α b) := by
-    set e := trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α with he_def
-    have hb_base_rs : b ∈ e.baseSet := by
-      change b ∈ ((trivializationAt (Tensor0SModel r ℝ E)
-          (fun y : M => Tensor0SSpace r I y) α).baseSet) ∩
-        ((trivializationAt (Tensor0SModel s ℝ E)
-          (fun y : M => Tensor0SSpace s I y) α).baseSet)
-      refine ⟨?_, ?_⟩
-      · change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
-        exact chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-      · change b ∈ (trivializationAt E (TangentSpace I) α).baseSet
-        exact chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-    have hα_repr_diff : MDifferentiableAt I 𝓘(ℝ, TensorRSModel r s ℝ E)
-        (fun b' : M => (e ⟨b', T.toFun b'⟩).2) b :=
-      (Trivialization.mdifferentiableAt_section_iff (IB := I)
-        (e := e) T.toFun hb_base_rs).mp hT_at
-    have hα_repr_eq : ∀ {b' : M}, b' ∈ e.baseSet →
-        (e ⟨b', T.toFun b'⟩).2 =
-          tensorRSChartESectionRepr (I := I) r s α T.toFun b' := by
-      intro b' hb'
-      unfold tensorRSChartESectionRepr
-      have hcoe := e.coe_linearMapAt_of_mem (R := ℝ) (b := b') hb'
-      have happ := congrFun hcoe (T.toFun b')
-      exact happ.symm
-    have hbase_open : IsOpen e.baseSet := e.open_baseSet
-    have hbase_nhds : e.baseSet ∈ 𝓝 b := hbase_open.mem_nhds hb_base_rs
-    have h_funeq :
-        tensorRSChartESectionRepr (I := I) r s α T.toFun =ᶠ[𝓝 b]
-        (fun b' : M => (e ⟨b', T.toFun b'⟩).2) := by
-      filter_upwards [hbase_nhds] with b' hb' using (hα_repr_eq hb').symm
-    have hrepr_α_diff : MDifferentiableAt I 𝓘(ℝ, TensorRSModel r s ℝ E)
-        (tensorRSChartESectionRepr (I := I) r s α T.toFun) b :=
-      hα_repr_diff.congr_of_eventuallyEq h_funeq
-    have hb_source : b ∈ (chartAt H α).source :=
-      chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hb
-    have hb_int : extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) :=
-      chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb
-    have hpb := mdifferentiableAt_iff_source_of_mem_source (I := I)
-      (E' := TensorRSModel r s ℝ E) (I' := 𝓘(ℝ, TensorRSModel r s ℝ E)) (x := α)
-      (f := tensorRSChartESectionRepr (I := I) r s α T.toFun) hb_source
-    have hwithin := hpb.mp hrepr_α_diff
-    have htgt_subset : (extChartAt I α).target ⊆ range I :=
-      extChartAt_target_subset_range α
-    have hint_open : IsOpen (interior ((extChartAt I α).target : Set E)) :=
-      isOpen_interior
-    have hrange_nhds : range I ∈ 𝓝 (extChartAt I α b) :=
-      Filter.mem_of_superset (hint_open.mem_nhds hb_int)
-        (interior_subset.trans htgt_subset)
-    rw [mdifferentiableWithinAt_iff_differentiableWithinAt] at hwithin
-    exact hwithin.differentiableAt hrange_nhds
-  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-  apply ContinuousLinearMap.ext
-  intro α_input
-  set w : Π b' : M, Tensor0SSpace r I b' :=
-    chartTensor0SParallelExtend (I := I) r α b α_input with hw_def
-  have hw_at :
-      MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E))
-        (fun y : M => TotalSpace.mk' (Tensor0SModel r ℝ E)
-          (E := fun z : M => Tensor0SSpace r I z) y (w y)) b :=
-    chartTensor0SParallelExtend_mdifferentiableAt (I := I) r α hb α_input
-  have hwb_eq : w b = α_input :=
-    chartTensor0SParallelExtend_at_self (I := I) r α (b := b) hb_base α_input
-  have hPartialEval_at : TensorSectionMDiffAt (I := I) s
-      (tensorPartialEval (I := I) (M := M) r s T.toFun w) b :=
-    tensorSectionMDiffAt_tensorPartialEval (I := I) r s α T.toFun hb α_input
-      hT_at
-  have hRHS_psi :=
-    TensorRSNabla.tensorRSCovariantDerivative_apply_of_mdifferentiableAt
-      (I := I) (M := M) r s (LeviCivita (I := I) g) T.toFun w X.toFun
-      (x := b) hT_at hw_at hX_at
-  rw [hwb_eq] at hRHS_psi
-  rw [hRHS_psi]
-  have hpartialEval_def :
-      (fun y : M =>
-        (show Tensor0SSpace r I y →L[ℝ] Tensor0SSpace s I y from T.toFun y)
-          (w y)) =
-        tensorPartialEval (I := I) (M := M) r s T.toFun w := by
-    funext y; rfl
-  rw [hpartialEval_def]
-  have hLayerB_first :
-      Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
-        (tensorPartialEval (I := I) (M := M) r s T.toFun w) b (X.toFun b) =
-      chartTensor0SCovariantDerivative (I := I) s g α
-        (tensorPartialEval (I := I) (M := M) r s T.toFun w) X.toFun b := by
-    rcases s with _ | n
-    · exact (chartTensor0SCovariantDerivative_eq_abstract_zero (I := I) g α
-            (tensorPartialEval (I := I) (M := M) r 0 T.toFun w) X.toFun (b := b)).symm
-    · exact (chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
-            (I := I) (M := M) g α n
-            (tensorPartialEval (I := I) (M := M) r (n + 1) T.toFun w)
-            X.toFun hb hPartialEval_at hX_at).symm
-  rw [hLayerB_first]
-  have hLayerB_second :
-      Tensor0SNabla.tensor0SCovariantDerivative I M r (LeviCivita (I := I) g) w b
-        (X.toFun b) =
-      chartTensor0SCovariantDerivative (I := I) r g α w X.toFun b := by
-    rcases r with _ | n
-    · exact (chartTensor0SCovariantDerivative_eq_abstract_zero (I := I) g α
-            w X.toFun (b := b)).symm
-    · have hw_at_n : TensorSectionMDiffAt (I := I) (n + 1) w b := by
-        unfold TensorSectionMDiffAt
-        exact hw_at
-      exact (chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
-            (I := I) (M := M) g α n w X.toFun hb hw_at_n hX_at).symm
-  rw [hLayerB_second]
-  rw [chartTensor0SCovariantDerivative_chartTensor0SParallelExtend
-      (I := I) g r α hb α_input X.toFun]
-  have h_T_neg_sum :
-      (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T.toFun b)
-        (-(∑ k : Fin r,
-          chartTensor0SSlotCorrection (I := I) r g α w X.toFun b k)) =
-      - ∑ k : Fin r,
-        (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T.toFun b)
-          (chartTensor0SSlotCorrection (I := I) r g α w X.toFun b k) := by
-    rw [map_neg]
-    rw [map_sum (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
-      T.toFun b)]
-  rw [h_T_neg_sum]
-  have h_input_id : ∀ k : Fin r,
-      (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T.toFun b)
-        (chartTensor0SSlotCorrection (I := I) r g α w X.toFun b k) =
-      (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
-        chartTensorRSInputSlotCorrection (I := I) r s g α T.toFun X.toFun b k)
-        α_input := fun k =>
-    tensorRSInputSlotCorrection_eq_compose_chartTensor0SSlotCorrection
-      (I := I) r s g α T.toFun X.toFun (b := b) hb_base α_input k
-  have h_input_sum :
-      (∑ k : Fin r,
-        (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from T.toFun b)
-          (chartTensor0SSlotCorrection (I := I) r g α w X.toFun b k)) =
-      ∑ k : Fin r,
-        (show Tensor0SSpace r I b →L[ℝ] Tensor0SSpace s I b from
-          chartTensorRSInputSlotCorrection (I := I) r s g α T.toFun X.toFun b k)
-          α_input :=
-    Finset.sum_congr rfl (fun k _ => h_input_id k)
-  rw [h_input_sum]
-  apply tensor0SSpace_ext
-  intro m
-  change Tensor0SSpace.eval
-      (chartTensorRSCovariantDerivative (I := I) r s g α T.toFun X.toFun b α_input) m =
-    Tensor0SSpace.eval
-      (chartTensor0SCovariantDerivative (I := I) s g α
-        (tensorPartialEval (I := I) (M := M) r s T.toFun w) X.toFun b
-      - - ∑ k : Fin r,
-        chartTensorRSInputSlotCorrection (I := I) r s g α T.toFun X.toFun b k
-          α_input) m
-  rw [chartTensorRSCovariantDerivative_apply (I := I) r s g α T.toFun X.toFun b
-      α_input m]
-  have hCMLM_subtract :
-      Tensor0SSpace.eval
-        (chartTensor0SCovariantDerivative (I := I) s g α
-          (tensorPartialEval (I := I) (M := M) r s T.toFun w) X.toFun b
-        - - ∑ k : Fin r,
-          chartTensorRSInputSlotCorrection (I := I) r s g α T.toFun X.toFun b k
-            α_input) m =
-      Tensor0SSpace.eval
-        (chartTensor0SCovariantDerivative (I := I) s g α
-          (tensorPartialEval (I := I) (M := M) r s T.toFun w) X.toFun b) m
-      + ∑ k : Fin r,
-        Tensor0SSpace.eval
-          (chartTensorRSInputSlotCorrection (I := I) r s g α T.toFun X.toFun b k
-            α_input) m := by
-    rw [sub_neg_eq_add]
-    rw [Tensor0SSpace.eval_add, Tensor0SSpace.eval_sum]
-  rw [hCMLM_subtract]
-  have h_chart0S_decomp :
-      Tensor0SSpace.eval
-        (chartTensor0SCovariantDerivative (I := I) s g α
-          (tensorPartialEval (I := I) (M := M) r s T.toFun w) X.toFun b) m =
-      Tensor0SSpace.eval
-        (tensorRSIntrinsicChartCLM (I := I) r s α T.toFun b (X.toFun b) α_input) m
-      - ∑ l : Fin s,
-          Tensor0SSpace.eval
-            (chartTensorRSOutputSlotCorrection (I := I) r s g α T.toFun X.toFun b l
-              α_input) m := by
-    rcases s with _ | n
-    · simp only [Finset.sum_empty, Finset.univ_eq_empty, sub_zero]
-      have hm_empty : m = fun i : Fin 0 => Fin.elim0 i := by
-        funext i; exact i.elim0
-      rw [hm_empty]
-      rw [chartTensor0SCovariantDerivative_zero_apply (I := I) g α
-          (tensorPartialEval (I := I) (M := M) r 0 T.toFun w) X.toFun b
-          (fun i : Fin 0 => Fin.elim0 i)]
-      have hCurryFactor :=
-        tensorRSIntrinsicChartCLM_factor
-          (I := I) r 0 α T.toFun (b := b) hb α_input hT_pull X.toFun
-      have hRank0_raw :=
-        tensor0SIntrinsicChartCLM_zero_apply_empty_eq_mfderiv
-          (I := I) α (tensorPartialEval (I := I) (M := M) r 0 T.toFun w)
-          hb hPartialEval_at (X.toFun b)
-      rw [← hRank0_raw]
-      rw [hCurryFactor]
-    · rw [chartTensor0SCovariantDerivative_succ_apply (I := I) n g α
-          (tensorPartialEval (I := I) (M := M) r (n + 1) T.toFun w) X.toFun b m]
-      have hCurryFactor :=
-        tensorRSIntrinsicChartCLM_factor
-          (I := I) r (n + 1) α T.toFun (b := b) hb α_input hT_pull X.toFun
-      have hCurryFactor_at_m :
-          Tensor0SSpace.eval
-            (tensor0SIntrinsicChartCLM (I := I) (n + 1) α
-              (tensorPartialEval (I := I) (M := M) r (n + 1) T.toFun w) b
-              (X.toFun b)) m =
-          Tensor0SSpace.eval
-            (tensorRSIntrinsicChartCLM (I := I) r (n + 1) α T.toFun b (X.toFun b)
-              α_input) m := by
-        have hCurryFactor_w :
-            tensorRSIntrinsicChartCLM (I := I) r (n + 1) α T.toFun b (X.toFun b)
-                α_input =
-              tensor0SIntrinsicChartCLM (I := I) (n + 1) α
-                (tensorPartialEval (I := I) (M := M) r (n + 1) T.toFun w) b
-                (X.toFun b) := by
-          simpa [hw_def] using hCurryFactor
-        exact congrArg (fun A : Tensor0SSpace (n + 1) I b =>
-          Tensor0SSpace.eval A m) hCurryFactor_w.symm
-      rw [hCurryFactor_at_m]
-      have h_slot_l_id : ∀ l : Fin (n + 1),
-          Tensor0SSpace.eval
-            (chartTensor0SSlotCorrection (I := I) (n + 1) g α
-              (tensorPartialEval (I := I) (M := M) r (n + 1) T.toFun w)
-              X.toFun b l) m =
-          Tensor0SSpace.eval
-            (chartTensorRSOutputSlotCorrection (I := I) r (n + 1) g α T.toFun
-              X.toFun b l α_input) m := fun l =>
-        chartTensor0SSlotCorrection_partialEval_eq_chartTensorRSOutputSlotCorrection
-          (I := I) (M := M) r (n + 1) g α T.toFun X.toFun (b := b) hb_base
-          α_input l m
-      have h_slot_sum :
-          (∑ l : Fin (n + 1),
-              Tensor0SSpace.eval
-                (chartTensor0SSlotCorrection (I := I) (n + 1) g α
-                  (tensorPartialEval (I := I) (M := M) r (n + 1) T.toFun w)
-                  X.toFun b l) m) =
-          ∑ l : Fin (n + 1),
-            Tensor0SSpace.eval
-              (chartTensorRSOutputSlotCorrection (I := I) r (n + 1) g α T.toFun
-                X.toFun b l α_input) m :=
-        Finset.sum_congr rfl (fun l _ => h_slot_l_id l)
-      rw [h_slot_sum]
-  rw [h_chart0S_decomp]
-  abel
+    X.contMDiff.contMDiffAt.mdifferentiableAt (by first | decide | simp)
+  exact chartTensorRSCovariantDerivative_eq_abstract_of_mdifferentiableAt
+    (I := I) g r s α T.toFun X.toFun hb hT_at hX_at
 
 end Connection
 end Geometry

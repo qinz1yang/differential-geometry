@@ -1153,6 +1153,22 @@ theorem nestedForwardMoserNorm_interpolation_step_le_exp_of_evolving_supersoluti
           rw [halpha_beta, Real.rpow_one]
     _ = _ := by rfl
 
+private theorem evolvingForwardMoserInterpolation_zero_exponent_gap
+    {p₀ q r theta D decay : ℝ}
+    (hp₀ : 0 < p₀) (hq : 0 < q) (hr : 0 < r)
+    (hdecay : decay < 1)
+    (hq_eq : q = theta * p₀ + (1 - theta) * r)
+    (hinvr : 1 / r = decay / p₀) :
+    ((1 - theta) * r / q) * (D / p₀) =
+      D / (1 - decay) * (1 / p₀ - 1 / q) := by
+  have hgap : 1 / p₀ - 1 / q =
+      ((1 - theta) * r / q) * (1 / p₀ - 1 / r) := by
+    field_simp [hp₀.ne', hq.ne', hr.ne']
+    rw [hq_eq]
+    ring
+  rw [hgap, hinvr]
+  field_simp [hp₀.ne', (sub_pos.mpr hdecay).ne'] <;> ring
+
 theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supersolution
     (qMetric : SmoothRiemannianMetric I M)
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -1212,7 +1228,7 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
   let n := Module.finrank ℝ E
   let : NeZero n := by
     refine ⟨Nat.ne_of_gt ?_⟩
-    exact_mod_cast (by linarith : 0 < (n : ℝ))
+    exact_mod_cast (by linarith only [hdim] : 0 < (n : ℝ))
   let level := moserCutoffLevelBetween lower upper
   let upperTime := moserUpperTimeLevel τ b
   let p := parabolicMoserExponent n p₀ k
@@ -1241,18 +1257,23 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
       dsimp only [beta]
       rw [← add_div, ← hq_eq]
       exact div_self hq.ne'
-    linarith
+    calc
+      beta ≤ theta * p / q + beta := le_add_of_nonneg_left halpha
+      _ = 1 := hsum
   have hpq : p ≤ q := by
-    rw [hq_eq]
-    nlinarith [mul_nonneg htheta hp.le,
-      mul_nonneg (sub_nonneg.mpr htheta_one) hr.le]
+    calc
+      p = theta * p + (1 - theta) * p := by ring
+      _ ≤ theta * p + (1 - theta) * r :=
+        add_le_add le_rfl
+          (mul_le_mul_of_nonneg_left hpr.le (sub_nonneg.mpr htheta_one))
+      _ = q := hq_eq.symm
   have hexponents : ∀ j < k, parabolicMoserExponent n p₀ j ≤ q := by
     intro j hj
     exact (parabolicMoserExponent_strictMono n hp₀ hj).le.trans hpq
   have hstep :=
     nestedForwardMoserNorm_interpolation_step_le_exp_of_evolving_supersolution
       (I := I) (M := M) qMetric g hdim rho u hu hpos V k hp₀ hq
-        htheta htheta_one (by simpa only [n] using hq_eq) hpq hq_one
+        htheta htheta_one hq_eq hpq hq_one
         haτ hτb hC hG hB hlowerUpper hg hgram hSobolev htrace hrho hpde
         hVtop hvolume
   have hprior : X k ≤
@@ -1260,10 +1281,10 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
     have hstep_prior : ∀ j < k,
         X (j + 1) ≤ Real.exp (cost j) * X j := by
       intro j hj
-      simpa only [X, cost, level, upperTime, n] using
+      exact
         (nestedForwardMoserNorm_succ_le_exp_of_evolving_supersolution
           (I := I) (M := M) qMetric g hdim rho u hu hpos V j hp₀
-            (by simpa only [n] using hexponents j hj) hq_one haτ hτb
+            (hexponents j hj) hq_one haτ hτb
             hC hG hB hlowerUpper hg hgram hSobolev htrace hrho hpde
             hVtop hvolume)
     have hfinite := finite_multiplicative_iteration k
@@ -1274,7 +1295,7 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
         rw [Real.exp_sum]
   have hcost_nonneg : ∀ j, 0 ≤ cost j := by
     intro j
-    simpa only [cost] using
+    exact
       (canonicalEvolvingForwardMoserIterationCost_nonneg
         n V hp₀ C q a τ b G B lower upper j)
   have hcost_summable : Summable cost := by
@@ -1286,15 +1307,15 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
     calc
       (∑ j ∈ Finset.range k, cost j) + beta * cost k ≤
           (∑ j ∈ Finset.range k, cost j) + cost k := by
-        gcongr
-        exact mul_le_of_le_one_left (hcost_nonneg k) hbeta_one
+        exact add_le_add le_rfl
+          (mul_le_of_le_one_left (hcost_nonneg k) hbeta_one)
       _ = ∑ j ∈ Finset.range (k + 1), cost j := by
         rw [Finset.sum_range_succ]
       _ ≤ ∑' j, cost j :=
         hcost_summable.sum_le_tsum (Finset.range (k + 1))
           (fun j _ => hcost_nonneg j)
   have htsum : (∑' j, cost j) = D / p₀ := by
-    simpa only [cost, D] using
+    exact
       (tsum_canonicalEvolvingForwardMoserIterationCost
         n V hp₀ C q a τ b G B lower upper)
   have hpartialD :
@@ -1310,11 +1331,6 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
         simpa only [r, pow_one] using inv_parabolicMoserExponent n hp₀ 1
       have hq_eq_zero : q = theta * p₀ + (1 - theta) * r := by
         simpa only [n, r, parabolicMoserExponent_zero, zero_add] using hq_eq
-      have hgap : 1 / p₀ - 1 / q = beta * (1 / p₀ - 1 / r) := by
-        dsimp only [beta]
-        field_simp [hp₀.ne', hq.ne', hr.ne']
-        rw [hq_eq_zero]
-        ring
       have hcost_zero : cost 0 ≤ D / p₀ := by
         have hsingle := hcost_summable.sum_le_tsum ({0} : Finset ℕ)
           (fun j _ => hcost_nonneg j)
@@ -1323,10 +1339,9 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
       calc
         beta * cost 0 ≤ beta * (D / p₀) :=
           mul_le_mul_of_nonneg_left hcost_zero hbeta
-        _ = D / (1 - parabolicMoserDecay n) * (1 / p₀ - 1 / q) := by
-          rw [hgap, hinvr]
-          field_simp [hp₀.ne',
-            (sub_pos.mpr (parabolicMoserDecay_lt_one n)).ne']
+        _ = D / (1 - parabolicMoserDecay n) * (1 / p₀ - 1 / q) :=
+          evolvingForwardMoserInterpolation_zero_exponent_gap
+            hp₀ hq hr (parabolicMoserDecay_lt_one n) hq_eq_zero hinvr
     · have hkpos : 0 < k := Nat.pos_of_ne_zero hk
       have hprefactor := exp_div_le_rpow_exponent_gap n
         (canonicalEvolvingForwardMoserLogCost_nonneg
@@ -1358,23 +1373,23 @@ theorem nestedForwardMoserNorm_interpolation_le_evolvingReverseCost_rpow_of_supe
     rw [Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp]
     exact Real.exp_le_exp.mpr hlogbound
   have hXzero : 0 ≤ X 0 := by
-    simpa only [X, nestedForwardMoserNorm, nestedForwardMoserMoment,
-      localizedSpacetimeRpowNorm, parabolicMoserExponent_zero] using
-      (localizedSpacetimeRpowNorm_nonneg (I := I) (M := M)
+    exact Real.rpow_nonneg
+      (localizedSpacetimeRpowMoment_nonneg (I := I) (M := M)
         (spatialCutoffBetween rho (level 0) (level 1)) u
-        (fun t x => (hpos t x).le) p₀ a (upperTime 0))
+        (fun t x => (hpos t x).le)
+        (parabolicMoserExponent n p₀ 0) a (upperTime 0)) _
   calc
     localizedSpacetimeRpowNorm (I := I) (M := M)
           (spatialCutoffBetween rho (level (2 * (k + 1)))
             (level (2 * (k + 1) + 1))) u q a (upperTime (k + 1)) ≤
         Real.exp (beta * cost k) * X k := by
-      simpa only [level, upperTime, beta, cost, p, r, n] using hstep
+      exact hstep
     _ ≤ Real.exp (beta * cost k) *
         (Real.exp (∑ j ∈ Finset.range k, cost j) * X 0) := by
       exact mul_le_mul_of_nonneg_left hprior (Real.exp_pos _).le
     _ = Real.exp ((∑ j ∈ Finset.range k, cost j) + beta * cost k) * X 0 := by
       rw [Real.exp_add]
-      ring
+      ac_rfl
     _ ≤ R ^ (1 / p₀ - 1 / q) * X 0 :=
       mul_le_mul_of_nonneg_right hprefactor hXzero
     _ = _ := by rfl

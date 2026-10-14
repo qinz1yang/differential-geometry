@@ -78,15 +78,17 @@ theorem sqrt_rmNormSq_le_on_backward_cylinder_of_canonicalWitness
   have hc : 0 < localPropagationRadius C2 := localPropagationRadius_pos hC2
   have hshift : localPropagationRadius C2 / (2 * Q) ≤ 2 * localPropagationRadius C2 / Q := by
     rw [div_le_div_iff₀ (by positivity) hQ]
-    nlinarith [mul_pos hc hQ]
-  have htmem : t ∈ Ico a s := ⟨by linarith [ht.1], ht.2.trans_lt ht'⟩
+    nlinarith only [mul_pos hc hQ]
+  have htmem : t ∈ Ico a s :=
+    ⟨ha.le.trans ((sub_le_sub_left hshift t').trans ht.1), ht.2.trans_lt ht'⟩
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have hbridge : RmNormBoundOn G.flow (2 * Real.sqrt 3) :=
     fun r w basis horth c hc' =>
       sqrt_rmNormSq_le_of_abs_orderedSectionalCurvaturesAt_le G.flow r w basis horth hc'
   have hrm := sqrt_rmNormSq_le_of_scalar_le (I := I3)
     (by positivity : 0 ≤ 2 * Real.sqrt 3) hbridge hPhi hpinch hdim htmem y
-    (by positivity : 0 < 2 * Q) (by linarith : G.flow.scalar t y ≤ 4 * (2 * Q))
+    (by positivity : 0 < 2 * Q)
+    (by linarith only [hscalar] : G.flow.scalar t y ≤ 4 * (2 * Q))
   rw [show 4 * (2 * Q) = 8 * Q by ring] at hrm
   exact hrm.trans_eq (by ring)
 

@@ -131,10 +131,12 @@ theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
   choose δm Cm hδm hCm hm using fun i => hmodel (A.ctr i) (K i) k (hKc i) (hKt i)
   choose Cr hCr hr using fun (i : Fin A.n) (j : ℕ) =>
     chartCovRev_O43 H.metric (A.ctr i) (hKc i) (hKt i) 2 j
-  set τ : Fin A.n → ℕ → ℝ := fun i j => Cr i j * ((j + 1 : ℝ) * (Cm i * (k + 2 : ℝ))) with hτ
+  let τ : Fin A.n → ℕ → ℝ := fun i j => Cr i j * ((j + 1 : ℝ) * (Cm i * (k + 2 : ℝ)))
+  have hτ : τ = fun i j => Cr i j * ((j + 1 : ℝ) * (Cm i * (k + 2 : ℝ))) := rfl
   have hτ0 : ∀ i j, 0 ≤ τ i j := fun i j => by
     have := hCr i j; have := hCm i; positivity
-  set Q : ℝ := 1 + ∑ i, ∑ j ∈ Finset.range (k + 1), τ i j with hQ
+  let Q : ℝ := 1 + ∑ i, ∑ j ∈ Finset.range (k + 1), τ i j
+  have hQ : Q = 1 + ∑ i, ∑ j ∈ Finset.range (k + 1), τ i j := rfl
   have hτQ : ∀ i, ∀ j ≤ k, τ i j ≤ Q := by
     intro i j hj
     have h1 : τ i j ≤ ∑ j' ∈ Finset.range (k + 1), τ i j' :=
@@ -147,7 +149,8 @@ theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
     have : 0 ≤ ∑ i, ∑ j ∈ Finset.range (k + 1), τ i j :=
       Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hτ0 i j
     exact add_pos_of_pos_of_nonneg zero_lt_one this
-  set P : ℝ := ∏ i, min 1 (δm i) with hP
+  let P : ℝ := ∏ i, min 1 (δm i)
+  have hP : P = ∏ i, min 1 (δm i) := rfl
   have hP0 : 0 < P := Finset.prod_pos fun i _ => lt_min one_pos (hδm i)
   have hPle : ∀ i, P ≤ δm i := by
     intro i
@@ -157,7 +160,8 @@ theorem hchart_of_model_O43 (H : FiniteVolumeHyperbolicModel.{u})
         (Finset.prod_le_one₀ (fun j _ => le_min zero_le_one (hδm j).le)
           (fun j _ => min_le_left _ _))
     exact h1.trans (min_le_right _ _)
-  set δ := min (ε / Q) P with hδ
+  let δ : ℝ := min (ε / Q) P
+  have hδ : δ = min (ε / Q) P := rfl
   have hδ0 : 0 < δ := lt_min (div_pos hε hQ0) hP0
   refine ⟨δ, hδ0, ?_⟩
   intro F O hO hDO hF hjets j hj q hq

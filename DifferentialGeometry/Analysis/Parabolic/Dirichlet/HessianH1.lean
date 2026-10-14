@@ -23,6 +23,48 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
+private theorem exists_lp_h1_hessian_cutoff_of_joint_partials
+    (q : SmoothRiemannianMetric I_hs M) (α : M)
+    {Ω₀ : Set EuStd} (hΩ₀ : IsOpen Ω₀) (hΩ₀c : IsCompact (closure Ω₀))
+    (hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
+    {T t₀ t₁ : ℝ} {η : EuStd → ℝ}
+    (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηs : tsupport η ⊆ Ω₀) :
+    let μ₀ := (timeMeasure T).restrict (Icc t₀ t₁)
+    ∀ H₀ : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) →
+        Lp ℝ 2 (μ₀.prod (volume.restrict Ω₀)),
+    ∀ K : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) →
+        Fin (Module.finrank ℝ EuN) → Lp ℝ 2 (μ₀.prod (volume.restrict Ω₀)),
+      (∀ i j k, ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv k
+        (fun z => K i j k (t, z)) (fun z => H₀ i j (t, z)) Ω₀) →
+      ∃ v : Fin (Module.finrank ℝ EuN) → Fin (Module.finrank ℝ EuN) →
+          Lp (H1ComplDirichlet q) 2 μ₀,
+        (∀ i j, ∀ᵐ t ∂μ₀,
+          (H1ComplDirichletToLp q (v i j t) : M → ℝ) =ᵐ[
+            riemannianVolumeMeasure (I := I_hs) (M := M) q]
+            chartPullback I_hs α (fun z => η z * H₀ i j (t, z))) ∧
+        ∀ i j k, ∀ᵐ t ∂μ₀,
+          (dirichletLocalWeakPartialLp q α hΩ₀ hΩ₀c hΩ₀s k (v i j t) : EuStd → ℝ) =ᵐ[
+            volume.restrict Ω₀]
+            fun z => η z * K i j k (t, z) +
+              fderiv ℝ η z (EuclideanSpace.single k 1) * H₀ i j (t, z) := by
+  intro μ₀ H₀ K hK
+  classical
+  have htwo : (2 : ℝ≥0∞) ≠ ⊤ := by norm_num
+  have hηc : HasCompactSupport η :=
+    hΩ₀c.of_isClosed_subset (isClosed_tsupport η) (hηs.trans subset_closure)
+  have hcutoff := fun i j =>
+    exists_lp_h1ComplDirichlet_chartPullback_mul_of_joint_weak_partials
+      q α hΩ₀ hΩ₀c hΩ₀s hη hηc hηs (H₀ i j) (K i j) (hK i j)
+  let v := fun i j => Classical.choose (hcutoff i j)
+  have hv := fun i j => Classical.choose_spec (hcutoff i j)
+  refine ⟨v, hv, ?_⟩
+  intro i j k
+  exact ((hv i j).and ((hK i j k).and
+    (((Lp.memLp (H₀ i j)).prodMk_left htwo).and
+      ((Lp.memLp (K i j k)).prodMk_left htwo)))).mono
+    fun t ht => dirichletLocalWeakPartialLp_eq_ae_of_chartPullback_mul
+      q α hΩ₀ hΩ₀c hΩ₀s (v i j t) ht.1 ht.2.2.1 ht.2.2.2 k ht.2.1 hη hηc
+
 theorem IsWeakEvolutionSolution.exists_lp_h1_hessian_chartPullback_mul
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -89,16 +131,7 @@ theorem IsWeakEvolutionSolution.exists_lp_h1_hessian_chartPullback_mul
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hΩ₀s : closure Ω₀ ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target :=
     hΩ₀Ω.trans (subset_closure.trans hΩs)
-  have hηc : HasCompactSupport η :=
-    hΩ₀c.of_isClosed_subset (isClosed_tsupport η) (hηs.trans subset_closure)
-  choose v hv using fun i j =>
-    exists_lp_h1ComplDirichlet_chartPullback_mul_of_joint_weak_partials
-      q α hΩ₀ hΩ₀c hΩ₀s hη hηc hηs (H₀ i j) (K i j) (hK i j)
-  refine ⟨K, hK, v, hv, ?_⟩
-  intro i j k
-  filter_upwards [hv i j, hK i j k, (Lp.memLp (H₀ i j)).prodMk_left (by norm_num),
-    (Lp.memLp (K i j k)).prodMk_left (by norm_num)] with t hvt hkt hHt hKt
-  exact dirichletLocalWeakPartialLp_eq_ae_of_chartPullback_mul
-    q α hΩ₀ hΩ₀c hΩ₀s (v i j t) hvt hHt hKt k hkt hη hηc
+  refine ⟨K, hK, ?_⟩
+  exact exists_lp_h1_hessian_cutoff_of_joint_partials q α hΩ₀ hΩ₀c hΩ₀s hη hηs H₀ K hK
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

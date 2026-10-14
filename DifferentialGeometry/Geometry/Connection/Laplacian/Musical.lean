@@ -253,31 +253,10 @@ private lemma sharp_second_eq
         (fun y : M => inverseMetricSharpFib (I := I) g y (wB y)) := by
     funext y
     exact sharp_covDeriv (I := I) g w y (B y)
-  calc
-    (LeviCivita (I := I) g).toFun
-          (covApply (LeviCivita (I := I) g) B
-            (fun y : M => inverseMetricSharpFib (I := I) g y (w y))) x (B x) -
-        (LeviCivita (I := I) g).toFun
-          (fun y : M => inverseMetricSharpFib (I := I) g y (w y)) x
-          ((LeviCivita (I := I) g).toFun B x (B x)) =
-      inverseMetricSharpFib (I := I) g x
-          ((tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)).toFun
-            (fun y : M => wB y) x (B x)) -
-        inverseMetricSharpFib (I := I) g x
-          ((tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)).toFun
-            (fun y : M => w y) x
-            ((LeviCivita (I := I) g).toFun B x (B x))) := by
-        rw [hfield, sharp_covDeriv (I := I) g wB x (B x),
-          sharp_covDeriv (I := I) g w x
-            ((LeviCivita (I := I) g).toFun B x (B x))]
-    _ = inverseMetricSharpFib (I := I) g x
-        ((tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)).toFun
-            (fun y : M => wB y) x (B x) -
-          (tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g)).toFun
-            (fun y : M => w y) x
-            ((LeviCivita (I := I) g).toFun B x (B x))) := by
-      rw [map_sub]
-    _ = _ := rfl
+  rw [hfield, sharp_covDeriv (I := I) g wB x (B x),
+    sharp_covDeriv (I := I) g w x
+      ((LeviCivita (I := I) g).toFun B x (B x)), map_sub]
+  rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 theorem mixed01_connLap

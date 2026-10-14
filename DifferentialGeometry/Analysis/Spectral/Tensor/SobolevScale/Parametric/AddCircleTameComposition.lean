@@ -76,7 +76,9 @@ theorem exists_scalarHs_composition_bound_of_lower_order_bound
     exists_scalarHs_composition_on_ball_of_order g (n + 1)
       (by push_cast; ring : (n : ℝ) + 2 = ((n + 1 : ℕ) : ℝ) + 1) F hF hU u huU
   have hlow : Continuous (fun w : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2)) =>
-      ∑ i, ‖L (w i)‖) := by fun_prop
+      ∑ i, ‖L (w i)‖) :=
+    continuous_finsetSum _ fun i _ =>
+      (L.continuous.comp (PiLp.continuous_apply 2 _ i)).norm
   have hnearNorm : ∀ᶠ w in 𝓝 u, (∑ i, ‖L (w i)‖) < R + 1 :=
     hlow.continuousAt.eventually (Iio_mem_nhds (by linarith))
   have hnearRange : ∀ᶠ w in 𝓝 u, range (A w) ⊆ interior K₁ :=
@@ -88,7 +90,7 @@ theorem exists_scalarHs_composition_bound_of_lower_order_bound
   let D := Metric.ball u d
   let incl : D → Metric.ball u r := fun w =>
     ⟨w.1, Metric.ball_subset_ball (min_le_left r δ) w.2⟩
-  have hIncl : Continuous incl := by fun_prop
+  have hIncl : Continuous incl := continuous_subtype_val.subtype_mk _
   let e : (ι → SmoothCcTensor g 0 0) → PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2)) :=
     fun S => WithLp.toLp 2 (fun i => ccTensorToHs g 0 ((n : ℝ) + 2) (S i))
   have he : DenseRange e := denseRange_ccTensorToHs_piLp g 0 (by positivity) 2
@@ -101,7 +103,10 @@ theorem exists_scalarHs_composition_bound_of_lower_order_bound
     rw [tensorHsInclusion_ccTensorToHs, scalarH1ToContinuous_apply_ccTensorToHs]
   have hbound (w : D) : ‖N (incl w)‖ ≤ C * (1 + ∑ i, ‖w.1 i‖) := by
     refine heD.induction_on w (isClosed_le
-      (hN.continuous.comp hIncl).norm (by fun_prop)) ?_
+      (hN.continuous.comp hIncl).norm
+      (continuous_const.mul (continuous_const.add
+        (continuous_finsetSum _ fun i _ =>
+          ((PiLp.continuous_apply 2 _ i).comp continuous_subtype_val).norm)))) ?_
     intro S
     have hSδ : e S.1 ∈ Metric.ball u δ :=
       Metric.ball_subset_ball (min_le_right r δ) S.2

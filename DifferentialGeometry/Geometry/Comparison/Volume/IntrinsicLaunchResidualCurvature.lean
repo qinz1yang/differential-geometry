@@ -542,16 +542,8 @@ theorem intrJetResidual_two_zero_eq_curvature
         lhs
         rw [hevalAtom]
       rw [hdA1, hz01 _ (by exact hT), zero_add]
-    repeat' first
-      | rw [hevalAdd]
-      | rw [hevalScale]
-      | rw [hevalAdd']
-      | rw [hevalScale']
-      | rw [residualFinSum_eval]
-    repeat' first
-      | rw [Fin.sum_univ_succ]
-      | rw [Finset.univ_eq_empty]
-      | rw [Finset.sum_empty]
+    simp only [hevalAdd, hevalScale, hevalAdd', hevalScale', residualFinSum_eval]
+    simp only [Fin.sum_univ_succ, Finset.univ_eq_empty, Finset.sum_empty]
     simp only [Fin.cons_zero, Fin.cons_succ, residualLaunch_pathT,
       residualLaunch_pathDt, residualLaunch_aJet, residualLaunch_aTime,
       residualLaunch_bJet]
@@ -625,10 +617,7 @@ theorem intrJetResidual_two_zero_eq_curvature
     rw [hlaunchScale', hevalScale, residualLaunch_curv, hevalAdd]
     rw [hz12 _ (by exact hT)]
     rw [residualFinSum_eval]
-    repeat' first
-      | rw [Fin.sum_univ_succ]
-      | rw [Finset.univ_eq_empty]
-      | rw [Finset.sum_empty]
+    simp only [Fin.sum_univ_succ, Finset.univ_eq_empty, Finset.sum_empty]
     rw [hz00 _ (by
       rw [Function.update_apply]
       exact hA1)]

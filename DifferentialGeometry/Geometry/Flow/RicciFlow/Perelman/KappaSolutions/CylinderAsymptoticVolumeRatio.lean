@@ -77,6 +77,44 @@ private theorem cylinderAvr_product_ball_volume_le
       have hlength : (p.2 + r) - (p.2 - r) = 2 * r := by ring
       rw [hlength, mul_comm]
 
+private theorem cylinderAvr_linear_volume_bound
+    (area omega : ℝ≥0∞) (harea : area ≠ ⊤) (homega0 : omega ≠ 0)
+    (homega_top : omega ≠ ⊤) (eps : NNReal) (heps : 0 < eps) :
+    ∃ r : ℝ, 0 < r ∧
+      ENNReal.ofReal (2 * r) * area ≤
+        (eps : ℝ≥0∞) * (omega * ENNReal.ofReal (r ^ 3)) := by
+  let a : ℝ := area.toReal
+  let w : ℝ := omega.toReal
+  have ha : 0 ≤ a := ENNReal.toReal_nonneg
+  have hw : 0 < w := ENNReal.toReal_pos homega0 homega_top
+  have hepsReal : 0 < (eps : ℝ) := heps
+  let t : ℝ := 2 * a / (w * eps)
+  have ht : 0 ≤ t := div_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) ha) (mul_pos hw hepsReal).le
+  let r : ℝ := t + 1
+  have hr : 0 < r := lt_add_of_le_of_pos ht zero_lt_one
+  have htr : t ≤ r := le_add_of_nonneg_right zero_le_one
+  have hone : 1 ≤ r := le_add_of_nonneg_left ht
+  have hrsq : r ≤ r ^ 2 := by
+    calc
+      r = 1 * r := (one_mul r).symm
+      _ ≤ r * r := mul_le_mul_of_nonneg_right hone hr.le
+      _ = r ^ 2 := (pow_two r).symm
+  have hcoef : 2 * a ≤ r ^ 2 * (w * eps) :=
+    (div_le_iff₀ (mul_pos hw hepsReal)).mp (htr.trans hrsq)
+  have hreal : 2 * r * a ≤ (eps : ℝ) * (w * r ^ 3) := by
+    calc
+      2 * r * a = r * (2 * a) := by ring
+      _ ≤ r * (r ^ 2 * (w * eps)) := mul_le_mul_of_nonneg_left hcoef hr.le
+      _ = (eps : ℝ) * (w * r ^ 3) := by ring
+  refine ⟨r, hr, ?_⟩
+  calc
+    ENNReal.ofReal (2 * r) * area = ENNReal.ofReal (2 * r * a) := by
+      rw [← ENNReal.ofReal_toReal harea, ENNReal.ofReal_mul (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hr.le)]
+    _ ≤ ENNReal.ofReal ((eps : ℝ) * (w * r ^ 3)) := ENNReal.ofReal_le_ofReal hreal
+    _ = (eps : ℝ≥0∞) * (omega * ENNReal.ofReal (r ^ 3)) := by
+      rw [ENNReal.ofReal_mul hepsReal.le, ENNReal.ofReal_mul hw.le,
+        ENNReal.ofReal_coe_nnreal, ENNReal.ofReal_toReal homega_top]
+
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -161,35 +199,13 @@ theorem cylinderCover_asymptoticVolumeRatio_eq_zero
     (p : M) : asymptoticVolumeRatio g p = 0 := by
   let _ : IsFiniteMeasure (riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace h
-  let area : ℝ := (riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ).toReal
-  have harea : 0 ≤ area := ENNReal.toReal_nonneg
-  have hareal : riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ =
-      ENNReal.ofReal area :=
-    (ENNReal.ofReal_toReal (measure_ne_top _ _)).symm
-  let omega : ℝ := (euclideanUnitBallVolume 3).toReal
-  have homega : 0 < omega := ENNReal.toReal_pos
-    (euclideanUnitBallVolume_pos 3).ne' (euclideanUnitBallVolume_ne_top 3)
-  have hwreal : euclideanUnitBallVolume 3 = ENNReal.ofReal omega :=
-    (ENNReal.ofReal_toReal (euclideanUnitBallVolume_ne_top 3)).symm
   apply le_antisymm ?_ bot_le
   apply ENNReal.le_of_forall_pos_le_add
   intro eps heps _
-  have hepsReal : 0 < (eps : ℝ) := heps
-  let r := Real.sqrt (2 * area / (omega * eps)) + 1
-  have hr : 0 < r := by dsimp only [r]; positivity
-  have hsqrt : Real.sqrt (2 * area / (omega * eps)) ≤ r := by
-    dsimp only [r]
-    linarith
-  have hsquare : 2 * area / (omega * eps) ≤ r ^ 2 := by
-    rw [← Real.sq_sqrt (by positivity : 0 ≤ 2 * area / (omega * eps))]
-    exact (sq_le_sq₀ (Real.sqrt_nonneg _) hr.le).mpr hsqrt
-  have hcoef : 2 * area ≤ r ^ 2 * (omega * eps) :=
-    (div_le_iff₀ (mul_pos homega hepsReal)).mp hsquare
-  have hreal : 2 * r * area ≤ (eps : ℝ) * (omega * r ^ 3) := by
-    calc
-      2 * r * area = r * (2 * area) := by ring
-      _ ≤ r * (r ^ 2 * (omega * eps)) := mul_le_mul_of_nonneg_left hcoef hr.le
-      _ = (eps : ℝ) * (omega * r ^ 3) := by ring
+  obtain ⟨r, hr, hsmall⟩ := cylinderAvr_linear_volume_bound
+    (riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ)
+    (euclideanUnitBallVolume 3) (measure_ne_top _ _)
+    (euclideanUnitBallVolume_pos 3).ne' (euclideanUnitBallVolume_ne_top 3) eps heps
   have hratio : normalizedBallVolumeRatio g p r ≤ (eps : ℝ≥0∞) := by
     unfold normalizedBallVolumeRatio
     rw [hdim]
@@ -197,17 +213,7 @@ theorem cylinderCover_asymptoticVolumeRatio_eq_zero
       (mul_ne_zero (euclideanUnitBallVolume_pos 3).ne'
         (ENNReal.ofReal_pos.mpr (pow_pos hr 3)).ne')
       (ENNReal.mul_ne_top (euclideanUnitBallVolume_ne_top 3) ENNReal.ofReal_ne_top)).mpr
-    calc
-      riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r) ≤
-          ENNReal.ofReal (2 * r) *
-            riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ :=
-        cylinderCover_ball_volume_le g h Psi hproduct p r hr
-      _ = ENNReal.ofReal (2 * r * area) := by
-        rw [hareal, ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * r)]
-      _ ≤ ENNReal.ofReal ((eps : ℝ) * (omega * r ^ 3)) := ENNReal.ofReal_le_ofReal hreal
-      _ = (eps : ℝ≥0∞) * (euclideanUnitBallVolume 3 * ENNReal.ofReal (r ^ 3)) := by
-        rw [ENNReal.ofReal_mul hepsReal.le, ENNReal.ofReal_mul homega.le,
-          ENNReal.ofReal_coe_nnreal, ← hwreal]
+    exact (cylinderCover_ball_volume_le g h Psi hproduct p r hr).trans hsmall
   simpa only [bot_eq_zero, zero_add] using
     (asymptoticVolumeRatio_le_ratio g p hr).trans hratio
 
