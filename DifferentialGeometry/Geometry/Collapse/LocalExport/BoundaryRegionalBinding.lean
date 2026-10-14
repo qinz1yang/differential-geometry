@@ -346,18 +346,22 @@ theorem exists_interior_chartFamilyEA_BDRY5
             (fun x => ρ x) (fun x => hρ x) β γ
             {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
             {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x} L.circle j hj) := by
-  obtain ⟨a₂, ha₂, h⟩ := exists_regional_chartFamilyEA_BDRY4 hσs hσs1 K hK
+  obtain ⟨a₂, ha₂, hRegional⟩ := exists_regional_chartFamilyEA_BDRY4 hσs hσs1 K hK
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
+  obtain ⟨β₀, hβ₀, hβ₀a, hGamma⟩ := hRegional γ hγ hγ1
+  clear hRegional
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
+  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hCentres⟩ := hGamma βc γc hβc hβγ hγc hγc1
+  clear hGamma
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔpos : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, hScales⟩ := hCentres β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  clear hCentres
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+  obtain ⟨a₀, b₁, ha₀, hb₁, hSmall⟩ := hScales σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e
+  clear hScales
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
   have hσ1 : σ < 1 := hση.trans_lt (threeSplittingExclusionThreshold_lt.trans (by norm_num))
   obtain ⟨w₀, hw₀, -, Lm, hLm, hmodel⟩ := model_completion_BDRY5.{0} hσ hσ1
@@ -365,55 +369,66 @@ theorem exists_interior_chartFamilyEA_BDRY5
   have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) :=
     div_pos hw (mul_pos (by norm_num)
       (pow_pos (add_pos zero_lt_one (div_pos (by norm_num) hΛ)) 3))
-  have hv : 0 < w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
+  let v : ℝ := w / (2 * (1 + 2 / Λ) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2)
+  let Aprof : ℝ → ℝ := fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
+    (w / (2 * (1 + 2 / Λ) ^ 3))
+  have hv : 0 < v :=
     div_pos hw' (lt_of_lt_of_le (by norm_num) eight_le_twentyFour_mul_integral_sinh_sq)
-  obtain ⟨b₀, hb₀, h⟩ := h σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend _ hv
-    (fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
-      (w / (2 * (1 + 2 / Λ) ^ 3))) b hb hbs hbc hbb₁ hsource
+  obtain ⟨b₀, hb₀, hBeta⟩ := hSmall σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend v hv
+    Aprof b hb hbs hbc hbb₁ hsource
+  clear hSmall
   refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ3 Lmax => ?_⟩
-  obtain ⟨L₀, hL₀, h⟩ := h β hβ2 hβ1 hβ1b hβ3 Lmax
+  obtain ⟨L₀, hL₀, hRadius⟩ := hBeta β hβ2 hβ1 hβ1b hβ3 Lmax
+  clear hBeta
   refine ⟨max L₀ Lm, lt_max_of_lt_left hL₀, fun Lbig hLbig hLmax W _ g ĝ hcomp heq hle ρ hρ hρsm
     hlip hfirst n hn8 hΔn hn16 hdata => ?_⟩
-  let mX : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
-  have hcN : CompleteSpace (W.pieceInterior ⊤) := completeSpace_completion_BDRY2 W ĝ hcomp
-  have hpN : ProperSpace (W.pieceInterior ⊤) :=
-    inducedMetricSpace_properSpace_of_riemannianMetricComplete hcomp
-  obtain ⟨o⟩ := nonempty_interiorOrientation_BDRY5 W
-  have hL₀b : L₀ ≤ Lbig := (le_max_left _ _).trans hLbig
-  have hLmb : Lm ≤ Lbig := (le_max_right _ _).trans hLbig
-  have hLbig0 : 0 ≤ Lbig := hL₀.le.trans hL₀b
-  have hnLm : 8 * Lm ≤ n := by linarith only [hLmb, hn8]
-  have hn8' : (8 : ℝ) ≤ n := by linarith only [hn16]
-  have hbcp : ∀ p, 0 < distanceToBoundary W g p →
-      n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
-        (distanceToBoundary W g p).toReal / ρ p := fun p => (hdata p).2.2.2
-  have hpos5 : ∀ q : W.pieceInterior ⊤, ENNReal.ofReal 10 < distanceToBoundary W g q →
-      ENNReal.ofReal 5 < distanceToBoundary W g q := fun q hq =>
-    lt_trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 10)).mpr
-      (by norm_num : (5 : ℝ) < 10)) hq
-  have hpt := fun (q : W.pieceInterior ⊤) (hq : ENNReal.ofReal 10 < distanceToBoundary W g q) =>
-    regional_point_data_BDRY5 W g ĝ heq q (hpos5 q hq) (hρ q)
-      (Aprof := fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
-        (w / (2 * (1 + 2 / Λ) ^ 3)))
-      (hbcp q ((zero_le).trans_lt (hpos5 q hq))) (hdata q).1 (hdata q).2.1 (hdata q).2.2.1 hn8 hn8'
-  refine ⟨hcN, ?_⟩
-  exact h Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
-    (fun x => ρ x) (fun x => hρ x) (contMDiff_comp_val_BDRY5 W hρsm)
-    (lipschitzWith_comp_val_completion_BDRY5 W g ĝ hle hlip)
-    {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
-    {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
-    {x | ENNReal.ofReal 10 ≤ distanceToBoundary W g x}
-    (isCompact_le_distanceToBoundary_BDRY1 W g (by norm_num))
-    (fun x (hx : ENNReal.ofReal 10 < distanceToBoundary W g x) => show
-      ENNReal.ofReal 10 ≤ distanceToBoundary W g x from le_of_lt hx)
-    (fun x (hx : ENNReal.ofReal 20 ≤ distanceToBoundary W g x) => show
-      ENNReal.ofReal 10 < distanceToBoundary W g x from lt_of_lt_of_le
-        ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 20)).mpr
-          (by norm_num : (10 : ℝ) < 20)) hx)
-    (margin_completion_BDRY5 W g ĝ hle ρ hρ hΔpos.le hΔn hbcp)
-    (fun p hp => hmodel W g ĝ hcomp heq ρ hρ hbcp hnLm hn16 hw hww hfirst
-      (fun q => (hdata q).2.1) p (hpos5 p hp))
-    (fun p hp => (hpt p hp).1) (fun p hp => (hpt p hp).2.1) (fun p hp => (hpt p hp).2.2)
+  as_aux_lemma =>
+    let mX : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
+    have hcN : CompleteSpace (W.pieceInterior ⊤) := completeSpace_completion_BDRY2 W ĝ hcomp
+    have hpN : ProperSpace (W.pieceInterior ⊤) :=
+      inducedMetricSpace_properSpace_of_riemannianMetricComplete hcomp
+    obtain ⟨o⟩ := nonempty_interiorOrientation_BDRY5 W
+    have hL₀b : L₀ ≤ Lbig := (le_max_left _ _).trans hLbig
+    have hLmb : Lm ≤ Lbig := (le_max_right _ _).trans hLbig
+    have hnLm : 8 * Lm ≤ n :=
+      (mul_le_mul_of_nonneg_left hLmb (by norm_num : (0 : ℝ) ≤ 8)).trans hn8
+    have hn8' : (8 : ℝ) ≤ n := (by norm_num : (8 : ℝ) ≤ 16).trans hn16
+    have hbcp : ∀ p, 0 < distanceToBoundary W g p →
+        n * (distanceToBoundary W g p).toReal / ((distanceToBoundary W g p).toReal + 3) <
+          (distanceToBoundary W g p).toReal / ρ p := fun p => (hdata p).2.2.2
+    have hpos5 : ∀ q : W.pieceInterior ⊤, ENNReal.ofReal 10 < distanceToBoundary W g q →
+        ENNReal.ofReal 5 < distanceToBoundary W g q := fun q hq =>
+      lt_trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 10)).mpr
+        (by norm_num : (5 : ℝ) < 10)) hq
+    have hpt : ∀ q : W.pieceInterior ⊤, ENNReal.ofReal 10 < distanceToBoundary W g q →
+        (∀ L, 0 < L → L ≤ Lbig →
+          ∀ y ∈ @Metric.ball _ (inducedMetricSpace ĝ).toPseudoMetricSpace q (L * ρ q),
+            SectionalBoundedBelowAt ĝ y (-((L * ρ q) ^ 2)⁻¹)) ∧
+        v ≤ (ballVolume (normalizedCenterMetric ĝ (ρ q) (hρ q)) q 1).toReal ∧
+        (∀ R, 0 < R → R ≤ Lbig → ∀ k ≤ K,
+          ∀ y ∈ riemannianBallOf (normalizedCenterMetric ĝ (ρ q) (hρ q)) q R,
+            curvatureDerivativeNorm (normalizedCenterMetric ĝ (ρ q) (hρ q)) k y ≤ Aprof R) := by
+      intro q hq
+      exact regional_point_data_BDRY5 W g ĝ heq q (hpos5 q hq) (hρ q) (Aprof := Aprof)
+        (hbcp q ((zero_le).trans_lt (hpos5 q hq))) (hdata q).1 (hdata q).2.1 (hdata q).2.2.1 hn8 hn8'
+    refine ⟨hcN, ?_⟩
+    exact hRadius Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
+      (fun x => ρ x) (fun x => hρ x) (contMDiff_comp_val_BDRY5 W hρsm)
+      (lipschitzWith_comp_val_completion_BDRY5 W g ĝ hle hlip)
+      {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
+      {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
+      {x | ENNReal.ofReal 10 ≤ distanceToBoundary W g x}
+      (isCompact_le_distanceToBoundary_BDRY1 W g (by norm_num))
+      (fun x (hx : ENNReal.ofReal 10 < distanceToBoundary W g x) => show
+        ENNReal.ofReal 10 ≤ distanceToBoundary W g x from le_of_lt hx)
+      (fun x (hx : ENNReal.ofReal 20 ≤ distanceToBoundary W g x) => show
+        ENNReal.ofReal 10 < distanceToBoundary W g x from lt_of_lt_of_le
+          ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 20)).mpr
+            (by norm_num : (10 : ℝ) < 20)) hx)
+      (margin_completion_BDRY5 W g ĝ hle ρ hρ hΔpos.le hΔn hbcp)
+      (fun p hp => hmodel W g ĝ hcomp heq ρ hρ hbcp hnLm hn16 hw hww hfirst
+        (fun q => (hdata q).2.1) p (hpos5 p hp))
+      (fun p hp => (hpt p hp).1) (fun p hp => (hpt p hp).2.1) (fun p hp => (hpt p hp).2.2)
 
 end Binding
 

@@ -298,7 +298,7 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
   set κ := 1 + (Cgrad : ℝ) * Dr with hκdef
   set Rx := metricScalarAt L.metric x with hRxdef
   have hCD : 0 ≤ (Cgrad : ℝ) * Dr := mul_nonneg Cgrad.coe_nonneg hDr
-  have hκ1 : 1 ≤ κ := by linarith
+  have hκ1 : 1 ≤ κ := by linarith only [hCD]
   have hμq : qcan ≤ μ := (le_max_right _ _).trans (le_max_right _ _)
   have hμl : lam ≤ μ := (le_max_left _ _).trans (le_max_right _ _)
   have hμC : 4 * C2 * lam ≤ μ := le_max_left _ _
@@ -309,12 +309,13 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
   set mlow := Rx / (4 * κ ^ 2) with hmlowdef
   have hmlow : 2 * μ < mlow := by
     rw [hmlowdef, lt_div_iff₀ (by positivity)]
-    linarith
+    linarith only [hRx]
   set Mmax := 2 * (Dr ^ 2 + 1) * Rx with hMmaxdef
   have hmM : mlow ≤ Mmax := by
-    have h1 : mlow ≤ Rx := div_le_self hRxpos.le (by linarith)
-    have h2 : Rx ≤ 2 * (Dr ^ 2 + 1) * Rx := by nlinarith [sq_nonneg Dr]
-    linarith
+    have h1 : mlow ≤ Rx := div_le_self hRxpos.le (by linarith only [hκ2])
+    have h2 : Rx ≤ 2 * (Dr ^ 2 + 1) * Rx := by
+      nlinarith only [mul_nonneg (sq_nonneg Dr) hRxpos.le, hRxpos]
+    exact h1.trans h2
   have hcont : Continuous (metricScalarAt L.metric) := (metricScalar_smooth L.metric).continuous
   set B : Set G.terminalRegularOpen := P.hornHalfRange c e ∩
     {w | mlow / 2 ≤ metricScalarAt L.metric w ∧ metricScalarAt L.metric w ≤ 2 * Mmax} with hBdef
@@ -325,31 +326,32 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
     exact hhorn.inter
       ((isClosed_le continuous_const hcont).inter (isClosed_le hcont continuous_const))
   have hsnB := hsn H (Fin.last H.eventCount) G L hsing parameters P hεP c e hBc
-    (fun w hw => hw.1) hε hεη (fun w hw => by linarith [hw.2.1]) (fun w hw => by linarith [hw.2.1])
-    hcan
+    (fun w hw => hw.1) hε hεη
+    (fun w hw => by linarith only [hmlow, hμC, hw.2.1])
+    (fun w hw => by linarith only [hmlow, hμq, hw.2.1]) hcan
   have hfwd := L.eventually_forall_scalar_bounds_of_scalar_mem_Ioc hq hder
-    (by linarith : 2 * qcan < mlow) hmM
+    (by linarith only [hmlow, hμq] : 2 * qcan < mlow) hmM
   filter_upwards [Ioo_mem_nhdsLT G.lt,
     (L.tendsto_metricScalarAt x).eventually
-      (Ioo_mem_nhds (half_lt_self hRxpos) (by linarith : Rx < 2 * Rx)), hsnB, hfwd]
+      (Ioo_mem_nhds (half_lt_self hRxpos) (by linarith only [hRxpos] : Rx < 2 * Rx)), hsnB, hfwd]
     with τ hτ hRτ hsnτ hfwdτ
   intro N p δ M hp0 hδ hch hb hxM hMle hsum k hk z hz
   have hRτx1 : Rx / 2 < G.flow.scalar τ x.val := hRτ.1
   have hRτx2 : G.flow.scalar τ x.val < 2 * Rx := hRτ.2
-  have hRτxpos : 0 < G.flow.scalar τ x.val := by linarith
+  have hRτxpos : 0 < G.flow.scalar τ x.val := by linarith only [hRxpos, hRτx1]
   have hMMmax : M ≤ Mmax := by
     have h1 : Dr ^ 2 * G.flow.scalar τ x.val ≤ Dr ^ 2 * (2 * Rx) :=
       mul_le_mul_of_nonneg_left hRτx2.le (sq_nonneg Dr)
     have h2 : Mmax = Dr ^ 2 * (2 * Rx) + 2 * Rx := by rw [hMmaxdef]; ring
-    linarith
+    linarith only [hMle, h1, h2, hRxpos]
   have hqm : qcan < G.flow.scalar τ x.val / (2 * κ ^ 2) := by
     rw [lt_div_iff₀ (by positivity)]
     have h1 : qcan * (2 * κ ^ 2) ≤ μ * (2 * κ ^ 2) :=
       mul_le_mul_of_nonneg_right hμq (by positivity)
-    linarith
+    linarith only [h1, hRx, hRτx1, mul_nonneg hμ.le (sq_nonneg κ)]
   have hmlowτ : mlow ≤ G.flow.scalar τ x.val / (2 * κ ^ 2) := by
     rw [hmlowdef, div_le_div_iff₀ (by positivity) (by positivity)]
-    nlinarith
+    nlinarith only [mul_le_mul_of_nonneg_right hRτx1.le (sq_nonneg κ)]
   set S : Set (H.stage (Fin.last H.eventCount)).Carrier :=
     ⋃ j ∈ Iic N, riemannianBallOf (G.flow.base.metric τ) (p j) (δ j) with hSdef
   have hSbounds : ∀ w ∈ S, mlow < G.flow.scalar τ w ∧ G.flow.scalar τ w ≤ Mmax := by
@@ -390,19 +392,20 @@ theorem eventually_chain_backward_traces_of_mem_hornHalfRange :
     exact ENNReal.ofReal_pos.mpr (hδ 0 (Nat.zero_le N))
   have hS'horn : S' ⊆ P.hornHalfRange c e :=
     P.subset_hornHalfRange_of_isPreconnected_of_scalar_gt hc hx hS'pre hxS' fun y hy => by
-      linarith [(hS'bounds y hy).1]
+      linarith only [hmlow, hμl, (hS'bounds y hy).1]
   have hzS : z ∈ S := mem_iUnion₂.mpr ⟨k, hk, hz⟩
   have hz'S' : (⟨z, hSΩ z hzS⟩ : G.terminalRegularOpen) ∈ S' := hzS
   have hz'B : (⟨z, hSΩ z hzS⟩ : G.terminalRegularOpen) ∈ B :=
     ⟨hS'horn hz'S', hS'bounds _ hz'S'⟩
   obtain ⟨first, hle, -, -, hdepth, -, -, -, zz, hzz, -⟩ := hsnτ _ hz'B
-  have hRz : 0 < G.flow.scalar τ z := by linarith [(hSbounds z hzS).1]
+  have hRz : 0 < G.flow.scalar τ z := by
+    linarith only [hμ, hmlow, (hSbounds z hzS).1]
   have hRzM : G.flow.scalar τ z ≤ M := hb k hk z hz
   refine ⟨first, hdepth.trans ?_, ?_⟩
   · have hinv : 1 / 5 / M ≤ 1 / 5 * (G.flow.scalar τ z)⁻¹ := by
       rw [div_eq_mul_inv]
       exact mul_le_mul_of_nonneg_left (inv_anti₀ hRz hRzM) (by norm_num)
-    linarith
+    linarith only [hinv]
   · have hmem := zz.property
     rw [hzz] at hmem
     exact hmem

@@ -264,7 +264,12 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window_P6WB
     have hmC := le_max_right (2 : ℝ) (C2 + 1)
     have hq : q (f (κ₁ (φ n))) <
         (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val := by
-      nlinarith
+      apply h2.trans_lt
+      calc
+        _ = 1 * _ := (one_mul _).symm
+        _ ≤ max 2 (C2 + 1) * _ := mul_le_mul_of_nonneg_right
+          ((by norm_num : (1 : ℝ) ≤ 2).trans hm2) hQi.le
+        _ < _ := h1
     have hUmem : (γ (φ n) τ).val ∈ U (f (κ₁ (φ n))) := by
       have hd : riemannianEDistOf (scaleMetric (Q (f (κ₁ (φ n)))) (hQpos _)
           (L (f (κ₁ (φ n)))).metric) (x (f (κ₁ (φ n)))) (γ (φ n) τ) < ENNReal.ofReal Rad := by
@@ -278,24 +283,26 @@ theorem exists_isometric_ray_with_spatialNecks_of_bounded_threshold_window_P6WB
       apply ENNReal.ofReal_pos.mpr
       have hlpr := Perelman.CanonicalNeighborhood.localPropagationRadius_pos Cgrad.coe_nonneg
       have hsq : 0 < Real.sqrt (2 * (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n))))
-          (x (f (κ₁ (φ n)))).val) := Real.sqrt_pos.mpr (by linarith [hQpos (f (κ₁ (φ n)))])
-      positivity
+          (x (f (κ₁ (φ n)))).val) := Real.sqrt_pos.mpr (mul_pos (by norm_num) hQi)
+      exact mul_pos (by norm_num) (div_pos hlpr hsq)
     obtain ⟨W0, _⟩ := hW _ _ hUmem hq
     have hC2pos : 0 ≤ C2 := zero_le_one.trans W0.one_le_comparison_constant
     have hleft : C2 * (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) 0).val <
         (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val := by
       rw [(hends (φ n)).1]
-      nlinarith
+      exact (mul_le_mul_of_nonneg_right
+        ((le_add_of_nonneg_right zero_le_one).trans hmC) hQi.le).trans_lt h1
     have hright : C2 * (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) τ).val <
         (A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (γ (φ n) (ell (φ n))).val := by
       rw [(hends (φ n)).2]
-      nlinarith
+      rw [mul_assoc] at h4
+      exact (mul_le_mul_of_nonneg_left h3.le hC2pos).trans_lt h4
     have hmin' : ∀ a ∈ Icc 0 (ell (φ n)), ∀ b ∈ Icc 0 (ell (φ n)), riemannianEDistOf
         (scaleMetric ((A (f (κ₁ (φ n)))).flow.scalar (s (f (κ₁ (φ n)))) (x (f (κ₁ (φ n)))).val)
           hQi ((A (f (κ₁ (φ n)))).endpointTerminalLimitMetric (P (f (κ₁ (φ n))))).metric)
         (γ (φ n) a) (γ (φ n) b) = ENNReal.ofReal |a - b| := hmin (φ n)
     exact (A (f (κ₁ (φ n)))).nonempty_scaled_spatialNeck_of_minimizing_segment_P6L hQi
-      (lt_of_le_of_lt (min_le_right _ _) (by linarith)) heps hτpos hn hmin'
+      (lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha1])) heps hτpos hn hmin'
       (hW _ _ hUmem hq) hleft hright
 
 /-- consumer：`BT:98_P6L`（全 slab `hgradient`）⇐ 窗口形（`c i = a i`）。 -/

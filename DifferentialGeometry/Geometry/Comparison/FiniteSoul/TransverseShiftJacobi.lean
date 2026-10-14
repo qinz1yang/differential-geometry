@@ -332,14 +332,11 @@ theorem coefficientSectional_shiftCoeff (hr : 3 ≤ r) (hdom : g.geodesicFlowDom
   change transverseShift g p ξ (finTwoCoords bE (t₀ • bE 0 + h₀ • bE 1)) = _
   rw [hLy₀]
 
-/-- **The scalar Jacobi equation of the transverse shift (dimension two).** At every `(t₀, h₀)`,
-`t₀ ∈ J`, where the transverse speed `G` is positive, `j = √G(t₀, ·)` satisfies
-`j''(h₀) = -K j(h₀)`, `K` the sectional curvature on the plane `(∂ₜα, ∂ₕα)`. Also `G(t₀, ·)` is
-continuous. -/
-theorem transverseShift_jacobi (hr : 3 ≤ r) (hdim : Module.finrank ℝ E = 2)
-    (hdom : g.geodesicFlowDomain = univ) (p : TangentBundle I M)
-    (hp : g.inner p.proj p.snd p.snd = 1) {ξ : ℝ → E} {J : Set ℝ} (hJ : IsOpen J)
-    (hcont : ContinuousOn (fun t => (⟨(g.geodesicFlow p t).proj, ξ t⟩ : TangentBundle I M)) J)
+private theorem transverseShift_jacobi_of_basis (hr : 3 ≤ r) (hdim : Module.finrank ℝ E = 2)
+    (bE : Module.Basis (Fin 2) ℝ E) (hdom : g.geodesicFlowDomain = univ) (p : TangentBundle I M)
+    {ξ : ℝ → E} {J : Set ℝ} (hJ : IsOpen J)
+    (hV : ∀ t ∈ J, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
+      (fun t => (⟨(g.geodesicFlow p t).proj, ξ t⟩ : TangentBundle I M)) t)
     (hunit : ∀ t ∈ J, g.inner (g.geodesicFlow p t).proj (ξ t) (ξ t) = 1)
     (hperp : ∀ t ∈ J, g.inner (g.geodesicFlow p t).proj (ξ t) (g.geodesicFlow p t).snd = 0)
     {t₀ : ℝ} (ht₀ : t₀ ∈ J) :
@@ -352,13 +349,7 @@ theorem transverseShift_jacobi (hr : 3 ≤ r) (hdim : Module.finrank ℝ E = 2)
             (mfderiv 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (s, h₀)) t₀ 1)
             (g.geodesicFlow (⟨(g.geodesicFlow p t₀).proj, ξ t₀⟩ : TangentBundle I M) h₀).snd *
           Real.sqrt (transverseSpeedSq g p ξ (t₀, h₀)))) h₀ := by
-  have hr1 : 1 ≤ r := le_trans (by norm_num) hr
   have hr2 : 2 ≤ r := le_trans (by norm_num) hr
-  have hV : ∀ t ∈ J, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
-      (fun t => (⟨(g.geodesicFlow p t).proj, ξ t⟩ : TangentBundle I M)) t := fun t ht =>
-    contMDiffAt_unitNormal_dim_two g hr1 hdim p (fun t => by rw [hdom]; exact mem_univ _) hp hJ
-      hcont hunit hperp ht
-  let bE : Module.Basis (Fin 2) ℝ E := Module.finBasisOfFinrankEq ℝ E hdim
   have hU₀ : IsOpen (finTwoCoords bE ⁻¹' (J ×ˢ univ)) :=
     (hJ.prod isOpen_univ).preimage (finTwoCoords bE).continuous
   have hline : ∀ h : ℝ, t₀ • bE 0 + h • bE 1 ∈ finTwoCoords bE ⁻¹' (J ×ˢ univ) := fun h => by
@@ -405,7 +396,7 @@ theorem transverseShift_jacobi (hr : 3 ≤ r) (hdim : Module.finrank ℝ E = 2)
       (bE 0) (bE 0))) = fun s => Real.sqrt (transverseSpeedSq g p ξ (t₀, h₀ + s)) := by
     funext s
     have hpt : t₀ • bE 0 + h₀ • bE 1 + s • bE 1 = t₀ • bE 0 + (h₀ + s) • bE 1 := by
-      rw [add_smul]; abel
+      rw [add_smul, add_assoc]
     rw [hpt, ← hGline]
   rw [hφeq] at hφd hφ''
   have hdφ : deriv (fun s : ℝ => Real.sqrt (transverseSpeedSq g p ξ (t₀, h₀ + s))) =
@@ -421,5 +412,33 @@ theorem transverseShift_jacobi (hr : 3 ≤ r) (hdim : Module.finrank ℝ E = 2)
     (j := deriv (fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h)))) hφ''
   rw [coefficientSectional_shiftCoeff g bE hr hdom p hJ hV hunit hperp ht₀ hG₀, ← hGline] at hj₂
   exact hj₂
+
+/-- **The scalar Jacobi equation of the transverse shift (dimension two).** At every `(t₀, h₀)`,
+`t₀ ∈ J`, where the transverse speed `G` is positive, `j = √G(t₀, ·)` satisfies
+`j''(h₀) = -K j(h₀)`, `K` the sectional curvature on the plane `(∂ₜα, ∂ₕα)`. Also `G(t₀, ·)` is
+continuous. -/
+theorem transverseShift_jacobi (hr : 3 ≤ r) (hdim : Module.finrank ℝ E = 2)
+    (hdom : g.geodesicFlowDomain = univ) (p : TangentBundle I M)
+    (hp : g.inner p.proj p.snd p.snd = 1) {ξ : ℝ → E} {J : Set ℝ} (hJ : IsOpen J)
+    (hcont : ContinuousOn (fun t => (⟨(g.geodesicFlow p t).proj, ξ t⟩ : TangentBundle I M)) J)
+    (hunit : ∀ t ∈ J, g.inner (g.geodesicFlow p t).proj (ξ t) (ξ t) = 1)
+    (hperp : ∀ t ∈ J, g.inner (g.geodesicFlow p t).proj (ξ t) (g.geodesicFlow p t).snd = 0)
+    {t₀ : ℝ} (ht₀ : t₀ ∈ J) :
+    Continuous (fun h => transverseSpeedSq g p ξ (t₀, h)) ∧
+    ∀ h₀, 0 < transverseSpeedSq g p ξ (t₀, h₀) →
+      HasDerivAt (fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h)))
+        (deriv (fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h))) h₀) h₀ ∧
+      HasDerivAt (deriv (fun h => Real.sqrt (transverseSpeedSq g p ξ (t₀, h))))
+        (-(g.sectionalCurvature (transverseShift g p ξ (t₀, h₀))
+            (mfderiv 𝓘(ℝ, ℝ) I (fun s => transverseShift g p ξ (s, h₀)) t₀ 1)
+            (g.geodesicFlow (⟨(g.geodesicFlow p t₀).proj, ξ t₀⟩ : TangentBundle I M) h₀).snd *
+          Real.sqrt (transverseSpeedSq g p ξ (t₀, h₀)))) h₀ := by
+  have hr1 : 1 ≤ r := le_trans (by norm_num) hr
+  have hV : ∀ t ∈ J, ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r
+      (fun t => (⟨(g.geodesicFlow p t).proj, ξ t⟩ : TangentBundle I M)) t := fun t ht =>
+    contMDiffAt_unitNormal_dim_two g hr1 hdim p (fun t => by rw [hdom]; exact mem_univ _) hp hJ
+      hcont hunit hperp ht
+  let bE : Module.Basis (Fin 2) ℝ E := Module.finBasisOfFinrankEq ℝ E hdim
+  exact transverseShift_jacobi_of_basis g hr hdim bE hdom p hJ hV hunit hperp ht₀
 
 end DifferentialGeometry.Geometry.FiniteSoul

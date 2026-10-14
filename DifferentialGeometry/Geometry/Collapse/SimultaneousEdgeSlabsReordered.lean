@@ -228,12 +228,20 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered
   filter_upwards [h T V hT hTΛ hTV X g hmetric α hα hstand,
     eventually_simultaneous_analytic_data hdim g hmetric hα hstand K A hA hder hΛ hw hwc,
     hα.eventually_gt_atTop (2 * (β 1)⁻¹)] with i hi han hαβ
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, -, -, -, -, -, -, -, -, -, -, -, Js, Je, hJsfin, hJsS,
-    hJsdisj, hJscov, hJsmult, hJefin, hJeE, -, hJecovE, -, -, hcollar, -⟩ := hi
+  obtain ⟨ρ, hρpos, hi⟩ := hi
+  have hρsm := hi.1
+  have hρlip := hi.2.1
+  have hρb := hi.2.2.1
+  have hsecL := hi.2.2.2.1
+  obtain ⟨J, hJ⟩ := hi.2.2.2.2.2.2.2.2.2
+  obtain ⟨Js, Je, hSJ⟩ := hJ.2.2.2.2.2
+  have hJsS := hSJ.2.1
   obtain ⟨-, -, -, hdata⟩ := han
-  obtain ⟨F, hF0, hFL, hF⟩ := hcollar
-  refine ⟨ρ, hρpos, hρsm, hρlip, hρb, fun p => hdata p (ρ p) (hρpos p) (hρb p).2.le, Js, hJsfin,
-    hJsS, hJsdisj, hJscov, hJsmult, fun j hj => ?_, Je, hJefin, hJeE, hJecovE, F, hF0, hFL,
+  obtain ⟨F, hFdata⟩ := hSJ.2.2.2.2.2.2.2.2.2.2.2.1
+  have hF := hFdata.2.2
+  refine ⟨ρ, hρpos, hρsm, hρlip, hρb, fun p => hdata p (ρ p) (hρpos p) (hρb p).2.le, Js, hSJ.1,
+    hJsS, hSJ.2.2.1, hSJ.2.2.2.1, hSJ.2.2.2.2.1, fun j hj => ?_, Je,
+    hSJ.2.2.2.2.2.1, hSJ.2.2.2.2.2.2.1, hSJ.2.2.2.2.2.2.2.2.1, F, hFdata.1, hFdata.2.1,
     fun p hp => ?_⟩
   · obtain ⟨-, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
     have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := fun y y' =>
@@ -248,16 +256,24 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered
       rwa [he] at hs
     exact ⟨Z, mZ, z, hD, αs,
       hslimc (β 1) hβ1 hβ1s (X i) (g i) (hmetric i) (ρ j) (hρpos j) j Z z hD αs hsecj⟩
-  obtain ⟨-, Y, mY, q, Fp, Qn, -, hall⟩ := hF p hp
-  obtain ⟨⟨f, O, hOo, hCO, hfs, hfp, hfL, hfv, hft⟩, hallf⟩ := hall
+  obtain ⟨Y, mY, q, Fp, Qn, hFp⟩ := (hF p hp).2
+  have hall := hFp.2
+  obtain ⟨f, O, hf⟩ := hall.1
+  have hOo := hf.1
+  have hCO := hf.2.1
+  have hfs := hf.2.2.1
+  have hfp := hf.2.2.2.1
+  have hfL := hf.2.2.2.2.1
+  have hfv := hf.2.2.2.2.2.1
+  have hft := hf.2.2.2.2.2.2
   let mR : MetricSpace (X i) := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-  obtain ⟨hdc, hband⟩ := hallf f (hfs.mono (ball_subset_closedBall.trans hCO)) hfL
+  have htest := hall.2 f (hfs.mono (ball_subset_closedBall.trans hCO)) hfL
     (fun x hx => (hfv x hx).le) hft
-  refine ⟨f, hfp, O, hOo, hCO, hfs, hdc.1, hdc.2,
+  refine ⟨f, hfp, O, hOo, hCO, hfs, htest.1.1, htest.1.2,
     exists_unit_mvfderiv_gt_of_edge_test.{uE, uH, u, 0} (m := mX i) hΔ1 hb1 hbinv (X i) (g i)
       (hmetric i) (ρ p) (hρpos p) p Y q Fp f hft,
     fun x hx hfx hl hu => ?_⟩
-  obtain ⟨-, -, hsm, hsurj, -⟩ := hband x hx hfx hl hu
-  exact ⟨hsm, hsurj⟩
+  obtain ⟨hq, hband⟩ := htest.2 x hx hfx hl hu
+  exact ⟨hband.2.1, hband.2.2.1⟩
 
 end DifferentialGeometry.Geometry.Collapse

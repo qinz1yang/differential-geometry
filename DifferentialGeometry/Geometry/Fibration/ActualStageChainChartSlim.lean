@@ -608,7 +608,7 @@ theorem cgp07_slim_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
   have hc1 := C.c_le_BAS 2
   have hxC := C.slim_hxC_BASP j (sgpFullGraph P.toLocalChartFamily P.zero j sgn cc zsgn zc)
     (fun x hx hη => (hcl x hx hη).1) O.eps_le secE hsec
-  refine cgp07_one_sheet_BPRE O.Z (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily
+  exact cgp07_one_sheet_BPRE O.Z (axisCoordCLM_BAS.comp (gafSlimVector P.toLocalChartFamily
       P.zero j)) (norm_slimCoord_le_BASP j) (gafSlimMarker P.toLocalChartFamily P.zero j)
     (norm_blockMarkerCLM_le _) (hρ j.1) one_le_gafGraphOmega_BAS (C.numbers.1 2).2.1
     (R.os 2).2.1.le (C.numbers.1 2).1.le (R.os 2).1.le
@@ -622,7 +622,7 @@ theorem cgp07_slim_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
       (cgpQ3Tags P.toLocalChartFamily P.zero) (secE a))))
     (fun a => 3 * (Ξ 2)⁻¹ * (S 2 * ρ (C.sel 2 (cgpProjMap P.toLocalChartFamily P.zero
       (cgpQ3Tags P.toLocalChartFamily P.zero) (secE a)))))
-    ?_
+    hxC
     (C.slim_hgraph_section_BASP R j sgn cc zsgn zc hsgn hzsgn hcl O secE hsec)
     (C.slim_hMW_active_BASP j hO (sgpFullGraph P.toLocalChartFamily P.zero j sgn cc zsgn zc)
       (fun x hx hη => (hcl x hx hη).1)) (C.stageMap_BAS 2)
@@ -630,17 +630,13 @@ theorem cgp07_slim_core_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
       (cgpGlobalMap P.toLocalChartFamily P.zero q)) secE ρ
     {p | p ∈ ball j.1 (1000000 * Δ * ρ j.1) ∧
       |(P.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 6 * (10 ^ 5 * Δ)}
-    (r₀ := 1 / 100) hc0.le (by linarith) (by linarith)
+    (r₀ := 1 / 100) hc0.le (by linarith only [hc1]) (by linarith only [hc1])
     (fun a ha => (C.stageMap_contMDiff_BAS 2).continuous.comp_continuousOn
       (hsecC.mono fun b hb => ((slim_section_balls_BASP hΔ ha).2 b hb).1))
     (slim_hsecv_BASP j hΔ secE hsec)
     (fun _ _ b _ => (C.stageMap_error_BAS 2 (secE b)).le)
     (fun a ha b hb => (hsec b ((slim_section_balls_BASP hΔ ha).2 b hb).1).2.2.2.2)
     (C.slim_hplat_BASP j hO secE hsec)
-  -- `hxC` (the norm clause by `convert`: the instance paths of `•` differ only up to unfolding)
-  intro a ha
-  refine ⟨(hxC a ha).1, ?_, (hxC a ha).2.2.1, (hxC a ha).2.2.2⟩
-  convert (hxC a ha).2.1 using 3
 
 /-- **CGP07 on the chain, slim stage, for a GIVEN rough graph** (review 71, D71-2: the BASES
 assembly chooses SGP04's graph ONCE and passes it here). Conclusion = the frozen `cgp07_slim_BAS`. -/

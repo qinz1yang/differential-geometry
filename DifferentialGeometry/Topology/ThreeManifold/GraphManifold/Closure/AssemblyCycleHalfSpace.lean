@@ -147,8 +147,8 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
     simpa using this
   have hl0 : 0 ≤ ‖ℓ‖ := norm_nonneg _
   set L : ℝ := 1 + ‖ℓ‖ * ‖n‖ with hL
-  have hL1 : 1 ≤ L := by have := mul_nonneg (norm_nonneg ℓ) (norm_nonneg n); linarith
-  have hLpos : 0 < L := by linarith
+  have hL1 : 1 ≤ L := le_add_of_nonneg_right (mul_nonneg (norm_nonneg ℓ) (norm_nonneg n))
+  have hLpos : 0 < L := zero_lt_one.trans_le hL1
   set c : ℝ := min (N⁻¹ / 2) (ε / (2 * ‖ℓ‖ * N ^ 2 + 1)) with hc
   have hcpos : 0 < c := lt_min (by positivity) (by positivity)
   have hcN : c ≤ N⁻¹ / 2 := min_le_left _ _
@@ -159,9 +159,12 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
     have h1 : c ≤ ε / (2 * ‖ℓ‖ * N ^ 2 + 1) := min_le_right _ _
     have h2 : c * (2 * ‖ℓ‖ * N ^ 2 + 1) ≤ ε := by
       rwa [le_div_iff₀ (by positivity)] at h1
-    nlinarith
+    calc 2 * ‖ℓ‖ * N ^ 2 * c ≤ (2 * ‖ℓ‖ * N ^ 2 + 1) * c :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hcpos.le
+      _ = c * (2 * ‖ℓ‖ * N ^ 2 + 1) := mul_comm _ _
+      _ ≤ ε := h2
   set ε' : ℝ := c / L with hε'
-  have hε'pos : 0 < ε' := by positivity
+  have hε'pos : 0 < ε' := div_pos hcpos hLpos
   -- a radius on which the derivative is `ε'`-close to `A` and which lies in `O`
   obtain ⟨r₀, hr₀, hr₀O⟩ := Metric.isOpen_iff.mp hO x₀ hx₀O
   obtain ⟨r₁, hr₁, hr₁d⟩ := Metric.continuousWithinAt_iff.mp hf' ε' hε'pos
@@ -203,25 +206,27 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
         ≤ ‖x - y‖ + |min (ℓ x) 0 - min (ℓ y) 0| * ‖n‖ := by
           refine (norm_sub_le _ _).trans ?_
           rw [norm_smul, Real.norm_eq_abs]
-      _ ≤ ‖x - y‖ + ‖ℓ‖ * ‖x - y‖ * ‖n‖ := by gcongr
+      _ ≤ ‖x - y‖ + ‖ℓ‖ * ‖x - y‖ * ‖n‖ :=
+          add_le_add le_rfl (mul_le_mul_of_nonneg_right hmin (norm_nonneg n))
       _ = L * ‖x - y‖ := by rw [hL]; ring
-  have hπx₀ : π x₀ = x₀ := by simp [π, hx₀]
+  have hπx₀ : π x₀ = x₀ := by
+    simp only [π, hx₀, min_self, zero_smul, sub_zero]
   set r : ℝ := r' / L with hr
-  have hrpos : 0 < r := by positivity
+  have hrpos : 0 < r := div_pos hr'pos hLpos
   have hπball : ∀ x ∈ ball x₀ r, π x ∈ ball x₀ r' := by
     intro x hx
     rw [mem_ball, dist_eq_norm, ← hπx₀]
     calc ‖π x - π x₀‖ ≤ L * ‖x - x₀‖ := hπlip x x₀
-      _ < L * r := by
-          gcongr
+      _ < L * r := mul_lt_mul_of_pos_left (by
           rw [← dist_eq_norm]
-          exact mem_ball.mp hx
-      _ = r' := by rw [hr]; field_simp
+          exact mem_ball.mp hx) hLpos
+      _ = r' := by rw [hr, mul_comm, div_mul_cancel₀ _ hLpos.ne']
   have hrr' : r ≤ r' := by
     rw [hr, div_le_iff₀ hLpos]
-    nlinarith
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hL1 hr'pos.le
   let G : E → F := fun x => f (π x) + min (ℓ x) 0 • (A : E →L[ℝ] F) n
-  have hGx₀ : G x₀ = f x₀ := by simp [G, hπx₀, hx₀]
+  have hGx₀ : G x₀ = f x₀ := by
+    simp only [G, hπx₀, hx₀, min_self, zero_smul, add_zero]
   have happrox : ApproximatesLinearOn G (A : E →L[ℝ] F) (ball x₀ r) ⟨c, hcpos.le⟩ := by
     intro x hx y hy
     have hAxy : (A : E →L[ℝ] F) (x - y) = (A : E →L[ℝ] F) (π x - π y) +
@@ -239,18 +244,21 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
     change _ ≤ c * ‖x - y‖
     calc ‖f (π x) - f (π y) - (A : E →L[ℝ] F) (π x - π y)‖ ≤ ε' * ‖π x - π y‖ :=
           hmv _ ⟨hπS y, hπball y hy⟩ _ ⟨hπS x, hπball x hx⟩
-      _ ≤ ε' * (L * ‖x - y‖) := by gcongr; exact hπlip x y
-      _ = c * ‖x - y‖ := by rw [hε']; field_simp
+      _ ≤ ε' * (L * ‖x - y‖) :=
+          mul_le_mul_of_nonneg_left (hπlip x y) hε'pos.le
+      _ = c * ‖x - y‖ := by
+          rw [← mul_assoc, hε', div_mul_cancel₀ _ hLpos.ne']
   set ρ : ℝ := r / 2 with hρ
-  have hρpos : 0 < ρ := by positivity
-  have hsub : closedBall x₀ ρ ⊆ ball x₀ r := closedBall_subset_ball (by linarith)
+  have hρpos : 0 < ρ := div_pos hrpos zero_lt_two
+  have hsub : closedBall x₀ ρ ⊆ ball x₀ r :=
+    closedBall_subset_ball (by linarith only [hρ, hrpos])
   have hsurj := happrox.surjOn_closedBall_of_nonlinearRightInverse A.toNonlinearRightInverse
     hρpos.le hsub
   change SurjOn G (closedBall x₀ ρ) (closedBall (G x₀) ((N⁻¹ - c) * ρ)) at hsurj
   rw [hGx₀] at hsurj
   have hκ : 0 < (N⁻¹ - c) * ρ := by
-    have : 0 < N⁻¹ - c := by linarith [inv_pos.mpr hNpos]
-    positivity
+    have hgap : 0 < N⁻¹ - c := by linarith only [hcN, inv_pos.mpr hNpos]
+    exact mul_pos hgap hρpos
   filter_upwards [ball_mem_nhds (f x₀) hκ] with y hyb hcone
   obtain ⟨x, hx, hGx⟩ := hsurj (ball_subset_closedBall hyb)
   have hxr : x ∈ ball x₀ r := hsub hx
@@ -265,11 +273,11 @@ theorem halfSpace_entering {ℓ : E →L[ℝ] ℝ} {n : E} (hn : ℓ n = 1) {f :
   have hcd : 2 * ‖ℓ‖ * N ^ 2 * c * ‖y - f x₀‖ ≤ ε * ‖y - f x₀‖ :=
     mul_le_mul_of_nonneg_right hcε (norm_nonneg _)
   have hℓx : 0 < ℓ x := by
-    have : 0 < ℓ (x - x₀) := by linarith
+    have : 0 < ℓ (x - x₀) := by linarith only [hcone, hlow, hcd]
     rwa [map_sub, hx₀, sub_zero] at this
   refine ⟨x, hxO, hℓx, ?_⟩
   rw [← hGx]
-  simp [G, π, min_eq_right hℓx.le]
+  simp only [G, π, min_eq_right hℓx.le, zero_smul, sub_zero, add_zero]
 
 end Banach
 

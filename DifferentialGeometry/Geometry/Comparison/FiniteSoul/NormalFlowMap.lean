@@ -159,13 +159,13 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
   have hXc : Continuous (fun x => (⟨x, X x⟩ : TangentBundle I M)) := hXs.continuous
   -- the flow
   obtain ⟨φ, hφs, hφ0, hφadd, hφder, -, -⟩ := exists_complete_flow_of_bounded_ENat g hnorm
-    (n := r - 2) h1r2 X hXs2 (B := 2) (fun x => by have := hX4 x; norm_num; linarith)
+    (n := r - 2) h1r2 X hXs2 (B := 2) (fun x => by norm_num; exact hX4 x)
   have hφc : Continuous (fun q : ℝ × M => φ q.1 q.2) := hφs.continuous
   -- the seam: the field is the gradient there
   set G : (x : M) → TangentSpace I x := tubeGradField g S ψ with hGdef
   have hseam : ∀ q, 3 * ε / 8 ≤ infDist q S → infDist q S ≤ 5 * ε / 8 → X q = G q := by
     intro q h1 h2
-    rw [hXin q (by linarith) h2, hprof1 _ h1, one_smul]
+    rw [hXin q (by linarith only [hε, h1]) h2, hprof1 _ h1, one_smul]
   have hout6 : ∀ q, ε / 6 ≤ infDist q S → ∀ u ∈ g.finiteMinimizingDirectionsTo S q,
       g.inner q (X q) u < 0 := hXout
   have hε6 : 0 < ε / 6 := by positivity
@@ -230,8 +230,8 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
     set c : ℝ → M := fun τ => g.expMap (⟨s₀, τ • u⟩ : TangentBundle I M) with hc
     have hcurve : IsMIntegralCurveOn c X (Ioo (3 * ε / 8) (5 * ε / 8)) := by
       intro τ hτ
-      have hτ0 : 0 < τ := by linarith [hτ.1]
-      have hτε : τ < ε := by linarith [hτ.2]
+      have hτ0 : 0 < τ := by linarith only [hε, hτ.1]
+      have hτε : τ < ε := by linarith only [hε, hτ.2]
       obtain ⟨hd, -, -, hder⟩ := tubeGradField_radial g hr2 hnorm hψexp hu hu1 hτ0 hτε
       have hXc' : X (c τ) = G (c τ) := hseam _ (by rw [hd]; exact hτ.1.le) (by rw [hd]; exact hτ.2.le)
       have h' : HasMFDerivAt 𝓘(ℝ, ℝ) I c τ ((1 : ℝ →L[ℝ] ℝ).smulRight (X (c τ))) := by
@@ -241,7 +241,8 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
     set y₀ := φ (-(ε / 2)) (c (ε / 2)) with hy₀
     have hflow : IsMIntegralCurveOn (fun τ => φ τ y₀) X (Ioo (3 * ε / 8) (5 * ε / 8)) :=
       fun τ _ => (hφder τ y₀).hasMFDerivWithinAt
-    have hℓmem : ε / 2 ∈ Ioo (3 * ε / 8) (5 * ε / 8) := ⟨by linarith, by linarith⟩
+    have hℓmem : ε / 2 ∈ Ioo (3 * ε / 8) (5 * ε / 8) :=
+      ⟨by linarith only [hε], by linarith only [hε]⟩
     have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless hℓmem hX1 hcurve hflow
       (by
         change c (ε / 2) = φ (ε / 2) (φ (-(ε / 2)) (c (ε / 2)))
@@ -256,7 +257,7 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
     change ε / 2 - ε / 8 < ‖w‖ at h1
     change ‖w‖ < ε / 2 + ε / 8 at h2
     change φ (‖w‖ - ε / 2) (Φ ⟨s, (ε / 2 / ‖w‖) • w⟩) = Φ ⟨s, w⟩
-    have hw0 : 0 < ‖w‖ := by linarith
+    have hw0 : 0 < ‖w‖ := by linarith only [hε, h1]
     set w₁ : V s := ‖w‖⁻¹ • w with hw₁
     have hw₁n : ‖w₁‖ = 1 := by
       rw [hw₁, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hw0.ne']
@@ -267,45 +268,49 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
     conv_rhs => rw [hwrep]
     rw [hΦray, hΦray]
     obtain ⟨hn, hu1⟩ := hunit s w₁ hw₁n
-    exact (hseamflow (b s) _ hn hu1 ‖w‖ ⟨by linarith, by linarith⟩).symm
+    exact (hseamflow (b s) _ hn hu1 ‖w‖
+      ⟨by linarith only [h1], by linarith only [h2]⟩).symm
   -- monotonicity and crossings
   have hinc : ∀ q, ε / 2 ≤ infDist q S → ∀ t : ℝ, 0 < t →
       infDist q S < infDist (φ t q) S := by
     intro q hq t ht
     have h := infDist_flow_lt_of_le g hr2 hnorm hSc hSne X hXc hφc hφ0 hφadd hφder hε6 hout6 q
-      (t₀ := 0) (t := t) (by rw [hφ0]; linarith) ht
+      (t₀ := 0) (t := t) (by rw [hφ0]; linarith only [hε, hq]) ht
     rwa [hφ0] at h
   have hcross : ∀ q, ε / 2 ≤ infDist q S → ∃! t : ℝ, infDist (φ t q) S = ε / 2 :=
     fun q hq => existsUnique_flow_infDist_eq g hr2 hnorm hSc hSne X hXc hφc hφ0 hφadd hφder hε6
-      hout6 (by linarith) hq
+      hout6 (by linarith only [hε]) hq
   -- the gluing
   obtain ⟨e, he, heinner, heouter, hτreg⟩ := exists_radial_gluing_diffeomorph_ofOrder L hLc hLs
     scale hscale hone hmul hlength (fun x => infDist x S) hdc (ε := ε) (ℓ := ε / 2) (δ := ε / 8)
-    (by positivity) (by positivity) (by linarith) (by linarith) Φ hΦsrc hΦtgt
+    (by positivity) (by positivity) (by linarith only [hε]) (by linarith only [hε]) Φ hΦsrc hΦtgt
     (fun z hz => hΦrad z hz) φ hφs hφ0 hφadd hinc hcross hrad
   have hcrossτ : ∀ x, ε / 2 ≤ infDist x S →
       infDist (φ (hittingTime φ (fun y => infDist y S) x (ε / 2)) x) S = ε / 2 := by
     intro x hx
     obtain ⟨t, ht, -⟩ := hcross x hx
     rw [hittingTime_eq_of_infDist_eq g hr2 hnorm hSc hSne X hXc hφc hφ0 hφadd hφder hε6 hout6
-      (by linarith) hx ht]
+      (by linarith only [hε]) hx ht]
     exact ht
   have heΦ : ∀ z, L z < ε / 2 + ε / 8 → e z = Φ z := by
     intro z hz
     rw [he z]
     split_ifs with h
     · rfl
-    · exact hrad z (by linarith [lt_of_not_ge h]) hz
-  refine ⟨X, φ, ε / 2, A₂, ε / 8, prof, by positivity, hA₂, by positivity, by linarith,
-    by linarith, hXs2, hX4, hφs, hφ0, hφadd, hφder, hXp, fun q hq u hu => hXout q (by linarith) u hu,
-    fun q h1 h2 => ?_, hprofC, fun τ hτ => hprof0 τ hτ, fun τ hτ => hprof1 τ (by linarith),
-    fun τ hτ => hprofpos τ (by linarith), fun x hx => hX0 x (by rw [infDist_zero_of_mem hx]; positivity),
+    · exact hrad z (by linarith only [hε, lt_of_not_ge h]) hz
+  refine ⟨X, φ, ε / 2, A₂, ε / 8, prof, by positivity, hA₂, by positivity, by linarith only [hε],
+    by linarith only [hε], hXs2, hX4, hφs, hφ0, hφadd, hφder, hXp,
+    fun q hq u hu => hXout q (by linarith only [hq]) u hu,
+    fun q h1 h2 => ?_, hprofC, fun τ hτ => hprof0 τ hτ,
+    fun τ hτ => hprof1 τ (by linarith only [hτ]),
+    fun τ hτ => hprofpos τ (by linarith only [hε, hτ]),
+    fun x hx => hX0 x (by rw [infDist_zero_of_mem hx]; positivity),
     e, fun s => ?_, fun z hz => ?_, fun s w hw t ht => ?_, fun s w hw τ hτ => ?_, fun x hx => ?_,
     fun x hx => ?_, ?_⟩
   · -- the gradient clause on the seam
-    have hq0 : 0 < infDist q S := by linarith
-    have hqε : infDist q S < ε := by linarith
-    rw [hseam q (by linarith) (by linarith)]
+    have hq0 : 0 < infDist q S := by linarith only [hε, h1]
+    have hqε : infDist q S < ε := by linarith only [hε, h2]
+    rw [hseam q (by linarith only [h1]) (by linarith only [h2])]
     exact hasMFDerivAt_infDist_tubeGradField g hr2 hnorm hψ hψexp hdS hq0 hqε
   · -- the zero section
     rw [heΦ _ (by change ‖(0 : V s)‖ < _; rw [norm_zero]; positivity)]
@@ -318,14 +323,14 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
   · -- the ray formula
     have htw : L ⟨s, t • w⟩ = t := by
       change ‖t • w‖ = t
-      rw [norm_smul, hw, mul_one, Real.norm_eq_abs, abs_of_pos (by linarith)]
+      rw [norm_smul, hw, mul_one, Real.norm_eq_abs, abs_of_pos (by linarith only [hε, ht])]
     have hℓw : L ⟨s, (ε / 2) • w⟩ = ε / 2 := by
       change ‖(ε / 2) • w‖ = ε / 2
       rw [norm_smul, hw, mul_one, Real.norm_eq_abs, abs_of_pos (by positivity)]
-    rw [he, ite_eq_right (by rw [htw]; linarith), htw, he, ite_eq_left (by rw [hℓw])]
+    rw [he, ite_eq_right (by rw [htw]; exact not_le.mpr ht), htw, he, ite_eq_left (by rw [hℓw])]
     congr 2
     change (⟨s, (ε / 2 / t) • t • w⟩ : TotalSpace F V) = ⟨s, (ε / 2) • w⟩
-    rw [smul_smul, div_mul_cancel₀ _ (by linarith : t ≠ 0)]
+    rw [smul_smul, div_mul_cancel₀ _ (by linarith only [hε, ht] : t ≠ 0)]
   · -- the radial identification of the field
     obtain ⟨hn, hu1⟩ := hunit s w hw
     have hnorm_tw : ∀ t, 0 < t → L ⟨s, t • w⟩ = t := fun t ht => by
@@ -333,7 +338,7 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
       rw [norm_smul, hw, mul_one, Real.norm_eq_abs, abs_of_pos ht]
     by_cases hτ5 : τ < ε / 2 + ε / 8
     · -- inside the tube the ray is the unit normal geodesic
-      have hτε : τ < ε := by linarith
+      have hτε : τ < ε := by linarith only [hε, hτ5]
       obtain ⟨hd₀, -, -, hder⟩ := tubeGradField_radial g hr2 hnorm hψexp hn hu1 hτ hτε
       have hd : infDist (g.expMap (⟨b s, τ • (ι ⟨s, w⟩).snd⟩ : TangentBundle I M)) S = τ := hd₀
       have hev : (fun t : ℝ => e ⟨s, t • w⟩) =ᶠ[𝓝 τ]
@@ -346,9 +351,9 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
       · have h := hder.congr_of_eventuallyEq hev
         rw [hpt]
         exact h
-      · rw [hpt, hXin _ (by rw [hd]; exact hτ) (by rw [hd]; linarith), hd]
+      · rw [hpt, hXin _ (by rw [hd]; exact hτ) (by rw [hd]; linarith only [hτ5]), hd]
     · -- outside, the ray is a flow line
-      have hτℓ : ε / 2 < τ := by linarith
+      have hτℓ : ε / 2 < τ := by linarith only [hε, le_of_not_gt hτ5]
       have hev : (fun t : ℝ => e ⟨s, t • w⟩) =ᶠ[𝓝 τ]
           fun t => φ t (φ (-(ε / 2)) (e ⟨s, (ε / 2) • w⟩)) := by
         filter_upwards [Ioi_mem_nhds hτℓ] with t ht
@@ -367,10 +372,10 @@ theorem exists_finite_normalFlowMap_tube [NeZero (Module.finrank ℝ E)]
       · have h := (hφder τ (φ (-(ε / 2)) (e ⟨s, (ε / 2) • w⟩))).congr_of_eventuallyEq hev
         rw [hpt]
         exact h
-      · rw [hprof1 τ (by linarith), one_smul]
+      · rw [hprof1 τ (by linarith only [hε, le_of_not_gt hτ5]), one_smul]
   · -- the inner inverse
     rw [heinner x hx]
-    exact hΦinv x (by linarith)
+    exact hΦinv x (by linarith only [hε, hx])
   · -- the outer inverse through the actual hitting time
     have hl := hcrossτ x hx
     obtain ⟨hτ0, hsymm⟩ := heouter x hx _ hl

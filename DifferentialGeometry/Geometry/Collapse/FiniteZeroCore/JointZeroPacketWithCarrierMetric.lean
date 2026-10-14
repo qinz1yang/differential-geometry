@@ -128,12 +128,21 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
                   ∃ kB : ContMDiffRiemannianMetric (𝓡 2) nB E2 (TangentSpace (𝓡 2) : B → Type _),
                     ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x),
                       0 ≤ kB.sectionalCurvature x u₁ u₂)) := by
+  have instXOne_LPA02 : ∀ i, IsManifold I3 1 (X i) := fun i => inferInstance
+  have instXTangentT2_LPA02 : ∀ i, T2Space (TangentBundle I3 (X i)) :=
+    fun i => inferInstance
   have instNZ_LPA02 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, hprop, hconn, hRiem, hGH, hpt, hexh, hconv, hdist,
       hcov, hsecG⟩ :=
     exists_finite_cheeger_gromov_limit_with_nonneg_sectional_of_eventual_bounds 3 K
       (by norm_num) (by omega) hr hv A g hmetric p hvol hcurv hη hL hsec
+  have instSubXOne_LPA02 : ∀ i, IsManifold I3 1 (X (φ i)) :=
+    fun i => instXOne_LPA02 (φ i)
+  have instSubXTangentT2_LPA02 : ∀ i, T2Space (TangentBundle I3 (X (φ i))) :=
+    fun i => instXTangentT2_LPA02 (φ i)
+  have instNOne_LPA02 : IsManifold I3 1 N := inferInstance
+  have instNTangentT2_LPA02 : T2Space (TangentBundle I3 N) := inferInstance
   obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=
     exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
   obtain ⟨Hb, hHb, hsecM⟩ := exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
@@ -221,93 +230,94 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrierMetric
                 ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) N' ∞,
                   {y | ηs y ≤ ρ} ⊆ Ψ.source ∧
                     Ψ '' {y | ηs y ≤ ρ} = {x | ‖(D.symm x).2‖ ≤ T}) := by
-      intro d hS hd3' EB instEB1_LPA02 instEB2_LPA02 instEB3_LPA02 hEB B instB1_LPA02
-        instB2_LPA02 instB3_LPA02 instB4_LPA02 instB5_LPA02 b hb hbinj hbS hbinv
-      obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, ι, hdimP, hι, hιb, hιlin, hιnorm,
-          hιν, hιonto⟩ := exists_soul_bundle_data_of_base hr2 G8 hS
-            (by rw [finrank_euclideanSpace_fin]; exact hd3') hEB b hb hbS hbinv
-      have hdimP' : Module.finrank ℝ EB + Module.finrank ℝ F = 3 := by
-        rw [hdimP, finrank_euclideanSpace_fin]
-      -- LFR46 (tube form) + LFR47 flow + T5
-      obtain ⟨X0, ℓ, A₂, eN, hℓ, -, hXB, hmargin, -, W, hW, hWX, -, hdu, -, -, -, -⟩ :=
-        lfr49_noncompact_carrier_data G8 hr8 hGnorm8 hsec8 hSc hSne hout hε₀ ψ hψs hψ hψexp
-          hdS b hbinj hbS hbinv ι hι hιb hιlin hιnorm hιν hιonto q
-      -- (a)
-      obtain ⟨N', mN', cN', hMN', rbN', hRM', r', hr', G', κ, D', W', jt, hpN', hG'norm, hκ, hκG,
-          -, hW', hW'X, hdu', hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
-        lfr49A_carrier_package (X := fun i => X (φ i))
-          (show (6 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) by exact_mod_cast (show 6 ≤ m + 8 by omega))
-          G8 hGnorm8 (fun i => g (φ i))
-          (fun i => hmetric (φ i)) q jN hjNexh
-          (fun x L hL hLt => (hjNconv x L hL hLt).mono_order (by omega)) hjNdist hdimP' eN W hW
-          hdu
-      -- (b): the margin of `W'` for the finite minimizing directions of `G'`
-      have hW'dir : ∀ y : N', A₂ ≤ dist (κ.symm q) y →
-          ∀ w ∈ G'.finiteMinimizingDirectionsTo {κ.symm q} y,
-            G'.inner y (W' y) w ≤ -(1 / 4) := by
-        intro y hy w hw
-        have hw' := cms3flow2_finiteMinimizingDirectionsTo_map (le_trans (by norm_num) hr')
-          (show (2 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) by exact_mod_cast (show 2 ≤ m + 8 by omega))
-          G' hG'norm G8 hGnorm8 (κ : N' → N) hκ (fun a b => κ.dist_eq a b) hκG {κ.symm q} y w hw
-        rw [image_singleton, κ.apply_symm_apply] at hw'
-        rw [hκG, hW'X, hWX]
-        refine hmargin (κ y) ?_ _ hw'
-        rw [← κ.apply_symm_apply q, κ.dist_eq]
-        exact hy
-      have hW'B : ∀ y : N', G'.inner y (W' y) (W' y) ≤ 4 := by
-        intro y
-        rw [hκG, hW'X, hWX]
-        exact hXB (κ y)
-      -- (d): cone and pointed convergence of `N'`
-      have hcone' := hcone_of_isometryEquiv κ hcone
-      have hjtp : ∀ i, jt i (κ.symm q) = p (φ i) := fun i => (hjtpt i).2.trans (hjNpt i).2
-      have hGH' : PointedGHConverges (fun i => jt i (κ.symm q)) (κ.symm q) := by
-        have h := pointedGHConverges_of_isometryEquiv κ hGH
-        have hfun : (fun i => jt i (κ.symm q)) = fun i => p (φ i) := funext hjtp
-        rw [hfun]
-        exact h
-      have hsecM' : ∀ i, ∀ y ∈ Metric.ball (jt i (κ.symm q)) (Hb i),
-          SectionalBoundedBelowAt (g (φ i)) y (-((Hb i)⁻¹ ^ 2)) := by
-        intro i y hy
-        rw [hjtp i] at hy
-        exact hsecM i y hy
-      -- T4 + T5 on `N'`: open balls
-      obtain ⟨R₃, hR₃, hball⟩ := exists_scale_eventually_open_ball_bundle_type_finite
-        (M := fun i => X (φ i))
-        (rbM := fun i => ⟨(g (φ i)).toRiemannianMetric⟩)
-        (rmM := fun i => isRiemannianManifold_of_aligned (g (φ i)) (hmetric (φ i)))
-        (crM := fun i => isContinuousRiemannianBundle_of_smoothRiemannianMetric (g (φ i)))
-        (finrank_euclideanSpace_fin) (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) Hc
-        hcone' (fun i => g (φ i)) (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
-        hjtexh hjtconv hjtdist hjtcov hGH' Hb hHb hsecM' D' W' hW' hℓ.le hW'B hW'dir hdu'
-      -- T4 + T5 closed on `N'`: the actual sublevels
-      obtain ⟨R₄, hR₄, hclosed⟩ := exists_scale_eventually_sublevel_onto_disc_core
-        (M := fun i => X (φ i))
-        (rbM := fun i => ⟨(g (φ i)).toRiemannianMetric⟩)
-        (rmM := fun i => isRiemannianManifold_of_aligned (g (φ i)) (hmetric (φ i)))
-        (crM := fun i => isContinuousRiemannianBundle_of_smoothRiemannianMetric (g (φ i)))
-        (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) (fun i => g (φ i))
-        (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
-        hjtexh hjtconv hjtdist hjtcov D' W' hW' hℓ.le hW'B hW'dir hdu'
-      refine ⟨N', mN', cN', hMN', κ, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D', hdimP',
-        max R₃ R₄, lt_of_lt_of_le hR₃ (le_max_left _ _), fun R hR => ?_, fun R hRpos hR => ?_⟩
-      · filter_upwards [hball R ((le_max_left _ _).trans hR)] with i hi ρ hρ
-        obtain ⟨Ψ, hΨs, hΨt⟩ := hi ρ hρ
-        refine ⟨Ψ.trans D'.toPartialDiffeomorph, ?_, ?_⟩
-        · rw [PartialDiffeomorph.trans_source, hΨs, (hjtpt i).2, (hjNpt i).2]
-          exact inter_eq_left.mpr fun x _ => mem_univ _
-        · apply eq_univ_of_forall
-          intro z
-          refine ⟨mem_univ z, ?_⟩
-          change D'.symm z ∈ Ψ.target
-          rw [hΨt]
-          exact mem_univ _
-      · filter_upwards [hclosed R hRpos ((le_max_right _ _).trans hR)] with i hi ηs eη heη hηs
-          ρ hρ
-        obtain ⟨h1, h2, Wi, h3, h4, h5⟩ := hηs
-        rw [← hjtp i] at h1 h2 h4
-        obtain ⟨T, hT, Ψ, hΨs, hΨi, -⟩ := hi ηs eη heη ⟨h1, h2, Wi, h3, h4, h5⟩ ρ hρ
-        exact ⟨T, hT, Ψ, hΨs, hΨi⟩
+      as_aux_lemma =>
+        intro d hS hd3' EB instEB1_LPA02 instEB2_LPA02 instEB3_LPA02 hEB B instB1_LPA02
+          instB2_LPA02 instB3_LPA02 instB4_LPA02 instB5_LPA02 b hb hbinj hbS hbinv
+        obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, ι, hdimP, hι, hιb, hιlin, hιnorm,
+            hιν, hιonto⟩ := exists_soul_bundle_data_of_base hr2 G8 hS
+              (by rw [finrank_euclideanSpace_fin]; exact hd3') hEB b hb hbS hbinv
+        have hdimP' : Module.finrank ℝ EB + Module.finrank ℝ F = 3 := by
+          rw [hdimP, finrank_euclideanSpace_fin]
+        -- LFR46 (tube form) + LFR47 flow + T5
+        obtain ⟨X0, ℓ, A₂, eN, hℓ, -, hXB, hmargin, -, W, hW, hWX, -, hdu, -, -, -, -⟩ :=
+          lfr49_noncompact_carrier_data G8 hr8 hGnorm8 hsec8 hSc hSne hout hε₀ ψ hψs hψ hψexp
+            hdS b hbinj hbS hbinv ι hι hιb hιlin hιnorm hιν hιonto q
+        -- (a)
+        obtain ⟨N', mN', cN', hMN', rbN', hRM', r', hr', G', κ, D', W', jt, hpN', hG'norm, hκ, hκG,
+            -, hW', hW'X, hdu', hjtpt, hjtexh, hjtconv, hjtdist, hjtcov⟩ :=
+          lfr49A_carrier_package (X := fun i => X (φ i))
+            (show (6 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) by exact_mod_cast (show 6 ≤ m + 8 by omega))
+            G8 hGnorm8 (fun i => g (φ i))
+            (fun i => hmetric (φ i)) q jN hjNexh
+            (fun x L hL hLt => (hjNconv x L hL hLt).mono_order (by omega)) hjNdist hdimP' eN W hW
+            hdu
+        -- (b): the margin of `W'` for the finite minimizing directions of `G'`
+        have hW'dir : ∀ y : N', A₂ ≤ dist (κ.symm q) y →
+            ∀ w ∈ G'.finiteMinimizingDirectionsTo {κ.symm q} y,
+              G'.inner y (W' y) w ≤ -(1 / 4) := by
+          intro y hy w hw
+          have hw' := cms3flow2_finiteMinimizingDirectionsTo_map (le_trans (by norm_num) hr')
+            (show (2 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) by exact_mod_cast (show 2 ≤ m + 8 by omega))
+            G' hG'norm G8 hGnorm8 (κ : N' → N) hκ (fun a b => κ.dist_eq a b) hκG {κ.symm q} y w hw
+          rw [image_singleton, κ.apply_symm_apply] at hw'
+          rw [hκG, hW'X, hWX]
+          refine hmargin (κ y) ?_ _ hw'
+          rw [← κ.apply_symm_apply q, κ.dist_eq]
+          exact hy
+        have hW'B : ∀ y : N', G'.inner y (W' y) (W' y) ≤ 4 := by
+          intro y
+          rw [hκG, hW'X, hWX]
+          exact hXB (κ y)
+        -- (d): cone and pointed convergence of `N'`
+        have hcone' := hcone_of_isometryEquiv κ hcone
+        have hjtp : ∀ i, jt i (κ.symm q) = p (φ i) := fun i => (hjtpt i).2.trans (hjNpt i).2
+        have hGH' : PointedGHConverges (fun i => jt i (κ.symm q)) (κ.symm q) := by
+          have h := pointedGHConverges_of_isometryEquiv κ hGH
+          have hfun : (fun i => jt i (κ.symm q)) = fun i => p (φ i) := funext hjtp
+          rw [hfun]
+          exact h
+        have hsecM' : ∀ i, ∀ y ∈ Metric.ball (jt i (κ.symm q)) (Hb i),
+            SectionalBoundedBelowAt (g (φ i)) y (-((Hb i)⁻¹ ^ 2)) := by
+          intro i y hy
+          rw [hjtp i] at hy
+          exact hsecM i y hy
+        -- T4 + T5 on `N'`: open balls
+        obtain ⟨R₃, hR₃, hball⟩ := exists_scale_eventually_open_ball_bundle_type_finite
+          (M := fun i => X (φ i))
+          (rbM := fun i => ⟨(g (φ i)).toRiemannianMetric⟩)
+          (rmM := fun i => isRiemannianManifold_of_aligned (g (φ i)) (hmetric (φ i)))
+          (crM := fun i => isContinuousRiemannianBundle_of_smoothRiemannianMetric (g (φ i)))
+          (finrank_euclideanSpace_fin) (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) Hc
+          hcone' (fun i => g (φ i)) (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
+          hjtexh hjtconv hjtdist hjtcov hGH' Hb hHb hsecM' D' W' hW' hℓ.le hW'B hW'dir hdu'
+        -- T4 + T5 closed on `N'`: the actual sublevels
+        obtain ⟨R₄, hR₄, hclosed⟩ := exists_scale_eventually_sublevel_onto_disc_core
+          (M := fun i => X (φ i))
+          (rbM := fun i => ⟨(g (φ i)).toRiemannianMetric⟩)
+          (rmM := fun i => isRiemannianManifold_of_aligned (g (φ i)) (hmetric (φ i)))
+          (crM := fun i => isContinuousRiemannianBundle_of_smoothRiemannianMetric (g (φ i)))
+          (le_trans (by norm_num) hr') G' hG'norm (κ.symm q) (fun i => g (φ i))
+          (fun i => isMetricNorm_of_riemannianBundle (g (φ i))) jt
+          hjtexh hjtconv hjtdist hjtcov D' W' hW' hℓ.le hW'B hW'dir hdu'
+        refine ⟨N', mN', cN', hMN', κ, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D', hdimP',
+          max R₃ R₄, lt_of_lt_of_le hR₃ (le_max_left _ _), fun R hR => ?_, fun R hRpos hR => ?_⟩
+        · filter_upwards [hball R ((le_max_left _ _).trans hR)] with i hi ρ hρ
+          obtain ⟨Ψ, hΨs, hΨt⟩ := hi ρ hρ
+          refine ⟨Ψ.trans D'.toPartialDiffeomorph, ?_, ?_⟩
+          · rw [PartialDiffeomorph.trans_source, hΨs, (hjtpt i).2, (hjNpt i).2]
+            exact inter_eq_left.mpr fun x _ => mem_univ _
+          · apply eq_univ_of_forall
+            intro z
+            refine ⟨mem_univ z, ?_⟩
+            change D'.symm z ∈ Ψ.target
+            rw [hΨt]
+            exact mem_univ _
+        · filter_upwards [hclosed R hRpos ((le_max_right _ _).trans hR)] with i hi ηs eη heη hηs
+            ρ hρ
+          obtain ⟨h1, h2, Wi, h3, h4, h5⟩ := hηs
+          rw [← hjtp i] at h1 h2 h4
+          obtain ⟨T, hT, Ψ, hΨs, hΨi, -⟩ := hi ηs eη heη ⟨h1, h2, Wi, h3, h4, h5⟩ ρ hρ
+          exact ⟨T, hT, Ψ, hΨs, hΨi⟩
     -- the case split on the soul dimension
     set d := maxSliceDimOfOrder I3 ((((m + 8 : ℕ) : ℕ∞)) : ℕ∞ω) S with hddef
     have hd : d < 3 := by rw [finrank_euclideanSpace_fin] at hd3; exact hd3

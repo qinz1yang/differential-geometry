@@ -221,6 +221,37 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
+private theorem backwardTraces_half_product_lower_bound {r s R t : ℝ}
+    (hr : 0 ≤ r) (hs : 0 ≤ s) (hR : r / 2 ≤ R) (ht : s / 2 ≤ t) :
+    r * s / 4 ≤ R * t := by
+  calc
+    r * s / 4 = (r / 2) * (s / 2) := by ring
+    _ ≤ R * t := mul_le_mul hR ht (div_nonneg hs two_pos.le)
+      ((div_nonneg hr two_pos.le).trans hR)
+
+private theorem backwardTraces_radius_le {A r R : ℝ} (hA : 0 < A)
+    (hr : 0 < r) (hR : 0 < R) (hRle : R ≤ 2 * r) :
+    A / Real.sqrt r ≤ 2 * A / Real.sqrt R := by
+  rw [div_le_div_iff₀ (Real.sqrt_pos.mpr hr) (Real.sqrt_pos.mpr hR)]
+  have hsq : Real.sqrt R ≤ 2 * Real.sqrt r := by
+    rw [show (2 : ℝ) = Real.sqrt 4 by
+      rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)],
+      ← Real.sqrt_mul (by norm_num)]
+    exact Real.sqrt_le_sqrt (by linarith only [hRle, hr])
+  calc
+    A * Real.sqrt R ≤ A * (2 * Real.sqrt r) := mul_le_mul_of_nonneg_left hsq hA.le
+    _ = 2 * A * Real.sqrt r := by ring
+
+private theorem backwardTraces_scalar_contradiction {Q k r R W : ℝ}
+    (hr : 0 < r) (hR : R ≤ 2 * r) (hQ : 1 ≤ Q) (hk : Q ≤ k)
+    (hW : W ≤ Q * R) (hbad : 2 * (k + 1) * r < W) : False := by
+  have h1 : Q * R ≤ Q * (2 * r) :=
+    mul_le_mul_of_nonneg_left hR (zero_le_one.trans hQ)
+  have h2 : Q * (2 * r) ≤ k * (2 * r) :=
+    mul_le_mul_of_nonneg_right hk (mul_nonneg two_pos.le hr.le)
+  have h3 : k * (2 * r) ≤ 2 * (k + 1) * r := by linarith only [hr]
+  exact (not_lt_of_ge (hW.trans (h1.trans (h2.trans h3)))) hbad
+
 theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chain_backward_traces
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {θ : ℝ} (hθ : 0 < θ)
@@ -274,27 +305,8 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
     intro A hA
     by_contra hcon
     push Not at hcon
-    have hfreq : ∀ k : ℕ, ∃ᶠ n in atTop,
-        (∃ w : (G n).terminalRegularOpen,
-          riemannianEDistOf (L n).metric (x n) w <
-            ENNReal.ofReal (A / Real.sqrt (metricScalarAt (L n).metric (x n))) ∧
-          4 * ((k : ℝ) + 1) * metricScalarAt (L n).metric (x n) <
-            metricScalarAt (L n).metric w) ∧
-        1 ≤ metricScalarAt (L n).metric (x n) ∧ q n < metricScalarAt (L n).metric (x n) ∧
-        ∀ᶠ τ in 𝓝[<] s n,
-          ∀ (N : ℕ) (p : ℕ → ((H n).stage (Fin.last (H n).eventCount)).Carrier)
-            (δ : ℕ → ℝ) (M : ℝ), p 0 = (x n).val → (∀ k ≤ N, 0 < δ k) →
-            (∀ k < N, p (k + 1) ∈ riemannianBallOf ((G n).flow.base.metric τ) (p k) (δ k)) →
-            (∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.base.metric τ) (p k) (δ k),
-              (G n).flow.scalar τ z ≤ M) →
-            (G n).flow.scalar τ (x n).val ≤ M →
-            M ≤ D n ^ 2 * (G n).flow.scalar τ (x n).val →
-            ∑ k ∈ Finset.range (N + 1), δ k ≤ D n / Real.sqrt ((G n).flow.scalar τ (x n).val) →
-            ∀ k ≤ N, ∀ z ∈ riemannianBallOf ((G n).flow.base.metric τ) (p k) (δ k),
-              ∃ first : Fin ((H n).eventCount + 1), (H n).time first ≤ τ - θ / M ∧
-                Nonempty (BackwardPointTrace (H n).toHistory first (Fin.last (H n).eventCount)
-                  (Fin.le_last first) z) := fun k =>
-      (hcon (4 * ((k : ℝ) + 1)) (by linarith [(k.cast_nonneg : (0 : ℝ) ≤ k)])).and_eventually
+    have hfreq (k : ℕ) :=
+      (hcon (4 * ((k : ℝ) + 1)) (by linarith only [(k.cast_nonneg : (0 : ℝ) ≤ k)])).and_eventually
         ((hR.eventually_ge_atTop 1).and (hqx.and hsupply))
     obtain ⟨φ, hφ, hbad⟩ := Filter.extraction_forall_of_frequently hfreq
     choose w hwd hwbad using fun k => (hbad k).1
@@ -329,16 +341,17 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
       have hs0 : 0 < s (φ k) :=
         ((H (φ k)).toHistory.time_nonneg _).trans_lt (G (φ k)).lt
       have hlow : max ((H (φ k)).time (Fin.last (H (φ k)).eventCount)) (s (φ k) / 2) <
-          s (φ k) := max_lt (G (φ k)).lt (by linarith)
+          s (φ k) := max_lt (G (φ k)).lt (by linarith only [hs0])
       have hw2 : 2 * ((k : ℝ) + 1) * metricScalarAt (L (φ k)).metric (x (φ k)) <
           metricScalarAt (L (φ k)).metric (w k) := by
-        have := hwbad k
-        nlinarith [(k.cast_nonneg : (0 : ℝ) ≤ k)]
+        have hcoeff : 2 * ((k : ℝ) + 1) ≤ 4 * ((k : ℝ) + 1) := by
+          linarith only [(k.cast_nonneg : (0 : ℝ) ≤ k)]
+        exact (mul_le_mul_of_nonneg_right hcoeff hRl.le).trans_lt (hwbad k)
       filter_upwards [Ioo_mem_nhdsLT hlow,
         ((L (φ k)).tendsto_metricScalarAt (x (φ k))).eventually
-          (Ioo_mem_nhds (by linarith : metricScalarAt (L (φ k)).metric (x (φ k)) / 2 <
+          (Ioo_mem_nhds (by linarith only [hRl] : metricScalarAt (L (φ k)).metric (x (φ k)) / 2 <
             metricScalarAt (L (φ k)).metric (x (φ k)))
-            (by linarith : metricScalarAt (L (φ k)).metric (x (φ k)) <
+            (by linarith only [hRl] : metricScalarAt (L (φ k)).metric (x (φ k)) <
               2 * metricScalarAt (L (φ k)).metric (x (φ k)))),
         ((L (φ k)).tendsto_metricScalarAt (x (φ k))).eventually (lt_mem_nhds (hbad k).2.2.1),
         (L (φ k)).eventually_riemannianEDistOf_lt (x (φ k)) (w k) (hwd k),
@@ -350,7 +363,7 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
       (le_max_left _ _).trans_lt (hτ k).1.1
     have hτs (k : ℕ) : τ k < s (φ k) := (hτ k).1.2
     have hτ2 (k : ℕ) : s (φ k) / 2 ≤ τ k := ((le_max_right _ _).trans_lt (hτ k).1.1).le
-    obtain ⟨Q₀, -, hQ₀⟩ :=
+    obtain ⟨Q₀, hQ₀lower, hQ₀⟩ :=
       RetainedCoreHistory.eventually_scalar_bound_at_distance_of_chain_backward_traces hεle hκ
         hphi hθ (fun k => H (φ k)) (fun k => hend (φ k)) (fun k => s (φ k))
         (fun k => G (φ k)) (fun k => hG (φ k)) τ hτa hτs (fun k => (x (φ k)).val)
@@ -364,7 +377,7 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
             have hRl := zero_lt_one.trans_le (hR1 k)
             change metricScalarAt (L (φ k)).metric (x (φ k)) * s (φ k) / 4 ≤
               (G (φ k)).flow.scalar (τ k) (x (φ k)).val * τ k
-            nlinarith)
+            exact backwardTraces_half_product_lower_bound hRl.le hs0.le h1.le h2)
           ((hRs.comp hφt).atTop_div_const (by norm_num : (0 : ℝ) < 4)))
         (fun k y' hy' => hW (φ k) y' (τ k) ⟨hτa k, hτs k⟩ hy')
         (fun k => hslabs (φ k))
@@ -385,34 +398,19 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
     obtain ⟨k, hk, hkQ⟩ := (hQ₀.and (eventually_gt_atTop ⌈Q₀⌉₊)).exists
     have hRl : 0 < metricScalarAt (L (φ k)).metric (x (φ k)) := zero_lt_one.trans_le (hR1 k)
     have hRτ := (hτ k).2.1
-    have hRτpos : 0 < (G (φ k)).flow.scalar (τ k) (x (φ k)).val := by linarith [hRτ.1]
+    have hRτpos : 0 < (G (φ k)).flow.scalar (τ k) (x (φ k)).val :=
+      (div_pos hRl two_pos).trans hRτ.1
     have hball : (w k).val ∈ riemannianBallOf ((G (φ k)).flow.base.metric (τ k)) (x (φ k)).val
         (2 * A / Real.sqrt ((G (φ k)).flow.scalar (τ k) (x (φ k)).val)) := by
       change riemannianEDistOf ((G (φ k)).flow.base.metric (τ k)) (x (φ k)).val (w k).val < _
       refine (hτ k).2.2.2.1.trans_le (ENNReal.ofReal_le_ofReal ?_)
-      rw [div_le_div_iff₀ (Real.sqrt_pos.mpr hRl) (Real.sqrt_pos.mpr hRτpos)]
-      have hsq : Real.sqrt ((G (φ k)).flow.scalar (τ k) (x (φ k)).val) ≤
-          2 * Real.sqrt (metricScalarAt (L (φ k)).metric (x (φ k))) := by
-        rw [show (2 : ℝ) = Real.sqrt 4 by
-          rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)],
-          ← Real.sqrt_mul (by norm_num)]
-        exact Real.sqrt_le_sqrt (by linarith [hRτ.2])
-      nlinarith
+      exact backwardTraces_radius_le hA hRl hRτpos hRτ.2.le
     have hle : (G (φ k)).flow.scalar (τ k) (w k).val ≤
         Q₀ * (G (φ k)).flow.scalar (τ k) (x (φ k)).val := hk (w k).val hball
     have hceil : Q₀ ≤ (k : ℝ) := (Nat.le_ceil Q₀).trans (by exact_mod_cast hkQ.le)
     have hwk : 2 * ((k : ℝ) + 1) * metricScalarAt (L (φ k)).metric (x (φ k)) <
         (G (φ k)).flow.scalar (τ k) (w k).val := (hτ k).2.2.2.2.1
-    have hQ0 : 0 ≤ Q₀ := by
-      by_contra hneg
-      have := mul_neg_of_neg_of_pos (not_le.mp hneg) hRτpos
-      have hw0 : 0 < (G (φ k)).flow.scalar (τ k) (w k).val := by
-        nlinarith [(k.cast_nonneg : (0 : ℝ) ≤ k)]
-      linarith
-    have h1 := mul_le_mul_of_nonneg_left hRτ.2.le hQ0
-    have h2 := mul_le_mul_of_nonneg_right hceil (by linarith : (0 : ℝ) ≤
-      2 * metricScalarAt (L (φ k)).metric (x (φ k)))
-    nlinarith
+    exact backwardTraces_scalar_contradiction hRl hRτ.2.le hQ₀lower hceil hle hwk
   intro A hA
   obtain ⟨Q, hQ, hev⟩ := hbound (2 * A) (by positivity)
   refine ⟨Q, hQ, ?_⟩
@@ -420,7 +418,7 @@ theorem RetainedCoreHistory.eventually_terminal_scalar_bound_at_distance_of_chai
   have hsq : 0 < Real.sqrt (metricScalarAt (L n).metric (x n)) := Real.sqrt_pos.mpr hRn
   have hlt : A / Real.sqrt (metricScalarAt (L n).metric (x n)) <
       2 * A / Real.sqrt (metricScalarAt (L n).metric (x n)) :=
-    div_lt_div_of_pos_right (by linarith) hsq
+    div_lt_div_of_pos_right (by linarith only [hA]) hsq
   refine ⟨fun w hw => hn w (hw.trans ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr hlt)),
     ?_⟩
   refine ((L n).isCompact_scalar_sublevel

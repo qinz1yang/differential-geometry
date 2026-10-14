@@ -167,6 +167,58 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {W : CompactCarrier.{u}} {F : M → W.Carrier}
 
+private theorem corner_germ_cone_estimate {G : Type*} [NormedAddCommGroup G]
+    [NormedSpace ℝ G] (μ : G →L[ℝ] ℝ) (u w r : G) {s : ℝ}
+    (hs : 0 < s) (hu : μ u ≠ 0) (hw : w = s • u + r)
+    (hr : ‖r‖ ≤ s * (|μ u| / (4 * (‖μ‖ + 1)))) :
+    (|μ u| / (2 * (‖u‖ + |μ u| + 1))) * ‖w‖ < |μ w| := by
+  set a : ℝ := |μ u| with ha
+  set b : ℝ := ‖u‖ with hb
+  set δ : ℝ := a / (4 * (‖μ‖ + 1)) with hδ
+  set ε : ℝ := a / (2 * (b + a + 1)) with hε
+  have hapos : 0 < a := abs_pos.mpr hu
+  have hεpos : 0 < ε := by positivity
+  have hμδ : ‖μ‖ * δ ≤ a / 4 := by
+    rw [hδ, mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith only [hapos]
+  have hδa : δ ≤ a / 4 := by
+    rw [hδ, div_le_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith only [hapos, norm_nonneg μ]
+  have hμr : |μ r| ≤ ‖μ‖ * ‖r‖ := by
+    rw [← Real.norm_eq_abs]
+    exact μ.le_opNorm r
+  have hμlow : 3 / 4 * (s * a) ≤ |μ w| := by
+    rw [hw, map_add, map_smul, smul_eq_mul]
+    have h1 : |s * μ u| = s * a := by rw [abs_mul, abs_of_pos hs]
+    have h2 : |s * μ u| - |μ r| ≤ |s * μ u + μ r| := by
+      have := abs_sub_abs_le_abs_sub (s * μ u) (-(μ r))
+      simpa [sub_neg_eq_add] using this
+    have h3 : ‖μ‖ * ‖r‖ ≤ s * (a / 4) := by
+      calc ‖μ‖ * ‖r‖ ≤ ‖μ‖ * (s * δ) :=
+          mul_le_mul_of_nonneg_left hr (norm_nonneg μ)
+        _ = s * (‖μ‖ * δ) := by ring
+        _ ≤ s * (a / 4) := mul_le_mul_of_nonneg_left hμδ hs.le
+    linarith only [h1, h2, hμr, h3]
+  have hnorm : ‖w‖ ≤ s * (b + a / 4) := by
+    rw [hw]
+    calc ‖s • u + r‖ ≤ ‖s • u‖ + ‖r‖ := norm_add_le _ _
+      _ ≤ s * b + s * δ := by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs]
+        exact add_le_add le_rfl hr
+      _ ≤ s * (b + a / 4) := by
+        rw [mul_add]
+        exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hδa hs.le)
+  have hεb : ε * (b + a / 4) ≤ a / 2 := by
+    rw [hε, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith only [sq_nonneg a, hapos]
+  change ε * ‖w‖ < |μ w|
+  calc ε * ‖w‖ ≤ ε * (s * (b + a / 4)) :=
+      mul_le_mul_of_nonneg_left hnorm hεpos.le
+    _ = s * (ε * (b + a / 4)) := by ring
+    _ ≤ s * (a / 2) := mul_le_mul_of_nonneg_left hεb hs.le
+    _ < 3 / 4 * (s * a) := by linarith only [mul_pos hs hapos]
+    _ ≤ |μ w| := hμlow
+
 /-- **Corner germ.** The image of a full-rank map of a three-manifold with corners (any convex
 model) reaches each of its points, in the ambient chart, along every non-flat direction: for every
 nonzero `μ` there are ambient interior points of the image arbitrarily close to `y₀ = ψ (F q)` with
@@ -207,7 +259,7 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
       · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
           abs_of_pos hδpos, hδ]
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-        nlinarith [norm_nonneg v₀]
+        nlinarith only [hr, norm_nonneg v₀]
       · have : z₀ + δ • v₀ - x₀ = (z₀ - x₀) + δ • v₀ := by abel
         rw [this, map_add, map_add, h0, map_smul, map_smul, smul_eq_mul, zero_add]
         exact mul_ne_zero hδpos.ne' hv₀
@@ -218,17 +270,11 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
   set b : ℝ := ‖A v‖ with hb
   set δ : ℝ := a / (4 * (‖μ‖ + 1)) with hδ
   have hδpos : 0 < δ := by positivity
-  have hμδ : ‖μ‖ * δ ≤ a / 4 := by
-    rw [hδ, mul_div_assoc', div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith [norm_nonneg μ]
-  have hδa : δ ≤ a / 4 := by
-    rw [hδ, div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith [norm_nonneg μ]
   set η : ℝ := δ / (‖v‖ + 1) with hη
   have hηpos : 0 < η := by positivity
   have hηv : η * ‖v‖ ≤ δ := by
     rw [hη, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
-    nlinarith [norm_nonneg v]
+    nlinarith only [hδpos]
   set ε : ℝ := a / (2 * (b + a + 1)) with hε
   have hεpos : 0 < ε := by positivity
   -- the ray `x₀ + s • v`
@@ -268,45 +314,14 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0] at hsl
       exact hsl
     have hr'δ : ‖r'‖ ≤ s * δ := by
-      have := mul_le_mul_of_nonneg_left hηv hs0.le
-      nlinarith
+      calc ‖r'‖ ≤ η * (s * ‖v‖) := hr'n
+        _ = s * (η * ‖v‖) := by ring
+        _ ≤ s * δ := mul_le_mul_of_nonneg_left hηv hs0.le
     have hsplit : g (p s) - y₀ = s • A v + r' := by
       rw [hr']
       simp only [ContinuousLinearEquiv.coe_coe, map_smul]
       abel
-    have hμr : |μ r'| ≤ ‖μ‖ * ‖r'‖ := by
-      rw [← Real.norm_eq_abs]
-      exact μ.le_opNorm r'
-    have hμlow : 3 / 4 * (s * a) ≤ |μ (g (p s) - y₀)| := by
-      rw [hsplit, map_add, map_smul, smul_eq_mul]
-      have h1 : |s * μ (A v)| = s * a := by rw [abs_mul, abs_of_pos hs0]
-      have h2 : |s * μ (A v)| - |μ r'| ≤ |s * μ (A v) + μ r'| := by
-        have := abs_sub_abs_le_abs_sub (s * μ (A v)) (-(μ r'))
-        simpa [sub_neg_eq_add] using this
-      have h3 : ‖μ‖ * ‖r'‖ ≤ s * (a / 4) := by
-        calc ‖μ‖ * ‖r'‖ ≤ ‖μ‖ * (s * δ) := mul_le_mul_of_nonneg_left hr'δ (norm_nonneg μ)
-          _ = s * (‖μ‖ * δ) := by ring
-          _ ≤ s * (a / 4) := mul_le_mul_of_nonneg_left hμδ hs0.le
-      linarith
-    have hnorm : ‖g (p s) - y₀‖ ≤ s * (b + a / 4) := by
-      rw [hsplit]
-      calc ‖s • A v + r'‖
-          ≤ ‖s • A v‖ + ‖r'‖ := norm_add_le _ _
-        _ ≤ s * b + s * δ := by
-            rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0]
-            linarith
-        _ ≤ s * (b + a / 4) := by
-            have := mul_le_mul_of_nonneg_left hδa hs0.le
-            linarith
-    have hεb : ε * (b + a / 4) ≤ a / 2 := by
-      rw [hε, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
-      have hb0 : 0 ≤ b := norm_nonneg _
-      nlinarith
-    calc ε * ‖g (p s) - y₀‖ ≤ ε * (s * (b + a / 4)) := mul_le_mul_of_nonneg_left hnorm hεpos.le
-      _ = s * (ε * (b + a / 4)) := by ring
-      _ ≤ s * (a / 2) := mul_le_mul_of_nonneg_left hεb hs0.le
-      _ < 3 / 4 * (s * a) := by have := mul_pos hs0 hapos; linarith
-      _ ≤ |μ (g (p s) - y₀)| := hμlow
+    exact corner_germ_cone_estimate μ (A v) (g (p s) - y₀) r' hs0 hzμ hsplit hr'δ
   · obtain ⟨hxT, hxS⟩ := hVsub (p s) ⟨hsV, interior_subset (hpint s hs)⟩
     exact symm_writtenInExtChartAt_mem_interior_range hdim hF hbij hxT hxS (hpint s hs)
 

@@ -219,13 +219,13 @@ theorem eventually_nonempty_boundaryPacketsBF_BCG3
   refine k5.2.elim fun bc₀ k6 => ?_
   refine ⟨τ₀, k5.1, bc₀, k6.1, fun σc ε μ τ hσc hσcσ₀ _ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
     hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  have hb'pos : 0 < b' := by have := hs.trans hsb'; linarith
+  have hb'pos : 0 < b' := by linarith only [hs, hsb']
   refine (k6.2 σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s' hs hssmall hsb' hss'
     hb'd hs'd hb'e hs'e).elim fun a₀ k7 => ?_
   refine k7.elim fun b₁ k8 => ?_
   refine ⟨a₀, b₁, k8.1, k8.2.1,
     fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
-  have hΔΛ : 600 * Δ * Λ ≤ 1 := by linarith [mul_pos hΔpos hΛ]
+  have hΔΛ : 600 * Δ * Λ ≤ 1 := by linarith only [hΛΔ]
   refine (k8.2.2 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8).elim fun w₀ k9 => ?_
   have hvol4 : 0 < euclideanThreeUnitBallVolume / 4 := by
     unfold euclideanThreeUnitBallVolume; positivity
@@ -243,7 +243,14 @@ theorem eventually_nonempty_boundaryPacketsBF_BCG3
     hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
   -- ONE completion at cut height `4` for every `n`, before `V`
   have hT1 := fun n => exists_interior_completion_cut_BDRY1 (W n) (g n) (a := 4) (by norm_num)
-  choose ĝ O hcomp hO hKO heqO hle using hT1
+  let ĝ := fun n => Classical.choose (hT1 n)
+  let O := fun n => Classical.choose (Classical.choose_spec (hT1 n))
+  have hcompletion := fun n => Classical.choose_spec (Classical.choose_spec (hT1 n))
+  have hcomp := fun n => (hcompletion n).1
+  have hO := fun n => (hcompletion n).2.1
+  have hKO := fun n => (hcompletion n).2.2.1
+  have heqO := fun n => (hcompletion n).2.2.2.1
+  have hle := fun n => (hcompletion n).2.2.2.2
   have heq4 : ∀ n (x : (W n).pieceInterior ⊤),
       ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
         (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x :=
@@ -312,7 +319,7 @@ theorem eventually_nonempty_boundaryPacketsBF_BCG3
   -- the family of the regionalised kernel on `(W°, ĝ)`
   refine (hbind (max L₀ Lmax) (le_max_left _ _) (le_max_right _ _) (W n) (g n) (ĝ n)
     (hcomp n) (heq4 n) (hle n) (ρ n) hρpos hsm hlip (fun p => (hlc p).1) (n : ℝ)
-    (by linarith only [h8]) (by linarith only [h2300]) h16
+    h8 h2300 h16
     (fun p => ⟨(hdata p).1, (hdata p).2.1, (hdata p).2.2.1, (hdata p).2.2.2.1⟩)).elim
     fun hcN e1 => ?_
   refine e1.elim fun L e2 => ?_

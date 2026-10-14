@@ -1156,6 +1156,42 @@ theorem pieceSyncMap_eq_comp (p : Q.surface.Carrier × Circle) :
 
 end Synced
 
+private theorem syncedPiece_transport {k : ℕ} (Q : PlanarBase.{u} k)
+    {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
+    (f g : Q.surface.Carrier × Circle → U)
+    (H : (Q.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model Q.surface.kind).prod (𝓡 1),
+      (SurfaceModel.model Q.surface.kind).prod (𝓡 1)⟯ (Q.surface.Carrier × Circle))
+    (hf : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+      (fun p => (f p).val))
+    (hinj : Function.Injective f)
+    (hderiv : ∀ p, Function.Bijective
+      (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model
+        (fun p => (f p).val) p))
+    (hcomp : ∀ p, g p = f (H p)) :
+    ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞
+      (fun p => (g p).val) ∧
+    Topology.IsClosedEmbedding g ∧
+    (∀ p, Function.Bijective (mfderiv ((SurfaceModel.model Q.surface.kind).prod (𝓡 1))
+      C.model (fun p => (g p).val) p)) ∧ range g = range f := by
+  have hsm : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞ g :=
+    (((ContMDiff.subtypeVal_comp_iff U f).mp hf).comp H.contMDiff).congr hcomp
+  have hginj : Function.Injective g := by
+    intro p p' h
+    exact H.injective (hinj ((hcomp p).symm.trans (h.trans (hcomp p'))))
+  refine ⟨contMDiff_subtype_val.comp hsm, hsm.continuous.isClosedEmbedding hginj, ?_, ?_⟩
+  · intro p
+    have hval : (fun q => (g q).val) = (fun q => (f q).val) ∘ H :=
+      funext fun q => congrArg Subtype.val (hcomp q)
+    rw [hval, mfderiv_comp p (hf.mdifferentiableAt (by simp))
+      (H.contMDiff.mdifferentiableAt (by simp))]
+    exact (hderiv (H p)).comp (H.mfderivToContinuousLinearEquiv (by simp) p).bijective
+  · ext x
+    constructor
+    · rintro ⟨p, rfl⟩
+      exact ⟨H p, (hcomp p).symm⟩
+    · rintro ⟨p, rfl⟩
+      exact ⟨H.symm p, (hcomp (H.symm p)).trans (congrArg f (H.apply_symm_apply p))⟩
+
 section Main
 
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
@@ -1191,7 +1227,8 @@ theorem exists_syncedPiece (F : CircleFibration C U) {k : ℕ} (hk : k ∈ ({1, 
     ((Finset.lt_inf'_iff hne).mpr fun l _ => (L l).width_pos)
   have hw1 : w / 2 < 1 := by
     have : w ≤ 1 / 2 := min_le_left _ _
-    linarith
+    linarith only [this]
+  have hw4 : 0 < w / 4 := div_pos hw (by norm_num)
   have hwL : ∀ l, w ≤ (L l).width := fun l =>
     (min_le_right _ _).trans (Finset.inf'_le _ (Finset.mem_univ l))
   have hK := isClosed_range_piece Q hι
@@ -1202,42 +1239,24 @@ theorem exists_syncedPiece (F : CircleFibration C U) {k : ℕ} (hk : k ∈ ({1, 
   let H := pieceSyncH F Q A hK Ψ hΨ hιi c b L w σ hcol hw hw1 hwL
   let G := pieceSyncMap Q F c b L w Φ₀
   have hGH : ∀ p, G p = Φ₀ (H p) := pieceSyncMap_eq_comp F Q A hK Ψ hΨ hιi c b L w σ hcol hw hw1 hwL
-  have hGsm : ContMDiff ((SurfaceModel.model Q.surface.kind).prod (𝓡 1)) C.model ∞ G :=
-    contMDiff_pieceSyncMap Q F c b L w Φ₀ (contMDiff_pieceMap_opens F Q A hK Ψ) hw hw1
-  have hGinj : Function.Injective G := by
-    intro p p' h
-    rw [hGH, hGH] at h
-    exact H.injective (injective_pieceMap F Q A hK Ψ h)
-  refine ⟨G, contMDiff_subtype_val.comp hGsm, ?_, ?_, ?_, ?_, ?_⟩
-  · exact hGsm.continuous.isClosedEmbedding hGinj
-  · intro p
-    have hcomp : (fun q => (G q).val) = (fun q => (Φ₀ q).val) ∘ H := funext fun q => by
-      simp only [Function.comp_apply, hGH]
-    rw [hcomp, mfderiv_comp p ((contMDiff_pieceMap F Q A hK Ψ).mdifferentiableAt (by simp))
-      (H.contMDiff.mdifferentiableAt (by simp))]
-    exact (bijective_mfderiv_pieceMap F Q A hK Ψ (H p)).comp
-      (H.mfderivToContinuousLinearEquiv (by simp) p).bijective
+  obtain ⟨hGsm, hGemb, hGderiv, hGrange⟩ := syncedPiece_transport Q Φ₀ G H
+    (contMDiff_pieceMap F Q A hK Ψ) (injective_pieceMap F Q A hK Ψ)
+    (bijective_mfderiv_pieceMap F Q A hK Ψ) hGH
+  refine ⟨G, hGsm, hGemb, hGderiv, ?_, hGrange.trans (range_pieceMap F Q A hK Ψ), ?_⟩
   · exact projection_pieceSyncMap Q F c b L w Φ₀ (projection_pieceMap F Q A hK Ψ hΨ) σ hcol hw hwL
-  · rw [← range_pieceMap F Q A hK Ψ]
-    ext x
-    constructor
-    · rintro ⟨p, rfl⟩
-      exact ⟨H p, (hGH p).symm⟩
-    · rintro ⟨p, rfl⟩
-      exact ⟨H.symm p, by rw [hGH, H.apply_symm_apply]⟩
-  · refine ⟨w / 4, by positivity, fun l t v s hs hsδ => ?_⟩
-    have hs1 : s < 1 := by linarith
+  · refine ⟨w / 4, hw4, fun l t v s hs hsδ => ?_⟩
+    have hs1 : s < 1 := by linarith only [hw1, hsδ]
     have h1 : G (Q.collar l (t, halfPoint s hs), v) =
         (L l).flow (if b l then s else -s) (Φ₀ (Q.collar l (t, halfZero), v)) :=
       syncMap_collar_small Q F c b L w Φ₀ hw t hs hsδ.le hs1 v
     have h0 : G (Q.collar l (t, halfPoint 0 le_rfl), v) =
         (L l).flow (if b l then 0 else -0) (Φ₀ (Q.collar l (t, halfZero), v)) :=
-      syncMap_collar_small Q F c b L w Φ₀ hw t le_rfl (by positivity) one_pos v
-    have h00 : (if b l then (0 : ℝ) else -0) = 0 := by cases b l <;> simp
+      syncMap_collar_small Q F c b L w Φ₀ hw t le_rfl hw4.le one_pos v
+    have h00 : (if b l then (0 : ℝ) else -0) = 0 := by simp only [neg_zero, ite_self]
     rw [h00, (L l).flow_zero] at h0
     change G (Q.collar l (t, halfPoint s hs), v) =
       (L l).flow (if b l then s else -s) (G (Q.collar l (t, halfPoint 0 le_rfl), v))
-    rw [h0, h1]
+    exact h1.trans (congrArg ((L l).flow (if b l then s else -s)) h0.symm)
 
 end Main
 

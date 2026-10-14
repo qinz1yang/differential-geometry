@@ -298,6 +298,16 @@ private theorem long_slab_threshold_bounds {Λb Q₀ A ρ ρ0 θB M R Qc T : ℝ
   · have h := mul_le_mul_of_nonneg_right hQR hT.le
     linarith
 
+private theorem long_slab_scalar_bounds {M R : ℝ} (hM1 : 1 ≤ M) (h16 : 16 * M ≤ R) :
+    0 < R ∧ 2 * M < R ∧ 7 * M ≤ R := by
+  exact ⟨by linarith only [hM1, h16], by linarith only [hM1, h16],
+    by linarith only [hM1, h16]⟩
+
+private theorem long_slab_window_bounds {Λb θB R T : ℝ} (hΛb : 1 ≤ Λb) (hθB : 0 < θB)
+    (hlong : 4 * (Λb + θB) ≤ R * T) :
+    2 * Λb < R * T ∧ 4 * θB ≤ R * T := by
+  exact ⟨by linarith only [hΛb, hθB, hlong], by linarith only [hΛb, hlong]⟩
+
 theorem exists_fineCutNecks_of_long_terminal_slab :
     ∃ eta εcone : ℝ, 0 < eta ∧ 0 < εcone ∧
     ∀ {κ ρ : ℝ}, 0 < κ → 0 < ρ → ∀ (C1 C2 : ℝ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ},
@@ -336,13 +346,13 @@ theorem exists_fineCutNecks_of_long_terminal_slab :
   refine ⟨eta, εcone, heta, hεcone, ?_⟩
   intro κ ρ hκ hρ C1 C2 Ctime Cgrad phi hphi εbar hεbar εc hεc hεc2
   obtain ⟨A, Q₀, θB, hA, hQ₀, hθB, hstrong⟩ :=
-    hthr (delta := εc / 8) (by positivity) (by linarith) hκ hρ hphi
+    hthr (delta := εc / 8) (by positivity) (by linarith only [hεc2]) hκ hρ hphi
   obtain ⟨Qb, Λb, hQb, hΛb, hballH⟩ := hballs κ C1 C2 hκ Ctime Cgrad hphi εbar hεbar A hA
   have hρ0 : 0 < localPropagationRadius Cgrad := localPropagationRadius_pos Cgrad.coe_nonneg
   have hX : 0 ≤ 2 * Λb ^ 2 / ρ ^ 2 := by positivity
   have hY : 0 ≤ 18 * A ^ 2 / localPropagationRadius Cgrad ^ 2 := by positivity
   refine ⟨16 + 2 * Λb + 2 * Λb ^ 2 / ρ ^ 2 + 2 * Q₀ + 18 * A ^ 2 / localPropagationRadius Cgrad ^ 2,
-    2 * (Λb + θB), by linarith, by positivity, ?_⟩
+    2 * (Λb + θB), by linarith only [hΛb, hQ₀, hX, hY], by positivity, ?_⟩
   intro H hend s G L hsing parameters hG q hderivH hderivG hgradG hpinchH hpinchG hcan hnc
     ε Λ P hε Qc hQc hlong c e x hx hQx
   have hQx' : Qc ≤ metricScalarAt L.metric x := hQx
@@ -357,36 +367,39 @@ theorem exists_fineCutNecks_of_long_terminal_slab :
     by_contra h
     exact (P.hornIndex_empty c h).false e
   obtain ⟨δN, kN, N, hNx, hδN, hkN⟩ := P.horn_spatial_neck c e x hx
-  subst hNx
-  have hR : 0 < metricScalarAt L.metric N.center := by linarith only [h16, hM1]
+  obtain ⟨hR, h2M, h7M⟩ := long_slab_scalar_bounds hM1 h16
+  obtain ⟨hballWindow, hneckWindow⟩ := long_slab_window_bounds hΛb hθB hlongR
   have hscale : N.scale = metricScalarAt L.metric N.center := N.scale_scalar
   have hfs : ∀ w ∈ frontier (P.core c), 2 * metricScalarAt L.metric w < N.scale := by
     intro w hw
     have h : metricScalarAt L.metric w ≤ Λ * (P.coreRadius ^ 2)⁻¹ := P.frontier_scalar_le c hc hw
-    rw [hscale]
-    linarith only [h, hΛM, h16, hM1]
+    rw [hscale, hNx]
+    exact (mul_le_mul_of_nonneg_left (h.trans hΛM) (by norm_num)).trans_lt h2M
   have hfd : ∀ w ∈ frontier (P.core c), ENNReal.ofReal
       (2 * A / Real.sqrt (metricScalarAt L.metric N.center)) <
         riemannianEDistOf L.metric N.center w := by
     intro w hw
     have h : metricScalarAt L.metric w ≤ Λ * (P.coreRadius ^ 2)⁻¹ := P.frontier_scalar_le c hc hw
+    rw [hNx]
     exact L.ofReal_lt_riemannianEDistOf_of_gradientBoundBefore
-      ((le_max_left q 1).trans hq1M) (by linarith only [hM1]) hA hgradG N.center w
-      (h.trans hΛM) (by linarith only [h16, hM1]) hAR
-  have hΛq : 2 * Λb * max q 1 ≤ metricScalarAt L.metric N.center :=
-    (mul_le_mul_of_nonneg_left hq1M (by linarith only [hΛb])).trans hΛbM
+      ((le_max_left q 1).trans hq1M) (one_pos.trans_le hM1) hA hgradG x w
+      (h.trans hΛM) h7M hAR
+  have hΛq : 2 * Λb * max q 1 ≤ metricScalarAt L.metric x :=
+    (mul_le_mul_of_nonneg_left hq1M
+      (mul_nonneg (by norm_num) (zero_le_one.trans hΛb))).trans hΛbM
   have hbd := hballH H hend G L hG (q := max q 1) (le_max_right _ _) hρ
     (fun j hj y t ht hy => hderivH j hj y t ht (hmono.trans_lt hy))
     (fun y t ht hy => hderivG y t ht (hmono.trans_lt hy))
     (fun y t ht hy => hgradG y t ht (hmono.trans_lt hy)) hpinchH hpinchG
-    (fun y t ht hy => hcan y t ht (hmono.trans_lt hy)) hnc N.center hΛq hΛρ
-    (by linarith only [hlongR, hθB, hΛb])
-  have hev := hstrong P hε c hc e N hδN hkN (interior_subset hx) hfs hfd hbd
-  have hev2 := H.eventually_strongNeck_of_terminal_window hend G L hG hκ hpinchG hnc N.center hθB
-    hR hQ₀R (by linarith only [hlongR, hΛb]) hev
+    (fun y t ht hy => hcan y t ht (hmono.trans_lt hy)) hnc x hΛq hΛρ hballWindow
+  rw [← hNx] at hbd
+  have hev := hstrong P hε c hc e N hδN hkN (interior_subset (hNx.symm ▸ hx)) hfs hfd hbd
+  rw [hNx] at hev
+  have hev2 := H.eventually_strongNeck_of_terminal_window hend G L hG hκ hpinchG hnc x hθB
+    hR hQ₀R hneckWindow hev
   obtain ⟨Nf, hNf⟩ := L.exists_normalizedNeck_of_eventually_strongNeck
     (lt_of_lt_of_le one_pos (le_max_right q 1))
-    (fun y t ht hy => hderivG y t ht (hmono.trans_lt hy)) hphi hpinchG N.center hR hεc hεc2 hev2
+    (fun y t ht hy => hderivG y t ht (hmono.trans_lt hy)) hphi hpinchG x hR hεc hεc2 hev2
   exact ⟨εc, _, Nf, hNf, le_rfl, le_rfl⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TerminalCorePresentation

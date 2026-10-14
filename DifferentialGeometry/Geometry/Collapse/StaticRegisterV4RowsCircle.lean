@@ -272,12 +272,7 @@ def circleRowsStrategyV4 (D : ClosedEarlyData) : ClosedThresholdsV4 D where
 
 /-! ### TCP03–TCP06 at every register below the circle rows strategy -/
 
-/-- **TCP03–TCP06 at every register V4 of a strategy below the circle rows strategy** (the
-obstruction of register V2 removed): with `C_ge`, for every register `R` at `T`, every
-`εr < ε₀`, `20Λz ≤ T₀` and every final family at `R`'s values, the conclusions of TCP03 (zero
-block) and TCP04 at `θ₂`, TCP05 at `e₀` and TCP06 at `(Γ₀, Σ₀, e₀)`, all at the exclusion quality
-`ν = β₃/3`. -/
-theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
+private theorem circle_row03_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
     {T : ClosedThresholdsV4 D} (hTU : ClosedStrategyBelowV4 T (circleRowsStrategyV4 D))
     (R : ClosedRegisterV4 D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -289,14 +284,93 @@ theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphC
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
       R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
       R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
-    Tcp03ZeroOutV2 P.toLocalChartPacketsZ R.later.circle.θ₂ ∧
-    Tcp04OutV2 P.toLocalChartPackets R.later.circle.θ₂ ∧
-    Tcp05OutV2 P (R.stage.e 0) ∧
-    Tcp06OutV2 P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) := by
-  -- the register's ranges
-  have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos_VAL6
+    Tcp03ZeroOutV2 P.toLocalChartPacketsZ R.later.circle.θ₂ := by
   have hΔ1 : 1 ≤ R.later.excl.Δ :=
     ((by norm_num : (1 : ℝ) < 100).trans R.later.hundred_lt_Δ_VAL6).le
+  have hβ₃0 := R.later.β₃_pos
+  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.lc18_le
+  have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
+  have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
+    have h := R.later.regScale_L
+    unfold closedLongLength at h
+    linarith only [h]
+  have hT1600 : 1600 * (1000000 * R.later.excl.Δ) ≤ R.later.split.T₀ := by
+    have h := (le_max_left _ _).trans R.later.T₀_ge
+    unfold closedLongLength at h
+    linarith only [h]
+  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
+  have hζ0 := R.later.ζ_pos
+  have hrange0 := R.stage.tcp06_range_VAL3 hC
+  have hθ₂0 := R.later.θ₂_pos
+  have hθ₂1 : R.later.circle.θ₂ < 1 := by
+    have h := R.later.θ₂_lt
+    have hC0 : 1 ≤ D.C 0 := one_le_tcpGraphConst.trans (hC 0)
+    have he0 : R.stage.e 0 < 1 / 100 := hrange0.2.2.2.2.2.2.1
+    have hD : 100 ≤ 100 * D.C 0 ^ 2 := by nlinarith only [hC0]
+    calc R.later.circle.θ₂ < R.stage.e 0 / (100 * D.C 0 ^ 2) := h
+      _ < 1 := by
+        rw [div_lt_one (by linarith only [hD])]
+        linarith only [he0, hD]
+  have hν0 : 0 < R.later.excl.β₃ / 3 := div_pos hβ₃0 three_pos
+  have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith only [hβ₃]
+  have hν3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by
+    rw [R.β_three_VAL6]
+    linarith only []
+  have hβ3 : R.β 3 < 1 := by
+    rw [R.β_three_VAL6]
+    linarith only [hβ₃]
+  have hγU := (R.later.γ_lt.trans_le (min_le_right _ _)).trans_le (hTU.circleUp_le _ _ _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hγU
+  obtain ⟨hγ3, -, -, -, -, -, -⟩ := hγU
+  have hβ₂U := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₂Up_le _ _ _)
+  simp only [circleRowsStrategyV4, ClosedCircleRequestsV2.toPrefixV4, lt_min_iff] at hβ₂U
+  obtain ⟨hσ3, hη3, -, -, -, -, -, -⟩ := hβ₂U
+  have hζU := R.later.ζ_lt.trans_le (hTU.errorsUp_le _ _ _)
+  have hε₀U := (R.later.ε₀_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hζU hε₀U
+  obtain ⟨hζ3, -, -, -, -, -, -⟩ := hζU
+  obtain ⟨-, hε₀3, -, -, -, -, -⟩ := hε₀U
+  have hβ₁U := (R.later.β₁_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₁Up_le _ _ _ _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hβ₁U
+  obtain ⟨h1η3, -, -⟩ := hβ₁U
+  have hLU := (hTU.LmaxLow_ge _ _ _ _ _ _).trans_lt ((le_max_right _ _).trans_lt R.later.Lmax_gt)
+  simp only [circleRowsStrategyV4, max_lt_iff] at hLU
+  obtain ⟨-, hLσ3, -, -, -⟩ := hLU
+  have hp : ∀ {x y : ℝ}, 0 < y → x < posOr_VAL3 y → x < y := fun hy h =>
+    h.trans_eq (posOr_eq_VAL3 hy)
+  -- TCP03 (zero block) at `θ₂`, `ν = β₃/3`
+  have hc : 0 < R.later.circle.θ₂ ∧ R.later.circle.θ₂ < 1 ∧ 0 < R.later.excl.β₃ / 3 ∧
+      R.later.excl.β₃ / 3 < 1 := ⟨hθ₂0, hθ₂1, hν0, hν1⟩
+  obtain ⟨sσ, -, s2⟩ :=
+    Classical.choose_spec (tcp03_zero_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
+  have s3 := Classical.choose_spec s2
+  have s4 := Classical.choose_spec s3.2
+  have s5 := Classical.choose_spec s4.2
+  have hσ : 3 * R.later.excl.β₂ <
+      Classical.choose (tcp03_zero_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
+    lt_of_lt_posOr_dite_VAL4 hc sσ ((lt_div_iff₀' three_pos).mp hσ3)
+  have hθ2 : 0 < R.later.circle.θ₂ ^ 2 / 1000 :=
+    div_pos (sq_pos_of_pos hθ₂0) (by norm_num)
+  exact s5.2 P.toLocalChartPacketsZ hΛ0 hΔ1 hLΛ he40 hT1600 hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
+    (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc s3.1 hη3).le)
+    (lt_of_lt_posOr_dite_VAL4 hc s4.1 hγ3).le
+    (R.β_one_VAL6.trans_le (lt_of_lt_posOr_dite_VAL4 hc s5.1 h1η3).le) hζ0
+    (hp hθ2 hζ3).le (hεr.trans (hp (div_pos hθ₂0 (by norm_num)) hε₀3)).le hΛz
+    (inv_le_of_dite_le_VAL4 hc hLσ3.le)
+
+private theorem circle_row04_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
+    {T : ClosedThresholdsV4 D} (hTU : ClosedStrategyBelowV4 T (circleRowsStrategyV4 D))
+    (R : ClosedRegisterV4 D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {δ εr Λz : ℝ} (hεr : εr < R.later.err.co.ε₀)
+    (hΛz : 20 * Λz ≤ R.later.split.T₀)
+    (P : LocalChartPacketsC14 X g hmetric ρ hρ R.later.scale.Λ R.β R.later.excl.Δ
+      R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
+      R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
+      R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
+    Tcp04OutV2 P.toLocalChartPackets R.later.circle.θ₂ := by
   have hΔ12 : 1200 ≤ R.later.excl.Δ := R.later.twelve_hundred_le_Δ_VAL6
   have hβ₃0 := R.later.β₃_pos
   have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.lc18_le
@@ -312,8 +386,6 @@ theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphC
   have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
   have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_VAL6.trans (by norm_num)).le
   have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_VAL6.trans (by norm_num)).le
-  have hσs0 := R.later.qs_pos
-  have hζ0 := R.later.ζ_pos
   have hqe0 := R.later.qe_pos
   have hε0 := R.later.ε_pos
   have hγc0 := R.later.γc_pos
@@ -336,18 +408,92 @@ theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphC
   have hβ3 : R.β 3 < 1 := by
     rw [R.β_three_VAL6]
     linarith only [hβ₃]
-  have hscale := R.tcp_scale_budget_VAL6 hC
-  -- the strategy's slots at the register
   have hγU := (R.later.γ_lt.trans_le (min_le_right _ _)).trans_le (hTU.circleUp_le _ _ _ _ _)
   have hγcU := R.later.γc_lt.trans_le (hTU.circleUp_le _ _ _ _ _)
   have hβcU := R.later.βc_lt_circleUp_VAL6.trans_le (hTU.circleUp_le _ _ _ _ _)
   simp only [circleRowsStrategyV4, lt_min_iff] at hγU hγcU hβcU
-  obtain ⟨hγ3, hγ4, -, hγ5, -, hγ6, -⟩ := hγU
-  obtain ⟨-, hγc4, -, hγc5, -, hγc6, -⟩ := hγcU
-  obtain ⟨-, -, hβc4, -, hβc5, -, hβc6⟩ := hβcU
+  obtain ⟨-, hγ4, -, -, -, -, -⟩ := hγU
+  obtain ⟨-, hγc4, -, -, -, -, -⟩ := hγcU
+  obtain ⟨-, -, hβc4, -, -, -, -⟩ := hβcU
   have hβ₂U := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₂Up_le _ _ _)
   simp only [circleRowsStrategyV4, ClosedCircleRequestsV2.toPrefixV4, lt_min_iff] at hβ₂U
-  obtain ⟨hσ3, hη3, hσ4, hη4, hσ5, hη5, hσ6, hη6⟩ := hβ₂U
+  obtain ⟨-, -, hσ4, hη4, -, -, -, -⟩ := hβ₂U
+  have hεU := R.later.ε_lt.trans_le (hTU.errorsUp_le _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hεU
+  obtain ⟨-, -, -, -, -, -, hε1⟩ := hεU
+  have hLU := (hTU.LmaxLow_ge _ _ _ _ _ _).trans_lt ((le_max_right _ _).trans_lt R.later.Lmax_gt)
+  simp only [circleRowsStrategyV4, max_lt_iff] at hLU
+  obtain ⟨hL4, -, hLσ4, -, -⟩ := hLU
+  -- TCP04 at `θ₂`, `ν = β₃/3`
+  have hc : 0 < R.later.circle.θ₂ ∧ R.later.circle.θ₂ < 1 ∧ 0 < R.later.excl.β₃ / 3 ∧
+      R.later.excl.β₃ / 3 < 1 := ⟨hθ₂0, hθ₂1, hν0, hν1⟩
+  obtain ⟨sσ, -, s2⟩ := Classical.choose_spec (tcp04_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
+  have s3 := Classical.choose_spec s2
+  have s4 := Classical.choose_spec s3.2
+  have s5 := Classical.choose_spec s4.2
+  have hσ : 3 * R.later.excl.β₂ <
+      Classical.choose (tcp04_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
+    lt_of_lt_posOr_dite_VAL4 hc sσ ((lt_div_iff₀' three_pos).mp hσ4)
+  exact s5.2 P.toLocalChartPackets hΛ0 hΔ12 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le
+    R.later.qe_lt_one_VAL6.le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
+    (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc s3.1 hη4).le)
+    (lt_of_lt_posOr_dite_VAL4 hc s4.1 hγ4).le hγc0 (lt_of_lt_posOr_dite_VAL4 hc s4.1 hγc4).le
+    (lt_of_lt_posOr_dite_VAL4 hc s5.1 hβc4).le (inv_le_of_dite_le_VAL4 hc hLσ4.le)
+
+private theorem circle_row05_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
+    {T : ClosedThresholdsV4 D} (hTU : ClosedStrategyBelowV4 T (circleRowsStrategyV4 D))
+    (R : ClosedRegisterV4 D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {δ εr Λz : ℝ} (hεr : εr < R.later.err.co.ε₀)
+    (hΛz : 20 * Λz ≤ R.later.split.T₀)
+    (P : LocalChartPacketsC14 X g hmetric ρ hρ R.later.scale.Λ R.β R.later.excl.Δ
+      R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
+      R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
+      R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
+    Tcp05OutV2 P (R.stage.e 0) := by
+  have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos_VAL6
+  have hΔ12 : 1200 ≤ R.later.excl.Δ := R.later.twelve_hundred_le_Δ_VAL6
+  have hβ₃0 := R.later.β₃_pos
+  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.lc18_le
+  have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
+  have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
+    have h := R.later.regScale_L
+    unfold closedLongLength at h
+    linarith only [h]
+  have hT1600 : 1600 * (1000000 * R.later.excl.Δ) ≤ R.later.split.T₀ := by
+    have h := (le_max_left _ _).trans R.later.T₀_ge
+    unfold closedLongLength at h
+    linarith only [h]
+  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
+  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_VAL6.trans (by norm_num)).le
+  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_VAL6.trans (by norm_num)).le
+  have hσs0 := R.later.qs_pos
+  have hζ0 := R.later.ζ_pos
+  have hqe0 := R.later.qe_pos
+  have hε0 := R.later.ε_pos
+  have hγc0 := R.later.γc_pos
+  have hrange0 := R.stage.tcp06_range_VAL3 hC
+  have hν0 : 0 < R.later.excl.β₃ / 3 := div_pos hβ₃0 three_pos
+  have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith only [hβ₃]
+  have hν3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by
+    rw [R.β_three_VAL6]
+    linarith only []
+  have hβ3 : R.β 3 < 1 := by
+    rw [R.β_three_VAL6]
+    linarith only [hβ₃]
+  have hscale := R.tcp_scale_budget_VAL6 hC
+  have hγU := (R.later.γ_lt.trans_le (min_le_right _ _)).trans_le (hTU.circleUp_le _ _ _ _ _)
+  have hγcU := R.later.γc_lt.trans_le (hTU.circleUp_le _ _ _ _ _)
+  have hβcU := R.later.βc_lt_circleUp_VAL6.trans_le (hTU.circleUp_le _ _ _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hγU hγcU hβcU
+  obtain ⟨-, -, -, hγ5, -, -, -⟩ := hγU
+  obtain ⟨-, -, -, hγc5, -, -, -⟩ := hγcU
+  obtain ⟨-, -, -, -, hβc5, -, -⟩ := hβcU
+  have hβ₂U := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₂Up_le _ _ _)
+  simp only [circleRowsStrategyV4, ClosedCircleRequestsV2.toPrefixV4, lt_min_iff] at hβ₂U
+  obtain ⟨-, -, -, -, hσ5, hη5, -, -⟩ := hβ₂U
   have hζU := R.later.ζ_lt.trans_le (hTU.errorsUp_le _ _ _)
   have hqsU := (R.later.qs_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
   have hqeU := (R.later.qe_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
@@ -355,128 +501,201 @@ theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphC
   have hε₀U := (R.later.ε₀_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
   have hεU := R.later.ε_lt.trans_le (hTU.errorsUp_le _ _ _)
   simp only [circleRowsStrategyV4, lt_min_iff] at hζU hqsU hqeU hveU hε₀U hεU
-  obtain ⟨hζ3, -, hζ5, -, hζ6, -, -⟩ := hζU
-  obtain ⟨-, -, hqs5, -, hqs6, -, -⟩ := hqsU
-  obtain ⟨-, -, hqe5, -, hqe6, -, -⟩ := hqeU
-  obtain ⟨-, -, -, hve5, -, hve6, -⟩ := hveU
-  obtain ⟨-, hε₀3, -, hε₀5, -, hε₀6, -⟩ := hε₀U
+  obtain ⟨-, -, hζ5, -, -, -, -⟩ := hζU
+  obtain ⟨-, -, hqs5, -, -, -, -⟩ := hqsU
+  obtain ⟨-, -, hqe5, -, -, -, -⟩ := hqeU
+  obtain ⟨-, -, -, hve5, -, -, -⟩ := hveU
+  obtain ⟨-, -, -, hε₀5, -, -, -⟩ := hε₀U
   obtain ⟨-, -, -, -, -, -, hε1⟩ := hεU
   have hμU := (R.later.μ_lt.trans_le (min_le_right _ _)).trans_le (hTU.sectionUp_le _ _ _ _)
   simp only [circleRowsStrategyV4, lt_min_iff] at hμU
-  obtain ⟨hμ5, hμ6⟩ := hμU
+  obtain ⟨hμ5, -⟩ := hμU
   have hbU := (R.later.b_lt.trans_le (min_le_left _ _)).trans_le (hTU.splitUp_le _ _ _ _ _)
   simp only [circleRowsStrategyV4, lt_min_iff] at hbU
-  obtain ⟨hb5, hb6⟩ := hbU
+  obtain ⟨hb5, -⟩ := hbU
   have hβ₁U := (R.later.β₁_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₁Up_le _ _ _ _ _ _)
   simp only [circleRowsStrategyV4, lt_min_iff] at hβ₁U
-  obtain ⟨h1η3, h1η5, h1η6⟩ := hβ₁U
+  obtain ⟨-, h1η5, -⟩ := hβ₁U
   have hLU := (hTU.LmaxLow_ge _ _ _ _ _ _).trans_lt ((le_max_right _ _).trans_lt R.later.Lmax_gt)
   simp only [circleRowsStrategyV4, max_lt_iff] at hLU
-  obtain ⟨hL4, hLσ3, hLσ4, hLσ5, hLσ6⟩ := hLU
+  obtain ⟨hL4, -, -, hLσ5, -⟩ := hLU
   have hp : ∀ {x y : ℝ}, 0 < y → x < posOr_VAL3 y → x < y := fun hy h =>
     h.trans_eq (posOr_eq_VAL3 hy)
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · -- TCP03 (zero block) at `θ₂`, `ν = β₃/3`
-    have hc : 0 < R.later.circle.θ₂ ∧ R.later.circle.θ₂ < 1 ∧ 0 < R.later.excl.β₃ / 3 ∧
-        R.later.excl.β₃ / 3 < 1 := ⟨hθ₂0, hθ₂1, hν0, hν1⟩
-    obtain ⟨sσ, -, s2⟩ :=
-      Classical.choose_spec (tcp03_zero_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
-    have s3 := Classical.choose_spec s2
-    have s4 := Classical.choose_spec s3.2
-    have s5 := Classical.choose_spec s4.2
-    have hσ : 3 * R.later.excl.β₂ <
-        Classical.choose (tcp03_zero_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
-      lt_of_lt_posOr_dite_VAL4 hc sσ ((lt_div_iff₀' three_pos).mp hσ3)
-    have hθ2 : 0 < R.later.circle.θ₂ ^ 2 / 1000 :=
-      div_pos (sq_pos_of_pos hθ₂0) (by norm_num)
-    exact s5.2 P.toLocalChartPacketsZ hΛ0 hΔ1 hLΛ he40 hT1600 hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
-      (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc s3.1 hη3).le)
-      (lt_of_lt_posOr_dite_VAL4 hc s4.1 hγ3).le
-      (R.β_one_VAL6.trans_le (lt_of_lt_posOr_dite_VAL4 hc s5.1 h1η3).le) hζ0
-      (hp hθ2 hζ3).le (hεr.trans (hp (div_pos hθ₂0 (by norm_num)) hε₀3)).le hΛz
-      (inv_le_of_dite_le_VAL4 hc hLσ3.le)
-  · -- TCP04 at `θ₂`, `ν = β₃/3`
-    have hc : 0 < R.later.circle.θ₂ ∧ R.later.circle.θ₂ < 1 ∧ 0 < R.later.excl.β₃ / 3 ∧
-        R.later.excl.β₃ / 3 < 1 := ⟨hθ₂0, hθ₂1, hν0, hν1⟩
-    obtain ⟨sσ, -, s2⟩ := Classical.choose_spec (tcp04_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
-    have s3 := Classical.choose_spec s2
-    have s4 := Classical.choose_spec s3.2
-    have s5 := Classical.choose_spec s4.2
-    have hσ : 3 * R.later.excl.β₂ <
-        Classical.choose (tcp04_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
-      lt_of_lt_posOr_dite_VAL4 hc sσ ((lt_div_iff₀' three_pos).mp hσ4)
-    exact s5.2 P.toLocalChartPackets hΛ0 hΔ12 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le
-      R.later.qe_lt_one_VAL6.le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
-      (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc s3.1 hη4).le)
-      (lt_of_lt_posOr_dite_VAL4 hc s4.1 hγ4).le hγc0 (lt_of_lt_posOr_dite_VAL4 hc s4.1 hγc4).le
-      (lt_of_lt_posOr_dite_VAL4 hc s5.1 hβc4).le (inv_le_of_dite_le_VAL4 hc hLσ4.le)
-  · -- TCP05 at `e₀`, `ν = β₃/3`
-    have hc : 0 < R.stage.e 0 ∧ R.stage.e 0 < 1 / 100 ∧ 0 < R.later.excl.β₃ / 3 ∧
-        R.later.excl.β₃ / 3 < 1 := ⟨hrange0.2.2.2.2.2.1, hrange0.2.2.2.2.2.2.1, hν0, hν1⟩
-    have A := Classical.choose_spec (tcp05_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
-    have B := Classical.choose_spec A.2.2
-    have C := Classical.choose_spec B
-    have E4 := Classical.choose_spec C
-    obtain ⟨sη, sγ, sηc, sθ, -, s7⟩ := Classical.choose_spec E4
-    have hc1 : 0 < R.stage.e 0 ∧ R.stage.e 0 < 1 / 100 ∧ 0 < R.later.excl.β₃ / 3 ∧
-        R.later.excl.β₃ / 3 < 1 ∧ 1200 ≤ R.later.excl.Δ := ⟨hc.1, hc.2.1, hc.2.2.1, hc.2.2.2, hΔ12⟩
-    have F := Classical.choose_spec (s7 _ hΔ12)
-    have e : tcp05θ_VAL6 (R.stage.e 0) (R.later.excl.β₃ / 3) = Classical.choose E4 :=
-      dite_eq_left hc
-    rw [e] at hζ5 hqs5 hqe5 hve5 hε₀5 hμ5
-    have hσ : 3 * R.later.excl.β₂ <
-        Classical.choose (tcp05_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
-      lt_of_lt_posOr_dite_VAL4 hc A.1 ((lt_div_iff₀' three_pos).mp hσ5)
-    have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 :=
-      div_pos (sq_pos_of_pos sθ) (by norm_num)
-    have hθ1 : 0 < Classical.choose E4 / 100 := div_pos sθ (by norm_num)
-    exact F.2 P hΛ0 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le (hp hθ2 hqe5).le
-      ((lt_div_iff₀ hΔ0).mp (hp (div_pos hθ1 hΔ0) hμ5)).le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
-      (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc sη hη5).le)
-      (lt_of_lt_posOr_dite_VAL4 hc sγ hγ5).le hγc0 (lt_of_lt_posOr_dite_VAL4 hc sγ hγc5).le
-      (lt_of_lt_posOr_dite_VAL4 hc sηc hβc5).le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 hb5).le
-      (R.β_one_VAL6.trans_le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 h1η5).le) hσs0 (hp hθ2 hqs5).le
-      (hp hθ1 hve5).le hζ0 (hp hθ2 hζ5).le (hεr.trans (hp hθ1 hε₀5)).le hΛz
-      (inv_le_of_dite_le_VAL4 hc hLσ5.le) hscale
-  · -- TCP06 at `(Γ₀, Σ₀, e₀)`, `ν = β₃/3`
-    obtain ⟨r1, r2, r3, r4, r5, r6, r7, r8⟩ := hrange0
-    have hc : 0 < R.stage.Γ 0 ∧ R.stage.Γ 0 < 1 ∧ 0 < R.stage.Sig 0 ∧
-        R.stage.Sig 0 < R.stage.Γ 0 / 200 ∧
-        R.stage.Sig 0 < R.stage.Γ 0 ^ 3 / (100 * tcpGraphConst) ∧ 0 < R.stage.e 0 ∧
-        R.stage.e 0 < 1 / 100 ∧ R.stage.e 0 < R.stage.Γ 0 * R.stage.Sig 0 / 100 ∧
-        0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 :=
-      ⟨r1, r2, r3, r4, r5, r6, r7, r8, hν0, hν1⟩
-    have A := Classical.choose_spec (tcp06_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
-      hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.1
-      hc.2.2.2.2.2.2.2.2.2)
-    have B := Classical.choose_spec A.2.2
-    have C := Classical.choose_spec B
-    have E4 := Classical.choose_spec C
-    obtain ⟨sη, sγ, sηc, sθ, -, s7⟩ := Classical.choose_spec E4
-    have hc1 : 0 < R.stage.Γ 0 ∧ R.stage.Γ 0 < 1 ∧ 0 < R.stage.Sig 0 ∧
-        R.stage.Sig 0 < R.stage.Γ 0 / 200 ∧
-        R.stage.Sig 0 < R.stage.Γ 0 ^ 3 / (100 * tcpGraphConst) ∧ 0 < R.stage.e 0 ∧
-        R.stage.e 0 < 1 / 100 ∧ R.stage.e 0 < R.stage.Γ 0 * R.stage.Sig 0 / 100 ∧
-        0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 ∧ 1200 ≤ R.later.excl.Δ :=
-      ⟨r1, r2, r3, r4, r5, r6, r7, r8, hν0, hν1, hΔ12⟩
-    have F := Classical.choose_spec (s7 _ hΔ12)
-    have e : tcp06θ_VAL6 (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) (R.later.excl.β₃ / 3) =
-        Classical.choose E4 := dite_eq_left hc
-    rw [e] at hζ6 hqs6 hqe6 hve6 hε₀6 hμ6
-    have hσ : 3 * R.later.excl.β₂ < Classical.choose (tcp06_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1
-        hc.2.2.2.1 hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1
-        hc.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2) :=
-      lt_of_lt_posOr_dite_VAL4 hc A.1 ((lt_div_iff₀' three_pos).mp hσ6)
-    have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 :=
-      div_pos (sq_pos_of_pos sθ) (by norm_num)
-    have hθ1 : 0 < Classical.choose E4 / 100 := div_pos sθ (by norm_num)
-    exact F.2 P hΛ0 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le (hp hθ2 hqe6).le
-      ((lt_div_iff₀ hΔ0).mp (hp (div_pos hθ1 hΔ0) hμ6)).le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
-      (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc sη hη6).le)
-      (lt_of_lt_posOr_dite_VAL4 hc sγ hγ6).le hγc0 (lt_of_lt_posOr_dite_VAL4 hc sγ hγc6).le
-      (lt_of_lt_posOr_dite_VAL4 hc sηc hβc6).le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 hb6).le
-      (R.β_one_VAL6.trans_le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 h1η6).le) hσs0 (hp hθ2 hqs6).le
-      (hp hθ1 hve6).le hζ0 (hp hθ2 hζ6).le (hεr.trans (hp hθ1 hε₀6)).le hΛz
-      (inv_le_of_dite_le_VAL4 hc hLσ6.le) hscale
+  -- TCP05 at `e₀`, `ν = β₃/3`
+  have hc : 0 < R.stage.e 0 ∧ R.stage.e 0 < 1 / 100 ∧ 0 < R.later.excl.β₃ / 3 ∧
+      R.later.excl.β₃ / 3 < 1 := ⟨hrange0.2.2.2.2.2.1, hrange0.2.2.2.2.2.2.1, hν0, hν1⟩
+  have A := Classical.choose_spec (tcp05_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
+  have B := Classical.choose_spec A.2.2
+  have C := Classical.choose_spec B
+  have E4 := Classical.choose_spec C
+  obtain ⟨sη, sγ, sηc, sθ, -, s7⟩ := Classical.choose_spec E4
+  have hc1 : 0 < R.stage.e 0 ∧ R.stage.e 0 < 1 / 100 ∧ 0 < R.later.excl.β₃ / 3 ∧
+      R.later.excl.β₃ / 3 < 1 ∧ 1200 ≤ R.later.excl.Δ := ⟨hc.1, hc.2.1, hc.2.2.1, hc.2.2.2, hΔ12⟩
+  have F := Classical.choose_spec (s7 _ hΔ12)
+  have e : tcp05θ_VAL6 (R.stage.e 0) (R.later.excl.β₃ / 3) = Classical.choose E4 :=
+    dite_eq_left hc
+  rw [e] at hζ5 hqs5 hqe5 hve5 hε₀5 hμ5
+  have hσ : 3 * R.later.excl.β₂ <
+      Classical.choose (tcp05_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
+    lt_of_lt_posOr_dite_VAL4 hc A.1 ((lt_div_iff₀' three_pos).mp hσ5)
+  have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 :=
+    div_pos (sq_pos_of_pos sθ) (by norm_num)
+  have hθ1 : 0 < Classical.choose E4 / 100 := div_pos sθ (by norm_num)
+  exact F.2 P hΛ0 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le (hp hθ2 hqe5).le
+    ((lt_div_iff₀ hΔ0).mp (hp (div_pos hθ1 hΔ0) hμ5)).le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
+    (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc sη hη5).le)
+    (lt_of_lt_posOr_dite_VAL4 hc sγ hγ5).le hγc0 (lt_of_lt_posOr_dite_VAL4 hc sγ hγc5).le
+    (lt_of_lt_posOr_dite_VAL4 hc sηc hβc5).le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 hb5).le
+    (R.β_one_VAL6.trans_le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 h1η5).le) hσs0 (hp hθ2 hqs5).le
+    (hp hθ1 hve5).le hζ0 (hp hθ2 hζ5).le (hεr.trans (hp hθ1 hε₀5)).le hΛz
+    (inv_le_of_dite_le_VAL4 hc hLσ5.le) hscale
+
+private theorem circle_row06_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
+    {T : ClosedThresholdsV4 D} (hTU : ClosedStrategyBelowV4 T (circleRowsStrategyV4 D))
+    (R : ClosedRegisterV4 D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {δ εr Λz : ℝ} (hεr : εr < R.later.err.co.ε₀)
+    (hΛz : 20 * Λz ≤ R.later.split.T₀)
+    (P : LocalChartPacketsC14 X g hmetric ρ hρ R.later.scale.Λ R.β R.later.excl.Δ
+      R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
+      R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
+      R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
+    Tcp06OutV2 P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) := by
+  have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos_VAL6
+  have hΔ12 : 1200 ≤ R.later.excl.Δ := R.later.twelve_hundred_le_Δ_VAL6
+  have hβ₃0 := R.later.β₃_pos
+  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.lc18_le
+  have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
+  have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
+    have h := R.later.regScale_L
+    unfold closedLongLength at h
+    linarith only [h]
+  have hT1600 : 1600 * (1000000 * R.later.excl.Δ) ≤ R.later.split.T₀ := by
+    have h := (le_max_left _ _).trans R.later.T₀_ge
+    unfold closedLongLength at h
+    linarith only [h]
+  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
+  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_VAL6.trans (by norm_num)).le
+  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_VAL6.trans (by norm_num)).le
+  have hσs0 := R.later.qs_pos
+  have hζ0 := R.later.ζ_pos
+  have hqe0 := R.later.qe_pos
+  have hε0 := R.later.ε_pos
+  have hγc0 := R.later.γc_pos
+  have hrange0 := R.stage.tcp06_range_VAL3 hC
+  have hν0 : 0 < R.later.excl.β₃ / 3 := div_pos hβ₃0 three_pos
+  have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith only [hβ₃]
+  have hν3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by
+    rw [R.β_three_VAL6]
+    linarith only []
+  have hβ3 : R.β 3 < 1 := by
+    rw [R.β_three_VAL6]
+    linarith only [hβ₃]
+  have hscale := R.tcp_scale_budget_VAL6 hC
+  have hγU := (R.later.γ_lt.trans_le (min_le_right _ _)).trans_le (hTU.circleUp_le _ _ _ _ _)
+  have hγcU := R.later.γc_lt.trans_le (hTU.circleUp_le _ _ _ _ _)
+  have hβcU := R.later.βc_lt_circleUp_VAL6.trans_le (hTU.circleUp_le _ _ _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hγU hγcU hβcU
+  obtain ⟨-, -, -, -, -, hγ6, -⟩ := hγU
+  obtain ⟨-, -, -, -, -, hγc6, -⟩ := hγcU
+  obtain ⟨-, -, -, -, -, -, hβc6⟩ := hβcU
+  have hβ₂U := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₂Up_le _ _ _)
+  simp only [circleRowsStrategyV4, ClosedCircleRequestsV2.toPrefixV4, lt_min_iff] at hβ₂U
+  obtain ⟨-, -, -, -, -, -, hσ6, hη6⟩ := hβ₂U
+  have hζU := R.later.ζ_lt.trans_le (hTU.errorsUp_le _ _ _)
+  have hqsU := (R.later.qs_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
+  have hqeU := (R.later.qe_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
+  have hveU := (R.later.ve_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
+  have hε₀U := (R.later.ε₀_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
+  have hεU := R.later.ε_lt.trans_le (hTU.errorsUp_le _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hζU hqsU hqeU hveU hε₀U hεU
+  obtain ⟨-, -, -, -, hζ6, -, -⟩ := hζU
+  obtain ⟨-, -, -, -, hqs6, -, -⟩ := hqsU
+  obtain ⟨-, -, -, -, hqe6, -, -⟩ := hqeU
+  obtain ⟨-, -, -, -, -, hve6, -⟩ := hveU
+  obtain ⟨-, -, -, -, -, hε₀6, -⟩ := hε₀U
+  obtain ⟨-, -, -, -, -, -, hε1⟩ := hεU
+  have hμU := (R.later.μ_lt.trans_le (min_le_right _ _)).trans_le (hTU.sectionUp_le _ _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hμU
+  obtain ⟨-, hμ6⟩ := hμU
+  have hbU := (R.later.b_lt.trans_le (min_le_left _ _)).trans_le (hTU.splitUp_le _ _ _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hbU
+  obtain ⟨-, hb6⟩ := hbU
+  have hβ₁U := (R.later.β₁_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₁Up_le _ _ _ _ _ _)
+  simp only [circleRowsStrategyV4, lt_min_iff] at hβ₁U
+  obtain ⟨-, -, h1η6⟩ := hβ₁U
+  have hLU := (hTU.LmaxLow_ge _ _ _ _ _ _).trans_lt ((le_max_right _ _).trans_lt R.later.Lmax_gt)
+  simp only [circleRowsStrategyV4, max_lt_iff] at hLU
+  obtain ⟨hL4, -, -, -, hLσ6⟩ := hLU
+  have hp : ∀ {x y : ℝ}, 0 < y → x < posOr_VAL3 y → x < y := fun hy h =>
+    h.trans_eq (posOr_eq_VAL3 hy)
+  -- TCP06 at `(Γ₀, Σ₀, e₀)`, `ν = β₃/3`
+  obtain ⟨r1, r2, r3, r4, r5, r6, r7, r8⟩ := hrange0
+  have hc : 0 < R.stage.Γ 0 ∧ R.stage.Γ 0 < 1 ∧ 0 < R.stage.Sig 0 ∧
+      R.stage.Sig 0 < R.stage.Γ 0 / 200 ∧
+      R.stage.Sig 0 < R.stage.Γ 0 ^ 3 / (100 * tcpGraphConst) ∧ 0 < R.stage.e 0 ∧
+      R.stage.e 0 < 1 / 100 ∧ R.stage.e 0 < R.stage.Γ 0 * R.stage.Sig 0 / 100 ∧
+      0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 :=
+    ⟨r1, r2, r3, r4, r5, r6, r7, r8, hν0, hν1⟩
+  have A := Classical.choose_spec (tcp06_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
+    hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.1
+    hc.2.2.2.2.2.2.2.2.2)
+  have B := Classical.choose_spec A.2.2
+  have C := Classical.choose_spec B
+  have E4 := Classical.choose_spec C
+  obtain ⟨sη, sγ, sηc, sθ, -, s7⟩ := Classical.choose_spec E4
+  have hc1 : 0 < R.stage.Γ 0 ∧ R.stage.Γ 0 < 1 ∧ 0 < R.stage.Sig 0 ∧
+      R.stage.Sig 0 < R.stage.Γ 0 / 200 ∧
+      R.stage.Sig 0 < R.stage.Γ 0 ^ 3 / (100 * tcpGraphConst) ∧ 0 < R.stage.e 0 ∧
+      R.stage.e 0 < 1 / 100 ∧ R.stage.e 0 < R.stage.Γ 0 * R.stage.Sig 0 / 100 ∧
+      0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 ∧ 1200 ≤ R.later.excl.Δ :=
+    ⟨r1, r2, r3, r4, r5, r6, r7, r8, hν0, hν1, hΔ12⟩
+  have F := Classical.choose_spec (s7 _ hΔ12)
+  have e : tcp06θ_VAL6 (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) (R.later.excl.β₃ / 3) =
+      Classical.choose E4 := dite_eq_left hc
+  rw [e] at hζ6 hqs6 hqe6 hve6 hε₀6 hμ6
+  have hσ : 3 * R.later.excl.β₂ < Classical.choose (tcp06_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1
+      hc.2.2.2.1 hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1
+      hc.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2) :=
+    lt_of_lt_posOr_dite_VAL4 hc A.1 ((lt_div_iff₀' three_pos).mp hσ6)
+  have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 :=
+    div_pos (sq_pos_of_pos sθ) (by norm_num)
+  have hθ1 : 0 < Classical.choose E4 / 100 := div_pos sθ (by norm_num)
+  exact F.2 P hΛ0 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le (hp hθ2 hqe6).le
+    ((lt_div_iff₀ hΔ0).mp (hp (div_pos hθ1 hΔ0) hμ6)).le hν3 hβ3 (R.β_two_VAL6 ▸ hσ.le)
+    (R.β_two_VAL6 ▸ (lt_of_lt_posOr_dite_VAL4 hc sη hη6).le)
+    (lt_of_lt_posOr_dite_VAL4 hc sγ hγ6).le hγc0 (lt_of_lt_posOr_dite_VAL4 hc sγ hγc6).le
+    (lt_of_lt_posOr_dite_VAL4 hc sηc hβc6).le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 hb6).le
+    (R.β_one_VAL6.trans_le (lt_of_lt_posOr_dite_VAL4 hc1 F.1 h1η6).le) hσs0 (hp hθ2 hqs6).le
+    (hp hθ1 hve6).le hζ0 (hp hθ2 hζ6).le (hεr.trans (hp hθ1 hε₀6)).le hΛz
+    (inv_le_of_dite_le_VAL4 hc hLσ6.le) hscale
+
+/-- **TCP03–TCP06 at every register V4 of a strategy below the circle rows strategy** (the
+obstruction of register V2 removed): with `C_ge`, for every register `R` at `T`, every
+`εr < ε₀`, `20Λz ≤ T₀` and every final family at `R`'s values, the conclusions of TCP03 (zero
+block) and TCP04 at `θ₂`, TCP05 at `e₀` and TCP06 at `(Γ₀, Σ₀, e₀)`, all at the exclusion quality
+`ν = β₃/3`. -/
+theorem circleRowOuts_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
+    {T : ClosedThresholdsV4 D} (hTU : ClosedStrategyBelowV4 T (circleRowsStrategyV4 D))
+    (R : ClosedRegisterV4 D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+    {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {δ εr Λz : ℝ} (hεr : εr < R.later.err.co.ε₀)
+    (hΛz : 20 * Λz ≤ R.later.split.T₀)
+    (P : LocalChartPacketsC14 X g hmetric ρ hρ R.later.scale.Λ R.β R.later.excl.Δ
+      R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
+      R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
+      R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
+      R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz) :
+    Tcp03ZeroOutV2 P.toLocalChartPacketsZ R.later.circle.θ₂ ∧
+    Tcp04OutV2 P.toLocalChartPackets R.later.circle.θ₂ ∧
+    Tcp05OutV2 P (R.stage.e 0) ∧
+    Tcp06OutV2 P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) := by
+  exact ⟨circle_row03_of_below_VAL6 hC hTU R hεr hΛz P,
+    circle_row04_of_below_VAL6 hC hTU R hεr hΛz P,
+    circle_row05_of_below_VAL6 hC hTU R hεr hΛz P,
+    circle_row06_of_below_VAL6 hC hTU R hεr hΛz P⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -116,6 +116,12 @@ private theorem boundaryPacketsBFRZ_carrier_of_sublevel_types
       KleinSoulCoreSublevel Nc A) :
     A = univ ∨ ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) M Nc ∞,
       A ⊆ Ψ.source ∧ IsClosed (Ψ '' A) ∧ Ψ '' frontier A = frontier (Ψ '' A) := by
+  have hcarrier (Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) M Nc ∞)
+      (hΨs : A ⊆ Ψ.source) (hcl : IsClosed (Ψ '' A)) :
+      ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) M Nc ∞,
+        A ⊆ Ψ.source ∧ IsClosed (Ψ '' A) ∧ Ψ '' frontier A = frontier (Ψ '' A) :=
+    ⟨Ψ, hΨs, hcl,
+      partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
   rcases h with ⟨hu, -⟩ |
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
       ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
@@ -125,11 +131,9 @@ private theorem boundaryPacketsBFRZ_carrier_of_sublevel_types
         hΨs, hΨi, -⟩
   · exact Or.inl hu
   all_goals
-    have hcl : IsClosed (Ψ '' A) := by
-      rw [hΨi]
-      exact isClosed_le (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D)
-        continuous_const
-    exact Or.inr ⟨Ψ, hΨs, hcl, partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
+    exact Or.inr (hcarrier Ψ hΨs ((congrArg IsClosed hΨi).mpr
+      (isClosed_le (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D)
+        continuous_const)))
 
 /-- **The type carrier of a zero sublevel, boundary onto boundary.** By `zero_sublevel_types`, every
 actual sublevel `A = {η_c ≤ a}`, `a ∈ [1/5, 2]`, is the whole source (compact model) or lies in the

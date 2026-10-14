@@ -287,6 +287,43 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
         (policy n (S.state n) (future n) (r n)).1
         (policy n (S.state n) (future n) (r n)).2.1
         (policy n (S.state n) (future n) (r n)).2.2.1) := by
+  have cofinalValid
+      (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
+      (hvalid : ∀ (Aact E rTerm qDeriv ρ : ℝ),
+        0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := request Aact E rTerm qDeriv ρ
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧
+          (StandardCap.transitionEnd + 10) < req.2.1 ∧ 4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) :
+      ∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := preparedSpatialCofinalRequest request Aact E rTerm qDeriv ρ
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧
+          (StandardCap.transitionEnd + 10) < req.2.1 ∧ 4 ≤ req.2.2.1 ∧ 0 < req.2.2.2 := by
+    intro Aact E rTerm qDeriv ρ hE hr hq hρ
+    obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hvalid Aact E rTerm qDeriv ρ hE hr hq hρ
+    exact ⟨lt_min h1 (inv_pos.2 (add_pos_of_nonneg_of_pos hE zero_lt_one)),
+      (min_le_left _ _).trans h2, lt_max_of_lt_left h3, lt_max_of_lt_left h4,
+      h5.trans (le_max_left _ _), h6⟩
+  have physicalPositive
+      (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ)
+      (hvalid : ∀ (Aact E rTerm qDeriv ρ : ℝ),
+        0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := request Aact E rTerm qDeriv ρ
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧
+          (StandardCap.transitionEnd + 10) < req.2.1 ∧ 4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) :
+      ∀ (n : ℕ) (rNext : ℝ), 0 < rNext →
+        0 < (preparedSpatialPhysicalQualityRequest request n rNext).1 ∧
+        0 < (preparedSpatialPhysicalQualityRequest request n rNext).2.1 ∧
+        0 < (preparedSpatialPhysicalQualityRequest request n rNext).2.2.2 := by
+    intro n rNext hrNext
+    obtain ⟨hε, _, hD, _, _, hδ⟩ :=
+      hvalid
+        (preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ n) *
+          Real.sqrt (2 * (3 : ℝ) ^ n))
+        (Real.sqrt ((3 : ℝ) ^ n)) (rNext / 100) ((rNext ^ 2)⁻¹) 1
+        (Real.sqrt_nonneg _) (div_pos hrNext (by norm_num))
+        (inv_pos.2 (pow_pos hrNext 2)) zero_lt_one
+    simpa only [preparedSpatialPhysicalQualityRequest, ite_eq_left hrNext] using
+      (And.intro hε (And.intro hD hδ))
   obtain ⟨Cdist, hCdist, constants, -, makeInitial⟩ :=
     exists_prepared_spatial_quality_chains_from_initial_with_small_test_margin_with_reserve_quality.{u}
       Dstar εReserve hDstar hεReserve
@@ -297,19 +334,16 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
   intro cMax hcMax
   obtain ⟨pBase, base, hHistory, hInitial, hShift, hOffset, hRadius,
     hRadiusConstant, hFit, hBaseQuality, hDistance, makeChain⟩ := makeBase cMax hcMax
-  have hc : 0 < pBase.recenterConstant := by
-    linarith [pBase.recenterConstant_ge_four]
+  have hc : 0 < pBase.recenterConstant :=
+    lt_of_lt_of_le (by norm_num : (0 : ℝ) < 4) pBase.recenterConstant_ge_four
   obtain ⟨request₀, hrequest₀, hWindowScale₀, hcapExclusion₀, hsupport₀⟩ :=
     ObservedHistory.exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_requests_at_closed_poles_with_window_scale_bound.{u}
       a₀ pBase.recenterConstant (StandardCap.transitionEnd + 10) constants.Ctime
-      ha₀ hc (by linarith)
+      ha₀ hc (by linarith only)
+  have hrequest := cofinalValid request₀ hrequest₀
   refine ⟨pBase, base, hHistory, hInitial, hShift, hOffset, hRadius,
     hRadiusConstant, hFit, hBaseQuality, hDistance, preparedSpatialCofinalRequest request₀,
-    ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro Aact E rTerm qDeriv ρ hE hr hq hρ
-    obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hrequest₀ Aact E rTerm qDeriv ρ hE hr hq hρ
-    exact ⟨lt_min h1 (inv_pos.2 (by linarith)), (min_le_left _ _).trans h2,
-      lt_max_of_lt_left h3, lt_max_of_lt_left h4, h5.trans (le_max_left _ _), h6⟩
+    hrequest, ?_, ?_, ?_, ?_, ?_⟩
   · intro Aact E rTerm qDeriv ρ hE hr hq hρ
     exact ⟨min_le_right _ _, le_max_right _ _,
       (Nat.le_ceil E).trans (Nat.cast_le.2 (le_max_right _ _))⟩
@@ -338,15 +372,7 @@ private theorem prepared_spatial_closed_physical_request_chains_with_window_scal
   · apply makeChain (fun n _ _ rNext =>
       preparedSpatialPhysicalQualityRequest (preparedSpatialCofinalRequest request₀) n rNext)
     intro n _ _ rNext hrNext
-    obtain ⟨hε, _, hD, _, _, hδ⟩ :=
-      hrequest₀
-        (preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ n) *
-          Real.sqrt (2 * (3 : ℝ) ^ n))
-        (Real.sqrt ((3 : ℝ) ^ n)) (rNext / 100) ((rNext ^ 2)⁻¹) 1
-        (Real.sqrt_nonneg _) (by positivity) (by positivity) (by norm_num)
-    simpa only [preparedSpatialPhysicalQualityRequest, preparedSpatialCofinalRequest,
-      ite_eq_left hrNext] using
-      (And.intro (lt_min hε (inv_pos.2 (by positivity))) (And.intro (lt_max_of_lt_left hD) hδ))
+    exact physicalPositive (preparedSpatialCofinalRequest request₀) hrequest n rNext hrNext
 
 theorem exists_prepared_spatial_physical_request_chains_with_cap_exclusion_and_reserve_quality_at_closed_poles
     (Dstar εReserve : ℝ) (hDstar : 0 < Dstar) (hεReserve : 0 < εReserve) :

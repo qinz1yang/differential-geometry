@@ -243,6 +243,20 @@ private theorem s16h_norm_iterCov_eq (ε : ℝ)
   obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
   rw [iterCov_sub, iterCov_metric_zero, sub_zero]
 
+private theorem s16h_box_weighted_le {a b : ℝ × ℝ}
+    (ha : a ∈ cylBox_C12X) (hb : b ∈ cylBox_C12X) {R Z : ℝ}
+    (hR : 0 ≤ R) (hZ : 0 ≤ Z) :
+    2 * (1 - a.1) * R + a.2 * Z ≤ 6 * (2 * (1 - b.1) * R + b.2 * Z) := by
+  have h1 : 2 * (1 - a.1) ≤ 6 * (2 * (1 - b.1)) := by
+    linarith only [ha.1.1, hb.1.2]
+  have h2 : a.2 ≤ 6 * b.2 := by
+    linarith only [ha.2.2, hb.2.1]
+  calc
+    2 * (1 - a.1) * R + a.2 * Z ≤
+        (6 * (2 * (1 - b.1))) * R + (6 * b.2) * Z :=
+      add_le_add (mul_le_mul_of_nonneg_right h1 hR) (mul_le_mul_of_nonneg_right h2 hZ)
+    _ = 6 * (2 * (1 - b.1) * R + b.2 * Z) := by ring
+
 /-- **Uniform reference change** within the two-parameter family on the neck buffer: for
 parameters `a, b` in the box, the reference `cyl2 a` can be replaced by `cyl2 b` with a uniform
 constant. -/
@@ -288,10 +302,10 @@ theorem exists_cyl2_reference_bound_C12X (ε : ℝ) (p : ℕ) :
   obtain ⟨D, hD, hbound⟩ := exists_uniform_metric_deriv_norm_reference_bound
     (I := SpatialNeckCylinderModel) (M := U) p (show (1 : ℝ) ≤ 6 by norm_num) hBc
   refine ⟨D, hD, fun a ha b hb A B r hr x => ?_⟩
-  have ha1 : a.1 < 1 := by linarith [ha.1.2]
-  have hb1 : b.1 < 1 := by linarith [hb.1.2]
-  have ha2 : 0 < a.2 := by linarith [ha.2.1]
-  have hb2 : 0 < b.2 := by linarith [hb.2.1]
+  have ha1 : a.1 < 1 := (s16h_box_sub ha).1.2
+  have hb1 : b.1 < 1 := (s16h_box_sub hb).1.2
+  have ha2 : 0 < a.2 := (s16h_box_sub ha).2
+  have hb2 : 0 < b.2 := (s16h_box_sub hb).2
   have heq : ∀ y ∈ (univ : Set U), ∀ v : TangentSpace SpatialNeckCylinderModel y,
       (6 : ℝ)⁻¹ * ((cyl2_C12X a.1 a.2).restrictOpen U).inner y v v ≤
           ((cyl2_C12X b.1 b.2).restrictOpen U).inner y v v ∧
@@ -312,16 +326,10 @@ theorem exists_cyl2_reference_bound_C12X (ε : ℝ) (p : ℕ) :
     have hR := metric_inner_self_nonneg (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
       y.val.1 v.1
     have hv := mul_self_nonneg v.2
-    have h1 := mul_nonneg (show (0 : ℝ) ≤ 10 - 12 * b.1 + 2 * a.1 by
-      linarith [hb.1.2, ha.1.1]) hR
-    have h2 := mul_nonneg (show (0 : ℝ) ≤ 10 - 12 * a.1 + 2 * b.1 by
-      linarith [ha.1.2, hb.1.1]) hR
-    have h3 := mul_nonneg (show (0 : ℝ) ≤ 6 * b.2 - a.2 by linarith [hb.2.1, ha.2.2]) hv
-    have h4 := mul_nonneg (show (0 : ℝ) ≤ 6 * a.2 - b.2 by linarith [ha.2.1, hb.2.2]) hv
     constructor
     · rw [inv_mul_le_iff₀ (by norm_num : (0 : ℝ) < 6)]
-      nlinarith
-    · nlinarith
+      exact s16h_box_weighted_le ha hb hR hv
+    · exact s16h_box_weighted_le hb ha hR hv
   have hEq : MetricUniformEquivalentOn (univ : Set U) ((cyl2_C12X a.1 a.2).restrictOpen U)
       ((cyl2_C12X b.1 b.2).restrictOpen U) 6 := ⟨by norm_num, heq⟩
   have hbB : ∀ y ∈ (univ : Set U), ∀ j : ℕ, 1 ≤ j → j ≤ p →

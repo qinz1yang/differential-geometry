@@ -910,31 +910,43 @@ theorem tcp05_point_KA7
           Real.sqrt ((tcpModelActive P.toLocalChartFamily P.zero S Se).card : ℝ) *
             (tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) := by
   set η := cgpCircleCoord P.toLocalChartFamily i hi with hη
+  let ν : TangentSpace 𝓘(ℝ, E3) x → ℝ :=
+    fun w => Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)
+  have hν : ∀ w, 0 ≤ ν w := fun w => Real.sqrt_nonneg _
+  let φ : CGPTag P.toLocalChartFamily P.zero → ℝ² → WithLp 2 (ℝ² × ℝ) :=
+    tcpModelComponent P.toLocalChartFamily P.zero i S Se Ac cc A1 c1 Bτ cτ
+  have hφ : ∀ t, Differentiable ℝ (φ t) := fun t =>
+    (contDiff_tcpModelComponent P.toLocalChartFamily P.zero
+      i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)
   have hb := tcpTagBudget_nonneg_KA7 hθ hΔ hΛ
-  have hηb : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) η x w‖ ≤ 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) :=
+  have hηb : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) η x w‖ ≤ 2 * ν w :=
     fun w => norm_mvfderiv_circleCoord_le_KA6 P hi hxi w
   have hVs := contMDiffAt_tcpEdgeActual_KA7 P.toLocalChartFamily Se τf hτ.1
     (fun k hk => (hE ⟨k, hk⟩).2.2.1)
   have hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (tcpEdgeActual P.toLocalChartFamily Se τf) x := hVs.mdifferentiableAt (by simp)
   obtain ⟨hcv, hcd, hcb⟩ := tcp_edgeActual_compare_KA7 P.toLocalChartFamily P.zero Se τf A1 c1 Bτ
-    cτ η _ (fun w => Real.sqrt_nonneg _) hθ hV (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
+    cτ η ν hν hθ hV (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
     ⟨hτ.2.2.1, hτ.2.2.2⟩ (fun k => (hE k).2.1) hτ.2.1 hηb
   have hs : ∀ k : Se, ρ k.1.1 / ρ i ∈ Icc (1 / 2 : ℝ) 2 := fun k => (hE k).1
-  refine block_assembly_KA7 hF (fun t => (contDiff_tcpModelComponent P.toLocalChartFamily P.zero
-    i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)) η (ρ i)
-    (tcpModelActive P.toLocalChartFamily P.zero S Se) hb _ (fun w => Real.sqrt_nonneg _)
+  refine block_assembly_KA7
+    (W := fun _ : CGPTag P.toLocalChartFamily P.zero => WithLp 2 (ℝ² × ℝ))
+    (φ := φ) hF hφ η (ρ i) (tcpModelActive P.toLocalChartFamily P.zero S Se) hb ν hν
     (fun t ht => ?_) (fun t ht => ?_)
   · rcases t with j | j | j | k | q
     · by_cases hji : j.1 = i
       · exact tcp05_own_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hxi h8
       · have hjS : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∈ S := by
-          simpa [tcpModelActive] using ht
+          simpa only [tcpModelActive, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
+            Finset.mem_singleton, cgpScaleTag, cgpEdgeTag, Sum.inl.injEq, Sum.inr.injEq,
+            Sum.inl_ne_inr, Sum.inr_ne_inl, and_false, exists_false, or_false] using ht
         obtain ⟨h1, h2, h3, h4, h5⟩ := hC j hji hjS
         exact tcp05_circle_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hjS hxi h1 h2 h3
           h4 h5
     · have hjS : (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero) ∈ S := by
-        simpa [tcpModelActive] using ht
+        simpa only [tcpModelActive, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
+          Finset.mem_singleton, cgpScaleTag, cgpEdgeTag, Sum.inl.injEq, Sum.inr.injEq,
+          Sum.inl_ne_inr, Sum.inr_ne_inl, and_false, exists_false, or_false] using ht
       obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hS j hjS
       exact tcp05_slim_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hjS hxi h1 h2 h3 h4 h5 h6
     · have hj : j ∈ Se := by
@@ -949,42 +961,34 @@ theorem tcp05_point_KA7
       exact tcp05_edge_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hΔ hΛ j hj hx hcut hs hcard hV
         hcv hcd hcb
     · have hkS : (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∈ S := by
-        simpa [tcpModelActive] using ht
+        simpa only [tcpModelActive, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
+          Finset.mem_singleton, cgpScaleTag, cgpEdgeTag, Sum.inl.injEq, Sum.inr.injEq,
+          Sum.inl_ne_inr, Sum.inr_ne_inl, and_false, exists_false, or_false] using ht
       obtain ⟨h1, h2, h3, h4, h5⟩ := hZ k hkS
       exact tcp05_zero_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ k hkS hxi h1 h2 h3 h4 h5
     · cases q
       · exact tcp05_scale_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ hx
       · exact tcp05_marker_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hθ1 hΔ hΛ hx hcut hoff hτm
           hs hcard hV hcv hcd hcb
-  · refine tcp05_off_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hown t ht ?_
+  · have hnotS : t ∉ S := fun h =>
+      ht (Finset.mem_union_left _ (Finset.mem_union_left _ h))
+    refine tcp05_off_case_KA7 P hi S Se Ac cc A1 c1 Bτ cτ hown t ht ?_
     rcases t with j | j | j | k | q
-    · have hji : j.1 ≠ i := fun h => ht (by
-        simp only [tcpModelActive, Finset.mem_union]
-        exact Or.inl (Or.inl (hown j h)))
-      have hjS : (.inl j : CGPTag P.toLocalChartFamily P.zero) ∉ S := fun h => ht (by
-        simp only [tcpModelActive, Finset.mem_union]
-        exact Or.inl (Or.inl h))
-      exact hunlC j hji hjS
-    · have hjS : (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero) ∉ S := fun h => ht (by
-        simp only [tcpModelActive, Finset.mem_union]
-        exact Or.inl (Or.inl h))
-      exact hunlS j hjS
-    · have hj : j ∉ Se := fun h => ht (by
-        simp only [tcpModelActive, Finset.mem_union]
-        exact Or.inl (Or.inr (Finset.mem_image_of_mem _ h)))
+    · have hji : j.1 ≠ i := fun h => hnotS (hown j h)
+      exact hunlC j hji hnotS
+    · exact hunlS j hnotS
+    · have hj : j ∉ Se := fun h => ht (Finset.mem_union_left _
+        (Finset.mem_union_right _ (Finset.mem_image_of_mem _ h)))
       rw [notMem_tsupport_iff_eventuallyEq]
       filter_upwards [isOpen_ball.mem_nhds hx] with y hy
       exact hoff y hy j hj
-    · have hkS : (.inr (.inr (.inr (.inl k))) : CGPTag P.toLocalChartFamily P.zero) ∉ S :=
-        fun h => ht (by
-          simp only [tcpModelActive, Finset.mem_union]
-          exact Or.inl (Or.inl h))
-      exact hunlZ k hkS
+    · exact hunlZ k hnotS
     · exfalso
       apply ht
-      simp only [tcpModelActive, Finset.mem_union]
-      right
-      cases q <;> simp [cgpScaleTag, cgpEdgeTag]
+      cases q
+      · exact Finset.mem_union_right _ (Finset.mem_insert.mpr (Or.inl rfl))
+      · exact Finset.mem_union_right _
+          (Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr rfl)))
 
 end Point
 

@@ -78,27 +78,27 @@ theorem depthExtendable_add_of_windowAnchorBound
   have hΔ0 : 0 < Δ := by positivity
   set T' : ℝ := max (Tstar - Δ / 2) (Tstar / 2) with hT'
   have hT'0 : 0 < T' := lt_max_of_lt_right (half_pos hT)
-  have hT'lt : T' < Tstar := max_lt (by linarith) (by linarith)
+  have hT'lt : T' < Tstar := max_lt (by linarith only [hΔ0]) (by linarith only [hT])
   have hTgΔ : Tg = Tstar + Δ / 4 := by
     rw [hTg, hΔ]
     field_simp
     ring
   have hgap : Tg - T' ≤ 3 * Δ / 4 := by
-    have := le_max_left (Tstar - Δ / 2) (Tstar / 2)
-    linarith
+    have hmax := le_max_left (Tstar - Δ / 2) (Tstar / 2)
+    linarith only [hmax, hTgΔ]
   have hTg0 : 0 < Tg := by positivity
   have hCΔ : 4 * (Ctime : ℝ) * (M + 1) * Δ ≤ 1 / 2 := by
     rw [hΔ]
     rw [show 4 * (Ctime : ℝ) * (M + 1) * (1 / (8 * ((Ctime : ℝ) + 1) * (M + 1))) =
       (Ctime : ℝ) / (2 * ((Ctime : ℝ) + 1)) by field_simp; ring]
     rw [div_le_iff₀ (by positivity)]
-    linarith
+    linarith only [hC0]
   obtain ⟨K₁, hK₁, hev1⟩ := hext T' hT'0 hT'lt A hA
   have hev2 := hanc T' hT'0 hT'lt A hA
   obtain ⟨K₀, hK₀, hev3⟩ :=
     RetainedCoreHistory.exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces hphi
       hinit hend hGi hrec hqcan hpar hscale hθcap hpinch hslab hat hts hderG hqR hnot
-      (A := A) (T := Tg) (Q := 9 * K₁ + 4 * (M + 1)) hA hTg0 (by linarith)
+      (A := A) (T := Tg) (Q := 9 * K₁ + 4 * (M + 1)) hA hTg0 (by linarith only [hK₁, hM])
   refine ⟨K₀, hK₀, ?_⟩
   filter_upwards [hev1, hev2, hσ.tendsto_atTop.eventually hev3,
     hσ.tendsto_atTop.eventually (hRt.eventually_gt_atTop Tg)] with i h1 h2 h3 h4
@@ -106,7 +106,7 @@ theorem depthExtendable_add_of_windowAnchorBound
   have hR := hRpos n
   have hut0 : 0 ≤ t n - Tg / (G n).flow.scalar (t n) (y n) := by
     rw [sub_nonneg, div_le_iff₀ hR]
-    linarith
+    linarith only [h4]
   let uu : Icc (0 : ℝ) (K n).toHistory.horizon :=
     ⟨t n - Tg / (G n).flow.scalar (t n) (y n), hut0,
       show t n - Tg / (G n).flow.scalar (t n) (y n) ≤ t n from
@@ -141,19 +141,19 @@ theorem depthExtendable_add_of_windowAnchorBound
       (Real.sqrt_le_sqrt hnorm).trans (Real.sqrt_sq (by positivity)).le
     rw [hfin] at hsc
     refine (le_of_eq (congrArg _ hpt)).trans ((le_abs_self _).trans (hsc.trans ?_))
-    nlinarith
+    nlinarith only [hsq, hK₁, hM, hR]
   · have hva' : v < a := lt_of_not_ge hva
     have hwa : w ≤ a := hwv.trans hva'.le
     have hanchor := h2 x hx a ha hat'
       (B.restrictFirst ((K n).toHistory.activeStage_mono hwa)
         ((K n).toHistory.activeStage_mono hat'))
     have hdin := (H n).derivativeBound_inputs_extendAt (hend n) (G n) (hGi n) (hat n) (hts n)
-      (by linarith [hqcan n, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]) (hslab n) (hderG n)
+      (by linarith only [hqcan n, (Nat.cast_nonneg n : (0 : ℝ) ≤ n)]) (hslab n) (hderG n)
     have haw : (a : ℝ) - w ≤ (Tg - T') / (G n).flow.scalar (t n) (y n) := by
       have hw : t n - Tg / (G n).flow.scalar (t n) (y n) ≤ (w : ℝ) := huw
       have ha' : (a : ℝ) = t n - T' / (G n).flow.scalar (t n) (y n) := ha
       calc (a : ℝ) - w ≤ (t n - T' / (G n).flow.scalar (t n) (y n)) -
-            (t n - Tg / (G n).flow.scalar (t n) (y n)) := by rw [ha']; linarith
+            (t n - Tg / (G n).flow.scalar (t n) (y n)) := by rw [ha']; linarith only [hw]
         _ = (Tg - T') / (G n).flow.scalar (t n) (y n) := by ring
     have haw0 : 0 ≤ (a : ℝ) - w := sub_nonneg.mpr hwa
     have htime : ((2 * Ctime : ℝ≥0) : ℝ) * (2 * (M + 1) * (G n).flow.scalar (t n) (y n)) *
@@ -168,13 +168,14 @@ theorem depthExtendable_add_of_windowAnchorBound
           ((Tg - T') / (G n).flow.scalar (t n) (y n)) :=
         mul_le_mul_of_nonneg_left haw (by positivity)
       have e3 : 4 * (Ctime : ℝ) * (M + 1) * (Tg - T') ≤ 4 * (Ctime : ℝ) * (M + 1) * Δ := by
-        have : 0 ≤ 4 * (Ctime : ℝ) * (M + 1) := by positivity
-        nlinarith
-      linarith
+        have hcoef : 0 ≤ 4 * (Ctime : ℝ) * (M + 1) := by positivity
+        apply mul_le_mul_of_nonneg_left _ hcoef
+        linarith only [hgap, hΔ0]
+      linarith only [e1, e2, e3, hCΔ]
     have hstep := (K n).scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
       (Ctime := 2 * Ctime) (qcan := 2 * qcan n) (M := 2 * (M + 1) * (G n).flow.scalar (t n) (y n))
-      hwa hat' B hdin.1 hdin.2.1 hdin.2.2 (by positivity) (by nlinarith [hqR n])
-      (hanchor.trans (by nlinarith)) htime v hwv hva'.le
-    exact hstep.trans (by nlinarith)
+      hwa hat' B hdin.1 hdin.2.1 hdin.2.2 (by positivity) (by nlinarith only [hqR n, hM, hR])
+      (hanchor.trans (by nlinarith only [hM, hR])) htime v hwv hva'.le
+    exact hstep.trans (by nlinarith only [hK₁, hM, hR])
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -156,10 +156,10 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     (σ.swap hθ).admissible_of_mul_eq_pi hqθ
   have hp2 := σ.two_le_of_mul_eq_pi hpθ
   have hq2 := (σ.swap hθ).two_le_of_mul_eq_pi hqθ
-  have hp : 1 ≤ p := by omega
-  have hp0 : p ≠ 0 := by omega
-  have hq : 1 ≤ q := by omega
-  have hq0 : q ≠ 0 := by omega
+  have hp : 1 ≤ p := le_trans (by decide : 1 ≤ 2) hp2
+  have hp0 : p ≠ 0 := Nat.ne_of_gt (lt_of_lt_of_le (by decide : 0 < 2) hp2)
+  have hq : 1 ≤ q := le_trans (by decide : 1 ≤ 2) hq2
+  have hq0 : q ≠ 0 := Nat.ne_of_gt (lt_of_lt_of_le (by decide : 0 < 2) hq2)
   have hv := σ.vertexOne_im_pos
   have hv2 := σ.vertexTwo_im_pos hθ
   obtain ⟨F, hF1, hF2, hF3, hF4⟩ := σ.exists_foldCore₂ hθ h₁ h₂ hp hq hpθ hqθ
@@ -180,7 +180,7 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     intro z hz h
     filter_upwards [continuousAt_const.eventually_lt (σ.contDiffAt_coreMap hz).continuousAt.norm h]
       with w hw
-    exact hF1 w fun h' => by linarith [h'.2]
+    exact hF1 w fun h' => (not_lt_of_ge hw.le) h'.2
   have hvT : σ.vertexOne ∈ σ.triangle := by
     refine ⟨hv, fun i => ?_⟩
     fin_cases i
@@ -190,10 +190,10 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
       have hW : σ.width - σ.centre = Real.cos σ.θ₁ / 4 := by unfold width centre; ring
       rw [vertexOne_re, vertexOne_im, hW]
       have hs := Real.sin_sq_add_cos_sq σ.θ₁
-      nlinarith
+      nlinarith only [hs]
   have hvcore : 87 / 1000 < ‖σ.coreMap σ.vertexOne‖ := by
     have := σ.not_core_of_wall h₁ h₂ hv (i := 1) (by simp [wallSide, vertexOne_re])
-    linarith
+    linarith only [this]
   have hfapex : f =ᶠ[𝓝 σ.vertexOne] σ.coneApexOne p := by
     filter_upwards [hFE _ hv hvcore, σ.foldE₂_eventually_apexOne hθ h₁ h₂ (p := p) (q := q)]
       with w h1 h2
@@ -204,16 +204,16 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     refine ⟨hv2, fun i => ?_⟩
     fin_cases i
     · change 0 ≤ σ.vertexTwo.re; rw [vertexTwo_re]
-    · change 0 ≤ σ.width - σ.vertexTwo.re; rw [vertexTwo_re]; linarith [σ.width_pos]
+    · change 0 ≤ σ.width - σ.vertexTwo.re; rw [vertexTwo_re]; linarith only [σ.width_pos]
     · change 0 ≤ (σ.vertexTwo.re - σ.centre) ^ 2 + σ.vertexTwo.im ^ 2 - 1 / 16
       rw [vertexTwo_re, vertexTwo_im]
       have hc : σ.centre = Real.cos σ.θ₂ / 4 := rfl
       rw [hc]
       have hs := Real.sin_sq_add_cos_sq σ.θ₂
-      nlinarith
+      nlinarith only [hs]
   have hvcore2 : 87 / 1000 < ‖σ.coreMap σ.vertexTwo‖ := by
     have := σ.not_core_of_wall h₁ h₂ hv2 (i := 0) (by simp [wallSide, vertexTwo_re])
-    linarith
+    linarith only [this]
   have hfapex2 : f =ᶠ[𝓝 σ.vertexTwo] σ.coneApexTwo q := by
     filter_upwards [hFE _ hv2 hvcore2, σ.foldE₂_eventually_apexTwo hθ h₁ h₂ (p := p) (q := q)]
       with w h1 h2
@@ -233,9 +233,9 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
         apply Complex.ext <;> simp [hzs, vertexOne_re]]
       rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
         abs_of_pos (by positivity)]
-      linarith
+      linarith only [hε]
     have hzsT : zs ∈ σ.triangle \ {σ.vertexOne, σ.vertexTwo} := by
-      refine ⟨⟨by change 0 < σ.vertexOne.im + ε / 2; linarith, fun i => ?_⟩, fun h => ?_⟩
+      refine ⟨⟨by change 0 < σ.vertexOne.im + ε / 2; linarith only [hv, hε], fun i => ?_⟩, fun h => ?_⟩
       · fin_cases i
         · change 0 ≤ σ.width; exact σ.width_pos.le
         · change 0 ≤ σ.width - σ.width; simp
@@ -244,15 +244,15 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
           have hW : σ.width - σ.centre = Real.cos σ.θ₁ / 4 := by unfold width centre; ring
           rw [hW, vertexOne_im]
           have hs := Real.sin_sq_add_cos_sq σ.θ₁
-          nlinarith [σ.sin_θ₁_pos]
+          nlinarith only [hs, σ.sin_θ₁_pos, hε]
       · rcases h with h | h
         · have := congrArg Complex.im h
           simp [hzs] at this
-          linarith
+          linarith only [this, hε]
         · rw [mem_singleton_iff] at h
           have := congrArg Complex.re h
           simp [hzs, vertexTwo_re] at this
-          linarith [σ.width_pos]
+          linarith only [this, σ.width_pos]
     have hpos : 0 < (fderiv ℝ f zs).det := by
       rw [(hball hzsd).fderiv_eq]
       exact σ.det_fderiv_coneApexOne_pos hp0 hzsT.1.1 (fun h => hzsT.2 (Or.inl h))
@@ -329,15 +329,15 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     have hrz := σ.refl_eq_self_of_mem_foldWall hz
     have hc := σ.not_core_of_wall h₁ h₂ hz.1.1 hz.2
     have hW := σ.foldWall_subset_wallSetC hθ h₁ h₂ i hz
-    refine ⟨hTU hz.1, ?_, hW, ?_, by linarith, ?_⟩ <;> rw [hrz]
+    refine ⟨hTU hz.1, ?_, hW, ?_, by linarith only [hc], ?_⟩ <;> rw [hrz]
     · exact hTU hz.1
     · exact hW
-    · linarith
+    · linarith only [hc]
   have hfrefl : ∀ i, ∀ z ∈ V i, f (σ.refl i z) = conj (f z) := by
     rintro i z ⟨hzU, hrU, hzW, hrW, hzc, hrc⟩
     have hz := hUim z hzU
-    have e1 : F z = σ.foldE₂ hθ p q z := hF1 z fun h' => by linarith [h'.2]
-    have e2 : F (σ.refl i z) = σ.foldE₂ hθ p q (σ.refl i z) := hF1 _ fun h' => by linarith [h'.2]
+    have e1 : F z = σ.foldE₂ hθ p q z := hF1 z fun h' => (not_lt_of_ge hzc.le) h'.2
+    have e2 : F (σ.refl i z) = σ.foldE₂ hθ p q (σ.refl i z) := hF1 _ fun h' => (not_lt_of_ge hrc.le) h'.2
     have key : σ.foldE₂ hθ p q (σ.refl i z) = conj (σ.foldE₂ hθ p q z) := by
       fin_cases i
       · exact σ.foldE₂_refl_zero hθ h₁ h₂ hzW hrW
@@ -349,21 +349,21 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     intro z hzU hy
     have hz := hUim z hzU
     have hnc : ¬ (0 < z.im ∧ ‖σ.coreMap z‖ < 87 / 1000) := fun h' =>
-      absurd (σ.im_lt_two_of_coreMap_le hz (by linarith [h'.2])) (by linarith)
+      absurd (σ.im_lt_two_of_coreMap_le hz (by linarith only [h'.2])) (by linarith only [hy])
     have hH := σ.foldH_pos
     have hHh := σ.foldH_lt_half
     have hd : z ∈ σ.domOne :=
-      σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith [Real.sin_le_one σ.θ₁])
+      σ.mem_domOne_of_im_gt (by rw [vertexOne_im]; linarith only [hy, Real.sin_le_one σ.θ₁])
     have hd0 : z ∈ σ.domZeroC :=
-      σ.mem_domZeroC_of_im_gt hθ (by rw [vertexTwo_im]; linarith [Real.sin_le_one σ.θ₂])
-    have h0 : σ.foldH ≤ σ.etaTwoC z := by linarith [σ.im_le_etaTwoC hθ hd0]
-    have h1 : σ.foldH ≤ σ.etaOne z := by linarith [σ.im_le_etaOne hd]
+      σ.mem_domZeroC_of_im_gt hθ (by rw [vertexTwo_im]; linarith only [hy, Real.sin_le_one σ.θ₂])
+    have h0 : σ.foldH ≤ σ.etaTwoC z := by linarith only [hHh, hy, σ.im_le_etaTwoC hθ hd0]
+    have h1 : σ.foldH ≤ σ.etaOne z := by linarith only [hHh, hy, σ.im_le_etaOne hd]
     have hL : 1 / 10 ≤ |σ.sinhN z| := by
       have hs : 1 / 10 ≤ σ.sinhN z := by
         unfold sinhN
         rw [le_div_iff₀ hz]
         simp only [wallSide]
-        nlinarith [sq_nonneg (z.re - σ.centre)]
+        nlinarith only [hy, sq_nonneg (z.re - σ.centre)]
       exact le_trans hs (le_abs_self _)
     have hR : 0 < outerProfile σ.constK σ.foldY₁ σ.foldY₂ z.im :=
       lt_trans (by norm_num) (two_lt_outerProfile σ.constK_pos σ.sqrt_constK_le_half
@@ -391,21 +391,21 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith [h'.2]]
-      linarith [σ.foldE₂_wall_zero_re hθ h₁ h₂ (p := p) hq hz hw]
+      rw [neg_conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
+      linarith only [σ.foldE₂_wall_zero_re hθ h₁ h₂ (p := p) hq hz hw]
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       have hx : z.re = σ.width := by
-        change σ.width - z.re = 0 at hw; linarith
+        change σ.width - z.re = 0 at hw; linarith only [hw]
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith [h'.2]]
-      linarith [σ.foldE₂_wall_one_re hθ h₁ h₂ (q := q) hp hz hx]
+      rw [neg_conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
+      linarith only [σ.foldE₂_wall_one_re hθ h₁ h₂ (q := q) hp hz hx]
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith [h'.2]]
+      rw [neg_conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
       have := σ.foldE₂_wall_two_re hθ h₁ h₂ hp hq hpθ hqθ hz hw
-      constructor <;> linarith [this.1, this.2]
+      constructor <;> linarith only [this.1, this.2]
     · have := hfapex.self_of_nhds
       rw [this, σ.coneApexOne_vertexOne hp0]
     · have := hfapex2.self_of_nhds

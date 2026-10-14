@@ -338,22 +338,28 @@ private theorem exists_raw_cap_of_translated_record_necks
       (H.toHistory.event j).terminal.metric :=
     (translated_terminal_metric_heq (N.coreEvent i) c).symm.trans
       hPresent.terminalMetric_heq
-  obtain ⟨b, T, hb, hT, hdelta, horder, hneck, hwitness, hOutput, hmetric,
-      hinclusion, hcap, hretained, hcollapse, hwindowMetric, hwindow, hscale,
-      x₀, δ, k, d, w, hwscale, hwnative, hwactual, hwcap⟩ :=
+  obtain ⟨b, T, htransport⟩ :=
     terminal_cap_family_transport hPresent.incomingStage_eq hPresent.outgoingStage_eq
       hPresent.discarded_eq hPresent.capped_eq hPresent.transition_heq
       hOpen hMetric hPresent.outputMetric_heq hfixed.symm
       (fun b => TerminalStaticPresentation.ofPresented (fine.static b)) hFine b'
+  have hgeom := htransport.2.2
+  have hmaps := hgeom.2.2.2.2
+  have hwindow := hmaps.2.2.2.2
+  have htail := hwindow.2.2.2.2
+  obtain ⟨x₀, δ, k, d, w, hdatum⟩ := htail.2
   let raw : (H.toHistory.event j).PresentedStaticCap pCoarse.fixed
       pFine.modelRadius pFine.modelOrder pFine.modelAccuracy b' :=
     TerminalStaticPresentation.toPresented T
   have hcommonScale : raw.neck.scale = (coarse.static b').neck.scale :=
-    hscale.trans (translated_record_static_centers_and_scales c pFine pCoarse
-      fine coarse hPresent hDelta hOrder hNeck b b' hb).2
-  refine ⟨b, raw, hb, hT, hdelta, horder, hneck, hwitness, hOutput, hmetric,
-    hinclusion, hcap, hretained, hcollapse, hwindowMetric, hwindow,
-    hcommonScale, ?_, ?_, ?_, x₀, δ, k, d, w, hwscale, hwnative, ?_, hwcap⟩
+    htail.1.trans (translated_record_static_centers_and_scales c pFine pCoarse
+      fine coarse hPresent hDelta hOrder hNeck b b' htransport.1).2
+  refine ⟨b, raw, htransport.1, htransport.2.1,
+    hgeom.1, hgeom.2.1, hgeom.2.2.1, hgeom.2.2.2.1,
+    hmaps.1, hmaps.2.1, hmaps.2.2.1, hmaps.2.2.2.1,
+    hwindow.1, hwindow.2.1, hwindow.2.2.1, hwindow.2.2.2.1,
+    hcommonScale, ?_, ?_, ?_, x₀, δ, k, d, w,
+    hdatum.1, hdatum.2.1, ?_, hdatum.2.2.2⟩
   · intro z
     exact Sum.inl.inj ((raw.cap_eq z).symm.trans ((coarse.static b').cap_eq z))
   · intro z y hy
@@ -363,7 +369,7 @@ private theorem exists_raw_cap_of_translated_record_necks
     rw [H.toHistory.event_output j] at hmetric
     exact hmetric
   · intro x v z
-    refine (hwactual x v z).trans ?_
+    refine (hdatum.2.2.1 x v z).trans ?_
     exact congrArg (fun G : (H.stage j.succ).Metric => raw.neck.scale * G.inner (raw.window x)
       (mfderiv ThreeModel ThreeModel raw.window x v)
       (mfderiv ThreeModel ThreeModel raw.window x z)) (H.toHistory.event_output j)
@@ -546,28 +552,39 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_raw_caps
   obtain ⟨F, q, κ, records, hOld⟩ :=
     S.exists_surgery_with_retained_quality hS εcut Dcut mcut W hshift hoffset
       hdrop a₀ initialControl
-  have hTower := hOld.1.1
-  have hStatic := hOld.1.2.2.1
+  have hTower : F.tower = S.tower := hOld.1.1
+  have hfixed : q.fixed = pBase.fixed := hOld.1.2.2.1.1
   have hForward := hOld.2.2.2.2.1
   refine ⟨F, q, κ, records, hOld, ?_⟩
+  clear hOld
   intro n j
-  obtain ⟨m, hmn, i, hleft, hright, hindex, hbirth, hblock, hbound, hPresent⟩ :=
+  obtain ⟨m, hm⟩ :=
     S.exists_native_birth_block_of_observation_event hoffset hTower n j
+  obtain ⟨i, hBlock⟩ := hm.2
+  have hindex := hBlock.2.2.1
+  have hbirth := hBlock.2.2.2.1
+  have hblock := hBlock.2.2.2.2
+  have hPresent := hblock.2.2
   have hEntry := hForward m i
-  obtain ⟨j', hjindex, _, _, hDelta, hOrder, hNeck, _⟩ :=
-    hEntry.2.2.2.2.2 n (hbirth.symm.trans_le hbound)
-  have hj : j' = j := Fin.ext (hjindex.trans hindex.symm)
-  subst j'
-  have hδ : q.delta ((F.tower.history n).time j.succ) = S.accuracy m := by
-    rw [hbirth]
-    exact hEntry.2.1
-  refine ⟨m, hmn, i, hleft, hright, hindex, hbirth, hblock, hPresent, hδ,
+  clear hTower hForward
+  obtain ⟨j', hrecord⟩ :=
+    hEntry.2.2.2.2.2 n (hbirth.symm.trans_le hblock.2.1)
+  have hFields := hrecord.2.2.2
+  have hj : j' = j := Fin.ext (hrecord.1.trans hindex.symm)
+  have hData :
+      HEq (records n j).delta ((W m).fineRecords i).delta ∧
+      HEq (records n j).order ((W m).fineRecords i).order ∧
+      HEq (records n j).neck ((W m).fineRecords i).neck :=
+    hj ▸ ⟨hFields.1, hFields.2.1, hFields.2.2.1⟩
+  have hδ : q.delta ((F.tower.history n).time j.succ) = S.accuracy m :=
+    (congrArg q.delta hbirth).trans hEntry.2.1
+  refine ⟨m, hm.1, i, hBlock.1, hBlock.2.1, hindex, hbirth, hblock.1, hPresent, hδ,
     (W m).fine_radius, (W m).fine_order, (W m).fine_accuracy, ?_⟩
   intro b'
   exact exists_raw_cap_of_translated_record_necks (S.state (m + 1)).shift
     (W m).fineParameters q ((W m).fineRecords i) (records n j)
-    ((W m).fineWindows i) (hStatic.1.trans (W m).fine_fixed.symm)
-    hPresent hDelta hOrder hNeck b'
+    ((W m).fineWindows i) (hfixed.trans (W m).fine_fixed.symm)
+    hPresent hData.1 hData.2.1 hData.2.2 b'
 
 private theorem raw_cap_request_premise_of_selected_family
     {H : RetainedCoreHistory.{u}} {j : Fin H.eventCount}

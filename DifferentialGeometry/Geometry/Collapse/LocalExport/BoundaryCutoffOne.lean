@@ -436,14 +436,22 @@ theorem cutoffOne_binding_BAUGP2 (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ)
     refine (hpert p).trans (mul_le_mul_of_nonneg_right ?_ (S.rho_pos p).le)
     exact div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_left (min_le_left _ _) (by norm_num)) (by norm_num)
+  have hu : ∀ j : S.EdgeIdx_BAUGD, ‖S.edgeVector_BAUGD j‖ ≤ 1 := by
+    intro j
+    exact norm_blockVectorCLM_le _
+  have hv : ∀ j : S.EdgeIdx_BAUGD, ‖S.edgeMarker_BAUGD j‖ ≤ 1 := by
+    intro j
+    exact norm_blockMarkerCLM_le _
+  have hs : ‖S.scaleMarker_BIF‖ ≤ 1 := norm_blockMarkerCLM_le _
+  have hx₁ : ‖S.heightVector_BAUGD‖ ≤ 1 := norm_blockVectorCLM_le _
+  have hx₂ : ‖S.heightMarker_BAUGD‖ ≤ 1 := norm_blockMarkerCLM_le _
   obtain ⟨h1, h2, h3, h4, h5⟩ := cfs23_row (fun j : S.EdgeIdx_BAUGD => S.rho j.1)
     S.edgeVector_BAUGD S.edgeMarker_BAUGD S.scaleMarker_BIF S.heightVector_BAUGD
     S.heightMarker_BAUGD lc87EdgeTransition_contDiff
     (fun _ ht => lc87EdgeTransition_eq_zero ht) (fun _ ht => lc87EdgeTransition_eq_one ht)
     lc87EdgeTransition_mem_Icc lc87EdgeTransition_monotone cgpProfileBound_spec.1
-    abs_deriv_lc87EdgeTransition_le_cgp edgeCount_BAUGP2 (fun _ => norm_blockVectorCLM_le _)
-    (fun _ => norm_blockMarkerCLM_le _) (norm_blockMarkerCLM_le _) (norm_blockVectorCLM_le _)
-    (norm_blockMarkerCLM_le _) hΔ1 (fun _ => S.rho_pos _) S.rho S.rho_pos
+    abs_deriv_lc87EdgeTransition_le_cgp edgeCount_BAUGP2 hu hv hs hx₁ hx₂
+    hΔ1 (fun _ => S.rho_pos _) S.rho S.rho_pos
     S.edgeDomW_BAUGP2 S.edgeCoordW_BAUGP2 S.edgeCutoffW_BAUGP2
     (S.edgeCutoffW_mem_Icc_BAUGP2 hΔ) S.boundaryOriginalMap f
     (S.edgeCutoffW_eq_zero_BAUGP2 hΔ) S.edgeBlock_boundaryOriginalMap_BAUGP2

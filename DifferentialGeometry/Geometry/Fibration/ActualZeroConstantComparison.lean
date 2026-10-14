@@ -194,7 +194,7 @@ theorem zero_derivative_comparison_KA5
     norm_tangent_radialScaled_KA4 g hri x
   have hγ0 := circle_quality_nonneg_KA4 P' hi
   have hE0 : 0 ≤ E₀ := by
-    have := hTR i (by rw [dist_self]; positivity)
+    have := hTR i (by rw [dist_self]; exact mul_pos (by norm_num) hri)
     exact (norm_nonneg _).trans this.le
   have hβ0 : 0 ≤ β 2 := by
     let Ai := P'.circleAdapted i hi
@@ -202,11 +202,21 @@ theorem zero_derivative_comparison_KA5
     exact (@KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _
       Ai.split).le
   set ε' := γ + ζ + E₀ + β 2 with hε'
-  have hε0 : 0 ≤ ε' := by positivity
+  have hε0 : 0 ≤ ε' :=
+    add_nonneg (add_nonneg (add_nonneg hγ0 hζ.le) hE0) hβ0
+  have hζε : ζ ≤ ε' := by
+    dsimp only [ε']
+    linarith only [hγ0, hE0, hβ0]
+  have hγε : γ ≤ ε' := by
+    dsimp only [ε']
+    linarith only [hζ.le, hE0, hβ0]
+  have hbound : 0 ≤ 1 + ε' := add_nonneg zero_le_one hε0
   have hxi : x ∈ ball i (200 * ρ i) := by
-    rw [mem_ball]; have := mem_ball.mp hx; linarith
+    exact (mem_ball.mp hx).trans
+      (mul_lt_mul_of_pos_right (by norm_num : (10 : ℝ) < 200) hri)
   set s₀ := (P.zero.zero k hk).radius / ρ i with hs₀
   have hs0 : 0 < s₀ := div_pos hR hri
+  have hsρ : s₀ * ρ i = (P.zero.zero k hk).radius := div_mul_cancel₀ _ hri.ne'
   set f : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ¹ := s₀ •
     (mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x).smulRight
       (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) with hfdef
@@ -216,23 +226,25 @@ theorem zero_derivative_comparison_KA5
       (s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) := fun v => by
     rw [hfdef, smul_apply, smulRight_single_apply_KA4]
     ext m
-    fin_cases m
-    simp
+    have hm : m = 0 := Subsingleton.elim _ _
+    subst m
+    rfl
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
     intro a
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ hbound fun v => ?_
     have hfa : ((EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f) v =
         s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v := by
-      fin_cases a
+      have ha : a = 0 := Subsingleton.elim _ _
+      subst a
       change (f v) 0 = _
       rw [hfv]
-      simp
+      simp only [PiLp.single_apply, ite_true]
     rw [hfa, Real.norm_eq_abs, hnorm v]
     have hb := zero_adapted_deriv_bound_KA5 P hk h1 h2 hri hΛi v
     have hsq : s₀ * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v =
         (ρ i)⁻¹ *
           ((P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) := by
-      rw [hs₀]; field_simp
+      rw [hs₀, div_eq_mul_inv, mul_assoc, mul_left_comm]
     have hsq2 : Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) =
         (ρ i)⁻¹ * Real.sqrt (g.inner x v v) := by
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]
@@ -241,20 +253,18 @@ theorem zero_derivative_comparison_KA5
     calc (ρ i)⁻¹ * |(P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v|
         ≤ (ρ i)⁻¹ * ((1 + ζ) * Real.sqrt (g.inner x v v)) :=
           mul_le_mul_of_nonneg_left hb (inv_pos.mpr hri).le
-      _ ≤ (1 + ε') * ((ρ i)⁻¹ * Real.sqrt (g.inner x v v)) := by
-          have : 1 + ζ ≤ 1 + ε' := by linarith
-          have h0 : 0 ≤ (ρ i)⁻¹ * Real.sqrt (g.inner x v v) :=
-            mul_nonneg (inv_pos.mpr hri).le hv0
-          nlinarith
+      _ = (1 + ζ) * ((ρ i)⁻¹ * Real.sqrt (g.inner x v v)) := mul_left_comm _ _ _
+      _ ≤ (1 + ε') * ((ρ i)⁻¹ * Real.sqrt (g.inner x v v)) :=
+          mul_le_mul_of_nonneg_right (_root_.add_le_add le_rfl hζε)
+            (mul_nonneg (inv_pos.mpr hri).le hv0)
   have hgb : ‖gg‖ ≤ 1 + ε' := by
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ hbound fun v => ?_
     have h := circleAdapted_gram_upper_KA2 P' hγ0 hi hxi v
     rw [hnorm v]
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
       _ ≤ (1 + ε') * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
-          have : 1 + γ ≤ 1 + ε' := by linarith
-          exact mul_le_mul_of_nonneg_right this hv0
+          exact mul_le_mul_of_nonneg_right (_root_.add_le_add le_rfl hγε) hv0
   have htests : ∀ a : Fin 1, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
     intro a
@@ -262,20 +272,22 @@ theorem zero_derivative_comparison_KA5
       hA hTR
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
     · rw [hnorm, gInner_smul_self, hw₀]
-      have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by field_simp
+      have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by
+        rw [mul_one, ← mul_pow, inv_mul_cancel₀ hri.ne', one_pow]
       rw [this, Real.sqrt_one]
-    · fin_cases a
+    · have ha : a = 0 := Subsingleton.elim _ _
+      subst a
       change 1 - ε' ≤ (f (ρ i • w₀)) 0
       rw [hfv, map_smul, smul_eq_mul]
       have he : (EuclideanSpace.single (0 : Fin 1)
           (s₀ * (ρ i * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀)) : ℝ¹) 0 =
           (P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀ := by
         simp only [PiLp.single_apply, ite_true]
-        rw [hs₀]
-        field_simp
+        rw [← mul_assoc, hsρ]
       rw [he]
       exact ho
-    · fin_cases a
+    · have ha : a = 0 := Subsingleton.elim _ _
+      subst a
       have hge : gg (ρ i • w₀) =
           ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀ := map_smul _ _ _
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0

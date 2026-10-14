@@ -495,11 +495,10 @@ theorem hanchor0_eventSlab_local_star_P6WA2
           (A / Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))),
         ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z ≤
           Q * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := by
+  subst hKh
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
-  have hk := exists_tracedKappa_of_kseq_P6D2 hvolK
-  obtain ⟨ρnc, hradii, hkappa⟩ := hk
-  subst hKh
+  obtain ⟨ρnc, hradii, hkappa⟩ := exists_tracedKappa_of_kseq_P6D2 hvolK
   have hnc := hnc_window_of_tracedKappa_P6M hjt htj σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
   have hρ : Tendsto (fun n => ρnc n *
       Real.sqrt (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n))) atTop atTop :=
@@ -515,11 +514,12 @@ theorem hanchor0_eventSlab_local_star_P6WA2
     tendsto_atTop_mono (fun n => (hRlt n).le.trans_eq (hRn n)) hnat
   have hR0 : ∀ n, 0 < ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
     fun n => (hRn n) ▸ hRpos n
-  have hCg0 : ∀ n, 0 < Cg * R n := fun n => mul_pos (by linarith) (hRpos n)
+  have hCg0 : ∀ n, 0 < Cg * R n := fun n => mul_pos (zero_lt_two.trans_le hCg) (hRpos n)
   have hqC : ∀ n, Cg * R n ≤
-      Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
-    rw [hRn n]
+      Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => (congrArg (fun r : ℝ => Cg * r) (hRn n)).le
   exact RetainedCoreHistory.hanchor0_lateW_local_star_P6WA2
+    (ε := ε) (κ := κd) (C1 := C1') (C2 := C2') (Ctime := Ctime') (phi := phi)
+    (D := D) (θcap := θcap) (t := t) (T₀ := T₀) (p := p) (δb := δb) (records := records)
     (H := fun n => (K n).prefixAt (j n).castSucc)
     (G := fun n => ((K n).toHistory.event (j n)).incoming)
     (s := fun n => (K n).time (j n).succ) (y := yG) (ρ := ρnc) hεcone hκd hphi

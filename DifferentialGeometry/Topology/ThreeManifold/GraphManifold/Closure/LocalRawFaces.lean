@@ -28,6 +28,80 @@ private theorem rawFaces_disjoint {C : CompactCarrier.{u}} {n : ℕ} (A : Bounda
     (A.collar k).map_source' ((A.source_eq k).symm ▸ zero_mem_halfCollarSource s)
   exact (A.disjoint hjk).le_bot ⟨ha, hs ▸ hb⟩
 
+private theorem rawFaces_matching {X : Type u} [TopologicalSpace X] {n m : ℕ}
+    (E : Fin n → Set X) (F : Fin m → Set X)
+    (hEc : ∀ j, IsClosed (E j)) (hFc : ∀ r, IsClosed (F r))
+    (hEd : Pairwise fun j k => Disjoint (E j) (E k))
+    (hFd : Pairwise fun r s => Disjoint (F r) (F s))
+    (hEp : ∀ j, IsPreconnected (E j)) (hFp : ∀ r, IsPreconnected (F r))
+    (hEF : ∀ j, E j ⊆ ⋃ r, F r) (hFE : ∀ r, F r ⊆ ⋃ j, E j)
+    (x : Fin n → X) (hx : ∀ j, x j ∈ E j)
+    (y : Fin m → X) (hy : ∀ r, y r ∈ F r) :
+    ∃ e : Fin n ≃ Fin m, ∀ j, E j = F (e j) := by
+  classical
+  choose rj hrj using fun j => Set.mem_iUnion.mp (hEF j (hx j))
+  have hsub1 : ∀ j, E j ⊆ F (rj j) := fun j =>
+    subset_of_isPreconnected_of_subset_iUnion hFc hFd (hEp j) (hEF j)
+      ⟨x j, hx j, hrj j⟩
+  have hsub2 : ∀ j, F (rj j) ⊆ E j := fun j =>
+    subset_of_isPreconnected_of_subset_iUnion hEc hEd (hFp (rj j)) (hFE (rj j))
+      ⟨x j, hrj j, hx j⟩
+  have hinj : Injective rj := by
+    intro j k h
+    by_contra hjk
+    have he : E j ⊆ E k := (hsub1 j).trans (h ▸ hsub2 k)
+    exact (hEd hjk).le_bot ⟨hx j, he (hx j)⟩
+  have hsurj : Surjective rj := by
+    intro r
+    obtain ⟨j, hj⟩ := mem_iUnion.mp (hFE r (hy r))
+    have hj' := hsub1 j hj
+    by_contra hn
+    have hne : rj j ≠ r := fun h => hn ⟨j, h⟩
+    exact (hFd hne).le_bot ⟨hj', hy r⟩
+  exact ⟨Equiv.ofBijective rj ⟨hinj, hsurj⟩,
+    fun j => Subset.antisymm (hsub1 j) (hsub2 j)⟩
+
+private theorem rawFaces_collarDiffeomorph {C : CompactCarrier.{u}}
+    (a b : PartialDiffeomorph halfCollarModel C.model
+      (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
+    (hsa : ∀ t : Torus, (t, halfZero) ∈ a.source)
+    (hsb : ∀ s : Torus, (s, halfZero) ∈ b.source)
+    (has : ContMDiff torusModel C.model ∞ (fun t : Torus => a (t, halfZero)))
+    (hbs : ContMDiff torusModel C.model ∞ (fun s : Torus => b (s, halfZero)))
+    (hab : ∀ t : Torus, ∃ s : Torus, a (t, halfZero) = b (s, halfZero))
+    (hba : ∀ s : Torus, ∃ t : Torus, b (s, halfZero) = a (t, halfZero)) :
+    ∃ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus,
+      ∀ t, b (ψ t, halfZero) = a (t, halfZero) := by
+  let f : Torus → Torus := fun t => (b.symm (a (t, halfZero))).1
+  let g : Torus → Torus := fun s => (a.symm (b (s, halfZero))).1
+  have hf (t : Torus) : b (f t, halfZero) = a (t, halfZero) := by
+    obtain ⟨s, hs⟩ := hab t
+    change b ((b.symm (a (t, halfZero))).1, halfZero) = a (t, halfZero)
+    rw [hs, b.symm_apply_apply (hsb s)]
+  have hg (s : Torus) : a (g s, halfZero) = b (s, halfZero) := by
+    obtain ⟨t, ht⟩ := hba s
+    change a ((a.symm (b (s, halfZero))).1, halfZero) = b (s, halfZero)
+    rw [ht, a.symm_apply_apply (hsa t)]
+  have hleft (t : Torus) : g (f t) = t := by
+    change (a.symm (b (f t, halfZero))).1 = t
+    rw [hf, a.symm_apply_apply (hsa t)]
+  have hright (s : Torus) : f (g s) = s := by
+    change (b.symm (a (g s, halfZero))).1 = s
+    rw [hg, b.symm_apply_apply (hsb s)]
+  have hfst : ContMDiff halfCollarModel torusModel ∞
+      (Prod.fst : Torus × EuclideanHalfSpace 1 → Torus) := contMDiff_fst
+  have hbf : ContMDiff torusModel halfCollarModel ∞
+      (fun t : Torus => b.symm (a (t, halfZero))) :=
+    b.symm.contMDiffOn.comp_contMDiff has
+      (fun t => hf t ▸ b.map_source' (hsb (f t)))
+  have hag : ContMDiff torusModel halfCollarModel ∞
+      (fun s : Torus => a.symm (b (s, halfZero))) :=
+    a.symm.contMDiffOn.comp_contMDiff hbs
+      (fun s => hg s ▸ a.map_source' (hsa (g s)))
+  have hfs : ContMDiff torusModel torusModel ∞ f := hfst.comp hbf
+  have hgs : ContMDiff torusModel torusModel ∞ g := hfst.comp hag
+  exact ⟨⟨⟨f, g, hleft, hright⟩, hfs, hgs⟩, hf⟩
+
 theorem exists_boundaryTori_faces {C : CompactCarrier.{u}} {n m : ℕ}
     (A : BoundaryTori C n) (B : BoundaryTori C m)
     (hA : C.model.boundary C.Carrier = A.image)
@@ -57,28 +131,14 @@ theorem exists_boundaryTori_faces {C : CompactCarrier.{u}} {n m : ℕ}
       exact mem_iUnion.mpr ⟨r, hx⟩
     rw [hA] at hb
     exact hb
-  choose rj hrj using fun j => Set.mem_iUnion.mp (hEF j ⟨(1, 1), rfl⟩)
-  have hsub1 : ∀ j, E j ⊆ F (rj j) := fun j =>
-    subset_of_isPreconnected_of_subset_iUnion hFc hFd
-      (isPreconnected_range (A.torusMap_smooth j).continuous) (hEF j)
-      ⟨_, ⟨(1, 1), rfl⟩, hrj j⟩
-  have hsub2 : ∀ j, F (rj j) ⊆ E j := fun j =>
-    subset_of_isPreconnected_of_subset_iUnion hEc hEd
-      (isPreconnected_range (B.torusMap_smooth (rj j)).continuous) (hFE _)
-      ⟨_, hrj j, ⟨(1, 1), rfl⟩⟩
-  have hinj : Injective rj := by
-    intro j k h
-    by_contra hjk
-    have he : E j ⊆ E k := (hsub1 j).trans (h ▸ hsub2 k)
-    exact (hEd hjk).le_bot ⟨⟨(1, 1), rfl⟩, he ⟨(1, 1), rfl⟩⟩
-  have hsurj : Surjective rj := by
-    intro r
-    obtain ⟨j, hj⟩ := mem_iUnion.mp (hFE r ⟨(1, 1), rfl⟩)
-    have hj' := hsub1 j hj
-    by_contra hn
-    have hne : rj j ≠ r := fun h => hn ⟨j, h⟩
-    exact (hFd hne).le_bot ⟨hj', ⟨(1, 1), rfl⟩⟩
-  let e := Equiv.ofBijective rj ⟨hinj, hsurj⟩
+  obtain ⟨e, hfaces⟩ := rawFaces_matching E F hEc hFc hEd hFd
+    (fun j => isPreconnected_range (A.torusMap_smooth j).continuous)
+    (fun r => isPreconnected_range (B.torusMap_smooth r).continuous)
+    hEF hFE (fun j => A.torusMap j (1, 1)) (fun j => ⟨(1, 1), rfl⟩)
+      (fun r => B.torusMap r (1, 1)) (fun r => ⟨(1, 1), rfl⟩)
+  let rj : Fin n → Fin m := e
+  have hsub1 : ∀ j, E j ⊆ F (rj j) := fun j => (hfaces j).subset
+  have hsub2 : ∀ j, F (rj j) ⊆ E j := fun j => (hfaces j).symm.subset
   have hsrcA (j : Fin n) (t : Torus) : (t, halfZero) ∈ (A.collar j).source :=
     (A.source_eq j).symm ▸ zero_mem_halfCollarSource t
   have hsrcB (r : Fin m) (t : Torus) : (t, halfZero) ∈ (B.collar r).source :=
@@ -94,31 +154,9 @@ theorem exists_boundaryTori_faces {C : CompactCarrier.{u}} {n m : ℕ}
   have hψ : ∀ j, ∃ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus,
       ∀ t, B.collar (rj j) (ψ t, halfZero) = A.collar j (t, halfZero) := by
     intro j
-    let a := A.collar j
-    let b := B.collar (rj j)
-    let f : Torus → Torus := fun t => (b.symm (a (t, halfZero))).1
-    let g : Torus → Torus := fun s => (a.symm (b (s, halfZero))).1
-    have hf (t : Torus) : b (f t, halfZero) = a (t, halfZero) := by
-      obtain ⟨s, hs⟩ := K1 j t
-      change b ((b.symm (a (t, halfZero))).1, halfZero) = a (t, halfZero)
-      rw [hs, b.symm_apply_apply (hsrcB _ s)]
-    have hg (s : Torus) : a (g s, halfZero) = b (s, halfZero) := by
-      obtain ⟨t, ht⟩ := K2 j s
-      change a ((a.symm (b (s, halfZero))).1, halfZero) = b (s, halfZero)
-      rw [ht, a.symm_apply_apply (hsrcA _ t)]
-    have hleft (t : Torus) : g (f t) = t := by
-      change (a.symm (b (f t, halfZero))).1 = t
-      rw [hf, a.symm_apply_apply (hsrcA _ t)]
-    have hright (s : Torus) : f (g s) = s := by
-      change (b.symm (a (g s, halfZero))).1 = s
-      rw [hg, b.symm_apply_apply (hsrcB _ s)]
-    have hfs : ContMDiff torusModel torusModel ∞ f :=
-      contMDiff_fst.comp (b.symm.contMDiffOn.comp_contMDiff
-        (A.torusMap_smooth j) fun t => hf t ▸ b.map_source' (hsrcB _ (f t)))
-    have hgs : ContMDiff torusModel torusModel ∞ g :=
-      contMDiff_fst.comp (a.symm.contMDiffOn.comp_contMDiff
-        (B.torusMap_smooth (rj j)) fun s => hg s ▸ a.map_source' (hsrcA _ (g s)))
-    exact ⟨⟨⟨f, g, hleft, hright⟩, hfs, hgs⟩, hf⟩
+    exact rawFaces_collarDiffeomorph (A.collar j) (B.collar (rj j))
+      (hsrcA j) (hsrcB (rj j)) (A.torusMap_smooth j) (B.torusMap_smooth (rj j))
+      (K1 j) (K2 j)
   choose ψ hψ using hψ
   exact ⟨e, ψ, hψ⟩
 

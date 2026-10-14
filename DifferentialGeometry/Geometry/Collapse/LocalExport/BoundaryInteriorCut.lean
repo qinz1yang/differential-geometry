@@ -158,6 +158,38 @@ theorem scaledSplittingRank_cut_eq_BDRY1 {a : ℝ} (ha : 0 ≤ a)
     rw [inducedMetricSpace_dist g, inducedMetricSpace_dist ĝ, h]
   · rw [hballN, hballW, hball]
 
+private theorem completion_cut_metric_transfer_BDRY1
+    [ConnectedSpace (W.pieceInterior ⊤)]
+    (g₁ : SmoothRiemannianMetric W.model W.Carrier)
+    (h₁ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
+    (U : TopologicalSpace.Opens W.Carrier)
+    (hsrc : (U : Set W.Carrier) ⊆ (interiorInclusion_BDRY1 W).symm.source)
+    (hiso : ∀ x ∈ (U : Set W.Carrier), ∀ v w : TangentSpace W.model x,
+      g₁.inner x v w = h₁.inner ((interiorInclusion_BDRY1 W).symm x)
+        (mfderiv W.model (𝓡 3) (interiorInclusion_BDRY1 W).symm x v)
+        (mfderiv W.model (𝓡 3) (interiorInclusion_BDRY1 W).symm x w)) :
+    (∀ x : W.pieceInterior ⊤, x.val ∈ U → ∀ κ : ℝ,
+      SectionalBoundedBelowAt h₁ x κ ↔ SectionalBoundedBelowAt g₁ x.val κ) ∧
+    (∀ x : W.pieceInterior ⊤, x.val ∈ U → ∀ k : ℕ,
+      curvatureDerivativeNorm h₁ k x = curvatureDerivativeNorm g₁ k x.val) ∧
+    ∀ (q : W.pieceInterior ⊤) (r : ℝ), riemannianBallOf g₁ q.val r ⊆ U →
+      ballVolume h₁ q r = ballVolume g₁ q.val r := by
+  refine ⟨fun x hx κ => ?_, fun x hx k => ?_, fun q r hball => ?_⟩
+  · have h := sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 g₁ h₁
+      (interiorInclusion_BDRY1 W).symm U.isOpen hsrc hiso hx (κ := κ)
+    exact Eq.ndrec
+      (motive := fun y => SectionalBoundedBelowAt h₁ y κ ↔ SectionalBoundedBelowAt g₁ x.val κ)
+      h.symm (interiorInclusion_symm_val_BDRY1 W x)
+  · have h := curvatureDerivativeNorm_of_isometricOnOpen_BDRY1 g₁ h₁
+      (interiorInclusion_BDRY1 W).symm U hsrc hiso k hx
+    exact Eq.ndrec
+      (motive := fun y => curvatureDerivativeNorm h₁ k y = curvatureDerivativeNorm g₁ k x.val)
+      h.symm (interiorInclusion_symm_val_BDRY1 W x)
+  · have h := ballVolume_of_isometricOnOpen_BDRY1 g₁ h₁ (interiorInclusion_BDRY1 W).symm
+      U.isOpen hsrc hiso hball
+    exact Eq.ndrec (motive := fun y => ballVolume h₁ y r = ballVolume g₁ q.val r)
+      h (interiorInclusion_symm_val_BDRY1 W q)
+
 /-- **Local analytic data at cut height `a`**: at `x ∈ W°` with `D(x) > a`, the sectional bounds
 and the curvature derivative norms of `ĝ` and of `ρ⁻² ĝ` are those of `g` and `ρ⁻² g`; if
 `r ρ + a ≤ D(q)`, the ball volumes of radius `r ρ` (resp. normalized radius `r`) agree. -/
@@ -181,36 +213,18 @@ theorem completion_cut_local_data_BDRY1 {a : ℝ} (ha : 0 ≤ a)
   have := connectedSpace_pieceInterior_top_BDRY1 W
   obtain ⟨hsrc, hiso⟩ := completion_isometric_cut_BDRY1 W g ĝ heq
   have hisoN := scaleMetric_isometric_BDRY1 g ĝ _ hiso (inv_pos.mpr (sq_pos_of_pos hρ))
-  refine ⟨fun x hx κ => ?_, fun x hx k => ?_, fun q r hr hq => ?_⟩
-  · have hx' : x.val ∈ (regionCut_BDRY1 W g a : Set W.Carrier) := hx
-    have h1 := sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1 g ĝ
-      (interiorInclusion_BDRY1 W).symm (regionCut_BDRY1 W g a).isOpen hsrc hiso hx' (κ := κ)
-    have h2 := sectionalBoundedBelowAt_iff_of_isometricOnOpen_BDRY1
-      (normalizedCenterMetric g ρ hρ) (normalizedCenterMetric ĝ ρ hρ)
-      (interiorInclusion_BDRY1 W).symm (regionCut_BDRY1 W g a).isOpen hsrc hisoN hx' (κ := κ)
-    rw [interiorInclusion_symm_val_BDRY1 W x] at h1 h2
-    exact ⟨h1.symm, h2.symm⟩
-  · have hx' : x.val ∈ (regionCut_BDRY1 W g a : Set W.Carrier) := hx
-    have h1 := curvatureDerivativeNorm_of_isometricOnOpen_BDRY1 g ĝ
-      (interiorInclusion_BDRY1 W).symm (regionCut_BDRY1 W g a) hsrc hiso k hx'
-    have h2 := curvatureDerivativeNorm_of_isometricOnOpen_BDRY1 (normalizedCenterMetric g ρ hρ)
-      (normalizedCenterMetric ĝ ρ hρ) (interiorInclusion_BDRY1 W).symm (regionCut_BDRY1 W g a)
-      hsrc hisoN k hx'
-    rw [interiorInclusion_symm_val_BDRY1 W x] at h1 h2
-    exact ⟨h1.symm, h2.symm⟩
-  · have hball : riemannianBallOf g q.val (r * ρ) ⊆ (regionCut_BDRY1 W g a : Set W.Carrier) :=
-      riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g (mul_nonneg hr hρ.le) ha hq
-    have hballN : riemannianBallOf (normalizedCenterMetric g ρ hρ) q.val r ⊆
-        (regionCut_BDRY1 W g a : Set W.Carrier) := by
-      rw [normalizedCenterMetric_ball]
-      exact hball
-    have h1 := ballVolume_of_isometricOnOpen_BDRY1 g ĝ (interiorInclusion_BDRY1 W).symm
-      (regionCut_BDRY1 W g a).isOpen hsrc hiso hball
-    have h2 := ballVolume_of_isometricOnOpen_BDRY1 (normalizedCenterMetric g ρ hρ)
-      (normalizedCenterMetric ĝ ρ hρ) (interiorInclusion_BDRY1 W).symm
-      (regionCut_BDRY1 W g a).isOpen hsrc hisoN hballN
-    rw [interiorInclusion_symm_val_BDRY1 W q] at h1 h2
-    exact ⟨h1, h2⟩
+  have h := completion_cut_metric_transfer_BDRY1 W g ĝ (regionCut_BDRY1 W g a) hsrc hiso
+  have hN := completion_cut_metric_transfer_BDRY1 W (normalizedCenterMetric g ρ hρ)
+    (normalizedCenterMetric ĝ ρ hρ) (regionCut_BDRY1 W g a) hsrc hisoN
+  refine ⟨fun x hx κ => ⟨h.1 x hx κ, hN.1 x hx κ⟩,
+    fun x hx k => ⟨h.2.1 x hx k, hN.2.1 x hx k⟩, fun q r hr hq => ?_⟩
+  have hball : riemannianBallOf g q.val (r * ρ) ⊆ (regionCut_BDRY1 W g a : Set W.Carrier) :=
+    riemannianBallOf_subset_lt_distanceToBoundary_BDRY1 W g (mul_nonneg hr hρ.le) ha hq
+  have hballN : riemannianBallOf (normalizedCenterMetric g ρ hρ) q.val r ⊆
+      (regionCut_BDRY1 W g a : Set W.Carrier) := by
+    rw [normalizedCenterMetric_ball]
+    exact hball
+  exact ⟨h.2.2 q (r * ρ) hball, hN.2.2 q r hballN⟩
 
 /-- **Consumer (a = 4, review 45).** There is a complete `ĝ` on `W°`, equal to `g°` on an open set
 containing `{D ≥ 4}`, whose induced metric space is complete and whose scaled splitting ranks (for

@@ -238,9 +238,12 @@ theorem contMDiff_interiorMapW_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ �
       (S.family.circle.centres_subset hj).1
     have htr := S.transport_spec.2.1 j.1 hj1
     have hrj := S.rho_pos j.1
+    have hKr := mul_le_mul_of_nonneg_right hK0 hrj.le
+    have hpos := mul_pos hΔ hrj
     have hsupp := S.family.circle.tsupport_subset_ball j.1 hj
     refine contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA g S.completion.metric
-      (r := 200 * S.rho j.1) (by positivity) (by nlinarith) (by nlinarith) htr.1 htr.2
+      (r := 200 * S.rho j.1) (by positivity)
+      (by linarith only [hKr, hrj, hpos]) (by linarith only [hKr, hrj, hpos]) htr.1 htr.2
       ((tsupport_blockSlot_subset_BAUGA (fun _ => S.rho j.1) (S.family.circle.cutoff j.1)
         (S.family.circle.coord_BAUGA j.1)).trans hsupp) ?_
     exact contMDiff_blockSlot_BAUGA isOpen_ball (S.family.circle.contMDiffOn_coord_BAUGA hj)
@@ -251,12 +254,14 @@ theorem contMDiff_interiorMapW_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ �
       (S.family.slim.centres_subset hj).1
     have htr := S.transport_spec.2.1 j.1 hj1
     have hrj := S.rho_pos j.1
+    have hKr := mul_le_mul_of_nonneg_right hK0 hrj.le
     have hpos := mul_pos hΔ hrj
     have hS : tsupport (S.family.slim.cutoff_BCNT j.1) ⊆ Metric.ball j.1 (10 ^ 6 * Δ * S.rho j.1) :=
       (S.family.slim.tsupport_cutoff_subset_BCNT j.1).trans
-        (closedBall_subset_ball (by nlinarith))
+        (closedBall_subset_ball (by linarith only [hpos]))
     refine contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA g S.completion.metric
-      (r := 10 ^ 6 * Δ * S.rho j.1) (by positivity) (by nlinarith) (by nlinarith) htr.1 htr.2
+      (r := 10 ^ 6 * Δ * S.rho j.1) (by positivity)
+      (by linarith only [hKr, hrj, hpos]) (by linarith only [hKr, hrj, hpos]) htr.1 htr.2
       ((tsupport_blockSlot_subset_BAUGA (fun _ => S.rho j.1) (S.family.slim.cutoff_BCNT j.1)
         (fun x => planeAxis ((S.family.slim.centre j.1 hj).coord_BCG2 x))).trans hS) ?_
     exact contMDiff_blockSlot_BAUGA isOpen_ball
@@ -270,10 +275,12 @@ theorem contMDiff_interiorMapW_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ �
       lt_trans (ENNReal.ofReal_lt_ofReal_iff'.mpr ⟨by norm_num, by norm_num⟩) hj2
     have htr := S.transport_spec.2.1 j.1 hj1
     have hrj := S.rho_pos j.1
+    have hKr := mul_le_mul_of_nonneg_right hK0 hrj.le
     have hpos := mul_pos hΔ hrj
     have hS := (S.family.tsupport_edgeB_cutoff_subset_BAUGA hΛ hΔ hμ hτ hΔΛ hj).2.2
     refine contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA g S.completion.metric
-      (r := 100 * Δ * S.rho j.1) (by positivity) (by nlinarith) (by nlinarith) htr.1 htr.2
+      (r := 100 * Δ * S.rho j.1) (by positivity)
+      (by linarith only [hKr, hrj, hpos]) (by linarith only [hKr, hrj, hpos]) htr.1 htr.2
       ((tsupport_blockSlot_subset_BAUGA (fun _ => S.rho j.1) (S.family.edgeB.cutoff_BAUGA j.1)
         (fun x => planeAxis (S.family.edgeB.coord_BAUGA j.1 x))).trans hS) ?_
     exact contMDiff_blockSlot_BAUGA isOpen_ball
@@ -296,15 +303,17 @@ theorem contMDiff_interiorMapW_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ �
           dist x (S.family.zero.zero i.1 hi).center < 9 / 10 + e := h
       rw [hcen, inv_mul_lt_iff₀ hr] at h'
       rw [Metric.mem_ball]
-      nlinarith
+      have her := mul_le_mul_of_nonneg_right he hr.le
+      linarith only [h', her]
     have hdom : tsupport (fun x => Calculus.annularCutoff Calculus.cutoffProfile
         ((S.family.zero.zero i.1 hi).radial x)) ⊆
         Classical.choose (S.family.zero.zero i.1 hi).radial_spec.2.1 := by
       refine hts.trans (fun x hx => hO.2.1 ⟨?_, ?_⟩)
-      · linarith [hx.1]
-      · linarith [hx.2]
+      · linarith only [hx.1, he]
+      · linarith only [hx.2, he]
     refine contMDiff_extend_zero_of_tsupport_subset_transportBall_BAUGA g S.completion.metric
-      (r := (S.family.zero.zero i.1 hi).radius) hr (by linarith) (by linarith) hI.1 hI.2
+      (r := (S.family.zero.zero i.1 hi).radius) hr
+      (by linarith only [hr]) (by linarith only [hr]) hI.1 hI.2
       ((tsupport_blockSlot_subset_BAUGA (fun _ => (S.family.zero.zero i.1 hi).radius)
         (fun x => Calculus.annularCutoff Calculus.cutoffProfile
           ((S.family.zero.zero i.1 hi).radial x))

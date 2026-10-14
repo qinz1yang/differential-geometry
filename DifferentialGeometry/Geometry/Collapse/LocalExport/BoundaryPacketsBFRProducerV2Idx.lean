@@ -213,13 +213,13 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
   refine k5.2.elim fun bc₀ k6 => ?_
   refine ⟨τ₀, k5.1, bc₀, k6.1, fun σc ε μ τ hσc hσcσ₀ _ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
     hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  have hb'pos : 0 < b' := by have := hs.trans hsb'; linarith
+  have hb'pos : 0 < b' := by linarith only [hs, hsb']
   refine (k6.2 σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s' hs hssmall hsb' hss'
     hb'd hs'd hb'e hs'e).elim fun a₀ k7 => ?_
   refine k7.elim fun b₁ k8 => ?_
   refine ⟨a₀, b₁, k8.1, k8.2.1,
     fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
-  have hΔΛ : 600 * Δ * Λ ≤ 1 := by linarith [mul_pos hΔpos hΛ]
+  have hΔΛ : 600 * Δ * Λ ≤ 1 := by linarith only [hΛΔ]
   refine (k8.2.2 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8).elim fun w₀ k9 => ?_
   have hvol4 : 0 < euclideanThreeUnitBallVolume / 4 := by
     unfold euclideanThreeUnitBallVolume; positivity
@@ -237,7 +237,14 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
     hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
   -- ONE completion at cut height `4` for every `n`, before `V`
   have hT1 := fun n => exists_interior_completion_cut_BDRY1 (W n) (g n) (a := 4) (by norm_num)
-  choose ĝ O hcomp hO hKO heqO hle using hT1
+  let ĝ := fun n => (hT1 n).choose
+  let O := fun n => (hT1 n).choose_spec.choose
+  have hcompletion := fun n => (hT1 n).choose_spec.choose_spec
+  have hcomp := fun n => (hcompletion n).1
+  have hO := fun n => (hcompletion n).2.1
+  have hKO := fun n => (hcompletion n).2.2.1
+  have heqO := fun n => (hcompletion n).2.2.2.1
+  have hle := fun n => (hcompletion n).2.2.2.2
   have heq4 : ∀ n (x : (W n).pieceInterior ⊤),
       ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
         (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x :=
@@ -321,8 +328,13 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
   refine y5.elim fun o y6 => ?_
   refine y6.elim fun Fz y7 => ?_
   let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
-  refine ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, connectedSpace_pieceInterior_top_BDRY1 (W n),
-    ĝ n, O n, hO n, hKO n, heqO n, hle n, hcN,
+  let F : (letI := inducedMetricSpace (ĝ n)
+      LocalPacketsOnBFR ((W n).pieceInterior ⊤) (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
+        (fun x => ρ n x) (fun x => hρpos x) Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+        T V vs ζ Λ' {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
+        {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}
+        {x | ENNReal.ofReal 20 < distanceToBoundary (W n) (g n) x}
+        {x | ENNReal.ofReal 35 ≤ distanceToBoundary (W n) (g n) x}) :=
     { toLocalPacketsOnBF :=
         { toLocalPacketsOnB :=
             { toLocalPacketsOn :=
@@ -347,7 +359,10 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5_IDX2
           zero_shell_split := y7.2.2.2.1
           zero_adapted := y7.2.2.2.2.1
           zero_curvature := y7.2.2.1 }
-      rank_le_two := e2.2.2.2.1 }, ?_, ?_, y7.1, ?_, ?_, y7.2.2.2.2.2.1, y7.2.2.2.2.2.2.1,
+      rank_le_two := e2.2.2.2.1 }
+  refine ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, connectedSpace_pieceInterior_top_BDRY1 (W n),
+    ĝ n, O n, hO n, hKO n, heqO n, hle n, hcN,
+    F, ?_, ?_, y7.1, ?_, ?_, y7.2.2.2.2.2.1, y7.2.2.2.2.2.2.1,
     y7.2.2.2.2.2.2.2.1, y7.2.2.2.2.2.2.2.2⟩
   · exact scaledSplittingRank_completion_eq_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (ρ n) hρpos β hbcp
       hnRβ

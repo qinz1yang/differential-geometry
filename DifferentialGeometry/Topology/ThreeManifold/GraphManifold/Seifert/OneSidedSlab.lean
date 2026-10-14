@@ -1716,6 +1716,38 @@ local instance instKCharted'' : ChartedSpace (EuclideanHalfSpace 2) (slabSet mob
 local instance instKManifold'' : IsManifold (𝓡∂ 2) ∞ (slabSet mobiusHeight 0 2) :=
   mobiusSlabAtlas.isManifold
 
+private theorem mobiusSlab_collar_targets_disjoint
+    (col : Bool → PartialDiffeomorph circleCollarModel (𝓡∂ 2)
+      (Circle × EuclideanHalfSpace 1) (slabSet mobiusHeight 0 2) ∞)
+    (jc : Fin 3)
+    (hlevel : ∀ i j : Fin 3, i ≠ jc → j ≠ jc →
+      decide (i = 0) = decide (j = 0) → i = j)
+    (hside : ∀ b, ∀ y ∈ (col b).target,
+      if b then 7 / 4 < mobiusHeight y.val else mobiusHeight y.val < 1 / 4)
+    (i j : Fin 3) (hij : i ≠ j) (y : slabSet mobiusHeight 0 2)
+    (hi : (i = jc ∧ y ∈ mobiusCut.target) ∨
+      (i ≠ jc ∧ y ∈ (col (decide (i = 0))).target))
+    (hj : (j = jc ∧ y ∈ mobiusCut.target) ∨
+      (j ≠ jc ∧ y ∈ (col (decide (j = 0))).target)) : False := by
+  have hcut : y ∈ mobiusCut.target →
+      1 / 4 < mobiusHeight y.val ∧ mobiusHeight y.val < 7 / 4 := fun hy =>
+    mobiusHeight_bounds_of_width hy.2
+  rcases hi with ⟨hi1, hi2⟩ | ⟨hi1, hi2⟩ <;>
+    rcases hj with ⟨hj1, hj2⟩ | ⟨hj1, hj2⟩
+  · exact hij (hi1.trans hj1.symm)
+  · have h1 := hcut hi2
+    have h2 := hside _ _ hj2
+    split_ifs at h2 <;> linarith only [h1.1, h1.2, h2]
+  · have h1 := hcut hj2
+    have h2 := hside _ _ hi2
+    split_ifs at h2 <;> linarith only [h1.1, h1.2, h2]
+  · have h1 := hside _ _ hi2
+    have h2 := hside _ _ hj2
+    have hne : decide (i = 0) ≠ decide (j = 0) := fun h => hij (hlevel i j hi1 hj1 h)
+    cases hdi : decide (i = 0) <;> cases hdj : decide (j = 0) <;> rw [hdi] at h1 <;>
+      rw [hdj] at h2 <;> simp only [Bool.false_eq_true, ↓reduceIte] at h1 h2 <;>
+      first | exact absurd (hdi.trans hdj.symm) hne | linarith only [h1, h2]
+
 open CoreDecomposition in
 theorem mobiusSlab_split_quarter :
     letI := mobiusSlabAtlas.toChartedSpace
@@ -1811,11 +1843,11 @@ theorem mobiusSlab_split_quarter :
       (Circle × EuclideanHalfSpace 1) (planarSet.{u} 3) ∞ := fun j =>
     if hj : j = jc then pantsCutCollar e σc
     else pantsCollarOf e (levelKappa (σL j hj) (col (decide (j = 0)))) (hFlev j hj)
-  have hnewc : newcol jc = pantsCutCollar e σc := by simp [newcol]
+  have hnewc : newcol jc = pantsCutCollar e σc := by simp only [newcol, dif_pos rfl]
   have hnewl : ∀ j (hj : j ≠ jc), newcol j =
       pantsCollarOf e (levelKappa (σL j hj) (col (decide (j = 0)))) (hFlev j hj) := by
     intro j hj
-    simp [newcol, hj]
+    simp only [newcol, dif_neg hj]
   have hsrc' : ∀ j, (newcol j).source = circleCollarSource := by
     intro j
     by_cases hj : j = jc
@@ -1855,26 +1887,7 @@ theorem mobiusSlab_split_quarter :
     intro p hpi hpj
     obtain ⟨y, rfl, hi⟩ := htgt' i p hpi
     obtain ⟨y', rfl, hj⟩ := htgt' j p hpj
-    have hcut : ∀ y : slabSet mobiusHeight 0 2, y ∈ mobiusCut.target →
-        1 / 4 < mobiusHeight y.val ∧ mobiusHeight y.val < 7 / 4 := fun y hy =>
-      mobiusHeight_bounds_of_width hy.2
-    rcases hi with ⟨hi1, hi2⟩ | ⟨hi1, hi2⟩ <;> rcases hj with ⟨hj1, hj2⟩ | ⟨hj1, hj2⟩
-    · exact hij (hi1.trans hj1.symm)
-    · have h1 := hcut _ hi2
-      have h2 := hside _ _ hj2
-      split_ifs at h2 <;> linarith [h1.1, h1.2]
-    · have h1 := hcut _ hj2
-      have h2 := hside _ _ hi2
-      split_ifs at h2 <;> linarith [h1.1, h1.2]
-    · have h1 := hside _ _ hi2
-      have h2 := hside _ _ hj2
-      have hne : decide (i = 0) ≠ decide (j = 0) := by
-        intro hdec
-        apply hij
-        exact hlevel_injective i j hi1 hj1 hdec
-      cases hdi : decide (i = 0) <;> cases hdj : decide (j = 0) <;> rw [hdi] at h1 <;>
-        rw [hdj] at h2 <;> simp only [Bool.false_eq_true, ↓reduceIte] at h1 h2 <;>
-        first | exact absurd (hdi.trans hdj.symm) hne | linarith
+    exact mobiusSlab_collar_targets_disjoint col jc hlevel_injective hside i j hij _ hi hj
   let Q := recollarBase pantsPlanarBase.{u} newcol hsrc' hzero hdisj
   have hQc : ∀ j, Q.collar j = newcol j := fun j => rfl
   have hιQ : Manifold.IsSmoothEmbedding (SurfaceModel.model Q.surface.kind) (𝓡∂ 2) ∞
@@ -1894,9 +1907,9 @@ theorem mobiusSlab_split_quarter :
       e.symm.contMDiff.comp_contMDiffOn contMDiffOn_ospSlabPoint, fun y hy => ?_⟩⟩
   · rintro x (hx | ⟨w, rfl⟩)
     · have h := mobiusHeight_bounds_of_mem_cutTarget hx
-      exact ⟨h.1, by linarith [h.2]⟩
+      exact ⟨h.1, by linarith only [h.2]⟩
     · have h := mobiusHeight_bounds_of_mem_range (w := w)
-      exact ⟨h.1, by linarith [h.2]⟩
+      exact ⟨h.1, by linarith only [h.2]⟩
   · refine Set.eq_univ_of_forall fun y => ?_
     by_cases hF : ospF (mobiusBlowDown y.val) ≤ 0
     · left
@@ -1905,8 +1918,8 @@ theorem mobiusSlab_split_quarter :
       have hw : mobiusWidth (mobiusShearInv y.val) ≤ 1 := by
         by_contra hc
         have : 0 < r * (mobiusWidth (mobiusShearInv y.val) - 1) :=
-          mul_pos hr0 (by linarith [lt_of_not_ge hc])
-        linarith
+          mul_pos hr0 (by linarith only [lt_of_not_ge hc])
+        exact (not_lt_of_ge hF) this
       refine ⟨⟨ULift.up (mobiusShearInv y.val), hw⟩, Subtype.ext ?_⟩
       exact mobiusShear_shearInv y.val
     · right
@@ -1922,7 +1935,7 @@ theorem mobiusSlab_split_quarter :
         change mobiusWidth (mobiusShearInv (mobiusShear x.val.down)) ≤ 1
         rw [mobiusShearInv_shear]
         exact x.2
-      nlinarith
+      exact mul_nonpos_of_nonneg_of_nonpos hr0.le (sub_nonpos.mpr hw)
     have hge : 0 ≤ ospF (mobiusBlowDown (mobiusPieceMap.{u} x).val) := by
       rw [show (mobiusPieceMap.{u} x) = ospPantsMap (e x') from hxx]
       rw [show mobiusBlowDown (ospPantsMap (e x')).val = (e x').val.val from
@@ -1961,7 +1974,7 @@ theorem mobiusSlab_split_quarter :
             mobiusBlowDown_blowUp _]
           exact hF0)]
         norm_num)
-      rcases hx with h | h <;> linarith [hb.1, hb.2]
+      rcases hx with h | h <;> linarith only [h, hb.1, hb.2]
     refine ⟨j, t, hjc, ?_⟩
     rw [hQc, hzero]
     exact hx'

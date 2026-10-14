@@ -760,13 +760,14 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
       (∀ z ∈ U, z ≠ σ.vertexOne → z ≠ σ.vertexTwo → 0 < (fderiv ℝ F z).det) ∧
       (∀ z, t ≤ ‖mob p z‖ → F z = E z) ∧
       InjOn F (σ.triangle \ {0}) ∧ MapsTo F (σ.triangle \ {0}) basePlusSeven := by
-  have ht0 : 0 < t := by linarith
+  have ht0 : 0 < t := hm.trans hmt
+  have ht1 : t < 1 := (lt_add_of_pos_right t hm).trans htm
   set E' : ℂ → ℂ := fun Z => E (mobInv p Z) with hE'
   have hann : ∀ Z : ℂ, t - m < ‖Z‖ → ‖Z‖ < t + m → ‖Z‖ < 1 ∧ mobInv p Z ∈ σ.triangle ∧
       (∀ i, 0 < σ.wallSide i (mobInv p Z)) ∧ mobInv p Z ≠ 0 ∧ mobInv p Z ≠ σ.vertexOne ∧
       mobInv p Z ≠ σ.vertexTwo ∧ mobInv p Z ∈ G ∧ mob p (mobInv p Z) = Z := by
     intro Z h1 h2
-    have hZ1 : ‖Z‖ < 1 := by linarith
+    have hZ1 : ‖Z‖ < 1 := h2.trans htm
     have hm' := mob_mobInv_of_norm hp hZ1
     obtain ⟨hT, hpos⟩ := hcore _ (norm_mobInv_lt_one hp hZ1) (by rw [hm']; exact h2)
     obtain ⟨h0, a1, a2⟩ := σ.ne_of_mem_openTriangle ⟨hT.1, hpos⟩
@@ -777,7 +778,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
       ((contDiffAt_mobInv hp hZ).differentiableAt (by simp))
   have hE'c : ContDiffOn ℝ ∞ E' {Z | t - m < ‖Z - 0‖ ∧ ‖Z - 0‖ < t + m} := by
     intro Z hZ
-    have hZ' : t - m < ‖Z‖ ∧ ‖Z‖ < t + m := by simpa using hZ
+    have hZ' : t - m < ‖Z‖ ∧ ‖Z‖ < t + m := by simpa only [mem_setOf_eq, sub_zero] using hZ
     obtain ⟨hZ1, -, -, -, -, -, hG, -⟩ := hann Z hZ'.1 hZ'.2
     exact ((hEs _ hG).comp Z (contDiffAt_mobInv hp hZ1)).contDiffWithinAt
   have hE'det : ∀ Z, t - m < ‖Z - 0‖ → ‖Z - 0‖ < t + m → (fderiv ℝ E' Z).det ≠ 0 := by
@@ -788,8 +789,8 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     exact (mul_pos (hEd _ hG a1 a2) (det_fderiv_mobInv_pos hp hZ1)).ne'
   have hE'inj : InjOn E' {Z | t - m < ‖Z - 0‖ ∧ ‖Z - 0‖ < t + m} := by
     intro Z hZ W hW hEq
-    have hZ' : t - m < ‖Z‖ ∧ ‖Z‖ < t + m := by simpa using hZ
-    have hW' : t - m < ‖W‖ ∧ ‖W‖ < t + m := by simpa using hW
+    have hZ' : t - m < ‖Z‖ ∧ ‖Z‖ < t + m := by simpa only [mem_setOf_eq, sub_zero] using hZ
+    have hW' : t - m < ‖W‖ ∧ ‖W‖ < t + m := by simpa only [mem_setOf_eq, sub_zero] using hW
     obtain ⟨-, hT, -, h0, -, -, -, hm1⟩ := hann Z hZ'.1 hZ'.2
     obtain ⟨-, hT', -, h0', -, -, -, hm2⟩ := hann W hW'.1 hW'.2
     have e := hinj ⟨hT, h0⟩ ⟨hT', h0'⟩ hEq
@@ -798,7 +799,9 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
       ContinuousAt E' q ∧ E' q ∈ openHalfSeven := by
     intro q hq
     have hq' : ‖q‖ = t := by rwa [mem_sphere_zero_iff_norm] at hq
-    obtain ⟨hq1, hT, hpos, h0, -, -, hG, -⟩ := hann q (by linarith) (by linarith)
+    obtain ⟨hq1, hT, hpos, h0, -, -, hG, -⟩ := hann q
+      (by rw [hq']; exact sub_lt_self t hm)
+      (by rw [hq']; exact lt_add_of_pos_right t hm)
     obtain ⟨hn, -, hi⟩ := himg _ hT h0
     exact ⟨hq', hT, h0, (hEs _ hG).continuousAt.comp (contDiffAt_mobInv hp hq1).continuousAt,
       hn, hi hpos⟩
@@ -809,22 +812,21 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
   have hM7 : M < 7 / 2 := (hsph qmax hqmax).2.2.2.2.1
   have hM0 : 0 ≤ M := norm_nonneg _
   set x := min (ρ / 2) (min (sideTwoThree σ) (7 / 2 - M)) with hx
-  have hx0 : 0 < x := lt_min (by linarith) (lt_min (sideTwoThree_pos h) (by linarith))
-  have hxρ : x < ρ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  have hx0 : 0 < x := lt_min (div_pos hρ two_pos)
+    (lt_min (sideTwoThree_pos h) (sub_pos.2 hM7))
+  have hxρ : x < ρ := lt_of_le_of_lt (min_le_left _ _) (half_lt_self hρ)
   have hxv : x ≤ sideTwoThree σ := (min_le_right _ _).trans (min_le_left _ _)
   have hxM : x ≤ 7 / 2 - M := (min_le_right _ _).trans (min_le_right _ _)
   have hx1 : x < 1 := lt_of_le_of_lt hxv (sideTwoThree_lt_one h)
   set zt : ℂ := (x : ℂ) with hzt
   have hztT : zt ∈ σ.triangle := σ.real_mem_triangle hx0.le hxv
   have hztn : ‖zt‖ = x := by rw [hzt, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hx0]
-  have hzt0 : zt ≠ 0 := by
-    intro e
-    rw [e, norm_zero] at hztn
-    linarith
+  have hzt0 : zt ≠ 0 := norm_pos_iff.1 (by rw [hztn]; exact hx0)
   have hztc : t < ‖mob p zt‖ := by
     by_contra hc
     push Not at hc
-    have := (hcore zt (by rw [hztn]; exact hx1) (by linarith)).2 0
+    have := (hcore zt (by rw [hztn]; exact hx1)
+      (lt_of_le_of_lt hc (lt_add_of_pos_right t hm))).2 0
     change 0 < zt.im at this
     rw [hzt, ofReal_im] at this
     exact lt_irrefl 0 this
@@ -832,22 +834,20 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
   have hEzt : E zt = compactOuterGerm σ.p₃ zt :=
     hout zt hztT (by rw [hztn]; exact hx0) (by rw [hztn]; exact hxρ)
   have hnE : M < ‖E zt‖ := by
-    rw [hEzt, norm_compactOuterGerm hzt0 (by rw [hztn]; linarith), hztn]
-    linarith
+    rw [hEzt, norm_compactOuterGerm hzt0 (by rw [hztn]; linarith only [hpow, hx1]), hztn]
+    linarith only [hxM, hpow, hx0]
   set u₀ := E zt with hu₀
-  have hu0 : u₀ ≠ 0 := by
-    intro e
-    rw [e, norm_zero] at hnE
-    linarith
+  have hu0 : u₀ ≠ 0 := norm_pos_iff.1 (hM0.trans_lt hnE)
   have hGout : ∀ z ∈ hypCoreOut σ p t, z ∈ G := fun z hz =>
-    hGT z hz.1 hz.2.1 (by linarith [hz.2.2])
+    hGT z hz.1 hz.2.1 ((sub_lt_self t hm).trans hz.2.2)
   have hEcont : ContinuousOn E (hypCoreOut σ p t) := fun z hz =>
     (hEs z (hGout z hz)).continuousAt.continuousWithinAt
   set S := E '' hypCoreOut σ p t ∪ (fun s : ℝ => (s : ℂ) * u₀) '' Ici 1 with hSdef
   have hztout : zt ∈ hypCoreOut σ p t := ⟨hztT, hzt0, hztc⟩
   have hSc : IsPreconnected S :=
     ((isPreconnected_hypCoreOut h hp hm ht0 htm hcore).image E hEcont).union u₀
-      ⟨zt, hztout, rfl⟩ ⟨1, mem_Ici.2 le_rfl, by simp⟩ (isPreconnected_ray u₀)
+      ⟨zt, hztout, rfl⟩ ⟨1, mem_Ici.2 le_rfl, by simp only [ofReal_one, one_mul]⟩
+      (isPreconnected_ray u₀)
   have hSb : ¬ Bornology.IsBounded S := fun hb =>
     not_isBounded_ray hu0 (hb.subset subset_union_right)
   have hSd : Disjoint S (E' '' sphere 0 t) := by
@@ -856,27 +856,33 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     · obtain ⟨hq', hqT, hq0, -⟩ := hsph q hq
       have e := hinj ⟨hy.1, hy.2.1⟩ ⟨hqT, hq0⟩ (hyv.trans hqv.symm)
       have h2 := hy.2.2
-      rw [e, mob_mobInv_of_norm hp (by rw [hq']; linarith), hq'] at h2
+      rw [e, mob_mobInv_of_norm hp (by rw [hq']; exact ht1), hq'] at h2
       exact lt_irrefl _ h2
     · have h1 := norm_ray_ge hv
       have h2 : ‖E' q‖ ≤ M := hmax hq
       rw [hqv] at h2
-      linarith
+      exact (not_le_of_gt hnE) (h1.trans h2)
   set Z₀ : ℂ := ((t + m / 2 : ℝ) : ℂ) with hZ₀
+  have hmidlo : t < t + m / 2 := lt_add_of_pos_right t (div_pos hm two_pos)
+  have hmidhi : t + m / 2 < t + m := by
+    simpa only [add_comm] using add_lt_add_left (half_lt_self hm) t
   have hZ₀n : ‖Z₀‖ = t + m / 2 := by
-    rw [hZ₀, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by linarith)]
+    rw [hZ₀, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (ht0.trans hmidlo)]
   have hout' : ∃ z₀, t < ‖z₀ - 0‖ ∧ ‖z₀ - 0‖ < t + m ∧ ∃ S : Set ℂ, IsPreconnected S ∧
       E' z₀ ∈ S ∧ Disjoint S (E' '' sphere 0 t) ∧ ¬ Bornology.IsBounded S := by
-    obtain ⟨-, hT, -, h0, -, -, -, hm'⟩ := hann Z₀ (by rw [hZ₀n]; linarith)
-      (by rw [hZ₀n]; linarith)
-    refine ⟨Z₀, by rw [sub_zero, hZ₀n]; linarith, by rw [sub_zero, hZ₀n]; linarith, S, hSc,
-      Or.inl ⟨mobInv p Z₀, ⟨hT, h0, by rw [hm', hZ₀n]; linarith⟩, rfl⟩, hSd, hSb⟩
+    obtain ⟨-, hT, -, h0, -, -, -, hm'⟩ := hann Z₀
+      (by rw [hZ₀n]; exact (sub_lt_self t hm).trans hmidlo)
+      (by rw [hZ₀n]; exact hmidhi)
+    refine ⟨Z₀, by rw [sub_zero, hZ₀n]; exact hmidlo,
+      by rw [sub_zero, hZ₀n]; exact hmidhi, S, hSc,
+      Or.inl ⟨mobInv p Z₀, ⟨hT, h0, by rw [hm', hZ₀n]; exact hmidlo⟩, rfl⟩, hSd, hSb⟩
   obtain ⟨Q, hQs, hQi, hQd, ⟨V, hVo, hsV, hQV⟩, hQc⟩ :=
     exists_core_replacement hm hmt hE'c hE'det hE'inj hout'
   have hQE : Q =ᶠ[𝓝 qmax] E' := Filter.eventually_of_mem (hVo.mem_nhds (hsV hqmax)) hQV
   have hQpos : ∀ u, 0 < (fderiv ℝ Q u).det := by
     have hq := (hsph qmax hqmax).1
-    obtain ⟨hq1, -, -, -, a1, a2, hG, -⟩ := hann qmax (by linarith) (by linarith)
+    obtain ⟨hq1, -, -, -, a1, a2, hG, -⟩ := hann qmax
+      (by rw [hq]; exact sub_lt_self t hm) (by rw [hq]; exact lt_add_of_pos_right t hm)
     refine det_pos_of_ne_zero hQs hQd (u₀ := qmax) ?_
     rw [hQE.fderiv_eq, hdE qmax hq1 hG]
     exact mul_pos (hEd _ hG a1 a2) (det_fderiv_mobInv_pos hp hq1)
@@ -907,15 +913,15 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
         rw [mobInv_mob_of_norm hp hz1]
       · exact absurd hb' hb
   have hφcont : ContinuousOn (mob p) (ball (0 : ℂ) 1) := fun z hz =>
-    (hφc z (by simpa using hz)).continuousAt.continuousWithinAt
+    (hφc z (mem_ball_zero_iff.1 hz)).continuousAt.continuousWithinAt
   set W := ball (0 : ℂ) 1 ∩ mob p ⁻¹' (V ∪ ball 0 t) with hW
   have hWo : IsOpen W := hφcont.isOpen_inter_preimage isOpen_ball (hVo.union isOpen_ball)
   have hWmem : ∀ z ∈ W, ‖z‖ < 1 ∧ (mob p z ∈ V ∨ ‖mob p z‖ < t) := by
     intro z hz
-    refine ⟨by simpa using hz.1, ?_⟩
+    refine ⟨mem_ball_zero_iff.1 hz.1, ?_⟩
     rcases hz.2 with h' | h'
     · exact Or.inl h'
-    · exact Or.inr (by simpa using h')
+    · exact Or.inr (mem_ball_zero_iff.1 h')
   have hFW : ∀ z ∈ W, F z = Q (mob p z) := fun z hz => hFQ z (hWmem z hz).1 (hWmem z hz).2
   set G' := G ∩ mob p ⁻¹' {w | t < ‖w‖} with hG'
   have hG'o : IsOpen G' := ContinuousOn.isOpen_inter_preimage
@@ -936,9 +942,9 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     have hz1 := norm_lt_one_of_mem h hzT
     refine ⟨?_, hz0⟩
     rcases lt_trichotomy ‖mob p z‖ t with hc | hc | hc
-    · exact Or.inl ⟨by simpa using hz1, Or.inr (by simpa using hc)⟩
-    · exact Or.inl ⟨by simpa using hz1, Or.inl (hsV (by simpa using hc))⟩
-    · exact Or.inr ⟨hGT z hzT hz0 (by linarith), hc⟩
+    · exact Or.inl ⟨mem_ball_zero_iff.2 hz1, Or.inr (mem_ball_zero_iff.2 hc)⟩
+    · exact Or.inl ⟨mem_ball_zero_iff.2 hz1, Or.inl (hsV (mem_sphere_zero_iff_norm.2 hc))⟩
+    · exact Or.inr ⟨hGT z hzT hz0 ((sub_lt_self t hm).trans hc), hc⟩
   · intro z hz h0 hc
     exact ⟨Or.inr ⟨hz, hc⟩, h0⟩
   · intro z hz
@@ -969,7 +975,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
         rw [hFa, hFQ b hb1 (Or.inl hbV)] at hab
         have := hQi hab
         rw [this] at hna
-        linarith
+        exact (not_lt_of_ge hnb) hna
     intro z hz z' hz' heq
     have hz1 := norm_lt_one_of_mem h hz.1
     have hz1' := norm_lt_one_of_mem h hz'.1

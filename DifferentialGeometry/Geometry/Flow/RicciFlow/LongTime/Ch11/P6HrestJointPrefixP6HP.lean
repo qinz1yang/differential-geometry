@@ -421,8 +421,8 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
     filter_upwards [hR'top.eventually_gt_atTop (Qt n),
       (hL.comp hφ.tendsto_atTop).eventually_gt_atTop 0, hwin3 1 one_pos] with k k1 k2 k3
     have := hR'pos k
-    have : 0 < 1 / R' k := by positivity
-    exact ⟨k1, k2, by linarith⟩
+    have hinv : 0 < 1 / R' k := one_div_pos.mpr (hR'pos k)
+    exact ⟨k1, k2, by linarith only [k3, hinv]⟩
   obtain ⟨ψ, hψ, hψP⟩ := Filter.extraction_forall_of_eventually hev
   have hψk : ∀ k, k ≤ ψ k := hψ.id_le
   have hφψ : ∀ k, k ≤ φ (ψ k) := fun k => (hψk k).trans (hφk (ψ k))
@@ -431,14 +431,13 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
   let L'' : ℕ → ℝ := fun k => min (L (φ (ψ k)) / 2)
     (Real.sqrt (R' (ψ k) * ((t (ψ k) : ℝ) - ((Tn (φ (ψ k)) : ℝ) - 1 ^ 2 / 2))))
   have hX : ∀ k, 0 < (t (ψ k) : ℝ) - ((Tn (φ (ψ k)) : ℝ) - 1 ^ 2 / 2) := fun k => by
-    have := (hψP k).2.2
-    linarith
+    exact sub_pos.mpr (hψP k).2.2
   have hXle : ∀ k, (t (ψ k) : ℝ) - ((Tn (φ (ψ k)) : ℝ) - 1 ^ 2 / 2) ≤ 1 / 2 := fun k => by
     have h1' := (hlt (ψ k)).2
     have h2' : (σ (φ (ψ k)) : ℝ) ≤ Tn (φ (ψ k)) := hsT (φ (ψ k))
-    linarith
+    linarith only [h1', h2', e12]
   have hL''nn : ∀ k, 0 ≤ L'' k := fun k =>
-    le_min (by have := (hψP k).2.1; linarith) (Real.sqrt_nonneg _)
+    le_min (div_nonneg (hψP k).2.1.le (by norm_num)) (Real.sqrt_nonneg _)
   have hL''sq : ∀ k, L'' k ^ 2 ≤
       R' (ψ k) * ((t (ψ k) : ℝ) - ((Tn (φ (ψ k)) : ℝ) - 1 ^ 2 / 2)) := fun k => by
     have h := pow_le_pow_left₀ (hL''nn k) (min_le_right _ _) 2
@@ -453,13 +452,14 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
       have hR := hRpos (φ (ψ k))
       have hσT : (σ (φ (ψ k)) : ℝ) ≤ Tn (φ (ψ k)) := hsT (φ (ψ k))
       have hrm := hroom (φ (ψ k))
-      have h2 : L (φ (ψ k)) ^ 2 / R (φ (ψ k)) ≤ 1 := by linarith
+      have h2 : L (φ (ψ k)) ^ 2 / R (φ (ψ k)) ≤ 1 := by
+        linarith only [hσT, hrm, e12]
       have h3 : L (φ (ψ k)) ^ 2 ≤ R (φ (ψ k)) := by rwa [div_le_iff₀ hR, one_mul] at h2
       have h4 := Real.abs_le_sqrt h3
       have h5 := le_abs_self (L (φ (ψ k)))
       have hs := Real.sqrt_pos.mpr hR
-      rw [div_le_one (by positivity)]
-      linarith
+      rw [div_le_one (mul_pos (by norm_num : (0 : ℝ) < 4) hs)]
+      linarith only [h4, h5, hs]
     have hb : riemannianEDistOf ((Kh (φ (ψ k))).stageMetric
           ((Kh (φ (ψ k))).activeStage (σ (φ (ψ k)))) (σ (φ (ψ k))))
         ((seedTrace (φ (ψ k))).point ((Kh (φ (ψ k))).activeStage (σ (φ (ψ k))))
@@ -470,10 +470,10 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
       _ < ENNReal.ofReal ((A + 1) * 1) + ENNReal.ofReal 1 :=
         ENNReal.add_lt_add_of_lt_of_le ENNReal.ofReal_ne_top hb (ENNReal.ofReal_le_ofReal hq)
       _ = ENNReal.ofReal ((A + 1 + 1) * 1) := by
-        rw [← ENNReal.ofReal_add (by linarith) zero_le_one]
+        rw [← ENNReal.ofReal_add (by linarith only [hA]) zero_le_one]
         congr 1
         ring
-  refine hslot (A + 1) (by linarith) (fun k => ind (φ (ψ k))) (fun k => Tno (φ (ψ k)))
+  refine hslot (A + 1) (by linarith only [hA]) (fun k => ind (φ (ψ k))) (fun k => Tno (φ (ψ k)))
     (fun k => pTo (φ (ψ k))) (fun k => r (φ (ψ k))) (fun k => hr (φ (ψ k))) ?_
     (fun k => htime (φ (ψ k))) (fun k => hsmallo (φ (ψ k))) ?_ (fun k => aSeed (φ (ψ k)))
     (fun k => haT (φ (ψ k))) (fun k => hclock (φ (ψ k))) (fun k => h1 (φ (ψ k)))
@@ -485,18 +485,17 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
     (hroom'.comp hψt) (hradii'.comp hψt) ?_ ?_ hball' ?_
     (fun k => hcls (φ (ψ k)) (t (ψ k)) (hlt (ψ k)).1 (hlt (ψ k)).2) ?_
   · intro k
-    have := hlate (φ (ψ k))
-    have hk : (k : ℝ) ≤ (φ (ψ k) : ℝ) := by exact_mod_cast hφψ k
-    linarith
+    have hk : (k : ℝ) ≤ (φ (ψ k) : ℝ) := Nat.cast_le.mpr (hφψ k)
+    linarith only [hk, hlate (φ (ψ k))]
   · intro k
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) (hvolo (φ (ψ k)))
     have hr3 := pow_pos (hr (φ (ψ k))) 3
-    have hinv : (A + 1)⁻¹ ≤ A⁻¹ := inv_anti₀ (by linarith) (by linarith)
+    have hinv : (A + 1)⁻¹ ≤ A⁻¹ :=
+      inv_anti₀ (lt_trans zero_lt_one hA) (le_add_of_nonneg_right zero_le_one)
     exact mul_le_mul_of_nonneg_right hinv hr3.le
   · intro k
-    have := hR'r (ψ k)
-    have hk : (k : ℝ) ≤ (ψ k : ℝ) := by exact_mod_cast hψk k
-    linarith
+    have hk : (k : ℝ) ≤ (ψ k : ℝ) := Nat.cast_le.mpr (hψk k)
+    linarith only [hk, hR'r (ψ k)]
   · have hA2 : Tendsto (fun k => L (φ (ψ k)) / 2) atTop atTop :=
       (hL.comp (hφ.comp hψ).tendsto_atTop).atTop_div_const two_pos
     have hB2 : Tendsto (fun k => Real.sqrt
@@ -512,7 +511,7 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
         pow_le_pow_left₀ (hL''nn k) (min_le_left _ _) 2
       have : L'' k ^ 2 / R' (ψ k) ≤ (L (φ (ψ k)) / 2) ^ 2 / R' (ψ k) :=
         div_le_div_of_nonneg_right hsq hR.le
-      linarith
+      exact (sub_le_sub_left this _).trans hv
     · refine hw.trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
       exact div_le_div_of_nonneg_right (min_le_left _ _) (Real.sqrt_nonneg _)
   · intro k
@@ -522,34 +521,32 @@ theorem false_of_rerun_jointPrefix_P6HP {P : OrientedThreeStage.{u}} {g : P.Metr
     have hR := hR'pos (ψ k)
     have h1' : L'' k ^ 2 / R' (ψ k) ≤ (t (ψ k) : ℝ) - ((Tn (φ (ψ k)) : ℝ) - 1 ^ 2 / 2) := by
       rw [div_le_iff₀ hR]
-      nlinarith [hL''sq k]
-    linarith
+      nlinarith only [hL''sq k]
+    linarith only [h1']
   · refine Eventually.of_forall fun k => ?_
     have hR := hR'pos (ψ k)
     have hR1 : 1 ≤ R' (ψ k) := by
       have := hR'r (ψ k)
-      have : (0 : ℝ) ≤ (ψ k : ℝ) := Nat.cast_nonneg _
-      linarith
+      have hknn : (0 : ℝ) ≤ (ψ k : ℝ) := Nat.cast_nonneg _
+      linarith only [hR'r (ψ k), hknn]
     have hs1 : 1 ≤ Real.sqrt (R' (ψ k)) := by
       have := Real.sqrt_le_sqrt hR1
       rwa [Real.sqrt_one] at this
     have hLs : L'' k ≤ Real.sqrt (R' (ψ k)) := by
       refine (min_le_right _ _).trans (Real.sqrt_le_sqrt ?_)
-      have := hXle k
-      nlinarith
+      nlinarith only [hXle k, hR.le]
     have hfoot2 : (L'' k + 1) / Real.sqrt (R' (ψ k)) ≤ 2 := by
-      rw [div_le_iff₀ (by positivity)]
-      linarith
+      rw [div_le_iff₀ (Real.sqrt_pos.mpr hR)]
+      linarith only [hLs, hs1]
     calc _ ≤ ENNReal.ofReal ((A + 1 + 1) * 1) + ENNReal.ofReal 2 :=
           add_le_add (hball' k).le (ENNReal.ofReal_le_ofReal hfoot2)
       _ = ENNReal.ofReal ((A + 1 + 3) * 1) := by
-        rw [← ENNReal.ofReal_add (by linarith) (by norm_num)]
+        rw [← ENNReal.ofReal_add (by linarith only [hA]) (by norm_num)]
         congr 1
         ring
   · intro k
-    have := hR'r (ψ k)
-    have hk : (k : ℝ) ≤ (ψ k : ℝ) := by exact_mod_cast hψk k
-    linarith
+    have hk : (k : ℝ) ≤ (ψ k : ℝ) := Nat.cast_le.mpr (hψk k)
+    linarith only [hk, hR'r (ψ k)]
 
 /-- **G1：hrestP 的 stage 支（joint-prefix 形 hbd）**：结论 = hrestP prefix 逐字 + hstage 槽类前提逐字
 `(∀ k, ∃ i, σ k = time i.succ) → False`。证明照 `hbd_stage_late_P6HB2` 重放（lateness、`hcapWL`/`hcenE`

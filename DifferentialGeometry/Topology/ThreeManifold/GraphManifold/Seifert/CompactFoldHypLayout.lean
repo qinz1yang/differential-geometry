@@ -45,28 +45,33 @@ theorem hyp_gap_bound {τ e X Y : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he0 : 0 
       (1 - τ * e) ^ 2 * ((X - τ) ^ 2 + Y ^ 2))
     (hsec : (X - τ) * (1 - τ * X) ≤ τ * Y ^ 2) :
     X ≤ e + 4 * Y ^ 2 / (τ * (1 - τ ^ 2)) := by
-  have hq : 0 < 1 - τ ^ 2 := by nlinarith
-  have hτ' : 0 < 1 - τ := by linarith
+  have hq : 0 < 1 - τ ^ 2 := by nlinarith only [hτ0, hτ1]
+  have hτ' : 0 < 1 - τ := sub_pos.2 hτ1
   have hP : 0 < τ * (1 - τ ^ 2) := mul_pos hτ0 hq
   set c := 1 + τ ^ 2 - 2 * τ * e with hc
   set N := 2 * τ - τ ^ 2 * e - e with hN
-  have hc1 : 1 ≤ c := by nlinarith
-  have hc2 : c ≤ 2 := by nlinarith
+  have hc1 : 1 ≤ c := by
+    have hnonneg := mul_nonneg hτ0.le (by linarith only [he] : 0 ≤ τ - 2 * e)
+    linarith only [hc, hnonneg]
+  have hc2 : c ≤ 2 := by
+    have hnonneg := mul_nonneg hτ0.le he0.le
+    linarith only [hc, hq, hnonneg]
   have hid : (1 - τ * e) ^ 2 * ((X - τ) ^ 2 + Y ^ 2) -
       (τ - e) ^ 2 * ((1 - τ * X) ^ 2 + τ ^ 2 * Y ^ 2) =
       (1 - τ ^ 2) * ((X - e) * (c * X - N) + c * Y ^ 2) := by
     rw [hc, hN]; ring
   have key : (X - e) * (N - c * X) ≤ c * Y ^ 2 := by
     have h0 : 0 ≤ (1 - τ ^ 2) * ((X - e) * (c * X - N) + c * Y ^ 2) := by
-      rw [← hid]; linarith
+      rw [← hid]
+      exact sub_nonneg.2 hout
     have := (mul_nonneg_iff_of_pos_left hq).1 h0
-    linarith
+    linarith only [this]
   have hNτ : N - c * τ = (1 - τ ^ 2) * (τ - e) := by rw [hc, hN]; ring
   have hY4 : 4096 * Y ^ 2 ≤ (τ * (1 - τ ^ 2)) ^ 2 := by
-    have := pow_le_pow_left₀ (by positivity : 0 ≤ 64 * Y) hY 2
-    nlinarith
+    have := pow_le_pow_left₀ (mul_nonneg (by norm_num : (0 : ℝ) ≤ 64) hY0) hY 2
+    linarith only [this]
   have hcY : c * Y ^ 2 ≤ 2 * Y ^ 2 := mul_le_mul_of_nonneg_right hc2 (sq_nonneg Y)
-  have hτe : τ / 2 ≤ τ - e := by linarith
+  have hτe : τ / 2 ≤ τ - e := by linarith only [he]
   have hqe : (1 - τ ^ 2) * (τ / 2) ≤ (1 - τ ^ 2) * (τ - e) :=
     mul_le_mul_of_nonneg_left hτe hq.le
   rw [← sub_le_iff_le_add', le_div_iff₀ hP]
@@ -76,54 +81,60 @@ theorem hyp_gap_bound {τ e X Y : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he0 : 0 
     by_contra hn
     push Not at hn
     have : (X - e) * (τ * (1 - τ ^ 2)) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hn hP.le
-    nlinarith [sq_nonneg Y]
+    linarith only [hlt, this, sq_nonneg Y]
   rcases le_or_gt X τ with hXτ | hXτ
-  · have hcx : 0 ≤ c * (τ - X) := mul_nonneg (by linarith) (by linarith)
+  · have hcx : 0 ≤ c * (τ - X) :=
+      mul_nonneg (by linarith only [hc1]) (sub_nonneg.2 hXτ)
     have h1 : (1 - τ ^ 2) * τ / 2 ≤ N - c * X := by
       have : N - c * X = (N - c * τ) + c * (τ - X) := by ring
       rw [this, hNτ]
-      linarith
+      linarith only [hqe, hcx]
     have h2 : (X - e) * ((1 - τ ^ 2) * τ / 2) ≤ (X - e) * (N - c * X) :=
       mul_le_mul_of_nonneg_left h1 hXe.le
-    nlinarith
+    linarith only [hlt, h2, key, hcY]
   · have hX0 : 0 ≤ X - τ := sub_nonneg.2 hXτ.le
     have h1 : (X - τ) * (1 - τ) ≤ τ * Y ^ 2 := by
       have : (X - τ) * (1 - τ) ≤ (X - τ) * (1 - τ * X) :=
-        mul_le_mul_of_nonneg_left (by nlinarith) hX0
-      linarith
+        mul_le_mul_of_nonneg_left
+          (sub_le_sub_left (mul_le_of_le_one_right hτ0.le hX1.le) 1) hX0
+      exact this.trans hsec
     have h3 : c * (X - τ) * (1 - τ) ≤ 2 * τ * Y ^ 2 := by
       have : c * (X - τ) ≤ 2 * (X - τ) := mul_le_mul_of_nonneg_right hc2 hX0
       have := mul_le_mul_of_nonneg_right this hτ'.le
-      linarith
+      linarith only [h1, this]
     have hq2 : (1 - τ ^ 2) ^ 2 ≤ 2 * (1 - τ ^ 2) * (1 - τ) := by
       have e : (1 - τ ^ 2) ^ 2 = (1 - τ ^ 2) * (1 - τ) * (1 + τ) := by ring
       rw [e]
-      have := mul_le_mul_of_nonneg_left (by linarith : 1 + τ ≤ 2) (mul_nonneg hq.le hτ'.le)
-      linarith
+      have := mul_le_mul_of_nonneg_left (by linarith only [hτ1] : 1 + τ ≤ 2)
+        (mul_nonneg hq.le hτ'.le)
+      linarith only [this]
     have hP2 : (τ * (1 - τ ^ 2)) ^ 2 ≤ (1 - τ ^ 2) ^ 2 := by
       have : τ * (1 - τ ^ 2) ≤ 1 - τ ^ 2 := mul_le_of_le_one_left hq.le hτ1.le
       exact pow_le_pow_left₀ hP.le this 2
     have h4 : 2 * τ * Y ^ 2 ≤ (1 - τ) * (τ * (1 - τ ^ 2) / 4) := by
       have hpos : 0 ≤ (1 - τ ^ 2) * (1 - τ) := mul_nonneg hq.le hτ'.le
-      have h8 : 8 * Y ^ 2 ≤ (1 - τ) * (1 - τ ^ 2) := by linarith
-      have := mul_le_mul_of_nonneg_left h8 (by linarith : (0 : ℝ) ≤ τ / 4)
-      linarith
+      have h8 : 8 * Y ^ 2 ≤ (1 - τ) * (1 - τ ^ 2) := by
+        linarith only [hY4, hP2, hq2, hpos]
+      have := mul_le_mul_of_nonneg_left h8 (by linarith only [hτ0] : (0 : ℝ) ≤ τ / 4)
+      linarith only [this]
     have h5 : c * (X - τ) ≤ τ * (1 - τ ^ 2) / 4 := by
-      have : c * (X - τ) * (1 - τ) ≤ τ * (1 - τ ^ 2) / 4 * (1 - τ) := by linarith
+      have : c * (X - τ) * (1 - τ) ≤ τ * (1 - τ ^ 2) / 4 * (1 - τ) := by
+        linarith only [h3, h4]
       exact le_of_mul_le_mul_right this hτ'
     have h6 : τ * (1 - τ ^ 2) / 4 ≤ N - c * X := by
       have : N - c * X = (N - c * τ) - c * (X - τ) := by ring
       rw [this, hNτ]
-      linarith
+      linarith only [hqe, h5]
     have h7 : τ / 2 * (τ * (1 - τ ^ 2) / 4) ≤ (X - e) * (N - c * X) :=
-      mul_le_mul (by linarith) h6 (by positivity) hXe.le
+      mul_le_mul (by linarith only [hXτ, he]) h6
+        (div_nonneg hP.le (by norm_num)) hXe.le
     have h8 : (τ * (1 - τ ^ 2)) ^ 2 ≤ τ ^ 2 * (1 - τ ^ 2) := by
-      have : 1 - τ ^ 2 ≤ 1 := by have := sq_nonneg τ; linarith
+      have : 1 - τ ^ 2 ≤ 1 := sub_le_self 1 (sq_nonneg τ)
       have h' : (τ * (1 - τ ^ 2)) ^ 2 = τ ^ 2 * (1 - τ ^ 2) * (1 - τ ^ 2) := by ring
       rw [h']
-      exact mul_le_of_le_one_right (by positivity) this
+      exact mul_le_of_le_one_right (mul_nonneg (sq_nonneg τ) hq.le) this
     have h9 : 0 < τ ^ 2 * (1 - τ ^ 2) := by positivity
-    linarith
+    linarith only [h7, key, hcY, hY4, h8, h9]
 
 theorem mob_mob_neg_ofReal {a b : ℝ} {Z : ℂ} (hb : 1 + (b : ℂ) * Z ≠ 0)
     (hd : (1 + (b : ℂ) * Z) - a * (Z + b) ≠ 0)

@@ -248,7 +248,7 @@ theorem exists_finite_limit_chart_data_oriented
     have hchart := (h5 j).2.2.2.2.1 i
     exact isOrientedChart_of_eqOn_pointed hn (P (φ (ν i))) (hcomplete (φ (ν i)))
       (hconn (φ (ν i))) _
-      (o (φ (ν i))) (z j i) (Φ j i) (by linarith [hrad (j.elim 0 Prod.fst)]) hchart.1 hchart.2.1
+      (o (φ (ν i))) (z j i) (Φ j i) (by linarith only [hrad (j.elim 0 Prod.fst)]) hchart.1 hchart.2.1
   -- every limit transition has positive Jacobian
   have hposψ : ∀ j d, ∀ u ∈ ((ψ j).trans (ψ d).symm).source,
       0 < (fderiv ℝ ((ψ j).trans (ψ d).symm) u).det := by
@@ -305,10 +305,10 @@ theorem exists_finite_limit_chart_data_oriented
     refine ⟨isOpen_ball, convex_ball _ _, ?_, fun i => ?_⟩
     · change (ψ a).source ⊆ _
       rw [hψsrc a]
-      exact ball_subset_ball (by linarith [hrad (a.elim 0 Prod.fst)])
+      exact ball_subset_ball (by linarith only [hrad (a.elim 0 Prod.fst)])
     · change _ ⊆ (Φ a (τ i)).source
       rw [hΦsrc a (τ i)]
-      exact ball_subset_ball (by linarith [hrad (a.elim 0 Prod.fst)])
+      exact ball_subset_ball (by linarith only [hrad (a.elim 0 Prod.fst)])
   · intro a c L hL hLsub
     have hLsub' : L ⊆ ((ψ a).trans (ψ c).symm).source := by
       rw [← (carrierChartParam_trans_symm 𝒜 (ψ a) (ψ c) a c (κ a) (κ c) (hchart a) (hchart c)
@@ -341,7 +341,7 @@ theorem exists_finite_limit_chart_data_oriented
       exact hLsrc hu
     have hLcb : ∀ u ∈ L,
         u ∈ closedBall (0 : EuclideanSpace ℝ (Fin n)) (rad (a.elim 0 Prod.fst) / 8) :=
-      fun u hu => closedBall_subset_closedBall (by linarith [hrad (a.elim 0 Prod.fst)])
+      fun u hu => closedBall_subset_closedBall (by linarith only [hrad (a.elim 0 Prod.fst)])
         (ball_subset_closedBall (hLball u hu))
     refine ⟨?_, ?_⟩
     · filter_upwards [hcap] with i hi

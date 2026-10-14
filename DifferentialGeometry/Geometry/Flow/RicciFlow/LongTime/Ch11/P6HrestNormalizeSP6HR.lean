@@ -792,32 +792,44 @@ theorem canonicalLateCore_of_normalizedS_hclos4_P6HR
   have hH := canonicalLateCore_of_normalizedS_hclos_P6X3.{u}
   have hE := eventBranch_normalizedS_P6HR.{u}
   have hF := finalBranch_lateHI_P6HR hcloseF
-  refine ⟨min hH.choose (min hE.choose hF.choose),
-    lt_min hH.choose_spec.1 (lt_min hE.choose_spec.1 hF.choose_spec.1),
+  let epsH : ℝ := hH.choose
+  let epsE : ℝ := hE.choose
+  let epsF : ℝ := hF.choose
+  have sH := hH.choose_spec
+  have sE := hE.choose_spec
+  have sF := hF.choose_spec
+  refine ⟨min epsH (min epsE epsF),
+    lt_min sH.1 (lt_min sE.1 sF.1),
     fun ε hε hsm hεW hεX hεN hεc => ?_⟩
   have h3 := le_min_iff.mp hεW
   have h4 := le_min_iff.mp h3.2
-  have gH := hH.choose_spec.2 ε hε hsm h3.1 hεX hεN hεc
-  have gE := hE.choose_spec.2 ε hε hsm h4.1 hεX hεN hεc
-  have gF := hF.choose_spec.2 ε hε hsm h4.2 hεX hεN hεc
-  refine ⟨max gH.choose (max gE.choose gF.choose), gH.choose_spec.1.trans (le_max_left _ _),
+  have gH := sH.2 ε hε hsm h3.1 hεX hεN hεc
+  have gE := sE.2 ε hε hsm h4.1 hεX hεN hεc
+  have gF := sF.2 ε hε hsm h4.2 hεX hεN hεc
+  let CH : ℝ := gH.choose
+  let CE : ℝ := gE.choose
+  let CF : ℝ := gF.choose
+  have sgH := gH.choose_spec
+  have sgE := gE.choose_spec
+  have sgF := gF.choose_spec
+  refine ⟨max CH (max CE CF), sgH.1.trans (le_max_left _ _),
     fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
-  have m1 : gH.choose ≤ max gH.choose (max gE.choose gF.choose) := le_max_left _ _
-  have m2 : gE.choose ≤ max gH.choose (max gE.choose gF.choose) :=
+  have m1 : CH ≤ max CH (max CE CF) := le_max_left _ _
+  have m2 : CE ≤ max CH (max CE CF) :=
     (le_max_left _ _).trans (le_max_right _ _)
-  have m3 : gF.choose ≤ max gH.choose (max gE.choose gF.choose) :=
+  have m3 : CF ≤ max CH (max CE CF) :=
     (le_max_right _ _).trans (le_max_right _ _)
   have t1 := (Real.toNNReal_le_toNNReal m1).trans hCt
   have t2 := (Real.toNNReal_le_toNNReal m2).trans hCt
   have t3 := (Real.toNNReal_le_toNNReal m3).trans hCt
   intro P g F q hanti hcan hder hgapSS hgapF hbd
-  refine gH.choose_spec.2 (m1.trans hC1) (m1.trans hC2) t1 hanti hcan
+  refine sgH.2 (m1.trans hC1) (m1.trans hC2) t1 hanti hcan
     hder hgapSS (hrestS_of_branches_P6HR
-      (gE.choose_spec.2 (m2.trans hC1) (m2.trans hC2) t2 hgapSS)
+      (sgE.2 (m2.trans hC1) (m2.trans hC2) t2 hgapSS)
       ?_ ?_ ?_)
   · intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 _ seedTrace σ y R hsT has L hRdef hRpos hRr hL
       hsel hgood hwin hwin' hroom hradii hfin
-    exact gF.choose_spec.2 (m3.trans hC1) (m3.trans hC2) t3 hgapF ind c hc
+    exact sgF.2 (m3.trans hC1) (m3.trans hC2) t3 hgapF ind c hc
       Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood hwin
       hwin' hroom hradii hfin
   · intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos hRr

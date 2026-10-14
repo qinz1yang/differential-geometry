@@ -185,12 +185,13 @@ theorem exists_regional_slimFamily_BDRY4 {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
             (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
           P.cutoff = P.toSlimChart.formulaCutoff := by
   classical
-  have hΔpos : 0 < Δ := by linarith
+  have hΔpos : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   obtain ⟨βs₀, hβs₀, hslimc⟩ := exists_slimChart.{0, 0, 0, 0} hΔ1 hσs hσs1
   obtain ⟨βf, hβf, hfib⟩ := exists_slimPacket_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv Aprof
   obtain ⟨βm, hβm, hmod⟩ :=
     slimChart_model_embedding_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv Aprof
-  refine ⟨min βs₀ (min βf βm), lt_min hβs₀ (lt_min hβf hβm), fun X mX _ _ _ _ _ _ g hmetric o ρ
+  refine ⟨min βs₀ (min βf βm), lt_min hβs₀ (lt_min hβf hβm),
+    fun X mX _ _ instComplete _ instProper _ g hmetric o ρ
     hρpos Λ hΛ hρlip hΛΔ β hβ1 hβ1b U₁ U₂ Kc hKc hU₁ hsecj hvol0 hder0 hsecs => ?_⟩
   have hβ1s : β 1 < βs₀ := hβ1b.trans_le (min_le_left _ _)
   have hβf1 : β 1 < βf := hβ1b.trans_le ((min_le_right _ _).trans (min_le_left _ _))
@@ -244,10 +245,13 @@ theorem exists_regional_slimFamily_BDRY4 {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
       P.cutoff = P.toSlimChart.formulaCutoff := by
     intro j hj
     obtain ⟨hjU, -, Z, mZ, z, hbdd, hdiam, ⟨αs⟩⟩ := hJsS hj
+    clear Js hj hJsS hJsfin hJsdisj hJscov hJsmult hKc hU₁ hrlip hsmall hsecs hρlip hΛ hΛΔ hβ1b
     have hD : ∀ y y' : Z, dist y y' ≤ 10 ^ 3 * Δ := fun y y' =>
-      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by linarith)
+      (dist_le_diam_of_mem hbdd (mem_univ y) (mem_univ y')).trans (by
+        norm_num only
+        exact hdiam.le)
     have hsecR := radialScaled_sectional_bound g (r := (β 1)⁻¹) (hρpos j) (hsecj j hjU)
-    let hMc : CompleteSpace X := ‹CompleteSpace X›
+    let hMc : CompleteSpace X := instComplete
     let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
@@ -283,17 +287,15 @@ theorem exists_regional_slimFamily_BDRY4 {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
       rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
       exact hd
     have instPR : ProperSpace X :=
-      properSpace_rescale_of_properSpace mX (ρ j)⁻¹ (inv_pos.mpr (hρpos j)) ‹_›
+      properSpace_rescale_of_properSpace mX (ρ j)⁻¹ (inv_pos.mpr (hρpos j)) instProper
     let c' := c.withFormulaCutoffProper_BDRY4 hΔpos
     obtain ⟨-, hP⟩ := hfib (β 1) hβ1 hβf1 X gR hnR o j hvol hcurv hsecR Z z αs hD
     obtain ⟨P, hPc⟩ := hP c'
     obtain ⟨Mod⟩ := hmod (β 1) hβ1 hβm1 X gR hnR o j hvol hcurv hsecR Z z αs hD c'
     have hcut : P.cutoff = P.toSlimChart.formulaCutoff := by
-      have h1 : P.cutoff = P.toSlimChart.cutoff := rfl
-      rw [h1, hPc]
-      rfl
+      exact hPc.symm ▸ (show c'.cutoff = c'.formulaCutoff from rfl)
     exact ⟨@SlimCentreOn.mk X mX _ _ _ _ g hmetric ρ hρpos (β 1) Δ σs K j Z mZ z hD αs P
-      (hPc ▸ Mod), hcut⟩
+      (hPc.symm ▸ Mod), hcut⟩
   let sc := fun j (hj : j ∈ Js) => (hscent j hj).choose
   exact ⟨{ centres := Js
            finite_centres := hJsfin

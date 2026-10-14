@@ -308,7 +308,6 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       GC.LongTime.Ch11.CanonicalLateTimeCore_P6X F ε C1 C2 Ctime := by
   obtain ⟨epsW, hepsW, hB⟩ := false_of_selected_eventInterior_lateHI_cond_kappaOnly_notK_P6CK.{u}
-  obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
   refine ⟨epsW, hepsW, fun ε hε hsmall' hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
@@ -375,6 +374,8 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
     intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
       hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
       hQρ hroom hball hdistσ hev hlt
+    clear hB hT₀m hQm hrest hanti hcan hder
+    obtain ⟨Phi, hPhi, hK⟩ := KdataRescale_P6X3.{u}
     obtain ⟨p, pF, Qs, T₀g, recordsK, a₀, hT₀', ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord,
       hscaleK,
       hbirthA, hslabK, hQs, hcwpL, ⟨κd, hκd, hvolK⟩, hdistC, hdistW, ⟨κ, ρV, hκ, hρV, hκR⟩,
@@ -382,6 +383,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
       hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
         σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
         hdistσ hev hlt
+    clear hgap hlate htime hsmallo hvolo hT₀l hwin' hroomT hradii hQρ hball
     obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
       hK Ho c hc Ctime₀ Qs T₀g p pF recordsK a₀ recordsF
         ha₀ hHI hcanK hδF hscaleK hbirthA hslabK
@@ -393,12 +395,10 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
       intro T hT
       filter_upwards [hwin T hT] with n hn
       intro v _ hv x
-      exact ⟨0 + (v : ℝ), by linarith only [h1 n, hn, hv],
+      exact ⟨0 + (v : ℝ), by simpa only [zero_add] using (h1 n).trans (hn.trans hv),
         (Ho n).toHistory.hpin_rescale_P6X3 (hc n) (recordsF n) (ha₀ n) (hHI n) v x⟩
-    have hR1 : ∀ n, 1 ≤ R n := fun n => by
-      have := hRr n
-      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-      linarith only [hRr n, this]
+    have hR1 : ∀ n, 1 ≤ R n := fun n =>
+      (le_add_of_nonneg_left (Nat.cast_nonneg n)).trans (hRr n)
     have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
       simp only [one_pow, mul_one]
       exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -431,6 +431,7 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
         (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
     · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
         (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
+  clear hB hB' hgap
   refine GC.LongTime.Ch11.canonicalLateTimeCore_of_normalized_prefix_P6TC hanti hcan hder T₀ Qt
     ?_
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
@@ -479,10 +480,10 @@ theorem canonicalLateTimeCore_of_jointWN_P6TC :
   · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
       hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
     refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => hev (k + 1), fun k => ?_⟩)
-    have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
-    have hk2 := hRr (ψ (k + 1))
-    push_cast at hk1
-    linarith only [hk1, hk2]
+    have hk1 : (k : ℝ) + 1 ≤ (ψ (k + 1) : ℝ) := by
+      simpa only [id, Nat.cast_add, Nat.cast_one] using
+        (Nat.cast_le (α := ℝ)).mpr (hψ.id_le (k + 1))
+    exact (hk1.trans_lt (lt_add_one (ψ (k + 1) : ℝ))).trans_le (hRr (ψ (k + 1)))
   · exact key ψ hψ (Or.inr (Or.inl hfin))
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 

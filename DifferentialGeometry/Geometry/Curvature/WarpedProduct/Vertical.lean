@@ -72,6 +72,45 @@ private theorem vertical_horizontal
   erw [zero_add, zero_add]
   rfl
 
+private theorem mvfderiv_vertical_scalar_product
+    (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
+    (k : N → ℝ) (hk : ContMDiff J 𝓘(ℝ) ∞ k)
+    (p : M × N) (v : TangentSpace J p.2) :
+    mvfderiv (I.prod J) (fun z => -f z.1 * k z.2) p (0, v) =
+      -f p.1 * mvfderiv J k p.2 v := by
+  let w : TangentSpace (I.prod J) p := (0, v)
+  change mvfderiv (I.prod J) (fun z => -f z.1 * k z.2) p w = _
+  have hb := mvfderiv_comp p (hf.neg.mdifferentiable (by simp) p.1)
+    (mdifferentiableAt_fst (I := I) (I' := J))
+  have hc := mvfderiv_comp p (hk.mdifferentiable (by simp) p.2)
+    (mdifferentiableAt_snd (I := I) (I' := J))
+  rw [mfderiv_fst] at hb
+  rw [mfderiv_snd] at hc
+  change mvfderiv (I.prod J)
+    ((fun z : M × N => -f z.1) * (fun z => k z.2)) p w = _
+  erw [_root_.mvfderiv_fun_mul
+    ((hf.neg.comp contMDiff_fst).mdifferentiable (by simp) p)
+    ((hk.comp contMDiff_snd).mdifferentiable (by simp) p)]
+  simp only [add_apply, smul_apply, smul_eq_mul]
+  erw [hb, hc]
+  change -f p.1 * mvfderiv J k p.2 v + k p.2 * mvfderiv I (-f) p.1 0 = _
+  rw [map_zero, mul_zero, add_zero]
+
+private theorem vertical_second_derivative_algebra
+    {X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
+    (a b c d n : ℝ) (ha : a ≠ 0) (G : X) (U Z : Y) :
+    (-a * b) • (0, (n / a) • U) + (-a * d) • (G, 0) + (-(a * c) • G, Z) =
+      ((-a * (d + c)) • G, Z - (b * n) • U) := by
+  apply Prod.ext
+  · change (-a * b) • (0 : X) + (-a * d) • G + (-(a * c)) • G = _
+    rw [smul_zero, zero_add, ← add_smul]
+    have hs : -a * d + -(a * c) = -a * (d + c) := by ring
+    rw [hs]
+  · change (-a * b) • ((n / a) • U) + (-a * d) • (0 : Y) + Z = _
+    rw [smul_smul, smul_zero, add_zero]
+    have hc : (-a * b) * (n / a) = -(b * n) := by field_simp [ha]
+    rw [hc, neg_smul, sub_eq_add_neg, add_comm]
+
 private theorem vertical_second_derivative
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
@@ -113,23 +152,8 @@ private theorem vertical_second_derivative
       exact hc (a z) (T z.2)
   have hda : mvfderiv (I.prod J) a p (A p) =
       -f p.1 * mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2) := by
-    have hb := mvfderiv_comp p (hf.neg.mdifferentiable (by simp) p.1)
-      (mdifferentiableAt_fst (I := I) (I' := J))
-    have hc := mvfderiv_comp p (hi.mdifferentiable (by simp) p.2)
-      (mdifferentiableAt_snd (I := I) (I' := J))
-    rw [mfderiv_fst] at hb
-    rw [mfderiv_snd] at hc
-    change mvfderiv (I.prod J)
-      ((fun z : M × N => -f z.1) * (fun z => h.inner z.2 (V z.2) (W z.2))) p
-        (A p) = _
-    erw [_root_.mvfderiv_fun_mul
-      ((hf.neg.comp contMDiff_fst).mdifferentiable (by simp) p)
-      ((hi.comp contMDiff_snd).mdifferentiable (by simp) p)]
-    simp only [add_apply, smul_apply, smul_eq_mul]
-    erw [hb, hc]
-    change -f p.1 * mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2) +
-      h.inner p.2 (V p.2) (W p.2) * mvfderiv I (-f) p.1 0 = _
-    rw [map_zero, mul_zero, add_zero]
+    exact mvfderiv_vertical_scalar_product f hf
+      (fun y => h.inner y (V y) (W y)) hi p (U p.2)
   change C (fun z => C (productVectorField 0 W) z (0, V z.2)) p (A p) = _
   rw [hfield, C.isCovariantDerivativeOnUniv.add
     (ha.smul_section P.mdifferentiableAt) Q.mdifferentiableAt,
@@ -142,33 +166,12 @@ private theorem vertical_second_derivative
   erw [hP, hQ]
   have hnorm : mvfderiv I f p.1 (G p.1) = g.inner p.1 (G p.1) (G p.1) :=
     (gradFun_metricDual_mvfderiv g f p.1 (G p.1)).symm
-  have hc : a p * (mvfderiv I f p.1 (G p.1) / f p.1) =
-      -(h.inner p.2 (V p.2) (W p.2) * g.inner p.1 (G p.1) (G p.1)) := by
-    rw [hnorm]
-    dsimp [a]
-    field_simp [ne_of_gt (hpos p.1)]
-  apply Prod.ext
-  · change a p • (0 : TangentSpace I p.1) +
-      (-f p.1 * mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2)) • G p.1 +
-      (-(f p.1 * h.inner p.2 (U p.2) (T p.2))) • G p.1 = _
-    rw [smul_zero, zero_add, ← add_smul]
-    have hs : -f p.1 * mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2) +
-        -(f p.1 * h.inner p.2 (U p.2) (T p.2)) =
-        -f p.1 * (mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2) +
-          h.inner p.2 (U p.2) (T p.2)) := by ring
-    rw [hs]
-    rfl
-  · change a p • ((mvfderiv I f p.1 (G p.1) / f p.1) • U p.2) +
-      (-f p.1 * mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2)) •
-        (0 : TangentSpace J p.2) + (LeviCivita h) T p.2 (U p.2) = _
-    rw [smul_smul, hc, smul_zero, add_zero, neg_smul]
-    change -((h.inner p.2 (V p.2) (W p.2) *
-        g.inner p.1 (G p.1) (G p.1)) • U p.2) +
-      (LeviCivita h) T p.2 (U p.2) =
-      (LeviCivita h) T p.2 (U p.2) -
-        (h.inner p.2 (V p.2) (W p.2) *
-          g.inner p.1 (G p.1) (G p.1)) • U p.2
-    abel
+  rw [hnorm]
+  exact vertical_second_derivative_algebra
+    (f p.1) (h.inner p.2 (V p.2) (W p.2)) (h.inner p.2 (U p.2) (T p.2))
+    (mvfderiv J (fun y => h.inner y (V y) (W y)) p.2 (U p.2))
+    (g.inner p.1 (G p.1) (G p.1)) (ne_of_gt (hpos p.1))
+    (G p.1) (U p.2) ((LeviCivita h) T p.2 (U p.2))
 
 private theorem warpedProduct_vertical_curvature
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

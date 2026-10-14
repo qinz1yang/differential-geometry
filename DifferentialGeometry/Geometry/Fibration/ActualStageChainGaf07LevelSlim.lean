@@ -114,6 +114,30 @@ variable {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' 
     T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
+private theorem exists_gauge_rightInverse_of_unit_vector
+    (D : E3 →L[ℝ] ℝ) (B : E3 →L[ℝ] E3 →L[ℝ] ℝ) (r : ℝ) (w : E3)
+    (hw1 : r * B w w = 1) (hw : 3 / 4 < D w) :
+    ∃ R : ℝ →L[ℝ] E3, D.comp R = ContinuousLinearMap.id ℝ ℝ ∧
+      ∀ t, Real.sqrt (r * B (R t) (R t)) ≤ 4 / 3 * ‖t‖ := by
+  set d : ℝ := D w with hd
+  have hd0 : 0 < d := by linarith only [hw, hd]
+  refine ⟨ContinuousLinearMap.toSpanSingleton ℝ (d⁻¹ • w), ?_, fun t => ?_⟩
+  · refine ContinuousLinearMap.ext fun t => ?_
+    change D (t • d⁻¹ • w) = t
+    rw [map_smul, map_smul, ← hd, smul_eq_mul, smul_eq_mul, inv_mul_cancel₀ hd0.ne', mul_one]
+  · change Real.sqrt (r * B (t • d⁻¹ • w) (t • d⁻¹ • w)) ≤ 4 / 3 * ‖t‖
+    have hsc : B (t • d⁻¹ • w) (t • d⁻¹ • w) = (t * d⁻¹) ^ 2 * B w w := by
+      rw [smul_smul, map_smul, map_smul]
+      simp only [smul_apply, smul_eq_mul, pow_two, mul_assoc]
+    rw [hsc, show r * ((t * d⁻¹) ^ 2 * B w w) =
+      (t * d⁻¹) ^ 2 * (r * B w w) by exact mul_left_comm _ _ _, hw1, mul_one,
+      Real.sqrt_sq_eq_abs, abs_mul, abs_of_pos (inv_pos.mpr hd0), Real.norm_eq_abs]
+    have h43 : d⁻¹ ≤ 4 / 3 := by
+      rw [inv_le_comm₀ hd0 (by norm_num)]
+      linarith only [hw, hd]
+    calc |t| * d⁻¹ ≤ |t| * (4 / 3) := mul_le_mul_of_nonneg_left h43 (abs_nonneg t)
+      _ = 4 / 3 * |t| := mul_comm _ _
+
 /-- **GAF07's whole adjusted slim level** (B:6104–6137), without BASES: with GAF01's
 `c₃ < 1/1000`, for `|a| < 4·10⁵Δ` the WHOLE level `{p ∈ Y_i | g_i(p) = a}` of the adjusted axis
 coordinate is homeomorphic (FC34a) to the original level `{p ∈ Y_i | η_i(p) = a}`, and both are
@@ -131,8 +155,8 @@ theorem gaf07_slim_level_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 
   set cc := P.slim.centre i.1 hj with hcc
   have hri := hρ i.1
   obtain ⟨-, hΔ1, -⟩ := C.std
-  have hΔ0 : (0 : ℝ) < Δ := by linarith
-  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
+  have hΔ0 : (0 : ℝ) < Δ := by linarith only [hΔ1]
+  have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ1]
   have hball : ball i.1 (1000000 * Δ * ρ i.1) = ball i.1 (10 ^ 6 * Δ * ρ i.1) := by norm_num
   obtain ⟨H, hH, hder⟩ := C.gaf07_slim_derivative_GAFC
   have hU := isOpen_gaf07SlimY_GAFC P i
@@ -146,58 +170,42 @@ theorem gaf07_slim_level_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 
     exact C.gaf07_slim_axis_value_GAFC hc i hy.1 hy.2
   have hcK : max H 0 * (4 / 3) < 1 := by
     have : max H 0 < 1 / 1000 := max_lt (hH.trans hc) (by norm_num)
-    linarith
+    linarith only [this]
   have hright : ∀ y ∈ gaf07SlimY_GAFC P i, ∃ R : ℝ →L[ℝ] E3,
       (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) cc.coord y).comp R =
           ContinuousLinearMap.id ℝ ℝ ∧
         ∀ w, Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y (R w) (R w)) ≤ 4 / 3 * ‖w‖ := by
     intro y hy
     have hyd : dist y i.1 < 91 / 100 * (10 ^ 6 * Δ) * ρ i.1 :=
-      cc.dist_lt_of_abs_coord_le_ZERO (hball ▸ hy.1) (by nlinarith [hy.2, abs_nonneg (cc.coord y)])
+      cc.dist_lt_of_abs_coord_le_ZERO (hball ▸ hy.1) (by nlinarith only [hΔ1, hy.2, abs_nonneg (cc.coord y)])
     obtain ⟨w, hw1, hw⟩ := cc.derivative_GAFC hyd
-    set d : ℝ := mvfderiv 𝓘(ℝ, E3) cc.coord y w with hd
-    have hd0 : 0 < d := by linarith
-    refine ⟨ContinuousLinearMap.toSpanSingleton ℝ (d⁻¹ • w), ?_, fun t => ?_⟩
-    · refine ContinuousLinearMap.ext fun t => ?_
-      change (mvfderiv 𝓘(ℝ, E3) cc.coord y) (t • d⁻¹ • w) = t
-      rw [map_smul, map_smul, ← hd, smul_eq_mul, smul_eq_mul, inv_mul_cancel₀ hd0.ne', mul_one]
-    · change Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y (t • d⁻¹ • w) (t • d⁻¹ • w)) ≤ 4 / 3 * ‖t‖
-      have hsc : g.inner y (t • d⁻¹ • w) (t • d⁻¹ • w) = (t * d⁻¹) ^ 2 * g.inner y w w := by
-        rw [smul_smul, map_smul, map_smul]
-        simp only [smul_apply, smul_eq_mul]
-        ring
-      rw [hsc, show (ρ i.1)⁻¹ ^ 2 * ((t * d⁻¹) ^ 2 * g.inner y w w) =
-        (t * d⁻¹) ^ 2 * ((ρ i.1)⁻¹ ^ 2 * g.inner y w w) by ring, hw1, mul_one,
-        Real.sqrt_sq_eq_abs, abs_mul, abs_of_pos (inv_pos.mpr hd0), Real.norm_eq_abs]
-      have h43 : d⁻¹ ≤ 4 / 3 := by
-        rw [inv_le_comm₀ hd0 (by norm_num)]
-        linarith
-      calc |t| * d⁻¹ ≤ |t| * (4 / 3) := mul_le_mul_of_nonneg_left h43 (abs_nonneg t)
-        _ = 4 / 3 * |t| := by ring
+    exact exists_gauge_rightInverse_of_unit_vector
+      (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) cc.coord y)
+      (g.inner y) ((ρ i.1)⁻¹ ^ 2) w hw1 hw
   have hDg : ∀ y ∈ gaf07SlimY_GAFC P i, ∀ v : E3,
       ‖(show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.gaf07SlimCoord_GAFC i) y) v -
         (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) cc.coord y) v‖ ≤
         max H 0 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v) := by
     intro y hy v
     rw [Real.norm_eq_abs]
-    refine (hder i y hy.1 (by nlinarith [hy.2]) v).trans ?_
+    refine (hder i y hy.1 (by nlinarith only [hΔ1, hy.2]) v).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)
   have hQ : IsCompact {y | y ∈ gaf07SlimY_GAFC P i ∧ ‖cc.coord y‖ ≤ 401 / 100 * (10 ^ 5 * Δ)} := by
     convert isCompact_slimSlab_GAFS P.toLocalChartFamily hΔ0 i
-      (a := 401 / 100 * (10 ^ 5 * Δ)) (by nlinarith) using 1
+      (a := 401 / 100 * (10 ^ 5 * Δ)) (by nlinarith only [hΔ0, hΔ1]) using 1
     ext x
     simp only [Set.mem_ofPred_eq, Real.norm_eq_abs]
     constructor
     · rintro ⟨⟨hx, -⟩, hxa⟩
       exact ⟨hball ▸ hx, hxa⟩
     · rintro ⟨hx, hxa⟩
-      exact ⟨⟨hball ▸ hx, by nlinarith⟩, hxa⟩
+      exact ⟨⟨hball ▸ hx, by nlinarith only [hxa, hΔ0]⟩, hxa⟩
   obtain ⟨φ⟩ := nonempty_homeomorph_level_on_open_GAFC hU hη hg hℓ
     (by rw [Real.norm_eq_abs]; exact ha) hgη
     (fun y v => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y v v)) (le_max_right _ _) hcK hright hDg hQ
   have hconn0 : IsConnected {p | p ∈ gaf07SlimY_GAFC P i ∧ cc.coord p = a} := by
     obtain ⟨F, _, _, -, -, hFc, -, hemb⟩ := cc.fibre_smooth_type_FPRE hΔ0
-    obtain ⟨ι, hι, -, -, hrange⟩ := hemb a (by nlinarith)
+    obtain ⟨ι, hι, -, -, hrange⟩ := hemb a (by nlinarith only [ha, hΔ1])
     have hc' := isConnected_range hι.continuous
     rw [hrange] at hc'
     convert hc' using 1
@@ -206,7 +214,7 @@ theorem gaf07_slim_level_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 
     · rintro ⟨⟨hx, -⟩, hxa⟩
       exact ⟨hball ▸ hx, hxa⟩
     · rintro ⟨hx, hxa⟩
-      exact ⟨⟨hball ▸ hx, by rw [hxa]; linarith⟩, hxa⟩
+      exact ⟨⟨hball ▸ hx, by rw [hxa]; linarith only [ha, hΔ0]⟩, hxa⟩
   refine ⟨⟨φ⟩, ?_, hconn0⟩
   rw [isConnected_iff_connectedSpace] at hconn0 ⊢
   exact φ.connectedSpace_iff.mp hconn0
@@ -229,9 +237,9 @@ theorem gaf07_slim_level_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
         {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
           C.toChain.gaf07SlimCoord_GAFC i p = a}) ∧
       IsConnected {p | p ∈ gaf07SlimY_GAFC P.toLocalChartPackets i ∧
-        C.toChain.gaf07SlimCoord_GAFC i p = a} :=
-  ⟨(C.toChain.gaf07_slim_level_GAFC C.c_two_lt i ha).1,
-    (C.toChain.gaf07_slim_level_GAFC C.c_two_lt i ha).2.1⟩
+        C.toChain.gaf07SlimCoord_GAFC i p = a} := by
+  have h := C.toChain.gaf07_slim_level_GAFC C.c_two_lt i ha
+  exact ⟨h.1, h.2.1⟩
 
 end Gaf02ChainEJA
 

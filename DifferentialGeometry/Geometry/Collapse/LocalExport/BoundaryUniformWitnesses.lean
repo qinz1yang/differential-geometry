@@ -196,8 +196,11 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
     completeSpace_completion_BDRY2 (W n) (ĝ n) (hcomp n)
   have hw'0 : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hw'c : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < euclideanThreeUnitBallVolume := by
-    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by have := inv_pos.mpr hΛ; linarith
-    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith [one_le_pow₀ (n := 3) h1]
+    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ :=
+      le_add_of_nonneg_right (mul_nonneg (by norm_num) (inv_nonneg.mpr hΛ.le))
+    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 :=
+      (by norm_num : (1 : ℝ) ≤ 2).trans
+        (le_mul_of_one_le_right (by norm_num) (one_le_pow₀ (n := 3) h1))
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   obtain ⟨δ, hδ0, hδ1', hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
@@ -310,7 +313,8 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
         dist x (z (k j)).1.1 < ρ' * (max (max R₀ R₃) T * (z (k j)).1.2)
       rw [inv_mul_lt_iff₀ (z (k j)).2.2.1]
       have hcomm : (z (k j)).1.2 * (ρ' * max (max R₀ R₃) T) =
-          ρ' * (max (max R₀ R₃) T * (z (k j)).1.2) := by ring
+          ρ' * (max (max R₀ R₃) T * (z (k j)).1.2) := by
+        rw [mul_left_comm, mul_comm ((z (k j)).1.2)]
       rw [hcomm])
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
@@ -320,12 +324,13 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_BDRY2 :
   intro p hp r hr hrv
   obtain ⟨s, hsI, hs, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o,
       ⟨Hc⟩, hCp, hcone, Ns, tNs, cNs, hNs, hhom, ⟨φ⟩, h3⟩ := hGC n hnα ⟨(p, r), hp, hr, hrv⟩
-  have h1 : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ n by linarith)
-  have hn0 : (0 : ℝ) < n := by linarith
+  have h1 : 1 ≤ n := by exact_mod_cast ((by norm_num : (1 : ℝ) ≤ 3).trans hn3)
+  have hn0 : (0 : ℝ) < n := (by norm_num : (0 : ℝ) < 3).trans_le hn3
   have hbuf' := hbuf (W n) (g n) K _ (by omega) (boundaryCounterexampleRatio_pos hδ₀ h1).le
     ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA (ĝ n) (heq n) hn3 (boundaryCounterexampleRatio_mul_le δ₀ h1)
-    ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p hp hr hrv hs (by linarith [hsI.2])
+    ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p hp hr hrv hs
+    (lt_of_le_of_lt (mul_le_mul_of_nonneg_left hsI.2 (by norm_num)) hnV)
   exact ⟨s, hsI, hs, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o,
     ⟨Hc⟩, hCp, hcone, Ns, tNs, cNs, hNs, hhom, hbuf', ⟨φ⟩,
     exists_buffered_radial_cutoff_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))

@@ -311,10 +311,11 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
     refine (husU j _).trans ?_
     have hj' : (1 : ℝ) / ε < j + 1 := by
       have : (j₁ : ℝ) ≤ j := by exact_mod_cast hj
-      linarith
+      exact lt_of_lt_of_le hj₁ (this.trans (le_add_of_nonneg_right zero_le_one))
     rw [div_lt_iff₀ hε] at hj'
     rw [div_le_iff₀ (by positivity)]
-    nlinarith [hδpos j]
+    simpa only [one_mul, mul_one, mul_assoc, mul_left_comm, mul_comm] using
+      mul_le_mul_of_nonneg_right hj'.le (hδpos j).le
   have hha' : ∀ ε > 0, ∃ r' > 0, ∀ᶠ j in atTop, ∀ y ∈ ball y₀ r',
       ‖a' j y - L.comp (ContinuousLinearMap.inl ℝ (EuclideanSpace ℝ (Fin (n + 1 - 1))) ℝ)‖ ≤ ε := by
     intro ε hε
@@ -358,7 +359,7 @@ theorem eventually_injOn_isInvertible_straighten {n : ℕ}
   obtain ⟨Cρ, hCρ⟩ := exists_abs_deriv_collarTransition_le
   obtain ⟨X', hXd, hX⟩ := collarJet_close (ρ := collarTransition)
     (contDiff_collarTransition.differentiable (by simp)) hCρ
-    (fun t ht => collarTransition_eq_one (by linarith))
+    (fun t ht => collarTransition_eq_one (by linarith only [ht]))
     (fun t ht => deriv_collarTransition_eq_zero_of_one_le ht) collarTransition_mem_Icc hrpos hGS
     had hbd hδlim hδpos hha hha' hhb hhb'
   -- the factorisation through `P`

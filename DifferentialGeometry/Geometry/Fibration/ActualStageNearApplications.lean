@@ -191,12 +191,13 @@ theorem gaf02_slim_stage_hnear_GAF4 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ)
   have hst := (hnear 2).2.2 Γ hΓ hθΓ
   obtain ⟨hΞ, -, hmain⟩ := hst
   have hmo : 128 * (Ξ 2 Γ)⁻¹ * sg ≤ 1 / 5 := by
-    have h1 : 128 * (Ξ 2 Γ)⁻¹ * sg ≤ 128 * (Ξ 2 Γ)⁻¹ * (Ξ 2 Γ / 640) :=
-      mul_le_mul_of_nonneg_left hsgΞ (by positivity)
-    have h2 : 128 * (Ξ 2 Γ)⁻¹ * (Ξ 2 Γ / 640) = 1 / 5 := by
-      field_simp
-      norm_num
-    linarith only [h1, h2]
+    calc
+      128 * (Ξ 2 Γ)⁻¹ * sg ≤ 128 * (Ξ 2 Γ)⁻¹ * (Ξ 2 Γ / 640) :=
+        mul_le_mul_of_nonneg_left hsgΞ
+          (mul_nonneg (by norm_num) (inv_nonneg.mpr hΞ.le))
+      _ = 1 / 5 := by
+        field_simp [ne_of_gt hΞ]
+        norm_num
   have hslim := fc27_slim_test_pp_C14_GAF4 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
   obtain ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, hrow⟩ := hslim
   refine ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, ?_⟩
@@ -206,8 +207,8 @@ theorem gaf02_slim_stage_hnear_GAF4 (Kj : ℕ) {Δ β₂ : ℝ} (hΔ : 1 ≤ Δ)
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
   obtain ⟨plane, hdimQ, hcloud, -, hpp⟩ := hP
   have ha := hmain X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P hΛ hΔ hμ hτ (by linarith only [he]) hLΛ sel hsel sg hsg hsgΞ plane (fun x hx => (hdimQ x hx).1)
-    (hcloud sel hsel)
+    P hΛ hΔ hμ hτ (le_trans he.le (by norm_num)) hLΛ sel hsel sg hsg hsgΞ plane
+    (fun x hx => (hdimQ x hx).1) (hcloud sel hsel)
   obtain ⟨a, hsm, hpt⟩ := ha
   have hproj := stage_projection_of_nearest_GAF3 (gafStageQ P.toLocalChartFamily P.zero 2)
     (gafCloud P.toLocalChartFamily P.zero 2) (fun x => sg * ρ (sel x)) plane a

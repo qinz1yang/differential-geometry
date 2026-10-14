@@ -59,6 +59,16 @@ local instance nezero_finrank_euclidean_three_cmpThreshold_LFR20CMP :
 
 universe u w
 
+private theorem exists_pos_threshold_of_no_counterexample_sequence (Q : ℝ → Prop)
+    (h : ∀ (β : ℕ → ℝ), (∀ n, 0 < β n) →
+      (∀ n, β n < 1 / ((n : ℝ) + 1)) → (∀ n, ¬ Q (β n)) → False) :
+    ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, 0 < β → β < β₀ → Q β := by
+  by_contra hcon
+  push Not at hcon
+  choose β hβ0 hβlt hQ using
+    fun n : ℕ => hcon (1 / ((n : ℝ) + 1)) (by positivity)
+  exact h β hβ0 hβlt hQ
+
 /-- The threshold statement with its conclusion packed as a nonempty subtype (so that the
 contradiction argument negates it as one `IsEmpty`). -/
 private theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
@@ -97,11 +107,13 @@ private theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 
             ∀ x : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ R) →
               ∃ x' ∈ S, x ∈ (extChartAt 𝓘(ℝ, E3) x').source ∧
                 extChartAt 𝓘(ℝ, E3) x' x ∈ interior (L x')} := by
-  by_contra hcon
+  classical
   have hK4 : 4 ≤ K := by omega
-  push Not at hcon
-  choose β hβ0 hβlt M iMet iCh iMan iSig iT2 iCo iCon iRB iRM iCRB g hEnorm o p hvol hcurv hsec
-    Y iY y₀ α hD c hneg using fun n : ℕ => hcon (1 / ((n : ℝ) + 1)) (by positivity)
+  apply exists_pos_threshold_of_no_counterexample_sequence
+  intro β hβ0 hβlt hcounterexample
+  push Not at hcounterexample
+  choose M iMet iCh iMan iSig iT2 iCo iCon iRB iRM iCRB g hEnorm o p hvol hcurv hsec
+    Y iY y₀ α hD c hneg using hcounterexample
   have hβ : Tendsto β atTop (𝓝 0) :=
     squeeze_zero' (Eventually.of_forall fun n => (hβ0 n).le)
       (Eventually.of_forall fun n => (hβlt n).le) tendsto_one_div_add_atTop_nhds_zero_nat
@@ -112,7 +124,7 @@ private theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 
   have hL : Tendsto (fun n => (β n)⁻¹) atTop atTop :=
     (tendsto_nhdsWithin_iff.mpr ⟨hβ, Eventually.of_forall hβ0⟩).inv_tendsto_nhdsGT_zero
   have hη : Tendsto (fun n => β n ^ 2) atTop (𝓝 0) := by
-    simpa using hβ.pow 2
+    simpa only [zero_pow (by decide : (2 : ℕ) ≠ 0)] using hβ.pow 2
   obtain ⟨φ, hφ, N, mN, cN, hMN, G, q, j, oN, hprop, hconn, hRiem, -, hbase, hexh, hconv, hdist,
       hcov, -, hor, hsecG, W, mW, w, hWp, -, e, he, hU⟩ :=
     exists_lcons_merge_noncompact_oriented K hK4 hr hv A g hmetric p o

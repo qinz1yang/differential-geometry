@@ -68,21 +68,21 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
   set Q := S.scalar t xt with hQdef
   set b := harnackBallConstant
   have hb : 0 < b := harnackBallConstant_pos
-  have hQpos : 0 < Q := by linarith
+  have hQpos : 0 < Q := by linarith only [hQ]
   have hRpos : ∀ u ∈ Ico 0 T, ∀ x, 0 < S.scalar u x := fun u hu x =>
     surfaceFlow_scalar_pos S hS hscal hu x
   set a := t - 1 / (4 * Q) with hadef
   set o := t / 2 with hodef
   have hθ : 1 / (4 * Q) ≤ t / 4 := by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
-    nlinarith
-  have ha : 3 * t / 4 ≤ a := by rw [hadef]; linarith
-  have hapos : 0 < a := by linarith
+    nlinarith only [hQt]
+  have ha : 3 * t / 4 ≤ a := by rw [hadef]; linarith only [hθ]
+  have hapos : 0 < a := by linarith only [ha, ht]
   have hat : a < t := by
     have : 0 < 1 / (4 * Q) := by positivity
-    linarith
-  have hoa : o < a := by rw [hodef]; linarith
-  have ho : 0 < o := by rw [hodef]; linarith
+    linarith only [hadef, this]
+  have hoa : o < a := by rw [hodef]; linarith only [ha, ht]
+  have ho : 0 < o := by rw [hodef]; linarith only [ht]
   have hta : t - a = 1 / (4 * Q) := by rw [hadef]; ring
   have hback : ∀ u ∈ Icc a t, ∀ x, 0 ≤ S.scalar u x ∧ S.scalar u x ≤ 2 * Q := by
     intro u hu x
@@ -90,17 +90,19 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
     refine ⟨(hRpos u hu0 x).le, ?_⟩
     rcases hu.2.eq_or_lt with hut | hut
     · rw [hut]
-      linarith [hmax x]
+      linarith only [hmax x, hQpos]
     have hh := surfaceFlow_harnack hdim S hS hscal ho (hoa.trans_le hu.1) hut htT x x
     rw [riemannianEDistOf_self, ENNReal.toReal_zero] at hh
     simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_div, neg_zero,
       Real.exp_zero, mul_one] at hh
     have hcoef : 1 / 2 ≤ (u - o) / (t - o) := by
-      rw [le_div_iff₀ (by rw [hodef]; linarith)]
+      rw [le_div_iff₀ (by rw [hodef]; linarith only [ht])]
       rw [hodef]
-      linarith [hu.1]
+      linarith only [ha, hu.1]
     have hRu := hRpos u hu0 x
-    nlinarith [hmax x]
+    have hhalf : 1 / 2 * S.scalar u x ≤ Q :=
+      (mul_le_mul_of_nonneg_right hcoef hRu.le).trans (hh.trans (hmax x))
+    linarith only [hhalf]
   obtain ⟨xa, -, hxa⟩ := isCompact_univ.exists_isMaxOn (Set.univ_nonempty (α := M))
     (scalarSmoothOfSolution S a).continuous.continuousOn
   set q := S.scalar a xa with hqdef
@@ -111,16 +113,18 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
     rw [hta]
     have : q * (1 / (4 * Q)) ≤ 2 * Q * (1 / (4 * Q)) :=
       mul_le_mul_of_nonneg_right hqle (by positivity)
-    have h2 : 2 * Q * (1 / (4 * Q)) = 1 / 2 := by field_simp; ring
-    linarith
+    have h2 : 2 * Q * (1 / (4 * Q)) = 1 / 2 := by field_simp [hQpos.ne']; ring
+    linarith only [this, h2]
   have hode := surfaceFlow_scalar_le_of_ode hdim S hS hapos hat htT hqmax hqpos hqt xt
   have hqlow : 4 / 5 * Q ≤ q := by
     rw [← hQdef, hta] at hode
-    have hden : 0 < 1 - q * (1 / (4 * Q)) := by rw [← hta]; linarith
+    have hden : 0 < 1 - q * (1 / (4 * Q)) := by
+      rw [← hta]
+      exact sub_pos.mpr hqt
     rw [le_div_iff₀ hden] at hode
-    have : Q * (1 - q * (1 / (4 * Q))) = Q - q / 4 := by field_simp
+    have : Q * (1 - q * (1 / (4 * Q))) = Q - q / 4 := by field_simp [hQpos.ne']
     rw [this] at hode
-    linarith
+    linarith only [hode]
   set r := 1 / (2 * Real.sqrt Q) with hrdef
   have hsq : Real.sqrt Q ^ 2 = Q := Real.sq_sqrt hQpos.le
   have hsqpos : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQpos
@@ -134,8 +138,8 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
       rw [show (1 : ℝ) / 2 = Real.sqrt (1 / 4) by
         rw [show (1 : ℝ) / 4 = (1 / 2) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
       exact Real.sqrt_le_sqrt hQ
-    linarith
-  have hrt : r ^ 2 ≤ t := by rw [hr2]; linarith
+    linarith only [this]
+  have hrt : r ^ 2 ≤ t := by rw [hr2]; linarith only [hθ, ht]
   have hwin : t - r ^ 2 = a := by rw [hr2, hadef]
   have hcurv : ∀ u ∈ Icc (t - r ^ 2) t, ∀ y,
       r ^ 4 * normSq0S (S.family.metric u) y 4 (metricRm04At (S.family.metric u) y) ≤ 1 := by
@@ -147,12 +151,12 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
       pow_le_pow_left₀ h0 h2 2
     have hr4 : r ^ 4 = 1 / (16 * Q ^ 2) := by
       rw [show r ^ 4 = (r ^ 2) ^ 2 by ring, hr2]
-      field_simp
+      field_simp [hQpos.ne']
       ring
     rw [hr4]
     calc 1 / (16 * Q ^ 2) * metricScalarAt (S.family.metric u) y ^ 2
         ≤ 1 / (16 * Q ^ 2) * (2 * Q) ^ 2 := mul_le_mul_of_nonneg_left hR2 (by positivity)
-      _ = 1 / 4 := by field_simp; ring
+      _ = 1 / 4 := by field_simp [hQpos.ne']; ring
       _ ≤ 1 := by norm_num
   have hball := hvol t ⟨ht, htT⟩ xa r hr hr1 hrt hcurv
   have hlowball : ∀ y, riemannianEDistOf (S.family.metric t) xa y < ENNReal.ofReal r →
@@ -164,7 +168,7 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
     have hle := surfaceFlow_edist_le hdim S hS hapos hat.le htT hback xa y
     have hexp : 2 * Q / 2 * (t - a) = 1 / 4 := by
       rw [hta]
-      field_simp
+      field_simp [hQpos.ne']
     rw [hexp] at hle
     have hda : (riemannianEDistOf (S.family.metric a) xa y).toReal ≤
         Real.exp (1 / 4) * (riemannianEDistOf (S.family.metric t) xa y).toReal := by
@@ -183,13 +187,13 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
           norm_num
     have hh := surfaceFlow_harnack hdim S hS hscal ho hoa hat htT xa y
     have hcoef : 1 / 2 ≤ (a - o) / (t - o) := by
-      rw [le_div_iff₀ (by rw [hodef]; linarith), hodef]
-      linarith
+      rw [le_div_iff₀ (by rw [hodef]; linarith only [ht]), hodef]
+      linarith only [ha]
     have hexparg : -(Real.exp (1 / 2) / 4) ≤
         -((riemannianEDistOf (S.family.metric a) xa y).toReal ^ 2 / (4 * (t - a))) := by
-      have hpos : 0 < 4 * (t - a) := by linarith
+      have hpos : 0 < 4 * (t - a) := by linarith only [hat]
       rw [neg_le_neg_iff, div_le_div_iff₀ hpos (by norm_num)]
-      nlinarith
+      nlinarith only [hda']
     have hE := Real.exp_le_exp.mpr hexparg
     have hEpos := Real.exp_pos (-(Real.exp (1 / 2) / 4))
     calc b * Q = 1 / 2 * Real.exp (-(Real.exp (1 / 2) / 4)) * (4 / 5 * Q) := by
@@ -199,7 +203,7 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
             Real.exp (-((riemannianEDistOf (S.family.metric a) xa y).toReal ^ 2 /
               (4 * (t - a)))) * q := by
           apply mul_le_mul _ hqlow (by positivity) (by positivity)
-          exact mul_le_mul hcoef hE hEpos.le (by linarith)
+          exact mul_le_mul hcoef hE hEpos.le (by linarith only [hcoef])
       _ ≤ S.scalar t y := hh
   let μ := riemannianVolumeMeasure I M (S.family.metric t)
   let _ : IsFiniteMeasure μ :=
@@ -228,24 +232,24 @@ theorem surfaceFlow_area_bound_main (hdim : Module.finrank ℝ E = 2)
           b * Q * Real.log (b * Q * A) * (μ B').toReal :=
         mul_le_mul_of_nonneg_left (hkr ▸ hvolB') (by positivity)
       have h2 : b * Q * Real.log (b * Q * A) * (κ / (4 * Q)) =
-          b * κ / 4 * Real.log (b * Q * A) := by field_simp
+          b * κ / 4 * Real.log (b * Q * A) := by field_simp [hQpos.ne']
       have h3 : b * Q * Real.log (b * Q * A) * (μ B').toReal - 1 ≤
           surfaceEntropy (S.family.metric t) := by
         simpa only [mul_assoc] using hE
-      linarith
+      linarith only [h1, h2, h3, hN]
     have hlogle : Real.log (b * Q * A) ≤
         4 * (surfaceEntropy (S.family.metric 0) + 1) / (b * κ) := by
       rw [le_div_iff₀ (by positivity)]
-      linarith
+      linarith only [hmain]
     have hbQA : b * Q * A ≤ Real.exp (4 * (surfaceEntropy (S.family.metric 0) + 1) / (b * κ)) :=
       (Real.log_le_iff_le_exp (by positivity)).mp hlogle
     refine le_max_of_le_right ?_
     rw [le_div_iff₀ hb]
-    linarith
+    linarith only [hbQA]
   · refine le_max_of_le_left ?_
     rw [le_div_iff₀ hb]
     push Not at hcase
-    linarith
+    linarith only [hcase]
 
 theorem surfaceFlow_normalized_scalar_upper (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)

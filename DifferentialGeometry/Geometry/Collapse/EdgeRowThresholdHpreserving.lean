@@ -139,7 +139,7 @@ theorem edgeSourceSlab_disk_bundle_threshold_Hpreserving {Δ σ ε μ τ : ℝ} 
                     Θ' (⟨R y, hR⟩, ⟨f y, hy⟩) = y) ∧
           ∀ y : {y : O // f y = 0 ∧ 0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y},
             (𝓡∂ (1 + 1)).IsBoundaryPoint y ↔ edgeRowHeight Δ F ρ y = 4 * Δ := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
   obtain ⟨k, rfl⟩ : ∃ k, K = k + 2 := ⟨K - 2, by omega⟩
   have hk : 3 ≤ k := by omega
   refine exists_threshold_of_sequence (c := 1 / (1000 * Δ)) (by positivity)
@@ -247,43 +247,40 @@ theorem edgeSourceSlab_disk_bundle_threshold_Hpreserving {Δ σ ε μ τ : ℝ} 
     refine (hsec (φ i) z hz').mono ?_
     have h1 : β (φ i) ≤ 1 / (100 * Δ) := (hβφ i).trans (by
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
-      linarith)
+      linarith only [hΔ0])
     have h2 : β (φ i) ^ 2 ≤ (1 / (100 * Δ)) ^ 2 := pow_le_pow_left₀ hb0.le h1 2
-    linarith
+    linarith only [h2]
   have hκsΔ : 1 / (100 * Δ) * Δ ≤ 1 / 100 := by
     rw [div_mul_eq_mul_div, one_mul, div_le_div_iff₀ (by positivity) (by norm_num)]
-    linarith
+    exact le_of_eq (by ring)
   have hEv := eventually_edgeSourceSlab_disk_bundle_Hpreserving (M := fun i => M (φ i)) hk G' hGnorm
     (fun x u w => hsecG x u w) oN (fun i => g (φ i)) (fun i => hEnorm (φ i))
     (fun i => hmetric (φ i)) q j hexh
     (fun x L hL hLt => (hconv x L hL hLt).mono_order (by omega)) hdist
     (fun a b ha hab => by
       filter_upwards [hcover a b ha hab] with i hi
-      rw [hpt i]
-      exact hi)
+      exact (hpt i).symm ▸ hi)
     (fun R ε' hε' => by
       filter_upwards [hcov R ε' hε'] with i hi
-      rw [hpt i]
-      exact hi)
+      exact (hpt i).symm ▸ hi)
     e he hΔ hσ hσ1 hε hε1 hμ hμ1 hτ hτ1 hΛ (by positivity : (0 : ℝ) < 1 / (100 * Δ)) hκsΔ
     (fun i => Q (φ i)) (fun i => E (φ i)) (fun i z => ((α (φ i)).toFun z).fst)
     (fun i => F (φ i)) (fun i => f (φ i)) (fun i => ρ (φ i))
     (fun C hC => hU C hC.isBounded) (fun i => hQU (φ i))
-    (fun i => by rw [hpt i]; exact hQp (φ i)) (fun i => by rw [hpt i]; exact hQdist (φ i))
-    (fun i => by rw [hpt i]; exact hheight (φ i)) (fun i => by rw [hpt i]; exact hQcover (φ i))
-    (fun i => hEc (φ i)) (fun i => by rw [hpt i]; exact hpE (φ i))
-    (fun i => by rw [hpt i]; exact hborder (φ i))
-    (fun i => by rw [hpt i]; exact hbordercover (φ i)) hsec' (fun i => hF (φ i))
-    (fun i => OF (φ i)) (fun i => hOF (φ i)) (fun i => by rw [hpt i]; exact hCO (φ i))
-    (fun i => hFs (φ i)) (fun i => by rw [hpt i]; exact hFgrad (φ i))
-    (fun i => by rw [hpt i]; exact hquot (φ i)) (fun i => by rw [hpt i]; exact hHs (φ i))
-    (fun i => hρ (φ i)) (fun i => by rw [hpt i]; exact hρp (φ i))
-    (fun i => by rw [hpt i]; exact hρs (φ i)) (fun i => Of (φ i)) (fun i => hOf (φ i))
-    (fun i => by rw [hpt i]; exact hOfb (φ i)) (fun i => hfs (φ i)) (fun i => hflip (φ i))
-    (fun i => by rw [hpt i]; exact hfval (φ i)) (fun i => by rw [hpt i]; exact hftest (φ i))
+    (fun i => (hpt i).symm ▸ hQp (φ i)) (fun i => (hpt i).symm ▸ hQdist (φ i))
+    (fun i => (hpt i).symm ▸ hheight (φ i)) (fun i => (hpt i).symm ▸ hQcover (φ i))
+    (fun i => hEc (φ i)) (fun i => (hpt i).symm ▸ hpE (φ i))
+    (fun i => (hpt i).symm ▸ hborder (φ i))
+    (fun i => (hpt i).symm ▸ hbordercover (φ i)) hsec' (fun i => hF (φ i))
+    (fun i => OF (φ i)) (fun i => hOF (φ i)) (fun i => (hpt i).symm ▸ hCO (φ i))
+    (fun i => hFs (φ i)) (fun i => (hpt i).symm ▸ hFgrad (φ i))
+    (fun i => (hpt i).symm ▸ hquot (φ i)) (fun i => (hpt i).symm ▸ hHs (φ i))
+    (fun i => hρ (φ i)) (fun i => (hpt i).symm ▸ hρp (φ i))
+    (fun i => (hpt i).symm ▸ hρs (φ i)) (fun i => Of (φ i)) (fun i => hOf (φ i))
+    (fun i => (hpt i).symm ▸ hOfb (φ i)) (fun i => hfs (φ i)) (fun i => hflip (φ i))
+    (fun i => (hpt i).symm ▸ hfval (φ i)) (fun i => (hpt i).symm ▸ hftest (φ i))
   obtain ⟨i, hi⟩ := hEv.exists
-  rw [hpt i] at hi
-  exact hC (φ i) hi
+  exact hC (φ i) (hpt i ▸ hi)
 
 
 end DifferentialGeometry.Geometry.Collapse

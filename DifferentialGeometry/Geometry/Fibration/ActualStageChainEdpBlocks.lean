@@ -99,6 +99,40 @@ theorem norm_proj_blockVector_le_EDPE {κ : Type*} [Fintype κ] (t : κ)
   nlinarith [norm_nonneg y, norm_nonneg (blockVectorCLM (V := fun _ : κ => ℝ²) t)]
 
 
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+
+private theorem mvfderiv_proj_block_sub_le_EDPE {κ : Type*} [Fintype κ] (i : κ)
+    {f f' : M → BlockSpace (fun _ : κ => ℝ²)} {p : M}
+    (hf : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : κ => ℝ²)) f p)
+    (hf' : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : κ => ℝ²)) f' p)
+    (W : TangentSpace I p) :
+    |mvfderiv I (fun y => EuclideanSpace.proj (0 : Fin 2)
+        (blockVectorCLM (V := fun _ : κ => ℝ²) i (f y))) p W -
+      mvfderiv I (fun y => EuclideanSpace.proj (0 : Fin 2)
+        (blockVectorCLM (V := fun _ : κ => ℝ²) i (f' y))) p W| ≤
+      ‖mvfderiv I f p W - mvfderiv I f' p W‖ := by
+  have h1 := mvfderiv_clm_comp_apply_EDPE ((EuclideanSpace.proj (0 : Fin 2)).comp
+    (blockVectorCLM (V := fun _ : κ => ℝ²) i)) hf W
+  have h2 := mvfderiv_clm_comp_apply_EDPE ((EuclideanSpace.proj (0 : Fin 2)).comp
+    (blockVectorCLM (V := fun _ : κ => ℝ²) i)) hf' W
+  simp only [ContinuousLinearMap.comp_apply] at h1 h2
+  rw [h1, h2, ← map_sub, ← map_sub]
+  exact norm_proj_blockVector_le_EDPE i _
+
+end
+
+private theorem abs_inv_mul_sub_le_EDPE {r a b Hd q : ℝ} (hr : 0 < r)
+    (h : |a - r * b| ≤ Hd * q) : |r⁻¹ * a - b| ≤ Hd * (r⁻¹ * q) := by
+  have heq : r⁻¹ * a - b = r⁻¹ * (a - r * b) := by
+    rw [mul_sub, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
+  rw [heq, abs_mul, abs_of_pos (inv_pos.mpr hr)]
+  exact (mul_le_mul_of_nonneg_left h (inv_pos.mpr hr).le).trans_eq (mul_left_comm _ _ _)
+
+
 section Family
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -404,12 +438,10 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
             (gafEdgeVector P.toLocalChartFamily P.zero j (C.E y)) / ρ j.1) p W -
           mvfderiv 𝓘(ℝ, E3) (P.edge.coord j.1) p W| ≤
           Hd * Real.sqrt ((ρ j.1)⁻¹ ^ 2 * g.inner p W W) := by
-  obtain ⟨hΛ, hΔ, -⟩ := C.std
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one C.std.2.1
   obtain ⟨Hd, hHd, hder⟩ := C.stage_derivative_lt.2.2
   have hE := C.stage_smooth.2.2
   have hF := C.globalMap_smooth_EDPE
-  -- the two composite derivatives
   have hA : ∀ p (W : TangentSpace 𝓘(ℝ, E3) p),
       |mvfderiv 𝓘(ℝ, E3) (fun y => EuclideanSpace.proj (0 : Fin 2)
           (gafHeightVector P.toLocalChartFamily P.zero (C.E y))) p W -
@@ -418,13 +450,8 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
             (cgpGlobalMap P.toLocalChartFamily P.zero y))) p W| ≤
         Hd * Real.sqrt (g.inner p W W) := by
     intro p W
-    have h1 := mvfderiv_clm_comp_apply_EDPE ((EuclideanSpace.proj (0 : Fin 2)).comp
-      (gafHeightVector P.toLocalChartFamily P.zero)) ((hE p).mdifferentiableAt (by simp)) W
-    have h2 := mvfderiv_clm_comp_apply_EDPE ((EuclideanSpace.proj (0 : Fin 2)).comp
-      (gafHeightVector P.toLocalChartFamily P.zero)) ((hF p).mdifferentiableAt (by simp)) W
-    simp only [ContinuousLinearMap.comp_apply] at h1 h2
-    rw [h1, h2, ← map_sub, ← map_sub]
-    exact (norm_proj_blockVector_le_EDPE (cgpEdgeTag P.toLocalChartFamily P.zero) _).trans
+    exact (mvfderiv_proj_block_sub_le_EDPE (cgpEdgeTag P.toLocalChartFamily P.zero)
+      ((hE p).mdifferentiableAt (by simp)) ((hF p).mdifferentiableAt (by simp)) W).trans
       (hder p W)
   have hU : ∀ (j : P.edge.finite_centres.toFinset) p (W : TangentSpace 𝓘(ℝ, E3) p),
       |mvfderiv 𝓘(ℝ, E3) (fun y => EuclideanSpace.proj (0 : Fin 2)
@@ -434,13 +461,8 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
             (cgpGlobalMap P.toLocalChartFamily P.zero y))) p W| ≤
         Hd * Real.sqrt (g.inner p W W) := by
     intro j p W
-    have h1 := mvfderiv_clm_comp_apply_EDPE ((EuclideanSpace.proj (0 : Fin 2)).comp
-      (gafEdgeVector P.toLocalChartFamily P.zero j)) ((hE p).mdifferentiableAt (by simp)) W
-    have h2 := mvfderiv_clm_comp_apply_EDPE ((EuclideanSpace.proj (0 : Fin 2)).comp
-      (gafEdgeVector P.toLocalChartFamily P.zero j)) ((hF p).mdifferentiableAt (by simp)) W
-    simp only [ContinuousLinearMap.comp_apply] at h1 h2
-    rw [h1, h2, ← map_sub, ← map_sub]
-    exact (norm_proj_blockVector_le_EDPE (cgpEdgeBlockTag P.toLocalChartFamily P.zero j) _).trans
+    exact (mvfderiv_proj_block_sub_le_EDPE (cgpEdgeBlockTag P.toLocalChartFamily P.zero j)
+      ((hE p).mdifferentiableAt (by simp)) ((hF p).mdifferentiableAt (by simp)) W).trans
       (hder p W)
   have hAfun : (fun y => EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector P.toLocalChartFamily P.zero (cgpGlobalMap P.toLocalChartFamily P.zero y))) =
@@ -466,9 +488,8 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     exact hA p W
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hopen := isOpen_edgeBand_EDPE P hj (8 * Δ) (-1) (8 * Δ)
-    have ht0 : (-1 : ℝ) < P.edge.smoothing p / ρ p := by
-      have := div_nonneg (P.edge.smoothing_nonneg p) (hρ p).le
-      linarith
+    have ht0 : (-1 : ℝ) < P.edge.smoothing p / ρ p :=
+      lt_of_lt_of_le (by norm_num) (div_nonneg (P.edge.smoothing_nonneg p) (hρ p).le)
     have hev : (fun y => ρ j.1 * P.edge.cutoff j.1 y * P.edge.coord j.1 y) =ᶠ[𝓝 p]
         fun y => ρ j.1 * P.edge.coord j.1 y := by
       filter_upwards [hopen.mem_nhds ⟨hp, hη, ht0, ht8⟩] with y hy
@@ -484,19 +505,8 @@ theorem final_derivative_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     have h1 := hU j p W
     rw [hUfun j, mvfderiv_congr_EDPE hev, mvfderiv_const_mul _ _ hηd] at h1
     rw [mvfderiv_div_const_FC19 hud, sqrt_inv_sq_mul_FC19 (hρ j.1)]
-    have hrj := hρ j.1
-    have hrw : (ρ j.1)⁻¹ * mvfderiv 𝓘(ℝ, E3) (fun y => EuclideanSpace.proj (0 : Fin 2)
-        (gafEdgeVector P.toLocalChartFamily P.zero j (C.E y))) p W -
-        mvfderiv 𝓘(ℝ, E3) (P.edge.coord j.1) p W = (ρ j.1)⁻¹ * (mvfderiv 𝓘(ℝ, E3)
-          (fun y => EuclideanSpace.proj (0 : Fin 2)
-            (gafEdgeVector P.toLocalChartFamily P.zero j (C.E y))) p W -
-          (ρ j.1 • mvfderiv 𝓘(ℝ, E3) (P.edge.coord j.1) p) W) := by
-      simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
-      field_simp
-    rw [hrw, abs_mul, abs_of_pos (inv_pos.mpr hrj)]
-    calc (ρ j.1)⁻¹ * |_| ≤ (ρ j.1)⁻¹ * (Hd * Real.sqrt (g.inner p W W)) :=
-          mul_le_mul_of_nonneg_left h1 (inv_pos.mpr hrj).le
-      _ = Hd * ((ρ j.1)⁻¹ * Real.sqrt (g.inner p W W)) := by ring
+    exact abs_inv_mul_sub_le_EDPE (hρ j.1) (by
+      simpa only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] using h1)
 
 
 /-- **(EZ)-free low branch** (EDP02, B:6781–6782 and B:6828–6834): `T < 4Δ` wherever

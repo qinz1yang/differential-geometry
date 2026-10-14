@@ -62,6 +62,39 @@ theorem fdc02_ratio_numbers_FDC {Δ k ζ η a u : ℝ} (hΔ : 2 ≤ Δ)
   have h4 : k * Δ ≤ 10001 / 5120000 * Δ := mul_le_mul_of_nonneg_right hk (by linarith only [hΔ])
   linarith only [h1, h2, h3, h4, hζη, hu, hk, hΔ]
 
+private theorem clm_error_bounds_FDC {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : E →L[ℝ] F) (hf : ‖f‖ ≤ 1) (x y : E) :
+    ‖f x - f y‖ ≤ ‖x - y‖ ∧ ‖f y‖ ≤ ‖f x‖ + ‖x - y‖ := by
+  have hsub : ‖f x - f y‖ ≤ ‖x - y‖ := by
+    rw [← map_sub]
+    exact (f.le_opNorm (x - y)).trans
+      ((mul_le_mul_of_nonneg_right hf (norm_nonneg (x - y))).trans_eq (one_mul _))
+  refine ⟨hsub, ?_⟩
+  have htri := norm_le_insert' (f y) (f x)
+  rw [norm_sub_rev] at htri
+  linarith only [htri, hsub]
+
+private theorem fdc02_ratio_scaled_numbers_FDC {Δ r ζ η v U err : ℝ}
+    (hΔ : 2 ≤ Δ) (hr : 0 < r) (hk : err ≤ 10001 / 5120000 * r)
+    (hv : 9 / 10 * r < v) (hu : U < 4 * Δ * v)
+    (hm : |v - r * ζ| < err) (hU : r * (ζ * |η|) < U + err) :
+    898 / 1000 < ζ ∧ |η| < 401 / 100 * Δ := by
+  have hav : v / r < ζ + 10001 / 5120000 := by
+    rw [div_lt_iff₀ hr]
+    have hmarker := (abs_lt.mp hm).2
+    linarith only [hmarker, hk]
+  have ha : 9 / 10 < v / r := by
+    rwa [lt_div_iff₀ hr]
+  have hu' : U / r < 4 * Δ * (v / r) := by
+    simpa only [mul_div_assoc] using div_lt_div_of_pos_right hu hr
+  have hζη : ζ * |η| < U / r + 10001 / 5120000 := by
+    have hcancel : r * (U / r) = U := by field_simp [ne_of_gt hr]
+    have h2 : r * (ζ * |η|) < r * (U / r + 10001 / 5120000) := by
+      linarith only [hU, hk, hcancel]
+    exact lt_of_mul_lt_mul_left h2 hr.le
+  exact fdc02_ratio_numbers_FDC hΔ le_rfl ha hav hu' hζη
+
 /-- **The weak high height numbers**: `z ≥ .6`, `F > 8Δr`, `zF − c₂r < A ≤ 4Δs`, `s < (1 + c₀)r`,
 `c₀, c₂ ≤ 1/512`, `Δ ≥ 1` are contradictory. -/
 theorem fdc02_height_high_numbers_weak_FDC {Δ r F A s c₀ c₂ z : ℝ} (hΔ : 1 ≤ Δ) (hr : 0 < r)
@@ -143,50 +176,19 @@ theorem ratio_original_FDC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ
       (cgpEdgeBlockTag P.toLocalChartFamily P.zero j)).fst‖ = _
     rw [hblk.1, norm_smul, norm_planeAxis, Real.norm_eq_abs,
       abs_of_nonneg (mul_nonneg hrj.le hζI.1), mul_assoc]
-  have hmd : |blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl j))) (C.E q) - blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily
-        P.zero => ℝ²) (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q)| ≤
-      ‖C.E q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ := by
-    rw [← map_sub, ← Real.norm_eq_abs]
-    exact (ContinuousLinearMap.le_opNorm _ _).trans
-      (by simpa using mul_le_mul_of_nonneg_right (norm_blockMarkerCLM_le _) (norm_nonneg _))
-  have hvd : ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl j))) (C.E q) - blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily
-        P.zero => ℝ²) (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q)‖ ≤
-      ‖C.E q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ := by
-    rw [← map_sub]
-    exact (ContinuousLinearMap.le_opNorm _ _).trans
-      (by simpa using mul_le_mul_of_nonneg_right (norm_blockVectorCLM_le _) (norm_nonneg _))
-  rw [hm0] at hmd
-  set v := blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl j))) (C.E q) with hvdef
-  set U := ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl j))) (C.E q)‖ with hUdef
-  have hav : v / ρ j.1 < P.edge.cutoff j.1 q + 10001 / 5120000 := by
-    rw [div_lt_iff₀ hrj]
-    have hmarker := (abs_lt.mp (lt_of_le_of_lt hmd herr)).2
-    linarith only [hmarker, hk]
-  have ha : 9 / 10 < v / ρ j.1 := by
-    rw [lt_div_iff₀ hrj]
-    exact hv
-  have hu' : U / ρ j.1 < 4 * Δ * (v / ρ j.1) := by
-    rw [div_lt_iff₀ hrj]
-    have hcancel : 4 * Δ * (v / ρ j.1) * ρ j.1 = 4 * Δ * v := by
-      field_simp [ne_of_gt hrj]
-    rw [hcancel]
-    exact hu
-  have hζη : P.edge.cutoff j.1 q * |P.edge.coord j.1 q| < U / ρ j.1 + 10001 / 5120000 := by
-    have htri := norm_le_insert' (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero =>
-      ℝ²) (.inr (.inr (.inl j))) (cgpGlobalMap P.toLocalChartFamily P.zero q))
-      (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-        (.inr (.inr (.inl j))) (C.E q))
-    rw [hv0, norm_sub_rev] at htri
-    have h2 : ρ j.1 * (P.edge.cutoff j.1 q * |P.edge.coord j.1 q|) <
-        ρ j.1 * (U / ρ j.1 + 10001 / 5120000) := by
-      have hcancel : ρ j.1 * (U / ρ j.1) = U := by field_simp [ne_of_gt hrj]
-      linarith only [htri, hvd, herr, hk, hcancel]
-    exact lt_of_mul_lt_mul_left h2 hrj.le
-  obtain ⟨h1, h2⟩ := fdc02_ratio_numbers_FDC hΔ le_rfl ha hav hu' hζη
+  have hmd := (clm_error_bounds_FDC
+    (blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (.inr (.inr (.inl j)))) (norm_blockMarkerCLM_le _) (C.E q)
+    (cgpGlobalMap P.toLocalChartFamily P.zero q)).1
+  rw [Real.norm_eq_abs, hm0] at hmd
+  have hvd := (clm_error_bounds_FDC
+    (blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
+      (.inr (.inr (.inl j)))) (norm_blockVectorCLM_le _) (C.E q)
+    (cgpGlobalMap P.toLocalChartFamily P.zero q)).2
+  rw [hv0] at hvd
+  have hvector := lt_of_le_of_lt hvd (add_lt_add_right herr _)
+  obtain ⟨h1, h2⟩ := fdc02_ratio_scaled_numbers_FDC hΔ hrj hk hv hu
+    (lt_of_le_of_lt hmd herr) hvector
   exact ⟨hball, h1, h2⟩
 
 /-- **The height under `ζ_i > .898`** in `U_i` with `|η_i| < 8Δ`, at a point of `V`:

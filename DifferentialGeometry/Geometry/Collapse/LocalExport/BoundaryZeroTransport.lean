@@ -309,11 +309,12 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1 :
   obtain ⟨V, hTV, δ, hδ0, hδδ', hev⟩ := h hT hTΛ he he1 hΛ hw hwc hδ₀
     (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder ĝ hcomp heq hle
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
-  have hV0 : 0 ≤ V := by linarith
+  have hV0 : 0 ≤ V := hT.le.trans hTV
   have hw'0 : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hw'c : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < euclideanThreeUnitBallVolume := by
-    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by have := inv_pos.mpr hΛ; linarith
-    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith [one_le_pow₀ (n := 3) h1]
+    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by linarith only [inv_pos.mpr hΛ]
+    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
+      linarith only [one_le_pow₀ (n := 3) h1]
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
@@ -323,8 +324,11 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1 :
   let instM_BZ1 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
   intro ρ hρ hρc hρw hsmall
   obtain ⟨N, C, mN, cN, mC, o, F, hloc, hbuf, hsplit, hadapt⟩ := hn ρ hρ hρc hρw hsmall
-  have h1 : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ n by linarith)
-  have hn0 : (0 : ℝ) < n := by linarith
+  refine ⟨N, C, mN, cN, mC, o, F, ?_⟩
+  have h1 : 1 ≤ n := by
+    exact_mod_cast (show (1 : ℝ) ≤ (n : ℝ) from
+      (by norm_num : (1 : ℝ) ≤ 3).trans hn3)
+  have hn0 : (0 : ℝ) < n := (by norm_num : (0 : ℝ) < 3).trans_le hn3
   have hbcp : ∀ p : (W n).Carrier, 0 < distanceToBoundary (W n) (g n) p →
       n * (distanceToBoundary (W n) (g n) p).toReal /
           ((distanceToBoundary (W n) (g n) p).toReal + 3) <
@@ -335,39 +339,46 @@ theorem eventually_zeroModelFamilyOn_certified_gBalls_boundary_BZ1 :
       ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p (hρ p) (hρw p).le).2.2.2 hp
   have h510 : ENNReal.ofReal 5 < ENNReal.ofReal 10 :=
     (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
-  have htr : ∀ c (hc : c ∈ F.centres), _ := fun c hc =>
+  let r := fun (c : (W n).pieceInterior ⊤) (hc : c ∈ F.centres) => (F.zero c hc).radius
+  have hrpos : ∀ c (hc : c ∈ F.centres), 0 < r c hc :=
+    fun c hc => (F.zero c hc).radius_pos
+  have hrcap : ∀ c (hc : c ∈ F.centres), r c hc ≤ V * ρ c :=
+    fun c hc => (F.radius_mem c hc).2
+  have htr := fun (c : (W n).pieceInterior ⊤) (hc : c ∈ F.centres) =>
     zero_ball_transport_BZ1 (W n) (g n) (ĝ n) (heq n) ρ hρ hV0 hbcp hn8 c
-      (h510.trans (F.centres_subset hc)) (F.zero c hc).radius_pos (F.radius_mem c hc).2
-  have hq400 : ∀ c (hc : c ∈ F.centres), ENNReal.ofReal (400 * (F.zero c hc).radius + 4) ≤
+      (h510.trans (F.centres_subset hc)) (hrpos c hc) (hrcap c hc)
+  have hq400 : ∀ c (hc : c ∈ F.centres), ENNReal.ofReal (400 * r c hc + 4) ≤
       distanceToBoundary (W n) (g n) c := by
     intro c hc
     have hb := ofReal_buffer_lt_distanceToBoundary_BDRY1 (W n) (g n) ρ hρ hbcp
-      (C := 1600 * V / 3) (by positivity) (by linarith) c.val (h510.trans (F.centres_subset hc))
+      (C := 1600 * V / 3) (by positivity) (by linarith only [hn8]) c.val
+      (h510.trans (F.centres_subset hc))
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) hb.le
-    have hR := (F.radius_mem c hc).2
-    have hR0 := (F.zero c hc).radius_pos
+    have hR := hrcap c hc
+    have hR0 := hrpos c hc
     have he : 3 * (1600 * V / 3) * ρ c = 1600 * (V * ρ c) := by ring
     rw [he]
-    linarith
-  refine ⟨N, C, mN, cN, mC, o, F, fun z hz => (htr z hz).1, hloc, hbuf, hsplit, hadapt,
-    fun c hc => zero_curvature_transport_BZ1 (W n) (g n) (ĝ n) (heq n)
-      (F.zero c hc).radius_pos.le (hq400 c hc) (hbuf c hc),
-    fun c hc => ⟨(htr c hc).2.1, (htr c hc).2.2.1⟩, fun c hc q hq1 hq2 => ?_, ?_⟩
-  · exact zero_test_domains_BZ1 (inducedMetricSpace (ĝ n)) (F.zero c hc).radius_pos (hρ q) hq2
+    linarith only [hR, hR0]
+  refine ⟨?_, hloc, hbuf, hsplit, hadapt, ?_, ?_, ?_, ?_⟩
+  · exact fun z hz => (htr z hz).1
+  · exact fun c hc => zero_curvature_transport_BZ1 (W n) (g n) (ĝ n) (heq n)
+      (hrpos c hc).le (hq400 c hc) (hbuf c hc)
+  · exact fun c hc => ⟨(htr c hc).2.1, (htr c hc).2.2.1⟩
+  · intro c hc q hq1 hq2
+    exact zero_test_domains_BZ1 (inducedMetricSpace (ĝ n)) (hrpos c hc) (hρ q) hq2
       (hloc c hc q hq2) hTΛ hβΛ hζΛ
   · intro c hc q hq
-    have hR0 := (F.zero c hc).radius_pos
-    have hqb : q ∈ riemannianBallOf (g n) c.val (400 * (F.zero c hc).radius) := by
-      change riemannianEDistOf (g n) c.val q < ENNReal.ofReal (400 * (F.zero c hc).radius)
-      exact lt_of_le_of_lt hq ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
+    have hR0 := hrpos c hc
+    have hqb : q ∈ riemannianBallOf (g n) c.val (400 * r c hc) := by
+      change riemannianEDistOf (g n) c.val q < ENNReal.ofReal (400 * r c hc)
+      exact lt_of_le_of_lt hq
+        ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only [hR0]))
     rw [← (htr c hc).2.1] at hqb
     obtain ⟨q', hq', rfl⟩ := hqb
-    have hcc : c ∈ Metric.ball c (400 * (F.zero c hc).radius) := mem_ball_self (by positivity)
+    have hcc : c ∈ Metric.ball c (400 * r c hc) := mem_ball_self (by positivity)
     have hd := (htr c hc).2.2.1 c hcc q' hq'
     rw [hd] at hq
-    have hdist : dist c q' ≤ 10 * (F.zero c hc).radius := by
-      rw [edist_dist] at hq
-      exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hq
-    exact hloc c hc q' hdist
+    exact hloc c hc q' ((ENNReal.ofReal_le_ofReal_iff
+      (mul_nonneg (by norm_num) hR0.le)).mp ((edist_dist c q') ▸ hq))
 
 end DifferentialGeometry.Geometry.Collapse

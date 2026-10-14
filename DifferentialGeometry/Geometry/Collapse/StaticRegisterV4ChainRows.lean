@@ -207,15 +207,20 @@ theorem exists_closedChainRowsSource_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
       ∀ R : ClosedRegisterV4 (earlyDataSharedV4 K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m),
           Nonempty (ClosedChainRowsSource_RGC K R M δ εr Λz) := by
-  obtain ⟨T, hT⟩ := register_yields_chain_RGC K hK A hA Wseq gseq hf hg
-  refine ⟨T, hT.2.1, hT.1, hT.2.2.2.1, hT.2.2.2.2.1, fun R => ?_⟩
-  obtain ⟨εr, δ'cone, Λz, δc, hδ⟩ := (hT.2.2.2.2.2 R).2
-  refine ⟨εr, δc, Λz, fun m hm => ?_⟩
-  obtain ⟨M, F, hF⟩ := hδ.2.2 m hm
+  obtain ⟨T, hvalid, hrefines, -, hNb, hcw, hregister⟩ :=
+    register_yields_chain_RGC K hK A hA Wseq gseq hf hg
+  refine ⟨T, hrefines, hvalid, hNb, hcw, ?_⟩
+  intro R
+  obtain ⟨εr, -, Λz, δc, -, -, htail⟩ := (hregister R).2
+  refine ⟨εr, δc, Λz, ?_⟩
+  intro m hm
+  obtain ⟨M, F, -, -, -, -, -, -, hchain⟩ := htail m hm
   have : ConnectedSpace (Wseq m).Carrier := (hf m).connected
   have : Nonempty M.X := ⟨M.ψ.symm (Classical.arbitrary (Wseq m).Carrier)⟩
-  obtain ⟨sel, hsel⟩ := exists_gafSelection_RGC F.family.toLocalChartPackets
-  obtain ⟨C, hC⟩ := hF.2.2.2.2.2.2 sel hsel
-  exact ⟨M, ⟨⟨F, sel, hsel, C, hC.1⟩⟩⟩
+  obtain ⟨sel, hsel⟩ := exists_gafSelection_RGC (X := M.X) (g := M.gX)
+    (hmetric := M.hmetric) (ρ := F.ρ) (hρ := F.ρ_pos) F.family.toLocalChartPackets
+  obtain ⟨C, hchain_sel, -⟩ := hchain sel hsel
+  refine ⟨M, ?_⟩
+  exact ⟨{ F := F, sel := sel, hsel := hsel, chain := C, chain_sel := hchain_sel }⟩
 
 end DifferentialGeometry.Geometry.Collapse

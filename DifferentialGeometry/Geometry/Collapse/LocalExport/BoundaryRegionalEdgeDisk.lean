@@ -298,59 +298,42 @@ theorem exists_regional_edgeDiskFamily_BE1 {βc γc : ℝ} (hβc : 0 < βc) (hβ
   have hbudgetM : ((Real.toNNReal Λ : NNReal) : ℝ) * (2000000 * Δ) ≤ 1 / 4 := by
     rw [hΛc]
     linarith only [hΛΔ]
-  -- ONE call of the disk/section kernel: ONE smoothing, the charts, the coarse-border composite,
-  -- the disk packets over the charts and the sections, at every selected centre
-  obtain ⟨F, hF0, hFL, hF⟩ : ∃ F : X → ℝ, (∀ x, 0 ≤ F x) ∧
-      LipschitzWith (Real.toNNReal (1 + ε)) F ∧
-      ∀ p ∈ Je, (∀ x, |F x - infDist x (closure {y | @isEdgePoint.{0, 0} X
-        (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρpos y))) y Δ b' s'})| < μ * (Δ * ρ p)) ∧
-      (let A : Set X := closure
-        {y | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρpos y))) y Δ b' s'}
-      let hMc : CompleteSpace X := ‹CompleteSpace X›
-      letI := mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-      letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-      letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-      letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-        radialScaledManifold (m := mX) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-      letI : CompleteSpace X :=
-        (mX.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).mpr hMc
-      let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
-        scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g
-      have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-      ∃ c : EdgeChart gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
-        c.center = p ∧
-        (c.Qn p = 0 ∧
-          (∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
-            (|dist (c.Qn x) (c.Qn y) - dist x y| ≤ τ * Δ)) ∧
-          (∀ x ∈ ball p (200 * Δ), 0 ≤ (c.Qn x).snd) ∧
-          (∀ z : WithLp 2 (ℝ × ℝ), (|z.fst| ≤ 100 * Δ) → z.snd ∈ Icc 0 (100 * Δ) →
-            ∃ x ∈ ball p (200 * Δ), dist (c.Qn x) z ≤ τ * Δ) ∧
-          (∀ a ∈ A ∩ ball p (190 * Δ), (c.Qn a).snd ≤ τ * Δ) ∧
-          (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball p (190 * Δ),
-            dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)) ∧
-        ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
-          P.toEdgeChart = c ∧
-          ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → X, Continuous sec ∧
-            ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), c.coord (sec a) = a ∧
-              F (sec a) / ρ p / (ρ (sec a) / ρ p) < Δ / 100 ∧ dist (sec a) p < 10 * Δ) := by
-    rcases Je.eq_empty_or_nonempty with hJe | hJne
-    · refine ⟨fun _ => 0, fun _ => le_rfl, (LipschitzWith.const (0 : ℝ)).weaken bot_le,
-        fun p hp => ?_⟩
-      rw [hJe] at hp
-      exact absurd hp (notMem_empty p)
-    have hcentre := fun p (hp : p ∈ hJefin.toFinset) =>
-      normalized_volume_and_derivatives_BE1 g hEnorm (p := p) (b := b) (hρpos p) (K := K) Aprof
-        (hvol0 p (hJeU p (hJefin.mem_toFinset.mp hp)))
-        (hder0 p (hJeU p (hJefin.mem_toFinset.mp hp)))
-    obtain ⟨F, hF0, hFL, hFc⟩ := hE X g hEnorm o ρ hρpos hJefin.toFinset
-      (by rw [Set.Finite.toFinset_nonempty]; exact hJne)
-      (fun p hp => hJeS p (hJefin.mem_toFinset.mp hp))
-      (fun p hp => hsecκ p (hJeU p (hJefin.mem_toFinset.mp hp)))
-      (fun p hp => hsecb p (hJeU p (hJefin.mem_toFinset.mp hp))) hρlip hρsm hcentre
-    exact ⟨F, hF0, hFL, fun p hp => hFc p (hJefin.mem_toFinset.mpr hp)⟩
+  -- Separate the vacuous case before elaborating the disk/section producer's result.
+  rcases Je.eq_empty_or_nonempty with hJe | hJne
+  · subst Je
+    exact ⟨{ centres := ∅
+             finite_centres := hJefin
+             centres_subset := hJeU
+             strong := hJeS
+             disjoint_centres := hJedisj
+             covers_strong := fun a ha hE => hcovE a ⟨ha, hE⟩
+             covers_nonslim := fun p hp hns => hcov p (Or.inl ⟨hp.1, hp.2, hns⟩)
+             multiplicity := fun x => ncard_disjoint_family_balls_le_proper_BDRY3 g hEnorm
+               finrank_euclideanSpace_fin hρlip hρpos hΔpos hbudgetM hJefin hJedisj
+               (fun j hj => hsecM j (hJeU j hj)) x
+             smoothing := fun _ => 0
+             smoothing_nonneg := fun _ => le_rfl
+             lipschitz_smoothing := (LipschitzWith.const (0 : ℝ)).weaken bot_le
+             smoothing_value := fun p hp => (notMem_empty p hp).elim
+             chart := fun j hj => (notMem_empty j hj).elim
+             chart_center := fun j hj => (notMem_empty j hj).elim },
+      fun j hj => (notMem_empty j hj).elim,
+      fun j hj => (notMem_empty j hj).elim,
+      fun j hj => (notMem_empty j hj).elim⟩
+  -- ONE call gives ONE smoothing, the charts, disk packets and sections at each selected centre.
+  have hcentre := fun p (hp : p ∈ hJefin.toFinset) =>
+    normalized_volume_and_derivatives_BE1 g hEnorm (p := p) (b := b) (hρpos p) (K := K) Aprof
+      (hvol0 p (hJeU p (hJefin.mem_toFinset.mp hp)))
+      (hder0 p (hJeU p (hJefin.mem_toFinset.mp hp)))
+  obtain ⟨F, hF0, hFL, hFc⟩ := hE X g hEnorm o ρ hρpos hJefin.toFinset
+    (by rw [Set.Finite.toFinset_nonempty]; exact hJne)
+    (fun p hp => hJeS p (hJefin.mem_toFinset.mp hp))
+    (fun p hp => hsecκ p (hJeU p (hJefin.mem_toFinset.mp hp)))
+    (fun p hp => hsecb p (hJeU p (hJefin.mem_toFinset.mp hp))) hρlip hρsm hcentre
+  have hF := fun p (hp : p ∈ Je) => hFc p (hJefin.mem_toFinset.mpr hp)
   have hecent := fun j (hj : j ∈ Je) => (hF j hj).2
-  choose ec hec using hecent
+  let ec := fun j (hj : j ∈ Je) => Classical.choose (hecent j hj)
+  have hec := fun j (hj : j ∈ Je) => Classical.choose_spec (hecent j hj)
   refine ⟨{ centres := Je
             finite_centres := hJefin
             centres_subset := hJeU

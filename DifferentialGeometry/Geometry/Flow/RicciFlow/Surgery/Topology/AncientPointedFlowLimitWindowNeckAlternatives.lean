@@ -52,6 +52,7 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
             riemannianEDistOf g (x : M) w < ENNReal.ofReal (4 * max C 1 / Real.sqrt a)) := by
   set C' := max C 1 with hC'_def
   have hC' : 1 ≤ C' := le_max_right _ _
+  have hC'0 : 0 < C' := lt_of_lt_of_le zero_lt_one hC'
   have hCle : C ≤ C' := le_max_left _ _
   set r₀ := a / (2 * C') with hr₀_def
   set r₁ := 2 * C' * a with hr₁_def
@@ -63,7 +64,7 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
   have hεη : ε ≤ η := min_le_left _ _
   have hεa : ε ≤ a / (8 * C') := min_le_right _ _
   have hεa' : ε ≤ a / 8 := hεa.trans (div_le_div_of_nonneg_left ha.le (by norm_num)
-    (by linarith))
+    (by linarith only [hC']))
   set eps := neckModelTolerance alpha with heps_def
   have heps0 : 0 < eps := neckModelTolerance_pos halpha
   set Dn := (D + 2 * eps⁻¹) / Real.sqrt r₀ with hDn_def
@@ -88,45 +89,57 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
     have := hscal x hxball
     rwa [CheegerGromovCompactness.metricScalarAt_restrictOpen, metricScalarAt_localPull,
       hxa] at this
-  have hz_lo : 7 * a / 8 < metricScalarAt hm (φ x) := by linarith [(abs_lt.mp hax).2]
-  have hz_hi : metricScalarAt hm (φ x) < 9 * a / 8 := by linarith [(abs_lt.mp hax).1]
-  have hr0a : r₀ ≤ a / 2 := div_le_div_of_nonneg_left ha.le (by norm_num) (by linarith)
+  have hz_lo : 7 * a / 8 < metricScalarAt hm (φ x) := by
+    linarith only [hεa', (abs_lt.mp hax).2]
+  have hz_hi : metricScalarAt hm (φ x) < 9 * a / 8 := by
+    linarith only [hεa', (abs_lt.mp hax).1]
+  have hz0 : 0 < metricScalarAt hm (φ x) := by linarith only [ha, hz_lo]
+  have hr0a : r₀ ≤ a / 2 :=
+    div_le_div_of_nonneg_left ha.le (by norm_num) (by linarith only [hC'])
   rcases halt with hnk | ⟨v, hnkv, hzv, hvz, hdist⟩
   · obtain ⟨nk⟩ := hnk
-    have hzr1 : metricScalarAt hm (φ x) ≤ r₁ := by nlinarith
+    have hzr1 : metricScalarAt hm (φ x) ≤ r₁ := by
+      rw [hr₁_def]
+      nlinarith only [ha, hC', hz_hi]
     obtain ⟨w, hwz, -, hnkw⟩ := hNT g hg V hm φ hφ hinj x hR hball hquad hjet hscV nk
-      (by linarith) hzr1 (d := 1) (by
+      (by linarith only [hr0a, hz_lo, ha]) hzr1 (d := 1) (by
         rw [riemannianEDistOf_self]
-        exact ENNReal.ofReal_pos.mpr one_pos) (by rw [hRρ]; linarith)
+        exact ENNReal.ofReal_pos.mpr one_pos) (by
+          rw [hRρ]
+          change 1 + Dn ≤ d + Dn + 1
+          linarith only [hd])
     left
     rw [hinj hwz] at hnkw
     exact hnkw
   · obtain ⟨nk⟩ := hnkv
     have hv0 : 0 ≤ metricScalarAt hm v :=
-      (pos_of_mul_pos_right (lt_of_lt_of_le (by linarith) hzv) (by linarith)).le
+      (pos_of_mul_pos_right (hz0.trans_le hzv) (le_trans zero_le_one hC)).le
     have hzC : metricScalarAt hm (φ x) ≤ C' * metricScalarAt hm v :=
       hzv.trans (mul_le_mul_of_nonneg_right hCle hv0)
     have hvr0 : r₀ ≤ metricScalarAt hm v := by
-      rw [hr₀_def, div_le_iff₀ (by positivity)]
-      nlinarith
+      rw [hr₀_def, div_le_iff₀ (mul_pos two_pos hC'0)]
+      linarith only [ha, hz_lo, hzC]
     have hvr1 : metricScalarAt hm v ≤ r₁ := by
       have h1 : metricScalarAt hm v ≤ C' * metricScalarAt hm (φ x) :=
-        hvz.trans (mul_le_mul_of_nonneg_right hCle (by linarith))
+        hvz.trans (mul_le_mul_of_nonneg_right hCle hz0.le)
       rw [hr₁_def]
-      nlinarith
+      nlinarith only [ha, hC', hz_hi, h1]
     have hsa : Real.sqrt (a / 2) ≤ Real.sqrt (metricScalarAt hm (φ x)) :=
-      Real.sqrt_le_sqrt (by linarith)
+      Real.sqrt_le_sqrt (by linarith only [ha, hz_lo])
     have hsa0 : 0 < Real.sqrt (a / 2) := Real.sqrt_pos.mpr (by positivity)
     have hdist' : riemannianEDistOf hm (φ x) v < ENNReal.ofReal d := by
       refine hdist.trans_le (ENNReal.ofReal_le_ofReal ?_)
       exact (div_le_div_of_nonneg_right (le_abs_self C) (Real.sqrt_nonneg _)).trans
         (div_le_div_of_nonneg_left (abs_nonneg C) hsa0 hsa)
     obtain ⟨w, hwv, hwball, hnkw⟩ := hNT g hg V hm φ hφ hinj x hR hball hquad hjet hscV nk
-      hvr0 hvr1 hdist' (by rw [hRρ]; linarith)
+      hvr0 hvr1 hdist' (by
+        rw [hRρ]
+        change d + Dn ≤ d + Dn + 1
+        exact le_add_of_nonneg_right zero_le_one)
     right
     refine ⟨(w : M), hnkw, ?_, ?_⟩
     · have hwK : (w : M) ∈ riemannianClosedBallOf g (x : M) (2 * R) :=
-        riemannianClosedBallOf_mono _ _ (by linarith) hwball
+        riemannianClosedBallOf_mono _ _ (by linarith only [hR]) hwball
       have hw_sc := hscal w hwK
       rw [CheegerGromovCompactness.metricScalarAt_restrictOpen, metricScalarAt_localPull,
         hwv] at hw_sc
@@ -134,10 +147,10 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
       exact le_four_mul_of_near_neck_scalars ha hC' hax hzC hw_sc hvr0 hεa
     · obtain ⟨z, hzdef⟩ : ∃ z, z = metricScalarAt hm (φ x) := ⟨_, rfl⟩
       rw [← hzdef] at hdist hsa hz_lo
-      have hz0 : 0 < z := by linarith
+      have hz0 : 0 < z := by linarith only [ha, hz_lo]
       have hsz : 0 < Real.sqrt z := Real.sqrt_pos.mpr hz0
       have hs2 : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr two_pos
-      have hC0 : 0 < C := by linarith
+      have hC0 : 0 < C := lt_of_lt_of_le zero_lt_one hC
       obtain ⟨rr, hrr_def⟩ : ∃ rr, rr = Real.sqrt 2 * (C / Real.sqrt z) := ⟨_, rfl⟩
       have hrr : 0 < rr := by rw [hrr_def]; exact mul_pos hs2 (div_pos hC0 hsz)
       have hdC : d = C / Real.sqrt (a / 2) := by rw [hd_def, abs_of_pos hC0]
@@ -146,11 +159,9 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
         exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_left hC0.le hsa0 hsa) hs2.le
       have hrrR : rr ≤ 2 * R := by
         have hRd : Real.sqrt 2 * d ≤ R := by
-          have h1 : d ≤ d + Dn + 1 := by linarith
-          have h2 := mul_le_mul_of_nonneg_left h1 hs2.le
-          have h3 : R = Real.sqrt 2 * (d + Dn + 1) := hR_def
-          linarith
-        linarith
+          rw [hR_def]
+          exact mul_le_mul_of_nonneg_left (by linarith only [hDn]) hs2.le
+        linarith only [hrrd, hRd, hR]
       have hsub : riemannianClosedBallOf g (x : M) rr ⊆ V :=
         (riemannianClosedBallOf_mono _ _ hrrR).trans hball
       have hcap := DifferentialGeometry.Geometry.Metric.ball_subset_image_of_metric_lower_on_opens
@@ -176,7 +187,7 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
           rw [Real.sqrt_div' a (by norm_num : (0 : ℝ) ≤ 4),
             show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 2)]
         rw [h4]
-        exact Real.sqrt_le_sqrt (by linarith)
+        exact Real.sqrt_le_sqrt (by linarith only [ha, hz_lo])
       have hsa1 : 0 < Real.sqrt a := Real.sqrt_pos.mpr ha
       have hs2lt : Real.sqrt 2 < 2 := by
         rw [show (2 : ℝ) = Real.sqrt (2 ^ 2) from (Real.sqrt_sq (by norm_num)).symm]
@@ -184,8 +195,9 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
       rw [hrr_def, lt_div_iff₀ hsa1]
       have h1 : C / Real.sqrt z ≤ 2 * C / Real.sqrt a := by
         rw [div_le_div_iff₀ hsz hsa1]
-        have h5 := mul_le_mul_of_nonneg_left (by linarith : Real.sqrt a ≤ 2 * Real.sqrt z) hC0.le
-        linarith
+        have h5 := mul_le_mul_of_nonneg_left
+          (by linarith only [hsa'] : Real.sqrt a ≤ 2 * Real.sqrt z) hC0.le
+        linarith only [h5]
       have h2 : Real.sqrt 2 * (C / Real.sqrt z) * Real.sqrt a ≤
           Real.sqrt 2 * (2 * C / Real.sqrt a) * Real.sqrt a :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 hs2.le) hsa1.le
@@ -193,7 +205,7 @@ private theorem exists_neck_alternatives_transfer_constants_near {alpha : ℝ} (
         field_simp
       have h4 := mul_lt_mul_of_pos_right hs2lt hC0
       have h5 : C ≤ max C 1 := le_max_left _ _
-      linarith
+      linarith only [h2, h3, h4, h5]
 
 private theorem compactSpace_of_isCompact_isOpen_subset_target {A B : Type*}
     [TopologicalSpace A] [T2Space A] [ConnectedSpace A] [TopologicalSpace B]

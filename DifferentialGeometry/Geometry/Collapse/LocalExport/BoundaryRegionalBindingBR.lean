@@ -196,21 +196,27 @@ theorem exists_interior_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
             (∃ j ∈ L.slim.centres, x ∈ ball j (2 * (Δ * ρ j))) ∨
             ∃ j ∈ E.centres, dist x j < 2 * Δ * ρ j := by
   obtain ⟨a₂, ha₂, h⟩ := exists_regional_chartFamilyEABR_BCG5 K hK
-  refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
+  refine ⟨a₂, ha₂, ?_⟩
+  intro γ hγ hγ1
   obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
-  refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
+  refine ⟨β₀, hβ₀, hβ₀a, ?_⟩
+  intro βc γc hβc hβγ hγc hγc1
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
-  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
+  refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, ?_⟩
+  intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
   have hΔpos : 0 < Δ := lt_trans (div_pos (by norm_num) hβ₂) hΔ
   obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
-  refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
-    hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
+  refine ⟨τ₀, hτ₀, bc₀, hbc₀, ?_⟩
+  intro σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
+    hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b'
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
-  refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
+  refine ⟨a₀, b₁, ha₀, hb₁, ?_⟩
+  intro σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
   have hσ1 : σ < 1 := hση.trans_lt (threeSplittingExclusionThreshold_lt.trans (by norm_num))
   obtain ⟨w₀, hw₀, -, Lm, hLm, hmodel⟩ := model_completion_BDRY5.{0} hσ hσ1
-  refine ⟨w₀, hw₀, fun w hw hww => ?_⟩
+  refine ⟨w₀, hw₀, ?_⟩
+  intro w hw hww
   have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) :=
     div_pos hw (mul_pos zero_lt_two (pow_pos (add_pos zero_lt_one
       (div_pos zero_lt_two hΛ)) 3))
@@ -219,12 +225,15 @@ theorem exists_interior_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
   obtain ⟨bd₀, hbd₀, h⟩ := h σ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 _ hv
     (fun R => (2 : ℝ) ^ (K + 2) * boundaryDerivativeConstant A K (2 * R + 2)
       (w / (2 * (1 + 2 / Λ) ^ 3)))
-  refine ⟨bd₀, hbd₀, fun b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs => ?_⟩
+  refine ⟨bd₀, hbd₀, ?_⟩
+  intro b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs
   obtain ⟨b₀, hb₀, h⟩ := h b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs
-  refine ⟨b₀, hb₀, fun β hβ2 hβ1 hβ1b hβ3 Lmax => ?_⟩
+  refine ⟨b₀, hb₀, ?_⟩
+  intro β hβ2 hβ1 hβ1b hβ3 Lmax
   obtain ⟨L₀, hL₀, h⟩ := h β hβ2 hβ1 hβ1b hβ3 Lmax
-  refine ⟨max L₀ Lm, lt_max_of_lt_left hL₀, fun Lbig hLbig hLmax W _ g ĝ hcomp heq hle ρ hρ hρsm
-    hlip hfirst n hn8 hn2300 hn16 hdata => ?_⟩
+  refine ⟨max L₀ Lm, lt_max_of_lt_left hL₀, ?_⟩
+  intro Lbig hLbig hLmax W _ g ĝ hcomp heq hle ρ hρ hρsm
+    hlip hfirst n hn8 hn2300 hn16 hdata
   let mX : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   have hcN : CompleteSpace (W.pieceInterior ⊤) := completeSpace_completion_BDRY2 W ĝ hcomp
   have hpN : ProperSpace (W.pieceInterior ⊤) :=
@@ -258,7 +267,7 @@ theorem exists_interior_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
       mul_le_mul_of_nonneg_right (by norm_num : (23 : ℝ) ≤ 15 * 2300) hΔpos.le
     _ = 15 * (2300 * Δ) := mul_assoc _ _ _
     _ ≤ 15 * n := mul_le_mul_of_nonneg_left hn2300 (by norm_num : (0 : ℝ) ≤ 15)
-  obtain ⟨L, hL⟩ := h Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
+  exact ⟨hcN, h Lbig hL₀b hLmax (W.pieceInterior ⊤) ĝ (inducedMetricSpace_hmetric ĝ) o
     (fun x => ρ x) (fun x => hρ x) (contMDiff_comp_val_BDRY5 W hρsm)
     (lipschitzWith_comp_val_completion_BDRY5 W g ĝ hle hlip)
     {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
@@ -282,8 +291,7 @@ theorem exists_interior_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) (A : ℝ �
     (ball_subset_level_completion_BCG2 W g ĝ hle ρ hρ hn2300 hbcp)
     (fun p hp => hmodel W g ĝ hcomp heq ρ hρ hbcp hnLm hn16 hw hww hfirst
       (fun q => (hdata q).2.1) p (hpos5 p hp))
-    (fun p hp => (hpt p hp).1) (fun p hp => (hpt p hp).2.1) (fun p hp => (hpt p hp).2.2)
-  exact ⟨hcN, L, hL⟩
+    (fun p hp => (hpt p hp).1) (fun p hp => (hpt p hp).2.1) (fun p hp => (hpt p hp).2.2)⟩
 
 end Binding
 

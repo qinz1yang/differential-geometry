@@ -111,7 +111,7 @@ theorem exists_uniform_spatialCrossingContinuation :
   choose qcan hqcan hneg using fun n : ℕ =>
     hneg ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ((n : ℝ) + 1) (n + 2) (by positivity) (by
         have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
-        linarith) (by positivity)
+        exact sub_lt_self _ this) (by positivity)
   have hq0 : ∀ n : ℕ, 0 < qcan n := fun n =>
     (by positivity : (0 : ℝ) < (n : ℝ) + 1).trans_le (hqcan n)
   have hpack : ∀ n : ℕ, ∃ (H : RetainedCoreHistory.{u}) (s : ℝ)
@@ -225,19 +225,21 @@ theorem exists_uniform_spatialCrossingContinuation :
         fun ⟨W, hW⟩ => hcl W hW⟩
   choose H s G p p₀ records δb ρb qs t₀ η t y hH hG hrec hq hpar hscale hpinch hslabs hbefore
     hsliver hbad hclause using hpack
+  let R : ℕ → ℝ := fun n => (G n).flow.scalar (t n) (y n)
   have hts : ∀ n, t n < s n := fun n => (hbad n).2.2.1.trans (hsliver n).2.1
-  have hRpos : ∀ n, 0 < (G n).flow.scalar (t n) (y n) := fun n =>
+  have hRpos : ∀ n, 0 < R n := fun n =>
     (lt_of_lt_of_le (by positivity) (hq n).1).trans (hbad n).2.2.2.1
   have hR := RetainedCoreHistory.tendsto_scalar_at_bad_point_atTop hq hbad
   have hRt := RetainedCoreHistory.tendsto_scalar_mul_time_atTop_of_inCutoffClass (B := fun _ => B)
     hH G (fun n => (hG n).2) y (fun n => ⟨(hbad n).1.le, hts n⟩) hR
-  have hgap : Tendsto (fun n => (G n).flow.scalar (t n) (y n) * (t n - t₀ n)) atTop (𝓝 0) := by
-    have hup : ∀ n, (G n).flow.scalar (t n) (y n) * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
+  have hgap : Tendsto (fun n => R n * (t n - t₀ n)) atTop (𝓝 0) := by
+    have hup : ∀ n, R n * (t n - t₀ n) ≤ 1 / ((n : ℝ) + 1) := by
       intro n
       have h1 := ((hsliver n).2.2.2.1 (t n) ⟨(hbad n).2.1, (hbad n).2.2.1.le⟩ (y n)).1
-      have hgap : t n - t₀ n ≤ η n := by linarith [(hbad n).2.2.1]
+      have hgap : t n - t₀ n ≤ η n :=
+        (sub_le_iff_le_add).mpr ((hbad n).2.2.1.le.trans_eq (add_comm _ _))
       exact (mul_le_mul_of_nonneg_left hgap (hRpos n).le).trans h1
-    have hlow : ∀ n, 0 ≤ (G n).flow.scalar (t n) (y n) * (t n - t₀ n) := fun n =>
+    have hlow : ∀ n, 0 ≤ R n * (t n - t₀ n) := fun n =>
       mul_nonneg (hRpos n).le (sub_nonneg.mpr (hbad n).2.1)
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
       tendsto_one_div_add_atTop_nhds_zero_nat hlow hup
@@ -256,27 +258,23 @@ theorem exists_uniform_spatialCrossingContinuation :
   have hlt : ∀ n, (K n).toHistory.time ((K n).toHistory.activeStage (τ n)) < (τ n : ℝ) :=
     fun n => by rw [htime n]; exact (hbad n).1
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n) = (G n).flow.scalar (t n) (y n) :=
+      ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n) = R n :=
     fun n => RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
       (hbad n).1 (hts n) (y n) (ŷ n) (hŷ n)
   have hdin := fun n => (H n).derivativeBound_inputs_extendAt (hH n).2.1 (G n) (hG n).2 (hbad n).1
     (hts n) (hq0 n).le (hslabs n).2.1
     ((G n).derivativeBoundBefore_mono (hbad n).2.2.1.le (hsliver n).2.2.1)
-  obtain ⟨ψ, hψ, hdich⟩ := exists_strictMono_maximal_depth
+  obtain ⟨σ, hσ, hdich⟩ := exists_strictMono_maximal_depth
     (fun σ T => ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
-      (fun n => (G n).flow.scalar (t n) (y n)) σ T)
+      (fun n => R n) σ T)
     (fun _ _ _ hT' hle h => ObservedHistory.DepthExtendable.mono_depth h hRpos hT' hle)
     (fun _ _ _ hψ h => ObservedHistory.DepthExtendable.comp h hψ)
     (fun _ _ _ hσ h => ObservedHistory.DepthExtendable.congr h hσ) id
     (RetainedCoreHistory.exists_subseq_depthExtendable_pos hε hεcone hκ hphi hCs hH hG hrec hq
       hpar hscale (fun _ => le_rfl) hpinch hslabs hbefore hsliver hbad hεN id strictMono_id ŷ hŷ)
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
-  · obtain ⟨σ, hσ, hall⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
-          (fun n => (G n).flow.scalar (t n) (y n)) σ T :=
-      ⟨ψ, hψ, hall⟩
-    obtain ⟨ψ₃, hψ₃, hev⟩ := hX5 (fun m => (K (σ m)).toHistory) (fun m => τ (σ m))
-      (fun m => ŷ (σ m)) (fun m => (G (σ m)).flow.scalar (t (σ m)) (y (σ m)))
+  · obtain ⟨ψ₃, hψ₃, hev⟩ := hX5 (fun m => (K (σ m)).toHistory) (fun m => τ (σ m))
+      (fun m => ŷ (σ m)) (fun m => R (σ m))
       (fun m => hRpos (σ m)) (fun m => hscal (σ m)) (hR.comp hσ.tendsto_atTop)
       (fun m => hlt (σ m)) (fun A T hA hT => hall T hT A hA) hκ hε
       (t₀ := fun m => t₀ (σ m)) (hgap.comp hσ.tendsto_atTop)
@@ -289,7 +287,7 @@ theorem exists_uniform_spatialCrossingContinuation :
       (C1s := C1s) (C2s := C2s) (Cs := Cs) (Cq := 2) (Ctime := 2 * Ctime)
       (qs := fun m => qs (σ m)) (qcan := fun m => 2 * qcan (σ m))
       (fun m => (hq (σ m)).2.2.trans
-        (mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (by linarith)))
+        (mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (zero_le_one.trans hCs)))
       (fun m => mul_le_mul_of_nonneg_left (hbad (σ m)).2.2.2.1.le (by norm_num))
       (fun m v hv hvk p hpq => (H (σ m)).exists_spatialCanonicalWitness_extendAt_of_before
         (hH (σ m)).2.1 (G (σ m)) (hG (σ m)).2 (hbad (σ m)).1 (hts (σ m)) (hslabs (σ m)).2.2.2.1
@@ -302,14 +300,7 @@ theorem exists_uniform_spatialCrossingContinuation :
     exact hclause (σ (ψ₃ i)) (RetainedCoreHistory.exists_spatialCanonicalWitness_of_extendAt
       (H (σ (ψ₃ i))) (hH (σ (ψ₃ i))).2.1 (G (σ (ψ₃ i))) (hG (σ (ψ₃ i))).2 (hbad (σ (ψ₃ i))).1
       (hts (σ (ψ₃ i))) (y (σ (ψ₃ i))) (ŷ (σ (ψ₃ i))) (hŷ (σ (ψ₃ i))) Wt hWt)
-  · obtain ⟨σ, hσ, hall, hmax⟩ : ∃ σ : ℕ → ℕ, StrictMono σ ∧
-        (∀ T : ℝ, 0 < T → T < Tstar → ObservedHistory.DepthExtendable (fun n => (K n).toHistory)
-          τ ŷ (fun n => (G n).flow.scalar (t n) (y n)) σ T) ∧
-        ∀ χ : ℕ → ℕ, StrictMono χ → ∀ T : ℝ, Tstar < T →
-          ¬ ObservedHistory.DepthExtendable (fun n => (K n).toHistory) τ ŷ
-            (fun n => (G n).flow.scalar (t n) (y n)) (σ ∘ χ) T :=
-      ⟨ψ, hψ, hall, hmax⟩
-    obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
+  · obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ :=
       RetainedCoreHistory.exists_subseq_windowAnchorBound_of_depthExtendable hε hεcone hκ hphi hCs
         hH hG hrec hq hpar hscale hpinch hslabs hbefore hsliver hbad hεWN hσ hT ŷ hŷ hall
     refine hmax ψ₂ hψ₂ (Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1)))

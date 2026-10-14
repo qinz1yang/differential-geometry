@@ -758,20 +758,20 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
   change σ = (S.state j).radius at hσj
   change (S.state j).shift < (T : ℝ) - (σ / 100) ^ 2 at hWindowj
   have hshift_nonneg : 0 ≤ (S.state j).shift := (S.state j).affine.shift_nonneg
-  have hτpos : 0 < (T : ℝ) - (S.state j).shift := by
-    nlinarith [sq_nonneg (σ / 100)]
+  have hτpos : 0 < (T : ℝ) - (S.state j).shift :=
+    sub_pos.mpr (hWindowj.trans_le (sub_le_self _ (sq_nonneg (σ / 100))))
   have hτtop : (T : ℝ) - (S.state j).shift < (W j).oldNative.horizon := by
     rw [(W j).oldNative_horizon]
     exact sub_lt_sub_right hCapacity _
   let τ : Icc (0 : ℝ) (W j).oldNative.horizon :=
     ⟨(T : ℝ) - (S.state j).shift, hτpos.le, hτtop.le⟩
-  have hclock : (T : ℝ) = (τ : ℝ) + (S.state j).shift := by
-    dsimp only [τ]
-    ring
+  have hclock : (T : ℝ) = (τ : ℝ) + (S.state j).shift :=
+    (sub_add_cancel (T : ℝ) (S.state j).shift).symm
   have hback : ((S.state j).radius / 100) ^ 2 ≤ (τ : ℝ) := by
     change ((S.state j).radius / 100) ^ 2 ≤ (T : ℝ) - (S.state j).shift
     rw [← hσj]
-    linarith
+    exact le_sub_iff_add_le.mpr
+      (by simpa only [add_comm] using (lt_sub_iff_add_lt.mp hWindowj).le)
   have hfitMax : (S.state j).radius * Real.sqrt (S.state j).prepared.Qall ≤ 100 * cMax :=
     (hAllFit j).trans (mul_le_mul_of_nonneg_left hMargin (by norm_num))
   have hHorizon : H.horizon = (n : ℝ) := F.tower.horizon_eq n

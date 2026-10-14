@@ -64,7 +64,7 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
   have hε1 : ε ≤ min eta (1 / 8646) := hε.trans (min_le_left _ _)
   have hεsmall : ε ≤ 1 / 8646 := hε1.trans (min_le_right _ _)
   have hεpos : 0 < ε := N.delta_pos.trans_le hδ
-  have hlarge : (1 : ℝ) ≤ ε⁻¹ := (le_inv_comm₀ (by norm_num) hεpos).mpr (by linarith)
+  have hlarge : (1 : ℝ) ≤ ε⁻¹ := (le_inv_comm₀ (by norm_num) hεpos).mpr (by linarith only [hεsmall])
   have hfloor : 1 ≤ ⌊ε⁻¹⌋₊ := (Nat.le_floor_iff (by positivity)).mpr (by exact_mod_cast hlarge)
   have hk2 : 2 ≤ k := by omega
   have hδs : δ ≤ 1 / 8646 := hδ.trans hεsmall
@@ -73,8 +73,8 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
     intro w hw
     have h := hfs w hw
     have hhalf : (1 / 2 : ℝ) * N.scale ≤ (1 - 4323 * δ) * N.scale :=
-      mul_le_mul_of_nonneg_right (by linarith) N.scale_pos.le
-    linarith
+      mul_le_mul_of_nonneg_right (by linarith only [hδs]) N.scale_pos.le
+    linarith only [h, hhalf]
   obtain ⟨Θ, hΘ, hmap⟩ := P.exists_neck_coordinates_in_horn_of_frontier_scalar_lt c hc e N hk2
     (hδs.trans (by norm_num)) hcenter hfront
   obtain ⟨p, R, -, hfl, hfr, -, hclr, -, -, hlo, hhi, -⟩ := hsep P (hε1.trans (min_le_left _ _))
@@ -130,7 +130,7 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
     refine hK.of_isClosed_subset
       (isClosed_le (continuous_riemannianEDist D.terminal.metric N.center) continuous_const)
       (riemannianClosedBallOf_mono _ _ ?_)
-    exact div_le_div_of_nonneg_right (by nlinarith) hsq.le
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hm4 hA.le) hsq.le
   obtain ⟨a, b, ha, hb, hda, hdb⟩ := P.exists_horn_side_points_at_distance c e p
     (fun w hw => frontier_subset_closure (hfl.symm ▸ hw))
     (fun w hw => frontier_subset_closure (hfr.symm ▸ hw))
@@ -145,7 +145,7 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
   have hlt : ENNReal.ofReal (2 * A / sq) < ENNReal.ofReal (9 * A / (4 * sq)) :=
     (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by
       rw [div_lt_div_iff₀ hsq (by positivity)]
-      nlinarith)
+      linarith only [mul_pos hA hsq])
   have hupa := D.terminal.eventually_riemannianEDistOf_lt N.center (P.positiveHornMap c e a)
     (hda ▸ hlt)
   have hupb := D.terminal.eventually_riemannianEDistOf_lt N.center (P.positiveHornMap c e b)
@@ -162,24 +162,24 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
   have hRτq : Rτ = metricScalarAt gτ N.center.val := rfl
   rw [← hRτq] at hs
   have hs1 := abs_lt.mp hs
-  have hRpos : 0 < Rτ := by linarith [hs1.1]
+  have hRpos : 0 < Rτ := by linarith only [hs1.1, hq]
   set sR := Real.sqrt Rτ with hsRdef
   have hsR : 0 < sR := Real.sqrt_pos.mpr hRpos
   have hsRlo : 9 / 10 * sq ≤ sR :=
-    (Real.le_sqrt (by positivity) hRpos.le).mpr (by nlinarith [hs1.1])
+    (Real.le_sqrt (by positivity) hRpos.le).mpr (by nlinarith only [hs1.1, hsq2])
   have hsRhi : sR ≤ 4 / 3 * sq :=
-    Real.sqrt_le_iff.mpr ⟨by positivity, by nlinarith [hs1.2]⟩
+    Real.sqrt_le_iff.mpr ⟨by positivity, by nlinarith only [hs1.2, hsq2]⟩
   have hr4 : 3 * A / sR < 16 * (4 * A / sq) / 17 := by
     rw [show 16 * (4 * A / sq) / 17 = 64 * A / (17 * sq) by field_simp; ring,
       div_lt_div_iff₀ hsR (by positivity)]
-    nlinarith
+    linarith only [mul_le_mul_of_nonneg_left hsRlo hA.le, mul_pos hA hsq]
   have hr7 : A / sR < 16 * (7 / 4 * A / sq) / 17 := by
     rw [show 16 * (7 / 4 * A / sq) / 17 = 28 * A / (17 * sq) by field_simp; ring,
       div_lt_div_iff₀ hsR (by positivity)]
-    nlinarith
+    linarith only [mul_le_mul_of_nonneg_left hsRlo hA.le, mul_pos hA hsq]
   have hr9 : 9 * A / (4 * sq) ≤ 3 * A / sR := by
     rw [div_le_div_iff₀ (by positivity) hsR]
-    nlinarith
+    linarith only [mul_le_mul_of_nonneg_left hsRhi hA.le]
   have hfar : ∀ w : D.slab.terminalRegularOpen,
       riemannianEDistOf D.terminal.metric N.center w = ENNReal.ofReal (2 * A / sq) →
       ENNReal.ofReal (A / sR) ≤ riemannianEDistOf gτ N.center.val w.val := by
@@ -192,7 +192,7 @@ theorem exists_eventually_separated_sides_of_frontier_scalar_lt :
     rw [Subtype.val_injective hww] at hw'
     change riemannianEDistOf D.terminal.metric N.center w ≤ _ at hw'
     rw [hw, ENNReal.ofReal_le_ofReal_iff (by positivity)] at hw'
-    exact absurd hw' (not_le.mpr (div_lt_div_of_pos_right (by linarith) hsq))
+    exact absurd hw' (not_le.mpr (div_lt_div_of_pos_right (by linarith only [hA]) hsq))
   refine ⟨?_, _, ⟨P.positiveHornMap c e a, fun hcl => disjoint_left.mp hleft ⟨a, ha, rfl⟩ hcl,
     rfl⟩, _, ⟨P.positiveHornMap c e b, ⟨b, hb, rfl⟩, rfl⟩, hfar _ hda,
     hya.trans_le (ENNReal.ofReal_le_ofReal hr9), hfar _ hdb,

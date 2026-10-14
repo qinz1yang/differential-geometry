@@ -178,6 +178,48 @@ end SlimProductModel
 
 namespace SlimSurfaceFactor
 
+private theorem exists_zero_of_abs_sub_lt {b ε : ℝ} {h : ℝ → ℝ}
+    (hb : 0 ≤ b) (hε : ε < b) (hcont : ContinuousOn h (Icc (-b) b))
+    (hval : ∀ t ∈ Icc (-b) b, |h t - t| < ε) :
+    ∃ t ∈ Icc (-b) b, h t = 0 := by
+  have hbb : -b ≤ b := (neg_nonpos.mpr hb).trans hb
+  have hlo : h (-b) < 0 := by
+    have h1 := (abs_lt.mp (hval (-b) ⟨le_rfl, hbb⟩)).2
+    linarith only [h1, hε]
+  have hhi : 0 < h b := by
+    have h1 := (abs_lt.mp (hval b ⟨hbb, le_rfl⟩)).1
+    linarith only [h1, hε]
+  exact intermediate_value_Icc hbb hcont ⟨hlo.le, hhi.le⟩
+
+private theorem exists_coord_line_eq_zero (P : SlimProductModel c K) (hK : 1 ≤ K)
+    (hΔ : 0 < Δ) (w : P.W) :
+    ∃ t ∈ Icc (-(95 / 100 * (10 ^ 6 * Δ))) (95 / 100 * (10 ^ 6 * Δ)),
+      c.coord (P.j (P.e.symm (toLp 2 (t, w)))) = 0 := by
+  set b : ℝ := 95 / 100 * (10 ^ 6 * Δ) with hb
+  have hb0 : 0 < b := by positivity
+  have hεb : 2 * (Δ / 100) < b := by
+    dsimp [b]
+    linarith only [hΔ]
+  let h : ℝ → ℝ := fun t => c.coord (P.j (P.e.symm (toLp 2 (t, w))))
+  have hcyl' : ∀ t ∈ Icc (-b) b, |(P.e (P.e.symm (toLp 2 (t, w)))).fst| ≤ b := by
+    intro t ht; rw [SlimProductModel.fst_apply_symm_toLp]; exact abs_le.mpr ht
+  have hline : Continuous fun t : ℝ => P.e.symm (toLp 2 (t, w)) :=
+    P.e.symm.continuous.comp ((WithLp.prod_continuous_toLp 2 ℝ P.W).comp
+      (continuous_id.prodMk continuous_const))
+  have hcont : ContinuousOn h (Icc (-b) b) := by
+    intro t ht
+    have hcoord : ContinuousAt (fun x : P.N => c.coord (P.j x))
+        (P.e.symm (toLp 2 (t, w))) :=
+      (P.mdifferentiableAt_coord_comp hK (hcyl' t ht)).continuousAt
+    exact (ContinuousAt.comp (f := fun t : ℝ => P.e.symm (toLp 2 (t, w)))
+      hcoord hline.continuousAt).continuousWithinAt
+  have hval : ∀ t ∈ Icc (-b) b, |h t - t| < 2 * (Δ / 100) := by
+    intro t ht
+    have h1 := (P.cylinder _ (hcyl' t ht)).2.1
+    rw [SlimProductModel.fst_apply_symm_toLp] at h1
+    exact h1
+  exact exists_zero_of_abs_sub_lt hb0.le hεb hcont hval
+
 variable {P : SlimProductModel c K} (Q : SlimSurfaceFactor P)
 
 /-- The projection `N → S` along the splitting is `C^K`. -/
@@ -207,36 +249,14 @@ theorem eq_of_proj_eq (hK : 4 ≤ K) (hΔ : 0 < Δ) {m₁ m₂ : M} (hm₁ : m�
 /-- **The projection maps the zero level onto the factor.** -/
 theorem exists_proj_eq (hK : 1 ≤ K) (hΔ : 0 < Δ) (s : Q.S) :
     ∃ m ∈ ball p (10 ^ 6 * Δ), c.coord m = 0 ∧ Q.ψ.symm (P.e (P.j.symm m)).snd = s := by
-  set b : ℝ := 95 / 100 * (10 ^ 6 * Δ) with hb
-  have hb0 : 0 < b := by positivity
   let w := Q.ψ s
-  let h : ℝ → ℝ := fun t => c.coord (P.j (P.e.symm (toLp 2 (t, w))))
-  have hcyl' : ∀ t ∈ Icc (-b) b, |(P.e (P.e.symm (toLp 2 (t, w)))).fst| ≤ b := by
-    intro t ht; rw [SlimProductModel.fst_apply_symm_toLp]; exact abs_le.mpr ht
-  have hcont : ContinuousOn h (Icc (-b) b) := by
-    intro t ht
-    have hline : Continuous fun t : ℝ => P.e.symm (toLp 2 (t, w)) :=
-      P.e.symm.continuous.comp ((WithLp.prod_continuous_toLp 2 ℝ P.W).comp
-        (continuous_id.prodMk continuous_const))
-    exact (ContinuousAt.comp (f := fun t : ℝ => P.e.symm (toLp 2 (t, w)))
-      (P.mdifferentiableAt_coord_comp hK (hcyl' t ht)).continuousAt
-      hline.continuousAt).continuousWithinAt
-  have hval : ∀ t ∈ Icc (-b) b, |h t - t| < 2 * (Δ / 100) := by
-    intro t ht
-    have h1 := (P.cylinder _ (hcyl' t ht)).2.1
-    rw [SlimProductModel.fst_apply_symm_toLp] at h1
-    exact h1
-  have hlo : h (-b) < 0 := by
-    have h1 := (abs_lt.mp (hval (-b) ⟨le_rfl, by linarith⟩)).2
-    linarith
-  have hhi : 0 < h b := by
-    have h1 := (abs_lt.mp (hval b ⟨by linarith, le_rfl⟩)).1
-    linarith
-  obtain ⟨t₀, ht₀, hzero⟩ :=
-    intermediate_value_Icc (show -b ≤ b by linarith) hcont ⟨hlo.le, hhi.le⟩
-  refine ⟨P.j (P.e.symm (toLp 2 (t₀, w))), (P.cylinder _ (hcyl' t₀ ht₀)).1, hzero, ?_⟩
+  obtain ⟨t₀, ht₀, hzero⟩ := exists_coord_line_eq_zero P hK hΔ w
+  have hcyl : |(P.e (P.e.symm (toLp 2 (t₀, w)))).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) := by
+    rw [SlimProductModel.fst_apply_symm_toLp]
+    exact abs_le.mpr ht₀
+  refine ⟨P.j (P.e.symm (toLp 2 (t₀, w))), (P.cylinder _ hcyl).1, hzero, ?_⟩
   have hl : P.j.symm (P.j (P.e.symm (toLp 2 (t₀, w)))) = P.e.symm (toLp 2 (t₀, w)) :=
-    P.j.left_inv (P.cylinder_subset (hcyl' t₀ ht₀))
+    P.j.left_inv (P.cylinder_subset hcyl)
   rw [hl, SlimProductModel.snd_apply_symm_toLp]
   exact Q.ψ.symm_apply_apply s
 

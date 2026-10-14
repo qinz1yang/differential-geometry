@@ -284,7 +284,7 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
   have hcpt : ∀ m : ℝ, 0 < m → m < 5 →
       IsCompact (riemannianClosedBallOf D.terminal.metric N.center (m * A / sq)) :=
     fun m hm0 hm5 => P.isCompact_riemannianClosedBallOf_of_scalar_le c hc hxc (by positivity)
-      (div_lt_div_of_pos_right (by nlinarith) hsq) hbd
+      (div_lt_div_of_pos_right (mul_lt_mul_of_pos_right hm5 hA) hsq) hbd
   obtain ⟨U, V, hU, hV, hUV, hcov, y, hyU, z, hzV, hy, hz⟩ :=
     hQside N hδ hk hcenter hscale (r := 2 * A / sq) (by positivity)
       (hcpt 2 (by norm_num) (by norm_num)) hbase
@@ -300,7 +300,7 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
     (by positivity) (hcpt (7 / 4) (by norm_num) (by norm_num))
   have hlt23 : ENNReal.ofReal (2 * A / sq) < ENNReal.ofReal (3 * A / sq) :=
     (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
-      (div_lt_div_of_pos_right (by linarith) hsq)
+      (div_lt_div_of_pos_right (mul_lt_mul_of_pos_right (by norm_num) hA) hsq)
   have hupy := D.terminal.eventually_riemannianEDistOf_lt N.center y (hy ▸ hlt23)
   have hupz := D.terminal.eventually_riemannianEDistOf_lt N.center z (hz ▸ hlt23)
   have hscal : ∀ᶠ τ in 𝓝[<] D.endTime,
@@ -318,24 +318,24 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
   have hRτq : Rτ = metricScalarAt gτ N.center.val := rfl
   rw [← hRτq] at hs
   have hs1 := abs_lt.mp hs
-  have hRpos : 0 < Rτ := by linarith [hs1.1]
+  have hRpos : 0 < Rτ := by linarith only [hs1.1, hq]
   set sR := Real.sqrt Rτ with hsR
   have hsR : 0 < sR := Real.sqrt_pos.mpr hRpos
   have hsRlo : 9 / 10 * sq ≤ sR :=
-    (Real.le_sqrt (by positivity) hRpos.le).mpr (by nlinarith [hs1.1])
+    (Real.le_sqrt (by positivity) hRpos.le).mpr (by nlinarith only [hs1.1, hsq2, hq])
   have hsRhi : sR ≤ 4 / 3 * sq :=
-    Real.sqrt_le_iff.mpr ⟨by positivity, by nlinarith [hs1.2]⟩
+    Real.sqrt_le_iff.mpr ⟨by positivity, by nlinarith only [hs1.2, hsq2, hq]⟩
   have hr19 : 4 * A / sR ≤ 16 * (19 / 4 * A / sq) / 17 := by
     rw [show 16 * (19 / 4 * A / sq) / 17 = 76 * A / (17 * sq) by field_simp; ring,
       div_le_div_iff₀ hsR (by positivity)]
-    nlinarith
+    nlinarith only [mul_le_mul_of_nonneg_left hsRlo hA.le, mul_pos hA hsq]
   have hr7 : A / sR ≤ 16 * (7 / 4 * A / sq) / 17 := by
     rw [show 16 * (7 / 4 * A / sq) / 17 = 28 * A / (17 * sq) by field_simp; ring,
       div_le_div_iff₀ hsR (by positivity)]
-    nlinarith
+    nlinarith only [mul_le_mul_of_nonneg_left hsRlo hA.le, mul_pos hA hsq]
   have hr3 : 3 * A / sq ≤ 4 * A / sR := by
     rw [div_le_div_iff₀ hsq hsR]
-    nlinarith
+    nlinarith only [mul_le_mul_of_nonneg_left hsRhi hA.le]
   have hcover : riemannianBallOf gτ N.center.val (4 * A / sR) \
       nk.map '' (univ ×ˢ ({0} : Set ℝ)) ⊆ Subtype.val '' U ∪ Subtype.val '' V := by
     rintro w ⟨hwB, hwS⟩
@@ -361,7 +361,8 @@ theorem exists_strongNeck_threshold_of_horn_point_at_slice
     rw [Subtype.val_injective hww] at hw'
     change riemannianEDistOf D.terminal.metric N.center w ≤ _ at hw'
     rw [hw, ENNReal.ofReal_le_ofReal_iff (by positivity)] at hw'
-    exact absurd hw' (not_le.mpr (div_lt_div_of_pos_right (by linarith) hsq))
+    exact absurd hw' (not_le.mpr
+      (div_lt_div_of_pos_right (mul_lt_mul_of_pos_right (by norm_num) hA) hsq))
   have hup3 : ENNReal.ofReal (3 * A / sq) ≤ ENNReal.ofReal (4 * A / sR) :=
     ENNReal.ofReal_le_ofReal hr3
   exact hthr D.stage D.startTime D.endTime D.slab N.center.val τ hτ hQτ hwin hpinch hnc nk

@@ -679,17 +679,21 @@ theorem cutComparisonHomeomorph_seam_of_collars (T : TorusPresentation W)
     T.cutComparisonHomeomorph D F hrel (T.seam k (t, s)) = D.seam (e k) (A k t, s) := by
   have hs1 : |s| < 1 := lt_of_lt_of_le hs hδ
   by_cases hpos : 0 ≤ s
-  · rw [T.seam_positive k t s hpos (lt_of_le_of_lt (le_abs_self s) hs1),
-      D.seam_positive (e k) (A k t) s hpos (lt_of_le_of_lt (le_abs_self s) hs1)]
-    change T.cutComparisonHomeomorph D F hrel (T.cutMap _) = D.cutMap _
-    rw [T.cutComparisonHomeomorph_cutMap,
-      hr k t s hpos (lt_of_le_of_lt (le_abs_self s) hs)]
+  · exact (congrArg (T.cutComparisonHomeomorph D F hrel)
+      (T.seam_positive k t s hpos (lt_of_le_of_lt (le_abs_self s) hs1))).trans
+      ((T.cutComparisonHomeomorph_cutMap D F hrel _).trans
+        ((congrArg D.cutMap (hr k t s hpos
+          (lt_of_le_of_lt (le_abs_self s) hs))).trans
+          (D.seam_positive (e k) (A k t) s hpos
+            (lt_of_le_of_lt (le_abs_self s) hs1)).symm))
   · have hneg : s ≤ 0 := le_of_not_ge hpos
     have hslo : -1 < s := (abs_lt.mp hs1).1
-    rw [T.seam_negative k t s hneg hslo, D.seam_negative (e k) (A k t) s hneg hslo]
-    change T.cutComparisonHomeomorph D F hrel (T.cutMap _) = D.cutMap _
-    rw [T.cutComparisonHomeomorph_cutMap,
-      hl k t (-s) (neg_nonneg.mpr hneg) (lt_of_le_of_lt (neg_le_abs s) hs)]
+    exact (congrArg (T.cutComparisonHomeomorph D F hrel)
+      (T.seam_negative k t s hneg hslo)).trans
+      ((T.cutComparisonHomeomorph_cutMap D F hrel _).trans
+        ((congrArg D.cutMap (hl k t (-s) (neg_nonneg.mpr hneg)
+          (lt_of_le_of_lt (neg_le_abs s) hs))).trans
+          (D.seam_negative (e k) (A k t) s hneg hslo).symm))
 
 def cutComparisonDiffeomorph_of_seamGerms (T : TorusPresentation W)
     (D : TorusPresentation W')

@@ -293,6 +293,9 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
                     BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))).starProjection
                     ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
                       (cgpQ2Tags P.toLocalChartFamily P.zero)) q w) = k := by
+  have h78 : (7 : ℝ) * Δ ≤ 8 * Δ :=
+    mul_le_mul_of_nonneg_right (by norm_num : (7 : ℝ) ≤ 8)
+      ((by norm_num : (0 : ℝ) ≤ 1).trans hΔ)
   obtain ⟨Lc, η₀, hLc, hη₀, hcov⟩ := egp07_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
@@ -332,8 +335,7 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
   refine ⟨plane, ?_, ?_, ?_⟩
   · intro x hx
     rw [hplane x hx]
-    have hm := hmod (jx x hx).1 (hmem (jx x hx))
-    obtain ⟨-, -, -, hlow, -⟩ := hm
+    have hlow := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.1
     refine finrank_range_KC5 _ fun z => ?_
     have h := hlow (P.edge.coord (jx x hx).1 (qx x hx)) z
     rwa [Real.norm_eq_abs] at h
@@ -343,8 +345,7 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
       image_mono (fc27EdgeSet_mono P.toLocalChartFamily (by linarith only [hΔ]) (by norm_num)) hx
     have hp' := hselect x hx8
     obtain ⟨hq100, hη7, ht7, hqx⟩ := hjq x hx
-    have hm := hmod (jx x hx).1 (hmem (jx x hx))
-    obtain ⟨-, -, -, -, -, -, -, hcovc⟩ := hm
+    have hcovc := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.2.2.2.2
     have h := hcovc (qx x hx) hq100 hη7 ht7 (select x) (hp'.trans hqx.symm)
     rw [hqx] at h
     rw [hplane x hx]
@@ -358,11 +359,9 @@ theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
     refine ⟨jx x hx, fderiv ℝ (egpModelGraph P.toLocalChartFamily P.zero (jx x hx).1
       (sgn (jx x hx).1 (hmem (jx x hx))) (c (jx x hx).1 (hmem (jx x hx))))
       (P.edge.coord (jx x hx).1 (qx x hx)), hplane x hx, fun q hq => ?_⟩
-    have hm := hmod (jx x hx).1 (hmem (jx x hx))
-    obtain ⟨-, -, -, -, -, -, hrank, -⟩ := hm
-    have h := hrank (qx x hx) hq100 (by linarith only [hη7, hΔ]) (by linarith only [ht7, hΔ]) q (hq.trans hqx.symm)
-    obtain ⟨-, h1, h2, h3, h4⟩ := h
-    exact ⟨h1, h2, h3, h4⟩
+    have hrank := (hmod (jx x hx).1 (hmem (jx x hx))).2.2.2.2.2.2.1
+    exact (hrank (qx x hx) hq100 (hη7.trans h78) (ht7.trans h78) q
+      (hq.trans hqx.symm)).2
 
 /-- **Consumer: CFS08 on FC27's edge cloud with EGP07's planes** (the edge analogue of
 `sgp06_slim_coherence_C14`). On the final family, for every selection of preimages over `S̃₂`, every

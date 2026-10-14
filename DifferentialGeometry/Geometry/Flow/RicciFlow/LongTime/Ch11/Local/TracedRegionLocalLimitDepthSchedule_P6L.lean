@@ -290,8 +290,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     linarith
   have hc (k : ℕ) : 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k := mul_pos (hβ0 k) (hτ k)
   have hcτ (k : ℕ) : ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k < τ k := by
-    have := hτ k
-    nlinarith [hβ1 k]
+    exact (mul_lt_mul_of_pos_right (hβ1 k) (hτ k)).trans_eq (one_mul _)
   choose K hK0 hKev using htraced
   have hex : ∀ k n, ∃ (Wk : Opens (X.obj n).M) (g : ℝ → SmoothRiemannianMetric ThreeModel Wk),
       (H n).isTracedRegion (t n) (y n) (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n)) (τ k / R n)
@@ -333,7 +332,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
         W k n := by
     intro k
     filter_upwards [hsurv k] with n hn
-    exact hsubW k n hn (by push_cast; linarith)
+    exact hsubW k n hn (by push_cast; linarith only [])
   have hsolτ : ∀ k : ℕ, ∀ᶠ n in atTop, IsSolutionOn ({ base.metric := h k n } :
       SolutionOn (I := ThreeModel) (M := W k n)
         (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le))) := by
@@ -405,7 +404,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     have hc0 : 0 < c := hc k
     filter_upwards [hsurv k, Perelman.exists_forall_rescalePinchingFunction_le_of_tendsto hPhi
       hRlim ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * |K k|) (1 / (2 * c))
-      (one_div_pos.mpr (by linarith)), hpinchW k] with n hn hδ hpw s hs x u
+      (one_div_pos.mpr (by linarith only [hc0])), hpinchW k] with n hn hδ hpw s hs x u
     have hsk : -τ k < s := lt_of_lt_of_le (neg_lt_neg (hcτ k)) hs.1
     let S : SolutionOn (I := ThreeModel) (M := W k n)
         (RealTimeInterval.closed (-τ k) 0 (neg_nonpos.mpr (hτ k).le)) :=
@@ -414,7 +413,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     have hRic : ∀ q ∈ Ioo s 0, -(1 / c) * (S.base.metric q).inner x u u ≤
         S.ricciAt q x (vec2 u u) := by
       intro q hq
-      have hqθ : q ∈ Icc (-τ k) 0 := ⟨by linarith [hq.1], hq.2.le⟩
+      have hqθ : q ∈ Icc (-τ k) 0 := ⟨by linarith only [hq.1, hsk], hq.2.le⟩
       have hscal := hpw q hqθ x
       have hric := neg_two_mul_inner_le_metricRicciAt_of_curvatureOperatorLowerBoundAt
         (h k n q) x hscal u
@@ -428,16 +427,17 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
           -(2 * Perelman.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) *
             (h k n q).inner x u u := by
         rw [← hδeq]
-        exact mul_le_mul_of_nonneg_right (by linarith) hn0
+        exact mul_le_mul_of_nonneg_right (by linarith only [hle]) hn0
       exact hmono.trans hric
     have hB2 := metric_inner_le_exp_mul_of_ricci_lower_bound S hS hs.2
-      (fun r hr => ⟨by linarith [hr.1], hr.2⟩) (fun r hr => ⟨by linarith [hr.1], hr.2⟩) x u hRic
+      (fun r hr => ⟨by linarith only [hr.1, hsk], hr.2⟩)
+      (fun r hr => ⟨by linarith only [hr.1, hsk], hr.2⟩) x u hRic
     refine hB2.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_)
       (metric_inner_self_nonneg _ _ _))
-    have hs1 : -s ≤ c := by linarith [hs.1]
+    have hs1 : -s ≤ c := by linarith only [hs.1]
     rw [show 2 * (1 / c) * (0 - s) = 2 * (-s / c) by ring]
     have : -s / c ≤ 1 := (div_le_one hc0).mpr hs1
-    linarith
+    linarith only [this]
   have hjetsB (k : ℕ) := exists_curvDerivNorm_bound_of_inner_window_P6L (K := K k) (hc k) (hcτ k)
     (by norm_num : (0 : ℝ) < 1 / 2)
   choose Bj hBj0 hBj using hjetsB
@@ -450,7 +450,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     let _ : SigmaCompactSpace (W k n) := isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen ThreeModel (W k n).isOpen)
     exact hBj k (h k n) (hn.2.1 (τ k) (hτ k).le le_rfl) (hn.2.2.2.1) hlow x
-      (hcptW k n hn x (by norm_num) (by positivity) hx (by push_cast; linarith)) m s hs
+      (hcptW k n hn x (by norm_num) (by positivity) hx (by push_cast; linarith only [])) m s hs
   have hjets : ∀ k m : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n in atTop,
       ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0, ∀ x : W k n,
         (x : (X.obj n).M) ∈
@@ -459,7 +459,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     intro k m
     refine ⟨Bj k m, hBj0 k m, ?_⟩
     filter_upwards [hjetsAt k] with n hn s hs x hx
-    exact hn m s hs x (riemannianClosedBallOf_mono _ _ (by push_cast; linarith) hx)
+    exact hn m s hs x (riemannianClosedBallOf_mono _ _ (by push_cast; linarith only []) hx)
   have hcompat : ∀ k l : ℕ, ∀ᶠ n in atTop,
       ∀ s ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0,
       s ∈ Icc (-(((l + 1 : ℕ) : ℝ) / ((l + 2 : ℕ) : ℝ) * τ l)) 0 →
@@ -526,7 +526,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     have hz' : z ∈ U := by
       change riemannianEDistOf (X.obj n).metric (X.obj n).basepoint (z : (X.obj n).M) <
         ENNReal.ofReal (((k + 2 : ℕ) : ℝ) + 1 / 4)
-      exact lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
+      exact lt_of_le_of_lt hz ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only []))
     have key := hL (fun s => (h k n s).restrictOpen U) hSU hjU σ hσ σ' hσ' ⟨z, hz'⟩ a ha
     rwa [metricDerivNorm_restrictOpen] at key
   have hscalW : ∀ k : ℕ, ∃ B : ℝ, ∀ᶠ n in atTop, ∀ s ∈ Icc (-τ k) 0,
@@ -552,7 +552,7 @@ theorem exists_local_pointed_flow_limits_of_depth_schedule_P6L
     intro k
     filter_upwards [hsurv k, hkappa ((k + 3 : ℕ) : ℝ) (τ k) (by positivity) (hτ k)] with n hn hkn
     intro σ hσ z r hr hrρ hsub hcpt hcurv
-    have hlow := (hsub ⟨le_rfl, by nlinarith⟩).1
+    have hlow := (hsub ⟨le_rfl, sub_le_self σ (sq_nonneg r)⟩).1
     obtain ⟨a, hat, ha, f, hf, hinj, hc, hlast, hp⟩ := hn.2.2.2.2.2
     refine ObservedHistory.volume_ball_ge_of_survivor_maps_of_traced_kappa_P6B (H n) (t n) (hR n)
       a hat ha f hf hinj hc hlast hp hκ.le ?_ hr hrρ hlow hσ.2 z hcpt hcurv

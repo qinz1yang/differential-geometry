@@ -80,12 +80,20 @@ private theorem s16h_real_aux (a b W U p c : ℝ) (hc : 0 < c) (hb : 0 ≤ b) (h
     (hU : c * b ≤ U) (hcs : p ^ 2 ≤ a * b) (hp : U = p) (hU0 : 0 ≤ U) (hW0 : 0 ≤ W) :
     U ≤ W / c ^ 2 := by
   subst hp
-  have h1 : (c * a) * (c * b) ≤ W * U := mul_le_mul hW hU (by positivity) hW0
-  have h4 : c ^ 2 * U ^ 2 ≤ W * U := by nlinarith
-  rw [le_div_iff₀ (by positivity)]
+  have h1 : (c * a) * (c * b) ≤ W * U := mul_le_mul hW hU (mul_nonneg hc.le hb) hW0
+  have h4 : c ^ 2 * U ^ 2 ≤ W * U := calc
+    c ^ 2 * U ^ 2 ≤ c ^ 2 * (a * b) := mul_le_mul_of_nonneg_left hcs (sq_nonneg c)
+    _ = (c * a) * (c * b) := by ring
+    _ ≤ W * U := h1
+  rw [le_div_iff₀ (sq_pos_of_pos hc)]
   rcases hU0.eq_or_lt with h0 | hpos
-  · rw [← h0]; nlinarith
-  · nlinarith
+  · rw [← h0, zero_mul]
+    exact hW0
+  · apply (mul_le_mul_iff_right₀ hpos).mp
+    calc
+      U * (U * c ^ 2) = c ^ 2 * U ^ 2 := by ring
+      _ ≤ W * U := h4
+      _ = U * W := mul_comm _ _
 
 /-- The Ricci endomorphism of the shrinking cylinder `cylFam v` (`v < 1`), restricted to any open
 piece, has norm `≤ (2 (1 - v))⁻¹`. -/
@@ -95,7 +103,7 @@ theorem ricciSharp_cylFam_norm_le_C12X {v : ℝ} (hv : v < 1)
     Real.sqrt (gRef.inner x (ricciSharp gRef x w) (ricciSharp gRef x w)) ≤
       (2 * (1 - v))⁻¹ * Real.sqrt (gRef.inner x w w) := by
   intro gRef
-  have hc : 0 < 2 * (1 - v) := by linarith
+  have hc : 0 < 2 * (1 - v) := mul_pos zero_lt_two (sub_pos.mpr hv)
   set u := ricciSharp gRef x w with hu
   have hUdef : gRef.inner x u u =
       (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 w.1 u.1 := by
@@ -109,18 +117,18 @@ theorem ricciSharp_cylFam_norm_le_C12X {v : ℝ} (hv : v < 1)
         y.2 * y.2 := fun y => PDE.RicciFlow.shrinkingCylinderMetric_inner hv x.1 y y
   have hcs := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
     (Geometry.roundMetric (E := ThreeSpace) (n := 2)) x.1.1 w.1 u.1
-  have ha := metric_inner_self_nonneg (Geometry.roundMetric (E := ThreeSpace) (n := 2))
-    x.1.1 w.1
   have hb := metric_inner_self_nonneg (Geometry.roundMetric (E := ThreeSpace) (n := 2))
     x.1.1 u.1
   have hW0 : 0 ≤ gRef.inner x w w := metric_inner_self_nonneg gRef x w
   have hU0 : 0 ≤ gRef.inner x u u := metric_inner_self_nonneg gRef x u
   have hW : 2 * (1 - v) * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 w.1 w.1
       ≤ gRef.inner x w w := by
-    rw [hinner]; nlinarith [mul_self_nonneg w.2]
+    rw [hinner w]
+    exact le_add_of_nonneg_right (mul_self_nonneg w.2)
   have hU : 2 * (1 - v) * (Geometry.roundMetric (E := ThreeSpace) (n := 2)).inner x.1.1 u.1 u.1
       ≤ gRef.inner x u u := by
-    rw [hinner]; nlinarith [mul_self_nonneg u.2]
+    rw [hinner u]
+    exact le_add_of_nonneg_right (mul_self_nonneg u.2)
   have hle := s16h_real_aux _ _ _ _ _ _ hc hb hW hU hcs hUdef hU0 hW0
   rw [Real.sqrt_le_left (by positivity), mul_pow, Real.sq_sqrt hW0, inv_pow]
   rw [div_eq_inv_mul] at hle

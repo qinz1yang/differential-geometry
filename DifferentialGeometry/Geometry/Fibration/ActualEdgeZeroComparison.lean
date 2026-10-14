@@ -167,6 +167,12 @@ theorem egp04_zero_lift_arith_KC3 {Δ b r A : ℝ} (hb : 0 < b) (h5b : 5 * b ≤
       400 * Δ - 4 * b + 7 * b / 4 < A := by
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
+private theorem zero_saturation_scale_mul_KC3 (R t d A : ℝ) (ht : t ≠ 0) :
+    R / t * (t / d * A) = R / d * A := by
+  simp only [div_eq_mul_inv]
+  calc R * t⁻¹ * (t * d⁻¹ * A) = R * (t⁻¹ * t) * d⁻¹ * A := by ring
+    _ = R * d⁻¹ * A := by rw [inv_mul_cancel₀ ht, mul_one]
+
 /-- **Step A of EGP04's zero block** (one point `x ∈ D_i` in LC73's closed shell of the zero ball
 at `k`, with (ER0) of sign `a₀`): there is ONE unit vector of `ρ(i)⁻² g` at `x` on which
 `s₀ dη₀ ≥ 1 − (ζ + F)` and `a₀ dη_i ≥ 1 − (σc + F)`, `F = (21b/4 + 2E)/(400Δ − 4b)`
@@ -190,7 +196,7 @@ theorem egp04_zero_saturation_KC3
         (P.zero.zero k hk).radius / ρ i * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v ∧
       1 - (σc + (3 * (7 * b / 4) + 2 * E) / (400 * Δ - 4 * b)) ≤
         a₀ * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x v := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := zero_lt_one.trans_le hΔ
   have hri := hρ i
   have hrx := hρ x
   have hE0 : 0 ≤ E := (abs_nonneg _).trans (hal i (mem_ball_self (by positivity))).le
@@ -204,9 +210,9 @@ theorem egp04_zero_saturation_KC3
     simpa only [one_div] using hbL
   have hbΔ : b * (1000 * (1000000 * Δ)) ≤ 1 := by
     rw [le_div_iff₀ (by positivity)] at hbL
-    linarith
+    exact hbL
   have hbb : b ≤ b * Δ := le_mul_of_one_le_right hb0.le hΔ
-  have hb1 : 5 * b ≤ Δ := by linarith
+  have hb1 : 5 * b ≤ Δ := by linarith only [hbΔ, hbb, hΔ]
   have hxiR : (ρ i)⁻¹ * dist x i < 20 * Δ := inv_mul_dist_lt_of_mem_ball_LC87 hri hx
   have habs : |a₀| = 1 := by rcases ha₀ with rfl | rfl <;> simp
   have h400 : |400 * Δ * a₀| = 400 * Δ := by
@@ -215,7 +221,7 @@ theorem egp04_zero_saturation_KC3
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) mBi i qi b ψ x (400 * Δ * a₀) (by
       change |400 * Δ * a₀| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b < b⁻¹
       rw [h400]
-      linarith)
+      linarith only [hxiR, hbinv, hb1, hΔ0])
   change (ρ i)⁻¹ * dist y i < |400 * Δ * a₀| + 2 * ((ρ i)⁻¹ * dist x i) + 5 * b at hyR
   change abs ((ρ i)⁻¹ * dist x y - |400 * Δ * a₀|) < 3 * b at hyd
   rw [hψx, hψx] at hyu
@@ -223,40 +229,48 @@ theorem egp04_zero_saturation_KC3
   -- the lift data in reference units
   obtain ⟨d, hd⟩ : ∃ d, d = dist x y := ⟨_, rfl⟩
   obtain ⟨r, hr⟩ : ∃ r, r = (ρ i)⁻¹ * d := ⟨_, rfl⟩
-  have hr1 : 400 * Δ - 3 * b < r := by rw [hr, hd]; linarith [(abs_lt.mp hyd).1]
-  have hr2 : r < 400 * Δ + 3 * b := by rw [hr, hd]; linarith [(abs_lt.mp hyd).2]
-  have hdeq : d = ρ i * r := by rw [hr]; field_simp
+  have hr1 : 400 * Δ - 3 * b < r := by rw [hr, hd]; linarith only [(abs_lt.mp hyd).1]
+  have hr2 : r < 400 * Δ + 3 * b := by rw [hr, hd]; linarith only [(abs_lt.mp hyd).2]
+  have hdeq : d = ρ i * r := by
+    rw [hr, ← mul_assoc, mul_inv_cancel₀ hri.ne', one_mul]
   have hA : 400 * Δ - 2 * b < a₀ * (egpRaw P.edge i y - egpRaw P.edge i x) := by
     have h := abs_lt.mp hyu
     rcases ha₀ with rfl | rfl
-    · linarith [h.1]
-    · linarith [h.2]
+    · linarith only [h.1]
+    · linarith only [h.2]
   obtain ⟨hD, hD1, hD2, hV⟩ := egp04_zero_lift_arith_KC3 hb0 hb1 hr1 hr2 hA
   -- the domains of the two original tests and of (ER0)
-  have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by linarith
+  have hyiR : (ρ i)⁻¹ * dist y i < 441 * Δ := by
+    linarith only [hyR, hxiR, hb1]
   have hyi : dist y i < 441 * Δ * ρ i := by
     rw [inv_mul_lt_iff₀ hri] at hyiR
-    linarith
+    linarith only [hyiR]
   have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
   have hxi : dist x i < 20 * Δ * ρ i := hx
-  have hx100 : x ∈ ball i (100 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hx600 : x ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hy1000 : y ∈ ball i (1000 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hy600 : y ∈ ball i (600 * Δ * ρ i) := mem_ball.mpr (by linarith)
-  have hrd : 399 * Δ < r := by linarith
+  have hx100 : x ∈ ball i (100 * Δ * ρ i) :=
+    mem_ball.mpr (by linarith only [hxi, hΔρi])
+  have hx600 : x ∈ ball i (600 * Δ * ρ i) :=
+    mem_ball.mpr (by linarith only [hxi, hΔρi])
+  have hy1000 : y ∈ ball i (1000 * Δ * ρ i) :=
+    mem_ball.mpr (by linarith only [hyi, hΔρi])
+  have hy600 : y ∈ ball i (600 * Δ * ρ i) :=
+    mem_ball.mpr (by linarith only [hyi, hΔρi])
+  have hrd : 399 * Δ < r := by linarith only [hr1, hb1, hΔ0]
   have hρΔ : ρ i ≤ Δ * ρ i := le_mul_of_one_le_left hri.le hΔ
   have hd399 : 399 * Δ * ρ i < d := by
     rw [hdeq]
     have h := mul_lt_mul_of_pos_left hrd hri
     linarith only [h]
-  have hsep : 100 * Δ * ρ i < dist x y := by rw [← hd]; linarith
+  have hsep : 100 * Δ * ρ i < dist x y := by
+    rw [← hd]
+    linarith only [hd399, hΔρi]
   -- one minimizing segment and the two original tests along it
   obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_SGP2 g hmetric x y
   have Ti := P.edge.test_phys_KC3 hi hx100 hy1000 hsep hvv (hgeo (ρ i) hri)
   rw [← hd, ← hr] at Ti
   have hσc0 : 0 < σc := by
     have h0 := (abs_nonneg _).trans_lt Ti
-    have hr0 : 0 < r := by linarith
+    have hr0 : 0 < r := hD.trans hD1
     exact pos_of_mul_pos_left h0 hr0.le
   have hρd : ρ x < dist x y := by
     rw [← hd]
@@ -266,7 +280,7 @@ theorem egp04_zero_saturation_KC3
     simpa only [one_div] using hζL
   have hdζ : dist x y < ζ⁻¹ * ρ x := by
     rw [← hd, hdeq]
-    have h1' : ρ i * r < ρ i * (401 * Δ) := mul_lt_mul_of_pos_left (by linarith) hri
+    have h1' : ρ i * r < ρ i * (401 * Δ) := mul_lt_mul_of_pos_left (by linarith only [hr2, hb1, hΔ0]) hri
     have h2' : (1000 * (1000000 * Δ)) * (99 / 100 * ρ i) ≤ ζ⁻¹ * ρ x :=
       mul_le_mul hζinv hρx1.le (by positivity) (by positivity)
     linarith only [h1', h2', hΔρi]
@@ -290,16 +304,18 @@ theorem egp04_zero_saturation_KC3
   have hd0 : 0 < d := by linarith only [hd399, hΔρi]
   refine ⟨hb0, hE0, hσc0, (ρ i / d) • v, ?_, ?_, ?_⟩
   · rw [gInner_smul_self, hvv, ← hd]
-    field_simp
-  · rw [map_smul, smul_eq_mul]
+    field_simp [hri.ne', hd0.ne']
+  · rw [map_smul (mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x) (ρ i / d) v,
+      smul_eq_mul]
     have he : (P.zero.zero k hk).radius / ρ i *
         (ρ i / d * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v) =
-        (P.zero.zero k hk).radius / d * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v := by
-      field_simp
+        (P.zero.zero k hk).radius / d * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x v :=
+      zero_saturation_scale_mul_KC3 _ _ _ _ hri.ne'
     rw [he]
     exact hl0
-  · rw [map_smul, smul_eq_mul]
-    have hcr : ρ i / d = r⁻¹ := by rw [hr]; field_simp
+  · rw [map_smul (mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x) (ρ i / d) v, smul_eq_mul]
+    have hcr : ρ i / d = r⁻¹ := by
+      rw [hr, mul_inv_rev, inv_inv, mul_comm, ← div_eq_mul_inv]
     rw [hcr]
     exact hli
 

@@ -238,7 +238,7 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrier
   have instNZ_LPA02 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   obtain ⟨δ, hδ0, hδ1, hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
-  have hε1 : ε < 1 := by linarith
+  have hε1 : ε < 1 := by linarith only [hε64]
   -- the LC58 kernel on the pairs `(p, r)` with `0 < r ≤ 2 r_p(w')`
   obtain ⟨V, hTV, α₀, hGC⟩ := exists_uniform_scale_interval_of_eventual_witnesses
     (X := fun i => {pr : X i × ℝ //
@@ -412,8 +412,8 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrier
                 ∃ kB : ContMDiffRiemannianMetric (𝓡 2) nB E2 (TangentSpace (𝓡 2) : B → Type _),
                   ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x), 0 ≤ kB.sectionalCurvature x u₁ u₂) := by
         rcases hcar with ⟨hcNs, hdiam⟩ | ⟨u, hclosed, hcases⟩
-        · refine ⟨fun _ => 0, 10 * R₃, by positivity, fun R hR hRR => ?_, Or.inl ⟨hcNs, fun _ => rfl⟩⟩
-          filter_upwards [hdiam, h3 R (by linarith)] with j hj h3j ηs eη heη hηs ρ hρ
+        · refine ⟨fun _ => 0, 10 * R₃, mul_pos (by norm_num) hR₃, fun R hR hRR => ?_, Or.inl ⟨hcNs, fun _ => rfl⟩⟩
+          filter_upwards [hdiam, h3 R (by linarith only [hR₃, hRR])] with j hj h3j ηs eη heη hηs ρ hρ
           obtain ⟨Ψ, hΨs, hΨt⟩ := h3j (1 / 5) ⟨le_rfl, by norm_num⟩
           have hsrc : Ψ.source = univ := by
             rw [hΨs]
@@ -422,7 +422,7 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrier
             have h1 : ((z (k j)).1.2)⁻¹ * dist (z (k j)).1.1 x < R₃ := hj x
             change ((z (k j)).1.2)⁻¹ * dist x (z (k j)).1.1 < 1 / 5 * R
             rw [dist_comm]
-            linarith
+            linarith only [h1, hRR, hR₃]
           have hsub : {x | ηs x ≤ ρ} = univ := by
             apply eq_univ_of_forall
             intro x
@@ -434,10 +434,10 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrier
                     mul_lt_mul_of_pos_left h1 (inv_pos.mpr hR)
                 _ ≤ 1 / 10 := by
                   rw [inv_mul_le_iff₀ hR]
-                  linarith
+                  linarith only [hRR]
             have h4 := (abs_lt.mp h2).2
             change ηs x ≤ ρ
-            linarith [hρ.1]
+            linarith only [h4, h3', heη, hρ.1]
           refine ⟨1, one_pos, Ψ, by rw [hsub, hsrc], ?_⟩
           rw [hsub, ← hsrc, Ψ.toPartialEquiv.image_source_eq_target, hΨt]
           exact (eq_univ_of_forall fun y => show (0 : ℝ) ≤ 1 by norm_num).symm
@@ -463,7 +463,7 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrier
         dist x (z (k j)).1.1 < ρ' * (max (max R₀ R₄) (max R₃ T) * (z (k j)).1.2)
       rw [inv_mul_lt_iff₀ (z (k j)).2.1]
       have hcomm : (z (k j)).1.2 * (ρ' * max (max R₀ R₄) (max R₃ T)) =
-          ρ' * (max (max R₀ R₄) (max R₃ T) * (z (k j)).1.2) := by ring
+          ρ' * (max (max R₀ R₄) (max R₃ T) * (z (k j)).1.2) := by ac_rfl
       rw [hcomm])
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   filter_upwards [eventually_gt_atTop α₀,
@@ -478,19 +478,19 @@ theorem lpa02_uniform_joint_zero_witnesses_withCarrier
       SectionalBoundedBelowAt (g i) y (-((1 / 60) ^ 2 * (s * r)⁻¹ ^ 2)) := by
     intro y hy
     have hsV : s ≤ V := hsI.2
-    have hαs : 1600 * s < α i := by linarith
+    have hαs : 1600 * s < α i := by linarith only [hsV, hαV]
     have hy' : y ∈ riemannianBallOf (normalizedCenterMetric (g i) r hr) p (α i / 4) := by
       change riemannianEDistOf (normalizedCenterMetric (g i) r hr) p y < ENNReal.ofReal (α i / 4)
       rw [riemannianEDistOf_normalizedCenterMetric (g i) (hmetric i) hr, MetricSpace.rescale_dist]
       have hd : dist p y < 400 * (s * r) := by rw [dist_comm]; exact Metric.mem_ball.mp hy
       have hlt : r⁻¹ * dist p y < α i / 4 := by
         rw [inv_mul_lt_iff₀ hr]
-        nlinarith
-      exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hlt
+        nlinarith only [hd, hαs, hr]
+      exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hαs, hs])).mpr hlt
     have h := (hdata.2.2.2 p r hr hrv).2.2.1 y hy'
     rw [normalizedCenterMetric_eq_scaleMetric, sectionalBoundedBelowAt_scaleMetric_iff] at h
     refine h.mono ?_
-    have h60 : 60 * s ≤ α i / 4 := by linarith
+    have h60 : 60 * s ≤ α i / 4 := by linarith only [hαs, hs]
     have hsq : ((α i / 4) ^ 2)⁻¹ ≤ ((60 * s) ^ 2)⁻¹ :=
       inv_anti₀ (by positivity) (pow_le_pow_left₀ (by positivity) h60 2)
     have hid : (1 / 60) ^ 2 * (s * r)⁻¹ ^ 2 = ((60 * s) ^ 2)⁻¹ * r⁻¹ ^ 2 := by

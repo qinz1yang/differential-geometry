@@ -343,20 +343,22 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
     S.exists_surgery_with_retained_raw_caps hS εcut Dcut mcut W hshift hoffset
       hdrop a₀ initialControl
   refine ⟨F, q, κ, records, ⟨hQuality, hRaw⟩, ?_⟩
-  choose block hBlock nativeIndex hCountLo hCountHi hIndex hBirth hBirthBand
-    hPresentation hDelta hRawRadius hRawOrder hRawAccuracy hCap using hRaw
+  choose block hBlock nativeIndex hNativeSpec using hRaw
+  have hBirth (n : ℕ) (j : Fin (F.tower.history n).eventCount) :=
+    (hNativeSpec n j).2.2.2.1
+  have hBirthBand (n : ℕ) (j : Fin (F.tower.history n).eventCount) :=
+    (hNativeSpec n j).2.2.2.2.1
   refine ⟨block, ?_, ?_, ?_⟩
   · intro n j
-    exact ⟨hBlock n j, nativeIndex n j, hIndex n j, hBirth n j, hBirthBand n j⟩
+    exact ⟨hBlock n j, nativeIndex n j, (hNativeSpec n j).2.2.1,
+      hBirth n j, hBirthBand n j⟩
   · intro n j
-    exact ⟨hBlock n j, nativeIndex n j, hCountLo n j, hCountHi n j,
-      hIndex n j, hBirth n j, hBirthBand n j, hPresentation n j, hDelta n j,
-      hRawRadius n j, hRawOrder n j, hRawAccuracy n j, hCap n j⟩
+    exact ⟨hBlock n j, nativeIndex n j, hNativeSpec n j⟩
   have hForward := hQuality.2.2.2.2.1
   have hDerivative := hQuality.2.2.2.2.2
-  obtain ⟨_hTower, _hDistance, _hStatic, _hκpos, _hκanti, hδanti, hRadiusAnti,
-    hParameters, _hRecords, _hCanonical, _hWindows, _hNoncollapsed, _hPrefix,
-    _hDecay, _hRecent⟩ := hQuality.1
+  have hδanti := hQuality.1.2.2.2.2.2.1
+  have hRadiusAnti := hQuality.1.2.2.2.2.2.2.1
+  have hParameters := hQuality.1.2.2.2.2.2.2.2.1
   have hRadiusZero : q.neckRadius 0 ≤ 1 := by
     calc
       q.neckRadius 0 = (S.observation 0).parameters.neckRadius 0 :=
@@ -377,15 +379,14 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
     have hbirth : H.time i.succ ≤ t.val :=
       (H.time_strictMono.monotone hl).trans (H.activeStage_time_le t)
     have hrecent : t.val / 2 < H.time i.succ := by
-      nlinarith [sq_nonneg r]
-    have htwo : t.val ≤ 2 * H.time i.succ := by linarith
+      nlinarith only [hsmall, hhalf, hstart, sq_nonneg r]
+    have htwo : t.val ≤ 2 * H.time i.succ := by linarith only [hrecent]
     have hEntry := hForward (block n i) (nativeIndex n i)
-    dsimp only at hEntry
     have hEntryRadius := hEntry.2.2.2.1
     have hEntryAccuracy := hEntry.2.2.2.2.1
     rw [← hBirth n i] at hEntryRadius hEntryAccuracy
     have hAb : A < 12 * (3 : ℝ) ^ (block n i) :=
-      hEntryAccuracy A (by linarith) (hAccuracy _ ⟨hrecent.le, hbirth⟩)
+      hEntryAccuracy A (zero_lt_one.trans_le hA) (hAccuracy _ ⟨hrecent.le, hbirth⟩)
     have hReserve : rNext (block n i) ≤ q.neckRadius t.val := by
       rw [← (hrNext (block n i)).2]
       exact hEntryRadius t.val ⟨hbirth, htwo⟩
@@ -403,7 +404,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
   change εcut (block n i) = req.1 ∧ Dcut (block n i) = req.2.1 ∧
     mcut (block n i) = req.2.2.1 ∧ S.accuracy (block n i) ≤ req.2.2.2 at hReq
   have hδNode : q.delta (H.time i.succ) ≤ req.2.2.2 :=
-    (hDelta n i).le.trans hReq.2.2.2
+    (hNativeSpec n i).2.2.2.2.2.2.1.le.trans hReq.2.2.2
   have hRadius : q.neckRadius (H.time i.succ) ≤ nodeRho i :=
     (hRadiusAnti (by norm_num) (H.time_nonneg i.succ) (H.time_nonneg i.succ)).trans hRadiusZero
   refine ⟨hE, hR, hQ, by norm_num, hClock, hPoleBall.mono_radius H hR hRTest,
@@ -416,25 +417,22 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
   · intro j hij _ y s hs hsT hscalar
     have hOffset : (S.state (block n i + 1)).offset ≤ j.val := by
       rw [hoffset]
-      have hcount := hCountLo n i
-      have hval : i.succ.val ≤ j.val := hij
-      simp only [Fin.val_succ] at hval
-      omega
+      have hval : i.val + 1 ≤ j.val := hij
+      exact (hNativeSpec n i).1.trans ((Nat.le_succ i.val).trans hval)
     have hscalar' : ((S.state (block n i + 1)).radius ^ 2)⁻¹ <
         metricScalarAt (H.stageMetric j s) y := by
       rw [(hrNext (block n i)).2]
       exact hscalar
     exact hDerivative (block n i) n j hOffset y s hs (hsT.trans_lt hBand) hscalar'
   · intro b'
-    obtain ⟨_b, raw, _hLabel, hCanonical, _hDelta, _hOrder, _hNeck, _hWitness,
-      _hOutput, _hMetric, _hInclusion, _hCap, _hRetained, _hCollapse,
-      _hWindowMetric, _hWindowPoints, hScale, _hRemaining⟩ := hCap n i b'
+    obtain ⟨_b, raw, hCapSpec⟩ := (hNativeSpec n i).2.2.2.2.2.2.2.2.2.2 b'
     exact ⟨(W (block n i)).fineParameters.modelRadius,
       (W (block n i)).fineParameters.modelAccuracy,
       (W (block n i)).fineParameters.modelOrder, raw,
-      hReq.2.1.symm.le.trans (hRawRadius n i),
-      hReq.2.2.1.symm.le.trans (hRawOrder n i),
-      (hRawAccuracy n i).trans hReq.1.le, hCanonical, hScale⟩
+      hReq.2.1.symm.le.trans (hNativeSpec n i).2.2.2.2.2.2.2.1,
+      hReq.2.2.1.symm.le.trans (hNativeSpec n i).2.2.2.2.2.2.2.2.1,
+      (hNativeSpec n i).2.2.2.2.2.2.2.2.2.1.trans hReq.1.le, hCapSpec.2.1,
+      hCapSpec.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
 
 /-- Recover the original crossed-event interface from the same closed-start
 selection without choosing another surgery, block, or raw cap. -/

@@ -246,8 +246,24 @@ theorem lpa05_selected_zero_packets_capped_FAMZ
       hcone, Ns, tNs, cNs, hNs, hhom, uc, hbuf, hKL, ⟨F, -, hF⟩, hball, -⟩ := hWs p
     exact ⟨N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o, hRCD, hCp,
       hcone, Ns, tNs, cNs, hNs, hhom, hbuf, hKL, ⟨F, hF⟩, hball⟩
-  choose N mN cN hMN G q hprop hconn hRiem hsecG hfour hseg C mC o hRCD hCp hcone Ns tNs
-    cNs hNs hhom u hbuf hKL hη hball hcases using fun p => hWs p
+  choose N mN cN hMN G q hmodelData using hWs
+  have hprop := fun p => (hmodelData p).1
+  have hconn := fun p => (hmodelData p).2.1
+  have hRiem := fun p => (hmodelData p).2.2.1
+  have hsecG := fun p => (hmodelData p).2.2.2.1
+  have hfour := fun p => (hmodelData p).2.2.2.2.1
+  have hseg := fun p => (hmodelData p).2.2.2.2.2.1
+  choose C mC o hconeData using fun p => (hmodelData p).2.2.2.2.2.2
+  have hRCD := fun p => (hconeData p).1
+  have hCp := fun p => (hconeData p).2.1
+  have hcone := fun p => (hconeData p).2.2.1
+  choose Ns tNs cNs hNs hhom u hradialData using fun p => (hconeData p).2.2.2
+  have hbuf := fun p => (hradialData p).1
+  have hKL := fun p => (hradialData p).2.1
+  have hη := fun p => (hradialData p).2.2.1
+  have hball := fun p => (hradialData p).2.2.2.1
+  have hcases := fun p => (hradialData p).2.2.2.2
+  clear hW hi hmodelData hconeData hradialData
   -- the radial functions and their smooth open sets, fixed once at every point
   let r : X i → ℝ := fun p => s p * ρ p
   have hr : ∀ p, 0 < r p := fun p => mul_pos (hs p) (hρ p)

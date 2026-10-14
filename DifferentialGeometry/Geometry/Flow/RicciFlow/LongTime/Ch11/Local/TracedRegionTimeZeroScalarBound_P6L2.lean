@@ -46,7 +46,7 @@ private theorem closedBall_one_subset_of_ball_eq_P6L2 {M : Type*} [TopologicalSp
     _ = ENNReal.ofReal (((k + 1 : ℕ) : ℝ) + 1) :=
         (ENNReal.ofReal_add (by positivity) (by norm_num)).symm
     _ < ENNReal.ofReal ((k + 3 : ℕ) : ℝ) :=
-        (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith)
+        (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by push_cast; linarith only [])
 
 section LimitPullback
 
@@ -80,8 +80,9 @@ private theorem eventually_scalar_le_on_ball_of_limit_scalar_le_P6L2
   filter_upwards [hballI, eventually_ge_atTop k0] with i hi hik
   intro x hx
   have hx' : x ∈ riemannianBallOf (X.obj (f i)).metric (F.map i P.basepoint) A := by
-    convert hx using 2
-    exact F.basepoint_map i
+    have hb : F.map i P.basepoint = (X.obj (f i)).basepoint := F.basepoint_map i
+    rw [hb]
+    exact hx
   obtain ⟨w, hw, hwx⟩ := hi.2 hx'
   have hsc := (hk0 i hik).2 w hw
   rw [hwx] at hsc
@@ -103,6 +104,43 @@ attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.to
   CheegerGromovCompactness.PointedRiemannianManifold.smooth
   CheegerGromovCompactness.PointedRiemannianManifold.t2
   CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
+
+private theorem depth_schedule_fraction_bounds_P6L2 (k : ℕ) :
+    0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) ∧
+      ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) ≤ 1 := by
+  have hden : (0 : ℝ) < ((k + 2 : ℕ) : ℝ) := by positivity
+  refine ⟨div_pos (by positivity) hden, (div_le_one hden).mpr ?_⟩
+  exact Nat.cast_le.mpr (Nat.add_le_add_left (by decide : 1 ≤ 2) k)
+
+private theorem finite_exceptional_normalized_times_P6L2 {ι : Type*} [Finite ι]
+    (T Q : ℝ) (hQ : 0 < Q) (events : ι → ℝ) :
+    ((Iic 0 ∩ ({s | T ≤ T + s / Q} ∪ {s | ∃ i, T + s / Q = events i})) \
+      Icc (-(0 : ℝ)) 0).Finite := by
+  refine (Set.finite_range fun i => Q * (events i - T)).subset ?_
+  rintro s ⟨⟨hs0, hs⟩, hsI⟩
+  have hs0 : s ≤ 0 := hs0
+  rcases hs with hs | ⟨i, hi⟩
+  · refine absurd ⟨?_, hs0⟩ hsI
+    have hs1 : T ≤ T + s / Q := hs
+    have hsQ : 0 ≤ s / Q := by linarith only [hs1]
+    have hsn : 0 ≤ s := by
+      by_contra hneg
+      exact (not_lt_of_ge hsQ) (div_neg_of_neg_of_pos (not_le.mp hneg) hQ)
+    linarith only [hsn]
+  · refine ⟨i, ?_⟩
+    have : s / Q = events i - T := by linarith only [hi]
+    change Q * (events i - T) = s
+    rw [← this, mul_div_assoc']
+    exact mul_div_cancel_left₀ s hQ.ne'
+
+private theorem neck_slice_accuracy_bounds_P6L2 {η : ℝ} (hη : 0 < η) :
+    0 < min (η / 2) (1 / 44) ∧ 2 * min (η / 2) (1 / 44) ≤ η ∧
+      2 * min (η / 2) (1 / 44) < 1 / 11 := by
+  refine ⟨lt_min (div_pos hη (by norm_num)) (by norm_num), ?_, ?_⟩
+  · have hle : min (η / 2) (1 / 44) ≤ η / 2 := min_le_left _ _
+    linarith only [hle]
+  · have hle : min (η / 2) (1 / 44) ≤ (1 / 44 : ℝ) := min_le_right _ _
+    linarith only [hle]
 
 /-- **基点时刻一致曲率界（局部化）**：深度 schedule traced regions + 基点种子体积 + trace-local
 κ / pinching / witness ⇒ 子列上 `B(y, A/√R)` 内 `R ≤ C₀ R`（`C₀` 与 `A` 无关）。 -/
@@ -172,12 +210,10 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
   let _ : ConnectedSpace P.M := hconn
   obtain ⟨hVmono, hVcover⟩ := monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hβτ : ∀ k : ℕ, 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k := fun k =>
-    mul_pos (by positivity) (hτ k)
+    mul_pos (depth_schedule_fraction_bounds_P6L2 k).1 (hτ k)
   have hβτle : ∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k ≤ τ k := fun k => by
-    have h1 : ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) ≤ 1 := by
-      rw [div_le_one (by positivity)]
-      push_cast
-      linarith only []
+    have h1 : ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) ≤ 1 :=
+      (depth_schedule_fraction_bounds_P6L2 k).2
     calc
       _ ≤ 1 * τ k := mul_le_mul_of_nonneg_right h1 (hτ k).le
       _ = τ k := one_mul _
@@ -203,40 +239,23 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
       not_exists] at hsE
     obtain ⟨h1, h2⟩ := hsE hs
     exact ⟨not_le.mp h1, h2⟩
-  have hE' : ∀ m, (E' m \ Icc (-(0 : ℝ)) 0).Finite := by
-    intro m
-    refine (Set.finite_range fun i : Fin ((H m).eventCount + 1) =>
-      R m * ((H m).time i - t m)).subset ?_
-    rintro s ⟨⟨hs0, hs⟩, hsI⟩
-    have hs0 : s ≤ 0 := hs0
-    have hRm := hR m
-    rcases hs with hs | ⟨i, hi⟩
-    · refine absurd ⟨?_, hs0⟩ hsI
-      have hs1 : (t m : ℝ) ≤ t m + s / R m := hs
-      have hsR : 0 ≤ s / R m := by linarith only [hs1]
-      have hsn : 0 ≤ s := by
-        by_contra hneg
-        exact (not_lt_of_ge hsR) (div_neg_of_neg_of_pos (not_le.mp hneg) hRm)
-      linarith only [hsn]
-    · refine ⟨i, ?_⟩
-      have : s / R m = (H m).time i - t m := by linarith only [hi]
-      change R m * ((H m).time i - t m) = s
-      rw [← this, mul_div_assoc']
-      exact mul_div_cancel_left₀ s hRm.ne'
+  have hE' : ∀ m, (E' m \ Icc (-(0 : ℝ)) 0).Finite := fun m =>
+    finite_exceptional_normalized_times_P6L2 (t m) (R m) (hR m) (H m).time
   obtain ⟨σ₀, hσ₀, hσ₀E⟩ := exists_tendsto_forall_notMem_of_finite_diff_Icc (ζ := fun _ => (0 : ℝ))
     tendsto_const_nhds hE' le_rfl
   obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_of_survivor_maps_P6L.{u}
   obtain ⟨C, hC⟩ : ∃ C : ℝ, C = max 1 (max (2 * |C1|) C2) := ⟨_, rfl⟩
   have hC1 : 1 ≤ C := hC ▸ le_max_left _ _
   have hC0 : max (2 * |C1|) C2 ≤ C := hC ▸ le_max_right _ _
-  have hC00 : 0 ≤ max (2 * |C1|) C2 := le_max_of_le_left (by positivity)
+  have hC00 : 0 ≤ max (2 * |C1|) C2 :=
+    le_max_of_le_left (mul_nonneg (by norm_num) (abs_nonneg C1))
   have hDe : 0 ≤ D + 2 * eps⁻¹ := by
     linarith only [hD, inv_pos.mpr heps0]
   obtain ⟨qW, hqW⟩ : ∃ qW : ℝ,
       qW = max Cq ((Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C)) ^ 2) := ⟨_, rfl⟩
   have hxnn : 0 ≤ Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C) :=
     mul_nonneg (Real.exp_pos 1).le
-      (add_nonneg (by linarith only [hC1]) (mul_nonneg hDe (Real.sqrt_nonneg _)))
+      (add_nonneg (zero_le_one.trans hC1) (mul_nonneg hDe (Real.sqrt_nonneg _)))
   have hqWsq : (Real.exp 1 * (C + (D + 2 * eps⁻¹) * Real.sqrt C)) ^ 2 ≤ qW :=
     hqW ▸ le_max_right _ _
   have hqWs : Cq ≤ qW := hqW ▸ le_max_left _ _
@@ -246,16 +265,14 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
     norm_num
   obtain ⟨hη₀, hslice⟩ :=
     (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose_spec
-  set η₀ := (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose
-    with hη₀def
-  set alpha := min (η₀ / 2) (1 / 44) with halpha_def
-  have halpha : 0 < alpha := lt_min (by positivity) (by norm_num)
-  have h2α : 2 * alpha ≤ η₀ := by
-    have hαle : alpha ≤ η₀ / 2 := min_le_left _ _
-    linarith only [hαle]
-  have hsmall2 : 2 * alpha < 1 / 11 := by
-    have hαle : alpha ≤ (1 / 44 : ℝ) := min_le_right _ _
-    linarith only [hαle]
+  let η₀ := (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose
+  have hη₀def : η₀ =
+      (exists_scalar_bound_of_curvatureOperator_nonnegative_of_neck_alternatives.{u}).choose := rfl
+  let alpha := min (η₀ / 2) (1 / 44)
+  have halpha_def : alpha = min (η₀ / 2) (1 / 44) := rfl
+  have halpha_bounds : 0 < alpha ∧ 2 * alpha ≤ η₀ ∧ 2 * alpha < 1 / 11 :=
+    neck_slice_accuracy_bounds_P6L2 hη₀
+  obtain ⟨halpha, h2α, hsmall2⟩ := halpha_bounds
   have hnmt : neckModelTolerance alpha < 1 / 11 :=
     (neckModelTolerance_le alpha).trans_lt (by linarith only [hsmall2, halpha])
   have hεα : eps ≤ neckModelTolerance alpha := heps
@@ -275,14 +292,14 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
     filter_upwards [hblock k, hlow k, hσ₀.eventually (Ioi_mem_nhds (neg_neg_of_pos (hβτ k))),
       hwit k]
       with m hn hlowm hσm hwm s hs hsE z hz hqz
-    have hsσ : s = σ₀ m := by simpa using hsE
+    have hsσ : s = σ₀ m := not_not.mp hsE
     subst hsσ
     obtain ⟨hWset, -, h0eq, ⟨a, hat, ha, fs, hfs, hinj, hcross, hlast, hp⟩, -⟩ := hn
     obtain ⟨hσ0, hσE'⟩ := hσ₀E m
     obtain ⟨hst₀, hne⟩ := hEs m (σ₀ m) hσ0 hσE'
     have hsτ : σ₀ m ∈ Icc (-τ k) 0 := ⟨(neg_le_neg (hβτle k)).trans hσm.le, hσ0⟩
     have hsIn : σ₀ m ∈ Icc (-(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k)) 0 := ⟨hσm.le, hσ0⟩
-    have hzpos : 0 < metricScalarAt (h k m (σ₀ m)) z := hqW0.trans_lt hqz
+    have hzpos := hqW0.trans_lt hqz
     have hcpt : IsCompact (riemannianClosedBallOf (h k m 0) z 1) := by
       have hdom : ((t m : ℝ) + 0 / R m) ∈ (H m).stageDomain ((H m).activeStage (t m)) := by
         simpa using (H m).activeStage_mem (t m)
@@ -290,10 +307,11 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
         ObservedHistory.scaleMetric_restrictOpen]
       exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _
         (closedBall_one_subset_of_ball_eq_P6L2 _ _ _ k hWset _ hz)
-    have hsmall : Real.exp 1 * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) *
-        Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k m (σ₀ m)) z) := by
-      refine lt_of_le_of_lt ?_ ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
-      gcongr
+    have hsmall := lt_of_le_of_lt
+      (mul_le_mul_of_nonneg_left
+        (add_le_add hC0 (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hC0) hDe))
+        (Real.exp_pos 1).le)
+      ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))
     have hqs' : qs m ≤ R m * qW :=
       (hqs m).trans (mul_le_mul_of_nonneg_left hqWs (hR m).le)
     -- 局部化：survivor 点形 witness 由 trace-local `hwit` 经 survivor maps 的 backward trace 给出
@@ -328,10 +346,8 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L2
       (fun y' _ u => by rw [he2]; exact hlowm (σ₀ m) hsIn y' u) hqz hsmall
     rcases key with nk | ⟨w, nk, h2, h3, h4⟩ | h5
     · exact Or.inl (nk.map fun n => n.mono hεα hnmt)
-    · have hw0 : 0 < metricScalarAt (h k m (σ₀ m)) w := by
-        by_contra hneg
-        have hprod := mul_nonpos_of_nonneg_of_nonpos hC00 (not_lt.mp hneg)
-        linarith only [h2, hzpos, hprod]
+    · have hw0 := lt_of_not_ge fun hneg =>
+        (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos hC00 hneg)) (hzpos.trans_le h2)
       refine Or.inr (Or.inl ⟨w, nk.map fun n => n.mono hεα hnmt,
         h2.trans (mul_le_mul_of_nonneg_right hC0 hw0.le),
         h3.trans (mul_le_mul_of_nonneg_right hC0 hzpos.le), h4.trans_le ?_⟩)

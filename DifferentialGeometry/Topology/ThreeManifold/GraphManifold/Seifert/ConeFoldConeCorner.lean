@@ -400,12 +400,17 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
       2 * normSq Wv := by
     have e1 : Wv.re = (z - σ.vertexOne).re * normSq (z - conj σ.vertexOne) -
         (z - conj σ.vertexOne).re * normSq (z - σ.vertexOne) := by
-      simp [hWv]
+      simp only [hWv, sub_re, mul_re, ofReal_re, ofReal_im, mul_zero, sub_zero]
     have e2 : Wv.im = (z - σ.vertexOne).im * normSq (z - conj σ.vertexOne) -
         (z - conj σ.vertexOne).im * normSq (z - σ.vertexOne) := by
-      simp [hWv]
-    rw [normSq_apply Wv, e1, e2]
-    ring
+      simp only [hWv, sub_im, mul_im, ofReal_re, ofReal_im, mul_zero, zero_add]
+    calc
+      _ = 2 * (Wv.re * ((z - σ.vertexOne).re * normSq (z - conj σ.vertexOne) -
+          (z - conj σ.vertexOne).re * normSq (z - σ.vertexOne)) +
+        Wv.im * ((z - σ.vertexOne).im * normSq (z - conj σ.vertexOne) -
+          (z - conj σ.vertexOne).im * normSq (z - σ.vertexOne))) := by ring
+      _ = 2 * normSq Wv := by
+        rw [← e1, ← e2, normSq_apply]
   set bN := σ.vertexOne.im / ((1 - ‖coneDisc σ.vertexOne z‖) ^ 2 * ‖coneDisc σ.vertexOne z‖) *
     ((2 * ((z - σ.vertexOne).re * Wv.re + (z - σ.vertexOne).im * Wv.im) *
       normSq (z - conj σ.vertexOne) - normSq (z - σ.vertexOne) *
@@ -414,7 +419,7 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
   have hbpos : 0 < bN := by
     rw [hbN, hbracket]
     have : 0 < normSq Wv := normSq_pos.2 hWne
-    have : 0 < 1 - ‖coneDisc σ.vertexOne z‖ := by linarith
+    have : 0 < 1 - ‖coneDisc σ.vertexOne z‖ := by linarith only [hr1]
     positivity
   have hρN : HasDerivAt (fun t : ℝ => σ.etaOne (z + t * Wv)) bN 0 := hρN0
   have hΘN : HasDerivAt (fun t : ℝ => σ.angleCone p a b φa φb (z + t * Wv))
@@ -438,16 +443,17 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
     have hτ1 := coneStep_le_one a b (σ.etaOne z)
     have hη' : σ.vertexOne.im < σ.etaOne z := hηgt
     have hϖ : 0 < (σ.etaOne z - σ.vertexOne.im) / (σ.etaOne z + σ.vertexOne.im) :=
-      div_pos (by linarith) (by linarith)
+      div_pos (by linarith only [hη', hv]) (by linarith only [hη', hv])
     have hG : 0 < coneProfile σ.constK (σ.etaOne z) := by
-      have := half_le_coneProfile hK (σ.etaOne z); linarith
+      have := half_le_coneProfile hK (σ.etaOne z)
+      linarith only [this]
     have := convex_comb_pos hτ0 hτ1 (by positivity : 0 <
       ((σ.etaOne z - σ.vertexOne.im) / (σ.etaOne z + σ.vertexOne.im)) ^ p / 2) hG
-    simpa [coneRadial, mul_div_assoc] using this
+    simpa only [coneRadial, mul_div_assoc] using this
   have : coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) * S' * D * bN < 0 := by
     have h1 : 0 < coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) * S' := by positivity
     exact mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg h1 hD) hbpos
-  linarith
+  linarith only [hdet, this]
 
 theorem angleTwoCone_le_angleOneCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz1 : z ∈ σ.domOne)
     (hz2 : z ∈ σ.domTwo) (hw1 : 0 ≤ σ.wallOne z) (hw2 : 0 ≤ σ.wallTwo z) :

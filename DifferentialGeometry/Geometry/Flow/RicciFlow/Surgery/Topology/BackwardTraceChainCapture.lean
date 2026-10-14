@@ -188,8 +188,9 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
     exact (H.toHistory.time_strictMono.monotone hlj).trans (H.toHistory.activeStage_time_le t)
   have htime' : Ctime * M * ((t : ℝ) - u') ≤ 1 / 2 := by
     have hu : (u : ℝ) ≤ u' := hu'u
-    have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg (by linarith)
-    nlinarith
+    have hC : 0 ≤ (Ctime : ℝ) * M :=
+      mul_nonneg Ctime.coe_nonneg (zero_le_one.trans hM)
+    exact (mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ)) hC).trans htime
   have hspaceS : ∀ q ∈ S,
       metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage t) t) q ≤ M := by
     rintro q ⟨k, hk, hq⟩
@@ -216,7 +217,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
   have hsM : ((records j).static b).neck.scale ≤ 4 * M := by
     have hb := H.scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds hu't
       (As.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't)) hslabs hcur
-      hfinal (by linarith) hqcan (hspaceS zs hzs) htime' u' le_rfl hu't
+      hfinal (zero_lt_one.trans_le hM) hqcan (hspaceS zs hzs) htime' u' le_rfl hu't
     have heq := BackwardPointTrace.apply_point_eq_of_stage_eq As
       (fun m q => metricScalarAt (H.toHistory.stageMetric m (H.toHistory.time j.succ)) q)
       hau' ((le_of_eq hau'.symm).trans (H.toHistory.activeStage_mono (le_refl u')))
@@ -226,16 +227,18 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
       rw [((records j).static b).scalar_eq, ← hzc, H.toHistory.event_output j,
         ← H.toHistory.stageMetric_initial]
       exact heq.symm.le.trans hb
-    linarith [hscale j b zc]
+    linarith only [hscale j b zc, h2]
   have hage : ((records j).static b).neck.scale * ((t : ℝ) - H.time j.succ) ≤
       4 * M * ((t : ℝ) - u) := by
     have hu : (u : ℝ) ≤ H.time j.succ := hu'u
     have hT : H.time j.succ ≤ (t : ℝ) := hu't
-    nlinarith [mul_le_mul_of_nonneg_left hsM (sub_nonneg.mpr hT)]
+    exact (mul_le_mul_of_nonneg_right hsM (sub_nonneg.mpr hT)).trans
+      (mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ))
+        (mul_nonneg (by norm_num) (zero_le_one.trans hM)))
   have hΛ0 : 0 ≤ 8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M := by
     have := hphi.pos 0
     have := hphi.pos 1
-    have : 0 ≤ M := by linarith
+    have : 0 ≤ M := zero_le_one.trans hM
     positivity
   have hlocal : ∀ q : H.toHistory.backwardSurvivorDomain j.succ (H.toHistory.activeStage t) hlj,
       q.val ∈ S → ∀ v : TangentSpace ThreeModel q,
@@ -349,7 +352,8 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
       ((t : ℝ) - u)) * ∑ i ∈ Finset.range (N + 1), δ i := by
     have hu : (u : ℝ) ≤ H.toHistory.time j.succ := hu'u
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hsum0
-    exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    exact mul_le_mul_of_nonneg_left (sub_le_sub_left hu (t : ℝ))
+      (mul_nonneg (by norm_num) hΛ0)
   obtain ⟨x, hxn', hxeq⟩ := RetainedCoreHistory.exists_window_point_of_edist_le H records hcan
     hacc j b hsM hDstar hDmodel xz hxzn _ (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
     (mul_nonneg (Real.exp_pos _).le hsum0) hwin'

@@ -604,11 +604,11 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
       have : ‖w‖ ^ 2 < 9 := by
         by_cases h1 : 1 ≤ |Y|
         · rw [hfar h1, ← sq_abs]
-          nlinarith [abs_nonneg (bandHeight l.val x)]
+          nlinarith only [hband, abs_nonneg (bandHeight l.val x)]
         · push Not at h1
           rw [hn]
-          nlinarith [sq_abs Y, abs_nonneg Y]
-      nlinarith [norm_nonneg w]
+          nlinarith only [hwre'.1, hwre'.2, h1, sq_abs Y, abs_nonneg Y]
+      nlinarith only [this, norm_nonneg w]
     have hsub : ∀ c : ℝ, |c| = 3 / 2 → 1 / 2 < ‖w - (c : ℂ)‖ := by
       intro c hc
       have h2 : ‖w - (c : ℂ)‖ ^ 2 = (w.re - c) ^ 2 + Y ^ 2 := by
@@ -619,8 +619,8 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
       have h3 : (1 / 2) ^ 2 < ‖w - (c : ℂ)‖ ^ 2 := by
         rw [h2]
         rcases abs_eq (by norm_num : (0 : ℝ) ≤ 3 / 2) |>.mp hc with hc' | hc' <;>
-          rw [hc'] <;> nlinarith [sq_nonneg Y]
-      nlinarith [norm_nonneg (w - (c : ℂ))]
+          rw [hc'] <;> nlinarith only [hwre'.1, hwre'.2, sq_nonneg w.re, sq_nonneg Y]
+      nlinarith only [h3, norm_nonneg (w - (c : ℂ))]
     refine ⟨⟨hnorm, hsub (3 / 2) (by norm_num), ?_⟩, fun h => absurd hl0 h⟩
     have := hsub (-(3 / 2)) (by norm_num)
     simpa [sub_neg_eq_add] using this
@@ -639,7 +639,7 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
     have hY2 : w.re ^ 2 + Y ^ 2 < 4 := by
       by_cases h1 : 1 ≤ |Y|
       · rw [← hn, hfar h1, ← sq_abs]
-        nlinarith [abs_nonneg (bandHeight l.val x)]
+        nlinarith only [hband, abs_nonneg (bandHeight l.val x)]
       · push Not at h1
         have h4 : |stripCenter l * stripBump Y| ≤ 1 / 4 := by
           rw [hcen, abs_mul, abs_neg, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 4),
@@ -652,7 +652,7 @@ theorem hostChart_strip_mem (l : Fin 3) {x h : ℝ} (hx : |x| < 1) (hr : 0 < sea
             (stripCenter l * stripBump Y)
           rw [sub_add_cancel] at h7
           linarith
-        nlinarith [sq_abs w.re, abs_nonneg w.re, sq_abs Y, abs_nonneg Y]
+        nlinarith only [h6, sq_abs w.re, abs_nonneg w.re, h1, sq_abs Y, abs_nonneg Y]
     have hnear : |Y| ≤ 1 / 2 → b + 1 / 4 ≤ |A| * (3 / 2) ∧ -(b + 1 / 4) ≤ |A| * (3 / 2) := by
       intro h1
       have e := strip_re_near l (h := h) h1
