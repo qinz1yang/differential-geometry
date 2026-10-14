@@ -227,12 +227,20 @@ theorem isConnected_rp3Annulus_FXR : IsConnected rp3Annulus_FXR := by
 theorem abs_stereo_le_iff_FXR {r : ℝ} (hr : 0 ≤ r) :
     |(r ^ 2 - 4) / (r ^ 2 + 4)| ≤ 4 / 5 ↔ 2 / 3 ≤ r ∧ r ≤ 6 := by
   have hpos : 0 < r ^ 2 + 4 := by positivity
+  have hlow : (2 / 3 : ℝ) ^ 2 ≤ r ^ 2 ↔ 2 / 3 ≤ r := by
+    rw [sq_le_sq, abs_of_pos (by norm_num : (0 : ℝ) < 2 / 3), abs_of_nonneg hr]
+  have hhigh : r ^ 2 ≤ (6 : ℝ) ^ 2 ↔ r ≤ 6 := by
+    rw [sq_le_sq, abs_of_nonneg hr, abs_of_pos (by norm_num : (0 : ℝ) < 6)]
   rw [abs_le, div_le_iff₀ hpos, le_div_iff₀ hpos]
   constructor
   · rintro ⟨h1, h2⟩
-    constructor <;> nlinarith
+    exact ⟨hlow.mp (by linarith only [h1]), hhigh.mp (by linarith only [h2])⟩
   · rintro ⟨h1, h2⟩
-    constructor <;> nlinarith
+    have hl : (2 / 3 : ℝ) ^ 2 ≤ r ^ 2 := hlow.mpr h1
+    have hu : r ^ 2 ≤ (6 : ℝ) ^ 2 := hhigh.mpr h2
+    constructor
+    · linarith only [hl]
+    · linarith only [hu]
 
 theorem rp3Band_eq_image_FXR : rp3Band_FXR = cycleBallAmbient false '' rp3Annulus_FXR := by
   ext x
