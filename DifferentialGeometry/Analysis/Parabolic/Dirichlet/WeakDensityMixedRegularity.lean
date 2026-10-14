@@ -91,6 +91,7 @@ theorem exists_local_lp_mixed_weak_derivative_of_weighted_weak_equation
   obtain ⟨H, R, J, T, hH, hJ, hUthree, hUtime, hRformula, hKtime⟩ :=
     exists_local_lp_third_weak_derivative_of_weighted_weak_equation
       hG hab hreg α hΩ hΩc hΩs U F K hspatial hweak DF hFspatial hac hdb hΩ₀ hΩ₀Ω
+  refine ⟨H, R, J, T, hH, hJ, hUthree, hUtime, hRformula, hKtime, ?_⟩
   let μ := volume.restrict (Icc c d)
   have hI : Icc c d ⊆ Icc a b := fun _ ht => ⟨hac.le.trans ht.1, ht.2.trans hdb.le⟩
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
@@ -134,18 +135,16 @@ theorem exists_local_lp_mixed_weak_derivative_of_weighted_weak_equation
       (∫ p, U₀ p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, R p * φ p ∂ν := by
     calc
       _ = ∫ p, U p * fderiv ℝ φ p (1, 0) ∂ν := by
-        apply integral_congr_ae
-        filter_upwards [hUrep] with p hp
-        rw [hp]
+        exact integral_congr_ae (hUrep.mono fun p hp =>
+          congrArg (fun z : ℝ => z * fderiv ℝ φ p (1, 0)) hp)
       _ = _ := hUtime φ hφ hφc hφs
   have hKtime₀ (k) (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
       (∫ p, K₀ k p * fderiv ℝ φ p (1, 0) ∂ν) = -∫ p, T k p * φ p ∂ν := by
     calc
       _ = ∫ p, K k p * fderiv ℝ φ p (1, 0) ∂ν := by
-        apply integral_congr_ae
-        filter_upwards [hKrep k] with p hp
-        rw [hp]
+        exact integral_congr_ae ((hKrep k).mono fun p hp =>
+          congrArg (fun z : ℝ => z * fderiv ℝ φ p (1, 0)) hp)
       _ = _ := hKtime k φ hφ hφc hφs
   have hRformula₀ : R =ᵐ[ν] fun p => (ρ p)⁻¹ *
       ((∑ i, ∑ j, (A i j p * H i j p +
@@ -153,9 +152,8 @@ theorem exists_local_lp_mixed_weak_derivative_of_weighted_weak_equation
           F₀ p - fderiv ℝ ρ p (1, 0) * U₀ p) := by
     filter_upwards [hRformula, hUrep, hFrep, ae_all_iff.mpr hKrep] with p hp hu hf hk
     simpa only [hu, hf, hk] using hp
-  have hTR := ae_hasWeakPartialDeriv_time_derivative_of_weighted_source
+  exact ae_hasWeakPartialDeriv_time_derivative_of_weighted_source
     hG (hI.trans hreg) α hΩ₀ hΩ₀c hΩ₀s U₀ F₀ R K₀ T DF₀ H J
       hspatial₀ hH₀ hJ hFspatial₀ hUtime₀ hKtime₀ hRformula₀
-  exact ⟨H, R, J, T, hH, hJ, hUthree, hUtime, hRformula, hKtime, hTR⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

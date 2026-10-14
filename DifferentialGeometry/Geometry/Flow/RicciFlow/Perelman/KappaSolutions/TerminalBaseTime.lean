@@ -30,7 +30,7 @@ omit [FiniteDimensional ℝ E] in
 theorem terminal_iccSlab_not_subset_regular {tau : ℝ} (htau : 0 ≤ tau) :
     ¬ Set.Icc (0 - tau) 0 ⊆ ancientTimeInterval.regular := by
   intro h
-  have h0 : (0 : ℝ) ∈ Set.Icc (0 - tau) 0 := ⟨by linarith, le_rfl⟩
+  have h0 : (0 : ℝ) ∈ Set.Icc (0 - tau) 0 := ⟨sub_nonpos.mpr htau, le_rfl⟩
   have hlt : (0 : ℝ) < 0 := by
     simpa only [ancientTimeInterval_regular, Set.mem_Iio] using h h0
   exact absurd hlt (lt_irrefl 0)

@@ -303,8 +303,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
       exact add_le_add
         (mul_le_mul hb3 (hMgu i j m) (abs_nonneg _) (mul_nonneg hClip0 hjet0))
         (mul_le_mul (hMgu' k m l) hb4 (abs_nonneg _) hMg0)
-    have hCM : Clip * jet2 * Mg + Mg * (Clip * jet2) = (2 * Clip * Mg) * jet2 := by ring
-    linarith [ht1, ht2, hCM]
+    exact (add_le_add ht1 ht2).trans_eq (by ring)
   have hRm : |chartRiemannTensor (I := I) u α i j k l z -
       chartRiemannTensor (I := I) u' α i j k l z| ≤ Cr * jet2 := by
     rw [chartRiemannTensor_def, chartRiemannTensor_def]
@@ -347,7 +346,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
       rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       have hc : ((Module.finrank Real E : ℝ)) * ((4 * Clip * Mg) * jet2) =
           (4 * nR * Clip * Mg) * jet2 := by rw [hnR]; ring
-      linarith [hc.le]
+      exact hc.le
     have hEq : (Au - Bu + Su) - (Au' - Bu' + Su') =
         (Au - Au') - (Bu - Bu') + (Su - Su') := by ring
     rw [hEq]
@@ -358,9 +357,9 @@ theorem exists_abs_chartRiemannTensor_sub_le
             have hneg : (Au - Au') - (Bu - Bu') = (Au - Au') + -(Bu - Bu') := by ring
             rw [hneg]
             exact (abs_add_le (Au - Au') (-(Bu - Bu'))).trans_eq (by rw [abs_neg])
-          linarith
+          exact add_le_add h le_rfl
       _ ≤ (Cdiff * jet2 + Cdiff * jet2) + (4 * nR * Clip * Mg) * jet2 := by
-          linarith [hD1', hD2', hSub]
+          exact add_le_add (add_le_add hD1' hD2') hSub
       _ = Cr * jet2 := by rw [hCr]; ring
   set S : Real := ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q u u' gRef y with hS
   have hS0 : 0 ≤ S := Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _
@@ -374,7 +373,11 @@ theorem exists_abs_chartRiemannTensor_sub_le
             chartRiemannTensor (I := I) u' α i j k l z| := by rw [hz]
     _ ≤ Cr * jet2 := hRm
     _ ≤ Cr * (CJ * S) := mul_le_mul_of_nonneg_left hjet_le hCr0
-    _ ≤ (Cr * CJ + 1) * S := by nlinarith
+    _ ≤ (Cr * CJ + 1) * S := by
+      calc
+        Cr * (CJ * S) = (Cr * CJ) * S := (mul_assoc _ _ _).symm
+        _ ≤ (Cr * CJ + 1) * S :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (by norm_num)) hS0
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem chartRiemannTensor_abs_le

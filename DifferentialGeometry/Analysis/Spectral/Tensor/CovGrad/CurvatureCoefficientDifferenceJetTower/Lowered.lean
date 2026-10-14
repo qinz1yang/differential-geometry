@@ -781,6 +781,124 @@ lemma riemannianFiberNormSq_iteratedCovGrad_order_congr (g : SmoothRiemannianMet
 
 end CurvatureCoefficientDifferenceJetTower
 
+private lemma topOrderSeparated_sub_succ {j k : ℕ} (hk : k < j) :
+    (j - (k + 1)) + 1 = j - k := by
+  omega
+
+private lemma topOrderSeparated_mul_le {A B G q S R Q : ℝ}
+    (hA : A ≤ G * (10 * q)) (hB : B ≤ S * Q) (hB0 : 0 ≤ B)
+    (hG0 : 0 ≤ G) (hq0 : 0 ≤ q) (hQ0 : 0 ≤ Q) (hSR : S ≤ R) :
+    A * B ≤ G * (10 * R) * (q * Q) := by
+  have hGq : 0 ≤ G * (10 * q) :=
+    mul_nonneg hG0 (mul_nonneg (by norm_num) hq0)
+  calc
+    A * B ≤ (G * (10 * q)) * (S * Q) := mul_le_mul hA hB hB0 hGq
+    _ ≤ (G * (10 * q)) * (R * Q) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hSR hQ0) hGq
+    _ = G * (10 * R) * (q * Q) := by ring
+
+omit [SigmaCompactSpace M] in
+private lemma topOrderSeparated_remainder_le
+    (g₀ : SmoothRiemannianMetric I M) (U : SmoothCcTensor g₀ 1 2)
+    (V : SmoothCcTensor g₀ 1 1) (b S : ℕ → ℝ)
+    (hb : ∀ l, 0 ≤ b l) (hS_nn : ∀ l, 0 ≤ S l) (j : ℕ) (x : M)
+    (hU : ∀ i, riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x
+      ((iteratedCovGrad (I := I) g₀ 1 2 i U).toSection x) ≤ 10 * b (i + 1))
+    (hV : ∀ l, riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
+      ((iteratedCovGrad (I := I) g₀ 1 1 l V).toSection x) ≤
+        S l * Combinatorics.antidiagonalTupleGrid b l) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
+      ((iteratedCovGrad (I := I) g₀ 1 2 j
+          (ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2 U V) -
+        ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j)
+          (iteratedCovGrad (I := I) g₀ 1 2 j U) V).toSection x) ≤
+      ((j : ℝ) * operatorFieldApplicationGdiag (E := E) j *
+        (10 * ∑ l ∈ Finset.range (j + 1), S l)) *
+        ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) := by
+  classical
+  have hsub : iteratedCovGrad (I := I) g₀ 1 2 j
+      (ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2 U V) -
+      ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j)
+        (iteratedCovGrad (I := I) g₀ 1 2 j U) V =
+      ∑ k ∈ Finset.range j,
+        ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + (k + 1)) (2 + j)
+          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 U j (k + 1))
+          (iteratedCovGrad (I := I) g₀ 1 1 (k + 1) V) := by
+    rw [iteratedCovGrad_operatorFieldComposition_eq (I := I) (M := M) g₀ 1 1 2 U V j]
+    rw [Finset.sum_range_succ' (fun k =>
+      ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + k) (2 + j)
+        (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 U j k)
+        (iteratedCovGrad (I := I) g₀ 1 1 k V)) j]
+    have hf0 : ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + 0) (2 + j)
+        (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 U j 0)
+        (iteratedCovGrad (I := I) g₀ 1 1 0 V) =
+        ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j)
+          (iteratedCovGrad (I := I) g₀ 1 2 j U) V :=
+      congrArg (fun Z : SmoothCcTensor g₀ 1 (2 + j) =>
+        ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j) Z V)
+        (operatorFieldApplicationLeibnizPsi_zero_right_eq (I := I) (M := M) g₀ 1 2 U j)
+    rw [hf0]
+    exact add_sub_cancel_right _ _
+  rw [hsub]
+  rw [SmoothCcTensor.toSection_sum_apply]
+  refine le_trans (riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g₀ 1 (2 + j) x
+    (Finset.range j) (fun k =>
+      (ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + (k + 1)) (2 + j)
+        (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (U) j (k + 1))
+        (iteratedCovGrad (I := I) g₀ 1 1 (k + 1)
+          (V))).toSection x)) ?_
+  rw [Finset.card_range]
+  have hstep : (∑ k ∈ Finset.range j,
+      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
+        ((ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + (k + 1)) (2 + j)
+          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (U) j (k + 1))
+          (iteratedCovGrad (I := I) g₀ 1 1 (k + 1)
+            (V))).toSection x)) ≤
+      ∑ k ∈ Finset.range j,
+        operatorFieldApplicationGdiag (E := E) j * (10 * ∑ l ∈ Finset.range (j + 1), S l) *
+          (b (j - k) *
+            Combinatorics.antidiagonalTupleGrid b (k + 1)) := by
+    refine Finset.sum_le_sum (fun k hk => ?_)
+    have hk_lt : k < j := Finset.mem_range.mp hk
+    rw [operatorFieldComposition_toSection (I := I) (M := M) g₀ 1 (1 + (k + 1)) (2 + j)
+      (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (U) j (k + 1))
+      (iteratedCovGrad (I := I) g₀ 1 1 (k + 1) (V)) x]
+    refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 1 (1 + (k + 1))
+      (2 + j) x
+      ((operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (U) j
+        (k + 1)).toSection x)
+      ((iteratedCovGrad (I := I) g₀ 1 1 (k + 1)
+        (V)).toSection x)) ?_
+    have hPsi : riemannianFiberNormSq (I := I) (M := M) g₀ (1 + (k + 1)) (2 + j) x
+        ((operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (U) j
+          (k + 1)).toSection x) ≤
+        operatorFieldApplicationGdiag (E := E) j * (10 * b (j - k)) := by
+      have hE3 := riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le (I := I) (M := M) g₀ 1 2
+        (U) j (k + 1) 0 (Nat.succ_le_of_lt hk_lt) x
+      rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g₀ 1 2
+        (Nat.add_zero (j - (k + 1)))
+        (U) x] at hE3
+      refine le_trans hE3 (mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j))
+      have hK := hU (j - (k + 1))
+      rw [topOrderSeparated_sub_succ hk_lt] at hK
+      exact hK
+    have hF : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + (k + 1)) x
+        ((iteratedCovGrad (I := I) g₀ 1 1 (k + 1)
+          (V)).toSection x) ≤
+        S (k + 1) * Combinatorics.antidiagonalTupleGrid b (k + 1) :=
+      hV (k + 1)
+    have hgrid_nn : 0 ≤ Combinatorics.antidiagonalTupleGrid b (k + 1) :=
+      Combinatorics.antidiagonalTupleGrid_nonneg b hb (k + 1)
+    have hSk_le : S (k + 1) ≤ ∑ l ∈ Finset.range (j + 1), S l :=
+      Finset.single_le_sum (f := S) (fun l _ => hS_nn l)
+        (Finset.mem_range.mpr (Nat.succ_lt_succ hk_lt))
+    exact topOrderSeparated_mul_le hPsi hF
+      (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + (k + 1)) x _)
+      (operatorFieldApplicationGdiag_nonneg (E := E) j) (hb (j - k)) hgrid_nn hSk_le
+  refine le_trans (mul_le_mul_of_nonneg_left hstep (Nat.cast_nonneg j)) (le_of_eq ?_)
+  rw [← Finset.mul_sum]
+  simp only [mul_assoc]
+
 omit [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_topOrderSeparated_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -844,126 +962,15 @@ theorem riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_topOrd
             (mul_nonneg (by norm_num)
               (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + (j + 1)) x _))
       _ = (10 * S 0) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (j + 1)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (j + 1) T).toSection x) := by ring
-  · have hid : iteratedCovGrad (I := I) g₀ 1 2 j (connectionDifferenceSection (I := I) g₁ g₀) =
-        ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j)
-            (iteratedCovGrad (I := I) g₀ 1 2 j (raisedKoszul (I := I) g₀ g₁))
-            (sharpFlatEndoCc (I := I) g₀ g₁) +
-          ∑ k ∈ Finset.range j,
-            ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + (k + 1)) (2 + j)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j (k + 1))
-              (iteratedCovGrad (I := I) g₀ 1 1 (k + 1) (sharpFlatEndoCc (I := I) g₀ g₁)) := by
-      rw [connectionDifferenceSection_eq_operatorFieldComposition_raisedKoszul_sharpFlatEndoCc (I := I) (M := M) g₀ g₁]
-      rw [iteratedCovGrad_operatorFieldComposition_eq (I := I) (M := M) g₀ 1 1 2
-        (raisedKoszul (I := I) g₀ g₁) (sharpFlatEndoCc (I := I) g₀ g₁) j]
-      rw [Finset.sum_range_succ' (fun k =>
-        ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + k) (2 + j)
-          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j k)
-          (iteratedCovGrad (I := I) g₀ 1 1 k (sharpFlatEndoCc (I := I) g₀ g₁))) j]
-      have hf0 : ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + 0) (2 + j)
-          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j 0)
-          (iteratedCovGrad (I := I) g₀ 1 1 0 (sharpFlatEndoCc (I := I) g₀ g₁)) =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j)
-            (iteratedCovGrad (I := I) g₀ 1 2 j (raisedKoszul (I := I) g₀ g₁))
-            (sharpFlatEndoCc (I := I) g₀ g₁) :=
-        congrArg (fun Z : SmoothCcTensor g₀ 1 (2 + j) =>
-          ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j) Z (sharpFlatEndoCc (I := I) g₀ g₁))
-          (operatorFieldApplicationLeibnizPsi_zero_right_eq (I := I) (M := M) g₀ 1 2
-            (raisedKoszul (I := I) g₀ g₁) j)
-      rw [hf0]
-      exact add_comm _ _
-    have hsub : iteratedCovGrad (I := I) g₀ 1 2 j (connectionDifferenceSection (I := I) g₁ g₀) -
-        ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + j)
-          (iteratedCovGrad (I := I) g₀ 1 2 j (raisedKoszul (I := I) g₀ g₁))
-          (sharpFlatEndoCc (I := I) g₀ g₁) =
-        ∑ k ∈ Finset.range j,
-          ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + (k + 1)) (2 + j)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j (k + 1))
-            (iteratedCovGrad (I := I) g₀ 1 1 (k + 1) (sharpFlatEndoCc (I := I) g₀ g₁)) := by
-      rw [hid]
-      exact add_sub_cancel_left _ _
-    rw [hsub]
-    rw [SmoothCcTensor.toSection_sum_apply]
-    refine le_trans (riemannianFiberNormSq_sum_le_card_mul (I := I) (M := M) g₀ 1 (2 + j) x
-      (Finset.range j) (fun k =>
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + (k + 1)) (2 + j)
-          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j (k + 1))
-          (iteratedCovGrad (I := I) g₀ 1 1 (k + 1)
-            (sharpFlatEndoCc (I := I) g₀ g₁))).toSection x)) ?_
-    rw [Finset.card_range]
-    have hstep : (∑ k ∈ Finset.range j,
-        riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
-          ((ccOperatorFieldComp (I := I) (M := M) g₀ 1 (1 + (k + 1)) (2 + j)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j (k + 1))
-            (iteratedCovGrad (I := I) g₀ 1 1 (k + 1)
-              (sharpFlatEndoCc (I := I) g₀ g₁))).toSection x)) ≤
-        ∑ k ∈ Finset.range j,
-          operatorFieldApplicationGdiag (E := E) j * (10 * ∑ l ∈ Finset.range (j + 1), S l) *
-            (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (j - k)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (j - k) T).toSection x) *
-              Combinatorics.antidiagonalTupleGrid b (k + 1)) := by
-      refine Finset.sum_le_sum (fun k hk => ?_)
-      have hk_lt : k < j := Finset.mem_range.mp hk
-      rw [operatorFieldComposition_toSection (I := I) (M := M) g₀ 1 (1 + (k + 1)) (2 + j)
-        (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j (k + 1))
-        (iteratedCovGrad (I := I) g₀ 1 1 (k + 1) (sharpFlatEndoCc (I := I) g₀ g₁)) x]
-      refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 1 (1 + (k + 1))
-        (2 + j) x
-        ((operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j
-          (k + 1)).toSection x)
-        ((iteratedCovGrad (I := I) g₀ 1 1 (k + 1)
-          (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x)) ?_
-      have hPsi : riemannianFiberNormSq (I := I) (M := M) g₀ (1 + (k + 1)) (2 + j) x
-          ((operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j
-            (k + 1)).toSection x) ≤
-          operatorFieldApplicationGdiag (E := E) j * (10 * b (j - k)) := by
-        have hE3 := riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le (I := I) (M := M) g₀ 1 2
-          (raisedKoszul (I := I) g₀ g₁) j (k + 1) 0 (by omega : k + 1 ≤ j) x
-        rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g₀ 1 2
-          (show (j - (k + 1)) + 0 = j - (k + 1) from by omega)
-          (raisedKoszul (I := I) g₀ g₁) x] at hE3
-        refine le_trans hE3 (mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j))
-        have hK := riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise (I := I) (M := M) g₀ g₁ T htie
-          (j - (k + 1)) x
-        rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g₀ 0 2
-          (show (j - (k + 1)) + 1 = j - k from by omega) T x] at hK
-        exact hK
-      have hF : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + (k + 1)) x
-          ((iteratedCovGrad (I := I) g₀ 1 1 (k + 1)
-            (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x) ≤
-          S (k + 1) * Combinatorics.antidiagonalTupleGrid b (k + 1) :=
-        hS g₁ T htie hδ_le hδ0 hbound (k + 1) x
-      have hgrid_nn : 0 ≤ Combinatorics.antidiagonalTupleGrid b (k + 1) :=
-        Combinatorics.antidiagonalTupleGrid_nonneg b hb (k + 1)
-      have hSk_le : S (k + 1) ≤ ∑ l ∈ Finset.range (j + 1), S l :=
-        Finset.single_le_sum (f := S) (fun l _ => hS_nn l)
-          (Finset.mem_range.mpr (by omega : k + 1 < j + 1))
-      calc riemannianFiberNormSq (I := I) (M := M) g₀ (1 + (k + 1)) (2 + j) x
-              ((operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 1 2 (raisedKoszul (I := I) g₀ g₁) j
-                (k + 1)).toSection x) *
-            riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + (k + 1)) x
-              ((iteratedCovGrad (I := I) g₀ 1 1 (k + 1)
-                (sharpFlatEndoCc (I := I) g₀ g₁)).toSection x)
-          ≤ (operatorFieldApplicationGdiag (E := E) j * (10 * b (j - k))) *
-              (S (k + 1) * Combinatorics.antidiagonalTupleGrid b (k + 1)) := by
-            refine mul_le_mul hPsi hF
-              (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (1 + (k + 1)) x _) ?_
-            have h10 : (0 : ℝ) ≤ 10 * b (j - k) := by
-              have := hb (j - k); linarith
-            exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j) h10
-        _ ≤ (operatorFieldApplicationGdiag (E := E) j * (10 * b (j - k))) *
-              ((∑ l ∈ Finset.range (j + 1), S l) *
-                Combinatorics.antidiagonalTupleGrid b (k + 1)) := by
-            refine mul_le_mul_of_nonneg_left
-              (mul_le_mul_of_nonneg_right hSk_le hgrid_nn) ?_
-            have h10 : (0 : ℝ) ≤ 10 * b (j - k) := by
-              have := hb (j - k); linarith
-            exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) j) h10
-        _ = operatorFieldApplicationGdiag (E := E) j * (10 * ∑ l ∈ Finset.range (j + 1), S l) *
-              (b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1)) := by ring
-    refine le_trans (mul_le_mul_of_nonneg_left hstep (Nat.cast_nonneg j)) (le_of_eq ?_)
-    rw [← Finset.mul_sum]
-    ring
+            ((iteratedCovGrad (I := I) g₀ 0 2 (j + 1) T).toSection x) :=
+          mul_right_comm _ _ _
+  · rw [connectionDifferenceSection_eq_operatorFieldComposition_raisedKoszul_sharpFlatEndoCc
+      (I := I) (M := M) g₀ g₁]
+    exact topOrderSeparated_remainder_le (I := I) (M := M) g₀
+      (raisedKoszul (I := I) g₀ g₁) (sharpFlatEndoCc (I := I) g₀ g₁) b S hb hS_nn j x
+      (fun i => riemannianFiberNormSq_iteratedCovGrad_raisedKoszul_pointwise
+        (I := I) (M := M) g₀ g₁ T htie i x)
+      (fun l => hS g₁ T htie hδ_le hδ0 hbound l x)
 
 namespace CurvatureCoefficientDifferenceJetTower
 

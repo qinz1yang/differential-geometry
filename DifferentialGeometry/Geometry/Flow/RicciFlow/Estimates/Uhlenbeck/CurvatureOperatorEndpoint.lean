@@ -122,7 +122,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_
       IsCovariantlyInvariantSubmoduleFamily (cov.exteriorPower 2) K.fiber ∧
       ∀ x v, v ∈ K.fiber x →
         curvatureOperatorReactionEndomorphism3 (R b x).toLinearMap v = 0 := by
-  dsimp only
+  intro hιb covb R
   classical
   have hb : b ∈ J := hsub ⟨hab, le_rfl⟩
   have hoo : Ioo a b ⊆ J := fun r hr => hsub ⟨hr.1, hr.2.le⟩

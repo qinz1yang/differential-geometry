@@ -45,15 +45,15 @@ theorem scalar_slice_zero_of_nonnegative_slab
   let T : ℝ := t - a
   have hT : 0 < T := by
     dsimp only [T]
-    linarith
+    exact sub_pos.mpr hat
   obtain ⟨u, hu⟩ : ∃ u : ℝ → F.M → ℝ, u = (fun s z => S'.scalar s z) :=
     ⟨_, rfl⟩
   have hslabreg : Set.Icc 0 T ⊆ (D.timeShift a).regular := by
     intro s hs
     have hsab : s + a ∈ Set.Icc a b := by
-      refine ⟨by linarith [hs.1], ?_⟩
+      refine ⟨by linarith only [hs.1], ?_⟩
       dsimp only [T] at hs
-      linarith [hs.2]
+      linarith only [hs.2, htb]
     exact hregular hsab
   have hslabcar : Set.Icc 0 T ⊆ (D.timeShift a).carrier :=
     fun s hs => (D.timeShift a).regular_subset (hslabreg hs)
@@ -64,9 +64,9 @@ theorem scalar_slice_zero_of_nonnegative_slab
   have hu_nonneg : ∀ s ∈ Set.Icc 0 T, ∀ z : F.M, 0 ≤ u s z := by
     intro s hs z
     have hsab : s + a ∈ Set.Icc a b := by
-      refine ⟨by linarith [hs.1], ?_⟩
+      refine ⟨by linarith only [hs.1], ?_⟩
       dsimp only [T] at hs
-      linarith [hs.2]
+      linarith only [hs.2, htb]
     simpa only [hu, S', SolutionOn.timeShift_scalar] using hnonnegative (s + a) hsab z
   have hu_time : ∀ s ∈ Set.Icc 0 T, 0 < s → ∀ z : F.M,
       DifferentiableWithinAt ℝ (fun q => u q z) (Set.Icc 0 T) s := by
@@ -106,7 +106,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
     rw [hzero_drift]
     have hnorm : 0 ≤ 2 * normSq0S (I := I) (S'.family.metric s) z 2 (S'.ricci s z) :=
       mul_nonneg (by norm_num) (normSq0S_nonneg (I := I) _ z 2 _)
-    linarith
+    linarith only [hnorm]
   have huT : ∀ z : F.M, u T z = F.S.scalar t z := by
     intro z
     simp only [hu, S', T, SolutionOn.timeShift_scalar]
@@ -131,7 +131,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
       let Cchart : ℝ := ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ + 1
       have hCchart : 0 < Cchart := by
         dsimp only [Cchart]
-        linarith [norm_nonneg (toEuclidean (E := E)).symm.toContinuousLinearMap]
+        exact add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one
       let Sset : Set E := Metric.ball (extChartAt I a a) (bmp.rIn / 2) ∩
         {z : E | ‖(toEuclidean (E := E)) (z - extChartAt I a a)‖ < bmp.rIn / (4 * Cchart)}
       have hSset_open : IsOpen Sset :=
@@ -159,7 +159,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
         lt_of_le_of_ne (hu_nonneg T hTs c) (Ne.symm hcT)
       have hc_dist_half : dist (extChartAt I a c) (extChartAt I a a) < bmp.rIn / 2 := hcW.2.1
       have hc_dist : dist (extChartAt I a c) (extChartAt I a a) < bmp.rIn := by
-        linarith [bmp.rIn_pos]
+        linarith only [hc_dist_half, bmp.rIn_pos]
       have hc_eucl_small : ‖(toEuclidean (E := E))
           (extChartAt I a c - extChartAt I a a)‖ < bmp.rIn / (4 * Cchart) := hcW.2.2
       let srad : ℝ := (bmp.rIn - dist (extChartAt I a c) (extChartAt I a a)) / (2 * Cchart)
@@ -173,7 +173,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
               (2 * (bmp.rIn - dist (extChartAt I a c) (extChartAt I a a))) /
                 (4 * Cchart) := by
             apply (div_lt_div_iff₀ hden hden).mpr
-            nlinarith [hc_dist_half]
+            exact mul_lt_mul_of_pos_right (by linarith only [hc_dist_half]) hden
           _ = srad := by
             dsimp only [srad]
             field_simp
@@ -192,9 +192,10 @@ theorem scalar_slice_zero_of_nonnegative_slab
         let eta : ℝ := u T c / 2
         have heta : 0 < eta := by
           dsimp only [eta]
-          linarith [hcpos]
+          exact div_pos hcpos (by norm_num)
         have hpoint : (T, c) ∈ spacetimeSlab (M := F.M) T := ⟨hTs, Set.mem_univ c⟩
-        have htarget : Set.Ioi eta ∈ 𝓝 (u T c) := Ioi_mem_nhds (by dsimp only [eta]; linarith)
+        have htarget : Set.Ioi eta ∈ 𝓝 (u T c) :=
+          Ioi_mem_nhds (by dsimp only [eta]; linarith only [hcpos])
         have hpre : (fun p : ℝ × F.M => u p.1 p.2) ⁻¹' Set.Ioi eta ∈
             nhdsWithin (T, c) (Set.Icc 0 T ×ˢ (Set.univ : Set F.M)) := by
           have h := (hu_cont (T, c) hpoint).preimage_mem_nhdsWithin htarget
@@ -208,7 +209,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
           change dist s T < delta
           rw [Real.dist_eq]
           rw [abs_of_nonpos (sub_nonpos.mpr hs.2)]
-          linarith
+          linarith only [hsclose]
         have hUmem : s ∈ U := hball ⟨hsball, hs⟩
         have htx : (s, z) ∈ U ×ˢ V := ⟨hUmem, hz⟩
         exact le_of_lt (hUV htx)
@@ -230,11 +231,11 @@ theorem scalar_slice_zero_of_nonnegative_slab
       have hrhoaR : rho a < R := by
         dsimp only [R]
         rw [hrhoa]
-        linarith
+        linarith only [hqaQ]
       have hRQ : R < Qc := by
         dsimp only [R]
         rw [hrhoa]
-        linarith
+        linarith only [hqaQ]
       have hR : 0 < R := lt_of_le_of_lt (hrho_nonneg a) hrhoaR
       have hcompactK : IsCompact {z : F.M | rho z ≤ R} := by
         simpa only [rho] using
@@ -242,8 +243,8 @@ theorem scalar_slice_zero_of_nonnegative_slab
       have hgrad_ne : ∀ s ∈ Set.Icc 0 T, ∀ z : F.M,
           r ≤ rho z → rho z ≤ R → gradientFun (I := I) (G.metric s) rho z ≠ 0 := by
         intro s _ z hzr hzR
-        have hmidR : R < (R + Qc) / 2 := by linarith
-        have hmidQ : (R + Qc) / 2 < Qc := by linarith
+        have hmidR : R < (R + Qc) / 2 := by linarith only [hRQ]
+        have hmidQ : (R + Qc) / 2 < Qc := by linarith only [hRQ]
         have hltmid : rho z < (R + Qc) / 2 := hzR.trans_lt hmidR
         have hrad := SmoothBumpFunction.pos_and_chartRadiusSq_lt_of_cutoffChartRadiusSq_lt
           (I := I) bmp hmidQ hltmid
@@ -258,7 +259,7 @@ theorem scalar_slice_zero_of_nonnegative_slab
           intro heq
           subst heq
           rw [hrhoc] at hzr
-          linarith
+          linarith only [hr, hzr]
         exact SmoothBumpFunction.cutoffChartRadiusSq_gradient_ne_zero (I := I) (G.metric s)
           bmp hcsource hzsource hzcore hzc Qc
       have hlocal : ∀ s ∈ Set.Icc 0 T, T - delta < s → ∀ z : F.M,
@@ -325,25 +326,25 @@ theorem scalar_slice_zero_of_nonnegative_slab
       have hdelta_sq : 0 < delta ^ 2 := sq_pos_of_pos hdelta
       have hkappa : 0 < kappa := by
         dsimp only [kappa]
-        linarith [le_max_left (R / T ^ 2) (R / delta ^ 2), div_pos hR hT_sq]
+        linarith only [le_max_left (R / T ^ 2) (R / delta ^ 2), div_pos hR hT_sq]
       have hinit : R ≤ kappa * T ^ 2 := by
         apply le_of_lt ((div_lt_iff₀ hT_sq).mp ?_)
         dsimp only [kappa]
-        linarith [le_max_left (R / T ^ 2) (R / delta ^ 2)]
+        linarith only [le_max_left (R / T ^ 2) (R / delta ^ 2)]
       have htime : R ≤ kappa * delta ^ 2 := by
         apply le_of_lt ((div_lt_iff₀ hdelta_sq).mp ?_)
         dsimp only [kappa]
-        linarith [le_max_right (R / T ^ 2) (R / delta ^ 2)]
+        linarith only [le_max_right (R / T ^ 2) (R / delta ^ 2)]
       let alpha : ℝ := (2 * kappa * T + B) / m + 1
       have hnum : 0 ≤ 2 * kappa * T + B := by positivity
       have halpha : 0 < alpha := by
         dsimp only [alpha]
         have := div_nonneg hnum hm.le
-        linarith
+        linarith only [this]
       have hdom : 2 * kappa * T + B ≤ alpha * m := by
         apply le_of_lt ((div_lt_iff₀ hm).mp ?_)
         dsimp only [alpha]
-        linarith
+        exact lt_add_one _
       have hpos : 0 < u T a :=
         scalar_strong_maximum_principle_of_compact_sublevel_barrier (I := I) G hT
           (fun _ (y : F.M) => (0 : TangentSpace I y)) u hu_cont hu_nonneg hu_time hu_mdiff

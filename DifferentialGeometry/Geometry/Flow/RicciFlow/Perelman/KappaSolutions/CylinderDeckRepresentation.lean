@@ -163,14 +163,14 @@ theorem exists_cylinderDeckRepresentation
           (delta.1 (p.1 : SphereAmbient), delta.2 p.2) ≠ ((p.1 : SphereAmbient), p.2) := by
   classical
   let Phi := cylinderRepresentation_conjugate Psi
-  have hPhiOne (p : SphereTwo × ℝ) : Phi 1 p = p := by
-    change Psi.symm ((1 : FundamentalGroup M (default : M)) • Psi p) = p
-    rw [one_smul, Psi.symm_apply_apply]
+  have hPhiOne (p : SphereTwo × ℝ) : Phi 1 p = p :=
+    (congrArg Psi.symm (one_smul (FundamentalGroup M (default : M)) (Psi p))).trans
+      (Psi.symm_apply_apply p)
   have hPhiMul (gamma delta : FundamentalGroup M (default : M)) (p : SphereTwo × ℝ) :
-      Phi (gamma * delta) p = Phi gamma (Phi delta p) := by
-    change Psi.symm ((gamma * delta) • Psi p) =
-      Psi.symm (gamma • Psi (Psi.symm (delta • Psi p)))
-    rw [Psi.apply_symm_apply, mul_smul]
+      Phi (gamma * delta) p = Phi gamma (Phi delta p) :=
+    congrArg Psi.symm ((mul_smul gamma delta (Psi p)).trans
+      (congrArg (fun q : UniversalCover M => gamma • q)
+        (Psi.apply_symm_apply (delta • Psi p))).symm)
   have hsplit (gamma : FundamentalGroup M (default : M)) :
       ∃ (A : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTwo) (b : LineIsometry),
         (∀ (x : SphereTwo) (v w : TangentSpace (𝓡 2) x),
@@ -180,9 +180,11 @@ theorem exists_cylinderDeckRepresentation
         ∀ (x : SphereTwo) (s : ℝ), Phi gamma (x, s) = (A x, b s) := by
     have ht : ∀ t : ℝ, t = -1 ∨ t = 0 → t ≤ 0 := by
       intro t ht
-      rcases ht with rfl | rfl <;> norm_num
+      rcases ht with rfl | rfl
+      · exact neg_nonpos.mpr zero_le_one
+      · exact le_rfl
     obtain ⟨A, b, hA, hfactor, -⟩ := cylinderDeck_exists_product_affine
-      (Phi gamma) (T := T) (t₀ := -1) (t₁ := 0) (by norm_num)
+      (Phi gamma) (T := T) (t₀ := -1) (t₁ := 0) (neg_ne_zero.mpr one_ne_zero)
       (fun t ht' p v w a b =>
         cylinderRepresentation_metric_preserved g T Psi hproduct gamma t (ht t ht') p v w a b)
     exact ⟨A, b, hA, hfactor⟩
@@ -190,20 +192,22 @@ theorem exists_cylinderDeckRepresentation
   let p₀ : SphereTwo := cylinderRepresentationSpherePoint
   have hAOne (x : SphereTwo) : A 1 x = x :=
     (congrArg Prod.fst (hfactor 1 x 0)).symm.trans (congrArg Prod.fst (hPhiOne (x, 0)))
+  have hfactorMul (gamma delta : FundamentalGroup M (default : M))
+      (x : SphereTwo) (s : ℝ) :
+      (A (gamma * delta) x, b (gamma * delta) s) =
+        (A gamma (A delta x), b gamma (b delta s)) :=
+    (hfactor (gamma * delta) x s).symm.trans
+      ((hPhiMul gamma delta (x, s)).trans
+        ((congrArg (Phi gamma) (hfactor delta x s)).trans
+          (hfactor gamma (A delta x) (b delta s))))
   have hAMul (gamma delta : FundamentalGroup M (default : M)) (x : SphereTwo) :
-      A (gamma * delta) x = A gamma (A delta x) := by
-    have h := hPhiMul gamma delta (x, 0)
-    rw [hfactor (gamma * delta) x 0, hfactor delta x 0,
-      hfactor gamma (A delta x) (b delta 0)] at h
-    exact congrArg Prod.fst h
+      A (gamma * delta) x = A gamma (A delta x) :=
+    congrArg Prod.fst (hfactorMul gamma delta x 0)
   have hbOne (s : ℝ) : b 1 s = s :=
     (congrArg Prod.snd (hfactor 1 p₀ s)).symm.trans (congrArg Prod.snd (hPhiOne (p₀, s)))
   have hbMul (gamma delta : FundamentalGroup M (default : M)) (s : ℝ) :
-      b (gamma * delta) s = b gamma (b delta s) := by
-    have h := hPhiMul gamma delta (p₀, s)
-    rw [hfactor (gamma * delta) p₀ s, hfactor delta p₀ s,
-      hfactor gamma (A delta p₀) (b delta s)] at h
-    exact congrArg Prod.snd h
+      b (gamma * delta) s = b gamma (b delta s) :=
+    congrArg Prod.snd (hfactorMul gamma delta p₀ s)
   obtain ⟨rhoSphere, hrhoSphere⟩ := orth_rep_of_iso (n := 2) A (by decide)
     hAOne hAMul (fun gamma x v w => (hA gamma x v w).symm)
   let rhoLine : FundamentalGroup M (default : M) →* LineIsometry := {
@@ -212,30 +216,32 @@ theorem exists_cylinderDeckRepresentation
     map_mul' gamma delta := AffineIsometryEquiv.ext (hbMul gamma delta) }
   let rho := rhoSphere.prod rhoLine
   have hdeck (gamma : FundamentalGroup M (default : M)) (x : SphereTwo) (s : ℝ) :
-      gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s) := by
-    change gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rhoSphere gamma) x, b gamma s)
-    rw [hrhoSphere gamma]
-    have h := congrArg Psi (hfactor gamma x s)
-    change Psi (Psi.symm (gamma • Psi (x, s))) = Psi (A gamma x, b gamma s) at h
-    rw [Psi.apply_symm_apply] at h
-    exact h
+      gamma • Psi (x, s) = Psi (sphereDiffeo (n := 2) (rho gamma).1 x, (rho gamma).2 s) :=
+    ((Psi.apply_symm_apply (gamma • Psi (x, s))).symm.trans
+      (congrArg Psi (hfactor gamma x s))).trans
+        (congrArg (fun f : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereTwo =>
+          Psi (f x, b gamma s)) (hrhoSphere gamma)).symm
   have hinjective : Function.Injective rho := by
     intro gamma delta h
     apply cylinderRepresentation_deck_eval_injective (Psi (p₀, 0))
     change gamma • Psi (p₀, 0) = delta • Psi (p₀, 0)
-    rw [hdeck, hdeck, h]
+    exact (hdeck gamma p₀ 0).trans
+      ((congrArg (fun q : CylinderIsometry =>
+        Psi (sphereDiffeo (n := 2) q.1 p₀, q.2 0)) h).trans (hdeck delta p₀ 0).symm)
   refine ⟨rho, hinjective, hdeck, ?_⟩
   intro delta hdelta hne p hfixed
   obtain ⟨gamma, hgamma⟩ := MonoidHom.mem_range.mp hdelta
   have hsphere : sphereDiffeo (n := 2) delta.1 p.1 = p.1 :=
     Subtype.ext (congrArg Prod.fst hfixed)
   have hline : delta.2 p.2 = p.2 := congrArg Prod.snd hfixed
-  have hact : gamma • Psi p = Psi p := by
-    rw [hdeck gamma p.1 p.2, hgamma, hsphere, hline]
+  have hact : gamma • Psi p = Psi p :=
+    (hdeck gamma p.1 p.2).trans
+      ((congrArg (fun q : CylinderIsometry =>
+        Psi (sphereDiffeo (n := 2) q.1 p.1, q.2 p.2)) hgamma).trans
+          (congrArg Psi (Prod.ext hsphere hline)))
   have hgammaOne : gamma = 1 := cylinderRepresentation_deck_eval_injective (Psi p)
     (hact.trans (one_smul (FundamentalGroup M (default : M)) (Psi p)).symm)
-  apply hne
-  rw [← hgamma, hgammaOne, map_one]
+  exact hne (hgamma.symm.trans ((congrArg rho hgammaOne).trans rho.map_one))
 
 end FixedCylinder
 

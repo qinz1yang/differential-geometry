@@ -47,21 +47,21 @@ theorem eq_zero_of_variable_mass_dirichlet_equation
   have hApos (u : H1ComplDirichlet g) : 0 ≤ A u u := by
     rw [hA, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
     have hn := norm_H1ComplDirichletToLp_apply_le g u
-    nlinarith only [hn, norm_nonneg (J u), norm_nonneg u]
+    exact sub_nonneg.mpr (by
+      simpa only [pow_two] using
+        mul_le_mul hn hn (norm_nonneg (J u)) (norm_nonneg u))
   apply Z.eq_zero_of_coercive_mass_dual hT J (H1ComplDirichletToLp_injective g) A
       (fun u z => by simp only [hA, real_inner_comm]) hApos r D hD0 ?_ hsmall ?_ ?_
   · filter_upwards [hDd] with t ht
     intro z
-    rw [ht z, hA]
-    ring
+    rw [ht z, hA, neg_sub]
   · filter_upwards [hD, hp, hv] with t ht hpt hvt
     rw [ht (Z t), L2.inner_def]
     have hsq : c * ‖J (Z t)‖ ^ 2 = ∫ x, c * (J (Z t) x) ^ 2 ∂μ := by
       rw [← real_inner_self_eq_norm_sq, L2.inner_def, ← integral_const_mul]
       apply integral_congr_ae
       filter_upwards with x
-      simp only [RCLike.inner_apply, conj_trivial]
-      ring
+      simp only [RCLike.inner_apply, conj_trivial, pow_two]
     rw [hsq]
     apply integral_mono_ae ((Lp.memLp (J (Z t))).norm.integrable_sq.const_mul c |>.congr ?_)
       ((Lp.memLp (J (Z t))).integrable_mul (Lp.memLp (d t)) |>.congr ?_) ?_
@@ -69,7 +69,7 @@ theorem eq_zero_of_variable_mass_dirichlet_equation
       simp only [Real.norm_eq_abs, sq_abs]
     · filter_upwards with x
       simp only [Pi.mul_apply, RCLike.inner_apply, conj_trivial]
-      ring
+      exact mul_comm _ _
     · filter_upwards [hpt, hvt] with x hpx hvx
       change c * (J (Z t) x) ^ 2 ≤ inner ℝ (J (Z t) x) (d t x)
       rw [hpx]

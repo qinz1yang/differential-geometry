@@ -166,7 +166,7 @@ private theorem laplacian_exp_neg_mul (g : SmoothRiemannianMetric I M)
       _ = _ := by ring
   have hΦ' : DifferentiableAt ℝ (deriv Φ) (f x) := by
     rw [hderiv]
-    fun_prop
+    exact ((hΦ (f x)).const_mul (-α)).differentiableAt
   have h := laplacian_comp (LeviCivita g) g (φ := Φ) (f := f) (x := x)
     (fun s => (hΦ s).differentiableAt) hΦ'
     (hf.mdifferentiable (by simp)) (gradientFun_mdiffAt g hf x)
@@ -198,6 +198,39 @@ private theorem chart_annulus_data (a : M) (b : SmoothBumpFunction I a) (z : E)
   · rw [hright]
     exact hy.1
 
+private theorem chart_annulus_laplacian_factor_pos (α m B q L : ℝ)
+    (hα : 0 < α) (hαm : α * m = B + 1) (hmq : m ≤ q) (hL : L ≤ B) :
+    0 < α ^ 2 * q - α * L := by
+  have hbound := mul_le_mul_of_nonneg_left hmq hα.le
+  rw [hαm] at hbound
+  have hgap : 0 < α * q - L :=
+    sub_pos.mpr (hL.trans_lt ((lt_add_one B).trans_le hbound))
+  rw [sq, mul_assoc, ← mul_sub]
+  exact mul_pos hα hgap
+
+private theorem chart_annulus_exp_bounds (α d R : ℝ)
+    (hα : 0 < α) (hdpos : 0 < d) (hdR : d ≤ R) :
+    0 ≤ Real.exp (-α * d ^ 2) - Real.exp (-α * R ^ 2) ∧
+      Real.exp (-α * d ^ 2) - Real.exp (-α * R ^ 2) < 1 ∧
+      (d < R → 0 < Real.exp (-α * d ^ 2) - Real.exp (-α * R ^ 2)) ∧
+      (d = R → Real.exp (-α * d ^ 2) - Real.exp (-α * R ^ 2) = 0) := by
+  have hsq : d ^ 2 ≤ R ^ 2 := (sq_le_sq₀ hdpos.le (hdpos.le.trans hdR)).mpr hdR
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · apply sub_nonneg.mpr
+    apply Real.exp_le_exp.mpr
+    simpa only [neg_mul] using neg_le_neg (mul_le_mul_of_nonneg_left hsq hα.le)
+  · have he : Real.exp (-α * d ^ 2) ≤ 1 :=
+      Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hα.le)
+        (sq_nonneg d))
+    exact (sub_lt_self _ (Real.exp_pos (-α * R ^ 2))).trans_le he
+  · intro hdlt
+    apply sub_pos.mpr
+    apply Real.exp_lt_exp.mpr
+    have hslt : d ^ 2 < R ^ 2 := (sq_lt_sq₀ hdpos.le (hdpos.le.trans hdR)).mpr hdlt
+    simpa only [neg_mul] using neg_lt_neg (mul_lt_mul_of_pos_left hslt hα)
+  · intro hdEq
+    rw [hdEq, sub_self]
+
 theorem exists_subharmonic_chart_annulus
     (g : SmoothRiemannianMetric I M) (a : M) (b : SmoothBumpFunction I a)
     (z : E) (r R : ℝ) (hr : 0 < r)
@@ -217,11 +250,12 @@ theorem exists_subharmonic_chart_annulus
   let f := cutoffRadialSquare (I := I) b z
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := cutoffRadialSquare_smooth b z
   let q : M → ℝ := fun x => g.inner x (gradientFun g f x) (gradientFun g f x)
+  have hgrad := gradientFun_smooth g hf
   have hq : Continuous q := by
     apply continuous_iff_continuousAt.mpr
     intro x
     exact (CovariantDerivative.metric_inner_contMDiffAt g
-      (gradientFun_smooth g hf).contMDiffAt (gradientFun_smooth g hf).contMDiffAt
+      hgrad.contMDiffAt hgrad.contMDiffAt
       le_rfl).continuousAt
   have hqpos : ∀ x ∈ K, 0 < q x := by
     intro x hx
@@ -242,7 +276,7 @@ theorem exists_subharmonic_chart_annulus
       simpa only [Real.norm_eq_abs] using hB₀ x hx
     exact (le_abs_self _).trans (habs.trans (le_max_left B₀ 0))
   let α : ℝ := (B + 1) / m
-  have hα : 0 < α := div_pos (by linarith only [hB]) hm
+  have hα : 0 < α := div_pos (add_pos_of_nonneg_of_pos hB zero_lt_one) hm
   have hαm : α * m = B + 1 := div_mul_cancel₀ _ hm.ne'
   let ψ : M → ℝ := fun x => Real.exp (-α * f x) - Real.exp (-α * R ^ 2)
   have hExp : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => Real.exp (-α * f x)) :=
@@ -261,39 +295,17 @@ theorem exists_subharmonic_chart_annulus
   have hvalue : ψ x = Real.exp (-α * d ^ 2) - Real.exp (-α * R ^ 2) := by
     dsimp only [ψ]
     rw [hf_value]
-  have hsq : d ^ 2 ≤ R ^ 2 := (sq_le_sq₀ hdpos.le (hdpos.le.trans hdR)).mpr hdR
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_⟩
   · change 0 < laplacian (LeviCivita g) g
       (fun y => Real.exp (-α * f y) - Real.exp (-α * R ^ 2)) x
     rw [laplacian_sub_const (LeviCivita g) g (Real.exp (-α * R ^ 2))
       (hExp.mdifferentiable (by simp)) x, laplacian_exp_neg_mul g f hf α x]
-    have hmq := mul_le_mul_of_nonneg_left (hm_bound x hx) hα.le
-    rw [hαm] at hmq
-    have hgap : 0 < α * q x - laplacian (LeviCivita g) g f x := by
-      linarith only [hmq, hB_bound x hx]
-    have hfactor : α ^ 2 * q x - α * laplacian (LeviCivita g) g f x =
-        α * (α * q x - laplacian (LeviCivita g) g f x) := by ring
     change 0 < Real.exp (-α * f x) *
       (α ^ 2 * q x - α * laplacian (LeviCivita g) g f x)
-    rw [hfactor]
-    exact mul_pos (Real.exp_pos _) (mul_pos hα hgap)
+    exact mul_pos (Real.exp_pos _) (chart_annulus_laplacian_factor_pos α m B (q x)
+      (laplacian (LeviCivita g) g f x) hα hαm (hm_bound x hx) (hB_bound x hx))
   · rw [hvalue]
-    apply sub_nonneg.mpr
-    apply Real.exp_le_exp.mpr
-    simpa only [neg_mul] using neg_le_neg (mul_le_mul_of_nonneg_left hsq hα.le)
-  · rw [hvalue]
-    have he : Real.exp (-α * d ^ 2) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hα.le)
-        (sq_nonneg d))
-    linarith only [he, Real.exp_pos (-α * R ^ 2)]
-  · intro hdlt
-    rw [hvalue]
-    apply sub_pos.mpr
-    apply Real.exp_lt_exp.mpr
-    have hslt : d ^ 2 < R ^ 2 := (sq_lt_sq₀ hdpos.le (hdpos.le.trans hdR)).mpr hdlt
-    simpa only [neg_mul] using neg_lt_neg (mul_lt_mul_of_pos_left hslt hα)
-  · intro hdEq
-    rw [hvalue, show d = R from hdEq, sub_self]
+    exact chart_annulus_exp_bounds α d R hα hdpos hdR
 
 omit [IsManifold I ∞ M] [I.Boundaryless] [T2Space M] in
 private theorem chart_annulus_interior (a : M) (z : E) (r R : ℝ) {x : M}

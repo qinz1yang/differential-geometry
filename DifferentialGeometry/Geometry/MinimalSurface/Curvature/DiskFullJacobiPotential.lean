@@ -120,7 +120,7 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
       have h := congrArg (fun v : E => B v n) hs
       change B (R n n n) n = B (-(R n n n)) n at h
       simp only [map_neg, _root_.neg_apply] at h
-      linarith
+      linarith only [h]
     have hpair (i : Fin 2) : B (R (P i) n n) (P i) = B (R n (P i) (P i)) n :=
       (riemannOp_inner_pair_symm g (U q) (ν q) (P i) (P i) (ν q)).symm
     have hnormalRic : Ric n n = ∑ i : Fin 2, B (R n (P i) (P i)) n := by
@@ -140,7 +140,7 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
     change scalarCurv gN q - scalarCurv g (U q) + Ric n n =
       metricScalarAt gN q / 2 - (metricScalarAt g (U q) + S) / 2
     simp only [metricScalar_eq_scal] at hgauss ⊢
-    linarith
+    linarith only [hgauss]
   refine ⟨VJ, fun _ => rfl, hcoeff, ?_⟩
   intro q
   obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis gN q
@@ -164,6 +164,6 @@ theorem exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
   have hc := hcoeff q b₂ hb₂
   dsimp only at hc
   simp only [metricScalar_eq_scal] at hc
-  linarith
+  linarith only [hS, hc]
 
 end DifferentialGeometry.Geometry

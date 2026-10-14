@@ -156,11 +156,9 @@ omit [T2Space M] [SigmaCompactSpace M] in
 
 theorem SpatialCanonicalWitness.one_le_comparison_constant
     (W : SpatialCanonicalWitness g eps C1 C2 x) : 1 ≤ C2 := by
-  have h := (W.scalar_bounds x (interior_subset W.center_inside)).2
-  by_contra hlt
-  have hlt' : C2 * metricScalarAt g x < 1 * metricScalarAt g x :=
-    mul_lt_mul_of_pos_right (lt_of_not_ge hlt) W.Q_pos
-  linarith
+  exact (mul_le_mul_iff_left₀ W.Q_pos).mp
+    ((le_of_eq (one_mul (metricScalarAt g x))).trans
+      (W.scalar_bounds x (interior_subset W.center_inside)).2)
 
 def SpatialCanonicalWitness.enlargeConstants (W : SpatialCanonicalWitness g eps C1 C2 x)
     {C1' C2' : ℝ} (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :

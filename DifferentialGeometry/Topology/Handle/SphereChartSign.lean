@@ -165,6 +165,7 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   -- the base points
   have hφs : φ 0 ∈ c.source := by rw [hc, stereoChart_source]; exact hφp
   have hψs : ψ 0 ∈ c.source := by rw [hc, stereoChart_source]; exact hψp
+  clear_value c
   set y₀ : E2 := c (φ 0) with hy₀
   have hcy₀ : c.symm y₀ = φ 0 := c.toPartialEquiv.left_inv hφs
   let q₀ : P := (1, y₀)
@@ -195,6 +196,7 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
       c.source
     rw [hdirψ]
     exact hψs
+  clear_value X G' ι
   set q₂ := X.symm (G' (X q₀)) with hq₂def
   have hq₂ : q₂ ∈ X.source := X.map_target hG'tgt
   have hXq₂ : X q₂ = G' (X q₀) := X.right_inv hG'tgt
@@ -217,14 +219,15 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   have hT : HasFDerivAt T L q₀ := hdiffXs.comp q₀ (hdiffG.comp q₀ (hdiffX q₀ hq₀))
   -- `B` inverts `A₂`
   have hBA : B.comp A₂ = ContinuousLinearMap.id ℝ P := by
-    have hcomp : HasFDerivAt (fun q => X.symm (X q)) (B.comp A₂) q₂ := by
-      have h := hdiffXs
-      rw [← hXq₂] at h
-      exact h.comp q₂ (hdiffX q₂ hq₂)
-    have hid : (fun q => X.symm (X q)) =ᶠ[𝓝 q₂] id := by
-      filter_upwards [X.open_source.mem_nhds hq₂] with q hq
-      exact X.left_inv hq
-    exact hcomp.unique ((hasFDerivAt_id q₂).congr_of_eventuallyEq hid)
+    as_aux_lemma =>
+      have hcomp : HasFDerivAt (fun q => X.symm (X q)) (B.comp A₂) q₂ := by
+        have h := hdiffXs
+        rw [← hXq₂] at h
+        exact h.comp q₂ (hdiffX q₂ hq₂)
+      have hid : (fun q => X.symm (X q)) =ᶠ[𝓝 q₂] id := by
+        filter_upwards [X.open_source.mem_nhds hq₂] with q hq
+        exact X.left_inv hq
+      exact hcomp.unique ((hasFDerivAt_id q₂).congr_of_eventuallyEq hid)
   have hdetBA : (B : P →ₗ[ℝ] P).det * (A₂ : P →ₗ[ℝ] P).det = 1 := by
     rw [← LinearMap.det_comp]
     change ((B.comp A₂ : P →L[ℝ] P) : P →ₗ[ℝ] P).det = 1
@@ -232,19 +235,20 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
     simp
   -- the Jacobian of `G'` is that of `F`
   have hdetD : (D : P →ₗ[ℝ] P).det = (fderiv ℝ F (φ 0 : E3)).det := by
-    have hFd : HasFDerivAt F (fderiv ℝ F (φ 0 : E3)) (φ 0 : E3) :=
-      ((F.contMDiffOn.contDiffOn.contDiffAt (F.open_source.mem_nhds hF)).differentiableAt
-        (by simp)).hasFDerivAt
-    have hcomp : HasFDerivAt (fun z : P => ι (F (ι.symm z)))
-        ((ι : E3 →L[ℝ] P).comp ((fderiv ℝ F (φ 0 : E3)).comp (ι.symm : P →L[ℝ] E3))) (X q₀) := by
-      have hFd' : HasFDerivAt F (fderiv ℝ F (φ 0 : E3)) (ι.symm (X q₀)) := by
-        rw [hXq₀, ContinuousLinearEquiv.symm_apply_apply]
-        exact hFd
-      exact ι.hasFDerivAt.comp (X q₀) (hFd'.comp (X q₀) ι.symm.hasFDerivAt)
-    have hDeq : D = (ι : E3 →L[ℝ] P).comp ((fderiv ℝ F (φ 0 : E3)).comp (ι.symm : P →L[ℝ] E3)) :=
-      hdiffG.unique hcomp
-    rw [hDeq]
-    exact LinearMap.det_conj (fderiv ℝ F (φ 0 : E3) : E3 →ₗ[ℝ] E3) ι.toLinearEquiv
+    as_aux_lemma =>
+      have hFd : HasFDerivAt F (fderiv ℝ F (φ 0 : E3)) (φ 0 : E3) :=
+        ((F.contMDiffOn.contDiffOn.contDiffAt (F.open_source.mem_nhds hF)).differentiableAt
+          (by simp)).hasFDerivAt
+      have hcomp : HasFDerivAt (fun z : P => ι (F (ι.symm z)))
+          ((ι : E3 →L[ℝ] P).comp ((fderiv ℝ F (φ 0 : E3)).comp (ι.symm : P →L[ℝ] E3))) (X q₀) := by
+        have hFd' : HasFDerivAt F (fderiv ℝ F (φ 0 : E3)) (ι.symm (X q₀)) := by
+          rw [hXq₀, ContinuousLinearEquiv.symm_apply_apply]
+          exact hFd
+        exact ι.hasFDerivAt.comp (X q₀) (hFd'.comp (X q₀) ι.symm.hasFDerivAt)
+      have hDeq : D = (ι : E3 →L[ℝ] P).comp ((fderiv ℝ F (φ 0 : E3)).comp (ι.symm : P →L[ℝ] E3)) :=
+        hdiffG.unique (hcomp.congr_of_eventuallyEq (Filter.Eventually.of_forall hG'))
+      rw [hDeq]
+      exact LinearMap.det_conj (fderiv ℝ F (φ 0 : E3) : E3 →ₗ[ℝ] E3) ι.toLinearEquiv
   -- constant sign of the radial chart's Jacobian
   have hconn : IsPreconnected X.source := by
     rw [hXsource]
@@ -253,25 +257,24 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   have hA₁ne := DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_partialDiffeomorph X hq₀
   have hA₂ne := DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_partialDiffeomorph X hq₂
   have hdetL : 0 < (L : P →ₗ[ℝ] P).det := by
-    have hLdet : (L : P →ₗ[ℝ] P).det =
-        (B : P →ₗ[ℝ] P).det * ((D : P →ₗ[ℝ] P).det * (A₁ : P →ₗ[ℝ] P).det) := by
-      rw [hL]
-      change ((B : P →ₗ[ℝ] P) ∘ₗ ((D : P →ₗ[ℝ] P) ∘ₗ (A₁ : P →ₗ[ℝ] P))).det = _
-      rw [LinearMap.det_comp, LinearMap.det_comp]
-    rw [hLdet, hdetD]
-    have hB : (B : P →ₗ[ℝ] P).det = ((A₂ : P →ₗ[ℝ] P).det)⁻¹ :=
-      eq_inv_of_mul_eq_one_left hdetBA
-    rw [hB]
-    rcases lt_or_gt_of_ne hA₁ne with h1 | h1
-    · have h2 : (A₂ : P →ₗ[ℝ] P).det < 0 := by
-        by_contra h2
-        have h2' : 0 < (A₂ : P →ₗ[ℝ] P).det := lt_of_le_of_ne (not_lt.mp h2) (Ne.symm hA₂ne)
-        exact absurd (hsign.mpr h2') (not_lt.mpr h1.le)
-      have := mul_pos hdet (mul_pos_of_neg_of_neg h1 (inv_lt_zero.mpr h2))
-      nlinarith [this]
-    · have h2 : 0 < (A₂ : P →ₗ[ℝ] P).det := hsign.mp h1
-      have := mul_pos (inv_pos.mpr h2) (mul_pos hdet h1)
-      linarith
+    as_aux_lemma =>
+      have hLdet : (L : P →ₗ[ℝ] P).det =
+          (B : P →ₗ[ℝ] P).det * ((D : P →ₗ[ℝ] P).det * (A₁ : P →ₗ[ℝ] P).det) := by
+        rw [hL]
+        change ((B : P →ₗ[ℝ] P) ∘ₗ ((D : P →ₗ[ℝ] P) ∘ₗ (A₁ : P →ₗ[ℝ] P))).det = _
+        rw [LinearMap.det_comp, LinearMap.det_comp]
+      rw [hLdet, hdetD]
+      have hB : (B : P →ₗ[ℝ] P).det = ((A₂ : P →ₗ[ℝ] P).det)⁻¹ :=
+        eq_inv_of_mul_eq_one_left hdetBA
+      rw [hB]
+      rcases lt_or_gt_of_ne hA₁ne with h1 | h1
+      · have h2 : (A₂ : P →ₗ[ℝ] P).det < 0 := by
+          by_contra h2
+          have h2' : 0 < (A₂ : P →ₗ[ℝ] P).det := lt_of_le_of_ne (not_lt.mp h2) (Ne.symm hA₂ne)
+          exact absurd (hsign.mpr h2') (not_lt.mpr h1.le)
+        exact mul_pos_of_neg_of_neg (inv_lt_zero.mpr h2) (mul_neg_of_pos_of_neg hdet h1)
+      · have h2 : 0 < (A₂ : P →ₗ[ℝ] P).det := hsign.mp h1
+        exact mul_pos (inv_pos.mpr h2) (mul_pos hdet h1)
   -- the formula of `T`
   have hTq (q : P) : T q = (‖F (q.1 • (c.symm q.2 : E3))‖,
       c (DifferentialGeometry.Topology.Manifold.sphereDirection (c.symm 0)
@@ -279,7 +282,7 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
     simp only [T, hXsymm, hG', hX, ContinuousLinearEquiv.symm_apply_apply]
   have hcs : Continuous (fun y : E2 => (c.symm y : E3)) := by
     have h : ContinuousOn c.symm c.target := c.contMDiffOn_invFun.continuousOn
-    rw [hc, stereoChart_target] at h
+    rw [show c.target = univ by rw [hc, stereoChart_target]] at h
     exact continuous_subtype_val.comp (continuousOn_univ.mp h)
   have hdir (z : E3) (hz : ‖z‖ = 1) :
       ((DifferentialGeometry.Topology.Manifold.sphereDirection (c.symm 0) z : _) : E3) = z := by
@@ -295,15 +298,16 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
       (hasFDerivAt_const (1 : ℝ) y₀).prodMk (hasFDerivAt_id y₀)
     exact hT.comp y₀ hin
   have hfst : (ContinuousLinearMap.fst ℝ ℝ E2).comp Lr = 0 := by
-    have h1 : HasFDerivAt (fun y : E2 => (T (1, y)).1)
-        ((ContinuousLinearMap.fst ℝ ℝ E2).comp Lr) y₀ := hasFDerivAt_fst.comp y₀ hTr
-    have hconst : (fun y : E2 => (T (1, y)).1) =ᶠ[𝓝 y₀] fun _ => (1 : ℝ) := by
-      filter_upwards [hnear] with y hy
-      rw [hTq]
-      change ‖F ((1 : ℝ) • (c.symm y : E3))‖ = 1
-      rw [one_smul]
-      exact mem_sphere_zero_iff_norm.mp (hbd ⟨(c.symm y).2, hy⟩)
-    exact h1.unique ((hasFDerivAt_const (1 : ℝ) y₀).congr_of_eventuallyEq hconst)
+    as_aux_lemma =>
+      have h1 : HasFDerivAt (fun y : E2 => (T (1, y)).1)
+          ((ContinuousLinearMap.fst ℝ ℝ E2).comp Lr) y₀ := hasFDerivAt_fst.comp y₀ hTr
+      have hconst : (fun y : E2 => (T (1, y)).1) =ᶠ[𝓝 y₀] fun _ => (1 : ℝ) := by
+        filter_upwards [hnear] with y hy
+        rw [hTq]
+        change ‖F ((1 : ℝ) • (c.symm y : E3))‖ = 1
+        rw [one_smul]
+        exact mem_sphere_zero_iff_norm.mp (hbd ⟨(c.symm y).2, hy⟩)
+      exact h1.unique ((hasFDerivAt_const (1 : ℝ) y₀).congr_of_eventuallyEq hconst)
   let A : E2 →L[ℝ] E2 := (ContinuousLinearMap.snd ℝ ℝ E2).comp Lr
   have hLA (v : E2) : L (0, v) = (0, A v) := by
     have h0 : Lr v = L (0, v) := by
@@ -319,35 +323,36 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   have hG : HasFDerivAt (fun y : E2 => (T (1, y)).2) A y₀ := hasFDerivAt_snd.comp y₀ hTr
   -- the normal entry is nonnegative
   have hn : 0 ≤ (L (1, 0)).1 := by
-    let f : ℝ → ℝ := fun r => (T (r, y₀)).1
-    have hfd : HasDerivAt f (L (1, 0)).1 1 := by
-      have hin : HasFDerivAt (fun r : ℝ => (r, y₀))
-          ((ContinuousLinearMap.id ℝ ℝ).prod (0 : ℝ →L[ℝ] E2)) 1 :=
-        (hasFDerivAt_id (1 : ℝ)).prodMk (hasFDerivAt_const y₀ 1)
-      have h := (hasFDerivAt_fst.comp (1 : ℝ) (hT.comp (1 : ℝ) hin)).hasDerivAt
-      exact h
-    have hf1 : f 1 = 1 := by
-      change (T q₀).1 = 1
+    as_aux_lemma =>
+      let f : ℝ → ℝ := fun r => (T (r, y₀)).1
+      have hfd : HasDerivAt f (L (1, 0)).1 1 := by
+        have hin : HasFDerivAt (fun r : ℝ => (r, y₀))
+            ((ContinuousLinearMap.id ℝ ℝ).prod (0 : ℝ →L[ℝ] E2)) 1 :=
+          (hasFDerivAt_id (1 : ℝ)).prodMk (hasFDerivAt_const y₀ 1)
+        have h := (hasFDerivAt_fst.comp (1 : ℝ) (hT.comp (1 : ℝ) hin)).hasDerivAt
+        exact h
+      have hf1 : f 1 = 1 := by
+        change (T q₀).1 = 1
+        rw [hTq]
+        change ‖F ((1 : ℝ) • (c.symm y₀ : E3))‖ = 1
+        rw [one_smul, hcy₀]
+        exact mem_sphere_zero_iff_norm.mp (hbd ⟨(φ 0).2, hF⟩)
+      have hcont : Continuous (fun r : ℝ => r • (φ 0 : E3)) := continuous_id.smul continuous_const
+      have hev : ∀ᶠ r in 𝓝 (1 : ℝ), r • (φ 0 : E3) ∈ F.source :=
+        hcont.continuousAt.preimage_mem_nhds (F.open_source.mem_nhds (by rw [one_smul]; exact hF))
+      have hpos : ∀ᶠ r in 𝓝 (1 : ℝ), 0 < r := lt_mem_nhds (by norm_num)
+      refine deriv_nonneg_of_le_on_left hfd ?_
+      filter_upwards [hev, hpos] with r hr hr0 hr1
+      rw [hf1]
+      change (T (r, y₀)).1 ≤ 1
       rw [hTq]
-      change ‖F ((1 : ℝ) • (c.symm y₀ : E3))‖ = 1
-      rw [one_smul, hcy₀]
-      exact mem_sphere_zero_iff_norm.mp (hbd ⟨(φ 0).2, hF⟩)
-    have hcont : Continuous (fun r : ℝ => r • (φ 0 : E3)) := continuous_id.smul continuous_const
-    have hev : ∀ᶠ r in 𝓝 (1 : ℝ), r • (φ 0 : E3) ∈ F.source :=
-      hcont.continuousAt.preimage_mem_nhds (F.open_source.mem_nhds (by rw [one_smul]; exact hF))
-    have hpos : ∀ᶠ r in 𝓝 (1 : ℝ), 0 < r := lt_mem_nhds (by norm_num)
-    refine deriv_nonneg_of_le_on_left hfd ?_
-    filter_upwards [hev, hpos] with r hr hr0 hr1
-    rw [hf1]
-    change (T (r, y₀)).1 ≤ 1
-    rw [hTq]
-    change ‖F (r • (c.symm y₀ : E3))‖ ≤ 1
-    rw [hcy₀]
-    have hball : r • (φ 0 : E3) ∈ closedBall (0 : E3) 1 := by
-      rw [mem_closedBall_zero_iff, norm_smul, norm_eq_of_mem_sphere (φ 0), mul_one,
-        Real.norm_eq_abs, abs_of_pos hr0]
-      exact hr1
-    exact mem_closedBall_zero_iff.mp (hside ⟨hball, hr⟩)
+      change ‖F (r • (c.symm y₀ : E3))‖ ≤ 1
+      rw [hcy₀]
+      have hball : r • (φ 0 : E3) ∈ closedBall (0 : E3) 1 := by
+        rw [mem_closedBall_zero_iff, norm_smul, norm_eq_of_mem_sphere (φ 0), mul_one,
+          Real.norm_eq_abs, abs_of_pos hr0]
+        exact hr1
+      exact mem_closedBall_zero_iff.mp (hside ⟨hball, hr⟩)
   -- surjectivity of `L`
   have hLs : Function.Surjective L := by
     have hA₁b := DifferentialGeometry.Analysis.bijective_fderiv_of_partialDiffeomorph X hq₀
@@ -367,19 +372,20 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
       (A.comp (fderiv ℝ (c ∘ φ) 0)) 0 :=
     hG.comp (0 : E2) hφd
   have hψeq : (c ∘ ψ) =ᶠ[𝓝 (0 : E2)] ((fun y : E2 => (T (1, y)).2) ∘ (c ∘ φ)) := by
-    have hopenφ : ∀ᶠ x in 𝓝 (0 : E2), x ∈ (φ.trans c).source :=
-      (φ.trans c).open_source.mem_nhds hφc
-    filter_upwards [hopenφ, heq] with x hx hxeq
-    have hxs : φ x ∈ c.source := hx.2
-    change c (ψ x) = (T (1, c (φ x))).2
-    rw [hTq]
-    change c (ψ x) = c (DifferentialGeometry.Topology.Manifold.sphereDirection (c.symm 0)
-      (F ((1 : ℝ) • (c.symm (c (φ x)) : E3))))
-    rw [one_smul, show (c.symm.toPartialEquiv : _ → _) = c.toPartialEquiv.symm from rfl,
-      c.toPartialEquiv.left_inv hxs, ← hxeq]
-    congr 1
-    apply Subtype.ext
-    exact (hdir (ψ x : E3) (norm_eq_of_mem_sphere (ψ x))).symm
+    as_aux_lemma =>
+      have hopenφ : ∀ᶠ x in 𝓝 (0 : E2), x ∈ (φ.trans c).source :=
+        (φ.trans c).open_source.mem_nhds hφc
+      filter_upwards [hopenφ, heq] with x hx hxeq
+      have hxs : φ x ∈ c.source := hx.2
+      change c (ψ x) = (T (1, c (φ x))).2
+      rw [hTq]
+      change c (ψ x) = c (DifferentialGeometry.Topology.Manifold.sphereDirection (c.symm 0)
+        (F ((1 : ℝ) • (c.symm (c (φ x)) : E3))))
+      rw [one_smul, show (c.symm.toPartialEquiv : _ → _) = c.toPartialEquiv.symm from rfl,
+        c.toPartialEquiv.left_inv hxs, ← hxeq]
+      congr 1
+      apply Subtype.ext
+      exact (hdir (ψ x : E3) (norm_eq_of_mem_sphere (ψ x))).symm
   have hψd : fderiv ℝ (c ∘ ψ) 0 = A.comp (fderiv ℝ (c ∘ φ) 0) :=
     (hcomp.congr_of_eventuallyEq hψeq).fderiv
   have hφne := DifferentialGeometry.Analysis.det_fderiv_ne_zero_of_partialDiffeomorph
@@ -393,6 +399,10 @@ theorem det_stereoChart_comp_mul_pos (p : sphere (0 : EuclideanSpace ℝ (Fin 3)
   have hφne' : ((fderiv ℝ (c ∘ φ) 0 : E2 →L[ℝ] E2) : E2 →ₗ[ℝ] E2).det ≠ 0 := hφne
   have hsq := pow_pos (abs_pos.mpr hφne') 2
   rw [sq_abs] at hsq
-  nlinarith [hAdet, hsq]
+  calc
+    0 < (A : E2 →ₗ[ℝ] E2).det *
+        (((fderiv ℝ (c ∘ φ) 0 : E2 →L[ℝ] E2) : E2 →ₗ[ℝ] E2).det ^ 2) :=
+      mul_pos hAdet hsq
+    _ = _ := by ring
 
 end DifferentialGeometry.Topology.Handle

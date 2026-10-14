@@ -127,8 +127,7 @@ theorem nonempty_flowScaleInjectivityBound_of_noncollapsed_unit_curvature
   let _ : ConnectedSpace (Y.obj i).M := hconn i
   let hEnorm : IsMetricNorm (I := I) (Y.obj i).metric := by
     intro y v
-    with_unfolding_all
-      exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (Y.obj i).metric y v
+    exact tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) (Y.obj i).metric y v
   have hRm : ∀ y : (Y.obj i).M,
       riemannianEDist I (Y.obj i).basepoint y < ENNReal.ofReal rho →
       Real.sqrt (Tensor0SBundle.normSq0S (I := I) (Y.obj i).metric y 4

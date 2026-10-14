@@ -84,10 +84,10 @@ theorem neg_ricci_trace_eq_GB
       rw [smul_smul, mul_inv_cancel₀ hc, one_smul]
     have he1 : g.inner x e1 e1 = 1 := by
       rw [inner_smul_smul_GB, ← hcc]
-      field_simp
+      rw [mul_mul_mul_comm, inv_mul_cancel₀ hc, mul_one]
     have he2 : g.inner x e2 e2 = 1 := by
       rw [inner_smul_smul_GB, ← heq, ← hcc]
-      field_simp
+      rw [mul_mul_mul_comm, inv_mul_cancel₀ hc, mul_one]
     have he12 : g.inner x e1 e2 = 0 := by
       rw [inner_smul_smul_GB, hvw, mul_zero]
     have hpair :=
@@ -110,7 +110,7 @@ theorem neg_ricci_trace_eq_GB
         g.inner x v v * (ricciTensor (I := 𝓘(ℝ, E)) g x e1 e1 +
           ricciTensor (I := 𝓘(ℝ, E)) g x e2 e2) := by
       rw [hRv, hRw]
-      ring
+      exact (mul_add _ _ _).symm
     rw [hRic, hK, hpair]
     ring
 

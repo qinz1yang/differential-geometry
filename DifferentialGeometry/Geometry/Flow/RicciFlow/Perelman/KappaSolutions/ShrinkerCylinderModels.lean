@@ -117,13 +117,15 @@ theorem NoncompactShrinkerIsometryModels.exists_shrinking_quotient_models
   rcases h with ⟨d, hd, hf⟩ | ⟨d, hd, hf⟩ | ⟨d, hd, hf⟩
   · exact Or.inl ⟨d, fun t ht =>
       pullbackMetric_eq_shrinkingCylinderMetric_of_affine_ricci g hflow d hd t ht, hf⟩
-  · refine Or.inr (Or.inl ⟨d, ?_, hf⟩)
-    have hzero : Diffeomorph.pullbackMetricCross (g 0)
-        (cylinderAntipodalQuotientDiffeomorph.trans d) = cylinderAntipodalQuotientMetric := by
-      rw [← Diffeomorph.pullbackMetricCross_trans, hd,
-        cylinderAntipodalQuotientDiffeomorph_pullbackMetric]
-    exact fun t ht => pullback_antipodalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ricci
-      g hflow (cylinderAntipodalQuotientDiffeomorph.trans d) hzero t ht
+  · have hzero : Diffeomorph.pullbackMetricCross (g 0)
+        (cylinderAntipodalQuotientDiffeomorph.trans d) = cylinderAntipodalQuotientMetric :=
+      (Diffeomorph.pullbackMetricCross_trans ..).symm.trans
+        ((congrArg
+          (fun metric => Diffeomorph.pullbackMetricCross metric cylinderAntipodalQuotientDiffeomorph)
+          hd).trans cylinderAntipodalQuotientDiffeomorph_pullbackMetric)
+    exact Or.inr (Or.inl ⟨d, fun t ht =>
+      pullback_antipodalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ricci
+        g hflow (cylinderAntipodalQuotientDiffeomorph.trans d) hzero t ht, hf⟩)
   · exact Or.inr (Or.inr ⟨d, fun t ht =>
       pullback_diagonalQuotient_metric_eq_shrinkingCylinderMetric_of_affine_ricci g hflow d hd t ht, hf⟩)
 

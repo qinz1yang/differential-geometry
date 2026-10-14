@@ -284,8 +284,9 @@ theorem collar_horocycle_acceleration_CV
   have hsq := inner_self_eq_sq_of_normal_CV (H.metric.restrictOpen d.neighborhood)
     (collarSlice_CV d (γ t)) (mfderiv torusModel (𝓡 3) (collarSlice_CV d) (γ t)).toLinearMap
     hL hdim _ _ hn hnL hGauss
-  rw [hsq, (H.metric.restrictOpen d.neighborhood).symm, hN, hH]
-  ring
+  exact hsq.trans ((congrArg (fun r : ℝ => r ^ 2)
+    (((H.metric.restrictOpen d.neighborhood).symm _ _ _).trans
+      (hN.trans (congrArg (fun r : ℝ => -r) hH)))).trans (neg_sq _))
 
 end Collar
 

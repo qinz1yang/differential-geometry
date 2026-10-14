@@ -110,6 +110,10 @@ theorem exists_soulNormalBundle
   have vbE : VectorBundle ℝ (EuclideanSpace ℝ (Fin k)) V := remodelVectorBundle L hσ
   have cvbE : ContMDiffVectorBundle ∞ (EuclideanSpace ℝ (Fin k)) V 𝓘(ℝ, EB) :=
     remodelContMDiffVectorBundle (IB := 𝓘(ℝ, EB)) L hσ
+  have hfix (s : B) (w : V s) : Phat s (w : EuclideanSpace ℝ (Fin K)) = w := by
+    obtain ⟨u, hu⟩ := w.2
+    rw [← hu]
+    exact congrArg (fun T => T u) (hPi s)
   -- the inclusion of the re-modelled bundle into `B × ℝ^K`
   have hincl : ContMDiff (𝓘(ℝ, EB).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin k)))
       (𝓘(ℝ, EB).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin K))) ∞
@@ -143,17 +147,9 @@ theorem exists_soulNormalBundle
     obtain ⟨A, hA⟩ := hιlin s
     exact ⟨A.comp (Sb.fiber s).subtypeL, fun w => hA _⟩
   · rintro ⟨s, w⟩
-    have hw : Phat s (w : EuclideanSpace ℝ (Fin K)) = w := by
-      obtain ⟨u, hu⟩ := w.2
-      rw [← hu]
-      exact congrArg (fun T => T u) (hPi s)
-    exact (hιnor s _ hw).2
+    exact (hιnor s _ (hfix s w)).2
   · rintro ⟨s, w⟩
-    have hw : Phat s (w : EuclideanSpace ℝ (Fin K)) = w := by
-      obtain ⟨u, hu⟩ := w.2
-      rw [← hu]
-      exact congrArg (fun T => T u) (hPi s)
-    exact (hιnor s _ hw).1
+    exact (hιnor s _ (hfix s w)).1
   · intro v hv
     obtain ⟨s, w, hw, rfl⟩ := hιonto v hv
     exact ⟨⟨s, ⟨w, ⟨w, hw⟩⟩⟩, rfl⟩

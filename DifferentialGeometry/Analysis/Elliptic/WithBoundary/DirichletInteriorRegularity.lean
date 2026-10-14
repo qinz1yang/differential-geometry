@@ -39,16 +39,17 @@ theorem memWkp_chartInverse_dirichletLaplacianDomain_of_source
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))) Ω) :
     MemWkp (m + 2) 2 (fun z => H1ComplDirichletToLp q (u : H1ComplDirichlet q)
       ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))) V := by
+  have h12 : (1 : ℝ≥0∞) ≤ 2 := one_le_two
   have hVc : IsCompact (closure V) :=
     hΩc.of_isClosed_subset isClosed_closure (hVΩ.trans subset_closure)
-  let : NeZero (Module.finrank ℝ EuN) := ⟨by simpa using (NeZero.ne n)⟩
+  let : NeZero (Module.finrank ℝ EuN) :=
+    ⟨by simpa only [finrank_euclideanSpace_fin] using (NeZero.ne n)⟩
   obtain ⟨B, hB, _⟩ := exists_smooth_metric_extension_of_subset_interior q α hΩc hΩs
   have htarget : closure Ω ⊆ chartTargetEuclid (I := I_hs) α :=
     hΩs.trans (image_mono interior_subset)
   have hpos (z : EuStd) (hz : z ∈ closure Ω) : (B.a z).PosDef := by
-    have heq : B.a z = Matrix.of (fun i j => weightedInvGramOnEuclid q α i j z) := by
-      ext i j
-      exact hB z hz i j
+    have heq : B.a z = Matrix.of (fun i j => weightedInvGramOnEuclid q α i j z) :=
+      funext fun i => funext fun j => hB z hz i j
     rw [heq]
     exact weightedInvGramOnEuclid_posDef q α (htarget hz)
   obtain ⟨A, hA⟩ := ellipticCoeff_of_continuous_posDef_on_compact
@@ -69,8 +70,8 @@ theorem memWkp_chartInverse_dirichletLaplacianDomain_of_source
     DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ
       (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i
         (u : H1ComplDirichlet q)) (hu.isWeakGrad i)
-      ((Lp.memLp _).locallyIntegrable (by norm_num))
-      ((hu.weakGrad_component_memLp i).locallyIntegrable (by norm_num))
+      ((Lp.memLp _).locallyIntegrable h12)
+      ((hu.weakGrad_component_memLp i).locallyIntegrable h12)
   have hdiv : DeGiorgi.HasWeakDiv (fun z => -f z)
       (fun z => DeGiorgi.matMulE (A.a z) (hu.weakGrad z)) Ω := by
     apply (hasWeakDiv_dirichlet_chart_gradient q α hΩ hΩc hΩs u).congr_ae
@@ -82,13 +83,17 @@ theorem memWkp_chartInverse_dirichletLaplacianDomain_of_source
       simp only [DeGiorgi.matMulE_apply, Matrix.mulVec, dotProduct]
       apply Finset.sum_congr rfl
       intro i _
-      rw [← hz i, hA, hB z (subset_closure hzm) j i]
-      unfold weightedInvGramOnEuclid
-      rw [invGramOnEuclid_symm_of_mem q α j i (htarget (subset_closure hzm))]
-      exact mul_comm _ _
+      have hcoeff : A.a z j i =
+          densityOnEuclid q α z * invGramOnEuclid q α i j z :=
+        (congrArg (fun a => a z j i) hA).trans
+          ((hB z (subset_closure hzm) j i).trans
+            (congrArg (fun x : ℝ => densityOnEuclid q α z * x)
+              (invGramOnEuclid_symm_of_mem q α j i (htarget (subset_closure hzm)))))
+      exact (mul_comm _ _).trans
+        (congrArg₂ (fun a b : ℝ => a * b) hcoeff.symm (hz i))
   have hfm : MemWkp m 2 f Ω := by
     simpa only [f, neg_one_mul, smul_eq_mul] using
-      hf.const_smul (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ (-1 : ℝ)
+      hf.const_smul h12 hΩ (-1 : ℝ)
   have hweak := (DeGiorgi.bilinFormOfCoeff_eq_integral_iff_hasWeakDiv
     hΩ hu hfm.memLp).mpr hdiv
   exact DeGiorgi.memWkp_add_two_of_bilinFormOfCoeff_eq_integral m

@@ -98,14 +98,14 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
   have hb : ContDiffAt ℝ 2 (c k) y := (hc k).contDiffAt hyU
   have hs : ∀ᶠ z in 𝓝 y, ∀ u t : E, c k z u t = c k z t u :=
     Filter.eventually_of_mem hyU fun z hz => hsymm k z hz
-  have hcoer : IsCoercive (c k y) := ⟨lam, hlam, fun u => by linarith [hk1 y hy u]⟩
+  have hcoer : IsCoercive (c k y) := ⟨lam, hlam, fun u => by linarith only [hk1 y hy u]⟩
   have hdeg : ∀ V : E, (κ - δ) * (c k y V V * c k y V V - (c k y V V) ^ 2) ≤
       coefficientRm04 (c k) y V V V V := by
     intro V
     have h := coefficientRm04_swap_left (c k) y V V V V
     have h0 : c k y V V * c k y V V - (c k y V V) ^ 2 = 0 := by ring
     rw [h0, mul_zero]
-    linarith
+    linarith only [h]
   have horth : ∀ V W : E, ‖V‖ = 1 → ‖W‖ = 1 → inner ℝ V W = 0 →
       (κ - δ) * (c k y V V * c k y W W - (c k y V W) ^ 2) ≤
         coefficientRm04 (c k) y V W W V := by
@@ -126,9 +126,9 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
     have hapos : 0 < c k y V V := lt_of_lt_of_le hlam ha
     have hX : lam * c k y V V ≤ c k y V V * c k y W W - (c k y V W) ^ 2 := by
       refine le_of_mul_le_mul_left ?_ hapos
-      nlinarith [mul_nonneg hlam.le (sq_nonneg (c k y V W))]
+      nlinarith only [hq, mul_nonneg hlam.le (sq_nonneg (c k y V W))]
     have hGk : lam ^ 2 ≤ c k y V V * c k y W W - (c k y V W) ^ 2 := by
-      nlinarith [mul_le_mul_of_nonneg_left ha hlam.le]
+      nlinarith only [hX, mul_le_mul_of_nonneg_left ha hlam.le]
     have hVb : V ∈ Metric.closedBall (0 : E) 1 := mem_closedBall_zero_iff.2 hV.le
     have hWb : W ∈ Metric.closedBall (0 : E) 1 := mem_closedBall_zero_iff.2 hW.le
     have h1 := hk2 (y, V, W, W, V) ⟨hy, hVb, hWb, hWb, hVb⟩
@@ -145,9 +145,9 @@ theorem eventually_coefficientRm04_lower_of_level (hU : IsOpen U) (hL : IsCompac
         exact mul_le_mul_of_nonneg_left h3.le (abs_nonneg κ)
       have hfrac : |κ| * (δ * lam ^ 2 / (2 * (|κ| + 1))) ≤ δ * lam ^ 2 / 2 := by
         rw [mul_div_assoc', div_le_div_iff₀ (by positivity) (by positivity)]
-        nlinarith [abs_nonneg κ, mul_pos hδ (pow_pos hlam 2)]
-      linarith [neg_abs_le (κ * G₀ - κ * Gk)]
-    nlinarith [mul_le_mul_of_nonneg_left hGk hδ.le]
+        nlinarith only [abs_nonneg κ, mul_pos hδ (pow_pos hlam 2)]
+      linarith only [habs, hfrac, neg_abs_le (κ * G₀ - κ * Gk)]
+    nlinarith only [h0, h2, hκG, mul_le_mul_of_nonneg_left hGk hδ.le]
   by_cases hv0 : v = 0
   · exact lower_transfer_level hb hs hcoer (hdeg w) 0 0 1 0 (by simp [hv0]) (by simp)
   · have hnv : ‖v‖ ≠ 0 := norm_ne_zero_iff.2 hv0

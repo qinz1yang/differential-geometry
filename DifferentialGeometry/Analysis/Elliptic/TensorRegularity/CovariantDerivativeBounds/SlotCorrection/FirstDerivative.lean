@@ -56,9 +56,17 @@ lemma R_contDiffOn_goodSet
           (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
     rw [Set.inter_self]
     rfl
-  have hrewrite := (Bundle.Trivialization.contMDiffOn_section_baseSet_iff
-    (e := trivializationAt (TensorRSModel r s ℝ E)
-      (fun x : M => TensorRSSpace r s I x) α)).mp hsmooth_total.contMDiffOn
+  have hrewrite :
+      ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+        (fun x : M =>
+          ((trivializationAt (TensorRSModel r s ℝ E)
+            (fun y : M => TensorRSSpace r s I y) α)
+            ⟨x, T.toSection x⟩).2)
+        (trivializationAt (TensorRSModel r s ℝ E)
+          (fun y : M => TensorRSSpace r s I y) α).baseSet :=
+    (Bundle.Trivialization.contMDiffOn_section_baseSet_iff
+      (e := trivializationAt (TensorRSModel r s ℝ E)
+        (fun x : M => TensorRSSpace r s I x) α)).mp hsmooth_total.contMDiffOn
   rw [hbase] at hrewrite
   have hcenter_of_mass_on_source :
       ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -74,45 +82,20 @@ lemma R_contDiffOn_goodSet
         (fun y : M => TensorRSSpace r s I y) α).linearMapAt ℝ x
         (T.toSection x) = _
     rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hx_base]
-  have h_good_eq_source :
-      chartLeviCivitaGoodSet (I := I) α = (chartAt H α).source := by
-    rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α,
-      extChartAt_source_eq_chartAt_source (I := I)]
-  have hcm_on_good :
-      ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun b : M => tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) b)
-        (chartLeviCivitaGoodSet (I := I) α) := by
-    rw [h_good_eq_source]; exact hcenter_of_mass_on_source
-  set hgood_open : IsOpen (chartLeviCivitaGoodSet (I := I) α) :=
-    chartLeviCivitaGoodSet_isOpen (I := I) α
-  intro y hy
-  rcases hy with ⟨x, hx_good, rfl⟩
-  set F : M → TensorRSModel r s ℝ E :=
-    fun b : M => tensorRSChartESectionRepr (I := I) r s α
-      (fun y' : M => T.toSection y') b with hF_def
-  have hF_at : ContMDiffAt I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞ F x :=
-    hcm_on_good.contMDiffAt (hgood_open.mem_nhds hx_good)
-  set φ := extChartAt I α
-  have hx_source : x ∈ (chartAt H α).source :=
-    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx_good
-  have hxφ_source : x ∈ φ.source := by
-    rw [extChartAt_source]; exact hx_source
-  have hxφ_target : φ x ∈ φ.target := φ.map_source hxφ_source
-  have hxφ_inv : φ.symm (φ x) = x := φ.left_inv hxφ_source
+  let φ := extChartAt I α
   have hsymm_on :
       ContMDiffOn 𝓘(ℝ, E) I (∞ : WithTop ℕ∞) φ.symm φ.target :=
     contMDiffOn_extChartAt_symm (I := I) (n := ∞) (x := α)
-  have hsymm_at : ContMDiffWithinAt 𝓘(ℝ, E) I (∞ : WithTop ℕ∞)
-      φ.symm φ.target (φ x) := hsymm_on (φ x) hxφ_target
-  have hF_at' : ContMDiffAt I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      F (φ.symm (φ x)) := by
-    rw [hxφ_inv]; exact hF_at
-  have hcomp_at : ContMDiffWithinAt 𝓘(ℝ, E) (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (F ∘ φ.symm) φ.target (φ x) :=
-    hF_at'.comp_contMDiffWithinAt (φ x) hsymm_at
-  rw [contMDiffWithinAt_iff_contDiffWithinAt] at hcomp_at
-  refine hcomp_at.mono ?_
+  have hcomp_on :
+      ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
+        (tensorRSChartESectionRepr (I := I) r s α
+          (fun y : M => T.toSection y) ∘ φ.symm) φ.target :=
+    hcenter_of_mass_on_source.comp hsymm_on (by
+      intro y hy
+      have hsource := (extChartAt I α).map_target hy
+      rw [extChartAt_source] at hsource
+      exact hsource)
+  refine (contMDiffOn_iff_contDiffOn.mp hcomp_on).mono ?_
   intro z hz
   rcases hz with ⟨x', hx'_good, rfl⟩
   exact interior_subset

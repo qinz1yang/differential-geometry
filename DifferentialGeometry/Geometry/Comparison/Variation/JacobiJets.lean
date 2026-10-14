@@ -36,6 +36,46 @@ private theorem derivAlongWithin_univ_eq_covDerivAlong_of_eq_zero
     ChartChristoffel.contraction_zero_right, add_zero, derivWithin_univ]
   rfl
 
+private theorem curvature_section_apply_contMDiffAt
+    (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
+    (X Y Z : ∀ t, TangentSpace I (γ t)) {t : ℝ}
+    (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ t)
+    (hX : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
+      (fun s => (⟨γ s, X s⟩ : TangentBundle I M)) t)
+    (hY : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
+      (fun s => (⟨γ s, Y s⟩ : TangentBundle I M)) t)
+    (hZ : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
+      (fun s => (⟨γ s, Z s⟩ : TangentBundle I M)) t) :
+    ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 1
+      (fun s => (⟨γ s, riemannOp (LeviCivita g) (γ s) (X s) (Y s) (Z s)⟩ :
+        TangentBundle I M)) t := by
+  let : CompleteSpace E := FiniteDimensional.complete ℝ E
+  let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedSpace
+  let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedSpace
+  have hR : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E →L[ℝ] E)) 1
+      (fun s => (⟨γ s, riemannOp (LeviCivita g) (γ s)⟩ :
+        TotalSpace (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)
+          (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
+            TangentSpace I x))) t :=
+    ((riemannOp_section_contMDiff g).contMDiffAt.of_le (show 1 ≤ ∞ by simp)).comp t hγ
+  have hR1 : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E)) 1
+      (fun s => (⟨γ s, riemannOp (LeviCivita g) (γ s) (X s)⟩ :
+        TotalSpace (E →L[ℝ] E →L[ℝ] E)
+          (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x))) t :=
+    ContMDiffAt.clm_bundle_apply
+      (F₁ := E) (F₂ := E →L[ℝ] E →L[ℝ] E)
+      (E₁ := fun x : M => TangentSpace I x)
+      (E₂ := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
+      (b := γ) (ϕ := fun s => riemannOp (LeviCivita g) (γ s)) (v := X) hR hX
+  exact ContMDiffAt.clm_bundle_apply₂
+    (F₁ := E) (F₂ := E) (F₃ := E)
+    (E₁ := fun x : M => TangentSpace I x)
+    (E₂ := fun x : M => TangentSpace I x) (E₃ := fun x : M => TangentSpace I x)
+    (b := γ) (ψ := fun s => riemannOp (LeviCivita g) (γ s) (X s)) hR1 hY hZ
+
 private theorem curvature_contraction_contMDiffAt
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M}
     (Y Z : ∀ t, TangentSpace I (γ t)) {t : ℝ}
@@ -66,24 +106,8 @@ private theorem curvature_contraction_contMDiffAt
     filter_upwards [e.open_baseSet.mem_nhds he] with x hx
     rw [← e.continuousLinearMapAt_apply_of_mem ℝ hx,
       e.continuousLinearMapAt_symmL hx]
-  have hR := ((riemannOp_section_contMDiff g).contMDiffAt.of_le (show 1 ≤ ∞ by simp)).comp t hγ
-  have hR1 := ContMDiffAt.clm_bundle_apply
-    (F₁ := E) (F₂ := E →L[ℝ] E →L[ℝ] E)
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
-    (b := γ) (ϕ := fun s => riemannOp (LeviCivita g) (γ s))
-    (v := fun s => e.symmL ℝ (γ s) v) hR (hv.comp t hγ)
-  have hR2 := ContMDiffAt.clm_bundle_apply
-    (F₁ := E) (F₂ := E →L[ℝ] E)
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)
-    (b := γ) (ϕ := fun s => riemannOp (LeviCivita g) (γ s) (e.symmL ℝ (γ s) v))
-    (v := Y) hR1 hY
-  have hR3 := ContMDiffAt.clm_bundle_apply
-    (F₁ := E) (F₂ := E)
-    (E₁ := fun x : M => TangentSpace I x) (E₂ := fun x : M => TangentSpace I x)
-    (b := γ) (ϕ := fun s => riemannOp (LeviCivita g) (γ s) (e.symmL ℝ (γ s) v) (Y s))
-    (v := Z) hR2 hZ
+  have hR3 := curvature_section_apply_contMDiffAt g
+    (fun s => e.symmL ℝ (γ s) v) Y Z hγ (hv.comp t hγ) hY hZ
   have hc := (Bundle.contMDiffAt_totalSpace.mp hR3).2
   apply hc.congr_of_eventuallyEq
   filter_upwards [hpre] with s hs

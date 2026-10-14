@@ -362,7 +362,9 @@ theorem exists_bounded_branch_isothermal_lower_fields
   let B₀ : ℝ := CJ * ((2 * b₀ + CT) * CE)
   let Q₀ : ℝ := c₀ * CJ
   have hballT : ball (0 : ℂ) r ⊆ e.target := ball_subset_closedBall.trans hrT
-  refine ⟨r, B₀, Q₀, hr, by dsimp [B₀]; positivity, by dsimp [Q₀]; positivity,
+  refine ⟨r, B₀, Q₀, hr,
+    mul_nonneg hCJ0 (mul_nonneg (add_nonneg (mul_nonneg (by norm_num) hb₀) hCT0) hCE0),
+    mul_nonneg hc₀ hCJ0,
     hrT, hBmeas.comp (measurable_inclusion hballT),
     hqmeas.comp (measurable_inclusion hballT), ?_, ?_⟩
   · intro y hy
@@ -375,12 +377,21 @@ theorem exists_bounded_branch_isothermal_lower_fields
     have hdsum : |d (e.symm y) 0| + |d (e.symm y) 1| ≤ 2 * b₀ + CT := by
       have h0 : |d (e.symm y) 0| ≤ |beta (e.symm y) 0| + |T y 0| := abs_sub _ _
       have h1 : |d (e.symm y) 1| ≤ |beta (e.symm y) 1| + |T y 1| := abs_sub _ _
-      linarith [hbetaBound _ hys 0, hbetaBound _ hys 1]
+      calc
+        _ ≤ (|beta (e.symm y) 0| + |T y 0|) +
+            (|beta (e.symm y) 1| + |T y 1|) := add_le_add h0 h1
+        _ = (|beta (e.symm y) 0| + |beta (e.symm y) 1|) +
+            (|T y 0| + |T y 1|) := add_add_add_comm _ _ _ _
+        _ ≤ (b₀ + b₀) + CT :=
+          add_le_add (add_le_add (hbetaBound _ hys 0) (hbetaBound _ hys 1)) hTsum
+        _ = 2 * b₀ + CT := congrArg (fun t : ℝ => t + CT) (two_mul b₀).symm
     have hE1 : ‖E y 1‖ ≤ CE := by
-      have hh : ‖E y 1‖ ≤ ‖E y‖ := by simpa using (E y).le_opNorm (1 : ℂ)
+      have hh : ‖E y 1‖ ≤ ‖E y‖ := by
+        simpa only [norm_one, mul_one] using (E y).le_opNorm (1 : ℂ)
       exact hh.trans (hCE y hyc)
     have hEI : ‖E y Complex.I‖ ≤ CE := by
-      have hh : ‖E y Complex.I‖ ≤ ‖E y‖ := by simpa using (E y).le_opNorm Complex.I
+      have hh : ‖E y Complex.I‖ ≤ ‖E y‖ := by
+        simpa only [Complex.norm_I, mul_one] using (E y).le_opNorm Complex.I
       exact hh.trans (hCE y hyc)
     have hsum : ‖∑ j : Fin 2, d (e.symm y) j • E y ((![1, Complex.I] : Fin 2 → ℂ) j)‖ ≤
         (2 * b₀ + CT) * CE := by
@@ -392,7 +403,7 @@ theorem exists_bounded_branch_isothermal_lower_fields
         _ ≤ |d (e.symm y) 0| * CE + |d (e.symm y) 1| * CE :=
           add_le_add (mul_le_mul_of_nonneg_left hE1 (abs_nonneg _))
             (mul_le_mul_of_nonneg_left hEI (abs_nonneg _))
-        _ = (|d (e.symm y) 0| + |d (e.symm y) 1|) * CE := by ring
+        _ = (|d (e.symm y) 0| + |d (e.symm y) 1|) * CE := (add_mul _ _ _).symm
         _ ≤ (2 * b₀ + CT) * CE := mul_le_mul_of_nonneg_right hdsum hCE0
     change ‖J y • (∑ j : Fin 2, d (e.symm y) j • E y ((![1, Complex.I] : Fin 2 → ℂ) j))‖ ≤ B₀
     rw [norm_smul]

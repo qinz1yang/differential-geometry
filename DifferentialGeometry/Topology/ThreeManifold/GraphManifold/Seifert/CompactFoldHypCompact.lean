@@ -127,7 +127,6 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
   have t21 := sideTwoThree_lt_one h
   have hs := sin_pos_of_le (θ₃_pos σ) (θ₃_le σ)
   have hs2 := sin_pos_of_le (θ₂_pos σ) (θ₂_le σ)
-  have hc := cos_nonneg_of_le (θ₃_pos σ) (θ₃_le σ)
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
   have hw2 := hz.2 2
   rw [wallSide_two_klein h] at hw2
@@ -142,27 +141,28 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
   have hnv1 : normSq σ.vertexOne = sideOneThree σ ^ 2 := by
-    rw [normSq_apply, hv1re, hv1im]; nlinarith
+    rw [normSq_apply, hv1re, hv1im]
+    linear_combination (sideOneThree σ ^ 2) * hcs
   rw [klein_re, klein_im, hv1re, hv1im, hnv1] at hv
   have hq1 : 0 < (1 + sideOneThree σ ^ 2) / 2 := by positivity
   have hA1 := (mul_eq_zero.1 hv).resolve_left hq1.ne'
-  have hqz : 0 < (1 + normSq z) / 2 := by linarith [Complex.normSq_nonneg z]
+  have hqz : 0 < (1 + normSq z) / 2 := by linarith only [Complex.normSq_nonneg z]
   have hA := (mul_nonneg_iff_of_pos_left hqz).1 hw2
   have hy : 0 ≤ (klein z).im := by
     rw [klein_im]
-    have : 0 ≤ z.im := hz.2 0
-    have := Complex.normSq_nonneg z
-    positivity
+    have hzi : 0 ≤ z.im := hz.2 0
+    have hk : 0 ≤ 2 / (1 + normSq z) := by have := Complex.normSq_nonneg z; positivity
+    exact mul_nonneg hk hzi
   have hw1 : 0 ≤ Real.sin σ.θ₃ * (klein z).re - Real.cos σ.θ₃ * (klein z).im := by
     have := hz.2 1
     rw [wallSide_one_apply] at this
     rw [klein_re, klein_im]
     have hk : 0 ≤ 2 / (1 + normSq z) := by have := Complex.normSq_nonneg z; positivity
-    nlinarith
+    convert mul_nonneg hk this using 1 <;> ring
   have hm₁ : 0 < 2 / (1 + sideOneThree σ ^ 2) * sideOneThree σ := by positivity
   have hm₂ : 0 < 2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2) := by positivity
   have hm₂t : 2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2) * (1 + sideTwoThree σ ^ 2) =
-      2 * sideTwoThree σ := by field_simp
+      2 * sideTwoThree σ := div_mul_cancel₀ _ (by positivity)
   have hb := bary_bound_aux (X := (klein z).re) (Y := (klein z).im) (m₁ := 2 /
     (1 + sideOneThree σ ^ 2) * sideOneThree σ) hs (Real.cos_le_one _) hcs hm₁ hm₂ t20 hs2 hm₂t
     hy hw1 hA
@@ -186,7 +186,7 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
         (2 * sideTwoThree σ / (1 + sideTwoThree σ ^ 2)) := by
       rw [← pow_le_pow_iff_left₀ (norm_nonneg _) hm0 two_ne_zero, hK]
       exact hb
-    linarith
+    exact le_trans this hM
   rw [norm_klein] at hKn
   exact le_of_klein_le (norm_nonneg z) hz1 (max_lt t11 t21) hKn
 

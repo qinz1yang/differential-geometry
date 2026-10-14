@@ -471,6 +471,30 @@ theorem chartChristoffelContraction_eq_christoffelBilin_F3C
 
 theorem two_le_infty_F3C : (2 : ℕ∞ω) ≤ ∞ := ENat.LEInfty.out
 
+private theorem neg_add_trace_cancel_F3C {V : Type*} [AddCommGroup V]
+    (a h₁ c h₂ : V) : -(a + h₁ + (c + h₂)) + (h₁ + h₂) = -(a + c) := by
+  abel
+
+open InnerProductSpace in
+private theorem laplacian_comp_trace_F3C {X : ℂ → E} {φ : E → E} {z : ℂ}
+    (hX : ContDiffAt ℝ 2 X z) (hφ : ContDiffAt ℝ 2 φ (X z)) :
+    Laplacian.laplacian (φ ∘ X) z =
+      fderiv ℝ φ (X z) (Laplacian.laplacian X z) +
+        (fderiv ℝ (fderiv ℝ φ) (X z) (fderiv ℝ X z 1) (fderiv ℝ X z 1) +
+          fderiv ℝ (fderiv ℝ φ) (X z) (fderiv ℝ X z Complex.I)
+            (fderiv ℝ X z Complex.I)) := by
+  have hchain := hX.laplacian_comp hφ
+  let D : ℂ →L[ℝ] E := fderiv ℝ X z
+  let H : E →L[ℝ] E →L[ℝ] E := fderiv ℝ (fderiv ℝ φ) (X z)
+  let B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] E := LinearMap.mk₂ ℝ (fun v w => H (D v) (D w))
+    (by intros; simp only [map_add, add_apply])
+    (by intros; simp only [map_smul, smul_apply])
+    (by intros; simp only [map_add]) (by intros; simp only [map_smul])
+  have hsum := bilin_trace_std_F3C B
+  simp only [B, LinearMap.mk₂_apply] at hsum
+  rw [hsum] at hchain
+  exact hchain
+
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
   DifferentialGeometry.Geometry.Operator InnerProductSpace in
 /-- **(c3) chart 方程（选项 α）**：`e ∈ maximalAtlas ∞`（任意，不必是 `chartAt`）、
@@ -498,8 +522,8 @@ theorem laplacian_chart_eq_christoffelBilin_F3C {ι : Type*} [Fintype ι] [Decid
   obtain ⟨X₀, hX₀def⟩ : ∃ X₀ : ℂ → E, X₀ = extChartAt 𝓘(ℝ, E) (U z) ∘ U := ⟨_, rfl⟩
   rw [← hX₀def] at hch
   have hX₀e : X₀ = chartAt E (U z) ∘ U := by
-    funext w
-    simp [hX₀def]
+    rw [hX₀def]
+    rfl
   have hX₀ : ContDiffAt ℝ 2 X₀ z := by
     rw [hX₀def]
     exact ((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := 2) hsrc₀).comp z hU2).contDiffAt
@@ -537,15 +561,7 @@ theorem laplacian_chart_eq_christoffelBilin_F3C {ι : Type*} [Fintype ι] [Decid
       (hX₀.differentiableAt (by norm_num))]
     rfl
   -- Laplacian 链式法则（`stdOrthonormalBasis` 迹换成 `1, I`）
-  have hchain := hX₀.laplacian_comp hφ2
-  let B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] E := LinearMap.mk₂ ℝ
-    (fun v w => fderiv ℝ (fderiv ℝ φ) (X₀ z) (fderiv ℝ X₀ z v) (fderiv ℝ X₀ z w))
-    (by intros; simp only [map_add, add_apply])
-    (by intros; simp only [map_smul, smul_apply])
-    (by intros; simp only [map_add]) (by intros; simp only [map_smul])
-  have hsum := bilin_trace_std_F3C B
-  simp only [B, LinearMap.mk₂_apply] at hsum
-  rw [hsum] at hchain
+  have hchain := laplacian_comp_trace_F3C hX₀ hφ2
   rw [(laplacian_congr_nhds hloc).eq_of_nhds, hchain, hΔ₀, hDX, hDX, ← hφy₀]
   have hT1 := christoffelBilin_transition_F3C G he₀ he (chartModelBasis E) b hy₀ hy₀'
     (fderiv ℝ X₀ z 1) (fderiv ℝ X₀ z 1)
@@ -553,7 +569,7 @@ theorem laplacian_chart_eq_christoffelBilin_F3C {ι : Type*} [Fintype ι] [Decid
     (fderiv ℝ X₀ z Complex.I) (fderiv ℝ X₀ z Complex.I)
   rw [← hφdef] at hT1 hTI
   rw [map_neg, map_add, hT1, hTI]
-  abel
+  exact neg_add_trace_cancel_F3C _ _ _ _
 
 /-! ## consumer（G1）：`IsMorreyDisk` 的内部（只用 `smoothInterior` + `harmonic`） -/
 

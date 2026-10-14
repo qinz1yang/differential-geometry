@@ -282,13 +282,10 @@ theorem uniformHatIdOfComp
   exact
     NetLimitData.uniformHatIdOn (I := I) (X := X) hd P L pb r n rho hrho join
       pointsSeq pSeq radSeq hconn hcomplete hrad hqstar
-      (by simpa [pointsSeq] using hactive_mem)
-      (by simpa [pointsSeq] using hstrict)
-      (by
-        simpa [pointsSeq, decodedCompPoints] using
-          NetLimitData.hatChartPointsOfComp (I := I) (X := X) hd P L pb r n center
-            coordK U V B Binf A Ainf hconn hK hKtarget hsource hcoord hVopen
-            hB hA hBcont hAcont hid hKU hKV)
+      hactive_mem hstrict
+      (NetLimitData.hatChartPointsOfComp (I := I) (X := X) hd P L pb r n center
+        coordK U V B Binf A Ainf hconn hK hKtarget hsource hcoord hVopen
+        hB hA hBcont hAcont hid hKU hKV)
 
 omit [Module.Finite ℝ E] in
 theorem uniformHatIdSelfComp

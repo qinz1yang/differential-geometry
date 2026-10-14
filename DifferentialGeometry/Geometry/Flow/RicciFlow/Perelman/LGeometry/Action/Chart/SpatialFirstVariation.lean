@@ -671,7 +671,7 @@ private theorem coeff_int_deriv
         (lWeakCoeff (I := I) S T a p r (pos q) z) (v.deriv r)‖ ≤ bound r
     have hsumSq : (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 ≤
         2 * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) := by
-      nlinarith [sq_nonneg (‖u.deriv r‖ - ‖v.deriv r‖)]
+      nlinarith only [sq_nonneg (‖u.deriv r‖ - ‖v.deriv r‖)]
     have hforceQuad :
         CD * (‖u.deriv r‖ + ‖v.deriv r‖) ^ 2 * V ≤
           2 * CD * V * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) := by
@@ -685,7 +685,7 @@ private theorem coeff_int_deriv
     have hcrossBase :
         2 * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ ≤
           3 * (‖u.deriv r‖ ^ 2 + ‖v.deriv r‖ ^ 2) := by
-      nlinarith [sq_nonneg (‖u.deriv r‖ - ‖v.deriv r‖),
+      nlinarith only [sq_nonneg (‖u.deriv r‖ - ‖v.deriv r‖),
         sq_nonneg ‖u.deriv r‖]
     have hmomQuad :
         2 * CB * (‖u.deriv r‖ + ‖v.deriv r‖) * ‖v.deriv r‖ ≤

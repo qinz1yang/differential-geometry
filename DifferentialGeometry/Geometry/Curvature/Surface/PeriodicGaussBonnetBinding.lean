@@ -185,6 +185,26 @@ private theorem injective_mfderiv_coe_comp (L : E →L[ℝ] ℝ) (y : E) :
   rw [hcomp, hL] at h
   exact (AddCircle.bijective_mfderiv_coe (L y)).1 h
 
+private theorem linearIndependent_standard_preimages (T : E ≃L[ℝ] ℝ × ℝ) :
+    LinearIndependent ℝ ![T.symm (1, 0), T.symm (0, 1)] := by
+  refine LinearIndependent.pair_iff.mpr fun s t hst => ?_
+  have h := congrArg T hst
+  rw [map_add, map_smul, map_smul, T.apply_symm_apply, T.apply_symm_apply, map_zero] at h
+  simp only [Prod.smul_mk, smul_eq_mul, mul_one, mul_zero, Prod.mk_add_mk, add_zero,
+    zero_add, Prod.mk_eq_zero] at h
+  exact h
+
+private theorem addCircle_pair_standard_periods (T : E ≃L[ℝ] ℝ × ℝ) (y : E) :
+    (((((T (y + T.symm (1, 0))).1 : ℝ) : AddCircle (1 : ℝ)),
+        (((T (y + T.symm (1, 0))).2 : ℝ) : AddCircle (1 : ℝ))) =
+      ((((T y).1 : ℝ) : AddCircle (1 : ℝ)), (((T y).2 : ℝ) : AddCircle (1 : ℝ)))) ∧
+    (((((T (y + T.symm (0, 1))).1 : ℝ) : AddCircle (1 : ℝ)),
+        (((T (y + T.symm (0, 1))).2 : ℝ) : AddCircle (1 : ℝ))) =
+      ((((T y).1 : ℝ) : AddCircle (1 : ℝ)), (((T y).2 : ℝ) : AddCircle (1 : ℝ)))) := by
+  constructor <;>
+    simp only [map_add, T.apply_symm_apply, Prod.fst_add, Prod.snd_add, add_zero,
+      AddCircle.coe_add_period]
+
 variable [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
 
@@ -238,21 +258,14 @@ theorem sectionalCurvature_eq_zero_of_diffeomorph_addCircle_prod (hE : Module.fi
     exact hab
   have hT₁ : T (T.symm (1, 0)) = (1, 0) := T.apply_symm_apply _
   have hT₂ : T (T.symm (0, 1)) = (0, 1) := T.apply_symm_apply _
-  have hli : LinearIndependent ℝ ![T.symm (1, 0), T.symm (0, 1)] := by
-    refine LinearIndependent.pair_iff.mpr fun s t hst => ?_
-    have h := congrArg T hst
-    rw [map_add, map_smul, map_smul, hT₁, hT₂, map_zero] at h
-    simp only [Prod.smul_mk, smul_eq_mul, mul_one, mul_zero, Prod.mk_add_mk, add_zero,
-      zero_add, Prod.mk_eq_zero] at h
-    exact h
+  have hli : LinearIndependent ℝ ![T.symm (1, 0), T.symm (0, 1)] :=
+    linearIndependent_standard_preimages T
   have hper₁ : ∀ y, cov (y + T.symm (1, 0)) = cov y := by
     intro y
-    simp only [cov, pair, map_add, hT₁, Prod.fst_add, Prod.snd_add, add_zero,
-      AddCircle.coe_add_period]
+    exact congrArg Φ (addCircle_pair_standard_periods T y).1
   have hper₂ : ∀ y, cov (y + T.symm (0, 1)) = cov y := by
     intro y
-    simp only [cov, pair, map_add, hT₂, Prod.fst_add, Prod.snd_add, add_zero,
-      AddCircle.coe_add_period]
+    exact congrArg Φ (addCircle_pair_standard_periods T y).2
   exact sectionalCurvature_eq_zero_of_periodic_cover hE k hn hcov hsurj hli hper₁ hper₂ hK
 
 end Torus

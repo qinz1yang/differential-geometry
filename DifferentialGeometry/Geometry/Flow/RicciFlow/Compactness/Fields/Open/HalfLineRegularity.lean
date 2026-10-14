@@ -519,17 +519,15 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_data
   let : T2Space mc.limit.M := mc.limit.t2
   let : IsManifold I ∞ mc.limit.M := mc.limit.smooth
   let : SigmaCompactSpace mc.limit.M := mc.limit.sigmaCompact
-  have hsmooth : MetricFamilySmoothOn (I := I) (M := mc.limit.M) Y.D
-      ({ base := { metric := co.gInf } } :
-        SolutionOn (I := I) (M := mc.limit.M) Y.D).family.metric :=
+  have hsmooth : MetricFamilySmoothOn (I := I) (M := mc.limit.M) Y.D co.gInf :=
     HalfLineMetricConvergenceData.metricSmooth (I := I) (Φ := Φ₀) co hcarrier
       (le_of_eq hregular.symm)
   have hscalarCont : ContinuousOn
       (fun q : Real × mc.limit.M => metricScalarAt (I := I) (co.gInf q.1) q.2)
-      (Y.D.carrier ×ˢ (Set.univ : Set mc.limit.M)) := by
-    have h := HalfLineMetricConvergenceData.scalarCont_carrier (I := I) (Φ := Φ₀) co
-      (le_of_eq hcarrier.symm) cLow hcLow hbound hcovTail
-    simpa only [hcarrier] using h
+      (Y.D.carrier ×ˢ (Set.univ : Set mc.limit.M)) :=
+    (HalfLineMetricConvergenceData.scalarCont_carrier (I := I) (Φ := Φ₀) co
+      (le_of_eq hcarrier.symm) cLow hcLow hbound hcovTail).mono
+      (Set.prod_mono (le_of_eq hcarrier) Set.Subset.rfl)
   exact exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity (I := I) mc Φ₀ R
     bf hsrc htgt co hzero hR cLow hcLow hbound hcovTail (le_of_eq hcarrier) hregular hsmooth
     hscalarCont hscalarTime hricciCont hrm04Cont

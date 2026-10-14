@@ -192,7 +192,7 @@ theorem exists_active_radius {Y : Type uY} [PseudoMetricSpace Y] {s : Set X}
     let Nmax : ℕ := Finset.univ.sup N
     have htail : ∀ᶠ a : ℕ in Filter.atTop, 1 / ((a : ℝ) + 1) < ε / 2 :=
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).eventually
-        (Iio_mem_nhds (by linarith))
+        (Iio_mem_nhds (half_pos hε))
     obtain ⟨Ntail, hNtail⟩ := Filter.eventually_atTop.mp htail
     refine ⟨max Nmax Ntail, fun a ha b hb x hx => ?_⟩
     have ha_max : Nmax ≤ a := le_trans (le_max_left _ _) ha
@@ -216,14 +216,17 @@ theorem exists_active_radius {Y : Type uY} [PseudoMetricSpace Y] {s : Set X}
       have hden : 0 < 2 * ((Fintype.card ι : ℝ) + 1) := by positivity
       rw [← mul_div_assoc]
       apply (div_lt_iff₀ hden).2
-      have hcard_nonneg : 0 ≤ (Fintype.card ι : ℝ) := by positivity
-      nlinarith
+      calc
+        (Fintype.card ι : ℝ) * ε < ((Fintype.card ι : ℝ) + 1) * ε :=
+          mul_lt_mul_of_pos_right (lt_add_of_pos_right _ zero_lt_one) hε
+        _ = ε / 2 * (2 * ((Fintype.card ι : ℝ) + 1)) := by ring
     have hsum_lt :
         (∑ i : ι,
           if μSeq a b x i = 0 then 0 else dist (target x) (pointsSeq a b x i)) <
           ε / 2 :=
       lt_of_le_of_lt hsum_le (hcard ▸ hcard_lt)
-    simpa [radSeq] using add_lt_add_of_lt_of_lt hsum_lt (hNtail a ha_tail)
+    exact lt_of_lt_of_eq
+      (add_lt_add_of_lt_of_lt hsum_lt (hNtail a ha_tail)) (add_halves ε)
 
 structure WeightDataOn (s : Set X) (U : ι → Set X) (μ : X → ι → ℝ) : Prop where
   nonneg : ∀ x ∈ s, ∀ i : ι, 0 ≤ μ x i

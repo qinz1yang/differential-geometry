@@ -68,6 +68,25 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
             tsupport φ ⊆ Ioo c d ×ˢ Ω₀ →
             (∫ p, Q 0 (fun i => Fin.elim0 i) p * fderiv ℝ φ p (1, 0) ∂ν₀) = -∫ p, Rt 0 (fun i => Fin.elim0 i) p * φ p ∂ν₀ := by
   intro μ ν ρ A U K F hK hF hweak μ₀ ν₀ Ft hFtweak hFt
+  have hzero : 0 < (N + 2) + 2 := Nat.zero_lt_succ _
+  have hone : 1 < (N + 2) + 2 := Nat.succ_lt_succ (Nat.zero_lt_succ _)
+  have htwo : 2 ≤ N + 2 := Nat.le_add_left 2 N
+  have hone' : 1 ≤ N + 2 := (by decide : 1 ≤ 2).trans htwo
+  have hlt {m : ℕ} (hm : m < N) : m < N + 2 :=
+    hm.trans_le (Nat.le_add_right N 2)
+  have hlt' {m : ℕ} (hm : m < N + 2) : m < (N + 2) + 2 :=
+    hm.trans_le (Nat.le_add_right (N + 2) 2)
+  have hadd {m : ℕ} (hm : m < N) : m + 2 < N + 2 := Nat.add_lt_add_right hm 2
+  have hsucc {m : ℕ} (hm : m < N) : m + 1 < N + 2 := by omega
+  have htwo_ne : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
+  have htwo_ge : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+  have halgebra {ι : Type} [Fintype ι] (r d u s : ℝ)
+      (a da h : ι → ι → ℝ) (v : ι → ℝ) :
+      r * ((∑ i, ∑ j, a i j * h i j) + (∑ i, ∑ j, da i j * v i) + s - d * u) =
+        (∑ i, ∑ j, (r * a i j) * h i j) +
+          ((∑ i, (∑ j, r * da i j) * v i) + (r * s + -(r * d) * u)) := by
+    simp only [mul_sub, Finset.mul_sum, Finset.sum_mul, mul_add, mul_assoc]
+    ring
   obtain ⟨P, Q, hP, hPweak, hQweak, hQtime⟩ :=
     exists_local_weak_partial_trees_of_metric_divergence_equation
       hG hab hreg α hΩ hΩc hΩs hΩ₀ hΩ₀Ω hac hdb hcd (N + 2) U K F hK hF hweak
@@ -83,16 +102,16 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
     apply (Measure.ae_prod_iff_ae_ae
       (measurableSet_eq_fun (Lp.stronglyMeasurable (V i)).measurable
         (Lp.stronglyMeasurable (K i)).measurable)).mpr
-    filter_upwards [hPweak 0 (by omega) e i, Measure.ae_ae_of_ae_prod hP,
+    filter_upwards [hPweak 0 hzero e i, Measure.ae_ae_of_ae_prod hP,
       ae_restrict_of_ae (s := Icc c d) (hK i),
-      (Lp.memLp (V i)).prodMk_left (by norm_num),
-      ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left (by norm_num)] with t ht hu hk hm hkLp
+      (Lp.memLp (V i)).prodMk_left htwo_ne,
+      ((Lp.memLp (K i)).mono_measure hmeasure).prodMk_left htwo_ne] with t ht hu hk hm hkLp
     exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ₀
       (hasWeakPartialDeriv_congr_ae hΩ₀ i hu ht) (hk.restrict hΩ₀ hsub)
-      (hm.locallyIntegrable (by norm_num)) (hkLp.locallyIntegrable (by norm_num))
+      (hm.locallyIntegrable htwo_ge) (hkLp.locallyIntegrable htwo_ge)
   have hHV (i j) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv j
       (fun z => H i j (t, z)) (fun z => V i (t, z)) Ω₀ :=
-    hPweak 1 (by omega) (Fin.cons i e) j
+    hPweak 1 hone (Fin.cons i e) j
   let G : MetricConnectionFamilyOn (I := I_hs) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnectionOfMetric (g t)
@@ -163,7 +182,7 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
     filter_upwards [hV i] with p hp
     rw [hp]
   obtain ⟨R₀, hR₀, hR₀weak⟩ := exists_lp_weak_deriv_of_weighted_divergence
-    (by norm_num : (1 : ℝ≥0∞) ≤ 2) isOpen_Ioo hΩ₀ (1 : ℝ)
+    htwo_ge isOpen_Ioo hΩ₀ (1 : ℝ)
     ((Lp.memLp U).mono_measure hmeasure) ((Lp.memLp S).mono_measure hmeasure)
     V H hAb hDAb hAs hHV (hρ.mono hregion) (fun p hp => hρne p (hregion hp))
     hρinv (hρinv.fun_mul (r := ∞) hDρ) hweak₀
@@ -179,7 +198,7 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
     filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
     exact (ae_restrict_mem hΩ₀.measurableSet).mono fun z hz => ⟨ht, hz⟩
   have hRalign : R = R₀ := Sobolev.lp_eq_of_weak_deriv_integral
-    (isOpen_Ioo.prod hΩ₀) hmem (by norm_num) (1, 0) hQtime hR₀weak
+    (isOpen_Ioo.prod hΩ₀) hmem htwo_ge (1, 0) hQtime hR₀weak
   have hroot (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
       (∫ p, P 0 e p * fderiv ℝ φ p (1, 0) ∂ν₀) = -∫ p, Q 0 e p * φ p ∂ν₀ := by
@@ -188,15 +207,15 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
     rw [hp]
   have htime := integral_fderiv_prod_left_eq_neg_of_finite_weak_partial_trees
     (N + 2) (1 : ℝ) (fun m β p => P m β p) (fun m β p => Q m β p)
-    (fun m _ β => (Lp.memLp (P m β)).locallyIntegrable (by norm_num))
-    (fun m _ β => (Lp.memLp (Q m β)).locallyIntegrable (by norm_num))
-    (fun m hm β i => hPweak m (by omega) β i) hQweak hroot
+    (fun m _ β => (Lp.memLp (P m β)).locallyIntegrable htwo_ge)
+    (fun m _ β => (Lp.memLp (Q m β)).locallyIntegrable htwo_ge)
+    (fun m hm β i => hPweak m (hlt' hm) β i) hQweak hroot
   have hSm (m β) := (Lp.memLp (F m β)).mono_measure hmeasure
   let S₀ := fun m β => (hSm m β).toLp (F m β)
   have hS₀ (m β) : S₀ m β =ᵐ[ν₀] F m β := (hSm m β).coeFn_toLp
   have hSweak (m) (hm : m < N) (β i) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
       (fun z => S₀ (m + 1) (Fin.cons i β) (t, z)) (fun z => S₀ m β (t, z)) Ω₀ := by
-    filter_upwards [ae_restrict_of_ae (s := Icc c d) (hF m (by omega) β i),
+    filter_upwards [ae_restrict_of_ae (s := Icc c d) (hF m (hlt hm) β i),
       Measure.ae_ae_of_ae_prod (hS₀ m β),
       Measure.ae_ae_of_ae_prod (hS₀ (m + 1) (Fin.cons i β))] with t ht hu hv
     exact (ht.restrict hΩ₀ hsub).congr_ae (Filter.EventuallyEq.symm hu) (Filter.EventuallyEq.symm hv)
@@ -243,9 +262,9 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
       (∫ p, Y i 0 e p * fderiv ℝ φ p (1, 0) ∂ν₀) = -∫ p, DY i 0 e p * φ p ∂ν₀ := by
     rcases i with ⟨i, j⟩ | (i | b)
     · simpa only [Y, DY, Sum.elim_inl, hsnoc, hsnoc₂] using
-        htime 2 (by omega) (Fin.cons j (Fin.cons i e)) φ hφ hφc hφs
+        htime 2 htwo (Fin.cons j (Fin.cons i e)) φ hφ hφc hφs
     · simpa only [Y, DY, Sum.elim_inr, Sum.elim_inl, hsnoc] using
-        htime 1 (by omega) (Fin.cons i e) φ hφ hφc hφs
+        htime 1 hone' (Fin.cons i e) φ hφ hφc hφs
     · cases b
       · exact hroot φ hφ hφc hφs
       · refine (integral_congr_ae ?_).trans (hFt φ hφ hφc hφs)
@@ -260,33 +279,36 @@ theorem exists_local_weak_partial_trees_of_second_time_derivative_of_metric_dive
     simp only [Idx, Z, Y, Fintype.sum_sum_type, Fintype.sum_bool, Bool.false_eq_true,
       ↓reduceIte, Fintype.sum_prod_type, Sum.elim_inl, Sum.elim_inr, hsnoc, hsnoc₂, hs, hu]
     dsimp only [B, C, r, q]
-    simp only [Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_mul, mul_add, mul_assoc]
-    ring
+    simpa only [Finset.sum_add_distrib, add_assoc, mul_assoc, mul_sub, H, V] using
+      halgebra (ι := Fin (Module.finrank ℝ EuN)) (ρ p)⁻¹ (fderiv ℝ ρ p (1, 0)) (U p) (S p)
+        (fun i j => A i j p)
+        (fun i j => fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1))
+        (fun i j => H i j p) (fun i => V i p)
   have hYw (j : Idx) (m) (hm : m < N) (β i) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
       (fun z => Y j (m + 1) (Fin.cons i β) (t, z)) (fun z => Y j m β (t, z)) Ω₀ := by
     rcases j with ij | (j | b)
     · simpa only [Y, Sum.elim_inl, Fin.cons_snoc_eq_snoc_cons] using
-        hPweak (m + 2) (by omega) (Fin.snoc (Fin.snoc β ij.2) ij.1) i
+        hPweak (m + 2) (hlt' (hadd hm)) (Fin.snoc (Fin.snoc β ij.2) ij.1) i
     · simpa only [Y, Sum.elim_inr, Sum.elim_inl, Fin.cons_snoc_eq_snoc_cons] using
-        hPweak (m + 1) (by omega) (Fin.snoc β j) i
+        hPweak (m + 1) (hlt' (hsucc hm)) (Fin.snoc β j) i
     · cases b
-      · exact hPweak m (by omega) β i
+      · exact hPweak m (hlt' (hlt hm)) β i
       · exact hSweak m hm β i
   have hDYw (j : Idx) (m) (hm : m < N) (β i) : ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv i
       (fun z => DY j (m + 1) (Fin.cons i β) (t, z)) (fun z => DY j m β (t, z)) Ω₀ := by
     rcases j with ij | (j | b)
     · simpa only [DY, Sum.elim_inl, Fin.cons_snoc_eq_snoc_cons] using
-        hQweak (m + 2) (by omega) (Fin.snoc (Fin.snoc β ij.2) ij.1) i
+        hQweak (m + 2) (hadd hm) (Fin.snoc (Fin.snoc β ij.2) ij.1) i
     · simpa only [DY, Sum.elim_inr, Sum.elim_inl, Fin.cons_snoc_eq_snoc_cons] using
-        hQweak (m + 1) (by omega) (Fin.snoc β j) i
+        hQweak (m + 1) (hsucc hm) (Fin.snoc β j) i
     · cases b
-      · exact hQweak m (by omega) β i
+      · exact hQweak m (hlt hm) β i
       · exact hFtweak m hm β i
   have hIc : Icc c d ⊆ D.regular := (Icc_subset_Icc hac.le hdb.le).trans hreg
   obtain ⟨Rt, _, hRtw, hRt⟩ := exists_lp_weak_deriv_partial_tree_of_finite_sum
     (μ := μ) isCompact_Icc D.regular_isOpen hIc hW hΩ₀
     (hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure))
-    (hΩ₀Ω.trans (subset_closure.trans hΩs)) (by norm_num : (1 : ℝ≥0∞) ≤ 2) N (1 : ℝ)
+    (hΩ₀Ω.trans (subset_closure.trans hΩs)) htwo_ge N (1 : ℝ)
     R Z hZ Y DY hYw hDYw (by simpa only [interior_Icc] using hY) hRsum
   refine ⟨Q, Rt, hQweak, hRtw, hQtime, ?_⟩
   simpa only [interior_Icc] using hRt

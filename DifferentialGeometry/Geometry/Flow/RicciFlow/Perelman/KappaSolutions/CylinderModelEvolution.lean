@@ -46,6 +46,29 @@ theorem doubleSphereCylinderMetric_eq_roundCylinderMetric :
   erw [doubleSphereCylinderMetric_inner, Geometry.Metric.roundCylinderMetric_inner,
     roundMetric_inner]
 
+private theorem roundThreeCylinderShrinkerMetric_inner_evolution
+    {t : ℝ} (ht : t < 1) (x : SpatialNeckCylinder)
+    (v w : TangentSpace SpatialNeckCylinderModel x) :
+    roundThreeCylinderShrinkerMetric.inner x v w -
+        2 * t * ricciTensor roundThreeCylinderShrinkerMetric x v w =
+      (scalarOneShrinkingCylinderMetric t ht).inner x v w := by
+  rcases x with ⟨y, s⟩
+  rcases v with ⟨v, a⟩
+  rcases w with ⟨w, b⟩
+  erw [roundThreeCylinderShrinkerMetric, SmoothRiemannianMetric.prod_inner,
+    ricciTensor_productMetric, roundTwoSphereShrinkerMetric,
+    roundSphereShrinkerMetric_ricciTensor (by decide : 2 ≤ 2),
+    euclideanMetric_ricciTensor, roundSphereShrinkerMetric, scaleMetric_inner,
+    roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2),
+    scalarOneShrinkingCylinderMetric_inner]
+  change 2 * ((2 : ℝ) - 1) *
+      (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w +
+      inner ℝ a b - 2 * t *
+        ((1 / 2 : ℝ) * (2 * ((2 : ℝ) - 1) *
+          (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w) + 0) = _
+  rw [Real.inner_apply]
+  ring
+
 variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H' M] [IsManifold J ∞ M] [T2Space M]
@@ -58,27 +81,12 @@ theorem localPullMetric_eq_shrinkingCylinderMetric_of_inner_eq_sub_two_mul_ricci
     (hzero : localPullMetric g₀ j hj = roundThreeCylinderShrinkerMetric)
     (ht : t < 1) :
     localPullMetric g j hj = scalarOneShrinkingCylinderMetric t ht := by
-  have hsphere : roundTwoSphereShrinkerMetric =
-      scaleMetric 2 (by norm_num) (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) := by
-    apply SmoothRiemannianMetric.ext_inner
-    intro x v w
-    simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric, scaleMetric_inner,
-      roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2)]
-    norm_num
   apply SmoothRiemannianMetric.ext_inner
-  rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
+  intro x v w
   erw [localPullMetric_inner, hflow]
   erw [← localPullMetric_inner g₀ j hj,
     ← ricciTensor_localPull g₀ j hj, hzero]
-  erw [roundThreeCylinderShrinkerMetric, hsphere, SmoothRiemannianMetric.prod_inner,
-    scaleMetric_inner, ricciTensor_productMetric, ricciTensor_scaleMetric,
-    roundMetric_ricciTensor, euclideanMetric_ricciTensor,
-    scalarOneShrinkingCylinderMetric_inner]
-  change 2 * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w +
-      inner ℝ a b - 2 * t *
-        (((2 : ℝ) - 1) * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w + 0) = _
-  rw [Real.inner_apply]
-  ring
+  exact roundThreeCylinderShrinkerMetric_inner_evolution ht x v w
 
 theorem localPullMetric_eq_shrinkingCylinderMetric_of_affine_ricci
     (g : ℝ → SmoothRiemannianMetric J M)

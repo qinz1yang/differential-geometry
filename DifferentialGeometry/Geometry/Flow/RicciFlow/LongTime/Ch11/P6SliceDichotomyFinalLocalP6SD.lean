@@ -488,7 +488,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_both_P6SD
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹, ?_, ?_⟩
     · intro w hzw hncw hRw x hx
-      rw [ObservedHistory.stageMetric_castSucc_apply] at hzd hzw hRw hx ⊢
+      simp only [ObservedHistory.stageMetric_castSucc_apply] at hzd hzw hRw hx ⊢
       have hw : riemannianEDistOf ((K.toHistory.event j).incoming.flow.base.metric v) sk w ≤
           d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) :=
         (riemannianEDistOf_triangle _ _ _ _).trans (add_le_add hzd hzw.le)
@@ -524,7 +524,7 @@ theorem RetainedCoreHistory.slice_dichotomy_late_Cg_window_local_both_P6SD
         B.point i.succ le_rfl hl = ((records i hT).static b).window x ∧ ‖x.val‖ < Dcap + 1 ∧
           v - K.time i.succ ≤ 1 / 2 * (((records i hT).static b).neck.scale)⁻¹, ?_, ?_⟩
     · intro w hzw hncw hRw x hx
-      rw [K.stageMetric_last_restrict_P6HF hfin] at hzd hzw hRw hx ⊢
+      simp only [K.stageMetric_last_restrict_P6HF hfin] at hzd hzw hRw hx ⊢
       have hw : riemannianEDistOf (((K.finalSlab hfin).restrictIncoming le_rfl hfin
         le_rfl).flow.base.metric v) sk w ≤
           d1 + ENNReal.ofReal (Dd / Real.sqrt Rn) :=

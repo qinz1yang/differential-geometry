@@ -470,47 +470,69 @@ theorem hasDerivWithinAt_chart_of_chart (hr : 1 ≤ r)
             (extChartAt I.tangent (⟨q₂, 0⟩ : TangentBundle I M) (g.geodesicFlow p t)).2
             (extChartAt I.tangent (⟨q₂, 0⟩ : TangentBundle I M)
               (⟨(g.geodesicFlow p t).proj, V t⟩ : TangentBundle I M)).2)) s t := by
-  set c : ℝ → M := fun τ => (g.geodesicFlow p τ).proj with hc
+  let c : ℝ → M := fun τ => (g.geodesicFlow p τ).proj
+  let x : ℝ → E := fun τ => extChartAt I q₁ (c τ)
+  let W₁ : ℝ → E := fun τ =>
+    (extChartAt I.tangent (⟨q₁, 0⟩ : TangentBundle I M)
+      (⟨c τ, V τ⟩ : TangentBundle I M)).2
+  let W₂ : ℝ → E := fun τ =>
+    (extChartAt I.tangent (⟨q₂, 0⟩ : TangentBundle I M)
+      (⟨c τ, V τ⟩ : TangentBundle I M)).2
+  let u₁ : E := (extChartAt I.tangent (⟨q₁, 0⟩ : TangentBundle I M)
+    (g.geodesicFlow p t)).2
+  let u₂ : E := (extChartAt I.tangent (⟨q₂, 0⟩ : TangentBundle I M)
+    (g.geodesicFlow p t)).2
+  let T : E → E := extChartAt I q₂ ∘ (extChartAt I q₁).symm
+  change HasDerivWithinAt W₁ (-(chartChristoffelFinite g q₁ (x t) u₁ (W₁ t))) s t at h
+  change HasDerivWithinAt W₂
+    (-(chartChristoffelFinite g q₂ (extChartAt I q₂ (c t)) u₂ (W₂ t))) s t
   have hcont : Continuous c :=
     (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).comp
       (continuous_geodesicFlow_of_forall_mem hr g hdom)
-  set T : E → E := extChartAt I q₂ ∘ (extChartAt I q₁).symm with hT
   have hev : ∀ᶠ τ in 𝓝 t, c τ ∈ (chartAt H q₁).source ∧ c τ ∈ (chartAt H q₂).source :=
     (hcont.continuousAt.eventually ((chartAt H q₁).open_source.mem_nhds h₁)).and
       (hcont.continuousAt.eventually ((chartAt H q₂).open_source.mem_nhds h₂))
   have hW : ∀ τ, c τ ∈ (chartAt H q₁).source → c τ ∈ (chartAt H q₂).source →
-      (extChartAt I.tangent (⟨q₂, 0⟩ : TangentBundle I M) (⟨c τ, V τ⟩ : TangentBundle I M)).2 =
-        fderiv ℝ T (extChartAt I q₁ (c τ))
-          (extChartAt I.tangent (⟨q₁, 0⟩ : TangentBundle I M) (⟨c τ, V τ⟩ : TangentBundle I M)).2 := by
+      W₂ τ = fderiv ℝ T (x τ) (W₁ τ) := by
     intro τ hτ₁ hτ₂
-    rw [extChartAt_tangent_zero_snd_eq_mfderiv q₂ hτ₂, extChartAt_tangent_zero_snd_eq_mfderiv q₁ hτ₁]
-    exact mfderiv_extChartAt_eq_fderiv_transition hτ₁ hτ₂ (V τ)
-  have hmem : extChartAt I q₁ (c t) ∈ ((extChartAt I q₁).symm ≫ extChartAt I q₂).source :=
-    mem_transition_source h₁ h₂
+    change (extChartAt I.tangent (⟨q₂, 0⟩ : TangentBundle I M)
+      (⟨c τ, V τ⟩ : TangentBundle I M)).2 = fderiv ℝ T (x τ)
+        (extChartAt I.tangent (⟨q₁, 0⟩ : TangentBundle I M)
+          (⟨c τ, V τ⟩ : TangentBundle I M)).2
+    rw [extChartAt_tangent_zero_snd_eq_mfderiv q₂ hτ₂,
+      extChartAt_tangent_zero_snd_eq_mfderiv q₁ hτ₁]
+    exact mfderiv_extChartAt_eq_fderiv_transition (I := I) hτ₁ hτ₂ (V τ)
+  have hmem : x t ∈ ((extChartAt I q₁).symm ≫ extChartAt I q₂).source :=
+    mem_transition_source (I := I) h₁ h₂
   have hmaps : MapsTo T ((extChartAt I q₁).symm ≫ extChartAt I q₂).source
       (extChartAt I q₂).target := by
     intro y hy
     rw [PartialEquiv.trans_source, PartialEquiv.symm_source] at hy
     exact (extChartAt I q₂).map_source hy.2
-  have key := hasDerivWithinAt_fderiv_apply_of_pullback (isOpen_transition_source q₁ q₂)
-    (isOpen_extChartAt_target q₂) (b := chartCoeffFinite g q₁) (c := chartCoeffFinite g q₂)
-    (Φ := T)
-    (contDiffOn_chartCoeffFinite g (m := 1) (by exact_mod_cast le_add_self) (by norm_num) q₂)
-    (fun z _ u v => chartCoeffFinite_symm g q₂ z u v)
-    (fun z hz => isCoercive_chartCoeffFinite g hz) (contDiffOn_transition q₁ q₂) hmaps
-    (fun y hy => isInvertible_fderiv_transition hy)
-    (fun y hy u v => chartCoeffFinite_transition g hy u v)
-    (x := fun τ => extChartAt I q₁ (c τ)) hmem
-    (hasDerivAt_extChartAt_geodesicFlow hr g (hdom t) h₁) h
-  have e1 : T (extChartAt I q₁ (c t)) = extChartAt I q₂ (c t) :=
+  have key : HasDerivWithinAt (fun τ => fderiv ℝ T (x τ) (W₁ τ))
+      (-(chartChristoffelFinite g q₂ (T (x t))
+        (fderiv ℝ T (x t) u₁) (fderiv ℝ T (x t) (W₁ t)))) s t :=
+    hasDerivWithinAt_fderiv_apply_of_pullback (isOpen_transition_source (I := I) q₁ q₂)
+      (isOpen_extChartAt_target q₂) (b := chartCoeffFinite g q₁) (c := chartCoeffFinite g q₂)
+      (Φ := T)
+      (contDiffOn_chartCoeffFinite g (m := 1) (by exact_mod_cast le_add_self) (by norm_num) q₂)
+      (fun z _ u v => chartCoeffFinite_symm g q₂ z u v)
+      (fun z hz => isCoercive_chartCoeffFinite g hz)
+      (contDiffOn_transition (I := I) q₁ q₂ (m := 2)) hmaps
+      (fun y hy => isInvertible_fderiv_transition (I := I) hy)
+      (fun y hy u v => chartCoeffFinite_transition g hy u v)
+      (x := x) (W := W₁) (s := s) (t := t) (u := u₁) hmem
+      (hasDerivAt_extChartAt_geodesicFlow hr g (hdom t) h₁) h
+  have e1 : T (x t) = extChartAt I q₂ (c t) :=
     congrArg (extChartAt I q₂) ((extChartAt I q₁).left_inv (by rwa [extChartAt_source]))
-  have e2 : fderiv ℝ T (extChartAt I q₁ (c t))
+  have e2 : fderiv ℝ T (x t) u₁ = u₂ := by
+    change fderiv ℝ T (x t)
       (extChartAt I.tangent (⟨q₁, 0⟩ : TangentBundle I M) (g.geodesicFlow p t)).2 =
-      (extChartAt I.tangent (⟨q₂, 0⟩ : TangentBundle I M) (g.geodesicFlow p t)).2 := by
+        (extChartAt I.tangent (⟨q₂, 0⟩ : TangentBundle I M) (g.geodesicFlow p t)).2
     rw [extChartAt_tangent_geodesicFlow_snd_eq g p t h₁,
       extChartAt_tangent_geodesicFlow_snd_eq g p t h₂]
-    exact (mfderiv_extChartAt_eq_fderiv_transition h₁ h₂ _).symm
-  have e3 := (hW t h₁ h₂).symm
+    exact (mfderiv_extChartAt_eq_fderiv_transition (I := I) h₁ h₂ _).symm
+  have e3 : fderiv ℝ T (x t) (W₁ t) = W₂ t := (hW t h₁ h₂).symm
   rw [e2, e3, e1] at key
   refine key.congr_of_eventuallyEq ?_ (hW t h₁ h₂)
   filter_upwards [nhdsWithin_le_nhds hev] with τ hτ

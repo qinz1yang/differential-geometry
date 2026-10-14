@@ -321,15 +321,15 @@ theorem finrank_range_le_at_later_time_of_continuous_endomorphism_on_Ioo
     have hev : (fun r => A' r z) =ᶠ[𝓝 q] (fun r => A r z) := by
       filter_upwards [isOpen_Ioo.mem_nhds hqT] with r hr
       rw [hAeq r ⟨hr.1.le, hr.2⟩]
-    simpa only [hAeq q hqT', cov', reaction', ite_eq_left hqT'] using
-      (hevolution q hqT z).congr_of_eventuallyEq hev
+    have hcovEq : cov' q = cov q := ite_eq_left hqT'
+    have hreactionEq : reaction' q z = reaction q z := ite_eq_left hqT'
+    rw [hAeq q hqT', hcovEq, hreactionEq]
+    exact (hevolution q hqT z).congr_of_eventuallyEq hev
   have hbound : ∀ {a b : ℝ}, 0 ≤ a → a < b → b ≤ t → ∀ {K : Set M},
       IsCompact K → ∃ R, ∀ q ∈ Icc a b, ∀ z ∈ K, ‖A' q z‖ ≤ R := by
-    intro a b ha hab hb K hK
-    obtain ⟨R, -, hR⟩ := (isCompact_Icc.prod hK).exists_hom_bundle_opNorm_bound
-      (hAcont'.mono fun p hp => ⟨⟨ha.trans hp.1.1, hp.1.2.trans hb⟩, mem_univ p.2⟩)
-    exact ⟨R, fun q hq z hz => hR (q, z) ⟨hq, hz⟩⟩
-  have hmain := finrank_range_le_at_later_time_of_metricFamilySmoothOn
+    exact endomorphism_norm_bound_on_compact_time_interval A' hAcont'
+  rw [← hAeq s ⟨hs, hst.trans ht⟩, ← hAeq t ⟨htpos.le, ht⟩]
+  exact finrank_range_le_at_later_time_of_metricFamilySmoothOn
     G cov' hcov' htpos A' hAsymm' hApos'
     (fun k hk => hAcont'.lowerKyFanSum_bundle (fun p => hAsymm' p.1 p.2) hk)
     hbound X reaction' hnull hlip hG (hsub.trans hreg)
@@ -337,8 +337,6 @@ theorem finrank_range_le_at_later_time_of_continuous_endomorphism_on_Ioo
     (fun q hq => hGconnClosed q (hsub hq))
     (fun q hq z => (hevol q hq z).differentiableAt)
     (fun q hq z => (hevol q hq z).deriv) hs hst le_rfl x y
-  rw [hAeq s ⟨hs, hst.trans ht⟩, hAeq t ⟨htpos.le, ht⟩] at hmain
-  exact hmain
 
 theorem finrank_range_spatially_constant_and_locally_constant_on_Ioo
     [I.Boundaryless] [ConnectedSpace M]

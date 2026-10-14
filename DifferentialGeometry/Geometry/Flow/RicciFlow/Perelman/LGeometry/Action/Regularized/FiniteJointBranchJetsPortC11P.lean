@@ -284,7 +284,11 @@ theorem finiteJointAction_endpoint_branch_jets
       g.inner q velocity w.1 +
         (2 * v ^ 2 * (S last).scalar (T - v ^ 2) q -
           (1 / 2 : ℝ) * g.inner q velocity velocity) * w.2
-    ring
+    have scalar_identity (x y z t : ℝ) :
+        x - t * y + ((1 / 2 : ℝ) * y + z) * t =
+          x + (z - (1 / 2 : ℝ) * y) * t := by
+      ring
+    exact scalar_identity _ _ _ _
   have hFD : HasMFDerivAt L 𝓘(ℝ, ℝ) F (q, v) dBranch := by
     rw [hdBranch] at hcomposed
     exact hcomposed.congr_of_eventuallyEq_abuse hActEq

@@ -220,6 +220,37 @@ theorem drvRes3_of_drvRes2_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
   rw [hG n] at h'
   exact h'
 
+private theorem finalSlab_pinched_of_uniform_HF (Phi : ℝ → ℝ)
+    (hP : ∀ (K : ℕ → RetainedCoreHistory.{u}) (q : ℕ → CutoffParameters)
+      (rec : ∀ n (i : Fin (K n).eventCount), GeometricCutoffRecord (K n).toHistory i (q n))
+      (a t : ℕ → ℝ), (∀ n, 0 < a n) → (∀ n, 1 ≤ a n + t n) →
+      (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a n) x ∧
+        -3 / a n ≤ metricScalarAt ((K n).initialMetric 0) x) →
+      (∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
+        ((K n).toHistory.event i).incoming.flow
+        (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩ Ici (t n)) Phi) ∧
+      ∀ (Tf : ℕ → ℝ)
+        (G : ∀ n, ((K n).stage (Fin.last (K n).eventCount)).IncomingSlab
+          ((K n).time (Fin.last (K n).eventCount)) (Tf n)),
+        (∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
+          (K n).initialMetric (Fin.last (K n).eventCount)) →
+        ∀ n, Perelman.PhiAlmostNonnegative (G n).flow
+          (Ico ((K n).time (Fin.last (K n).eventCount)) (Tf n) ∩ Ici (t n)) Phi)
+    (K : RetainedCoreHistory.{u}) (q : CutoffParameters)
+    (rec : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i q)
+    (a t : ℝ) (ha : 0 < a) (hat : 1 ≤ a + t)
+    (hHI : ∀ x, InFixedHamiltonIveyRegion (K.initialMetric 0) a x ∧
+      -3 / a ≤ metricScalarAt (K.initialMetric 0) x)
+    (G : (K.stage (Fin.last K.eventCount)).IncomingSlab
+      (K.time (Fin.last K.eventCount)) K.horizon)
+    (hGinit : G.flow.base.metric (K.time (Fin.last K.eventCount)) =
+      K.initialMetric (Fin.last K.eventCount)) :
+    Perelman.PhiAlmostNonnegative G.flow
+      (Ico (K.time (Fin.last K.eventCount)) K.horizon ∩ Ici t) Phi :=
+  (hP (fun _ => K) (fun _ => q) (fun _ => rec) (fun _ => a) (fun _ => t)
+    (fun _ => ha) (fun _ => hat) (fun _ => hHI)).2
+    (fun _ => K.horizon) (fun _ => G) (fun _ => hGinit) 0
+
 /-- **hDrvJ ⇐ guarded2 driver，`DrvResE3_HF` 版（`_HF`）**：结论与 `hDrvJ_of_drvRes2_DH` 逐字同；
 final 数据在桥内取 `G := finalSlab`（条件形），driver 换 HFIN G3 条件形孪生。
 PROVISIONAL[`DrvResE3_HF` + 引擎级 `hfresh / records / hfine / hder / hanti / hHI0 / hT₀δ`]。 -/
@@ -400,10 +431,9 @@ theorem hDrvJ_of_drvRes3_HF {P : OrientedThreeStage.{u}} {g : P.Metric}
   -- 同一 Phi（选在 ∀ K 之前）作用于常值族 `fun _ => K n`：逐 n、逐 h
   have hpinchF : ∀ n h, Perelman.PhiAlmostNonnegative (G n h).flow
       (Ico ((K n).time (Fin.last (K n).eventCount)) (K n).horizon ∩ Ici (T₁ n)) Phi :=
-    fun n h => (hP (fun _ => K n) (fun _ => q.rescale_P6N (c n) (hc n)) (fun _ => hrecF n)
-      (fun _ => a₀ / c n) (fun _ => T₁ n) (fun _ => ha₀K n)
-      (fun _ => by have := hT₁a n; have := (ha₀K n).le; linarith) (fun _ => hHIK n)).2
-      (fun _ => (K n).horizon) (fun _ => G n h) (fun _ => hGinit n h) 0
+    fun n h => finalSlab_pinched_of_uniform_HF Phi hP (K n)
+      (q.rescale_P6N (c n) (hc n)) (hrecF n) (a₀ / c n) (T₁ n) (ha₀K n)
+      ((hT₁a n).trans (le_add_of_nonneg_left (ha₀K n).le)) (hHIK n) (G n h) (hGinit n h)
   have hpinchK0' : ∀ n (i : Fin (K n).eventCount), Perelman.PhiAlmostNonnegative
       ((K n).toHistory.event i).incoming.flow
       (Ico ((K n).time i.castSucc) ((K n).time i.succ) ∩

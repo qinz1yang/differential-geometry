@@ -212,13 +212,17 @@ private theorem line_centered_segment
         dist (lineEval g hEnorm u s) (lineEval g hEnorm u t) = |s - t| := by
   obtain ⟨B, hBpos, hB⟩ := line_height_bound g hEnorm f hf hzero N
   let R : ℝ := B + N + 1
-  have hR : 0 < R := by dsimp only [R]; linarith
+  have hR : 0 < R := add_pos_of_nonneg_of_pos (add_nonneg hBpos hN) zero_lt_one
+  have hBR : B < R := by
+    dsimp only [R]
+    simpa only [add_zero, zero_add, add_assoc, add_comm, add_left_comm] using
+      add_lt_add_right (add_pos_of_nonneg_of_pos hN zero_lt_one) B
   obtain ⟨p, hp⟩ := hfSurj (-R)
   obtain ⟨q, hq⟩ := hfSurj R
   have hpq : p ≠ q := by
     intro heq
     have hh : -R = R := hp.symm.trans ((congrArg f heq).trans hq)
-    linarith
+    exact (lt_trans (neg_lt_zero.mpr hR) hR).ne hh
   obtain ⟨v, hvbase, hvend⟩ := line_unit_initial_between g hEnorm p q hpq
   let L : ℝ := dist p q
   have hL : 0 < L := dist_pos.mpr hpq
@@ -232,7 +236,7 @@ private theorem line_centered_segment
   have hbetween : (0 : ℝ) ∈ Icc (f (lineEval g hEnorm v 0))
       (f (lineEval g hEnorm v L)) := by
     rw [hvzero, hvend, hp, hq]
-    exact ⟨by linarith, hR.le⟩
+    exact ⟨neg_nonpos.mpr hR.le, hR.le⟩
   obtain ⟨c, hc, hfc⟩ := intermediate_value_Icc hL.le hpath.continuousOn hbetween
   let w : MetricUnitTangent g :=
     ⟨(⟨lineEval g hEnorm v c,
@@ -247,31 +251,42 @@ private theorem line_centered_segment
   have hleft : N < c := by
     by_contra hnot
     have hcle : c ≤ N := le_of_not_gt hnot
-    have hm : -c ∈ Icc (-N) N := ⟨by linarith, by linarith [hc.1]⟩
+    have hm : -c ∈ Icc (-N) N :=
+      ⟨neg_le_neg hcle, (neg_nonpos.mpr hc.1).trans hN⟩
     have hh := hB w hwzero (-c) hm
     rw [hshift, neg_add_cancel, hvzero, hp, abs_neg, abs_of_pos hR] at hh
     dsimp only [R] at hh
-    linarith
+    exact (not_le_of_gt hBR) hh
   have hright : N < L - c := by
     by_contra hnot
     have hle : L - c ≤ N := le_of_not_gt hnot
-    have hm : L - c ∈ Icc (-N) N := ⟨by linarith [hc.2], hle⟩
+    have hm : L - c ∈ Icc (-N) N :=
+      ⟨(neg_nonpos.mpr hN).trans (sub_nonneg.mpr hc.2), hle⟩
     have hh := hB w hwzero (L - c) hm
     rw [hshift, sub_add_cancel, hvend, hq, abs_of_pos hR] at hh
     dsimp only [R] at hh
-    linarith
+    exact (not_le_of_gt hBR) hh
   have hordered {s t : ℝ} (hs : s ∈ Icc (-N) N) (ht : t ∈ Icc (-N) N)
       (hst : s ≤ t) :
       dist (lineEval g hEnorm w s) (lineEval g hEnorm w t) = t - s := by
     rw [hshift, hshift]
     have hh := line_subsegment_minimizing g hEnorm v L hminimal
-      (s := s + c) (t := t + c) (by linarith [hs.1])
-        (by linarith) (by linarith [ht.2])
+      (s := s + c) (t := t + c)
+        (by simpa only [neg_add_cancel, add_neg_cancel, add_comm] using
+          add_le_add hs.1 hleft.le)
+        (by simpa only [add_comm] using add_le_add_right hst c)
+        (by
+          calc
+            t + c ≤ N + c := by
+              simpa only [add_comm] using add_le_add_right ht.2 c
+            _ ≤ (L - c) + c := by
+              simpa only [add_comm] using add_le_add_right hright.le c
+            _ = L := sub_add_cancel L c)
     simpa only [add_sub_add_right_eq_sub] using hh
   refine ⟨w, hwzero, fun s hs t ht ↦ ?_⟩
   rcases le_total s t with hst | hts
   · rw [hordered hs ht hst, abs_of_nonpos (sub_nonpos.mpr hst)]
-    ring
+    exact (neg_sub s t).symm
   · rw [dist_comm, hordered ht hs hts, abs_of_nonneg (sub_nonneg.mpr hts)]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

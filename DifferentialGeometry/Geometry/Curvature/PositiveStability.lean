@@ -217,8 +217,8 @@ private theorem exists_compact_frame_bounds
       exact ⟨by simpa using hp.1, by simpa using hp.2.1⟩
   let T : Set (E × (E × E)) := K ×ˢ S
   have hT : IsCompact T := hK.prod hS
-  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun x => by exact G.inner x
-  let R : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => by exact riemannOp (LeviCivita G) x
+  let B : E → E →L[ℝ] E →L[ℝ] ℝ := fun x => G.inner x
+  let R : E → E →L[ℝ] E →L[ℝ] E →L[ℝ] E := fun x => riemannOp (I := 𝓘(ℝ, E)) (LeviCivita G) x
   have hB : Continuous B := (DifferentialGeometry.Geometry.Riemannian.contDiff_metric_inner G).continuous
   have hR : Continuous R := continuous_riemannOp_model G
   let f (p : E × (E × E)) := B p.1 p.2.1 (R p.1 p.2.1 p.2.2 p.2.2)
@@ -267,9 +267,9 @@ private theorem exists_compact_frame_bounds
     have hc : |F (x, u, v)| ≤ C := by simpa only [Real.norm_eq_abs] using hC _ hm
     have hb : F (x, u, v) ≤ max 1 C :=
       (le_abs_self _).trans (hc.trans (le_max_right _ _))
-    have hh := hpmin hm
-    change f p ≤ G.inner x u (riemannOp (LeviCivita G) x u v v) at hh
-    rw [← metricRm04StandardAt_eq_inner_riemannOp] at hh
+    have hh : f p ≤ metricRm04StandardAt G x u v v u := by
+      rw [metricRm04StandardAt_eq_inner_riemannOp]
+      exact hpmin hm
     exact ⟨hh, (le_max_left _ _).trans hb,
       (le_max_left _ _).trans ((le_max_right _ _).trans hb),
       (le_max_right _ _).trans ((le_max_right _ _).trans hb)⟩

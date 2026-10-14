@@ -24,6 +24,37 @@ private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :
 private abbrev SeamIH := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
 private abbrev SeamIR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev SeamS2 := Metric.sphere (0 : SeamGE3) 1
+
+private theorem fullMetricSeam_curvature_of_restriction
+    {Q₃ : Type*} [TopologicalSpace Q₃] [ChartedSpace SeamGE3 Q₃] [T2Space Q₃]
+    [IsManifold (𝓡 3) ∞ Q₃] (oldOpen newOpen : Opens Q₃) [SigmaCompactSpace oldOpen]
+    (hOpen : oldOpen ≤ newOpen)
+    (oldMetric : SmoothRiemannianMetric (𝓡 3) oldOpen)
+    (newMetric : SmoothRiemannianMetric (𝓡 3) newOpen)
+    (hrestrict : newMetric.restrictOpenOfSubset hOpen = oldMetric) (q : oldOpen) :
+    metricScalarAt oldMetric q = metricScalarAt newMetric (Opens.inclusion hOpen q) ∧
+      leastCurvatureOperatorEigenvalueAt oldMetric q (metricAlgebraicCurvatureTensorAt oldMetric q) =
+        leastCurvatureOperatorEigenvalueAt newMetric (Opens.inclusion hOpen q)
+          (metricAlgebraicCurvatureTensorAt newMetric (Opens.inclusion hOpen q)) := by
+  let inc : oldOpen → newOpen := Opens.inclusion hOpen
+  have hi : Injective inc := fun _ _ he =>
+    Subtype.ext (congrArg (fun p : newOpen => p.val) he)
+  have hl : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ inc := by
+    apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
+      (contMDiff_inclusion (n := ∞) hOpen) _ rfl
+    intro p
+    rw [mfderiv_opens_incl]
+    exact fun _ _ he => he
+  have hm : ∀ (p : oldOpen) (v z : TangentSpace (𝓡 3) p),
+      oldMetric.inner p v z = newMetric.inner (inc p)
+        (mfderiv (𝓡 3) (𝓡 3) inc p v) (mfderiv (𝓡 3) (𝓡 3) inc p z) := by
+    intro p v z
+    dsimp only [inc]
+    rw [mfderiv_opens_incl]
+    exact (congrArg (fun metric : SmoothRiemannianMetric (𝓡 3) oldOpen =>
+      metric.inner p v z) hrestrict).symm
+  exact curvature_of_injective_local_isometry oldMetric newMetric inc hl hi hm q
+
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
@@ -101,26 +132,11 @@ theorem finiteFullPreparedMetric_curvature_retainedInterior :
   let old := finiteOldMetric I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let inc : SeamOld → SeamRet := Opens.inclusion inf_le_left
-  have hi' : Injective inc := fun _ _ he => Subtype.ext (congrArg (fun q : SeamRet => q.val) he)
-  have hl : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ inc := by
-    apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
-      (contMDiff_inclusion (n := ∞) (show SeamOld ≤ SeamRet from inf_le_left)) _ rfl
-    intro q
-    rw [mfderiv_opens_incl]
-    exact fun _ _ he => he
-  have hm : ∀ (q : SeamOld) (v z : TangentSpace (𝓡 3) q),
-      old.inner q v z = gRet.inner (inc q) (mfderiv (𝓡 3) (𝓡 3) inc q v) (mfderiv (𝓡 3) (𝓡 3) inc q z) := by
-    intro q v z
-    dsimp only [inc]
-    rw [mfderiv_opens_incl]
-    exact (finiteGluedMetric_inner_old I hδ f hf hdisj hs U g R hRet
-      (fun b => (c * precision b.1)⁻¹) (fun b => (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).1)
-      x₀ order d₀ hOriginal hrec d hmap hside w
-      (fun b => (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le)
-      (fun _ => le_rfl) q v z).symm
   dsimp only
   intro q
-  have hglobal := curvature_of_injective_local_isometry old gRet inc hl hi' hm q
+  have hglobal := fullMetricSeam_curvature_of_restriction SeamOld SeamRet inf_le_left old gRet
+    (finiteFullPreparedMetric_restrict_retainedInterior I hδ f hf hdisj hs U g R hRet c hc
+      x₀ order d₀ hOriginal hrec d hmap hside w) q
   have horiginal := curvature_of_injective_local_isometry old g F hlocal
     (injective_finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj U R hRet)
     (finiteOldMetric_inner I Fact.out transitionEnd_pos hδ f hf hdisj hs U g R hRet) q

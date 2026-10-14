@@ -80,7 +80,7 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
     have h3 := mul_le_mul_of_nonneg_left (le_max_left z z') (sub_nonneg.mpr hθ1)
     have h4 := mul_le_mul_of_nonneg_left (le_max_right z z') hθ0
     have h5 : max z z' < 100 := max_lt hz100 hz'100
-    refine ⟨by linarith, by linarith⟩
+    refine ⟨by linarith only [h1, h2], by linarith only [h3, h4, h5]⟩
   have hmin0 : 0 ≤ min z z' := le_min hz0 hz'0
   have hζval : ∀ r ∈ Icc 0 L, (ζ r).val 0 = z + r * m := by
     intro r hr
@@ -117,8 +117,13 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
       have hrm : z + r * m = (1 - r / L) * z + r / L * z' := by
         rw [hm]; field_simp; ring
       have hzz : z = 0 ∧ z' = 0 := by
-        constructor <;> nlinarith [mul_nonneg (sub_nonneg.mpr hθ1.le) hz0,
-          mul_nonneg hθ0.le hz'0]
+        have hleft := mul_nonneg (sub_nonneg.mpr hθ1.le) hz0
+        have hright := mul_nonneg hθ0.le hz'0
+        have hsum : (1 - r / L) * z + r / L * z' = 0 :=
+          le_antisymm (hrm ▸ le_of_not_gt hpos) (add_nonneg hleft hright)
+        have hzero := (add_eq_zero_iff_of_nonneg hleft hright).mp hsum
+        exact ⟨(mul_eq_zero.mp hzero.1).resolve_left (ne_of_gt (sub_pos.mpr hθ1)),
+          (mul_eq_zero.mp hzero.2).resolve_left (ne_of_gt hθ0)⟩
       have hm0 : m = 0 := by rw [hm, hzz.1, hzz.2]; simp
       have hv0 : v = 0 := by rw [hv, hm0]; rfl
       have hconst : ζ = fun _ => halfSpaceOneLift z := by
@@ -169,9 +174,10 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
           change min z z' ≤ (ζ r).val 0
           rw [hζval r hrI]
           exact (hheight r hrI).1
-        linarith
+        exact neg_le_neg this
       have hs2 : 0 ≤ s ^ 2 := sq_nonneg s
-      nlinarith
+      simpa only [pow_two] using
+        add_le_add (le_refl (m * m)) (mul_le_mul_of_nonneg_right hexp hs2)
     have hg := e.pullback_inner_le_one_add_mul (hσdom r hrI) w
     rw [hchain]
     change Real.sqrt (g.inner (e.toFun (σ r)) (mfderiv halfCollarModel W.model e.toFun (σ r) w)
@@ -182,7 +188,8 @@ theorem CuspEmbedding.riemannianEDistOf_le_of_min_height {W : CompactCarrier.{u}
         _ ≤ (1 + δ) * (m ^ 2 + κ * s ^ 2) := mul_le_mul_of_nonneg_left hH hδ
     · have hH0 : 0 ≤ e.cusp.metric.inner (σ r) w w := metric_inner_self_nonneg _ _ _
       have hneg : g.inner (e.toFun (σ r)) (mfderiv halfCollarModel W.model e.toFun (σ r) w)
-          (mfderiv halfCollarModel W.model e.toFun (σ r) w) ≤ 0 := by nlinarith
+          (mfderiv halfCollarModel W.model e.toFun (σ r) w) ≤ 0 :=
+        hg.trans (mul_nonpos_of_nonpos_of_nonneg hδ.le hH0)
       rw [Real.sqrt_eq_zero'.mpr hneg]
       exact Real.sqrt_nonneg _
   have hd := riemannianEDistOf_le_of_curve_speed_bound g hL.le hc hspeedC

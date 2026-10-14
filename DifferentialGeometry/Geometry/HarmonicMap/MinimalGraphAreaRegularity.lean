@@ -176,9 +176,7 @@ theorem chartGraphArea_firstJet_contDiffOn
   have hsource :=
     (((hWW.mul (hpair hCV hV)).add (hVV.mul (hpair hCW hW))).sub
       (hVW.mul ((hpair hCV hW).add (hpair hCW hV)))).div hJ hJne
-  constructor
-  · simpa only [chartGraphAreaFlux, chartGraphAreaLagrangian, Y, V, W, B, J, Pi.div_apply, Pi.div_def] using hflux
-  · simpa only [chartGraphAreaSource, chartGraphAreaLagrangian, Y, V, W, B, J, Pi.div_apply, Pi.div_def] using hsource
+  exact ⟨hflux, hsource⟩
 
 /-- The original graph area integrand is smooth on the complete Euclidean first-jet
 chart domain, including slope directions away from the actual graph. -/

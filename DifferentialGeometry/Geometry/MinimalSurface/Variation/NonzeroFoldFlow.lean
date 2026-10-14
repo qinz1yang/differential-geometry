@@ -223,7 +223,7 @@ private theorem exists_supported_field_negative_fold_flux
   let J : Set ℝ := Icc (p - r) (p + r)
   have hreal : MapsTo (fun s : ℝ => (s : ℂ)) J H :=
     fun _ hs => real_mem_fold_halfdisk hs
-  have hpJ : p ∈ J := ⟨by linarith, by linarith⟩
+  have hpJ : p ∈ J := ⟨sub_le_self p hr.le, le_add_of_nonneg_right hr.le⟩
   have hpH : (p : ℂ) ∈ H := hreal hpJ
   have huniq : UniqueDiffOn ℝ H := uniqueDiffOn_fold_halfdisk p hr
   have hall := fold_seam_tangent_speed g hr hFH₁ hFH₂ hseam
@@ -275,7 +275,8 @@ private theorem exists_supported_field_negative_fold_flux
   have hρδ : ρ ≤ δ := half_le_self hδ.le
   have hρr : ρ ≤ r := hρδ.trans hδr
   let K : Set ℝ := Icc (p - ρ) (p + ρ)
-  have hKJ : K ⊆ J := Icc_subset_Icc (by linarith) (by linarith)
+  have hKJ : K ⊆ J :=
+    Icc_subset_Icc (sub_le_sub_left hρr p) (add_le_add le_rfl hρr)
   -- Both curved edges and every remaining real-seam point are excluded.
   let A : Set ℂ := (upperClosed ∩ Metric.sphere (p : ℂ) r) ∪
     (fun s : ℝ => (s : ℂ)) '' (Icc (p - r) (p - ρ) ∪ Icc (p + ρ) (p + r))
@@ -289,16 +290,18 @@ private theorem exists_supported_field_negative_fold_flux
     · exact ⟨hz.1, (show dist z (p : ℂ) = r from hz.2).le⟩
     · apply real_mem_fold_halfdisk
       rcases hs with hs | hs
-      · exact ⟨hs.1, hs.2.trans (by linarith)⟩
-      · exact ⟨(by linarith : p - r ≤ p + ρ).trans hs.1, hs.2⟩
+      · exact ⟨hs.1, hs.2.trans ((sub_le_self p hρ.le).trans (le_add_of_nonneg_right hr.le))⟩
+      · exact ⟨((sub_le_self p hr.le).trans (le_add_of_nonneg_right hρ.le)).trans hs.1, hs.2⟩
   have hpA : (p : ℂ) ∉ A := by
     intro hz
     rcases hz with hz | ⟨s, hs, hs0⟩
     · have he : (0 : ℝ) = r := by simpa only [Metric.mem_sphere, dist_self] using hz.2
-      linarith
+      exact (ne_of_gt hr) he.symm
     · have hs0r : s = p := Complex.ofReal_injective hs0
       subst s
-      rcases hs with hs | hs <;> linarith [hs.1, hs.2]
+      rcases hs with hs | hs
+      · linarith only [hρ, hs.2]
+      · linarith only [hρ, hs.1]
   let B : Set M := F₁ '' A ∪ F₂ '' A
   have hBc : IsCompact B :=
     (hAc.image_of_continuousOn (hFH₁.continuousOn.mono hAH)).union
@@ -352,8 +355,8 @@ private theorem exists_supported_field_negative_fold_flux
   have hβK : ContinuousOn (fun s => β (γ₀ s)) K :=
     hβ.continuous.comp_continuousOn (hγc.mono hKJ)
   have hβleft : β (γ₀ (p - ρ)) = 0 :=
-    houter₁ _ (Or.inl ⟨by linarith, le_rfl⟩)
-  have hβright : β (γ₀ (p + ρ)) = 0 := houter₁ _ (Or.inr ⟨le_rfl, by linarith⟩)
+    houter₁ _ (Or.inl ⟨sub_le_sub_left hρr p, le_rfl⟩)
+  have hβright : β (γ₀ (p + ρ)) = 0 := houter₁ _ (Or.inr ⟨le_rfl, add_le_add le_rfl hρr⟩)
   have hnegative := hsmall ρ hρ hρδ β
     (by simpa only [zero_sub, zero_add] using hβK)
     (fun s _ => (hβrange (γ₀ s)).1)

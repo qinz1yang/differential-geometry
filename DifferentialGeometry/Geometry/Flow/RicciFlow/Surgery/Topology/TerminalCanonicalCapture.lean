@@ -110,7 +110,7 @@ theorem TerminalLimitMetric.exists_compact_containing_canonical_domains
     let W := (hcanonical x.1 t ht hqt).some
     have hcomparison := (W.scalar_bounds x.1 (interior_subset W.center_inside)).2
     have hpositive := W.Q_pos
-    nlinarith
+    exact nonneg_of_mul_nonneg_left (hpositive.le.trans hcomparison) hpositive
   let A := C2 * (metricScalarAt L.metric x + 1)
   obtain ⟨K, hK, hKregular, d, hd, hcapture⟩ :=
     G.exists_compact_subset_terminalRegularRegion_containing_scalar_sublevels
@@ -123,10 +123,10 @@ theorem TerminalLimitMetric.exists_compact_containing_canonical_domains
       exact hz
     · intro hy
       exact ⟨⟨y, hKregular hy⟩, hy, rfl⟩
-  have hK' : IsCompact K' := by
-    rw [_root_.Topology.IsEmbedding.isCompact_iff
-      (_root_.Topology.IsEmbedding.subtypeVal (p := fun y => y ∈ G.terminalRegularOpen))]
-    exact himage ▸ hK
+  have hK' : IsCompact K' :=
+    (_root_.Topology.IsEmbedding.isCompact_iff
+      (_root_.Topology.IsEmbedding.subtypeVal (p := fun y => y ∈ G.terminalRegularOpen))).mpr
+      (himage ▸ hK)
   have hcenter : ∀ᶠ t in 𝓝[<] s,
       G.flow.scalar t x.1 < metricScalarAt L.metric x + 1 :=
     (L.tendsto_metricScalarAt x).eventually_lt_const (lt_add_one _)
@@ -137,9 +137,9 @@ theorem TerminalLimitMetric.exists_compact_containing_canonical_domains
   have ht' : t ∈ Ioo d' s := ⟨(le_max_right _ _).trans_lt ht.1, ht.2⟩
   refine ⟨hcanonical x.1 t ⟨hd'.1.trans_lt ht'.1, ht.2⟩ (hcenter' ht').2, ?_⟩
   intro W y hy
-  rw [himage]
-  apply hcapture t ⟨(le_max_left _ _).trans_lt ht.1, ht.2⟩ y
-  exact (W.scalar_bounds y hy).2.trans (mul_le_mul_of_nonneg_left
-    (hcenter' ht').1.le hC2)
+  have hyK : y ∈ K := hcapture t ⟨(le_max_left _ _).trans_lt ht.1, ht.2⟩ y
+    ((W.scalar_bounds y hy).2.trans (mul_le_mul_of_nonneg_left
+      (hcenter' ht').1.le hC2))
+  exact ⟨⟨y, hKregular hyK⟩, hyK, rfl⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

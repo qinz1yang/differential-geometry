@@ -70,16 +70,10 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
   have hvD : v ∈ SegmentDom (I := I) g hEnorm x :=
     segmentInt_subset (I := I) g hEnorm x hv
   let L : ℝ := Real.sqrt (g.inner x v v)
-  have hlen : Real.sqrt (g.inner x w w) = L := by
-    calc
-      Real.sqrt (g.inner x w w) =
-          (riemannianEDist I x
-            (expMapIntrinsic (I := I) g hEnorm x w)).toReal :=
-        (mem_segmentDom (I := I)).mp hwD
-      _ = (riemannianEDist I x
-            (expMapIntrinsic (I := I) g hEnorm x v)).toReal := by
-        rw [heq]
-      _ = L := ((mem_segmentDom (I := I)).mp hvD).symm
+  have hlen : Real.sqrt (g.inner x w w) = L :=
+    ((mem_segmentDom (I := I)).mp hwD).trans
+      ((congrArg (fun y : M => (riemannianEDist I x y).toReal) heq).symm.trans
+        ((mem_segmentDom (I := I)).mp hvD).symm)
   by_cases hv0 : v = 0
   · subst v
     have hL0 : L = 0 := by
@@ -89,45 +83,31 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
       by_contra hne
       have hpos : 0 < Real.sqrt (g.inner x w w) :=
         Real.sqrt_pos.mpr (g.pos x w hne)
-      linarith
+      exact hpos.ne' hwlen0
     exact hw0.symm
-  have hw0 : w ≠ 0 := by
-    intro hwz
-    subst w
-    have hwlen0 : Real.sqrt (g.inner x (0 : TangentSpace I x) 0) = 0 := by
-      simp
-    have hL0 : L = 0 := hlen.symm.trans hwlen0
-    have hLpos : 0 < L := Real.sqrt_pos.mpr (g.pos x v hv0)
-    linarith
   have hLpos : 0 < L := Real.sqrt_pos.mpr (g.pos x v hv0)
   have hLne : L ≠ 0 := hLpos.ne'
   let u : TangentSpace I x := L⁻¹ • v
   let z : TangentSpace I x := L⁻¹ • w
-  have hvinner : g.inner x v v = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g x v)
-    simpa only [L] using hsq.symm
-  have hwinner : g.inner x w w = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g x w)
-    rw [hlen] at hsq
-    exact hsq.symm
+  have hvinner : g.inner x v v = L ^ 2 :=
+    (Real.sq_sqrt (gInner_self_nonneg (I := I) g x v)).symm
+  have hwinner : g.inner x w w = L ^ 2 :=
+    (Real.sq_sqrt (gInner_self_nonneg (I := I) g x w)).symm.trans
+      (congrArg (fun r : ℝ => r ^ 2) hlen)
   have hu_unit : g.inner x u u = 1 := by
     dsimp only [u]
     rw [gInner_smul_self (I := I) g x, hvinner]
-    field_simp [hLne]
+    simp only [← mul_pow, inv_mul_cancel₀ hLne, one_pow]
   have hz_unit : g.inner x z z = 1 := by
     dsimp only [z]
     rw [gInner_smul_self (I := I) g x, hwinner]
-    field_simp [hLne]
+    simp only [← mul_pow, inv_mul_cancel₀ hLne, one_pow]
   have hLu : L • u = v := by
     dsimp only [u]
-    rw [smul_smul]
-    field_simp [hLne]
-    simp
+    rw [smul_smul, mul_inv_cancel₀ hLne, one_smul]
   have hLz : L • z = w := by
     dsimp only [z]
-    rw [smul_smul]
-    field_simp [hLne]
-    simp
+    rw [smul_smul, mul_inv_cancel₀ hLne, one_smul]
   obtain ⟨c, hc, hcv⟩ := hv
   have hc0 : 0 < c := one_pos.trans hc
   let ell : ℝ := (c - 1) * L
@@ -151,28 +131,18 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
     isGeodesic_contMDiff (I := I) g hγw_geo hγw_cont
   have hγv_unit (t : ℝ) :
       g.inner (γv t) (mfderiv 𝓘(ℝ, ℝ) I γv t 1)
-        (mfderiv 𝓘(ℝ, ℝ) I γv t 1) = 1 := by
-    simpa only [γv, hu_unit] using
-      (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x u t)
+        (mfderiv 𝓘(ℝ, ℝ) I γv t 1) = 1 :=
+    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x u t).trans hu_unit
   have hγw_unit (t : ℝ) :
       g.inner (γw t) (mfderiv 𝓘(ℝ, ℝ) I γw t 1)
-        (mfderiv 𝓘(ℝ, ℝ) I γw t 1) = 1 := by
-    simpa only [γw, hz_unit] using
-      (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x z t)
-  have hγvL : γv L = expMapIntrinsic (I := I) g hEnorm x v := by
-    calc
-      γv L = intrinsicGeodesic (I := I) g hEnorm x (L • u) 1 :=
-        (intrinsicGeodesic_smul (I := I) g hEnorm x u L).symm
-      _ = expMapIntrinsic (I := I) g hEnorm x v := by
-        rw [hLu]
-        rfl
-  have hγwL : γw L = expMapIntrinsic (I := I) g hEnorm x w := by
-    calc
-      γw L = intrinsicGeodesic (I := I) g hEnorm x (L • z) 1 :=
-        (intrinsicGeodesic_smul (I := I) g hEnorm x z L).symm
-      _ = expMapIntrinsic (I := I) g hEnorm x w := by
-        rw [hLz]
-        rfl
+        (mfderiv 𝓘(ℝ, ℝ) I γw t 1) = 1 :=
+    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm x z t).trans hz_unit
+  have hγvL : γv L = expMapIntrinsic (I := I) g hEnorm x v :=
+    (intrinsicGeodesic_smul (I := I) g hEnorm x u L).symm.trans
+      (congrArg (expMapIntrinsic (I := I) g hEnorm x) hLu)
+  have hγwL : γw L = expMapIntrinsic (I := I) g hEnorm x w :=
+    (intrinsicGeodesic_smul (I := I) g hEnorm x z L).symm.trans
+      (congrArg (expMapIntrinsic (I := I) g hEnorm x) hLz)
   let a : TangentSpace I (γv L) := mfderiv 𝓘(ℝ, ℝ) I γv L (1 : ℝ)
   let σ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm (γv L) a
   have hσ_geo : IsGeodesic (I := I) g σ :=
@@ -181,27 +151,20 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
     intrinsicGeodesic_continuous (I := I) g hEnorm (γv L) a
   have hσ_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ σ :=
     isGeodesic_contMDiff (I := I) g hσ_geo hσ_cont
-  have ha_unit : g.inner (γv L) a a = 1 := by
-    convert hγv_unit L using 1
+  have ha_unit : g.inner (γv L) a a = 1 := hγv_unit L
   have hσ_unit (t : ℝ) :
       g.inner (σ t) (mfderiv 𝓘(ℝ, ℝ) I σ t 1)
-        (mfderiv 𝓘(ℝ, ℝ) I σ t 1) = 1 := by
-    simpa only [σ, ha_unit] using
-      (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm (γv L) a t)
-  have hcontv : (fun s => γv (s + L)) = σ := by
-    simpa only [γv, a, σ] using
-      (intrinsicGeodesic_continuation (I := I) g hEnorm x u L)
+        (mfderiv 𝓘(ℝ, ℝ) I σ t 1) = 1 :=
+    (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm (γv L) a t).trans ha_unit
+  have hcontv : (fun s => γv (s + L)) = σ :=
+    intrinsicGeodesic_continuation (I := I) g hEnorm x u L
   have hcvscale : (c * L) • u = c • v := by
     rw [mul_smul, hLu]
-  have hσell : σ ell = expMapIntrinsic (I := I) g hEnorm x (c • v) := by
-    calc
-      σ ell = γv (ell + L) := by rw [← congrFun hcontv ell]
-      _ = γv (c * L) := by rw [add_comm ell L, hLell]
-      _ = intrinsicGeodesic (I := I) g hEnorm x ((c * L) • u) 1 :=
-        (intrinsicGeodesic_smul (I := I) g hEnorm x u (c * L)).symm
-      _ = expMapIntrinsic (I := I) g hEnorm x (c • v) := by
-        rw [hcvscale]
-        rfl
+  have hσell : σ ell = expMapIntrinsic (I := I) g hEnorm x (c • v) :=
+    (congrFun hcontv ell).symm.trans
+      ((congrArg γv ((add_comm ell L).trans hLell)).trans
+        ((intrinsicGeodesic_smul (I := I) g hEnorm x u (c * L)).symm.trans
+          (congrArg (expMapIntrinsic (I := I) g hEnorm x) hcvscale)))
   have hdistc : riemannianEDist I x
       (expMapIntrinsic (I := I) g hEnorm x (c • v)) =
       ENNReal.ofReal (c * L) := by
@@ -232,27 +195,18 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
       (hγw_geo.isGeodesicOn (Icc 0 L))
       (hσ_geo.isGeodesicOn (Icc 0 ell)) hγw_smooth hσ_smooth
       (fun t _ => hγw_unit t) (fun t _ => hσ_unit t) hjunc hmin
-  have hσvel : (mfderiv 𝓘(ℝ, ℝ) I σ 0 (1 : ℝ) : E) = (a : E) := by
-    simpa only [σ] using
-      (intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm (γv L) a)
+  have hσvel : (mfderiv 𝓘(ℝ, ℝ) I σ 0 (1 : ℝ) : E) = (a : E) :=
+    intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm (γv L) a
   have hvel : (mfderiv 𝓘(ℝ, ℝ) I γw L (1 : ℝ) : E) =
       (mfderiv 𝓘(ℝ, ℝ) I γv L (1 : ℝ) : E) := by
     rw [hmatch, hσvel]
   have hcontw := intrinsicGeodesic_continuation (I := I) g hEnorm x z L
   have hfoot : γw L = γv L := hγwL.trans (heq.symm.trans hγvL.symm)
-  have hcontw' : (fun s => γw (s + L)) = σ := by
-    calc
-      (fun s => γw (s + L)) = intrinsicGeodesic (I := I) g hEnorm (γw L)
-          (mfderiv 𝓘(ℝ, ℝ) I γw L (1 : ℝ)) := by
-        simpa only [γw] using hcontw
-      _ = σ := by
-        rw [hfoot]
-        change intrinsicGeodesic (I := I) g hEnorm (γv L)
-            (mfderiv 𝓘(ℝ, ℝ) I γw L (1 : ℝ)) =
-          intrinsicGeodesic (I := I) g hEnorm (γv L) a
-        rw [show (mfderiv 𝓘(ℝ, ℝ) I γw L (1 : ℝ) :
-              TangentSpace I (γv L)) = a by
-          exact hvel]
+  have hcontw' : (fun s => γw (s + L)) = σ :=
+    hcontw.trans (congrArg₂
+      (fun (y : M) (b : E) =>
+        intrinsicGeodesic (I := I) g hEnorm y (show TangentSpace I y from b))
+      hfoot hvel)
   have hshift : (fun s => γw (s + L)) = fun s => γv (s + L) :=
     hcontw'.trans hcontv.symm
   have hcurves : γw = γv := by
@@ -262,15 +216,8 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
   have huz : (z : E) = (u : E) := by
     have hderiv := congrArg
       (fun γ : ℝ → M => (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E)) hcurves
-    have hγw0' : (mfderiv 𝓘(ℝ, ℝ) I γw 0 (1 : ℝ) : E) = (z : E) := by
-      change (mfderiv 𝓘(ℝ, ℝ) I
-        (intrinsicGeodesic (I := I) g hEnorm x z) 0 (1 : ℝ) : E) = (z : E)
-      exact intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm x z
-    have hγv0 : (mfderiv 𝓘(ℝ, ℝ) I γv 0 (1 : ℝ) : E) = (u : E) := by
-      change (mfderiv 𝓘(ℝ, ℝ) I
-        (intrinsicGeodesic (I := I) g hEnorm x u) 0 (1 : ℝ) : E) = (u : E)
-      exact intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm x u
-    exact hγw0'.symm.trans (hderiv.trans hγv0)
+    exact (intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm x z).symm.trans
+      (hderiv.trans (intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm x u))
   calc
     v = L • u := hLu.symm
     _ = L • z := congrArg (fun y : E => L • y) huz.symm

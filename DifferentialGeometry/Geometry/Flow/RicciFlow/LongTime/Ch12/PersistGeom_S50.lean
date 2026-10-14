@@ -84,7 +84,7 @@ theorem sectionalBoundedBelow_transfer_S50 (g G : SmoothRiemannianMetric I M) (x
     SectionalBoundedBelowAt g x (-((a + eps * (360 + K)) / (1 - eps) ^ 2)) := by
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   have heps0 : 0 ≤ eps := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
-  have h1e : 0 < 1 - eps := by linarith
+  have h1e : 0 < 1 - eps := sub_pos.mpr (heps.trans_lt (by norm_num))
   intro u v
   by_cases hlin : LinearIndependent ℝ ![u, v]
   · obtain ⟨p, q, hp, hq, hpq, heq⟩ := exists_orthonormal_pair_sectional_quotient g x u v hlin
@@ -103,7 +103,7 @@ theorem sectionalBoundedBelow_transfer_S50 (g G : SmoothRiemannianMetric I M) (x
       (le_div_iff₀ (by positivity)).2 hP
     have hsecpq := hsec p q
     have hgram : G.inner x p p * G.inner x q q - G.inner x p q ^ 2 ≤ G.inner x p p * G.inner x q q := by
-      nlinarith [sq_nonneg (G.inner x p q)]
+      exact sub_le_self _ (sq_nonneg (G.inner x p q))
     have herr := abs_metricRm04_sub_le_of_small_metric_derivatives g G x heps hsmall p q q p
     have hR := hRm p q q
     have hNp : Real.sqrt (G.inner x p p) ^ 2 = G.inner x p p := Real.sq_sqrt hGp
@@ -113,20 +113,28 @@ theorem sectionalBoundedBelow_transfer_S50 (g G : SmoothRiemannianMetric I M) (x
       refine herr.trans ?_
       calc _ ≤ eps * (360 * Real.sqrt (G.inner x p p) * Real.sqrt (G.inner x q q) * Real.sqrt (G.inner x q q) +
             K * Real.sqrt (G.inner x p p) * Real.sqrt (G.inner x q q) * Real.sqrt (G.inner x q q)) *
-            Real.sqrt (G.inner x p p) := by gcongr
+            Real.sqrt (G.inner x p p) :=
+          mul_le_mul_of_nonneg_right
+            (mul_le_mul_of_nonneg_left (add_le_add le_rfl hR) heps0) (Real.sqrt_nonneg _)
         _ = eps * (360 + K) * (Real.sqrt (G.inner x p p) ^ 2 * Real.sqrt (G.inner x q q) ^ 2) := by ring
         _ = _ := by rw [hNp, hNq]
     have hX : 0 ≤ a + eps * (360 + K) := by positivity
     have hlow : -(a + eps * (360 + K)) * (G.inner x p p * G.inner x q q) ≤
         metricRm04StandardAt g x p q q p := by
       have h1 := (abs_le.mp herr').1
-      have h2 := mul_le_mul_of_nonneg_left hgram ha
-      nlinarith
+      have hlowG : -a * (G.inner x p p * G.inner x q q) ≤ metricRm04StandardAt G x p q q p :=
+        (mul_le_mul_of_nonpos_left hgram (neg_nonpos.mpr ha)).trans hsecpq
+      calc
+        _ = -a * (G.inner x p p * G.inner x q q) -
+            eps * (360 + K) * (G.inner x p p * G.inner x q q) := by ring
+        _ ≤ metricRm04StandardAt G x p q q p -
+            eps * (360 + K) * (G.inner x p p * G.inner x q q) := sub_le_sub_right hlowG _
+        _ ≤ metricRm04StandardAt g x p q q p := by
+          simpa only [sub_eq_add_neg, add_comm] using (le_sub_iff_add_le.mp h1)
     have hfin : -((a + eps * (360 + K)) / (1 - eps) ^ 2) ≤ metricRm04StandardAt g x p q q p := by
-      refine le_trans ?_ hlow
-      have := mul_le_mul_of_nonneg_left hGP hX
-      rw [mul_one_div] at this
-      linarith
+      have hscale := mul_le_mul_of_nonneg_left hGP hX
+      rw [mul_one_div] at hscale
+      exact (neg_le_neg hscale).trans (by simpa only [neg_mul] using hlow)
     rw [heq] at hfin
     exact (le_div_iff₀ (gram_determinant_pos g x u v hlin)).mp hfin
   · rw [metricRm04StandardAt_eq_zero_of_not_linearIndependent g x u v hlin,

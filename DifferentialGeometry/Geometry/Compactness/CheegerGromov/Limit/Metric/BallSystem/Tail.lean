@@ -428,8 +428,12 @@ theorem tail_ball_system_metric_cocycle
     change (gInf n).inner (inc x) vBig wBig =
       (gInf (n + 1)).inner (incNext (Fsmall x))
         (mfderiv I I Fsmall x v) (mfderiv I I Fsmall x w)
-    rw [← hpoint, ← hderiv v, ← hderiv w]
-    exact hbig
+    exact hbig.trans
+      ((congrArg (fun y : U (n + 1) =>
+        (gInf (n + 1)).inner y
+          (mfderiv I I Fbig (inc x) vBig) (mfderiv I I Fbig (inc x) wBig)) hpoint).trans
+        (congrArg₂ (fun a b : E => (gInf (n + 1)).inner (incNext (Fsmall x)) a b)
+          (hderiv v) (hderiv w)))
   change (chainBallSystem (I := I) j₀ V Ψ hV hmapV).MetricCocycle gTail
   exact chain_metric_cocycle (I := I) j₀ V Ψ hV hmapV gTail hstepV
 

@@ -600,9 +600,13 @@ theorem false_of_jointPrefix_final_loc_P6KT2c :
     · refine Eventually.of_forall fun n => ?_
       have h1' : (aSeed n : ℝ) ≤ σ n := has n
       have h2 : B / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hB0 (hRpos n).le
-      linarith [hT₀a n]
+      calc
+        T₀K n ≤ (aSeed n : ℝ) := hT₀a n
+        _ ≤ (σ n : ℝ) := h1'
+        _ = (σ n : ℝ) - 0 := (sub_zero _).symm
+        _ ≤ (σ n : ℝ) - B / R n := sub_le_sub_left h2 _
     · filter_upwards [hwin B hB0] with n hn
-      linarith [hT₀a n]
+      exact (hT₀a n).trans hn
   exact hB' hC1 hC2 hCt hphi
     (K := K) (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1) (fun n => (hfin n).2)
     (fun n => rfl) (tK := fun n => (Tn n : ℝ)) (recordsK := recordsK)
@@ -1179,12 +1183,21 @@ theorem false_of_jointPrefixV_finalRerun8_loc_P6KT2c
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
     hQρ hroom hball hdistσ hfin hlt
-  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, ⟨recordsF⟩, hphi, hHI, hcanK, hδF, hacc, hrad,
-    hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hnotK, ⟨κd, hκd, hvolK⟩,
-    ⟨aP, haP, hpinL⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩ :=
+  obtain hproducer :=
     hgapJF8 A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
       σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
       hdistσ hfin hlt
+  clear hgapJF8 hA hlate htime hsmallo hvolo hclock h1 hsm hT₀l hRr hQR hwin' hroomT
+    hradii hQρ hball
+  obtain ⟨Ctime₀, phi, Q, T₀K, p, pF, recordsK, a₀, hdataCore⟩ := hproducer
+  obtain ⟨hrecordsF, hphi, hHI, hcanK, hδF, hacc, hrad, hord, hdataBoundary⟩ := hdataCore
+  obtain ⟨hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hdataGeometry⟩ :=
+    hdataBoundary
+  obtain ⟨hnotK, hvolData, hpinData, hdistQ, hkappaData, hclosG, hclosGF⟩ := hdataGeometry
+  obtain ⟨recordsF⟩ := hrecordsF
+  obtain ⟨κd, hκd, hvolK⟩ := hvolData
+  obtain ⟨aP, haP, hpinL⟩ := hpinData
+  obtain ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩ := hkappaData
   obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data_P6HR (K := K) σ y hfin
   have hRn := fun n => (hRdef n).trans (hsc n)
   have hqR : ∀ n : ℕ, (n : ℝ) + 1 < R n := hlt
@@ -1195,9 +1208,13 @@ theorem false_of_jointPrefixV_finalRerun8_loc_P6KT2c
     · refine Eventually.of_forall fun n => ?_
       have h1' : (aSeed n : ℝ) ≤ σ n := has n
       have h2 : B / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hB0 (hRpos n).le
-      linarith [hT₀a n]
+      calc
+        T₀K n ≤ (aSeed n : ℝ) := hT₀a n
+        _ ≤ (σ n : ℝ) := h1'
+        _ = (σ n : ℝ) - 0 := (sub_zero _).symm
+        _ ≤ (σ n : ℝ) - B / R n := sub_le_sub_left h2 _
     · filter_upwards [hwin B hB0] with n hn
-      linarith [hT₀a n]
+      exact (hT₀a n).trans hn
   exact hkerF hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2' hphi
     (K := K) (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1) (fun n => (hfin n).2)
     (fun n => rfl) (tK := fun n => (Tn n : ℝ)) (recordsK := recordsK)
@@ -1772,9 +1789,13 @@ theorem false_of_jointPrefix_final_exp_loc_P6KT2c :
     · refine Eventually.of_forall fun n => ?_
       have h1' : (aSeed n : ℝ) ≤ σ n := has n
       have h2 : B / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hB0 (hRpos n).le
-      linarith [hT₀a n]
+      calc
+        T₀K n ≤ (aSeed n : ℝ) := hT₀a n
+        _ ≤ (σ n : ℝ) := h1'
+        _ = (σ n : ℝ) - 0 := (sub_zero _).symm
+        _ ≤ (σ n : ℝ) - B / R n := sub_le_sub_left h2 _
     · filter_upwards [hwin B hB0] with n hn
-      linarith [hT₀a n]
+      exact (hT₀a n).trans hn
   exact hB' hC1 hC2 hCt hphi
     (K := K) (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1) (fun n => (hfin n).2)
     (fun n => rfl) (tK := fun n => (Tn n : ℝ)) (recordsK := recordsK)

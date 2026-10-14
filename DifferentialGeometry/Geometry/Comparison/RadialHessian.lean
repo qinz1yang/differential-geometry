@@ -131,7 +131,8 @@ private theorem intrinsicJacobi_endpoint_deriv_le
     (fun t ht => by
       dsimp only [DifferentialGeometry.Analysis.ODE.indexIntegrand, dz]
       rw [real_inner_smul_left, real_inner_smul_right]
-      nlinarith [hcurv t ht])
+      rw [pow_two, mul_assoc]
+      exact sub_le_self _ (hcurv t ht))
   rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul] at hmono
   have halg : L * ((1 / L) ^ 2 * inner Real c c) = g.inner (γ L) (J L) (J L) / L := by
     rw [hnorm]
@@ -399,8 +400,7 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
   have hZperp : g.inner q V Z = 0 := by
     dsimp only [Z, a]
     rw [map_sub, map_smul, smul_eq_mul, hVsq]
-    field_simp
-    ring
+    rw [div_mul_cancel₀ _ (pow_ne_zero 2 hL.ne'), sub_self]
   have hsec' : ∀ t ∈ Set.Icc (0 : Real) L,
       ∀ W : TangentSpace I
           (intrinsicGeodesic (I := I) g hEnorm p u t),
@@ -419,24 +419,19 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
           (curveVelocity (I := I)
             (intrinsicGeodesic (I := I) g hEnorm p u) t)
   have hZbound : Hess Z Z ≤ g.inner q Z Z / L := by
-    simpa only [Hess, q, γ, v] using
-      branchHess_perp_le_of_minimizing (I := I) g hEnorm p u L B
+    exact branchHess_perp_le_of_minimizing (I := I) g hEnorm p u L B
         hL hu hsrc hmin hsec' Z hZperp
   have hZV : Hess Z V = 0 := by
-    simpa only [Hess, q, γ, v, V] using
-      branchHess_perp_radial_eq_zero (I := I) g hEnorm p v B hv hsrc Z hZperp
+    exact branchHess_perp_radial_eq_zero (I := I) g hEnorm p v B hv hsrc Z hZperp
   have hsymm : Hess Z V = Hess V Z := by
-    simpa only [Hess, q, γ, v, V] using
-      branchHess_symm (I := I) g hEnorm p v B hv hsrc Z V
+    exact branchHess_symm (I := I) g hEnorm p v B hv hsrc Z V
   have hVZ : Hess V Z = 0 := hsymm.symm.trans hZV
   have hsrcv : (v : E) ∈ B.hom.source := by
     with_unfolding_all exact hsrc
   have hVV : Hess V V = 0 := by
-    simpa only [Hess, q, γ, v, V] using
-      branchHess_radial (I := I) B (u := v) hsrcv hv
+    exact branchHess_radial (I := I) B (u := v) hsrcv hv
   have hYdecomp : Y = Z + a • V := by
-    dsimp only [Z]
-    module
+    exact (sub_add_cancel Y (a • V)).symm
   have hHZaV : Hess Z (a • V) = 0 := by
     calc
       Hess Z (a • V) = a • Hess Z V := (Hess Z).map_smul a V
@@ -462,7 +457,8 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
             (Hess (a • V) Z + Hess (a • V) (a • V)) :=
         hleft.trans
           (congrArg₂ (fun x y : Real => x + y) hrightZ hrightaV)
-      _ = Hess Z Z := by rw [hHZaV, hHaVZ, hHaVaV]; ring
+      _ = Hess Z Z := by
+        simp only [hHZaV, hHaVZ, hHaVaV, add_zero, zero_add]
   have hZVinner : g.inner q Z V = 0 := by
     rw [g.symm q]
     exact hZperp
@@ -479,8 +475,8 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
   have hGaVaV :
       g.inner q (a • V) (a • V) = a ^ 2 * g.inner q V V := by
     rw [ContinuousLinearMap.map_smul₂, ContinuousLinearMap.map_smul,
-      smul_eq_mul]
-    ring
+      smul_eq_mul, smul_eq_mul, pow_two]
+    exact (mul_assoc a a (g.inner q V V)).symm
   have hnorm :
       g.inner q Y Y = g.inner q Z Z + a ^ 2 * g.inner q V V := by
     rw [hYdecomp]
@@ -495,8 +491,7 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
         hleft.trans
           (congrArg₂ (fun x y : Real => x + y) hrightZ hrightaV)
       _ = g.inner q Z Z + a ^ 2 * g.inner q V V := by
-        rw [hGZaV, hGaVZ, hGaVaV]
-        ring
+        simp only [hGZaV, hGaVZ, hGaVaV, add_zero, zero_add]
   have hnorm_le : g.inner q Z Z ≤ g.inner q Y Y := by
     rw [hnorm]
     exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg a) hVpos.le)

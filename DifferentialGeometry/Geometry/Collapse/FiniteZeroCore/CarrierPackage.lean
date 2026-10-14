@@ -125,13 +125,11 @@ theorem lfr49A_carrier_package
   -- the carrier, its metric and its isometry onto `N`
   have hmn := carrierRechart_order_le r
   have hms := carrierRechart_order_add_one_le (le_trans (by norm_num) hr : (4 : ℕ∞) ≤ r)
-  set G' := CarrierRechart.metric Λ e G hmn hms with hG'
+  let G' := CarrierRechart.metric Λ e G hmn hms
   let rb : RiemannianBundle
       (fun y : CarrierRechart e.toHomeomorph Λ => TangentSpace I3 y) := ⟨G'.toRiemannianMetric⟩
   have hRM : IsRiemannianManifold I3 (CarrierRechart e.toHomeomorph Λ) :=
     CarrierRechart.isRiemannianManifold Λ e G hmn hms hGnorm
-  have hκ : (CarrierRechart.isometryEquiv e.toHomeomorph Λ : CarrierRechart e.toHomeomorph Λ → N) =
-      CarrierRechart.identity Λ e := rfl
   have h1 : (1 : ℕ∞ω) ≤ ((r - 2 : ℕ∞) : ℕ∞ω) := le_trans le_add_self hms
   have hκ1 : ContMDiff I3 I3 1 (CarrierRechart.identity Λ e) :=
     (CarrierRechart.identity Λ e).contMDiff.of_le h1
@@ -140,29 +138,20 @@ theorem lfr49A_carrier_package
     CarrierRechart.exists_smooth_comparison_maps Λ e G hmn hms le_add_self g hmetric
       (WithTop.coe_le_coe.mpr le_top) jN q hexh hconv hdist
   -- the field
-  set Ψ := CarrierRechart.ofTransported e.toHomeomorph Λ with hΨ
+  let Ψ := CarrierRechart.ofTransported e.toHomeomorph Λ
   have hinf : (∞ : ℕ∞ω) ≠ 0 := by simp
   refine ⟨CarrierRechart e.toHomeomorph Λ, inferInstance, inferInstance, inferInstance, rb, hRM,
     r - 4, carrierRechart_two_le_order hr, G', CarrierRechart.isometryEquiv e.toHomeomorph Λ,
     CarrierRechart.diffeomorph e.toHomeomorph Λ, pushField Ψ W, jt, inferInstance,
-    CarrierRechart.enorm_eq Λ e G hmn hms, ?_, fun y v w => ?_, fun z => rfl,
+    CarrierRechart.enorm_eq Λ e G hmn hms, hκ1, fun y v w => rfl, fun z => rfl,
     contMDiff_pushField Ψ hW, fun y => ?_, fun y hy => ?_, hjtpt, hjtexh, hjtconv, hjtdist,
     hjtcov⟩
-  · rw [hκ]
-    exact hκ1
-  · rw [hκ]
-    rfl
-  · rw [hκ]
-    have hd : MDifferentiableAt I3 I3 (CarrierRechart.identity Λ e) (Ψ ⟨y.point⟩) :=
+  · have hd : MDifferentiableAt I3 I3 (CarrierRechart.identity Λ e) (Ψ ⟨y.point⟩) :=
       (hκ1 _).mdifferentiableAt one_ne_zero
-    have hcomp : (CarrierRechart.identity Λ e : CarrierRechart e.toHomeomorph Λ → N) ∘ Ψ =
-        TransportedCarrier.identity e := funext fun _ => rfl
-    have h := mfderiv_pushField hinf Ψ W (CarrierRechart.identity Λ e) ⟨y.point⟩ hd
-    rw [hcomp] at h
-    exact h
-  · set uT : TransportedCarrier e.toHomeomorph → ℝ := fun y' =>
+    exact mfderiv_pushField hinf Ψ W (CarrierRechart.identity Λ e) ⟨y.point⟩ hd
+  · let uT : TransportedCarrier e.toHomeomorph → ℝ := fun y' =>
       ‖((TransportedCarrier.diffeomorph (IX := 𝓘(ℝ, EB).prod 𝓘(ℝ, F))
-        e.toHomeomorph).symm y').2‖ with huT
+        e.toHomeomorph).symm y').2‖
     have h1' := hdu ⟨y.point⟩ hy
     have hdiff : MDifferentiableAt (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) uT ⟨y.point⟩ := by
       by_contra hnd
@@ -172,16 +161,12 @@ theorem lfr49A_carrier_package
     have hu : MDifferentiableAt I3 𝓘(ℝ, ℝ)
         (fun y' : CarrierRechart e.toHomeomorph Λ =>
           ‖((CarrierRechart.diffeomorph e.toHomeomorph Λ).symm y').2‖) (Ψ ⟨y.point⟩) := by
-      have heq : (fun y' : CarrierRechart e.toHomeomorph Λ =>
-          ‖((CarrierRechart.diffeomorph e.toHomeomorph Λ).symm y').2‖) = uT ∘ Ψ.symm :=
-        funext fun _ => rfl
       have hs : MDifferentiableAt I3 (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) Ψ.symm (Ψ ⟨y.point⟩) :=
         Ψ.symm.mdifferentiable hinf _
       have hdiff' : MDifferentiableAt (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) 𝓘(ℝ, ℝ) uT
           (Ψ.symm (Ψ ⟨y.point⟩)) := by
         rw [Ψ.symm_apply_apply]
         exact hdiff
-      rw [heq]
       exact hdiff'.comp (Ψ ⟨y.point⟩) hs
     have h := mvfderiv_pushField hinf Ψ W _ ⟨y.point⟩ hu
     exact h.trans h1'

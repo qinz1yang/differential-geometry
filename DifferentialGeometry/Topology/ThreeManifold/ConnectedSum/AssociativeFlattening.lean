@@ -1317,46 +1317,27 @@ private theorem isLocalDiffeomorph_leftMap_of_mem_fInterior :
 
 private theorem isLocalDiffeomorph_flattenMap :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (flattenMap X Y Z δ dY' h1 h2) := by
-  have hL : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-      (interiorLeft (factorChartInr X Y δ dY' h1).toBallChart (orientedBallChart Z).toBallChart
-        boundaryAttachment.1) :=
+  have hL :=
     ((smoothConnectedSum (leftSum X Y δ) Z (factorChartInr X Y δ dY' h1)
       (orientedBallChart Z) boundaryAttachment).interiorLeft_localDiffeomorph)
-  have hLr : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-      (interiorRight (factorChartInr X Y δ dY' h1).toBallChart (orientedBallChart Z).toBallChart
-        boundaryAttachment.1) :=
+  have hLr :=
     ((smoothConnectedSum (leftSum X Y δ) Z (factorChartInr X Y δ dY' h1)
       (orientedBallChart Z) boundaryAttachment).interiorRight_localDiffeomorph)
-  have hLc : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-      (collarMap (factorChartInr X Y δ dY' h1).toBallChart (orientedBallChart Z).toBallChart
-        boundaryAttachment.1) :=
+  have hLc :=
     ((smoothConnectedSum (leftSum X Y δ) Z (factorChartInr X Y δ dY' h1)
       (orientedBallChart Z) boundaryAttachment).collar_localDiffeomorph)
-  have hRr : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-      (interiorRight (orientedBallChart X).toBallChart (gChart Y Z δ dY' h2)
-        boundaryAttachment.1) :=
+  have hRr :=
     ((smoothConnectedSum X (rightSum Y Z dY') (orientedBallChart X)
       (factorChartInl Y Z dY' δ h2) boundaryAttachment).interiorRight_localDiffeomorph)
-  have hRc : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-      (collarMap (orientedBallChart X).toBallChart (gChart Y Z δ dY' h2)
-        boundaryAttachment.1) :=
-    ((smoothConnectedSum X (rightSum Y Z dY') (orientedBallChart X)
-      (factorChartInl Y Z dY' δ h2) boundaryAttachment).collar_localDiffeomorph)
-  have hBr : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-      (interiorRight dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1) :=
+  have hBr :=
     ((smoothConnectedSum Y Z dY' (orientedBallChart Z)
       boundaryAttachment).interiorRight_localDiffeomorph)
-  have hBc : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-      (collarMap dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1) :=
+  have hBc :=
     ((smoothConnectedSum Y Z dY' (orientedBallChart Z) boundaryAttachment).collar_localDiffeomorph)
   intro z
   rcases interior_collar_cover (factorChartInr X Y δ dY' h1).toBallChart
-    (orientedBallChart Z).toBallChart boundaryAttachment.1 z with ⟨u, hu⟩ | ⟨v, hv⟩ | ⟨p, hp⟩
-  · rw [← hu]
-    have hgf : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun w : (fChart X Y δ dY' h1).interior => flattenMap X Y Z δ dY' h1 h2
-          (interiorLeft (fChart X Y δ dY' h1) (orientedBallChart Z).toBallChart
-            boundaryAttachment.1 w)) u :=
+    (orientedBallChart Z).toBallChart boundaryAttachment.1 z with ⟨u, rfl⟩ | ⟨v, rfl⟩ | ⟨p, rfl⟩
+  · have hgf :=
       IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.Eventually.of_forall fun w => flattenMap_interiorLeft X Y Z δ dY' h1 h2 w)
         ((isLocalDiffeomorph_leftMap_of_mem_fInterior X Y Z δ dY' h1 h2) u)
@@ -1364,8 +1345,7 @@ private theorem isLocalDiffeomorph_flattenMap :
       (f := interiorLeft (fChart X Y δ dY' h1) (orientedBallChart Z).toBallChart
         boundaryAttachment.1)
       (g := flattenMap X Y Z δ dY' h1 h2) hgf (hL u)
-  · rw [← hv]
-    have hcod : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
+  · have hcod : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
         (fun w : (orientedBallChart Z).toBallChart.interior =>
           (⟨inr dY'.toBallChart (orientedBallChart Z).toBallChart
               boundaryAttachment.1.toHomeomorph
@@ -1376,27 +1356,9 @@ private theorem isLocalDiffeomorph_flattenMap :
       exact isLocalDiffeomorphAt_subtypeCodRestrict (V := (gChart Y Z δ dY' h2).interior)
         (fun w' => inr_interiorToPunctured_notMem_gChart_closedBall Y Z δ dY' h1 h2)
         (hBr w)
-    have hcomp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
-        (fun w : (orientedBallChart Z).toBallChart.interior =>
-          interiorRight (orientedBallChart X).toBallChart (gChart Y Z δ dY' h2)
-            boundaryAttachment.1
-            (⟨inr dY'.toBallChart (orientedBallChart Z).toBallChart
-                boundaryAttachment.1.toHomeomorph
-                ((orientedBallChart Z).toBallChart.interiorToPunctured w),
-              inr_interiorToPunctured_notMem_gChart_closedBall Y Z δ dY' h1 h2⟩ :
-              (gChart Y Z δ dY' h2).interior)) := by
-      intro w
-      exact IsLocalDiffeomorphAt.comp (K := 𝓡 3) (P := rightQuot X Y Z δ dY' h2)
-        (hcod w)
-        (hRr (⟨inr dY'.toBallChart (orientedBallChart Z).toBallChart
-            boundaryAttachment.1.toHomeomorph
-            ((orientedBallChart Z).toBallChart.interiorToPunctured w),
-          inr_interiorToPunctured_notMem_gChart_closedBall Y Z δ dY' h1 h2⟩ :
-          (gChart Y Z δ dY' h2).interior))
-    have hgf : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun w : (orientedBallChart Z).toBallChart.interior => flattenMap X Y Z δ dY' h1 h2
-          (interiorRight (factorChartInr X Y δ dY' h1).toBallChart (orientedBallChart Z).toBallChart
-            boundaryAttachment.1 w)) v :=
+    have hcomp :=
+      isLocalDiffeomorph_comp (I := 𝓡 3) (J := 𝓡 3) (K := 𝓡 3) hRr hcod
+    have hgf :=
       IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.Eventually.of_forall fun w => flattenMap_interiorRight X Y Z δ dY' h1 h2 w)
         (hcomp v)
@@ -1404,8 +1366,7 @@ private theorem isLocalDiffeomorph_flattenMap :
       (f := interiorRight (factorChartInr X Y δ dY' h1).toBallChart
         (orientedBallChart Z).toBallChart boundaryAttachment.1)
       (g := flattenMap X Y Z δ dY' h1 h2) hgf (hLr v)
-  · rw [← hp]
-    have hcod : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
+  · have hcod : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
         (fun q : ConnectedSumQuotient.CollarDomain =>
           (⟨collarMap dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1 q,
             collarMap_mem_gChart_interior δ dY' h1 h2 q⟩ :
@@ -1413,23 +1374,10 @@ private theorem isLocalDiffeomorph_flattenMap :
       intro q
       exact isLocalDiffeomorphAt_subtypeCodRestrict (V := (gChart Y Z δ dY' h2).interior)
         (fun q' => collarMap_mem_gChart_interior δ dY' h1 h2 q') (hBc q)
-    have hcomp : IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-        (fun q : ConnectedSumQuotient.CollarDomain =>
-          interiorRight (orientedBallChart X).toBallChart (gChart Y Z δ dY' h2)
-            boundaryAttachment.1
-            (⟨collarMap dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1 q,
-              collarMap_mem_gChart_interior δ dY' h1 h2 q⟩ :
-              (gChart Y Z δ dY' h2).interior)) := by
-      intro q
-      exact IsLocalDiffeomorphAt.comp (K := 𝓡 3) (P := rightQuot X Y Z δ dY' h2)
-        (hcod q)
-        (hRr (⟨collarMap dY'.toBallChart (orientedBallChart Z).toBallChart boundaryAttachment.1 q,
-          collarMap_mem_gChart_interior δ dY' h1 h2 q⟩ :
-          (gChart Y Z δ dY' h2).interior))
-    have hgf : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-        (fun q => flattenMap X Y Z δ dY' h1 h2
-          (collarMap (factorChartInr X Y δ dY' h1).toBallChart (orientedBallChart Z).toBallChart
-            boundaryAttachment.1 q)) p :=
+    have hcomp :=
+      isLocalDiffeomorph_comp (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) (J := 𝓡 3) (K := 𝓡 3)
+        hRr hcod
+    have hgf :=
       IsLocalDiffeomorphAt.of_eventuallyEq
         (Filter.Eventually.of_forall fun q => flattenMap_collarMap X Y Z δ dY' h1 h2 q)
         (hcomp p)

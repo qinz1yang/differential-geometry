@@ -125,6 +125,15 @@ private theorem pair_support_ball
     intro hφy
     exact hy (by simp only [hφy, mul_zero])
 
+private theorem radial_pairing_div_mul_cancel (a L : Real) (hL : L ≠ 0) :
+    a / (2 * L) * L = a / 2 := by
+  rw [← div_div, div_mul_cancel₀ _ hL]
+
+private theorem radial_pairing_density_algebra (d t L J q : Real) :
+    J * (d / (t * L) * q) = d / t * J * (L⁻¹ * q) := by
+  simp only [div_eq_mul_inv, mul_inv_rev]
+  ring
+
 private theorem radial_pairing_le
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
@@ -307,7 +316,7 @@ private theorem radial_pairing_le
       calc
         t * L ≤ (a / (2 * L)) * L :=
           mul_le_mul_of_nonneg_right htUpper hL.le
-        _ = a / 2 := by field_simp [hL.ne']
+        _ = a / 2 := radial_pairing_div_mul_cancel a L hL.ne'
     have htLt : t * L < a := htMul.trans_lt (half_lt_self ha)
     have hφzero : φ (γ t) = 0 := by
       by_contra hne
@@ -355,7 +364,8 @@ private theorem radial_pairing_le
       t ^ d * (D (t • u.1) *
           (L⁻¹ * deriv (fun s : Real ↦ φ (γ s)) t)) =
           (D (t • u.1) * t ^ d) *
-            (L⁻¹ * deriv (fun s : Real ↦ φ (γ s)) t) := by ring
+            (L⁻¹ * deriv (fun s : Real ↦ φ (γ s)) t) := by
+        rw [← mul_assoc, mul_comm (t ^ d) (D (t • u.1))]
       _ = J t * (L⁻¹ * deriv (fun s : Real ↦ φ (γ s)) t) := by
         rw [(hrad t ht).2.2]
   have hQR_eq {t : Real} (ht : t ∈ Ioo (0 : Real) b) :
@@ -376,9 +386,10 @@ private theorem radial_pairing_le
     rw [show t ^ d * (D (t • u.1) *
         (((d : Nat) : Real) / (t * L) * φ (γ t))) =
       (D (t • u.1) * t ^ d) *
-        (((d : Nat) : Real) / (t * L) * φ (γ t)) by ring]
+        (((d : Nat) : Real) / (t * L) * φ (γ t)) by
+      rw [← mul_assoc, mul_comm (t ^ d) (D (t • u.1))]]
     rw [(hrad t ht).2.2]
-    field_simp [ht.1.ne', hL.ne']
+    exact radial_pairing_density_algebra ((d : Nat) : Real) t L (J t) (φ (γ t))
   have hLint : IntegrableOn (fun t : Real ↦ J t * deriv ψ t)
       (Ioo (0 : Real) b) :=
     (hQLw.mono_set Ioo_subset_Ioi_self).congr_fun

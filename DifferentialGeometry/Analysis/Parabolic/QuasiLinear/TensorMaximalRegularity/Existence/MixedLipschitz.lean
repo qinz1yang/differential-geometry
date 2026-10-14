@@ -356,7 +356,7 @@ private theorem nemytskii_solution_const
   set M₀ := ‖Nfun (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖ with hM₀def
   have hM₀ : 0 ≤ M₀ := norm_nonneg _
   have hM₀D : M₀ ≤ D := by simpa only [hM₀def] using hzero
-  have hD1pos : 0 < D + 1 := by linarith
+  have hD1pos : 0 < D + 1 := by linarith only [hD]
   set ρ : ℝ := 1 / (16 * ((C₁ : ℝ) + 1)) with hρdef
   have hC₁p : (0 : ℝ) < 16 * ((C₁ : ℝ) + 1) := by positivity
   have hρpos : 0 < ρ := by rw [hρdef]; positivity
@@ -378,18 +378,18 @@ private theorem nemytskii_solution_const
   set Λ : ℝ := (C₁ : ℝ) * (Real.sqrt (1 + T)) * ρ * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T) with
     hΛdef
   have hΛnn : 0 ≤ Λ := by
-    rw [hΛdef]; have : (0:ℝ) ≤ 1 + T := by linarith
+    rw [hΛdef]; have : (0:ℝ) ≤ 1 + T := by linarith only [hT]
     positivity
-  have h1T : (1 : ℝ) + T ≤ 2 := by linarith
+  have h1T : (1 : ℝ) + T ≤ 2 := by linarith only [hT1]
   have hsqrt1T_le : Real.sqrt (1 + T) ≤ 1 + T := by
-    have h1le : (1 : ℝ) ≤ 1 + T := by linarith
+    have h1le : (1 : ℝ) ≤ 1 + T := by linarith only [hT]
     calc Real.sqrt (1 + T) ≤ Real.sqrt ((1 + T) ^ 2) :=
-          Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (1 + T)])
-      _ = 1 + T := Real.sqrt_sq (by linarith)
+          Real.sqrt_le_sqrt (by nlinarith only [h1le])
+      _ = 1 + T := Real.sqrt_sq (by linarith only [hT])
   have harm1 : (C₁ : ℝ) * (Real.sqrt (1 + T)) * ρ * (1 + T) ≤ 1 / 4 := by
     have hle : (C₁ : ℝ) * (Real.sqrt (1 + T)) * ρ * (1 + T) ≤ (C₁ : ℝ) * 2 * ρ * 2 := by
       have hc1 : (0:ℝ) ≤ (C₁:ℝ) := C₁.coe_nonneg
-      have h0 : (0:ℝ) ≤ 1 + T := by linarith
+      have h0 : (0:ℝ) ≤ 1 + T := by linarith only [hT]
       have hsqrt2 : Real.sqrt (1 + T) ≤ 2 := le_trans hsqrt1T_le h1T
       gcongr
     refine le_trans hle ?_
@@ -397,8 +397,8 @@ private theorem nemytskii_solution_const
     rw [show (C₁ : ℝ) * 2 * (1 / (16 * ((C₁ : ℝ) + 1))) * 2 =
         (C₁ : ℝ) / ((C₁ : ℝ) + 1) * (4 / 16) by field_simp; ring]
     have hfrac : (C₁ : ℝ) / ((C₁ : ℝ) + 1) ≤ 1 := by
-      rw [div_le_one (by positivity)]; linarith [C₁.coe_nonneg]
-    nlinarith [hfrac, div_nonneg C₁.coe_nonneg (by positivity : (0:ℝ) ≤ (C₁:ℝ)+1)]
+      rw [div_le_one (by positivity)]; linarith only []
+    nlinarith only [hfrac]
   have hsqrtT : Real.sqrt T ≤ 1 / (8 * ((C₂ : ℝ) + 1)) := by
     rw [show (1 : ℝ) / (8 * ((C₂ : ℝ) + 1)) =
         Real.sqrt ((1 / (8 * ((C₂ : ℝ) + 1))) ^ 2) from (Real.sqrt_sq (by positivity)).symm]
@@ -416,10 +416,10 @@ private theorem nemytskii_solution_const
           ring
       _ ≤ 1 / 4 := by
           have hfrac : (C₂ : ℝ) / ((C₂ : ℝ) + 1) ≤ 1 := by
-            rw [div_le_one (by positivity)]; linarith
-          nlinarith [hfrac, div_nonneg hc2 (by positivity : (0:ℝ) ≤ (C₂:ℝ)+1)]
-  have hΛ_le : Λ ≤ 1 / 2 := by rw [hΛdef]; linarith
-  have hΛ_lt : Λ < 1 := by linarith
+            rw [div_le_one (by positivity)]; linarith only []
+          nlinarith only [hfrac]
+  have hΛ_le : Λ ≤ 1 / 2 := by rw [hΛdef]; linarith only [harm1, harm2]
+  have hΛ_lt : Λ < 1 := by linarith only [hΛ_le]
   set Ψ := nemytskiiMixedForcingMap (I := I) (M := M) g₀ a hLip hT
     with hΨdef
   set z₀ : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := 0 with hz₀
@@ -472,7 +472,7 @@ private theorem nemytskii_solution_const
     calc Real.sqrt T * M₀ ≤ (ρ / (2 * (D + 1))) * M₀ :=
           mul_le_mul_of_nonneg_right hsqrtT_le hM₀
       _ ≤ (ρ / (2 * (D + 1))) * (D + 1) := by
-          exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+          exact mul_le_mul_of_nonneg_left (by linarith only [hM₀D]) (by positivity)
       _ = ρ / 2 := by
           have hne : (D + 1) ≠ 0 := ne_of_gt hD1pos
           field_simp

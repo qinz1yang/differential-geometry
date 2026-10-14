@@ -192,7 +192,7 @@ theorem dist_le_kinkBound_mul {α₁ β₁ κ r' tlo' : ℝ} (hκ : -1 < κ) (ht
     (hw : (w.1 + kinkOffset (-w₀.1) α₁ w₀.2.2 w.2.2, w.2.1 + kinkOffset (-w₀.2.1) β₁ w₀.2.2 w.2.2,
       kinkHeight w₀.2.2 κ w.2.2) ∈ blockBox r' tlo') :
     dist w w₀ ≤ kinkBound α₁ β₁ κ * r' := by
-  have h1 : 0 < 1 + κ := by linarith
+  have h1 : 0 < 1 + κ := by linarith only [hκ]
   have hu : |w.1 + kinkOffset (-w₀.1) α₁ w₀.2.2 w.2.2| ≤ r' := hw.1
   have hv : |w.2.1 + kinkOffset (-w₀.2.1) β₁ w₀.2.2 w.2.2| ≤ r' := hw.2.1
   have htlo : tlo' ≤ kinkHeight w₀.2.2 κ w.2.2 := hw.2.2.1
@@ -202,8 +202,7 @@ theorem dist_le_kinkBound_mul {α₁ β₁ κ r' tlo' : ℝ} (hκ : -1 < κ) (ht
   set m := max s 0 with hm
   have hm0 : 0 ≤ m := le_max_right _ _
   have hr' : 0 ≤ r' := by
-    have := hu.1.trans hu.2
-    linarith
+    linarith only [hu.1, hu.2]
   have hK1 : 0 ≤ 1 + 1 / (1 + κ) := by positivity
   have hsabs : |s| ≤ r' * (1 + 1 / (1 + κ)) := by
     have hk : kinkHeight w₀.2.2 κ w.2.2 = s + κ * m := rfl
@@ -213,15 +212,15 @@ theorem dist_le_kinkBound_mul {α₁ β₁ κ r' tlo' : ℝ} (hκ : -1 < κ) (ht
       rw [hme] at htr
       have hs1 : s ≤ r' / (1 + κ) := by
         rw [le_div_iff₀ h1]
-        linarith
+        linarith only [htr]
       rw [abs_of_nonneg h]
       have : r' / (1 + κ) = r' * (1 / (1 + κ)) := by ring
-      nlinarith
+      nlinarith only [hs1, this, hr']
     · have hme : m = 0 := max_eq_right h
       rw [hme, mul_zero, add_zero] at htlo
       rw [abs_of_nonpos h]
       have : 0 ≤ r' * (1 / (1 + κ)) := by positivity
-      nlinarith
+      nlinarith only [htlo, htlo', this]
   have hmle : m ≤ |s| := max_le (le_abs_self s) (abs_nonneg s)
   have hu' : |w.1 - w₀.1| ≤ r' + |α₁| * m := by
     have e : w.1 + kinkOffset (-w₀.1) α₁ w₀.2.2 w.2.2 = (w.1 - w₀.1) + α₁ * m := by
@@ -229,18 +228,18 @@ theorem dist_le_kinkBound_mul {α₁ β₁ κ r' tlo' : ℝ} (hκ : -1 < κ) (ht
       ring
     rw [e] at hu
     rw [abs_le]
-    have := neg_abs_le α₁
-    have := le_abs_self α₁
-    constructor <;> nlinarith [abs_nonneg α₁]
+    have hneg := mul_le_mul_of_nonneg_right (neg_abs_le α₁) hm0
+    have hpos := mul_le_mul_of_nonneg_right (le_abs_self α₁) hm0
+    constructor <;> linarith only [hu.1, hu.2, hneg, hpos]
   have hv' : |w.2.1 - w₀.2.1| ≤ r' + |β₁| * m := by
     have e : w.2.1 + kinkOffset (-w₀.2.1) β₁ w₀.2.2 w.2.2 = (w.2.1 - w₀.2.1) + β₁ * m := by
       simp only [kinkOffset, hm, hs]
       ring
     rw [e] at hv
     rw [abs_le]
-    have := neg_abs_le β₁
-    have := le_abs_self β₁
-    constructor <;> nlinarith [abs_nonneg β₁]
+    have hneg := mul_le_mul_of_nonneg_right (neg_abs_le β₁) hm0
+    have hpos := mul_le_mul_of_nonneg_right (le_abs_self β₁) hm0
+    constructor <;> linarith only [hv.1, hv.2, hneg, hpos]
   have hK : kinkBound α₁ β₁ κ * r' =
       r' + (1 + |α₁| + |β₁|) * (r' * (1 + 1 / (1 + κ))) := by
     unfold kinkBound
@@ -253,9 +252,11 @@ theorem dist_le_kinkBound_mul {α₁ β₁ κ r' tlo' : ℝ} (hκ : -1 < κ) (ht
   have hX : 0 ≤ r' * (1 + 1 / (1 + κ)) := mul_nonneg hr' hK1
   have hαm : |α₁| * m ≤ |α₁| * (r' * (1 + 1 / (1 + κ))) := mul_le_mul_of_nonneg_left hmle' hA
   have hβm : |β₁| * m ≤ |β₁| * (r' * (1 + 1 / (1 + κ))) := mul_le_mul_of_nonneg_left hmle' hB
+  have hαX : 0 ≤ |α₁| * (r' * (1 + 1 / (1 + κ))) := mul_nonneg hA hX
+  have hβX : 0 ≤ |β₁| * (r' * (1 + 1 / (1 + κ))) := mul_nonneg hB hX
   refine max_le ?_ (max_le ?_ ?_)
-  · nlinarith
-  · nlinarith
-  · nlinarith
+  · nlinarith only [hu', hαm, hX, hβX]
+  · nlinarith only [hv', hβm, hX, hαX]
+  · nlinarith only [hsabs', hr', hαX, hβX]
 
 end DifferentialGeometry.Topology.PiecewiseLinear

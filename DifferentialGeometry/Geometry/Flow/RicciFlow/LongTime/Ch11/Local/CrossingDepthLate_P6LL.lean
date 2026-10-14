@@ -22,6 +22,66 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
+private theorem crossingDepthLate_parameters
+    {C M Tstar : ℝ} (hC0 : 0 ≤ C) (hM : 0 ≤ M) (hT : 0 < Tstar) :
+    let Tg : ℝ := Tstar + 1 / (32 * (C + 1) * (M + 1))
+    let Δ : ℝ := 1 / (8 * (C + 1) * (M + 1))
+    let T' : ℝ := max (Tstar - Δ / 2) (Tstar / 2)
+    0 < Δ ∧ 0 < T' ∧ T' < Tstar ∧ Tg - T' ≤ 3 * Δ / 4 ∧ 0 < Tg ∧
+      4 * C * (M + 1) * Δ ≤ 1 / 2 := by
+  intro Tg Δ T'
+  have hΔ0 : 0 < Δ := by positivity
+  have hT'0 : 0 < T' := lt_max_of_lt_right (half_pos hT)
+  have hT'lt : T' < Tstar := max_lt (by linarith only [hΔ0]) (by linarith only [hT])
+  have hTgΔ : Tg = Tstar + Δ / 4 := by
+    dsimp [Tg, Δ]
+    field_simp
+    ring
+  have hgap : Tg - T' ≤ 3 * Δ / 4 := by
+    have hmax := le_max_left (Tstar - Δ / 2) (Tstar / 2)
+    change Tg - max (Tstar - Δ / 2) (Tstar / 2) ≤ 3 * Δ / 4
+    linarith only [hTgΔ, hmax]
+  have hTg0 : 0 < Tg := by positivity
+  have hCΔ : 4 * C * (M + 1) * Δ ≤ 1 / 2 := by
+    dsimp [Δ]
+    rw [show 4 * C * (M + 1) * (1 / (8 * (C + 1) * (M + 1))) =
+      C / (2 * (C + 1)) by field_simp; ring]
+    rw [div_le_iff₀ (by positivity)]
+    linarith only [hC0]
+  exact ⟨hΔ0, hT'0, hT'lt, hgap, hTg0, hCΔ⟩
+
+private theorem crossingDepthLate_time_bound
+    {C M R gap span Δ : ℝ} (hC0 : 0 ≤ C) (hM : 0 ≤ M) (hR : 0 < R)
+    (hΔ0 : 0 < Δ) (hspan : span ≤ gap / R) (hgap : gap ≤ 3 * Δ / 4)
+    (hCΔ : 4 * C * (M + 1) * Δ ≤ 1 / 2) :
+    (2 * C) * (2 * (M + 1) * R) * span ≤ 1 / 2 := by
+  calc
+    (2 * C) * (2 * (M + 1) * R) * span ≤
+        (2 * C) * (2 * (M + 1) * R) * (gap / R) :=
+      mul_le_mul_of_nonneg_left hspan (by positivity)
+    _ = 4 * C * (M + 1) * gap := by
+      field_simp [ne_of_gt hR]
+      ring
+    _ ≤ 4 * C * (M + 1) * Δ :=
+      mul_le_mul_of_nonneg_left (hgap.trans (by linarith only [hΔ0])) (by positivity)
+    _ ≤ 1 / 2 := hCΔ
+
+private theorem crossingDepthLate_scalar_bounds
+    {q R K M : ℝ} (hK : 0 ≤ K) (hM : 0 ≤ M) (hR : 0 < R) (hq : q < R) :
+    0 < 2 * (M + 1) * R ∧
+      2 * q ≤ 2 * (M + 1) * R ∧
+      M * R ≤ 2 * (M + 1) * R ∧
+      2 * (2 * (M + 1) * R) ≤ 2 * ((9 * K + 4 * (M + 1)) * R) ∧
+      ∀ z : ℝ, z ≤ K * R → 3 ^ 2 * z ≤ 2 * ((9 * K + 4 * (M + 1)) * R) := by
+  have hMR : 0 ≤ M * R := mul_nonneg hM hR.le
+  have hKR : 0 ≤ K * R := mul_nonneg hK hR.le
+  refine ⟨by positivity, ?_, ?_, ?_, ?_⟩
+  · nlinarith only [hq, hM, hR, hMR]
+  · nlinarith only [hM, hR, hMR]
+  · nlinarith only [hKR, hMR, hR]
+  · intro z hz
+    nlinarith only [hz, hM, hR, hMR, hKR]
+
 /-- **`_P6LL`（(2)：`hextend`，late records + hybrid）**：`CrossingDepthExtension:16` 的副本。 -/
 theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
@@ -96,24 +156,9 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
   have hC0 : (0 : ℝ) ≤ Ctime := Ctime.coe_nonneg
   set Tg : ℝ := Tstar + 1 / (32 * ((Ctime : ℝ) + 1) * (M + 1)) with hTg
   set Δ : ℝ := 1 / (8 * ((Ctime : ℝ) + 1) * (M + 1)) with hΔ
-  have hΔ0 : 0 < Δ := by positivity
   set T' : ℝ := max (Tstar - Δ / 2) (Tstar / 2) with hT'
-  have hT'0 : 0 < T' := lt_max_of_lt_right (half_pos hT)
-  have hT'lt : T' < Tstar := max_lt (by linarith only [hΔ0]) (by linarith only [hT])
-  have hTgΔ : Tg = Tstar + Δ / 4 := by
-    rw [hTg, hΔ]
-    field_simp
-    ring
-  have hgap : Tg - T' ≤ 3 * Δ / 4 := by
-    have := le_max_left (Tstar - Δ / 2) (Tstar / 2)
-    linarith only [hTgΔ, hT', this]
-  have hTg0 : 0 < Tg := by positivity
-  have hCΔ : 4 * (Ctime : ℝ) * (M + 1) * Δ ≤ 1 / 2 := by
-    rw [hΔ]
-    rw [show 4 * (Ctime : ℝ) * (M + 1) * (1 / (8 * ((Ctime : ℝ) + 1) * (M + 1))) =
-      (Ctime : ℝ) / (2 * ((Ctime : ℝ) + 1)) by field_simp; ring]
-    rw [div_le_iff₀ (by positivity)]
-    linarith only [hC0]
+  obtain ⟨hΔ0, hT'0, hT'lt, hgap, hTg0, hCΔ⟩ :=
+    crossingDepthLate_parameters hC0 hM hT
   obtain ⟨K₁, hK₁, hev1⟩ := hext T' hT'0 hT'lt A hA
   have hev2 := hanc T' hT'0 hT'lt A hA
   obtain ⟨K₀, hK₀, hev3⟩ :=
@@ -127,6 +172,8 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
     hσ.tendsto_atTop.eventually (hRt.eventually_gt_atTop Tg)] with i h1 h2 h3 h4
   generalize σ i = n at h1 h2 h3 h4 ⊢
   have hR := hRpos n
+  obtain ⟨hprop0, hqprop, hanchorprop, hstepprop, hcurvprop⟩ :=
+    crossingDepthLate_scalar_bounds (K := K₁) (q := qcan n) (by positivity) hM hR (hqR n)
   have hut0 : 0 ≤ t n - Tg / (G n).flow.scalar (t n) (y n) := by
     rw [sub_nonneg, div_le_iff₀ hR]
     linarith only [h4]
@@ -164,7 +211,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
       (Real.sqrt_le_sqrt hnorm).trans (Real.sqrt_sq (by positivity)).le
     rw [hfin] at hsc
     refine (le_of_eq (congrArg _ hpt)).trans ((le_abs_self _).trans (hsc.trans ?_))
-    nlinarith only [hsq, hK₁, hM, hR, mul_nonneg hM hR.le]
+    exact hcurvprop _ hsq
   · have hva' : v < a := lt_of_not_ge hva
     have hwa : w ≤ a := hwv.trans hva'.le
     have hanchor := h2 x hx a ha hat'
@@ -182,22 +229,11 @@ theorem depthExtendable_add_of_windowAnchorBound_late_P6LL
     have htime : ((2 * Ctime : ℝ≥0) : ℝ) * (2 * (M + 1) * (G n).flow.scalar (t n) (y n)) *
         ((a : ℝ) - w) ≤ 1 / 2 := by
       push_cast
-      have e1 : 2 * (Ctime : ℝ) * (2 * (M + 1) * (G n).flow.scalar (t n) (y n)) *
-          ((Tg - T') / (G n).flow.scalar (t n) (y n)) = 4 * (Ctime : ℝ) * (M + 1) * (Tg - T') := by
-        field_simp
-        ring
-      have e2 : 2 * (Ctime : ℝ) * (2 * (M + 1) * (G n).flow.scalar (t n) (y n)) *
-          ((a : ℝ) - w) ≤ 2 * (Ctime : ℝ) * (2 * (M + 1) * (G n).flow.scalar (t n) (y n)) *
-          ((Tg - T') / (G n).flow.scalar (t n) (y n)) :=
-        mul_le_mul_of_nonneg_left haw (by positivity)
-      have e3 : 4 * (Ctime : ℝ) * (M + 1) * (Tg - T') ≤ 4 * (Ctime : ℝ) * (M + 1) * Δ := by
-        have : 0 ≤ 4 * (Ctime : ℝ) * (M + 1) := by positivity
-        exact mul_le_mul_of_nonneg_left (hgap.trans (by linarith only [hΔ0])) this
-      linarith only [e1, e2, e3, hCΔ]
+      exact crossingDepthLate_time_bound hC0 hM hR hΔ0 haw hgap hCΔ
     have hstep := (K n).scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
       (Ctime := 2 * Ctime) (qcan := 2 * qcan n) (M := 2 * (M + 1) * (G n).flow.scalar (t n) (y n))
-      hwa hat' B hdin.1 hdin.2.1 hdin.2.2 (by positivity) (by nlinarith only [hqR n, hM, hR, mul_nonneg hM hR.le])
-      (hanchor.trans (by nlinarith only [hM, hR, mul_nonneg hM hR.le])) htime v hwv hva'.le
-    exact hstep.trans (by nlinarith only [hK₁, hM, hR, mul_nonneg hK₁ hR.le])
+      hwa hat' B hdin.1 hdin.2.1 hdin.2.2 hprop0 hqprop
+      (hanchor.trans hanchorprop) htime v hwv hva'.le
+    exact hstep.trans hstepprop
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

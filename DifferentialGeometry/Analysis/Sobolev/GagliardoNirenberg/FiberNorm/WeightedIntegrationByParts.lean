@@ -513,7 +513,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq_rs
   have hi1R : (0 : ℝ) < (i : ℝ) + 1 := by positivity
   have hp1 : 1 < p := by
     rw [hp_def, lt_div_iff₀ hi1R, one_mul]; exact_mod_cast _hik
-  have hpm1_pos : 0 < pm1 := by rw [hpm1_def]; linarith
+  have hpm1_pos : 0 < pm1 := sub_pos.mpr hp1
   have hpm1_nn : 0 ≤ pm1 := le_of_lt hpm1_pos
   set gw : Integral.L2.SmoothCcTensor g r (m + 1) := covGrad (I := I) (M := M) g r m w with hgw
   set ggw : Integral.L2.SmoothCcTensor g r (m + 1 + 1) :=
@@ -545,7 +545,8 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq_rs
       gw.toSection gw.toSection
   set bε : M → ℝ := fun y => b y + ε with hbε
   have hbε_smooth : ContMDiff I 𝓘(ℝ) ∞ bε := hb_smooth.add contMDiff_const
-  have hbε_pos : ∀ y, 0 < bε y := fun y => by rw [hbε]; linarith [hb_nonneg y]
+  have hbε_pos : ∀ y, 0 < bε y := fun y =>
+    add_pos_of_nonneg_of_pos (hb_nonneg y) _hε
   have hbε_ne : ∀ y, bε y ≠ 0 := fun y => ne_of_gt (hbε_pos y)
   have hbε_nonneg : ∀ y, 0 ≤ bε y := fun y => le_of_lt (hbε_pos y)
   have hζ_smooth : ContMDiff I 𝓘(ℝ) ∞ (fun y => bε y ^ pm1) := by
@@ -664,7 +665,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq_rs
       (Q.toSection x)
     have hcv_nn : 0 ≤ cv := riemannianFiberNormSq_nonneg (I := I) (M := M) g r (m + 1 + 1) x _
     have hav_nn : 0 ≤ av := riemannianFiberNormSq_nonneg (I := I) (M := M) g r m x (w.toSection x)
-    have hbεx_pos : 0 < bv + ε := by linarith
+    have hbεx_pos : 0 < bv + ε := add_pos_of_nonneg_of_pos hbv_nn _hε
     have hFx : F x = av ^ (1 / 2 : ℝ) * (bv + ε) ^ pm1 * cv ^ (1 / 2 : ℝ) := rfl
     set P : Integral.L2.SmoothCcTensor g r (m + 1) :=
       prependCovGradSlot (I := I) (M := M) g r m ζ w with hP_def
@@ -703,18 +704,8 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq_rs
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame
               (I := I) g x a x)) ^ 2) * av :=
       prependCovGradSlot_fiberNormSq_frame_sum_rs (I := I) (M := M) g r m ζ w x
-    have hbfun_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) bfun x := by
-      have hb_eq_scalar : bfun = DifferentialGeometry.Analysis.Elliptic.tensorInnerScalar
-        (I := I) (M := M) g r (m + 1)
-          Q.toSection Q.toSection := by
-        funext y
-        simp only [hbfun_def, DifferentialGeometry.Analysis.Elliptic.tensorInnerScalar_apply]
-        rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r (m + 1) y
-          (Q.toSection y)]
-      rw [hb_eq_scalar]
-      exact (DifferentialGeometry.Analysis.Elliptic.tensorInnerScalar_contMDiff (I := I)
-        (M := M) g r (m + 1)
-        Q.toSection Q.toSection).mdifferentiableAt (by norm_num)
+    have hbfun_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) bfun x :=
+      hb_smooth.mdifferentiableAt (by norm_num)
     have hbεbfun_ne : bfun x + ε ≠ 0 := ne_of_gt hbεx_pos
     have hchain : ∀ v : TangentSpace I x,
         mvfderiv (I := I) (ζ : M → ℝ) x v =
@@ -799,7 +790,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq_rs
         rw [mul_comm, ← Real.rpow_add_one (ne_of_gt hbεx_pos) (pm1 - 1)]
         congr 1; ring
       rw [habsorb]
-      exact mul_le_mul_of_nonneg_right (by linarith) hp2_nn
+      exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right _hε.le) hp2_nn
     have hfac0_nn : (0 : ℝ) ≤ bv * (bv + ε) ^ (pm1 - 1) := mul_nonneg hbv_nn hp2_nn
     calc bv * rP
         ≤ bv * (pm1 ^ 2 * ((bv + ε) ^ (pm1 - 1)) ^ 2 * (4 * bv * cv) * av) :=
@@ -852,8 +843,8 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq_rs
           MeasureTheory.integral_const_mul _ _
   have hζb_eq : (∫ x, (ζ : M → ℝ) x * b x ∂μ) =
       -(∫ x, (ζ : M → ℝ) x * dw x ∂μ) -
-        (∫ x, tensorCovDerivCrossLeft (I := I) (M := M) g r m ζ w w x ∂μ) := by
-    have := hmaster; linarith [this]
+        (∫ x, tensorCovDerivCrossLeft (I := I) (M := M) g r m ζ w w x ∂μ) :=
+    eq_sub_of_add_eq hmaster
   have hassembled : (∫ x, (ζ : M → ℝ) x * b x ∂μ) ≤
       (2 * pm1 + Real.sqrt (Module.finrank ℝ E : ℝ)) * ∫ x, F x ∂μ := by
     rw [hζb_eq]
@@ -861,9 +852,8 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq_rs
             (∫ x, tensorCovDerivCrossLeft (I := I) (M := M) g r m ζ w w x ∂μ)
         ≤ Real.sqrt (Module.finrank ℝ E : ℝ) * (∫ x, F x ∂μ) +
             2 * pm1 * (∫ x, F x ∂μ) := by
-          have h1 := hLap_int_bound
-          have h2 := hcrossL_int_bound_neg
-          linarith [h1, h2]
+          simpa only [sub_eq_add_neg] using
+            add_le_add hLap_int_bound hcrossL_int_bound_neg
       _ = (2 * pm1 + Real.sqrt (Module.finrank ℝ E : ℝ)) * (∫ x, F x ∂μ) := by ring
   change (∫ x, b x * (b x + ε) ^ pm1 ∂μ) ≤
       (2 * pm1 + Real.sqrt (Module.finrank ℝ E : ℝ)) * ∫ x, F x ∂μ

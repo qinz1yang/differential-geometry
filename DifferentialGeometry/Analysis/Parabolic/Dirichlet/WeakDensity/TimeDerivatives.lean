@@ -102,7 +102,8 @@ theorem exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equ
           filter_upwards [hFzero] with p hp
           rw [hp, zero_mul]
         _ = 0 := integral_zero _ _
-    simpa only [hz, sub_zero] using hweak φ hφ hφc hφs
+    rw [hz, sub_zero]
+    exact hweak φ hφ hφc hφs
   obtain ⟨V, R, hVzero, hVone, hVweak, hRweak, hRformula, htime⟩ :=
     exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equation
       (m + 2 * k) hG hab hreg α hΩ hΩc hΩs U F K hspatial hweakF FTree rfl hFweak
@@ -137,8 +138,11 @@ theorem exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equ
       ρ A hρsmooth hρne hAsmooth V R
       (fun j hj => hVweak j (by omega)) hRweak (htime 0 (by omega) e) hRformulaV
   refine ⟨X, ?_, ?_, hXweak, ?_, hXtime⟩
-  · simpa only [hXzero] using hVzero
-  · simpa only [hXzero] using hVone
-  · simpa only [hXzero, hXone] using hRformulaV
+  · rw [hXzero]
+    exact hVzero
+  · rw [hXzero]
+    exact hVone
+  · rw [hXzero, hXone]
+    exact hRformulaV
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

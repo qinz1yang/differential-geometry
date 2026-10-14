@@ -641,13 +641,12 @@ theorem hgapJ8_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w) := by
-  subst hC₀
-  have hpos : (∀ n : ℕ, 0 < Cb Cc.Ctime n ∧ Cb Cc.Ctime n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
-      (∀ n, 0 < ζ Cc.Ctime n) ∧ (∀ n, 0 < δ₀ Cc.Ctime n) ∧ 0 < a₀ :=
+  have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
+      (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
   have hT₀' : ∀ n, Classical.choose (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Cc.Ctime n) (fun n => Rn Cc.Ctime n) (fun n => ζ Cc.Ctime n)
-      (fun n => δ₀ Cc.Ctime n) (fun n => m₀ Cc.Ctime n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
+      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
+      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
       (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJ8_P6WR2 at h
@@ -661,8 +660,8 @@ theorem hgapJ8_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     hRρ hroom hball hdistσ hev hlt
   obtain ⟨p, recordsK0, hcan, hδ, hacc, hrad, hord, hJ7b, hJ8, hpδ, hprc, hnom⟩ :=
     Classical.choose_spec (diagonalPack_nom_CXKN (H := F.tower.history) records
-      (fun n => Cb Cc.Ctime n) (fun n => Rn Cc.Ctime n) (fun n => ζ Cc.Ctime n)
-      (fun n => δ₀ Cc.Ctime n) (fun n => m₀ Cc.Ctime n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
+      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
+      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
       (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
   have hwin_le : ∀ n, T₀ n ≤ max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) := fun n => le_max_left _ _
   have hcanW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
@@ -670,11 +669,11 @@ theorem hgapJ8_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n i hi b => hcan n i ((hwin_le n).trans hi) b
   have hδW : ∀ n (i : Fin (Ho n).eventCount),
       max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
-      q.delta ((Ho n).time i.succ) ≤ δ₀ Cc.Ctime n :=
+      q.delta ((Ho n).time i.succ) ≤ δ₀ Ctime₀ n :=
     fun n i hi => hδ n i ((hwin_le n).trans hi)
   have hJ7bW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       max (0 : ℝ) 1 ≤
-        Cb Cc.Ctime n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
+        Cb Ctime₀ n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
     fun n i hi b => hJ7b n i ((hwin_le n).trans hi) b
   have hJ8W : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       1 ≤ a₀ * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
@@ -709,10 +708,10 @@ theorem hgapJ8_of_producers_P6WR2 {P : OrientedThreeStage.{u}} {g : P.Metric}
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc
     hrad hord hJ7bW hJ8W hJ6 hJ12 hJ13
-  refine ⟨p, fun _ => q, fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon,
+  exact ⟨p, fun _ => q, fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon,
     fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
-    fun n => GC.LongTime.Ch11.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift hoffset F
+    fun n => hC₀.symm ▸ GC.LongTime.Ch11.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift hoffset F
       hTower (ind n), hJ10, hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 
 /-- **consumer**：RERUN8B event 重跑核 `false_of_jointPrefix_eventRerun8_P6R8B` 的数据 binder `hgapJ8`

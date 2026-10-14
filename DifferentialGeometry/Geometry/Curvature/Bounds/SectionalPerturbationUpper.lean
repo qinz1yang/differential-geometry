@@ -34,6 +34,37 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
+private theorem sectional_upper_bound_of_scalar_estimates
+    {ε K c c' gu gv guv Gu Gv Rg RG : ℝ}
+    (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 2) (hc' : 0 ≤ c')
+    (hGu : 0 ≤ Gu) (hGv : 0 ≤ Gv) (hgv : 0 ≤ gv)
+    (hgu : gu ≤ (1 + ε) * Gu) (hgv_upper : gv ≤ (1 + ε) * Gv)
+    (hupper : RG ≤ -(c * (Gu * Gv)))
+    (herr : Rg - RG ≤ ((1 + ε) * (240 * ε) + ε * K) * (Gu * Gv))
+    (hbudget : ε * (360 + K) + (1 + ε) ^ 2 * c' ≤ c) :
+    c' * (gu * gv - guv ^ 2) ≤ -Rg := by
+  have hP : 0 ≤ Gu * Gv := mul_nonneg hGu hGv
+  have hgram : gu * gv - guv ^ 2 ≤ (1 + ε) ^ 2 * (Gu * Gv) := by
+    have hh := mul_le_mul hgu hgv_upper hgv
+      (mul_nonneg (add_nonneg (by norm_num) hε0) hGu)
+    calc
+      _ ≤ gu * gv := sub_le_self _ (sq_nonneg guv)
+      _ ≤ ((1 + ε) * Gu) * ((1 + ε) * Gv) := hh
+      _ = _ := by ring
+  have hcoef : (1 + ε) * (240 * ε) + ε * K ≤ ε * (360 + K) := by
+    nlinarith only [hε, hε0]
+  have h1 := mul_le_mul_of_nonneg_left hgram hc'
+  have h2 := mul_le_mul_of_nonneg_right hcoef hP
+  have h3 := mul_le_mul_of_nonneg_right hbudget hP
+  have hsum : c' * (gu * gv - guv ^ 2) +
+      ((1 + ε) * (240 * ε) + ε * K) * (Gu * Gv) ≤ c * (Gu * Gv) := by
+    calc
+      _ ≤ c' * ((1 + ε) ^ 2 * (Gu * Gv)) +
+          (ε * (360 + K)) * (Gu * Gv) := add_le_add h1 h2
+      _ = (ε * (360 + K) + (1 + ε) ^ 2 * c') * (Gu * Gv) := by ring
+      _ ≤ _ := h3
+  linarith only [hupper, herr, hsum]
+
 /-- Upper transfer of sectional bounds (F-a.G1): if `Rm_G(u,v,v,u) ≤ -c·gram_G(u,v)` and the
 `G`-jets of `g - G` of orders `≤ 2` are at most `ε ≤ 1/2` at `x`, then
 `Rm_g(u,v,v,u) ≤ -c'·gram_g(u,v)` as soon as `ε (360 + K) + (1 + ε)² c' ≤ c`, where `K` bounds
@@ -70,7 +101,10 @@ theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
     have h := hm u u
     rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg G x u)] at h
     have hnonneg := metric_inner_self_nonneg G x u
-    nlinarith [(abs_le.mp h).2]
+    calc
+      _ ≤ ε * G.inner x u u + G.inner x u u :=
+        sub_le_iff_le_add.mp (abs_le.mp h).2
+      _ = _ := by ring
   have hA : IsAlgCurvForm (fun u v w z : TangentSpace I x =>
       metricRm04StandardAt g x u v w z) :=
     mem_algebraicCurvatureTensorSubmodule.mp
@@ -78,16 +112,16 @@ theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
   have hAn : IsAlgCurvForm (fun u v w z : TangentSpace I x =>
       -metricRm04StandardAt g x u v w z) :=
     { add_left := fun a b y z w => by
-        simp only [hA.add_left a b y z w]; ring
+        simp only [hA.add_left a b y z w, neg_add]
       smul_left := fun t a y z w => by
-        simp only [hA.smul_left t a y z w]; ring
+        simp only [hA.smul_left t a y z w, mul_neg]
       anti_first := fun a b z w => by
         simp only [hA.anti_first a b z w]
       anti_last := fun a b z w => by
         simp only [hA.anti_last a b z w]
       bianchi := fun a b z w => by
         have h := hA.bianchi a b z w
-        linarith }
+        linarith only [h] }
   let G' : TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
     { toFun := fun u => (G.inner x u).toLinearMap
       map_add' := by intros; ext; simp
@@ -107,27 +141,20 @@ theorem metricRm04StandardAt_upper_bound_of_small_metric_derivatives
       have herr := abs_metricRm04StandardAt_sub_le_of_riemannOp_sub_le
         g G x hε0 hm (riemann_difference_bound_of_small_metric_derivatives g G x ε hε hsmall)
         hmodel u v
-      have hGu := metric_inner_self_nonneg G x u
-      have hGv := metric_inner_self_nonneg G x v
-      have hP : 0 ≤ G.inner x u u * G.inner x v v := mul_nonneg hGu hGv
-      have hgram : g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 ≤
-          (1 + ε) ^ 2 * (G.inner x u u * G.inner x v v) := by
-        have hh := mul_le_mul (htwo u) (htwo v) (metric_inner_self_nonneg g x v)
-          (mul_nonneg (by linarith) hGu)
-        nlinarith [sq_nonneg (g.inner x u v)]
-      have hcoef : (1 + ε) * (240 * ε) + ε * K ≤ ε * (360 + K) := by nlinarith
-      have herr' := (abs_le.mp herr).2
-      have h1 : c' * (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2) ≤
-          c' * ((1 + ε) ^ 2 * (G.inner x u u * G.inner x v v)) :=
-        mul_le_mul_of_nonneg_left hgram hc'
-      have h2 := mul_le_mul_of_nonneg_right hcoef hP
-      have h3 := mul_le_mul_of_nonneg_right hbudget hP
-      nlinarith)
+      have herr' :
+          metricRm04StandardAt g x u v v u - metricRm04StandardAt G x u v v u ≤
+            ((1 + ε) * (240 * ε) + ε * K) *
+              (G.inner x u u * G.inner x v v) := by
+        convert (abs_le.mp herr).2 using 1
+        ring
+      exact sectional_upper_bound_of_scalar_estimates hε0 hε hc'
+        (metric_inner_self_nonneg G x u) (metric_inner_self_nonneg G x v)
+        (metric_inner_self_nonneg g x v) (htwo u) (htwo v) hup herr' hbudget)
   intro u v
   have h := hlow u v
   change c' * (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2) ≤
     -metricRm04StandardAt g x u v v u at h
-  linarith
+  linarith only [h]
 
 /-- Lower transfer to a nonpositive bound (F-a.G2): if `c·gram_G ≤ Rm_G(u,v,v,u)` and the
 `G`-jets of `g - G` of orders `≤ 2` are at most `ε ≤ 1/2` at `x`, then `c'·gram_g ≤ Rm_g(u,v,v,u)`

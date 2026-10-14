@@ -134,15 +134,6 @@ theorem domDomCongrField_contMDiff (g : SmoothRiemannianMetric I M) {s : ℕ}
             Tensor0SSpace s I x))) := by
   let := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
   classical
-  have hSfield : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) x
-        (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g s S x))) := by
-    change ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
-        (E := fun z : M => Tensor0SSpace s I z) x
-        (unitEvalSection (I := I) (M := M) g s S x))
-    exact contMDiff_unitEvalSection (I := I) (M := M) g s S
   refine (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
     (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
     (fun x => (Tensor0SSpace.ofModel (𝕜 := ℝ) (I := I) (x := x)
@@ -152,25 +143,11 @@ theorem domDomCongrField_contMDiff (g : SmoothRiemannianMetric I M) {s : ℕ}
   have hS := (contMDiff_multilinearSection_iff_coord (𝕜 := ℝ) (F := E)
     (E := (TangentSpace I : M → Type _)) (IB := I) (n := (∞ : WithTop ℕ∞)) (Module.finBasis ℝ E)
     (fun x => (Tensor0SSpace.ofModel (unitModel (I := I) (M := M) g s S x) :
-      Tensor0SSpace s I x))).mp hSfield
+      Tensor0SSpace s I x))).mp (contMDiff_unitEvalSection (I := I) (M := M) g s S)
   intro τ x₀
   refine (hS (τ ∘ σ) x₀).congr_of_eventuallyEq ?_
   filter_upwards [Filter.univ_mem] with x _
   rw [continuousMultilinearMap_basis_repr, continuousMultilinearMap_basis_repr]
-  change (ContinuousMultilinearMap.domDomCongr σ
-      (unitModel (I := I) (M := M) g s S x)).compContinuousLinearMap
-        (fun _ : Fin s =>
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x).toContinuousLinearMap.comp
-            ((trivializationAt E (TangentSpace I) x₀).symmL ℝ x))
-        (fun j => (Module.finBasis ℝ E) (τ j)) =
-    (unitModel (I := I) (M := M) g s S x).compContinuousLinearMap
-        (fun _ : Fin s =>
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x).toContinuousLinearMap.comp
-            ((trivializationAt E (TangentSpace I) x₀).symmL ℝ x))
-        (fun j => (Module.finBasis ℝ E) ((τ ∘ σ) j))
-  rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
-    ContinuousMultilinearMap.domDomCongr_apply,
-    ContinuousMultilinearMap.compContinuousLinearMap_apply]
   rfl
 
 noncomputable def domDomCongrField (g : SmoothRiemannianMetric I M) {s : ℕ}

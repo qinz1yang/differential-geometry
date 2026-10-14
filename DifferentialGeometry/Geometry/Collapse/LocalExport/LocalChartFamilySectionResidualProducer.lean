@@ -45,6 +45,14 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
+private theorem chooseFamilyData_FAM {ι : Type*} {q : ι → Prop}
+    {α : ∀ j, q j → Type*} {p : ∀ j hj, α j hj → Prop}
+    (h : ∀ j hj, ∃ a, p j hj a) :
+    ∃ f : ∀ j hj, α j hj, ∀ j hj, p j hj (f j hj) := by
+  classical
+  exact ⟨fun j hj => Classical.choose (h j hj),
+    fun j hj => Classical.choose_spec (h j hj)⟩
+
 /-- **EADR with EGP05's sections** (C14-FAM, design (c) step 1): the statement of
 `eventually_nonempty_localChartFamilyEADR` (same binders, same parameter order) whose edge clause
 carries, next to the LC84 disk packet over the family's chart, C14-KC's continuous section of
@@ -211,9 +219,34 @@ theorem eventually_nonempty_localChartFamilyEADRS_FAM
     hα.eventually_gt_atTop (2 * (10000 * Δ + κe⁻¹)), hα.eventually_gt_atTop (2 * b⁻¹),
     hα.eventually_gt_atTop (2 * (β 2)⁻¹), hα.eventually_gt_atTop (2 * b⁻¹ + 2)]
     with i hi han hαβ hαL hακ hαb hαβ2 hαbd
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, -, hmodt, -, -, hcirc, J, hJfin, hJS, hJdisj, hJcov,
-    hJmult, Js, Je, hJsfin, hJsS, hJsdisj, hJscov, hJsmult, hJefin, hJeE, hJedisj, hJecovE, hns,
-    hJemult, hcollar, hexh, -⟩ := hi
+  clear h
+  obtain ⟨ρ, hρpos, hcover⟩ := hi
+  have hρsm := hcover.1
+  have hρlip := hcover.2.1
+  have hρb := hcover.2.2.1
+  have hsecL := hcover.2.2.2.1
+  have hmodt := hcover.2.2.2.2.2.1
+  have hcirc := hcover.2.2.2.2.2.2.2.2.1
+  obtain ⟨J, hcircleCov⟩ := hcover.2.2.2.2.2.2.2.2.2
+  have hJfin := hcircleCov.1
+  have hJS := hcircleCov.2.1
+  have hJdisj := hcircleCov.2.2.1
+  have hJcov := hcircleCov.2.2.2.1
+  have hJmult := hcircleCov.2.2.2.2.1
+  obtain ⟨Js, Je, hsecCov⟩ := hcircleCov.2.2.2.2.2
+  have hJsfin := hsecCov.1
+  have hJsS := hsecCov.2.1
+  have hJsdisj := hsecCov.2.2.1
+  have hJscov := hsecCov.2.2.2.1
+  have hJsmult := hsecCov.2.2.2.2.1
+  have hJefin := hsecCov.2.2.2.2.2.1
+  have hJeE := hsecCov.2.2.2.2.2.2.1
+  have hJedisj := hsecCov.2.2.2.2.2.2.2.1
+  have hJecovE := hsecCov.2.2.2.2.2.2.2.2.1
+  have hns := hsecCov.2.2.2.2.2.2.2.2.2.1
+  have hJemult := hsecCov.2.2.2.2.2.2.2.2.2.2.1
+  have hexh := hsecCov.2.2.2.2.2.2.2.2.2.2.2.2.1
+  clear hcover hcircleCov hsecCov
   obtain ⟨-, -, -, hdata⟩ := han
   refine ⟨ρ, hρpos, hρb, ?_⟩
   have hβinv : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
@@ -266,7 +299,9 @@ theorem eventually_nonempty_localChartFamilyEADRS_FAM
     obtain ⟨c, ζc, h1, h2, h3, h4, h5, h6, h7, h8⟩ := hK2 (X i) (g i) (hmetric i) j (ρ j)
       (hρpos j) hσk (show β 2 ≤ β₀k by rw [hβ2]; exact hβ₂k) (hmodt j) Y a F hsec1
     exact ⟨c, ζc, h1, h2, h3, h4, h5, Y, mY, a, F, h6, h7, h8⟩
-  choose cc ζc hcc using hcdata
+  clear hK2
+  obtain ⟨cc, hcdata⟩ := chooseFamilyData_FAM hcdata
+  obtain ⟨ζc, hcc⟩ := chooseFamilyData_FAM hcdata
   let circle : CircleFamily 𝓘(ℝ, E3) (X i) ρ hρpos β :=
     { centres := J
       finite_centres := hJfin
@@ -316,6 +351,7 @@ theorem eventually_nonempty_localChartFamilyEADRS_FAM
       rwa [he] at hs
     exact hslim (β 1) hβ1 hβS1 (X i) (g i) (hmetric i) (o i) ρ hρpos j (α i) hαβ (hJsS hj).2 hsecj
       (hdata j (ρ j) (hρpos j) (hρb j).2.le)
+  clear hslim
   -- the edge family with the recorded coarse-border composite
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κe / ρ p) ^ 2) := by
@@ -346,50 +382,57 @@ theorem eventually_nonempty_localChartFamilyEADRS_FAM
     hρsm hρlip hJefin hJeE hsecκ hsecb hαbd
     (fun p _ => (hdata p (ρ p) (hρpos p) (hρb p).2.le).2.1)
     (fun p _ => (hdata p (ρ p) (hρpos p) (hρb p).2.le).2.2.2)
+  clear hE
   have hecent := fun j (hj : j ∈ Je) => (hF j hj).2
-  choose ec hec using hecent
-  choose sc hsc using hscent
-  choose Yc mYc ac Fc hFc using fun j (hj : j ∈ J) => (hcc j hj).2.2.2.2.2
-  exact ⟨{ contMDiff_scale := hρsm
-           lipschitz_scale := hρlip
-           circle := circle
-           slim :=
-             { centres := Js
-               finite_centres := hJsfin
-               centres_subset := hJsS
-               disjoint_centres := hJsdisj
-               covers := hJscov
-               centre := sc
-               multiplicity := hJsmult }
-           edge :=
-             { centres := Je
-               finite_centres := hJefin
-               strong := hJeE
-               disjoint_centres := hJedisj
-               covers_strong := hJecovE
-               covers_nonslim := hns
-               multiplicity := hJemult
-               smoothing := F
-               smoothing_nonneg := hF0
-               lipschitz_smoothing := hFL
-               smoothing_value := fun p hp => (hF p hp).1
-               chart := ec
-               chart_center := fun j hj => (hec j hj).1 }
-           exhaustion := hexh
-           circle_cutoff_eq := fun j hj => by
-             change (if hj' : j ∈ J then ζc j hj' else 0) = _
-             rw [dite_eq_left hj]
-             exact (hcc j hj).1.2.2.2.2.1
-           slim_cutoff_eq := hsc
-           sectional_buffer := fun L hL hLL p y hy =>
-             hsecL L hL (by linarith only [hLL, hαL]) p y hy
-           edge_coarse := fun j hj => (hec j hj).2.1 }, ⟨fun j hj =>
+  obtain ⟨ec, hec⟩ := chooseFamilyData_FAM hecent
+  obtain ⟨sc, hsc⟩ := chooseFamilyData_FAM hscent
+  obtain ⟨Yc, hYc⟩ := chooseFamilyData_FAM (fun j (hj : j ∈ J) => (hcc j hj).2.2.2.2.2)
+  obtain ⟨mYc, hmYc⟩ := chooseFamilyData_FAM hYc
+  obtain ⟨ac, hac⟩ := chooseFamilyData_FAM hmYc
+  obtain ⟨Fc, hFc⟩ := chooseFamilyData_FAM hac
+  refine ⟨{ contMDiff_scale := hρsm
+            lipschitz_scale := hρlip
+            circle := circle
+            slim :=
+              { centres := Js
+                finite_centres := hJsfin
+                centres_subset := hJsS
+                disjoint_centres := hJsdisj
+                covers := hJscov
+                centre := sc
+                multiplicity := hJsmult }
+            edge :=
+              { centres := Je
+                finite_centres := hJefin
+                strong := hJeE
+                disjoint_centres := hJedisj
+                covers_strong := hJecovE
+                covers_nonslim := hns
+                multiplicity := hJemult
+                smoothing := F
+                smoothing_nonneg := hF0
+                lipschitz_smoothing := hFL
+                smoothing_value := fun p hp => (hF p hp).1
+                chart := ec
+                chart_center := fun j hj => (hec j hj).1 }
+            exhaustion := hexh
+            circle_cutoff_eq := fun j hj => by
+              change (if hj' : j ∈ J then ζc j hj' else 0) = _
+              rw [dite_eq_left hj]
+              exact (hcc j hj).1.2.2.2.2.1
+            slim_cutoff_eq := hsc
+            sectional_buffer := fun L hL hLL p y hy =>
+              hsecL L hL (by linarith only [hLL, hαL]) p y hy
+            edge_coarse := fun j hj => (hec j hj).2.1 }, ?_, ?_, ?_⟩
+  · exact ⟨fun j hj =>
     { Y := Yc j hj
       instY := mYc j hj
       a := ac j hj
       split := Fc j hj
       adapted := (hFc j hj).1
       lipschitz := (hFc j hj).2.1
-      test := (hFc j hj).2.2 }⟩, fun j hj => (hcc j hj).1.2.2.2.2.2, fun j hj => (hec j hj).2.2⟩
+      test := (hFc j hj).2.2 }⟩
+  · exact fun j hj => (hcc j hj).1.2.2.2.2.2
+  · exact fun j hj => (hec j hj).2.2
 
 end DifferentialGeometry.Geometry.Collapse

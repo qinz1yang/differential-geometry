@@ -424,6 +424,20 @@ private theorem memLp_chart_vector_field_coefficient
     (toEuclidean (E := EuN)).symm.contDiff.contDiffOn hm).continuousOn).memLp_top_of_subset_isCompact
       hΩc hΩ.measurableSet subset_closure
 
+private theorem shifted_form_of_normalized_terms
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (p p' : ι → κ → ℝ) (d d' : ι → ℝ) (r r' : ℝ)
+    (hp : ∀ i j, -p i j = p' i j) (hd : ∀ i, d i = -d' i) (hr : r = -r') :
+    -(∑ i, ∑ j, p i j) + (∑ i, d i) - r =
+      (∑ i, ∑ j, p' i j) - (∑ i, d' i) + r' := by
+  have hprincipal : -(∑ i, ∑ j, p i j) = ∑ i, ∑ j, p' i j := by
+    simp only [← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => hp i j
+  have hdrift : (∑ i, d i) = -(∑ i, d' i) := by
+    rw [← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun i _ => hd i
+  rw [hprincipal, hdrift, hr, sub_neg_eq_add, ← sub_eq_add_neg]
+
 theorem dirichletWeakFormCompl_smoothMul_dirichletNirenbergTest_eq_shifted_integral_chart
     {q : SmoothRiemannianMetric I_hs M}
     (h : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
@@ -473,39 +487,16 @@ theorem dirichletWeakFormCompl_smoothMul_dirichletNirenbergTest_eq_shifted_integ
     (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs v).memLp
   have hU : MemLp U 2 (volume.restrict Ω) :=
     (memWkp_chartInverse_H1ComplDirichletToLp q α hΩ hΩc hΩs u).memLp
-  have hprincipal :
-      -(∑ i, ∑ j, ∫ z in Ω, D i u z * (ρ z * A i j z) *
-        (P z * Sobolev.diffQuot k (-s) (fun y => (η y)^2 * Sobolev.diffQuot k s (D j v) y +
-          2 * η y * fderiv ℝ η y (EuclideanSpace.single j 1) * Sobolev.diffQuot k s V y) z +
-            fderiv ℝ P z (EuclideanSpace.single j 1) * N z)) =
-      ∑ i, ∑ j, ((∫ z, (Sobolev.translate k s (A i j) z * Sobolev.diffQuot k s (D i u) z +
-        Sobolev.diffQuot k s (A i j) z * D i u z) *
-          ((η z)^2 * Sobolev.diffQuot k s (D j v) z +
-            2 * η z * fderiv ℝ η z (EuclideanSpace.single j 1) * Sobolev.diffQuot k s V z)) +
-        ∫ z, (Sobolev.translate k s (R i j) z * Sobolev.diffQuot k s (D i u) z +
-          Sobolev.diffQuot k s (R i j) z * D i u z) * ((η z)^2 * Sobolev.diffQuot k s V z)) := by
-    simp only [← Finset.sum_neg_distrib]
-    apply Finset.sum_congr rfl
-    intro i _
-    apply Finset.sum_congr rfl
-    intro j _
+  apply hi.trans
+  apply shifted_form_of_normalized_terms
+  · intro i j
     exact integral_normalized_dirichlet_nirenberg_flux q h α hΩ hΩc hΩs φ hP hη hηc k i j s hηs u v
-  have hdrift : (∑ i, ∫ z in Ω, D i u z * (B i z * ρ z) * (P z * N z)) =
-      -(∑ i, ∫ z, (Sobolev.translate k s (B i) z * Sobolev.diffQuot k s (D i u) z +
-        Sobolev.diffQuot k s (B i) z * D i u z) * ((η z)^2 * Sobolev.diffQuot k s V z)) := by
-    rw [← Finset.sum_neg_distrib]
-    apply Finset.sum_congr rfl
-    intro i _
+  · intro i
     have hBi : MemLp (fun z => B i z * D i u z) 2 (volume.restrict Ω) :=
       (memLp_chart_vector_field_coefficient α hΩ hΩc hΩs X i).fun_mul (r := 2) (Lp.memLp (D i u))
     exact integral_normalized_weight_nirenberg_eq hΩ.measurableSet hP hBi hV hη.continuous hηc k s hηs
-  have hreaction := integral_normalized_reaction_nirenberg_eq hΩ.measurableSet hP hU hV a
-    hη.continuous hηc k s hηs
-  change (∫ z in Ω, ρ z * U z * (a * (P z * N z))) = _ at hreaction
-  have hadd := congrArg₂ (fun p d : ℝ => p + d) hprincipal hdrift
-  have hsub := congrArg₂ (fun p r : ℝ => p - r) hadd hreaction
-  simp only [sub_neg_eq_add, ← sub_eq_add_neg] at hsub
-  exact hi.trans hsub
+  · exact integral_normalized_reaction_nirenberg_eq hΩ.measurableSet hP hU hV a
+      hη.continuous hηc k s hηs
 
 theorem dirichletWeakFormCompl_volumeDensity_smoothMul_dirichletNirenbergTest_eq_shifted_integral_chart
     {q : SmoothRiemannianMetric I_hs M}

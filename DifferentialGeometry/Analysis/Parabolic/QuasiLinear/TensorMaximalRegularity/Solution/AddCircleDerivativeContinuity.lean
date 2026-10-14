@@ -134,6 +134,28 @@ theorem exists_timeL2_tensorHsInclusion_eq_of_parameterSecondDerivative_forcing_
   simpa only [Dh, J, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.piLpMap_apply, AddCircle.parameterSecondDerivativeHsPi_apply] using hi
 
+private def tensorHsInclusionPi
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    {a b : ℝ} (h : a ≤ b) :
+    PiLp 2 (fun _ : ι => TensorHs g 0 0 b) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 a) :=
+  ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+    tensorHsInclusion (g := g) (r := 0) (s := 0) h)
+
+private theorem tensorHsInclusionPi_apply
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    {a b : ℝ} (h : a ≤ b)
+    (x : PiLp 2 (fun _ : ι => TensorHs g 0 0 b)) (i : ι) :
+    tensorHsInclusionPi g h x i = tensorHsInclusion h (x i) := by
+  simp only [tensorHsInclusionPi, ContinuousLinearMap.piLpMap_apply]
+
+private theorem continuousOn_tensorHsInclusionPi
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
+    {a b : ℝ} (h : a ≤ b) {X : Type*} [TopologicalSpace X] {s : Set X}
+    (u : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 b)) (hu : ContinuousOn u s) :
+    ContinuousOn (fun x => tensorHsInclusionPi g h (u x)) s :=
+  (tensorHsInclusionPi g h).continuous.comp_continuousOn hu
+
 theorem exists_continuousOn_representative_of_parameterSecondDerivative_forcing_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)
@@ -156,31 +178,27 @@ theorem exists_continuousOn_representative_of_parameterSecondDerivative_forcing_
     maximalRegularityDuhamelVectorMap_exists_continuousOn_representative hT hc 0 F
   obtain ⟨v, hv, hvlo, _⟩ :=
     maximalRegularityDuhamelVectorMap_exists_continuousOn_representative hT hc 0 FH
-  let K₃ := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by norm_num : ((0 + 1 : ℕ) : ℝ) + 2 ≤ (2 : ℝ) + 1))
-  let K₂ := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-    tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by norm_num : ((0 : ℕ) : ℝ) + 2 ≤ ((1 : ℕ) : ℝ) + 1))
+  let K₃ := tensorHsInclusionPi (ι := ι) g
+    (by norm_num : ((0 + 1 : ℕ) : ℝ) + 2 ≤ (2 : ℝ) + 1)
+  let K₂ := tensorHsInclusionPi (ι := ι) g
+    (by norm_num : ((0 : ℕ) : ℝ) + 2 ≤ ((1 : ℕ) : ℝ) + 1)
   have hulo' (t : ℝ) (ht : t ∈ Icc 0 T) :
-      ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by norm_num : (2 : ℝ) ≤ ((0 + 1 : ℕ) : ℝ) + 2)) (K₃ (u t)) =
+      tensorHsInclusionPi (ι := ι) g
+        (by norm_num : (2 : ℝ) ≤ ((0 + 1 : ℕ) : ℝ) + 2) (K₃ (u t)) =
         (maximalRegularityDuhamelVectorMap hT 0 F).toFun t := by
     apply PiLp.ext
     intro i
     have hi := congrArg (fun z => z i) (hulo t ht)
-    simpa only [K₃, ContinuousLinearMap.piLpMap_apply,
+    simpa only [K₃, tensorHsInclusionPi_apply, ContinuousLinearMap.piLpMap_apply,
       ← tensorHsInclusion_trans_apply] using hi
   have hvlo' (t : ℝ) (ht : t ∈ Icc 0 T) :
-      ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
-        tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by norm_num : ((1 : ℕ) : ℝ) ≤ ((0 : ℕ) : ℝ) + 2)) (K₂ (v t)) =
+      tensorHsInclusionPi (ι := ι) g
+        (by norm_num : ((1 : ℕ) : ℝ) ≤ ((0 : ℕ) : ℝ) + 2) (K₂ (v t)) =
         (maximalRegularityDuhamelVectorMap hT 0 FH).toFun t := by
     apply PiLp.ext
     intro i
     have hi := congrArg (fun z => z i) (hvlo t ht)
-    simpa only [K₂, ContinuousLinearMap.piLpMap_apply,
+    simpa only [K₂, tensorHsInclusionPi_apply, ContinuousLinearMap.piLpMap_apply,
       ← tensorHsInclusion_trans_apply] using hi
   have hcompat (t : ℝ) (ht : t ∈ Icc 0 T) (i : ι) :
       tensorHsInclusion (by norm_num : ((0 : ℕ) : ℝ) ≤ ((0 + 1 : ℕ) : ℝ))
@@ -193,7 +211,8 @@ theorem exists_continuousOn_representative_of_parameterSecondDerivative_forcing_
     rw [map_zero] at hvmap
     rw [← hvmap, ← hulo' t ht, ← hvlo' t ht] at hd
     have hdi := congrArg (fun z => z i) hd
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.piLpMap_apply,
+    simp only [ContinuousLinearMap.comp_apply, tensorHsInclusionPi_apply,
+      ContinuousLinearMap.piLpMap_apply,
       AddCircle.parameterSecondDerivativeHsPi_apply,
       ← tensorHsInclusion_trans_apply] at hdi
     have hcomm := AddCircle.parameterSecondDerivativeHs_tensorHsInclusion g
@@ -202,7 +221,10 @@ theorem exists_continuousOn_representative_of_parameterSecondDerivative_forcing_
   obtain ⟨w, hw, hwlo⟩ :=
     AddCircle.exists_continuousOn_tensorHsInclusion_eq_of_parameterSecondDerivative_lift
       g 0 (σ := ((0 : ℕ) : ℝ)) (by norm_num) (fun t => K₃ (u t)) (fun t => K₂ (v t))
-        (K₃.continuous.comp_continuousOn hu) (K₂.continuous.comp_continuousOn hv) hcompat
+        (continuousOn_tensorHsInclusionPi g
+          (by norm_num : ((0 + 1 : ℕ) : ℝ) + 2 ≤ (2 : ℝ) + 1) u hu)
+        (continuousOn_tensorHsInclusionPi g
+          (by norm_num : ((0 : ℕ) : ℝ) + 2 ≤ ((1 : ℕ) : ℝ) + 1) v hv) hcompat
   refine ⟨w, hw, ?_, ?_⟩
   · intro t ht
     apply PiLp.ext
@@ -211,7 +233,7 @@ theorem exists_continuousOn_representative_of_parameterSecondDerivative_forcing_
     have hp := congrArg (tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (2 : ℝ) ≤ ((0 + 1 : ℕ) : ℝ) + 2)) hi
     have hu' := congrArg (fun z => z i) (hulo' t ht)
-    simp only [ContinuousLinearMap.piLpMap_apply,
+    simp only [tensorHsInclusionPi_apply, ContinuousLinearMap.piLpMap_apply,
       ← tensorHsInclusion_trans_apply] at hp hu' ⊢
     exact hp.trans hu'
   · filter_upwards [hufield, ae_restrict_mem (μ := volume) measurableSet_Icc]
@@ -222,7 +244,7 @@ theorem exists_continuousOn_representative_of_parameterSecondDerivative_forcing_
       (by norm_num : ((0 + 1 : ℕ) : ℝ) + 2 ≤ (2 : ℝ) + 2)
     have hi := congrArg (fun z => z i) (hwlo t hmem)
     rw [ht] at hi
-    simpa only [K₃, ContinuousLinearMap.piLpMap_apply,
+    simpa only [K₃, tensorHsInclusionPi_apply, ContinuousLinearMap.piLpMap_apply,
       ← tensorHsInclusion_trans_apply] using hi
 
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

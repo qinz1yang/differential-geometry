@@ -178,6 +178,7 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
         intrinsicGeodesic g hEnorm x U (dist x A) = A →
         intrinsicGeodesic g hEnorm x W (dist x z) = z →
         |g.inner x U W - ((F.toFun z).fst - (F.toFun x).fst) / dist x z| < τ) := by
+  have hR : 1 ≤ R := (by norm_num : (1 : ℝ) ≤ 2).trans (hρ.trans hρR.le)
   have hcont : Continuous (fun e : ℝ => e + Real.sqrt (2 * e)) := by fun_prop
   have hdiam : Continuous (fun e : ℝ => 2 * Real.sqrt (2 * e)) := by fun_prop
   have hlim : Tendsto (fun e : ℝ => e + Real.sqrt (2 * e)) (𝓝[>] 0) (𝓝 0) := by
@@ -194,7 +195,7 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
     exact ⟨hp, h1, ht, he, hd⟩
   obtain ⟨e, he, he1, heτ, heerror, hediam⟩ := hevent.exists
   obtain ⟨s₀, hs₀, ν₀, hν₀, hparameters⟩ :=
-    exists_long_supplied_anchor_parameters (by linarith : 1 ≤ R) he
+    exists_long_supplied_anchor_parameters hR he
   refine ⟨s₀, hs₀, ν₀, hν₀, ?_⟩
   intro s hs
   obtain ⟨k₀, hk₀, hproduce⟩ := hparameters s hs
@@ -207,15 +208,15 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
   have hsR : 2 * R + 10 < s := hs₀.trans_le hs
   have hxS (x : M) (hx : x ∈ Metric.ball o R) : x ∈ Metric.ball o (s + R + 1) := by
     change dist x o < s + R + 1
-    linarith [Metric.mem_ball.mp hx]
+    linarith only [Metric.mem_ball.mp hx, hsR, hR]
   have hAS : A ∈ Metric.ball o (s + R + 1) := by
     change dist A o < s + R + 1
     rw [dist_comm]
-    linarith
+    linarith only [hrA, hR]
   have hBS : B ∈ Metric.ball o (s + R + 1) := by
     change dist B o < s + R + 1
     rw [dist_comm]
-    linarith
+    linarith only [hrB, hR]
   have haway (x : M) (hx : x ∈ Metric.ball o R) : A ≠ x ∧ B ≠ x := by
     have hh := hopp x hx
     constructor
@@ -223,11 +224,11 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
       rw [hAx, dist_self] at hh
       simp only [hyperbolicComparisonCosine, mul_zero, Real.sinh_zero, zero_mul,
         div_zero] at hh
-      linarith
+      linarith only [hh, he1]
     · intro hBx
       rw [hBx, dist_self] at hh
       simp only [hyperbolicComparisonCosine, mul_zero, Real.sinh_zero, div_zero] at hh
-      linarith
+      linarith only [hh, he1]
   have hn {x : M} (U : TangentSpace I x) (hU : g.inner x U U = 1) : ‖U‖ = 1 := by
     rw [norm_eq_sqrt_real_inner, hEnorm.inner_eq, hU, Real.sqrt_one]
   refine ⟨fun x hx => (hvalue x hx).trans heτ, ?_, ?_⟩
@@ -258,7 +259,8 @@ theorem exists_long_supplied_anchor_inner_parameters {ρ R τ : ℝ}
     rw [dist_comm z B] at hm
     exact (abs_inner_sub_le_of_minimizing_comparison_cosines
       g hEnorm o x A B z hk (hxS x hxR) hAS hBS (hxS z hz)
-      (haway x hxR).1 (haway x hxR).2 (dist_pos.mp (by linarith : 0 < dist x z)).symm
+      (haway x hxR).1 (haway x hxR).2
+      (dist_pos.mp (by linarith only [hxz] : 0 < dist x z)).symm
       hsec (hopp x hxR).le hp.le (by simpa only [neg_div] using hm.le)
       U W hU hW hUA hWz).trans_lt heerror
 

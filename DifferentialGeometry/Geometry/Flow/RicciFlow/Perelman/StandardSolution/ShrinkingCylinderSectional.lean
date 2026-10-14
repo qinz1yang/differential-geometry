@@ -56,7 +56,6 @@ theorem metricRm04_shrinkingCylinder_horizontal_lower_bound_of_small_metric_deri
       exact hsmall m hm) u v
   have hRm := metricRm04StandardAt_restrictOpen g U y (u, 0) (v, 0) (v, 0) (u, 0)
   erw [DifferentialGeometry.mfderiv_subtype_val (I := (𝓡 2).prod 𝓘(ℝ))] at hRm
-  rw [hRm] at hh
-  exact hh
+  exact hh.trans_eq hRm
 
 end DifferentialGeometry.PDE.RicciFlow

@@ -33,6 +33,125 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
+omit [NeZero n] in
+private theorem integral_cutoff_tensor_of_memLp
+    {Ω : Set EuStd} (hΩ : IsOpen Ω)
+    {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hηc : HasCompactSupport η) (hηs : tsupport η ⊆ Ω)
+    {a b : ℝ} (μ : Measure ℝ) [IsFiniteMeasure μ]
+    [IsFiniteMeasure (volume.restrict Ω)]
+    {r W C : ℝ × EuStd → ℝ}
+    (P : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 (μ.prod (volume.restrict Ω)))
+    (hηp : MemLp (fun p : ℝ × EuStd => η p.2) ∞ (μ.prod (volume.restrict Ω)))
+    (hC : MemLp C 2 (μ.prod (volume.restrict Ω)))
+    (hQ : ∀ j, MemLp (fun p => (η p.2 / r p) * P j p) 2
+      (μ.prod (volume.restrict Ω)))
+    (hdηr : ∀ j, MemLp (fun p => fderiv ℝ (fun z : ℝ × EuStd => η z.2 / r z) p
+      (0, EuclideanSpace.single j 1)) ∞ (μ.prod (volume.restrict Ω)))
+    (hfixed : ∀ φ : ℝ × EuStd → ℝ,
+      ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      tsupport φ ⊆ Ioo a b ×ˢ Ω →
+      (∫ p, W p * fderiv ℝ φ p (1, 0) ∂μ.prod (volume.restrict Ω)) =
+        (∑ j, ∫ p, P j p * fderiv ℝ (fun z => φ z / r z) p
+          (0, EuclideanSpace.single j 1) ∂μ.prod (volume.restrict Ω)) -
+            ∫ p, C p * φ p ∂μ.prod (volume.restrict Ω))
+    {ψ : EuStd → ℝ} (hψ : ContDiffOn ℝ (⊤ : ℕ∞) ψ Ω)
+    (hψmem : MemLp ψ ∞ (volume.restrict Ω))
+    (hdψmem : ∀ j, MemLp (fun x => fderiv ℝ ψ x (EuclideanSpace.single j 1)) ∞
+      (volume.restrict Ω))
+    (hgood : ∀ᵐ p ∂μ.prod (volume.restrict Ω),
+      DifferentiableAt ℝ ψ p.2 ∧ DifferentiableAt ℝ r p ∧ r p ≠ 0)
+    (τ : ℝ → ℝ) (hτ : ContDiff ℝ (⊤ : ℕ∞) τ)
+    (hτc : HasCompactSupport τ) (hτs : tsupport τ ⊆ Ioo a b) :
+    (∫ p, deriv τ p.1 * (η p.2 * W p) * ψ p.2 ∂μ.prod (volume.restrict Ω)) =
+      (∑ j, ∫ p, τ p.1 * ((η p.2 / r p) * P j p) *
+        fderiv ℝ ψ p.2 (EuclideanSpace.single j 1) ∂μ.prod (volume.restrict Ω)) -
+      ∫ p, τ p.1 * (η p.2 * C p - ∑ j, P j p *
+        fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) * ψ p.2
+          ∂μ.prod (volume.restrict Ω) := by
+  have hτmem : MemLp τ ∞ μ := hτ.continuous.memLp_top_of_hasCompactSupport hτc _
+  have hint (A : ℝ × EuStd → ℝ) (hA : MemLp A 2 (μ.prod (volume.restrict Ω)))
+      (χ : EuStd → ℝ) (hχ : MemLp χ ∞ (volume.restrict Ω)) :
+      Integrable (fun p => τ p.1 * A p * χ p.2) (μ.prod (volume.restrict Ω)) :=
+    (((hτmem.comp_fst (volume.restrict Ω)).fun_mul (r := 2) hA).fun_mul
+      (r := 2) (hχ.comp_snd μ)).integrable (by norm_num)
+  have hmain (j) : Integrable (fun p => τ p.1 * ((η p.2 / r p) * P j p) *
+      fderiv ℝ ψ p.2 (EuclideanSpace.single j 1)) (μ.prod (volume.restrict Ω)) :=
+    hint _ (hQ j) _ (hdψmem j)
+  have herr (j) : Integrable (fun p => τ p.1 * (P j p *
+      fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) * ψ p.2)
+        (μ.prod (volume.restrict Ω)) :=
+    hint _ ((Lp.memLp (P j)).fun_mul (r := 2) (hdηr j)) ψ hψmem
+  have hsource : Integrable (fun p => τ p.1 * (η p.2 * C p) * ψ p.2)
+      (μ.prod (volume.restrict Ω)) :=
+    hint _ (hηp.fun_mul (r := 2) hC) ψ hψmem
+  exact integral_fixed_density_tensor_test (fun j => EuclideanSpace.single j 1)
+    hΩ hη hηc hηs hψ hgood hfixed hτ hτc hτs hmain herr hsource
+
+private theorem integral_chart_cutoff_tensor_of_memLp
+    (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
+    (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
+    {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hηc : HasCompactSupport η) (hηs : tsupport η ⊆ Ω)
+    {a b : ℝ} (μ : Measure ℝ) [IsFiniteMeasure μ]
+    [IsFiniteMeasure (volume.restrict Ω)]
+    {S : Set (ℝ × EuStd)} (hS : IsOpen S)
+    (hSsub : Icc a b ×ˢ closure Ω ⊆ S)
+    {r : ℝ × EuStd → ℝ} (hr : ContDiffOn ℝ (⊤ : ℕ∞) r S)
+    (hrne : ∀ p ∈ S, r p ≠ 0)
+    {W C : ℝ × EuStd → ℝ}
+    (P : Fin (Module.finrank ℝ EuN) → Lp ℝ 2 (μ.prod (volume.restrict Ω)))
+    (hηp : MemLp (fun p : ℝ × EuStd => η p.2) ∞ (μ.prod (volume.restrict Ω)))
+    (hC : MemLp C 2 (μ.prod (volume.restrict Ω)))
+    (hQ : ∀ j, MemLp (fun p => (η p.2 / r p) * P j p) 2
+      (μ.prod (volume.restrict Ω)))
+    (hdηr : ∀ j, MemLp (fun p => fderiv ℝ (fun z : ℝ × EuStd => η z.2 / r z) p
+      (0, EuclideanSpace.single j 1)) ∞ (μ.prod (volume.restrict Ω)))
+    (hfixed : ∀ φ : ℝ × EuStd → ℝ,
+      ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      tsupport φ ⊆ Ioo a b ×ˢ Ω →
+      (∫ p, W p * fderiv ℝ φ p (1, 0) ∂μ.prod (volume.restrict Ω)) =
+        (∑ j, ∫ p, P j p * fderiv ℝ (fun z => φ z / r z) p
+          (0, EuclideanSpace.single j 1) ∂μ.prod (volume.restrict Ω)) -
+            ∫ p, C p * φ p ∂μ.prod (volume.restrict Ω))
+    (hmem : ∀ᵐ p ∂μ.prod (volume.restrict Ω), p.1 ∈ Icc a b ∧ p.2 ∈ Ω)
+    (z : SmoothScalarDirichlet q) (τ : ℝ → ℝ)
+    (hτ : ContDiff ℝ (⊤ : ℕ∞) τ) (hτc : HasCompactSupport τ)
+    (hτs : tsupport τ ⊆ Ioo a b) :
+    let ψ := fun x => z.toFun ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm x))
+    (∫ p, deriv τ p.1 * (η p.2 * W p) * ψ p.2 ∂μ.prod (volume.restrict Ω)) =
+      (∑ j, ∫ p, τ p.1 * ((η p.2 / r p) * P j p) *
+        fderiv ℝ ψ p.2 (EuclideanSpace.single j 1) ∂μ.prod (volume.restrict Ω)) -
+      ∫ p, τ p.1 * (η p.2 * C p - ∑ j, P j p *
+        fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) * ψ p.2
+          ∂μ.prod (volume.restrict Ω) := by
+  intro ψ
+  let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
+  have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
+  have hψO : ContDiffOn ℝ (⊤ : ℕ∞) ψ O := by
+    apply (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn α z.smooth).comp
+      (toEuclidean (E := EuN)).symm.contDiff.contDiffOn
+    rintro x ⟨y, hy, rfl⟩
+    simpa only [ContinuousLinearEquiv.symm_apply_apply] using interior_subset hy
+  have hψ : ContDiffOn ℝ (⊤ : ℕ∞) ψ Ω := hψO.mono (subset_closure.trans hΩs)
+  have hψmem : MemLp ψ ∞ (volume.restrict Ω) :=
+    (hψO.continuousOn.mono hΩs).memLp_top_of_subset_isCompact
+      hΩc hΩ.measurableSet subset_closure
+  have hdψmem (j : Fin (Module.finrank ℝ EuN)) :
+      MemLp (fun x => fderiv ℝ ψ x (EuclideanSpace.single j 1)) ∞ (volume.restrict Ω) :=
+    ((((hψO.fderiv_of_isOpen hO (m := (⊤ : ℕ∞)) (by simp)).clm_apply
+      contDiffOn_const).continuousOn).mono hΩs).memLp_top_of_subset_isCompact
+        hΩc hΩ.measurableSet subset_closure
+  have hgood : ∀ᵐ p ∂μ.prod (volume.restrict Ω),
+      DifferentiableAt ℝ ψ p.2 ∧ DifferentiableAt ℝ r p ∧ r p ≠ 0 := by
+    filter_upwards [hmem] with p hp
+    have hpS : p ∈ S := hSsub ⟨hp.1, subset_closure hp.2⟩
+    exact ⟨(hψ.contDiffAt (hΩ.mem_nhds hp.2)).differentiableAt (by simp),
+      (hr.contDiffAt (hS.mem_nhds hpS)).differentiableAt (by simp), hrne p hpS⟩
+  exact integral_cutoff_tensor_of_memLp hΩ hη hηc hηs μ P hηp hC hQ hdηr
+    hfixed hψ hψmem hdψmem hgood τ hτ hτc hτs
+
 theorem exists_timeH1_cutoff_mass_of_weighted_weak_equation
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -177,7 +296,12 @@ theorem exists_timeH1_cutoff_mass_of_weighted_weak_equation
     apply integral_congr_ae
     filter_upwards with p
     dsimp only [σ]
-    ring
+    simp only [mul_assoc]
+  have hmem : ∀ᵐ p ∂ν, p.1 ∈ Icc a b ∧ p.2 ∈ Ω := by
+    apply (Measure.ae_prod_iff_ae_ae (measurableSet_Icc.prod hΩ.measurableSet)).mpr
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+    filter_upwards [ae_restrict_mem hΩ.measurableSet] with x hx
+    exact ⟨ht, hx⟩
   have htensor (z : SmoothScalarDirichlet q) (τ : ℝ → ℝ)
       (hτ : ContDiff ℝ (⊤ : ℕ∞) τ) (hτc : HasCompactSupport τ)
       (hτs : tsupport τ ⊆ Ioo a b) :
@@ -185,50 +309,9 @@ theorem exists_timeH1_cutoff_mass_of_weighted_weak_equation
       (∫ p, deriv τ p.1 * (η p.2 * (σ p * U p)) * ψ p.2 ∂ν) =
         (∑ j, ∫ p, τ p.1 * Q j p * fderiv ℝ ψ p.2 (EuclideanSpace.single j 1) ∂ν) -
           ∫ p, τ p.1 * B p * ψ p.2 ∂ν := by
-    intro ψ
-    let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
-    have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
-    have hψO : ContDiffOn ℝ (⊤ : ℕ∞) ψ O := by
-      apply (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn α z.smooth).comp
-        (toEuclidean (E := EuN)).symm.contDiff.contDiffOn
-      rintro x ⟨y, hy, rfl⟩
-      simpa only [ContinuousLinearEquiv.symm_apply_apply] using interior_subset hy
-    have hψ : ContDiffOn ℝ (⊤ : ℕ∞) ψ Ω := hψO.mono (subset_closure.trans hΩs)
-    have hψmem : MemLp ψ ∞ (volume.restrict Ω) :=
-      (hψO.continuousOn.mono hΩs).memLp_top_of_subset_isCompact
-        hΩc hΩ.measurableSet subset_closure
-    have hdψmem (j : Fin (Module.finrank ℝ EuN)) :
-        MemLp (fun x => fderiv ℝ ψ x (EuclideanSpace.single j 1)) ∞ (volume.restrict Ω) :=
-      ((((hψO.fderiv_of_isOpen hO (m := (⊤ : ℕ∞)) (by simp)).clm_apply
-        contDiffOn_const).continuousOn).mono hΩs).memLp_top_of_subset_isCompact
-          hΩc hΩ.measurableSet subset_closure
-    have hτmem : MemLp τ ∞ μ := hτ.continuous.memLp_top_of_hasCompactSupport hτc _
-    have hint (A : ℝ × EuStd → ℝ) (hA : MemLp A 2 ν)
-        (χ : EuStd → ℝ) (hχ : MemLp χ ∞ (volume.restrict Ω)) :
-        Integrable (fun p => τ p.1 * A p * χ p.2) ν :=
-      (((hτmem.comp_fst (volume.restrict Ω)).fun_mul (r := 2) hA).fun_mul
-        (r := 2) (hχ.comp_snd μ)).integrable (by norm_num)
-    have hmain (j) : Integrable (fun p => τ p.1 * ((η p.2 / r p) * P j p) *
-        fderiv ℝ ψ p.2 (EuclideanSpace.single j 1)) ν :=
-      hint (Q j) (hQ j) _ (hdψmem j)
-    have herr (j) : Integrable (fun p => τ p.1 * (P j p *
-        fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) * ψ p.2) ν :=
-      hint _ ((Lp.memLp (P j)).fun_mul (r := 2) (hdηr j)) ψ hψmem
-    have hsource : Integrable (fun p => τ p.1 * (η p.2 * C p) * ψ p.2) ν :=
-      hint _ (hηp.fun_mul (r := 2) hC) ψ hψmem
-    have hmem : ∀ᵐ p ∂ν, p.1 ∈ Icc a b ∧ p.2 ∈ Ω := by
-      apply (Measure.ae_prod_iff_ae_ae (measurableSet_Icc.prod hΩ.measurableSet)).mpr
-      filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
-      filter_upwards [ae_restrict_mem hΩ.measurableSet] with x hx
-      exact ⟨ht, hx⟩
-    have hgood : ∀ᵐ p ∂ν,
-        DifferentiableAt ℝ ψ p.2 ∧ DifferentiableAt ℝ r p ∧ r p ≠ 0 := by
-      filter_upwards [hmem] with p hp
-      have hpS : p ∈ S := hSsub ⟨hp.1, subset_closure hp.2⟩
-      exact ⟨(hψ.contDiffAt (hΩ.mem_nhds hp.2)).differentiableAt (by simp),
-        (hr.contDiffAt (hS.mem_nhds hpS)).differentiableAt (by simp), hrne p hpS⟩
-    exact integral_fixed_density_tensor_test (fun j => EuclideanSpace.single j 1)
-      hΩ hη hηc hηs hψ hgood hfixed hτ hτc hτs hmain herr hsource
+    exact integral_chart_cutoff_tensor_of_memLp q α hΩ hΩc hΩs hη hηc hηs μ
+      hS hSsub hr hrne (W := fun p => σ p * U p) P hηp hC hQ hdηr hfixed hmem
+      z τ hτ hτc hτs
   obtain ⟨w, hwmass, hwderiv⟩ := exists_timeH1_dual_of_tensor_integrals_on
     (ν := volume.restrict Ω) (X := H1ComplDirichlet q) (S := SmoothScalarDirichlet q)
     hab μ rfl (smoothToH1ComplDirichlet q) (denseRange_smoothToH1ComplDirichlet q)

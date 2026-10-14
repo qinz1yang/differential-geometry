@@ -74,11 +74,13 @@ theorem IsWeakEvolutionSolution.ae_memWkp_four_and_memLp_wkpNorm_interior
     hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H hH
   obtain ⟨L, hL⟩ := hu.exists_local_fourth_weak_derivative
     hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ ht₀₁ hΩ₀ hΩ₀Ω H hH K hK
+  have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+  have hp_top : (2 : ℝ≥0∞) ≠ (⊤ : ℝ≥0∞) := by norm_num
   have hKreg (i j k) := ae_memWkp_one_and_memLp_wkpNorm_of_weak_partials
-    hΩ₀ (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) (Lp.memLp (K i j k))
+    hΩ₀ hp hp_top (Lp.memLp (K i j k))
     (fun l => Lp.memLp (L i j k l)) (hL i j k)
-  have hHreg (i j) := ae_memWkp_succ_and_memLp_wkpNorm_of_weak_partials
-    hΩ₀ (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num) (Lp.memLp (H i j))
+  have hHreg (i j) := ae_memWkp_succ_and_memLp_wkpNorm_of_weak_partials (m := 1)
+    hΩ₀ hp hp_top (Lp.memLp (H i j))
     (fun k => (hKreg i j k).1) (fun k => (hKreg i j k).2) (hK i j)
   rw [← hμ]
   exact ae_memWkp_add_two_and_memLp_wkpNorm_chartInverse_of_weak_second_partials

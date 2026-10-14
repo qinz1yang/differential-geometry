@@ -181,11 +181,11 @@ theorem exists_unit_strict_outward_of_descent
     · exact hδC i t ⟨ht.1, ht.2.trans ((min_le_left _ _).trans (hδ₀le i))⟩
     · apply hεs
       rw [mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg ht.1]
-      linarith [ht.2, min_le_right δ₀ (ε / 2)]
+      linarith only [ht.2, min_le_right δ₀ (ε / 2), hε]
     · have h := hdesc i t ⟨ht.1, ht.2.trans ((min_le_left _ _).trans (hδ₀le i))⟩
       have : κ₀ * t ≤ κi i * t := mul_le_mul_of_nonneg_right (hκ₀le i) ht.1
       change φ (g.expMap (⟨q, t • u i⟩ : TangentBundle I M)) ≤ φ q - κ₀ * t
-      linarith
+      linarith only [h, this]
   -- the short geodesic interpolation at `q`
   obtain ⟨WJ, hWJo, hw₀J, hWJsub, LJ, -, hL0, -, -, hexpJ, hsrcJ, -, hJd⟩ :=
     Bundle.ContMDiffRiemannianMetric.exists_shortInterpolation_chart g hr1 q
@@ -224,7 +224,9 @@ theorem exists_unit_strict_outward_of_descent
       set Vs := ∑ i ∈ s, w i • u i with hVsdef
       set μ : ℝ := w j / (w j + Ws) with hμ
       have hμ0 : 0 ≤ μ := div_nonneg (hw0 j) hpos.le
-      have hμ1 : μ ≤ 1 := by rw [hμ, div_le_one hpos]; linarith
+      have hμ1 : μ ≤ 1 := by
+        rw [hμ, div_le_one hpos]
+        exact le_add_of_nonneg_right hWs.le
       set z : ℝ → E × E := fun t => (κ (P' t), κ (A j t)) with hz
       have hz0 : z 0 = (a₀, a₀) := by
         change ((κ (P' 0), κ (A j 0)) : E × E) = (a₀, a₀)
@@ -279,7 +281,7 @@ theorem exists_unit_strict_outward_of_descent
         rw [hPt]
         have h1 := mul_le_mul_of_nonneg_left hP'φ (sub_nonneg.2 hμ1)
         have h2 := mul_le_mul_of_nonneg_left hAφ hμ0
-        linarith
+        linarith only [h, h1, h2]
       · change Jμ (z 0) = a₀
         rw [hz0]
         change κ (g.expMap (⟨κ.symm a₀,
@@ -343,10 +345,10 @@ theorem exists_unit_strict_outward_of_descent
   have hφlow : φ q - L * dist (P t) q ≤ φ (P t) := by
     have := hφ.dist_le_mul (P t) q
     rw [Real.dist_eq] at this
-    linarith [neg_abs_le (φ (P t) - φ q)]
+    linarith only [this, neg_abs_le (φ (P t) - φ q)]
   have hkey : κ₀ * t ≤ L * (2 * cN * (ε * t)) := by
     have := mul_le_mul_of_nonneg_left hdist (NNReal.coe_nonneg L)
-    linarith
+    linarith only [hPφ, hφlow, this]
   have hε' : (L : ℝ) * (2 * cN * ε) < κ₀ := by
     rw [hε]
     have hL0 : (0 : ℝ) ≤ L := NNReal.coe_nonneg L
@@ -355,7 +357,7 @@ theorem exists_unit_strict_outward_of_descent
       κ₀ * ((L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1))) by field_simp]
     have hfrac : (L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1)) < 1 := by
       rw [div_lt_one hden]
-      nlinarith
+      nlinarith only [hL0, hcN0, mul_nonneg hL0 hcN0]
     calc κ₀ * ((L : ℝ) * (2 * cN) / (4 * ((L : ℝ) + 1) * (2 * cN + 1))) < κ₀ * 1 :=
           mul_lt_mul_of_pos_left hfrac hκ₀pos
       _ = κ₀ := mul_one κ₀

@@ -211,10 +211,8 @@ by
   have hEH := S.chain.toChain.edge_height_EH_EDPE (L := S.F.family.toLocalChartPacketsC14)
     (stageCwAt_nonneg_V4C R.stage 0) R.stage.sig_zero_le_RGC R.stage.c_two_bounds_RGC.2.2.1
     (R.chain_scale_small_RGC hNb hcw) R.later.ε_pos.le (S.eps_lt_one_RGC hT) hj
-  dsimp only at hEH
-  obtain ⟨h1, h2, h3⟩ := hEH
   rw [R.heightTol_eq_RGC, S.height_fun_RGC]
-  exact ⟨h1, h2, h3⟩
+  exact hEH
 
 end ClosedChainERowsSource_RGC
 

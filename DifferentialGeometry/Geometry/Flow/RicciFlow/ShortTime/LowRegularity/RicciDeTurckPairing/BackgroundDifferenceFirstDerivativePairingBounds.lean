@@ -33,6 +33,21 @@ private lemma two_mul_sq_add_sq_le_four_sum_sq
     2 * (x ^ 2 + y ^ 2) ≤ (2 * (x + y)) ^ 2 := by
   nlinarith only [sq_nonneg x, sq_nonneg y, mul_nonneg hx hy]
 
+private lemma two_mul_two_sq_add_sq_add_sq_le_four_sum_sq
+    (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    2 * (2 * (x ^ 2 + y ^ 2) + y ^ 2) ≤ (2 * (x + y + y)) ^ 2 := by
+  nlinarith only [sq_nonneg y, mul_nonneg hx hy]
+
+private lemma add_sq_le_two_mul_sq_add_sq (x y : ℝ) :
+    (x + y) ^ 2 ≤ 2 * (x ^ 2 + y ^ 2) := by
+  nlinarith only [sq_nonneg (x - y)]
+
+private lemma two_mul_add_pairing_le
+    (l0 l1 c a d n : ℝ) (hc : 0 ≤ c) (ha : 0 ≤ a) (hn : 0 ≤ n) :
+    2 * (l0 * d + l1 * n + l1 * a * n + c * n) ≤
+      (2 * l0) * d + (2 * (l1 + c)) * n + (2 * (l1 + c)) * a * n := by
+  nlinarith only [mul_nonneg hc (mul_nonneg ha hn)]
+
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
       [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -267,9 +282,9 @@ private theorem covariantJetNormSq_add_le
               pow_le_pow_left₀ (norm_nonneg _) htri 2
         _ ≤ 2 * (‖iteratedCovGrad (I := I) g r s q S‖ ^ 2 +
             ‖iteratedCovGrad (I := I) g r s q V‖ ^ 2) := by
-          nlinarith [sq_nonneg
-            (‖iteratedCovGrad (I := I) g r s q S‖ -
-              ‖iteratedCovGrad (I := I) g r s q V‖)]
+          exact add_sq_le_two_mul_sq_add_sq
+            ‖iteratedCovGrad (I := I) g r s q S‖
+            ‖iteratedCovGrad (I := I) g r s q V‖
     _ = 2 * ((∑ q ∈ Finset.range (m + 1),
           ‖iteratedCovGrad (I := I) g r s q S‖ ^ 2) +
         ∑ q ∈ Finset.range (m + 1),
@@ -939,34 +954,27 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
         (Bt R) ^ 2 := by
     intro σ
     rw [deTurckLieTraceCoeff_eq_reindexedPureTrace (I := I) (M := M) g gm σ]
-    simpa only [covariantJetNormSq, reindexedPureTrace, Nat.reduceAdd] using
-      htrace g hEq hjet1 hjet2 gm P htie hδ_le hδ_nonneg hbound σ R hR hP
+    exact htrace g hEq hjet1 hjet2 gm P htie hδ_le hδ_nonneg hbound σ R hR hP
   have hSharp : covariantJetNormSq (I := I) (M := M) g 2 Sharp ≤
       (Bs R) ^ 2 := by
-    simpa only [Sharp, covariantJetNormSq, Nat.reduceAdd] using
-      hsharp g hEq hjet1 hjet2 gm P htie hδ_le hδ_nonneg hbound R hR hP
+    exact hsharp g hEq hjet1 hjet2 gm P htie hδ_le hδ_nonneg hbound R hR hP
   have hFix : covariantJetNormSq (I := I) (M := M) g 2 Fix ≤ Fm ^ 2 := by
-    simpa only [Fix, covariantJetNormSq, Nat.reduceAdd] using
-      hfix g hEq hjet1 hjet2 hjet3
+    exact hfix g hEq hjet1 hjet2 hjet3
   have hCovFix : covariantJetNormSq (I := I) (M := M) g 2 CovFix ≤ Fc ^ 2 := by
     rw [show covariantJetNormSq (I := I) (M := M) g 2 CovFix =
         covariantJetNormSq (I := I) (M := M) g 2
           (connectionDifferenceSection (I := I) gBase g) by
-      simpa only [CovFix] using
-        covariantJetNormSq_two_neg_lieCorrectionZeroKappa_base_eq (I := I) (M := M) g gBase]
-    simpa only [covariantJetNormSq, Nat.reduceAdd] using
-      hconn g hEq hjet1 hjet2 hjet3
+      exact covariantJetNormSq_two_neg_lieCorrectionZeroKappa_base_eq (I := I) (M := M) g gBase]
+    exact hconn g hEq hjet1 hjet2 hjet3
   have hPb : covariantJetNormSq (I := I) (M := M) g 2 Pb ≤ (Bp R) ^ 2 := by
-    simpa only [Pb, covariantJetNormSq, Nat.reduceAdd] using
-      hpb g hEq hjet1 hjet2 hjet3 P R hR hP
+    exact hpb g hEq hjet1 hjet2 hjet3 P R hR hP
   have hLeft : covariantJetNormSq (I := I) (M := M) g 2 Left ≤
       (L R) ^ 2 := by
     rw [show Left =
         cometricRaiseSlot0Field (I := I) (M := M) g 1
           (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0
             (CovFix - Pb)) by
-      simpa only [Left, CovFix, Pb] using
-        deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gm gBase P htie]
+      exact deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gm gBase P htie]
     rw [covariantJetNormSq_two_cometricRaise_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 (CovFix - Pb)]
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (CovFix - Pb) =
@@ -980,19 +988,16 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
         rw [covariantJetNormSq_neg (I := I) (M := M) g 2 Pb]
       _ ≤ 2 * (Fc ^ 2 + (Bp R) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hCovFix hPb) (by norm_num)
-      _ ≤ (L R) ^ 2 := by
-        simp only [L]
-        nlinarith [mul_nonneg hFc (hBp R hR)]
+      _ ≤ (L R) ^ 2 :=
+        two_mul_sq_add_sq_le_four_sum_sq Fc (Bp R) hFc (hBp R hR)
   have hPsi : covariantJetNormSq (I := I) (M := M) g 2 Psi ≤
       (Ppsi R) ^ 2 := by
     change covariantJetNormSq (I := I) (M := M) g 2
       (deTurckLieFirstOrderBackgroundCoefficientDifference (I := I) (M := M) g gm gBase) ≤ (Ppsi R) ^ 2
     rw [deTurckLieFirstOrderBackgroundCoefficientDifference_eq_comp (I := I) (M := M) g gm gBase]
-    simpa only [Left, Sharp, Ppsi, covariantJetNormSq, Nat.reduceAdd] using
-      happ g hEq hjet1 hjet2 Left Sharp (L R) (Bs R)
+    exact happ g hEq hjet1 hjet2 Left Sharp (L R) (Bs R)
         (hL R hR) (hBs R hR)
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hLeft)
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hSharp)
+        hLeft hSharp
   let V0 : SmoothCcTensor g 3 2 :=
     lieFirstOrderPiece (I := I) (M := M) g gm lieFirstOrderSigmaC
       lieFirstOrderRhoSlot0 Fix
@@ -1003,31 +1008,23 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
     lieFirstOrderPiece (I := I) (M := M) g gm lieFirstOrderSigmaASwap
       (Equiv.refl (Fin 3)) Psi
   have hV0 : covariantJetNormSq (I := I) (M := M) g 2 V0 ≤ (Qfix R) ^ 2 := by
-    simpa only [V0, Qfix, S, covariantJetNormSq, Nat.reduceAdd] using
-      hpiece g hEq hjet1 hjet2 gm lieFirstOrderSigmaC lieFirstOrderRhoSlot0 Fix
+    exact hpiece g hEq hjet1 hjet2 gm lieFirstOrderSigmaC lieFirstOrderRhoSlot0 Fix
         (Bt R) Fm (hBt R hR) hFm
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hTrace lieFirstOrderSigmaC)
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hFix)
+        (hTrace lieFirstOrderSigmaC) hFix
   have hV1 : covariantJetNormSq (I := I) (M := M) g 2 V1 ≤ (Qpsi R) ^ 2 := by
-    simpa only [V1, Qpsi, S, covariantJetNormSq, Nat.reduceAdd] using
-      hpiece g hEq hjet1 hjet2 gm lieFirstOrderSigmaA (Equiv.refl (Fin 3)) Psi
+    exact hpiece g hEq hjet1 hjet2 gm lieFirstOrderSigmaA (Equiv.refl (Fin 3)) Psi
         (Bt R) (Ppsi R) (hBt R hR) (hPpsi R hR)
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hTrace lieFirstOrderSigmaA)
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hPsi)
+        (hTrace lieFirstOrderSigmaA) hPsi
   have hV2 : covariantJetNormSq (I := I) (M := M) g 2 V2 ≤ (Qpsi R) ^ 2 := by
-    simpa only [V2, Qpsi, S, covariantJetNormSq, Nat.reduceAdd] using
-      hpiece g hEq hjet1 hjet2 gm lieFirstOrderSigmaASwap
+    exact hpiece g hEq hjet1 hjet2 gm lieFirstOrderSigmaASwap
         (Equiv.refl (Fin 3)) Psi (Bt R) (Ppsi R)
         (hBt R hR) (hPpsi R hR)
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using
-          hTrace lieFirstOrderSigmaASwap)
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hPsi)
+        (hTrace lieFirstOrderSigmaASwap) hPsi
   have hcorr :
       deTurckLieFirstOrderCoeff (I := I) (M := M) g gm gBase -
           deTurckLieFirstOrderCoeff (I := I) (M := M) g gm g =
         V0 + V1 + V2 := by
-    simpa only [V0, V1, V2, Fix, Psi] using
-      deTurckLieFirstOrderCoefficient_backgroundDifference_decomposition (I := I) (M := M) g gm gBase
+    exact deTurckLieFirstOrderCoefficient_backgroundDifference_decomposition (I := I) (M := M) g gm gBase
   rw [hcorr]
   change covariantJetNormSq (I := I) (M := M) g 2 (V0 + V1 + V2) ≤ (B R) ^ 2
   calc
@@ -1047,11 +1044,9 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
         (add_le_add
           (mul_le_mul_of_nonneg_left (add_le_add hV0 hV1) (by norm_num))
           hV2) (by norm_num)
-    _ ≤ 4 * ((Qfix R) ^ 2 + (Qpsi R) ^ 2 + (Qpsi R) ^ 2) := by
-      nlinarith [sq_nonneg (Qpsi R)]
-    _ ≤ (2 * (Qfix R + Qpsi R + Qpsi R)) ^ 2 := by
-      nlinarith [sq_nonneg (Qfix R), sq_nonneg (Qpsi R),
-        mul_nonneg (hQfix R hR) (hQpsi R hR)]
+    _ ≤ (2 * (Qfix R + Qpsi R + Qpsi R)) ^ 2 :=
+      two_mul_two_sq_add_sq_add_sq_le_four_sum_sq
+        (Qfix R) (Qpsi R) (hQfix R hR) (hQpsi R hR)
     _ = (B R) ^ 2 := rfl
 
 noncomputable def lowerScaleFirstOrderCoefficientBackgroundDifference
@@ -1265,8 +1260,7 @@ theorem exists_lowerScaleFirstOrderCoefficient_backgroundDifference_covariantJet
         gm.inner x u v = g.inner x u v +
           ccTensorBilinSymm (I := I) g P x u v := by
       intro x u v
-      simpa only [gm, P] using
-        metricPerturbationPath_inner_of_mem (I := I) g T 0 hδT hδZ hs_mem x u v
+      exact metricPerturbationPath_inner_of_mem (I := I) g T 0 hδT hδZ hs_mem x u v
     have hδP : gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g P) δ := by
       intro x u v
@@ -1279,8 +1273,7 @@ theorem exists_lowerScaleFirstOrderCoefficient_backgroundDifference_covariantJet
       simpa only [P, convexPerturbation, smul_zero, zero_add, heq] using hraw
     have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤
         (C.secondOrder * R) ^ 2 := by
-      simpa only [P, covariantJetNormSq, Nat.reduceAdd] using
-        hpath2 T 0 R hR hTHs hZero s hs
+      exact hpath2 T 0 R hR hTHs hZero s hs
     have hraw := hcorr g hEq (hjet 1 (by norm_num))
       (hjet 2 (by norm_num)) (hjet 3 (by norm_num)) gm P hPtie
       hδ_le hδ_nonneg hδP (C.secondOrder * R) hCR hP2
@@ -1289,11 +1282,11 @@ theorem exists_lowerScaleFirstOrderCoefficient_backgroundDifference_covariantJet
           deTurckLieFirstOrderCoeff (I := I) (M := M) g gm g by
       dsimp only [Φ, gm]
       exact rhsLow1Coeff_backgroundDifference_eq_deTurckLieFirstOrderCoefficientDifference (I := I) (M := M) g gBase T hδT hδZ s]
-    simpa only [B] using hraw
+    exact hraw
   have hpath := path_jetL2_le (I := I) (M := M) g 3 2 2
     Φ S metricPerturbationPathDomain_isOpen hSI hjoint
     (B := B R) hpoint
-  simpa only [lowerScaleFirstOrderCoefficient_backgroundDifferencePathIntegral, Φ, S, covariantJetNormSq, Nat.reduceAdd] using hpath
+  exact hpath
 
 private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_difference_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -1496,10 +1489,8 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
         (add_le_add
           (mul_le_mul_of_nonneg_left (add_le_add hV0 hV1) (by norm_num))
           hV2) (by norm_num)
-    _ ≤ 4 * (Z0 ^ 2 + Z1 ^ 2 + Z1 ^ 2) := by
-      nlinarith [sq_nonneg Z1]
-    _ ≤ (2 * (Z0 + Z1 + Z1)) ^ 2 := by
-      nlinarith [sq_nonneg Z0, sq_nonneg Z1, mul_nonneg hZ0 hZ1]
+    _ ≤ (2 * (Z0 + Z1 + Z1)) ^ 2 :=
+      two_mul_two_sq_add_sq_add_sq_le_four_sum_sq Z0 Z1 hZ0 hZ1
     _ = (B * N) ^ 2 := by
       simp only [Z0, Z1, B]
       ring
@@ -1595,9 +1586,7 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_seco
     module
   have hlin : 2 * (S + C * N) ≤
       B0 * D3 + B1 * N + B1 * A * N := by
-    dsimp only [S, B0, B1]
-    nlinarith [mul_nonneg hC hN,
-      mul_nonneg hC (mul_nonneg hA hN)]
+    exact two_mul_add_pairing_le L0 L1 C A D3 N hC hA hN
   rw [hsplit]
   calc
     covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤
@@ -1606,9 +1595,8 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_seco
       covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y
     _ ≤ 2 * (S ^ 2 + (C * N) ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
-    _ ≤ (2 * (S + C * N)) ^ 2 := by
-      nlinarith [sq_nonneg S, sq_nonneg (C * N),
-        mul_nonneg hS (mul_nonneg hC hN)]
+    _ ≤ (2 * (S + C * N)) ^ 2 :=
+      two_mul_sq_add_sq_le_four_sum_sq S (C * N) hS (mul_nonneg hC hN)
     _ ≤ (B0 * D3 + B1 * N + B1 * A * N) ^ 2 :=
       pow_le_pow_left₀
         (mul_nonneg (by norm_num) (add_nonneg hS (mul_nonneg hC hN)))

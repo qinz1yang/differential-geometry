@@ -102,7 +102,9 @@ theorem IntrinsicBallChart.bufferedTransitionGlueData_patch (i : ι) :
 theorem IntrinsicBallChart.bufferedTransitionGlueData_overlap (i j : ι) :
     (IntrinsicBallChart.bufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv).V (i,j) =
       TopCat.of {z : Metric.ball (0 : E) (ρ / 8) |
-        ∃ h : near i j = true, J ⟨(i,j),h⟩ z ∈ Metric.ball (0 : E) (ρ / 8)} := rfl
+        ∃ h : near i j = true, J ⟨(i,j),h⟩ z ∈ Metric.ball (0 : E) (ρ / 8)} :=
+  Eq.refl (TopCat.of {z : Metric.ball (0 : E) (ρ / 8) |
+    ∃ h : near i j = true, J ⟨(i,j),h⟩ z ∈ Metric.ball (0 : E) (ρ / 8)})
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 

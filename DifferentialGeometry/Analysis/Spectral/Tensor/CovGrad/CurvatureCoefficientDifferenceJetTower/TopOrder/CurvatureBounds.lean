@@ -1635,6 +1635,31 @@ private lemma ts_combine_riemannianFiberNormSq_residual
     _ = (4 * (2 * (2 * a + 2 * b) + 2 * (2 * c * d))) * w :=
       ts_residual_bound_factor a b c d w
 
+private lemma ts_double_transport_bound (n : ℝ) (hn : 0 ≤ n)
+    {a b c q : ℝ} (h₁ : a ≤ n * b) (h₂ : b ≤ n * c) (h₃ : c ≤ q) :
+    a ≤ (n * n) * q := by
+  calc
+    a ≤ n * b := h₁
+    _ ≤ n * (n * c) := mul_le_mul_of_nonneg_left h₂ hn
+    _ ≤ n * (n * q) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h₃ hn) hn
+    _ = (n * n) * q := (mul_assoc n n q).symm
+
+private lemma ts_add_sub_sub_cancel {α : Type*} [AddCommGroup α] (a b c : α) :
+    a + b - (b - c) = a + c := by
+  abel
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma ts_section_norm_add_le (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
+    (U V : SmoothCcTensor g₀ r s) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ r s x ((U + V).toSection x) ≤
+      2 * riemannianFiberNormSq (I := I) (M := M) g₀ r s x (U.toSection x) +
+        2 * riemannianFiberNormSq (I := I) (M := M) g₀ r s x (V.toSection x) := by
+  rw [show ((U + V).toSection x) = U.toSection x + V.toSection x from by
+    rw [SmoothCcTensor.toSection_add]; rfl]
+  exact riemannianFiberNormSq_add_le (I := I) (M := M) g₀ r s x _ _
+
 theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
@@ -1756,7 +1781,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
     rw [slotExtend_sub (I := I) (M := M) g₀ 0 4 RLC11 RLCfix]
     rw [slotExtend_sub (I := I) (M := M) g₀ 1 5]
     rw [rsDomDomCongrSection_sub_cc (I := I) (M := M) g₀ 2 6 sigmaE0]
-    abel
+    exact (sub_sub_cancel _ _).symm
   have hRiemD : ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₁ -
       ricciOrderZeroRiemannCoeff (I := I) (M := M) g₀ g₀ =
       (2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 Dpt WBig +
@@ -1767,13 +1792,13 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
     rw [hIter2 (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)] at hL0
     rw [hL1, hL0]
     rw [show (CurvatureCoefficientDifferenceJetTower.pairTraceOp (I := I) (M := M) g₀ g₁) = Dpt + phiDt from by
-      rw [hDpt_def, hphiDt_def]; abel]
+      rw [hDpt_def, hphiDt_def]; exact (sub_add_cancel _ _).symm]
     rw [operatorFieldComposition_add_left_cc (I := I) (M := M) g₀ 2 6 2 Dpt phiDt]
     rw [← hWBig_def, ← hRLCfix_def, hWfix_sub]
     rw [← hphiDt_def]
     rw [operatorFieldComposition_sub_right (I := I) (M := M) g₀ 2 6 2 phiDt WBig WVd]
     rw [smul_add, smul_sub]
-    abel
+    exact ts_add_sub_sub_cancel _ _ _
   obtain ⟨HW1c, h1c_head, h1c_res⟩ := exists_slotExtend_head_transport (I := I) (M := M)
     g₀ 0 4 RLC11 i (HdA' + HdA)
   obtain ⟨HW2c, h2c_head, h2c_res⟩ := exists_slotExtend_head_transport (I := I) (M := M)
@@ -1801,9 +1826,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         (2 * KtA' + 2 * KtA) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) := by
     intro x
-    rw [show ((HdA' + HdA).toSection x) = HdA'.toSection x + HdA.toSection x from by
-      rw [SmoothCcTensor.toSection_add]; rfl]
-    refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (4 + i) x _ _) ?_
+    refine le_trans (ts_section_norm_add_le g₀ 0 (4 + i) HdA' HdA x) ?_
     have h1 := hHdA'_head x
     have h2 := hHdA_head x
     calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x (HdA'.toSection x) +
@@ -1833,41 +1856,15 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         (n * n) * ((2 * KtA' + 2 * KtA) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x)) := by
-      refine le_trans (h11_head x) ?_
-      refine le_trans (h2c_head x) ?_
-      calc n * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (5 + i) x (HW1c.toSection x)
-          ≤ n * (n * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-              ((HdA' + HdA).toSection x)) :=
-            mul_le_mul_of_nonneg_left (h1c_head x) hn_nn
-        _ ≤ n * (n * ((2 * KtA' + 2 * KtA) *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x))) := by
-            refine mul_le_mul_of_nonneg_left ?_ hn_nn
-            exact mul_le_mul_of_nonneg_left (hHVc_head x) hn_nn
-        _ = (n * n) * ((2 * KtA' + 2 * KtA) *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x)) :=
-            (mul_assoc n n _).symm
+      exact ts_double_transport_bound n hn_nn
+        ((h11_head x).trans (h2c_head x)) (h1c_head x) (hHVc_head x)
     have hHWdchain : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + i) x
         (HWd.toSection x) ≤
         (n * n) * ((2 * KtA' + 2 * KtA) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x)) := by
-      refine le_trans (hWd_head x) ?_
-      refine le_trans (h2d_head x) ?_
-      calc n * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (5 + i) x (HW1d.toSection x)
-          ≤ n * (n * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-              ((HdA' + HdA).toSection x)) :=
-            mul_le_mul_of_nonneg_left (h1d_head x) hn_nn
-        _ ≤ n * (n * ((2 * KtA' + 2 * KtA) *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x))) := by
-            refine mul_le_mul_of_nonneg_left ?_ hn_nn
-            exact mul_le_mul_of_nonneg_left (hHVc_head x) hn_nn
-        _ = (n * n) * ((2 * KtA' + 2 * KtA) *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x)) :=
-            (mul_assoc n n _).symm
+      exact ts_double_transport_bound n hn_nn
+        ((hWd_head x).trans (h2d_head x)) (h1d_head x) (hHVc_head x)
     have hDpt0 : riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x (Dpt.toSection x) ≤
         CD 0 := by
       have h := hCD g₁ T htie hδ_le hδ0 hbound 0 x
@@ -1938,20 +1935,16 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         rw [show (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁) =
             RLC01 - RLCfix from by
           rw [riemannLoweredBackgroundDifference, hRLC01_def, hRLCfix_def]]
-        rw [show Vd = (RLC11 - RLC01) + (RLC01 - RLCfix) from by rw [hVd_def]; abel]
+        rw [show Vd = (RLC11 - RLC01) + (RLC01 - RLCfix) from by
+          rw [hVd_def]
+          exact (sub_add_sub_cancel _ _ _).symm]
         rw [iteratedCovGrad_add (I := I) g₀ 0 4 i (RLC11 - RLC01) (RLC01 - RLCfix)]
-        abel
+        exact add_sub_add_comm _ _ _ _
       rw [hVd_split]
-      rw [show (((iteratedCovGrad (I := I) g₀ 0 4 i (RLC11 - RLC01) - HdA') +
-            (iteratedCovGrad (I := I) g₀ 0 4 i
-              (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁) -
-              HdA)).toSection x) =
-          (iteratedCovGrad (I := I) g₀ 0 4 i (RLC11 - RLC01) - HdA').toSection x +
-            (iteratedCovGrad (I := I) g₀ 0 4 i
-              (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁) -
-              HdA).toSection x from by
-        rw [SmoothCcTensor.toSection_add]; rfl]
-      refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (4 + i) x _ _) ?_
+      refine le_trans (ts_section_norm_add_le g₀ 0 (4 + i)
+        (iteratedCovGrad (I := I) g₀ 0 4 i (RLC11 - RLC01) - HdA')
+        (iteratedCovGrad (I := I) g₀ 0 4 i
+          (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁) - HdA) x) ?_
       have h1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
           ((iteratedCovGrad (I := I) g₀ 0 4 i (RLC11 - RLC01) - HdA').toSection x) ≤
           KcA' i * Wfin := by
@@ -1976,16 +1969,15 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
       have hsplit : iteratedCovGrad (I := I) g₀ 0 4 i RLC11 - (HdA' + HdA) =
           (iteratedCovGrad (I := I) g₀ 0 4 i Vd - (HdA' + HdA)) +
             iteratedCovGrad (I := I) g₀ 0 4 i RLCfix := by
-        rw [show RLC11 = Vd + RLCfix from by rw [hVd_def]; abel]
+        rw [show RLC11 = Vd + RLCfix from by
+          rw [hVd_def]
+          exact (sub_add_cancel _ _).symm]
         rw [iteratedCovGrad_add (I := I) g₀ 0 4 i Vd RLCfix]
-        abel
+        exact add_sub_right_comm _ _ _
       rw [hsplit]
-      rw [show (((iteratedCovGrad (I := I) g₀ 0 4 i Vd - (HdA' + HdA)) +
-            iteratedCovGrad (I := I) g₀ 0 4 i RLCfix).toSection x) =
-          (iteratedCovGrad (I := I) g₀ 0 4 i Vd - (HdA' + HdA)).toSection x +
-            (iteratedCovGrad (I := I) g₀ 0 4 i RLCfix).toSection x from by
-        rw [SmoothCcTensor.toSection_add]; rfl]
-      refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (4 + i) x _ _) ?_
+      refine le_trans (ts_section_norm_add_le g₀ 0 (4 + i)
+        (iteratedCovGrad (I := I) g₀ 0 4 i Vd - (HdA' + HdA))
+        (iteratedCovGrad (I := I) g₀ 0 4 i RLCfix) x) ?_
       have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
           ((iteratedCovGrad (I := I) g₀ 0 4 i RLCfix).toSection x) ≤ cfix i * Wfin := by
         have h2a : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
@@ -2017,21 +2009,8 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
       have hchain : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + i) x
           ((iteratedCovGrad (I := I) g₀ 2 6 i WVd - HWd).toSection x) ≤
           (n * n) * ((2 * KcA' i + 2 * KcA i) * Wfin) := by
-        have hs1 := hWd_res x
-        rw [← hWVd_def] at hs1
-        refine le_trans hs1 ?_
-        refine le_trans (h2d_res x) ?_
-        calc n * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (5 + i) x
-              ((iteratedCovGrad (I := I) g₀ 1 5 i
-                (slotExtend (I := I) (M := M) g₀ 0 4 Vd) - HW1d).toSection x)
-            ≤ n * (n * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-                ((iteratedCovGrad (I := I) g₀ 0 4 i Vd - (HdA' + HdA)).toSection x)) :=
-              mul_le_mul_of_nonneg_left (h1d_res x) hn_nn
-          _ ≤ n * (n * ((2 * KcA' i + 2 * KcA i) * Wfin)) := by
-              refine mul_le_mul_of_nonneg_left ?_ hn_nn
-              exact mul_le_mul_of_nonneg_left hVd_res hn_nn
-          _ = (n * n) * ((2 * KcA' i + 2 * KcA i) * Wfin) :=
-            (mul_assoc n n _).symm
+        exact ts_double_transport_bound n hn_nn
+          ((hWd_res x).trans (h2d_res x)) (h1d_res x) hVd_res
       have hp0 : riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x (phiDt.toSection x) ≤
           cP := by
         rw [hphiDt_def]; exact hcP x
@@ -2063,22 +2042,14 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
           (iteratedCovGrad (I := I) g₀ 2 6 i WBig) HW11]
         exact add_sub_right_comm _ _ _
       rw [hsplitT1]
-      rw [show ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2 Dpt i i)
-            (iteratedCovGrad (I := I) g₀ 2 6 i WBig - HW11) +
-          ∑ k ∈ Finset.range i,
-            ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + k) (2 + i)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2 Dpt i k)
-              (iteratedCovGrad (I := I) g₀ 2 6 k WBig)).toSection x) =
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2 Dpt i i)
-            (iteratedCovGrad (I := I) g₀ 2 6 i WBig - HW11)).toSection x +
-          (∑ k ∈ Finset.range i,
-            ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + k) (2 + i)
-              (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2 Dpt i k)
-              (iteratedCovGrad (I := I) g₀ 2 6 k WBig)).toSection x from by
-        rw [SmoothCcTensor.toSection_add]; rfl]
-      refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 2 (2 + i) x _ _) ?_
+      refine le_trans (ts_section_norm_add_le g₀ 2 (2 + i)
+        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
+          (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2 Dpt i i)
+          (iteratedCovGrad (I := I) g₀ 2 6 i WBig - HW11))
+        (∑ k ∈ Finset.range i,
+          ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + k) (2 + i)
+            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2 Dpt i k)
+            (iteratedCovGrad (I := I) g₀ 2 6 k WBig)) x) ?_
       have hDpt0 : riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x (Dpt.toSection x) ≤
           CD 0 := by
         have h := hCD g₁ T htie hδ_le hδ0 hbound 0 x
@@ -2096,22 +2067,8 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         have hchain : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + i) x
             ((iteratedCovGrad (I := I) g₀ 2 6 i WBig - HW11).toSection x) ≤
             (n * n) * ((4 * KcA' i + 4 * KcA i + 2 * cfix i) * Wfin) := by
-          have hs1 := h11_res x
-          rw [← hWBig_def] at hs1
-          refine le_trans hs1 ?_
-          refine le_trans (h2c_res x) ?_
-          calc n * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (5 + i) x
-                ((iteratedCovGrad (I := I) g₀ 1 5 i
-                  (slotExtend (I := I) (M := M) g₀ 0 4 RLC11) - HW1c).toSection x)
-              ≤ n * (n * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-                  ((iteratedCovGrad (I := I) g₀ 0 4 i RLC11 -
-                    (HdA' + HdA)).toSection x)) :=
-                mul_le_mul_of_nonneg_left (h1c_res x) hn_nn
-            _ ≤ n * (n * ((4 * KcA' i + 4 * KcA i + 2 * cfix i) * Wfin)) := by
-                refine mul_le_mul_of_nonneg_left ?_ hn_nn
-                exact mul_le_mul_of_nonneg_left hRLC11_res hn_nn
-            _ = (n * n) * ((4 * KcA' i + 4 * KcA i + 2 * cfix i) * Wfin) :=
-              (mul_assoc n n _).symm
+          exact ts_double_transport_bound n hn_nn
+            ((h11_res x).trans (h2c_res x)) (h1c_res x) hRLC11_res
         calc riemannianFiberNormSq (I := I) (M := M) g₀ 6 2 x (Dpt.toSection x) *
               riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + i) x
                 ((iteratedCovGrad (I := I) g₀ 2 6 i WBig - HW11).toSection x)
@@ -2175,7 +2132,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
               rw [show (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁) =
                   RLC01 - RLCfix from by
                 rw [riemannLoweredBackgroundDifference, hRLC01_def, hRLCfix_def]]
-              abel
+              rw [sub_add_cancel, sub_add_cancel]
             rw [hsplit11]
             rw [show ((iteratedCovGrad (I := I) g₀ 0 4 k (RLC11 - RLC01) +
                   (iteratedCovGrad (I := I) g₀ 0 4 k
@@ -2225,19 +2182,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
               _ = (2 * C1 k + 4 * CA k) * (∑ k' ∈ Finset.range (k + 3),
                     Combinatorics.antidiagonalTupleGrid b k') + 4 * cfix k :=
                 ts_grid_sum_factor (C1 k) (CA k) (cfix k) _
-          calc n * riemannianFiberNormSq (I := I) (M := M) g₀ 1 ((4 + 1) + k) x
-                ((iteratedCovGrad (I := I) g₀ 1 (4 + 1) k
-                  (slotExtend (I := I) (M := M) g₀ 0 4 RLC11)).toSection x)
-              ≤ n * (n * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + k) x
-                  ((iteratedCovGrad (I := I) g₀ 0 4 k RLC11).toSection x)) :=
-                mul_le_mul_of_nonneg_left hinner hn_nn
-            _ ≤ n * (n * ((2 * C1 k + 4 * CA k) * (∑ k' ∈ Finset.range (k + 3),
-                  Combinatorics.antidiagonalTupleGrid b k') + 4 * cfix k)) := by
-                refine mul_le_mul_of_nonneg_left ?_ hn_nn
-                exact mul_le_mul_of_nonneg_left hRLC11jet hn_nn
-            _ = (n * n) * ((2 * C1 k + 4 * CA k) * (∑ k' ∈ Finset.range (k + 3),
-                  Combinatorics.antidiagonalTupleGrid b k') + 4 * cfix k) :=
-              (mul_assoc n n _).symm
+          exact ts_double_transport_bound n hn_nn (le_refl _) hinner hRLC11jet
         have hDptW : (∑ l ∈ Finset.range ((i - k) + 1),
             Combinatorics.antidiagonalTupleGrid b l) ≤
             Combinatorics.boundedFactorGridWindow b (i + 1) ((i - k) + 1) :=

@@ -401,12 +401,18 @@ theorem lc88_boundary_values_BFR_IDX2
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x},
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) x := fun _ hx =>
     lt_trans ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)) hx
+  have circleValue := c2.2.2
   refine ⟨P, v1.1, v1.2.1, ρ, hρpos, v3.1, v3.2.1, v3.2.2.1, v3.2.2.2.1, v3.2.2.2.2.1,
     v3.2.2.2.2.2.1, v3.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.2.1,
     v3.2.2.2.2.2.2.2.2.2.1, hconn, ĝ, O, v6.1, v6.2.1, v6.2.2.1, v6.2.2.2.1, hcN, F, v8.1,
     v8.2.1, v8.2.2.1, v8.2.2.2.1, v8.2.2.2.2.1, v8.2.2.2.2.2.1, v8.2.2.2.2.2.2, ?_, ?_⟩
   · -- BCG02 value at the circle references (BCG-1 G2)
-    exact fun j hj bb hmeet => c2.2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le
+    exact fun j hj bb hmeet => circleValue (W n) (g n)
+      (K := K) (A := A) (w₀ := boundaryCounterexampleRatio δ₀ (n + 1))
+      (εB := cuspTolerance_BCUSP1 (β 1) βd εN) (Λ := Λ) (β := β) (Δ := Δ) (σs := σs)
+      (Kf := K) (σc := σc) (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε)
+      (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ) (εr := εr)
+      (e := e) (T := T) (V := V) (n := (n : ℝ)) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le
       v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.1 hβ1 hβηC hw hεB hΛ10 hνβ hβ31 hβ₂3 hσCL
       hγθ hcN _ _ hU₁ F.toLocalPacketsOn j hj bb hmeet
   · -- BCG02 value at the revised edge references `F.edgeB` (BCG-2 G1)

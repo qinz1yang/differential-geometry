@@ -37,6 +37,15 @@ private theorem equalAreaFold_uniqueDiffOn (p : ℝ) {r : ℝ} (hr : 0 < r) :
   exact mem_of_superset ((openHalfDisk p r).isOpen.mem_nhds hq)
     (fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩)
 
+private theorem equalAreaFold_injective_congr {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {D D' : V →L[ℝ] W} (h : D = D') (hi : Function.Injective D') :
+    Function.Injective D := by
+  intro a b hab
+  apply hi
+  exact (congrArg (fun A : V →L[ℝ] W => A a) h).symm.trans
+    (hab.trans (congrArg (fun A : V →L[ℝ] W => A b) h))
+
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -149,6 +158,8 @@ theorem IsMorreyDisk.equal_area_two_sheet_conormal_sum_eq_zero_on_arc
       (closedHalfDisk 0 (1 / 4)) := (hV₁.mono hKball).of_le (by simp)
   have hV₂K : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (U₂ ∘ ψ₂)
       (closedHalfDisk 0 (1 / 4)) := (hV₂.mono hKball).of_le (by simp)
+  have hunique : UniqueDiffOn ℝ (closedHalfDisk x (1 / 8)) :=
+    equalAreaFold_uniqueDiffOn x (by norm_num : (0 : ℝ) < 1 / 8)
   have hderiv₁ (z : ℂ) (hz : z ∈ closedHalfDisk x (1 / 8)) :
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
         (diskExtension d) (closedHalfDisk x (1 / 8)) z) =
@@ -156,7 +167,7 @@ theorem IsMorreyDisk.equal_area_two_sheet_conormal_sum_eq_zero_on_arc
         (U₁ ∘ ψ₁) (closedHalfDisk 0 (1 / 4)) z) := by
     exact (equalAreaFold_mfderivWithin_congr (hd₁.mono hsub) hz).trans
       (mfderivWithin_subset hsub
-        ((equalAreaFold_uniqueDiffOn x (by norm_num : (0 : ℝ) < 1 / 8)).uniqueMDiffOn z hz)
+        (hunique.uniqueMDiffOn z hz)
         ((hV₁K z (hsub hz)).mdifferentiableWithinAt one_ne_zero))
   have hderiv₂ (z : ℂ) (hz : z ∈ closedHalfDisk x (1 / 8)) :
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
@@ -165,30 +176,27 @@ theorem IsMorreyDisk.equal_area_two_sheet_conormal_sum_eq_zero_on_arc
         (U₂ ∘ ψ₂) (closedHalfDisk 0 (1 / 4)) z) := by
     exact (equalAreaFold_mfderivWithin_congr (hd₂.mono hsub) hz).trans
       (mfderivWithin_subset hsub
-        ((equalAreaFold_uniqueDiffOn x (by norm_num : (0 : ℝ) < 1 / 8)).uniqueMDiffOn z hz)
+        (hunique.uniqueMDiffOn z hz)
         ((hV₂K z (hsub hz)).mdifferentiableWithinAt one_ne_zero))
   have hdi₁ : ∀ z ∈ closedHalfDisk x (1 / 8), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d) (closedHalfDisk x (1 / 8)) z) := by
-    intro z hz a b hab
-    apply hi₁ z (hsub hz)
-    exact (congrArg (fun D : ℂ →L[ℝ] E => D a) (hderiv₁ z hz)).symm.trans
-      (hab.trans (congrArg (fun D : ℂ →L[ℝ] E => D b) (hderiv₁ z hz)))
+    intro z hz
+    exact equalAreaFold_injective_congr (hderiv₁ z hz) (hi₁ z (hsub hz))
   have hdi₂ : ∀ z ∈ closedHalfDisk x (1 / 8), Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension d ∘ conj)
         (closedHalfDisk x (1 / 8)) z) := by
-    intro z hz a b hab
-    apply hi₂ z (hsub hz)
-    exact (congrArg (fun D : ℂ →L[ℝ] E => D a) (hderiv₂ z hz)).symm.trans
-      (hab.trans (congrArg (fun D : ℂ →L[ℝ] E => D b) (hderiv₂ z hz)))
+    intro z hz
+    exact equalAreaFold_injective_congr (hderiv₂ z hz) (hi₂ z (hsub hz))
   have hfold : inwardConormalWithin G (diskExtension d) (closedHalfDisk x (1 / 8)) (x : ℂ) +
       tangentSpaceCast 𝓘(ℝ, E) ((diskExtension d ∘ conj) (x : ℂ)) (diskExtension d (x : ℂ))
         (inwardConormalWithin G (diskExtension d ∘ conj) (closedHalfDisk x (1 / 8)) (x : ℂ)) ≠ 0 := by
     change (fun a b : E => a + b)
       (inwardConormalWithin G (diskExtension d) (closedHalfDisk x (1 / 8)) (x : ℂ))
       (inwardConormalWithin G (diskExtension d ∘ conj) (closedHalfDisk x (1 / 8)) (x : ℂ)) ≠ 0
-    rw [equalAreaFold_conormal_eq G (hd₁ hxK) (hderiv₁ _ hcenter),
-      equalAreaFold_conormal_eq G (hd₂ hxK) (hderiv₂ _ hcenter)]
-    exact hnonzero
+    have hsum := congrArg₂ (fun a b : E => a + b)
+      (equalAreaFold_conormal_eq G (hd₁ hxK) (hderiv₁ _ hcenter))
+      (equalAreaFold_conormal_eq G (hd₂ hxK) (hderiv₂ _ hcenter))
+    exact fun hzero => hnonzero (hsum.symm.trans hzero)
   have hdSmooth₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (diskExtension d)
       (closedHalfDisk x (1 / 8)) :=
     (hV₁.mono (hsub.trans hKball)).congr (hd₁.mono hsub)

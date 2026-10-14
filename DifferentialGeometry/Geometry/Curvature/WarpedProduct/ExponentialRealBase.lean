@@ -235,6 +235,15 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
         (realBaseField a X) (realBaseField b Y) (realBaseField c Z) p =
       (-Real.exp (-p.1) / 2 * a * h.inner p.2 (Y p.2) (Z p.2), 0) := by
   dsimp only [TangentSpace] at *
+  let : IsManifold (𝓘(ℝ, ℝ).prod I) ∞ (ℝ × M) := inferInstance
+  let : FiniteDimensional ℝ (ℝ × E) := inferInstance
+  let : TopologicalSpace (TotalSpace (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _)) :=
+    inferInstance
+  let : FiberBundle (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
+  let : VectorBundle ℝ (ℝ × E)
+      (TangentSpace (𝓘(ℝ, ℝ).prod I) : ℝ × M → Type _) := inferInstance
   let C := LeviCivita ((euclideanMetric (E := ℝ)).prod h)
   let A := realBaseField (I := I) (M := M) 1 0
   let Y₀ := realBaseField 0 Y
@@ -248,13 +257,12 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
         (fun _ : ℝ × M => -(b / 2)) • Z₀ +
         (fun _ : ℝ × M => -(c / 2)) • Y₀ := by
     funext q
-    change CovariantDerivative.difference (LeviCivita G)
-      (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) q _ _ = _
+    dsimp only [diffSec]
     rw [connectionDifference_exponential G h hG]
     apply Prod.ext
     · change Real.exp (-q.1) / 2 * h.inner q.2 (Y q.2) (Z q.2) =
         F q * 1 + (-(b / 2)) * 0 + (-(c / 2)) * 0
-      simp [F]
+      simp only [F, mul_one, mul_zero, add_zero]
     · change -(1 / 2 : ℝ) • (b • Z q.2 + c • Y q.2) =
         F q • (0 : TangentSpace I q.2) + (-(b / 2)) • Z q.2 + (-(c / 2)) • Y q.2
       module
@@ -309,10 +317,6 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
     mvfderiv_const, ContinuousLinearMap.zero_apply, zero_smul, add_zero]
   rw [hFval]
-  change _ - CovariantDerivative.difference (LeviCivita G)
-      (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p _ _ -
-      CovariantDerivative.difference (LeviCivita G)
-      (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p _ _ = _
   simp only [C, A, Y₀, Z₀, covApply, leviCivita_product_realBaseField,
     connectionDifference_exponential G h hG, realBaseField_apply]
   have hz := (LeviCivita h).zero

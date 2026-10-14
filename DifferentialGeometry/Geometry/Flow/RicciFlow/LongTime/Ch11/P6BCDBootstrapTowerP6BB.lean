@@ -303,10 +303,10 @@ theorem hstopE_deep_tower_P6BB :
     have h3 := hone k
     have h4 := hc k
     norm_num at h2
-    have h5 : (Tn k : ℝ) ≤ 2 * (aSeed k : ℝ) := by linarith
+    have h5 : (Tn k : ℝ) ≤ 2 * (aSeed k : ℝ) := by linarith only [h2, h3]
     have h6 := mul_le_mul_of_nonneg_left h5 h4.le
     rw [div_le_iff₀ two_pos]
-    nlinarith
+    nlinarith only [h1, h6]
   have hsc := hscale_eventually_rescale_P6HS Kh hc (a := fun k => (aSeed k : ℝ))
     (Qb := max (max (max (Cball r) (Cgrid r T)) 4) 1) hQ1 records hδlim hca hRlim hW
   obtain ⟨cn, hcn, hnumF⟩ := crossSlab_numerics_P6JW (C2' := C2) hC2 hQ1 one_pos
@@ -319,16 +319,17 @@ theorem hstopE_deep_tower_P6BB :
   have hR1 : (1 : ℝ) ≤ R k := by
     have h := hRr k
     have h0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    linarith
+    linarith only [h, h0]
   obtain ⟨ℓ, K, hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ :=
-    hnumF (R := R k) (L := L k / 2) (D := r) (T := T) hR1 (by linarith) (by linarith)
-  have hh : T + 1 ≤ L k / 2 := by linarith
-  have hTL : T ≤ (L k / 2) ^ 2 := by nlinarith [mul_le_mul hh hh (by linarith) (by linarith)]
-  have hL0 : 0 ≤ L k := by linarith
+    hnumF (R := R k) (L := L k / 2) (D := r) (T := T) hR1 (by linarith only [hL1]) (by linarith only [hL2])
+  have hh : T + 1 ≤ L k / 2 := by linarith only [hL3]
+  have hTL : T ≤ (L k / 2) ^ 2 := by
+    nlinarith only [hT, mul_le_mul hh hh (by linarith only [hT]) (by linarith only [hT, hh])]
+  have hL0 : 0 ≤ L k := by linarith only [hT, hL3]
   have haσ : (aSeed k : ℝ) < σ k := by
     have h := div_pos hT hRk
-    linarith
-  have hRa : 1 ≤ R k * aSeed k := by nlinarith [hone k]
+    linarith only [h, haSk]
+  have hRa : 1 ≤ R k * aSeed k := by nlinarith only [hR1, hone k]
   exact hG4 (Cg := 4) (Cball := Cball r) (Qb := max (max (max (Cball r) (Cgrid r T)) 4) 1)
     (ρb := r) hC2
     ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (Kh k) rfl
@@ -568,7 +569,10 @@ theorem hderivL_of_hgood_firstExit_deep_P6BB :
   obtain ⟨ε₀, hε₀, hV⟩ := hstopE_deep_tower_P6BB.{u}
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp Cgrid β hC2 hDm hacc hm hδlim hβ hβs hfamT hballT hgridT
-  exact hderivL_of_hgood_firstExit_P6JW (hV hC2 hDm hacc hm hδlim hβ hβs hfamT hballT hgridT)
+  exact hderivL_of_hgood_firstExit_P6JW
+    (hV (P := P) (g := g) (F := F) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+      (Cball := Cball) (qp := qp) (Cgrid := Cgrid) (β := β)
+      hC2 hDm hacc hm hδlim hβ hβs hfamT hballT hgridT)
 
 /-- **consumer G2 → FOOT3 `hlocBCD′`**：G2 `hderivL_of_hgood_firstExit_deep_P6BB` 的结论直接填
 `hlocBCD_of_localSupplies_P6F3` 的 `hderivL` 槽（`Cg := 4`、`Cder := Ctime`；FOOT3 消费端 `T = 3·B_w`

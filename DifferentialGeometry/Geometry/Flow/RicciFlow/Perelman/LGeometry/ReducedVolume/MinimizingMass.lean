@@ -617,6 +617,19 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+private theorem exists_lMinimizingVector_of_minimal_endpoints
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
+    {b : ℝ} (hb : 0 < b) (hclock : ∀ r ∈ Icc (0 : ℝ) b, T - r ^ 2 ∈ D.regular)
+    (η : ℝ → M) (hη : ContMDiff 𝓘(ℝ, ℝ) I 1 η)
+    (x y : M) (hη0 : η 0 = x) (hηb : η b = y)
+    (hm : ∀ δ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 δ → δ 0 = η 0 → δ b = η b →
+      lRegularizedAction S T η 0 b ≤ lRegularizedAction S T δ 0 b) :
+    ∃ Z : TangentSpace I x,
+      (Z, b ^ 2) ∈ lMinDomain S T x ∧ lExp S T x Z (b ^ 2) = y := by
+  cases hη0
+  obtain ⟨Z, hZ, hZend, _, _⟩ := exists_lMinimizingVector_of_minimal S hS T hb hclock η hη hm
+  exact ⟨Z, hZ, hZend.trans hηb⟩
+
 theorem lintegral_redDensity_le_one_of_compact_action_sublevel
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
     {τ A : ℝ} (hτ : 0 < τ) (hreg : Icc (T - τ) T ⊆ D.regular)
@@ -637,7 +650,7 @@ theorem lintegral_redDensity_le_one_of_compact_action_sublevel
     have hr2 : r ^ 2 ≤ τ := by
       have hh := (sq_le_sq₀ hr.1 hb.le).mpr hr.2
       simpa only [hb2] using hh
-    exact hreg ⟨by linarith, sub_le_self _ (sq_nonneg r)⟩
+    exact hreg ⟨sub_le_sub_left hr2 T, sub_le_self _ (sq_nonneg r)⟩
   have hexists (y : M) (hy : y ∈ U) : ∃ Z : TangentSpace I x,
       (Z, τ) ∈ lMinDomain S T x ∧ lExp S T x Z τ = y := by
     obtain ⟨α, hα, hα0, hαb, hαact⟩ := hseed y hy
@@ -647,10 +660,8 @@ theorem lintegral_redDensity_le_one_of_compact_action_sublevel
     have hm : ∀ δ : ℝ → M, ContMDiff 𝓘(ℝ, ℝ) I 1 δ → δ 0 = η 0 → δ b = η b →
         lRegularizedAction S T η 0 b ≤ lRegularizedAction S T δ 0 b :=
       fun δ hδ hδ0 hδb => hmin δ hδ (hδ0.trans hη0) (hδb.trans hηb)
-    cases hη0
-    obtain ⟨Z, hZ, hZend, _, _⟩ := exists_lMinimizingVector_of_minimal S hS T hb hclock η hη hm
-    rw [hb2] at hZ hZend
-    exact ⟨Z, hZ, hZend.trans hηb⟩
+    have hv := exists_lMinimizingVector_of_minimal_endpoints S hS T hb hclock η hη x y hη0 hηb hm
+    simpa only [hb2] using hv
   have hact (Z : E) (hZ : (Z, τ) ∈ lMinDomain S T x) (hy : lExp S T x Z τ ∈ U) :
       lRegularizedAction S T (lRegularizedCurve S T x Z) 0 b < A := by
     obtain ⟨α, hα, hα0, hαb, hαact⟩ := hseed _ hy

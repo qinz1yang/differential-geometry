@@ -169,7 +169,7 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
     have he : η * (2 * (Q + (v - c) + 1)) = ε := by
       dsimp only [η]
       exact div_mul_cancel₀ _ hden.ne'
-    nlinarith
+    nlinarith only [he, hη, hQ, hcv]
   have hderiv : ∀ᶠ w in 𝓝 v, ∀ s ∈ Icc c v, 0 < θ' w s ∧
       θ' w s * Real.exp (K * |w - v|) < 1 + η := by
     apply isCompact_Icc.eventually_forall_of_forall_eventually
@@ -260,11 +260,13 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
       mul_le_mul_of_nonneg_left (by linarith [hw.2]) (le_max_right _ _)
     have hEQ := le_max_left (E₀ + P * (d - c)) 0
     dsimp only [Q]
-    linarith
+    linarith only [hkinsum, hact, hpotlower, hPd, hEQ]
   have hβ : ContMDiff 𝓘(ℝ, ℝ) I 1 (α ∘ θ w) :=
     hα.comp ((hθ w).of_le (by simp)).contMDiff
-  have hβlag := (lRegularizedLagrangian_continuousOn_carrier S hS (α ∘ θ w) hβ).comp
-    (continuous_const.prodMk continuous_id).continuousOn hcvreg
+  have hβlag : ContinuousOn (lRegularizedLagrangian S T (α ∘ θ w)) (Icc c v) :=
+    (lRegularizedLagrangian_continuousOn_carrier S hS (α ∘ θ w) hβ).comp
+      (f := fun s : ℝ => (T, s))
+      (continuous_const.prodMk continuous_id).continuousOn hcvreg
   have hθ'int : ContinuousOn (θ' w) (Icc c v) :=
     (hθ'cont.comp (continuous_const.prodMk continuous_id)).continuousOn
   have hlagcomp := hαlag.comp (hθ w).continuous.continuousOn hmaps
@@ -291,7 +293,7 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
     dsimp only [lRegularizedLagrangian, kinetic, Function.comp_apply]
     rw [hv, metric_smul2]
     dsimp only [V] at hpot
-    nlinarith
+    nlinarith only [hk₁, hk₂, hpot]
   have hi := intervalIntegral.integral_mono_on (μ := volume) hcv.le
     (hβlag.intervalIntegrable_of_Icc hcv.le)
     ((((hlagcomp.mul hθ'int).intervalIntegrable_of_Icc hcv.le).add
@@ -318,6 +320,6 @@ private theorem eventually_exists_contDiff_clock_warp_action_le
   change lRegularizedAction S T (α ∘ θ w) c v ≤ _
   dsimp only [lRegularizedAction] at hact ⊢
   dsimp only [lRegularizedAction] at hi
-  nlinarith
+  linarith only [hi, hscaled, hsmall]
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman

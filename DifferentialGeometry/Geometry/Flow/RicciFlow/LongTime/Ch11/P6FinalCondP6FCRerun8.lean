@@ -575,10 +575,11 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False := by
   intro Ctime phi hphi K t htl htK G hG Q T₀ p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
-    hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos
-    κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood hwin hdistC
-    hdistW κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hκRF hclosGF hsel
+    hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh
   subst hKh
+  intro σ y R hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace
+    L hL Cg hCg hgood hwin hdistC hdistW κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hκRF hclosGF
+    hsel
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon :=
     fun n => (htl n).trans (htK n)
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
@@ -589,8 +590,9 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
     hroom hdistσ hκR hclosG
   have hUVGF := ObservedHistory.hUVGF_of_selection_Cg_P6HF (Ctime' := Ctime') (Cg := Cg) hC2' hfin
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF hclosGF
-  have hbcadC := ObservedHistory.hbcadC_lateHI_of_slice_data_final_P6FC hεcone hκ hphi
-    (by linarith only [hCg])
+  have hbcadC := ObservedHistory.hbcadC_lateHI_of_slice_data_final_P6FC
+    (K := K) (G := G) (Q := Q) (T₀ := T₀) (p := p) (pF := pF) (recordsK := recordsK)
+    hεcone hκ hphi (one_le_two.trans hCg)
     hfin hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y
       R
     hRpos hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistC hUVG hUVGF
@@ -610,24 +612,17 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
       exact hscaleK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b
   have hslab' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
     fun n => RetainedCoreHistory.eventSlabsDerivative_mono_P6D (hslabK n) (hQq n)
-  have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith only [hqcan n, this]
-  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
+  have hq0 (n : ℕ) : 0 < qcan n :=
+    (add_pos_of_nonneg_of_pos n.cast_nonneg zero_lt_one).trans_le (hqcan n)
+  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := rfl
   have hderG : ∀ n, (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t n) :=
     fun n x v hv hR => by
-      have hlt : qcan n < (G n).flow.scalar v x := by
-        have := hq0 n
-        linarith only [hq0 n, hR]
+      have hlt := (le_mul_of_one_le_left (hq0 n).le one_le_two).trans_lt hR
       have h := hderF n x v ⟨hv.1, hv.2.trans (htK n)⟩ ((hQq n).trans_lt hlt)
       rw [hctime]
-      have h0 : 0 ≤ (Ctime : ℝ) * (G n).flow.scalar v x ^ 2 :=
-        mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-      linarith only [h, h0]
-  have hqR' : ∀ n, qcan n < (G n).flow.scalar (t n) (yG n) := fun n => by
-    rw [hqc n]
-    exact hqR n
+      exact h.trans (mul_le_mul_of_nonneg_right
+        (le_mul_of_one_le_left Ctime.coe_nonneg one_le_two) (sq_nonneg _))
+  have hqR' := fun n => (hqc n).le.trans_lt (hqR n)
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount)
     (recordsK n) (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
@@ -647,10 +642,8 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
     fun n => by
       rw [hD n, hθ n]
       exact hnot n
-  have hT₀' : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (yG n) :=
-    fun B => (hT₀ B).mono fun n hn => by
-      rw [← hRn n, ← hσ n]
-      exact hn
+  have hT₀' := fun B : ℝ => (hT₀ B).mono fun n hn =>
+    hn.trans_eq (congrArg₂ (fun s R : ℝ => s - B / R) (hσ n) (hRn n))
   have hpinch : ∀ n, (∀ i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount,
         Perelman.PhiAlmostNonnegative
           (((K n).prefixAt (Fin.last (K n).eventCount)).toHistory.event i).incoming.flow
@@ -685,21 +678,18 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
   obtain ⟨Phi, hPhi, hpinchK⟩ := exists_tracedPinching_of_late_P6CK (y := y) haP hpinL
   have hC20 : 0 ≤ C2' := hC2'
   have hnc := hnc_window_final_P6M hfin hG htl σ hσ y yG hyG R hRpos hRn hκd ρnc hkappa
-  have hρ : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop :=
-    hradii.congr fun n => by rw [hRn n]
+  have hρ := hradii.congr fun n =>
+    congrArg (fun s : ℝ => ρnc n * Real.sqrt s) (hRn n)
   have hW := hW_final_Cg_P6HF hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed haT hsT has pT
     seedTrace L hL hgood
-  have hgrad := hgrad_final_sameSlab_Cg_P6FC hC20 hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed
+  have hgrad := hgrad_final_sameSlab_Cg_P6FC (K := K) (G := G) (t := t)
+    (eps := ε) (C1' := C1') (C2' := C2') (Ctime' := Ctime') (Cg := Cg)
+    hC20 hfin hG htl σ hσ y yG hyG R hRpos hRn Tn aSeed
     haT hsT has pT seedTrace L hL hgood hwin hdistW
-  have hq2 : ∀ n, 2 * qcan n ≤ Cg * R n := fun n => by
-    have h1 := hqR' n
-    have h2 := hqcan n
-    have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
-    have h4 : 2 * R n ≤ Cg * R n := mul_le_mul_of_nonneg_right hCg (hRpos n).le
-    rw [hRn n] at h4 ⊢
-    linarith only [h1, h4]
-  have hqC : ∀ n, Cg * R n ≤ Cg * (G n).flow.scalar (t n) (yG n) := fun n => by
-    rw [hRn n]
+  have hq2 : ∀ n, 2 * qcan n ≤ Cg * R n := fun n =>
+    (mul_le_mul_of_nonneg_left ((hqc n).le.trans (hqRR n)) zero_le_two).trans
+      (mul_le_mul_of_nonneg_right hCg (hRpos n).le)
+  have hqC := fun n => (congrArg (fun s : ℝ => Cg * s) (hRn n)).le
   have hGi : ∀ n, (G n).flow.base.metric ((K n).time (Fin.last (K n).eventCount)) =
       (K n).initialMetric (Fin.last (K n).eventCount) := fun n => by
     rw [hG n]
@@ -721,9 +711,12 @@ theorem hcloseF_plus_kappaOnly_cond_dec_P6FC {η₁ : ℝ}
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _))
-  exact false_of_selection_finalSlab_lateHI_prefix_cond_dec_P6FC hη hε hεW hεX hεN hC1 hC2 hCt
-    hphi htl htK hG
+      exact div_le_div_of_nonneg_right (div_le_self hL0 (by norm_num)) (Real.sqrt_nonneg _))
+  exact false_of_selection_finalSlab_lateHI_prefix_cond_dec_P6FC
+    (Ctime := Ctime) (phi := phi) (K := K) (t := t) (G := G)
+    (D := D) (θcap := θcap) (qcan := qcan) (T₀ := T₀) (p := p) (pF := pF)
+    (δb := fun n => 1 / ((n : ℝ) + 1)) (yG := yG) (a₀ := a₀)
+    hη hε hεW hεX hεN hC1 hC2 hCt hphi htl htK hG
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hqR' hnot' hT₀' hRt hanchor0

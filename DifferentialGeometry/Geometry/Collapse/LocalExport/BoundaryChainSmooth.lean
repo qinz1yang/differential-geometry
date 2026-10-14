@@ -117,6 +117,34 @@ theorem adjustmentMap_eq_of_notMem_tsupport_BAUGD (Q : Submodule ℝ H) (a : H �
     {z : H} (hz : z ∉ tsupport ψ) : adjustmentMap Q (fun y => Q.starProjection (a y)) ψ z = z := by
   rw [adjustmentMap_apply, image_eq_zero_of_notMem_tsupport hz, zero_smul, add_zero]
 
+private theorem projected_tube_lt_BAUGD {d e c sg ρ : ℝ}
+    (hd : d ≤ e) (he : e < c * ρ) (hc : c ≤ 3 * sg / 10)
+    (hsg : 0 < sg) (hρ : 0 < ρ) : d < sg * ρ := by
+  have hcs : c ≤ sg := hc.trans (by linarith only [hsg])
+  exact hd.trans_lt (he.trans_le (mul_le_mul_of_nonneg_right hcs hρ.le))
+
+private theorem first_error_coeff_BAUGD {Ξ sg c : ℝ}
+    (hΞ : 0 < Ξ) (hsg : 0 < sg) (hv : 5 / 3 * Ξ * sg < c) :
+    Ξ * sg < c := by
+  nlinarith only [hv, mul_pos hΞ hsg]
+
+private theorem second_error_coeff_BAUGD {Ξ sg c₀ c₁ : ℝ}
+    (hΞ : 0 < Ξ) (hsg : 0 < sg) (hc₀ : 0 < c₀)
+    (hv : c₀ + (5 / 3 * Ξ * sg + (1 + Ξ) * c₀) < c₁) :
+    Ξ * sg + 2 * c₀ < c₁ := by
+  nlinarith only [hv, mul_pos hΞ hsg, mul_pos hΞ hc₀]
+
+private theorem accumulated_error_lt_BAUGD {a d e Ξ sg c₀ c₁ ρ : ℝ}
+    (ha : a ≤ Ξ * (sg * ρ) + d) (hd : d ≤ e) (he : e < c₀ * ρ)
+    (hc : Ξ * sg + 2 * c₀ < c₁) (hρ : 0 < ρ) : a + e < c₁ * ρ := by
+  have hsum : a + e ≤ Ξ * (sg * ρ) + 2 * e := by
+    linarith only [ha, hd]
+  have herror : Ξ * (sg * ρ) + 2 * e < Ξ * (sg * ρ) + 2 * (c₀ * ρ) := by
+    linarith only [he]
+  have hexp : Ξ * (sg * ρ) + 2 * (c₀ * ρ) = (Ξ * sg + 2 * c₀) * ρ := by ring
+  rw [hexp] at herror
+  exact hsum.trans_lt (herror.trans (mul_lt_mul_of_pos_right hc hρ))
+
 end Generic
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -329,6 +357,8 @@ theorem g₁_error_lt_BAUGD (hΔ : 0 < Δ) (p : W.Carrier) :
   have hv : 5 / 3 * Ξ 0 * Sg 0 < c 0 := hN.2.1
   have hρ := S.rho_pos p
   have hpos : 0 < Ξ 0 * Sg 0 := mul_pos hΞ hsg
+  have hcoeff := first_error_coeff_BAUGD hΞ hsg hv
+  have hc : 0 < c 0 := hpos.trans hcoeff
   have hB := C.cutoff_bindings
   rw [g₁_apply_BAUGD]
   by_cases hz : S.boundaryOriginalMap p ∈ tsupport ((actualSlots_BAUGD S).cutoff 0)
@@ -340,9 +370,10 @@ theorem g₁_error_lt_BAUGD (hΔ : 0 < Δ) (p : W.Carrier) :
     have h := adjust_sub_le_BAUGD (C.slot 0) hx hr hz' (hB.1.2.1 _)
     rw [sub_self, norm_zero, add_zero] at h
     calc _ ≤ Ξ 0 * (Sg 0 * S.rho p) := h
-      _ < c 0 * S.rho p := by nlinarith
+      _ < c 0 * S.rho p := by
+        simpa only [mul_assoc] using mul_lt_mul_of_pos_right hcoeff hρ
   · rw [adjust_eq_of_notMem_BAUGD 0 _ hz, sub_self, norm_zero]
-    nlinarith
+    exact mul_pos hc hρ
 
 /-- **The stage-two value error** `‖g₂ p − F_∂ p‖ < c₁ρ(p)` (on the chain's own data; tube
 membership of `π₁ g₁ p` from the stage-one error and `c₀ ≤ 3Σ₁/10`). -/
@@ -355,7 +386,9 @@ theorem g₂_error_lt_BAUGD (hΔ : 0 < Δ) (p : W.Carrier) :
   have hc0s : c 0 ≤ 3 * Sg 1 / 10 := hN.2.2.2.2.2.1
   have hv1 : c 0 + (5 / 3 * Ξ 1 * Sg 1 + (1 + Ξ 1) * c 0) < c 1 := hN.2.2.2.2.2.2.1
   have hρ := S.rho_pos p
-  have hc0 : 0 < c 0 := lt_trans (mul_pos (mul_pos (by norm_num) (hN.1 0).1) (hN.1 0).2.1) hv0
+  have hc0 : 0 < c 0 := (mul_pos (hN.1 0).1 (hN.1 0).2.1).trans
+    (first_error_coeff_BAUGD (hN.1 0).1 (hN.1 0).2.1 hv0)
+  have hcoeff := second_error_coeff_BAUGD hΞ1 hsg1 hc0 hv1
   have he1 := C.g₁_error_lt_BAUGD hΔ p
   have hB := C.cutoff_bindings
   have hsplit : C.g₂ p - S.boundaryOriginalMap p =
@@ -370,23 +403,17 @@ theorem g₂_error_lt_BAUGD (hΔ : 0 < Δ) (p : W.Carrier) :
       (S.boundaryOriginalMap p)
     have hz' : ‖(actualSlots_BAUGD S).stageProj 1 (C.g₁ p) -
         (actualSlots_BAUGD S).stageProj 1 (S.boundaryOriginalMap p)‖ < Sg 1 * S.rho p := by
-      have : c 0 * S.rho p ≤ 3 * Sg 1 / 10 * S.rho p :=
-        mul_le_mul_of_nonneg_right hc0s hρ.le
-      nlinarith
+      exact projected_tube_lt_BAUGD hwx he1 hc0s hsg1 hρ
     have h := adjust_sub_le_BAUGD (C.slot 1) hx hr hz' (hB.2.1.2.1 _)
-    have hgap : 0 < c 1 - Ξ 1 * Sg 1 - 2 * c 0 := by
-      nlinarith [mul_pos hΞ1 hsg1, mul_pos hΞ1 hc0]
-    have hprod := mul_pos hgap hρ
-    have hexp : (c 1 - Ξ 1 * Sg 1 - 2 * c 0) * S.rho p =
-        c 1 * S.rho p - Ξ 1 * (Sg 1 * S.rho p) - 2 * (c 0 * S.rho p) := by ring
-    calc _ ≤ ‖(actualSlots_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ p) - C.g₁ p‖ +
-          ‖C.g₁ p - S.boundaryOriginalMap p‖ := norm_add_le _ _
-      _ ≤ Ξ 1 * (Sg 1 * S.rho p) + 2 * ‖C.g₁ p - S.boundaryOriginalMap p‖ := by linarith
-      _ < Ξ 1 * (Sg 1 * S.rho p) + 2 * (c 0 * S.rho p) := by linarith
-      _ ≤ c 1 * S.rho p := by linarith
+    have hsum : ‖(actualSlots_BAUGD S).adjust 1 (C.slot 1).map (C.g₁ p) - C.g₁ p‖ +
+        ‖C.g₁ p - S.boundaryOriginalMap p‖ < c 1 * S.rho p :=
+      accumulated_error_lt_BAUGD h hwx he1 hcoeff hρ
+    exact lt_of_le_of_lt (norm_add_le _ _) hsum
   · rw [adjust_eq_of_notMem_BAUGD 1 _ hz, sub_self, zero_add]
     have hle : c 0 ≤ c 1 := by
-      nlinarith [mul_pos hΞ1 hsg1, mul_pos hΞ1 hc0]
+      have hsum : c 0 ≤ Ξ 1 * Sg 1 + 2 * c 0 := by
+        linarith only [mul_pos hΞ1 hsg1, hc0]
+      exact hsum.trans hcoeff.le
     exact he1.trans_le (mul_le_mul_of_nonneg_right hle hρ.le)
 
 /-- **A3a on the chain** (D72-3 (1)): with BAUG-A's smoothness inequalities, `g₀ = F_∂`, `g₁`, `g₂`
@@ -431,9 +458,7 @@ theorem stage_smooth_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100
         have hsg1 := (hN.1 1).2.1
         have hz' : ‖(actualSlots_BAUGD S).stageProj 1 (C.g₁ p) -
             (actualSlots_BAUGD S).stageProj 1 (S.boundaryOriginalMap p)‖ < Sg 1 * S.rho p := by
-          have : c 0 * S.rho p ≤ 3 * Sg 1 / 10 * S.rho p :=
-            mul_le_mul_of_nonneg_right hc0s hρ.le
-          nlinarith
+          exact projected_tube_lt_BAUGD hwx he1 hc0s hsg1 hρ
         have hscale := (hB.2.1.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩).1
         rw [sub_self, zero_smul, zero_add, one_smul] at hscale
         have hopen : IsOpen {z : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) |
@@ -459,9 +484,7 @@ theorem stage_smooth_BAUGD (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100
         have hsg2 := (hN.1 2).2.1
         have hz' : ‖(actualSlots_BAUGD S).stageProj 2 (C.g₂ p) -
             (actualSlots_BAUGD S).stageProj 2 (S.boundaryOriginalMap p)‖ < Sg 2 * S.rho p := by
-          have : c 1 * S.rho p ≤ 3 * Sg 2 / 10 * S.rho p :=
-            mul_le_mul_of_nonneg_right hc1s hρ.le
-          nlinarith
+          exact projected_tube_lt_BAUGD hwx he2 hc1s hsg2 hρ
         exact adjust_contDiffAt_BAUGD (C.slot 2) hx hr hz' hB.2.2.1.contDiffAt
       · exact adjust_contDiffAt_of_notMem_BAUGD 2 _ hz
     exact hΨ.contMDiffAt.comp p (h2 p)

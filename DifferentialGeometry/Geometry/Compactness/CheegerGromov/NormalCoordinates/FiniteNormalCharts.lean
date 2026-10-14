@@ -242,7 +242,6 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
   let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using hn.ne'⟩
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-  dsimp only
   obtain ⟨r, hr, hrhalf, herror⟩ :=
     exists_uniform_local_jacobi_scale (Module.finrank ℝ E)
       (show (0 : ℝ) < 1 / 2 by norm_num) hA.le
@@ -252,9 +251,9 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
   have har : a ≤ r / 4 := min_le_left _ _
   have hai : a ≤ ι / 4 := (min_le_right _ _).trans (min_le_right _ _)
   have haone : a ≤ 1 / 8 := (min_le_right _ _).trans (min_le_left _ _)
-  have h2ar : 2 * a < r := by linarith
+  have h2ar : 2 * a < r := by linarith only [har, hr]
   have h2ahalf : 2 * a < 1 / 2 := h2ar.trans_le hrhalf
-  have h2ai : 2 * a < ι := by linarith
+  have h2ai : 2 * a < ι := by linarith only [hai, hι]
   let b : ℕ → ℝ := fun q => ContinuousMultilinearMap.polarConst q *
     (2 * (2 ^ q * jacobiJetBound (fun _ => A) (1 / 2) 1 q ^ 2))
   let D : ℝ := ∑ q : Fin (K + 1), max (b q) 0
@@ -267,7 +266,8 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
       (fun k _ => le_max_right (b k) 0) (Finset.mem_univ j)
   let T : ℝ := (K.factorial : ℝ) * ((K.factorial : ℝ) * 2 ^ (K + 1)) * max D 1 ^ K
   have hT : 0 ≤ T := by positivity
-  refine ⟨a, 1 + D + T, ha, by linarith, lt_min (by linarith) h2ai, ?_⟩
+  refine ⟨a, 1 + D + T, ha, by linarith only [hD, hT],
+    lt_min (by linarith only [haone]) h2ai, ?_⟩
   intro P hcomplete hconn p
   let _ : TopologicalSpace P.M := P.topology
   let _ : ChartedSpace E P.M := P.charted
@@ -292,11 +292,9 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
       ‖v‖ₑ = ENNReal.ofReal
         (Real.sqrt (P.metric.inner x v v)) := by
     intro x v
-    with_unfolding_all
-      exact
-        Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
-          (I := 𝓘(ℝ, E)) P.metric x v
-  intro hcurv hinj Q
+    exact Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
+      (I := 𝓘(ℝ, E)) P.metric x v
+  intro _ hcurv hinj Q
   have hclosed : ∀ q : ℕ, q ≤ K → HasLocalCurvDerivBound P p (1 / 2) q A := by
     intro q hq y hy
     exact hcurv q hq y (hy.trans_lt (by norm_num))
@@ -315,11 +313,11 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
     intro z hz v
     have hzr : ‖z‖ < 2 * a := by simpa only [Metric.mem_ball, dist_zero_right] using hz
     exact intrinsicFrameMetric_bounds_of_local_curvature P.metric hEnorm p hA.le hRm
-      (by linarith) (herror ‖z‖ (norm_nonneg _) (hzr.le.trans h2ar.le)) v
+      (by linarith only [hzr, h2ahalf]) (herror ‖z‖ (norm_nonneg _) (hzr.le.trans h2ar.le)) v
   have hlocal : IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ F
       (Metric.ball (0 : E) (2 * a)) :=
     intrinsicFrame_localOn_of_local_curvature P.metric hEnorm p hA.le
-      (by linarith : 2 * a ≤ 1) hRm
+      (by linarith only [h2ahalf] : 2 * a ≤ 1) hRm
       (fun s hs hsr => herror s hs (hsr.trans h2ar.le))
   obtain ⟨c⟩ := exists_intrinsic_ball_chart P.metric hEnorm p hlocal
     (hinj.injOn_ball hcomplete h2ai)
@@ -354,7 +352,7 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
     have hzr : ‖Q z‖ ≤ (1 / 2 : ℝ) := by
       rw [Q.norm_map]
       have hz' : ‖z‖ < 2 * a := by simpa only [Metric.mem_ball, dist_zero_right] using hz
-      linarith
+      linarith only [hz', h2ahalf]
     exact (rotated_metric_derivative_le Q B hB z q).trans
       ((intrinsicFrameMetric_iteratedFDeriv_norm_le_of_curvature_bounds P hcomplete hconn p
         K (fun _ => A) hclosed (Q z) q (1 / 2) le_rfl hzr hq).trans (hbD q hq))
@@ -362,7 +360,7 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
     (Metric.ball (0 : E) (2 * a)) Metric.isOpen_ball
     (fun z hz v => (hBQmetric z hz v).1) hBQderiv
   refine ⟨Φ, hsource, htarget', heq, ?_, ?_, ?_, ?_⟩
-  · rw [heq (by simpa using (show 0 < 2 * a by linarith))]
+  · rw [heq (by simpa using (show 0 < 2 * a by linarith only [ha]))]
     simpa only [Function.comp_apply, map_zero] using intrinsicFrame_zero P.metric hEnorm p
   · exact hBQ.contDiffOn.congr (fun z hz => hcoeff hz)
   · exact hInvSmooth.congr (fun z hz => congrArg (fun B => Ring.inverse (IsCoercive.gramCLM B))
@@ -370,7 +368,7 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
   · intro z hz
     have hza : ‖z‖ ≤ a := by simpa only [Metric.mem_closedBall, dist_zero_right] using hz
     have hzopen : z ∈ Metric.ball (0 : E) (2 * a) := by
-      simpa only [Metric.mem_ball, dist_zero_right] using (show ‖z‖ < 2 * a by linarith)
+      simpa only [Metric.mem_ball, dist_zero_right] using (show ‖z‖ < 2 * a by linarith only [hza, ha])
     refine ⟨?_, ?_⟩
     · intro v
       rw [hcoeff hzopen]
@@ -385,6 +383,6 @@ theorem exists_uniform_complete_normal_charts (n K : ℕ) (hn : 0 < n)
       rw [(hevent.iteratedFDeriv ℝ q).eq_of_nhds, (hievent.iteratedFDeriv ℝ q).eq_of_nhds]
       exact (add_le_add (hBQderiv q hq z hzopen) (hInvBound q hq z hzopen)).trans (by
         change D + T ≤ 1 + D + T
-        linarith)
+        linarith only)
 
 end DifferentialGeometry.CheegerGromovCompactness

@@ -80,15 +80,16 @@ theorem gradientRicciSoliton_hasCurvatureSurfaceProductSplitting_of_nonnegative_
   refine ⟨S, P, hSrank, hSfiber, ?_, ?_⟩
   · intro y
     rw [liftTangentSubbundle_fiber]
-  · intro y
-    have hprod := metricScalarAt_prod_flat P.metricN y (0 : Real)
+  · change ∀ y : N, 0 < metricScalarAt h y
+    intro y
+    have hprod := metricScalarAt_prod_flat h y (0 : Real)
     have hpull := DifferentialGeometry.CheegerGromovCompactness.metricScalar_cross
       (I := (𝓘(Real, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(Real, Real))
-      (J := I) (g := liftedMetric (I := I) g) (Phi := P.F) (x := (y, 0))
+      (J := I) (g := liftedMetric (I := I) g) (Phi := F) (x := (y, 0))
     have heqscalar := congrArg
       (fun q : SmoothRiemannianMetric
         ((𝓘(Real, DifferentialGeometry.Topology.Morse.MorseModel 2)).prod 𝓘(Real, Real))
-        (P.N × Real) => metricScalarAt q (y, 0)) (P.pullbackMetric_eq_prod g)
+        (N × Real) => metricScalarAt q (y, 0)) (P.pullbackMetric_eq_prod g)
     rw [hprod] at heqscalar
     rw [← heqscalar, hpull, metricScalarAt_lifted]
     exact hscalar _

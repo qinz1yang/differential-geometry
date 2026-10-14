@@ -153,6 +153,41 @@ private theorem riemannianEDistOf_le_within_speed_bound
       rw [setLIntegral_const, Real.volume_Icc]
       simp
 
+private theorem smooth_disk_segment_mfderiv
+    (u : SmoothDisk (I := I) (Q := Q)) (z w : Disk)
+    (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+    mfderivWithin 𝓘(ℝ, ℝ) I
+        (diskExtension u.map ∘ fun s : ℝ => (z : ℂ) + s • ((w : ℂ) - (z : ℂ)))
+        (Icc (0 : ℝ) 1) t 1 =
+      mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1)
+        ((z : ℂ) + t • ((w : ℂ) - (z : ℂ))) ((w : ℂ) - (z : ℂ)) := by
+  let line : ℝ → ℂ := fun s => (z : ℂ) + s • ((w : ℂ) - (z : ℂ))
+  let gamma : ℝ → Q := diskExtension u.map ∘ line
+  have hmaps : MapsTo line (Icc (0 : ℝ) 1) (Metric.closedBall (0 : ℂ) 1) :=
+    fun s hs => (convex_closedBall (0 : ℂ) 1).add_smul_sub_mem z.property w.property hs
+  have hud : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) (Icc (0 : ℝ) 1) t :=
+    (uniqueDiffOn_Icc_zero_one t ht).uniqueMDiffWithinAt
+  have hdl : HasDerivAt line ((w : ℂ) - (z : ℂ)) t := by
+    simpa only [line, id_eq, one_smul] using!
+      ((hasDerivAt_id t).smul_const ((w : ℂ) - (z : ℂ))).const_add (z : ℂ)
+  have hdu : MDifferentiableWithinAt 𝓘(ℝ, ℂ) I (diskExtension u.map)
+      (Metric.closedBall (0 : ℂ) 1) (line t) :=
+    (u.contMDiffOn_extension (line t) (hmaps ht)).mdifferentiableWithinAt (by simp)
+  have hd : mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t =
+      (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
+        (Metric.closedBall (0 : ℂ) 1) (line t)).comp
+      (mfderivWithin 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) line (Icc (0 : ℝ) 1) t) :=
+    mfderivWithin_comp t hdu
+      hdl.hasFDerivAt.hasMFDerivAt.mdifferentiableAt.mdifferentiableWithinAt hmaps hud
+  have hdl' := hdl.hasFDerivAt.hasMFDerivAt.hasMFDerivWithinAt.mfderivWithin hud
+  rw [hdl'] at hd
+  have hd1 := congrArg (fun L : ℝ →L[ℝ] TangentSpace I (gamma t) => L 1) hd
+  change mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t (1 : ℝ) =
+    (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
+      (Metric.closedBall (0 : ℂ) 1) (line t) :
+      ℂ →L[ℝ] TangentSpace I (gamma t)) ((1 : ℝ) • ((w : ℂ) - (z : ℂ))) at hd1
+  simpa only [one_smul] using! hd1
+
 private theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
     (u : SmoothDisk (I := I) (Q := Q)) :
     ∃ V : ℝ, 0 ≤ V ∧ ∀ z w : Disk,
@@ -173,23 +208,10 @@ private theorem smooth_disk_edist_bound (g : SmoothRiemannianMetric I Q)
       Real.sqrt (g.inner (gamma t)
         (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1)
         (mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1)) ≤ V * ‖(w : ℂ) - (z : ℂ)‖ := by
-    have hud := (uniqueDiffOn_Icc_zero_one t ht).uniqueMDiffWithinAt
-    have hdl : HasDerivAt line ((w : ℂ) - (z : ℂ)) t := by
-      simpa only [line, id_eq, one_smul] using! ((hasDerivAt_id t).smul_const ((w : ℂ) - (z : ℂ))).const_add (z : ℂ)
-    have hdu := (u.contMDiffOn_extension (line t) (hmaps ht)).mdifferentiableWithinAt (by simp)
-    have hd := mfderivWithin_comp t hdu
-      hdl.hasFDerivAt.hasMFDerivAt.mdifferentiableAt.mdifferentiableWithinAt hmaps hud
-    have hdl' := hdl.hasFDerivAt.hasMFDerivAt.hasMFDerivWithinAt.mfderivWithin hud
-    rw [hdl'] at hd
-    have hd1 := congrArg (fun L : ℝ →L[ℝ] TangentSpace I (gamma t) => L 1) hd
-    have heq : mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1 =
-        mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1)
-          (line t) ((w : ℂ) - (z : ℂ)) := by
-      change mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t (1 : ℝ) =
-        (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
-          (Metric.closedBall (0 : ℂ) 1) (line t) :
-          ℂ →L[ℝ] TangentSpace I (gamma t)) ((1 : ℝ) • ((w : ℂ) - (z : ℂ))) at hd1
-      simpa only [one_smul] using! hd1
+    have heq := smooth_disk_segment_mfderiv u z w t ht
+    change mfderivWithin 𝓘(ℝ, ℝ) I gamma (Icc (0 : ℝ) 1) t 1 =
+      mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1)
+        (line t) ((w : ℂ) - (z : ℂ)) at heq
     rw [heq]
     exact hbound (line t) (hmaps ht) ((w : ℂ) - (z : ℂ))
   have hp := riemannianEDistOf_le_within_speed_bound g gamma hgamma (V * ‖(w : ℂ) - (z : ℂ)‖) hs

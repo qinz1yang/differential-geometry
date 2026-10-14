@@ -64,6 +64,36 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
+private theorem gramSchmidt_normal_orthonormal
+    (B : E →L[ℝ] E →L[ℝ] ℝ) (U W : E) (a d : ℝ)
+    (hUU : B U U = 1) (hWU : B W U = a) (hUW : B U W = a)
+    (hd : d = B W W - a ^ 2) (hdpos : 0 < d) :
+    B ((Real.sqrt d)⁻¹ • (W - a • U)) U = 0 ∧
+      B ((Real.sqrt d)⁻¹ • (W - a • U))
+        ((Real.sqrt d)⁻¹ • (W - a • U)) = 1 := by
+  have hsq := Real.sq_sqrt hdpos.le
+  have hs0 : Real.sqrt d ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hdpos)
+  have hZZ : B (W - a • U) (W - a • U) = d := by
+    simp only [map_sub, map_smul, sub_apply, smul_apply, smul_eq_mul, hUU, hWU, hUW]
+    rw [hd]
+    ring
+  constructor
+  · simp only [map_smul, map_sub, smul_apply, sub_apply, smul_eq_mul, hUU, hWU]
+    ring
+  · simp only [map_smul, smul_apply, smul_eq_mul, hZZ]
+    have hd' : d = Real.sqrt d * Real.sqrt d := by simpa only [pow_two] using hsq.symm
+    calc
+      (Real.sqrt d)⁻¹ * ((Real.sqrt d)⁻¹ * d) =
+          (Real.sqrt d)⁻¹ * ((Real.sqrt d)⁻¹ * (Real.sqrt d * Real.sqrt d)) :=
+        congrArg (fun x : ℝ => (Real.sqrt d)⁻¹ * ((Real.sqrt d)⁻¹ * x)) hd'
+      _ = (Real.sqrt d)⁻¹ * (((Real.sqrt d)⁻¹ * Real.sqrt d) * Real.sqrt d) := by
+        simp only [mul_assoc]
+      _ = 1 := by rw [inv_mul_cancel₀ hs0, one_mul, inv_mul_cancel₀ hs0]
+
+private theorem eq_one_of_pos_mul_self {c : ℝ} (hpos : 0 < c) (hsq : c * c = 1) :
+    c = 1 := by
+  nlinarith only [hpos, hsq]
+
 /-- **Regularity of a continuous unit normal (dimension two).** -/
 theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -185,22 +215,8 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
   have hNorth : ∀ t, (g.geodesicFlow p t).proj ∈ (chartAt H x₀).source → 0 < d t →
       B t (N t) (U t) = 0 ∧ B t (N t) (N t) = 1 := by
     intro t ht hdt
-    have hUU := hBUU t ht
-    have hUW : B t (U t) W = a t := hBsymm t _ _
-    have hsq := Real.sq_sqrt hdt.le
-    have hsp := Real.sqrt_pos.mpr hdt
-    constructor
-    · simp only [hN, map_smul, map_sub, smul_apply,
-        sub_apply, smul_eq_mul, hUU]
-      simp only [ha]
-      ring
-    · simp only [hN, map_smul, map_sub, smul_apply,
-        sub_apply, smul_eq_mul, hUU, hUW]
-      simp only [ha] at hUW ⊢
-      have : B t W W - a t ^ 2 = Real.sqrt (d t) ^ 2 := by rw [hsq]
-      field_simp
-      simp only [hd] at hsq
-      nlinarith [hsq]
+    exact gramSchmidt_normal_orthonormal (B t) (U t) W (a t) (d t)
+      (hBUU t ht) rfl (hBsymm t _ _) rfl hdt
   -- the sign is locally constant
   have hVc : ContinuousAt V t₀ := hcont.continuousAt (hJ.mem_nhds ht₀)
   have hVsrc : V t₀ ∈ (chartAt (ModelProd H E) q₀).source := by
@@ -223,7 +239,7 @@ theorem contMDiffAt_unitNormal_dim_two {r : ℕ∞}
     simp only [map_smul, smul_apply, smul_eq_mul, hNN, mul_one] at hXX
     have hc1 : c t = 1 := by
       have h2 : c t * c t = 1 := by simpa [hc] using hXX
-      nlinarith
+      exact eq_one_of_pos_mul_self hct h2
     rw [hrep]
     change c t • N t = N t
     rw [hc1, one_smul]

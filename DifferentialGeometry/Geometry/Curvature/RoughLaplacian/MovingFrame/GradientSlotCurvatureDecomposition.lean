@@ -224,90 +224,69 @@ private lemma curv_inner_left_reduce
             (Tensor0SSpace.eval (T x) (fun j => bse ((Function.update φ k c) j)) *
               Tensor0SSpace.eval (U x) (fun j => bse (φ j))) := by
   classical
-  rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) g x (s + 1) bse hbse_orth]
-  simp only [Tensor0SSpace.toModel_apply_tangent]
-  have hslot : ∀ φ : Fin (s + 1) → Fin (Module.finrank ℝ E),
+  let F := ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + 1) x)
+    (T x)).toMultilinearMap
+  let V (φ : Fin (s + 1) → Fin (Module.finrank ℝ E)) (j : Fin (s + 1)) := bse (φ j)
+  let R (φ : Fin (s + 1) → Fin (Module.finrank ℝ E)) (k : Fin (s + 1)) :=
+    baseSlotCurv (I := I) g X W x (bse (φ k))
+  let Q (φ : Fin (s + 1) → Fin (Module.finrank ℝ E)) := Tensor0SSpace.eval (U x) (V φ)
+  have hexp_slot (φ : Fin (s + 1) → Fin (Module.finrank ℝ E)) (k : Fin (s + 1)) :
+      Tensor0SSpace.eval (T x) (Function.update (V φ) k (R φ k)) =
+        ∑ c : Fin (Module.finrank ℝ E), g.inner x (R φ k) (bse c) *
+          Tensor0SSpace.eval (T x) (V (Function.update φ k c)) := by
+    change F (Function.update (V φ) k (R φ k)) =
+      ∑ c : Fin (Module.finrank ℝ E), g.inner x (R φ k) (bse c) *
+        F (V (Function.update φ k c))
+    calc
+      F (Function.update (V φ) k (R φ k)) =
+          F (Function.update (V φ) k (∑ c, g.inner x (bse c) (R φ k) • bse c)) :=
+        congrArg (fun v => F (Function.update (V φ) k v)) (hbse_exp (R φ k))
+      _ = ∑ c, F (Function.update (V φ) k (g.inner x (bse c) (R φ k) • bse c)) :=
+        F.map_update_sum (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
+          (i := k) (g := fun c => g.inner x (bse c) (R φ k) • bse c) (m := V φ)
+      _ = ∑ c, g.inner x (R φ k) (bse c) * F (V (Function.update φ k c)) := by
+        refine Finset.sum_congr rfl (fun c _ => ?_)
+        have hupd : Function.update (V φ) k (bse c) = V (Function.update φ k c) := by
+          funext j
+          change Function.update (fun j => bse (φ j)) k (bse c) j =
+            bse (Function.update φ k c j)
+          by_cases hjk : j = k
+          · subst j; simp only [Function.update_self]
+          · rw [Function.update_of_ne hjk, Function.update_of_ne hjk]
+        rw [F.map_update_smul (m := V φ) (i := k)
+          (c := g.inner x (bse c) (R φ k)) (x := bse c), smul_eq_mul,
+          g.symm x (bse c) (R φ k), hupd]
+  have hslot (φ : Fin (s + 1) → Fin (Module.finrank ℝ E)) :
       Tensor0SSpace.eval
           (riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
-            (fun b => X b) (fun b => W b) T x) (fun k => bse (φ k)) =
-        - ∑ k : Fin (s + 1),
-            Tensor0SSpace.eval (T x)
-              (Function.update (fun j => bse (φ j)) k
-                (baseSlotCurv (I := I) g X W x ((fun j => bse (φ j)) k))) := by
-    intro φ
-    exact riemannSec_tensorCov_baseSlot_eval (I := I) (M := M) g (s + 1) X W T hT x
-      (fun j => bse (φ j))
-  rw [Finset.sum_congr rfl (fun φ _ => by rw [hslot φ])]
-  have hexp_slot : ∀ (φ : Fin (s + 1) → Fin (Module.finrank ℝ E)) (k : Fin (s + 1)),
-      Tensor0SSpace.eval (T x)
-          (Function.update (fun j => bse (φ j)) k
-            (baseSlotCurv (I := I) g X W x ((fun j => bse (φ j)) k))) =
-        ∑ c : Fin (Module.finrank ℝ E),
-          g.inner x (baseSlotCurv (I := I) g X W x (bse (φ k))) (bse c) *
-            Tensor0SSpace.eval (T x) (fun j => bse ((Function.update φ k c) j)) := by
-    intro φ k
-    have harg : baseSlotCurv (I := I) g X W x ((fun j => bse (φ j)) k)
-        = baseSlotCurv (I := I) g X W x (bse (φ k)) := by simp
-    have hv : baseSlotCurv (I := I) g X W x (bse (φ k))
-        = ∑ c, g.inner x (bse c) (baseSlotCurv (I := I) g X W x (bse (φ k))) • bse c :=
-      hbse_exp (baseSlotCurv (I := I) g X W x (bse (φ k)))
-    conv_lhs => rw [harg, hv]
-    have hsum := ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + 1) x)
-      (T x)).toMultilinearMap.map_update_sum
-      (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))) (i := k)
-      (g := fun c => g.inner x (bse c) (baseSlotCurv (I := I) g X W x (bse (φ k))) • bse c)
-      (m := fun j => bse (φ j))
-    have hsum' :
-        Tensor0SSpace.eval (T x)
-            (Function.update (fun j => bse (φ j)) k
-              (∑ c, g.inner x (bse c) (baseSlotCurv (I := I) g X W x (bse (φ k))) • bse c)) =
-          ∑ c, Tensor0SSpace.eval (T x)
-              (Function.update (fun j => bse (φ j)) k
-                (g.inner x (bse c) (baseSlotCurv (I := I) g X W x (bse (φ k))) • bse c)) := hsum
-    rw [hsum']
-    refine Finset.sum_congr rfl (fun c _ => ?_)
-    have hsmul := ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + 1) x)
-      (T x)).toMultilinearMap.map_update_smul
-      (m := fun j => bse (φ j)) (i := k)
-      (c := g.inner x (bse c) (baseSlotCurv (I := I) g X W x (bse (φ k)))) (x := bse c)
-    have hsmul' :
-        Tensor0SSpace.eval (T x)
-            (Function.update (fun j => bse (φ j)) k
-              (g.inner x (bse c) (baseSlotCurv (I := I) g X W x (bse (φ k))) • bse c)) =
-          g.inner x (bse c) (baseSlotCurv (I := I) g X W x (bse (φ k))) •
-            Tensor0SSpace.eval (T x)
-              (Function.update (fun j => bse (φ j)) k (bse c)) := hsmul
-    rw [hsmul', smul_eq_mul, g.symm x (bse c) (baseSlotCurv (I := I) g X W x (bse (φ k)))]
-    congr 1
-    have hupd : Function.update (fun j => bse (φ j)) k (bse c)
-        = fun j => bse ((Function.update φ k c) j) := by
-      funext j
-      by_cases hjk : j = k
-      · subst hjk; simp
-      · rw [Function.update_of_ne hjk, Function.update_of_ne hjk]
-    rw [hupd]
-  rw [Finset.sum_congr rfl (fun φ _ => by
-    rw [Finset.sum_congr rfl (fun k _ => hexp_slot φ k)])]
-  have hdist : ∀ φ : Fin (s + 1) → Fin (Module.finrank ℝ E),
-      (-∑ k : Fin (s + 1), ∑ c : Fin (Module.finrank ℝ E),
-          g.inner x (baseSlotCurv (I := I) g X W x (bse (φ k))) (bse c) *
-            Tensor0SSpace.eval (T x) (fun j => bse ((Function.update φ k c) j)))
-        * Tensor0SSpace.eval (U x) (fun k => bse (φ k))
-      = -∑ k : Fin (s + 1), ∑ c : Fin (Module.finrank ℝ E),
-          g.inner x (baseSlotCurv (I := I) g X W x (bse (φ k))) (bse c) *
-            (Tensor0SSpace.eval (T x) (fun j => bse ((Function.update φ k c) j)) *
-              Tensor0SSpace.eval (U x) (fun j => bse (φ j))) := by
-    intro φ
-    rw [neg_mul, Finset.sum_mul]
-    congr 1
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl (fun c _ => ?_)
-    rw [mul_assoc]
-  rw [Finset.sum_congr rfl (fun φ _ => hdist φ)]
-  simp only [Finset.sum_neg_distrib]
-  rw [neg_inj]
-  rw [Finset.sum_comm]
+            (fun b => X b) (fun b => W b) T x) (V φ) =
+        - ∑ k : Fin (s + 1), ∑ c : Fin (Module.finrank ℝ E),
+          g.inner x (R φ k) (bse c) * Tensor0SSpace.eval (T x) (V (Function.update φ k c)) := by
+    calc
+      _ = - ∑ k : Fin (s + 1), Tensor0SSpace.eval (T x)
+          (Function.update (V φ) k (R φ k)) :=
+        riemannSec_tensorCov_baseSlot_eval (I := I) (M := M) g (s + 1) X W T hT x (V φ)
+      _ = _ := congrArg Neg.neg (Finset.sum_congr rfl (fun k _ => hexp_slot φ k))
+  rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) g x (s + 1) bse hbse_orth]
+  simp only [Tensor0SSpace.toModel_apply_tangent]
+  change (∑ φ : Fin (s + 1) → Fin (Module.finrank ℝ E),
+      Tensor0SSpace.eval
+        (riemannSec (tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g))
+          (fun b => X b) (fun b => W b) T x) (V φ) * Q φ) =
+    - ∑ k : Fin (s + 1), ∑ φ : Fin (s + 1) → Fin (Module.finrank ℝ E),
+      ∑ c : Fin (Module.finrank ℝ E), g.inner x (R φ k) (bse c) *
+        (Tensor0SSpace.eval (T x) (V (Function.update φ k c)) * Q φ)
+  calc
+    _ = ∑ φ : Fin (s + 1) → Fin (Module.finrank ℝ E),
+        (- ∑ k : Fin (s + 1), ∑ c : Fin (Module.finrank ℝ E),
+          g.inner x (R φ k) (bse c) * Tensor0SSpace.eval (T x) (V (Function.update φ k c))) *
+            Q φ :=
+      Finset.sum_congr rfl (fun φ _ => congrArg (fun a : ℝ => a * Q φ) (hslot φ))
+    _ = - ∑ φ : Fin (s + 1) → Fin (Module.finrank ℝ E), ∑ k : Fin (s + 1),
+        ∑ c : Fin (Module.finrank ℝ E), g.inner x (R φ k) (bse c) *
+          (Tensor0SSpace.eval (T x) (V (Function.update φ k c)) * Q φ) := by
+      simp only [neg_mul, Finset.sum_mul, mul_assoc, Finset.sum_neg_distrib]
+    _ = _ := by rw [Finset.sum_comm]
 
 omit [CompactSpace M] in
 theorem tensor0SCov_riemannSec_metric_skew_section

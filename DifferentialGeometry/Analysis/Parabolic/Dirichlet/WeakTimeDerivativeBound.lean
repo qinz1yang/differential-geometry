@@ -312,9 +312,11 @@ private theorem norm_weak_time_source_le
     · exact hU
   have hR' : R =ᵐ[μ] fun p => ∑ s, aa s p * VV s p := by
     filter_upwards [hR] with p hp
-    simpa [J, aa, VV, Fintype.sum_sum_type, Fintype.sum_prod_type, add_assoc] using hp
+    simpa only [J, aa, VV, Fintype.sum_sum_type, Fintype.sum_prod_type,
+      Sum.elim_inl, Sum.elim_inr, Fintype.sum_unique, add_assoc] using hp
   have hn := norm_sum_mul_fields_le_lpNorm aa haa VV hVV R hR'
-  simpa [J, aa, VV, Fintype.sum_sum_type, Fintype.sum_prod_type, add_assoc] using hn
+  simpa only [J, aa, VV, Fintype.sum_sum_type, Fintype.sum_prod_type,
+      Sum.elim_inl, Sum.elim_inr, Fintype.sum_unique, add_assoc] using hn
 
 theorem IsWeakEvolutionSolution.norm_weak_time_derivative_le
     {q : SmoothRiemannianMetric I_hs M}
@@ -379,8 +381,12 @@ theorem IsWeakEvolutionSolution.norm_weak_time_derivative_le
         lpNorm (fun p => (ρ p)⁻¹ * (C₀ p - fderiv ℝ ρ p (1, 0))) ∞ ν * lpNorm U 2 ν := by
   intro μ ν ρ A U V B τ C C₀ H hH R hR
   classical
-  have hformula := hu.weak_time_derivative_eq_source hXcont hacont α hΩ hΩc hΩs hXsmooth
-    ht₀ ht₁ hΩ₀ hΩ₀Ω H hH R hR
+  have hformula : R =ᵐ[ν] fun p =>
+      (ρ p)⁻¹ * ((∑ i, ∑ j, (A i j p * H i j p +
+        fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1) * V i p)) +
+        (∑ i, C i p * V i p) + (C₀ p - fderiv ℝ ρ p (1, 0)) * U p) :=
+    hu.weak_time_derivative_eq_source hXcont hacont α hΩ hΩc hΩs hXsmooth
+      ht₀ ht₁ hΩ₀ hΩ₀Ω H hH R hR
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
@@ -460,7 +466,7 @@ theorem IsWeakEvolutionSolution.norm_weak_time_derivative_le
       ((ρ p)⁻¹ * (C₀ p - fderiv ℝ ρ p (1, 0))) * U p := by
     filter_upwards [hformula] with p hp
     rw [hp]
-    simp only [ρ, A, U, V, C, C₀, B, τ, Finset.sum_add_distrib, mul_add, Finset.mul_sum, mul_assoc]
+    simp only [Finset.sum_add_distrib, mul_add, Finset.mul_sum, mul_assoc]
   have hn := norm_weak_time_source_le
     (fun i j p => (ρ p)⁻¹ * A i j p)
     (fun i j p => (ρ p)⁻¹ * fderiv ℝ (fun z => A i j (p.1, z)) p.2 (EuclideanSpace.single j 1))

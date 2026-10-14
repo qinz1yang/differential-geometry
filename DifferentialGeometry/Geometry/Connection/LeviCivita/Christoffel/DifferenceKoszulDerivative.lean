@@ -410,7 +410,7 @@ theorem connectionDifference_koszul_deriv
     intro v w y; rw [map_add (g₁.inner x), add_apply]
   rw [hB] at hmaster
   simp only [g_add_left, hAx] at hmaster hk3 ⊢
-  linarith [hmaster, hk1, hk2, hk3]
+  linarith only [hmaster, hk1, hk2, hk3]
 
 end Connection
 end Geometry

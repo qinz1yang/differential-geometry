@@ -127,32 +127,55 @@ theorem exists_boundaryCandidates_of_cut [T2Space M] (hD : NormalSingularCellDat
     ⟨-, -, -, -, -, -, hp', hq', hu', hv', hr₁, hr₂, hr₃, hr₄, hJ, hev, hpair⟩,
     hσinj, hτinj, hυinj, hφinj, -, -, -, -, hkey⟩ :=
     hD.exists_boundary_four_arc_word_of_cut hcut
-  obtain ⟨Gd, pullback, ⟨hA, hC, hAC, hcover, hU, hV, hUV, hg, hpA, hqA, hrC, hsC,
-    hcompat, horientation, hmaps, hinj, hfactor, hmissC, hGdimage, hrange,
-    himageBoundary, hrangeB, hinterB, hlocal, hfiber, hdouble, hremove,
-    htriangulated, hnormal, xd', yd', αd', ωd', ed', hαd', hωd', hparamd',
-    R₀, T₀, a₀, b₀, ρ₀, κ₀, hfrontGd, hGdR, hGdT, hρ₀inj, hκ₀inj, hρ₀range, hκ₀range,
-    he₀, hclosed₁, hclosed₂, hclosed₃, hdomains, hinter₁₂, hinter₂₃, hkept, hband⟩,
-    xd, yd, αd, ωd, ed, hαd, hωd, hparamd, hendd⟩ :=
-    hD.exists_boundary_surgery_cell_of_cut hcut
-  obtain ⟨P, Q, P', Q', A', R, T, a, b, f₁, f₂, h, f₃, H, G, hcbody,
-    xc, yc, αc, ωc, ec, hαc, hωc, hparamc, hendc⟩ :=
-    hD.exists_cross_reglued_cell_of_cut hcut
-  refine ⟨A₂, A₄, u, v, p', q', u', v', σ₀, τ₀, υ₀, φ₀, ev, Gd, G,
-    xd, yd, αd, ωd, ed, xc, yc, αc, ωc, ec, ?_, ?_, hp', hq', hu', hv',
+  have hsurgery :
+      ∃ (Gd : SingularTwoCell M) (xd yd : M) (αd : Path xd yd) (ωd : Path yd xd)
+          (ed : loopCircle ≃ₜ frontier Gd.domain),
+        hD.IsBoundarySurgeryCell c Gd ∧
+        Set.range ⇑αd = ⇑D '' (D₁.domain ∩ frontier D.domain) ∧
+        Set.range ⇑ωd = ⇑D '' (D₃.domain ∩ frontier D.domain) ∧
+        (∀ θ, Gd (ed θ) = pathToCircle (αd.trans ωd) θ) ∧
+        ((xd = D p ∧ yd = D q) ∨ (xd = D q ∧ yd = D p)) := by
+    obtain ⟨Gd, pullback, hbody, xd, yd, αd, ωd, ed,
+      hαd, hωd, hparamd, hendd⟩ := hD.exists_boundary_surgery_cell_of_cut hcut
+    have hGd : hD.IsBoundarySurgeryCell c Gd := by
+      refine ⟨A, C, D₁.domain ∩ frontier D.domain, D₃.domain ∩ frontier D.domain,
+        p, q, r, s, g, pullback, ?_⟩
+      repeat
+        refine And.imp_right (fun hbody => ?_) hbody
+      obtain ⟨xd', yd', αd', ωd', ed', hbody⟩ := hbody
+      refine ⟨xd', yd', αd', ωd', ed', ?_⟩
+      repeat
+        refine And.imp_right (fun hbody => ?_) hbody
+      obtain ⟨R₀, T₀, a₀, b₀, ρ₀, κ₀, hbody⟩ := hbody
+      refine ⟨R₀, T₀, a₀, b₀, ρ₀, κ₀, ?_⟩
+      repeat
+        refine And.imp_right (fun hbody => ?_) hbody
+      exact ⟨D₁.domain, D₂.domain, D₃.domain, hbody⟩
+    exact ⟨Gd, xd, yd, αd, ωd, ed, hGd, hαd, hωd, hparamd, hendd⟩
+  have hcross :
+      ∃ (G : SingularTwoCell M) (xc yc : M) (αc : Path xc yc) (ωc : Path yc xc)
+          (ec : loopCircle ≃ₜ frontier G.domain),
+        hD.IsCrossRegluedCell c G ∧
+        Set.range ⇑αc = ⇑D '' (A₂ ∪ ((D₁.domain ∩ frontier D.domain) ∪ A₄)) ∧
+        Set.range ⇑ωc = ⇑D '' (D₃.domain ∩ frontier D.domain) ∧
+        (∀ θ, G (ec θ) = pathToCircle (αc.trans ωc) θ) ∧
+        ((xc = D p ∧ yc = D q) ∨ (xc = D q ∧ yc = D p)) := by
+    obtain ⟨P, Q, P', Q', A', R, T, a, b, f₁, f₂, h, f₃, H, G, hcbody,
+      xc, yc, αc, ωc, ec, hαc, hωc, hparamc, hendc⟩ :=
+      hD.exists_cross_reglued_cell_of_cut hcut
+    have hG : hD.IsCrossRegluedCell c G := by
+      exact ⟨A, C, D₁.domain, D₂.domain, D₃.domain, P, Q, P', Q', A', R, T,
+        p, q, r, s, a, b, g, f₁, f₂, h, f₃, H, hcbody⟩
+    have hαc' : Set.range ⇑αc =
+        ⇑D '' (A₂ ∪ ((D₁.domain ∩ frontier D.domain) ∪ A₄)) := by
+      rw [hαc, hkey]
+    exact ⟨G, xc, yc, αc, ωc, ec, hG, hαc', hωc, hparamc, hendc⟩
+  obtain ⟨Gd, xd, yd, αd, ωd, ed, hGd, hαd, hωd, hparamd, hendd⟩ := hsurgery
+  obtain ⟨G, xc, yc, αc, ωc, ec, hG, hαc', hωc, hparamc, hendc⟩ := hcross
+  exact ⟨A₂, A₄, u, v, p', q', u', v', σ₀, τ₀, υ₀, φ₀, ev, Gd, G,
+    xd, yd, αd, ωd, ed, xc, yc, αc, ωc, ec, hGd, hG, hp', hq', hu', hv',
     hr₁, hr₂, hr₃, hr₄, hJ, hev, hσinj, hτinj, hυinj, hφinj, hpair,
-    hαd, hωd, hparamd, hendd, ?_, hωc, hparamc, hendc⟩
-  · exact ⟨A, C, D₁.domain ∩ frontier D.domain, D₃.domain ∩ frontier D.domain,
-      p, q, r, s, g, pullback, hA, hC, hAC, hcover, hU, hV, hUV, hg, hpA, hqA, hrC, hsC,
-      hcompat, horientation, hmaps, hinj, hfactor, hmissC, hGdimage, hrange,
-      himageBoundary, hrangeB, hinterB, hlocal, hfiber, hdouble, hremove,
-      htriangulated, hnormal, xd', yd', αd', ωd', ed', hαd', hωd', hparamd',
-      R₀, T₀, a₀, b₀, ρ₀, κ₀, hfrontGd, hGdR, hGdT, hρ₀inj, hκ₀inj, hρ₀range, hκ₀range,
-      he₀, D₁.domain, D₂.domain, D₃.domain, hclosed₁, hclosed₂, hclosed₃, hdomains,
-      hinter₁₂, hinter₂₃, hkept, hband⟩
-  · exact ⟨A, C, D₁.domain, D₂.domain, D₃.domain, P, Q, P', Q', A', R, T,
-      p, q, r, s, a, b, g, f₁, f₂, h, f₃, H, hcbody⟩
-  · rw [hαc, hkey]
+    hαd, hωd, hparamd, hendd, hαc', hωc, hparamc, hendc⟩
 
 end NormalSingularCellData
 

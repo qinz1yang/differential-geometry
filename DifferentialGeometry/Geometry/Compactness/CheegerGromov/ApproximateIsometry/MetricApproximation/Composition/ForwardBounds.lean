@@ -24,7 +24,7 @@ private theorem add_sub_add_sub_eq_sub_sub {A : Type*} [AddCommGroup A] (a b c d
 
 private theorem sub_eq_sub_add_sub {A : Type*} [AddCommGroup A] (a b c : A) :
     a - c = (b - c) + (a - b) := by
-  abel
+  exact (sub_add_sub_cancel a b c).symm.trans (add_comm (a - b) (b - c))
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

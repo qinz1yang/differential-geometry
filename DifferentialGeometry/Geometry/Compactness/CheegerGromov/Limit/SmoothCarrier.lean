@@ -261,6 +261,7 @@ theorem exists_pointed_smooth_carrier_limit_of_curvature_bounds
   dsimp only
   obtain ⟨a, C, ha, hC, hmain⟩ :=
     exists_pointed_finite_metric_subsequence_of_curvature_bounds.{u} n K hn hK hr hv A hA
+  dsimp only at hmain
   refine ⟨a, C, ha, hC, ?_⟩
   intro P hcomplete hconn Q hvol hcurv
   obtain ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,

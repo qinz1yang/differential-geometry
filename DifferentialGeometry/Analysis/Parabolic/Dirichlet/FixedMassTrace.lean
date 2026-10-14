@@ -769,7 +769,7 @@ private theorem exists_dirichletMassTrace_uniformLimit
       (fun s => initialTail s +
         2 * Real.sqrt (timeTail s) * ‖w.deriv‖)
       atTop (𝓝 0) := by
-    simpa using hinitialTail.add
+    simpa only [Real.sqrt_zero, mul_zero, zero_mul, add_zero] using hinitialTail.add
       ((htimeTail.sqrt.const_mul 2).mul_const ‖w.deriv‖)
   have hsmall : ∀ᶠ s in atTop,
       initialTail s + 2 * Real.sqrt (timeTail s) * ‖w.deriv‖ <
@@ -822,7 +822,7 @@ private theorem exists_dirichletMassTrace_uniformLimit
         ‖(dirichletMassPartialTimeCurve q (r \ m) w).toFun t‖ := by
       rw [hrm, hmr]
       exact norm_sub_le _ _
-    _ < ε := by linarith
+    _ < ε := lt_of_lt_of_eq (add_lt_add hleft hright) (add_halves ε)
 
 private theorem dirichletMassPartialTimeCurve_energy_compLpL
     (q : SmoothRiemannianMetric (I_half n) M)

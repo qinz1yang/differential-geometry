@@ -105,10 +105,10 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     have hb'_le : b' ≤ b := min_le_left _ _
     have hva' : a' < v := by
       rw [ha'def, max_lt_iff]
-      exact ⟨hv.1, by linarith [hδ₀pos]⟩
+      exact ⟨hv.1, by linarith only [hδ₀pos]⟩
     have hvb' : v < b' := by
       rw [hb'def, lt_min_iff]
-      exact ⟨hv.2, by linarith [hδ₀pos]⟩
+      exact ⟨hv.2, by linarith only [hδ₀pos]⟩
     have ha'b' : a' < b' := lt_trans hva' hvb'
     have hmem_ball : ∀ t ∈ Icc a' b', t ∈ Metric.ball v δ₀ := by
       intro t ht
@@ -116,12 +116,12 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
       refine ⟨?_, ?_⟩
       · have h1 : v - δ₀ < a' := by
           rw [ha'def, lt_max_iff]
-          exact Or.inr (by linarith)
-        linarith [ht.1]
+          exact Or.inr (by linarith only [hδ₀pos])
+        linarith only [ht.1, h1]
       · have h1 : b' < v + δ₀ := by
           rw [hb'def, min_lt_iff]
-          exact Or.inr (by linarith)
-        linarith [ht.2]
+          exact Or.inr (by linarith only [hδ₀pos])
+        linarith only [ht.2, h1]
     have hemb' : ∀ t ∈ Icc a' b', Topology.IsEmbedding (app j t) := by
       intro t ht
       refine hexc j t ⟨le_trans ha_le ht.1, le_trans ht.2 hb'_le⟩ ?_
@@ -158,7 +158,7 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     refine ⟨min δ (b' - v), lt_min hδpos (sub_pos.mpr hvb'), fun h hh hb => ?_⟩
     have hhδ : h < δ := lt_of_lt_of_le hh.2 (min_le_left _ _)
     have hhb' : h < b' - v := lt_of_lt_of_le hh.2 (min_le_right _ _)
-    have hbbb : v + h ≤ b' := by linarith
+    have hbbb : v + h ≤ b' := by linarith only [hhb']
     have h1 := hδ h ⟨hh.1, hhδ⟩ hbbb
     rw [hfam, hErr] at h1
     exact h1
@@ -260,7 +260,7 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
               le_trans hw.2 (max_le hs.2 hv.2)⟩
         have h2 : |v - s| ≤ b - a := by
           rw [abs_sub_le_iff]
-          exact ⟨by linarith [hv.2, hs.1], by linarith [hv.1, hs.2]⟩
+          exact ⟨by linarith only [hv.2, hs.1], by linarith only [hv.1, hs.2]⟩
         calc (∫ w in s..v, scalarMinimum B.family w)
             ≤ ‖∫ w in s..v, scalarMinimum B.family w‖ := le_abs_self _
           _ ≤ C' * |v - s| := h1
@@ -279,15 +279,15 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
       refine le_of_forall_pos_le_add fun ε hε => ?_
       set K : ℝ := 1 + Mb + Mb * (u - s) with hKdef
       have hK0 : 0 ≤ K := by
-        have h1 : 0 ≤ Mb * (u - s) := mul_nonneg hMb0 (by linarith)
-        rw [hKdef]; linarith
+        have h1 : 0 ≤ Mb * (u - s) := mul_nonneg hMb0 (sub_nonneg.mpr hst)
+        rw [hKdef]; linarith only [hMb0, h1]
       have hε' : 0 < ε / (K + 1) := by positivity
       have hKε : K * (ε / (K + 1)) ≤ ε := by
         have h1 : K * (ε / (K + 1)) = ε * (K / (K + 1)) := by ring
         rw [h1]
         have h2 : K / (K + 1) ≤ 1 := by
-          rw [div_le_one (by linarith)]
-          linarith
+          rw [div_le_one (by linarith only [hK0])]
+          linarith only
         calc ε * (K / (K + 1)) ≤ ε * 1 := mul_le_mul_of_nonneg_left h2 hε.le
           _ = ε := mul_one ε
       obtain ⟨jA, hjA⟩ := hAconv (ε / (K + 1)) hε'
@@ -299,12 +299,12 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
           loopFamilyLeastArea B.family.metric (app j) u + ε / (K + 1) := by
         have h := hjAg u ⟨le_trans hs.1 hu.1, hu.2⟩
         rw [abs_lt] at h
-        linarith [h.1]
+        linarith only [h.1]
       have hAs : loopFamilyLeastArea B.family.metric (app j) s ≤
           loopFamilyLeastArea B.family.metric γ s + ε / (K + 1) := by
         have h := hjAg s hs
         rw [abs_lt] at h
-        linarith [h.2]
+        linarith only [h.2]
       have hIntj : (∫ v in s..u, areaIntegratingFactor B.family s v *
             (-2 * Real.pi +
               (curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v)) ≤
@@ -368,7 +368,7 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
               refine mul_le_mul_of_nonneg_left ?_ (le_of_lt (Real.exp_pos _))
               have h := hjFg v hvab
               rw [abs_lt] at h
-              linarith [h.2]
+              linarith only [h.2]
             have h2 : areaIntegratingFactor B.family s v * (ε / (K + 1)) ≤
                 Mb * (ε / (K + 1)) :=
               mul_le_mul_of_nonneg_right (hφle v hvab) hε'.le
@@ -382,13 +382,13 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
                   ((curveOfLoopFamily (app j)).areaError B.family.metric (Icc a b) v -
                     (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) := by
               ring
-            linarith [h1, h2, h3.le, h3.ge]
+            exact h3.le.trans (h1.trans h2)
         have hMbc : (∫ _v in s..u, Mb * (ε / (K + 1))) =
             (ε / (K + 1)) * (Mb * (u - s)) := by
           rw [intervalIntegral.integral_const, smul_eq_mul]
           ring
         rw [hMbc] at hmono
-        linarith [hmono]
+        exact add_le_add le_rfl hmono
       have hodej := hode j s hs u hu
       have hstep1 : areaIntegratingFactor B.family s u *
             loopFamilyLeastArea B.family.metric γ u ≤
@@ -407,7 +407,7 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
         have h3 : areaIntegratingFactor B.family s u * (ε / (K + 1)) ≤
             Mb * (ε / (K + 1)) :=
           mul_le_mul_of_nonneg_right (hφle u ⟨le_trans hs.1 hu.1, hu.2⟩) hε'.le
-        linarith [h1, h2.le, h2.ge, h3]
+        exact h1.trans (h2.le.trans (add_le_add le_rfl h3))
       have hstep2 : areaIntegratingFactor B.family s u *
             loopFamilyLeastArea B.family.metric (app j) u ≤
           loopFamilyLeastArea B.family.metric γ s +
@@ -415,7 +415,7 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
               (-2 * Real.pi +
                 (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) +
             (ε / (K + 1)) * (Mb * (u - s)) + ε / (K + 1) := by
-        linarith [hodej, hIntj, hAs]
+        linarith only [hodej, hIntj, hAs]
       have hsum : Mb * (ε / (K + 1)) + (ε / (K + 1)) * (Mb * (u - s)) + ε / (K + 1) =
           (ε / (K + 1)) * K := by rw [hKdef]; ring
       have hcombine : areaIntegratingFactor B.family s u *
@@ -425,7 +425,7 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
               (-2 * Real.pi +
                 (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)) +
             (Mb * (ε / (K + 1)) + (ε / (K + 1)) * (Mb * (u - s)) + ε / (K + 1)) := by
-        linarith [hstep1, hstep2]
+        linarith only [hstep1, hstep2]
       rw [hsum] at hcombine
       have hKε' : (ε / (K + 1)) * K ≤ ε := by rw [mul_comm]; exact hKε
       exact hcombine.trans (add_le_add le_rfl hKε')
@@ -435,11 +435,11 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     intro τ
     rw [Metric.continuousAt_iff]
     intro ε hε
-    obtain ⟨j₀, hj₀⟩ := hAconv (ε / 3) (by linarith)
+    obtain ⟨j₀, hj₀⟩ := hAconv (ε / 3) (by linarith only [hε])
     have hcontj : ContinuousAt
         (fun t : Icc a b => loopFamilyLeastArea B.family.metric (app j₀) t) τ :=
       (continuousOn_iff_continuous_domRestrict.mp (hAj j₀)).continuousAt
-    obtain ⟨δ, hδpos, hδ⟩ := Metric.continuousAt_iff.mp hcontj (ε / 3) (by linarith)
+    obtain ⟨δ, hδpos, hδ⟩ := Metric.continuousAt_iff.mp hcontj (ε / 3) (by linarith only [hε])
     refine ⟨δ, hδpos, fun t ht => ?_⟩
     have h1 := hδ ht
     have h2 := hj₀ j₀ le_rfl t t.2
@@ -447,7 +447,7 @@ theorem rfs_csf_immersed_area_of_embedded_area_of_generic_curves
     rw [Real.dist_eq] at h1 ⊢
     simp only [Set.domRestrict_apply] at ⊢
     rw [abs_lt] at h1 h2 h3 ⊢
-    constructor <;> linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2]
+    constructor <;> linarith only [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2]
   exact rfs_csf_immersed_area_of_continuousOn_leastArea_of_window (I := I) (M := M) B γ
     hγ hi hA hwindow
 

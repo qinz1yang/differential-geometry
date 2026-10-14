@@ -134,14 +134,14 @@ theorem low_grid_int
             ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2) := hx
         _ ≤ Cpt ^ 2 * A ^ 2 :=
           mul_le_mul_of_nonneg_left hsub (sq_nonneg Cpt)
-        _ = Lam ^ 2 := by simp only [Lam]; ring
+        _ = Lam ^ 2 := (mul_pow Cpt A 2).symm
     have hsingle : ‖iteratedCovGrad (I := I) g 0 2 k P‖ ^ 2 ≤ A ^ 2 := by
       have hmem : k ∈ Finset.range (a + 1) := Finset.mem_range.mpr (by omega)
       exact (Finset.single_le_sum
         (f := fun j : ℕ => ‖iteratedCovGrad (I := I) g 0 2 j P‖ ^ 2)
         (fun j _ => sq_nonneg _) hmem).trans hPjet
-    have htop : ‖iteratedCovGrad (I := I) g 0 2 k P‖ ≤ A := by
-      nlinarith [norm_nonneg (iteratedCovGrad (I := I) g 0 2 k P)]
+    have htop : ‖iteratedCovGrad (I := I) g 0 2 k P‖ ≤ A :=
+      (sq_le_sq₀ (norm_nonneg _) hA).mp hsingle
     have hGNspec := (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
         (I := I) (M := M) g 0 2 k hk1).choose_spec.2
     have hGNP : ∀ j : ℕ, 0 < j → j < k →

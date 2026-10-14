@@ -93,17 +93,7 @@ private lemma contMDiff_zero_section :
       (fun x => TotalSpace.mk' (EM [⋀^Fin k]→L[ℝ] ℝ) x (0 : Bundle.continuousAlternatingMap ℝ
         (Fin k) EM
         (TangentSpace IM) ℝ (Bundle.Trivial M ℝ) x)) := by
-  intro x₀
-  let e := trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀
-  rw [Bundle.Trivialization.contMDiffAt_section_iff e
-    (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀)]
-  refine (contMDiffAt_const (c := (0 : EM [⋀^Fin k]→L[ℝ] ℝ))).congr_of_eventuallyEq ?_
-  exact eventually_of_mem (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt (EM
-    [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀))
-    (fun x hx => (e.linear ℝ hx).map_zero)
+  apply Bundle.contMDiff_zeroSection
 
 instance instZero : Zero (DifferentialForm IM M k) :=
   ⟨⟨fun _ => 0, contMDiff_zero_section (IM := IM) (M := M) (k := k)⟩⟩

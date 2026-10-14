@@ -208,11 +208,12 @@ theorem simplexSign_pair_cancel (o : TangentOrientationSection M)
       rw [Function.comp_apply, spaceLift_of_mem h (hΦm hy) (hΦm hwW),
         spaceLift_of_mem h hy₀ (simplexParam_mapsTo_space r hSK hS4 hwV)]
       exact congrArg h (Subtype.ext hw)
-    rw [orientedParity_congr hWo hGc hGi hVo hHc hHi hz hBz hcongr]
-    exact orientedParity_comp_affineEquiv isOpen_openStdSimplex3 hFc hFi B hVo hHc hHi hm
-      ⟨z, hBz⟩
-  have hconst := orientedParity_eq_of_isPreconnected (o := o) hWo hGc hGi hWc subset_rfl hy hy'
-  rw [key hsK hs4 A hy hAy hev, key hs'K hs'4 A' hy' hAy' hev'] at hconst
+    exact (orientedParity_congr hWo hGc hGi hVo hHc hHi hz hBz hcongr).trans
+      (orientedParity_comp_affineEquiv isOpen_openStdSimplex3 hFc hFi B hVo hHc hHi hm
+        ⟨z, hBz⟩)
+  have hconst := (key hsK hs4 A hy hAy hev).symm.trans
+    ((orientedParity_eq_of_isPreconnected (o := o) hWo hGc hGi hWc subset_rfl hy hy').trans
+      (key hs'K hs'4 A' hy' hAy' hev'))
   rw [detSign_eq_parSign, detSign_eq_parSign] at hsign
   rw [simplexSign_eq_at o h r hsK hs4 hAy, simplexSign_eq_at o h r hs'K hs'4 hAy']
   set a := simplexParity o h r hsK hs4 ⟨A y, hAy⟩
@@ -220,6 +221,9 @@ theorem simplexSign_pair_cancel (o : TangentOrientationSection M)
   set b : ZMod 2 := if 0 < LinearMap.det (A.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1
   set b' : ZMod 2 :=
     if 0 < LinearMap.det (A'.linear : ThreeSpace →ₗ[ℝ] ThreeSpace) then 0 else 1
+  change a + b = a' + b' at hconst
+  change parSign b * simplexBoundaryCoefficient r s t +
+    parSign b' * simplexBoundaryCoefficient r s' t = 0 at hsign
   have ha : parSign a = parSign (a + b) * parSign b := by
     rw [parSign_add, mul_assoc, parSign_mul_self, mul_one]
   have ha' : parSign a' = parSign (a' + b') * parSign b' := by

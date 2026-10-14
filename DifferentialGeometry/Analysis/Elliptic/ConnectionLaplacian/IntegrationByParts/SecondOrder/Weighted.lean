@@ -156,15 +156,9 @@ theorem integral_weighted_secondOrder_combined_eq_neg_weightDeriv
                 (loweredCovDerivAlongVF (I := I) (M := M) g 0 2 v B x))) := by
     intro x
     rw [hY_def, tangentSectionAction_smoothSmul (I := I) ρ hρ B f x]
-    congr 1
-    rw [hf_def]
-    have hLeibniz := tangentSectionAction_tensorInnerScalar
-      (I := I) (M := M) g 0 2 W v B x
-    rw [hLeibniz]
-    rw [show loweredCovDerivAt (I := I) (M := M) g 0 2 W x (B x) =
-          loweredCovDerivAlongVF (I := I) (M := M) g 0 2 W B x from rfl]
-    rw [show loweredCovDerivAt (I := I) (M := M) g 0 2 v x (B x) =
-          loweredCovDerivAlongVF (I := I) (M := M) g 0 2 v B x from rfl]
+    exact congrArg (fun z : ℝ => ρ x * z)
+      (tangentSectionAction_tensorInnerScalar
+        (I := I) (M := M) g 0 2 W v B x)
   have hRHS_pt : ∀ x : M,
       f x * divergenceG (I := I) g Y x =
         ρ x * (f x * divergenceG (I := I) g B x) +
@@ -208,30 +202,21 @@ theorem integral_weighted_secondOrder_combined_eq_neg_weightDeriv
           ρ x * (f x * divergenceG (I := I) g B x) := by
     intro x
     rw [hLHS_pt x]
-    ring
-  rw [show (fun x : M => ρ x * (covariantTensorInnerPointwise (I := I) (M := M) (0 + 2) g x
-            (Tensor0SSpace.toModel
-              (loweredCovDerivAlongVF (I := I) (M := M) g 0 2 W B x))
-            (Tensor0SSpace.toModel
-              (liftedTensorSection (I := I) (M := M) g 0 2 v x))
-          + covariantTensorInnerPointwise (I := I) (M := M) (0 + 2) g x
-            (Tensor0SSpace.toModel
-              (liftedTensorSection (I := I) (M := M) g 0 2 W x))
-            (Tensor0SSpace.toModel
-              (loweredCovDerivAlongVF (I := I) (M := M) g 0 2 v B x))
-          + tensorInnerScalar (I := I) (M := M) g 0 2 W v x
-            * divergenceG (I := I) g B x)) =
-      (fun x : M => tangentSectionAction (I := I) Y f x +
-          ρ x * (f x * divergenceG (I := I) g B x)) from
-    funext (fun x => hgoal_pt x)]
+    exact mul_add _ _ _
   have h_int_act : Integrable (tangentSectionAction (I := I) Y f)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
     Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g (tangentSectionAction_contMDiff (I := I) Y hf_smooth).continuous
       (HasCompactSupport.of_compactSpace _)
-  rw [integral_add h_int_act h_int_a]
-  rw [hIBP]
-  ring
+  calc
+    _ = ∫ x, tangentSectionAction (I := I) Y f x +
+          ρ x * (f x * divergenceG (I := I) g B x)
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
+      integral_congr_ae (Filter.Eventually.of_forall hgoal_pt)
+    _ = -∫ x, f x * tangentSectionAction (I := I) B ρ x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+      rw [integral_add h_int_act h_int_a, hIBP,
+        add_right_comm, neg_add_cancel, zero_add]
 
 end Elliptic
 end Analysis

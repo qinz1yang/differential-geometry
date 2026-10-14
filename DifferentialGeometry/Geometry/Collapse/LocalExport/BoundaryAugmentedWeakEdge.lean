@@ -136,49 +136,63 @@ theorem mem_edgeBDomain_of_BAUGA (hΔ : 0 < Δ) {j x : X} (hjx : F.edgeB.cutoff_
   rw [mem_ball]
   linarith
 
+omit [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] in
+private theorem contMDiff_edgeMarker_of_height_BAUGA
+    {height cutoffSum : X → ℝ} {scale : ℝ} (hscale : 0 < scale)
+    (hheight : Continuous height)
+    (hsum : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ cutoffSum)
+    (hheight_smooth : ∀ x, 1 / 2 ≤ cutoffSum x → scale / 5 ≤ height x →
+      height x ≤ 9 * scale → ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ height x) :
+    ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
+      (fun x => cgpEdgeH (height x / scale) *
+        cfsRamp lc87EdgeTransition (1 / 2) 1 (cutoffSum x)) := by
+  intro x
+  by_cases hx : cutoffSum x < 1 / 2
+  · have h0 : (fun y => cgpEdgeH (height y / scale) *
+        cfsRamp lc87EdgeTransition (1 / 2) 1 (cutoffSum y)) =ᶠ[𝓝 x] fun _ => 0 := by
+      filter_upwards [hsum.continuous.continuousAt.eventually (gt_mem_nhds hx)] with y hy
+      rw [cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy)
+        (by norm_num) hy.le, mul_zero]
+    exact contMDiffAt_const.congr_of_eventuallyEq h0
+  have hx' : 1 / 2 ≤ cutoffSum x := not_lt.mp hx
+  have hcont : Continuous fun y => height y / scale := hheight.div_const scale
+  by_cases hlow : height x / scale < 1 / 5
+  · have h0 : (fun y => cgpEdgeH (height y / scale) *
+        cfsRamp lc87EdgeTransition (1 / 2) 1 (cutoffSum y)) =ᶠ[𝓝 x] fun _ => 0 := by
+      filter_upwards [hcont.continuousAt.eventually (gt_mem_nhds hlow)] with y hy
+      rw [cgpEdgeH_eq_zero_of_le hy.le, zero_mul]
+    exact contMDiffAt_const.congr_of_eventuallyEq h0
+  by_cases hhigh : 9 < height x / scale
+  · have h0 : (fun y => cgpEdgeH (height y / scale) *
+        cfsRamp lc87EdgeTransition (1 / 2) 1 (cutoffSum y)) =ᶠ[𝓝 x] fun _ => 0 := by
+      filter_upwards [hcont.continuousAt.eventually (lt_mem_nhds hhigh)] with y hy
+      rw [cgpEdgeH_eq_zero_of_ge hy.le, zero_mul]
+    exact contMDiffAt_const.congr_of_eventuallyEq h0
+  have h1 : scale / 5 ≤ height x := by
+    simpa only [div_eq_mul_inv, one_mul, mul_comm] using
+      (le_div_iff₀ hscale).mp (not_lt.mp hlow)
+  have h2 : height x ≤ 9 * scale := (div_le_iff₀ hscale).mp (not_lt.mp hhigh)
+  have hH := hheight_smooth x hx' h1 h2
+  have hA : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
+      (fun y => cgpEdgeH (height y / scale)) x :=
+    (cgpEdgeH_contDiff.comp (contDiff_id.div_const scale)).contMDiff.contMDiffAt.comp x hH
+  have hB : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
+      (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (cutoffSum y)) x :=
+    (contDiff_cfsRamp lc87EdgeTransition_contDiff _ _).contMDiff.contMDiffAt.comp x (hsum x)
+  exact hA.mul hB
+
 /-- The `E'` marker `z_{E'}` is smooth on the carrier. -/
 theorem contMDiff_edgeBMarker_BAUGA (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ F.edgeBMarker_BAUGA := by
-  have hsum := F.contMDiff_edgeBSum_BAUGA hΛ hΔ hμ hτ hΔΛ
-  have hht := F.continuous_edgeBHeight_BAUGA
-  intro x
-  by_cases hx : F.edgeBSum_BAUGA x < 1 / 2
-  · have h0 : F.edgeBMarker_BAUGA =ᶠ[𝓝 x] fun _ => 0 := by
-      filter_upwards [hsum.continuous.continuousAt.eventually (gt_mem_nhds hx)] with y hy
-      rw [edgeBMarker_BAUGA, cfsRamp_eq_zero (fun y hy => lc87EdgeTransition_eq_zero hy)
-        (by norm_num) hy.le, mul_zero]
-    exact contMDiffAt_const.congr_of_eventuallyEq h0
-  rw [not_lt] at hx
+  refine contMDiff_edgeMarker_of_height_BAUGA
+    (height := F.edgeBHeight_BAUGA) (cutoffSum := F.edgeBSum_BAUGA)
+    hΔ F.continuous_edgeBHeight_BAUGA
+    (F.contMDiff_edgeBSum_BAUGA hΛ hΔ hμ hτ hΔΛ) ?_
+  intro x hx h1 h2
   obtain ⟨j, -, hjx⟩ := F.exists_edgeB_cutoff_ne_zero_of_half_le_BAUGA hx
-  have hcont : Continuous fun y => F.edgeBHeight_BAUGA y / Δ := hht.div_const Δ
-  by_cases hlow : F.edgeBHeight_BAUGA x / Δ < 1 / 5
-  · have h0 : F.edgeBMarker_BAUGA =ᶠ[𝓝 x] fun _ => 0 := by
-      filter_upwards [hcont.continuousAt.eventually (gt_mem_nhds hlow)] with y hy
-      rw [edgeBMarker_BAUGA, cgpEdgeH_eq_zero_of_le hy.le, zero_mul]
-    exact contMDiffAt_const.congr_of_eventuallyEq h0
-  by_cases hhigh : 9 < F.edgeBHeight_BAUGA x / Δ
-  · have h0 : F.edgeBMarker_BAUGA =ᶠ[𝓝 x] fun _ => 0 := by
-      filter_upwards [hcont.continuousAt.eventually (lt_mem_nhds hhigh)] with y hy
-      rw [edgeBMarker_BAUGA, cgpEdgeH_eq_zero_of_ge hy.le, zero_mul]
-    exact contMDiffAt_const.congr_of_eventuallyEq h0
-  rw [not_lt] at hlow hhigh
-  have h1 : Δ / 5 ≤ F.edgeBHeight_BAUGA x := by
-    rw [le_div_iff₀ hΔ] at hlow
-    linarith
-  have h2 : F.edgeBHeight_BAUGA x ≤ 9 * Δ := by
-    rw [div_le_iff₀ hΔ] at hhigh
-    linarith
   obtain ⟨k, hk, hxk, hck, hk1, hk2⟩ := F.mem_edgeBDomain_of_BAUGA hΔ hjx h1 h2
-  have hH : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ F.edgeBHeight_BAUGA x :=
-    F.edgeB.contMDiffAt_height_of_collar_BAUGA hk hxk hck.le hk1.le hk2.le
-  have hA : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
-      (fun y => cgpEdgeH (F.edgeBHeight_BAUGA y / Δ)) x :=
-    (cgpEdgeH_contDiff.comp (contDiff_id.div_const Δ)).contMDiff.contMDiffAt.comp x hH
-  have hB : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞
-      (fun y => cfsRamp lc87EdgeTransition (1 / 2) 1 (F.edgeBSum_BAUGA y)) x :=
-    (contDiff_cfsRamp lc87EdgeTransition_contDiff _ _).contMDiff.contMDiffAt.comp x (hsum x)
-  exact hA.mul hB
+  exact F.edgeB.contMDiffAt_height_of_collar_BAUGA hk hxk hck.le hk1.le hk2.le
 
 /-- Where `z_{E'}` is nonzero: `Δ/5 ≤ t_B ≤ 9Δ` and the `edgeB` cutoff sum is `≥ 1/2`. -/
 theorem edgeBMarker_ne_zero_BAUGA (hΔ : 0 < Δ) {x : X} (hx : F.edgeBMarker_BAUGA x ≠ 0) :

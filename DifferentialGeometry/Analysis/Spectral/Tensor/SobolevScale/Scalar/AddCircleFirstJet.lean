@@ -78,8 +78,6 @@ theorem firstJetHs_comp_tensorHsInclusion
   intro j
   cases j with
   | inl i =>
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.piLpMap_apply,
-      firstJetHs_inl]
     apply TensorHs.ext
     rfl
   | inr i => exact parameterDerivativeHs_tensorHsInclusion g h (u i)

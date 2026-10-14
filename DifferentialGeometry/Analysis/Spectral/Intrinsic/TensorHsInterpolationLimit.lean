@@ -241,30 +241,30 @@ theorem tendsto_of_coeff
     rw [Real.sqrt_sq (hnn n)]
   rw [Metric.tendsto_atTop]
   intro ε hε
-  have hexp : σ' - σ'' < 0 := by linarith
+  have hexp : σ' - σ'' < 0 := sub_neg.mpr hσ'σ''
   obtain ⟨Λ, hΛgt1, hΛtail⟩ :
       ∃ Λ : ℝ, 1 < Λ ∧ Λ ^ (σ' - σ'') * C ^ 2 < ε / 2 := by
     set δ : ℝ := (ε / 2) / (C ^ 2 + 1) with hδ_def
-    have hδ_pos : 0 < δ := by
-      have : (0 : ℝ) < C ^ 2 + 1 := by positivity
-      rw [hδ_def]; positivity
+    have hdenom : (0 : ℝ) < C ^ 2 + 1 :=
+      add_pos_of_nonneg_of_pos (sq_nonneg C) zero_lt_one
+    have hδ_pos : 0 < δ := div_pos (half_pos hε) hdenom
     have htend : Tendsto (fun x : ℝ => x ^ (σ' - σ'')) atTop (𝓝 0) := by
-      have h := tendsto_rpow_neg_atTop (y := σ'' - σ') (by linarith)
-      rwa [show -(σ'' - σ') = σ' - σ'' by ring] at h
+      have h := tendsto_rpow_neg_atTop (y := σ'' - σ') (sub_pos.mpr hσ'σ'')
+      rwa [neg_sub] at h
     have hev : ∀ᶠ x : ℝ in atTop, x ^ (σ' - σ'') < δ :=
       htend.eventually_lt_const hδ_pos
     obtain ⟨Λ, hΛ1, hΛδ⟩ := ((eventually_gt_atTop 1).and hev).exists
     refine ⟨Λ, hΛ1, ?_⟩
-    have hΛδ_nn : 0 ≤ Λ ^ (σ' - σ'') := Real.rpow_nonneg (by linarith) _
     have hCsq_nn : 0 ≤ C ^ 2 := sq_nonneg C
     have h1 : Λ ^ (σ' - σ'') * C ^ 2 ≤ δ * C ^ 2 :=
       mul_le_mul_of_nonneg_right hΛδ.le hCsq_nn
     have h2 : δ * C ^ 2 < ε / 2 := by
-      rw [hδ_def]
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity : (0 : ℝ) < C ^ 2 + 1)]
-      have hεpos : 0 < ε / 2 := by linarith
-      nlinarith [hεpos, hCsq_nn]
-    linarith
+      calc
+        δ * C ^ 2 < δ * (C ^ 2 + 1) :=
+          mul_lt_mul_of_pos_left (lt_add_of_pos_right _ zero_lt_one) hδ_pos
+        _ = ε / 2 := by rw [hδ_def, div_mul_cancel₀ _ (ne_of_gt hdenom)]
+    exact lt_of_le_of_lt h1 h2
+  have hΛnn : 0 ≤ Λ := zero_le_one.trans hΛgt1.le
   set F : Finset ι :=
     (tensorEigenIdx_one_add_lambda_lt_finite (I := I) (M := M) g r s Λ).toFinset
     with hF_def
@@ -282,12 +282,11 @@ theorem tendsto_of_coeff
     have hsplit : tensorSobolevWeight (I := I) (M := M) i σ' =
         tensorSobolevWeight (I := I) (M := M) i (σ' - σ'') *
           tensorSobolevWeight (I := I) (M := M) i σ'' := by
-      rw [← TensorHs.tensorSobolevWeight_add (I := I) (M := M)]
-      congr 1; ring
+      rw [← TensorHs.tensorSobolevWeight_add (I := I) (M := M), sub_add_cancel]
     have hratio : tensorSobolevWeight (I := I) (M := M) i (σ' - σ'') ≤
         Λ ^ (σ' - σ'') := by
       unfold tensorSobolevWeight
-      exact Real.rpow_le_rpow_of_nonpos (by linarith) hΛle hexp.le
+      exact Real.rpow_le_rpow_of_nonpos (zero_lt_one.trans hΛgt1) hΛle hexp.le
     have hw''_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ'' :=
       tensorSobolevWeight_nonneg (I := I) (M := M) i σ''
     have hcoeff_nn : 0 ≤ ((d n).coeff i) ^ 2 := sq_nonneg _
@@ -295,10 +294,10 @@ theorem tendsto_of_coeff
       tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2
           = tensorSobolevWeight (I := I) (M := M) i (σ' - σ'') *
               (tensorSobolevWeight (I := I) (M := M) i σ'' * ((d n).coeff i) ^ 2) := by
-            rw [hsplit]; ring
+            rw [hsplit, mul_assoc]
       _ ≤ Λ ^ (σ' - σ'') *
               (tensorSobolevWeight (I := I) (M := M) i σ'' * ((d n).coeff i) ^ 2) :=
-            mul_le_mul_of_nonneg_right hratio (by positivity)
+            mul_le_mul_of_nonneg_right hratio (mul_nonneg hw''_nn hcoeff_nn)
   have htail : ∀ n,
       ∑' i : { i : ι // i ∉ F },
           tensorSobolevWeight (I := I) (M := M) (i : ι) σ' * ((d n).coeff i) ^ 2 ≤
@@ -327,18 +326,18 @@ theorem tendsto_of_coeff
       _ ≤ Λ ^ (σ' - σ'') *
             ∑' i : ι, tensorSobolevWeight (I := I) (M := M) i σ'' *
               ((d n).coeff i) ^ 2 := by
-            apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg (by linarith) _)
+            apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg hΛnn _)
             refine ((d n).weighted_summable.subtype _).tsum_le_tsum_of_inj
               Subtype.val Subtype.val_injective (fun i _ => ?_) (fun i => le_refl _)
               (d n).weighted_summable
             have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) i σ'' :=
               tensorSobolevWeight_nonneg (I := I) (M := M) i σ''
-            positivity
+            exact mul_nonneg hw (sq_nonneg _)
       _ ≤ Λ ^ (σ' - σ'') * C ^ 2 := by
             rw [hmass'' n]
-            apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg (by linarith) _)
-            have hnn : (0 : ℝ) ≤ ‖d n‖ := norm_nonneg _
-            nlinarith [hCbd n, hnn, hC]
+            apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg hΛnn _)
+            simpa only [pow_two] using
+              mul_le_mul (hCbd n) (hCbd n) (norm_nonneg _) hC
   have hfin0 : Tendsto (fun n =>
       ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2)
       atTop (𝓝 0) := by
@@ -348,12 +347,12 @@ theorem tendsto_of_coeff
       (fun i _ => by
         have hc : Tendsto (fun n => ((d n).coeff i) ^ 2) atTop (𝓝 (0 ^ 2)) :=
           (hcoeff0 i).pow 2
-        rw [show (0 : ℝ) ^ 2 = 0 by ring] at hc
+        rw [zero_pow (by decide : (2 : ℕ) ≠ 0)] at hc
         have := hc.const_mul (tensorSobolevWeight (I := I) (M := M) i σ')
-        simpa using this)
-    simpa using h
+        simpa only [mul_zero] using this)
+    simpa only [Finset.sum_const_zero] using h
   rw [Metric.tendsto_atTop] at hfin0
-  obtain ⟨N, hN⟩ := hfin0 (ε / 2) (by linarith)
+  obtain ⟨N, hN⟩ := hfin0 (ε / 2) (half_pos hε)
   refine ⟨N, fun n hn => ?_⟩
   have hsplit_sum :
       ∑' i : ι, tensorSobolevWeight (I := I) (M := M) i σ' * ((d n).coeff i) ^ 2 =
@@ -375,7 +374,7 @@ theorem tendsto_of_coeff
   have hbound : ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       hσ'σ''.le (d n)‖ ^ 2 < ε := by
     rw [hnormsq n, hsplit_sum]
-    linarith
+    exact (add_lt_add hfin_lt htail_lt).trans_eq (add_halves ε)
   rw [Real.dist_eq, sub_zero]
   have hnn : 0 ≤ ‖tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
       hσ'σ''.le (d n)‖ ^ 2 := sq_nonneg _

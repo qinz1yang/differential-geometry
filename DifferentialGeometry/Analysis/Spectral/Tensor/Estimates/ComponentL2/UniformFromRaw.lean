@@ -156,11 +156,13 @@ theorem l2_le_of_raw_sum
       ∑ _Jdx : Fin c → Fin (Module.finrank ℝ E), (1 : ℝ)
   have hQ : 0 ≤ Q := by
     dsimp [Q]
-    positivity
+    exact Finset.sum_nonneg fun _ _ =>
+      Finset.sum_nonneg fun _ _ => zero_le_one
   let K : ℝ := Cmax * Q * B ^ 2 * (N : ℝ)
   have hK : 0 ≤ K := by
     dsimp [K]
-    positivity
+    exact mul_nonneg (mul_nonneg (mul_nonneg hCmax hQ) (sq_nonneg B))
+      (Nat.cast_nonneg N)
   let C : ℝ := Real.sqrt K
   refine ⟨C, Real.sqrt_nonneg _, ?_⟩
   intro T S hraw
@@ -176,10 +178,10 @@ theorem l2_le_of_raw_sum
       intro α hα
       have hle := hcon α hα
       have hnn := (chartAtlasPOU I M).nonneg α x
-      linarith
+      exact le_antisymm hle hnn
     change ∑ α ∈ Sf, ((chartAtlasPOU I M) α : C^∞⟮I, M; ℝ⟯) x = 1 at hsum
     rw [Finset.sum_congr rfl hzero, Finset.sum_const_zero] at hsum
-    exact absurd hsum (by norm_num)
+    exact zero_ne_one hsum
   obtain ⟨α, hα, hαpos⟩ := hexists
   have hx_tsupp : x ∈ tsupport
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
@@ -209,7 +211,7 @@ theorem l2_le_of_raw_sum
               ∑ _Jdx : Fin c → Fin (Module.finrank ℝ E), (B * A) ^ 2 := by
         refine Finset.sum_le_sum fun Idx _ => ?_
         refine Finset.sum_le_sum fun Jdx _ => ?_
-        have habs := hraw α (by simpa [Sf] using hα) x hx_tsupp Idx Jdx
+        have habs := hraw α hα x hx_tsupp Idx Jdx
         rw [← hA_def] at habs
         have hsquare :
             |tensorChartComponentRaw (I := I) (M := M)
@@ -218,8 +220,7 @@ theorem l2_le_of_raw_sum
         simpa only [sq_abs] using hsquare
       _ = Q * (B * A) ^ 2 := by
         dsimp [Q]
-        simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-        ring
+        simp only [Finset.sum_mul, one_mul]
   have hpoint :
       riemannianFiberNormSq (I := I) (M := M) g 0 c x (S.toSection x) ≤
         Cmax * Q * (B * A) ^ 2 := by
@@ -235,7 +236,8 @@ theorem l2_le_of_raw_sum
         mul_le_mul_of_nonneg_left hraw_sq (hCα_nn α hα)
       _ ≤ Cmax * (Q * (B * A) ^ 2) :=
         mul_le_mul_of_nonneg_right hCα_le (mul_nonneg hQ (sq_nonneg _))
-      _ = Cmax * Q * (B * A) ^ 2 := by ring
+      _ = Cmax * Q * (B * A) ^ 2 :=
+        (mul_assoc Cmax Q ((B * A) ^ 2)).symm
   have hA_sq : A ^ 2 ≤ (N : ℝ) *
       ∑ i ∈ Finset.range N,
         riemannianFiberNormSq (I := I) (M := M)
@@ -250,11 +252,13 @@ theorem l2_le_of_raw_sum
     refine Finset.sum_congr rfl fun i _ => ?_
     exact Real.sq_sqrt (riemannianFiberNormSq_nonneg
       (I := I) (M := M) g 0 (v i) x _)
-  have hcoef : 0 ≤ Cmax * Q * B ^ 2 := by positivity
+  have hcoef : 0 ≤ Cmax * Q * B ^ 2 :=
+    mul_nonneg (mul_nonneg hCmax hQ) (sq_nonneg B)
   calc
     riemannianFiberNormSq (I := I) (M := M) g 0 c x (S.toSection x)
         ≤ Cmax * Q * (B * A) ^ 2 := hpoint
-    _ = (Cmax * Q * B ^ 2) * A ^ 2 := by ring
+    _ = (Cmax * Q * B ^ 2) * A ^ 2 := by
+      rw [mul_pow, ← mul_assoc]
     _ ≤ (Cmax * Q * B ^ 2) * ((N : ℝ) *
           ∑ i ∈ Finset.range N,
             riemannianFiberNormSq (I := I) (M := M)
@@ -264,7 +268,7 @@ theorem l2_le_of_raw_sum
           riemannianFiberNormSq (I := I) (M := M)
             g 0 (v i) x ((T i).toSection x) := by
       dsimp [K]
-      ring
+      simp only [mul_assoc]
     _ = C ^ 2 * ∑ i ∈ Finset.range N,
           riemannianFiberNormSq (I := I) (M := M)
             g 0 (v i) x ((T i).toSection x) := by

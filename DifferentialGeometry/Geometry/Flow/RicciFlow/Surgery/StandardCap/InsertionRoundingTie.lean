@@ -75,11 +75,14 @@ theorem insertedPullbackMetric_metricCovDeriv_at_height_zero {A B η : ℝ}
       isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)⟩
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC W.isOpen)
-  let h₀ := h.restrictOpenOfSubset (collar_subset hAB)
-  let r := conformalMetricOfContDiff h₀
-    (fun y : insertionCylinder A B => conformalFactor y.val.2)
-    (contDiff_conformalFactor.contMDiff.comp
-      (contMDiff_snd.comp (contMDiff_subtype_val (I := IC) (U := insertionCylinder A B))))
+  let h₀ : SmoothRiemannianMetric IC (insertionCylinder A B) :=
+    h.restrictOpenOfSubset (collar_subset hAB)
+  have hf : ContMDiff IC 𝓘(ℝ) ∞
+      (fun y : insertionCylinder A B => conformalFactor y.val.2) :=
+    contDiff_conformalFactor.contMDiff.comp
+      (contMDiff_snd.comp (contMDiff_subtype_val (I := IC) (U := insertionCylinder A B)))
+  let r : SmoothRiemannianMetric IC (insertionCylinder A B) :=
+    conformalMetricOfContDiff h₀ (fun y : insertionCylinder A B => conformalFactor y.val.2) hf
   have hW : q ∈ W := by change -5 * A / 4 < q.val.2; rw [hq]; linarith
   have heq : ∀ y : insertionCylinder A B, y ∈ W →
       ∀ v w : TangentSpace IC y,
@@ -88,9 +91,9 @@ theorem insertedPullbackMetric_metricCovDeriv_at_height_zero {A B η : ℝ}
     rw [conformalMetricOfContDiff_inner]
     exact insertedPullbackMetric_rounded_inner hA hAB hη h y (show -5 * A / 4 ≤ y.val.2 from (show -5 * A / 4 < y.val.2 from hy).le) v w
   have hjet : metricCovDeriv (insertedPullbackMetric hA hAB hη h) gRef m q =
-      metricCovDeriv r gRef m q := by
-    ext slots
-    exact metricCovDeriv_eq_of_eqOn _ _ gRef W heq m ⟨q, hW⟩ slots
+      metricCovDeriv r gRef m q :=
+    DFunLike.ext _ _ (metricCovDeriv_eq_of_eqOn
+      (insertedPullbackMetric hA hAB hη h) r gRef W heq m ⟨q, hW⟩)
   exact hjet.trans (metricCovDeriv_conformalFactor_eq_at_height_zero
     (insertionCylinder A B) h₀ gRef q hq m)
 

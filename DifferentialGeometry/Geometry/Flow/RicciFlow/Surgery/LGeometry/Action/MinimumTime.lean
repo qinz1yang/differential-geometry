@@ -834,6 +834,57 @@ private theorem linear_le_inverse_cubic_barrier {c B C v b : ℝ}
 variable (H : ObservedHistory.{u}) {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
   [IsManifold ThreeModel ∞ X] [T2Space X]
 
+private theorem mapsTo_of_common_curve_stage_action_sublevels
+    (H : ObservedHistory.{u})
+    {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
+    [IsManifold ThreeModel ∞ X] [T2Space X]
+    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+    (f : (j : H.StageInterval first last) → X → (H.stage j.val).Carrier)
+    (hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j))
+    (hinj : ∀ j, Function.Injective (f j)) (K : Set X)
+    (hcross : ∀ (i : Fin H.eventCount) (hi : first ≤ i.castSucc) (hl : i.succ ≤ last), ∀ z : X,
+      (H.event i).RegularCrossing (f ⟨i.castSucc, hi, i.castSucc_le_succ.trans hl⟩ z)
+        (f ⟨i.succ, hi.trans i.castSucc_le_succ, hl⟩ z))
+    {T b L : ℝ} (hb : 0 ≤ b)
+    (hupper : T - (0 : ℝ) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
+    (hlower : T - b ^ 2 ∈ H.stageDomain first)
+    {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := X) D) (hS : IsSolutionOn S)
+    (htime : ∀ t ∈ Icc 0 b, T - t ^ 2 ∈ D.carrier)
+    (hmetric : ∀ j : H.StageInterval first last,
+      ∀ t ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val),
+      S.base.metric (T - t ^ 2) = localPullMetric (H.stageMetric j.val (T - t ^ 2)) (f j) (hf j))
+    (x : X)
+    (hconf : ∀ α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier,
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (α j)) →
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (α j)) volume
+        (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val)) →
+      α ⟨last, hle, le_rfl⟩ 0 = f ⟨last, hle, le_rfl⟩ x →
+      (∀ (k : Fin H.eventCount) (hk : first ≤ k.castSucc) (hl : k.succ ≤ last),
+        ∃ z : (H.event k).old,
+          z.val.val = α ⟨k.castSucc, hk, k.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (T - H.time k.succ)) ∧
+          (H.event k).oldOutput z = α ⟨k.succ, hk.trans k.castSucc_le_succ, hl⟩
+            (Real.sqrt (T - H.time k.succ))) →
+      (∑ j : H.StageInterval first last, H.stageRegularizedAction j.val T (α j)
+        (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val)) < L →
+      ∀ j : H.StageInterval first last, MapsTo (α j)
+        (Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val)) (f j '' K))
+    (α : ℝ → X) (hα : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α)
+    (hα0 : α 0 = x) (hαact : lRegularizedAction S T α 0 b < L) :
+    MapsTo α (Icc 0 b) K := by
+  obtain ⟨hint, hsum⟩ := H.intervalIntegrable_and_sum_stageRegularizedAction_of_common_curve
+    first last hle f hf S hS T le_rfl hb hupper hlower htime hmetric α hα
+  have hstay : ∀ j : H.StageInterval first last, MapsTo (f j ∘ α)
+      (Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T b j.val)) (f j '' K) :=
+    hconf (fun j => f j ∘ α) (fun j => ((hf j).contMDiff.of_le (by norm_num)).comp hα) hint
+      (by change f ⟨last, hle, le_rfl⟩ (α 0) = _; rw [hα0])
+      (fun k hk hl => by
+        obtain ⟨z, _, hz, hzg⟩ := hcross k hk hl (α (Real.sqrt (T - H.time k.succ)))
+        exact ⟨z, hz, hzg⟩)
+      (hsum.trans_lt hαact)
+  exact H.mapsTo_of_stage_projections_mem first last hle f hinj K le_rfl
+    (H.time_le_of_mem_stageDomain hlower) hupper.2 α hstay
+
 theorem exists_regularizedCost_spatial_minimum_of_compact_history_action_sublevels
     {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
@@ -919,29 +970,23 @@ theorem exists_regularizedCost_spatial_minimum_of_compact_history_action_subleve
       α 0 = x → lRegularizedAction S T α 0 b < 3 * b → MapsTo α (Icc 0 b) K := by
     intro b hb α hα hα0 hαact
     have hb0 : 0 < b := hb₀.trans_le hb.1
-    let fb := fun (j : H.StageInterval (firstTime b) last) =>
-      f ⟨j.val, (hfirstTime b).trans j.property.1, j.property.2⟩
-    let hfb := fun (j : H.StageInterval (firstTime b) last) =>
-      hf ⟨j.val, (hfirstTime b).trans j.property.1, j.property.2⟩
+    let fb : (j : H.StageInterval (firstTime b) last) → X → (H.stage j.val).Carrier :=
+      fun j => f ⟨j.val, (hfirstTime b).trans j.property.1, j.property.2⟩
+    let hfb : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fb j) :=
+      fun j => hf ⟨j.val, (hfirstTime b).trans j.property.1, j.property.2⟩
     have htimeb := hfirstClock b ⟨hb0.le, hb.2.le⟩
     have hend (j : Fin (H.eventCount + 1)) :
         H.regularizedStageEnd T b j ≤ H.regularizedStageEnd T v j :=
       H.regularizedStageEnd_monotoneOn T j hb0.le hv.le hb.2.le
-    obtain ⟨hint, hsum⟩ := H.intervalIntegrable_and_sum_stageRegularizedAction_of_common_curve
-      (firstTime b) last (hlastTime b) fb hfb S hS T le_rfl hb0.le hupperIcc htimeb
+    exact mapsTo_of_common_curve_stage_action_sublevels H (firstTime b) last (hlastTime b)
+      fb hfb (fun j => hinj _) K
+      (fun k hki hkl z => hcross k ((hfirstTime b).trans hki) hkl z)
+      hb0.le hupperIcc htimeb S hS
       (fun t ht => hJ (hclock t ⟨ht.1, ht.2.trans hb.2.le⟩))
       (fun j t ht => hmetric ⟨j.val, (hfirstTime b).trans j.property.1, j.property.2⟩ t
-        ⟨ht.1, ht.2.trans_le (hend j.val)⟩) α hα
-    have hstay := hconf (firstTime b) (hfirstTime b) (hlastTime b) b ⟨hb0, hb.2.le⟩ htimeb
-      (fun j => fb j ∘ α) (fun j => ((hfb j).contMDiff.of_le (by norm_num)).comp hα) hint
-      (by change f ⟨last, hle, le_rfl⟩ (α 0) = _; rw [hα0])
-      (fun k hki hkl => by
-        obtain ⟨z, _, hz, hzg⟩ := hcross k ((hfirstTime b).trans hki) hkl
-          (α (Real.sqrt (T - H.time k.succ)))
-        exact ⟨z, hz, hzg⟩)
-      (hsum.trans_lt hαact)
-    exact H.mapsTo_of_stage_projections_mem (firstTime b) last (hlastTime b) fb
-      (fun j => hinj _) K le_rfl (H.time_le_of_mem_stageDomain htimeb) hupperIcc.2 α hstay
+        ⟨ht.1, ht.2.trans_le (hend j.val)⟩) x
+      (hconf (firstTime b) (hfirstTime b) (hlastTime b) b ⟨hb0, hb.2.le⟩ htimeb)
+      α hα hα0 hαact
   have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by norm_num [ThreeSpace]
   obtain ⟨_, _, _, _, _, _, _, _, γ, hγ, hγ0, _, hγact⟩ :=
     exists_lRegularizedAction_lt_linear_at_carrier_endpoint_of_compact_action_sublevels

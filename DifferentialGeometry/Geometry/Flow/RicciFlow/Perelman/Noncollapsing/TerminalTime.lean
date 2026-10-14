@@ -41,7 +41,7 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
   have hVmeas : MeasurableSet V :=
     (isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist (S.base.metric t₀) x)
       continuous_const).measurableSet
-  have htI : t₀ ∈ Icc (t₀ - r ^ 2) t₀ := ⟨by nlinarith, le_rfl⟩
+  have htI : t₀ ∈ Icc (t₀ - r ^ 2) t₀ := ⟨sub_le_self _ (sq_nonneg r), le_rfl⟩
   have hkey : ∀ δ : ℝ, 0 < δ → δ ≤ 1 / 2 →
       0 < κ ∧ ENNReal.ofReal (κ * (Real.exp (-((n : ℝ) ^ 2 / r ^ 2 * (r ^ 2 * δ ^ 2))) *
         (r * (1 - δ))) ^ n * Real.exp (-((n : ℝ) ^ 3 / r ^ 2 * (r ^ 2 * δ ^ 2)))) ≤
@@ -49,10 +49,11 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
     intro δ hδ hδ2
     set s : ℝ := t₀ - r ^ 2 * δ ^ 2 with hsdef
     have hrδ : 0 < r ^ 2 * δ ^ 2 := by positivity
-    have hδ1 : δ ^ 2 ≤ 1 := by nlinarith
+    have hδ1 : δ ^ 2 ≤ 1 := by nlinarith only [hδ, hδ2]
     have hsI : s ∈ Icc (t₀ - r ^ 2) t₀ :=
-      ⟨by nlinarith [mul_le_of_le_one_right (sq_nonneg r) hδ1], by linarith⟩
-    have hsT : s < t₀ := by linarith
+      ⟨sub_le_sub_left (mul_le_of_le_one_right (sq_nonneg r) hδ1) t₀,
+        sub_le_self _ hrδ.le⟩
+    have hsT : s < t₀ := sub_lt_self _ hrδ
     have habs1 : |t₀ - s| = r ^ 2 * δ ^ 2 := by
       rw [hsdef, sub_sub_cancel, abs_of_pos hrδ]
     have habs2 : |s - t₀| = r ^ 2 * δ ^ 2 := by rw [abs_sub_comm]; exact habs1
@@ -63,11 +64,12 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
     set r' : ℝ := c * R
     have ha : 0 ≤ a := by positivity
     have hc : 0 < c := Real.exp_pos _
-    have hc1 : c ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
-    have hR : 0 < R := mul_pos hr (by linarith)
-    have hRr : R < r := by nlinarith
+    have hc1 : c ≤ 1 := Real.exp_le_one_iff.mpr (neg_nonpos.mpr ha)
+    have hR : 0 < R := mul_pos hr (by linarith only [hδ2])
+    have hRr : R < r := mul_lt_of_lt_one_right hr (sub_lt_self _ hδ)
     have hr' : 0 < r' := mul_pos hc hR
-    have hr'R : r' ≤ R := by nlinarith [mul_le_mul_of_nonneg_right hc1 hR.le]
+    have hr'R : r' ≤ R := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hc1 hR.le
     have hsub : riemannianBallOf (S.base.metric s) x r' ⊆ V := by
       intro y hy
       have hbound : ∀ z : M, riemannianEDistOf (S.base.metric t₀) x z ≤ ENNReal.ofReal R →
@@ -93,7 +95,7 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
         ENNReal.toReal_lt_of_lt_ofReal hy
       have hdiv : (riemannianEDistOf (S.base.metric s) x y).toReal / c < r := by
         rw [div_lt_iff₀ hc]
-        nlinarith
+        simpa only [mul_comm] using hlt'.trans (mul_lt_mul_of_pos_left hRr hc)
       exact lt_of_le_of_lt hdist ((ENNReal.ofReal_lt_ofReal_iff hr).mpr hdiv)
     let s' : D.FlowTime := ⟨s, hwin hsI⟩
     let B' : FlowMetricBall S s' := ⟨x, r', hr'⟩
@@ -102,16 +104,19 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
       refine ⟨?_, hu.2.trans hsI.2⟩
       have h1 : r' ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ hr'.le hr'R 2
       have h2 : 0 ≤ r ^ 2 * (δ * (1 - δ)) :=
-        mul_nonneg (sq_nonneg r) (mul_nonneg hδ.le (by linarith))
-      nlinarith [hu.1]
+        mul_nonneg (sq_nonneg r) (mul_nonneg hδ.le (by linarith only [hδ2]))
+      have hleft : t₀ - r ^ 2 ≤ s - r' ^ 2 := by
+        dsimp only [s, R] at h1 ⊢
+        nlinarith only [h1, h2]
+      exact hleft.trans hu.1
     have hB' : B'.IsParabolicallyRmControlled := by
       refine ⟨hwin'.trans hwin, fun u hu y hy => ?_⟩
       have h1 := hcurv u (hwin' hu) y (hsub hy)
       have hr4 : r' ^ 4 ≤ r ^ 4 := pow_le_pow_left₀ hr'.le (hr'R.trans hRr.le) 4
       change r' ^ 4 * FlowMetricBall.rmNormSq S u y ≤ 1
       rcases le_or_gt (FlowMetricBall.rmNormSq S u y) 0 with h | h
-      · nlinarith [pow_pos hr' 4]
-      · nlinarith [mul_le_mul_of_nonneg_right hr4 h.le]
+      · exact (mul_nonpos_of_nonneg_of_nonpos (pow_nonneg hr'.le 4) h).trans zero_le_one
+      · exact (mul_le_mul_of_nonneg_right hr4 h.le).trans h1
     obtain ⟨hκ, hvol⟩ := hlt s' B' hsT ((hr'R.trans hRr.le).trans hρ) hB'
     have hvolcmp := riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le hS hr hwin hslabreg hVmeas
       (fun u hu y hy => hcurv u hu y hy) (subset_refl V) hsI htI
@@ -147,8 +152,8 @@ theorem FlowMetricBall.isKappaNoncollapsed_of_forall_time_lt
   have hδle : ∀ k : ℕ, 1 / ((k : ℝ) + 1) / 2 ≤ 1 / 2 := fun k => by
     have h : 1 / ((k : ℝ) + 1) ≤ 1 := by
       rw [div_le_one (by positivity)]
-      linarith [k.cast_nonneg (α := ℝ)]
-    linarith
+      linarith only [k.cast_nonneg (α := ℝ)]
+    linarith only [h]
   have hκ : 0 < κ := (hkey (1 / 2) (by norm_num) le_rfl).1
   refine ⟨hκ, ?_⟩
   have hle := le_of_tendsto' hlim (fun k => (hkey _ (hδpos k) (hδle k)).2)

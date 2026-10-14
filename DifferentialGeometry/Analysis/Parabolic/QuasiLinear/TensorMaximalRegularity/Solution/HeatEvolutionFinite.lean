@@ -179,9 +179,11 @@ theorem heatDuhamelVectorEvolution_inclusion (hT : 0 < T)
       (ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
         (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith)) u₀) F =
       maximalRegularityDuhamelVectorMap hT u₀ F := by
-  unfold heatDuhamelVectorEvolution maximalRegularityDuhamelVectorMap
-  exact congrArg timeH1.piLpEquiv.symm
-    (heatDuhamelEvolutionPi_inclusion hT hc u₀ _)
+  have h := heatDuhamelEvolutionPi_inclusion hT hc u₀
+    (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F)
+  exact congrArg
+    (fun v : PiLp 2 (fun _ : ι => timeH1 (TensorHs g r s a) T) =>
+      (timeH1.piLpEquiv.symm v : timeH1 (PiLp 2 (fun _ : ι => TensorHs g r s a)) T)) h
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end
 

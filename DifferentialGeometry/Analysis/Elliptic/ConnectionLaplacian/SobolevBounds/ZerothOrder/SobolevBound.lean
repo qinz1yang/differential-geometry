@@ -396,34 +396,9 @@ theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
                       ((toEuclidean (E := E)).symm y)‖ ^ 2) := by
   classical
   set n : ℕ := Module.finrank ℝ E
-  have h_each : ∀ idx : Fin r → Fin n, ∀ jdx : Fin s → Fin n,
-      ∃ K : ℝ, 0 ≤ K ∧
-        ∀ (T₀ : SmoothCcTensor g r s),
-          ∀ (b : M),
-            b ∈ tsupport (fun x : M =>
-                ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-              chartLeviCivitaGoodSet (I := I) α →
-            (tensorChartComponentRaw (I := I) (M := M) g r s
-                (rawTensorConnLapSmooth (I := I) g r s T₀) α idx jdx b) ^ 2 ≤
-              K * (∑ Idx' : Fin r → Fin n,
-                    ∑ Jdx' : Fin s → Fin n,
-                      ((‖iteratedFDeriv ℝ 2
-                          (chartPushedRaw I α
-                            (tensorChartComponentRaw (I := I) (M := M) g r s
-                              T₀ α Idx' Jdx'))
-                          ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-                      (‖fderiv ℝ
-                          (chartPushedRaw I α
-                            (tensorChartComponentRaw (I := I) (M := M) g r s
-                              T₀ α Idx' Jdx'))
-                          ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-                      (chartPushedRaw I α
-                         (tensorChartComponentRaw (I := I) (M := M) g r s
-                           T₀ α Idx' Jdx')
-                         ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) :=
-    fun idx jdx =>
-      rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
-        (I := I) (M := M) g r s α idx jdx
+  have h_each := fun (idx : Fin r → Fin n) (jdx : Fin s → Fin n) =>
+    rawTensorConnLap_chartα_coeffs_uniform_bound_on_pouTsupport_T0_uniform
+      (I := I) (M := M) g r s α idx jdx
   choose K_pt hK_pt_nn hK_pt_le using h_each
   set K_max : ℝ :=
     (Finset.univ : Finset ((Fin r → Fin n) × (Fin s → Fin n))).sup'
@@ -550,430 +525,118 @@ theorem tensorChartComp_rawConnLap_sq_le_pou_pouSobolev_summand
               ((toEuclidean (E := E)).symm y)‖ ^ 2 := by
     intro Idx' Jdx'
     rw [h_to_b]
-    have hcontDiff :
-        ContDiffOn ℝ ∞
-          ((tensorChartComponentRaw (I := I) (M := M) g r s
-              T α Idx' Jdx') ∘ (extChartAt I α).symm)
-          (extChartAt I α).target := by
-      have hraw_source : ContMDiffOn I 𝓘(ℝ) ∞
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')
-          ((chartAt H α).source) :=
-        tensorChartComponentRaw_contMDiffOn_chart_source (I := I) (M := M)
-          g r s T α Idx' Jdx'
-      have hraw_extsrc : ContMDiffOn I 𝓘(ℝ) ∞
-          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')
-          ((extChartAt I α).source) := by
-        rw [extChartAt_source]; exact hraw_source
-      have hsymm : ContMDiffOn 𝓘(ℝ, E) I ∞ (extChartAt I α).symm
-          (extChartAt I α).target := contMDiffOn_extChartAt_symm (I := I) α
-      have hmaps : Set.MapsTo (extChartAt I α).symm (extChartAt I α).target
-          (extChartAt I α).source := fun y' hy' => (extChartAt I α).map_target hy'
-      exact (hraw_extsrc.comp hsymm hmaps).contDiffOn
-    have h0 :
-        (chartPushedRaw I α
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') y) ^ 2 =
-          ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')
-              ∘ (extChartAt I α).symm)
-            ((toEuclidean (E := E)).symm y) ^ 2 := by
-      have := chartPushedRaw_sq_eq_compositionSq (I := I) (M := M)
-        (E := E) (α := α)
+    let F : EuclN → ℝ := chartPushedRaw I α
+      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')
+    let f : E → ℝ :=
+      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
+        (extChartAt I α).symm
+    let x : E := (toEuclidean (E := E)).symm y
+    change ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 + ‖fderiv ℝ F y‖ ^ 2 + F y ^ 2 ≤
+      Lmax * ∑ j ∈ Finset.range 3, ‖iteratedFDeriv ℝ j f x‖ ^ 2
+    have h0 : F y ^ 2 = f x ^ 2 :=
+      chartPushedRaw_sq_eq_compositionSq (I := I) (M := M) (E := E) (α := α)
         (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') hy
-      simp only [Function.comp] at this ⊢
-      exact this
-    have h1 :
-        ‖fderiv ℝ
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')) y‖
-          ^ 2 ≤
-        (‖((toEuclidean (E := E)).symm :
-            EuclN ≃L[ℝ] E).toContinuousLinearMap‖) ^ 2 *
-        ‖fderiv ℝ
-            ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-              (extChartAt I α).symm)
-            ((toEuclidean (E := E)).symm y)‖ ^ 2 :=
+    have h1 : ‖fderiv ℝ F y‖ ^ 2 ≤
+        ‖((toEuclidean (E := E)).symm :
+          EuclN ≃L[ℝ] E).toContinuousLinearMap‖ ^ 2 * ‖fderiv ℝ f x‖ ^ 2 :=
       fderiv_chartPushedRaw_sq_le_compFderivSq (I := I) (M := M) (E := E) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')
-        hy
-    have h2 :
-        ‖iteratedFDeriv ℝ 2
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')) y‖
-          ^ 2 ≤
-        (‖((toEuclidean (E := E)).symm :
-            EuclN ≃L[ℝ] E).toContinuousLinearMap‖) ^ 4 *
-        ‖iteratedFDeriv ℝ 2
-            ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-              (extChartAt I α).symm)
-            ((toEuclidean (E := E)).symm y)‖ ^ 2 :=
-      iteratedFDeriv_two_chartPushedRaw_sq_le_compIterSq (I := I) (M := M) (E := E) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')
-        hy
-    have hLop2_le_Lmax := chain_Lop_two_le_Lmax (E := E)
-    have hLop4_le_Lmax := chain_Lop_four_le_Lmax (E := E)
-    have h_iterFD0 :
-        ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-            (extChartAt I α).symm) ((toEuclidean (E := E)).symm y) =
-          iteratedFDeriv ℝ 0
-            ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-              (extChartAt I α).symm)
-            ((toEuclidean (E := E)).symm y) 0 := by
-      rw [iteratedFDeriv_zero_apply]
-    have h_iterFD0_norm :
-        ‖iteratedFDeriv ℝ 0
-            ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-              (extChartAt I α).symm)
-            ((toEuclidean (E := E)).symm y)‖ =
-          ‖((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-              (extChartAt I α).symm) ((toEuclidean (E := E)).symm y)‖ := by
-      rw [norm_iteratedFDeriv_zero]
-    have h0_le :
-        (chartPushedRaw I α
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') y) ^ 2 ≤
-          Lmax *
-            ‖iteratedFDeriv ℝ 0
-                ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                  (extChartAt I α).symm)
-                ((toEuclidean (E := E)).symm y)‖ ^ 2 := by
-      rw [h0]
-      have h_abs_sq :
-          ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-              (extChartAt I α).symm) ((toEuclidean (E := E)).symm y) ^ 2 =
-            ‖((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                (extChartAt I α).symm) ((toEuclidean (E := E)).symm y)‖ ^ 2 := by
-        rw [Real.norm_eq_abs, sq_abs]
-      rw [h_abs_sq, ← h_iterFD0_norm]
-      calc ‖iteratedFDeriv ℝ 0
-              ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                (extChartAt I α).symm)
-              ((toEuclidean (E := E)).symm y)‖ ^ 2
-          = 1 * ‖iteratedFDeriv ℝ 0
-              ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                (extChartAt I α).symm)
-              ((toEuclidean (E := E)).symm y)‖ ^ 2 := by ring
-        _ ≤ Lmax * ‖iteratedFDeriv ℝ 0
-              ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                (extChartAt I α).symm)
-              ((toEuclidean (E := E)).symm y)‖ ^ 2 :=
-          mul_le_mul_of_nonneg_right one_le_chainLmax (sq_nonneg _)
-    have h_fderiv_eq_iterFD1 :
-        ‖fderiv ℝ
-            ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-              (extChartAt I α).symm)
-            ((toEuclidean (E := E)).symm y)‖ =
-          ‖iteratedFDeriv ℝ 1
-              ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                (extChartAt I α).symm)
-              ((toEuclidean (E := E)).symm y)‖ := by
+        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') hy
+    have h2 : ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 ≤
+        ‖((toEuclidean (E := E)).symm :
+          EuclN ≃L[ℝ] E).toContinuousLinearMap‖ ^ 4 *
+            ‖iteratedFDeriv ℝ 2 f x‖ ^ 2 :=
+      iteratedFDeriv_two_chartPushedRaw_sq_le_compIterSq
+        (I := I) (M := M) (E := E) α
+        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') hy
+    have h0_le : F y ^ 2 ≤ Lmax * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 := by
+      calc
+        F y ^ 2 = ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 := by
+          rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs, sq_abs]
+          exact h0
+        _ = 1 * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 := (one_mul _).symm
+        _ ≤ Lmax * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 :=
+          mul_le_mul_of_nonneg_right h_one_le_Lmax (sq_nonneg _)
+    have h1_le : ‖fderiv ℝ F y‖ ^ 2 ≤
+        Lmax * ‖iteratedFDeriv ℝ 1 f x‖ ^ 2 := by
       rw [norm_iteratedFDeriv_one]
-    have h1_le :
+      exact le_trans h1
+        (mul_le_mul_of_nonneg_right (chain_Lop_two_le_Lmax (E := E)) (sq_nonneg _))
+    have h2_le : ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 ≤
+        Lmax * ‖iteratedFDeriv ℝ 2 f x‖ ^ 2 :=
+      le_trans h2
+        (mul_le_mul_of_nonneg_right (chain_Lop_four_le_Lmax (E := E)) (sq_nonneg _))
+    calc
+      ‖iteratedFDeriv ℝ 2 F y‖ ^ 2 + ‖fderiv ℝ F y‖ ^ 2 + F y ^ 2 ≤
+          Lmax * ‖iteratedFDeriv ℝ 2 f x‖ ^ 2 +
+            Lmax * ‖iteratedFDeriv ℝ 1 f x‖ ^ 2 +
+            Lmax * ‖iteratedFDeriv ℝ 0 f x‖ ^ 2 :=
+        add_le_add (add_le_add h2_le h1_le) h0_le
+      _ = Lmax * ∑ j ∈ Finset.range 3, ‖iteratedFDeriv ℝ j f x‖ ^ 2 := by
+        simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+        ring
+  let Spairs : ℝ :=
+    ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
+      (‖iteratedFDeriv ℝ 2
+          (chartPushedRaw I α
+            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx'))
+          ((toEuclidean (E := E)) ((extChartAt I α) b))‖ ^ 2 +
         ‖fderiv ℝ
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')) y‖
-          ^ 2 ≤
-        Lmax *
-          ‖iteratedFDeriv ℝ 1
-              ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                (extChartAt I α).symm)
-              ((toEuclidean (E := E)).symm y)‖ ^ 2 := by
-      refine le_trans h1 ?_
-      rw [← h_fderiv_eq_iterFD1]
-      exact mul_le_mul_of_nonneg_right hLop2_le_Lmax (sq_nonneg _)
-    have h2_le :
-        ‖iteratedFDeriv ℝ 2
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')) y‖
-          ^ 2 ≤
-        Lmax *
-          ‖iteratedFDeriv ℝ 2
-              ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                (extChartAt I α).symm)
-              ((toEuclidean (E := E)).symm y)‖ ^ 2 := by
-      refine le_trans h2 ?_
-      exact mul_le_mul_of_nonneg_right hLop4_le_Lmax (sq_nonneg _)
-    have h_sum_three :
-        Lmax *
-            ‖iteratedFDeriv ℝ 0
-                ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                  (extChartAt I α).symm)
-                ((toEuclidean (E := E)).symm y)‖ ^ 2 +
-          (Lmax *
-              ‖iteratedFDeriv ℝ 1
-                  ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                    (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2 +
-            Lmax *
-              ‖iteratedFDeriv ℝ 2
-                  ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                    (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2) =
-          Lmax *
-            (∑ j ∈ Finset.range 3,
-              ‖iteratedFDeriv ℝ j
-                  ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                    (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2) := by
-      rw [show (Finset.range 3) =
-          (insert 0 (insert 1 ({2} : Finset ℕ))) from by decide]
-      rw [Finset.sum_insert (by decide : (0 : ℕ) ∉ insert 1 ({2} : Finset ℕ))]
-      rw [Finset.sum_insert (by decide : (1 : ℕ) ∉ ({2} : Finset ℕ))]
-      rw [Finset.sum_singleton]
-      ring
-    calc (‖iteratedFDeriv ℝ 2
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')) y‖) ^ 2 +
-          (‖fderiv ℝ
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')) y‖) ^ 2 +
           (chartPushedRaw I α
-             (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') y) ^ 2
-        ≤ Lmax *
-            ‖iteratedFDeriv ℝ 2
-                ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                  (extChartAt I α).symm)
-                ((toEuclidean (E := E)).symm y)‖ ^ 2 +
-          (Lmax *
-            ‖iteratedFDeriv ℝ 1
-                ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                  (extChartAt I α).symm)
-                ((toEuclidean (E := E)).symm y)‖ ^ 2 +
-          Lmax *
-            ‖iteratedFDeriv ℝ 0
-                ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                  (extChartAt I α).symm)
-                ((toEuclidean (E := E)).symm y)‖ ^ 2) := by
-            have := add_le_add (add_le_add h2_le h1_le) h0_le
-            linarith
-      _ = Lmax *
-            (∑ j ∈ Finset.range 3,
-              ‖iteratedFDeriv ℝ j
-                  ((tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx') ∘
-                    (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2) := by
-            rw [show (Finset.range 3) =
-                (insert 0 (insert 1 ({2} : Finset ℕ))) from by decide]
-            rw [Finset.sum_insert (by decide : (0 : ℕ) ∉ insert 1 ({2} : Finset ℕ))]
-            rw [Finset.sum_insert (by decide : (1 : ℕ) ∉ ({2} : Finset ℕ))]
-            rw [Finset.sum_singleton]
-            ring
-  have h_sum_pairs :
-      ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
-        ((‖iteratedFDeriv ℝ 2
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s
-                T α Idx' Jdx'))
-            ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-        (‖fderiv ℝ
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s
-                T α Idx' Jdx'))
-            ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
+            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx'))
+          ((toEuclidean (E := E)) ((extChartAt I α) b))‖ ^ 2 +
         (chartPushedRaw I α
-           (tensorChartComponentRaw (I := I) (M := M) g r s
-             T α Idx' Jdx')
-           ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2) ≤
-        Lmax * RHS_pouSobolev := by
-    have h_sum :
-        ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
-          ((‖iteratedFDeriv ℝ 2
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s
-                  T α Idx' Jdx'))
-              ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-          (‖fderiv ℝ
-              (chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s
-                  T α Idx' Jdx'))
-              ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-          (chartPushedRaw I α
-             (tensorChartComponentRaw (I := I) (M := M) g r s
-               T α Idx' Jdx')
-             ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2) ≤
-          ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
-            Lmax *
-              ∑ j ∈ Finset.range 3,
-                ‖iteratedFDeriv ℝ j
-                    ((tensorChartComponentRaw (I := I) (M := M) g r s
-                        T α Idx' Jdx')
-                      ∘ (extChartAt I α).symm)
-                    ((toEuclidean (E := E)).symm y)‖ ^ 2 := by
-      refine Finset.sum_le_sum (fun Idx' _ => ?_)
-      refine Finset.sum_le_sum (fun Jdx' _ => ?_)
-      exact h_per_pair Idx' Jdx'
+          (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx' Jdx')
+          ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)
+  have h_sum_pairs : Spairs ≤ Lmax * RHS_pouSobolev := by
+    have h_sum :=
+      Finset.sum_le_sum (s := (Finset.univ : Finset (Fin r → Fin n)))
+        (fun Idx' _ =>
+          Finset.sum_le_sum (s := (Finset.univ : Finset (Fin s → Fin n)))
+            (fun Jdx' _ => h_per_pair Idx' Jdx'))
     refine le_trans h_sum ?_
-    rw [show (fun Idx' : Fin r → Fin n => ∑ Jdx' : Fin s → Fin n,
-        Lmax *
-          ∑ j ∈ Finset.range 3,
-            ‖iteratedFDeriv ℝ j
-                ((tensorChartComponentRaw (I := I) (M := M) g r s
-                    T α Idx' Jdx')
-                  ∘ (extChartAt I α).symm)
-                ((toEuclidean (E := E)).symm y)‖ ^ 2) =
-        (fun Idx' : Fin r → Fin n =>
-          Lmax * ∑ Jdx' : Fin s → Fin n,
-            ∑ j ∈ Finset.range 3,
-              ‖iteratedFDeriv ℝ j
-                  ((tensorChartComponentRaw (I := I) (M := M) g r s
-                      T α Idx' Jdx')
-                    ∘ (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2) from by
-      funext Idx'
-      rw [Finset.mul_sum]]
-    rw [show ∑ Idx' : Fin r → Fin n,
-            Lmax * ∑ Jdx' : Fin s → Fin n,
-              ∑ j ∈ Finset.range 3,
-                ‖iteratedFDeriv ℝ j
-                    ((tensorChartComponentRaw (I := I) (M := M) g r s
-                        T α Idx' Jdx')
-                      ∘ (extChartAt I α).symm)
-                    ((toEuclidean (E := E)).symm y)‖ ^ 2 =
-        Lmax * ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
-            ∑ j ∈ Finset.range 3,
-              ‖iteratedFDeriv ℝ j
-                  ((tensorChartComponentRaw (I := I) (M := M) g r s
-                      T α Idx' Jdx')
-                    ∘ (extChartAt I α).symm)
-                  ((toEuclidean (E := E)).symm y)‖ ^ 2 from by
-      rw [Finset.mul_sum]]
+    simp only [← Finset.mul_sum]
     refine mul_le_mul_of_nonneg_left ?_ hLmax_nn
-    rw [hRHS_def]
-    rw [← Finset.sum_product']
+    rw [hRHS_def, ← Finset.sum_product']
     exact le_refl _
-  have h_K_pt_le_max_idxJdx : K_pt Idx Jdx ≤ K_max := hK_pt_le_max Idx Jdx
-  have h_Spairs_nn :
-      0 ≤ ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
-        ((‖iteratedFDeriv ℝ 2
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s
-                T α Idx' Jdx'))
-            ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-        (‖fderiv ℝ
-            (chartPushedRaw I α
-              (tensorChartComponentRaw (I := I) (M := M) g r s
-                T α Idx' Jdx'))
-            ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-        (chartPushedRaw I α
-           (tensorChartComponentRaw (I := I) (M := M) g r s
-             T α Idx' Jdx')
-           ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2) := by
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    refine Finset.sum_nonneg (fun _ _ => ?_)
-    positivity
+  have h_Spairs_nn : 0 ≤ Spairs := by
+    dsimp only [Spairs]
+    exact Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ =>
+      add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _)) (sq_nonneg _)))
   have h_raw_sq_bound_max :
       (tensorChartComponentRaw (I := I) (M := M) g r s
-            (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx b) ^ 2 ≤
-        K_max *
-          ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
-            ((‖iteratedFDeriv ℝ 2
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s
-                    T α Idx' Jdx'))
-                ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-            (‖fderiv ℝ
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s
-                    T α Idx' Jdx'))
-                ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-            (chartPushedRaw I α
-               (tensorChartComponentRaw (I := I) (M := M) g r s
-                 T α Idx' Jdx')
-               ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2) :=
+        (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx b) ^ 2 ≤
+          K_max * Spairs :=
     le_trans h_raw_sq_bound
-      (mul_le_mul_of_nonneg_right h_K_pt_le_max_idxJdx h_Spairs_nn)
-  have hρ_sq_nn : 0 ≤ ρ ^ 2 := sq_nonneg _
-  have h_lhs_sq_le_pre :
-      (tensorChartComp (I := I) (M := M) g r s
-          (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx y) ^ 2 ≤
-        ρ ^ 2 *
-          (K_max *
-            ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
-              ((‖iteratedFDeriv ℝ 2
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s
-                      T α Idx' Jdx'))
-                  ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-              (‖fderiv ℝ
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s
-                      T α Idx' Jdx'))
-                  ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-              (chartPushedRaw I α
-                 (tensorChartComponentRaw (I := I) (M := M) g r s
-                   T α Idx' Jdx')
-                 ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) := by
-    rw [h_lhs_sq_eq]
-    exact mul_le_mul_of_nonneg_left h_raw_sq_bound_max hρ_sq_nn
+      (mul_le_mul_of_nonneg_right (hK_pt_le_max Idx Jdx) h_Spairs_nn)
   have hρ_sq_le_ρ : ρ ^ 2 ≤ ρ := by
-    have h_mul : ρ * ρ ≤ ρ * 1 := mul_le_mul_of_nonneg_left hρ_le_one hρ_nn
-    rw [mul_one] at h_mul
-    have h_sq_eq : ρ ^ 2 = ρ * ρ := sq ρ
-    rw [h_sq_eq]
-    exact h_mul
-  have h_K_max_nn := hK_max_nn
-  have h_chain_bound :
-      ρ ^ 2 *
-        (K_max *
-          ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
-            ((‖iteratedFDeriv ℝ 2
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s
-                    T α Idx' Jdx'))
-                ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-            (‖fderiv ℝ
-                (chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s
-                    T α Idx' Jdx'))
-                ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-            (chartPushedRaw I α
-               (tensorChartComponentRaw (I := I) (M := M) g r s
-                 T α Idx' Jdx')
-               ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) ≤
-        ρ ^ 2 * (K_max * (Lmax * RHS_pouSobolev)) :=
-    mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_left h_sum_pairs h_K_max_nn) hρ_sq_nn
-  have h_step1 :
-      ρ ^ 2 * (K_max * (Lmax * RHS_pouSobolev)) =
-        K_max * Lmax * (ρ ^ 2 * RHS_pouSobolev) := by ring
-  have h_step2 :
-      K_max * Lmax * (ρ ^ 2 * RHS_pouSobolev) ≤
-        K_max * Lmax * (ρ * RHS_pouSobolev) :=
-    mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_right hρ_sq_le_ρ hRHS_nn)
-      (mul_nonneg h_K_max_nn hLmax_nn)
+    simpa only [sq, mul_one] using
+      (mul_le_mul_of_nonneg_left hρ_le_one hρ_nn)
   have h_step3 :
       K_max * Lmax * (ρ * RHS_pouSobolev) ≤
         K_max * Lmax * 3 * (ρ * RHS_pouSobolev) := by
-    have h_ρRHS_nn : 0 ≤ ρ * RHS_pouSobolev := mul_nonneg hρ_nn hRHS_nn
     have h : K_max * Lmax ≤ K_max * Lmax * 3 := by
-      have : K_max * Lmax * 1 ≤ K_max * Lmax * 3 := by
-        refine mul_le_mul_of_nonneg_left (by norm_num) ?_
-        exact mul_nonneg h_K_max_nn hLmax_nn
-      simpa using this
-    exact mul_le_mul_of_nonneg_right h h_ρRHS_nn
-  calc (tensorChartComp (I := I) (M := M) g r s
-          (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx y) ^ 2
-      ≤ ρ ^ 2 *
-          (K_max *
-            ∑ Idx' : Fin r → Fin n, ∑ Jdx' : Fin s → Fin n,
-              ((‖iteratedFDeriv ℝ 2
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s
-                      T α Idx' Jdx'))
-                  ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-              (‖fderiv ℝ
-                  (chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s
-                      T α Idx' Jdx'))
-                  ((toEuclidean (E := E)) ((extChartAt I α) b))‖) ^ 2 +
-              (chartPushedRaw I α
-                 (tensorChartComponentRaw (I := I) (M := M) g r s
-                   T α Idx' Jdx')
-                 ((toEuclidean (E := E)) ((extChartAt I α) b))) ^ 2)) :=
-        h_lhs_sq_le_pre
-    _ ≤ ρ ^ 2 * (K_max * (Lmax * RHS_pouSobolev)) := h_chain_bound
-    _ = K_max * Lmax * (ρ ^ 2 * RHS_pouSobolev) := h_step1
-    _ ≤ K_max * Lmax * (ρ * RHS_pouSobolev) := h_step2
+      simpa only [mul_one] using
+        (mul_le_mul_of_nonneg_left (by norm_num : (1 : ℝ) ≤ 3)
+          (mul_nonneg hK_max_nn hLmax_nn))
+    exact mul_le_mul_of_nonneg_right h (mul_nonneg hρ_nn hRHS_nn)
+  calc
+    (tensorChartComp (I := I) (M := M) g r s
+        (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx y) ^ 2 =
+        ρ ^ 2 *
+          (tensorChartComponentRaw (I := I) (M := M) g r s
+            (rawTensorConnLapSmooth (I := I) g r s T) α Idx Jdx b) ^ 2 :=
+      h_lhs_sq_eq
+    _ ≤ ρ ^ 2 * (K_max * Spairs) :=
+      mul_le_mul_of_nonneg_left h_raw_sq_bound_max (sq_nonneg _)
+    _ ≤ ρ ^ 2 * (K_max * (Lmax * RHS_pouSobolev)) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left h_sum_pairs hK_max_nn) (sq_nonneg _)
+    _ = K_max * Lmax * (ρ ^ 2 * RHS_pouSobolev) := by ring
+    _ ≤ K_max * Lmax * (ρ * RHS_pouSobolev) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_right hρ_sq_le_ρ hRHS_nn)
+        (mul_nonneg hK_max_nn hLmax_nn)
     _ ≤ K_max * Lmax * 3 * (ρ * RHS_pouSobolev) := h_step3
-    _ = K_max * Lmax * 3 * (ρ * RHS_pouSobolev) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [CompactSpace M] in
 private lemma pouWeightedSummand_aemeasurable_on_chartTarget

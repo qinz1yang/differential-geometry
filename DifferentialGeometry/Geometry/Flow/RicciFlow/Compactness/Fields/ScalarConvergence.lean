@@ -107,7 +107,10 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
   let B0 : ℝ := max 0 (Cmax + 1)
   have hCmax : ∀ (a : ℕ) (ha : a ≤ 2), C a ha ≤ Cmax := by
     intro a ha
-    interval_cases a <;> simp only [Cmax, le_max_iff] <;> aesop
+    interval_cases a
+    · exact le_max_left _ _
+    · exact (le_max_left _ _).trans (le_max_right _ _)
+    · exact (le_max_right _ _).trans (le_max_right _ _)
   obtain ⟨kgrow, hkgrow⟩ := bf.grow_cover K hK
   have hbddSeqC : ∀ (k : ℕ), kgrow ≤ k → ∀ (t : ℝ),
       t ∈ Set.Icc beta psi → ∀ (x : P.M), x ∈ K →
@@ -157,9 +160,8 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
   rw [Metric.tendstoUniformlyOn_iff]
   intro epsilon hepsilon
   let den : ℝ := 3 * Csc + 1
-  have hden : 0 < den := by
-    dsimp only [den]
-    nlinarith
+  have hden : 0 < den :=
+    add_pos (mul_pos (by norm_num) hCsc) one_pos
   let delta : ℝ := epsilon / den
   have hdelta : 0 < delta := div_pos hepsilon hden
   obtain ⟨kdelta, hkdelta⟩ := co.convergence K hK 2 delta hdelta
@@ -190,10 +192,13 @@ theorem FlowMetricConvergenceData.tendstoUniformlyOn_scalar
     dsimp only [delta]
     exact div_mul_cancel₀ epsilon (ne_of_gt hden)
   have hprod : Csc * (3 * rho) < epsilon := by
-    have hmul : 3 * Csc * rho < 3 * Csc * delta :=
-      mul_lt_mul_of_pos_left hrho (mul_pos (by norm_num) hCsc)
-    dsimp only [den] at hdeltaEq
-    nlinarith
+    calc
+      Csc * (3 * rho) = 3 * Csc * rho := by ring
+      _ < 3 * Csc * delta :=
+        mul_lt_mul_of_pos_left hrho (mul_pos (by norm_num) hCsc)
+      _ < 3 * Csc * delta + delta := lt_add_of_pos_right _ hdelta
+      _ = delta * den := by dsimp only [den]; ring
+      _ = epsilon := hdeltaEq
   have hmetric :
       |metricScalarAt (I := I) u x - metricScalarAt (I := I) (co.gInf t) x| < epsilon :=
     (hlocal.trans (mul_le_mul_of_nonneg_left hsum hCsc.le)).trans_lt hprod

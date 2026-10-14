@@ -80,18 +80,24 @@ theorem ae_memWkp_succ_and_memLp_wkpNorm_of_cutoff_gradient
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) := by
     filter_upwards [dirichletLocalSpacetimeLp_coeFn q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) μ uLp, hu.coeFn_toLp] with t ht hut
-    rw [hut] at ht
-    exact ht.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))
+    exact (ht.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))).trans
+      (Filter.Eventually.of_forall fun z => congrArg
+        (fun w : H1ComplDirichlet q => H1ComplDirichletToLp q w
+          ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z))) hut)
   have heqW (i) : ∀ᵐ t ∂μ, (fun z => W i (t, z)) =ᵐ[volume.restrict Ω₁]
       fun z => H1ComplDirichletToLp q (v i t)
         ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)) := by
     filter_upwards [dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs μ i uLp,
       hu.coeFn_toLp, hv i] with t ht hut hvt
-    rw [hut] at ht
+    have htu : (fun z => dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (uLp t) z)
+        =ᵐ[volume.restrict Ω₁]
+          fun z => dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t) z :=
+      Filter.Eventually.of_forall fun z => congrArg
+        (fun w : H1ComplDirichlet q => dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i w z) hut
     exact (ht.filter_mono (ae_mono (Measure.restrict_mono hsub le_rfl))).trans
-      (chartInverse_eq_ae_of_cutoff q α hΩ hΩc hΩs hΩ₁ hsub
+      (htu.trans (chartInverse_eq_ae_of_cutoff q α hΩ hΩc hΩs hΩ₁ hsub
         (H1ComplDirichletToLp q (v i t))
-        (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) hηone hvt).symm
+        (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) hηone hvt).symm)
   have hWmem (i) : ∀ᵐ t ∂μ, MemWkp m 2 (fun z => W i (t, z)) Ω₁ := by
     filter_upwards [hW i, heqW i] with t ht he
     exact (MemWkp_congr_ae (by norm_num) hΩ₁ he).mpr ht

@@ -279,10 +279,11 @@ theorem alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv
   have houter := D.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     hleft hPW Filter.univ_mem heq
   change D (fun y => D U y (Y y)) x X - D U x (base Y x X) = _
-  rw [houter, alternating_pullbackFiberwiseLinearEquiv φ hφ cov k hW X,
-    alternating_pullbackFiberwiseLinearEquiv φ hφ cov k
-      (hT.mdifferentiableAt (by norm_num)) (base Y x X)]
-  rfl
+  exact congrArg₂ (fun A B : V₁ x [⋀^Fin k]→L[ℝ] ℝ => A - B)
+    ((congrArg (fun A : TangentSpace I x →L[ℝ] (V₁ x [⋀^Fin k]→L[ℝ] ℝ) => A X)
+      houter).trans (alternating_pullbackFiberwiseLinearEquiv φ hφ cov k hW X))
+    (alternating_pullbackFiberwiseLinearEquiv φ hφ cov k
+      (hT.mdifferentiableAt (by norm_num)) (base Y x X))
 
 
 end CovariantDerivative

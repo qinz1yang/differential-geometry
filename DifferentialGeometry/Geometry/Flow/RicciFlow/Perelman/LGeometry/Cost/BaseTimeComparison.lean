@@ -74,28 +74,27 @@ private theorem lCost_le_sqrt_mul_lRegularizedAction_add
   have has0 : a ≤ s0 := by
     apply (sq_le_sq₀ ha.le hs0.le).mp
     rw [hs0sq]
-    linarith
+    exact le_add_of_nonneg_right hd
   have hs01 : s0 < s1 := by
     apply Real.sqrt_lt_sqrt (by positivity)
-    nlinarith
+    nlinarith only [ha, hac]
   have hkpos : 0 < k := div_pos ha hs0
   have hk : k ≤ 1 := (div_le_one hs0).mpr has0
   have hks0 : k * s0 = a := div_mul_cancel₀ a hs0.ne'
   have hk2 : k ^ 2 * s0 ^ 2 = a ^ 2 := by
-    dsimp only [k]
-    field_simp [hs0.ne']
+    rw [← mul_pow, hks0]
   have hshift : (1 - k ^ 2) * s0 ^ 2 ≤ -(-d) := by
-    nlinarith [hs0sq, hk2]
+    rw [sub_mul, one_mul, hk2, hs0sq, neg_neg, add_sub_cancel_left]
   have hprefix : ContMDiff 𝓘(ℝ, ℝ) I 1 prefixCurve :=
     halpha.comp (contDiff_const.mul contDiff_id).contMDiff
   have htail : ContMDiffOn 𝓘(ℝ, ℝ) I 1 tail (Icc s0 s1) :=
     contMDiffOn_comp_sqrt_sub_sq hd ha halpha
   have hnode : prefixCurve s0 = tail s0 := by
     dsimp only [prefixCurve, tail]
-    rw [hks0, show s0 ^ 2 - d = a ^ 2 by rw [hs0sq]; ring, Real.sqrt_sq ha.le]
+    rw [hks0, show s0 ^ 2 - d = a ^ 2 by rw [hs0sq, add_sub_cancel_right], Real.sqrt_sq ha.le]
   have htailEnd : tail s1 = alpha c := by
     dsimp only [tail]
-    rw [show s1 ^ 2 - d = c ^ 2 by rw [hs1sq]; ring, Real.sqrt_sq hc.le]
+    rw [show s1 ^ 2 - d = c ^ 2 by rw [hs1sq, add_sub_cancel_right], Real.sqrt_sq hc.le]
   have hjoin := DifferentialGeometry.PDE.RicciFlow.lCost_le_join_on_carrier_of_bounded_rm
     S hS 0 s1 hs0 hs01 prefixCurve tail hprefix.contMDiffOn htail hnode
     (by intro s _; rw [hcarrier]; exact sub_nonpos.mpr (sq_nonneg s))
@@ -109,8 +108,9 @@ private theorem lCost_le_sqrt_mul_lRegularizedAction_add
     hshift hcarrier hmetric hscalar alpha halpha
   rw [hks0] at hpre
   have htailBound := lRegularizedAction_sqrt_sub_sq_le S hS hd ha hac.le
-    (by intro r _; rw [hcarrier]; change -d - r ^ 2 ≤ 0; linarith [sq_nonneg r])
-    (fun r _ x => (hscalar (-d - r ^ 2) (by linarith [sq_nonneg r]) x).1)
+    (by intro r _; rw [hcarrier]; change -d - r ^ 2 ≤ 0
+        exact sub_nonpos.mpr ((neg_nonpos.mpr hd).trans (sq_nonneg r)))
+    (fun r _ x => (hscalar (-d - r ^ 2) (by exact sub_nonpos.mpr ((neg_nonpos.mpr hd).trans (sq_nonneg r))) x).1)
     alpha halpha
   have hcont : ContinuousOn (lRegularizedLagrangian S (-d) alpha) (Icc 0 c) := by
     apply (lRegularizedLagrangian_continuousOn_carrier S hS alpha halpha).comp
@@ -119,7 +119,7 @@ private theorem lCost_le_sqrt_mul_lRegularizedAction_add
     change -d - r ^ 2 ∈ D.carrier
     rw [hcarrier]
     change -d - r ^ 2 ≤ 0
-    linarith [sq_nonneg r]
+    exact sub_nonpos.mpr ((neg_nonpos.mpr hd).trans (sq_nonneg r))
   have hInt0a : IntervalIntegrable (lRegularizedLagrangian S (-d) alpha) volume 0 a :=
     (hcont.mono (Icc_subset_Icc le_rfl hac.le)).intervalIntegrable_of_Icc ha.le
   have hIntac : IntervalIntegrable (lRegularizedLagrangian S (-d) alpha) volume a c :=
@@ -132,7 +132,7 @@ private theorem lCost_le_sqrt_mul_lRegularizedAction_add
     exact add_nonneg
       (mul_nonneg (by norm_num) (metric_inner_self_nonneg _ _ _))
       (mul_nonneg (by positivity)
-        (hscalar (-d - r ^ 2) (by linarith [sq_nonneg r]) (alpha r)).1)
+        (hscalar (-d - r ^ 2) (by exact sub_nonpos.mpr ((neg_nonpos.mpr hd).trans (sq_nonneg r))) (alpha r)).1)
   have hfactor : 1 ≤ s0 / a := (le_div_iff₀ ha).mpr (by simpa only [one_mul] using has0)
   have hpreScale := mul_le_mul_of_nonneg_right (hk.trans hfactor) hnonneg
   have hsum := add_le_add hpre htailBound
@@ -149,7 +149,7 @@ private theorem lCost_le_sqrt_mul_lRegularizedAction_add
       (s0 / a) * lRegularizedAction S (-d) alpha 0 a + 2 * R * s0 ^ 3 +
         (s0 / a) * lRegularizedAction S (-d) alpha a c :=
       add_le_add_left (add_le_add_left hpreScale _) _
-    _ = _ := by ring
+    _ = _ := by rw [mul_add]; ac_rfl
 
 theorem lCost_le_sqrt_mul_lCost_add_of_metric_antitone
     [PreconnectedSpace M]

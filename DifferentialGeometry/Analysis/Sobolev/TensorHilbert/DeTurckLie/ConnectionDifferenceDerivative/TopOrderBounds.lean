@@ -488,6 +488,45 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
   rw [hbridge]
   exact hker g₁ T htie hδ_le hδ0 hbound i x
 
+private lemma deTurckLieConnectionDifferenceDerivativeSym_add_bound
+    (qL qPer Ktop Kc cPer CLT G τ W : ℝ)
+    (hL : qL ≤ Ktop * τ + Kc * W)
+    (hPer : qPer ≤ G * cPer * Ktop * τ + (G * cPer * (Kc * W) + CLT * W))
+    (hKtop : 0 ≤ Ktop) (hτ : 0 ≤ τ) (hG : 1 ≤ G) :
+    2 * qL + 2 * qPer ≤ (2 * Ktop * (1 + cPer)) * G * τ +
+      (2 * Kc + 2 * G * cPer * Kc + 2 * CLT) * W := by
+  have htop : 2 * Ktop + 2 * G * cPer * Ktop ≤
+      (2 * Ktop * (1 + cPer)) * G := by
+    have hkey : 0 ≤ Ktop * (G - 1) := mul_nonneg hKtop (sub_nonneg.mpr hG)
+    nlinarith only [hkey]
+  calc
+    2 * qL + 2 * qPer ≤ 2 * (Ktop * τ + Kc * W) +
+        2 * (G * cPer * Ktop * τ + (G * cPer * (Kc * W) + CLT * W)) :=
+      add_le_add (mul_le_mul_of_nonneg_left hL (by norm_num))
+        (mul_le_mul_of_nonneg_left hPer (by norm_num))
+    _ = (2 * Ktop + 2 * G * cPer * Ktop) * τ +
+        (2 * Kc + 2 * G * cPer * Kc + 2 * CLT) * W := by ring
+    _ ≤ (2 * Ktop * (1 + cPer)) * G * τ +
+        (2 * Kc + 2 * G * cPer * Kc + 2 * CLT) * W :=
+      add_le_add (mul_le_mul_of_nonneg_right htop hτ) (le_refl _)
+
+private lemma deTurckLieConnectionDifferenceDerivativeSym_symm_bound
+    (q Ktop Kc cPer CLT G τ W : ℝ)
+    (hq : q ≤ (2 * Ktop * (1 + cPer)) * G * τ +
+      (2 * Kc + 2 * G * cPer * Kc + 2 * CLT) * W) :
+    2 * q + 2 * q ≤ (8 * Ktop * (1 + cPer)) * G * τ +
+      (8 * Kc + 8 * G * cPer * Kc + 8 * CLT) * W := by
+  calc
+    2 * q + 2 * q ≤
+        2 * ((2 * Ktop * (1 + cPer)) * G * τ +
+          (2 * Kc + 2 * G * cPer * Kc + 2 * CLT) * W) +
+        2 * ((2 * Ktop * (1 + cPer)) * G * τ +
+          (2 * Kc + 2 * G * cPer * Kc + 2 * CLT) * W) :=
+      add_le_add (mul_le_mul_of_nonneg_left hq (by norm_num))
+        (mul_le_mul_of_nonneg_left hq (by norm_num))
+    _ = (8 * Ktop * (1 + cPer)) * G * τ +
+        (8 * Kc + 8 * G * cPer * Kc + 8 * CLT) * W := by ring
+
 private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDerivativeSym_topsep (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ i, 0 ≤ Kc i) ∧
@@ -677,36 +716,9 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
         KtopL * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) + KcL i * W :=
       hL g₁ T htie hδ_le hδ0 hbound i x
-    have htoplift : 2 * KtopL + 2 * diagonalGridGrowthFactor (E := E) i * cPer * KtopL ≤
-        (2 * KtopL * (1 + cPer)) * diagonalGridGrowthFactor (E := E) i := by
-      have hkey : (0 : ℝ) ≤ KtopL * (diagonalGridGrowthFactor (E := E) i - 1) :=
-        mul_nonneg hKtopL_nn (sub_nonneg.mpr happ_ge1)
-      nlinarith only [hkey]
-    calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-            ((iteratedCovGrad (I := I) g₀ 0 4 i
-              (deTurckLieConnectionDifferenceDerivativeLoweredCc (I := I) (M := M) g₀ g₁ g_bg)).toSection x) +
-          2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-            ((iteratedCovGrad (I := I) g₀ 0 4 i
-              (deTurckLieConnectionDifferenceDerivativeLoweredPerturbCc (I := I) (M := M) g₀ T g₁ g_bg)).toSection x)
-        ≤ 2 * (KtopL * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) + KcL i * W) +
-            2 * (diagonalGridGrowthFactor (E := E) i * cPer * KtopL *
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-                    ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
-                (diagonalGridGrowthFactor (E := E) i * cPer * (KcL i * W) + CLT i * W)) := by
-          exact add_le_add
-            (mul_le_mul_of_nonneg_left hL0 (by norm_num))
-            (mul_le_mul_of_nonneg_left hPer (by norm_num))
-      _ = (2 * KtopL + 2 * diagonalGridGrowthFactor (E := E) i * cPer * KtopL) *
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
-          (2 * KcL i + 2 * diagonalGridGrowthFactor
-            (E := E) i * cPer * KcL i + 2 * CLT i) * W := by ring
-      _ ≤ (2 * KtopL * (1 + cPer)) * diagonalGridGrowthFactor (E := E) i *
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
-          (2 * KcL i + 2 * diagonalGridGrowthFactor (E := E) i * cPer * KcL i + 2 * CLT i) * W :=
-          add_le_add (mul_le_mul_of_nonneg_right htoplift hτ_nn) (le_refl _)
+    exact deTurckLieConnectionDifferenceDerivativeSym_add_bound
+      _ _ KtopL (KcL i) cPer (CLT i) (diagonalGridGrowthFactor (E := E) i) _ W
+      hL0 hPer hKtopL_nn hτ_nn happ_ge1
   have hperm : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 0 4 i
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
@@ -721,29 +733,9 @@ private theorem exists_riemannianFiberNormSq_deTurckLieConnectionDifferenceDeriv
       (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg))
     (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg) x) ?_
   rw [hperm]
-  calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-          ((iteratedCovGrad (I := I) g₀ 0 4 i
-            (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg)).toSection x) +
-        2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
-          ((iteratedCovGrad (I := I) g₀ 0 4 i
-            (deTurckLieConnectionDifferenceDerivativeLoweredG1Cc (I := I) (M := M) g₀ T g₁ g_bg)).toSection x)
-      ≤ 2 * ((2 * KtopL * (1 + cPer)) * diagonalGridGrowthFactor (E := E) i *
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
-          (2 * KcL i + 2 * diagonalGridGrowthFactor (E := E) i * cPer * KcL i + 2 * CLT i) * W) +
-        2 * ((2 * KtopL * (1 + cPer)) * diagonalGridGrowthFactor (E := E) i *
-            riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
-          (2 * KcL i + 2 * diagonalGridGrowthFactor
-            (E := E) i * cPer * KcL i + 2 * CLT i) * W) := by
-        exact add_le_add
-          (mul_le_mul_of_nonneg_left hG1 (by norm_num))
-          (mul_le_mul_of_nonneg_left hG1 (by norm_num))
-    _ = (8 * KtopL * (1 + cPer)) * diagonalGridGrowthFactor (E := E) i *
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) +
-        (8 * KcL i + 8 * diagonalGridGrowthFactor
-          (E := E) i * cPer * KcL i + 8 * CLT i) * W := by ring
+  exact deTurckLieConnectionDifferenceDerivativeSym_symm_bound
+    _ KtopL (KcL i) cPer (CLT i) (diagonalGridGrowthFactor (E := E) i) _ W hG1
+
 
 theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_pointwise_tame_bound (g₀ g_bg : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

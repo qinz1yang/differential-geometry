@@ -45,7 +45,8 @@ theorem div_sqrt_le_inv_sqrt_O31 {c Ry Rp : ℝ} (hc : 0 < c) (hRy : 0 < Ry) (hR
   have h1 := Real.sq_sqrt hRy.le
   have h2 := Real.sq_sqrt hRp.le
   have hcs : c * Real.sqrt Rp ≤ Real.sqrt Ry := by
-    nlinarith [mul_pos hc hsp]
+    apply (sq_le_sq₀ (mul_nonneg hc.le hsp.le) hsy.le).mp
+    simpa only [mul_pow, h1, h2] using h
   rw [div_le_iff₀ hsy]
   calc c = (Real.sqrt Rp)⁻¹ * (c * Real.sqrt Rp) := by field_simp
     _ ≤ (Real.sqrt Rp)⁻¹ * Real.sqrt Ry := mul_le_mul_of_nonneg_left hcs (inv_nonneg.mpr hsp.le)
@@ -94,7 +95,7 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   refine ⟨κ, hκ, ?_⟩
   intro s y z ρ htime hneck hRy hratio hesc
   have hC2 : (1 : ℝ) ≤ Hp.C2 := Hp.C2_ge_one
-  filter_upwards [hesc (ρ + 1 / 50) (by linarith),
+  filter_upwards [hesc (ρ + 1 / 50) (by linarith only),
     hratio.eventually (eventually_gt_atTop (2 * Hp.C2)),
     htime.eventually (eventually_ge_atTop (max T T0)), hRy.eventually (eventually_ge_atTop 1)]
     with n hz hc hTn hR1
@@ -116,15 +117,22 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     obtain ⟨W, -, -⟩ := hT0 (s n) hTn0 p (lt_of_le_of_lt hthr hp1)
     have hb := (W.scalar_bounds_of_mem_ball (z := z n) hpz).2
     change metricScalarAt g' (z n) ≤ Hp.C2 * metricScalarAt g' p at hb
-    nlinarith
+    have hC2pos : 0 < Hp.C2 := lt_of_lt_of_le zero_lt_one hC2
+    apply (not_lt_of_ge hb)
+    calc Hp.C2 * metricScalarAt g' p < Hp.C2 * (2 * Ry) :=
+        mul_lt_mul_of_pos_left hp2 hC2pos
+      _ = 2 * Hp.C2 * Ry := by ring
+      _ < metricScalarAt g' (z n) := hzR
   -- no point below `2 Ry` within `2/5` of `z`
   have hshort : ∀ x : (s n).stage.Carrier, metricScalarAt g' x < 2 * Ry →
       riemannianEDistOf g' x (z n) < ENNReal.ofReal ((2 / 5) / Real.sqrt Ry) → False := by
     intro x hx2 hxz
     by_cases hx3 : 3 / 2 * Ry ≤ metricScalarAt g' x
-    · have hxpos : 0 < metricScalarAt g' x := by linarith
-      refine hkey x (by linarith) hx2 (lt_of_lt_of_le hxz (ENNReal.ofReal_le_ofReal ?_))
-      exact div_sqrt_le_inv_sqrt_O31 (by norm_num) hRpos hxpos (by nlinarith)
+    · have hxpos : 0 < metricScalarAt g' x := by linarith only [hRpos, hx3]
+      refine hkey x (by linarith only [hRpos, hx3]) hx2
+        (lt_of_lt_of_le hxz (ENNReal.ofReal_le_ofReal ?_))
+      exact div_sqrt_le_inv_sqrt_O31 (by norm_num) hRpos hxpos
+        (by nlinarith only [hRpos, hx2])
     · rw [not_le] at hx3
       have hB := (isPathConnected_riemannianBallOf g' x
         (div_pos (by norm_num : (0 : ℝ) < 2 / 5) hsq)).isConnected.isPreconnected
@@ -133,10 +141,12 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
         rw [riemannianEDistOf_self]
         exact ENNReal.ofReal_pos.mpr (div_pos (by norm_num) hsq)
       have hmid : 3 / 2 * Ry ∈ Icc (metricScalarAt g' x) (metricScalarAt g' (z n)) :=
-        ⟨hx3.le, by nlinarith⟩
+        ⟨hx3.le, by nlinarith only [hC2, hRpos, hzR]⟩
       obtain ⟨x', hx'B, hx'⟩ := hB.intermediate_value hxB hxz hcont.continuousOn hmid
-      have hx'pos : 0 < metricScalarAt g' x' := by rw [hx']; linarith
-      refine hkey x' (by rw [hx']; linarith) (by rw [hx']; linarith) ?_
+      have hx'pos : 0 < metricScalarAt g' x' := by
+        rw [hx']; exact mul_pos (by norm_num) hRpos
+      refine hkey x' (by rw [hx']; linarith only [hRpos])
+        (by rw [hx']; linarith only [hRpos]) ?_
       have hx'x : riemannianEDistOf g' x' x < ENNReal.ofReal ((2 / 5) / Real.sqrt Ry) := by
         rw [riemannianEDistOf_comm]; exact hx'B
       calc riemannianEDistOf g' x' (z n)
@@ -149,13 +159,15 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
             congr 1; ring
         _ ≤ ENNReal.ofReal (Real.sqrt (metricScalarAt g' x'))⁻¹ :=
             ENNReal.ofReal_le_ofReal
-              (div_sqrt_le_inv_sqrt_O31 (by norm_num) hRpos hx'pos (by rw [hx']; nlinarith))
+              (div_sqrt_le_inv_sqrt_O31 (by norm_num) hRpos hx'pos
+                (by rw [hx']; nlinarith only [hRpos]))
   -- the split point
   by_cases hρ' : 0 < ρ - 19 / 50
   swap
   · exfalso
-    refine hshort (y n) (by linarith) (lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal ?_))
-    exact div_le_div_of_nonneg_right (by linarith) hsq.le
+    refine hshort (y n) (by change Ry < 2 * Ry; linarith only [hRpos])
+      (lt_of_lt_of_le hz (ENNReal.ofReal_le_ofReal ?_))
+    exact div_le_div_of_nonneg_right (by linarith only [hρ']) hsq.le
   have hsplit : riemannianEDistOf g' (y n) (z n) <
       ENNReal.ofReal ((ρ - 19 / 50) / Real.sqrt Ry + (2 / 5) / Real.sqrt Ry) := by
     have : (ρ - 19 / 50) / Real.sqrt Ry + (2 / 5) / Real.sqrt Ry = (ρ + 1 / 50) / Real.sqrt Ry := by
@@ -172,11 +184,11 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     rw [riemannianEDistOf_self]
     exact ENNReal.ofReal_pos.mpr (div_pos hρ' hsq)
   have hmid : 2 * Ry ∈ Icc (metricScalarAt g' (y n)) (metricScalarAt g' x) :=
-    ⟨by rw [← hRydef]; linarith, hx2⟩
+    ⟨by rw [← hRydef]; linarith only [hRpos], hx2⟩
   obtain ⟨w, hwB, hw⟩ := hB.intermediate_value hyB hyx hcont.continuousOn hmid
   have hq : (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ < metricScalarAt (s n).metric w := by
     change _ < metricScalarAt g' w
-    rw [hw]; linarith
+    rw [hw]; linarith only [hthr, hRpos]
   have hwz : riemannianEDistOf g' w (z n) < ⊤ := by
     have h1 : riemannianEDistOf g' w (y n) < ⊤ := by
       rw [riemannianEDistOf_comm]; exact lt_trans hwB ENNReal.ofReal_lt_top
@@ -185,19 +197,22 @@ theorem exists_buffered_rcw_O31 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       (ENNReal.add_lt_top.mpr ⟨h1, h2⟩)
   have hC2w : Hp.C2 * metricScalarAt (s n).metric w < metricScalarAt (s n).metric (z n) := by
     change Hp.C2 * metricScalarAt g' w < metricScalarAt g' (z n)
-    rw [hw]; linarith
+    rw [hw]
+    calc Hp.C2 * (2 * Ry) = 2 * Hp.C2 * Ry := by ring
+      _ < metricScalarAt g' (z n) := hzR
   have hbuf : ∀ b : ℝ, 0 ≤ b → b ≤ 1 / 4 →
       riemannianBallOf (s n).metric w ((b / Real.sqrt 2) / Real.sqrt Ry) ⊆
         riemannianBallOf (s n).metric (y n) ((ρ - (Real.sqrt 2)⁻¹ / 4) / Real.sqrt Ry) := by
     intro b hb0 hb1 q hqB
     have hs2 : (7 / 5 : ℝ) ≤ Real.sqrt 2 := by
       rw [Real.le_sqrt (by norm_num) (by norm_num)]; norm_num
-    have hs2p : 0 < Real.sqrt 2 := by linarith
+    have hs2p : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
     have hinv : (Real.sqrt 2)⁻¹ ≤ 5 / 7 := by
-      rw [inv_le_comm₀ hs2p (by norm_num)]; linarith
+      rw [inv_le_comm₀ hs2p (by norm_num)]; linarith only [hs2]
     have harith : (ρ - 19 / 50) + b / Real.sqrt 2 ≤ ρ - (Real.sqrt 2)⁻¹ / 4 := by
       rw [div_eq_mul_inv b]
-      nlinarith [inv_nonneg.mpr hs2p.le]
+      have hbmul := mul_le_mul_of_nonneg_right hb1 (inv_nonneg.mpr hs2p.le)
+      linarith only [hbmul, hinv]
     change riemannianEDistOf g' (y n) q < ENNReal.ofReal _
     have hwq : riemannianEDistOf g' w q < ENNReal.ofReal ((b / Real.sqrt 2) / Real.sqrt Ry) :=
       hqB

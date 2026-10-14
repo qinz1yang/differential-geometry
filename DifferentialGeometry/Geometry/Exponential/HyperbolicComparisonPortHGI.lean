@@ -239,12 +239,6 @@ theorem hyperbolicComparison_inner_of_radial_curvature (g : SmoothRiemannianMetr
     Hyperboloid.origin p u w j hi (-1)
     (fun t _ => hyperboloid_riemannOp _)
     hR
-  have hmodel : (fun a : E => expMapIntrinsic (I := 𝓘(ℝ, E))
-        Hyperboloid.riemannianMetric hHNorm Hyperboloid.origin
-        (show TangentSpace 𝓘(ℝ, E) (Hyperboloid.origin : Hyperboloid E) from a)) = Φ := by
-    funext a
-    rfl
-  rw [hmodel] at ht
   change g.inner (expM (j u))
     (mfderiv 𝓘(ℝ, E) I expM (j u) (j w))
     (mfderiv 𝓘(ℝ, E) I expM (j u) (j w)) =

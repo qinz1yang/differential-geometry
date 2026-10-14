@@ -57,6 +57,23 @@ theorem coefficientRm04_nonneg_of_normal_chart_limit
     Metric.isOpen_ball hwD hB hb (hconv {w} isCompact_singleton hwD) hpos hε hlow w
     (Set.mem_singleton w) v u
 
+private theorem eventually_edist_lt_ofReal_of_radial_bound
+    {E : Type*} [NormedAddCommGroup E]
+    {Y : ℕ → Type*} [∀ i, MetricSpace (Y i)]
+    (p z : ∀ i, Y i) (f : ∀ i, E → Y i)
+    {a d : ℝ} (hsmall : 2 * a < 1)
+    (hz : ∀ i, dist (z i) (p i) < d + 2)
+    (hf : ∀ i, ∀ w ∈ ball (0 : E) a, dist (f i w) (z i) = ‖w‖)
+    {L : ℕ → ℝ} (hL : Tendsto L atTop atTop) :
+    ∀ᶠ i in atTop, ∀ w ∈ ball (0 : E) a,
+      edist (p i) (f i w) < ENNReal.ofReal (L i) := by
+  filter_upwards [hL.eventually_gt_atTop (d + 3)] with i hi w hw
+  have hw' : ‖w‖ < a := mem_ball_zero_iff.mp hw
+  have hzi : dist (z i) (p i) < d + 2 := hz i
+  have htri := dist_triangle (p i) (z i) (f i w)
+  rw [dist_comm (p i) (z i), dist_comm (z i) (f i w), hf i w hw] at htri
+  exact edist_lt_ofReal.mpr (by linarith only [hi, hw', hzi, hsmall, htri])
+
 theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional_curvature
     (n K : ℕ) (hn : 2 ≤ n) (hK : 3 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) (hA : ∀ R > 0, 0 < A R) :
@@ -266,36 +283,40 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
   let _ : ∀ i, MetricSpace (P i).M := fun i =>
     HopfRinow.riemMetricSpace (I := 𝓘(ℝ, E)) (M := (P i).M)
   intro Q hvol hcurv η L hη hL hsec
-  obtain ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
-    τ, g, ψ, hcover, b, hrest⟩ := hmain P hcomplete hconn Q hvol hcurv
+  obtain ⟨φ, X, m, hlimit⟩ := hmain P hcomplete hconn Q hvol hcurv
+  letI : MetricSpace X := m
+  have hφ := hlimit.1
+  have hXp := hlimit.2.1
+  have hXc := hlimit.2.2.1
+  have hpc := hlimit.2.2.2.1
+  have hcc := hlimit.2.2.2.2.1
+  obtain ⟨p, hpointed⟩ := hlimit.2.2.2.2.2
+  have hGH := hpointed.1
+  have hlen := hpointed.2.1
+  have hseg := hpointed.2.2.1
+  obtain ⟨ν, R, ε, F, happrox⟩ := hpointed.2.2.2
+  have hν := happrox.1
+  have hR := happrox.2.1
+  have hε := happrox.2.2.1
+  obtain ⟨q, z, Φ, τ, g, ψ, hcover, b, hrest⟩ := happrox.2.2.2
   have hτ : StrictMono τ := hrest.2.2.1
   have hψ : StrictMono (fun i => φ (ν (τ i))) := hφ.comp (hν.comp hτ)
   refine ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
     τ, g, ψ, hcover, b, fun j => ?_, hrest⟩
   have hA := hrest.2.2.2.2.1 j
   have hB1 := hrest.2.2.2.2.2.1 j
-  have hK2 : 2 ≤ K - 1 := by omega
+  have hK2 : 2 ≤ K - 1 := Nat.le_sub_of_add_le hK
   have hsec' : ∀ᶠ i in atTop, ∀ w ∈ ball (0 : E) (a (j.elim 0 Prod.fst)),
       SectionalBoundedBelowAt (P (φ (ν (τ i)))).metric (Φ j (τ i) w) (-η (φ (ν (τ i)))) := by
-    filter_upwards [(hL.comp hψ.tendsto_atTop).eventually_gt_atTop
-      (((j.elim 0 Prod.fst : ℕ) : ℝ) + 3)] with i hi w hw
-    apply hsec (φ (ν (τ i)))
-    have hi' : ((j.elim 0 Prod.fst : ℕ) : ℝ) + 3 < L (φ (ν (τ i))) := hi
-    have hz : dist (z j (τ i)) (P (φ (ν (τ i)))).basepoint <
-        ((j.elim 0 Prod.fst : ℕ) : ℝ) + 2 := (hA.2.2.1 (τ i)).2
-    have hrad : dist (Φ j (τ i) w) (z j (τ i)) = ‖w‖ :=
-      (hA.2.2.2.2.1 (τ i)).2.2.2.2.2.2.2.2.1 w
-        (Metric.ball_subset_ball (by linarith [ha (j.elim 0 Prod.fst)]) hw)
-    have hw' : ‖w‖ < a (j.elim 0 Prod.fst) := mem_ball_zero_iff.mp hw
-    have hsmall : 2 * a (j.elim 0 Prod.fst) < 1 := (hC (j.elim 0 Prod.fst)).2
-    have htri := dist_triangle (P (φ (ν (τ i)))).basepoint (z j (τ i)) (Φ j (τ i) w)
-    rw [dist_comm (P (φ (ν (τ i)))).basepoint (z j (τ i)),
-      dist_comm (z j (τ i)) (Φ j (τ i) w), hrad] at htri
-    have hd : dist (P (φ (ν (τ i)))).basepoint (Φ j (τ i) w) < L (φ (ν (τ i))) := by
-      linarith
-    have h2 : edist (P (φ (ν (τ i)))).basepoint (Φ j (τ i) w) <
-        ENNReal.ofReal (L (φ (ν (τ i)))) := edist_lt_ofReal.mpr hd
-    exact h2
+    have hball := eventually_edist_lt_ofReal_of_radial_bound
+      (fun i => (P (φ (ν (τ i)))).basepoint) (fun i => z j (τ i))
+      (fun i => Φ j (τ i)) (hC (j.elim 0 Prod.fst)).2
+      (fun i => (hA.2.2.1 (τ i)).2)
+      (fun i w hw => (hA.2.2.2.2.1 (τ i)).2.2.2.2.2.2.2.2.1 w
+        (Metric.ball_subset_ball (by linarith only [ha (j.elim 0 Prod.fst)]) hw))
+      (hL.comp hψ.tendsto_atTop)
+    filter_upwards [hball] with i hi w hw
+    exact hsec (φ (ν (τ i))) (Φ j (τ i) w) (hi w hw)
   exact coefficientRm04_nonneg_of_normal_chart_limit (E := E)
     (Y := fun i => (P (φ (ν (τ i)))).M) (ε := fun i => η (φ (ν (τ i))))
     (fun i => (P (φ (ν (τ i)))).metric) (fun i => Φ j (τ i)) (ha (j.elim 0 Prod.fst))

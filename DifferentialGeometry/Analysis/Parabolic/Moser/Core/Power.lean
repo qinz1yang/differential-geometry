@@ -754,17 +754,16 @@ theorem weighted_caccioppoli_positive_rpow_of_supersolution
       rw [hneg_deriv]
       linarith
     have hmul := mul_le_mul_of_nonneg_left hbase (hweight_nonneg t ht)
-    ring_nf at hmul ⊢
-    linarith
+    simpa only [mul_add, add_assoc] using
+      add_le_add (le_refl (dweight t * negMass t)) hmul
   have hresult := weight_mul_energy_inequality
     hab hdweight hweight hdnegMass_cont hnegMass_deriv hdissipation hrhs hpointwise
-  simp only [negMass, mass, dirichlet, error, c, e, w,
-    mul_neg, sub_neg_eq_add] at hresult
-  convert hresult using 1
-  · ring
-  · apply intervalIntegral.integral_congr
-    intro t _
-    ring
+  change weight a * mass a - weight b * mass b +
+      (∫ t in a..b, weight t * (c * dirichlet t)) ≤
+    ∫ t in a..b, (-dweight t) * mass t + weight t * (e * error t)
+  simpa only [negMass, mul_neg, neg_mul, sub_neg_eq_add, sub_eq_add_neg, neg_neg,
+    add_comm] using
+    hresult
 
 theorem backward_caccioppoli_inner_energy_positive_rpow_of_supersolution
     (g : SmoothRiemannianMetric I M)

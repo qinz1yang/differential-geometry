@@ -167,33 +167,32 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
   have hUn : ∀ j, ‖U j‖ = 1 := fun j => by
     have h : ‖U j‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, hEnorm.inner_eq, (hU j).1]
-    have := norm_nonneg (U j); nlinarith
+    nlinarith only [h, norm_nonneg (U j)]
   have hoff : ∀ j k, j ≠ k → |(⟪U j, U k⟫_ℝ)| ≤ 2 * δ := fun j k hjk => by
     rw [hEnorm.inner_eq]
     exact cross_abs_le_O8 g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hz j k hjk
       (U j) (U k) (hU j).1 (hU k).1 (hU j).2 (hU k).2
   have hdimT : Module.finrank ℝ (TangentSpace I z) = 3 := hdim
-  obtain ⟨V₀, hV₀, hV₀n⟩ := exists_inner_eq_O8 U hUn (by linarith) hoff hdimT (fun j => -Rv j)
+  obtain ⟨V₀, hV₀, hV₀n⟩ := exists_inner_eq_O8 U hUn (by linarith only [hδ1]) hoff hdimT (fun j => -Rv j)
   have hsumR : ∑ j, (-Rv j) ^ 2 = ‖Rv‖ ^ 2 := by
     rw [euclidean_norm_three_CX7, Real.sq_sqrt (by positivity)]
     simp [Fin.sum_univ_three]
   rw [hsumR] at hV₀n
-  have hq : 0 < 1 - 4 * δ := by linarith
+  have hq : 0 < 1 - 4 * δ := by linarith only [hδ1]
   have hV₀ne : V₀ ≠ 0 := by
     intro h
-    have h0 := hV₀ 0
-    have h1 := hV₀ 1
-    have h2 := hV₀ 2
-    rw [h, inner_zero_right] at h0 h1 h2
-    have : Rv 0 = 0 ∧ Rv 1 = 0 ∧ Rv 2 = 0 := ⟨by linarith, by linarith, by linarith⟩
     apply hR0
-    ext j; fin_cases j <;> simp [this.1, this.2.1, this.2.2]
+    ext j
+    have hj := hV₀ j
+    rw [h, inner_zero_right] at hj
+    exact neg_eq_zero.mp hj.symm
   have hV₀pos : 0 < ‖V₀‖ := norm_pos_iff.mpr hV₀ne
   set N := ‖V₀‖ with hN
   -- `N √(1-4δ) ≤ ‖R‖`
   have hNR : N * Real.sqrt (1 - 4 * δ) ≤ ‖Rv‖ := by
     have h1 : (N * Real.sqrt (1 - 4 * δ)) ^ 2 ≤ ‖Rv‖ ^ 2 := by
-      rw [mul_pow, Real.sq_sqrt hq.le]; nlinarith
+      rw [mul_pow, Real.sq_sqrt hq.le]
+      nlinarith only [hV₀n]
     exact (pow_le_pow_iff_left₀ (by positivity) (norm_nonneg _) two_ne_zero).mp h1
   set V : TangentSpace I z := N⁻¹ • V₀ with hVdef
   have hV : g.inner z V V = 1 := by
@@ -201,24 +200,24 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
       real_inner_self_eq_norm_sq]
     have hNne : N ≠ 0 := hV₀pos.ne'
     change N⁻¹ * (N⁻¹ * N ^ 2) = 1
-    field_simp
+    field_simp [hNne]
   have hUV : ∀ j, g.inner z (U j) V = -Rv j / N := fun j => by
     rw [← hEnorm.inner_eq, hVdef, real_inner_smul_right, hV₀ j]; ring
   obtain ⟨ρz, hρz, hsmall⟩ := exists_geodesic_dist_eq_small_O8 g hEnorm z
   set gap := Real.sqrt (1 - 4 * δ) - Real.sqrt 3 * (2 * δ) - κ with hgap
-  have hgap0 : 0 < gap := by linarith
+  have hgap0 : 0 < gap := by linarith only [hκ]
   set m := min (min (min ρz ε₀) (min 1 (a₀ / 2))) (min N (gap / (3 * Real.sqrt 3 * K + 1)))
     with hm
   have hden : 0 < 3 * Real.sqrt 3 * K + 1 := by positivity
   have hm0 : 0 < m := by
     have : 0 < gap / (3 * Real.sqrt 3 * K + 1) := div_pos hgap0 hden
-    have h1 : (0 : ℝ) < a₀ / 2 := by linarith
+    have h1 : (0 : ℝ) < a₀ / 2 := by linarith only [ha₀]
     simp only [hm, lt_min_iff]
     exact ⟨⟨⟨hρz, hε₀⟩, ⟨zero_lt_one, h1⟩⟩, ⟨hV₀pos, this⟩⟩
   set s := m / 2 with hs
   have hs0 : 0 < s := by positivity
-  have hsle : s ≤ m := by linarith
-  have hslt : s < m := by linarith
+  have hsle : s ≤ m := by linarith only [hm0, hs]
+  have hslt : s < m := by linarith only [hm0, hs]
   have hsρ : s < ρz :=
     lt_of_lt_of_le hslt ((min_le_left _ _).trans ((min_le_left _ _).trans (min_le_left _ _)))
   have hsε : s < ε₀ :=
@@ -249,21 +248,20 @@ theorem descent_CX7 (hdim : Module.finrank ℝ E = 3)
     ext j
     simp only [ev, hf, hRv, PiLp.sub_apply, PiLp.smul_apply, distanceCoordinates_apply,
       smul_eq_mul, hUV j, hlam]
-    field_simp
     ring
   have hev : ‖ev‖ ≤ Real.sqrt 3 * (2 * δ * s + 3 * K * s ^ 2) :=
     norm_le_sqrt3_of_abs_le_CX7 ev (fun j => by simpa [ev] using hke j)
   have hfz : ‖f z - w‖ = ‖Rv‖ := by rw [hRv]; exact norm_sub_rev _ _
   have hlamR : s * Real.sqrt (1 - 4 * δ) ≤ lam * ‖Rv‖ := by
     calc s * Real.sqrt (1 - 4 * δ) = lam * (N * Real.sqrt (1 - 4 * δ)) := by
-           rw [hlam]; field_simp
+           rw [hlam, ← mul_assoc, div_mul_cancel₀ _ hV₀pos.ne']
          _ ≤ lam * ‖Rv‖ := mul_le_mul_of_nonneg_left hNR hlam0
   refine ⟨y, hyball, ?_⟩
   rw [hdec, hfz, hzy]
   have hn : ‖ev - (1 - lam) • Rv‖ ≤ ‖ev‖ + (1 - lam) * ‖Rv‖ := by
     calc ‖ev - (1 - lam) • Rv‖ ≤ ‖ev‖ + ‖(1 - lam) • Rv‖ := norm_sub_le _ _
       _ = ‖ev‖ + (1 - lam) * ‖Rv‖ := by
-          rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith)]
+          rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by linarith only [hlam1])]
   -- `3√3 K s ≤ gap * (3√3K)/(3√3K+1) < gap`
   have hKs : 3 * Real.sqrt 3 * K * s < gap := by
     have hden : 0 < 3 * Real.sqrt 3 * K + 1 := by positivity

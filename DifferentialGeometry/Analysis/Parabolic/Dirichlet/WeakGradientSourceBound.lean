@@ -232,6 +232,59 @@ private theorem norm_gradient_source_le
   have heq : F = F' := Lp.ext (hF.trans hF'.symm)
   rwa [heq]
 
+private theorem norm_gradient_source_lpNorm_le
+    (dA dDA : ι → ι → P → ℝ)
+    (hdA : ∀ i j, MemLp (dA i j) ∞ μ)
+    (hdDA : ∀ i j, MemLp (dDA i j) ∞ μ)
+    (dC C : ι → P → ℝ)
+    (hdC : ∀ i, MemLp (dC i) ∞ μ)
+    (hC : ∀ i, MemLp (C i) ∞ μ)
+    (dC₀ C₀ dρ ddρ : P → ℝ)
+    (hdC₀ : MemLp dC₀ ∞ μ) (hC₀ : MemLp C₀ ∞ μ)
+    (hdρ : MemLp dρ ∞ μ) (hddρ : MemLp ddρ ∞ μ)
+    (H : ι → ι → Lp ℝ 2 μ)
+    (V : ι → P → ℝ) (hV : ∀ i, MemLp (V i) 2 μ)
+    (U : P → ℝ) (hU : MemLp U 2 μ) (R : Lp ℝ 2 μ)
+    (k : ι) (F : Lp ℝ 2 μ)
+    (hF : F =ᵐ[μ] fun p =>
+      (∑ i, ∑ j, dA i j p * H i j p) +
+      (∑ i, ∑ j, dDA i j p * V i p) +
+      (∑ i, C i p * H i k p) + (∑ i, dC i p * V i p) +
+      C₀ p * V k p + dC₀ p * U p - dρ p * R p - ddρ p * U p) :
+    ‖F‖ ≤
+      (∑ i, ∑ j, lpNorm (dA i j) ∞ μ * ‖H i j‖) +
+      (∑ i, ∑ j, lpNorm (dDA i j) ∞ μ * lpNorm (V i) 2 μ) +
+      (∑ i, lpNorm (C i) ∞ μ * ‖H i k‖) +
+      (∑ i, lpNorm (dC i) ∞ μ * lpNorm (V i) 2 μ) +
+      lpNorm C₀ ∞ μ * lpNorm (V k) 2 μ + lpNorm dC₀ ∞ μ * lpNorm U 2 μ +
+      lpNorm dρ ∞ μ * ‖R‖ + lpNorm ddρ ∞ μ * lpNorm U 2 μ := by
+  have hb := norm_gradient_source_le dA dDA hdA hdDA
+    (fun i j => lpNorm (dA i j) ∞ μ) (fun i j => lpNorm (dDA i j) ∞ μ)
+    (fun i j => ae_le_lpNorm_exponent_top (hdA i j))
+    (fun i j => ae_le_lpNorm_exponent_top (hdDA i j))
+    dC C hdC hC (fun i => lpNorm (dC i) ∞ μ) (fun i => lpNorm (C i) ∞ μ)
+    (fun i => ae_le_lpNorm_exponent_top (hdC i)) (fun i => ae_le_lpNorm_exponent_top (hC i))
+    dC₀ C₀ dρ ddρ hdC₀ hC₀ hdρ hddρ
+    (lpNorm dC₀ ∞ μ) (lpNorm C₀ ∞ μ) (lpNorm dρ ∞ μ) (lpNorm ddρ ∞ μ)
+    (ae_le_lpNorm_exponent_top hdC₀) (ae_le_lpNorm_exponent_top hC₀)
+    (ae_le_lpNorm_exponent_top hdρ) (ae_le_lpNorm_exponent_top hddρ)
+    (fun i j p => H i j p) (fun i j => Lp.memLp (H i j)) V hV U R hU (Lp.memLp R) k F hF
+  simpa only [Lp.toLp_coeFn, Lp.norm_toLp, toReal_eLpNorm] using hb
+
+private theorem gradient_source_formula_rearrange
+    (dA dDA : ι → ι → ℝ) (C dC : ι → ℝ)
+    (H : ι → ι → ℝ) (V : ι → ℝ)
+    (C₀ dC₀ dρ ddρ U R : ℝ) (k : ι) :
+    (∑ i, ∑ j, (dA i j * H i j + dDA i j * V i)) +
+      (∑ i, (dC i * V i + C i * H i k)) +
+      (dC₀ - ddρ) * U + C₀ * V k - dρ * R =
+    (∑ i, ∑ j, dA i j * H i j) +
+      (∑ i, ∑ j, dDA i j * V i) +
+      (∑ i, C i * H i k) + (∑ i, dC i * V i) +
+      C₀ * V k + dC₀ * U - dρ * R - ddρ * U := by
+  simp only [Finset.sum_add_distrib]
+  ring
+
 open Bundle Manifold Set
 open scoped ContDiff Manifold NNReal Topology
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
@@ -426,22 +479,14 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_norm_le
       (∑ i, C i p * H i k p) + (∑ i, DC k i p * V i p) +
       C₀ p * V k p + DC₀ k p * U p - Dρ k p * R p - DDρ k p * U p := by
     filter_upwards [hFormula k] with p hp
-    rw [hp]
-    simp only [DA, DDA, DC, DC₀, Dρ, DDρ, Finset.sum_add_distrib]
-    ring
-  have hb := norm_gradient_source_le (DA k) (DDA k) hDA hDDA
-    (fun i j => lpNorm (DA k i j) ∞ ν) (fun i j => lpNorm (DDA k i j) ∞ ν)
-    (fun i j => ae_le_lpNorm_exponent_top (hDA i j))
-    (fun i j => ae_le_lpNorm_exponent_top (hDDA i j))
-    (DC k) C hDCmem hC (fun i => lpNorm (DC k i) ∞ ν) (fun i => lpNorm (C i) ∞ ν)
-    (fun i => ae_le_lpNorm_exponent_top (hDCmem i)) (fun i => ae_le_lpNorm_exponent_top (hC i))
-    (DC₀ k) C₀ (Dρ k) (DDρ k) hDC₀mem hC₀ hDρ hDDρ
-    (lpNorm (DC₀ k) ∞ ν) (lpNorm C₀ ∞ ν) (lpNorm (Dρ k) ∞ ν) (lpNorm (DDρ k) ∞ ν)
-    (ae_le_lpNorm_exponent_top hDC₀mem) (ae_le_lpNorm_exponent_top hC₀)
-    (ae_le_lpNorm_exponent_top hDρ) (ae_le_lpNorm_exponent_top hDDρ)
-    (fun i j p => H i j p) (fun i j => Lp.memLp (H i j)) (fun i p => V i p) hV U R hU (Lp.memLp R) k (F k) he
-  simpa only [Lp.toLp_coeFn, Lp.norm_toLp,
-    toReal_eLpNorm] using hb
+    exact hp.trans (gradient_source_formula_rearrange
+      (fun i j => DA k i j p) (fun i j => DDA k i j p)
+      (fun i => C i p) (fun i => DC k i p)
+      (fun i j => H i j p) (fun i => V i p)
+      (C₀ p) (DC₀ k p) (Dρ k p) (DDρ k p) (U p) (R p) k)
+  exact norm_gradient_source_lpNorm_le (DA k) (DDA k) hDA hDDA
+    (DC k) C hDCmem hC (DC₀ k) C₀ (Dρ k) (DDρ k) hDC₀mem hC₀ hDρ hDDρ
+    H (fun i p => V i p) hV U hU R k (F k) he
 
 theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_source_bound
     {q : SmoothRiemannianMetric I_hs M}

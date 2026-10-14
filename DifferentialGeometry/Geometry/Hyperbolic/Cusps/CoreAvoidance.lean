@@ -94,48 +94,8 @@ theorem not_mem_axial_core_of_metric_approximation_in_cusp
         Φ o ∉ (normalizedUniversalCoverProjection gTarget hgTarget (-1 / 4) quarter_negative
           xTarget hsecTarget iTarget) ''
             (AxisGeometry.axis ξ η ∩ OrbifoldThinRegions.thinRegion (by decide) ΓTarget r {ξ, η}) := by
-  let _ : Inhabited M := ⟨x₀⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
-  let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover M) :=
-    IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
-  let _ : T3Space (UniversalCover M) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover M → Type _) := ⟨ĝ.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover M → Type _) :=
-    ⟨⟨ĝ.inner, ĝ.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover M) := EMetricSpace.ofRiemannianMetric I (UniversalCover M)
-  let _ : PseudoEMetricSpace (UniversalCover M) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  let _ : Inhabited N := ⟨xTarget⟩
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  let _ : LocallyPathConnectedSpace N := ChartedSpace.locallyPathConnectedSpace H N
-  let _ : SemilocallySimplyConnectedSpace N := manifold_semilocallySimplyConnectedSpace (I := I)
-  let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
-  let _ : SecondCountableTopology N := ChartedSpace.secondCountable_of_sigmaCompact H N
-  let gTargetN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) gTarget
-  let ĝTarget := UniversalCover.liftedMetric (I := I) gTargetN
-  let hĝTarget : RiemannianMetricComplete ĝTarget := UniversalCover.liftedMetric_complete gTargetN (hgTarget.scaleMetric _ _)
-  let _ : IsManifold I 1 (UniversalCover N) :=
-    IsManifold.of_le (I := I) (M := UniversalCover N) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace (UniversalCover N) := Manifold.metrizableSpace I (UniversalCover N)
-  let _ : T3Space (UniversalCover N) := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I : UniversalCover N → Type _) := ⟨ĝTarget.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I : UniversalCover N → Type _) :=
-    ⟨⟨ĝTarget.inner, ĝTarget.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace (UniversalCover N) := EMetricSpace.ofRiemannianMetric I (UniversalCover N)
-  let _ : PseudoEMetricSpace (UniversalCover N) :=
-    (EMetricSpace.ofRiemannianMetric I (UniversalCover N)).toPseudoEMetricSpace
-  let _ : CompleteSpace (UniversalCover N) := hĝTarget.complete
-  dsimp only
-  intro i iTarget rSource D ξSource ξ η hne r hmargin hcollar hmem
+  intro gN ĝ hĝ gTargetN ĝTarget hĝTarget
+  intro i iTarget ρ σ ρTarget ΓTarget rSource D ξSource ξ η hne r hmargin hcollar hmem
   obtain ⟨y, ⟨hy, hthin⟩, hcenter⟩ := hmem
   obtain ⟨a, τ, γ, ha, ha2, hshort, hτeq, hτ, hT, hTbound, hshift, hγeq, hγ0,
       hpγ, hsγ, hgγ, huγ, hcapγ⟩ := exists_periodic_geodesic_of_mem_axial_thinRegion

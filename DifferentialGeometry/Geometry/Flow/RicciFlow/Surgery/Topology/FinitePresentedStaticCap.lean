@@ -362,25 +362,13 @@ theorem exists_presentedStaticCap_neck_heq_of_finiteMetricEvent_terminal (hD : 0
             ∃ S : E.PresentedStaticCap fixed D m ε b,
               S.delta = c * precision (e b).val.1 ∧ S.order = k' (e b) ∧
               HEq S.neck (d (e b)).oriented.toNormalizedNeck := by
-  let : ChartedSpace ThreeSpace Q :=
-    finiteCapChartedSpace ThreeModel finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
-  let : IsManifold ThreeModel ∞ Q :=
-    finiteCapQuotient_isManifold finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj hs
-  let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
-  let : CompactSpace Ret :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  let : CompactSpace Disc :=
-    (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
     hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
-  obtain ⟨e, he, hS⟩ := exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent_terminal hδ hδ1 f hf hdisj hs R o
-    hnontrivial hD oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
-    hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput
-  refine ⟨e, he, ?_⟩
-  intro b
-  obtain ⟨S, hδS, hkS, hNS, _⟩ := hS b
-  exact ⟨S, hδS, hkS, hNS⟩
+  apply Exists.imp _ (exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent_terminal
+    hδ hδ1 f hf hdisj hs R o hnontrivial hD oQ oRet oDisc G L E A B a hboundary
+    hB hDisc hCap htrace hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w hOutput)
+  intro e he
+  exact ⟨he.1, fun b => (he.2 b).imp fun S h => ⟨h.1, h.2.1, h.2.2.1⟩⟩
 
 /-- Choose the presented static cap family of a finite metric event, retaining the boundary labels,
 original neck data and window equations. -/

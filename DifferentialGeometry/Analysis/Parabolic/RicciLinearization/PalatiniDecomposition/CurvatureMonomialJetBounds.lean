@@ -319,6 +319,40 @@ lemma le_antidiagonalTupleGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (q : �
   rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
   rwa [zero_add] at h
 
+private theorem curvatureDecomposition_gridWindow_convolution_le
+    (b : ℕ → ℝ) (hb : ∀ l, 0 ≤ b l) (c : ℝ) (hc : 0 ≤ c)
+    (k : ℕ → ℝ) (hk : ∀ l, 0 ≤ k l) (i i' : ℕ) (hi' : i' ≤ i) :
+    (c * Combinatorics.antidiagonalTupleGridWindow b (i' + 1)) *
+        (∑ l ∈ Finset.range (i + 1 - i'),
+          k l * Combinatorics.antidiagonalTupleGridWindow b (l + 2)) ≤
+      (c * ∑ l ∈ Finset.range (i + 1 - i'),
+        k l * Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1)) *
+          Combinatorics.antidiagonalTupleGridWindow b (i + 2) := by
+  rw [Finset.mul_sum, Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_le_sum fun l hl => ?_
+  have hl' : l < i + 1 - i' := Finset.mem_range.mp hl
+  have hpair := Combinatorics.antidiagonalTupleGridWindow_mul_le b hb i' (l + 1)
+  have hmono : Combinatorics.antidiagonalTupleGridWindow b (i' + (l + 1) + 1) ≤
+      Combinatorics.antidiagonalTupleGridWindow b (i + 2) :=
+    Combinatorics.antidiagonalTupleGridWindow_mono b hb (by omega)
+  calc c * Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
+        (k l * Combinatorics.antidiagonalTupleGridWindow b (l + 2))
+      = (c * k l) * (Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
+          Combinatorics.antidiagonalTupleGridWindow b (l + 1 + 1)) :=
+        mul_mul_mul_comm _ _ _ _
+    _ ≤ (c * k l) * (Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1) *
+        Combinatorics.antidiagonalTupleGridWindow b (i' + (l + 1) + 1)) :=
+      mul_le_mul_of_nonneg_left hpair (mul_nonneg hc (hk l))
+    _ ≤ (c * k l) * (Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1) *
+        Combinatorics.antidiagonalTupleGridWindow b (i + 2)) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left hmono
+          (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg _ _))
+        (mul_nonneg hc (hk l))
+    _ = (c * (k l * Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1))) *
+        Combinatorics.antidiagonalTupleGridWindow b (i + 2) := by
+      simp only [mul_assoc]
+
 private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
     (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (σ : Equiv.Perm (Fin 4)) :
@@ -454,7 +488,7 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
       · subst hl0
         have hzero := riemannianFiberNormSq_ccTensor02Symm_le_of_gFibreOpBound (I := I) (M := M) g₀ S hδ0
           hboundS x
-        have hδsq : δ ^ 2 ≤ δ₀ ^ 2 := by nlinarith
+        have hδsq : δ ^ 2 ≤ δ₀ ^ 2 := pow_le_pow_left₀ hδ0 hδ_le 2
         have hone : (1 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (0 + 2) :=
           Combinatorics.one_le_antidiagonalTupleGridWindow b hb (by norm_num)
         have hCS0 : CS 0 = fr ^ 2 * δ₀ ^ 2 := by simp [hCS_def]
@@ -464,11 +498,11 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
           rw [iteratedCovGrad_zero]
           refine le_trans hzero ?_
           rw [hfr_def]
-          nlinarith [sq_nonneg (Module.finrank ℝ E : ℝ)]
+          exact mul_le_mul_of_nonneg_left hδsq (sq_nonneg _)
         rw [hCS0]
         refine le_trans hstep ?_
         have hcs_nn : (0 : ℝ) ≤ fr ^ 2 * δ₀ ^ 2 := by positivity
-        nlinarith [mul_le_mul_of_nonneg_left hone hcs_nn]
+        simpa only [mul_one] using mul_le_mul_of_nonneg_left hone hcs_nn
       · have hsymm := palatiniRiemannianFiberNormSq_iteratedCovGrad_ccTensor02Symm_le (I := I) (M := M) g₀ S l x
         have hsingle : b l ≤ Combinatorics.antidiagonalTupleGrid b l :=
           le_antidiagonalTupleGrid b hb l hl1
@@ -481,36 +515,12 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
           rw [ite_eq_right (by omega)]
         rw [hCSl, one_mul]
         exact le_trans hsymm (le_trans hsingle hgw)
-    calc riemannianFiberNormSq (I := I) (M := M) g₀ 4 (6 + l) x
-          ((iteratedCovGrad (I := I) g₀ 4 6 l
-            (slotExtendIter (I := I) (M := M) g₀ 0 2 4
-              (ccTensor02Symm (I := I) (M := M) g₀ S))).toSection x)
-        ≤ fr * riemannianFiberNormSq (I := I) (M := M) g₀ 3 (5 + l) x
-            ((iteratedCovGrad (I := I) g₀ 3 5 l
-              (slotExtendIter (I := I) (M := M) g₀ 0 2 3
-                (ccTensor02Symm (I := I) (M := M) g₀ S))).toSection x) := h4
-      _ ≤ fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + l) x
-            ((iteratedCovGrad (I := I) g₀ 2 4 l
-              (slotExtendIter (I := I) (M := M) g₀ 0 2 2
-                (ccTensor02Symm (I := I) (M := M) g₀ S))).toSection x)) :=
-          mul_le_mul_of_nonneg_left h3 hfr_nn
-      _ ≤ fr * (fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (3 + l) x
-            ((iteratedCovGrad (I := I) g₀ 1 3 l
-              (slotExtendIter (I := I) (M := M) g₀ 0 2 1
-                (ccTensor02Symm (I := I) (M := M) g₀ S))).toSection x))) := by
-          refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h2 hfr_nn) hfr_nn
-      _ ≤ fr * (fr * (fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 l
-              (ccTensor02Symm (I := I) (M := M) g₀ S)).toSection x)))) := by
-          refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left h1 hfr_nn) hfr_nn) hfr_nn
-      _ ≤ fr * (fr * (fr * (fr * (CS l *
-            Combinatorics.antidiagonalTupleGridWindow b (l + 2))))) := by
-          refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hbase hfr_nn)
-              hfr_nn) hfr_nn) hfr_nn
-      _ = (fr * (fr * (fr * (fr * CS l)))) *
-            Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by ring
+    have htower := le_trans h4
+      (mul_le_mul_of_nonneg_left (le_trans h3
+        (mul_le_mul_of_nonneg_left (le_trans h2
+          (mul_le_mul_of_nonneg_left (le_trans h1
+            (mul_le_mul_of_nonneg_left hbase hfr_nn)) hfr_nn)) hfr_nn)) hfr_nn)
+    simpa only [mul_assoc] using htower
   have hlift : riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i) x
       ((iteratedCovGrad (I := I) g₀ 4 2 i
         (curvatureActionMonomialCoeffField (I := I) (M := M) g₀ g₁
@@ -579,48 +589,10 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
       mul_nonneg (hCP_nn i')
         (Combinatorics.antidiagonalTupleGridWindow_nonneg b hb (i' + 1))
     refine le_trans (mul_le_mul hA1 hA2 hsum_nn hA1_rhs_nn) ?_
-    rw [Finset.mul_sum]
-    rw [show (CP i' * ∑ l ∈ Finset.range (i + 1 - i'),
-        (fr * (fr * (fr * (fr * CS l)))) *
-          Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1)) * W =
-        ∑ l ∈ Finset.range (i + 1 - i'),
-          (CP i' * ((fr * (fr * (fr * (fr * CS l)))) *
-            Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1))) * W from by
-      rw [Finset.mul_sum, Finset.sum_mul]]
-    refine Finset.sum_le_sum fun l hl => ?_
-    rw [Finset.mem_range] at hl
-    have hpair : Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
-        Combinatorics.antidiagonalTupleGridWindow b (l + 1 + 1) ≤
-        Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1) *
-          Combinatorics.antidiagonalTupleGridWindow b (i' + (l + 1) + 1) :=
-      Combinatorics.antidiagonalTupleGridWindow_mul_le b hb i' (l + 1)
-    have hmono : Combinatorics.antidiagonalTupleGridWindow b (i' + (l + 1) + 1) ≤ W := by
-      rw [hW_def]
-      exact Combinatorics.antidiagonalTupleGridWindow_mono b hb (by omega)
-    have hfr4CS_nn : (0 : ℝ) ≤ fr * (fr * (fr * (fr * CS l))) :=
-      mul_nonneg hfr_nn (mul_nonneg hfr_nn (mul_nonneg hfr_nn
-        (mul_nonneg hfr_nn (hCS_nn l))))
-    calc CP i' * Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
-          ((fr * (fr * (fr * (fr * CS l)))) *
-            Combinatorics.antidiagonalTupleGridWindow b (l + 2))
-        = (CP i' * (fr * (fr * (fr * (fr * CS l))))) *
-            (Combinatorics.antidiagonalTupleGridWindow b (i' + 1) *
-              Combinatorics.antidiagonalTupleGridWindow b (l + 1 + 1)) := by
-          rw [show l + 2 = l + 1 + 1 from rfl]
-          ring
-      _ ≤ (CP i' * (fr * (fr * (fr * (fr * CS l))))) *
-            (Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1) *
-              Combinatorics.antidiagonalTupleGridWindow b (i' + (l + 1) + 1)) := by
-          refine mul_le_mul_of_nonneg_left hpair ?_
-          exact mul_nonneg (hCP_nn i') hfr4CS_nn
-      _ ≤ (CP i' * (fr * (fr * (fr * (fr * CS l))))) *
-            (Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1) * W) := by
-          refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCP_nn i') hfr4CS_nn)
-          exact mul_le_mul_of_nonneg_left hmono
-            (Combinatorics.antidiagonalTupleGridWindowMulConst_nonneg _ _)
-      _ = (CP i' * ((fr * (fr * (fr * (fr * CS l)))) *
-            Combinatorics.antidiagonalTupleGridWindowMulConst i' (l + 1))) * W := by
-          ring
+    exact curvatureDecomposition_gridWindow_convolution_le b hb (CP i') (hCP_nn i')
+      (fun l => fr * (fr * (fr * (fr * CS l))))
+      (fun l => mul_nonneg hfr_nn (mul_nonneg hfr_nn (mul_nonneg hfr_nn
+        (mul_nonneg hfr_nn (hCS_nn l))))) i i' (Nat.le_of_lt_succ hi')
   refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
     (operatorFieldApplicationGdiag_nonneg (E := E) i)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]

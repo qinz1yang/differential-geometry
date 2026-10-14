@@ -30,10 +30,12 @@ theorem maximalRegularityDuhamelVectorMap_timeDeriv_eq_principal_add_drift
             tensorHsInclusion (g := g) (r := 0) (s := 0)
               (show (n : ℝ) + 1 ≤ (n : ℝ) + 2 by linarith))))).compLpL 2
         (timeMeasure T) (maximalRegularityDuhamelVectorField hT u₀ F) + F := by
-  rw [← AddCircle.piLpMap_tensorScaleLaplacian_eq_principal_add_drift]
-  exact maximalRegularityDuhamelVectorMap_timeDeriv_eq hT
-    (tensorResolventL2_isCompactOperator
-      (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0) u₀ F
+  simpa only [AddCircle.piLpMap_tensorScaleLaplacian_eq_principal_add_drift] using
+    (maximalRegularityDuhamelVectorMap_timeDeriv_eq
+      (ι := ι) (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
+      (g := g) (r := 0) (s := 0) (a := (n : ℝ)) hT
+      (tensorResolventL2_isCompactOperator
+        (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0) u₀ F)
 
 theorem maximalRegularityDuhamelVectorMap_timeDeriv_eq_parameterSecondDerivative
     {ι : Type*} [Fintype ι] (n : ℕ) {T : ℝ} (hT : 0 < T)

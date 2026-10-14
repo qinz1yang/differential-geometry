@@ -229,24 +229,35 @@ theorem parameterDriftOperatorH0Pi_smul_apply
     (by norm_num : (0 : ℝ) ≤ ((0 : ℕ) : ℝ))
   let d₁ := ccTensorToHs g 0 ((1 : ℕ) : ℝ) (scalarCc g (laplacianDriftCoefficient g))
   have hd : C d₁ = d := by
-    ext x
+    apply ContinuousMap.ext
+    intro x
     simp only [C, d₁, ContinuousLinearMap.comp_apply, tensorHsInclusion_ccTensorToHs,
       scalarH1ToContinuous_apply_ccTensorToHs,
       DifferentialGeometry.Analysis.Sobolev.scalar0_scalarCc]
     rfl
   have hder (w : TensorHs g 0 0 ((2 : ℕ) : ℝ)) :
       Z₀ (parameterDerivativeHs g 0 (K w)) = Z (D w) := by
-    have h := congrArg Z₀
-      (parameterDerivativeHs_tensorHsInclusion g (by omega : 0 ≤ 1) (N w))
-    simpa only [Z₀, Z, D, K, N, ContinuousLinearMap.comp_apply,
-      ← tensorHsInclusion_trans_apply, tensorHsInclusion_refl_apply] using h
+    have h := parameterDerivativeHs_tensorHsInclusion g (by decide : 0 ≤ 1) (N w)
+    dsimp only [N] at h
+    rw [← tensorHsInclusion_trans_apply] at h
+    change Z₀ (parameterDerivativeHs g 0 (K w)) =
+      Z (parameterDerivativeHs g 1 (N w))
+    rw [h]
+    exact (tensorHsInclusion_trans_apply _ _ _).symm
+  have hcoef : C (parameterDerivativeHs g 1 (c • N a) - d₁) =
+      c • C (D a) - d := by
+    calc
+      _ = C (parameterDerivativeHs g 1 (c • N a)) - C d₁ := C.map_sub _ _
+      _ = C (c • D a) - d := congrArg₂ (fun u w => u - w)
+        (congrArg C ((parameterDerivativeHs g 1).map_smul c (N a))) hd
+      _ = _ := congrArg (fun u => u - d) (C.map_smul c (D a))
   apply PiLp.ext
   intro i
   change scalarH0ContinuousMul g
     (C (parameterDerivativeHs g 1 (c • N a) - d₁))
-      (Z₀ (parameterDerivativeHs g 0 (K (v i)))) = _
-  rw [map_smul, C.map_sub, C.map_smul, hd, hder]
-  rfl
+      (Z₀ (parameterDerivativeHs g 0 (K (v i)))) =
+    scalarH0ContinuousMul g (c • C (D a) - d) (Z (D (v i)))
+  exact congrArg₂ (fun b w => scalarH0ContinuousMul g b w) hcoef (hder (v i))
 
 theorem lipschitzWith_parameterPrincipalOperatorHsPi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :

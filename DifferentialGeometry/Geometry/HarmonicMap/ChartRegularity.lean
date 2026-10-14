@@ -178,7 +178,9 @@ theorem exists_smooth_centered_chart_of_local_minimality
     intro φ hφ hφc hφsupp
     have h := hPDE k φ hφ hφsupp
     simp only [neg_mul, integral_neg, neg_neg]
-    simpa only [DeGiorgi.weakGradientColumn, PiLp.toLp_apply, mul_comm, A] using h
+    simp only [DeGiorgi.weakGradientColumn, PiLp.toLp_apply] at h
+    rw [h]
+    exact integral_congr_ae (Filter.Eventually.of_forall fun x => mul_comm _ _)
   have hGeq (i : Fin (Module.finrank ℝ E)) :
       G i =ᵐ[volume.restrict (ball (0 : V) s)] (hzs i).weakGrad :=
     ae_restrict_of_ae_restrict_of_subset hsub₀ (hG i)

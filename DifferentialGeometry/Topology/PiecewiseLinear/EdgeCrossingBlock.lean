@@ -198,11 +198,12 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
     have hz₀ : x₁ - t • n ∈ ball x₁ ε := by
       rw [mem_ball, dist_eq_norm, sub_sub_cancel_left, norm_neg, norm_smul, Real.norm_eq_abs,
         abs_of_pos htpos]
-      have h1 : t * ‖n‖ ≤ t * (‖n‖ + 1) := by nlinarith [norm_nonneg n]
+      have h1 : t * ‖n‖ ≤ t * (‖n‖ + 1) :=
+        mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one) htpos.le
       have h2 : t * (‖n‖ + 1) = ε / 2 := by
         rw [ht]
         field_simp
-      linarith
+      exact h1.trans_lt (h2.trans_lt (half_lt_self hε))
     obtain ⟨⟨hzint, hzU⟩, hzev⟩ := hball hz₀
     have hzR : x₁ - t • n ∈ R.space := hU₁R ⟨hzU, interior_subset hzint⟩
     obtain ⟨u, hu, hσu, hzu⟩ := hzev.mp hzR
@@ -213,7 +214,7 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
       rw [h] at hzu
       have := hfhull _ hzu
       rw [hfz] at this
-      linarith
+      exact (neg_ne_zero.mpr htpos.ne') this
     obtain ⟨c', hc', hu'⟩ := exists_eq_insert_of_ssubset_of_card_eq_two R h2₁ hu hσu hune
     rw [hu'] at hzu hu
     obtain ⟨r, hr, hfr⟩ := exists_apply_sub_eq_mul_of_mem_convexHull_insert hc' f hfσ hzu
@@ -221,11 +222,12 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
     rw [hfz] at hfr
     by_contra hge
     push Not at hge
-    nlinarith
+    exact (neg_neg_of_pos htpos).not_ge (hfr.symm ▸ mul_nonneg hr hge)
   have hcpcm : cp ≠ cm := by
     intro h
     rw [h] at hfcp
-    linarith
+    rw [hfcp] at hfcm
+    exact (not_lt_of_ge zero_le_one) hfcm
   have hcard : ∀ {c : EuclideanSpace ℝ (Fin 2)},
       c ∉ ({a, b} : Finset (EuclideanSpace ℝ (Fin 2))) →
         (insert c ({a, b} : Finset (EuclideanSpace ℝ (Fin 2)))).card = 3 := by
@@ -266,7 +268,8 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
     intro z
     rw [hAform Ap x₁ z, hAform Am x₁ z, hApx, hAmx, hdecomp Ap (z - x₁), hdecomp Am (z - x₁),
       hLe, hf, hw]
-    module
+    simp only [smul_sub]
+    abel
   have hAmz : ∀ z, Am z = ec y + ((G (z - x₁)).1 • Am.linear (b - a) +
       (G (z - x₁)).2 • Am.linear (cp - x₁)) := by
     intro z
@@ -326,7 +329,8 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
         hAform A₂ x₂ (x₂ + (-θ) • ζ), hy'₂, add_sub_cancel_left, map_smul, hζ, ← map_smul]
       congr 2
       rw [hxθ]
-      module
+      simp only [sub_smul, one_smul, neg_smul, smul_sub]
+      abel
     have hnotB : ¬ (insert a σ₂ ⊆ Bv) :=
       fun h => not_subset_boundaryVertices_of_card_eq_three hsub hRS hLspace hBvL hpzero hσ₂ h3₂
         ((Finset.subset_insert _ _).trans h)
@@ -358,7 +362,8 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
     intro z hz
     rcases le_or_gt 0 (f (z - x₁)) with h | h
     · exact Or.inl (hbp z (ball_subset_ball (min_le_left _ _) hz) (by rw [hfcp, mul_one]; exact h))
-    · exact Or.inr (hbm z (ball_subset_ball (min_le_right _ _) hz) (by nlinarith))
+    · exact Or.inr (hbm z (ball_subset_ball (min_le_right _ _) hz)
+        (mul_nonneg_of_nonpos_of_nonpos h.le hfcm.le))
   have hH₁R : ∀ z ∈ H₁, z ∈ Rc.space := by
     rintro z (hz | hz)
     · exact hhull hτp z hz
@@ -400,7 +405,8 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
       (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_left _ _)),
       (min_le_right _ _).trans ((min_le_left _ _).trans (min_le_right _ _)),
       (min_le_right _ _).trans (min_le_right _ _)⟩
-  have hballs : Disjoint (ball x₁ ρ') (ball x₂ ρ') := Metric.ball_disjoint_ball (by linarith)
+  have hballs : Disjoint (ball x₁ ρ') (ball x₂ ρ') :=
+    Metric.ball_disjoint_ball (by linarith only [hρ5])
   obtain ⟨Osep, hOsep, hyOsep, hsep⟩ :=
     exists_isOpen_inter_preimage_subset_ball_union hS hgc hfib hρ'pos
   have hycell : ∃ c ∈ wallSystemCells Q, y ∈ wallSystemCellInt ρ c := by

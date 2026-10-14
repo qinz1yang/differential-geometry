@@ -302,6 +302,57 @@ private theorem small_ball_pair_coefficient_data
   · exact Eventually.of_forall fun z => hbound z
 
 
+private theorem pair_bounded_gauge_contact_data
+    {T : Set ℂ} {C : ℝ} {Z : ℂ → ℂ × ℂ}
+    (hTo : IsOpen T) (h0T : (0 : ℂ) ∈ T) (hC : 0 < C)
+    (hZ : ContDiffOn ℝ ∞ Z T) (hZ0 : Z 0 = 0)
+    (hbound : ∀ y ∈ T, ‖(1 / 2 : ℂ) • (fderiv ℝ Z y 1 +
+      Complex.I • fderiv ℝ Z y Complex.I)‖ ≤ C * ‖Z y‖) :
+    ∃ R : ℝ, 0 < R ∧ closedBall (0 : ℂ) R ⊆ T ∧ 4 * R * C < 1 / 2 ∧
+      ∃ K : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ),
+        Measurable K ∧
+        (∀ y ∈ T, K y (Z y) = (1 / 2 : ℂ) •
+          (fderiv ℝ Z y 1 + Complex.I • fderiv ℝ Z y Complex.I)) ∧
+        (∀ y, ‖K y‖ ≤ C) ∧ (∀ y ∉ T, K y = 0) ∧
+        ∃ P : C(closedBall (0 : ℂ) R, (ℂ × ℂ) →L[ℂ] (ℂ × ℂ)),
+          ‖P - 1‖ ≤ (4 * R * C) / (1 - 4 * R * C) ∧
+          (∀ z : closedBall (0 : ℂ) R, IsUnit (P z)) ∧
+          (let P₀ : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) := fun z =>
+            1 + Analysis.diskCauchyIntegral
+              (fun w : closedBall (0 : ℂ) R => K w * P w) z
+           Ring.inverse (P₀ 0) (Z 0) = 0 ∧
+           (∀ z : closedBall (0 : ℂ) R, P₀ z = P z) ∧
+           (∀ z ∈ closedBall (0 : ℂ) R, IsUnit (P₀ z)) ∧
+           ∀ (φ : ℂ → ℝ), ContDiff ℝ 1 φ → HasCompactSupport φ →
+             tsupport φ ⊆ ball (0 : ℂ) R →
+             Integrable (fun z : ℂ =>
+               (((fderiv ℝ φ z (1 : ℂ) : ℂ) +
+                 Complex.I * (fderiv ℝ φ z Complex.I : ℂ)) / 2) • P₀ z) ∧
+             (∫ z : ℂ,
+               (((fderiv ℝ φ z (1 : ℂ) : ℂ) +
+                 Complex.I * (fderiv ℝ φ z Complex.I : ℂ)) / 2) • P₀ z) =
+               -(∫ w : closedBall (0 : ℂ) R,
+                 (φ (w : ℂ) : ℂ) • (K w * P w)
+                   ∂(volume.comap ((↑) : closedBall (0 : ℂ) R → ℂ)))) := by
+  classical
+  obtain ⟨K, hKmeas, hKeq, hKbound, hKzero⟩ :=
+    Analysis.exists_measurable_pair_dbar_coefficient hTo
+      (hZ.of_le (by simp)) hC.le hbound
+  obtain ⟨r, hr, hrT⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (hTo.mem_nhds h0T)
+  obtain ⟨R, hR, hRT, hk, hKR, hKB⟩ :=
+    small_ball_pair_coefficient_data hr hC.le hrT K hKmeas hKbound
+  obtain ⟨P, _, hnear, hunit, hweak⟩ :=
+    DiskRegularity.ConsumerAudit.bounded_measurable_unit_gauge_with_weak_equation
+      0 R hR (fun z : closedBall (0 : ℂ) R => K z) hKR C hC.le hKB hk
+  let P₀ : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) := fun z =>
+    1 + Analysis.diskCauchyIntegral (fun w : closedBall (0 : ℂ) R => K w * P w) z
+  have hH0 : Ring.inverse (P₀ 0) (Z 0) = 0 := by
+    rw [hZ0]
+    exact map_zero _
+  exact ⟨R, hR, hRT, hk, K, hKmeas, hKeq, hKbound, hKzero,
+    P, hnear, hunit, hH0, hweak⟩
+
+
 /-- The same augmented Morrey section supplies the actual bounded measurable
 gauge data on a smaller disk. The constructed unit gauge uses that same coefficient
 and satisfies its literal weak equation; no gauge differentiability is assumed. -/
@@ -415,29 +466,16 @@ theorem CuspIncompressibility.ConsumerAudit.confHarm_bounded_gauge_with_contact_
       T, C, hTo, h0T, hTe, hC, hbound⟩ :=
       CuspIncompressibility.ConsumerAudit.confHarm_augmented_height_difference_with_contact_R3B
         hsmI hconfI hharmI hd3 ha hb hab hvalue hDa hDb hnot
-  obtain ⟨K, hKmeas, hKeq, hKbound, hKzero⟩ :=
-    Analysis.exists_measurable_pair_dbar_coefficient hTo
-      ((hZ.mono hTe).of_le (by simp)) hC.le hbound
-  obtain ⟨r, hr, hrT⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (hTo.mem_nhds h0T)
-  obtain ⟨R, hR, hRT, hk, hKR, hKB⟩ :=
-    small_ball_pair_coefficient_data hr hC.le hrT K hKmeas hKbound
-  obtain ⟨P, _, hnear, hunit, hweak⟩ :=
-    DiskRegularity.ConsumerAudit.bounded_measurable_unit_gauge_with_weak_equation
-      0 R hR (fun z : closedBall (0 : ℂ) R => K z) hKR C hC.le hKB hk
   let v : ℂ → ℝ := fun y => Q N (X (e₁.symm (e.symm y)) - X a) -
     Q N (X (e₂.symm (e.symm y)) - X a)
   let Z : ℂ → ℂ × ℂ := Analysis.planarGradientSection v
-  let P₀ : ℂ → (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) := fun z =>
-    1 + Analysis.diskCauchyIntegral (fun w : closedBall (0 : ℂ) R => K w * P w) z
-  have hH0 : Ring.inverse (P₀ 0) (Z 0) = 0 := by
-    rw [show Z 0 = 0 from hZ0]
-    exact map_zero _
-  exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-    hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
-    hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
-    hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
-    T, C, hTo, h0T, hTe, hC, hbound, R, hR, hRT, hk, K, hKmeas, hKeq,
-    hKbound, hKzero, P, hnear, hunit, hH0, hweak⟩
+  have hgauge := pair_bounded_gauge_contact_data hTo h0T hC (hZ.mono hTe) hZ0 hbound
+  with_reducible
+    exact ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
+      hdisj, he₁, he₂, hOo, haO, hOsub, hw0, hDw0, hrecon, A, beta, c, e, lam,
+      hpdeOriginal, hep, heO, he0, he, hei, hlam, hlampos,
+      hv0, hDv0, hv, hB, hq, hpde, hmap, hzeros, hZ0, hZ, hlinear, hconjugate, hsystem, hzero,
+      T, C, hTo, h0T, hTe, hC, hbound, hgauge⟩
 
 end -- original module scope boundary
 

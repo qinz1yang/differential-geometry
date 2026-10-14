@@ -147,7 +147,13 @@ theorem exists_uniform_pointed_limit_normal_charts_of_approximations
     exact h2
   have hgeom := fun i : ℕ =>
     hcharts (P i) (hcomplete i) (hconn i) (z i) (hvol i) (hcurv i) (hzi i) (Q i (z i))
-  choose Φ hsrc _ hmap hzero hsmooth hinverse hbound hlip hanti hrad hopen hclosed using hgeom
+  choose Φ hΦ using hgeom
+  have hnormal := fun i : ℕ => (hΦ i).2.2
+  have hzero := fun i : ℕ => (hnormal i).2.1
+  have hlip := fun i : ℕ => (hnormal i).2.2.2.2.2.1
+  have hanti := fun i : ℕ => (hnormal i).2.2.2.2.2.2.1
+  have hrad := fun i : ℕ => (hnormal i).2.2.2.2.2.2.2.1
+  have hclosed := fun i : ℕ => (hnormal i).2.2.2.2.2.2.2.2.2
   let c (i : ℕ) : closedBall (0 : E) (a / 8) → (P i).M := fun w => Φ i w
   let w₀ : closedBall (0 : E) (a / 8) :=
     ⟨0, mem_closedBall_self (div_nonneg ha.le (by norm_num))⟩
@@ -182,8 +188,7 @@ theorem exists_uniform_pointed_limit_normal_charts_of_approximations
     exact dist_eq_norm_of_radial_chart_limit w₀ p q (fun i => (P (σ i)).basepoint)
       (fun i => F (σ i)) (hε.comp hσ.tendsto_atTop) (fun i => c (σ i)) g hg0
       (Eventually.of_forall fun i => hmem i) hconv hrad' w
-  refine ⟨z, Φ, σ, g, hzp, hz, hzconv, fun i => ⟨hsrc i, hmap i, hzero i, hsmooth i,
-    hinverse i, hbound i, hlip i, hanti i, hrad i, hopen i, hclosed i⟩, hσ, hg, hg', hg0,
+  refine ⟨z, Φ, σ, g, hzp, hz, hzconv, fun i => ⟨(hΦ i).1, hnormal i⟩, hσ, hg, hg', hg0,
     hradg, hmem, hconv, hcoverage,
     exists_radial_ball_homeomorph ha q g hg hg' hg0 hradg hcoverage⟩
 

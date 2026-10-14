@@ -121,7 +121,7 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
   have hWB' : (W : Set M) ⊆ B := subset_closure.trans (hWB.trans interior_subset)
   obtain ⟨εh, Kh, hεh, hKh, hhole⟩ := interior_hole_filling_R7C W Ghat hHR hOW hagree
   obtain ⟨Ni, hNi⟩ := interior_decay_of_hole_filling_generic_R7C hεh hKh
-    (by linarith : (0 : ℝ) ≤ 2 * Λ)
+    (by positivity : (0 : ℝ) ≤ 2 * Λ)
   obtain ⟨N₀, hN₀⟩ := eventually_atTop.mp (hbev.and (hrel (1 / 2) (by norm_num)))
   -- 每个 `n`：可积性
   have hint : ∀ n, IntegrableOn (f n) D := by
@@ -147,9 +147,9 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
       have h2 := hGle x v
       rw [SmoothRiemannianMetric.restrictOpen_inner] at h2
       have h3 := metric_inner_self_nonneg G (x : M) v
-      linarith
+      linarith only [h1, h2, h3]
     · have h1 := (abs_le.mp (hrn x (hWB' (hOW hx)) v)).1
-      linarith
+      linarith only [h1]
   have htot : ∀ n, N₀ ≤ n → (∫ z in D, f n z) ≤ 2 * Λ := by
     intro n hn
     have hrn := (hN₀ n hn).2
@@ -161,7 +161,7 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
       have h2 := (abs_le.mp (hx (diskMapPartial (diskExtension (u n)) z Complex.I))).1
       change diskMapEnergyDensity G (diskExtension (u n)) z ≤ _
       unfold diskMapEnergyDensity
-      linarith
+      linarith only [h1, h2]
     have hEn : (∫ z in D, diskMapEnergyDensity (Gn n) (diskExtension (u n)) z) =
         riemannianDiskArea (Gn n) (u n) := by
       unfold riemannianDiskArea riemannianArea
@@ -173,7 +173,7 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
           integral_mono_of_nonneg (Eventually.of_forall (hf0 n))
             ((hu n).finiteEnergy.const_mul 2) (Eventually.of_forall hpt)
       _ = 2 * riemannianDiskArea (Gn n) (u n) := by rw [integral_const_mul, hEn]
-      _ ≤ 2 * Λ := by linarith [hA n]
+      _ ≤ 2 * Λ := mul_le_mul_of_nonneg_left (hA n) (by norm_num)
   have hholen : ∀ n, N₀ ≤ n → ∀ (b : ℂ) (r : ℝ), 0 < r → ‖b‖ + 2 * r < 1 →
       (∫ z in {z : ℂ | dist z b ∈ Icc r (2 * r)}, f n z) < εh →
       (∫ z in closedBall b r, f n z) ≤ Kh * ∫ z in {z : ℂ | dist z b ∈ Icc r (2 * r)}, f n z :=
@@ -205,15 +205,17 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
   have ht₁q : Cb * t₁ ^ q < εh := by
     rw [ht₁def, Real.rpow_inv_rpow (by positivity) hq.ne']
     rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
-    nlinarith
+    nlinarith only [hεh, mul_nonneg hεh.le hCb]
   set A2 : ℝ := 2 ^ Ni + 1 with hA2
-  have hA2pos : 1 ≤ A2 := by rw [hA2]; have := pow_pos (by norm_num : (0 : ℝ) < 2) Ni; linarith
+  have hA2pos : 1 ≤ A2 := by
+    rw [hA2]
+    exact le_add_of_nonneg_left (pow_nonneg (by norm_num) Ni)
   set δi : ℝ := min δb t₁ / A2 with hδidef
-  have hδi : 0 < δi := div_pos (lt_min hδb ht₁) (by linarith)
+  have hδi : 0 < δi := div_pos (lt_min hδb ht₁) (zero_lt_one.trans_le hA2pos)
   have hδiA : ∀ s, s ≤ δi → A2 * s ≤ min δb t₁ := by
     intro s hs
-    rw [hδidef, le_div_iff₀ (by linarith)] at hs
-    linarith
+    rw [hδidef, le_div_iff₀ (zero_lt_one.trans_le hA2pos)] at hs
+    simpa only [mul_comm] using hs
   -- 小能量
   have hsmall : ∀ n, N₀ ≤ n → ∀ (x : ℂ) (s : ℝ), 0 < s → s ≤ δi → ‖x‖ + s < 1 →
       (∫ z in closedBall x s, f n z) < εh := by
@@ -221,7 +223,7 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
     by_cases hdeep : ‖x‖ + 2 ^ Ni * s < 1
     · have h := hdecn n hn x (2 ^ Ni * s) (by positivity) hdeep 0
       rw [add_zero, mul_div_cancel_left₀ _ (by positivity), pow_zero, one_mul] at h
-      linarith
+      linarith only [h, hεh]
     · push Not at hdeep
       have hAs := hδiA s hsδ
       have hAsb : A2 * s ≤ δb := hAs.trans (min_le_left _ _)
@@ -231,12 +233,12 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
           rw [hδbdef]
           exact (div_le_self hsb.le (one_le_pow₀ (by norm_num))).trans hsb8
         rw [hA2] at hAsb
-        nlinarith
+        nlinarith only [hAsb, this, hs]
       have hx0 : x ≠ 0 := by
         intro h0
         rw [h0, norm_zero] at hdeep
-        linarith
-      have hx1 : ‖x‖ ≤ 1 := by linarith
+        linarith only [hdeep, h2s]
+      have hx1 : ‖x‖ ≤ 1 := by linarith only [hxs, hs]
       set c := NormedSpace.normalize x with hc
       have hcs : c ∈ sphere (0 : ℂ) 1 := by
         rw [mem_sphere, dist_zero_right]
@@ -248,19 +250,19 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
         · have h1 := dist_triangle z x c
           have h2 : dist z x ≤ s := hz
           rw [mem_closedBall, hA2]
-          nlinarith
+          nlinarith only [h1, h2, hxc, hdeep]
         · have h3 : ‖z‖ ≤ dist z x + ‖x‖ := by
             simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (z - x) x
           have h2 : dist z x ≤ s := hz
           rw [hDdef, mem_closedBall, dist_zero_right]
-          linarith
+          linarith only [h3, h2, hxs]
       have hle := setIntegral_mono_set ((hint n).mono_set inter_subset_right)
         (Eventually.of_forall (hf0 n)) (Eventually.of_forall hsub)
       have hbp := hbpow (⟨n, hn⟩, ⟨c, hcs⟩) (A2 * s) ⟨by positivity, hAsb⟩
       have hmono : Cb * (A2 * s) ^ q ≤ Cb * t₁ ^ q :=
         mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (by positivity) hAst hq.le) hCb
       simp only at hbp
-      linarith
+      exact hle.trans_lt (hbp.trans_lt (hmono.trans_lt ht₁q))
   -- half contraction
   have hhalf : ∀ n, N₀ ≤ n → ∀ (x : ℂ) (s : ℝ), 0 < s → s ≤ δi → ‖x‖ + s < 1 →
       (∫ z in closedBall x (s / 2), f n z) ≤ Kh / (1 + Kh) * ∫ z in closedBall x s, f n z := by
@@ -271,18 +273,18 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
         simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (z - x) x
       have h2 : dist z x ≤ s := hz
       rw [hDdef, mem_closedBall, dist_zero_right]
-      linarith
+      linarith only [h3, h2, hxs]
     have hann := integral_annulus_eq_sub_closedBall_R7C (b := x) (r := s / 2) (R := 2 * (s / 2))
-      (by linarith) (by rw [show 2 * (s / 2) = s by ring]; exact (hint n).mono_set hxD)
+      (by linarith only [hs]) (by rw [show 2 * (s / 2) = s by ring]; exact (hint n).mono_set hxD)
     rw [show 2 * (s / 2) = s by ring] at hann
     have hsm := hsmall n hn x s hs hsδ hxs
     have hnn : 0 ≤ ∫ z in closedBall x (s / 2), f n z :=
       setIntegral_nonneg measurableSet_closedBall (fun z _ => hf0 n z)
-    have hhs := hholen n hn x (s / 2) (by positivity) (by linarith)
-      (by rw [show 2 * (s / 2) = s by ring, hann]; linarith)
+    have hhs := hholen n hn x (s / 2) (by positivity) (by linarith only [hxs])
+      (by rw [show 2 * (s / 2) = s by ring, hann]; linarith only [hsm, hnn])
     rw [show 2 * (s / 2) = s by ring, hann] at hhs
-    rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith)]
-    nlinarith
+    rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith only [hKh])]
+    nlinarith only [hhs]
   -- sup trick
   set ν : Set ℂ → ℝ := fun S => ⨆ k : ℕ, ∫ z in S ∩ D, f (N₀ + k) z with hνdef
   have hbdd : ∀ S : Set ℂ, BddAbove (range fun k : ℕ => ∫ z in S ∩ D, f (N₀ + k) z) := by
@@ -299,7 +301,7 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
         (Eventually.of_forall (inter_subset_inter_left _ hST)))
       (le_ciSup_of_le (hbdd _) 0 (integral_nonneg (hf0 _)))
       (β := q) (Kb := Cb) (δb := δb) (δi := δi) (θ := Kh / (1 + Kh)) hq hCb hδb hδi
-      (by positivity) (by rw [div_lt_one (by linarith)]; linarith)
+      (by positivity) (by rw [div_lt_one (by linarith only [hKh])]; linarith only [hKh])
       (fun c hc s hs hsb' => ciSup_le fun k => by
         have h := hbpow (⟨N₀ + k, Nat.le_add_right _ _⟩, ⟨c, hc⟩) s ⟨hs, hsb'⟩
         simp only at h
@@ -315,8 +317,8 @@ theorem eventually_truncated_ball_power_bound_R7C [T3Space M] [SecondCountableTo
             simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (z - x) x
           have h2 : dist z x ≤ t := hz
           rw [hDdef, mem_closedBall, dist_zero_right]
-          linarith
-        rw [hxD (s / 2) (by linarith)]
+          linarith only [h3, h2, ht, hxs]
+        rw [hxD (s / 2) (by linarith only [hs])]
         refine (hhalf (N₀ + k) (Nat.le_add_right _ _) x s hs hsδ hxs).trans ?_
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         calc (∫ z in closedBall x s, f (N₀ + k) z)

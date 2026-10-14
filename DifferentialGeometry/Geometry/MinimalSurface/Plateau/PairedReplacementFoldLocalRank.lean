@@ -146,6 +146,15 @@ private theorem paired_fold_sheet_regular
   exact (hiU (ψ z) (ψ.map_source' (hsource hz))).comp
     ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hsource hz)).mfderivToContinuousLinearEquiv (by simp)).injective
 
+private theorem paired_fold_restrict_target_property
+    (ψ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞)
+    {B : Set ℂ} (hB : IsOpen B) {P : ℂ → Prop}
+    (hP : ∀ z ∈ B, P (ψ z)) :
+    ∀ z ∈ (DifferentialGeometry.Topology.PartialDiffeomorph.restrict ψ B hB).target,
+      P z := by
+  rintro z ⟨hzψ, hzB⟩
+  exact Eq.mp (congrArg P (ψ.toPartialEquiv.right_inv hzψ)) (hP (ψ.symm z) hzB)
+
 
 /-- On the same Morrey minimizer, the genuine paired source disks cannot be
 transverse at their matched marked point if the original disk derivative is
@@ -193,7 +202,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     hsrc₁ hsrc₂ hinside₁ hinside₂ hboundary
   have hvareaeq : riemannianDiskArea g v = riemannianDiskArea g u := by
     rw [hpatch] at hvarea
-    linarith
+    linarith only [hvarea]
   let c := Complex.diskBoundaryChart p hp
   have hc₀ : (0 : ℂ) ∈ c.source := by
     change (0 : ℂ) ≠ -Complex.I
@@ -221,17 +230,17 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     exact ⟨hz₁, hz₂, hNz₁, hNz₂⟩
   obtain ⟨ε, hε, hεsub⟩ := Metric.mem_nhds_iff.mp hnear
   let R := min R₀ (ε / 4)
-  have hR : 0 < R := lt_min hR₀ (by positivity)
+  have hR : 0 < R := lt_min hR₀ (div_pos hε (by norm_num))
   have hRR₀ : R ≤ R₀ := min_le_left _ _
   have hRε : R ≤ ε / 4 := min_le_right _ _
   have hfsource {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) (2 * R)) :
       c z ∈ f₁.source ∧ c z ∈ f₂.source := by
-    have h := hεsub (Metric.closedBall_subset_ball (by linarith) hz)
+    have h := hεsub (Metric.closedBall_subset_ball (by linarith only [hRε, hε]) hz)
     exact ⟨h.1, h.2.1⟩
   have hRankBuffer (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) (2 * R)) :
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (f₁ (c z))) ∧
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) (f₂ (c z))) := by
-    have h := hεsub (Metric.closedBall_subset_ball (by linarith) hz)
+    have h := hεsub (Metric.closedBall_subset_ball (by linarith only [hRε, hε]) hz)
     exact ⟨hiN₁ _ h.2.2.1, hiN₂ _ h.2.2.2⟩
   have hbuffer (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) (2 * R)) :
       z ∈ c.source ∧ c z ∈ f₁.source ∧ c z ∈ f₂.source ∧
@@ -247,7 +256,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
   have heq₁ : EqOn (diskExtension v ∘ f₂ ∘ c) (diskExtension u ∘ f₁ ∘ c)
       (closedHalfDisk 0 R) := by
     intro z hz
-    have hf := hfsource (Metric.closedBall_subset_closedBall (by linarith : R ≤ 2 * R) hz.2)
+    have hf := hfsource (Metric.closedBall_subset_closedBall (by linarith only [hR] : R ≤ 2 * R) hz.2)
     change diskExtension v (f₂ (c z)) = diskExtension u (f₁ (c z))
     rw [← hef₂ hf.2, ← hef₁ hf.1]
     exact heq₁₀ (hsmall hz)
@@ -256,7 +265,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     intro z hz
     have hzbar : conj z ∈ Metric.closedBall (0 : ℂ) (2 * R) := by
       simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right, Complex.norm_conj] using
-        Metric.closedBall_subset_closedBall (by linarith : R ≤ 2 * R) hz.2
+        Metric.closedBall_subset_closedBall (by linarith only [hR] : R ≤ 2 * R) hz.2
     have hf := (hfsource hzbar).2
     change diskExtension v (f₂ (c (conj z))) = diskExtension u (f₂ (c (conj z)))
     rw [← hef₂ hf]
@@ -278,7 +287,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     exact mul_le_mul_of_nonneg_left (show ‖z‖ ≤ s by simpa only [Metric.mem_closedBall, dist_zero_right] using hz) ha.le
   have hscaledBuffer {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 2) :
       a • z ∈ Metric.closedBall (0 : ℂ) (2 * R) :=
-    Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith) (hscale hz)
+    Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith only [hR]) (hscale hz)
   have hbar {s : ℝ} {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) s) :
       conj z ∈ Metric.closedBall (0 : ℂ) s := by
     simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right, Complex.norm_conj] using hz
@@ -307,37 +316,31 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     have hzball : z ∈ Metric.ball (0 : ℂ) 2 := Metric.closedBall_subset_ball (by norm_num) hz
     exact ⟨⟨(hκsources hz₂).1, hzball⟩, ⟨(hκsources hz₂).2.2, hzball⟩⟩
   have htarget₁ : ψ₁.target ⊆ Metric.ball (0 : ℂ) 1 := by
-    rintro z ⟨hzκ, hzB⟩
-    have h := (hbuffer (a • κ₁.symm z)
-      (hscaledBuffer (Metric.ball_subset_closedBall hzB))).2.2.2.1
-    change κ₁.toPartialEquiv (κ₁.toPartialEquiv.symm z) ∈ Metric.ball (0 : ℂ) 1 at h
-    simpa only [κ₁.toPartialEquiv.right_inv hzκ] using h
+    refine paired_fold_restrict_target_property κ₁ (B := Metric.ball (0 : ℂ) 2)
+      Metric.isOpen_ball (P := fun z => z ∈ Metric.ball (0 : ℂ) 1) ?_
+    intro z hz
+    exact (hbuffer (a • z) (hscaledBuffer (Metric.ball_subset_closedBall hz))).2.2.2.1
   have htarget₂ : ψ₂.target ⊆ Metric.ball (0 : ℂ) 1 := by
-    rintro z ⟨hzκ, hzB⟩
-    have h := (hbuffer (a • conj (κ₂.symm z))
-      (hscaledBuffer (hbar (Metric.ball_subset_closedBall hzB)))).2.2.2.2
-    change κ₂.toPartialEquiv (κ₂.toPartialEquiv.symm z) ∈ Metric.ball (0 : ℂ) 1 at h
-    simpa only [κ₂.toPartialEquiv.right_inv hzκ] using h
+    refine paired_fold_restrict_target_property κ₂ (B := Metric.ball (0 : ℂ) 2)
+      Metric.isOpen_ball (P := fun z => z ∈ Metric.ball (0 : ℂ) 1) ?_
+    intro z hz
+    exact (hbuffer (a • conj z)
+      (hscaledBuffer (hbar (Metric.ball_subset_closedBall hz)))).2.2.2.2
   have htargetRank₁ : ∀ z ∈ ψ₁.target,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z) := by
-    rintro z ⟨hzκ, hzB⟩
-    have h := (hRankBuffer (a • κ₁.symm z)
-      (hscaledBuffer (Metric.ball_subset_closedBall hzB))).1
-    change Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u)
-      (κ₁.toPartialEquiv (κ₁.toPartialEquiv.symm z))) at h
-    exact Eq.mp (congrArg (fun w : ℂ => Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) w))
-      (κ₁.toPartialEquiv.right_inv hzκ)) h
+    refine paired_fold_restrict_target_property κ₁ (B := Metric.ball (0 : ℂ) 2)
+      Metric.isOpen_ball (P := fun z => Function.Injective
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)) ?_
+    intro z hz
+    exact (hRankBuffer (a • z) (hscaledBuffer (Metric.ball_subset_closedBall hz))).1
   have htargetRank₂ : ∀ z ∈ ψ₂.target,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z) := by
-    rintro z ⟨hzκ, hzB⟩
-    have h := (hRankBuffer (a • conj (κ₂.symm z))
-      (hscaledBuffer (hbar (Metric.ball_subset_closedBall hzB)))).2
-    change Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u)
-      (κ₂.toPartialEquiv (κ₂.toPartialEquiv.symm z))) at h
-    exact Eq.mp (congrArg (fun w : ℂ => Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) w))
-      (κ₂.toPartialEquiv.right_inv hzκ)) h
+    refine paired_fold_restrict_target_property κ₂ (B := Metric.ball (0 : ℂ) 2)
+      Metric.isOpen_ball (P := fun z => Function.Injective
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z)) ?_
+    intro z hz
+    exact (hRankBuffer (a • conj z)
+      (hscaledBuffer (hbar (Metric.ball_subset_closedBall hz)))).2
   have hcenter₁ : ψ₁ 0 = e₁ p := by
     change f₁ (c (a • (0 : ℂ))) = e₁ p
     rw [smul_zero, Complex.diskBoundaryChart_zero]
@@ -348,7 +351,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     exact (hef₂ hpf₂).symm
   have hscaledHalf {z : ℂ} (hz : z ∈ closedHalfDisk 0 (1 / 4)) :
       a • z ∈ closedHalfDisk 0 R := by
-    refine ⟨?_, Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith) (hscale hz.2)⟩
+    refine ⟨?_, Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith only [hR]) (hscale hz.2)⟩
     change 0 ≤ (a • z).im
     simpa only [Complex.real_smul, Complex.mul_im, Complex.ofReal_re,
       Complex.ofReal_im, zero_mul, add_zero] using mul_nonneg ha.le (show 0 ≤ z.im from hz.1)
@@ -372,7 +375,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
     rw [Complex.conj_ofReal]
     have htB : (t : ℂ) ∈ Metric.closedBall (0 : ℂ) 2 := by
       rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs, abs_le]
-      constructor <;> linarith [ht.1, ht.2]
+      constructor <;> linarith only [ht.1, ht.2]
     have hf := hfsource (hscaledBuffer htB)
     rw [← hef₁ hf.1, ← hef₂ hf.2]
     apply hboundary
@@ -473,7 +476,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_inject
   obtain ⟨w, K, hwLip, hwtrace, _, hwarea⟩ :=
     exists_disk_area_lt_of_chart_fold_divergence_neg g v hvLip χ (by simp) hχsrc hχinside
       hvW Φ hΦ hΦzero Y hY hvelocity 0 r
-      (by simp only [Complex.ofReal_zero, norm_zero, zero_add]; linarith)
+      (by simp only [Complex.ofReal_zero, norm_zero, zero_add]; linarith only [hrsmall])
       hfix hΦW (hd₁.mono (hopen.trans hopenClosed)) (hd₂.mono (hopen.trans hopenClosed))
       hi₁ hi₂ hnegative
   have hwJordan : DiskWeakJordanTrace γ w := by

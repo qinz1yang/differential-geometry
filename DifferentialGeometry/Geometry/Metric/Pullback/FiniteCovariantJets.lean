@@ -285,25 +285,19 @@ theorem metricDerivNorm_eq_raw_pullbackError_of_map_jets
       apply (continuousAt_extChartAt_symm (I := I) p).tendsto.eventually
         (p := fun z : M => q.inner z = localPullInner g h z)
       simpa only [extChartAt_to_inv] using hmetric
-    filter_upwards [hnear] with y hy
-    let z := (extChartAt I p).symm y
-    change tensor0SModelAt (I := I) (M := M) 2 p z (A z) =
-      tensor0SModelAt (I := I) (M := M) 2 p z (B z)
-    apply congrArg (tensor0SModelAt (I := I) (M := M) 2 p z)
-    exact congrArg (fun Q : TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] ℝ =>
-      (((continuousMultilinearCurryFin1 ℝ (TangentSpace I z) ℝ).symm.toContinuousLinearMap.comp
-        (Q - G.inner z)).uncurryLeft : Tensor0SSpace 2 I z)) hy
-  have hB := pullbackError_model_contDiffAt g G hp hh
+    exact hnear.mono fun y hy => by
+      let z := (extChartAt I p).symm y
+      exact congrArg (fun Q : TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] ℝ =>
+        tensor0SModelAt (I := I) (M := M) 2 p z (bilinearTensor02 (Q - G.inner z))) hy
+  have hB := pullbackError_model_contDiffAt (f := h) (p := p) (n := n) g G hp hh
   have hAB : iteratedMetricCovariantDerivative G 2 A k p =
       iteratedMetricCovariantDerivative G 2 B k p :=
     iteratedMetricCovariantDerivative_eq_of_coordinate_jets G n 2 A B p
       (mem_interior_iff_mem_nhds.mp hp) (hB.congr_of_eventuallyEq hgerm) hB
       (fun j _ => (hgerm.iteratedFDeriv ℝ j).self_of_nhds) k hk
-  rw [metricDerivNorm_eq_iterated_inner_difference]
-  change tensor0SFiberNorm G p (2 + k) (iteratedMetricCovariantDerivative G 2 A k p) = _
-  rw [hAB]
-  exact congrArg (tensor0SFiberNorm G p (2 + k))
-    (iteratedMetricCovariantDerivative_pullbackError_eq_of_map_jets
-      g G hp hfp heq hf hh hjets k hk).symm
+  refine Eq.trans ?_ (congrArg (tensor0SFiberNorm G p (2 + k))
+    (hAB.trans (iteratedMetricCovariantDerivative_pullbackError_eq_of_map_jets
+      (f := f) (h := h) (p := p) (n := n) g G hp hfp heq hf hh hjets k hk).symm))
+  apply metricDerivNorm_eq_iterated_inner_difference
 
 end DifferentialGeometry.Geometry

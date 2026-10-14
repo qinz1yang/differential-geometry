@@ -277,19 +277,17 @@ theorem redVolume_initial_le_liminf_of_rm
   let c : ℝ := (Module.finrank ℝ E : ℝ) ^ 3 * Real.sqrt B
   let q : ℕ → ℝ≥0∞ := fun j ↦ ENNReal.ofReal (Real.exp (c * (T - tau j)))
   let V : ℕ → ℝ≥0∞ := fun j ↦ DifferentialGeometry.PDE.RicciFlow.redVolume S T x (tau j)
-  have hmeas (j : ℕ) : Measurable (F (tau j)) := by
-    apply original_redDensity_measurable_of_rm S hS B T hg x (tau j) (htau j).1
-    · intro t ht
-      exact hreg ⟨(sub_pos.mpr (htau j).2).trans_le ht.1, ht.2⟩
-    · intro t ht z
-      exact hRm t ⟨(sub_pos.mpr (htau j).2).le.trans ht.1, ht.2⟩ z
+  have hmeas (j : ℕ) : Measurable (F (tau j)) :=
+    original_redDensity_measurable_of_rm S hS B T hg x (tau j) (htau j).1
+      (fun t ht ↦ hreg ⟨(sub_pos.mpr (htau j).2).trans_le ht.1, ht.2⟩)
+      (fun t ht z ↦ hRm t ⟨(sub_pos.mpr (htau j).2).le.trans ht.1, ht.2⟩ z)
   have hclock : Tendsto tau atTop (𝓝[Ioc (0 : ℝ) T] T) :=
     tendsto_nhdsWithin_iff.mpr
       ⟨hlim, Eventually.of_forall (fun j ↦ ⟨(htau j).1, (htau j).2.le⟩)⟩
   have hpoint (y : M) : F T y ≤ liminf (fun j ↦ F (tau j) y) atTop := by
     have hlsc := redDensity_lowerSemicontinuousWithinAt_of_rm_on_carrier
-      S hS B T x y T hT (by simpa only [sub_self] using hcarrier)
-      (by simpa only [sub_self] using hRm)
+      S hS B T x y T hT (by rw [sub_self]; exact hcarrier)
+      (by rw [sub_self]; exact hRm)
     exact hlsc.le_liminf.trans hclock.liminf_le_liminf_comp
   have hcomparison (j : ℕ) : (∫⁻ y : M, F (tau j) y ∂mu0) ≤ q j * V j := by
     have hmeasure := original_initial_measure_le_evolved S hS B T hcarrier hreg hRm
@@ -305,12 +303,15 @@ theorem redVolume_initial_le_liminf_of_rm
       hc.continuousAt.tendsto.comp hlim
   have hmul : liminf (q * V) atTop ≤ liminf V atTop := by
     have hmul := ENNReal.liminf_mul_le (u := q) (v := V) (f := atTop)
-      (Or.inl (by rw [hq.limsup_eq]; norm_num))
-      (Or.inl (by rw [hq.limsup_eq]; norm_num))
-    simpa only [hq.limsup_eq, one_mul] using hmul
+      (Or.inl (by rw [hq.limsup_eq]; exact one_ne_zero))
+      (Or.inl (by rw [hq.limsup_eq]; exact ENNReal.one_ne_top))
+    rw [hq.limsup_eq, one_mul] at hmul
+    exact hmul
   calc
     DifferentialGeometry.PDE.RicciFlow.redVolume S T x T = ∫⁻ y : M, F T y ∂mu0 := by
-      simp only [DifferentialGeometry.PDE.RicciFlow.redVolume, F, mu0, sub_self]
+      change (∫⁻ y : M, F T y ∂riemannianVolumeMeasure (I := I) (M := M)
+        (S.base.metric (T - T))) = _
+      rw [sub_self]
     _ ≤ ∫⁻ y : M, liminf (fun j ↦ F (tau j) y) atTop ∂mu0 := lintegral_mono hpoint
     _ ≤ liminf (fun j ↦ ∫⁻ y : M, F (tau j) y ∂mu0) atTop := lintegral_liminf_le hmeas
     _ ≤ liminf (q * V) atTop := liminf_le_liminf (Eventually.of_forall hcomparison)

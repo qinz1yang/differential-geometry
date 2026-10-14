@@ -1329,6 +1329,10 @@ theorem chartRicci_sub_le
           - chartRicciTensor (I := I) u' x i k (extChartAt I x x)| ≤
         C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) u u' x (extChartAt I x x) := by
   classical
+  have sum_three_le {a b c r : Real} (ha : a ≤ r) (hb : b ≤ r) (hc : c ≤ r) :
+      a + b + c ≤ 3 * r := by
+    calc a + b + c ≤ r + r + r := add_le_add (add_le_add ha hb) hc
+      _ = 3 * r := by ring
   obtain ⟨CJ, hCJ0, hCJ⟩ := gramJet_le_covNorm gRef x
   obtain ⟨Mb, hMb0, hMb⟩ := invGram_le_of_low gRef x lam hlam
   have hxbase : x ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet :=
@@ -1404,7 +1408,7 @@ theorem chartRicci_sub_le
     have h0 := hw 0 (by norm_num)
     have h1 := hw 1 (by norm_num)
     have h2 := hw 2 (by norm_num)
-    linarith
+    exact sum_three_le h0 h1 h2
   have hQu : ∀ m a b : Fin (Module.finrank Real E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) u x a b) (extChartAt I x x)| ≤ Q := by
     intro m a b
@@ -1461,7 +1465,7 @@ theorem chartRicci_sub_le
     have h2 := hQu j l i'
     have h3 := hQu l i' j
     rw [hPdef]
-    linarith
+    exact sum_three_le h1 h2 h3
   have hRu : ∀ m i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracketDeriv (I := I) u x m i' j l (extChartAt I x x)| ≤ R := by
     intro m i' j l
@@ -1485,7 +1489,7 @@ theorem chartRicci_sub_le
     have h2 := hQQu m j l i'
     have h3 := hQQu m l i' j
     rw [hRdef]
-    linarith
+    exact sum_three_le h1 h2 h3
   have hDu' : ∀ m k' l : Fin (Module.finrank Real E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) u' x k' l) (extChartAt I x x)| ≤ D := by
     intro m k' l
@@ -1524,7 +1528,7 @@ theorem chartRicci_sub_le
                 have habs3 : 0 ≤ |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
                     (chartGramOnE (I := I) u' x a b) (extChartAt I x x)| := abs_nonneg _
                 exact mul_le_mul (mul_le_mul hb1 hb2 habs2 hMb0) hb3 habs3
-                  (by positivity)
+                  (mul_nonneg hMb0 hMb0)
             _ = nR * (Mb * Mb * Q) := by
                 rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hnR]
       _ = nR * (nR * (Mb * Mb * Q)) := by
@@ -1573,7 +1577,7 @@ theorem chartRicci_sub_le
     have h2 := hQu' j l i'
     have h3 := hQu' l i' j
     rw [hPdef]
-    linarith
+    exact sum_three_le h1 h2 h3
   have hMgu := hMgb u hMbu hPu
   have hMgu' := hMgb u' hMbu' hPu'
   have hCdα : ∀ (m k' l : Fin (Module.finrank Real E)),

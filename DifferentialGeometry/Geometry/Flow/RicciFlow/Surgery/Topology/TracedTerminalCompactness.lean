@@ -2562,13 +2562,16 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
   intro eps heps hepssmall H time A G L hinit parameters records hcanonical hmargin hm herrorlim hcap
     q₀ a₀ a hq₀ ha₀ ha htime hfixed hlower hδ hderiv hfinal x Q hhigh hgradient hQ hinterior hqQ hfailure hfail
     Phi hPhi hpinch hpinchFinal hs κ σ hκ hσ htested
-  obtain ⟨rho, hrho, ind, hind, z, hbuffer, f, hf, r, hr, hrlim, P, F, M, hscalarOne,
-    hdomains, hradial, hcompact, hcapture, hmetric, hfinite, hdist, hescape⟩ :=
+  obtain ⟨rho, hrho, ind, hind, z, hbuffer, f, hf, r, hr, hrlim, P, F, M, hpointed⟩ :=
     hbase eps heps hepssmall H time A hinit parameters records hcanonical hmargin hm herrorlim hcap
       q₀ a₀ a hq₀ ha₀ ha htime hfixed hlower hδ hderiv hfinal x hhigh hgradient hQ hinterior hqQ hfailure hfail
       Phi hPhi hpinch hpinchFinal hs κ σ hκ hσ htested
-  refine ⟨rho, hrho, ind, hind, z, hbuffer, f, hf, r, hr, hrlim, P, F, M, hscalarOne,
-    hdomains, hradial, hcompact, hcapture, hmetric, hfinite, hdist, hescape, ?_⟩
+  have hdomains := hpointed.2.1
+  have hradial := hpointed.2.2.1
+  have hcompact := hpointed.2.2.2.1
+  refine ⟨rho, hrho, ind, hind, z, hbuffer, f, hf, r, hr, hrlim, P, F, M, hpointed.1,
+    hdomains, hradial, hcompact, hpointed.2.2.2.2.1, hpointed.2.2.2.2.2.1,
+    hpointed.2.2.2.2.2.2.1, hpointed.2.2.2.2.2.2.2.1, hpointed.2.2.2.2.2.2.2.2, ?_⟩
   intro V hV
   have hrows := ObservedHistory.exists_compatible_historical_solution_limits_of_pointed_convergence
     (fun i => (H (ind i)).toHistory) (fun i => Fin.last (H (ind i)).eventCount)
@@ -2584,10 +2587,14 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
       filter_upwards [(hind.comp hf).tendsto_atTop.eventually hevent] with i hi
       obtain ⟨first, htrace, hstart⟩ := hi.2.2
       exact ⟨hi.1, hi.2.1, first, Fin.le_last _, htrace, hstart⟩) V hV
-  obtain ⟨Rrow, rrow, Arow, θ, hθ, B, N, S, hconstants, hsource, ψ, hψ,
-    g, hgzero, hgsol, hgconv, hgcompat⟩ := hrows
-  refine ⟨Rrow, rrow, Arow, θ, hθ, B, N, S, hconstants, hsource, ψ, hψ,
-    g, hgzero, hgsol, hgconv, hgcompat, ?_⟩
+  obtain ⟨Rrow, rrow, Arow, θ, hθ, B, N, S, hrowdata⟩ := hrows
+  obtain ⟨ψ, hsubsequence⟩ := hrowdata.2.2
+  obtain ⟨g, hsolution⟩ := hsubsequence.2
+  have hψ := hsubsequence.1
+  have hsource := hrowdata.2.1
+  have hgconv := hsolution.2.2.1
+  refine ⟨Rrow, rrow, Arow, θ, hθ, B, N, S, hrowdata.1, hsource, ψ, hψ,
+    g, hsolution.1, hsolution.2.1, hgconv, hsolution.2.2.2, ?_⟩
   intro n t ht
   let _ : SigmaCompactSpace (V n) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel (V n).isOpen)
@@ -2605,15 +2612,16 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
     exact ⟨j, fun i hi => hj i hi t ht⟩
   · apply Eventually.of_forall
     intro i y
-    obtain ⟨first, hle, Ψ, hΨ, hFv, gflow, _, _, _, _, hstart, _, _, _, _,
-      hmetric, hslabs, hlast, _, _⟩ := hsource n (ψ i - N n)
+    obtain ⟨first, hle, Ψ, hΨ, hFv, gflow, hrow⟩ := hsource n (ψ i - N n)
+    have hstart := hrow.2.2.2.2.1
+    have hmetrics := hrow.2.2.2.2.2.2.2.2.2
     have hp := (H (ind (f (ψ i - N n + N n)))).toHistory.phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback
-      first (Fin.last _) hle _ _ _ gflow hslabs hlast hPhi.contDiff.continuous
+      first (Fin.last _) hle _ _ _ gflow hmetrics.2.1 hmetrics.2.2.1 hPhi.contDiff.continuous
       (fun j _ _ => hpinch (ind (f (ψ i - N n + N n))) j)
       (hpinchFinal (ind (f (ψ i - N n + N n))))
       (zero_lt_one.trans_le (hQ (ind (f (ψ i - N n + N n))))) hstart
-      Ψ hΨ (S n (ψ i - N n)) (fun v _ => hmetric v)
-    exact hp t ⟨by linarith [ht.1, hθ n], ht.2⟩ y
+      Ψ hΨ (S n (ψ i - N n)) (fun v _ => hmetrics.1 v)
+    exact hp t ⟨by linarith only [ht.1, hθ n], ht.2⟩ y
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 

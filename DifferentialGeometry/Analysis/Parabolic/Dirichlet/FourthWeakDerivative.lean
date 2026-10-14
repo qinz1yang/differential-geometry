@@ -98,19 +98,9 @@ theorem IsWeakEvolutionSolution.exists_local_fourth_weak_derivative
   let μ := (timeMeasure T).restrict (Icc s₀ s₁)
   have hμ : μ = volume.restrict (Icc s₀ s₁) :=
     timeMeasure_restrict_Icc_eq_volume_restrict_Icc hI
-  have hex := hu.exists_timeH1_cutoff_hessian_scalar_source hXcont hacont α hΩ hΩc hΩs
-    hXsmooth hs₀ hs₁ hs₀₁ hΩ₁ hΩ₁Ω hη hηs
-  let H := hex.choose
-  let K := hex.choose_spec.choose
-  let S := hex.choose_spec.choose_spec.choose
-  have hp := hex.choose_spec.choose_spec.choose_spec
-  have hH := hp.1
-  have hK := hp.2.2.1
-  have hpacket := hp.2.2.2.2.2
-  let v := hpacket.choose
-  have hrep := hpacket.choose_spec.1
-  have htime := hpacket.choose_spec.2
-  choose ℓ w β f hwmass hwderiv hpair hf hsource using htime
+  obtain ⟨H, K, S, hH, _, hK, _, _, v, hrep, htime⟩ :=
+    hu.exists_timeH1_cutoff_hessian_scalar_source hXcont hacont α hΩ hΩc hΩs
+      hXsmooth hs₀ hs₁ hs₀₁ hΩ₁ hΩ₁Ω hη hηs
   have hμ₀ : μ₀ = volume.restrict (Icc t₀ t₁) :=
     timeMeasure_restrict_Icc_eq_volume_restrict_Icc
       (Icc_subset_Icc ht₀.le ht₁.le)
@@ -123,10 +113,10 @@ theorem IsWeakEvolutionSolution.exists_local_fourth_weak_derivative
       ∀ k l, ∀ᵐ t ∂μ₀, DeGiorgi.HasWeakPartialDeriv l
         (fun z => L k l (t, z))
         (dirichletLocalWeakPartialLp q α hΩ₁ hΩ₁c hΩ₁s k (v i j t)) Ω₀ := by
+    obtain ⟨ℓ, w, β, f, hwmass, hwderiv, hpair, hf, hsource⟩ := htime i j
     have hexL := exists_local_dirichlet_second_weak_derivative_of_timeH1_of_measure_eq_volume
       hG hs₀₁.le (hI.trans hreg) q α hΩ₁ hΩ₁c hΩ₁s hs₀t₀ ht₁s₁ hμ
-      (v i j) (f i j) (ℓ i j) (β i j) (w i j) (hwmass i j) (hwderiv i j) (hpair i j)
-      (hsource i j) hΩ₀ hΩ₀₁
+      (v i j) f ℓ β w hwmass hwderiv hpair hsource hΩ₀ hΩ₀₁
     rw [hμrestrict] at hexL
     obtain ⟨L, hL, _⟩ := hexL
     exact ⟨L, hL⟩

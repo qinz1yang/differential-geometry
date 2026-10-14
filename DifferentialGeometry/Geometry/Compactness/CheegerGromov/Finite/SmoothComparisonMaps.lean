@@ -147,7 +147,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     have hL : IsCompact (closedBall c (2 * δ)) := isCompact_closedBall _ _
     have hLO : closedBall c (2 * δ) ⊆ (extChartAt 𝓘(ℝ, E) (xs a)).target ∩
         (extChartAt 𝓘(ℝ, E) (xs a)).symm ⁻¹' O i := fun y hy =>
-      ⟨hadm.1 (closedBall_subset_closedBall (by linarith) hy), hadm.2 hy⟩
+      ⟨hadm.1 (closedBall_subset_closedBall (by linarith only [hδ]) hy), hadm.2 hy⟩
     obtain ⟨hcap, hcv⟩ :=
       Topology.Manifold.SmoothApproximation.eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp
         le_rfl (j i) (hO i) (subset_closure.trans (hOj i)) (fun n => (hsm i n).of_le hKle)
@@ -164,7 +164,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     positivity
   have hpc : ∀ a l r : ℕ, pc (Nat.pair a (Nat.pair l r)) = (a, u l, 1 / ((r : ℝ) + 1)) := by
     intro a l r
-    simp [pc, Nat.unpair_pair]
+    simp only [pc, Nat.unpair_pair]
   -- Step C: the diagonal choice
   have hgood : ∀ i, ∀ᶠ n in atTop,
       (∃ d : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) N (X i) ∞,
@@ -224,7 +224,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     calc |dist (d i x) (d i y) - dist x y|
         ≤ |dist (d i x) (d i y) - dist (j i x) (j i y)| + |dist (j i x) (j i y) - dist x y| :=
           abs_sub_le _ _ _
-      _ < ε := by linarith
+      _ < ε := by linarith only [h1, h2, hsmall, h3, h4, hi0]
   -- coverage (LFR10)
   have hdcov : ∀ a b : ℝ, 0 < a → a < b → ∀ᶠ i in atTop,
       ball (p i) a ⊆ (d i : N → X i) '' ball q b := by
@@ -252,7 +252,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     have hcomp2 : IsCompact (ψ.symm '' closedBall c (2 * δ)) :=
       (isCompact_closedBall c (2 * δ)).image_of_continuousOn
         ((continuousOn_extChartAt_symm (xs a)).mono
-          ((closedBall_subset_closedBall (by linarith)).trans hval))
+          ((closedBall_subset_closedBall (by linarith only [hδpos])).trans hval))
     have hcomp3 : IsCompact (ψ.symm '' closedBall c (3 * δ)) :=
       (isCompact_closedBall c (3 * δ)).image_of_continuousOn
         ((continuousOn_extChartAt_symm (xs a)).mono hval)
@@ -267,8 +267,8 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
       refine ⟨hadm, h hadm, lt_of_le_of_lt ?_ hi1⟩
       exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hii1 1)
     let A : ℕ → E → E := fun i y => ψ ((j i).symm (hs i (nn i) (ψ.symm y)))
-    have hDW : D ⊆ ball c (2 * δ) := hDb.trans (ball_subset_ball (by linarith))
-    have hWV : ball c (2 * δ) ⊆ ball c (3 * δ) := ball_subset_ball (by linarith)
+    have hDW : D ⊆ ball c (2 * δ) := hDb.trans (ball_subset_ball (by linarith only [hδpos]))
+    have hWV : ball c (2 * δ) ⊆ ball c (3 * δ) := ball_subset_ball (by linarith only [hδpos])
     have hf : ∀ᶠ i in atTop, ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) (K - 1 + 1 : ℕ)
         ((j i : N → X i) ∘ ψ.symm) (ball c (3 * δ)) := by
       filter_upwards [hexh _ hcomp3] with i hi
@@ -295,7 +295,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
             (ball c (2 * δ)) :=
           ((hsm i (nn i)).of_le hKle).comp ((contMDiffOn_extChartAt_symm (xs a)).mono
             (ball_subset_closedBall.trans
-              ((closedBall_subset_closedBall (by linarith)).trans hval)))
+              ((closedBall_subset_closedBall (by linarith only [hδpos])).trans hval)))
             fun y hy => hadm.2 (ball_subset_closedBall hy)
         have h2 : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) K
             (fun y => (j i).symm (hs i (nn i) (ψ.symm y))) (ball c (2 * δ)) :=
@@ -322,7 +322,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
       obtain ⟨i0, hi0⟩ := eventually_atTop.mp (hev.and (eventually_ge_atTop i1))
       refine ⟨i0, fun i hi r' hr' y hy => ?_⟩
       obtain ⟨⟨_, ⟨_, _, hQ4⟩, _⟩, hii1⟩ := hi0 i hi
-      refine (hQ4 r' (by omega) y (ball_subset_closedBall (hDW hy))).trans ?_
+      refine (hQ4 r' (hKK ▸ hr') y (ball_subset_closedBall (hDW hy))).trans ?_
       refine le_trans ?_ hi1.le
       exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hii1 1)
     have hT3 := mapCPConvergenceOn_pullbackMetricCoefficients_comp_seq g (m := K - 1)
@@ -382,7 +382,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
         calc dist z y ≤ dist z (u l) + dist (u l) y := dist_triangle _ _ _
           _ < ε := by
             rw [dist_comm (u l) y]
-            linarith
+            linarith only [hz, hr, hl]
       · rw [mem_ball]
         exact hl
   refine ⟨d, hdpt, fun i => ⟨by rw [hdsrc i]; exact hOc i, by rw [hdsrc i]; exact hOj i⟩,

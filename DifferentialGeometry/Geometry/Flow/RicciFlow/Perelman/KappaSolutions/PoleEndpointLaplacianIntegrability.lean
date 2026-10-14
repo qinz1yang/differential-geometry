@@ -140,11 +140,21 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
         ‖rho z‖ ≤ A ∧ ‖B z‖ ≤ A ∧ ‖R z‖ ≤ A ∧ ‖q z‖ ≤ A := by
       have hsum : ‖‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖‖ ≤ A :=
         (hA₀ z hz).trans (le_max_left A₀ 0)
-      have hnonneg : 0 ≤ ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖ := by positivity
+      have hnonneg : 0 ≤ ‖rho z‖ + ‖B z‖ + ‖R z‖ + ‖q z‖ :=
+        add_nonneg (add_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _))
+          (norm_nonneg _)) (norm_nonneg _)
       rw [Real.norm_eq_abs, abs_of_nonneg hnonneg] at hsum
-      refine ⟨?_, ?_, ?_, ?_⟩ <;>
-        linarith only [hsum, norm_nonneg (rho z), norm_nonneg (B z),
-          norm_nonneg (R z), norm_nonneg (q z)]
+      have hsum₃ : ‖rho z‖ + ‖B z‖ + ‖R z‖ ≤ A :=
+        (le_add_of_nonneg_right (norm_nonneg (q z))).trans hsum
+      have hsum₂ : ‖rho z‖ + ‖B z‖ ≤ A :=
+        (le_add_of_nonneg_right (norm_nonneg (R z))).trans hsum₃
+      exact ⟨(le_add_of_nonneg_right (norm_nonneg (B z))).trans hsum₂,
+        (le_add_of_nonneg_left (norm_nonneg (rho z))).trans hsum₂,
+        (le_add_of_nonneg_left
+          (add_nonneg (norm_nonneg (rho z)) (norm_nonneg (B z)))).trans hsum₃,
+        (le_add_of_nonneg_left (add_nonneg
+          (add_nonneg (norm_nonneg (rho z)) (norm_nonneg (B z)))
+          (norm_nonneg (R z)))).trans hsum⟩
     have hBd (z : ℝ × E) (hz : z ∈ K) : ‖B z (d z)‖ ≤ A * D := by
       calc
         ‖B z (d z)‖ ≤ ‖B z‖ * ‖d z‖ := (B z).le_opNorm (d z)
@@ -165,6 +175,7 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
       rw [norm_smul]
       exact mul_le_mul (hbounds z hz).1 hcomp (norm_nonneg _) hA
     · filter_upwards [ae_restrict_mem hK.measurableSet] with z hz
+      have hhalf : 0 ≤ (1 / 2 : ℝ) := by norm_num
       have hscalar :
           ‖(1 / 2 : ℝ) * B z (d z) (d z) - (1 / 2 : ℝ) * R z + q z‖ ≤
             (1 / 2 : ℝ) * (A * D * D) + (1 / 2 : ℝ) * A + A := by
@@ -176,11 +187,12 @@ private theorem weak_log_coefficients_measurable_bounded_on_compacts
               ‖(1 / 2 : ℝ) * R z‖) + ‖q z‖ :=
             add_le_add (norm_sub_le _ _) le_rfl
           _ = (1 / 2 : ℝ) * ‖B z (d z) (d z)‖ +
-              (1 / 2 : ℝ) * ‖R z‖ + ‖q z‖ := by norm_num [norm_mul]
+              (1 / 2 : ℝ) * ‖R z‖ + ‖q z‖ := by
+            simp only [norm_mul, Real.norm_of_nonneg hhalf]
           _ ≤ (1 / 2 : ℝ) * (A * D * D) + (1 / 2 : ℝ) * A + A :=
             add_le_add
-              (add_le_add (mul_le_mul_of_nonneg_left (hQ z hz) (by norm_num))
-                (mul_le_mul_of_nonneg_left (hbounds z hz).2.2.1 (by norm_num)))
+              (add_le_add (mul_le_mul_of_nonneg_left (hQ z hz) hhalf)
+                (mul_le_mul_of_nonneg_left (hbounds z hz).2.2.1 hhalf))
               (hbounds z hz).2.2.2
       change ‖rho z * ((1 / 2 : ℝ) * B z (d z) (d z) -
         (1 / 2 : ℝ) * R z + q z)‖ ≤ _

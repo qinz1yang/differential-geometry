@@ -82,7 +82,9 @@ theorem sliceLocalCG_O55 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
               (1 + ε) * gL.inner x v v) ∧
         (∀ K : Set LM, IsCompact K → ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop, ∀ x ∈ K,
           |metricScalarAt (g (f k)) (φ k x) / Q (f k) - metricScalarAt gL x| < ε) := by
-  have : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
+  have hfinrank : Module.finrank ℝ ThreeSpace = 3 := by
+    simp only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin]
+  have : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by rw [hfinrank]; decide⟩
   let X : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
     { obj := fun n =>
         { M := M n
@@ -94,7 +96,8 @@ theorem sliceLocalCG_O55 (M : ℕ → Type u) [∀ n, TopologicalSpace (M n)]
         ENNReal.ofReal (κ * a ^ Module.finrank ℝ ThreeSpace) ≤
           riemannianVolumeMeasure ThreeModel (X.obj n).M (X.obj n).metric
             (riemannianBallOf (X.obj n).metric x a) := by
-    simpa only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin] using hvol
+    rw [hfinrank]
+    exact hvol
   obtain ⟨f, hf, r, hr, hrlim, L, F, C, hdomain, hradial, hcompactL, hcapture, hbounds⟩ :=
     exists_pointed_convergence_with_uniform_metric_bounds_on_base_components X hRb hcompact
       hjets hvolX

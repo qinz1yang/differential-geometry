@@ -121,6 +121,52 @@ theorem raisedKoszulOp_prod_coefficient {W : Set P} (hW : IsOpen W)
   simp only [inner_zero_left, zero_add]
   exact hcy.symm
 
+omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ P] in
+private theorem connectionFormCurvature_prod_slice (u₀ : F) (z₀ : P)
+    (A : P → P →L[ℝ] P →L[ℝ] P)
+    (Γ : F × P → (F × P) →L[ℝ] (F × P) →L[ℝ] (F × P))
+    (hA : DifferentiableAt ℝ A z₀) (hΓ1 : ContDiffAt ℝ 1 Γ (u₀, z₀))
+    (hprod : ∀ᶠ z in 𝓝 z₀, ∀ X' u : P,
+      Γ (u₀, z) (0, X') (0, u) = (0, A z X' u)) (X Y Z : P) :
+    Geometry.Connection.connectionFormCurvature Γ (u₀, z₀) (0, X) (0, Y) (0, Z) =
+      (0, Geometry.Connection.connectionFormCurvature A z₀ X Y Z) := by
+  let ι : P → F × P := fun p => (u₀, p)
+  let J : P →L[ℝ] F × P := (0 : P →L[ℝ] F).prod (ContinuousLinearMap.id ℝ P)
+  have hιd : ∀ p, HasFDerivAt ι J p := fun p =>
+    (hasFDerivAt_const u₀ p).prodMk (hasFDerivAt_id p)
+  have hfι : fderiv ℝ ι = fun _ => J := funext fun p => (hιd p).fderiv
+  have hι2 : ContDiffAt ℝ 2 ι z₀ := (contDiff_const.prodMk contDiff_id).contDiffAt
+  have hC : DifferentiableAt ℝ (Geometry.Connection.pullbackConnectionForm Γ ι) z₀ :=
+    (Geometry.Connection.pullbackConnectionForm_contDiffAt (n := 1) hΓ1 hι2).differentiableAt
+      (by norm_num)
+  have hJ : ContDiffAt ℝ 2 (fderiv ℝ ι) z₀ := by
+    rw [hfι]
+    exact contDiffAt_const
+  have hpar : ∀ᶠ z in 𝓝 z₀, ∀ X' u : P,
+      Geometry.Connection.bundleMapCovDeriv A (Geometry.Connection.pullbackConnectionForm Γ ι)
+        (fderiv ℝ ι) z X' u = 0 := by
+    filter_upwards [hprod] with z hz X' u
+    have h0 : fderiv ℝ (fun _ : P => J) z = 0 := fderiv_const_apply J
+    simp only [Geometry.Connection.bundleMapCovDeriv, Geometry.Connection.pullbackConnectionForm,
+      hfι, ContinuousLinearMap.comp_apply, h0, zero_apply, zero_add]
+    change Γ (u₀, z) (0, X') (0, u) - (0, A z X' u) = 0
+    rw [hz X' u, sub_self]
+  have hint := Geometry.Connection.connectionFormCurvatureCLM_intertwines_of_parallel
+    hA hC hJ hpar X Y
+  have hZ := DFunLike.congr_fun hint Z
+  simp only [ContinuousLinearMap.comp_apply,
+    Geometry.Connection.connectionFormCurvatureCLM_apply] at hZ
+  have h3 := Geometry.Connection.connectionFormCurvature_pullback (C := Γ) (F := ι)
+    (hΓ1.differentiableAt (by norm_num)) hι2 X Y (fderiv ℝ ι z₀ Z)
+  rw [hfι] at h3 hZ
+  have hJX : J X = (0, X) := by simp [J]
+  have hJY : J Y = (0, Y) := by simp [J]
+  have hJZ : J Z = (0, Z) := by simp [J]
+  rw [hJX, hJY, hJZ] at h3
+  rw [hJZ] at hZ
+  rw [← h3, hZ]
+  rfl
+
 /-- **Coefficient curvature of a product with a flat factor**, on vectors tangent to `P`. -/
 theorem coefficientRm04_prod_snd {W : Set P} (hW : IsOpen W) {c : P → P →L[ℝ] P →L[ℝ] ℝ}
     (hc : ContDiffOn ℝ 2 c W) (hcsymm : ∀ z ∈ W, ∀ u v : P, c z u v = c z v u)
@@ -140,59 +186,27 @@ theorem coefficientRm04_prod_snd {W : Set P} (hW : IsOpen W) {c : P → P →L[�
   have hbco : ∀ y ∈ (Prod.snd ⁻¹' W : Set (F × P)), IsCoercive (b y) := fun y hy' =>
     isCoercive_prod_coefficient (hcco y.2 hy') (hb y hy')
   have hc1 : ContDiffOn ℝ 1 c W := hc.of_le (by norm_num)
-  -- the slice inclusion and its constant derivative
-  let ι : P → F × P := fun p => (u₀, p)
-  let J : P →L[ℝ] F × P := (0 : P →L[ℝ] F).prod (ContinuousLinearMap.id ℝ P)
-  have hιd : ∀ p, HasFDerivAt ι J p := fun p =>
-    (hasFDerivAt_const u₀ p).prodMk (hasFDerivAt_id p)
-  have hfι : fderiv ℝ ι = fun _ => J := funext fun p => (hιd p).fderiv
-  have hι2 : ContDiffAt ℝ 2 ι z₀ := (contDiff_const.prodMk contDiff_id).contDiffAt
   let A : P → P →L[ℝ] P →L[ℝ] P := fun z => MetricKoszul.raisedKoszulOp (c z) (fderiv ℝ c z)
   let Γ : F × P → (F × P) →L[ℝ] (F × P) →L[ℝ] (F × P) := fun y =>
     MetricKoszul.raisedKoszulOp (b y) (fderiv ℝ b y)
   have hA : DifferentiableAt ℝ A z₀ :=
     differentiableAt_raisedKoszulOp (hc.contDiffAt (hW.mem_nhds hy)) (hcco z₀ hy)
-  have hΓ1 : ContDiffAt ℝ 1 Γ (ι z₀) :=
+  have hΓ1 : ContDiffAt ℝ 1 Γ (u₀, z₀) :=
     (MetricKoszul.raisedKoszulOp_contDiffOn (n := 1) (hb2.of_le (by norm_num))
       (hb2.fderiv_of_isOpen hU (by norm_num)) hbco).contDiffAt (hU.mem_nhds hy)
-  have hC : DifferentiableAt ℝ (Geometry.Connection.pullbackConnectionForm Γ ι) z₀ :=
-    (Geometry.Connection.pullbackConnectionForm_contDiffAt (n := 1) hΓ1 hι2).differentiableAt
-      (by norm_num)
-  have hJ : ContDiffAt ℝ 2 (fderiv ℝ ι) z₀ := by
-    rw [hfι]
-    exact contDiffAt_const
-  have hpar : ∀ᶠ z in 𝓝 z₀, ∀ X' u : P,
-      Geometry.Connection.bundleMapCovDeriv A (Geometry.Connection.pullbackConnectionForm Γ ι)
-        (fderiv ℝ ι) z X' u = 0 := by
+  have hprod : ∀ᶠ z in 𝓝 z₀, ∀ X' u : P,
+      Γ (u₀, z) (0, X') (0, u) = (0, A z X' u) := by
     filter_upwards [hW.mem_nhds hy] with z hz X' u
-    have hΓz := raisedKoszulOp_prod_coefficient hW hc1 hcco hb (y := ι z) hz (J X') (J u)
-    have h0 : fderiv ℝ (fun _ : P => J) z = 0 := fderiv_const_apply J
-    simp only [Geometry.Connection.bundleMapCovDeriv, Geometry.Connection.pullbackConnectionForm,
-      hfι, ContinuousLinearMap.comp_apply, h0, zero_apply, zero_add]
-    change Γ (ι z) (J X') (J u) - J (A z X' u) = 0
-    rw [hΓz]
-    simp [J, A, ι]
-  have hint := Geometry.Connection.connectionFormCurvatureCLM_intertwines_of_parallel
-    hA hC hJ hpar X Y
-  have hZ := DFunLike.congr_fun hint Z
-  simp only [ContinuousLinearMap.comp_apply,
-    Geometry.Connection.connectionFormCurvatureCLM_apply] at hZ
-  have h3 := Geometry.Connection.connectionFormCurvature_pullback (C := Γ) (F := ι)
-    (hΓ1.differentiableAt (by norm_num)) hι2 X Y (fderiv ℝ ι z₀ Z)
-  rw [hfι] at h3 hZ
-  have hJX : J X = (0, X) := by simp [J]
-  have hJY : J Y = (0, Y) := by simp [J]
-  have hJZ : J Z = (0, Z) := by simp [J]
-  rw [hJX, hJY, hJZ] at h3
-  rw [hJZ] at hZ
+    exact raisedKoszulOp_prod_coefficient hW hc1 hcco hb (y := (u₀, z)) hz (0, X') (0, u)
+  have hcurv := connectionFormCurvature_prod_slice u₀ z₀ A Γ hA hΓ1 hprod X Y Z
   have h1 := coefficientRm04_eq_connectionFormCurvature_of_isOpen hU hb2 hbsymm hbco
     (x := (u₀, z₀)) hy (0, X) (0, Y) (0, Z) (0, T)
   have h2 := coefficientRm04_eq_connectionFormCurvature_of_isOpen hW hc hcsymm hcco hy X Y Z T
   rw [h1, h2]
-  change b (u₀, z₀) (Geometry.Connection.connectionFormCurvature Γ (ι z₀) (0, X) (0, Y) (0, Z))
+  change b (u₀, z₀) (Geometry.Connection.connectionFormCurvature Γ (u₀, z₀) (0, X) (0, Y) (0, Z))
     (0, T) = _
-  rw [← h3, hZ, hb (u₀, z₀) hy]
-  simp [J, A]
+  rw [hcurv, hb (u₀, z₀) hy]
+  simp only [A, inner_zero_left, zero_add]
 
 /-- **Coefficient sectional curvature of a product with a flat factor**, on `P`-planes. -/
 theorem coefficientSectional_prod_snd {W : Set P} (hW : IsOpen W)

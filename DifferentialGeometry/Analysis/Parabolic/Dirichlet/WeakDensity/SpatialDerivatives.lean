@@ -145,144 +145,149 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
       exact exists_local_lp_second_partial_tree hG hab hreg α hΩ hΩc hΩs
         U F K hspatial hweak hac hdb hΩ₀ hΩ₀Ω
   | succ m ih =>
-      by_cases hcd : c ≤ d
-      swap
-      · refine ⟨fun _ _ => 0, ?_, ?_, ?_⟩ <;>
-          simp [Icc_eq_empty_of_lt (lt_of_not_ge hcd), Filter.EventuallyEq]
-      let e : Fin 0 → Fin (Module.finrank ℝ EuN) := fun i => Fin.elim0 i
-      let ρ := fun q : ℝ × EuStd => MetricExtension.densityOnEuclid (G.metric q.1) α q.2
-      let A := fun i j (q : ℝ × EuStd) =>
-        MetricExtension.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
-      have hΩ₀c : IsCompact (closure Ω₀) :=
-        hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
-      obtain ⟨Ω₁, hΩ₁, hΩ₀₁, hΩ₁Ω⟩ :=
-        hΩ₀c.exists_isOpen_closure_subset (hΩ.mem_nhdsSet.mpr hΩ₀Ω)
-      have hΩ₁c : IsCompact (closure Ω₁) :=
-        hΩc.of_isClosed_subset isClosed_closure (hΩ₁Ω.trans subset_closure)
-      have hΩ₁s := hΩ₁Ω.trans (subset_closure.trans hΩs)
-      let c₁ := (a + c) / 2
-      let d₁ := (d + b) / 2
-      have hac₁ : a < c₁ := by dsimp [c₁]; linarith
-      have hc₁c : c₁ < c := by dsimp [c₁]; linarith
-      have hdd₁ : d < d₁ := by dsimp [d₁]; linarith
-      have hd₁b : d₁ < b := by dsimp [d₁]; linarith
-      have hc₁d₁ : c₁ < d₁ := hc₁c.trans_le (hcd.trans hdd₁.le)
-      have hI₁ : Icc c₁ d₁ ⊆ Icc a b := Icc_subset_Icc hac₁.le hd₁b.le
-      have hI₀ : Icc c d ⊆ Icc c₁ d₁ := Icc_subset_Icc hc₁c.le hdd₁.le
-      have hsub₁ : Ω₁ ⊆ Ω := subset_closure.trans hΩ₁Ω
-      have hsub₀ : Ω₀ ⊆ Ω₁ := subset_closure.trans hΩ₀₁
-      let μ₁ := volume.restrict (Icc c₁ d₁)
-      let ν₁ := μ₁.prod (volume.restrict Ω₁)
-      let ν₀ := (volume.restrict (Icc c d)).prod (volume.restrict Ω₀)
-      have hμ₁ : μ₁ ≤ volume.restrict (Icc a b) := Measure.restrict_mono hI₁ le_rfl
-      have hμ₀ : volume.restrict (Icc c d) ≤ μ₁ := Measure.restrict_mono hI₀ le_rfl
-      have hν₀ : ν₀ ≤ ν₁ :=
-        Measure.prod_mono hμ₀ (Measure.restrict_mono hsub₀ le_rfl)
-      have hν₁ : ν₁ ≤ (volume.restrict (Icc a b)).prod (volume.restrict Ω) :=
-        Measure.prod_mono hμ₁ (Measure.restrict_mono hsub₁ le_rfl)
-      obtain ⟨V, hVzero, hVone, hVweak⟩ :=
-        ih hab hreg hΩ hΩc hΩs U F K hspatial hweak FTree hFroot
-          (fun j hj => hFweak j (by omega)) hac₁ hd₁b hΩ₁ hΩ₁Ω
-      have hFroot' : FTree 0 e = F := hFroot
-      let DF := fun k => FTree 1 (Fin.cons k e)
-      have hDF (k) : ∀ᵐ t ∂volume.restrict (Icc a b), DeGiorgi.HasWeakPartialDeriv k
-          (fun x => DF k (t, x)) (fun x => F (t, x)) Ω := by
-        simpa only [DF, hFroot'] using hFweak 0 (by omega) e k
-      obtain ⟨H, R, S, hH, hHcomm, _, hRformula, hSformula, hSeq⟩ :=
-        exists_local_lp_weak_gradient_equation_of_weighted_weak_equation
-          hG hab hreg α hΩ hΩc hΩs U F K hspatial hweak DF hDF
-          hac₁ hd₁b hΩ₁ hΩ₁Ω
-      have hHmatch (i j) : H i j = V 2 (Fin.cons j (Fin.cons i e)) := by
-        apply Sobolev.Euclidean.lp_eq_of_ae_hasWeakPartialDeriv hΩ₁ (by norm_num) j
-          (fun t x => K i (t, x)) (H i j) (V 2 (Fin.cons j (Fin.cons i e))) (hH i j)
-        filter_upwards [hVweak 1 (by omega) (Fin.cons i e) j,
-          Measure.ae_ae_of_ae_prod (hVone i)] with t ht he
-        exact ht.congr_ae he Filter.EventuallyEq.rfl
-      obtain ⟨F₁, hF₁eq, hF₁weak⟩ :=
-        Sobolev.Euclidean.exists_lp_weak_partial_tree_restrict
-          hμ₁ hΩ₁ hsub₁ (m + 1) FTree hFweak
-      have hF₁root : F₁ 0 e =ᵐ[ν₁] F := by
-        simpa only [hFroot'] using hF₁eq 0 e
-      let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
-      have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
-      have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
-        image_mono interior_subset
-      have hAsmooth (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ O) :=
-        MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
-          Subset.rfl i j
-      have hρsmooth : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ O) :=
-        (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
-          (prod_mono Subset.rfl hOt)
-      have hρne (q : ℝ × EuStd) (hq : q ∈ D.regular ×ˢ O) : ρ q ≠ 0 :=
-        (MetricExtension.densityOnEuclid_pos (G.metric q.1) α (hOt hq.2)).ne'
-      have hRformulaV : R =ᵐ[ν₁] fun q => (ρ q)⁻¹ *
-          ((∑ i, ∑ j, (A i j q * V 2 (Fin.cons j (Fin.cons i e)) q +
-            fderiv ℝ (fun x => A i j (q.1, x)) q.2 (EuclideanSpace.single j 1) *
-              V 1 (Fin.cons i e) q)) +
-                F₁ 0 e q - fderiv ℝ ρ q (1, 0) * V 0 e q) := by
-        filter_upwards [hRformula, hVzero, ae_all_iff.mpr hVone, hF₁root]
-          with q hq hu hk hf
-        simpa only [hHmatch, ← hu, ← hk, ← hf] using hq
-      obtain ⟨RTree, hRroot, hRweak⟩ :=
-        Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_divergence_source
-          (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m
-          ρ A hρsmooth hρne hAsmooth V F₁ R hVweak
-          (fun j hj => hF₁weak j (by omega)) hRformulaV
-      have hRroot' : RTree 0 e = R := hRroot
-      have hSformulaV (k) : S k =ᵐ[ν₁] fun q => F₁ 1 (Fin.cons k e) q +
-          (∑ i, ∑ j, (fderiv ℝ (A i j) q (0, EuclideanSpace.single k 1) *
-            V 2 (Fin.cons j (Fin.cons i e)) q +
-            fderiv ℝ (fun w => fderiv ℝ (A i j) w (0, EuclideanSpace.single k 1)) q
-              (0, EuclideanSpace.single j 1) * V 1 (Fin.cons i e) q)) -
-          (fderiv ℝ ρ q (0, EuclideanSpace.single k 1) * RTree 0 e q +
-            fderiv ℝ (fun w => fderiv ℝ ρ w (0, EuclideanSpace.single k 1)) q (1, 0) *
-              V 0 e q) := by
-        filter_upwards [hSformula k, hVzero, ae_all_iff.mpr hVone,
-          hF₁eq 1 (Fin.cons k e)] with q hq hu hk hf
-        simpa only [hHmatch, ← hu, ← hk, hRroot', DF, ← hf] using hq
-      obtain ⟨STree, hSroot, hSweak⟩ :=
-        Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_gradient_source
-          (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m
-          ρ A hρsmooth hAsmooth V F₁ RTree S hVweak hF₁weak hRweak hSformulaV
-      have hKspatial (k i) : ∀ᵐ t ∂μ₁, DeGiorgi.HasWeakPartialDeriv i
-          (fun x => H i k (t, x)) (fun x => V 1 (Fin.cons k e) (t, x)) Ω₁ := by
-        filter_upwards [hHcomm i k, Measure.ae_ae_of_ae_prod (hVone k)] with t ht he
-        exact ht.congr_ae (Filter.EventuallyEq.symm he) Filter.EventuallyEq.rfl
-      have hKweak (k) (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
-          (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c₁ d₁ ×ˢ Ω₁) :
-          (∫ q, ρ q * V 1 (Fin.cons k e) q * fderiv ℝ φ q (1, 0) ∂ν₁) =
-            (∑ j, ∫ q, (∑ i, A i j q * H i k q) *
-              fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν₁) -
-              ∫ q, S k q * φ q ∂ν₁ := by
-        calc
-          _ = ∫ q, ρ q * K k q * fderiv ℝ φ q (1, 0) ∂ν₁ := by
-            apply integral_congr_ae
-            filter_upwards [hVone k] with q hq
-            rw [hq]
-          _ = _ := hSeq k φ hφ hφc hφs
-      have hKregular (k) :=
-        ih hc₁d₁ (hI₁.trans hreg) hΩ₁ hΩ₁c hΩ₁s
-          (V 1 (Fin.cons k e)) (S k) (fun i => H i k) (hKspatial k) (hKweak k)
-          (STree k) (hSroot k) (hSweak k) hc₁c hdd₁ hΩ₀ hΩ₀₁
-      choose W hWzero _ hWweak using hKregular
-      have hUmem : MemLp U 2 ν₀ := (Lp.memLp U).mono_measure (hν₀.trans hν₁)
-      let U₀ := hUmem.toLp U
-      have hU₀ : U₀ =ᵐ[ν₀] U := hUmem.coeFn_toLp
-      have hK₀ (k) : W k 0 e =ᵐ[ν₀] K k :=
-        (hWzero k).trans ((hVone k).filter_mono (ae_mono hν₀))
-      have hfirst (k) : ∀ᵐ t ∂volume.restrict (Icc c d), DeGiorgi.HasWeakPartialDeriv k
-          (fun x => W k 0 e (t, x)) (fun x => U₀ (t, x)) Ω₀ := by
-        filter_upwards [(hspatial k).filter_mono (ae_mono (hμ₀.trans hμ₁)),
-          Measure.ae_ae_of_ae_prod hU₀, Measure.ae_ae_of_ae_prod (hK₀ k)] with t ht hu hk
-        exact (DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ (hsub₀.trans hsub₁) ht).congr_ae
-          (Filter.EventuallyEq.symm hu) (Filter.EventuallyEq.symm hk)
-      obtain ⟨Y, hYroot, hYone, hYweak⟩ :=
-        Sobolev.Euclidean.exists_lp_weak_partial_tree_succ_of_weak_partials
-          (m + 2) U₀ (fun k => W k 0 e) W (fun _ => rfl) hfirst hWweak
-      refine ⟨Y, ?_, ?_, ?_⟩
-      · simpa only [hYroot] using hU₀
-      · intro k
-        simpa only [hYone] using hK₀ k
-      · simpa only [Nat.add_assoc, Nat.add_comm 1 2] using hYweak
+      as_aux_lemma =>
+        by_cases hcd : c ≤ d
+        swap
+        · refine ⟨fun _ _ => 0, ?_, ?_, ?_⟩ <;>
+            simp [Icc_eq_empty_of_lt (lt_of_not_ge hcd), Filter.EventuallyEq]
+        let e : Fin 0 → Fin (Module.finrank ℝ EuN) := fun i => Fin.elim0 i
+        let ρ := fun q : ℝ × EuStd => MetricExtension.densityOnEuclid (G.metric q.1) α q.2
+        let A := fun i j (q : ℝ × EuStd) =>
+          MetricExtension.weightedInvGramOnEuclid (G.metric q.1) α i j q.2
+        have hΩ₀c : IsCompact (closure Ω₀) :=
+          hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
+        obtain ⟨Ω₁, hΩ₁, hΩ₀₁, hΩ₁Ω⟩ :=
+          hΩ₀c.exists_isOpen_closure_subset (hΩ.mem_nhdsSet.mpr hΩ₀Ω)
+        have hΩ₁c : IsCompact (closure Ω₁) :=
+          hΩc.of_isClosed_subset isClosed_closure (hΩ₁Ω.trans subset_closure)
+        have hΩ₁s := hΩ₁Ω.trans (subset_closure.trans hΩs)
+        let c₁ := (a + c) / 2
+        let d₁ := (d + b) / 2
+        have hac₁ : a < c₁ := by dsimp [c₁]; linarith
+        have hc₁c : c₁ < c := by dsimp [c₁]; linarith
+        have hdd₁ : d < d₁ := by dsimp [d₁]; linarith
+        have hd₁b : d₁ < b := by dsimp [d₁]; linarith
+        have hc₁d₁ : c₁ < d₁ := hc₁c.trans_le (hcd.trans hdd₁.le)
+        have hI₁ : Icc c₁ d₁ ⊆ Icc a b := Icc_subset_Icc hac₁.le hd₁b.le
+        have hI₀ : Icc c d ⊆ Icc c₁ d₁ := Icc_subset_Icc hc₁c.le hdd₁.le
+        have hsub₁ : Ω₁ ⊆ Ω := subset_closure.trans hΩ₁Ω
+        have hsub₀ : Ω₀ ⊆ Ω₁ := subset_closure.trans hΩ₀₁
+        let μ₁ := volume.restrict (Icc c₁ d₁)
+        let ν₁ := μ₁.prod (volume.restrict Ω₁)
+        let ν₀ := (volume.restrict (Icc c d)).prod (volume.restrict Ω₀)
+        have hμ₁ : μ₁ ≤ volume.restrict (Icc a b) := Measure.restrict_mono hI₁ le_rfl
+        have hμ₀ : volume.restrict (Icc c d) ≤ μ₁ := Measure.restrict_mono hI₀ le_rfl
+        have hν₀ : ν₀ ≤ ν₁ :=
+          Measure.prod_mono hμ₀ (Measure.restrict_mono hsub₀ le_rfl)
+        have hν₁ : ν₁ ≤ (volume.restrict (Icc a b)).prod (volume.restrict Ω) :=
+          Measure.prod_mono hμ₁ (Measure.restrict_mono hsub₁ le_rfl)
+        obtain ⟨V, hVzero, hVone, hVweak⟩ :=
+          ih hab hreg hΩ hΩc hΩs U F K hspatial hweak FTree hFroot
+            (fun j hj => hFweak j (by omega)) hac₁ hd₁b hΩ₁ hΩ₁Ω
+        have hFroot' : FTree 0 e = F := hFroot
+        let DF := fun k => FTree 1 (Fin.cons k e)
+        have hDF (k) : ∀ᵐ t ∂volume.restrict (Icc a b), DeGiorgi.HasWeakPartialDeriv k
+            (fun x => DF k (t, x)) (fun x => F (t, x)) Ω := by
+          simpa only [DF, hFroot'] using hFweak 0 (by omega) e k
+        obtain ⟨H, R, S, hH, hHcomm, _, hRformula, hSformula, hSeq⟩ :=
+          exists_local_lp_weak_gradient_equation_of_weighted_weak_equation
+            hG hab hreg α hΩ hΩc hΩs U F K hspatial hweak DF hDF
+            hac₁ hd₁b hΩ₁ hΩ₁Ω
+        have hHmatch (i j) : H i j = V 2 (Fin.cons j (Fin.cons i e)) := by
+          as_aux_lemma =>
+            apply Sobolev.Euclidean.lp_eq_of_ae_hasWeakPartialDeriv hΩ₁ (by norm_num) j
+              (fun t x => K i (t, x)) (H i j) (V 2 (Fin.cons j (Fin.cons i e))) (hH i j)
+            filter_upwards [hVweak 1 (by omega) (Fin.cons i e) j,
+              Measure.ae_ae_of_ae_prod (hVone i)] with t ht he
+            exact ht.congr_ae he Filter.EventuallyEq.rfl
+        obtain ⟨F₁, hF₁eq, hF₁weak⟩ :=
+          Sobolev.Euclidean.exists_lp_weak_partial_tree_restrict
+            hμ₁ hΩ₁ hsub₁ (m + 1) FTree hFweak
+        have hF₁root : F₁ 0 e =ᵐ[ν₁] F := by
+          simpa only [hFroot'] using hF₁eq 0 e
+        let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
+        have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
+        have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
+          image_mono interior_subset
+        have hAsmooth (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ O) :=
+          MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α
+            Subset.rfl i j
+        have hρsmooth : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ O) :=
+          (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
+            (prod_mono Subset.rfl hOt)
+        have hρne (q : ℝ × EuStd) (hq : q ∈ D.regular ×ˢ O) : ρ q ≠ 0 :=
+          (MetricExtension.densityOnEuclid_pos (G.metric q.1) α (hOt hq.2)).ne'
+        have hRformulaV : R =ᵐ[ν₁] fun q => (ρ q)⁻¹ *
+            ((∑ i, ∑ j, (A i j q * V 2 (Fin.cons j (Fin.cons i e)) q +
+              fderiv ℝ (fun x => A i j (q.1, x)) q.2 (EuclideanSpace.single j 1) *
+                V 1 (Fin.cons i e) q)) +
+                  F₁ 0 e q - fderiv ℝ ρ q (1, 0) * V 0 e q) := by
+          as_aux_lemma =>
+            filter_upwards [hRformula, hVzero, ae_all_iff.mpr hVone, hF₁root]
+              with q hq hu hk hf
+            simpa only [hHmatch, ← hu, ← hk, ← hf] using hq
+        obtain ⟨RTree, hRroot, hRweak⟩ :=
+          Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_divergence_source
+            (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m
+            ρ A hρsmooth hρne hAsmooth V F₁ R hVweak
+            (fun j hj => hF₁weak j (by omega)) hRformulaV
+        have hRroot' : RTree 0 e = R := hRroot
+        have hSformulaV (k) : S k =ᵐ[ν₁] fun q => F₁ 1 (Fin.cons k e) q +
+            (∑ i, ∑ j, (fderiv ℝ (A i j) q (0, EuclideanSpace.single k 1) *
+              V 2 (Fin.cons j (Fin.cons i e)) q +
+              fderiv ℝ (fun w => fderiv ℝ (A i j) w (0, EuclideanSpace.single k 1)) q
+                (0, EuclideanSpace.single j 1) * V 1 (Fin.cons i e) q)) -
+            (fderiv ℝ ρ q (0, EuclideanSpace.single k 1) * RTree 0 e q +
+              fderiv ℝ (fun w => fderiv ℝ ρ w (0, EuclideanSpace.single k 1)) q (1, 0) *
+                V 0 e q) := by
+          as_aux_lemma =>
+            filter_upwards [hSformula k, hVzero, ae_all_iff.mpr hVone,
+              hF₁eq 1 (Fin.cons k e)] with q hq hu hk hf
+            simpa only [hHmatch, ← hu, ← hk, hRroot', DF, ← hf] using hq
+        obtain ⟨STree, hSroot, hSweak⟩ :=
+          Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_gradient_source
+            (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m
+            ρ A hρsmooth hAsmooth V F₁ RTree S hVweak hF₁weak hRweak hSformulaV
+        have hKspatial (k i) : ∀ᵐ t ∂μ₁, DeGiorgi.HasWeakPartialDeriv i
+            (fun x => H i k (t, x)) (fun x => V 1 (Fin.cons k e) (t, x)) Ω₁ := by
+          filter_upwards [hHcomm i k, Measure.ae_ae_of_ae_prod (hVone k)] with t ht he
+          exact ht.congr_ae (Filter.EventuallyEq.symm he) Filter.EventuallyEq.rfl
+        have hKweak (k) (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
+            (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c₁ d₁ ×ˢ Ω₁) :
+            (∫ q, ρ q * V 1 (Fin.cons k e) q * fderiv ℝ φ q (1, 0) ∂ν₁) =
+              (∑ j, ∫ q, (∑ i, A i j q * H i k q) *
+                fderiv ℝ φ q (0, EuclideanSpace.single j 1) ∂ν₁) -
+                ∫ q, S k q * φ q ∂ν₁ := by
+          calc
+            _ = ∫ q, ρ q * K k q * fderiv ℝ φ q (1, 0) ∂ν₁ := by
+              apply integral_congr_ae
+              filter_upwards [hVone k] with q hq
+              rw [hq]
+            _ = _ := hSeq k φ hφ hφc hφs
+        have hKregular (k) :=
+          ih hc₁d₁ (hI₁.trans hreg) hΩ₁ hΩ₁c hΩ₁s
+            (V 1 (Fin.cons k e)) (S k) (fun i => H i k) (hKspatial k) (hKweak k)
+            (STree k) (hSroot k) (hSweak k) hc₁c hdd₁ hΩ₀ hΩ₀₁
+        choose W hWzero _ hWweak using hKregular
+        have hUmem : MemLp U 2 ν₀ := (Lp.memLp U).mono_measure (hν₀.trans hν₁)
+        let U₀ := hUmem.toLp U
+        have hU₀ : U₀ =ᵐ[ν₀] U := hUmem.coeFn_toLp
+        have hK₀ (k) : W k 0 e =ᵐ[ν₀] K k :=
+          (hWzero k).trans ((hVone k).filter_mono (ae_mono hν₀))
+        have hfirst (k) : ∀ᵐ t ∂volume.restrict (Icc c d), DeGiorgi.HasWeakPartialDeriv k
+            (fun x => W k 0 e (t, x)) (fun x => U₀ (t, x)) Ω₀ := by
+          as_aux_lemma =>
+            filter_upwards [(hspatial k).filter_mono (ae_mono (hμ₀.trans hμ₁)),
+              Measure.ae_ae_of_ae_prod hU₀, Measure.ae_ae_of_ae_prod (hK₀ k)] with t ht hu hk
+            exact (DeGiorgi.HasWeakPartialDeriv.restrict hΩ₀ (hsub₀.trans hsub₁) ht).congr_ae
+              (Filter.EventuallyEq.symm hu) (Filter.EventuallyEq.symm hk)
+        obtain ⟨Y, hYroot, hYone, hYweak⟩ :=
+          Sobolev.Euclidean.exists_lp_weak_partial_tree_succ_of_weak_partials
+            (m + 2) U₀ (fun k => W k 0 e) W (fun _ => rfl) hfirst hWweak
+        refine ⟨Y, ?_, ?_, ?_⟩
+        · simpa only [hYroot] using hU₀
+        · intro k
+          simpa only [hYone] using hK₀ k
+        · simpa only [Nat.add_assoc, Nat.add_comm 1 2] using hYweak
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

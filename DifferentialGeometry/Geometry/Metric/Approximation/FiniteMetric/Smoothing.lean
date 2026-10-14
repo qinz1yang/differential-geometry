@@ -262,6 +262,71 @@ theorem chartPullbackForm_apply (p : M) (G : E → E →L[ℝ] E →L[ℝ] ℝ) 
       (mfderiv I 𝓘(ℝ, E) (extChartAt I p) x v) (mfderiv I 𝓘(ℝ, E) (extChartAt I p) x w) :=
   rfl
 
+private theorem contMDiffAt_chartPullbackForm_coeff_of_mem (p : M)
+    {G : E → E →L[ℝ] E →L[ℝ] ℝ} (hG : ContDiff ℝ ∞ G) (x₀ : M)
+    (k l : Fin (Module.finrank ℝ E)) {x : M}
+    (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
+    (hxs : x ∈ (extChartAt I p).source) :
+    ContMDiffAt I 𝓘(ℝ, ℝ) ∞
+      (fun z => chartPullbackForm (I := I) p G z
+        (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k z)
+        (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l z)) x := by
+  set b := Module.finBasis ℝ E with hb
+  let T := chartTransition (I := I) p x₀
+  let W := transitionDomain (I := I) p x₀
+  have hWo : IsOpen W := isOpen_transitionDomain (I := I) p x₀
+  have hT : ContDiffOn ℝ ∞ T W := contDiffOn_chartTransition (I := I) p x₀
+  have hDT : ContDiffOn ℝ ∞ (fun y => fderiv ℝ T y) W :=
+    hT.fderiv_of_isOpen hWo (by simp)
+  let Q : E → ℝ := fun y => G (T y) (fderiv ℝ T y (b k)) (fderiv ℝ T y (b l))
+  have hGT : ContDiffOn ℝ ∞ (fun y => G (T y)) W := hG.comp_contDiffOn hT
+  have hDk : ContDiffOn ℝ ∞ (fun y => fderiv ℝ T y (b k)) W :=
+    hDT.clm_apply contDiffOn_const
+  have hDl : ContDiffOn ℝ ∞ (fun y => fderiv ℝ T y (b l)) W :=
+    hDT.clm_apply contDiffOn_const
+  have hQ : ContDiffOn ℝ ∞ Q W := (hGT.clm_apply hDk).clm_apply hDl
+  have hsrc : ∀ z ∈ (trivializationAt E (TangentSpace I) x₀).baseSet,
+      z ∈ (extChartAt I x₀).source := by
+    intro z hz
+    simpa [extChartAt_source] using hz
+  have hmemW : ∀ z ∈ (trivializationAt E (TangentSpace I) x₀).baseSet,
+      z ∈ (extChartAt I p).source → extChartAt I x₀ z ∈ W := by
+    intro z hz hzp
+    refine ⟨(extChartAt I x₀).map_source (hsrc z hz), ?_⟩
+    rw [mem_preimage, (extChartAt I x₀).left_inv (hsrc z hz)]
+    exact hzp
+  have heq : (fun x => chartPullbackForm (I := I) p G x
+      (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
+      (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x)) =ᶠ[𝓝 x]
+      fun z => Q (extChartAt I x₀ z) := by
+    filter_upwards [(trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hx,
+      (isOpen_extChartAt_source p).mem_nhds hxs] with z hz hzp
+    have hc := mfderiv_extChartAt_comp_symm (I := I) p x₀ (hmemW z hz hzp)
+    rw [(extChartAt I x₀).left_inv (hsrc z hz)] at hc
+    have hTz : T (extChartAt I x₀ z) = extChartAt I p z := by
+      change extChartAt I p ((extChartAt I x₀).symm (extChartAt I x₀ z)) = _
+      rw [(extChartAt I x₀).left_inv (hsrc z hz)]
+    have hv (j : Fin (Module.finrank ℝ E)) :
+        mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
+            (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ z) (b j)) =
+          fderiv ℝ T (extChartAt I x₀ z) (b j) :=
+      congrArg (fun L : E →L[ℝ] E => L (b j)) hc
+    change G (extChartAt I p z)
+        (mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
+          (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k z))
+        (mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
+          (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l z)) = _
+    rw [frameVec_eq_mfderiv (I := I) x₀ k hz,
+      frameVec_eq_mfderiv (I := I) x₀ l hz, hv k, hv l]
+    exact congrArg (fun y : E => G y
+      (fderiv ℝ T (extChartAt I x₀ z) (b k))
+      (fderiv ℝ T (extChartAt I x₀ z) (b l))) hTz.symm
+  have hx' : x ∈ (chartAt H x₀).source := by simpa using hx
+  have hQx : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun z => Q (extChartAt I x₀ z)) x :=
+    (hQ.contDiffAt (hWo.mem_nhds (hmemW x hx hxs))).comp_contMDiffAt
+      (contMDiffAt_extChartAt' hx')
+  exact hQx.congr_of_eventuallyEq heq
+
 /-- The coefficients of a chart pullback, cut off by a smooth function supported in the chart,
 against the local frames are smooth. -/
 theorem contMDiffOn_chartPullbackForm_coeff (p : M) {G : E → E →L[ℝ] E →L[ℝ] ℝ}
@@ -274,58 +339,8 @@ theorem contMDiffOn_chartPullbackForm_coeff (p : M) {G : E → E →L[ℝ] E →
       (trivializationAt E (TangentSpace I) x₀).baseSet := by
   intro x hx
   by_cases hxs : x ∈ (extChartAt I p).source
-  · set b := Module.finBasis ℝ E with hb
-    let T := chartTransition (I := I) p x₀
-    let W := transitionDomain (I := I) p x₀
-    have hWo : IsOpen W := isOpen_transitionDomain (I := I) p x₀
-    have hT : ContDiffOn ℝ ∞ T W := contDiffOn_chartTransition (I := I) p x₀
-    have hDT : ContDiffOn ℝ ∞ (fun y => fderiv ℝ T y) W :=
-      hT.fderiv_of_isOpen hWo (by simp)
-    let Q : E → ℝ := fun y => G (T y) (fderiv ℝ T y (b k)) (fderiv ℝ T y (b l))
-    have hQ : ContDiffOn ℝ ∞ Q W :=
-      ((hG.comp_contDiffOn hT).clm_apply (hDT.clm_apply contDiffOn_const)).clm_apply
-        (hDT.clm_apply contDiffOn_const)
-    have hsrc : ∀ z ∈ (trivializationAt E (TangentSpace I) x₀).baseSet,
-        z ∈ (extChartAt I x₀).source := by
-      intro z hz
-      simpa [extChartAt_source] using hz
-    have hmemW : ∀ z ∈ (trivializationAt E (TangentSpace I) x₀).baseSet,
-        z ∈ (extChartAt I p).source → extChartAt I x₀ z ∈ W := by
-      intro z hz hzp
-      refine ⟨(extChartAt I x₀).map_source (hsrc z hz), ?_⟩
-      rw [mem_preimage, (extChartAt I x₀).left_inv (hsrc z hz)]
-      exact hzp
-    have heq : (fun x => χ x * chartPullbackForm (I := I) p G x
-        (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)
-        (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l x)) =ᶠ[𝓝 x]
-        fun z => χ z * Q (extChartAt I x₀ z) := by
-      filter_upwards [(trivializationAt E (TangentSpace I) x₀).open_baseSet.mem_nhds hx,
-        (isOpen_extChartAt_source p).mem_nhds hxs] with z hz hzp
-      have hc := mfderiv_extChartAt_comp_symm (I := I) p x₀ (hmemW z hz hzp)
-      rw [(extChartAt I x₀).left_inv (hsrc z hz)] at hc
-      have hTz : T (extChartAt I x₀ z) = extChartAt I p z := by
-        change extChartAt I p ((extChartAt I x₀).symm (extChartAt I x₀ z)) = _
-        rw [(extChartAt I x₀).left_inv (hsrc z hz)]
-      change χ z * G (extChartAt I p z)
-          (mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
-            (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k z))
-          (mfderiv I 𝓘(ℝ, E) (extChartAt I p) z
-            (DifferentialGeometry.Geometry.frameVec (I := I) x₀ l z)) = _
-      rw [frameVec_eq_mfderiv (I := I) x₀ k hz, frameVec_eq_mfderiv (I := I) x₀ l hz]
-      change χ z * G (extChartAt I p z)
-          (((mfderiv I 𝓘(ℝ, E) (extChartAt I p) z : E →L[ℝ] E).comp
-            (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ z) : E →L[ℝ] E)) (b k))
-          (((mfderiv I 𝓘(ℝ, E) (extChartAt I p) z : E →L[ℝ] E).comp
-            (mfderiv 𝓘(ℝ, E) I (extChartAt I x₀).symm (extChartAt I x₀ z) : E →L[ℝ] E)) (b l))
-        = χ z * Q (extChartAt I x₀ z)
-      rw [hc]
-      simp only [Q, hTz]
-      rfl
-    have hx' : x ∈ (chartAt H x₀).source := by simpa using hx
-    have hQx : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun z => Q (extChartAt I x₀ z)) x :=
-      (hQ.contDiffAt (hWo.mem_nhds (hmemW x hx hxs))).comp_contMDiffAt
-        (contMDiffAt_extChartAt' hx')
-    exact ((hχ.contMDiffAt.mul hQx).congr_of_eventuallyEq heq).contMDiffWithinAt
+  · exact (hχ.contMDiffAt.mul
+      (contMDiffAt_chartPullbackForm_coeff_of_mem p hG x₀ k l hx hxs)).contMDiffWithinAt
   · have hxt : x ∉ tsupport χ := fun h => hxs (hχs h)
     have h0 : (fun x => χ x * chartPullbackForm (I := I) p G x
         (DifferentialGeometry.Geometry.frameVec (I := I) x₀ k x)

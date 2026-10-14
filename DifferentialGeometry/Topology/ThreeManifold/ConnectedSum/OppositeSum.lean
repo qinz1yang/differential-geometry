@@ -380,6 +380,29 @@ theorem mem_interior_of_reflect {c : BallChart 3 (𝓡 3) X.Carrier} {y : X.Carr
   rw [BallChart.mem_interior] at hy ⊢
   rwa [BallChart.reflect_image_closedBall] at hy
 
+private theorem reflect_localDiffeomorphAt_cancel
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    {A B C : Type*} [TopologicalSpace A] [ChartedSpace H A]
+    [TopologicalSpace B] [ChartedSpace E3 B]
+    [TopologicalSpace C] [ChartedSpace E3 C]
+    {g : A → B} {F : B → C} {x : A}
+    (hg : IsLocalDiffeomorphAt I (𝓡 3) ∞ g x)
+    (hcomp : IsLocalDiffeomorphAt I (𝓡 3) ∞ (F ∘ g) x) :
+    IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ F (g x) := by
+  have hpt : hg.localInverse (g x) = x :=
+    hg.localInverse_left_inv hg.localInverse_mem_target
+  have hcomp' : IsLocalDiffeomorphAt I (𝓡 3) ∞ (F ∘ g)
+      (hg.localInverse (g x)) := by
+    rw [hpt]
+    exact hcomp
+  have h2 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
+      ((F ∘ g) ∘ hg.localInverse) (g x) :=
+    hg.localInverse_isLocalDiffeomorphAt.comp (K := 𝓡 3) (P := C) hcomp'
+  refine isLocalDiffeomorphAt_of_eventuallyEq ?_ h2
+  filter_upwards [hg.localInverse_eventuallyEq_right] with y hy
+  simpa only [Function.comp_apply, id_eq] using (congrArg F hy).symm
+
 theorem isLocalDiffeomorph_reflectHomeomorph :
     letI := ConnectedSumQuotient.csChartedSpace (orientedBallChart X).toBallChart
       (orientedBallChart Y).toBallChart boundaryAttachment.1.toHomeomorph
@@ -456,31 +479,7 @@ theorem isLocalDiffeomorph_reflectHomeomorph :
           reflectHomeomorph X Y (ConnectedSumQuotient.interiorLeft
             (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
             boundaryAttachment.1 x)) u := hEq ▸ hcomposite
-    have hpt : hg.localInverse (ConnectedSumQuotient.interiorLeft
-        (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-        boundaryAttachment.1 u) = u := hg.localInverse_left_inv hg.localInverse_mem_target
-    have hFcomp' : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun x : ↥(orientedBallChart X).toBallChart.interior =>
-          reflectHomeomorph X Y (ConnectedSumQuotient.interiorLeft
-            (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-            boundaryAttachment.1 x))
-        (hg.localInverse (ConnectedSumQuotient.interiorLeft
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 u)) := by
-      rw [hpt]; exact hFcomp
-    have h2 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun y => reflectHomeomorph X Y (ConnectedSumQuotient.interiorLeft
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 (hg.localInverse y)))
-        (ConnectedSumQuotient.interiorLeft (orientedBallChart X).toBallChart
-          (orientedBallChart Y).toBallChart boundaryAttachment.1 u) :=
-      (hg.localInverse_isLocalDiffeomorphAt).comp (K := 𝓡 3)
-        (P := ConnectedSumQuotient (reflectChart X) (reflectChart Y)
-          boundaryAttachment.1.toHomeomorph) hFcomp'
-    refine isLocalDiffeomorphAt_of_eventuallyEq ?_ h2
-    filter_upwards [hg.localInverse_eventuallyEq_right] with y hy
-    simpa only [Function.comp_apply, id_eq] using
-      (congrArg (fun z => reflectHomeomorph X Y z) hy).symm
+    exact reflect_localDiffeomorphAt_cancel (𝓡 3) hg hFcomp
   · have hg : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
         (ConnectedSumQuotient.interiorRight (orientedBallChart X).toBallChart
           (orientedBallChart Y).toBallChart boundaryAttachment.1) v :=
@@ -521,31 +520,7 @@ theorem isLocalDiffeomorph_reflectHomeomorph :
           reflectHomeomorph X Y (ConnectedSumQuotient.interiorRight
             (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
             boundaryAttachment.1 x)) v := hEq ▸ hcomposite
-    have hpt : hg.localInverse (ConnectedSumQuotient.interiorRight
-        (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-        boundaryAttachment.1 v) = v := hg.localInverse_left_inv hg.localInverse_mem_target
-    have hFcomp' : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun x : ↥(orientedBallChart Y).toBallChart.interior =>
-          reflectHomeomorph X Y (ConnectedSumQuotient.interiorRight
-            (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-            boundaryAttachment.1 x))
-        (hg.localInverse (ConnectedSumQuotient.interiorRight
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 v)) := by
-      rw [hpt]; exact hFcomp
-    have h2 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun y => reflectHomeomorph X Y (ConnectedSumQuotient.interiorRight
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 (hg.localInverse y)))
-        (ConnectedSumQuotient.interiorRight (orientedBallChart X).toBallChart
-          (orientedBallChart Y).toBallChart boundaryAttachment.1 v) :=
-      (hg.localInverse_isLocalDiffeomorphAt).comp (K := 𝓡 3)
-        (P := ConnectedSumQuotient (reflectChart X) (reflectChart Y)
-          boundaryAttachment.1.toHomeomorph) hFcomp'
-    refine isLocalDiffeomorphAt_of_eventuallyEq ?_ h2
-    filter_upwards [hg.localInverse_eventuallyEq_right] with y hy
-    simpa only [Function.comp_apply, id_eq] using
-      (congrArg (fun z => reflectHomeomorph X Y z) hy).symm
+    exact reflect_localDiffeomorphAt_cancel (𝓡 3) hg hFcomp
   · have hg : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
         (ConnectedSumQuotient.collarMap (orientedBallChart X).toBallChart
           (orientedBallChart Y).toBallChart boundaryAttachment.1) p :=
@@ -574,30 +549,7 @@ theorem isLocalDiffeomorph_reflectHomeomorph :
           (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
           boundaryAttachment.1 x)) p := by
       rw [hEq]; exact hcomp
-    have hpt : hg.localInverse (ConnectedSumQuotient.collarMap
-        (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-        boundaryAttachment.1 p) = p := hg.localInverse_left_inv hg.localInverse_mem_target
-    have hFcomp' : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
-        (fun x => reflectHomeomorph X Y (ConnectedSumQuotient.collarMap
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 x))
-        (hg.localInverse (ConnectedSumQuotient.collarMap
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 p)) := by
-      rw [hpt]; exact hFcomp
-    have h2 : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
-        (fun y => reflectHomeomorph X Y (ConnectedSumQuotient.collarMap
-          (orientedBallChart X).toBallChart (orientedBallChart Y).toBallChart
-          boundaryAttachment.1 (hg.localInverse y)))
-        (ConnectedSumQuotient.collarMap (orientedBallChart X).toBallChart
-          (orientedBallChart Y).toBallChart boundaryAttachment.1 p) :=
-      (hg.localInverse_isLocalDiffeomorphAt).comp (K := 𝓡 3)
-        (P := ConnectedSumQuotient (reflectChart X) (reflectChart Y)
-          boundaryAttachment.1.toHomeomorph) hFcomp'
-    refine isLocalDiffeomorphAt_of_eventuallyEq ?_ h2
-    filter_upwards [hg.localInverse_eventuallyEq_right] with y hy
-    simpa only [Function.comp_apply, id_eq] using
-      (congrArg (fun z => reflectHomeomorph X Y z) hy).symm
+    exact reflect_localDiffeomorphAt_cancel ((𝓡 2).prod 𝓘(ℝ, ℝ)) hg hFcomp
 
 end Smooth
 

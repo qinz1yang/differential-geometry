@@ -168,6 +168,37 @@ theorem divergence_g_eq_finBasis_metricTrace
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
+private lemma coordinateFrameCoeff_mdifferentiableAt_center
+    (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x₀ : M)
+    (l : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
+    MDifferentiableAt I 𝓘(Real, Real)
+      (fun y : M =>
+        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+          x₀).coeff l y (Z.toFun y)) x₀ := by
+  classical
+  have hZ1 : ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
+      (fun y : M => (⟨y, Z.toFun y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
+    (Z.contMDiff x₀).of_le (by norm_num)
+  set e := DifferentialGeometry.Tensor.Coordinates.coordinateTrivializationAt (I := I) x₀ with
+    he_def
+  have hxe : x₀ ∈ e.baseSet := by
+    simp [e, DifferentialGeometry.Tensor.Coordinates.coordinateTrivializationAt]
+  have hraw :=
+    contMDiffAt_localFrameCoeff
+      (I := I) (V := TangentSpace I) (e := e)
+      (b := Module.finBasis Real E) (s := Z.toFun)
+      (k := (1 : WithTop ℕ∞)) hxe hZ1 l
+  have hcoeff : ContMDiffAt I 𝓘(Real, Real) (1 : WithTop ℕ∞)
+      (fun y : M =>
+        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_isLocalFrame_one (I := I)
+          x₀).coeff l y (Z.toFun y)) x₀ := by
+    change ContMDiffAt I 𝓘(Real, Real) (1 : WithTop ℕ∞)
+      (fun y => (Trivialization.localFrameCoeff I e (Module.finBasis Real E) l y) (Z.toFun y)) x₀
+    exact hraw
+  exact hcoeff.mdifferentiableAt (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
 private lemma coeff_cov_eq_deriv_add_christoffel
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -197,27 +228,10 @@ private lemma coeff_cov_eq_deriv_add_christoffel
   have hu_open : IsOpen u := DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet_open
     (I := I) x₀
   have hu_nhds : u ∈ 𝓝 x₀ := hu_open.mem_nhds hx₀
-  have hZ1 : ContMDiffAt I (I.prod 𝓘(Real, E)) (1 : WithTop ℕ∞)
-      (fun y : M => (⟨y, Z.toFun y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
-    (Z.contMDiff x₀).of_le (by norm_num)
   set Zc : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> M -> Real :=
     fun l y => hframe.coeff l y (Z.toFun y) with hZc_def
-  have hZc_diff : ∀ l, MDifferentiableAt I 𝓘(Real, Real) (Zc l) x₀ := by
-    intro l
-    set e := DifferentialGeometry.Tensor.Coordinates.coordinateTrivializationAt (I := I) x₀ with
-      he_def
-    have hxe : x₀ ∈ e.baseSet := by
-      simp [e, DifferentialGeometry.Tensor.Coordinates.coordinateTrivializationAt]
-    have hraw :=
-      contMDiffAt_localFrameCoeff
-        (I := I) (V := TangentSpace I) (e := e)
-        (b := Module.finBasis Real E) (s := Z.toFun)
-        (k := (1 : WithTop ℕ∞)) hxe hZ1 l
-    have hcoeff : ContMDiffAt I 𝓘(Real, Real) (1 : WithTop ℕ∞) (Zc l) x₀ := by
-      change ContMDiffAt I 𝓘(Real, Real) (1 : WithTop ℕ∞)
-        (fun y => (Trivialization.localFrameCoeff I e (Module.finBasis Real E) l y) (Z.toFun y)) x₀
-      exact hraw
-    exact hcoeff.mdifferentiableAt (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
+  have hZc_diff : ∀ l, MDifferentiableAt I 𝓘(Real, Real) (Zc l) x₀ :=
+    fun l => coordinateFrameCoeff_mdifferentiableAt_center (I := I) Z x₀ l
   have hframevec_diff : ∀ l,
       MDifferentiableAt I (I.prod 𝓘(Real, E))
         (fun y : M => (⟨y, frame l y⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
@@ -249,7 +263,7 @@ private lemma coeff_cov_eq_deriv_add_christoffel
               TotalSpace E (TangentSpace I : M -> Type _))) x₀ :=
           mdifferentiableAt_zeroSection (𝕜 := Real) (E := (TangentSpace I : M → Type _))
             (F := E) (IB := I) (x := x₀)
-        simpa using hz
+        simpa only [Finset.sum_empty] using hz
     | insert a s ha ih =>
         have heq : (fun y : M => (⟨y, ∑ l ∈ insert a s, Zc l y • frame l y⟩ :
               TotalSpace E (TangentSpace I : M -> Type _))) =
@@ -285,16 +299,14 @@ private lemma coeff_cov_eq_deriv_add_christoffel
             (σ := fun y => frame a y) (g := Zc a) (hframevec_diff a) (hZc_diff a)
           have hsmul_eq : (fun y : M => Zc a y • frame a y) = Zc a • (fun y => frame a y) := rfl
           rw [hsmul_eq, hleib]
-    simpa using hadd Finset.univ
+    exact hadd Finset.univ
   have hcovZ :
       cov Z.toFun x₀ =
         ∑ l, (Zc l x₀ • cov (frame l) x₀ +
           (mvfderiv (I := I) (Zc l) x₀).smulRight (frame l x₀)) := by
     rw [← hcov_sum]
     exact cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hZdiff
-      (by
-        have hsumdiff := hpartial_diff (Finset.univ)
-        simpa using hsumdiff)
+      (hpartial_diff Finset.univ)
       univ_mem hZexp
   rw [hcovZ]
   rw [sum_apply]
@@ -320,12 +332,13 @@ private lemma coeff_cov_eq_deriv_add_christoffel
           (IsLocalFrameOn.toBasisAt_coe hframe hx₀ l).symm]
         rw [Module.Basis.repr_self_apply]
         by_cases hlk : l = k
-        · simp [hlk]
+        · simp only [hlk]
         · rw [ite_eq_right hlk, ite_eq_right (fun h => hlk h.symm)]
       rw [hcoeff_frame]
       by_cases hkl : k = l
-      · simp [hkl]
-      · simp [hkl]
+      · subst l
+        simp only [ite_eq_left True.intro, mul_one]
+      · simp only [ite_eq_right hkl, mul_zero]
   rw [Finset.sum_congr rfl fun l _ => hk_each l]
   rw [Finset.sum_add_distrib]
   rw [add_comm]
@@ -334,7 +347,7 @@ private lemma coeff_cov_eq_deriv_add_christoffel
     rw [ite_eq_left (Finset.mem_univ k)]
   · refine Finset.sum_congr rfl fun l _ => ?_
     rw [hZc_def]
-    ring
+    exact mul_comm _ _
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

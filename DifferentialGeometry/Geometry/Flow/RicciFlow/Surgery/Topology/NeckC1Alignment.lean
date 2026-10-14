@@ -104,6 +104,22 @@ theorem cylinderAxialAlignment_axialDiffeomorph {δ : ℝ} (A : Set (neckBuffer 
         _ = 0 := by ring
     rw [hzero, abs_zero, zero_mul]
 
+private theorem abs_axial_le_sqrt_roundCylinderMetric_inner
+    (x : NeckCylinder) (V : TangentSpace NeckCylinderModel x) :
+    |V.2| ≤ Real.sqrt (roundCylinderMetric.inner x V V) := by
+  have hval : roundCylinderMetric.inner x V V =
+      2 * inner ℝ (dIncl (E := ThreeSpace) (n := 2) x.1 V.1)
+        (dIncl (E := ThreeSpace) (n := 2) x.1 V.1) + V.2 * V.2 := by
+    rw [roundCylinderMetric_eq_geometry]
+    exact Geometry.Metric.roundCylinderMetric_inner x V V
+  have hsq : V.2 * V.2 ≤ roundCylinderMetric.inner x V V := by
+    rw [hval]
+    exact le_add_of_nonneg_left
+      (mul_nonneg (by norm_num) real_inner_self_nonneg)
+  calc |V.2| = Real.sqrt (V.2 ^ 2) := (Real.sqrt_sq_eq_abs V.2).symm
+    _ = Real.sqrt (V.2 * V.2) := by rw [sq]
+    _ ≤ Real.sqrt (roundCylinderMetric.inner x V V) := Real.sqrt_le_sqrt hsq
+
 theorem cylinderAxialAlignment_axialScale {δ : ℝ} (A : Set (neckBuffer δ))
     {R : ℝ} (hR : ∀ x ∈ A, |x.1.2| ≤ R) (c₀ : ℝ) (hc₀ : c₀ ≠ 0) :
     cylinderAxialAlignment (roundCylinderMetric.restrictOpen (neckBuffer δ)) A
@@ -118,8 +134,8 @@ theorem cylinderAxialAlignment_axialScale {δ : ℝ} (A : Set (neckBuffer δ))
     have h2 : x.1.2 - 1 * 1 *
         (((Perelman.KappaSolutions.cylinderAxialScale c₀ hc₀) ∘ Subtype.val :
           neckBuffer δ → NeckCylinder) x).2 - 0 = (1 - c₀) * x.1.2 := by
-      simp only [Function.comp_apply, Perelman.KappaSolutions.cylinderAxialScale_apply]
-      ring
+      simp only [Function.comp_apply, Perelman.KappaSolutions.cylinderAxialScale_apply,
+        one_mul, sub_zero, sub_mul]
     rw [h2, abs_mul, abs_sub_comm (1 : ℝ) c₀]
     exact mul_le_mul_of_nonneg_left ((hR x hx).trans (le_max_right _ _)) (abs_nonneg _)
   · intro x hx V
@@ -129,30 +145,14 @@ theorem cylinderAxialAlignment_axialScale {δ : ℝ} (A : Set (neckBuffer δ))
       rw [mfderiv_subtypeVal_comp_opens _ hd x V]
       exact congrArg Prod.snd
         (Perelman.KappaSolutions.cylinderAxialScale_mfderiv c₀ hc₀ x.1 V)
-    have h2 : V.2 - 1 * 1 * (c₀ * V.2) = (1 - c₀) * V.2 := by ring
+    have h2 : V.2 - 1 * 1 * (c₀ * V.2) = (1 - c₀) * V.2 := by
+      simp only [one_mul, sub_mul]
     rw [hmf, h2, abs_mul, abs_sub_comm (1 : ℝ) c₀]
-    have hV : |V.2| ≤ Real.sqrt (roundCylinderMetric.inner x.1 V V) := by
-      have hval : roundCylinderMetric.inner x.1 V V =
-          2 * inner ℝ (dIncl (E := ThreeSpace) (n := 2) x.1.1 V.1)
-            (dIncl (E := ThreeSpace) (n := 2) x.1.1 V.1) + V.2 * V.2 := by
-        rw [roundCylinderMetric_eq_geometry]
-        exact Geometry.Metric.roundCylinderMetric_inner x.1 V V
-      rw [hval]
-      have hnn : 0 ≤ 2 * inner ℝ (dIncl (E := ThreeSpace) (n := 2) x.1.1 V.1)
-          (dIncl (E := ThreeSpace) (n := 2) x.1.1 V.1) := by
-        have hpos := real_inner_self_nonneg
-          (x := dIncl (E := ThreeSpace) (n := 2) x.1.1 V.1)
-        linarith
-      have hsq : V.2 * V.2 ≤ 2 * inner ℝ (dIncl (E := ThreeSpace) (n := 2) x.1.1 V.1)
-          (dIncl (E := ThreeSpace) (n := 2) x.1.1 V.1) + V.2 * V.2 := by linarith
-      calc |V.2| = Real.sqrt (V.2 ^ 2) := (Real.sqrt_sq_eq_abs V.2).symm
-        _ = Real.sqrt (V.2 * V.2) := by rw [sq]
-        _ ≤ Real.sqrt (2 * inner ℝ (dIncl (E := ThreeSpace) (n := 2) x.1.1 V.1)
-              (dIncl (E := ThreeSpace) (n := 2) x.1.1 V.1) + V.2 * V.2) :=
-            Real.sqrt_le_sqrt hsq
+    have hV : |V.2| ≤ Real.sqrt (roundCylinderMetric.inner x.1 V V) :=
+      abs_axial_le_sqrt_roundCylinderMetric_inner x.1 V
     have hm : |c₀ - 1| ≤ (|c₀ - 1| * max 1 R) := by
-      conv_lhs => rw [← mul_one |c₀ - 1|]
-      exact mul_le_mul_of_nonneg_left (le_max_left (1 : ℝ) R) (abs_nonneg _)
+      simpa only [mul_one] using
+        mul_le_mul_of_nonneg_left (le_max_left (1 : ℝ) R) (abs_nonneg (c₀ - 1))
     calc |c₀ - 1| * |V.2|
         ≤ |c₀ - 1| * Real.sqrt (roundCylinderMetric.inner x.1 V V) :=
           mul_le_mul_of_nonneg_left hV (abs_nonneg _)

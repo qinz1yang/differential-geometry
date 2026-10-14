@@ -59,6 +59,8 @@ theorem integral_mass_inner_eq_integral_spacetime_weak_partial
   have hVμ : MemLp (fun p => V p) 2 (μ.prod (volume.restrict Ω)) :=
     (Lp.memLp V).mono_measure (Measure.prod_mono Measure.restrict_le_self le_rfl)
   let F := hVμ.toLp (fun p => V p)
+  have hF : (F : ℝ × EuStd → ℝ) =ᵐ[μ.prod (volume.restrict Ω)] V :=
+    hVμ.coeFn_toLp
   have hPt : ∀ᵐ t ∂μ, P t = D (u t) := by
     filter_upwards [D.coeFn_compLpL uμ, huμ.coeFn_toLp] with t hPt hut
     change P t = D (uμ t) at hPt
@@ -67,7 +69,7 @@ theorem integral_mass_inner_eq_integral_spacetime_weak_partial
     ae_mono Measure.restrict_le_self
       (dirichletLocalSpacetimeWeakPartialLp_coeFn q α hΩ hΩc hΩs (timeMeasure T) k u)
   have hFt : ∀ᵐ t ∂μ, (fun x => F (t, x)) =ᵐ[volume.restrict Ω] (P t : EuStd → ℝ) := by
-    filter_upwards [Measure.ae_ae_of_ae_prod hVμ.coeFn_toLp, hVt, hPt] with t hFt hVt hPt
+    filter_upwards [Measure.ae_ae_of_ae_prod hF, hVt, hPt] with t hFt hVt hPt
     change (fun x => F (t, x)) =ᵐ[volume.restrict Ω] (fun x => V (t, x)) at hFt
     have hDP : (D (u t) : EuStd → ℝ) =ᵐ[volume.restrict Ω] (P t : EuStd → ℝ) :=
       Eventually.of_forall (fun x => congrArg (fun L : Lp ℝ 2 (volume.restrict Ω) => L x) hPt.symm)
@@ -77,12 +79,14 @@ theorem integral_mass_inner_eq_integral_spacetime_weak_partial
     filter_upwards [hv, hPt] with t hvt hpt
     rw [hpt]
     exact hvt
+  clear_value D uμ P F
+  clear D uμ huμ hPt hVt hVμ
   intro τ z
   have h := integral_mass_inner_eq_integral_chart_prod q α hΩ hΩc hΩs
     hη hηc hηs τ v P F hFt z hvP
   apply h.trans
   apply integral_congr_ae
-  filter_upwards [hVμ.coeFn_toLp] with p hp
+  filter_upwards [hF] with p hp
   rw [hp]
 
 theorem integral_mass_inner_eq_integral_spacetime_weak_partial_of_subset

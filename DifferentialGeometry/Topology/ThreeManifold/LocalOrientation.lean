@@ -1198,6 +1198,72 @@ private theorem simplexLocalClass_homeomorph_transport
     (relativeChain_map_apply (⟨g, g.continuous⟩ : C(X, Y))
       (fun _ hy => g.injective.ne hy) σ σ' heq)
 
+private theorem simplexLocalClass_generator_neighborhood_iff
+    {X : Type u} [TopologicalSpace X] [T1Space X]
+    (U : Set X) (hU : IsOpen U) (p : X) (hp : p ∈ U)
+    (σ : C(Convexity.StdSimplex ℝ (Fin 4), U))
+    (hσ : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σ (orientedSimplexFace i q) ≠ (⟨p, hp⟩ : U))
+    (σ' : C(Convexity.StdSimplex ℝ (Fin 4), X))
+    (hσ' : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σ' (orientedSimplexFace i q) ≠ p)
+    (heq : σ' = (singularSubspaceInclusion U).comp σ) :
+    Function.Bijective (fun z : ℤ => z • simplexLocalClass (⟨p, hp⟩ : U) σ hσ) ↔
+      Function.Bijective (fun z : ℤ => z • simplexLocalClass p σ' hσ') :=
+  bijective_zsmul_iff_of_linearEquiv_apply
+    (integralLocalHomologyNeighborhoodIso 3 p U hU hp).toLinearEquiv _ _
+    (simplexLocalClass_neighborhood_transport U hU p hp σ hσ σ' hσ' heq)
+
+private theorem simplexLocalClass_generator_homeomorph_iff
+    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+    (g : X ≃ₜ Y) (p : X)
+    (σ : C(Convexity.StdSimplex ℝ (Fin 4), X))
+    (hσ : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σ (orientedSimplexFace i q) ≠ p)
+    (σ' : C(Convexity.StdSimplex ℝ (Fin 4), Y))
+    (hσ' : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σ' (orientedSimplexFace i q) ≠ g p)
+    (heq : σ' = (⟨g, g.continuous⟩ : C(X, Y)).comp σ) :
+    Function.Bijective (fun z : ℤ => z • simplexLocalClass p σ hσ) ↔
+      Function.Bijective (fun z : ℤ => z • simplexLocalClass (g p) σ' hσ') :=
+  bijective_zsmul_iff_of_linearEquiv_apply
+    (integralLocalHomologyHomeomorphIso 3 g p).toLinearEquiv _ _
+    (simplexLocalClass_homeomorph_transport g p σ hσ σ' hσ' heq)
+
+private theorem simplexLocalClass_generator_openPartialHomeomorph_iff
+    {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] [T1Space X] [T1Space Y]
+    (e : OpenPartialHomeomorph X Y) (p : X) (hp : p ∈ e.source)
+    (σ : C(Convexity.StdSimplex ℝ (Fin 4), X))
+    (hσ : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σ (orientedSimplexFace i q) ≠ p)
+    (hsource : ∀ q, σ q ∈ e.source)
+    (τ : C(Convexity.StdSimplex ℝ (Fin 4), Y))
+    (hτ : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      τ (orientedSimplexFace i q) ≠ e p)
+    (heq : ∀ q, τ q = e (σ q)) :
+    Function.Bijective (fun z : ℤ => z • simplexLocalClass p σ hσ) ↔
+      Function.Bijective (fun z : ℤ => z • simplexLocalClass (e p) τ hτ) := by
+  let σU : C(Convexity.StdSimplex ℝ (Fin 4), e.source) :=
+    ⟨fun q => ⟨σ q, hsource q⟩, σ.continuous.subtype_mk hsource⟩
+  have hσU : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      σU (orientedSimplexFace i q) ≠ (⟨p, hp⟩ : e.source) :=
+    fun i q hh => hσ i q (congrArg Subtype.val hh)
+  let τV : C(Convexity.StdSimplex ℝ (Fin 4), e.target) :=
+    ⟨fun q => ⟨e (σ q), e.map_source (hsource q)⟩,
+      (e.continuousOn.comp_continuous σ.continuous hsource).subtype_mk _⟩
+  let p₀ : e.target := e.toHomeomorphSourceTarget (⟨p, hp⟩ : e.source)
+  have hτV : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
+      τV (orientedSimplexFace i q) ≠ p₀ :=
+    fun i q hh => hσ i q (e.injOn (hsource (orientedSimplexFace i q)) hp
+      (congrArg Subtype.val hh))
+  have hU := simplexLocalClass_generator_neighborhood_iff e.source e.open_source
+    p hp σU hσU σ hσ rfl
+  have hV := simplexLocalClass_generator_homeomorph_iff e.toHomeomorphSourceTarget
+    (⟨p, hp⟩ : e.source) σU hσU τV hτV rfl
+  have hT := simplexLocalClass_generator_neighborhood_iff e.target e.open_target
+    p₀.val p₀.property τV hτV τ hτ (ContinuousMap.ext heq)
+  exact hU.symm.trans (hV.trans hT)
+
 theorem localOrientationClass_generator_of_euclideanStandardSimplex
     (o : TangentOrientationSection M) (x : M)
     (h : Function.Bijective (fun z : ℤ => z • euclideanStandardSimplexClass.{u})) :
@@ -1216,20 +1282,11 @@ theorem localOrientationClass_generator_of_euclideanStandardSimplex
     intro q
     rw [OpenPartialHomeomorph.trans_source]
     exact ⟨S.chart.map_target (S.simplex_inside q), Set.mem_univ _⟩
-  let SU : C(Convexity.StdSimplex ℝ (Fin 4), chartU.source) :=
-    ⟨fun q => ⟨S.simplex q, hSU q⟩, S.simplex.continuous.subtype_mk hSU⟩
   have hSface : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
       S.simplex (orientedSimplexFace i q) ≠ x := fun i q => orientedSimplex_face_ne_center S i q
-  have hSUne : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
-      SU (orientedSimplexFace i q) ≠ (⟨x, hxU⟩ : chartU.source) :=
-    fun i q hh => hSface i q (congrArg Subtype.val hh)
   have hclassX : simplexLocalClass x S.simplex hSface = localOrientationClass o x :=
     localOrientationClass_spec o x S
-  have hmapU := simplexLocalClass_neighborhood_transport chartU.source chartU.open_source
-    x hxU SU hSUne S.simplex hSface rfl
-  apply (bijective_zsmul_iff_of_linearEquiv_apply
-    (integralLocalHomologyNeighborhoodIso 3 x chartU.source chartU.open_source hxU).toLinearEquiv
-    _ _ (hmapU.trans hclassX)).mp
+  rw [← hclassX]
   let tauU : C(Convexity.StdSimplex ℝ (Fin 4), LM) :=
     ⟨fun q => chartU (S.simplex q), chartU.continuousOn.comp_continuous S.simplex.continuous hSU⟩
   have hchartU (q : Convexity.StdSimplex ℝ (Fin 4)) :
@@ -1242,23 +1299,8 @@ theorem localOrientationClass_generator_of_euclideanStandardSimplex
       tauU (orientedSimplexFace i q) ≠ chartU x := by
     intro i q hh
     exact hSface i q (chartU.injOn (hSU (orientedSimplexFace i q)) hxU hh)
-  let tauV : C(Convexity.StdSimplex ℝ (Fin 4), chartU.target) :=
-    ⟨fun q => ⟨chartU (S.simplex q), chartU.map_source (hSU q)⟩,
-      (chartU.continuousOn.comp_continuous S.simplex.continuous hSU).subtype_mk _⟩
-  let p₀ : chartU.target := chartU.toHomeomorphSourceTarget (⟨x, hxU⟩ : chartU.source)
-  have htauVne : ∀ (i : Fin 4) (q : Convexity.StdSimplex ℝ (Fin 3)),
-      tauV (orientedSimplexFace i q) ≠ p₀ :=
-    fun i q hh => htauUne i q (congrArg Subtype.val hh)
-  have hmapV := simplexLocalClass_homeomorph_transport chartU.toHomeomorphSourceTarget
-    (⟨x, hxU⟩ : chartU.source) SU hSUne tauV htauVne rfl
-  apply (bijective_zsmul_iff_of_linearEquiv_apply
-    (integralLocalHomologyHomeomorphIso 3 chartU.toHomeomorphSourceTarget
-      (⟨x, hxU⟩ : chartU.source)).toLinearEquiv _ _ hmapV).mpr
-  have hmapT := simplexLocalClass_neighborhood_transport chartU.target chartU.open_target
-    p₀.val p₀.property tauV htauVne tauU htauUne rfl
-  apply (bijective_zsmul_iff_of_linearEquiv_apply
-    (integralLocalHomologyNeighborhoodIso 3 p₀.val chartU.target chartU.open_target
-      p₀.property).toLinearEquiv _ _ hmapT).mpr
+  apply (simplexLocalClass_generator_openPartialHomeomorph_iff chartU x hxU
+    S.simplex hSface hSU tauU htauUne (fun _ => rfl)).mpr
   let g : LM ≃ₜ LM := (Homeomorph.addRight (-(chartU x))).trans
     (Homeomorph.smulOfNeZero (S.radius⁻¹) (inv_ne_zero (ne_of_gt S.radius_pos)))
   have hzero : g (chartU x) = (0 : LM) := by
@@ -1279,10 +1321,8 @@ theorem localOrientationClass_generator_of_euclideanStandardSimplex
     intro i q
     rw [hzero]
     exact liftedPositiveTetrahedron_face_ne_zero i q
-  have hmapG := simplexLocalClass_homeomorph_transport g (chartU x)
-    tauU htauUne liftedPositiveTetrahedron hliftedne heq
-  apply (bijective_zsmul_iff_of_linearEquiv_apply
-    (integralLocalHomologyHomeomorphIso 3 g (chartU x)).toLinearEquiv _ _ hmapG).mpr
+  apply (simplexLocalClass_generator_homeomorph_iff g (chartU x)
+    tauU htauUne liftedPositiveTetrahedron hliftedne heq).mpr
   exact bijective_zsmul_simplexLocalClass_of_basepoint_eq hzero liftedPositiveTetrahedron hliftedne
     (fun i q => liftedPositiveTetrahedron_face_ne_zero i q) h
 

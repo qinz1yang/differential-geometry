@@ -195,7 +195,7 @@ theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
     dsimp only [Source]
     simp_rw [add_mul]
     rw [integral_add hDi hFi]
-    linarith only [hD, he]
+    rw [he, hD, neg_add, neg_neg, sub_eq_add_neg]
   have hρ : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ O) :=
     (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
       (Set.prod_mono Subset.rfl hOt)
@@ -215,7 +215,7 @@ theorem exists_local_lp_time_weak_derivative_of_weighted_weak_equation
     rw [hp]
     dsimp only [T, Source]
     rw [hDp]
-    ring
+    rw [mul_sub, mul_assoc]
   · intro φ hφ hφc hφs
     have hdomain : Ioo c d ×ˢ Ω₀ ⊆ D.regular ×ˢ O :=
       Set.prod_mono (Ioo_subset_Icc_self.trans hreg₀) (subset_closure.trans hΩ₀s)

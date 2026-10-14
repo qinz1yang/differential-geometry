@@ -202,9 +202,10 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
   dsimp only
-  obtain ⟨a, C, ha, hC, hmain⟩ :=
+  have hfinite :=
     exists_finite_metric_limit_of_approximations.{u, 0}
       n K hn hK hr hv A hA
+  obtain ⟨a, C, ha, hC, hmain⟩ := hfinite
   refine ⟨a, C, ha, hC, ?_⟩
   intro P hcomplete hconn
   let _ : ∀ i, TopologicalSpace (P i).M := fun i => (P i).topology
@@ -232,17 +233,19 @@ theorem exists_pointed_finite_metric_subsequence_of_curvature_bounds
   have hmetric (i : ℕ) (x y : (P i).M) :
       riemannianEDistOf (P i).metric x y = ENNReal.ofReal (dist x y) :=
     edist_dist x y
-  obtain ⟨Y, m, q₀, φ, hφ, hYp, hGH, hlen, hseg⟩ :=
+  have hlimit :=
     exists_pointed_limit_of_original_finite_curvature_bounds (I := 𝓘(ℝ, E))
       (X := fun i => (P i).M) K (fun i => (P i).metric) hmetric (fun i => (P i).basepoint) A
       hcurv
-  obtain ⟨ν, R, ε, hν, hR, hε, ⟨F⟩⟩ := hGH.exists_approximation_sequence
+  obtain ⟨Y, m, q₀, φ, hφ, hYp, hGH, hlen, hseg⟩ := hlimit
+  have happrox := hGH.exists_approximation_sequence
+  obtain ⟨ν, R, ε, hν, hR, hε, ⟨F⟩⟩ := happrox
   have hpc : PathConnectedSpace Y := pathConnectedSpace_of_segments q₀ hseg
-  obtain ⟨q, z, Φ, τ, g, ψ, hcover, b, hrest⟩ :=
+  refine ⟨φ, Y, m, hφ, hYp, hGH.complete_space, hpc, @PathConnectedSpace.connectedSpace Y _ hpc,
+    q₀, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, ?_⟩
+  exact
     hmain (fun i => P (φ (ν i))) (fun i => hcomplete (φ (ν i))) (fun i => hconn (φ (ν i)))
       (fun i => Q (φ (ν i))) (fun i => hvol (φ (ν i))) (fun ρ hρ i => hcurv ρ hρ (φ (ν i)))
       Y hlen q₀ R ε F hR hε
-  exact ⟨φ, Y, m, hφ, hYp, hGH.complete_space, hpc, @PathConnectedSpace.connectedSpace Y _ hpc,
-    q₀, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ, τ, g, ψ, hcover, b, hrest⟩
 
 end DifferentialGeometry.CheegerGromovCompactness

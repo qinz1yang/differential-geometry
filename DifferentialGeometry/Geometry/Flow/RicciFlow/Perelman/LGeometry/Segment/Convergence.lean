@@ -416,6 +416,7 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
   let : ChartedSpace H L.M := L.charted
   let : T2Space L.M := L.t2
   let : IsManifold I ∞ L.M := L.smooth
+  let : IsManifold I 1 L.M := inferInstance
   let : SigmaCompactSpace L.M := L.sigmaCompact
   let : LocallyCompactSpace L.M := Manifold.locallyCompact_of_finiteDimensional I
   let : RegularSpace L.M := inferInstance
@@ -472,6 +473,7 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
       (X.term (subseq (co.φ k))).t2
     let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).smooth
+    let : IsManifold I 1 (X.term (subseq (co.φ k))).M := inferInstance
     let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).sigmaCompact
     let : LocallyCompactSpace (X.term (subseq (co.φ k))).M :=
@@ -489,23 +491,16 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
   have hTime : Icc beta psi ⊆ X.D.carrier := hReg.trans X.D.regular_subset
   have hUpper (ε : Real) (hε : 0 < ε) :
       ∀ᶠ k in atTop, A k < A0 + ε := by
-    have hScalarBdd : ∀ᶠ k in atTop,
-        let : TopologicalSpace (X.term (subseq (co.φ k))).M :=
-          (X.term (subseq (co.φ k))).topology
-        let : ChartedSpace H (X.term (subseq (co.φ k))).M :=
-          (X.term (subseq (co.φ k))).charted
-        let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
-          (X.term (subseq (co.φ k))).smooth
-        BddBelow ((fun q : (X.term (subseq (co.φ k))).M × Real =>
-          (X.term (subseq (co.φ k))).S.scalar q.2 q.1) '' Ω k) := by
-      filter_upwards [hScalar] with k hk
-      refine ⟨-K0, ?_⟩
-      rintro z ⟨q, hq, rfl⟩
-      exact hk q hq
     have h := FlowMetricConvergenceData.eventually_lSegmentValue_lt_lLength_add
       (I := I) Phi R bf hSrc hTgt beta psi cLow hcLow
       hBound hCovTail co hTime hLMetric T (a ^ 2) (b ^ 2) (sq_nonneg a)
-      habSq delta hDeltaC1 hBackRaw Ω hTermPreconnected hScalarBdd hDeltaMap hε
+      habSq delta hDeltaC1 hBackRaw Ω hTermPreconnected
+      (by
+        filter_upwards [hScalar] with k hk
+        refine ⟨-K0, ?_⟩
+        rintro z ⟨q, hq, rfl⟩
+        exact hk q hq)
+      hDeltaMap hε
     filter_upwards [h, hVal] with k hk hValK
     have hk' : V k < ((A0 + ε : Real) : WithTop Real) := by
       simpa only [V, A0, hDeltaAtt.2.1, hDeltaAtt.2.2.1] using hk
@@ -542,6 +537,7 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
       (X.term (subseq (co.φ k))).t2
     let : IsManifold I ∞ (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).smooth
+    let : IsManifold I 1 (X.term (subseq (co.φ k))).M := inferInstance
     let : SigmaCompactSpace (X.term (subseq (co.φ k))).M :=
       (X.term (subseq (co.φ k))).sigmaCompact
     let : LocallyCompactSpace (X.term (subseq (co.φ k))).M :=
@@ -582,7 +578,7 @@ theorem FlowMetricConvergenceData.tendsto_lSegmentValue_of_timeH1
     have hd : ∀ᶠ k in atTop, dist (A k) A0 < ε := by
       filter_upwards [hlo, hhi] with k hklo hkhi
       rw [Real.dist_eq]
-      exact abs_lt.2 ⟨by linarith, by linarith⟩
+      exact abs_lt.2 ⟨by linarith only [hklo], by linarith only [hkhi]⟩
     exact hd.exists_forall_of_atTop
   have hCoe : Tendsto (fun k ↦ (A k : WithTop Real)) atTop
       (nhds (A0 : WithTop Real)) :=

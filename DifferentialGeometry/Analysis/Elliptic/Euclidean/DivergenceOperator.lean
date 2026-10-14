@@ -66,46 +66,32 @@ theorem divergence_nonpos_of_localMax
     (ha : ∀ i j, DifferentiableAt ℝ (fun y => a y i j) x) (hpos : (a x).PosSemidef) :
     (∑ i, fderiv ℝ (fun y => DeGiorgi.matMulE (a y) (DeGiorgi.smoothGradField u y) i) x
       (EuclideanSpace.single i 1)) ≤ 0 := by
-  have hd := (hu.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have hD : DifferentiableAt ℝ (fderiv ℝ u) x :=
+    (hu.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
   have hG (j : Fin d) : DifferentiableAt ℝ
-      (fun y => DeGiorgi.smoothGradField u y j) x :=
-    hd.clm_apply (differentiableAt_const _)
-  have hGx (j : Fin d) : DeGiorgi.smoothGradField u x j = 0 := by
-    change fderiv ℝ u x (EuclideanSpace.single j 1) = 0
-    rw [hm.fderiv_eq_zero, zero_apply]
-  have hDG (i j : Fin d) :
-      fderiv ℝ (fun y => DeGiorgi.smoothGradField u y j) x (EuclideanSpace.single i 1) =
-        fderiv ℝ (fderiv ℝ u) x (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) := by
-    change fderiv ℝ (fun y => fderiv ℝ u y (EuclideanSpace.single j 1)) x _ = _
-    rw [fderiv_clm_apply hd (differentiableAt_const _)]
-    simp
-  have hpart (i j : Fin d) :
-      fderiv ℝ (fun y => a y i j * DeGiorgi.smoothGradField u y j) x
-        (EuclideanSpace.single i 1) = a x i j *
-          fderiv ℝ (fderiv ℝ u) x (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) := by
-    have hh := ((ha i j).hasFDerivAt.mul (hG j).hasFDerivAt).fderiv
-    change fderiv ℝ (fun y : V => a y i j * DeGiorgi.smoothGradField u y j) x = _ at hh
-    rw [hh]
-    simp only [add_apply, smul_apply, smul_eq_mul, hGx, zero_mul, add_zero, hDG]
-  have heq : (∑ i, fderiv ℝ
-      (fun y => DeGiorgi.matMulE (a y) (DeGiorgi.smoothGradField u y) i) x
-        (EuclideanSpace.single i 1)) = matrixLap (a x) (fderiv ℝ (fderiv ℝ u) x) := by
-    apply Finset.sum_congr rfl
-    intro i _
-    change fderiv ℝ (fun y => ∑ j, a y i j * DeGiorgi.smoothGradField u y j) x
-      (EuclideanSpace.single i 1) = _
-    have hh := HasFDerivAt.fun_sum (u := Finset.univ)
-      (fun j _ => ((ha i j).mul (hG j)).hasFDerivAt)
-    have hh' := hh.fderiv
-    change fderiv ℝ (fun y : V => ∑ j, a y i j * DeGiorgi.smoothGradField u y j) x = _ at hh'
-    rw [hh']
+      (fun y => fderiv ℝ u y (EuclideanSpace.single j 1)) x :=
+    hD.clm_apply (differentiableAt_const _)
+  have hflux (i : Fin d) :
+      fderiv ℝ (fun y => DeGiorgi.matMulE (a y) (DeGiorgi.smoothGradField u y) i) x
+        (EuclideanSpace.single i 1) =
+        ∑ j, a x i j * fderiv ℝ (fderiv ℝ u) x
+          (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) := by
+    change fderiv ℝ (fun y => ∑ j, a y i j *
+      fderiv ℝ u y (EuclideanSpace.single j 1)) x (EuclideanSpace.single i 1) = _
+    rw [fderiv_fun_sum (fun j _ => (ha i j).fun_mul (hG j))]
     simp only [sum_apply]
     apply Finset.sum_congr rfl
     intro j _
-    have hfun : ((fun y : V => a y i j) * (fun y => DeGiorgi.smoothGradField u y j)) =
-        (fun y => a y i j * DeGiorgi.smoothGradField u y j) := by funext y; rfl
-    rw [hfun, hpart]
-    simp only [EuclideanSpace.basisFun_apply, smul_eq_mul]
+    rw [fderiv_fun_mul (ha i j) (hG j),
+      fderiv_clm_apply hD (differentiableAt_const _)]
+    simp only [add_apply, smul_apply, smul_eq_mul, fderiv_const_apply,
+      ContinuousLinearMap.comp_zero, zero_add, ContinuousLinearMap.flip_apply,
+      hm.fderiv_eq_zero, zero_apply, zero_mul, mul_zero, add_zero]
+  have heq : (∑ i, fderiv ℝ
+      (fun y => DeGiorgi.matMulE (a y) (DeGiorgi.smoothGradField u y) i) x
+        (EuclideanSpace.single i 1)) = matrixLap (a x) (fderiv ℝ (fderiv ℝ u) x) := by
+    simp_rw [hflux]
+    simp only [matrixLap, EuclideanSpace.basisFun_apply, smul_eq_mul]
   rw [heq]
   exact matrixLap_fderiv_nonpos_of_localMax hu hm (a x) hpos
 

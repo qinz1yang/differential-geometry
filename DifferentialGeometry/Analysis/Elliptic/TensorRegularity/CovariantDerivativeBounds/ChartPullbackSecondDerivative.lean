@@ -118,81 +118,36 @@ private lemma inputSlotPiece_contDiffAt_two
             ((extChartAt I α).symm y) k))
       (extChartAt I α b) := by
   classical
-  set U : Set E := (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α
-    with hU_def
-  have hU_open : IsOpen U := chartLeviCivitaGoodSet_image_isOpen (I := I) α
-  have hx_mem : extChartAt I α b ∈ U := ⟨b, hb_good, rfl⟩
-  have hK_cd : ContDiffOn ℝ ∞
-      (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
-                      ((extChartAt I α).symm y)) U :=
+  have hU_open := chartLeviCivitaGoodSet_image_isOpen (I := I) α
+  have hx_mem : extChartAt I α b ∈
+      (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
+    ⟨b, hb_good, rfl⟩
+  have hK_cd :=
     inputSlotChartKernel_chart_pulled_contDiffOn (I := I) (M := M) g r s α B k
-  have hF_cd : ContDiffOn ℝ ∞
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm) U :=
-    R_contDiffOn_goodSet (I := I) (M := M) g r s α T
-  have hK_at : ContDiffAt ℝ 2
-      (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
-                      ((extChartAt I α).symm y))
-      (extChartAt I α b) := by
-    have h_at_top : ContDiffAt ℝ ∞
-        (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
-                        ((extChartAt I α).symm y))
-        (extChartAt I α b) :=
-      (hK_cd (extChartAt I α b) hx_mem).contDiffAt
-        (hU_open.mem_nhds hx_mem)
-    have h2_le : ((2 : ℕ) : WithTop ℕ∞) ≤ ∞ := by
-      show ((2 : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
-      have h1 : ((2 : ℕ) : ℕ∞) ≤ (⊤ : ℕ∞) := le_top
-      exact (WithTop.coe_le_coe.mpr h1 : _)
-    exact h_at_top.of_le h2_le
-  have hF_at : ContDiffAt ℝ 2
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm)
-      (extChartAt I α b) := by
-    have h_at_top : ContDiffAt ℝ ∞
-        (tensorRSChartESectionRepr (I := I) r s α
-            (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm)
-        (extChartAt I α b) :=
-      (hF_cd (extChartAt I α b) hx_mem).contDiffAt
-        (hU_open.mem_nhds hx_mem)
-    have h2_le : ((2 : ℕ) : WithTop ℕ∞) ≤ ∞ := by
-      show ((2 : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
-      have h1 : ((2 : ℕ) : ℕ∞) ≤ (⊤ : ℕ∞) := le_top
-      exact (WithTop.coe_le_coe.mpr h1 : _)
-    exact h_at_top.of_le h2_le
-  have h_kernel_F_at : ContDiffAt ℝ 2
-      (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
-          ((extChartAt I α).symm y)
-          ((tensorRSChartESectionRepr (I := I) r s α
-              (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm) y))
-      (extChartAt I α b) := hK_at.clm_apply hF_at
-  have h_evt :
-      (fun y : E =>
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ
-          ((extChartAt I α).symm y)
-          (chartTensorRSInputSlotCorrection (I := I) r s g α
-            (fun y' : M => T.toSection y') B.toFun
-            ((extChartAt I α).symm y) k)) =ᶠ[𝓝 (extChartAt I α b)]
-      (fun y : E => inputSlotChartKernel (I := I) g r s α B.toFun k
-          ((extChartAt I α).symm y)
-          ((tensorRSChartESectionRepr (I := I) r s α
-              (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm) y)) := by
-    refine Filter.eventually_of_mem (hU_open.mem_nhds hx_mem) ?_
-    intro y hy
-    rcases hy with ⟨x', hx'_good, hx'y⟩
-    have hx'_source : x' ∈ (chartAt H α).source :=
-      chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx'_good
-    have hx'_extsrc : x' ∈ (extChartAt I α).source := by
-      rw [extChartAt_source]; exact hx'_source
-    have hx'_inv : (extChartAt I α).symm y = x' := by
-      rw [← hx'y]; exact (extChartAt I α).left_inv hx'_extsrc
-    exact chartTensorRSInputSlotCorrection_chart_kernel_factorization
-      (I := I) (M := M) g r s α
-      (fun b' : M => T.toSection b') B.toFun
-      (b := (extChartAt I α).symm y)
-      (by rw [hx'_inv]; exact hx'_source) k
-  exact h_kernel_F_at.congr_of_eventuallyEq h_evt
+  have hF_cd := R_contDiffOn_goodSet (I := I) (M := M) g r s α T
+  have hK_at := (hK_cd (extChartAt I α b) hx_mem).contDiffAt
+    (hU_open.mem_nhds hx_mem)
+  have hF_at := (hF_cd (extChartAt I α b) hx_mem).contDiffAt
+    (hU_open.mem_nhds hx_mem)
+  have h2_le : ((2 : ℕ) : WithTop ℕ∞) ≤ ∞ :=
+    WithTop.coe_le_coe.mpr (show ((2 : ℕ) : ℕ∞) ≤ ⊤ from le_top)
+  apply ((hK_at.clm_apply hF_at).of_le h2_le).congr_of_eventuallyEq
+  refine Filter.eventually_of_mem (hU_open.mem_nhds hx_mem) ?_
+  intro y hy
+  rcases hy with ⟨x', hx'_good, hx'y⟩
+  have hx'_source : x' ∈ (chartAt H α).source :=
+    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx'_good
+  have hx'_extsrc : x' ∈ (extChartAt I α).source := by
+    rw [extChartAt_source]
+    exact hx'_source
+  have hx'_inv : (extChartAt I α).symm y = x' := by
+    rw [← hx'y]
+    exact (extChartAt I α).left_inv hx'_extsrc
+  exact chartTensorRSInputSlotCorrection_chart_kernel_factorization
+    (I := I) (M := M) g r s α
+    (fun b' : M => T.toSection b') B.toFun
+    (b := (extChartAt I α).symm y)
+    (by rw [hx'_inv]; exact hx'_source) k
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -79,8 +79,9 @@ theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equatio
         (∫ q, V j β q * fderiv ℝ φ q (1, 0) ∂ν) = -∫ q, RTree j β q * φ q ∂ν := by
   intro ν ρ A
   classical
+  have hTwo : (1 : ℝ≥0∞) ≤ 2 := one_le_two
   let e : Fin 0 → Fin (Module.finrank ℝ EuN) := fun i => Fin.elim0 i
-  let μ := volume.restrict (Icc c d)
+  let μ : Measure ℝ := volume.restrict (Icc c d)
   have hI : Icc c d ⊆ Icc a b := Icc_subset_Icc hac.le hdb.le
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hμ : μ ≤ volume.restrict (Icc a b) := Measure.restrict_mono hI le_rfl
@@ -94,10 +95,11 @@ theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equatio
   obtain ⟨H, R, hH, _, hRformula, htime⟩ :=
     exists_local_lp_time_weak_derivative_of_weighted_weak_equation
       hG hab hreg α hΩ hΩc hΩs U F K hspatial hweak hac hdb hΩ₀ hΩ₀Ω
-  have hHmatch (i j) : H i j = V 2 (Fin.cons j (Fin.cons i e)) := by
-    apply Sobolev.Euclidean.lp_eq_of_ae_hasWeakPartialDeriv hΩ₀ (by norm_num) j
+  have hHmatch (i j : Fin (Module.finrank ℝ EuN)) : H i j = V 2 (Fin.cons j (Fin.cons i e)) := by
+    apply Sobolev.Euclidean.lp_eq_of_ae_hasWeakPartialDeriv hΩ₀ hTwo j
       (fun t x => K i (t, x)) (H i j) (V 2 (Fin.cons j (Fin.cons i e))) (hH i j)
-    filter_upwards [hVweak 1 (by omega) (Fin.cons i e) j,
+    filter_upwards [hVweak 1 (Nat.lt_of_lt_of_le (by decide : 1 < 2) (Nat.le_add_left 2 m))
+        (Fin.cons i e) j,
       Measure.ae_ae_of_ae_prod (hVone i)] with t ht he
     exact ht.congr_ae he Filter.EventuallyEq.rfl
   obtain ⟨F₀, hF₀eq, hF₀weak⟩ :=
@@ -105,10 +107,10 @@ theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equatio
   have hFroot' : FTree 0 e = F := hFroot
   have hF₀root : F₀ 0 e =ᵐ[ν] F := by
     simpa only [hFroot'] using hF₀eq 0 e
-  let O := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
+  let O : Set EuStd := toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target
   have hO : IsOpen O := (toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior
   have hOt : O ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α := image_mono interior_subset
-  have hAsmooth (i j) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ O) :=
+  have hAsmooth (i j : Fin (Module.finrank ℝ EuN)) : ContDiffOn ℝ (⊤ : ℕ∞) (A i j) (D.regular ×ˢ O) :=
     MetricExtension.weightedInvGramOnEuclid_family_contDiffOn hG Subset.rfl α Subset.rfl i j
   have hρsmooth : ContDiffOn ℝ (⊤ : ℕ∞) ρ (D.regular ×ˢ O) :=
     (MetricExtension.densityOnEuclid_family_contDiffOn hG Subset.rfl α).mono
@@ -123,7 +125,7 @@ theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equatio
     simpa only [hHmatch, ← hu, ← hk, ← hf] using hq
   obtain ⟨RTree, hRroot, hRweak⟩ :=
     Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_divergence_source
-      (by norm_num) D.regular_isOpen isCompact_Icc (hI.trans hreg) hO hΩ₀ hΩ₀c hΩ₀s m
+      hTwo D.regular_isOpen isCompact_Icc (hI.trans hreg) hO hΩ₀ hΩ₀c hΩ₀s m
       ρ A hρsmooth hρne hAsmooth V F₀ R hVweak hF₀weak hRformulaV
   have htimeRoot (φ : ℝ × EuStd → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
       (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo c d ×ˢ Ω₀) :
@@ -141,8 +143,8 @@ theorem exists_local_lp_spatial_time_weak_partial_trees_of_weighted_weak_equatio
   · exact Sobolev.Euclidean.integral_fderiv_prod_left_eq_neg_of_finite_weak_partial_trees
       (Z := ℝ) (μ := μ) (W := Ioo c d) m (1 : ℝ)
       (fun j β q => V j β q) (fun j β q => RTree j β q)
-      (fun j _ β => (Lp.memLp (V j β)).locallyIntegrable (by norm_num))
-      (fun j _ β => (Lp.memLp (RTree j β)).locallyIntegrable (by norm_num))
-      (fun j hj => hVweak j (by omega)) hRweak htimeRoot
+      (fun j _ β => (Lp.memLp (V j β)).locallyIntegrable hTwo)
+      (fun j _ β => (Lp.memLp (RTree j β)).locallyIntegrable hTwo)
+      (fun j hj => hVweak j (hj.trans_le (Nat.le_add_right m 2))) hRweak htimeRoot
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

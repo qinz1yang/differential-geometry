@@ -238,14 +238,8 @@ theorem intrinsic_piece_fderiv_bound
       exact absurd h (by simp)
     exact ((hu_cd.differentiableOn hne) x hx_mem).differentiableAt
       (hU_open.mem_nhds hx_mem)
-  have h_goalLHS_fn : (fun y : E =>
-        fderiv ℝ (tensorRSChartESectionRepr (I := I) r s α
-            (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm) y
-          (trivToE (I := I) α ((extChartAt I α).symm y)
-            (B.toFun ((extChartAt I α).symm y)))) =
-      (fun y : E => (fderiv ℝ F y) (u y)) := by
-    funext y; rfl
-  rw [h_goalLHS_fn]
+  change ‖fderiv ℝ (fun y : E => (fderiv ℝ F y) (u y)) x‖ ≤
+    C * (‖iteratedFDeriv ℝ 2 F x‖ + ‖fderiv ℝ F x‖)
   have h_norm_le :
       ‖fderiv ℝ (fun y : E => (fderiv ℝ F y) (u y)) x‖ ≤
         ‖fderiv ℝ F x‖ * ‖fderiv ℝ u x‖ +

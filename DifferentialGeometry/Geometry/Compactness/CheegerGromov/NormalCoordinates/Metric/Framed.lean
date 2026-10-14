@@ -629,21 +629,23 @@ theorem norm_iteratedFDeriv_normalCoordMetric_le_of_framedCoordMetric
   have hS_form : ∀ B : E →L[ℝ] E →L[ℝ] ℝ, S B = pullbackForm (B, Ls) := by
     intro B
     ext a b
-    change F (T (F (T B))) a b = pullbackForm (B, Ls) a b
-    rw [hF, hT, hF, hT, ContinuousLinearMap.flip_apply,
-      ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.flip_apply, ContinuousLinearMap.comp_apply,
-      pullbackForm_apply]
+    rfl
+  have hTnorm : ∀ B : E →L[ℝ] E →L[ℝ] ℝ, ‖T B‖ ≤ ‖B‖ * ‖Ls‖ := by
+    intro B
+    rw [hT]
+    exact ContinuousLinearMap.opNorm_comp_le B Ls
+  have hFnorm : ∀ B : E →L[ℝ] E →L[ℝ] ℝ, ‖F B‖ = ‖B‖ := by
+    intro B
+    exact (ContinuousLinearMap.flipₗᵢ ℝ E E ℝ).norm_map B
   have hSnorm : ‖S‖ ≤ ‖Ls‖ ^ 2 := by
-    refine ContinuousLinearMap.opNorm_le_bound S (by positivity) fun B => ?_
-    rw [hS_form B]
-    refine ContinuousLinearMap.opNorm_le_bound (pullbackForm (B, Ls)) (by positivity) fun a => ?_
-    refine ContinuousLinearMap.opNorm_le_bound (pullbackForm (B, Ls) a) (by positivity) fun b => ?_
-    calc ‖pullbackForm (B, Ls) a b‖ = ‖B (Ls a) (Ls b)‖ := by rw [pullbackForm_apply]
-      _ ≤ ‖B‖ * ‖Ls a‖ * ‖Ls b‖ := ContinuousLinearMap.le_opNorm₂ B _ _
-      _ ≤ ‖B‖ * (‖Ls‖ * ‖a‖) * (‖Ls‖ * ‖b‖) := by
-            gcongr <;> exact ContinuousLinearMap.le_opNorm Ls _
-      _ = (‖Ls‖ ^ 2 * ‖B‖) * ‖a‖ * ‖b‖ := by ring
+    refine ContinuousLinearMap.opNorm_le_bound S (sq_nonneg ‖Ls‖) fun B => ?_
+    change ‖F (T (F (T B)))‖ ≤ ‖Ls‖ ^ 2 * ‖B‖
+    rw [hFnorm]
+    calc ‖T (F (T B))‖ ≤ ‖F (T B)‖ * ‖Ls‖ := hTnorm _
+      _ = ‖T B‖ * ‖Ls‖ := by rw [hFnorm]
+      _ ≤ (‖B‖ * ‖Ls‖) * ‖Ls‖ :=
+        mul_le_mul_of_nonneg_right (hTnorm B) (norm_nonneg Ls)
+      _ = ‖Ls‖ ^ 2 * ‖B‖ := by ring
   have hbridge : ∀ w ∈ (expMapDiffeo (I := I) Y.metric x).source,
       normalCoordMetric (I := I) Y x w =
         pullbackForm (framedCoordMetric (I := I) Y x (L.symm w), Ls) := by
@@ -690,17 +692,19 @@ theorem norm_iteratedFDeriv_normalCoordMetric_le_of_framedCoordMetric
     _ = ‖S‖ * ‖(iteratedFDeriv ℝ p (framedCoordMetric (I := I) Y x) (Ls u)).compContinuousLinearMap
           (fun _ : Fin p => Ls)‖ := by rw [hcomp]
     _ ≤ ‖S‖ * (‖iteratedFDeriv ℝ p (framedCoordMetric (I := I) Y x) (Ls u)‖ * ‖Ls‖ ^ p) := by
-        gcongr
+        apply mul_le_mul_of_nonneg_left _ (norm_nonneg S)
         calc ‖(iteratedFDeriv ℝ p (framedCoordMetric (I := I) Y x) (Ls u)).compContinuousLinearMap
               (fun _ : Fin p => Ls)‖
             ≤ ‖iteratedFDeriv ℝ p (framedCoordMetric (I := I) Y x) (Ls u)‖ *
                 ∏ _ : Fin p, ‖Ls‖ :=
               ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _
           _ = ‖iteratedFDeriv ℝ p (framedCoordMetric (I := I) Y x) (Ls u)‖ * ‖Ls‖ ^ p := by
-              simp
-    _ ≤ ‖Ls‖ ^ 2 * (C * ‖Ls‖ ^ p) := by
-        gcongr
-        exact hC u hu
+              simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    _ ≤ ‖Ls‖ ^ 2 * (C * ‖Ls‖ ^ p) :=
+        mul_le_mul hSnorm
+          (mul_le_mul_of_nonneg_right (hC u hu) (pow_nonneg (norm_nonneg Ls) p))
+          (mul_nonneg (norm_nonneg _) (pow_nonneg (norm_nonneg Ls) p))
+          (sq_nonneg ‖Ls‖)
     _ = C * ‖Ls‖ ^ (p + 2) := by ring
 
 end CheegerGromovCompactness

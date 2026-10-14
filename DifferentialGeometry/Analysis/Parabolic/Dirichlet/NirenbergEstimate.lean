@@ -71,14 +71,17 @@ theorem exists_dirichletWeakFormCompl_nirenberg_lower_bound
         (smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q * φ)
           (dirichletNirenbergTest q α hΩ hΩc hΩs hη hηc k s
             ((Metric.cthickening_mono hs (tsupport η)).trans hroom) u)) + C * ‖u‖^2 := by
-  obtain ⟨δ₁, hδ₁, L₁, hL₁, hroom₁, hcoeff⟩ :=
-    exists_uniform_chart_coefficients_translate_diffQuot_bound hG hJc hJ q α φ X hXsmooth
-      hΩ (subset_closure.trans hΩs) hηc hηs
-  obtain ⟨δ₂, hδ₂, C₀, hC₀, _, herror⟩ :=
-    exists_integral_sq_weakPartial_diffQuot_chartInverse_le q α hΩ hΩc hΩs hηc hηs
-  obtain ⟨L₂, hL₂⟩ := hηc.exists_bound_of_continuousOn
-    (hη.continuous_fderiv (by simp)).continuousOn
-  obtain ⟨A₀, hA₀⟩ := hJc.exists_bound_of_continuousOn ha
+  rcases And.intro
+      (exists_uniform_chart_coefficients_translate_diffQuot_bound hG hJc hJ q α φ X hXsmooth
+        hΩ (subset_closure.trans hΩs) hηc hηs)
+      (And.intro
+        (exists_integral_sq_weakPartial_diffQuot_chartInverse_le q α hΩ hΩc hΩs hηc hηs)
+        (And.intro
+          (hηc.exists_bound_of_continuousOn
+            (hη.continuous_fderiv (by simp)).continuousOn)
+          (hJc.exists_bound_of_continuousOn ha))) with
+    ⟨⟨δ₁, hδ₁, L₁, hL₁, hroom₁, hcoeff⟩,
+      ⟨δ₂, hδ₂, C₀, hC₀, _, herror⟩, ⟨L₂, hL₂⟩, ⟨A₀, hA₀⟩⟩
   let L := max L₁ L₂
   let d : ℝ := Module.finrank ℝ EuN
   let ε := lam / (2 * (3 * d + 1))

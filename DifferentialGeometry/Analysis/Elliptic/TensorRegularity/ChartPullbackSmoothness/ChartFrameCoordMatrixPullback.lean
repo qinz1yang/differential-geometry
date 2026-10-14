@@ -42,38 +42,14 @@ theorem chartFrameNormGlobalSmoothCoordMatrix_pullback_contDiffOn_chartTarget
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  have h_chart :
-      ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) I ∞
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-    contMDiffOn_chart_symm (I := I) (M := M) α
-  have h_coord : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun b : M =>
-        chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k b)
-      (trivializationAt E (TangentSpace I) α).baseSet :=
-    chartFrameNormGlobalSmoothCoordMatrix_contMDiffOn (I := I) (M := M) g α i k
-  have h_maps :
-      MapsTo (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (chartTargetEuclid (I := I) (M := M) α)
-        (trivializationAt E (TangentSpace I) α).baseSet := by
-    intro y hy
-    have h_source : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-        (chartAt H α).source :=
-      DifferentialGeometry.Analysis.Sobolev.Chart.symm_toEuclidean_symm_mem_chartAtSource (I := I)
-        (M := M) α hy
-    change (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
-      (chartAt H α).source
-    exact h_source
-  have h_comp :
-      ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) 𝓘(ℝ, ℝ) ∞
-        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-          chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-        (chartTargetEuclid (I := I) (M := M) α) :=
-    h_coord.comp h_chart h_maps
-  exact (contMDiffOn_iff_contDiffOn).mp h_comp
+  refine (contMDiffOn_iff_contDiffOn).mp
+    ((chartFrameNormGlobalSmoothCoordMatrix_contMDiffOn (I := I) (M := M) g α i k).comp
+      (contMDiffOn_chart_symm (I := I) (M := M) α) ?_)
+  intro y hy
+  change (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
+    (chartAt H α).source
+  exact DifferentialGeometry.Analysis.Sobolev.Chart.symm_toEuclidean_symm_mem_chartAtSource
+    (I := I) (M := M) α hy
 
 private noncomputable def coordMatrixOnEuclid
     [T2Space M] [CompactSpace M]

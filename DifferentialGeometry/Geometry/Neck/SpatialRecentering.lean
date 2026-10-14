@@ -25,6 +25,10 @@ private theorem cylinder_reference_pullback_translation
     (C : CylinderReference) (a : ℝ) :
     Diffeomorph.pullbackMetricCross (C.metric 0)
       (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)) = C.metric 0 := by
+  letI : T2Space (Sphere 2) := inferInstance
+  letI : T2Space Cylinder := inferInstance
+  letI : IsManifold I2 ∞ (Sphere 2) := inferInstance
+  letI : IsManifold IC ∞ Cylinder := inferInstance
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [Diffeomorph.pullbackMetricCross_inner,
@@ -103,19 +107,23 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
       out.map = partialDiffeomorphTransMixed
         (cylinderAxialDiffeomorph (I := I2) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
         nk.map := by
+  letI : T2Space (Sphere 2) := inferInstance
+  letI : T2Space Cylinder := inferInstance
+  letI : IsManifold I2 ∞ (Sphere 2) := inferInstance
+  letI : IsManifold IC ∞ Cylinder := inferInstance
   let q := nk.map (u, a)
   let ratio := metricScalarAt g q / metricScalarAt g p
   have heta_nonneg : 0 ≤ eta := (abs_nonneg _).trans hratio
   have hba : beta ≤ alpha := by
     have hnonneg := mul_nonneg heta_nonneg nk.eps_pos.le
     have hcorr := mul_nonneg heta_nonneg (Real.sqrt_nonneg 3)
-    nlinarith only [hbudget, hnonneg, hcorr]
+    linarith only [hbudget, hnonneg, hcorr]
   have halpha : 0 < alpha := nk.eps_pos.trans_le hba
   have heta : eta < 1 := by
     have hroot : (1 : ℝ) ≤ Real.sqrt 3 := by norm_num
     have he := mul_le_mul_of_nonneg_left hroot heta_nonneg
     have hb : 0 ≤ (1 + eta) * beta := mul_nonneg (by linarith) nk.eps_pos.le
-    nlinarith only [hbudget, he, hb, hsmall]
+    linarith only [hbudget, he, hb, hsmall]
   have hratio_pos : 0 < ratio := by
     have hh := (abs_le.mp hratio).1
     change -eta ≤ ratio - 1 at hh
@@ -151,9 +159,9 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
       DifferentialGeometry.scaleMetric (metricScalarAt g q) hQq g := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [scaleMetric_inner, scaleMetric_inner, scaleMetric_inner]
+    rw [scaleMetric_inner, scaleMetric_inner, scaleMetric_inner, ← mul_assoc]
     dsimp only [ratio]
-    field_simp [nk.Q_pos.ne']
+    rw [div_mul_cancel₀ _ nk.Q_pos.ne']
   have cmp0 : MetricComparisonOn (fun _ => nk.cylinder.metric 0)
       (fun _ => DifferentialGeometry.scaleMetric (metricScalarAt g q) hQq g) nk.map
       (univ ×ˢ Ioo (-beta⁻¹) beta⁻¹) {0} ⌈beta⁻¹⌉₊ alpha := by

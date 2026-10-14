@@ -361,7 +361,7 @@ theorem exists_depth_deck_displacement_lt_of_metric_approximation :
   intro i r D hfinite δ hδ
   let V := riemannianVolumeMeasure 𝓘(ℝ, E₃) (Hyperboloid E₃) Hyperboloid.riemannianMetric
     (Metric.ball Hyperboloid.origin (δ / 2))
-  have hV : 0 < V := Hyperboloid.riemannianVolumeMeasure_ball_pos Hyperboloid.origin (by positivity)
+  have hV : 0 < V := Hyperboloid.riemannianVolumeMeasure_ball_pos Hyperboloid.origin (half_pos hδ)
   have hdepth := exists_depth_volume_closedBall_lt g hg κ hκ x₀ hsec i D hfinite δ hδ V hV
   obtain ⟨T, hT, hsmall⟩ := hdepth
   refine ⟨T, hT, ?_⟩

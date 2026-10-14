@@ -433,18 +433,18 @@ theorem prodMode_majorant
   set qTail : ℝ := (m0 : ℝ) / 2 - (pSp : ℝ) with hqTail_def
   have hp_half_lt : pTail / 2 < qTail := by
     rw [hqTail_def]
-    nlinarith
+    linarith only [hm0]
   have htail_q : Summable
       (fun i : TensorEigenIdx (I := I) (M := M) g 0 0 =>
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(2 * qTail))) := by
     refine Summable.of_nonneg_of_le
       (fun i => Real.rpow_nonneg
-        (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) _) ?_ htail0
+        (add_nonneg zero_le_one (tensor_lambda_nonneg (I := I) (M := M) i)) _) ?_ htail0
     intro i
     have hbase : (1 : ℝ) ≤
         1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
-      linarith [tensor_lambda_nonneg (I := I) (M := M) i]
-    exact Real.rpow_le_rpow_of_exponent_le hbase (by linarith)
+      exact le_add_of_nonneg_right (tensor_lambda_nonneg (I := I) (M := M) i)
+    exact Real.rpow_le_rpow_of_exponent_le hbase (by linarith only [hp_half_lt])
   have htime : ∀ j : ℕ,
       ∃ Cm : TensorEigenIdx (I := I) (M := M) g 0 0 → ℝ,
         j ≤ n → Summable Cm ∧
@@ -462,7 +462,7 @@ theorem prodMode_majorant
     intro j hj i
     have h := (hCmf j hj).2 i a (Set.left_mem_Icc.mpr hab.le)
     have hw := tensorSobolevWeight_pos (I := I) (M := M) i (m0 : ℝ)
-    nlinarith [sq_nonneg (iteratedDeriv j (c i) a), hw.le]
+    exact le_trans (mul_nonneg hw.le (sq_nonneg (iteratedDeriv j (c i) a))) h
   have htime_pt : ∀ j : ℕ, j ≤ n →
       ∀ (i : TensorEigenIdx (I := I) (M := M) g 0 0) t,
         t ∈ Set.Icc a b →
@@ -472,7 +472,7 @@ theorem prodMode_majorant
               (-((m0 : ℝ) / 2)) := by
     intro j hj i t ht
     apply abs_le_sqrt_wt (I := I) (M := M) g i ((m0 : ℝ) / 2)
-    simpa only [show (2 : ℝ) * ((m0 : ℝ) / 2) = (m0 : ℝ) by ring] using
+    simpa only [mul_div_cancel₀ (m0 : ℝ) (by norm_num : (2 : ℝ) ≠ 0)] using
       (hCmf j hj).2 i t ht
   have hsqrt_sum : ∀ j : ℕ, j ≤ n →
       Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 0 =>
@@ -481,7 +481,7 @@ theorem prodMode_majorant
     intro j hj
     have hsum := sqrt_mul_tail (I := I) (M := M) g (2 * qTail)
       (Cmf j) (hCmf j hj).1 (hCm_nn j hj) htail_q
-    simpa only [show -(2 * qTail / 2) = -qTail by ring] using hsum
+    simpa only [mul_div_cancel_left₀ qTail (by norm_num : (2 : ℝ) ≠ 0)] using hsum
   set Dfst : ℝ := ‖ContinuousLinearMap.fst ℝ ℝ X‖ + 1 with hDfst_def
   set Dsnd : ℝ := ‖ContinuousLinearMap.snd ℝ ℝ X‖ + 1 with hDsnd_def
   set Kfun : ℕ → ℝ := fun j =>
@@ -515,7 +515,8 @@ theorem prodMode_majorant
     have hqt : q.1 ∈ Set.Icc a b := hq.1
     have hqB : q.2 ∈ B := hq.2
     have hbase_pos : 0 < 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
-      linarith [tensor_lambda_nonneg (I := I) (M := M) i]
+      exact add_pos_of_pos_of_nonneg zero_lt_one
+        (tensor_lambda_nonneg (I := I) (M := M) i)
     have htime_cd : ContDiffOn ℝ (n : ℕ)
         (fun z : ℝ × X => c i z.1) s :=
       (hc i).comp contDiffOn_fst (fun z hz => hIccU hz.1)
@@ -551,7 +552,7 @@ theorem prodMode_majorant
       with hCspace_def
     have hCspace_nn : 0 ≤ Cspace := by
       rw [hCspace_def]
-      positivity
+      exact mul_nonneg hCsp (pow_nonneg hbase_pos.le _)
     have hsnd := jet_snd_le (X := X) (ψ i) hO (hψ i) hBO hUD
       (n - j) q hq Cspace (fun k hk => by
         rw [hCspace_def]
@@ -573,8 +574,8 @@ theorem prodMode_majorant
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) pSp,
         ← Real.rpow_add hbase_pos]
       congr 1
-      rw [hqTail_def]
-      ring
+      rw [hqTail_def, neg_sub, sub_eq_add_neg]
+      exact add_comm _ _
     calc
       (n.choose j : ℝ) *
             ‖iteratedFDerivWithin ℝ j (fun z : ℝ × X => c i z.1) s q‖ *
@@ -582,7 +583,8 @@ theorem prodMode_majorant
           = (n.choose j : ℝ) *
               (‖iteratedFDerivWithin ℝ j (fun z : ℝ × X => c i z.1) s q‖ *
               ‖iteratedFDerivWithin ℝ (n - j)
-                (fun z : ℝ × X => ψ i z.2) s q‖) := by ring
+                (fun z : ℝ × X => ψ i z.2) s q‖) := by
+            exact mul_assoc _ _ _
       _ ≤ (n.choose j : ℝ) *
             (((j.factorial : ℝ) * Ctime * Dfst ^ j) *
               (((n - j).factorial : ℝ) * Cspace * Dsnd ^ (n - j))) :=
@@ -605,7 +607,7 @@ theorem prodMode_majorant
                   ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^
                       (-((m0 : ℝ) / 2)) *
                     (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ pSp)) := by
-            ring
+            ac_rfl
           _ = ((n.choose j : ℝ) * (j.factorial : ℝ) *
                   ((n - j).factorial : ℝ) * Dfst ^ j * Dsnd ^ (n - j) * Csp) *
                 ((∑ k ∈ Finset.range (j + 1), Real.sqrt (Cmf k i)) *

@@ -269,6 +269,36 @@ theorem eventually_finite_chart_metric_comparison {n : ℕ∞ω}
 variable [I.Boundaryless]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
+private theorem finite_chart_inverse_line_mfderiv (b : M) (y v : E) (t : ℝ)
+    (hy : y + t • v ∈ (extChartAt I b).target)
+    (hsrc : (extChartAt I b).symm (y + t • v) ∈ (chartAt H b).source) :
+    mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => (extChartAt I b).symm (y + s • v)) t 1 =
+      (trivializationAt E (TangentSpace I) b).symmL ℝ
+        ((extChartAt I b).symm (y + t • v)) v := by
+  set φ := extChartAt I b
+  set z := φ.symm (y + t • v)
+  have hline : HasDerivAt (fun s : ℝ => y + s • v) v t := by
+    simpa only [id_eq, one_smul] using ((hasDerivAt_id t).smul_const v).const_add y
+  have hsymm : MDifferentiableAt 𝓘(ℝ, E) I φ.symm (y + t • v) := by
+    have h := mdifferentiableWithinAt_extChartAt_symm (I := I) (x := b) hy
+    rwa [ModelWithCorners.Boundaryless.range_eq_univ, mdifferentiableWithinAt_univ] at h
+  have hcomp : HasMFDerivAt 𝓘(ℝ, ℝ) I
+      (fun s : ℝ => φ.symm (y + s • v)) t
+      ((mfderiv 𝓘(ℝ, E) I φ.symm (y + t • v)).comp
+        (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) v)) :=
+    hsymm.hasMFDerivAt.comp t
+      (hasMFDerivAt_iff_hasFDerivAt.mpr hline.hasFDerivAt)
+  rw [hcomp.mfderiv]
+  have hφz : φ z = y + t • v := φ.right_inv hy
+  have hmd : mfderiv 𝓘(ℝ, E) I φ.symm (y + t • v) =
+      (trivializationAt E (TangentSpace I) b).symmL ℝ z := by
+    rw [TangentBundle.symmL_trivializationAt hsrc, hφz,
+      ModelWithCorners.Boundaryless.range_eq_univ, mfderivWithin_univ]
+  have h1 : (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) v) 1 = v := by
+    simp only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
+  rw [ContinuousLinearMap.comp_apply, hmd]
+  exact congrArg _ h1
+
 /-- Inverse chart Lipschitz bound for a finite-order metric: near `φ b`,
 `dist (φ.symm y) (φ.symm y') ≤ κ N_b(y - y')` for every `κ > 1`. -/
 theorem exists_ball_dist_chart_symm_le_finite {n : ℕ∞ω}
@@ -279,7 +309,7 @@ theorem exists_ball_dist_chart_symm_le_finite {n : ℕ∞ω}
       ∀ y ∈ Metric.ball (extChartAt I b b) ρ, ∀ y' ∈ Metric.ball (extChartAt I b b) ρ,
         dist ((extChartAt I b).symm y) ((extChartAt I b).symm y') ≤
           κ * finiteMetricSeminormAt g b (y - y') := by
-  have hκ2 : 1 < κ ^ 2 := by nlinarith
+  have hκ2 : 1 < κ ^ 2 := by nlinarith only [hκ]
   have hκpos : 0 < κ := lt_trans zero_lt_one hκ
   set φ := extChartAt I b with hφ
   have hpre : φ.target ∩ φ.symm ⁻¹' {z | z ∈ (chartAt H b).source ∧ ∀ w : E,
@@ -299,43 +329,24 @@ theorem exists_ball_dist_chart_symm_le_finite {n : ℕ∞ω}
   have hseg : ∀ t ∈ Icc (0 : ℝ) 1, y + t • v ∈ Metric.ball (φ b) ρ := by
     intro t ht
     have := (convex_ball (φ b) ρ).add_smul_sub_mem hy hy' ht
-    simpa [hv] using this
-  have hline : ∀ t : ℝ, HasDerivAt (fun s : ℝ => y + s • v) v t := by
-    intro t
-    simpa using ((hasDerivAt_id t).smul_const v).const_add y
-  have hsymm : ∀ t ∈ Icc (0 : ℝ) 1, MDifferentiableAt 𝓘(ℝ, E) I φ.symm (y + t • v) := by
-    intro t ht
-    have h := mdifferentiableWithinAt_extChartAt_symm (I := I) (x := b) (hball (hseg t ht)).1
-    rwa [ModelWithCorners.Boundaryless.range_eq_univ, mdifferentiableWithinAt_univ] at h
+    simpa only [hv] using this
   have hc : ContMDiffOn 𝓘(ℝ, ℝ) I 1 c (Icc 0 1) := by
     have hl : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 (fun s : ℝ => y + s • v) :=
       (contDiff_const.add (contDiff_id.smul contDiff_const)).contMDiff
     exact (contMDiffOn_extChartAt_symm (n := 1) b).comp hl.contMDiffOn
       (fun t ht => (hball (hseg t ht)).1)
   have hdist := riemannianEDist_le_pathELength (I := I) hc (a := 0) (b := 1)
-    (x := φ.symm y) (y := φ.symm y') (by simp [c]) (by simp [c, hv]) zero_le_one
+    (x := φ.symm y) (y := φ.symm y') (by simp only [c, zero_smul, add_zero])
+    (by simp only [c, one_smul, hv, add_sub_cancel]) zero_le_one
   rw [pathELength_eq_lintegral_mfderiv_Icc] at hdist
   have hpt : ∀ t ∈ Icc (0 : ℝ) 1,
       ‖mfderiv 𝓘(ℝ, ℝ) I c t 1‖ₑ ≤ ENNReal.ofReal (κ * finiteMetricSeminormAt g b v) := by
     intro t ht
     have hyt := hball (hseg t ht)
     set z := φ.symm (y + t • v) with hz
-    have hcomp : HasMFDerivAt 𝓘(ℝ, ℝ) I c t
-        ((mfderiv 𝓘(ℝ, E) I φ.symm (y + t • v)).comp
-          (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) v)) :=
-      (hsymm t ht).hasMFDerivAt.comp t
-        (hasMFDerivAt_iff_hasFDerivAt.mpr (hline t).hasFDerivAt)
     have hval : mfderiv 𝓘(ℝ, ℝ) I c t 1 =
-        (trivializationAt E (TangentSpace I) b).symmL ℝ z v := by
-      rw [hcomp.mfderiv]
-      have hφz : φ z = y + t • v := φ.right_inv hyt.1
-      have hmd : mfderiv 𝓘(ℝ, E) I φ.symm (y + t • v) =
-          (trivializationAt E (TangentSpace I) b).symmL ℝ z := by
-        rw [TangentBundle.symmL_trivializationAt hyt.2.1, hφz,
-          ModelWithCorners.Boundaryless.range_eq_univ, mfderivWithin_univ]
-      have h1 : (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) v) 1 = v := by simp
-      rw [ContinuousLinearMap.comp_apply, hmd]
-      exact congrArg _ h1
+        (trivializationAt E (TangentSpace I) b).symmL ℝ z v :=
+      finite_chart_inverse_line_mfderiv (I := I) b y v t hyt.1 hyt.2.1
     rw [hval, hnorm]
     apply ENNReal.ofReal_le_ofReal
     rw [Real.sqrt_le_left (mul_nonneg hκpos.le (apply_nonneg _ _))]

@@ -143,7 +143,7 @@ theorem bufferedMap_metric_lower_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t
         (mp t ht p) (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v)
         (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v) := by
   have h := (abs_le.mp (bufferedMap_metric_abs_le_O27 hst hD t ht p hp v)).1
-  linarith
+  linarith only [h]
 
 theorem bufferedMap_metric_upper_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
@@ -166,7 +166,7 @@ theorem bufferedMap_metric_upper_O27 (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t
         (mfderiv (𝓡 3) (𝓡 3) (mp t ht) p v) ≤
       (1 + acc t) * (Hm).metric.inner p v v := by
   have h := (abs_le.mp (bufferedMap_metric_abs_le_O27 hst hD t ht p hp v)).2
-  linarith
+  linarith only [h]
 
 theorem closedBall_subset_buffer_O27 (hD : ((∀ t (ht : st ≤ t), ContMDiffOn (𝓡 3) (𝓡 3) ∞ (mp t ht) (dom t)) ∧
       (∀ t (ht : st ≤ t), IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : dom t => mp t ht x)) ∧
@@ -222,7 +222,7 @@ theorem bufferedMap_ball_subset_image_O27 (hst : 0 < st) (hD : ((∀ t (ht : st 
   have hy2 : y ∈ riemannianBallOf (Hm).metric (Hm).basepoint
       (2 * (acc t)⁻¹) := by
     refine riemannianBallOf_mono _ _ ?_ hy
-    linarith
+    linarith only [hnpos]
   have hcap := ambient_ball_subset_image_O27 hD t ht
     (scaleMetric t⁻¹ (inv_pos.mpr (hst.trans_le ht)) (postMetric F.observation t)) y
     (hD.2.2.1 t ht hy2) hR (inv_pos.mpr hsq : 0 < (Real.sqrt (1 - acc t))⁻¹)
@@ -234,7 +234,7 @@ theorem bufferedMap_ball_subset_image_O27 (hst : 0 < st) (hD : ((∀ t (ht : st 
         rw [inv_pow, Real.sq_sqrt hpos.le]
       rw [hL]
       rw [inv_mul_eq_div, le_div_iff₀ hpos]
-      linarith)
+      linarith only [hlow])
   have hRL : R / (Real.sqrt (1 - acc t))⁻¹ = R * Real.sqrt (1 - acc t) := by
     rw [div_inv_eq_mul]
   rwa [hRL] at hcap

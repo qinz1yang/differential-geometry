@@ -114,6 +114,77 @@ theorem exists_pos_near_ZSP35 {h : ℝ → ℝ} {t₀ : ℝ} (hh : Differentiabl
 
 end Generic
 
+private theorem slim_saturated_image_aux_ZSP35
+    {A Y ι : Type*} [TopologicalSpace A] [TopologicalSpace Y]
+    (f : A → Y) (B : Set Y) (D : ι → Set A)
+    (hfib : ∀ w ∈ B, f ⁻¹' {w} ⊆ interior (⋃ k, D k) ∨
+      f ⁻¹' {w} ⊆ (interior (⋃ k, D k))ᶜ)
+    (hZc : IsClosed (f '' (⋃ k, D k)))
+    (honto : ∀ w ∈ B, ∃ p, f p = w)
+    (hmap : IsClosedMap (B.restrictPreimage f))
+    (hDclosed : ∀ k, IsClosed (D k)) :
+    let Z := ⋃ k, D k
+    let C3 := f '' ((interior Z)ᶜ ∩ f ⁻¹' B)
+    (interior Z)ᶜ ∩ f ⁻¹' B = f ⁻¹' B ∩ f ⁻¹' C3 ∧
+      C3 ⊆ B ∧
+      IsClosed (Subtype.val ⁻¹' C3 : Set B) ∧
+      B \ f '' Z ⊆ Subtype.val '' interior (Subtype.val ⁻¹' C3 : Set B) ∧
+      C3 \ Subtype.val '' interior (Subtype.val ⁻¹' C3 : Set B) ⊆
+        ⋃ k, f '' (frontier (D k) ∩ f ⁻¹' B) := by
+  let Z := ⋃ k, D k
+  let C3 := f '' ((interior Z)ᶜ ∩ f ⁻¹' B)
+  have hsat : ∀ p q : A, f p ∈ B → f p = f q →
+      (p ∈ (interior Z)ᶜ ↔ q ∈ (interior Z)ᶜ) := by
+    intro p q hp hpq
+    have hpF : p ∈ f ⁻¹' {f p} := rfl
+    have hqF : q ∈ f ⁻¹' {f p} := hpq.symm
+    rcases hfib (f p) hp with h | h
+    · exact ⟨fun h' => absurd (h hpF) h', fun h' => absurd (h hqF) h'⟩
+    · exact ⟨fun _ => h hqF, fun _ => h hpF⟩
+  have hC3B : C3 ⊆ B := by
+    rintro _ ⟨p, ⟨-, hp⟩, rfl⟩
+    exact hp
+  have hBZ : B \ f '' Z ⊆ C3 := by
+    rintro w ⟨hw, hwZ⟩
+    obtain ⟨p, hpw⟩ := honto w hw
+    exact ⟨p, ⟨fun hpi => hwZ ⟨p, interior_subset hpi, hpw⟩, (by change f p ∈ B; rw [hpw]; exact hw)⟩, hpw⟩
+  have hrel : B \ f '' Z ⊆
+      Subtype.val '' interior (Subtype.val ⁻¹' C3 : Set B) := by
+    intro w hw
+    exact DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mpr
+      ⟨hw.1, (f '' Z)ᶜ, hZc.isOpen_compl, hw.2, fun y hy => hBZ ⟨hy.2, hy.1⟩⟩
+  refine ⟨?_, hC3B, ?_, hrel, ?_⟩
+  · ext p
+    constructor
+    · rintro ⟨hp, hpU⟩
+      exact ⟨hpU, p, ⟨hp, hpU⟩, rfl⟩
+    · rintro ⟨hpU, q, ⟨hq, hqU⟩, hqp⟩
+      exact ⟨(hsat q p hqU hqp).mp hq, hpU⟩
+  · have hcl : IsClosed {x : f ⁻¹' B | (x : A) ∈ (interior Z)ᶜ} :=
+      isOpen_interior.isClosed_compl.preimage continuous_subtype_val
+    have himage : (Subtype.val ⁻¹' C3 : Set B) =
+        B.restrictPreimage f '' {x : f ⁻¹' B | (x : A) ∈ (interior Z)ᶜ} := by
+      ext ⟨w, hw⟩
+      constructor
+      · rintro ⟨p, ⟨hp, hpX⟩, hpw⟩
+        exact ⟨⟨p, hpX⟩, hp, Subtype.ext hpw⟩
+      · rintro ⟨⟨p, hpX⟩, hp, hpw⟩
+        exact ⟨p, ⟨hp, hpX⟩, congrArg Subtype.val hpw⟩
+    rw [himage]
+    exact hmap _ hcl
+  · rintro w ⟨hw3, hwrel⟩
+    have hwZ : w ∈ f '' Z := by
+      by_contra h
+      exact hwrel (hrel ⟨hC3B hw3, h⟩)
+    obtain ⟨q₁, ⟨hq₁, hq₁U⟩, rfl⟩ := hw3
+    obtain ⟨q₂, hq₂, hq₂w⟩ := hwZ
+    obtain ⟨k, hk⟩ := mem_iUnion.mp hq₂
+    have hq₂c : q₂ ∈ (interior Z)ᶜ := (hsat q₁ q₂ hq₁U hq₂w.symm).mp hq₁
+    have hq₂F : q₂ ∈ frontier (D k) := by
+      rw [(hDclosed k).frontier_eq]
+      exact ⟨hk, fun hint => hq₂c (interior_mono (subset_iUnion D k) hint)⟩
+    exact mem_iUnion.mpr ⟨k, q₂, ⟨hq₂F, (by change f q₂ ∈ B; rw [hq₂w]; exact hq₁U)⟩, hq₂w⟩
+
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -298,69 +369,14 @@ theorem zsp03_slim_saturated_ZSP35 (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
       C.slimC3_ZSP35 \
           Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35) ⊆
         C.slimFacePoints_ZSP35 := by
-  have hsat : ∀ p q : X, C.slimMap_ZSP35 p ∈ C.slimBs_ZSP35 →
-      C.slimMap_ZSP35 p = C.slimMap_ZSP35 q →
-      (p ∈ (interior C.zeroUnion_ZSP35)ᶜ ↔ q ∈ (interior C.zeroUnion_ZSP35)ᶜ) := by
-    intro p q hp hpq
-    have hpF : p ∈ C.slimMap_ZSP35 ⁻¹' {C.slimMap_ZSP35 p} := rfl
-    have hqF : q ∈ C.slimMap_ZSP35 ⁻¹' {C.slimMap_ZSP35 p} := hpq.symm
-    rcases C.zsp03_slim_fibre_ZSP35 hεr hp with h | h
-    · exact ⟨fun h' => absurd (h hpF) h', fun h' => absurd (h hqF) h'⟩
-    · exact ⟨fun _ => h hqF, fun _ => h hpF⟩
-  have hZc : IsClosed (C.slimMap_ZSP35 '' C.zeroUnion_ZSP35) :=
+  exact slim_saturated_image_aux_ZSP35 C.slimMap_ZSP35 C.slimBs_ZSP35
+    (fun k : P.zero.finite_centres.toFinset =>
+      zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E)
+    (fun _ hw => C.zsp03_slim_fibre_ZSP35 hεr hw)
     ((C.isCompact_zeroUnion_ZSP35 hεr).image C.continuous_slimMap_ZSP35).isClosed
-  have hC3B : C.slimC3_ZSP35 ⊆ C.slimBs_ZSP35 := by
-    rintro _ ⟨p, ⟨-, hp⟩, rfl⟩
-    exact hp
-  -- `Bs ∖ f(Z) ⊆ C₃` (every point of `W₃` is in the image)
-  have hBZ : C.slimBs_ZSP35 \ C.slimMap_ZSP35 '' C.zeroUnion_ZSP35 ⊆ C.slimC3_ZSP35 := by
-    rintro w ⟨hw, hwZ⟩
-    obtain ⟨p, hp⟩ := C.toGaf02ChainE.gaf07_slim_onto_GAFC w hw.1
-    have hpw : C.slimMap_ZSP35 p = w := hp
-    refine ⟨p, ⟨fun hpi => hwZ ⟨p, interior_subset hpi, hpw⟩, ?_⟩, hpw⟩
-    rw [mem_preimage, hpw]
-    exact hw
-  have hrel : C.slimBs_ZSP35 \ C.slimMap_ZSP35 '' C.zeroUnion_ZSP35 ⊆
-      Subtype.val '' interior (Subtype.val ⁻¹' C.slimC3_ZSP35 : Set C.slimBs_ZSP35) := by
-    intro w hw
-    exact DifferentialGeometry.Topology.mem_image_interior_preimage_val_iff.mpr
-      ⟨hw.1, (C.slimMap_ZSP35 '' C.zeroUnion_ZSP35)ᶜ, hZc.isOpen_compl, hw.2,
-        fun y hy => hBZ ⟨hy.2, hy.1⟩⟩
-  refine ⟨?_, hC3B, ?_, hrel, ?_⟩
-  · ext p
-    constructor
-    · rintro ⟨hp, hpU⟩
-      exact ⟨hpU, p, ⟨hp, hpU⟩, rfl⟩
-    · rintro ⟨hpU, q, ⟨hq, hqU⟩, hqp⟩
-      exact ⟨(hsat q p hqU hqp).mp hq, hpU⟩
-  · -- properness of the whole restriction
-    have hprop := (C.toChain.gaf07_proper_G47 2 C.slimBs_ZSP35).1
-    have hcl : IsClosed {x : (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
-        (C.E p)) ⁻¹' C.slimBs_ZSP35 | (x : X) ∈ (interior C.zeroUnion_ZSP35)ᶜ} :=
-      isOpen_interior.isClosed_compl.preimage continuous_subtype_val
-    convert hprop.isClosedMap _ hcl using 1
-    ext ⟨w, hw⟩
-    constructor
-    · rintro ⟨p, ⟨hp, hpX⟩, hpw⟩
-      exact ⟨⟨p, hpX⟩, hp, Subtype.ext hpw⟩
-    · rintro ⟨⟨p, hpX⟩, hp, hpw⟩
-      exact ⟨p, ⟨hp, hpX⟩, congrArg Subtype.val hpw⟩
-  · rintro w ⟨hw3, hwrel⟩
-    have hwZ : w ∈ C.slimMap_ZSP35 '' C.zeroUnion_ZSP35 := by
-      by_contra h
-      exact hwrel (hrel ⟨hC3B hw3, h⟩)
-    obtain ⟨q₁, ⟨hq₁, hq₁U⟩, rfl⟩ := hw3
-    obtain ⟨q₂, hq₂, hq₂w⟩ := hwZ
-    obtain ⟨k, hk⟩ := mem_iUnion.mp hq₂
-    have hq₂c : q₂ ∈ (interior C.zeroUnion_ZSP35)ᶜ := (hsat q₁ q₂ hq₁U hq₂w.symm).mp hq₁
-    have hq₂F : q₂ ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) := by
-      rw [(C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).1.isClosed.frontier_eq]
-      exact ⟨hk, fun hint => hq₂c (interior_mono (subset_iUnion
-        (fun k : P.zero.finite_centres.toFinset =>
-          zspDomain_ZSP35 P.toLocalChartFamily P.zero k C.E) k) hint)⟩
-    refine mem_iUnion.mpr ⟨k, q₂, ⟨hq₂F, ?_⟩, hq₂w⟩
-    rw [mem_preimage, hq₂w]
-    exact hq₁U
+    (fun w hw => C.toGaf02ChainE.gaf07_slim_onto_GAFC w hw.1)
+    (C.toChain.gaf07_proper_G47 2 C.slimBs_ZSP35).1.isClosedMap
+    (fun k => (C.toGaf02ChainE.zsp02_domain_ZSP35 hεr k).1.isClosed)
 
 end Gaf02ChainEJA
 

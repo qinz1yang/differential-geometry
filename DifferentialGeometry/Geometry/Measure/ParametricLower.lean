@@ -39,7 +39,9 @@ theorem paramDensity_ge_of_inner_half
   let D : E →L[ℝ] TangentSpace I (Ψ z) := mfderiv 𝓘(ℝ, E) I Ψ z
   let β : E →L[ℝ] E →L[ℝ] ℝ :=
     (ContinuousLinearMap.precomp ℝ D).comp ((g.inner (Ψ z)).comp D)
-  obtain ⟨G, hG⟩ := DifferentialGeometry.Geometry.smoothMetric_of_localCoeff
+  obtain ⟨G, hG⟩ : ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E,
+      ∀ (x : E) (v w : E), G.inner x v w = β v w :=
+    DifferentialGeometry.Geometry.smoothMetric_of_localCoeff
     (I := 𝓘(ℝ, E)) (M := E) (fun _ ↦ β)
     (fun _ v w ↦ g.symm (Ψ z) (D v) (D w))
     (fun _ v hv ↦ by
@@ -71,8 +73,8 @@ theorem paramDensity_ge_of_inner_half
     apply congrArg Matrix.det
     ext i j
     simp only [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber,
-      TangentBundle.symmL_model_space, hG, paramGramMatrix_apply]
-    rfl
+      TangentBundle.symmL_model_space, paramGramMatrix_apply]
+    exact hG 0 _ _
   have hflatDensity : chartDensity (I := 𝓘(ℝ, E)) (flatModelMetric E) 0 0 =
       Real.sqrt (Matrix.of (fun i j : Fin (Module.finrank ℝ E) ↦
         inner ℝ (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E j))).det := by
@@ -86,7 +88,8 @@ theorem paramDensity_ge_of_inner_half
   rw [hGdensity, hflatDensity] at hcompare
   have hroot : Real.sqrt ((1 / 2 : ℝ) ^ Module.finrank ℝ E) *
       Real.sqrt ((2 : ℝ) ^ Module.finrank ℝ E) = 1 := by
-    rw [← Real.sqrt_mul (by positivity), ← mul_pow]
+    rw [← Real.sqrt_mul (pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) _),
+      ← mul_pow]
     norm_num
   have hmul := mul_le_mul_of_nonneg_left hcompare
     (Real.sqrt_nonneg ((1 / 2 : ℝ) ^ Module.finrank ℝ E))

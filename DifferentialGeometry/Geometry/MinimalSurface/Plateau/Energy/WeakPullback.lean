@@ -60,11 +60,10 @@ theorem integral_diskMapEnergyDensity_comp_eq_weak_pullback_energy
     have hd : DifferentiableAt ℝ v x :=
       (hvc.contDiffAt (Metric.isOpen_ball.mem_nhds hxB)).differentiableAt one_ne_zero
     let L : F →L[ℝ] ℝ := PiLp.proj 2 (fun _ : ι => ℝ) i
-    have hh := L.hasFDerivAt.comp x hd.hasFDerivAt
     change (hv i).weakGrad x j = (fderiv ℝ v x (EuclideanSpace.single j 1)) i
     rw [hx i]
     change fderiv ℝ (L ∘ v) x (EuclideanSpace.single j 1) = _
-    rw [hh.fderiv]
+    rw [fderiv_comp x L.differentiableAt hd, L.fderiv]
     rfl
   have hA : ContinuousOn A K :=
     (continuousOn_pullback_metric_coefficients_of_contMDiffOn_one g hU hr).mono hKU
@@ -80,15 +79,7 @@ theorem integral_diskMapEnergyDensity_comp_eq_weak_pullback_energy
     MemLp.of_eval_piLp fun i => (hv i).weakGrad_component_memLp j
   let B := F →L[ℝ] F →L[ℝ] ℝ
   have hPM : TopologicalSpace.PseudoMetrizableSpace B := by
-    dsimp [B]
-    let hT2 : T2Space (F →L[ℝ] F →L[ℝ] ℝ) := ContinuousLinearMap.instT2Space
-    let hT1 : T1Space (F →L[ℝ] F →L[ℝ] ℝ) := @T2Space.t1Space _ _ hT2
-    let hT0 : T0Space (F →L[ℝ] F →L[ℝ] ℝ) := @T1Space.t0Space _ _ hT1
-    let hReg : RegularSpace (F →L[ℝ] F →L[ℝ] ℝ) :=
-      IsTopologicalAddGroup.regularSpace _
-    let hT3 : T3Space (F →L[ℝ] F →L[ℝ] ℝ) := @T3Space.mk _ _ hT0 hReg
-    exact @TopologicalSpace.MetrizableSpace.toPseudoMetrizableSpace _ _
-      (@TopologicalSpace.metrizableSpace_of_t3_secondCountable _ _ hT3 inferInstance)
+    infer_instance
   have hAm : AEStronglyMeasurable (fun x => A (v x))
       (volume.restrict (Metric.ball (0 : V) R)) :=
     @ContinuousOn.aestronglyMeasurable V B _ _ inferInstance inferInstance inferInstance hPM
@@ -124,7 +115,9 @@ theorem integral_diskMapEnergyDensity_comp_eq_weak_pullback_energy
           G j (e z) := by
         rw [mfderiv_eq_fderiv, fderiv_comp z hdv e.differentiableAt]
         change fderiv ℝ v (e z) (fderiv ℝ e z (Complex.orthonormalBasisOneI j)) = _
-        rw [e.hasFDerivAt.fderiv]
+        change fderiv ℝ v (e z)
+          (fderiv ℝ e.toContinuousLinearEquiv z (Complex.orthonormalBasisOneI j)) = _
+        rw [e.toContinuousLinearEquiv.fderiv]
         change fderiv ℝ v (e z) (e (Complex.orthonormalBasisOneI j)) = _
         rw [Complex.orthonormalBasisOneI.repr_self, hz j]
       exact (congrArg (fun L : ℂ →L[ℝ] E => L (Complex.orthonormalBasisOneI j)) hchain).trans

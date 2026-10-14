@@ -37,6 +37,18 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+private theorem heat_nirenberg_energy_scalar
+    {lam C₀ Cm Cr Cf k e a b m U V P : ℝ} (hlam : 0 < lam)
+    (he : a ≤ (3 * k / 2) * m - b)
+    (hcoer : lam / 2 * e ≤ a + C₀ * V)
+    (hnegative : -b ≤ |b|)
+    (hsource : |b| ≤ lam / 4 * e + Cf * P + Cr * V)
+    (hmass : (3 * k / 2) * m ≤ (3 * k / 2) * (Cm * U)) :
+    e ≤ (4 / lam) * ((3 * k / 2) * Cm * U + (C₀ + Cr) * V + Cf * P) := by
+  rw [div_mul_eq_mul_div]
+  apply (le_div_iff₀ hlam).mpr
+  nlinarith only [he, hcoer, hnegative, hsource, hmass]
+
 private theorem integral_heat_nirenberg_energy_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -83,7 +95,7 @@ private theorem integral_heat_nirenberg_energy_le
   let Cr := lam * N^2 * C₁
   let Q : Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q) →L[ℝ]
       H1ComplDirichlet q →L[ℝ] ℝ := (ContinuousLinearMap.precomp ℝ J).comp (innerSL ℝ)
-  let β := Q.compLpL 2 (timeMeasure T) f
+  let β : timeL2 (H1ComplDirichlet q →L[ℝ] ℝ) T := Q.compLpL 2 (timeMeasure T) f
   have hβ : ∀ᵐ t ∂timeMeasure T, β t = Q (f t) := Q.coeFn_compLpL f
   have hmass : w.toFun =ᵐ[timeMeasure T] fun t => B (u t) := by
     filter_upwards [hwmass] with t ht
@@ -100,14 +112,12 @@ private theorem integral_heat_nirenberg_energy_le
   have hpos := htest.2.1
   have hBL : (-(B.bilinearComp (ContinuousLinearMap.id ℝ (H1ComplDirichlet q)) L)).flip =
       -(B.bilinearComp (ContinuousLinearMap.id ℝ (H1ComplDirichlet q)) L) := by
-    change (-(((innerSL ℝ).bilinearComp J J).bilinearComp (ContinuousLinearMap.id ℝ _) L)).flip = _
-    rw [inner_bilinearComp_id]
-    exact hsymm
+    simpa only [B, inner_bilinearComp_id] using hsymm
   have he := u.integral_mul_bilinear_comp_le_of_timeH1_mass_dual hT F hFm hCF
     B β w hmass hderiv L hBL hpos hζsmooth hζ hζpos hζlip hζ0 hζT
-  let Ei := fun i t => ∫ z, (η z * Sobolev.diffQuot k h
+  let Ei : Fin (Module.finrank ℝ EuN) → ℝ → ℝ := fun i t => ∫ z, (η z * Sobolev.diffQuot k h
     (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2
-  let P := fun t => ∫ z in Ω, (f t ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))^2
+  let P : ℝ → ℝ := fun t => ∫ z in Ω, (f t ((extChartAt I_hs α).symm ((toEuclidean (E := EuN)).symm z)))^2
   have hEi (i) : Integrable (Ei i) (timeMeasure T) :=
     Sobolev.integrable_integral_sq_cutoff_diffQuot_comp hΩ.measurableSet
       (hη.continuous.memLp_of_hasCompactSupport hηc) k h hroomh
@@ -127,7 +137,7 @@ private theorem integral_heat_nirenberg_energy_le
     rw [ht]
     change ζ t * inner ℝ (f t) (J (L (u t))) = _
     rw [L2.inner_def]
-    congr 1
+    apply congrArg (fun r : ℝ => ζ t * r)
     apply integral_congr_ae
     exact Eventually.of_forall fun y => by simp only [Real.inner_apply, J]
   have hEik : (∫ t, ζ t * Ei k t ∂timeMeasure T) ≤ ∫ t, ζ t * E t ∂timeMeasure T := by
@@ -140,7 +150,7 @@ private theorem integral_heat_nirenberg_energy_le
   have hVI : Integrable V (timeMeasure T) := by
     let R := chartRestrictionLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) 2
-    let A := R.comp J
+    let A : H1ComplDirichlet q →L[ℝ] Lp ℝ 2 (volume.restrict Ω) := R.comp J
     have hv := Sobolev.integrable_integral_sq_diffQuot_on_comp hΩ.measurableSet
       (isClosed_tsupport η).measurableSet k h hroomh A (Lp.memLp u)
     apply hv.congr
@@ -162,10 +172,13 @@ private theorem integral_heat_nirenberg_energy_le
     rw [hpair]
     apply hsource.trans
     have hb := add_le_add
-      (add_le_add_right (mul_le_mul_of_nonneg_left hEik (show 0 ≤ lam / 4 by positivity))
-        (Cf * ∫ t, ζ t * P t ∂timeMeasure T))
+      (add_le_add (mul_le_mul_of_nonneg_left hEik (show 0 ≤ lam / 4 by positivity))
+        (le_refl (Cf * ∫ t, ζ t * P t ∂timeMeasure T)))
       (mul_le_mul_of_nonneg_left hVb (show 0 ≤ 4 * (lam / 4) * N^2 by positivity))
-    convert hb using 1 <;> dsimp only [Cr, Cf, Ei, E, V, P, J] <;> ring
+    have hscale : (4 * (lam / 4) * N^2) * C₁ = Cr := by
+      dsimp only [Cr]
+      ring
+    simpa only [← mul_assoc, hscale] using hb
   have hLE : MemLp (fun t => L (u t)) 2 (timeMeasure T) := (Lp.memLp u).continuousLinearMap_comp L
   have hFI : Integrable (fun t => F t (u t) (L (u t))) (timeMeasure T) :=
     integrable_bilinear_of_apply_aestronglyMeasurable F hFm hCF (Lp.memLp u) hLE
@@ -194,9 +207,7 @@ private theorem integral_heat_nirenberg_energy_le
       ((3 * (K : ℝ) / 2) * Cm * (∫ t, ‖u t‖^2 ∂timeMeasure T) +
         (C₀ + Cr) * (∫ t, ζ t * ‖u t‖^2 ∂timeMeasure T) +
           Cf * (∫ t, ζ t * P t ∂timeMeasure T)) := by
-    rw [div_mul_eq_mul_div]
-    apply (le_div_iff₀ hlam).mpr
-    nlinarith only [he, hcoerI, hnegative, hs, hmassIb]
+    exact heat_nirenberg_energy_scalar hlam he hcoerI hnegative hs hmassIb
   exact hb
 
 private theorem exists_bounded_dirichlet_heat_form

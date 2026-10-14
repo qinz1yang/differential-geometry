@@ -340,8 +340,25 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
   have hτ : 0 < τ := by dsimp [τ]; positivity
   have hτγ : τ ≤ γ / 100 := min_le_left _ _
   have hτε : τ ≤ ε ^ 2 / 100 := min_le_right _ _
-  have hτgrad : τ < ε ^ 2 / 20 := by nlinarith
-  have hsmall : τ + 4 * ε < 1 := by dsimp [ε] at *; linarith
+  have hτgrad : τ < ε ^ 2 / 20 := by
+    nlinarith only [hτε, sq_pos_of_pos hε]
+  have hsmall : τ + 4 * ε < 1 := by
+    change τ + 4 * (γ / 1000) < 1
+    linarith only [hτγ, hγone]
+  have hnormConst : Real.sqrt (1 + τ) + Real.sqrt 2 * ε ≤ 1 + γ / 4 := by
+    have hsτ : Real.sqrt (1 + τ) ≤ 1 + τ := by
+      apply Real.sqrt_le_iff.mpr
+      constructor
+      · linarith only [hτ]
+      · nlinarith only [hτ, sq_nonneg τ]
+    have hs2 : Real.sqrt 2 ≤ 2 := by norm_num
+    have hm := mul_le_mul_of_nonneg_right hs2 hε.le
+    change Real.sqrt 2 * (γ / 1000) ≤ 2 * (γ / 1000) at hm
+    change Real.sqrt (1 + τ) + Real.sqrt 2 * (γ / 1000) ≤ 1 + γ / 4
+    linarith only [hsτ, hm, hτγ, hγ]
+  have herror : 2 * (ε + τ) < γ / 8 := by
+    change 2 * (γ / 1000 + τ) < γ / 8
+    linarith only [hτγ, hγ]
   have hR4 : 4 < R := by
     have hinv : 10 < γ⁻¹ := (lt_inv_comm₀ (by norm_num) hγ).mpr (by linarith)
     have hh := (le_max_right (2 : ℝ) γ⁻¹).trans_lt hR
@@ -410,16 +427,6 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
     ext j
     rw [pairedCoordinates_apply, hfq]
     rfl
-  have hnormConst : Real.sqrt (1 + τ) + Real.sqrt 2 * ε ≤ 1 + γ / 4 := by
-    have hsτ : Real.sqrt (1 + τ) ≤ 1 + τ := by
-      apply Real.sqrt_le_iff.mpr
-      constructor
-      · linarith
-      · nlinarith
-    have hs2 : Real.sqrt 2 ≤ 2 := by norm_num
-    have hm := mul_le_mul_of_nonneg_right hs2 hε.le
-    dsimp [ε] at *
-    linarith
   have hDbound : ∀ x ∈ Metric.ball q 3, ∀ w : TangentSpace I x,
       ‖mvfderiv (I := I) η x w‖ ≤ (1 + γ / 4) * ‖w‖ := by
     intro x hx w
@@ -430,31 +437,33 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
     exact pairedCoordinates_lipschitz g hEnorm hf hDbound hx hy
   have hclose : ∀ x ∈ Metric.ball q 1, ‖η x - (F.toFun x).fst‖ < γ / 8 := by
     intro x hx
-    have hxR : x ∈ Metric.ball q (R + 3) := Metric.ball_subset_ball (by linarith) hx
+    have hxR : x ∈ Metric.ball q (R + 3) := Metric.ball_subset_ball (by linarith only [hR4]) hx
     have hh : ‖η x - (F.toFun x).fst‖ ≤ 2 * (ε + τ) := by
       apply rankTwo_norm_le (by positivity)
       intro j
       rw [PiLp.sub_apply, pairedCoordinates_apply]
       have hv := hvalue x hxR j
       exact hv.le.trans (by
-        have hd := Metric.mem_ball.mp hx
-        nlinarith)
-    exact hh.trans_lt (by dsimp [ε] at *; linarith)
+        have hd : dist x q ≤ 1 := (Metric.mem_ball.mp hx).le
+        have hm : ε * dist x q ≤ ε := by
+          simpa only [mul_one] using mul_le_mul_of_nonneg_left hd hε.le
+        linarith only [hm, hε, hτ])
+    exact hh.trans_lt herror
   refine ⟨η, pairedCoordinates_smooth hf, hηq, ?_, ?_, hclose, ?_, ?_, ?_⟩
   · intro x hx
     exact (hD x (Metric.ball_subset_ball (by norm_num) hx)).1
   · intro x hx y hy
     exact (hLip x hx y hy).trans
-      (mul_le_mul_of_nonneg_right (by linarith) dist_nonneg)
+      (mul_le_mul_of_nonneg_right (by linarith only [hγ]) dist_nonneg)
   · intro x hx
     have hq1 : q ∈ Metric.ball q 1 := Metric.mem_ball_self zero_lt_one
     have hr := hLip x hx q hq1
     rw [hηq, sub_zero] at hr
     have hnorm : ‖η x‖ < 1 + γ / 4 := by
       have hd := Metric.mem_ball.mp hx
-      nlinarith [norm_nonneg (η x)]
+      nlinarith only [hr, hd, hγ, norm_nonneg (η x)]
     let y := (1 + γ / 4)⁻¹ • η x
-    have hden : 0 < 1 + γ / 4 := by linarith
+    have hden : 0 < 1 + γ / 4 := by linarith only [hγ]
     have hy : y ∈ Metric.ball (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
       rw [Metric.mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs,
         abs_inv, abs_of_pos hden]
@@ -462,7 +471,7 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
       simpa using hnorm
     have heq : η x - y = (γ / 4 / (1 + γ / 4)) • η x := by
       have hc : 1 - (1 + γ / 4)⁻¹ = γ / 4 / (1 + γ / 4) := by
-        field_simp
+        field_simp [hden.ne']
         ring
       calc η x - y = (1 - (1 + γ / 4)⁻¹) • η x := by
              rw [sub_smul, one_smul]
@@ -475,11 +484,12 @@ theorem exists_rankTwo_adapted_coordinate_parameters {γ R : ℝ}
       have hc : (γ / 4 / (1 + γ / 4)) * (1 + γ / 4) = γ / 4 :=
         div_mul_cancel₀ _ hden.ne'
       rw [hc] at hh
-      linarith
+      linarith only [hh, hγ]
     exact (Metric.infDist_le_dist_of_mem hy).trans_lt hdist
-  · exact exists_mem_ball_near_of_splitting F (by linarith) (by linarith) hclose
+  · exact exists_mem_ball_near_of_splitting F
+      (by linarith only [hγ, hγone]) (by linarith only [hνγ, hγ]) hclose
   · intro x hx z hz hxz w hw hwz
-    exact (htest x hx z (Metric.ball_subset_ball (by linarith) hz) hxz w hw hwz).trans_lt
-      (by dsimp [ε] at *; linarith)
+    exact (htest x hx z (Metric.ball_subset_ball (by linarith only [hR4]) hz)
+      hxz w hw hwz).trans_lt (herror.trans (by linarith only [hγ]))
 
 end DifferentialGeometry.Geometry.Collapse

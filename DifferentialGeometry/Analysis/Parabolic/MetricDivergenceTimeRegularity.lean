@@ -206,6 +206,30 @@ theorem exists_local_timeH1_with_sobolev_continuity_of_metric_divergence_equatio
   · exact TimeSobolev.tendsto_wkpNorm_sub_toFun_of_weak_partial_tree
       (sub_pos.mpr hcd) hΩ₀ W hWweak N
 
+private theorem exists_contDiffOn_timeH1_of_second_spacetime_weak_deriv_of_measure_eq
+    {c d : ℝ} (hcd : c < d) {Ω₀ : Set EuStd} (hΩ₀ : IsOpen Ω₀)
+    {μ₀ : Measure ℝ} (hμ₀ : μ₀ = volume.restrict (Icc c d))
+    (U R Rt : Lp ℝ 2 (μ₀.prod (volume.restrict Ω₀)))
+    (hroot : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      tsupport φ ⊆ Ioo c d ×ˢ Ω₀ →
+      (∫ p, U p * fderiv ℝ φ p (1, 0) ∂μ₀.prod (volume.restrict Ω₀)) =
+        -∫ p, R p * φ p ∂μ₀.prod (volume.restrict Ω₀))
+    (hRt : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      tsupport φ ⊆ Ioo c d ×ˢ Ω₀ →
+      (∫ p, R p * fderiv ℝ φ p (1, 0) ∂μ₀.prod (volume.restrict Ω₀)) =
+        -∫ p, Rt p * φ p ∂μ₀.prod (volume.restrict Ω₀)) :
+    ∃ w : TimeSobolev.timeH1 (Lp ℝ 2 (volume.restrict Ω₀)) (d - c),
+      ContDiffOn ℝ 1 w.toFun (Icc (0 : ℝ) (d - c)) ∧
+      ∀ᵐ t ∂TimeSobolev.timeMeasure (d - c),
+        (w.toFun t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀] fun z => U (c + t, z) := by
+  subst μ₀
+  obtain ⟨w, v, hw, _, hc, _⟩ :=
+    TimeSobolev.exists_contDiffOn_timeH1_of_second_spacetime_weak_deriv
+      (ν := volume) hcd hΩ₀ U R Rt hroot hRt
+  refine ⟨w, hc, ?_⟩
+  filter_upwards [hw] with t ht
+  exact ht.1
+
 theorem exists_local_contDiffOn_timeH1_of_metric_divergence_equation
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D g)
@@ -259,19 +283,9 @@ theorem exists_local_contDiffOn_timeH1_of_metric_divergence_equation
     refine (integral_congr_ae ?_).trans (hR φ hφ hφc hφs)
     filter_upwards [hU₀] with p hp
     rw [hp]
-  have hregular : ∃ w v : TimeSobolev.timeH1 (Lp ℝ 2 (volume.restrict Ω₀)) (d - c),
-      (∀ᵐ t ∂TimeSobolev.timeMeasure (d - c),
-        ((w.toFun t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀] fun z => U₀ (c + t, z)) ∧
-        ((v.toFun t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀] fun z => R (c + t, z)) ∧
-        ((v.deriv t : EuStd → ℝ) =ᵐ[volume.restrict Ω₀] fun z => Rt (c + t, z))) ∧
-      w.deriv = v.toFunL2 ∧
-      ContDiffOn ℝ 1 w.toFun (Icc (0 : ℝ) (d - c)) ∧
-      EqOn (derivWithin w.toFun (Icc (0 : ℝ) (d - c))) v.toFun (Icc (0 : ℝ) (d - c)) := by
-    have hgeneral := TimeSobolev.exists_contDiffOn_timeH1_of_second_spacetime_weak_deriv
-      (ν := volume) hcd hΩ₀
-    rw [← hμ₀] at hgeneral
-    exact hgeneral U₀ R Rt hroot hRt
-  obtain ⟨w, v, hw, _, hc, _⟩ := hregular
+  obtain ⟨w, hc, hw⟩ :=
+    exists_contDiffOn_timeH1_of_second_spacetime_weak_deriv_of_measure_eq
+      (n := n) hcd hΩ₀ hμ₀ U₀ R Rt hroot hRt
   have hshift : MeasurePreserving (fun t : ℝ => c + t) (TimeSobolev.timeMeasure (d - c)) μ₀ := by
     rw [hμ₀]
     have h := (measurePreserving_add_right volume c).restrict_image_emb
@@ -279,7 +293,7 @@ theorem exists_local_contDiffOn_timeH1_of_metric_divergence_equation
     simpa only [TimeSobolev.timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm c] using h
   refine ⟨w, hc, ?_⟩
   filter_upwards [hw, hshift.quasiMeasurePreserving.ae (Measure.ae_ae_of_ae_prod hU₀)] with t ht hu
-  exact ht.1.trans hu
+  exact ht.trans hu
 
 theorem exists_local_contDiffOn_timeH1_of_homogeneous_metric_divergence_equation
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I_hs M}

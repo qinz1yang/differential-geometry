@@ -1479,38 +1479,33 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
         (∑ i ∈ Finset.range 3,
           Cc i * norm (iteratedCovGrad (I := I) g 0 2
             (i + 2) P) ^ 2) + (Bc A) ^ 2 := by
-    simpa only [H2, conn] using
-      hconn g1 P (delta := |s| * delta) A htie
-        hscaled_le hscaled_nonneg hboundP hA hPjet
+    exact hconn g1 P (delta := |s| * delta) A htie
+      hscaled_le hscaled_nonneg hboundP hA hPjet
   have hker0 :
       H2 ker <=
         (∑ i ∈ Finset.range 3,
           Ck i * norm (iteratedCovGrad (I := I) g 0 2
             (i + 2) P) ^ 2) + (Bk A) ^ 2 := by
-    simpa only [H2, ker] using
-      hker g1 P (delta := |s| * delta) A htie hPsymm
-        hscaled_le hscaled_nonneg hboundP hA hPjet
+    exact hker g1 P (delta := |s| * delta) A htie hPsymm
+      hscaled_le hscaled_nonneg hboundP hA hPjet
   have hdla0 :
       H2 deTurckLieConnectionDifferenceDerivative <=
         Cd * norm (iteratedCovGrad (I := I) g 0 2 4 P) ^ 2 +
           (Bd A) ^ 2 := by
-    simpa only [H2, deTurckLieConnectionDifferenceDerivative] using
-      hdLa g1 P (delta := |s| * delta) A htie
-        hscaled_le hscaled_nonneg hboundP hA hPjet
+    exact hdLa g1 P (delta := |s| * delta) A htie
+      hscaled_le hscaled_nonneg hboundP hA hPjet
   have hdlb0 :
       H2 deTurckLieCovariantDerivativeInsertion <=
         Ce * norm (iteratedCovGrad (I := I) g 0 2 4 P) ^ 2 +
           (Be A) ^ 2 := by
-    simpa only [H2, deTurckLieCovariantDerivativeInsertion] using
-      hdLb g1 P (delta := |s| * delta) A htie
-        hscaled_le hscaled_nonneg hboundP hA hPjet
+    exact hdLb g1 P (delta := |s| * delta) A htie
+      hscaled_le hscaled_nonneg hboundP hA hPjet
   have hlieCorrectionZero :
       H2 lc <=
         Cl * norm (iteratedCovGrad (I := I) g 0 2 4 P) ^ 2 +
           (Bl A) ^ 2 := by
-    simpa only [H2, lc] using
-      hlc g1 P (delta := |s| * delta) A htie
-        hscaled_le hscaled_nonneg hboundP hA hPjet
+    exact hlc g1 P (delta := |s| * delta) A htie
+      hscaled_le hscaled_nonneg hboundP hA hPjet
   have heps : ∀ i, |lieDecompositionEps i| <= 1 := by
     intro i
     fin_cases i <;> norm_num [lieDecompositionEps]
@@ -1519,9 +1514,8 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
         (∑ i ∈ Finset.range 3,
           Cp i * norm (iteratedCovGrad (I := I) g 0 2
             (i + 2) P) ^ 2) + (Bp A) ^ 2 := by
-    simpa only [H2, pair, P] using
-      hpair T hTsymm hdelta_le hdelta_nonneg hdelta hdeltaZ
-        lieDecompositionQ lieDecompositionEps heps s hs A hA hPjet
+    exact hpair T hTsymm hdelta_le hdelta_nonneg hdelta hdeltaZ
+      lieDecompositionQ lieDecompositionEps heps s hs A hA hPjet
   have hconnS :
       H2 ((-2 : Real) • conn) <=
         4 * ((∑ i ∈ Finset.range 3,
@@ -1530,7 +1524,7 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
     rw [show H2 ((-2 : Real) • conn) = 4 * H2 conn by
       calc
         H2 ((-2 : Real) • conn) = (-2 : Real) ^ 2 * H2 conn := by
-          simpa only [H2] using h2_smul_eq (I := I) g (-2 : Real) conn
+          exact h2_smul_eq (I := I) g (-2 : Real) conn
         _ = 4 * H2 conn := by norm_num]
     exact mul_le_mul_of_nonneg_left hconn0 (by norm_num)
   have hkerS :
@@ -1541,7 +1535,7 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
     rw [show H2 ((-2 : Real) • ker) = 4 * H2 ker by
       calc
         H2 ((-2 : Real) • ker) = (-2 : Real) ^ 2 * H2 ker := by
-          simpa only [H2] using h2_smul_eq (I := I) g (-2 : Real) ker
+          exact h2_smul_eq (I := I) g (-2 : Real) ker
         _ = 4 * H2 ker := by norm_num]
     exact mul_le_mul_of_nonneg_left hker0 (by norm_num)
   have hpairN : H2 (-pair) <=
@@ -1549,10 +1543,10 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
         Cp i * norm (iteratedCovGrad (I := I) g 0 2
           (i + 2) P) ^ 2) + (Bp A) ^ 2 := by
     rw [show H2 (-pair) = H2 pair by
-      rw [show -pair = (-1 : Real) • pair by module]
+      rw [show -pair = (-1 : Real) • pair from (neg_one_smul Real pair).symm]
       calc
         H2 ((-1 : Real) • pair) = (-1 : Real) ^ 2 * H2 pair := by
-          simpa only [H2] using h2_smul_eq (I := I) g (-1 : Real) pair
+          exact h2_smul_eq (I := I) g (-1 : Real) pair
         _ = H2 pair := by norm_num]
     exact hpair0
   have hrhs :
@@ -1568,7 +1562,7 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
           (lc + (-pair))) <=
         8 * (H2 ((-2 : Real) • conn) + H2 ((-2 : Real) • ker) +
           H2 deTurckLieConnectionDifferenceDerivative + H2 deTurckLieCovariantDerivativeInsertion + H2 lc + H2 (-pair)) := by
-    simpa only [H2] using h2_six_le (I := I) g
+    exact h2_six_le (I := I) g
       ((-2 : Real) • conn) ((-2 : Real) • ker) deTurckLieConnectionDifferenceDerivative deTurckLieCovariantDerivativeInsertion lc (-pair)
   rw [hrhs]
   change H2 ((((-2 : Real) • conn + (-2 : Real) • ker) + (deTurckLieConnectionDifferenceDerivative + deTurckLieCovariantDerivativeInsertion)) +
@@ -1594,7 +1588,14 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
         ((∑ i ∈ Finset.range 3,
           Cp i * norm (iteratedCovGrad (I := I) g 0 2
             (i + 2) P) ^ 2) + (Bp A) ^ 2)) := by
-      gcongr
+      exact mul_le_mul_of_nonneg_left
+        (add_le_add
+          (add_le_add
+            (add_le_add
+              (add_le_add (add_le_add hconnS hkerS) hdla0) hdlb0)
+            hlieCorrectionZero)
+          hpairN)
+        (by norm_num)
     _ = (∑ i ∈ Finset.range 3,
           Ctop i * norm (iteratedCovGrad (I := I) g 0 2
             (i + 2) P) ^ 2) +

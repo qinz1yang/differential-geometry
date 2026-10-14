@@ -148,15 +148,13 @@ theorem normalizedUniversalCoverIsometryEquiv_apply (g : SmoothRiemannianMetric 
       (x : Hyperboloid E₃),
       normalizedUniversalCoverIsometryEquiv g hg κ hκ x₀ hsec i x =
         hyperbolicComparison ĝ hĝ UniversalCover.basePoint i x := by
+  intro gN ĝ hĝ i x
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -168,9 +166,8 @@ theorem normalizedUniversalCoverIsometryEquiv_apply (g : SmoothRiemannianMetric 
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i x
-  rfl
+  exact hyperbolicComparisonIsometryEquiv_apply ĝ hĝ UniversalCover.basePoint
+    (normalized_lifted_riemannOp g κ hκ hsec) i x
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

@@ -231,6 +231,24 @@ private theorem directional_density (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       (2 * gramB g U z) * fderiv ℝ (gramB g U) z v) = _
   ring
 
+private theorem scalar_density_derivative
+    (A B C J X Y Z T : ℝ) :
+    (C * (2 * X) + A * (2 * T) - 2 * B * (Y + Z)) / (2 * J) =
+      (C * X + A * T - B * (Y + Z)) / J := by
+  ring
+
+private theorem scalar_correction_difference
+    (B C J T V Jx Jy : ℝ) :
+    ((2 * T) * J - C * Jx) / J ^ 2 - ((T + V) * J - B * Jy) / J ^ 2 =
+      ((T - V) * J - C * Jx + B * Jy) / J ^ 2 := by
+  ring
+
+private theorem scalar_mean_pairing
+    (A B C J X V Z L R S T : ℝ) :
+    C / J * X + A / J * V - (2 * B / J) * Z + L * S + R * T =
+      (C * X + A * V - 2 * B * Z) / J + S * L + T * R := by
+  ring
+
 private theorem meanDensity_normal
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
     (hs : IsOpen s) (hU : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U s)
@@ -263,14 +281,14 @@ private theorem meanDensity_normal
       (diskMapPartial U q 1) (diskMapPartial U q 1)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, g.symm (U z) (P 1)]
     change X + X = 2 * X
-    ring
+    exact (two_mul X).symm
   have hAy : fderiv ℝ (gramA g U) z Complex.I = 2 * Z := by
     change fderiv ℝ (fun q => g.inner (U q)
       (diskMapPartial U q 1) (diskMapPartial U q 1)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, hsym,
       g.symm (U z) (P 1)]
     change Z + Z = 2 * Z
-    ring
+    exact (two_mul Z).symm
   have hBx : fderiv ℝ (gramB g U) z 1 = Y + Z := by
     change fderiv ℝ (fun q => g.inner (U q)
       (diskMapPartial U q 1) (diskMapPartial U q Complex.I)) z _ = _
@@ -285,35 +303,36 @@ private theorem meanDensity_normal
       (diskMapPartial U q Complex.I) (diskMapPartial U q Complex.I)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, g.symm (U z) (P Complex.I)]
     change T + T = 2 * T
-    ring
+    exact (two_mul T).symm
   have hCy : fderiv ℝ (gramC g U) z Complex.I = 2 * Q := by
     change fderiv ℝ (fun q => g.inner (U q)
       (diskMapPartial U q Complex.I) (diskMapPartial U q Complex.I)) z _ = _
     rw [fderiv_diskMapMetricPairing g hs hU hz, g.symm (U z) (P Complex.I)]
     change Q + Q = 2 * Q
-    ring
+    exact (two_mul Q).symm
   have hJx : fderiv ℝ (riemannianAreaDensity g U) z 1 =
       (C * X + A * T - B * (Y + Z)) / J := by
     rw [directional_density g hs hU hz (hi z hz), hAx, hBx, hCx]
     change (C * (2 * X) + A * (2 * T) - 2 * B * (Y + Z)) / (2 * J) = _
-    ring
+    exact scalar_density_derivative A B C J X Y Z T
   have hJy : fderiv ℝ (riemannianAreaDensity g U) z Complex.I =
       (C * Z + A * Q - B * (T + V)) / J := by
     rw [directional_density g hs hU hz (hi z hz), hAy, hBy, hCy]
     change (C * (2 * Z) + A * (2 * Q) - 2 * B * (T + V)) / (2 * J) = _
-    ring
+    exact scalar_density_derivative A B C J Z T V Q
   let Jx := (C * X + A * T - B * (Y + Z)) / J
   let Jy := (C * Z + A * Q - B * (T + V)) / J
   have hL : correctionOne g U z = ((T - V) * J - C * Jx + B * Jy) / J ^ 2 := by
     rw [correctionOne, directional_div dC dJ hJ, directional_div dB dJ hJ,
       hCx, hBy, hJx, hJy]
     change ((2 * T) * J - C * Jx) / J ^ 2 - ((T + V) * J - B * Jy) / J ^ 2 = _
-    ring
+    exact scalar_correction_difference B C J T V Jx Jy
   have hR : correctionI g U z = ((Z - Y) * J - A * Jy + B * Jx) / J ^ 2 := by
     rw [correctionI, directional_div dA dJ hJ, directional_div dB dJ hJ,
       hAy, hBx, hJx, hJy]
     change ((2 * Z) * J - A * Jy) / J ^ 2 - ((Y + Z) * J - B * Jx) / J ^ 2 = _
-    ring
+    rw [add_comm Y Z]
+    exact scalar_correction_difference B A J Z Y Jy Jx
   have hcancel := scalar_normal_cancellation A B C J X Y Z T V Q hJ hJsq
   have h1 : g.inner (U z) (meanDensity g U z) (P 1) = 0 := by
     simp only [meanDensity, map_add, map_sub, map_smul, _root_.add_apply,
@@ -325,7 +344,8 @@ private theorem meanDensity_normal
     calc
       _ = (C * X + A * V - 2 * B * Z) / J +
           A * (((T - V) * J - C * Jx + B * Jy) / J ^ 2) +
-          B * (((Z - Y) * J - A * Jy + B * Jx) / J ^ 2) := by ring
+          B * (((Z - Y) * J - A * Jy + B * Jx) / J ^ 2) :=
+        scalar_mean_pairing A B C J X V Z _ _ A B
       _ = 0 := hcancel.1
   have hI : g.inner (U z) (meanDensity g U z) (P Complex.I) = 0 := by
     simp only [meanDensity, map_add, map_sub, map_smul, _root_.add_apply,
@@ -337,7 +357,8 @@ private theorem meanDensity_normal
     calc
       _ = (C * Y + A * Q - 2 * B * T) / J +
           B * (((T - V) * J - C * Jx + B * Jy) / J ^ 2) +
-          C * (((Z - Y) * J - A * Jy + B * Jx) / J ^ 2) := by ring
+          C * (((Z - Y) * J - A * Jy + B * Jx) / J ^ 2) :=
+        scalar_mean_pairing A B C J Y Q T _ _ B C
       _ = 0 := hcancel.2
   intro v
   have hv : v = v.re • (1 : ℂ) + v.im • Complex.I := by

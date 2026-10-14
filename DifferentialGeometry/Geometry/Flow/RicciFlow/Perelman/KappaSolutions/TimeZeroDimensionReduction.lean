@@ -53,6 +53,102 @@ theorem spatialRescaledPointedSeq_sectional_nonnegative
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M]
 
+private theorem timeZero_surface_product_of_riemannian_line
+    [T2Space (TangentBundle I M)]
+    (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
+    (hdim : Module.finrank ℝ E = 3)
+    (hsec : ∀ q : M, metricRm04At (I := I) g q ∈
+      tensor04SectionalNonnegativeCone (I := I))
+    (p : M) (gamma : ℝ → M) (hgamma0 : gamma 0 = p)
+    (hgammaDist : ∀ s t : ℝ, riemannianEDistOf (I := I) g (gamma s) (gamma t) =
+      ENNReal.ofReal |s - t|) :
+    ∃ b : M → ℝ, ∃ hb : ContMDiff I 𝓘(ℝ, ℝ) ∞ b,
+        b p = 0 ∧ (∀ t : ℝ≥0, b (gamma t) = (t : ℝ)) ∧
+        ∃ p₀ : {q : M // b q = 0},
+          let V := affineFunctionKernel (I := I) b p₀.1
+          let N := {q : M // b q = 0}
+          ∃ cN : ChartedSpace V N,
+            let _ : ChartedSpace V N := cN
+            ∃ sN : IsManifold 𝓘(ℝ, V) ∞ N,
+              let _ : IsManifold 𝓘(ℝ, V) ∞ N := sN
+              let _ : SigmaCompactSpace N :=
+                (isClosed_eq hb.continuous continuous_const).sigmaCompactSpace
+              ConnectedSpace N ∧ DifferentialGeometry.Geometry.IsEmbeddedSlice I 2
+                {q : M | b q = 0} ∧ Module.finrank ℝ V = 2 ∧
+              ∃ gN : SmoothRiemannianMetric 𝓘(ℝ, V) N,
+                RiemannianMetricComplete (I := 𝓘(ℝ, V)) gN ∧
+                (∀ (q : N) (v w : TangentSpace 𝓘(ℝ, V) q),
+                  gN.inner q v w = g.inner q.1
+                    (mfderiv 𝓘(ℝ, V) I (Subtype.val : N → M) q v)
+                    (mfderiv 𝓘(ℝ, V) I (Subtype.val : N → M) q w)) ∧
+                ∃ F : (N × ℝ) ≃ₘ⟮𝓘(ℝ, V).prod 𝓘(ℝ, ℝ), I⟯ M,
+                  (∀ q : N, F (q, 0) = q.1) ∧
+                  (∀ (q : N) (t : ℝ), b (F (q, t)) = t) ∧
+                  (∀ (q : N) (v w : TangentSpace 𝓘(ℝ, V) q) (t a c : ℝ),
+                    g.inner (F (q, t))
+                      (mfderiv (𝓘(ℝ, V).prod 𝓘(ℝ, ℝ)) I F (q, t) (v, a))
+                      (mfderiv (𝓘(ℝ, V).prod 𝓘(ℝ, ℝ)) I F (q, t) (w, c)) =
+                        gN.inner q v w + a * c) := by
+  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
+  let _ : T3Space M := inferInstance
+  let _ : RiemannianBundle (fun q : M => TangentSpace I q) :=
+    ⟨g.toRiemannianMetric⟩
+  let _ : IsContinuousRiemannianBundle E (fun q : M => TangentSpace I q) :=
+    ⟨⟨g.inner, g.contMDiff.continuous, by intro q v w; rfl⟩⟩
+  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+  let _ : CompleteSpace M := hg.complete
+  have hEnorm : IsMetricNorm (I := I) (M := M) g := fun q v =>
+    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g q v
+  let _ : MetricSpace M := riemMetricSpace (I := I) (M := M)
+  let _ : ProperSpace M := properSpace_riemMetric (I := I) hg.complete
+    g hEnorm
+  have hgamma : Isometry gamma := by
+    apply Isometry.of_dist_eq
+    intro s t
+    rw [riemMetric_dist_eq (I := I),
+      ← riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm,
+      hgammaDist, ENNReal.toReal_ofReal (abs_nonneg _), Real.dist_eq]
+  have hRic (q : M) (v : TangentSpace I q) :
+      0 ≤ ricciTensor (I := I) g q v v :=
+    Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec g q (hsec q) v
+  let b : M → ℝ := busemann (fun t : ℝ≥0 => gamma t)
+  obtain ⟨hb, hunit, hH, p₀, hNconnected, hNembedded, _hNrank,
+    hNcomplete, F, hF, _hFinverse, hFmetric⟩ :=
+    timeZero_isometric_product_of_nonnegative_ricci_line g hEnorm hRic hgamma
+  have hray : Isometry (fun t : ℝ≥0 => gamma t) := by
+    apply Isometry.of_dist_eq
+    intro s t
+    exact hgamma.dist_eq s t
+  have hcal (t : ℝ≥0) : b (gamma t) = (t : ℝ) := busemann_ray hray t
+  have hb0 : b p = 0 := by
+    simpa only [NNReal.coe_zero, hgamma0] using hcal 0
+  let N := {q : M // b q = 0}
+  let V := affineFunctionKernel (I := I) b p₀.1
+  let cN := affineZeroLevelChartedSpace (I := I) g hEnorm hb hunit hH p₀
+  let _ : ChartedSpace V N := cN
+  let sN := affineZeroLevel_isManifold (I := I) g hEnorm hb hunit hH p₀
+  let _ : IsManifold 𝓘(ℝ, V) ∞ N := sN
+  let _ : SigmaCompactSpace N :=
+    (isClosed_eq hb.continuous continuous_const).sigmaCompactSpace
+  let gN := affineZeroLevelMetric (I := I) g hEnorm hb hunit hH p₀
+  have hNrank : Module.finrank ℝ V = 2 :=
+    timeZero_busemann_factor_finrank_two g hEnorm hRic hdim hgamma p₀.1
+  have hNembeddedTwo : DifferentialGeometry.Geometry.IsEmbeddedSlice I 2
+      {q : M | b q = 0} := by
+    simpa only [hdim] using hNembedded
+  refine ⟨b, hb, hb0, hcal, p₀, cN, sN,
+    hNconnected, hNembeddedTwo, hNrank, gN, hNcomplete, ?_, F, ?_, ?_, hFmetric⟩
+  · exact affineZeroLevelMetric_inner (I := I) g hEnorm hb hunit hH p₀
+  · intro q
+    rw [hF, affineGradientFlow_zero]
+  · intro q t
+    rw [hF]
+    change busemann (fun s => gamma s)
+      (affineGradientFlow (I := I) g hEnorm (busemann (fun s => gamma s)) q.1 t) = t
+    rw [affineFunction_flow_eq_add (I := I) g hEnorm hb hunit hH]
+    change b q.1 + t = t
+    rw [q.property, zero_add]
+
 theorem timeZero_surface_product_in_rescaled_metricCompactness
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)
     (hdim : Module.finrank ℝ E = 3)
@@ -124,68 +220,12 @@ theorem timeZero_surface_product_in_rescaled_metricCompactness
       (spatialRescaledPointedSeq_sectional_nonnegative g hsec x lam hlam)
   have hLcomplete : RiemannianMetricComplete (I := I) L.metric :=
     ⟨MetricComplete.complete L C.limit_complete⟩
-  let _ : TopologicalSpace.MetrizableSpace L.M := Manifold.metrizableSpace I L.M
-  let _ : T3Space L.M := inferInstance
-  let _ : RiemannianBundle (fun q : L.M => TangentSpace I q) :=
-    ⟨L.metric.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E (fun q : L.M => TangentSpace I q) :=
-    ⟨⟨L.metric.inner, L.metric.contMDiff.continuous, by intro q v w; rfl⟩⟩
-  let _ : EMetricSpace L.M := EMetricSpace.ofRiemannianMetric I L.M
-  let _ : CompleteSpace L.M := hLcomplete.complete
-  have hEnorm : IsMetricNorm (I := I) (M := L.M) L.metric := fun q v =>
-    tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) L.metric q v
-  let _ : MetricSpace L.M := riemMetricSpace (I := I) (M := L.M)
-  let _ : ProperSpace L.M := properSpace_riemMetric (I := I) hLcomplete.complete
-    L.metric hEnorm
   obtain ⟨gamma, _hproperIsometry, hgamma0, hgammaDist⟩ :=
     exists_riemannian_line_in_rescaled_metricCompactness
       g hg hsec p x lam hlam hescape hscaled inp
-  have hgamma : Isometry gamma := by
-    apply Isometry.of_dist_eq
-    intro s t
-    rw [riemMetric_dist_eq (I := I),
-      ← riemannianEDistOf_eq_riemannianEDist (I := I) L.metric hEnorm,
-      hgammaDist, ENNReal.toReal_ofReal (abs_nonneg _), Real.dist_eq]
-  have hRic (q : L.M) (v : TangentSpace I q) :
-      0 ≤ ricciTensor (I := I) L.metric q v v :=
-    Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec L.metric q (hLsec q) v
-  let b : L.M → ℝ := busemann (fun t : ℝ≥0 => gamma t)
-  obtain ⟨hb, hunit, hH, p₀, hNconnected, hNembedded, _hNrank,
-    hNcomplete, F, hF, _hFinverse, hFmetric⟩ :=
-    timeZero_isometric_product_of_nonnegative_ricci_line L.metric hEnorm hRic hgamma
-  have hray : Isometry (fun t : ℝ≥0 => gamma t) := by
-    apply Isometry.of_dist_eq
-    intro s t
-    exact hgamma.dist_eq s t
-  have hcal (t : ℝ≥0) : b (gamma t) = (t : ℝ) := busemann_ray hray t
-  have hb0 : b L.basepoint = 0 := by
-    simpa only [NNReal.coe_zero, hgamma0] using hcal 0
-  let N := {q : L.M // b q = 0}
-  let V := affineFunctionKernel (I := I) b p₀.1
-  let cN := affineZeroLevelChartedSpace (I := I) L.metric hEnorm hb hunit hH p₀
-  let _ : ChartedSpace V N := cN
-  let sN := affineZeroLevel_isManifold (I := I) L.metric hEnorm hb hunit hH p₀
-  let _ : IsManifold 𝓘(ℝ, V) ∞ N := sN
-  let _ : SigmaCompactSpace N :=
-    (isClosed_eq hb.continuous continuous_const).sigmaCompactSpace
-  let gN := affineZeroLevelMetric (I := I) L.metric hEnorm hb hunit hH p₀
-  have hNrank : Module.finrank ℝ V = 2 :=
-    timeZero_busemann_factor_finrank_two L.metric hEnorm hRic hdim hgamma p₀.1
-  have hNembeddedTwo : DifferentialGeometry.Geometry.IsEmbeddedSlice I 2
-      {q : L.M | b q = 0} := by
-    simpa only [hdim] using hNembedded
-  refine ⟨hLsec, gamma, hgamma0, hgammaDist, b, hb, hb0, hcal, p₀, cN, sN,
-    hNconnected, hNembeddedTwo, hNrank, gN, hNcomplete, ?_, F, ?_, ?_, hFmetric⟩
-  · exact affineZeroLevelMetric_inner (I := I) L.metric hEnorm hb hunit hH p₀
-  · intro q
-    rw [hF, affineGradientFlow_zero]
-  · intro q t
-    rw [hF]
-    change busemann (fun s => gamma s)
-      (affineGradientFlow (I := I) L.metric hEnorm (busemann (fun s => gamma s)) q.1 t) = t
-    rw [affineFunction_flow_eq_add (I := I) L.metric hEnorm hb hunit hH]
-    change b q.1 + t = t
-    rw [q.property, zero_add]
+  exact ⟨hLsec, gamma, hgamma0, hgammaDist,
+    timeZero_surface_product_of_riemannian_line L.metric hLcomplete hdim hLsec
+      L.basepoint gamma hgamma0 hgammaDist⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

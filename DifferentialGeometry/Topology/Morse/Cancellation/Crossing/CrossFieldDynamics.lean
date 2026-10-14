@@ -736,7 +736,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
   have hyR : morseNorm n y < R := by
     by_contra hcon
     push Not at hcon
-    nlinarith
+    nlinarith only [hy, hcon, hRpos, hmn]
   have hsplit : morseNorm n y ^ 2 = ‖u₀‖ ^ 2 + ‖v₀‖ ^ 2 :=
     DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart d.hk y
   set ρ := Real.sqrt (2 * morseNorm n y ^ 2) with hρ
@@ -750,7 +750,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
     d.χ.left_inv (d.hsrc z (hz.le.trans hRle))
   have hlevel : ∀ s ≤ 0, f (D.flow s x) < f r := by
     intro s hs
-    have := hlev (-s) (by linarith)
+    have := hlev (-s) (neg_nonneg.2 hs)
     rwa [neg_neg] at this
   have hsc : ∀ s ≤ 0, (∀ s' ∈ Icc s 0, D.flow s' x ∈ O) → ∃ l : ℝ, 0 < l ∧ l ≤ 1 ∧
       d.χ.symm (D.flow s x) = recombine d.hk (l • u₀) (l⁻¹ • v₀) := by
@@ -826,7 +826,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
     rw [hzs] at heq
     rw [heq, DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine,
       DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine] at hf
-    refine ⟨by linarith, ?_⟩
+    refine ⟨by linarith only [hf], ?_⟩
     rw [hzs]
     exact hz
   have hmemK : ∀ s ≤ 0, (∀ s' ∈ Icc s 0, D.flow s' x ∈ O) → D.flow s x ∈ K := by
@@ -846,11 +846,11 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
     rw [← heq] at hz2
     have hnu : ‖l • u₀‖ ^ 2 = l ^ 2 * ‖u₀‖ ^ 2 := by
       rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
-    have hl2 : l ^ 2 ≤ 1 := by nlinarith
+    have hl2 : l ^ 2 ≤ 1 := by nlinarith only [hl0, hl1]
     have hu2 : l ^ 2 * ‖u₀‖ ^ 2 ≤ ‖u₀‖ ^ 2 := by
-      nlinarith [sq_nonneg ‖u₀‖]
+      exact mul_le_of_le_one_left (sq_nonneg ‖u₀‖) hl2
     rw [Real.le_sqrt (ModelField.morseNorm_nonneg z) (by positivity)]
-    nlinarith [sq_nonneg ‖v₀‖]
+    nlinarith only [hz2, hlt, hnu, hu2, hsplit, sq_nonneg ‖v₀‖]
   have hconf : ∀ s ≤ 0, D.flow s x ∈ K := by
     intro s hs
     set Q : Set ℝ := {s | D.flow s x ∈ K} with hQ
@@ -861,19 +861,19 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
       refine ⟨y, ?_, rfl⟩
       change morseNorm n y ≤ ρ
       rw [Real.le_sqrt hmn (by positivity)]
-      nlinarith
+      nlinarith only [sq_nonneg (morseNorm n y)]
     have hsub := Icc_neg_subset_of_isClosed_of_step hQc hQ0 (T := -s) (fun t ht hIcc => by
       have htO : D.flow t x ∈ O := hKO (hIcc ⟨le_rfl, ht.2⟩)
       have hW : {s' | D.flow s' x ∈ O} ∈ 𝓝 t :=
         (hOo.preimage (D.continuous_flow_curve x)).mem_nhds htO
       obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.1 hW
       rw [Real.ball_eq_Ioo] at hball
-      refine mem_of_superset (Ioo_mem_nhdsLT (show t - δ < t by linarith)) fun s' hs' => ?_
-      refine hmemK s' (by linarith [hs'.2, ht.2]) fun s'' hs'' => ?_
+      refine mem_of_superset (Ioo_mem_nhdsLT (sub_lt_self t hδ)) fun s' hs' => ?_
+      refine hmemK s' (hs'.2.le.trans ht.2) fun s'' hs'' => ?_
       rcases le_or_gt t s'' with h | h
       · exact hKO (hIcc ⟨h, hs''.2⟩)
-      · exact hball ⟨by linarith [hs'.1, hs''.1], by linarith⟩)
-    exact hsub ⟨by linarith, hs⟩
+      · exact hball ⟨hs'.1.trans_le hs''.1, h.trans (lt_add_of_pos_right t hδ)⟩)
+    exact hsub ⟨by simp, hs⟩
   have hinO : ∀ s ≤ 0, D.flow s x ∈ O := fun s hs => hKO (hconf s hs)
   set θ₀ : ℝ := (R ^ 2 + d.r₀ ^ 2)⁻¹ with hθ₀
   have hθ₀pos : 0 < θ₀ := by positivity
@@ -918,9 +918,9 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
         have h3 := sq_nonneg ‖negPart d.hk (γ s)‖
         have : 0 ≤ Real.exp (-(2 * θ₀) * s) * ‖negPart d.hk (γ s)‖ ^ 2 *
             (ModelField.theta d.r₀ (γ s) - θ₀) :=
-          mul_nonneg (mul_nonneg h2.le h3) (by linarith)
-        nlinarith
-    have := hmono ⟨le_rfl, by linarith⟩ ⟨by linarith, le_rfl⟩ (by linarith)
+          mul_nonneg (mul_nonneg h2.le h3) (sub_nonneg.2 h1)
+        nlinarith only [this]
+    have := hmono ⟨le_rfl, neg_nonpos.2 hT⟩ ⟨neg_nonpos.2 hT, le_rfl⟩ (neg_nonpos.2 hT)
     simp only [hgdef, mul_zero, Real.exp_zero, one_mul, hγ0] at this
     convert this using 2
     ring_nf
@@ -933,8 +933,8 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
   have hu0pos : 0 < ‖u₀‖ ^ 2 := lt_of_le_of_lt (sq_nonneg _) hlt0
   have hkey : ∀ T, 0 ≤ T → ‖v₀‖ ^ 2 * Real.exp (4 * θ₀ * T) < ‖u₀‖ ^ 2 := by
     intro T hT
-    obtain ⟨l, hl0, -, heq⟩ := hsc (-T) (by linarith) fun s' hs' => hinO s' hs'.2
-    obtain ⟨hlt, -⟩ := hlevl (-T) (by linarith) l hl0 (hinO (-T) (by linarith)) heq
+    obtain ⟨l, hl0, -, heq⟩ := hsc (-T) (neg_nonpos.2 hT) fun s' hs' => hinO s' hs'.2
+    obtain ⟨hlt, -⟩ := hlevl (-T) (neg_nonpos.2 hT) l hl0 (hinO (-T) (neg_nonpos.2 hT)) heq
     have hr := hrate T hT
     have heq' : γ (-T) = recombine d.hk (l • u₀) (l⁻¹ • v₀) := heq
     rw [heq', DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine] at hr
@@ -953,7 +953,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
       have := mul_lt_mul_of_pos_left hlt hl2
       rwa [← mul_assoc, mul_inv_cancel₀ hl2.ne', one_mul] at this
     have hEl : E * l ^ 2 ≤ 1 := by
-      have : E * l ^ 2 * ‖u₀‖ ^ 2 ≤ 1 * ‖u₀‖ ^ 2 := by linarith
+      have : E * l ^ 2 * ‖u₀‖ ^ 2 ≤ 1 * ‖u₀‖ ^ 2 := by linarith only [hr]
       exact le_of_mul_le_mul_right this hu0pos
     rw [hE]
     have h1 : ‖v₀‖ ^ 2 * (E * E) ≤ l ^ 2 * (l ^ 2 * ‖u₀‖ ^ 2) * (E * E) :=
@@ -962,7 +962,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
       ring
     have h3 : (E * l ^ 2) * (E * l ^ 2) ≤ 1 := by
       have h0 : 0 ≤ E * l ^ 2 := by positivity
-      nlinarith
+      nlinarith only [h0, hEl]
     have h4 : ‖v₀‖ ^ 2 * (E * E) < l ^ 2 * (l ^ 2 * ‖u₀‖ ^ 2) * (E * E) :=
       mul_lt_mul_of_pos_right hv (by positivity)
     rw [h2] at h4
@@ -980,7 +980,7 @@ theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
   have h4 := mul_le_mul_of_nonneg_left h2 hv0.le
   have h5 : ‖v₀‖ ^ 2 * (4 * θ₀ * T + 1) = ‖u₀‖ ^ 2 + ‖v₀‖ ^ 2 := by
     rw [← h3]; ring
-  linarith
+  linarith only [h1, h4, h5, hv0]
 
 theorem model_flow_scaling (D : GradientLikeStrip I f a b crit) {r : M} (hr : r ∈ crit)
     {y : Fin n → ℝ} (hy : morseNorm n y < D.rm r hr) {t : ℝ}

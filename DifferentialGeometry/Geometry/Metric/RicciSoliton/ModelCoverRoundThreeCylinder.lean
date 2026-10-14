@@ -97,15 +97,17 @@ theorem exists_coveringDeckGroup_apply_eq_of_solitonModelCovering_roundThreeCyli
       roundThreeCylinderShrinkerMetric.inner y (L u) (L v) =
         roundThreeCylinderShrinkerMetric.inner x u v := by
     intro u v
-    rw [solitonModelCovering_metric hcover, solitonModelCovering_metric hcover]
-    have heval : g.inner (p y) (D y (L u)) (D y (L v)) =
-        g.inner (p x) (Dy (L u)) (Dy (L v)) :=
-      tangent_cast_equiv_inner g hxy.symm (D y) (L u) (L v)
-    change g.inner (p y) (D y (L u)) (D y (L v)) = _
-    have hu : Dy (L u) = D x u := Dy.apply_symm_apply _
-    have hv : Dy (L v) = D x v := Dy.apply_symm_apply _
-    rw [heval, hu, hv]
-    rfl
+    calc
+      roundThreeCylinderShrinkerMetric.inner y (L u) (L v) =
+          g.inner (p y) (D y (L u)) (D y (L v)) :=
+        solitonModelCovering_metric hcover y (L u) (L v)
+      _ = g.inner (p x) (Dy (L u)) (Dy (L v)) :=
+        tangent_cast_equiv_inner g hxy.symm (D y) (L u) (L v)
+      _ = g.inner (p x) (D x u) (D x v) :=
+        congrArg₂ (fun a b : TangentSpace I (p x) => g.inner (p x) a b)
+          (Dy.apply_symm_apply (D x u)) (Dy.apply_symm_apply (D x v))
+      _ = roundThreeCylinderShrinkerMetric.inner x u v :=
+        (solitonModelCovering_metric hcover x u v).symm
   have hsnd : ∀ u v, (L u).2 * (L v).2 = u.2 * v.2 := by
     intro u v
     have hx := solitonModelCovering_cylinder_hessian hcover x u v
@@ -115,7 +117,7 @@ theorem exists_coveringDeckGroup_apply_eq_of_solitonModelCovering_roundThreeCyli
     erw [hD, hD, ← hxy] at hy
     change (1 / 2 : Real) * (u.2 * v.2) =
       Operator.hessFun (I := I) g f (p x) (D x u) (D x v) at hx
-    linarith [hx, hy]
+    exact (mul_left_cancel₀ (by norm_num : (1 / 2 : Real) ≠ 0)) (hy.trans hx.symm)
   obtain ⟨Φ, hΦ, hdΦ, hΦmetric⟩ := exists_diffeomorph_of_round_cylinder_tangent_isometry_preserving_vertical
     2 (by norm_num) x y L (by
       simpa only [← roundThreeCylinderShrinkerMetric_eq_product] using hL) hsnd

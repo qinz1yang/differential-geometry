@@ -248,8 +248,11 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
     simpa only [Subgroup.coe_pow] using h
   have hγperiod : Function.Periodic γ (2 * |τ|) :=
     periodic_projected_half_ray F y ξ ((a : ProjectiveOrthogonalGroup.PO 3 1) ^ 2) τ hshift hproj_sq
-  have hTpos : 0 < 2 * |τ| := mul_pos (by norm_num) (abs_pos.mpr hτ)
-  have hTbound : 2 * |τ| ≤ 4 * r := by linarith
+  have hTpos : 0 < 2 * |τ| := mul_pos two_pos (abs_pos.mpr hτ)
+  have hTbound : 2 * |τ| ≤ 4 * r := by
+    calc
+      2 * |τ| ≤ 2 * (2 * r) := mul_le_mul_of_nonneg_left hτbound (le_of_lt two_pos)
+      _ = 4 * r := by ring
   have hball : F '' Metric.ball y (2 * r) = riemannianBallOf g (F y) (4 * r) := by
     have hb := image_ball_normalizedUniversalCoverProjection_original_metric
       g hg (-1 / 4) quarter_negative x₀ hsec i y (4 * r)

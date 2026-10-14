@@ -698,18 +698,16 @@ theorem centerOfMass_normalChartCenterOfMassEquationWithBranch_eq_zero_of_normal
           continuous_const) continuous_const
     have hsmooth : ContMDiffOn I 𝓘(Real) ∞
         (CenterOfMass.halfSqDist (points i)) S := by
-      simpa only [S] using
-        IsNormalDiag.halfSqDist_contMDiffOn (I := I) hb k hcomplete hconn x hq he hf
+      exact IsNormalDiag.halfSqDist_contMDiffOn (I := I) hb k hcomplete hconn x hq he hf
           hρ hρq hρmetric hρexp
     have hcS : c ∈ S := by
-      with_unfolding_all exact hpairs i
+      exact hpairs i
     exact (hsmooth.contMDiffAt (hSopen.mem_nhds hcS)).mdifferentiableAt (by simp)
   have hgrad (i : ι) :
       gradientFun (I := I) (X.obj k).metric
           (CenterOfMass.halfSqDist (points i)) c =
         -(show TangentSpace I c from (B.inv (c, points i)).snd) := by
-    simpa only [B] using
-      IsNormalDiag.grad_half_inv (I := I) hb k hcomplete hconn x hq he hf
+    exact IsNormalDiag.grad_half_inv (I := I) hb k hcomplete hconn x hq he hf
         hρ hρq hρmetric hρexp (hpairs i)
   have hbook : ∑ i : ι, mu i •
       (show TangentSpace I c from (B.inv (c, points i)).snd) = 0 :=

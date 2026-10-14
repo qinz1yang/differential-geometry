@@ -143,22 +143,26 @@ theorem diskMapTension_eq_zero_of_shifted_chart_weak_divergence
   have hR : 0 < R := half_pos hr
   have hball : closedBall (0 : V) R ⊆ ball 0 r := closedBall_subset_ball (half_lt_self hr)
   have hsub : ball (0 : V) R ⊆ ball 0 r := ball_subset_closedBall.trans hball
+  have hZcomponent (k : Fin (Module.finrank ℝ E)) :
+      ContDiffOn ℝ 2 (fun x => Z x k) (ball (0 : V) r) :=
+    (contDiff_piLp_apply (p := 2) (i := k)).comp_contDiffOn hZ2
   let D (k : Fin (Module.finrank ℝ E)) (x : V) :=
     DeGiorgi.smoothGradField (fun y => Z y k) x
   have hDae (k : Fin (Module.finrank ℝ E)) :
       (hz k).weakGrad =ᵐ[volume.restrict (ball (0 : V) R)] D k :=
     (hz k).weakGrad_ae_eq_smoothGradField_on_ball (by norm_num) isOpen_ball
-      ((contDiff_piLp_apply (p := 2) (i := k)).comp_contDiffOn
-        (hZ2.of_le (by norm_num))) hball
+      ((hZcomponent k).of_le (by decide)) hball
   have hcolumn (k : Fin (Module.finrank ℝ E)) (x : V) (hx : x ∈ ball (0 : V) R) (j : Fin 2) :
       D k x j = (fderiv ℝ Z x (EuclideanSpace.single j 1)) k := by
     let L : H →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin (Module.finrank ℝ E) => ℝ) k
     have hh := L.hasFDerivAt.comp x
       ((hZ2.contDiffAt (isOpen_ball.mem_nhds (hsub hx))).differentiableAt
-        (by norm_num)).hasFDerivAt
+        (by decide)).hasFDerivAt
     change fderiv ℝ (L ∘ Z) x (EuclideanSpace.single j 1) = _
     rw [hh.fderiv]
     rfl
+  have hZderiv : ContinuousOn (fderiv ℝ Z) (ball (0 : V) R) :=
+    (hZ2.mono hsub).continuousOn_fderiv_of_isOpen isOpen_ball (by decide)
   let Γ (k a c : Fin (Module.finrank ℝ E)) (y : H) :=
     chartChristoffel g p a c k ((toEuclidean (E := E)).symm y)
   let Fk (k : Fin (Module.finrank ℝ E)) (x : V) :=
@@ -166,10 +170,17 @@ theorem diskMapTension_eq_zero_of_shifted_chart_weak_divergence
   have hFk (k : Fin (Module.finrank ℝ E)) : ContinuousOn (Fk k) (ball (0 : V) R) := by
     have hDcont (a : Fin (Module.finrank ℝ E)) (j : Fin 2) :
         ContinuousOn (fun x => D a x j) (ball (0 : V) R) := by
-      have ha : ContDiffOn ℝ 2 (fun x => Z x a) (ball (0 : V) R) :=
-        (contDiff_piLp_apply (p := 2) (i := a)).comp_contDiffOn (hZ2.mono hsub)
-      exact (ha.continuousOn_fderiv_of_isOpen isOpen_ball (by norm_num)).clm_apply
-        continuousOn_const
+      have hproj : Continuous (fun v : H => v a) :=
+        (show ContDiff ℝ 2 (fun v : H => v a) from
+          contDiff_piLp_apply (p := 2) (i := a)).continuous
+      have hcont : ContinuousOn
+          (fun x => (fderiv ℝ Z x (EuclideanSpace.single j 1)) a) (ball (0 : V) R) :=
+        hproj.comp_continuousOn (hZderiv.clm_apply continuousOn_const)
+      apply hcont.congr
+      intro x hx
+      first
+      | exact hcolumn a x hx j
+      | exact (hcolumn a x hx j).symm
     have hΓ (a c : Fin (Module.finrank ℝ E)) :
         ContinuousOn (fun x => Γ k a c (Z x)) (ball (0 : V) R) := by
       have hg := (chartChristoffel_contDiffOn_interior g p a c k).continuousOn
@@ -192,7 +203,7 @@ theorem diskMapTension_eq_zero_of_shifted_chart_weak_divergence
       EqOn (Laplacian.laplacian (fun x => Z x k)) (Fk k) (ball (0 : V) R) :=
     laplacian_eq_of_contDiffOn_of_memW1p_hasWeakDiv isOpen_ball (by norm_num)
       ((hz k).restrict isOpen_ball hsub)
-      ((contDiff_piLp_apply (p := 2) (i := k)).comp_contDiffOn (hZ2.mono hsub))
+      ((hZcomponent k).mono hsub)
       (hFk k) (hdiv k)
   have hcenter : (0 : V) ∈ ball (0 : V) R := mem_ball_self hR
   have hZ0 : Z 0 = X b := by simp only [Z, X, map_zero, add_zero]

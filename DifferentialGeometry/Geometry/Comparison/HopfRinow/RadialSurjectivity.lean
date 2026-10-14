@@ -552,6 +552,145 @@ private lemma globalize_geo_seg
   change γ (rho s) = γ s
   rw [hrho_id s ⟨hs.1.le, hs.2.le⟩]
 
+omit [NeZero (Module.finrank ℝ E)]
+    [RiemannianBundle (fun x : M => TangentSpace I x)] [T2Space M]
+    [SigmaCompactSpace M] [PseudoEMetricSpace M] [T2Space (TangentBundle I M)]
+    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+    [IsRiemannianManifold I M] [ConnectedSpace M] [CompleteSpace M] in
+private lemma unit_speed_on_segment
+    (g : SmoothRiemannianMetric I M)
+    {γ : ℝ → M} {J : Set ℝ} {r : ℝ} {p : M} {u : TangentSpace I p}
+    (hJopen : IsOpen J) (hsegJ : Set.Icc (0 : ℝ) r ⊆ J)
+    (hγgeo : IsGeodesicOn (I := I) g γ J)
+    (hγsmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ γ J)
+    (hγzero : γ 0 = p)
+    (hγderiv : mfderiv (modelWithCornersSelf ℝ ℝ) I γ 0 (1 : ℝ) = u)
+    (hu : g.inner p u u = 1) :
+    ∀ t ∈ Set.Icc (0 : ℝ) r,
+      g.inner (γ t) (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1)
+        (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1) = 1 := by
+  intro t ht
+  have hsub : Set.Icc (min 0 t) (max 0 t) ⊆ J := by
+    simpa only [min_eq_left ht.1, max_eq_right ht.1] using
+      (Set.Icc_subset_Icc le_rfl ht.2).trans hsegJ
+  have hconst := HopfRinow.isGeodesicOn_speedSq_const (I := I) g hJopen hγgeo
+    (hγsmooth.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))) hsub
+  rw [← hconst]
+  calc
+    g.inner (γ 0) (mfderiv (modelWithCornersSelf ℝ ℝ) I γ 0 1)
+        (mfderiv (modelWithCornersSelf ℝ ℝ) I γ 0 1) = g.inner (γ 0) u u :=
+      congrArg (fun v : TangentSpace I (γ 0) => g.inner (γ 0) v v) hγderiv
+    _ = g.inner p u u := by rw [hγzero]
+    _ = 1 := hu
+
+omit [ConnectedSpace M] [CompleteSpace M] in
+private lemma continue_of_broken_minimizer
+    (g : SmoothRiemannianMetric I M)
+    (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    {γ σ : ℝ → M} {J Jσ : Set ℝ} {r t₀ δ : ℝ}
+    (hr_pos : 0 < r) (ht₀pos : 0 < t₀) (hδpos : 0 < δ)
+    (ht₀Icc : t₀ ∈ Set.Icc (0 : ℝ) r) (hδr : t₀ + δ ≤ r)
+    (hJopen : IsOpen J) (hJconn : IsPreconnected J)
+    (hsegJ : Set.Icc (0 : ℝ) r ⊆ J)
+    (hγgeo : IsGeodesicOn (I := I) g γ J) (hγcont : ContinuousOn γ J)
+    (hγsmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ γ J)
+    (hγunit : ∀ t ∈ Set.Icc (0 : ℝ) r,
+      g.inner (γ t) (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1)
+        (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1) = 1)
+    (hJσopen : IsOpen Jσ) (hJσconn : IsPreconnected Jσ)
+    (hsegJσ : Set.Icc (0 : ℝ) δ ⊆ Jσ)
+    (hσgeo : IsGeodesicOn (I := I) g σ Jσ) (hσcont : ContinuousOn σ Jσ)
+    (hσsmooth : ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ Jσ)
+    (hσunit : ∀ t ∈ Set.Icc (0 : ℝ) δ,
+      g.inner (σ t) (mfderiv (modelWithCornersSelf ℝ ℝ) I σ t 1)
+        (mfderiv (modelWithCornersSelf ℝ ℝ) I σ t 1) = 1)
+    (hjunc : γ t₀ = σ 0)
+    (hmin : riemannianEDist I (γ 0) (σ δ) = ENNReal.ofReal (t₀ + δ)) :
+    γ (t₀ + δ) = σ δ := by
+  obtain ⟨γg, hγgSmooth, hγgerm⟩ :=
+    globalize_geo_seg (I := I) hr_pos hJopen hsegJ hγsmooth
+  obtain ⟨σg, hσgSmooth, hσgerm⟩ :=
+    globalize_geo_seg (I := I) hδpos hJσopen hsegJσ hσsmooth
+  have hγgGeo : IsGeodesicOn (I := I) g γg (Set.Icc 0 t₀) := by
+    intro t ht
+    have ht' : t ∈ Set.Icc (0 : ℝ) r := ⟨ht.1, ht.2.trans ht₀Icc.2⟩
+    have heq := hγgerm t ht'
+    exact HasGeodesicEquationAt.congr_of_eventuallyEq_at (I := I) (g := g)
+      heq.eq_of_nhds heq (hγgeo t (hsegJ ht'))
+  have hσgGeo : IsGeodesicOn (I := I) g σg (Set.Icc 0 δ) := by
+    intro t ht
+    have heq := hσgerm t ht
+    exact HasGeodesicEquationAt.congr_of_eventuallyEq_at (I := I) (g := g)
+      heq.eq_of_nhds heq (hσgeo t (hsegJσ ht))
+  have hγgUnit : ∀ t ∈ Set.Icc (0 : ℝ) t₀,
+      g.inner (γg t) (mfderiv (modelWithCornersSelf ℝ ℝ) I γg t 1)
+        (mfderiv (modelWithCornersSelf ℝ ℝ) I γg t 1) = 1 := by
+    intro t ht
+    have ht' : t ∈ Set.Icc (0 : ℝ) r := ⟨ht.1, ht.2.trans ht₀Icc.2⟩
+    have heq := hγgerm t ht'
+    rw [heq.eq_of_nhds, heq.mfderiv_eq]
+    exact hγunit t ht'
+  have hσgUnit : ∀ t ∈ Set.Icc (0 : ℝ) δ,
+      g.inner (σg t) (mfderiv (modelWithCornersSelf ℝ ℝ) I σg t 1)
+        (mfderiv (modelWithCornersSelf ℝ ℝ) I σg t 1) = 1 := by
+    intro t ht
+    have heq := hσgerm t ht
+    rw [heq.eq_of_nhds, heq.mfderiv_eq]
+    exact hσunit t ht
+  have hjuncg : γg t₀ = σg 0 := by
+    rw [(hγgerm t₀ ht₀Icc).eq_of_nhds,
+      (hσgerm 0 ⟨le_rfl, hδpos.le⟩).eq_of_nhds, hjunc]
+  have hming : riemannianEDist I (γg 0) (σg δ) =
+      ENNReal.ofReal (t₀ + δ) := by
+    rw [(hγgerm 0 ⟨le_rfl, hr_pos.le⟩).eq_of_nhds,
+      (hσgerm δ ⟨hδpos.le, le_rfl⟩).eq_of_nhds]
+    exact hmin
+  have hvmatchg := Exponential.broken_minimizer_velocity_match (I := I) g hEnorm
+    ht₀pos hδpos hγgGeo hσgGeo hγgSmooth hσgSmooth
+    hγgUnit hσgUnit hjuncg hming
+  have hvmatch : mfderiv (modelWithCornersSelf ℝ ℝ) I γ t₀ (1 : ℝ) =
+      mfderiv (modelWithCornersSelf ℝ ℝ) I σ 0 (1 : ℝ) := by
+    have hγderiv := congrArg (fun A : ℝ →L[ℝ] E => A 1)
+      ((hγgerm t₀ ht₀Icc).mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
+    have hσderiv := congrArg (fun A : ℝ →L[ℝ] E => A 1)
+      ((hσgerm 0 ⟨le_rfl, hδpos.le⟩).mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
+    exact hγderiv.symm.trans (hvmatchg.trans hσderiv)
+  have hγlift := Geodesic.isMIntegralCurveOn_velocityLift (I := I) g hJopen hγgeo hγcont
+  have hσlift := Geodesic.isMIntegralCurveOn_velocityLift (I := I) g hJσopen hσgeo hσcont
+  let Jshift : Set ℝ := {s : ℝ | s + t₀ ∈ J}
+  let K : Set ℝ := Jshift ∩ Jσ
+  have hJshiftOpen : IsOpen Jshift :=
+    hJopen.preimage (continuous_id.add continuous_const)
+  have hJshiftConn : IsPreconnected Jshift :=
+    (hJconn.ordConnected.preimage_mono (f := fun s : ℝ => s + t₀)
+      (fun _ _ hst => by linarith)).isPreconnected
+  have hKopen : IsOpen K := hJshiftOpen.inter hJσopen
+  have hKconn : IsPreconnected K :=
+    (hJshiftConn.ordConnected.inter hJσconn.ordConnected).isPreconnected
+  have h0K : (0 : ℝ) ∈ K := by
+    refine ⟨?_, hsegJσ ⟨le_rfl, hδpos.le⟩⟩
+    change 0 + t₀ ∈ J
+    simpa only [zero_add] using hsegJ ht₀Icc
+  have hδK : δ ∈ K := by
+    refine ⟨?_, hsegJσ ⟨hδpos.le, le_rfl⟩⟩
+    change δ + t₀ ∈ J
+    apply hsegJ
+    exact ⟨add_nonneg hδpos.le ht₀Icc.1, (add_comm δ t₀).trans_le hδr⟩
+  have hLift0 :
+      (velocityLift (I := I) γ ∘ fun s : ℝ => s + t₀) 0 =
+        velocityLift (I := I) σ 0 := by
+    simp only [Function.comp_apply, zero_add]
+    apply TotalSpace.ext
+    · exact hjunc
+    · apply heq_of_eq
+      exact hvmatch
+  have hliftEq := Geodesic.integralCurve_eqOn (I := I) g hKopen hKconn h0K
+    ((hγlift.comp_add t₀).mono inter_subset_left)
+    (hσlift.mono inter_subset_right) hLift0
+  have hprojEq := congrArg (fun z : TangentBundle I M => z.proj) (hliftEq hδK)
+  simp only [Function.comp_apply, velocityLift_proj] at hprojEq
+  exact (congrArg γ (add_comm t₀ δ)).trans hprojEq
+
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
@@ -609,20 +748,8 @@ theorem minExp_of_cptBall
     have hγunit : ∀ t ∈ Set.Icc (0 : ℝ) r,
         g.inner (γ t) (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1)
           (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1) = 1 := by
-      intro t ht
-      have hsub : Set.Icc (min 0 t) (max 0 t) ⊆ J := by
-        simpa [min_eq_left ht.1, max_eq_right ht.1] using
-          (Set.Icc_subset_Icc le_rfl ht.2).trans hsegJ
-      have hconst := HopfRinow.isGeodesicOn_speedSq_const (I := I) g hJopen hγgeo
-        (hγsmooth.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))) hsub
-      rw [← hconst]
-      subst p
-      calc
-        g.inner (γ 0) (mfderiv (modelWithCornersSelf ℝ ℝ) I γ 0 1)
-            (mfderiv (modelWithCornersSelf ℝ ℝ) I γ 0 1) =
-            g.inner (γ 0) u u :=
-          congrArg (fun v : TangentSpace I (γ 0) => g.inner (γ 0) v v) hγderiv
-        _ = 1 := hu
+      exact unit_speed_on_segment (I := I) g hJopen hsegJ hγgeo hγsmooth
+        hγzero hγderiv hu
     let A : Set ℝ := {t : ℝ | t ∈ Set.Icc (0 : ℝ) r ∧
       riemannianEDist I (γ t) q = ENNReal.ofReal (r - t)}
     have hAclosed : IsClosed A := by
@@ -743,20 +870,8 @@ theorem minExp_of_cptBall
       have hσunit : ∀ t ∈ Set.Icc (0 : ℝ) δ',
           g.inner (σ t) (mfderiv (modelWithCornersSelf ℝ ℝ) I σ t 1)
             (mfderiv (modelWithCornersSelf ℝ ℝ) I σ t 1) = 1 := by
-        intro t ht
-        have hsub : Set.Icc (min 0 t) (max 0 t) ⊆ Jσ := by
-          simpa [min_eq_left ht.1, max_eq_right ht.1] using
-            (Set.Icc_subset_Icc le_rfl ht.2).trans hsegJσ
-        have hconst := HopfRinow.isGeodesicOn_speedSq_const (I := I) g hJσopen hσgeo
-          (hσsmooth.of_le (by exact_mod_cast (le_top : (1 : ℕ∞) ≤ ⊤))) hsub
-        rw [← hconst]
-        calc
-          g.inner (σ 0) (mfderiv (modelWithCornersSelf ℝ ℝ) I σ 0 1)
-              (mfderiv (modelWithCornersSelf ℝ ℝ) I σ 0 1) =
-              g.inner (σ 0) w₂ w₂ :=
-            congrArg (fun v : TangentSpace I (σ 0) => g.inner (σ 0) v v) hσderiv
-          _ = g.inner c w₂ w₂ := by rw [hσzero]
-          _ = 1 := hw₂
+        exact unit_speed_on_segment (I := I) g hJσopen hsegJσ hσgeo hσsmooth
+          hσzero hσderiv hw₂
       have hpy₁_le : riemannianEDist I p y₁ ≤ ENNReal.ofReal (t₀ + δ') := by
         calc
           riemannianEDist I p y₁ ≤ riemannianEDist I p c + riemannianEDist I c y₁ :=
@@ -781,95 +896,20 @@ theorem minExp_of_cptBall
         le_antisymm hpy₁_le hpy₁_ge
       have hσδ' : σ δ' = y₁ :=
         (hσend (hsegJσ ⟨hδ'pos.le, le_rfl⟩)).trans hy₁.symm
-      obtain ⟨γg, hγgSmooth, hγgerm⟩ :=
-        globalize_geo_seg (I := I) hr_pos hJopen hsegJ hγsmooth
-      obtain ⟨σg, hσgSmooth, hσgerm⟩ :=
-        globalize_geo_seg (I := I) hδ'pos hJσopen hsegJσ hσsmooth
-      have hγgGeo : IsGeodesicOn (I := I) g γg (Set.Icc 0 t₀) := by
-        intro t ht
-        have ht' : t ∈ Set.Icc (0 : ℝ) r := ⟨ht.1, ht.2.trans ht₀Icc.2⟩
-        have heq := hγgerm t ht'
-        exact HasGeodesicEquationAt.congr_of_eventuallyEq_at (I := I) (g := g)
-          heq.eq_of_nhds heq (hγgeo t (hsegJ ht'))
-      have hσgGeo : IsGeodesicOn (I := I) g σg (Set.Icc 0 δ') := by
-        intro t ht
-        have heq := hσgerm t ht
-        exact HasGeodesicEquationAt.congr_of_eventuallyEq_at (I := I) (g := g)
-          heq.eq_of_nhds heq (hσgeo t (hsegJσ ht))
-      have hγgUnit : ∀ t ∈ Set.Icc (0 : ℝ) t₀,
-          g.inner (γg t) (mfderiv (modelWithCornersSelf ℝ ℝ) I γg t 1)
-            (mfderiv (modelWithCornersSelf ℝ ℝ) I γg t 1) = 1 := by
-        intro t ht
-        have ht' : t ∈ Set.Icc (0 : ℝ) r := ⟨ht.1, ht.2.trans ht₀Icc.2⟩
-        have heq := hγgerm t ht'
-        rw [heq.eq_of_nhds, heq.mfderiv_eq]
-        exact hγunit t ht'
-      have hσgUnit : ∀ t ∈ Set.Icc (0 : ℝ) δ',
-          g.inner (σg t) (mfderiv (modelWithCornersSelf ℝ ℝ) I σg t 1)
-            (mfderiv (modelWithCornersSelf ℝ ℝ) I σg t 1) = 1 := by
-        intro t ht
-        have heq := hσgerm t ht
-        rw [heq.eq_of_nhds, heq.mfderiv_eq]
-        exact hσunit t ht
-      have hjuncg : γg t₀ = σg 0 := by
-        rw [(hγgerm t₀ ht₀Icc).eq_of_nhds,
-          (hσgerm 0 ⟨le_rfl, hδ'pos.le⟩).eq_of_nhds, hσzero]
-      have hming : riemannianEDist I (γg 0) (σg δ') =
-          ENNReal.ofReal (t₀ + δ') := by
-        rw [(hγgerm 0 ⟨le_rfl, hr_pos.le⟩).eq_of_nhds,
-          (hσgerm δ' ⟨hδ'pos.le, le_rfl⟩).eq_of_nhds,
-          hγzero, hσδ']
-        exact hpy₁
-      have hvmatchg := Exponential.broken_minimizer_velocity_match (I := I) g hEnorm
-        ht₀pos hδ'pos hγgGeo hσgGeo hγgSmooth hσgSmooth
-        hγgUnit hσgUnit hjuncg hming
-      have hvmatch : mfderiv (modelWithCornersSelf ℝ ℝ) I γ t₀ (1 : ℝ) =
-          mfderiv (modelWithCornersSelf ℝ ℝ) I σ 0 (1 : ℝ) := by
-        have hγderiv := congrArg (fun A : ℝ →L[ℝ] E => A 1)
-          ((hγgerm t₀ ht₀Icc).mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
-        have hσderiv := congrArg (fun A : ℝ →L[ℝ] E => A 1)
-          ((hσgerm 0 ⟨le_rfl, hδ'pos.le⟩).mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
-        exact hγderiv.symm.trans (hvmatchg.trans hσderiv)
-      have hγlift := Geodesic.isMIntegralCurveOn_velocityLift (I := I) g hJopen hγgeo hγcont
-      have hσlift := Geodesic.isMIntegralCurveOn_velocityLift (I := I) g hJσopen hσgeo hσcont
-      let Jshift : Set ℝ := {s : ℝ | s + t₀ ∈ J}
-      let K : Set ℝ := Jshift ∩ Jσ
-      have hJshiftOpen : IsOpen Jshift :=
-        hJopen.preimage (continuous_id.add continuous_const)
-      have hJshiftConn : IsPreconnected Jshift :=
-        (hJconn.ordConnected.preimage_mono (f := fun s : ℝ => s + t₀)
-          (fun _ _ hst => by linarith)).isPreconnected
-      have hKopen : IsOpen K := hJshiftOpen.inter hJσopen
-      have hKconn : IsPreconnected K :=
-        (hJshiftConn.ordConnected.inter hJσconn.ordConnected).isPreconnected
-      have h0K : (0 : ℝ) ∈ K := by
-        refine ⟨?_, h0Jσ⟩
-        change 0 + t₀ ∈ J
-        simpa using hsegJ ht₀Icc
-      have hδ'K : δ' ∈ K := by
-        refine ⟨?_, hsegJσ ⟨hδ'pos.le, le_rfl⟩⟩
-        change δ' + t₀ ∈ J
-        apply hsegJ
-        constructor
-        · positivity
-        · rw [add_comm]
+      have hcontinue : γ (t₀ + δ') = y₁ := by
+        have hδ'r : t₀ + δ' ≤ r := by
           dsimp only [ρc] at hδ'ρc
           linarith
-      have hLift0 :
-          (velocityLift (I := I) γ ∘ fun s : ℝ => s + t₀) 0 =
-            velocityLift (I := I) σ 0 := by
-        simp only [Function.comp_apply, zero_add]
-        apply TotalSpace.ext
-        · exact hσzero.symm
-        · apply heq_of_eq
-          exact hvmatch
-      have hliftEq := Geodesic.integralCurve_eqOn (I := I) g hKopen hKconn h0K
-        ((hγlift.comp_add t₀).mono inter_subset_left)
-        (hσlift.mono inter_subset_right) hLift0
-      have hcontinue : γ (t₀ + δ') = y₁ := by
-        have hprojEq := congrArg (fun z : TangentBundle I M => z.proj) (hliftEq hδ'K)
-        simp only [Function.comp_apply, velocityLift_proj] at hprojEq
-        rw [add_comm, hprojEq, hσδ']
+        have hjunc : γ t₀ = σ 0 := hσzero.symm
+        have hmin : riemannianEDist I (γ 0) (σ δ') =
+            ENNReal.ofReal (t₀ + δ') := by
+          rw [hγzero, hσδ']
+          exact hpy₁
+        exact (continue_of_broken_minimizer (I := I) g hEnorm
+          hr_pos ht₀pos hδ'pos ht₀Icc hδ'r
+          hJopen hJconn hsegJ hγgeo hγcont hγsmooth hγunit
+          hJσopen hJσconn hsegJσ hσgeo hσcont hσsmooth hσunit
+          hjunc hmin).trans hσδ'
       have hnewA : t₀ + δ' ∈ A := by
         have hnewIcc : t₀ + δ' ∈ Set.Icc (0 : ℝ) r := by
           constructor

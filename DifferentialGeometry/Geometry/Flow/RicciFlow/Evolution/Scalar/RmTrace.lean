@@ -174,6 +174,73 @@ theorem scalarTrace_inverseMetricEvolutionTerm_eq_two_ricciNormSq
           raisedRicciCompInFrame (I := I) S gInv frame t x i j) := by
           simp [Finset.mul_sum]
 
+private theorem scalarTrace_ricciQuadraticTerm_sum_eq
+    (g r : Idx → Idx → Real)
+    (hInvSym : ∀ i j, g i j = g j i)
+    (hRicSym : ∀ i j, r i j = r j i) :
+    (∑ i : Idx, ∑ j : Idx,
+      g i j * (∑ k : Idx, (∑ a : Idx, g k a * r i a) * r k j)) =
+      ∑ i : Idx, ∑ a : Idx,
+        r i a * (∑ j : Idx, ∑ k : Idx, g i j * g a k * r j k) := by
+  classical
+  calc
+    (∑ i : Idx, ∑ j : Idx,
+      g i j *
+        (∑ k : Idx,
+          (∑ a : Idx,
+            g k a * r i a) *
+          r k j))
+        =
+      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ a : Idx,
+        g i j * g k a *
+          r i a *
+          r k j := by
+          simp [Finset.mul_sum, Finset.sum_mul, mul_assoc]
+    _ =
+      ∑ i : Idx, ∑ a : Idx, ∑ j : Idx, ∑ k : Idx,
+        g i j * g k a *
+          r i a *
+          r k j := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          calc
+            (∑ j : Idx, ∑ k : Idx, ∑ a : Idx,
+              g i j * g k a *
+                r i a *
+                r k j)
+                =
+              ∑ j : Idx, ∑ a : Idx, ∑ k : Idx,
+                g i j * g k a *
+                  r i a *
+                  r k j := by
+                  refine Finset.sum_congr rfl fun j _ => ?_
+                  rw [Finset.sum_comm]
+            _ =
+              ∑ a : Idx, ∑ j : Idx, ∑ k : Idx,
+                g i j * g k a *
+                  r i a *
+                  r k j := by
+                  rw [Finset.sum_comm]
+    _ =
+      ∑ i : Idx, ∑ a : Idx, ∑ j : Idx, ∑ k : Idx,
+        r i a *
+          g i j * g a k *
+          r j k := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          refine Finset.sum_congr rfl fun a _ => ?_
+          refine Finset.sum_congr rfl fun j _ => ?_
+          refine Finset.sum_congr rfl fun k _ => ?_
+          rw [hInvSym k a, hRicSym k j]
+          ring
+    _ =
+      ∑ i : Idx, ∑ a : Idx,
+        r i a *
+          (∑ j : Idx, ∑ k : Idx,
+            g i j * g a k *
+              r j k) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          refine Finset.sum_congr rfl fun a _ => ?_
+          simp [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTrace_ricciQuadraticTerm_eq_ricciNormSq_of_symm
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -189,67 +256,9 @@ theorem scalarTrace_ricciQuadraticTerm_eq_ricciNormSq_of_symm
       gInv t x i j *
         ricciQuadraticCompInFrame (I := I) S gInv frame t x i j) =
       ricciNormSqInFrame (I := I) S gInv frame t x := by
-  classical
-  unfold ricciQuadraticCompInFrame ricciOneUpCompInFrame
-    ricciNormSqInFrame DifferentialGeometry.Geometry.Curvature.ricciNormSqInFrame
-    DifferentialGeometry.Geometry.Curvature.raisedRicciComponentsInFrame ricciTwoTensorField
-  calc
-    (∑ i : Idx, ∑ j : Idx,
-      gInv t x i j *
-        (∑ k : Idx,
-          (∑ a : Idx,
-            gInv t x k a * ricciCompInFrame (I := I) S frame t x i a) *
-          ricciCompInFrame (I := I) S frame t x k j))
-        =
-      ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ a : Idx,
-        gInv t x i j * gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x i a *
-          ricciCompInFrame (I := I) S frame t x k j := by
-          simp [Finset.mul_sum, Finset.sum_mul, mul_assoc]
-    _ =
-      ∑ i : Idx, ∑ a : Idx, ∑ j : Idx, ∑ k : Idx,
-        gInv t x i j * gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x i a *
-          ricciCompInFrame (I := I) S frame t x k j := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          calc
-            (∑ j : Idx, ∑ k : Idx, ∑ a : Idx,
-              gInv t x i j * gInv t x k a *
-                ricciCompInFrame (I := I) S frame t x i a *
-                ricciCompInFrame (I := I) S frame t x k j)
-                =
-              ∑ j : Idx, ∑ a : Idx, ∑ k : Idx,
-                gInv t x i j * gInv t x k a *
-                  ricciCompInFrame (I := I) S frame t x i a *
-                  ricciCompInFrame (I := I) S frame t x k j := by
-                  refine Finset.sum_congr rfl fun j _ => ?_
-                  rw [Finset.sum_comm]
-            _ =
-              ∑ a : Idx, ∑ j : Idx, ∑ k : Idx,
-                gInv t x i j * gInv t x k a *
-                  ricciCompInFrame (I := I) S frame t x i a *
-                  ricciCompInFrame (I := I) S frame t x k j := by
-                  rw [Finset.sum_comm]
-    _ =
-      ∑ i : Idx, ∑ a : Idx, ∑ j : Idx, ∑ k : Idx,
-        ricciCompInFrame (I := I) S frame t x i a *
-          gInv t x i j * gInv t x a k *
-          ricciCompInFrame (I := I) S frame t x j k := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          refine Finset.sum_congr rfl fun a _ => ?_
-          refine Finset.sum_congr rfl fun j _ => ?_
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [hInvSym t x k a, hRicSym t x k j]
-          ring
-    _ =
-      ∑ i : Idx, ∑ a : Idx,
-        ricciCompInFrame (I := I) S frame t x i a *
-          (∑ j : Idx, ∑ k : Idx,
-            gInv t x i j * gInv t x a k *
-              ricciCompInFrame (I := I) S frame t x j k) := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          refine Finset.sum_congr rfl fun a _ => ?_
-          simp [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+  exact scalarTrace_ricciQuadraticTerm_sum_eq
+    (gInv t x) (ricciCompInFrame (I := I) S frame t x)
+    (hInvSym t x) (hRicSym t x)
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTrace_ricciQuadraticTerm_eq_ricciNormSq_at

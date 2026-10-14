@@ -964,7 +964,7 @@ theorem HasMoserTameBounds.deTurckMetricPrincipalDefectDifference
       deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g g,
       reindexCoefficientInputSlots_sub (I := I) (M := M) (r := 4) (s := 2) g _ _ ρA,
       reindexCoefficientInputSlots_sub (I := I) (M := M) (r := 4) (s := 2) g _ _ ρAT]
-    abel
+    rw [sub_sub_sub_comm, add_sub_add_comm, add_sub_add_comm]
   rw [hdev]
   exact HasMoserTameBounds.sub (I := I) (M := M)
     (HasMoserTameBounds.add (I := I) (M := M)

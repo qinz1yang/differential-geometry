@@ -981,69 +981,73 @@ theorem nonempty_diffeomorph_connectedSum_sphere_right_unit
       (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph
   let oE : SmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) SphereUnitFilling.E3 :=
     euclideanSmoothOrientation SphereUnitFilling.E3 stdOrientationModel
-  rcases smoothOrientation_eq_or_eq_neg 𝓘(ℝ, SphereUnitFilling.E3) oF oE 0 with hcase | hcase
-  · have hle : oF = oE := Subtype.ext (funext hcase)
-    refine ConnectedSumUnit.nonempty_diffeomorph_connectedSum_sphere_right_iso X P A₁
-      ⟨orientedBallChartLiftIso A₁ P hle, ?_⟩
-    intro u
-    rw [orientedBallChartLiftIso_chart]
-  · let A₂ : SphereUnitFilling.E3 ≃ₗᵢ[ℝ] SphereUnitFilling.E3 :=
-    (LinearIsometryEquiv.neg ℝ : SphereUnitFilling.E3 ≃ₗᵢ[ℝ] SphereUnitFilling.E3)
-    have hmfA₂ : ∀ u : SphereUnitFilling.E3,
-        mfderiv 𝓘(ℝ, SphereUnitFilling.E3) 𝓘(ℝ, SphereUnitFilling.E3)
-          (fun u => A₂ u) u = A₂.toContinuousLinearEquiv.toContinuousLinearMap := by
-      intro u
-      exact ContinuousLinearMap.mfderiv_eq (𝕜 := ℝ)
-        (f := (A₂ : SphereUnitFilling.E3 →L[ℝ] SphereUnitFilling.E3)) (x := u)
-    have hA₂ : ContMDiff 𝓘(ℝ, SphereUnitFilling.E3) 𝓘(ℝ, SphereUnitFilling.E3) ∞
-        (fun u => A₂ u) := A₂.toContinuousLinearEquiv.toContinuousLinearMap.contMDiff
-    have hbA₂ : ∀ u, Bijective (mfderiv 𝓘(ℝ, SphereUnitFilling.E3)
-        𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) u) := by
-      intro u
-      rw [hmfA₂ u]
-      exact A₂.toContinuousLinearEquiv.bijective
-    have hneg : oF = euclideanSmoothOrientation SphereUnitFilling.E3 (-stdOrientationModel) := by
-      have h1 : oF = negSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) oE := by
+  have hIso : ∃ A : SphereUnitFilling.E3 ≃ₗᵢ[ℝ] SphereUnitFilling.E3,
+      pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
+        (fun u => SphereUnitFilling.sphereChartPartialIso A P u)
+        (SphereUnitFilling.contMDiff_sphereChartPartialIso A P)
+        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A P) oSph = oE := by
+    rcases smoothOrientation_eq_or_eq_neg 𝓘(ℝ, SphereUnitFilling.E3) oF oE 0 with hcase | hcase
+    · exact ⟨A₁, Subtype.ext (funext hcase)⟩
+    · let A₂ : SphereUnitFilling.E3 ≃ₗᵢ[ℝ] SphereUnitFilling.E3 :=
+      (LinearIsometryEquiv.neg ℝ : SphereUnitFilling.E3 ≃ₗᵢ[ℝ] SphereUnitFilling.E3)
+      have hmfA₂ : ∀ u : SphereUnitFilling.E3,
+          mfderiv 𝓘(ℝ, SphereUnitFilling.E3) 𝓘(ℝ, SphereUnitFilling.E3)
+            (fun u => A₂ u) u = A₂.toContinuousLinearEquiv.toContinuousLinearMap := by
+        intro u
+        exact ContinuousLinearMap.mfderiv_eq (𝕜 := ℝ)
+          (f := (A₂ : SphereUnitFilling.E3 →L[ℝ] SphereUnitFilling.E3)) (x := u)
+      have hA₂ : ContMDiff 𝓘(ℝ, SphereUnitFilling.E3) 𝓘(ℝ, SphereUnitFilling.E3) ∞
+          (fun u => A₂ u) := A₂.toContinuousLinearEquiv.toContinuousLinearMap.contMDiff
+      have hbA₂ : ∀ u, Bijective (mfderiv 𝓘(ℝ, SphereUnitFilling.E3)
+          𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) u) := by
+        intro u
+        rw [hmfA₂ u]
+        exact A₂.toContinuousLinearEquiv.bijective
+      have hneg : oF = euclideanSmoothOrientation SphereUnitFilling.E3 (-stdOrientationModel) :=
+        Subtype.ext (funext hcase)
+      have hApull : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3)
+          𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hA₂ hbA₂
+          (euclideanSmoothOrientation SphereUnitFilling.E3 (-stdOrientationModel)) = oE := by
         refine Subtype.ext (funext (fun x => ?_))
-        rw [negSmoothOrientation_apply]
-        exact hcase x
-      exact h1.trans (negSmoothOrientation_euclideanSmoothOrientation stdOrientationModel)
-    have hApull : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3)
-        𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hA₂ hbA₂
-        (euclideanSmoothOrientation SphereUnitFilling.E3 (-stdOrientationModel)) = oE := by
-      refine Subtype.ext (funext (fun x => ?_))
-      rw [pullbackSmoothOrientation_eq_iff]
-      rw [euclideanSmoothOrientation_apply, euclideanSmoothOrientation_apply]
-      have hD : differentialEquivOfBijective 𝓘(ℝ, SphereUnitFilling.E3)
-          𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hbA₂ x
-          = A₂.toContinuousLinearEquiv := by
-        apply ContinuousLinearEquiv.ext
-        funext v
-        rw [differentialEquivOfBijective_apply, hmfA₂ x]
-        rfl
-      rw [hD]
-      exact tangentOrientationEquiv_negLinearEquiv stdOrientationModel
-    have h₂ : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
-        (fun u => SphereUnitFilling.sphereChartPartialIso A₂ P u)
-        (SphereUnitFilling.contMDiff_sphereChartPartialIso A₂ P)
-        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph = oE := by
-      refine Subtype.ext (funext (fun x => ?_))
-      have hcomp := pullbackSmoothOrientation_comp_apply 𝓘(ℝ, SphereUnitFilling.E3)
-        𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3) (fun u : SphereUnitFilling.E3 => A₂ u)
-        (fun v : SphereUnitFilling.E3 => SphereUnitFilling.sphereChartPartialIso A₁ P v)
-        hA₂ (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P) hbA₂
-        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P)
-        (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph x
-      erw [hcomp]
-      have hinner : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
+        apply (pullbackSmoothOrientation_eq_iff 𝓘(ℝ, SphereUnitFilling.E3)
+          𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hA₂ hbA₂
+          (euclideanSmoothOrientation SphereUnitFilling.E3 (-stdOrientationModel)) oE x).mpr
+        change tangentOrientationEquiv
+          (differentialEquivOfBijective 𝓘(ℝ, SphereUnitFilling.E3)
+            𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hbA₂ x).toLinearEquiv
+          stdOrientationModel = -stdOrientationModel
+        have hD : differentialEquivOfBijective 𝓘(ℝ, SphereUnitFilling.E3)
+            𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hbA₂ x
+            = A₂.toContinuousLinearEquiv := by
+          apply ContinuousLinearEquiv.ext
+          funext v
+          rw [differentialEquivOfBijective_apply, hmfA₂ x]
+          rfl
+        exact (congrArg (fun D : SphereUnitFilling.E3 ≃L[ℝ] SphereUnitFilling.E3 =>
+          tangentOrientationEquiv D.toLinearEquiv stdOrientationModel) hD).trans
+          (tangentOrientationEquiv_negLinearEquiv stdOrientationModel)
+      have h₂ : pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3)
+          (fun u => SphereUnitFilling.sphereChartPartialIso A₂ P u)
+          (SphereUnitFilling.contMDiff_sphereChartPartialIso A₂ P)
+          (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph = oE := by
+        refine Subtype.ext (funext (fun x => ?_))
+        have hcomp := pullbackSmoothOrientation_comp_apply 𝓘(ℝ, SphereUnitFilling.E3)
+          𝓘(ℝ, SphereUnitFilling.E3) (𝓡 3) (fun u : SphereUnitFilling.E3 => A₂ u)
           (fun v : SphereUnitFilling.E3 => SphereUnitFilling.sphereChartPartialIso A₁ P v)
-          (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P)
-          (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P) oSph = oF := rfl
-      rw [hinner, hneg, hApull]
-    refine ConnectedSumUnit.nonempty_diffeomorph_connectedSum_sphere_right_iso X P A₂
-      ⟨orientedBallChartLiftIso A₂ P h₂, ?_⟩
-    intro u
-    rw [orientedBallChartLiftIso_chart]
+          hA₂ (SphereUnitFilling.contMDiff_sphereChartPartialIso A₁ P) hbA₂
+          (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₁ P)
+          (SphereUnitFilling.bijective_mfderiv_sphereChartPartialIso A₂ P) oSph x
+        exact hcomp.trans ((congrArg (fun o =>
+          (pullbackSmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3)
+            𝓘(ℝ, SphereUnitFilling.E3) (fun u => A₂ u) hA₂ hbA₂ o).val x) hneg).trans
+          (congrArg (fun o : SmoothOrientation 𝓘(ℝ, SphereUnitFilling.E3)
+            SphereUnitFilling.E3 => o.val x) hApull))
+      exact ⟨A₂, h₂⟩
+  obtain ⟨A, hA⟩ := hIso
+  refine ConnectedSumUnit.nonempty_diffeomorph_connectedSum_sphere_right_iso X P A
+    ⟨orientedBallChartLiftIso A P hA, ?_⟩
+  intro u
+  exact orientedBallChartLiftIso_chart.{u} A P hA u
 
 end LiftIso
 

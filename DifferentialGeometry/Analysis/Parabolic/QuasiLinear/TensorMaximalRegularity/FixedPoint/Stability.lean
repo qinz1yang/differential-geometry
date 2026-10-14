@@ -76,15 +76,22 @@ theorem tame_fixed_forcing_sub_norm_le
       _ ≤ (A : ℝ) * R * (H * ‖F - G‖) +
           (B : ℝ) * (Real.sqrt T * (P * ‖F - G‖)) +
           (C : ℝ) * (P * ‖F - G‖) * (H * ρ + H * ρ) := by
-        gcongr
+        exact add_le_add
+          (add_le_add
+            (mul_le_mul_of_nonneg_left hLn (mul_nonneg A.coe_nonneg hR))
+            (mul_le_mul_of_nonneg_left hJL B.coe_nonneg))
+          (mul_le_mul_of_nonneg_left (add_le_add hLF hLG)
+            (mul_nonneg C.coe_nonneg (mul_nonneg hP (norm_nonneg _))))
       _ = ((A : ℝ) * R * H + (B : ℝ) * Real.sqrt T * P +
           2 * (C : ℝ) * ρ * P * H) * ‖F - G‖ := by ring
       _ ≤ κ * ‖F - G‖ := mul_le_mul_of_nonneg_right hκ (norm_nonneg _)
   have htriangle : ‖F - G‖ ≤ κ * ‖F - G‖ + ε := by
     calc
-      ‖F - G‖ = ‖(NF - NG) + (NG - G)‖ := by rw [hNF]; congr 1; abel
+      ‖F - G‖ = ‖(NF - NG) + (NG - G)‖ := by rw [hNF, sub_add_sub_cancel]
       _ ≤ ‖NF - NG‖ + ‖NG - G‖ := norm_add_le _ _
       _ ≤ κ * ‖F - G‖ + ε := add_le_add hdiff hcross
   apply (le_div_iff₀ (sub_pos.mpr hκlt)).mpr
-  nlinarith
+  calc
+    ‖F - G‖ * (1 - κ) = ‖F - G‖ - κ * ‖F - G‖ := by ring
+    _ ≤ ε := (sub_le_iff_le_add).mpr (by simpa only [add_comm] using htriangle)
 end DifferentialGeometry.Analysis.Parabolic.QuasiLinear

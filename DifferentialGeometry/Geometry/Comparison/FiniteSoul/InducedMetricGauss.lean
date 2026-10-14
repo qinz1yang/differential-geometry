@@ -158,12 +158,10 @@ theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
   have hC : DifferentiableAt ℝ (Geometry.Connection.pullbackConnectionForm Γ ι) z₀ :=
     (Geometry.Connection.pullbackConnectionForm_contDiffAt (n := 1) hΓ1 hι2).differentiableAt
       (by norm_num)
-  have hJ2 : ContDiffAt ℝ 2 (fderiv ℝ ι) z₀ := by
-    rw [hfι]
-    exact contDiffAt_const
+  have hJ2 : ContDiffAt ℝ 2 (fun _ : P => J) z₀ := contDiffAt_const
   have hpar : ∀ᶠ z in 𝓝 z₀, ∀ X' u : P,
       Geometry.Connection.bundleMapCovDeriv A (Geometry.Connection.pullbackConnectionForm Γ ι)
-        (fderiv ℝ ι) z X' u = 0 := by
+        (fun _ : P => J) z X' u = 0 := by
     filter_upwards [hW.mem_nhds hz₀] with z hz X' u
     have hcz : DifferentiableAt ℝ c (a₀ + J z) :=
       (hc.contDiffAt (hU.mem_nhds (hWU hz))).differentiableAt (by norm_num)
@@ -176,14 +174,19 @@ theorem coefficientRm04_affineSliceCoeff {U : Set V} (hU : IsOpen U)
     change Γ (a₀ + J z) (J X') (J u) - J (MetricKoszul.raisedKoszulOp (cA z) (fderiv ℝ cA z) X' u)
       = 0
     rw [hAz, hZ', sub_self]
-  have hint := Geometry.Connection.connectionFormCurvatureCLM_intertwines_of_parallel
-    hA hC hJ2 hpar X Y
-  have hZ := DFunLike.congr_fun hint Z
-  simp only [ContinuousLinearMap.comp_apply,
-    Geometry.Connection.connectionFormCurvatureCLM_apply] at hZ
-  have h3 := Geometry.Connection.connectionFormCurvature_pullback (C := Γ) (F := ι)
-    (hΓ1.differentiableAt (by norm_num)) hι2 X Y (fderiv ℝ ι z₀ Z)
-  rw [hfι] at h3 hZ
+  have hZ : Geometry.Connection.connectionFormCurvature
+      (Geometry.Connection.pullbackConnectionForm Γ ι) z₀ X Y (J Z) =
+      J (Geometry.Connection.connectionFormCurvature A z₀ X Y Z) := by
+    have hint := Geometry.Connection.connectionFormCurvatureCLM_intertwines_of_parallel
+      hA hC hJ2 hpar X Y
+    simpa only [ContinuousLinearMap.comp_apply,
+      Geometry.Connection.connectionFormCurvatureCLM_apply] using DFunLike.congr_fun hint Z
+  have h3 : Geometry.Connection.connectionFormCurvature
+      (Geometry.Connection.pullbackConnectionForm Γ ι) z₀ X Y (J Z) =
+      Geometry.Connection.connectionFormCurvature Γ (ι z₀) (J X) (J Y) (J Z) := by
+    simpa only [hfι] using
+      Geometry.Connection.connectionFormCurvature_pullback (C := Γ) (F := ι)
+        (hΓ1.differentiableAt (by norm_num)) hι2 X Y (J Z)
   have h1 := coefficientRm04_eq_connectionFormCurvature_of_isOpen hW hcA2 hcAsymm hcAco hz₀
     X Y Z T
   have h2 := coefficientRm04_eq_connectionFormCurvature_of_isOpen hU hc hcsymm hcco hy₀

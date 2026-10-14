@@ -104,6 +104,43 @@ private theorem cauchySeq_smoothScalarDirichletChartPullback
   have hk' := hN k hk
   exact (hdist j k).trans_lt (by nlinarith)
 
+private theorem tendsto_smoothToLpDirichlet_of_eLpNorm_sub_toReal_le
+    (q : SmoothRiemannianMetric I_hs M) {f : M → ℝ}
+    (hf : MemLp f 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q))
+    (v : ℕ → SmoothScalarDirichlet q) {ε : ℕ → ℝ}
+    (hεt : Tendsto ε atTop (𝓝 0))
+    (herr : ∀ j, (eLpNorm (f - (v j).toFun) 2
+      (riemannianVolumeMeasure (I := I_hs) (M := M) q)).toReal ≤ ε j) :
+    Tendsto (fun j => smoothToLpDirichlet q (v j)) atTop (𝓝 (hf.toLp f)) := by
+  apply Metric.tendsto_atTop.mpr
+  intro δ hδ
+  obtain ⟨N, hN⟩ := eventually_atTop.mp (hεt.eventually (gt_mem_nhds hδ))
+  refine ⟨N, ?_⟩
+  intro j hj
+  have hdist : dist (smoothToLpDirichlet q (v j)) (hf.toLp f) ≤ ε j := by
+    rw [dist_comm, dist_eq_norm]
+    change ‖hf.toLp f - (v j).memLp_two.toLp (v j).toFun‖ ≤ _
+    rw [← MemLp.toLp_sub, Lp.norm_toLp]
+    exact herr j
+  exact hdist.trans_lt (hN j hj)
+
+private theorem wkpNorm_toReal_le_add_of_approx
+    {Ω : Set EuStd} (hΩ : IsOpen Ω) {f g : EuStd → ℝ}
+    (hf : MemWkp 1 2 f Ω) (hg : MemWkp 1 2 g Ω) {ε : ℝ} (hε : 0 ≤ ε)
+    (herr : iteratedWeakSobolevNorm 1 2 (fun x => f x - g x) Ω ≤ ENNReal.ofReal ε) :
+    (iteratedWeakSobolevNorm 1 2 g Ω).toReal ≤
+      (iteratedWeakSobolevNorm 1 2 f Ω).toReal + ε := by
+  have ht := wkpNorm_add_le (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hf
+    (hg.sub (by norm_num) hΩ hf)
+  simp only [add_sub_cancel] at ht
+  rw [wkpNorm_sub_comm (by norm_num) hΩ hg hf] at ht
+  have he := ht.trans (add_le_add le_rfl herr)
+  have hr := ENNReal.toReal_mono
+    (ENNReal.add_ne_top.mpr ⟨(wkpNorm_lt_top_of_memWkp hf).ne, by simp⟩) he
+  rw [ENNReal.toReal_add (wkpNorm_lt_top_of_memWkp hf).ne (by simp),
+    ENNReal.toReal_ofReal hε] at hr
+  exact hr
+
 private theorem exists_h1ComplDirichlet_chartPullback_of_measurable
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
@@ -120,12 +157,13 @@ private theorem exists_h1ComplDirichlet_chartPullback_of_measurable
   refine ⟨C, hC, ?_⟩
   intro f hfm hf hfs
   have hfc : HasCompactSupport f := hΩc.of_isClosed_subset (isClosed_tsupport _) (hfs.trans subset_closure)
-  let ε := fun j : ℕ => (1 : ℝ) / (j + 1)
+  let ε : ℕ → ℝ := fun j => 1 / (j + 1)
   have hε : ∀ j, 0 < ε j := fun j => by dsimp [ε]; positivity
   have hεt : Tendsto ε atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   choose φ hφ hφc hφs herr using fun j =>
     hf.exists_smooth_compactSupport_approx hΩ 1 2 (by norm_num) (by norm_num) hfc hfs (ε j) (hε j)
-  let v := fun j => smoothScalarDirichletChartPullback q α (hφ j) (hφc j)
+  let v : ℕ → SmoothScalarDirichlet q := fun j =>
+    smoothScalarDirichletChartPullback q α (hφ j) (hφc j)
     ((hφs j).trans (subset_closure.trans hΩs))
   have hφW : ∀ j, MemWkp 1 2 (φ j) Ω := fun j =>
     MemWkp_of_smooth_compactSupport hΩ (hφ j) (hφc j) (hφs j) (by norm_num) 1
@@ -144,13 +182,10 @@ private theorem exists_h1ComplDirichlet_chartPullback_of_measurable
       (ENNReal.mul_lt_top (by simp) hfLp)
   let F := hpb.toLp (chartPullback I_hs α f)
   have hLpt : Tendsto (fun j => smoothToLpDirichlet q (v j)) atTop (𝓝 F) := by
-    apply Metric.tendsto_atTop.mpr
-    intro δ hδ
     have ht : Tendsto (fun j => D * ε j) atTop (𝓝 0) := by
       simpa only [mul_zero] using hεt.const_mul D
-    obtain ⟨N, hN⟩ := eventually_atTop.mp (ht.eventually (gt_mem_nhds hδ))
-    refine ⟨N, ?_⟩
-    intro j hj
+    apply tendsto_smoothToLpDirichlet_of_eLpNorm_sub_toReal_le q hpb v ht
+    intro j
     have hdiffs : tsupport (fun x => f x - φ j x) ⊆ Ω :=
       (tsupport_sub _ _).trans (union_subset hfs (hφs j))
     have hdiff := hLp (fun x => f x - φ j x) (hfm.sub (hφ j).continuous.measurable)
@@ -171,12 +206,8 @@ private theorem exists_h1ComplDirichlet_chartPullback_of_measurable
         chartPullback I_hs α f x - chartPullback I_hs α (φ j) x
       simp only [chartPullback]
       split_ifs <;> simp
-    have hdist : dist (smoothToLpDirichlet q (v j)) F ≤ D * ε j := by
-      rw [dist_comm, dist_eq_norm]
-      change ‖hpb.toLp (chartPullback I_hs α f) - (v j).memLp_two.toLp (v j).toFun‖ ≤ _
-      rw [← MemLp.toLp_sub, Lp.norm_toLp, ← heq]
-      exact hR
-    exact hdist.trans_lt (hN j hj)
+    rw [← heq]
+    exact hR
   have hweq : H1ComplDirichletToLp q w = F := by
     apply tendsto_nhds_unique _ hLpt
     simpa only [Function.comp_def, H1ComplDirichletToLp_smoothToH1ComplDirichlet] using
@@ -186,15 +217,7 @@ private theorem exists_h1ComplDirichlet_chartPullback_of_measurable
     exact hpb.coeFn_toLp
   · have hn (j : ℕ) : ‖smoothToH1ComplDirichlet q (v j)‖ ≤
         C * ((iteratedWeakSobolevNorm 1 2 f Ω).toReal + ε j) := by
-      have ht := wkpNorm_add_le (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hf
-        ((hφW j).sub (by norm_num) hΩ hf)
-      simp only [add_sub_cancel] at ht
-      rw [wkpNorm_sub_comm (by norm_num) hΩ (hφW j) hf] at ht
-      have he := ht.trans (add_le_add le_rfl (herr j))
-      have hr := ENNReal.toReal_mono
-        (ENNReal.add_ne_top.mpr ⟨(wkpNorm_lt_top_of_memWkp hf).ne, by simp⟩) he
-      rw [ENNReal.toReal_add (wkpNorm_lt_top_of_memWkp hf).ne (by simp),
-        ENNReal.toReal_ofReal (hε j).le] at hr
+      have hr := wkpNorm_toReal_le_add_of_approx hΩ hf (hφW j) (hε j).le (herr j)
       have hb := hbound hΩ (φ j) (hφ j) (hφc j) ((hφs j).trans subset_closure) (hφs j)
       change ‖((v j : SmoothScalarDirichlet q) : UniformSpace.Completion (SmoothScalarDirichlet q))‖ ≤ _
       rw [UniformSpace.Completion.norm_coe]

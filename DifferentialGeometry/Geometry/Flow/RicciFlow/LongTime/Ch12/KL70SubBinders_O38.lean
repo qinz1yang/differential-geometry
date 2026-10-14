@@ -348,15 +348,18 @@ theorem hNoEscPos_of_ABC_O38 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
       (∀ r : ℝ, ρ < r → ∀ᶠ n in atTop, z n ∈ riemannianBallOf (s n).metric (y n)
         (r / Real.sqrt (metricScalarAt (s n).metric (y n)))) →
       1 / 4 ≤ ρ →
-      False := by
-  intro A hA s y z ρ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11
-  have a1 := hA1 A hA s y z ρ h1 h2 h3 h5 h6 h8 h9 h10 h11
-  have a2 := hA2 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 a1
-  obtain ⟨LM, i1, i2, i3, i4, i5, gL, x₀, f, hf, φ, hL, γ, hγ⟩ := hB1 A hA s y z ρ h1 h2 h3 h5 h6 h8 h9 h10 h11 a1 a2
-  have b2 := hB2 A hA s y ρ h1 h2 h3 h4 h5 h6 h9 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ
-  obtain ⟨CM, j1, j2, j3, gC, c₀, ψ, hC0, hCpos, hψ0, hdil, -⟩ :=
-    hB3 A hA s y ρ h5 h6 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ b2
-  exact hC2 A hA s y ρ h5 h6 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ CM j1 j2 j3 gC c₀ ψ hC0 hCpos hψ0 hdil
-    (hC1 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ CM j1 j2 j3 gC c₀ ψ hC0 hCpos hψ0)
+      False :=
+  fun A hA s y z ρ h1 h2 h3 h4 h5 h6 _h7 h8 h9 h10 h11 =>
+    have a1 := hA1 A hA s y z ρ h1 h2 h3 h5 h6 h8 h9 h10 h11
+    have a2 := hA2 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 a1
+    match hB1 A hA s y z ρ h1 h2 h3 h5 h6 h8 h9 h10 h11 a1 a2 with
+    | ⟨LM, i1, i2, i3, i4, i5, gL, x₀, f, hf, φ, hL, γ, hγ⟩ =>
+      have b2 := hB2 A hA s y ρ h1 h2 h3 h4 h5 h6 h9 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ
+      match hB3 A hA s y ρ h5 h6 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ b2 with
+      | ⟨CM, j1, j2, j3, gC, c₀, ψ, hC0, hCpos, hψ0, hdil, _⟩ =>
+        hC2 A hA s y ρ h5 h6 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ
+          CM j1 j2 j3 gC c₀ ψ hC0 hCpos hψ0 hdil
+          (hC1 A hA s y ρ h1 h2 h3 h5 h6 h9 h11 LM i1 i2 i3 i4 i5 gL x₀ f hf φ hL γ hγ
+            CM j1 j2 j3 gC c₀ ψ hC0 hCpos hψ0)
 
 end GC.LongTime.Ch12

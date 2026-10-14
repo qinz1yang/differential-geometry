@@ -1134,10 +1134,11 @@ theorem a12EnhancedFull_of_slots_P6HPB (P : OrientedThreeStage.{u}) (g : P.Metri
           (q : ((Kh k).stage (i k).succ).Carrier), HEq (y k) q →
           ((Kh k).event (i k)).RegularCrossing p' q →
           Nonempty (((Kh k).event (i k)).BufferedFootprintData_P6ST2 p' q ε C1f C2f m kk)) :
-    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g :=
-  GC.LongTime.Ch11.a12EnhancedFull_of_v7two_contracts_C11G7B P g hspine
-    (hP6bTwoLevelTime_of_slots_P6HPB P g kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8 hgapJF
-      hgapJF8 hcenE hfootE)
+    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
+  have hP6b : GC.LongTime.Ch11.HP6bTwoLevelTime_C11G7B.{u} P g :=
+    hP6bTwoLevelTime_of_slots_P6HPB P g kk εP6 hεP6 Csel T₀sel Qtsel hmono hgapJ hgapJ8 hgapJF
+      hgapJF8 hcenE hfootE
+  exact GC.LongTime.Ch11.a12EnhancedFull_of_v7two_contracts_C11G7B P g hspine hP6b
 
 /-- consumer（G3）：旧空间 spine producer（`HSpineTwoLevel_C11G2`，方向引理
 `hspineTime_of_hspineTwoLevel_C11G7B`）+ G1 槽 ⇒ A12′ 增强结论。 -/

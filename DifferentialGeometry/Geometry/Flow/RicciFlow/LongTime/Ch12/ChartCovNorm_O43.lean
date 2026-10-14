@@ -34,6 +34,53 @@ theorem fiberNorm_smul_O43 (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) (t
   rw [inner0S_smul_left, inner0S_smul_right, ← mul_assoc, ← sq, Real.sqrt_mul (sq_nonneg _),
     Real.sqrt_sq_eq_abs]
 
+private theorem compact_homogeneous_norm_bounds_O43
+    {X V : Type*} [TopologicalSpace X] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] {K : Set X} (hK : IsCompact K) (f : X × V → ℝ)
+    (hf : ContinuousOn f (K ×ˢ univ))
+    (hhom : ∀ y ∈ K, ∀ (t : ℝ) (v : V), f (y, t • v) = |t| * f (y, v))
+    (hpos : ∀ z ∈ K ×ˢ sphere (0 : V) 1, 0 < f z) :
+    ∃ m C : ℝ, 0 < m ∧ 0 ≤ C ∧ ∀ y ∈ K, ∀ v : V,
+      m * ‖v‖ ≤ f (y, v) ∧ f (y, v) ≤ C * ‖v‖ := by
+  have hS : IsCompact (K ×ˢ sphere (0 : V) 1) := hK.prod (isCompact_sphere 0 1)
+  have hSsub : K ×ˢ sphere (0 : V) 1 ⊆ K ×ˢ univ := prod_mono (Subset.refl _) (subset_univ _)
+  obtain ⟨C, hC⟩ := hS.exists_bound_of_continuousOn (hf.mono hSsub)
+  obtain ⟨m, hm0, hm⟩ : ∃ m : ℝ, 0 < m ∧ ∀ z ∈ K ×ˢ sphere (0 : V) 1, m ≤ f z := by
+    rcases (K ×ˢ sphere (0 : V) 1).eq_empty_or_nonempty with h | h
+    · exact ⟨1, one_pos, fun z hz => by simp [h] at hz⟩
+    · obtain ⟨z0, hz0, hmin⟩ := hS.exists_isMinOn h (hf.mono hSsub)
+      exact ⟨f z0, hpos z0 hz0, fun z hz => hmin hz⟩
+  refine ⟨m, max C 0, hm0, le_max_right _ _, fun y hy v => ?_⟩
+  by_cases hv : v = 0
+  · have hf0 : f (y, 0) = 0 := by
+      simpa only [zero_smul, abs_zero, zero_mul] using hhom y hy 0 (0 : V)
+    simp only [hv, norm_zero, mul_zero, hf0, le_refl, and_self]
+  · let r : ℝ := ‖v‖
+    have hr0 : 0 < r := norm_pos_iff.2 hv
+    let u : V := r⁻¹ • v
+    have humem : (y, u) ∈ K ×ˢ sphere (0 : V) 1 := by
+      refine ⟨hy, ?_⟩
+      rw [mem_sphere_zero_iff_norm]
+      change ‖r⁻¹ • v‖ = 1
+      rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hr0.ne']
+    have hvu : v = r • u := by
+      change v = r • (r⁻¹ • v)
+      rw [smul_smul, mul_inv_cancel₀ hr0.ne', one_smul]
+    have hfv : f (y, v) = r * f (y, u) := by
+      calc f (y, v) = f (y, r • u) := congrArg (fun w => f (y, w)) hvu
+        _ = r * f (y, u) := by rw [hhom y hy, abs_of_pos hr0]
+    have hCu : f (y, u) ≤ C := by
+      have h := hC (y, u) humem
+      rw [Real.norm_eq_abs] at h
+      exact (le_abs_self _).trans h
+    change m * r ≤ f (y, v) ∧ f (y, v) ≤ max C 0 * r
+    rw [hfv]
+    constructor
+    · rw [mul_comm m r]
+      exact mul_le_mul_of_nonneg_left (hm _ humem) hr0.le
+    · rw [mul_comm (max C 0) r]
+      exact mul_le_mul_of_nonneg_left (hCu.trans (le_max_left _ _)) hr0.le
+
 omit [I.Boundaryless] in
 /-- Two-sided comparison of the fibre norm with the model norm (trivialization at `c`) on a
 compact chart set: continuity of the fibre norm in the trivialization + compactness of
@@ -69,10 +116,6 @@ theorem chartFiberNorm_equiv_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : S
   have hf : ContinuousOn f ((extChartAt I c).target ×ˢ univ) :=
     Real.continuous_sqrt.comp_continuousOn
       ((normSq0S_total_cont (I := I) (s := s) g).comp_continuousOn hmap)
-  have hS : IsCompact (K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1) :=
-    hK.prod (isCompact_sphere 0 1)
-  have hSsub : K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1 ⊆ (extChartAt I c).target ×ˢ univ :=
-    prod_mono hKt (subset_univ _)
   have hsy : ∀ (b : M) (hb : b ∈ e.baseSet) (v : Tensor0SModel s ℝ E),
       e.symm b v = (e.continuousLinearEquivAt ℝ b hb).symm v := by
     intro b hb v
@@ -95,48 +138,23 @@ theorem chartFiberNorm_equiv_O43 (g : SmoothRiemannianMetric I M) (c : M) {K : S
         (e.symm ((extChartAt I c).symm z.1) z.2) ≠ 0 :=
       fun h => hne ((normSq0S_eq_zero_iff g _ s _).1 h)
     exact Real.sqrt_pos.2 (lt_of_le_of_ne h0 (Ne.symm h1))
-  obtain ⟨C, hC⟩ := hS.exists_bound_of_continuousOn (hf.mono hSsub)
-  obtain ⟨m, hm0, hm⟩ : ∃ m : ℝ, 0 < m ∧ ∀ z ∈ K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1,
-      m ≤ f z := by
-    rcases (K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1).eq_empty_or_nonempty with h | h
-    · exact ⟨1, one_pos, fun z hz => by simp [h] at hz⟩
-    · obtain ⟨z0, hz0, hmin⟩ := hS.exists_isMinOn h (hf.mono hSsub)
-      exact ⟨f z0, hpos z0 hz0, fun z hz => hmin hz⟩
-  refine ⟨m, max C 0, hm0, le_max_right _ _, fun y hy A => ?_⟩
+  have hhom : ∀ y ∈ K, ∀ (t : ℝ) (v : Tensor0SModel s ℝ E),
+      f (y, t • v) = |t| * f (y, v) := by
+    intro y hy t v
+    have hp := hbase y (hKt hy)
+    simp only [f, hsy _ hp, map_smul, fiberNorm_smul_O43]
+  obtain ⟨m, C, hm, hC, hbound⟩ := compact_homogeneous_norm_bounds_O43 hK f
+    (hf.mono (prod_mono hKt (subset_univ _))) hhom hpos
+  refine ⟨m, C, hm, hC, fun y hy A => ?_⟩
   have hp := hbase y (hKt hy)
-  set L := e.continuousLinearEquivAt ℝ _ hp with hLdef
-  rw [← hL y (hKt hy) A]
-  have hA : A = e.symm ((extChartAt I c).symm y) (L A) := by
-    rw [hsy _ hp, hLdef]
-    exact (ContinuousLinearEquiv.symm_apply_apply _ A).symm
-  by_cases hα : L A = 0
-  · have hA0 : A = 0 := by rw [hA, hα, hsy _ hp, map_zero]
-    rw [hα, hA0, norm_zero, mul_zero, mul_zero]
-    have : tensor0SFiberNorm g ((extChartAt I c).symm y) s 0 = 0 := by
-      rw [show (0 : Tensor0SSpace s I ((extChartAt I c).symm y)) = (0 : ℝ) • 0 from
-        (zero_smul ℝ _).symm, fiberNorm_smul_O43, abs_zero, zero_mul]
-    exact ⟨this.ge, this.le⟩
-  · set r := ‖L A‖ with hr
-    have hr0 : 0 < r := norm_pos_iff.2 hα
-    set u : Tensor0SModel s ℝ E := r⁻¹ • L A with hu
-    have humem : ((y, u) : E × Tensor0SModel s ℝ E) ∈ K ×ˢ sphere (0 : Tensor0SModel s ℝ E) 1 := by
-      refine ⟨hy, ?_⟩
-      rw [mem_sphere_zero_iff_norm, hu, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hr0.ne']
-    have hAu : A = r • e.symm ((extChartAt I c).symm y) u := by
-      rw [hsy _ hp, ← map_smul, hu, smul_smul, mul_inv_cancel₀ hr0.ne', one_smul, ← hsy _ hp]
-      exact hA
-    have hfA : tensor0SFiberNorm g ((extChartAt I c).symm y) s A = r * f (y, u) := by
-      rw [hAu, fiberNorm_smul_O43, abs_of_pos hr0]
-    have hCu : f (y, u) ≤ C := by
-      have := hC (y, u) humem
-      rw [Real.norm_eq_abs] at this
-      exact (le_abs_self _).trans this
-    rw [hfA]
-    constructor
-    · rw [mul_comm m r]
-      exact mul_le_mul_of_nonneg_left (hm _ humem) hr0.le
-    · rw [mul_comm (max C 0) r]
-      exact mul_le_mul_of_nonneg_left (hCu.trans (le_max_left _ _)) hr0.le
+  have hA : e.symm ((extChartAt I c).symm y)
+      (tensor0SModelAt s c ((extChartAt I c).symm y) A) = A := by
+    rw [hsy _ hp, ← hL y (hKt hy) A]
+    exact ContinuousLinearEquiv.symm_apply_apply _ A
+  have h := hbound y hy (tensor0SModelAt s c ((extChartAt I c).symm y) A)
+  dsimp only [f] at h
+  rw [hA] at h
+  exact h
 
 omit [I.Boundaryless] in
 /-- **chartCov-N** ([FROZEN] CH12-O35 chartCov-N): model norm ≤ C · fibre norm. -/

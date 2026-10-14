@@ -1224,39 +1224,21 @@ private theorem bilin_sq_le
       field_simp
       ring
     rw [hsimp] at h
-    have hmul : 0 * c ≤ (a - b ^ 2 / c) * c :=
-      mul_le_mul_of_nonneg_right h hcpos.le
-    rw [zero_mul] at hmul
-    have hrhs : (a - b ^ 2 / c) * c = a * c - b ^ 2 := by
-      field_simp
-    rw [hrhs] at hmul
     change b ^ 2 ≤ a * c
-    linarith
+    exact (div_le_iff₀ hcpos).mp (sub_nonneg.mp h)
   · have hc : c = 0 := hczero.symm
     have hquad' : ∀ t : ℝ, 0 ≤ a + 2 * (t * b) := by
       intro t
-      have h := hquad t
-      rw [hc, mul_zero, add_zero] at h
-      exact h
+      simpa only [hc, mul_zero, add_zero] using hquad t
     have hb : b = 0 := by
       by_contra hbne
-      rcases lt_or_gt_of_ne hbne with hbneg | hbpos
-      · have hden : 0 < -(2 * b) := by linarith
-        let t := (a + 1) / (-(2 * b))
-        have ht : 2 * (t * b) = -(a + 1) := by
-          dsimp [t]
-          field_simp
-        have := hquad' t
-        rw [ht] at this
-        linarith
-      · have hden : 0 < 2 * b := by linarith
-        let t := -(a + 1) / (2 * b)
-        have ht : 2 * (t * b) = -(a + 1) := by
-          dsimp [t]
-          field_simp
-        have := hquad' t
-        rw [ht] at this
-        linarith
+      let t := -(a + 1) / (2 * b)
+      have ht : 2 * (t * b) = -(a + 1) := by
+        dsimp only [t]
+        field_simp
+      have h := hquad' t
+      rw [ht] at h
+      linarith only [h]
     change b ^ 2 ≤ a * c
     rw [hb, hc, mul_zero]
     simp

@@ -232,7 +232,9 @@ theorem divergence_ricGradVec [I.Boundaryless]
         rw [show nRic x = nRic0 by rfl]
         exact hNablaSymm (basis i) (G x) (basis i)
       _ = (1 / 2 : Real) * dR (fun _ : Fin 1 => G x) := by
-        simpa [delta] using hBianchi (G x)
+        simpa only [delta, ite_mul, one_mul, zero_mul,
+          Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true] using
+          hBianchi (G x)
       _ = (1 / 2 : Real) *
           mvfderiv (I := I)
             (fun y : M => metricScalarAt (I := I) (M := M) g y) x (G x) := by

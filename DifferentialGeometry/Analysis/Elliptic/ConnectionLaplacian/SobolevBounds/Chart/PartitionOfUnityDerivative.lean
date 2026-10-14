@@ -72,15 +72,15 @@ private lemma chartPouEucl_apply_of_notMem (α : M) {y : EuclN}
   unfold chartPouEucl; exact ite_eq_right hy
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-lemma chartPouEucl_contDiff (α : M) :
-    ContDiff ℝ ∞ (chartPouEucl (I := I) (M := M) α) := by
+open Classical in
+private lemma contDiff_chartPullback_zeroExtension (α : M) (f : M → ℝ)
+    (hf_smooth : ContMDiff I (𝓘(ℝ, ℝ)) ∞ f)
+    (hf_support : tsupport f ⊆ (chartAt H α).source) :
+    ContDiff ℝ ∞ (fun y : EuclN =>
+      if y ∈ chartTargetEuclid (I := I) (M := M) α then
+        f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+      else 0) := by
   classical
-  set f : M → ℝ := fun x : M =>
-    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x with hf_def
-  have hf_smooth : ContMDiff I (𝓘(ℝ, ℝ)) ∞ f :=
-    (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff
-  have hf_support : tsupport f ⊆ (chartAt H α).source :=
-    chartAtlasPOU_isSubordinate I M α
   set K : Set EuclN :=
     (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) with hK_def
   have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
@@ -132,7 +132,7 @@ lemma chartPouEucl_contDiff (α : M) :
       hwithin.contDiffAt (hOpen.mem_nhds hy_target)
     refine hformula_at.congr_of_eventuallyEq ?_
     filter_upwards [hOpen.mem_nhds hy_target] with z hz
-    exact (chartPouEucl_apply_of_mem (I := I) (M := M) α hz)
+    exact ite_eq_left hz
   · have hcarrier_subset_target :
         K ⊆ chartTargetEuclid (I := I) (M := M) α := by
       intro z hz_carrier
@@ -154,7 +154,7 @@ lemma chartPouEucl_contDiff (α : M) :
           z ∈ chartTargetEuclid (I := I) (M := M) α := ⟨w, hw_target, hwz⟩
       have h_eq : (toEuclidean (E := E)).symm z = w := by
         rw [← hwz]; exact (toEuclidean (E := E)).symm_apply_apply w
-      rw [chartPouEucl_apply_of_mem (I := I) (M := M) α hz_target']
+      rw [ite_eq_left hz_target']
       by_contra hne_f
       apply hz
       have hin_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm z) ∈
@@ -163,7 +163,16 @@ lemma chartPouEucl_contDiff (α : M) :
       have hext_right : (extChartAt I α) ((extChartAt I α).symm w) = w :=
         (extChartAt I α).right_inv hw_target
       refine ⟨w, ⟨(extChartAt I α).symm w, hin_support, hext_right⟩, hwz⟩
-    · exact chartPouEucl_apply_of_notMem (I := I) (M := M) α hz_target
+    · exact ite_eq_right hz_target
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+lemma chartPouEucl_contDiff (α : M) :
+    ContDiff ℝ ∞ (chartPouEucl (I := I) (M := M) α) := by
+  classical
+  exact contDiff_chartPullback_zeroExtension (I := I) (M := M) α
+    (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
+    (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff
+    (chartAtlasPOU_isSubordinate I M α)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma chartPouEucl_hasCompactSupport (α : M) :

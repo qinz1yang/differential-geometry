@@ -201,6 +201,7 @@ private theorem scalar_distance_lower_bound_of_mem_neck_ball
     (hball : y ∈ riemannianClosedBallOf g x
       ((3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g x))) :
     eps⁻¹ ^ 2 / 8 ≤ metricScalarAt g y * dist q (y : UniformSpace.Completion M) ^ 2 := by
+  haveI : IsManifold I3 1 M := inferInstance
   have hip : 0 ≤ eps⁻¹ := (inv_pos.mpr nk.eps_pos).le
   change riemannianEDistOf g x y ≤ ENNReal.ofReal
     ((3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g x)) at hball
@@ -230,6 +231,7 @@ private theorem axis_mem_interior_of_frontier_eq_central_sphere
     {U : Set M} (hfront : frontier U = nk.map '' (univ ×ˢ {(0 : ℝ)}))
     (hstart : gamma b ∈ interior U) :
     ∀ v : Ico (0 : ℝ) r, (b : ℝ) ≤ v → gamma v ∈ interior U := by
+  haveI : IsManifold I3 1 M := inferInstance
   have hI : IsPreconnected (Ici b) := by
     apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
     have heq : Subtype.val '' Ici b = Ico (b : ℝ) r := by
@@ -351,6 +353,8 @@ private theorem exists_restricted_completion_endpoint
             let _ := K.metricSpace
             TotallyBounded (univ : Set (Quotient K.setoid)) ∧
               CompactSpace (UniformSpace.Completion (Quotient K.setoid)) := by
+  haveI : IsManifold I3 1 M := inferInstance
+  haveI : IsManifold I3 1 W := inferInstance
   let hW := pathConnectedSpace_of_cylinder_homeomorph W D
   let _ : PathConnectedSpace W := hW
   refine ⟨hW, ?_⟩
@@ -804,6 +808,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
                                     let _ := K.metricSpace
                                     TotallyBounded (univ : Set (Quotient K.setoid)) ∧
                                       CompactSpace (UniformSpace.Completion (Quotient K.setoid)) := by
+  haveI : IsManifold I3 1 M := inferInstance
   have hmap : NeBot (map (Subtype.val : Ico 0 b → ℝ)
       (comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b))) := by
     rw [map_comap_setCoe_val]
@@ -1121,10 +1126,15 @@ theorem exists_punctured_cone_end_of_spatial_necks
             metricScalarAt (metric.restrictOpen W) (x n) *
               dist (x n : UniformSpace.Completion W) qW ^ 2 ≤ B) ∧
           Nonempty (DifferentialGeometry.Toponogov.PuncturedConeApproximation qW delta) := by
-  obtain ⟨t, nk, htstrict, htend, _, _, _, _, eta, Ψ, hann, _, _, _, _, _, _, _, _, _,
-    _, _, _, _, _, _, _, _, E, theta, _, _, _, _, D, _, hrest⟩ :=
+  haveI : IsManifold I3 1 M := inferInstance
+  obtain ⟨t, nk, hsequence⟩ :=
     exists_spatialNeck_sequence_with_punctured_completion metric hmetric hb ha hsmall
       hsec g hg hblow q hq hnecks
+  have htstrict := hsequence.1
+  have htend := hsequence.2.1
+  obtain ⟨eta, Ψ, hann, hannular⟩ := hsequence.2.2.2.2.2.2
+  obtain ⟨E, theta, hcylinder⟩ := hannular.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨D, _, hrest⟩ := hcylinder.2.2.2.2
   let W : TopologicalSpace.Opens M :=
     ⟨interior (⋃ n, Ψ (n + 1) '' (univ ×ˢ Icc (0 : ℝ) 1)), isOpen_interior⟩
   obtain ⟨gW, hgW, _, _, hW, hrest⟩ := hrest

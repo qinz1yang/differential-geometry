@@ -104,6 +104,17 @@ theorem bijective_of_injective_R13 {L : ℂ →L[ℝ] ℂ} (h : Function.Injecti
     Function.Bijective L :=
   ⟨h, LinearMap.injective_iff_surjective (f := L.toLinearMap).mp h⟩
 
+private theorem fderivWithin_eq_of_hasFDerivWithinAt_cornered_R13
+    {G : ℂ → ℂ} {D : ℂ →L[ℝ] ℂ} {S : Set ℂ} {z : ℂ}
+    (hd : HasFDerivWithinAt G D S z) (hS : UniqueDiffWithinAt ℝ S z) :
+    fderivWithin ℝ G S z = D :=
+  hd.fderivWithin hS
+
+private theorem fderivWithin_of_mem_nhds_cornered_R13
+    {G : ℂ → ℂ} {S : Set ℂ} {z : ℂ} (hS : S ∈ 𝓝 z) :
+    fderivWithin ℝ G S z = fderiv ℝ G z :=
+  fderivWithin_of_mem_nhds hS
+
 variable [T3Space M]
 
 /-- **G6c 主定理（R13 本体，以 R13-S 的 Schoenflies 映射 `B` 为输入）。**  `u` Morrey 极小、`D°` 上
@@ -163,7 +174,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     have h := hz.2
     rw [Metric.mem_closedBall, ofReal_zero, dist_zero_right] at h
     rw [Metric.mem_closedBall, dist_zero_right]
-    linarith
+    linarith only [h]
   have hSDc : ∀ z ∈ S, conj z ∈ Metric.closedBall (0 : ℂ) 1 ∧ (conj z).im ≤ 0 := by
     intro z hz
     obtain ⟨h1, h2⟩ := hSD z hz
@@ -171,10 +182,11 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     · rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_conj]
       simpa using h1
     · rw [conj_im]
-      linarith
+      exact neg_nonpos.mpr h2
   have hOS : (openHalfDisk 0 (1 / 2) : Set ℂ) ⊆ S :=
     fun z hz => ⟨(show 0 < z.im from hz.1).le, Metric.ball_subset_closedBall hz.2⟩
   have hSuniq : ∀ z ∈ S, UniqueDiffWithinAt ℝ S z := by
+    clear! E M
     intro z hz
     refine uniqueDiffOn_convex ((convex_halfSpace_im_ge 0).inter (convex_closedBall _ _))
       ⟨(Complex.I / 4), ?_⟩ z hz
@@ -210,6 +222,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     hsub₁ (hBK.mapsTo (hmapsc hz).2)
   -- derivative of `G₂` within `S`
   have hG₂deriv : ∀ z ∈ S, Function.Injective (fderivWithin ℝ G₂ S z) := by
+    clear! E M
     intro z hz
     have hy := hmapsc hz
     have hBd : DifferentiableWithinAt ℝ B Ω₂ (χ (conj z)) := by
@@ -226,7 +239,7 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
       (fun z hz => (hmapsc hz).2)
     have hfd : fderivWithin ℝ G₂ S z = (fderivWithin ℝ B Ω₂ (χ (conj z))).comp
         ((fderiv ℝ (χ : ℂ → ℂ) (conj z)).comp (conjCLE : ℂ →L[ℝ] ℂ)) :=
-      hcomp.fderivWithin (hSuniq z hz)
+      fderivWithin_eq_of_hasFDerivWithinAt_cornered_R13 hcomp (hSuniq z hz)
     rw [hfd]
     exact (hBi _ hy).comp ((bijective_fderiv_partialDiffeomorph_R13 χ hχs).injective.comp
       conjCLE.injective)
@@ -252,9 +265,13 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     have hχs : z ∈ χ.source := hsrc (hSD z hz).1
     have hχd : DifferentiableAt ℝ (χ : ℂ → ℂ) z :=
       (hχcd.contDiffAt (χ.open_source.mem_nhds hχs)).differentiableAt (by simp)
+    have hχfd : fderivWithin ℝ (χ : ℂ → ℂ) S z = fderiv ℝ (χ : ℂ → ℂ) z := by
+      clear! E M
+      exact fderivWithin_eq_of_hasFDerivWithinAt_cornered_R13
+        hχd.hasFDerivAt.hasFDerivWithinAt (hSuniq z hz)
     rw [mfderivWithin_congr_R13 hF₁S hz,
       mfderivWithin_comp_eq_R13 (hSuniq z hz) (hUd _ (hχS hz)) hχd.differentiableWithinAt,
-      hχd.fderivWithin (hSuniq z hz)]
+      hχfd]
   have hD₂ : ∀ z ∈ S, (show ℂ →L[ℝ] E from
       mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ ∘ conj) S z) =
       (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G₂ z)).comp (fderivWithin ℝ G₂ S z) := by
@@ -264,21 +281,25 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
         ((hG₂cd z hz).differentiableWithinAt (by simp))]
   have hi₁ : ∀ z ∈ S, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ) S z) := by
-    intro z hz
-    have h : Function.Injective ((show ℂ →L[ℝ] E from
-        mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (χ z)).comp (fderiv ℝ (χ : ℂ → ℂ) z)) :=
-      (hiU _ (hχS hz)).comp
-        (bijective_fderiv_partialDiffeomorph_R13 χ (hsrc (hSD z hz).1)).injective
-    rw [← hD₁ z hz] at h
-    exact h
+    intro z hz x y hxy
+    have hxy' : (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (χ z))
+        (fderiv ℝ (χ : ℂ → ℂ) z x) =
+        (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (χ z))
+          (fderiv ℝ (χ : ℂ → ℂ) z y) :=
+      (congrArg (fun D : ℂ →L[ℝ] E => D x) (hD₁ z hz)).symm.trans
+        (hxy.trans (congrArg (fun D : ℂ →L[ℝ] E => D y) (hD₁ z hz)))
+    exact (bijective_fderiv_partialDiffeomorph_R13 χ (hsrc (hSD z hz).1)).injective
+      ((hiU _ (hχS hz)) hxy')
   have hi₂ : ∀ z ∈ S, Function.Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension v ∘ χ ∘ conj) S z) := by
-    intro z hz
-    have h : Function.Injective ((show ℂ →L[ℝ] E from
-        mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G₂ z)).comp (fderivWithin ℝ G₂ S z)) :=
-      (hiU _ (hG₂ball hz)).comp (hG₂deriv z hz)
-    rw [← hD₂ z hz] at h
-    exact h
+    intro z hz x y hxy
+    have hxy' : (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G₂ z))
+        (fderivWithin ℝ G₂ S z x) =
+        (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (G₂ z))
+          (fderivWithin ℝ G₂ S z y) :=
+      (congrArg (fun D : ℂ →L[ℝ] E => D x) (hD₂ z hz)).symm.trans
+        (hxy.trans (congrArg (fun D : ℂ →L[ℝ] E => D y) (hD₂ z hz)))
+    exact (hG₂deriv z hz) ((hiU _ (hG₂ball hz)) hxy')
   -- open half disk data
   have hψ₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (χ : ℂ → ℂ) (openHalfDisk 0 (1 / 2)) :=
     χ.contMDiffOn_toFun.mono fun z hz => hsrc (hSD z (hOS hz)).1
@@ -290,10 +311,11 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
       (hsrc (hSD z (hOS hz)).1)).mfderivToContinuousLinearEquiv (by simp)).bijective
   have hbij₂ : ∀ z ∈ (openHalfDisk 0 (1 / 2) : Set ℂ), Function.Bijective
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) G₂ z) := by
+    clear! E M
     intro z hz
     have hSn : S ∈ 𝓝 z := mem_of_superset ((openHalfDisk 0 (1 / 2)).isOpen.mem_nhds hz) hOS
     have h := hG₂deriv z (hOS hz)
-    rw [fderivWithin_of_mem_nhds hSn] at h
+    rw [fderivWithin_of_mem_nhds_cornered_R13 hSn] at h
     rw [mfderiv_eq_fderiv]
     exact bijective_of_injective_R13 h
   -- R4C：exchange disk 是极小盘 ⇒ seam 点 `η₊ + η₋ = 0`
@@ -350,11 +372,14 @@ theorem IsMorreyDisk.not_transverse_cornered_of_schoenflies_R13
     obtain ⟨x', hx'⟩ := hCA y
     refine ⟨x - x', ?_⟩
     change A (x - x') = e
-    rw [map_sub, hx', ← hxy]
-    change A x - C y = A x + -(C y)
-    abel
+    change A x + -(C y) = e at hxy
+    calc
+      A (x - x') = A x - A x' := A.map_sub x x'
+      _ = A x - C y := congrArg (fun e' => A x - e') hx'
+      _ = A x + -(C y) := sub_eq_add_neg _ _
+      _ = e := hxy
   have h1 := LinearMap.finrank_range_le A.toLinearMap
   rw [htop, finrank_top, hdim, Complex.finrank_real_complex] at h1
-  norm_num at h1
+  exact (by decide : ¬ (3 : ℕ) ≤ 2) h1
 
 end DifferentialGeometry.Geometry

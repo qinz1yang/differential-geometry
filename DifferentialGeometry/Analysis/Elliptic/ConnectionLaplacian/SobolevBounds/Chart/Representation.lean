@@ -171,6 +171,64 @@ private lemma sq_eLpNorm_two_eq_lintegral_enorm_sq
   have h_eq : ((1 : ℝ) / 2) * ((2 : ℕ) : ℝ) = 1 := by norm_num
   rw [h_eq, ENNReal.rpow_one, hI_eq]
 
+private lemma ofReal_mul_sq_le_const_sum_sq
+    {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (K ρ v : ℝ) (f : ι → κ → ℝ) (hK : 0 ≤ K)
+    (hv : v ^ 2 ≤ K * ∑ i, ∑ j, (f i j) ^ 2) :
+    ENNReal.ofReal (ρ ^ 2) * ENNReal.ofReal (v ^ 2) ≤
+      ENNReal.ofReal K * ∑ i, ∑ j, ENNReal.ofReal ((ρ * f i j) ^ 2) := by
+  classical
+  rw [← ENNReal.ofReal_mul (sq_nonneg ρ)]
+  have hscale := mul_le_mul_of_nonneg_left hv (sq_nonneg ρ)
+  have hdistrib : ρ ^ 2 * (K * ∑ i, ∑ j, (f i j) ^ 2) =
+      K * ∑ i, ∑ j, (ρ * f i j) ^ 2 := by
+    simp_rw [mul_pow, ← Finset.mul_sum]
+    ring
+  rw [hdistrib] at hscale
+  refine (ENNReal.ofReal_le_ofReal hscale).trans_eq ?_
+  rw [ENNReal.ofReal_mul hK,
+    ENNReal.ofReal_sum_of_nonneg (fun i _ => Finset.sum_nonneg (fun j _ => sq_nonneg _))]
+  congr 1
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  exact ENNReal.ofReal_sum_of_nonneg (fun j _ => sq_nonneg _)
+
+private lemma lintegral_ofReal_sq_eq_sq_eLpNorm_two
+    {X : Type*} [MeasurableSpace X] (f : X → ℝ) (μ : Measure X)
+    (hf : AEStronglyMeasurable f μ) :
+    (∫⁻ x, ENNReal.ofReal ((f x) ^ 2) ∂μ) = (eLpNorm f 2 μ) ^ 2 := by
+  rw [sq_eLpNorm_two_eq_lintegral_enorm_sq f μ hf]
+  refine lintegral_congr (fun x => ?_)
+  rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _) 2,
+    Real.norm_eq_abs, sq_abs]
+
+private lemma setLIntegral_le_const_sum_sq_eLpNorm_two
+    {X ι κ : Type*} [MeasurableSpace X] [Fintype ι] [Fintype κ]
+    (S : Set X) (μ : Measure X) (hS : MeasurableSet S)
+    (lhs : X → ℝ≥0∞) (f : ι → κ → X → ℝ) (K : ℝ)
+    (hf : ∀ i j, Measurable (f i j))
+    (hbound : ∀ x ∈ S, lhs x ≤
+      ENNReal.ofReal K * ∑ i, ∑ j, ENNReal.ofReal ((f i j x) ^ 2)) :
+    (∫⁻ x in S, lhs x ∂μ) ≤
+      ENNReal.ofReal K * ∑ i, ∑ j, (eLpNorm (f i j) 2 (μ.restrict S)) ^ 2 := by
+  classical
+  have hsq : ∀ i j, Measurable (fun x => ENNReal.ofReal ((f i j x) ^ 2)) :=
+    fun i j => ENNReal.measurable_ofReal.comp
+      ((continuous_pow 2).measurable.comp (hf i j))
+  have hint := setLIntegral_mono_ae' (μ := μ) hS
+    (Filter.Eventually.of_forall (fun x hx => hbound x hx))
+  rw [MeasureTheory.lintegral_const_mul' _ _ ENNReal.ofReal_ne_top] at hint
+  have hsum : (∫⁻ x in S, (∑ i, ∑ j, ENNReal.ofReal ((f i j x) ^ 2)) ∂μ) =
+      ∑ i, ∑ j, (eLpNorm (f i j) 2 (μ.restrict S)) ^ 2 := by
+    rw [MeasureTheory.lintegral_finsetSum _
+      (fun i _ => Finset.measurable_sum _ (fun j _ => hsq i j))]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [MeasureTheory.lintegral_finsetSum _ (fun j _ => hsq i j)]
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    exact lintegral_ofReal_sq_eq_sq_eLpNorm_two (f i j) (μ.restrict S)
+      (hf i j).aestronglyMeasurable
+  rw [hsum] at hint
+  exact hint
+
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp_L2NormSq
@@ -220,196 +278,45 @@ theorem chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp_L2NormSq
         ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
           ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
             rhsIntegrand Idx Jdx y := by
-    intro y _hy
-    set b : M := sym y
-    set ρ : ℝ := (chartAtlasPOU I M α : M → ℝ) b
-    set V_norm : ℝ := ‖tensorRSChartESectionRepr (I := I) r s α
-      (fun z : M => T.toSection z) b‖
-    have hρ_nn : 0 ≤ ρ :=
-      (chartAtlasPOU I M).nonneg α b
-    have hV_norm_nn : 0 ≤ V_norm := norm_nonneg _
-    have h_sq := reprNormSq_le_sum_components_sq (I := I) (M := M) g r s T α b
-    have h_scaled : ρ ^ 2 * V_norm ^ 2 ≤ ρ ^ 2 *
-        (N * Bnorm ^ 2 *
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) :=
-      mul_le_mul_of_nonneg_left h_sq (sq_nonneg _)
-    have h_distrib : ρ ^ 2 *
-        (N * Bnorm ^ 2 *
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) =
-        N * Bnorm ^ 2 *
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              ρ ^ 2 *
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2 := by
-      rw [show (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              ρ ^ 2 *
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) =
-          ρ ^ 2 * (∑ Idx, ∑ Jdx,
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) from by
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun Idx _ => ?_)
-        rw [Finset.mul_sum]]
-      ring
-    rw [h_distrib] at h_scaled
-    have hLHS_eq : lhsIntegrand y = ENNReal.ofReal (ρ ^ 2 * V_norm ^ 2) := by
-      change ENNReal.ofReal (ρ ^ 2) * ENNReal.ofReal (V_norm ^ 2) = _
-      rw [← ENNReal.ofReal_mul (sq_nonneg _)]
-    rw [hLHS_eq]
-    have h_ennreal :
-        ENNReal.ofReal (ρ ^ 2 * V_norm ^ 2) ≤
-        ENNReal.ofReal (N * Bnorm ^ 2 *
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              ρ ^ 2 *
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) :=
-      ENNReal.ofReal_le_ofReal h_scaled
-    refine le_trans h_ennreal ?_
-    rw [ENNReal.ofReal_mul (mul_nonneg hN_nn (sq_nonneg _))]
-    have h_ofReal_double_sum :
-        ENNReal.ofReal
-          (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              ρ ^ 2 *
-                (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) =
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              ENNReal.ofReal
-                (ρ ^ 2 *
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) := by
-      rw [ENNReal.ofReal_sum_of_nonneg
-        (fun Idx _ => Finset.sum_nonneg
-          (fun Jdx _ => mul_nonneg (sq_nonneg _) (sq_nonneg _)))]
-      refine Finset.sum_congr rfl (fun Idx _ => ?_)
-      rw [ENNReal.ofReal_sum_of_nonneg
-        (fun Jdx _ => mul_nonneg (sq_nonneg _) (sq_nonneg _))]
-    rw [h_ofReal_double_sum]
-    have h_sum_eq :
-        (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              ENNReal.ofReal
-                (ρ ^ 2 *
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2)) =
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rhsIntegrand Idx Jdx y := by
-      refine Finset.sum_congr rfl (fun Idx _ => ?_)
-      refine Finset.sum_congr rfl (fun Jdx _ => ?_)
-      change ENNReal.ofReal
-          (ρ ^ 2 *
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b) ^ 2) =
-        ENNReal.ofReal
-          ((tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y) ^ 2)
-      have h_apply := tensorChartComp_apply_of_mem (I := I) (M := M) g r s T α Idx Jdx _hy
-      rw [h_apply]
-      have h_pou_eq : tensorChartComponentPou (I := I) (M := M) g r s T α Idx Jdx b =
-          ρ * tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx b := by
-        unfold tensorChartComponentPou
-        rfl
-      rw [h_pou_eq]
-      congr 1
-      ring
-    rw [h_sum_eq]
-  have h_int_mono :
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, lhsIntegrand y
-          ∂(volume : Measure EuclN) ≤
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            ENNReal.ofReal (N * Bnorm ^ 2) *
-              ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-                ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-                  rhsIntegrand Idx Jdx y
-            ∂(volume : Measure EuclN) :=
-    setLIntegral_mono_ae' (chartTargetEuclid_measurableSet (I := I) (M := M) α)
-      (Filter.Eventually.of_forall (fun y hy => h_pt y hy))
-  rw [show (fun y : EuclN =>
-      ENNReal.ofReal (N * Bnorm ^ 2) *
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            rhsIntegrand Idx Jdx y) =
-      (fun y : EuclN =>
-        ENNReal.ofReal (N * Bnorm ^ 2) *
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rhsIntegrand Idx Jdx y) from rfl] at h_int_mono
-  rw [MeasureTheory.lintegral_const_mul' _ _ ENNReal.ofReal_ne_top] at h_int_mono
-  have h_rhsIntegrand_meas : ∀ Idx Jdx,
-      Measurable (fun y : EuclN => rhsIntegrand Idx Jdx y) := by
-    intro Idx Jdx
-    refine ENNReal.measurable_ofReal.comp ?_
-    refine (continuous_pow 2).measurable.comp ?_
-    exact (tensorChartComp_continuous (I := I) (M := M) g r s T α Idx Jdx).measurable
-  have h_int_double_sum :
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              rhsIntegrand Idx Jdx y) ∂(volume : Measure EuclN) =
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                rhsIntegrand Idx Jdx y ∂(volume : Measure EuclN) := by
-    rw [MeasureTheory.lintegral_finsetSum _
-      (fun Idx _ => by
-        exact Finset.measurable_sum _ (fun Jdx _ => h_rhsIntegrand_meas Idx Jdx))]
+    intro y hy
+    have hbound := ofReal_mul_sq_le_const_sum_sq (N * Bnorm ^ 2)
+      ((chartAtlasPOU I M α : M → ℝ) (sym y))
+      ‖tensorRSChartESectionRepr (I := I) r s α
+        (fun z : M => T.toSection z) (sym y)‖
+      (fun Idx Jdx =>
+        tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx (sym y))
+      (mul_nonneg hN_nn (sq_nonneg _))
+      (reprNormSq_le_sum_components_sq (I := I) (M := M) g r s T α (sym y))
+    change lhsIntegrand y ≤ _ at hbound
+    refine hbound.trans_eq ?_
+    congr 1
     refine Finset.sum_congr rfl (fun Idx _ => ?_)
-    exact MeasureTheory.lintegral_finsetSum _
-      (fun Jdx _ => h_rhsIntegrand_meas Idx Jdx)
-  rw [h_int_double_sum] at h_int_mono
-  have h_per_idx_jdx : ∀ Idx Jdx,
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          rhsIntegrand Idx Jdx y ∂(volume : Measure EuclN) ≤
-        (iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2
-          (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-          (chartTargetEuclid (I := I) (M := M) α)) ^ 2 := by
-    intro Idx Jdx
-    have h_rhs_eq_enorm :
-        (fun y : EuclN => rhsIntegrand Idx Jdx y) =
-          (fun y : EuclN =>
-            ‖tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y‖ₑ ^ 2) := by
-      funext y
-      change ENNReal.ofReal
-          ((tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y) ^ 2) =
-        ‖tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y‖ₑ ^ 2
-      rw [show ((tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y) ^ 2) =
-          ‖tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y‖ ^ 2 from by
-        rw [Real.norm_eq_abs, sq_abs]]
-      rw [show ENNReal.ofReal
-          (‖tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y‖ ^ 2) =
-            (ENNReal.ofReal
-              ‖tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y‖) ^ 2 from
-        ENNReal.ofReal_pow (norm_nonneg _) 2]
-      rw [ofReal_norm]
-    rw [h_rhs_eq_enorm]
-    have h_sq_eLp :=
-      sq_eLpNorm_two_eq_lintegral_enorm_sq
+    refine Finset.sum_congr rfl (fun Jdx _ => ?_)
+    change ENNReal.ofReal
+        (((chartAtlasPOU I M α : M → ℝ) (sym y) *
+          tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx (sym y)) ^ 2) =
+      ENNReal.ofReal ((tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y) ^ 2)
+    rw [tensorChartComp_apply_of_mem (I := I) (M := M) g r s T α Idx Jdx hy]
+    rfl
+  have hint := setLIntegral_le_const_sum_sq_eLpNorm_two
+    (chartTargetEuclid (I := I) (M := M) α) (volume : Measure EuclN)
+    (chartTargetEuclid_measurableSet (I := I) (M := M) α) lhsIntegrand
+    (fun Idx Jdx => tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
+    (N * Bnorm ^ 2)
+    (fun Idx Jdx =>
+      (tensorChartComp_continuous (I := I) (M := M) g r s T α Idx Jdx).measurable)
+    h_pt
+  have hnorm : ∀ Idx Jdx,
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2
         (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
+        (chartTargetEuclid (I := I) (M := M) α) =
+      eLpNorm (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) 2
         ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α))
-        ((tensorChartComp_continuous (I := I) (M := M) g r s T α Idx Jdx).measurable
-          |>.aestronglyMeasurable)
-    rw [show ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            ‖tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y‖ₑ ^ 2
-            ∂(volume : Measure EuclN) =
-          ∫⁻ y,
-            ‖tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y‖ₑ ^ 2
-            ∂((volume : Measure EuclN).restrict
-              (chartTargetEuclid (I := I) (M := M) α)) from rfl]
-    rw [← h_sq_eLp]
-    rw [show iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2
-            (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-            (chartTargetEuclid (I := I) (M := M) α) =
-          eLpNorm (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx) 2
-            ((volume : Measure EuclN).restrict
-              (chartTargetEuclid (I := I) (M := M) α)) from
-      wkpNorm_zero (d := Module.finrank ℝ E) 2 _ _]
-  refine le_trans h_int_mono ?_
-  refine mul_le_mul_of_nonneg_left ?_ (zero_le)
-  refine Finset.sum_le_sum (fun Idx _ => ?_)
-  refine Finset.sum_le_sum (fun Jdx _ => ?_)
-  exact h_per_idx_jdx Idx Jdx
+          (chartTargetEuclid (I := I) (M := M) α)) :=
+    fun Idx Jdx => wkpNorm_zero (d := Module.finrank ℝ E) 2 _ _
+  change (∫⁻ y in chartTargetEuclid (I := I) (M := M) α, lhsIntegrand y
+    ∂(volume : Measure EuclN)) ≤ _
+  simpa only [hnorm] using hint
 
 end Elliptic
 end Analysis

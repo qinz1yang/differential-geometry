@@ -148,50 +148,30 @@ lemma curvatureCommutatorRemainderSection_slice_eval_value_local
                   (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
                     (smoothOrthoFrame_smooth (I := I) g x a)) x (m k))) := by
   classical
-  set Ba : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
-      (smoothOrthoFrame_smooth (I := I) g x a) with hBa
-  set A : Π b : M, Tensor0SSpace s I b := unitEvalSection (I := I) (M := M) g s S with hA
-  rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-        tensor0SToTensorRS (I := I) (M := M) x
-          (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-              (curvatureCommutatorRemainderSection (I := I) (M := M) g s S).toSection x)
-              (unitZeroSec (I := I) (M := M) x))
-            (smoothOrthoFrame (I := I) g x a x))) =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-        ∑ i : Fin (Module.finrank ℝ E),
-          nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
-            (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
-            (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x) from
-    curvatureCommutatorRemainderSection_slice_eq (I := I) (M := M) g s S x a]
-  rw [eval_unit_finsum (I := I) (M := M) s x Finset.univ
+  refine (congrArg
+    (fun T : TensorRSSpace 0 s I x =>
+      Tensor0SSpace.eval
+        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
+          (unitZeroSec (I := I) (M := M) x)) m)
+    (curvatureCommutatorRemainderSection_slice_eq (I := I) (M := M) g s S x a)).trans ?_
+  refine (eval_unit_finsum (I := I) (M := M) s x Finset.univ
     (fun i => nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
       (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
-      (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x) m]
-  have hper : ∀ i : Fin (Module.finrank ℝ E),
-      Tensor0SSpace.eval ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-        nablaTensorCurvSec (I := I) g (tensorCov (I := I) g 0 s)
-          (smoothOrthoFrame (I := I) g x i) (smoothOrthoFrame (I := I) g x i)
-          (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x)
-        (unitZeroSec (I := I) (M := M) x)) m =
-      Tensor0SSpace.eval
-        (nablaTensor0SCurv (I := I) g s
-          (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
-            (smoothOrthoFrame_smooth (I := I) g x i))
-          (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
-            (smoothOrthoFrame_smooth (I := I) g x i)) Ba A x) m := by
-    intro i
-    exact nablaTensorCurvSec_tensorRSCov_unitEval (I := I) (M := M) g s
-      (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
-        (smoothOrthoFrame_smooth (I := I) g x i))
-      (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
-        (smoothOrthoFrame_smooth (I := I) g x i))
-      (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
-        (smoothOrthoFrame_smooth (I := I) g x a)) S.toSection x ▸ rfl
-  rw [Finset.sum_congr rfl (fun i _ => hper i)]
-  rw [frame_sum_nablaTensor0SCurv_diag_baseSlot_eval (I := I) g s Ba A
-    (contMDiff_unitEvalSection (I := I) (M := M) g s S) x m]
+      (smoothOrthoFrame (I := I) g x a) (fun y : M => S.toSection y) x) m).trans ?_
+  refine (Finset.sum_congr rfl (fun i _ =>
+    congrArg (fun T : Tensor0SSpace s I x => Tensor0SSpace.eval T m)
+      (nablaTensorCurvSec_tensorRSCov_unitEval (I := I) (M := M) g s
+        (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
+          (smoothOrthoFrame_smooth (I := I) g x i))
+        (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x i)
+          (smoothOrthoFrame_smooth (I := I) g x i))
+        (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
+          (smoothOrthoFrame_smooth (I := I) g x a)) S.toSection x))).trans ?_
+  exact frame_sum_nablaTensor0SCurv_diag_baseSlot_eval (I := I) g s
+    (ContMDiffSection.mk (smoothOrthoFrame (I := I) g x a)
+      (smoothOrthoFrame_smooth (I := I) g x a))
+    (unitEvalSection (I := I) (M := M) g s S)
+    (contMDiff_unitEvalSection (I := I) (M := M) g s S) x m
 
 lemma curvatureCommutatorRemainderSection_value_local
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S₁ S₂ : SmoothCcTensor g 0 s) (x : M)

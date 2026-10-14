@@ -605,7 +605,7 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
   intro t ht
   rcases lt_or_ge a b with hab | hab
   swap
-  · have ht0 : t = 0 := by linarith [ht.1, ht.2]
+  · have ht0 : t = 0 := by linarith only [ha, hb, hab, ht.1, ht.2]
     rw [ht0]; exact h0'
   have hVP : PVF[H, g, p, V, Icc a b] :=
     (isParallelAlongFinite_geodesicFlow_iff hr1 (fun t _ => hdom t)
@@ -623,7 +623,9 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
     obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hopen x ⟨hq, hxs⟩
     have hsub : ∀ σ ∈ Icc (x - ε / 2) (x + ε / 2),
         (g.geodesicFlow p σ).proj ∈ (chartAt H q).source ∧ (g.geodesicFlow p σ).proj ∈ cZ.source :=
-      fun σ hσ => hball (by rw [Real.ball_eq_Ioo]; constructor <;> linarith [hσ.1, hσ.2])
+      fun σ hσ => hball (by
+        rw [Real.ball_eq_Ioo]
+        constructor <;> linarith only [hσ.1, hσ.2, hε])
     obtain ⟨N, hN⟩ := Submodule.exists_isCompl A.direction
     set Q : E →L[ℝ] E := LinearMap.toContinuousLinearMap (N.projection A.direction hN.symm) with hQdef
     have hQ0 : ∀ w, Q w = 0 ↔ w ∈ A.direction := fun w =>
@@ -678,7 +680,8 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
       rw [hsplit, map_add, htan, zero_add]
     refine ⟨J, ?_, fun y hy z hz hyT => ?_⟩
     · rw [← hJ]
-      exact inter_mem_nhdsWithin _ (Icc_mem_nhds (by linarith) (by linarith))
+      exact inter_mem_nhdsWithin _
+        (Icc_mem_nhds (by linarith only [hε]) (by linarith only [hε]))
     · have hYy : Q (Y y) = 0 := (hQ0 _).2
         ((mem_sliceTangent_chart_iff_ofOrder hk0 (hγ y (hJ₁ hy)) hA (hsub y (hJ₂ hy)).2 himage).1 hyT)
       have heq := eqOn_Icc_of_hasDerivWithinAt_linear (K := C.toNNReal)
@@ -687,7 +690,7 @@ theorem isParallel_mem_sliceTangent_of_totallyGeodesic
         (fun σ hσ => Q.continuous.continuousAt.comp_continuousWithinAt
           ((continuousWithinAt_sliceRep hr1 g hk2 hdom (hsub σ (hJ₂ hσ)).1 (hsub σ (hJ₂ hσ)).2
             (hVc σ (hJ₁ hσ))).mono hJ₁)) continuousOn_const hQY
-        (fun σ _ => by simpa using hasDerivWithinAt_const σ J (0 : E)) hy hYy
+        (fun σ _ => by simpa only [map_zero] using hasDerivWithinAt_const σ J (0 : E)) hy hYy
       exact (mem_sliceTangent_chart_iff_ofOrder hk0 (hγ z (hJ₁ hz)) hA (hsub z (hJ₂ hz)).2
         himage).2 ((hQ0 _).1 (heq hz))
   refine isPreconnected_Icc.induction₂' (fun x y => V x ∈ sliceTangent I Z (g.geodesicFlow p x).proj →

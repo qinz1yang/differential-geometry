@@ -46,12 +46,15 @@ theorem HalfLineMetricConvergenceData.metric_inner_antitoneOn_of_poleEndpointRes
   change t ≤ 0 at ht
   apply co.inner_le_of_eventually_source_inner_le Phi ht hs
   exact Filter.Eventually.of_forall fun k y w => by
-    rw [poleEndpointRescaledFlowSeq_metric_eq_shift,
-      poleEndpointRescaledFlowSeq_metric_eq_shift]
+    rw [poleEndpointRescaledFlowSeq_metric_eq_shift F hcar hreg b hbmem tau q hsigma
+        (phi (co.φ k)) t,
+      poleEndpointRescaledFlowSeq_metric_eq_shift F hcar hreg b hbmem tau q hsigma
+        (phi (co.φ k)) s]
     have hanti := IsAncientKappaSolution.metric_inner_antitoneOn
       ((U).term (phi (co.φ k))) (hancient (phi (co.φ k))) y w
-    exact hanti (by change s - 1 ≤ 0; linarith)
-      (by change t - 1 ≤ 0; linarith) (sub_le_sub_right hst 1)
+    exact hanti (by change s - 1 ≤ 0; exact sub_nonpos.mpr (hs.trans zero_le_one))
+      (by change t - 1 ≤ 0; exact sub_nonpos.mpr (ht.trans zero_le_one))
+      (sub_le_sub_right hst 1)
 
 theorem HalfLineMetricConvergenceData.metric_inner_le_at_reflected_times
     (Phi : PointedCGHMaps Y P phi) {R : SmoothRiemannianMetric I P.M}

@@ -43,29 +43,33 @@ theorem event_step_S10 {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc
     (by exact convex_Ico a s) (by
       show interior (Ico a s) ⊆ Ioo a s
       rw [interior_Ico])
-    (fun t ht => by have := ht.1; linarith)
+    (fun t ht => add_pos_of_nonneg_of_pos (ha.trans ht.1) hc)
     (fun t ht x => by rw [solution_scalar_eq_S10]; exact hR t ht x)
   have has : a < s := E.incoming.lt
-  have hapos : 0 < a + c := by linarith
-  have hspos : 0 < s + c := by linarith
+  have hapos : 0 < a + c := add_pos_of_nonneg_of_pos ha hc
+  have hspos : 0 < s + c := add_pos_of_nonneg_of_pos (ha.trans has.le) hc
   set B : ℝ := flowVolume_S10 S a * (a + c) ^ (-(3 / 2 : ℝ)) * (s + c) ^ (3 / 2 : ℝ) with hBdef
   have hVa : 0 ≤ flowVolume_S10 S a := ENNReal.toReal_nonneg
-  have hB0 : 0 ≤ B := by positivity
+  have hB0 : 0 ≤ B :=
+    mul_nonneg (mul_nonneg hVa (Real.rpow_pos_of_pos hapos _).le)
+      (Real.rpow_pos_of_pos hspos _).le
   have hbound : ∀ t ∈ Ioo a s, riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric t) univ ≤
       ENNReal.ofReal B := by
     intro t ht
     have hcar : t ∈ Ico a s := ⟨ht.1.le, ht.2⟩
     have h1 := hanti (show a ∈ Ico a s from ⟨le_rfl, has⟩) hcar ht.1.le
-    have htpos : 0 < t + c := by linarith [ht.1]
+    have htpos : 0 < t + c := add_pos_of_nonneg_of_pos (ha.trans ht.1.le) hc
     have h2 : flowVolume_S10 S t ≤ B := by
       have h3 : flowVolume_S10 S t = flowVolume_S10 S t * (t + c) ^ (-(3 / 2 : ℝ)) * (t + c) ^ (3 / 2 : ℝ) := by
         rw [mul_assoc, ← Real.rpow_add htpos]; simp
       rw [h3]
       have h4 : (t + c) ^ (3 / 2 : ℝ) ≤ (s + c) ^ (3 / 2 : ℝ) :=
-        Real.rpow_le_rpow htpos.le (by linarith [ht.2]) (by norm_num)
+        Real.rpow_le_rpow htpos.le (_root_.add_le_add ht.2.le (le_refl c)) (by norm_num)
       calc _ ≤ flowVolume_S10 S a * (a + c) ^ (-(3 / 2 : ℝ)) * (t + c) ^ (3 / 2 : ℝ) := by
-            gcongr
-        _ ≤ B := by rw [hBdef]; gcongr
+            exact mul_le_mul_of_nonneg_right h1 (Real.rpow_pos_of_pos htpos _).le
+        _ ≤ B :=
+          mul_le_mul_of_nonneg_left h4
+            (mul_nonneg hVa (Real.rpow_pos_of_pos hapos _).le)
     have hfin : riemannianVolumeMeasure ThreeModel P.Carrier (E.incoming.flow.base.metric t) univ ≠ ⊤ :=
       (riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := ThreeModel) (M := P.Carrier) _).measure_univ_lt_top.ne
     rw [← ENNReal.ofReal_toReal hfin]

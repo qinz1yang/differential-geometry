@@ -284,6 +284,98 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_source_dual
   intro k
   exact exists_lp_chart_source_sub_divergence_dual α hΩ₀ hΩ₀c hΩ₀s (hB k) (hQ k)
 
+private theorem integral_cutoff_matrix_weak_equation
+    {d : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin d))} {a b : ℝ}
+    {ν : Measure (ℝ × EuclideanSpace ℝ (Fin d))} [IsFiniteMeasure ν]
+    {W C r : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    {A : Fin d → Fin d → ℝ × EuclideanSpace ℝ (Fin d) → ℝ}
+    {H : Fin d → Lp ℝ 2 ν} {η : EuclideanSpace ℝ (Fin d) → ℝ}
+    (hΩ : IsOpen Ω) (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hr : ContDiffOn ℝ (⊤ : ℕ∞) r (Ioo a b ×ˢ Ω))
+    (hrne : ∀ p ∈ Ioo a b ×ˢ Ω, r p ≠ 0)
+    (hAmem : ∀ i j, MemLp (A i j) ∞ ν) (hC : MemLp C 2 ν)
+    (hηmem : MemLp (fun p : ℝ × EuclideanSpace ℝ (Fin d) => η p.2) ∞ ν)
+    (hrinv : MemLp (fun p => (r p)⁻¹) ∞ ν)
+    (hdηr : ∀ j, MemLp (fun p => fderiv ℝ (fun z => η z.2 / r z) p
+      (0, EuclideanSpace.single j 1)) ∞ ν)
+    (hfixed : ∀ ψ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ Ioo a b ×ˢ Ω →
+      (∫ p, W p * fderiv ℝ ψ p (1, 0) ∂ν) =
+        (∑ i, ∑ j, ∫ p, A i j p * H i p *
+          fderiv ℝ (fun z => ψ z / r z) p (0, EuclideanSpace.single j 1) ∂ν) -
+        ∫ p, C p * ψ p ∂ν)
+    (φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
+    (hφc : HasCompactSupport φ) (hφs : tsupport φ ⊆ Ioo a b ×ˢ Ω) :
+    (∫ p, η p.2 * W p * fderiv ℝ φ p (1, 0) ∂ν) =
+      (∑ j, ∫ p, (∑ i, (η p.2 / r p) * A i j p * H i p) *
+        fderiv ℝ φ p (0, EuclideanSpace.single j 1) ∂ν) -
+      ∫ p, (η p.2 * C p - ∑ i, ∑ j, A i j p * H i p *
+        fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) * φ p ∂ν := by
+  classical
+  let P := fun j p => ∑ i, A i j p * H i p
+  have hP (j) : MemLp (P j) 2 ν := by
+    apply memLp_finsetSum
+    intro i _
+    exact (hAmem i j).fun_mul (r := 2) (Lp.memLp (H i))
+  have hpQ (j) : LocallyIntegrable (fun p => η p.2 / r p * P j p) ν := by
+    have hm : MemLp (fun p => η p.2 / r p * P j p) 2 ν := by
+      convert (hηmem.fun_mul (r := ∞) hrinv).fun_mul (r := 2) (hP j) using 1
+      ext p
+      simp [div_eq_mul_inv]
+    exact (hm.integrable (by norm_num)).locallyIntegrable
+  have hpB (j) : LocallyIntegrable (fun p => P j p * fderiv ℝ
+      (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) ν :=
+    (((hP j).fun_mul (r := 2) (hdηr j)).integrable (by norm_num)).locallyIntegrable
+  have hw : ∀ ψ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ,
+      ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+      tsupport ψ ⊆ Ioo a b ×ˢ Ω →
+      (∫ p, W p * fderiv ℝ ψ p (1, 0) ∂ν) =
+        (∑ j, ∫ p, P j p * fderiv ℝ (fun z => ψ z / r z) p
+          (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, C p * ψ p ∂ν := by
+    intro ψ hψ hψc hψs
+    have hψrs : tsupport (fun z => ψ z / r z) ⊆ Ioo a b ×ˢ Ω := by
+      simpa only [div_eq_mul_inv] using
+        (tsupport_mul_subset_left (f := ψ) (g := fun z => (r z)⁻¹)).trans hψs
+    have hψr : ContDiff ℝ (⊤ : ℕ∞) (fun z => ψ z / r z) :=
+      (hψ.contDiffOn.div hr hrne).contDiff_of_tsupport_subset
+        (isOpen_Ioo.prod hΩ) hψrs
+    have hψrc : HasCompactSupport (fun z => ψ z / r z) := by
+      exact hψc.isCompact.of_isClosed_subset (isClosed_tsupport _) (by
+        simpa only [div_eq_mul_inv] using
+          (tsupport_mul_subset_left (f := ψ) (g := fun z => (r z)⁻¹)))
+    have hdψ (j) : MemLp (fun p => fderiv ℝ (fun z => ψ z / r z) p
+        (0, EuclideanSpace.single j 1)) ∞ ν :=
+      ((hψr.continuous_fderiv (by simp)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
+        (hψrc.fderiv_apply ℝ (0, EuclideanSpace.single j 1)) ν
+    have hin (i j) : Integrable (fun p => A i j p * H i p *
+        fderiv ℝ (fun z => ψ z / r z) p (0, EuclideanSpace.single j 1)) ν :=
+      ((((hAmem i j).fun_mul (r := 2) (Lp.memLp (H i))).fun_mul (r := 2)
+        (hdψ j)).integrable (by norm_num))
+    have heach (j) : (∫ p, P j p * fderiv ℝ (fun z => ψ z / r z) p
+        (0, EuclideanSpace.single j 1) ∂ν) =
+        ∑ i, ∫ p, A i j p * H i p * fderiv ℝ (fun z => ψ z / r z) p
+          (0, EuclideanSpace.single j 1) ∂ν := by
+      simp only [P, Finset.sum_mul]
+      exact integral_finsetSum _ (fun i _ => hin i j)
+    simp_rw [heach]
+    rw [Finset.sum_comm]
+    exact hfixed ψ hψ hψc hψs
+  have he := integral_cutoff_weak_equation hΩ hη hr hrne
+    (((hηmem.fun_mul (r := 2) hC).integrable (by norm_num)).locallyIntegrable) hpQ hpB hw
+    φ hφ hφc hφs
+  have hQeq (j) (p : ℝ × EuclideanSpace ℝ (Fin d)) :
+      (η p.2 / r p) * P j p = ∑ i, (η p.2 / r p) * A i j p * H i p := by
+    simp only [P, Finset.mul_sum, mul_assoc]
+  have hBeq (p : ℝ × EuclideanSpace ℝ (Fin d)) :
+      (η p.2 * C p - ∑ j, P j p * fderiv ℝ (fun z => η z.2 / r z) p
+        (0, EuclideanSpace.single j 1)) =
+      η p.2 * C p - ∑ i, ∑ j, A i j p * H i p *
+        fderiv ℝ (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1) := by
+    simp only [P, Finset.sum_mul]
+    rw [Finset.sum_comm]
+  simpa only [hQeq, hBeq] using he
+
 theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -437,62 +529,11 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_weak_equation
       refine ⟨?_⟩
       rw [Measure.restrict_apply MeasurableSet.univ, univ_inter]
       exact (measure_mono subset_closure).trans_lt hΩ₀c.measure_lt_top
-    let P := fun j p => ∑ i, A i j p * H k i p
-    have hP (j) : MemLp (P j) 2 ν := by
-      apply memLp_finsetSum
-      intro i _
-      exact (hAmem i j).fun_mul (r := 2) (Lp.memLp (H k i))
     have hSsub : Ioo t₀ t₁ ×ˢ Ω₀ ⊆ D.regular ×ˢ Ω := by
       intro p hp
       exact ⟨hreg ⟨ht₀.le.trans hp.1.1.le, hp.1.2.le.trans ht₁.le⟩, hsub hp.2⟩
-    have hr := hrall.mono hSsub
-    have hpQ (j) : LocallyIntegrable (fun p => η p.2 / r p * P j p) ν := by
-      have hm : MemLp (fun p => η p.2 / r p * P j p) 2 ν := by
-        convert (hηmem.fun_mul (r := ∞) hrinv).fun_mul (r := 2) (hP j) using 1
-        ext p
-        simp [div_eq_mul_inv]
-      exact (hm.integrable (by norm_num)).locallyIntegrable
-    have hpB (j) : LocallyIntegrable (fun p => P j p * fderiv ℝ
-        (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) ν :=
-      (((hP j).fun_mul (r := 2) (hdηr j)).integrable (by norm_num)).locallyIntegrable
-    have hw : ∀ ψ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
-        tsupport ψ ⊆ Ioo t₀ t₁ ×ˢ Ω₀ →
-        (∫ p, (σ p * V k p) * fderiv ℝ ψ p (1, 0) ∂ν) =
-          (∑ j, ∫ p, P j p * fderiv ℝ (fun z => ψ z / r z) p
-            (0, EuclideanSpace.single j 1) ∂ν) - ∫ p, C k p * ψ p ∂ν := by
-      intro ψ hψ hψc hψs
-      have hψrs : tsupport (fun z => ψ z / r z) ⊆ Ioo t₀ t₁ ×ˢ Ω₀ := by
-        simpa only [div_eq_mul_inv] using (tsupport_mul_subset_left (f := ψ) (g := fun z => (r z)⁻¹)).trans hψs
-      have hψr : ContDiff ℝ (⊤ : ℕ∞) (fun z => ψ z / r z) :=
-        (hψ.contDiffOn.div hr (fun p hp => hrne p (hSsub hp))).contDiff_of_tsupport_subset
-          (isOpen_Ioo.prod hΩ₀) hψrs
-      have hψrc : HasCompactSupport (fun z => ψ z / r z) := by
-        exact hψc.isCompact.of_isClosed_subset (isClosed_tsupport _) (by
-          simpa only [div_eq_mul_inv] using (tsupport_mul_subset_left (f := ψ) (g := fun z => (r z)⁻¹)))
-      have hdψ (j) : MemLp (fun p => fderiv ℝ (fun z => ψ z / r z) p (0, EuclideanSpace.single j 1)) ∞ ν :=
-        ((hψr.continuous_fderiv (by simp)).clm_apply continuous_const).memLp_top_of_hasCompactSupport
-          (hψrc.fderiv_apply ℝ (0, EuclideanSpace.single j 1)) ν
-      have hin (i j) : Integrable (fun p => A i j p * H k i p *
-          fderiv ℝ (fun z => ψ z / r z) p (0, EuclideanSpace.single j 1)) ν :=
-        ((((hAmem i j).fun_mul (r := 2) (Lp.memLp (H k i))).fun_mul (r := 2) (hdψ j)).integrable (by norm_num))
-      have heach (j) : (∫ p, P j p * fderiv ℝ (fun z => ψ z / r z) p
-          (0, EuclideanSpace.single j 1) ∂ν) =
-          ∑ i, ∫ p, A i j p * H k i p * fderiv ℝ (fun z => ψ z / r z) p
-            (0, EuclideanSpace.single j 1) ∂ν := by
-        simp only [P, Finset.sum_mul]
-        exact integral_finsetSum _ (fun i _ => hin i j)
-      simp_rw [heach]
-      rw [Finset.sum_comm]
-      exact hfixed k ψ hψ hψc hψs
-    have he := integral_cutoff_weak_equation hΩ₀ hη hr (fun p hp => hrne p (hSsub hp))
-      (((hηmem.fun_mul (r := 2) (hC k)).integrable (by norm_num)).locallyIntegrable) hpQ hpB hw
-      φ hφ hφc hφs
-    have hQeq (j) (p : ℝ × EuStd) : (η p.2 / r p) * P j p = Q k j p := by
-      simp only [P, Q, Finset.mul_sum, mul_assoc]
-    have hBeq (p : ℝ × EuStd) : (η p.2 * C k p - ∑ j, P j p * fderiv ℝ
-        (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) = B k p := by
-      simp only [P, B, Finset.sum_mul]
-      rw [Finset.sum_comm]
-    simpa only [hQeq, hBeq] using he
+    exact integral_cutoff_matrix_weak_equation hΩ₀ hη (hrall.mono hSsub)
+      (fun p hp => hrne p (hSsub hp)) hAmem (hC k) hηmem hrinv hdηr
+      (hfixed k) φ hφ hφc hφs
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

@@ -923,37 +923,23 @@ theorem integrated_early_log_superlevel_tail_of_supersolution
   let energy : ℝ → ℝ := fun s =>
     localizedDirichletEnergy (I := I) (M := M) averagingCutoff
       (smoothScalarSlice (I := I) g (fun q x => Real.log (u q x)) hlog s)
-  have hcenter_smooth : ContDiff ℝ 1 center :=
-    (contDiff_shiftedLogCenter (I := I) (M := M) g averagingCutoff
-      u hu hpos).of_le (by simp)
-  have hcenter_mono : MonotoneOn center (Icc a τ) :=
-    shifted_log_center_monotone_on
-      (I := I) (M := M) g averagingCutoff u hu hpos hmass hpde
-  have hlevel_cont : Continuous level := by
-    exact continuous_const.sub
-      (continuous_id.mul continuous_const) |>.add continuous_const
-  have htail_int : IntervalIntegrable tailMass volume a τ := by
-    simpa only [tailMass, level, center, hlog] using
-      intervalIntegrable_localizedSuperlevelMass
-        (I := I) (M := M) g deviationCutoff
-          (fun q x => Real.log (u q x)) hlog level hlevel_cont a τ
-  have htail : ∀ s ∈ Icc a τ,
-      (center τ - center s + r) ^ 2 * tailMass s ≤ C * energy s := by
-    intro s hs
-    simpa only [center, tailMass, energy, level, hlog] using
-      early_log_superlevel_tail_with_center_gap_of_supersolution
-        (I := I) (M := M) g deviationCutoff averagingCutoff C hP
-          u hu hpos haτ hs hr.le hmass hpde
-  have henergy : ∀ s ∈ Icc a τ,
-      (1 / 2 : ℝ) * energy s ≤
-        cutoffMass (I := I) (M := M) averagingCutoff * deriv center s := by
-    intro s hs
-    simpa only [energy, center, hlog] using
-      half_localized_dirichlet_energy_le_shifted_log_center_deriv
-        (I := I) (M := M) g averagingCutoff u hu hpos hmass s (hpde s hs)
-  simpa only [tailMass, level, center, hlog] using
-    integral_tail_le_of_center_gap_sq center tailMass energy hcenter_smooth
-      haτ hr hC hmass.le hcenter_mono htail_int htail henergy
+  refine integral_tail_le_of_center_gap_sq center tailMass energy
+    ((contDiff_shiftedLogCenter (I := I) (M := M) g averagingCutoff
+      u hu hpos).of_le (by simp)) haτ hr hC hmass.le
+    (shifted_log_center_monotone_on
+      (I := I) (M := M) g averagingCutoff u hu hpos hmass hpde) ?_ ?_ ?_
+  · exact intervalIntegrable_localizedSuperlevelMass
+      (I := I) (M := M) g deviationCutoff
+      (fun q x => Real.log (u q x)) hlog level
+      (continuous_const.sub
+        (continuous_id.mul continuous_const) |>.add continuous_const) a τ
+  · intro s hs
+    exact early_log_superlevel_tail_with_center_gap_of_supersolution
+      (I := I) (M := M) g deviationCutoff averagingCutoff C hP
+      u hu hpos haτ hs hr.le hmass hpde
+  · intro s hs
+    exact half_localized_dirichlet_energy_le_shifted_log_center_deriv
+      (I := I) (M := M) g averagingCutoff u hu hpos hmass s (hpde s hs)
 
 theorem integrated_late_log_sublevel_tail_of_supersolution
     (g : SmoothRiemannianMetric I M)

@@ -163,22 +163,21 @@ private theorem globalScalarFloor {C : ℕ → ℝ}
   let : ChartedSpace E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
-  dsimp only
+  let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
+  change ∀ q : Ret, L₀ ≤ metricScalarAt gRet q
   intro q
   have hcover := Set.ext_iff.mp (finiteCapRetained_restricted_cover transitionEnd_pos hδ f hf hdisj R
     (fun b => (c * precision b.1)⁻¹) (fun b => (preparedFullCapWidth_bounds c (precision b.1) hc (hδ b.1)).1)) q.val
   rcases hcover.mpr q.property with hold | hcap
   · let p : Old := ⟨q.val, hold⟩
-    have hq : Opens.inclusion (show Old ≤ Ret from inf_le_left) p = q := rfl
-    have hR := (oldCurvature I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w p).1
-    rw [hq] at hR
-    rw [hR]
-    exact hin _
+    exact (hin (finiteRetainedInteriorOriginalMap transitionEnd_pos hδ f hf hdisj U R hRet p)).trans_eq
+      (oldCurvature I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w p).1.symm
   · obtain ⟨b, hb⟩ := mem_iUnion.mp hcap
     have hrange := range_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     have hq : q ∈ range (finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b) := hrange.symm ▸ hb
-    obtain ⟨p, rfl⟩ := hq
-    exact hL₀.trans ((finiteFullPreparedMetric_witness_scalar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w hw b).1 p).le
+    obtain ⟨p, hp⟩ := hq
+    exact (hL₀.trans ((finiteFullPreparedMetric_witness_scalar I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w hw b).1 p).le).trans_eq
+      (congrArg (metricScalarAt gRet) hp)
 
 def FullMetricConclusions (C : ℕ → ℝ) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out

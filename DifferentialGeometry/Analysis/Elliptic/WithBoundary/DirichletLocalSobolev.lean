@@ -186,7 +186,8 @@ private theorem smoothLocalPartialLp_coeFn
     (i : Fin (Module.finrank ℝ EuN)) (s : SmoothScalarDirichlet g) :
     (smoothLocalPartialLp g α hΩ hΩc hΩs i s : EuStd → ℝ) =ᵐ[volume.restrict Ω]
       smoothLocalPartial α i s :=
-  MemLp.coeFn_toLp _
+  MemLp.coeFn_toLp
+    ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 s).1
 
 private def smoothLocalPartialLinear
     (g : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}

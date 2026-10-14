@@ -235,7 +235,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation
       simp only [f, sub_mul, add_mul]
       rw [integral_sub hsumint (hint _ hC), integral_add (hint _ (Lp.memLp Fdiv)) (hint _ (Lp.memLp Flower))]
     change (∫ p, ρ p * V k p * fderiv ℝ φ p (1, 0) ∂ν) = _
-    linarith [hb, hsum', hdiv', hlower, hFeq]
+    linarith only [hb, hsum', hdiv', hlower, hFeq]
   choose F hF using hex
   exact ⟨R, H, F, hR, hH, hHsym, hF⟩
 

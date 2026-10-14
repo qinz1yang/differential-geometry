@@ -316,11 +316,11 @@ theorem exists_ball_injectivity_radius_decay
   let K' : ℝ := K + 1
   have hK' : 0 < K' := by
     dsimp only [K']
-    linarith
+    linarith only [hK]
   have hK'nonneg : 0 ≤ K' := hK'.le
   have hKle : K ≤ K' := by
     dsimp only [K']
-    linarith
+    linarith only [hK]
   let q : ℝ := (n : ℝ) * Real.sqrt K'
   have hq : 0 ≤ q := mul_nonneg (Nat.cast_nonneg _) (Real.sqrt_nonneg _)
   obtain ⟨rCtrl, hrCtrl, hrCtrlLe, herror⟩ :=
@@ -340,22 +340,22 @@ theorem exists_ball_injectivity_radius_decay
   have hs_bhalf : s ≤ b / 2 := (min_le_right _ _).trans (min_le_right _ _)
   have hs_pi : s ≤ Real.pi / (10 * Real.sqrt K') :=
     (min_le_right _ _).trans (min_le_left _ _)
-  have hs_le_rCtrl : s ≤ rCtrl := by linarith
-  have h5s_le_rCtrl : 5 * s ≤ rCtrl := by linarith
+  have hs_le_rCtrl : s ≤ rCtrl := by linarith only [hs_le_rCtrl_div, hrCtrl]
+  have h5s_le_rCtrl : 5 * s ≤ rCtrl := by linarith only [hs_le_rCtrl_div, hrCtrl]
   have h5s_le_three : 5 * s ≤ 3 := h5s_le_rCtrl.trans hrCtrlLe
-  have hs_le_half : s ≤ 1 / 2 := by linarith
-  have hs_le_one : s ≤ 1 := by linarith
-  have htwo_s_le_rCtrl : 2 * s ≤ rCtrl := by linarith
+  have hs_le_half : s ≤ 1 / 2 := by linarith only [hs_bhalf, hb1]
+  have hs_le_one : s ≤ 1 := by linarith only [hs_le_half]
+  have htwo_s_le_rCtrl : 2 * s ≤ rCtrl := by linarith only [hs_le_rCtrl_div, hrCtrl]
   have hs_rho : s < base.ρ := by
-    have h2 : b / 2 < b := by linarith
+    have h2 : b / 2 < b := by linarith only [hb]
     exact hs_bhalf.trans_lt (h2.trans_le hbRho)
-  have h5s_pos : 0 < 5 * s := by linarith
+  have h5s_pos : 0 < 5 * s := by linarith only [hs]
   have h5s_pi : 5 * s ≤ Real.pi / Real.sqrt K' := by
     have h2 : 5 * (Real.pi / (10 * Real.sqrt K')) = Real.pi / (2 * Real.sqrt K') := by ring
     have h3 : Real.pi / (2 * Real.sqrt K') ≤ Real.pi / Real.sqrt K' :=
-      div_le_div_of_nonneg_left Real.pi_pos.le hsqrtK' (by linarith)
-    linarith
-  have h3m5s : 3 * (5 * s) / 4 ≤ 3 := by linarith
+      div_le_div_of_nonneg_left Real.pi_pos.le hsqrtK' (by linarith only [hsqrtK'])
+    linarith only [hs_pi, h2, h3]
+  have h3m5s : 3 * (5 * s) / 4 ≤ 3 := by linarith only [h5s_le_three]
   let dens : ℝ := Real.sqrt (((1 / 2 : ℝ) * modelCoeffMin (E := E) ^ 2) ^ n)
   let unitVol : ℝ := ((modelHaar (E := E)) (Metric.ball (0 : E) 1)).toReal
   let lowerC : ℝ := dens * unitVol
@@ -445,7 +445,7 @@ theorem exists_ball_injectivity_radius_decay
         _ ≤ ENNReal.ofReal A + ENNReal.ofReal 3 := add_le_add hp hy'.le
         _ = ENNReal.ofReal (A + 3) :=
           (ENNReal.ofReal_add hA.le (by norm_num)).symm
-        _ ≤ ENNReal.ofReal (2 * A + 3) := ENNReal.ofReal_le_ofReal (by linarith)
+        _ ≤ ENNReal.ofReal (2 * A + 3) := ENNReal.ofReal_le_ofReal (by linarith only [hA])
     exact (hrm k y hbp).trans hKle
   have hmetricOf : ∀ p : (X.obj k).M, edist (X.obj k).basepoint p ≤ ENNReal.ofReal A →
       ∀ z ∈ Metric.ball (0 : E) rCtrl, ∀ v : E,
@@ -589,16 +589,16 @@ theorem exists_ball_injectivity_radius_decay
       _ ≤ ENNReal.ofReal A + ENNReal.ofReal r := add_le_add hx hy'.le
       _ = ENNReal.ofReal (A + r) := (ENNReal.ofReal_add hA.le hr0).symm
       _ < ENNReal.ofReal (2 * A + 3) := by
-        rw [ENNReal.ofReal_lt_ofReal_iff (by linarith : (0 : ℝ) < 2 * A + 3)]
-        linarith
-  have hDpos : 0 < D + s := by linarith
-  have hsD : s ≤ D + s := by linarith
+        rw [ENNReal.ofReal_lt_ofReal_iff (by linarith only [hA] : (0 : ℝ) < 2 * A + 3)]
+        linarith only [hr]
+  have hDpos : 0 < D + s := by linarith only [hD, hs]
+  have hsD : s ≤ D + s := by linarith only [hD]
   have hrel : VxR * ENNReal.ofReal (hyperbolicRadialVolume q d s) ≤
       ENNReal.ofReal (hyperbolicRadialVolume q d (D + s)) * Vx := by
     simpa only [VxR, Vx, d] using
       (segmentBall_vol_rel_endpoint_of_ricciBoundedBelowOn (I := I)
         (X.obj k).metric hEnorm x hq hs hsD
-        (hRicMono (r := D + s) (by linarith) (by linarith [hDleA])))
+        (hRicMono (r := D + s) hDpos.le (by linarith only [hDleA, hs_le_one])))
   have hmodelShift : hyperbolicRadialVolume q d (D + s) ≤
       (shiftC * Real.exp (C * D)) * hyperbolicRadialVolume q d s := by
     simpa only [shiftC, C, hdSucc, mul_assoc] using
@@ -657,7 +657,7 @@ theorem exists_ball_injectivity_radius_decay
         have hqd : 0 ≤ q * (d : ℝ) := mul_nonneg hq (Nat.cast_nonneg _)
         have hexp : Real.exp (q * (d : ℝ) * s) ≤
             Real.exp (q * (d : ℝ) * (2 * s)) :=
-          Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by linarith) hqd)
+          Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by linarith only [hs]) hqd)
         calc
           s ^ n * Real.exp (q * (d : ℝ) * s)
               ≤ s ^ n * Real.exp (q * (d : ℝ) * (2 * s)) :=
@@ -686,7 +686,7 @@ theorem exists_ball_injectivity_radius_decay
             ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) s) :=
         riemannianVolumeMeasure_ball_le_hyperbolic_of_ricciBoundedBelowOn (I := I)
           (X.obj k).metric
-          hEnorm x hq hs (hRicMono (r := s) hs.le (by linarith))
+          hEnorm x hq hs (hRicMono (r := s) hs.le (by linarith only [hs_le_one, hA]))
       _ = ENNReal.ofReal sphereB * ENNReal.ofReal (hyperbolicRadialVolume q d s) := by
         rw [hsphereBEq]
       _ ≤ ENNReal.ofReal sphereB * ENNReal.ofReal (upperC * s ^ n) :=
@@ -709,8 +709,9 @@ theorem exists_ball_injectivity_radius_decay
       (c := (1 / 2 : ℝ)) (by norm_num) (fun v => (hmetricOf x hx (t • z) htz v).1)
     simpa only [map_smul] using hraw
   have hPUpper : P ≤ ENNReal.ofReal sphereP * ENNReal.ofReal (upperC * s ^ n) := by
-    have hp := hpull k x hEnorm q (2 * s) hq (by linarith) hno
-      (hRicMono (r := 2 * s) (by linarith) (by linarith))
+    have hp := hpull k x hEnorm q (2 * s) hq (by linarith only [hs]) hno
+      (hRicMono (r := 2 * s) (by linarith only [hs])
+        (by linarith only [hs_le_half, hA]))
     calc
       P ≤ ((MeasureTheory.volume : Measure E).toSphere Set.univ) *
             ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) (2 * s)) :=
@@ -723,7 +724,7 @@ theorem exists_ball_injectivity_radius_decay
         calc
           hyperbolicRadialVolume q d (2 * s) ≤
               (2 * s) ^ (d + 1) * Real.exp (q * (d : ℝ) * (2 * s)) :=
-            hyperbolicRadialVolume_le d hq (by linarith)
+            hyperbolicRadialVolume_le d hq (by linarith only [hs])
           _ = 2 ^ n * s ^ n * Real.exp (q * (d : ℝ) * (2 * s)) := by
             rw [hdSucc, mul_pow]
           _ = upperC * s ^ n := by
@@ -750,14 +751,14 @@ theorem exists_ball_injectivity_radius_decay
           (intrinsicFramedExp (I := I) (X.obj k).metric hEnorm x z))) ≤ K' := by
     intro z hz
     exact intrinsicFrame_rm04_bound_of_ball (I := I) (X.obj k).metric hEnorm x
-      (ρ := 3) (K := K') (hRmBallOf x hx) (by linarith)
+      (ρ := 3) (K := K') (hRmBallOf x hx) (by linarith only [hz, h3m5s])
   have hcgt :
       ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤
         intrinsicInjRadius (I := I) (X.obj k).metric hEnorm x := by
     simpa only [Vx, P, two_mul] using
       (intrinsicInjRadius_ge_cheeger_gromov_taylor_on (I := I) (K := K') (R := 5 * s)
         (r₀ := s) (s := s) (X.obj k).metric hEnorm x hK' h5s_pos h5s_pi hRmFive
-        hlocalFive hs (by linarith) (by linarith))
+        hlocalFive hs (by linarith only [hs]) (by linarith only [hs]))
   have hratio :
       ENNReal.ofReal ((s / 2) * low / ((sphereB + sphereP) * (upperC * s ^ n))) ≤
         ENNReal.ofReal (s / 2) * Vx / (Vx + P) := by

@@ -253,7 +253,9 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetric
   let : CompactSpace Disc :=
     (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
   intro oQ oRet oDisc G L E A B a hboundary hB hDisc hCap htrace hG hL
-  apply terminal_data_transport E G L hG hL
+  subst G
+  have hTerminal : E.terminal = L := eq_of_heq hL
+  subst L
   exact exists_presentedStaticCap_neck_heq_window_eq_coordinates_of_finiteMetricEvent hδ hδ1 f hf hdisj hs R o
     hnontrivial hD oQ oRet oDisc E A B a hboundary hB hDisc hCap htrace
 

@@ -186,7 +186,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         have hz0 : Metric.infDist (u 0 q₀.2) (C 0 q₀.2) = 0 :=
           Metric.infDist_zero_of_mem (hinit q₀.2)
         simp [hz0]
-      linarith
+      exact (ne_of_gt hdq₀pos) this
     have hq₀regularity : q₀.1 ∈ (RealTimeInterval.closed 0 T hT.le).regular := by
       change q₀.1 ∈ Set.Ioo 0 T
       exact ⟨hq₀tpos, lt_of_le_of_lt hq₀Q.1.2 ht.2⟩
@@ -228,7 +228,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
             rw [real_inner_comm]
             rw [← inner_sub_right]
             exact hqle
-          linarith
+          exact sub_nonpos.mp hqle'
       · exact (hsupp q₀.1 q₀.2 p).mp hpC ν' hν'N
     have hmain : inner ℝ (u q₀.1 q₀.2) ν' - support q₀.1 q₀.2 ν' = ‖ν'‖ ^ 2 := by
       rw [hsupp_eq]
@@ -361,7 +361,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         simp
       rw [hneg_eq, driftTerm_const_smul (I := I) G q₀.1 (X q₀.1) (-1)
         (hz'ContMDiffAt.mdifferentiableAt (by simp))] at hneg
-      linarith
+      linarith only [hneg]
     have hdriftScalar : driftTerm (I := I) G q₀.1 (X q₀.1)
         (bundleInnerScalarization u ν₀ q₀.1) q₀.2 = 0 := by
       let fsub : M → Real :=
@@ -464,10 +464,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
           (source q₀.1 q₀.2 (u q₀.1 q₀.2) ν' - support' q₀.1 q₀.2 ν' - KK * ‖ν'‖ ^ 2) := by
       rw [hzlapEq] at hzlap
       rw [hν₀at, hmain] at hztime
-      have hL' : laplacianAt (I := I) G q₀.1 (bundleInnerScalarization u ν₀ q₀.1) q₀.2 ≤ 0 := by
-        have hpos : 0 < Real.exp (-KK * q₀.1) := Real.exp_pos _
-        nlinarith
-      nlinarith [hL', hztime, Real.exp_pos (-KK * q₀.1)]
+      nlinarith only [hzlap, hztime]
     have hsupp_eq' : support q₀.1 q₀.2 (ν₀ q₀.2) = inner ℝ (ν₀ q₀.2) p := by
       rw [hν₀at]
       exact hsupp_eq
@@ -482,7 +479,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
     have hu_ball : u q₀.1 q₀.2 ∈ Metric.closedBall (0 : V q₀.2) (2 * R + R₀) := by
       have hb : ‖u q₀.1 q₀.2‖ ≤ 2 * R + R₀ := by
         have hb0 := hbound q₀.1 hq₀carrier q₀.2
-        nlinarith
+        linarith only [hb0, hRge, hR₀ge]
       rw [Metric.mem_closedBall]
       simpa [dist_eq_norm, sub_zero] using hb
     have hp_ball : p ∈ Metric.closedBall (0 : V q₀.2) (2 * R + R₀) := by
@@ -501,7 +498,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         simpa [ν'] using hdist₀.symm
       have hb : ‖p‖ ≤ 2 * R + R₀ := by
         have hb0 := hbound q₀.1 hq₀carrier q₀.2
-        nlinarith
+        linarith only [hdist, hinf, hdistp, hb0]
       rw [Metric.mem_closedBall]
       simpa [dist_eq_norm, sub_zero] using hb
     have hLip := (hL q₀.1 hq₀regularity q₀.2 (ν₀ q₀.2)).norm_sub_le hu_ball hp_ball
@@ -522,15 +519,15 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
     have hreaction : source q₀.1 q₀.2 (u q₀.1 q₀.2) ν' - support' q₀.1 q₀.2 ν' ≤
         (L : Real) * ‖ν'‖ ^ 2 := by
       rw [hν₀at] at hinnerLip hreactionp
-      linarith
+      linarith only [hinnerLip, hreactionp]
     have hstrict :
         Real.exp (-KK * q₀.1) *
           (source q₀.1 q₀.2 (u q₀.1 q₀.2) ν' - support' q₀.1 q₀.2 ν' -
             KK * ‖ν'‖ ^ 2) < 0 := by
       apply mul_neg_of_pos_of_neg (Real.exp_pos _)
       dsimp [KK]
-      nlinarith [sq_pos_of_pos hνpos]
-    linarith
+      nlinarith only [hreaction, sq_pos_of_pos hνpos]
+    exact (not_lt_of_ge hparabolicNonneg) hstrict
   intro t ht x
   rcases eq_or_lt_of_le ht.2 with htEq | htlt
   · by_cases hTzero : T = 0
@@ -546,7 +543,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         have hfilterT : 𝓝[Set.Iio T] T ≤ 𝓝[Set.Icc 0 T] T := by
           have hmem : Set.Icc 0 T ∈ 𝓝[Set.Iio T] T := by
             rw [mem_nhdsWithin]
-            refine ⟨Set.Ioi (T / 2), isOpen_Ioi, (by linarith : T / 2 < T), ?_⟩
+            refine ⟨Set.Ioi (T / 2), isOpen_Ioi, (by linarith only [hTpos] : T / 2 < T), ?_⟩
             rintro s ⟨hsgt, hslt⟩
             have hsgt' : T / 2 < s := hsgt
             have hslt' : s < T := hslt
@@ -587,10 +584,10 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
           have hle := (hsupp s x (u s x)).mp huC (ν₀ x) (hν₀N x)
           have hle' : inner ℝ (u s x) (ν₀ x) ≤ support s x (ν₀ x) := by
             simpa [real_inner_comm] using hle
-          linarith
+          exact sub_nonpos.mpr hle'
         have hnonpos : inner ℝ (u T x) (ν₀ x) - support T x (ν₀ x) ≤ 0 :=
           le_of_tendsto htend' hevent'
-        have hle' : inner ℝ (u T x) (ν₀ x) ≤ support T x (ν₀ x) := by linarith
+        have hle' : inner ℝ (u T x) (ν₀ x) ≤ support T x (ν₀ x) := sub_nonpos.mp hnonpos
         simpa [hν₀at, real_inner_comm] using hle'
       exact hmemC
   · exact hIco t ⟨ht.1, htlt⟩ x

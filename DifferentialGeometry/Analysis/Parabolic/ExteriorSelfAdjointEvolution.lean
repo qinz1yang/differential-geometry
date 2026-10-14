@@ -46,7 +46,6 @@ theorem IsMetricCompatible.hasDerivWithinAt_exteriorPower_selfAdjoint
         (rawBundleConnLap (F := Fin S.rank → ℝ) (V := fun y => S.fiber y) g
           ((cov.exteriorPower k).selfAdjoint (F := ⋀[ℝ]^k F)
             (V := fun y => ⋀[ℝ]^k (V y)) (hc.exteriorPower k)) (A t) x + Q) J t := by
-  dsimp only
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k

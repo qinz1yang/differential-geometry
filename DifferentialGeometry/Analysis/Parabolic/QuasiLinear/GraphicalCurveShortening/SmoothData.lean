@@ -237,6 +237,8 @@ private theorem exists_graphical_curve_shortening_coordinates
           (graphDiffusionCoefficient (WithLp.toLp 2 (deriv (f t) x)) •
             deriv (deriv (f t)) x) t := by
   let g := AddCircle.graphMetric F₀
+  have hgraphMetric : g = AddCircle.graphMetric F₀ := rfl
+  clear_value g
   let φ : ι → C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯ := fun i =>
     ⟨fun z => F₀ z i,
       ((PiLp.proj 2 (fun _ : ι => ℝ) i).contDiff.contMDiff).comp F₀.contMDiff⟩
@@ -244,7 +246,9 @@ private theorem exists_graphical_curve_shortening_coordinates
     WithLp.toLp 2 (fun i => ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 2) (scalarCc g (φ i)))
   let f₄ : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)) :=
     WithLp.toLp 2 (fun i => ccTensorToHs g 0 (((2 : ℕ) : ℝ) + 2) (scalarCc g (φ i)))
-  let P := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+  let P : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((2 : ℕ) : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2))
   have hP : P f₄ = f₀ := by
@@ -252,13 +256,19 @@ private theorem exists_graphical_curve_shortening_coordinates
     intro i
     exact tensorHsInclusion_ccTensorToHs g 0
       (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2) (scalarCc g (φ i))
-  let J := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+  let J : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 1)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2))
-  let K := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+  let K : PiLp 2 (fun _ : ι => TensorHs g 0 0 (((1 : ℕ) : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 2))
-  let C := ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+  let C : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 1) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
   have hslope (x : AddCircle (1 : ℝ)) :
@@ -274,7 +284,7 @@ private theorem exists_graphical_curve_shortening_coordinates
       1 + ‖WithLp.toLp 2 (fun i : ι => scalarH1ToContinuous g
         (tensorHsCongrL g 0 0 (by norm_num : ((1 : ℕ) : ℝ) = 1)
           (AddCircle.parameterDerivativeHsPi g 1 (J f₀) i)) x)‖ ^ 2 := by
-    rw [hslope]
+    rw [hslope, hgraphMetric]
     exact congrArg (fun a => a x) (AddCircle.metricCoefficient_graphMetric F₀)
   have hg₄ (x : AddCircle (1 : ℝ)) : AddCircle.metricCoefficient g x =
       1 + ‖WithLp.toLp 2 (fun i : ι => scalarH1ToContinuous g
@@ -291,7 +301,7 @@ private theorem exists_graphical_curve_shortening_coordinates
         (x : AddCircle (1 : ℝ))) at hinit
   change (∀ t, Function.Periodic (fun x : ℝ => scalarH1PiToContinuous g
     (C (K (P f₄) + u.toFun t)) (x : AddCircle (1 : ℝ))) 1) at hperiod
-  rw [hP] at hinit hperiod hC2 hpdeTime
+  simp only [hP] at hinit hperiod hC2 hpdeTime
   have hpde : ∀ᵐ t ∂timeMeasure T,
       ContDiff ℝ 2 (fun x : ℝ => scalarH1PiToContinuous g
         (C (K f₀ + u.toFun t)) (x : AddCircle (1 : ℝ))) ∧ ∀ x : ℝ,
@@ -319,12 +329,15 @@ private theorem exists_graphical_curve_shortening_coordinates
     rw [tensorHsInclusion_ccTensorToHs, tensorHsInclusion_ccTensorToHs,
       scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc]
     rfl
-  · have hstate := ((scalarH1PiToContinuous g).comp C).continuous.comp_continuousOn
+  · have hstate : ContinuousOn
+        (fun t : ℝ => scalarH1PiToContinuous g (C (K f₀ + u.toFun t))) (Icc 0 T) :=
+      ((scalarH1PiToContinuous g).comp C).continuous.comp_continuousOn
       ((continuousOn_const (c := K f₀)).add u.continuousOn_toFun)
     exact (hstate.comp continuousOn_fst (fun _ h => h.1)).eval
       ((AddCircle.continuous_mk' (1 : ℝ)).comp continuous_snd).continuousOn
   · intro x
-    let L := (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp
+    let L : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ)) →L[ℝ] (ι → ℝ) :=
+      (ContinuousMap.evalCLM ℝ (x : AddCircle (1 : ℝ))).comp
       ((scalarH1PiToContinuous g).comp C)
     exact integral_eq_of_timeH1_ae_derivative hT u L (K f₀) _
       (hpde.mono fun t ht => ht.2 x)

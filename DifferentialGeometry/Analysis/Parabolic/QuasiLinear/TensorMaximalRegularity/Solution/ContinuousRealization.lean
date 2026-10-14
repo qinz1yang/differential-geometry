@@ -71,12 +71,11 @@ theorem exists_continuousOn_parameterDerivative_representative
     have hlo : ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
         tensorHsInclusion (g := g) (r := 0) (s := 0)
           (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)) (L (w t)) = u.toFun t := by
-      rw [← hwlo t ht]
+      refine Eq.trans ?_ (hwlo t ht)
       apply PiLp.ext
       intro i
       exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (w t i)).symm
-    rw [hlo] at h
-    exact h
+    exact hlo ▸ h
   refine ⟨fun t => D (w t), continuousOn_scalarH1PiToContinuous_apply g u.continuousOn_toFun,
     hd, ?_, ?_, hder, ?_⟩
   · exact (hd.comp continuousOn_snd (fun _ h => h.2)).eval continuousOn_fst
@@ -84,12 +83,18 @@ theorem exists_continuousOn_parameterDerivative_representative
     apply contDiff_one_iff_deriv.mpr
     refine ⟨fun x => (hder t ht x).differentiableAt, ?_⟩
     have heq := funext (fun x => (hder t ht x).deriv)
-    rw [heq]
-    exact (D (w t)).continuous.comp (AddCircle.continuous_mk' 1)
+    exact heq.symm ▸ (D (w t)).continuous.comp (AddCircle.continuous_mk' 1)
   · filter_upwards [hwhi] with t ht
     rw [ht]
     dsimp only [D, ContinuousLinearMap.comp_apply]
-    congr 3
+    apply congrArg (fun z => scalarH1PiToContinuous g
+      (ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
+        tensorHsInclusion (g := g) (r := 0) (s := 0)
+          (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ)))
+        (AddCircle.parameterDerivativeHsPi g 1 z)))
+    apply PiLp.ext
+    intro i
+    exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (v t i)).symm
 
 theorem maximalRegularityDuhamelVectorMap_exists_continuousOn_parameterDerivative
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)

@@ -1293,6 +1293,58 @@ theorem tubeCoord_spec (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLike
       have := f_le_of_mem_captured hf hPcap t₂
       linarith
 
+private theorem tubeCoord_sum_le_of_product_eq {A B A₀ B₀ : ℝ}
+    (hA₀ : 0 ≤ A₀) (hA : 0 ≤ A) (hmono : A₀ ≤ A) (hanti : B ≤ B₀)
+    (hAb₀ : A ≤ B₀) (hcons : A * B = A₀ * B₀) : A + B ≤ A₀ + B₀ := by
+  have key : A * (A + B) ≤ A * (A₀ + B₀) := by
+    nlinarith only [mul_nonneg (sub_nonneg.2 hmono) (sub_nonneg.2 hAb₀), hcons]
+  rcases eq_or_lt_of_le hA with h0 | hpos
+  · rw [← h0] at hmono ⊢
+    linarith only [hanti, hA₀]
+  · exact le_of_mul_le_mul_left key hpos
+
+private theorem tubeCoord_product_lt_of_sum_lt {A B R D : ℝ}
+    (hA : 0 ≤ A) (hsum : A + B < R) (hAD : A < D) (hDR : 2 * D < R) :
+    A * B < D * (R - D) := by
+  have h1 : B < R - A := by linarith only [hsum]
+  have h2 : A * B ≤ A * (R - A) := mul_le_mul_of_nonneg_left h1.le hA
+  have h4 : 0 < (D - A) * (R - D - A) :=
+    mul_pos (by linarith only [hAD]) (by linarith only [hAD, hDR])
+  have e : D * (R - D) - A * (R - A) = (D - A) * (R - D - A) := by ring
+  linarith only [h2, h4, e]
+
+private theorem tubeCoord_lt_of_product_eq {K D R A B d : ℝ}
+    (hD : 0 < D) (hK : 0 ≤ K) (hKR : K < D * (R - D)) (hB : 0 ≤ B)
+    (hprod : B * A = K) (hd : A - B = 2 * d)
+    (hDd : ((K / D - D) / 2 + (R / 2 - D)) / 2 ≤ d) : B < D := by
+  set K' := K / D with hK'
+  have hK'1 : K' < R - D := by
+    rw [hK', div_lt_iff₀ hD]
+    linarith only [hKR]
+  have hK'0 : 0 ≤ K' := div_nonneg hK hD.le
+  have hκK : K = D * K' := by rw [hK']; exact (mul_div_cancel₀ _ hD.ne').symm
+  by_contra hbig
+  push Not at hbig
+  have haa : K' < A := by
+    change ((K' - D) / 2 + (R / 2 - D)) / 2 ≤ d at hDd
+    linarith only [hDd, hd, hbig, hK'1]
+  have hK1 : D * K' < D * A := mul_lt_mul_of_pos_left haa hD
+  have hK2 : D * A ≤ B * A :=
+    mul_le_mul_of_nonneg_right hbig (by linarith only [haa, hK'0])
+  linarith only [hK1, hK2, hκK, hprod]
+
+private theorem tubeCoord_interpolation_lt {δ s u θ : ℝ}
+    (hδ : 0 < δ) (hs₀ : 0 ≤ s) (hs₁ : s ≤ 1) (hu : u < δ)
+    (hθu : θ * u < δ / 2) : ((1 - s) + s * θ) * u < δ := by
+  have hm : max u (θ * u) < δ := max_lt hu (by linarith only [hθu, hδ])
+  have h1 : (1 - s) * u ≤ (1 - s) * max u (θ * u) :=
+    mul_le_mul_of_nonneg_left (le_max_left _ _) (by linarith only [hs₁])
+  have h2 : s * (θ * u) ≤ s * max u (θ * u) :=
+    mul_le_mul_of_nonneg_left (le_max_right _ _) hs₀
+  have e : ((1 - s) + s * θ) * u = (1 - s) * u + s * (θ * u) := by ring
+  have e2 : (1 - s) * max u (θ * u) + s * max u (θ * u) = max u (θ * u) := by ring
+  linarith only [e, e2, h1, h2, hm]
+
 theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
@@ -1396,15 +1448,8 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
         rw [hsq ws, hsq w₀]
         have hAb0 : ‖negPart (D.chart x hx).hk ws‖ ^ 2 ≤
             ‖posPart (D.chart x hx).hk w₀‖ ^ 2 := by linarith only [hlev, hanti, hc, hε]
-        have key1 : ‖negPart (D.chart x hx).hk ws‖ ^ 2 *
-            (‖negPart (D.chart x hx).hk ws‖ ^ 2 + ‖posPart (D.chart x hx).hk ws‖ ^ 2) ≤
-            ‖negPart (D.chart x hx).hk ws‖ ^ 2 *
-            (‖negPart (D.chart x hx).hk w₀‖ ^ 2 + ‖posPart (D.chart x hx).hk w₀‖ ^ 2) := by
-          nlinarith only [mul_nonneg (sub_nonneg.2 hmono) (sub_nonneg.2 hAb0), hcons]
-        rcases eq_or_lt_of_le (sq_nonneg ‖negPart (D.chart x hx).hk ws‖) with h0 | hpos
-        · rw [← h0] at hmono ⊢
-          linarith only [hanti, sq_nonneg ‖negPart (D.chart x hx).hk w₀‖]
-        · exact le_of_mul_le_mul_left key1 hpos
+        exact tubeCoord_sum_le_of_product_eq (sq_nonneg _) (sq_nonneg _)
+          hmono hanti hAb0 hcons
     have hODEr : ∀ u ∈ Icc 0 r, D.flow u ((D.chart x hx).χ w₀) ∈ O := fun u hu =>
       hKO (claimA u hu)
     have hγ := hasDerivAt_symm_flow_Icc hx hODEr
@@ -1568,20 +1613,8 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
     have hA := sq_nonneg ‖negPart (D.chart x hx).hk w₀‖
     have hB := sq_nonneg ‖posPart (D.chart x hx).hk w₀‖
     refine ⟨mul_nonneg hA hB, ?_⟩
-    have h1 : ‖posPart (D.chart x hx).hk w₀‖ ^ 2 <
-        D.rm x hx ^ 2 - ‖negPart (D.chart x hx).hk w₀‖ ^ 2 := by linarith only [hsq₀, hw₀sq]
-    have h2 : ‖negPart (D.chart x hx).hk w₀‖ ^ 2 * ‖posPart (D.chart x hx).hk w₀‖ ^ 2 ≤
-        ‖negPart (D.chart x hx).hk w₀‖ ^ 2 *
-          (D.rm x hx ^ 2 - ‖negPart (D.chart x hx).hk w₀‖ ^ 2) :=
-      mul_le_mul_of_nonneg_left h1.le hA
-    have h4 : 0 < (δ ^ 2 - ‖negPart (D.chart x hx).hk w₀‖ ^ 2) *
-        (D.rm x hx ^ 2 - δ ^ 2 - ‖negPart (D.chart x hx).hk w₀‖ ^ 2) :=
-      mul_pos (by linarith only [hb₀]) (by linarith only [hb₀, hδε, h8, hA])
-    have e : δ ^ 2 * (D.rm x hx ^ 2 - δ ^ 2) - ‖negPart (D.chart x hx).hk w₀‖ ^ 2 *
-          (D.rm x hx ^ 2 - ‖negPart (D.chart x hx).hk w₀‖ ^ 2) =
-        (δ ^ 2 - ‖negPart (D.chart x hx).hk w₀‖ ^ 2) *
-          (D.rm x hx ^ 2 - δ ^ 2 - ‖negPart (D.chart x hx).hk w₀‖ ^ 2) := by ring
-    linarith only [h2, h4, e]
+    exact tubeCoord_product_lt_of_sum_lt hA
+      (by linarith only [hsq₀, hw₀sq]) hb₀ (by linarith only [hδε, h8, hε])
   obtain ⟨Df, hDf⟩ : ∃ Df : M → ℝ, Df = fun z =>
       ((κ z / δ ^ 2 - δ ^ 2) / 2 + (D.rm x hx ^ 2 / 2 - δ ^ 2)) / 2 := ⟨_, rfl⟩
   obtain ⟨Lf, hLf⟩ : ∃ Lf : M → ℝ, Lf = fun z => max c (f x + Df z) := ⟨_, rfl⟩
@@ -1589,7 +1622,9 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
   obtain ⟨qf, hqf⟩ : ∃ qf : M → M, qf = fun z => D.flow (σf z) z := ⟨_, rfl⟩
   have hσcont : ContinuousOn σf Xs := by
     have hDcont : ContinuousOn Df Xs := by
-      rw [hDf]; fun_prop
+      rw [hDf]
+      exact ((((hκcont.div_const (δ ^ 2)).sub continuousOn_const).div_const 2).add
+        continuousOn_const).div_const 2
     have hLcont : ContinuousOn Lf Xs := by
       rw [hLf]; exact ContinuousOn.sup continuousOn_const (continuousOn_const.add hDcont)
     rw [hσf]
@@ -1607,20 +1642,8 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
       Df z ≤ d → bb < δ ^ 2 := by
     intro z hz bb aa d hbb hprod hd hDd
     obtain ⟨h1, h2⟩ := U2 z hz
-    set K' := κ z / δ ^ 2 with hK'
-    have hK'1 : K' < D.rm x hx ^ 2 - δ ^ 2 := by
-      rw [hK', div_lt_iff₀ hδ2]; linarith only [h2]
-    have hK'0 : 0 ≤ K' := div_nonneg h1 hδ2.le
-    have hκK : κ z = δ ^ 2 * K' := by rw [hK']; exact (mul_div_cancel₀ _ hδ2.ne').symm
-    have hDv : Df z = ((K' - δ ^ 2) / 2 + (D.rm x hx ^ 2 / 2 - δ ^ 2)) / 2 := by
-      rw [hDf]
-    by_contra hbig
-    push Not at hbig
-    have haa : K' < aa := by rw [hDv] at hDd; linarith only [hDd, hd, hbig, hK'1]
-    have hK1 : δ ^ 2 * K' < δ ^ 2 * aa := mul_lt_mul_of_pos_left haa hδ2
-    have hK2 : δ ^ 2 * aa ≤ bb * aa :=
-      mul_le_mul_of_nonneg_right hbig (by linarith only [haa, hK'0])
-    linarith only [hK1, hK2, hκK, hprod]
+    rw [hDf] at hDd
+    exact tubeCoord_lt_of_product_eq hδ2 h1 h2 hbb hprod hd hDd
   have hσ0 : ∀ z, 0 ≤ σf z := by intro z; rw [hσf]; exact le_max_right _ _
   have hLc : ∀ z, c ≤ Lf z := by intro z; rw [hLf]; exact le_max_left _ _
   have hDL : ∀ z, f x + Df z ≤ Lf z := by intro z; rw [hLf]; exact le_max_right _ _
@@ -2067,15 +2090,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
       ‖u‖ < δ → ‖((1 - s) + s * θ u) • u‖ < δ := by
     intro s hs0 hs1 u hu
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (hc3pos s hs0 hs1 u)]
-    have hm : max ‖u‖ (θ u * ‖u‖) < δ := max_lt hu (by linarith only [hθn u, hδ])
-    have h1 : (1 - s) * ‖u‖ ≤ (1 - s) * max ‖u‖ (θ u * ‖u‖) :=
-      mul_le_mul_of_nonneg_left (le_max_left _ _) (by linarith only [hs1])
-    have h2 : s * (θ u * ‖u‖) ≤ s * max ‖u‖ (θ u * ‖u‖) :=
-      mul_le_mul_of_nonneg_left (le_max_right _ _) hs0
-    have e : ((1 - s) + s * θ u) * ‖u‖ = (1 - s) * ‖u‖ + s * (θ u * ‖u‖) := by ring
-    have e2 : (1 - s) * max ‖u‖ (θ u * ‖u‖) + s * max ‖u‖ (θ u * ‖u‖) =
-        max ‖u‖ (θ u * ‖u‖) := by ring
-    linarith only [e, e2, h1, h2, hm]
+    exact tubeCoord_interpolation_lt hδ hs0 hs1 hu (hθn u)
   have hW3c : Continuous (fun p : unitInterval × ↥Xs =>
       ((1 - (p.1 : ℝ)) + p.1 * θ (negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1)))) •
         negPart (D.chart x hx).hk ((D.chart x hx).χ.symm (qf p.2.1))) :=

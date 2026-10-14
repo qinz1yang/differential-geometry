@@ -735,13 +735,12 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w) := by
-  subst hC₀
-  have hpos : (∀ n : ℕ, 0 < Cb Cc.Ctime n ∧ Cb Cc.Ctime n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
-      (∀ n, 0 < ζ Cc.Ctime n) ∧ (∀ n, 0 < δ₀ Cc.Ctime n) ∧ 0 < a₀ :=
+  have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
+      (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
   have hT₀' : ∀ n, Classical.choose (diagonalPackDlt_P6WR (H := F.tower.history)
-      (fun n => Cb Cc.Ctime n) (fun n => Rn Cc.Ctime n) (fun n => ζ Cc.Ctime n)
-      (fun n => δ₀ Cc.Ctime n) (fun n => m₀ Cc.Ctime n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
+      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
+      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
       (fun _ => 0) hP5L hδq hanti) n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold lateThrJ_P6WR at h
@@ -750,13 +749,17 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨hJ10, hK, hJ14, hJ16⟩ := hOpen A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock
+  have hOpen' := hOpen A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock
     h1 hsm hlate seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii
     hRρ hroom hball hdistσ hev hlt
+  have hJ10 := hOpen'.1
+  have hK := hOpen'.2.1
+  have hJ14 := hOpen'.2.2.1
+  have hJ16 := hOpen'.2.2.2
   obtain ⟨p, recordsK0, hcan, hδ, hacc, hrad, hord, hJ7b, hJ8, hpδ, hprc⟩ :=
     Classical.choose_spec (diagonalPackDlt_P6WR (H := F.tower.history)
-      (fun n => Cb Cc.Ctime n) (fun n => Rn Cc.Ctime n) (fun n => ζ Cc.Ctime n)
-      (fun n => δ₀ Cc.Ctime n) (fun n => m₀ Cc.Ctime n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
+      (fun n => Cb Ctime₀ n) (fun n => Rn Ctime₀ n) (fun n => ζ Ctime₀ n)
+      (fun n => δ₀ Ctime₀ n) (fun n => m₀ Ctime₀ n) hpos.1 hpos.2.1 hpos.2.2.1 hpos.2.2.2
       (fun _ => 0) hP5L hδq hanti) T₀ hT₀' ind
   have hwin_le : ∀ n, T₀ n ≤ max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) := fun n => le_max_left _ _
   have hcanW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
@@ -764,11 +767,11 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
     fun n i hi b => hcan n i ((hwin_le n).trans hi) b
   have hδW : ∀ n (i : Fin (Ho n).eventCount),
       max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ →
-      q.delta ((Ho n).time i.succ) ≤ δ₀ Cc.Ctime n :=
+      q.delta ((Ho n).time i.succ) ≤ δ₀ Ctime₀ n :=
     fun n i hi => hδ n i ((hwin_le n).trans hi)
   have hJ7bW : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       max (0 : ℝ) 1 ≤
-        Cb Cc.Ctime n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
+        Cb Ctime₀ n * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
     fun n i hi b => hJ7b n i ((hwin_le n).trans hi) b
   have hJ8W : ∀ n i (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) b,
       1 ≤ a₀ * ((recordsK0 n i ((hwin_le n).trans hi)).static b).neck.scale :=
@@ -783,8 +786,11 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
     have h := hTδ τ hτ
     rw [le_div_iff₀ (mul_pos two_pos hrc)] at h
     nlinarith only [h]
-  obtain ⟨hJ6, hJ7, hJ13⟩ := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
+  have hK' := hK p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW
     hδW hacc hrad hord hJ7bW hJ8W
+  have hJ6 := hK'.1
+  have hJ7 := hK'.2.1
+  have hJ13 := hK'.2.2
   have hJ11' := hJ11 A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt p (fun n i hi => recordsK0 n i ((hwin_le n).trans hi)) hcanW hδW hacc
@@ -796,8 +802,9 @@ theorem hgapJ_of_producers_P6WR {P : OrientedThreeStage.{u}} {g : P.Metric}
   refine ⟨p, fun _ => q, fun n => GC.LongTime.Ch11.qcanSup_P6WR S (Ho n).horizon,
     fun n i hi => recordsK0 n i ((hwin_le n).trans hi), a₀, ⟨fun n i => records (ind n) i⟩, ha₀,
     fun n x => hHI (ind n) x, hcanW, hδW, hacc, hrad, hord, hJ6, hJ7, hJ8W,
-    fun n => GC.LongTime.Ch11.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift hoffset F
-      hTower (ind n), hJ10, hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
+    fun n => hC₀.symm ▸
+      GC.LongTime.Ch11.eventSlabsDerivative_qcanSup_P6WR S εcut Dcut mcut W hshift hoffset F
+        hTower (ind n), hJ10, hJ11', hJ12, hJ13, hJ14, hJ15', hJ16⟩
 
 
 /-- **consumer**：`canonicalLateCore_of_jointD_P6CK` 的 `hgapJ` 位由 `hgapJ_of_producers_P6WR` 供给；

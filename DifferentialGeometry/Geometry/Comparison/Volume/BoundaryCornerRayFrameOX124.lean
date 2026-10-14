@@ -501,28 +501,42 @@ theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric 
     cornerRayBinding_infty_ne_zero (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
-  let k := boundaryInteriorAtlasMetric g
+  let k : SmoothRiemannianMetric 𝓘(ℝ, E) U := boundaryInteriorAtlasMetric g
   dsimp only
   obtain ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, hbirth⟩ :=
     exists_boundary_common_pole_initial_frame g p b hb
   refine ⟨G, hcomplete, O, hpO, hG, V, ρ, hρ, hall, ?_⟩
   intro v hv
-  obtain ⟨δ, hδ, a, ha, σ, W, ε, hvW, hε, hσ, hWV, hflow, hvV, hpole, hσvel, hphase, hdens,
-    hphys⟩ := hbirth v hv
+  obtain ⟨δ, hδ, a, ha, σ, W, ε, hdata⟩ := hbirth v hv
+  have hvW := hdata.1
+  have hε := hdata.2.1
+  have hσ := hdata.2.2.1
+  have hWV := hdata.2.2.2.1
+  have hflow := hdata.2.2.2.2.1
+  have hvV := hdata.2.2.2.2.2.1
+  have hpole := hdata.2.2.2.2.2.2.1
+  have hσvel := hdata.2.2.2.2.2.2.2.1
+  have hphase := hdata.2.2.2.2.2.2.2.2.1
+  have hdens := hdata.2.2.2.2.2.2.2.2.2.1
+  have hphys := hdata.2.2.2.2.2.2.2.2.2.2
   refine ⟨δ, hδ, a, ha, σ, W, ε, hvW, hε, hσ, hWV, hflow, hvV, hpole, hσvel, hphase, hdens,
     hphys, ?_⟩
   intro hunit e heON heperp
-  set y := extChartAt I p p with hy
+  let y := extChartAt I p p
+  have hy : y = extChartAt I p p := rfl
   obtain ⟨_hmem, hτ, hgeo, hτ0, hτ'0, hspeed⟩ :=
     boundaryPoleFlowFamily_complete_OX124 G hcomplete y v
-  set τ := boundaryPoleFlowFamily G y v with hτdef
-  set L : ℝ := (a + δ) / 2 with hLdef
-  have haL : a < L := by rw [hLdef]; linarith [ha.2]
-  have hLδ : L < δ := by rw [hLdef]; linarith [ha.2]
+  let τ := boundaryPoleFlowFamily G y v
+  have hτdef : τ = boundaryPoleFlowFamily G y v := rfl
+  change τ 0 = y at hτ0
+  let L : ℝ := (a + δ) / 2
+  have hLdef : L = (a + δ) / 2 := rfl
+  have haL : a < L := by rw [hLdef]; linarith only [ha.2]
+  have hLδ : L < δ := by rw [hLdef]; linarith only [ha.2]
   have hpos : 0 < a := ha.1
   have htime (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) : r + a ∈ Ioo (0 : ℝ) δ :=
-    ⟨by linarith [hr.1], by linarith [hr.2]⟩
-  have hshift (r : ℝ) : r + a - a = r := by ring
+    ⟨by linarith only [hr.1], by linarith only [hr.2, hLδ]⟩
+  have hshift (r : ℝ) : r + a - a = r := add_sub_cancel_right r a
   have hphase' (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) :
       (σ v, r) ∈ k.geodesicFlowDomain ∧ boundaryPhasePoint k σ v r = ρ (v, r + a) := by
     have h := hphase (r + a) (htime r hr)
@@ -556,11 +570,23 @@ theorem exists_boundary_corner_ray_pole_frame_OX124 (g : SmoothRiemannianMetric 
     intro i
     rw [hτ'0, hτ0]
     exact heperp i
-  obtain ⟨Φ, Z, hsrc, hmap, hmet, hZ0, hZsm, hZpar, hZON, hinv, hFsm, hFpar, hFON, hFperp,
-    _hFunit⟩ :=
+  obtain ⟨Φ, Z, hframe⟩ :=
     originalCorner_pole_frame_of_basis_OX124 g p G O hG a L hpos haL
       (fun r => boundaryPhasePoint k σ v r) τ hρchart hcoord hρO hτ
       (fun t _ => hgeo t (mem_univ t)) hunitτ (fun i => e i) heON' heperp'
+  have hsrc := hframe.1
+  have hmap := hframe.2.1
+  have hmet := hframe.2.2.1
+  have hZ0 := hframe.2.2.2.1
+  have hZsm := hframe.2.2.2.2.1
+  have hZpar := hframe.2.2.2.2.2.1
+  have hZON := hframe.2.2.2.2.2.2.1
+  have hinv := hframe.2.2.2.2.2.2.2.1
+  have hFsm := hframe.2.2.2.2.2.2.2.2.1
+  have hFpar := hframe.2.2.2.2.2.2.2.2.2.1
+  have hFON := hframe.2.2.2.2.2.2.2.2.2.2.1
+  have hFperp := hframe.2.2.2.2.2.2.2.2.2.2.2.1
+  have _hFunit := hframe.2.2.2.2.2.2.2.2.2.2.2.2
   have hev (r : ℝ) (hr : r ∈ Ioo (-a) (L - a)) :
       (fun q => Φ.symm (τ (q + a))) =ᶠ[𝓝 r] (fun q => boundaryPhasePoint k σ v q) := by
     filter_upwards [isOpen_Ioo.mem_nhds hr] with q hq

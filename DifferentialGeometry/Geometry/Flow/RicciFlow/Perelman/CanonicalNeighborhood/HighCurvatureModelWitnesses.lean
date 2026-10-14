@@ -199,30 +199,28 @@ theorem inner_ricciSharp_roundCylinderModel_le
         (ricciSharp (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) x z) ≤
       (1 / 4 : ℝ) *
         (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x z z := by
+  have projection_le {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
+      (B : V →L[ℝ] V →L[ℝ] ℝ) (a v : V)
+      (hunit : B a a = 1) (hsymm : B v a = B a v) :
+      B (v - B a v • a) (v - B a v • a) ≤ B v v := by
+    have hexp : B (v - B a v • a) (v - B a v • a) = B v v - (B a v) ^ 2 := by
+      simp only [map_sub, ContinuousLinearMap.sub_apply, map_smul,
+        ContinuousLinearMap.smul_apply, hunit, hsymm, smul_eq_mul]
+      ring
+    rw [hexp]
+    exact sub_le_self _ (sq_nonneg _)
   let gS := scaleMetric 2 (by norm_num)
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
   have hunit : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
       (cylinderAxis x) (cylinderAxis x) = 1 :=
     cylinderMetric_axis_unit gS x
-  have hsymm : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x z
-      (cylinderAxis x) =
-      (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-        (cylinderAxis x) z :=
-    (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).symm x z (cylinderAxis x)
-  have hexp : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-      (z - (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-        (cylinderAxis x) z • cylinderAxis x)
-      (z - (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-        (cylinderAxis x) z • cylinderAxis x) =
-      (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x z z -
-        ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-          (cylinderAxis x) z) ^ 2 := by
-    simp only [map_sub, sub_apply, map_smul, smul_apply, hunit, hsymm, smul_eq_mul]
-    ring
-  rw [inner_ricciSharp_roundCylinderModel_eq, hexp]
-  have hsq : 0 ≤ ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
-      (cylinderAxis x) z) ^ 2 := sq_nonneg _
-  linarith
+  rw [inner_ricciSharp_roundCylinderModel_eq]
+  exact mul_le_mul_of_nonneg_left
+    (projection_le
+      ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x)
+      (cylinderAxis x) z hunit
+      ((roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).symm x z
+        (cylinderAxis x))) (by norm_num)
 
 theorem metricScalarAt_roundCylinderModel_eq_one
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :

@@ -303,23 +303,16 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
   refine Exists.imp (fun X hXData => ?_) hφData
   refine Exists.imp (fun m hmData => ?_) hXData
   let : MetricSpace X := m
-  refine And.imp_right (fun hProperData => ?_) hmData
-  refine And.imp_right (fun hCompleteData => ?_) hProperData
-  refine And.imp_right (fun hPathConnectedData => ?_) hCompleteData
-  refine And.imp_right (fun hConnectedData => ?_) hPathConnectedData
-  refine And.imp_right (fun hpData => ?_) hConnectedData
-  refine Exists.imp (fun p hGHData => ?_) hpData
-  refine And.imp_right (fun hLengthData => ?_) hGHData
-  refine And.imp_right (fun hSegmentData => ?_) hLengthData
-  refine And.imp_right (fun hνData => ?_) hSegmentData
-  refine Exists.imp (fun ν hRData => ?_) hνData
+  refine ⟨hmData.1, hmData.2.1, hmData.2.2.1, hmData.2.2.2.1,
+    hmData.2.2.2.2.1, ?_⟩
+  refine Exists.imp (fun p hGHData => ?_) hmData.2.2.2.2.2
+  refine ⟨hGHData.1, hGHData.2.1, hGHData.2.2.1, ?_⟩
+  refine Exists.imp (fun ν hRData => ?_) hGHData.2.2.2
   refine Exists.imp (fun R hεData => ?_) hRData
   refine Exists.imp (fun ε hFData => ?_) hεData
   refine Exists.imp (fun F hνMonoData => ?_) hFData
-  refine And.imp_right (fun hRTendstoData => ?_) hνMonoData
-  refine And.imp_right (fun hεTendstoData => ?_) hRTendstoData
-  refine And.imp_right (fun hqData => ?_) hεTendstoData
-  refine Exists.imp (fun q hzData => ?_) hqData
+  refine ⟨hνMonoData.1, hνMonoData.2.1, hνMonoData.2.2.1, ?_⟩
+  refine Exists.imp (fun q hzData => ?_) hνMonoData.2.2.2
   refine Exists.imp (fun z hΦData => ?_) hzData
   refine Exists.imp (fun Φ hτData => ?_) hΦData
   refine Exists.imp (fun τ hgData => ?_) hτData
@@ -329,21 +322,17 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
   let := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover
     (fun j => (ψ j).symm) hcover
   refine Exists.imp (fun b hSignData => ?_) hbData
-  refine And.imp_right (fun hOrientationData => ?_) hSignData
-  refine And.imp_right (fun hPosData => ?_) hOrientationData
+  refine ⟨hSignData.1, hSignData.2.1, ?_⟩
+  have hPosData := hSignData.2.2
   have hposψ := hPosData.1
-  refine And.imp_right (fun hBasepointData => ?_) hPosData
-  refine And.imp_right (fun hBaseChartData => ?_) hBasepointData
-  refine And.imp_right (fun hτMonoData => ?_) hBaseChartData
-  refine And.imp_right (fun hBallCoverData => ?_) hτMonoData
-  refine And.imp_right (fun hChartData => ?_) hBallCoverData
-  refine And.imp_right (fun hMetricData => ?_) hChartData
-  refine And.imp_right (fun hTransitionData => ?_) hMetricData
+  refine ⟨hPosData.1, hPosData.2.1, hPosData.2.2.1, ?_⟩
+  have hτMonoData := hPosData.2.2.2
+  refine ⟨hτMonoData.1, hτMonoData.2.1, hτMonoData.2.2.1,
+    hτMonoData.2.2.2.1, ?_⟩
+  have hTransitionData := hτMonoData.2.2.2.2
   have h7 := hTransitionData.1
-  refine And.imp_right (fun hTransformData => ?_) hTransitionData
-  refine And.imp_right (fun hRegularityData => ?_) hTransformData
-  refine And.imp_right (fun hManifoldData => ?_) hRegularityData
-  refine Exists.imp (fun hM hUniqueMetricData => ?_) hManifoldData
+  refine ⟨hTransitionData.1, hTransitionData.2.1, hTransitionData.2.2.1, ?_⟩
+  refine Exists.imp (fun hM hUniqueMetricData => ?_) hTransitionData.2.2.2
   let := hM
   let : IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 1 X :=
     IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK1)

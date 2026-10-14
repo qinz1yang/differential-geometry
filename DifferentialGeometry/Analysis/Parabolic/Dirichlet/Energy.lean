@@ -714,11 +714,12 @@ theorem dirichletGalerkin_energy_integral_bound
     intro t ht
     have hdiss := dirichletGalerkinMassRate_le G.metric t (X t) (a t) Bx Bv
       (hX t ht) (htrace t ht) (ha t ht) (J (γ t))
-    have henergy := dirichletEnergy_self_nonneg (G.metric t) (J (γ t))
     have hmass := hYnonneg t ⟨ht.1, ht.2.le⟩
     have hcoeff : Bx + (1 / 2) * Bv ≤ K := le_max_left _ _
-    dsimp only [Y', E, Y, J] at hdiss ⊢
-    nlinarith
+    change Y' t ≤ -E t + (Bx + (1 / 2) * Bv) * Y t at hdiss
+    rw [neg_add_eq_sub] at hdiss
+    exact (le_sub_iff_add_le.mp hdiss).trans
+      (mul_le_mul_of_nonneg_right hcoeff hmass)
   have hmassbound : ∀ t ∈ Icc (0 : ℝ) T, Y t ≤ Y 0 * Real.exp (K * T) := by
     intro t ht
     simpa only [Y, J, K] using
@@ -745,7 +746,7 @@ theorem dirichletGalerkin_energy_integral_bound
     intro s hs
     have hsT : s ∈ Ico (0 : ℝ) T := ⟨hs.1.le, lt_of_lt_of_le hs.2 htreg⟩
     have h := hYdiss s hsT
-    nlinarith
+    linarith only [h]
   have hint := intervalIntegral.integral_le_sub_of_hasDeriv_right_of_le
     (a := (0 : ℝ)) (b := t) (g := fun s => -Y s) (g' := fun s => -Y' s)
       (φ := fun s => E s - K * Y s) ht.1
@@ -764,7 +765,7 @@ theorem dirichletGalerkin_energy_integral_bound
       intro s hs
       exact hmassbound s ⟨hs.1, hs.2.trans htreg⟩
     rw [intervalIntegral.integral_const] at hmono
-    simpa [sub_zero, one_mul] using hmono
+    simpa only [sub_zero, smul_eq_mul] using hmono
   have hE_integral : (∫ s in (0 : ℝ)..t, E s) ≤
       Y 0 + K * (∫ s in (0 : ℝ)..t, Y s) := by
     have hEint : IntervalIntegrable E volume 0 t := by
@@ -778,11 +779,11 @@ theorem dirichletGalerkin_energy_integral_bound
     rw [intervalIntegral.integral_sub hEint hKYint,
       intervalIntegral.integral_const_mul] at hint
     have hYt : 0 ≤ Y t := hYnonneg t ⟨ht.1, ht.2⟩
-    linarith
+    linarith only [hint, hYt]
   calc
     _ ≤ Y 0 + K * (∫ s in (0 : ℝ)..t, Y s) := hE_integral
     _ ≤ Y 0 + K * (t * (Y 0 * Real.exp (K * T))) := by
-      gcongr
+      exact add_le_add (le_refl (Y 0)) (mul_le_mul_of_nonneg_left hY_integral hK)
     _ ≤ Y 0 * (1 + K * T * Real.exp (K * T)) := by
       have hY0 : 0 ≤ Y 0 := hYnonneg 0 ⟨le_rfl, hT⟩
       have hC : 0 ≤ Y 0 * Real.exp (K * T) :=
@@ -790,9 +791,11 @@ theorem dirichletGalerkin_energy_integral_bound
       have hprod : t * (Y 0 * Real.exp (K * T)) ≤
           T * (Y 0 * Real.exp (K * T)) :=
         mul_le_mul_of_nonneg_right htreg hC
-      have hKprod := mul_le_mul_of_nonneg_left hprod hK
-      dsimp only [K] at hK hKprod ⊢
-      nlinarith
+      calc
+        Y 0 + K * (t * (Y 0 * Real.exp (K * T))) ≤
+            Y 0 + K * (T * (Y 0 * Real.exp (K * T))) :=
+          add_le_add (le_refl (Y 0)) (mul_le_mul_of_nonneg_left hprod hK)
+        _ = Y 0 * (1 + K * T * Real.exp (K * T)) := by ring
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 

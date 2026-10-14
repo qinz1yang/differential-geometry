@@ -307,7 +307,8 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_weak_pullback
     have hd : DifferentiableAt ℝ v x :=
       (hvc.contDiffAt (Metric.isOpen_ball.mem_nhds hxB)).differentiableAt one_ne_zero
     let L : F →L[ℝ] ℝ := PiLp.proj 2 (fun _ : ι => ℝ) i
-    have hh := L.hasFDerivAt.comp x hd.hasFDerivAt
+    have hh : HasFDerivAt (L ∘ v) (L.comp (fderiv ℝ v x)) x :=
+      L.hasFDerivAt.comp x hd.hasFDerivAt
     change (hv i).weakGrad x j = (fderiv ℝ v x (EuclideanSpace.single j 1)) i
     rw [hx i]
     change fderiv ℝ (L ∘ v) x (EuclideanSpace.single j 1) = _
@@ -341,9 +342,10 @@ theorem radialDiskEnergyFirstVariation_eq_sum_integral_weak_pullback
     have heq : f =ᶠ[𝓝 z] v ∘ e := by
       filter_upwards [Metric.isOpen_ball.mem_nhds hzB] with y hy
       exact hf hy
-    have hdv : DifferentiableAt ℝ v (e z) :=
-      (hvc.contDiffAt (Metric.isOpen_ball.mem_nhds (heBall hzB))).differentiableAt one_ne_zero
-    rw [heq.fderiv_eq, fderiv_comp z hdv e.differentiableAt, e.hasFDerivAt.fderiv]
+    rw [heq.fderiv_eq]
+    change fderiv ℝ (v ∘ e.toContinuousLinearEquiv) z
+      (Complex.orthonormalBasisOneI j) = _
+    rw [e.toContinuousLinearEquiv.comp_right_fderiv]
     change fderiv ℝ v (e z) (e (Complex.orthonormalBasisOneI j)) = _
     rw [Complex.orthonormalBasisOneI.repr_self, hz j]
   have hpair (i j : Fin 2) : IntegrableOn (fun z =>

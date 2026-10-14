@@ -374,7 +374,7 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
   · intro k y hy
     obtain ⟨i, hi⟩ := hcover k y hy
     exact ⟨ULift.up i, hi⟩
-  dsimp only
+  intro D U K p
   have hK := IntrinsicBallChart.isCompact_transitionGlueCompactCore
     (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k))
     cc hρ charts' near' hclass J hcont hconv
@@ -388,19 +388,11 @@ theorem exists_finite_pointed_source_partialDiffeomorphs_of_local_curvature_inje
   obtain ⟨C, hman, hchart, V, W, hV, hW, hKV, hVW, F, hFsmooth, hFbase, hFconv, hFtarget, hPhi⟩ :=
     IntrinsicBallChart.exists_source_partialDiffeomorphs_on_precompact_neighborhood
       (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k))
-      (fun i : ULift.{uE} (Fin (N + 1)) => c i.down) hρ
-      (fun i k => charts i.down k) (fun i j => near i.down j.down)
-      (fun i j => Eventually.of_forall (f := atTop) fun k => hnear k i.down j.down)
-      (fun a => Jinf ⟨(a.1.1.down, a.1.2.down), a.2⟩)
-      (fun a => (htrans ⟨(a.1.1.down, a.1.2.down), a.2⟩).1.continuousOn)
-      (fun a => (htrans ⟨(a.1.1.down, a.1.2.down), a.2⟩).2.2.1)
+      cc hρ charts' near' hclass J hcont hconv
       (fun a => (htrans ⟨(a.1.1.down, a.1.2.down), a.2⟩).1)
       (fun i => gInf i.down) (fun i => (hmetric i.down).1)
       (fun i => (hmetric i.down).2.1) (fun i => hell i.down) (ULift.up 0)
       _ hK hpK
-  let D := IntrinsicBallChart.bufferedTransitionGlueData
-    (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k))
-    cc hρ charts' near' hclass J hcont hconv
   obtain ⟨gQ, hgQ⟩ := IntrinsicBallChart.exists_smoothMetric_bufferedTransitionGlueData
     (fun k => (X.obj (phi k)).metric) (fun k => hEnorm (phi k))
     cc hρ charts' near' hclass J hcont hconv (fun i => gInf i.down)

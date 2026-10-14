@@ -76,7 +76,7 @@ theorem not_hasPositiveSectionalCurvature_roundCylinder :
   intro hsec
   let x₀ : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
     ⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), by
-      simp [PiLp.norm_single]⟩
+      simp only [Metric.mem_sphere, dist_zero_right, PiLp.norm_single, norm_one]⟩
   let z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ := (x₀, 0)
   let v : EuclideanSpace ℝ (Fin 2) := (PiLp.basisFun 2 ℝ (Fin 2)) (0 : Fin 2)
   let W : EuclideanSpace ℝ (Fin 2) × ℝ := (v, 0)
@@ -87,11 +87,13 @@ theorem not_hasPositiveSectionalCurvature_roundCylinder :
     intro a b hab
     have hb : b = 0 := by
       have h2 := congrArg Prod.snd hab
-      simpa [W, T] using h2
+      change a * 0 + b * 1 = 0 at h2
+      simpa only [mul_zero, mul_one, zero_add] using h2
     refine ⟨?_, hb⟩
     have h1 : a • v = 0 := by
       have h1 := congrArg Prod.fst hab
-      simpa [W, T, hb] using h1
+      change a • v + b • (0 : EuclideanSpace ℝ (Fin 2)) = 0 at h1
+      simpa only [smul_zero, add_zero] using h1
     exact (smul_eq_zero.mp h1).resolve_right hv
   have hpos := hsec z W T hli
   have hzero : metricRm04StandardAt

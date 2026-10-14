@@ -149,7 +149,7 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
     have hη0 : 0 < η := by positivity
     have hη1 : η ≤ 1 := by
       rw [hη, div_le_one (by positivity)]
-      linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+      linarith only [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
     let s : Finset M := (hfin x).toFinset
     let D : M → E →L[ℝ] E := fun i => mfderiv I 𝓘(ℝ, E) (extChartAt I i) x
     have hsupp : ∀ (F : M → ℝ), (∀ i, ρ i x = 0 → F i = 0) → support F ⊆ s := by
@@ -205,26 +205,26 @@ theorem exists_smooth_approximants_sigmaCompact_chart {n : ℕ∞ω}
     have hlow : (1 - η) * g.inner x w w ≤ (gSeq k).inner x w w := by
       rw [hgk, hg, Finset.mul_sum]
       refine Finset.sum_le_sum fun i _ => ?_
-      have := hterm i
-      have := neg_abs_le (ρ i x * G i k (extChartAt I i x) (D i w) (D i w) -
+      have habs := hterm i
+      have hneg := neg_abs_le (ρ i x * G i k (extChartAt I i x) (D i w) (D i w) -
         ρ i x * chartCoeff g i (extChartAt I i x) (D i w) (D i w))
-      linarith
+      linarith only [habs, hneg]
     have hup : (gSeq k).inner x w w ≤ (1 + η) * g.inner x w w := by
       rw [hgk, hg, Finset.mul_sum]
       refine Finset.sum_le_sum fun i _ => ?_
-      have := hterm i
-      have := le_abs_self (ρ i x * G i k (extChartAt I i x) (D i w) (D i w) -
+      have habs := hterm i
+      have hpos := le_abs_self (ρ i x * G i k (extChartAt I i x) (D i w) (D i w) -
         ρ i x * chartCoeff g i (extChartAt I i x) (D i w) (D i w))
-      linarith
+      linarith only [habs, hpos]
     have hgnn : 0 ≤ g.inner x w w := by
       by_cases hw : w = 0
       · simp [hw]
       · exact (g.pos x w hw).le
     constructor
     · refine le_trans (mul_le_mul_of_nonneg_right ?_ hgnn) hlow
-      nlinarith
+      nlinarith only [mul_nonneg hη0.le (sub_nonneg.mpr hη1)]
     · refine hup.trans (mul_le_mul_of_nonneg_right ?_ hgnn)
-      nlinarith
+      nlinarith only [hη0, sq_nonneg η]
   · -- chart `C²` convergence on compact subsets of chart targets
     intro q L hL hLt
     obtain ⟨L', hL'c, hLL', hL't⟩ := exists_compact_between hL (isOpen_extChartAt_target q) hLt

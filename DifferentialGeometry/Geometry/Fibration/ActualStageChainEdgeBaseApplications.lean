@@ -225,18 +225,25 @@ theorem eventually_fdc02_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc02_compact_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
-  filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
+  refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_
+  intro n hn
+  clear htail hstand hα
   intro ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2 hb
     hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂ hZ hS
   have hK := hn ρY hρY hwin Λ βY σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM hβ3 hβ2
     hb hbη hs hβ1 hLmax hμ hτ hσc hμΔ P Kj Ξ Γ S eg c cw Ĉ M₂ hM₂ hZ hS
+  clear hn hwin hM₂ hZ hS
   have hcont : Continuous fun x => (gafStageQ P.toLocalChartPackets.toLocalChartFamily
       P.toLocalChartPackets.zero 1).starProjection (Ĉ.toChain.E x) :=
     (gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
       1).starProjection.continuous.comp Ĉ.toChain.stage_smooth.2.2.continuous
-  refine ⟨hK, fun x hx => ?_, hK.image hcont⟩
-  obtain ⟨⟨-, hxV⟩, k, hv, hu⟩ := hx
-  obtain ⟨hW, h9, h4⟩ := Ĉ.toChain.stageTwo_mem_base_FDC k hv hu hxV
-  exact ⟨hW, k, h9, h4⟩
+  constructor
+  · exact hK
+  constructor
+  · clear hK hcont
+    rintro x ⟨⟨_, hxV⟩, k, hv, hu⟩
+    have hbase := Ĉ.toChain.stageTwo_mem_base_FDC k hv hu hxV
+    exact ⟨hbase.1, k, hbase.2⟩
+  · exact hK.image hcont
 
 end DifferentialGeometry.Geometry.Collapse

@@ -126,11 +126,12 @@ theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 
   obtain ⟨hΞ, -, hmain⟩ := hst
   have hmo : 128 * (Ξ 0 Γ)⁻¹ * sg ≤ 1 / 5 := by
     have h1 : 128 * (Ξ 0 Γ)⁻¹ * sg ≤ 128 * (Ξ 0 Γ)⁻¹ * (Ξ 0 Γ / 640) :=
-      mul_le_mul_of_nonneg_left hsgΞ (by positivity)
+      mul_le_mul_of_nonneg_left hsgΞ
+        (mul_nonneg (by norm_num) (inv_nonneg.mpr hΞ.le))
     have h2 : 128 * (Ξ 0 Γ)⁻¹ * (Ξ 0 Γ / 640) = 1 / 5 := by
-      field_simp
+      rw [← mul_div_assoc, mul_assoc, inv_mul_cancel₀ (ne_of_gt hΞ), mul_one]
       norm_num
-    linarith
+    exact h1.trans_eq h2
   obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, hrow⟩ :=
     fc27_first_test_pp_GAF5 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
   refine ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θt, hη₂, hγ₀, hηc, hθt, hθt1, fun Δ hΔ => ?_⟩
@@ -141,22 +142,20 @@ theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 
     h26 h27 h28 h29 h30 h31 sel hsel
   have hP := h P h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22
     h23 h24 h25 h26 h27 h28 h29 h30 h31
-  refine hP.elim fun plane hpl => ?_
-  have hdimQ := hpl.1
-  have hcloud := hpl.2.1
-  have hpp := hpl.2.2.2
-  have hΔ1 : 1 ≤ Δ := by linarith
+  obtain ⟨plane, hdimQ, hcloud, -, hpp⟩ := hP
+  have hΔ1 : 1 ≤ Δ := (show (1 : ℝ) ≤ 1200 by norm_num).trans hΔ
   have ha := hmain X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
-    P h1 hΔ1 h2 h3 (by linarith) h4 sel hsel sg hsg hsgΞ plane (fun x hx => (hdimQ x hx).1)
+    P h1 hΔ1 h2 h3 (h6.le.trans (by norm_num)) h4 sel hsel sg hsg hsgΞ plane
+    (fun x hx => (hdimQ x hx).1)
     (hcloud sel hsel)
-  refine ha.elim fun a hpa => ?_
+  obtain ⟨a, hsm, hpt⟩ := ha
   have hproj := stage_projection_of_nearest_GAF3 (gafStageQ P.toLocalChartFamily P.zero 0)
     (gafCloud P.toLocalChartFamily P.zero 0) (fun x => sg * ρ (sel x)) plane a
     (fun x hx => gafCloud_subset_gafStageQ P.toLocalChartFamily P.zero 0 hx)
-    (fun x hx => (hdimQ x hx).2) hpa.1
-    (fun x hx z hz => ⟨(hpa.2 x hx z hz).1, (hpa.2 x hx z hz).2.1, (hpa.2 x hx z hz).2.2.1⟩)
+    (fun x hx => (hdimQ x hx).2) hsm
+    (fun x hx z hz => ⟨(hpt x hx z hz).1, (hpt x hx z hz).2.1, (hpt x hx z hz).2.2.1⟩)
   have hnr := gafStage_hnear_GAF4 P.toLocalChartPackets hΔ1 h1 h4 0 sel hsel hsg hΞ hmo plane hpp
-    a (fun x hx z hz => (hpa.2 x hx z hz).2.2.2)
+    a (fun x hx z hz => (hpt x hx z hz).2.2.2)
   exact ⟨plane, _, hdimQ, hproj.1, hproj.2.1, hproj.2.2, hnr⟩
 
 end DifferentialGeometry.Geometry.Collapse

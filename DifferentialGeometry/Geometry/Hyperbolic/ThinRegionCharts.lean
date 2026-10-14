@@ -109,15 +109,13 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
         ∃ Φ : PartialDiffeomorph J₂ I (S × ℝ) M ∞,
           Φ.toOpenPartialHomeomorph =
             (OrbifoldThinRegions.axialGraphChart 2 σ.range ξ η hne (by decide) r).transHomeomorph e) := by
+  intro gN ĝ hĝ
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-κ) (neg_pos.mpr hκ) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -129,11 +127,7 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
-  intro i
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
+  intro i ρ σ
   let : DiscreteTopology ρ.range :=
     discreteTopology_range_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   have hΓ : IsDiscrete (SetLike.coe σ.range) := by
@@ -147,7 +141,7 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
   let : DiscreteTopology σ.range := isDiscrete_iff_discreteTopology.mp hΓ
   let : IsCancelSMul σ.range H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
-  let e := normalizedUniversalCoverProjectiveQuotientHomeomorph g hg κ hκ x₀ hsec i
+  intro e
   let : ChartedSpace E₃ (MulAction.orbitRel.Quotient σ.range H₃) :=
     MulAction.instChartedSpaceQuotient
   have hπ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
@@ -160,15 +154,15 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
     exact normalizedUniversalCoverProjection_isLocalDiffeomorph g hg κ hκ x₀ hsec i
   have he : IsLocalDiffeomorph I₃ I ∞ e := by
     intro q
-    obtain ⟨p, rfl⟩ := Quotient.mk_surjective q
+    refine Quotient.inductionOn q ?_
+    intro p
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp (hcomp p) (hπ p)
   constructor
-  · intro r D ξ
-    let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
+  · intro r D ξ P
     let : MulAction P H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) P
     let : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
       (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
-    let S := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
+    intro S
     let : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
     let A := (D.horosphereGraphChart hΓ ξ).transHomeomorph e
     have hA : IsLocalDiffeomorph J₂ I ∞ A := by
@@ -176,16 +170,13 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
         (f := D.horosphereGraphChart hΓ ξ) he (D.isLocalDiffeomorph_horosphereGraphChart ξ)
       exact h
     exact ⟨A.toPartialDiffeomorph (hA.isLocalDiffeomorphOn A.source), rfl⟩
-  · intro ξ η hne r
-    let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range {ξ, η}
+  · intro ξ η hne r P
     let : MulAction P H₃ := EquivariantMap.subAction (Nat.le_add_left 1 2) P
     let : DiscreteTopology P := isDiscrete_iff_discreteTopology.mp
       (hΓ.mono (show P ≤ σ.range from inf_le_left))
     let : IsCancelSMul P H₃ := EquivariantMap.isCancelSMul_subAction
       (Nat.le_add_left 1 2) (show P ≤ σ.range from inf_le_left)
-    let hpair := thin_pair_preserved σ.range ξ η
-    let S := {q : MulAction.orbitRel.Quotient P H₃ //
-      AxisGeometry.quotientAxisDistance 2 P ξ η hne hpair q = Real.arsinh 1}
+    intro hpair S
     let : ChartedSpace (Fin 2 → ℝ) S := AxisGeometry.axisSectionChartedSpace 2 P ξ η hne hpair
     let A := (OrbifoldThinRegions.axialGraphChart 2 σ.range ξ η hne (by decide) r).transHomeomorph e
     have hA : IsLocalDiffeomorph J₂ I ∞ A := by

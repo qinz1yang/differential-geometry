@@ -150,15 +150,10 @@ theorem dirichletWeakForm_time_cont
     (u v : SmoothScalarDirichlet q) :
     ContinuousOn
       (fun t => dirichletWeakForm (G.metric t) (X t) (a t) u v) K := by
-  have henergy := dirichletEnergy_time_cont hG hK hKreg u v
-  have hdrift := dirichletDrift_time_cont hG hK hKreg X hX u v
-  have hmass : ContinuousOn (fun t => dirichletMass (G.metric t) u v) K :=
-    dirichletMass_time_cont G.metric hK
-      (fun x₀ i j => hG.chartGramMatrix_continuousOn hKreg x₀ i j) u v
-  unfold dirichletWeakForm
-  refine ((henergy.neg.add hdrift).sub (ha.mul hmass)).congr ?_
-  intro t _
-  rfl
+  exact ((dirichletEnergy_time_cont hG hK hKreg u v).neg.add
+    (dirichletDrift_time_cont hG hK hKreg X hX u v)).sub
+      (ha.mul (dirichletMass_time_cont G.metric hK
+        (fun x₀ i j => hG.chartGramMatrix_continuousOn hKreg x₀ i j) u v))
 
 section Finite
 

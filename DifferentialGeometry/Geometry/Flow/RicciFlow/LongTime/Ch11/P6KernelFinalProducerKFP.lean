@@ -537,7 +537,7 @@ theorem finalBody_producer_noJ10_exp_KFP :
     hcloseF_rings_noJ10_exp_KFP.{u} epsW ε hε h11 hεW hεX hεN hεcone C hC hB0
   intro C1' C2' Ctime' hC1 hC2 hCt
   have hR := @hR0 C1' C2' Ctime' hC1 hC2 hCt
-  have hC20 : 0 ≤ C2' := by linarith
+  have hC20 : 0 ≤ C2' := ((zero_le_one : (0 : ℝ) ≤ 1).trans hC).trans hC2
   intro Ctime phi hphi K t htl htK G hG Q T₀ tK p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hCtt hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos
     κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has hTnK pT seedTrace L hL Cg hCg hgood hwin
@@ -551,7 +551,7 @@ theorem finalBody_producer_noJ10_exp_KFP :
   have hbcadC := fun (hκ' : 0 < κ) (hρV' : Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop)
       (hroom' : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) =>
     ObservedHistory.hbcadC_final_of_guarded2T_KFP (hεle := hεcone) (hκ := hκ') (hphi := hphi)
-      (hCg := by linarith) (hfin := fun n => (htl n).trans (htK n)) (hG := hG)
+      (hCg := (one_le_two : (1 : ℝ) ≤ 2).trans hCg) (hfin := fun n => (htl n).trans (htK n)) (hG := hG)
       (recordsF := recordsF) (hHI := hHI) (hcanK := hcanK) (hδF := hδF) (hacc := hacc)
       (hrad := hrad) (hord := hord) (hscaleK := hscaleK) (hbirthA := hbirthA)
       (hpinchK0 := hpinchK0)
@@ -613,7 +613,7 @@ theorem finalBody_producer_noJ10_dec_KFP {η₁ : ℝ}
   have hbcadC := fun (hκ' : 0 < κ) (hρV' : Tendsto (fun n => ρV n * Real.sqrt (R n)) atTop atTop)
       (hroom' : ∀ n, (Tn n : ℝ) - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) =>
     ObservedHistory.hbcadC_final_of_guarded2T_KFP (hεle := hεcone) (hκ := hκ') (hphi := hphi)
-      (hCg := by linarith) (hfin := fun n => (htl n).trans (htK n)) (hG := hG)
+      (hCg := (one_le_two : (1 : ℝ) ≤ 2).trans hCg) (hfin := fun n => (htl n).trans (htK n)) (hG := hG)
       (recordsF := recordsF) (hHI := hHI) (hcanK := hcanK) (hδF := hδF) (hacc := hacc)
       (hrad := hrad) (hord := hord) (hscaleK := hscaleK) (hbirthA := hbirthA)
       (hpinchK0 := hpinchK0)

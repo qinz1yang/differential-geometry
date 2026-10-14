@@ -271,40 +271,9 @@ theorem inner_ambDeriv_nested
         * (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) p) x :=
     hφ.mul ((innerCoordFun (E := E) (n := n)
       (dIncl (n := n) x W)).contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-  have h1CLM : mvfderiv (𝓡 n)
-      (fun p => ⟪dIncl (n := n) x W, ambDeriv (n := n) (⇑Z) p (Yf p)⟫) x
-        = (innerSL ℝ (dIncl (n := n) x W)).comp (ambDeriv2 (n := n) Z Yf x) := by
-    ext u
-    change mvfderiv (𝓡 n)
-        (fun p => ⟪dIncl (n := n) x W, ambDeriv (n := n) (⇑Z) p (Yf p)⟫) x u
-          = ⟪dIncl (n := n) x W, ambDeriv2 (n := n) Z Yf x u⟫
-    rw [mvfderiv_inner_left (dIncl (n := n) x W) hD u, ← ambDeriv2_apply]
-  have hψ0' : (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) x = 0 := by
-    change ⟪dIncl (n := n) x W, (↑x : E)⟫ = 0
-    exact hψ0
-  have hψCLM : mvfderiv (𝓡 n) (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) x
-      = (innerSL ℝ (dIncl (n := n) x W)).comp (dIncl (n := n) x) := by
-    ext u
-    change mvfderiv (𝓡 n) (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) x u
-        = ⟪dIncl (n := n) x W, dIncl (n := n) x u⟫
-    rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv]
-    have hraw := mfderiv_innerCoordFun
-      (E := E) (n := n) (dIncl (n := n) x W) x u
-    have h := congrArg
-      (NormedSpace.fromTangentSpace (𝕜 := ℝ)
-        ((innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) x)) hraw
-    with_unfolding_all exact h
-  have h2CLM : mvfderiv (𝓡 n)
-      (fun p => roundInner (n := n) p (Z p) (Yf p)
-        * (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) p) x
-        = (roundInner (n := n) x (Z x) (Yf x))
-          • (innerSL ℝ (dIncl (n := n) x W)).comp (dIncl (n := n) x) := by
-    change mvfderiv (𝓡 n) ((fun p => roundInner (n := n) p (Z p) (Yf p))
-        * ⇑(innerCoordFun (E := E) (n := n) (dIncl (n := n) x W))) x = _
-    rw [mvfderiv_mul hφ ((innerCoordFun (E := E) (n := n)
-      (dIncl (n := n) x W)).contMDiff.contMDiffAt.mdifferentiableAt (by simp)),
-      hψCLM, hψ0', zero_smul, add_zero]
-  rw [hscal, mvfderiv_add hMh1 hMh2, h1CLM, h2CLM]
+  rw [hscal, mvfderiv_add hMh1 hMh2, ContinuousLinearMap.add_apply,
+    mvfderiv_inner_left (dIncl (n := n) x W) hD v,
+    mfderiv_mul_innerCoordFun_of_inner_eq_zero (n := n) (dIncl (n := n) x W) hφ hψ0 v]
   rfl
 
 omit [FiniteDimensional ℝ E] in

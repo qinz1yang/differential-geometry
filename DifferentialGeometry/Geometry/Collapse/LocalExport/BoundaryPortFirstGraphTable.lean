@@ -219,20 +219,27 @@ theorem tcp05_centre_table_PLN_BAUGP
                 (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord_BAUGP P.toLocalPacketsOnB i hi) x w)‖ ≤
             eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
-  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hθ0' := hθ0.le
   have hΔΛs : 100 * Δ * Λ ≤ 1 / 100 := by
     linarith only [hLΛ, mul_nonneg hΔ0.le hΛ]
-  have he8 : e ≤ 1 / 8 := by linarith only [he]
+  have he8 : e ≤ 1 / 8 := he.le.trans (by norm_num)
   have hT20 : (20 : ℝ) ≤ T := by linarith only [hT, hΔ]
   have hΛ20 : Λ ≤ 1 / 20 := by
     have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ hΔ
     linarith only [hLΛ, hΛΔ, mul_nonneg hΔ0.le hΛ]
-  obtain ⟨hcnt, hcirc, hslim, hedge, -, hzero⟩ :=
+  have hfc :=
     fc07_input_packet_BAUGP P.toLocalPacketsOnB hΛ hΔ hμ hτ hLΛ hLmax he hT i
+  have hcnt := hfc.1
+  have hcirc := hfc.2.1
+  have hslim := hfc.2.2.1
+  have hedge := hfc.2.2.2.1
+  have hzero := hfc.2.2.2.2.2
   have hγ : 0 ≤ γ := circle_quality_nonneg_KA4_BAUGP P.toLocalPacketsOnB hi
-  obtain ⟨-, -, hS1, hE1, -, -, -⟩ :=
+  have htcs :=
     tcp01_row_BAUGP P.toLocalPacketsOnB hΛ hΔ hμ hτ hLΛ hLmax he hT hγ hi
+  have hS1 := htcs.2.2.1
+  have hE1 := htcs.2.2.2.1
   choose! Acf hAcf using hCrow
   choose! Asf hAsf using hSrow
   choose! Aef hAef using hErow
@@ -240,9 +247,11 @@ theorem tcp05_centre_table_PLN_BAUGP
   obtain ⟨τf, Bτ, cτ, hBτ, hcut, hτm, hτx⟩ := tcp05_height_data_KA7_BAUGP
     P.toLocalPacketsOnB hΔ hi hθ0'
     (fun j hj hm => (hedge j hj hm).2.2.1.trans (hedge j hj hm).2.2.2.1) hH
-  obtain ⟨hcount, hcountE⟩ := tcpListed_card_KA7_BAUGP P.toLocalPacketsOnB P.zero i hcnt
-  set S := tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero i with hSdef
-  set Se := tcpListedEdges_BAUGP P.toLocalPacketsOnB i with hSedef
+  have hcounts := tcpListed_card_KA7_BAUGP P.toLocalPacketsOnB P.zero i hcnt
+  have hcount := hcounts.1
+  have hcountE := hcounts.2
+  let S := tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero i
+  let Se := tcpListedEdges_BAUGP P.toLocalPacketsOnB i
   set Ac := tcpAcOf_BAUGP P.toLocalPacketsOnB P.zero Acf with hAcdef
   set cc := tcpCcOf_BAUGP P.toLocalPacketsOnB i with hccdef
   set A1 := tcpA1Of_BAUGP P.toLocalPacketsOnB P.zero i Asf Aef Azf with hA1def
@@ -266,13 +275,13 @@ theorem tcp05_centre_table_PLN_BAUGP
     intro k hkS
     have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hkS
     have hk := (Set.Finite.mem_toFinset _).mp k.2
-    have hsh := ((hzero k.1 hk hm).1 i (mem_ball_self (by positivity))).2
+    have hsh := ((hzero k.1 hk hm).1 i (mem_ball_self (mul_pos (by norm_num) hri))).2
     have hib : i ∈ ball k.1 (P.zero.zero k.1 hk).radius := by
       rw [mem_ball, dist_comm]
       have := (P.zero.zero k.1 hk).radius_pos
       linarith only [hsh, hri, this]
     have h := LocalPacketsOnBF.zero_ratio_of_meets_BAUGP P hT20 hΛ20 hk
-      ⟨i, hib, mem_ball_self (by positivity)⟩
+      ⟨i, hib, mem_ball_self (mul_pos (by norm_num) hri)⟩
     have : (1 : ℝ) ≤ T / 20 := by
       rw [le_div_iff₀ (by norm_num)]
       linarith only [hT20]
@@ -283,22 +292,26 @@ theorem tcp05_centre_table_PLN_BAUGP
       (hBτ.trans one_le_two) hcount hcountE a
     · have hm := hClist j hji hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
-      exact ⟨DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ (hAcf j.1 hj hm).1,
+      exact ⟨DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Acf j.1)
+          (hAcf j.1 hj hm).1,
         (hcirc j.1 hj hm).1⟩
     · have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
-      exact ⟨norm_proj_comp_le_KA7 _
-        (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ (hAsf j.1 hj hm).1),
+      exact ⟨norm_proj_comp_le_KA7 (Asf j.1)
+        (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Asf j.1)
+          (hAsf j.1 hj hm).1),
         (hS1 j.1 hj hm).1.1.le⟩
     · have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
-      exact norm_proj_comp_le_KA7 _
-        (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ (hAzf k.1 hk hm).1)
+      exact norm_proj_comp_le_KA7 (Azf k.1)
+        (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Azf k.1)
+          (hAzf k.1 hk hm).1)
     · have hm := (mem_tcpListedEdges_KA7_BAUGP (i := i)).mp hj
       have hjc := (Set.Finite.mem_toFinset _).mp j.2
       have hr := (hedge j.1 hjc hm).1
-      exact ⟨norm_edge_row_le_KA7 hr.1 _
-        (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ (hAef j.1 hjc hm).1), hr⟩
+      exact ⟨norm_edge_row_le_KA7 hr.1 (Aef j.1)
+        (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Aef j.1)
+          (hAef j.1 hjc hm).1), hr⟩
   · have hx : x ∈ ball i (10 * ρ i) :=
       mem_ball.mpr (LocalPacketsOnBF.dist_lt_of_norm_coord_le_BAUGP P hi (mem_ball.mp hxi) h8)
     have hF : MDifferentiableAt 𝓘(ℝ, E3)
@@ -323,30 +336,44 @@ theorem tcp05_centre_table_PLN_BAUGP
     · -- listed circle blocks
       have hm := hClist j hji hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
-      obtain ⟨hco, hTC⟩ := hAcf j.1 hj hm
-      obtain ⟨hratio, -, hsub1, hsub2, -⟩ := hcirc j.1 hj hm
+      have hrow := hAcf j.1 hj hm
+      have hco := hrow.1
+      have hTC := hrow.2
+      have hgeom := hcirc j.1 hj hm
+      have hratio := hgeom.1
+      have hsub1 := hgeom.2.2.1
+      have hsub2 := hgeom.2.2.2.1
       exact ⟨hsub2 (hsub1 hx), hratio,
-        DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco, (hTC x hx).1,
+        DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Acf j.1) hco,
+        (hTC x hx).1,
         (hTC x hx).2⟩
     · -- listed slim blocks
       have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
-      obtain ⟨hco, hTC⟩ := hAsf j.1 hj hm
-      obtain ⟨-, -, -, hsub, hsub', -⟩ := hslim j.1 hj hm
-      obtain ⟨hratio', hsm⟩ := hS1 j.1 hj hm
+      have hrow := hAsf j.1 hj hm
+      have hco := hrow.1
+      have hTC := hrow.2
+      have hgeom := hslim j.1 hj hm
+      have hsub := hgeom.2.2.2.1
+      have hsub' := hgeom.2.2.2.2.1
+      have hsmall := hS1 j.1 hj hm
+      have hratio' := hsmall.1
+      have hsm := hsmall.2
       exact ⟨hsub' (hsub hx), hratio'.1.le,
         (hsm.contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp),
-        norm_proj_comp_le_KA7 _
-          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco),
+        norm_proj_comp_le_KA7 (Asf j.1)
+          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Asf j.1) hco),
         slim_conv_KA7 _ _ (hTC x hx).1, fun w => deriv_conv_KA7 _ _ ((hTC x hx).2 w)⟩
     · -- the zero block
       have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
-      obtain ⟨hco, hTC⟩ := hAzf k.1 hk hm
+      have hrow := hAzf k.1 hk hm
+      have hco := hrow.1
+      have hTC := hrow.2
       obtain ⟨-, O, hO, hDO, hsmO⟩ := hzero k.1 hk hm
       refine ⟨hzs k hkS, (hsmO.contMDiffAt (hO.mem_nhds (hDO hx))).mdifferentiableAt (by simp),
-        norm_proj_comp_le_KA7 _
-          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco),
+        norm_proj_comp_le_KA7 (Azf k.1)
+          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Azf k.1) hco),
         zero_conv_KA7 _ _ (hTC x hx).1, fun w => ?_⟩
       have h := (hTC x hx).2 w
       rw [norm_single_sub_eq_KA5] at h
@@ -354,17 +381,22 @@ theorem tcp05_centre_table_PLN_BAUGP
     · -- the listed edge coordinates
       have hm := (mem_tcpListedEdges_KA7_BAUGP (i := i)).mp k.2
       have hjc := (Set.Finite.mem_toFinset _).mp k.1.2
-      obtain ⟨hco, hTC⟩ := hAef k.1.1 hjc hm
+      have hrow := hAef k.1.1 hjc hm
+      have hco := hrow.1
+      have hTC := hrow.2
       have hr := (hedge k.1.1 hjc hm).1
-      obtain ⟨-, hsm⟩ := hE1 k.1.1 hjc hm
-      refine ⟨hr, norm_edge_row_le_KA7 hr.1 _
-          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one _ hco),
+      have hsm := (hE1 k.1.1 hjc hm).2
+      refine ⟨hr, norm_edge_row_le_KA7 hr.1 (Aef k.1.1)
+          (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Aef k.1.1) hco),
         hsm.contMDiffAt (isOpen_ball.mem_nhds hx),
         (edge_conv_KA7 hr.1 _ _ (hTC x hx).1).trans (by linarith only [hθ0']), fun w => ?_⟩
       refine (edge_deriv_conv_KA7 hr.1 _ _ ((hTC x hx).2 w)).trans (le_of_eq ?_)
       ring
     · -- the height input
-      obtain ⟨h1, h2, h3⟩ := hτx x hx
+      have hheight := hτx x hx
+      have h1 := hheight.1
+      have h2 := hheight.2.1
+      have h3 := hheight.2.2
       refine ⟨h1, hBτ.trans one_le_two, h2.trans (by linarith only [hθ0']),
         fun w => (h3 w).trans ?_⟩
       exact mul_le_mul_of_nonneg_right (by linarith only [hθ0']) (Real.sqrt_nonneg _)

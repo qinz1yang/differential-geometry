@@ -75,26 +75,26 @@ theorem exists_unique_heat_vector_forcing_lift_of_l2_coefficients
     (g := g) (r := r) (s := s) hT u₀H A2h hA2h C2h hC2h A1h hA1h f0h hsmallh
   obtain ⟨funiqL, _, huniqL⟩ := exists_unique_heat_vector_forcing_of_l2_coefficients
     (g := g) (r := r) (s := s) hT u₀L A2l hA2l C2l hC2l A1l hA1l f0l hsmalll
-  let J0 := ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
+  let J0 : HsPi b →L[ℝ] HsPi a :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
     (g := g) (r := r) (s := s) hab)
   let J2 : HsPi (b + 2) →L[ℝ] HsPi (a + 2) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-      (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))
+      (g := g) (r := r) (s := s) (add_le_add_left hab 2))
   let J1 : HsPi (b + 1) →L[ℝ] HsPi (a + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-      (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))
+      (g := g) (r := r) (s := s) (add_le_add_left hab 1))
   let K1h : HsPi (b + 2) →L[ℝ] HsPi (b + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-      (g := g) (r := r) (s := s) (show b + 1 ≤ b + 2 by linarith))
+      (g := g) (r := r) (s := s) (add_le_add_right (one_le_two : (1 : ℝ) ≤ 2) b))
   let K1l : HsPi (a + 2) →L[ℝ] HsPi (a + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-      (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
-  let fdown := J0.compLpL 2 (timeMeasure T) fH
+      (g := g) (r := r) (s := s) (add_le_add_right (one_le_two : (1 : ℝ) ≤ 2) a))
+  let fdown : timeL2 (HsPi a) T := J0.compLpL 2 (timeMeasure T) fH
   have hD : J2.compLpL 2 (timeMeasure T)
       (heatDuhamelVectorField hT u₀H fH) =
       heatDuhamelVectorField hT u₀L fdown := by
-    rw [hu₀]
-    exact heatDuhamelVectorField_compLpL_tensorHsInclusion
+    exact hu₀.symm ▸ heatDuhamelVectorField_compLpL_tensorHsInclusion
       (g := g) (r := r) (s := s) (a := a) (b := b) hab hT
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) u₀H fH
   have hDae : ∀ᵐ t ∂timeMeasure T,
@@ -102,13 +102,11 @@ theorem exists_unique_heat_vector_forcing_lift_of_l2_coefficients
       heatDuhamelVectorField hT u₀L fdown t := by
     have h := J2.coeFn_compLpL (p := 2) (μ := timeMeasure T)
       (heatDuhamelVectorField hT u₀H fH)
-    rw [hD] at h
-    exact h.symm
+    exact hD ▸ h.symm
   have hfdown : ∀ᵐ t ∂timeMeasure T, fdown t = J0 (fH t) :=
     J0.coeFn_compLpL (p := 2) (μ := timeMeasure T) fH
   have hf0ae : ∀ᵐ t ∂timeMeasure T, f0l t = J0 (f0h t) := by
-    rw [hf0]
-    exact J0.coeFn_compLpL (p := 2) (μ := timeMeasure T) f0h
+    exact hf0.symm ▸ J0.coeFn_compLpL (p := 2) (μ := timeMeasure T) f0h
   have hJK (x : HsPi (b + 2)) : J1 (K1h x) = K1l (J2 x) := by
     apply PiLp.ext
     intro i
@@ -119,15 +117,20 @@ theorem exists_unique_heat_vector_forcing_lift_of_l2_coefficients
         A1l t (K1l (heatDuhamelVectorField hT u₀L fdown t)) + f0l t := by
     filter_upwards [hfH, hDae, hfdown, hf0ae, hA2, hA1]
       with t he hdt hft h0t ha2 ha1
-    rw [hft, he, map_add, map_add, h0t]
-    change J0 (A2h t (heatDuhamelVectorField hT u₀H fH t)) +
-        J0 (A1h t (K1h (heatDuhamelVectorField hT u₀H fH t))) + J0 (f0h t) =
-      A2l t (heatDuhamelVectorField hT u₀L fdown t) +
-        A1l t (K1l (heatDuhamelVectorField hT u₀L fdown t)) + J0 (f0h t)
-    rw [ha2, ha1]
-    change A2l t (J2 (heatDuhamelVectorField hT u₀H fH t)) +
-        A1l t (J1 (K1h (heatDuhamelVectorField hT u₀H fH t))) + J0 (f0h t) = _
-    rw [hJK, hdt]
+    let uh : HsPi (b + 2) := heatDuhamelVectorField hT u₀H fH t
+    let ul : HsPi (a + 2) := heatDuhamelVectorField hT u₀L fdown t
+    have h2 : J0 (A2h t uh) = A2l t ul :=
+      (ha2 uh).trans (congrArg (A2l t) hdt)
+    have h1 : J0 (A1h t (K1h uh)) = A1l t (K1l ul) :=
+      (ha1 (K1h uh)).trans
+        (congrArg (A1l t) ((hJK uh).trans (congrArg K1l hdt)))
+    have hsum : J0 (A2h t uh + A1h t (K1h uh) + f0h t) =
+        J0 (A2h t uh) + J0 (A1h t (K1h uh)) + J0 (f0h t) :=
+      (J0.map_add _ _).trans
+        (congrArg (fun v => v + J0 (f0h t)) (J0.map_add _ _))
+    exact hft.trans ((congrArg J0 he).trans (hsum.trans
+      (congrArg₂ (fun x y => x + y)
+        (congrArg₂ (fun x y => x + y) h2 h1) h0t.symm)))
   refine ⟨fH, ⟨hfH, (huniqL fL hfLeq).trans (huniqL _ hprojected).symm⟩, ?_⟩
   intro fH' h'
   exact huniqH fH' h'.1

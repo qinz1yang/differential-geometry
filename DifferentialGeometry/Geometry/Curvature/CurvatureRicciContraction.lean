@@ -167,13 +167,10 @@ theorem curvatureRicciContractionAt_eq_neg_rm04RicciContractionAt
     rfl
   rw [curvatureRicciContractionAt_apply_eq_sum_orthonormalBasis
     (I := I) (M := M) g x basis horth]
-  simp_rw [hraise]
-  simp_rw [metricRm04StandardAt_apply]
-  simp_rw [hexpand]
-  unfold rm04RicciContractionAt raised02CompAt
-  simp only [identityInvMetric, diagonalInvMetric]
-  simp_rw [metricRicciAt_apply_eq_ricciTensor]
-  simp only [mul_ite, mul_one, mul_zero, ite_mul, one_mul, zero_mul,
+  simp only [hraise, metricRm04StandardAt_apply, hexpand]
+  simp only [rm04RicciContractionAt, raised02CompAt,
+    identityInvMetric, diagonalInvMetric, metricRicciAt_apply_eq_ricciTensor,
+    mul_ite, mul_one, mul_zero, ite_mul, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.mem_univ, reduceIte]
   rw [Finset.sum_comm]
   calc
@@ -198,9 +195,9 @@ theorem curvatureRicciContractionAt_eq_neg_rm04RicciContractionAt
           (vec4 (I := I) (basis k) (basis a) (basis b) (basis i)) =
           -metricRm04At (I := I) (M := M) g x
             (vec4 (I := I) (basis a) (basis k) (basis b) (basis i)) by
-        simpa [metricRm04_apply] using
+        simpa only [metricRm04_apply] using
           hskew (basis a) (basis k) (basis b) (basis i)]
-      ring
+      rw [mul_neg, mul_comm]
     _ = -∑ k : Idx, ∑ i : Idx,
         metricRm04At (I := I) (M := M) g x
             (vec4 (I := I) (basis a) (basis k) (basis b) (basis i)) *

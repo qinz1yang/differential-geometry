@@ -218,20 +218,16 @@ theorem isParallelSet_selfAdjoint_hamiltonIveyRegion
     exact (S.contMDiff_subtypeVal.mdifferentiable (by simp) _).comp_mdifferentiableWithinAt s (hZ s hs)
   have hApar : ∀ s ∈ Icc a b, D.derivAlongWithin γ A (Icc a b) s = 0 := by
     intro s hs
-    change D.derivAlongWithin γ (fun r => (S.fiber (γ r)).subtypeL (Z r)) (Icc a b) s = 0
-    rw [CovariantDerivative.derivAlongWithin_clm_section_apply_of_parallel
+    exact (CovariantDerivative.derivAlongWithin_clm_section_apply_of_parallel
       (D.restrict S hS) D (fun x => (S.fiber x).subtypeL) (hinc (γ s))
-      (congrFun hincpar (γ s)) (hγd s hs) (hZ s hs)]
-    change (S.fiber (γ s)).subtypeL ((cov.selfAdjoint hmetric).derivAlongWithin
-      γ Z (Icc a b) s) = 0
-    rw [hZpar s hs, map_zero]
+      (congrFun hincpar (γ s)) (hγd s hs) (hZ s hs)).trans
+        ((congrArg (S.fiber (γ s)).subtypeL (hZpar s hs)).trans
+          (map_zero (S.fiber (γ s)).subtypeL))
   obtain ⟨e, he⟩ := CovariantDerivative.exists_linearIsometryEquiv_conj_of_parallel_endomorphism hmetric
     hcov ht₀ ht hγ hA hApar
   have hconj : (⟨e.conjStarAlgEquiv (Z t₀ : V (γ t₀) →L[ℝ] V (γ t₀)),
       (Z t₀).property.map e.conjStarAlgEquiv⟩ : selfAdjoint (V (γ t) →L[ℝ] V (γ t))) = Z t := by
-    apply Subtype.ext
-    ext v
-    exact congrArg (fun B => B v) he
+    exact Subtype.ext (ContinuousLinearMap.ext fun v => congrArg (fun B => B v) he)
   change Z t ∈ hamiltonIveyRegion K
   rw [← hconj]
   exact (mem_hamiltonIveyRegion_conj_iff e (Z t₀) K).mpr hinit

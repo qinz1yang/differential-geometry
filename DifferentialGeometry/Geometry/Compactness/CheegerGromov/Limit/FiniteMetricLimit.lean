@@ -326,7 +326,7 @@ theorem exists_finite_metric_limit_of_approximations
   have hψanti (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have hψmap (j : Option (ℕ × ℕ)) := (hdata j).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
   obtain ⟨σB, b, hσB, hb1, hb2, hb3, hb4, hman⟩ :=
-    exists_limit_atlas_of_normal_chart_limits (Y := fun i => (P (σA i)).M) K hK p
+    exists_limit_atlas_of_normal_chart_limits (E := E) (X := X) (ι := Option (ℕ × ℕ)) (Y := fun i => (P (σA i)).M) K hK p
       (fun i => (P (σA i)).basepoint) (fun i => F (σA i)) (hε.comp hσA.tendsto_atTop)
       (fun i => (P (σA i)).metric) (fun j => a (j.elim 0 Prod.fst))
       (fun j => C (j.elim 0 Prod.fst)) (fun j => ha (j.elim 0 Prod.fst))
@@ -338,7 +338,14 @@ theorem exists_finite_metric_limit_of_approximations
       (fun j i w hw k hk => le_trans (le_add_of_nonneg_right (norm_nonneg _))
         (((hchart j (σA i)).2.2.2.2.2.1 w hw).2 k hk))
       g hmem hconvA ψ q hψs hψt hψ0 hcover hψanti hψmap
-  have hreal := exists_unique_metric_of_normal_chart_limits
+  refine ⟨q, z, Φ, fun i => σA (σB i), g, ψ, hcover, b, hq0, hbase, hσA.comp hσB, hsmall,
+    fun j => ⟨(hdata j).1, (hdata j).2.1, (hdata j).2.2.1, (hdata j).2.2.2.1,
+      (hdata j).2.2.2.2.1, (hdata j).2.2.2.2.2.1, (hdata j).2.2.2.2.2.2.1,
+      (hdata j).2.2.2.2.2.2.2.1, (hdata j).2.2.2.2.2.2.2.2.1,
+      hσB.tendsto_atTop.eventually ((hdata j).2.2.2.2.2.2.2.2.2.1),
+      tendstoUniformly_comp_strictMono ((hdata j).2.2.2.2.2.2.2.2.2.2.1) hσB,
+      (hdata j).2.2.2.2.2.2.2.2.2.2.2⟩, hb1, hb2, hb3, hb4, hman, ?_⟩
+  exact exists_unique_metric_of_normal_chart_limits (E := E) (X := X) (ι := Option (ℕ × ℕ))
     (Y := fun i => (P (σA (σB i))).M) hX K p (fun i => (P (σA (σB i))).basepoint)
     (fun i => F (σA (σB i))) (hε.comp (hσA.comp hσB).tendsto_atTop)
     (fun i => (P (σA (σB i))).metric) (fun _ => ⟨fun _ _ => rfl⟩)
@@ -352,12 +359,5 @@ theorem exists_finite_metric_limit_of_approximations
     g (fun j => hσB.tendsto_atTop.eventually (hmem j))
     (fun j => tendstoUniformly_comp_strictMono (hconvA j) hσB) ψ hψs hcover hψmap b
     (fun j => (hb1 j).1) (fun j => (hb1 j).2.2.2) hb3 hb4
-  exact ⟨q, z, Φ, fun i => σA (σB i), g, ψ, hcover, b, hq0, hbase, hσA.comp hσB, hsmall,
-    fun j => ⟨(hdata j).1, (hdata j).2.1, (hdata j).2.2.1, (hdata j).2.2.2.1,
-      (hdata j).2.2.2.2.1, (hdata j).2.2.2.2.2.1, (hdata j).2.2.2.2.2.2.1,
-      (hdata j).2.2.2.2.2.2.2.1, (hdata j).2.2.2.2.2.2.2.2.1,
-      hσB.tendsto_atTop.eventually ((hdata j).2.2.2.2.2.2.2.2.2.1),
-      tendstoUniformly_comp_strictMono ((hdata j).2.2.2.2.2.2.2.2.2.2.1) hσB,
-      (hdata j).2.2.2.2.2.2.2.2.2.2.2⟩, hb1, hb2, hb3, hb4, hman, hreal⟩
 
 end DifferentialGeometry.CheegerGromovCompactness

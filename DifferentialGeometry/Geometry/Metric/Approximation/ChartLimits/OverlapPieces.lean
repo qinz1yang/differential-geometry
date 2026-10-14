@@ -257,10 +257,15 @@ theorem exists_coefficient_and_transition_limits_of_countable_pieces
         ∀ D : Set E, IsCompact D → D ⊆ W j →
           MapCPConvergenceOn D K (fun i u => (Φ (tgt j) (σ i)).symm (Φ (src j) (σ i) u))
             ((ψ (src j)).trans (ψ (tgt j)).symm)) := by
+  have hsymm_all (a : ι) (i : ℕ) (u v w : E) :
+      pullbackMetricCoefficients (g i) (Φ a i) u v w =
+        pullbackMetricCoefficients (g i) (Φ a i) u w v := by
+    dsimp only [pullbackMetricCoefficients]
+    exact (g i).symm (Φ a i u) _ _
   have hsymm (a : ι) : ∀ᶠ i in atTop, ∀ u ∈ V a, ∀ v w : E,
       pullbackMetricCoefficients (g i) (Φ a i) u v w =
         pullbackMetricCoefficients (g i) (Φ a i) u w v :=
-    Eventually.of_forall fun i u _ _ _ => (g i).symm (Φ a i u) _ _
+    Eventually.of_forall fun i u _ v w => hsymm_all a i u v w
   obtain ⟨σ, b, hσ, hb, ht⟩ :=
     DifferentialGeometry.CheegerGromovCompactness.exists_normalized_atlas_finite_subsequence
       K hK src tgt hV hW hWV (fun a i => pullbackMetricCoefficients (g i) (Φ a i))
@@ -268,7 +273,7 @@ theorem exists_coefficient_and_transition_limits_of_countable_pieces
       (fun j => ((ψ (src j)).trans (ψ (tgt j)).symm : E → E)) A
       hB hsymm hell hjets hΘ hbuffer hpull hT
   have hfin (a : ι) := limit_coefficient_symm_and_bounds (hb a).2
-    (fun i u _ _ => (g (σ i)).symm (Φ a (σ i) u) _ _) (hσ.tendsto_atTop.eventually (hell a))
+    (fun i u v w => hsymm_all a (σ i) u v w) (hσ.tendsto_atTop.eventually (hell a))
   exact ⟨σ, b, hσ, fun a => ⟨(hb a).1, (hfin a).1, (hfin a).2, (hb a).2⟩, ht⟩
 
 private theorem bilinearComp_identity_of_eventual_pullback

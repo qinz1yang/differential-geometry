@@ -182,6 +182,82 @@ theorem nemytskiiOn_mixed
       (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (f - f'))
     (mul_nonneg C₁.coe_nonneg hR) C₂.coe_nonneg hbound
 
+private theorem partial_solution_const_contraction_bound
+    (C₁ C₂ : ℝ≥0) {R T : ℝ} (hR : 0 < R) (hT : 0 < T) (hT1 : T ≤ 1)
+    (hsmall : (C₁ : ℝ) * R ≤ 1 / 8)
+    (hTlo : T ≤ 1 / (64 * ((C₂ : ℝ) + 1) ^ 2)) :
+    0 ≤ (C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T) ∧
+      (C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T) ≤ 1 / 2 := by
+  set Λ : ℝ := (C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T)
+    with hΛdef
+  have hΛnn : 0 ≤ Λ := by rw [hΛdef]; positivity
+  have h1T : (1 : ℝ) + T ≤ 2 := by linarith only [hT1]
+  have harm1 : (C₁ : ℝ) * R * (1 + T) ≤ 1 / 4 := by
+    have hCRnn : 0 ≤ (C₁ : ℝ) * R := mul_nonneg C₁.coe_nonneg hR.le
+    calc
+      (C₁ : ℝ) * R * (1 + T) ≤ (C₁ : ℝ) * R * 2 :=
+        mul_le_mul_of_nonneg_left h1T hCRnn
+      _ ≤ (1 / 8 : ℝ) * 2 := mul_le_mul_of_nonneg_right hsmall (by positivity)
+      _ = 1 / 4 := by norm_num
+  have hsqrtT : Real.sqrt T ≤ 1 / (8 * ((C₂ : ℝ) + 1)) := by
+    rw [show (1 : ℝ) / (8 * ((C₂ : ℝ) + 1)) =
+      Real.sqrt ((1 / (8 * ((C₂ : ℝ) + 1))) ^ 2) from
+        (Real.sqrt_sq (by positivity)).symm]
+    refine Real.sqrt_le_sqrt (le_trans hTlo ?_)
+    rw [div_pow, one_pow, mul_pow]
+    norm_num
+  have harm2 : (C₂ : ℝ) * (2 * Real.sqrt T) ≤ 1 / 4 := by
+    calc
+      (C₂ : ℝ) * (2 * Real.sqrt T) = 2 * (C₂ : ℝ) * Real.sqrt T := by ring
+      _ ≤ 2 * (C₂ : ℝ) * (1 / (8 * ((C₂ : ℝ) + 1))) := by
+        exact mul_le_mul_of_nonneg_left hsqrtT (by positivity)
+      _ = (C₂ : ℝ) / ((C₂ : ℝ) + 1) * (1 / 4) := by
+        field_simp
+        ring
+      _ ≤ 1 / 4 := by
+        have hfrac : (C₂ : ℝ) / ((C₂ : ℝ) + 1) ≤ 1 := by
+          rw [div_le_one (by positivity)]
+          linarith only [C₂.coe_nonneg]
+        linarith only [hfrac]
+  have hΛle : Λ ≤ 1 / 2 := by rw [hΛdef]; linarith only [harm1, harm2]
+  exact ⟨hΛnn, hΛle⟩
+
+private theorem partial_solution_const_contracting
+    {X : Type*} [NormedAddCommGroup X] (Ψ ρt : X → X) {Λ : ℝ}
+    (hρt_lip : LipschitzWith 1 ρt) (hΛnn : 0 ≤ Λ) (hΛlt : Λ < 1)
+    (hΨ_retr : ∀ F F', ‖Ψ F - Ψ F'‖ ≤ Λ * ‖ρt F - ρt F'‖) :
+    ContractingWith Λ.toNNReal Ψ := by
+  refine ⟨?_, ?_⟩
+  · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hΛnn]
+    exact hΛlt
+  · refine LipschitzWith.of_dist_le_mul (fun F F' => ?_)
+    rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ hΛnn]
+    refine (hΨ_retr F F').trans ?_
+    have hr := hρt_lip.dist_le_mul F F'
+    rw [NNReal.coe_one, one_mul, dist_eq_norm, dist_eq_norm] at hr
+    exact mul_le_mul_of_nonneg_left hr hΛnn
+
+private theorem partial_solution_const_norm_bound
+    {X : Type*} [NormedAddCommGroup X] (Ψ ρt : X → X) (z₀ : X) {ρ Λ : ℝ}
+    (hρ : 0 ≤ ρ) (hz₀ : z₀ = 0) (hρt0 : ρt z₀ = z₀)
+    (hρt_norm : ∀ F, ‖ρt F‖ ≤ ρ) (hΛnn : 0 ≤ Λ) (hΛle : Λ ≤ 1 / 2)
+    (hΨ_retr : ∀ F F', ‖Ψ F - Ψ F'‖ ≤ Λ * ‖ρt F - ρt F'‖)
+    (hΨ0' : ‖Ψ z₀‖ ≤ ρ / 2) : ∀ F, ‖Ψ F‖ ≤ ρ := by
+  intro F
+  have hdist := hΨ_retr F z₀
+  have hretr0 : ‖ρt F - ρt z₀‖ ≤ ρ := by
+    rw [hρt0, hz₀, sub_zero]
+    exact hρt_norm F
+  calc
+    ‖Ψ F‖ = ‖(Ψ F - Ψ z₀) + Ψ z₀‖ := by rw [sub_add_cancel]
+    _ ≤ ‖Ψ F - Ψ z₀‖ + ‖Ψ z₀‖ := norm_add_le _ _
+    _ ≤ Λ * ‖ρt F - ρt z₀‖ + ρ / 2 := add_le_add hdist hΨ0'
+    _ ≤ (1 / 2) * ρ + ρ / 2 := by
+      exact add_le_add
+        ((mul_le_mul_of_nonneg_left hretr0 hΛnn).trans
+          (mul_le_mul_of_nonneg_right hΛle hρ)) le_rfl
+    _ = ρ := by ring
+
 theorem partial_solution_const
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ} (hR : 0 < R)
     {L : ℝ≥0}
@@ -222,14 +298,16 @@ theorem partial_solution_const
             timeScaleLaplacian (I := I) (M := M) (a : ℝ) field + gforce ∧
           ‖gforce‖ ≤ R / 4 := by
   classical
+  have ha12 : (a : ℝ) + 1 ≤ (a : ℝ) + 2 :=
+    add_le_add (le_refl (a : ℝ)) (by norm_num : (1 : ℝ) ≤ 2)
   have h_compact := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2
   let hz := zero_mem_lowerState (I := I) (M := M) g₀ a hR.le
   set ρ : ℝ := R / 4 with hρdef
   have hρ : 0 < ρ := by rw [hρdef]; positivity
-  have h2ρR : 2 * ρ ≤ R := by rw [hρdef]; nlinarith [hR]
+  have h2ρR : 2 * ρ ≤ R := by rw [hρdef]; linarith only [hR]
   set T₀ : ℝ := min 1 (min (1 / (64 * ((C₂ : ℝ) + 1) ^ 2))
     ((ρ / (2 * (D + 1))) ^ 2)) with hT₀def
-  have hD1 : 0 < D + 1 := by linarith
+  have hD1 : 0 < D + 1 := by linarith only [hD]
   have hT₀ : 0 < T₀ := by
     refine lt_min one_pos (lt_min (by positivity) ?_)
     positivity
@@ -243,38 +321,10 @@ theorem partial_solution_const
     le_trans hTT₀ (le_trans (min_le_right _ _) (min_le_right _ _))
   set Λ : ℝ := (C₁ : ℝ) * R * (1 + T) + (C₂ : ℝ) * (2 * Real.sqrt T)
     with hΛdef
-  have hΛnn : 0 ≤ Λ := by rw [hΛdef]; positivity
-  have h1T : (1 : ℝ) + T ≤ 2 := by linarith
-  have harm1 : (C₁ : ℝ) * R * (1 + T) ≤ 1 / 4 := by
-    have hCRnn : 0 ≤ (C₁ : ℝ) * R := mul_nonneg C₁.coe_nonneg hR.le
-    calc
-      (C₁ : ℝ) * R * (1 + T) ≤ (C₁ : ℝ) * R * 2 :=
-        mul_le_mul_of_nonneg_left h1T hCRnn
-      _ ≤ (1 / 8 : ℝ) * 2 := mul_le_mul_of_nonneg_right hsmall (by positivity)
-      _ = 1 / 4 := by norm_num
-  have hsqrtT : Real.sqrt T ≤ 1 / (8 * ((C₂ : ℝ) + 1)) := by
-    rw [show (1 : ℝ) / (8 * ((C₂ : ℝ) + 1)) =
-      Real.sqrt ((1 / (8 * ((C₂ : ℝ) + 1))) ^ 2) from
-        (Real.sqrt_sq (by positivity)).symm]
-    refine Real.sqrt_le_sqrt (le_trans hTlo ?_)
-    rw [div_pow, one_pow, mul_pow]
-    norm_num
-  have harm2 : (C₂ : ℝ) * (2 * Real.sqrt T) ≤ 1 / 4 := by
-    calc
-      (C₂ : ℝ) * (2 * Real.sqrt T) = 2 * (C₂ : ℝ) * Real.sqrt T := by ring
-      _ ≤ 2 * (C₂ : ℝ) * (1 / (8 * ((C₂ : ℝ) + 1))) := by
-        exact mul_le_mul_of_nonneg_left hsqrtT (by positivity)
-      _ = (C₂ : ℝ) / ((C₂ : ℝ) + 1) * (1 / 4) := by
-        field_simp
-        ring
-      _ ≤ 1 / 4 := by
-        have hfrac : (C₂ : ℝ) / ((C₂ : ℝ) + 1) ≤ 1 := by
-          rw [div_le_one (by positivity)]
-          linarith [C₂.coe_nonneg]
-        nlinarith [hfrac,
-          div_nonneg C₂.coe_nonneg (by positivity : (0 : ℝ) ≤ (C₂ : ℝ) + 1)]
-  have hΛle : Λ ≤ 1 / 2 := by rw [hΛdef]; linarith
-  have hΛlt : Λ < 1 := by linarith
+  have hbounds := partial_solution_const_contraction_bound C₁ C₂ hR hT hT1 hsmall hTlo
+  have hΛnn : 0 ≤ Λ := hbounds.1
+  have hΛle : Λ ≤ 1 / 2 := hbounds.2
+  have hΛlt : Λ < 1 := lt_of_le_of_lt hΛle (by norm_num)
   set z₀ : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T := 0 with hz₀
   set ρt := recenteredBallRetraction z₀ ρ with hρtdef
   have hρt_mem : ∀ F, ρt F ∈ Metric.closedBall z₀ ρ := fun F =>
@@ -309,11 +359,11 @@ theorem partial_solution_const
         (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) (ρt F')
     have hincl_dist :
         ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-            (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (field F - field F')‖ ≤
+            ha12 (field F - field F')‖ ≤
           2 * Real.sqrt T * ‖ρt F - ρt F'‖ := by
       change
         ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-            (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith)
+            ha12
             (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
                 (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) (ρt F) -
               maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
@@ -334,7 +384,7 @@ theorem partial_solution_const
           (C₁ : ℝ) * R * ‖field F - field F'‖ +
             (C₂ : ℝ) *
               ‖timeL2Inclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (field F - field F')‖ :=
+                ha12 (field F - field F')‖ :=
         by simpa only [hΨdef] using hmain
       _ ≤ (C₁ : ℝ) * R * ((1 + T) * ‖ρt F - ρt F'‖) +
             (C₂ : ℝ) * (2 * Real.sqrt T * ‖ρt F - ρt F'‖) := by
@@ -342,19 +392,8 @@ theorem partial_solution_const
           (mul_le_mul_of_nonneg_left hfield_dist (mul_nonneg C₁.coe_nonneg hR.le))
           (mul_le_mul_of_nonneg_left hincl_dist C₂.coe_nonneg)
       _ = Λ * ‖ρt F - ρt F'‖ := by rw [hΛdef]; ring
-  have hΨ_lip : ∀ F F', ‖Ψ F - Ψ F'‖ ≤ Λ * ‖F - F'‖ := by
-    intro F F'
-    refine (hΨ_retr F F').trans ?_
-    have hr := hρt_lip.dist_le_mul F F'
-    rw [NNReal.coe_one, one_mul, dist_eq_norm, dist_eq_norm] at hr
-    exact mul_le_mul_of_nonneg_left hr hΛnn
-  have hcontr : ContractingWith Λ.toNNReal Ψ := by
-    refine ⟨?_, ?_⟩
-    · rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ hΛnn]
-      exact hΛlt
-    · refine LipschitzWith.of_dist_le_mul (fun F F' => ?_)
-      rw [dist_eq_norm, dist_eq_norm, Real.coe_toNNReal _ hΛnn]
-      exact hΨ_lip F F'
+  have hcontr : ContractingWith Λ.toNNReal Ψ :=
+    partial_solution_const_contracting Ψ ρt hρt_lip hΛnn hΛlt hΨ_retr
   have hρt0 : ρt z₀ = z₀ :=
     recenteredBallRetraction_eq_self_of_mem (Metric.mem_closedBall_self hρ.le)
   have hfield0 : field z₀ = 0 := by
@@ -380,25 +419,13 @@ theorem partial_solution_const
       Real.sqrt T * D ≤ (ρ / (2 * (D + 1))) * D :=
         mul_le_mul_of_nonneg_right hsqrtTstay hD
       _ ≤ (ρ / (2 * (D + 1))) * (D + 1) :=
-        mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+        mul_le_mul_of_nonneg_left (by linarith only) (by positivity)
       _ = ρ / 2 := by field_simp
   have hΨ0' : ‖Ψ z₀‖ ≤ ρ / 2 :=
     hΨ0.trans ((mul_le_mul_of_nonneg_left hzero (Real.sqrt_nonneg T)).trans hsqrtTD)
-  have hΨstay : ∀ F, ‖Ψ F‖ ≤ ρ := by
-    intro F
-    have hdist := hΨ_retr F z₀
-    have hretr0 : ‖ρt F - ρt z₀‖ ≤ ρ := by
-      rw [hρt0, hz₀, sub_zero]
-      exact hρt_norm F
-    calc
-      ‖Ψ F‖ = ‖(Ψ F - Ψ z₀) + Ψ z₀‖ := by rw [sub_add_cancel]
-      _ ≤ ‖Ψ F - Ψ z₀‖ + ‖Ψ z₀‖ := norm_add_le _ _
-      _ ≤ Λ * ‖ρt F - ρt z₀‖ + ρ / 2 := add_le_add hdist hΨ0'
-      _ ≤ (1 / 2) * ρ + ρ / 2 := by
-        exact add_le_add
-          ((mul_le_mul_of_nonneg_left hretr0 hΛnn).trans
-            (mul_le_mul_of_nonneg_right hΛle hρ.le)) le_rfl
-      _ = ρ := by ring
+  have hΨstay : ∀ F, ‖Ψ F‖ ≤ ρ :=
+    partial_solution_const_norm_bound Ψ ρt z₀ hρ.le hz₀ hρt0 hρt_norm
+      hΛnn hΛle hΨ_retr hΨ0'
   set Fstar := ContractingWith.fixedPoint Ψ hcontr with hFstar_def
   have hfix : Ψ Fstar = Fstar := ContractingWith.fixedPoint_isFixedPt hcontr
   have hFstar : ‖Fstar‖ ≤ ρ := by rw [← hfix]; exact hΨstay Fstar

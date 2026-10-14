@@ -719,6 +719,127 @@ private theorem rebase_lam_bound_O3L {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1
     _ ≤ 2 * (A * Real.sqrt K / Real.sqrt Q) + L / Real.sqrt Q := by linarith
     _ = (2 * A * Real.sqrt K + L) / Real.sqrt Q := by ring
 
+private theorem max_le_of_scalar_counterexample_O3L {n : ℕ} {K q R Z : ℝ}
+    (hK : 1 ≤ K) (hq : q ≤ K * R) (hR : 0 < R)
+    (hbad : ((n : ℝ) + K + 1) * R < Z) : max q R ≤ Z := by
+  have hn : (0 : ℝ) ≤ n := n.cast_nonneg
+  have hK' : K ≤ (n : ℝ) + K + 1 := by linarith only [hn]
+  have h1 : 1 ≤ (n : ℝ) + K + 1 := by linarith only [hn, hK]
+  exact max_le
+    (hq.trans ((mul_le_mul_of_nonneg_right hK' hR.le).trans hbad.le))
+    ((le_mul_of_one_le_left hR.le h1).trans hbad.le)
+
+private theorem rebased_radius_lower_bound_O3L {n : ℕ} {A K ρ R Q : ℝ}
+    (hK : 1 ≤ K) (hR : 0 < R) (hRQ : R ≤ Q) (hAn : A ≤ (n : ℝ))
+    (hρ : (n : ℝ) + K + 1 ≤ ρ * Real.sqrt R) :
+    (n : ℝ) + (K + 1 - A) ≤ (ρ - A / Real.sqrt R) * Real.sqrt Q := by
+  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
+  have hid : (ρ - A / Real.sqrt R) * Real.sqrt R = ρ * Real.sqrt R - A := by
+    rw [sub_mul, div_mul_cancel₀ _ hsR.ne']
+  have hlow : (n : ℝ) + (K + 1 - A) ≤ (ρ - A / Real.sqrt R) * Real.sqrt R := by
+    rw [hid]
+    linarith only [hρ]
+  have hbase : 0 ≤ (n : ℝ) + (K + 1 - A) := by linarith only [hAn, hK]
+  have hσ : 0 ≤ ρ - A / Real.sqrt R := by
+    by_contra hneg
+    have hneg' := mul_neg_of_neg_of_pos (lt_of_not_ge hneg) hsR
+    exact (not_lt_of_ge (hbase.trans hlow)) hneg'
+  exact hlow.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hRQ) hσ)
+
+private theorem scaled_rebase_radius_le_O3L {A K R Q : ℝ}
+    (hA : 0 < A) (hK : 1 ≤ K) (hR : 0 < R) (hQK : Q ≤ K * R) :
+    Real.sqrt Q * (2 * (A / Real.sqrt R)) ≤ 2 * A * Real.sqrt K := by
+  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
+  have hratio : Real.sqrt Q ≤ Real.sqrt K * Real.sqrt R := by
+    rw [← Real.sqrt_mul (zero_le_one.trans hK)]
+    exact Real.sqrt_le_sqrt hQK
+  have hdiv : Real.sqrt Q / Real.sqrt R ≤ Real.sqrt K := (div_le_iff₀ hsR).mpr hratio
+  calc Real.sqrt Q * (2 * (A / Real.sqrt R)) =
+      2 * A * (Real.sqrt Q / Real.sqrt R) := by ring
+    _ ≤ 2 * A * Real.sqrt K :=
+      mul_le_mul_of_nonneg_left hdiv (mul_nonneg (by norm_num) hA.le)
+
+private theorem le_of_six_mul_max_le_O3L {q R M : ℝ} (hq : 0 < q)
+    (hM : 6 * max q R ≤ M) : q ≤ M := by
+  have hqQ : q ≤ max q R := le_max_left _ _
+  exact hqQ.trans ((le_mul_of_one_le_left (hq.le.trans hqQ) (by norm_num)).trans hM)
+
+private theorem false_of_counterexample_scalar_bound_O3L {n : ℕ} {B K Q R Z : ℝ}
+    (hK : 1 ≤ K) (hR : 0 < R) (hRQ : R ≤ Q) (hQK : Q ≤ K * R)
+    (hceil : B * K ≤ (n : ℝ)) (hle : Z ≤ B * Q)
+    (hbad : ((n : ℝ) + K + 1) * R < Z) : False := by
+  by_cases hB : 0 ≤ B
+  · have h1 : Z ≤ (n : ℝ) * R := hle.trans
+      ((mul_le_mul_of_nonneg_left hQK hB).trans (by
+        simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hceil hR.le))
+    have h2 : (n : ℝ) * R < ((n : ℝ) + K + 1) * R :=
+      mul_lt_mul_of_pos_right (by linarith only [hK]) hR
+    exact (not_lt_of_ge h1) (h2.trans hbad)
+  · have h1 : Z ≤ 0 := hle.trans
+      (mul_nonpos_of_nonpos_of_nonneg (lt_of_not_ge hB).le (hR.le.trans hRQ))
+    have hn : (0 : ℝ) ≤ n := n.cast_nonneg
+    have hcoef : 0 ≤ (n : ℝ) + K + 1 := by linarith only [hn, hK]
+    exact (not_lt_of_ge h1) ((mul_nonneg hcoef hR.le).trans_lt hbad)
+
+private theorem terminal_volume_lower_bound_of_local_bound_O3L
+    (P : OrientedThreeStage.{u}) {a t : ℝ} (S : P.ClosedSlab a t)
+    (hP : IsManifold ThreeModel ∞ P.Carrier)
+    (hU : IsManifold ThreeModel ∞
+      (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen)
+    (x : (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen)
+    (y : P.Carrier) {κ ρ r : ℝ} (hr : 0 ≤ r)
+    (hxy : riemannianEDistOf (S.flow.base.metric t) y x.val < ENNReal.ofReal r)
+    (hnc : ∀ w : P.Carrier,
+      riemannianEDistOf (S.flow.base.metric t) y w < ENNReal.ofReal ρ →
+      ∀ b : ℝ, 0 < b → b ≤ ρ →
+        ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
+          riemannianVolumeMeasure ThreeModel P.Carrier (S.flow.base.metric t)
+            (riemannianBallOf (S.flow.base.metric t) w b)) :
+    ∀ z : (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen,
+      riemannianEDistOf (S.endpointTerminalLimitMetric P).metric x z <
+        ENNReal.ofReal (ρ - r) →
+      ∀ b : ℝ, 0 < b → b ≤ ρ - r →
+        ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
+          riemannianVolumeMeasure ThreeModel
+            (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
+            (S.endpointTerminalLimitMetric P).metric
+            (riemannianBallOf (S.endpointTerminalLimitMetric P).metric z b) := by
+  letI := hP
+  letI := hU
+  intro z hz b hb hbσ
+  have hσpos : 0 < ρ - r := hb.trans_le hbσ
+  have hσρ : ρ - r ≤ ρ := sub_le_self _ hr
+  rw [S.riemannianEDistOf_endpointTerminalLimitMetric] at hz
+  have hyz : riemannianEDistOf (S.flow.base.metric t) y z.val < ENNReal.ofReal ρ := by
+    calc riemannianEDistOf (S.flow.base.metric t) y z.val
+        ≤ riemannianEDistOf (S.flow.base.metric t) y x.val +
+          riemannianEDistOf (S.flow.base.metric t) x.val z.val :=
+        riemannianEDistOf_triangle _ _ _ _
+      _ < ENNReal.ofReal r + ENNReal.ofReal (ρ - r) := ENNReal.add_lt_add hxy hz
+      _ = ENNReal.ofReal ρ := by
+        rw [← ENNReal.ofReal_add hr hσpos.le]
+        congr 1
+        rw [add_comm, sub_add_cancel]
+  have hv := hnc z.val hyz b hb (hbσ.trans hσρ)
+  have hclosed : IsClosed
+      (((S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen :
+        TopologicalSpace.Opens P.Carrier) : Set P.Carrier) := by
+    change IsClosed (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularRegion
+    rw [S.terminalRegularRegion_eq_univ P]
+    exact isClosed_univ
+  have heq := riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
+    (S.flow.base.metric t) (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
+    hclosed z b
+  dsimp only at heq
+  change _ ≤ riemannianVolumeMeasure ThreeModel
+    (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
+    ((S.flow.base.metric t).restrictOpen
+      (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen)
+    (riemannianBallOf ((S.flow.base.metric t).restrictOpen
+      (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen) z b)
+  rw [heq]
+  exact hv
+
 private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
     (heps : 13000 * (13000 * ε) ≤
       min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64))
@@ -783,10 +904,8 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
       ((H n).time (Fin.last (H n).eventCount)) (t n) := fun n =>
     (G n).closedPrefix (t n) (ht n) (hts n)
   have hzmax (n : ℕ) : max (q n) ((G n).flow.scalar (t n) (y n)) ≤
-      (G n).flow.scalar (t n) (z n) := by
-    refine max_le ?_ ?_
-    · nlinarith only [hbad n, hqK n, hRpos n, hn0 n, hK1]
-    · nlinarith only [hbad n, hRpos n, hn0 n, hK1]
+      (G n).flow.scalar (t n) (z n) :=
+    max_le_of_scalar_counterexample_O3L hK1 (hqK n) (hRpos n) (hbad n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
     (Asl n).exists_rebase_chain Cgrad (hq n) (fun y' t' ht' hq' v => hgrad n y' t' ht' hq' v)
       (y n) (z n) (hz n) (hzmax n)
@@ -811,7 +930,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
   have hr₀ (n : ℕ) : 0 < localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n)))) := by
     have : 0 < max (q n) ((G n).flow.scalar (t n) (y n)) := (hq n).trans_le (le_max_left _ _)
-    positivity
+    exact div_pos hlp (mul_pos (by norm_num) (Real.sqrt_pos.mpr (mul_pos (by norm_num) this)))
   have hlamc (n : ℕ) : ∑ k ∈ Finset.range (Nc n), (fun _ : ℕ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) k ≤
       (2 * A * Real.sqrt K + localPropagationRadius Cgrad) /
@@ -824,7 +943,8 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
     (fun _ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) (hpc0 n)
     (fun _ _ => hr₀ n) (hchainc n) (hMc n) (hlamc n)
-  have hlam : 0 ≤ 2 * A * Real.sqrt K + localPropagationRadius Cgrad := by positivity
+  have hlam : 0 ≤ 2 * A * Real.sqrt K + localPropagationRadius Cgrad :=
+    add_nonneg (mul_nonneg (mul_nonneg (by norm_num) hA.le) (Real.sqrt_nonneg _)) hlp.le
   have hDn' : Tendsto Dn atTop atTop := hDn
   have hQlim : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_)
@@ -845,73 +965,12 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
       tendsto_atTop_add_const_right atTop _ tendsto_natCast_atTop_atTop
     refine tendsto_atTop_mono' atTop ?_ hbase
     filter_upwards [eventually_ge_atTop ⌈A⌉₊] with n hn
-    have hsy := Real.sqrt_pos.mpr (hRpos n)
-    have hid : σ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) =
-        ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) - A := by
-      change (ρ n - A / Real.sqrt ((G n).flow.scalar (t n) (y n))) *
-        Real.sqrt ((G n).flow.scalar (t n) (y n)) = _
-      field_simp
     have hAn : A ≤ (n : ℝ) := (Nat.le_ceil A).trans (by exact_mod_cast hn)
-    have hρn := hρ n
-    have hlow : (n : ℝ) + (K + 1 - A) ≤ σ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) := by
-      rw [hid]; linarith only [hρn]
-    have hσ0 : 0 ≤ σ n := by
-      by_contra hneg
-      push Not at hneg
-      have := mul_neg_of_neg_of_pos hneg hsy
-      linarith only [this, hlow, hAn, hK1]
     rw [hxQ n]
-    exact hlow.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hQy n)) hσ0)
-  have hloc : ∀ n (zz : ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen),
-      riemannianEDistOf ((Asl n).endpointTerminalLimitMetric
-        ((H n).stage (Fin.last (H n).eventCount))).metric (x n) zz < ENNReal.ofReal (σ n) →
-      ∀ b : ℝ, 0 < b → b ≤ σ n →
-        ENNReal.ofReal κ * ENNReal.ofReal b ^ 3 ≤
-          riemannianVolumeMeasure ThreeModel
-            ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen
-            ((Asl n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))).metric
-            (riemannianBallOf ((Asl n).endpointTerminalLimitMetric
-              ((H n).stage (Fin.last (H n).eventCount))).metric zz b) := by
-    intro n zz hzz b hb hbσ
-    have hsy := Real.sqrt_pos.mpr (hRpos n)
-    have ha'0 : 0 ≤ A / Real.sqrt ((G n).flow.scalar (t n) (y n)) := div_nonneg hA.le hsy.le
-    have hσpos : 0 < σ n := hb.trans_le hbσ
-    have hσρ : σ n ≤ ρ n := by
-      change ρ n - A / Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤ ρ n; linarith only [ha'0]
-    rw [(Asl n).riemannianEDistOf_endpointTerminalLimitMetric] at hzz
-    have hyz : riemannianEDistOf ((G n).flow.base.metric (t n)) (y n) zz.val <
-        ENNReal.ofReal (ρ n) := by
-      calc riemannianEDistOf ((G n).flow.base.metric (t n)) (y n) zz.val
-          ≤ riemannianEDistOf ((G n).flow.base.metric (t n)) (y n) (xc n) +
-              riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) zz.val :=
-            riemannianEDistOf_triangle _ _ _ _
-        _ < ENNReal.ofReal (A / Real.sqrt ((G n).flow.scalar (t n) (y n))) +
-            ENNReal.ofReal (σ n) := ENNReal.add_lt_add (hxy n) hzz
-        _ = ENNReal.ofReal (ρ n) := by
-            rw [← ENNReal.ofReal_add ha'0 hσpos.le]
-            congr 1
-            change A / Real.sqrt ((G n).flow.scalar (t n) (y n)) +
-              (ρ n - A / Real.sqrt ((G n).flow.scalar (t n) (y n))) = ρ n
-            ring
-    have hv := hnc n zz.val hyz b hb (hbσ.trans hσρ)
-    have hUc : IsClosed ((((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen :
-        TopologicalSpace.Opens ((H n).stage (Fin.last (H n).eventCount)).Carrier) :
-          Set ((H n).stage (Fin.last (H n).eventCount)).Carrier) := by
-      change IsClosed ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularRegion
-      rw [(Asl n).terminalRegularRegion_eq_univ _]
-      exact isClosed_univ
-    have heq := riemannianVolumeMeasure_ball_restrictOpen_of_isClosed
-      ((Asl n).flow.base.metric (t n))
-      ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen hUc zz b
-    dsimp only at heq
-    change _ ≤ riemannianVolumeMeasure ThreeModel
-      ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen
-      (((Asl n).flow.base.metric (t n)).restrictOpen
-        ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen)
-      (riemannianBallOf (((Asl n).flow.base.metric (t n)).restrictOpen
-        ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen) zz b)
-    rw [heq]
-    exact hv
+    exact rebased_radius_lower_bound_O3L hK1 (hRpos n) (hQy n) hAn (hρ n)
+  have hloc (n : ℕ) := terminal_volume_lower_bound_of_local_bound_O3L
+    ((H n).stage (Fin.last (H n).eventCount)) (Asl n) inferInstance inferInstance (x n) (y n)
+    (div_nonneg hA.le (Real.sqrt_nonneg _)) (hxy n) (hnc n)
   obtain ⟨B, hB⟩ := exists_normalized_scalar_bound_of_chain_traces_local_O3
     H t Asl (fun n => hG n) (fun n => (hend n) ▸ ht n) Ctime Cgrad q hq
     (fun n j y' t' ht' hq' => hslabs n j (Fin.castSucc_lt_last j) y' t' ht' hq')
@@ -924,19 +983,13 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
       htr n N pp δ M τ (h0.trans (hpcN n).symm) hδ hch hb
         (by rw [hxQ n] at hKc; exact hKc) (by
           rw [hxQ n] at hKc
-          have := le_max_left (q n) ((G n).flow.scalar (t n) (y n))
-          linarith) h1 hτ0 hτt hC h4 hDD)
+          exact le_of_six_mul_max_le_O3L (hq n) hKc) h1 hτ0 hτt hC h4 hDD)
     (2 * A * Real.sqrt K + 1) (by positivity)
   obtain ⟨n, hn, hnB⟩ := (hB.and (eventually_gt_atTop ⌈B * K⌉₊)).exists
   let z' : ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen :=
     ⟨z n, hU n (z n)⟩
   have hsx : 0 < Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) :=
     Real.sqrt_pos.mpr (zero_lt_one.trans_le (hQ1 n))
-  have hsy : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
-  have hratio : Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) ≤
-      Real.sqrt K * Real.sqrt ((G n).flow.scalar (t n) (y n)) := by
-    rw [← Real.sqrt_mul (by linarith only [hK1]), hxQ n]
-    exact Real.sqrt_le_sqrt (hQK n)
   have hxz : riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n) <
       ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
     calc riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n)
@@ -949,8 +1002,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
           exact ENNReal.add_lt_add (hxy n) (hz n)
       _ = ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
           rw [← ENNReal.ofReal_add (div_nonneg hA.le (Real.sqrt_nonneg _))
-            (div_nonneg hA.le (Real.sqrt_nonneg _))]
-          ring_nf
+            (div_nonneg hA.le (Real.sqrt_nonneg _)), ← two_mul]
   have hdist : riemannianEDistOf (scaleMetric ((Asl n).flow.scalar (t n) (x n).val)
       (zero_lt_one.trans_le (hQ1 n))
       ((Asl n).endpointTerminalLimitMetric _).metric) (x n) z' <
@@ -966,33 +1018,17 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
           (ENNReal.ofReal_mul hsx.le).symm
       _ ≤ ENNReal.ofReal (2 * A * Real.sqrt K) := by
           apply ENNReal.ofReal_le_ofReal
-          rw [show Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) *
-            (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) =
-            2 * A * (Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) /
-              Real.sqrt ((G n).flow.scalar (t n) (y n))) by ring]
-          apply mul_le_mul_of_nonneg_left _ (by positivity)
-          rw [div_le_iff₀ hsy]
-          exact hratio
+          rw [hxQ n]
+          exact scaled_rebase_radius_le_O3L hA hK1 (hRpos n) (hQK n)
       _ < ENNReal.ofReal (2 * A * Real.sqrt K + 1) :=
-          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
+          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (lt_add_of_pos_right _ zero_lt_one)
   have hle := hn z' hdist
   have hscal : metricScalarAt ((Asl n).endpointTerminalLimitMetric _).metric z' =
       (G n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
   rw [hscal, div_le_iff₀ (zero_lt_one.trans_le (hQ1 n)), hxQ n] at hle
   have hceil : B * K ≤ (n : ℝ) := (Nat.le_ceil (B * K)).trans (by exact_mod_cast hnB.le)
-  have hbig := hbad n
-  have hQKn := hQK n
-  have hRyn := hRpos n
-  have hn1 := hn0 n
-  rcases le_or_gt 0 B with hB0 | hB0
-  · have h1 : B * max (q n) ((G n).flow.scalar (t n) (y n)) ≤
-        B * (K * (G n).flow.scalar (t n) (y n)) := mul_le_mul_of_nonneg_left hQKn hB0
-    have h2 : B * K * (G n).flow.scalar (t n) (y n) ≤ n * (G n).flow.scalar (t n) (y n) :=
-      mul_le_mul_of_nonneg_right hceil hRyn.le
-    nlinarith only [h1, h2, hle, hbig, hK1, hRyn, hn1]
-  · have h1 : B * max (q n) ((G n).flow.scalar (t n) (y n)) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg hB0.le (by linarith only [hQy n, hRyn])
-    nlinarith only [h1, hle, hbig, hK1, hRyn, hn1]
+  exact false_of_counterexample_scalar_bound_O3L hK1 (hRpos n) (hQy n) (hQK n)
+    hceil hle (hbad n)
 
 theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late_O3L
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)

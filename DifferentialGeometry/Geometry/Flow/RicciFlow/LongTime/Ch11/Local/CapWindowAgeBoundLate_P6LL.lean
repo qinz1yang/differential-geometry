@@ -79,10 +79,10 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late_P6LL :
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, ?_⟩
   intro H p T₀ records hcan hRp hmp hζp pF recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ hHI
     hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
-  obtain ⟨G, L, -, -, hL, -, -, -, -, -, -, -, z, -, hy, Ξ, -, -, hΞmark, hΞ, gflow, S, -, hS2,
-      -, -, hS5, -, -, Q, -, hclose⟩ :=
-    hwindow H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ hHI
-      hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
+  rcases hwindow H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ hHI
+      hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq with
+    ⟨G, L, _, _, hL, _, _, _, _, _, _, _, z, _, hy, Ξ, _, _, hΞmark, hΞ, gflow, S, _, hS2,
+      _, _, hS5, _, _, Q, _, hclose⟩
   set q := ((records j hj).static b).neck.scale with hqdef
   have hq : 0 < q := ((records j hj).static b).neck.scale_pos
   have hjt : H.time j.succ < t := (H.time_strictMono.monotone hl).trans_lt hkt
@@ -176,7 +176,8 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
   by_contra hcon
   have hage : θcap < q * ((t : ℝ) - Tj) := by
     have h1 := mul_lt_mul_of_pos_left (lt_of_not_ge hcon) hq
-    rwa [show q * (θcap * q⁻¹) = θcap by field_simp] at h1
+    rwa [show q * (θcap * q⁻¹) = θcap by
+      rw [mul_left_comm q θcap _, mul_inv_cancel₀ hq.ne', mul_one]] at h1
   have hinf : (Ioo θcap (min (q * ((t : ℝ) - Tj)) Θ)).Infinite :=
     Set.Ioo_infinite (lt_min hage hθΘ)
   obtain ⟨τ, hτ, hτE⟩ :=
@@ -186,11 +187,14 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
   have hτΘ : τ < Θ := hτ.2.trans_le (min_le_right _ _)
   set t' := Tj + τ / q with ht'
   have hτq : 0 < τ / q := div_pos hτ0 hq
-  have hTjt' : Tj < t' := by linarith
+  have hTjt' : Tj < t' := lt_add_of_pos_right Tj hτq
   have ht't : t' < t := by
-    have h1 : τ / q < (t : ℝ) - Tj := by rw [div_lt_iff₀ hq]; linarith
-    linarith
-  have hτeq : q * (t' - Tj) = τ := by rw [ht']; field_simp; ring
+    have h1 : τ / q < (t : ℝ) - Tj :=
+      (div_lt_iff₀ hq).2 (by simpa only [mul_comm] using hτage)
+    linarith only [h1, ht']
+  have hτeq : q * (t' - Tj) = τ := by
+    rw [ht', add_sub_cancel_left, div_eq_mul_inv, mul_left_comm q τ _,
+      mul_inv_cancel₀ hq.ne', mul_one]
   have ht'ne : ∀ k, H.time k ≠ t' := by
     intro k hk
     apply hτE
@@ -203,7 +207,31 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
   have hkt := H.toHistory.activeStage_mono hvt
   have hkv : H.time (H.toHistory.activeStage v) < t' :=
     lt_of_le_of_ne (H.toHistory.activeStage_time_le v) (ht'ne _)
-  have hage' : t' - Tj ≤ τ * q⁻¹ := le_of_eq (by rw [ht']; ring)
+  have hage' : t' - Tj ≤ τ * q⁻¹ :=
+    le_of_eq (by rw [ht', add_sub_cancel_left, div_eq_mul_inv])
+  have hB := hB H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ τ hqcan
+    hτΘ.le hHI hlow
+  have hslab (k : Fin (H.eventCount + 1)) (hk : k = H.toHistory.activeStage v)
+      (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s)
+      (hGk : Gk.flow.base.metric (H.time k) = H.initialMetric k)
+      (hder : H.EventSlabsDerivative C qcan k) (hs : t' < s)
+      (hdbb : Gk.DerivativeBoundBefore C qcan t')
+      (hscalar : ∀ z, metricScalarAt (H.toHistory.stageMetric k t') z =
+        Gk.flow.scalar t' z) :
+      c * q ≤ (1 - τ) *
+        metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
+          (A.point (H.toHistory.activeStage v) hjv hkt) := by
+    have hji : j.succ ≤ k := hk ▸ hjv
+    have hit : k ≤ H.toHistory.activeStage t := hk ▸ hkt
+    have hk' : H.time k < t' := hk ▸ hkv
+    have hb := hB k s Gk hGk hder t' hk' hs hdbb j hj hji
+      (A.point k hji hit) (A.restrictLast hji hit) b x hmark hage' hxD hbirth haq
+    rw [hτeq] at hb
+    have heq := BackwardPointTrace.apply_point_eq_of_stage_eq A
+      (fun m p => metricScalarAt (H.toHistory.stageMetric m t') p) hk hji hit hjv hkt
+    change c * q ≤ (1 - τ) * metricScalarAt (H.toHistory.stageMetric _ t') _
+    rw [← heq, hscalar]
+    exact hb
   have hkey : c * q ≤ (1 - τ) *
       metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v)
         (A.point (H.toHistory.activeStage v) hjv hkt) := by
@@ -214,35 +242,20 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
         exact h1.trans (ht't.trans_le t.2.2)
       have htl : H.toHistory.activeStage t = Fin.last H.eventCount :=
         le_antisymm (Fin.le_last _) (hk ▸ hkt)
-      have hji : j.succ ≤ Fin.last H.eventCount := hk ▸ hjv
-      have hit : Fin.last H.eventCount ≤ H.toHistory.activeStage t := htl.ge
       have hder : H.EventSlabsDerivative C qcan (Fin.last H.eventCount) := htl ▸ hslabs
       have hdbb : ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl).DerivativeBoundBefore
           C qcan t' :=
         ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl).derivativeBoundBefore_mono
           ht't.le (hfinal hlt htl)
-      have hk' : H.time (Fin.last H.eventCount) < t' := hk ▸ hkv
-      have hb := hB H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ τ hqcan hτΘ.le
-        hHI hlow (Fin.last H.eventCount) H.horizon
-        ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.final_initial hlt) hder t' hk'
-        (ht't.trans_le t.2.2) hdbb j hj hji (A.point (Fin.last H.eventCount) hji hit)
-        (A.restrictLast hji hit) b x hmark hage' hxD hbirth haq
-      rw [hτeq] at hb
-      have heq := BackwardPointTrace.apply_point_eq_of_stage_eq A
-        (fun m p => metricScalarAt (H.toHistory.stageMetric m t') p) hk.symm hji hit hjv hkt
-      have hsl : metricScalarAt (H.toHistory.stageMetric (Fin.last H.eventCount) t')
-          (A.point (Fin.last H.eventCount) hji hit) =
-          ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl).flow.scalar t'
-            (A.point (Fin.last H.eventCount) hji hit) := by
-        rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)]
-        rfl
-      change c * q ≤ (1 - τ) * metricScalarAt (H.toHistory.stageMetric _ t') _
-      rw [← heq, hsl]
-      exact hb
+      apply hslab (Fin.last H.eventCount) hk.symm H.horizon
+        ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl) (H.final_initial hlt) hder
+        (ht't.trans_le t.2.2) hdbb
+      intro z
+      rw [ObservedHistory.stageMetric_last_of_lt (h := hlt)]
+      rfl
     · obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hk
       have hti : t' < H.time i.succ :=
         ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc H.toHistory v i hi.symm
-      have hji : j.succ ≤ i.castSucc := hi ▸ hjv
       have hit : i.castSucc ≤ H.toHistory.activeStage t := hi ▸ hkt
       have hder : H.EventSlabsDerivative C qcan i.castSucc :=
         fun j' hj' => hslabs j' (hj'.trans_le hit)
@@ -251,24 +264,13 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
         · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono ht't.le
             (hcurrent i heq)
         · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono hti.le (hslabs i hlt)
-      have hk' : H.time i.castSucc < t' := hi ▸ hkv
-      have hb := hB H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ τ hqcan hτΘ.le
-        hHI hlow i.castSucc (H.time i.succ) (H.toHistory.event i).incoming (H.event_initial i)
-        hder t' hk' hti hdbb j hj hji (A.point i.castSucc hji hit) (A.restrictLast hji hit) b x
-        hmark hage' hxD hbirth haq
-      rw [hτeq] at hb
-      have heq := BackwardPointTrace.apply_point_eq_of_stage_eq A
-        (fun m p => metricScalarAt (H.toHistory.stageMetric m t') p) hi hji hit hjv hkt
-      have hsl : metricScalarAt (H.toHistory.stageMetric i.castSucc t')
-          (A.point i.castSucc hji hit) =
-          (H.toHistory.event i).incoming.flow.scalar t' (A.point i.castSucc hji hit) := by
-        rw [ObservedHistory.stageMetric_castSucc_apply]
-        rfl
-      change c * q ≤ (1 - τ) * metricScalarAt (H.toHistory.stageMetric _ t') _
-      rw [← heq, hsl]
-      exact hb
+      apply hslab i.castSucc hi (H.time i.succ) (H.toHistory.event i).incoming
+        (H.event_initial i) hder hti hdbb
+      intro z
+      rw [ObservedHistory.stageMetric_castSucc_apply]
+      rfl
   have hMs := hscal v hjv hvt
-  have h1τ : 0 < 1 - τ := by linarith
+  have h1τ : 0 < 1 - τ := sub_pos.mpr (hτΘ.trans hΘ1)
   have hM0 : 0 < M := by
     by_contra hM
     have h2 := mul_le_mul_of_nonneg_left (hMs.trans (not_lt.mp hM)) h1τ.le
@@ -283,7 +285,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late_P6LL :
   have hcq : c * q ≤ (1 - τ) * M := hkey.trans (mul_le_mul_of_nonneg_left hMs h1τ.le)
   have h3 : c * τ ≤ (1 - τ) * M * ((t : ℝ) - u) := by
     calc c * τ ≤ c * (q * ((t : ℝ) - u)) := mul_le_mul_of_nonneg_left hqtu hc.le
-      _ = c * q * ((t : ℝ) - u) := by ring
+      _ = c * q * ((t : ℝ) - u) := (mul_assoc _ _ _).symm
       _ ≤ (1 - τ) * M * ((t : ℝ) - u) := mul_le_mul_of_nonneg_right hcq htu
   have h4 : (1 - τ) * M * ((t : ℝ) - u) ≤ (1 - θcap) * M * ((t : ℝ) - u) :=
     mul_le_mul_of_nonneg_right

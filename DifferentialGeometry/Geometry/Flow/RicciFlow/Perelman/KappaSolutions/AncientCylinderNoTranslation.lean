@@ -55,6 +55,19 @@ private theorem ancientCylinder_sphere_norm_scale
   rw [metricRm_scale, normSq0S_scale, normSq0S_smul]
   field_simp [hc.ne']
 
+private theorem ancientCylinder_time_scale (T z : ℝ) :
+    2 * (T - (T - z ^ 2 / 2)) = z ^ 2 := by
+  ring
+
+private theorem ancientCylinder_radius_curvature_factor (z B K : ℝ)
+    (hz : z ≠ 0) (hB : B ≠ 0) :
+    (z / B) ^ 4 * ((z ^ 2)⁻¹ ^ 2 * K) = K / B ^ 4 := by
+  field_simp [hz, hB]
+
+private theorem ancientCylinder_radius_cube_cancel (kappa z B : ℝ) (hB : B ≠ 0) :
+    (kappa * (z / B) ^ 3) * B ^ 3 = (kappa * z) * z ^ 2 := by
+  field_simp [hB]
+
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -107,18 +120,20 @@ theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
     (ENNReal.ofReal_toReal (measure_ne_top _ _)).symm
   obtain ⟨K, hK, hnorm⟩ := ancientCylinder_sphere_norm_bound h
   let B := K + 1
-  have hB : 0 < B := by dsimp only [B]; linarith
-  have hB1 : 1 ≤ B := by dsimp only [B]; linarith
+  have hB : 0 < B := by dsimp only [B]; linarith only [hK]
+  have hB1 : 1 ≤ B := by dsimp only [B]; linarith only [hK]
   have hKB : K ≤ B ^ 4 :=
-    (by dsimp only [B]; linarith : K ≤ B).trans (le_self_pow₀ hB1 (by decide : 4 ≠ 0))
+    (by dsimp only [B]; linarith only : K ≤ B).trans (le_self_pow₀ hB1 (by decide : 4 ≠ 0))
   let z := Real.sqrt (2 * T) + 2 * |c| * Harea * B ^ 3 / kappa + 1
   have hquot : 0 ≤ 2 * |c| * Harea * B ^ 3 / kappa := by positivity
   have hz : 0 < z := by dsimp only [z]; positivity
-  have hzsqrt : Real.sqrt (2 * T) ≤ z := by dsimp only [z]; linarith
+  have hzsqrt : Real.sqrt (2 * T) ≤ z := by
+    dsimp only [z]
+    linarith only [hquot]
   have hzlarge : 2 * |c| * Harea * B ^ 3 < kappa * z := by
     have hlt : 2 * |c| * Harea * B ^ 3 / kappa < z := by
       dsimp only [z]
-      linarith [Real.sqrt_nonneg (2 * T)]
+      linarith only [Real.sqrt_nonneg (2 * T)]
     have h := (div_lt_iff₀ hF.kappa_pos).mp hlt
     simpa only [mul_comm] using h
   let t := T - z ^ 2 / 2
@@ -126,8 +141,8 @@ theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
     have hsquare := (sq_le_sq₀ (Real.sqrt_nonneg (2 * T)) hz.le).mpr hzsqrt
     rw [Real.sq_sqrt (by positivity : 0 ≤ 2 * T)] at hsquare
     dsimp only [t]
-    linarith
-  have hscale : 2 * (T - t) = z ^ 2 := by dsimp only [t]; ring
+    linarith only [hsquare]
+  have hscale : 2 * (T - t) = z ^ 2 := ancientCylinder_time_scale T z
   have hzsq : 0 < z ^ 2 := sq_pos_of_pos hz
   let hScaled := scaleMetric (z ^ 2) hzsq h
   let gP := Diffeomorph.pullbackMetricCross
@@ -189,14 +204,13 @@ theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
     calc
       _ ≤ r ^ 4 * ((z ^ 2)⁻¹ ^ 2 * K) :=
         mul_le_mul_of_nonneg_left hnormPoint (pow_nonneg hr.le 4)
-      _ = K / B ^ 4 := by dsimp only [r]; field_simp [hz.ne', hB.ne']
+      _ = K / B ^ 4 := ancientCylinder_radius_curvature_factor z B K hz.ne' hB.ne'
       _ ≤ 1 := (div_le_one (pow_pos hB 4)).mpr hKB
   let time : RealTimeInterval.FlowTime ancientTimeInterval := ⟨t, ht⟩
   let ball : FlowMetricBall (I := I) (M := F.M) F.S time := ⟨F.basepoint, r, hr⟩
   have hball : ball.IsSpatiallyRmControlled := by
     intro x _
-    simpa only [ball, time, FlowMetricBall.rmNormSq, SolutionFamily.rm04,
-      metricRm04_apply, SolutionOn.family] using hcurvature x
+    exact hcurvature x
   have hlower := (hF.noncollapsed time ball hball).2
   change ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
     riemannianVolumeMeasure (I := I) (M := F.M) (F.S.family.metric t)
@@ -218,9 +232,8 @@ theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
       ENNReal.ofReal_mul (by positivity : 0 ≤ 2 * |c|), ENNReal.ofReal_mul hzsq.le] using hvol
   have hcancel : kappa * z ≤ 2 * |c| * Harea * B ^ 3 := by
     have h := mul_le_mul_of_nonneg_right hreal (pow_nonneg hB.le 3)
-    have hl : (kappa * r ^ 3) * B ^ 3 = (kappa * z) * z ^ 2 := by
-      dsimp only [r]
-      field_simp [hB.ne']
+    have hl : (kappa * r ^ 3) * B ^ 3 = (kappa * z) * z ^ 2 :=
+      ancientCylinder_radius_cube_cancel kappa z B hB.ne'
     have hrhs : ((2 * |c|) * (z ^ 2 * Harea)) * B ^ 3 =
         (2 * |c| * Harea * B ^ 3) * z ^ 2 := by ring
     rw [hl, hrhs] at h

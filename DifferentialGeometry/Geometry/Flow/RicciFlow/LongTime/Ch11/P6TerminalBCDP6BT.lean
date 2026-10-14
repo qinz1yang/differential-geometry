@@ -314,7 +314,7 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, Bw, hQ, hΛ, hζ₀, hBw, hmain⟩ :=
     RetainedCoreHistory.terminal_scalar_bound_P6BT hεle κ C1 C2 hκ Cder Cgrad hphi A hA
       (max 4 Cd)
-  refine ⟨2 * Q, by positivity, ?_⟩
+  refine ⟨2 * Q, mul_pos (by norm_num) (lt_of_lt_of_le zero_lt_one hQ), ?_⟩
   intro ind c hc Kh Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr
     hL hsel hgood haS hTnS hroom hradii i hi
   have hrec := hrecords Rrad ζ₀ (3 * Bw) Dcap hζ₀
@@ -332,20 +332,25 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨ρ, hρlim, hka⟩ := hkappa
     ind c hc Tn pT hTc aSeed haT hclock hone hsm seedTrace σ y R hsT has L
     hRdef hRpos hRr hL hsel hgood haS hTnS hroom hradii i hi
+  clear hrecords hpinch hderiv hmargin hkappa
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
-  filter_upwards [hrec, hpi, hde, hka, hma, hRlim.eventually_ge_atTop (4 * Λ),
-    hρlim.eventually_ge_atTop (2 * Λ), hL.eventually_ge_atTop (max (4 * Rad) 1),
-    haS 1 one_pos] with k hrk hpk hdk hkk hmk hR4 hρk hLk haSk
+  refine (hrec.and (hpi.and (hde.and (hka.and (hma.and
+    ((hRlim.eventually_ge_atTop (4 * Λ)).and
+      ((hρlim.eventually_ge_atTop (2 * Λ)).and
+        ((hL.eventually_ge_atTop (max (4 * Rad) 1)).and (haS 1 one_pos))))))))).mono ?_
+  intro k hk
+  rcases hk with ⟨hrk, hpk, hdk, hkk, hmk, hR4, hρk, hLk, haSk⟩
+  clear hrec hpi hde hka hma hRlim hρlim
   intro p' q hq hcross
   obtain ⟨pp, T₀, records, hcan, hRr', hord, hacc, hT₀, hnotk⟩ := hrk
   obtain ⟨qd, hqd, hsl, hdb, hgb⟩ := hdk
   have hRk := hRpos k
   have hsR : 0 < Real.sqrt (R k) := Real.sqrt_pos.mpr hRk
-  have hLpos : 0 < L k := by linarith [le_max_right (4 * Rad) 1]
-  have haσ : (aSeed k : ℝ) < σ k := by
-    have := div_pos one_pos hRk
-    linarith
+  have hLpos : 0 < L k :=
+    lt_of_lt_of_le one_pos ((le_max_right (4 * Rad) 1).trans hLk)
+  have haσ : (aSeed k : ℝ) < σ k :=
+    lt_of_le_of_lt haSk (sub_lt_self _ (div_pos one_pos hRk))
   have hσs : (σ k : ℝ) = (Kh k).time (i k).succ := hi k
   have hcs : (Kh k).time (i k).castSucc < (Kh k).time (i k).succ :=
     (Kh k).time_strictMono Fin.castSucc_lt_succ
@@ -353,7 +358,8 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
   have h1 : (Kh k).activeStage (aSeed k) ≤ (i k).castSucc :=
     (Kh k).activeStage_le_castSucc_P6HE (i k) (aSeed k) (by rw [← hσs]; exact haσ)
   have h2 : (i k).castSucc ≤ (Kh k).activeStage (Tn k) :=
-    (Kh k).le_activeStage (Tn k) (i k).castSucc (by rw [← hσs] at hcs; linarith)
+    (Kh k).le_activeStage (Tn k) (i k).castSucc
+      (hcs.trans_le (hσs.symm.trans_le hσT)).le
   have hRx : metricScalarAt ((Kh k).event (i k)).terminal.metric
       ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ = R k := by
     rw [MetricCutCapEvent.RegularCrossing.scalar_eq ((Kh k).event (i k))
@@ -365,20 +371,22 @@ theorem hlocBCD_of_supplies_P6BT {P : OrientedThreeStage.{u}} {g : P.Metric}
     hqd.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRk.le)
   have hqpos : 0 < max 4 Cd * R k := mul_pos (lt_max_of_lt_left (by norm_num)) hRk
   have hr : 2 * Rad / Real.sqrt (R k) ≤ L k / (2 * Real.sqrt (R k)) := by
-    rw [div_le_div_iff₀ hsR (by positivity)]
+    rw [div_le_div_iff₀ hsR (mul_pos (by norm_num) hsR)]
     have h4 : 4 * Rad ≤ L k := (le_max_left _ _).trans hLk
-    nlinarith [mul_nonneg (sub_nonneg.mpr h4) hsR.le]
-  have hδ : 0 < L k / (2 * Real.sqrt (R k)) := by positivity
+    nlinarith only [mul_nonneg (sub_nonneg.mpr h4) hsR.le]
+  have hδ : 0 < L k / (2 * Real.sqrt (R k)) :=
+    div_pos hLpos (mul_pos (by norm_num) hsR)
   have hCN := RetainedCoreHistory.eventually_witness_of_hwin_P6BT
     ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) (haT k) (seedTrace k) (hsT k)
     (has k) (hi k) (y k) hRk hLpos haσ (hgood k) h1 h2 p' (hmk p' q hq hcross h1 h2 _ hδ) hr hq4
   have hσ1 : 1 ≤ (σ k : ℝ) := (hone k).trans (Subtype.coe_le_coe.mpr (has k))
   have hΛt : 4 * Λ ≤ R k * (Kh k).time (i k).succ := by
     rw [← hσs]
-    nlinarith
+    exact hR4.trans (le_mul_of_one_le_right hRk.le hσ1)
   exact hmain ((F.tower.history (ind k)).rescale_P6N (c k) (hc k)) (i k) T₀ records hcan hRr'
     hord hacc hpk ⟨p', hcross.mem_terminalRegularRegion ((Kh k).event (i k))⟩ (R k)
-    (max 4 Cd * R k) qd (ρ k) hRx hRk hqpos le_rfl hqd' (by linarith) hΛt hρk
+    (max 4 Cd * R k) qd (ρ k) hRx hRk hqpos le_rfl hqd'
+    (by linarith only [hR4, hΛ]) hΛt hρk
     (by rw [hσs] at hT₀; exact hT₀) hsl hdb hgb hkk hCN (hnotk p' q hq hcross)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

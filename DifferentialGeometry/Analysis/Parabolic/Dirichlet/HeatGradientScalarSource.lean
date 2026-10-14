@@ -164,9 +164,11 @@ theorem exists_timeH1_cutoff_gradient_scalar_source_of_heat_timeH1
   refine ⟨hQ, hB, ?_⟩
   intro k
   let v := Classical.choose (hpacket k)
-  let w' := Classical.choose (Classical.choose_spec (hpacket k))
-  let ℓ := Classical.choose (Classical.choose_spec (Classical.choose_spec (hpacket k)))
-  have hp := Classical.choose_spec (Classical.choose_spec (Classical.choose_spec (hpacket k)))
+  have hpv := Classical.choose_spec (hpacket k)
+  let w' := Classical.choose hpv
+  have hpw := Classical.choose_spec hpv
+  let ℓ := Classical.choose hpw
+  have hp := Classical.choose_spec hpw
   have hv := hp.1
   have hw := hp.2.1
   have hd := hp.2.2.1
@@ -192,8 +194,9 @@ theorem exists_timeH1_cutoff_gradient_scalar_source_of_heat_timeH1
   have hexLm := exists_cutoff_forcing_dual q (G := G) hG isCompact_Icc
     (htime.trans hreg) α hΩ₀ hΩ₀c hΩ₀s hμ.le (V k) hV hη v ℓ form hform (Q k) (B k) (hQ k) hℓ hflux
   let Lm := Classical.choose hexLm
-  have hβ := (Classical.choose_spec hexLm).1
-  have hLm := (Classical.choose_spec hexLm).2
+  have hLmSpec := Classical.choose_spec hexLm
+  have hβ := hLmSpec.1
+  have hLm := hLmSpec.2
   have hpair (z : Lp (H1ComplDirichlet q) 2 μ) :
       (∫ t, ℓ t (z t) ∂μ) = (∫ t, (ℓ + Lm) t (z t) ∂μ) -
         ∫ t, form t (v t) (z t) ∂μ := by

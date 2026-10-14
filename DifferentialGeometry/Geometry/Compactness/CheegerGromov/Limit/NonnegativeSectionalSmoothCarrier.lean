@@ -135,12 +135,26 @@ theorem exists_pointed_smooth_carrier_limit_of_almost_nonnegative_sectional_curv
   let _ : ∀ i, MetricSpace (P i).M := fun i =>
     HopfRinow.riemMetricSpace (I := 𝓙) (M := (P i).M)
   intro hvol hcurv η L hη hL hsec
-  obtain ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F,
-    hν, hR, hε, q, z, Φ, τ, g, ψ, hcover, b, hsign,
-    h1, h2, h3, h4, h5, h6, h7, h8, h9, hM, G, ⟨hGb, hRiem⟩, huniq⟩ :=
+  obtain ⟨φ, X, m, hlimit⟩ :=
     hmain P hcomplete hconn (fun _ _ => LinearIsometryEquiv.refl ℝ E)
       hvol hcurv η L hη hL hsec
   let _ : MetricSpace X := m
+  have hφ := hlimit.1
+  have hXp := hlimit.2.1
+  have hXc := hlimit.2.2.1
+  have hpc := hlimit.2.2.2.1
+  have hcc := hlimit.2.2.2.2.1
+  obtain ⟨p, hlayout⟩ := hlimit.2.2.2.2.2
+  have hGH := hlayout.1
+  obtain ⟨ν, R, ε, F, happrox⟩ := hlayout.2.2.2
+  obtain ⟨q, z, Φ, τ, g, ψ, hcover, b, hcoeff⟩ := happrox.2.2.2
+  have hsign := hcoeff.1
+  have h5 := hcoeff.2.2.2.2.2.1
+  have h6 := hcoeff.2.2.2.2.2.2.1
+  have h7 := hcoeff.2.2.2.2.2.2.2.1
+  obtain ⟨hM, G, hmetric⟩ := hcoeff.2.2.2.2.2.2.2.2.2.2
+  have hGb := hmetric.1.1
+  have hRiem := hmetric.1.2
   let c : ChartedSpace E X :=
     DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover
       (fun j => (ψ j).symm) hcover

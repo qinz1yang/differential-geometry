@@ -211,43 +211,33 @@ theorem quadNormal_tsupport (g : SmoothRiemannianMetric I M) (p : M)
     (g.inner p).continuous.clm_apply continuous_id
   have hKclosed : IsClosed K := by
     exact isClosed_le hquad continuous_const
+  have hnorm : ∀ v ∈ K, ‖v‖ < expMapC2Radius (I := I) g p := by
+    intro v hv
+    exact norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p
+      ((Real.sqrt_le_sqrt hv).trans_lt hr)
   have hKtgt : K ⊆ ψ.target := by
     intro v hv
-    have hsqrt : Real.sqrt (g.inner p v v) < metricCoerciveExpRadius (I := I) g p :=
-      (Real.sqrt_le_sqrt hv).trans_lt hr
-    have hvnorm : ‖v‖ < expMapC2Radius (I := I) g p :=
-      norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p hsqrt
-    simpa only [ψ] using ball_subset_normalChartAt_target (I := I) g p hvnorm
+    exact ball_subset_normalChartAt_target (I := I) g p (hnorm v hv)
   have hKbounded : Bornology.IsBounded K := by
     rw [isBounded_iff_forall_norm_le]
-    refine ⟨expMapC2Radius (I := I) g p, fun v hv => ?_⟩
-    have hsqrt : Real.sqrt (g.inner p v v) < metricCoerciveExpRadius (I := I) g p :=
-      (Real.sqrt_le_sqrt hv).trans_lt hr
-    exact (norm_lt_expMapC2Radius_of_sqrt_inner_lt (I := I) g p hsqrt).le
+    exact ⟨expMapC2Radius (I := I) g p, fun v hv => (hnorm v hv).le⟩
   have hKcompact : IsCompact K :=
     Metric.isCompact_of_isClosed_isBounded hKclosed hKbounded
   have himage : IsCompact (ψ.symm '' K) := by
     refine hKcompact.image_of_continuousOn ?_
     have hcont : ContinuousOn ψ.symm ψ.target := by
-      simpa only [ψ] using
-        (normalChartAt_symm_contMDiffOn (I := I) g p).continuousOn
+      exact (normalChartAt_symm_contMDiffOn (I := I) g p).continuousOn
     exact hcont.mono hKtgt
   apply closure_minimal ?_ himage.isClosed
   intro q hq
   rw [Function.mem_support] at hq
   have hqsrc : q ∈ ψ.source := by
     by_contra hnot
-    have hnot' : q ∉ (normalChartAt (I := I) g p).source := by
-      simpa only [ψ] using hnot
-    exact hq (quadNormal_of_notMem g p f hnot')
+    exact hq (quadNormal_of_notMem g p f hnot)
   have hfne : f (g.inner p (ψ q) (ψ q)) ≠ 0 := by
-    have hqsrc' : q ∈ (normalChartAt (I := I) g p).source := by
-      simpa only [ψ] using hqsrc
-    rw [quadNormal_of_mem g p f hqsrc'] at hq
-    simpa only [ψ] using hq
+    rwa [quadNormal_of_mem g p f hqsrc] at hq
   have hvK : ψ q ∈ K := by
-    have hv : g.inner p (ψ q) (ψ q) ∈ Function.support f := by
-      simpa only [Function.mem_support] using hfne
+    have hv : g.inner p (ψ q) (ψ q) ∈ Function.support f := hfne
     rw [f.support_eq] at hv
     have hv' := Metric.ball_subset_closedBall hv
     rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] at hv'

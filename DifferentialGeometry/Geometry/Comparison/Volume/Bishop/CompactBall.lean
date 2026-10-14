@@ -337,7 +337,8 @@ theorem bishop_gromov_of_isCompact_closedEBall
           rw [setLIntegral_congr (hIio ⟨t, ht⟩)]
           apply lintegral_congr
           intro r
-          by_cases hr : r.1 • u.1 ∈ T <;> simp [F, S, hr]
+          by_cases hr : r.1 • u.1 ∈ T <;>
+            simp only [F, S, Set.indicator, Set.mem_ofPred_eq, hr, ↓reduceIte]
     have hcross (u : Metric.sphere (0 : F₀) 1)
         {a b : Set.Ioi (0 : ℝ)} (hab : a ≤ b) :
         F u b * G a ≤ F u a * G b := by
@@ -371,14 +372,19 @@ theorem bishop_gromov_of_isCompact_closedEBall
         let ell : ℝ := min ((c * b.1 + b.1) / 2) A
         have hbell : b.1 < ell := by
           apply lt_min
-          · nlinarith
+          · apply (lt_div_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)).2
+            rw [mul_two]
+            exact add_lt_add_left hcb b.1
           · exact hbA
         have hellpos : 0 < ell := b.2.trans hbell
         have hellA : ell ≤ A := min_le_right _ _
         have hellcb : ell < c * b.1 := by
           calc
             ell ≤ (c * b.1 + b.1) / 2 := min_le_left _ _
-            _ < c * b.1 := by nlinarith
+            _ < c * b.1 := by
+              apply (div_lt_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)).2
+              rw [mul_two]
+              exact add_lt_add_right hcb (c * b.1)
         have hrawIntL : ell • uT ∈ extendibleMinimizingDomain (I := I) g p := by
           refine ⟨c * b.1 / ell, (lt_div_iff₀ hellpos).mpr (by
             simpa only [one_mul] using hellcb), ?_⟩
@@ -486,9 +492,9 @@ theorem bishop_gromov_of_isCompact_closedEBall
             r ^ d * Dn (r • u.1) = C *
                 (curveDensity (I := I) g (radialCurve (I := I) g p (r • uT))
                   (fun i => radialJacobiField (I := I) g p (r • uT)
-                    (chartModelBasis E i)) 1 * r ^ d) := by rw [hDn]; ring
+                    (chartModelBasis E i)) 1 * r ^ d) := by rw [hDn]; ac_rfl
             _ = C * (N * Dt r) := by simpa only [N] using congrArg (fun z => C * z) hfac
-            _ = (C * N) * Dt r := by ring
+            _ = (C * N) * Dt r := by ac_rfl
         have hSa := hscale a.1 a.2 hdomA
         have hSb := hscale b.1 b.2 hdomB
         have hGa : a.1 ^ d * hyperbolicDensity (q * a.1) d 1 =
@@ -506,18 +512,18 @@ theorem bishop_gromov_of_isCompact_closedEBall
             (a.1 ^ d * b.1 ^ d) *
                 (Dn (b.1 • u.1) * hyperbolicDensity (q * a.1) d 1) =
                 (b.1 ^ d * Dn (b.1 • u.1)) *
-                  (a.1 ^ d * hyperbolicDensity (q * a.1) d 1) := by ring
+                  (a.1 ^ d * hyperbolicDensity (q * a.1) d 1) := by ac_rfl
             _ = (C * N) * (Dt b.1 * hyperbolicDensity q d a.1) := by
               rw [hSb, hGa]
-              ring
+              ac_rfl
             _ ≤ (C * N) * (Dt a.1 * hyperbolicDensity q d b.1) :=
               mul_le_mul_of_nonneg_left htrans hCN
             _ = (a.1 ^ d * Dn (a.1 • u.1)) *
                 (b.1 ^ d * hyperbolicDensity (q * b.1) d 1) := by
               rw [hSa, hGb]
-              ring
+              ac_rfl
             _ = (a.1 ^ d * b.1 ^ d) *
-                (Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1) := by ring
+                (Dn (a.1 • u.1) * hyperbolicDensity (q * b.1) d 1) := by ac_rfl
         simp only [F, G, Set.indicator_of_mem hbS, Set.indicator_of_mem haS]
         rw [← ENNReal.ofReal_mul (hDn_nonneg (b.1 • u.1)),
           ← ENNReal.ofReal_mul (hDn_nonneg (a.1 • u.1))]

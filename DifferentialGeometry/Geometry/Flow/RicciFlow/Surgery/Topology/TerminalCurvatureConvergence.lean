@@ -37,6 +37,17 @@ theorem TerminalLimitMetric.tendsto_inner (L : G.TerminalLimitMetric)
   rw [Real.dist_eq]
   exact hdiff.trans_lt (by simpa only [mul_assoc, A] using hmul.trans_lt hh)
 
+private theorem terminalCurvature_delta_bounds {A ε : ℝ} (hA : 0 ≤ A) (hε : 0 < ε) :
+    let δ := min (1 / 6) (ε / (A + 1))
+    0 < δ ∧ δ ≤ 1 / 6 ∧ δ * A < ε := by
+  dsimp only
+  have hpos : 0 < A + 1 := lt_add_of_le_of_pos hA zero_lt_one
+  have hδ : 0 < min (1 / 6) (ε / (A + 1)) :=
+    lt_min (by norm_num) (div_pos hε hpos)
+  refine ⟨hδ, min_le_left _ _, ?_⟩
+  have hm := (le_div_iff₀ hpos).mp (min_le_right (1 / 6) (ε / (A + 1)))
+  exact (mul_lt_mul_of_pos_left (lt_add_one A) hδ).trans_le hm
+
 theorem TerminalLimitMetric.tendsto_metricRm04StandardAt (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) (v w u z : TangentSpace ThreeModel x) :
     Tendsto (fun t => metricRm04StandardAt
@@ -47,16 +58,15 @@ theorem TerminalLimitMetric.tendsto_metricRm04StandardAt (L : G.TerminalLimitMet
         (riemannOp (cov := LeviCivita L.metric) x v w u)) +
       864 * Real.sqrt (L.metric.inner x v v) * Real.sqrt (L.metric.inner x w w) *
         Real.sqrt (L.metric.inner x u u) * Real.sqrt (L.metric.inner x z z)
-  have hA : 0 ≤ A := by dsimp [A]; positivity
+  have hA : 0 ≤ A :=
+    add_nonneg (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
+      (mul_nonneg (mul_nonneg (mul_nonneg
+        (mul_nonneg (by norm_num) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
+        (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
   apply Metric.tendsto_nhds.mpr
   intro ε hε
   let δ := min (1 / 6) (ε / (A + 1))
-  have hδ : 0 < δ := lt_min (by norm_num) (div_pos hε (by linarith))
-  have hδ6 : δ ≤ 1 / 6 := min_le_left _ _
-  have hδA : δ * A < ε := by
-    have hb : δ ≤ ε / (A + 1) := min_le_right _ _
-    have hm := (le_div_iff₀ (by linarith : 0 < A + 1)).mp hb
-    nlinarith
+  obtain ⟨hδ, hδ6, hδA⟩ := terminalCurvature_delta_bounds hA hε
   obtain ⟨d0, hd0, hb0⟩ := L.converges {x} isCompact_singleton 0 δ hδ
   obtain ⟨d1, hd1, hb1⟩ := L.converges {x} isCompact_singleton 1 δ hδ
   obtain ⟨d2, hd2, hb2⟩ := L.converges {x} isCompact_singleton 2 δ hδ
@@ -64,16 +74,24 @@ theorem TerminalLimitMetric.tendsto_metricRm04StandardAt (L : G.TerminalLimitMet
   have hjet : ∀ k ≤ 2, metricDerivNorm k
       ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) L.metric L.metric x ≤ δ := by
     intro k hk
-    interval_cases k
-    · exact (hb0 t ⟨(le_max_left _ _).trans_lt ht.1, ht.2⟩ x (mem_singleton x)).le
-    · exact (hb1 t ⟨((le_max_left _ _).trans (le_max_right _ _)).trans_lt ht.1, ht.2⟩ x (mem_singleton x)).le
-    · exact (hb2 t ⟨((le_max_right _ _).trans (le_max_right _ _)).trans_lt ht.1, ht.2⟩ x (mem_singleton x)).le
+    cases k with
+    | zero =>
+      exact (hb0 t ⟨(le_max_left _ _).trans_lt ht.1, ht.2⟩ x (mem_singleton x)).le
+    | succ k =>
+      cases k with
+      | zero =>
+        exact (hb1 t ⟨((le_max_left _ _).trans (le_max_right _ _)).trans_lt ht.1, ht.2⟩ x (mem_singleton x)).le
+      | succ k =>
+        have hk0 : k = 0 := Nat.eq_zero_of_le_zero
+          (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hk))
+        subst k
+        exact (hb2 t ⟨((le_max_right _ _).trans (le_max_right _ _)).trans_lt ht.1, ht.2⟩ x (mem_singleton x)).le
   have hn : (Module.finrank ℝ ThreeSpace : ℝ) * δ ≤ 1 / 2 := by
     simp only [ThreeSpace, finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat]
-    linarith
+    linarith only [hδ6]
   have hb := metricRm04_difference_le_of_metricDerivNorm_le L.metric
     ((G.flow.base.metric t).restrictOpen G.terminalRegularOpen) x hδ.le
-    (by linarith) hn hjet v w u z
+    (by linarith only [hδ6]) hn hjet v w u z
   rw [Real.dist_eq]
   exact hb.trans_lt hδA
 

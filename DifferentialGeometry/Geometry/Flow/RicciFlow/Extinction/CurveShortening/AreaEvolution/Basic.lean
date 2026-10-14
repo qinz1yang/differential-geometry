@@ -956,11 +956,11 @@ theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s
       have h1 := abs_nonneg φx
       have h2 := abs_nonneg B
       have h3 := abs_nonneg (A x)
-      linarith
+      linarith only [h1, h2, h3]
     have hKpos : 0 < K := lt_of_lt_of_le zero_lt_one hK1
     have hεpos : 0 < ε := by
       rw [hε]
-      exact lt_min (div_pos htarget (by linarith)) one_pos
+      exact lt_min (div_pos htarget (by linarith only [hKpos])) one_pos
     have hε1 : ε ≤ 1 := by rw [hε]; exact min_le_right _ _
     have hε2 : ε ≤ target / (10 * K) := by rw [hε]; exact min_le_left _ _
     obtain ⟨δa, hδapos, hδa⟩ := hDini x ⟨hx.1.le, hx.2⟩ hxE ε hεpos
@@ -978,7 +978,7 @@ theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s
       lt_of_lt_of_le hh.2 (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_right _ _)))
     have hS : (A (x + h) - A x) / h ≤ B + ε := hδa h ⟨hh.1, hha⟩ hb
     have hφdist : |Real.exp (∫ w in s..(x + h), rho w) - φx| ≤ ε := by
-      have hzh : x + h ∈ Icc s t := ⟨by linarith [hx.1, hh.1], hb⟩
+      have hzh : x + h ∈ Icc s t := ⟨le_trans hx.1.le (le_add_of_nonneg_right hh.1.le), hb⟩
       have hd : dist (x + h) x < δb := by
         rw [Real.dist_eq, add_sub_cancel_left, abs_of_pos hh.1]
         exact hhb
@@ -998,7 +998,7 @@ theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s
         volume s (x + h) := by
       have hcont : ContinuousOn (fun w : ℝ => Real.exp (∫ z in s..w, rho z) * F w)
           (uIcc s (x + h)) := by
-        rw [uIcc_of_le (by linarith [hx.1, hh.1])]
+        rw [uIcc_of_le (le_trans hx.1.le (le_add_of_nonneg_right hh.1.le))]
         exact hWF.mono (fun y hy => ⟨hy.1, le_trans hy.2 hb⟩)
       exact hcont.intervalIntegrable
     have hIx : IntervalIntegrable (fun w : ℝ => Real.exp (∫ z in s..w, rho z) * F w)
@@ -1032,7 +1032,7 @@ theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s
           _ = |Real.exp (∫ w in s..(x + h), rho w) - φx| * |B + ε| := abs_mul _ _
       have h5 : |Real.exp (∫ w in s..(x + h), rho w) - φx| * |B + ε| ≤ ε * |B + ε| :=
         mul_le_mul_of_nonneg_right hφdist (abs_nonneg _)
-      linarith
+      linarith only [h1, h3, h4, h5]
     have hterm2 : A x * ((Real.exp (∫ w in s..(x + h), rho w) - φx) / h)
         ≤ A x * (φx * rho x) + |A x| * ε := by
       have h3 : A x * ((Real.exp (∫ w in s..(x + h), rho w) - φx) / h)
@@ -1046,7 +1046,7 @@ theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s
         abs_mul _ _
       have h6 : |A x| * |(Real.exp (∫ w in s..(x + h), rho w) - φx) / h - φx * rho x|
           ≤ |A x| * ε := mul_le_mul_of_nonneg_left hder (abs_nonneg _)
-      linarith
+      linarith only [h3, h4, h5, h6]
     have htotal : Real.exp (∫ w in s..(x + h), rho w) * ((A (x + h) - A x) / h)
         + A x * ((Real.exp (∫ w in s..(x + h), rho w) - φx) / h)
         - (∫ w in x..(x + h), (Real.exp (∫ z in s..w, rho z) * F w)) * h⁻¹
@@ -1060,36 +1060,39 @@ theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s
             mul_comm _ _
           rw [← h5]
           exact hIge
-        linarith
-      nlinarith [hterm1, hterm2, h3, hB]
+        linarith only [h4]
+      have hcancel : φx * B + A x * (φx * rho x) - φx * F x = 0 := by
+        rw [hB]
+        ring
+      linarith only [hterm1, hterm2, h3, hcancel]
     have h4 : φx ≤ K := by
       rw [hK]
       have h1 := abs_nonneg B
       have h2 := abs_nonneg (A x)
       have h3 : φx ≤ |φx| := le_abs_self φx
-      linarith
+      linarith only [h1, h2, h3]
     have h5 : |B + ε| ≤ K := by
       rw [hK]
       have h1 : |B + ε| ≤ |B| + |ε| := abs_add_le B ε
       have h2 : |ε| = ε := abs_of_pos hεpos
       have h3 := abs_nonneg φx
       have h4 := abs_nonneg (A x)
-      linarith
+      linarith only [h1, h2, h3, h4, hε1]
     have h6 : |A x| ≤ K := by
       rw [hK]
       have h1 := abs_nonneg φx
       have h2 := abs_nonneg B
-      linarith
+      linarith only [h1, h2]
     have hKε : K * ε ≤ target / 10 := by
       have h1 : K * ε ≤ K * (target / (10 * K)) := mul_le_mul_of_nonneg_left hε2 hKpos.le
       have h2 : K * (target / (10 * K)) = target / 10 := by
         field_simp
-      linarith [h1, h2.le, h2.ge]
+      exact h1.trans_eq h2
     have heps : ε ≤ K * ε := le_mul_of_one_le_left hεpos.le hK1
     have h4' : φx * ε ≤ K * ε := mul_le_mul_of_nonneg_right h4 hεpos.le
     have h5' : ε * |B + ε| ≤ ε * K := mul_le_mul_of_nonneg_left h5 hεpos.le
     have h6' : |A x| * ε ≤ K * ε := mul_le_mul_of_nonneg_right h6 hεpos.le
-    linarith [htotal, h4', h5', h6', hKε, heps]
+    linarith only [htotal, h4', h5', h6', hKε, heps, htarget]
   have hmain := le_of_dini_off_finset exceptional.card s t (fun v : ℝ =>
       Real.exp (∫ w in s..v, rho w) * A v
         - ∫ w in s..v, Real.exp (∫ z in s..w, rho z) * F w)
@@ -1098,7 +1101,7 @@ theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s
     intervalIntegral.integral_same
   have hs : Real.exp (∫ w in s..s, rho w) = 1 := by rw [intervalIntegral.integral_same, Real.exp_zero]
   simp only [hs, h0, sub_zero] at hmain
-  linarith
+  linarith only [hmain]
 
 omit hCompact hNonempty [SigmaCompactSpace M] in
 theorem continuousOn_loopFamily_areaError (B : RicciBackground (I := I) (M := M) D a b)

@@ -489,7 +489,8 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
   set η₀ := cuspZeroHeight z with hη₀
   have hη₀pos : 0 < η₀ := cuspZeroHeight_pos hz.1
   set A₀ := coneProfile K η₀ with hA₀
-  have hA₀pos : 0 < A₀ := by have := half_le_coneProfile hK η₀; linarith
+  have hA₀pos : 0 < A₀ :=
+    lt_of_lt_of_le (by norm_num) (half_le_coneProfile hK η₀)
   have h0 : horoCurve z 0 = z := horoCurve_zero z
   have hev : ∀ᶠ t : ℝ in 𝓝 0, horoCurve z t ∈ σ.domTwo := by
     have := (continuous_horoCurve hz.1).continuousAt (x := 0) |>.preimage_mem_nhds
@@ -500,9 +501,9 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
   set κ := 4 * K * η 0 / (η 0 ^ 2 + K) ^ 2 * κ₁ with hκ
   have hη0 : η 0 = σ.etaOne z := by simp [hη, h0]
   have hκpos : 0 < κ := by
-    have : 0 < η 0 := by rw [hη0]; exact σ.etaOne_pos hz.1
-    rw [hκ]
-    positivity
+    have hηpos : 0 < η 0 := by rw [hη0]; exact σ.etaOne_pos hz.1
+    exact mul_pos (div_pos (mul_pos (mul_pos (by norm_num) hK) hηpos)
+      (sq_pos_of_pos (add_pos_of_nonneg_of_pos (sq_nonneg _) hK))) hκ₁
   have hB : HasDerivAt (fun t => coneProfile K (η t))
       (σ.wallTwo (horoCurve z 0) * κ) 0 := by
     refine ((hasDerivAt_coneProfile hK (η 0)).comp 0 hη').congr_deriv ?_
@@ -559,26 +560,20 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
   have hsq := Real.sqrt_pos.2 (hP0.self_of_nhds)
   split_ifs with hw0
   · rw [h0] at hw0
-    have := hw' hw0
-    have h3 : (0 : ℝ) < 2 * |-(3 / 2) - 3 / 2| * A₀ := by positivity
-    have : 0 < deriv (fun t : ℝ => σ.wallTwo (horoCurve z t)) 0 *
-        Real.sqrt (innerCofactor K η₀ (η 0) (σ.cofTwo (horoCurve z 0))) /
-        (2 * |-(3 / 2) - 3 / 2| * A₀) := by positivity
-    linarith
-  · have hB0 : 0 < coneProfile K (η 0) := by
-      have := half_le_coneProfile hK (η 0)
-      linarith
+    exact neg_lt_zero.mpr (div_pos (mul_pos (hw' hw0) hsq)
+      (mul_pos (by norm_num : (0 : ℝ) < 2 * |-(3 / 2) - 3 / 2|) hA₀pos))
+  · have hB0 : 0 < coneProfile K (η 0) :=
+      lt_of_lt_of_le (by norm_num) (half_le_coneProfile hK (η 0))
     have e : 2 * |-(3 / 2) - 3 / 2| * coneProfile K (η 0) * κ /
         ((-(3 / 2) - 3 / 2) * Real.sqrt (innerCofactor K η₀ (η 0) (σ.cofTwo (horoCurve z 0)))) =
         -(2 * coneProfile K (η 0) * κ /
           Real.sqrt (innerCofactor K η₀ (η 0) (σ.cofTwo (horoCurve z 0)))) := by
-      rw [show |-(3 / 2) - (3 / 2 : ℝ)| = 3 by norm_num]
-      field_simp
+      rw [show |-(3 / 2) - (3 / 2 : ℝ)| = 3 by norm_num,
+        show -(3 / 2) - (3 / 2 : ℝ) = -3 by norm_num]
+      simp only [div_eq_mul_inv, mul_inv_rev, inv_neg]
       ring
     rw [e]
-    have : 0 < 2 * coneProfile K (η 0) * κ /
-        Real.sqrt (innerCofactor K η₀ (η 0) (σ.cofTwo (horoCurve z 0))) := by positivity
-    linarith
+    exact neg_lt_zero.mpr (div_pos (mul_pos (mul_pos (by norm_num) hB0) hκpos) hsq)
 
 def angleHole (a b : ℝ) (z : ℂ) : ℝ :=
   coneStep a b (horoX z) * σ.angleZeroHole z + (1 - coneStep a b (horoX z)) * σ.angleTwoHole z

@@ -487,6 +487,153 @@ theorem continuousOn_core_switch {f g : ℝ → Plane} {α β a b : ℝ} (hab : 
       rwa [closure_Icc] at this
   · exact hg.mono fun t ht => ht.1
 
+private theorem polyArc_velocity_combinations_ne_zero {m : ℕ} (B : Schoenflies.PolyArc m)
+    {h : ℝ} (hh : 0 < h) {va vb : Plane} (hva : va ≠ 0) (hvb : vb ≠ 0)
+    {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c₂)
+    (hv1 : B.vertex 1 - B.vertex 0 = c₁ • va)
+    (hvm : B.vertex (m + 1) - B.vertex m = c₂ • vb)
+    {Vel : ℕ → Plane} (hW0 : Vel 0 = va)
+    (hWs : ∀ k ≤ m, Vel (k + 1) = h⁻¹ • (B.vertex (k + 1) - B.vertex k))
+    (hWlast : Vel (m + 1 + 1) = vb) :
+    ∀ K ≤ m + 1, ∀ μ ∈ Icc (0 : ℝ) 1,
+      va + ∑ k ∈ Finset.range K, (Vel (k + 1) - Vel k) +
+        μ • (Vel (K + 1) - Vel K) ≠ 0 := by
+  intro K hK μ hμ
+  have htel : va + ∑ k ∈ Finset.range K, (Vel (k + 1) - Vel k) = Vel K := by
+    rw [← hW0]
+    exact sum_range_telescope Vel K
+  rw [htel]
+  have hsplit : Vel K + μ • (Vel (K + 1) - Vel K) = (1 - μ) • Vel K + μ • Vel (K + 1) := by
+    change Vel K + μ • (Vel (K + 1) - Vel K) = _
+    rw [smul_sub, sub_smul, one_smul]
+    abel
+  rw [hsplit]
+  rcases Nat.eq_zero_or_pos K with rfl | hK0
+  · rw [hW0, hWs 0 (Nat.zero_le _), zero_add, hv1, smul_smul, smul_smul, ← add_smul]
+    refine smul_ne_zero ?_ hva
+    have : 0 ≤ μ * h⁻¹ * c₁ := mul_nonneg (mul_nonneg hμ.1 (inv_nonneg.mpr hh.le)) hc₁.le
+    have h2 : 0 < 1 - μ + μ * h⁻¹ * c₁ := by
+      rcases eq_or_lt_of_le hμ.2 with h1 | h1
+      · rw [h1]
+        simp only [sub_self, one_mul, zero_add]
+        exact mul_pos (inv_pos.mpr hh) hc₁
+      · linarith only [this, h1]
+    exact h2.ne'
+  · rcases lt_or_eq_of_le hK with hKm | rfl
+    · obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hK0.ne'
+      rw [hWs k (by omega), hWs (k + 1) (by omega)]
+      apply combination_ne_zero_of_det_ne_zero
+      rw [Schoenflies.Plane.det_smul_left, Schoenflies.Plane.det_smul_right]
+      have hc := B.corner k (by omega)
+      have hneg : B.vertex (k + 1) - B.vertex k = -(B.vertex k - B.vertex (k + 1)) :=
+        (neg_sub _ _).symm
+      rw [hneg, planeDet_neg_left]
+      refine mul_ne_zero (inv_ne_zero hh.ne') (mul_ne_zero (inv_ne_zero hh.ne') ?_)
+      exact neg_ne_zero.mpr hc
+    · rw [hWs m le_rfl, hWlast, hvm, smul_smul, smul_smul, ← add_smul]
+      refine smul_ne_zero ?_ hvb
+      have : 0 ≤ (1 - μ) * h⁻¹ * c₂ :=
+        mul_nonneg (mul_nonneg (sub_nonneg.mpr hμ.2) (inv_nonneg.mpr hh.le)) hc₂.le
+      have h2 : 0 < (1 - μ) * h⁻¹ * c₂ + μ := by
+        rcases eq_or_lt_of_le hμ.1 with h1 | h1
+        · rw [← h1]
+          simp only [sub_zero, one_mul, add_zero]
+          exact mul_pos (inv_pos.mpr hh) hc₂
+        · linarith only [this, h1]
+      exact h2.ne'
+
+private theorem injOn_core_switch {f p g : ℝ → Plane} {α β a b : ℝ} {S : Set Plane}
+    (hpinj : InjOn p (Icc a b)) (hpmaps : MapsTo p (Icc a b) S)
+    (hginj : InjOn g (Icc α β)) (hf_in : ∀ t ∈ Icc a b, f t = p t)
+    (hf_out : ∀ t ∈ Icc α β, (t ≤ a ∨ b ≤ t) → f t = g t)
+    (hex : ∀ t ∈ Icc α β, (t < a ∨ b < t) → g t ∉ S) :
+    InjOn f (Icc α β) := by
+  intro s hs t ht hst
+  by_cases hsm : s ∈ Icc a b <;> by_cases htm : t ∈ Icc a b
+  · rw [hf_in s hsm, hf_in t htm] at hst
+    exact hpinj hsm htm hst
+  · have htout : t < a ∨ b < t := by
+      by_contra hc
+      push Not at hc
+      exact htm ⟨hc.1, hc.2⟩
+    rw [hf_in s hsm, hf_out t ht (htout.imp le_of_lt le_of_lt)] at hst
+    exact absurd (hst ▸ hpmaps hsm) (hex t ht htout)
+  · have hsout : s < a ∨ b < s := by
+      by_contra hc
+      push Not at hc
+      exact hsm ⟨hc.1, hc.2⟩
+    rw [hf_in t htm, hf_out s hs (hsout.imp le_of_lt le_of_lt)] at hst
+    exact absurd (hst.symm ▸ hpmaps htm) (hex s hs hsout)
+  · have hsout : s ≤ a ∨ b ≤ s := by
+      by_contra hc
+      push Not at hc
+      exact hsm ⟨hc.1.le, hc.2.le⟩
+    have htout : t ≤ a ∨ b ≤ t := by
+      by_contra hc
+      push Not at hc
+      exact htm ⟨hc.1.le, hc.2.le⟩
+    rw [hf_out s hs hsout, hf_out t ht htout] at hst
+    exact hginj hs ht hst
+
+private theorem mul_lt_half_of_le_quarter_div {ε C q : ℝ} (hC : 0 ≤ C) (hq : 0 < q)
+    (hεq : ε ≤ q / (4 * (C + 1))) : ε * C < q / 2 := by
+  calc ε * C ≤ q / (4 * (C + 1)) * C := mul_le_mul_of_nonneg_right hεq hC
+    _ < q / 2 := by
+      rw [div_mul_eq_mul_div, div_lt_div_iff₀ (by positivity) (by norm_num)]
+      nlinarith only [hC, hq]
+
+private theorem core_image_subset_open_rect {e : Plane → Plane} {p : ℝ → Plane}
+    {S : Set Plane} {a b W ρ : ℝ} (hW : 0 < W) (hρ : 0 < ρ)
+    (hab : a + 2 * ρ < b - 2 * ρ) (hpmaps : MapsTo p (Icc a b) S)
+    (hBO : S ⊆ e '' planeOpenRect (a - ρ) (b + ρ) (-W) W)
+    (hray_a : ∀ t, |t - a| < 2 * ρ → t ≤ a → p t = e (Plane.mk t 0))
+    (hray_b : ∀ t, |t - b| < 2 * ρ → b ≤ t → p t = e (Plane.mk t 0)) :
+    p '' Icc (a - ρ) (b + ρ) ⊆ e '' planeOpenRect (a - 2 * ρ) (b + 2 * ρ) (-W) W := by
+  rintro _ ⟨t, ht, rfl⟩
+  have hmem : ∀ t, a - 2 * ρ < t → t < b + 2 * ρ →
+      Plane.mk t 0 ∈ planeOpenRect (a - 2 * ρ) (b + 2 * ρ) (-W) W := by
+    intro t h1 h2
+    have h0 : (Plane.mk t 0) 0 = t := by simp
+    have h1' : (Plane.mk t 0) 1 = 0 := by simp
+    exact ⟨by rw [h0]; exact h1, by rw [h0]; exact h2, by rw [h1']; linarith only [hW],
+      by rw [h1']; linarith only [hW]⟩
+  by_cases h1 : t ≤ a
+  · rw [hray_a t (by rw [abs_lt]; constructor <;> linarith only [ht.1, h1, hρ]) h1]
+    exact ⟨_, hmem t (by linarith only [ht.1, hρ]) (by linarith only [h1, hab, hρ]), rfl⟩
+  by_cases h2 : b ≤ t
+  · rw [hray_b t (by rw [abs_lt]; constructor <;> linarith only [ht.2, h2, hρ]) h2]
+    exact ⟨_, hmem t (by linarith only [h2, hab, hρ]) (by linarith only [ht.2, hρ]), rfl⟩
+  push Not at h1 h2
+  obtain ⟨x, hx, hxe⟩ := hBO (hpmaps ⟨h1.le, h2.le⟩)
+  exact ⟨x, ⟨by linarith only [hx.1, hρ], by linarith only [hx.2.1, hρ],
+    hx.2.2.1, hx.2.2.2⟩, hxe⟩
+
+private theorem ne_of_near_core_switch {f γ g : ℝ → Plane} {α β a b ρ η : ℝ}
+    (hρ : 0 < ρ) (hη : η ≤ ρ / 4)
+    (hf_core : ∀ t ∈ Icc (a - ρ) (b + ρ), f t = γ t)
+    (hf_left : ∀ t ∈ Icc α β, t ≤ a - ρ / 2 → f t = g t)
+    (hf_right : ∀ t ∈ Icc α β, b + ρ / 2 ≤ t → f t = g t)
+    (hginj : InjOn g (Icc α β))
+    (hγnear : ∀ s t, s < t → t - s < η → γ s ≠ γ t) :
+    ∀ s ∈ Icc α β, ∀ t ∈ Icc α β, s < t → t - s < η → f s ≠ f t := by
+  intro s hs t ht hst hshort hCeq
+  by_cases hin : s ∈ Icc (a - ρ) (b + ρ) ∧ t ∈ Icc (a - ρ) (b + ρ)
+  · rw [hf_core s hin.1, hf_core t hin.2] at hCeq
+    exact hγnear s t hst hshort hCeq
+  · have hcase : (t ≤ a - ρ / 2) ∨ (b + ρ / 2 ≤ s) := by
+      by_contra hc
+      push Not at hc
+      apply hin
+      exact ⟨⟨by linarith only [hshort, hη, hc.1, hρ],
+        by linarith only [hc.2, hρ]⟩,
+        ⟨by linarith only [hc.1, hρ],
+          by linarith only [hshort, hη, hc.2, hρ]⟩⟩
+    rcases hcase with h1 | h1
+    · rw [hf_left s hs (by linarith only [hst, h1]), hf_left t ht h1] at hCeq
+      exact hst.ne (hginj hs ht hCeq)
+    · rw [hf_right s hs h1, hf_right t ht (by linarith only [hst, h1])] at hCeq
+      exact hst.ne (hginj hs ht hCeq)
+
 theorem exists_smooth_core_curve {e : Plane → Plane} {α β W τa τb ρ : ℝ}
     (hW : 0 < W) (hρ : 0 < ρ) (hαa : α ≤ τa - 2 * ρ) (hab : τa + 2 * ρ < τb - 2 * ρ)
     (hbβ : τb + 2 * ρ ≤ β)
@@ -507,7 +654,7 @@ theorem exists_smooth_core_curve {e : Plane → Plane} {α β W τa τb ρ : ℝ
   set Pb := e (Plane.mk τb 0) with hPb
   set h : ℝ := (τb - τa) / (m + 1) with hhdef
   have hm1 : (0 : ℝ) < m + 1 := by positivity
-  have hh : 0 < h := div_pos (by linarith) hm1
+  have hh : 0 < h := div_pos (by linarith only [hab, hρ]) hm1
   have hmh : τa + ((m : ℝ) + 1) * h = τb := by
     rw [hhdef]
     field_simp
@@ -521,7 +668,7 @@ theorem exists_smooth_core_curve {e : Plane → Plane} {α β W τa τb ρ : ℝ
   have hTmono : Monotone T := fun i j hij => by
     simp only [hT]
     have : (i : ℝ) ≤ j := by exact_mod_cast hij
-    nlinarith
+    exact add_le_add (le_refl τa) (mul_le_mul_of_nonneg_right this hh.le)
   have hT0 : T 0 = τa := by simp [hT]
   have hTm : T (m + 1) = τb := by
     simp only [hT]
@@ -559,7 +706,7 @@ theorem exists_smooth_core_curve {e : Plane → Plane} {α β W τa τb ρ : ℝ
     unfold rampPath
     rw [hT0, Finset.sum_eq_zero fun j _ => by
       change max (t - T j) 0 • d j = 0
-      rw [max_eq_right (by linarith [hTmono (Nat.zero_le j)]), zero_smul], add_zero]
+      rw [max_eq_right (by linarith only [ht, hTmono (Nat.zero_le j)]), zero_smul], add_zero]
   have hpright : ∀ t, T (m + 1) ≤ t → p t = Pb + (t - τb) • vb := by
     intro t ht
     rw [hp, rampPath_max_eq_partial hTmono Pa va d (le_refl (m + 1)) ht (fun h' => absurd h'
@@ -568,47 +715,7 @@ theorem exists_smooth_core_curve {e : Plane → Plane} {α β W τa τb ρ : ℝ
     rw [hV (m + 1) le_rfl, hWlast, hTm, hBm]
   have hcomb : ∀ K ≤ m + 1, ∀ μ ∈ Icc (0 : ℝ) 1,
       va + ∑ k ∈ Finset.range K, d k + μ • d K ≠ 0 := by
-    intro K hK μ hμ
-    have htel : va + ∑ k ∈ Finset.range K, d k = Vel K := sum_range_telescope Vel K
-    rw [htel]
-    have hsplit : Vel K + μ • d K = (1 - μ) • Vel K + μ • Vel (K + 1) := by
-      change Vel K + μ • (Vel (K + 1) - Vel K) = _
-      rw [smul_sub, sub_smul, one_smul]
-      abel
-    rw [hsplit]
-    rcases Nat.eq_zero_or_pos K with rfl | hK0
-    · rw [hW0, hWs 0 (Nat.zero_le _), zero_add, hv1, smul_smul, smul_smul, ← add_smul]
-      refine smul_ne_zero ?_ hva
-      have : 0 ≤ μ * h⁻¹ * c₁ := mul_nonneg (mul_nonneg hμ.1 (inv_nonneg.mpr hh.le)) hc₁.le
-      have h2 : 0 < 1 - μ + μ * h⁻¹ * c₁ := by
-        rcases eq_or_lt_of_le hμ.2 with h1 | h1
-        · rw [h1]
-          simp only [sub_self, one_mul, zero_add]
-          exact mul_pos (inv_pos.mpr hh) hc₁
-        · linarith
-      exact h2.ne'
-    · rcases lt_or_eq_of_le hK with hKm | rfl
-      · obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hK0.ne'
-        rw [hWs k (by omega), hWs (k + 1) (by omega)]
-        apply combination_ne_zero_of_det_ne_zero
-        rw [Schoenflies.Plane.det_smul_left, Schoenflies.Plane.det_smul_right]
-        have hc := B.corner k (by omega)
-        have hneg : B.vertex (k + 1) - B.vertex k = -(B.vertex k - B.vertex (k + 1)) :=
-          (neg_sub _ _).symm
-        rw [hneg, planeDet_neg_left]
-        refine mul_ne_zero (inv_ne_zero hh.ne') (mul_ne_zero (inv_ne_zero hh.ne') ?_)
-        exact neg_ne_zero.mpr hc
-      · rw [hWs m le_rfl, hWlast, hvm, smul_smul, smul_smul, ← add_smul]
-        refine smul_ne_zero ?_ hvb
-        have : 0 ≤ (1 - μ) * h⁻¹ * c₂ :=
-          mul_nonneg (mul_nonneg (by linarith [hμ.2]) (inv_nonneg.mpr hh.le)) hc₂.le
-        have h2 : 0 < (1 - μ) * h⁻¹ * c₂ + μ := by
-          rcases eq_or_lt_of_le hμ.1 with h1 | h1
-          · rw [← h1]
-            simp only [sub_zero, one_mul, add_zero]
-            exact mul_pos (inv_pos.mpr hh) hc₂
-          · linarith
-        exact h2.ne'
+    exact polyArc_velocity_combinations_ne_zero B hh hva hvb hc₁ hc₂ hv1 hvm hW0 hWs hWlast
   have hray_a : ∀ t, |t - τa| < 2 * ρ → t ≤ τa → p t = e (Plane.mk t 0) := by
     intro t ht1 ht2
     rw [hpleft t (by rw [hT0]; exact ht2), hea t ht1]
@@ -654,154 +761,103 @@ theorem exists_smooth_core_curve {e : Plane → Plane} {α β W τa τb ρ : ℝ
     · rcases hout with h1 | h1
       · refine hray_a t ?_ h1
         rw [abs_lt]
-        constructor <;> linarith [hin.1]
+        constructor <;> linarith only [hin.1, h1, hρ]
       · refine hray_b t ?_ h1
         rw [abs_lt]
-        constructor <;> linarith [hin.2]
+        constructor <;> linarith only [hin.2, h1, hρ]
     · rfl
   have hpf_in : ∀ t ∈ Icc τa τb, pf t = p t := by
     intro t ht
     simp only [hpfdef]
-    rw [ite_eq_left ⟨by linarith [ht.1], by linarith [ht.2]⟩]
+    rw [ite_eq_left ⟨by linarith only [ht.1, hρ], by linarith only [ht.2, hρ]⟩]
   have hpfcont : ContinuousOn pf (Icc α β) :=
-    continuousOn_core_switch (by linarith) hpcont.continuousOn hecont
-      (hray_a _ (by rw [abs_lt]; constructor <;> linarith) (by linarith))
-      (hray_b _ (by rw [abs_lt]; constructor <;> linarith) (by linarith))
-  have hpfinj : InjOn pf (Icc α β) := by
-    intro s hs t ht hst
-    by_cases hsm : s ∈ Icc τa τb <;> by_cases htm : t ∈ Icc τa τb
-    · rw [hpf_in s hsm, hpf_in t htm] at hst
-      exact hpinj hsm htm hst
-    · have htout : t < τa ∨ τb < t := by
-        by_contra hc
-        push Not at hc
-        exact htm ⟨hc.1, hc.2⟩
-      rw [hpf_in s hsm, hpf_out t ht (htout.imp le_of_lt le_of_lt)] at hst
-      exact absurd (hst ▸ hpmaps hsm) (hBex t ht htout)
-    · have hsout : s < τa ∨ τb < s := by
-        by_contra hc
-        push Not at hc
-        exact hsm ⟨hc.1, hc.2⟩
-      rw [hpf_in t htm, hpf_out s hs (hsout.imp le_of_lt le_of_lt)] at hst
-      exact absurd (hst.symm ▸ hpmaps htm) (hBex s hs hsout)
-    · have hsout : s ≤ τa ∨ τb ≤ s := by
-        by_contra hc
-        push Not at hc
-        exact hsm ⟨hc.1.le, hc.2.le⟩
-      have htout : t ≤ τa ∨ τb ≤ t := by
-        by_contra hc
-        push Not at hc
-        exact htm ⟨hc.1.le, hc.2.le⟩
-      rw [hpf_out s hs hsout, hpf_out t ht htout] at hst
-      exact hmk_inj s t hs ht hst
+    continuousOn_core_switch (by linarith only [hab, hρ]) hpcont.continuousOn hecont
+      (hray_a _ (by rw [abs_lt]; constructor <;> linarith only [hρ])
+        (by linarith only [hρ]))
+      (hray_b _ (by rw [abs_lt]; constructor <;> linarith only [hρ])
+        (by linarith only [hρ]))
+  have hpfinj : InjOn pf (Icc α β) :=
+    injOn_core_switch hpinj hpmaps (fun s hs t ht hst => hmk_inj s t hs ht hst)
+      hpf_in hpf_out hBex
   set η₀ : ℝ := min (ρ / 4) (h / 2) with hη₀
-  have hη₀pos : 0 < η₀ := lt_min (by linarith) (by linarith)
+  have hη₀pos : 0 < η₀ := lt_min (by linarith only [hρ]) (half_pos hh)
   obtain ⟨κ, hκ, hκsep⟩ := exists_pos_le_norm_sub_of_injOn hpfcont hpfinj hη₀pos
   set O := e '' planeOpenRect (τa - 2 * ρ) (τb + 2 * ρ) (-W) W with hOdef
   have hOsub : planeOpenRect (τa - 2 * ρ) (τb + 2 * ρ) (-W) W ⊆ planeRect α β (-W) W :=
-    fun x hx => ⟨by linarith [hx.1], by linarith [hx.2.1], hx.2.2.1.le, hx.2.2.2.le⟩
+    fun x hx => ⟨by linarith only [hαa, hx.1], by linarith only [hbβ, hx.2.1],
+      hx.2.2.1.le, hx.2.2.2.le⟩
   have hOopen : IsOpen O := DifferentialGeometry.Topology.invariance_of_domain_isOpen_image
     (isOpen_planeOpenRect _ _ _ _) (hcont.mono hOsub) (hinj.mono hOsub)
-  have hpO : p '' Icc (τa - ρ) (τb + ρ) ⊆ O := by
-    rintro _ ⟨t, ht, rfl⟩
-    have hmem : ∀ t, τa - 2 * ρ < t → t < τb + 2 * ρ →
-        Plane.mk t 0 ∈ planeOpenRect (τa - 2 * ρ) (τb + 2 * ρ) (-W) W := by
-      intro t h1 h2
-      have h0 : (Plane.mk t 0) 0 = t := by simp
-      have h1' : (Plane.mk t 0) 1 = 0 := by simp
-      exact ⟨by rw [h0]; exact h1, by rw [h0]; exact h2, by rw [h1']; linarith,
-        by rw [h1']; linarith⟩
-    by_cases h1 : t ≤ τa
-    · rw [hray_a t (by rw [abs_lt]; constructor <;> linarith [ht.1]) h1]
-      exact ⟨_, hmem t (by linarith [ht.1]) (by linarith), rfl⟩
-    by_cases h2 : τb ≤ t
-    · rw [hray_b t (by rw [abs_lt]; constructor <;> linarith [ht.2]) h2]
-      exact ⟨_, hmem t (by linarith) (by linarith [ht.2]), rfl⟩
-    push Not at h1 h2
-    obtain ⟨x, hx, hxe⟩ := hBO (hpmaps ⟨h1.le, h2.le⟩)
-    exact ⟨x, ⟨by linarith [hx.1], by linarith [hx.2.1], hx.2.2.1, hx.2.2.2⟩, hxe⟩
+  have hpO : p '' Icc (τa - ρ) (τb + ρ) ⊆ O :=
+    core_image_subset_open_rect hW hρ hab hpmaps hBO hray_a hray_b
   obtain ⟨rO, hrO, hthick⟩ :=
     (isCompact_Icc.image hpcont).exists_thickening_subset_open hOopen hpO
   set Csum : ℝ := ∑ k ∈ Finset.range (m + 1 + 1), ‖d k‖ with hCsum
   have hCsum0 : 0 ≤ Csum := Finset.sum_nonneg fun k _ => norm_nonneg _
   set ε : ℝ := min (min (ρ / 4) (h / 8)) (min κ rO / (4 * (Csum + 1))) with hεdef
-  have hε : 0 < ε := lt_min (lt_min (by linarith) (by linarith))
+  have hε : 0 < ε := lt_min (lt_min (by linarith only [hρ]) (by linarith only [hh]))
     (div_pos (lt_min hκ hrO) (by positivity))
   have hερ : ε ≤ ρ / 4 := (min_le_left _ _).trans (min_le_left _ _)
   have hεh : ε ≤ h / 8 := (min_le_left _ _).trans (min_le_right _ _)
-  have hεC : ε * Csum < min κ rO / 2 := by
-    have h1 : ε ≤ min κ rO / (4 * (Csum + 1)) := min_le_right _ _
-    have h2 : 0 < min κ rO := lt_min hκ hrO
-    calc ε * Csum ≤ min κ rO / (4 * (Csum + 1)) * Csum :=
-          mul_le_mul_of_nonneg_right h1 hCsum0
-      _ < min κ rO / 2 := by
-          rw [div_mul_eq_mul_div, div_lt_div_iff₀ (by positivity) (by norm_num)]
-          nlinarith
+  have hεC : ε * Csum < min κ rO / 2 :=
+    mul_lt_half_of_le_quarter_div hCsum0 (lt_min hκ hrO) (min_le_right _ _)
   set γ := rampPath (smoothRamp ε) Pa T va d (m + 1) with hγdef
   have hγp : ∀ t, ‖γ t - p t‖ ≤ ε * Csum := fun t =>
     norm_rampPath_smoothRamp_sub_le hε Pa T va d (m + 1) t
   have hγleft : ∀ t ≤ τa - ρ / 2, γ t = Pa + (t - τa) • va := by
     intro t ht
     have hk : ∀ k ≤ m + 1, ε ≤ |t - T k| := fun k _ => by
-      have := hTmono (Nat.zero_le k)
-      rw [hT0] at this
-      rw [abs_sub_comm, abs_of_nonneg (by linarith)]
-      linarith
+      have hTk := hTmono (Nat.zero_le k)
+      rw [hT0] at hTk
+      rw [abs_sub_comm, abs_of_nonneg (by linarith only [hTk, ht, hρ])]
+      linarith only [hTk, ht, hερ, hρ]
     rw [hγdef, rampPath_smoothRamp_eq hε Pa T va d (m + 1) hk]
-    exact hpleft t (by rw [hT0]; linarith)
+    exact hpleft t (by rw [hT0]; linarith only [ht, hρ])
   have hγright : ∀ t, τb + ρ / 2 ≤ t → γ t = Pb + (t - τb) • vb := by
     intro t ht
     have hk : ∀ k ≤ m + 1, ε ≤ |t - T k| := fun k hk => by
-      have := hTmono hk
-      rw [hTm] at this
-      rw [abs_of_nonneg (by linarith)]
-      linarith
+      have hTk := hTmono hk
+      rw [hTm] at hTk
+      rw [abs_of_nonneg (by linarith only [hTk, ht, hρ])]
+      linarith only [hTk, ht, hερ, hρ]
     rw [hγdef, rampPath_smoothRamp_eq hε Pa T va d (m + 1) hk]
-    exact hpright t (by rw [hTm]; linarith)
+    exact hpright t (by rw [hTm]; linarith only [ht, hρ])
   refine ⟨γ, contDiff_rampPath_smoothRamp ε Pa T va d (m + 1), fun t => ?_, hγleft, hγright,
     ?_, ?_⟩
   · rw [hγdef, (hasDerivAt_rampPath_smoothRamp ε Pa T va d (m + 1) t).deriv]
-    exact deriv_rampPath_smoothRamp_ne_zero hε hh hTgap (by linarith) hcomb t
+    exact deriv_rampPath_smoothRamp_ne_zero hε hh hTgap (by linarith only [hεh, hh]) hcomb t
   · set Cf : ℝ → Plane := fun t => if t ∈ Icc (τa - ρ) (τb + ρ) then γ t else e (Plane.mk t 0)
     have hCf_left : ∀ t ∈ Icc α β, t ≤ τa - ρ / 2 → Cf t = e (Plane.mk t 0) := by
       intro t ht h1
       simp only [Cf]
       split_ifs with hin
-      · rw [hγleft t h1, hea t (by rw [abs_lt]; constructor <;> linarith [hin.1])]
+      · rw [hγleft t h1, hea t (by rw [abs_lt]; constructor <;> linarith only [hin.1, h1, hρ])]
       · rfl
     have hCf_right : ∀ t ∈ Icc α β, τb + ρ / 2 ≤ t → Cf t = e (Plane.mk t 0) := by
       intro t ht h1
       simp only [Cf]
       split_ifs with hin
-      · rw [hγright t h1, heb t (by rw [abs_lt]; constructor <;> linarith [hin.2])]
+      · rw [hγright t h1, heb t (by rw [abs_lt]; constructor <;> linarith only [hin.2, h1, hρ])]
       · rfl
     refine injOn_of_near_injOn (p := pf) (η := η₀) (κ := κ) hκsep (fun t ht => ?_) ?_
     · simp only [Cf, hpfdef]
       split_ifs with hin
-      · exact (hγp t).trans_lt (hεC.trans_le (by linarith [min_le_left κ rO]))
+      · exact (hγp t).trans_lt (hεC.trans_le (div_le_div_of_nonneg_right (min_le_left κ rO) (by norm_num)))
       · rw [sub_self, norm_zero]
         exact half_pos hκ
     · intro s hs t ht hst hshort hCeq
-      by_cases hin : s ∈ Icc (τa - ρ) (τb + ρ) ∧ t ∈ Icc (τa - ρ) (τb + ρ)
-      · simp only [Cf, ite_eq_left hin.1, ite_eq_left hin.2] at hCeq
+      refine ne_of_near_core_switch (f := Cf) (γ := γ) (η := η₀) hρ (min_le_left _ _)
+        (fun t ht => by simp only [Cf, ite_eq_left ht]) hCf_left hCf_right
+        (fun s hs t ht hst => hmk_inj s t hs ht hst) ?_ s hs t ht hst ?_ hCeq
+      · intro s t hst hshort
         exact rampPath_smoothRamp_ne_of_lt hε hh hTgap hcomb hst
-          (by linarith [min_le_right (ρ / 4) (h / 2)]) hCeq
-      · have hcase : (t ≤ τa - ρ / 2) ∨ (τb + ρ / 2 ≤ s) := by
-          by_contra hc
-          push Not at hc
-          apply hin
-          have hη : η₀ ≤ ρ / 4 := min_le_left _ _
-          exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
-        rcases hcase with h1 | h1
-        · rw [hCf_left s hs (by linarith), hCf_left t ht h1] at hCeq
-          exact (hst.ne (hmk_inj s t hs ht hCeq)).elim
-        · rw [hCf_right s hs h1, hCf_right t ht (by linarith)] at hCeq
-          exact (hst.ne (hmk_inj s t hs ht hCeq)).elim
+          (by linarith only [hshort, hεh, hh, hε, min_le_right (ρ / 4) (h / 2)])
+      · linarith only [hshort]
   · intro t ht
     refine hthick ?_
     rw [Metric.mem_thickening_iff]
     exact ⟨p t, ⟨t, ht, rfl⟩, by
       rw [dist_eq_norm]
-      exact (hγp t).trans_lt (hεC.trans_le (by linarith [min_le_right κ rO]))⟩
+      exact (hγp t).trans_lt (hεC.trans_le (by linarith only [min_le_right κ rO, hrO]))⟩
 
 end DifferentialGeometry.Topology.PlanarJordan

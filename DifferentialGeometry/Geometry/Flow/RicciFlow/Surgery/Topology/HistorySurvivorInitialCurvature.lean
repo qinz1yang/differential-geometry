@@ -1320,6 +1320,14 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_boun
     exact hcp.trans (le_max_left _ _)
   · exact (hlate t ⟨(lt_of_not_ge hbefore).le,ht.2⟩ x).trans (le_max_right _ _)
 
+private theorem normSq0S_rm04_le_of_metric_eq
+    (g₁ g₂ : SmoothRiemannianMetric ThreeModel X) (x : X) {B : ℝ}
+    (heq : g₁ = g₂)
+    (hB : normSq0S g₂ x 4 (metricRm04At g₂ x) ≤ B) :
+    normSq0S g₁ x 4 (metricRm04At g₁ x) ≤ B := by
+  cases heq
+  exact hB
+
 theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound_of_earlier_scalar_bound_at_time
     (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
@@ -1397,7 +1405,7 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_boun
             max Kpast ((2 * Real.sqrt 3 * (C₀+max (2*C₀) (Real.exp 4))) ^ 2) := by
   obtain ⟨Ξ,hΞ,hprojection⟩ :=
     H.exists_backwardSurvivorIncoming_chart_of_earlier_scalar_bound_at_time first last hle G hinit
-      Ψ hΨ j₀ hfirst hj₀ (mul_pos hC₀ hq) hrQ hbound hfinal hτ hscalar (by nlinarith [htime])
+      Ψ hΨ j₀ hfirst hj₀ (mul_pos hC₀ hq) hrQ hbound hfinal hτ hscalar (by simpa only [mul_assoc, mul_left_comm, mul_comm] using htime)
   have hbirth' : ∀ x, H.backwardSurvivorMap first last hle first le_rfl hle (Ξ x).val = J x := by
     intro x
     rw [hprojection x]
@@ -1406,6 +1414,7 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_boun
     H.exists_normalized_backwardSurvivorIncoming_chart_solution first last hle G L hinit Ξ hΞ
       J hbirth' q hq g₀ hzero
   have hlate := curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_bound_at_time_of_initial_fixedHamiltonIveyRegion
+    (I := ThreeModel) (X := X)
     G L hinit gflow hslabs hlast Ξ hΞ j₀ hfirst hj₀ hC₀ hq hrQ haq
     (fun x => by simpa only [hprojection] using hbound x)
     (fun x => by simpa only [hprojection] using hfinal x)
@@ -1413,25 +1422,28 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_boun
     records hfixed hlower htime S (fun t _ => hmetric t)
   have hpast : ∀ t ∈ Icc 0 (q*(τ-H.time first)), S.base.metric t = S₀.base.metric t := by
     intro t ht
-    rw [hmetric, hmetric₀ t ht]
-    rw [localPullMetric_scaleMetric,localPullMetric_scaleMetric]
-    congr 1
     have htphys : H.time first+t/q ∈ Icc (H.time first) τ := by
       constructor
-      · have := div_nonneg ht.1 hq.le
-        linarith
-      · have := (div_le_iff₀ hq).mpr (show t ≤ (τ-H.time first)*q by nlinarith [ht.2])
-        linarith
-    exact (H.localPullMetric_backwardSurvivorIncoming_flow_eq_of_earlier_source_eq first last hle G
+      · exact le_add_of_nonneg_right (div_nonneg ht.1 hq.le)
+      · calc
+          H.time first+t/q ≤ H.time first+(τ-H.time first) :=
+            add_le_add le_rfl ((div_le_iff₀ hq).mpr (by simpa only [mul_comm] using ht.2))
+          _ = τ := (add_comm _ _).trans (sub_add_cancel _ _)
+    have hflow := (H.localPullMetric_backwardSurvivorIncoming_flow_eq_of_earlier_source_eq first last hle G
       j₀ hfirst hj₀ G₀ L₀ hsource₀ hterminal₀ hτ.2 gflow₀ gflow hslabs₀ hslabs hlast₀
       Ξ₀ Ξ hΞ₀ hΞ (fun x => (hbirth₀ x).trans (hbirth' x).symm) htphys).symm
+    have hscaled :
+        localPullMetric (scaleMetric q hq (gflow (H.time first+t/q))) Ξ hΞ =
+          localPullMetric (scaleMetric q hq (gflow₀ (H.time first+t/q))) Ξ₀ hΞ₀ := by
+      simpa only [localPullMetric_scaleMetric] using
+        congrArg (fun g : SmoothRiemannianMetric ThreeModel X => scaleMetric q hq g) hflow
+    exact (hmetric t).trans (hscaled.trans (hmetric₀ t ht).symm)
   refine ⟨Ξ,hΞ,hprojection,hbirth',gflow,hslabs,hlast,S,hS,hSzero,hmetric,hgram,hpast,?_⟩
   intro t ht x
   by_cases hbefore : t ≤ q*(τ-H.time first)
   · have hcp := hcurv₀ t ⟨ht.1,hbefore⟩ x
-    change normSq0S (S.base.metric t) x 4 (metricRm04At (S.base.metric t) x) ≤ _
-    rw [hpast t ⟨ht.1,hbefore⟩]
-    exact hcp.trans (le_max_left _ _)
+    exact normSq0S_rm04_le_of_metric_eq (S.base.metric t) (S₀.base.metric t) x
+      (hpast t ⟨ht.1,hbefore⟩) (hcp.trans (le_max_left _ _))
   · exact (hlate t ⟨(lt_of_not_ge hbefore).le,ht.2⟩ x).trans (le_max_right _ _)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

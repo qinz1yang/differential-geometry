@@ -44,6 +44,13 @@ private theorem arc_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0
   · rw [Metric.mem_ball, dist_eq_norm, Complex.ofReal_zero, sub_zero]
     norm_num [norm_mul, norm_div]
 
+private theorem arcSource_norm_le (x : ℝ) (z : ℂ) :
+    ‖arcSourceDiffeomorph x z‖ ≤ |x| + (1 / 8 : ℝ) * ‖z‖ := by
+  change ‖(x : ℂ) + (1 / 8 : ℝ) • z‖ ≤ |x| + (1 / 8 : ℝ) * ‖z‖
+  simpa only [norm_smul, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)] using
+      norm_add_le (x : ℂ) ((1 / 8 : ℝ) • z)
+
 private theorem arcSource_maps_closed (x : ℝ) (hx : |x| < 1 / 16) :
     MapsTo (arcSourceDiffeomorph x) (closedHalfDisk 0 (1 / 4))
       (closedHalfDisk 0 (1 / 4)) := by
@@ -55,12 +62,12 @@ private theorem arcSource_maps_closed (x : ℝ) (hx : |x| < 1 / 16) :
     exact mul_nonneg (by norm_num) (show 0 ≤ z.im from hz.1)
   · rw [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right]
     change ‖(x : ℂ) + (1 / 8 : ℝ) • z‖ ≤ 1 / 4
-    have hnorm := norm_add_le (x : ℂ) ((1 / 8 : ℝ) • z)
+    have hnorm := arcSource_norm_le x z
     have hzNorm : ‖z‖ ≤ (1 / 4 : ℝ) := by
       simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right] using hz.2
-    simp only [norm_smul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)] at hnorm
-    linarith
+    exact hnorm.trans ((add_le_add hx.le
+      (mul_le_mul_of_nonneg_left hzNorm (by norm_num : (0 : ℝ) ≤ 1 / 8))).trans
+        (by norm_num : (1 / 16 : ℝ) + (1 / 8) * (1 / 4) ≤ 1 / 4))
 
 private theorem arcSource_maps_open (x : ℝ) (hx : |x| < 1 / 16) :
     MapsTo (arcSourceDiffeomorph x) (openHalfDisk 0 (1 / 4))
@@ -73,12 +80,12 @@ private theorem arcSource_maps_open (x : ℝ) (hx : |x| < 1 / 16) :
     exact mul_pos (by norm_num) (show 0 < z.im from hz.1)
   · rw [Metric.mem_ball, Complex.ofReal_zero, dist_zero_right]
     change ‖(x : ℂ) + (1 / 8 : ℝ) • z‖ < 1 / 4
-    have hnorm := norm_add_le (x : ℂ) ((1 / 8 : ℝ) • z)
+    have hnorm := arcSource_norm_le x z
     have hzNorm : ‖z‖ < (1 / 4 : ℝ) := by
       simpa only [Metric.mem_ball, Complex.ofReal_zero, dist_zero_right] using hz.2
-    simp only [norm_smul, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)] at hnorm
-    linarith
+    exact hnorm.trans_lt ((add_lt_add hx
+      (mul_lt_mul_of_pos_left hzNorm (by norm_num : (0 : ℝ) < 1 / 8))).trans
+        (by norm_num : (1 / 16 : ℝ) + (1 / 8) * (1 / 4) < 1 / 4))
 
 private theorem arcSource_maps_unit (x : ℝ) (hx : |x| < 1 / 16) :
     MapsTo (arcSourceDiffeomorph x) (Metric.closedBall (0 : ℂ) 1)
@@ -86,12 +93,12 @@ private theorem arcSource_maps_unit (x : ℝ) (hx : |x| < 1 / 16) :
   intro z hz
   rw [Metric.mem_closedBall, dist_zero_right]
   change ‖(x : ℂ) + (1 / 8 : ℝ) • z‖ ≤ 1
-  have hnorm := norm_add_le (x : ℂ) ((1 / 8 : ℝ) • z)
+  have hnorm := arcSource_norm_le x z
   have hzNorm : ‖z‖ ≤ (1 : ℝ) := by
     simpa only [Metric.mem_closedBall, dist_zero_right] using hz
-  simp only [norm_smul, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_pos (by norm_num : (0 : ℝ) < 1 / 8)] at hnorm
-  linarith
+  exact hnorm.trans ((add_le_add hx.le
+    (mul_le_mul_of_nonneg_left hzNorm (by norm_num : (0 : ℝ) ≤ 1 / 8))).trans
+      (by norm_num : (1 / 16 : ℝ) + (1 / 8) * 1 ≤ 1))
 
 private theorem arcSource_conj (x : ℝ) (z : ℂ) :
     arcSourceDiffeomorph x (conj z) = conj (arcSourceDiffeomorph x z) := by
@@ -109,33 +116,53 @@ private def linearConormal (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (g.inner q (L 1) (L 1) • L Complex.I - g.inner q (L 1) (L Complex.I) • L 1)
 
 omit [FiniteDimensional ℝ E] [T3Space M] in
+private theorem bilinearConormal_smul_pos (B : E →L[ℝ] E →L[ℝ] ℝ)
+    (v w : E) {c : ℝ} (hc : 0 < c) :
+    (Real.sqrt (B (c • v) (c • v)) *
+      Real.sqrt (B (c • v) (c • v) * B (c • w) (c • w) - B (c • v) (c • w) ^ 2))⁻¹ •
+      (B (c • v) (c • v) • (c • w) - B (c • v) (c • w) • (c • v)) =
+    (Real.sqrt (B v v) * Real.sqrt (B v v * B w w - B v w ^ 2))⁻¹ •
+      (B v v • w - B v w • v) := by
+  let J (v w : E) : ℝ := Real.sqrt (B v v * B w w - B v w ^ 2)
+  have hg (v w : E) : B (c • v) (c • w) = c ^ 2 * B v w := by
+    simp only [map_smul, smul_apply, smul_eq_mul]
+    ring
+  have hJ : J (c • v) (c • w) =
+      c ^ 2 * J v w := by
+    change Real.sqrt (B (c • v) (c • v) *
+        B (c • w) (c • w) - B (c • v) (c • w) ^ 2) =
+      c ^ 2 * Real.sqrt (B v v * B w w -
+        B v w ^ 2)
+    rw [hg, hg, hg]
+    have hscale : (c ^ 2 * B v v) *
+        (c ^ 2 * B w w) -
+        (c ^ 2 * B v w) ^ 2 =
+        (c ^ 2) ^ 2 * (B v v * B w w -
+          B v w ^ 2) := by ring
+    rw [hscale, Real.sqrt_mul (sq_nonneg (c ^ 2)), Real.sqrt_sq (sq_nonneg c)]
+  have hnum : (c ^ 2 * B v v) • (c • w) -
+      (c ^ 2 * B v w) • (c • v) =
+      c ^ 3 • (B v v • w -
+        B v w • v) := by
+    simp only [smul_smul, smul_sub]
+    congr 1 <;> congr 1 <;> ring
+  change (Real.sqrt (B (c • v) (c • v)) * J (c • v) (c • w))⁻¹ •
+      (B (c • v) (c • v) • (c • w) - B (c • v) (c • w) • (c • v)) =
+    (Real.sqrt (B v v) * J v w)⁻¹ • (B v v • w - B v w • v)
+  rw [hg, hg, hJ, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc.le, hnum]
+  have hden : (c * Real.sqrt (B v v)) *
+      (c ^ 2 * J v w) =
+      c ^ 3 * (Real.sqrt (B v v) *
+        J v w) := by ring
+  rw [hden, mul_inv_rev, smul_smul, mul_assoc,
+    inv_mul_cancel₀ (pow_ne_zero 3 hc.ne'), mul_one]
+
+omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem linearConormal_smul_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (q : M) (L : ℂ →L[ℝ] E) {c : ℝ} (hc : 0 < c) :
     linearConormal g q (c • L) = linearConormal g q L := by
   let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner q
   let J (v w : E) : ℝ := Real.sqrt (B v v * B w w - B v w ^ 2)
-  have hg (v w : E) : B (c • v) (c • w) = c ^ 2 * B v w := by
-    simp only [map_smul, smul_apply, smul_eq_mul]
-    ring
-  have hJ : J (c • L 1) (c • L Complex.I) =
-      c ^ 2 * J (L 1) (L Complex.I) := by
-    change Real.sqrt (B (c • L 1) (c • L 1) *
-        B (c • L Complex.I) (c • L Complex.I) - B (c • L 1) (c • L Complex.I) ^ 2) =
-      c ^ 2 * Real.sqrt (B (L 1) (L 1) * B (L Complex.I) (L Complex.I) -
-        B (L 1) (L Complex.I) ^ 2)
-    rw [hg, hg, hg]
-    have hscale : (c ^ 2 * B (L 1) (L 1)) *
-        (c ^ 2 * B (L Complex.I) (L Complex.I)) -
-        (c ^ 2 * B (L 1) (L Complex.I)) ^ 2 =
-        (c ^ 2) ^ 2 * (B (L 1) (L 1) * B (L Complex.I) (L Complex.I) -
-          B (L 1) (L Complex.I) ^ 2) := by ring
-    rw [hscale, Real.sqrt_mul (sq_nonneg (c ^ 2)), Real.sqrt_sq (sq_nonneg c)]
-  have hnum : (c ^ 2 * B (L 1) (L 1)) • (c • L Complex.I) -
-      (c ^ 2 * B (L 1) (L Complex.I)) • (c • L 1) =
-      c ^ 3 • (B (L 1) (L 1) • L Complex.I -
-        B (L 1) (L Complex.I) • L 1) := by
-    simp only [smul_smul, smul_sub]
-    congr 1 <;> congr 1 <;> ring
   change (Real.sqrt (B ((c • L) 1) ((c • L) 1)) *
       J ((c • L) 1) ((c • L) Complex.I))⁻¹ •
       (B ((c • L) 1) ((c • L) 1) • (c • L) Complex.I -
@@ -143,13 +170,7 @@ private theorem linearConormal_smul_pos (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     (Real.sqrt (B (L 1) (L 1)) * J (L 1) (L Complex.I))⁻¹ •
       (B (L 1) (L 1) • L Complex.I - B (L 1) (L Complex.I) • L 1)
   simp only [smul_apply]
-  rw [hg, hg, hJ, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq hc.le, hnum]
-  have hden : (c * Real.sqrt (B (L 1) (L 1))) *
-      (c ^ 2 * J (L 1) (L Complex.I)) =
-      c ^ 3 * (Real.sqrt (B (L 1) (L 1)) *
-        J (L 1) (L Complex.I)) := by ring
-  rw [hden, mul_inv_rev, smul_smul, mul_assoc,
-    inv_mul_cancel₀ (pow_ne_zero 3 hc.ne'), mul_one]
+  exact bilinearConormal_smul_pos (E := E) B (L 1) (L Complex.I) hc
 
 omit [FiniteDimensional ℝ E] [T3Space M] in
 private theorem arcSource_mfderiv_apply (x : ℝ) (z v : ℂ) :
@@ -222,7 +243,7 @@ private theorem arc_real_mem_half {x : ℝ} (hx : |x| < 1 / 16) :
   refine ⟨(show 0 ≤ (x : ℂ).im from le_rfl), ?_⟩
   rw [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right,
     Complex.norm_real, Real.norm_eq_abs]
-  linarith
+  exact hx.le.trans (by norm_num : (1 / 16 : ℝ) ≤ 1 / 4)
 
 private theorem arc_chart_image_ball_eq_interior
     (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ 1)

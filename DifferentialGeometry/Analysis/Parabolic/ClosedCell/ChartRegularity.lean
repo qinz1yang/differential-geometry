@@ -341,9 +341,11 @@ theorem contDiffAt_of_locallyLipschitzOn_inverse_chart_metric_weak_equation
   have hB₀B : closure B₀ ⊆ B := by
     apply Metric.closure_ball_subset_closedBall.trans
     exact Metric.closedBall_subset_ball (by linarith)
-  have hs := contDiffOn_of_locallyLipschitzOn_pullback_metric_weak_equation
-    D g hg Φ c hr hsource' (ht.1.trans ht.2) hreg B Metric.isOpen_ball hBc hBball
-    uW huB (by simpa only [hΨW] using hweakB) haa hbb Metric.isOpen_ball hB₀B
+  have hs : ContDiffOn ℝ (⊤ : ℕ∞) uW (Ioo a' b' ×ˢ B₀) := by
+    as_aux_lemma =>
+      exact contDiffOn_of_locallyLipschitzOn_pullback_metric_weak_equation
+        D g hg Φ c hr hsource' (ht.1.trans ht.2) hreg B Metric.isOpen_ball hBc hBball
+        uW huB (by rw [hΨW]; exact hweakB) haa hbb Metric.isOpen_ball hB₀B
   have ht' : t ∈ Ioo a' b' := by
     constructor
     · dsimp [a']; linarith [ht.1]

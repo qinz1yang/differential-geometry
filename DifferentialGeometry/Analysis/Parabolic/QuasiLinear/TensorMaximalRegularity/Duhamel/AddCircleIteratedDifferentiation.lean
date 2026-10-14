@@ -72,20 +72,22 @@ theorem iteratedParameterDerivative_duhamel_vector_eq
   intro D Dh U G
   have hc := tensorResolventL2_isCompactOperator
     (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0
-  exact duhamel_vector_comp_zero_eq (ι := ι) (E := ℝ) (H := ℝ)
+  refine duhamel_vector_comp_zero_eq (ι := ι) (E := ℝ) (H := ℝ)
     (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) (g := g) (r := 0) (s := 0)
-    (a := n) (b := ((m + n : ℕ) : ℝ)) hT hc D Dh (by
-      apply ContinuousLinearMap.ext
-      intro f
-      apply PiLp.ext
-      intro i
-      simp only [D, Dh, ContinuousLinearMap.comp_apply, ContinuousLinearMap.piLpMap_apply]
-      have hi := AddCircle.iteratedParameterDerivativeHs_tensorHsInclusion g
-        (show n ≤ n + 2 by omega) m
-        (tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by push_cast; linarith :
-            ((n + 2 + m : ℕ) : ℝ) ≤ ((m + n : ℕ) : ℝ) + 2) (f i))
-      simpa only [← tensorHsInclusion_trans_apply] using hi.symm) F
+    (a := n) (b := ((m + n : ℕ) : ℝ)) hT hc D Dh ?_ F
+  apply ContinuousLinearMap.ext
+  intro f
+  apply PiLp.ext
+  intro i
+  simp only [D, Dh, ContinuousLinearMap.comp_apply, ContinuousLinearMap.piLpMap_apply]
+  have hi := AddCircle.iteratedParameterDerivativeHs_tensorHsInclusion g
+    (show n ≤ n + 2 by omega) m
+    (tensorHsInclusion (g := g) (r := 0) (s := 0)
+      (by push_cast; linarith :
+        ((n + 2 + m : ℕ) : ℝ) ≤ ((m + n : ℕ) : ℝ) + 2) (f i))
+  rw [← tensorHsInclusion_trans_apply] at hi
+  rw [← tensorHsInclusion_trans_apply, ← tensorHsInclusion_trans_apply]
+  exact hi.symm
 
 theorem iteratedParameterDerivativeDuhamelForcing_one
     {ι : Type*} [Fintype ι]
@@ -94,9 +96,20 @@ theorem iteratedParameterDerivativeDuhamelForcing_one
     (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) T) :
     iteratedParameterDerivativeDuhamelForcing g 0 1 hT F =
       parameterDerivativeDuhamelForcing g 0 hT F := by
+  have hone (k : ℕ) :
+      AddCircle.iteratedParameterDerivativeHs g k 1 =
+        (AddCircle.parameterDerivativeHs g k).comp
+          (tensorHsInclusion (g := g) (r := 0) (s := 0)
+            (by push_cast; rfl : (k : ℝ) + 1 ≤ ((k + 1 : ℕ) : ℝ))) := by
+    apply ContinuousLinearMap.ext
+    intro f
+    simp only [ContinuousLinearMap.comp_apply,
+      AddCircle.iteratedParameterDerivativeHs_succ_apply,
+      AddCircle.iteratedParameterDerivativeHs_zero,
+      ContinuousLinearMap.id_apply, Nat.add_zero]
   simp only [iteratedParameterDerivativeDuhamelForcing, parameterDerivativeDuhamelForcing,
-    AddCircle.iteratedParameterDerivativeHs, AddCircle.parameterDerivativeHsPi,
-    ContinuousLinearMap.piLpMap_comp, ContinuousLinearMap.id_comp,
+    hone, AddCircle.parameterDerivativeHsPi,
+    ContinuousLinearMap.piLpMap_comp,
     ContinuousLinearMap.comp_assoc, ← tensorHsInclusion_trans,
     tensorHsInclusion_refl, ContinuousLinearMap.comp_id, Nat.add_zero]
 

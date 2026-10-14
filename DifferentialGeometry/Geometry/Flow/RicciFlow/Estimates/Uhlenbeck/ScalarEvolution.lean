@@ -18,6 +18,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
+private theorem hasDerivWithinAt_of_trace
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    {f : ℝ → X →L[ℝ] X} {f' : X →L[ℝ] X} {g : ℝ → ℝ} {g' : ℝ}
+    {J : Set ℝ} {t : ℝ} (ht : t ∈ J) (hd : HasDerivWithinAt f f' J t)
+    (htrace : ∀ s ∈ J, LinearMap.trace ℝ X (f s).toLinearMap = g s)
+    (hderiv : LinearMap.trace ℝ X f'.toLinearMap = g') :
+    HasDerivWithinAt g g' J t := by
+  exact ((DifferentialGeometry.Analysis.hasDerivWithinAt_linearMap_trace hd).congr
+    (fun s hs => (htrace s hs).symm) (htrace t ht).symm).congr_deriv hderiv
+
 theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S) (t : D.RegularTime)
@@ -37,41 +47,21 @@ theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
   let _ := Bundle.ExteriorPower.vector_bundle F V 2
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
-  let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
-  let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-    (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (LeviCivita (S.family.metric t))
-  let T := fun s y => (metricRm04At (S.family.metric s) y).compContinuousLinearMap
-    (fun _ => (ι s y).toContinuousLinearMap)
-  let hT : ∀ s y, IsAlgCurvForm (fun a b c d => T s y ![a, b, c, d]) := fun s y =>
-    (mem_algebraicCurvatureTensorSubmodule.mp
-      (metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric s) y)).compContinuousLinearMap
-      (ι s y).toContinuousLinearMap
-  let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism (T s y) (hT s y)
   have hd := traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_ricci_ode
-    S hS t ι hι (hmetric t ht) x ((VectorBundle.finrank_eq ℝ F V x).trans hdim) hode
-  change HasDerivWithinAt (fun s => R s x)
-    (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
-      (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap) J t at hd
-  have hdt := DifferentialGeometry.Analysis.hasDerivWithinAt_linearMap_trace hd
-  have htrace (s : ℝ) (hs : s ∈ J) : LinearMap.trace ℝ (⋀[ℝ]^2 (V x)) (R s x).toLinearMap = metricScalarAt (S.family.metric s) x := by
-    exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback (S.family.metric s)
+    (F := F) (V := V) S hS t ι hι (hmetric t ht) x
+    ((VectorBundle.finrank_eq ℝ F V x).trans hdim) hode
+  have htrace (s : ℝ) (hs : s ∈ J) :=
+    trace_traceNormalizedCurvatureEndomorphism_metric_pullback (S.family.metric s)
       (RiemannianMetric.ofInnerProductSpace V) (ι s) (hmetric s hs) x
       ((VectorBundle.finrank_eq ℝ F V x).trans hdim)
-  have hlap := trace_rawBundleEndomorphismConnLap_metric_pullback (S.family.metric t)
-    (ι t) hι (hmetric t ht) hdim x
+  have hlap := trace_rawBundleEndomorphismConnLap_metric_pullback
+    (F := F) (V := V) (S.family.metric t) (ι t) hι (hmetric t ht) hdim x
   have hreact := trace_curvatureOperatorReactionEndomorphism3_metric_pullback (S.family.metric t)
     (RiemannianMetric.ofInnerProductSpace V) (ι t) (hmetric t ht) x
     ((VectorBundle.finrank_eq ℝ F V x).trans hdim)
-  have hf : HasDerivWithinAt (fun s => metricScalarAt (S.family.metric s) x)
-    (LinearMap.trace ℝ (⋀[ℝ]^2 (V x))
-      (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
-        (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap).toLinearMap) J t := by
-    exact hdt.congr (fun s hs => (htrace s hs).symm) (htrace t ht).symm
-  apply hf.congr_deriv
-  change LinearMap.trace ℝ _ ((rawBundleEndomorphismConnLap (S.family.metric t)
-    (cov.exteriorPower 2) (R t) x).toLinearMap +
-    curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap) = _
-  rw [map_add, hlap]
+  refine hasDerivWithinAt_of_trace ht hd htrace ?_
+  change LinearMap.trace ℝ (⋀[ℝ]^2 (V x)) (_ + _) = _
+  erw [map_add, hlap]
   exact congrArg (fun r => laplacian (LeviCivita (S.family.metric t)) (S.family.metric t)
     (metricScalarAt (S.family.metric t)) x + r) hreact
 

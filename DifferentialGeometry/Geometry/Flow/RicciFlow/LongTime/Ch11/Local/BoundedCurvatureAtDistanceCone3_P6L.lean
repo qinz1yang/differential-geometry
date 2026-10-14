@@ -173,144 +173,145 @@ theorem RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_fin
           ∀ b ∈ riemannianClosedBallOf (g 0) ⟨P₂.basepoint, hp⟩ r,
             |(riemannianEDistOf (Hn (j n)) (C n a) (C n b)).toReal -
               (riemannianEDistOf (g 0) a b).toReal| < eta := by
-  let G := fun n => (A n).restrictIncoming le_rfl (A n).lt le_rfl
-  let L := fun n => (A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))
-  have hconv :=
-    RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_P6L
-    Phi hPhi H s G L hinit hs x q Q hscale hq hqQ hQ U hderiv hfinal hpinch hpinchFinal one_pos
-    hU hbuffer σ hκ hσ₀ hσQ htested
-  dsimp only at hconv
-  obtain ⟨f₂, hf₂, _, _, _, P₂, F₂, M, hbase₂, hcanonical, hradial, hcompact, _, _⟩ := hconv
-  let F := PointedRiemannianConvergenceMaps.liftTargetOpen
-    (S := { obj := fun n =>
-          { M := (G n).terminalRegularOpen
-            basepoint := x n
-            metric := scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric } })
-    (fun i => connectedComponentOpen (I := ThreeModel) (x i))
-    (fun i => (mem_connectedComponent : x i ∈ connectedComponentOpen (I := ThreeModel) (x i))) F₂
-  let V : TopologicalSpace.Opens P₂.M := ⟨riemannianBallOf P₂.metric P₂.basepoint (1 / 2),
-    isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const⟩
-  have hp : P₂.basepoint ∈ V := by
-    change riemannianEDistOf P₂.metric P₂.basepoint P₂.basepoint < ENNReal.ofReal (1 / 2)
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr (by norm_num)
-  have hpath : PathConnectedSpace V := isPathConnected_iff_pathConnectedSpace.mp
-    (isPathConnected_riemannianBallOf P₂.metric P₂.basepoint (by norm_num))
-  have hVc : IsCompact (closure (V : Set P₂.M)) := by
-    apply (hcompact (1 / 2) (by norm_num) (by norm_num)).of_isClosed_subset isClosed_closure
-    refine closure_minimal (fun z (hz : riemannianEDistOf P₂.metric P₂.basepoint z <
-      ENNReal.ofReal (1 / 2)) => (le_of_lt hz : riemannianEDistOf P₂.metric P₂.basepoint z ≤
-        ENNReal.ofReal (1 / 2))) ?_
-    exact isClosed_le (Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
-  have hupper : ∀ K : Set P₂.M, IsCompact K → ∀ C : ℝ, 1 < C → ∀ᶠ i in atTop,
-      ∀ z ∈ K, ∀ v : TangentSpace ThreeModel z,
-        (scaleMetric (Q (f₂ i)) (zero_lt_one.trans_le (hQ (f₂ i)))
-          (L (f₂ i)).metric).inner (F.map i z)
-          (mfderiv ThreeModel ThreeModel (F.map i) z v)
-          (mfderiv ThreeModel ThreeModel (F.map i) z v) ≤ C ^ 2 * P₂.metric.inner z v v := by
-    intro K hK C hC
-    have hconv : metricSourceConvergesOn F
-        (CanonicalMetricCompactness.canonicalSourceData F) K 0 := by
-      have heq : M.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
-      rw [← heq]
-      exact M.converges K hK 0
-    filter_upwards [pointed_metric_eventually_quadratic_bounds hK hconv
-      (by nlinarith : 0 < C ^ 2 - 1)] with i hi
-    intro z hz v
-    simpa only [add_sub_cancel] using (hi.2 z hz v).2
-  have hbuffer' : ∀ R : ℝ, 0 < R → R < 1 → ∃ r Amax θ : ℝ,
-      0 < r ∧ R + r < 1 ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧ ∀ᶠ i in atTop,
-        IsCompact (riemannianClosedBallOf
-          (scaleMetric (Q (f₂ i)) (zero_lt_one.trans_le (hQ (f₂ i))) (L (f₂ i)).metric)
-          (x (f₂ i)) (R + r)) ∧
-        (∀ z ∈ riemannianClosedBallOf
-          (scaleMetric (Q (f₂ i)) (zero_lt_one.trans_le (hQ (f₂ i))) (L (f₂ i)).metric)
-          (x (f₂ i)) (R + r), metricScalarAt (L (f₂ i)).metric z ≤ 2 * (Amax * Q (f₂ i))) ∧
-        ∃ first : Fin ((H (f₂ i)).eventCount + 1),
-          ∃ hle : first ≤ Fin.last (H (f₂ i)).eventCount,
+  set_option backward.isDefEq.respectTransparency.types false in
+    let G := fun n => (A n).restrictIncoming le_rfl (A n).lt le_rfl
+    let L := fun n => (A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))
+    have hconv :=
+      RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_scaled_tests_P6L
+      Phi hPhi H s G L hinit hs x q Q hscale hq hqQ hQ U hderiv hfinal hpinch hpinchFinal one_pos
+      hU hbuffer σ hκ hσ₀ hσQ htested
+    dsimp only at hconv
+    obtain ⟨f₂, hf₂, _, _, _, P₂, F₂, M, hbase₂, hcanonical, hradial, hcompact, _, _⟩ := hconv
+    let F := PointedRiemannianConvergenceMaps.liftTargetOpen
+      (S := { obj := fun n =>
+            { M := (G n).terminalRegularOpen
+              basepoint := x n
+              metric := scaleMetric (Q n) (zero_lt_one.trans_le (hQ n)) (L n).metric } })
+      (fun i => connectedComponentOpen (I := ThreeModel) (x i))
+      (fun i => (mem_connectedComponent : x i ∈ connectedComponentOpen (I := ThreeModel) (x i))) F₂
+    let V : TopologicalSpace.Opens P₂.M := ⟨riemannianBallOf P₂.metric P₂.basepoint (1 / 2),
+      isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const⟩
+    have hp : P₂.basepoint ∈ V := by
+      change riemannianEDistOf P₂.metric P₂.basepoint P₂.basepoint < ENNReal.ofReal (1 / 2)
+      rw [riemannianEDistOf_self]
+      exact ENNReal.ofReal_pos.mpr (by norm_num)
+    have hpath : PathConnectedSpace V := isPathConnected_iff_pathConnectedSpace.mp
+      (isPathConnected_riemannianBallOf P₂.metric P₂.basepoint (by norm_num))
+    have hVc : IsCompact (closure (V : Set P₂.M)) := by
+      apply (hcompact (1 / 2) (by norm_num) (by norm_num)).of_isClosed_subset isClosed_closure
+      refine closure_minimal (fun z (hz : riemannianEDistOf P₂.metric P₂.basepoint z <
+        ENNReal.ofReal (1 / 2)) => (le_of_lt hz : riemannianEDistOf P₂.metric P₂.basepoint z ≤
+          ENNReal.ofReal (1 / 2))) ?_
+      exact isClosed_le (Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
+    have hupper : ∀ K : Set P₂.M, IsCompact K → ∀ C : ℝ, 1 < C → ∀ᶠ i in atTop,
+        ∀ z ∈ K, ∀ v : TangentSpace ThreeModel z,
+          (scaleMetric (Q (f₂ i)) (zero_lt_one.trans_le (hQ (f₂ i)))
+            (L (f₂ i)).metric).inner (F.map i z)
+            (mfderiv ThreeModel ThreeModel (F.map i) z v)
+            (mfderiv ThreeModel ThreeModel (F.map i) z v) ≤ C ^ 2 * P₂.metric.inner z v v := by
+      intro K hK C hC
+      have hconv : metricSourceConvergesOn F
+          (CanonicalMetricCompactness.canonicalSourceData F) K 0 := by
+        have heq : M.domain = CanonicalMetricCompactness.canonicalSourceData F := funext hcanonical
+        rw [← heq]
+        exact M.converges K hK 0
+      filter_upwards [pointed_metric_eventually_quadratic_bounds hK hconv
+        (by nlinarith : 0 < C ^ 2 - 1)] with i hi
+      intro z hz v
+      simpa only [add_sub_cancel] using (hi.2 z hz v).2
+    have hbuffer' : ∀ R : ℝ, 0 < R → R < 1 → ∃ r Amax θ : ℝ,
+        0 < r ∧ R + r < 1 ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧ ∀ᶠ i in atTop,
+          IsCompact (riemannianClosedBallOf
+            (scaleMetric (Q (f₂ i)) (zero_lt_one.trans_le (hQ (f₂ i))) (L (f₂ i)).metric)
+            (x (f₂ i)) (R + r)) ∧
           (∀ z ∈ riemannianClosedBallOf
             (scaleMetric (Q (f₂ i)) (zero_lt_one.trans_le (hQ (f₂ i))) (L (f₂ i)).metric)
-            (x (f₂ i)) (R + r),
-            Nonempty (BackwardPointTrace (H (f₂ i)).toHistory first
-              (Fin.last (H (f₂ i)).eventCount) hle z.val)) ∧
-          (H (f₂ i)).time first ≤ s (f₂ i) - θ / Q (f₂ i) := by
-    intro R hR hR1
-    obtain ⟨r, Amax, θ, hr, hRr, hA, hθ, hbud, hev⟩ := hbuffer R hR hR1
-    refine ⟨r, Amax, θ, hr, hRr, hA, hθ, hbud, ?_⟩
-    filter_upwards [hf₂.tendsto_atTop.eventually hev] with i hi
-    obtain ⟨first, htr, hst⟩ := hi.2.2
-    exact ⟨hi.1, hi.2.1, first, Fin.le_last first, htr, hst⟩
-  open ObservedHistory in
-  obtain ⟨Rr, rr, Amax, θ, hθ, Bd, _, _, _, _, _, hBd, hev⟩ :=
-    exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_P6L
-      (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) G x L hinit q Q hq hqQ hQ F
-      one_pos hradial hcompact hupper Phi hPhi U hU (fun n j first _ hf _ => hderiv n j first hf)
-      hfinal
-      (fun n j _ => hpinch n j) hpinchFinal hbuffer' V hVc
-  obtain ⟨N, hN⟩ := eventually_atTop.mp hev
-  choose first hle Ψ hΨ hFv gflow S hsource _ _ _ hstart _ _ hS hzero hmetric hslabs hlast _
-    hcurv using fun j : ℕ => hN (j + N) (Nat.le_add_left N j)
-  have hsh : StrictMono (fun j : ℕ => j + N) := fun a b h => Nat.add_lt_add_right h N
-  let F₃ := F.compSubseq (fun j => j + N) hsh
-  let M₃ := M.compSubseq (fun j => j + N) hsh
-  have hcan₃ (j : ℕ) : M₃.domain j = CanonicalMetricCompactness.canonicalSourceData F₃ j := by
-    change (M.domain (j + N)).compSubseq _ hsh j = _
-    rw [hcanonical (j + N)]
-    rfl
-  have hterm : ∀ j (z : V) (v w : TangentSpace ThreeModel z),
-      ((S j).base.metric 0).inner z v w =
-        (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ (f₂ (j + N))))
-          (L (f₂ (j + N))).metric).inner (F₃.partialDiffeomorph j z)
-          (mfderiv ThreeModel ThreeModel (F₃.partialDiffeomorph j) z v)
-          (mfderiv ThreeModel ThreeModel (F₃.partialDiffeomorph j) z w) := by
-    intro j z v w
-    refine (congrArg (fun g : SmoothRiemannianMetric ThreeModel V => g.inner z v w)
-      (hzero j)).trans ?_
-    exact localPullMetric_restrict_inner_P6L _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w
-  have hcurv' : ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∃ B' : ℝ, 0 ≤ B' ∧ ∀ᶠ j in atTop,
-      ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
-    fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
-  have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
-      (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
-    ObservedHistory.phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback
-      (H (f₂ (j + N))).toHistory (first j) (Fin.last (H (f₂ (j + N))).eventCount)
-      (hle j) (G (f₂ (j + N))) (L (f₂ (j + N)))
-      (riemannianClosedBallOf (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ _))
-        (L (f₂ (j + N))).metric) (x (f₂ (j + N))) (Rr + rr))
-      (gflow j) (hslabs j) (hlast j) hPhi.contDiff.continuous
-      (fun jj _ _ => hpinch (f₂ (j + N)) jj) (hpinchFinal (f₂ (j + N)))
-      (zero_lt_one.trans_le (hQ (f₂ (j + N)))) (hstart j) (Ψ j) (hΨ j) (S j)
-      (fun v _ => hmetric j v)
-  have hpinching : ∀ t ∈ Icc (-(θ / 2)) 0, ∀ᶠ j in atTop, ∀ z : V,
-      curvatureOperatorLowerBoundAt ((S j).base.metric t) z
-        (metricAlgebraicCurvatureTensorAt ((S j).base.metric t) z)
-        (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi
-          (metricScalarAt ((S j).base.metric t) z)) := by
-    intro t ht
-    exact Eventually.of_forall fun j z => hpa j t ⟨by linarith [ht.1], ht.2⟩ z
-  have hBconv' : ∀ eta : ℝ, 0 < eta → ∀ᶠ j in atTop,
-      ∀ y ∈ riemannianClosedBallOf (Hn (f₂ (j + N))) (xN (f₂ (j + N))) R,
-      ∀ v : TangentSpace ThreeModel y,
-        (1 - eta) * (Hn (f₂ (j + N))).inner y v v ≤
+            (x (f₂ i)) (R + r), metricScalarAt (L (f₂ i)).metric z ≤ 2 * (Amax * Q (f₂ i))) ∧
+          ∃ first : Fin ((H (f₂ i)).eventCount + 1),
+            ∃ hle : first ≤ Fin.last (H (f₂ i)).eventCount,
+            (∀ z ∈ riemannianClosedBallOf
+              (scaleMetric (Q (f₂ i)) (zero_lt_one.trans_le (hQ (f₂ i))) (L (f₂ i)).metric)
+              (x (f₂ i)) (R + r),
+              Nonempty (BackwardPointTrace (H (f₂ i)).toHistory first
+                (Fin.last (H (f₂ i)).eventCount) hle z.val)) ∧
+            (H (f₂ i)).time first ≤ s (f₂ i) - θ / Q (f₂ i) := by
+      intro R hR hR1
+      obtain ⟨r, Amax, θ, hr, hRr, hA, hθ, hbud, hev⟩ := hbuffer R hR hR1
+      refine ⟨r, Amax, θ, hr, hRr, hA, hθ, hbud, ?_⟩
+      filter_upwards [hf₂.tendsto_atTop.eventually hev] with i hi
+      obtain ⟨first, htr, hst⟩ := hi.2.2
+      exact ⟨hi.1, hi.2.1, first, Fin.le_last first, htr, hst⟩
+    open ObservedHistory in
+    obtain ⟨Rr, rr, Amax, θ, hθ, Bd, _, _, _, _, _, hBd, hev⟩ :=
+      exists_eventually_historical_solution_with_curvature_bounds_of_pointed_convergence_P6L
+        (fun n => (H n).toHistory) (fun n => Fin.last (H n).eventCount) G x L hinit q Q hq hqQ hQ F
+        one_pos hradial hcompact hupper Phi hPhi U hU (fun n j first _ hf _ => hderiv n j first hf)
+        hfinal
+        (fun n j _ => hpinch n j) hpinchFinal hbuffer' V hVc
+    obtain ⟨N, hN⟩ := eventually_atTop.mp hev
+    choose first hle Ψ hΨ hFv gflow S hsource _ _ _ hstart _ _ hS hzero hmetric hslabs hlast _
+      hcurv using fun j : ℕ => hN (j + N) (Nat.le_add_left N j)
+    have hsh : StrictMono (fun j : ℕ => j + N) := fun a b h => Nat.add_lt_add_right h N
+    let F₃ := F.compSubseq (fun j => j + N) hsh
+    let M₃ := M.compSubseq (fun j => j + N) hsh
+    have hcan₃ (j : ℕ) : M₃.domain j = CanonicalMetricCompactness.canonicalSourceData F₃ j := by
+      change (M.domain (j + N)).compSubseq _ hsh j = _
+      rw [hcanonical (j + N)]
+      rfl
+    have hterm : ∀ j (z : V) (v w : TangentSpace ThreeModel z),
+        ((S j).base.metric 0).inner z v w =
+          (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ (f₂ (j + N))))
+            (L (f₂ (j + N))).metric).inner (F₃.partialDiffeomorph j z)
+            (mfderiv ThreeModel ThreeModel (F₃.partialDiffeomorph j) z v)
+            (mfderiv ThreeModel ThreeModel (F₃.partialDiffeomorph j) z w) := by
+      intro j z v w
+      refine (congrArg (fun g : SmoothRiemannianMetric ThreeModel V => g.inner z v w)
+        (hzero j)).trans ?_
+      exact localPullMetric_restrict_inner_P6L _ (F.partialDiffeomorph (j + N)) V (hFv j) z v w
+    have hcurv' : ∀ K : Set V, IsCompact K → ∀ m : ℕ, ∃ B' : ℝ, 0 ≤ B' ∧ ∀ᶠ j in atTop,
+        ∀ t ∈ Icc (-(θ / 2)) 0, ∀ z ∈ K, curvDerivNorm m ((S j).base.metric t) z ≤ B' :=
+      fun _ _ m => ⟨Bd m, hBd m, Eventually.of_forall fun j t ht z _ => hcurv j m t ht z⟩
+    have hpa (j : ℕ) : Perelman.PhiAlmostNonnegative (S j) (Icc (-θ) 0)
+        (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi) :=
+      ObservedHistory.phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPullback
+        (H (f₂ (j + N))).toHistory (first j) (Fin.last (H (f₂ (j + N))).eventCount)
+        (hle j) (G (f₂ (j + N))) (L (f₂ (j + N)))
+        (riemannianClosedBallOf (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ _))
+          (L (f₂ (j + N))).metric) (x (f₂ (j + N))) (Rr + rr))
+        (gflow j) (hslabs j) (hlast j) hPhi.contDiff.continuous
+        (fun jj _ _ => hpinch (f₂ (j + N)) jj) (hpinchFinal (f₂ (j + N)))
+        (zero_lt_one.trans_le (hQ (f₂ (j + N)))) (hstart j) (Ψ j) (hΨ j) (S j)
+        (fun v _ => hmetric j v)
+    have hpinching : ∀ t ∈ Icc (-(θ / 2)) 0, ∀ᶠ j in atTop, ∀ z : V,
+        curvatureOperatorLowerBoundAt ((S j).base.metric t) z
+          (metricAlgebraicCurvatureTensorAt ((S j).base.metric t) z)
+          (Perelman.rescalePinchingFunction (Q (f₂ (j + N))) Phi
+            (metricScalarAt ((S j).base.metric t) z)) := by
+      intro t ht
+      exact Eventually.of_forall fun j z => hpa j t ⟨by linarith [ht.1], ht.2⟩ z
+    have hBconv' : ∀ eta : ℝ, 0 < eta → ∀ᶠ j in atTop,
+        ∀ y ∈ riemannianClosedBallOf (Hn (f₂ (j + N))) (xN (f₂ (j + N))) R,
+        ∀ v : TangentSpace ThreeModel y,
+          (1 - eta) * (Hn (f₂ (j + N))).inner y v v ≤
+            (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ (f₂ (j + N))))
+              (L (f₂ (j + N))).metric).inner (B (f₂ (j + N)) y)
+              (mfderiv ThreeModel ThreeModel (B (f₂ (j + N))) y v)
+              (mfderiv ThreeModel ThreeModel (B (f₂ (j + N))) y v) ∧
           (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ (f₂ (j + N))))
             (L (f₂ (j + N))).metric).inner (B (f₂ (j + N)) y)
             (mfderiv ThreeModel ThreeModel (B (f₂ (j + N))) y v)
-            (mfderiv ThreeModel ThreeModel (B (f₂ (j + N))) y v) ∧
-        (scaleMetric (Q (f₂ (j + N))) (zero_lt_one.trans_le (hQ (f₂ (j + N))))
-          (L (f₂ (j + N))).metric).inner (B (f₂ (j + N)) y)
-          (mfderiv ThreeModel ThreeModel (B (f₂ (j + N))) y v)
-          (mfderiv ThreeModel ThreeModel (B (f₂ (j + N))) y v) ≤
-            (1 + eta) * (Hn (f₂ (j + N))).inner y v v :=
-    fun eta heta => (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
-  obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
-    DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
-      F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith)
-      (fun t ht => ⟨by linarith [ht.1], ht.2⟩) (fun t ht => ⟨by linarith [ht.1], ht.2⟩)
-      hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
-      (hQlim.comp (hf₂.comp hsh).tendsto_atTop) hpinching
-      (fun j => Hn (f₂ (j + N))) (fun j => xN (f₂ (j + N))) (fun j => B (f₂ (j + N))) hR
-      (fun j => hBsource _) (fun j => hBbase _) (fun j => hcapture _) hBconv'
-  exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, by positivity, g, hgb,
-    hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
+            (mfderiv ThreeModel ThreeModel (B (f₂ (j + N))) y v) ≤
+              (1 + eta) * (Hn (f₂ (j + N))).inner y v v :=
+      fun eta heta => (hf₂.comp hsh).tendsto_atTop.eventually (hBconv eta heta)
+    obtain ⟨_, _, g, hgb, hsol, hnonneg, _, r, hr, hcpt, hcenter, hcap, hdist⟩ :=
+      DifferentialGeometry.PDE.RicciFlow.exists_nonnegative_local_flow_with_end_comparison
+        F₃ M₃ hcan₃ V hp (fun j => hsource j) S hS (a := -(θ / 2)) (b := 0) (by linarith)
+        (fun t ht => ⟨by linarith [ht.1], ht.2⟩) (fun t ht => ⟨by linarith [ht.1], ht.2⟩)
+        hterm hcurv' hPhi (fun j => Q (f₂ (j + N))) (fun j => zero_lt_one.trans_le (hQ _))
+        (hQlim.comp (hf₂.comp hsh).tendsto_atTop) hpinching
+        (fun j => Hn (f₂ (j + N))) (fun j => xN (f₂ (j + N))) (fun j => B (f₂ (j + N))) hR
+        (fun j => hBsource _) (fun j => hBbase _) (fun j => hcapture _) hBconv'
+    exact ⟨fun j => f₂ (j + N), hf₂.comp hsh, P₂, V, hp, hpath, θ / 2, by positivity, g, hgb,
+      hbase₂, hsol, hnonneg, _, hcenter, r, hr, hcpt, hcap, hdist⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

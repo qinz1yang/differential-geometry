@@ -509,68 +509,68 @@ theorem continuous_cuspHeight (j : Fin 3) : Continuous (fun z : ℍ => cuspHeigh
 theorem pantsFold_eventuallyEq (z₀ : ℍ) :
     ∀ᶠ z in 𝓝 z₀,
       pantsFold z = foldSign (foldChoice z₀) (foldCore ((foldChoice z₀ • z : ℍ) : ℂ)) := by
+  let w₀ := foldChoice z₀
   have hw₀ := foldChoice_mem z₀
   have hζ₀ := foldChoice_smul_mem z₀
-  have hc : Continuous (fun z : ℍ => foldChoice z₀ • z) := continuous_const_smul _
-  by_cases hint : ∀ i, 0 < wallSide i (foldChoice z₀ • z₀)
-  · have hev : ∀ᶠ z in 𝓝 z₀, ∀ i, 0 < wallSide i (foldChoice z₀ • z) := by
+  have hc : Continuous (fun z : ℍ => w₀ • z) := continuous_const_smul _
+  by_cases hint : ∀ i, 0 < wallSide i (w₀ • z₀)
+  · have hev : ∀ᶠ z in 𝓝 z₀, ∀ i, 0 < wallSide i (w₀ • z) := by
       rw [Filter.eventually_all]
       intro i
       exact ((continuous_wallSide i).comp hc).continuousAt.eventually (lt_mem_nhds (hint i))
-    filter_upwards [hev] with z hz
-    exact pantsFold_eq hw₀ ((mem_idealTriangle_iff _).2 fun i => (hz i).le)
-  · push Not at hint
-    obtain ⟨i, hi⟩ := hint
-    have hi0 : wallSide i (foldChoice z₀ • z₀) = 0 :=
-      le_antisymm hi ((mem_idealTriangle_iff _).1 hζ₀ i)
-    have hwall : foldChoice z₀ • z₀ ∈ wall i := (mem_wall_iff i _).2 hi0
-    have hother : ∀ j, j ≠ i → 0 < wallSide j (foldChoice z₀ • z₀) := fun j hj =>
+    exact hev.mono fun z hz =>
+      pantsFold_eq hw₀ ((mem_idealTriangle_iff _).2 fun i => (hz i).le)
+  · obtain ⟨i, hi⟩ := not_forall.mp hint
+    have hi0 : wallSide i (w₀ • z₀) = 0 :=
+      le_antisymm (le_of_not_gt hi) ((mem_idealTriangle_iff _).1 hζ₀ i)
+    have hwall : w₀ • z₀ ∈ wall i := (mem_wall_iff i _).2 hi0
+    have hother : ∀ j, j ≠ i → 0 < wallSide j (w₀ • z₀) := fun j hj =>
       pos_wallSide_of_mem_idealTriangle hζ₀
         fun hj' => Set.disjoint_left.1 (wall_disjoint hj) hj' hwall
-    have hfix : wallReflection i • foldChoice z₀ • z₀ = foldChoice z₀ • z₀ :=
+    have hfix : wallReflection i • w₀ • z₀ = w₀ • z₀ :=
       wallReflection_smul_of_mem_wall hwall
     have hnb := mem_wallNbhd_of_mem_wall hwall
-    have hc2 : Continuous (fun z : ℍ => wallReflection i • foldChoice z₀ • z) :=
+    have hc2 : Continuous (fun z : ℍ => wallReflection i • w₀ • z) :=
       (continuous_const_smul _).comp hc
-    have e1 : ∀ᶠ z in 𝓝 z₀, ∀ j, j ≠ i → 0 < wallSide j (foldChoice z₀ • z) := by
+    have e1 : ∀ᶠ z in 𝓝 z₀, ∀ j, j ≠ i → 0 < wallSide j (w₀ • z) := by
       rw [Filter.eventually_all]
       intro j
       by_cases hj : j = i
       · exact Filter.Eventually.of_forall fun z h => absurd hj h
       · exact (((continuous_wallSide j).comp hc).continuousAt.eventually
           (lt_mem_nhds (hother j hj))).mono fun z hz _ => hz
-    have e2 : ∀ᶠ z in 𝓝 z₀, ∀ j, j ≠ i → 0 < wallSide j (wallReflection i • foldChoice z₀ • z) := by
+    have e2 : ∀ᶠ z in 𝓝 z₀, ∀ j, j ≠ i → 0 < wallSide j (wallReflection i • w₀ • z) := by
       rw [Filter.eventually_all]
       intro j
       by_cases hj : j = i
       · exact Filter.Eventually.of_forall fun z h => absurd hj h
-      · have h0 : 0 < wallSide j (wallReflection i • foldChoice z₀ • z₀) := by
+      · have h0 : 0 < wallSide j (wallReflection i • w₀ • z₀) := by
           rw [hfix]
           exact hother j hj
         exact (((continuous_wallSide j).comp hc2).continuousAt.eventually
           (lt_mem_nhds h0)).mono fun z hz _ => hz
-    have e3 : ∀ᶠ z in 𝓝 z₀, foldChoice z₀ • z ∈ wallNbhd i := by
+    have e3 : ∀ᶠ z in 𝓝 z₀, w₀ • z ∈ wallNbhd i := by
       have h1 := (((continuous_cuspHeight i).comp hc).continuousAt.eventually
         (gt_mem_nhds hnb.1))
       have h2 := (((continuous_cuspHeight i).comp hc2).continuousAt.eventually
         (gt_mem_nhds (by rw [Function.comp_apply, hfix]; exact hnb.1)))
-      filter_upwards [h1, h2] with z hz1 hz2
-      exact ⟨hz1, hz2⟩
-    filter_upwards [e1, e2, e3] with z h1 h2 h3
-    by_cases hs : 0 ≤ wallSide i (foldChoice z₀ • z)
+      exact h1.and h2
+    refine (e1.and (e2.and e3)).mono ?_
+    rintro z ⟨h1, h2, h3⟩
+    by_cases hs : 0 ≤ wallSide i (w₀ • z)
     · refine pantsFold_eq hw₀ ((mem_idealTriangle_iff _).2 fun j => ?_)
       by_cases hj : j = i
       · rw [hj]
         exact hs
       · exact (h1 j hj).le
-    · push Not at hs
-      have hmem : wallReflection i • foldChoice z₀ • z ∈ idealTriangle := by
+    · have hs := lt_of_not_ge hs
+      have hmem : wallReflection i • w₀ • z ∈ idealTriangle := by
         refine (mem_idealTriangle_iff _).2 fun j => ?_
         by_cases hj : j = i
         · rw [hj]
           exact ((wallSide_wallReflection_smul_pos_iff i _).2 hs).le
         · exact (h2 j hj).le
-      have hw' : wallReflection i * foldChoice z₀ ∈ triangleGroup :=
+      have hw' : wallReflection i * w₀ ∈ triangleGroup :=
         mul_mem (wallReflection_mem_triangleGroup i) hw₀
       rw [pantsFold_eq hw' (by rw [mul_smul]; exact hmem), mul_smul, foldCore_wallReflection h3,
         foldSign_comm_mul_of_det_neg (by rw [val_det_wallReflection]; norm_num), foldSign_conj,

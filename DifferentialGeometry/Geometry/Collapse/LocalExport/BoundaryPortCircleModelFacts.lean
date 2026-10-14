@@ -70,33 +70,44 @@ theorem tcpPrunedModel_marker_fderiv_BPC (j : L.circle.finite_centres.toFinset)
     (hTG : ‖(ρ i)⁻¹ • y - tcpPrunedModel_BPC L Z i Ac cc A1 c1 Bτ cτ u‖ < eg) (h : ℝ²) :
     blockMarkerCLM (.inl j : CGPTag_BAUGP L Z)
       (fderiv ℝ (tcpPrunedModel_BPC L Z i Ac cc A1 c1 Bτ cτ) u h) = 0 := by
-  have hdiff : DifferentiableAt ℝ (tcpModelGraph_BAUGP L Z i (tcpListedTags_BAUGP L Z i)
-      (tcpListedEdges_BAUGP L i) Ac cc A1 c1 Bτ cτ) u :=
-    ((contDiff_tcpModelGraph_BAUGP _ _ _ _ _ _ _ _ _ _ _).differentiable (by simp)) _
-  have hnum := plateau_numbers_PLN le_rfl hs heg0 heg
-  unfold tcpPrunedModel_BPC at hTG ⊢
-  set Kp := blockRestrict (V := fun _ : CGPTag_BAUGP L Z => ℝ²)
-    (firstKeepTags_GAF5_BAUGP L Z (ρ i)) with hKp
-  rw [fderiv_comp _ Kp.differentiableAt hdiff, Kp.fderiv,
-    ContinuousLinearMap.comp_apply, blockMarkerCLM_apply, hKp, blockRestrict_apply]
+  let F : ℝ² → BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) :=
+    tcpModelGraph_BAUGP L Z i (tcpListedTags_BAUGP L Z i)
+      (tcpListedEdges_BAUGP L i) Ac cc A1 c1 Bτ cτ
+  let Kp : BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) →L[ℝ]
+      BlockSpace (fun _ : CGPTag_BAUGP L Z => ℝ²) :=
+    blockRestrict (V := fun _ : CGPTag_BAUGP L Z => ℝ²)
+      (firstKeepTags_GAF5_BAUGP L Z (ρ i))
+  have hdiff : DifferentiableAt ℝ F u :=
+    (contDiff_tcpModelGraph_BAUGP L Z i (tcpListedTags_BAUGP L Z i)
+      (tcpListedEdges_BAUGP L i) Ac cc A1 c1 Bτ cτ).differentiable (by simp) u
+  have hderiv : fderiv ℝ (tcpPrunedModel_BPC L Z i Ac cc A1 c1 Bτ cτ) u =
+      Kp.comp (fderiv ℝ F u) :=
+    (Kp.hasFDerivAt.comp u hdiff.hasFDerivAt).fderiv
+  rw [hderiv, ContinuousLinearMap.comp_apply, blockMarkerCLM_apply]
+  dsimp only [Kp]
+  rw [blockRestrict_apply]
   split_ifs with hkeep
   swap
   · rfl
   rw [← blockMarkerCLM_apply]
   refine tcpModelGraph_marker_fderiv_GAFS_BAUGP L Z i _ _ Ac cc A1 c1 Bτ cτ j u
     (fun hlist hji => ?_) h
-  have hmt : (⇑Kp ∘ tcpModelGraph_BAUGP L Z i
-        (tcpListedTags_BAUGP L Z i) (tcpListedEdges_BAUGP L i) Ac cc A1 c1 Bτ cτ) u (.inl j) =
+  have hmt : tcpPrunedModel_BPC L Z i Ac cc A1 c1 Bτ cτ u (.inl j) =
       scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump_LC87 : ℝ² → ℝ)
         (Ac (.inl j) u + cc (.inl j)) := by
-    simp only [Function.comp_apply, hKp, blockRestrict_apply, hkeep, ite_true]
+    change (Kp (F u)) (.inl j) = _
+    dsimp only [Kp]
+    simp only [blockRestrict_apply, hkeep, ite_true]
     change tcpModelComponent_BAUGP L Z i (tcpListedTags_BAUGP L Z i) (tcpListedEdges_BAUGP L i)
       Ac cc A1 c1 Bτ cτ (.inl j) u = _
     simp only [tcpModelComponent_BAUGP, hji, hlist, ite_true, ite_false]
-  have hcl := block_close_PLN (.inl j) hTG hy
+  have hnum := plateau_numbers_PLN le_rfl hs heg0 heg
+  have hcl := block_close_PLN (κ := CGPTag_BAUGP L Z) (V := fun _ => ℝ²)
+    (y := y) (m := tcpPrunedModel_BPC L Z i Ac cc A1 c1 Bτ cτ u)
+    (r := ρ i) (e := eg) (R := ρ j.1) (.inl j) (η := η) hTG hy
   rw [hmt] at hcl
-  exact scaledCutoffBlock_arg_lt_of_close_PLN (by linarith) hnum.1 hη hcl
-    (by simpa using hnum.2)
+  exact scaledCutoffBlock_arg_lt_of_close_PLN (div_pos (hρ j.1) (hρ i)) hnum.1 hη hcl
+    (by simpa only [mul_one] using hnum.2)
 
 open Classical in
 /-- An unlisted zero tag has a zero block in the pruned model. -/

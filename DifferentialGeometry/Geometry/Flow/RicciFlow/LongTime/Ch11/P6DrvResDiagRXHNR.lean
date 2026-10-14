@@ -462,24 +462,82 @@ theorem drvRX_HNO_of_HNR {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       Cs ≤ C1 → Cs ≤ C2 → Ctime₀ ≤ Ctime →
       DrvResE_RX_HSX_HNR F q records ε C1 C2 Ctime T₀ Qt →
       DrvResE_RX_HSX_HNO F q records ε C1 C2 Ctime T₀ Qt := by
-  obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε'
+  refine Exists.elim (RetainedCoreHistory.hnotK_seq_a0_HNF.{u} hε hε') ?_
+  intro Ct₀ hCsExists
+  refine Exists.elim hCsExists ?_
+  intro Cs hconstants
+  have hCt₀ := hconstants.1
+  have hCs := hconstants.2.1
+  have hall := hconstants.2.2
   refine ⟨Ct₀, Cs, hCt₀, hCs, ?_⟩
   intro P g F q records C1 C2 Ctime T₀ Qt hC1 hC2 hCt h
-  obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
-    hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one_HNF
-  have h' := h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
+  refine Exists.elim
+    (hall Ctime (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one_HNF) ?_
+  intro Cb hRnExists
+  refine Exists.elim hRnExists ?_
+  intro Rn0 hζExists
+  refine Exists.elim hζExists ?_
+  intro ζ0 hδExists
+  refine Exists.elim hδExists ?_
+  intro δ0 hmExists
+  refine Exists.elim hmExists ?_
+  intro m0 hparameters
+  have hCb := hparameters.1
+  have hRn0 := hparameters.2.1
+  have hζ0 := hparameters.2.2.1
+  refine And.elim ?_ hparameters.2.2.2
+  intro hδ0 hprod
+  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
+    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
+    hball hdistσ hev hlt
+  refine Exists.elim
+    (h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (Rn0 n) ((n : ℝ) + 1)) (fun n => min (δ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (m0 n) (n + 2)) (fun n => lt_min (hζ0 n) (by positivity))
     (fun n => lt_min (hδ0 n) (by positivity)) (fun n => min_le_right _ _)
     (fun n => min_le_right _ _) (fun n => le_max_right _ _) (fun n => le_max_right _ _)
-  intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
-    seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-    hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
-    hcurv, κU, phi, hκ, hphi, Q, a₀K, hHI, hδ, hb, hbA, hPhiA, hslab, hrest2⟩ :=
-    h' A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
+      A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
-      hball hdistσ hev hlt
+      hball hdistσ hev hlt) ?_
+  intro qK htime
+  refine Exists.elim htime ?_
+  intro T₀K hrecordExists
+  refine Exists.elim hrecordExists ?_
+  intro recK hrecords
+  have hsep := hrecords.1
+  have hT₀K := hrecords.2.1
+  have hcanK := hrecords.2.2.1
+  have hacc := hrecords.2.2.2.1
+  have hrad := hrecords.2.2.2.2.1
+  have hord := hrecords.2.2.2.2.2.1
+  have hJ := hrecords.2.2.2.2.2.2.1
+  refine Exists.elim hrecords.2.2.2.2.2.2.2 ?_
+  intro r₀ hwExists
+  refine Exists.elim hwExists ?_
+  intro w hvolume
+  have hr0 := hvolume.1
+  have hw := hvolume.2.1
+  have hvol := hvolume.2.2.1
+  refine Exists.elim hvolume.2.2.2 ?_
+  intro Phi hpinching
+  have hPhi := hpinching.1
+  have hcurv := hpinching.2.1
+  refine Exists.elim hpinching.2.2 ?_
+  intro κU hphiExists
+  refine Exists.elim hphiExists ?_
+  intro phi hnoncollapse
+  have hκ := hnoncollapse.1
+  have hphi := hnoncollapse.2.1
+  refine Exists.elim hnoncollapse.2.2 ?_
+  intro Q ha₀Exists
+  refine Exists.elim ha₀Exists ?_
+  intro a₀K hscales
+  have hHI := hscales.1
+  have hδ := hscales.2.1
+  have hb := hscales.2.2.1
+  have hbA := hscales.2.2.2.1
+  have hrest := hscales.2.2.2.2
+  have hslab := hrest.2.1
   have hQp : ∀ n : ℕ, 0 < max ((n : ℝ) + 1) (Q n) := fun n =>
     lt_of_lt_of_le (by positivity) (le_max_left _ _)
   have hslab' : ∀ n : ℕ, (K n).EventSlabsDerivative Ctime (max ((n : ℝ) + 1) (Q n))
@@ -491,7 +549,7 @@ theorem drvRX_HNO_of_HNR {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
     fun n i hi => (hδ n i hi).trans (min_le_right _ _),
     fun n i hi b => ((mul_le_mul_of_nonneg_right (le_max_left _ _)
       (le_of_lt (hQp n))).trans (hb n i hi b)),
-    Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hPhiA, hslab, hrest2⟩
+    Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hrest⟩
   intro j hjt htj yG hyG
   refine RetainedCoreHistory.hnot_prefix_of_hnotK_HNF (t := fun n => (σ n : ℝ))
     (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) (D := fun n => (n : ℝ) + 1) j recK yG (fun _ => le_rfl)

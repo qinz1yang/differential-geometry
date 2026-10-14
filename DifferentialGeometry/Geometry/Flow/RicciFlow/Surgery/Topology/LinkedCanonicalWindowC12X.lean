@@ -242,6 +242,32 @@ private theorem s10_window_inner_of_map_metric_eq
   cases hJ
   exact hinner
 
+private theorem hasLinkedCanonicalWindow_of_terminal_window_metric_congr_C12X
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    (S : E.PresentedStaticCap fixed D m ε b)
+    (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
+    (hG : E.incoming = G) (hL : HEq E.terminal L)
+    {x₀ : G.terminalRegularOpen} {δ : ℝ} {k : ℕ}
+    (d : normalizedDatum L.metric x₀ δ k)
+    (w : CanonicalStaticInsertionWitness d fixed.collarLength fixed.collar_pos D m ε)
+    (gRet : SmoothRiemannianMetric ThreeModel Q.Carrier)
+    (gWindow : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
+    (J : standardCapWindow D → Q.Carrier)
+    (hOutput : E.outputMetric = gRet) (hWindow : w.windowMetric = gWindow)
+    (hScale : S.neck.scale = metricScalarAt L.metric x₀)
+    (hMap : (S.window : standardCapWindow D → Q.Carrier) = J)
+    (hInner : ∀ x v z, gWindow.inner x v z = metricScalarAt L.metric x₀ *
+      gRet.inner (J x) (mfderiv ThreeModel ThreeModel J x v)
+        (mfderiv ThreeModel ThreeModel J x z))
+    (hMark : ∀ z : ThreeBall, ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
+      S.window x = S.inclusion (S.witness.cap z))
+    (hδS : δ ≤ S.delta) (hk : 2 * ⌊δ⁻¹⌋₊ ≤ k) : S.hasLinkedCanonicalWindow_C12X := by
+  have hmetric := s10_window_inner_of_map_metric_eq E.outputMetric gRet hOutput hScale
+    w.windowMetric gWindow hWindow S.window J hMap hInner
+  exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_terminal_window_C12X
+    S G L hG hL d w hScale hmetric hMark hδS hk
+
 /-- Sibling of the Horn producer's private `hasCanonicalWindow_of_finite_metric`: same hypotheses,
 plus an upgraded witness family `wU` (order `K b`, same window metric as `w b`), the order link
 `2 ⌊(c δ)⁻¹⌋₊ ≤ K` and `c δ ≤ S.delta`; conclusion: linked canonical windows. -/
@@ -314,8 +340,7 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
           ∀ b, (S b).hasLinkedCanonicalWindow_C12X := by
   let : LocallyPathConnectedSpace M :=
     originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
-  let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun j => (hf j).injective) hdisj
-  let Ret := finiteCapRetained transitionEnd_pos hδ f hf hdisj R
+  intro Q Ret Bidx
   let : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel
     finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
   let : IsManifold ThreeModel ∞ Q := finiteCapQuotient_isManifold
@@ -324,7 +349,6 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
   let : CompactSpace Q := finiteCapQuotient_compactSpace transitionEnd_pos hδ f hf hdisj
   let : CompactSpace Ret :=
     (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).1
-  dsimp only
   intro oRet G L E hG hL hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w K dU wU hwU hK
     hOutput e S hSδ hscale hwindow hcap b
   have hInner := finiteFullPreparedMetric_window_inner
@@ -336,10 +360,9 @@ theorem hasLinkedCanonicalWindow_of_finite_metric_C12X
   have hJ : ((S b).window : standardCapWindow D → Ret) =
       finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
         hδ f hf hdisj hs R c hc (e b) ∘ (w (e b)).window := funext (hwindow b)
-  have hmetric := s10_window_inner_of_map_metric_eq E.outputMetric _ hOutput (hscale b)
-    (wU (e b)).windowMetric (w (e b)).windowMetric (hwU (e b)) _ _ hJ hInner
-  exact MetricCutCapEvent.PresentedStaticCap.hasLinkedCanonicalWindow_of_terminal_window_C12X
-    (S b) G L hG hL (dU (e b)) (wU (e b)) (hscale b) hmetric (hcap b) (hSδ b) (hK (e b))
+  exact hasLinkedCanonicalWindow_of_terminal_window_metric_congr_C12X
+    (S b) G L hG hL (dU (e b)) (wU (e b)) _ (w (e b)).windowMetric _
+    hOutput (hwU (e b)) (hscale b) hJ hInner (hcap b) (hSδ b) (hK (e b))
 
 /-- Sibling of the Horn producer's private `hasCanonicalWindow_of_finite_metric_stage`
 (arbitrary oriented stage `P`), with the upgraded witness family and the link. -/

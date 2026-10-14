@@ -101,6 +101,13 @@ theorem hasDerivAt_heatParametrixCoefficientInCoordinates_zero_intrinsicGeodesic
   filter_upwards [inv_intrinsicGeodesic_eventuallyEq B hx] with t ht
   rw [ht]
 
+private theorem radialTransport_derivative_algebra (a b c d r : ℝ) (hr : r ≠ 0) :
+    a * r⁻¹ * b + r⁻¹ * (r * c - d * b) = (a - d) * (r⁻¹ * b) + c := by
+  calc
+    a * r⁻¹ * b + r⁻¹ * (r * c - d * b) =
+        (a - d) * (r⁻¹ * b) + (r⁻¹ * r) * c := by ring
+    _ = (a - d) * (r⁻¹ * b) + c := by rw [inv_mul_cancel₀ hr, one_mul]
+
 theorem hasDerivAt_heatParametrixCoefficientInCoordinates_succ_intrinsicGeodesic
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) {U : Set E}
@@ -159,8 +166,7 @@ theorem hasDerivAt_heatParametrixCoefficientInCoordinates_succ_intrinsicGeodesic
   simp only [one_smul, Q, smul_eq_mul, hxexp, ha]
   change _ * (Real.sqrt (J x))⁻¹ * radialIntegral k Q x +
     (Real.sqrt (J x))⁻¹ * (Real.sqrt (J x) * _ - _ * radialIntegral k Q x) = _
-  field_simp
-  ring
+  exact radialTransport_derivative_algebra _ _ _ _ _ hs
 
 theorem heatParametrixCoefficientInCoordinates_transport
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}

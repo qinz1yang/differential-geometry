@@ -34,6 +34,10 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
+private theorem radialProjection_square_cancel (x L : Real) (hL : L ≠ 0) :
+    (x / L ^ 2) ^ 2 * L ^ 2 = x ^ 2 / L ^ 2 := by
+  field_simp [hL]
+
 theorem branchHess_le_perpendicular_sq_of_minimizing
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -74,8 +78,7 @@ theorem branchHess_le_perpendicular_sq_of_minimizing
   have hVsq : g.inner q V V = L ^ 2 := by
     calc
       g.inner q V V = g.inner p v v := by
-        with_unfolding_all exact
-          intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
+        exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
       _ = L ^ 2 := by
         dsimp only [v]
         rw [gInner_smul_self (I := I) g p L u, hu, mul_one]
@@ -83,9 +86,8 @@ theorem branchHess_le_perpendicular_sq_of_minimizing
   let Z : TangentSpace I q := Y - a • V
   have hZperp : g.inner q V Z = 0 := by
     dsimp only [Z, a]
-    rw [map_sub, map_smul, smul_eq_mul, hVsq]
-    field_simp
-    ring
+    rw [map_sub, map_smul, smul_eq_mul, hVsq,
+      div_mul_cancel₀ _ (pow_ne_zero 2 hL.ne'), sub_self]
   have hsec' : ∀ t ∈ Set.Icc (0 : Real) L,
       ∀ W : TangentSpace I
           (intrinsicGeodesic (I := I) g hEnorm p u t),
@@ -115,13 +117,12 @@ theorem branchHess_le_perpendicular_sq_of_minimizing
       branchHess_symm (I := I) g hEnorm p v B hv hsrc Z V
   have hVZ : Hess V Z = 0 := hsymm.symm.trans hZV
   have hsrcv : (v : E) ∈ B.hom.source := by
-    with_unfolding_all exact hsrc
+    exact hsrc
   have hVV : Hess V V = 0 := by
     simpa only [Hess, q, γ, v, V] using
       branchHess_radial (I := I) B (u := v) hsrcv hv
   have hYdecomp : Y = Z + a • V := by
-    dsimp only [Z]
-    module
+    exact (sub_add_cancel Y (a • V)).symm
   have hHZaV : Hess Z (a • V) = 0 := by
     calc
       Hess Z (a • V) = a • Hess Z V := (Hess Z).map_smul a V
@@ -147,7 +148,7 @@ theorem branchHess_le_perpendicular_sq_of_minimizing
             (Hess (a • V) Z + Hess (a • V) (a • V)) :=
         hleft.trans
           (congrArg₂ (fun x y : Real => x + y) hrightZ hrightaV)
-      _ = Hess Z Z := by rw [hHZaV, hHaVZ, hHaVaV]; ring
+      _ = Hess Z Z := by rw [hHZaV, hHaVZ, hHaVaV, add_zero, add_zero, add_zero]
   have hZVinner : g.inner q Z V = 0 := by
     rw [g.symm q]
     exact hZperp
@@ -165,7 +166,8 @@ theorem branchHess_le_perpendicular_sq_of_minimizing
       g.inner q (a • V) (a • V) = a ^ 2 * g.inner q V V := by
     rw [ContinuousLinearMap.map_smul₂, ContinuousLinearMap.map_smul,
       smul_eq_mul]
-    ring
+    change a * (a * g.inner q V V) = a ^ 2 * g.inner q V V
+    rw [pow_two, mul_assoc]
   have hnorm :
       g.inner q Y Y = g.inner q Z Z + a ^ 2 * g.inner q V V := by
     rw [hYdecomp]
@@ -180,14 +182,13 @@ theorem branchHess_le_perpendicular_sq_of_minimizing
         hleft.trans
           (congrArg₂ (fun x y : Real => x + y) hrightZ hrightaV)
       _ = g.inner q Z Z + a ^ 2 * g.inner q V V := by
-        rw [hGZaV, hGaVZ, hGaVaV]
-        ring
+        rw [hGZaV, hGaVZ, hGaVaV, add_zero, zero_add]
   have hnorm_exact :
       g.inner q Z Z = g.inner q Y Y - (g.inner q V Y) ^ 2 / L ^ 2 := by
     rw [hnorm, hVsq]
     dsimp only [a]
-    field_simp [hL.ne']
-    ring
+    rw [radialProjection_square_cancel _ _ hL.ne']
+    exact (add_sub_cancel_right _ _).symm
   calc
     Hess Y Y = Hess Z Z := hHdecomp
     _ ≤ g.inner q Z Z / L := hZbound

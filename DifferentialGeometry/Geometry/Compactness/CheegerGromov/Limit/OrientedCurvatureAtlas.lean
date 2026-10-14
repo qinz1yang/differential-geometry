@@ -200,8 +200,11 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
              ⟨G.toRiemannianMetric⟩
             IsRiemannianManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) X)) := by
   classical
+  have hn0 : 0 < n := by omega
+  have hK1 : 1 ≤ K := by omega
+  have hK1' : (1 : ℕ∞ω) ≤ (K : ℕ∞ω) := by exact_mod_cast hK1
   let E := EuclideanSpace ℝ (Fin n)
-  let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (show n ≠ 0 by omega)⟩
+  let _ : NeZero (Module.finrank ℝ E) := ⟨by simpa [E] using (Nat.ne_of_gt hn0)⟩
   let _ : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
   let _ : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
   dsimp only
@@ -234,24 +237,24 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
   intro o hvol hcurv η L hη hL hsec
   obtain ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
     τ, g, ψ, hcover, b, hsign, hrest⟩ := hmain P hcomplete hconn
-      (fun i => orientedEuclideanNormalRotation (show 0 < n by omega) (P i).metric (o i)) hvol hcurv
+      (fun i => orientedEuclideanNormalRotation hn0 (P i).metric (o i)) hvol hcurv
       η L hη hL hsec
   have horient : ∀ (j : Option (ℕ × ℕ)) (i : ℕ),
       IsOrientedChart (o (φ (ν i))) (stdEuclideanOrientation n) (Φ j i) := by
     intro j i
     have hchart := (hrest.2.2.2.2.1 j).2.2.2.2.1 i
     exact isOrientedChart_of_eqOn_intrinsicFramedExp (P (φ (ν i))).metric _ (o (φ (ν i)))
-      (stdEuclideanOrientation n) (firstCoordinateReflection (show 0 < n by omega))
-      (det_firstCoordinateReflection_neg (show 0 < n by omega)) (z j i) (Φ j i)
-      (by linarith [ha (j.elim 0 Prod.fst)]) hchart.1 hchart.2.1
+      (stdEuclideanOrientation n) (firstCoordinateReflection hn0)
+      (det_firstCoordinateReflection_neg hn0) (z j i) (Φ j i)
+      (mul_pos (by norm_num) (ha (j.elim 0 Prod.fst))) hchart.1 hchart.2.1
   refine ⟨φ, X, m, hφ, hXp, hXc, hpc, hcc, p, hGH, hlen, hseg, ν, R, ε, F, hν, hR, hε, q, z, Φ,
     τ, g, ψ, hcover, b, hsign, horient, fun j d u hu => ?_, hrest⟩
   have hT := hrest.2.2.2.2.2.2.1 j d
   have hRev := hrest.2.2.2.2.2.2.1 d j
   have hT1 : ContDiffOn ℝ 1 ((ψ j).trans (ψ d).symm) ((ψ j).trans (ψ d).symm).source :=
-    hT.1.of_le (by exact_mod_cast (show 1 ≤ K by omega))
+    hT.1.of_le hK1'
   have hR1 : ContDiffOn ℝ 1 ((ψ d).trans (ψ j).symm) ((ψ d).trans (ψ j).symm).source :=
-    hRev.1.of_le (by exact_mod_cast (show 1 ≤ K by omega))
+    hRev.1.of_le hK1'
   have hTd : DifferentiableAt ℝ ((ψ j).trans (ψ d).symm) u :=
     (hT1.contDiffAt (((ψ j).trans (ψ d).symm).open_source.mem_nhds hu)).differentiableAt
       one_ne_zero
@@ -263,7 +266,7 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
   obtain ⟨hconvK, _, -, -, hev⟩ :=
     hT.2 {u} isCompact_singleton (Set.singleton_subset_iff.mpr hu)
   refine DifferentialGeometry.Analysis.det_fderiv_pos_of_mapCPConvergenceOn_at
-    (hconvK.mono_order (show 1 ≤ K by omega)) (Set.mem_singleton u) hTd hne ?_
+    (hconvK.mono_order hK1) (Set.mem_singleton u) hTd hne ?_
   filter_upwards [hev] with i hi
   have hui : u ∈ ((Φ j (τ i)).trans (Φ d (τ i)).symm).source := hi.1 (Set.mem_singleton u)
   exact ⟨Topology.Manifold.differentiableAt_symm_comp hui,

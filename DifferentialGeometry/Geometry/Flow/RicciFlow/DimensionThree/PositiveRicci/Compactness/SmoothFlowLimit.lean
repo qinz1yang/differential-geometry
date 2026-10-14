@@ -1455,22 +1455,7 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         (X.term (mc.subseq k)).sigmaCompact
       (X.term (mc.subseq k)).S.family.metric 0
   have hcanonRel := CanonicalMetricCompactness.metric_uniformly_equivalent (I := I) canon hsrc htgt
-  dsimp only at hcanonRel
   obtain ⟨Crel, hCrel, hrelZero⟩ := hcanonRel
-  have hsrcZero (k : Nat) :
-      targetReferenceMetricPullback (I := I) Phi gRefT k =
-        sourceMetric (I := I) Phi hsrc htgt k 0 := by
-    let : TopologicalSpace (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).topology
-    let : ChartedSpace H (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).charted
-    let : T2Space (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).t2
-    let : IsManifold I ∞ (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).smooth
-    let : SigmaCompactSpace (X.term (mc.subseq k)).M :=
-      (X.term (mc.subseq k)).sigmaCompact
-    rfl
   have hrel : ∀ k : Nat,
       letI : TopologicalSpace (SourceDomain (I := I) Phi k) :=
         sourceDomTop (I := I) Phi k
@@ -1485,12 +1470,10 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
         (sourceMetricRestriction (I := I) Phi mc.limit.metric k)
         (targetReferenceMetricPullback (I := I) Phi gRefT k) Crel := by
     intro k
-    rw [hsrcZero k]
-    exact hrelZero k
+    with_unfolding_all
+      exact hrelZero k
   have hinit := CanonicalMetricCompactness.metric_covariant_derivatives_bounded (I := I) canon hsrc htgt
-  dsimp only at hinit
   have hcp := CanonicalMetricCompactness.metric_converges_on_compact_sets (I := I) canon hsrc htgt
-  dsimp only at hcp
   obtain ⟨A, Bmax, hA, hBmax, hBmajor, hwindowRaw⟩ :=
     hamilton_win_equiv (I := I) h0omega P hD Q hsel hwindow hrm
   let B : Real → Real := fun t => metricEquivalenceFactor 1 A t 0
@@ -1520,29 +1503,11 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
     let : SigmaCompactSpace (X.term (mc.subseq k)).M :=
       (X.term (mc.subseq k)).sigmaCompact
     have hall := hwindowRaw (mc.subseq k)
-    have hmetric (t : Real) :
-        (X.term (mc.subseq k)).S.family.metric t =
-          (hamiltonRescaledSolution (I := I) P Q hsel
-            (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t := by
-      rfl
-    have hall' : MetricUniformEquivalentOnWindow (I := I) Set.univ
-        (-(hamiltonReferenceRadius ^ 2)) 0 (gRefT k)
-        (fun _ t => (X.term (mc.subseq k)).S.family.metric t) B := by
-      intro i t ht
-      rw [show gRefT k = (X.term (mc.subseq k)).S.family.metric 0 by rfl]
-      rw [hmetric 0]
-      change MetricUniformEquivalentOn (I := I) Set.univ
-        ((hamiltonRescaledSolution (I := I) P Q hsel
-          (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric 0)
-        ((X.term (mc.subseq k)).S.family.metric t) (B t)
-      rw [hmetric t]
-      with_unfolding_all
-        simpa only [B,
-          DifferentialGeometry.PDE.RicciFlow.SolutionOn.family_metric] using hall i t ht
     intro i t ht
-    refine ⟨(hall' i t ht).1, ?_⟩
+    refine ⟨(hall i t ht).1, ?_⟩
     intro x _hx v
-    exact (hall' i t ht).2 x (Set.mem_univ x) v
+    with_unfolding_all
+      exact (hall i t ht).2 x (Set.mem_univ x) v
   have hShiT : ∀ N : Nat, ∃ KShi : Real, 0 ≤ KShi ∧
       ∀ k : Nat,
         letI : TopologicalSpace (X.term (mc.subseq k)).M :=
@@ -1574,31 +1539,8 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
     let : SigmaCompactSpace (X.term (mc.subseq k)).M :=
       (X.term (mc.subseq k)).sigmaCompact
     intro s hs i t ht x _hx
-    have hmetric :
-        (X.term (mc.subseq k)).S.family.metric t =
-          (hamiltonRescaledSolution (I := I) P Q hsel
-            (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t := by
-      rfl
-    change Real.sqrt
-        (Tensor0SBundle.normSq0S (I := I)
-          ((X.term (mc.subseq k)).S.family.metric t) x (2 + s)
-          (ricCovTower (I := I) ((X.term (mc.subseq k)).S.family.metric t)
-            ((X.term (mc.subseq k)).S.family.metric t) s x)) ≤ KShi
-    rw [hmetric]
-    have hraw := hShiAll (mc.subseq k) s hs i t ht x (Set.mem_univ x)
     with_unfolding_all
-      change Real.sqrt
-          (Tensor0SBundle.normSq0S (I := I)
-            ((hamiltonRescaledSolution (I := I) P Q hsel
-              (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t)
-            x (2 + s)
-            (ricCovTower (I := I)
-              ((hamiltonRescaledSolution (I := I) P Q hsel
-                (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t)
-              ((hamiltonRescaledSolution (I := I) P Q hsel
-                (hamiltonStart (I := I) P Q hsel hwindow + mc.subseq k)).base.metric t)
-              s x)) ≤ KShi at hraw
-    exact hraw
+      exact hShiAll (mc.subseq k) s hs i t ht x (Set.mem_univ x)
   have hShiSource : ∀ N : Nat, ∃ KShi : Real, 0 ≤ KShi ∧
       ∀ k : Nat,
         letI : TopologicalSpace (SourceDomain (I := I) Phi k) :=
@@ -1682,13 +1624,8 @@ theorem exists_hamilton_smooth_flow_limit_subsequence
               sourceDomSmooth (I := I) Phi k
             (sourceMetric (I := I) Phi hsrc htgt k t).inner y v v := by
     intro k t ht y v
-    have href :
-        (sourceMetricRestriction (I := I) Phi mc.limit.metric k).inner y v v =
-          mc.limit.metric.inner (y : mc.limit.M) v v := by
-      rfl
-    rw [← href]
-    simpa only [cLow] using
-      ((hequivSource k t ht).2 y (Set.mem_univ y) v).1
+    with_unfolding_all
+      exact ((hequivSource k t ht).2 y (Set.mem_univ y) v).1
   have hcovTail :
       letI : TopologicalSpace mc.limit.M := mc.limit.topology
       letI : ChartedSpace H mc.limit.M := mc.limit.charted

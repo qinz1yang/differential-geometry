@@ -74,7 +74,7 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
       (Real.log (T * (-(⨅ v : {v : V O // v ≠ 0}, (A T O).rayleighQuotient v))) - 3) ≤
       S.scalar T O := by
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
+  let : NeZero (Module.finrank ℝ E) := ⟨by rw [hdimE]; decide⟩
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   obtain ⟨K, hK, hRic⟩ := exists_ricci_bound_on_distance_ball_on_compact
     S hS isCompact_Icc hslab hcomplete O 1
@@ -110,7 +110,7 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
       (fun s hs => hcomplete s ⟨hs.1, hs.2.trans ht.2⟩) x
     rw [hdimE] at h
     norm_num only [Nat.cast_ofNat] at h
-    linarith
+    linarith only [h]
   have hcut (t : ℝ) (ht : t ∈ Ioc 0 T) (x : M) :=
     distance_cutoff_lower_support_with_gradient_ratio S hS (hregular ht) ht.1
       (hcomplete t ⟨ht.1.le, ht.2⟩) O (show (0 : ℝ) < 1 by norm_num) hK
@@ -120,7 +120,8 @@ private theorem hamilton_ivey_of_complete_endomorphism_evolution
     simp only [χ, riemannianEDistOf_self, mul_zero]
     exact Analysis.CutoffProfile.evalue_one_of_le (by norm_num)
   rw [← htrace T ⟨hT.le, le_rfl⟩ O]
-  apply hamilton_ivey_inequality_of_compactly_supported_cutoff
+  exact hamilton_ivey_inequality_of_compactly_supported_cutoff
+    (I := I) (M := M) (F := F) (V := V)
     (flowG (I := I) S) cov hcov A (fun _ y => (0 : TangentSpace I y))
     (fun t ht => rfl) hdim
     (fun t ht x => by simpa only [flowG, map_zero, zero_apply, add_zero] using hPDE t ht x)
@@ -166,11 +167,12 @@ private theorem actual_curvature_operator_minimum {D : RealTimeInterval}
         ⟨metricRm04At (S.family.metric t) x,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ := by
   let : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-  exact traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotient
-    (I := I) (M := M) (E := E) (V := V) (S.family.metric t)
-    (RiemannianMetric.ofInnerProductSpace V) ι hmetric x hdim
-    ⟨metricRm04At (S.family.metric t) x,
-      metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩
+  as_aux_lemma =>
+    exact traceNormalizedCurvatureEndomorphism_metric_pullback_iInf_rayleighQuotient
+      (I := I) (M := M) (E := E) (V := V) (S.family.metric t)
+      (RiemannianMetric.ofInnerProductSpace V) ι hmetric x hdim
+      ⟨metricRm04At (S.family.metric t) x,
+        metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩
 
 private theorem hamilton_ivey_of_complete_fixed_inner_product
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -216,17 +218,19 @@ private theorem hamilton_ivey_of_complete_fixed_inner_product
       (show Icc 0 t ⊆ Icc 0 T from fun s hs => ⟨hs.1, hs.2.trans ht.2⟩)
   have htrace (t : ℝ) (ht : t ∈ Icc 0 T) (x : M) :
       LinearMap.trace ℝ (⋀[ℝ]^2 (V x)) (A t x).toLinearMap = S.scalar t x := by
-    rw [hAeq t ht x]
-    exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback (S.family.metric t)
-      (RiemannianMetric.ofInnerProductSpace V) (ι t) (hmetric t ht) x
-      ((VectorBundle.finrank_eq ℝ F V x).trans hdim)
+    as_aux_lemma =>
+      rw [hAeq t ht x]
+      exact trace_traceNormalizedCurvatureEndomorphism_metric_pullback (S.family.metric t)
+        (RiemannianMetric.ofInnerProductSpace V) (ι t) (hmetric t ht) x
+        ((VectorBundle.finrank_eq ℝ F V x).trans hdim)
   have hmin : (⨅ v : {v : ⋀[ℝ]^2 (V O) // v ≠ 0}, (A T O).rayleighQuotient v) =
       2 * leastCurvatureOperatorEigenvalueAt (I := I) (S.family.metric T) O
         ⟨metricRm04At (S.family.metric T) O,
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric T) O⟩ := by
-    rw [hAeq T ⟨hT.le, le_rfl⟩ O]
-    exact actual_curvature_operator_minimum (F := F) S T (ι T)
-      (hmetric T ⟨hT.le, le_rfl⟩) O ((VectorBundle.finrank_eq ℝ F V O).trans hdim)
+    as_aux_lemma =>
+      rw [hAeq T ⟨hT.le, le_rfl⟩ O]
+      exact actual_curvature_operator_minimum (F := F) S T (ι T)
+        (hmetric T ⟨hT.le, le_rfl⟩) O ((VectorBundle.finrank_eq ℝ F V O).trans hdim)
   let _ : ∀ t, ContMDiffCovariantDerivative (cov t) ∞ := hsmooth
   have hdimext (x : M) : Module.finrank ℝ (⋀[ℝ]^2 (V x)) = 3 := by
     rw [exteriorPower.finrank_eq, VectorBundle.finrank_eq ℝ F V x, hdim]

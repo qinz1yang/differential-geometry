@@ -120,25 +120,42 @@ theorem exists_uniform_collar_of_strict_point_directions_finite {r : ℕ∞} (hr
     (continuousOn_finiteInner_of_bundle (g := G) (b := id) hV hV).mono hKO
   obtain ⟨Cb, hCb⟩ := hK.bddAbove_image hnormK
   set B : ℝ := max Cb 0 + 1 with hBdef
-  have hB1 : 1 ≤ B := by simp only [hBdef]; linarith [le_max_right Cb 0]
+  have hB1 : 1 ≤ B := by
+    rw [hBdef]
+    exact le_add_of_nonneg_left (le_max_right Cb 0)
   have hproj := FiberBundle.continuous_proj E (TangentSpace I : N → Type _)
   have hmargin : ∃ α : ℝ, 0 < α ∧ ∃ δ' : ℝ, 0 < δ' ∧ δ' < δ ∧
       ∀ q ∈ cthickening δ' C₀, ∀ v ∈ G.finiteMinimizingDirectionsTo {n} q,
         G.inner q (V q) v ≤ -(2 * α) := by
     by_contra hcon
-    push Not at hcon
     have hseq : ∀ k : ℕ, ∃ q ∈ cthickening (δ / ((k : ℝ) + 2)) C₀,
         ∃ v ∈ G.finiteMinimizingDirectionsTo {n} q,
           -(2 * (1 / ((k : ℝ) + 1))) < G.inner q (V q) v := by
       intro k
       have hk2 : (1 : ℝ) < (k : ℝ) + 2 := by
-        have := Nat.cast_nonneg (α := ℝ) k
-        linarith
-      exact hcon (1 / ((k : ℝ) + 1)) (by positivity) (δ / ((k : ℝ) + 2)) (by positivity)
-        (div_lt_self hδ hk2)
-    choose q hq v hv hlt using hseq
+        exact lt_of_lt_of_le (by norm_num : (1 : ℝ) < 2)
+          (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k))
+      by_contra hk
+      apply hcon
+      refine ⟨1 / ((k : ℝ) + 1),
+        one_div_pos.mpr (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) zero_lt_one),
+        δ / ((k : ℝ) + 2), div_pos hδ (zero_lt_one.trans hk2),
+        div_lt_self hδ hk2, ?_⟩
+      intro q hq v hv
+      by_contra hbad
+      exact hk ⟨q, hq, v, hv, lt_of_not_ge hbad⟩
+    obtain ⟨q, hqv⟩ := Classical.axiomOfChoice hseq
+    have hq : ∀ k : ℕ, q k ∈ cthickening (δ / ((k : ℝ) + 2)) C₀ :=
+      fun k => (hqv k).1
+    obtain ⟨v, hvlt⟩ := Classical.axiomOfChoice (fun k : ℕ => (hqv k).2)
+    have hv : ∀ k : ℕ, v k ∈ G.finiteMinimizingDirectionsTo {n} (q k) :=
+      fun k => (hvlt k).1
+    have hlt : ∀ k : ℕ, -(2 * (1 / ((k : ℝ) + 1))) < G.inner (q k) (V (q k)) (v k) :=
+      fun k => (hvlt k).2
     have hqK : ∀ k, q k ∈ cthickening δ C₀ := fun k =>
-      cthickening_mono (div_le_self hδ.le (by have := Nat.cast_nonneg (α := ℝ) k; linarith)) C₀
+      cthickening_mono (div_le_self hδ.le
+        ((by norm_num : (1 : ℝ) ≤ 2).trans
+          (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) k)))) C₀
         (hq k)
     obtain ⟨p, -, -, φ, hφ, hlim⟩ :=
       exists_subseq_tendsto_unit_finite G hK q hqK v (fun k => (hv k).1)
@@ -178,12 +195,18 @@ theorem exists_uniform_collar_of_strict_point_directions_finite {r : ℕ∞} (hr
   have hclU : closure (thickening δ' C₀) ⊆ cthickening δ' C₀ :=
     closure_thickening_subset_cthickening δ' C₀
   have hδ'K : cthickening δ' C₀ ⊆ cthickening δ C₀ := cthickening_mono hδ'δ.le C₀
-  refine ⟨α, B, hα, by linarith, thickening δ' C₀, isOpen_thickening,
+  refine ⟨α, B, hα, zero_lt_one.trans_le hB1, thickening δ' C₀, isOpen_thickening,
     self_subset_thickening hδ' C₀, hK.of_isClosed_subset isClosed_closure (hclU.trans hδ'K),
     fun q hq => hδW (hδ'K (hclU hq)), fun q hq => ⟨?_, hmarg q (hclU hq)⟩⟩
   have hle : G.inner q (V q) (V q) ≤ Cb := hCb ⟨q, hδ'K (hclU hq), rfl⟩
-  have hCB : Cb < B := by simp only [hBdef]; linarith [le_max_left Cb 0]
-  nlinarith
+  have hCB : Cb < B := by
+    calc
+      Cb ≤ max Cb 0 := le_max_left _ _
+      _ < max Cb 0 + 1 := lt_add_of_pos_right _ zero_lt_one
+      _ = B := hBdef.symm
+  exact hle.trans (hCB.le.trans (by
+    simpa only [pow_two, mul_one] using
+      mul_le_mul_of_nonneg_left hB1 (zero_le_one.trans hB1)))
 
 /-- **LC49′ in LC51's shape.** For a compact model core `D` with `B̄(n, 1/2) ⊆ int D` and
 `D ⊆ B(n, 2)`, strict negativity on `∂D` gives the collar around `∂D` inside `B(n, 3) ∖ {n}`. -/

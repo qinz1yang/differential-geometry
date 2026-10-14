@@ -507,7 +507,7 @@ theorem hstopE_tower_P6JW2 :
   refine ⟨ε₀, hε₀, ?_⟩
   intro P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT hdeep T r hT hr
   rcases le_or_gt (2 * (Ctime : ℝ) * max (max (Cball r) 4) 1 * T) 1 with hs | hd
-  · exact hS hC2 hDm hacc hm hδlim hfamT hballT T r hT hr hs
+  · exact @hS P g F ε C1 C2 Ctime Cball qp hC2 hDm hacc hm hδlim hfamT hballT T r hT hr hs
   · exact hdeep T r hT hr hd
 
 /-- **G1（`_P6JW2`，PROVISIONAL：`hfamT` + `hballT` + 合同 + `hdeep`）**：FOOT3 G3

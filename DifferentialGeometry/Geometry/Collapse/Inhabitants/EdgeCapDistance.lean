@@ -124,6 +124,17 @@ theorem capProduct_axis_infDist (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
     rw [hmetric] at h
     exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp h
 
+private theorem capHeight_axis_error_scalar (ε r n : ℝ) (hε : 0 ≤ ε)
+    (hr : 0 ≤ r) (hn : 0 ≤ n) (hsq : r ^ 2 = 1 + n ^ 2)
+    (hlo : ε * n ≤ ε * r) : |ε * r - ε * n| ≤ ε := by
+  have hs : r ≤ n + 1 := by
+    nlinarith only [hsq, hr, hn]
+  have hu := mul_le_mul_of_nonneg_left hs hε
+  rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
+  calc
+    ε * r - ε * n ≤ ε * (n + 1) - ε * n := sub_le_sub_right hu _
+    _ = ε := by rw [mul_add, mul_one, add_sub_cancel_left]
+
 theorem capHeight_axis_error (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
     let capMetric := inducedMetricSpace (capProductMetric ε hε)
     let _capUniform := capMetric.toUniformSpace
@@ -138,15 +149,9 @@ theorem capHeight_axis_error (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
   have hd := capProduct_axis_infDist ε hε p
   change Metric.infDist p capProductAxis = ε * ‖p.2‖ at hd
   rw [hd]
-  have hlo := capHeight_norm_le ε hε p.2
-  have hs : smoothRadius p.2 ≤ ‖p.2‖ + 1 := by
-    have he : smoothRadius p.2 ^ 2 = 1 + ‖p.2‖ ^ 2 := Real.sq_sqrt (by positivity)
-    have hf : 0 ≤ smoothRadius p.2 := Real.sqrt_nonneg _
-    nlinarith [norm_nonneg p.2]
-  have hu := mul_le_mul_of_nonneg_left hs hε.le
-  change capHeight ε p.2 ≤ ε * (‖p.2‖ + 1) at hu
-  rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
-  nlinarith
+  exact capHeight_axis_error_scalar ε (smoothRadius p.2) ‖p.2‖ hε.le
+    (Real.sqrt_nonneg _) (norm_nonneg p.2) (Real.sq_sqrt (by positivity))
+    (capHeight_norm_le ε hε p.2)
 
 def capProduct_toThree_Isometry (ε : ℝ) (hε : 0 < ε) :
     let threeMetric := inducedMetricSpace (capThreeMetric ε hε)

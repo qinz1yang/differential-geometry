@@ -346,7 +346,7 @@ theorem riemannNorm_terminal_le_of_incoming_terminal_scalar_le_on_time_window
   have hQ : 0 < Q := hq.trans_le hqQ
   have hΔ : 0 ≤ s - H.time j.succ :=
     sub_nonneg.mpr ((H.time_strictMono.monotone hl).trans G.lt.le)
-  have hsmall : 4 * C * (s - H.time j.succ) * Q < 1 := by nlinarith [C.coe_nonneg]
+  have hsmall : 4 * C * (s - H.time j.succ) * Q < 1 := by nlinarith only [htime]
   have hnear : ∀ᶠ t in 𝓝[<] H.time j.succ, 4 * C * (s - t) * Q ≤ 1 := by
     have hh : ContinuousAt (fun t : ℝ => 4 * C * (s - t) * Q) (H.time j.succ) := by fun_prop
     exact (hh.eventually_lt_const hsmall).filter_mono nhdsWithin_le_nhds |>.mono fun _ h => h.le
@@ -411,6 +411,39 @@ private local instance (K : Set G.terminalRegularOpen) :
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
+private theorem backwardSurvivorIncomingFootprint_riemannNormSq_final
+    (K : Set G.terminalRegularOpen) (t : ℝ)
+    (z : H.backwardSurvivorIncomingFootprint first last hle G K) :
+    normSq0S ((H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
+      (H.backwardSurvivorIncomingFootprint first last hle G K)) z 4
+      (metricRm04At ((H.backwardSurvivorIncomingMetric first last hle G L t).restrictOpen
+        (H.backwardSurvivorIncomingFootprint first last hle G K)) z) =
+      normSq0S (L.extendedMetric t) (H.backwardSurvivorIncomingFootprintMap first last hle G K z) 4
+        (metricRm04At (L.extendedMetric t) (H.backwardSurvivorIncomingFootprintMap first last hle G K z)) := by
+  rw [Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+  change normSq0S (localPullMetric _ _ _) _ 4 (metricRm04At (localPullMetric _ _ _) _) = _
+  rw [normSq0S_metricRm04At_localPullMetric]
+  rfl
+
+private theorem backwardSurvivorIncomingFootprint_riemannNormSq_slab
+    (K : Set G.terminalRegularOpen) (j : Fin H.eventCount)
+    (hf : first ≤ j.castSucc) (hl : j.succ ≤ last) (t : ℝ)
+    (z : H.backwardSurvivorIncomingFootprint first last hle G K) :
+    normSq0S (((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
+      (H.backwardSurvivorIncomingDomain first last hle G)).restrictOpen
+        (H.backwardSurvivorIncomingFootprint first last hle G K)) z 4
+      (metricRm04At (((H.backwardSurvivorSlabMetric first last hle j hf hl t).restrictOpen
+        (H.backwardSurvivorIncomingDomain first last hle G)).restrictOpen
+          (H.backwardSurvivorIncomingFootprint first last hle G K)) z) =
+      normSq0S ((H.event j).terminal.extendedMetric t)
+        (H.backwardSurvivorTerminalMap first last hle j hf hl z.val.val) 4
+        (metricRm04At ((H.event j).terminal.extendedMetric t)
+          (H.backwardSurvivorTerminalMap first last hle j hf hl z.val.val)) := by
+  rw [Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen,
+    Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
+  change normSq0S (localPullMetric _ _ _) _ 4 (metricRm04At (localPullMetric _ _ _) _) = _
+  rw [normSq0S_metricRm04At_localPullMetric]
+
 theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_on_time_window
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (K : Set G.terminalRegularOpen) {c : ℝ} (hcs : c < s)
@@ -462,41 +495,39 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_on_time_window
   · intro t ht z
     let x := H.backwardSurvivorIncomingFootprintMap first last hle G K z
     have hx : x ∈ K := interior_subset z.property
-    have htime6 : 6 * C * (s - t) * Q ≤ 1 := by
-      apply le_trans _ htime
-      exact mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left (sub_le_sub_left ht.1 _) (by positivity)) hQ.le
-    have htime4 : 4 * C * (s - t) * Q ≤ 1 := by
-      nlinarith [C.coe_nonneg]
-    have hb : Real.sqrt (normSq0S (gflow t) z 4 (metricRm04At (gflow t) z)) ≤
-        4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
-      by_cases hlastt : H.time last ≤ t
-      · rw [hlast t ⟨hlastt, ht.2⟩, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
-        change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4 (metricRm04At (localPullMetric _ _ _) _)) ≤ _
-        rw [normSq0S_metricRm04At_localPullMetric]
-        exact incoming_extended_riemannNorm_le_of_terminal_scalar_le_on_time_window G L x hcs hq hqQ
-          (hfinal x hx) (hscalar x hx) hPhi hpinchFinal ⟨hlastt, ht.2⟩ ht.1 htime4
-      · obtain ⟨j, hf, hl, htj⟩ := H.exists_old_stage_at_time first last (hc.trans ht.1) (lt_of_not_ge hlastt)
-        rw [hslabs j hf hl t htj, Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen,
+    have htime6 : 6 * C * (s - t) * Q ≤ 1 :=
+      (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (sub_le_sub_left ht.1 s)
+          (mul_nonneg (by norm_num) C.coe_nonneg)) hQ.le).trans htime
+    have htime4 : 4 * C * (s - t) * Q ≤ 1 :=
+      (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right (by norm_num : (4 : ℝ) ≤ 6) C.coe_nonneg)
+          (sub_nonneg.mpr ht.2)) hQ.le).trans htime6
+    refine (Real.sqrt_le_iff.mp ?_).2
+    by_cases hlastt : H.time last ≤ t
+    · rw [hlast t ⟨hlastt, ht.2⟩,
+        H.backwardSurvivorIncomingFootprint_riemannNormSq_final first last hle G L K t z]
+      exact incoming_extended_riemannNorm_le_of_terminal_scalar_le_on_time_window G L x hcs hq hqQ
+        (hfinal x hx) (hscalar x hx) hPhi hpinchFinal ⟨hlastt, ht.2⟩ ht.1 htime4
+    · obtain ⟨j, hf, hl, htj⟩ := H.exists_old_stage_at_time first last (hc.trans ht.1) (lt_of_not_ge hlastt)
+      rw [hslabs j hf hl t htj,
+        H.backwardSurvivorIncomingFootprint_riemannNormSq_slab first last hle G K j hf hl t z]
+      let A : BackwardPointTrace H first last hle x.val := Classical.choice z.val.val.property
+      let y := H.backwardSurvivorTerminalMap first last hle j hf hl z.val.val
+      have hy : y.val = A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl) :=
+        H.backwardSurvivorMap_eq_point first last hle j.castSucc hf
+          (j.castSucc_lt_succ.le.trans hl) z.val.val A
+      rcases lt_or_eq_of_le htj.2 with htjs | heq
+      · rw [(H.event j).terminal.extendedMetric_before htjs,
           Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
-        change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4 (metricRm04At (localPullMetric _ _ _) _)) ≤ _
-        rw [normSq0S_metricRm04At_localPullMetric]
-        let A : BackwardPointTrace H first last hle x.val := Classical.choice z.val.val.property
-        let y := H.backwardSurvivorTerminalMap first last hle j hf hl z.val.val
-        have hy : y.val = A.point j.castSucc hf (j.castSucc_lt_succ.le.trans hl) :=
-          H.backwardSurvivorMap_eq_point first last hle j.castSucc hf
-            (j.castSucc_lt_succ.le.trans hl) z.val.val A
-        rcases lt_or_eq_of_le htj.2 with htjs | heq
-        · rw [(H.event j).terminal.extendedMetric_before htjs,
-            Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen]
-          rw [hy]
-          exact A.riemannNorm_le_of_incoming_terminal_scalar_le_on_time_window G L hinit x hq hqQ hbound
-            (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl ⟨htj.1, htjs⟩ ht.1 htime4
-        · subst t
-          rw [(H.event j).terminal.extendedMetric_terminal]
-          exact A.riemannNorm_terminal_le_of_incoming_terminal_scalar_le_on_time_window G L hinit x hq hqQ hbound
-            (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl y hy (hcrossTime j hf hl) htime6
-    exact (Real.sqrt_le_iff.mp hb).2
+        rw [hy]
+        exact A.riemannNorm_le_of_incoming_terminal_scalar_le_on_time_window G L hinit x hq hqQ hbound
+          (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl ⟨htj.1, htjs⟩ ht.1 htime4
+      · subst t
+        rw [(H.event j).terminal.extendedMetric_terminal]
+        exact A.riemannNorm_terminal_le_of_incoming_terminal_scalar_le_on_time_window G L hinit x hq hqQ hbound
+          (hfinal x hx) (hscalar x hx) hPhi hpinch j hf hl y hy (hcrossTime j hf hl) htime6
 
 
 end ObservedHistory

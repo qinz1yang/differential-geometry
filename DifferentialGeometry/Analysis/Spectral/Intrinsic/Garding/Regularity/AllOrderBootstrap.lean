@@ -261,7 +261,7 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
                   rw [Real.sqrt_mul hCg]
             _ ≤ Real.sqrt Cg * (nLapS + nS) := by
                   apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
-                  rw [← Real.sqrt_sq (by positivity : (0:ℝ) ≤ nLapS + nS)]
+                  rw [← Real.sqrt_sq (add_nonneg hnLapS_nn hnS_nn)]
                   apply Real.sqrt_le_sqrt
                   nlinarith only [mul_nonneg hnLapS_nn hnS_nn]
         have hΔS_eq : rawTensorConnLapSmooth (I := I) g 0 (2 + m) S =
@@ -328,7 +328,8 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
               ∑ i ∈ Finset.Ico 1 ((m + 1) / 2 + 2),
                 ‖rawTensorConnLapIter (I := I) g 0 2 i U‖ := by
             rw [Finset.sum_Ico_eq_sum_range]
-            apply Finset.sum_congr (by norm_num) (fun i _ => by ring_nf)
+            apply Finset.sum_congr (by norm_num) (fun i _ => by
+              simp only [Nat.add_comm])
           rw [hshift]
           apply Finset.sum_le_sum_of_subset_of_nonneg
           · intro x hx
@@ -346,8 +347,6 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
             rw [Finset.mem_range] at hx ⊢
             rw [hRfull_def]; omega
           · intro j _ _; exact norm_nonneg _
-        have hSlow_nn : 0 ≤ ∑ i ∈ Finset.range (m + 2), ‖iteratedCovGrad g 0 2 i U‖ :=
-          Finset.sum_nonneg (fun i _ => norm_nonneg _)
         have hnLapS_le :
             nLapS ≤ B m * Sfull
               + Cc * ∑ i ∈ Finset.range (m + 2), ‖iteratedCovGrad g 0 2 i U‖ := by
@@ -363,7 +362,7 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
             _ ≤ B m * Sfull
                   + Cc * ∑ i ∈ Finset.range (m + 2), ‖iteratedCovGrad g 0 2 i U‖ := by
                 have hb := mul_le_mul_of_nonneg_left hbase_le_full (hB_nn m)
-                linarith [hb]
+                exact add_le_add hb le_rfl
         have hSlow_le :
             ∑ i ∈ Finset.range (m + 2), ‖iteratedCovGrad g 0 2 i U‖ ≤
               (∑ i ∈ Finset.range (m + 2), B i) * Sfull := by
@@ -396,13 +395,14 @@ private lemma gradOrder_l2Norm_le_lapIter_sum
                 (B m * Sfull + Cc * ((∑ i ∈ Finset.range (m + 2), B i) * Sfull)) +
                   B m * Sfull := add_le_add h1 hnS_le
             _ = (B m + Cc * (∑ i ∈ Finset.range (m + 2), B i) + B m) * Sfull := by
-              ring
+              rw [add_mul, add_mul, mul_assoc]
         have hfinal : nHess ≤ B (m + 2) * Sfull := by
           have hstep := hBstep m
           calc nHess ≤ sg * (nLapS + nS) := hgard_fp
             _ ≤ sg * ((B m + Cc * (∑ i ∈ Finset.range (m + 2), B i) + B m) * Sfull) := by
                 exact mul_le_mul_of_nonneg_left hcombine hsg_nn
-            _ = (sg * (B m + Cc * (∑ i ∈ Finset.range (m + 2), B i) + B m)) * Sfull := by ring
+            _ = (sg * (B m + Cc * (∑ i ∈ Finset.range (m + 2), B i) + B m)) * Sfull :=
+                (mul_assoc sg _ Sfull).symm
             _ ≤ B (m + 2) * Sfull := by
                 have hle : sg * (B m + Cc * (∑ i ∈ Finset.range (m + 2), B i) + B m) ≤
                     B (m + 2) :=

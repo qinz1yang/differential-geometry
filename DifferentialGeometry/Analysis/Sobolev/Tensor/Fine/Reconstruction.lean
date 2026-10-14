@@ -603,43 +603,14 @@ theorem fineTerm_joint
   refine ⟨K_cross * K_mul, mul_pos hK_cross hK_mul, ?_⟩
   intro v hv hv_support
   have hv_mul := hmul hv
-  have hprod_support :
-      tsupport (fun y => fineCoeffE (I := I) (M := M)
-          rFine hr r s z α P Q y * v y) ⊆
-        (fun x : M => toEuclidean (E := E)
-          (extChartAt I
-            (canonicalFlatBase (I := I) (M := M) rFine hr z) x)) ''
-          tsupport
-            (((canonicalFlatChi (I := I) (M := M) rFine hr z :
-              C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
+  have hprod_support :=
     (tsupport_mul_subset_right
       (f := fineCoeffE (I := I) (M := M)
         rFine hr r s z α P Q) (g := v)).trans hv_support
   have hout := hcross hv_mul.1 hprod_support
-  refine ⟨hout.1, ?_⟩
-  calc
-    iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-        (fineSecTerm (I := I) (M := M)
-          rFine hr r s z α P Q v)
-        (chartTargetEuclid (I := I) (M := M) α) ≤
-      ENNReal.ofReal K_cross *
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-          (fun y => fineCoeffE (I := I) (M := M)
-            rFine hr r s z α P Q y * v y)
-          (chartTargetEuclid (I := I) (M := M)
-            (canonicalFlatBase (I := I) (M := M) rFine hr z)) := hout.2
-    _ ≤ ENNReal.ofReal K_cross *
-        (ENNReal.ofReal K_mul *
-          iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p v
-            (chartTargetEuclid (I := I) (M := M)
-              (canonicalFlatBase (I := I) (M := M) rFine hr z))) :=
-      mul_le_mul_right hv_mul.2 _
-    _ = ENNReal.ofReal (K_cross * K_mul) *
-        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p v
-          (chartTargetEuclid (I := I) (M := M)
-            (canonicalFlatBase (I := I) (M := M) rFine hr z)) := by
-      rw [ENNReal.ofReal_mul hK_cross.le]
-      simp only [mul_assoc]
+  refine ⟨hout.1, hout.2.trans ?_⟩
+  rw [ENNReal.ofReal_mul hK_cross.le, mul_assoc]
+  exact mul_le_mul_right hv_mul.2 _
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem fineCoeffEq

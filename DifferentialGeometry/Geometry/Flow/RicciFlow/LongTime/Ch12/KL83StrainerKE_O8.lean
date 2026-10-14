@@ -198,13 +198,16 @@ theorem ke_O8
     U U' V hU hU' hV hUA hUB)
   have h6 := abs_le.mp (opp_sum_le_O8 g hEnorm o hpacket hWo hao hbo hsec hbounds ha₀ hδ hδ1 hy j
     P Q Wv hP hQ hWv hPA hQB)
-  have m5a : t * (g.inner x U V + g.inner x U' V) ≥ -(t * δ) := by nlinarith [h5.1]
-  have m6a : t * (g.inner y P Wv + g.inner y Q Wv) ≥ -(t * δ) := by nlinarith [h6.1]
+  have m5a : t * (g.inner x U V + g.inner x U' V) ≥ -(t * δ) := by
+    simpa only [mul_neg] using mul_le_mul_of_nonneg_left h5.1 ht0
+  have m6a : t * (g.inner y P Wv + g.inner y Q Wv) ≥ -(t * δ) := by
+    simpa only [mul_neg] using mul_le_mul_of_nonneg_left h6.1 ht0
   have hKt : 0 ≤ K * t ^ 2 := by positivity
+  have hδt : 0 ≤ δ * t := mul_nonneg hδ.le ht0
   rw [abs_le]
   constructor
-  · nlinarith
-  · nlinarith
+  · linarith only [h2, h3, h4, m5a, m6a]
+  · linarith only [h1, hKt, hδt]
 
 end Packet
 

@@ -356,13 +356,15 @@ theorem sectionalThree_volume_lower_at_modified_scale
       _ ≤ (u ^ 3 * modelVolume (-1) 3 1) * (ballVolume g p (ρ / 2)).toReal :=
         hcross
       _ ≤ _ := by
-        nlinarith only [mul_le_mul_of_nonneg_left hmono (mul_pos (pow_pos hu 3) hM).le]
+        simpa only [mul_assoc] using
+          mul_le_mul_of_nonneg_left hmono (mul_pos (pow_pos hu 3) hM).le
   have hcancel := (mul_le_mul_iff_right₀ (pow_pos hu 3)).mp hstep
   rw [sectionalThree_model_hyperbolic_integral] at hcancel
   refine ⟨div_pos hw (mul_pos (by norm_num) hI), ?_⟩
   apply (div_le_div_iff₀ (mul_pos (by norm_num) hI) (pow_pos hρ 3)).mpr
   apply (mul_le_mul_iff_left₀ (euclideanUnitBallVolume_pos 3)).mp
-  nlinarith only [hcancel]
+  convert mul_le_mul_of_nonneg_right hcancel (show (0 : ℝ) ≤ 8 by norm_num) using 1 <;>
+    ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]

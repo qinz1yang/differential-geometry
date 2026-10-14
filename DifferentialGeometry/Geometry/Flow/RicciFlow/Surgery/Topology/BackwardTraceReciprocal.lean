@@ -66,7 +66,7 @@ theorem inv_max_scalar_sub_endpoint_le
           (A.point i.succ i.castSucc_lt_succ.le hl)))⁻¹)
         ((max q (metricScalarAt (H.initialMetric last) endpoint))⁻¹)
       dsimp only [B, restrictFirst] at htail
-      nlinarith
+      linarith only [htri, hstep, htail]
 
 theorem scalar_le_two_mul_of_time_sub_le
     (last first : Fin (H.eventCount + 1)) (hle : first ≤ last)

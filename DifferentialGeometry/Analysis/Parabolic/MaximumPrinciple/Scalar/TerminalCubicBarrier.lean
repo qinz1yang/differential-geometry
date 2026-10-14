@@ -265,7 +265,9 @@ theorem local_cubic_barrier_lower_bound_before_terminal
           dsimp [v]
           exact mul_nonpos_of_nonneg_of_nonpos
             (le_of_lt (mul_pos hε (Real.exp_pos _)))
-            (by nlinarith [sq_nonneg (f x), hf_out x hx])
+            (by
+              simpa only [pow_succ] using
+                mul_nonpos_of_nonneg_of_nonpos (sq_nonneg (f x)) (hf_out x hx))
         exact sub_nonneg.mpr (hv.trans hu))
       ((hu_cont.mono hsubset).sub hvcont.continuousOn)
       (by intro x; simpa [v] using sub_nonneg.mpr (hu0 x))
@@ -274,17 +276,24 @@ theorem local_cubic_barrier_lower_bound_before_terminal
         have htT : t ∈ Ioo 0 T := ⟨htpos, lt_of_le_of_lt ht.2 hS.2⟩
         have hfx : 0 < f x := by
           have hu := hu_nonneg t ⟨ht.1, htT.2⟩ x
-          have hvpos : 0 < v t x := by linarith
+          have hvpos : 0 < v t x := lt_of_le_of_lt hu (sub_neg.mp hneg)
           have hcube : 0 < f x ^ 3 :=
             (mul_pos_iff_of_pos_left (mul_pos hε (Real.exp_pos _))).mp hvpos
-          nlinarith [sq_nonneg (f x)]
+          by_contra! hfx
+          have hcube_nonpos : f x ^ 3 ≤ 0 := by
+            simpa only [pow_succ] using
+              mul_nonpos_of_nonneg_of_nonpos (sq_nonneg (f x)) hfx
+          exact (not_le_of_gt hcube) hcube_nonpos
         have hvP : parabolicOperatorWithDrift G S X v t x ≤ 0 := by
           simpa only [add_zero, neg_zero, zero_mul] using
             exponential_cubic_cutoff_subsolution G hS.1 ht X hf 0 hε.le hℓ hρ
               (le_of_lt hfx) (hL t htT x hfx) (he t htT x hfx)
         exact upperSupport_sub_subsolution G S X
           (Classical.choice (hsupport S hS t ⟨htpos, ht.2⟩ x))
-          (by dsimp [v]; fun_prop)
+          (by
+            dsimp [v]
+            exact (((((hasDerivAt_id t).const_mul (-C)).exp).const_mul ε).mul_const
+              (f x ^ 3)).differentiableAt.differentiableWithinAt)
           (Filter.Eventually.of_forall fun y => (hvspace t).mdifferentiable (by simp) y)
           (gradientFun_mdiffAt (G.metric t) (hvspace t) x) hvP)
     intro t ht x

@@ -478,8 +478,8 @@ theorem canonicalLateCore_of_jointD_gap_T_P6KT :
       rw [one_pow] at h1'
       exact h1'.trans (sub_le_self _ h0)
     rw [← hcTn n, ← hcr n]
-    have := mul_le_mul_of_nonneg_left h2 (hc n).le
-    linarith only [this, mul_sub (c n) (Tn n : ℝ) (1 / 2)]
+    simpa only [mul_sub, mul_one_div] using
+      mul_le_mul_of_nonneg_left h2 (hc n).le
   have htTO : ∀ n, c n * σ n ≤ (Tno n : ℝ) := fun n => by
     rw [← hcTn n]
     exact mul_le_mul_of_nonneg_left (hsT n) (hc n).le
@@ -489,13 +489,16 @@ theorem canonicalLateCore_of_jointD_gap_T_P6KT :
     rw [hcTn n, div_pow, Real.sq_sqrt (hc n).le, inv_div] at h
     rw [div_le_iff₀ (hc n)]
     calc R n ≤ c n / q.neckRadius (Tno n) ^ 2 := h
-      _ = (q.neckRadius (Tno n) ^ 2)⁻¹ * c n := by ring
+      _ = (q.neckRadius (Tno n) ^ 2)⁻¹ * c n :=
+        (div_eq_mul_inv _ _).trans (mul_comm _ _)
   have hδO : ∀ᶠ n in atTop, ∀ (i : Fin (Ho n).eventCount),
       (Ho n).time i.succ ∈ Icc ((Tno n : ℝ) / 2) (Tno n) →
       (p n).recenterConstant * (p n).delta ((Ho n).time i.succ) ≤ 1 / 2 := by
     obtain ⟨Tδ, hTδ⟩ := hδK
     filter_upwards [hTnoT.eventually_ge_atTop (2 * Tδ)] with n hn i hi
-    exact hTδ n _ (by linarith [hi.1])
+    have hδT : Tδ ≤ (Tno n : ℝ) / 2 :=
+      (le_div_iff₀ (zero_lt_two : (0 : ℝ) < 2)).2 (by simpa only [mul_comm] using hn)
+    exact hTδ n _ (hδT.trans hi.1)
   have hsmO' : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ (i : Fin (Ho n).eventCount),
       (Ho n).time i.succ ∈ Icc ((Tno n : ℝ) / 2) (Tno n) →
       ∀ (hi : max (T₀ n) (c n * ((σ n : ℝ) - L n / R n)) ≤ (Ho n).time i.succ) h,
@@ -509,9 +512,7 @@ theorem canonicalLateCore_of_jointD_gap_T_P6KT :
     (ρn := fun n => q.neckRadius (Tno n)) hjtO htTO hhalfO htime
     (fun n => div_pos (hRpos n) (hc n)) hsel4O
     ⟨1, one_pos, Eventually.of_forall fun n => by
-      have := hlate n
-      have h0 : (0 : ℝ) ≤ n := n.cast_nonneg
-      linarith only [this, h0]⟩
+      exact (le_add_of_nonneg_left n.cast_nonneg).trans (hlate n)⟩
     (fun n i hi b => hscaleK_of_diag_P6SN (hCb Ctime₀ n).2
       ((recordsK n i hi).static b).neck.scale_pos (hbirth n i hi b))
     hδO hsmO' hc₀
@@ -548,7 +549,8 @@ theorem canonicalLateCore_of_jointD_gap_T_P6KT :
         exact (le_max_right _ _).trans h
       have h2 : (Ho n).time i.succ ≤ (Ho n).time (jc n).castSucc :=
         (Ho n).toHistory.time_strictMono.monotone hl
-      linarith only [h1, h2, hjtO n]
+      exact (not_lt_of_ge (le_add_of_nonneg_right (zero_le_one : (0 : ℝ) ≤ 1)))
+        (h1.trans_lt (h2.trans_lt (hjtO n)))
     · exact hN n (not_lt.mp hn) i _ b hl ht
   have hnotKo := hdiag Ctime₀ (K := Ho) (j := jc) (t := fun n => c n * σ n) hjtO htjO (Q := Qs)
     (T₀ := T₀g) (recordsK := fun n i hi => recordsK n i ((hT₀g_ge n).trans hi)) recordsF hHI

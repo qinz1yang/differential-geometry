@@ -1631,7 +1631,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
   have hKα_sub_chartImage : K_α ⊆
       (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) ''
         (tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
-    simpa [K_α] using tsupport_chartSmoothExt_pou_subset_chartImage
+    simpa only [K_α] using tsupport_chartSmoothExt_pou_subset_chartImage
       (I := I) (M := M) α
   have hΩα_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_measurableSet (I := I) (M := M) α
@@ -1656,7 +1656,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
         simpa [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] using hy_target)
     have hPOUγ_ne : ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ≠ 0 := by
       intro hz
-      exact hyF (by simp [hz])
+      exact hyF (by simp only [hz, zero_mul])
     have hx_tsuppγ : x ∈ tsupport
         ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
       subset_tsupport _ hPOUγ_ne
@@ -1701,7 +1701,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
     exact (hKM_compact.image_of_continuousOn hcont).isClosed.measurableSet
   have hC_sub_Ωαγ : C ⊆ Ω_αγ := by
     intro y hy
-    exact hKα_image_in_Ωαγ (by simpa [C, hKM_def] using hy)
+    exact hKα_image_in_Ωαγ (by simpa only [C, hKM_def, Function.comp_def] using hy)
   have hLHS_le : (∫⁻ y in chartTargetEuclid (I := I) (M := M) α ∩ K_α,
         ENNReal.ofReal (
           ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
@@ -1728,7 +1728,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
               ‖iteratedFDeriv ℝ m v_α y‖ ^ 2 = 0 := by
         by_contra hne
-        exact hyC (by simpa [C, A] using hF_support y (by simpa [A] using hyA) hne)
+        exact hyC (by simpa only [C] using hF_support y hyA hne)
       change ENNReal.ofReal (
         ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
@@ -1744,7 +1744,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
             ‖iteratedFDeriv ℝ m v_α y‖ ^ 2)
           ∂(volume : Measure EuclN)) = ∫⁻ y in A, F y ∂volume := by
-        simp [A, F]
+        rfl
       _ = ∫⁻ y in A ∩ C, F y ∂volume := h_step1
       _ ≤ ∫⁻ y in Ω_αγ ∩ C, F y ∂volume := lintegral_mono_set hsubset
   set U : EuclN → ℝ := fun z =>
@@ -1763,7 +1763,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
           have hxsrc : x ∈ (chartAt H γ).source := hKM_in_γ hx
           rw [← extChartAt_source_eq_chartAt_source (I := I) (M := M)] at hxsrc
           exact hxsrc))
-    simpa [K_E_γ] using hKM_compact.image_of_continuousOn hcont
+    simpa only [K_E_γ] using hKM_compact.image_of_continuousOn hcont
   have hΦC_eq : Φ.toFun '' C = K_E_γ := by
     ext z
     constructor
@@ -1784,7 +1784,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
               (chartTransitionEuclid_eq_chartα_image (I := I) (M := M) α γ (hKM_in_α hxK)).symm
         _ = Φ.toFun ((toEuclidean (E := E)) (extChartAt I α x)) := hΦy.symm
         _ = Φ.toFun y := by
-              exact congrArg Φ.toFun (by simpa using hxy)
+              exact congrArg Φ.toFun hxy
         _ = z := hyz
     · rintro ⟨x, hxK, hxz⟩
       refine ⟨(toEuclidean (E := E)) (extChartAt I α x), ⟨x, hxK, rfl⟩, ?_⟩
@@ -1800,7 +1800,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
                 ((toEuclidean (E := E)) (extChartAt I α x)) := hΦy
         _ = (toEuclidean (E := E)) (extChartAt I γ x) :=
               chartTransitionEuclid_eq_chartα_image (I := I) (M := M) α γ (hKM_in_α hxK)
-        _ = z := by simpa using hxz
+        _ = z := hxz
   have hK_Eγ_sub_Ωγα : K_E_γ ⊆ Ω_γα := by
     rw [← hΦC_eq]
     intro z hz
@@ -1852,7 +1852,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
           ∑ j ∈ Finset.range (i + 1), ‖iteratedFDeriv ℝ j (v_γ Q) z‖) := by
     intro z hz i hi
     have hb := hK_mul_bound z hz i hi
-    simpa [U, hU_def] using hb
+    simpa only [U] using hb
   have h_id : ∀ y ∈ Ω_αγ, v_α y = U (Φ.toFun y) := by
     intro y hy
     set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
@@ -1984,7 +1984,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
             ≤ ∑ i ∈ Finset.range (m + 1), K_mul * S := Finset.sum_le_sum hstep
         _ = (m + 1 : ℝ) * (K_mul * S) := by
               simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-        _ = (m + 1 : ℝ) * K_mul * S := by ring
+        _ = (m + 1 : ℝ) * K_mul * S := (mul_assoc _ _ _).symm
     have h_chain_at := h_chain y hyΩ
     calc
       ‖iteratedFDeriv ℝ m v_α y‖
@@ -1994,7 +1994,10 @@ lemma eLpNorm_pou_weighted_raw_transition_le
             exact mul_le_mul_of_nonneg_right
               (mul_le_mul_of_nonneg_left h_sum_i (by positivity : 0 ≤ (m.factorial : ℝ)))
               (pow_nonneg Φ.derivBoundMaxOne_pos.le m)
-      _ = m.factorial * (m + 1 : ℝ) * K_mul * Φ.derivBoundMaxOne ^ m * S := by ring
+      _ = m.factorial * (m + 1 : ℝ) * K_mul * Φ.derivBoundMaxOne ^ m * S := by
+            simpa only [mul_assoc] using
+              congrArg (fun t : ℝ => (m.factorial : ℝ) * (m + 1 : ℝ) * K_mul * t)
+                (mul_comm S (Φ.derivBoundMaxOne ^ m))
       _ = K_pw * S := by rw [hK_pw_def]
   set N_terms : ℝ := (Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * (m + 1 : ℝ)
     with hN_def
@@ -2049,15 +2052,17 @@ lemma eLpNorm_pou_weighted_raw_transition_le
                   (fun Q => ∑ j ∈ Finset.range (m + 1),
                     ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) (m + 1 : ℝ)).symm
               rw [h_pull]
-              ring
+              exact (mul_assoc _ _ _).symm
     have hsq' : ‖iteratedFDeriv ℝ m v_α y‖ ^ 2 ≤ (K_pw * S) ^ 2 :=
-      pow_le_pow_left₀ (by positivity) hb 2
+      pow_le_pow_left₀ (norm_nonneg _) hb 2
     calc
       ‖iteratedFDeriv ℝ m v_α y‖ ^ 2 ≤ (K_pw * S) ^ 2 := hsq'
-      _ = K_pw ^ 2 * S ^ 2 := by ring
+      _ = K_pw ^ 2 * S ^ 2 := mul_pow _ _ _
       _ ≤ K_pw ^ 2 * ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * (m + 1 : ℝ) * S2) := by
             exact mul_le_mul_of_nonneg_left h_outer (sq_nonneg _)
-      _ = K_pw ^ 2 * N_terms * S2 := by rw [hN_def]; ring
+      _ = K_pw ^ 2 * N_terms * S2 := by
+            rw [hN_def]
+            exact (mul_assoc _ _ _).symm
   have h_pou_comp : ∀ y ∈ Ω_αγ,
       ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
@@ -2141,7 +2146,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
               (∑ Q : TensorCompIdx (E := E) r s,
                 ∑ j ∈ Finset.range (m + 1),
                   ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2)) := by
-              ring
+              exact mul_left_comm _ _ _
         _ = (K_pw ^ 2 * N_terms) * (∑ Q : TensorCompIdx (E := E) r s,
               ∑ j ∈ Finset.range (m + 1),
                 ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
@@ -2186,7 +2191,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
             ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
             ‖iteratedFDeriv ℝ m v_α y‖ ^ 2) := by
-            simp [pouWeightedF0, hvα_def]
+            simp only [pouWeightedF0, hvα_def, le_refl]
       _ ≤ ENNReal.ofReal ((K_pw ^ 2 * N_terms) * (∑ Q : TensorCompIdx (E := E) r s,
             ∑ j ∈ Finset.range (m + 1),
               ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
@@ -2199,7 +2204,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
                 ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ)
                   ((extChartAt I γ).symm ((toEuclidean (E := E)).symm (Φ.toFun y))) *
                 ‖iteratedFDeriv ℝ j (v_γ Q) (Φ.toFun y)‖ ^ 2) := by
-            rw [ENNReal.ofReal_mul (by positivity : 0 ≤ K_pw ^ 2 * N_terms)]
+            rw [ENNReal.ofReal_mul (mul_nonneg (sq_nonneg _) hN_nn)]
       _ = ENNReal.ofReal (K_pw ^ 2 * N_terms) * (∑ Q : TensorCompIdx (E := E) r s,
             ∑ j ∈ Finset.range (m + 1),
               ENNReal.ofReal (
@@ -2233,7 +2238,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
     rw [← h_jacobian_inv, hK_prod] at hraw
     exact hraw
   refine ⟨K_pw ^ 2 * N_terms * Kchg ^ 2, ?_, ?_⟩
-  · positivity
+  · exact mul_nonneg (mul_nonneg (sq_nonneg _) hN_nn) (sq_nonneg _)
   · calc
       (∫⁻ y in chartTargetEuclid (I := I) (M := M) α ∩ K_α,
           ENNReal.ofReal (
@@ -2242,7 +2247,7 @@ lemma eLpNorm_pou_weighted_raw_transition_le
             ‖iteratedFDeriv ℝ m v_α y‖ ^ 2)
           ∂(volume : Measure EuclN)) ≤ ∫⁻ y in Ω_αγ ∩ C,
             pouWeightedF0 (I := I) (M := M) g r s T γ α P₀ m y ∂volume := by
-            simpa [pouWeightedF0] using hLHS_le
+            simpa only [pouWeightedF0] using hLHS_le
       _ ≤ ENNReal.ofReal (K_pw ^ 2 * N_terms * Kchg ^ 2) *
             pouWeightedSum (I := I) (M := M) g r s T γ m
               (chartTargetEuclid (I := I) (M := M) γ) :=

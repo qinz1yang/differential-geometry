@@ -82,6 +82,14 @@ theorem contMDiffOn_heatParametrix
     exact ContMDiffWithinAt.sum fun k _ => contMDiffWithinAt_const.mul
       ((contMDiffOn_heatParametrixCoefficient g p k).mono (fun _ h => h.2) q hq)
 
+private theorem laplacian_heatParametrix_scalar
+    (t L R V D A : ℝ) (ht0 : t ≠ 0) :
+    L + 2 * (-(2 * t)⁻¹ * R) +
+        (-(2 * t)⁻¹ * D + -(2 * t)⁻¹ * (-(2 * t)⁻¹ * (2 * V))) * A =
+      L - R / t + (V / (2 * t ^ 2) - D / (2 * t)) * A := by
+  field_simp
+  ring
+
 theorem laplacian_heatParametrix
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) (N : ℕ) {t : ℝ} (ht : 0 < t) {q : M}
@@ -140,31 +148,44 @@ theorem laplacian_heatParametrix
     (fun k _ => hne (hF k)) (fun k _ => hmd (hF k)), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
-  have houter := laplacian_smul_at (LeviCivita g) g c
-    (hne (hexp.mul (htka k))) (hmd (hexp.mul (htka k)))
-  change laplacian (LeviCivita g) g (c • (fun y => Real.exp (b * e y) * (t ^ k * a k y))) q =
-    c * laplacian (LeviCivita g) g (fun y => Real.exp (b * e y) * (t ^ k * a k y)) q at houter
+  have hkF : F k = (c * t ^ k) • (fun y => Real.exp (b * e y) * a k y) := by
+    funext y
+    change c * (Real.exp (b * e y) * (t ^ k * a k y)) =
+      (c * t ^ k) * (Real.exp (b * e y) * a k y)
+    ring
+  let J : TangentSpace I q →L[ℝ] TangentSpace I q →L[ℝ] ℝ := g.inner q
+  have hinner_left (v w : TangentSpace I q) :
+      J (b • v) w = b * J v w := by
+    exact congrArg (fun A : TangentSpace I q →L[ℝ] ℝ => A w) (J.map_smul b v)
+  have hinner_right (v w : TangentSpace I q) :
+      J v (b • w) = b * J v w := by
+    exact (J v).map_smul b w
   have hbeΔ := laplacian_smul_at (LeviCivita g) g b (hne he) (hmd he)
-  have hkaΔ := laplacian_smul_at (LeviCivita g) g (t ^ k) (hne (ha k)) (hmd (ha k))
+  change laplacian (LeviCivita g) g (fun y => b * e y) q =
+    b * laplacian (LeviCivita g) g e q at hbeΔ
   have hbeGrad := gradientFun_const_smul g b (he.mdifferentiableAt (by norm_num))
-  have hkaGrad := gradientFun_const_smul g (t ^ k) ((ha k).mdifferentiableAt (by norm_num))
-  change laplacian (LeviCivita g) g (c • (fun y => Real.exp (b * e y) * (t ^ k * a k y))) q = _
-  rw [houter, laplacian_exp_mul (LeviCivita g) g hbe (htka k)]
-  change c * (Real.exp (b * e q) *
-    (laplacian (LeviCivita g) g ((t ^ k) • a k) q +
-      2 * g.inner q (gradientFun g (b • e) q) (gradientFun g ((t ^ k) • a k) q) +
-      (laplacian (LeviCivita g) g (b • e) q +
-        g.inner q (gradientFun g (b • e) q) (gradientFun g (b • e) q)) *
-        (t ^ k * a k q))) = _
-  rw [hbeΔ, hkaΔ, hbeGrad, hkaGrad]
-  simp only [map_smul, smul_apply, smul_eq_mul]
-  rw [show g.inner q (gradientFun g e q) (gradientFun g e q) = 2 * e q from branchEnergy_eikonal B hqB]
+  change gradientFun g (fun y => b * e y) q = b • gradientFun g e q at hbeGrad
+  have houter := laplacian_smul_at (LeviCivita g) g (c * t ^ k)
+    (hne (hexp.mul (ha k))) (hmd (hexp.mul (ha k)))
+  change laplacian (LeviCivita g) g
+      ((c * t ^ k) • (fun y => Real.exp (b * e y) * a k y)) q =
+    (c * t ^ k) * laplacian (LeviCivita g) g
+      (fun y => Real.exp (b * e y) * a k y) q at houter
+  rw [hkF, houter, laplacian_exp_mul (LeviCivita g) g hbe (ha k)]
+  rw [hbeΔ, hbeGrad]
+  rw [hinner_left, hinner_right, hinner_left]
+  rw [show J (gradientFun g e q) (gradientFun g e q) = 2 * e q from branchEnergy_eikonal B hqB]
   have hex : b * e q = -branchEnergy g B q / (2 * t) := by dsimp [b, e]; ring
   rw [hex]
-  dsimp only [c, b, e, a]
-  have ht0 : t ≠ 0 := ht.ne'
-  field_simp
-  ring
+  have hscalar := laplacian_heatParametrix_scalar t
+    (laplacian (LeviCivita g) g (a k) q)
+    (J (gradientFun g e q) (gradientFun g (a k) q))
+    (e q) (laplacian (LeviCivita g) g e q) (a k q) ht.ne'
+  refine (congrArg (fun z : ℝ => (c * t ^ k) *
+    (Real.exp (-branchEnergy g B q / (2 * t)) * z)) hscalar).trans ?_
+  dsimp only [c, e, a, J]
+  simp only [mul_assoc]
+  rw [mul_left_comm (t ^ k) (Real.exp (-branchEnergy g B q / (2 * t)))]
 
 theorem heatParametrix_residual
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}

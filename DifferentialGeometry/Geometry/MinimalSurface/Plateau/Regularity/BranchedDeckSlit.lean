@@ -249,7 +249,8 @@ theorem IsMorreyDisk.not_regular_branched_height_zero_arc
     rw [haxisPos t ht, haxisNeg t ht]
     exact hvalues t ht
   let r : ℝ := R / 16
-  have hr : r ∈ Ioo 0 R := by dsimp [r]; constructor <;> linarith
+  have hr : r ∈ Ioo 0 R :=
+    ⟨div_pos hR (by norm_num), div_lt_self hR (by norm_num)⟩
   have hrclosed : r ∈ Icc 0 R := ⟨hr.1.le, hr.2.le⟩
   have hw : α r ∈ e.target := hαtarget r hrclosed
   have hζw : ζ * α r ∈ e.target := hζαtarget r hrclosed
@@ -267,9 +268,11 @@ theorem IsMorreyDisk.not_regular_branched_height_zero_arc
   have hrank (z : ℂ) (hz : z ∈ e.target) (hz0 : z ≠ 0) :
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (e.symm z)) := by
     have hs := e.map_target hz
-    have hU := hq.smoothInterior.contMDiffAt
-      (Metric.isOpen_ball.mem_nhds (heSource hs))
-    have hc := contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) (hechart _ hs)
+    have hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U (e.symm z) :=
+      hq.smoothInterior.contMDiffAt (Metric.isOpen_ball.mem_nhds (heSource hs))
+    have hc : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, E) ∞
+        (extChartAt 𝓘(ℝ, E) p) (U (e.symm z)) :=
+      contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) (hechart _ hs)
     have hX : DifferentiableAt ℝ X (e.symm z) :=
       ((hc.comp _ hU).contDiffAt).differentiableAt (by simp)
     have hDX : fderiv ℝ X (e.symm z) =
@@ -305,9 +308,6 @@ theorem IsMorreyDisk.not_regular_branched_height_zero_arc
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (e.symm (S (-((R : ℂ) / (16 : ℂ)))))) :=
     (congrArg (fun z : ℂ => Function.Injective
       (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) hm).mpr (hrank _ hζw hζwne)
-  have hnot := hq.not_transverse_of_actual_slit_straightening hd3 hqLip e S hR hea
-    he hei heSource heBall heForward heInverse hSsource hStarget hSnorm
-    hSLip hSiLip hSsmooth hSismooth hpair hrankp hrankm
   have hnot' : ¬ Function.Surjective
       ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (e.symm (α r))).coprod
         (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U
@@ -316,7 +316,10 @@ theorem IsMorreyDisk.not_regular_branched_height_zero_arc
         ((show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U
           (e.symm (S ((R : ℂ) / (16 : ℂ))))).coprod
             (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U
-              (e.symm (S (-((R : ℂ) / (16 : ℂ)))))))) := hnot
+              (e.symm (S (-((R : ℂ) / (16 : ℂ)))))))) :=
+      hq.not_transverse_of_actual_slit_straightening hd3 hqLip e S hR hea
+        he hei heSource heBall heForward heInverse hSsource hStarget hSnorm
+        hSLip hSiLip hSsmooth hSismooth hpair hrankp hrankm
     rw [hp, hm] at hnotU
     exact hnotU
   have hei₁ : DifferentiableAt ℝ (e.symm : ℂ → ℂ) (α r) :=
@@ -329,7 +332,9 @@ theorem IsMorreyDisk.not_regular_branched_height_zero_arc
     filter_upwards [e.open_target.mem_nhds hw,
       hrot (e.open_target.mem_nhds hζw)] with z hz hζz
     rw [hpower _ hz, hpower _ hζz, mul_pow, hζpower, one_mul]
-  have hzero := hq.root_height_fderiv_eq_zero_of_not_transverse hd3 p P height e ζ (α r)
+  have hzero : fderiv ℝ
+      (fun z => height (X (e.symm z)) - height (X (e.symm (ζ * z)))) (α r) = 0 :=
+    hq.root_height_fderiv_eq_zero_of_not_transverse hd3 p P height e ζ (α r)
     hei₁ hei₂ (heSource (e.map_target hw)) (heSource (e.map_target hζw))
     (hechart _ (e.map_target hw)) (hvalues r hrclosed)
     (hreg _ (e.map_target hw) (hoff hw hwne)) hprojection hnot'

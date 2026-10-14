@@ -103,7 +103,8 @@ theorem dirichlet_semilinear_solution_unique_of_lipschitz
   have hdist : dist U V ≤ L * dist U V := by
     calc
       dist U V = dist (weightedResolventDirichletL2 g τ hτ (f - N U))
-          (weightedResolventDirichletL2 g τ hτ (f - N V)) := by rw [hfu, hfv]
+          (weightedResolventDirichletL2 g τ hτ (f - N V)) :=
+        congrArg₂ dist hfu.symm hfv.symm
       _ ≤ 1 * dist (f - N U) (f - N V) :=
         (weightedResolventDirichletL2_lipschitzWith g τ hτ).dist_le_mul _ _
       _ = dist (N U) (N V) := by rw [one_mul, dist_sub_left]
@@ -111,13 +112,24 @@ theorem dirichlet_semilinear_solution_unique_of_lipschitz
   have hUV : U = V := by
     apply dist_eq_zero.mp
     have hL' : (L : ℝ) < 1 := hL
-    nlinarith [dist_nonneg (x := U) (y := V)]
+    rcases lt_or_eq_of_le (dist_nonneg (x := U) (y := V)) with hpos | hzero
+    · have hlt : (L : ℝ) * dist U V < dist U V := by
+        simpa only [one_mul] using mul_lt_mul_of_pos_right hL' hpos
+      exact False.elim ((not_lt_of_ge hdist) hlt)
+    · exact hzero.symm
+  have heq : U - τ • dirichletLaplacian g u =
+      V - τ • dirichletLaplacian g v := by
+    calc
+      U - τ • dirichletLaplacian g u = U - (U + N U - f) :=
+        congrArg (fun W => U - W) hu
+      _ = V - (V + N V - f) :=
+        congrArg (fun W => W - (W + N W - f)) hUV
+      _ = V - τ • dirichletLaplacian g v :=
+        congrArg (fun W => V - W) hv.symm
   apply Subtype.ext
-  rw [← weightedResolventDirichlet_oneSub_smul_dirichletLaplacian g τ hτ u,
-    ← weightedResolventDirichlet_oneSub_smul_dirichletLaplacian g τ hτ v, hu, hv]
-  change weightedResolventDirichlet g τ hτ (U - (U + N U - f)) =
-    weightedResolventDirichlet g τ hτ (V - (V + N V - f))
-  rw [hUV]
+  exact (weightedResolventDirichlet_oneSub_smul_dirichletLaplacian g τ hτ u).symm.trans
+    ((congrArg (weightedResolventDirichlet g τ hτ) heq).trans
+      (weightedResolventDirichlet_oneSub_smul_dirichletLaplacian g τ hτ v))
 
 theorem exists_unique_dirichlet_semilinear_solution_of_lipschitz
     (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)

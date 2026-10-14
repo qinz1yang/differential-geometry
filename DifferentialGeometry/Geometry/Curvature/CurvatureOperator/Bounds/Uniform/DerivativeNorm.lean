@@ -663,6 +663,116 @@ private lemma diffCurv_arith_core
         gcongr
     _ = CR ^ 2 * (N ^ 6 * G ^ 4) * U := by ring
 
+private lemma diffCurv_coeff_sq_sum_le
+    {n : ℕ} {CR G U : ℝ} (hCR : 0 ≤ CR) (hG : 0 ≤ G) (hU : 0 ≤ U)
+    (bi : Fin n → Fin n → ℝ) (ca du : Fin n → ℝ)
+    (R : Fin n → Fin n → Fin n → Fin n → Fin n → ℝ)
+    (hRbound : ∀ p q r s l, |R p q r s l| ≤ CR)
+    (hbi : ∀ i, ∑ p : Fin n, bi i p ^ 2 ≤ G)
+    (hca : ∑ r : Fin n, ca r ^ 2 ≤ G)
+    (hdu : ∑ s : Fin n, du s ^ 2 ≤ G * U) :
+    (∑ l : Fin n,
+      (∑ i : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n, ∑ s : Fin n,
+        bi i p * bi i q * ca r * du s * R p q r s l) ^ 2) ≤
+      CR ^ 2 * (n : ℝ) ^ 7 * G ^ 4 * U := by
+  classical
+  set coeff : Fin n → ℝ := fun l =>
+    ∑ i : Fin n, ∑ p : Fin n, ∑ q : Fin n, ∑ r : Fin n, ∑ s : Fin n,
+      bi i p * bi i q * ca r * du s * R p q r s l with hcoeff_def
+  set Sbi : Fin (n) → ℝ := fun i => ∑ p : Fin (n), |bi i p| with
+                                                       hSbi_def
+  set Sa : ℝ := ∑ r : Fin (n), |ca r| with hSa_def
+  set Su : ℝ := ∑ s : Fin (n), |du s| with hSu_def
+  have hSbi_nn : ∀ i, 0 ≤ Sbi i := fun i => Finset.sum_nonneg (fun _ _ => abs_nonneg _)
+  have hSa_nn : 0 ≤ Sa := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
+  have hSu_nn : 0 ≤ Su := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
+  have hcoeff_abs : ∀ l, |coeff l| ≤ ∑ i : Fin (n), CR *
+    (Sbi i * Sbi i * Sa * Su) := by
+    intro l
+    rw [hcoeff_def]
+    refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun i _ => ?_))
+    have hinner : |∑ p : Fin (n), ∑ q : Fin (n), ∑ r : Fin
+      (n), ∑ s : Fin (n),
+          bi i p * bi i q * ca r * du s * R p q r s l| ≤
+        ∑ p : Fin (n), ∑ q : Fin (n), ∑ r : Fin
+          (n), ∑ s : Fin (n),
+          |bi i p| * |bi i q| * |ca r| * |du s| * CR := by
+      refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun p _ => ?_))
+      refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun q _ => ?_))
+      refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun r _ => ?_))
+      refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun s _ => ?_))
+      rw [abs_mul, abs_mul, abs_mul, abs_mul]
+      exact mul_le_mul_of_nonneg_left (hRbound p q r s l) (by positivity)
+    refine le_trans hinner ?_
+    have hfac : (∑ p : Fin (n), ∑ q : Fin (n), ∑ r : Fin
+      (n), ∑ s : Fin (n),
+          |bi i p| * |bi i q| * |ca r| * |du s| * CR) =
+        (Sbi i) * (Sbi i) * Sa * Su * CR := by
+      rw [hSbi_def, hSa_def, hSu_def]
+      rw [show (∑ p : Fin (n), ∑ q : Fin (n), ∑ r : Fin
+        (n), ∑ s : Fin (n),
+            |bi i p| * |bi i q| * |ca r| * |du s| * CR) =
+          (∑ p : Fin (n), ∑ q : Fin (n), ∑ r : Fin
+            (n), ∑ s : Fin (n),
+            |bi i p| * |bi i q| * |ca r| * |du s|) * CR from by
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl (fun p _ => ?_)
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl (fun q _ => ?_)
+        rw [Finset.sum_mul]
+        refine Finset.sum_congr rfl (fun r _ => ?_)
+        rw [Finset.sum_mul]]
+      rw [sum4_prod_factor (fun p => |bi i p|) (fun q => |bi i q|) (fun r => |ca r|)
+        (fun s => |du s|)]
+    rw [hfac]; exact le_of_eq (by ring)
+  set T : ℝ := ∑ i : Fin (n), Sbi i * Sbi i with hT_def
+  have hT_nn : 0 ≤ T := Finset.sum_nonneg (fun i _ => mul_nonneg (hSbi_nn i) (hSbi_nn i))
+  have hcoeff_abs' : ∀ l, |coeff l| ≤ CR * Sa * Su * T := by
+    intro l
+    refine le_trans (hcoeff_abs l) ?_
+    rw [hT_def, Finset.mul_sum]
+    refine le_of_eq (Finset.sum_congr rfl (fun i _ => by ring))
+  have hcoeff_sq : ∀ l, coeff l ^ 2 ≤ (CR * Sa * Su * T) ^ 2 := by
+    intro l
+    calc coeff l ^ 2 = |coeff l| ^ 2 := (sq_abs _).symm
+      _ ≤ (CR * Sa * Su * T) ^ 2 :=
+          pow_le_pow_left₀ (abs_nonneg _) (hcoeff_abs' l) 2
+  have hsum_coeff_sq : ∑ l : Fin (n), coeff l ^ 2 ≤ (n : ℝ) *
+    (CR * Sa * Su * T) ^ 2 := by
+    calc ∑ l : Fin (n), coeff l ^ 2 ≤ ∑ _l : Fin (n),
+           (CR * Sa * Su * T) ^ 2 :=
+          Finset.sum_le_sum (fun l _ => hcoeff_sq l)
+      _ = (n : ℝ) * (CR * Sa * Su * T) ^ 2 := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  have hCheb : ∀ f : Fin n → ℝ,
+      (∑ p : Fin n, |f p|) ^ 2 ≤ (n : ℝ) * ∑ p : Fin n, f p ^ 2 := by
+    intro f
+    have h := sq_sum_le_card_mul_sum_sq (s := (Finset.univ : Finset (Fin n)))
+      (f := fun p => |f p|)
+    simpa only [Finset.card_univ, Fintype.card_fin, sq_abs] using h
+  have hn_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+  have hSa_sq : Sa ^ 2 ≤ (n : ℝ) * G :=
+    (hCheb ca).trans (mul_le_mul_of_nonneg_left hca hn_nn)
+  have hSu_sq : Su ^ 2 ≤ (n : ℝ) * G * U := by
+    simpa only [mul_assoc] using
+      (hCheb du).trans (mul_le_mul_of_nonneg_left hdu hn_nn)
+  have hSbi_sq : ∀ i, Sbi i ^ 2 ≤ (n : ℝ) * G := fun i =>
+    (hCheb (bi i)).trans (mul_le_mul_of_nonneg_left (hbi i) hn_nn)
+  have hT_le : T ≤ (n : ℝ) ^ 2 * G := by
+    calc T = ∑ i : Fin n, Sbi i ^ 2 := by simp only [hT_def, sq]
+      _ ≤ ∑ _i : Fin n, (n : ℝ) * G := Finset.sum_le_sum (fun i _ => hSbi_sq i)
+      _ = (n : ℝ) ^ 2 * G := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        ring
+  have hSaTU_sq : (CR * Sa * Su * T) ^ 2 ≤
+      CR ^ 2 * ((n : ℝ) ^ 6 * G ^ 4) * U :=
+    diffCurv_arith_core hCR hSa_nn hSu_nn hT_nn hn_nn hG hU hSa_sq hSu_sq hT_le
+  calc (∑ l : Fin n, coeff l ^ 2) ≤ (n : ℝ) * (CR * Sa * Su * T) ^ 2 :=
+      hsum_coeff_sq
+    _ ≤ (n : ℝ) * (CR ^ 2 * ((n : ℝ) ^ 6 * G ^ 4) * U) :=
+      mul_le_mul_of_nonneg_left hSaTU_sq hn_nn
+    _ = CR ^ 2 * (n : ℝ) ^ 7 * G ^ 4 * U := by ring
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -725,136 +835,24 @@ private lemma nablaBaseSlotCurv_frameSum_normSq_le_chartConstants_mul_normSq_u
       refine Finset.sum_congr rfl (fun l _ => ?_)
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun l' _ => ?_)
-      ring
+      exact (mul_left_comm (coeff l) _ (coeff l')).trans (mul_assoc _ _ _).symm
     rw [heq]
     exact hCGbound coeff
-  set Sbi : Fin (Module.finrank ℝ E) → ℝ := fun i => ∑ p : Fin (Module.finrank ℝ E), |bi i p| with
-                                                       hSbi_def
-  set Sa : ℝ := ∑ r : Fin (Module.finrank ℝ E), |ca r| with hSa_def
-  set Su : ℝ := ∑ s : Fin (Module.finrank ℝ E), |du s| with hSu_def
-  have hSbi_nn : ∀ i, 0 ≤ Sbi i := fun i => Finset.sum_nonneg (fun _ _ => abs_nonneg _)
-  have hSa_nn : 0 ≤ Sa := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
-  have hSu_nn : 0 ≤ Su := Finset.sum_nonneg (fun _ _ => abs_nonneg _)
-  have hcoeff_abs : ∀ l, |coeff l| ≤ ∑ i : Fin (Module.finrank ℝ E), CR *
-    (Sbi i * Sbi i * Sa * Su) := by
-    intro l
-    rw [hcoeff_def]
-    refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun i _ => ?_))
-    have hinner : |∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E), ∑ r : Fin
-      (Module.finrank ℝ E), ∑ s : Fin (Module.finrank ℝ E),
-          bi i p * bi i q * ca r * du s * R p q r s l| ≤
-        ∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E), ∑ r : Fin
-          (Module.finrank ℝ E), ∑ s : Fin (Module.finrank ℝ E),
-          |bi i p| * |bi i q| * |ca r| * |du s| * CR := by
-      refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun p _ => ?_))
-      refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun q _ => ?_))
-      refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun r _ => ?_))
-      refine le_trans (Finset.abs_sum_le_sum_abs _ _) (Finset.sum_le_sum (fun s _ => ?_))
-      rw [abs_mul, abs_mul, abs_mul, abs_mul]
-      exact mul_le_mul_of_nonneg_left (hCRbound p q r s l) (by positivity)
-    refine le_trans hinner ?_
-    have hfac : (∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E), ∑ r : Fin
-      (Module.finrank ℝ E), ∑ s : Fin (Module.finrank ℝ E),
-          |bi i p| * |bi i q| * |ca r| * |du s| * CR) =
-        (Sbi i) * (Sbi i) * Sa * Su * CR := by
-      rw [hSbi_def, hSa_def, hSu_def]
-      rw [show (∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E), ∑ r : Fin
-        (Module.finrank ℝ E), ∑ s : Fin (Module.finrank ℝ E),
-            |bi i p| * |bi i q| * |ca r| * |du s| * CR) =
-          (∑ p : Fin (Module.finrank ℝ E), ∑ q : Fin (Module.finrank ℝ E), ∑ r : Fin
-            (Module.finrank ℝ E), ∑ s : Fin (Module.finrank ℝ E),
-            |bi i p| * |bi i q| * |ca r| * |du s|) * CR from by
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl (fun p _ => ?_)
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl (fun q _ => ?_)
-        rw [Finset.sum_mul]
-        refine Finset.sum_congr rfl (fun r _ => ?_)
-        rw [Finset.sum_mul]]
-      rw [sum4_prod_factor (fun p => |bi i p|) (fun q => |bi i q|) (fun r => |ca r|)
-        (fun s => |du s|)]
-    rw [hfac]; exact le_of_eq (by ring)
-  set T : ℝ := ∑ i : Fin (Module.finrank ℝ E), Sbi i * Sbi i with hT_def
-  have hT_nn : 0 ≤ T := Finset.sum_nonneg (fun i _ => mul_nonneg (hSbi_nn i) (hSbi_nn i))
-  have hcoeff_abs' : ∀ l, |coeff l| ≤ CR * Sa * Su * T := by
-    intro l
-    refine le_trans (hcoeff_abs l) ?_
-    rw [hT_def, Finset.mul_sum]
-    refine le_of_eq (Finset.sum_congr rfl (fun i _ => by ring))
-  have hcoeff_sq : ∀ l, coeff l ^ 2 ≤ (CR * Sa * Su * T) ^ 2 := by
-    intro l
-    calc coeff l ^ 2 = |coeff l| ^ 2 := (sq_abs _).symm
-      _ ≤ (CR * Sa * Su * T) ^ 2 :=
-          pow_le_pow_left₀ (abs_nonneg _) (hcoeff_abs' l) 2
-  have hsum_coeff_sq : ∑ l : Fin (Module.finrank ℝ E), coeff l ^ 2 ≤ (Module.finrank ℝ E : ℝ) *
-    (CR * Sa * Su * T) ^ 2 := by
-    calc ∑ l : Fin (Module.finrank ℝ E), coeff l ^ 2 ≤ ∑ _l : Fin (Module.finrank ℝ E),
-           (CR * Sa * Su * T) ^ 2 :=
-          Finset.sum_le_sum (fun l _ => hcoeff_sq l)
-      _ = (Module.finrank ℝ E : ℝ) * (CR * Sa * Su * T) ^ 2 := by
-          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  have hCheb : ∀ (v : TangentSpace I x),
-    (∑ p : Fin (Module.finrank ℝ E), |(DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr v p|) ^ 2 ≤
-      (Module.finrank ℝ E : ℝ) * ∑ p : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr v p ^ 2 := by
-    intro v
-    have h := sq_sum_le_card_mul_sum_sq (s := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
-      (f := fun p => |(DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr v p|)
-    rw [Finset.card_univ, Fintype.card_fin] at h
-    have heq : ∑ p : Fin (Module.finrank ℝ E), |(DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr v p| ^ 2
-      =
-        ∑ p : Fin (Module.finrank ℝ E), (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr v p ^ 2 :=
-      Finset.sum_congr rfl (fun p _ => sq_abs _)
-    rw [heq] at h
-    exact h
-  have hcg_inv_nn : (0 : ℝ) ≤ cg⁻¹ := le_of_lt (inv_pos.mpr hcg)
-  have hn_nn : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := Nat.cast_nonneg _
-  have hguu_nn : 0 ≤ g.inner x u u := metric_inner_self_nonneg (I := I) g x u
-  have hSa_sq : Sa ^ 2 ≤ (Module.finrank ℝ E : ℝ) * cg⁻¹ := by
-    have h1 : Sa ^ 2 ≤ (Module.finrank ℝ E : ℝ) * (cg⁻¹ * g.inner x (Ba x) (Ba x)) := by
-      refine le_trans (hCheb (Ba x)) ?_
-      gcongr
-      exact chartCoord_sq_sum_le (I := I) g α hx_base hcg hcgbound (Ba x)
-    rw [hBaon, mul_one] at h1; exact h1
-  have hSu_sq : Su ^ 2 ≤ (Module.finrank ℝ E : ℝ) * cg⁻¹ * g.inner x u u := by
-    have h1 : Su ^ 2 ≤ (Module.finrank ℝ E : ℝ) * (cg⁻¹ * g.inner x u u) := by
-      refine le_trans (hCheb u) ?_
-      gcongr
-      exact chartCoord_sq_sum_le (I := I) g α hx_base hcg hcgbound u
-    rw [← mul_assoc] at h1; exact h1
-  have hSbi_sq : ∀ i, Sbi i ^ 2 ≤ (Module.finrank ℝ E : ℝ) * cg⁻¹ := by
+  have hbi_sq : ∀ i, (∑ p : Fin (Module.finrank ℝ E), bi i p ^ 2) ≤ cg⁻¹ := by
     intro i
-    have hcoord : (∑ p : Fin (Module.finrank ℝ E), (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx_base).repr
-      (B i x) p ^ 2) ≤ cg⁻¹ := by
-      refine le_trans (chartCoord_sq_sum_le (I := I) g α hx_base hcg hcgbound (B i x)) ?_
-      rw [hBon i, mul_one]
-    refine le_trans (hCheb (B i x)) ?_
-    gcongr
-  have hT_le : T ≤ (Module.finrank ℝ E : ℝ) ^ 2 * cg⁻¹ := by
-    have hstep : T ≤ ∑ _i : Fin (Module.finrank ℝ E), (Module.finrank ℝ E : ℝ) * cg⁻¹ := by
-      rw [hT_def]
-      exact Finset.sum_le_sum (fun i _ => by rw [← sq]; exact hSbi_sq i)
-    refine le_trans hstep ?_
-    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    rw [show ((Module.finrank ℝ E : ℝ) ^ 2 * cg⁻¹) = (Module.finrank ℝ E : ℝ) *
-      ((Module.finrank ℝ E : ℝ) * cg⁻¹) from by ring]
-  have hSaTU_sq : (CR * Sa * Su * T) ^ 2 ≤
-      CR ^ 2 * ((Module.finrank ℝ E : ℝ) ^ 6 * cg⁻¹ ^ 4) * g.inner x u u :=
-    diffCurv_arith_core hCR hSa_nn hSu_nn hT_nn hn_nn hcg_inv_nn hguu_nn hSa_sq hSu_sq hT_le
+    simpa only [hBon i, mul_one] using
+      chartCoord_sq_sum_le (I := I) g α hx_base hcg hcgbound (B i x)
+  have hca_sq : (∑ r : Fin (Module.finrank ℝ E), ca r ^ 2) ≤ cg⁻¹ := by
+    simpa only [hBaon, mul_one] using
+      chartCoord_sq_sum_le (I := I) g α hx_base hcg hcgbound (Ba x)
+  have hdu_sq : (∑ s : Fin (Module.finrank ℝ E), du s ^ 2) ≤ cg⁻¹ * g.inner x u u :=
+    chartCoord_sq_sum_le (I := I) g α hx_base hcg hcgbound u
   have hcoeffsum_le : ∑ l : Fin (Module.finrank ℝ E), coeff l ^ 2 ≤
-      CR ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * cg⁻¹ ^ 4 * g.inner x u u := by
-    calc ∑ l : Fin (Module.finrank ℝ E), coeff l ^ 2 ≤ (Module.finrank ℝ E : ℝ) * (CR * Sa * Su * T)
-           ^ 2 := hsum_coeff_sq
-      _ ≤ (Module.finrank ℝ E : ℝ) *
-        (CR ^ 2 * ((Module.finrank ℝ E : ℝ) ^ 6 * cg⁻¹ ^ 4) * g.inner x u u) := by gcongr
-      _ = CR ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * cg⁻¹ ^ 4 * g.inner x u u := by ring
-  calc g.inner x
-        (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g (B i) (B i) Ba x u)
-        (∑ i : Fin (Module.finrank ℝ E), nablaBaseSlotCurv (I := I) g (B i) (B i) Ba x u)
-      ≤ CG * ∑ l : Fin (Module.finrank ℝ E), coeff l ^ 2 := hgnorm_le
-    _ ≤ CG * (CR ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * cg⁻¹ ^ 4 * g.inner x u u) :=
-          mul_le_mul_of_nonneg_left hcoeffsum_le hCG
-    _ = CG * CR ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * cg⁻¹ ^ 4 * g.inner x u u := by ring
+      CR ^ 2 * (Module.finrank ℝ E : ℝ) ^ 7 * cg⁻¹ ^ 4 * g.inner x u u :=
+    diffCurv_coeff_sq_sum_le hCR (le_of_lt (inv_pos.mpr hcg))
+      (metric_inner_self_nonneg (I := I) g x u) bi ca du R hCRbound hbi_sq hca_sq hdu_sq
+  exact hgnorm_le.trans (by
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left hcoeffsum_le hCG)
 
 theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
     (g : SmoothRiemannianMetric I M) :

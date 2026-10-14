@@ -1362,7 +1362,7 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
     rw [hrad_def_pos ε hε]
     have h2 : min (min (δret ε) δc) (ε / 4) / 2 ≤ (ε / 4) / 2 :=
       div_le_div_of_nonneg_right (min_le_right _ _) (by norm_num)
-    linarith
+    linarith only [h2]
   have hstep : ∀ ε : ℝ, ∃ S : C(K, RegularLoop I Q), 0 < ε →
       ∃ H : ContinuousMap.Homotopy Γ (regularLoopInclusion.comp S),
         HasContinuousSmoothJets e S ∧
@@ -1454,7 +1454,8 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
           apply ContinuousMap.ext
           intro θ
           let a := AddCircle.equivIco (1 : ℝ) 0 θ
-          have ha : a.1 ∈ Icc (0 : ℝ) 1 := ⟨a.2.1, by linarith [a.2.2]⟩
+          have ha : a.1 ∈ Icc (0 : ℝ) 1 :=
+            ⟨a.2.1, by simpa only [zero_add] using a.2.2.le⟩
           have hval : e.map (loopLift γ.toContinuousLoop a.1) =
               e.map (loopLift δ.toContinuousLoop a.1) :=
             congrArg (fun f : C(Icc (0 : ℝ) 1,
@@ -1498,7 +1499,8 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
       obtain ⟨δ1, hδ1, hδ1A⟩ :=
         DifferentialGeometry.Topology.smoothPeriodic_uniform_C1_superposition A hA1 hAd2
           hU hR hmapU hη'p
-      have hmin : 0 < min (η' : ℝ) (8 * δ1) := lt_min hη'p (by linarith)
+      have hmin : 0 < min (η' : ℝ) (8 * δ1) :=
+        lt_min hη'p (mul_pos (by norm_num) hδ1)
       have hev : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε ∈ Ioo (0 : ℝ) (min (η' : ℝ) (8 * δ1)) :=
         Ioo_mem_nhdsGT hmin
       filter_upwards [hev] with ε hε k
@@ -1509,7 +1511,7 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
       have hεδ : ε < 8 * δ1 := hε.2.trans_le (min_le_right _ _)
       have hlt : (φb ε).rOut < δ1 := by
         rw [hφr]
-        exact lt_of_le_of_lt (hrad_le ε hε.1) (by linarith [hεδ])
+        exact lt_of_le_of_lt (hrad_le ε hε.1) (by linarith only [hεδ])
       obtain ⟨-, hval1, hder1⟩ := hδ1A (φb ε) hlt k t.1
       have hsv : ∀ s : ℝ, (S ε k).toContinuousLoop (s : Surgery.Topology.Circle) =
           r (DifferentialGeometry.Analysis.smoothPeriodic (φb ε)
@@ -1555,7 +1557,7 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
         intro k θ
         have h := hSclose ε hε.1 k θ
         rw [hΓk k] at h
-        exact h.trans_le (lt_of_le_of_lt (min_le_right _ _) (by linarith)).le
+        exact h.trans_le ((min_le_right _ _).trans (half_lt_self hη₀).le)
       obtain ⟨R, hRc, hR0, hR1, hRconst⟩ := hnear K (fun k => Γ₁ k) (fun k => S ε k)
         Γ₁.continuous (S ε).continuous hclose'
       refine ⟨⟨⟨R, hRc⟩, fun k => hR0 k, fun k => hR1 k⟩, ?_⟩
@@ -1583,7 +1585,7 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
         exact h1
       refine Metric.mem_cthickening_of_dist_le _ (e.map (Γ k (s : Surgery.Topology.Circle)))
         ρ₀ (range e.map) (mem_range_self _) (le_of_lt ?_)
-      linarith
+      exact h2.trans (half_lt_self hρ₀)
     have hLipA : LipschitzWith (Ce * V)
         (fun θ : Surgery.Topology.Circle => e.map (Γ k θ)) := by
       intro x y
@@ -1641,17 +1643,17 @@ theorem rfs_loop_smoothing (g : SmoothRiemannianMetric I Q) {N : ℕ}
           ≤ (Cr : ℝ) * ‖deriv w t‖ :=
             hCr _ (hmem t) _
         _ ≤ (Cr : ℝ) * (((Ce * V : ℝ≥0)) : ℝ) :=
-            mul_le_mul_of_nonneg_left (norm_deriv_le_of_lipschitz hLipB) (by positivity)
+            mul_le_mul_of_nonneg_left (norm_deriv_le_of_lipschitz hLipB) Cr.coe_nonneg
         _ ≤ (((Cr * Ce + 1) * V : ℝ≥0) : ℝ) := by
             have h1 : (Cr : ℝ) * (Ce : ℝ) ≤ ((Cr * Ce + 1 : ℝ≥0) : ℝ) := by
               rw [NNReal.coe_add, NNReal.coe_one, NNReal.coe_mul]
-              linarith
+              exact le_add_of_nonneg_right zero_le_one
             calc (Cr : ℝ) * (((Ce * V : ℝ≥0)) : ℝ)
                 = ((Cr : ℝ) * (Ce : ℝ)) * (V : ℝ) := by
                   rw [NNReal.coe_mul]
-                  ring
+                  exact (mul_assoc _ _ _).symm
               _ ≤ (((Cr * Ce + 1 : ℝ≥0)) : ℝ) * (V : ℝ) :=
-                  mul_le_mul_of_nonneg_right h1 (by positivity)
+                  mul_le_mul_of_nonneg_right h1 V.coe_nonneg
               _ = (((Cr * Ce + 1) * V : ℝ≥0) : ℝ) := by rw [NNReal.coe_mul]
     exact regularLoop_lipschitz_of_speed_bound g (S ε k) (by positivity) hspeed x y
 

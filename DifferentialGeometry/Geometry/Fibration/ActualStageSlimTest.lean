@@ -165,9 +165,9 @@ theorem fc27_slim_test_GAF3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ :
             ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ := sgp05_row hΔ hβ₂ hβ₂1 heg heg1
   have hθ2 : θ ^ 2 / 10 ^ 6 < 1 / 100 := by
-    have : θ ^ 2 < 1 := by nlinarith
+    have : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
     rw [div_lt_iff₀ (by norm_num)]
-    linarith
+    linarith only [this]
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr

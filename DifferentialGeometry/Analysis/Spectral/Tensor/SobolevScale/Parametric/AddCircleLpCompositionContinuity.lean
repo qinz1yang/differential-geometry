@@ -74,6 +74,24 @@ theorem tendstoInMeasure_scalarHs_composition
     TendstoInMeasure μ v atTop v0 := by
   exact tendstoInMeasure_scalar_composition_of_order μ g k rfl F hF hU u u0 v v0 hu hv
 
+private theorem lp_norm_majorant_ae
+    {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
+    (μ : Measure Ω) [IsFiniteMeasure μ]
+    {p : ℝ≥0∞} [Fact (1 ≤ p)] (C c : ℝ) (w : Lp E p μ) :
+    let one : Lp ℝ p μ := (memLp_const (1 : ℝ)).toLp (fun _ : Ω => 1)
+    let q : Lp E p μ → Lp ℝ p μ :=
+      lipschitzWith_one_norm.compLp (norm_zero : ‖(0 : E)‖ = 0)
+    ∀ᵐ t ∂μ, (C • (one + c • q w)) t = C * (1 + c * ‖w t‖) := by
+  intro one q
+  filter_upwards [Lp.coeFn_smul C (one + c • q w), Lp.coeFn_add one (c • q w),
+    (memLp_const (1 : ℝ) : MemLp (fun _ : Ω => (1 : ℝ)) p μ).coeFn_toLp,
+    Lp.coeFn_smul c (q w),
+    lipschitzWith_one_norm.coeFn_compLp (norm_zero : ‖(0 : E)‖ = 0) w] with t h₁ h₂ h₃ h₄ h₅
+  change one t = 1 at h₃
+  change q w t = ‖w t‖ at h₅
+  simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul] at h₁ h₂ h₄
+  rw [h₁, h₂, h₄, h₃, h₅]
+
 private theorem tendsto_lp_scalarHs_composition_seq_of_lower_order_bound
     {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]
     {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ (⊤ : ℝ≥0∞))
@@ -116,15 +134,7 @@ private theorem tendsto_lp_scalarHs_composition_seq_of_lower_order_bound
   have hq : Continuous q := lipschitzWith_one_norm.continuous_compLp (norm_zero : ‖(0 : E)‖ = 0)
   have hB : Continuous B := (continuous_const.add (hq.const_smul c)).const_smul C
   have hBeval (w : Lp E p μ) : ∀ᵐ t ∂μ, B w t = C * (1 + c * ‖w t‖) := by
-    filter_upwards [Lp.coeFn_smul C (one + c • q w), Lp.coeFn_add one (c • q w),
-      (memLp_const (1 : ℝ) : MemLp (fun _ : Ω => (1 : ℝ)) p μ).coeFn_toLp,
-      Lp.coeFn_smul c (q w),
-      lipschitzWith_one_norm.coeFn_compLp (norm_zero : ‖(0 : E)‖ = 0) w] with t h₁ h₂ h₃ h₄ h₅
-    change (C • (one + c • q w)) t = _
-    change one t = 1 at h₃
-    change q w t = ‖w t‖ at h₅
-    simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul] at h₁ h₂ h₄
-    rw [h₁, h₂, h₄, h₃, h₅]
+    exact lp_norm_majorant_ae μ C c w
   apply Lp.tendsto_of_tendstoInMeasure_of_ae_norm_le hp v v0
     (fun n => B (u n)) (B u0) (hB.tendsto u0 |>.comp hu) _ hv
   intro n

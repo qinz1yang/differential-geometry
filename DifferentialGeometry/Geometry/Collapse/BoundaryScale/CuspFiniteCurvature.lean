@@ -226,7 +226,7 @@ theorem CuspEmbedding.sectional_pinching
         metricRm04StandardAt g (e.toFun q) u w w u ∧
       metricRm04StandardAt g (e.toFun q) u w w u ≤
         -(1 / 8) * (g.inner _ u u * g.inner _ w w - g.inner _ u w ^ 2) := by
-  have hint := e.abs_metricRm04StandardAt_add_quarter_le hK (by linarith) hq
+  have hint := e.abs_metricRm04StandardAt_add_quarter_le hK (by linarith only [hδ]) hq
   have hm := e.abs_pullback_inner_sub_le hq
   let A : TangentSpace halfCollarModel q → TangentSpace halfCollarModel q →
       TangentSpace halfCollarModel q → TangentSpace halfCollarModel q → ℝ :=
@@ -250,25 +250,33 @@ theorem CuspEmbedding.sectional_pinching
       bianchi := fun a b z t => hB.bianchi _ _ _ _ }
   have hAn : IsAlgCurvForm (fun a b c d => -A a b c d) :=
     { add_left := fun a b y z t => by
-        simp only [hA.add_left a b y z t]; ring
+        rw [hA.add_left a b y z t, neg_add]
       smul_left := fun r a y z t => by
-        simp only [hA.smul_left r a y z t]; ring
+        rw [hA.smul_left r a y z t, mul_neg]
       anti_first := fun a b z t => by
         simp only [hA.anti_first a b z t]
       anti_last := fun a b z t => by
         simp only [hA.anti_last a b z t]
       bianchi := fun a b z t => by
-        have h := hA.bianchi a b z t
-        linarith }
+        simpa only [neg_add, neg_zero] using
+          congrArg (fun r : ℝ => -r) (hA.bianchi a b z t) }
   let G' : TangentSpace halfCollarModel q →ₗ[ℝ] TangentSpace halfCollarModel q →ₗ[ℝ] ℝ :=
     { toFun := fun a => (e.cusp.metric.inner q a).toLinearMap
-      map_add' := by intros; ext; simp
-      map_smul' := by intros; ext; simp }
+      map_add' := fun a b => LinearMap.ext fun c =>
+        congrArg (fun t : TangentSpace halfCollarModel q →L[ℝ] ℝ => t c)
+          (map_add (e.cusp.metric.inner q) a b)
+      map_smul' := fun r a => LinearMap.ext fun b =>
+        congrArg (fun t : TangentSpace halfCollarModel q →L[ℝ] ℝ => t b)
+          (map_smul (e.cusp.metric.inner q) r a) }
   let g'' : TangentSpace halfCollarModel q →ₗ[ℝ] TangentSpace halfCollarModel q →ₗ[ℝ] ℝ :=
     { toFun := fun a =>
         (localPullInner (I := halfCollarModel) (J := W.model) g e.toFun q a).toLinearMap
-      map_add' := by intros; ext; simp
-      map_smul' := by intros; ext; simp }
+      map_add' := fun a b => LinearMap.ext fun c =>
+        congrArg (fun t : TangentSpace halfCollarModel q →L[ℝ] ℝ => t c)
+          (map_add (localPullInner (I := halfCollarModel) (J := W.model) g e.toFun q) a b)
+      map_smul' := fun r a => LinearMap.ext fun b =>
+        congrArg (fun t : TangentSpace halfCollarModel q →L[ℝ] ℝ => t b)
+          (map_smul (localPullInner (I := halfCollarModel) (J := W.model) g e.toFun q) r a) }
   have hg'' (a b : TangentSpace halfCollarModel q) : g'' a b =
       g.inner (e.toFun q) (mfderiv halfCollarModel W.model e.toFun q a)
         (mfderiv halfCollarModel W.model e.toFun q b) :=
@@ -284,7 +292,7 @@ theorem CuspEmbedding.sectional_pinching
     have h := hm a a
     rw [mul_assoc, Real.mul_self_sqrt (metric_inner_self_nonneg _ _ _)] at h
     rw [hg'']
-    constructor <;> linarith [(abs_le.mp h).1, (abs_le.mp h).2]
+    constructor <;> linarith only [(abs_le.mp h).1, (abs_le.mp h).2]
   have hoff (a b : TangentSpace halfCollarModel q) (hab : e.cusp.metric.inner q a b = 0) :
       (g'' a b) ^ 2 ≤ δ ^ 2 * (e.cusp.metric.inner q a a * e.cusp.metric.inner q b b) := by
     have hα := metric_inner_self_nonneg e.cusp.metric q a
@@ -296,7 +304,7 @@ theorem CuspEmbedding.sectional_pinching
     rw [sq_abs] at h2
     refine h2.trans (le_of_eq ?_)
     rw [mul_pow, mul_pow, Real.sq_sqrt hα, Real.sq_sqrt hβ]
-    ring
+    exact mul_assoc _ _ _
   have hcurv (a b : TangentSpace halfCollarModel q) (hab : e.cusp.metric.inner q a b = 0) :
       -(1 / 4 : ℝ) * (e.cusp.metric.inner q a a * e.cusp.metric.inner q b b) -
           (360 + 81 / 2) * δ * (e.cusp.metric.inner q a a * e.cusp.metric.inner q b b) ≤
@@ -308,9 +316,9 @@ theorem CuspEmbedding.sectional_pinching
     have h' := abs_le.mp h
     constructor
     · change _ ≤ metricRm04StandardAt g (e.toFun q) _ _ _ _
-      linarith [h'.1]
+      linarith only [h'.1]
     · change metricRm04StandardAt g (e.toFun q) _ _ _ _ ≤ _
-      linarith [h'.2]
+      linarith only [h'.2]
   have hlow := hA.sectional_lower_bound_of_orthogonal G' g'' hGpos hgsym (c := -(1 / 2)) (by
     intro a b hab
     change e.cusp.metric.inner q a b = 0 at hab
@@ -333,8 +341,8 @@ theorem CuspEmbedding.sectional_pinching
   have hu' := hup (L.symm u) (L.symm w)
   simp only [hg'', A, hsurj] at hl hu'
   constructor
-  · linarith
-  · linarith
+  · exact hl
+  · simpa only [neg_neg, neg_mul] using neg_le_neg hu'
 
 /-- **Pinching in the consumer shape of `G_consumer_clauses_of_pinching`.** -/
 theorem cusp_sectional_pinching :

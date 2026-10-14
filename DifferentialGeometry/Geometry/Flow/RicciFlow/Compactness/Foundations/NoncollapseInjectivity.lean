@@ -123,7 +123,10 @@ private lemma cheeger_gromov_taylor_fit {s : Real} (hs : 0 < s) :
 
 private lemma cheeger_gromov_taylor_quarter {s : Real} (hs : 0 < s) :
     s < (5 * s) / 4 := by
-  nlinarith
+  apply (lt_div_iff₀ (by norm_num : (0 : Real) < 4)).2
+  calc
+    s * 4 = 4 * s := mul_comm _ _
+    _ < 5 * s := mul_lt_mul_of_pos_right (by norm_num) hs
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

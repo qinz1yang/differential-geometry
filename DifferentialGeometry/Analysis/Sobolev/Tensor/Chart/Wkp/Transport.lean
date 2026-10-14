@@ -114,6 +114,19 @@ theorem secTriv_trans
   unfold secTriv
   rw [Bundle.Trivialization.symmL_continuousLinearMapAt
     (rawRSTriv (E := E) (I := I) (M := M) r s γ) hxγ' (S x)]
+private theorem component_sum_smul
+    {V ι : Type*} [AddCommMonoid V] [Module ℝ V] [Fintype ι]
+    {FL : Type*} [FunLike FL V V] [LinearMapClass FL ℝ V V]
+    {FP : Type*} [FunLike FP V ℝ] [LinearMapClass FP ℝ V ℝ]
+    (L : FL) (p : FP) (v : V) (b : ι → V) (c : ι → ℝ)
+    (hv : v = ∑ i : ι, c i • b i) :
+    p (L v) = ∑ i : ι, p (L (b i)) * c i := by
+  classical
+  rw [hv, map_sum L, map_sum p]
+  refine Finset.sum_congr rfl ?_
+  intro i _
+  rw [map_smul L, map_smul p, smul_eq_mul, mul_comm]
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 theorem secCompRaw_trans
@@ -130,46 +143,30 @@ theorem secCompRaw_trans
     tensorRSModelNormedAddCommGroup r s
   let : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
     tensorRSModelNormedSpace r s
-  obtain ⟨hxγ, hxα⟩ := hx
-  unfold secCompRaw
-  rw [secTriv_trans (E := E) (I := I) (M := M)
-    r s S γ α hxγ hxα]
-  set L : TensorRSModel r s ℝ E ≃L[ℝ] TensorRSModel r s ℝ E :=
+  let v : TensorRSModel r s ℝ E := secTriv (I := I) (M := M) r s S γ x
+  let L : TensorRSModel r s ℝ E ≃L[ℝ] TensorRSModel r s ℝ E :=
     (rawRSTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
-      (rawRSTriv (E := E) (I := I) (M := M) r s α) x with hL_def
-  have hsum := tensorRSModel_eq_sum_basis (E := E) r s
-    (secTriv (I := I) (M := M) r s S γ x)
-  conv_lhs => rw [hsum]
-  rw [show (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            tensorChartComponentProjection (E := E) r s Idx Jdx
-                (secTriv (I := I) (M := M) r s S γ x) •
-              tensorChartBasisElement (E := E) r s Idx Jdx) =
-        ∑ Q : TensorCompIdx (E := E) r s,
-          tensorChartComponentProjection (E := E) r s Q.1 Q.2
-              (secTriv (I := I) (M := M) r s S γ x) •
-            tensorChartBasisElement (E := E) r s Q.1 Q.2 from
-    (Finset.sum_product'
-      (s := (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))))
-      (t := (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))))
-      (f := fun Idx Jdx =>
-        tensorChartComponentProjection (E := E) r s Idx Jdx
-            (secTriv (I := I) (M := M) r s S γ x) •
-          tensorChartBasisElement (E := E) r s Idx Jdx)).symm]
-  rw [map_sum L,
-    map_sum (tensorChartComponentProjection (E := E) r s P₀.1 P₀.2)]
-  refine Finset.sum_congr rfl ?_
-  intro Q _
-  rw [map_smul L,
-    map_smul (tensorChartComponentProjection (E := E) r s P₀.1 P₀.2),
-    smul_eq_mul]
-  rw [show tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
-          (L (tensorChartBasisElement (E := E) r s Q.1 Q.2)) =
-        transitionCoeff (E := E) (I := I) (M := M)
-          r s γ α P₀ Q x from by
-      rw [hL_def]
-      rfl]
-  ring
+      (rawRSTriv (E := E) (I := I) (M := M) r s α) x
+  let p := tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
+  let b : TensorCompIdx (E := E) r s → TensorRSModel r s ℝ E :=
+    fun Q => tensorChartBasisElement (E := E) r s Q.1 Q.2
+  let c : TensorCompIdx (E := E) r s → ℝ :=
+    fun Q => tensorChartComponentProjection (E := E) r s Q.1 Q.2 v
+  have hv : v = ∑ Q : TensorCompIdx (E := E) r s, c Q • b Q :=
+    (tensorRSModel_eq_sum_basis (E := E) r s v).trans
+      (Finset.sum_product'
+        (s := (Finset.univ : Finset (Fin r → Fin (Module.finrank ℝ E))))
+        (t := (Finset.univ : Finset (Fin s → Fin (Module.finrank ℝ E))))
+        (f := fun Idx Jdx =>
+          tensorChartComponentProjection (E := E) r s Idx Jdx v •
+            tensorChartBasisElement (E := E) r s Idx Jdx)).symm
+  change p (secTriv (I := I) (M := M) r s S α x) =
+    ∑ Q : TensorCompIdx (E := E) r s, p (L (b Q)) * c Q
+  calc
+    p (secTriv (I := I) (M := M) r s S α x) = p (L v) :=
+      congrArg p (secTriv_trans (E := E) (I := I) (M := M) r s S γ α hx.1 hx.2)
+    _ = ∑ Q : TensorCompIdx (E := E) r s, p (L (b Q)) * c Q :=
+      component_sum_smul L p v b c hv
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in

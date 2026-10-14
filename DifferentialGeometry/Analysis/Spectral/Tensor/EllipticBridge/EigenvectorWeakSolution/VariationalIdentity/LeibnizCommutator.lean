@@ -393,6 +393,32 @@ theorem chartBilinear_diff_variational_identity
       diffVariationalSource (I := I) (M := M) g α D l y * ψ y
       ∂(volume : Measure EuclN) := by
   classical
+  have h_rearrange (a b p c m d e : ℝ)
+      (h : a + b - p + -(c + m) = -(d + e)) :
+      p + m = a + b - c + d + e := by
+    linarith only [h]
+  have h_sum_integral (μ : Measure EuclN)
+      (F : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → EuclN → ℝ)
+      (hF : ∀ i j, Integrable (F i j) μ) :
+      (∫ y, (∑ i, ∑ j, F i j y) ∂μ) = ∑ i, ∑ j, (∫ y, F i j y ∂μ) := by
+    rw [integral_finsetSum _ (fun i _ =>
+      integrable_finsetSum _ (fun j _ => hF i j))]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    exact integral_finsetSum _ (fun j _ => hF i j)
+  have h_integral_add_five (μ : Measure EuclN) (a b c d e : EuclN → ℝ)
+      (ha : Integrable a μ) (hb : Integrable b μ) (hc : Integrable c μ)
+      (hd : Integrable d μ) (he : Integrable e μ) :
+      (∫ y, (a y + b y + c y + d y + e y) ∂μ) =
+      (∫ y, a y ∂μ) + (∫ y, b y ∂μ) + (∫ y, c y ∂μ) +
+        (∫ y, d y ∂μ) + (∫ y, e y ∂μ) := by
+    have hab : Integrable (fun y => a y + b y) μ := ha.add hb
+    have habc : Integrable (fun y => a y + b y + c y) μ := hab.add hc
+    have habcd : Integrable (fun y => a y + b y + c y + d y) μ := habc.add hd
+    rw [MeasureTheory.integral_add habcd he,
+      MeasureTheory.integral_add habc hd,
+      MeasureTheory.integral_add hab hc,
+      MeasureTheory.integral_add ha hb]
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
@@ -404,6 +430,79 @@ theorem chartBilinear_diff_variational_identity
     hasCompactSupport_partial (ψ := ψ) hψ_cs l
   have hψ_l_support : tsupport ψ_l ⊆ Ω :=
     (tsupport_partial_subset ψ l).trans hψ_support
+  set A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun i j =>
+      ∫ y in Ω,
+        (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
+            (EuclideanSpace.single j 1) * D.weakPartial i y * ψ y
+        ∂(volume : Measure EuclN) with hA_pair_def
+  set B_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun i j =>
+      ∫ y in Ω,
+        weightedInvGramDerivOnEuclid (I := I) g α i j l y *
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j (D.weakPartial i) Ω y *
+          ψ y
+        ∂(volume : Measure EuclN) with hB_pair_def
+  set PR_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun i j =>
+      ∫ y in Ω,
+        weightedInvGramOnEuclid (I := I) g α i j y *
+          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l (D.weakPartial i) Ω y *
+          (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
+        ∂(volume : Measure EuclN) with hPR_pair_def
+  set LHS_m_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun i j =>
+      ∫ y in Ω,
+        weightedInvGramOnEuclid (I := I) g α i j y *
+          D.weakPartial i y *
+          (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)
+        ∂(volume : Measure EuclN) with hLHS_m_pair_def
+  have h_principal_pair : ∀ i j : Fin (Module.finrank ℝ E),
+      LHS_m_pair i j = A_pair i j + B_pair i j - PR_pair i j := by
+    intro i j
+    set ψ_j : EuclN → ℝ := fun y =>
+      (fderiv ℝ ψ y) (EuclideanSpace.single j 1) with hψ_j_def
+    have hψ_j_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_j :=
+      contDiff_partial (ψ := ψ) hψ_smooth j
+    have hψ_j_cs : HasCompactSupport ψ_j :=
+      hasCompactSupport_partial (ψ := ψ) hψ_cs j
+    have hψ_j_support : tsupport ψ_j ⊆ Ω :=
+      (tsupport_partial_subset ψ j).trans hψ_support
+    have h_lhs_schwarz : LHS_m_pair i j =
+        ∫ y in Ω,
+          weightedInvGramOnEuclid (I := I) g α i j y *
+            D.weakPartial i y *
+            (fderiv ℝ ψ_j y) (EuclideanSpace.single l 1)
+          ∂(volume : Measure EuclN) := by
+      change (∫ y in Ω,
+          weightedInvGramOnEuclid (I := I) g α i j y *
+            D.weakPartial i y *
+            (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)
+          ∂(volume : Measure EuclN)) = _
+      refine setIntegral_congr_fun hΩ_meas (fun y _ => ?_)
+      rw [partial_swap (ψ := ψ) hψ_smooth y j l]
+    have h_pp := chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial (I := I) (M := M) α
+      (h_wp_memW1p i)
+      (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j)
+      hψ_j_smooth hψ_j_cs hψ_j_support l
+    have h_inner := chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial (I := I) (M := M) α
+      (h_wp_memW1p i)
+      (weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α i j l)
+      hψ_smooth hψ_cs hψ_support j
+    have h_pp' : LHS_m_pair i j =
+        -((∫ y in Ω,
+            weightedInvGramDerivOnEuclid (I := I) g α i j l y *
+              D.weakPartial i y * ψ_j y
+            ∂(volume : Measure EuclN)) + PR_pair i j) := by
+      rw [h_lhs_schwarz]
+      exact h_pp
+    have h_inner' :
+        (∫ y in Ω,
+            weightedInvGramDerivOnEuclid (I := I) g α i j l y *
+              D.weakPartial i y * ψ_j y
+            ∂(volume : Measure EuclN)) =
+        -(A_pair i j + B_pair i j) := h_inner
+    rw [h_pp', h_inner', neg_add, neg_neg, sub_eq_add_neg]
   have h_level0 := D.variational_identity ψ_l hψ_l_smooth hψ_l_cs hψ_l_support
   have h_a_cont : ∀ i j : Fin (Module.finrank ℝ E),
       ContinuousOn (weightedInvGramOnEuclid (I := I) g α i j) Ω :=
@@ -484,80 +583,6 @@ theorem chartBilinear_diff_variational_identity
     fun K hKc hKi =>
       memLp_restrict_of_memLp_restrict
         (chosenWeakPartialOrZero_memLp_of_mem h_u_memW1p l) hKc hKi
-  set A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j =>
-      ∫ y in Ω,
-        (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
-            (EuclideanSpace.single j 1) * D.weakPartial i y * ψ y
-        ∂(volume : Measure EuclN) with hA_pair_def
-  set B_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j =>
-      ∫ y in Ω,
-        weightedInvGramDerivOnEuclid (I := I) g α i j l y *
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j (D.weakPartial i) Ω y *
-          ψ y
-        ∂(volume : Measure EuclN) with hB_pair_def
-  set PR_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j =>
-      ∫ y in Ω,
-        weightedInvGramOnEuclid (I := I) g α i j y *
-          chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l (D.weakPartial i) Ω y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-        ∂(volume : Measure EuclN) with hPR_pair_def
-  set LHS_m_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
-    fun i j =>
-      ∫ y in Ω,
-        weightedInvGramOnEuclid (I := I) g α i j y *
-          D.weakPartial i y *
-          (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)
-        ∂(volume : Measure EuclN) with hLHS_m_pair_def
-  have h_principal_pair : ∀ i j : Fin (Module.finrank ℝ E),
-      LHS_m_pair i j = A_pair i j + B_pair i j - PR_pair i j := by
-    intro i j
-    set ψ_j : EuclN → ℝ := fun y =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single j 1) with hψ_j_def
-    have hψ_j_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_j :=
-      contDiff_partial (ψ := ψ) hψ_smooth j
-    have hψ_j_cs : HasCompactSupport ψ_j :=
-      hasCompactSupport_partial (ψ := ψ) hψ_cs j
-    have hψ_j_support : tsupport ψ_j ⊆ Ω :=
-      (tsupport_partial_subset ψ j).trans hψ_support
-    have h_lhs_schwarz : LHS_m_pair i j =
-        ∫ y in Ω,
-          weightedInvGramOnEuclid (I := I) g α i j y *
-            D.weakPartial i y *
-            (fderiv ℝ ψ_j y) (EuclideanSpace.single l 1)
-          ∂(volume : Measure EuclN) := by
-      change (∫ y in Ω,
-          weightedInvGramOnEuclid (I := I) g α i j y *
-            D.weakPartial i y *
-            (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)
-          ∂(volume : Measure EuclN)) = _
-      refine setIntegral_congr_fun hΩ_meas (fun y _ => ?_)
-      rw [partial_swap (ψ := ψ) hψ_smooth y j l]
-    have h_pp := chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial (I := I) (M := M) α
-      (h_wp_memW1p i)
-      (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j)
-      hψ_j_smooth hψ_j_cs hψ_j_support l
-    have h_inner := chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial (I := I) (M := M) α
-      (h_wp_memW1p i)
-      (weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α i j l)
-      hψ_smooth hψ_cs hψ_support j
-    have h_pp' : LHS_m_pair i j =
-        -((∫ y in Ω,
-            weightedInvGramDerivOnEuclid (I := I) g α i j l y *
-              D.weakPartial i y * ψ_j y
-            ∂(volume : Measure EuclN)) + PR_pair i j) := by
-      rw [h_lhs_schwarz]
-      exact h_pp
-    have h_inner' :
-        (∫ y in Ω,
-            weightedInvGramDerivOnEuclid (I := I) g α i j l y *
-              D.weakPartial i y * ψ_j y
-            ∂(volume : Measure EuclN)) =
-        -(A_pair i j + B_pair i j) := h_inner
-    rw [h_pp', h_inner']
-    ring
   have h_int_LHS : ∀ i j : Fin (Module.finrank ℝ E),
       Integrable (fun y => weightedInvGramOnEuclid (I := I) g α i j y *
           D.weakPartial i y *
@@ -606,17 +631,7 @@ theorem chartBilinear_diff_variational_identity
       ∂(volume : Measure EuclN) with hRHS0_def
   have h_level0' : LHS_principal0 + LHS_mass0 = RHS0 := h_level0
   have h_swap_principal0 : LHS_principal0 = ∑ i, ∑ j, LHS_m_pair i j := by
-    change (∫ y in Ω,
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            weightedInvGramOnEuclid (I := I) g α i j y *
-              D.weakPartial i y *
-              (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1))
-        ∂(volume : Measure EuclN)) = _
-    rw [integral_finsetSum _ (fun i _ =>
-      (integrable_finsetSum _ (fun j _ => h_int_LHS i j)))]
-    refine Finset.sum_congr rfl ?_; intro i _
-    rw [integral_finsetSum _ (fun j _ => h_int_LHS i j)]
+    exact h_sum_integral _ _ h_int_LHS
   have h_sum_principal :
       ∑ i, ∑ j, LHS_m_pair i j =
       (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) -
@@ -626,27 +641,8 @@ theorem chartBilinear_diff_variational_identity
           refine Finset.sum_congr rfl ?_; intro i _
           refine Finset.sum_congr rfl ?_; intro j _
           exact h_principal_pair i j
-      _ = ∑ i, ∑ j, (A_pair i j + (B_pair i j + (-(PR_pair i j)))) := by
-          refine Finset.sum_congr rfl ?_; intro i _
-          refine Finset.sum_congr rfl ?_; intro j _
-          ring
-      _ = ∑ i, (∑ j, A_pair i j) +
-            ∑ i, (∑ j, (B_pair i j + (-(PR_pair i j)))) := by
-          rw [← Finset.sum_add_distrib]
-          refine Finset.sum_congr rfl ?_; intro i _
-          exact Finset.sum_add_distrib
-      _ = (∑ i, ∑ j, A_pair i j) +
-          ((∑ i, ∑ j, B_pair i j) + ∑ i, ∑ j, -(PR_pair i j)) := by
-          congr 1
-          rw [show (fun i => ∑ j, (B_pair i j + (-(PR_pair i j)))) =
-              (fun i => (∑ j, B_pair i j) + (∑ j, -(PR_pair i j))) by
-            funext i; exact Finset.sum_add_distrib]
-          exact Finset.sum_add_distrib
-      _ = (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) -
-          (∑ i, ∑ j, PR_pair i j) := by
-          simp_rw [Finset.sum_neg_distrib (s :=
-            (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
-          ring
+      _ = _ := by
+          simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
   set N_C : ℝ :=
     ∫ y in Ω, densityDerivOnEuclid (I := I) g α l y *
       D.uChart y * ψ y ∂(volume : Measure EuclN) with hN_C_def
@@ -681,7 +677,7 @@ theorem chartBilinear_diff_variational_identity
       (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) - N_C + N_D + N_E := by
     have h := h_level0'
     rw [h_swap_principal0, h_sum_principal, h_mass_ibp, h_rhs_ibp] at h
-    linarith only [h]
+    exact h_rearrange _ _ _ _ _ _ _ h
   set goal_LHS_principal : ℝ :=
     ∫ y in Ω,
       (∑ i : Fin (Module.finrank ℝ E),
@@ -691,17 +687,7 @@ theorem chartBilinear_diff_variational_identity
             (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
       ∂(volume : Measure EuclN) with hgoal_LHS_principal_def
   have h_goal_principal_eq : goal_LHS_principal = ∑ i, ∑ j, PR_pair i j := by
-    change (∫ y in Ω,
-        (∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            weightedInvGramOnEuclid (I := I) g α i j y *
-              chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l (D.weakPartial i) Ω y *
-              (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-        ∂(volume : Measure EuclN)) = _
-    rw [integral_finsetSum _ (fun i _ =>
-      (integrable_finsetSum _ (fun j _ => h_int_PR i j)))]
-    refine Finset.sum_congr rfl ?_; intro i _
-    rw [integral_finsetSum _ (fun j _ => h_int_PR i j)]
+    exact h_sum_integral _ _ h_int_PR
   set goal_RHS : ℝ :=
     ∫ y in Ω,
       diffVariationalSource (I := I) (M := M) g α D l y * ψ y
@@ -731,8 +717,7 @@ theorem chartBilinear_diff_variational_identity
       intro y
       unfold diffVariationalSource
       simp only [add_mul, sub_mul, Finset.sum_mul, hf_A_def, hf_B_def, hf_C_def,
-        hf_D_def, hf_E_def]
-      ring
+        hf_D_def, hf_E_def, sub_eq_add_neg, neg_mul, ← hΩ_def]
     rw [show goal_RHS = ∫ y in Ω,
         diffVariationalSource (I := I) (M := M) g α D l y * ψ y
         ∂(volume : Measure EuclN) from rfl,
@@ -758,35 +743,13 @@ theorem chartBilinear_diff_variational_identity
         ((volume : Measure EuclN).restrict Ω) := h_sum_AB.add hint_C
     have h_sum_ABCD : Integrable (fun y => f_A y + f_B y + f_C y + f_D y)
         ((volume : Measure EuclN).restrict Ω) := h_sum_ABC.add hint_D
-    rw [MeasureTheory.integral_add h_sum_ABCD hint_E]
-    rw [MeasureTheory.integral_add h_sum_ABC hint_D]
-    rw [MeasureTheory.integral_add h_sum_AB hint_C]
-    rw [MeasureTheory.integral_add hint_A hint_B]
+    rw [h_integral_add_five _ _ _ _ _ _ hint_A hint_B hint_C hint_D hint_E]
     have h_int_f_A : (∫ y in Ω, f_A y ∂(volume : Measure EuclN)) =
         ∑ i, ∑ j, A_pair i j := by
-      change (∫ y in Ω,
-          ∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
-                (EuclideanSpace.single j 1) * D.weakPartial i y * ψ y
-          ∂(volume : Measure EuclN)) = _
-      rw [integral_finsetSum _ (fun i _ =>
-        (integrable_finsetSum _ (fun j _ => h_int_A i j)))]
-      refine Finset.sum_congr rfl ?_; intro i _
-      rw [integral_finsetSum _ (fun j _ => h_int_A i j)]
+      exact h_sum_integral _ _ h_int_A
     have h_int_f_B : (∫ y in Ω, f_B y ∂(volume : Measure EuclN)) =
         ∑ i, ∑ j, B_pair i j := by
-      change (∫ y in Ω,
-          ∑ i : Fin (Module.finrank ℝ E),
-            ∑ j : Fin (Module.finrank ℝ E),
-              weightedInvGramDerivOnEuclid (I := I) g α i j l y *
-              chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 j
-                (D.weakPartial i) Ω y * ψ y
-          ∂(volume : Measure EuclN)) = _
-      rw [integral_finsetSum _ (fun i _ =>
-        (integrable_finsetSum _ (fun j _ => h_int_B i j)))]
-      refine Finset.sum_congr rfl ?_; intro i _
-      rw [integral_finsetSum _ (fun j _ => h_int_B i j)]
+      exact h_sum_integral _ _ h_int_B
     have h_int_f_C : (∫ y in Ω, f_C y ∂(volume : Measure EuclN)) = -N_C := by
       change (∫ y in Ω,
           -(densityDerivOnEuclid (I := I) g α l y * D.uChart y * ψ y)
@@ -795,7 +758,7 @@ theorem chartBilinear_diff_variational_identity
     have h_int_f_D : (∫ y in Ω, f_D y ∂(volume : Measure EuclN)) = N_D := rfl
     have h_int_f_E : (∫ y in Ω, f_E y ∂(volume : Measure EuclN)) = N_E := rfl
     rw [h_int_f_A, h_int_f_B, h_int_f_C, h_int_f_D, h_int_f_E]
-    ring
+    simp only [sub_eq_add_neg]
   change goal_LHS_principal + N_mass_C2 = goal_RHS
   rw [h_goal_principal_eq, h_goal_RHS_decomp]
   exact h_combine

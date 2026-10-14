@@ -384,10 +384,14 @@ theorem exists_endChart_of_mem_boundary (L : Geometry.SimplicialComplex ℝ E) [
     rw [Prod.snd_add, Prod.snd_neg, hM', hM', hℓ'y, neg_zero, add_zero]
   have hsmall : ∀ p : (ℝ × ℝ) × ℝ, ∃ s : ℝ, 0 < s ∧ s • p ∈ ball (0 : (ℝ × ℝ) × ℝ) ρT := by
     intro p
-    refine ⟨ρT / (2 * (‖p‖ + 1)), by positivity, ?_⟩
-    rw [mem_ball_zero_iff, norm_smul, Real.norm_of_nonneg (by positivity), div_mul_eq_mul_div,
-      div_lt_iff₀ (by positivity)]
-    nlinarith [norm_nonneg p]
+    have hn : 0 ≤ ‖p‖ := norm_nonneg p
+    have hden : 0 < 2 * (‖p‖ + 1) :=
+      mul_pos (by norm_num) (add_pos_of_nonneg_of_pos hn zero_lt_one)
+    have hs : 0 < ρT / (2 * (‖p‖ + 1)) := div_pos hρT hden
+    refine ⟨ρT / (2 * (‖p‖ + 1)), hs, ?_⟩
+    rw [mem_ball_zero_iff, norm_smul, Real.norm_of_nonneg hs.le, div_mul_eq_mul_div,
+      div_lt_iff₀ hden]
+    nlinarith only [hρT, hn]
   have hpos : ∀ p ∈ crossPlanes, 0 ≤ p.2 → 0 ≤ (G p).2 := by
     intro p hp hp2
     obtain ⟨s, hs, hsp⟩ := hsmall p

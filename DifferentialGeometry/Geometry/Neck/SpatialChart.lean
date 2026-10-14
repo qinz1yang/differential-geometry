@@ -67,20 +67,21 @@ theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
   let G := Diffeomorph.pullbackMetricCross
     (DifferentialGeometry.scaleMetric C.scale C.scale_pos (g.restrictOpen C.target)) C.chart
   let h := nk.cylinder.metric 0
-  have herror : metricTensorField G - metricTensorField (h.restrictOpen C.domain) =
-      restrictOpen0S 2 (V := C.domain) (nk.comparison.jet 0 0) := by
-    ext z v
-    change (metricTensorField G - metricTensorField (h.restrictOpen C.domain)) z v =
+  have herror : metricTensorField (I := IC) G - metricTensorField (I := IC) (h.restrictOpen C.domain) =
+      restrictOpen0S 2 (I := IC) (V := C.domain) (nk.comparison.jet 0 0) := by
+    apply DFunLike.ext
+    intro z
+    apply DFunLike.ext
+    intro v
+    change (metricTensorField (I := IC) G - metricTensorField (I := IC) (h.restrictOpen C.domain)) z v =
       nk.comparison.jet 0 0 z.val v
     erw [nk.comparison.jet_zero, nk.comparison.pullback_eq 0 z.val z.property]
     simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
       metricTensorField_apply, G, Diffeomorph.pullbackMetricCross_inner, scaleMetric_inner,
       SmoothRiemannianMetric.restrictOpen_inner]
-    change metricScalarAt g p * g.inner (nk.map z.val)
-        (mfderiv IC I3 (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) z (v 0))
-        (mfderiv IC I3 (PartialDiffeomorph.toOpensDiffeo nk.map nk.domain) z (v 1)) -
-        h.inner z.val (v 0) (v 1) = _
+    dsimp only [C, SpatialNeck.cylindricalChart]
     erw [PartialDiffeomorph.mfderiv_toOpensDiffeo, PartialDiffeomorph.mfderiv_toOpensDiffeo]
+    rfl
   intro z _ a ha
   have href : Geometry.Metric.roundCylinderMetric = h :=
     (cylinderReference_zero_eq_round nk.cylinder).symm
@@ -91,7 +92,7 @@ theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
   have hinv : (2 : ℝ) ≤ eps⁻¹ := by
     rw [inv_eq_one_div]
     apply (le_div_iff₀ nk.eps_pos).2
-    linarith [nk.eps_small]
+    linarith only [nk.eps_small]
   have hceil : 2 ≤ Nat.ceil eps⁻¹ := by exact_mod_cast hinv.trans (Nat.le_ceil eps⁻¹)
   simpa only [add_zero, mul_zero] using ha.trans hceil
 

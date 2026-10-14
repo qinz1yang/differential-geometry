@@ -1413,8 +1413,16 @@ theorem orientation_map_fibrewise_lift
   have hLa : ∀ v, La v = mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
       (fun y : U => (F.projection y, τ.angle y)) x v :=
     fun v => τ.mfderiv_toDiffeo_apply ⟨x, hx⟩ v
-  have hLaO := τ.orientation_map_ambient o hτ x hx La hLa
-  rw [hz] at hLaO
+  have hpoint : ∀ {z w : Circle}, z = w →
+      (CircleFibration.baseProductOrientation F o).orientation (b, z) =
+        (CircleFibration.baseProductOrientation F o).orientation (b, w) := by
+    intro z w hzw
+    cases hzw
+    rfl
+  have hLaO :
+      Orientation.map (Fin 3) La ((C.orientation.restrictOpen U).orientation x) =
+        (CircleFibration.baseProductOrientation F o).orientation (b, cexp t₀) :=
+    (τ.orientation_map_ambient o hτ x hx La hLa).trans (hpoint hz)
   let M : (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) ≃ₗ[ℝ]
       (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) := La.symm.trans L
   let Ψ : F.base.Carrier × Circle → F.base.Carrier × Circle := fun q => (q.1, h q)
@@ -1428,20 +1436,23 @@ theorem orientation_map_fibrewise_lift
     have hev : (fun y : U => (F.projection y, θ y)) =ᶠ[𝓝 x]
         Ψ ∘ fun y : U => (F.projection y, τ.angle y) :=
       hθ.mono fun y hy => Prod.ext rfl hy
-    rw [hL, hev.mfderiv_eq]
-    change mfderiv C.model ((SurfaceModel.model F.base.kind).prod (𝓡 1))
-      (Ψ ∘ fun y : U => (F.projection y, τ.angle y)) x (La.symm v) = _
-    rw [mfderiv_comp_apply x hΨd hA, ← hLa, LinearEquiv.apply_symm_apply]
-  have h1 : ∀ v, (M v).1 = v.1 := fun v => by
-    rw [hΨ]
-    exact mfderiv_fibrewise_fst hh v
+    have hd := hev.mfderiv_eq (I := C.model)
+      (I' := (SurfaceModel.model F.base.kind).prod (𝓡 1))
+    have hdv := congrFun (congrArg DFunLike.coe hd) (La.symm v)
+    have hcomp := mfderiv_comp_apply x hΨd hA (La.symm v)
+    have hv := (hLa (La.symm v)).symm.trans (La.apply_symm_apply v)
+    exact (hL (La.symm v)).trans (hdv.trans (hcomp.trans
+      (congrArg (mfderiv ((SurfaceModel.model F.base.kind).prod (𝓡 1))
+        ((SurfaceModel.model F.base.kind).prod (𝓡 1)) Ψ (b, τ.angle x)) hv)))
+  have h1 : ∀ v, (M v).1 = v.1 := fun v =>
+    (congrArg Prod.fst (hΨ v)).trans (mfderiv_fibrewise_fst hh v)
   have h2 : ∀ w : EuclideanSpace ℝ (Fin 1), M (0, w) =
-      (0, mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) (τ.angle x) w) := fun w => by
-    rw [hΨ]
-    exact mfderiv_fibrewise_vert hh w
+      (0, mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) (τ.angle x) w) := fun w =>
+    (hΨ (0, w)).trans (mfderiv_fibrewise_vert hh w)
   have hg : MDifferentiableAt (𝓡 1) (𝓡 1) (fun z => h (b, z)) (cexp t₀) := by
-    rw [← hz]
-    exact hh.comp (τ.angle x) (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
+    have hg0 : MDifferentiableAt (𝓡 1) (𝓡 1) (fun z => h (b, z)) (τ.angle x) :=
+      hh.comp (τ.angle x) (mdifferentiableAt_const.prodMk mdifferentiableAt_id)
+    exact hz ▸ hg0
   let D : EuclideanSpace ℝ (Fin 1) →ₗ[ℝ] EuclideanSpace ℝ (Fin 1) :=
     { toFun := fun w => mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) (τ.angle x) w
       map_add' := fun w w' => map_add _ w w'
@@ -1453,32 +1464,44 @@ theorem orientation_map_fibrewise_lift
     exact congrArg Prod.snd (M.injective hM)
   let A : EuclideanSpace ℝ (Fin 1) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 1) :=
     LinearEquiv.ofInjectiveEndo D hinj
-  have hAdef : ∀ w, A w = mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) (cexp t₀) w := fun w => by
-    rw [← hz]
-    rfl
+  have hAdef : ∀ w, A w = mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) (cexp t₀) w := fun w =>
+    congrArg (fun z : Circle => mfderiv (𝓡 1) (𝓡 1) (fun z => h (b, z)) z w) hz
   have h2' : ∀ w : EuclideanSpace ℝ (Fin 1), M (0, w) = (0, A w) := h2
   have hne : G' ≠ 0 := by
     intro h0
     have hc := cexp_lift_mfderiv hg hG hlift 1
-    rw [h0, zero_mul, map_zero] at hc
+    have hzero : G' * 1 = 0 := (mul_one G').trans h0
+    have hc0 := hc.trans ((congrArg (cexpDeriv (Gs t₀)) hzero).trans
+      (map_zero (cexpDeriv (Gs t₀))))
     have h3 : cexpDeriv t₀ 1 = 0 := A.injective
-      (((hAdef _).trans hc).trans (map_zero A).symm)
+      (((hAdef _).trans hc0).trans (map_zero A).symm)
     exact one_ne_zero ((cexpDeriv t₀).injective (h3.trans (map_zero _).symm))
-  have hLM : L = La.trans M := LinearEquiv.ext fun v => by
-    change L v = L (La.symm (La v))
-    rw [LinearEquiv.symm_apply_apply]
+  have hLM : L = La.trans M := LinearEquiv.ext fun v =>
+    (congrArg L (La.symm_apply_apply v)).symm
+  have htransport :
+      Orientation.map (Fin 3) L ((C.orientation.restrictOpen U).orientation x) =
+        Orientation.map (Fin 3) M
+          ((CircleFibration.baseProductOrientation F o).orientation (b, cexp t₀)) :=
+    (congrArg (fun e : TangentSpace C.model x ≃ₗ[ℝ]
+        (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) =>
+      Orientation.map (Fin 3) e ((C.orientation.restrictOpen U).orientation x)) hLM).trans
+      ((orientation_map_trans_fin La M ((C.orientation.restrictOpen U).orientation x)).trans
+        (congrArg (Orientation.map (Fin 3) M) hLaO))
   refine ⟨hne, fun hpos => ?_, fun hneg => ?_⟩
   · have hAo := orientation_map_of_cexp_lift circleOrientation hg hG hpos hlift A hAdef
     have hM := orientation_map_fibrewise o circleOrientation circleOrientation b (cexp t₀)
       (cexp (Gs t₀)) A hAo M h1 h2'
-    rw [hLM, orientation_map_trans_fin, hLaO]
-    exact hM
+    exact htransport.trans hM
   · have hAo := orientation_map_of_cexp_lift_neg circleOrientation hg hG hneg hlift A hAdef
     have hM := orientation_map_fibrewise o circleOrientation circleOrientation.opposite b
       (cexp t₀) (cexp (Gs t₀)) A hAo M h1 h2'
-    rw [← productOrientation_opposite_right, ManifoldOrientation.opposite_orientation] at hM
-    rw [hLM, orientation_map_trans_fin, hLaO]
-    exact hM
+    have hop :
+        (DifferentialGeometry.productOrientation (SurfaceModel.model F.base.kind) (𝓡 1)
+          (by norm_num) le_rfl o circleOrientation.opposite).orientation (b, cexp (Gs t₀)) =
+            -(CircleFibration.baseProductOrientation F o).orientation (b, cexp (Gs t₀)) := by
+      rw [← productOrientation_opposite_right, ManifoldOrientation.opposite_orientation]
+      rfl
+    exact htransport.trans (hM.trans hop)
 
 end FibreCoordinate
 

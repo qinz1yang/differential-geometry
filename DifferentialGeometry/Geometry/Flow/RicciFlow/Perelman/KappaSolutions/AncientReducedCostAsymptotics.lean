@@ -48,27 +48,50 @@ theorem exists_ancientKappa_lCost_baseTime_mul_add_bounds
   have hfrac : 16 / (n + 1 : ℝ) ≤ delta := by
     apply (div_le_iff₀ (by positivity : 0 < (n + 1 : ℝ))).mpr
     have h := (div_lt_iff₀ hdelta).mp hn
-    nlinarith
+    calc
+      16 ≤ (n : ℝ) * delta := h.le
+      _ ≤ (n + 1 : ℝ) * delta :=
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hdelta.le
+      _ = delta * (n + 1 : ℝ) := mul_comm _ _
   let a : ℝ := Real.sqrt (d / delta) + 1
   let L : ℝ := 2 * Real.sqrt d + 1
   have ha : 0 < a := by dsimp only [a]; positivity
   have hL : 0 < L := by dsimp only [L]; positivity
   have hdL : 4 * d ≤ L ^ 2 := by
     dsimp only [L]
-    nlinarith [Real.sq_sqrt hd.le, Real.sqrt_nonneg d]
+    calc
+      4 * d = (2 * Real.sqrt d) ^ 2 := by
+        rw [mul_pow, Real.sq_sqrt hd.le]
+        norm_num
+      _ ≤ (2 * Real.sqrt d + 1) ^ 2 :=
+        pow_le_pow_left₀ (by positivity) (le_add_of_nonneg_right zero_le_one) 2
   have hda : d ≤ delta * a ^ 2 := by
     have hs := Real.sq_sqrt (div_nonneg hd.le hdelta.le)
     have hdiv : delta * (d / delta) = d := mul_div_cancel₀ d hdelta.ne'
     have hlarge : d / delta ≤ a ^ 2 := by
       dsimp only [a]
-      nlinarith [Real.sqrt_nonneg (d / delta)]
-    nlinarith [mul_le_mul_of_nonneg_left hlarge hdelta.le]
+      calc
+        d / delta = (Real.sqrt (d / delta)) ^ 2 := hs.symm
+        _ ≤ (Real.sqrt (d / delta) + 1) ^ 2 :=
+          pow_le_pow_left₀ (Real.sqrt_nonneg _) (le_add_of_nonneg_right zero_le_one) 2
+    exact hdiv ▸ mul_le_mul_of_nonneg_left hlarge hdelta.le
   have hfactor : Real.sqrt (a ^ 2 + d) / a ≤ 1 + delta := by
     apply (div_le_iff₀ ha).mpr
     apply Real.sqrt_le_iff.mpr
     refine ⟨mul_nonneg (by positivity) ha.le, ?_⟩
-    nlinarith [mul_nonneg hdelta.le (sq_nonneg a),
-      mul_nonneg (sq_nonneg delta) (sq_nonneg a)]
+    have hdeltaOne : (1 : ℝ) ≤ 1 + delta := le_add_of_nonneg_right hdelta.le
+    have hdeltaFactor : 1 + delta ≤ (1 + delta) ^ 2 := by
+      calc
+        1 + delta = (1 + delta) * 1 := (mul_one _).symm
+        _ ≤ (1 + delta) * (1 + delta) :=
+          mul_le_mul_of_nonneg_left hdeltaOne (zero_le_one.trans hdeltaOne)
+        _ = (1 + delta) ^ 2 := (pow_two _).symm
+    calc
+      a ^ 2 + d ≤ a ^ 2 + delta * a ^ 2 := add_le_add le_rfl hda
+      _ = (1 + delta) * a ^ 2 := by rw [add_mul, one_mul]
+      _ ≤ (1 + delta) ^ 2 * a ^ 2 :=
+        mul_le_mul_of_nonneg_right hdeltaFactor (sq_nonneg a)
+      _ = ((1 + delta) * a) ^ 2 := (mul_pow _ _ 2).symm
   let C1 : ℝ := 2 * R * (Real.sqrt (a ^ 2 + d)) ^ 3
   let C2 : ℝ := B * (L * (4 : ℝ) ^ n) ^ 3
   let T : ℝ := max (a ^ 2 + d) ((L * (4 : ℝ) ^ n) ^ 2) + d + 1
@@ -77,17 +100,17 @@ theorem exists_ancientKappa_lCost_baseTime_mul_add_bounds
   have hT : d < T := by
     dsimp only [T]
     have hmax := (sq_nonneg (L * (4 : ℝ) ^ n)).trans (le_max_right (a ^ 2 + d) _)
-    linarith
+    linarith only [hmax]
   refine ⟨max C1 C2, T, hC1.trans (le_max_left _ _), hT, ?_⟩
   intro tau htau p q
   have hforwardTime : a ^ 2 + d < tau := by
     have hmax := le_max_left (a ^ 2 + d) ((L * (4 : ℝ) ^ n) ^ 2)
     dsimp only [T] at htau
-    linarith
+    linarith only [hmax, htau, hd]
   have hreverseTime : (L * (4 : ℝ) ^ n) ^ 2 < tau := by
     have hmax := le_max_right (a ^ 2 + d) ((L * (4 : ℝ) ^ n) ^ 2)
     dsimp only [T] at htau
-    linarith
+    linarith only [hmax, htau, hd]
   have hpos : 0 < tau := hd.trans (hT.trans htau)
   have hsigma : 0 < tau - d := sub_pos.mpr (hT.trans htau)
   constructor

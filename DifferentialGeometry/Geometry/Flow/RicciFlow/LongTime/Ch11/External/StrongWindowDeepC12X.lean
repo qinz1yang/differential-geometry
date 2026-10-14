@@ -140,7 +140,9 @@ theorem GeometricCutoffRecord.nominalRadius_sq_eq_inv_scalar_C12X {p : CutoffPar
     (R : GeometricCutoffRecord H i p) (α : (H.event i).transition.trace.tubes.Index) :
     (R.nominalRadius ⟨α⟩) ^ 2 =
       (metricScalarAt (H.event i).terminal.metric (R.neck α).center)⁻¹ := by
-  rw [← (R.neck α).scale_scalar, R.scale_eq α, inv_inv]
+  exact (inv_inv _).symm.trans
+    (congrArg (fun x : ℝ => x⁻¹)
+      ((R.scale_eq α).symm.trans (R.neck α).scale_scalar))
 
 /-- Route β window arithmetic: a backward depth `θ r²` with `1 ≤ θ R r²` covers the closed
 depth-one window `[t - R⁻¹, t]` of every `t ≥ t₀`. -/

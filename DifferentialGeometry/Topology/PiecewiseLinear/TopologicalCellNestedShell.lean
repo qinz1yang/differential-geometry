@@ -162,16 +162,22 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
   obtain ⟨ρ₁, hρ₁⟩ : ∃ ρ₁ : ℝ, ρ₁ = (3 * r₀ + 1) / 4 := ⟨_, rfl⟩
   obtain ⟨ρ₂, hρ₂⟩ : ∃ ρ₂ : ℝ, ρ₂ = (r₀ + 1) / 2 := ⟨_, rfl⟩
   obtain ⟨a, ha⟩ : ∃ a : ℝ, a = (1 - r₀) / 8 := ⟨_, rfl⟩
-  have hρ₁0 : 0 < ρ₁ := by rw [hρ₁]; linarith
-  have hr₀ρ₁ : r₀ < ρ₁ := by rw [hρ₁]; linarith
-  have hρ₁ρ₂ : ρ₁ < ρ₂ := by rw [hρ₁, hρ₂]; linarith
-  have hρ₂1 : ρ₂ < 1 := by rw [hρ₂]; linarith
-  have ha0 : 0 < a := by rw [ha]; linarith
-  have ha1 : a < 1 := by rw [ha]; linarith
-  have hhi : ρ₂ * (1 + a) < 1 := by rw [hρ₂, ha]; nlinarith
-  have hlo : ρ₁ < ρ₂ * (1 - a) := by rw [hρ₁, hρ₂, ha]; nlinarith
-  obtain ⟨hC₁cell, hC₁int, hC₁fr⟩ := closedBallParam_image_norm_le φ hρ₁0 (by linarith)
-  obtain ⟨hC₂cell, hC₂int, hC₂fr⟩ := closedBallParam_image_norm_le φ (by linarith) hρ₂1.le
+  have hρ₁0 : 0 < ρ₁ := by rw [hρ₁]; linarith only [hr₀0]
+  have hr₀ρ₁ : r₀ < ρ₁ := by rw [hρ₁]; linarith only [hr₀1]
+  have hρ₁ρ₂ : ρ₁ < ρ₂ := by rw [hρ₁, hρ₂]; linarith only [hr₀1]
+  have hρ₂1 : ρ₂ < 1 := by rw [hρ₂]; linarith only [hr₀1]
+  have ha0 : 0 < a := by rw [ha]; linarith only [hr₀1]
+  have ha1 : a < 1 := by rw [ha]; linarith only [hr₀0]
+  have hhi : ρ₂ * (1 + a) < 1 := by
+    rw [hρ₂, ha]
+    nlinarith only [hr₀1, sq_nonneg (1 - r₀)]
+  have hlo : ρ₁ < ρ₂ * (1 - a) := by
+    rw [hρ₁, hρ₂, ha]
+    nlinarith only [hr₀1, sq_nonneg (1 - r₀)]
+  obtain ⟨hC₁cell, hC₁int, hC₁fr⟩ :=
+    closedBallParam_image_norm_le φ hρ₁0 (hρ₁ρ₂.trans hρ₂1).le
+  obtain ⟨hC₂cell, hC₂int, hC₂fr⟩ :=
+    closedBallParam_image_norm_le φ (hρ₁0.trans hρ₁ρ₂) hρ₂1.le
   refine ⟨closedBallParam φ '' {b | ‖(b : E3)‖ ≤ ρ₁},
     closedBallParam φ '' {b | ‖(b : E3)‖ ≤ ρ₂}, hC₁cell, hC₂cell, ?_, ?_, ?_, ?_, ?_⟩
   · intro y hy
@@ -204,7 +210,7 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
           rintro ⟨b', hb', hbb'⟩
           rw [hgi hbb'] at hb'
           have hb'' : ‖(b : E3)‖ ≤ ρ₁ := hb'
-          linarith
+          exact (not_le_of_gt hlt) hb''
         · have hfr : closedBallParam φ b ∈
               frontier (closedBallParam φ '' {b | ‖(b : E3)‖ ≤ ρ₁}) := by
             rw [hC₁fr]
@@ -224,7 +230,8 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
     rw [hXA, hC₁fr, hC₂fr]
     have hcoef0 : ∀ t : Icc (0 : ℝ) 1, 0 < ρ₁ + (t : ℝ) * (ρ₂ - ρ₁) := by
       intro t
-      nlinarith [t.2.1]
+      exact lt_of_lt_of_le hρ₁0
+        (le_add_of_nonneg_right (mul_nonneg t.2.1 (sub_pos.mpr hρ₁ρ₂).le))
     have hGnorm : ∀ p : sphere (0 : E3) 1 × Icc (0 : ℝ) 1,
         ‖(ρ₁ + (p.2 : ℝ) * (ρ₂ - ρ₁)) • (p.1 : E3)‖ = ρ₁ + (p.2 : ℝ) * (ρ₂ - ρ₁) := by
       intro p
@@ -234,12 +241,12 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
         (ρ₁ + (p.2 : ℝ) * (ρ₂ - ρ₁)) • (p.1 : E3) ∈ closedBall (0 : E3) 1 := by
       intro p
       rw [mem_closedBall_zero_iff, hGnorm p]
-      nlinarith [p.2.2.1, p.2.2.2]
+      nlinarith only [hρ₁ρ₂, hρ₂1, p.2.2.2]
     let G : sphere (0 : E3) 1 × Icc (0 : ℝ) 1 → E3 := fun p =>
       closedBallParam φ ⟨(ρ₁ + (p.2 : ℝ) * (ρ₂ - ρ₁)) • (p.1 : E3), hmemG p⟩
-    have hGc : Continuous G := hgc.comp (by
-      apply Continuous.subtype_mk
-      fun_prop)
+    have hGc : Continuous G := hgc.comp
+      (((continuous_const.add ((continuous_subtype_val.comp continuous_snd).mul
+        continuous_const)).smul (continuous_subtype_val.comp continuous_fst)).subtype_mk _)
     have hGi : Function.Injective G := by
       intro p q hpq
       have hv := congrArg Subtype.val (hgi hpq)
@@ -247,7 +254,7 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
       have hn := congrArg norm hv
       rw [hGnorm p, hGnorm q] at hn
       have ht : (p.2 : ℝ) = q.2 := by
-        have hmul : (p.2 : ℝ) * (ρ₂ - ρ₁) = q.2 * (ρ₂ - ρ₁) := by linarith
+        have hmul : (p.2 : ℝ) * (ρ₂ - ρ₁) = q.2 * (ρ₂ - ρ₁) := add_left_cancel hn
         exact mul_right_cancel₀ (sub_ne_zero.mpr hρ₁ρ₂.ne') hmul
       rw [ht] at hv
       have hu : (p.1 : E3) = q.1 := (smul_right_inj (hcoef0 q.2).ne').mp hv
@@ -260,14 +267,17 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
         change ρ₁ ≤ ‖(ρ₁ + (p.2 : ℝ) * (ρ₂ - ρ₁)) • (p.1 : E3)‖ ∧
           ‖(ρ₁ + (p.2 : ℝ) * (ρ₂ - ρ₁)) • (p.1 : E3)‖ ≤ ρ₂
         rw [hGnorm p]
-        constructor <;> nlinarith [p.2.2.1, p.2.2.2]
+        constructor
+        · exact le_add_of_nonneg_right (mul_nonneg p.2.2.1 (sub_pos.mpr hρ₁ρ₂).le)
+        · nlinarith only [hρ₁ρ₂, p.2.2.2]
       · rintro ⟨b, ⟨hb1, hb2⟩, rfl⟩
         have hbpos : 0 < ‖(b : E3)‖ := lt_of_lt_of_le hρ₁0 hb1
         have hu : ‖(b : E3)‖⁻¹ • (b : E3) ∈ sphere (0 : E3) 1 := by
           rw [mem_sphere_zero_iff_norm, norm_smul,
             Real.norm_of_nonneg (inv_nonneg.mpr hbpos.le), inv_mul_cancel₀ hbpos.ne']
         have ht : (‖(b : E3)‖ - ρ₁) / (ρ₂ - ρ₁) ∈ Icc (0 : ℝ) 1 :=
-          ⟨div_nonneg (by linarith) (by linarith), (div_le_one (by linarith)).mpr (by linarith)⟩
+          ⟨div_nonneg (sub_nonneg.mpr hb1) (sub_pos.mpr hρ₁ρ₂).le,
+            (div_le_one (sub_pos.mpr hρ₁ρ₂)).mpr (sub_le_sub_right hb2 ρ₁)⟩
         refine ⟨(⟨_, hu⟩, ⟨_, ht⟩), ?_⟩
         change closedBallParam φ ⟨_, _⟩ = closedBallParam φ b
         congr 1
@@ -347,8 +357,8 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
           closedBall (0 : E3) 1 := by
       intro q
       rw [mem_closedBall_zero_iff, norm_smul, hnormx q.1,
-        Real.norm_of_nonneg (by linarith [q.2.2.1])]
-      nlinarith [q.2.2.2]
+        Real.norm_of_nonneg (by linarith only [ha1, q.2.2.1])]
+      nlinarith only [q.2.2.2, hhi, hρ₁0, hρ₁ρ₂]
     let ρc : (closedBallParam φ '' {b | ‖(b : E3)‖ = ρ₂}) × Icc (-a) a → E3 :=
       fun q => closedBallParam φ ⟨_, hmemρ q⟩
     have hφc : Continuous fun q : (closedBallParam φ '' {b | ‖(b : E3)‖ = ρ₂}) × Icc (-a) a =>
@@ -364,18 +374,18 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
       dsimp only at hv
       have hn := congrArg norm hv
       rw [norm_smul, norm_smul, hnormx q.1, hnormx r.1,
-        Real.norm_of_nonneg (by linarith [q.2.2.1]),
-        Real.norm_of_nonneg (by linarith [r.2.2.1])] at hn
+        Real.norm_of_nonneg (by linarith only [ha1, q.2.2.1]),
+        Real.norm_of_nonneg (by linarith only [ha1, r.2.2.1])] at hn
       have hs : (q.2 : ℝ) = r.2 := by
-        have := mul_right_cancel₀ (by linarith : ρ₂ ≠ 0) hn
-        linarith
+        exact add_left_cancel (mul_right_cancel₀ (hρ₁0.trans hρ₁ρ₂).ne' hn)
       rw [hs] at hv
-      have hb := (smul_right_inj (by linarith [r.2.2.1] : (1 + (r.2 : ℝ)) ≠ 0)).mp hv
+      have hb :=
+        (smul_right_inj (by linarith only [ha1, r.2.2.1] : (1 + (r.2 : ℝ)) ≠ 0)).mp hv
       have hφeq := φ.injective (Subtype.ext hb)
       have h1 := congrArg Subtype.val hφeq
       exact Prod.ext (Subtype.ext h1) (Subtype.ext hs)
     have hzero : ∀ x : closedBallParam φ '' {b | ‖(b : E3)‖ = ρ₂},
-        ρc (x, ⟨0, by constructor <;> linarith⟩) = (x : E3) := by
+        ρc (x, ⟨0, ⟨neg_nonpos.mpr ha0.le, ha0.le⟩⟩) = (x : E3) := by
       rintro ⟨_, b, hb, rfl⟩
       change closedBallParam φ ⟨(1 + (0 : ℝ)) • _, _⟩ = closedBallParam φ b
       congr 1
@@ -388,9 +398,9 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
         𝓝ˢ (range (Subtype.val : (closedBallParam φ '' {b | ‖(b : E3)‖ = ρ₂}) → E3)) := by
       rw [Subtype.range_coe, mem_nhdsSet_iff_forall]
       intro x hx
-      have hρ₂0 : 0 < ρ₂ := by linarith
+      have hρ₂0 : 0 < ρ₂ := hρ₁0.trans hρ₁ρ₂
       obtain ⟨-, hIint, -⟩ := closedBallParam_image_norm_le φ
-        (by positivity : 0 < ρ₂ * (1 + a)) hhi.le
+        (mul_pos hρ₂0 (by linarith only [ha0])) hhi.le
       have hIc : IsClosed (closedBallParam φ '' {b : closedBall (0 : E3) 1 |
           ‖(b : E3)‖ ≤ ρ₂ * (1 - a)}) :=
         ((isClosed_le continuous_subtype_val.norm continuous_const).isCompact.image hgc).isClosed
@@ -409,7 +419,8 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
           by_contra hle
           exact hy2 ⟨b, not_lt.mp hle, rfl⟩
         have hbhi' : ‖(b : E3)‖ < ρ₂ * (1 + a) := hbhi
-        have hvpos : 0 < ‖(b : E3)‖ := lt_of_le_of_lt (by nlinarith) hblo
+        have hvpos : 0 < ‖(b : E3)‖ :=
+          lt_of_le_of_lt (mul_nonneg hρ₂0.le (sub_pos.mpr ha1).le) hblo
         have hm₀ : ρ₂ • ‖(b : E3)‖⁻¹ • (b : E3) ∈ closedBall (0 : E3) 1 := by
           rw [mem_closedBall_zero_iff, norm_smul, norm_smul, Real.norm_of_nonneg hρ₂0.le,
             Real.norm_of_nonneg (inv_nonneg.mpr hvpos.le), inv_mul_cancel₀ hvpos.ne', mul_one]
@@ -422,9 +433,9 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
         have hs : ‖(b : E3)‖ / ρ₂ - 1 ∈ Icc (-a) a := by
           constructor
           · rw [le_sub_iff_add_le, le_div_iff₀ hρ₂0]
-            nlinarith
+            nlinarith only [hblo]
           · rw [sub_le_iff_le_add, div_le_iff₀ hρ₂0]
-            nlinarith
+            nlinarith only [hbhi']
         refine ⟨(⟨closedBallParam φ ⟨_, hm₀⟩, ⟨_, hm₀⟩, hb₀, rfl⟩, ⟨_, hs⟩), ?_⟩
         change closedBallParam φ ⟨(1 + (‖(b : E3)‖ / ρ₂ - 1)) • _, _⟩ = closedBallParam φ b
         congr 1
@@ -436,8 +447,8 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
         change (1 + (‖(b : E3)‖ / ρ₂ - 1)) • (ρ₂ • ‖(b : E3)‖⁻¹ • (b : E3)) = b
         rw [smul_smul, smul_smul]
         have hcoef : (1 + (‖(b : E3)‖ / ρ₂ - 1)) * ρ₂ * ‖(b : E3)‖⁻¹ = 1 := by
-          field_simp
-          ring
+          rw [show 1 + (‖(b : E3)‖ / ρ₂ - 1) = ‖(b : E3)‖ / ρ₂ by ring,
+            div_mul_cancel₀ _ hρ₂0.ne', mul_inv_cancel₀ hvpos.ne']
         rw [hcoef, one_smul]
       obtain ⟨b, hb, rfl⟩ := hx
       have hb' : ‖(b : E3)‖ = ρ₂ := hb
@@ -449,12 +460,12 @@ theorem IsTopologicalCell.exists_nested_isSphericalShell_isBicollared {Y K : Set
           refine ⟨b, ?_, rfl⟩
           change ‖(b : E3)‖ < ρ₂ * (1 + a)
           rw [hb']
-          nlinarith
+          nlinarith only [ha0, hρ₂0]
         · rintro ⟨b', hb'', hbb'⟩
           rw [hgi hbb'] at hb''
           have hle : ‖(b : E3)‖ ≤ ρ₂ * (1 - a) := hb''
           rw [hb'] at hle
-          nlinarith
+          nlinarith only [hle, ha0, hρ₂0]
       exact Filter.mem_of_superset (hO.mem_nhds hxO) hOsub
     obtain ⟨c, -⟩ := exists_twoSidedCollar_of_closedInterval ha0 ρc
       (hρcc.isClosedEmbedding hρci).isEmbedding hzero hnbhd

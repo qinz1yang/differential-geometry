@@ -1507,7 +1507,8 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
       (((scalarH1PiToContinuous g₀).continuous.comp (hqr.comp continuous_fst)).prodMk
         continuous_snd)
   have htime (t : ℝ) (ht : t ∈ Icc 0 T) : σ + t ∈ Icc (-ρ) ρ :=
-    by constructor <;> linarith [ht.1, ht.2]
+    ⟨hσlo.trans (le_add_of_nonneg_right ht.1),
+      (show σ + t ≤ σ + T from add_le_add (le_refl σ) ht.2).trans hσhi⟩
   have hK : IsCompact (range e) := isCompact_range he
   have hKS : range e ⊆ S := by
     rintro z ⟨⟨t, x⟩, rfl⟩
@@ -1529,8 +1530,8 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
     calc
       _ ≤ ∑ _i : Option (Fin n ⊕ Fin n), ‖qLow t‖ :=
         Finset.sum_le_sum (fun i _ => PiLp.norm_apply_le _ i)
-      _ = (Fintype.card (Option (Fin n ⊕ Fin n)) : ℝ) * ‖qLow t‖ := by simp
-      _ ≤ Rbound := mul_le_mul_of_nonneg_left (hD t htt) (by positivity)
+      _ = (Fintype.card (Option (Fin n ⊕ Fin n)) : ℝ) * ‖qLow t‖ := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      _ ≤ Rbound := mul_le_mul_of_nonneg_left (hD t htt) (Nat.cast_nonneg _)
   have hcoords (t : ℝ) (z : AddCircle (1 : ℝ)) :
       scalarH1PiToContinuous g₀ (qPhys t) z =
         (fun i => match i with
@@ -1587,11 +1588,12 @@ private theorem reference_exists_successor_coefficients_of_timeFirstJet
           calc
             _ ≤ ∑ _i : Option (Fin n ⊕ Fin n), ‖qHigh t‖ :=
               Finset.sum_le_sum (fun i _ => PiLp.norm_apply_le _ i)
-            _ = _ := by simp
+            _ = _ := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         exact hv.trans (mul_le_mul_of_nonneg_left (add_le_add le_rfl hsum) hC)
     obtain ⟨cHigh, hcHigh, _⟩ := exists_lp_lift_of_ae_exists_norm_le P₂.continuous
-      (tensorHsInclusion_injective (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
-        (2 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)) hc₂ hbnorm hlift
+      (tensorHsInclusion_injective
+        (show (2 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2 from
+          le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) (k + 1)))) hc₂ hbnorm hlift
     exact ⟨cHigh, hcHigh⟩
   obtain ⟨aHigh, haHigh⟩ := liftScalar F hF a₂ ha₂ (hEval.mono fun _ ht => ht.1)
   have hbcoord (j : Fin n) := liftScalar (fun z => G z j) (contDiffOn_pi.mp hG j)

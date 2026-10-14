@@ -262,7 +262,7 @@ theorem laplacian_le
     exact (Δ_g_contMDiff (I := I) g ⟨u, hu⟩).continuous.continuousOn.sub hb
   have hq_contAt : ContinuousAt q x :=
     (hq_contOn x hx).continuousAt (h.isOpen.mem_nhds hx)
-  have hqx_lt : q x / 2 < q x := by linarith
+  have hqx_lt : q x / 2 < q x := half_lt_self hqx
   obtain ⟨V₀, hV₀_nhd, hV₀_pos⟩ :
       ∃ V₀ ∈ 𝓝 x, ∀ y ∈ V₀, q x / 2 < q y := by
     have hev := hq_contAt.eventually (p := fun z : Real => q x / 2 < z) ?_
@@ -276,8 +276,7 @@ theorem laplacian_le
   have hVU : V ⊆ U := Set.inter_subset_right
   have hq_pos : ∀ y ∈ V, 0 < q y := by
     intro y hy
-    have hyq := hV₀_pos y (hWV₀ hy.1)
-    linarith
+    exact (half_pos hqx).trans (hV₀_pos y (hWV₀ hy.1))
   obtain ⟨χ, hχ_smooth, hχ_comp, hχ_one, hχ_supp, hχ_range⟩ :=
     Analysis.exists_mfd_bump (I := I) (K := ({x} : Set M)) (U := V)
       isCompact_singleton hV_open (by simpa only [singleton_subset_iff] using hxV)
@@ -312,7 +311,7 @@ theorem laplacian_le
   have hgreen :
       ∫ y, (u y * ΔG (I := I) g φ y -
           χ y * ΔG (I := I) g ⟨u, hu⟩ y) ∂μ = 0 := by
-    simpa only [μ, φ] using green_second_identity_of_hasCompactSupport (I := I) g
+    exact green_second_identity_of_hasCompactSupport (I := I) g
       (f := u) (h := χ) hu hχ_smooth (Or.inr hχ_comp)
   rw [integral_sub huΔφ_int hχΔu_int] at hgreen
   have hgreen_eq :
@@ -341,7 +340,7 @@ theorem laplacian_le
       _ = ∫ y, b y * χ y ∂μ := by rfl
   have hqχ_int : Integrable (fun y : M => q y * χ y) μ := by
     refine (hΔuχ_int.sub hbχ_int).congr ?_
-    exact Filter.Eventually.of_forall fun y => by simp [q, sub_mul]
+    exact Filter.Eventually.of_forall fun y => (sub_mul _ _ _).symm
   have hqχ_nonneg : ∀ y : M, 0 ≤ q y * χ y := by
     intro y
     by_cases hyV : y ∈ V
@@ -377,7 +376,7 @@ theorem laplacian_le
     simpa only [q, sub_mul] using integral_sub hΔuχ_int hbχ_int
   have hqχ_nonpos : ∫ y, q y * χ y ∂μ ≤ 0 := by
     rw [hqχ_eq]
-    linarith
+    exact sub_nonpos.mpr hpair
   exact (not_lt_of_ge hqχ_nonpos) hqχ_pos
 
 end IsLaplacianLEDistributionalOn

@@ -42,6 +42,11 @@ private local instance h1ComplDirichletBilinearSeminormed
     inferInstance inferInstance inferInstance inferInstance inferInstance inferInstance
     (RingHom.id ℝ) inferInstance
 
+private theorem cutoff_flux_identity (e r a k d u : ℝ) :
+    (e / r) * (a * k) = (a / r) * (e * k + d * u) - (a / r) * d * u := by
+  simp only [div_eq_mul_inv]
+  ring
+
 theorem exists_local_dirichlet_second_weak_derivative_of_weighted_weak_equation
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)
@@ -127,7 +132,8 @@ theorem exists_local_dirichlet_second_weak_derivative_of_weighted_weak_equation
       apply integral_congr_ae
       filter_upwards [hmem] with p hp
       dsimp only [r]
-      field_simp [hσne p (hΩs (subset_closure hp))]
+      rw [← mul_assoc (ρ p / σ p) (σ p) (U p),
+        div_mul_cancel₀ _ (hσne p (hΩs (subset_closure hp)))]
     rw [hl, hweak φ hφ hφc hφs]
     apply congrArg₂ (fun x y : ℝ => x - y) ?_ rfl
     apply Finset.sum_congr rfl
@@ -170,8 +176,8 @@ theorem exists_local_dirichlet_second_weak_derivative_of_weighted_weak_equation
     apply Finset.sum_congr rfl
     intro i _
     rw [hx i, ← hcoeff i]
-    simp only [div_eq_mul_inv]
-    ring
+    exact cutoff_flux_identity (η x) (r (t, x)) (A i j (t, x)) (K i (t, x))
+      (fderiv ℝ η x (EuclideanSpace.single i 1)) (U (t, x))
   have hexForm := exists_local_dirichlet_bilinear_form_family q hG
     isCompact_Icc hreg α hΩ hΩc hΩs
   let form := Classical.choose hexForm

@@ -260,10 +260,6 @@ theorem exists_moserTameProduct_three_iteratedCovGrad_l2Norm_le
             ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad
               (I := I) g 0 r j c).toSection x) ≤ Λc ^ 2 :=
           hc x j hjk
-        have hb_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g 0 (q + (i - j)) x
-            ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 q
-              (i - j) b).toSection x) :=
-          riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (q + (i - j)) x _
         have hc_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g 0 (r + j) x
             ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad
               (I := I) g 0 r j c).toSection x) :=
@@ -276,7 +272,7 @@ theorem exists_moserTameProduct_three_iteratedCovGrad_l2Norm_le
               _ ≤ (2 : ℝ) ^ k := by
                   apply pow_le_pow_right₀ (by norm_num) hi_le
           have h0 : (0 : ℝ) ≤ (i.choose j : ℝ) := by positivity
-          nlinarith only [h1, h0]
+          exact pow_le_pow_left₀ h0 h1 2
         have hprod_le : riemannianFiberNormSq (I := I) (M := M) g 0 (q + (i - j)) x
             ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 q
               (i - j) b).toSection x) *
@@ -285,14 +281,9 @@ theorem exists_moserTameProduct_three_iteratedCovGrad_l2Norm_le
                   (I := I) g 0 r j c).toSection x)
             ≤ Λb ^ 2 * Λc ^ 2 := by
           apply mul_le_mul hbΛ hcΛ hc_nn (by positivity)
-        have hprod_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g 0 (q + (i - j)) x
-            ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 q
-              (i - j) b).toSection x) *
-              riemannianFiberNormSq (I := I) (M := M) g 0 (r + j) x
-                ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad
-                  (I := I) g 0 r j c).toSection x) :=
-          mul_nonneg hb_nn hc_nn
-        exact mul_le_mul hchoose_i hprod_le hprod_nn (by positivity)
+        exact le_trans
+          (mul_le_mul_of_nonneg_left hprod_le (sq_nonneg _))
+          (mul_le_mul_of_nonneg_right hchoose_i (mul_nonneg (sq_nonneg _) (sq_nonneg _)))
       refine le_trans (Finset.sum_le_sum hbound) ?_
       rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
       have hik : ((i + 1 : ℕ) : ℝ) ≤ (k : ℝ) + 1 := by
@@ -300,28 +291,14 @@ theorem exists_moserTameProduct_three_iteratedCovGrad_l2Norm_le
         calc ((i + 1 : ℕ) : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by exact_mod_cast hii
           _ = (k : ℝ) + 1 := by push_cast; ring
       have hrest_nn : 0 ≤ ((2 : ℝ) ^ k) ^ 2 * (Λb ^ 2 * Λc ^ 2) := by positivity
-      nlinarith only [hik, hrest_nn]
+      simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hik hrest_nn
     have hchoose_k : ((k.choose i : ℝ)) ^ 2 ≤ ((2 : ℝ) ^ k) ^ 2 := by
       have h1 : (k.choose i : ℝ) ≤ (2 : ℝ) ^ k := by
         have hle := Nat.choose_le_two_pow (n := k) (k := i)
         calc (k.choose i : ℝ) ≤ ((2 ^ k : ℕ) : ℝ) := by exact_mod_cast hle
           _ = (2 : ℝ) ^ k := by push_cast; ring
       have h0 : (0 : ℝ) ≤ (k.choose i : ℝ) := by positivity
-      nlinarith only [h1, h0]
-    have hinner_nn : 0 ≤ (∑ j ∈ Finset.range (i + 1),
-        ((i.choose j : ℝ)) ^ 2 *
-          (riemannianFiberNormSq (I := I) (M := M) g 0 (q + (i - j)) x
-              ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 q
-                (i - j) b).toSection x) *
-            riemannianFiberNormSq (I := I) (M := M) g 0 (r + j) x
-              ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad
-                (I := I) g 0 r j c).toSection x))) := by
-      apply Finset.sum_nonneg
-      intro j _
-      apply mul_nonneg (by positivity)
-      exact mul_nonneg
-        (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (q + (i - j)) x _)
-        (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + j) x _)
+      exact pow_le_pow_left₀ h0 h1 2
     have hDsq : D ^ 2 = ((k : ℝ) + 1) * (((2 : ℝ) ^ k) ^ 2 * ((2 : ℝ) ^ k) ^ 2) *
       (Λb ^ 2 * Λc ^ 2) := by
       rw [hD_def]
@@ -346,12 +323,14 @@ theorem exists_moserTameProduct_three_iteratedCovGrad_l2Norm_le
                 ((DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 p
                   (k - i) a).toSection x) *
               (((k : ℝ) + 1) * ((2 : ℝ) ^ k) ^ 2 * (Λb ^ 2 * Λc ^ 2))) := by
-          apply mul_le_mul hchoose_k _ _ (by positivity)
-          · apply mul_le_mul_of_nonneg_left hinner ha_nn
-          · exact mul_nonneg ha_nn hinner_nn
+          refine le_trans
+            (mul_le_mul_of_nonneg_left
+              (mul_le_mul_of_nonneg_left hinner ha_nn) (sq_nonneg _)) ?_
+          exact mul_le_mul_of_nonneg_right hchoose_k (mul_nonneg ha_nn (by positivity))
       _ = D ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 (p + (k - i)) x
             ((Ta i).toSection x) := by
-          rw [hDsq, hTa_def]; ring
+          rw [hDsq, hTa_def]
+          ac_rfl
   have hpack :
       ‖DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 (p + q + r) k P‖ ≤
         D * ∑ i ∈ Finset.range (k + 1), ‖Ta i‖ :=
@@ -400,12 +379,12 @@ theorem exists_moserTameProduct_three_iteratedCovGrad_l2Norm_le
   calc Integral.L2.tensorL2Norm (I := I) g 0 (p + q + r + k)
           (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 (p + q + r) k P).toFun
       ≤ D * Sa := hpack
-    _ = C * (Λb * Λc * Sa) := by rw [hDeq]; ring
+    _ = C * (Λb * Λc * Sa) := by rw [hDeq, mul_assoc]
     _ ≤ C * (Λb * Λc * Sa + Λa * Λc * Sb + Λa * Λb * Sc) := by
-        have hnn1 : 0 ≤ Λa * Λc * Sb := by positivity
-        have hnn2 : 0 ≤ Λa * Λb * Sc := by positivity
+        have hnn1 : 0 ≤ Λa * Λc * Sb := mul_nonneg (mul_nonneg hΛa hΛc) hSb_nn
+        have hnn2 : 0 ≤ Λa * Λb * Sc := mul_nonneg (mul_nonneg hΛa hΛb) hSc_nn
         apply mul_le_mul_of_nonneg_left _ hC_nn
-        linarith
+        exact le_trans (le_add_of_nonneg_right hnn1) (le_add_of_nonneg_right hnn2)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in

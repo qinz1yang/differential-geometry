@@ -332,6 +332,78 @@ private theorem chart_tail_lim
   rw [heqAct] at hlim
   simpa only [beta, v] using hlim
 
+omit [NeZero (Module.finrank Real E)] [CompactSpace M] in
+private theorem lCost_lt_of_join_of_carrier
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (T tau : Real) (htau : 0 < tau) (c : Real)
+    (hc : 0 < c) (hcb : c < Real.sqrt tau)
+    (x y : M) (alpha beta : Real → M)
+    (halpha : ContMDiffOn (modelWithCornersSelf Real Real) I 1 alpha (Icc 0 c))
+    (hbeta : ContMDiffOn (modelWithCornersSelf Real Real) I 1 beta
+      (Icc c (Real.sqrt tau)))
+    (hjoin : alpha c = beta c) (h0 : alpha 0 = x)
+    (hend : beta (Real.sqrt tau) = y)
+    (hreg : ∀ s ∈ Icc (0 : Real) (Real.sqrt tau), T - s ^ 2 ∈ D.carrier)
+    (hbdd : BddBelow {r : ℝ | ∃ delta : ℝ → M,
+      ContMDiff 𝓘(ℝ, ℝ) I 1 delta ∧ delta 0 = x ∧
+      delta (Real.sqrt tau) = y ∧ lRegularizedAction S T delta 0 (Real.sqrt tau) = r})
+    (A : Real)
+    (hA : lRegularizedAction S T alpha 0 c +
+      lRegularizedAction S T beta c (Real.sqrt tau) < A) :
+    lCost S T x y tau < A := by
+  classical
+  let b : Real := Real.sqrt tau
+  change c < b at hcb
+  have hreg0c : ∀ s ∈ Icc (0 : Real) c, T - s ^ 2 ∈ D.carrier := by
+    intro s hs
+    exact hreg s ⟨hs.1, hs.2.trans hcb.le⟩
+  have hregcb : ∀ s ∈ Icc c b, T - s ^ 2 ∈ D.carrier := by
+    intro s hs
+    exact hreg s ⟨hc.le.trans hs.1, hs.2⟩
+  obtain ⟨eta, m, t, p, w, heta0, heta1, htmono, ht0, htlast,
+      _hcnode, hsrc, hrep⟩ :=
+    exists_chartH1_join (I := I) 0 c b hc hcb alpha beta halpha hbeta hjoin
+  obtain ⟨delta, _u, hdelta, hdelta0, hdeltab, _hsrcDelta, _hrepDelta,
+      _hu, _huniform, hdeltaAct⟩ :=
+    lAction_c1_dense_of_carrier (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩
+      T 0 b t htmono ht0 htlast p eta w hsrc hrep hreg
+  have hetaHead : ContMDiffOn (modelWithCornersSelf Real Real) I 1 eta
+      (Icc (0 : Real) c) := halpha.congr fun s hs ↦ heta0 hs
+  have hetaTail : ContMDiffOn (modelWithCornersSelf Real Real) I 1 eta
+      (Icc c b) := hbeta.congr fun s hs ↦ heta1 hs
+  have hetaHeadInt :=
+    intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
+      (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩ T 0 c hc.le eta hetaHead hreg0c
+  have hetaTailInt :=
+    intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier
+      (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩ T c b hcb.le eta hetaTail hregcb
+  have hetaAdd := lRegularizedAction_add (I := I) S T eta 0 c b
+    hetaHeadInt hetaTailInt
+  have hetaHeadAct : lRegularizedAction S T eta 0 c = lRegularizedAction S T alpha 0 c :=
+    lRegularizedAction_congr (I := I) S T eta alpha 0 c (by
+      intro s hs
+      have hs' : s ∈ Ioo (0 : Real) c := by
+        simpa only [uIoo_of_le hc.le] using hs
+      exact heta0 ⟨hs'.1.le, hs'.2.le⟩)
+  have hetaTailAct : lRegularizedAction S T eta c b = lRegularizedAction S T beta c b :=
+    lRegularizedAction_congr (I := I) S T eta beta c b (by
+      intro s hs
+      have hs' : s ∈ Ioo c b := by
+        simpa only [uIoo_of_le hcb.le] using hs
+      exact heta1 ⟨hs'.1.le, hs'.2.le⟩)
+  have hetaLt : lRegularizedAction S T eta 0 b < A := by
+    rw [← hetaAdd, hetaHeadAct, hetaTailAct]
+    exact hA
+  have hdeltaSmall : ∀ᶠ k in atTop, lRegularizedAction S T (delta k) 0 b < A :=
+    hdeltaAct.eventually (Iio_mem_nhds hetaLt)
+  obtain ⟨k, hk⟩ := hdeltaSmall.exists
+  rw [lCost_eq_regularity (I := I) S T x y tau htau.le]
+  exact lt_of_le_of_lt
+    (lRegularizedCostC1_le_bdd (I := I) S T 0 b x y hbdd
+      (delta k) (hdelta k)
+      ((hdelta0 k).trans ((heta0 ⟨le_rfl, hc.le⟩).trans h0))
+      ((hdeltab k).trans ((heta1 ⟨hcb.le, le_rfl⟩).trans hend))) hk
+
 omit [NeZero (Module.finrank Real E)] in
 omit [CompactSpace M] in
 theorem lCost_lt_event_of_carrier
@@ -560,50 +632,9 @@ theorem lCost_lt_event_of_carrier
     hpiece.eventually (Iio_mem_nhds (by simpa only [b] using hA))
   have hcost' : ∀ᶠ n in atTop, lCost S T x (q' n) tau < A := by
     filter_upwards [hsmall] with n hn
-    obtain ⟨eta, m, t, p, w, heta0, heta1, htmono, ht0, htlast,
-        _hcnode, hsrc, hrep⟩ :=
-      exists_chartH1_join (I := I) 0 c b hc hcb alpha (beta n)
-        halpha.contMDiffOn (hbetaC1 n) (hbetaC n).symm
-    obtain ⟨delta, _u, hdelta, hdelta0, hdeltab, _hsrcDelta, _hrepDelta,
-        _hu, _huniform, hdeltaAct⟩ :=
-      lAction_c1_dense_of_carrier (I := I) S hS.smoothMetric ⟨hS.scalarCont⟩
-        T 0 b t htmono ht0 htlast p eta w hsrc hrep
-        (fun s hs ↦ hreg s (by simpa only [b] using hs))
-    have hetaHead : ContMDiffOn (modelWithCornersSelf Real Real) I 1 eta
-        (Icc (0 : Real) c) := halpha.contMDiffOn.congr fun s hs ↦ heta0 hs
-    have hetaTail : ContMDiffOn (modelWithCornersSelf Real Real) I 1 eta
-        (Icc c b) := (hbetaC1 n).congr fun s hs ↦ heta1 hs
-    have hetaHeadInt := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier (I := I) S hS.smoothMetric
-      ⟨hS.scalarCont⟩ T 0 c hc.le eta hetaHead hreg0c
-    have hetaTailInt := intervalIntegrable_lRegularizedLagrangian_of_contMDiffOn_one_of_carrier (I := I) S hS.smoothMetric
-      ⟨hS.scalarCont⟩ T c b hcb.le eta hetaTail hregcb
-    have hetaAdd := lRegularizedAction_add (I := I) S T eta 0 c b
-      hetaHeadInt hetaTailInt
-    have hetaHeadAct : lRegularizedAction S T eta 0 c = lRegularizedAction S T alpha 0 c :=
-      lRegularizedAction_congr (I := I) S T eta alpha 0 c (by
-        intro s hs
-        have hs' : s ∈ Ioo (0 : Real) c := by
-          simpa only [uIoo_of_le hc.le] using hs
-        exact heta0 ⟨hs'.1.le, hs'.2.le⟩)
-    have hetaTailAct : lRegularizedAction S T eta c b = lRegularizedAction S T (beta n) c b :=
-      lRegularizedAction_congr (I := I) S T eta (beta n) c b (by
-        intro s hs
-        have hs' : s ∈ Ioo c b := by
-          simpa only [uIoo_of_le hcb.le] using hs
-        exact heta1 ⟨hs'.1.le, hs'.2.le⟩)
-    have hetaLt : lRegularizedAction S T eta 0 b < A := by
-      rw [← hetaAdd, hetaHeadAct, hetaTailAct]
-      exact hn
-    have hdeltaSmall : ∀ᶠ k in atTop, lRegularizedAction S T (delta k) 0 b < A :=
-      hdeltaAct.eventually (Iio_mem_nhds hetaLt)
-    obtain ⟨k, hk⟩ := hdeltaSmall.exists
-    rw [lCost_eq_regularity (I := I) S T x (q' n) tau htau.le]
-    exact lt_of_le_of_lt
-      (lRegularizedCostC1_le_bdd (I := I) S T 0 b x (q' n) (hbdd (q' n))
-        (delta k) (hdelta k)
-        ((hdelta0 k).trans ((heta0 ⟨le_rfl, hc.le⟩).trans h0))
-        ((hdeltab k).trans
-          ((heta1 ⟨hcb.le, le_rfl⟩).trans (hbetaB n)))) hk
+    exact lCost_lt_of_join_of_carrier S hS T tau htau c hc hcb x (q' n)
+      alpha (beta n) halpha.contMDiffOn (hbetaC1 n) (hbetaC n).symm
+      h0 (hbetaB n) hreg (hbdd (q' n)) A hn
   rw [← map_add_atTop_eq_nat N]
   change ∀ᶠ n in atTop, lCost S T x (q (n + N)) tau < A
   exact hcost'

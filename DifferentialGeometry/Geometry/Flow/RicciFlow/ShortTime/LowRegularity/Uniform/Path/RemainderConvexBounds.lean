@@ -75,6 +75,21 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_uniform_component_
     hδ₀_nonneg hδ₀_lt C.secondOrder C.thirdOrder hC.secondOrder_nonneg hC.thirdOrder_nonneg
     hpath2 hpath3
 
+private theorem remainderZeroOrder_norm_le_of_sq_le
+    (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ^ 2 ≤ b ^ 2) :
+    a ≤ b := by
+  nlinarith only [ha, hb, hab]
+
+private theorem remainderZeroOrder_sqrt_bound
+    (r d t : ℝ) (hr : 0 ≤ r) (hd : 0 ≤ d) (ht : 0 ≤ t) :
+    (Real.sqrt (4 * (4 * r ^ 2 + d ^ 2 + t ^ 2))) ^ 2 ≤
+      (4 * (r + d + t)) ^ 2 := by
+  have hinside : 0 ≤ 4 * (4 * r ^ 2 + d ^ 2 + t ^ 2) := by
+    positivity
+  rw [Real.sq_sqrt hinside]
+  nlinarith only [sq_nonneg r, sq_nonneg d, sq_nonneg t,
+    mul_nonneg hr hd, mul_nonneg hr ht, mul_nonneg hd ht]
+
 set_option backward.isDefEq.respectTransparency true in
 theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -161,9 +176,9 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_uniform_bound
       (fun j _ => sq_nonneg _) hmem
   have htopSq : ‖iteratedCovGrad (I := I) g 0 2 3 P‖ ^ 2 ≤
       (C.thirdOrder * A) ^ 2 := hsingle.trans hP3
-  have htop : ‖iteratedCovGrad (I := I) g 0 2 3 P‖ ≤ C.thirdOrder * A := by
-    nlinarith [htopSq, hhigh,
-      norm_nonneg (iteratedCovGrad (I := I) g 0 2 3 P)]
+  have htop : ‖iteratedCovGrad (I := I) g 0 2 3 P‖ ≤ C.thirdOrder * A :=
+    remainderZeroOrder_norm_le_of_sq_le _ _
+      (norm_nonneg (iteratedCovGrad (I := I) g 0 2 3 P)) hhigh htopSq
   have hPbound : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ₀ := by
     have h := convexPerturbation_gFibreOpBound
@@ -211,13 +226,9 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_uniform_bound
   have hraw := ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_component_bounds (I := I) (M := M) g gBase T T' hδ hδ'
     s RB DB TB (by simpa only [g₁] using hRic)
     (by simpa only [g₁] using hDla) (by simpa only [g₁] using hTail)
-  have hinside : 0 ≤ 4 * (4 * RB ^ 2 + DB ^ 2 + TB ^ 2) := by
-    positivity
   have hbound : (Real.sqrt (4 * (4 * RB ^ 2 + DB ^ 2 + TB ^ 2))) ^ 2 ≤
-      (4 * (RB + DB + TB)) ^ 2 := by
-    rw [Real.sq_sqrt hinside]
-    nlinarith [sq_nonneg RB, sq_nonneg DB, sq_nonneg TB,
-      mul_nonneg hRB hDB, mul_nonneg hRB hTB, mul_nonneg hDB hTB]
+      (4 * (RB + DB + TB)) ^ 2 :=
+    remainderZeroOrder_sqrt_bound RB DB TB hRB hDB hTB
   have hfactor : 4 * (RB + DB + TB) = B0 R + B1 R * A := by
     dsimp only [RB, DB, TB, B0, B1]
     ring

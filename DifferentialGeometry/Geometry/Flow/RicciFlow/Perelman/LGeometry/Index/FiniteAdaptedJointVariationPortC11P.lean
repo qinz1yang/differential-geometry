@@ -367,139 +367,135 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
   obtain ⟨V, hV⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I)
     ((S (Fin.last n)).base.metric (T - (s (Fin.last (n + 1))) ^ 2))
     (alpha (Fin.last n) (s (Fin.last (n + 1))))
-  let a : Fin (n + 1) → ℝ := fun i => s i.castSucc
-  let b : Fin (n + 1) → ℝ := fun i => s i.succ
-  have hab (i : Fin (n + 1)) : a i < b i := hs i.castSucc_lt_succ
-  have hcoeff (i : Fin (n + 1)) :
-      ContinuousOn (lRegularizedLagrangian (S i) T (alpha i)) (Icc (a i) (b i)) ∧
-        IntervalIntegrable (lHamSq (S i) T (alpha i)) volume (a i) (b i) :=
-    lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
-      (S i) (hS i) T (alpha i)
-      ((halpha i).of_le (by decide : (8 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)))
-      (hlo i) (hab i).le (hhi i) (hreg i) (hgeo i)
-  have hpointMetric (i : Fin n) (X Y : TangentSpace I (alpha i.castSucc (b i.castSucc))) :
-      ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner
-        (F i (alpha i.castSucc (b i.castSucc)))
-        (mfderiv I I (F i : M i.castSucc → M i.succ)
-          (alpha i.castSucc (b i.castSucc)) X)
-        (mfderiv I I (F i : M i.castSucc → M i.succ)
-          (alpha i.castSucc (b i.castSucc)) Y) =
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner
-        (alpha i.castSucc (b i.castSucc)) X Y :=
-    (hmetric i _ (hsource i) X Y).symm
-  let Phi (i : Fin n) : TangentSpace I (alpha i.castSucc (b i.castSucc)) ≃ₗ[ℝ]
-      TangentSpace I (alpha i.succ (a i.succ)) :=
-    ((F i).isLocalDiffeomorphAt I I ∞ (hsource i)).mfderivToContinuousLinearEquiv
-      (by simp) |>.toLinearEquiv
-  have hPhi (i : Fin n) (X Y : TangentSpace I (alpha i.castSucc (b i.castSucc))) :
-      ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
-        (Phi i X) (Phi i Y) =
-      ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner
-        (alpha i.castSucc (b i.castSucc)) X Y := by
-    change ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
-      (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) X)
-      (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) Y) = _
-    have heq := congrArg (fun p : M i.succ =>
-      ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner p
+  change Module.Basis (Fin (Module.finrank ℝ E)) ℝ E at V
+  change ∀ k l : Fin (Module.finrank ℝ E),
+    ((S (Fin.last n)).base.metric (T - (s (Fin.last (n + 1))) ^ 2)).inner
+      (alpha (Fin.last n) (s (Fin.last (n + 1)))) (V k) (V l) =
+        if k = l then 1 else 0 at hV
+  exact
+    let a : Fin (n + 1) → ℝ := fun i => s i.castSucc
+    let b : Fin (n + 1) → ℝ := fun i => s i.succ
+    have hab (i : Fin (n + 1)) : a i < b i := hs i.castSucc_lt_succ
+    have hcoeff (i : Fin (n + 1)) :
+        ContinuousOn (lRegularizedLagrangian (S i) T (alpha i)) (Icc (a i) (b i)) ∧
+          IntervalIntegrable (lHamSq (S i) T (alpha i)) volume (a i) (b i) :=
+      lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
+        (S i) (hS i) T (alpha i)
+        ((halpha i).of_le (by decide : (8 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)))
+        (hlo i) (hab i).le (hhi i) (hreg i) (hgeo i)
+    let Phi (i : Fin n) : TangentSpace I (alpha i.castSucc (b i.castSucc)) ≃ₗ[ℝ]
+        TangentSpace I (alpha i.succ (a i.succ)) :=
+      ((F i).isLocalDiffeomorphAt I I ∞ (hsource i)).mfderivToContinuousLinearEquiv
+        (by simp) |>.toLinearEquiv
+    have hPhi (i : Fin n) (X Y : TangentSpace I (alpha i.castSucc (b i.castSucc))) :
+        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
+          (Phi i X) (Phi i Y) =
+        ((S i.castSucc).base.metric (T - (b i.castSucc) ^ 2)).inner
+          (alpha i.castSucc (b i.castSucc)) X Y := by
+      change ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner (alpha i.succ (a i.succ))
         (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) X)
-        (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) Y))
-      (hpoint i)
-    exact heq.symm.trans (hpointMetric i X Y)
-  obtain ⟨P, Omega, hOmega, hP, hAdapt, hEnd, hMatch, hON⟩ :=
-    exists_compatible_lAdapted_frames S hS T alpha halpha a b lo hi hlo
-      (fun i => (hab i).le) hhi hreg Phi hPhi V hV
-  let chi : ℝ → ℝ := fun r => (r - s 0) / (s (Fin.last (n + 1)) - s 0)
-  let Y (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E)) (r : ℝ) := chi r • P i k r
-  have hregClosed (i : Fin (n + 1)) (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
-      T - r ^ 2 ∈ (D i).regular :=
-    hreg i r ⟨(hlo i).trans_le hr.1, hr.2.trans_lt (hhi i)⟩
-  have hchi : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 chi :=
-    (contMDiff_id.sub contMDiff_const).div_const _
-  have hY (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E)) :
-      ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 2
-        (fun r => (TotalSpace.mk' E (E := (TangentSpace I : M i → Type _))
-          (alpha i r) (Y i k r) : TangentBundle I (M i))) (Omega i) :=
-    hchi.contMDiffOn.smul_bundle ((hP i k).of_le (by decide : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)))
-  have hindexInt (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E)) :
-      IntervalIntegrable (lRegularizedIndexIntegrand (S i) T (alpha i)
-        (Y i k) (Y i k)) volume (a i) (b i) := by
-    apply intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
-      (S i) (hS i) T (a i) (b i) (alpha i) (Y i k) (Y i k) (hOmega i).1
-    · simpa only [uIcc_of_le (hab i).le] using (hOmega i).2.1
-    · exact hY i k
-    · exact hY i k
-    · simpa only [uIcc_of_le (hab i).le] using hregClosed i
-  have hPdiff (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E))
-      (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
-      DifferentiableAt ℝ (chartRepAt (I := I) (alpha i) (P i k) r) r :=
-    differentiableAt_chartRepAt_of_contMDiffAt_two
-      (((hP i k).contMDiffAt ((hOmega i).1.mem_nhds ((hOmega i).2.1 hr))).of_le
-        (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)))
-  have hframe (i : Fin n) (k : Fin (Module.finrank ℝ E)) :
-      (mfderiv I I (F i : M i.castSucc → M i.succ)
-        (alpha i.castSucc (s i.castSucc.succ))
-        (P i.castSucc k (s i.castSucc.succ)) : E) =
-          P i.succ k (s i.succ.castSucc) := by
-    change Phi i (P i.castSucc k (b i.castSucc)) = P i.succ k (a i.succ)
-    exact hMatch i k
-  let Blinear : (Fin (Module.finrank ℝ E) → ℝ) ≃ₗ[ℝ] E :=
-    show (Fin (Module.finrank ℝ E) → ℝ) ≃ₗ[ℝ] E from V.equivFun.symm
-  let Bframe : (Fin (Module.finrank ℝ E) → ℝ) ≃L[ℝ] E :=
-    Blinear.toContinuousLinearEquiv
-  have hBsum (z : Fin (Module.finrank ℝ E) → ℝ) :
-      Bframe z = (∑ k, z k • V k : E) := by
-    change V.equivFun.symm z = _
-    exact V.equivFun_symm_apply z
-  have hBsingle (k : Fin (Module.finrank ℝ E)) :
-      Bframe (Pi.single k 1) = (V k : E) := by
-    change V.equivFun.symm (Pi.single k 1) = (V k : E)
-    rw [LinearEquiv.symm_apply_eq]
-    funext j
-    rw [V.equivFun_self k j]
-    by_cases h : k = j
-    · subst h
-      exact (Pi.single_eq_same k 1).trans (ite_eq_left rfl).symm
-    · exact (Pi.single_eq_of_ne (Ne.symm h) 1).trans (ite_eq_right h).symm
-  obtain ⟨f, hf, hcenter, hfield, hfix, hjoin, hend, _⟩ :=
-    exists_compatible_joint_variation_with_index_trace_energy S hS T alpha s hs ha P
-      Omega (fun i => (hOmega i).1) (fun i => (hOmega i).2.1)
-      (fun i => (halpha i).contMDiffOn.of_le
-        (WithTop.coe_le_coe.mpr (le_top : (8 : ℕ∞) ≤ ⊤)))
-      (fun i k => (hP i k).of_le
-        (WithTop.coe_le_coe.mpr (le_top : (8 : ℕ∞) ≤ ⊤)))
-      (fun i => (F i : M i.castSucc → M i.succ)) (fun i => (F i).source)
-      (fun i => (F i).open_source)
-      (fun i => (F i).contMDiffOn.of_le
-        (WithTop.coe_le_coe.mpr (le_top : (8 : ℕ∞) ≤ ⊤)))
-      hsource hpoint hframe
-      (fun i r hr => hgeo i r (Ioo_subset_Icc_self hr))
-      (fun i => (hcoeff i).1) (fun i => (hcoeff i).2) hregClosed
-      (fun i k r hr => hAdapt i k r ((hOmega i).2.1 hr))
-      (fun i k l => hON i (b i) (right_mem_Icc.mpr (hab i).le) k l)
-      hindexInt hscalar hlag
-  have hendB :
-      (fun z => f (Fin.last n) (z, v)) =ᶠ[𝓝 (0 : Fin (Module.finrank ℝ E) → ℝ)]
-        (fun z => expMap (I := I) ((S (Fin.last n)).base.metric (T - v ^ 2))
-          (alpha (Fin.last n) v)
-          (show TangentSpace I (alpha (Fin.last n) v) from Bframe z)) := by
-    filter_upwards [hend] with z hz
-    have hvector :
-        (∑ k, z k • P (Fin.last n) k v : TangentSpace I (alpha (Fin.last n) v)) =
-          (show TangentSpace I (alpha (Fin.last n) v) from Bframe z) := by
-      change (∑ k, z k • P (Fin.last n) k v : E) = Bframe z
-      rw [hBsum]
-      apply Finset.sum_congr rfl
-      intro k _
-      exact congrArg (fun w : TangentSpace I (alpha (Fin.last n) v) => z k • w) (hEnd k)
-    exact hz.trans (congrArg
-      (expMap (I := I) ((S (Fin.last n)).base.metric (T - v ^ 2)) (alpha (Fin.last n) v))
-      hvector)
-  refine ⟨V, P, Omega, Bframe, f, hV, hBsum, hOmega, hP, hAdapt, hEnd,
-    hframe, hON, (fun i => (hcoeff i).1), (fun i => (hcoeff i).2),
-    hregClosed, hPdiff, hindexInt, hscalar, hlag, hf, hcenter, hfield,
-    hfix, hjoin, hendB, ?_⟩
-  intro k l
-  rw [hBsingle k, hBsingle l]
-  exact hV k l
+        (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) Y) = _
+      have heq := congrArg (fun p : M i.succ =>
+        ((S i.succ).base.metric (T - (a i.succ) ^ 2)).inner p
+          (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) X)
+          (mfderiv I I (F i : M i.castSucc → M i.succ) (alpha i.castSucc (b i.castSucc)) Y))
+        (hpoint i)
+      exact heq.symm.trans (hmetric i _ (hsource i) X Y).symm
+    let ⟨P, Omega, hOmega, hP, hAdapt, hEnd, hMatch, hON⟩ :=
+      exists_compatible_lAdapted_frames S hS T alpha halpha a b lo hi hlo
+        (fun i => (hab i).le) hhi hreg Phi hPhi V hV
+    let chi : ℝ → ℝ := fun r => (r - s 0) / (s (Fin.last (n + 1)) - s 0)
+    let Y (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E)) (r : ℝ) := chi r • P i k r
+    have hregClosed (i : Fin (n + 1)) (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
+        T - r ^ 2 ∈ (D i).regular :=
+      hreg i r ⟨(hlo i).trans_le hr.1, hr.2.trans_lt (hhi i)⟩
+    have hchi : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 2 chi :=
+      (contMDiff_id.sub contMDiff_const).div_const _
+    have hY (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E)) :
+        ContMDiffOn 𝓘(ℝ, ℝ) I.tangent 2
+          (fun r => (TotalSpace.mk' E (E := (TangentSpace I : M i → Type _))
+            (alpha i r) (Y i k r) : TangentBundle I (M i))) (Omega i) :=
+      hchi.contMDiffOn.smul_bundle ((hP i k).of_le (by decide : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)))
+    have hindexInt (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E)) :
+        IntervalIntegrable (lRegularizedIndexIntegrand (S i) T (alpha i)
+          (Y i k) (Y i k)) volume (a i) (b i) := by
+      apply intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiffOn
+        (S i) (hS i) T (a i) (b i) (alpha i) (Y i k) (Y i k) (hOmega i).1
+      · simpa only [uIcc_of_le (hab i).le] using (hOmega i).2.1
+      · exact hY i k
+      · exact hY i k
+      · simpa only [uIcc_of_le (hab i).le] using hregClosed i
+    have hPdiff (i : Fin (n + 1)) (k : Fin (Module.finrank ℝ E))
+        (r : ℝ) (hr : r ∈ Icc (a i) (b i)) :
+        DifferentiableAt ℝ (chartRepAt (I := I) (alpha i) (P i k) r) r :=
+      differentiableAt_chartRepAt_of_contMDiffAt_two
+        (((hP i k).contMDiffAt ((hOmega i).1.mem_nhds ((hOmega i).2.1 hr))).of_le
+          (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)))
+    have hframe (i : Fin n) (k : Fin (Module.finrank ℝ E)) :
+        (mfderiv I I (F i : M i.castSucc → M i.succ)
+          (alpha i.castSucc (s i.castSucc.succ))
+          (P i.castSucc k (s i.castSucc.succ)) : E) =
+            P i.succ k (s i.succ.castSucc) := by
+      change Phi i (P i.castSucc k (b i.castSucc)) = P i.succ k (a i.succ)
+      exact hMatch i k
+    let Blinear : (Fin (Module.finrank ℝ E) → ℝ) ≃ₗ[ℝ] E :=
+      show (Fin (Module.finrank ℝ E) → ℝ) ≃ₗ[ℝ] E from V.equivFun.symm
+    let Bframe : (Fin (Module.finrank ℝ E) → ℝ) ≃L[ℝ] E :=
+      Blinear.toContinuousLinearEquiv
+    have hBsum (z : Fin (Module.finrank ℝ E) → ℝ) :
+        Bframe z = (∑ k, z k • V k : E) := by
+      change V.equivFun.symm z = _
+      exact V.equivFun_symm_apply z
+    have hBsingle (k : Fin (Module.finrank ℝ E)) :
+        Bframe (Pi.single k 1) = (V k : E) := by
+      change V.equivFun.symm (Pi.single k 1) = (V k : E)
+      rw [LinearEquiv.symm_apply_eq]
+      funext j
+      rw [V.equivFun_self k j]
+      by_cases h : k = j
+      · subst h
+        exact (Pi.single_eq_same k 1).trans (ite_eq_left rfl).symm
+      · exact (Pi.single_eq_of_ne (Ne.symm h) 1).trans (ite_eq_right h).symm
+    let ⟨f, hf, hcenter, hfield, hfix, hjoin, hend, _⟩ :=
+      exists_compatible_joint_variation_with_index_trace_energy S hS T alpha s hs ha P
+        Omega (fun i => (hOmega i).1) (fun i => (hOmega i).2.1)
+        (fun i => (halpha i).contMDiffOn.of_le
+          (WithTop.coe_le_coe.mpr (le_top : (8 : ℕ∞) ≤ ⊤)))
+        (fun i k => (hP i k).of_le
+          (WithTop.coe_le_coe.mpr (le_top : (8 : ℕ∞) ≤ ⊤)))
+        (fun i => (F i : M i.castSucc → M i.succ)) (fun i => (F i).source)
+        (fun i => (F i).open_source)
+        (fun i => (F i).contMDiffOn.of_le
+          (WithTop.coe_le_coe.mpr (le_top : (8 : ℕ∞) ≤ ⊤)))
+        hsource hpoint hframe
+        (fun i r hr => hgeo i r (Ioo_subset_Icc_self hr))
+        (fun i => (hcoeff i).1) (fun i => (hcoeff i).2) hregClosed
+        (fun i k r hr => hAdapt i k r ((hOmega i).2.1 hr))
+        (fun i k l => hON i (b i) (right_mem_Icc.mpr (hab i).le) k l)
+        hindexInt hscalar hlag
+    have hendB :
+        (fun z => f (Fin.last n) (z, v)) =ᶠ[𝓝 (0 : Fin (Module.finrank ℝ E) → ℝ)]
+          (fun z => expMap (I := I) ((S (Fin.last n)).base.metric (T - v ^ 2))
+            (alpha (Fin.last n) v)
+            (show TangentSpace I (alpha (Fin.last n) v) from Bframe z)) := by
+      filter_upwards [hend] with z hz
+      have hvector :
+          (∑ k, z k • P (Fin.last n) k v : TangentSpace I (alpha (Fin.last n) v)) =
+            (show TangentSpace I (alpha (Fin.last n) v) from Bframe z) := by
+        change (∑ k, z k • P (Fin.last n) k v : E) = Bframe z
+        rw [hBsum]
+        apply Finset.sum_congr rfl
+        intro k _
+        exact congrArg (fun w : TangentSpace I (alpha (Fin.last n) v) => z k • w) (hEnd k)
+      exact hz.trans (congrArg
+        (expMap (I := I) ((S (Fin.last n)).base.metric (T - v ^ 2)) (alpha (Fin.last n) v))
+        hvector)
+    ⟨V, P, Omega, Bframe, f, hV, hBsum, hOmega, hP, hAdapt, hEnd,
+      hframe, hON, (fun i => (hcoeff i).1), (fun i => (hcoeff i).2),
+      hregClosed, hPdiff, hindexInt, hscalar, hlag, hf, hcenter, hfield,
+      hfix, hjoin, hendB, by
+        intro k l
+        rw [hBsingle k, hBsingle l]
+        exact hV k l⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman

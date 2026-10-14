@@ -385,6 +385,48 @@ theorem complexDivergence_chartGraphAreaFlux_of_harmonic_reparametrization
   rw [(hnear Prod.fst).fderiv_eq, (hnear Prod.snd).fderiv_eq]
   exact hdiv.trans (hid z z.property).2
 
+private theorem chartGraph_reparametrization_regular
+    (O : TopologicalSpace.Opens ℂ) (p : M) (proj : E →L[ℝ] ℂ)
+    (X : ℂ → E) (ψ : ℂ → ℂ) (F : ℂ → M)
+    (hX : ∀ q : O, DifferentiableAt ℝ X (ψ q))
+    (hψ : ∀ q : O, DifferentiableAt ℝ ψ q)
+    (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F (O : Set ℂ))
+    (hchart : ∀ q ∈ O, F q ∈ (chartAt E p).source)
+    (hcoord : (fun q => extChartAt 𝓘(ℝ, E) p (F q)) = X ∘ ψ)
+    (hprojD : ∀ q : O,
+      proj.comp (fderiv ℝ (X ∘ ψ) q) = ContinuousLinearMap.id ℝ ℂ) :
+    (∀ q : O, Function.Bijective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun y : O => ψ y) q)) ∧
+    ∀ q : O, Function.Injective
+      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : O => F y) q) := by
+  constructor
+  · intro q
+    rw [DifferentialGeometry.mfderiv_restrict_open ψ O q, mfderiv_eq_fderiv]
+    have hd : fderiv ℝ (X ∘ ψ) q =
+        (fderiv ℝ X (ψ q)).comp (fderiv ℝ ψ q) :=
+      fderiv_comp (q : ℂ) (hX q) (hψ q)
+    have hleft : Function.LeftInverse
+        (proj.comp (fderiv ℝ X (ψ q))) (fderiv ℝ ψ q) := by
+      intro v
+      have hcomp := hprojD q
+      rw [hd] at hcomp
+      exact congrArg (fun D : ℂ →L[ℝ] ℂ => D v) hcomp
+    exact ⟨hleft.injective, (LinearMap.injective_iff_surjective
+      (f := (fderiv ℝ ψ q).toLinearMap)).mp hleft.injective⟩
+  · intro q
+    rw [DifferentialGeometry.mfderiv_restrict_open F O q]
+    have hleft : Function.LeftInverse
+        (proj.comp
+          ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ (F q)))
+        (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F q) := by
+      intro v
+      have hpartial := diskMapPartial_trivAt_eq_fderiv v (hchart q q.property)
+        ((hF.contMDiffAt (O.isOpen.mem_nhds q.property)).mdifferentiableAt (by simp))
+      rw [hcoord] at hpartial
+      exact (congrArg proj hpartial).trans
+        (congrArg (fun D : ℂ →L[ℝ] ℂ => D v) (hprojD q))
+    exact hleft.injective
+
 /-- The original leading-plane inverse germ supplies the area Euler--Lagrange
 equation on its actual target. The lift agrees literally with the fixed lift
 from the supplied original leading-plane data. -/
@@ -483,42 +525,18 @@ theorem chartLeadingPlaneProjection_graph_area_equation
     hU.comp heinverse.contMDiffOn hmaps
   have hF : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (fun q : O => F q) :=
     hFon.comp_contMDiff contMDiff_subtype_val (fun q => q.property)
-  have hbij (q : O) : Function.Bijective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (fun y : O => e.symm y) q) := by
-    rw [DifferentialGeometry.mfderiv_restrict_open e.symm O q, mfderiv_eq_fderiv]
-    have hd : fderiv ℝ Xe q =
-        (fderiv ℝ X (e.symm q)).comp (fderiv ℝ e.symm q) :=
-      fderiv_comp (q : ℂ)
-        ((hX.contDiffAt (hs.mem_nhds (hesource (e.map_target q.property)))).differentiableAt (by simp))
-        ((heinverse.contDiffAt (e.open_target.mem_nhds q.property)).differentiableAt (by simp))
-    have hinj : Function.Injective (fderiv ℝ e.symm q) := by
-      intro v w hvw
-      have h := congrArg (fun u => proj (fderiv ℝ X (e.symm q) u)) hvw
-      have hcomp := hprojD q q.property
-      rw [hd] at hcomp
-      exact (congrArg (fun D : ℂ →L[ℝ] ℂ => D v = D w) hcomp).mp h
-    exact ⟨hinj, (LinearMap.injective_iff_surjective
-      (f := (fderiv ℝ e.symm q).toLinearMap)).mp hinj⟩
   have hFchart (q : ℂ) (hq : q ∈ O) : F q ∈ (chartAt E p).source :=
     hchart _ (hesource (e.map_target hq))
-  have hiF (q : O) : Function.Injective
-      (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y : O => F y) q) := by
-    rw [DifferentialGeometry.mfderiv_restrict_open F O q]
-    intro v w hvw
-    have h := congrArg (fun u => proj
-      ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ (F q) u)) hvw
-    change proj ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ (F q) (diskMapPartial F q v)) =
-      proj ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ (F q) (diskMapPartial F q w)) at h
-    rw [diskMapPartial_trivAt_eq_fderiv v (hFchart q q.property)
-        ((hFon.contMDiffAt (O.isOpen.mem_nhds q.property)).mdifferentiableAt (by simp)),
-      diskMapPartial_trivAt_eq_fderiv w (hFchart q q.property)
-        ((hFon.contMDiffAt (O.isOpen.mem_nhds q.property)).mdifferentiableAt (by simp))] at h
-    change proj (fderiv ℝ Xe q v) = proj (fderiv ℝ Xe q w) at h
-    exact (congrArg (fun D : ℂ →L[ℝ] ℂ => D v = D w) (hprojD q q.property)).mp h
+  have hregular := chartGraph_reparametrization_regular O p proj X e.symm F
+    (fun q => (hX.contDiffAt
+      (hs.mem_nhds (hesource (e.map_target q.property)))).differentiableAt (by simp))
+    (fun q => (heinverse.contDiffAt
+      (e.open_target.mem_nhds q.property)).differentiableAt (by simp))
+    hFon hFchart rfl (fun q => hprojD q q.property)
   refine ⟨L, hL, hprojL, hh, ?_⟩
   intro y hy
   exact complexDivergence_chartGraphAreaFlux_of_harmonic_reparametrization
-    O g U F e.symm p (X a) (proj (X a)) L N h hU hψ hmaps hbij hF hiF
+    O g U F e.symm p (X a) (proj (X a)) L N h hU hψ hmaps hregular.1 hF hregular.2
     (fun _ _ => rfl) hconf htension hh hFchart
     (fun q hq => by simpa only [hL] using hgraph q hq) ⟨y, hy⟩
 

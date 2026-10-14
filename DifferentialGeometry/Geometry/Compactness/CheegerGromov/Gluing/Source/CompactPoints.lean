@@ -251,23 +251,14 @@ theorem hatChartPoints
       (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
         (P := P) (L := L) (pb := pb) (r := r) (k := n) (γ := gamma) :
         Set (X.obj (L.φ n)).M)
-  have hSsource : ∀ x : (X.obj (L.φ n)).M, x ∈ S ->
-      x ∈ (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
-        (center gamma)).source := by
-    intro x hx
-    exact hsource gamma x hx.1 hx.2
-  have hScoord : ∀ x : (X.obj (L.φ n)).M, x ∈ S ->
-      (NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
-        (center gamma)) x ∈ coordK gamma := by
-    intro x hx
-    exact hcoord gamma x hx.1 hx.2
   obtain ⟨N, hN⟩ :=
     chartPointsConvergence (I := I) (g := (X.obj (L.φ n)).metric)
       (p := center gamma) (S := S) (K := coordK gamma)
-      (hK gamma) (hKtarget gamma) hSsource hScoord (F gamma)
+      (hK gamma) (hKtarget gamma)
+      (fun x hx => hsource gamma x hx.1 hx.2)
+      (fun x hx => hcoord gamma x hx.1 hx.2) (F gamma)
       (hclose gamma) eps heps
-  refine ⟨N, fun a ha b hb x hxsrc hxhat => ?_⟩
-  exact hN a ha b hb x ⟨hxsrc, hxhat⟩
+  exact ⟨N, fun a ha b hb x hxsrc hxhat => hN a ha b hb x ⟨hxsrc, hxhat⟩⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem hat_chart_points_converge_on_source_compact

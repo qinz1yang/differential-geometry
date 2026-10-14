@@ -248,7 +248,7 @@ theorem exists_phase_scale
   have hC : 0 ≤ C := hb.metricC_nonneg 1
   have hμ0 : 0 < hd.mu 0 := hd.mu_pos 0
   let accelBound : Real := 1 / (36 * (C + 1))
-  have hden : 0 < 36 * (C + 1) := mul_pos (by norm_num) (by linarith)
+  have hden : 0 < 36 * (C + 1) := mul_pos (by norm_num) (by linarith only [hC])
   have haccel : 0 < accelBound := one_div_pos.mpr hden
   let aq : Real := min (h.ratio / 48)
     (min (eps / (2 * hd.mu 0)) (accelBound / hd.mu 0))
@@ -309,7 +309,7 @@ theorem exists_phase_scale
     herrQ.trans_le heps_le
   have hqRadius : 6 * (q : Real) < h.phaseRadius R := by
     have haRatio : 6 * aq < h.ratio / 4 := by
-      nlinarith [h.ratio_pos]
+      nlinarith only [haqRatio, h.ratio_pos]
     calc
       6 * (q : Real) = (6 * aq) * hd.mu R := by
         change 6 * qReal = _
@@ -327,13 +327,13 @@ theorem exists_phase_scale
         dsimp only [accelBound]
         field_simp [ne_of_gt hden]
   have hlinear : 18 * C * qReal ≤ 1 := by
-    nlinarith [mul_nonneg hC hqReal.le]
+    nlinarith only [hqProd, hqReal.le, mul_nonneg hC hqReal.le]
   have hmul : 0 ≤ qReal * (1 - 18 * C * qReal) :=
     mul_nonneg hqReal.le (sub_nonneg.mpr hlinear)
   have hqAcc : 3 * hb.metricC 1 * (2 * (q : Real)) ^ 2 ≤
       (2 / 3 : Real) * (q : Real) := by
     change 3 * C * (2 * qReal) ^ 2 ≤ (2 / 3 : Real) * qReal
-    nlinarith
+    nlinarith only [hmul]
   have herrOut : PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < T := by
     calc
       PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) < T / 2 := herrHalf
@@ -348,7 +348,7 @@ theorem exists_phase_scale
       apply (lt_div_iff₀ hdenInv).mp
       simpa only [c, epsInv] using herrQ
     have hfac : 24 * N + 1 ≤ 48 * (N + 1) := by
-      nlinarith [N.2]
+      nlinarith only [N.2]
     have hcFac : c * (24 * N + 1) < T :=
       (mul_le_mul_of_nonneg_left hfac c.2).trans_lt hsmall
     have honeFac : (1 : NNReal) ≤ 24 * N + 1 := by
@@ -378,7 +378,7 @@ theorem exists_phase_scale
   have hmargin : (T : Real) / 2 ≤
       ((T - PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) : NNReal) : Real) := by
     rw [NNReal.coe_sub herrOut.le]
-    linarith
+    linarith only [herrReal]
   have hδlower : aδ * hd.mu R ≤
       ((T - PhaseFlow.phaseErr (normalPhaseK hb (2 * q)) : NNReal) : Real) *
         ((q : Real) / 2) := by

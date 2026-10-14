@@ -161,7 +161,7 @@ theorem hstopE_body_of_firstExit_P6JW :
         w = ((records e he).static b).window x ∧ ‖x.val‖ < q.modelRadius := by
     intro e he w hw
     have h := hnc0 (records e he) (hacc.trans (min_le_left _ _)) hm (hcan e he)
-      (Dcap := q.modelRadius - 1) (by linarith) w hw
+      (Dcap := q.modelRadius - 1) (by linarith only [hDm]) w hw
     simpa only [sub_add_cancel] using h
   have hprot : ∀ (e : Fin H.eventCount) (he : T₀ ≤ H.time e.succ) (w : (H.stage e.succ).Carrier),
       (∀ b, metricScalarAt (H.event e).outputMetric w < ((records e he).static b).neck.scale / 2) →
@@ -170,7 +170,7 @@ theorem hstopE_body_of_firstExit_P6JW :
     intro e he w hw b hmem
     obtain ⟨x, hx, hzx⟩ := hmem
     have hx' : ‖x.val‖ ≤ StandardCap.transitionEnd + 10 := hx
-    exact hnc e he w hw ⟨b, x, hzx.symm, by linarith⟩
+    exact hnc e he w hw ⟨b, x, hzx.symm, hx'.trans_lt hDm⟩
   -- σ = time i⁺
   have hσact : H.activeStage σ = i.succ := by
     refine le_antisymm ?_ (H.le_activeStage σ i.succ (le_of_eq hσi.symm))
@@ -178,7 +178,7 @@ theorem hstopE_body_of_firstExit_P6JW :
     have h1 := H.time_strictMono (not_le.mp hlt)
     have h2 := H.activeStage_time_le σ
     have h3 : (σ : ℝ) = σ.1 := rfl
-    linarith
+    linarith only [h1, h2, hσi]
   have hiT : H.time i.succ ≤ (Tn : ℝ) := by
     rw [← hσi]
     exact hsT
@@ -189,12 +189,12 @@ theorem hstopE_body_of_firstExit_P6JW :
     have h1 := H.time_strictMono.monotone (not_lt.mp hle)
     have h2 := H.activeStage_time_le aSeed
     have h3 : (aSeed : ℝ) = aSeed.1 := rfl
-    linarith
+    linarith only [h1, h2, haσ, hσi]
   have h1s : H.activeStage aSeed ≤ i.succ := h1i.trans i.castSucc_lt_succ.le
   have h2c : i.castSucc ≤ H.activeStage Tn := i.castSucc_lt_succ.le.trans h2i
-  have hiT₀ : T₀ ≤ H.time i.succ := by linarith
+  have hiT₀ : T₀ ≤ H.time i.succ := hT₀.trans (haσ.le.trans (le_of_eq hσi))
   have hQ1 : 1 ≤ Qb := (le_max_right _ _).trans hQb
-  have hscI := fun b => hscale i hiT₀ b (by linarith)
+  have hscI := fun b => hscale i hiT₀ b (haσ.trans_eq hσi)
   -- 两点保护
   have hseedS := H.seed_scalar_le_of_smallParabolic_C11G haT hsmall hclock seedTrace σ has hsT
     i.succ hσact h1s h2i
@@ -207,15 +207,15 @@ theorem hstopE_body_of_firstExit_P6JW :
   have hqS : metricScalarAt (H.event i).outputMetric q' = R := by
     rw [← H.stageMetric_succ_time_C11G i, ← hRσ_eq, hRy]
   have hpprot := hprot i hiT₀ (seedTrace.point i.succ h1s h2i) (fun b => by
-    have := hscI b
+    have hscale_b := hscI b
     have hm1 : 3 / r ^ 2 ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_left _ _
-    linarith)
+    linarith only [hseedO, hscale_b, hm1])
   have hqprot := hprot i hiT₀ q' (fun b => by
     rw [hqS]
-    have := hscI b
+    have hscale_b := hscI b
     have hm2 : 2 * (Qb * R) ≤ max (3 / r ^ 2) (2 * (Qb * R)) := le_max_right _ _
-    nlinarith [mul_nonneg (sub_nonneg.2 hQ1) hR.le])
-  have hLpos : 0 < L := by nlinarith
+    nlinarith only [hR, hscale_b, hm2, mul_nonneg (sub_nonneg.2 hQ1) hR.le])
+  have hLpos : 0 < L := by nlinarith only [hT, hTL, hL]
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hδ : 0 < L / 2 / Real.sqrt R := div_pos (div_pos hLpos two_pos) hsR
   have hhalf : ENNReal.ofReal (L / 2 / Real.sqrt R) + ENNReal.ofReal (L / 2 / Real.sqrt R) =
@@ -232,7 +232,7 @@ theorem hstopE_body_of_firstExit_P6JW :
   have hLR : 0 < L ^ 2 / R := div_pos (pow_pos hLpos 2) hR
   have hq4 : (L / 2) ^ 2 / R = 1 / 4 * (L ^ 2 / R) := by ring
   filter_upwards [hshift, hball, Ioo_mem_nhdsLT (show max (H.time i.castSucc)
-      ((σ : ℝ) - 3 / 4 * (L ^ 2 / R)) < H.time i.succ from max_lt hcs (by linarith))]
+      ((σ : ℝ) - 3 / 4 * (L ^ 2 / R)) < H.time i.succ from max_lt hcs (by linarith only [hσi, hLR]))]
     with t hsh hbt hti
   intro tt htt htσ a haS' hat hlo z' hP A v hav hvt
   have ht1 : H.time i.castSucc < t := lt_of_le_of_lt (le_max_left _ _) hti.1
@@ -266,12 +266,12 @@ theorem hstopE_body_of_firstExit_P6JW :
         Cg * R ≤ metricScalarAt (H.stageMetric (H.activeStage v) v) z →
         H.HasSpatialCanonicalTimeControl eps C1' C2' Ctime' v z := by
     intro w haw hwt hwL z hz hRz
-    refine hgood w haw (hwt.trans htσ) (by linarith) z (hz.trans ?_) hRz
+    refine hgood w haw (hwt.trans htσ) (by linarith only [hwL, ht2, htt', hq4]) z (hz.trans ?_) hRz
     exact (add_le_add hdy le_rfl).trans (le_of_eq (hsum _))
   have hσl : H.activeStage tt < Fin.last H.eventCount := he ▸ Fin.castSucc_lt_last i
   have hTR : T / R ≤ (L / 2) ^ 2 / R := (div_le_div_iff_of_pos_right hR).2 hTL
-  have haL : (tt : ℝ) - (L / 2) ^ 2 / R ≤ a := by linarith
-  have hdepth : (tt : ℝ) - a ≤ T / R := by linarith
+  have haL : (tt : ℝ) - (L / 2) ^ 2 / R ≤ a := by linarith only [htt', hlo, hTR]
+  have hdepth : (tt : ℝ) - a ≤ T / R := by linarith only [htt', hlo]
   have haS'' : (aSeed : ℝ) ≤ a := haS'
   have hRa' : 1 ≤ R * a := hRa.trans (mul_le_mul_of_nonneg_left haS'' hR.le)
   obtain ⟨zc, hzc⟩ := H.exists_heq_stage_P6JW he z'
@@ -290,7 +290,7 @@ theorem hstopE_body_of_firstExit_P6JW :
       y' ≠ ⊤ :=
     ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hfin, ENNReal.ofReal_ne_top⟩) hdy
   have hprotC := hprotC_of_ceiling_CXJD H haT hsmall hclock seedTrace httT haStt y' (L / 2) hR
-    (by linarith) hgood' hQb hstep haS' hat hσl haL hdepth hz' A records hDm hnc
+    (by linarith only [hLpos]) hgood' hQb hstep haS' hat hσl haL hdepth hz' A records hDm hnc
     (fun e he' b hlt => hscale e he' b (lt_of_le_of_lt haS'' hlt))
   have hres := hstop_of_firstExit_CXJD hC2 H haT hsmall hclock seedTrace ha₀ hpin httT haStt y'
     (L / 2) hR hgood' hQb hstep haS' hat hσl haL hdepth hRa' hz' A hℓ hKℓ hℓr hKr hKC hℓρ hρL

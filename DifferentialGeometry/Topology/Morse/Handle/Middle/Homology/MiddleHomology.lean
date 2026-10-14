@@ -3341,8 +3341,12 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
     have ht0 : (0 : ℝ) ≤ t := t.2.1
     have ht1 : (t : ℝ) ≤ 1 := t.2.2
     change 1 ≤ ‖(1 + (t : ℝ)) • x‖ ∧ ‖(1 + (t : ℝ)) • x‖ ≤ 2
-    rw [norm_smul, hnorm1 x hx, Real.norm_eq_abs, abs_of_nonneg (by linarith)]
-    constructor <;> linarith
+    rw [norm_smul, hnorm1 x hx, Real.norm_eq_abs,
+      abs_of_nonneg (add_nonneg zero_le_one ht0), mul_one]
+    refine ⟨le_add_of_nonneg_right ht0, ?_⟩
+    calc
+      (1 : ℝ) + (t : ℝ) ≤ 1 + 1 := add_le_add (le_refl _) ht1
+      _ = 2 := by norm_num
   let Hh : TopCat.Homotopy (inn ≫ SingularPair.incl 𝕏 bd) (out ≫ SingularPair.incl 𝕏 bd) :=
     { toFun := fun p => ULift.up ⟨(1 + (p.1 : ℝ)) • (p.2 : ULift.{u} (unitSphere μ)).down.1,
         hann_t p.1 _ (p.2 : ULift.{u} (unitSphere μ)).down.2⟩
@@ -3405,20 +3409,21 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
   have hδinj : ∀ a b : relativeHomologyPair B2 KS (μ + 1),
       δ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ a =
         δ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ b → a = b := by
-    intro a b hab
-    have hex := (ShortComplex.moduleCat_exact_iff _).1
-      (les_exact₃ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ)
-    obtain ⟨c, hc⟩ := hex (a - b) (by
-      change δ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ (a - b) = 0
-      rw [map_sub, hab, sub_self])
-    have hz := isZero_of_contractible integerCoefficients ↥B2 (μ + 1) (by omega)
-    have hc0 : c = 0 := by
-      have h : (𝟙 (singularHomology integerCoefficients (TopCat.of ↥B2) (μ + 1))) = 0 := hz.eq_of_src _ _
-      have h' := congrArg
-        (fun f : singularHomology integerCoefficients (TopCat.of ↥B2) (μ + 1) ⟶ singularHomology integerCoefficients (TopCat.of ↥B2) (μ + 1) => f c) h
-      simpa using h'
-    rw [hc0, map_zero] at hc
-    exact sub_eq_zero.1 hc.symm
+    as_aux_lemma =>
+      intro a b hab
+      have hex := (ShortComplex.moduleCat_exact_iff _).1
+        (les_exact₃ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ)
+      obtain ⟨c, hc⟩ := hex (a - b) (by
+        change δ integerCoefficients (TopCat.of ↥B2) (Subtype.val ⁻¹' KS) μ (a - b) = 0
+        rw [map_sub, hab, sub_self])
+      have hz := isZero_of_contractible integerCoefficients ↥B2 (μ + 1) (by omega)
+      have hc0 : c = 0 := by
+        have h : (𝟙 (singularHomology integerCoefficients (TopCat.of ↥B2) (μ + 1))) = 0 := hz.eq_of_src _ _
+        have h' := congrArg
+          (fun f : singularHomology integerCoefficients (TopCat.of ↥B2) (μ + 1) ⟶ singularHomology integerCoefficients (TopCat.of ↥B2) (μ + 1) => f c) h
+        simpa using h'
+      rw [hc0, map_zero] at hc
+      exact sub_eq_zero.1 hc.symm
   have hann_norm : ∀ z ∈ annulus (μ + 1), 1 ≤ ‖z‖ ∧ ‖z‖ ≤ 2 := fun z hz => hz
   have hc1 : ContinuousOn (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
         (annulus (μ + 1)) ∧
@@ -3443,7 +3448,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       rw [mem_closedBall_zero_iff] at hy ⊢
       rw [norm_smul]
       norm_num
-      linarith
+      linarith only [hy]
     · right
       change ‖(2 : ℝ) • y‖ = 2
       rw [mem_sphere_zero_iff_norm] at hy
@@ -3451,71 +3456,72 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       norm_num
   have hclaim : annulusClass B2 KS ULift.up Γ =
       k • discClass B2 KS (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) gD := by
-    obtain ⟨φ, hφ, hφeq, hφdef⟩ : ∃ (φ : 𝕏 ⟶ TopCat.of ↥B2)
-        (hφ : MapsTo φ bd (Subtype.val ⁻¹' KS)),
-        annulusClass B2 KS ULift.up Γ = relativeHomologyMap integerCoefficients φ hφ (μ + 1) Γ ∧
-          ∀ x, (φ x).1 = ULift.up x.down.1 :=
-      ⟨TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) => ⟨ULift.up x.down.1, hc1.2.1 x.down.2⟩,
-          (hc1.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
-            (fun x => x.down.2)).subtype_mk _⟩,
-        fun x hx => hc1.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hc1], fun x => rfl⟩
-    obtain ⟨ψ, hψ, hψeq, hψdef⟩ : ∃ (ψ : TopCat.of (ULift.{u} (Disk (μ + 1))) ⟶ TopCat.of ↥B2)
-        (hψ : MapsTo ψ (ULift.down ⁻¹' diskSphere (μ + 1)) (Subtype.val ⁻¹' KS)),
-        discClass B2 KS (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) gD =
-          relativeHomologyMap integerCoefficients ψ hψ (μ + 1) gD ∧ ∀ y, (ψ y).1 = ULift.up ((2 : ℝ) • y.down.1) :=
-      ⟨TopCat.ofHom ⟨fun x : ULift.{u} (Disk (μ + 1)) =>
-          ⟨(ULift.up ((2 : ℝ) • x.down.1) : EU.{u} (μ + 1)), hd1.2.1 x.down.2⟩,
-          (hd1.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
-            (fun x => x.down.2)).subtype_mk _⟩,
-        fun x hx => hd1.2.2 hx, by rw [discClass, dite_eq_left hd1]; try rfl, fun y => rfl⟩
-    rw [hφeq, hψeq]
-    apply hδinj
-    rw [map_zsmul, δnat, δnat, hΓ, map_sub]
-    have hin0 : singularHomologyMap integerCoefficients (restr φ hφ) μ (singularHomologyMap integerCoefficients inn μ gS) = 0 := by
-      have hD1 : ContractibleSpace (ULift.{u} (Disk (μ + 1))) := by
-        have := (convex_closedBall (0 : EuclideanSpace ℝ (Fin (μ + 1))) 1).contractibleSpace
-          ⟨0, Metric.mem_closedBall_self (by norm_num)⟩
-        exact (Homeomorph.ulift).contractibleSpace
-      have hzD := isZero_of_contractible integerCoefficients (ULift.{u} (Disk (μ + 1))) μ (by omega)
-      let ι₁ : Sphere.liftedSphere.{u} μ ⟶ TopCat.of (ULift.{u} (Disk (μ + 1))) :=
-        TopCat.ofHom ⟨fun x : ULift.{u} (unitSphere μ) => ULift.up ⟨x.down.1, by
-          rw [mem_closedBall_zero_iff, hnorm1 _ x.down.2]⟩, by fun_prop⟩
-      let ι₂ : TopCat.of (ULift.{u} (Disk (μ + 1))) ⟶
-          TopCat.of ↥(Subtype.val ⁻¹' KS : Set ↥B2) :=
-        TopCat.ofHom ⟨fun y => ⟨⟨ULift.up y.down.1, by
-          change y.down.1 ∈ Metric.closedBall 0 2
-          have := y.down.2
-          rw [mem_closedBall_zero_iff] at this ⊢
-          linarith⟩, Or.inl (by
-          have := y.down.2
-          rw [mem_closedBall_zero_iff] at this
-          exact this)⟩, by fun_prop⟩
-      have hfac : inn ≫ restr φ hφ = ι₁ ≫ ι₂ := by
+    as_aux_lemma =>
+      obtain ⟨φ, hφ, hφeq, hφdef⟩ : ∃ (φ : 𝕏 ⟶ TopCat.of ↥B2)
+          (hφ : MapsTo φ bd (Subtype.val ⁻¹' KS)),
+          annulusClass B2 KS ULift.up Γ = relativeHomologyMap integerCoefficients φ hφ (μ + 1) Γ ∧
+            ∀ x, (φ x).1 = ULift.up x.down.1 :=
+        ⟨TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) => ⟨ULift.up x.down.1, hc1.2.1 x.down.2⟩,
+            (hc1.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
+              (fun x => x.down.2)).subtype_mk _⟩,
+          fun x hx => hc1.2.2 ⟨hx, x.down.2⟩, by rw [annulusClass, dite_eq_left hc1], fun x => rfl⟩
+      obtain ⟨ψ, hψ, hψeq, hψdef⟩ : ∃ (ψ : TopCat.of (ULift.{u} (Disk (μ + 1))) ⟶ TopCat.of ↥B2)
+          (hψ : MapsTo ψ (ULift.down ⁻¹' diskSphere (μ + 1)) (Subtype.val ⁻¹' KS)),
+          discClass B2 KS (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) gD =
+            relativeHomologyMap integerCoefficients ψ hψ (μ + 1) gD ∧ ∀ y, (ψ y).1 = ULift.up ((2 : ℝ) • y.down.1) :=
+        ⟨TopCat.ofHom ⟨fun x : ULift.{u} (Disk (μ + 1)) =>
+            ⟨(ULift.up ((2 : ℝ) • x.down.1) : EU.{u} (μ + 1)), hd1.2.1 x.down.2⟩,
+            (hd1.1.comp_continuous (continuous_subtype_val.comp continuous_uliftDown)
+              (fun x => x.down.2)).subtype_mk _⟩,
+          fun x hx => hd1.2.2 hx, by rw [discClass, dite_eq_left hd1]; try rfl, fun y => rfl⟩
+      rw [hφeq, hψeq]
+      apply hδinj
+      rw [map_zsmul, δnat, δnat, hΓ, map_sub]
+      have hin0 : singularHomologyMap integerCoefficients (restr φ hφ) μ (singularHomologyMap integerCoefficients inn μ gS) = 0 := by
+        have hD1 : ContractibleSpace (ULift.{u} (Disk (μ + 1))) := by
+          have := (convex_closedBall (0 : EuclideanSpace ℝ (Fin (μ + 1))) 1).contractibleSpace
+            ⟨0, Metric.mem_closedBall_self (by norm_num)⟩
+          exact (Homeomorph.ulift).contractibleSpace
+        have hzD := isZero_of_contractible integerCoefficients (ULift.{u} (Disk (μ + 1))) μ (by omega)
+        let ι₁ : Sphere.liftedSphere.{u} μ ⟶ TopCat.of (ULift.{u} (Disk (μ + 1))) :=
+          TopCat.ofHom ⟨fun x : ULift.{u} (unitSphere μ) => ULift.up ⟨x.down.1, by
+            rw [mem_closedBall_zero_iff, hnorm1 _ x.down.2]⟩, by fun_prop⟩
+        let ι₂ : TopCat.of (ULift.{u} (Disk (μ + 1))) ⟶
+            TopCat.of ↥(Subtype.val ⁻¹' KS : Set ↥B2) :=
+          TopCat.ofHom ⟨fun y => ⟨⟨ULift.up y.down.1, by
+            change y.down.1 ∈ Metric.closedBall 0 2
+            have := y.down.2
+            rw [mem_closedBall_zero_iff] at this ⊢
+            exact this.trans (by norm_num)⟩, Or.inl (by
+            have := y.down.2
+            rw [mem_closedBall_zero_iff] at this
+            exact this)⟩, by fun_prop⟩
+        have hfac : inn ≫ restr φ hφ = ι₁ ≫ ι₂ := by
+          refine ConcreteCategory.hom_ext _ _ (fun x => ?_)
+          apply Subtype.ext
+          apply Subtype.ext
+          exact hφdef _
+        rw [← ModuleCat.comp_apply, ← singularHomologyMap_comp, hfac, singularHomologyMap_comp,
+          hzD.eq_of_tgt (singularHomologyMap integerCoefficients ι₁ μ) 0, Limits.zero_comp]
+        rfl
+      let β : TopCat.of ↥(ULift.down ⁻¹' diskSphere (μ + 1) : Set (ULift.{u} (Disk (μ + 1)))) ⟶
+          Sphere.liftedSphere.{u} μ :=
+        TopCat.ofHom ⟨fun x => (ULift.up ⟨x.1.down.1, x.2⟩ : ULift.{u} (unitSphere μ)),
+          continuous_uliftUp.comp ((continuous_subtype_val.comp
+            (continuous_uliftDown.comp continuous_subtype_val)).subtype_mk _)⟩
+      have hbG : boundaryGen gD = singularHomologyMap integerCoefficients β μ
+          (δ integerCoefficients (TopCat.of (ULift.{u} (Disk (μ + 1)))) (ULift.down ⁻¹' diskSphere (μ + 1)) μ gD) := by
+        rw [boundaryGen, ModuleCat.comp_apply]
+      have hmap : restr ψ hψ = β ≫ out ≫ restr φ hφ := by
         refine ConcreteCategory.hom_ext _ _ (fun x => ?_)
         apply Subtype.ext
         apply Subtype.ext
-        exact hφdef _
-      rw [← ModuleCat.comp_apply, ← singularHomologyMap_comp, hfac, singularHomologyMap_comp,
-        hzD.eq_of_tgt (singularHomologyMap integerCoefficients ι₁ μ) 0, Limits.zero_comp]
-      rfl
-    let β : TopCat.of ↥(ULift.down ⁻¹' diskSphere (μ + 1) : Set (ULift.{u} (Disk (μ + 1)))) ⟶
-        Sphere.liftedSphere.{u} μ :=
-      TopCat.ofHom ⟨fun x => (ULift.up ⟨x.1.down.1, x.2⟩ : ULift.{u} (unitSphere μ)),
-        continuous_uliftUp.comp ((continuous_subtype_val.comp
-          (continuous_uliftDown.comp continuous_subtype_val)).subtype_mk _)⟩
-    have hbG : boundaryGen gD = singularHomologyMap integerCoefficients β μ
-        (δ integerCoefficients (TopCat.of (ULift.{u} (Disk (μ + 1)))) (ULift.down ⁻¹' diskSphere (μ + 1)) μ gD) := by
-      rw [boundaryGen, ModuleCat.comp_apply]
-    have hmap : restr ψ hψ = β ≫ out ≫ restr φ hφ := by
-      refine ConcreteCategory.hom_ext _ _ (fun x => ?_)
-      apply Subtype.ext
-      apply Subtype.ext
-      exact (hψdef x.1).trans (hφdef (out (β x)).1).symm
-    have hout : singularHomologyMap integerCoefficients (restr ψ hψ) μ (δ integerCoefficients _ _ μ gD) =
-        singularHomologyMap integerCoefficients (restr φ hφ) μ (singularHomologyMap integerCoefficients out μ (boundaryGen gD)) := by
-      rw [hbG, Hmap_congr (restr ψ hψ) (β ≫ out ≫ restr φ hφ) hmap μ, singularHomologyMap_comp, singularHomologyMap_comp,
-        ModuleCat.comp_apply, ModuleCat.comp_apply]
-    rw [hin0, sub_zero, hout, hk, map_zsmul, map_zsmul]
+        exact (hψdef x.1).trans (hφdef (out (β x)).1).symm
+      have hout : singularHomologyMap integerCoefficients (restr ψ hψ) μ (δ integerCoefficients _ _ μ gD) =
+          singularHomologyMap integerCoefficients (restr φ hφ) μ (singularHomologyMap integerCoefficients out μ (boundaryGen gD)) := by
+        rw [hbG, Hmap_congr (restr ψ hψ) (β ≫ out ≫ restr φ hφ) hmap μ, singularHomologyMap_comp, singularHomologyMap_comp,
+          ModuleCat.comp_apply, ModuleCat.comp_apply]
+      rw [hin0, sub_zero, hout, hk, map_zsmul, map_zsmul]
   refine ⟨Γ, k, hk1, ?_, ?_⟩
   · intro Y _ T S W F hFc hFW hFS
     have hc : ContinuousOn F (annulus (μ + 1)) ∧ MapsTo F (annulus (μ + 1)) W ∧
@@ -3577,7 +3583,7 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       rw [mem_closedBall_zero_iff] at hy
       rw [Metric.mem_closedBall, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
         abs_of_pos hr]
-      nlinarith
+      exact mul_le_of_le_one_right hr.le hy
     have hdisc_ann : ∀ y : EuclideanSpace ℝ (Fin (μ + 1)), y ∈ Metric.closedBall 0 1 →
         z₀ + r • y ∈ annulus (μ + 1) := by
       intro y hy
@@ -3587,8 +3593,8 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
       intro z hz h
       rw [h] at hz
       rcases hz with h1 | h1
-      · linarith [hz₀.1]
-      · linarith [hz₀.2]
+      · exact (ne_of_gt hz₀.1) h1
+      · exact (ne_of_lt hz₀.2) h1
     have hsph_ne : ∀ y : EuclideanSpace ℝ (Fin (μ + 1)), y ∈ Metric.sphere 0 1 →
         z₀ + r • y ≠ z₀ := by
       intro y hy h
@@ -3609,157 +3615,160 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
         by fun_prop⟩
     have hdzP : MapsTo dz (ULift.down ⁻¹' diskSphere (μ + 1)) P := fun y hy => hsph_ne _ hy
     have hloc : relativeHomologyMap integerCoefficients (𝟙 𝕏) hbdP (μ + 1) Γ = k • relativeHomologyMap integerCoefficients dz hdzP (μ + 1) gD := by
-      let Bz : Set (EU.{u} (μ + 1)) := B2 \ {ULift.up z₀}
-      have hKSBz : KS ⊆ Bz := by
-        intro x hx
-        refine ⟨?_, ?_⟩
-        · change x.down ∈ Metric.closedBall 0 2
-          rw [mem_closedBall_zero_iff]
-          rcases hx with h | h <;> linarith
-        · intro h
-          rw [Set.mem_singleton_iff] at h
-          have hx' : ‖z₀‖ ≤ 1 ∨ ‖z₀‖ = 2 := by
-            rw [h] at hx
-            exact hx
-          rcases hx' with h' | h'
-          · linarith [hz₀.1]
-          · linarith [hz₀.2]
-      let φz : 𝕏 ⟶ TopCat.of ↥B2 :=
-        TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) =>
-          (⟨ULift.up x.down.1, hc1.2.1 x.down.2⟩ : ↥B2), by fun_prop⟩
-      have hφzP : MapsTo φz P (Subtype.val ⁻¹' Bz) := fun x hx =>
-        ⟨hc1.2.1 x.down.2, fun h => hx (congrArg ULift.down (Set.mem_singleton_iff.1 h))⟩
-      have hinj : Function.Injective (relativeHomologyMap integerCoefficients φz hφzP (μ + 1)) := by
-        let Zs : Set (TopCat.of ↥B2) := {x | ‖(x.1 : EU.{u} (μ + 1)).down‖ < 1}
-        let As : Set (TopCat.of ↥B2) := Subtype.val ⁻¹' Bz
-        have hZ : closure Zs ⊆ interior As := by
-          have hcl : closure Zs ⊆ {x : ↥B2 | ‖(x.1 : EU.{u} (μ + 1)).down‖ ≤ 1} :=
-            closure_minimal (fun x hx => by
-                have hx' : ‖(x.1 : EU.{u} (μ + 1)).down‖ < 1 := hx
-                exact le_of_lt hx')
-              (isClosed_le (by fun_prop) continuous_const)
-          have hU : IsOpen {x : ↥B2 | x.1 ≠ ULift.up z₀} :=
-            isOpen_ne_fun continuous_subtype_val continuous_const
-          refine hcl.trans (Set.Subset.trans ?_ (interior_maximal ?_ hU))
-          · intro x hx h
-            have hx' : ‖(x.1 : EU.{u} (μ + 1)).down‖ ≤ 1 := hx
-            rw [h] at hx'
-            linarith [hz₀.1]
-          · intro x hx
-            exact ⟨x.2, hx⟩
-        have hexc := excision_closed integerCoefficients (X := TopCat.of ↥B2) Zs As hZ (μ + 1)
-        have hmemZ : ∀ x : ULift.{u} (annulus (μ + 1)),
-            (⟨ULift.up x.down.1, hc1.2.1 x.down.2⟩ : ↥B2) ∈ Zsᶜ := by
+      as_aux_lemma =>
+        let Bz : Set (EU.{u} (μ + 1)) := B2 \ {ULift.up z₀}
+        have hKSBz : KS ⊆ Bz := by
           intro x hx
-          have hx' : ‖x.down.1‖ < 1 := hx
-          linarith [(hann_norm _ x.down.2).1]
-        let e : 𝕏 ⟶ TopCat.of ↥(Zsᶜ) :=
+          refine ⟨?_, ?_⟩
+          · change x.down ∈ Metric.closedBall 0 2
+            rw [mem_closedBall_zero_iff]
+            rcases hx with h | h
+            · exact h.trans (by norm_num)
+            · exact h.le
+          · intro h
+            rw [Set.mem_singleton_iff] at h
+            have hx' : ‖z₀‖ ≤ 1 ∨ ‖z₀‖ = 2 := by
+              rw [h] at hx
+              exact hx
+            rcases hx' with h' | h'
+            · exact (not_le_of_gt hz₀.1) h'
+            · exact (ne_of_lt hz₀.2) h'
+        let φz : 𝕏 ⟶ TopCat.of ↥B2 :=
           TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) =>
-            (⟨⟨ULift.up x.down.1, hc1.2.1 x.down.2⟩, hmemZ x⟩ : ↥(Zsᶜ)), by fun_prop⟩
-        have hmemA : ∀ y : ↥(Zsᶜ), (y.1.1 : EU.{u} (μ + 1)).down ∈ annulus (μ + 1) := by
-          intro y
-          have h1 : ¬ ‖(y.1.1 : EU.{u} (μ + 1)).down‖ < 1 := y.2
-          have h2 : (y.1.1 : EU.{u} (μ + 1)).down ∈ Metric.closedBall 0 2 := y.1.2
-          rw [mem_closedBall_zero_iff] at h2
-          exact ⟨not_lt.1 h1, h2⟩
-        let e' : TopCat.of ↥(Zsᶜ) ⟶ 𝕏 :=
-          TopCat.ofHom ⟨fun y : ↥(Zsᶜ) =>
-            (ULift.up ⟨(y.1.1 : EU.{u} (μ + 1)).down, hmemA y⟩ : ULift.{u} (annulus (μ + 1))),
-            by fun_prop⟩
-        have heP : MapsTo e P (Subtype.val ⁻¹' As) := fun x hx => hφzP hx
-        have he'P : MapsTo e' (Subtype.val ⁻¹' As) P := by
-          intro y hy h
-          apply hy.2
-          change y.1.1 = ULift.up z₀
-          exact congrArg ULift.up h
-        have hee' : e ≫ e' = 𝟙 𝕏 := ConcreteCategory.hom_ext _ _ (fun x => rfl)
-        have hfac : φz = e ≫ SingularPair.incl (TopCat.of ↥B2) Zsᶜ :=
-          ConcreteCategory.hom_ext _ _ (fun x => rfl)
-        have hcomp : MapsTo (e ≫ SingularPair.incl (TopCat.of ↥B2) Zsᶜ) P As :=
-          fun x hx => heP hx
-        have hcomp' : MapsTo (e ≫ e') P P := fun x hx => he'P (heP hx)
-        have hidP : MapsTo (𝟙 𝕏) P P := fun x hx => hx
-        intro a b hab
-        rw [HrelMap_congr φz _ hφzP hcomp hfac,
-          relativeHomologyMap_comp integerCoefficients e (SingularPair.incl (TopCat.of ↥B2) Zsᶜ) heP (mapsTo_incl Zsᶜ As) hcomp,
-          ModuleCat.comp_apply, ModuleCat.comp_apply] at hab
-        have h1 := (ModuleCat.mono_iff_injective _).1 inferInstance hab
-        have h2 := congrArg (relativeHomologyMap integerCoefficients e' he'P (μ + 1)) h1
-        rw [← ModuleCat.comp_apply, ← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients e e' heP he'P hcomp',
-          HrelMap_congr (e ≫ e') (𝟙 𝕏) hcomp' hidP hee', relativeHomologyMap_id] at h2
-        simpa using h2
-      have hcBz : ContinuousOn (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
-            (annulus (μ + 1)) ∧
-          MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
-            (annulus (μ + 1)) B2 ∧
-          MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
-            (annulusBdry (μ + 1) ∩ annulus (μ + 1)) Bz :=
-        ⟨hc1.1, hc1.2.1, fun z hz => hKSBz (hc1.2.2 hz)⟩
-      have hdBz : ContinuousOn (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
-            (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) (Metric.closedBall 0 1) ∧
-          MapsTo (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
-            (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) (Metric.closedBall 0 1) B2 ∧
-          MapsTo (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
-            (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) (Metric.sphere 0 1) Bz := by
-        refine ⟨Continuous.continuousOn (by fun_prop), fun y hy => ?_, fun y hy => ⟨?_, ?_⟩⟩
-        · exact hc1.2.1 (hdisc_ann y hy)
-        · exact hc1.2.1 (hdisc_ann y (Metric.sphere_subset_closedBall hy))
-        · intro h
-          exact hsph_ne y hy (congrArg ULift.down (Set.mem_singleton_iff.1 h))
-      have hcomp1 : MapsTo (𝟙 𝕏 ≫ φz) bd (Subtype.val ⁻¹' Bz) := fun x hx => hφzP (hbdP hx)
-      have hcomp2 : MapsTo (dz ≫ φz) (ULift.down ⁻¹' diskSphere (μ + 1)) (Subtype.val ⁻¹' Bz) :=
-        fun y hy => hφzP (hdzP hy)
-      have hL : relativeHomologyMap integerCoefficients φz hφzP (μ + 1) (relativeHomologyMap integerCoefficients (𝟙 𝕏) hbdP (μ + 1) Γ) =
-          annulusClass B2 Bz ULift.up Γ := by
-        rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients (𝟙 𝕏) φz hbdP hφzP hcomp1, annulusClass,
-          dite_eq_left hcBz]
-        rfl
-      have hR : relativeHomologyMap integerCoefficients φz hφzP (μ + 1) (relativeHomologyMap integerCoefficients dz hdzP (μ + 1) gD) =
-          discClass B2 Bz (fun y => (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) gD := by
-        rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients dz φz hdzP hφzP hcomp2, discClass,
-          dite_eq_left hdBz]
-        rfl
-      have hloc2 : discClass B2 Bz (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) gD =
-          discClass B2 Bz (fun y => (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) gD := by
-        have h := discClass_localize B2 {ULift.up z₀}
-          (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) hd1.1 hd1.2.1
-          {(1 / 2 : ℝ) • z₀} (r := r / 2) (by positivity) ?_ ?_ ?_ gD
-        · rw [Finset.sum_singleton] at h
-          refine h.trans ?_
-          congr 1
-          funext y
-          congr 1
-          rw [smul_add, smul_smul, smul_smul, show (2 : ℝ) * (1 / 2) = 1 by norm_num,
-            show (2 : ℝ) * (r / 2) = r by ring, one_smul]
-        · intro z hz w hw
-          rw [Finset.mem_singleton] at hz
-          subst hz
-          have h2w : (2 : ℝ) • w ∈ Metric.closedBall z₀ r := by
-            rw [Metric.mem_closedBall, dist_eq_norm] at hw ⊢
-            have : (2 : ℝ) • w - z₀ = (2 : ℝ) • (w - (1 / 2 : ℝ) • z₀) := by
-              rw [smul_sub, smul_smul]
+            (⟨ULift.up x.down.1, hc1.2.1 x.down.2⟩ : ↥B2), by fun_prop⟩
+        have hφzP : MapsTo φz P (Subtype.val ⁻¹' Bz) := fun x hx =>
+          ⟨hc1.2.1 x.down.2, fun h => hx (congrArg ULift.down (Set.mem_singleton_iff.1 h))⟩
+        have hinj : Function.Injective (relativeHomologyMap integerCoefficients φz hφzP (μ + 1)) := by
+          let Zs : Set (TopCat.of ↥B2) := {x | ‖(x.1 : EU.{u} (μ + 1)).down‖ < 1}
+          let As : Set (TopCat.of ↥B2) := Subtype.val ⁻¹' Bz
+          have hZ : closure Zs ⊆ interior As := by
+            have hcl : closure Zs ⊆ {x : ↥B2 | ‖(x.1 : EU.{u} (μ + 1)).down‖ ≤ 1} :=
+              closure_minimal (fun x hx => by
+                  have hx' : ‖(x.1 : EU.{u} (μ + 1)).down‖ < 1 := hx
+                  exact le_of_lt hx')
+                (isClosed_le (by fun_prop) continuous_const)
+            have hU : IsOpen {x : ↥B2 | x.1 ≠ ULift.up z₀} :=
+              isOpen_ne_fun continuous_subtype_val continuous_const
+            refine hcl.trans (Set.Subset.trans ?_ (interior_maximal ?_ hU))
+            · intro x hx h
+              have hx' : ‖(x.1 : EU.{u} (μ + 1)).down‖ ≤ 1 := hx
+              rw [h] at hx'
+              exact (not_le_of_gt hz₀.1) hx'
+            · intro x hx
+              exact ⟨x.2, hx⟩
+          have hexc := excision_closed integerCoefficients (X := TopCat.of ↥B2) Zs As hZ (μ + 1)
+          have hmemZ : ∀ x : ULift.{u} (annulus (μ + 1)),
+              (⟨ULift.up x.down.1, hc1.2.1 x.down.2⟩ : ↥B2) ∈ Zsᶜ := by
+            intro x hx
+            have hx' : ‖x.down.1‖ < 1 := hx
+            exact (not_lt_of_ge (hann_norm _ x.down.2).1) hx'
+          let e : 𝕏 ⟶ TopCat.of ↥(Zsᶜ) :=
+            TopCat.ofHom ⟨fun x : ULift.{u} (annulus (μ + 1)) =>
+              (⟨⟨ULift.up x.down.1, hc1.2.1 x.down.2⟩, hmemZ x⟩ : ↥(Zsᶜ)), by fun_prop⟩
+          have hmemA : ∀ y : ↥(Zsᶜ), (y.1.1 : EU.{u} (μ + 1)).down ∈ annulus (μ + 1) := by
+            intro y
+            have h1 : ¬ ‖(y.1.1 : EU.{u} (μ + 1)).down‖ < 1 := y.2
+            have h2 : (y.1.1 : EU.{u} (μ + 1)).down ∈ Metric.closedBall 0 2 := y.1.2
+            rw [mem_closedBall_zero_iff] at h2
+            exact ⟨not_lt.1 h1, h2⟩
+          let e' : TopCat.of ↥(Zsᶜ) ⟶ 𝕏 :=
+            TopCat.ofHom ⟨fun y : ↥(Zsᶜ) =>
+              (ULift.up ⟨(y.1.1 : EU.{u} (μ + 1)).down, hmemA y⟩ : ULift.{u} (annulus (μ + 1))),
+              by fun_prop⟩
+          have heP : MapsTo e P (Subtype.val ⁻¹' As) := fun x hx => hφzP hx
+          have he'P : MapsTo e' (Subtype.val ⁻¹' As) P := by
+            intro y hy h
+            apply hy.2
+            change y.1.1 = ULift.up z₀
+            exact congrArg ULift.up h
+          have hee' : e ≫ e' = 𝟙 𝕏 := ConcreteCategory.hom_ext _ _ (fun x => rfl)
+          have hfac : φz = e ≫ SingularPair.incl (TopCat.of ↥B2) Zsᶜ :=
+            ConcreteCategory.hom_ext _ _ (fun x => rfl)
+          have hcomp : MapsTo (e ≫ SingularPair.incl (TopCat.of ↥B2) Zsᶜ) P As :=
+            fun x hx => heP hx
+          have hcomp' : MapsTo (e ≫ e') P P := fun x hx => he'P (heP hx)
+          have hidP : MapsTo (𝟙 𝕏) P P := fun x hx => hx
+          intro a b hab
+          rw [HrelMap_congr φz _ hφzP hcomp hfac,
+            relativeHomologyMap_comp integerCoefficients e (SingularPair.incl (TopCat.of ↥B2) Zsᶜ) heP (mapsTo_incl Zsᶜ As) hcomp,
+            ModuleCat.comp_apply, ModuleCat.comp_apply] at hab
+          have h1 := (ModuleCat.mono_iff_injective _).1 inferInstance hab
+          have h2 := congrArg (relativeHomologyMap integerCoefficients e' he'P (μ + 1)) h1
+          rw [← ModuleCat.comp_apply, ← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients e e' heP he'P hcomp',
+            HrelMap_congr (e ≫ e') (𝟙 𝕏) hcomp' hidP hee', relativeHomologyMap_id] at h2
+          simpa using h2
+        have hcBz : ContinuousOn (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
+              (annulus (μ + 1)) ∧
+            MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
+              (annulus (μ + 1)) B2 ∧
+            MapsTo (ULift.up : EuclideanSpace ℝ (Fin (μ + 1)) → EU.{u} (μ + 1))
+              (annulusBdry (μ + 1) ∩ annulus (μ + 1)) Bz :=
+          ⟨hc1.1, hc1.2.1, fun z hz => hKSBz (hc1.2.2 hz)⟩
+        have hdBz : ContinuousOn (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
+              (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) (Metric.closedBall 0 1) ∧
+            MapsTo (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
+              (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) (Metric.closedBall 0 1) B2 ∧
+            MapsTo (fun y : EuclideanSpace ℝ (Fin (μ + 1)) =>
+              (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) (Metric.sphere 0 1) Bz := by
+          refine ⟨Continuous.continuousOn (by fun_prop), fun y hy => ?_, fun y hy => ⟨?_, ?_⟩⟩
+          · exact hc1.2.1 (hdisc_ann y hy)
+          · exact hc1.2.1 (hdisc_ann y (Metric.sphere_subset_closedBall hy))
+          · intro h
+            exact hsph_ne y hy (congrArg ULift.down (Set.mem_singleton_iff.1 h))
+        have hcomp1 : MapsTo (𝟙 𝕏 ≫ φz) bd (Subtype.val ⁻¹' Bz) := fun x hx => hφzP (hbdP hx)
+        have hcomp2 : MapsTo (dz ≫ φz) (ULift.down ⁻¹' diskSphere (μ + 1)) (Subtype.val ⁻¹' Bz) :=
+          fun y hy => hφzP (hdzP hy)
+        have hL : relativeHomologyMap integerCoefficients φz hφzP (μ + 1) (relativeHomologyMap integerCoefficients (𝟙 𝕏) hbdP (μ + 1) Γ) =
+            annulusClass B2 Bz ULift.up Γ := by
+          rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients (𝟙 𝕏) φz hbdP hφzP hcomp1, annulusClass,
+            dite_eq_left hcBz]
+          rfl
+        have hR : relativeHomologyMap integerCoefficients φz hφzP (μ + 1) (relativeHomologyMap integerCoefficients dz hdzP (μ + 1) gD) =
+            discClass B2 Bz (fun y => (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) gD := by
+          rw [← ModuleCat.comp_apply, ← relativeHomologyMap_comp integerCoefficients dz φz hdzP hφzP hcomp2, discClass,
+            dite_eq_left hdBz]
+          rfl
+        have hloc2 : discClass B2 Bz (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) gD =
+            discClass B2 Bz (fun y => (ULift.up (z₀ + r • y) : EU.{u} (μ + 1))) gD := by
+          have h := discClass_localize B2 {ULift.up z₀}
+            (fun y => (ULift.up ((2 : ℝ) • y) : EU.{u} (μ + 1))) hd1.1 hd1.2.1
+            {(1 / 2 : ℝ) • z₀} (r := r / 2) (by positivity) ?_ ?_ ?_ gD
+          · rw [Finset.sum_singleton] at h
+            refine h.trans ?_
+            congr 1
+            funext y
+            congr 1
+            rw [smul_add, smul_smul, smul_smul, show (2 : ℝ) * (1 / 2) = 1 by norm_num,
+              show (2 : ℝ) * (r / 2) = r by ring, one_smul]
+          · intro z hz w hw
+            rw [Finset.mem_singleton] at hz
+            subst hz
+            have h2w : (2 : ℝ) • w ∈ Metric.closedBall z₀ r := by
+              rw [Metric.mem_closedBall, dist_eq_norm] at hw ⊢
+              have : (2 : ℝ) • w - z₀ = (2 : ℝ) • (w - (1 / 2 : ℝ) • z₀) := by
+                rw [smul_sub, smul_smul]
+                norm_num
+              rw [this, norm_smul]
               norm_num
-            rw [this, norm_smul]
+              linarith only [hw]
+            have h := hball h2w
+            have h' : ‖(2 : ℝ) • w‖ < 2 := h.2
+            rw [norm_smul] at h'
+            rw [mem_ball_zero_iff]
+            norm_num at h'
+            linarith only [h']
+          · intro z hz z' hz' hne
+            rw [Finset.mem_singleton] at hz hz'
+            exact absurd (hz.trans hz'.symm) hne
+          · intro y _ hyC
+            rw [Finset.mem_singleton]
+            have h2 : (2 : ℝ) • y = z₀ := congrArg ULift.down (Set.mem_singleton_iff.1 hyC)
+            rw [← h2, smul_smul]
             norm_num
-            linarith
-          have h := hball h2w
-          have h' : ‖(2 : ℝ) • w‖ < 2 := h.2
-          rw [norm_smul] at h'
-          rw [mem_ball_zero_iff]
-          norm_num at h'
-          linarith
-        · intro z hz z' hz' hne
-          rw [Finset.mem_singleton] at hz hz'
-          exact absurd (hz.trans hz'.symm) hne
-        · intro y _ hyC
-          rw [Finset.mem_singleton]
-          have h2 : (2 : ℝ) • y = z₀ := congrArg ULift.down (Set.mem_singleton_iff.1 hyC)
-          rw [← h2, smul_smul]
-          norm_num
-      apply hinj
-      rw [map_zsmul, hL, hR, ← hloc2,
-        ← inclPair_annulusClass (subset_refl B2) hKSBz ULift.up hc1.1 hc1.2.1 hc1.2.2 Γ, hclaim,
-        map_zsmul, inclPair_discClass (subset_refl B2) hKSBz _ hd1.1 hd1.2.1 hd1.2.2 gD]
+        apply hinj
+        rw [map_zsmul, hL, hR, ← hloc2,
+          ← inclPair_annulusClass (subset_refl B2) hKSBz ULift.up hc1.1 hc1.2.1 hc1.2.2 Γ, hclaim,
+          map_zsmul, inclPair_discClass (subset_refl B2) hKSBz _ hd1.1 hd1.2.1 hd1.2.2 gD]
     have hcA : ContinuousOn F (annulus (μ + 1)) ∧ MapsTo F (annulus (μ + 1)) B ∧
         MapsTo F (annulusBdry (μ + 1) ∩ annulus (μ + 1)) (B \ C) :=
       ⟨hFc, hFB, fun z hz => ⟨hFB hz.2, fun hzC => hbd_ne z hz.1 (hC z hz.2 hzC)⟩⟩
@@ -3789,8 +3798,6 @@ theorem exists_annulus_class (μ : ℕ) (hμ : 1 ≤ μ) (gS : SingularPair.sing
     have hφP : MapsTo φ P (Subtype.val ⁻¹' (B \ C)) := by
       intro x hx
       refine ⟨(φ x).2, fun hxC => hx ?_⟩
-      have := hφdef x
-      rw [← this] at *
       exact hC _ x.down.2 (by rw [← hφdef x]; exact hxC)
     have hcomp1 : MapsTo (𝟙 𝕏 ≫ φ) bd (Subtype.val ⁻¹' (B \ C)) := fun x hx => hφP (hbdP hx)
     have hcomp2 : MapsTo (dz ≫ φ) (ULift.down ⁻¹' diskSphere (μ + 1)) (Subtype.val ⁻¹' (B \ C)) :=

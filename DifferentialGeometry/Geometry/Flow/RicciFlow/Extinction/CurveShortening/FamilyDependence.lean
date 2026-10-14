@@ -806,7 +806,7 @@ private theorem ambient_reference_solutions_on_initial_time_neighborhood
                 (fun t z => reaction (f p) (p.val.1.val - t₀.val + t) z)
                 ρ hT (u p) (gforce p) := by
   let _ := smoothImmersionTopology e
-  intro gshift _ f₀ J₀ K₀ P J K F G S
+  intro gshift _ f₀
   have hzero : (0 : ℝ) ∈ (D.timeShift t₀.val).regular := by
     change 0 + t₀.val ∈ D.regular
     simpa only [zero_add] using ht

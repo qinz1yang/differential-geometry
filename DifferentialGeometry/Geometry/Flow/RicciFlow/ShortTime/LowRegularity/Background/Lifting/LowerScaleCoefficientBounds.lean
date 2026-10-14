@@ -347,6 +347,11 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_backgroundDifference_covar
       hpt g₁ P htie hδ_le hδ_nonneg hbound i x
 
 
+private theorem insertion_tame_square (s c b₀ b₁ b a : ℝ) :
+    s ^ 2 * (c * (b₀ + b₁ * a) * b) ^ 2 =
+      (s * (c * b₀ * b) + s * (c * b₁ * b) * a) ^ 2 := by
+  ring
+
 theorem exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormSq_two_tame_bound
     (hDim : Module.finrank ℝ E = 3)
     (g₀ gB : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -415,9 +420,7 @@ theorem exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormS
       deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gB
   have hTr : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 3 1 i Tr‖ ^ 2) ≤ (Bt R) ^ 2 := by
-    simpa only [Tr, lieCorrectionZeroTr, reindexedPureTrace,
-      lieCorrectionZeroPureDT_eq_pureTrace_local] using
-      htr g₁ P htie hδ_le hδ_nonneg hbound
+    exact htr g₁ P htie hδ_le hδ_nonneg hbound
       (Equiv.refl _) R hR hP2
   have hFix : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 3 i Fix‖ ^ 2) ≤ AF ^ 2 := by
@@ -425,13 +428,12 @@ theorem exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormS
     rw [show AF ^ 2 = SF by simp only [AF, Real.sq_sqrt hSF]]
   have hODform :
       OD = ccOperatorFieldComp (I := I) (M := M) g₀ 0 3 1 Tr Fix := by
-    simpa only [OD, Tr, Fix] using
-      deTurckVectorFieldCovector_sub_eq_reindexedPureTrace_ccOperatorFieldComp (I := I) (M := M) g₀ g₁ g₀ gB
+    exact deTurckVectorFieldCovector_sub_eq_reindexedPureTrace_ccOperatorFieldComp
+      (I := I) (M := M) g₀ g₁ g₀ gB
   have hOD : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 1 i OD‖ ^ 2) ≤ (BO R) ^ 2 := by
     rw [hODform]
-    simpa only [BO] using
-      hoprod Tr Fix (Bt R) AF (hBt R hR) hAF hTr hFix
+    exact hoprod Tr Fix (Bt R) AF (hBt R hR) hAF hTr hFix
   have hCAjet : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 1 2 i
         (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁)‖ ^ 2) ≤ (BC0 R + BC1 R * A) ^ 2 := by
@@ -459,9 +461,8 @@ theorem exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormS
   have hAD : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 2 i AD‖ ^ 2) ≤ BA ^ 2 := by
     rw [hADform]
-    simpa only [BA] using
-      haprod (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD
-        (BC0 R + BC1 R * A) (BO R) hBCaff (hBO R hR) hCAjet hOD
+    exact haprod (connectionDifferenceRaisedEndomorphism (I := I) (M := M) g₀ g₁) OD
+      (BC0 R + BC1 R * A) (BO R) hBCaff (hBO R hR) hCAjet hOD
   let SD : SmoothCcTensor g₀ 1 1 :=
     slotInsertEndoCc (I := I) (M := M) g₀ 0
       (endoDiffSection (I := I) (M := M) g₀ g₁ gB)
@@ -530,8 +531,7 @@ theorem exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormS
         (mul_nonneg (by norm_num) (Nat.cast_nonneg _))
     _ = (B0 R + B1 R * A) ^ 2 := by
       rw [← hsnsq]
-      simp only [B0, B1, BA]
-      ring
+      exact insertion_tame_square sn CA (BC0 R) (BC1 R) (BO R) A
 
 private noncomputable def bgKappa
     (g₀ g₁ gB : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 3 :=

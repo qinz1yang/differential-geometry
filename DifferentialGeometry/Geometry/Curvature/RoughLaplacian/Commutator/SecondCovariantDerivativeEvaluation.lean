@@ -253,7 +253,7 @@ theorem secondCovGrad_eval_eq_tensorSecondCovDeriv (r t : ℕ)
           TensorRSNabla.tensorRSCovariantDerivative I M r t (LeviCivita (I := I) g)
             W.toSection x ((LeviCivita (I := I) g).toFun Y x (X x))) (w x) := rfl
   rw [hSCD, Tensor0SSpace.eval_sub]
-  ring
+  rw [add_sub_right_comm, add_sub_cancel_right]
 
 end Bridge
 

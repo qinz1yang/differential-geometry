@@ -62,22 +62,33 @@ theorem exists_sign_raw_alignment_real_complete_BCG1 {τ ν H : ℝ} (hτ : 0 < 
               ε₂ ψ x).fst -
             ρ j / ρ i * (@KleinerLottApprox.toFun M _ (m.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j _
               ε₁ φ i).fst| ≤ 50 * τ := by
+  have hrawNorm (c u v w : ℝ) :
+      ‖c • realFinOneIso_SGP u - realFinOneIso_SGP v - c • realFinOneIso_SGP w‖ =
+        |c * u - v - c * w| := by
+    rw [← map_smul, ← map_smul, ← map_sub, ← map_sub, LinearIsometryEquiv.norm_map,
+      Real.norm_eq_abs, smul_eq_mul, smul_eq_mul]
   have hkn : (1 : ℕ) ≤ Module.finrank ℝ E3 := by rw [finrank_euclideanSpace_fin]; norm_num
+  have hHpos : 0 < H + 1 :=
+    lt_of_lt_of_le (mul_pos (by norm_num : (0 : ℝ) < 20) hτ) ha
+  have hH2pos : 0 < 2 * (H + 1) := mul_pos (by norm_num) hHpos
+  have hHH : H ≤ 2 * (H + 1) := by linarith only [hHpos]
   obtain ⟨σ, hσ, hσ1, hprop⟩ := exists_scaled_raw_coisometry_parameter_riemannian.{0}
     (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) (j := 1) (k := 1) le_rfl le_rfl hkn hτ hτ1 hν hν1
-    (by linarith : (0 : ℝ) < H + 1) (by push_cast; linarith) ha2
+    hHpos (by push_cast; linarith only [hτ, ha]) ha2
   refine ⟨σ, hσ, hσ1, fun C hC => ?_⟩
   obtain ⟨η, hη, hprop⟩ := hprop C hC
   refine ⟨η, hη, ?_⟩
   intro M m _ _ hMc hMs g hmetric ρ hρ i j hsec hno hc1 hc2 hd A B _ _ a b ε₁ ε₂ hε₁ hε₂ hε₂H φ ψ
   have hri := hρ i
   have hrj := hρ j
+  let metrics : MetricSpace M × MetricSpace M :=
+    (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri), m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj))
   set c : ℝ := ρ j / ρ i with hcdef
   have hc : 0 < c := div_pos hrj hri
   -- physical facts, before the reference metric is introduced
   have hdR : (ρ i)⁻¹ * dist i j ≤ C := by
     rw [inv_mul_le_iff₀ hri]
-    linarith
+    simpa only [mul_comm] using hd
   have hmR := riemannianEDistOf_scaleMetric_inv_sq_eq_rescale g hmetric hri
   set gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
     scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g with hgR
@@ -86,81 +97,86 @@ theorem exists_sign_raw_alignment_real_complete_BCG1 {τ ν H : ℝ} (hτ : 0 < 
     have hy' : y ∈ ball i (σ⁻¹ * ρ i) := by
       rw [mem_ball]
       rw [inv_mul_lt_iff₀ hri] at hy
-      linarith
+      simpa only [mul_comm] using hy
     have hb := hsec y hy'
     rw [hgR, sectionalBoundedBelowAt_scaleMetric_iff]
     refine hb.mono ?_
-    have hσ2 : σ ^ 2 ≤ σ := by nlinarith
+    have hσ2 : σ ^ 2 ≤ σ := by
+      simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hσ1.le hσ.le
     have he : -((σ⁻¹ * ρ i) ^ 2)⁻¹ = -(σ ^ 2 * (ρ i)⁻¹ ^ 2) := by
       rw [mul_pow, mul_inv, inv_pow, inv_inv, ← inv_pow]
     rw [he]
     have hr2 : 0 ≤ (ρ i)⁻¹ ^ 2 := by positivity
-    nlinarith
+    simpa only [mul_neg, neg_mul, mul_comm] using
+      neg_le_neg (mul_le_mul_of_nonneg_right hσ2 hr2)
   -- the reference splitting with target `ℝ¹ × B`
   let ψ' := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × B)) (WithLp 2 (E1 × B))
-    (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), b)) ε₂ ψ
+    metrics.1 _ _ i (WithLp.toLp 2 ((0 : ℝ), b)) ε₂ ψ
     (realProdIso_SGP B) (WithLp.toLp 2 ((0 : E1), b)) (realProdIso_SGP_zero b)
   -- the other splitting with target `ℝ¹ × A`, read in the reference metric
   let φ₀ := @KleinerLottApprox.mapTargetIsometryAt M (WithLp 2 (ℝ × A)) (WithLp 2 (E1 × A))
-    (m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ j (WithLp.toLp 2 ((0 : ℝ), a)) ε₁ φ
+    metrics.2 _ _ j (WithLp.toLp 2 ((0 : ℝ), a)) ε₁ φ
     (realProdIso_SGP A) (WithLp.toLp 2 ((0 : E1), a)) (realProdIso_SGP_zero a)
-  have hmetq : m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj) =
-      (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc) :=
+  have hmetq : metrics.2 =
+      metrics.1.rescale c⁻¹ (inv_pos.mpr hc) :=
     (MetricSpace.rescale_inv_ratio m hri hrj).symm
   obtain ⟨φ', hφ'⟩ := exists_kleinerLott_of_metric_eq_SGP hmetq φ₀
-  have hcomp : @CompleteSpace M (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toUniformSpace :=
+  have hcomp : @CompleteSpace M metrics.1.toUniformSpace :=
     (m.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr hri)).mpr hMc
   have hsig : @SigmaCompactSpace M
-      (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toUniformSpace.toTopologicalSpace := hMs
-  obtain ⟨Λ₁, hΛ₁, hal⟩ := @hprop M (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ hsig hcomp gR hmR i
+      metrics.1.toUniformSpace.toTopologicalSpace := hMs
+  obtain ⟨Λ₁, hΛ₁, hal⟩ := @hprop M metrics.1 _ _ hsig hcomp gR hmR i
     (fun y hy => hsecR y hy) hno A B _ _ a b j ε₁ ε₂ c hc hc1 hc2 hdR hε₁ hε₂ φ' ψ'
   obtain ⟨s, hs, hlin⟩ := coisometry_fin_one_SGP Λ₁ hΛ₁
   refine ⟨s, hs, fun x hx => ?_⟩
   have hxR : (ρ i)⁻¹ * dist x i < H := by
     rw [inv_mul_lt_iff₀ hri]
     have : dist x i < H * ρ i := hx
-    linarith
+    simpa only [mul_comm] using this
   have hb0 : 0 < ε₂ := @KleinerLottApprox.error_pos M (WithLp 2 (ℝ × B))
-    (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂ ψ
+    metrics.1 _ i _ ε₂ ψ
   have hb1 : ε₂ < 1 := @KleinerLottApprox.error_lt_one M (WithLp 2 (ℝ × B))
-    (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂ ψ
+    metrics.1 _ i _ ε₂ ψ
   have hεinv : 2 * (H + 1) ≤ ε₂⁻¹ := by
-    rw [le_inv_comm₀ (by linarith) hb0, inv_eq_one_div, le_div_iff₀ (by linarith)]
-    linarith
+    rw [le_inv_comm₀ hH2pos hb0, inv_eq_one_div, le_div_iff₀ hH2pos]
+    exact hε₂H
   -- `|u_i(x)| ≤ H + 1`
-  have hui : |(@KleinerLottApprox.toFun M _ (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂
+  have hui : |(@KleinerLottApprox.toFun M _ metrics.1 _ i _ ε₂
       ψ x).fst| ≤ H + 1 := by
     have hdist := @KleinerLottApprox.radial_error M (WithLp 2 (ℝ × B))
-      (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂ ψ x
-      (show (ρ i)⁻¹ * dist x i < ε₂⁻¹ by linarith)
-    change |dist (@KleinerLottApprox.toFun M _ (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂
+      metrics.1 _ i _ ε₂ ψ x
+      (show (ρ i)⁻¹ * dist x i < ε₂⁻¹ from lt_of_lt_of_le hxR (hHH.trans hεinv))
+    change |dist (@KleinerLottApprox.toFun M _ metrics.1 _ i _ ε₂
       ψ x) (WithLp.toLp 2 ((0 : ℝ), b)) - (ρ i)⁻¹ * dist x i| ≤ ε₂ at hdist
     have hfst := WithLp.dist_fst_le (@KleinerLottApprox.toFun M _
-      (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂ ψ x) (WithLp.toLp 2 ((0 : ℝ), b))
+      metrics.1 _ i _ ε₂ ψ x) (WithLp.toLp 2 ((0 : ℝ), b))
     rw [Real.dist_eq] at hfst
-    change |(@KleinerLottApprox.toFun M _ (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂
+    change |(@KleinerLottApprox.toFun M _ metrics.1 _ i _ ε₂
       ψ x).fst - 0| ≤ _ at hfst
     rw [sub_zero] at hfst
-    linarith [(abs_le.mp hdist).2]
-  have hxτ : (ρ i)⁻¹ * dist x i < τ⁻¹ := by linarith
-  have hψx : (@KleinerLottApprox.toFun M _ (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂
+    calc
+      _ ≤ _ := hfst
+      _ ≤ ε₂ + (ρ i)⁻¹ * dist x i := (sub_le_iff_le_add).mp (abs_le.mp hdist).2
+      _ ≤ 1 + H := add_le_add hb1.le hxR.le
+      _ = H + 1 := add_comm _ _
+  have hxτ : (ρ i)⁻¹ * dist x i < τ⁻¹ := lt_of_lt_of_le hxR (hHH.trans ha2)
+  have hψx : (@KleinerLottApprox.toFun M _ metrics.1 _ i _ ε₂
       ψ' x).fst = realFinOneIso_SGP (@KleinerLottApprox.toFun M _
-        (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂ ψ x).fst := rfl
+        metrics.1 _ i _ ε₂ ψ x).fst := rfl
   have hφx : ∀ y, (@KleinerLottApprox.toFun M _
-      ((m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).rescale c⁻¹ (inv_pos.mpr hc)) _ j _ ε₁ φ' y).fst =
-        realFinOneIso_SGP (@KleinerLottApprox.toFun M _ (m.rescale (ρ j)⁻¹ (inv_pos.mpr hrj))
+      (metrics.1.rescale c⁻¹ (inv_pos.mpr hc)) _ j _ ε₁ φ' y).fst =
+        realFinOneIso_SGP (@KleinerLottApprox.toFun M _ metrics.2
           _ j _ ε₁ φ y).fst := by
     intro y
     rw [hφ']
     rfl
-  have hnorm : ‖(@KleinerLottApprox.toFun M _ (m.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ ε₂
+  have hnorm : ‖(@KleinerLottApprox.toFun M _ metrics.1 _ i _ ε₂
       ψ' x).fst‖ ≤ H + 1 := by
     rw [hψx, LinearIsometryEquiv.norm_map, Real.norm_eq_abs]
     exact hui
   have hmain := hal x hxτ hnorm
   rw [hψx, hφx, hφx, hlin] at hmain
-  rw [← map_smul, ← map_smul, ← map_sub, ← map_sub, LinearIsometryEquiv.norm_map,
-    Real.norm_eq_abs, smul_eq_mul, smul_eq_mul] at hmain
+  rw [hrawNorm] at hmain
   have h50 : 2 * (1 + 24 * ((1 : ℕ) : ℝ)) * τ = 50 * τ := by push_cast; ring
   rw [h50] at hmain
   exact hmain

@@ -65,23 +65,21 @@ theorem exists_ricciSharp_roundCylinder_difference_bound
   refine ⟨2 * K + 1, by positivity, ?_⟩
   intro g ε hε hsmall v
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
-  have hε1 : ε < 1 := by linarith
-  have hnorm : Real.sqrt (gRef.inner x (ricciSharp gRef x v) (ricciSharp gRef x v)) ≤
-      (1 / 2 : ℝ) * Real.sqrt (gRef.inner x v v) := by
-    exact (ricciSharp_roundCylinder_norm_le (E := E) (n := 2) x v).trans_eq
-      (congrArg (fun c : ℝ ↦ c * Real.sqrt (gRef.inner x v v))
-        (by norm_num : |((2 : ℝ) - 1) / 2| = (1 / 2 : ℝ)))
+  have hε1 : ε < 1 := by linarith only [hε]
+  have hnorm := (ricciSharp_roundCylinder_norm_le (E := E) (n := 2) x v).trans_eq
+    (congrArg (fun c : ℝ ↦ c * Real.sqrt (gRef.inner x v v))
+      (by norm_num : |((2 : ℝ) - 1) / 2| = (1 / 2 : ℝ)))
   have h := ricciSharp_difference_bound_of_tensor_difference g gRef x ε (K * ε) hε1
     (hsmall 0 (by norm_num)) (hRic g ε hε hsmall) v
   dsimp only at h ⊢
   apply h.trans
   have hb := mul_le_mul_of_nonneg_left hnorm hε0
-  apply (div_le_iff₀ (show 0 < 1 - ε by linarith)).mpr
+  apply (div_le_iff₀ (show 0 < 1 - ε by linarith only [hε])).mpr
   have hv := Real.sqrt_nonneg (gRef.inner x v v)
   have hbound : (2 * K + 1) * ε * Real.sqrt (gRef.inner x v v) * ε ≤
       (2 * K + 1) * ε * Real.sqrt (gRef.inner x v v) * (1 / 2) :=
     mul_le_mul_of_nonneg_left hε (by positivity)
-  nlinarith
+  linarith only [hb, hbound]
 
 theorem ricciSharp_roundCylinder_difference_bound
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

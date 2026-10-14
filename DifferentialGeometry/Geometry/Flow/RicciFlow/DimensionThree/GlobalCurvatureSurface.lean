@@ -211,8 +211,8 @@ private theorem closed_past_product_morse
   obtain ⟨N, htop, hcs, hmanifold, ht2, hσ, h, Phi, hconn, hsimply, -, hprod⟩ :=
     exists_global_product_of_curvatureOperatorImage_rank_eq_one S hS
       isOpen_Iio (Subset.refl (Iio T)) ordConnected_Iio (Subset.refl (Iio T))
-      (show T - 1 ∈ Iio T by simp only [mem_Iio]; linarith)
-      (hg (T - 1) (by linarith))
+      (show T - 1 ∈ Iio T from sub_lt_self T zero_lt_one)
+      (hg (T - 1) (sub_lt_self T zero_lt_one).le)
       (fun t ht => hcone t ht.le) (fun t ht => hrank t ht.le)
   let _ := htop
   let _ := hcs
@@ -224,23 +224,25 @@ private theorem closed_past_product_morse
   let G : SolutionOn (I := 𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2)) (M := N)
       (RealTimeInterval.infiniteClosed T t₀ ht₀) :=
     { base := { metric := fun t => (P.family.metric t).sliceFst (0 : ℝ) } }
+  have hslice_prod (g : SmoothRiemannianMetric
+      𝓘(ℝ, DifferentialGeometry.Topology.Morse.MorseModel 2) N) :
+      (g.prod (euclideanMetric (E := ℝ))).sliceFst (0 : ℝ) = g := by
+    apply SmoothRiemannianMetric.ext_inner
+    intro x v w
+    rw [SmoothRiemannianMetric.sliceFst_inner]
+    have hz : (euclideanMetric (E := ℝ)).inner (0 : ℝ) 0 0 = 0 := by
+      change inner ℝ (0 : ℝ) 0 = 0
+      exact inner_zero_left _
+    exact (SmoothRiemannianMetric.prod_inner g (euclideanMetric (E := ℝ))
+        (x, (0 : ℝ)) (v, 0) (w, 0)).trans
+        ((congrArg (fun z : ℝ => g.inner x v w + z) hz).trans (add_zero _))
   have hnegative (t : ℝ) (ht : t < T) :
       P.family.metric t = ((P.family.metric t).sliceFst (0 : ℝ)).prod
         (euclideanMetric (E := ℝ)) := by
     have hp : P.family.metric t = (h t).prod (euclideanMetric (E := ℝ)) := hprod t ht
-    have hs : (P.family.metric t).sliceFst (0 : ℝ) = h t := by
-      rw [hp]
-      apply SmoothRiemannianMetric.ext_inner
-      intro x v w
-      rw [SmoothRiemannianMetric.sliceFst_inner]
-      have hz : (euclideanMetric (E := ℝ)).inner (0 : ℝ) 0 0 = 0 := by
-        change inner ℝ (0 : ℝ) 0 = 0
-        exact inner_zero_left _
-      exact (SmoothRiemannianMetric.prod_inner (h t) (euclideanMetric (E := ℝ))
-          (x, (0 : ℝ)) (v, 0) (w, 0)).trans
-          ((congrArg (fun z : ℝ => (h t).inner x v w + z) hz).trans (add_zero _))
-    rw [hs]
-    exact hp
+    have hs : (P.family.metric t).sliceFst (0 : ℝ) = h t :=
+      (congrArg (fun g => g.sliceFst (0 : ℝ)) hp).trans (hslice_prod (h t))
+    exact hp.trans (congrArg (fun g => g.prod (euclideanMetric (E := ℝ))) hs.symm)
   have hclosed (t : ℝ) (ht : t ≤ T) :
       P.family.metric t = ((P.family.metric t).sliceFst (0 : ℝ)).prod
         (euclideanMetric (E := ℝ)) := by

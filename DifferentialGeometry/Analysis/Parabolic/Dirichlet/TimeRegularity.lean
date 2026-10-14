@@ -87,31 +87,30 @@ theorem IsWeakEvolutionSolution.exists_lp_local_evolution_source
       (timeMeasure T).prod (volume.restrict Ω) :=
     Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl)
   have hρ : MemLp ρ ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
-    have h := MetricExtension.densityOnEuclid_family_memLp_top hG isCompact_Icc hreg α
-      hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
-    rw [← Measure.prod_restrict] at h
-    exact h
+    rw [timeMeasure, Measure.prod_restrict]
+    exact MetricExtension.densityOnEuclid_family_memLp_top (I := I_hs) (M := M)
+      hG isCompact_Icc hreg α hΩ.measurableSet hΩc
+      (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
   have hB (i) : MemLp (B i) ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
-    have h := MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top X isCompact_Icc
-      measurableSet_Icc α (hXcont.mono (Set.prod_mono Subset.rfl (subset_univ _)))
+    rw [timeMeasure, Measure.prod_restrict]
+    exact MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top
+      (I := I_hs) (M := M) X isCompact_Icc measurableSet_Icc α
+      (hXcont.mono (Set.prod_mono Subset.rfl (subset_univ _)))
       hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) i (volume.prod volume)
-    rw [← Measure.prod_restrict] at h
-    exact h
   have hτ : MemLp (fun p => traceTimeDerivMetric (I := I_hs) G.metric p.1 (x p.2))
       ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
-    have h := MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top hG isCompact_Icc
-      hreg α hΩ.measurableSet hΩc (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
-    rw [← Measure.prod_restrict] at h
-    exact h
+    rw [timeMeasure, Measure.prod_restrict]
+    exact MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top
+      (I := I_hs) (M := M) hG isCompact_Icc hreg α hΩ.measurableSet hΩc
+      (hΩs.trans (image_mono interior_subset)) (volume.prod volume)
   have ha : MemLp (fun p : ℝ × EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) => a p.1)
       ∞ ((timeMeasure T).prod (volume.restrict Ω)) := by
+    rw [timeMeasure, Measure.prod_restrict]
     have hc := hacont.comp continuousOn_fst (fun _ hp => hp.1 : MapsTo Prod.fst
       (Icc (0 : ℝ) T ×ˢ closure Ω) (Icc (0 : ℝ) T))
-    have h := hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩc)
+    exact hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩc)
       (measurableSet_Icc.prod hΩ.measurableSet) (Set.prod_mono Subset.rfl subset_closure)
       (μ := (volume : Measure ℝ).prod volume)
-    rw [← Measure.prod_restrict] at h
-    exact h
   have hflux (i) : MemLp (fun p => ρ p * B i p * V i p) 2
       ((timeMeasure T).prod (volume.restrict Ω)) :=
     (hρ.fun_mul (r := ∞) (hB i)).fun_mul (r := 2) (Lp.memLp (V i))

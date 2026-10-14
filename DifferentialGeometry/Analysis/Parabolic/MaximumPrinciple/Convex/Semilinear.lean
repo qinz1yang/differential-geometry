@@ -1064,7 +1064,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
           rw [hK_eq]
           exact ⟨⟨le_rfl, hT⟩, by simpa [u'] using hinit q₀.2⟩
         simp [d, hzero, Metric.infDist_zero_of_mem hinit']
-      linarith
+      exact hdq₀pos.ne' this
     have hq₀regularity : q₀.1 ∈ (RealTimeInterval.closed 0 T hT).regular := by
       change q₀.1 ∈ Set.Ioo 0 T
       exact ⟨hq₀tpos, lt_of_le_of_lt hq₀Q.1.2 ht.2⟩
@@ -1212,7 +1212,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
       rw [hzlapEq] at hzlap
       rw [show u' q₀.1 q₀.2 - p = ν' from rfl,
         real_inner_self_eq_norm_sq] at hztime
-      nlinarith [Real.exp_pos (-KK * q₀.1)]
+      nlinarith only [hztime, hzlap]
     have hpK' : (WithLp.ofLp p).2 ∈ Set.Icc 0 T ∧ (WithLp.ofLp p).1 ∈ C (WithLp.ofLp p).2 := by
       rw [hK_eq] at hpK
       exact hpK
@@ -1260,7 +1260,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
             have hq''' : inner ℝ (WithLp.ofLp ν').1 (q - (WithLp.ofLp p).1) +
                 (WithLp.ofLp ν').2 * (T - T) ≤ 0 := by
               simpa [hp2eq] using hq'
-            linarith
+            simpa only [sub_self, mul_zero, add_zero] using hq'''
           change inner ℝ (WithLp.ofLp ν').1 q ≤ inner ℝ (WithLp.ofLp ν').1 (WithLp.ofLp p).1
           have hq''' : inner ℝ (WithLp.ofLp ν').1 q - inner ℝ (WithLp.ofLp ν').1 (WithLp.ofLp p).1 ≤ 0 := by
             have hx := hq''
@@ -1287,7 +1287,8 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
               (WithLp.ofLp ν').2 * 1 ≤ 0
           rw [hp2eq]
           have hq0lt : q₀.1 - T < 0 := sub_neg.mpr hq₀regularity.2
-          nlinarith [hreacf, hν2, hq0lt]
+          rw [mul_one, hν2]
+          exact add_nonpos hreacf hq0lt.le
         exact hmain
     have hu'bound : ‖u' q₀.1 q₀.2‖ ≤ R₀ := hR₀bound (q₀.1, q₀.2) hq₀Q
     have hdistp : ‖u' q₀.1 q₀.2 - p‖ ≤ R₀ := by
@@ -1324,7 +1325,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
         _ = 2 * R₀ := by ring
     have hu'mem : u' q₀.1 q₀.2 ∈ Metric.closedBall 0 (2 * R₀) := by
       rw [mem_closedBall_zero_iff]
-      exact le_trans hu'bound (by nlinarith [hR₀])
+      exact le_trans hu'bound (by linarith only [hR₀])
     have hp'mem : p ∈ Metric.closedBall 0 (2 * R₀) := by
       rw [mem_closedBall_zero_iff]
       exact hp'bound
@@ -1343,14 +1344,14 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
           (L : Real) * ‖ν'‖ ^ 2 := by
       rw [real_inner_comm] at hreactionp hinnerLip
       rw [inner_sub_left] at hinnerLip
-      linarith
+      linarith only [hinnerLip, hreactionp]
     have hstrict :
         Real.exp (-KK * q₀.1) *
           (inner ℝ (reac' q₀.1 q₀.2 (u' q₀.1 q₀.2)) ν' - KK * ‖ν'‖ ^ 2) < 0 := by
       apply mul_neg_of_pos_of_neg (Real.exp_pos _)
       dsimp [KK]
-      nlinarith [sq_pos_of_pos hνpos]
-    linarith
+      nlinarith only [hreaction, sq_pos_of_pos hνpos]
+    exact (not_lt_of_ge hparabolicNonneg) hstrict
   intro t ht x
   rcases eq_or_lt_of_le ht.2 with htEq | htlt
   · by_cases hTzero : T = 0

@@ -368,7 +368,8 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
   have hstar : ∀ u ∈ V, ∀ t ∈ Icc (0 : ℝ) 1, e (t • u) ∈ Z ∩ ball x ρ' := by
     rintro _ ⟨y, hy, rfl⟩ t ht
     have husrc : e.symm y ∈ e.source := e.toPartialEquiv.map_target (hZtgt hy)
-    have htsrc : t • e.symm y ∈ e.source := hbal _ husrc t ⟨by linarith [ht.1], ht.2⟩
+    have htsrc : t • e.symm y ∈ e.source :=
+      hbal _ husrc t ⟨(neg_nonpos.mpr zero_le_one).trans ht.1, ht.2⟩
     have hright : e (e.symm y) = y := e.toPartialEquiv.right_inv (hZtgt hy)
     have hend : g.expMap (⟨x, (1 : ℝ) • e.symm y⟩ : TangentBundle I M) ∈ C := by
       rw [one_smul, ← hexp _ husrc, hright]
@@ -384,7 +385,7 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
       have hyd : Real.sqrt (g.inner x (e.symm y) (e.symm y)) = dist x y := by
         rw [← hdist _ husrc, hright]
       rw [hsm, Real.sqrt_mul (sq_nonneg t), Real.sqrt_sq ht.1, hyd]
-      nlinarith [dist_nonneg (x := x) (y := y), ht.1, ht.2]
+      exact (mul_le_of_le_one_left dist_nonneg ht.2).trans_lt hdy
     exact ⟨hCball ⟨hmemC, hball⟩, hball⟩
   -- `V` lies in the tangent space of the relative interior
   set L : Submodule ℝ E := sliceTangent I Z x with hLdef
@@ -404,7 +405,7 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
       simp only [zero_smul]
       exact he0
     have hS : ∀ᶠ t in 𝓝[>] (0 : ℝ), (fun t : ℝ => e (t • u)) t ∈ Z := by
-      filter_upwards [Ioo_mem_nhdsGT (by norm_num : (0 : ℝ) < 1)] with t ht
+      filter_upwards [Ioo_mem_nhdsGT (zero_lt_one : (0 : ℝ) < 1)] with t ht
       exact (hstar u hu t ⟨ht.1.le, ht.2.le⟩).1
     have hmf : mfderiv 𝓘(ℝ, ℝ) I (fun t : ℝ => e (t • u)) 0 =
         (ContinuousLinearMap.id ℝ E).comp ((1 : ℝ →L[ℝ] ℝ).smulRight u) := hcomp.mfderiv
@@ -427,11 +428,12 @@ theorem isTotallyGeodesicFinite_maxSliceLocusOfOrder
     apply hballV
     · exact Submodule.mem_toAffineSubspace.2 (L.smul_mem t hvL)
     · rw [dist_zero_right, norm_smul]
-      have h1 : |t| < ε / (‖w‖ + 1) := abs_lt.2 ⟨by linarith [ht.1], ht.2⟩
+      have h1 : |t| < ε / (‖w‖ + 1) := abs_lt.2 ht
       have h2 : |t| * (‖w‖ + 1) < ε := by
-        rwa [lt_div_iff₀ (by positivity)] at h1
+        exact (lt_div_iff₀ (by positivity)).1 h1
       rw [Real.norm_eq_abs]
-      nlinarith [abs_nonneg t, norm_nonneg w]
+      exact (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right zero_le_one)
+        (abs_nonneg t)).trans_lt h2
   obtain ⟨y, hy, hyv⟩ := htv
   have htvsrc : t • w ∈ e.source := by
     rw [← hyv]; exact e.toPartialEquiv.map_target (hZtgt hy)

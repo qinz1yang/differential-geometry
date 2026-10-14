@@ -122,6 +122,7 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_tensor_identity
     hu.exists_lp_weak_gradient_equation_fixed_density hXcont hacont α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
   refine ⟨R, H, F, hR, hH, hHsym, hF, hfixed, ?_⟩
   intro C Q B
+  clear hR hH hHsym hF hu hXcont hacont hXsmooth hX htrace X a Bx Bv f₀ hT U R
   have hsub : Ω₀ ⊆ Ω := subset_closure.trans hΩ₀Ω
   have hchart : Ω ⊆ MetricExtension.chartTargetEuclid (I := I_hs) α :=
     subset_closure.trans (hΩs.trans (image_mono interior_subset))
@@ -218,14 +219,8 @@ theorem IsWeakEvolutionSolution.exists_lp_cutoff_gradient_tensor_identity
       (fun z => η z.2 / r z) p (0, EuclideanSpace.single j 1)) = B k p := by
     simp only [P, B, Finset.sum_mul]
     rw [Finset.sum_comm]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro k j
-    simpa only [hQeq] using (hcore k).1 j
-  · intro k
-    simpa only [hBeq] using (hcore k).2.1
-  · intro k
-    simpa only [hQeq, hBeq] using (hcore k).2.2.1
-  · intro k v τ hτ hτc hτs
-    simpa only [hQeq, hBeq] using (hcore k).2.2.2 v τ hτ hτc hτs
+  simp only [hQeq, hBeq] at hcore
+  exact ⟨fun k j => (hcore k).1 j, fun k => (hcore k).2.1,
+    fun k => (hcore k).2.2.1, fun k => (hcore k).2.2.2⟩
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

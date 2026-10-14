@@ -458,7 +458,8 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
         rw [← hstart', ← hend'] at h
         exact h)
   have herror : 2 * v * (1 / (2 * v)) = 1 := by field_simp [hv.ne']
-  simp only [hstart', hend', herror, show (6 : ℝ) + 1 = 7 by norm_num]
+  simp (config := { zeta := false }) only
+    [hstart', hend', herror, show (6 : ℝ) + 1 = 7 by norm_num]
     at hWcontact hWspace hWtime hWmin hWdiff hWlap hWheat
   let t0 := t.val - v ^ 2
   let actualArg : ℝ → (H.stage first).Carrier → ℝ := fun s y =>
@@ -666,7 +667,7 @@ theorem exists_uniform_distinct_pole_half_clock_bootstrap_support
       (7 + r / v) * DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q) ≤
       deriv (fun s => W (q, s)) (t.val - v ^ 2) := by
     rw [hmv]
-    linarith only [hWheat', hWlap]
+    exact hWheat'.trans (sub_le_self _ hWlap)
   obtain ⟨psi, d, hpsiContact, hpsiUpper, hpsiDeriv, hd⟩ :=
     exists_nonpositive_clock_upper_support t.val r C v L
       (DifferentialGeometry.Analysis.SingularBarrier.value (actualArg t0 q))

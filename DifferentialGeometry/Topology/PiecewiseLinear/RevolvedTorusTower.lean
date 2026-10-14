@@ -474,7 +474,8 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     have h5 := hr0 k
     have h6 := hr1 (k + 1)
     have h7 := hr0 (k + 1)
-    exact mem_puncturedDisk_iff.mpr ⟨le_antisymm h4 h3, by nlinarith, by nlinarith⟩
+    exact mem_puncturedDisk_iff.mpr ⟨le_antisymm h4 h3,
+      by nlinarith only [h1, sq_pos_of_pos h5], by nlinarith only [h2, h6, h7]⟩
   have hAc : ∀ k, IsCompact (towerAnnulus r k) := by
     intro k
     rw [hA k]
@@ -487,7 +488,7 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     rw [mem_closedBall_zero_iff]
     refine norm_le_of_coords zero_le_one ?_
     rw [h5]
-    nlinarith
+    nlinarith only [h2, h6, h7]
   choose ε hε hεO using fun k => (hAc k).exists_thickening_subset_open hO ((hAM k).trans hMO)
   obtain ⟨w, hw0, hwε, hwlo, hwhi⟩ : ∃ w : ℤ → ℝ, (∀ k, 0 < w k) ∧ (∀ k, w k ≤ ε k / 4) ∧
       (∀ k, w k ≤ (r k - r (k - 1)) / 3) ∧ ∀ k, w k ≤ (r (k + 2) - r (k + 1)) / 3 := by
@@ -498,17 +499,18 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     have h1 := hε k
     have h2 := hr (show k - 1 < k by omega)
     have h3 := hr (show k + 1 < k + 2 by omega)
-    exact lt_min (by linarith) (lt_min (by linarith) (by linarith))
-  have hwr : ∀ k, w k < r k := fun k => by linarith [hwlo k, hr0 (k - 1), hr0 k]
+    exact lt_min (by linarith only [h1])
+      (lt_min (by linarith only [h2]) (by linarith only [h3]))
+  have hwr : ∀ k, w k < r k := fun k => by linarith only [hwlo k, hr0 (k - 1), hr0 k]
   have hgap : ∀ k, r (k + 1) + w k < r (k + 2) - w (k + 2) := by
     intro k
     have h1 := hwlo (k + 2)
     rw [show k + 2 - 1 = k + 1 by ring] at h1
-    linarith [hwhi k, hr (show k + 1 < k + 2 by omega)]
+    linarith only [h1, hwhi k, hr (show k + 1 < k + 2 by omega)]
   have hSeq : ∀ k, towerSolid r w k = {p : E3 | (r k - w k) ^ 2 ≤ p 0 ^ 2 + p 2 ^ 2 ∧
       p 0 ^ 2 + p 2 ^ 2 ≤ (r (k + 1) + w k) ^ 2 ∧ -w k ≤ p 1 ∧ p 1 ≤ w k} := fun k => by
-    rw [towerSolid, towerRect, revolutionOf_planarPoint_rectTwo (by linarith [hwr k])
-      (by linarith [hwr k, hw0 k, hrs k])]
+    rw [towerSolid, towerRect, revolutionOf_planarPoint_rectTwo (by linarith only [hwr k])
+      (by linarith only [hwr k, hw0 k, hrs k])]
   have hS : ∀ k (p : E3), p ∈ towerSolid r w k ↔
       (r k - w k) ^ 2 ≤ p 0 ^ 2 + p 2 ^ 2 ∧ p 0 ^ 2 + p 2 ^ 2 ≤ (r (k + 1) + w k) ^ 2 ∧
         -w k ≤ p 1 ∧ p 1 ≤ w k := fun k p => Set.ext_iff.mp (hSeq k) p
@@ -519,11 +521,11 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     intro k p hp
     obtain ⟨h1, h2, h3, h4⟩ := (hS k p).mp hp
     obtain ⟨q, hq, hpq⟩ := exists_near_point (hrs k).le (hw0 k).le
-      (by linarith [hwr k]) h1 h2 h3 h4
+      (by linarith only [hwr k]) h1 h2 h3 h4
     refine hεO k (mem_thickening_iff.mpr ⟨q, ?_, ?_⟩)
     · rw [hA k]
       exact hq
-    · linarith [hwε k, hε k]
+    · linarith only [hpq, hwε k, hε k]
   have hfar : ∀ i k, i + 2 ≤ k → r (i + 1) + w i < r k - w k := by
     intro i k hik
     have h1 := hwlo k
@@ -531,7 +533,7 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     have h3 : r (i + 1) ≤ r (k - 1) := hr.monotone (by omega)
     have h4 : r (i + 2) ≤ r k := hr.monotone (by omega)
     have h5 := hr (show i + 1 < i + 2 by omega)
-    linarith
+    linarith only [h1, h2, h3, h4, h5]
   have hdisj : ∀ i k : ℤ, 2 ≤ |i - k| → Disjoint (towerSolid r w i) (towerSolid r w k) := by
     have key : ∀ i k, i + 2 ≤ k → Disjoint (towerSolid r w i) (towerSolid r w k) := by
       intro i k hik
@@ -540,8 +542,9 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
       obtain ⟨-, h2, -, -⟩ := (hS i p).mp hpi
       obtain ⟨h1, -, -, -⟩ := (hS k p).mp hpk
       have h := hfar i k hik
-      have hpos : 0 < r (i + 1) + w i := by linarith [hr0 (i + 1), hw0 i]
-      nlinarith [mul_pos (sub_pos.mpr h) (by linarith : 0 < r k - w k + (r (i + 1) + w i))]
+      have hpos : 0 < r (i + 1) + w i := by linarith only [hr0 (i + 1), hw0 i]
+      nlinarith only [h1, h2, mul_pos (sub_pos.mpr h)
+        (by linarith only [h, hpos] : 0 < r k - w k + (r (i + 1) + w i))]
     intro i k hik
     rcases le_abs.mp hik with h | h
     · exact (key k i (by omega)).symm
@@ -551,13 +554,14 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     have h1 := hwr k
     have h2 := hw0 k
     have h3 := hrs k
-    refine ⟨by nlinarith, by nlinarith, by linarith, by linarith⟩
+    refine ⟨by nlinarith only [h1, h2, h3], by nlinarith only [h1, h2, h3],
+      by linarith only [h2], by linarith only [h2]⟩
   have hSbound : ∀ k (p : E3), p ∈ towerSolid r w k → p 0 ^ 2 + p 2 ^ 2 ≤ 1 := by
     intro k p hp
     obtain ⟨-, h2, -, -⟩ := (hS k p).mp hp
-    have h3 : r (k + 1) + w k < 1 := by linarith [hwhi k, hr1 (k + 2), hr1 (k + 1)]
-    have h4 : 0 < r (k + 1) + w k := by linarith [hr0 (k + 1), hw0 k]
-    nlinarith
+    have h3 : r (k + 1) + w k < 1 := by linarith only [hwhi k, hr1 (k + 2), hr1 (k + 1)]
+    have h4 : 0 < r (k + 1) + w k := by linarith only [hr0 (k + 1), hw0 k]
+    nlinarith only [h2, h3, h4]
   have hB1 : ∀ δ : ℝ, 0 < δ → ∃ i0 : ℤ, ∀ i < i0, towerSolid r w i ⊆ closedBall 0 δ := by
     intro δ hδ
     obtain ⟨k, hk⟩ := hlow (δ / 3) (by positivity)
@@ -567,15 +571,17 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     have h5 := hwr i
     have h6 := hrs i
     have h7 := hw0 i
-    have h8 : r (i + 1) + w i ≤ 2 * r k := by linarith
-    have h9 : 0 ≤ r (i + 1) + w i := by linarith
+    have h8 : r (i + 1) + w i ≤ 2 * r k := by linarith only [hrk, h5, h6]
+    have h9 : 0 ≤ r (i + 1) + w i := by linarith only [h5, h6, h7]
     have h10 : p 1 ^ 2 ≤ w i ^ 2 := sq_le_sq' h3 h4
     have h11 : (r (i + 1) + w i) ^ 2 ≤ (2 * r k) ^ 2 := pow_le_pow_left₀ h9 h8 2
-    have h12 : w i ^ 2 ≤ r k ^ 2 := pow_le_pow_left₀ h7.le (by linarith) 2
+    have h12 : w i ^ 2 ≤ r k ^ 2 := pow_le_pow_left₀ h7.le (by linarith only [h5, h6, hrk]) 2
     have h13 : 0 < r k := hr0 k
     rw [mem_closedBall_zero_iff]
     refine norm_le_of_coords hδ.le ?_
-    nlinarith [mul_pos (by linarith : 0 < δ - 3 * r k) (by linarith : 0 < δ + 3 * r k)]
+    nlinarith only [h2, h10, h11, h12, sq_nonneg (r k),
+      mul_pos (by linarith only [hk] : 0 < δ - 3 * r k)
+        (by linarith only [hδ, h13] : 0 < δ + 3 * r k)]
   have hB2 : ∀ δ : ℝ, 0 < δ → ∃ i1 : ℤ, ∀ i, i1 ≤ i →
       towerSolid r w i ⊆ {p : E3 | |p 1| ≤ δ} := by
     intro δ hδ
@@ -587,21 +593,22 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     have h7 := hr1 (i + 2)
     change |p 1| ≤ δ
     rw [abs_le]
-    constructor <;> linarith
+    constructor <;> linarith only [h3, h4, h5, h6, h7, hk, hδ]
   have hB3 : ∀ c : ℝ, 0 < c → c < 1 → ∃ i1 : ℤ, ∀ i, i1 ≤ i →
       towerSolid r w i ⊆ {p : E3 | c ≤ p 0 ^ 2 + p 2 ^ 2} := by
     intro c hc0 hc1
-    obtain ⟨k, hk⟩ := hhigh ((1 - c) / 4) (by linarith)
+    obtain ⟨k, hk⟩ := hhigh ((1 - c) / 4) (by linarith only [hc1])
     refine ⟨k, fun i hi p hp => ?_⟩
     obtain ⟨h1, -, -, -⟩ := (hS i p).mp hp
     have h5 : r k ≤ r i := hr.monotone hi
     have h6 := hwhi i
     have h7 := hr1 (i + 2)
     have h8 := hrs i
-    have h9 : (1 + c) / 2 < r i - w i := by linarith
-    have h10 : 0 < (1 + c) / 2 := by linarith
+    have h9 : (1 + c) / 2 < r i - w i := by linarith only [hk, h5, h6, h7, h8, hc1]
+    have h10 : 0 < (1 + c) / 2 := by linarith only [hc0]
     change c ≤ p 0 ^ 2 + p 2 ^ 2
-    nlinarith [mul_pos (sub_pos.mpr h9) (by linarith : 0 < r i - w i + (1 + c) / 2),
+    nlinarith only [h1, mul_pos (sub_pos.mpr h9)
+      (by linarith only [h9, h10] : 0 < r i - w i + (1 + c) / 2),
       sq_nonneg ((1 - c) / 2)]
   have hupperF : ∀ x : E3, x 0 ^ 2 + x 2 ^ 2 ≤ 1 → x ∉ unitMeridianCircle →
       ∃ (F : Set E3) (i1 : ℤ), IsClosed F ∧ (∀ i, i1 ≤ i → towerSolid r w i ⊆ F) ∧ x ∉ F := by
@@ -609,16 +616,17 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     by_cases hx1 : x 1 = 0
     · have hlt : x 0 ^ 2 + x 2 ^ 2 < 1 := lt_of_le_of_ne hρx fun h => hxR ⟨h, hx1⟩
       have hρ0 : 0 ≤ x 0 ^ 2 + x 2 ^ 2 := by positivity
-      obtain ⟨i1, hi1⟩ := hB3 ((x 0 ^ 2 + x 2 ^ 2 + 1) / 2) (by linarith) (by linarith)
+      obtain ⟨i1, hi1⟩ := hB3 ((x 0 ^ 2 + x 2 ^ 2 + 1) / 2)
+        (by linarith only [hρ0]) (by linarith only [hlt])
       refine ⟨_, i1, isClosed_le continuous_const continuous_radiusSq, hi1, fun h => ?_⟩
       have h' : (x 0 ^ 2 + x 2 ^ 2 + 1) / 2 ≤ x 0 ^ 2 + x 2 ^ 2 := h
-      linarith
+      linarith only [h', hlt]
     · have hpos : 0 < |x 1| := abs_pos.mpr hx1
-      obtain ⟨i1, hi1⟩ := hB2 (|x 1| / 2) (by linarith)
+      obtain ⟨i1, hi1⟩ := hB2 (|x 1| / 2) (by linarith only [hpos])
       refine ⟨_, i1, isClosed_le (continuous_euclideanApply 1).abs continuous_const, hi1,
         fun h => ?_⟩
       have h' : |x 1| ≤ |x 1| / 2 := h
-      linarith
+      linarith only [h', hpos]
   have hlower : ∀ m : ℤ, closure (⋃ i, ⋃ (_ : i ≤ m), towerSolid r w i) =
       (⋃ i, ⋃ (_ : i ≤ m), towerSolid r w i) ∪ {0} := by
     intro m
@@ -629,7 +637,7 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
         obtain ⟨i0, hi0⟩ := hB1 (‖x‖ / 2) (by positivity)
         refine Or.inl (mem_of_mem_closure_lower hSclosed isClosed_closedBall hi0 hx ?_)
         rw [mem_closedBall_zero_iff]
-        exact not_le.mpr (by linarith)
+        exact not_le.mpr (by linarith only [hxpos])
     · rw [singleton_subset_iff, Metric.mem_closure_iff]
       intro ε hε
       obtain ⟨k, hk⟩ := hlow ε hε
@@ -639,7 +647,8 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
       rw [towerPoint_apply_zero, towerPoint_apply_one, towerPoint_apply_two]
       have h1 : r (min k m) ≤ r k := hr.monotone (min_le_left k m)
       have h2 := hr0 (min k m)
-      nlinarith [mul_pos (by linarith : 0 < ε - r (min k m)) (by linarith : 0 < ε + r (min k m))]
+      nlinarith only [mul_pos (by linarith only [hk, h1] : 0 < ε - r (min k m))
+        (by linarith only [hε, h2] : 0 < ε + r (min k m))]
   have hupper : ∀ m : ℤ, closure (⋃ i, ⋃ (_ : m ≤ i), towerSolid r w i) =
       (⋃ i, ⋃ (_ : m ≤ i), towerSolid r w i) ∪ unitMeridianCircle := by
     intro m
@@ -668,7 +677,8 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
         have h3 := hwr (max k m)
         have h4 := hw0 (max k m)
         have h5 := hrs (max k m)
-        exact ⟨by nlinarith, by nlinarith, by linarith, by linarith⟩
+        exact ⟨by nlinarith only [h3, h4, h5, h0], by nlinarith only [h3, h4, h5, h0],
+          by linarith only [h4], by linarith only [h4]⟩
       · rw [dist_eq_norm]
         refine norm_lt_of_coords hε ?_
         have hsub : ∀ j, (c - r (max k m) • c) j = (1 - r (max k m)) * c j := fun j => by
@@ -679,8 +689,8 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
             ((1 - r (max k m)) * c 2) ^ 2 = (1 - r (max k m)) ^ 2 := by
           linear_combination (1 - r (max k m)) ^ 2 * hc1
         rw [hρ]
-        nlinarith [mul_pos (by linarith : 0 < ε - (1 - r (max k m)))
-          (by linarith : 0 < ε + (1 - r (max k m)))]
+        nlinarith only [mul_pos (by linarith only [hk, hmono] : 0 < ε - (1 - r (max k m)))
+          (by linarith only [hε, h1] : 0 < ε + (1 - r (max k m)))]
   have hlf : ∀ y ∈ unitSolidCylinder, y ≠ 0 → y ∉ unitMeridianCircle →
       ∃ U ∈ 𝓝 y, {i | (towerSolid r w i ∩ U).Nonempty}.Finite := by
     intro y hy hy0 hyR
@@ -689,16 +699,16 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     obtain ⟨G, i1, hG, hGsub, hyG⟩ := hupperF y hy.1 hyR
     refine exists_nhds_finite_of_tails isClosed_closedBall hG hi0 hGsub ?_ hyG
     rw [mem_closedBall_zero_iff]
-    exact not_le.mpr (by linarith)
+    exact not_le.mpr (by linarith only [hypos])
   have hunion : ⋃ k, towerAnnulus r k = unitMeridianDisk \ (unitMeridianCircle ∪ {0}) := by
     refine Subset.antisymm (iUnion_subset hAM) fun p hp => ?_
     obtain ⟨hp1, hpos, hlt⟩ := mem_puncturedDisk_iff.mp hp
     obtain ⟨t, ht0, ht2⟩ : ∃ t : ℝ, 0 < t ∧ t ^ 2 = p 0 ^ 2 + p 2 ^ 2 :=
       ⟨Real.sqrt (p 0 ^ 2 + p 2 ^ 2), Real.sqrt_pos.mpr hpos, Real.sq_sqrt hpos.le⟩
-    have ht1 : t < 1 := by nlinarith
+    have ht1 : t < 1 := by nlinarith only [hlt, ht2, ht0]
     have hbdd : ∃ b : ℤ, ∀ z : ℤ, r z ≤ t → z ≤ b := by
-      obtain ⟨k, hk⟩ := hhigh (1 - t) (by linarith)
-      exact ⟨k, fun z hz => (hr.lt_iff_lt.mp (by linarith)).le⟩
+      obtain ⟨k, hk⟩ := hhigh (1 - t) (by linarith only [ht1])
+      exact ⟨k, fun z hz => (hr.lt_iff_lt.mp (by linarith only [hz, hk])).le⟩
     have hinh : ∃ z : ℤ, r z ≤ t := by
       obtain ⟨k, hk⟩ := hlow t ht0
       exact ⟨k, hk.le⟩
@@ -711,9 +721,9 @@ theorem exists_isRevolvedTorusChain_tower {O : Set E3} (hO : IsOpen O)
     have h0 := hr0 k
     refine ⟨?_, ?_, hp1.ge, hp1.le⟩
     · rw [← ht2]
-      nlinarith
+      exact pow_le_pow_left₀ h0.le hk 2
     · rw [← ht2]
-      nlinarith
+      exact pow_le_pow_left₀ ht0.le hk1.le 2
   exact ⟨towerPoint r, fun k => planarPoint '' towerRect r w k,
     fun k => planarPoint '' interior (towerRect r w k), fun k => revolutionOf {towerPoint r k},
     towerAnnulus r, towerSolid r w, fun k => frontier (towerSolid r w k),

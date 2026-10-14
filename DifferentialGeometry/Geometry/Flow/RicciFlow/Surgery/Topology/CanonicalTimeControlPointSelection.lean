@@ -133,7 +133,8 @@ theorem exists_localized_canonical_time_control_point_selection
     have hrT := q.neckRadius_pos T T.2.1
     have hrv := q.neckRadius_pos v v.2.1
     have hrad : q.neckRadius T ≤ q.neckRadius v := hanti v.2.1 T.2.1 hvT
-    have hsq : q.neckRadius T ^ 2 ≤ q.neckRadius v ^ 2 := by nlinarith
+    have hsq : q.neckRadius T ^ 2 ≤ q.neckRadius v ^ 2 := by
+      nlinarith only [hrad, hrv, hrT]
     exact hlocal.trans ((inv_le_inv₀ (sq_pos_of_pos hrv) (sq_pos_of_pos hrT)).mpr hsq)
   -- Strong induction is the existing floor-descent proof, with the same trace
   -- and both quantitative debts retained at every recursive choice.
@@ -164,8 +165,8 @@ theorem exists_localized_canonical_time_control_point_selection
             d s has hsT y + ENNReal.ofReal (L / Real.sqrt (R s y)) ∧
           4 * R s y ≤ R v z ∧ ¬ Good v z
       · obtain ⟨v, hav, hvs, z, htimeStep, hdistStep, hfour, hbadStep⟩ := hex
-        have hQ' : 0 < R v z := by linarith
-        have htwo : 2 * R s y ≤ R v z := by linarith
+        have hQ' : 0 < R v z := by linarith only [hQ, hfour]
+        have htwo : 2 * R s y ≤ R v z := by linarith only [hQ, hfour]
         have htimeHalf : 2 * L ^ 2 / R v z ≤ L ^ 2 / R s y := by
           calc
             2 * L ^ 2 / R v z ≤ 2 * L ^ 2 / (2 * R s y) :=
@@ -175,10 +176,10 @@ theorem exists_localized_canonical_time_control_point_selection
         have htimeDebt : (s : ℝ) - 2 * L ^ 2 / R s y ≤
             (v : ℝ) - 2 * L ^ 2 / R v z := by
           have hdouble : 2 * L ^ 2 / R s y = 2 * (L ^ 2 / R s y) := by ring
-          linarith
+          linarith only [htimeStep, htimeHalf, hdouble]
         have hroot : 2 * Real.sqrt (R s y) ≤ Real.sqrt (R v z) := by
           apply Real.le_sqrt_of_sq_le
-          nlinarith [Real.sq_sqrt hQ.le]
+          nlinarith only [hfour, Real.sq_sqrt hQ.le]
         have hspaceHalf : 2 * L / Real.sqrt (R v z) ≤ L / Real.sqrt (R s y) := by
           calc
             2 * L / Real.sqrt (R v z) ≤ 2 * L / (2 * Real.sqrt (R s y)) :=
@@ -203,7 +204,7 @@ theorem exists_localized_canonical_time_control_point_selection
         rw [hn] at hlt
         obtain ⟨s', has', hs'T, y', hb', hQ'', hRle, hs'v, htime', hdist', hgood⟩ :=
           ih _ hlt v hav (hvs.trans hsT) z rfl hbadStep hQ'
-        exact ⟨s', has', hs'T, y', hb', hQ'', by linarith,
+        exact ⟨s', has', hs'T, y', hb', hQ'', by linarith only [hQ, hfour, hRle],
           hs'v.trans hvs, htimeDebt.trans htime', hdist'.trans hdistDebt, hgood⟩
       · refine ⟨s, has, hsT, y, hb, hQ, le_rfl, le_rfl, le_rfl, le_rfl, ?_⟩
         intro v hav hvs htime' z hdist' hfour
@@ -212,7 +213,7 @@ theorem exists_localized_canonical_time_control_point_selection
   have hseedStart : (aSeed : ℝ) ≤ (T : ℝ) - 2 * L ^ 2 / R T x := by
     rw [haSeed]
     change 2 * L ^ 2 / R T x ≤ r ^ 2 / 2 at htime
-    nlinarith [sq_nonneg r]
+    nlinarith only [htime, sq_nonneg r]
   have hstart : aSeed ≤ T :=
     hseedStart.trans (sub_le_self _ (by positivity))
   obtain ⟨s, has, hsT, y, hb, hQ, hRle, _, htimeDebt, hdistDebt, hgood⟩ :=
@@ -222,7 +223,7 @@ theorem exists_localized_canonical_time_control_point_selection
     change (T : ℝ) - r ^ 2 / 2 ≤ (s : ℝ) - L ^ 2 / R s y
     change 2 * L ^ 2 / R T x ≤ r ^ 2 / 2 at htime
     have hdouble : 2 * L ^ 2 / R s y = 2 * (L ^ 2 / R s y) := by ring
-    linarith
+    linarith only [htimeDebt, htime, hdouble, hnonneg]
   · simpa only [d, R, seedTrace.endpoint_eq] using hdistDebt
   · change d s has hsT y < ENNReal.ofReal ((A + 1) * r)
     have hx' : d T haT le_rfl x < ENNReal.ofReal (A * r) := by
@@ -236,7 +237,8 @@ theorem exists_localized_canonical_time_control_point_selection
           add_le_add hx'.le (ENNReal.ofReal_le_ofReal hspace)
         _ = ENNReal.ofReal (A * r + r / 2) :=
           (ENNReal.ofReal_add (by positivity) (by positivity)).symm
-    exact hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith))
+    exact hdist.trans_lt
+      ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by nlinarith only [hr]))
   · simpa only [R, Good, d] using hgood
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

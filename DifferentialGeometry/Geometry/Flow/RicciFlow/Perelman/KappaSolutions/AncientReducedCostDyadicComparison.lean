@@ -88,15 +88,16 @@ private theorem lCost_le_mul_action_add_of_distance_bound
     mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) hj) hL.le
   have hsc : s < c := hsmax.trans_lt hc
   have hds : 4 * d ≤ s ^ 2 := hdL.trans ((sq_le_sq₀ hL.le hs.le).mpr hLs)
-  have hrad : 0 < s ^ 2 - d := by nlinarith
+  have hrad : 0 < s ^ 2 - d := by linarith only [hd, hds]
   have hr : 0 < r := Real.sqrt_pos.mpr hrad
   have hrsq : r ^ 2 = s ^ 2 - d := Real.sq_sqrt hrad.le
-  have hbrad : 0 < c ^ 2 - d := by nlinarith
+  have hbrad : 0 < c ^ 2 - d :=
+    hrad.trans_le (sub_le_sub_right ((sq_le_sq₀ hs.le hcnonneg.le).mpr hsc.le) d)
   have hb : 0 < b := Real.sqrt_pos.mpr hbrad
   have hbsq : b ^ 2 = c ^ 2 - d := Real.sq_sqrt hbrad.le
   have hrb : r < b := by
     apply Real.sqrt_lt_sqrt hrad.le
-    nlinarith
+    exact sub_lt_sub_right ((sq_lt_sq₀ hs.le hcnonneg.le).mpr hsc) d
   have hclock : ContDiff ℝ 1 (fun t : ℝ => Real.sqrt (t ^ 2 + d)) :=
     ((contDiff_id.pow 2).add contDiff_const).sqrt (fun t => by positivity)
   have htail : ContMDiff 𝓘(ℝ, ℝ) I 1 tail := halpha.comp hclock.contMDiff
@@ -124,8 +125,12 @@ private theorem lCost_le_mul_action_add_of_distance_bound
       2 * ((riemannianEDistOf (F.S.base.metric 0) (alpha 0) (alpha s)).toReal ^ 2 / s) +
         2 * (C ^ 2 + R) * s ^ 3 := hprefix.trans hnumeric
   have htailBound := lRegularizedAction_sqrt_add_sq_le F.S F.isSolution hd hr hrb.le
-    (by intro t _; change -d - t ^ 2 ≤ 0; linarith [sq_nonneg t])
-    (fun t _ x => (hR _ (show -d - t ^ 2 ≤ 0 by linarith [sq_nonneg t]) x).1)
+    (by
+      intro t _
+      change -d - t ^ 2 ≤ 0
+      exact sub_nonpos.mpr ((neg_nonpos.mpr hd.le).trans (sq_nonneg t)))
+    (fun t _ x =>
+      (hR _ (sub_nonpos.mpr ((neg_nonpos.mpr hd.le).trans (sq_nonneg t))) x).1)
     alpha halpha
   have hrsqrt : Real.sqrt (r ^ 2 + d) = s := by rw [hrsq, sub_add_cancel, Real.sqrt_sq hs.le]
   have hbsqrt : Real.sqrt (b ^ 2 + d) = c := by rw [hbsq, sub_add_cancel, Real.sqrt_sq hcnonneg.le]

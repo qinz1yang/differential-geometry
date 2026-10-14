@@ -23,6 +23,13 @@ TCP01's Gram margin `γ + β₂ ≤ 1/10` holds (a choice before `Δ`, as in the
 * `tcp06_row`.
 -/
 
+set_option trace.profiler true
+set_option trace.profiler.threshold 1000000
+set_option trace.Elab.command true
+set_option trace.Elab.definition.header true
+set_option trace.Elab.definition.value true
+set_option trace.Kernel true
+
 set_option autoImplicit false
 
 noncomputable section
@@ -205,6 +212,17 @@ theorem tcp06_point_of_mem_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   exact tcp06_centre_KA8 P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hΦ.1
     (hΦ.2.1 j rfl) hΦ.2.2.1 hΦ.2.2.2 hj'.1 hj'.2 hp.2
 
+private theorem exists_function_on_of_forall_exists {α β : Type*} [Nonempty β]
+    {s : Set α} {p₁ p₂ p₃ : α → β → Prop}
+    (h : ∀ x ∈ s, ∃ y, p₁ x y ∧ p₂ x y ∧ p₃ x y) :
+    ∃ f : α → β, (∀ x ∈ s, p₁ x (f x)) ∧ (∀ x ∈ s, p₂ x (f x)) ∧
+      ∀ x ∈ s, p₃ x (f x) := by
+  let f : α → β := fun x => Classical.epsilon (fun y => p₁ x y ∧ p₂ x y ∧ p₃ x y)
+  have hf (x : α) (hx : x ∈ s) : p₁ x (f x) ∧ p₂ x (f x) ∧ p₃ x (f x) :=
+    Classical.epsilon_spec_aux inferInstance _ (h x hx)
+  exact ⟨f, fun x hx => (hf x hx).1, fun x hx => (hf x hx).2.1,
+    fun x hx => (hf x hx).2.2⟩
+
 /-- **TCP06 on the whole core image**, from TCP05's data at every circle centre: the planes of
 `tcp06_point_of_mem_KA8`, chosen over `S₁`. -/
 theorem tcp06_planes_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -255,12 +273,8 @@ theorem tcp06_planes_KA8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
           1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
         ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
-  have hpt := fun x (hx : x ∈ cgpGlobalMap P.toLocalChartFamily P.zero ''
-      fc04Set P.toLocalChartFamily P.zero 7) =>
-    tcp06_point_of_mem_KA8 P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP hx
-  choose! plane hplane using hpt
-  exact ⟨plane, fun x hx => (hplane x hx).1, fun x hx => (hplane x hx).2.1,
-    fun x hx => (hplane x hx).2.2⟩
+  exact exists_function_on_of_forall_exists (fun x hx =>
+    tcp06_point_of_mem_KA8 P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP hx)
 
 /-- **TCP06** (`thm:fibration-actual-first-cloud`, B:5600) on `LocalChartPacketsC14`: for
 `0 < Γ < 1`, (TP) `0 < Σ < min(Γ/200, Γ³/(100C))`, `0 < e < min(1/100, ΓΣ/100)` (`C =

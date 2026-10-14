@@ -69,9 +69,14 @@ private theorem restricted_parabolic_closeness (B : IncomingBackwardNeck H i N r
     (B.timeDifferenceJet b v))
       ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ'))
       ((shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen (neckBuffer δ')) x ≤ η
-  rw [← SmoothRiemannianMetric.restrictOpen_flat _ hle,
-    tensor02CovDerivNormWith_restrictOpenOfSubset hle]
-  exact hh
+  let g := (shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
+    (neckBuffer δ)
+  have hh' : tensor02CovDerivNormWith a (B.timeDifferenceJet b v) g g
+      (TopologicalSpace.Opens.inclusion hle x) ≤ η := hh
+  simp only [← SmoothRiemannianMetric.restrictOpen_flat _ hle]
+  refine le_trans ?_ hh'
+  apply le_of_eq
+  apply tensor02CovDerivNormWith_restrictOpenOfSubset hle
 
 private local instance : SigmaCompactSpace (H.event i).incoming.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

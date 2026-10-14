@@ -261,39 +261,32 @@ theorem windowTwo_mem_core {t : ℝ} (ht : t ≤ 2 / 3) {ζ : ℂ} (hY : 0 < ζ.
   obtain ⟨hx, hn⟩ := chart_coords hY
   set m := -ζ.re / ζ.im with hm
   have hmlo : 1 / 10 ≤ m := by
-    rw [hm, le_div_iff₀ hY]
-    rw [lensWidth] at hm0
-    linarith
+    exact (le_div_iff₀ hY).2 hm0
   have hmhi : m ≤ 7 / 50 := by
-    rw [hm, div_le_iff₀ hY]
-    rw [windowEnd] at hm1
-    linarith
+    exact (div_le_iff₀ hY).2 hm1
+  have hmnonneg : 0 ≤ m := le_trans (by norm_num : (0 : ℝ) ≤ 1 / 10) hmlo
   rw [regionTwo, hn] at hR
   rw [hn] at h2
-  have hR' : 0 ≤ (1 + m ^ 2) * ζ.im ^ 2 + t - (20 / 21 + 21 / 20 * t) * ζ.im := by linarith
-  have hhigh : ζ.im ≤ 20 / 21 := regionTwo_boundary_le (m := m) ht hY (by linarith)
+  have hR' : 0 ≤ (1 + m ^ 2) * ζ.im ^ 2 + t - (20 / 21 + 21 / 20 * t) * ζ.im := hR.ge
+  have hhigh : ζ.im ≤ 20 / 21 := regionTwo_boundary_le (m := m) ht hY hR
   rw [normSq_sub_coreCentre, hx, coreInner]
   rcases le_total m (11 / 100) with h11 | h11
   · have hlo : 903 / 1000 ≤ ζ.im :=
-      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) (by linarith) h11 hY hR'
-        (by linarith)
+      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg h11 hY hR' h2
     exact box_lt (m₀ := 1 / 10) (m₁ := 11 / 100) (Y₀ := 903 / 1000) (Y₁ := 20 / 21)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) hmlo h11 hlo hhigh
   rcases le_total m (12 / 100) with h12 | h12
   · have hlo : 892 / 1000 ≤ ζ.im :=
-      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) (by linarith) h12 hY hR'
-        (by linarith)
+      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg h12 hY hR' h2
     exact box_lt (m₀ := 11 / 100) (m₁ := 12 / 100) (Y₀ := 892 / 1000) (Y₁ := 20 / 21)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) h11 h12 hlo hhigh
   rcases le_total m (13 / 100) with h13 | h13
   · have hlo : 879 / 1000 ≤ ζ.im :=
-      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) (by linarith) h13 hY hR'
-        (by linarith)
+      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg h13 hY hR' h2
     exact box_lt (m₀ := 12 / 100) (m₁ := 13 / 100) (Y₀ := 879 / 1000) (Y₁ := 20 / 21)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) h12 h13 hlo hhigh
   · have hlo : 862 / 1000 ≤ ζ.im :=
-      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) (by linarith) hmhi hY
-        hR' (by linarith)
+      regionTwo_ray_ge ht (by norm_num) (by norm_num) (by norm_num) hmnonneg hmhi hY hR' h2
     exact box_lt (m₀ := 13 / 100) (m₁ := 7 / 50) (Y₀ := 862 / 1000) (Y₁ := 20 / 21)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) h13 hmhi hlo hhigh
 

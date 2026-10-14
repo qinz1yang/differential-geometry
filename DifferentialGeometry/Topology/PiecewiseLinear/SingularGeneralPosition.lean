@@ -2576,6 +2576,8 @@ theorem exists_local_intersection_with_crossings_and_degrees_at_doublePoint_in_h
   let T := faceStarComplex K t
   have hSK : S.faces ⊆ K.faces := faceStarComplex_faces_subset K s
   have hTK : T.faces ⊆ K.faces := faceStarComplex_faces_subset K t
+  have hSsubset : S.space ⊆ K.space := space_mono_of_faces_subset hSK
+  have hTsubset : T.space ⊆ K.space := space_mono_of_faces_subset hTK
   have : Finite S.faces := (faceStarComplex_faces_finite K s).to_subtype
   have : Finite T.faces := (faceStarComplex_faces_finite K t).to_subtype
   have hdisj : ∀ u ∈ S.faces, ∀ v ∈ T.faces, Disjoint u v :=
@@ -2623,13 +2625,21 @@ theorem exists_local_intersection_with_crossings_and_degrees_at_doublePoint_in_h
     obtain ⟨v', hv', rfl⟩ := hNfaces v hv
     have h := htrans u' (hSK hu') v' (hTK hv') (hdisj u' hu' v' hv') hinter
     simpa only [← Finset.image_union, Finset.forall_mem_image] using h
+  have hMnonneg : ∀ w ∈ M.vertices, 0 ≤ ℓ w := hnonnegImage S M hSK hMfaces
+  have hNnonneg : ∀ w ∈ N.vertices, 0 ≤ ℓ w := hnonnegImage T N hTK hNfaces
+  have hMboundary : ∀ u ∈ M.faces, 2 ≤ u.card → (∀ w ∈ u, ℓ w = 0) →
+      u ∈ (boundaryComplex 2 M).faces :=
+    boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
+      hboundary
+  have hNboundary : ∀ u ∈ N.faces, 2 ≤ u.card → (∀ w ∈ u, ℓ w = 0) →
+      u ∈ (boundaryComplex 2 N).faces :=
+    boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
+      hboundary
   obtain ⟨H, hHfinite, hHspace, hHman, hHboundary⟩ :=
     exists_isCombinatorialManifoldWithBoundary_inter_in_halfSpace_of_boundary_edges M N hMman hNman
-      hdim ℓ (hnonnegImage S M hSK hMfaces) (hnonnegImage T N hTK hNfaces)
-      (boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
-        hboundary)
-      (boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
-        hboundary) htransMN
+      hdim ℓ hMnonneg hNnonneg
+      hMboundary
+      hNboundary htransMN
   have haS : a ∈ S.space := S.convexHull_subset_space
     ⟨hs, by rwa [Finset.union_self]⟩ (openSimplex_subset_convexHull s has)
   have hbT : b ∈ T.space := T.convexHull_subset_space
@@ -2648,31 +2658,31 @@ theorem exists_local_intersection_with_crossings_and_degrees_at_doublePoint_in_h
   have hcover : ∀ᶠ z in 𝓝 y, K.space ∩ f ⁻¹' {z} ⊆ S.space ∪ T.space :=
     eventually_preimage_subset_union_of_fiber_eq_pair f (isPolyhedron_space K).isCompact
       (isPiecewiseAffineOn_simplicialMap K φ).continuousOn hfiber hSneigh hTneigh
+  have hdouble : ∀ᶠ z in 𝓝 y,
+      z ∈ doublePointSet f K.space ↔ z ∈ f '' S.space ∩ f '' T.space := by
+    filter_upwards [hcover] with z hz
+    exact mem_doublePointSet_iff_mem_image_inter_of_injOn f hSsubset hTsubset hST hinjS hinjT hz
   have hcross := hasPLCrossingAt_or_hasPLBoundaryCrossingAt_of_transverse_faces M N hMman hNman
     hdim ℓ
-    (hnonnegImage S M hSK hMfaces) (hnonnegImage T N hTK hNfaces)
-    (boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
-      hboundary)
-    (boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
-      hboundary) htransMN hyMN
+    hMnonneg hNnonneg
+    hMboundary
+    hNboundary htransMN hyMN
   rw [hMspace, hNspace] at hcross
   have hMPL' : IsPLHomeomorphOn f S.space (f '' S.space) := by rwa [hMspace] at hMPL
   have hNPL' : IsPLHomeomorphOn f T.space (f '' T.space) := by rwa [hNspace] at hNPL
   refine ⟨⟨?_, H, hHfinite, hHman, hHspace.symm ▸ hyMN, ?_, hHboundary⟩, ?_⟩
   · rcases hcross with ⟨hy0, hboundaryCross, w, hw, hray⟩ | ⟨hypos, hinteriorCross⟩
     · refine Or.inl ⟨hy0, ⟨a, b, S.space, T.space, haS, hbT, hfa, hfb,
-        space_mono_of_faces_subset hSK, space_mono_of_faces_subset hTK, hST, hSneigh, hTneigh,
+        hSsubset, hTsubset, hST, hSneigh, hTneigh,
         hMPL', hNPL', hboundaryCross, hcover⟩, w, hw, ?_⟩
-      filter_upwards [hcover, hray] with z hz hzr
-      exact (mem_doublePointSet_iff_mem_image_inter_of_injOn f (space_mono_of_faces_subset hSK)
-        (space_mono_of_faces_subset hTK) hST hinjS hinjT hz).trans hzr
+      filter_upwards [hdouble, hray] with z hz hzr
+      exact hz.trans hzr
     · exact Or.inr ⟨hypos, a, b, S.space, T.space, haS, hbT, hfa, hfb,
-        space_mono_of_faces_subset hSK, space_mono_of_faces_subset hTK, hST, hSneigh, hTneigh,
+        hSsubset, hTsubset, hST, hSneigh, hTneigh,
         hMPL', hNPL', hinteriorCross, hcover⟩
-  · filter_upwards [hcover] with z hz
+  · filter_upwards [hdouble] with z hz
     rw [hHspace, hMspace, hNspace]
-    exact mem_doublePointSet_iff_mem_image_inter_of_injOn f (space_mono_of_faces_subset hSK)
-      (space_mono_of_faces_subset hTK) hST hinjS hinjT hz
+    exact hz
   · intro hyB
     have haSnotB : a ∉ (boundaryComplex 2 S).space := by
       intro haB
@@ -2705,25 +2715,20 @@ theorem exists_local_intersection_with_crossings_and_degrees_at_doublePoint_in_h
       exact ⟨p, hp, q, hq, huv.trans hpq⟩
     obtain ⟨hRman, _⟩ := isCombinatorialManifoldWithBoundary_inter_in_halfSpace_of_boundary_edges M
       N R
-      hMman hNman hdim ℓ (hnonnegImage S M hSK hMfaces) (hnonnegImage T N hTK hNfaces)
-      (boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
-        hboundary)
-      (boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
-        hboundary)
+      hMman hNman hdim ℓ hMnonneg hNnonneg
+      hMboundary
+      hNboundary
       hRspace hRcarrier htransMN
     have hRpair := neighbors_eq_pair_of_inter_in_halfSpace_of_notMem_boundary M N R hMman hNman
       hdim ℓ
-      (hnonnegImage S M hSK hMfaces) (hnonnegImage T N hTK hNfaces)
-      (boundary_faces_of_simplicialImage_of_faces_subset K S M hK hSball hSK φ ℓ hMPL hMfaces
-        hboundary)
-      (boundary_faces_of_simplicialImage_of_faces_subset K T N hK hTball hTK φ ℓ hNPL hNfaces
-        hboundary)
+      hMnonneg hNnonneg
+      hMboundary
+      hNboundary
       (fun u hu => hRman.card_le R hu) hRspace hRcarrier htransMN hyR hyMnotB hyNnotB
     refine ⟨R, hRfinite, hRman, hyR, hRpair, ?_⟩
-    filter_upwards [hcover] with z hz
+    filter_upwards [hdouble] with z hz
     rw [hRspace, hMspace, hNspace]
-    exact mem_doublePointSet_iff_mem_image_inter_of_injOn f (space_mono_of_faces_subset hSK)
-      (space_mono_of_faces_subset hTK) hST hinjS hinjT hz
+    exact hz
 
 open Classical in
 theorem exists_local_intersection_with_crossings_at_doublePoint_in_halfSpace [FiniteDimensional ℝ E]

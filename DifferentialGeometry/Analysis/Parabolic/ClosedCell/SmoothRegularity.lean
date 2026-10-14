@@ -107,10 +107,10 @@ theorem contDiffOn_closedCell_of_continuousOn_weighted_weak_equation
     hΩ₀ hLs (fun q => u (q.1, z + r • q.2)) hulocal Y
   · exact hXroot.trans hUlocal
   · intro j n hjn β i
-    exact hXspace j.castSucc n (by dsimp [L] at *; omega) β i
+    exact hXspace j.castSucc n (by dsimp only [L] at hjn ⊢; omega) β i
   · intro j n hjn β φ hφ hφc hφs
-    have h := hXtime j.castSucc n (by dsimp [L] at *; omega) β φ hφ hφc hφs
-    simpa only [Y, Fin.castSucc_succ] using h
+    have h := hXtime j.castSucc n (by dsimp only [L] at hjn ⊢; omega) β φ hφ hφc hφs
+    exact h
 
 theorem contDiffOn_affineImage_of_continuousOn_weighted_weak_equation
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)

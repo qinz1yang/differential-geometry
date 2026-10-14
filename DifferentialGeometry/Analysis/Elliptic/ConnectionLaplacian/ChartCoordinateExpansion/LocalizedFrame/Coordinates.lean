@@ -165,46 +165,19 @@ private lemma orthonormal_matrix_form_at
           (coordMatrix (I := I) (M := M) g α (b := b)).transpose =
       (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) := by
   classical
+  rw [Matrix.mul_assoc]
   ext i j
-  have hbpouGood :
-      b ∈ tsupport (fun x : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-            chartLeviCivitaGoodSet (I := I) α := ⟨hb_pou, hb⟩
-  have horth :=
-    chartFrameNormGlobalSmooth_orthonormal_on_pouTsupportGoodSet
-      (I := I) (M := M) g α (b := b) hbpouGood i j
   have hexp := gram_expand_coordBasis (I := I) (M := M) g α (b := b) hb i j
-  rw [horth] at hexp
-  rw [Matrix.mul_apply]
-  have h_inner : ∀ k₀ : Fin (Module.finrank ℝ E),
-      (coordMatrix (I := I) (M := M) g α (b := b) *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b) i k₀ *
-        (coordMatrix (I := I) (M := M) g α (b := b)).transpose k₀ j =
-      ∑ l₀ : Fin (Module.finrank ℝ E),
-        coordMatrix (I := I) (M := M) g α (b := b) i l₀ *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b l₀ k₀ *
-          coordMatrix (I := I) (M := M) g α (b := b) j k₀ := by
-    intro k₀
-    rw [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_mul]
-  rw [show (∑ k₀, (coordMatrix (I := I) (M := M) g α (b := b) *
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b) i k₀ *
-        (coordMatrix (I := I) (M := M) g α (b := b)).transpose k₀ j) =
-      ∑ k₀, ∑ l₀,
-        coordMatrix (I := I) (M := M) g α (b := b) i l₀ *
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α b l₀ k₀ *
-          coordMatrix (I := I) (M := M) g α (b := b) j k₀ from
-    Finset.sum_congr rfl (fun k₀ _ => h_inner k₀)]
-  rw [show (1 : Matrix (Fin (Module.finrank ℝ E))
-      (Fin (Module.finrank ℝ E)) ℝ) i j =
-      (if i = j then (1 : ℝ) else 0) from by
-    rw [Matrix.one_apply]]
-  rw [hexp]
-  rw [Finset.sum_comm]
+  rw [chartFrameNormGlobalSmooth_orthonormal_on_pouTsupportGoodSet
+    (I := I) (M := M) g α (b := b) ⟨hb_pou, hb⟩ i j] at hexp
+  rw [Matrix.mul_apply, Matrix.one_apply]
+  simp_rw [Matrix.mul_apply, Matrix.transpose_apply, Finset.mul_sum]
+  refine Eq.trans ?_ hexp.symm
   refine Finset.sum_congr rfl ?_
-  intro l₀ _
+  intro k _
   refine Finset.sum_congr rfl ?_
-  intro k₀ _
-  ring
+  intro l _
+  exact (mul_assoc _ _ _).symm.trans (mul_right_comm _ _ _)
 
 omit [I.Boundaryless] in
 private lemma orthonormal_matrix_inverse_at

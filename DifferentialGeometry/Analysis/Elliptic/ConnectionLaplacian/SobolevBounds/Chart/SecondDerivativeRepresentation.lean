@@ -1077,7 +1077,7 @@ theorem chartTargetPouWeightedL2NormSq_iteratedFDeriv_two_repr_le_sum_chartComp_
     have hC3_nn : 0 ≤ C3 := by
       refine mul_nonneg (mul_nonneg (mul_nonneg ?_ hN_nn) (sq_nonneg _)) (sq_nonneg _)
       norm_num
-    refine ⟨C1 + C2 + C3, by positivity, ?_⟩
+    refine ⟨C1 + C2 + C3, add_nonneg (add_nonneg hC1_nn hC2_nn) hC3_nn, ?_⟩
     intro T
     set sym : EuclN → M := fun y : EuclN =>
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hsym_def
@@ -1123,7 +1123,7 @@ theorem chartTargetPouWeightedL2NormSq_iteratedFDeriv_two_repr_le_sum_chartComp_
         (I := I) (M := M) g r s T α K_pou2 hK_pou2_bound (e := e) he_target
       set ρ : ℝ := (chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm e) with hρ_def
       have hρ_sym : ρ = (chartAtlasPOU I M α : M → ℝ) (sym y) := by
-        simp [hρ_def, hsym_def, he_def]
+        rfl
       have hρ_nn : 0 ≤ ρ := (chartAtlasPOU I M).nonneg α _
       set FRsq : ℝ := ‖iteratedFDeriv ℝ 2
         (tensorRSChartESectionRepr (I := I) r s α
@@ -1152,8 +1152,7 @@ theorem chartTargetPouWeightedL2NormSq_iteratedFDeriv_two_repr_le_sum_chartComp_
         Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
           (fun _ _ => mul_nonneg (sq_nonneg _) (sq_nonneg _)))
       have h_real' : ρ ^ 2 * FRsq ≤ C1 * wSum + C2 * rSum + (12 * N * Bnorm ^ 2) * fSum_raw := by
-        simpa [ρ, FRsq, wSum, rSum, fSum_raw, C1, C2, Bnorm, N,
-          hC1_def, hC2_def, hBnorm_def, hN_def] using h_real
+        exact h_real
       have hK_pou1_e : ‖fderiv ℝ
           (fun e' : E => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
             ((extChartAt I α).symm e')) e‖ ≤ K_pou1 := hK_pou1_bound e he_target
@@ -1183,13 +1182,14 @@ theorem chartTargetPouWeightedL2NormSq_iteratedFDeriv_two_repr_le_sum_chartComp_
       have h_NB12_nn : 0 ≤ 12 * N * Bnorm ^ 2 := by
         refine mul_nonneg (mul_nonneg ?_ hN_nn) (sq_nonneg _); norm_num
       have h_real'' : ρ ^ 2 * FRsq ≤ C1 * wSum + C2 * rSum + C3 * fdSum := by
-        have h := h_real'
         have h_step : (12 * N * Bnorm ^ 2) * fSum_raw ≤
             (12 * N * Bnorm ^ 2) * (K_pou1 ^ 2 * fdSum) :=
           mul_le_mul_of_nonneg_left h_fSum_raw_le h_NB12_nn
         have h_eq : (12 * N * Bnorm ^ 2) * (K_pou1 ^ 2 * fdSum) = C3 * fdSum := by
-          rw [hC3_def]; ring
-        linarith
+          rw [hC3_def]
+          exact (mul_assoc _ _ _).symm
+        rw [h_eq] at h_step
+        exact h_real'.trans (add_le_add le_rfl h_step)
       have h_LHS_eq : lhsIntegrand y = ENNReal.ofReal (ρ ^ 2 * FRsq) := by
         simp only [hlhs_def, ← hρ_sym, FRsq]
         rw [← ENNReal.ofReal_mul (sq_nonneg _)]
@@ -1425,11 +1425,13 @@ theorem chartTargetPouWeightedL2NormSq_iteratedFDeriv_two_repr_le_sum_chartComp_
       ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
           fIntegrand Idx Jdx y ∂(volume : Measure EuclN)
     have hC1_le : ENNReal.ofReal C1 ≤ ENNReal.ofReal (C1 + C2 + C3) :=
-      ENNReal.ofReal_le_ofReal (by linarith)
+      ENNReal.ofReal_le_ofReal
+        ((le_add_of_nonneg_right hC2_nn).trans (le_add_of_nonneg_right hC3_nn))
     have hC2_le : ENNReal.ofReal C2 ≤ ENNReal.ofReal (C1 + C2 + C3) :=
-      ENNReal.ofReal_le_ofReal (by linarith)
+      ENNReal.ofReal_le_ofReal
+        ((le_add_of_nonneg_left hC1_nn).trans (le_add_of_nonneg_right hC3_nn))
     have hC3_le : ENNReal.ofReal C3 ≤ ENNReal.ofReal (C1 + C2 + C3) :=
-      ENNReal.ofReal_le_ofReal (by linarith)
+      ENNReal.ofReal_le_ofReal (le_add_of_nonneg_left (add_nonneg hC1_nn hC2_nn))
     calc ENNReal.ofReal C1 * Sw + ENNReal.ofReal C2 * Sr + ENNReal.ofReal C3 * Sf
         ≤ ENNReal.ofReal (C1 + C2 + C3) * Sw +
           ENNReal.ofReal (C1 + C2 + C3) * Sr +
@@ -1438,7 +1440,8 @@ theorem chartTargetPouWeightedL2NormSq_iteratedFDeriv_two_repr_le_sum_chartComp_
           · exact mul_le_mul_left hC1_le Sw
           · exact mul_le_mul_left hC2_le Sr
           · exact mul_le_mul_left hC3_le Sf
-      _ = ENNReal.ofReal (C1 + C2 + C3) * (Sw + Sf + Sr) := by ring
+      _ = ENNReal.ofReal (C1 + C2 + C3) * (Sw + Sf + Sr) := by
+        rw [mul_add, mul_add, add_right_comm]
       _ = ENNReal.ofReal (C1 + C2 + C3) *
             ((∑ Idx, ∑ Jdx,
                 ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,

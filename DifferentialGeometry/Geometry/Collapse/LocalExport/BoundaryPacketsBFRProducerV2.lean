@@ -315,34 +315,20 @@ theorem eventually_nonempty_boundaryPacketsBFR_BCG5
   refine y5.elim fun o y6 => ?_
   refine y6.elim fun Fz y7 => ?_
   let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
+  let Fbase := LocalPacketsOn.mk (toChartFamilyEOn := L) (circleAdapted := hAd)
+    (N := N) (C := C) (instMetricN := mN) (instChartedN := cN) (instMetricC := mC)
+    (o := o) (zero := Fz)
+  let FB := LocalPacketsOnB.mk (toLocalPacketsOn := Fbase) (slim_value := e2.2.2.1)
+    (edgeB := edgeB) (edgeB_coarse := e3.1) (edgeB_domain := e3.2.2.2.1)
+    (exhaustionB := e3.2.2.2.2)
+  let FBF := LocalPacketsOnBF.mk (toLocalPacketsOnB := FB) (circle_residual := e2.2.1)
+    (edgeDiskB := e3.2.1) (edgeB_section := e3.2.2.1) (zero_local_comparison := y7.2.1)
+    (zero_shell_split := y7.2.2.2.1) (zero_adapted := y7.2.2.2.2.1)
+    (zero_curvature := y7.2.2.1)
+  let F := LocalPacketsOnBFR.mk (toLocalPacketsOnBF := FBF) (rank_le_two := e2.2.2.2.1)
   refine ⟨ρ n, hρpos, hsm, hlip, hlc', hcn', hbcp, connectedSpace_pieceInterior_top_BDRY1 (W n),
-    ĝ n, O n, hO n, hKO n, heqO n, hle n, hcN,
-    { toLocalPacketsOnBF :=
-        { toLocalPacketsOnB :=
-            { toLocalPacketsOn :=
-                { toChartFamilyEOn := L
-                  circleAdapted := hAd
-                  N := N
-                  C := C
-                  instMetricN := mN
-                  instChartedN := cN
-                  instMetricC := mC
-                  o := o
-                  zero := Fz }
-              slim_value := e2.2.2.1
-              edgeB := edgeB
-              edgeB_coarse := e3.1
-              edgeB_domain := e3.2.2.2.1
-              exhaustionB := e3.2.2.2.2 }
-          circle_residual := e2.2.1
-          edgeDiskB := e3.2.1
-          edgeB_section := e3.2.2.1
-          zero_local_comparison := y7.2.1
-          zero_shell_split := y7.2.2.2.1
-          zero_adapted := y7.2.2.2.2.1
-          zero_curvature := y7.2.2.1 }
-      rank_le_two := e2.2.2.2.1 }, ?_, ?_, y7.1, ?_, ?_, y7.2.2.2.2.2.1, y7.2.2.2.2.2.2.1,
-    y7.2.2.2.2.2.2.2.1, y7.2.2.2.2.2.2.2.2⟩
+    ĝ n, O n, hO n, hKO n, heqO n, hle n, hcN, F, ?_, ?_, y7.1, ?_, ?_,
+    y7.2.2.2.2.2.1, y7.2.2.2.2.2.2.1, y7.2.2.2.2.2.2.2.1, y7.2.2.2.2.2.2.2.2⟩
   · exact scaledSplittingRank_completion_eq_BDRY5 (W n) (g n) (ĝ n) (heq4 n) (ρ n) hρpos β hbcp
       hnRβ
   · intro j hj

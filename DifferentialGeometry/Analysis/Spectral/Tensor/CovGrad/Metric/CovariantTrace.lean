@@ -165,6 +165,12 @@ theorem riemannianFiberNormSq_tensorRS_clm_apply_le
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r₁ s₁
   let instTarget : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r₂ s₂ I b) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g r₂ s₂
+  let instSourceNormed : NormedAddCommGroup (TensorRSSpace r₁ s₁ I x) :=
+    tensorRSRiemannianNormedAddCommGroup (I := I) (M := M) r₁ s₁ x
+  let instTargetNormed : NormedAddCommGroup (TensorRSSpace r₂ s₂ I x) :=
+    tensorRSRiemannianNormedAddCommGroup (I := I) (M := M) r₂ s₂ x
+  let instSourceSpace : NormedSpace ℝ (TensorRSSpace r₁ s₁ I x) := inferInstance
+  let instTargetSpace : NormedSpace ℝ (TensorRSSpace r₂ s₂ I x) := inferInstance
   let φg : TensorRSSpace r₁ s₁ I x →L[ℝ] TensorRSSpace r₂ s₂ I x :=
     LinearMap.toContinuousLinearMap (φ.toLinearMap)
   have hφg_apply : ∀ v, φg v = φ v := fun v => by

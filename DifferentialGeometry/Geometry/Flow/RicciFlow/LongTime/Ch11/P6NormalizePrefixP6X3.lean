@@ -587,85 +587,93 @@ theorem canonicalLateCore_of_normalizedS_hclos_prefix_P6X3 :
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
   refine ⟨C, hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
-  have evb : ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
-          let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
-          ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
-            (pTo : ∀ k, ((Ho k).toHistory.stageAt (Tno k)).Carrier) (r : ℕ → ℝ)
-            (hr : ∀ k, 0 < r k), (∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno k : ℝ)) →
-            (∀ k, 2 * r k ^ 2 < (Tno k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Ho k).toHistory (Tno k) (pTo k) (r k)) →
-            (∀ k, ENNReal.ofReal (A⁻¹ * r k ^ 3) ≤ ballVolume ((Ho k).toHistory.stageMetric
-              ((Ho k).toHistory.activeStage (Tno k)) (Tno k)) (pTo k) (r k)) →
-          let c : ℕ → ℝ := fun k => r k ^ 2
-          let hc : ∀ k, 0 < c k := fun k => pow_pos (hr k) 2
-          let K : ℕ → RetainedCoreHistory.{u} := fun k => (Ho k).rescale_P6N (c k) (hc k)
-          let Kh : ℕ → ObservedHistory.{u} := fun k => (K k).toHistory
-          let Tn : ∀ k, Icc (0 : ℝ) (Kh k).horizon := fun k => (Ho k).rescaleTime_P6X (hc k) (Tno k)
-          let pT : ∀ k, ((Kh k).stageAt (Tn k)).Carrier := fun k =>
-            (Ho k).castRescale_P6X (hc k) (Tno k) (pTo k)
-          ∀ (aSeed : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (haT : ∀ k, aSeed k ≤ Tn k),
-            (∀ k, (aSeed k : ℝ) = (Tn k : ℝ) - 1 ^ 2) → (∀ k, 1 ≤ (aSeed k : ℝ)) →
-            (∀ k, GC.LongTime.hasSmallParabolicCurvature (Kh k) (Tn k) (pT k) 1) →
-            (∀ k, T₀ k ≤ c k * (aSeed k : ℝ)) →
-          ∀ (seedTrace : ∀ k, BackwardPointTrace (Kh k) ((Kh k).activeStage (aSeed k))
-              ((Kh k).activeStage (Tn k)) ((Kh k).activeStage_mono (haT k)) (pT k))
-            (σ : ∀ k, Icc (0 : ℝ) (Kh k).horizon) (y : ∀ k, ((Kh k).stageAt (σ k)).Carrier)
-            (R : ℕ → ℝ) (hsT : ∀ k, σ k ≤ Tn k) (has : ∀ k, aSeed k ≤ σ k) (L : ℕ → ℝ),
-            (∀ k, R k =
-              metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k)) (y k)) →
-            ∀ (hRpos : ∀ k, 0 < R k), (∀ k : ℕ, (k : ℝ) + 1 ≤ R k) → (∀ k, Qt k < R k) →
-            Tendsto L atTop atTop →
-            (∀ k, ¬ (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime (σ k) (y k)) →
-            (∀ k, ∀ (v : Icc (0 : ℝ) (Kh k).horizon) (hav : aSeed k ≤ v) (hvs : v ≤ σ k),
-              (σ k : ℝ) - L k ^ 2 / R k ≤ (v : ℝ) →
-              ∀ z : ((Kh k).stageAt v).Carrier,
-                riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage v) v)
-                    ((seedTrace k).point ((Kh k).activeStage v) ((Kh k).activeStage_mono hav)
-                      ((Kh k).activeStage_mono (hvs.trans (hsT k)))) z ≤
-                  riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
-                      ((seedTrace k).point ((Kh k).activeStage (σ k))
-                        ((Kh k).activeStage_mono (has k)) ((Kh k).activeStage_mono (hsT k))) (y k) +
-                    ENNReal.ofReal (L k / Real.sqrt (R k)) →
-                4 * R k ≤ metricScalarAt ((Kh k).stageMetric ((Kh k).activeStage v) v) z →
-                (Kh k).HasSpatialCanonicalTimeControl ε C1 C2 Ctime v z) →
-            (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (aSeed k : ℝ) ≤ σ k - T / R k) →
-            (∀ T : ℝ, 0 < T → ∀ᶠ k in atTop, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ (σ k : ℝ) - T / R k) →
-            Tendsto (fun k => R k * ((σ k : ℝ) - ((Tn k : ℝ) - 1 ^ 2 / 2))) atTop atTop →
-            Tendsto (fun k => 1 / 200 * Real.sqrt (R k)) atTop atTop →
-            (∀ k, R k ≤ ((q.rescale_P6N (c k) (hc k)).neckRadius (Tn k) ^ 2)⁻¹) →
-            (∀ k, (Tn k : ℝ) - 1 ^ 2 / 2 ≤ σ k - L k ^ 2 / R k) →
-            (∀ k, y k ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
-              ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
-                ((Kh k).activeStage_mono (hsT k))) ((A + 1) * 1)) →
-            (∀ᶠ k in atTop,
-              riemannianEDistOf ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
-                  ((seedTrace k).point ((Kh k).activeStage (σ k)) ((Kh k).activeStage_mono (has k))
-                    ((Kh k).activeStage_mono (hsT k))) (y k) +
-                ENNReal.ofReal ((L k + 1) / Real.sqrt (R k)) ≤ ENNReal.ofReal ((A + 3) * 1)) →
-            (∀ k, ∃ j : Fin (Kh k).eventCount, (Kh k).time j.castSucc < (σ k : ℝ) ∧
-            (σ k : ℝ) < (Kh k).time j.succ) →
-            (∀ k : ℕ, (k : ℝ) + 1 < R k) →
-          False := by
-    intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
-      hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
-      hQρ hroom hball hdistσ hev hlt
-    obtain ⟨p, pF, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK,
+  refine GC.LongTime.Ch11.canonicalLateCore_of_normalized_prefix_P6X3 hanti hcan hder T₀ Qt ?_
+  intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
+    hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
+    hQρ hroom hball hdistσ
+  obtain ⟨ψ, hψ, hcls⟩ := exists_strictMono_interior_or_boundary_P6S (Kh := Kh) σ y hsel
+  have hsub : ∃ φ : ℕ → ℕ, StrictMono φ ∧
+      (((∀ k, ∃ j : Fin (Kh (φ k)).eventCount, (Kh (φ k)).time j.castSucc < (σ (φ k) : ℝ) ∧
+          (σ (φ k) : ℝ) < (Kh (φ k)).time j.succ) ∧ ∀ k : ℕ, (k : ℝ) + 1 < R (φ k)) ∨
+        (∀ k, (Kh (φ k)).time (Fin.last (Kh (φ k)).eventCount) < (σ (φ k) : ℝ) ∧
+          (σ (φ k) : ℝ) < (Kh (φ k)).horizon) ∨
+        (∀ k, ¬ ∃ W : SpatialCanonicalWitness ((Kh (φ k)).stageMetric
+            ((Kh (φ k)).activeStage (σ (φ k))) (σ (φ k))) ε C1 C2 (y (φ k)),
+          W.capTubeHasNeckChart ε)) := by
+    rcases hcls with hev | hfin | hbd
+    · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
+        hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
+      refine ⟨(fun k => ψ (k + 1)), hs, Or.inl ⟨fun k => hev (k + 1), fun k => ?_⟩⟩
+      have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
+      exact lt_of_le_of_lt
+        (by simpa only [Nat.cast_add, Nat.cast_one] using hk1)
+        ((lt_add_one (ψ (k + 1) : ℝ)).trans_le (hRr (ψ (k + 1))))
+    · exact ⟨ψ, hψ, Or.inr (Or.inl hfin)⟩
+    · exact ⟨ψ, hψ, Or.inr (Or.inr hbd)⟩
+  obtain ⟨φ, hφ, hcls⟩ := hsub
+  have hφt := hφ.tendsto_atTop
+  have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
+    (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hlate (φ k))
+  have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
+    (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
+  have hT₀l' : ∀ k, T₀ k ≤ c (φ k) * (aSeed (φ k) : ℝ) := fun k =>
+    (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
+  have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
+  rcases hcls with ⟨hev, hlt⟩ | hcls'
+  · obtain ⟨p, pF, recordsK, a₀, ⟨recordsF⟩, ha₀, hHI, hcanK, hδF, hacc, hrad, hord, hscaleK,
       hbirthA, hslabK, hcwpL, ⟨d⟩, hdistQ, ⟨κ, ρV, hκ, hρV, hκR⟩, hscalU⟩ :=
-      hgap A hA ind Tno pTo r hr hlate htime hsmallo hvolo aSeed haT hclock h1 hsm hT₀l seedTrace
-        σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii hQρ hroom hball
-        hdistσ hev hlt
+      hgap A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
+        (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
+        (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
+        (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k))
+        hT₀l' (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
+        (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
+        (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
+        (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
+        (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
+        (fun k => hball (φ k)) (hφt.eventually hdistσ) hev hlt
+    let Ho := fun k => Ho (φ k)
+    let c := fun k => c (φ k)
+    let hc := fun k => hc (φ k)
+    let K := fun k => K (φ k)
+    let Kh := fun k => Kh (φ k)
+    let Tn := fun k => Tn (φ k)
+    let pT := fun k => pT (φ k)
+    let aSeed := fun k => aSeed (φ k)
+    let haT := fun k => haT (φ k)
+    let seedTrace := fun k => seedTrace (φ k)
+    let σ := fun k => σ (φ k)
+    let y := fun k => y (φ k)
+    let R := fun k => R (φ k)
+    let hsT := fun k => hsT (φ k)
+    let has := fun k => has (φ k)
+    let L := fun k => L (φ k)
+    have h1 := fun k => h1 (φ k)
+    have hRpos := fun k => hRpos (φ k)
+    have hsm := fun k => hsm (φ k)
+    have hclock := fun k => hclock (φ k)
+    have hRdef := fun k => hRdef (φ k)
+    have hgood := fun k => hgood (φ k)
+    have hroom := fun k => hroom (φ k)
+    have hsel := fun k => hsel (φ k)
+    have hT₀l := hT₀l'
+    have hQR := hQR'
+    have hRr := hRr'
+    have hL := hL.comp hφt
+    have hwin := fun T hT => hφt.eventually (hwin T hT)
+    have hdistσ := hφt.eventually hdistσ
     obtain ⟨hHI', hcanK', hδF', hscaleK', hbirthA', hpinch', hslab'⟩ :=
       hK Ho c hc Ctime₀ (fun n => Qt n / c n) T₀ p pF recordsK a₀ recordsF ha₀ hHI hcanK hδF
         hscaleK hbirthA hslabK
     have hT₀a' : ∀ n, max 1 (T₀ n / c n) ≤ (aSeed n : ℝ) := fun n => by
       refine max_le (h1 n) ?_
-      rw [div_le_iff₀ (hc n)]
-      linarith only [hT₀l n]
+      exact (div_le_iff₀ (hc n)).2
+        ((mul_comm (c n) (aSeed n : ℝ)) ▸ hT₀l n)
     have hQR' : ∀ n, c n * (Qt n / c n) < R n := fun n => by
       rw [mul_div_cancel₀ _ (hc n).ne']
       exact hQR n
-    have hR1 : ∀ n, 1 ≤ R n := fun n => by
-      linarith only [hRr n, Nat.cast_nonneg (α := ℝ) n]
+    have hR1 : ∀ n, 1 ≤ R n := fun n =>
+      (le_add_of_nonneg_left (Nat.cast_nonneg (α := ℝ) n)).trans (hRr n)
     have hRr1 : Tendsto (fun n => R n * (fun _ : ℕ => (1 : ℝ)) n ^ 2) atTop atTop := by
       simp only [one_pow, mul_one]
       exact tendsto_atTop_mono hRr (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
@@ -695,59 +703,16 @@ theorem canonicalLateCore_of_normalizedS_hclos_prefix_P6X3 :
         (((recordsK n i hi').static b).rescale_P6M_window (c n) (hc n)))
     · exact ht.trans_eq (congrArg (fun z => (1 - 1 / ((n : ℝ) + 2)) * z⁻¹)
         (((recordsK n i hi').static b).rescale_P6M_scale (c n) (hc n)))
-  refine GC.LongTime.Ch11.canonicalLateCore_of_normalized_prefix_P6X3 hanti hcan hder T₀ Qt ?_
-  intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
-    hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
-    hQρ hroom hball hdistσ
-  have key : ∀ φ : ℕ → ℕ, StrictMono φ →
-      ((∀ k, ∃ j : Fin (Kh (φ k)).eventCount, (Kh (φ k)).time j.castSucc < (σ (φ k) : ℝ) ∧
-          (σ (φ k) : ℝ) < (Kh (φ k)).time j.succ) ∧ ∀ k : ℕ, (k : ℝ) + 1 < R (φ k)) ∨
-        (∀ k, (Kh (φ k)).time (Fin.last (Kh (φ k)).eventCount) < (σ (φ k) : ℝ) ∧
-          (σ (φ k) : ℝ) < (Kh (φ k)).horizon) ∨
-        (∀ k, ¬ ∃ W : SpatialCanonicalWitness ((Kh (φ k)).stageMetric
-            ((Kh (φ k)).activeStage (σ (φ k))) (σ (φ k))) ε C1 C2 (y (φ k)),
-          W.capTubeHasNeckChart ε) → False := by
-    intro φ hφ hcls
-    have hφt := hφ.tendsto_atTop
-    have hlate' : ∀ k : ℕ, (k : ℝ) + 1 ≤ (Tno (φ k) : ℝ) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hlate (φ k))
-    have hRr' : ∀ k : ℕ, (k : ℝ) + 1 ≤ R (φ k) := fun k =>
-      (GC.LongTime.Ch11.natCast_succ_le_of_strictMono_P6X hφ k).trans (hRr (φ k))
-    have hT₀l' : ∀ k, T₀ k ≤ c (φ k) * (aSeed (φ k) : ℝ) := fun k =>
-      (hT₀m (hφ.id_le k)).trans (hT₀l (φ k))
-    have hQR' : ∀ k, Qt k < R (φ k) := fun k => (hQm (hφ.id_le k)).trans_lt (hQR (φ k))
-    rcases hcls with ⟨hev, hlt⟩ | hcls'
-    · exact evb A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
-        (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
-        (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
-        (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k))
-        hT₀l' (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
-        (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
-        (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
-        (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
-        (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
-        (fun k => hball (φ k)) (hφt.eventually hdistσ) hev hlt
-    · exact hrest A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
-        (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
-        (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
-        (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k))
-        hT₀l' (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
-        (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
-        (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
-        (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
-        (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
-        (fun k => hball (φ k)) (hφt.eventually hdistσ) hcls'
-  obtain ⟨ψ, hψ, hcls⟩ := exists_strictMono_interior_or_boundary_P6S (Kh := Kh) σ y hsel
-  rcases hcls with hev | hfin | hbd
-  · have hs : StrictMono fun k : ℕ => ψ (k + 1) :=
-      hψ.comp fun a b hab => Nat.add_lt_add_right hab 1
-    refine key (fun k => ψ (k + 1)) hs (Or.inl ⟨fun k => hev (k + 1), fun k => ?_⟩)
-    have hk1 : ((k + 1 : ℕ) : ℝ) ≤ (ψ (k + 1) : ℝ) := by exact_mod_cast hψ.id_le (k + 1)
-    have hk2 := hRr (ψ (k + 1))
-    push_cast at hk1
-    linarith only [hk1, hk2]
-  · exact key ψ hψ (Or.inr (Or.inl hfin))
-  · exact key ψ hψ (Or.inr (Or.inr hbd))
+  · exact hrest A hA (fun k => ind (φ k)) (fun k => Tno (φ k)) (fun k => pTo (φ k))
+      (fun k => r (φ k)) (fun k => hr (φ k)) hlate' (fun k => htime (φ k))
+      (fun k => hsmallo (φ k)) (fun k => hvolo (φ k)) (fun k => aSeed (φ k))
+      (fun k => haT (φ k)) (fun k => hclock (φ k)) (fun k => h1 (φ k)) (fun k => hsm (φ k))
+      hT₀l' (fun k => seedTrace (φ k)) (fun k => σ (φ k)) (fun k => y (φ k)) (fun k => R (φ k))
+      (fun k => hsT (φ k)) (fun k => has (φ k)) (fun k => L (φ k)) (fun k => hRdef (φ k))
+      (fun k => hRpos (φ k)) hRr' hQR' (hL.comp hφt) (fun k => hsel (φ k)) (fun k => hgood (φ k))
+      (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
+      (hroomT.comp hφt) (hradii.comp hφt) (fun k => hQρ (φ k)) (fun k => hroom (φ k))
+      (fun k => hball (φ k)) (hφt.eventually hdistσ) hcls'
 
 end ObservedHistory
 

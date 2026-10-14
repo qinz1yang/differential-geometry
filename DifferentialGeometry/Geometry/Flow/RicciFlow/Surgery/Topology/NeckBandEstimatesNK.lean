@@ -202,15 +202,14 @@ theorem NormalizedNeck.height_dz_sq_le_NK (N : NormalizedNeck h δ k) (hk : 2 �
       4 * (scaleMetric N.scale N.scale_pos h).inner p w w := by
   obtain ⟨x, rfl⟩ := hp
   rw [N.height_chart_NK] at hz
-  have hx : x ∈ neckClosedTest δ := by
-    have := abs_le.mp (hz.le.trans h20)
-    exact this
+  have hx : x ∈ neckClosedTest δ := abs_le.mp (hz.le.trans h20)
   obtain ⟨v, hv⟩ := (N.isLocalDiffeomorph_chart_NK.mfderivToContinuousLinearEquiv
     infty_ne_zero_NK x).surjective w
-  have hv' : mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x v = w := by
-    rw [← hv]
-    exact (N.isLocalDiffeomorph_chart_NK.mfderivToContinuousLinearEquiv_coe infty_ne_zero_NK x
-      ▸ rfl)
+  have hv' : mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x v = w :=
+    (congrArg (fun f : TangentSpace NeckCylinderModel x →L[ℝ]
+        TangentSpace ThreeModel (N.chart x) => f v)
+      (N.isLocalDiffeomorph_chart_NK.mfderivToContinuousLinearEquiv_coe
+        infty_ne_zero_NK x)).symm.trans hv
   have hZ : MDifferentiableAt ThreeModel 𝓘(ℝ, ℝ) N.height_NK (N.chart x) :=
     ((N.contMDiffOn_height_NK _ ⟨x, rfl⟩).contMDiffAt
       (N.isOpen_range_chart_NK.mem_nhds ⟨x, rfl⟩)).mdifferentiableAt (by simp)
@@ -218,16 +217,25 @@ theorem NormalizedNeck.height_dz_sq_le_NK (N : NormalizedNeck h δ k) (hk : 2 �
     (N.chart_smooth.contMDiff.mdifferentiableAt (by simp))
   have hcomp : N.height_NK ∘ (N.chart : neckBuffer δ → M) = fun y : neckBuffer δ => y.1.2 :=
     funext N.height_chart_NK
-  have hchain := mfderiv_comp x hZ hC
-  rw [hcomp] at hchain
+  have hchain := congrArg (fun f : TangentSpace NeckCylinderModel x →L[ℝ] ℝ => f v)
+    (mfderiv_comp x hZ hC)
+  have hfun := congrArg (fun f : neckBuffer δ → ℝ =>
+    mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) f x v) hcomp
+  have hvec := congrArg
+    (mfderiv ThreeModel 𝓘(ℝ, ℝ) N.height_NK (N.chart x)) hv'
   have hdz : (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) N.height_NK (N.chart x) w) =
-      (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x v) := by
-    rw [hchain]
-    change _ = (mfderiv ThreeModel 𝓘(ℝ, ℝ) N.height_NK (N.chart x))
-      (mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x v)
-    rw [hv']
-  rw [hdz, scaleMetric_inner, ← hv', ← N.normalized_inner]
-  exact N.dz_sq_le_NK hk hδ hx v
+      (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ) (fun y : neckBuffer δ => y.1.2) x v) :=
+    hvec.symm.trans (hchain.symm.trans hfun)
+  have hmetric : N.normalizedMetric.inner x v v =
+      (scaleMetric N.scale N.scale_pos h).inner (N.chart x) w w := by
+    rw [N.normalized_inner, scaleMetric_inner, hv']
+  calc
+    (show ℝ from mfderiv ThreeModel 𝓘(ℝ, ℝ) N.height_NK (N.chart x) w) ^ 2 =
+        (show ℝ from mfderiv NeckCylinderModel 𝓘(ℝ, ℝ)
+          (fun y : neckBuffer δ => y.1.2) x v) ^ 2 := congrArg (fun a : ℝ => a ^ 2) hdz
+    _ ≤ 4 * N.normalizedMetric.inner x v v := N.dz_sq_le_NK hk hδ hx v
+    _ = 4 * (scaleMetric N.scale N.scale_pos h).inner (N.chart x) w w :=
+      congrArg (fun a : ℝ => 4 * a) hmetric
 
 omit [SigmaCompactSpace M] in
 /-- **IMS06′ 的 band 估计（G2）**：`k ≥ 2`、`δ ≤ 1/8646`（于是 `20 ≤ δ⁻¹`）的 `NormalizedNeck`

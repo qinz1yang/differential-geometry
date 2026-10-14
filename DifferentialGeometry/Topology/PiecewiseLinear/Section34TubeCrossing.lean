@@ -238,11 +238,7 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
     change inner ℝ nb (u + t • (v - u)) = inner ℝ nb b at hxP
     rw [← hbeq, inner_add_right, inner_add_right, real_inner_smul_right,
       real_inner_smul_right] at hxP
-    have ht : t = s₀ := by
-      have h' : (t - s₀) * inner ℝ nb (v - u) = 0 := by linarith
-      rcases mul_eq_zero.mp h' with h'' | h''
-      · linarith
-      · exact absurd h'' hnb.ne'
+    have ht : t = s₀ := mul_right_cancel₀ hnb.ne' (add_left_cancel hxP)
     rw [ht, hbeq]
   have hsegV' : segment ℝ u v ⊆ V' := by
     intro x hx
@@ -266,7 +262,7 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
     intro h
     have h' := congrArg (fun f : E3 →ₗ[ℝ] ℝ => f (v - u)) h
     simp only [innerₗ_apply_apply, LinearMap.zero_apply] at h'
-    linarith
+    exact hnb.ne' h'
   have hbC : b ∈ interior C := hCint hb
   obtain ⟨g, hg⟩ := hCpoly.isPLBall_inter_fiber (n := 2) (by simp) (innerₗ E3 nb) hℓ
     (r := inner ℝ nb b) ⟨b, hbC, rfl⟩
@@ -281,7 +277,7 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
         refine ⟨hxC, ?_⟩
         change inner ℝ nb x = inner ℝ nb b
         rw [inner_sub_right] at h0
-        linarith
+        exact sub_eq_zero.mp h0
     · rintro ⟨hxC, hxP⟩
       have hxb := hCP x hxC hxP
       have h0 : inner ℝ nb (x - b) = 0 := by
@@ -296,8 +292,7 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
     · exfalso
       apply hrYsub _ hyQ
       rw [mem_ball] at hq hyb ⊢
-      have := dist_triangle y q b
-      linarith
+      linarith only [hq, hyb, dist_triangle y q b, hρ₁Y]
     · exact hyC
   have hiff : ∀ q ∈ C ∩ P, (C ∩ P ∈ 𝓝[P] q ↔ q ∉ g '' stdSimplexBoundary (1 + 1)) := fun q hq =>
     hg.mem_nhdsWithin_fiber_iff_notMem_image_boundary (n := 1) (by simp) (innerₗ E3 nb) hℓ
@@ -320,14 +315,16 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
           abel
         have h1 := abs_real_inner_le_norm nY (q - b)
         have h2 : ‖q - b‖ < ρ₁ := by rw [← dist_eq_norm]; exact hqb
-        have h3 : ‖nY‖ * ‖q - b‖ ≤ ‖nY‖ * (inner ℝ nY (b - u) / (2 * ‖nY‖ + 1)) := by
-          gcongr
-          exact h2.le.trans hρ₁n
+        have h3 : ‖nY‖ * ‖q - b‖ ≤ ‖nY‖ * (inner ℝ nY (b - u) / (2 * ‖nY‖ + 1)) :=
+          mul_le_mul_of_nonneg_left (h2.le.trans hρ₁n) (norm_nonneg nY)
         have h4 : ‖nY‖ * (inner ℝ nY (b - u) / (2 * ‖nY‖ + 1)) < inner ℝ nY (b - u) := by
           rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
-          nlinarith [norm_nonneg nY]
+          calc
+            ‖nY‖ * inner ℝ nY (b - u) < (2 * ‖nY‖ + 1) * inner ℝ nY (b - u) :=
+              mul_lt_mul_of_pos_right (by linarith only [norm_nonneg nY]) hnYb
+            _ = _ := mul_comm _ _
         have h5 := neg_abs_le (inner ℝ nY (q - b))
-        linarith
+        linarith only [hsplit, h1, h3, h4, h5]
       have htop : inner ℝ nb (q - v) < 0 := by
         have hvb : v - b = (1 - s₀) • (v - u) := by
           have h' : v - b = (v - u) - (b - u) := by abel
@@ -335,8 +332,7 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
         have : inner ℝ nb (q - v) = -((1 - s₀) * inner ℝ nb (v - u)) := by
           rw [inner_sub_right, hqr, ← neg_sub, ← inner_sub_right, hvb, real_inner_smul_right]
         rw [this]
-        have : 0 < (1 - s₀) * inner ℝ nb (v - u) := mul_pos (by linarith) hnb
-        linarith
+        exact neg_lt_zero.mpr (mul_pos (sub_pos.mpr hs1) hnb)
       exact hsec nb (inner ℝ nb b) hnb.ne' q hqS.1 hqr hbot htop hnhds
     · intro hq
       have hqS : q ∈ C ∩ P := by
@@ -363,8 +359,12 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
       have heq : u - t • (v - u) - b = -((t + s₀) • (v - u)) := by
         have h' : u - t • (v - u) - b = -(t • (v - u) + (b - u)) := by abel
         rw [h', hbu, add_smul]
-      rw [heq, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos (by linarith)] at hfb
-      nlinarith
+      rw [heq, norm_neg, norm_smul, Real.norm_eq_abs,
+        abs_of_pos (add_pos_of_nonneg_of_pos ht hs0)] at hfb
+      have hle : s₀ * ‖v - u‖ ≤ (t + s₀) * ‖v - u‖ :=
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_left ht) hvun.le
+      exact (not_lt_of_ge hle)
+        (hfb.trans (hρ₁u.trans_lt (half_lt_self (mul_pos hs0 hvun))))
   have hvW : v ∉ W := notMem_of_flat_of_mem_segment hWc hρb hflatW hb hnb hsegW
   have hvQ : v ∈ frontier (Y ∪ C) := by
     have hvQ' : v ∈ Y ∪ C := (hflatQ.symm.subset ⟨by simp, mem_ball_self hρ'⟩).1
@@ -375,11 +375,11 @@ theorem isPLBall_sdiff_interior_union_prism {W Y V : Set E3} {u v b nY nb : E3} 
       rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
         abs_of_pos hε]
       rw [lt_div_iff₀ (by positivity)] at hεlt
-      nlinarith [norm_nonneg nb]
+      nlinarith only [hεlt, hε]
     have hle := (hflatQ.subset ⟨hmem, hmb⟩).1
     change inner ℝ nb (v + ε • nb - v) ≤ 0 at hle
     rw [add_sub_cancel_left, real_inner_smul_right] at hle
-    nlinarith
+    exact (not_le_of_gt (mul_pos hε hnn)) hle
   have hcap := IsPLCellOn.sdiff_interior_of_frontier_inter (M := E3) hW.isPLCellOn_frontier
     hQ.isPLCellOn_frontier (isPolyhedralSphere_of_isPLSphere_one hsph) hcirc hin
     fun h => hvW (h hvQ)

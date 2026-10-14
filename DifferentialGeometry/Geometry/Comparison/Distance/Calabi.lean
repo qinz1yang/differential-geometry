@@ -657,8 +657,7 @@ theorem calabi_support_of_tail_of_frame
     rw [tail.exp_eq] at h
     dsimp only [Vx, velocityE, velocityAtOne]
     with_unfolding_all
-      convert h using 1
-      all_goals rfl
+      exact h
   have hspeed :
       g.inner x Vx Vx =
         g.inner tail.splitPoint tail.endpointVector tail.endpointVector := by
@@ -667,8 +666,7 @@ theorem calabi_support_of_tail_of_frame
         (I := I) g hEnorm tail.splitPoint tail.endpointVector 1
     rw [← expMapIntrinsic_def, tail.exp_eq] at h
     dsimp only [Vx, velocityE, velocityAtOne]
-    convert h using 1
-    all_goals rfl
+    exact h
   have hu_sq :
       g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
     have hsq :=

@@ -82,12 +82,8 @@ theorem transfer_isotopy_of_Ck_close_edistOf_S99 (g : SmoothRiemannianMetric I M
               ∀ x ∈ Metric.closedBall (extChartAt I (A.ctr i) (A.ctr i)) (A.rad i), ∀ j ≤ k,
                 ‖iteratedFDeriv ℝ j (chartDisplacement_CX3 (I := I) (A.ctr i)
                   (scaledExp_S15 g hEnorm X t)) x‖ < ε) := by
-  obtain ⟨O, hO, hD2O, ρ, hρ, hmain⟩ :=
-    transfer_isotopy_of_Ck_close_CX3 g hEnorm A hD hD1 hD2 hDD1 hD12 hD2A k hk
-  refine ⟨O, hO, hD2O, ρ, hρ, fun ε hε => ?_⟩
-  obtain ⟨ε', hε', h⟩ := hmain ε hε
-  refine ⟨ε', hε', fun Φ hΦ hdist hclose => h Φ hΦ (fun p hp => ?_) hclose⟩
-  exact lt_of_eq_of_lt (riemannianEDistOf_eq_riemannianEDist g hEnorm p (Φ p)).symm (hdist p hp)
+  simp only [riemannianEDistOf_eq_riemannianEDist g hEnorm]
+  exact transfer_isotopy_of_Ck_close_CX3 g hEnorm A hD hD1 hD2 hDD1 hD12 hD2A k hk
 
 /-- Generic `transfer_isotopy_of_field_S15` with `riemannianEDistOf g` edist clauses. -/
 theorem transfer_isotopy_of_field_edistOf_S99 (g : SmoothRiemannianMetric I M)

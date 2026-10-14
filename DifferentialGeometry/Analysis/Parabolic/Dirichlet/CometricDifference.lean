@@ -346,8 +346,8 @@ private lemma dirichletCometricDifferenceFormRoot_eLpNorm_toReal_le_norm
     rw [u.norm_sq_eq_inner_self]
     rfl
   have henergy : dirichletEnergy q u u ≤ ‖u‖ ^ 2 := by
-    have hmass := dirichletMass_self_nonneg q u
-    linarith
+    rw [hdecomp]
+    exact le_add_of_nonneg_left (dirichletMass_self_nonneg q u)
   have hU : ‖U‖ ≤ ‖u‖ := by
     exact (abs_le_of_sq_le_sq' (hUsq.trans_le henergy) (norm_nonneg _)).2
   have hUnorm : ‖U‖ = (eLpNorm (dirichletCometricDifferenceFormRoot q u) 2
@@ -379,17 +379,15 @@ theorem abs_dirichletCometricDifferenceForm_le_norm
         (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal *
       (eLpNorm fv 2
         (riemannianVolumeMeasure (I := I_half n) (M := M) q)).toReal := by
-    have hbound := DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hfu hfv
-    rw [abs_of_nonneg (integral_nonneg fun x =>
-      mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))] at hbound
-    exact hbound
+    exact (le_abs_self _).trans
+      (DifferentialGeometry.Integral.L2.abs_integral_mul_le_eLpNorm_two hfu hfv)
   have htie : ∀ (x : M) (a b : TangentSpace (I_half n) x),
       h.inner x a b = q.inner x a b + (h.inner x - q.inner x) a b := by
     intro x a b
     simp only [sub_apply]
-    ring
+    rw [add_comm, sub_add_cancel]
   have hkappa : 0 ≤ delta / (1 - delta) :=
-    div_nonneg hdelta_nn (by linarith)
+    div_nonneg hdelta_nn (sub_nonneg.mpr hdelta_lt.le)
   unfold dirichletCometricDifferenceForm
   calc
     |∫ x, q.inner x
@@ -429,7 +427,7 @@ theorem abs_dirichletCometricDifferenceForm_le_norm
           (dirichletCometricDifferenceFormRoot_eLpNorm_toReal_le_norm q u)
           (dirichletCometricDifferenceFormRoot_eLpNorm_toReal_le_norm q v)
           ENNReal.toReal_nonneg (norm_nonneg u)) hkappa
-    _ = (delta / (1 - delta)) * ‖u‖ * ‖v‖ := by ring
+    _ = (delta / (1 - delta)) * ‖u‖ * ‖v‖ := (mul_assoc _ _ _).symm
 
 noncomputable def dirichletCometricDifferenceFormSmooth
     (q h : SmoothRiemannianMetric (I_half n) M)

@@ -153,7 +153,8 @@ theorem metricRm04StandardAt_lower_bound_on_range_of_riemannOp_sub_le
   calc
     _ ≤ c' * (L ^ 2 * (G.inner x (e u) (e u) * G.inner x (e v) (e v))) :=
       mul_le_mul_of_nonneg_left hgram hc'
-    _ ≤ metricRm04StandardAt g x (e u) (e v) (e v) (e u) := by nlinarith
+    _ ≤ metricRm04StandardAt g x (e u) (e v) (e v) (e u) := by
+      nlinarith only [hsmall', hlow, herr']
 
 
 theorem metricRm04StandardAt_lower_bound_of_riemannOp_sub_le

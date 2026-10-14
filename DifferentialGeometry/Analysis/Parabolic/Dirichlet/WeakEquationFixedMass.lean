@@ -149,8 +149,11 @@ theorem IsWeakEvolutionSolution.integral_timeH1_test_volumeDensity_swap
   intro z hzT
   obtain ⟨w, hwi, hw, hwd⟩ :=
     exists_timeH1_smoothMulH1ComplDirichlet_volumeDensity_swap q hG hT hreg z
-  have hwT : w.toFun T = 0 := by
-    rw [hw T ⟨hT, le_rfl⟩, hzT, map_zero]
+  have hwT : w.toFun T = 0 :=
+    (hw T ⟨hT, le_rfl⟩).trans
+      ((congrArg (smoothMulH1ComplDirichlet q
+        (riemannianVolumeDensitySmoothMap (G.metric T) q)) hzT).trans
+        (ContinuousLinearMap.map_zero _))
   have htestw := htest w hwT
   let massForm := dirichletMassComplOnIcc G.metric hCg hequiv Cv hCv0 hCvtop hvol
   let variationForm := dirichletMassVariationComplOnIco hG hreg Bv htrace
@@ -210,10 +213,10 @@ theorem IsWeakEvolutionSolution.integral_timeH1_test_volumeDensity_swap
   rw [integral_add hmint hvint] at hcint
   have hfintEq : (∫ t, weakForm t (u t) (w.toFun t) ∂timeMeasure T) =
       ∫ t, weakForm t (u t) (smoothMulH1ComplDirichlet q
-        (riemannianVolumeDensitySmoothMap (G.metric t) q) (z.toFun t)) ∂timeMeasure T := by
-    apply integral_congr_ae
-    filter_upwards [hmem] with t ht
-    rw [hw t ⟨ht.1, ht.2.le⟩]
+        (riemannianVolumeDensitySmoothMap (G.metric t) q) (z.toFun t)) ∂timeMeasure T :=
+    integral_congr_ae (hmem.mono fun t ht =>
+      congrArg (fun y : H1ComplDirichlet q => weakForm t (u t) y)
+        (hw t ⟨ht.1, ht.2.le⟩))
   have hinit : dirichletMassLp (G.metric 0) Cv hCvtop (hvol 0 ⟨le_rfl, hT⟩)
       f₀ (H1ComplDirichletToLp q w.initial) = inner ℝ f₀ (H1ComplDirichletToLp q z.initial) := by
     rw [hwi, H1ComplDirichletToLp_smoothMulH1ComplDirichlet,

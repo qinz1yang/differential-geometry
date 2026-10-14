@@ -106,6 +106,32 @@ private theorem contDiff_cocoreCoordinates {n k : ℕ} (hk : k ≤ n)
   exact (hsqrt.inv (fun y => by positivity) |>.smul hneg).prodMk
     ((contDiff_const (c := r⁻¹)).smul hpos)
 
+private theorem contDiffOn_stereographicValue {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (d : ℕ)
+    [Fact (Module.finrank ℝ E = d + 1)] (u : Metric.sphere (0 : E) 1) :
+    ContDiffOn ℝ ∞
+      ((OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) d
+        (ne_zero_of_mem_unit_sphere u)).repr ∘ stereoToFun u.val)
+      {v : E | inner ℝ u.val v ≠ 1} := by
+  exact (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) d
+    (ne_zero_of_mem_unit_sphere u)).repr.contDiff.comp_contDiffOn
+    contDiffOn_stereoToFun
+
+private theorem mem_sphereChart_source {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (d : ℕ)
+    [Fact (Module.finrank ℝ E = d + 1)]
+    {X : Type} [TopologicalSpace X]
+    (h : X ≃ₜ Metric.sphere (0 : E) 1) (u v : X) :
+    v ∈ (h.toOpenPartialHomeomorph ≫ₕ stereographic' d (h u)).source ↔ v ≠ u := by
+  simp only [OpenPartialHomeomorph.trans_source,
+    Homeomorph.toOpenPartialHomeomorph_source, Set.univ_inter, Set.mem_preimage,
+    stereographic'_source, Set.mem_compl_iff, Set.mem_singleton_iff]
+  constructor
+  · intro hne heq
+    exact hne (congrArg h heq)
+  · intro hne heq
+    exact hne (h.injective heq)
+
 private def cellBoundaryChartValue (k : ℕ) [NeZero k] (u : CellBoundary k) :
     EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin (k - 1)) :=
   (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) (k - 1)
@@ -120,9 +146,7 @@ private theorem contDiffOn_cellBoundaryChartValue (k : ℕ) [NeZero k]
     (u : CellBoundary k) :
     ContDiffOn ℝ ∞ (cellBoundaryChartValue k u)
       {v : EuclideanSpace ℝ (Fin k) | inner ℝ u.val v ≠ 1} := by
-  exact (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) (k - 1)
-    (ne_zero_of_mem_unit_sphere (cellBoundarySphereHomeomorph k u))).repr.contDiff.comp_contDiffOn
-    contDiffOn_stereoToFun
+  exact contDiffOn_stereographicValue (k - 1) (cellBoundarySphereHomeomorph k u)
 
 private theorem cellBoundaryChart_target (k : ℕ) [NeZero k] (u : CellBoundary k) :
     (cellBoundaryChart k u).target = Set.univ := by
@@ -131,21 +155,16 @@ private theorem cellBoundaryChart_target (k : ℕ) [NeZero k] (u : CellBoundary 
 private theorem cellBoundaryChart_source_iff (k : ℕ) [NeZero k]
     (u v : CellBoundary k) :
     v ∈ (cellBoundaryChart k u).source ↔ inner ℝ u.val v.val ≠ 1 := by
-  have hu : ‖u.val‖ = 1 := u.property
-  have hv : ‖v.val‖ = 1 := v.property
-  simp only [cellBoundaryChart, OpenPartialHomeomorph.trans_source,
-    Homeomorph.toOpenPartialHomeomorph_source, Set.univ_inter, Set.mem_preimage,
-    stereographic'_source, Set.mem_compl_iff, Set.mem_singleton_iff]
-  have hval : cellBoundarySphereHomeomorph k v = cellBoundarySphereHomeomorph k u ↔
-      u.val = v.val := by
+  have hsrc : v ∈ (cellBoundaryChart k u).source ↔ v ≠ u :=
+    mem_sphereChart_source (k - 1) (cellBoundarySphereHomeomorph k) u v
+  have hval : v = u ↔ u.val = v.val := by
     constructor
     · intro h
       exact (congrArg Subtype.val h).symm
     · intro h
       exact Subtype.ext h.symm
-  change ¬cellBoundarySphereHomeomorph k v = cellBoundarySphereHomeomorph k u ↔ _
-  rw [hval]
-  exact (not_congr (inner_eq_one_iff_of_norm_eq_one (𝕜 := ℝ) hu hv)).symm
+  exact hsrc.trans ((not_congr hval).trans
+    (not_congr (inner_eq_one_iff_of_norm_eq_one (𝕜 := ℝ) u.property v.property)).symm)
 
 private theorem contDiff_cellBoundaryChart_symm_val (k : ℕ) [NeZero k]
     (u : CellBoundary k) :

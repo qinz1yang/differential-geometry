@@ -236,26 +236,21 @@ theorem secCompDecomp
       y ∈ chartTargetEuclid (I := I) (M := M) α :=
     ae_restrict_mem (chartTargetEuclid_measurableSet (I := I) (M := M) α)
   filter_upwards [hmem] with y hy
-  set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
+  set x : M := (extChartAt I α).invFun
+    ((toEuclidean (E := E)).toLinearEquiv.invFun y) with hx_def
   have hxα : x ∈ (chartAt H α).source :=
     symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   rw [secComp_apply_mem (I := I) (M := M) r s S α P.1 P.2 hy]
+  change secCompPou (I := I) (M := M) r s S α P.1 P.2 x = _
   unfold secCompPou
   have hsum := chartAtlasPOU_finset_sum_eq_one (I := I) (M := M) x
   calc
-    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-        secCompRaw (I := I) (M := M) r s S α P.1 P.2 x =
-      (∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
-          ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) *
-        (((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-          secCompRaw (I := I) (M := M) r s S α P.1 P.2 x) := by
-      rw [hsum, one_mul]
     _ = ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
           (((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
             secCompRaw (I := I) (M := M) r s S α P.1 P.2 x) := by
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl (fun β _ => by ring)
+      symm
+      rw [← Finset.mul_sum, ← Finset.sum_mul, hsum, one_mul]
     _ = ∑ β ∈ chartAtlasPOUFinset (I := I) (M := M),
         ∑ Q : TensorCompIdx (E := E) r s,
           secTransTerm (I := I) (M := M) r s β α P Q
@@ -268,6 +263,11 @@ theorem secCompDecomp
         refine Finset.sum_congr rfl ?_
         intro Q _
         unfold secTransTerm chartPushed
+        change _ =
+          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
+            chartPullback (I := I) (M := M) β
+              (fun z => transCoeffE (I := I) (M := M) r s β α P Q z *
+                secChartComp (I := I) (M := M) r s S β Q.1 Q.2 z) x
         rw [chartPullback_apply_of_mem (I := I) (M := M) β _ hxβ,
           transCoeffE_apply (I := I) (M := M) r s β α P Q hxβ,
           secComp_coord (I := I) (M := M) r s S β Q hxβ,
@@ -277,32 +277,18 @@ theorem secCompDecomp
               M → ℝ) x *
             transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
               secCompPou (I := I) (M := M) r s S β Q.1 Q.2 x)
-        calc
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-              (((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
-                  M → ℝ) x *
-                transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
-                  secCompPou (I := I) (M := M) r s S β Q.1 Q.2 x) =
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-              (((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
-                  M → ℝ) x *
-                (((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
-                    M → ℝ) x *
-                  transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x *
-                    secCompPou (I := I) (M := M) r s S β Q.1 Q.2 x)) := hcut
-          _ = ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-              ((((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
-                    M → ℝ) x *
-                  ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
-                    M → ℝ) x *
-                  transitionCoeff (E := E) (I := I) (M := M) r s β α P Q x) *
-                secCompPou (I := I) (M := M) r s S β Q.1 Q.2 x) := by ring
+        simpa only [mul_assoc] using hcut
       · have hρβ : ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0 := by
           by_contra hne
           exact hxβ (chartAtlasPOU_isSubordinate I M β (subset_tsupport _ hne))
         rw [hρβ, zero_mul, mul_zero]
         refine (Finset.sum_eq_zero (fun Q _ => ?_)).symm
         unfold secTransTerm chartPushed
+        change
+          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
+            chartPullback (I := I) (M := M) β
+              (fun z => transCoeffE (I := I) (M := M) r s β α P Q z *
+                secChartComp (I := I) (M := M) r s S β Q.1 Q.2 z) x = 0
         rw [chartPullback_apply_of_notMem (I := I) (M := M) β _ hxβ, mul_zero]
 
 end Tensor

@@ -504,8 +504,8 @@ theorem observe_finite_ancestry
           (positiveHomotopyClass P.orientation p) =
             positiveHomotopyClass Q.orientation (K.canonicalWholeParentMap p)) ∧
         FreeHomotopyClass.map (contractibleLoopPostcompose K.canonicalWholeParentMap)
-          (positiveFreeContractibleClass P.orientation) = positiveFreeContractibleClass Q.orientation) := by
-  exact rfs_finite_ancestry (T.observe b hb) parameters cutoff
+          (positiveFreeContractibleClass P.orientation) = positiveFreeContractibleClass Q.orientation) :=
+  rfs_finite_ancestry (T.observe b hb) parameters cutoff
     ((T.observeInitial b hb).components_simplyConnected hP) terminal
 
 theorem observe_initial_classes

@@ -112,6 +112,27 @@ lemma tensorRepr_chart_pulled_component_differentiableAt
     hcdAt.differentiableWithinAt (by norm_num)
   exact hwithin.differentiableAt (h_open_target.mem_nhds hb_target)
 
+private lemma norm_fderiv_sum_smul_const_le
+    {V W ι κ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [Fintype ι] [Fintype κ]
+    (f : ι → κ → V → ℝ) (v : ι → κ → W) (x : V)
+    (hf : ∀ i j, DifferentiableAt ℝ (f i j) x) :
+    ‖fderiv ℝ (fun y => ∑ i, ∑ j, f i j y • v i j) x‖ ≤
+      ∑ i, ∑ j, ‖fderiv ℝ (f i j) x‖ * ‖v i j‖ := by
+  classical
+  have hd : ∀ i j, DifferentiableAt ℝ (fun y => f i j y • v i j) x :=
+    fun i j => (hf i j).smul_const _
+  rw [fderiv_fun_sum (fun i _ =>
+    DifferentiableAt.fun_sum (fun j _ => hd i j))]
+  refine (norm_sum_le _ _).trans ?_
+  refine Finset.sum_le_sum ?_
+  intro i _
+  rw [fderiv_fun_sum (fun j _ => hd i j)]
+  refine (norm_sum_le _ _).trans ?_
+  refine Finset.sum_le_sum ?_
+  intro j _
+  rw [fderiv_smul_const (hf i j), ContinuousLinearMap.norm_smulRight_apply]
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma fderiv_tensorRepr_opNorm_le_sum_fderiv_components
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -162,55 +183,12 @@ lemma fderiv_tensorRepr_opNorm_le_sum_fderiv_components
     rw [hcomp_eq Idx Jdx]
     rfl
   rw [hψ_eq]
-  have hdiff_each := fun Idx Jdx =>
-    tensorRepr_chart_pulled_component_differentiableAt
-      (I := I) (M := M) g r s T α Idx Jdx hb_chart
-  have hfderiv_sum :
-      fderiv ℝ
-        (fun y : E =>
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-                (extChartAt I α).symm) y •
-                tensorChartBasisElement (E := E) r s Idx Jdx)
-        (extChartAt I α b) =
-      ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          fderiv ℝ
-            (fun y : E =>
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-                  (extChartAt I α).symm) y •
-                tensorChartBasisElement (E := E) r s Idx Jdx)
-            (extChartAt I α b) := by
-    have hd_inner : ∀ Idx : Fin r → Fin (Module.finrank ℝ E),
-        ∀ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          DifferentiableAt ℝ
-            (fun y : E =>
-              (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-                  (extChartAt I α).symm) y •
-                tensorChartBasisElement (E := E) r s Idx Jdx)
-            (extChartAt I α b) := fun Idx Jdx => (hdiff_each Idx Jdx).smul_const _
-    have hd_inner_sum : ∀ Idx : Fin r → Fin (Module.finrank ℝ E),
-        DifferentiableAt ℝ
-          (fun y : E => ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-                (extChartAt I α).symm) y •
-              tensorChartBasisElement (E := E) r s Idx Jdx)
-          (extChartAt I α b) := fun Idx =>
-      DifferentiableAt.fun_sum (fun Jdx _ => hd_inner Idx Jdx)
-    rw [fderiv_fun_sum (fun Idx _ => hd_inner_sum Idx)]
-    refine Finset.sum_congr rfl ?_
-    intro Idx _
-    exact fderiv_fun_sum (fun Jdx _ => hd_inner Idx Jdx)
-  rw [hfderiv_sum]
-  refine le_trans (norm_sum_le _ _) ?_
-  refine Finset.sum_le_sum ?_
-  intro Idx _
-  refine le_trans (norm_sum_le _ _) ?_
-  refine Finset.sum_le_sum ?_
-  intro Jdx _
-  rw [fderiv_smul_const (hdiff_each Idx Jdx)]
-  rw [ContinuousLinearMap.norm_smulRight_apply]
+  exact norm_fderiv_sum_smul_const_le
+    (fun Idx Jdx => tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
+      (extChartAt I α).symm)
+    (tensorChartBasisElement (E := E) r s) (extChartAt I α b)
+    (fun Idx Jdx => tensorRepr_chart_pulled_component_differentiableAt
+      (I := I) (M := M) g r s T α Idx Jdx hb_chart)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem chart_pulled_tensor_repr_norm_le_chartComp_bounds

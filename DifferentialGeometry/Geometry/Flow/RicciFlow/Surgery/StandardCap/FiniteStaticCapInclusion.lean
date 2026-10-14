@@ -132,20 +132,13 @@ theorem finiteFullPreparedMetric_staticCap_inclusion_inner (b : FullGB) (hD : 0 
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   let gr := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
     x₀ order d₀ hOriginal hrec d hmap hside w
-  have haux (q : ULift.{u} (InsertionQuotient (inv_pos.mpr (d b).precision_pos)))
-      (v z : TangentSpace ThreeModel q) :
-      (Diffeomorph.pullbackMetricCross (w b).data.outMetric e.symm).inner q v z =
-        gr.inner ((F ∘ e.symm) q) (mfderiv ThreeModel ThreeModel (F ∘ e.symm) q v)
-          (mfderiv ThreeModel ThreeModel (F ∘ e.symm) q z) := by
-    rw [Diffeomorph.pullbackMetricCross_inner]
-    exact (metric_inner_comp_of_isometry (w b).data.outMetric gr F
+  exact fun q v z =>
+    (Diffeomorph.pullbackMetricCross_inner (w b).data.outMetric e.symm q v z).trans
+      (metric_inner_comp_of_isometry (w b).data.outMetric gr F
       (contMDiff_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
       (finiteFullPreparedMetric_witness_inner I hδ f hf hdisj hs U g R hRet c hc
         x₀ order d₀ hOriginal hrec d hmap hside w b)
       e.symm e.symm.contMDiff q v z).symm
-  dsimp only
-  intro q v z
-  exact haux q v z
 
 
 def finiteStaticRetainedPoint (b : FullGB) :

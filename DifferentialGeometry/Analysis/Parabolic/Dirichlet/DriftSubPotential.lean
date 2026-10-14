@@ -202,13 +202,14 @@ theorem dirichletDriftSubPotentialForm_apply_H1ComplDirichlet
         H1ComplDirichletToLp q v x = _
     exact add_mul _ _ _
   have hgreen := inner_dirichletDirectionalDerivativeCLM_add_inner q Y u v
-  rw [dirichletDriftSubPotentialForm, ContinuousLinearMap.bilinearComp_apply,
-    ContinuousLinearMap.id_apply, innerSL_apply_apply, dirichletDriftSubPotentialAdjoint,
-    neg_apply, add_apply, ContinuousLinearMap.comp_apply, hsplit, inner_neg_right,
-    inner_add_right, inner_add_right]
+  change inner ℝ (H1ComplDirichletToLp q u)
+    (-(dirichletDirectionalDerivativeCLM q Y v +
+      smoothMulLp q (driftSubPotentialAdjointCoefficient q Y a)
+        (H1ComplDirichletToLp q v))) = _
+  rw [hsplit, inner_neg_right, inner_add_right, inner_add_right]
   change _ + _ = -inner ℝ (H1ComplDirichletToLp q u)
     (smoothMulLp q b (H1ComplDirichletToLp q v)) at hgreen
-  linarith
+  linarith only [hgreen]
 
 theorem dirichletDriftSubPotentialForm_apply_smooth
     (q : SmoothRiemannianMetric (I_half n) M)

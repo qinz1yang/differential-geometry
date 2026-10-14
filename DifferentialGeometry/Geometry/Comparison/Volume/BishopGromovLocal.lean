@@ -306,15 +306,15 @@ theorem modelRadialVolume_cross_of_ricciBoundedBelowOn
       let modelCut : ℝ :=
         if 0 < K then (b.1 + Real.pi / Real.sqrt K) / 2 else b.1 + 1
       have hbmid : b.1 < (b.1 + R₀) / 2 := by
-        linarith
+        linarith only [hbR', hRR₀]
       have hb_modelCut : b.1 < modelCut := by
         by_cases hK : 0 < K
         · have hbconj : b.1 < Real.pi / Real.sqrt K :=
             hbR'.trans_lt (hconj hK)
           simp only [modelCut, ite_eq_left hK]
-          linarith
+          linarith only [hbconj]
         · simp only [modelCut, ite_eq_right hK]
-          linarith
+          linarith only
       let bcut : ℝ :=
         min (c * b.1) (min ((b.1 + R₀) / 2) modelCut)
       have hb_bcut : b.1 < bcut := by
@@ -324,7 +324,7 @@ theorem modelRadialVolume_cross_of_ricciBoundedBelowOn
         calc
           bcut ≤ min ((b.1 + R₀) / 2) modelCut := min_le_right _ _
           _ ≤ (b.1 + R₀) / 2 := min_le_left _ _
-          _ < R₀ := by linarith
+          _ < R₀ := by linarith only [hbR', hRR₀]
       have hbcut_modelCut : bcut ≤ modelCut := by
         exact (min_le_right _ _).trans (min_le_right _ _)
       have hadmCut :
@@ -336,7 +336,7 @@ theorem modelRadialVolume_cross_of_ricciBoundedBelowOn
           hbR'.trans_lt (hconj hK)
         have hmodelCut : modelCut < Real.pi / Real.sqrt K := by
           simp only [modelCut, ite_eq_left hK]
-          linarith
+          linarith only [hbconj]
         exact (ht.2.trans_le hbcut_modelCut).trans hmodelCut
       have haWin : a.1 ∈ Set.Ioo (0 : ℝ) bcut :=
         ⟨a.2, (show a.1 ≤ b.1 from hab).trans_lt hb_bcut⟩

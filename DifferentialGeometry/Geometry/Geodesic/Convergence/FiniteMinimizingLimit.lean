@@ -345,6 +345,29 @@ theorem dist_expMap_smul_eq_of_endpoint [CompleteSpace N] {r : ℕ∞} (hr : 1 �
   · rw [key s t hs ht hst, abs_of_nonpos (sub_nonpos.mpr hst)]; ring
   · rw [dist_comm, key t s ht hs hst, abs_of_nonneg (sub_nonneg.mpr hst)]
 
+private theorem minimizingLimit_continuousAt_of_chart
+    (c : ℝ → TangentBundle I N) (t : ℝ)
+    (hproj : ContinuousAt (fun s => (c s).proj) t)
+    (hchart : ContinuousAt (fun s => extChartAt I.tangent (c t) (c s)) t) :
+    ContinuousAt c t := by
+  let e :=
+    (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ (c t)).toOpenPartialHomeomorph
+  have heSource (p : TangentBundle I N) : p ∈ e.source ↔
+      p.proj ∈ (chartAt H (c t).proj).source := by
+    change p ∈ (extChartAt I.tangent (c t)).source ↔ _
+    rw [extChartAt_source, TangentBundle.mem_chart_source_iff]
+  have hev : ∀ᶠ s in 𝓝 t, c s ∈ e.source := by
+    filter_upwards [hproj.preimage_mem_nhds
+      ((chartAt H (c t).proj).open_source.mem_nhds (mem_chart_source H (c t).proj))] with s hs
+    exact (heSource _).mpr hs
+  have hsymm : ContinuousAt (fun s => e.symm (e (c s))) t :=
+    ContinuousAt.comp_of_eq
+      (e.continuousAt_symm (e.map_source ((heSource _).mpr (mem_chart_source H (c t).proj))))
+      hchart rfl
+  refine hsymm.congr ?_
+  filter_upwards [hev] with s hs
+  exact e.left_inv hs
+
 /-- **Endpoint identification.** Along a sequence, the inverse lifts `d(j i)⁻¹ (w i)` of minimizing
 unit directions from `j i (x i)` to `j i (y i)` converge to `v`, and `y i → yInf`. Then the
 `G`-geodesic of `v` reaches `yInf` at time `d(v.proj, yInf)`. The lifted geodesics are confined by
@@ -381,6 +404,13 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
   set bR := R₀ + T + 3 with hbR
   have hℓ0 : 0 ≤ ℓ := dist_nonneg
   have hR₀pos : 0 < R₀ := by positivity
+  have hTnonneg : 0 ≤ T := by
+    dsimp only [T]
+    exact add_nonneg hℓ0 zero_le_one
+  have hR₀bR : R₀ ≤ bR := by
+    dsimp only [bR]
+    linarith only [hTnonneg]
+  have hbRpos : 0 < bR := hR₀pos.trans_le hR₀bR
   -- the geodesics of the approximants
   have hdomM : ∀ i, (g i).geodesicFlowDomain = univ := fun i =>
     geodesicFlowDomain_eq_univ_of_riemannianEDistOf (g i) (hmetric i)
@@ -407,29 +437,34 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     exact h
   -- eventual facts
   have hxball : ∀ᶠ i in atTop, x i ∈ ball q R₀ := hxlim (isOpen_ball.mem_nhds (by
-    rw [mem_ball, dist_comm]; linarith [dist_nonneg (x := q) (y := yInf)]))
+    rw [mem_ball, dist_comm]
+    linarith only [hR₀, dist_nonneg (x := q) (y := yInf)]))
   have hyball : ∀ᶠ i in atTop, y i ∈ ball q R₀ := hy (isOpen_ball.mem_nhds (by
-    rw [mem_ball, dist_comm]; linarith [dist_nonneg (x := q) (y := v.proj)]))
+    rw [mem_ball, dist_comm]
+    linarith only [hR₀, dist_nonneg (x := q) (y := v.proj)]))
   obtain ⟨i₀, hi₀⟩ := eventually_atTop.1 (hxball.and (hyball.and
     ((hexh _ (isCompact_closedBall q bR)).and ((hdist bR 1 one_pos).and
-      (hcover (R₀ + T + 2) bR (by positivity) (by linarith))))))
+      (hcover (R₀ + T + 2) bR (by positivity) (by
+        dsimp only [bR]
+        linarith only))))))
+  have hshift_le (i : ℕ) : i₀ ≤ i + i₀ := Nat.le_add_left i₀ i
   -- confinement of the approximant geodesics
   have hin : ∀ i, i₀ ≤ i → ∀ t ∈ Icc 0 T,
       (V i t).proj ∈ (j i).target ∧ (j i).symm (V i t).proj ∈ ball q bR := by
     intro i hi t ht
     obtain ⟨hxi, -, hsi, hdi, hci⟩ := hi₀ i hi
-    have hqb : q ∈ ball q bR := mem_ball_self (by positivity)
-    have hxb : x i ∈ ball q bR := ball_subset_ball (by linarith) hxi
+    have hqb : q ∈ ball q bR := mem_ball_self hbRpos
+    have hxb : x i ∈ ball q bR := ball_subset_ball hR₀bR hxi
     have h1 : dist (j i q) (j i (x i)) < R₀ + 1 := by
       have h := hdi q hqb (x i) hxb
       have hqx : dist q (x i) < R₀ := by rw [dist_comm]; exact hxi
-      linarith [(abs_lt.mp h).2]
+      linarith only [hqx, (abs_lt.mp h).2]
     have h2 : dist (j i (x i)) (V i t).proj ≤ t := by
       have h := hLip i 0 t
       rwa [hV0, sub_zero, abs_of_nonneg ht.1] at h
     have h3 : (V i t).proj ∈ ball (j i q) (R₀ + T + 2) := by
       rw [mem_ball, dist_comm]
-      linarith [dist_triangle (j i q) (j i (x i)) (V i t).proj, ht.2]
+      linarith only [h1, h2, dist_triangle (j i q) (j i (x i)) (V i t).proj, ht.2]
     obtain ⟨z, hz, hzeq⟩ := hci h3
     have hzs : z ∈ (j i).source := hsi (ball_subset_closedBall hz)
     refine ⟨hzeq ▸ (j i).map_source hzs, ?_⟩
@@ -449,14 +484,15 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     rw [Metric.tendstoUniformlyOn_iff] at h ⊢
     intro ε hε
     obtain ⟨a, ha⟩ := eventually_atTop.1 (h ε hε)
-    exact eventually_atTop.2 ⟨a, fun k hk u hu => ha (k + i₀) (by omega) u hu⟩
+    exact eventually_atTop.2 ⟨a, fun k hk u hu =>
+      ha (k + i₀) (Nat.le_add_right_of_le hk) u hu⟩
   have hderivΓ : ∀ (qq : TangentBundle I N) (i : ℕ), ∀ t ∈ Icc 0 T,
       (Γ i t).proj ∈ (chartAt H qq.proj).source →
       HasDerivAt (fun s => extChartAt I.tangent qq (Γ i s))
         (F qq.proj i (extChartAt I.tangent qq (Γ i t))) t := by
     intro qq i t ht hq
     exact hasDerivAt_chart_inverseLift (g (i + i₀)) hK (j (i + i₀))
-      (hmemM (i + i₀) _ t) (hin (i + i₀) (by omega) t ht).1 qq hq
+      (hmemM (i + i₀) _ t) (hin (i + i₀) (hshift_le i) t ht).1 qq hq
   have hcontΓ : ∀ i, ContinuousOn (Γ i) (Icc 0 T) := by
     intro i t ht
     refine ContinuousAt.continuousWithinAt ?_
@@ -469,31 +505,13 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       (FiberBundle.continuous_proj E (TangentSpace I)).continuousAt.comp hVc
     have hjsc : ContinuousAt ((j (i + i₀)).symm : M (i + i₀) → N) (V (i + i₀) t).proj :=
       (j (i + i₀)).symm.contMDiffOn.continuousOn.continuousAt
-        ((j (i + i₀)).open_target.mem_nhds (hin (i + i₀) (by omega) t ht).1)
+        ((j (i + i₀)).open_target.mem_nhds (hin (i + i₀) (hshift_le i) t ht).1)
     have hproj : ContinuousAt (fun s => (Γ i s).proj) t := by
       have h := ContinuousAt.comp_of_eq (g := ((j (i + i₀)).symm : M (i + i₀) → N))
         (f := fun s => (V (i + i₀) s).proj) hjsc hVproj rfl
       exact h
-    set qq := Γ i t with hqq
-    let e :=
-      (DifferentialGeometry.PartialDiffeomorph.extChartAt I.tangent ∞ qq).toOpenPartialHomeomorph
-    have heSource (p : TangentBundle I N) : p ∈ e.source ↔
-        p.proj ∈ (chartAt H qq.proj).source := by
-      change p ∈ (extChartAt I.tangent qq).source ↔ _
-      rw [extChartAt_source, TangentBundle.mem_chart_source_iff]
-    have hd := hderivΓ qq i t ht (mem_chart_source H qq.proj)
-    have hec : ContinuousAt (fun s => e (Γ i s)) t := hd.continuousAt
-    have hev : ∀ᶠ s in 𝓝 t, Γ i s ∈ e.source := by
-      filter_upwards [hproj.preimage_mem_nhds
-        ((chartAt H qq.proj).open_source.mem_nhds (mem_chart_source H qq.proj))] with s hs
-      exact (heSource _).mpr hs
-    have hsymm : ContinuousAt (fun s => e.symm (e (Γ i s))) t :=
-      ContinuousAt.comp_of_eq
-        (e.continuousAt_symm (e.map_source ((heSource _).mpr (mem_chart_source H qq.proj)))) hec
-        rfl
-    refine hsymm.congr ?_
-    filter_upwards [hev] with s hs
-    exact e.left_inv hs
+    exact minimizingLimit_continuousAt_of_chart (Γ i) t hproj
+      (hderivΓ (Γ i t) i t ht (mem_chart_source H (Γ i t).proj)).continuousAt
   have hdomG : G.geodesicFlowDomain = univ := G.geodesicFlowDomain_eq_univ_of_one_le hr hGnorm
   have hshift : Tendsto (fun i : ℕ => i + i₀) atTop atTop := tendsto_add_atTop_nat i₀
   have hinitΓ : Tendsto (fun i => Γ i 0) atTop (𝓝 (G.geodesicFlow v 0)) := by
@@ -502,16 +520,18 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
     have h0 : V (i + i₀) 0 = ⟨j (i + i₀) (x (i + i₀)), w (i + i₀)⟩ :=
       (g (i + i₀)).geodesicFlow_zero (r := ⊤) le_top _
     have hxs : x (i + i₀) ∈ (j (i + i₀)).source :=
-      (hi₀ (i + i₀) (by omega)).2.2.1 (ball_subset_closedBall
-        (ball_subset_ball (by linarith) (hi₀ (i + i₀) (by omega)).1))
+      (hi₀ (i + i₀) (hshift_le i)).2.2.1 (ball_subset_closedBall
+        (ball_subset_ball hR₀bR (hi₀ (i + i₀) (hshift_le i)).1))
     change (⟨x (i + i₀), _⟩ : TangentBundle I N) =
       ⟨(j (i + i₀)).symm (V (i + i₀) 0).proj, _⟩
     rw [h0]
     exact TotalSpace.ext ((j (i + i₀)).left_inv hxs).symm HEq.rfl
-  have hflow := finite_curve_tendsto_on_Icc hr G F hFconv Γ v (by linarith : (0 : ℝ) ≤ T) hcontΓ
+  have hflow := finite_curve_tendsto_on_Icc hr G F hFconv Γ v hTnonneg hcontΓ
     (fun qq i t ht hq => (hderivΓ qq i t ht hq).hasDerivWithinAt)
     (fun t _ => Set.eq_univ_iff_forall.mp hdomG (v, t)) hinitΓ
-  have hℓT : ℓ ∈ Icc 0 T := ⟨hℓ0, by linarith⟩
+  have hℓT : ℓ ∈ Icc 0 T := ⟨hℓ0, by
+    dsimp only [T]
+    exact le_add_of_nonneg_right zero_le_one⟩
   have hbase : Tendsto (fun i => (Γ i ℓ).proj) atTop (𝓝 (G.geodesicFlow v ℓ).proj) :=
     ((FiberBundle.continuous_proj E (TangentSpace I)).tendsto _).comp (hflow ℓ hℓT)
   have hexpG : G.expMap (⟨v.proj, ℓ • v.snd⟩ : TangentBundle I N) = (G.geodesicFlow v ℓ).proj :=
@@ -538,15 +558,15 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       filter_upwards [hshift.eventually (hdist bR ε hε)] with i hi
       rw [Real.dist_eq, sub_zero, abs_abs]
       have hyb : y (i + i₀) ∈ ball q bR :=
-        ball_subset_ball (by linarith) (hi₀ (i + i₀) (by omega)).2.1
-      exact hi _ (hin (i + i₀) (by omega) ℓ hℓT).2 _ hyb
+        ball_subset_ball hR₀bR (hi₀ (i + i₀) (hshift_le i)).2.1
+      exact hi _ (hin (i + i₀) (hshift_le i) ℓ hℓT).2 _ hyb
     have hℓerr : Tendsto (fun i => |ℓs (i + i₀) - ℓ|) atTop (𝓝 0) := by
       have h := ((hℓlim.comp hshift).sub_const ℓ).abs
       simpa only [Function.comp_apply, sub_self, abs_zero] using h
     have hsum := hℓerr.add herr0
     rw [add_zero] at hsum
     refine squeeze_zero (fun i => dist_nonneg) (fun i => ?_) hsum
-    have hinℓ := hin (i + i₀) (by omega) ℓ hℓT
+    have hinℓ := hin (i + i₀) (hshift_le i) ℓ hℓT
     have hja : j (i + i₀) (Γ i ℓ).proj = (V (i + i₀) ℓ).proj :=
       (j (i + i₀)).right_inv hinℓ.1
     have hjy : j (i + i₀) (y (i + i₀)) = (V (i + i₀) (ℓs (i + i₀))).proj := (hVend _).symm
@@ -556,12 +576,12 @@ theorem finite_inverseLift_endpoint [∀ i, CompleteSpace (M i)] {r : ℕ∞} (h
       have := le_abs_self (dist (Γ i ℓ).proj (y (i + i₀)) -
         dist (j (i + i₀) (Γ i ℓ).proj) (j (i + i₀) (y (i + i₀))))
       rw [abs_sub_comm] at this
-      simp only [herr]
-      linarith
+      dsimp only [err]
+      linarith only [this]
     rw [hja, hjy] at hle
     rw [dist_comm]
     simp only [Function.comp_apply]
-    linarith
+    exact hle.trans (add_le_add hL le_rfl)
   rw [hexpG]
   exact tendsto_nhds_unique hbase hgoal
 

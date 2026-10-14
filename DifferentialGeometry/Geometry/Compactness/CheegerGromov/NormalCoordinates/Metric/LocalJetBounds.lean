@@ -842,14 +842,32 @@ theorem intrinsic_jacobi_jets_le_local
   let _ : CompleteSpace P.M :=
     MetricComplete.complete (I := I) P hcomplete
   let _ : ConnectedSpace P.M := hconn
-  let hEnorm : Geometry.Riemannian.IsMetricNorm
+  have hEnorm : Geometry.Riemannian.IsMetricNorm
       (I := I) (M := P.M) P.metric := by
     intro x v
     with_unfolding_all
       exact
         Geometry.Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm
           (I := I) P.metric x v
-  dsimp only
+  have hzero (x : P.M) :
+      Real.sqrt (P.metric.inner x (0 : TangentSpace I x) 0) = 0 :=
+    (congrArg Real.sqrt (map_zero (P.metric.inner x 0))).trans Real.sqrt_zero
+  let leafNorm : E -> E -> IntrinsicJacobiJetAtom -> Real -> Real -> Real :=
+    fun a b atom r t =>
+      Real.sqrt
+        (P.metric.inner
+          (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
+          (atom.eval (I := I) P.metric hEnorm p u a b (r, t))
+          (atom.eval (I := I) P.metric hEnorm p u a b (r, t)))
+  change Real.sqrt (P.metric.inner p u u) + R * D <= U ->
+    forall n (a b : E),
+      Real.sqrt (P.metric.inner p a a) <= D ->
+      Real.sqrt (P.metric.inner p b b) <= D ->
+      forall r, |r| <= R ->
+        (forall k, k <= n -> forall t, t ∈ Icc (0 : Real) 1 ->
+          leafNorm a b (.bJet k) r t <= jacobiJetBound hbnd.C U D n) ∧
+        (forall k, k <= n -> forall t, t ∈ Icc (0 : Real) 1 ->
+          leafNorm a b (.bTime k) r t <= jacobiJetBound hbnd.C U D n)
   intro hu n
   induction n with
   | zero =>
@@ -876,9 +894,7 @@ theorem intrinsic_jacobi_jets_le_local
                   (I := I) P.metric hEnorm p u a b 0 (r, t))
                 (intrinsicJetResidual
                   (I := I) P.metric hEnorm p u a b 0 (r, t))) <= 0
-            rw [intrinsicJetResidual_zero (I := I) P.metric hEnorm p u a b r t]
-            simpa only [map_zero, Real.sqrt_zero] using
-              (le_refl (0 : Real)))
+            rw [intrinsicJetResidual_zero (I := I) P.metric hEnorm p u a b r t, hzero])
           (by
             change Real.sqrt
               (P.metric.inner
@@ -887,8 +903,8 @@ theorem intrinsic_jacobi_jets_le_local
                   (I := I) P.metric hEnorm p u a b (r, 0))
                 ((IntrinsicJacobiJetAtom.bJet 0).eval
                   (I := I) P.metric hEnorm p u a b (r, 0))) <= D
-            rw [IntrinsicJacobiJetAtom.b_jet_time_zero]
-            simpa only [map_zero, Real.sqrt_zero] using hD)
+            rw [IntrinsicJacobiJetAtom.b_jet_time_zero, hzero]
+            exact hD)
           (by
             change Real.sqrt
               (P.metric.inner
@@ -906,66 +922,26 @@ theorem intrinsic_jacobi_jets_le_local
             rw [intrinsicGeodesic_zero
               (I := I) P.metric hEnorm p u0]
             exact hb)
-      have hrate : 0 <= jacobiJetGrowthRate hbnd.C U := (jacobi_jet_growth_rate_pos hbnd.C U).le
+      have hrate : 0 <= jacobiJetGrowthRate hbnd.C U :=
+        (jacobi_jet_growth_rate_pos hbnd.C U).le
+      have hpair' :
+          (forall t, t ∈ Icc (0 : Real) 1 ->
+            leafNorm a b (.bJet 0) r t <=
+              gronwallBound D (jacobiJetGrowthRate hbnd.C U) 0 t) ∧
+          (forall t, t ∈ Icc (0 : Real) 1 ->
+            leafNorm a b (.bTime 0) r t <=
+              gronwallBound D (jacobiJetGrowthRate hbnd.C U) 0 t) := hpair
       constructor
-      · intro k hk
+      · intro k hk t ht
         have hk0 : k = 0 := Nat.eq_zero_of_le_zero hk
         subst k
-        intro t ht
-        calc
-          Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                ((IntrinsicJacobiJetAtom.bJet 0).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))
-                ((IntrinsicJacobiJetAtom.bJet 0).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))) <=
-              gronwallBound D (jacobiJetGrowthRate hbnd.C U) 0 t := by
-            change Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                (intrinsicLaunchJet
-                  (I := I) P.metric hEnorm p u a b 0 (r, t))
-                (intrinsicLaunchJet
-                  (I := I) P.metric hEnorm p u a b 0 (r, t))) <=
-                gronwallBound D (jacobiJetGrowthRate hbnd.C U) 0 t
-            simpa only [jacobiJetGrowthRate] using hpair.1 t ht
-          _ <= gronwallBound D (jacobiJetGrowthRate hbnd.C U) 0 1 :=
-            gronwallBound_mono hD (by norm_num) hrate ht.2
-          _ = jacobiJetBound hbnd.C U D 0 := rfl
-      · intro k hk
+        exact (hpair'.1 t ht).trans
+          (gronwallBound_mono hD (by norm_num) hrate ht.2)
+      · intro k hk t ht
         have hk0 : k = 0 := Nat.eq_zero_of_le_zero hk
         subst k
-        intro t ht
-        calc
-          Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                ((IntrinsicJacobiJetAtom.bTime 0).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))
-                ((IntrinsicJacobiJetAtom.bTime 0).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))) <=
-              gronwallBound D (jacobiJetGrowthRate hbnd.C U) 0 t := by
-            change Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                (Geometry.Riemannian.Variation.covSnd
-                  (I := I) P.metric
-                  (fun s t => intrinsicLaunch3
-                    (I := I) P.metric hEnorm p u a b ((s, 0), t))
-                  (fun s t => intrinsicLaunchJet
-                    (I := I) P.metric hEnorm p u a b 0 (s, t)) r t)
-                (Geometry.Riemannian.Variation.covSnd
-                  (I := I) P.metric
-                  (fun s t => intrinsicLaunch3
-                    (I := I) P.metric hEnorm p u a b ((s, 0), t))
-                  (fun s t => intrinsicLaunchJet
-                    (I := I) P.metric hEnorm p u a b 0 (s, t)) r t)) <=
-                gronwallBound D (jacobiJetGrowthRate hbnd.C U) 0 t
-            simpa only [jacobiJetGrowthRate] using hpair.2 t ht
-          _ <= gronwallBound D (jacobiJetGrowthRate hbnd.C U) 0 1 :=
-            gronwallBound_mono hD (by norm_num) hrate ht.2
-          _ = jacobiJetBound hbnd.C U D 0 := rfl
+        exact (hpair'.2 t ht).trans
+          (gronwallBound_mono hD (by norm_num) hrate ht.2)
   | succ n ih =>
       intro a b ha hb r hr
       have hU : 0 <= U := by
@@ -1068,21 +1044,20 @@ theorem intrinsic_jacobi_jets_le_local
                 simp only [u0, zero_smul, add_zero]]
               exact hspeed
           | pathDt =>
-              rw [IntrinsicJacobiJetAtom.path_dt_zero]
-              simpa only [jacobiJetAtomBound, map_zero, Real.sqrt_zero] using
-                (le_refl (0 : Real))
+              rw [IntrinsicJacobiJetAtom.path_dt_zero, hzero]
+              exact le_rfl
           | aJet k =>
               rw [IntrinsicJacobiJetAtom.a_jet_eq_self]
               rw [hbaseSelf]
-              simpa only [jacobiJetAtomBound] using hself.1 k hatom t ⟨ht.1, ht.2.le⟩
+              exact hself.1 k hatom t ⟨ht.1, ht.2.le⟩
           | aTime k =>
               rw [IntrinsicJacobiJetAtom.a_time_eq_self]
               rw [hbaseSelf]
-              simpa only [jacobiJetAtomBound] using hself.2 k hatom t ⟨ht.1, ht.2.le⟩
+              exact hself.2 k hatom t ⟨ht.1, ht.2.le⟩
           | bJet k =>
-              simpa only [jacobiJetAtomBound] using hprev.1 k hatom t ⟨ht.1, ht.2.le⟩
+              exact hprev.1 k hatom t ⟨ht.1, ht.2.le⟩
           | bTime k =>
-              simpa only [jacobiJetAtomBound] using hprev.2 k hatom t ⟨ht.1, ht.2.le⟩
+              exact hprev.2 k hatom t ⟨ht.1, ht.2.le⟩
         · exact intrinsic_jacobi_residual_term_all_atoms n
       have hpair :=
         intrinsic_jacobi_jet_pair_le_of_local (I := I) P hcomplete hconn p
@@ -1098,9 +1073,7 @@ theorem intrinsic_jacobi_jets_le_local
                   (I := I) P.metric hEnorm p u a b (r, 0))
                 ((IntrinsicJacobiJetAtom.bJet (n + 1)).eval
                   (I := I) P.metric hEnorm p u a b (r, 0))) <= 0
-            rw [IntrinsicJacobiJetAtom.b_jet_time_zero]
-            simpa only [map_zero, Real.sqrt_zero] using
-              (le_refl (0 : Real)))
+            rw [IntrinsicJacobiJetAtom.b_jet_time_zero, hzero])
           (by
             change Real.sqrt
               (P.metric.inner
@@ -1109,99 +1082,35 @@ theorem intrinsic_jacobi_jets_le_local
                   (I := I) P.metric hEnorm p u a b (r, 0))
                 ((IntrinsicJacobiJetAtom.bTime (n + 1)).eval
                   (I := I) P.metric hEnorm p u a b (r, 0))) <= 0
-            rw [IntrinsicJacobiJetAtom.b_time_succ_time_zero]
-            simpa only [map_zero, Real.sqrt_zero] using
-              (le_refl (0 : Real)))
-      have hrate : 0 <= jacobiJetGrowthRate hbnd.C U := (jacobi_jet_growth_rate_pos hbnd.C U).le
-      have hnewPos : forall t, t ∈ Icc (0 : Real) 1 ->
-          Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                ((IntrinsicJacobiJetAtom.bJet (n + 1)).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))
-                ((IntrinsicJacobiJetAtom.bJet (n + 1)).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))) <=
-            jacobiJetBound hbnd.C U D (n + 1) := by
-        intro t ht
-        calc
-          Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                ((IntrinsicJacobiJetAtom.bJet (n + 1)).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))
-                ((IntrinsicJacobiJetAtom.bJet (n + 1)).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))) <=
+            rw [IntrinsicJacobiJetAtom.b_time_succ_time_zero, hzero])
+      have hrate : 0 <= jacobiJetGrowthRate hbnd.C U :=
+        (jacobi_jet_growth_rate_pos hbnd.C U).le
+      have hpair' :
+          (forall t, t ∈ Icc (0 : Real) 1 ->
+            leafNorm a b (.bJet (n + 1)) r t <=
               gronwallBound 0 (jacobiJetGrowthRate hbnd.C U)
-                (jacobiJetForcingBound hbnd.C U (jacobiJetBound hbnd.C U D n) n) t := by
-            change Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                (intrinsicLaunchJet
-                  (I := I) P.metric hEnorm p u a b (n + 1) (r, t))
-                (intrinsicLaunchJet
-                  (I := I) P.metric hEnorm p u a b (n + 1) (r, t))) <=
-                gronwallBound 0 (jacobiJetGrowthRate hbnd.C U)
-                  (jacobiJetForcingBound hbnd.C U (jacobiJetBound hbnd.C U D n) n) t
-            simpa only [jacobiJetGrowthRate] using hpair.1 t ht
-          _ <= gronwallBound 0 (jacobiJetGrowthRate hbnd.C U)
-              (jacobiJetForcingBound hbnd.C U (jacobiJetBound hbnd.C U D n) n) 1 :=
-            gronwallBound_mono (by norm_num) heps hrate ht.2
-          _ <= jacobiJetBound hbnd.C U D (n + 1) :=
-            jacobi_jet_bound_step_le hbnd.C U D n
-      have hnewTime : forall t, t ∈ Icc (0 : Real) 1 ->
-          Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                ((IntrinsicJacobiJetAtom.bTime (n + 1)).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))
-                ((IntrinsicJacobiJetAtom.bTime (n + 1)).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))) <=
-            jacobiJetBound hbnd.C U D (n + 1) := by
-        intro t ht
-        calc
-          Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                ((IntrinsicJacobiJetAtom.bTime (n + 1)).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))
-                ((IntrinsicJacobiJetAtom.bTime (n + 1)).eval
-                  (I := I) P.metric hEnorm p u a b (r, t))) <=
+                (jacobiJetForcingBound hbnd.C U (jacobiJetBound hbnd.C U D n) n) t) ∧
+          (forall t, t ∈ Icc (0 : Real) 1 ->
+            leafNorm a b (.bTime (n + 1)) r t <=
               gronwallBound 0 (jacobiJetGrowthRate hbnd.C U)
-                (jacobiJetForcingBound hbnd.C U (jacobiJetBound hbnd.C U D n) n) t := by
-            change Real.sqrt
-              (P.metric.inner
-                (intrinsicLaunch3 (I := I) P.metric hEnorm p u a b ((r, 0), t))
-                (Geometry.Riemannian.Variation.covSnd
-                  (I := I) P.metric
-                  (fun s t => intrinsicLaunch3
-                    (I := I) P.metric hEnorm p u a b ((s, 0), t))
-                  (fun s t => intrinsicLaunchJet
-                    (I := I) P.metric hEnorm p u a b (n + 1) (s, t)) r t)
-                (Geometry.Riemannian.Variation.covSnd
-                  (I := I) P.metric
-                  (fun s t => intrinsicLaunch3
-                    (I := I) P.metric hEnorm p u a b ((s, 0), t))
-                  (fun s t => intrinsicLaunchJet
-                    (I := I) P.metric hEnorm p u a b (n + 1) (s, t)) r t)) <=
-                gronwallBound 0 (jacobiJetGrowthRate hbnd.C U)
-                  (jacobiJetForcingBound hbnd.C U (jacobiJetBound hbnd.C U D n) n) t
-            simpa only [jacobiJetGrowthRate] using hpair.2 t ht
-          _ <= gronwallBound 0 (jacobiJetGrowthRate hbnd.C U)
-              (jacobiJetForcingBound hbnd.C U (jacobiJetBound hbnd.C U D n) n) 1 :=
-            gronwallBound_mono (by norm_num) heps hrate ht.2
-          _ <= jacobiJetBound hbnd.C U D (n + 1) :=
-            jacobi_jet_bound_step_le hbnd.C U D n
+                (jacobiJetForcingBound hbnd.C U (jacobiJetBound hbnd.C U D n) n) t) := hpair
+      have hstep (t : Real) (ht : t ∈ Icc (0 : Real) 1) :
+          gronwallBound 0 (jacobiJetGrowthRate hbnd.C U)
+              (jacobiJetForcingBound hbnd.C U (jacobiJetBound hbnd.C U D n) n) t <=
+            jacobiJetBound hbnd.C U D (n + 1) :=
+        (gronwallBound_mono (by norm_num) heps hrate ht.2).trans
+          (jacobi_jet_bound_step_le hbnd.C U D n)
       constructor
       · intro k hk t ht
         rcases Nat.lt_or_eq_of_le hk with hklt | rfl
         · exact (hprev.1 k (Nat.lt_succ_iff.mp hklt) t ht).trans
             (jacobi_jet_bound_le_succ hbnd.C U D n)
-        · exact hnewPos t ht
+        · exact (hpair'.1 t ht).trans (hstep t ht)
       · intro k hk t ht
         rcases Nat.lt_or_eq_of_le hk with hklt | rfl
         · exact (hprev.2 k (Nat.lt_succ_iff.mp hklt) t ht).trans
             (jacobi_jet_bound_le_succ hbnd.C U D n)
-        · exact hnewTime t ht
+        · exact (hpair'.2 t ht).trans (hstep t ht)
 
 def CurvatureJetTerm.curvOrderAtMost (N : Nat) : CurvatureJetTerm → Prop
   | .zero => True

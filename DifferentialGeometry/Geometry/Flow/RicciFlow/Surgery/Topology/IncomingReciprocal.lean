@@ -140,11 +140,23 @@ theorem exists_nhds_scalar_lower_bound_of_not_mem_terminalRegularRegion
   have hB : 0 < B := hq.trans_le (le_max_left _ _)
   have hlim : Tendsto (fun t : ℝ => 5 * C * (s - t)) (𝓝[<] s) (𝓝 0) := by
     have hi : Tendsto (fun t : ℝ => t) (𝓝[<] s) (𝓝 s) := tendsto_id'.mpr nhdsWithin_le_nhds
-    simpa using ((tendsto_const_nhds (x := s)).sub hi).const_mul (5 * (C : ℝ))
+    simpa only [sub_self, mul_zero] using
+      ((tendsto_const_nhds (x := s)).sub hi).const_mul (5 * (C : ℝ))
   obtain ⟨d, hd, hwindow⟩ := (mem_nhdsLT_iff_exists_mem_Ico_Ioo_subset G.lt).mp
     (hlim.eventually (Iio_mem_nhds (inv_pos.mpr hB)))
   let t₀ := (d + s) / 2
-  have ht₀ : t₀ ∈ Ioo d s := ⟨by dsimp [t₀]; linarith [hd.2], by dsimp [t₀]; linarith [hd.2]⟩
+  have ht₀ : t₀ ∈ Ioo d s := by
+    constructor
+    · change d < (d + s) / 2
+      apply (lt_div_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)).mpr
+      calc
+        d * 2 = d + d := mul_two d
+        _ < d + s := add_lt_add_of_le_of_lt le_rfl hd.2
+    · change (d + s) / 2 < s
+      apply (div_lt_iff₀ (show (0 : ℝ) < 2 from zero_lt_two)).mpr
+      calc
+        d + s < s + s := add_lt_add_of_lt_of_le hd.2 le_rfl
+        _ = s * 2 := (mul_two s).symm
   have ht₀a : t₀ ∈ Ioo a s := ⟨hd.1.trans_lt ht₀.1, ht₀.2⟩
   let U : Set P.Carrier := {y | (max q (G.flow.scalar t₀ y))⁻¹ < B⁻¹ - C * (s - t₀)}
   have hcont : Continuous (fun y : P.Carrier => (max q (G.flow.scalar t₀ y))⁻¹) := by
@@ -155,18 +167,28 @@ theorem exists_nhds_scalar_lower_bound_of_not_mem_terminalRegularRegion
     have hrec := G.inv_max_scalar_le_of_not_mem_terminalRegularRegion hq hbound hPhi hpinch hx ht₀a
     have hs₀ : 5 * C * (s - t₀) < B⁻¹ := hwindow ht₀
     change (max q (G.flow.scalar t₀ x))⁻¹ < B⁻¹ - C * (s - t₀)
-    nlinarith
+    apply (lt_sub_iff_add_lt).mpr
+    calc
+      (max q (G.flow.scalar t₀ x))⁻¹ + C * (s - t₀)
+          ≤ 4 * C * (s - t₀) + C * (s - t₀) := add_le_add hrec le_rfl
+      _ = 5 * C * (s - t₀) := by ring
+      _ < B⁻¹ := hs₀
   refine ⟨U, isOpen_lt hcont continuous_const, hxU, t₀, ⟨ht₀a.1.le, ht₀a.2⟩, ?_⟩
   intro t ht y hy
   have hta : t ∈ Ioo a s := ⟨ht₀a.1.trans ht.1, ht.2⟩
   have h := (G.lipschitzOnWith_inv_max_scalar hq hbound y).dist_le_mul t hta t₀ ht₀a
   rw [Real.dist_eq, Real.dist_eq, abs_of_pos (sub_pos.mpr ht.1)] at h
   have htime : C * (t - t₀) ≤ C * (s - t₀) :=
-    mul_le_mul_of_nonneg_left (by linarith [ht.2]) C.coe_nonneg
+    mul_le_mul_of_nonneg_left (sub_le_sub_right ht.2.le t₀) C.coe_nonneg
   have hrec : (max q (G.flow.scalar t y))⁻¹ < B⁻¹ := by
     change (max q (G.flow.scalar t₀ y))⁻¹ < B⁻¹ - C * (s - t₀) at hy
     have hh := le_abs_self ((max q (G.flow.scalar t y))⁻¹ - (max q (G.flow.scalar t₀ y))⁻¹)
-    linarith
+    calc
+      (max q (G.flow.scalar t y))⁻¹
+          ≤ C * (s - t₀) + (max q (G.flow.scalar t₀ y))⁻¹ :=
+        (sub_le_iff_le_add).mp (hh.trans (h.trans htime))
+      _ = (max q (G.flow.scalar t₀ y))⁻¹ + C * (s - t₀) := add_comm _ _
+      _ < B⁻¹ := (lt_sub_iff_add_lt).mp hy
   have hmax : B < max q (G.flow.scalar t y) :=
     (inv_lt_inv₀ (hq.trans_le (le_max_left _ _)) hB).mp hrec
   rcases lt_max_iff.mp hmax with hq' | hR

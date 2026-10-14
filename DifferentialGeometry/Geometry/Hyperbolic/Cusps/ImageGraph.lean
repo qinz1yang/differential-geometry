@@ -1730,9 +1730,7 @@ theorem exists_axial_image_graph_of_metric_approximation
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_curvature_neg) g
-  let ĝ := UniversalCover.liftedMetric (I := I) gN
-  let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
+  intro gN ĝ hĝ
   let _ : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (I := I) (M := UniversalCover M) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover M) := Manifold.metrizableSpace I (UniversalCover M)
@@ -1744,18 +1742,11 @@ theorem exists_axial_image_graph_of_metric_approximation
   let _ : PseudoEMetricSpace (UniversalCover M) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
-  dsimp only
   intro i
   let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   let _ : T3Space M := inferInstance
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
-  intro r D ξ
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) quarter_curvature_neg x₀ hsec i
-  let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρ
-  let hΓ : IsDiscrete (SetLike.coe σ.range) :=
-    (exists_normalizedUniversalCoverThinRegionCharts g hg (-1 / 4) quarter_curvature_neg x₀ hsec i).choose
-  let P := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σ.range (Set.singleton ξ.val)
+  intro pH ρ σ r D ξ hΓ P
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) σ.range
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) P
   let : DiscreteTopology σ.range := isDiscrete_iff_discreteTopology.mp hΓ
@@ -1769,22 +1760,16 @@ theorem exists_axial_image_graph_of_metric_approximation
     ⟨fun a => HyperbolicAction.contMDiff_po_smul 2 ∞ (a : PO 3 1)⟩
   let : ProperlyDiscontinuousSMul σ.range H₃ :=
     OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) σ.range hΓ
-  let S := (Quotient.mk (MulAction.orbitRel P H₃)) '' Busemann.horosphere ξ.val (D.level ξ)
+  intro S
   let : ChartedSpace (Fin 2 → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
-  intro d hd
-  let β : S → M := fun s => normalizedUniversalCoverCuspCylinderMap
-    g hg (-1 / 4) quarter_curvature_neg x₀ hsec i D ξ (s, ⟨d, hd.le⟩)
-  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_curvature_neg x₀ hsec i
-  intro B htie hΦ hcollar hdiam
+  intro d hd β B htie hΦ hcollar hdiam
   let _ : Inhabited N := ⟨xTarget⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace N := ChartedSpace.locallyPathConnectedSpace H N
   let _ : SemilocallySimplyConnectedSpace N := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology N := ChartedSpace.secondCountable_of_sigmaCompact H N
-  let gNTarget := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_curvature_neg) gTarget
-  let ĝTarget := UniversalCover.liftedMetric (I := I) gNTarget
-  let hĝTarget : RiemannianMetricComplete ĝTarget := UniversalCover.liftedMetric_complete gNTarget (hgTarget.scaleMetric _ _)
+  intro gNTarget ĝTarget hĝTarget
   let _ : IsManifold I 1 (UniversalCover N) :=
     IsManifold.of_le (I := I) (M := UniversalCover N) (n := ∞) (by decide)
   let _ : TopologicalSpace.MetrizableSpace (UniversalCover N) := Manifold.metrizableSpace I (UniversalCover N)
@@ -1796,13 +1781,7 @@ theorem exists_axial_image_graph_of_metric_approximation
   let _ : PseudoEMetricSpace (UniversalCover N) :=
     (EMetricSpace.ofRiemannianMetric I (UniversalCover N)).toPseudoEMetricSpace
   let _ : CompleteSpace (UniversalCover N) := hĝTarget.complete
-  intro iTarget ξTarget ηTarget hneTarget rTarget
-  let ρTarget := normalizedUniversalCoverDeckRepresentation gTarget hgTarget (-1 / 4) quarter_curvature_neg xTarget hsecTarget iTarget
-  let σTarget := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
-    (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* PO 3 1).comp ρTarget
-  let hΓTarget : IsDiscrete (SetLike.coe σTarget.range) :=
-    (exists_normalizedUniversalCoverThinRegionCharts gTarget hgTarget (-1 / 4) quarter_curvature_neg xTarget hsecTarget iTarget).choose
-  let PTarget := CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) σTarget.range ({ξTarget, ηTarget})
+  intro iTarget ρTarget σTarget ξTarget ηTarget hneTarget rTarget hΓTarget PTarget
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) σTarget.range
   let := EquivariantMap.subAction (Nat.le_add_left 1 2) PTarget
   let : DiscreteTopology σTarget.range := isDiscrete_iff_discreteTopology.mp hΓTarget
@@ -1818,13 +1797,9 @@ theorem exists_axial_image_graph_of_metric_approximation
     OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) σTarget.range hΓTarget
   let : DiscreteTopology PTarget := isDiscrete_iff_discreteTopology.mp
     (hΓTarget.mono (show PTarget ≤ σTarget.range from inf_le_left))
-  let hpairTarget := OrbifoldThinRegions.end_stabilizer_preserves_pair 2 σTarget.range ξTarget ηTarget
-  let T := {q : MulAction.orbitRel.Quotient PTarget H₃ //
-    AxisGeometry.quotientAxisDistance 2 PTarget ξTarget ηTarget hneTarget hpairTarget q = Real.arsinh 1}
+  intro hpairTarget T
   let : ChartedSpace (Fin 2 → ℝ) T := AxisGeometry.axisSectionChartedSpace 2 PTarget ξTarget ηTarget hneTarget hpairTarget
-  let pHTarget := normalizedUniversalCoverProjection gTarget hgTarget (-1 / 4) quarter_curvature_neg xTarget hsecTarget iTarget
-  let eTarget := normalizedUniversalCoverProjectiveQuotientHomeomorph gTarget hgTarget (-1 / 4) quarter_curvature_neg xTarget hsecTarget iTarget
-  intro hball hoff
+  intro pHTarget eTarget hball hoff
   let _ : ProperlyDiscontinuousSMul PTarget H₃ :=
     OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) PTarget
       (hΓTarget.mono (show PTarget ≤ σTarget.range from inf_le_left))

@@ -150,8 +150,8 @@ theorem circleTotal_comm_OCL
       Diffeomorph.opensTop_OCL (I := 𝓡 2)
         (N := (S.closedStagesAt_OCL B hT hεr A zero).A.circle.Base)
         ((S.closedStagesAt_OCL B hT hεr A zero).A.circle.restrictProj
-        (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen x) :=
-  Subtype.ext (Subtype.ext rfl)
+        (S.closedStagesAt_OCL B hT hεr A zero).cut.circleBaseOpen x) := by
+  rfl
 
 /-- **The circle facts at `D_R` from FDC03's saturation alone**: the local trivializations are
 S-EDP-FDC2's `circleProj_trivial_EFE` pulled back along `M.ψ` (`trivPullback_OCL`); `proper` and

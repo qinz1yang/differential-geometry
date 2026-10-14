@@ -321,8 +321,8 @@ theorem lc88_boundary_packets_BFR_BCG5
   refine ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax => ?_⟩
   have hV0 : 0 ≤ V := hT.le.trans t16.1
   have hw' : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (lpa01_volume_bounds_BDRY5 hΛ hw hwc).1
-  have hβsq : 0 < β 1 ^ 2 / 1000 := by positivity
-  have hβd2 : 0 < βd ^ 2 / 1000 := by positivity
+  have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) (by norm_num)
+  have hβd2 : 0 < βd ^ 2 / 1000 := div_pos (pow_pos hβd 2) (by norm_num)
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   -- `filter_upwards` would `dsimp` the (large) goal: combine the tail facts by hand instead
   have hev := (t17.2.2 Lmax hLmax).and ((hnR.eventually_ge_atTop 7).and
@@ -333,9 +333,9 @@ theorem lc88_boundary_packets_BFR_BCG5
     (hnR.eventually_ge_atTop (6408 / 16)))))))
   refine hev.mono fun n hn => ?_
   have hn7 := hn.2.1
-  have hn1 : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ n by linarith only [hn7])
-  have hn0 : (0 : ℝ) < n := by linarith only [hn7]
-  have hn3 : (3 : ℝ) ≤ n := by linarith only [hn7]
+  have hn1 : 1 ≤ n := by exact_mod_cast ((by norm_num : (1 : ℝ) ≤ 7).trans hn7)
+  have hn0 : (0 : ℝ) < n := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 7) hn7
+  have hn3 : (3 : ℝ) ≤ n := (by norm_num : (3 : ℝ) ≤ 7).trans hn7
   have hK2 : 2 ≤ K := le_trans (by norm_num) hK
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
   have hδβ : boundaryCounterexampleRatio δ₀ n ≤ β 1 ^ 2 / 1000 :=
@@ -348,7 +348,7 @@ theorem lc88_boundary_packets_BFR_BCG5
     boundaryCounterexampleRatio_le_of_BDRY5 δ₀ (by norm_num) hn1 (by linarith only [hn.2.2.2.2.2.2])
   have h100 : boundaryCounterexampleRatio δ₀ n ≤ 1 / 100 :=
     boundaryCounterexampleRatio_le_of_BDRY5 δ₀ (by norm_num) hn1 (by linarith only [hn7])
-  have h300 : 300 * V < n := by linarith only [hn.2.2.2.1]
+  have h300 : 300 * V < n := (lt_add_one (300 * V)).trans_le hn.2.2.2.1
   have hratio0 : 0 ≤ boundaryCounterexampleRatio δ₀ n :=
     (boundaryCounterexampleRatio_pos hδ₀ hn1).le
   have hnw' : (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (inv_le_comm₀ hn0 hw').mpr hn.2.2.1
@@ -381,8 +381,7 @@ theorem lc88_boundary_packets_BFR_BCG5
   -- the collar smallness for `P`
   have hcolP : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by
-    rw [hP]
-    exact hcol
+    exact hP.symm ▸ hcol
   have hsmall : ∀ (i : Fin P.cusp.count), ∀ q ∈ cuspDomain, q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / (2000 * (1 + 0)) := by
     intro i q _ hq
@@ -394,9 +393,14 @@ theorem lc88_boundary_packets_BFR_BCG5
         w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
       ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
         ρ ((P.cusp.collar i).toFun q) < r := by
-    rw [hP]
-    intro r hr hcond i q hq
-    exact (B n).lt_of_le_two_mul_firstVolumeScale h100 hw' hr hcond (fun p => (hlc p).2.le) i hq
+    have hcertB : ∀ r : ℝ, 0 < r →
+        1000 * boundaryCounterexampleRatio δ₀ n ^ 2 <
+          w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (r / 4) ^ 2 →
+        ∀ (i : Fin (B n).count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
+          ρ (((B n).collar i).toFun q) < r := by
+      intro r hr hcond i q hq
+      exact (B n).lt_of_le_two_mul_firstVolumeScale h100 hw' hr hcond (fun p => (hlc p).2.le) i hq
+    exact hP.symm ▸ hcertB
   let instM_BDRY5 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ
   let _ := F.instMetricN
   let _ := F.instChartedN
@@ -432,7 +436,9 @@ theorem lc88_boundary_packets_BFR_BCG5
     have hz96 : q₀.2.val 0 ≤ 96 := by
       have h := abs_lt.mp (P.height_contract i q₀ hq₀ hz2 hz98).1
       linarith only [h.1, h95, h1000]
-    have hrL : 0 < βd ^ 3 / (2000 * (1 + L)) := div_pos (pow_pos hβd 3) (by linarith only [hL])
+    have hrL : 0 < βd ^ 3 / (2000 * (1 + L)) :=
+      div_pos (pow_pos hβd 3)
+        (mul_pos (by norm_num) (add_pos_of_pos_of_nonneg (by norm_num) hL))
     have hρL : ρ ((P.cusp.collar i).toFun q₀) ≤ βd ^ 3 / (2000 * (1 + L)) :=
       (hcert _ hrL hcond i q₀ hz96).le
     exact (P.cusp_splitting_BCUSP1 hK1 h1000 i βd γd L (ρ ((P.cusp.collar i).toFun q₀)) q₀

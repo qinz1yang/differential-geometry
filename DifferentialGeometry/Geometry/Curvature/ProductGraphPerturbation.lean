@@ -335,26 +335,18 @@ theorem exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_product_cha
       metricRm04StandardAt g (f q)
         (mfderiv I I₀ f q u) (mfderiv I I₀ f q v)
         (mfderiv I I₀ f q v) (mfderiv I I₀ f q u) := by
-    have hp := metricRm04Standard_pullbackCross (g.restrictOpen V) Φ (e q)
-      (mfderiv I (J.prod 𝓘(ℝ)) e q u) (mfderiv I (J.prod 𝓘(ℝ)) e q v)
-      (mfderiv I (J.prod 𝓘(ℝ)) e q v) (mfderiv I (J.prod 𝓘(ℝ)) e q u)
-    have hr := metricRm04StandardAt_restrictOpen g V (Φ (e q))
-      (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q u))
-      (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q v))
-      (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q v))
-      (mfderiv (J.prod 𝓘(ℝ)) I₀ Φ (e q) (mfderiv I (J.prod 𝓘(ℝ)) e q u))
+    rw [metricRm04Standard_pullbackCross, hcomp, hcomp, hpoint]
+    let u' : TangentSpace I₀ (fV q) := mfderiv I I₀ f q u
+    let v' : TangentSpace I₀ (fV q) := mfderiv I I₀ f q v
+    have hr := metricRm04StandardAt_restrictOpen g V (fV q) u' v' v' u'
     simp only [mfderiv_subtype_val_apply] at hr
-    have hh := hp.trans hr
-    erw [hcomp, hcomp, hpoint] at hh
-    exact hh
-  obtain ⟨ψ, a, ha, hgraph⟩ :=
-    exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_product
-      h O G e he hdim hdim2 hη hsmallη
-      (fun q m hm => hsmall (fV q) (mem_range_self q) m hm) (by
-        intro q u v
-        rw [hinner, hinner, hinner, hRm]
-        exact hsec q u v)
-  exact ⟨ψ, a, ha, hgraph⟩
+    exact hr
+  exact exists_diffeomorph_graph_of_tangent_sectional_lower_bound_in_open_product
+    h O G e he hdim hdim2 hη hsmallη
+    (fun q m hm => hsmall (fV q) (mem_range_self q) m hm) (by
+      intro q u v
+      rw [hinner, hinner, hinner, hRm]
+      exact hsec q u v)
 
 theorem interior_eq_empty_of_frontier_sectional_lower_bound_in_product_chart
     (f : A → M) (hf : IsSmoothEmbedding I I₀ ∞ f)

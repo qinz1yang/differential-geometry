@@ -309,8 +309,8 @@ theorem tendsto_dist_inverse_rescaled_segment_tail_of_finite_radius_chain
   intro Ψ hbase hstep N U hne
   let := hne
   intro hU hmap hball gamma length start ell hell hstart hsegment hzero hlength htail
+  intro S₀ gInf gRef hg hconnected
   dsimp only
-  intro gInf gRef hg hconnected
   let : ConnectedSpace (chainBallSystem (M := fun n => (X.obj (σ n)).M) (I := I) N U Ψ hU hmap).toSeqSystem.Lim := hconnected
   intro φ hφ hconv
   let Ψtail := fun n => chainComp (Mf := fun n => (X.obj (σ n)).M) (I := I) Ψ (N + n) 1

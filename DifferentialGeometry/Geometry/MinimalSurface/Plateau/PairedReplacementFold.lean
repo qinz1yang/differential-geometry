@@ -506,7 +506,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     hsrc₁ hsrc₂ hinside₁ hinside₂ hboundary
   have hvareaeq : riemannianDiskArea g v = riemannianDiskArea g u := by
     rw [hpatch] at hvarea
-    linarith
+    linarith only [hvarea]
   let c := Complex.diskBoundaryChart p hp
   have hc₀ : (0 : ℂ) ∈ c.source := by
     change (0 : ℂ) ≠ -Complex.I
@@ -520,12 +520,12 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     exact ⟨hz₁, hz₂⟩
   obtain ⟨ε, hε, hεsub⟩ := Metric.mem_nhds_iff.mp hnear
   let R := min R₀ (ε / 4)
-  have hR : 0 < R := lt_min hR₀ (by positivity)
+  have hR : 0 < R := lt_min hR₀ (div_pos hε (by norm_num))
   have hRR₀ : R ≤ R₀ := min_le_left _ _
   have hRε : R ≤ ε / 4 := min_le_right _ _
   have hfsource {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) (2 * R)) :
       c z ∈ f₁.source ∧ c z ∈ f₂.source :=
-    hεsub (Metric.closedBall_subset_ball (by linarith) hz)
+    hεsub (Metric.closedBall_subset_ball (by linarith only [hRε, hε]) hz)
   have hbuffer (z : ℂ) (hz : z ∈ Metric.closedBall (0 : ℂ) (2 * R)) :
       z ∈ c.source ∧ c z ∈ f₁.source ∧ c z ∈ f₂.source ∧
       f₁ (c z) ∈ Metric.ball (0 : ℂ) 1 ∧ f₂ (c z) ∈ Metric.ball (0 : ℂ) 1 := by
@@ -540,7 +540,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
   have heq₁ : EqOn (diskExtension v ∘ f₂ ∘ c) (diskExtension u ∘ f₁ ∘ c)
       (closedHalfDisk 0 R) := by
     intro z hz
-    have hf := hfsource (Metric.closedBall_subset_closedBall (by linarith : R ≤ 2 * R) hz.2)
+    have hf := hfsource (Metric.closedBall_subset_closedBall (by linarith only [hR] : R ≤ 2 * R) hz.2)
     change diskExtension v (f₂ (c z)) = diskExtension u (f₁ (c z))
     rw [← hef₂ hf.2, ← hef₁ hf.1]
     exact heq₁₀ (hsmall hz)
@@ -549,7 +549,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     intro z hz
     have hzbar : conj z ∈ Metric.closedBall (0 : ℂ) (2 * R) := by
       simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right, Complex.norm_conj] using
-        Metric.closedBall_subset_closedBall (by linarith : R ≤ 2 * R) hz.2
+        Metric.closedBall_subset_closedBall (by linarith only [hR] : R ≤ 2 * R) hz.2
     have hf := (hfsource hzbar).2
     change diskExtension v (f₂ (c (conj z))) = diskExtension u (f₂ (c (conj z)))
     rw [← hef₂ hf]
@@ -571,7 +571,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     exact mul_le_mul_of_nonneg_left (show ‖z‖ ≤ s by simpa only [Metric.mem_closedBall, dist_zero_right] using hz) ha.le
   have hscaledBuffer {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) 2) :
       a • z ∈ Metric.closedBall (0 : ℂ) (2 * R) :=
-    Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith) (hscale hz)
+    Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith only [hR]) (hscale hz)
   have hbar {s : ℝ} {z : ℂ} (hz : z ∈ Metric.closedBall (0 : ℂ) s) :
       conj z ∈ Metric.closedBall (0 : ℂ) s := by
     simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_zero_right, Complex.norm_conj] using hz
@@ -621,7 +621,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     exact (hef₂ hpf₂).symm
   have hscaledHalf {z : ℂ} (hz : z ∈ closedHalfDisk 0 (1 / 4)) :
       a • z ∈ closedHalfDisk 0 R := by
-    refine ⟨?_, Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith) (hscale hz.2)⟩
+    refine ⟨?_, Metric.closedBall_subset_closedBall (by dsimp only [a]; linarith only [hR]) (hscale hz.2)⟩
     change 0 ≤ (a • z).im
     simpa only [Complex.real_smul, Complex.mul_im, Complex.ofReal_re,
       Complex.ofReal_im, zero_mul, add_zero] using mul_nonneg ha.le (show 0 ≤ z.im from hz.1)
@@ -645,7 +645,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     rw [Complex.conj_ofReal]
     have htB : (t : ℂ) ∈ Metric.closedBall (0 : ℂ) 2 := by
       rw [Metric.mem_closedBall, dist_zero_right, Complex.norm_real, Real.norm_eq_abs, abs_le]
-      constructor <;> linarith [ht.1, ht.2]
+      constructor <;> linarith only [ht.1, ht.2]
     have hf := hfsource (hscaledBuffer htB)
     rw [← hef₁ hf.1, ← hef₂ hf.2]
     apply hboundary
@@ -657,6 +657,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     simp only [Complex.real_smul, Complex.mul_im, Complex.ofReal_re,
       Complex.ofReal_im, zero_mul, mul_zero, add_zero, Complex.neg_im, Complex.I_im] at him
     norm_num at him
+  clear_value ψ₁ ψ₂ χ
   have hpS : p ∈ Metric.sphere (0 : ℂ) 1 := by simpa only [Metric.mem_sphere, dist_zero_right] using hp
   have hquarter : (0 : ℝ) < 1 / 4 := by norm_num
   obtain ⟨_, _, _, _, _, _, hnonzero, _⟩ :=
@@ -747,7 +748,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
   obtain ⟨w, K, hwLip, hwtrace, _, hwarea⟩ :=
     exists_disk_area_lt_of_chart_fold_divergence_neg g v hvLip χ (by simp) hχsrc hχinside
       hvW Φ hΦ hΦzero Y hY hvelocity 0 r
-      (by simp only [Complex.ofReal_zero, norm_zero, zero_add]; linarith)
+      (by simp only [Complex.ofReal_zero, norm_zero, zero_add]; linarith only [hrsmall])
       hfix hΦW (hd₁.mono (hopen.trans hopenClosed)) (hd₂.mono (hopen.trans hopenClosed))
       hi₁ hi₂ hnegative
   have hwJordan : DiskWeakJordanTrace γ w := by

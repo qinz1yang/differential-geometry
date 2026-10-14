@@ -60,16 +60,16 @@ theorem heat_vector_forcing_equation_of_tensorHsInclusion
       (g := g) (r := r) (s := s) hab)
   let J1 : HsPi (b + 1) →L[ℝ] HsPi (a + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-      (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 by linarith))
+      (g := g) (r := r) (s := s) (show a + 1 ≤ b + 1 from _root_.add_le_add hab (le_refl 1)))
   let J2 : HsPi (b + 2) →L[ℝ] HsPi (a + 2) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-      (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 by linarith))
+      (g := g) (r := r) (s := s) (show a + 2 ≤ b + 2 from _root_.add_le_add hab (le_refl 2)))
   let K1h : HsPi (b + 2) →L[ℝ] HsPi (b + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-      (g := g) (r := r) (s := s) (show b + 1 ≤ b + 2 by linarith))
+      (g := g) (r := r) (s := s) (show b + 1 ≤ b + 2 from _root_.add_le_add (le_refl b) (by norm_num : (1 : ℝ) ≤ 2)))
   let K1l : HsPi (a + 2) →L[ℝ] HsPi (a + 1) :=
     ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
-      (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 by linarith))
+      (g := g) (r := r) (s := s) (show a + 1 ≤ a + 2 from _root_.add_le_add (le_refl a) (by norm_num : (1 : ℝ) ≤ 2)))
   have hJ : Function.Injective J0 := by
     intro x y hxy
     apply PiLp.ext

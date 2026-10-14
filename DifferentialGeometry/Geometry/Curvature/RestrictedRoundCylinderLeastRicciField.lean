@@ -35,35 +35,38 @@ theorem exists_smooth_least_ricci_field_on_restricted_roundCylinder
         Real.sqrt (((roundCylinderMetric (E := E) (n := 2)).restrictOpen O).inner x
           (w x - restrictedCylinderAxis O x) (w x - restrictedCylinderAxis O x)) ≤ 92354 * ε := by
   classical
-  let IC := (𝓡 2).prod 𝓘(ℝ)
-  choose a v hv he hmin ha hs hp hd using fun x (hx : x ∈ U) ↦
+  choose a v hdir using fun x (hx : x ∈ U) ↦
     exists_least_ricci_direction_on_restricted_roundCylinder O g x ε hε (hsmall x hx)
   let μ := fun x ↦ if hx : x ∈ U then a x hx else 0
-  let w : ∀ x : O, TangentSpace IC x :=
+  let w : ∀ x : O, TangentSpace ((𝓡 2).prod 𝓘(ℝ)) x :=
     fun x ↦ if hx : x ∈ U then v x hx else 0
-  have hμeq (x) (hx : x ∈ U) : μ x = a x hx := dite_eq_left hx
-  have hweq (x) (hx : x ∈ U) : w x = v x hx := dite_eq_left hx
-  have hlocal (x) (hx : x ∈ U) :
-      ContMDiffAt IC 𝓘(ℝ) ∞ μ x ∧
-      ContMDiffAt IC IC.tangent ∞
-        (fun y ↦ (⟨y, w y⟩ : TangentBundle IC O)) x := by
+  have hμeq (x : O) (hx : x ∈ U) : μ x = a x hx := dite_eq_left hx
+  have hweq (x : O) (hx : x ∈ U) : w x = v x hx := dite_eq_left hx
+  have hlocal (x : O) (hx : x ∈ U) :
+      ContMDiffAt ((𝓡 2).prod 𝓘(ℝ)) 𝓘(ℝ) ∞ μ x ∧
+      ContMDiffAt ((𝓡 2).prod 𝓘(ℝ)) ((𝓡 2).prod 𝓘(ℝ)).tangent ∞
+        (fun y ↦ (⟨y, w y⟩ : TangentBundle ((𝓡 2).prod 𝓘(ℝ)) O)) x := by
     obtain ⟨V, hVo, hxV, hVU, b, z, hb, hz, hprop⟩ :=
       exists_smooth_least_ricci_direction_on_restricted_roundCylinder O g hU ε hε hsmall hx
-    have heq (y) (hy : y ∈ V) : μ y = b y ∧ w y = z y := by
-      have hyU := hVU hy
-      rw [hμeq y hyU, hweq y hyU]
+    have heq (y : O) (hy : y ∈ V) : μ y = b y ∧ w y = z y := by
+      have hyU : y ∈ U := hVU hy
+      obtain ⟨hvn, hve, hvm, _, _, hvp, _⟩ := hdir y hyU
       obtain ⟨hzn, hze, hzm, _, hzs, hzp, _⟩ := hprop y hy
-      exact least_ricci_eigenpair_eq_of_positive_functional g y (mvfderiv IC (fun y : O ↦ (y : Metric.sphere (0 : E) 1 × ℝ).2) y).toLinearMap
-        (a y hyU) (b y) (v y hyU) (z y) (hv y hyU) hzn (he y hyU) hze
-        (hmin y hyU) hzm hzs (hp y hyU) hzp
+      have hpair : a y hyU = b y ∧ v y hyU = z y :=
+        least_ricci_eigenpair_eq_of_positive_functional g y (mvfderiv ((𝓡 2).prod 𝓘(ℝ)) (fun y : O ↦ (y : Metric.sphere (0 : E) 1 × ℝ).2) y).toLinearMap
+        (a y hyU) (b y) (v y hyU) (z y) hvn hzn hve hze
+          hvm hzm hzs hvp hzp
+      exact ⟨(hμeq y hyU).trans hpair.1, (hweq y hyU).trans hpair.2⟩
     refine ⟨?_, ?_⟩
     · exact (hb.congr (fun y hy ↦ (heq y hy).1)).contMDiffAt (hVo.mem_nhds hxV)
-    · exact (hz.congr (fun y hy ↦ by rw [(heq y hy).2])).contMDiffAt (hVo.mem_nhds hxV)
+    · exact (hz.congr (fun y hy ↦ congrArg
+        (fun t : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) y ↦
+          (⟨y, t⟩ : TangentBundle ((𝓡 2).prod 𝓘(ℝ)) O)) (heq y hy).2)).contMDiffAt
+        (hVo.mem_nhds hxV)
   refine ⟨μ, w, (fun x hx ↦ (hlocal x hx).1.contMDiffWithinAt),
     (fun x hx ↦ (hlocal x hx).2.contMDiffWithinAt), ?_⟩
   intro x hx
-  rw [hμeq x hx, hweq x hx]
-  exact ⟨hv x hx, he x hx, hmin x hx, ha x hx, hs x hx, hp x hx, hd x hx⟩
+  simpa only [μ, w, dif_pos hx] using hdir x hx
 
 theorem exists_smooth_least_ricci_field_close_to_gradient_on_restricted_roundCylinder
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

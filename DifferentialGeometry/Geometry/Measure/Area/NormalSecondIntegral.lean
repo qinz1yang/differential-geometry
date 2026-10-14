@@ -79,20 +79,8 @@ theorem SmoothDiskExtension.hasDerivAt_deriv_diskArea_normal_compactSupportFlow
       Integrable J μ ∧ HasDerivAt L 0 0 ∧
         HasDerivAt (deriv L) (∫ q : D, J q ∂μ) 0 := by
   classical
-  dsimp only
-  intro hmean φ hφ hφc X hX hXc hvelocity b hb
-  let gD := g.pullback (fun q : D => U q) hUD hiD
-  let μ := riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := D) gD
+  intro gD μ hmean φ hφ hφc X hX hXc hvelocity b hb J L
   let Φ := Diffeomorph.compactSupportFlow X hX hXc
-  let L : ℝ → ℝ := fun t => riemannianDiskArea g
-    ((⟨Φ t, (Φ t).contMDiff.continuous⟩ : C(M, M)).comp u)
-  let J : D → ℝ := fun q =>
-    let II := secondFundamentalFormAmbientAt gD g (fun p : D => U p) q
-    gD.inner q (gradFun gD φ q) (gradFun gD φ q) +
-      (metricScalarAt gD q / 2 -
-        (metricScalarAt g (U q) +
-          ∑ i : Fin 2, ∑ j : Fin 2,
-            g.inner (U q) (II (b q i) (b q j)) (II (b q i) (b q j))) / 2) * φ q ^ 2
   let A : ∀ x : M, TangentSpace (𝓡 3) x := fun x =>
     (LeviCivita g).toFun X x (X x)
   let T : D → ℝ := fun q => ∑ i : Fin 2,

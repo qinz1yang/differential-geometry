@@ -118,16 +118,13 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_scaleLaplacianFun_le
     (v : TensorHs (I := I) (M := M) g r s (τ + 2)) :
     ‖scaleLaplacianFun (I := I) (M := M) v‖ ≤ ‖v‖ := by
-  have hsq : ‖scaleLaplacianFun (I := I) (M := M) v‖ ^ 2 ≤ ‖v‖ ^ 2 := by
-    rw [TensorHs.norm_sq_eq_tsum (I := I) (M := M),
-      TensorHs.norm_sq_eq_tsum (I := I) (M := M)]
-    refine Summable.tsum_le_tsum (fun i => ?_)
-      ((scaleLaplacianFun (I := I) (M := M) v).weighted_summable)
-      v.weighted_summable
-    rw [scaleLaplacianFun_coeff]
-    exact weightLambdaMulSqLe (I := I) (M := M) v i
-  have h := Real.sqrt_le_sqrt hsq
-  rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at h
+  have hsum := Summable.tsum_le_tsum
+    (fun i => weightLambdaMulSqLe (I := I) (M := M) v i)
+    (scaleLaplacianWeightedSummable (I := I) (M := M) v) v.weighted_summable
+  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp <|
+    (TensorHs.norm_sq_eq_tsum (I := I) (M := M)
+      (scaleLaplacianFun (I := I) (M := M) v)).trans_le
+        (hsum.trans_eq (TensorHs.norm_sq_eq_tsum (I := I) (M := M) v).symm)
 
 def tensorScaleLaplacian (τ : ℝ) :
     TensorHs (I := I) (M := M) g r s (τ + 2) →L[ℝ]

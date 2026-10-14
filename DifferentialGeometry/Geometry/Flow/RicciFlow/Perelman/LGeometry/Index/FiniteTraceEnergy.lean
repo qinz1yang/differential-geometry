@@ -15,6 +15,28 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH
 
+private theorem linearCutoff_hamWeight_div (t a delta h : ℝ)
+    (hdelta : delta ≠ 0) (ht : t ≠ 0) :
+    (((t - a) / delta) / t) ^ 2 * h = (((t - a) / t) ^ 2 * h) / delta ^ 2 := by
+  field_simp [hdelta, ht]
+
+private theorem linearCutoff_trace_energy_normalize (m delta v r energy speedSq : ℝ)
+    (hdelta : delta ≠ 0) (hv : v ≠ 0) :
+    (2 * m * delta - 4 * (v * delta ^ 2 * r) - energy +
+      (delta ^ 2 / v) * ((1 / 2 : ℝ) * speedSq + 2 * v ^ 2 * r)) /
+        (2 * delta ^ 2) =
+      m / delta - v * r - energy / (2 * delta ^ 2) + speedSq / (4 * v) := by
+  field_simp [hdelta, hv] <;> ring
+
+private theorem sum_sub_of_fin_matching {n : ℕ} (f g : Fin (n + 1) → ℝ)
+    (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
+    (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by
+  rw [Finset.sum_sub_distrib, Fin.sum_univ_castSucc f, Fin.sum_univ_succ g]
+  have hmid : (∑ i : Fin n, f i.castSucc) = ∑ i : Fin n, g i.succ :=
+    Finset.sum_congr rfl (fun i _ => hmatch i)
+  rw [hmid]
+  ring
+
 /-- The trace of the linear-cutoff index form along finitely many regularized
 geodesic pieces. Matching scalar curvature and Lagrangian values cancel the
 interior boundary terms; the final velocity is retained. -/
@@ -125,7 +147,7 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
       intro t ht
       have ht0 := hnonzero t (by simpa only [uIcc_of_le (hordered i)] using ht)
       dsimp only [chi]
-      field_simp [hd.ne', ht0]
+      exact linearCutoff_hamWeight_div t a delta _ hd.ne' ht0
     have ht : 4 * delta ^ 2 * J i =
         2 * (Module.finrank ℝ E : ℝ) * (s i.succ - s i.castSucc) -
           4 * (Q i (s i.succ) - Q i (s i.castSucc)) -
@@ -135,6 +157,12 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
       rw [htrace, hHamEq, intervalIntegral.integral_const]
       dsimp only [Q, R, chi]
       simp only [smul_eq_mul]
+      generalize (Module.finrank ℝ E : ℝ) = dimension
+      generalize (S i).scalar (T - (s i.succ) ^ 2) (alpha i (s i.succ)) = scalarRight
+      generalize (S i).scalar (T - (s i.castSucc) ^ 2)
+        (alpha i (s i.castSucc)) = scalarLeft
+      generalize (∫ t in (s i.castSucc)..(s i.succ),
+        ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) = hamEnergy
       field_simp [hd.ne']
       ring
     have he := integral_lHamSq_mul_eq_of_geodesic (S i) (hS i) T (alpha i) (a := a)
@@ -142,15 +170,11 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
     change 4 * (∫ t in (s i.castSucc)..(s i.succ),
       ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) =
         A i - (F i (s i.succ) - F i (s i.castSucc)) at he
-    linarith
+    linarith only [ht, he]
   have telescope (f g : Fin (n + 1) → ℝ)
       (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
       (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by
-    rw [Finset.sum_sub_distrib, Fin.sum_univ_castSucc f, Fin.sum_univ_succ g]
-    have hmid : (∑ i : Fin n, f i.castSucc) = ∑ i : Fin n, g i.succ :=
-      Finset.sum_congr rfl (fun i _ => hmatch i)
-    rw [hmid]
-    ring
+    exact sum_sub_of_fin_matching f g hmatch
   have ht : (∑ i : Fin (n + 1), (s i.succ - s i.castSucc)) = delta := by
     exact telescope (fun i => s i.succ) (fun i => s i.castSucc) (fun _ => rfl)
   have hQ : (∑ i : Fin (n + 1), (Q i (s i.succ) - Q i (s i.castSucc))) =
@@ -193,7 +217,6 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
         (2 * (∑ i : Fin (n + 1), J i)) * (2 * delta ^ 2) =
             4 * delta ^ 2 * (∑ i : Fin (n + 1), J i) := by ring
         _ = _ := hsum
-    _ = _ := by
-      field_simp [hd.ne', hv.ne'] <;> ring
+    _ = _ := linearCutoff_trace_energy_normalize _ delta v _ _ speedSq hd.ne' hv.ne'
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman

@@ -72,9 +72,12 @@ theorem metricTimeDerivWithin_parabolic_of_mapsTo
     have heq := hd.derivWithin hK
     rw [smul_smul] at heq
     exact heq
-  rw [metricTimeDerivWithin, hd', ricciSharp_scaleMetric,
-    covariantEndomorphismAction0S_smul_smul, ← smul_add]
-  rfl
+  have hRicci := ricciSharp_scaleMetric Q hQ (g (t₀ + s / Q)) x
+  have hAction := covariantEndomorphismAction0S_smul_smul
+    (A (t₀ + s / Q)) (ricciSharp (g (t₀ + s / Q)) x) c Q⁻¹
+  unfold metricTimeDerivWithin
+  rw [hd', hRicci, hAction]
+  exact (smul_add (c * Q⁻¹) _ _).symm
 
 theorem metricTimeDerivWithin_parabolic
     (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ} {x : M}

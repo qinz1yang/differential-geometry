@@ -108,7 +108,8 @@ theorem cylinderDeck_translation_total_volume_le
     Psi.toHomeomorph.symm.isClosedEmbedding.sigmaCompactSpace
   let q : SphereTwo × ℝ → M := fun p => UniversalCover.proj (Psi p)
   let U : Set (SphereTwo × ℝ) := univ ×ˢ Ioo (-|c|) |c|
-  let gP := Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi
+  let gP : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (SphereTwo × ℝ) :=
+    Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi
   have hqdeck : ∀ x s, q (A x, s + c) = q (x, s) := by
     intro x s
     change UniversalCover.proj (Psi (A x, s + c)) = UniversalCover.proj (Psi (x, s))
@@ -128,31 +129,35 @@ theorem cylinderDeck_translation_total_volume_le
       ((Psi : SphereTwo × ℝ → UniversalCover M) '' U) = univ := by
     rw [← image_comp]
     exact hqU
-  have hcover := universalCover_volume_image_le g
-    ((Psi : SphereTwo × ℝ → UniversalCover M) '' U) (Psi.toHomeomorph.isOpenMap U hU)
-  rw [himage] at hcover
+  have hcover : riemannianVolumeMeasure (I := I) (M := M) g univ ≤
+      riemannianVolumeMeasure (I := I) (M := UniversalCover M)
+        (UniversalCover.liftedMetric (I := I) g)
+        ((Psi : SphereTwo × ℝ → UniversalCover M) '' U) := by
+    exact himage ▸ universalCover_volume_image_le g
+      ((Psi : SphereTwo × ℝ → UniversalCover M) '' U) (Psi.toHomeomorph.isOpenMap U hU)
   have hPhiMeas : MeasurableEmbedding (Psi : SphereTwo × ℝ → UniversalCover M) :=
     Psi.toHomeomorph.toMeasurableEquiv.measurableEmbedding
-  have hvolume := (volumeMeasurePreserving_pullbackMetricCross
-    (UniversalCover.liftedMetric (I := I) g) Psi).measure_preimage_emb hPhiMeas
-      ((Psi : SphereTwo × ℝ → UniversalCover M) '' U)
-  have hpre : (Psi : SphereTwo × ℝ → UniversalCover M) ⁻¹'
-      ((Psi : SphereTwo × ℝ → UniversalCover M) '' U) = U :=
-    Set.preimage_image_eq U
-      (show Function.Injective (Psi : SphereTwo × ℝ → UniversalCover M) from Psi.injective)
-  rw [hpre] at hvolume
-  have hprod : ∀ (p : SphereTwo × ℝ)
-      (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ, ℝ)) p),
-      gP.inner p v w = h.inner p.1 v.1 w.1 + v.2 * w.2 := by
-    intro p v w
-    change (Diffeomorph.pullbackMetricCross (UniversalCover.liftedMetric (I := I) g) Psi).inner
-      p v w = _
-    rw [Diffeomorph.pullbackMetricCross_inner]
-    exact hproduct p.1 p.2 v.1 w.1 v.2 w.2
+  have hvolume : riemannianVolumeMeasure (I := (𝓡 2).prod 𝓘(ℝ, ℝ))
+      (M := SphereTwo × ℝ) gP U =
+      riemannianVolumeMeasure (I := I) (M := UniversalCover M)
+        (UniversalCover.liftedMetric (I := I) g)
+        ((Psi : SphereTwo × ℝ → UniversalCover M) '' U) := by
+    have hpre : (Psi : SphereTwo × ℝ → UniversalCover M) ⁻¹'
+        ((Psi : SphereTwo × ℝ → UniversalCover M) '' U) = U :=
+      Set.preimage_image_eq U
+        (show Function.Injective (Psi : SphereTwo × ℝ → UniversalCover M) from Psi.injective)
+    exact (congrArg (riemannianVolumeMeasure (I := (𝓡 2).prod 𝓘(ℝ, ℝ))
+      (M := SphereTwo × ℝ) gP) hpre).symm.trans
+        ((volumeMeasurePreserving_pullbackMetricCross
+          (UniversalCover.liftedMetric (I := I) g) Psi).measure_preimage_emb hPhiMeas
+            ((Psi : SphereTwo × ℝ → UniversalCover M) '' U))
   have hprodSeparate : ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
-      gP.inner (x, s) (v, a) (w, b) = h.inner x v w + a * b :=
-    fun x s v w a b => hprod (x, s) (v, a) (w, b)
+      gP.inner (x, s) (v, a) (w, b) = h.inner x v w + a * b := by
+    intro x s v w a b
+    exact (Diffeomorph.pullbackMetricCross_inner
+      (UniversalCover.liftedMetric (I := I) g) Psi (x, s) (v, a) (w, b)).trans
+        (hproduct x s v w a b)
   calc
     riemannianVolumeMeasure (I := I) (M := M) g univ ≤
         riemannianVolumeMeasure (I := I) (M := UniversalCover M)
@@ -162,7 +167,7 @@ theorem cylinderDeck_translation_total_volume_le
         (M := SphereTwo × ℝ) gP U := hvolume.symm
     _ = ENNReal.ofReal (2 * |c|) *
         riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ := by
-      rw [riemannianVolumeMeasure_product_real_of_inner_eq h gP hprodSeparate,
+      simp only [riemannianVolumeMeasure_product_real_of_inner_eq h gP hprodSeparate,
         cylinderSlab_cast_apply
           (@BorelSpace.measurable_eq (SphereTwo × ℝ) _
             (@Prod.instMeasurableSpace SphereTwo ℝ _ _) inferInstance)]

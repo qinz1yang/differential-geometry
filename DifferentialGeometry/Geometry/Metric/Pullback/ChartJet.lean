@@ -43,7 +43,8 @@ theorem trivToE_mfderiv_trivFromE_of_mem_interior
         (mfderiv IN I f p (trivFromE (I := IN) a p v)) =
       fderiv ℝ (fun z : EN => extChartAt I b (f ((extChartAt IN a).symm z)))
         (extChartAt IN a p) v := by
-  have hp' : p ∈ (extChartAt IN a).source := by simpa using hp
+  have hp' : p ∈ (extChartAt IN a).source := by
+    simpa only [extChartAt_source] using hp
   have hz := (extChartAt IN a).map_source hp'
   have hsymm := (extChartAt IN a).left_inv hp'
   have hmem : range IN ∈ 𝓝 (extChartAt IN a p) := mem_interior_iff_mem_nhds.mp hpi

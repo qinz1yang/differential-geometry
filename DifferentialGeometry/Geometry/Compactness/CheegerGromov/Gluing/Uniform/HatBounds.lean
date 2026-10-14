@@ -434,34 +434,22 @@ theorem center_average_uniformly_converges_to_identity_of_hat_cages
     decodedCompPoints (I := I) (X.obj (L.φ n)).metric center B A
   let sourceK : Fin (pb.A r) -> Set (X.obj (L.φ n)).M :=
     fun gamma => NetLimitData.hatSourceCage (I := I) (X := X) hd P L pb r n gamma
-  exact centerAverage.uniformTwoIdDataSelf (I := I)
-    (g := (X.obj (L.φ n)).metric) (join := join)
-    (s := NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n)
-    (USeq := fun _ _ gamma =>
+  have hsubset : forall gamma : Fin (pb.A r),
+      NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ∩
       (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
         (P := P) (L := L) (pb := pb) (r := r) (k := n) (γ := gamma) :
-        Set (X.obj (L.φ n)).M))
-    (μSeq := fun _ _ => mu) (pointsSeq := pointsSeq) (rSeq := radSeq)
-    hcomplete hrad (by simpa [pointsSeq] using hactive_mem)
-    (fun _ _ y hy =>
-      ⟨⟨hmu.nonneg y hy, hmu.pos y hy, hmu.sum_one y hy⟩, hmu.active_mem y hy⟩)
-    (by simpa [pointsSeq] using hstrict)
-    (by
-      simpa [pointsSeq, decodedCompPoints] using
-        NetLimitData.hat_source_points_of_composition (I := I) (X := X) hd P L pb r n center
-          sourceK U V B Binf A Ainf hconn
-          (by simpa [sourceK] using
-            NetLimitData.hatCageCompact (I := I) (X := X) hd P L pb r n)
-          (by simpa [sourceK] using
-            NetLimitData.hatCageSub (I := I) (X := X) hd P L pb r n)
-          (by
-            intro gamma
-            simpa [sourceK] using
-              NetLimitData.hat_source_cage_subset_normalChartAt_source_of_radius (I := I) (X := X) hd P L pb r n
-                center gamma (hcenter gamma) (hR gamma))
-          hVopen hB hA hBcont hAcont hid
-          (by simpa [sourceK] using hKU)
-          (by simpa [sourceK] using hKV))
+        Set (X.obj (L.φ n)).M) ⊆ sourceK gamma :=
+    NetLimitData.hatCageSub (I := I) (X := X) hd P L pb r n
+  exact center_average_uniformly_converges_to_identity_of_support_cages
+    (I := I) (X := X) hd P L pb r n mu
+    ⟨hmu.nonneg, hmu.pos, hmu.sum_one, fun y _ _ _ => Set.mem_univ y⟩
+    join radSeq center sourceK U V B Binf A Ainf hconn hX
+    (NetLimitData.hatCageCompact (I := I) (X := X) hd P L pb r n)
+    (fun gamma x hx hne => hsubset gamma ⟨hx, hmu.active_mem x hx gamma hne⟩)
+    (fun gamma =>
+      NetLimitData.hat_source_cage_subset_normalChartAt_source_of_radius
+        (I := I) (X := X) hd P L pb r n center gamma (hcenter gamma) (hR gamma))
+    hrad hactive_mem hstrict hVopen hB hA hBcont hAcont hid hKU hKV
 
 end NetLimitData
 

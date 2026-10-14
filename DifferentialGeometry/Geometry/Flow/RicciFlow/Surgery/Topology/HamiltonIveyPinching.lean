@@ -407,7 +407,7 @@ private theorem fixedHamiltonIveyRegion_and_scalar_lower_initialMetric :
     have hout := (H.event i).fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
       (hcurvature i) (hpreserve i) hA hincoming
     have heq : a₀ + H.time i.castSucc + H.time i.succ - H.time i.castSucc =
-        a₀ + H.time i.succ := by ring
+        a₀ + H.time i.succ := by rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
     intro x
     simpa only [H.event_output i, heq] using hout.2 x
 
@@ -439,7 +439,8 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
       rw [H.event_initial]
       exact (hinit _ x).2
     intro t ht x
-    have heq : a₀ + H.time i.castSucc + t - H.time i.castSucc = a₀ + t := by ring
+    have heq : a₀ + H.time i.castSucc + t - H.time i.castSucc = a₀ + t := by
+      rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
     have hp := (H.event i).incoming.fixedHamiltonIveyRegion_and_scalar_lower hA hf hs t ht x
     change InFixedHamiltonIveyRegion ((H.event i).incoming.flow.base.metric t)
         (a₀ + H.time i.castSucc + t - H.time i.castSucc) x ∧
@@ -473,13 +474,17 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
             ((H.finalSlab hlast).flow.base.metric (H.time (Fin.last H.eventCount))) x
           rw [H.final_initial]
           exact (hinit _ x).2
+        have hend : H.time (Fin.last H.eventCount) +
+            (H.horizon - H.time (Fin.last H.eventCount)) = H.horizon := by
+          rw [← add_sub_assoc, add_comm (H.time (Fin.last H.eventCount)),
+            add_sub_assoc, sub_self, add_zero]
         have hp := fixedHamiltonIveyRegion_and_scalar_lower_on_slab G.flow G.equation
           (T := H.horizon - H.time (Fin.last H.eventCount)) (sub_nonneg.mpr hlast.le) hA
-          (by intro v hv; exact ⟨hv.1, by have := hv.2; linarith⟩)
-          (by intro v hv; exact ⟨hv.1, by have := hv.2; linarith⟩)
-          hf hs t ⟨ht.1, by linarith [ht.2]⟩ x
+          (by intro v hv; exact ⟨hv.1, by simpa only [hend] using hv.2⟩)
+          (by intro v hv; exact ⟨hv.1, by simpa only [hend] using hv.2⟩)
+          hf hs t ⟨ht.1, by simpa only [hend] using ht.2⟩ x
         have heq : a₀ + H.time (Fin.last H.eventCount) + t - H.time (Fin.last H.eventCount) =
-            a₀ + t := by ring
+            a₀ + t := by rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
         change InFixedHamiltonIveyRegion (G.flow.base.metric t)
             (a₀ + H.time (Fin.last H.eventCount) + t - H.time (Fin.last H.eventCount)) x ∧
           -3 / (a₀ + H.time (Fin.last H.eventCount) + t - H.time (Fin.last H.eventCount)) ≤
@@ -499,12 +504,13 @@ theorem fixedHamiltonIveyRegion_and_scalar_lower_of_preservation :
           -3 / (a₀ + H.time i.castSucc + t - H.time i.castSucc) ≤
             metricScalarAt ((H.event i).incoming.flow.base.metric t) x := by
       intro t ht x
-      have heq : a₀ + H.time i.castSucc + t - H.time i.castSucc = a₀ + t := by ring
+      have heq : a₀ + H.time i.castSucc + t - H.time i.castSucc = a₀ + t := by
+        rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
       simpa only [heq] using hincoming i t ht x
     have hterm := ((H.event i).fixedHamiltonIveyRegion_and_scalar_lower_of_preservation
       (hcurvature i) (hpreserve i) hA hin).1 x
     have heq : a₀ + H.time i.castSucc + H.time i.succ - H.time i.castSucc =
-        a₀ + H.time i.succ := by ring
+        a₀ + H.time i.succ := by rw [add_right_comm a₀, add_sub_assoc, sub_self, add_zero]
     simpa only [heq] using hterm
 
 

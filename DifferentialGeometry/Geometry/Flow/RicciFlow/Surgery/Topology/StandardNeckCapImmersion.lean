@@ -346,26 +346,25 @@ private theorem stereographicSymm_capStereoEquivTrue_coe (v : CapE3) :
 private theorem stereographicSymm_capStereoEquiv_coe (v : CapE3) :
     ((stereographic' 3 capPole).symm (capStereoEquiv v) : CapE4) =
       standardNeckCapPointAmbient false v := by
-  rw [capStereographicSymm_apply]
   have hcoe : ((capBasis.symm (capStereoEquiv v) : (ℝ ∙ (capPole : CapE4))ᗮ) : CapE4) =
-      capE4Embed (capScaleFactor • v) := by
-    rw [capBasis_symm_capStereoEquiv]
-  rw [hcoe, capEmbed_scale_norm_sq]
+      capE4Embed (capScaleFactor • v) :=
+    congrArg (fun x : (ℝ ∙ (capPole : CapE4))ᗮ => (x : CapE4))
+      (capBasis_symm_capStereoEquiv v)
+  refine (capStereographicSymm_apply (capStereoEquiv v)).trans ?_
+  rw [hcoe, capEmbed_scale_norm_sq, capScaleFactor_sq]
   apply WithLp.ofLp_injective 2
   funext i
   refine Fin.lastCases ?_ (fun j => ?_) i
   · simp only [standardNeckCapPointAmbient, WithLp.ofLp_toLp, PiLp.add_apply, PiLp.smul_apply,
       capE4Embed_ofLp_last, capPole_ofLp_last, snocR_last, Bool.false_eq_true, ite_false,
       smul_zero]
-    rw [standardNeckCapCAmbient_eq_radius, standardNeckCapRadius_sq, capScaleFactor_sq]
-    rw [zero_add]
-    simp only [smul_eq_mul]
-    convert capStereographicLast_algebra ‖v‖ using 2
-    ring
+    rw [standardNeckCapCAmbient_eq_radius, standardNeckCapRadius_sq, zero_add]
+    simpa only [smul_eq_mul, mul_neg_one, ← mul_neg, neg_sub] using
+      capStereographicLast_algebra ‖v‖
   · simp only [standardNeckCapPointAmbient, WithLp.ofLp_toLp, PiLp.add_apply, PiLp.smul_apply,
       capE4Embed_ofLp_castSucc, capPole_ofLp_castSucc, snocR_castSucc, Bool.false_eq_true,
       ite_false, smul_zero]
-    rw [standardNeckCapUAmbient_ofLp, standardNeckCapRadius_sq, capScaleFactor_sq]
+    rw [standardNeckCapUAmbient_ofLp, standardNeckCapRadius_sq]
     rw [show capScaleFactor = 2 * standardNeckCapAmbientRadius from rfl]
     rw [add_zero]
     simp only [smul_eq_mul]

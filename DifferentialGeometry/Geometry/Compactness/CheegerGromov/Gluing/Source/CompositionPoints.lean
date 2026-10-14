@@ -147,22 +147,34 @@ theorem hat_source_points_of_composition
       (X.obj (L.φ n)).metric.contMDiff.continuous, fun _ _ _ => rfl⟩
   let : MetricSpace (X.obj (L.φ n)).M :=
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj (L.φ n)).M)
-  exact
-    NetLimitData.hat_chart_points_converge_on_source_compact (I := I) (X := X) hd P L pb r n center sourceK
-      (fun gamma a b v => A gamma b (B gamma a v)) hconn hKsrc hSsub hsrcK
-      (fun gamma δ hδ =>
-        let ψ := NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
-          (center gamma)
-        have hcont : ContinuousOn (fun x : (X.obj (L.φ n)).M => ψ x)
-            (sourceK gamma) := by
-          exact ψ.contMDiffOn_toFun.continuousOn.mono (hsrcK gamma)
-        have hKimg : IsCompact (ψ '' sourceK gamma) :=
-          (hKsrc gamma).image_of_continuousOn hcont
-        mapCInf_comp_pair_dist_tail
-          (E := E) (F := E) (U := U gamma) (V := V gamma)
-          (K := ψ '' sourceK gamma) (hVopen gamma) (B gamma) (Binf gamma)
-          (A gamma) (Ainf gamma) (hB gamma) (hA gamma) (hBcont gamma)
-          (hAcont gamma) (hid gamma) hKimg (hKU gamma) (hKV gamma) δ hδ)
+  intro gamma eps heps
+  let ψ := NormalCoordinates.normalChartAt (I := I) (X.obj (L.φ n)).metric
+    (center gamma)
+  have hcont : ContinuousOn (fun x : (X.obj (L.φ n)).M => ψ x)
+      (sourceK gamma) :=
+    ψ.contMDiffOn_toFun.continuousOn.mono (hsrcK gamma)
+  have hKimg : IsCompact (ψ '' sourceK gamma) :=
+    (hKsrc gamma).image_of_continuousOn hcont
+  have hclose : forall delta : Real, delta > 0 -> exists N : Nat,
+      forall a : Nat, a >= N -> forall b : Nat, b >= N -> forall v : E,
+        v ∈ ψ '' sourceK gamma -> dist (A gamma b (B gamma a v)) v < delta := by
+    intro delta hdelta
+    exact mapCInf_comp_pair_dist_tail
+      (E := E) (F := E) (U := U gamma) (V := V gamma)
+      (K := ψ '' sourceK gamma) (hVopen gamma) (B gamma) (Binf gamma)
+      (A gamma) (Ainf gamma) (hB gamma) (hA gamma) (hBcont gamma)
+      (hAcont gamma) (hid gamma) hKimg (hKU gamma) (hKV gamma) delta hdelta
+  obtain ⟨N, hN⟩ :=
+    chart_points_converge_on_source_compact (I := I) (g := (X.obj (L.φ n)).metric)
+      (p := center gamma)
+      (S := NetLimitData.hatSourceBall (I := I) (X := X) hd P L r n ∩
+        (NetLimitData.hatBall (I := I) (X := X) (hd := hd) (D := D)
+          (P := P) (L := L) (pb := pb) (r := r) (k := n) (γ := gamma) :
+          Set (X.obj (L.φ n)).M))
+      (Ksrc := sourceK gamma) (hKsrc gamma) (hSsub gamma) (hsrcK gamma)
+      (fun a b v => A gamma b (B gamma a v)) hclose eps heps
+  refine ⟨N, fun a ha b hb x hx hhat => ?_⟩
+  exact hN a ha b hb x ⟨hx, hhat⟩
 
 omit [FiniteDimensional ℝ E] in
 theorem hatSupportPointsOfComp

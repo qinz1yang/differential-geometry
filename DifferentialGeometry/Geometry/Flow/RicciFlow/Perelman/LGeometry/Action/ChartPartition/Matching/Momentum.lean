@@ -93,10 +93,8 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     rw [(isOpen_extChartAt_target (I := I) (p i)).interior_eq]
     apply (extChartAt I (p i)).map_source
     rw [extChartAt_source]
-    exact hsrc i ⟨by linarith [hr.1], by
-      have hr2 : r ≤ t i.succ - t i.castSucc := by
-        simpa only [partitionIntervalLength] using hr.2
-      linarith⟩
+    exact hsrc i ⟨le_add_of_nonneg_right hr.1,
+      (le_sub_iff_add_le').mp hr.2⟩
   have hrecover (i : Fin 2) (r : Real)
       (hr : r ∈ Icc (0 : Real) (partitionIntervalLength t i)) :
       (extChartAt I (p i)).symm ((u i).toFun r) =
@@ -104,10 +102,8 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     rw [hrep i hr]
     apply (extChartAt I (p i)).left_inv
     rw [extChartAt_source]
-    exact hsrc i ⟨by linarith [hr.1], by
-      have hr2 : r ≤ t i.succ - t i.castSucc := by
-        simpa only [partitionIntervalLength] using hr.2
-      linarith⟩
+    exact hsrc i ⟨le_add_of_nonneg_right hr.1,
+      (le_sub_iff_add_le').mp hr.2⟩
   have hnode : (extChartAt I (p 0)).symm
         ((u 0).toFun (partitionIntervalLength t 0)) =
       (extChartAt I (p 1)).symm ((u 1).toFun 0) := by
@@ -151,7 +147,7 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     · exact (hpos 0).le.trans (le_add_of_nonneg_right hr.1)
     · have hr2 : r ≤ t (Fin.last 2) - t 1 := by
         simpa only [partitionIntervalLength, hfin1c, hfin1s] using hr.2
-      linarith
+      exact (le_sub_iff_add_le').mp hr2
   obtain ⟨q1, _P1, hq1c, hq1ae, hu1c1, hu1d, _hP1c1, _hP1eq, _hP1d⟩ :=
     lChartAction_minimizer_momentum_contDiffOn_one (I := I) S hS T (t 1) (p 1)
       (by simpa only [partitionIntervalLength, hfin1c, hfin1s] using sub_pos.mpr (hpos 1))
@@ -178,12 +174,12 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
   have hshiftHead : MapsTo (fun r : Real ↦ t 1 + r)
       (Icc (0 : Real) (c - t 1)) (Icc (t 1) (t (Fin.last 2))) := by
     intro r hr
-    exact ⟨le_add_of_nonneg_right hr.1, by linarith [hr.2, hc2]⟩
+    exact ⟨le_add_of_nonneg_right hr.1, ((le_sub_iff_add_le').mp hr.2).trans hc2⟩
   have hshiftTail : MapsTo (fun r : Real ↦ c + r)
       (Icc (0 : Real) (t (Fin.last 2) - c))
       (Icc (t 1) (t (Fin.last 2))) := by
     intro r hr
-    exact ⟨h1c.le.trans (le_add_of_nonneg_right hr.1), by linarith [hr.2]⟩
+    exact ⟨h1c.le.trans (le_add_of_nonneg_right hr.1), (le_sub_iff_add_le').mp hr.2⟩
   have hgammaHead : ContMDiffOn (modelWithCornersSelf Real Real) I 1 gammaHead
       (Icc (0 : Real) (c - t 1)) := by
     exact hgamma1.comp
@@ -195,12 +191,12 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
   have hsrcHead0 : MapsTo gammaHead (Icc (0 : Real) (c - t 1))
       (chartAt H (p 0)).source := by
     intro r hr
-    exact hsrcHead ⟨le_add_of_nonneg_right hr.1, by linarith [hr.2]⟩
+    exact hsrcHead ⟨le_add_of_nonneg_right hr.1, (le_sub_iff_add_le').mp hr.2⟩
   have hsrcTail0 : MapsTo gammaTail
       (Icc (0 : Real) (t (Fin.last 2) - c))
       (chartAt H (p 1)).source := by
     intro r hr
-    exact hsrcTail ⟨le_add_of_nonneg_right hr.1, by linarith [hr.2]⟩
+    exact hsrcTail ⟨le_add_of_nonneg_right hr.1, (le_sub_iff_add_le').mp hr.2⟩
   let uHead : timeH1 E (c - t 1) :=
     chartTimeH1 I (sub_nonneg.mpr h1c.le) (p 0) gammaHead hgammaHead hsrcHead0
   let uTail : timeH1 E (t (Fin.last 2) - c) :=
@@ -238,9 +234,9 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
       hreg hmin v0 v1 hv0tar hv1tar hv0 hv2 hvnode
   let th : Fin 3 → Real := fun i ↦
     if i = 0 then t 0 else if i = 1 then t 1 else c
-  have hth0 : th 0 = t 0 := by simp [th]
-  have hth1 : th 1 = t 1 := by simp [th]
-  have hth2 : th 2 = c := by simp [th]
+  have hth0 : th 0 = t 0 := by rfl
+  have hth1 : th 1 = t 1 := by rfl
+  have hth2 : th 2 = c := by rfl
   have hthLen0 : partitionIntervalLength th 0 = partitionIntervalLength t 0 := by
     simp only [partitionIntervalLength, hth0, hth1, hfin0c, hfin0s]
   have hthLen1 : partitionIntervalLength th 1 = c - t 1 := by
@@ -263,33 +259,37 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     rw [huh1]
     exact nodeMatch_toFun_cast hthLen1 uHead
   have hthpos : ∀ i : Fin 2, th i.castSucc < th i.succ := by
-    intro i
-    fin_cases i
-    · simpa [th] using hpos 0
-    · simpa [th] using h1c
+    refine Fin.cases ?_ (Fin.cases ?_ (fun i ↦ Fin.elim0 i))
+    · exact ht01
+    · exact h1c
   have hthreg : ∀ i r, r ∈ Icc (0 : Real) (partitionIntervalLength th i) →
       T - (th i.castSucc + r) ^ 2 ∈ D.regular := by
-    intro i r hr
-    fin_cases i
-    · apply hreg (t 0 + r)
+    refine Fin.cases ?_ (Fin.cases ?_ (fun i ↦ Fin.elim0 i))
+    · intro r hr
+      apply hreg (t 0 + r)
       have hr2 : r ≤ t 1 - t 0 := by
-        simpa [th, partitionIntervalLength] using hr.2
-      exact ⟨by linarith [hr.1], by linarith [hr2, h1c.le, hc2]⟩
-    · apply hreg (t 1 + r)
+        simpa only [hthLen0'] using hr.2
+      exact ⟨le_add_of_nonneg_right hr.1,
+        ((le_sub_iff_add_le').mp hr2).trans (h1c.le.trans hc2)⟩
+    · intro r hr
+      apply hreg (t 1 + r)
       have hr2 : r ≤ c - t 1 := by
-        simpa [th, partitionIntervalLength] using hr.2
-      exact ⟨by linarith [hr.1, ht01.le], by linarith [hr2, hc2]⟩
+        simpa only [hthLen1] using
+          (show r ≤ partitionIntervalLength th 1 from hr.2)
+      exact ⟨ht01.le.trans (le_add_of_nonneg_right hr.1),
+        ((le_sub_iff_add_le').mp hr2).trans hc2⟩
   have huhchart : ∀ i, MapsTo (uh i).toFun
       (Icc (0 : Real) (partitionIntervalLength th i))
       (interior (extChartAt I (p 0)).target) := by
-    intro i r hr
-    fin_cases i
-    · change (uh 0).toFun r ∈ interior (extChartAt I (p 0)).target
+    refine Fin.cases ?_ (Fin.cases ?_ (fun i ↦ Fin.elim0 i))
+    · intro r hr
+      change (uh 0).toFun r ∈ interior (extChartAt I (p 0)).target
       change r ∈ Icc (0 : Real) (partitionIntervalLength th 0) at hr
       rw [huh0Fun]
       rw [hthLen0] at hr
       exact hchart 0 hr
-    · change (uh 1).toFun r ∈ interior (extChartAt I (p 0)).target
+    · intro r hr
+      change (uh 1).toFun r ∈ interior (extChartAt I (p 0)).target
       change r ∈ Icc (0 : Real) (partitionIntervalLength th 1) at hr
       rw [huh1Fun]
       have hr' : r ∈ Icc (0 : Real) (c - t 1) := by
@@ -433,7 +433,7 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
         have hr2 : r ≤ c - t 1 := by
           simpa only [hfin1c] using hr.2
         simpa only [hfin1s] using (show t 1 + r ≤ t (Fin.last 2) by
-          linarith [hr2, hc2])⟩)
+          exact ((le_sub_iff_add_le').mp hr2).trans hc2)⟩)
       huHead (by
         intro r hr
         have hr' : r ∈ Icc (0 : Real) (partitionIntervalLength t 1) := by
@@ -441,7 +441,7 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
           · exact hr.1
           · have hr2 : r ≤ c - t 1 := by simpa only [hfin1c] using hr.2
             simpa only [partitionIntervalLength, hfin1c, hfin1s] using
-              (show r ≤ t (Fin.last 2) - t 1 by linarith [hr2, hc2])
+              (hr2.trans (sub_le_sub_right hc2 (t 1)))
         simpa only [gammaHead, Function.comp_apply, hfin1c] using hrep 1 hr')
       huHeadC1 hu1c1
     simpa only [gammaHead, add_zero, hfin1c] using

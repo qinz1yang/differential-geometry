@@ -120,18 +120,8 @@ theorem scale_recenteringMetric_eq_pullback (d : normalizedDatum g x₀ δ k) {�
   have hd := d.smooth.mdifferentiable (by simp)
   have hc := (contMDiff_recenteringCylinderMap hσ hfit).mdifferentiable (by simp)
   rw [recenteringMap, mfderiv_comp x (hd _) (hc _)]
-  change qNew / metricScalarAt g x₀ *
-      (metricScalarAt g x₀ * g.inner (d.map (recenteringCylinderMap hσ hfit x))
-        (mfderiv IC I d.map (recenteringCylinderMap hσ hfit x)
-          (mfderiv IC IC (recenteringCylinderMap hσ hfit) x v))
-        (mfderiv IC I d.map (recenteringCylinderMap hσ hfit x)
-          (mfderiv IC IC (recenteringCylinderMap hσ hfit) x w))) =
-    qNew * g.inner (d.map (recenteringCylinderMap hσ hfit x))
-        (mfderiv IC I d.map (recenteringCylinderMap hσ hfit x)
-          (mfderiv IC IC (recenteringCylinderMap hσ hfit) x v))
-        (mfderiv IC I d.map (recenteringCylinderMap hσ hfit x)
-          (mfderiv IC IC (recenteringCylinderMap hσ hfit) x w))
-  field_simp [ne_of_gt d.scalar_pos]
+  rw [← mul_assoc, div_mul_cancel₀ _ (ne_of_gt d.scalar_pos)]
+  rfl
 
 end normalizedDatum
 end DifferentialGeometry.Geometry.Neck

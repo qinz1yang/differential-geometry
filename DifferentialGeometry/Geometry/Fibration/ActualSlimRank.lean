@@ -78,18 +78,18 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
     rw [hνw, mul_one] at h1
     have h2 : 9 / 10 < ‖T (dη w)‖ := by
       have := hT (dη w)
-      rw [Real.norm_eq_abs, abs_of_pos (by linarith)] at this
-      linarith
+      rw [Real.norm_eq_abs, abs_of_pos (by linarith only [hw])] at this
+      exact hw.trans_le this
     have h3 := norm_sub_norm_le (T (dη w)) (T (dη w) - (P w : H))
     rw [sub_sub_cancel, norm_sub_rev] at h3
     change 9 / 10 - e ≤ ‖(P w : H)‖
-    linarith
+    linarith only [h1, h2, h3]
   have hPw0 : (P w : H) ≠ 0 := by
     intro h
     have : ‖P w‖ = 0 := by
       change ‖(P w : H)‖ = 0
       rw [h, norm_zero]
-    linarith
+    linarith only [this, hPw, he]
   -- every value of `P` is a multiple of `P w`
   obtain ⟨zw, hzw⟩ := (P w).2
   have hzw0 : zw ≠ 0 := by
@@ -123,7 +123,7 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
     have hBk := hv _ hk
     have hBvw : B v v = t * B v w := by
       rw [map_sub, map_smul, smul_eq_mul] at hBk
-      linarith
+      exact sub_eq_zero.mp hBk
     have hBkk := hBp (v - t • w)
     have hexp : B (v - t • w) (v - t • w) = B v v - 2 * t * B v w + t ^ 2 * B w w := by
       simp only [map_sub, map_smul, sub_apply, smul_apply,
@@ -131,14 +131,14 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
       rw [hBs w v]
       ring
     rw [hexp, hw1] at hBkk
-    have hsq : B v v ≤ t ^ 2 := by nlinarith
+    have hsq : B v v ≤ t ^ 2 := by nlinarith only [hBkk, hBvw]
     have hν : Real.sqrt (B v v) ≤ |t| := by
       rw [← Real.sqrt_sq_eq_abs]
       exact Real.sqrt_le_sqrt hsq
     have hnorm : ‖P v‖ = |t| * ‖P w‖ := by
       rw [ht, norm_smul, Real.norm_eq_abs]
     rw [hnorm]
-    have h12 : 1 / 2 ≤ ‖P w‖ := by linarith
+    have h12 : 1 / 2 ≤ ‖P w‖ := by linarith only [hPw, he]
     calc 1 / 2 * Real.sqrt (B v v) ≤ 1 / 2 * |t| :=
           mul_le_mul_of_nonneg_left hν (by norm_num)
       _ ≤ ‖P w‖ * |t| := mul_le_mul_of_nonneg_right h12 (abs_nonneg t)
@@ -149,14 +149,18 @@ theorem sgp05_rank_form_SGP5 {V H : Type*} [AddCommGroup V] [Module ℝ V] [Topo
       rw [hPv]
       exact T.range.norm_starProjection_apply_le _
     have h2 : ‖D v‖ ≤ ‖T (dη v)‖ + e * Real.sqrt (B v v) := by
-      have := norm_le_insert' (D v) (T (dη v))
-      linarith [hD v, norm_sub_norm_le (D v) (T (dη v))]
+      linarith only [hD v, norm_sub_norm_le (D v) (T (dη v))]
     have h3 : ‖T (dη v)‖ ≤ C * (2 * Real.sqrt (B v v)) := by
       refine (T.le_opNorm _).trans ?_
       rw [Real.norm_eq_abs]
       exact mul_le_mul hTC (hup v) (abs_nonneg _) ((norm_nonneg _).trans hTC)
     have hν0 := Real.sqrt_nonneg (B v v)
-    nlinarith
+    calc
+      ‖P v‖ ≤ ‖D v‖ := h1
+      _ ≤ ‖T (dη v)‖ + e * Real.sqrt (B v v) := h2
+      _ ≤ C * (2 * Real.sqrt (B v v)) + C * Real.sqrt (B v v) :=
+        add_le_add h3 (mul_le_mul_of_nonneg_right heC hν0)
+      _ = 3 * C * Real.sqrt (B v v) := by ring
 
 end RankKernel
 
@@ -309,6 +313,112 @@ theorem sgp05_rank_metric_SGP5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     rw [hBapp] at h
     exact h
 
+private theorem sgp05_row_radius_eq (Δ r : ℝ) :
+    95 / 100 * (1000000 * Δ) * r = 950000 * Δ * r := by
+  ring
+
+private theorem sgp05_row_scalar_bounds {θ eg C : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
+    (heg1 : eg < 1 / 100) (hG : 4000 ≤ C) :
+    θ ^ 2 / 10 ^ 6 < 1 / 100 ∧ eg < 2 / 5 ∧ eg ≤ C := by
+  refine ⟨?_, heg1.trans (by norm_num),
+    heg1.le.trans ((by norm_num : (1 / 100 : ℝ) ≤ 4000).trans hG)⟩
+  have hsq : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
+  rw [div_lt_iff₀ (by norm_num)]
+  linarith only [hsq]
+
+private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
+    (he25 : eg < 2 / 5) (heC : eg ≤ sgpGraphBound)
+    (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+        [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+        (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+        (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (σs : ℝ) (K : ℕ)
+        (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
+        (P : LocalChartPacketsRVZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+          εr e T V vs ζ Λz)
+    (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+    (he : e < 1 / 40) (hT : 1600 * (1000000 * Δ) ≤ T)
+    (hσs : 0 < σs) (hσ1 : σs < 1 / 100)
+    (hβref : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (1 / 2 / 100))
+    (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
+    (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
+    (hSG : ∀ x ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
+            |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤
+              8 * 10 ^ 5 * Δ →
+            ‖(ρ i.1)⁻¹ • cgpProjMap P.toLocalChartFamily P.zero
+                (cgpQ3Tags P.toLocalChartFamily P.zero) x -
+              sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc
+                ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg ∧
+            ∀ w : TangentSpace 𝓘(ℝ, E3) x,
+              ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                  (cgpQ3Tags P.toLocalChartFamily P.zero)) x w -
+                fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
+                  ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
+                  (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1
+                    ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)‖ ≤
+                eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner x w w)) :
+    ∀ p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
+            |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
+              7 * (10 ^ 5 * Δ) →
+            ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q =
+              cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) p →
+            let Tx := fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
+              ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p)
+            let Pq := Tx.range.orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+              (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)) q)
+            Function.Surjective Pq ∧
+            (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+                (cgpQ3Tags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
+              eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+            (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+              1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
+            ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
+  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by
+    rw [mul_assoc 8]
+    exact mul_le_mul_of_nonneg_right (by norm_num) (mul_nonneg (by norm_num) hΔ0.le)
+  intro p hp hηp q hpq
+  have hi := (Set.Finite.mem_toFinset _).mp i.2
+  have hηp8 : |(P.slim.centre i.1 hi).coord p| ≤ 8 * 10 ^ 5 * Δ := hηp.trans h78
+  have hfm := sgp05_full_marker P.toLocalChartFamily P.zero i hp hηp8 hpq
+  obtain ⟨hcut, hηq⟩ := hfm
+  have hqts : q ∈ tsupport (P.slim.cutoff i.1) := by
+    apply subset_tsupport
+    rw [Function.mem_support, hcut]
+    exact one_ne_zero
+  have hfc := fc18_slim_row P.toLocalChartFamily hΔ0 hi
+  obtain ⟨h1, h2, h3, -⟩ := hfc
+  have hqL : q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) := h3 (h2 (h1 hqts))
+  have hqD : q ∈ ball i.1 (95 / 100 * (1000000 * Δ) * ρ i.1) := by
+    rw [sgp05_row_radius_eq]
+    exact h2 (h1 hqts)
+  have hηq8 : |(P.slim.centre i.1 hi).coord q| ≤ 8 * 10 ^ 5 * Δ := by rw [hηq]; exact hηp8
+  have hSGq := (hSG q hqL hηq8).2
+  have hrb := sgp05_reference_bounds P.slim hΔ hσs hσ1 hβref hi hqD
+  obtain ⟨hlow, hup⟩ := hrb
+  have hs01 := sgp01_row P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hσs.le hσ1.le hi
+  obtain ⟨-, -, -, huniq, hzero01, -⟩ := hs01
+  have hs0 : ∀ k (hk : k ∈ P.zero.centres),
+      sgpZeroMeets P.zero (Δ := Δ) (ρ := ρ) i.1 k hk → 1 ≤ (P.zero.zero k hk).radius / ρ i.1 :=
+    fun k hk hm => (one_le_div_twenty_SGP4 hΔ hT).trans (hzero01 k hk hm).1
+  have hmr := sgp05_model_reference P.toLocalChartFamily P.zero hΔ hΛ hLΛ i sgn c
+    zsgn zc hsgn hzsgn hs0 huniq ((P.slim.centre i.1 hi).coord p)
+  obtain ⟨hTlow, hTC⟩ := hmr
+  have hD : ∀ v : TangentSpace 𝓘(ℝ, E3) q,
+      ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+        (cgpQ3Tags P.toLocalChartFamily P.zero)) q v -
+      fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
+        ((P.slim.centre i.1 hi).coord p) (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1 hi).coord q v)‖ ≤
+      eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
+    intro v
+    rw [← hηq]
+    exact hSGq v
+  have hrk := sgp05_rank_metric_SGP5 g q (ρ i.1)⁻¹ (P.slim.centre i.1 hi).coord
+    (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero))
+    (fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
+      ((P.slim.centre i.1 hi).coord p)) hTlow hTC hlow hup hD he25 heC
+  exact hrk
+
+
 /-- **SGP05 on the actual merged family** (with SGP04's (SG) for the SAME model): for
 `0 < e < 1/100` there are `θ` (early) and thresholds such that on every actual RVZ family with
 SGP03's hypotheses at `θ`, every slim reference `i` has signs and translations whose full model
@@ -365,17 +475,8 @@ theorem sgp05_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
               1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
             ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ := sgp04_row hΔ hβ₂ hβ₂1 heg heg1
-  have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
-  have hθ2 : θ ^ 2 / 10 ^ 6 < 1 / 100 := by
-    have : θ ^ 2 < 1 := by nlinarith
-    rw [div_lt_iff₀ (by norm_num)]
-    linarith
   have hG := four_le_sgpGraphBound_SGP4
-  have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by
-    rw [mul_assoc 8]
-    exact mul_le_mul_of_nonneg_right (by norm_num) (mul_nonneg (by norm_num) hΔ0.le)
-  have he25 : eg < 2 / 5 := by linarith
-  have heC : eg ≤ sgpGraphBound := by linarith
+  obtain ⟨hθ2, he25, heC⟩ := sgp05_row_scalar_bounds hθ hθ1 heg1 hG
   refine ⟨θ, hθ, hθ1, Lc, min η₀ (min (1 / (1000 * (1000000 * Δ))) (1 / 2 / 100)), hLc,
     lt_min hη₀ (lt_min (by positivity) (by norm_num)), ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
@@ -386,53 +487,9 @@ theorem sgp05_row {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
   have hrowi := hrowP i
   obtain ⟨sgn, c, zsgn, zc, hsgn, hzsgn, hSG⟩ := hrowi
   refine ⟨sgn, c, zsgn, zc, hsgn, hzsgn, hSG, ?_⟩
-  intro p hp hηp q hpq
-  have hi := (Set.Finite.mem_toFinset _).mp i.2
-  have hri := hρ i.1
-  have hσ1 : σs < 1 / 100 := hσθ.trans hθ2
-  have hβref : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (1 / 2 / 100) :=
-    hβ1.trans (min_le_right _ _)
-  have hηp8 : |(P.slim.centre i.1 hi).coord p| ≤ 8 * 10 ^ 5 * Δ := hηp.trans h78
-  have hfm := sgp05_full_marker P.toLocalChartFamily P.zero i hp hηp8 hpq
-  obtain ⟨hcut, hηq⟩ := hfm
-  have hqts : q ∈ tsupport (P.slim.cutoff i.1) := by
-    apply subset_tsupport
-    rw [Function.mem_support, hcut]
-    exact one_ne_zero
-  have hfc := fc18_slim_row P.toLocalChartFamily hΔ0 hi
-  obtain ⟨h1, h2, h3, -⟩ := hfc
-  have hqL : q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) := h3 (h2 (h1 hqts))
-  have hqD : q ∈ ball i.1 (95 / 100 * (1000000 * Δ) * ρ i.1) := by
-    have h := h2 (h1 hqts)
-    have he' : 95 / 100 * (1000000 * Δ) * ρ i.1 = 950000 * Δ * ρ i.1 := by ring
-    rw [he']
-    exact h
-  have hηq8 : |(P.slim.centre i.1 hi).coord q| ≤ 8 * 10 ^ 5 * Δ := by rw [hηq]; exact hηp8
-  have hSGq := (hSG q hqL hηq8).2
-  have hrb := sgp05_reference_bounds P.slim hΔ hσs hσ1 hβref hi hqD
-  obtain ⟨hlow, hup⟩ := hrb
-  have hs01 := sgp01_row P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hσs.le hσ1.le hi
-  obtain ⟨-, -, -, huniq, hzero01, -⟩ := hs01
-  have hs0 : ∀ k (hk : k ∈ P.zero.centres),
-      sgpZeroMeets P.zero (Δ := Δ) (ρ := ρ) i.1 k hk → 1 ≤ (P.zero.zero k hk).radius / ρ i.1 :=
-    fun k hk hm => (one_le_div_twenty_SGP4 hΔ hT).trans (hzero01 k hk hm).1
-  have hmr := sgp05_model_reference P.toLocalChartFamily P.zero hΔ hΛ hLΛ i sgn c
-    zsgn zc hsgn hzsgn hs0 huniq ((P.slim.centre i.1 hi).coord p)
-  obtain ⟨hTlow, hTC⟩ := hmr
-  have hD : ∀ v : TangentSpace 𝓘(ℝ, E3) q,
-      ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
-        (cgpQ3Tags P.toLocalChartFamily P.zero)) q v -
-      fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
-        ((P.slim.centre i.1 hi).coord p) (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1 hi).coord q v)‖ ≤
-      eg * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
-    intro v
-    rw [← hηq]
-    exact hSGq v
-  have hrk := sgp05_rank_metric_SGP5 g q (ρ i.1)⁻¹ (P.slim.centre i.1 hi).coord
-    (cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero))
-    (fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero i sgn c zsgn zc)
-      ((P.slim.centre i.1 hi).coord p)) hTlow hTC hlow hup hD he25 heC
-  exact hrk
+  exact sgp05_rank_at_preimage_SGP5 hΔ he25 heC X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε
+    γc βc Lmax τ γ δ εr e T V vs ζ Λz P hΛ hLΛ he hT hσs (hσθ.trans hθ2)
+    (hβ1.trans (min_le_right _ _)) i sgn c zsgn zc hsgn hzsgn hSG
 
 end Row
 

@@ -1096,6 +1096,33 @@ lemma fibPointwiseBound_order1CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
   calc |v₁ + v₂ + v₃ + v₄ + v₅| ≤ |v₁| + |v₂| + |v₃| + |v₄| + |v₅| := habs
     _ ≤ 5 * ((n : ℝ) * CA * c) * P4 := by linarith
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma fibPointwiseBound_add (g₀ : SmoothRiemannianMetric I M) (x : M) {d : ℕ}
+    {c₁ c₂ : ℝ} {Z₁ Z₂ : Tensor0SBundle.Tensor0SSpace d I x}
+    (h₁ : fibPointwiseBound (I := I) g₀ x d c₁ Z₁)
+    (h₂ : fibPointwiseBound (I := I) g₀ x d c₂ Z₂) :
+    fibPointwiseBound (I := I) g₀ x d (c₁ + c₂) (Z₁ + Z₂) := by
+  refine ⟨add_nonneg h₁.1 h₂.1, ?_⟩
+  intro w
+  rw [Tensor0SBundle.Tensor0SSpace.toModel_add, add_apply]
+  exact le_trans (abs_add_le _ _)
+    (by simpa only [add_mul] using add_le_add (h₁.2 w) (h₂.2 w))
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma fibPointwiseBound_sub (g₀ : SmoothRiemannianMetric I M) (x : M) {d : ℕ}
+    {c₁ c₂ : ℝ} {Z₁ Z₂ : Tensor0SBundle.Tensor0SSpace d I x}
+    (h₁ : fibPointwiseBound (I := I) g₀ x d c₁ Z₁)
+    (h₂ : fibPointwiseBound (I := I) g₀ x d c₂ Z₂) :
+    fibPointwiseBound (I := I) g₀ x d (c₁ + c₂) (Z₁ - Z₂) := by
+  refine ⟨add_nonneg h₁.1 h₂.1, ?_⟩
+  intro w
+  rw [Tensor0SBundle.Tensor0SSpace.toModel_sub, sub_apply, sub_eq_add_neg]
+  refine le_trans (abs_add_le _ _) ?_
+  rw [abs_neg]
+  simpa only [add_mul] using add_le_add (h₁.2 w) (h₂.2 w)
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma fibPointwiseBound_order0CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
@@ -1166,92 +1193,23 @@ lemma fibPointwiseBound_order0CLM (g₀ : SmoothRiemannianMetric I M) (x : M)
       - slotPermCLM (I := I) cdPerm43012 x (connContrCLM (I := I) 1 2 x DA D)
       - slotPermCLM (I := I) cdPerm42013 x
           (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) cdPerm210 x D)) := rfl
-  refine ⟨add_nonneg
-    (mul_nonneg (by norm_num)
-      (mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCA)
-        (mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCA) hD.1)))
-    (mul_nonneg (by norm_num)
-      (mul_nonneg (mul_nonneg (Nat.cast_nonneg n) hCDA) hD.1)), ?_⟩
-  intro w
-  rw [hval, Tensor0SBundle.Tensor0SSpace.toModel_sub, Tensor0SBundle.Tensor0SSpace.toModel_sub,
-    Tensor0SBundle.Tensor0SSpace.toModel_add, Tensor0SBundle.Tensor0SSpace.toModel_add,
-    Tensor0SBundle.Tensor0SSpace.toModel_add, Tensor0SBundle.Tensor0SSpace.toModel_add,
-    Tensor0SBundle.Tensor0SSpace.toModel_add]
-  rw [sub_apply, sub_apply, add_apply, add_apply, add_apply, add_apply, add_apply]
-  set P4 : ℝ := ∏ j, Real.sqrt (g₀.inner x (w j) (w j)) with hP4
-  have hP4nn : 0 ≤ P4 := fibPointwiseBound_prod_nonneg (I := I) g₀ x w
-  have b₃ := hu₃.2 w
-  have b₄ := hu₄.2 w
-  have b₅ := hu₅.2 w
-  have b₆ := hu₆.2 w
-  have b₇ := hu₇.2 w
-  have b₈ := hu₈.2 w
-  have b₁ := hu₁.2 w
-  have b₂ := hu₂.2 w
-  rw [← hP4] at b₁ b₂ b₃ b₄ b₅ b₆ b₇ b₈
-  set y₃ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm43201 x
-      (connContrCLM (I := I) 2 1 x A
-        (slotPermCLM (I := I) cdPerm3102 x (connContrCLM (I := I) 1 1 x A D))))
-    (fun j => tangentModel (I := I) x (w j)) with hy₃
-  set y₄ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm42301 x
-      (connContrCLM (I := I) 2 1 x A
-        (slotPermCLM (I := I) cdPerm3102 x
-          (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x D)))))
-    (fun j => tangentModel (I := I) x (w j)) with hy₄
-  set y₅ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm43102 x
-      (connContrCLM (I := I) 2 1 x A
-        (slotPermCLM (I := I) cdPerm3120 x (connContrCLM (I := I) 1 1 x A D))))
-    (fun j => tangentModel (I := I) x (w j)) with hy₅
-  set y₆ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm41302 x
-      (connContrCLM (I := I) 2 1 x A
-        (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x D))))
-    (fun j => tangentModel (I := I) x (w j)) with hy₆
-  set y₇ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm41203 x
-      (connContrCLM (I := I) 2 1 x A (connContrCLM (I := I) 1 1 x A D)))
-    (fun j => tangentModel (I := I) x (w j)) with hy₇
-  set y₈ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm42103 x
-      (connContrCLM (I := I) 2 1 x A
-        (slotPermCLM (I := I) cdPerm3120 x
-          (connContrCLM (I := I) 1 1 x A (slotPermCLM (I := I) cdPerm210 x D)))))
-    (fun j => tangentModel (I := I) x (w j)) with hy₈
-  set y₁ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm43012 x (connContrCLM (I := I) 1 2 x DA D))
-    (fun j => tangentModel (I := I) x (w j)) with hy₁
-  set y₂ := Tensor0SBundle.Tensor0SSpace.toModel
-    (slotPermCLM (I := I) cdPerm42013 x
-      (connContrCLM (I := I) 1 2 x DA (slotPermCLM (I := I) cdPerm210 x D)))
-    (fun j => tangentModel (I := I) x (w j)) with hy₂
-  have habs : |y₃ + y₄ + y₅ + y₆ + y₇ + y₈ - y₁ - y₂| ≤
-      |y₃| + |y₄| + |y₅| + |y₆| + |y₇| + |y₈| + |y₁| + |y₂| := by
-    have i1 : |y₃ + y₄| ≤ |y₃| + |y₄| := abs_add_le _ _
-    have i2 : |y₃ + y₄ + y₅| ≤ |y₃ + y₄| + |y₅| := abs_add_le _ _
-    have i3 : |y₃ + y₄ + y₅ + y₆| ≤ |y₃ + y₄ + y₅| + |y₆| := abs_add_le _ _
-    have i4 : |y₃ + y₄ + y₅ + y₆ + y₇| ≤ |y₃ + y₄ + y₅ + y₆| + |y₇| := abs_add_le _ _
-    have i5 : |y₃ + y₄ + y₅ + y₆ + y₇ + y₈| ≤ |y₃ + y₄ + y₅ + y₆ + y₇| + |y₈| := abs_add_le _ _
-    have i6 : |y₃ + y₄ + y₅ + y₆ + y₇ + y₈ - y₁| ≤ |y₃ + y₄ + y₅ + y₆ + y₇ + y₈| + |y₁| := by
-      rw [sub_eq_add_neg]
-      refine le_trans (abs_add_le _ _) (le_of_eq ?_)
-      rw [abs_neg]
-    have i7 : |y₃ + y₄ + y₅ + y₆ + y₇ + y₈ - y₁ - y₂| ≤
-        |y₃ + y₄ + y₅ + y₆ + y₇ + y₈ - y₁| + |y₂| := by
-      rw [sub_eq_add_neg (y₃ + y₄ + y₅ + y₆ + y₇ + y₈ - y₁) y₂]
-      refine le_trans (abs_add_le _ _) (le_of_eq ?_)
-      rw [abs_neg]
-    linarith
-  calc |y₃ + y₄ + y₅ + y₆ + y₇ + y₈ - y₁ - y₂|
-      ≤ |y₃| + |y₄| + |y₅| + |y₆| + |y₇| + |y₈| + |y₁| + |y₂| := habs
-    _ ≤ (6 * ((n : ℝ) * CA * ((n : ℝ) * CA * c)) + 2 * ((n : ℝ) * CDA * c)) * P4 := by
-        have e1 : (6 * ((n : ℝ) * CA * ((n : ℝ) * CA * c)) + 2 * ((n : ℝ) * CDA * c)) * P4 =
-            ((n : ℝ) * CA * ((n : ℝ) * CA * c) * P4) * 6 + ((n : ℝ) * CDA * c * P4) * 2 := by
-          ring
-        rw [e1]
-        linarith
+  have hsum := fibPointwiseBound_add (I := I) g₀ x
+    (fibPointwiseBound_add (I := I) g₀ x
+      (fibPointwiseBound_add (I := I) g₀ x
+        (fibPointwiseBound_add (I := I) g₀ x
+          (fibPointwiseBound_add (I := I) g₀ x hu₃ hu₄) hu₅) hu₆) hu₇) hu₈
+  have htotal := fibPointwiseBound_sub (I := I) g₀ x
+    (fibPointwiseBound_sub (I := I) g₀ x hsum hu₁) hu₂
+  have hcoeff :
+      (n : ℝ) * CA * ((n : ℝ) * CA * c) + (n : ℝ) * CA * ((n : ℝ) * CA * c) +
+        (n : ℝ) * CA * ((n : ℝ) * CA * c) + (n : ℝ) * CA * ((n : ℝ) * CA * c) +
+        (n : ℝ) * CA * ((n : ℝ) * CA * c) + (n : ℝ) * CA * ((n : ℝ) * CA * c) +
+        (n : ℝ) * CDA * c + (n : ℝ) * CDA * c =
+      6 * ((n : ℝ) * CA * ((n : ℝ) * CA * c)) + 2 * ((n : ℝ) * CDA * c) := by
+    ring
+  rw [hcoeff] at htotal
+  rw [hval]
+  exact htotal
 
 end UniformBound
 

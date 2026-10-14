@@ -327,11 +327,12 @@ theorem exists_nhds_expMap_partialHomeomorph (hr : 1 ≤ r) (x₀ : M) :
         g.chartInner x₀ (extChartAt I x₀ x₀)) (A v) (A v))
       simp only [sub_apply] at h2 h3
       change c / 2 * ‖A v‖ * ‖A v‖ ≤ g.chartInner x₀ (extChartAt I x₀ x) (A v) (A v)
-      nlinarith
+      nlinarith only [h1, h2, h3]
     have hρ2 : ρ ^ 2 ≤ δ ^ 2 := pow_le_pow_left₀ hρ0 hρ 2
     have hδ2 : δ ^ 2 = a ^ 2 * (c / 2) := by
       rw [hδ, mul_pow, Real.sq_sqrt (by positivity)]
-    have hlt : c / 2 * ‖A v‖ ^ 2 < c / 2 * a ^ 2 := by nlinarith
+    have hlt : c / 2 * ‖A v‖ ^ 2 < c / 2 * a ^ 2 := by
+      nlinarith only [hlow, hv, hρ2, hδ2]
     have hsq : ‖A v‖ ^ 2 < a ^ 2 := lt_of_mul_lt_mul_left hlt (by positivity)
     exact (pow_lt_pow_iff_left₀ (norm_nonneg _) ha0.le (by norm_num)).mp hsq
   -- the slice of `S` over `x`

@@ -2603,9 +2603,34 @@ theorem scalarMetric2Sec_realizes
               fin_cases a
               rfl
             rw [h0left, h1left, h2left]
-            repeat rw [metricTensorField_apply]
-            simp [afun, mfun, alphaSec, metricSec, W, Function.update]
-            ring_nf
+            have h0right :
+                (Function.update (fun b : Fin 3 => V b x) 0
+                    (((S.base.connection t) (fun p : M => V 0 p) x)
+                      (X x)) ∘ Fin.natAdd 1) =
+                  fun a : Fin 2 => W a x := by
+              funext a
+              fin_cases a <;> rfl
+            have h1right :
+                (Function.update (fun b : Fin 3 => V b x) 1
+                    (((S.base.connection t) (fun p : M => V 1 p) x)
+                      (X x)) ∘ Fin.natAdd 1) =
+                  Function.update (fun b : Fin 2 => W b x) 0
+                    (((S.base.connection t) (fun p : M => W 0 p) x)
+                      (X x)) := by
+              funext a
+              fin_cases a <;> rfl
+            have h2right :
+                (Function.update (fun b : Fin 3 => V b x) 2
+                    (((S.base.connection t) (fun p : M => V 2 p) x)
+                      (X x)) ∘ Fin.natAdd 1) =
+                  Function.update (fun b : Fin 2 => W b x) 1
+                    (((S.base.connection t) (fun p : M => W 1 p) x)
+                      (X x)) := by
+              funext a
+              fin_cases a <;> rfl
+            rw [h0right, h1right, h2right]
+            dsimp only [afun, mfun, alphaSec, metricSec]
+            simp only [Fin.sum_univ_two, mul_add, add_assoc]
           rw [hsum3]
           have hmetricInput :
               (fun a : Fin 2 => W a x) =
@@ -2621,7 +2646,7 @@ theorem scalarMetric2Sec_realizes
                     (Function.update (fun b : Fin 2 => W b x) a
                       (((S.base.connection t) (fun p : M => W a p) x)
                         (X x))) := by
-            linarith [hmetric_zero]
+            exact sub_eq_zero.mp hmetric_zero
           have hda :
               (mvfderiv (I := I) afun x) (X x) =
                 hessSec x (Fin.cons (X x) (fun _ : Fin 1 => V 0 x)) +
@@ -2629,10 +2654,10 @@ theorem scalarMetric2Sec_realizes
                     (Function.update (fun _ : Fin 1 => V 0 x) 0
                       (((S.base.connection t) (fun p : M => V 0 p) x)
                         (X x))) := by
-            linarith [halpha_eq]
+            exact (eq_sub_iff_add_eq.mp halpha_eq).symm
           rw [hdm, hda, hafunx, hmfunx]
-          ring_nf
-          simp [W]
+          dsimp only [W]
+          ring
 
 noncomputable def pinchNablaModel
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

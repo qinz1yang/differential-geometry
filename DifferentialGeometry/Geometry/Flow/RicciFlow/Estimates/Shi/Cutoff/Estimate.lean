@@ -538,8 +538,8 @@ private theorem cutWterms_nonpos
             2 * eps * t * cutErrCoeff m :=
           mul_le_mul_of_nonneg_left hck hleft0
         _ ≤ 2 * eps * B.T * cutErrCoeff m :=
-          mul_le_mul_of_nonneg_right (by linarith) (cutErrCoeff_nonneg m)
-    nlinarith [hprod.trans hsmall]
+          mul_le_mul_of_nonneg_right (by linarith only [htprod]) (cutErrCoeff_nonneg m)
+    linarith only [hprod.trans hsmall]
   have hmid : ∀ k ∈ Finset.Ico 1 m,
       BernsteinTower.Gcoef (I := I) B m k *
             ((k : Real) * t ^ (k - 1) * q ^ (k + 1) * B.w k t x) +
@@ -625,7 +625,7 @@ private theorem cutWterms_nonpos
             (mul_le_mul_of_nonneg_right hGprev (by norm_num)) hz0
         _ = (1 / 2 : Real) * (beta * towerFactCoeff m (k - 1)) *
               (t ^ (k - 1) * q ^ k * B.w k t x) := by ring
-    linarith
+    linarith only [htime, herr]
   have hmidsum :
       (∑ k ∈ Finset.Ico 1 m, (
         BernsteinTower.Gcoef (I := I) B m k *
@@ -714,9 +714,10 @@ private theorem cutWterms_nonpos
             barTop * B.α ≤ 0 := by
       rw [hbetaEq]
       have hm1 : (1 : Real) ≤ (m : Real) := by exact_mod_cast hm
-      nlinarith [hbarTop0, B.scale_nonneg]
-    nlinarith [htimeTop, herrTop, hreactTop, mul_nonpos_of_nonpos_of_nonneg hcoef hz0]
-  linarith
+      linarith only [hm1, mul_nonneg hbarTop0 B.scale_nonneg]
+    linarith only [htimeTop, herrTop, hreactTop,
+      mul_nonpos_of_nonpos_of_nonneg hcoef hz0]
+  exact add_nonpos hmidsum htop
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
 private theorem cutWsum_nonpos
@@ -1057,7 +1058,7 @@ private theorem supportLevel_le
         (support.lower_nhds.self_of_nhdsWithin
           (show (t, x) ∈ spacetimeSlab (M := M) B.T from
             ⟨ht, Set.mem_univ x⟩)).1 (i + 1))
-    linarith [mul_le_mul_of_nonneg_left hheat hti0]
+    exact add_le_add_right (mul_le_mul_of_nonneg_left hheat hti0) _
   apply mul_le_mul_of_nonneg_left _ hcoef0
   calc
     qpow t x *
@@ -1078,7 +1079,7 @@ private theorem supportLevel_le
           8 * (((i + 1 : Nat) : Real) ^ 2) * eps * t ^ i *
             (support.phi t x) ^ i * B.w i t x) := by
       dsimp [qpow, v]
-      linarith
+      linarith only [hq_term, hcross_term]
     _ ≤ (support.phi t x) ^ (i + 1) *
           ((i : Real) * t ^ (i - 1) * B.w i t x +
             t ^ i * (-2 * B.w (i + 1) t x +
@@ -1089,7 +1090,7 @@ private theorem supportLevel_le
           B.w i t x := by
       rw [cutErrCoeff]
       simp only [Nat.cast_add, Nat.cast_one]
-      linarith [hheat_mul]
+      linarith only [hheat_mul]
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in
 private theorem cutLevel_le
@@ -1319,7 +1320,7 @@ private theorem GfunSupport_parabolic_le
       simpa only [Finset.mem_range, Nat.lt_add_one_iff] using hi
     have hheat : dvec i - B.wLap i t x ≤
         -2 * B.w (i + 1) t x + towerReactionSum (M := M) B.w B.c i t x := by
-      linarith [(hspec i).2]
+      linarith only [(hspec i).2]
     rw [show term i =
         (fun s y => BernsteinTower.Gcoef (I := I) B m i *
           (s ^ i * support.phi s y ^ (i + 1) * B.w i s y)) by
@@ -1376,7 +1377,7 @@ private theorem GfunSupport_parabolic_le
     rw [hGi] at hraw
     dsimp only [lowerBound, timeTerm, negTerm, errTerm, forceTerm]
     rw [hGi]
-    nlinarith [hRqcoef]
+    linarith only [hraw, hRqcoef]
   have htop :
       parabolicOperatorWithDrift (I := I) G B.T
           (fun _ y ↦ (0 : TangentSpace I y)) (term m) t x ≤ topBound := by
@@ -1417,7 +1418,7 @@ private theorem GfunSupport_parabolic_le
     rw [hGm] at hraw
     dsimp only [topBound, timeTerm, topNeg, topSpace, errTerm]
     rw [hGm]
-    nlinarith [hRq]
+    linarith only [hraw, hRq]
   have hsumBound :
       (∑ i ∈ Finset.range (m + 1),
         parabolicOperatorWithDrift (I := I) G B.T
@@ -1463,7 +1464,7 @@ private theorem GfunSupport_parabolic_le
             towerFactCoeff m i * towerBarGood B.c C i)) * B.K ^ 3 := by
     rw [hlowerSum, hforceSum]
     dsimp only [topBound]
-    nlinarith [hW', htopNeg0]
+    linarith only [hW', htopNeg0]
   have herr0 : errTerm 0 ≤
       9 * eps * BernsteinTower.Gcoef (I := I) B m 0 * B.K ^ 2 := by
     have hcoef0 : 0 ≤
@@ -1480,7 +1481,7 @@ private theorem GfunSupport_parabolic_le
         mul_le_mul_of_nonneg_left (B.initial_order_bound t ht x) hcoef0
       _ = 9 * eps * BernsteinTower.Gcoef (I := I) B m 0 * B.K ^ 2 := rfl
   rw [hsum]
-  linarith [hsumBound, hassembled, herr0]
+  linarith only [hsumBound, hassembled, herr0]
 
 omit [NeZero (Module.finrank Real E)] [CompleteSpace E]
   [SigmaCompactSpace M] [T2Space M] in

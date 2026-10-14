@@ -212,6 +212,77 @@ private theorem delta_eq_lap
   exact (laplacian_levi_eq (E := E) (H := H) (I := I) (M := M)
     (g := g) (f := f) hf x).symm
 
+private theorem lapDiff_sq_core_scalar
+    (a b n rho z t H D U V B : Real)
+    (hn : 0 <= n) (hrho : 0 <= rho)
+    (hH : 0 <= H) (hD : 0 <= D) (hU : 0 <= U) (hB : 0 <= B)
+    (hz : z <= rho) (ht : t <= rho)
+    (ha0 : |a| <= n * 2 * z * Real.sqrt H)
+    (hconn0 : Real.sqrt D <= (3 / 2 : Real) * (Real.sqrt ((2 : Real) ^ 3) * t))
+    (hdu : U <= 2 * V)
+    (hout0 : Real.sqrt B <= Real.sqrt D * Real.sqrt U)
+    (hb0 : b ^ 2 <= n * B) :
+    (a - b) ^ 2 <= 8 * n ^ 2 * rho ^ 2 * H + 72 * n * rho ^ 2 * V := by
+  have ha : |a| <= 2 * n * rho * Real.sqrt H := by
+    calc
+      |a| <= n * 2 * z * Real.sqrt H := ha0
+      _ <= n * 2 * rho * Real.sqrt H :=
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hz (mul_nonneg hn (by norm_num)))
+          (Real.sqrt_nonneg _)
+      _ = 2 * n * rho * Real.sqrt H := by ring
+  have ha_sq : a ^ 2 <= 4 * n ^ 2 * rho ^ 2 * H := by
+    have hR : 0 <= 2 * n * rho * Real.sqrt H := by positivity
+    have hsquare := (sq_le_sq₀ (abs_nonneg a) hR).2 ha
+    calc
+      a ^ 2 = |a| ^ 2 := by rw [sq_abs]
+      _ <= (2 * n * rho * Real.sqrt H) ^ 2 := hsquare
+      _ = 4 * n ^ 2 * rho ^ 2 * (Real.sqrt H) ^ 2 := by ring
+      _ = 4 * n ^ 2 * rho ^ 2 * H := by rw [Real.sq_sqrt hH]
+  have hconn : Real.sqrt D <= (3 / 2 : Real) *
+      (Real.sqrt ((2 : Real) ^ 3) * rho) :=
+    hconn0.trans (mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left ht (Real.sqrt_nonneg _)) (by norm_num))
+  have hconn_sq : D <= 18 * rho ^ 2 := by
+    have hR : 0 <= (3 / 2 : Real) * (Real.sqrt ((2 : Real) ^ 3) * rho) := by
+      positivity
+    have hsquare := (sq_le_sq₀ (Real.sqrt_nonneg _) hR).2 hconn
+    calc
+      D = (Real.sqrt D) ^ 2 := by rw [Real.sq_sqrt hD]
+      _ <= ((3 / 2 : Real) * (Real.sqrt ((2 : Real) ^ 3) * rho)) ^ 2 := hsquare
+      _ = 18 * rho ^ 2 := by
+        have hsqrt : (Real.sqrt ((2 : Real) ^ 3)) ^ 2 = 8 := by norm_num
+        rw [mul_pow, mul_pow, hsqrt]
+        ring
+  have hout : B <= D * U := by
+    have hR : 0 <= Real.sqrt D * Real.sqrt U := by positivity
+    have hsquare := (sq_le_sq₀ (Real.sqrt_nonneg _) hR).2 hout0
+    calc
+      B = (Real.sqrt B) ^ 2 := by rw [Real.sq_sqrt hB]
+      _ <= (Real.sqrt D * Real.sqrt U) ^ 2 := hsquare
+      _ = D * U := by rw [mul_pow, Real.sq_sqrt hD, Real.sq_sqrt hU]
+  have hout' : B <= 36 * rho ^ 2 * V := by
+    calc
+      B <= D * U := hout
+      _ <= (18 * rho ^ 2) * U := mul_le_mul_of_nonneg_right hconn_sq hU
+      _ <= (18 * rho ^ 2) * (2 * V) :=
+        mul_le_mul_of_nonneg_left hdu (by positivity)
+      _ = 36 * rho ^ 2 * V := by ring
+  have hb_sq : b ^ 2 <= 36 * n * rho ^ 2 * V := by
+    calc
+      b ^ 2 <= n * B := hb0
+      _ <= n * (36 * rho ^ 2 * V) := mul_le_mul_of_nonneg_left hout' hn
+      _ = 36 * n * rho ^ 2 * V := by ring
+  have hsub : (a - b) ^ 2 <= 2 * a ^ 2 + 2 * b ^ 2 := by
+    nlinarith only [sq_nonneg (a + b)]
+  calc
+    (a - b) ^ 2 <= 2 * a ^ 2 + 2 * b ^ 2 := hsub
+    _ <= 2 * (4 * n ^ 2 * rho ^ 2 * H) + 2 * (36 * n * rho ^ 2 * V) :=
+      add_le_add
+        (mul_le_mul_of_nonneg_left ha_sq (by norm_num))
+        (mul_le_mul_of_nonneg_left hb_sq (by norm_num))
+    _ = 8 * n ^ 2 * rho ^ 2 * H + 72 * n * rho ^ 2 * V := by ring
+
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 private theorem lapDiff_sq_core
@@ -251,49 +322,8 @@ private theorem lapDiff_sq_core
         Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 Hess) := by
     simpa only [a] using
       trace_sub_le_c0 (I := I) g h x (C := (2 : Real)) (by norm_num) hEqx Hess
-  have ha :
-      |a| <= 2 * (Module.finrank Real E : Real) * rho *
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 Hess) := by
-    calc
-      |a| <= (Module.finrank Real (TangentSpace I x) : Real) * 2 *
-          Real.sqrt
-            (Tensor0SBundle.normSq0S (I := I) g x 2
-              (metricTensor0S (I := I) h x - metricTensor0S (I := I) g x)) *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 Hess) := ha0
-      _ <= (Module.finrank Real (TangentSpace I x) : Real) * 2 * rho *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 Hess) := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left hzero (by positivity))
-          (Real.sqrt_nonneg _)
-      _ = 2 * (Module.finrank Real E : Real) * rho *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 Hess) := by
-        have hfr : Module.finrank Real (TangentSpace I x) =
-            Module.finrank Real E := rfl
-        rw [hfr]
-        ring
   have hHess0 : 0 <= Tensor0SBundle.normSq0S (I := I) g x 2 Hess :=
     normSq0S_nonneg' (I := I) g x 2 Hess
-  have ha_sq :
-      a ^ 2 <= 4 * (Module.finrank Real E : Real) ^ 2 * rho ^ 2 *
-        Tensor0SBundle.normSq0S (I := I) g x 2 Hess := by
-    have hR : 0 <= 2 * (Module.finrank Real E : Real) * rho *
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 Hess) := by
-      positivity
-    have hsquare := (sq_le_sq₀ (abs_nonneg a) hR).2 ha
-    calc
-      a ^ 2 = |a| ^ 2 := by rw [sq_abs]
-      _ <= (2 * (Module.finrank Real E : Real) * rho *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 Hess)) ^ 2 := hsquare
-      _ = 4 * (Module.finrank Real E : Real) ^ 2 * rho ^ 2 *
-          Tensor0SBundle.normSq0S (I := I) g x 2 Hess := by
-        calc
-          (2 * (Module.finrank Real E : Real) * rho *
-              Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 Hess)) ^ 2 =
-            4 * (Module.finrank Real E : Real) ^ 2 * rho ^ 2 *
-              (Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2 Hess)) ^ 2 := by ring
-          _ = 4 * (Module.finrank Real E : Real) ^ 2 * rho ^ 2 *
-              Tensor0SBundle.normSq0S (I := I) g x 2 Hess := by
-            rw [Real.sq_sqrt hHess0]
   have hconn0 :
       Real.sqrt (Tensor0SBundle.normSqRS
         (I := I) (g := h) (x := x) 1 2 D) <=
@@ -302,36 +332,11 @@ private theorem lapDiff_sq_core
     simpa only [D, covH, covG] using
       lcDiff_norm_le (I := I) (K := Set.univ) g h hEq
         (x := x) (Set.mem_univ x)
-  have hconn :
-      Real.sqrt (Tensor0SBundle.normSqRS
-        (I := I) (g := h) (x := x) 1 2 D) <=
-        (3 / 2 : Real) * (Real.sqrt ((2 : Real) ^ 3) * rho) :=
-    hconn0.trans (mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_left hone (Real.sqrt_nonneg _)) (by norm_num))
   have hD0 : 0 <= Tensor0SBundle.normSqRS
       (I := I) (g := h) (x := x) 1 2 D :=
     normSqRS_nonneg' (I := I) h x 1 2 D
-  have hconn_sq :
-      Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2 D <=
-        18 * rho ^ 2 := by
-    have hR : 0 <= (3 / 2 : Real) *
-        (Real.sqrt ((2 : Real) ^ 3) * rho) := by positivity
-    have hsquare := (sq_le_sq₀ (Real.sqrt_nonneg _) hR).2 hconn
-    calc
-      Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2 D =
-          (Real.sqrt (Tensor0SBundle.normSqRS
-            (I := I) (g := h) (x := x) 1 2 D)) ^ 2 := by
-        rw [Real.sq_sqrt hD0]
-      _ <= ((3 / 2 : Real) *
-          (Real.sqrt ((2 : Real) ^ 3) * rho)) ^ 2 := hsquare
-      _ = 18 * rho ^ 2 := by
-        have hsqrt : (Real.sqrt ((2 : Real) ^ 3)) ^ 2 = 8 := by norm_num
-        rw [mul_pow, mul_pow, hsqrt]
-        ring
   have hdu0 : 0 <= Tensor0SBundle.normSq0S (I := I) h x 1 du :=
     normSq0S_nonneg' (I := I) h x 1 du
-  have hdug0 : 0 <= Tensor0SBundle.normSq0S (I := I) g x 1 du :=
-    normSq0S_nonneg' (I := I) g x 1 du
   have hdu : Tensor0SBundle.normSq0S (I := I) h x 1 du <=
       2 * Tensor0SBundle.normSq0S (I := I) g x 1 du := by
     simpa using Tensor0SBundle.normSq0S_upper_le_of_equiv
@@ -345,54 +350,11 @@ private theorem lapDiff_sq_core
           Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 1 du) := by
     simpa only [B, D, covH, covG] using
       Tensor0SBundle.connOut_norm_le (I := I) h covH covG du
-  have hout : Tensor0SBundle.normSq0S (I := I) h x 2 B <=
-      Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2 D *
-        Tensor0SBundle.normSq0S (I := I) h x 1 du := by
-    have hR : 0 <= Real.sqrt (Tensor0SBundle.normSqRS
-        (I := I) (g := h) (x := x) 1 2 D) *
-        Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 1 du) := by positivity
-    have hsquare := (sq_le_sq₀ (Real.sqrt_nonneg _) hR).2 hout0
-    calc
-      Tensor0SBundle.normSq0S (I := I) h x 2 B =
-          (Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 2 B)) ^ 2 := by
-        rw [Real.sq_sqrt hB0]
-      _ <= (Real.sqrt (Tensor0SBundle.normSqRS
-          (I := I) (g := h) (x := x) 1 2 D) *
-          Real.sqrt (Tensor0SBundle.normSq0S (I := I) h x 1 du)) ^ 2 := hsquare
-      _ = Tensor0SBundle.normSqRS
-          (I := I) (g := h) (x := x) 1 2 D *
-            Tensor0SBundle.normSq0S (I := I) h x 1 du := by
-        rw [mul_pow, Real.sq_sqrt hD0, Real.sq_sqrt hdu0]
-  have hout' : Tensor0SBundle.normSq0S (I := I) h x 2 B <=
-      36 * rho ^ 2 * Tensor0SBundle.normSq0S (I := I) g x 1 du := by
-    calc
-      Tensor0SBundle.normSq0S (I := I) h x 2 B <=
-          Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2 D *
-            Tensor0SBundle.normSq0S (I := I) h x 1 du := hout
-      _ <= (18 * rho ^ 2) *
-          Tensor0SBundle.normSq0S (I := I) h x 1 du :=
-        mul_le_mul_of_nonneg_right hconn_sq hdu0
-      _ <= (18 * rho ^ 2) *
-          (2 * Tensor0SBundle.normSq0S (I := I) g x 1 du) :=
-        mul_le_mul_of_nonneg_left hdu (by positivity)
-      _ = 36 * rho ^ 2 *
-          Tensor0SBundle.normSq0S (I := I) g x 1 du := by ring
-  have hb_sq : b ^ 2 <= 36 * (Module.finrank Real E : Real) * rho ^ 2 *
-      Tensor0SBundle.normSq0S (I := I) g x 1 du := by
-    calc
-      b ^ 2 <= (Module.finrank Real (TangentSpace I x) : Real) *
-          Tensor0SBundle.normSq0S (I := I) h x 2 B := by
-        simpa only [b] using trace_sq_le (I := I) h x B
-      _ <= (Module.finrank Real (TangentSpace I x) : Real) *
-          (36 * rho ^ 2 *
-            Tensor0SBundle.normSq0S (I := I) g x 1 du) :=
-        mul_le_mul_of_nonneg_left hout' (by positivity)
-      _ = 36 * (Module.finrank Real E : Real) * rho ^ 2 *
-          Tensor0SBundle.normSq0S (I := I) g x 1 du := by
-        have hfr : Module.finrank Real (TangentSpace I x) =
-            Module.finrank Real E := rfl
-        rw [hfr]
-        ring
+  have hb0 : b ^ 2 <= (Module.finrank Real E : Real) *
+      Tensor0SBundle.normSq0S (I := I) h x 2 B := by
+    have hfr : Module.finrank Real (TangentSpace I x) =
+        Module.finrank Real E := rfl
+    simpa only [b, hfr] using trace_sq_le (I := I) h x B
   have hlap0 := lap_sub_conn (I := I) covH covG
     (leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) h)
@@ -409,25 +371,17 @@ private theorem lapDiff_sq_core
     simpa only [a, b, Hess, B, du, covH, covG, leviHessSec, LeviCivita,
       scalarLapTraceAt_eq_pair] using hlap0
   rw [hlap]
-  have hsub : (a - b) ^ 2 <= 2 * a ^ 2 + 2 * b ^ 2 := by
-    nlinarith [sq_nonneg (a + b)]
-  calc
-    (a - b) ^ 2 <= 2 * a ^ 2 + 2 * b ^ 2 := hsub
-    _ <= 2 * (4 * (Module.finrank Real E : Real) ^ 2 * rho ^ 2 *
-          Tensor0SBundle.normSq0S (I := I) g x 2 Hess) +
-        2 * (36 * (Module.finrank Real E : Real) * rho ^ 2 *
-          Tensor0SBundle.normSq0S (I := I) g x 1 du) :=
-      add_le_add
-        (mul_le_mul_of_nonneg_left ha_sq (by norm_num))
-        (mul_le_mul_of_nonneg_left hb_sq (by norm_num))
-    _ = 8 * (Module.finrank Real E : Real) ^ 2 * rho ^ 2 *
-          Tensor0SBundle.normSq0S (I := I) g x 2
-            (leviHessSec (I := I) g f hf x) +
-        72 * (Module.finrank Real E : Real) * rho ^ 2 *
-          Tensor0SBundle.normSq0S (I := I) g x 1
-            (duSec (I := I) f hf x) := by
-      simp only [Hess, du]
-      ring
+  exact lapDiff_sq_core_scalar a b (Module.finrank Real E : Real) rho
+    (Real.sqrt (Tensor0SBundle.normSq0S (I := I) g x 2
+      (metricTensor0S (I := I) h x - metricTensor0S (I := I) g x)))
+    (metricDerivNorm (I := I) 1 h g g x)
+    (Tensor0SBundle.normSq0S (I := I) g x 2 Hess)
+    (Tensor0SBundle.normSqRS (I := I) (g := h) (x := x) 1 2 D)
+    (Tensor0SBundle.normSq0S (I := I) h x 1 du)
+    (Tensor0SBundle.normSq0S (I := I) g x 1 du)
+    (Tensor0SBundle.normSq0S (I := I) h x 2 B)
+    (Nat.cast_nonneg _) hrho hHess0 hD0 hdu0 hB0 hzero hone
+    ha0 hconn0 hdu hout0 hb0
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

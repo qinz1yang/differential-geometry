@@ -204,8 +204,12 @@ theorem exists_continuousOn_tensorHsInclusion_eq_of_parameterDerivative_lift
           tensorHsInclusion (g := g) (r := 0) (s := 0)
             (by push_cast; linarith : (n : ℝ) + 2 ≤ ((n + 1 : ℕ) : ℝ) + 2)) (w x) = u x := by
   let _ := Fintype.ofFinite ι
-  let A := ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterDerivativeReconstructionState g n)
-  let B := ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterDerivativeReconstructionDerivative g n)
+  let A : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 : ℕ) : ℝ) + 2)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterDerivativeReconstructionState g n)
+  let B : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((n : ℝ) + 2)) →L[ℝ]
+      PiLp 2 (fun _ : ι => TensorHs g 0 0 (((n + 1 : ℕ) : ℝ) + 2)) :=
+    ContinuousLinearMap.piLpMap 2 (fun _ : ι => parameterDerivativeReconstructionDerivative g n)
   refine ⟨fun x => A (u x) - B (v x),
     (A.continuous.comp_continuousOn hu).sub (B.continuous.comp_continuousOn hv), ?_⟩
   intro x hx

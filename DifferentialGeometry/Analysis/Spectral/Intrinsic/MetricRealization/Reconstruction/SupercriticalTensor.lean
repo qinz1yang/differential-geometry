@@ -713,28 +713,29 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
           (tensorL2ChartComponent (I := I) (M := M) g r s w γ Q) :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) := by
   classical
-  set W : EuclN → ℝ := fun y => chartPushedRaw I β
-    (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y with hW_def
-  set A : EuclN → ℝ := fun y => chartPushedRaw I β
+  let W : EuclN → ℝ := fun y => chartPushedRaw I β
+    (fun x => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) y
+  let A : EuclN → ℝ := fun y => chartPushedRaw I β
     (fun x => if x ∈ (chartAt H γ).source then
       transitionCoeff (E := E) (I := I) (M := M) r s γ β P₀ Q x *
         tensorChartComponentRaw (I := I) (M := M) g r s
           (wSmoothChart (I := I) (M := M) g r s w h_all γ)
           γ Q.1 Q.2 x
-      else 0) y with hA_def
-  set B : EuclN → ℝ := fun y =>
+      else 0) y
+  let B : EuclN → ℝ := fun y =>
     ((chartTransitionTransportCLM (I := I) (M := M) r s γ β P₀ Q
         (tensorL2ChartComponent (I := I) (M := M) g r s w γ Q) :
-        Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y with hB_def
-  set RHS : EuclN → ℝ := fun y =>
+        Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y
+  let RHS : EuclN → ℝ := fun y =>
     chartPushedRaw (I := I) (M := M) β
         (transportCoeffManifold (I := I) (M := M) r s γ β P₀ Q) y *
       wChartComp (I := I) (M := M) g r s w γ Q
-        (chartTransitionEuclid (I := I) (M := M) β γ y) with hRHS_def
-  have hB_eq : B =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] RHS := by
-    have h := chartTransitionTransportCLM_coeFn_aeEq (I := I) (M := M) r s γ β
+        (chartTransitionEuclid (I := I) (M := M) β γ y)
+  change (fun y => W y * A y)
+    =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] (fun y => W y * B y)
+  have hB_eq : B =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] RHS :=
+    chartTransitionTransportCLM_coeFn_aeEq (I := I) (M := M) r s γ β
       P₀ Q (tensorL2ChartComponent (I := I) (M := M) g r s w γ Q)
-    exact h.trans (Filter.EventuallyEq.of_eq rfl)
   have h_goal : (fun y => W y * A y)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) β] (fun y => W y * RHS y) := by
     have hΩ_open : IsOpen (chartOverlapEuclid (I := I) (M := M) β γ) :=
@@ -787,8 +788,7 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
       have hA_y : A y =
           transitionCoeff (E := E) (I := I) (M := M) r s γ β P₀ Q z *
             chosenComp_w (I := I) (M := M) g r s w h_all γ Q zγ := by
-        rw [hA_def]
-        simp only
+        dsimp only [A]
         rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
           ← hz_def, ite_eq_left hz_sourceγ]
         congr 1
@@ -806,8 +806,7 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
                 C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
             transitionCoeff (E := E) (I := I) (M := M) r s γ β P₀ Q z) *
           wChartComp (I := I) (M := M) g r s w γ Q zγ := by
-        rw [hRHS_def]
-        simp only
+        dsimp only [RHS]
         rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
           ← hz_def, transportCoeffManifold_apply, hT_eq]
       have h_cutγ : chartKernelCutoffPushed (I := I) (M := M) γ zγ =
@@ -817,14 +816,13 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
           (I := I) (M := M) γ hz_sourceγ
       rw [hT_eq] at hy_cc hy_kc
       rw [h_cutγ] at hy_kc
-      set Eγ : ℝ := wChartComp (I := I) (M := M) g r s w γ Q zγ with hEγ_def
+      let Eγ : ℝ := wChartComp (I := I) (M := M) g r s w γ Q zγ
       rw [hA_y, hy_cc, hRHS_y]
       by_cases hWy : W y = 0
       · rw [hWy, zero_mul, zero_mul]
       · have hWy_val : W y =
             ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) z := by
-          rw [hW_def]
-          simp only
+          dsimp only [W]
           rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
             ← hz_def]
         have hz_pou : z ∈ tsupport
@@ -837,11 +835,15 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
             C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 1 :=
           chartKernelCutoff_eqOn_one (I := I) (M := M) β hz_pou
         rw [h_cutβ, one_mul]
-        rw [show transitionCoeff (E := E) (I := I) (M := M) r s γ β P₀ Q z * Eγ =
-            transitionCoeff (E := E) (I := I) (M := M) r s γ β P₀ Q z *
+        exact congrArg (fun t : ℝ => W y * t)
+          ((congrArg
+            (fun t : ℝ => transitionCoeff (E := E) (I := I) (M := M)
+              r s γ β P₀ Q z * t) hy_kc).trans
+            ((mul_left_comm
+              (transitionCoeff (E := E) (I := I) (M := M) r s γ β P₀ Q z)
               (((chartKernelCutoff (I := I) (M := M) γ :
-                  C^∞⟮I, M; ℝ⟯) : M → ℝ) z * Eγ) from by rw [← hy_kc]]
-        ring
+                C^∞⟮I, M; ℝ⟯) : M → ℝ) z) Eγ).trans
+              (mul_assoc _ _ _).symm))
     have h_off_overlap : ∀ y, y ∉ chartOverlapEuclid (I := I) (M := M) β γ →
         W y * A y = W y * RHS y := by
       intro y hy_notin
@@ -854,13 +856,11 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
             ((mem_chartOverlapEuclid_iff_of_mem_chartTargetEuclid
               (I := I) (M := M) β γ hy_target).mpr hz_sourceγ)
         have hA_y : A y = 0 := by
-          rw [hA_def]
-          simp only
+          dsimp only [A]
           rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
             ← hz_def, ite_eq_right hz_notin_sourceγ]
         have hRHS_y : RHS y = 0 := by
-          rw [hRHS_def]
-          simp only
+          dsimp only [RHS]
           have h_cutγ_zero : ((chartKernelCutoff (I := I) (M := M) γ :
               C^∞⟮I, M; ℝ⟯) : M → ℝ) z = 0 :=
             image_eq_zero_of_notMem_tsupport (fun h =>
@@ -869,13 +869,12 @@ private lemma wSmoothChart_transport_term_aeEq (w : TensorL2 r s g)
           have h_coeff_zero : chartPushedRaw (I := I) (M := M) β
               (transportCoeffManifold (I := I) (M := M) r s γ β P₀ Q) y = 0 := by
             rw [chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hy_target,
-              ← hz_def, transportCoeffManifold_apply, h_cutγ_zero]
-            ring
+              ← hz_def, transportCoeffManifold_apply, h_cutγ_zero,
+              mul_zero, zero_mul]
           rw [h_coeff_zero, zero_mul]
         rw [hA_y, hRHS_y]
       · have hWy : W y = 0 := by
-          rw [hW_def]
-          simp only
+          dsimp only [W]
           exact chartPushedRaw_apply_of_notMem (I := I) (M := M) β _ hy_target
         rw [hWy, zero_mul, zero_mul]
     exact ae_eq_of_ae_eq_restrict_of_eqOn_compl' hΩ_meas h_on_overlap

@@ -106,8 +106,8 @@ theorem integral_weak_chart_gradient_test_eq_christoffel
     rw [hLx]
     dsimp only [L₀] at ⊢ hΓ
     change Γ x j = fderiv ℝ B (z x) _ _ _ - (1 / 2 : ℝ) * fderiv ℝ B (z x) _ _ _ at hΓ
-    have hΓζ := congrArg (fun t : ℝ => ζ x * t) hΓ
-    nlinarith [hΓζ]
+    rw [hΓ]
+    ring
   change (∫ x in Metric.ball x₀ a, ∑ j : Fin 2,
     (2 * (fderiv ℝ ζ x (EuclideanSpace.single j 1)) * (DeGiorgi.weakGradientColumn hz x j) k -
       ζ x * (2 * (fderiv ℝ B (z x) (DeGiorgi.weakGradientColumn hz x j))
@@ -117,7 +117,8 @@ theorem integral_weak_chart_gradient_test_eq_christoffel
   rw [integral_congr_ae hrewrite, integral_const_mul] at hzero
   have hsmall : (∫ x in Metric.ball x₀ a, ∑ j : Fin 2,
       ((DeGiorgi.weakGradientColumn hz x j) k * fderiv ℝ ζ x (EuclideanSpace.single j 1) -
-        ζ x * Γ x j)) = 0 := by linarith
+        ζ x * Γ x j)) = 0 := by
+    exact (mul_eq_zero.mp hzero).resolve_left two_ne_zero
   change (∫ x in Metric.ball x₀ ρ, ∑ j : Fin 2,
       ((DeGiorgi.weakGradientColumn hz x j) k * fderiv ℝ ζ x (EuclideanSpace.single j 1) -
         ζ x * Γ x j)) = 0

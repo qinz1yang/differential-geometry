@@ -1208,6 +1208,68 @@ private theorem isom_rec_le
   rw [iteratedFDeriv_sub_apply hpost hpre]
   exact (norm_sub_le _ _).trans (add_le_add hpost_bound hpre_bound)
 
+private theorem weighted_convolution_le
+    (m : Nat) (a b A B : Nat → Real)
+    (ha : ∀ i, i ≤ m → a i ≤ A i)
+    (hb : ∀ i, i ≤ m → b i ≤ B i)
+    (hb_nonneg : ∀ i, i ≤ m → 0 ≤ b i)
+    (hA_nonneg : ∀ i, i ≤ m → 0 ≤ A i) :
+    (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) * a i * b (m - i)) ≤
+      ∑ i ∈ Finset.range (m + 1), (m.choose i : Real) * A i * B (m - i) := by
+  refine Finset.sum_le_sum fun i hi_mem => ?_
+  have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
+  exact mul_le_mul
+    (mul_le_mul_of_nonneg_left (ha i him) (Nat.cast_nonneg _))
+    (hb (m - i) (Nat.sub_le m i))
+    (hb_nonneg (m - i) (Nat.sub_le m i))
+    (mul_nonneg (Nat.cast_nonneg _) (hA_nonneg i him))
+
+private theorem isom_recurrence_mono
+    (m : Nat) (p q r : Real) (a b c A B C : Nat → Real)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r)
+    (ha : ∀ i, i ≤ m → a i ≤ A i)
+    (hb : ∀ i, i ≤ m → b i ≤ B i)
+    (hc : ∀ i, i ≤ m → c i ≤ C i)
+    (ha_nonneg : ∀ i, i ≤ m → 0 ≤ a i)
+    (hb_nonneg : ∀ i, i ≤ m → 0 ≤ b i)
+    (hA_nonneg : ∀ i, i ≤ m → 0 ≤ A i)
+    (hC_nonneg : ∀ i, i ≤ m → 0 ≤ C i) :
+    p * (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) * a i * b (m - i)) +
+        q * (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) *
+          (r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * c j * a (i - j)) *
+          a (m - i)) ≤
+      p * (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) * A i * B (m - i)) +
+        q * (∑ i ∈ Finset.range (m + 1), (m.choose i : Real) *
+          (r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * C j * A (i - j)) *
+          A (m - i)) := by
+  have hleft : ∀ i, i ≤ m →
+      r * (∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * c j * a (i - j)) ≤
+        r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * C j * A (i - j) := by
+    intro i him
+    exact mul_le_mul_of_nonneg_left
+      (weighted_convolution_le i c a C A
+        (fun j hji => hc j (hji.trans him))
+        (fun j hji => ha j (hji.trans him))
+        (fun j hji => ha_nonneg j (hji.trans him))
+        (fun j hji => hC_nonneg j (hji.trans him))) hr
+  have hleft_nonneg : ∀ i, i ≤ m →
+      0 ≤ r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * C j * A (i - j) := by
+    intro i him
+    refine mul_nonneg hr (Finset.sum_nonneg fun j hj_mem => ?_)
+    have hji : j ≤ i := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj_mem)
+    exact mul_nonneg
+      (mul_nonneg (Nat.cast_nonneg _) (hC_nonneg j (hji.trans him)))
+      (hA_nonneg (i - j) ((Nat.sub_le i j).trans him))
+  exact add_le_add
+    (mul_le_mul_of_nonneg_left
+      (weighted_convolution_le m a b A B ha hb hb_nonneg hA_nonneg) hp)
+    (mul_le_mul_of_nonneg_left
+      (weighted_convolution_le m
+        (fun i => r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * c j * a (i - j))
+        a
+        (fun i => r * ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) * C j * A (i - j))
+        A hleft ha ha_nonneg hleft_nonneg) hq)
+
 private theorem isom_next_le
     [CompleteSpace E0]
     (B C : E0 → E0 →L[Real] E0 →L[Real] Real)
@@ -1300,94 +1362,24 @@ private theorem isom_next_le
           (𝕜 := Real) (f := fderiv Real Phi) (x := x) (n := m)).symm
     _ ≤ isomNextBudget (E0 := E0) D P m := hrec.trans (by
       unfold isomNextBudget
-      apply add_le_add
-      · refine mul_le_mul_of_nonneg_left ?_
-          (norm_nonneg (postBilinCLM (E0 := E0)))
-        refine Finset.sum_le_sum fun i hi_mem => ?_
-        have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
-        have hpair := mul_le_mul (hAderiv i him)
-          (hKBderiv (m - i) (Nat.sub_le m i))
-          (norm_nonneg _) (pow_nonneg hP_nonneg _)
-        calc
-          (m.choose i : Real) * ‖iteratedFDeriv Real i (fderiv Real Phi) x‖ *
-                ‖iteratedFDeriv Real (m - i)
-                  (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x‖ =
-              (m.choose i : Real) *
-                (‖iteratedFDeriv Real i (fderiv Real Phi) x‖ *
-                  ‖iteratedFDeriv Real (m - i)
-                    (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x‖) := by ring
-          _ ≤ (m.choose i : Real) *
-                (P ^ (i + 1) * raisedBudget (E0 := E0) D (m - i)) :=
-            mul_le_mul_of_nonneg_left hpair (Nat.cast_nonneg _)
-          _ = (m.choose i : Real) * P ^ (i + 1) *
-                raisedBudget (E0 := E0) D (m - i) := by ring
-      · refine mul_le_mul_of_nonneg_left ?_
-          (norm_nonneg (preRightCLM (E0 := E0)))
-        refine Finset.sum_le_sum fun i hi_mem => ?_
-        have him : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi_mem)
-        have hleft :
-            ‖preLeftCLM (E0 := E0)‖ *
-                ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                  ‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                  ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖ ≤
-              ‖preLeftCLM (E0 := E0)‖ *
-                ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                  raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1) := by
-          refine mul_le_mul_of_nonneg_left ?_
-            (norm_nonneg (preLeftCLM (E0 := E0)))
-          refine Finset.sum_le_sum fun j hj_mem => ?_
-          have hji : j ≤ i := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj_mem)
-          have hpair := mul_le_mul (hKCderiv j (hji.trans him))
-            (hAderiv (i - j) (Nat.sub_le i j |>.trans him))
-            (norm_nonneg _) (raisedComp_nonneg (E0 := E0) hD_nonneg hP_nonneg j)
-          calc
-            (i.choose j : Real) *
-                  ‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                  ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖ =
-                (i.choose j : Real) *
-                  (‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                    ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖) := by ring
-            _ ≤ (i.choose j : Real) *
-                  (raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1)) :=
-              mul_le_mul_of_nonneg_left hpair (Nat.cast_nonneg _)
-            _ = (i.choose j : Real) * raisedCompBudget (E0 := E0) D P j *
-                  P ^ (i - j + 1) := by ring
-        have hleft_nonneg :
-            0 ≤ ‖preLeftCLM (E0 := E0)‖ *
-              ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1) := by
-          exact mul_nonneg (norm_nonneg (preLeftCLM (E0 := E0)))
-            (Finset.sum_nonneg fun j _ =>
-              mul_nonneg
-                (mul_nonneg (Nat.cast_nonneg _)
-                  (raisedComp_nonneg (E0 := E0) hD_nonneg hP_nonneg j))
-                (pow_nonneg hP_nonneg _))
-        have hpair := mul_le_mul hleft (hAderiv (m - i) (Nat.sub_le m i))
-          (norm_nonneg _) hleft_nonneg
-        calc
-          (m.choose i : Real) *
-                (‖preLeftCLM (E0 := E0)‖ *
-                  ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                    ‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                    ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖) *
-                ‖iteratedFDeriv Real (m - i) (fderiv Real Phi) x‖ =
-              (m.choose i : Real) *
-                ((‖preLeftCLM (E0 := E0)‖ *
-                  ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                    ‖iteratedFDeriv Real j (fun y => KC (Phi y)) x‖ *
-                    ‖iteratedFDeriv Real (i - j) (fderiv Real Phi) x‖) *
-                  ‖iteratedFDeriv Real (m - i) (fderiv Real Phi) x‖) := by ring
-          _ ≤ (m.choose i : Real) *
-                ((‖preLeftCLM (E0 := E0)‖ *
-                  ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                    raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1)) *
-                  P ^ (m - i + 1)) :=
-            mul_le_mul_of_nonneg_left hpair (Nat.cast_nonneg _)
-          _ = (m.choose i : Real) *
-                (‖preLeftCLM (E0 := E0)‖ *
-                  ∑ j ∈ Finset.range (i + 1), (i.choose j : Real) *
-                    raisedCompBudget (E0 := E0) D P j * P ^ (i - j + 1)) *
-                P ^ (m - i + 1) := by ring)
+      exact isom_recurrence_mono m
+        ‖postBilinCLM (E0 := E0)‖ ‖preRightCLM (E0 := E0)‖ ‖preLeftCLM (E0 := E0)‖
+        (fun i => ‖iteratedFDeriv Real i (fderiv Real Phi) x‖)
+        (fun i => ‖iteratedFDeriv Real i
+          (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x‖)
+        (fun i => ‖iteratedFDeriv Real i (fun y => KC (Phi y)) x‖)
+        (fun i => P ^ (i + 1))
+        (fun i => raisedBudget (E0 := E0) D i)
+        (fun i => raisedCompBudget (E0 := E0) D P i)
+        (norm_nonneg (postBilinCLM (E0 := E0)))
+        (norm_nonneg (preRightCLM (E0 := E0)))
+        (norm_nonneg (preLeftCLM (E0 := E0)))
+        hAderiv hKBderiv hKCderiv
+        (fun i _ => norm_nonneg (iteratedFDeriv Real i (fderiv Real Phi) x))
+        (fun i _ => norm_nonneg (iteratedFDeriv Real i
+          (fun y => raisedKoszulOp (B y) (fderiv Real B y)) x))
+        (fun _ _ => pow_nonneg hP_nonneg _)
+        (fun i _ => raisedComp_nonneg (E0 := E0) hD_nonneg hP_nonneg i))
 
 private theorem isom_deriv_le
     [CompleteSpace E0]

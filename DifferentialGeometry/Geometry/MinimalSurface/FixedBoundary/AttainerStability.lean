@@ -776,25 +776,9 @@ theorem every_area_attaining_exterior_disk_jacobi_form
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
         (fun t => Diffeomorph.compactSupportFlow X hX hXc t (U q)) 0 (1 : ℝ))
       (φ q • ν q)
-    have hv : @Eq (EuclideanSpace ℝ (Fin 3))
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
-          (fun t => Diffeomorph.compactSupportFlow X hX hXc t (u zK)) 0 (1 : ℝ))
-        ((1 : ℝ) • (φ q • ν q)) := by
-      exact congrArg (fun K : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => K (1 : ℝ))
-        (hderiv q).mfderiv
-    have heval : @Eq (EuclideanSpace ℝ (Fin 3))
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
-          (fun t => Diffeomorph.compactSupportFlow X hX hXc t (U q)) 0 (1 : ℝ))
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
-          (fun t => Diffeomorph.compactSupportFlow X hX hXc t (u zK)) 0 (1 : ℝ)) :=
-      congrArg (fun curve : ℝ → M =>
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3) curve 0 (1 : ℝ) : EuclideanSpace ℝ (Fin 3))) hcurve
-    have hv_one : @Eq (EuclideanSpace ℝ (Fin 3))
-        (mfderiv 𝓘(ℝ, ℝ) (𝓡 3)
-          (fun t => Diffeomorph.compactSupportFlow X hX hXc t (u zK)) 0 (1 : ℝ))
-        (φ q • ν q) := by
-      simpa only [one_smul] using hv
-    exact @Eq.trans (EuclideanSpace ℝ (Fin 3)) _ _ _ heval hv_one
+    rw [hcurve]
+    exact (congrArg (fun K : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 3) => K (1 : ℝ))
+      (hderiv q).mfderiv).trans (one_smul ℝ (φ q • ν q))
   have hflows : ∀ (φ : D → ℝ),
       ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ φ → HasCompactSupport φ →
       ∃ (X : ∀ x : M, TangentSpace (𝓡 3) x)
@@ -864,9 +848,9 @@ theorem every_area_attaining_exterior_disk_jacobi_form
   intro b hb
   have hv := hvariation b hb
   refine ⟨hv.1, hv.2.2, ?_⟩
-  rw [← hv.2.2.deriv]
-  exact DifferentialGeometry.Analysis.second_deriv_nonneg_of_isLocalMin
-    hmin hv.2.1.continuousAt
+  exact hv.2.2.deriv ▸
+    DifferentialGeometry.Analysis.second_deriv_nonneg_of_isLocalMin
+      hmin hv.2.1.continuousAt
 
 end DifferentialGeometry.Geometry.MinimalSurface
 

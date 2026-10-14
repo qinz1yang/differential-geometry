@@ -69,13 +69,16 @@ theorem IsWeakEvolutionSolution.integral_cutoff_volumeDensity_test_le
             (smoothMulH1ComplDirichlet q
               (riemannianVolumeDensitySmoothMap (G.metric t) q) (L (u t))) ∂timeMeasure T) ≤
           (3 * (K : ℝ) / 2) * ∫ t, B (u t) (u t) ∂timeMeasure T := by
+  let V := H1ComplDirichlet q
+  let J : V →L[ℝ] Lp ℝ 2 (riemannianVolumeMeasure (I := I_hs) (M := M) q) :=
+    H1ComplDirichletToLp q
   obtain ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, htest⟩ :=
     hu.integral_cutoff_steklovAverage_test_volumeDensity_swap hXcont hacont
   refine ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, ?_⟩
   intro L B hB hBpos ζ K hζsmooth hζ hζpos hζlip hζ0 hζT
-  let : NormedAddCommGroup (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q) :=
+  let : NormedAddCommGroup (V →L[ℝ] V) :=
     ContinuousLinearMap.toNormedAddCommGroup
-  let S : ℝ → H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q := fun t =>
+  let S : ℝ → V →L[ℝ] V := fun t =>
     smoothMulH1ComplDirichlet q (riemannianVolumeDensitySmoothMap (G.metric t) q)
   have hSc : ContinuousOn S (Icc (0 : ℝ) T) :=
     ((contDiffOn_one_smoothMulH1ComplDirichlet q _ D.regular_isOpen
@@ -95,7 +98,7 @@ theorem IsWeakEvolutionSolution.integral_cutoff_volumeDensity_test_le
   have hF₀b (t : ℝ) : ‖F₀ t‖ ≤ C₀ :=
     norm_dirichletWeakFormComplOnIco_le G.metric X a Ca Bx hCa0 ha hX
       hCg hequiv Cv hCv0 hCvtop hvol t
-  let F : ℝ → H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
+  let F : ℝ → V →L[ℝ] V →L[ℝ] ℝ :=
     fun t => (F₀ t).bilinearComp (ContinuousLinearMap.id ℝ _) ((S t).comp L)
   have hF : ∀ y z, AEStronglyMeasurable (fun t => F t y z) (timeMeasure T) := by
     intro y z
@@ -116,16 +119,16 @@ theorem IsWeakEvolutionSolution.integral_cutoff_volumeDensity_test_le
   apply u.integral_mul_bilinear_le_of_cutoff_steklov_identity F hF hFb B hB hBpos
     hζsmooth hζ hζpos hζlip
   intro s hs
-  let U : ℝ → H1ComplDirichlet q := (Icc (0 : ℝ) T).indicator u
-  let W : ℝ → H1ComplDirichlet q := fun t => steklovAverage s U t
-  let Q : ℝ → H1ComplDirichlet q := fun t => s⁻¹ • (U (t + s) - U t)
+  let U : ℝ → V := (Icc (0 : ℝ) T).indicator u
+  let W : ℝ → V := fun t => steklovAverage s U t
+  let Q : ℝ → V := fun t => s⁻¹ • (U (t + s) - U t)
   have hW : MemLp W 2 (timeMeasure T) :=
     (memLp_congr_ae (timeL2.coeFn_steklovAverage s u)).mp (Lp.memLp (u.steklovAverage s))
   have hU : MemLp U 2 volume :=
     (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp u)
   have hQ : MemLp Q 2 (timeMeasure T) :=
     (((hU.comp_measurePreserving (measurePreserving_add_right volume s)).sub hU).const_smul s⁻¹).restrict _
-  have hintB (v : ℝ → H1ComplDirichlet q) (hv : MemLp v 2 (timeMeasure T)) :
+  have hintB (v : ℝ → V) (hv : MemLp v 2 (timeMeasure T)) :
       Integrable (fun t => B (u t) (v t)) (timeMeasure T) :=
     MeasureTheory.integrable_bilinear_of_apply_aestronglyMeasurable (fun _ => B)
       (fun _ _ => aestronglyMeasurable_const) (Eventually.of_forall fun _ => le_rfl) (Lp.memLp u) hv
@@ -138,19 +141,19 @@ theorem IsWeakEvolutionSolution.integral_cutoff_volumeDensity_test_le
     hI₁.congr (Eventually.of_forall fun _ => rfl)
   have hI₂p : Integrable (fun t => ζ t * B (u t) (Q t)) (timeMeasure T) :=
     hI₂.congr (Eventually.of_forall fun _ => rfl)
-  have hpair (t : ℝ) : inner ℝ (H1ComplDirichletToLp q (u t))
-      (H1ComplDirichletToLp q (L (_root_.deriv ζ t • W t + ζ t • Q t))) =
+  have hpair (t : ℝ) : inner ℝ (J (u t))
+      (J (L (_root_.deriv ζ t • W t + ζ t • Q t))) =
       -(_root_.deriv ζ t * B (u t) (W t) + ζ t * B (u t) (Q t)) := by
-    change inner ℝ (H1ComplDirichletToLp q (u t))
-      (H1ComplDirichletToLp q (L (_root_.deriv ζ t • W t + ζ t • Q t))) =
-      -(_root_.deriv ζ t * -inner ℝ (H1ComplDirichletToLp q (u t))
-        (H1ComplDirichletToLp q (L (W t))) + ζ t * -inner ℝ (H1ComplDirichletToLp q (u t))
-        (H1ComplDirichletToLp q (L (Q t))))
-    simp only [map_add, map_smul, inner_add_right, inner_smul_right]
-    ring
+    change inner ℝ (J (u t))
+      (J (L (_root_.deriv ζ t • W t + ζ t • Q t))) =
+      -(_root_.deriv ζ t * -inner ℝ (J (u t))
+        (J (L (W t))) + ζ t * -inner ℝ (J (u t))
+        (J (L (Q t))))
+    simp only [map_add, map_smul, inner_add_right, inner_smul_right, mul_neg,
+      ← neg_add, neg_neg]
   have h := htest L s ζ hζsmooth.contDiffOn hζ0 hζT
-  have htime : (∫ t, inner ℝ (H1ComplDirichletToLp q (u t))
-      (H1ComplDirichletToLp q (L (_root_.deriv ζ t • W t + ζ t • Q t))) ∂timeMeasure T) =
+  have htime : (∫ t, inner ℝ (J (u t))
+      (J (L (_root_.deriv ζ t • W t + ζ t • Q t))) ∂timeMeasure T) =
       -((∫ t, _root_.deriv ζ t * B (u t) (W t) ∂timeMeasure T) +
         ∫ t, ζ t * B (u t) (Q t) ∂timeMeasure T) := by
     rw [← integral_add hI₁p hI₂p, ← integral_neg]
@@ -161,14 +164,14 @@ theorem IsWeakEvolutionSolution.integral_cutoff_volumeDensity_test_le
     filter_upwards [] with t
     simp only [map_smul, smul_eq_mul, F, ContinuousLinearMap.bilinearComp_apply,
       ContinuousLinearMap.id_apply, ContinuousLinearMap.comp_apply]
-  change (∫ t, inner ℝ (H1ComplDirichletToLp q (u t))
-      (H1ComplDirichletToLp q (L (_root_.deriv ζ t • W t + ζ t • Q t))) ∂timeMeasure T) +
+  change (∫ t, inner ℝ (J (u t))
+      (J (L (_root_.deriv ζ t • W t + ζ t • Q t))) ∂timeMeasure T) +
       (∫ t, F₀ t (u t) (S t (L (ζ t • W t))) ∂timeMeasure T) = 0 at h
   rw [htime, hspace] at h
   change (∫ t, ζ t * F t (u t) (W t) ∂timeMeasure T) =
     (∫ t, _root_.deriv ζ t * B (u t) (W t) ∂timeMeasure T) +
       ∫ t, ζ t * B (u t) (Q t) ∂timeMeasure T
-  linarith
+  exact sub_eq_zero.mp ((sub_eq_add_neg _ _).trans ((add_comm _ _).trans h))
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet
 

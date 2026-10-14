@@ -632,19 +632,20 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
   obtain ⟨ε, hεdef⟩ : ∃ ε : ℝ, ε = min (min ρa ρg) ρR / 80 := ⟨_, rfl⟩
   have hε : 0 < ε := by rw [hεdef]; positivity
   have hεa : 80 * ε ≤ ρa := by
-    rw [hεdef]; linarith [min_le_left (min ρa ρg) ρR, min_le_left ρa ρg]
+    rw [hεdef]; linarith only [min_le_left (min ρa ρg) ρR, min_le_left ρa ρg]
   have hεg : 80 * ε ≤ ρg := by
-    rw [hεdef]; linarith [min_le_left (min ρa ρg) ρR, min_le_right ρa ρg]
-  have hεR : 80 * ε ≤ ρR := by rw [hεdef]; linarith [min_le_right (min ρa ρg) ρR]
+    rw [hεdef]; linarith only [min_le_left (min ρa ρg) ρR, min_le_right ρa ρg]
+  have hεR : 80 * ε ≤ ρR := by rw [hεdef]; linarith only [min_le_right (min ρa ρg) ρR]
   have hgap : ∀ p ∈ crit, ∀ q ∈ crit, f p < f q → f p + 40 * ε < f q := by
     intro p hp q hq hlt
     have := hρgT (p, q) (Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨hp, hq⟩, hlt⟩)
     simp only at this
-    linarith
+    linarith only [this, hεg, hε]
   have hab : ∀ p ∈ crit, a + 40 * ε < f p ∧ f p + 40 * ε < b := by
     intro p hp
     have := hρaT p hp
-    constructor <;> linarith [min_le_left (f p - a) (b - f p), min_le_right (f p - a) (b - f p)]
+    constructor <;> linarith only [this, hεa, hε, min_le_left (f p - a) (b - f p),
+      min_le_right (f p - a) (b - f p)]
   have hRsq : ∀ p hp, 80 * ε ≤ (D.chart p hp).R ^ 2 := fun p hp =>
     hεR.trans (hρRT ⟨p, hp⟩ (Finset.mem_attach _ _))
   have hinj' : ∀ p ∈ crit, ∀ q ∈ crit, f p = f q → p = q :=
@@ -656,10 +657,10 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
     rcases Nat.lt_or_gt_of_ne hne with h | h
     · have := hsi m q ((hcrit m).1 hm).1 ((hcrit q).1 hq).1 ((hcrit m).1 hm).2
         ((hcrit q).1 hq).2 h
-      linarith
+      linarith only [this, h1]
     · have := hsi q' m ((hcrit q').1 hq').1 ((hcrit m).1 hm).1 ((hcrit q').1 hq').2
         ((hcrit m).1 hm).2 (by rw [← hqq']; exact h)
-      linarith
+      linarith only [this, h2]
   obtain ⟨ρ₀, hρ₀, hρ₀T⟩ := exists_pos_le_forall_finset crit.attach
     (fun p => (D.chart p.1 p.2).r₀) fun p _ => (D.chart p.1 p.2).hr₀
   obtain ⟨ρi, hρi, hρiA, -, hρiε, -⟩ := GradientLikeStrip.exists_small_radius hρ₀ hρ₀ hε one_pos
@@ -670,12 +671,12 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
   have hD₀r₀ : ∀ q hq, (D₀.chart q hq).r₀ ^ 2 < ε / 2 := fun q hq => by
     rw [hD₀2 q hq]
     have : (ρi / 2) ^ 2 = ρi ^ 2 / 4 := by ring
-    rw [this]; linarith
+    rw [this]; linarith only [hρiε, hε]
   have hD₀rm : ∀ q hq, 80 * ε ≤ D₀.rm q hq ^ 2 := fun q hq => by
     rw [hD₀3 q hq, hrm q hq]; exact hRsq q hq
   obtain ⟨D₁, hD1, hD2, hD3, hD4, hD5, hD6⟩ := GradientLikeStrip.exists_stageInvIdx_all hfs D₀ hε
-    hgap hab hinj' hmid (fun q hq => by linarith [hD₀R q hq]) hD₀r₀
-    (fun q hq => by linarith [hD₀rm q hq])
+    hgap hab hinj' hmid (fun q hq => by linarith only [hD₀R q hq, hε]) hD₀r₀
+    (fun q hq => by linarith only [hD₀rm q hq, hε])
   have hS₁ : ∀ q (hq : q ∈ crit), 1 ≤ morseIndex I f q →
       q ∈ crit.filter fun q => 1 ≤ morseIndex I f q := fun q hq h => Finset.mem_filter.2 ⟨hq, h⟩
   have hD₁R : ∀ q hq, 80 * ε ≤ (D₁.chart q hq).R ^ 2 := fun q hq => by
@@ -687,15 +688,15 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       f x ∈ Icc (f m - ε / 16) (f m + ε / 16) := by
     intro m hm x hx
     have h := (D₁.chart m hm).f_mem_Icc_of_mem_image_le
-      (by linarith [D₁.r₀_lt_R m hm, (D₁.chart m hm).hr₀]) hx
+      (by linarith only [D₁.r₀_lt_R m hm, (D₁.chart m hm).hr₀]) hx
     have h1 := hD₁r₀ m hm
     have h2 : ((D₁.chart m hm).r₀ / 2) ^ 2 = (D₁.chart m hm).r₀ ^ 2 / 4 := by ring
     rw [h2] at h
-    constructor <;> linarith [h.1, h.2]
+    constructor <;> linarith only [h.1, h.2, h1]
   have hhalfsub : ∀ m (hm : m ∈ crit),
       (D₁.chart m hm).χ '' {z | morseNorm n z ≤ (D₁.chart m hm).r₀ / 2} ⊆ D₁.smallBall m hm :=
     fun m hm => image_mono fun z (hz : morseNorm n z ≤ _) => show morseNorm n z < _ by
-      linarith [(D₁.chart m hm).hr₀]
+      linarith only [hz, (D₁.chart m hm).hr₀]
   have hpairTube : ∀ q (hq : q ∈ crit) q' (hq' : q' ∈ crit), 1 ≤ morseIndex I f q →
       morseIndex I f q' = morseIndex I f q → f q < f q' →
       ∃ δ₀, 0 < δ₀ ∧ ∀ δ, 0 < δ → δ ≤ δ₀ →
@@ -707,7 +708,7 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
     intro q hq q' hq' hq1 hqq' hlt
     have hgapq := hgap q hq q' hq' hlt
     obtain ⟨δ₁, hδ₁, hdisj₁⟩ := D₁.exists_tube_disjoint q hq q' hq' hε
-      (by linarith [hD₁R q hq]) (by linarith [hD₁R q' hq']) (hD5 q hq (hS₁ q hq hq1) q' hq' hqq' hlt)
+      (by linarith only [hD₁R q hq, hε]) (by linarith only [hD₁R q' hq', hε]) (hD5 q hq (hS₁ q hq hq1) q' hq' hqq' hlt)
     set T := f q' - ε - (f q + 33 * ε) with hT
     set d := D₁.chart q' hq' with hd
     set W : Set (Fin n → ℝ) := {y | y ∈ Metric.ball (0 : Fin n → ℝ) d.R' ∧
@@ -728,7 +729,7 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
         (P := fun (y : Fin n → ℝ) (s : ℝ) => D₁.flow s (d.χ y) ∉ D₁.halfBalls) hev
       filter_upwards [h1, Metric.isOpen_ball.mem_nhds hy₀b] with y hy hyb
       exact ⟨hyb, hy⟩
-    have hR2 : 2 * ε ≤ d.R ^ 2 := by linarith [hD₁R q' hq']
+    have hR2 : 2 * ε ≤ d.R ^ 2 := by linarith only [hD₁R q' hq', hε]
     have hSW : d.leftModelSphere ε ⊆ W := by
       intro y hy
       refine ⟨d.mem_ball_of_le (d.morseNorm_le_R_of_mem_leftModelSphere hR2 hy),
@@ -740,16 +741,16 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
         hfx ▸ GradientLikeStrip.f_flow_le hfs _ hs.1
       have hlow : f q + 33 * ε ≤ f (D₁.flow s (d.χ y)) := by
         have := GradientLikeStrip.sub_le_f_flow (D := D₁) hfs (d.χ y) hs.1
-        rw [hfx] at this; linarith [hs.2]
+        rw [hfx] at this; linarith only [this, hs.2, hT]
       rcases lt_or_ge (f m) (f q') with h | h
       · have hmidx : morseIndex I f m = morseIndex I f q' := by
           rcases lt_trichotomy (f m) (f q) with h' | h' | h'
-          · exfalso; linarith [hlev.2]
+          · exfalso; linarith only [h', hlev.2, hlow, hε]
           · rw [hinj' m hm q hq h', hqq']
           · rw [hmid m hm q hq q' hq' h' h hqq'.symm, hqq']
         exact hD6 m hm (hS₁ m hm (by rw [hmidx, hqq']; exact hq1)) q' hq' hmidx.symm h
           (d.χ y) ⟨y, hy, rfl⟩ s hs.1 (hhalfsub m hm hmem)
-      · linarith [hlev.1]
+      · linarith only [h, hlev.1, hup, hε]
     obtain ⟨δ₂, hδ₂, hδ₂W⟩ := D₁.exists_leftTube_subset_open q' hq' hε hWo hSW
     refine ⟨min δ₁ δ₂, lt_min hδ₁ hδ₂, fun δ hδ hδle => ⟨?_, fun y hy s hs => ?_⟩⟩
     · exact hdisj₁.mono
@@ -797,7 +798,7 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
   obtain ⟨E, hE1, hE2, hE3, hE4⟩ := GradientLikeStrip.exists_shrinkAll hfs D₁ hρ hle
   have hρδ' : (2 * ρ) ^ 4 ≤ 2 * ε * δ₀ := by
     have : (2 * ρ) ^ 4 = 16 * ρ ^ 4 := by ring
-    rw [this]; linarith
+    rw [this]; linarith only [hρδ]
   have hV : ∀ x ∈ D₁.halfBallsᶜ, D₁.V x = E.V x := fun x hx =>
     (hE4 x fun m hm h => hx (D₁.mem_halfBalls_iff.2 ⟨m, hm, h⟩)).symm
   have hKo : IsOpen D₁.halfBallsᶜ := D₁.isClosed_halfBalls.isOpen_compl
@@ -825,9 +826,9 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       rw [(hE1 q hq).1, GradientLikeStrip.rightTube_eq (D := D₁) hq (hE1 q hq).2.1]
       refine image_congr fun x hx => ?_
       obtain ⟨y, hy, rfl⟩ := hx
-      obtain ⟨-, hfy⟩ := D₁.f_mem_of_mem_rightTube hδ₀ε (by linarith [hD₁R q hq]) hy
+      obtain ⟨-, hfy⟩ := D₁.f_mem_of_mem_rightTube hδ₀ε (by linarith only [hD₁R q hq, hε]) hy
       refine GradientLikeStrip.flow_eq_of_agree_neg (D₁ := D₁) (D₂ := E) hKo hV (T := 32 * ε)
-        (by positivity) (fun s hs hmem => ?_) _ ⟨by linarith, by linarith⟩
+        (by positivity) (fun s hs hmem => ?_) _ ⟨by linarith only [hε], by linarith only [hε]⟩
       obtain ⟨m, hm, hmem⟩ := D₁.mem_halfBalls_iff.1 hmem
       have hlev := hhalf m hm _ hmem
       have h1 := GradientLikeStrip.le_f_flow_of_nonpos (D := D₁) hfs ((D₁.chart q hq).χ y) hs.2.le
@@ -835,8 +836,9 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
         hs.2.le
       rw [hfy] at h1 h2
       by_cases hmq : m = q
-      · subst hmq; linarith [hlev.2]
-      · rcases hfar q hq m hm hmq with h | h <;> linarith [hlev.1, hlev.2, hs.1]
+      · subst hmq; linarith only [hlev.2, h1, hε]
+      · rcases hfar q hq m hm hmq with h | h <;>
+          linarith only [h, hlev.1, hlev.2, hs.1, h1, h2, hε]
     have hLT : E.flow (f q' - ε - (f q + 33 * ε)) ''
           ((E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀) =
         D₁.flow (f q' - ε - (f q + 33 * ε)) ''
@@ -845,17 +847,17 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       refine image_congr fun x hx => ?_
       obtain ⟨y, hy, rfl⟩ := hx
       exact GradientLikeStrip.flow_eq_of_agree (D₁ := D₁) (D₂ := E) hKo hV
-        (fun s hs => havoid y hy s (Ico_subset_Icc_self hs)) _ (right_mem_Icc.2 (by linarith))
+        (fun s hs => havoid y hy s (Ico_subset_Icc_self hs)) _ (right_mem_Icc.2 (by linarith only [hgapq, hε]))
     rw [hRT, hLT]
     exact hdisj
-  have hER4 : ∀ m hm, 4 * ε ≤ (E.chart m hm).R ^ 2 := fun m hm => by linarith [hER m hm]
+  have hER4 : ∀ m hm, 4 * ε ≤ (E.chart m hm).R ^ 2 := fun m hm => by linarith only [hER m hm, hε]
   have hsbE : ∀ m hm x, x ∈ E.smallBall m hm → f x ∈ Icc (f m - ε / 4) (f m + ε / 4) := by
     intro m hm x hx
     have h := E.f_mem_Icc_of_mem_smallBall hx
     rw [hE2 m hm] at h
     have : (ρ / 2) ^ 2 = ρ ^ 2 / 4 := by ring
     rw [this] at h
-    constructor <;> linarith [h.1, h.2]
+    constructor <;> linarith only [h.1, h.2, hρε, hε]
   have hnoball : ∀ q' (hq' : q' ∈ crit), 1 ≤ morseIndex I f q' →
       ∀ e, e ∈ (E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀ →
       ∀ q (hq : q ∈ crit), morseIndex I f q = morseIndex I f q' → f q < f q' → ∀ t, 0 ≤ t →
@@ -874,16 +876,16 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
     have hm₀ab := hab m₀ hm₀
     have hm₀1 : 1 ≤ morseIndex I f m₀ := by rw [hm₀i]; exact hq'1
     refine GradientLikeStrip.arm_avoids_of_tube (D' := E) (Dt := E) hfs hε hm₀ hq' hm₀lt
-      (c := f m₀ + 33 * ε) rfl ⟨by linarith [hm₀ab.1], by linarith [hm₀ab.2]⟩ (r' := 2 * ρ)
-      (by positivity) (by nlinarith) hρδ' (hErm32 m₀ hm₀ hm₀1) (fun _ _ => rfl) (fun _ _ => rfl)
+      (c := f m₀ + 33 * ε) rfl ⟨by linarith only [hm₀ab.1, hε], by linarith only [hm₀ab.2, hε]⟩ (r' := 2 * ρ)
+      (by positivity) (by nlinarith only [hρε, hρ, hε]) hρδ' (hErm32 m₀ hm₀ hm₀1) (fun _ _ => rfl) (fun _ _ => rfl)
       (fun _ _ => rfl) hsbE (hfar m₀ hm₀) (hab q' hq') hm₀ab
       (htube m₀ hm₀ q' hq' hm₀1 hm₀i.symm hm₀lt) he hfe ?_ ht₀ ?_
     · intro p' hp' hfm hfq' s hs hmem'
       have hp'i : morseIndex I f p' = morseIndex I f q' := by
         rw [hmid p' hp' m₀ hm₀ q' hq' hfm hfq' hm₀i, hm₀i]
-      have hp'A : p' ∈ A := Finset.mem_filter.2 ⟨hp', hp'i, by linarith [hm₀max q hqA], hfq', s,
+      have hp'A : p' ∈ A := Finset.mem_filter.2 ⟨hp', hp'i, by linarith only [hm₀max q hqA, hfm], hfq', s,
         hs.1, hp', image_mono (fun z (hz : morseNorm n z < _) => show morseNorm n z < ρ by
-          rw [hE2 p' hp'] at hz; linarith) hmem'⟩
+          rw [hE2 p' hp'] at hz; linarith only [hz, hρ]) hmem'⟩
       exact absurd (hm₀max p' hp'A) (not_le.2 hfm)
     · have : 2 * ρ / 2 = ρ := by ring
       rw [this]; exact hmem₀
@@ -896,10 +898,10 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
     have hgapq := hgap p hp q hq hlt
     have hρR : ρ ≤ (E.chart q hq).R := by
       have h := hER4 q hq
-      nlinarith [(E.chart q hq).R_pos]
+      nlinarith only [h, hρε, (E.chart q hq).R_pos]
     have hρR' : ρ ≤ (E.chart p hp).R := by
       have h := hER4 p hp
-      nlinarith [(E.chart p hp).R_pos]
+      nlinarith only [h, hρε, (E.chart p hp).R_pos]
     obtain ⟨x', hx'⟩ : ∃ x' : M, E.flow t x = x' := ⟨_, rfl⟩
     have hxx' : E.flow (-t) x' = x := by rw [← hx', GradientLikeStrip.flow_neg_flow]
     rw [hx'] at hmem
@@ -910,7 +912,7 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
     have ht : 0 ≤ -t := by
       by_contra hneg
       have := GradientLikeStrip.le_f_flow_of_nonpos (D := E) hfs x' (not_le.1 hneg).le
-      linarith [hfx.1, hft.2]
+      linarith only [this, hfx.1, hft.2, hgapq, hρε, hε]
     obtain ⟨y, hy, rfl⟩ := hmem
     have hy : morseNorm n y < ρ := hy
     have hysq : morseNorm n y ^ 2 < ρ ^ 2 :=
@@ -923,7 +925,7 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
     have hrmq := hErm32 q hq hq1
     have hrmq0 := E.rm_pos q hq
     have hyrm : morseNorm n y < E.rm q hq := by
-      apply lt_of_pow_lt_pow_left₀ 2 hrmq0.le; rw [hrmq]; linarith
+      apply lt_of_pow_lt_pow_left₀ 2 hrmq0.le; rw [hrmq]; linarith only [hysq, hρε, hε]
     have hyR : morseNorm n y ≤ (E.chart q hq).R := hyrm.le.trans (E.hrm q hq).2
     have hnfy : morseNormalForm (E.chart q hq).hk (f q) y = f ((E.chart q hq).χ y) :=
       ((E.chart q hq).hnorm y hyR).symm
@@ -941,14 +943,15 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       exact Set.disjoint_left.1 (E.disjoint q hq p hp (Ne.symm hpq)) h2 h3
     obtain ⟨t₁, ht₁, hft₁, hstay, hprod⟩ :=
       GradientLikeStrip.exists_exit_desc (D := E) hfs hq hε (y := y)
-        (by rw [hrmq]; linarith) hu (by rw [hnfy]; linarith [hfx.1])
+        (by rw [hrmq]; linarith only [hsq, hysq, hu0, hρε, hε]) hu
+        (by rw [hnfy]; linarith only [hfx.1, hρε, hε])
     obtain ⟨y₁, hy₁, hy₁e⟩ := hstay t₁ (right_mem_Icc.2 ht₁)
     have hy₁sq : morseNorm n y₁ ^ 2 ≤ 2 * ε + 2 * ‖posPart (E.chart q hq).hk y‖ ^ 2 := hy₁
     have hy₁R : morseNorm n y₁ ≤ (E.chart q hq).R := by
       have h2 : E.rm q hq ^ 2 ≤ (E.chart q hq).R ^ 2 :=
         pow_le_pow_left₀ hrmq0.le (E.hrm q hq).2 2
       refine MorseNormalChart.morseNorm_le_of_sq_le (E.chart q hq).R_pos.le ?_
-      rw [hrmq] at h2; linarith
+      rw [hrmq] at h2; linarith only [hy₁sq, hsq, hysq, hu0, hρε, h2, hε]
     have hsymm : (E.chart q hq).χ.symm (E.flow t₁ ((E.chart q hq).χ y)) = y₁ := by
       rw [← hy₁e, (E.chart q hq).χ.left_inv ((E.chart q hq).hsrc y₁ hy₁R)]
     rw [hsymm] at hprod
@@ -957,8 +960,8 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       · rw [← (E.chart q hq).hnorm y₁ hy₁R, hy₁e]; exact hft₁
       · have hprod' : ‖negPart (E.chart q hq).hk y‖ ^ 2 * ‖posPart (E.chart q hq).hk y‖ ^ 2 ≤
             (2 * ρ) ^ 4 / 16 := by
-          have h1 : ‖negPart (E.chart q hq).hk y‖ ^ 2 ≤ ρ ^ 2 := by linarith
-          have h2 : ‖posPart (E.chart q hq).hk y‖ ^ 2 ≤ ρ ^ 2 := by linarith
+          have h1 : ‖negPart (E.chart q hq).hk y‖ ^ 2 ≤ ρ ^ 2 := by linarith only [hsq, hysq, hv0]
+          have h2 : ‖posPart (E.chart q hq).hk y‖ ^ 2 ≤ ρ ^ 2 := by linarith only [hsq, hysq, hu0]
           calc _ ≤ ρ ^ 2 * ρ ^ 2 := mul_le_mul h1 h2 hv0 (by positivity)
             _ = (2 * ρ) ^ 4 / 16 := by ring
         have h3 : (2 * ρ) ^ 4 / 16 ≤ 2 * ε * δ₀ :=
@@ -970,17 +973,17 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
         (not_le.1 hneg).le
       simp only at this
       rw [hft₁] at this
-      linarith [hft.2]
-    have := hnoball q hq hq1 _ he p hp hqp.symm hlt (-t - t₁) (by linarith)
+      linarith only [this, hft.2, hgapq, hρε, hε]
+    have := hnoball q hq hq1 _ he p hp hqp.symm hlt (-t - t₁) (by linarith only [htt₁])
     rw [GradientLikeStrip.flow_flow, add_sub_cancel] at this
     exact this hx
   have hρ2 : ρ ^ 2 < ε / 4 := hρε
   have hErm : ∀ m hm, 24 * ε < E.rm m hm ^ 2 := fun m hm => by
     by_cases hm1 : 1 ≤ morseIndex I f m
-    · rw [hErm32 m hm hm1]; linarith
-    · rw [hE3 m hm, hD4 m hm fun h => hm1 (Finset.mem_filter.1 h).2]; linarith [hD₀rm m hm]
+    · rw [hErm32 m hm hm1]; linarith only [hε]
+    · rw [hE3 m hm, hD4 m hm fun h => hm1 (Finset.mem_filter.1 h).2]; linarith only [hD₀rm m hm, hε]
   have hρrm : ∀ m hm, ρ < E.rm m hm := fun m hm => by
-    apply lt_of_pow_lt_pow_left₀ 2 (E.rm_pos m hm).le; linarith [hErm m hm]
+    apply lt_of_pow_lt_pow_left₀ 2 (E.rm_pos m hm).le; linarith only [hErm m hm, hρε, hε]
   have hsubrm : ∀ m (hm : m ∈ crit), (E.chart m hm).χ '' {w | morseNorm n w < ρ} ⊆
       (E.chart m hm).χ '' {w | morseNorm n w < E.rm m hm} := fun m hm =>
     image_mono fun w (hw : morseNorm n w < ρ) =>
@@ -998,17 +1001,17 @@ theorem exists_gradientLike_sameIndexPairs {f : M → ℝ} {a b : ℝ} (hf : Mor
       exact Set.disjoint_left.1 (E.disjoint p hp q hq hpq) (hsubR' p hp h1)
         (hsubR' q hq (hsubrm q hq hs))
     · have h1 := GradientLikeStrip.flow_mem_modelBall_of_index_zero (D := E) hkq
-        (hsubrm q hq hs) (t := -s) (by linarith)
+        (hsubrm q hq hs) (t := -s) (by linarith only [h])
       rw [GradientLikeStrip.flow_neg_flow] at h1
       exact Set.disjoint_left.1 (E.disjoint p hp q hq hpq) (hsubR' p hp (hsubrm p hp hz))
         (hsubR' q hq h1)
-  refine ⟨E, ε, hε, ρ, hρ, by linarith, fun p hp => ⟨?_, ?_, hErm p hp, ?_⟩,
+  refine ⟨E, ε, hε, ρ, hρ, by linarith only [hρ2, hε], fun p hp => ⟨?_, ?_, hErm p hp, ?_⟩,
     fun p hp q hq hpq hidx => ?_⟩
   · rw [(hE1 p hp).2.2.1, (hD1 p hp).2.2.1, (hD₀1 p hp).2.2.1]; exact hR p hp
   · rw [hE2 p hp]
     have : (ρ / 2) ^ 2 = ρ ^ 2 / 4 := by ring
-    rw [this]; linarith
-  · rw [hE2 p hp]; linarith
+    rw [this]; linarith only [hρ2, hε]
+  · rw [hE2 p hp]; linarith only [hρ]
   · by_cases h0 : morseIndex I f p = 0
     · refine hzero p hp q hq hpq ?_ ?_
       · rw [← (E.chart p hp).hkidx]; exact h0

@@ -377,280 +377,281 @@ theorem IsMorreyDisk.image_germs_eq_of_regular_interior_limit
         Filter.map (diskExtension q₂) (𝓝 (β n))) :
     Filter.map (diskExtension q₁) (𝓝 a) =
       Filter.map (diskExtension q₂) (𝓝 b) := by
-  classical
-  let U₁ : ℂ → M := diskExtension q₁
-  let U₂ : ℂ → M := diskExtension q₂
-  let p := U₁ a
-  let s₁ : Set ℂ := Metric.ball (0 : ℂ) 1 ∩ U₁ ⁻¹' (chartAt E p).source
-  let s₂ : Set ℂ := Metric.ball (0 : ℂ) 1 ∩ U₂ ⁻¹' (chartAt E p).source
-  let X₁ : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U₁ z)
-  let X₂ : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U₂ z)
-  have hUV : U₁ a = U₂ b := hvalue
-  have hUc₁ : Continuous U₁ := q₁.continuous.comp diskRetraction_lipschitz.continuous
-  have hUc₂ : Continuous U₂ := q₂.continuous.comp diskRetraction_lipschitz.continuous
-  have hs₁ : IsOpen s₁ :=
-    Metric.isOpen_ball.inter ((chartAt E p).open_source.preimage hUc₁)
-  have hs₂ : IsOpen s₂ :=
-    Metric.isOpen_ball.inter ((chartAt E p).open_source.preimage hUc₂)
-  have has : a ∈ s₁ := ⟨ha, mem_chart_source E p⟩
-  have hbs : b ∈ s₂ := ⟨hb, by
-    change U₂ b ∈ (chartAt E p).source
-    rw [← hUV]
-    exact mem_chart_source E p⟩
-  have hU₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₁ s₁ :=
-    h₁.smoothInterior.mono inter_subset_left
-  have hU₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₂ s₂ :=
-    h₂.smoothInterior.mono inter_subset_left
-  have hX₁ : ContDiffOn ℝ ∞ X₁ s₁ := by
-    intro z hz
-    exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) hz.2).comp z
-      (hU₁.contMDiffAt (hs₁.mem_nhds hz))).contDiffAt).contDiffWithinAt
-  have hX₂ : ContDiffOn ℝ ∞ X₂ s₂ := by
-    intro z hz
-    exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) hz.2).comp z
-      (hU₂.contMDiffAt (hs₂.mem_nhds hz))).contDiffAt).contDiffWithinAt
-  have hXvalue : X₁ a = X₂ b := congrArg (extChartAt 𝓘(ℝ, E) p) hvalue
-  have hrankChart (U : ℂ → M) (z : ℂ)
-      (hz : U z ∈ (chartAt E p).source)
-      (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U z)
-      (hi : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
-      Function.Injective (fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) p (U w)) z) := by
-    have hc := contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) hz
-    have hDX : fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) p (U w)) z =
-        (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E)
-          (extChartAt 𝓘(ℝ, E) p) (U z)).comp
-        (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) :=
-      mfderiv_eq_fderiv.symm.trans
-        (mfderiv_comp z (hc.mdifferentiableAt (by simp)) (hU.mdifferentiableAt (by simp)))
-    rw [hDX]
-    exact (isInvertible_mfderiv_extChartAt (I := 𝓘(ℝ, E))
-      (show U z ∈ (extChartAt 𝓘(ℝ, E) p).source by
-        simpa only [extChartAt_source] using hz)).injective.comp hi
-  have hXDa : Function.Injective (fderiv ℝ X₁ a) :=
-    hrankChart U₁ a has.2 (hU₁.contMDiffAt (hs₁.mem_nhds has)) hDa
-  have hXDb : Function.Injective (fderiv ℝ X₂ b) :=
-    hrankChart U₂ b hbs.2 (hU₂.contMDiffAt (hs₂.mem_nhds hbs)) hDb
-  have hXgerm : ∀ᶠ n in atTop,
-      Filter.map X₁ (𝓝 (α n)) = Filter.map X₂ (𝓝 (β n)) := by
-    filter_upwards [hgerm] with n hn
-    change Filter.map U₁ (𝓝 (α n)) = Filter.map U₂ (𝓝 (β n)) at hn
-    change Filter.map ((extChartAt 𝓘(ℝ, E) p) ∘ U₁) (𝓝 (α n)) =
-      Filter.map ((extChartAt 𝓘(ℝ, E) p) ∘ U₂) (𝓝 (β n))
-    rw [← Filter.map_map, ← Filter.map_map, hn]
-  have hrangeX : LinearMap.range (fderiv ℝ X₂ b).toLinearMap ≤
-      LinearMap.range (fderiv ℝ X₁ a).toLinearMap :=
-    range_fderiv_le_of_two_map_germ_limit hs₂ hs₁ hX₂ hX₁ hbs has hXvalue.symm
-      hXDa hβ hα (by filter_upwards [hXgerm] with n hn using hn.symm)
-  let ξ : ℂ → (Fin (Module.finrank ℝ E) → ℂ) :=
-    fun z i => chartComplexGradient p U₁ i z
-  let Q := chartGramBilin g p p
-  let proj := chartLeadingPlaneProjection g p p (ξ a)
-  let F₁ : ℂ → ℂ := fun z => proj (X₁ z)
-  let F₂ : ℂ → ℂ := fun z => proj (X₂ z)
-  let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
-    (fun i => (2 : ℝ) * (w * ξ a i).re)
-  have hUa := hU₁.contMDiffAt (hs₁.mem_nhds has)
-  have hξ : ContDiffAt ℝ 1 ξ a :=
-    ((smooth_chart_gradient hs₁ hU₁ (fun _ hz => hz.2)).contDiffAt
-      (hs₁.mem_nhds has)).of_le (by simp)
-  have hξne : ξ a ≠ 0 := by
-    intro hzero
-    have hgrad : ∀ i, chartComplexGradient p U₁ i a = 0 := fun i => congrFun hzero i
-    have hDzero := (_root_.DifferentialGeometry.Geometry.chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
-      (hUa.of_le (by simp)) has.2).mp hgrad
-    apply one_ne_zero (α := ℂ)
-    apply hDa
-    rw [hDzero]
-    rfl
-  have hfactor : ∀ᶠ z in 𝓝 a,
-      (fun i => chartComplexGradient p U₁ i z) = (z - a) ^ (0 : ℕ) • ξ z := by
-    filter_upwards [] with z
-    simp only [pow_zero, one_smul]
-    rfl
-  obtain ⟨C, r, _, hr, _, _, herr⟩ :=
-    chartComplexGradient_leading_projection_fderiv_error g hs₁ (hU₁.of_le (by simp))
-      (fun z hz => h₁.conformal z hz.1) has has.2 hξ hξne hfactor
-  have hFa : fderiv ℝ F₁ a = ContinuousLinearMap.id ℝ ℂ := by
-    ext v
-    have hbound := herr a (Metric.mem_ball_self hr) v
-    change ‖fderiv ℝ F₁ a v - (a - a) ^ (0 : ℕ) * v‖ ≤
-      C * ‖a - a‖ ^ (0 + 1) * ‖v‖ at hbound
-    have hnorm : ‖fderiv ℝ F₁ a v - v‖ ≤ 0 := by
-      simpa only [sub_self, norm_zero, Nat.zero_add, pow_zero, pow_one,
-        one_mul, mul_zero, zero_mul] using hbound
-    exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm hnorm (norm_nonneg _)))
-  have hF₁ : ContDiffOn ℝ ∞ F₁ s₁ := proj.contDiff.comp_contDiffOn hX₁
-  have hDF : fderiv ℝ F₁ a = proj.comp (fderiv ℝ X₁ a) :=
-    (proj.hasFDerivAt.comp a ((hX₁.contDiffAt (hs₁.mem_nhds has)).differentiableAt
-      (by simp)).hasFDerivAt).fderiv
-  have hPa : (proj.comp (fderiv ℝ X₁ a)).IsInvertible := by
-    rw [← hDF, hFa]
-    exact ⟨ContinuousLinearEquiv.refl ℝ ℂ, rfl⟩
-  obtain ⟨e₁, e₂, hae₁, hbe₂, he₁s, he₂s, he₁, he₂, hei₁, hei₂, htargets⟩ :=
-    Analysis.exists_two_map_common_projection_inverse_germs hs₁ hs₂ hX₁ hX₂ proj
-      has hbs hXvalue hPa hXDb hrangeX
-  change (e₁ : ℂ → ℂ) = F₁ at he₁
-  change (e₂ : ℂ → ℂ) = F₂ at he₂
-  have hnear : ∀ᶠ z in 𝓝 a, z ∈ s₁ ∧ (fderiv ℝ F₁ z).IsInvertible := by
-    have hcont := (hF₁.continuousOn_fderiv_of_isOpen hs₁ (by simp) a has).continuousAt
-      (hs₁.mem_nhds has)
-    have hset : {L : ℂ →L[ℝ] ℂ | L.IsInvertible} ∈ 𝓝 (fderiv ℝ F₁ a) := by
-      rw [hFa]
-      exact (ContinuousLinearEquiv.refl ℝ ℂ).nhds
-    filter_upwards [hs₁.mem_nhds has, hcont hset] with z hzs hzinv
-    exact ⟨hzs, hzinv⟩
-  obtain ⟨V, hVsub, hVo, haV⟩ := _root_.mem_nhds_iff.mp hnear
-  have hVs : V ⊆ s₁ := fun z hz => (hVsub hz).1
-  have hnull := chartComplexGradient_isotropic g (hUa.of_le (by simp)) has.2
-    (h₁.conformal a ha)
-  obtain ⟨N, hNN, hPN, hsplit, _⟩ :=
-    chartLeadingPlaneProjection_exists_graph_germs g hd3 hVo (hU₁.mono hVs) haV
-      (fun z hz => (hVs hz).2) hξne hnull (fun z hz _ => (hVsub hz).2)
-  change Q N N = 1 at hNN
-  change proj N = 0 at hPN
-  change ∀ v : E, v = lift (proj v) + (Q N v) • N at hsplit
-  have haChart : X₁ a ∈ (extChartAt 𝓘(ℝ, E) p).target :=
-    (extChartAt 𝓘(ℝ, E) p).map_source (by
-      simpa only [extChartAt_source] using
-        (show U₁ a ∈ (chartAt E p).source from has.2))
-  obtain ⟨ε, hε, hεsub⟩ := Metric.isOpen_iff.mp
-    (isOpen_extChartAt_target (I := 𝓘(ℝ, E)) p) (X₁ a) haChart
-  let O : Set ℂ := (e₁.target ∩ e₂.target) ∩
-    ((fun y => X₁ (e₁.symm y)) ⁻¹' Metric.ball (X₁ a) ε ∩
-      (fun y => X₂ (e₂.symm y)) ⁻¹' Metric.ball (X₁ a) ε)
-  have hXe₁ : ContDiffOn ℝ ∞ (fun y => X₁ (e₁.symm y)) e₁.target :=
-    hX₁.comp hei₁ (fun y hy => he₁s (e₁.map_target hy))
-  have hXe₂ : ContDiffOn ℝ ∞ (fun y => X₂ (e₂.symm y)) e₂.target :=
-    hX₂.comp hei₂ (fun y hy => he₂s (e₂.map_target hy))
-  have hOo : IsOpen O := by
-    have ho₁ := hXe₁.continuousOn.isOpen_inter_preimage
-      (t := Metric.ball (X₁ a) ε) e₁.open_target Metric.isOpen_ball
-    have ho₂ := hXe₂.continuousOn.isOpen_inter_preimage
-      (t := Metric.ball (X₁ a) ε) e₂.open_target Metric.isOpen_ball
-    convert ho₁.inter ho₂ using 1
-    ext y
-    simp only [O, mem_inter_iff, mem_preimage]
-    tauto
-  have hFvalue : F₁ a = F₂ b := congrArg proj hXvalue
-  have hinv₁ : e₁.symm (F₁ a) = a := by rw [← he₁]; exact e₁.left_inv hae₁
-  have hinv₂ : e₂.symm (F₁ a) = b := by rw [hFvalue, ← he₂]; exact e₂.left_inv hbe₂
-  have haO : F₁ a ∈ O := by
-    refine ⟨htargets, ?_, ?_⟩
-    · change X₁ (e₁.symm (F₁ a)) ∈ Metric.ball (X₁ a) ε
-      rw [hinv₁]
-      exact Metric.mem_ball_self hε
-    · change X₂ (e₂.symm (F₁ a)) ∈ Metric.ball (X₁ a) ε
-      rw [hinv₂, ← hXvalue]
-      exact Metric.mem_ball_self hε
-  have hOsub : O ⊆ e₁.target ∩ e₂.target := inter_subset_left
-  have hsegment : ∀ y ∈ O, ∀ t ∈ Icc (0 : ℝ) 1,
-      (1 - t) • X₂ (e₂.symm y) + t • X₁ (e₁.symm y) ∈
-        (extChartAt 𝓘(ℝ, E) p).target := by
-    intro y hy t ht
-    exact hεsub ((convex_ball (X₁ a) ε) hy.2.2 hy.2.1
-      (sub_nonneg.mpr ht.2) ht.1 (by ring))
-  let height : E → ℝ := fun x => Q N (x - X₁ a)
-  let H₁ : ℂ → ℝ := fun y => height (X₁ (e₁.symm y))
-  let H₂ : ℂ → ℝ := fun y => height (X₂ (e₂.symm y))
-  have hH₁ : ContDiffOn ℝ ∞ H₁ O :=
-    (Q N).contDiff.comp_contDiffOn
-      ((hXe₁.mono (hOsub.trans inter_subset_left)).sub contDiffOn_const)
-  have hH₂ : ContDiffOn ℝ ∞ H₂ O :=
-    (Q N).contDiff.comp_contDiffOn
-      ((hXe₂.mono (hOsub.trans inter_subset_right)).sub contDiffOn_const)
-  have hright₁ (y : ℂ) (hy : y ∈ O) : proj (X₁ (e₁.symm y)) = y := by
-    change F₁ (e₁.symm y) = y
-    rw [← he₁]
-    exact e₁.right_inv (hOsub hy).1
-  have hright₂ (y : ℂ) (hy : y ∈ O) : proj (X₂ (e₂.symm y)) = y := by
-    change F₂ (e₂.symm y) = y
-    rw [← he₂]
-    exact e₂.right_inv (hOsub hy).2
-  have hrecon₁ (y : ℂ) (hy : y ∈ O) :
-      X₁ (e₁.symm y) = X₁ a + lift (y - F₁ a) + H₁ y • N := by
-    have h := hsplit (X₁ (e₁.symm y) - X₁ a)
-    rw [map_sub, hright₁ y hy] at h
-    change X₁ (e₁.symm y) - X₁ a = lift (y - F₁ a) + H₁ y • N at h
-    calc
-      X₁ (e₁.symm y) = (lift (y - F₁ a) + H₁ y • N) + X₁ a :=
-        sub_eq_iff_eq_add.mp h
-      _ = X₁ a + lift (y - F₁ a) + H₁ y • N := by abel
-  have hrecon₂ (y : ℂ) (hy : y ∈ O) :
-      X₂ (e₂.symm y) = X₁ a + lift (y - F₁ a) + H₂ y • N := by
-    have h := hsplit (X₂ (e₂.symm y) - X₁ a)
-    rw [map_sub, hright₂ y hy] at h
-    change X₂ (e₂.symm y) - X₁ a = lift (y - F₁ a) + H₂ y • N at h
-    calc
-      X₂ (e₂.symm y) = (lift (y - F₁ a) + H₂ y • N) + X₁ a :=
-        sub_eq_iff_eq_add.mp h
-      _ = X₁ a + lift (y - F₁ a) + H₂ y • N := by abel
-  obtain ⟨A, beta, c, hA, hpos, hbeta, hc, hpde⟩ :=
-    two_original_maps_graph_height_difference_on g p p (ξ a) N hNN hPN hsplit
-      (a₁ := a) (a₂ := b) rfl hUV.symm hs₁ hs₂ hU₁ hU₂
-      (fun z hz => h₁.conformal z hz.1) (fun z hz => h₂.conformal z hz.1)
-      (fun z hz => h₁.harmonic z hz.1) (fun z hz => h₂.harmonic z hz.1)
-      (fun _ hz => hz.2) (fun _ hz => hz.2) hOo hOo (Subset.refl O) ⟨F₁ a, haO⟩
-      H₁ H₂ hH₁ hH₂ e₁.symm e₂.symm
-      (hei₁.mono (hOsub.trans inter_subset_left))
-      (hei₂.mono (hOsub.trans inter_subset_right))
-      (fun _ hy => he₁s (e₁.map_target (hOsub hy).1))
-      (fun _ hy => he₂s (e₂.map_target (hOsub hy).2))
-      hright₁ hright₂ (fun _ _ => rfl) (fun _ _ => rfl) (by
-        intro y hy t ht
-        change (1 - t) • (X₁ a + lift (y - F₁ a) + H₂ y • N) +
-          t • (X₁ a + lift (y - F₁ a) + H₁ y • N) ∈ _
-        rw [← hrecon₂ y hy, ← hrecon₁ y hy]
-        exact hsegment y hy t ht)
-  let w : ℂ → ℝ := H₁ - H₂
-  have hw : ContDiffOn ℝ ∞ w O := hH₁.sub hH₂
-  have hpdeOriginal : ∀ y ∈ O, planarScalarOperator A beta c w y = 0 := hpde
-  obtain ⟨e, lam, hep, _heO, he0, _he, _hei, _hlam, _hlampos,
-    hv, hB, hq, hpdeReduced, hmap, _hzeros⟩ :=
-    exists_local_isothermal_scalar_equation hOo A beta c w hA hbeta hc hw hpos
-      hpdeOriginal haO
-  let v : ℂ → ℝ := w ∘ e.symm
-  have hcl : (0 : ℂ) ∈ closure (interior (v ⁻¹' ({0} : Set ℝ))) :=
-    fixed_isothermal_interior_zero_accumulation proj height e₁ e₂ e he₁ he₂
-      hae₁ hbe₂ hep he0 (hX₁.continuousOn.continuousAt (hs₁.mem_nhds has))
-      hα hβ hXgerm
-  have h0e : (0 : ℂ) ∈ e.target := by simpa only [he0] using e.map_source hep
-  have hvzero : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0 :=
-    scalar_zero_germ_of_closure_interior_zero e.open_target hv hB hq
-      hpdeReduced h0e hcl
-  have heT : Tendsto e (𝓝 (F₁ a)) (𝓝 (0 : ℂ)) := by
-    simpa only [he0] using (e.continuousAt hep).tendsto
-  have hwzero : ∀ᶠ y in 𝓝 (F₁ a), w y = 0 := by
-    filter_upwards [heT.eventually hvzero, e.open_source.mem_nhds hep] with y hy hys
-    exact (hmap y hys).symm.trans hy
-  have hgraphs : (U₁ ∘ e₁.symm) =ᶠ[𝓝 (F₁ a)] (U₂ ∘ e₂.symm) := by
-    filter_upwards [hwzero, hOo.mem_nhds haO] with y hy hyO
-    have hheight : height (X₁ (e₁.symm y)) = height (X₂ (e₂.symm y)) :=
-      sub_eq_zero.mp hy
-    have hnormal : Q N (X₁ (e₁.symm y)) = Q N (X₂ (e₂.symm y)) := by
-      simpa only [height, map_sub, sub_left_inj] using hheight
-    apply (extChartAt 𝓘(ℝ, E) p).injOn
-    · have hmem := (he₁s (e₁.map_target (hOsub hyO).1)).2
-      change U₁ (e₁.symm y) ∈ (chartAt E p).source at hmem
-      simpa only [extChartAt_source, Function.comp_def] using hmem
-    · have hmem := (he₂s (e₂.map_target (hOsub hyO).2)).2
-      change U₂ (e₂.symm y) ∈ (chartAt E p).source at hmem
-      simpa only [extChartAt_source, Function.comp_def] using hmem
-    · change X₁ (e₁.symm y) = X₂ (e₂.symm y)
+  set_option backward.isDefEq.respectTransparency.instanceSearchTypes false in
+    classical
+    let U₁ : ℂ → M := diskExtension q₁
+    let U₂ : ℂ → M := diskExtension q₂
+    let p := U₁ a
+    let s₁ : Set ℂ := Metric.ball (0 : ℂ) 1 ∩ U₁ ⁻¹' (chartAt E p).source
+    let s₂ : Set ℂ := Metric.ball (0 : ℂ) 1 ∩ U₂ ⁻¹' (chartAt E p).source
+    let X₁ : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U₁ z)
+    let X₂ : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U₂ z)
+    have hUV : U₁ a = U₂ b := hvalue
+    have hUc₁ : Continuous U₁ := q₁.continuous.comp diskRetraction_lipschitz.continuous
+    have hUc₂ : Continuous U₂ := q₂.continuous.comp diskRetraction_lipschitz.continuous
+    have hs₁ : IsOpen s₁ :=
+      Metric.isOpen_ball.inter ((chartAt E p).open_source.preimage hUc₁)
+    have hs₂ : IsOpen s₂ :=
+      Metric.isOpen_ball.inter ((chartAt E p).open_source.preimage hUc₂)
+    have has : a ∈ s₁ := ⟨ha, mem_chart_source E p⟩
+    have hbs : b ∈ s₂ := ⟨hb, by
+      change U₂ b ∈ (chartAt E p).source
+      rw [← hUV]
+      exact mem_chart_source E p⟩
+    have hU₁ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₁ s₁ :=
+      h₁.smoothInterior.mono inter_subset_left
+    have hU₂ : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U₂ s₂ :=
+      h₂.smoothInterior.mono inter_subset_left
+    have hX₁ : ContDiffOn ℝ ∞ X₁ s₁ := by
+      intro z hz
+      exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) hz.2).comp z
+        (hU₁.contMDiffAt (hs₁.mem_nhds hz))).contDiffAt).contDiffWithinAt
+    have hX₂ : ContDiffOn ℝ ∞ X₂ s₂ := by
+      intro z hz
+      exact (((contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) hz.2).comp z
+        (hU₂.contMDiffAt (hs₂.mem_nhds hz))).contDiffAt).contDiffWithinAt
+    have hXvalue : X₁ a = X₂ b := congrArg (extChartAt 𝓘(ℝ, E) p) hvalue
+    have hrankChart (U : ℂ → M) (z : ℂ)
+        (hz : U z ∈ (chartAt E p).source)
+        (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U z)
+        (hi : Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z)) :
+        Function.Injective (fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) p (U w)) z) := by
+      have hc := contMDiffAt_extChartAt' (I := 𝓘(ℝ, E)) (n := ∞) hz
+      have hDX : fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) p (U w)) z =
+          (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E)
+            (extChartAt 𝓘(ℝ, E) p) (U z)).comp
+          (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) :=
+        mfderiv_eq_fderiv.symm.trans
+          (mfderiv_comp z (hc.mdifferentiableAt (by simp)) (hU.mdifferentiableAt (by simp)))
+      rw [hDX]
+      exact (isInvertible_mfderiv_extChartAt (I := 𝓘(ℝ, E))
+        (show U z ∈ (extChartAt 𝓘(ℝ, E) p).source by
+          simpa only [extChartAt_source] using hz)).injective.comp hi
+    have hXDa : Function.Injective (fderiv ℝ X₁ a) :=
+      hrankChart U₁ a has.2 (hU₁.contMDiffAt (hs₁.mem_nhds has)) hDa
+    have hXDb : Function.Injective (fderiv ℝ X₂ b) :=
+      hrankChart U₂ b hbs.2 (hU₂.contMDiffAt (hs₂.mem_nhds hbs)) hDb
+    have hXgerm : ∀ᶠ n in atTop,
+        Filter.map X₁ (𝓝 (α n)) = Filter.map X₂ (𝓝 (β n)) := by
+      filter_upwards [hgerm] with n hn
+      change Filter.map U₁ (𝓝 (α n)) = Filter.map U₂ (𝓝 (β n)) at hn
+      change Filter.map ((extChartAt 𝓘(ℝ, E) p) ∘ U₁) (𝓝 (α n)) =
+        Filter.map ((extChartAt 𝓘(ℝ, E) p) ∘ U₂) (𝓝 (β n))
+      rw [← Filter.map_map, ← Filter.map_map, hn]
+    have hrangeX : LinearMap.range (fderiv ℝ X₂ b).toLinearMap ≤
+        LinearMap.range (fderiv ℝ X₁ a).toLinearMap :=
+      range_fderiv_le_of_two_map_germ_limit hs₂ hs₁ hX₂ hX₁ hbs has hXvalue.symm
+        hXDa hβ hα (by filter_upwards [hXgerm] with n hn using hn.symm)
+    let ξ : ℂ → (Fin (Module.finrank ℝ E) → ℂ) :=
+      fun z i => chartComplexGradient p U₁ i z
+    let Q := chartGramBilin g p p
+    let proj := chartLeadingPlaneProjection g p p (ξ a)
+    let F₁ : ℂ → ℂ := fun z => proj (X₁ z)
+    let F₂ : ℂ → ℂ := fun z => proj (X₂ z)
+    let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
+      (fun i => (2 : ℝ) * (w * ξ a i).re)
+    have hUa := hU₁.contMDiffAt (hs₁.mem_nhds has)
+    have hξ : ContDiffAt ℝ 1 ξ a :=
+      ((smooth_chart_gradient hs₁ hU₁ (fun _ hz => hz.2)).contDiffAt
+        (hs₁.mem_nhds has)).of_le (by simp)
+    have hξne : ξ a ≠ 0 := by
+      intro hzero
+      have hgrad : ∀ i, chartComplexGradient p U₁ i a = 0 := fun i => congrFun hzero i
+      have hDzero := (_root_.DifferentialGeometry.Geometry.chartComplexGradient_eq_zero_iff_mfderiv_eq_zero
+        (hUa.of_le (by simp)) has.2).mp hgrad
+      apply one_ne_zero (α := ℂ)
+      apply hDa
+      rw [hDzero]
+      rfl
+    have hfactor : ∀ᶠ z in 𝓝 a,
+        (fun i => chartComplexGradient p U₁ i z) = (z - a) ^ (0 : ℕ) • ξ z := by
+      filter_upwards [] with z
+      simp only [pow_zero, one_smul]
+      rfl
+    obtain ⟨C, r, _, hr, _, _, herr⟩ :=
+      chartComplexGradient_leading_projection_fderiv_error g hs₁ (hU₁.of_le (by simp))
+        (fun z hz => h₁.conformal z hz.1) has has.2 hξ hξne hfactor
+    have hFa : fderiv ℝ F₁ a = ContinuousLinearMap.id ℝ ℂ := by
+      ext v
+      have hbound := herr a (Metric.mem_ball_self hr) v
+      change ‖fderiv ℝ F₁ a v - (a - a) ^ (0 : ℕ) * v‖ ≤
+        C * ‖a - a‖ ^ (0 + 1) * ‖v‖ at hbound
+      have hnorm : ‖fderiv ℝ F₁ a v - v‖ ≤ 0 := by
+        simpa only [sub_self, norm_zero, Nat.zero_add, pow_zero, pow_one,
+          one_mul, mul_zero, zero_mul] using hbound
+      exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm hnorm (norm_nonneg _)))
+    have hF₁ : ContDiffOn ℝ ∞ F₁ s₁ := proj.contDiff.comp_contDiffOn hX₁
+    have hDF : fderiv ℝ F₁ a = proj.comp (fderiv ℝ X₁ a) :=
+      (proj.hasFDerivAt.comp a ((hX₁.contDiffAt (hs₁.mem_nhds has)).differentiableAt
+        (by simp)).hasFDerivAt).fderiv
+    have hPa : (proj.comp (fderiv ℝ X₁ a)).IsInvertible := by
+      rw [← hDF, hFa]
+      exact ⟨ContinuousLinearEquiv.refl ℝ ℂ, rfl⟩
+    obtain ⟨e₁, e₂, hae₁, hbe₂, he₁s, he₂s, he₁, he₂, hei₁, hei₂, htargets⟩ :=
+      Analysis.exists_two_map_common_projection_inverse_germs hs₁ hs₂ hX₁ hX₂ proj
+        has hbs hXvalue hPa hXDb hrangeX
+    change (e₁ : ℂ → ℂ) = F₁ at he₁
+    change (e₂ : ℂ → ℂ) = F₂ at he₂
+    have hnear : ∀ᶠ z in 𝓝 a, z ∈ s₁ ∧ (fderiv ℝ F₁ z).IsInvertible := by
+      have hcont := (hF₁.continuousOn_fderiv_of_isOpen hs₁ (by simp) a has).continuousAt
+        (hs₁.mem_nhds has)
+      have hset : {L : ℂ →L[ℝ] ℂ | L.IsInvertible} ∈ 𝓝 (fderiv ℝ F₁ a) := by
+        rw [hFa]
+        exact (ContinuousLinearEquiv.refl ℝ ℂ).nhds
+      filter_upwards [hs₁.mem_nhds has, hcont hset] with z hzs hzinv
+      exact ⟨hzs, hzinv⟩
+    obtain ⟨V, hVsub, hVo, haV⟩ := _root_.mem_nhds_iff.mp hnear
+    have hVs : V ⊆ s₁ := fun z hz => (hVsub hz).1
+    have hnull := chartComplexGradient_isotropic g (hUa.of_le (by simp)) has.2
+      (h₁.conformal a ha)
+    obtain ⟨N, hNN, hPN, hsplit, _⟩ :=
+      chartLeadingPlaneProjection_exists_graph_germs g hd3 hVo (hU₁.mono hVs) haV
+        (fun z hz => (hVs hz).2) hξne hnull (fun z hz _ => (hVsub hz).2)
+    change Q N N = 1 at hNN
+    change proj N = 0 at hPN
+    change ∀ v : E, v = lift (proj v) + (Q N v) • N at hsplit
+    have haChart : X₁ a ∈ (extChartAt 𝓘(ℝ, E) p).target :=
+      (extChartAt 𝓘(ℝ, E) p).map_source (by
+        simpa only [extChartAt_source] using
+          (show U₁ a ∈ (chartAt E p).source from has.2))
+    obtain ⟨ε, hε, hεsub⟩ := Metric.isOpen_iff.mp
+      (isOpen_extChartAt_target (I := 𝓘(ℝ, E)) p) (X₁ a) haChart
+    let O : Set ℂ := (e₁.target ∩ e₂.target) ∩
+      ((fun y => X₁ (e₁.symm y)) ⁻¹' Metric.ball (X₁ a) ε ∩
+        (fun y => X₂ (e₂.symm y)) ⁻¹' Metric.ball (X₁ a) ε)
+    have hXe₁ : ContDiffOn ℝ ∞ (fun y => X₁ (e₁.symm y)) e₁.target :=
+      hX₁.comp hei₁ (fun y hy => he₁s (e₁.map_target hy))
+    have hXe₂ : ContDiffOn ℝ ∞ (fun y => X₂ (e₂.symm y)) e₂.target :=
+      hX₂.comp hei₂ (fun y hy => he₂s (e₂.map_target hy))
+    have hOo : IsOpen O := by
+      have ho₁ := hXe₁.continuousOn.isOpen_inter_preimage
+        (t := Metric.ball (X₁ a) ε) e₁.open_target Metric.isOpen_ball
+      have ho₂ := hXe₂.continuousOn.isOpen_inter_preimage
+        (t := Metric.ball (X₁ a) ε) e₂.open_target Metric.isOpen_ball
+      convert ho₁.inter ho₂ using 1
+      ext y
+      simp only [O, mem_inter_iff, mem_preimage]
+      tauto
+    have hFvalue : F₁ a = F₂ b := congrArg proj hXvalue
+    have hinv₁ : e₁.symm (F₁ a) = a := by rw [← he₁]; exact e₁.left_inv hae₁
+    have hinv₂ : e₂.symm (F₁ a) = b := by rw [hFvalue, ← he₂]; exact e₂.left_inv hbe₂
+    have haO : F₁ a ∈ O := by
+      refine ⟨htargets, ?_, ?_⟩
+      · change X₁ (e₁.symm (F₁ a)) ∈ Metric.ball (X₁ a) ε
+        rw [hinv₁]
+        exact Metric.mem_ball_self hε
+      · change X₂ (e₂.symm (F₁ a)) ∈ Metric.ball (X₁ a) ε
+        rw [hinv₂, ← hXvalue]
+        exact Metric.mem_ball_self hε
+    have hOsub : O ⊆ e₁.target ∩ e₂.target := inter_subset_left
+    have hsegment : ∀ y ∈ O, ∀ t ∈ Icc (0 : ℝ) 1,
+        (1 - t) • X₂ (e₂.symm y) + t • X₁ (e₁.symm y) ∈
+          (extChartAt 𝓘(ℝ, E) p).target := by
+      intro y hy t ht
+      exact hεsub ((convex_ball (X₁ a) ε) hy.2.2 hy.2.1
+        (sub_nonneg.mpr ht.2) ht.1 (by ring))
+    let height : E → ℝ := fun x => Q N (x - X₁ a)
+    let H₁ : ℂ → ℝ := fun y => height (X₁ (e₁.symm y))
+    let H₂ : ℂ → ℝ := fun y => height (X₂ (e₂.symm y))
+    have hH₁ : ContDiffOn ℝ ∞ H₁ O :=
+      (Q N).contDiff.comp_contDiffOn
+        ((hXe₁.mono (hOsub.trans inter_subset_left)).sub contDiffOn_const)
+    have hH₂ : ContDiffOn ℝ ∞ H₂ O :=
+      (Q N).contDiff.comp_contDiffOn
+        ((hXe₂.mono (hOsub.trans inter_subset_right)).sub contDiffOn_const)
+    have hright₁ (y : ℂ) (hy : y ∈ O) : proj (X₁ (e₁.symm y)) = y := by
+      change F₁ (e₁.symm y) = y
+      rw [← he₁]
+      exact e₁.right_inv (hOsub hy).1
+    have hright₂ (y : ℂ) (hy : y ∈ O) : proj (X₂ (e₂.symm y)) = y := by
+      change F₂ (e₂.symm y) = y
+      rw [← he₂]
+      exact e₂.right_inv (hOsub hy).2
+    have hrecon₁ (y : ℂ) (hy : y ∈ O) :
+        X₁ (e₁.symm y) = X₁ a + lift (y - F₁ a) + H₁ y • N := by
+      have h := hsplit (X₁ (e₁.symm y) - X₁ a)
+      rw [map_sub, hright₁ y hy] at h
+      change X₁ (e₁.symm y) - X₁ a = lift (y - F₁ a) + H₁ y • N at h
       calc
-        X₁ (e₁.symm y) =
-            lift (proj (X₁ (e₁.symm y))) + Q N (X₁ (e₁.symm y)) • N := hsplit _
-        _ = lift (proj (X₂ (e₂.symm y))) + Q N (X₂ (e₂.symm y)) • N := by
-          rw [hright₁ y hyO, hright₂ y hyO, hnormal]
-        _ = X₂ (e₂.symm y) := (hsplit _).symm
-  have hmap₁ : Filter.map e₁.symm (𝓝 (F₁ a)) = 𝓝 a := by
-    rw [← he₁]
-    exact e₁.symm_map_nhds_eq hae₁
-  have hmap₂ : Filter.map e₂.symm (𝓝 (F₁ a)) = 𝓝 b := by
-    rw [hFvalue, ← he₂]
-    exact e₂.symm_map_nhds_eq hbe₂
-  change Filter.map U₁ (𝓝 a) = Filter.map U₂ (𝓝 b)
-  rw [← hmap₁, ← hmap₂, Filter.map_map, Filter.map_map]
-  exact Filter.map_congr hgraphs
+        X₁ (e₁.symm y) = (lift (y - F₁ a) + H₁ y • N) + X₁ a :=
+          sub_eq_iff_eq_add.mp h
+        _ = X₁ a + lift (y - F₁ a) + H₁ y • N := by abel
+    have hrecon₂ (y : ℂ) (hy : y ∈ O) :
+        X₂ (e₂.symm y) = X₁ a + lift (y - F₁ a) + H₂ y • N := by
+      have h := hsplit (X₂ (e₂.symm y) - X₁ a)
+      rw [map_sub, hright₂ y hy] at h
+      change X₂ (e₂.symm y) - X₁ a = lift (y - F₁ a) + H₂ y • N at h
+      calc
+        X₂ (e₂.symm y) = (lift (y - F₁ a) + H₂ y • N) + X₁ a :=
+          sub_eq_iff_eq_add.mp h
+        _ = X₁ a + lift (y - F₁ a) + H₂ y • N := by abel
+    obtain ⟨A, beta, c, hA, hpos, hbeta, hc, hpde⟩ :=
+      two_original_maps_graph_height_difference_on g p p (ξ a) N hNN hPN hsplit
+        (a₁ := a) (a₂ := b) rfl hUV.symm hs₁ hs₂ hU₁ hU₂
+        (fun z hz => h₁.conformal z hz.1) (fun z hz => h₂.conformal z hz.1)
+        (fun z hz => h₁.harmonic z hz.1) (fun z hz => h₂.harmonic z hz.1)
+        (fun _ hz => hz.2) (fun _ hz => hz.2) hOo hOo (Subset.refl O) ⟨F₁ a, haO⟩
+        H₁ H₂ hH₁ hH₂ e₁.symm e₂.symm
+        (hei₁.mono (hOsub.trans inter_subset_left))
+        (hei₂.mono (hOsub.trans inter_subset_right))
+        (fun _ hy => he₁s (e₁.map_target (hOsub hy).1))
+        (fun _ hy => he₂s (e₂.map_target (hOsub hy).2))
+        hright₁ hright₂ (fun _ _ => rfl) (fun _ _ => rfl) (by
+          intro y hy t ht
+          change (1 - t) • (X₁ a + lift (y - F₁ a) + H₂ y • N) +
+            t • (X₁ a + lift (y - F₁ a) + H₁ y • N) ∈ _
+          rw [← hrecon₂ y hy, ← hrecon₁ y hy]
+          exact hsegment y hy t ht)
+    let w : ℂ → ℝ := H₁ - H₂
+    have hw : ContDiffOn ℝ ∞ w O := hH₁.sub hH₂
+    have hpdeOriginal : ∀ y ∈ O, planarScalarOperator A beta c w y = 0 := hpde
+    obtain ⟨e, lam, hep, _heO, he0, _he, _hei, _hlam, _hlampos,
+      hv, hB, hq, hpdeReduced, hmap, _hzeros⟩ :=
+      exists_local_isothermal_scalar_equation hOo A beta c w hA hbeta hc hw hpos
+        hpdeOriginal haO
+    let v : ℂ → ℝ := w ∘ e.symm
+    have hcl : (0 : ℂ) ∈ closure (interior (v ⁻¹' ({0} : Set ℝ))) :=
+      fixed_isothermal_interior_zero_accumulation proj height e₁ e₂ e he₁ he₂
+        hae₁ hbe₂ hep he0 (hX₁.continuousOn.continuousAt (hs₁.mem_nhds has))
+        hα hβ hXgerm
+    have h0e : (0 : ℂ) ∈ e.target := by simpa only [he0] using e.map_source hep
+    have hvzero : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0 :=
+      scalar_zero_germ_of_closure_interior_zero e.open_target hv hB hq
+        hpdeReduced h0e hcl
+    have heT : Tendsto e (𝓝 (F₁ a)) (𝓝 (0 : ℂ)) := by
+      simpa only [he0] using (e.continuousAt hep).tendsto
+    have hwzero : ∀ᶠ y in 𝓝 (F₁ a), w y = 0 := by
+      filter_upwards [heT.eventually hvzero, e.open_source.mem_nhds hep] with y hy hys
+      exact (hmap y hys).symm.trans hy
+    have hgraphs : (U₁ ∘ e₁.symm) =ᶠ[𝓝 (F₁ a)] (U₂ ∘ e₂.symm) := by
+      filter_upwards [hwzero, hOo.mem_nhds haO] with y hy hyO
+      have hheight : height (X₁ (e₁.symm y)) = height (X₂ (e₂.symm y)) :=
+        sub_eq_zero.mp hy
+      have hnormal : Q N (X₁ (e₁.symm y)) = Q N (X₂ (e₂.symm y)) := by
+        simpa only [height, map_sub, sub_left_inj] using hheight
+      apply (extChartAt 𝓘(ℝ, E) p).injOn
+      · have hmem := (he₁s (e₁.map_target (hOsub hyO).1)).2
+        change U₁ (e₁.symm y) ∈ (chartAt E p).source at hmem
+        simpa only [extChartAt_source, Function.comp_def] using hmem
+      · have hmem := (he₂s (e₂.map_target (hOsub hyO).2)).2
+        change U₂ (e₂.symm y) ∈ (chartAt E p).source at hmem
+        simpa only [extChartAt_source, Function.comp_def] using hmem
+      · change X₁ (e₁.symm y) = X₂ (e₂.symm y)
+        calc
+          X₁ (e₁.symm y) =
+              lift (proj (X₁ (e₁.symm y))) + Q N (X₁ (e₁.symm y)) • N := hsplit _
+          _ = lift (proj (X₂ (e₂.symm y))) + Q N (X₂ (e₂.symm y)) • N := by
+            rw [hright₁ y hyO, hright₂ y hyO, hnormal]
+          _ = X₂ (e₂.symm y) := (hsplit _).symm
+    have hmap₁ : Filter.map e₁.symm (𝓝 (F₁ a)) = 𝓝 a := by
+      rw [← he₁]
+      exact e₁.symm_map_nhds_eq hae₁
+    have hmap₂ : Filter.map e₂.symm (𝓝 (F₁ a)) = 𝓝 b := by
+      rw [hFvalue, ← he₂]
+      exact e₂.symm_map_nhds_eq hbe₂
+    change Filter.map U₁ (𝓝 a) = Filter.map U₂ (𝓝 b)
+    rw [← hmap₁, ← hmap₂, Filter.map_map, Filter.map_map]
+    exact Filter.map_congr hgraphs
 
 end MorreyMaps
 

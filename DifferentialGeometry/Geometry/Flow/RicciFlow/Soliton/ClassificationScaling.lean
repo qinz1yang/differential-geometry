@@ -220,11 +220,12 @@ theorem gradientRicciSoliton_classification_with_scaling_and_orientation
           solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy hcover⟩
       · rintro ⟨cover, hcover, _⟩
         exact ⟨cover, hcover⟩
-    rcases normalizedGradientRicciSoliton_solitonModelCovering_classification hn hdim with
-      ⟨hg, hs, hc⟩ | ⟨hs, hg, hc⟩ | ⟨hc, hg, hs⟩
-    · exact Or.inl ⟨hgiff.mp hg, fun hh => hs (hsiff.mpr hh), fun hh => hc (hciff.mpr hh)⟩
-    · exact Or.inr (Or.inl ⟨hsiff.mp hs, fun hh => hg (hgiff.mpr hh), fun hh => hc (hciff.mpr hh)⟩)
-    · exact Or.inr (Or.inr ⟨hciff.mp hc, fun hh => hg (hgiff.mpr hh), fun hh => hs (hsiff.mpr hh)⟩)
+    exact (or_congr
+      (and_congr hgiff (and_congr (not_congr hsiff) (not_congr hciff)))
+      (or_congr
+        (and_congr hsiff (and_congr (not_congr hgiff) (not_congr hciff)))
+        (and_congr hciff (and_congr (not_congr hgiff) (not_congr hsiff))))).mp
+      (normalizedGradientRicciSoliton_solitonModelCovering_classification hn hdim)
   · intro D hD
     exact hu D ⟨hD.1, hD.2.1⟩
 

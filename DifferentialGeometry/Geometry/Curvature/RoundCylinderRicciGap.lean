@@ -10,6 +10,21 @@ open DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Curvature
 
+private theorem roundCylinder_axis_model_algebra (z : EuclideanSpace ℝ (Fin 2) × ℝ) :
+    ((((2 : ℝ) - 1) / 2) • z.1, (0 : ℝ)) =
+      (1 / 2 : ℝ) • (z - z.2 • ((0 : EuclideanSpace ℝ (Fin 2)), (1 : ℝ))) := by
+  apply Prod.ext
+  · change (((2 : ℝ) - 1) / 2) • z.1 = (1 / 2 : ℝ) •
+      (z.1 - z.2 • (0 : EuclideanSpace ℝ (Fin 2)))
+    rw [show ((2 : ℝ) - 1) / 2 = 1 / 2 by norm_num, smul_zero, sub_zero]
+  · change (0 : ℝ) = (1 / 2 : ℝ) * (z.2 - z.2 * 1)
+    rw [mul_one, sub_self, mul_zero]
+
+private theorem roundCylinder_axis_bound_coefficient (ε : ℝ) :
+    4 * (1441 * ε + 4 * |(1 / 2 : ℝ)| * ε) = 5772 * ε := by
+  rw [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)]
+  ring
+
 theorem ricciSharp_roundCylinder_normalized_axis_bound
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [Fact (Module.finrank ℝ E = 2 + 1)]
@@ -36,15 +51,10 @@ theorem ricciSharp_roundCylinder_normalized_axis_bound
       change gS.inner x.1 0 z.1 + (1 : ℝ) * z.2 = z.2
       rw [map_zero]
       change (0 : ℝ) + 1 * z.2 = z.2
-      ring
+      rw [zero_add, one_mul]
     rw [haxis]
     refine (ricciSharp_roundCylinder (E := E) (n := 2) x z).trans ?_
-    apply Prod.ext
-    · change (((2 : ℝ) - 1) / 2) • z.1 = (1 / 2 : ℝ) •
-        (z.1 - z.2 • (0 : EuclideanSpace ℝ (Fin 2)))
-      norm_num
-    · change (0 : ℝ) = (1 / 2 : ℝ) * (z.2 - z.2 * 1)
-      ring
+    exact roundCylinder_axis_model_algebra z
   have hreference (z : TangentSpace IC x) :
       let d := ricciSharp g x z - (1 / 2 : ℝ) • (z - (gRef.inner x v z) • v)
       Real.sqrt (gRef.inner x d d) ≤ 1441 * ε * Real.sqrt (gRef.inner x z z) := by
@@ -59,7 +69,7 @@ theorem ricciSharp_roundCylinder_normalized_axis_bound
   rw [heproj]
   have h := axis_operator_error_for_perturbed_metric g gRef x ε (1441 * ε) (1 / 2)
     hε (hsmall 0 (by norm_num)) v hv (ricciSharp g x).toLinearMap hreference z
-  norm_num only [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)] at h
-  convert h using 1; first | rfl | ring
+  rw [roundCylinder_axis_bound_coefficient] at h
+  exact h
 
 end DifferentialGeometry.Geometry.Curvature

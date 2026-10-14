@@ -180,7 +180,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := hne'
         exact hxα (hsupp_sub hin)
       have hFx : F x = 0 := by
-        simp [hF_def, hPOUα_zero]
+        simp only [hF_def, hPOUα_zero, zero_mul]
       change ENNReal.ofReal (F x) = 0
       rw [hFx, ENNReal.ofReal_zero]
     · have hPOUβ_zero : (chartAtlasPOU I M β : M → ℝ) x = 0 := by
@@ -198,7 +198,7 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
         unfold tensorChartComponentPou
         rw [hPOUβ_zero, zero_mul]
       have hFx : F x = 0 := by
-        simp [hF_def, hcomp_zero]
+        simp only [hF_def, hcomp_zero, zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero]
       change ENNReal.ofReal (F x) = 0
       rw [hFx, ENNReal.ofReal_zero]
   have h_LHS_eq_restrict_Ωαβ :
@@ -343,12 +343,13 @@ theorem chart_α_pou_α_pou_β_raw_β_sq_le_chart_β_wkpNorm
             ((volume : Measure EuclN).restrict Ω_αβ)) ^ 2 := h_lintegral_eq_sq
     _ ≤ (ENNReal.ofReal Kchg *
           eLpNorm g_β 2 ((volume : Measure EuclN).restrict Ω_βα)) ^ 2 := by
-          gcongr
+          exact pow_le_pow_left' h_chg 2
     _ = (ENNReal.ofReal Kchg) ^ 2 *
-            (eLpNorm g_β 2 ((volume : Measure EuclN).restrict Ω_βα)) ^ 2 := by ring
+            (eLpNorm g_β 2 ((volume : Measure EuclN).restrict Ω_βα)) ^ 2 :=
+          mul_pow _ _ 2
     _ ≤ (ENNReal.ofReal Kchg) ^ 2 *
             (eLpNorm g_β 2 ((volume : Measure EuclN).restrict EuclTargetβ)) ^ 2 := by
-          gcongr
+          exact mul_le_mul_of_nonneg_left (pow_le_pow_left' h_eLpNorm_mono 2) zero_le
     _ = (ENNReal.ofReal Kchg) ^ 2 *
             (iteratedWeakSobolevNorm (d := Module.finrank ℝ E) 0 2 g_β EuclTargetβ) ^ 2 := by
           rw [h_wkp]

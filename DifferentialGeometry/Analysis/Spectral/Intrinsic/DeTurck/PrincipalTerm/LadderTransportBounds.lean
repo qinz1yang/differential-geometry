@@ -53,28 +53,19 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
+private theorem term_g0Term_operatorField_abs_le_jetProduct
+    (g₀ : SmoothRiemannianMetric I M) (n : ℕ)
+    (Gf : SmoothCcTensor g₀ (2 + 1) (2 + 0)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2,
       |tensorL2Inner (I := I) (M := M) g₀ 0 2
           (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
-          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
-            (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-              (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
-                  (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
+          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) Gf
             (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun| ≤
       C * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
         (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
   classical
   set a : ℕ := n / 2 with ha_def
   set b : ℕ := n - n / 2 with hb_def
-  set Gf : SmoothCcTensor g₀ (2 + 1) (2 + 0) :=
-    ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
-      (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
-      (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
-          (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))) with hGf_def
   obtain ⟨CfL, hCfL_nn, hCfL⟩ := termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g₀ 2 b
   obtain ⟨CfR, hCfR_nn, hCfR⟩ := termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g₀ 2 a
   obtain ⟨CfG, hCfG_nn, hCfG⟩ :=
@@ -132,7 +123,11 @@ theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetric I M) (
       _ = (CfL 0 * (CfR 0 * ∑ q ∈ Finset.range (2 * a + 1), CfG q)) *
             ((∑ q ∈ Finset.range (2 * b + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q u₀‖) *
               (∑ k ∈ Finset.range (2 * a + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 k u₀‖)) := by
-          ring
+          simpa only [mul_assoc] using
+            (mul_mul_mul_comm (CfL 0)
+              (∑ q ∈ Finset.range (2 * b + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 q u₀‖)
+              (CfR 0 * ∑ q ∈ Finset.range (2 * a + 1), CfG q)
+              (∑ k ∈ Finset.range (2 * a + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 k u₀‖))
       _ ≤ (CfL 0 * (CfR 0 * ∑ q ∈ Finset.range (2 * a + 1), CfG q)) *
             ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
               (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
@@ -141,6 +136,26 @@ theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetric I M) (
               (by omega) (by omega) (by omega) u₀
           · exact mul_nonneg (hCfL_nn 0)
               (mul_nonneg (hCfR_nn 0) (Finset.sum_nonneg (fun q _ => hCfG_nn q)))
+
+theorem term_g0Term_abs_le_jetProduct (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ u₀ : SmoothCcTensor g₀ 0 2,
+      |tensorL2Inner (I := I) (M := M) g₀ 0 2
+          (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 n u₀).toFun
+          (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0)
+            (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+              (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+              (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+                (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+                  (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
+            (covGrad (I := I) (M := M) g₀ 0 2 u₀)).toFun| ≤
+      C * ((∑ j ∈ Finset.range (n + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖) *
+        (∑ j ∈ Finset.range (n + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖)) := by
+  exact term_g0Term_operatorField_abs_le_jetProduct (I := I) (M := M) g₀ n
+    (ccOperatorFieldComp (I := I) (M := M) g₀ (2 + 1) ((2 + 1) + 1) (2 + 0)
+      (DeTurck.cometricDoubleTraceField (I := I) g₀ 2)
+      (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+        (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
+          (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))
 
 omit [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
