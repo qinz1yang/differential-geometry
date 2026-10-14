@@ -410,7 +410,7 @@ theorem sliceBCBD_kernel_fresh_theta_ev_P6SB
   have hR1 : ∀ n, 1 ≤ R n := fun n => by
     have h1 := hRlt n
     have h0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-    linarith
+    linarith only [h1, h0]
   have hnat : Tendsto (fun n : ℕ => (n : ℝ) + 1) atTop atTop :=
     tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono (fun n => (hRlt n).le) hnat
@@ -453,10 +453,10 @@ theorem sliceBCBD_kernel_fresh_theta_ev_P6SB
     fun n => ⟨fun i => hpinchK0 n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i),
       hpinchK0 n (j n)⟩
   have hcan := fun n => (K n).prefixLateRecords_hcan_P6N (j n).castSucc (recordsK n) (hcanK n)
-  have hstay := hstayLocStar_of_firstExit_P6SP hC20 (by linarith) hjt htj σ hσ y yG hyG R hRpos
+  have hstay := hstayLocStar_of_firstExit_P6SP hC20 (by linarith only [hCg]) hjt htj σ hσ y yG hyG R hRpos
     hR1 hRn Tn aSeed haT hsT has pT seedTrace L hL hgood hr hsmall hclock a₀ ha₀ hpin hRa qX T₀X
     hT₀X recordsX hOldX hcanX haccX hDmX hprotC hdσ
-  have hslabs := hslabsLoc_cstar_of_hgood_P6SP (by linarith) hjt htj σ hσ y yG R hRpos Tn aSeed
+  have hslabs := hslabsLoc_cstar_of_hgood_P6SP (by linarith only [hCg]) hjt htj σ hσ y yG R hRpos Tn aSeed
     haT hsT has pT seedTrace L hL hgood hwin hstay
   obtain ⟨hρ, hnc⟩ := hnc_window_of_fresh_P6SB hjt htj σ hσ y yG hyG R hRpos hRlim hRn hκ hr hWK
     Tn aSeed haT hsT has pT seedTrace L hL hTκ htimeS hsmall hvolS hnrS hclock hwinF hgate hdistW
@@ -468,7 +468,7 @@ theorem sliceBCBD_kernel_fresh_theta_ev_P6SB
     aSeed haT hsT has pT seedTrace L hL hgood hwin hdistW
   have hR0 : ∀ n, 0 < ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) :=
     fun n => (hRn n) ▸ hRpos n
-  have hCg0 : ∀ n, 0 < Cg * R n := fun n => mul_pos (by linarith) (hRpos n)
+  have hCg0 : ∀ n, 0 < Cg * R n := fun n => mul_pos (by linarith only [hCg]) (hRpos n)
   have hqC : ∀ n, Cg * R n ≤
       Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]

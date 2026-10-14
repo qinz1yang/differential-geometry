@@ -176,12 +176,16 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
                   ∃ nB : ℕ∞ω, 2 ≤ nB ∧
                     ∃ kB : ContMDiffRiemannianMetric (𝓡 2) nB E2 (TangentSpace (𝓡 2) : B → Type _),
                       ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x), 0 ≤ kB.sectionalCurvature x u₁ u₂) := by
-  obtain ⟨δ1, hδ1, hseqH⟩ := lpa02_normalized_sequence_hypotheses_boundary_BDRY2_IDX.{0}
-  obtain ⟨δ2, hδ2, hbuf⟩ := completion_original_buffer_BDRY3
+  refine (lpa02_normalized_sequence_hypotheses_boundary_BDRY2_IDX.{0}).elim fun δ1 eδ1 => ?_
+  have hδ1 := eδ1.1
+  have hseqH := eδ1.2
+  refine completion_original_buffer_BDRY3.elim fun δ2 eδ2 => ?_
+  have hδ2 := eδ2.1
+  have hbuf := eδ2.2
   refine ⟨min δ1 δ2, lt_min hδ1 hδ2, ?_⟩
   intro K hK A hA Λ w hΛ hw hwc ε δ' e T hε hε64 hδ' he he1 δ₀ hδ₀ hδ₀S W _ g B hcoll hder ĝ
     hcomp heq
-  have hε1 : ε < 1 := by linarith
+  have hε1 : ε < 1 := by linarith only [hε64]
   have instNZ_BDRY3 : NeZero (Module.finrank ℝ E3) :=
     ⟨by rw [finrank_euclideanSpace_fin]; norm_num⟩
   let instM_BDRY3 : ∀ n, MetricSpace ((W n).pieceInterior ⊤) := fun n => inducedMetricSpace (ĝ n)
@@ -189,13 +193,17 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
     completeSpace_completion_BDRY2 (W n) (ĝ n) (hcomp n)
   have hw'0 : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hw'c : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < euclideanThreeUnitBallVolume := by
-    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by have := inv_pos.mpr hΛ; linarith
-    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith [one_le_pow₀ (n := 3) h1]
+    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by linarith only [inv_pos.mpr hΛ]
+    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith only [one_le_pow₀ (n := 3) h1]
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
-  obtain ⟨δ, hδ0, hδ1', hδδ', hδr⟩ := exists_coneError_below_thresholds hε hδ'
+  refine (exists_coneError_below_thresholds hε hδ').elim fun δ eδ => ?_
+  have hδ0 := eδ.1
+  have hδ1' := eδ.2.1
+  have hδδ' := eδ.2.2.1
+  have hδr := eδ.2.2.2
   -- the LC58 kernel on the eligible pairs `(p, r)`
-  obtain ⟨V, hTV, α₀, hGC⟩ := exists_uniform_scale_interval_of_eventual_witnesses
+  refine (exists_uniform_scale_interval_of_eventual_witnesses
     (X := fun n => {pr : (W n).pieceInterior ⊤ × ℝ //
       ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) pr.1 ∧ 0 < pr.2 ∧
         pr.2 ≤ 2 * firstVolumeScale (g n) pr.1 (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))})
@@ -471,33 +479,58 @@ theorem lpa02_uniform_joint_zero_witnesses_boundary_withCarrier_BFZD :
       rw [inv_mul_lt_iff₀ (z (k j)).2.2.1]
       have hcomm : (z (k j)).1.2 * (ρ' * max (max R₀ R₄) (max R₃ T)) =
           ρ' * (max (max R₀ R₄) (max R₃ T) * (z (k j)).1.2) := by ring
-      rw [hcomm])
+      rw [hcomm])).elim fun V eV => ?_
+  have hTV := eV.1
+  refine eV.2.elim fun α₀ hGC => ?_
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   filter_upwards [eventually_gt_atTop α₀, hnR.eventually_ge_atTop 3,
     hnR.eventually_ge_atTop (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))⁻¹,
     hnR.eventually_gt_atTop (3200 * V)] with n hnα hn3 hnw hnV
   intro p hp r hr hrv
-  obtain ⟨s, hsI, hs, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o,
-      ⟨Hc⟩, hCp, hcone, Ns, tNs, cNs, hNs, hhom, u, ⟨φ⟩, hcore, h3, hcases⟩ :=
-    hGC n hnα ⟨(p, r), hp, hr, hrv⟩
-  have hn0 : (0 : ℝ) < n := by linarith
+  refine (hGC n hnα ⟨(p, r), hp, hr, hrv⟩).elim fun s f1 => ?_
+  have hsI := f1.1
+  refine f1.2.elim fun hs f2 => ?_
+  refine f2.elim fun N f3 => ?_
+  refine f3.elim fun mN f4 => ?_
+  refine f4.elim fun cN f5 => ?_
+  refine f5.elim fun hMN f6 => ?_
+  refine f6.elim fun G f7 => ?_
+  refine f7.elim fun q f8 => ?_
+  have hprop := f8.1
+  have hconn := f8.2.1
+  have hRiem := f8.2.2.1
+  have hsecG := f8.2.2.2.1
+  have hfour := f8.2.2.2.2.1
+  have hseg := f8.2.2.2.2.2.1
+  refine f8.2.2.2.2.2.2.elim fun C f9 => ?_
+  refine f9.elim fun mC f10 => ?_
+  refine f10.elim fun o f11 => ?_
+  refine f11.1.elim fun Hc => ?_
+  have hCp := f11.2.1
+  have hcone := f11.2.2.1
+  refine f11.2.2.2.elim fun Ns f12 => ?_
+  refine f12.elim fun tNs f13 => ?_
+  refine f13.elim fun cNs f14 => ?_
+  refine f14.elim fun hNs f15 => ?_
+  refine f15.elim fun hhom f16 => ?_
+  refine f16.elim fun u f17 => ?_
+  refine f17.1.elim fun φ => ?_
+  have hcore := f17.2.1
+  have hn0 : (0 : ℝ) < n := by linarith only [hn3]
   have hbuf' := hbuf (W n) (g n) K _ (by omega) (boundaryCounterexampleRatio_pos hδ₀
       (Nat.le_add_left 1 n)).le
     ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA (ĝ n) (heq n) hn3 (boundaryCounterexampleRatio_succ_mul_le_IDX δ₀ n)
     ((inv_le_comm₀ hn0 hw'0).mpr hnw) hw'c p hp hr hrv hs (by linarith [hsI.2])
-  obtain ⟨F, hFlip, hFO, hclose, hout, hdiff, hnn, hp0, hgrad, hrng, hsub, hO', L, hL0, hL, hc1,
-      hc2, hc3, hc4, hc5⟩ :=
-    exists_buffered_radial_cutoff_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
-      (mul_pos hs hr) φ Hc hbuf' hε hε1 hδr he he1
+  refine (exists_buffered_radial_cutoff_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
+    (mul_pos hs hr) φ Hc hbuf' hε hε1 hδr he he1).elim fun F f18 => ?_
   have hadm := radial_admissible_of_buffered_clauses (I := I3)
-    (m := (inducedMetricSpace (ĝ n)).rescale (s * r)⁻¹ (inv_pos.mpr (mul_pos hs hr))) hε64 hFO
-    hclose hdiff
+    (m := (inducedMetricSpace (ĝ n)).rescale (s * r)⁻¹ (inv_pos.mpr (mul_pos hs hr))) hε64 f18.2.1
+    f18.2.2.1 f18.2.2.2.2.1
   exact ⟨s, hsI, hs, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hfour, hseg, C, mC, o,
     ⟨Hc⟩, hCp, hcone, Ns, tNs, cNs, hNs, hhom, u, hbuf', ⟨φ⟩,
-    ⟨F, fun t ht => hcore F e he1 hadm t ht, hFlip, hFO, hclose, hout, hdiff, hnn, hp0, hgrad,
-      hrng, hsub, hO', L, hL0, hL, hc1, hc2, hc3, hc4, hc5⟩, h3, hcases⟩
+    ⟨F, fun t ht => hcore F e he1 hadm t ht, f18⟩, f17.2.2⟩
 
 
 /-- **The regional LPA02 witnesses with the carrier, made total** (lane BFAM-ZD): BDRY-3's helper

@@ -92,7 +92,7 @@ theorem joukowski_radial_norm_sq (v : Circle) (r : ℝ) (hr : 0 < r) :
   have hv : (v : ℂ).re ^ 2 + (v : ℂ).im ^ 2 = 1 := by
     have h := Circle.normSq_coe v
     change (v : ℂ).re * (v : ℂ).re + (v : ℂ).im * (v : ℂ).im = 1 at h
-    nlinarith
+    simpa only [pow_two] using h
   have hi : (((r : ℂ) * (v : ℂ))⁻¹) = (r⁻¹ : ℂ) * conj (v : ℂ) := by
     rw [mul_inv_rev, ← Circle.coe_inv_eq_conj, Circle.coe_inv]
     simp [mul_comm]
@@ -123,7 +123,7 @@ theorem joukowski_radial_norm_sq (v : Circle) (r : ℝ) (hr : 0 < r) :
         4 * (r * r⁻¹) * (v : ℂ).re ^ 2) := by ring
     _ = (9 / 16 : ℝ) * ((r - r⁻¹) ^ 2 + 4 - 4 * (v : ℂ).im ^ 2) := by
       rw [hv, hri]
-      nlinarith [hv]
+      linarith only [hv]
 
 theorem joukowski_mobiusRegularAnnulusPoint_norm_sq (v : Circle) (y : ℝ) :
     ‖joukowski (mobiusRegularAnnulusPoint v y)‖ ^ 2 =

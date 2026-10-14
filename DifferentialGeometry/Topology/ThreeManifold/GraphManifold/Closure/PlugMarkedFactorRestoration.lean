@@ -19,6 +19,43 @@ universe u
 
 namespace GC.Seifert.ElementaryPresentation
 
+private theorem exists_markedRestorationHomeomorph
+    (K S : CompactCarrier.{u}) (hK : K.kind = .withBoundary)
+    (hS : S.kind = .withBoundary) [Nonempty K.Carrier] [Nonempty S.Carrier]
+    (Γ : BoundaryTori K 1) (F : BoundaryTori S 1)
+    (g : solidSet.{u} ≃ₘ⟮𝓡∂ 3, S.model⟯ S.Carrier)
+    (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)
+    (hz : ∀ p : Torus, g (solidCollar 1 (p, halfZero)) = F.torusMap 0 (ψ p))
+    (M : ConnectedClosedOrientedManifold.{u} 3)
+    (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
+      (PlaneLift.{u} × Circle) M.Carrier ∞)
+    (h3 : {p | ‖p.1.down‖ ≤ 3} ⊆ φ.source) (ι : K.Carrier → M.Carrier)
+    (hι : IsSmoothEmbedding K.model (𝓡 3) ∞ ι)
+    (hr : range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ)
+    (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
+      ι (Γ.collar 0 p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
+    (hb : K.model.boundary K.Carrier = Γ.image)
+    (hbij : ∀ x, Bijective (mfderiv K.model (𝓡 3) ι x))
+    (hO : ∀ x, ∃ H : TangentSpace K.model x ≃L[ℝ] TangentSpace (𝓡 3) (ι x),
+      H.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
+      Orientation.map (Fin 3) H.toLinearEquiv (K.orientation.orientation x) =
+        M.orientation.orientation (ι x)) :
+    ∃ ε : Bool,
+    let f := markedRestorationMatching ψ ε
+    ∃ hrev : ReversesBoundaryOrientation (withBoundarySum K S hK hS)
+      (boundaryPortLeftCollar K S hK hS Γ)
+      (fun p => boundaryPortRightCollar K S hK hS F 0 (f p.1, p.2)),
+    let P := boundaryPortPairing K S hK hS Γ F f hrev
+    ∃ H : P.QuotientSpace ≃ₜ M.Carrier,
+      (∀ x : K.Carrier, H (P.quotientMap (Sum.inl x)) = ι x) ∧
+      (∀ y : S.Carrier, H (P.quotientMap (Sum.inr y)) =
+        regularFibreRestorationFill M φ ((markedRestorationSolidMap S g ε).symm y)) ∧
+      ∀ θ : Circle, f (θ, 1) = ψ (θ, 1) := by
+  obtain ⟨ε, hrev, Q, q, e, he, hq, hleft, hright, hm⟩ :=
+    exists_markedRegularFibreRestoration K S hK hS Γ F g ψ hz
+      M φ h3 ι hι hr hΓ hb hbij hO
+  exact ⟨ε, hrev, q.trans e.toHomeomorph, hleft, hright, hm⟩
+
 open SplitTube
 
 variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
@@ -113,11 +150,10 @@ theorem exists_plugMarkedFactorRestoration :
     intro p
     have hh := hgc (p, halfZero) (zero_mem_halfCollarSource p)
     simpa only [halfSpaceScale_halfZero, BoundaryTori.torusMap] using hh
-  obtain ⟨ε, hrev, Q, q, e, he, hq, hleft, hright, hm⟩ :=
-    exists_markedRegularFibreRestoration K (Sₜ) hK rfl Γ (Eₜ) g ψ hz
+  obtain ⟨ε, hrev, H, hleft, hright, hm⟩ :=
+    exists_markedRestorationHomeomorph K (Sₜ) hK rfl Γ (Eₜ) g ψ hz
       M φ h3 ι hι hr hΓ hb hbij hO
-  refine ⟨εs, g, hg, σ, hσ, hσ1, hgc, hz, ε, hrev, q.trans e.toHomeomorph,
-    hleft, hright, ?_⟩
+  refine ⟨εs, g, hg, σ, hσ, hσ1, hgc, hz, ε, hrev, H, hleft, hright, ?_⟩
   intro θ
   exact (hm θ).trans (E.boundedPlugMeridionalMarking_meridian h hlin εs θ)
 

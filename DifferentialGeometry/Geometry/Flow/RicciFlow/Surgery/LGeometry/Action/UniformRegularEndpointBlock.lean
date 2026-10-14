@@ -136,7 +136,7 @@ private theorem capture_terminal_quarter
       (Geometry.Metric.isClosed_riemannianClosedBallOf _ _ _).isCompact (by
         rw [Subtype.range_coe, hU, hpU]
         intro z hz
-        exact hz.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith)))
+        exact hz.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr])))
     simpa only [localPullMetric_subtype_val, ← hterminal] using hc
   let V := hf.image
   let e : U ≃ₘ⟮ThreeModel, ThreeModel⟯ V :=
@@ -376,15 +376,13 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
       field_simp [hr.ne']
       ring
     rw [he]
-    have hh := Real.exp_one_lt_three
-    norm_num at ⊢
-    linarith
+    exact Real.exp_one_lt_three.le.trans (by norm_num)
   have hcaptureHalf := capture_terminal_quarter H aSeed t aHalf hSeedTime hSeedHalf hHalfTime
     p r hr V hV S hS hterminal hRm
     (f ⟨middle, H.activeStage_mono hSeedHalf, hml⟩)
     (hf ⟨middle, H.activeStage_mono hSeedHalf, hml⟩)
     (hinj ⟨middle, H.activeStage_mono hSeedHalf, hml⟩)
-    hHalfMetric pV rfl 2 (r / 10) (by norm_num) hHalfExp (by linarith)
+    hHalfMetric pV rfl 2 (r / 10) (by norm_num) hHalfExp (by linarith only [hr])
   have hqClosed : qHalf ∈ riemannianClosedBallOf (H.stageMetric middle aHalf)
       (f ⟨middle, H.activeStage_mono hSeedHalf, hml⟩ pV) (r / 10) := by
     rw [hcenter aHalf hSeedHalf hHalfTime]
@@ -410,7 +408,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     (f ⟨first, H.activeStage_mono has, hle⟩)
     (hf ⟨first, H.activeStage_mono has, hle⟩)
     (hinj ⟨first, H.activeStage_mono has, hle⟩)
-    hPastMetric pV rfl 3 (r / 100) (by norm_num) hPastExp (by linarith)
+    hPastMetric pV rfl 3 (r / 100) (by norm_num) hPastExp (by linarith only [hr])
   have hqAmbient : riemannianEDistOf (H.stageMetric last t) p qV.val ≤ ENNReal.ofReal (r / 4) := by
     have hh := Geometry.Metric.edistOf_le_of_quad_of_localDiffeomorph
       (localPullMetric (H.stageMetric last t) (Subtype.val : V → (H.stageAt t).Carrier)
@@ -431,7 +429,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
         have hh := (riemannianEDistOf_triangle (H.stageMetric last t) p qV.val z).trans
           (add_le_add hqAmbient hz)
         rw [← ENNReal.ofReal_add (by positivity) (by positivity)] at hh
-        exact hh.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith)))
+        exact hh.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith only [hr])))
     rw [localPullMetric_subtype_val, ← hterminal] at hc
     exact hc
   have hApos : 0 < A := lt_of_lt_of_le zero_lt_one hA
@@ -456,7 +454,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
       exact has
     have hh := (hseed.volume_lower_along_nearby_trace hvolume hpInner a hat hfloorTime).2
       (seedTrace.restrictFirst (H.activeStage_mono has) hle)
-      (r / 100) (by positivity) (by linarith)
+      (r / 100) (by positivity) (by linarith only [hr])
     change ENNReal.ofReal ((A⁻¹ * Real.exp (-57) / 512) * (r / 100) ^ 3) ≤
       Geometry.Collapse.ballVolume (H.stageMetric first a) O (r / 100) at hh
     rw [← ha]
@@ -486,7 +484,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
         congr 1
         ring
   have hdistlt : riemannianEDistOf (S.base.metric t) qV yV < ENNReal.ofReal (5 * r / 8) :=
-    hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith))
+    hdist.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only [hr]))
   have hclockConnector (w : ℝ) (hw : w ∈ Icc b v) : t.val - w ^ 2 ∈ Icc a.val t.val := by
     rw [ha]
     have hw0 : 0 ≤ w := hb.le.trans hw.1
@@ -514,11 +512,11 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     nlinarith only [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg (3 : ℝ)]
   have hbUpper : b < 5 * r / 7 := by
     apply (div_lt_iff₀ htwo).mpr
-    nlinarith only [mul_lt_mul_of_pos_right htwoLower hr]
+    linarith only [mul_lt_mul_of_pos_right htwoLower hr]
   have hvLower : 6 * r / 7 < v := by
     dsimp only [v]
-    nlinarith only [mul_lt_mul_of_pos_right hthreeLower hr]
-  have hgap : r / 8 < v - b := by linarith
+    linarith only [mul_lt_mul_of_pos_right hthreeLower hr]
+  have hgap : r / 8 < v - b := by linarith only [hbUpper, hvLower, hr]
   have hreal : (riemannianEDistOf (S.base.metric t) qV yV).toReal ≤ r / 2 :=
     ENNReal.toReal_le_of_le_ofReal (by positivity) hdist
   have hrealSq : (riemannianEDistOf (S.base.metric t) qV yV).toReal ^ 2 ≤ r ^ 2 / 4 := by
@@ -527,7 +525,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   have henergy : (riemannianEDistOf (S.base.metric t) qV yV).toReal ^ 2 /
       (2 * (v - b)) ≤ r := by
     apply (div_le_iff₀ (by positivity : 0 < 2 * (v - b))).mpr
-    nlinarith only [hrealSq, mul_lt_mul_of_pos_right hgap hr]
+    linarith only [hrealSq, mul_lt_mul_of_pos_right hgap hr]
   have hcubic : v ^ 3 - b ^ 3 ≤ r ^ 3 :=
     (sub_le_self _ (pow_nonneg hb.le 3)).trans (pow_le_pow_left₀ hv.le hvr 3)
   have hscalarAction : (2 / r ^ 2) * (v ^ 3 - b ^ 3) ≤ 2 * r := by
@@ -538,7 +536,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     apply hBetaBound.trans
     have hh := mul_le_mul_of_nonneg_left henergy (Real.exp_pos (9 / 2)).le
     rw [← mul_div_assoc] at hh
-    nlinarith only [hh, hscalarAction]
+    linarith only [hh, hscalarAction]
   let fConnector (j : H.StageInterval first middle) : V → (H.stage j.val).Carrier :=
     f ⟨j.val, (H.activeStage_mono has).trans j.property.1, j.property.2.trans hml⟩
   have hfConnector (j : H.StageInterval first middle) :
@@ -592,7 +590,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
     hFullValue
   have hFullBudget : actionHalf + lRegularizedAction S t.val betaV b v < Dfull * r := by
     dsimp only [Dfull]
-    nlinarith only [hHalfBudget, hConnector, hr]
+    linarith only [hHalfBudget, hConnector, hr]
   have hCostLt : H.regularizedCost first last hle t.val (3 / a₀) 0 v x y <
       ((Dfull * r : ℝ) : WithTop ℝ) :=
     hCostLe.trans_lt (WithTop.coe_lt_coe.mpr hFullBudget)
@@ -663,7 +661,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
       ⟨xPast, hxPast.trans hRbirth, hwindowPoint.trans hpoint.symm⟩
   refine ⟨⟨minimizer, hAC, hx, hyEnd, hcrossAll, hmin⟩, ?_⟩
   exact hCostLt.le.trans (WithTop.coe_le_coe.mpr (by
-    nlinarith only [mul_le_mul_of_nonneg_left hrTwoV hD.le]))
+    linarith only [mul_le_mul_of_nonneg_left hrTwoV hD.le]))
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 

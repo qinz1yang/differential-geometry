@@ -520,11 +520,13 @@ theorem false_of_selection_finalSlab_lateHI_prefix_dec_P6R8 {η₁ : ℝ}
   -- 3. P6D G2 直接在 K 上
   have hR : ∀ n, 0 < R n := fun n => by
     rw [hRn n]
-    exact (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
+    exact (lt_of_lt_of_le
+      (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one) (hqcan n)).trans (hqR n)
   have hRlim : Tendsto R atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_) tendsto_natCast_atTop_atTop
     rw [hRn n]
-    linarith [hqcan n, hqR n]
+    exact le_trans (le_add_of_nonneg_right zero_le_one)
+      (le_trans (hqcan n) (le_of_lt (hqR n)))
   have hscalE := scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl

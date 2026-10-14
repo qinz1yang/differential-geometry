@@ -561,29 +561,41 @@ theorem hPN_of_pureClass4_lateHI_P6HR
   have hH := hPN_of_pureClass_lateHI_P6X2.{u}
   have hE := eventBranch_lateHI_P6X2.{u}
   have hF := finalBranch_lateHI_P6HR hcloseF
-  refine ⟨min hH.choose (min hE.choose hF.choose),
-    lt_min hH.choose_spec.1 (lt_min hE.choose_spec.1 hF.choose_spec.1),
+  let epsH : ℝ := hH.choose
+  let epsE : ℝ := hE.choose
+  let epsF : ℝ := hF.choose
+  have sH := hH.choose_spec
+  have sE := hE.choose_spec
+  have sF := hF.choose_spec
+  refine ⟨min epsH (min epsE epsF),
+    lt_min sH.1 (lt_min sE.1 sF.1),
     fun ε hε hsm hεW hεX hεN hεc => ?_⟩
   have h3 := le_min_iff.mp hεW
   have h4 := le_min_iff.mp h3.2
-  have gH := hH.choose_spec.2 ε hε hsm h3.1 hεX hεN hεc
-  have gE := hE.choose_spec.2 ε hε hsm h4.1 hεX hεN hεc
-  have gF := hF.choose_spec.2 ε hε hsm h4.2 hεX hεN hεc
-  refine ⟨max gH.choose (max gE.choose gF.choose), gH.choose_spec.1.trans (le_max_left _ _),
+  have gH := sH.2 ε hε hsm h3.1 hεX hεN hεc
+  have gE := sE.2 ε hε hsm h4.1 hεX hεN hεc
+  have gF := sF.2 ε hε hsm h4.2 hεX hεN hεc
+  let CH : ℝ := gH.choose
+  let CE : ℝ := gE.choose
+  let CF : ℝ := gF.choose
+  have qH := gH.choose_spec
+  have qE := gE.choose_spec
+  have qF := gF.choose_spec
+  refine ⟨max CH (max CE CF), qH.1.trans (le_max_left _ _),
     fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
-  have m1 : gH.choose ≤ max gH.choose (max gE.choose gF.choose) := le_max_left _ _
-  have m2 : gE.choose ≤ max gH.choose (max gE.choose gF.choose) :=
+  have m1 : CH ≤ max CH (max CE CF) := le_max_left _ _
+  have m2 : CE ≤ max CH (max CE CF) :=
     (le_max_left _ _).trans (le_max_right _ _)
-  have m3 : gF.choose ≤ max gH.choose (max gE.choose gF.choose) :=
+  have m3 : CF ≤ max CH (max CE CF) :=
     (le_max_right _ _).trans (le_max_right _ _)
   have t1 := (Real.toNNReal_le_toNNReal m1).trans hCt
   have t2 := (Real.toNNReal_le_toNNReal m2).trans hCt
   have t3 := (Real.toNNReal_le_toNNReal m3).trans hCt
   intro P g F hgapN hgapF hbd
-  exact gH.choose_spec.2 (m1.trans hC1) (m1.trans hC2) t1 hgapN
+  exact qH.2 (m1.trans hC1) (m1.trans hC2) t1 hgapN
     (hrest_of_branches_P6HR
-      (gE.choose_spec.2 (m2.trans hC1) (m2.trans hC2) t2 hgapN)
-      (gF.choose_spec.2 (m3.trans hC1) (m3.trans hC2) t3 hgapF)
+      (qE.2 (m2.trans hC1) (m2.trans hC2) t2 hgapN)
+      (qF.2 (m3.trans hC1) (m3.trans hC2) t3 hgapF)
       (by
         intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 seedTrace σ y R hsT has L hRdef hRpos
           hRr hL hsel hgood hwin hwin' hroom hradii hcls

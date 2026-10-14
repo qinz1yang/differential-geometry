@@ -131,16 +131,15 @@ theorem final_submersion_edge_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun q =>
         ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
           ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.E q))) p) := by
-  have hΔ : 1 ≤ Δ := C.std.2.1
-  refine ⟨?_, ?_⟩
-  · rw [C.finalBase_inter_edge_BAS j, C.final_factor_BAS 1 p]
-    exact Set.mem_image_of_mem _ (C.edge_mem_patch_of_domain5_BAS j hp hη ht)
-  · exact surjective_mfderiv_congr_BAS (C.edge_kappa_final_eq_BAS j)
-      (C.stage_submersion_edge_BAS R j hp
-        (hη.trans (mul_lt_mul_of_pos_right (by norm_num)
-          (lt_of_lt_of_le zero_lt_one hΔ)))
-        (ht.trans (mul_lt_mul_of_pos_right (by norm_num)
-          (lt_of_lt_of_le zero_lt_one hΔ))))
+  have h56 : 5 * Δ < 6 * Δ :=
+    mul_lt_mul_of_pos_right (by norm_num : (5 : ℝ) < 6)
+      (lt_of_lt_of_le zero_lt_one C.std.2.1)
+  refine ⟨?_, surjective_mfderiv_congr_BAS (I := 𝓘(ℝ, E3)) (x := p)
+    (C.edge_kappa_final_eq_BAS j)
+    (C.stage_submersion_edge_BAS R j hp (hη.trans h56) (ht.trans h56))⟩
+  exact (Set.ext_iff.mp (C.finalBase_inter_edge_BAS j) _).mpr
+    ⟨C.stageMap_BAS 1 p, C.edge_mem_patch_of_domain5_BAS j hp hη ht,
+      (C.final_factor_BAS 1 p).symm⟩
 
 /-- **(e3) Threshold-5 submersion, slim stage** (`π₃E = f₃`, `Θ₃ = id`). -/
 theorem final_submersion_slim_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)

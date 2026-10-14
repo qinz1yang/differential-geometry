@@ -629,11 +629,10 @@ theorem contMDiffAt_mobiusRegularCover_inverse
     ContMDiffAt mobiusBundleCarrier.{u}.model (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) ∞ φ.symm a := by
   let : ChartedSpace (EuclideanHalfSpace 3) mobiusBundleCarrier.{u}.Carrier :=
     inferInstanceAs (ChartedSpace (EuclideanHalfSpace 3) mobiusBundleSet.{u})
-  let p := φ.symm a
-  have hp : mobiusRegularTotalCover.{u} p = a := by
-    rw [← hφ]
-    exact φ.right_inv ha
-  let hLens := mobiusLensGroup.projection_isLocalDiffeomorph (mobiusRegularSphere p)
+  let p : (Circle × unitInterval) × Circle := φ.symm a
+  have hp : mobiusRegularTotalCover.{u} p = a :=
+    (congrFun hφ p).symm.trans (φ.right_inv ha)
+  have hLens := mobiusLensGroup.projection_isLocalDiffeomorph (mobiusRegularSphere p)
   let γ := hLens.localInverse
   let V : TopologicalSpace.Opens mobiusBundleCarrier.{u}.Carrier :=
     ⟨(fun q => lensDown q.val) ⁻¹' γ.source,
@@ -642,47 +641,46 @@ theorem contMDiffAt_mobiusRegularCover_inverse
     fun q => γ (lensDown q.val)
   let R : mobiusBundleCarrier.{u}.Carrier → (Circle × unitInterval) × Circle :=
     fun q => mobiusRegularInverse (r q)
-  have he : lensDown a.val = mobiusLensGroup.projection (mobiusRegularSphere p) := by
-    rw [← hp]
-    rfl
+  have he : lensDown a.val = mobiusLensGroup.projection (mobiusRegularSphere p) :=
+    (congrArg (fun q : mobiusBundleCarrier.{u}.Carrier => lensDown q.val) hp).symm
   have haV : a ∈ V := by
     change lensDown a.val ∈ γ.source
     rw [he]
     exact hLens.localInverse_mem_source
-  have hRa : R a = p := by
-    change mobiusRegularInverse (γ (lensDown a.val)) = p
-    rw [he, hLens.localInverse_left_inv hLens.localInverse_mem_target]
-    exact mobiusRegularInverse_sphere p
-  have hr : ContMDiff mobiusBundleCarrier.{u}.model (𝓡 3) ∞ (fun q : V => r q.val) := by
-    change ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (fun q : V => r q.val)
-    exact γ.contMDiffOn_toFun.comp_contMDiff
-      (contMDiff_lensDown.comp (mobiusBundleAtlas.contMDiff_subtype_val.comp
-        contMDiff_subtype_val)) (fun q => q.property)
+  have hRa : R a = p :=
+    (congrArg (fun x => mobiusRegularInverse (γ x)) he).trans
+      ((congrArg mobiusRegularInverse
+        (hLens.localInverse_left_inv hLens.localInverse_mem_target)).trans
+        (mobiusRegularInverse_sphere p))
+  have hr : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (fun q : V => r q.val) := by
+    have hval : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (fun q : V => q.val.val) :=
+      mobiusBundleAtlas.contMDiff_subtype_val.comp contMDiff_subtype_val
+    have hdown : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (fun q : V => lensDown q.val.val) :=
+      contMDiff_lensDown.comp hval
+    exact γ.contMDiffOn_toFun.comp_contMDiff hdown (fun q => q.property)
   have hq (q : V) : bundleQuartic (lensPair (r q.val)) ≤ 0 := by
     have hg : mobiusLensGroup.projection (r q.val) = lensDown q.val.val :=
       hLens.localInverse_right_inv q.property
     have h := q.val.property
     change lensDescend bundleQuartic bundleQuartic_invariant (lensDown q.val.val) ≤ 0 at h
-    rw [← hg] at h
-    exact h
-  have hR : ContMDiff mobiusBundleCarrier.{u}.model
-      (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) ∞ (fun q : V => R q.val) :=
-    contMDiff_mobiusRegularInverse_comp _ hr hq
-  have hAtR : ContMDiffAt mobiusBundleCarrier.{u}.model
-      (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) ∞ R a :=
+    exact (congrArg (lensDescend bundleQuartic bundleQuartic_invariant) hg).le.trans h
+  have hR : ContMDiff (𝓡∂ 3) (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) ∞
+      (fun q : V => R q.val) :=
+    contMDiff_mobiusRegularInverse_comp (fun q : V => r q.val) hr hq
+  have hAtR : ContMDiffAt (𝓡∂ 3) (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) ∞ R a :=
     contMDiffAt_subtype_iff.mp (hR ⟨a, haV⟩)
-  have hright (q : V) : mobiusRegularTotalCover.{u} (R q.val) = q.val := by
-    apply Subtype.ext
-    rw [mobiusRegularTotalCover_inverse_val _ (hq q),
-      hLens.localInverse_right_inv q.property, lensUp_lensDown]
+  have hright (q : V) : mobiusRegularTotalCover.{u} (R q.val) = q.val :=
+    Subtype.ext ((mobiusRegularTotalCover_inverse_val.{u} (r q.val) (hq q)).trans
+      ((congrArg lensUp.{u} (hLens.localInverse_right_inv q.property)).trans
+        (lensUp_lensDown q.val.val)))
   have hpφ : p ∈ φ.source := φ.map_target ha
   have hnear : ∀ᶠ q in nhds a, R q ∈ φ.source :=
     hAtR.continuousAt.preimage_mem_nhds (hRa ▸ φ.open_source.mem_nhds hpφ)
   apply hAtR.congr_of_eventuallyEq
   filter_upwards [V.isOpen.mem_nhds haV, φ.open_target.mem_nhds ha, hnear] with q hqV hqt hqs
   symm
-  apply φ.injOn hqs (φ.map_target hqt)
-  rw [hφ, hright ⟨q, hqV⟩, ← hφ, φ.right_inv hqt]
+  exact φ.injOn hqs (φ.map_target hqt)
+    ((congrFun hφ (R q)).trans ((hright ⟨q, hqV⟩).trans (φ.right_inv hqt).symm))
 
 theorem isLocalDiffeomorph_mobiusRegularTotalCover :
     IsLocalDiffeomorph (((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)) mobiusBundleCarrier.{u}.model ∞

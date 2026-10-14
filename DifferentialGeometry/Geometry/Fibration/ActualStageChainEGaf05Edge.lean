@@ -245,6 +245,11 @@ theorem gaf05_circle_stage_plateau_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   rw [C.stageMap_zero_eq_GAFC]
   exact (C.gaf05_circle_GAFC i).2.2.2 p hp hη
 
+private theorem gaf05_row_assemble_GAFD {A B C D E F G : Prop}
+    (hA : A) (hB : B) (hC : C) (hchart : D ∧ E ∧ F) (hG : G) :
+    A ∧ B ∧ C ∧ D ∧ E ∧ F ∧ G :=
+  ⟨hA, hB, hC, hchart.1, hchart.2.1, hchart.2.2, hG⟩
+
 /-- **GAF05, the whole row on the chain** (B:5971–6006), for `C : Gaf02ChainE` and BASES'
 patches / bases, at every index of the three stages (`ℓ = 1`, `Δ`, `10⁵Δ`; edge / slim retained
 coordinates are the axis coordinates): (1) `v_i ≡ R_i` on CGP07's patch `V_i⁰`; (2) the later image
@@ -352,18 +357,18 @@ theorem gaf05_row_GAFD (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
         gafSlimMarker P.toLocalChartFamily P.zero i (C.toChain.stageMap_BAS 2 p) = ρ i.1 ∧
           gafSlimMarker P.toLocalChartFamily P.zero i (C.toChain.E p) = ρ i.1 := by
   refine ⟨fun i => ?_, fun i => ?_, fun i => ?_⟩
-  · obtain ⟨h1, h2, h3⟩ := C.gaf05_circleBase_chart_GAFC i
-    exact ⟨C.gaf05_circlePatch_marker_GAFC i, C.toChain.finalBase_inter_circle_BAS i,
-      C.gaf05_circleBase_marker_GAFC i, h1, h2, h3,
-      fun p hp hη => C.gaf05_circle_stage_plateau_GAFD i hp hη⟩
-  · obtain ⟨h1, h2, h3⟩ := C.gaf05_edgeBase_chart_GAFD i
-    exact ⟨C.gaf05_edgePatch_marker_GAFD i, C.toChain.finalBase_inter_edge_BAS i,
-      C.gaf05_edgeBase_marker_GAFD i, h1, h2, h3,
-      fun p hp hη ht => C.gaf05_edge_stage_plateau_GAFD i hp hη ht⟩
-  · obtain ⟨h1, h2, h3⟩ := C.gaf05_slimBase_chart_GAFD i
-    exact ⟨C.gaf05_slimPatch_marker_GAFC i, C.toChain.finalBase_inter_slim_BAS i,
-      C.gaf05_slimBase_marker_GAFC i, h1, h2, h3,
-      fun p hp hη => C.gaf05_slim_stage_plateau_GAFD i hp hη⟩
+  · exact gaf05_row_assemble_GAFD (C.gaf05_circlePatch_marker_GAFC i)
+      (C.toChain.finalBase_inter_circle_BAS i) (C.gaf05_circleBase_marker_GAFC i)
+      (C.gaf05_circleBase_chart_GAFC i)
+      (fun p hp hη => C.gaf05_circle_stage_plateau_GAFD i hp hη)
+  · exact gaf05_row_assemble_GAFD (C.gaf05_edgePatch_marker_GAFD i)
+      (C.toChain.finalBase_inter_edge_BAS i) (C.gaf05_edgeBase_marker_GAFD i)
+      (C.gaf05_edgeBase_chart_GAFD i)
+      (fun p hp hη ht => C.gaf05_edge_stage_plateau_GAFD i hp hη ht)
+  · exact gaf05_row_assemble_GAFD (C.gaf05_slimPatch_marker_GAFC i)
+      (C.toChain.finalBase_inter_slim_BAS i) (C.gaf05_slimBase_marker_GAFC i)
+      (C.gaf05_slimBase_chart_GAFD i)
+      (fun p hp hη => C.gaf05_slim_stage_plateau_GAFD i hp hη)
 
 end Gaf02ChainE
 

@@ -253,15 +253,19 @@ theorem exists_regional_circleFamily_residual_BE1 :
           refine ⟨hj, ball_subset_ball ?_ ((hcc j hj).2.2.2.2.1 hx)⟩
           linarith [hρpos j]
         exact_mod_cast Set.ncard_le_ncard hsub (hJfin.subset inter_subset_left) }
-  choose Yc mYc ac Fc hFc using fun j (hj : j ∈ J) => (hcc j hj).2.2.2.2.2
-  refine ⟨circle, fun j hj => ?_, ⟨fun j hj =>
-    { Y := Yc j hj
-      instY := mYc j hj
-      a := ac j hj
-      split := Fc j hj
-      adapted := (hFc j hj).1
-      lipschitz := (hFc j hj).2.1
-      test := (hFc j hj).2.2 }⟩, fun j hj => (hcc j hj).1.2.2.2.2.2⟩
+  have hadapted : ∀ j (hj : j ∈ J),
+      Nonempty (CircleAdaptedCentreOn X g hmetric ρ hρpos β γ U₁ U₂ circle j hj) := by
+    intro j hj
+    obtain ⟨Y, mY, a, F, hadapt, hlip, htest⟩ := (hcc j hj).2.2.2.2.2
+    exact ⟨{ Y := Y
+             instY := mY
+             a := a
+             split := F
+             adapted := hadapt
+             lipschitz := hlip
+             test := htest }⟩
+  refine ⟨circle, fun j hj => ?_, ⟨fun j hj => Classical.choice (hadapted j hj)⟩,
+    fun j hj => (hcc j hj).1.2.2.2.2.2⟩
   change (if hj' : j ∈ J then ζc j hj' else 0) = _
   rw [dite_eq_left hj]
   exact (hcc j hj).1.2.2.2.2.1

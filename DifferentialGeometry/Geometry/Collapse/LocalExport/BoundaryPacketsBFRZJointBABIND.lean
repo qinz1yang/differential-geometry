@@ -385,10 +385,10 @@ theorem lc88_boundary_packets_BFRZ_BA_BIND
   have hΔ1 : 1 ≤ Δ := by
     have h100 : 1 < 100 / β₂ := by
       rw [lt_div_iff₀ hβ₂]
-      linarith
-    linarith
-  have hΔ0 : 0 < Δ := by linarith
-  (c2.2 Δ (β₂ / 3) hΔ1 (by positivity) (by linarith)).elim fun σE e1 =>
+      linarith only [hβ₂small]
+    linarith only [h100, hΔ]
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
+  (c2.2 Δ (β₂ / 3) hΔ1 (by positivity) (by linarith only [hβ₂small])).elim fun σE e1 =>
   e1.2.elim fun ηE e2 =>
   e2.2.elim fun σS s1 =>
   s1.2.elim fun ηS s2 =>
@@ -417,22 +417,22 @@ theorem lc88_boundary_packets_BFRZ_BA_BIND
   ⟨V, t16.1, δ, t17.1, t17.2.1, fun Lmax hLmax hσCL hσEL hσSL βd εN hβd hεN hεNθ =>
   -- the parameter facts used by the consumer lemma
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
-  have hβsq : 0 < β 1 ^ 2 / 1000 := by positivity
-  have hθsq : 0 < θ ^ 2 / 40000000 := by positivity
+  have hβsq : 0 < β 1 ^ 2 / 1000 := div_pos (pow_pos hβ1 2) (by norm_num)
+  have hθsq : 0 < θ ^ 2 / 40000000 := div_pos (pow_pos hθ 2) (by norm_num)
   have hΛΔ : Λ ≤ Δ * Λ := le_mul_of_one_le_left hΛ.le hΔ1
-  have hΛC : 950000 * Δ * Λ ≤ 1 / 2 := by linarith
+  have hΛC : 950000 * Δ * Λ ≤ 1 / 2 := by linarith only [k1]
   have hβ31 : β 3 < 1 :=
     lt_of_le_of_lt hβ3 (threeSplittingExclusionThreshold_lt.{0, 0}.trans (by norm_num))
   have hβ₂3 : 3 * β 2 ≤ σC := by rw [hβ2]; exact hβ₂σ
   have hβ2θ : β 2 ≤ θ ^ 2 / 10000000 := by rw [hβ2]; exact hβ₂θ
-  have hν2 : 3 * (β₂ / 3) ≤ β 2 := by rw [hβ2]; linarith
+  have hν2 : 3 * (β₂ / 3) ≤ β 2 := by rw [hβ2]; linarith only
   have hb'6 : 1 / (1000000 * Δ) ≤ 1 / 1000000 :=
-    one_div_le_one_div_of_le (by norm_num) (by linarith)
-  have hs6 : s < 1 / 1000000 := by linarith
+    one_div_le_one_div_of_le (by norm_num) (by linarith only [hΔ1])
+  have hs6 : s < 1 / 1000000 := by linarith only [i3, i5, hb'6]
   have hεB := cuspTolerance_le_beta_BCUSP1 (β 1) βd εN
   have hεBθ : cuspTolerance_BCUSP1 (β 1) βd εN ≤ θ ^ 2 / 40000000 :=
     (cuspTolerance_le_norm_BCUSP1 (β 1) βd εN).trans hεNθ
-  have hL0 : 0 < 1000000 * Δ := by positivity
+  have hL0 : 0 < 1000000 * Δ := mul_pos (by norm_num) hΔ0
   -- the late condition of B5 at `(L, H, ϑ, c₃) = (10⁶Δ, 1, θ, 0)`
   have hRHS : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) *
       min (1 / 2) (cuspPhysicalScale_BCUSP1 βd (1000000 * Δ) 1 θ 0 / 4) ^ 2 := by

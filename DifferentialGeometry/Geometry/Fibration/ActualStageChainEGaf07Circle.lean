@@ -120,63 +120,55 @@ theorem gaf07_circle_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc
               (.inl i) w}) ∧
       IsConnected ((fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
         (C.toChain.E p)) ⁻¹' {w}) := by
+  let projected : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) :=
+    fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)
+  let q : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → ℝ² :=
+    fun y => (ρ i.1)⁻¹ • blockVectorCLM
+      (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) y
   have hri := hρ i.1
   have hπ : ∀ y, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection y = y :=
     gafStageQ_zero_starProjection_BAS P.toLocalChartPackets
-  -- GAF06 at a point of the fibre (τ = 1): the point lies in `Y_i`
-  have hY : ∀ p, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) = w →
-      p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i := by
+  -- GAF06 at a point of the fibre (τ = 1): the point lies in `Y_i`.
+  have hY : ∀ p, projected p = w → p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i := by
     intro p hp
-    rw [hπ] at hp
+    have hpE : C.toChain.E p = w := (hπ _).symm.trans hp
     have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p +
         (1 : ℝ) • C.toChain.E p = w := by
-      rw [sub_self, zero_smul, zero_add, one_smul, hp]
+      simpa only [sub_self, zero_smul, zero_add, one_smul] using hpE
     obtain ⟨hpi, hη, -⟩ := C.toChain.gaf06_circle_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩
-      (by rw [h1]; exact hm) (by rw [h1]; exact hr.le)
+      (h1.symm ▸ hm) (h1.symm ▸ hr.le)
     exact ⟨hpi, by linarith only [hη]⟩
-  -- a preimage exists; its marker is exactly `R_i`, so `‖a‖ < 4`
+  -- A preimage exists; its marker is exactly `R_i`, so `‖q w‖ < 4`.
   obtain ⟨p₀, hp₀⟩ := C.gaf07_circle_onto_GAFC w hW
   have hY₀ := hY p₀ hp₀
   have hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w =
       ρ i.1 := by
-    rw [← hp₀, hπ]
-    exact C.gaf05_first_plateau_G47 i hY₀.1 (by linarith only [hY₀.2])
-  have ha : ‖(ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inl i) w‖ < 4 := by
+    have hpE : w = C.toChain.E p₀ := hp₀.symm.trans (hπ _)
+    exact (congrArg (blockMarkerCLM
+      (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i)) hpE).trans
+      (C.gaf05_first_plateau_G47 i hY₀.1 (by linarith only [hY₀.2]))
+  have ha : ‖q w‖ < 4 := by
+    change ‖(ρ i.1)⁻¹ • blockVectorCLM
+      (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inl i) w‖ < 4
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri)]
-    rw [hv] at hr
-    rw [inv_mul_lt_iff₀ hri]
-    linarith only [hr]
-  -- the whole fibre is the whole adjusted level
-  have hW₀ := C.final_mem_circleBase_GAFC i hY₀
-  rw [hp₀] at hW₀
+    apply (inv_mul_lt_iff₀ hri).2
+    exact hr.trans_eq ((congrArg (fun r : ℝ => 4 * r) hv).trans (mul_comm _ _))
+  -- The whole fibre is the whole adjusted level, using injectivity of the later chart.
+  have hW₀ : w ∈ C.toChain.finalBase_BAS 0 ∩ markedCondition_BPRE
+      (gafCircleVector P.toLocalChartPackets i) (gafCircleMarker P.toLocalChartPackets i)
+      (ρ i.1) 1 := hp₀ ▸ C.final_mem_circleBase_GAFC i hY₀
   have hinj := (C.gaf05_circleBase_chart_GAFC i).2.1.injOn
-  have heq : (fun p => (gafStageQ P.toLocalChartFamily P.zero 0).starProjection
-      (C.toChain.E p)) ⁻¹' {w} =
-      {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧ C.toChain.gaf07CircleCoord_GAFC i p =
-        (ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-          (.inl i) w} := by
-    ext p
+  have heq : projected ⁻¹' {w} =
+      {p | p ∈ gaf07CircleY_GAFC P.toLocalChartPackets i ∧ q (projected p) = q w} := by
+    apply Set.ext
+    intro p
     constructor
     · intro hp
-      have hp' : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) = w := hp
-      refine ⟨hY p hp', ?_⟩
-      change (ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-        (.inl i) ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) = _
-      rw [hp']
+      exact ⟨hY p hp, congrArg q hp⟩
     · rintro ⟨hpY, hpa⟩
-      have hWp := C.final_mem_circleBase_GAFC i hpY
-      change (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p) = w
-      refine hinj hWp hW₀ ?_
-      change (ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-        (.inl i) ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E p)) =
-        (ρ i.1)⁻¹ • blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-          (.inl i) w
-      exact hpa
+      exact hinj (C.final_mem_circleBase_GAFC i hpY) hW₀ hpa
   obtain ⟨⟨φ⟩, hconn, -⟩ := C.toChain.gaf07_circle_level_GAFC hc hβ hd i ha
-  refine ⟨ha, heq, ⟨(Homeomorph.setCongr heq).trans φ.symm⟩, ?_⟩
-  rw [heq]
-  exact hconn
+  exact ⟨ha, heq, ⟨(Homeomorph.setCongr heq).trans φ.symm⟩, heq.symm ▸ hconn⟩
 
 /-- **GAF07, submersion** (B:6092–6093): at every point `p` of `X₁ = (π₁E)⁻¹(W₁ ∩ R₁)` and every
 ratio index `i` of `π₁E(p)`, `p ∈ Y_i` and `g_i = R_i⁻¹u_i ∘ π₁E` (the base chart of GAF05 composed

@@ -102,6 +102,18 @@ end Gaf02Chain
 
 namespace Gaf02ChainE
 
+private theorem fdc01_base_marker_bounds_FDC {d r m u : ℝ}
+    (hd : 0 < d) (hr : 0 < r) (hm : m = r) (hu : u / r < 3 * d) :
+    9 / 10 * r < m ∧ u < 4 * d * m := by
+  rw [hm]
+  constructor
+  · calc
+      9 / 10 * r < 1 * r := mul_lt_mul_of_pos_right (by norm_num) hr
+      _ = r := one_mul r
+  · exact ((div_lt_iff₀ hr).mp hu).trans
+      (mul_lt_mul_of_pos_right
+        (mul_lt_mul_of_pos_right (by norm_num : (3 : ℝ) < 4) hd) hr)
+
 variable {vs ζ Λz : ℝ}
   {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
@@ -131,6 +143,7 @@ theorem fdc01_base_clauses_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hΔ : 100
         4 * Δ * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl k))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (C.toChain.E q)) := by
+  have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 100) hΔ
   have hc2 := C.toChain.c_le_BAS 2
   have hrk := hρ k.1
   have hwin := C.toChain.edge_block_window_FDC k hζ hqk
@@ -140,17 +153,12 @@ theorem fdc01_base_clauses_FDC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hΔ : 100
   have h56 := stageQ_edge_repl_FDC P.toLocalChartPackets k (C.toChain.E q) hv h3
   have hball : q ∈ ball k.1 (100 * Δ * ρ k.1) := by
     rw [mem_ball]
-    nlinarith only [hqk, hrk, hΔ]
+    exact hqk.trans (mul_lt_mul_of_pos_right
+      (mul_lt_mul_of_pos_right (by norm_num : (7 : ℝ) < 100) hΔpos) hrk)
   have hW := C.toChain.stageTwo_mem_finalBase_FDC k hball
     (by linarith only [hηk, hΔ]) (by linarith only [ht, hΔ])
-  have h7 : ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-      (.inr (.inr (.inl k))) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
-        (C.toChain.E q))‖ < 4 * Δ * ρ k.1 := by
-    have h6 := h56.2
-    rw [div_lt_iff₀ hrk] at h6
-    nlinarith only [h6, hrk, hΔ]
-  have h9 : 9 / 10 * ρ k.1 < ρ k.1 := by linarith only [hrk]
-  exact ⟨h56.1, h56.2, hW, h56.1 ▸ h9, h56.1 ▸ h7⟩
+  have hbounds := fdc01_base_marker_bounds_FDC hΔpos hrk h56.1 h56.2
+  exact ⟨h56.1, h56.2, hW, hbounds.1, hbounds.2⟩
 
 end Gaf02ChainE
 

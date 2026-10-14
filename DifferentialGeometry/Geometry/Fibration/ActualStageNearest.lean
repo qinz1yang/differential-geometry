@@ -249,6 +249,16 @@ theorem gaf01_row_nearest_abstract_GAF3 (Kj : ℕ) :
     have hη := (p ⟨z, hzΩ⟩).2.2
     exact haz ▸ hloc.2.2 z hz _ hη hvx.1
 
+private theorem stage_nearest_buffer_le_GAF3 {ξ sg : ℝ} (hξ : 0 < ξ)
+    (hsg : sg ≤ ξ / 640) : 128 * ξ⁻¹ * sg ≤ 1 / 5 := by
+  calc
+    128 * ξ⁻¹ * sg ≤ 128 * ξ⁻¹ * (ξ / 640) :=
+      mul_le_mul_of_nonneg_left hsg (mul_nonneg (by norm_num) (inv_nonneg.mpr hξ.le))
+    _ = (128 / 640 : ℝ) * (ξ⁻¹ * ξ) := by ring
+    _ = 1 / 5 := by
+      rw [inv_mul_cancel₀ (ne_of_gt hξ)]
+      norm_num
+
 /-- **GAF01 with the actual stage nearest maps.** The moduli `θ, Ξ` of `gaf01_row` such that for
 every stage `st`, quality `0 < Γ < θ_st` (`0 < Ξ_st(Γ) ≤ 1`), packets of the final family in FC07's
 range, selection `sel` of preimages over `S̃_st`, radius factor `0 < Σ ≤ Ξ_st(Γ)/640` and planes of
@@ -325,24 +335,20 @@ theorem gaf01_row_nearest_GAF3 (Kj : ℕ) :
           (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
-  obtain ⟨θ, Ξ, hnear, hchoice⟩ := gaf01_row_nearest_abstract_GAF3 Kj
-  refine ⟨θ, Ξ, fun st => ⟨(hnear st).1, (hnear st).2.1, fun Γ hΓ hθΓ => ?_⟩, hchoice⟩
+  obtain ⟨θ, Ξ, hrow⟩ := gaf01_row_nearest_abstract_GAF3 Kj
+  have hnear := hrow.1
+  refine ⟨θ, Ξ, fun st => ⟨(hnear st).1, (hnear st).2.1, fun Γ hΓ hθΓ => ?_⟩, hrow.2⟩
   have hst := (hnear st).2.2 Γ hΓ hθΓ
-  obtain ⟨hΞ, hΞ1, habs⟩ := hst
-  refine ⟨hΞ, hΞ1, ?_⟩
+  refine ⟨hst.1, hst.2.1, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud
-  have hmo : 128 * (Ξ st Γ)⁻¹ * sg ≤ 1 / 5 := by
-    have h1 : 128 * (Ξ st Γ)⁻¹ * sg ≤ 128 * (Ξ st Γ)⁻¹ * (Ξ st Γ / 640) :=
-      mul_le_mul_of_nonneg_left hsgΞ (by positivity)
-    have h2 : 128 * (Ξ st Γ)⁻¹ * (Ξ st Γ / 640) = 1 / 5 := by
-      field_simp
-      norm_num
-    exact h1.trans_eq h2
-  obtain ⟨hST, htb, ⟨rmin, R, hrmin, hlo, hhi⟩, hmcb⟩ :=
-    cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞ hsg hmo
-  exact habs (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
+  have hmo := stage_nearest_buffer_le_GAF3 hst.1 hsgΞ
+  have hinputs :=
+    cfs14_stage_inputs_GAF2 P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hst.1 hsg hmo
+  obtain ⟨rmin, R, hbounds⟩ := hinputs.2.2.1
+  exact hst.2.2 (BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
-    hST htb (fun x => sg * ρ (sel x)) plane hdim rmin R hrmin hlo hhi hmcb hcloud
+    hinputs.1 hinputs.2.1 (fun x => sg * ρ (sel x)) plane hdim rmin R
+    hbounds.1 hbounds.2.1 hbounds.2.2 hinputs.2.2.2 hcloud
 
 end DifferentialGeometry.Geometry.Collapse

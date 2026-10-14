@@ -128,9 +128,17 @@ def piece : Set W.Carrier :=
 def M₂ : Set W.Carrier :=
   ZC.M₁ \ relInterior_BIF ZC.M₁ Kc.piece
 
+private theorem isCompact_finiteArcUnion_BIF {X : Type*} [TopologicalSpace X]
+    {m : ℕ} (arc : Fin m → Icc (0 : ℝ) 1 → X)
+    (h : ∀ k, Topology.IsEmbedding (arc k)) :
+    IsCompact (⋃ k : Fin m, range (arc k)) := by
+  apply isCompact_iUnion
+  intro k
+  exact isCompact_range (h k).continuous
+
 /-- `K₃` is compact (a finite union of arcs). -/
 theorem isCompact_K₃ : IsCompact Kc.K₃ :=
-  isCompact_iUnion fun k => isCompact_range (Kc.arc_isEmbedding k).continuous
+  isCompact_finiteArcUnion_BIF Kc.arc Kc.arc_isEmbedding
 
 end BoundaryCompactSlimChoice
 

@@ -34,6 +34,24 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
+private theorem regional_chartFamilyEABR_scale_bounds (Δ κ b β₁ β₂ : ℝ)
+    (hΔ : 0 < Δ) (hκ : 0 < κ) (hb : 0 < b) (hβ₁ : 0 < β₁) (hβ₂ : 0 < β₂) :
+    let L₀ := (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ +
+      4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) + b⁻¹ + β₁⁻¹ + β₂⁻¹
+    0 < L₀ ∧ b⁻¹ ≤ L₀ ∧ β₁⁻¹ ≤ L₀ := by
+  dsimp only
+  have hbase : 0 < (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ +
+      4 * (1 + 2 * 2000000 + 1 / 3) * Δ + (10000 * Δ + κ⁻¹) := by positivity
+  have hbi : 0 ≤ b⁻¹ := (inv_pos.mpr hb).le
+  have hβ₁i : 0 ≤ β₁⁻¹ := (inv_pos.mpr hβ₁).le
+  have hβ₂i : 0 ≤ β₂⁻¹ := (inv_pos.mpr hβ₂).le
+  refine ⟨add_pos_of_pos_of_nonneg
+    (add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg hbase hbi) hβ₁i) hβ₂i, ?_, ?_⟩
+  · exact ((le_add_of_nonneg_left hbase.le).trans
+      (le_add_of_nonneg_right hβ₁i)).trans (le_add_of_nonneg_right hβ₂i)
+  · exact (le_add_of_nonneg_left (add_nonneg hbase.le hbi)).trans
+      (le_add_of_nonneg_right hβ₂i)
+
 /-- **The enriched regional kernel with the rank bound** (lane BCG-5): BCG-2's
 `exists_regional_chartFamilyEAB_BCG2` whose conclusion also carries
 `∀ x ∈ U₁, scaledSplittingRank ρ hρ β x ≤ 2` (right before `∃ E`). Text of BCG-2:
@@ -180,9 +198,11 @@ theorem exists_regional_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) :
   obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, hE⟩ := exists_regional_edgeDiskFamily_BE1 hβc hβγ hγc hγc1 K hK
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  have hΔpos : 0 < Δ := by linarith
+    have hβ₂lt : β₂ < 1 := hβ₂small.trans (by norm_num)
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr
+      (mul_lt_of_lt_one_right (by norm_num) hβ₂lt)
+    exact (show (1 : ℝ) ≤ 100 by norm_num).trans (h100.trans hΔ).le
+  have hΔpos : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
   obtain ⟨τ₀, hτ₀, κ₀, hκ₀, bc₀, hbc₀, hE⟩ := hE β₂ Δ hβ₂ hβ₂small hΔ hΔ₀Δ
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
     hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
@@ -198,35 +218,24 @@ theorem exists_regional_chartFamilyEABR_BCG5 (K : ℕ) (hK : 5 ≤ K) :
   have hβ1e : β 1 < b₀e := hβ1b.trans_le (min_le_left _ _)
   have hβ1S : β 1 < βS := hβ1b.trans_le (min_le_right _ _)
   have hβ2pos : 0 < β 2 := by rw [hβ2]; exact hβ₂
+  have hLbounds := regional_chartFamilyEABR_scale_bounds Δ κ₀ b (β 1) (β 2)
+    hΔpos hκ₀ hb hβ1 hβ2pos
   refine ⟨(3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ + 4 * (1 + 2 * 2000000 + 1 / 3) * Δ +
-      (10000 * Δ + κ₀⁻¹) + b⁻¹ + (β 1)⁻¹ + (β 2)⁻¹, by positivity,
+      (10000 * Δ + κ₀⁻¹) + b⁻¹ + (β 1)⁻¹ + (β 2)⁻¹, hLbounds.1,
     fun Lbig hL₀ hLmax X mX _ _ _ _ _ _ g hmetric o ρ hρpos hρsm hρlip U₁ U₂ Kc hKc hU₁ hU₂
     hmargin Ue₁ Ue₂ hUe hmarginE hdomE hmodel hsecL hvol hder => ?_⟩
   have hforms := fun p (hp : p ∈ U₁) => regional_sectional_forms_BDRY4 g (hρpos p) hΔ1 hκ₀ hb hβ1
     hβ2pos (fun L hL hLL => hsecL p hp L hL (hLL.trans hL₀))
-  have hβ1L : (β 1)⁻¹ ≤ Lbig := by
-    refine le_trans ?_ hL₀
-    have h1 : 0 < (3 * 2000000 + 2 / 3) * Δ := by positivity
-    have h2 : 0 < 4 * (1 + 2 * 2000000 + 1 / 3) * Δ := by positivity
-    have h3 : 0 < 10000 * Δ + κ₀⁻¹ := by positivity
-    have h4 : 0 < b⁻¹ := inv_pos.mpr hb
-    have h5 : 0 < (β 2)⁻¹ := inv_pos.mpr hβ2pos
-    linarith only [h1, h2, h3, h4, h5]
-  have hbL : b⁻¹ ≤ Lbig := by
-    refine le_trans ?_ hL₀
-    have h1 : 0 < (3 * 2000000 + 2 / 3) * Δ := by positivity
-    have h2 : 0 < 4 * (1 + 2 * 2000000 + 1 / 3) * Δ := by positivity
-    have h3 : 0 < 10000 * Δ + κ₀⁻¹ := by positivity
-    have h4 : 0 < (β 1)⁻¹ := inv_pos.mpr hβ1
-    have h5 : 0 < (β 2)⁻¹ := inv_pos.mpr hβ2pos
-    linarith only [h1, h2, h3, h4, h5]
+  have hβ1L : (β 1)⁻¹ ≤ Lbig := hLbounds.2.2.trans hL₀
+  have hbL : b⁻¹ ≤ Lbig := hLbounds.2.1.trans hL₀
   have hderb : ∀ p ∈ U₁, ∀ R, 0 < R → R < b⁻¹ → ∀ k ≤ K,
       ∀ y ∈ riemannianBallOf (normalizedCenterMetric g (ρ p) (hρpos p)) p R,
         curvatureDerivativeNorm (normalizedCenterMetric g (ρ p) (hρpos p)) k y ≤ Aprof R :=
     fun p hp R hR hRb => hder p hp R hR (hRb.le.trans hbL)
   -- the circle half
   have hΛ2 : Λ * 2000000 ≤ 1 / 100 := by
-    have h := mul_le_mul_of_nonneg_right hΔ1 (by positivity : (0 : ℝ) ≤ Λ * 2000000)
+    have h := mul_le_mul_of_nonneg_right hΔ1
+      (mul_nonneg hΛ.le (by norm_num : (0 : ℝ) ≤ 2000000))
     rw [one_mul, ← mul_assoc] at h
     exact h.trans hΛΔ
   have hβ2b : β 2 ≤ β₀ := by rw [hβ2]; exact hβ₂β₀

@@ -294,8 +294,8 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   have hw'0 : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hw'c : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < euclideanThreeUnitBallVolume := by
-    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by have := inv_pos.mpr hΛ; linarith
-    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith [one_le_pow₀ (n := 3) h1]
+    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by linarith only [inv_pos.mpr hΛ]
+    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by linarith only [one_le_pow₀ (n := 3) h1]
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   set Rβ : ℝ := 1 + |(β 0)⁻¹| + |(β 1)⁻¹| + |(β 2)⁻¹| + |(β 3)⁻¹| with hRβ
@@ -307,27 +307,30 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
   let instM_BDRY3 : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace (ĝ n)
   intro ρ hρ hρc hρw hsmall
   -- the boundary ratio on the tail
-  have h1 : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ n by linarith)
-  have hn0 : (0 : ℝ) < n := by linarith
+  have h1 : 1 ≤ n := by exact_mod_cast (show (1 : ℝ) ≤ n by linarith only [hn3])
+  have hn0 : (0 : ℝ) < n := by linarith only [hn3]
   have hδn0 : 0 ≤ boundaryCounterexampleRatio δ₀ n :=
     (boundaryCounterexampleRatio_pos hδ₀ h1).le
   have hδn16 := boundaryCounterexampleRatio_mul_le δ₀ h1
   have hδnle : boundaryCounterexampleRatio δ₀ n ≤ 1 / n := by
     have hn4 : (n : ℝ) ≤ 16 * (n : ℝ) ^ 4 := by
-      have : (1 : ℝ) ≤ (n : ℝ) ^ 3 := one_le_pow₀ (by linarith)
-      nlinarith
+      have hpow : (1 : ℝ) ≤ (n : ℝ) ^ 3 := one_le_pow₀ (by linarith only [hn3])
+      calc
+        (n : ℝ) = (n : ℝ) * 1 := (mul_one _).symm
+        _ ≤ (n : ℝ) * (n : ℝ) ^ 3 := mul_le_mul_of_nonneg_left hpow hn0.le
+        _ = (n : ℝ) ^ 4 := by ring
+        _ ≤ 16 * (n : ℝ) ^ 4 := by nlinarith only [pow_nonneg hn0.le 4]
     rw [le_div_iff₀ hn0]
-    nlinarith
+    exact (mul_le_mul_of_nonneg_left hn4 hδn0).trans hδn16
   have hβ2 : 0 < β 1 ^ 2 := by positivity
   have hpos1000 : 0 < 1000 / β 1 ^ 2 := by positivity
-  have hM : 1000 / β 1 ^ 2 ≤ n := by linarith
+  have hM : 1000 / β 1 ^ 2 ≤ n := by linarith only [hnM]
   have hδ6408 : boundaryCounterexampleRatio δ₀ n ≤ 1 / 6408 :=
-    hδnle.trans (one_div_le_one_div_of_le (by norm_num) (by linarith))
+    hδnle.trans (one_div_le_one_div_of_le (by norm_num) (by linarith only [hnM, hpos1000]))
   have hδβ : boundaryCounterexampleRatio δ₀ n ≤ β 1 ^ 2 / 1000 := by
     refine hδnle.trans ?_
     rw [div_le_div_iff₀ hn0 (by norm_num)]
-    have := (div_le_iff₀ hβ2).mp hM
-    linarith
+    linarith only [(div_le_iff₀ hβ2).mp hM]
   have hnw' : (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (inv_le_comm₀ hn0 hw'0).mpr hnw
   set Z : Set ((W n).pieceInterior ⊤) :=
     {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x} ∩
@@ -338,7 +341,7 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) v := fun v z hz hvz =>
     hcand0 (W n) (g n) K _ (by omega) hδn0 ((boundaryCounterexampleRatio_le δ₀ n).trans
       (hδ₀S.trans (min_le_right _ _))) (B n) (hcoll n) (hder n) hA (ĝ n) (heq n) (hle n) hβ hβ1
-      hδβ hδ6408 hn3 hδn16 hnw' hw'c (by linarith) (by linarith) hn32 ρ hρ (fun p => (hρw p).le)
+      hδβ hδ6408 hn3 hδn16 hnw' hw'c (hT.le.trans hTV) (by linarith only [hnV]) hn32 ρ hρ (fun p => (hρw p).le)
       hsmall v z hz.1 hz.2 hvz
   by_cases hE : ∃ p₀ : (W n).pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p₀
   swap
@@ -376,7 +379,7 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
     (mul_le_mul_of_nonneg_left (hmin (mem_univ p.val)) hT.le).trans (hlower p)
   have hrV : ∀ p, r p ≤ V * ρ p := fun p => mul_le_mul_of_nonneg_right (hsI p).2 (hρ p).le
   have hrup : ∀ p, r p ≤ V * ρ pmax := fun p =>
-    (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (by linarith))
+    (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (hT.le.trans hTV))
   -- the compact candidate envelope: the `V ρ_max`-thickening of `{D ≥ 10}`
   have instP_BDRY3 : ProperSpace ((W n).pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (hcomp n)
@@ -390,16 +393,14 @@ theorem eventually_zeroModelFamilyOn_boundary_BDRY3 :
     have hz10 : ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) z := hz2.1
     refine mem_cthickening_of_dist_le v z _ _ (show ENNReal.ofReal 10 ≤
       distanceToBoundary (W n) (g n) z from hz10.le) ?_
-    have := mem_ball.mp hz1
     rw [dist_comm]
-    linarith [hrup v]
+    exact (mem_ball.mp hz1).le.trans (hrup v)
   have hcand : ∀ v, (ball v (r v) ∩ Z).Nonempty →
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) v := by
     rintro v ⟨z, hz1, hz2⟩
     refine hU1 v z hz2 ?_
-    have := mem_ball.mp hz1
     rw [dist_comm]
-    linarith [hrV v]
+    exact (mem_ball.mp hz1).trans_le (hrV v)
   -- ONE selection on the envelope (LC66 + LC77 on the complete carrier)
   obtain ⟨J, hfin, hdisj, hmeet, himp⟩ := hsel ((W n).pieceInterior ⊤) (ĝ n) (hcomp n) Ns C
     (mN := mNs) (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some)

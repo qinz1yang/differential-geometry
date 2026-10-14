@@ -108,10 +108,10 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
   set w' := w / (2 * S ^ 3) with hw'def
   set a := (1 / 100) / (2 * S) with hadef
   have h2Λ : 0 < 2 / Λ := div_pos two_pos hΛ
-  have hS1 : 1 < S := by linarith
-  have hS0 : 0 < S := by linarith
-  have hS3 : 1 < 2 * S ^ 3 := by nlinarith [one_le_pow₀ (n := 3) hS1.le]
-  have hw' : 0 < w' := div_pos hw (by linarith)
+  have hS1 : 1 < S := by linarith only [h2Λ]
+  have hS0 : 0 < S := zero_lt_one.trans hS1
+  have hS3 : 1 < 2 * S ^ 3 := by linarith only [one_le_pow₀ (n := 3) hS1.le]
+  have hw' : 0 < w' := div_pos hw (zero_lt_one.trans hS3)
   have hw'w : w' < w := div_lt_self hw hS3
   have hw2 : w = 2 * S ^ 3 * w' := by
     rw [hw'def]
@@ -125,13 +125,14 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
   by_contra hfail
   have hfail' : u < l - Λ / 2 * d := lt_of_not_ge hfail
   have hd0 : 0 ≤ d := ENNReal.toReal_nonneg
-  have hΛd : Λ / 2 * d < l := by linarith
-  have hul : u < l := by nlinarith
+  have hΛd : Λ / 2 * d < l := by linarith only [hfail', hu]
+  have hul : u < l :=
+    hfail'.trans_le (sub_le_self _ (mul_nonneg (div_pos hΛ two_pos).le hd0))
   have hdS : d < S * l - l := by
     have h1 : S * l - l = 2 / Λ * l := by rw [hSdef]; ring
     have h2 : d * Λ = 2 * (Λ / 2 * d) := by ring
     rw [h1, div_mul_eq_mul_div, lt_div_iff₀ hΛ]
-    linarith
+    linarith only [hΛd, h2]
   have hSl0 : 0 < S * l := mul_pos hS0 hl
   have huSl : u ≤ S * l := hul.le.trans (le_mul_of_one_le_left hl.le hS1.le)
   -- the distance is finite (connected carrier)
@@ -148,7 +149,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
           rw [riemannianEDistOf_comm g q p, hdeq]
           exact ENNReal.add_lt_add_left ENNReal.ofReal_ne_top hy
       _ = ENNReal.ofReal (d + l) := (ENNReal.ofReal_add hd0 hl.le).symm
-      _ ≤ ENNReal.ofReal (S * l) := ENNReal.ofReal_le_ofReal (by linarith)
+      _ ≤ ENNReal.ofReal (S * l) := ENNReal.ofReal_le_ofReal (by linarith only [hdS])
   have hVSl : w * l ^ 3 ≤ (ballVolume g q (S * l)).toReal := by
     rw [← hVl]
     exact ENNReal.toReal_mono (ballVolume_ne_top g q _) (MeasureTheory.measure_mono hincl1)
@@ -156,12 +157,12 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
   have hstand :=
     ofReal_two_mul_firstVolumeScale_lt_curvatureRadius_of_boundary_data W g hn hδ0 hδn hcoll
       hnear p
-  have hn0 : 0 < n := by linarith
+  have hn0 : 0 < n := by linarith only [hn]
   have hlr : l ≤ firstVolumeScale g p n⁻¹ :=
     firstVolumeScale_anti_of_le g p (inv_pos.mpr hn0) (hnw.trans hw'w.le)
   have h4 : 4 * (S * l) ≤ 2 * n * firstVolumeScale g p n⁻¹ := by
-    nlinarith [mul_lt_mul_of_pos_right hnS hl,
-      mul_le_mul_of_nonneg_left hlr (by linarith : (0 : ℝ) ≤ 2 * n)]
+    linarith only [mul_lt_mul_of_pos_right hnS hl,
+      mul_le_mul_of_nonneg_left hlr (mul_nonneg two_pos.le hn0.le)]
   have hR4 : ENNReal.ofReal (4 * (S * l)) < curvatureRadius g p :=
     (ENNReal.ofReal_le_ofReal h4).trans_lt hstand
   -- the common contradiction: a relative comparison on `[u, Sl]` with a constant `< 2`
@@ -179,7 +180,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
         _ ≤ C * (S * l) ^ 3 * (w' * u ^ 3) := h
         _ = C * (S ^ 3 * l ^ 3 * u ^ 3 * w') := by ring
     have h3 := le_of_mul_le_mul_right h2 hP
-    linarith
+    exact not_lt_of_ge h3 hC
   rcases lt_or_ge (ENNReal.ofReal (S * l)) (distanceToBoundary W g q) with hint | hnearq
   · -- interior branch: B2 at `q` with outer radius `Sl`
     have hincl2 : riemannianBallOf g q (S * l) ⊆ riemannianBallOf g p (4 * (S * l)) := by
@@ -192,7 +193,7 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
             rw [hdeq]
             exact ENNReal.add_lt_add_left ENNReal.ofReal_ne_top hy
         _ = ENNReal.ofReal (d + S * l) := (ENNReal.ofReal_add hd0 hSl0.le).symm
-        _ ≤ ENNReal.ofReal (4 * (S * l)) := ENNReal.ofReal_le_ofReal (by linarith)
+        _ ≤ ENNReal.ofReal (4 * (S * l)) := ENNReal.ofReal_le_ofReal (by linarith only [hdS, hl, hSl0])
     have hsec := sectionalBoundedBelowAt_of_ofReal_le_curvatureRadius g
       (by positivity : (0 : ℝ) < 4 * (S * l)) hR4.le
     exact hfinal (Real.exp (1 / 2)) exp_half_lt_two
@@ -213,14 +214,14 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
       rw [hDeq] at h10' hDp hRp
       have hD10 : 10 < D := (ENNReal.ofReal_lt_ofReal_iff'.mp h10').1
       have hDle : D ≤ S * l + d := (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hDp
-      rw [← ENNReal.ofReal_add (by linarith) (by norm_num)] at hRp
-      have h43 : 4 * (S * l) < D + 3 := (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mp hRp
-      linarith
+      rw [← ENNReal.ofReal_add (by linarith only [hD10]) (by norm_num)] at hRp
+      have h43 : 4 * (S * l) < D + 3 := (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hD10])).mp hRp
+      linarith only [hD10, hDle, h43, hdS, hl]
     obtain ⟨-, hvolp⟩ := hnear p hDp10
     have ha : 0 < a := by positivity
     have ha1 : a ≤ 1 := by
       rw [hadef, div_le_one (by positivity)]
-      linarith
+      linarith only [hS1]
     have hrw' : firstVolumeScale g p w' < a :=
       firstVolumeScale_lt_of_ballVolume_le_linear g p ha hw' (hvolp a ha ha1) hδa
     have hlw' : l ≤ firstVolumeScale g p w' := firstVolumeScale_anti_of_le g p hw' hw'w.le
@@ -229,15 +230,15 @@ theorem NearlyCuspidalBoundary.firstVolumeScale_sub_le {W : CompactCarrier.{u}}
       field_simp
       norm_num
     have hSl : S * l ≤ 1 / 100 := by
-      nlinarith [mul_lt_mul_of_pos_left (hlw'.trans_lt hrw') hS0]
+      linarith only [hSa, mul_lt_mul_of_pos_left (hlw'.trans_lt hrw') hS0]
     have hq : distanceToBoundary W g q ≤ ENNReal.ofReal (1 / 100) :=
       hnearq.trans (ENNReal.ofReal_le_ofReal hSl)
     have hQ := B.collar_comparison hδ0 hδ hq hu huSl hSl
     have hC := cusp_collar_constant_lt hδ0 hδ
-    have hq0 : 0 ≤ (1 + δ) / (1 - δ) := div_nonneg (by linarith) (by linarith)
+    have hq0 : 0 ≤ (1 + δ) / (1 - δ) := div_nonneg (by linarith only [hδ0]) (by linarith only [hδ])
     have hC0 : 0 ≤ Real.exp (3 * (4 / 100)) * ((1 + δ) / (1 - δ)) ^ 3 * (S * l) ^ 3 := by
       positivity
-    refine hfinal (Real.exp (3 * (4 / 100)) * ((1 + δ) / (1 - δ)) ^ 3) (by linarith) ?_
+    refine hfinal (Real.exp (3 * (4 / 100)) * ((1 + δ) / (1 - δ)) ^ 3) (by linarith only [hC]) ?_
     have hreal := ENNReal.toReal_mono
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ballVolume_ne_top g q u)) hQ
     rwa [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg hu.le 3),

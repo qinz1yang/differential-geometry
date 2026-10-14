@@ -571,6 +571,131 @@ section TorusParam
 
 open DifferentialGeometry.Topology.Ehresmann.CircleFibre
 
+private theorem contMDiff_cut_param {S : Type u} [TopologicalSpace S]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S]
+    (E : ℝ × AddCircle (1 : ℝ) → S)
+    (hE : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ E)
+    (hEper : ∀ θ ∈ Icc (-1 / 3 : ℝ) (1 / 3), ∀ z, E (θ + 1, z) = E (θ, z)) :
+    ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞
+      (fun q : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) => E (angleLift 0 q.1, q.2)) := by
+  classical
+  let e₀ : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) → S := fun q => E (angleLift 0 q.1, q.2)
+  change ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ e₀
+  rintro ⟨y, z⟩
+  by_cases hy : y = ((0 : ℝ) : AddCircle (1 : ℝ))
+  · have hy' : y ≠ ((-1 / 2 : ℝ) : AddCircle (1 : ℝ)) := by
+      rw [hy]
+      intro h
+      have h2 := congrArg (angleLift (-1 / 2)) h
+      rw [angleLift_coe (show (0 : ℝ) ∈ Ico (-1 / 2) (-1 / 2 + 1) by norm_num),
+        angleLift_coe (show (-1 / 2 : ℝ) ∈ Ico (-1 / 2) (-1 / 2 + 1) by norm_num)] at h2
+      norm_num at h2
+    let e₁ : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) → S :=
+      fun q => E (angleLift (-1 / 2) q.1, q.2)
+    have he₁ : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ e₁ (y, z) :=
+      hE.contMDiffAt.comp (y, z)
+        (((contMDiffAt_angleLift hy').comp (y, z) contMDiffAt_fst).prodMk contMDiffAt_snd)
+    apply he₁.congr_of_eventuallyEq
+    have hval : angleLift (-1 / 2) y = 0 := by
+      rw [hy]
+      exact angleLift_coe (show (0 : ℝ) ∈ Ico (-1 / 2) (-1 / 2 + 1) by norm_num)
+    have hnhd : ∀ᶠ q in 𝓝 ((y, z) : AddCircle (1 : ℝ) × AddCircle (1 : ℝ)),
+        angleLift (-1 / 2) q.1 ∈ Ioo (-1 / 3 : ℝ) (1 / 3) := by
+      have hc : ContinuousAt (fun q : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) =>
+          angleLift (-1 / 2) q.1) (y, z) :=
+        ContinuousAt.comp (g := angleLift (-1 / 2))
+          (f := fun q : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) => q.1)
+          (contMDiffAt_angleLift hy').continuousAt continuousAt_fst
+      exact hc.preimage_mem_nhds (isOpen_Ioo.mem_nhds (by rw [hval]; norm_num))
+    filter_upwards [hnhd] with q hq
+    have hcoe : ((angleLift (-1 / 2) q.1 : ℝ) : AddCircle (1 : ℝ)) = q.1 :=
+      coe_angleLift _ _
+    change E (angleLift 0 q.1, q.2) = E (angleLift (-1 / 2) q.1, q.2)
+    by_cases h0 : 0 ≤ angleLift (-1 / 2) q.1
+    · have h' : angleLift 0 q.1 = angleLift (-1 / 2) q.1 := by
+        conv_lhs => rw [← hcoe]
+        exact angleLift_coe ⟨h0, by linarith only [hq.2]⟩
+      rw [h']
+    · push Not at h0
+      have h' : angleLift 0 q.1 = angleLift (-1 / 2) q.1 + 1 := by
+        have hc1 : (((angleLift (-1 / 2) q.1 + 1 : ℝ)) : AddCircle (1 : ℝ)) = q.1 := by
+          rw [AddCircle.coe_add, AddCircle.coe_period, add_zero, hcoe]
+        conv_lhs => rw [← hc1]
+        exact angleLift_coe ⟨by linarith only [hq.1], by linarith only [h0]⟩
+      rw [h']
+      exact hEper _ ⟨hq.1.le, hq.2.le⟩ q.2
+  · exact hE.contMDiffAt.comp (y, z)
+      (((contMDiffAt_angleLift hy).comp (y, z) contMDiffAt_fst).prodMk contMDiffAt_snd)
+
+private theorem injective_mfderiv_cut_param {S : Type u} [TopologicalSpace S]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S]
+    (p : S → Circle) (hp : ContMDiff (𝓡 2) (𝓡 1) ∞ p)
+    (Ψ : AddCircle (1 : ℝ) × ℝ → S)
+    (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ Ψ)
+    (hΨbij : ∀ q, Bijective (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) Ψ q))
+    (CI : ℝ → AddCircle (1 : ℝ) → AddCircle (1 : ℝ))
+    (hCI : ∀ θ, ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (CI θ))
+    (hCIbij : ∀ θ z, Bijective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (CI θ) z))
+    (e₀ : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) → S)
+    (hE₀ : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ e₀)
+    (he₀eq : ∀ q, e₀ q = Ψ (CI (angleLift 0 q.1) q.2, angleLift 0 q.1))
+    (hpe : ∀ q, p (e₀ q) = AddCircle.diffeomorphCircle q.1) :
+    ∀ q, Injective (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ q) := by
+  let dC := AddCircle.diffeomorphCircle
+  rintro ⟨y, z⟩
+  rw [injective_iff_map_eq_zero]
+  intro v hv
+  set θ := angleLift 0 y with hθ
+  have hd₀ : MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ (y, z) :=
+    (hE₀ (y, z)).mdifferentiableAt (by decide)
+  -- the first component vanishes
+  have hv1 : (show ℝ × ℝ from v).1 = 0 := by
+    have hpe' : (p ∘ e₀) = (dC ∘ Prod.fst) := funext hpe
+    have hc1 := mfderiv_comp (y, z) ((hp (e₀ (y, z))).mdifferentiableAt (by decide)) hd₀
+    have hc2 := mfderiv_comp (f := Prod.fst) (g := (dC : AddCircle (1 : ℝ) → Circle)) (y, z)
+      ((dC.contMDiff.mdifferentiable (by decide)) y)
+      (mdifferentiableAt_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (x := (y, z)))
+    rw [hpe', hc2, mfderiv_fst] at hc1
+    have h := congrArg (fun L => L v) hc1
+    change mfderiv 𝓘(ℝ, ℝ) (𝓡 1) dC y (show ℝ × ℝ from v).1 =
+      mfderiv (𝓡 2) (𝓡 1) p (e₀ (y, z)) (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ (y, z) v)
+      at h
+    rw [hv, map_zero] at h
+    exact (dC.mfderivToContinuousLinearEquiv (by decide) y).injective (h.trans (map_zero _).symm)
+  -- the second component vanishes
+  have hslice : (e₀ ∘ fun z' : AddCircle (1 : ℝ) => (y, z')) =
+      (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) ∘ CI θ := by
+    funext z'
+    exact he₀eq (y, z')
+  have hpair : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
+      (fun z' : AddCircle (1 : ℝ) => (y, z')) z :=
+    mdifferentiableAt_const.prodMk mdifferentiableAt_id
+  have hc3 := mfderiv_comp z hd₀ hpair
+  rw [mfderiv_prod_right] at hc3
+  have hΨd : ∀ w : AddCircle (1 : ℝ), MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 2)
+      (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) w := fun w =>
+    ((hΨ (w, θ)).mdifferentiableAt (by decide)).comp w
+      (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
+  have hc4 := mfderiv_comp z (hΨd (CI θ z)) (((hCI θ) z).mdifferentiableAt (by decide))
+  have hpair' : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
+      (fun w : AddCircle (1 : ℝ) => (w, θ)) (CI θ z) :=
+    mdifferentiableAt_id.prodMk mdifferentiableAt_const
+  have hc5 := mfderiv_comp (CI θ z) ((hΨ (CI θ z, θ)).mdifferentiableAt (by decide)) hpair'
+  rw [mfderiv_prod_left] at hc5
+  change mfderiv 𝓘(ℝ, ℝ) (𝓡 2) (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) (CI θ z) = _ at hc5
+  rw [hslice, hc4, hc5] at hc3
+  have h := congrArg (fun L => L (show ℝ × ℝ from v).2) hc3
+  have hv' : (show ℝ × ℝ from v) = (0, (show ℝ × ℝ from v).2) := Prod.ext hv1 rfl
+  change mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) Ψ (CI θ z, θ)
+      (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (CI θ) z (show ℝ × ℝ from v).2, 0) =
+    mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ (y, z) (0, (show ℝ × ℝ from v).2) at h
+  rw [← hv', hv] at h
+  have h2 := (hΨbij (CI θ z, θ)).1 (h.trans (map_zero _).symm)
+  have h3 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (CI θ) z (show ℝ × ℝ from v).2 = 0 :=
+    (Prod.ext_iff.mp h2).1
+  have h4 := (hCIbij θ z).1 (h3.trans (map_zero _).symm)
+  exact hv'.trans (Prod.ext rfl h4)
+
 /-- **Torus parametrization from a cut with orientation-preserving monodromy.** -/
 theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S]
@@ -626,52 +751,8 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     change Ψ (CI (θ + 1) (x : AddCircle (1 : ℝ)), θ + 1) = Ψ (CI θ (x : AddCircle (1 : ℝ)), θ)
     rw [h1, h0, hper, hpos, hFG]
   let e₀ : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) → S := fun q => E (angleLift 0 q.1, q.2)
-  have hE₀ : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ e₀ := by
-    rintro ⟨y, z⟩
-    by_cases hy : y = ((0 : ℝ) : AddCircle (1 : ℝ))
-    · have hy' : y ≠ ((-1 / 2 : ℝ) : AddCircle (1 : ℝ)) := by
-        rw [hy]
-        intro h
-        have h2 := congrArg (angleLift (-1 / 2)) h
-        rw [angleLift_coe (show (0 : ℝ) ∈ Ico (-1 / 2) (-1 / 2 + 1) by norm_num),
-          angleLift_coe (show (-1 / 2 : ℝ) ∈ Ico (-1 / 2) (-1 / 2 + 1) by norm_num)] at h2
-        norm_num at h2
-      let e₁ : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) → S :=
-        fun q => E (angleLift (-1 / 2) q.1, q.2)
-      have he₁ : ContMDiffAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ e₁ (y, z) :=
-        hE.contMDiffAt.comp (y, z)
-          (((contMDiffAt_angleLift hy').comp (y, z) contMDiffAt_fst).prodMk contMDiffAt_snd)
-      apply he₁.congr_of_eventuallyEq
-      have hval : angleLift (-1 / 2) y = 0 := by
-        rw [hy]
-        exact angleLift_coe (show (0 : ℝ) ∈ Ico (-1 / 2) (-1 / 2 + 1) by norm_num)
-      have hnhd : ∀ᶠ q in 𝓝 ((y, z) : AddCircle (1 : ℝ) × AddCircle (1 : ℝ)),
-          angleLift (-1 / 2) q.1 ∈ Ioo (-1 / 3 : ℝ) (1 / 3) := by
-        have hc : ContinuousAt (fun q : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) =>
-            angleLift (-1 / 2) q.1) (y, z) :=
-          ContinuousAt.comp (g := angleLift (-1 / 2))
-            (f := fun q : AddCircle (1 : ℝ) × AddCircle (1 : ℝ) => q.1)
-            (contMDiffAt_angleLift hy').continuousAt continuousAt_fst
-        exact hc.preimage_mem_nhds (isOpen_Ioo.mem_nhds (by rw [hval]; norm_num))
-      filter_upwards [hnhd] with q hq
-      have hcoe : ((angleLift (-1 / 2) q.1 : ℝ) : AddCircle (1 : ℝ)) = q.1 :=
-        coe_angleLift _ _
-      change E (angleLift 0 q.1, q.2) = E (angleLift (-1 / 2) q.1, q.2)
-      by_cases h0 : 0 ≤ angleLift (-1 / 2) q.1
-      · have h' : angleLift 0 q.1 = angleLift (-1 / 2) q.1 := by
-          conv_lhs => rw [← hcoe]
-          exact angleLift_coe ⟨h0, by linarith only [hq.2]⟩
-        rw [h']
-      · push Not at h0
-        have h' : angleLift 0 q.1 = angleLift (-1 / 2) q.1 + 1 := by
-          have hc1 : (((angleLift (-1 / 2) q.1 + 1 : ℝ)) : AddCircle (1 : ℝ)) = q.1 := by
-            rw [AddCircle.coe_add, AddCircle.coe_period, add_zero, hcoe]
-          conv_lhs => rw [← hc1]
-          exact angleLift_coe ⟨by linarith only [hq.1], by linarith only [h0]⟩
-        rw [h']
-        exact hEper _ ⟨hq.1.le, hq.2.le⟩ q.2
-    · exact hE.contMDiffAt.comp (y, z)
-        (((contMDiffAt_angleLift hy).comp (y, z) contMDiffAt_fst).prodMk contMDiffAt_snd)
+  have hE₀ : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ e₀ :=
+    contMDiff_cut_param E hE hEper
   let dC := AddCircle.diffeomorphCircle
   have hpe : ∀ q, p (e₀ q) = dC q.1 := by
     intro q
@@ -701,58 +782,9 @@ theorem exists_torus_param_of_positive_cut {S : Type u} [TopologicalSpace S]
     rw [hz, hwt]
   have hCI : ∀ θ, ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (CI θ) :=
     fun θ => contMDiff_circleInterp_slice hG hG1 θ
-  have he₀imm : ∀ q, Injective (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ q) := by
-    rintro ⟨y, z⟩
-    rw [injective_iff_map_eq_zero]
-    intro v hv
-    set θ := angleLift 0 y with hθ
-    have hd₀ : MDifferentiableAt (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ (y, z) :=
-      (hE₀ (y, z)).mdifferentiableAt (by decide)
-    -- the first component vanishes
-    have hv1 : (show ℝ × ℝ from v).1 = 0 := by
-      have hpe' : (p ∘ e₀) = (dC ∘ Prod.fst) := funext hpe
-      have hc1 := mfderiv_comp (y, z) ((hp (e₀ (y, z))).mdifferentiableAt (by decide)) hd₀
-      have hc2 := mfderiv_comp (f := Prod.fst) (g := (dC : AddCircle (1 : ℝ) → Circle)) (y, z)
-        ((dC.contMDiff.mdifferentiable (by decide)) y)
-        (mdifferentiableAt_fst (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℝ)) (x := (y, z)))
-      rw [hpe', hc2, mfderiv_fst] at hc1
-      have h := congrArg (fun L => L v) hc1
-      change mfderiv 𝓘(ℝ, ℝ) (𝓡 1) dC y (show ℝ × ℝ from v).1 =
-        mfderiv (𝓡 2) (𝓡 1) p (e₀ (y, z)) (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ (y, z) v)
-        at h
-      rw [hv, map_zero] at h
-      exact (dC.mfderivToContinuousLinearEquiv (by decide) y).injective (h.trans (map_zero _).symm)
-    -- the second component vanishes
-    have hslice : (e₀ ∘ fun z' : AddCircle (1 : ℝ) => (y, z')) =
-        (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) ∘ CI θ := rfl
-    have hpair : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
-        (fun z' : AddCircle (1 : ℝ) => (y, z')) z :=
-      mdifferentiableAt_const.prodMk mdifferentiableAt_id
-    have hc3 := mfderiv_comp z hd₀ hpair
-    rw [mfderiv_prod_right] at hc3
-    have hΨd : ∀ w : AddCircle (1 : ℝ), MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 2)
-        (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) w := fun w =>
-      ((hΨ (w, θ)).mdifferentiableAt (by decide)).comp w
-        (mdifferentiableAt_id.prodMk mdifferentiableAt_const)
-    have hc4 := mfderiv_comp z (hΨd (CI θ z)) (((hCI θ) z).mdifferentiableAt (by decide))
-    have hpair' : MDifferentiableAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ))
-        (fun w : AddCircle (1 : ℝ) => (w, θ)) (CI θ z) :=
-      mdifferentiableAt_id.prodMk mdifferentiableAt_const
-    have hc5 := mfderiv_comp (CI θ z) ((hΨ (CI θ z, θ)).mdifferentiableAt (by decide)) hpair'
-    rw [mfderiv_prod_left] at hc5
-    change mfderiv 𝓘(ℝ, ℝ) (𝓡 2) (fun w : AddCircle (1 : ℝ) => Ψ (w, θ)) (CI θ z) = _ at hc5
-    rw [hslice, hc4, hc5] at hc3
-    have h := congrArg (fun L => L (show ℝ × ℝ from v).2) hc3
-    have hv' : (show ℝ × ℝ from v) = (0, (show ℝ × ℝ from v).2) := Prod.ext hv1 rfl
-    change mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) Ψ (CI θ z, θ)
-        (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (CI θ) z (show ℝ × ℝ from v).2, 0) =
-      mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ (y, z) (0, (show ℝ × ℝ from v).2) at h
-    rw [← hv', hv] at h
-    have h2 := (hΨbij (CI θ z, θ)).1 (h.trans (map_zero _).symm)
-    have h3 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (CI θ) z (show ℝ × ℝ from v).2 = 0 :=
-      (Prod.ext_iff.mp h2).1
-    have h4 := (bijective_mfderiv_circleInterp hG hG' hG1 θ z).1 (h3.trans (map_zero _).symm)
-    exact hv'.trans (Prod.ext rfl h4)
+  have he₀imm : ∀ q, Injective (mfderiv (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) e₀ q) :=
+    injective_mfderiv_cut_param p hp Ψ hΨ hΨbij CI hCI
+      (fun θ z => bijective_mfderiv_circleInterp hG hG' hG1 θ z) e₀ hE₀ (fun _ => rfl) hpe
   have hloc : IsLocalDiffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ e₀ :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv e₀ hE₀
       he₀imm (by simp only [Module.finrank_prod, Module.finrank_self, finrank_euclideanSpace, Fintype.card_fin])

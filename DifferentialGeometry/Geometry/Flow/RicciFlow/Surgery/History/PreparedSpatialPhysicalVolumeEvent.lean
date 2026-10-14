@@ -865,7 +865,8 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
         (mul_le_mul_of_nonneg_right hcoef (pow_nonneg htest.1.le 3))).trans hvolume
     · exact Or.inr hreserve
   · have hlarge : r ≤ σ / 100 := le_of_not_gt hsmall
-    have hTpos : 0 < (T : ℝ) := by nlinarith [sq_nonneg r]
+    have hTpos : 0 < (T : ℝ) :=
+      lt_of_le_of_lt (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (sq_nonneg r)) hTime
     have hRadiusDiagonal : q.neckRadius T =
         (CutoffParameters.diagonal (fun n => (S.observation n).parameters)).neckRadius T :=
       (hDiagonal T T.2.1).2
@@ -874,7 +875,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
     rw [← hRadiusDiagonal] at hσj
     change σ = (S.state j).radius at hσj
     have hshiftT : (S.state j).shift < (T : ℝ) :=
-      hshiftHalf.trans (by linarith)
+      hshiftHalf.trans (by linarith only [hTpos])
     have hb : 0 < σ / 100 := div_pos (q.neckRadius_pos T T.2.1) (by norm_num)
     let M := (S.state j).prepared.Qall
     let c := (σ / 100) * Real.sqrt M
@@ -886,7 +887,7 @@ theorem exists_surgery_with_same_flow_volume_or_reserve_and_positive_event_resta
     have hc : 0 < c := mul_pos hb hsqrt
     have hc_le : c ≤ cMargin := by
       dsimp only [c]
-      nlinarith [hcMargin]
+      nlinarith only [hfitj]
     have hBound : σ / 100 ≤ cMargin / Real.sqrt M :=
       (le_div_iff₀ hsqrt).mpr hc_le
     have hceq : σ / 100 = c / Real.sqrt M := by

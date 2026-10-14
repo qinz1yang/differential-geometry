@@ -73,6 +73,36 @@ structure LocalChartPacketsC14Z (X : Type) [mX : MetricSpace X] [ChartedSpace E3
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
+private theorem zero_sublevel_carrier_of_types_FAMZ
+    {M Nc : Type} [TopologicalSpace M] [ChartedSpace E3 M]
+    [IsManifold 𝓘(ℝ, E3) ∞ M] [TopologicalSpace Nc] [ChartedSpace E3 Nc]
+    (oM : ManifoldOrientation 𝓘(ℝ, E3) M 3) (A : Set M) (hA : IsClosed A)
+    (htypes : CompactModelSublevel oM Nc A ∨ PointSoulCoreSublevel Nc A ∨
+      CircleSoulCoreSublevel Nc A ∨ ProjectiveSoulCoreSublevel Nc A ∨
+      KleinSoulCoreSublevel Nc A) :
+    A = univ ∨ ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) M Nc ∞,
+      A ⊆ Ψ.source ∧ IsClosed (Ψ '' A) ∧
+        Ψ '' frontier A = frontier (Ψ '' A) := by
+  have hcarrier (Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) M Nc ∞)
+      (hΨs : A ⊆ Ψ.source) {r : Nc → ℝ} {t : ℝ}
+      (hr : Continuous r) (hΨi : Ψ '' A = {y | r y ≤ t}) :
+      A = univ ∨ ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) M Nc ∞,
+        A ⊆ Ψ.source ∧ IsClosed (Ψ '' A) ∧
+          Ψ '' frontier A = frontier (Ψ '' A) := by
+    have hcl : IsClosed (Ψ '' A) := hΨi ▸ isClosed_le hr continuous_const
+    exact Or.inr ⟨Ψ, hΨs, hcl,
+      partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
+  rcases htypes with ⟨hu, -⟩ |
+      ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
+      ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
+      ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ,
+        hΨs, hΨi, -⟩ |
+      ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ,
+        hΨs, hΨi, -⟩
+  · exact Or.inl hu
+  all_goals
+    exact hcarrier Ψ hΨs (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D) hΨi
+
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -102,28 +132,7 @@ theorem LocalChartPacketsC14Z.zero_sublevel_carrier_FAMZ
       IsClosed (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) ∧
       Ψ '' frontier {x | (P.zero.zero c hc).radial x ≤ a} =
         frontier (Ψ '' {x | (P.zero.zero c hc).radial x ≤ a}) := by
-  let A : Set X := {x | (P.zero.zero c hc).radial x ≤ a}
-  have hA : IsClosed A := P.isClosed_zero_sublevel_FAMZ hc a
-  have hcarrier (Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) X
-      (P.N (P.zero.zero c hc).model) ∞) (hΨs : A ⊆ Ψ.source)
-      {r : (P.N (P.zero.zero c hc).model) → ℝ} {t : ℝ}
-      (hr : Continuous r) (hΨi : Ψ '' A = {y | r y ≤ t}) :
-      A = univ ∨ ∃ Ψ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) X
-        (P.N (P.zero.zero c hc).model) ∞,
-        A ⊆ Ψ.source ∧ IsClosed (Ψ '' A) ∧
-          Ψ '' frontier A = frontier (Ψ '' A) := by
-    have hcl : IsClosed (Ψ '' A) := hΨi ▸ isClosed_le hr continuous_const
-    exact Or.inr ⟨Ψ, hΨs, hcl,
-      partialDiffeomorph_image_frontier_of_subset_source Ψ hA hΨs hcl⟩
-  rcases P.zero_sublevel_types c hc a ha with ⟨hu, -⟩ |
-      ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
-      ⟨F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ, hΨs, hΨi, -⟩ |
-      ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ,
-        hΨs, hΨi, -⟩ |
-      ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V', j1, j2, j3, j4, j5, j6, j7, D, -, T₀, -, Ψ,
-        hΨs, hΨi, -⟩
-  · exact Or.inl hu
-  all_goals
-    exact hcarrier Ψ hΨs (continuous_discCoreRadius_of_isContMDiffRiemannianBundle D) hΨi
+  exact zero_sublevel_carrier_of_types_FAMZ oM _
+    (P.isClosed_zero_sublevel_FAMZ hc a) (P.zero_sublevel_types c hc a ha)
 
 end DifferentialGeometry.Geometry.Collapse

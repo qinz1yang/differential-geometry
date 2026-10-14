@@ -72,6 +72,84 @@ private theorem exists_openSaturatedBaseChart (F : CircleFibration C U) :
     exact DifferentialGeometry.Manifold.isInteriorPoint_of_mem_interiorChart_source
       (SurfaceModel.model F.base.kind) ∞ (by simp) hy.1.1
 
+private theorem openSaturatedTube_targetInterior
+    (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
+        (PlaneLift.{u} × Circle) C.Carrier ∞)
+    (hφU : φ.target ⊆ U) :
+    φ.target ⊆ (U ⊓ C.interior : TopologicalSpace.Opens C.Carrier) := by
+  intro y hy
+  refine ⟨hφU hy, ?_⟩
+  have hx := φ.toPartialEquiv.map_target hy
+  have hlocal := φ.isLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model ∞ hx
+  have hi := (hlocal.isInteriorPoint_iff (by simp : (∞ : ℕ∞ω) ≠ 0)).mp
+    BoundarylessManifold.isInteriorPoint
+  rwa [φ.toPartialEquiv.right_inv hy] at hi
+
+private theorem openSaturatedTube_saturated (F : CircleFibration C U)
+    (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
+        PlaneLift.{u} F.base.Carrier ∞)
+    (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
+        (PlaneLift.{u} × Circle) C.Carrier ∞)
+    (hφ : φ.source = β.source ×ˢ Set.univ)
+    (hφU : φ.target ⊆ U)
+    (hprojection : ∀ z t, z ∈ β.source → ∀ hu : φ (z, t) ∈ U,
+      F.projection ⟨φ (z, t), hu⟩ = β z)
+    (hcover : ∀ xU : U, F.projection xU ∈ β.target →
+      ∃ p ∈ φ.source, φ p = xU.val) :
+    φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target} := by
+  ext x
+  constructor
+  · intro hx
+    have hp := φ.map_target hx
+    rw [hφ] at hp
+    let y : U := ⟨x, hφU hx⟩
+    have hu := hφU (φ.map_source (hφ.symm ▸ hp))
+    have he := hprojection (φ.symm x).1 (φ.symm x).2 hp.1 hu
+    have hy : (⟨φ (φ.symm x), hu⟩ : U) = y :=
+      Subtype.ext (φ.right_inv hx)
+    rw [hy] at he
+    refine ⟨y, ?_, rfl⟩
+    change F.projection y ∈ β.target
+    exact he.symm ▸ β.map_source hp.1
+  · rintro ⟨xU, hx, rfl⟩
+    obtain ⟨p, hp, he⟩ := hcover xU hx
+    exact he ▸ φ.map_source hp
+
+private theorem openSaturatedTube_image (F : CircleFibration C U)
+    (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
+        PlaneLift.{u} F.base.Carrier ∞)
+    (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
+        (PlaneLift.{u} × Circle) C.Carrier ∞)
+    (hφ : φ.source = β.source ×ˢ Set.univ)
+    (hφU : φ.target ⊆ U)
+    (hprojection : ∀ z t, z ∈ β.source → ∀ hu : φ (z, t) ∈ U,
+      F.projection ⟨φ (z, t), hu⟩ = β z)
+    (hsaturated : φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target})
+    (S : Set PlaneLift.{u}) (hS : S ⊆ β.source) :
+    φ '' (S ×ˢ univ) = Subtype.val '' {x : U | F.projection x ∈ β '' S} := by
+  ext x
+  constructor
+  · rintro ⟨p, hp, rfl⟩
+    have hps : p ∈ φ.source := hφ.symm ▸ ⟨hS hp.1, hp.2⟩
+    let y : U := ⟨φ p, hφU (φ.map_source hps)⟩
+    exact ⟨y, ⟨p.1, hp.1, (hprojection p.1 p.2 (hS hp.1) y.property).symm⟩, rfl⟩
+  · rintro ⟨y, ⟨z, hz, he⟩, rfl⟩
+    have hy : y.val ∈ φ.target := by
+      rw [hsaturated]
+      refine ⟨y, ?_, rfl⟩
+      change F.projection y ∈ β.target
+      rw [← he]
+      exact β.map_source (hS hz)
+    have hp := φ.map_target hy
+    rw [hφ] at hp
+    have hu := hφU (φ.map_source (hφ.symm ▸ hp))
+    have hproj := hprojection (φ.symm y.val).1 (φ.symm y.val).2 hp.1 hu
+    have heq : (⟨φ (φ.symm y.val), hu⟩ : U) = y := Subtype.ext (φ.right_inv hy)
+    rw [heq] at hproj
+    have hz' : (φ.symm y.val).1 = z :=
+      β.injOn hp.1 (hS hz) (hproj.symm.trans he.symm)
+    exact ⟨φ.symm y.val, ⟨hz'.symm ▸ hz, mem_univ _⟩, φ.right_inv hy⟩
+
 theorem exists_openSaturatedRegularFibreTube (F : CircleFibration C U) :
     ∃ β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
         PlaneLift.{u} F.base.Carrier ∞,
@@ -101,6 +179,10 @@ theorem exists_openSaturatedRegularFibreTube (F : CircleFibration C U) :
     change (z ∈ β.source ∧ β z ∈ incV.target) ↔ z ∈ β.source
     rw [hincV]
     exact ⟨And.left, fun hz => ⟨hz, hV (β.toPartialEquiv.map_source hz)⟩⟩
+  have hαval : ∀ z, z ∈ β.source → (α z).val = β z := by
+    intro z hz
+    have hzV := hV (β.toPartialEquiv.map_source hz)
+    exact incV.toPartialEquiv.right_inv (hincV.symm ▸ hzV)
   let W := TopologicalSpace.Opens.comap F.projection V
   have hWne : Nonempty W := ⟨(F.trivialization b).symm (⟨b, F.mem_neighborhood b⟩, 1)⟩
   have hUne : Nonempty U := ⟨(Classical.choice hWne).val⟩
@@ -128,79 +210,31 @@ theorem exists_openSaturatedRegularFibreTube (F : CircleFibration C U) :
   have hφU : φ.target ⊆ U := by
     intro y hy
     exact hincU ▸ hy.1.1
-  have htarget : φ.target ⊆ (U ⊓ C.interior : TopologicalSpace.Opens C.Carrier) := by
-    intro y hy
-    refine ⟨hφU hy, ?_⟩
-    have hx := φ.toPartialEquiv.map_target hy
-    have hlocal := φ.isLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model ∞ hx
-    have hi := (hlocal.isInteriorPoint_iff (by simp : (∞ : ℕ∞ω) ≠ 0)).mp
-      BoundarylessManifold.isInteriorPoint
-    rwa [φ.toPartialEquiv.right_inv hy] at hi
+  have htarget : φ.target ⊆ (U ⊓ C.interior : TopologicalSpace.Opens C.Carrier) :=
+    openSaturatedTube_targetInterior φ hφU
   have hprojection : ∀ z t, z ∈ β.source → ∀ hu : φ (z, t) ∈ U,
       F.projection ⟨φ (z, t), hu⟩ = β z := by
     intro z t hz hu
-    have hzV := hV (β.toPartialEquiv.map_source hz)
-    have hαval : (α z).val = β z :=
-      incV.toPartialEquiv.right_inv (hincV.symm ▸ hzV)
     have hproj := F.projection_trivialization b ((F.trivialization b).symm (α z, t))
-    rw [Diffeomorph.apply_symm_apply, hαval] at hproj
+    rw [Diffeomorph.apply_symm_apply, hαval z hz] at hproj
     exact hproj.symm
-  have hsaturated : φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target} := by
-    ext x
-    constructor
-    · intro hx
-      have hp := φ.map_target hx
-      rw [hφ] at hp
-      let y : U := ⟨x, hφU hx⟩
-      have hu := hφU (φ.map_source (hφ.symm ▸ hp))
-      have he := hprojection (φ.symm x).1 (φ.symm x).2 hp.1 hu
-      have hy : (⟨φ (φ.symm x), hu⟩ : U) = y :=
-        Subtype.ext (φ.right_inv hx)
-      rw [hy] at he
-      refine ⟨y, ?_, rfl⟩
-      change F.projection y ∈ β.target
-      exact he.symm ▸ β.map_source hp.1
-    · rintro ⟨xU, hx, rfl⟩
-      let xW : W := ⟨xU, hV hx⟩
-      let z := β.symm (F.projection xU)
-      have hz : z ∈ β.source := β.map_target hx
-      have hzV := hV (β.map_source hz)
-      have hαval : (α z).val = β z :=
-        incV.right_inv (hincV.symm ▸ hzV)
-      have he : α z = (F.trivialization b xW).1 := by
-        apply Subtype.ext
-        rw [hαval]
-        exact (β.right_inv (x := F.projection xU) hx).trans
-          (F.projection_trivialization b xW).symm
-      have hpoint : φ (z, (F.trivialization b xW).2) = xU.val := by
-        change (((F.trivialization b).symm (α z, (F.trivialization b xW).2)).val).val = _
-        rw [he, Prod.mk.eta, Diffeomorph.symm_apply_apply]
-      exact hpoint ▸ φ.map_source (hφ.symm ▸ ⟨hz, mem_univ _⟩)
-  have himage : ∀ S : Set PlaneLift.{u}, S ⊆ β.source →
-      φ '' (S ×ˢ univ) = Subtype.val '' {x : U | F.projection x ∈ β '' S} := by
-    intro S hS
-    ext x
-    constructor
-    · rintro ⟨p, hp, rfl⟩
-      have hps : p ∈ φ.source := hφ.symm ▸ ⟨hS hp.1, hp.2⟩
-      let y : U := ⟨φ p, hφU (φ.map_source hps)⟩
-      exact ⟨y, ⟨p.1, hp.1, (hprojection p.1 p.2 (hS hp.1) y.property).symm⟩, rfl⟩
-    · rintro ⟨y, ⟨z, hz, he⟩, rfl⟩
-      have hy : y.val ∈ φ.target := by
-        rw [hsaturated]
-        refine ⟨y, ?_, rfl⟩
-        change F.projection y ∈ β.target
-        rw [← he]
-        exact β.map_source (hS hz)
-      have hp := φ.map_target hy
-      rw [hφ] at hp
-      have hu := hφU (φ.map_source (hφ.symm ▸ hp))
-      have hproj := hprojection (φ.symm y.val).1 (φ.symm y.val).2 hp.1 hu
-      have heq : (⟨φ (φ.symm y.val), hu⟩ : U) = y := Subtype.ext (φ.right_inv hy)
-      rw [heq] at hproj
-      have hz' : (φ.symm y.val).1 = z :=
-        β.injOn hp.1 (hS hz) (hproj.symm.trans he.symm)
-      exact ⟨φ.symm y.val, ⟨hz'.symm ▸ hz, mem_univ _⟩, φ.right_inv hy⟩
+  have hcover : ∀ xU : U, F.projection xU ∈ β.target →
+      ∃ p ∈ φ.source, φ p = xU.val := by
+    intro xU hx
+    let xW : W := ⟨xU, hV hx⟩
+    let z := β.symm (F.projection xU)
+    have hz : z ∈ β.source := β.map_target hx
+    have he : α z = (F.trivialization b xW).1 := by
+      apply Subtype.ext
+      rw [hαval z hz]
+      exact (β.right_inv (x := F.projection xU) hx).trans
+        (F.projection_trivialization b xW).symm
+    have hpoint : φ (z, (F.trivialization b xW).2) = xU.val := by
+      change (((F.trivialization b).symm (α z, (F.trivialization b xW).2)).val).val = _
+      rw [he, Prod.mk.eta, Diffeomorph.symm_apply_apply]
+    exact ⟨(z, (F.trivialization b xW).2), hφ.symm ▸ ⟨hz, mem_univ _⟩, hpoint⟩
+  have hsaturated : φ.target = Subtype.val '' {x : U | F.projection x ∈ β.target} :=
+    openSaturatedTube_saturated F β φ hφ hφU hprojection hcover
   refine ⟨β, φ, hβ, hφ, htarget, hI, ?_, hsaturated, ?_, ?_⟩
   · intro z t hz
     have hp : (z, t) ∈ φ.source := hφ.symm ▸ ⟨hz, mem_univ t⟩
@@ -211,20 +245,24 @@ theorem exists_openSaturatedRegularFibreTube (F : CircleFibration C U) :
       apply hβ
       change ‖z.down‖ ≤ 3
       change ‖z.down‖ ≤ 1 at hz
-      linarith
+      exact hz.trans (by norm_num : (1 : ℝ) ≤ 3)
     have he : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1} =
-        {z : PlaneLift.{u} | ‖z.down‖ ≤ 1} ×ˢ univ := by ext p; simp
+        {z : PlaneLift.{u} | ‖z.down‖ ≤ 1} ×ˢ univ := by
+      ext p
+      exact ⟨fun h => ⟨h, mem_univ _⟩, And.left⟩
     rw [he]
-    exact himage _ hS
+    exact openSaturatedTube_image F β φ hφ hφU hprojection hsaturated _ hS
   · have hS : {z : PlaneLift.{u} | ‖z.down‖ < 1} ⊆ β.source := by
       intro z hz
       apply hβ
       change ‖z.down‖ ≤ 3
       change ‖z.down‖ < 1 at hz
-      linarith
+      exact hz.le.trans (by norm_num : (1 : ℝ) ≤ 3)
     have he : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1} =
-        {z : PlaneLift.{u} | ‖z.down‖ < 1} ×ˢ univ := by ext p; simp
+        {z : PlaneLift.{u} | ‖z.down‖ < 1} ×ˢ univ := by
+      ext p
+      exact ⟨fun h => ⟨h, mem_univ _⟩, And.left⟩
     rw [he]
-    exact himage _ hS
+    exact openSaturatedTube_image F β φ hφ hφU hprojection hsaturated _ hS
 
 end GC.GraphManifold.CircleFibration

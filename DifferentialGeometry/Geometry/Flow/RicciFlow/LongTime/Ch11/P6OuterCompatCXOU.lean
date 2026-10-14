@@ -413,10 +413,17 @@ theorem canonicalLateCore_of_jointD_scrsPlus_CXOU :
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone
   refine ⟨C, hC, fun X1 X2 {P g pB Γ Cdist cMax Dstar εReserve} Tw hS hΓ hC1 hC2 {F q} hF hq
-    {C1 C2 Ctime} hC1e hC2e hCte Ctime₀ T₀ Qt hT₀m hQm hgap hrest => ?_⟩
-  subst hΓ hC1e hC2e hCte
+    {C1 C2 Ctime} hC1e hC2e hCte => ?_⟩
   obtain ⟨hanti, hcan, hder⟩ := GC.LongTime.Ch11.outerSupply_ceiling_CXOU X1 X2 C hS F q hF hq
-  exact hB' hC1 hC2 (le_max_right _ _) hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
+  have hC1' : C ≤ C1 := hC1e.symm ▸ hC1
+  have hC2' : C ≤ C2 := hC2e.symm ▸ hC2
+  have hCt : C.toNNReal ≤ Ctime := hCte.symm ▸ le_max_right Γ.Ctime C.toNNReal
+  have hcan' : GC.LongTime.Ch11.HistoryCanonicalSupply_C11S F q.neckRadius ε C1 C2 := by
+    rw [hC1e, hC2e, ← hΓ]
+    exact hcan
+  have hder' : GC.LongTime.Ch11.TimeDerivativeSupply_C11E F q.neckRadius Ctime :=
+    hCte.symm ▸ hder
+  exact hB' hC1' hC2' hCt hanti hcan' hder'
 
 end ObservedHistory
 

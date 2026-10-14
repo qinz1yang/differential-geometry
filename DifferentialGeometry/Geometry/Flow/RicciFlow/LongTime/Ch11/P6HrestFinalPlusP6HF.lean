@@ -291,13 +291,14 @@ theorem finalBranch_lateHI_plus_P6HF :
     hRr hL hsel hgood hwin hwin' hroomT hradii hfin
   have hφt : Tendsto (fun k : ℕ => k + 1) atTop atTop := tendsto_add_atTop_nat 1
   have hlt : ∀ k : ℕ, (k : ℝ) + 1 < R (k + 1) := fun k => by
-    have h := hRr (k + 1)
-    push_cast at h
-    linarith
+    calc
+      (k : ℝ) + 1 < (k : ℝ) + 1 + 1 := lt_add_one _
+      _ ≤ R (k + 1) := by simpa only [Nat.cast_add, Nat.cast_one] using hRr (k + 1)
   have hTc' : ∀ k : ℕ, (k : ℝ) + 1 ≤ c (k + 1) * (Tn (k + 1) : ℝ) := fun k => by
-    have h := hTc (k + 1)
-    push_cast at h
-    linarith
+    calc
+      (k : ℝ) + 1 ≤ (k : ℝ) + 1 + 1 := (lt_add_one _).le
+      _ ≤ c (k + 1) * (Tn (k + 1) : ℝ) := by
+        simpa only [Nat.cast_add, Nat.cast_one] using hTc (k + 1)
   obtain ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, ⟨recordsF⟩, hphi, hHI, hcanK, hδF, hacc, hrad,
     hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hQR, hcwpLF, ⟨d⟩, hdistQ,
     ⟨κ, Aκ, r, ρV, hκ, hρV, hroom, hdistσ, hκR, hκRF⟩, hclosG, hclosGF⟩ :=
@@ -320,9 +321,9 @@ theorem finalBranch_lateHI_plus_P6HF :
     · refine Eventually.of_forall fun n => ?_
       have h1' : (aSeed (n + 1) : ℝ) ≤ σ (n + 1) := has (n + 1)
       have h2 : B / R (n + 1) ≤ 0 := div_nonpos_of_nonpos_of_nonneg hB0 (hRpos (n + 1)).le
-      linarith [hT₀a n]
-    · filter_upwards [hφt.eventually (hwin B hB0)] with n hn
-      linarith [hT₀a n]
+      exact (hT₀a n).trans (h1'.trans (by
+        simpa only [sub_zero] using sub_le_sub_left h2 (σ (n + 1) : ℝ)))
+    · exact (hφt.eventually (hwin B hB0)).mono fun n hn => (hT₀a n).trans hn
   exact hB' hC1 hC2 hCt hphi
     (K := fun k => (F.tower.history (ind (k + 1))).rescale_P6N (c (k + 1)) (hc (k + 1)))
     (t := fun n => (σ (n + 1) : ℝ)) (fun n => (hfin (n + 1)).1) (fun n => (hfin (n + 1)).2)

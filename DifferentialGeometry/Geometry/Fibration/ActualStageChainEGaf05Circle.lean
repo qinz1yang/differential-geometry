@@ -129,6 +129,14 @@ private theorem circle_image_chart {A B : Type} (f : A → B) (t : A → A)
   · intro a ha
     exact ⟨φ a, hmaps ha, rfl⟩
 
+private theorem circle_image_chart_contDiff {A B : Type}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
+    (t : A → A) (φ : B → A) (s : Set A) (v : Set B)
+    (hφ : ContDiffOn ℝ ∞ φ v) (hmaps : MapsTo φ v s)
+    (ht : ∀ w ∈ s, ContDiffAt ℝ ∞ t w) :
+    ContDiffOn ℝ ∞ (t ∘ φ) v :=
+  fun a ha => (ht (φ a) (hmaps ha)).comp_contDiffWithinAt a (hφ a ha)
+
 /-- **GAF05, later circle chart** (B:5975–5977): on `V_i = W₁ ∩ {v_i > .9R_i, ‖u_i‖ < 5.5R_i}`,
 `u_i/v_i = u_i/R_i`, and `R_i⁻¹u_i : V_i → B(0, 5.5)` is a bijection with the smooth inverse chart
 `Θ₁ ∘ φ` landing in `V_i`. -/
@@ -151,25 +159,21 @@ theorem gaf05_circleBase_chart_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
         (gafCircleVector P.toLocalChartPackets i) (gafCircleMarker P.toLocalChartPackets i)
           (ρ i.1) 1) := by
   obtain ⟨hbij, hwit, φ, hφ, hinv, hmaps, -⟩ := C.toChain.cgp07_circle_BAS C.rough i
-  rw [C.toChain.finalBase_inter_circle_BAS i]
-  have hret : ∀ w, ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i)
-      (C.toChain.Θ_BAS 0 w) = ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i) w :=
-    fun w => by
-      simp only [FunLike.coe_smul, Pi.smul_apply,
-        (C.toChain.theta_retains_circle_BAS i w).1]
-  obtain ⟨hbij', hinv', hmaps'⟩ := circle_image_chart
-    ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i) (C.toChain.Θ_BAS 0)
-    (C.toChain.circlePatch_BAS i) (ball 0 (11 / 2 * 1)) φ hbij hinv hmaps hret
-  refine ⟨fun w hw => ?_, hbij', C.toChain.Θ_BAS 0 ∘ φ, ?_, hinv', hmaps'⟩
-  · obtain ⟨w₀, hw₀, rfl⟩ := hw
-    have hm := C.gaf05_circlePatch_marker_GAFC i w₀ hw₀
-    simp only [smul_apply, (C.toChain.theta_retains_circle_BAS i w₀).1,
-      (C.toChain.theta_retains_circle_BAS i w₀).2, hm]
-  · intro a ha
-    obtain ⟨p, -, hp⟩ := hwit (φ a) (hmaps ha)
-    have hΘ := C.toChain.contDiffAt_theta_BAS 0 p
-    rw [hp] at hΘ
-    exact hΘ.comp_contDiffWithinAt a (hφ a ha)
+  refine ⟨fun w hw => ?_, ?_⟩
+  · rw [C.gaf05_circleBase_marker_GAFC i w hw, smul_apply]
+  · rw [C.toChain.finalBase_inter_circle_BAS i]
+    have hret : ∀ w, ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i)
+        (C.toChain.Θ_BAS 0 w) = ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i) w :=
+      fun w => congrArg (fun u : ℝ² => (ρ i.1)⁻¹ • u)
+        (C.toChain.theta_retains_circle_BAS i w).1
+    obtain ⟨hbij', hinv', hmaps'⟩ := circle_image_chart
+      ((ρ i.1)⁻¹ • gafCircleVector P.toLocalChartPackets i) (C.toChain.Θ_BAS 0)
+      (C.toChain.circlePatch_BAS i) (ball 0 (11 / 2 * 1)) φ hbij hinv hmaps hret
+    refine ⟨hbij', C.toChain.Θ_BAS 0 ∘ φ, ?_, hinv', hmaps'⟩
+    exact circle_image_chart_contDiff (C.toChain.Θ_BAS 0) φ
+      (C.toChain.circlePatch_BAS i) (ball 0 (11 / 2 * 1)) hφ hmaps
+      (fun w hw => Exists.elim (hwit w hw) fun p hp =>
+        hp.2 ▸ C.toChain.contDiffAt_theta_BAS 0 p)
 
 /-- **Consumer: GAF05 for the circle charts of a chain on the enhanced planes** (B:5971–6006):
 for every circle index `i`, `v_i ≡ R_i` on `V_i⁰` and on its later image `V_i ⊂ W₁`, where

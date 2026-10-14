@@ -505,7 +505,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec_P6R8B {η�
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
+      exact div_le_div_of_nonneg_right (div_le_self hL0 (by norm_num)) (Real.sqrt_nonneg _))
   have hqRR : ∀ n : ℕ, max ((n : ℝ) + 1) (Q n) ≤ R n :=
     fun n => (hqR n).le.trans_eq (hRn n).symm
   -- (2) 条件形 BCAD：`hUVC`（`hclosC` ⇐ 全局 `hclosG`）+ 条件形 `hdistC`
@@ -513,7 +513,8 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec_P6R8B {η�
     aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκR
     (fun Rad B σ₁ σ₂ h12 h2 φ hφ Dw Dd _ _ hDw hDd _ _ _ =>
       (hclosG Rad B σ₁ σ₂ h12 h2 Dw Dd hDw hDd).filter_mono hφ.tendsto_atTop)
-  have hbcadC := ObservedHistory.hbcadC_lateHI_of_slice_data_P6S3 hεcone hκ hphi (by linarith) htj
+  have hbcadC := ObservedHistory.hbcadC_lateHI_of_slice_data_P6S3 hεcone hκ hphi
+    (le_trans (by norm_num : (1 : ℝ) ≤ 2) hCg) htj
     recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos
     hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistC hUVC
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
@@ -531,21 +532,21 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec_P6R8B {η�
       exact hscaleK n (Fin.castLE (Nat.le_of_lt_succ (j n).castSucc.isLt) i) hi b
   have hslab' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
     fun n => RetainedCoreHistory.eventSlabsDerivative_mono_P6D (hslabK n) (hQq n)
-  have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
-  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
+  have hq0 (n : ℕ) : 0 < qcan n :=
+    (add_pos_of_nonneg_of_pos n.cast_nonneg zero_lt_one).trans_le (hqcan n)
+  have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by rfl
   have hderG : ∀ n, ((K n).toHistory.event (j n)).incoming.DerivativeBoundBefore (2 * Ctime)
       (2 * qcan n) (t n) := fun n x v hv hR => by
     have hlt : qcan n < ((K n).toHistory.event (j n)).incoming.flow.scalar v x := by
-      have := hq0 n
-      linarith
+      calc
+        qcan n ≤ qcan n + qcan n := le_add_of_nonneg_right (hq0 n).le
+        _ = 2 * qcan n := (two_mul _).symm
+        _ < ((K n).toHistory.event (j n)).incoming.flow.scalar v x := hR
     have h := hslab' n (j n) (Fin.castSucc_lt_last _) x v ⟨hv.1, hv.2.trans (htj n)⟩ hlt
     rw [hctime]
     have h0 : 0 ≤ (Ctime : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 :=
       mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-    linarith
+    linarith only [h, h0]
   have hqR' : ∀ n, qcan n <
       ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hqc n]
@@ -613,12 +614,10 @@ theorem false_of_selection_eventSlab_lateHI_closed_cond_kappaOnly_dec_P6R8B {η�
   have hgrad := hgrad_of_selection_sameSlab_Cg_P6CD hC20 hjt htj σ hσ y yG hyG R hRpos hRn Tn aSeed
     haT hsT has pT seedTrace L hL hgood hwin hdistW
   have hq2 : ∀ n, 2 * qcan n ≤ Cg * R n := fun n => by
-    have h1 := hqR' n
-    have h2 := hqcan n
-    have h3 : (0 : ℝ) ≤ n := n.cast_nonneg
-    have h4 : 2 * R n ≤ Cg * R n := mul_le_mul_of_nonneg_right hCg (hRpos n).le
-    rw [hRn n] at h4 ⊢
-    linarith
+    calc
+      2 * qcan n ≤ 2 * R n := mul_le_mul_of_nonneg_left
+        ((hqR' n).le.trans_eq (hRn n).symm) (by norm_num)
+      _ ≤ Cg * R n := mul_le_mul_of_nonneg_right hCg (hRpos n).le
   have hqC : ∀ n, Cg * R n ≤
       Cg * ((K n).toHistory.event (j n)).incoming.flow.scalar (t n) (yG n) := fun n => by
     rw [hRn n]

@@ -156,8 +156,8 @@ theorem vector_stageQ_G47 {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, 
     (ht : t ∈ gafStageTags L Z st) (y : BlockSpace (fun _ : CGPTag L Z => ℝ²)) :
     blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) t ((gafStageQ L Z st).starProjection y) =
       blockVectorCLM (V := fun _ : CGPTag L Z => ℝ²) t y := by
-  rw [gafStageQ_starProjection, blockVectorCLM_apply, blockVectorCLM_apply, blockRestrict_apply]
-  simp [ht]
+  simp only [gafStageQ_starProjection L Z st, blockVectorCLM_apply, blockRestrict_apply,
+    if_pos ht]
 
 /-- GAF07's RATIO set of the circle stage (`j = 1`, `ℓ_i = 1`):
 `⋃_i {w | v_i(w) > .9R_i, |u_i(w)| < 4 v_i(w)}`; GAF07's base is `B₁ = W₁ ∩` this set. -/

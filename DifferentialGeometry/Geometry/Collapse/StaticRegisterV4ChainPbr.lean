@@ -105,16 +105,16 @@ theorem pbr02_static_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
                     closedScaleConstantV4 (earlyDataSharedV4 K) T R.stage * R.later.scale.Λ *
                       Real.sqrt (M.gX.inner p v v)) ∧
                   0 < C.scale p := by
-  obtain ⟨T, hv, -, -, -, -, hR⟩ := register_yields_chain_RGC K hK A hA Wseq gseq hf hg
-  refine ⟨T, hv, exists_closedRegisterV4 _ T, fun R => ?_⟩
-  obtain ⟨-, εr, -, Λz, δc, -, -, ht⟩ := hR R
+  obtain ⟨T, hT⟩ := register_yields_chain_RGC K hK A hA Wseq gseq hf hg
+  refine ⟨T, hT.1, exists_closedRegisterV4 (earlyDataSharedV4 K) T, fun R => ?_⟩
+  obtain ⟨εr, δ', Λz, δc, hδ⟩ := (hT.2.2.2.2.2 R).2
   refine ⟨εr, δc, Λz, fun m hm => ?_⟩
-  obtain ⟨M, F, -, -, -, -, -, -, hchain⟩ := ht m hm
+  obtain ⟨M, F, hF⟩ := hδ.2.2 m hm
   have : ConnectedSpace (Wseq m).Carrier := (hf m).connected
   have : Nonempty M.X := ⟨M.ψ.symm (Classical.arbitrary (Wseq m).Carrier)⟩
   obtain ⟨sel, hsel⟩ := exists_gafSelection_RGC F.family.toLocalChartPackets
-  obtain ⟨C, hC, hp⟩ := hchain sel hsel
-  exact ⟨M, M.metric_eq, F, sel, hsel, C, hC, fun p => ⟨(hp p).2.1, (hp p).2.2.1, (hp p).2.2.2⟩⟩
+  obtain ⟨C, hC⟩ := hF.2.2.2.2.2.2 sel hsel
+  exact ⟨M, M.metric_eq, F, sel, hsel, C, hC.1, fun p => (hC.2 p).2⟩
 
 /-- **PBR03's reduction on register V4** (B:10293–10333, up to the last line; see the module
 header): for every certificate `Good`, either the closed finite-scale threshold exists, or there is

@@ -415,7 +415,7 @@ theorem bcg02_slim_differential_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ 
     linarith only [hη91]
   have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
     (by linarith only [hη2]) hwη hεη hρη
-    (by linarith) (by linarith) hηj5 hηj95
+    (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
   let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL

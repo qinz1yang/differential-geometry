@@ -88,7 +88,13 @@ theorem circle_surjective_mfderiv_EFE (A : SmoothStageBasesOn74 C) (F : M → C.
         (F z : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) x)) :
     let _ := A.circleChartedSpace
     Surjective (mfderiv I 𝓘(ℝ, ℝ²) F x) :=
-  surjective_mfderiv_of_chart_EFE _ _ _ _ _ _ _ _ _ _ F x j hx hFs hsur
+  surjective_mfderiv_of_chart_EFE (C.finalBase_BAS 0)
+    (fun j => (ρ j.1)⁻¹ • gafCircleVector P.toLocalChartPackets j)
+    (fun j => C.Θ_BAS 0 ∘ A.circleChart j)
+    (fun j => markedCondition_BPRE (gafCircleVector P.toLocalChartPackets j)
+      (gafCircleMarker P.toLocalChartPackets j) (ρ j.1) 1) (11 / 2 * 1)
+    (fun _ => isOpen_markedCondition_BPRE _ _ _ _) A.charts.circle_smooth A.charts.circle_param
+    A.charts.circle_coord A.charts.circle_cover F x j hx hFs hsur
 
 end SmoothStageBasesOn74
 

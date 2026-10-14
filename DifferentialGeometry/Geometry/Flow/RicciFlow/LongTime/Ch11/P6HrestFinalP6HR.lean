@@ -436,9 +436,7 @@ theorem finalBranch_lateHI_P6HR
       (k : ℝ) + 1 ≤ (k : ℝ) + 1 + 1 := (lt_add_one _).le
       _ ≤ c (k + 1) * (Tn (k + 1) : ℝ) := by
         simpa only [Nat.cast_add, Nat.cast_one] using hTc (k + 1)
-  obtain ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, ⟨recordsF⟩, hphi, hHI, hcanK, hδF, hacc, hrad,
-    hord, hscaleK, hbirthA, hpinchK0, hpinchF, hslabK, hderF, hT₀a, hQR, hcwpLF, ⟨d⟩, hdistQ,
-    ⟨κ, Aκ, r, ρV, hκ, hρV, hroom, hdistσ, hκR⟩, hclosG⟩ :=
+  obtain ⟨Ctime₀, phi, Q, T₀, p, pF, recordsK, a₀, hgapData⟩ :=
     hgap (fun k => ind (k + 1)) (fun k => c (k + 1)) (fun k => hc (k + 1)) (fun k => Tn (k + 1))
       (fun k => pT (k + 1)) hTc' (fun k => aSeed (k + 1)) (fun k => haT (k + 1))
       (fun k => hclock (k + 1)) (fun k => h1 (k + 1)) (fun k => seedTrace (k + 1))
@@ -447,6 +445,51 @@ theorem finalBranch_lateHI_P6HR
       (fun k => (hlt k).le) (hL.comp hφt) (fun k => hsel (k + 1)) (fun k => hgood (k + 1))
       (fun T hT => hφt.eventually (hwin T hT)) (fun T hT => hφt.eventually (hwin' T hT))
       (hroomT.comp hφt) (hradii.comp hφt) (fun k => hfin (k + 1)) hlt
+  obtain ⟨recordsF⟩ := hgapData.1
+  have hgapData := hgapData.2
+  have hphi := hgapData.1
+  have hgapData := hgapData.2
+  have hHI := hgapData.1
+  have hgapData := hgapData.2
+  have hcanK := hgapData.1
+  have hgapData := hgapData.2
+  have hδF := hgapData.1
+  have hgapData := hgapData.2
+  have hacc := hgapData.1
+  have hgapData := hgapData.2
+  have hrad := hgapData.1
+  have hgapData := hgapData.2
+  have hord := hgapData.1
+  have hgapData := hgapData.2
+  have hscaleK := hgapData.1
+  have hgapData := hgapData.2
+  have hbirthA := hgapData.1
+  have hgapData := hgapData.2
+  have hpinchK0 := hgapData.1
+  have hgapData := hgapData.2
+  have hpinchF := hgapData.1
+  have hgapData := hgapData.2
+  have hslabK := hgapData.1
+  have hgapData := hgapData.2
+  have hderF := hgapData.1
+  have hgapData := hgapData.2
+  have hT₀a := hgapData.1
+  have hgapData := hgapData.2
+  have hQR := hgapData.1
+  have hgapData := hgapData.2
+  have hcwpLF := hgapData.1
+  have hgapData := hgapData.2
+  obtain ⟨d⟩ := hgapData.1
+  have hgapData := hgapData.2
+  have hdistQ := hgapData.1
+  have hgapData := hgapData.2
+  obtain ⟨κ, Aκ, r, ρV, hκData⟩ := hgapData.1
+  have hclosG := hgapData.2
+  have hκ := hκData.1
+  have hρV := hκData.2.1
+  have hroom := hκData.2.2.1
+  have hdistσ := hκData.2.2.2.1
+  have hκR := hκData.2.2.2.2
   obtain ⟨yG, hyG, hsc⟩ := RetainedCoreHistory.finalInterior_data_P6HR
     (K := fun k => (F.tower.history (ind (k + 1))).rescale_P6N (c (k + 1)) (hc (k + 1)))
     (fun k => σ (k + 1)) (fun k => y (k + 1)) (fun k => hfin (k + 1))

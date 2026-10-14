@@ -69,6 +69,39 @@ private theorem scaled_sqrt_sq {r q : ℝ} (hq : 0 ≤ q) :
   rw [mul_pow, Real.sq_sqrt hq]
   ring
 
+private theorem scaled_curvature_le_quarter {r K M c q : ℝ}
+    (hK : 0 ≤ K) (hMr : M * r ^ 2 ≤ c ^ 2) (hCap : K * c ^ 2 ≤ 1 / 8)
+    (hq : 0 ≤ q) (hsqrt : Real.sqrt q ≤ 4 * K * M) :
+    r ^ 4 * q ≤ (1 : ℝ) / 4 := by
+  have hscaled : r ^ 2 * Real.sqrt q ≤ 1 / 2 := by
+    calc
+      _ ≤ r ^ 2 * (4 * K * M) := mul_le_mul_of_nonneg_left hsqrt (sq_nonneg r)
+      _ = 4 * (K * (M * r ^ 2)) := by ac_rfl
+      _ ≤ 4 * (K * c ^ 2) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hMr hK) (by norm_num)
+      _ ≤ 1 / 2 := by linarith only [hCap]
+  calc
+    _ = (r ^ 2 * Real.sqrt q) ^ 2 := scaled_sqrt_sq hq
+    _ ≤ ((1 : ℝ) / 2) ^ 2 :=
+      pow_le_pow_left₀ (mul_nonneg (sq_nonneg r) (Real.sqrt_nonneg _)) hscaled 2
+    _ = 1 / 4 := by norm_num
+
+private theorem scaled_curvature_ne_one {r K M c q : ℝ}
+    (hK : 0 ≤ K) (hMr : M * r ^ 2 ≤ c ^ 2) (hCap : K * c ^ 2 ≤ 1 / 8)
+    (hq : 0 ≤ q) (hsqrt : Real.sqrt q ≤ K * M) :
+    r ^ 4 * q ≠ 1 := by
+  intro heq
+  have hscaled : r ^ 2 * Real.sqrt q ≤ 1 / 8 := by
+    calc
+      _ ≤ r ^ 2 * (K * M) := mul_le_mul_of_nonneg_left hsqrt (sq_nonneg r)
+      _ = K * (M * r ^ 2) := by ac_rfl
+      _ ≤ K * c ^ 2 := mul_le_mul_of_nonneg_left hMr hK
+      _ ≤ 1 / 8 := hCap
+  have hup := pow_le_pow_left₀
+    (mul_nonneg (sq_nonneg r) (Real.sqrt_nonneg q)) hscaled 2
+  rw [← scaled_sqrt_sq hq, heq] at hup
+  norm_num at hup
+
 /-- An existing test below the seed scale has uniform volume when the same
 pre-fine reserve is at least that scale. The low-center case uses the actual
 spatial gradient and pinching at the query, including surgery births. -/
@@ -174,7 +207,8 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
     F hTower j W hshift hoffset U hU T τ hclock
   let y := overlapCastPoint hstage x
   have hpoint : HEq x y := (overlapCastPoint_heq hstage x).symm
-  have hscalar := overlap_scalar_eq hstage hmetric hpoint
+  have hscalar : metricScalarAt gT x = metricScalarAt gN y :=
+    overlap_scalar_eq hstage hmetric hpoint
   by_cases hlow : metricScalarAt gT x ≤ M
   · have hM : 1 ≤ M := by
       apply le_trans ((le_max_left 1 (max (S.state j).prepared.qcan
@@ -231,9 +265,7 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
             Real.sqrt ((G.flow.base.metric τ).inner z v v)
       rw [hG τ]
       exact (hpointGrad z hz').2
-    have hlowN : metricScalarAt gN y ≤ M := by
-      rw [← hscalar]
-      exact hlow
+    have hlowN : metricScalarAt gN y ≤ M := hscalar.symm.le.trans hlow
     have hmax : max (G.flow.scalar τ y) M = M := by
       apply max_eq_right
       change metricScalarAt (G.flow.base.metric τ) y ≤ M
@@ -265,19 +297,8 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
           _ ≤ Kphi * max (metricScalarAt gN z) 1 := hRm z
           _ ≤ Kphi * (4 * M) := mul_le_mul_of_nonneg_left hmaxBound hKphi.le
           _ = 4 * Kphi * M := by ac_rfl
-      have hscaled : r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z)) ≤ 1 / 2 := by
-        calc
-          _ ≤ r ^ 2 * (4 * Kphi * M) := mul_le_mul_of_nonneg_left hsqrt (sq_nonneg r)
-          _ = 4 * (Kphi * (M * r ^ 2)) := by ac_rfl
-          _ ≤ 4 * (Kphi * cSpatial ^ 2) :=
-            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hMr hKphi.le) (by norm_num)
-          _ ≤ 1 / 2 := by linarith only [hPhiCap]
-      calc
-        _ = (r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z))) ^ 2 :=
-          scaled_sqrt_sq (normSq0S_nonneg _ _ _ _)
-        _ ≤ ((1 : ℝ) / 2) ^ 2 :=
-          pow_le_pow_left₀ (mul_nonneg (sq_nonneg r) (Real.sqrt_nonneg _)) hscaled 2
-        _ = 1 / 4 := by norm_num
+      exact scaled_curvature_le_quarter hKphi.le hMr hPhiCap
+        (normSq0S_nonneg _ _ _ _) hsqrt
     have hcontactN (z : (N.toHistory.stageAt τ).Carrier)
         (hz : r ^ 4 * normSq0S gN z 4 (metricRm04At gN z) = 1) :
         ∃ V : SpatialCanonicalWitness gN C.epsilon C1bar C2bar z,
@@ -287,22 +308,8 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
         have hle : metricScalarAt gN z ≤ M := le_of_not_gt hnot
         have hmaxBound : max (metricScalarAt gN z) 1 ≤ M := max_le hle hM
         have hsqrt := (hRm z).trans (mul_le_mul_of_nonneg_left hmaxBound hKphi.le)
-        have hscaled : r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z)) ≤ 1 / 8 := by
-          calc
-            _ ≤ r ^ 2 * (Kphi * M) := mul_le_mul_of_nonneg_left hsqrt (sq_nonneg r)
-            _ = Kphi * (M * r ^ 2) := by ac_rfl
-            _ ≤ Kphi * cSpatial ^ 2 := mul_le_mul_of_nonneg_left hMr hKphi.le
-            _ ≤ 1 / 8 := hPhiCap
-        have hsq : (r ^ 2 * Real.sqrt (normSq0S gN z 4 (metricRm04At gN z))) ^ 2 = 1 := by
-          calc
-            _ = r ^ 4 * normSq0S gN z 4 (metricRm04At gN z) :=
-              (scaled_sqrt_sq (normSq0S_nonneg _ _ _ _)).symm
-            _ = 1 := hz
-        have hup := pow_le_pow_left₀
-          (mul_nonneg (sq_nonneg r) (Real.sqrt_nonneg
-            (normSq0S gN z 4 (metricRm04At gN z)))) hscaled 2
-        rw [hsq] at hup
-        norm_num at hup
+        exact scaled_curvature_ne_one hKphi.le hMr hPhiCap
+          (normSq0S_nonneg _ _ _ _) hsqrt hz
       exact PreparedSpatialStepRetention.exists_spatialWitness_at_own_threshold W τ htop z hhigh
     have hnear : ∀ z ∈ riemannianClosedBallOf gT x r,
         r ^ 4 * normSq0S gT z 4 (metricRm04At gT z) ≤ (1 : ℝ) / 4 := by
@@ -310,26 +317,23 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       let zN := overlapCastPoint hstage z
       have hzN : HEq z zN := (overlapCastPoint_heq hstage z).symm
       have hmem := (closed_ball_iff hstage hmetric hpoint hzN).mp hz
-      rw [norm_eq hstage hmetric hzN]
-      exact hnearN zN hmem
+      exact (congrArg (fun q : ℝ => r ^ 4 * q) (norm_eq hstage hmetric hzN)).le.trans
+        (hnearN zN hmem)
     have hcontact (z : (H.stageAt T).Carrier)
         (hz : r ^ 4 * normSq0S gT z 4 (metricRm04At gT z) = 1) :
         ∃ V : SpatialCanonicalWitness gT C.epsilon C1bar C2bar z,
           V.capTubeHasNeckChart C.epsilon := by
       let zN := overlapCastPoint hstage z
       have hzN : HEq z zN := (overlapCastPoint_heq hstage z).symm
-      have heq : r ^ 4 * normSq0S gN zN 4 (metricRm04At gN zN) = 1 := by
-        rw [← norm_eq hstage hmetric hzN]
-        exact hz
+      have heq : r ^ 4 * normSq0S gN zN 4 (metricRm04At gN zN) = 1 :=
+        (congrArg (fun q : ℝ => r ^ 4 * q) (norm_eq hstage hmetric hzN)).symm.trans hz
       obtain ⟨V, hV⟩ := hcontactN zN heq
       obtain ⟨V', hV', _⟩ := overlap_spatialWitness_transport
         hstage.symm hmetric.symm hzN.symm V hV
       exact ⟨V', hV'⟩
     exact decrease (min_le_left _ _)
       (hlowVolume gT p x r ρ hr hρ hρr.le hx hseedScalar hseedVolume hnear hcontact)
-  · have hhighNative : M < metricScalarAt gN y := by
-      rw [← hscalar]
-      exact lt_of_not_ge hlow
+  · have hhighNative : M < metricScalarAt gN y := (lt_of_not_ge hlow).trans_eq hscalar
     obtain ⟨Vnative, hVnative⟩ :=
       PreparedSpatialStepRetention.exists_spatialWitness_at_own_threshold W τ htop y hhighNative
     obtain ⟨V, hV, _⟩ := overlap_spatialWitness_transport

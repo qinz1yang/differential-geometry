@@ -522,9 +522,7 @@ private theorem restorationNative_reversing
           (1 + (-1 * q.2.val 0) / 2) • (q.1.1 : ℂ)
         congr 1
         ring) t
-    apply LinearEquiv.ext
-    intro v
-    exact congrArg (fun L => L v) hd
+    exact LinearEquiv.ext (fun v => congrArg (fun L => L v) hd)
   have hr' : r.trans H.toLinearEquiv = B.trans A := by
     have hd := restorationCollar_derivative M φ h3 (Γ.collar 0) (Γ.source_eq 0) ι
       hι.contMDiff 1 (fun q hq => by
@@ -532,19 +530,29 @@ private theorem restorationNative_reversing
         change φ (ULift.up ((1 + q.2.val 0 / 2) • (q.1.1 : ℂ)), q.1.2) =
           φ (ULift.up ((1 + (1 * q.2.val 0) / 2) • (q.1.1 : ℂ)), q.1.2)
         rw [one_mul]) t
-    apply LinearEquiv.ext
-    intro v
-    change H (r v) = A (B v)
-    rw [← ContinuousLinearEquiv.coe_coe, hH]
-    exact congrArg (fun L => L v) hd
+    exact LinearEquiv.ext (fun v =>
+      (congrArg (fun L => L (r v)) hH).trans (congrArg (fun L => L v) hd))
   have hpoint : regularFibreRestorationFill M φ (solidCollar.{u} 1 p) = ι (Γ.collar 0 p) :=
     restorationFold_zero M φ K ι Γ hΓ O t
   change Orientation.map (Fin 3) l.symm (O.orientation (solidCollar.{u} 1 p)) =
     -Orientation.map (Fin 3) r.symm (K.orientation.orientation (Γ.collar 0 p))
-  rw [restorationOrientation_comp_inverse l F.toLinearEquiv _ _
-    (hFO (solidCollar.{u} 1 p)), restorationOrientation_comp_inverse r H.toLinearEquiv _ _ hHO,
-    hpoint, hl, hr', surgeryHalfSignedTangent_negative]
-  exact restorationSigned_inverse_negative B A (M.orientation.orientation (ι (Γ.collar 0 p)))
+  let o := M.orientation.orientation (ι (Γ.collar 0 p))
+  let pull (L : TangentSpace halfCollarModel p ≃ₗ[ℝ]
+      TangentSpace (𝓡 3) (ι (Γ.collar 0 p))) := Orientation.map (Fin 3) L.symm o
+  have hl' : l.trans F.toLinearEquiv = (B.trans surgerySignedNormalReflection).trans A :=
+    hl.trans (by rw [surgeryHalfSignedTangent_negative])
+  have hleft : Orientation.map (Fin 3) l.symm (O.orientation (solidCollar.{u} 1 p)) =
+      pull ((B.trans surgerySignedNormalReflection).trans A) :=
+    (restorationOrientation_comp_inverse l F.toLinearEquiv _ _
+      (hFO (solidCollar.{u} 1 p))).trans
+        ((congrArg (fun x => Orientation.map (Fin 3) (l.trans F.toLinearEquiv).symm
+          (M.orientation.orientation x)) hpoint).trans (congrArg pull hl'))
+  have hright : Orientation.map (Fin 3) r.symm
+      (K.orientation.orientation (Γ.collar 0 p)) = pull (B.trans A) :=
+    (restorationOrientation_comp_inverse r H.toLinearEquiv _ _ hHO).trans
+      (congrArg pull hr')
+  exact hleft.trans ((restorationSigned_inverse_negative B A o).trans
+    (congrArg (fun orientation => -orientation) hright.symm))
 
 set_option backward.isDefEq.respectTransparency false in
 omit h3 in

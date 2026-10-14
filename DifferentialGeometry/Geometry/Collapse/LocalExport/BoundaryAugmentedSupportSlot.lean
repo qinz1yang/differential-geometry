@@ -275,6 +275,33 @@ theorem ncard_augmented_zero_le_BCG8b (P : BoundaryCollarPacket W g K A w₀ ε)
   rintro k ⟨y, hyk, hyD⟩
   exact Set.disjoint_left.mp (hzero k) hyD hyk
 
+
+private theorem boundarySupportList_height_zero_BCG8b
+    (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
+    (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
+      Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
+        ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
+    {ρ : W.Carrier → ℝ} (hρ : ∀ x, 0 < ρ x) {Λ Δ β₁ : ℝ} (hΛ : 0 < Λ) (hΔ : 0 < Δ)
+    (hβ₁ : 0 < β₁)
+    (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
+    (hcol : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
+      ρ ((P.cusp.collar i).toFun q) ≤ β₁ ^ 3 / 2000)
+    (hΛΔ : 100 * Δ * Λ ≤ 1 / 1000000) (hreq : β₁ ^ 3 * (1000000 * Δ) < 1)
+    {ι : Type*} (c : ι → W.Carrier) (R : ι → ℝ)
+    (hsep : ∀ k (i : Fin P.cusp.count), Disjoint (riemannianBallOf g (c k) (R k))
+      ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
+    (C : ℝ) (hC : C ≤ 95 / 100 * (1000000 * Δ)) (p : W.Carrier) :
+    (P.boundarySupportList_BCG8b p (C * ρ p)).Subsingleton ∧
+      ∀ bb ∈ P.boundarySupportList_BCG8b p (C * ρ p),
+        ρ p < β₁ ^ 3 / 500 ∧
+        (∀ y ∈ riemannianBallOf g p (C * ρ p), 19 < P.height bb y ∧ P.height bb y < 91) ∧
+        ∀ k, Disjoint (riemannianBallOf g p (C * ρ p)) (riemannianBallOf g (c k) (R k)) := by
+  refine ⟨P.boundarySupportList_subsingleton_BCG8b hε hdisj hρ hΛ hΔ hβ₁ hlip hcol hΛΔ hreq hC p,
+    fun bb hbb => ?_⟩
+  have hmem := P.bcg03_mem_boundarySupportList_BCG8b hε hρ hΛ hΔ hβ₁ hlip hcol hΛΔ hreq hC c R
+    hsep hbb
+  exact ⟨hmem.1, fun y hy => (hmem.2.1 y hy).elim (fun _ hq => hq.2.2.2.2), hmem.2.2⟩
+
 end BoundaryCollarPacket
 
 /-! ## The instance at the three reference families of a boundary family -/
@@ -362,14 +389,12 @@ theorem LocalPacketsOnB.bcg03_boundary_support_lists_BCG8b (W : CompactCarrier.{
           Disjoint (riemannianBallOf g p.val (C * ρ p))
             (riemannianBallOf g z.val (F.zero.zero z hz).radius) := by
     intro C hC p
-    refine ⟨P.boundarySupportList_subsingleton_BCG8b hεB hdisj hρ hΛ hΔ0 hβ₁ hlip hcol hΛΔ hreq hC
-      p.val, fun bb hbb => ?_⟩
-    obtain ⟨h1, h2, h3⟩ := P.bcg03_mem_boundarySupportList_BCG8b hεB hρ hΛ hΔ0 hβ₁ hlip hcol hΛΔ
-      hreq hC (fun z : {z // z ∈ F.zero.centres} => z.1.val)
-      (fun z => (F.zero.zero z.1 z.2).radius) (fun z i => hsep z.1 z.2 i) hbb
-    refine ⟨h1, fun y hy => ?_, fun z hz => h3 ⟨z, hz⟩⟩
-    obtain ⟨q, -, -, -, -, hy1, hy2⟩ := h2 y hy
-    exact ⟨hy1, hy2⟩
+    have hlist := P.boundarySupportList_height_zero_BCG8b hεB hdisj hρ hΛ hΔ0 hβ₁ hlip hcol
+      hΛΔ hreq (fun z : {z // z ∈ F.zero.centres} => z.1.val)
+      (fun z => (F.zero.zero z.1 z.2).radius) (fun z i => hsep z.1 z.2 i) C hC p.val
+    refine ⟨hlist.1, fun bb hbb => ?_⟩
+    have hmem := hlist.2 bb hbb
+    exact ⟨hmem.1, hmem.2.1, fun z hz => hmem.2.2 ⟨z, hz⟩⟩
   refine ⟨fun j _ => key 10 (by linarith only [hΔ]) j,
     fun j _ => key (20 * Δ) (by linarith only [hΔ]) j,
     fun j _ => key (950000 * Δ) (by linarith only [hΔ]) j⟩

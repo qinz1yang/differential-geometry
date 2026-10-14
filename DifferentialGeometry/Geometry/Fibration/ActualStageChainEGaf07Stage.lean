@@ -140,13 +140,13 @@ theorem gaf07_slim_submersion_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c
     rw [sub_self, zero_smul, zero_add, one_smul]
   obtain ⟨hpi, hη, -⟩ := C.gaf06_slim_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩
     (by rw [h1]; exact hm) (by rw [h1]; exact hr.le)
-  refine ⟨⟨hpi, by nlinarith⟩, ?_⟩
+  refine ⟨⟨hpi, by nlinarith only [hη, hΔ1]⟩, ?_⟩
   obtain ⟨H, hH, hder⟩ := C.gaf07_slim_derivative_GAFC
   have hyd : dist p i.1 < 91 / 100 * (10 ^ 6 * Δ) * ρ i.1 :=
-    cc.dist_lt_of_abs_coord_le_ZERO (hball ▸ hpi) (by nlinarith [abs_nonneg (cc.coord p)])
+    cc.dist_lt_of_abs_coord_le_ZERO (hball ▸ hpi) (by nlinarith only [hη, abs_nonneg (cc.coord p)])
   obtain ⟨w, hw1, hw⟩ := cc.derivative_GAFC hyd
   set d : ℝ := mvfderiv 𝓘(ℝ, E3) cc.coord p w with hd
-  have hd0 : 0 < d := by linarith
+  have hd0 : 0 < d := by linarith only [hw]
   refine surjective_of_right_inverse_perturbation_nu_GAFC
     (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) cc.coord p)
     (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (C.gaf07SlimCoord_GAFC i) p)
@@ -166,14 +166,14 @@ theorem gaf07_slim_submersion_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c
       Real.sqrt_sq_eq_abs, abs_mul, abs_of_pos (inv_pos.mpr hd0), Real.norm_eq_abs]
     have h43 : d⁻¹ ≤ 4 / 3 := by
       rw [inv_le_comm₀ hd0 (by norm_num)]
-      linarith
+      linarith only [hw]
     calc |t| * d⁻¹ ≤ |t| * (4 / 3) := mul_le_mul_of_nonneg_left h43 (abs_nonneg t)
       _ = 4 / 3 * |t| := by ring
   · rw [Real.norm_eq_abs]
-    refine (hder i p hpi (by nlinarith) v).trans ?_
+    refine (hder i p hpi (by nlinarith only [hη, hΔ1]) v).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.sqrt_nonneg _)
   · have : max H 0 < 1 / 1000 := max_lt (hH.trans hc) (by norm_num)
-    linarith
+    linarith only [this]
 
 end Gaf02Chain
 

@@ -359,6 +359,52 @@ theorem Gaf02Chain.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     exact C.zsp01_stage_step_GAF8 2 i hZB hp _ _ h2 fun hψ => tube.2.2 (subset_tsupport _ hψ)
   exact ⟨h1, h2, h3⟩
 
+private theorem zsp01_stage_constants_GAF8z
+    {Ξ₀ Ξ₁ Ξ₂ S₀ S₁ S₂ c₀ c₁ c₂ : ℝ}
+    (hΞ₀ : 0 < Ξ₀) (hΞ₁ : 0 < Ξ₁) (hΞ₂ : 0 < Ξ₂)
+    (hS₀ : 0 < S₀) (hS₁ : 0 < S₁) (hS₂ : 0 < S₂)
+    (hv₁ : 5 / 3 * Ξ₀ * S₀ < c₀)
+    (hv₂ : c₀ + (5 / 3 * Ξ₁ * S₁ + (1 + Ξ₁) * c₀) < c₁)
+    (hv₃ : c₁ + (5 / 3 * Ξ₂ * S₂ + (1 + Ξ₂) * c₁) < c₂) :
+    0 < c₀ ∧ c₀ < c₁ ∧ c₁ < c₂ := by
+  have hc₀ : 0 < c₀ := (mul_pos (mul_pos (by norm_num) hΞ₀) hS₀).trans hv₁
+  have hc₁ : c₀ < c₁ :=
+    (le_add_of_nonneg_right (by positivity)).trans_lt hv₂
+  have hc₁pos : 0 < c₁ := hc₀.trans hc₁
+  have hc₂ : c₁ < c₂ :=
+    (le_add_of_nonneg_right (by positivity)).trans_lt hv₃
+  exact ⟨hc₀, hc₁, hc₂⟩
+
+private theorem zsp01_displacement_estimate_GAF8z
+    {B : Type*} [NormedAddCommGroup B] {u v : B} {n r cf cmax : ℝ}
+    (R T : ℝ) (hr : 0 < r) (hδ : 0 < 200 * cmax / T * R)
+    (hcf : cf ≤ cmax) (hcoord : ‖u - v‖ ≤ n) (hn : 0 ≤ n)
+    (herr : n < cf * r) (hZI : 200 * R / T < r → u = 0 ∧ v = 0) :
+    ‖u - v‖ < 200 * cmax / T * R := by
+  by_cases hp : 200 * R / T < r
+  · obtain ⟨hu, hv⟩ := hZI hp
+    rw [hu, hv, sub_zero, norm_zero]
+    exact hδ
+  · have hrle : r ≤ 200 * R / T := not_lt.mp hp
+    have hcf0 : 0 ≤ cf :=
+      nonneg_of_mul_nonneg_right ((hn.trans herr.le).trans_eq (mul_comm cf r)) hr
+    have hmul : cf * r ≤ cmax * (200 * R / T) :=
+      mul_le_mul hcf hrle hr.le (hcf0.trans hcf)
+    have heq : cmax * (200 * R / T) = 200 * cmax / T * R := by ring
+    exact (hcoord.trans_lt herr).trans_le (hmul.trans_eq heq)
+
+private theorem zsp01_segment_estimate_GAF8z
+    {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
+    (u v : B) {d a b : ℝ} (hv : ‖v - u‖ < d)
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
+    ‖a • u + b • v - u‖ < d := by
+  have hsub : a • u + b • v - u = b • (v - u) := by
+    rw [smul_sub, show a = 1 - b by linarith only [hab], sub_smul, one_smul]
+    abel
+  rw [hsub, norm_smul, Real.norm_eq_abs, abs_of_nonneg hb]
+  have hb1 : b ≤ 1 := by linarith only [ha, hab]
+  exact (mul_le_of_le_one_left (norm_nonneg _) hb1).trans_lt hv
+
 /-- **ZSP01 (ZE)** (given `hZB`): with `δ₀ = 200c₃/T`, `‖J_i(f(p) − 𝓔⁰(p))‖ < δ₀R_i` for
 `f = g₁, g₂, E` and
 for every point of the segment `[𝓔⁰ p, E p]`, at EVERY `p` (no global bound on `ρ/R_i`). -/
@@ -399,82 +445,41 @@ theorem Gaf02Chain.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily
               P.zero)‖ < 200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp
                   i.2)).radius := by
+  let j : CGPTag P.toLocalChartFamily P.zero := .inr (.inr (.inr (.inl i)))
+  let R : ℝ := (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius
+  let E₀ := cgpGlobalMap P.toLocalChartFamily P.zero
+  let d : ℝ := 200 * c 2 / T * R
+  change ‖C.g₁ p j - E₀ p j‖ < d ∧ ‖C.g₂ p j - E₀ p j‖ < d ∧
+    ‖C.E p j - E₀ p j‖ < d ∧
+    ∀ z ∈ segment ℝ (E₀ p) (C.E p), ‖z j - E₀ p j‖ < d
   obtain ⟨-, hΔ, -, -, -, -, he, hT, -, -, -, -, hεr⟩ := C.std
   obtain ⟨hnum, hv₁, -, -, -, -, hv₂, -, -, -, -, hv₃, -, -⟩ := C.numbers
   obtain ⟨hΞ₀, hS₀, -, -⟩ := hnum 0
   obtain ⟨hΞ₁, hS₁, -, -⟩ := hnum 1
   obtain ⟨hΞ₂, hS₂, -, -⟩ := hnum 2
   have hT0 : 0 < T := by linarith only [hT, hΔ]
-  have hR := (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius_pos
-  have hc0 : 0 < c 0 := lt_of_le_of_lt (by positivity) hv₁
-  have hc1 : c 0 < c 1 := by
-    have : 0 ≤ 5 / 3 * Ξ 1 * S 1 + (1 + Ξ 1) * c 0 := by positivity
-    linarith only [this, hv₂]
-  have hc2 : c 1 < c 2 := by
-    have : 0 ≤ 5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1 := by
-      have : 0 ≤ c 1 := by linarith only [hc0, hc1]
-      positivity
-    linarith only [this, hv₃]
-  have hδ : 0 < 200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius := by
-    have : 0 < c 2 := by linarith only [hc0, hc1, hc2]
-    positivity
+  have hR : 0 < R := (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius_pos
+  obtain ⟨hc0, hc1, hc2⟩ := zsp01_stage_constants_GAF8z
+    hΞ₀ hΞ₁ hΞ₂ hS₀ hS₁ hS₂ hv₁ hv₂ hv₃
+  have hδ : 0 < d := mul_pos (div_pos (mul_pos (by norm_num) (hc0.trans (hc1.trans hc2))) hT0) hR
   obtain ⟨-, -, -, k4, k5, k6, -⟩ := C.core_analytic
   have hbound : ∀ (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) (cf : ℝ),
-      cf ≤ c 2 →
-      (∀ q, ‖f q - cgpGlobalMap P.toLocalChartFamily P.zero q‖ < cf * ρ q) →
-      (200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p → f p (.inr
-          (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0) →
-      ‖f p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) - cgpGlobalMap
-          P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily
-              P.zero)‖ < 200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp
-                  i.2)).radius := by
+      cf ≤ c 2 → (∀ q, ‖f q - E₀ q‖ < cf * ρ q) →
+      (200 * R / T < ρ p → f p j = 0) → ‖f p j - E₀ p j‖ < d := by
     intro f cf hcf herr hZI
-    by_cases hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p
-    · have h0 : cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag
-        P.toLocalChartFamily P.zero) = 0 :=
-        zsp01_original_zero_block_ZI P.toLocalChartPacketsR hT0 (by linarith only [he])
-          (by linarith only [hεr.1]) i hp
-      rw [hZI hp, h0, sub_zero, norm_zero]
-      exact hδ
-    · replace hp := not_lt.mp hp
-      have h1 : ‖f p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) -
-          cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag
-              P.toLocalChartFamily P.zero)‖ ≤ ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ :=
-                  by
-        rw [← PiLp.sub_apply]
-        exact PiLp.norm_apply_le _ _
-      have h2 := herr p
-      have hcf0 : 0 ≤ cf :=
-        nonneg_of_mul_nonneg_right
-          (((norm_nonneg _).trans h2.le).trans_eq (mul_comm cf (ρ p))) (hρ p)
-      have h3 : cf * ρ p ≤ c 2 * (200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp
-          i.2)).radius / T) :=
-        mul_le_mul hcf hp (hρ p).le (hcf0.trans hcf)
-      have h4 : c 2 * (200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T) =
-          200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius := by ring
-      exact (h1.trans_lt h2).trans_le (h3.trans_eq h4)
+    have hcoord : ‖f p j - E₀ p j‖ ≤ ‖f p - E₀ p‖ := by
+      rw [← PiLp.sub_apply]
+      exact PiLp.norm_apply_le _ _
+    exact zsp01_displacement_estimate_GAF8z R T (hρ p) hδ hcf hcoord
+      (norm_nonneg _) (herr p) fun hp =>
+        ⟨hZI hp, zsp01_original_zero_block_ZI P.toLocalChartPacketsR hT0
+          (by linarith only [he]) (by linarith only [hεr.1]) i hp⟩
   have hZI := fun hp => C.zsp01_ZI_GAF8 i hZB (p := p) hp
   have hE := hbound C.E (c 2) le_rfl k6 fun hp => (hZI hp).2.2
-  refine ⟨hbound C.g₁ (c 0) (by linarith only [hc1, hc2]) k4 fun hp => (hZI hp).1,
+  refine ⟨hbound C.g₁ (c 0) (hc1.trans hc2).le k4 fun hp => (hZI hp).1,
     hbound C.g₂ (c 1) hc2.le k5 fun hp => (hZI hp).2.1, hE, fun z hz => ?_⟩
   obtain ⟨a', b', ha', hb', hab, rfl⟩ := hz
-  have hsub : (a' • cgpGlobalMap P.toLocalChartFamily P.zero p + b' • C.E p) (.inr (.inr (.inr
-      (.inl i))) : CGPTag P.toLocalChartFamily P.zero) - cgpGlobalMap P.toLocalChartFamily P.zero p
-          (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) =
-      b' • (C.E p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) - cgpGlobalMap
-          P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily
-              P.zero)) := by
-    rw [PiLp.add_apply, PiLp.smul_apply, PiLp.smul_apply, smul_sub,
-      show a' = 1 - b' by linarith only [hab], sub_smul, one_smul]
-    abel
-  rw [hsub, norm_smul, Real.norm_eq_abs, abs_of_nonneg hb']
-  have hb1 : b' ≤ 1 := by linarith only [ha', hab]
-  calc b' * ‖C.E p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) -
-      cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag
-          P.toLocalChartFamily P.zero)‖ ≤ ‖C.E p (.inr (.inr (.inr (.inl i))) : CGPTag
-              P.toLocalChartFamily P.zero) - cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr
-                  (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero)‖ :=
-        mul_le_of_le_one_left (norm_nonneg _) hb1
-    _ < 200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius := hE
+  rw [PiLp.add_apply, PiLp.smul_apply, PiLp.smul_apply]
+  exact zsp01_segment_estimate_GAF8z (E₀ p j) (C.E p j) hE ha' hb' hab
 
 end DifferentialGeometry.Geometry.Collapse

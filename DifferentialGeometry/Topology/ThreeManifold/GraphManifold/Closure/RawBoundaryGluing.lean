@@ -284,12 +284,21 @@ theorem exists_rawBoundaryTorusPresentation
       (Function.const (Fin n) (rawBoundaryRightIndex C D hC hD))
       (rawBoundaryRemaining_owned C D hC hD E2))
   refine ⟨N, rfl, rawBoundaryQuotient_connected C D hC hD E1 E2 f hrev, T, δ, hδ, hδ1,
-    rfl, rfl, rfl,
-    rfl, rfl, rfl, rfl, fun j => rfl, fun j => ⟨rfl, rfl⟩, fun i => rfl,
+    rfl, rfl, rfl, ?_⟩
+  refine ⟨rfl, rfl, rfl, rfl, ?_, ?_, ?_, ?_⟩
+  · intro j
+    rfl
+  · intro j
+    exact ⟨rfl, rfl⟩
+  · intro i
+    rfl
+  refine ⟨
     rawBoundaryLeftDiffeomorph C D hC hD, rawBoundaryRightDiffeomorph C D hC hD,
-    rawBoundaryLeftDiffeomorph_positive C D hC hD,
-    rawBoundaryRightDiffeomorph_positive C D hC hD, Homeomorph.refl P.QuotientSpace,
-    fun x => rfl, ?_⟩
+    ?_, ?_, Homeomorph.refl P.QuotientSpace, ?_, ?_⟩
+  · exact rawBoundaryLeftDiffeomorph_positive C D hC hD
+  · exact rawBoundaryRightDiffeomorph_positive C D hC hD
+  · intro x
+    rfl
   intro i p hp
   have h := T.marked_collar i p hp
   change P.quotientMap ((E.shrink hδ hδ1).collar i p) = T.external.collar i p at h

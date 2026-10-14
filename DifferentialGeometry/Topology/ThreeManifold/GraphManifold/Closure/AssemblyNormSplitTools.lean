@@ -61,18 +61,12 @@ variable {E F H H' S M : Type*}
   [TopologicalSpace S] [ChartedSpace H S] [IsManifold I ∞ S]
   [TopologicalSpace M] [ChartedSpace H' M] [IsManifold J ∞ M]
 
-/-- **Inverse function theorem between interior points** (both models may have boundary): a map
-smooth on an open neighbourhood of an interior point, with bijective differential there and an
-interior image point, is a local diffeomorphism there. -/
-theorem isLocalDiffeomorphAt_of_interior_bijective_on {f : S → M} {U : Set S} (hU : IsOpen U)
-    (hf : ContMDiffOn I J ∞ f U) {x : S} (hxU : x ∈ U)
-    (hx : I.IsInteriorPoint x) (hfx : J.IsInteriorPoint (f x))
+private theorem isLocalDiffeomorphAt_of_bijective_in_charts {f : S → M} {U : Set S}
+    (hU : IsOpen U) (hf : ContMDiffOn I J ∞ f U) {x : S} (hxU : x ∈ U)
+    (cS : PartialDiffeomorph I 𝓘(ℝ, E) S E ∞)
+    (cM : PartialDiffeomorph J 𝓘(ℝ, F) M F ∞)
+    (hxS : x ∈ cS.source) (hxM : f x ∈ cM.source)
     (hbij : Bijective (mfderiv I J f x)) : IsLocalDiffeomorphAt I J ∞ f x := by
-  let cS := DifferentialGeometry.Manifold.interiorChart I ∞ x
-  let cM := DifferentialGeometry.Manifold.interiorChart J ∞ (f x)
-  have hxS : x ∈ cS.source := (DifferentialGeometry.Manifold.mem_interiorChart_source_iff I ∞ x).mpr hx
-  have hxM : f x ∈ cM.source :=
-    (DifferentialGeometry.Manifold.mem_interiorChart_source_iff J ∞ (f x)).mpr hfx
   have hxx : cS.symm (cS x) = x := cS.left_inv hxS
   have hfat : ContMDiffAt I J ∞ f x := hf.contMDiffAt (hU.mem_nhds hxU)
   let G : E → F := cM ∘ f ∘ cS.symm
@@ -132,6 +126,20 @@ theorem isLocalDiffeomorphAt_of_interior_bijective_on {f : S → M} {U : Set S} 
   change f y = cM.toPartialEquiv.symm (cM.toPartialEquiv (f (cS.toPartialEquiv.symm
     (cS.toPartialEquiv y))))
   rw [ey, eM]
+
+/-- **Inverse function theorem between interior points** (both models may have boundary): a map
+smooth on an open neighbourhood of an interior point, with bijective differential there and an
+interior image point, is a local diffeomorphism there. -/
+theorem isLocalDiffeomorphAt_of_interior_bijective_on {f : S → M} {U : Set S} (hU : IsOpen U)
+    (hf : ContMDiffOn I J ∞ f U) {x : S} (hxU : x ∈ U)
+    (hx : I.IsInteriorPoint x) (hfx : J.IsInteriorPoint (f x))
+    (hbij : Bijective (mfderiv I J f x)) : IsLocalDiffeomorphAt I J ∞ f x := by
+  let cS := DifferentialGeometry.Manifold.interiorChart I ∞ x
+  let cM := DifferentialGeometry.Manifold.interiorChart J ∞ (f x)
+  have hxS : x ∈ cS.source := (DifferentialGeometry.Manifold.mem_interiorChart_source_iff I ∞ x).mpr hx
+  have hxM : f x ∈ cM.source :=
+    (DifferentialGeometry.Manifold.mem_interiorChart_source_iff J ∞ (f x)).mpr hfx
+  exact isLocalDiffeomorphAt_of_bijective_in_charts hU hf hxU cS cM hxS hxM hbij
 
 end IFT
 

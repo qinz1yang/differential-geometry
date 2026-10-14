@@ -179,48 +179,22 @@ theorem exists_regional_edgeFamily_BDRY4 {βc γc : ℝ} (hβc : 0 < βc) (hβγ
     rw [hΛc]
     nlinarith only [hΛΔ]
   -- ONE smoothing with the edge charts and the coarse-border composite
-  obtain ⟨F, hF0, hFL, hF⟩ : ∃ F : X → ℝ, (∀ x, 0 ≤ F x) ∧
-      LipschitzWith (Real.toNNReal (1 + ε)) F ∧
-      ∀ p ∈ Je, (∀ x, |F x - infDist x (closure {y | @isEdgePoint.{0, 0} X
-        (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρpos y))) y Δ b' s'})| < μ * (Δ * ρ p)) ∧
-      (let A : Set X := closure
-        {y | @isEdgePoint.{0, 0} X (mX.rescale (ρ y)⁻¹ (inv_pos.mpr (hρpos y))) y Δ b' s'}
-      let hMc : CompleteSpace X := ‹CompleteSpace X›
-      letI := mX.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-      letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-      letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-      letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-        radialScaledManifold (m := mX) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-      letI : CompleteSpace X :=
-        (mX.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).mpr hMc
-      let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
-        scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g
-      have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-      ∃ c : EdgeChart gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
-        c.center = p ∧
-        (c.Qn p = 0 ∧
-          (∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
-            (|dist (c.Qn x) (c.Qn y) - dist x y| ≤ τ * Δ)) ∧
-          (∀ x ∈ ball p (200 * Δ), 0 ≤ (c.Qn x).snd) ∧
-          (∀ z : WithLp 2 (ℝ × ℝ), (|z.fst| ≤ 100 * Δ) → z.snd ∈ Icc 0 (100 * Δ) →
-            ∃ x ∈ ball p (200 * Δ), dist (c.Qn x) z ≤ τ * Δ) ∧
-          (∀ a ∈ A ∩ ball p (190 * Δ), (c.Qn a).snd ≤ τ * Δ) ∧
-          (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball p (190 * Δ),
-            dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ))) := by
-    rcases Je.eq_empty_or_nonempty with hJe | hJne
-    · refine ⟨fun _ => 0, fun _ => le_rfl, (LipschitzWith.const (0 : ℝ)).weaken bot_le,
+  have hsmooth :=
+    if hJne : Je.Nonempty then
+      hE E3 E3 𝓘(ℝ, E3) X g hEnorm ρ hρpos hJefin.toFinset
+        (by rw [Set.Finite.toFinset_nonempty]; exact hJne)
+        (fun p hp => hJeS p (hJefin.mem_toFinset.mp hp))
+        (fun p hp => hsecκ p (hJeU p (hJefin.mem_toFinset.mp hp)))
+        (fun p hp => hsecb p (hJeU p (hJefin.mem_toFinset.mp hp))) hρlip hρsm
+    else by
+      refine ⟨fun _ => 0, fun _ => le_rfl, (LipschitzWith.const (0 : ℝ)).weaken bot_le,
         fun p hp => ?_⟩
-      rw [hJe] at hp
-      exact absurd hp (notMem_empty p)
-    obtain ⟨F, hF0, hFL, hFc⟩ := hE E3 E3 𝓘(ℝ, E3) X g hEnorm ρ hρpos hJefin.toFinset
-      (by rw [Set.Finite.toFinset_nonempty]; exact hJne)
-      (fun p hp => hJeS p (hJefin.mem_toFinset.mp hp))
-      (fun p hp => hsecκ p (hJeU p (hJefin.mem_toFinset.mp hp)))
-      (fun p hp => hsecb p (hJeU p (hJefin.mem_toFinset.mp hp))) hρlip hρsm
-    exact ⟨F, hF0, hFL, fun p hp => hFc p (hJefin.mem_toFinset.mpr hp)⟩
+      exact (hJne ⟨p, hJefin.mem_toFinset.mp hp⟩).elim
+  obtain ⟨F, hF0, hFL, hFc⟩ := hsmooth
+  have hF := fun p (hp : p ∈ Je) => hFc p (hJefin.mem_toFinset.mpr hp)
   have hecent := fun j (hj : j ∈ Je) => (hF j hj).2
-  choose ec hec using hecent
+  let ec := fun j (hj : j ∈ Je) => Classical.choose (hecent j hj)
+  have hec := fun j (hj : j ∈ Je) => Classical.choose_spec (hecent j hj)
   exact ⟨{ centres := Je
            finite_centres := hJefin
            centres_subset := hJeU

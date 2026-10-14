@@ -374,11 +374,15 @@ private def fibreExcisionCollarTarget : Set (fibreExcisionSet φ) :=
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [CompactSpace M] in
 private theorem fibreExcisionCollarTarget_nonneg {x : fibreExcisionSet φ}
     (hx : x ∈ fibreExcisionCollarTarget φ) : 0 ≤ ((fibreExcisionSigned φ).symm x.val).2 := by
-  apply (fibreExcisionSigned_mem_iff φ hφ
-    ((fibreExcisionSigned φ).map_target hx.1)).mp
-  have he : fibreExcisionSigned φ ((fibreExcisionSigned φ).symm x.val) = x.val :=
-    (fibreExcisionSigned φ).right_inv hx.1
-  exact he.symm ▸ x.2
+  have hmem : fibreExcisionSigned φ ((fibreExcisionSigned φ).symm x.val) ∈
+      fibreExcisionSet φ :=
+    Eq.mpr
+      (congrArg (fun y : M => y ∈ fibreExcisionSet φ)
+        ((fibreExcisionSigned φ).right_inv hx.1))
+      x.2
+  exact (fibreExcisionSigned_mem_iff φ hφ
+    (p := (fibreExcisionSigned φ).symm x.val)
+    ((fibreExcisionSigned φ).map_target hx.1)).mp hmem
 
 private def fibreExcisionCollarInv (x : fibreExcisionSet φ) : Torus × EuclideanHalfSpace 1 :=
   (((fibreExcisionSigned φ).symm x.val).1,
