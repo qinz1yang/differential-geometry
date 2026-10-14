@@ -357,11 +357,7 @@ theorem slimBase_chart_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c
   obtain ⟨h1, h2⟩ := open_piece_of_chart_BAS _ _ (ρ j.1) (10 ^ 5 * Δ) ψ (C.finalBase_BAS 2) _ hopen
     hψ.continuousOn (fun b hb => (hin b hb).1) hout
   refine ⟨ψ, hψ, fun b hb => (hin b hb).2, h1, ?_⟩
-  rw [← h2, slimBase_BAS]
-  ext y
-  simp only [mem_inter_iff]
-  exact ⟨fun h => ⟨⟨h.1.1, h.2⟩, h.1.2⟩,
-    fun h => ⟨⟨h.1.1, h.2⟩, h.1.2⟩⟩
+  exact (Set.inter_right_comm _ _ _).trans h2
 
 /-- **No merging at every stage** (CGP08): `Θ_st` is injective on the marked base `V_st⁰`. -/
 theorem theta_injOn_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)

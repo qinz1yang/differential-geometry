@@ -209,13 +209,13 @@ theorem eventually_nonempty_boundaryPacketsBFRZ_BFZD
   refine k5.2.elim fun bc₀ k6 => ?_
   refine ⟨τ₀, k5.1, bc₀, k6.1, fun σc ε μ τ hσc hσcσ₀ _ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s'
     hs hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  have hb'pos : 0 < b' := by have := hs.trans hsb'; linarith
+  have hb'pos : 0 < b' := by have := hs.trans hsb'; linarith only [this]
   refine (k6.2 σc ε μ τ hσc hσcσ₀ hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b' s' hs hssmall hsb' hss'
     hb'd hs'd hb'e hs'e).elim fun a₀ k7 => ?_
   refine k7.elim fun b₁ k8 => ?_
   refine ⟨a₀, b₁, k8.1, k8.2.1,
     fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
-  have hΔΛ : 600 * Δ * Λ ≤ 1 := by linarith [mul_pos hΔpos hΛ]
+  have hΔΛ : 600 * Δ * Λ ≤ 1 := by linarith only [hΛΔ]
   refine (k8.2.2 σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8).elim fun w₀ k9 => ?_
   have hvol4 : 0 < euclideanThreeUnitBallVolume / 4 := by
     unfold euclideanThreeUnitBallVolume; positivity
@@ -231,8 +231,7 @@ theorem eventually_nonempty_boundaryPacketsBFRZ_BFZD
   refine (k9.2 w hw (hww.trans_le (min_le_left _ _))).elim fun bd₀ k10 => ?_
   refine ⟨bd₀, k10.1, fun b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs => ?_⟩
   have hb100 : b < 1 / 100 := by
-    have h1 : s / 100000 < 1 / 100 := by linarith
-    linarith
+    linarith only [hbs, hssmall]
   refine (k10.2 b hb hbs hbc hbb₁ hsource hbd σs vs hσs hσs1 hvs).elim fun b₀ k11 => ?_
   refine ⟨min b₀ (bD b), lt_min k11.1 (d1.1 b hb hb100),
     fun β hβ2 hβ1 hβ1b' hβ11 hβ3 ζ cap hβζ hζone hcap => ?_⟩
@@ -261,10 +260,11 @@ theorem eventually_nonempty_boundaryPacketsBFRZ_BFZD
   -- `Lmax` after `V`: `V` comes from the zero producer alone; the chart binding takes `Lmax` now
   refine ⟨V, v1.1, δ, v2.1, v2.2.1, fun Lmax _ => ?_⟩
   have hΔ100 : 100 ≤ Δ := by
-    have h100 : 10000 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
+    have h100 : 10000 < 100 / β₂ :=
+      (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
   have hinv : 1 / (1000000 * Δ) ≤ 1 / 100000000 :=
-    one_div_le_one_div_of_le (by norm_num) (by linarith)
+    one_div_le_one_div_of_le (by norm_num) (by linarith only [hΔ100])
   refine (k11.2 β hβ2 hβ1 hβ1b hβ3 Lmax).elim fun L₀ l1 => ?_
   have hbind := l1.2
   have hV0 : 0 ≤ V := hT.le.trans v1.1

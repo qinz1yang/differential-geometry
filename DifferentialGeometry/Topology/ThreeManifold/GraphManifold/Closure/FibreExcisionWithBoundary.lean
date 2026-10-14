@@ -713,12 +713,21 @@ private theorem annulusImmersion_half
       (PlaneLift.{u} × Circle) N ∞) (x : productSet.{u} 2) (hx : x.val ∈ D.source) :
     IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 3) (𝓡∂ 3) ∞ (D ∘ Subtype.val) x := by
   let A := productAtlas.{u} 2
-  let a := A.ambientChart x
+  have hxb : x ∈ (A.chart x).source := A.mem_source x
+  have hbmax : A.chart x ∈ IsManifold.maximalAtlas (𝓡∂ 3) ∞ (productSet.{u} 2) :=
+    IsManifold.chart_mem_maximalAtlas x
+  have hbs (y : productSet.{u} 2) (hy : y ∈ (A.chart x).source) :
+      y.val ∈ (A.ambientChart x).source := hy
+  have hba (y : productSet.{u} 2) (hy : y ∈ (A.chart x).source) :
+      (A.chart x y).val = A.ambientChart x y.val :=
+    OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ hy
+  generalize ha : A.ambientChart x = a at hbs hba
+  generalize hb : A.chart x = b at hxb hbmax hbs hba
   let v : BoundedE3 := WithLp.toLp 2 (fun i => if i = 1 then 1 - a x.val 1 else 0)
   have hv : v 0 = 0 := by simp [v]
   let d : EuclideanHalfSpace 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ EuclideanHalfSpace 3 :=
     EuclideanHalfSpace.tangentialShiftDiffeomorph 2 v hv
-  let α₀ := (A.chart x).trans d.toHomeomorph.toOpenPartialHomeomorph
+  let α₀ := b.trans d.toHomeomorph.toOpenPartialHomeomorph
   let s : Set (productSet.{u} 2) := (α₀.source ∩
     α₀ ⁻¹' {y : EuclideanHalfSpace 3 | 0 < y.val 1}) ∩ Subtype.val ⁻¹' D.source
   have hs : IsOpen s := (α₀.isOpen_inter_preimage
@@ -734,31 +743,27 @@ private theorem annulusImmersion_half
     rw [OpenPartialHomeomorph.restr_source' α₀ s hs, inter_eq_right]
     exact fun y hy => hy.1.1
   have hxs : x ∈ s := by
-    refine ⟨⟨⟨A.mem_source x, mem_univ _⟩, ?_⟩, hx⟩
-    change 0 < (A.chart x x).val 1 + v 1
-    rw [show (A.chart x x).val = a x.val from
-      OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ (A.mem_source x)]
+    refine ⟨⟨⟨hxb, mem_univ _⟩, ?_⟩, hx⟩
+    change 0 < (b x).val 1 + v 1
+    rw [hba x hxb]
     change 0 < a x.val 1 + (1 - a x.val 1)
     linarith
   have hαmax : α ∈ IsManifold.maximalAtlas (𝓡∂ 3) ∞ (productSet.{u} 2) := by
     apply restr_mem_maximalAtlas (contDiffGroupoid ∞ (𝓡∂ 3)) ?_ hs
     apply α₀.mem_maximalAtlas_of_contMDiffOn
-    · change ContMDiffOn (𝓡∂ 3) (𝓡∂ 3) ∞ (d ∘ A.chart x) α₀.source
+    · change ContMDiffOn (𝓡∂ 3) (𝓡∂ 3) ∞ (d ∘ b) α₀.source
       exact d.contMDiff.comp_contMDiffOn
-        ((contMDiffOn_of_mem_maximalAtlas
-          (IsManifold.chart_mem_maximalAtlas x)).mono (fun y hy => hy.1))
-    · change ContMDiffOn (𝓡∂ 3) (𝓡∂ 3) ∞ ((A.chart x).symm ∘ d.symm) α₀.target
-      exact (contMDiffOn_symm_of_mem_maximalAtlas
-        (IsManifold.chart_mem_maximalAtlas x)).comp d.symm.contMDiff.contMDiffOn
+        ((contMDiffOn_of_mem_maximalAtlas hbmax).mono (fun y hy => hy.1))
+    · change ContMDiffOn (𝓡∂ 3) (𝓡∂ 3) ∞ (b.symm ∘ d.symm) α₀.target
+      exact (contMDiffOn_symm_of_mem_maximalAtlas hbmax).comp d.symm.contMDiff.contMDiffOn
         (fun y hy => hy.2)
   have hcmax : c.toOpenPartialHomeomorph ∈ IsManifold.maximalAtlas (𝓡∂ 3) ∞ N :=
     c.toOpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
       c.contMDiffOn_toFun c.contMDiffOn_invFun
   have ha (y : productSet.{u} 2) (hy : y ∈ s) :
       (α₀ y).val = a y.val + v := by
-    change (A.chart x y).val + v = a y.val + v
-    exact congrArg (fun w : BoundedE3 => w + v)
-      (OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ hy.1.1.1)
+    change (b y).val + v = a y.val + v
+    exact congrArg (fun w : BoundedE3 => w + v) (hba y hy.1.1.1)
   have hc (y : productSet.{u} 2) (hy : y ∈ s) : D y.val ∈ c.source := by
     change (((D y.val ∈ D.target ∧ D.symm (D y.val) ∈ a.source) ∧
       a (D.symm (D y.val)) ∈ univ) ∧
@@ -768,7 +773,7 @@ private theorem annulusImmersion_half
     have hleft : D.symm.toPartialEquiv (D.toPartialEquiv y.val) = y.val :=
       D.toPartialEquiv.left_inv hy.2
     rw [hleft]
-    refine ⟨⟨⟨⟨D.map_source hy.2, hy.1.1.1⟩, mem_univ _⟩, mem_univ _⟩, ?_⟩
+    refine ⟨⟨⟨⟨D.map_source hy.2, hbs y hy.1.1.1⟩, mem_univ _⟩, mem_univ _⟩, ?_⟩
     apply (halfSpaceThreeInteriorChart_mem_source 0 _).mpr
     change 0 < boundedSwap (a y.val + v) 0
     rw [boundedSwap_zero, ← ha y hy]

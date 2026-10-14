@@ -389,7 +389,7 @@ theorem edge_stage_finish_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
     (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (norm_edgeAxis_le_BAS j) hm
     (R.eps_lt_margin_BAS 1).2).elim fun Tm hT => ?_
   have hm0 : 0 < 1 / (2 * gafGraphOmega_BAS) - Ξ 1 / 3 := by
-    linarith [(R.eps_lt_margin_BAS 1).2]
+    linarith only [(R.eps_lt_margin_BAS 1).2]
   have hcof' := coframe_smul_BAS (axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     hρj _ hT.2.2
   have hdim1 : Module.finrank ℝ (C.plane 1 ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (cgpGlobalMap P.toLocalChartFamily P.zero p))) = Module.finrank ℝ ℝ :=
@@ -405,12 +405,13 @@ theorem edge_stage_finish_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S e
       TangentSpace 𝓘(ℝ, E3) p →L[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :
         TangentSpace 𝓘(ℝ, E3) p →ₗ[ℝ] BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
     (fderiv ℝ O.ambient ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.g₁ p))) w₀ hw₀ hnormal hup hB hQ hΞ0.le
-    (stage_rank_small_delta_BAS hΩ hΞ0.le hεos (by linarith [egpGraphConst_le_gafGraphOmega_BAS])
+    (stage_rank_small_delta_BAS hΩ hΞ0.le hεos
+      (mul_le_mul_of_nonneg_left egpGraphConst_le_gafGraphOmega_BAS (by norm_num))
       (by
         have h48 : 1 / (48 * gafGraphOmega_BAS) ≤ 1 / 48 :=
-          one_div_le_one_div_of_le (by norm_num) (by linarith)
+          one_div_le_one_div_of_le (by norm_num) (by linarith only [hΩ])
         linarith only [he2, h48])
-      (by linarith only [hHd, C.c_le_BAS 0]))
+      (hHd.le.trans (C.c_le_BAS 0)))
     Tm hT.1 hTdim' (Module.finrank_self ℝ) ((ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) hcof' hm0
   intro y
   obtain ⟨v, hv⟩ := hsurj y

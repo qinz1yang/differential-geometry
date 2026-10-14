@@ -115,11 +115,11 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
   have hη2 : η ≤ 1 / 2 := min_le_right _ _
   have hηη₀ : η ≤ η₀ := min_le_left _ _
   have hρj : 0 < ρ j := hρ j
-  have hβ14 : β 1 ≤ 1 / 4 := by linarith
+  have hβ14 : β 1 ≤ 1 / 4 := by linarith only [hβη, hη2]
   have hβ13 : β 1 ^ 3 ≤ 1 / 64 := by
     have h := pow_le_pow_left₀ hβ1.le hβ14 3
     norm_num at h ⊢
-    linarith
+    exact h
   have hβ3pos : 0 < β 1 ^ 3 := pow_pos hβ1 3
   have hb2 : β 1 ^ 2 ≤ 1 / 16 := by nlinarith only [hβ1, hβ14]
   have hεB4 : εB ≤ 1 / 4 := by linarith only [hεβ, hb2]
@@ -127,7 +127,7 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
   have hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) < β 1 ^ 3 / 1000 := fun i q hq => by
     have := hcol i q hq
-    linarith
+    linarith only [this, hβ3pos]
   obtain ⟨hρ2, hband⟩ := P.bcg01_reference_domain hεB4 hρ hΛ hlip hsmall (L := 11) (C := 10)
     (by norm_num) (by norm_num) (by linarith only [hΛ10] : Λ * 10 ≤ 1 / 2)
     (by nlinarith only [hβ13] : β 1 ^ 3 / 1000 * (1000 * 11) < 1) hmeet
@@ -146,10 +146,15 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
     have h4 : (2 * β 1) ^ 2 ≤ η ^ 2 := pow_le_pow_left₀ (by positivity) hβη 2
     linarith only [hεβ, h4, (by ring : (2 * β 1) ^ 2 = 4 * β 1 ^ 2), sq_nonneg (β 1)]
   have hε1000 : εB ≤ 1 / 1000 := by linarith only [hεβ, hb2]
-  have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by rw [hq₀j]; linarith
-  have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by rw [hq₀j]; linarith
-  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη (by linarith) hwη hεη hρη
-    (by linarith) (by linarith) hηj5 hηj95
+  have hηj5 : 5 ≤ P.height bb ((P.cusp.collar bb).toFun q₀) := by
+    rw [hq₀j]
+    linarith only [hη19]
+  have hηj95 : P.height bb ((P.cusp.collar bb).toFun q₀) ≤ 95 := by
+    rw [hq₀j]
+    linarith only [hη91]
+  have hKL := P.exists_kleinerLott_height_BCG1 hK hε1000 bb q₀ hρj hη
+    (by linarith only [hη2]) hwη hεη hρη
+    (by linarith only [hz19]) (by linarith only [hz91]) hηj5 hηj95
   let mT : MetricSpace Torus := (inducedMetricSpace (P.cusp.collar bb).cusp.torusMetric).rescale
     ((ρ j)⁻¹ * Real.exp (-(q₀.2.val 0) / 2)) (mul_pos (inv_pos.mpr hρj) (Real.exp_pos _))
   obtain ⟨t₀, f, hf⟩ := hKL
@@ -158,7 +163,7 @@ theorem bcg02_circle_differential_BCG7 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ <
   have hη0 : 0 ≤ η⁻¹ := (inv_pos.mpr hη).le
   obtain ⟨-, hdistC⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ hη0 hbcp hn j hj5
   obtain ⟨himgC, -⟩ := consumer_domain_completion_BDRY5 W g ĝ heq ρ hρ (C := η⁻¹ / 4)
-    (by positivity) hbcp (by linarith) j hj5
+    (by positivity) hbcp (by linarith only [hn, hη0]) j hj5
   have h4 : 4 * (η⁻¹ / 4) * ρ j = η⁻¹ * ρ j := by ring
   rw [h4] at himgC
   have hballN : @ball (W.pieceInterior ⊤)

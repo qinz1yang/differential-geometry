@@ -66,18 +66,31 @@ theorem exists_guard_window_C11KX {P : OrientedThreeStage.{u}} {a T : ℝ} (A : 
   have h2 := A.equation.scalarCont.comp_continuous h1 (fun x => ⟨hTmem, mem_univ x⟩)
   obtain ⟨Mb, hMb⟩ := isCompact_univ.bddAbove_image h2.continuousOn
   have hMb' : ∀ x, A.flow.scalar T x ≤ Mb := fun x => hMb ⟨x, mem_univ x, rfl⟩
-  have hden : 0 < 2 * ((Ct : ℝ) + 1) * (|Mb| + |q| + 1) := by positivity
+  have hK : 0 < |Mb| + |q| + 1 :=
+    add_pos_of_nonneg_of_pos (add_nonneg (abs_nonneg Mb) (abs_nonneg q)) zero_lt_one
+  have hCt : 0 < (Ct : ℝ) + 1 :=
+    add_pos_of_nonneg_of_pos Ct.coe_nonneg zero_lt_one
+  have hden : 0 < 2 * ((Ct : ℝ) + 1) * (|Mb| + |q| + 1) :=
+    mul_pos (mul_pos zero_lt_two hCt) hK
   obtain ⟨τ, hτ, hb⟩ : ∃ τ : ℝ, 0 < τ ∧ (Ct : ℝ) * (|Mb| + |q| + 1) * τ ≤ 1 / 2 := by
-    refine ⟨1 / (2 * ((Ct : ℝ) + 1) * (|Mb| + |q| + 1)), by positivity, ?_⟩
+    refine ⟨1 / (2 * ((Ct : ℝ) + 1) * (|Mb| + |q| + 1)), one_div_pos.mpr hden, ?_⟩
     rw [mul_one_div, div_le_iff₀ hden]
-    nlinarith [Ct.coe_nonneg, abs_nonneg Mb, abs_nonneg q]
-  refine ⟨max c (T - τ), le_max_left _ _, max_lt hc (by linarith), fun y t hct htT => ?_⟩
+    calc
+      (Ct : ℝ) * (|Mb| + |q| + 1) ≤ ((Ct : ℝ) + 1) * (|Mb| + |q| + 1) :=
+        mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hK.le
+      _ = 1 / 2 * (2 * ((Ct : ℝ) + 1) * (|Mb| + |q| + 1)) := by ring
+  refine ⟨max c (T - τ), le_max_left _ _, max_lt hc (sub_lt_self T hτ), fun y t hct htT => ?_⟩
   have hR : A.flow.scalar T y ≤ |Mb| + |q| + 1 := by
-    have := le_abs_self Mb
-    linarith [hMb' y, abs_nonneg q]
+    calc
+      A.flow.scalar T y ≤ Mb := hMb' y
+      _ ≤ |Mb| := le_abs_self Mb
+      _ ≤ |Mb| + |q| := le_add_of_nonneg_right (abs_nonneg q)
+      _ ≤ |Mb| + |q| + 1 := le_add_of_nonneg_right zero_le_one
   have hqM : q ≤ |Mb| + |q| + 1 := by
-    have := le_abs_self q
-    linarith [abs_nonneg Mb]
+    calc
+      q ≤ |q| := le_abs_self q
+      _ ≤ |Mb| + |q| := le_add_of_nonneg_left (abs_nonneg Mb)
+      _ ≤ |Mb| + |q| + 1 := le_add_of_nonneg_right zero_le_one
   exact guardKX_of_ceiling_C11KX Ct.coe_nonneg hR hqM htT ((le_max_right _ _).trans hct) hb
 
 /-- **叶 T1（`_C11KX`，binder）**：TL2 `…_traced_buffer_rad_age_C11KS2` 逐字，`hderiv` / `hfinal` /

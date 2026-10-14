@@ -126,7 +126,7 @@ theorem gaf07_slim_fibre_mem_Y_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
     rw [sub_self, zero_smul, zero_add, one_smul]
   obtain ⟨hpi, hη, -⟩ := C.toChain.gaf06_slim_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩
     (by rw [h1, ← hmk]; exact hm) (by rw [h1, ← hmk, ← hvk]; exact hr.le)
-  exact ⟨hpi, by nlinarith⟩
+  exact ⟨hpi, by nlinarith only [hΔ1, hη]⟩
 
 /-- The retained slim coordinate of BASES' patch chart is the axis of `R_i⁻¹u_i`. -/
 theorem slim_retained_coord_eq_GAFC (i : P.toLocalChartFamily.slim.finite_centres.toFinset)
@@ -137,6 +137,15 @@ theorem slim_retained_coord_eq_GAFC (i : P.toLocalChartFamily.slim.finite_centre
           (.inr (.inl i)) y) := by
   simp only [smul_apply, ContinuousLinearMap.comp_apply, map_smul, smul_eq_mul]
   rfl
+
+private theorem abs_slim_axis_inv_smul_lt_GAFC {r L : ℝ} {v : ℝ²}
+    (hr : 0 < r) (hv : ‖v‖ < L * r) :
+    |EuclideanSpace.proj (0 : Fin 2) (r⁻¹ • v)| < L := by
+  have hproj : |EuclideanSpace.proj (0 : Fin 2) (r⁻¹ • v)| ≤ ‖r⁻¹ • v‖ := by
+    simpa using PiLp.norm_apply_le (r⁻¹ • v) (0 : Fin 2)
+  refine hproj.trans_lt ?_
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hr), inv_mul_lt_iff₀ hr]
+  simpa only [mul_comm] using hv
 
 /-- **GAF07, WHOLE slim fibres** (B:6104–6149): for `w ∈ W₃` in the ratio piece of `i`
 (`v_i(w) > .9R_i`, `‖u_i(w)‖ < 4·10⁵Δ v_i(w)`), `a = proj₀(R_i⁻¹u_i(w))` has `|a| < 4·10⁵Δ`; the
@@ -177,15 +186,12 @@ theorem gaf07_slim_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
   rw [C.stageMap_two_eq_GAFC, hp₀] at hV₀
   have hv : blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inl i)) w = ρ i.1 := C.gaf05_slimPatch_marker_GAFC i w hV₀
-  have hpr : ∀ v : ℝ², |EuclideanSpace.proj (0 : Fin 2) v| ≤ ‖v‖ := fun v => by
-    simpa using PiLp.norm_apply_le v (0 : Fin 2)
   have ha : |EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
       blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)) w)| <
       4 * (10 ^ 5 * Δ) := by
-    refine (hpr _).trans_lt ?_
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri), inv_mul_lt_iff₀ hri]
+    apply abs_slim_axis_inv_smul_lt_GAFC hri
     rw [hv] at hr
-    simpa only [mul_comm] using hr
+    exact hr
   have hcoord := slim_retained_coord_eq_GAFC (P := P) i
   have hinj := (C.toChain.cgp07_slim_BAS C.rough i).1.injOn
   have heq : (fun p => (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
@@ -194,7 +200,7 @@ theorem gaf07_slim_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
         EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ •
           blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
             (.inr (.inl i)) w)} := by
-    ext p
+    refine Set.ext (fun p => ?_)
     constructor
     · intro hp
       have hp' : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w := hp
@@ -208,12 +214,10 @@ theorem gaf07_slim_whole_fibre_GAFC (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc :
       rw [C.stageMap_two_eq_GAFC] at hVp
       change (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w
       refine hinj hVp hV₀ ?_
-      rw [hcoord, hcoord]
-      exact hpa
+      exact (hcoord _).trans (hpa.trans (hcoord w).symm)
   obtain ⟨⟨φ⟩, hconn, -⟩ := C.toChain.gaf07_slim_level_GAFC hc i ha
   refine ⟨ha, heq, ⟨(Homeomorph.setCongr heq).trans φ.symm⟩, ?_⟩
-  rw [heq]
-  exact hconn
+  exact heq.symm ▸ hconn
 
 end Gaf02ChainE
 

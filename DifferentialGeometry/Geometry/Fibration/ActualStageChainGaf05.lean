@@ -102,18 +102,13 @@ theorem gaf05_first_plateau_G47 {vs ζ Λz : ℝ}
         (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets))
             (cgpGlobalMap P.toLocalChartFamily P.zero p) = 1 := (C.cutoff_bindings).1.2.2.1 p ⟨i,
                 hpi, hη⟩
-  have hsupp : (cgpGlobalMap P.toLocalChartFamily P.zero p) ∈ tsupport (markerLocalitySourceCutoff
-      lc87EdgeTransition (fun j => ρ j.1)
-        (gafCircleVector P.toLocalChartPackets) (gafCircleMarker P.toLocalChartPackets)) :=
-    subset_tsupport _ (by rw [Function.mem_support, hψ]; exact one_ne_zero)
-  obtain ⟨-, hxb⟩ := (C.stage_input_mem_tube p).1 hsupp
   have hxb' : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (cgpGlobalMap
       P.toLocalChartFamily P.zero p) ∈
       ball (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 0) p)
           (S 0 * ρ (C.sel 0 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
               P.toLocalChartFamily P.zero 0) p))) := by
-    rw [← gafStageQ_starProjection_globalMap]
-    exact hxb
+    rw [gafStageQ_starProjection_globalMap]
+    exact mem_ball_self (mul_pos ((C.numbers).1 0).2.1 (hρ _))
   have h7 : ‖cgpCircleCoord P.toLocalChartFamily i.1 ((Set.Finite.mem_toFinset _).mp i.2) p‖ ≤ 7 :=
       by
     have h6 : ‖cgpCoord P.toLocalChartFamily P.zero (.inl i) p‖ ≤ 7 :=

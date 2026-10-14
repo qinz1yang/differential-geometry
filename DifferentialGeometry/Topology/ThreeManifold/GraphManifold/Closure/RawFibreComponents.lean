@@ -119,16 +119,12 @@ private theorem selected_restriction_range
       hb.contMDiff hbij).Carrier) :
     (G.fibration i).fibreRestrictionInclusion B b hb.isEmbedding.injective
       hb.contMDiff hbij y ∈ range ι := by
-  rw [hrange]
-  intro hy
-  rw [hopen] at hy
-  obtain ⟨z, hz, he⟩ := hy
-  have hzx : z = y.val := Subtype.ext he
-  rw [hzx] at hz
-  have hp := y.property
-  change (G.fibration i).projection y.val ∈ range b at hp
-  rw [hbrange] at hp
-  exact hp hz
+  change y.val.val ∈ range ι
+  rw [hrange, hopen]
+  rintro ⟨z, hz, he⟩
+  have hp : (G.fibration i).projection y.val ∈ range b := y.property
+  exact (hbrange ▸ hp)
+    ((congrArg (G.fibration i).projection (Subtype.ext he)) ▸ hz)
 
 def rawFibreSelectedComparison :
     G.rawFibrePreimagePiece K ι hι i ≃ₘ⟮K.model,

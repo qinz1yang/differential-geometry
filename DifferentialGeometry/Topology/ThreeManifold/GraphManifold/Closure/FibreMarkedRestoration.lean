@@ -223,19 +223,22 @@ theorem exists_markedRegularFibreRestoration :
     have hh := markedSwapQuotient_apply K S hK hS Γ E gε f hzε O0 hrev0 hrev
       (Sum.inr x)
     change H (P0.quotientMap (Sum.inr x)) = P.quotientMap (Sum.inl x) at hh
-    change e0 (ρ0 (H.symm (P.quotientMap (Sum.inl x)))) = ι x
-    rw [← hh, H.symm_apply_apply]
-    exact hmodel.2.2.2 x
+    have hpre : H.symm (P.quotientMap (Sum.inl x)) = P0.quotientMap (Sum.inr x) :=
+      (congrArg H.symm hh).symm.trans (H.symm_apply_apply _)
+    exact (congrArg (fun z => e0 (ρ0 z)) hpre).trans (hmodel.2.2.2 x)
   have hright (y : S.Carrier) : H0 (P.quotientMap (Sum.inr y)) =
       regularFibreRestorationFill M φ (gε.symm y) := by
     have hh := markedSwapQuotient_apply K S hK hS Γ E gε f hzε O0 hrev0 hrev
       (Sum.inl (gε.symm y))
     change H (P0.quotientMap (Sum.inl (gε.symm y))) =
       P.quotientMap (Sum.inr (gε (gε.symm y))) at hh
-    rw [gε.apply_symm_apply] at hh
-    change e0 (ρ0 (H.symm (P.quotientMap (Sum.inr y)))) = _
-    rw [← hh, H.symm_apply_apply]
-    exact hmodel.2.2.1 (gε.symm y)
+    have hh' : H (P0.quotientMap (Sum.inl (gε.symm y))) =
+        P.quotientMap (Sum.inr y) :=
+      hh.trans (congrArg (fun z => P.quotientMap (Sum.inr z)) (gε.apply_symm_apply y))
+    have hpre : H.symm (P.quotientMap (Sum.inr y)) =
+        P0.quotientMap (Sum.inl (gε.symm y)) :=
+      (congrArg H.symm hh').symm.trans (H.symm_apply_apply _)
+    exact (congrArg (fun z => e0 (ρ0 z)) hpre).trans (hmodel.2.2.1 (gε.symm y))
   let Q := ConnectedClosedOrientedManifold.pullback M H0
   let ρ : P.QuotientSpace ≃ₜ Q.Carrier := Homeomorph.refl P.QuotientSpace
   let e : Q.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier :=
@@ -251,8 +254,8 @@ theorem exists_markedRegularFibreRestoration :
   refine ⟨ε, hrev, Q, ρ, e,
     (ConnectedClosedOrientedManifold.pullbackOrientedDiffeomorph M H0).property, ?_,
     hleft, hright, markedRestorationMatching_meridian ψ ε⟩
-  rw [hmap]
-  exact e.symm.contMDiff.comp (markedRestorationFold_smooth K S hK hS g M φ h3 ι hι ε)
+  exact hmap.symm ▸
+    e.symm.contMDiff.comp (markedRestorationFold_smooth K S hK hS g M φ h3 ι hι ε)
 
 set_option backward.isDefEq.respectTransparency false in
 include hz h3 hι hr hΓ hb hbij hO in

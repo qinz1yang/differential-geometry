@@ -88,6 +88,54 @@ variable {Lmax τ γ vs ζ Λz : ℝ} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → �
   {P : LocalChartPacketsC14 X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
+private theorem zero_face_pointwise_local_EFE {Y B ι : Type*}
+    [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace B] [T2Space B] [Finite ι]
+    (Zs : ι → Set Y) (hcl : ∀ i, IsClosed (Zs i))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j))
+    (f : Y → B) (hf : Continuous f) (k : ι) (q : Y) (O : Set Y) (hO : IsOpen O)
+    (hFO : frontier (Zs k) ⊆ O) (r : Y → ℝ) (hrc : ContinuousOn r O)
+    (hZ : ∀ y ∈ O, y ∈ Zs k ↔ r y ≤ 0)
+    (hF : ∀ y ∈ O, r y = 0 → y ∈ frontier (Zs k)) (b : B → ℝ)
+    (hfib : ∀ y, f y = f q → y ∈ frontier (Zs k))
+    (hbase : ∀ y, b (f y) = r y) :
+    ∃ N : Set B, IsOpen N ∧ f q ∈ N ∧
+      ∀ y : Y, f y ∈ N → (y ∈ (interior (⋃ i, Zs i))ᶜ ↔ 0 ≤ b (f y)) := by
+  have hfrk := (frontier_disjoint_iUnion_ZSP35 Zs hcl hdisj).1
+  let Vn : Set Y := O ∩ ⋂ l ∈ ({k}ᶜ : Set ι), (Zs l)ᶜ
+  have hVo : IsOpen Vn :=
+    hO.inter ((toFinite _).isOpen_biInter fun l _ => (hcl l).isOpen_compl)
+  have hfibV : ∀ y, f y = f q → y ∈ Vn := by
+    intro y hy
+    have hyF := hfib y hy
+    refine ⟨hFO hyF, mem_iInter₂.mpr fun l hl => ?_⟩
+    exact Set.disjoint_left.mp (hdisj k l (Ne.symm (show l ≠ k from hl)))
+      ((hcl k).frontier_subset hyF)
+  have hGc : IsClosed (f '' Vnᶜ) := (hVo.isClosed_compl.isCompact.image hf).isClosed
+  refine ⟨(f '' Vnᶜ)ᶜ, hGc.isOpen_compl, fun ⟨y, hy, hyq⟩ => hy (hfibV y hyq), ?_⟩
+  intro y hyN
+  have hyV : y ∈ Vn := by
+    by_contra hyV
+    exact hyN ⟨y, hyV, rfl⟩
+  have hopen := hrc.isOpen_inter_preimage hO (isOpen_Iio (a := (0 : ℝ)))
+  constructor
+  · intro hyM
+    by_contra hneg
+    have hry : r y < 0 := by
+      rw [← hbase y]
+      exact lt_of_not_ge hneg
+    have hyint : y ∈ interior (Zs k) := by
+      rw [mem_interior]
+      exact ⟨_, fun z hz => (hZ z hz.1).mpr (le_of_lt hz.2), hopen, hyV.1, hry⟩
+    exact hyM (interior_mono (subset_iUnion Zs k) hyint)
+  · intro hpos hyi
+    have hry : 0 ≤ r y := (hbase y) ▸ hpos
+    obtain ⟨l, hl⟩ := mem_iUnion.mp (interior_subset hyi)
+    have hlk : l = k := by
+      by_contra hlk
+      exact (mem_iInter₂.mp hyV.2 l hlk) hl
+    have hyZ : r y ≤ 0 := (hZ y hyV.1).mp (hlk ▸ hl)
+    exact hfrk k (hF y hyV.1 (le_antisymm hyZ hry)) hyi
+
 /-- **ZSP03, pointwise, for a stage map `f`** (generic form of `zsp03_local_domain_ZSP35` without
 the base set `B`): if the whole fibre of the continuous `f` through the face point `q ∈ ∂Z_k`
 lies in `∂Z_k` and `b_k ∘ f` is the zero ratio, then there is an open `N ∋ f q` such that a
@@ -105,71 +153,29 @@ theorem zero_face_pointwise_gen_EFE (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hε
   have hclk : ∀ k : P.zero.finite_centres.toFinset,
       IsClosed (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := fun k =>
     (Ĉ.zsp02_domain_ZSP35 hεr k).1.isClosed
-  obtain ⟨hfrk, -⟩ := frontier_disjoint_iUnion_ZSP35
-    (fun k : P.zero.finite_centres.toFinset => zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E)
-    hclk (fun k k' hkk => Ĉ.zsp02_disjoint_ZSP35 hεr hkk)
-  have hfr := (Ĉ.zsp02_domain_ZSP35 hεr k).2.2.1
-  obtain ⟨-, -, -, -, -, -, O, hO, hFO, hOprop, -⟩ := Ĉ.zsp02_domain_ZSP35 hεr k
+  obtain ⟨-, -, hfr, -, -, -, O, hO, hFO, hOprop, -⟩ := Ĉ.zsp02_domain_ZSP35 hεr k
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
-  -- the defining neighbourhood of the face, away from the other zero domains
-  obtain ⟨Vn, hVn⟩ : ∃ Vn : Set X, Vn = O ∩ ⋂ l ∈ ({k}ᶜ : Set P.zero.finite_centres.toFinset),
-      (zspDomain_ZSP35 P.toLocalChartFamily P.zero l Ĉ.E)ᶜ := ⟨_, rfl⟩
-  have hVo : IsOpen Vn := by
-    rw [hVn]
-    exact hO.inter ((toFinite _).isOpen_biInter fun l _ =>
-      (Ĉ.zsp02_domain_ZSP35 hεr l).1.isClosed.isOpen_compl)
-  have hfibV : ∀ y, f y = f q → y ∈ Vn := by
-    intro y hy
-    have hyF := hfib y hy
-    rw [hVn]
-    refine ⟨hFO (hfr ▸ hyF), mem_iInter₂.mpr fun l hl => ?_⟩
-    exact Set.disjoint_left.mp (Ĉ.zsp02_disjoint_ZSP35 hεr (Ne.symm (show l ≠ k from hl)))
-      ((hclk k).frontier_subset hyF)
-  have hGc : IsClosed (f '' Vnᶜ) := (hVo.isClosed_compl.isCompact.image hf).isClosed
-  refine ⟨(f '' Vnᶜ)ᶜ, hGc.isOpen_compl, fun ⟨y, hy, hyq⟩ => hy (hfibV y hyq), ?_⟩
-  intro y hyN
-  have hyV : y ∈ Vn := by
-    by_contra hyV
-    exact hyN ⟨y, hyV, rfl⟩
-  -- the open set `{r_k < 0} ∩ O` lies in `Z_k`
   have hrc : ContinuousOn (fun z => ((Ĉ.E z (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
       (Ĉ.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) O := fun z hz =>
     ((hOprop z hz).2.1.continuousAt).continuousWithinAt
-  have hopen := hrc.isOpen_inter_preimage hO (isOpen_Iio (a := (0 : ℝ)))
-  rw [hVn] at hyV
-  constructor
-  · intro hyM
-    by_contra hneg
-    push Not at hneg
-    have hry : ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
-        (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 < 0 := by
-      rw [← hbase y]
-      exact hneg
-    have hyint : y ∈ interior (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := by
-      rw [mem_interior]
-      exact ⟨_, fun z hz => ((hOprop z hz.1).2.2).mpr (le_of_lt hz.2), hopen, hyV.1, hry⟩
-    exact hyM (interior_mono (Ĉ.zspDomain_subset_zeroUnion_ZSP35 k) hyint)
-  · intro hpos hyi
-    have hry : 0 ≤ ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
-        (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 := by
-      rw [← hbase y]
-      exact hpos
-    obtain ⟨l, hl⟩ := mem_iUnion.mp (interior_subset hyi)
-    have hlk : l = k := by
-      by_contra hlk
-      exact (mem_iInter₂.mp hyV.2 l hlk) hl
-    rw [hlk] at hl
-    have hyZ := ((hOprop y hyV.1).2.2).mp hl
-    have hr0 : ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
-        (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 = 0 := le_antisymm hyZ hry
-    have hv := (hOprop y hyV.1).1
-    have hv0 : 0 < (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd := by
-      linarith only [hv, hR]
+  have hF : ∀ y ∈ O,
+      ((Ĉ.E y (.inr (.inr (.inr (.inl k))))).fst : ℝ²) 0 /
+        (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd - 2 / 5 = 0 →
+      y ∈ frontier (zspDomain_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E) := by
+    intro y hy hr0
+    have hv := (hOprop y hy).1
+    have hv0 : 0 < (Ĉ.E y (.inr (.inr (.inr (.inl k))))).snd :=
+      lt_trans (mul_pos (by norm_num : (0 : ℝ) < 99 / 100) hR) hv
     have hyF : y ∈ zspFace_ZSP35 P.toLocalChartFamily P.zero k Ĉ.E := by
-      refine ⟨by linarith only [hv, hR], ?_⟩
-      rw [sub_eq_zero, div_eq_iff hv0.ne'] at hr0
-      exact hr0
-    exact hfrk k (hfr ▸ hyF) hyi
+      refine ⟨(mul_le_mul_of_nonneg_right
+        (by norm_num : (9 : ℝ) / 10 ≤ 99 / 100) hR.le).trans hv.le, ?_⟩
+      exact (div_eq_iff hv0.ne').mp (sub_eq_zero.mp hr0)
+    exact hfr.symm ▸ hyF
+  exact zero_face_pointwise_local_EFE
+    (fun l : P.zero.finite_centres.toFinset => zspDomain_ZSP35 P.toLocalChartFamily P.zero l Ĉ.E)
+    hclk (fun l l' hll => Ĉ.zsp02_disjoint_ZSP35 hεr hll) f hf k q O hO
+    (fun y hy => hFO (hfr ▸ hy)) _ hrc (fun y hy => (hOprop y hy).2.2) hF
+    (zspBaseFun_ZSP35 P k) hfib hbase
 
 /-- **ZSP03 at the stage `st`, pointwise** (whole fibres in the defining neighbourhood): near the
 stage image of a zero-face point `q ∈ ∂Z_k`, a point `y` with `π_stE y ∈ N` lies in `M₁ = (int Z)ᶜ`

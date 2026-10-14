@@ -123,8 +123,9 @@ def SeparatedCollarZero_BIF : Prop :=
     (⋃ i, tsupport (S.packet.toBoundaryCollarPacket.block i))
 
 /-- T3B's alternative on the stored supply, in the named form. -/
-theorem geometric_cases_BIF : S.LabelledWholeProduct_BIF ∨ S.SeparatedCollarZero_BIF :=
-  S.geometric_cases
+theorem geometric_cases_BIF : S.LabelledWholeProduct_BIF ∨ S.SeparatedCollarZero_BIF := by
+  unfold LabelledWholeProduct_BIF SeparatedCollarZero_BIF
+  exact S.geometric_cases
 
 open Classical in
 /-- The circle reference coordinate `η_j` (the rescaled circle chart coordinate of the stored

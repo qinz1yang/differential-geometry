@@ -312,18 +312,15 @@ theorem Gaf02Chain.zsp01_ZE_hx_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 
         rw [← PiLp.sub_apply]
         exact PiLp.norm_apply_le _ _
       have h2 := herr p
-      have hcf0 : 0 ≤ cf := by
-        have := norm_nonneg (f p - cgpGlobalMap P.toLocalChartFamily P.zero p)
-        by_contra hneg
-        replace hneg := not_le.mp hneg
-        have : cf * ρ p < 0 := mul_neg_of_neg_of_pos hneg (hρ p)
-        linarith
+      have hcf0 : 0 ≤ cf :=
+        nonneg_of_mul_nonneg_right
+          (((norm_nonneg _).trans h2.le).trans_eq (mul_comm cf (ρ p))) (hρ p)
       have h3 : cf * ρ p ≤ c 2 * (200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp
           i.2)).radius / T) :=
-        mul_le_mul hcf hp (hρ p).le (by linarith only [hcf0, hcf])
+        mul_le_mul hcf hp (hρ p).le (hcf0.trans hcf)
       have h4 : c 2 * (200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T) =
           200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius := by ring
-      linarith only [h1, h2, h3, h4]
+      exact (h1.trans_lt h2).trans_le (h3.trans_eq h4)
   have hZI := fun hp => C.zsp01_ZI_hx_GAF8 i hZB (p := p) hp
   have hE := hbound C.E (c 2) le_rfl k6 fun hp => (hZI hp).2.2
   refine ⟨hbound C.g₁ (c 0) (by linarith only [hc1, hc2]) k4 fun hp => (hZI hp).1,

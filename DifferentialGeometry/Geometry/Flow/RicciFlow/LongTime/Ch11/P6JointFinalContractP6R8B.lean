@@ -272,10 +272,10 @@ theorem hcloseF_plus_kappaOnly_P6R8B :
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN
   refine ⟨C, hC, fun {C1' C2' Ctime'} hC1 hC2 hCt => ?_⟩
   intro Ctime phi hphi K t htl htK G hG Q T₀ p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
-    hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh σ y R hσ hyG hRn hRpos
-    κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hCg hgood hwin hdistQ
-    κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hκRF hclosGF hsel
+    hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh
   subst hKh
+  intro σ y R hσ hyG hRn hRpos κd hκd hvolK aP haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace
+    L hL Cg hCg hgood hwin hdistQ κ Aκ hκ r ρV hρV hroom hdistσ hκR hclosG hκRF hclosGF hsel
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon :=
     fun n => (htl n).trans (htK n)
   have hC2' : 0 ≤ C2' := (zero_le_one.trans hC).trans hC2
@@ -323,14 +323,14 @@ theorem hcloseF_plus_kappaOnly_P6R8B :
   have hpar : ∀ n : ℕ, (p n).modelAccuracy ≤ 1 / ((n : ℝ) + 1) ∧ (n : ℝ) + 1 ≤ D n ∧
       D n ≤ (p n).modelRadius ∧ n + 2 ≤ (p n).modelOrder ∧
       (1 : ℝ) / ((n : ℝ) + 1) ≤ 1 / ((n : ℝ) + 1) :=
-    fun n => ⟨hacc n, hDn n, by rw [hD n]; exact hrad n, hord n, le_rfl⟩
+    fun n => ⟨hacc n, hDn n, (hD n).le.trans (hrad n), hord n, le_rfl⟩
   have hscale : ∀ (n : ℕ) (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount) hi b,
       ((n : ℝ) + 1) * qcan n ≤
         (((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
           ).neck.scale :=
-    fun n i hi b => by
-      rw [hqc n]
-      exact hscaleK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b
+    fun n i hi b =>
+      (congrArg (fun q : ℝ => ((n : ℝ) + 1) * q) (hqc n)).le.trans
+        (hscaleK n (Fin.castLE (Nat.le_of_lt_succ (Fin.last (K n).eventCount).isLt) i) hi b)
   have hslab' : ∀ n, (K n).EventSlabsDerivative Ctime (qcan n) (Fin.last (K n).eventCount) :=
     fun n => RetainedCoreHistory.eventSlabsDerivative_mono_P6D (hslabK n) (hQq n)
   have hq0 (n : ℕ) : 0 < qcan n :=
@@ -345,9 +345,8 @@ theorem hcloseF_plus_kappaOnly_P6R8B :
       have h0 : 0 ≤ (Ctime : ℝ) * (G n).flow.scalar v x ^ 2 :=
         mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
       linarith only [h, h0]
-  have hqR' : ∀ n, qcan n < (G n).flow.scalar (t n) (yG n) := fun n => by
-    rw [hqc n]
-    exact hqR n
+  have hqR' : ∀ n, qcan n < (G n).flow.scalar (t n) (yG n) :=
+    fun n => (hqc n).le.trans_lt (hqR n)
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount)
     (recordsK n) (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
@@ -364,9 +363,11 @@ theorem hcloseF_plus_kappaOnly_P6R8B :
         t n - ((K n).prefixAt (Fin.last (K n).eventCount)).time i.succ ≤ θcap n *
           ((((K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n) i hi).static b
             ).neck.scale)⁻¹ :=
-    fun n => by
-      rw [hD n, hθ n]
-      exact hnot n
+    fun n hbad => by
+      obtain ⟨i, hi, hl, A, b, x, hx, hnorm, htime⟩ := hbad
+      exact hnot n ⟨i, hi, hl, A, b, x, hx,
+        hnorm.trans_eq (congrArg (fun d : ℝ => d + 1) (hD n)),
+        htime.trans_eq (congrArg (fun θ : ℝ => θ * _) (hθ n))⟩
   have hT₀' : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ t n - B / (G n).flow.scalar (t n) (yG n) :=
     fun B => (hT₀ B).mono fun n hn => by
       rw [← hRn n, ← hσ n]

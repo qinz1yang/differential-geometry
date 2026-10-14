@@ -150,7 +150,6 @@ theorem slimStagePlanes_of_row_PLN
           1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
         ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) :
     Nonempty (SlimStagePlanes_PLN P Γ sg eg) := by
-  have hΔ0 : 0 ≤ Δ := by linarith
   have hm : ∀ a : P.toLocalChartFamily.slim.finite_centres.toFinset, a.1 ∈ P.slim.centres :=
     fun a => (Set.Finite.mem_toFinset _).mp a.2
   choose sgnf cf zsgnf zcf hspec using hrow
@@ -179,27 +178,22 @@ theorem slimStagePlanes_of_row_PLN
         cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) q =
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
-  obtain ⟨D, hDr, hDp, hDref, hDm, hDk, hDc⟩ : ∃ D : StagePlaneData_PLN X (BlockSpace
+  let D : StagePlaneData_PLN X (BlockSpace
       (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ℝ
       P.toLocalChartFamily.slim.finite_centres.toFinset (gafCloud P.toLocalChartFamily P.zero 2)
-      (gafCloudEnlarged P.toLocalChartFamily P.zero 2),
-      D.rpre = rpre ∧ D.pre = pre ∧ D.ref = ref ∧
-      D.model = (fun a => sgpFullGraph P.toLocalChartFamily P.zero a (sgnf a) (cf a) (zsgnf a)
-        (zcf a)) ∧
-      D.prune = (fun _ => ContinuousLinearMap.id ℝ _) ∧
-      D.coord = (fun a => (P.slim.centre a.1 ((Set.Finite.mem_toFinset _).mp a.2)).coord) :=
-    ⟨⟨rpre, pre, ref, _, _, _⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  have hid : ∀ a, D.prune a ∘ D.model a =
-      sgpFullGraph P.toLocalChartFamily P.zero a (sgnf a) (cf a) (zsgnf a) (zcf a) := fun a => by
-    rw [hDk, hDm]; rfl
+      (gafCloudEnlarged P.toLocalChartFamily P.zero 2) :=
+    ⟨rpre, pre, ref,
+      fun a => sgpFullGraph P.toLocalChartFamily P.zero a (sgnf a) (cf a) (zsgnf a) (zcf a),
+      fun _ => ContinuousLinearMap.id ℝ _,
+      fun a => (P.slim.centre a.1 ((Set.Finite.mem_toFinset _).mp a.2)).coord⟩
   have hDpl : ∀ x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2),
       D.plane x = LinearMap.range (fderiv ℝ (sgpFullGraph P.toLocalChartFamily P.zero
         (ref ⟨x, hx⟩) (sgnf (ref ⟨x, hx⟩)) (cf (ref ⟨x, hx⟩)) (zsgnf (ref ⟨x, hx⟩))
         (zcf (ref ⟨x, hx⟩)))
         ((P.slim.centre (ref ⟨x, hx⟩).1 ((Set.Finite.mem_toFinset _).mp (ref ⟨x, hx⟩).2)).coord
           (pre ⟨x, hx⟩)) : ℝ →ₗ[ℝ]
-              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := fun x hx => by
-    rw [D.plane_of_mem hx, hid, hDc, hDref, hDp]
+              BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) :=
+    fun x hx => D.plane_of_mem hx
   have hpoint := fun x (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 2) =>
     sgp06_point_SGP5 P.toLocalChartFamily P.zero hΔ hΛ hLΛ (ref ⟨x, hx⟩) (sgnf _) (cf _) (zsgnf _)
       (zcf _) (hspec (ref ⟨x, hx⟩)).1 (hspec (ref ⟨x, hx⟩)).2.1 (hs0 (ref ⟨x, hx⟩))
@@ -211,26 +205,24 @@ theorem slimStagePlanes_of_row_PLN
             trans := cf
             zsgn := zsgnf
             ztrans := zcf
-            model_eq := fun a => by rw [hDm]
-            prune_eq := fun a => by rw [hDk]
-            coord_eq := fun a => by rw [hDc]
+            model_eq := fun _ => rfl
+            prune_eq := fun _ => rfl
+            coord_eq := fun _ => rfl
             sgn_le := fun a => (hspec a).1
             zsgn_le := fun a => (hspec a).2.1
             model_bounds := fun a u => ?_
             model_mem_Q := fun a u => ?_
-            model_tg := fun a => by rw [hid a, hDc]; exact (hspec a).2.2.1
-            rpre_spec := fun x => by rw [hDr]; exact hrpre x
-            pre_spec := fun x => by rw [hDp, hDref, hDc]; exact hpre x
+            model_tg := fun a => (hspec a).2.2.1
+            rpre_spec := hrpre
+            pre_spec := hpre
             dimension := fun x hx => ?_
             cloudy := fun sel hsel x hx => ?_
             normal := fun x hx q hq => ?_
             small_pp := fun x hx q hq a ha => ?_ }⟩
-  · rw [hid a]
-    have h := sgp04_full_model_bounds P.toLocalChartFamily P.zero hΔ hΛ hLΛ a (sgnf a) (cf a)
+  · have h := sgp04_full_model_bounds P.toLocalChartFamily P.zero hΔ hΛ hLΛ a (sgnf a) (cf a)
       (zsgnf a) (zcf a) (hspec a).1 (hspec a).2.1 (hs0 a) (hs01 a).2.2.2.1 u
     exact ⟨h.1, h.2.1⟩
-  · rw [hid a]
-    exact sgpFullGraph_blockRestrict_GAF3 P.toLocalChartFamily P.zero a _ _ _ _ u
+  · exact sgpFullGraph_blockRestrict_GAF3 P.toLocalChartFamily P.zero a _ _ _ _ u
   · rw [hDpl x hx]
     exact ⟨(hpoint x hx).1, range_fderiv_sgpFullGraph_le_GAF3 P.toLocalChartFamily P.zero _ _ _ _
       _ _⟩
@@ -243,7 +235,7 @@ theorem slimStagePlanes_of_row_PLN
   · have hpx : cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero)
         (pre ⟨x, hx⟩) = x := (hpre ⟨x, hx⟩).2.2
     change sgpNormalSpec_PLN P eg (D.plane x) (D.ref ⟨x, hx⟩).1 q
-    rw [hDpl x hx, hDref]
+    rw [hDpl x hx]
     exact slim_normal_of_rank_PLN P (ref ⟨x, hx⟩) (sgnf _) (cf _) (zsgnf _) (zcf _)
       (hspec (ref ⟨x, hx⟩)).2.2.2 (pre ⟨x, hx⟩) (hpre ⟨x, hx⟩).1 (hpre ⟨x, hx⟩).2.1 q
       (hq.trans hpx.symm)

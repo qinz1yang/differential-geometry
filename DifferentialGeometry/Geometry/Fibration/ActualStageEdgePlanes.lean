@@ -155,7 +155,9 @@ theorem edgeStagePlanes_of_row_PLN
                 (cgpQ2Tags P.toLocalChartFamily P.zero) p) (Sg * ρ p' / Γ)) ≤
             ENNReal.ofReal (Γ * (Sg * ρ p'))) :
     Nonempty (EdgeStagePlanes_PLN P Γ Sg eg) := by
-  have hΔ0 : 0 ≤ Δ := by linarith
+  have hΔ0 : 0 ≤ Δ := zero_le_one.trans hΔ
+  have hΔ78 : 7 * Δ ≤ 8 * Δ :=
+    mul_le_mul_of_nonneg_right (by norm_num : (7 : ℝ) ≤ 8) hΔ0
   have hm : ∀ a : P.toLocalChartFamily.edge.finite_centres.toFinset, a.1 ∈ P.edge.centres :=
     fun a => (Set.Finite.mem_toFinset _).mp a.2
   choose sgnf cf hspec using fun a : P.toLocalChartFamily.edge.finite_centres.toFinset => hrow a.1
@@ -226,7 +228,7 @@ theorem edgeStagePlanes_of_row_PLN
     exact h
   · have hpx := (hpre ⟨x, hx⟩).2.2.2
     have h := (hspec (ref ⟨x, hx⟩)).2.2.2.2.2.2.1 (pre ⟨x, hx⟩) (hpre ⟨x, hx⟩).1
-      (le_trans (hpre ⟨x, hx⟩).2.1 (by linarith)) (le_trans (hpre ⟨x, hx⟩).2.2.1 (by linarith)) q
+      (le_trans (hpre ⟨x, hx⟩).2.1 hΔ78) (le_trans (hpre ⟨x, hx⟩).2.2.1 hΔ78) q
       (hq.trans hpx.symm)
     change egpNormalSpec_PLN P eg (D.plane x) (D.ref ⟨x, hx⟩).1 q
     rw [hDpl x hx, hDref]

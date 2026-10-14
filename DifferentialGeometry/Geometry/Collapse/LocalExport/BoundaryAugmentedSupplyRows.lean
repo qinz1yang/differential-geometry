@@ -238,19 +238,12 @@ theorem slimRow_BIF_value_deriv_BAUGC {j : W.pieceInterior ⊤} (hj : j ∈ S.st
       riemannianEDistOf g j.val x < ENNReal.ofReal (950000 * Δ * S.rho j) :=
     BoundaryCollarPacket.mem_boundarySupportList_iff_edist_BCG8b.mp hi
   have hrow : S.slimRow_BIF j i =
-      Classical.choose (S.ba_spec.2.2 j hj' i hmeet) • ContinuousLinearMap.id ℝ ℝ := by
-    unfold slimRow_BIF
-    rw [dite_eq_left ⟨hj', hmeet⟩]
-  have heta : S.slimEta_BIF j = (S.family.forgetBFR_BFZD.slim.centre j hj').coord_BCG2 := by
-    unfold BoundarySupplyCore.slimEta_BIF
-    rw [dite_eq_left (show j ∈ S.family.slim.centres from hj)]
-    rfl
+      Classical.choose (S.ba_spec.2.2 j hj' i hmeet) • ContinuousLinearMap.id ℝ ℝ :=
+    dif_pos ⟨hj', hmeet⟩
+  have heta : S.slimEta_BIF j = (S.family.forgetBFR_BFZD.slim.centre j hj').coord_BCG2 :=
+    dif_pos (show j ∈ S.family.slim.centres from hj)
   have hspec := Classical.choose_spec (S.ba_spec.2.2 j hj' i hmeet)
-  rw [hrow, heta]
-  refine ⟨fun y hy => ?_, fun x hx => ?_⟩
-  · exact hspec.2.1 y hy
-  · obtain ⟨θ', hθ', hu⟩ := hspec.2.2 x hx
-    exact ⟨θ', hθ', hu⟩
+  exact hrow.symm ▸ heta.symm ▸ hspec.2
 
 end BoundarySupply
 

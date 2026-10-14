@@ -69,9 +69,11 @@ private theorem sphereBallsMap_bijective (x : ClosedCell 3) :
     (sphereBallsScale.toDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x.val).bijective
       |>.comp (closedCell_inclusion_mfderiv_bijective 2 x)
 
-private theorem sphereBallsMap_injective : Injective sphereBallsMap :=
-  ((stereographic' 3 sphereBallsPole).symm.isOpenEmbedding (by simp)).injective.comp
-    (sphereBallsScale.injective.comp Subtype.val_injective)
+private theorem sphereBallsMap_injective : Injective sphereBallsMap := by
+  intro x y h
+  apply Subtype.ext
+  apply sphereBallsScale.injective
+  exact (stereographic' 3 sphereBallsPole).symm.injOn (by simp) (by simp) h
 
 private def sphereBallsAntipodal (b : Bool) : S3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ S3 :=
   if b then sphereAntipodalDiffeomorph else Diffeomorph.refl (𝓡 3) S3 ∞

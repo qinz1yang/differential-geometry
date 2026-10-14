@@ -32,6 +32,40 @@ namespace GC.LongTime.Ch11
 
 universe u
 
+private theorem preparedSpatialPhysicalQualityRequest_cofinal_C11HC
+    (request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ) (rNext : ℕ → ℝ)
+    (hCof : ∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+      let req := request Aact E rTerm qDeriv ρ
+      req.1 ≤ (E + 1)⁻¹ ∧ E ≤ req.2.1 ∧ E ≤ (req.2.2.1 : ℝ))
+    (hrNext : ∀ n, 0 < rNext n) :
+    ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ k₀ : ℕ, ∀ k, k₀ ≤ k →
+      D ≤ (preparedSpatialPhysicalQualityRequest request k (rNext k)).2.1 ∧
+        (preparedSpatialPhysicalQualityRequest request k (rNext k)).1 ≤ ζ ∧
+        m ≤ (preparedSpatialPhysicalQualityRequest request k (rNext k)).2.2.1 := by
+  intro D ζ m hζ
+  obtain ⟨k₀, hk₀⟩ := Filter.eventually_atTop.1
+    ((tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 3)).eventually_ge_atTop
+      (max (max D ζ⁻¹) (m : ℝ) ^ 2))
+  refine ⟨k₀, fun k hk => ?_⟩
+  have hX : max (max D ζ⁻¹) (m : ℝ) ≤ Real.sqrt ((3 : ℝ) ^ k) :=
+    (le_abs_self _).trans (Real.abs_le_sqrt (hk₀ k hk))
+  have hDX : D ≤ Real.sqrt ((3 : ℝ) ^ k) :=
+    (le_max_left _ _).trans ((le_max_left _ _).trans hX)
+  have hζX : ζ⁻¹ ≤ Real.sqrt ((3 : ℝ) ^ k) :=
+    (le_max_right _ _).trans ((le_max_left _ _).trans hX)
+  have hmX : (m : ℝ) ≤ Real.sqrt ((3 : ℝ) ^ k) := (le_max_right _ _).trans hX
+  have hr := hrNext k
+  obtain ⟨hε, hD, hm⟩ := hCof
+    (preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ k) * Real.sqrt (2 * (3 : ℝ) ^ k))
+    (Real.sqrt ((3 : ℝ) ^ k)) (rNext k / 100) ((rNext k ^ 2)⁻¹) 1
+    (Real.sqrt_nonneg _) (div_pos hr (by norm_num))
+    (inv_pos.mpr (pow_pos hr 2)) zero_lt_one
+  simp only [preparedSpatialPhysicalQualityRequest, ite_eq_left hr]
+  refine ⟨hDX.trans hD, hε.trans ?_, Nat.cast_le.1 (hmX.trans hm)⟩
+  exact (inv_le_comm₀
+    (add_pos_of_nonneg_of_pos (Real.sqrt_nonneg _) zero_lt_one) hζ).2
+    (hζX.trans (le_add_of_nonneg_right zero_le_one))
+
 /-- **outer 共尾 request ⇒ `hcof`**：`request` 满足共尾子句 `hCof`（`E → ∞` 时 `ε → 0`、`D → ∞`、
 `m → ∞`），`W` 是 outer 的 retention 族（`εcut n / Dcut n / mcut n` 取 `request` 在
 `E = √(3 ^ n)` 处的值，`rNext n > 0`），则 fine 模型窗口共尾。结论即
@@ -51,30 +85,12 @@ theorem hcof_of_cofinal_request_C11HC {pBase : CutoffParameters} {C : ClosedBirt
       D ≤ (W k).fineParameters.modelRadius ∧ (W k).fineParameters.modelAccuracy ≤ ζ ∧
         m ≤ (W k).fineParameters.modelOrder := by
   intro D ζ m hζ
-  obtain ⟨k₀, hk₀⟩ := Filter.eventually_atTop.1
-    ((tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 3)).eventually_ge_atTop
-      (max (max D ζ⁻¹) (m : ℝ) ^ 2))
+  obtain ⟨k₀, hk₀⟩ := preparedSpatialPhysicalQualityRequest_cofinal_C11HC
+    request rNext hCof hrNext D ζ m hζ
   refine ⟨k₀, fun k hk => ?_⟩
-  have hX : max (max D ζ⁻¹) (m : ℝ) ≤ Real.sqrt ((3 : ℝ) ^ k) :=
-    (le_abs_self _).trans (Real.abs_le_sqrt (hk₀ k hk))
-  have hDX : D ≤ Real.sqrt ((3 : ℝ) ^ k) :=
-    (le_max_left _ _).trans ((le_max_left _ _).trans hX)
-  have hζX : ζ⁻¹ ≤ Real.sqrt ((3 : ℝ) ^ k) :=
-    (le_max_right _ _).trans ((le_max_left _ _).trans hX)
-  have hmX : (m : ℝ) ≤ Real.sqrt ((3 : ℝ) ^ k) := (le_max_right _ _).trans hX
-  have hr := hrNext k
-  obtain ⟨hε, hD, hm⟩ := hCof
-    (preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ k) * Real.sqrt (2 * (3 : ℝ) ^ k))
-    (Real.sqrt ((3 : ℝ) ^ k)) (rNext k / 100) ((rNext k ^ 2)⁻¹) 1
-    (Real.sqrt_nonneg _) (by positivity) (by positivity) (by norm_num)
-  have hacc := (W k).fine_accuracy
-  have hrad := (W k).fine_radius
-  have hord := (W k).fine_order
-  simp only [preparedSpatialPhysicalQualityRequest, ite_eq_left hr] at hacc hrad hord
-  refine ⟨hDX.trans (hD.trans hrad), ?_, ?_⟩
-  · refine hacc.trans (hε.trans ?_)
-    exact (inv_le_comm₀ (by positivity) hζ).2 (hζX.trans (by linarith))
-  · exact Nat.cast_le.1 (hmX.trans (hm.trans (Nat.cast_le.2 hord)))
+  obtain ⟨hD, hε, hm⟩ := hk₀ k hk
+  exact ⟨hD.trans (W k).fine_radius, (W k).fine_accuracy.trans hε,
+    hm.trans (W k).fine_order⟩
 
 /-- **接线 example**：patch 后的 outer 结论给出 `hfixed / hrc / hmiOuter / hblockOuter`（outer tuple 的
 合取项）与 `hcof`（上面的定理），`lateLinkedRecordsSupply_of_outer_C12X` 只剩 `hlink`。 -/
@@ -88,8 +104,10 @@ example (P : OrientedThreeStage.{u}) (g : P.Metric) (Dstar : ℝ)
       hChain⟩ := hSelected
   obtain ⟨S, _future, rNext, -, -, -, -, -, hState, -, -, W, F, q, _κ, records, hTuple⟩ := hChain
   have hcof := hcof_of_cofinal_request_C11HC S request rNext hCof (fun n => (hState n).1) W
-  casesm* _ ∧ _
+  have hQualityRaw := hTuple.1.1
   exact (fun _ => trivial)
-    (lateLinkedRecordsSupply_of_outer_C12X S W F q records ‹_› ‹_› ‹_› ‹_› hcof)
+    (lateLinkedRecordsSupply_of_outer_C12X S W F q records
+      hQualityRaw.1.1.2.2.1.1 hQualityRaw.1.1.2.2.1.2.2.2.2
+      hQualityRaw.1.2.2.2.2.1 hQualityRaw.2 hcof)
 
 end GC.LongTime.Ch11

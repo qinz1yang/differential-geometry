@@ -201,16 +201,18 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1 :
   have hΛ₄' : Λ₄ ≤ Λ' := ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_left _ _)
   have hζΛ : ζ⁻¹ ≤ Λ' := (le_max_left _ _).trans (le_max_right _ _)
   have hβΛ : (β 1)⁻¹ ≤ Λ' := (le_max_right _ _).trans (le_max_right _ _)
-  refine ⟨εr, δ', Λ', hεr0, by linarith, hεrcap, hδ'0, hΛs.trans_le hΛs', hζΛ, hβΛ, ?_⟩
+  refine ⟨εr, δ', Λ', hεr0, hεr8.trans_lt (by norm_num), hεrcap, hδ'0,
+    hΛs.trans_le hΛs', hζΛ, hβΛ, ?_⟩
   intro T hT hTΛ e he he1 Λ w hΛ hw hwc δ₀ hδ₀ hδ₀S W _ g B hcoll hder ĝ hcomp heq hle
   obtain ⟨V, hTV, δ, hδ0, hδδ', hev⟩ := htot K hK A hA hΛ hw hwc (εr := εr) (δ' := δ') (e := e)
-    (T := T) hεr0 (by linarith) hδ'0 he he1 hδ₀ (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder ĝ
-    hcomp heq
+    (T := T) hεr0 (hεr8.trans_lt (by norm_num)) hδ'0 he he1 hδ₀
+    (hδ₀S.trans (min_le_left _ _)) W g B hcoll hder ĝ hcomp heq
   refine ⟨V, hTV, δ, hδ0, hδδ', ?_⟩
   have hw'0 : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := by positivity
   have hw'c : w / (2 * (1 + 2 * Λ⁻¹) ^ 3) < euclideanThreeUnitBallVolume := by
-    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ := by have := inv_pos.mpr hΛ; linarith
-    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith [one_le_pow₀ (n := 3) h1]
+    have h1 : 1 ≤ 1 + 2 * Λ⁻¹ :=
+      le_add_of_nonneg_right (mul_nonneg (by norm_num) (inv_nonneg.mpr hΛ.le))
+    have h2 : 1 ≤ 2 * (1 + 2 * Λ⁻¹) ^ 3 := by nlinarith only [one_le_pow₀ (n := 3) h1]
     calc w / (2 * (1 + 2 * Λ⁻¹) ^ 3) ≤ w := div_le_self hw.le h2
       _ < euclideanThreeUnitBallVolume := hwc
   set Rβ : ℝ := 1 + |(β 0)⁻¹| + |(β 1)⁻¹| + |(β 2)⁻¹| + |(β 3)⁻¹| with hRβ
@@ -223,7 +225,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1 :
   intro ρ hρ hρc hρw hsmall
   -- the boundary ratio on the tail
   obtain ⟨h1, hδn0, hδn16, hδ6408, hδβ⟩ := boundaryCounterexampleRatio_tail_BZ1 hδ₀ hβ hn3 hnM
-  have hn0 : (0 : ℝ) < n := by linarith
+  have hn0 : (0 : ℝ) < n := lt_of_lt_of_le (by norm_num : (0 : ℝ) < 3) hn3
   have hnw' : (n : ℝ)⁻¹ ≤ w / (2 * (1 + 2 * Λ⁻¹) ^ 3) := (inv_le_comm₀ hn0 hw'0).mpr hnw
   set Z : Set ((W n).pieceInterior ⊤) :=
     {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x} ∩
@@ -232,9 +234,11 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1 :
     (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)
   have hU1 : ∀ v z, z ∈ Z → dist v z < V * ρ v →
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) v := fun v z hz hvz =>
-    hcand0 (W n) (g n) K _ (by omega) hδn0 ((boundaryCounterexampleRatio_le δ₀ n).trans
-      (hδ₀S.trans (min_le_right _ _))) (B n) (hcoll n) (hder n) hA (ĝ n) (heq n) (hle n) hβ hβ1
-      hδβ hδ6408 hn3 hδn16 hnw' hw'c (by linarith) (by linarith) hn32 ρ hρ (fun p => (hρw p).le)
+    hcand0 (W n) (g n) K _ (le_trans (by decide : 2 ≤ 10) hK) hδn0
+      ((boundaryCounterexampleRatio_le δ₀ n).trans (hδ₀S.trans (min_le_right _ _)))
+      (B n) (hcoll n) (hder n) hA (ĝ n) (heq n) (hle n) hβ hβ1
+      hδβ hδ6408 hn3 hδn16 hnw' hw'c (hT.trans_le hTV).le (by linarith only [hnV])
+      hn32 ρ hρ (fun p => (hρw p).le)
       hsmall v z hz.1 hz.2 hvz
   by_cases hE : ∃ p₀ : (W n).pieceInterior ⊤, ENNReal.ofReal 5 < distanceToBoundary (W n) (g n) p₀
   swap
@@ -274,7 +278,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1 :
     (mul_le_mul_of_nonneg_left (hmin (mem_univ p.val)) hT.le).trans (hlower p)
   have hrV : ∀ p, r p ≤ V * ρ p := fun p => mul_le_mul_of_nonneg_right (hsI p).2 (hρ p).le
   have hrup : ∀ p, r p ≤ V * ρ pmax := fun p =>
-    (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (by linarith))
+    (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (hT.trans_le hTV).le)
   -- the compact candidate envelope: the `V ρ_max`-thickening of `{D ≥ 10}`
   have instP_BZ1 : ProperSpace ((W n).pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (hcomp n)
@@ -288,16 +292,14 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1 :
     have hz10 : ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) z := hz2.1
     refine mem_cthickening_of_dist_le v z _ _ (show ENNReal.ofReal 10 ≤
       distanceToBoundary (W n) (g n) z from hz10.le) ?_
-    have := mem_ball.mp hz1
     rw [dist_comm]
-    linarith [hrup v]
+    exact (mem_ball.mp hz1).le.trans (hrup v)
   have hcand : ∀ v, (ball v (r v) ∩ Z).Nonempty →
       ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) v := by
     rintro v ⟨z, hz1, hz2⟩
     refine hU1 v z hz2 ?_
-    have := mem_ball.mp hz1
     rw [dist_comm]
-    linarith [hrV v]
+    exact (mem_ball.mp hz1).trans_le (hrV v)
   -- ONE selection on the envelope (LC66 + LC77 + LC62 on the complete carrier)
   obtain ⟨J, hfin, hdisj, hmeet, hlocJ, himp⟩ := hsel ((W n).pieceInterior ⊤) (ĝ n) (hcomp n) Ns
     C (mN := mNs) (mC := mC) (fun p => (hhom p).symm (q p)) o (fun p => (hRCD p).some)
@@ -342,7 +344,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_BZ1 :
     fun c hc => (hwit c (hJ5 c hc)).1
   have hRCDF : ∀ c (hc : c ∈ F.centres), Nonempty (RadialConeData (o (F.zero c hc).model)) :=
     fun c _ => hRCD c
-  have hT20 : Λ' ≤ T / 20 := by linarith
+  have hT20 : Λ' ≤ T / 20 := by linarith only [hTΛ]
   refine ⟨Ns, C, mNs, cNs, mC, o, F, hlocF, hbufF, ?_, ?_⟩
   · exact h82 ((W n).pieceInterior ⊤) (ĝ n) (hcomp n) (fun x => ρ x) (fun x => hρ x) F
       (hδδ'.trans_le ((min_le_right _ _).trans (min_le_left _ _))) hRCDF hbufF

@@ -82,8 +82,12 @@ def nativeStageMap_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
 
 /-- At the last stage the native map is the final map (`g₃ = E`). -/
 theorem nativeStageMap_two_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) :
-    C.nativeStageMap_BIFc 2 = C.stageMap 2 :=
-  rfl
+    C.nativeStageMap_BIFc 2 = C.stageMap 2 := by
+  have hstage : C.stage (2 : Fin 3).succ = C.E := rfl
+  exact congrArg
+    (fun f : W.Carrier → BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) =>
+      fun p => Φ.stageProj 2 (f p))
+    hstage
 
 /-- The rank of the final stage map `f_j = π_j ∘ C.E` at `p` (`dim range df_j`). -/
 def stageRank_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) (st : Fin 3)

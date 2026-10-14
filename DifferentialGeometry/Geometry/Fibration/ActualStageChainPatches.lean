@@ -358,9 +358,7 @@ theorem slim_mem_patch_of_domain5_BAS (C : Gaf02Chain P Kj Ξ Γ S eg c cw)
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (by
       change ‖axisCoordCLM_BAS‖ * ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily
         P.zero => ℝ²) (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero)‖ ≤ 1
-      nlinarith [norm_nonneg axisCoordCLM_BAS, norm_nonneg (blockVectorCLM
-        (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-        (.inr (.inl j) : CGPTag P.toLocalChartFamily P.zero))])
+      exact (mul_le_mul h1 h2 (norm_nonneg _) zero_le_one).trans_eq (mul_one 1))
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by linarith only [hΔ]
   exact mem_markedPatch_of_full_marker_BPRE _ _ hu (gafSlimMarker P.toLocalChartFamily P.zero j)
     (norm_blockMarkerCLM_le (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) _)

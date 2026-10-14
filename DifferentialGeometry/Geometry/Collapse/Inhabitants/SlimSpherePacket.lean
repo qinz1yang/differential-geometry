@@ -181,7 +181,8 @@ theorem exists_slimSpherePacket :
   have hvol0 : 0 < μ (ball p 1) := isOpen_ball.measure_pos μ ⟨p, mem_ball_self zero_lt_one⟩
   obtain ⟨v, hv, hvμ⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hvol0
   have hvreal : 0 < (v : ℝ) := by exact_mod_cast hv
-  have hvol : ENNReal.ofReal (v : ℝ) ≤ μ (ball p 1) := by simpa using hvμ.le
+  have hvol : ENNReal.ofReal (v : ℝ) ≤ μ (ball p 1) := by
+    simpa only [ENNReal.ofReal_coe_nnreal] using hvμ.le
   obtain ⟨β₁, hβ₁, hpacket⟩ := exists_slimPacket_threshold hΔ
     (by norm_num : 0 < (1 / 100 : ℝ)) le_rfl 5 (by decide) zero_lt_one hvreal (Function.const ℝ A)
   obtain ⟨β₂, hβ₂, hmodel⟩ := slimChart_model_embedding_threshold hΔ
@@ -205,10 +206,10 @@ theorem exists_slimSpherePacket :
       coverage := fun a ha => by
         have hr : e.symm a ∈ ball p β⁻¹ := by
           rw [mem_ball, ← e.dist_eq, e.apply_symm_apply, he]
-          linarith
+          linarith only [ha, hβ]
         have hm : a ∈ e '' ball p β⁻¹ :=
           ⟨e.symm a, hr, e.apply_symm_apply a⟩
-        exact (Metric.infDist_le_dist_of_mem hm).trans (by simpa using hβ.le) }
+        exact (Metric.infDist_le_dist_of_mem hm).trans (by simpa only [dist_self] using hβ.le) }
   have hcurv : ∀ R, 0 < R → R < β⁻¹ → ∀ k ≤ 5, ∀ x ∈ ball p R,
       CheegerGromovCompactness.curvDerivNorm k slimSphereThreeMetric x ≤ A :=
     fun R hR hRβ k hk x hx => hA k hk x

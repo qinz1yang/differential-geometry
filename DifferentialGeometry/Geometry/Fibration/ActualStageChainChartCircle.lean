@@ -135,7 +135,7 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
   have hρj := hρ j.1
   have hbud : Λ * 102 ≤ 1 / 4 := by
     have h := C.small_BAS
-    nlinarith
+    nlinarith only [h, hΛ, hΔ]
   obtain ⟨Φ, hΦs, -, hΦbd, hΦcl⟩ := R.circle j.1 hj
   obtain ⟨secE, hsecC, hsec⟩ := circle_section_BAS P.toLocalChartPackets hΛ hbud j
   have hΩ := one_le_gafGraphOmega_BAS
@@ -149,19 +149,11 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
     rw [mem_ball_zero_iff] at ha ⊢
     rw [mem_closedBall, dist_eq_norm] at hb
     have h2 : ‖b‖ ≤ ‖b - a‖ + ‖a‖ := by
-      have := norm_sub_le (b - a) (-a)
-      simp only [sub_neg_eq_add, sub_add_cancel, norm_neg] at this
-      linarith
-    linarith
+      simpa only [sub_neg_eq_add, sub_add_cancel, norm_neg] using norm_sub_le (b - a) (-a)
+    linarith only [ha, hb, h2]
   have hsub6 : ∀ a ∈ ball (0 : ℝ²) (11 / 2 * 1), ∀ b ∈ closedBall a (1 / 100), ‖b‖ < 6 := by
     intro a ha b hb
-    rw [mem_ball_zero_iff] at ha
-    rw [mem_closedBall, dist_eq_norm] at hb
-    have h2 : ‖b‖ ≤ ‖b - a‖ + ‖a‖ := by
-      have := norm_sub_le (b - a) (-a)
-      simp only [sub_neg_eq_add, sub_add_cancel, norm_neg] at this
-      linarith
-    linarith
+    exact (mem_ball_zero_iff.mp (hsub a ha hb)).trans (by norm_num)
   cases hO : C.slot 0 with
   | inactive h =>
     exfalso
@@ -206,7 +198,7 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
     refine ⟨secE a, ⟨j, hball, ?_⟩, rfl⟩
     rw [hη]
     rw [mem_ball_zero_iff] at ha
-    linarith
+    linarith only [ha]
   have hxC : ∀ a ∈ ball (0 : ℝ²) (11 / 2 * 1), a ∈ (univ : Set ℝ²) ∧
       ‖(ρ j.1)⁻¹ • cgpGlobalMap P.toLocalChartFamily P.zero (secE a) - Φ a‖ ≤ eg 0 ∧
       9 / 20 * S 0 * ρ j.1 ≤ S 0 * ρ (C.sel 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a))) ∧
@@ -219,23 +211,30 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
     have hval := (hΦcl (secE a) hball (by
       rw [hη']
       rw [mem_ball_zero_iff] at ha
-      linarith)).1
+      linarith only [ha])).1
     rw [hη'] at hval
     have hxe : cgpGlobalMap P.toLocalChartFamily P.zero (secE a) ∈
         gafCloudEnlarged P.toLocalChartFamily P.zero 0 :=
-      gafCloud_subset_enlarged P.toLocalChartFamily P.zero (by linarith) 0 (hcloud a ha)
+      gafCloud_subset_enlarged P.toLocalChartFamily P.zero (by linarith only [hΔ]) 0 (hcloud a ha)
     have hrat := gafCloudEnlarged_preimage_ratio_BAS P.toLocalChartFamily P.zero hΔ hΛ C.small_BAS 0
       (C.sel 0) (C.hsel 0) _ hxe (secE a) (gafStageQ_zero_starProjection_BAS _ _)
     have hsel0 := hρ (C.sel 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a)))
     have hΞle : Ξ 0 ≤ 1 / 10 := O.eps_le
     have hinv : 10 ≤ (Ξ 0)⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) hΞ0]
-      linarith
+      linarith only [hΞle]
     refine ⟨mem_univ a, hval.le, ?_, ?_⟩
-    · nlinarith [hrat.1]
+    · have hlower : 9 / 20 * ρ j.1 ≤
+          ρ (C.sel 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a))) := by
+        linarith only [hrat.1, hsc1]
+      calc
+        9 / 20 * S 0 * ρ j.1 = S 0 * (9 / 20 * ρ j.1) := by ring
+        _ ≤ S 0 * ρ (C.sel 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a))) :=
+          mul_le_mul_of_nonneg_left hlower hS0.le
     · have hr : 0 ≤ S 0 * ρ (C.sel 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a))) := by
-        positivity
-      nlinarith
+        exact mul_nonneg hS0.le hsel0.le
+      have hmul := mul_le_mul_of_nonneg_right hinv hr
+      nlinarith only [hmul, hr]
   -- the local graphs (CGP06 + the output's graph)
   have hm : ∀ a ∈ ball (0 : ℝ²) (11 / 2 * 1),
       ∀ v ∈ C.plane 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a)),
@@ -247,9 +246,9 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
     have h06 := C.cgp06_circle_BAS R j (hcloud a ha) rfl hball (by
       rw [hη]
       rw [mem_ball_zero_iff] at ha
-      linarith) v hv
+      linarith only [ha]) v hv
     rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
-    linarith
+    linarith only [h06]
   have hdim : ∀ a ∈ ball (0 : ℝ²) (11 / 2 * 1),
       Module.finrank ℝ (C.plane 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a))) =
         Module.finrank ℝ ℝ² := by
@@ -310,7 +309,7 @@ theorem cgp07_circle_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c c
     (fun a => S 0 * ρ (C.sel 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a))))
     (fun a => 3 * (Ξ 0)⁻¹ * (S 0 * ρ (C.sel 0 (cgpGlobalMap P.toLocalChartFamily P.zero (secE a)))))
     hxC hgraph hMW (C.stageMap_BAS 0) (cgpGlobalMap P.toLocalChartFamily P.zero) secE ρ _ hc0.le
-    (by linarith) (by linarith) hcont hsecv herr hρs hplat
+    (by linarith only [hc1]) (by linarith only [hc1]) hcont hsecv herr hρs hplat
 
 end Gaf02Chain
 

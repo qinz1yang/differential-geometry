@@ -360,14 +360,29 @@ theorem augmentedModel_eq_sum_BAUGC (Φint : E → BlockSpace (fun _ : ι => ℝ
     (Φb : κ → E → ℝ × ℝ) (z : E) :
     augmentedModel_BAUGC Φint J Φb z = augIntInclCLM_BAUGC (Φint z) +
       ∑ b, augSlotCLM_BAUGC b (augmentedBlocks_BAUGC J Φb b z) := by
+  let f : κ → BlockSpace (fun _ : ι ⊕ κ => ℝ²) :=
+    fun b => augSlotCLM_BAUGC b (augmentedBlocks_BAUGC J Φb b z)
+  have hsum_inl (i : ι) : (∑ b, f b) (Sum.inl i) = 0 :=
+    (blockSpace_sum_apply_BAUGC Finset.univ f (Sum.inl i)).trans
+      (Finset.sum_eq_zero fun b _ =>
+        augSlotCLM_apply_inl_BAUGC b (augmentedBlocks_BAUGC J Φb b z) i)
+  have hsum_inr (b : κ) : (∑ b', f b') (Sum.inr b) =
+      planeBlockEmbed_BAUGA (augmentedBlocks_BAUGC J Φb b z) := by
+    have hs : (∑ b', f b' (Sum.inr b)) = f b (Sum.inr b) :=
+      Finset.sum_eq_single b
+        (fun b' _ hb' =>
+          augSlotCLM_apply_ne_BAUGC (ι := ι) (Ne.symm hb')
+            (augmentedBlocks_BAUGC J Φb b' z))
+        (fun h0 => absurd (Finset.mem_univ b) h0)
+    exact (blockSpace_sum_apply_BAUGC Finset.univ f (Sum.inr b)).trans
+      (hs.trans (augSlotCLM_apply_self_BAUGC b (augmentedBlocks_BAUGC J Φb b z)))
   refine PiLp.ext fun t => ?_
-  rw [PiLp.add_apply, blockSpace_sum_apply_BAUGC]
   rcases t with i | b
-  · rw [augmentedModel_apply_inl_BAUGC, augIntInclCLM_apply_inl_BAUGC,
-      Finset.sum_eq_zero fun b _ => augSlotCLM_apply_inl_BAUGC b _ i, add_zero]
-  · rw [augmentedModel_apply_inr_BAUGC, augIntInclCLM_apply_inr_BAUGC, zero_add,
-      Finset.sum_eq_single b (fun b' _ hb' => augSlotCLM_apply_ne_BAUGC (Ne.symm hb') _)
-        (fun h0 => absurd (Finset.mem_univ b) h0), augSlotCLM_apply_self_BAUGC]
+  · change Φint z i = Φint z i + (∑ b, f b) (Sum.inl i)
+    exact ((congrArg (fun v => Φint z i + v) (hsum_inl i)).trans (add_zero _)).symm
+  · change planeBlockEmbed_BAUGA (augmentedBlocks_BAUGC J Φb b z) =
+      (0 : WithLp 2 (ℝ² × ℝ)) + (∑ b', f b') (Sum.inr b)
+    exact ((zero_add _).trans (hsum_inr b)).symm
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 

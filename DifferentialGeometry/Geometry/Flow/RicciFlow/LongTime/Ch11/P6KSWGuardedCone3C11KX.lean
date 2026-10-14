@@ -234,8 +234,9 @@ theorem
   obtain ⟨hK, hscalar, first, hle, htrace, hstart⟩ := hbi
   have hQp : 0 < Q (phi i) := zero_lt_one.trans_le (hQ (phi i))
   have hwi : c (phi i) ≤ s (phi i) - θ / Q (phi i) := by
-    have h1 : θ / Q (phi i) ≤ s (phi i) - c (phi i) := (div_le_iff₀ hQp).mpr (by linarith)
-    linarith
+    have h1 : θ / Q (phi i) ≤ s (phi i) - c (phi i) :=
+      (div_le_iff₀ hQp).mpr (by simpa only [mul_comm] using hθi)
+    linarith only [h1]
   have hIci : Ici (s (phi i) - θ / Q (phi i)) ⊆ Ici (c (phi i)) := Ici_subset_Ici.mpr hwi
   let K := riemannianClosedBallOf
     (scaleMetric (Q (phi i)) (zero_lt_one.trans_le (hQ (phi i))) (L (phi i)).metric)
@@ -258,7 +259,7 @@ theorem
       (x (phi i)) (Fv z) < ENNReal.ofReal R := hi.2 ⟨z.val, subset_closure z.property, rfl⟩
   have himage (z : V) : Fv z ∈ interior K := by
     apply Geometry.Metric.riemannianBallOf_subset_interior_riemannianClosedBallOf _ _ _
-    exact (hnear z).trans_le (ENNReal.ofReal_le_ofReal (by linarith : R ≤ R + r))
+    exact (hnear z).trans_le (ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right hr.le))
   obtain ⟨Ψ, hΨ, gflow, S, hPsi, hmap, hS, hzero, hmetric, hslabs, hlast, hterminal⟩ :=
     (H (phi i)).exists_historical_localPullback_solution_from_incoming_slab first (last (phi i)) hle
       (G (phi i)) (L (phi i)) (hinit (phi i)) K htrace Fv hFv himage
@@ -277,14 +278,15 @@ theorem
   have hpoint : (H (phi i)).backwardSurvivorIncomingFootprintMap first (last (phi i)) hle
       (G (phi i)) K (Ψ z) = Fv z := congrFun hmap z
   have hqAQ : q (phi i) ≤ A * Q (phi i) :=
-    (hqQ (phi i)).trans (le_mul_of_one_le_left (by linarith [hQ (phi i)]) hA)
+    (hqQ (phi i)).trans (le_mul_of_one_le_left hQp.le hA)
   have hAQp : 0 < A * Q (phi i) := mul_pos (zero_lt_one.trans_le hA) hQp
   have hMc : (C : ℝ) * (2 * (A * Q (phi i))) * (θ / Q (phi i)) ≤ 1 / 2 := by
     have h1 : (C : ℝ) * (2 * (A * Q (phi i))) * (θ / Q (phi i)) =
         2 * ((C : ℝ) * (A * θ)) * (Q (phi i) / Q (phi i)) := by ring
     rw [h1, div_self hQp.ne', mul_one]
-    nlinarith [htime]
-  have hqM : q (phi i) ≤ 2 * (A * Q (phi i)) := by linarith [hqAQ, hAQp]
+    nlinarith only [htime]
+  have hqM : q (phi i) ≤ 2 * (A * Q (phi i)) :=
+    hqAQ.trans (le_mul_of_one_le_left hAQp.le (by norm_num : (1 : ℝ) ≤ 2))
   let U' : Set ((H (phi i)).stage (last (phi i))).Carrier :=
     {z | z ∈ U (phi i) ∧ Rtop (phi i) z ≤ 2 * (A * Q (phi i))}
   have hgd : ∀ z ∈ U', ∀ t, t ≤ s (phi i) → s (phi i) - θ / Q (phi i) ≤ t →
@@ -312,7 +314,7 @@ theorem
       (inter_subset_inter_right _ hIci))
     (RetainedCoreHistory.phiAlmostNonnegative_mono_P6N (hpinchFinal (phi i))
       (inter_subset_inter_right _ hIci)) hscalar htrace hstart
-    (by nlinarith [htime])
+    (by nlinarith only [htime])
   exact h m t ht
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

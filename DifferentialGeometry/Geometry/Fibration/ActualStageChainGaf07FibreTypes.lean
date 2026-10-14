@@ -251,59 +251,40 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
     radialScaledManifold (m := mX) g hmetric (ρ i.1)⁻¹ (inv_pos.mpr hri)
   let kR : CompleteSpace X :=
     (mX.rescale_completeSpace_iff (ρ i.1)⁻¹ (inv_pos.mpr hri)).mpr hMc
-  have hcoordeq : ηc = P'.coord := rfl
   let a' : lineBallOpens (5 * (10 ^ 5 * Δ)) := ⟨a, mem_lineBallOpens_iff.mpr (by linarith only [ha, hΔ0])⟩
-  have hSl : ∀ y : realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
-      P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ)), y.1 ∈ Yi := by
+  -- Elaborate the slab and its induced structures once.
+  let U : TopologicalSpace.Opens X := realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
+    P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ))
+  have hSl : ∀ y : U, y.1 ∈ Yi := by
     intro y
     have hy := mem_realSlabOpens_iff.mp y.2
     exact hYmem y.1 hy.1 hy.2
-  have hηS : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y : realSlabOpens (ball i.1 (10 ^ 6 * Δ))
-      isOpen_ball P'.coord P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ)) =>
-        P'.coord y.1) :=
+  have hηS : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y : U => P'.coord y.1) :=
     hcoordsm.comp_contMDiff (contMDiff_subtype_val (I := 𝓘(ℝ, E3))) (fun y => hYball _ (hSl y))
-  have hgS : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y : realSlabOpens (ball i.1 (10 ^ 6 * Δ))
-      isOpen_ball P'.coord P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ)) =>
-        gi y.1) :=
+  have hgS : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y : U => gi y.1) :=
     hgsm.comp (contMDiff_subtype_val (I := 𝓘(ℝ, E3)))
-  let h : realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
-      P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ)) × ℝ → ℝ :=
+  let h : U × ℝ → ℝ :=
     fun x => (1 - x.2) • P'.coord x.1.1 + x.2 • gi x.1.1
   have hh : ContMDiff (𝓘(ℝ, E3).prod 𝓘(ℝ)) 𝓘(ℝ, ℝ) ∞ h := contMDiff_straightLine hηS hgS
   have h0 : ∀ y, h (y, 0) = P'.coord y.1 := fun y => by
     simp only [h, sub_zero, one_smul, zero_smul, add_zero]
   have hcK : H * (4 / 3) < 1 := by linarith only [hH]
-  have hDS : ∀ (y : realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
-      P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ))) (v : E3),
+  have hDS : ∀ (y : U) (v : E3),
       ‖(show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) gi y.1) v -
         (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) P'.coord y.1) v‖ ≤
-        H * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y.1 v v) := by
-    intro y v
-    have hD := (hgi y.1 (hSl y)).2 v
-    rw [hcoordeq] at hD
-    exact hD
-  have hRS : ∀ (y : realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
-      P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ))), ∃ R : ℝ →L[ℝ] E3,
+        H * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y.1 v v) := fun y v => (hgi y.1 (hSl y)).2 v
+  have hRS : ∀ (y : U), ∃ R : ℝ →L[ℝ] E3,
       (show E3 →L[ℝ] ℝ from mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) P'.coord y.1).comp R =
         ContinuousLinearMap.id ℝ ℝ ∧
-        ∀ w, Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y.1 (R w) (R w)) ≤ 4 / 3 * ‖w‖ := by
-    intro y
-    have hR := (hgi y.1 (hSl y)).1
-    rw [hcoordeq] at hR
-    exact hR
-  have hηdS : ∀ (y : realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
-      P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ))),
-      MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) P'.coord y.1 := by
-    intro y
-    have hd := hηd y.1 (hSl y)
-    rw [hcoordeq] at hd
-    exact hd
+        ∀ w, Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y.1 (R w) (R w)) ≤ 4 / 3 * ‖w‖ :=
+    fun y => (hgi y.1 (hSl y)).1
+  have hηdS : ∀ (y : U),
+      MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) P'.coord y.1 := fun y => hηd y.1 (hSl y)
   have hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a'.1 →
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (fun z => h (z, τ)) y) := fun τ hτ y _ =>
     surjective_mfderiv_straightLine_restrict_GAFC _ P'.coord gi y hτ (hηdS y) (hgd y.1)
       (fun v => Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner y.1 v v)) hH0 hcK (hRS y) (hDS y)
-  have hQ : IsCompact {y : realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
-      P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ)) |
+  have hQ : IsCompact {y : U |
         |P'.coord y.1| ≤ 401 / 100 * (10 ^ 5 * Δ)} := by
     rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
     convert P'.toSlimChart.isCompact_closedSlab_FPRE (a := 401 / 100 * (10 ^ 5 * Δ))
@@ -314,9 +295,8 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
       exact ⟨(mem_realSlabOpens_iff.mp y.2).1, hy⟩
     · rintro ⟨hx, hxa⟩
       exact ⟨⟨x, mem_realSlabOpens_iff.mpr ⟨hx, by nlinarith only [hxa, hΔ0]⟩⟩, hxa, rfl⟩
-  have hloc : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a'.1 → y ∈ {y : realSlabOpens
-      (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord P'.lipschitz.continuous.continuousOn
-        (5 * (10 ^ 5 * Δ)) | |P'.coord y.1| ≤ 401 / 100 * (10 ^ 5 * Δ)} := by
+  have hloc : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a'.1 →
+      y ∈ {y : U | |P'.coord y.1| ≤ 401 / 100 * (10 ^ 5 * Δ)} := by
     intro τ hτ y hy
     have hv := hval y.1 (hSl y)
     have hl := norm_lt_of_level_of_straight_line (V := ℝ) hτ hℓ
@@ -328,8 +308,7 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
   have hreg1 := hreg 1 (right_mem_Icc.mpr zero_le_one)
   let _ := regularFiberChartedSpace (fun y => h (y, 1)) a'.1 hh1 hreg1
   have hinc := contMDiff_regularFiberInclusion (fun y => h (y, 1)) a'.1 hh1 hreg1
-  let ι := (Subtype.val : realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
-      P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ)) → X) ∘
+  let ι := (Subtype.val : U → X) ∘
     (Subtype.val : {y // h (y, 1) = a'.1} → _)
   have hι : ContMDiff 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ) 𝓘(ℝ, E3) ∞ ι :=
     (contMDiff_subtype_val (I := 𝓘(ℝ, E3))).comp hinc
@@ -355,13 +334,10 @@ theorem gaf07_slim_level_standard_GAFC (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc
       simp only [h, sub_self, zero_smul, one_smul, zero_add] at hy
       exact hy
     · rintro ⟨hx, hxa⟩
-      have hxS : x ∈ realSlabOpens (ball i.1 (10 ^ 6 * Δ)) isOpen_ball P'.coord
-          P'.lipschitz.continuous.continuousOn (5 * (10 ^ 5 * Δ)) := by
+      have hxS : x ∈ U := by
         rw [mem_realSlabOpens_iff]
         refine ⟨hYmem' x hx, ?_⟩
-        have h2 : |ηc x| < 5 * (10 ^ 5 * Δ) := hx.2
-        rw [hcoordeq] at h2
-        exact h2
+        exact hx.2
       refine ⟨⟨⟨x, hxS⟩, ?_⟩, rfl⟩
       simp only [h, sub_self, zero_smul, one_smul, zero_add]
       exact hxa

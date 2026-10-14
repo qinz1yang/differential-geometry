@@ -374,8 +374,16 @@ theorem Gaf02Chain.ofOutputs_data {P : LocalChartPackets X g hmetric ρ hρ Λ �
       (Gaf02Chain.ofOutputs hstd hnum sel hsel plane t0 t1 t2 O).plane = plane ∧
       (∀ st, (Gaf02Chain.ofOutputs hstd hnum sel hsel plane t0 t1 t2 O).slot st = .active (O st)) ∧
       ∀ st, ((Gaf02Chain.ofOutputs hstd hnum sel hsel plane t0 t1 t2 O).slot st).map = (O
-          st).ambient :=
-  ⟨rfl, rfl, fun _ => rfl, fun _ => rfl⟩
+          st).ambient := by
+  constructor
+  · exact Eq.refl sel
+  constructor
+  · exact Eq.refl plane
+  constructor
+  · intro st
+    rfl
+  · intro st
+    exact Eq.refl ((O st).ambient)
 
 /-- **GAF01's moduli and the FULL CHOICE evidence in the chain's form** (D66-3): GAF01's shared
 moduli `θ, Ξ` at jet order

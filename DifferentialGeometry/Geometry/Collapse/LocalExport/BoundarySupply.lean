@@ -450,7 +450,8 @@ theorem edgeHeightRaw_apply (x : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     S.edgeHeightRaw x = S.family.edgeB.smoothing x / S.rho x :=
-  Eq.refl (S.edgeHeightRaw x)
+  by
+    rfl
 
 end BoundarySupplyCore
 

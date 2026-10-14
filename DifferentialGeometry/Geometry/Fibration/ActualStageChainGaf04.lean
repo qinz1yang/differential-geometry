@@ -258,29 +258,15 @@ theorem gaf04_edge_G47 {vs ζ Λz : ℝ}
   have hx : cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1) p ∈
       gafCloud P.toLocalChartFamily P.zero 1 :=
     ⟨p, (show p ∈ fc27EdgeSet P.toLocalChartFamily 7 from ⟨i, hpi, hηp, htp⟩), rfl⟩
-  have hloc := ((C.slot 1).bounds _ hx z hz).2.2.2
-    (LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-          (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ
-    ((LinearMap.ker ((blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
-          (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i))) :
-            BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
-          BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ))ᗮ.starProjection
-              (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 1)
-                  p))
-    (fun y hy hmeet => by
-      rw [hsel] at hmeet
-      rw [hplane]
-      exact A.gaf03_input hΔ hΛ hLΛ heg0 heg hε hS.le hSΞ x₀ i hpi hηp htp rfl y hy hmeet)
-  have hr : 0 < ρ (C.sel 1 (cgpProjMap P.toLocalChartFamily P.zero (gafStageTags
-      P.toLocalChartFamily P.zero 1) p)) := hρ _
-  have hself := hFM _ hx ⟨_, mem_closedBall_self (by positivity), mem_ball_self (by positivity)⟩
   let v : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ :=
     blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
       (cgpMarkerTag P.toLocalChartFamily P.zero (.inr (.inr i)))
-  exact (marker_starProjection_orth_ker_G47 v ((C.slot 1).map z)).symm.trans
-    ((congrArg v hloc).trans ((marker_starProjection_orth_ker_G47 v _).trans hself.1))
+  have hvalue : |v ((C.slot 1).map z) - ρ i.1| ≤ 0 :=
+    ((C.slot 1).mean _ hx z hz v
+      (fun y hy hmeet => (hFM y hy hmeet).2) (ρ i.1) 0
+      (fun y hy hmeet => by
+        rw [show v y = ρ i.1 from (hFM y hy hmeet).1, sub_self, abs_zero])).1
+  exact sub_eq_zero.mp (abs_nonpos_iff.mp hvalue)
 
 /-- **GAF04 on the chain, slim stage: `p ∈ B(c_i, 10⁶Δρ(c_i))`, `|η_i(p)| ≤ 7·10⁵Δ`** (B:5896), as
 a consumer of the

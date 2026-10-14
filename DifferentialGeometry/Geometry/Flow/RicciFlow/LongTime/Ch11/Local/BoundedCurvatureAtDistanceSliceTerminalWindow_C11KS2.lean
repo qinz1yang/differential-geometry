@@ -287,7 +287,8 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
       (G n).flow.scalar (t n) (z n)) : False := by
   have hK1 : 1 ≤ K := hK ▸ le_max_right _ _
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
-  have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by linarith [hΛ n, hn0 n]
+  have hRpos (n : ℕ) : 0 < (G n).flow.scalar (t n) (y n) := by
+    linarith only [hΛ n, hn0 n, hK1]
   have hBwpos (n : ℕ) : 0 < Bw n := hθ.trans_le (hBwθ n)
   let a : ℕ → ℝ := fun n => t n - Bw n / (G n).flow.scalar (t n) (y n)
   have hat (n : ℕ) : a n < t n := sub_lt_self _ (div_pos (hBwpos n) (hRpos n))
@@ -299,20 +300,21 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
   have hzmax (n : ℕ) : max (q n) ((G n).flow.scalar (t n) (y n)) ≤
       (G n).flow.scalar (t n) (z n) := by
     refine max_le ?_ ?_
-    · nlinarith [hbad n, hqK n, hRpos n, hn0 n]
-    · nlinarith [hbad n, hRpos n, hn0 n]
+    · nlinarith only [hbad n, hqK n, hRpos n, hn0 n]
+    · nlinarith only [hbad n, hRpos n, hn0 n, hK1]
   have hlpr := localPropagationRadius_pos Cgrad.coe_nonneg
   have hlpr' := localPropagationRadius_le Cgrad.coe_nonneg
   have hsR (n : ℕ) : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
   have hsRm (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
       Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))) :=
-    Real.sqrt_le_sqrt (by linarith [le_max_right (q n) ((G n).flow.scalar (t n) (y n)), hRpos n])
+    Real.sqrt_le_sqrt (by
+      linarith only [le_max_right (q n) ((G n).flow.scalar (t n) (y n)), hRpos n])
   have hsRm' (n : ℕ) : Real.sqrt ((G n).flow.scalar (t n) (y n)) ≤
       Real.sqrt (max (q n) ((G n).flow.scalar (t n) (y n))) :=
     Real.sqrt_le_sqrt (le_max_right _ _)
   have hRadA : A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
-    linarith
+    linarith only [hRad, hA, this]
   have hUreb (n : ℕ) := rebase_ball_subset_C11KS2 ((G n).flow.base.metric (t n)) (U n) (y n) hA
     (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' hRadA (hUy n)
   choose xc Nc pc hxc hxy hpc0 hpcN hchainc hMc hNc using fun n =>
@@ -335,7 +337,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
       max (q n) ((G n).flow.scalar (t n) (y n)) := hxc n
   have hQ1 (n : ℕ) : 1 ≤ (Asl n).flow.scalar (t n) (x n).val := by
     rw [hxQ n]
-    linarith [hQy n, hΛ n, hn0 n]
+    linarith only [hQy n, hΛ n, hn0 n, hK1]
   have hlp := localPropagationRadius_pos Cgrad.coe_nonneg
   have hr₀ (n : ℕ) : 0 < localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n)))) := by
@@ -349,7 +351,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     exact rebase_lam_bound_C11KS2 hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
   have hRad2 : 2 * A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K := by positivity
-    linarith
+    linarith only [hRad, hA, this]
   have hchainUc (n : ℕ) := chain_ball_subset_C11KS2 ((G n).flow.base.metric (t n)) (U n) (y n)
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)
@@ -361,7 +363,8 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     (fun _ => localPropagationRadius Cgrad /
       (2 * Real.sqrt (2 * max (q n) ((G n).flow.scalar (t n) (y n))))) (hpc0 n)
     (fun _ _ => hr₀ n) (hchainc n) (hchainUc n) (hMc n) (hlamc n)
-  have hRad3 : A + (2 * A * Real.sqrt K + 3) ≤ Rad := by linarith
+  have hRad3 : A + (2 * A * Real.sqrt K + 3) ≤ Rad := by
+    linarith only [hRad, hA]
   have hUTP (n : ℕ) := scaled_ball_subset_of_base_ball_C11KS2 (Asl n)
     (zero_lt_one.trans_le (hQ1 n)) (hRpos n)
     (by rw [hxQ n]; exact le_max_right _ _) (x n) (y n) (U n) (hxy n) hA.le
@@ -372,22 +375,22 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     rw [hxQ n]
-    linarith [hQy n, hΛ n, hK1]
+    linarith only [hQy n, hΛ n, hK1]
   have htime : Tendsto (fun n => (Asl n).flow.scalar (t n) (x n).val * t n) atTop atTop := by
     refine tendsto_atTop_mono (fun n => ?_)
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
     have ht0 : 0 ≤ t n := ((H n).toHistory.time_nonneg _).trans (ht n).le
     rw [hxQ n]
     have := mul_le_mul_of_nonneg_right (hQy n) ht0
-    linarith [hΛt n, hK1]
+    linarith only [this, hΛt n, hK1]
   have hσQ (n : ℕ) : 1 ≤ ρ n * Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     have h1 : 1 ≤ ρ n * Real.sqrt ((G n).flow.scalar (t n) (y n)) :=
-      le_trans (by linarith [hn0 n]) (hρ n)
+      le_trans (by linarith only [hn0 n, hK1]) (hρ n)
     have hρpos : 0 ≤ ρ n := by
       by_contra hneg
       have := mul_nonpos_of_nonpos_of_nonneg (not_le.mp hneg).le
         (Real.sqrt_nonneg ((G n).flow.scalar (t n) (y n)))
-      linarith
+      linarith only [h1, this]
     rw [hxQ n]
     exact h1.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hQy n)) hρpos)
   have hQa : ∃ β : ℝ, 0 < β ∧ ∀ᶠ n in atTop,
@@ -422,16 +425,16 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
         le_trans (mul_le_mul_of_nonneg_left (le_max_right _ _) (by norm_num)) hKc'
       have hτB : τ * (G n).flow.scalar (t n) (y n) ≤ Bw n := by
         have h24 : 24 * ((G n).flow.scalar (t n) (y n) * τ) ≤ 4 * M * τ := by
-          nlinarith [mul_nonneg hτ0 (sub_nonneg.mpr hM6)]
-        nlinarith [hBwθ n, mul_comm τ ((G n).flow.scalar (t n) (y n)), hθ]
+          nlinarith only [mul_nonneg hτ0 (sub_nonneg.mpr hM6)]
+        nlinarith only [h24, h4, hBwθ n, hθ]
       have haτ : a n ≤ t n - τ := by
         have : τ ≤ Bw n / (G n).flow.scalar (t n) (y n) := (le_div_iff₀ (hRpos n)).mpr hτB
         change t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ t n - τ
-        linarith
+        linarith only [this]
       exact htr n N pp δ M τ (h0.trans (hpcN n).symm) hδ hUm hch hb hKc' (by
           have := le_max_left (q n) ((G n).flow.scalar (t n) (y n))
-          linarith) h1 hτ0 hτt haτ hC h4 hDD)
-    (2 * A * Real.sqrt K + 1) (by positivity) (by linarith)
+          linarith only [this, hKc', hq n]) h1 hτ0 hτt haτ hC h4 hDD)
+    (2 * A * Real.sqrt K + 1) (by positivity) (by linarith only [])
   obtain ⟨n, hn, hnB⟩ := (hB.and (eventually_gt_atTop ⌈B * K⌉₊)).exists
   let z' : ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen :=
     ⟨z n, hU n (z n)⟩
@@ -440,7 +443,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
   have hsy : 0 < Real.sqrt ((G n).flow.scalar (t n) (y n)) := Real.sqrt_pos.mpr (hRpos n)
   have hratio : Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) ≤
       Real.sqrt K * Real.sqrt ((G n).flow.scalar (t n) (y n)) := by
-    rw [← Real.sqrt_mul (by linarith), hxQ n]
+    rw [← Real.sqrt_mul (by linarith only [hK1]), hxQ n]
     exact Real.sqrt_le_sqrt (hQK n)
   have hxz : riemannianEDistOf ((G n).flow.base.metric (t n)) (xc n) (z n) <
       ENNReal.ofReal (2 * (A / Real.sqrt ((G n).flow.scalar (t n) (y n)))) := by
@@ -479,7 +482,7 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
           rw [div_le_iff₀ hsy]
           exact hratio
       _ < ENNReal.ofReal (2 * A * Real.sqrt K + 1) :=
-          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)
+          (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith only [])
   have hle := hn z' hdist
   have hscal : metricScalarAt ((Asl n).endpointTerminalLimitMetric _).metric z' =
       (G n).flow.scalar (t n) (z n) := metricScalarAt_restrictOpen _ _ _
@@ -494,10 +497,12 @@ private theorem false_of_terminal_counterexamples_age_C11KS2 {ε : ℝ}
         B * (K * (G n).flow.scalar (t n) (y n)) := mul_le_mul_of_nonneg_left hQKn hB0
     have h2 : B * K * (G n).flow.scalar (t n) (y n) ≤ n * (G n).flow.scalar (t n) (y n) :=
       mul_le_mul_of_nonneg_right hceil hRyn.le
-    linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le]
+    linarith only [hle, hbig, h1, h2, hRyn,
+      mul_nonneg (zero_le_one.trans hK1) hRyn.le]
   · have h1 : B * max (q n) ((G n).flow.scalar (t n) (y n)) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg hB0.le (by linarith [hQy n])
-    linarith [mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
+      mul_nonpos_of_nonpos_of_nonneg hB0.le (hRyn.le.trans (hQy n))
+    linarith only [hle, hbig, h1, hRyn,
+      mul_nonneg (zero_le_one.trans hK1) hRyn.le, mul_nonneg hn1 hRyn.le]
 
 /-- **`ShortSLT_C11KS θ` 的 producer（`_C11KS2`，G3，PROVED）**：任意固定 `θ > 0`，SLT 窗口版主定理在
 **固定**窗口 `[t − θ/R(t, y), t]`（CWP 年龄同为 `θ`）上成立，常数 `Q Λ Dcap Rrad ζ₀ Rad` 只依赖开头参数
