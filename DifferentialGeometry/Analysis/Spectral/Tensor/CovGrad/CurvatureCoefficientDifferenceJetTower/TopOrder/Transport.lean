@@ -1210,7 +1210,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
       have h4 : (0 : ℝ) ≤ (i : ℝ) * operatorFieldApplicationGdiag (E := E) i :=
         mul_nonneg (Nat.cast_nonneg _) (operatorFieldApplicationGdiag_nonneg (E := E) i)
       have h5 : (0 : ℝ) ≤ n * cg 0 := mul_nonneg hn_nn (hcg_nn 0)
-      linarith [mul_nonneg h4 h3, mul_nonneg h5 (by linarith : (0:ℝ) ≤ 4 * (2 * (Kc0 (i + 1) * ((i + 1 : ℕ) : ℝ)) + 2 * KQ i))], ?_⟩
+      exact add_nonneg
+        (mul_nonneg (by norm_num)
+          (mul_nonneg h5 (mul_nonneg (by norm_num)
+            (add_nonneg (mul_nonneg (by norm_num) h1)
+              (mul_nonneg (by norm_num) h2)))))
+        (mul_nonneg (by norm_num) (mul_nonneg h4 h3)), ?_⟩
   intro g₁ T htie δ hδ_le hδ0 hbound i
   have hpal := riemannLoweredBackgroundDifference_palatini_repr (I := I) (M := M) g₀ g₁
   set A : SmoothCcTensor g₀ 1 3 :=
@@ -1243,6 +1248,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
       rsDomDomCongrSection (I := I) (M := M) g₀ 1 (3 + i) τ₂ HA with hHPA_def
   obtain ⟨Hd, hHd⟩ := exists_lowerContravariantSlot_head_transport (I := I) (M := M) g₀
     (Equiv.swap (0 : Fin 4) 1) PA i HPA
+  clear_value A PA HeadCore HA HPA
   refine ⟨Hd, ?_, ?_⟩
   · intro x
     have h1 := (hHd x).1
@@ -1261,9 +1267,9 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
         riemannianFiberNormSq_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 1 (3 + i) τ₂ HA x]
       rw [hHA_def, riemannianFiberNormSq_castCcTensorRank_eq (I := I) (M := M) g₀ 1
         (by omega : 2 + (i + 1) = 3 + i) HeadCore x]
-      linarith [riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (2 + (i + 1)) x
-        (HeadCore.toSection x)]
+      exact le_of_eq (by ring)
     have hHC := (hbot g₁ T htie hδ_le hδ0 hbound (i + 1) x).1
+    rw [← hHeadCore_def] at hHC
     rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g₀ 0 2
       (show (i + 1) + 1 = i + 2 from by omega) T x] at hHC
     have hgW := hcg 0 x
@@ -1289,7 +1295,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
               4 * (Kt0 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x)) := by
             refine le_trans hHPA_riemannianFiberNormSq ?_
-            linarith [hHC]
+            exact mul_le_mul_of_nonneg_left hHC (by norm_num)
           have hng : 0 ≤ n * riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
               ((riemannianMetricCcTensor (I := I) (M := M) g₀).toSection x) :=
             mul_nonneg hn_nn hgW_nn
@@ -1373,7 +1379,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
           (iteratedCovGrad (I := I) g₀ 1 3 i A).toSection x - HA.toSection x from by
         rw [SmoothCcTensor.toSection_sub]; rfl]
       rw [tensorRS_domDomCongr_sub (I := I) (M := M) τ₁, tensorRS_domDomCongr_sub (I := I) (M := M) τ₂]
-      abel
+      exact sub_sub_sub_comm _ _ _ _
     have hPAHPA : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (3 + i) x
         ((iteratedCovGrad (I := I) g₀ 1 3 i PA - HPA).toSection x) ≤
         4 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (3 + i) x
@@ -1382,8 +1388,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
       refine le_trans (riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 1 (3 + i) x _ _) ?_
       rw [riemannianFiberNormSq_domDomCongr_covariant (I := I) (M := M) g₀ 1 (3 + i) x τ₁ _,
         riemannianFiberNormSq_domDomCongr_covariant (I := I) (M := M) g₀ 1 (3 + i) x τ₂ _]
-      linarith [riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (3 + i) x
-        ((iteratedCovGrad (I := I) g₀ 1 3 i A - HA).toSection x)]
+      exact le_of_eq (by ring)
     have hAHA : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (3 + i) x
         ((iteratedCovGrad (I := I) g₀ 1 3 i A - HA).toSection x) ≤
         2 * (Kc0 (i + 1) * ((i + 1 : ℕ) : ℝ)) * Wfin + 2 * KQ i * Wfin := by
@@ -1415,7 +1420,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
         refine le_trans (connectionDifferenceResidualGridSum_le_boundedFactorGridWindow b hb (i + 1)) ?_
         rw [show (i + 1) + 2 = i + 3 from by omega]
       have hqW := hKQ g₁ T htie hδ_le hδ0 hbound i x
-      linarith [hresW, hqW, hWfin_nn, hKc0_nn (i + 1), hKQ_nn i]
+      linarith only [hresW, hqW]
     have hcorr : ∀ k ∈ Finset.range i,
         (n * riemannianFiberNormSq (I := I) (M := M) g₀ 1 ((2 + 1) + (i - (k + 1))) x
           ((iteratedCovGrad (I := I) g₀ 1 (2 + 1) (i - (k + 1)) PA).toSection x)) *
@@ -1472,8 +1477,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
           ((iteratedCovGrad (I := I) g₀ 1 (2 + 1) i PA - HPA).toSection x) ≤
           4 * (2 * (Kc0 (i + 1) * ((i + 1 : ℕ) : ℝ)) * Wfin + 2 * KQ i * Wfin) := by
         refine le_trans hPAHPA ?_
-        linarith [hAHA, riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (3 + i) x
-          ((iteratedCovGrad (I := I) g₀ 1 3 i A - HA).toSection x)]
+        exact mul_le_mul_of_nonneg_left hAHA (by norm_num)
       have hgW_nn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 2 x
         ((riemannianMetricCcTensor (I := I) (M := M) g₀).toSection x)
       have hd_nn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 ((2 + 1) + i) x
@@ -1495,7 +1499,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
                 (mul_nonneg (hKc0_nn _) (Nat.cast_nonneg _))) hWfin_nn
             have h2 : (0 : ℝ) ≤ 2 * KQ i * Wfin :=
               mul_nonneg (mul_nonneg (by norm_num) (hKQ_nn i)) hWfin_nn
-            linarith
+            exact mul_nonneg (by norm_num) (add_nonneg h1 h2)
     calc 2 * (n * riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
             ((riemannianMetricCcTensor (I := I) (M := M) g₀).toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g₀ 1 ((2 + 1) + i) x

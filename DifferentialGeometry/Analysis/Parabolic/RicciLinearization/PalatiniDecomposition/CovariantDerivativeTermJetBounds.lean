@@ -901,6 +901,14 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
           (mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCR_nn w)))
           (Combinatorics.windowPairCellCount_nonneg _ _))), ?_⟩
   intro T hTsymm hT0 δ hδ_le hδ0 hδ hδZ s hs i x
+  let R : SmoothCcTensor g₀ 0 4 :=
+    deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s
+  let A : SmoothCcTensor g₀ 6 2 :=
+    cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
+      (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
+  let F : SmoothCcTensor g₀ 2 6 :=
+    rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
+      (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R)
   set b : ℕ → ℝ := fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
     ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x) with hb_def
   have hb : ∀ l', 0 ≤ b l' :=
@@ -922,13 +930,13 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
     intro y v w'
     have hraw := convexPerturbation_gFibreOpBound_abs (I := I) g₀ T 0 hδ hδZ s y v w'
     have heq : |1 - s| * δ + |s| * δ = δ := by
-      rw [abs_of_nonneg (by linarith : (0 : ℝ) ≤ 1 - s), abs_of_nonneg hs0]
-      ring
+      rw [abs_of_nonneg (sub_nonneg.mpr hs1), abs_of_nonneg hs0,
+        sub_mul, one_mul, sub_add_cancel]
     rwa [heq] at hraw
   have hcP : convexPerturbation (I := I) g₀ T 0 s = s • T := by
     rw [convexPerturbation, smul_zero, zero_add]
-  have hss : 0 ≤ s * s := mul_nonneg hs0 hs0
-  have hs2 : s * s ≤ 1 := by nlinarith only [hs0, hs1]
+  have hs2 : s * s ≤ 1 :=
+    (mul_le_mul hs1 hs1 hs0 zero_le_one).trans (le_of_eq (one_mul (1 : ℝ)))
   have hPT : ∀ (l' : ℕ) (y : M), riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') y
       ((iteratedCovGrad (I := I) g₀ 0 2 l'
         (convexPerturbation (I := I) g₀ T 0 s)).toSection y) ≤
@@ -941,8 +949,9 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
       rw [SmoothCcTensor.toSection_smul]
       rfl]
     rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 0 (2 + l') y]
-    nlinarith only [riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') y
-      ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection y), hss, hs2]
+    simpa only [pow_two, one_mul] using mul_le_mul_of_nonneg_right hs2
+      (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') y
+        ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection y))
   have hlift : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
@@ -955,106 +964,77 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
             ![(-1 : ℝ), -1, 1] s)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
         ((iteratedCovGrad (I := I) g₀ 2 2 i
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))))).toSection x) := by
+          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 A F)).toSection x) := by
     rw [lrTerm_sub_family_eq_pairTrace (I := I) (M := M) g₀ T hδ_lt hδ hδZ hTsymm
       ⟨hs0, hs1⟩]
     rw [iteratedCovGrad_smul_real]
     rw [show (((-1 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))))).toSection x) =
+        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 A F)).toSection x) =
         (-1 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 i
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))))).toSection x) from by
+          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 A F)).toSection x) from by
       rw [SmoothCcTensor.toSection_smul]
       rfl]
     rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul]
-    norm_num
+    simp only [pow_two, neg_mul_neg, one_mul]
   rw [hlift]
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
     (I := I) (M := M) g₀ i 2 6 2
-    (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-    (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-      (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-        (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))) x) ?_
+    A
+    F x) ?_
   have hWtower : ∀ w, w ≤ i →
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
-        ((iteratedCovGrad (I := I) g₀ 2 6 w
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s)))).toSection x) ≤
+        ((iteratedCovGrad (I := I) g₀ 2 6 w F).toSection x) ≤
       (fr * (fr * CR w)) * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) := by
     intro w hw
     have hperm : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
-        ((iteratedCovGrad (I := I) g₀ 2 6 w
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s)))).toSection x) =
+        ((iteratedCovGrad (I := I) g₀ 2 6 w F).toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
           ((iteratedCovGrad (I := I) g₀ 2 6 w
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))).toSection x) :=
+              R)).toSection x) :=
       riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 2 6
         termPairTraceSlotPerm6
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-          (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s)))
+          R)
+        F
         (fun y d => by
           rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) w x
     rw [hperm]
     have h1 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 5
       (slotExtendIter (I := I) (M := M) g₀ 0 4 1
-        (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s)) w x
+        R) w x
     have h2 := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 4
-      (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s) w x
+      R w x
     have h3 := hCR T hT0 hδ_le hδ0 hδ hδZ ⟨hs0, hs1⟩ w (i + 1) (by omega) x
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
           ((iteratedCovGrad (I := I) g₀ 2 6 w
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-              (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))).toSection x)
+              R)).toSection x)
         ≤ fr * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (5 + w) x
             ((iteratedCovGrad (I := I) g₀ 1 5 w
               (slotExtendIter (I := I) (M := M) g₀ 0 4 1
-                (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))).toSection x) := h1
+                R)).toSection x) := h1
       _ ≤ fr * (fr * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
             ((iteratedCovGrad (I := I) g₀ 0 4 w
-              (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s)).toSection x)) :=
+              R).toSection x)) :=
           mul_le_mul_of_nonneg_left h2 hfr_nn
       _ ≤ fr * (fr * (CR w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))) := by
           refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h3 hfr_nn) hfr_nn
       _ = (fr * (fr * CR w)) * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) := by
-          ring
+          simp only [mul_assoc]
   have hcell : ∀ u ∈ Finset.range (i + 1),
       riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + u) x
-          ((iteratedCovGrad (I := I) g₀ 6 2 u
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
-              (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))).toSection x) *
+          ((iteratedCovGrad (I := I) g₀ 6 2 u A).toSection x) *
         ∑ w ∈ Finset.range (i + 1 - u),
           riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
-            ((iteratedCovGrad (I := I) g₀ 2 6 w
-              (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-                (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                  (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s)))).toSection x) ≤
+            ((iteratedCovGrad (I := I) g₀ 2 6 w F).toSection x) ≤
       ((((u + 1 : ℕ) : ℝ) * CP u) * ∑ w ∈ Finset.range (i + 1 - u),
         (fr * (fr * CR w)) * Combinatorics.windowPairCellCount (u + 1) (w + 3)) * W := by
     intro u hu
     rw [Finset.mem_range] at hu
     have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + u) x
-        ((iteratedCovGrad (I := I) g₀ 6 2 u
-          (cometricDoublePairTraceCoefficient (I := I) (M := M) g₀
-            (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))).toSection x) ≤
+        ((iteratedCovGrad (I := I) g₀ 6 2 u A).toSection x) ≤
         (((u + 1 : ℕ) : ℝ) * CP u) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) := by
       have h0 := hCP (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
@@ -1081,13 +1061,11 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
               Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1)) :=
             mul_le_mul_of_nonneg_left hmono2 (hCP_nn u)
         _ = (((u + 1 : ℕ) : ℝ) * CP u) *
-              Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) := by ring
+              Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) := by
+            rw [← mul_assoc, mul_comm (CP u) (((u + 1 : ℕ) : ℝ))]
     have hA2 : (∑ w ∈ Finset.range (i + 1 - u),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
-          ((iteratedCovGrad (I := I) g₀ 2 6 w
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s)))).toSection x)) ≤
+          ((iteratedCovGrad (I := I) g₀ 2 6 w F).toSection x)) ≤
         ∑ w ∈ Finset.range (i + 1 - u),
           (fr * (fr * CR w)) * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) := by
       refine Finset.sum_le_sum fun w hw => ?_
@@ -1095,10 +1073,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
       exact hWtower w (by omega)
     have hsum_nn : (0 : ℝ) ≤ ∑ w ∈ Finset.range (i + 1 - u),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + w) x
-          ((iteratedCovGrad (I := I) g₀ 2 6 w
-            (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 termPairTraceSlotPerm6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s)))).toSection x) :=
+          ((iteratedCovGrad (I := I) g₀ 2 6 w F).toSection x) :=
       Finset.sum_nonneg fun w _ =>
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + w) x _
     have hA1_rhs_nn : (0 : ℝ) ≤ (((u + 1 : ℕ) : ℝ) * CP u) *
@@ -1132,7 +1107,8 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
           ((fr * (fr * CR w)) * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))
         = ((((u + 1 : ℕ) : ℝ) * CP u) * (fr * (fr * CR w))) *
             (Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
-              Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) := by ring
+              Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) :=
+            mul_mul_mul_comm _ _ _ _
       _ ≤ ((((u + 1 : ℕ) : ℝ) * CP u) * (fr * (fr * CR w))) *
             (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
               Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1 + (w + 3) - 1)) := by
@@ -1146,7 +1122,8 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
               (mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCR_nn w))))
           exact mul_le_mul_of_nonneg_left hmono hcnt_nn
       _ = ((((u + 1 : ℕ) : ℝ) * CP u) * ((fr * (fr * CR w)) *
-            Combinatorics.windowPairCellCount (u + 1) (w + 3))) * W := by ring
+            Combinatorics.windowPairCellCount (u + 1) (w + 3))) * W := by
+          simp only [mul_assoc]
   refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
     (operatorFieldApplicationGdiag_nonneg (E := E) i)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]

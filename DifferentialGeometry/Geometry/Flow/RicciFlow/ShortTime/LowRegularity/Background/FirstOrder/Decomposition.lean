@@ -1038,6 +1038,31 @@ private theorem c0bg_aff
         simp only [Q, A3, Z, L]
         ring
 
+private theorem c0bg_pair_factor
+    (bs b0 b1 a c2 c3 lr d : ℝ) :
+    (bs * (1 + a ^ 2) * (c3 * lr * d + c2 * d + d)) ^ 2 +
+        (b0 * (c3 * lr * d) + b1 * (c2 * d) +
+          b1 * a * (c2 * d) + b1 * d + b1 * a * d) ^ 2 =
+      ((bs * (1 + a ^ 2) * (c3 * lr + c2 + 1)) ^ 2 +
+        (b0 * (c3 * lr) + b1 * c2 + b1 * a * c2 + b1 + b1 * a) ^ 2) * d ^ 2 := by
+  have hp : c3 * lr * d + c2 * d + d = (c3 * lr + c2 + 1) * d := by ring
+  have hq : b0 * (c3 * lr * d) + b1 * (c2 * d) +
+      b1 * a * (c2 * d) + b1 * d + b1 * a * d =
+      (b0 * (c3 * lr) + b1 * c2 + b1 * a * c2 + b1 + b1 * a) * d := by ring
+  rw [hp, hq, ← mul_assoc]
+  conv_lhs =>
+    rhs
+    rw [mul_pow]
+  conv_lhs =>
+    lhs
+    rw [mul_pow]
+  rw [add_mul]
+
+private theorem c0bg_pair_combine (pb qb ps qs d : ℝ) :
+    2 * (2 * (pb ^ 2 + qb ^ 2) * d ^ 2 + 2 * (ps ^ 2 + qs ^ 2) * d ^ 2) =
+      4 * (pb ^ 2 + qb ^ 2 + ps ^ 2 + qs ^ 2) * d ^ 2 := by
+  ring
+
 private theorem c0bg_pair
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M) :
@@ -1209,7 +1234,7 @@ private theorem c0bg_pair
             (max ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖
                 ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U‖ *
               ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
-                ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖) := by ring
+                ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖) := mul_assoc _ _ _
         _ ≤ (1 / ρ) * (r0 * D) := hscaled
     calc
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T -
@@ -1223,8 +1248,7 @@ private theorem c0bg_pair
           change D + _ ≤ D + _
           exact add_le_add_right hscaled' D
       _ = Lr * D := by
-        simp only [Lr]
-        ring
+        simp only [Lr, add_mul, one_mul, mul_assoc]
   have hSV3j : covariantJetNormSq (I := I) (M := M) g 3 (S - V) ≤ D3 ^ 2 := by
     refine (hjet3 (S - V)).trans ?_
     have hSV3' :
@@ -1255,8 +1279,9 @@ private theorem c0bg_pair
           (lt_of_le_of_lt hδ_le (by norm_num)) hVδ hZδ).zeroOrderCoefficient) ≤
       2 * (Pb ^ 2 + Qb ^ 2) * D ^ 2 := by
     refine hbg.trans (le_of_eq ?_)
-    simp only [Pb, Qb, D2, D3, W]
-    ring
+    simpa only [Pb, Qb, D2, D3, W, mul_add, add_mul, mul_assoc] using
+      congrArg (fun z : ℝ => 2 * z)
+        (c0bg_pair_factor (Bsb R2) (B0b R2) (B1b R2) A3 C2 C3 Lr D)
   have hself' : covariantJetNormSq (I := I) (M := M) g 2
       ((lowerScaleActionCoefficients (I := I) (M := M) g g S
           (lt_of_le_of_lt hδ_le (by norm_num)) hSδ hZδ).zeroOrderCoefficient -
@@ -1264,8 +1289,9 @@ private theorem c0bg_pair
           (lt_of_le_of_lt hδ_le (by norm_num)) hVδ hZδ).zeroOrderCoefficient) ≤
       2 * (Ps ^ 2 + Qs ^ 2) * D ^ 2 := by
     refine hself.trans (le_of_eq ?_)
-    simp only [Ps, Qs, D2, D3, W]
-    ring
+    simpa only [Ps, Qs, D2, D3, W, mul_add, add_mul, mul_assoc] using
+      congrArg (fun z : ℝ => 2 * z)
+        (c0bg_pair_factor (Bss R2) (B0s R2) (B1s R2) A3 C2 C3 Lr D)
   let AT : LowerScaleActionCoefficients g := backgroundDifferenceLowerScaleActionCoefficients (I := I) (M := M)
     g gB hρ.le hδ0 hδ_le hreal T
   let AU : LowerScaleActionCoefficients g := backgroundDifferenceLowerScaleActionCoefficients (I := I) (M := M)
@@ -1296,21 +1322,19 @@ private theorem c0bg_pair
           2 * (2 * (Pb ^ 2 + Qb ^ 2) * D ^ 2 +
             2 * (Ps ^ 2 + Qs ^ 2) * D ^ 2) :=
         mul_le_mul_of_nonneg_left hsum (by norm_num)
-      _ = Ebg * D ^ 2 := by
-        simp only [Ebg]
-        ring
+      _ = Ebg * D ^ 2 := c0bg_pair_combine Pb Qb Ps Qs D
       _ = (Kc * D) ^ 2 := by
-        rw [show (Kc * D) ^ 2 = Kc ^ 2 * D ^ 2 by ring, hKcsq]
+        rw [mul_pow, hKcsq]
   have hout := hact AT AU (Kc * D) (mul_nonneg hKc hD) hcoeff
   refine ⟨?_, ?_⟩
   · calc
       ‖AT.firstOrderActionThirdToSecondOrder (I := I) (M := M) - AU.firstOrderActionThirdToSecondOrder (I := I) (M := M)‖ ≤
           Ca * (Kc * D) := hout.1
-      _ = Ca * Kc * D := by ring
+      _ = Ca * Kc * D := (mul_assoc Ca Kc D).symm
   · calc
       ‖AT.firstOrderActionSecondToFirstOrder (I := I) (M := M) - AU.firstOrderActionSecondToFirstOrder (I := I) (M := M)‖ ≤
           Ca * (Kc * D) := hout.2
-      _ = Ca * Kc * D := by ring
+      _ = Ca * Kc * D := (mul_assoc Ca Kc D).symm
 
 theorem hasBackgroundDifferenceContinuousOperatorExtensions
     (hDim : Module.finrank ℝ E = 3)

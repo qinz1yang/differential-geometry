@@ -126,21 +126,23 @@ theorem edgeProj_submersion_R74 (A : SmoothStageBases74 S) :
     ∀ x : S.edgeParent_R74, Surjective (mfderiv W.model (𝓡 1) (S.edgeProj_R74 A) x) := by
   let _ := A.edgeChartedSpace1
   have hman := A.edge_isManifold1.1
-  rintro ⟨y, hy⟩
+  intro x
   refine surjective_mfderiv_of_val_ne_zero_R74 (W := S.chain.toChain.finalBase_BAS 1)
-    A.edge_isManifold1.2.1 (by simp) (S.edgeProj_smooth_R74 A) ⟨y, hy⟩ ?_
+    A.edge_isManifold1.2.1 (by simp) (S.edgeProj_smooth_R74 A) x ?_
   intro hzero
-  have hy' := hy
-  obtain ⟨p, hp, hpx⟩ := hy'
+  have hx := x.2
+  obtain ⟨p, hp, hpx⟩ := hx
   obtain ⟨j, hjb, hjc, hjh⟩ := hp
   obtain ⟨-, hsub⟩ := A.proj.edge_submersion j hjb hjc hjh
-  subst hpx
-  have hπ := ((S.stageProjW_smooth_R74 1) (M.ψ p)).mdifferentiableAt (by simp)
+  have hπx := ((S.stageProjW_smooth_R74 1) x.1).mdifferentiableAt (by simp)
   have h0 := mfderiv_comp_subtype_val_R74 (I := W.model) S.edgeParent_R74
     (g := fun z : S.edgeParent_R74 => ((S.edgeProj_R74 A z : ↥(S.chain.toChain.finalBase_BAS 1)) :
-      S.blockSpace_R74)) (fun _ => rfl) ⟨M.ψ p, hy⟩ hπ
-  have h0' : mfderiv W.model 𝓘(ℝ, S.blockSpace_R74) (S.stageProjW_R74 1) (M.ψ p) = 0 :=
-    h0.symm.trans hzero
+      S.blockSpace_R74)) (fun _ => rfl) x hπx
+  have h0' : mfderiv W.model 𝓘(ℝ, S.blockSpace_R74) (S.stageProjW_R74 1) (M.ψ p) = 0 := by
+    exact Eq.mpr (congrArg (fun y : W.Carrier =>
+      mfderiv W.model 𝓘(ℝ, S.blockSpace_R74) (S.stageProjW_R74 1) y = 0) hpx)
+      (h0.symm.trans hzero)
+  have hπ := ((S.stageProjW_smooth_R74 1) (M.ψ p)).mdifferentiableAt (by simp)
   have hns := not_surjective_mfderiv_of_zero_R74 (ψ := (M.ψ : M.X → W.Carrier))
     (pr := S.stageProjW_R74 1)
     ((S.F.ρ j.1)⁻¹ • axisCoordCLM_BAS.comp (gafEdgeVector _ _ j)) p

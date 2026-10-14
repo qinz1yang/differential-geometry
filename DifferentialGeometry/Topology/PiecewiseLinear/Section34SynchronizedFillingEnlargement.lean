@@ -75,12 +75,55 @@ theorem Section34SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
       u '' (R.space ∪ W) ∩ Bs =
         (u ∘ H) '' ((A₁ ∪ ⋃ k, η₁ k '' Icc (0 : ℝ) c) ×ˢ Icc (0 : ℝ) 1)) ∧
       Disjoint (u '' (R.space ∪ W)) Z := by
-  obtain ⟨P, u, R, g₀, a, A₀, A₁, δ₀, δ₁, hP, hu, hcell, hRfin, hR, hRP, -, -,
-    -, -, hfront, -, hfirst, hsecond, -, -, ha, -, -, -, hδ₀, hδ₁, hδ₀₀, hδ₀₁,
-    hδ₁₀, hδ₁₁, hcover, hinter, -, -, C, f, α, β, hCdis, -, hfamily,
-    c₀, L, W₀, ρ, _, -, -, -, -, -, hsupport₀, hc₀, -, _, _, -, _, hLnhds, _, _, hWP₀,
-    _, hρ₀, hzero, hWR₀, _, hread, _, hlevels, Hc, θ, e, ν, -, hg, hends, hface₀,
-    hface₁, hPg, hframe⟩ := h
+  obtain ⟨P, u, R, g₀, a, A₀, A₁, δ₀, δ₁, hbaseData⟩ := h
+  have hP := hbaseData.1
+  have hu := hbaseData.2.1
+  have hcell := hbaseData.2.2.1
+  have hRfin := hbaseData.2.2.2.1
+  have hR := hbaseData.2.2.2.2.1
+  have hRP := hbaseData.2.2.2.2.2.1
+  have hfront := hbaseData.2.2.2.2.2.2.2.2.2.2.1
+  have hfirst := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsecond := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have ha := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₀ := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₁ := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₀₀ := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₀₁ := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₁₀ := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hδ₁₁ := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hcover := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hinter := hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨C, f, α, β, hfamilyData⟩ :=
+    hbaseData.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hCdis := hfamilyData.1
+  have hfamily := hfamilyData.2.2.1
+  obtain ⟨c₀, L, W₀, ρ, hcollarData⟩ := hfamilyData.2.2.2
+  obtain ⟨_, hcollarTail1⟩ := hcollarData
+  have hsupport₀ := hcollarTail1.2.2.2.2.2.1
+  have hc₀ := hcollarTail1.2.2.2.2.2.2.1
+  obtain ⟨_, hcollarTail2⟩ := hcollarTail1.2.2.2.2.2.2.2.2
+  obtain ⟨_, hcollarTail3⟩ := hcollarTail2
+  obtain ⟨_, hcollarTail4⟩ := hcollarTail3.2
+  have hLnhds := hcollarTail4.1
+  obtain ⟨_, hcollarTail5⟩ := hcollarTail4.2
+  obtain ⟨_, hcollarTail6⟩ := hcollarTail5
+  have hWP₀ := hcollarTail6.1
+  obtain ⟨_, hcollarTail7⟩ := hcollarTail6.2
+  have hρ₀ := hcollarTail7.1
+  have hzero := hcollarTail7.2.1
+  have hWR₀ := hcollarTail7.2.2.1
+  obtain ⟨_, hcollarTail8⟩ := hcollarTail7.2.2.2
+  have hread := hcollarTail8.1
+  obtain ⟨_, hcollarTail9⟩ := hcollarTail8.2
+  have hlevels := hcollarTail9.1
+  obtain ⟨Hc, θ, e, ν, hframeData⟩ := hcollarTail9.2
+  have hg := hframeData.2.1
+  have hends := hframeData.2.2.1
+  have hface₀ := hframeData.2.2.2.1
+  have hface₁ := hframeData.2.2.2.2.1
+  have hPg := hframeData.2.2.2.2.2.1
+  have hframe := hframeData.2.2.2.2.2.2
   let _ : Finite R.faces := hRfin.to_subtype
   let Q := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
   let g := Hc ∘ g₀
@@ -135,7 +178,7 @@ theorem Section34SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
   have hWR : W ∩ R.space = frontier R.space := by
     apply Subset.antisymm ((inter_subset_inter_left _ hWW).trans hWR₀.subset)
     intro x hx
-    exact ⟨hzero x hx ▸ hρ.bijOn.mapsTo ⟨hx, by constructor <;> linarith⟩,
+    exact ⟨hzero x hx ▸ hρ.bijOn.mapsTo ⟨hx, ⟨le_rfl, hc.le⟩⟩,
       hRclosed.frontier_subset hx⟩
   have hAQ : A₀ ⊆ Q :=
     (subset_union_left.trans hcover.subset).trans
@@ -165,7 +208,7 @@ theorem Section34SeamMarkedBandFilling.exists_synchronized_enlargement_avoiding
     refine ⟨(t / 2 + 1 / 2, 0), ?_, rfl⟩
     rw [frontier_prod_eq, isClosed_Icc.closure_eq, frontier_Icc (zero_le_one' ℝ)]
     refine Or.inl ⟨?_, by simp⟩
-    constructor <;> linarith [ht.1, ht.2, (hframe k).2.2.2.1]
+    constructor <;> linarith only [ht.1, ht.2, (hframe k).2.2.2.1]
   have hγsides (k : Fin 2) := hg.image_base_arc_sides_of_signed_seam_formulas hends
     hu.injOn hRP hAQ hBQ hface₀ hface₁ hfirst hsecond
     (hfamily k).2.2.2.2.2.1 (hfamily k).2.2.2.2.2.2.1

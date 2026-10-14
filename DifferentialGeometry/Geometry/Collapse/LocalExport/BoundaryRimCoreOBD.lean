@@ -36,6 +36,24 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
+private theorem edgeSet_inter_level_eq_vertical_OBD {W : CompactCarrier.{0}} {m : ℕ}
+    {Et : BoundaryTori W m} (A : SmoothStageGeometry74 W Et) (cut : StageCutChoice74 A)
+    (F : EdgeCutFacts74 A cut) (ratio : W.Carrier → ℝ) (level : ℝ)
+    (hheight : ∀ x : A.edge.parent, A.edge.height x = ratio x)
+    (hlevel : A.edge.level = level) :
+    cut.edgeSet ∩ {y | ratio y = level} = (edgeBundle74 A cut F).vertical := by
+  apply Set.ext
+  intro y
+  constructor
+  · rintro ⟨⟨h, hc, _⟩, hyT⟩
+    refine ⟨⟨y, A.edge.mem_restrictParent_of h (cut.C₂_sub hc)⟩, ⟨hc, ?_⟩, rfl⟩
+    change A.edge.height ⟨y, h⟩ = A.edge.level
+    exact (hheight ⟨y, h⟩).trans (hyT.trans hlevel.symm)
+  · rintro ⟨x, ⟨hc, hh⟩, rfl⟩
+    have hxpar : (x : W.Carrier) ∈ A.edge.parent := A.edge.restrictParent_le _ x.2
+    have hh' : A.edge.height ⟨x, hxpar⟩ = A.edge.level := hh
+    exact ⟨⟨hxpar, hc, hh'.le⟩, (hheight ⟨x, hxpar⟩).symm.trans (hh'.trans hlevel)⟩
+
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -64,21 +82,12 @@ theorem edgeSet_inter_M₃_eq_vertical_OBD (geom : BoundaryGeometricExports74b C
   have h1 : P.cut.edgeSet ∩ P.cut.M₃ = dec.slim.verticalFace := by
     exact (congrArg₂ (fun s t : Set W.Carrier => s ∩ t)
       (C.cut_edgeSet_eq_OBD P) (C.cut_M₂_M₃_eq_OBD P).2).trans geom.pieces.2.2.2.2.1
-  refine h1.trans (Set.ext fun y => ?_)
-  constructor
-  · rintro ⟨hyE, hyT⟩
-    have hyE' : y ∈ P.cut.edgeSet := (C.cut_edgeSet_eq_OBD P).symm.subset hyE
-    obtain ⟨h, hc, hh⟩ := hyE'
-    refine ⟨⟨y, P.edge.mem_restrictParent_of h (P.cut.C₂_sub hc)⟩, ⟨hc, ?_⟩, rfl⟩
-    change P.edge.height ⟨y, h⟩ = P.stageGeometry.edge.level
-    exact (P.edge_height ⟨y, h⟩).trans (hyT.trans P.edge_level.symm)
-  · rintro ⟨x, ⟨hc, hh⟩, rfl⟩
-    have hxpar : (x : W.Carrier) ∈ P.edge.parent := P.edge.restrictParent_le _ x.2
-    have hh' : P.edge.height ⟨x, hxpar⟩ = P.stageGeometry.edge.level := hh
-    have hhT : C.toChain.heightRatio (x : W.Carrier) = 4 * Δ :=
-      (P.edge_height ⟨x, hxpar⟩).symm.trans (hh'.trans P.edge_level)
-    refine ⟨(C.cut_edgeSet_eq_OBD P).subset ?_, hhT⟩
-    exact ⟨hxpar, hc, hh'.le⟩
+  have h2 : dec.slim.verticalFace =
+      P.cut.edgeSet ∩ {y | C.toChain.heightRatio y = 4 * Δ} :=
+    congrArg (fun E : Set W.Carrier => E ∩ {y | C.toChain.heightRatio y = 4 * Δ})
+      (C.cut_edgeSet_eq_OBD P).symm
+  exact h1.trans (h2.trans (edgeSet_inter_level_eq_vertical_OBD P.stageGeometry P.cut F
+    C.toChain.heightRatio (4 * Δ) P.edge_height P.edge_level))
 
 include C in
 /-- **The rim core of `JunctionRimFacts74`**: `rimBase` smooth on `C₂` with `rim c = fibre (rimBase

@@ -136,17 +136,13 @@ theorem exists_local_backward_limit_with_end_comparison
   let T : SolutionOn (I := I3) (M := P0.M)
       (RealTimeInterval.closed (-(tau / 2)) 0 (by linarith)) := {base.metric := g}
   have hT : T.base.metric 0 = P0.metric := hg0
-  have hscalar0 : metricScalarAt P0.metric P0.basepoint = 1 := by
-    rw [← hT]
-    exact hgscalar
+  have hscalar0 := hg0 ▸ hgscalar
   have hgsolT : IsSolutionOn T := by
     apply isSolutionOn_cast hgsol
     · change Icc (-tau / 2) 0 = Icc (-(tau / 2)) 0
-      congr 1
-      ring
+      simp only [neg_div]
     · change Ioo (-tau / 2) 0 = Ioo (-(tau / 2)) 0
-      congr 1
-      ring
+      simp only [neg_div]
   obtain ⟨U, hpU, hpath, hsolU, hsecU, hscalarU, hmetricU⟩ :=
     exists_connected_terminal_patch P0 T hgsolT hT
       (tau := tau / 2) (by simpa only [T, P0, neg_div] using hgsec) hscalar0
@@ -191,12 +187,8 @@ theorem exists_local_backward_limit_with_end_comparison
       mfderiv_subtype_val_apply, mfderiv_comp y.val hF hV, ContinuousLinearMap.comp_apply,
       mfderiv_subtype_val_apply]
   let G := fun i => ((S i).base.metric 0).restrictOpen U
-  have hG : ∀ i, ∀ y ∈ (A i).source, ∀ v w : TangentSpace I3 y,
-      (G i).inner y v w = ((X.term (f i)).S.base.metric 0).inner (A i y)
-        (mfderiv I3 I3 (A i) y v) (mfderiv I3 I3 (A i) y w) := by
-    intro i y _ v w
-    rw [hAd, hAd]
-    exact hpull i 0 y.val v w
+  have hG (i : ℕ) (y : P.M) (_hy : y ∈ (A i).source) (v w : TangentSpace I3 y) :=
+    (hAd i y v).symm ▸ ((hAd i y w).symm ▸ hpull i 0 y.val v w)
   have hGconv : MetricCInfConvergenceOnCompacts G P.metric P.metric := hconv.restrictOpen U
   let C := fun i => (A i).trans (B (f i)).symm
   obtain ⟨r, hr, hKr, hCbase, hcover, hdist⟩ :=

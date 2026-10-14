@@ -882,18 +882,9 @@ theorem ricciDeTurckPrincipalCoefficientZ_operatorFieldApplication_eq_combinedTr
                     (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
                       ((Module.finBasis ℝ E).cDualBasis k)),
                   tangentSpaceModelContinuousLinearEquiv (I := I) x (v 1)]) := by
-  rw [unitModel, operatorFieldApplication_toSection]
-  rw [show ((show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        (ricciDeTurckPrincipalCoefficientZSlot (I := I) (M := M) g₀ g₁).toSection x).comp
-        (show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x from
-          W.toSection x)) (unitTensor (I := I) (M := M) x) =
-      (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
-        (ricciDeTurckPrincipalCoefficientZSlot (I := I) (M := M) g₀ g₁).toSection x)
-        ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 4 I x from
-          W.toSection x) (unitTensor (I := I) (M := M) x)) from rfl]
-  rw [ricciDeTurckPrincipalCoefficientZ_toSection, ricciDeTurckPrincipalCoefficientZFib_toModel,
-    combinedTrace42ModelZ_apply (E := E) (cometricLmodel (I := I) g₁ x)]
-  rfl
+  exact combinedTrace42ModelZ_apply (E := E) (cometricLmodel (I := I) g₁ x)
+    (unitModel (I := I) (M := M) g₀ 4 W x)
+    (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i))
 
 private def secondCovGradZSlotCovec (g₀ : SmoothRiemannianMetric I M) (S : SmoothCcTensor g₀ 0 2)
     (V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (e : TangentSpace I x) :

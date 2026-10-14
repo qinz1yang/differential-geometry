@@ -79,26 +79,17 @@ theorem cut_M₃_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
     relInt_image_R74 M.ψ, ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
   rfl
 
-/-- **`edge_region` of the rim facts at `D_R`**: `M^edge ∩ M₃ = V_e` for the carried cut, where
-`V_e = {x ∈ source | f₂ x ∈ C₂, T x = 4Δ}` is the vertical face of the rows' edge bundle (which
-does not depend on the proof fields `F` of the edge facts). -/
-theorem cut_edgeSet_inter_M₃_eq_vertical_JN74 (A : SmoothStageBases74 S)
-    (zero : ZSP02SmoothExit74 S) (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
-    (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
-      (S.closedStagesAt_OCL B hT hεr A zero).cut) :
-    (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSet ∩
-        (S.closedStagesAt_OCL B hT hεr A zero).cut.M₃ =
-      (edgeBundle74 (S.closedStagesAt_OCL B hT hεr A zero).A
-        (S.closedStagesAt_OCL B hT hεr A zero).cut F).vertical := by
-  have hE := S.goodCut_edgeSet_eq_OCL B hT hεr hNb hcw
-  have hES := S.edgeSet_at_OCL B hT hεr A zero hE
-  have hM3 := S.cut_M₃_at_JN74 B hT hεr A zero hNb hcw
-  have hheight := (S.closedStagesAt_OCL B hT hεr A zero).edge_height
-  have hlevel := (S.closedStagesAt_OCL B hT hεr A zero).edge_level
-  generalize hP : S.closedStagesAt_OCL B hT hεr A zero = P at F hES hM3 hheight hlevel ⊢
-  rw [hES, hM3,
-    ← image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective,
-    S.goodCut_edgeSet_inter_M₃_JN74 B hT hεr A hNb hcw]
+private theorem edgeSet_inter_M₃_eq_vertical_of_images_JN74
+    (zero : ZSP02SmoothExit74 S) {choice : ClosedCutChoice74 S B}
+    (P : ClosedStageGeometryU74 choice zero) (F : EdgeCutFacts74 P.A P.cut)
+    (E N : Set M.X) (hES : P.cut.edgeSet = M.ψ '' E)
+    (hM3 : P.cut.M₃ = M.ψ '' N)
+    (hEN : E ∩ N = {x | x ∈ E ∧
+      S.toE_RGC.toRowsSource_RGC.height x = R.edgeLevel_R74}) :
+    P.cut.edgeSet ∩ P.cut.M₃ = (edgeBundle74 P.A P.cut F).vertical := by
+  have hheight := P.edge_height
+  have hlevel := P.edge_level
+  rw [hES, hM3, ← image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective, hEN]
   ext y
   constructor
   · rintro ⟨x, ⟨hxE, hxH⟩, rfl⟩
@@ -126,6 +117,25 @@ theorem cut_edgeSet_inter_M₃_eq_vertical_JN74 (A : SmoothStageBases74 S)
     rw [M.ψ.symm_apply_apply] at h2
     rw [← h2, ← hlevel]
     exact hh
+
+/-- **`edge_region` of the rim facts at `D_R`**: `M^edge ∩ M₃ = V_e` for the carried cut, where
+`V_e = {x ∈ source | f₂ x ∈ C₂, T x = 4Δ}` is the vertical face of the rows' edge bundle (which
+does not depend on the proof fields `F` of the edge facts). -/
+theorem cut_edgeSet_inter_M₃_eq_vertical_JN74 (A : SmoothStageBases74 S)
+    (zero : ZSP02SmoothExit74 S) (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_V4C)
+    (F : EdgeCutFacts74 (S.closedStagesAt_OCL B hT hεr A zero).A
+      (S.closedStagesAt_OCL B hT hεr A zero).cut) :
+    (S.closedStagesAt_OCL B hT hεr A zero).cut.edgeSet ∩
+        (S.closedStagesAt_OCL B hT hεr A zero).cut.M₃ =
+      (edgeBundle74 (S.closedStagesAt_OCL B hT hεr A zero).A
+        (S.closedStagesAt_OCL B hT hεr A zero).cut F).vertical := by
+  have hE := S.goodCut_edgeSet_eq_OCL B hT hεr hNb hcw
+  exact edgeSet_inter_M₃_eq_vertical_of_images_JN74 S B zero
+    (S.closedStagesAt_OCL B hT hεr A zero) F
+    (S.goodCut_OCL B hT hεr).edgeSet (S.goodCut_OCL B hT hεr).M₃
+    (S.edgeSet_at_OCL B hT hεr A zero hE)
+    (S.cut_M₃_at_JN74 B hT hεr A zero hNb hcw)
+    (S.goodCut_edgeSet_inter_M₃_JN74 B hT hεr A hNb hcw)
 
 /-- **The rim facts of the produced stage geometry from the three remaining primitives**
 (`rimBase` with its smoothness and the whole-fibre equality, and the corner model `local_faces`

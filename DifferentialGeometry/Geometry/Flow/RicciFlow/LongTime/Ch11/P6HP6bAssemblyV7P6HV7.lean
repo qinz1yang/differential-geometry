@@ -1255,7 +1255,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_P6HV7 (P : OrientedThreeStage.{u}) (g
   have hc1 := GC.LongTime.Ch11.one_le_p6BadC_C11G7B.{u} Γ
   have hC1f : 1 ≤ max (p6BadC_C11G2.{u} Γ) 9 + Real.sqrt (p6BadC_C11G2.{u} Γ) :=
     le_add_of_le_of_nonneg (le_trans (by norm_num) (le_max_right _ _)) (Real.sqrt_nonneg _)
-  have hC2f : 1 ≤ 1200 * p6BadC_C11G2.{u} Γ := by linarith
+  have hC2f : 1 ≤ 1200 * p6BadC_C11G2.{u} Γ := by linarith only [hc1]
   have hm1 : htransMBad_C11G7B.{u} Γ ≤ 1 / 2 := (min_le_left _ _).trans (by norm_num)
   have hE := htransE_of_P5L_P6HD (F := F) (qc := q₀) (ε := Γ.epsilon)
     (C1 := C1P6_C11GT6.{u} p6X1std_C11GT6.{u} Γ) (C2 := C2P6_C11GT6.{u} p6X2std_C11GT6.{u} Γ)
@@ -1266,7 +1266,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_v7_P6HV7 (P : OrientedThreeStage.{u}) (g
     (kk := max 2 ⌈Γ.epsilon⁻¹⌉₊) hP5L₀ hδ₀ Γ.epsilon_pos (p6FineEta_pos_C11GT6 Γ.epsilon_pos)
     (GC.LongTime.Ch11.thirteenK_mul_fineEta_le_C11CL3 Γ.epsilon)
     (GC.LongTime.Ch11.fineEta_le_bJS_C11CL3 Γ.epsilon)
-    hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith [hdom.2])
+    hc1 hc1 le_rfl le_rfl (min_le_left _ _) (min_le_right _ _) hdom.1 (by linarith only [hdom.2])
   have hmo := hmono hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord
   obtain ⟨Cder, hder⟩ := hderivL hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord rfl
       rfl rfl rfl rfl

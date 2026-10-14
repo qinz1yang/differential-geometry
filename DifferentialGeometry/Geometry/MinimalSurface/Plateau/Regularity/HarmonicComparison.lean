@@ -25,6 +25,29 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 local notation "F" => EuclideanSpace ℝ ι
 local notation "H" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
+private theorem harmonicComparison_norm_lt_of_coordinate_bound
+    {d : ℕ} {η : ℝ} (hη : 0 < η) (y : EuclideanSpace ℝ (Fin d))
+    (hy : ∀ k, |y k| ≤ η / ((d : ℝ) + 1)) : ‖y‖ < η := by
+  classical
+  let n : ℝ := d
+  let τ : ℝ := η / (n + 1)
+  have hn : 0 ≤ n := Nat.cast_nonneg _
+  have hτ : 0 < τ := div_pos hη (by linarith only [hn])
+  have heq : (∑ k, EuclideanSpace.single k (y k)) = y := by ext; simp
+  have hy' : ‖y‖ ≤ n * τ := by
+    calc
+      ‖y‖ = ‖∑ k, EuclideanSpace.single k (y k)‖ := by rw [heq]
+      _ ≤ ∑ k, ‖EuclideanSpace.single k (y k)‖ := norm_sum_le _ _
+      _ ≤ ∑ _k : Fin d, τ := by
+        apply Finset.sum_le_sum
+        intro k hk
+        simpa only [PiLp.norm_single, Real.norm_eq_abs] using hy k
+      _ = n * τ := by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        rfl
+  have hτeq : (n + 1) * τ = η := by dsimp only [τ]; field_simp
+  linarith only [hy', hτeq, hτ]
+
 theorem exists_chart_harmonic_replacement_comparison_with_coefficient_oscillation
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {Φ : M → F}
     (hΦ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ Φ)
@@ -122,54 +145,38 @@ theorem exists_chart_harmonic_replacement_comparison_with_coefficient_oscillatio
   have hBAt := hBcont.continuousAt (hUc.mem_nhds hz₀U)
   have hnear : Uc ∩ {y : H | ‖pullbackMetricCoefficients g Ψ₀ y -
       pullbackMetricCoefficients g Ψ₀ z₀‖ < ε} ∈ 𝓝 z₀ := by
-    have hballCoeff : Metric.ball (pullbackMetricCoefficients g Ψ₀ z₀) ε ∈
-        𝓝 (pullbackMetricCoefficients g Ψ₀ z₀) :=
-      Metric.ball_mem_nhds (pullbackMetricCoefficients g Ψ₀ z₀) hε
-    have hh := hBAt.preimage_mem_nhds hballCoeff
+    have hh := hBAt.preimage_mem_nhds
+      (Metric.ball_mem_nhds (pullbackMetricCoefficients g Ψ₀ z₀) hε)
     apply inter_mem (hUc.mem_nhds hz₀U)
-    have heq : (pullbackMetricCoefficients g Ψ₀) ⁻¹'
-        Metric.ball (pullbackMetricCoefficients g Ψ₀ z₀) ε =
-        {y | ‖pullbackMetricCoefficients g Ψ₀ y - pullbackMetricCoefficients g Ψ₀ z₀‖ < ε} := by
-      ext y
-      change dist (pullbackMetricCoefficients g Ψ₀ y) (pullbackMetricCoefficients g Ψ₀ z₀) < ε ↔ _
-      rw [dist_eq_norm (pullbackMetricCoefficients g Ψ₀ y) (pullbackMetricCoefficients g Ψ₀ z₀)]
-      rfl
-    rwa [heq] at hh
+    change {y : H | dist (pullbackMetricCoefficients g Ψ₀ y)
+      (pullbackMetricCoefficients g Ψ₀ z₀) < ε} ∈ 𝓝 z₀ at hh
+    simpa only [dist_eq_norm] using hh
   obtain ⟨η, hη, hηsub⟩ := Metric.mem_nhds_iff.mp hnear
   let n : ℝ := Module.finrank ℝ E
   let τ : ℝ := η / (n + 1)
-  have hn : 0 ≤ n := Nat.cast_nonneg _
-  have hτ : 0 < τ := div_pos hη (by linarith)
+  have hτ : 0 < τ :=
+    div_pos hη (add_pos_of_nonneg_of_pos (Nat.cast_nonneg _) zero_lt_one)
   have hboxNear : ∀ y : H, (∀ k, |y k| ≤ τ) →
       y + z₀ ∈ Uc ∧ ‖pullbackMetricCoefficients g Ψ₀ (y + z₀) -
         pullbackMetricCoefficients g Ψ₀ z₀‖ < ε := by
     intro y hy
     apply hηsub
     rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_right]
-    have heq : (∑ k, EuclideanSpace.single k (y k)) = y := by ext; simp
-    have hy' : ‖y‖ ≤ n * τ := by
-      calc
-        ‖y‖ = ‖∑ k, EuclideanSpace.single k (y k)‖ := by rw [heq]
-        _ ≤ ∑ k, ‖EuclideanSpace.single k (y k)‖ := norm_sum_le _ _
-        _ ≤ ∑ _k : Fin (Module.finrank ℝ E), τ := by
-          apply Finset.sum_le_sum
-          intro k hk
-          simpa only [PiLp.norm_single, Real.norm_eq_abs] using hy k
-        _ = n * τ := by
-          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-          rfl
-    have hτeq : (n + 1) * τ = η := by dsimp only [τ]; field_simp
-    linarith
+    exact harmonicComparison_norm_lt_of_coordinate_bound hη y hy
   have hbox : ∀ y : H, (∀ k, |y k| ≤ τ) → y + z₀ ∈ Uc :=
     fun y hy => (hboxNear y hy).1
   have hshiftCoeff (y : H) (hy : y + z₀ ∈ Uc) :
       pullbackMetricCoefficients g Ψ y = pullbackMetricCoefficients g Ψ₀ (y + z₀) := by
     ext v₁ v₂
+    have hdf : HasFDerivAt (fun z : H => z + z₀) (ContinuousLinearMap.id ℝ H) y :=
+      (hasFDerivAt_id y).add_const z₀
     have hh := pullbackMetricCoefficients_fderiv_of_eventuallyEq
       (f := fun z : H => z + z₀) (ψ := Ψ₀) (r := Ψ) (x := y) g
-      (by fun_prop) ((hΨ₀.contMDiffAt (hUc.mem_nhds hy)).mdifferentiableAt (by simp))
+      hdf.differentiableAt
+      ((hΨ₀.contMDiffAt (hUc.mem_nhds hy)).mdifferentiableAt (by simp))
       (Eventually.of_forall fun z => rfl) v₁ v₂
-    simpa only [fderiv_add_const, fderiv_fun_id, ContinuousLinearMap.id_apply] using hh.symm
+    rw [hdf.fderiv] at hh
+    exact hh.symm
   have hBclose : ∀ y : H, (∀ k, |y k| ≤ τ) →
       ‖pullbackMetricCoefficients g Ψ y - pullbackMetricCoefficients g Ψ 0‖ ≤ ε := by
     intro y hy
@@ -201,7 +208,8 @@ theorem exists_chart_harmonic_replacement_comparison_with_coefficient_oscillatio
     exact hcol.trans hh.le
   let _ : IsFiniteMeasure (volume.restrict (Metric.ball x₀ ρ)) :=
     isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
-  let hz (k : Fin (Module.finrank ℝ E)) :=
+  let hz (k : Fin (Module.finrank ℝ E)) :
+      DeGiorgi.MemW1pWitness 2 (fun x => z x k) (Metric.ball x₀ ρ) :=
     (DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hρr (hz₀ k)).subConst
       Metric.isOpen_ball (z₀ k)
   have hΨ : ContMDiffOn 𝓘(ℝ, H) 𝓘(ℝ, E) ∞ Ψ Ushift :=
@@ -213,7 +221,7 @@ theorem exists_chart_harmonic_replacement_comparison_with_coefficient_oscillatio
     exact hzgrad x (hρr hx) j
   · have hvwa : v =ᵐ[volume.restrict (Metric.ball x₀ ρ)] w :=
       ae_restrict_of_ae_restrict_of_subset (Metric.ball_subset_closedBall.trans hρB) hvw
-    have hGvw := weakGrad_columns_ae_eq_of_ae_eq (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    have hGvw := weakGrad_columns_ae_eq_of_ae_eq (one_le_two : (1 : ℝ≥0∞) ≤ 2)
       Metric.isOpen_ball (Metric.ball_subset_closedBall.trans hρB) hv hw hvwa
     filter_upwards [hvwa, hGvw, ae_restrict_mem Metric.isOpen_ball.measurableSet]
       with x hx hGx hxρ
@@ -226,14 +234,7 @@ theorem exists_chart_harmonic_replacement_comparison_with_coefficient_oscillatio
       (WithLp.toLp 2 (fun i => (hv i).weakGrad x j))
     have hzU : z x + z₀ ∈ Uc := by
       simpa only [z, sub_add_cancel, χ, p, Function.comp_def, Uc] using hzmap hxR
-    have hshift := pullbackMetricCoefficients_fderiv_of_eventuallyEq
-      (f := fun y : H => y + z₀) (ψ := Ψ₀) (r := Ψ) (x := z x) g
-      (by fun_prop) ((hΨ₀.contMDiffAt (hUc.mem_nhds hzU)).mdifferentiableAt (by simp))
-      (Eventually.of_forall fun y => rfl)
-      (WithLp.toLp 2 (fun k => (hz k).weakGrad x j))
-      (WithLp.toLp 2 (fun k => (hz k).weakGrad x j))
-    simp only [fderiv_add_const, fderiv_fun_id, ContinuousLinearMap.id_apply] at hshift
-    rw [← hshift]
+    rw [hshiftCoeff (z x) hzU]
     have hχG : (WithLp.toLp 2 (fun k => (hz k).weakGrad x j) : H) =
         fderiv ℝ χ (v x) (WithLp.toLp 2 (fun i => (hv i).weakGrad x j)) :=
       hzgrad x (hρr hxρ) j
@@ -243,7 +244,8 @@ theorem exists_chart_harmonic_replacement_comparison_with_coefficient_oscillatio
     rw [← hx, ← hGx j]
     exact hchart.symm
   · intro b a ha hba hbaρ
-    let hza (k : Fin (Module.finrank ℝ E)) :=
+    let hza (k : Fin (Module.finrank ℝ E)) :
+        DeGiorgi.MemW1pWitness 2 (fun x => z x k) (Metric.ball b a) :=
       DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hbaρ (hz k)
     have hbound : ∀ᵐ x ∂volume.restrict (Metric.ball b a), ∀ k, |z x k| ≤ τ := by
       filter_upwards [ae_restrict_mem Metric.isOpen_ball.measurableSet] with x hx

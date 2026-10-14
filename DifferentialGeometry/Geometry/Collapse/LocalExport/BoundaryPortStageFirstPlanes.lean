@@ -337,30 +337,22 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
     Nonempty (FirstStagePlanes_PLN_BAUGP P Γ sg eg) := by
   have hm : ∀ a : P.toLocalPacketsOnB.circle.finite_centres.toFinset, a.1 ∈ P.circle.centres :=
     fun a => (Set.Finite.mem_toFinset _).mp a.2
-  choose Acf ccf A1f c1f Bτf cτf hspec using hTab
-  have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
+  choose Acf ccf A1f c1f Bτf cτf hspec using
+    (fun a : P.toLocalPacketsOnB.circle.finite_centres.toFinset => hTab a.1 (hm a))
   -- the model table and its pruning at every reference
-  obtain ⟨model, hmodel⟩ : ∃ model : P.toLocalPacketsOnB.circle.finite_centres.toFinset → ℝ² →
-      BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²),
-          ∀ a, model a = tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
-        (tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero a.1) (tcpListedEdges_BAUGP
-            P.toLocalPacketsOnB a.1)
-        (Acf a.1 (hm a)) (ccf a.1 (hm a)) (A1f a.1 (hm a)) (c1f a.1 (hm a)) (Bτf a.1 (hm a))
-        (cτf a.1 (hm a)) :=
-    ⟨fun a => tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
-        (tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero a.1) (tcpListedEdges_BAUGP
-            P.toLocalPacketsOnB a.1)
-        (Acf a.1 (hm a)) (ccf a.1 (hm a)) (A1f a.1 (hm a)) (c1f a.1 (hm a)) (Bτf a.1 (hm a))
-        (cτf a.1 (hm a)), fun a => rfl⟩
+  let model : P.toLocalPacketsOnB.circle.finite_centres.toFinset → ℝ² →
+      BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²) :=
+    fun a => tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
+      (tcpListedTags_BAUGP P.toLocalPacketsOnB P.zero a.1)
+      (tcpListedEdges_BAUGP P.toLocalPacketsOnB a.1)
+      (Acf a) (ccf a) (A1f a) (c1f a) (Bτf a) (cτf a)
   have hpr := fun a : P.toLocalPacketsOnB.circle.finite_centres.toFinset =>
     tcp05_pruned_explicit_PLN_BAUGP P hΔ hΛ hsmall hΛ200 a (model a)
-      (by rw [hmodel a]; exact contDiff_tcpModelGraph_BAUGP _ _ _ _ _ _ _ _ _ _ _)
-      (fun u => by rw [hmodel a]; exact tcpModelGraph_own_BAUGP _ _ _ _ _ _ _ _ _ _ _ a rfl u)
-      (by rw [hmodel a]; exact (hspec a.1 (hm a)).1)
-      (by rw [hmodel a]; exact (hspec a.1 (hm a)).2)
-      (fun u h => by
-        rw [hmodel a]
-        exact tcpModelGraph_scale_fderiv_GAFS_BAUGP _ _ _ _ _ _ _ _ _ _ _ u h)
+      (contDiff_tcpModelGraph_BAUGP _ _ _ _ _ _ _ _ _ _ _)
+      (fun u => tcpModelGraph_own_BAUGP _ _ _ _ _ _ _ _ _ _ _ a rfl u)
+      (hspec a).1
+      (hspec a).2
+      (fun u h => tcpModelGraph_scale_fderiv_GAFS_BAUGP _ _ _ _ _ _ _ _ _ _ _ u h)
   -- the model preimages and references over `S₁`
   have hpt : ∀ x : gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0,
       ∃ (p : X) (j : P.toLocalPacketsOnB.circle.finite_centres.toFinset),
@@ -380,16 +372,15 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
             0) q =
           x.1 := fun x => x.2
   choose rpre hrpre using hrp
-  obtain ⟨D, hDr, hDp, hDref, hDm, hDk, hDc⟩ : ∃ D : StagePlaneData_PLN X (BlockSpace
+  let D : StagePlaneData_PLN X (BlockSpace
       (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)) ℝ²
-      P.toLocalPacketsOnB.circle.finite_centres.toFinset (gafCloud_BAUGP P.toLocalPacketsOnB P.zero
-          0)
-      (gafCloudEnlarged_BAUGP P.toLocalPacketsOnB P.zero 0),
-      D.rpre = rpre ∧ D.pre = pre ∧ D.ref = ref ∧ D.model = model ∧
-      D.prune = (fun a => blockRestrict (V := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)
-        (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ a.1))) ∧
-      D.coord = (fun a => cgpCircleCoord_BAUGP P.toLocalPacketsOnB a.1 (hm a)) :=
-    ⟨⟨rpre, pre, ref, model, _, _⟩, rfl, rfl, rfl, rfl, rfl, rfl⟩
+      P.toLocalPacketsOnB.circle.finite_centres.toFinset
+      (gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0)
+      (gafCloudEnlarged_BAUGP P.toLocalPacketsOnB P.zero 0) :=
+    ⟨rpre, pre, ref, model,
+      fun a => blockRestrict (V := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)
+        (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ a.1)),
+      fun a => cgpCircleCoord_BAUGP P.toLocalPacketsOnB a.1 (hm a)⟩
   have hDpl : ∀ x (hx : x ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0),
       D.plane x = LinearMap.range (fderiv ℝ
         (blockRestrict (V := fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)
@@ -398,8 +389,7 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
         (cgpCircleCoord_BAUGP P.toLocalPacketsOnB (ref ⟨x, hx⟩).1 (hm (ref ⟨x, hx⟩)) (pre ⟨x, hx⟩))
             :
           ℝ² →ₗ[ℝ] BlockSpace (fun _ : CGPTag_BAUGP P.toLocalPacketsOnB P.zero => ℝ²)) := fun x hx
-              => by
-    rw [D.plane_of_mem hx, hDk, hDm, hDc, hDref, hDp]
+              => D.plane_of_mem hx
   -- the witness point of a cloud point
   have hFx : ∀ x (hx : x ∈ gafCloud_BAUGP P.toLocalPacketsOnB P.zero 0),
       cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero (pre ⟨x, hx⟩) = x := fun x hx => by
@@ -438,19 +428,19 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
     exact (hpoint x hxS).2.1
   have hconv := fc27_first_of_tcp06_GAF4_BAUGP P.toLocalPacketsOnB P.zero D.plane hsg.le hdim hcs
   refine ⟨{ toStagePlaneData_PLN := D
-            Ac := fun a => Acf a.1 (hm a)
-            cc := fun a => ccf a.1 (hm a)
-            A1 := fun a => A1f a.1 (hm a)
-            c1 := fun a => c1f a.1 (hm a)
-            Bτ := fun a => Bτf a.1 (hm a)
-            cτ := fun a => cτf a.1 (hm a)
-            model_eq := fun a => by rw [hDm]; exact hmodel a
-            prune_eq := fun a => by rw [hDk]
-            coord_eq := fun a => by rw [hDc]
-            model_bounds := fun a => by rw [hDk, hDm]; exact (hpr a).2.2.1
-            model_tg := fun a => by rw [hDk, hDm, hDc]; exact (hpr a).2.2.2.1
-            rpre_spec := fun x => by rw [hDr]; exact hrpre x
-            pre_spec := fun x => by rw [hDp, hDref, hDc]; exact hpre x
+            Ac := fun a => Acf a
+            cc := fun a => ccf a
+            A1 := fun a => A1f a
+            c1 := fun a => c1f a
+            Bτ := fun a => Bτf a
+            cτ := fun a => cτf a
+            model_eq := fun _ => rfl
+            prune_eq := fun _ => rfl
+            coord_eq := fun _ => rfl
+            model_bounds := fun a => (hpr a).2.2.1
+            model_tg := fun a => (hpr a).2.2.2.1
+            rpre_spec := hrpre
+            pre_spec := hpre
             dimension := hconv.1
             cloudy := hconv.2
             normal := fun x hx q hq => ?_
@@ -458,7 +448,7 @@ theorem firstStagePlanes_of_table_PLN_BAUGP
             small_pp := fun x hx q hq a ha => ?_ }⟩
   · -- TCP06's rank at every preimage
     change tcpNormalSpec_PLN_BAUGP P eg (D.plane x) (D.ref ⟨x, hx⟩).1 q
-    rw [hDpl x hx, hDref]
+    rw [hDpl x hx]
     exact (hpoint x hx).2.2.1 q hq
   · -- EDP01's scale clause
     change D.plane x ≤ _

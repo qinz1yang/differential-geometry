@@ -469,23 +469,21 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
     exact h1.trans (hTnK n)
   have hpreF : ∀ n (i : Fin (K n).eventCount), (K n).time i.succ ≤ tK n := fun n i => by
     have h2 := (K n).time_strictMono.monotone (Fin.le_last i.succ)
-    linarith [htl n, htTK n]
+    exact h2.trans ((htl n).le.trans (htTK n))
   have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    have hn : (0 : ℝ) ≤ n := n.cast_nonneg
+    linarith only [hqcan n, hn]
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   have hderG : ∀ n, (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t n) :=
     fun n x v hv hR => by
       have hlt : qcan n < (G n).flow.scalar v x := by
-        have := hq0 n
-        linarith
+        linarith only [hR, hq0 n]
       have h := hderF n x v ⟨hv.1, lt_min (hv.2.trans (htK n)) (hv.2.trans_le (htTK n))⟩
         ((hQq n).trans_lt hlt)
       rw [hctime]
       have h0 : 0 ≤ (Ctime : ℝ) * (G n).flow.scalar v x ^ 2 :=
         mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-      linarith
+      linarith only [h, h0]
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount)
     (recordsK n) (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
@@ -551,7 +549,7 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
+      exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _))
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
   -- E 帧（final 截断 history；J10GEN2A final prefix_full 原式）
@@ -607,9 +605,8 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
     hdistσ.mono fun n hn => ne_top_of_le_ne_top ENNReal.ofReal_ne_top (le_trans le_self_add hn)
   have hRaE : ∀ n, 1 ≤ R n * aE n := fun n => by
     have h1 : (1 : ℝ) ≤ R n := by
-      have := hRlt n
-      have : (0 : ℝ) ≤ n := n.cast_nonneg
-      linarith
+      have hn : (0 : ℝ) ≤ n := n.cast_nonneg
+      linarith only [hRlt n, hn]
     exact one_le_mul_of_one_le_of_one_le h1 ((hRa n).trans (haa n))
   have hsepE : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount)
       (he : T₀ n ≤ (Hs n).time e.succ) b, (aE n : ℝ) < (Hs n).time e.succ →
@@ -659,7 +656,7 @@ theorem hcloseF_rings_noJ10_dec_KFP {η₁ : ℝ}
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0
       intro x hx v hav hvs hvT tr
       refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-      exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _))
+      exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _))
     ts aE haTE (fun n => le_refl (ts n)) haTE pTE seedE haa hseedC hC2' hrX hsmallE hclockE a₀
     (fun n => (ha₀ n).le) hpinX hRaE p T₀ hT₀E recordsX (fun _ _ _ => rfl) hcanX hDmE hacc hmX
     hsepE hfinE hsel

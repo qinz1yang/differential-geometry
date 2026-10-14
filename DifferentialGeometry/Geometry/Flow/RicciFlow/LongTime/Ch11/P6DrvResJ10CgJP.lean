@@ -447,9 +447,6 @@ theorem drvResE_DT_Cg_RX_of_DJ2_JP
     h A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, ?_, r₀, w, hr₀, hw, hvol, Phi, hPhi,
-    hPhiK, κU, phi, hκU, hphi, a₀K, hHI, hδ, hscale, hbirth,
-    hpinchK, hrest⟩
   obtain ⟨hslab0, -⟩ := GC.LongTime.Ch11.hkernelDtT_of_supply_P6KT hder le_rfl hanti
     q.neckRadius_pos ind c hc (fun n => (q.neckRadius (c n * (Tn n : ℝ)) ^ 2)⁻¹)
     (fun n => c n * (Tn n : ℝ)) (fun _ => le_rfl)
@@ -462,19 +459,19 @@ theorem drvResE_DT_Cg_RX_of_DJ2_JP
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime
         ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
         (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i => by
-    have h := hslab0 n i
-    beta_reduce at h
-    rwa [hQe n, hTc n] at h
+    simpa only [hQe n, hTc n] using hslab0 n i
   have hfinK : ∀ n, riemannianEDistOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n))
       ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
         ((K n).toHistory.activeStage_mono (has n)) ((K n).toHistory.activeStage_mono (hsT n)))
       (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
   have hhalf := ObservedHistory.hhalf_of_room_one_A6K σ Tn R L hRpos hroom
-  exact j10ResE_of_2_JP (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) hC2 hcanK hacc hrad hord
+  have hJ := j10ResE_of_2_JP (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) hC2 hcanK hacc hrad hord
     hT₀K (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ hphi hHI hscale hbirth
     hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL hgood hRdef hRpos hRr
     hfinK hJ2
+  exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr₀, hw, hvol, Phi, hPhi,
+    hPhiK, κU, phi, hκU, hphi, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
 
 theorem hDrvJ_of_drvRes_Cg_DC_DJ2_JP {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -746,8 +743,22 @@ theorem hDrvJ_of_drvRes_DT_Cg_DC_DJ2_JP {Cg : ℝ} (hCg : 4 ≤ Cg)
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DT_Cg_DC hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResE_DT_Cg_of_RX_HSX (drvResE_DT_Cg_RX_of_DJ2_JP hder hanti hC2 hres))
+  by
+    have hRX : DrvResE_DT_Cg_RX_HSX F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt :=
+      drvResE_DT_Cg_RX_of_DJ2_JP
+        (P := P) (g := g) (F := F) (q := q) (records := records)
+        (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+        (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb) (T₀ := T₀) (Qt := Qt)
+        hder hanti hC2 hres
+    exact hDrvJ_of_drvRes_DT_Cg_DC
+      (Cg := Cg) (P := P) (g := g) (F := F) (q := q)
+      (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+      (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb) (T₀ := T₀) (Qt := Qt)
+      hCg hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+      (drvResE_DT_Cg_of_RX_HSX
+        (P := P) (g := g) (F := F) (q := q) (records := records)
+        (Cg := Cg) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
+        (εb := εb) (C1b := C1b) (C2b := C2b) (Ctimeb := Ctimeb) (T₀ := T₀) (Qt := Qt) hRX)
 theorem hDext_of_drvRes_DT_Cg_DC_DJ2_JP {Cg : ℝ} (hCg : 4 ≤ Cg)
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : GC.Interface.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}

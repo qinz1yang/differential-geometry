@@ -2303,6 +2303,48 @@ private lemma lieCorrectionZero_jet_sum_bound (i : ℕ) (f Kc Kr X : ℕ → ℝ
     (by positivity : (0 : ℝ) ≤ 8 * ε ^ 2)
   exact lieCorrectionZero_path_sum_arithmetic (le_trans hsum (le_of_eq hsum_eq)) hmul hX
 
+private lemma lieCorrectionZero_epsilon_cap_arithmetic {x ε B : ℝ}
+    (hcap : 27 * x * ((1 : ℝ) - 1 / 3) * ε ≤ 2 * B) :
+    3 * x * (3 * ε) ≤ B := by
+  have h23 : (1 : ℝ) - 1 / 3 = 2 / 3 := by norm_num
+  rw [h23] at hcap
+  nlinarith only [hcap]
+
+private lemma lieCorrectionZero_orderZero_module_identity {V : Type*}
+    [AddCommGroup V] [Module ℝ V] (A B C D : V) :
+    (-2 : ℝ) • (A - B + C) + D =
+      (-2 : ℝ) • (C + (3 / 2 : ℝ) • A - B) + (A + D) := by
+  module
+
+private lemma lieCorrectionZero_combo_module_identity {V : Type*}
+    [AddCommGroup V] [Module ℝ V] (A B C : V) :
+    C + (3 / 2 : ℝ) • A - B = (A - B + C) + (1 / 2 : ℝ) • A := by
+  module
+
+private lemma lieCorrectionZero_neg_two_norm_sq {V : Type*}
+    [SeminormedAddCommGroup V] [NormedSpace ℝ V] (v : V) :
+    ‖(-2 : ℝ) • v‖ ^ 2 = 4 * ‖v‖ ^ 2 := by
+  rw [norm_smul, mul_pow]
+  norm_num
+
+private lemma lieCorrectionZero_first_jet_arithmetic {A B C D Kc Kr W₀ W ε X : ℝ}
+    (h1 : A ≤ 2 * B + 2 * C) (h2 : B = 4 * D)
+    (hD : D ≤ Kc * W₀ + ε ^ 2 * X ^ 2) (hW : Kc * W₀ ≤ Kc * W)
+    (hC : C ≤ Kr * W) (hslack : 0 ≤ Kr * W) :
+    A ≤ (8 * Kc + 3 * Kr) * W + 8 * ε ^ 2 * X ^ 2 := by
+  have hexp : (8 * Kc + 3 * Kr) * W + 8 * ε ^ 2 * X ^ 2 =
+      8 * (Kc * W) + 2 * (Kr * W) + Kr * W + 8 * (ε ^ 2 * X ^ 2) := by ring
+  rw [hexp]
+  linarith only [h1, h2, hD, hW, hC, hslack]
+
+private lemma lieCorrectionZero_second_jet_arithmetic {C Kc Kr W : ℝ}
+    (hC : C ≤ Kr * W) (hKc : 0 ≤ Kc * W) (hKr : 0 ≤ Kr * W) :
+    C ≤ (8 * Kc + 3 * Kr) * W := by
+  have hexp : (8 * Kc + 3 * Kr) * W =
+      8 * (Kc * W) + 2 * (Kr * W) + Kr * W := by ring
+  rw [hexp]
+  linarith only [hC, hKc, hKr]
+
 private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_jetEnvelope
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
@@ -2364,32 +2406,17 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
   have hε₀_cap : 3 * Real.sqrt (Module.finrank ℝ E) * (3 * ε) ≤
       32 * deTurckTermFibreConst (Module.finrank ℝ E) ^ 3 -
         28 * deTurckTermFibreConst (Module.finrank ℝ E) ^ 2 := by
-    have h23 : (1 : ℝ) - 1 / 3 = 2 / 3 := by norm_num
-    have hcap18 : 18 * (Real.sqrt (Module.finrank ℝ E) * ε) ≤
-        2 * (32 * deTurckTermFibreConst (Module.finrank ℝ E) ^ 3 -
-          28 * deTurckTermFibreConst (Module.finrank ℝ E) ^ 2) := by
-      calc 18 * (Real.sqrt (Module.finrank ℝ E) * ε)
-          = 27 * Real.sqrt (Module.finrank ℝ E) * ((1 : ℝ) - 1 / 3) * ε := by
-            rw [h23]; ring
-        _ ≤ 2 * (32 * deTurckTermFibreConst (Module.finrank ℝ E) ^ 3 -
-            28 * deTurckTermFibreConst (Module.finrank ℝ E) ^ 2) := hε_cap
-    calc 3 * Real.sqrt (Module.finrank ℝ E) * (3 * ε)
-        = 9 * (Real.sqrt (Module.finrank ℝ E) * ε) := by ring
-      _ ≤ 32 * deTurckTermFibreConst (Module.finrank ℝ E) ^ 3 -
-          28 * deTurckTermFibreConst (Module.finrank ℝ E) ^ 2 := by linarith
+    exact lieCorrectionZero_epsilon_cap_arithmetic hε_cap
   refine ⟨Real.sqrt (8 * (2 * ΛC ^ 2 + 1 / 2 * Λrl ^ 2) + 4 * Λrl ^ 2), Real.sqrt_nonneg _,
-    3 * ε, by linarith, hε₀_cap,
+    3 * ε, mul_nonneg (by norm_num) hε_nn, hε₀_cap,
     fun i => (∑ q ∈ Finset.range (i + 1), (8 * Kcb q + 3 * Krl q)) + 8 * ε ^ 2,
-    fun i => by
-      have h1 : (0 : ℝ) ≤ ∑ q ∈ Finset.range (i + 1), (8 * Kcb q + 3 * Krl q) :=
-        Finset.sum_nonneg fun q _ => by
-          have h2 := hKcb_nn q
-          have h3 := hKrl_nn q
-          linarith
-      have h4 : (0 : ℝ) ≤ 8 * ε ^ 2 := by positivity
-      linarith, ?_⟩
+    fun i => add_nonneg
+      (Finset.sum_nonneg fun q _ =>
+        add_nonneg (mul_nonneg (by norm_num) (hKcb_nn q))
+          (mul_nonneg (by norm_num) (hKrl_nn q)))
+      (mul_nonneg (by norm_num) (sq_nonneg ε)), ?_⟩
   intro T₀ hsymm hball
-  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num)
+  have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le h13
   have hδT : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T₀) δ :=
     hδ_fibre T₀ hball
   have hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -2409,7 +2436,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
     have hsingle : ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ≤
         ∑ j' ∈ Finset.range (a + 2 + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j' T₀‖ :=
       Finset.single_le_sum (f := fun j' => ‖iteratedCovGrad (I := I) g₀ 0 2 j' T₀‖)
-        (fun j' _ => norm_nonneg _) (Finset.mem_range.mpr (by omega))
+        (fun j' _ => norm_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hj))
     exact le_trans hsingle (le_trans hCjT (mul_le_mul_of_nonneg_left hball hCbr_nn))
   have hZball : ∀ j : ℕ, j ≤ a + 2 →
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ Cbr * R₀ := by
@@ -2423,8 +2450,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
       ∑ j ∈ Finset.range n, ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2 := by
     intro n
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [hiteratedCovGrad0 j, norm_zero]
-    ring
+    rw [hiteratedCovGrad0 j, norm_zero, zero_pow (by decide : 2 ≠ 0), add_zero]
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆ metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
     rw [Set.uIcc_of_le zero_le_one]
     exact Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt
@@ -2513,7 +2539,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
           - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
             (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s) from rfl]
-    module
+    exact lieCorrectionZero_orderZero_module_identity _ _ _ _
   refine ⟨pathIntegralCoeffField (I := I) (M := M) g₀ 2 2 Φ₀
       (metricPerturbationPathDomain (δ := δ) (δ' := δ)) hSopen hSI hjΦ₀,
     pathIntegralCoeffField (I := I) (M := M) g₀ 4 2 C2f
@@ -2551,7 +2577,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
       rw [halg s, operatorFieldApplication_add_left, hids s hs]
       simp only [hΦ₀def]
       rw [operatorFieldApplication_add_left]
-      abel
+      exact (add_assoc _ _ _).symm
     rw [h1, unitModel_add_model_apply]
   · intro x
     have hsup : ∀ t ∈ Set.Icc (0 : ℝ) 1,
@@ -2645,7 +2671,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
               - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
                 (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ t) from rfl]
-        module
+        exact lieCorrectionZero_combo_module_identity _ _ _
       have hcombo_split : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           ((linearizedRicciOrderZeroCorrectionField (I := I) g₀ T₀
               (0 : SmoothCcTensor g₀ 0 2) hδT hδZ t
@@ -2698,7 +2724,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
       have hRm := hsupRm t ht x
       have hC0fb := hsupC0 t ht x
       simp only [hΦ₀def]
-      linarith [hadd1, hsm, hcombo_split, hsm2, hTerm0, hRm, hC0fb]
+      linarith only [hadd1, hsm, hcombo_split, hsm2, hTerm0, hRm, hC0fb, hΛrl_sq]
     exact riemannianFiberNormSq_pathIntegralCoeffField_le_sq (I := I) (M := M)
       g₀ 2 2 Φ₀ (metricPerturbationPathDomain (δ := δ) (δ' := δ)) hSopen hSI hjΦ₀ x
       (Real.sqrt (8 * (2 * ΛC ^ 2 + 1 / 2 * Λrl ^ 2) + 4 * Λrl ^ 2))
@@ -2723,21 +2749,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
       g₀ 4 2 C2f (metricPerturbationPathDomain (δ := δ) (δ' := δ)) hSopen hSI hjC2 x
       (max (19 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0)
       ((hcC2 x).mono (Icc_subset_metricPerturbationPathDomain hδ_lt hδ_lt)) hsup
-    refine le_trans hPIle ?_
-    refine pow_le_pow_left₀ hb_nn ?_ 2
-    refine max_le ?_ (le_max_right _ _)
-    rcases le_or_gt 0 (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) with h | h
-    · calc 19 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))
-          = 19 * (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) := by ring
-        _ ≤ 19 * (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) := by linarith
-        _ = 19 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ)) := by ring
-        _ ≤ max (19 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0 :=
-            le_max_left _ _
-    · calc 19 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))
-          = 19 * (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) := by ring
-        _ ≤ 0 := by linarith
-        _ ≤ max (19 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0 :=
-            le_max_right _ _
+    exact hPIle
   · intro i
     have hW_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2 := by
@@ -2763,7 +2775,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2 := by
       intro q hq
       have hsub := Finset.sum_le_sum_of_subset_of_nonneg
-        (Finset.range_subset_range.mpr (by omega : q + 2 ≤ i + 2))
+        (Finset.range_subset_range.mpr (Nat.add_le_add_right hq 2))
         (fun j _ _ => sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖))
       exact add_le_add_right hsub 1
     have hjet : ∀ s ∈ Set.Icc (0 : ℝ) 1,
@@ -2788,7 +2800,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
         have hz : ‖iteratedCovGrad (I := I) g₀ 0 2 (q + 2)
             (0 : SmoothCcTensor g₀ 0 2)‖ = 0 := by
           rw [hiteratedCovGrad0 (q + 2), norm_zero]
-        rw [hz] at hcomboE
+        rw [hz, zero_pow (by decide : 2 ≠ 0), add_zero] at hcomboE
         have hcomboW := mul_le_mul_of_nonneg_left (hwin q hq_le) (hKcb_nn q)
         have hC0E := henvC0 q s hs
         have hC0E' := le_trans hC0E
@@ -2827,25 +2839,13 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
                 - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroCurvCoeff
                     (I := I) (M := M) g₀
                     (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2) hδT hδZ s))‖ ^ 2 := by
-          rw [iteratedCovGrad_smul, norm_smul,
-            show ‖(-2 : ℝ)‖ = 2 from by rw [Real.norm_eq_abs]; norm_num]
-          ring
+          rw [iteratedCovGrad_smul]
+          exact lieCorrectionZero_neg_two_norm_sq _
         have hslack : (0 : ℝ) ≤ Krl q * (1 + ∑ j ∈ Finset.range (i + 2),
             ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2) :=
           mul_nonneg (hKrl_nn q) hW_nn
-        have hexp : (8 * Kcb q + 3 * Krl q) *
-            (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2) +
-            8 * ε ^ 2 * ‖iteratedCovGrad (I := I) g₀ 0 2 (q + 2) T₀‖ ^ 2 =
-            8 * (Kcb q * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)) +
-            2 * (Krl q * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)) +
-            Krl q * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2) +
-            8 * (ε ^ 2 * ‖iteratedCovGrad (I := I) g₀ 0 2 (q + 2) T₀‖ ^ 2) := by ring
-        rw [hexp]
-        linarith [h1, h2, hcomboE, hcomboW, hC0E', hslack]
+        exact lieCorrectionZero_first_jet_arithmetic
+          h1 h2 hcomboE hcomboW hC0E' hslack
       have hshift := sum_range_shift_two_sq_le (I := I) (M := M) g₀ i T₀
       exact lieCorrectionZero_jet_sum_bound i
         (fun q => ‖iteratedCovGrad (I := I) g₀ 2 2 q (Φ₀ s)‖ ^ 2) Kcb Krl
@@ -2887,7 +2887,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
           ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2 := by
       intro q hq
       have hsub := Finset.sum_le_sum_of_subset_of_nonneg
-        (Finset.range_subset_range.mpr (by omega : q + 2 ≤ i + 2))
+        (Finset.range_subset_range.mpr (Nat.add_le_add_right hq 2))
         (fun j _ _ => sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖))
       exact add_le_add_right hsub 1
     have hjet : ∀ s ∈ Set.Icc (0 : ℝ) 1,
@@ -2914,17 +2914,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
         have hslack2 : (0 : ℝ) ≤ Krl q * (1 + ∑ j ∈ Finset.range (i + 2),
             ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2) :=
           mul_nonneg (hKrl_nn q) hW_nn
-        have hexp : (8 * Kcb q + 3 * Krl q) *
-            (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2) =
-            8 * (Kcb q * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)) +
-            2 * (Krl q * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)) +
-            Krl q * (1 + ∑ j ∈ Finset.range (i + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2) := by ring
-        rw [hexp]
-        linarith [hC2E', hslack, hslack2]
+        exact lieCorrectionZero_second_jet_arithmetic hC2E' hslack hslack2
       calc (∑ q ∈ Finset.range (i + 1),
             ‖iteratedCovGrad (I := I) g₀ 4 2 q (C2f s)‖ ^ 2)
           ≤ ∑ q ∈ Finset.range (i + 1), (8 * Kcb q + 3 * Krl q) *
@@ -2938,8 +2928,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
         _ ≤ ((∑ q ∈ Finset.range (i + 1), (8 * Kcb q + 3 * Krl q)) + 8 * ε ^ 2) *
               (1 + ∑ j ∈ Finset.range (i + 2),
                 ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2) := by
-            refine mul_le_mul_of_nonneg_right ?_ hW_nn
-            linarith
+            exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hε8_nn) hW_nn
     have htower := pathIntegralCoeffField_jetL2_tower_le (I := I) (M := M) g₀ 4 i C2f
       hSI hSopen hjC2 hjet
     have hsingle : ‖iteratedCovGrad (I := I) g₀ 4 2 i

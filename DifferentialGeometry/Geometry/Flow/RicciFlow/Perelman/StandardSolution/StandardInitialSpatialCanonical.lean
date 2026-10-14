@@ -370,10 +370,12 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
   have hr20 : 20000 ≤ r := le_max_left _ _
   have hrT : 10 * (transitionEnd + eps⁻¹ + 2) ≤ r := le_max_right _ _
   have hi : 0 < eps⁻¹ := inv_pos.mpr heps
-  have hi11 : (11 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) heps).mpr (by linarith)
+  have hi11 : (11 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) heps).mpr
+    (by linarith only [hsmall])
   have hT := transitionEnd_pos
   set ρ := 7 * (r + 1) / 10 with hρdef
-  refine ⟨r, ρ * B, max 1 (max B (max K (max G V⁻¹))), by linarith, le_max_left _ _, ?_⟩
+  refine ⟨r, ρ * B, max 1 (max B (max K (max G V⁻¹))),
+    by linarith only [hrT], le_max_left _ _, ?_⟩
   intro g hR hRm hclose x hx hG
   set C := max 1 (max B (max K (max G V⁻¹))) with hCdef
   have hC1 : 1 ≤ C := le_max_left _ _
@@ -393,37 +395,37 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
   have hroot : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
   have hroot1 : 1 ≤ Real.sqrt Q := Real.one_le_sqrt.mpr hQ1
   have hrootB : Real.sqrt Q ≤ B := by
-    rw [Real.sqrt_le_left (by linarith)]
-    nlinarith [(hR x).2]
+    rw [Real.sqrt_le_left (zero_le_one.trans hB1)]
+    nlinarith only [hB1, (hR x).2]
   have hQQ : 1 ≤ Q * Real.sqrt Q := one_le_mul_of_one_le_of_one_le hQ1 hroot1
   set η₀ := min (1 / 40000) (eps / 20000) with hη₀def
   have hη₀ : 0 < η₀ := lt_min (by norm_num) (by positivity)
   have hη₀small : η₀ ≤ 1 / 40000 := min_le_left _ _
   have hη₀eps : 20000 * η₀ ≤ eps := by
     have h := min_le_right (1 / 40000 : ℝ) (eps / 20000)
-    linarith
+    linarith only [h]
   have hsup : metricDerivENormSupOn (endNeckMap r eps '' controlledCylinder eps) ⌈eps⁻¹⌉₊
       g metric metric < ENNReal.ofReal η₀ := by
     apply lt_of_le_of_lt _ ((ENNReal.ofReal_lt_ofReal_iff hη₀).mpr (half_lt_self hη₀))
     exact iSup_le fun j => iSup_le fun hj => iSup_le fun y => iSup_le fun _ =>
       ENNReal.ofReal_le_ofReal (hclose j hj y)
-  have hrend : transitionEnd + eps⁻¹ + 1 < r := by linarith
-  have hr1 : (1 : ℝ) < r := by linarith
+  have hrend : transitionEnd + eps⁻¹ + 1 < r := by linarith only [hrT, hT, hi]
+  have hr1 : (1 : ℝ) < r := by linarith only [hr20]
   obtain ⟨nk1, hmap1, K1, hK1, _, _, _, _, _, _⟩ :=
     exists_spatial_cap_frontier_of_metric_close heps hsmall hrend (s := 1)
-      ⟨by linarith, by linarith⟩ g hη₀ hη₀small hη₀eps hsup
+      ⟨by linarith only [hi11], by linarith only [hi11]⟩ g hη₀ hη₀small hη₀eps hsup
   obtain ⟨_, _, K0, hK0, hcore0, _, _, _, _, _⟩ :=
     exists_spatial_cap_frontier_of_metric_close heps hsmall hrend (s := 0)
-      ⟨by linarith, by linarith⟩ g hη₀ hη₀small hη₀eps hsup
+      ⟨by linarith only [hi11], by linarith only [hi11]⟩ g hη₀ hη₀small hη₀eps hsup
   rw [add_zero] at hK0
   have himg := fun {S : Set ℝ} (hS : S ⊆ Icc (-1) 1) =>
     radial_image_eq hr1 nk1.map hmap1 heps hS
   have hIcc : Icc (0 : ℝ) 1 ⊆ Icc (-1) 1 := Icc_subset_Icc (by norm_num) le_rfl
   have htubeeq := himg hIcc
   have hdomain : univ ×ˢ Icc (0 : ℝ) 1 ⊆ nk1.map.source := fun z hz =>
-    nk1.domain ⟨hz.1, by linarith [hz.2.1], by linarith [hz.2.2]⟩
-  have hr0 : r ≠ 0 := by linarith
-  have hr10 : r + 1 ≠ 0 := by linarith
+    nk1.domain ⟨hz.1, by linarith only [hi11, hz.2.1], by linarith only [hi11, hz.2.2]⟩
+  have hr0 : r ≠ 0 := by linarith only [hr20]
+  have hr10 : r + 1 ≠ 0 := by linarith only [hr20]
   have hfront0 : frontier K0.carrier = Metric.sphere 0 r := by
     rw [hK0, frontier_closedBall _ hr0]
   have hfront1 : frontier K1.carrier = Metric.sphere 0 (r + 1) := by
@@ -433,7 +435,7 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
     rw [himg (singleton_subset_iff.mpr ha)]
     ext y
     simp only [mem_ofPred_eq, mem_singleton_iff, mem_sphere_zero_iff_norm]
-    constructor <;> intro h <;> linarith
+    constructor <;> intro h <;> linarith only [h]
   have hsph0 := hsph 0 ⟨by norm_num, by norm_num⟩
   have hsph1 := hsph 1 ⟨by norm_num, le_rfl⟩
   rw [add_zero] at hsph0
@@ -455,7 +457,7 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
         have := i.isLt
         have := j.isLt
         omega }
-  have hxr : ‖x‖ < r := by linarith
+  have hxr : ‖x‖ < r := by linarith only [hx, hr20]
   let cap : SpatialLocalCap g eps x K1.carrier :=
     { core := K0
       core_inside := by
@@ -477,10 +479,10 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
         · intro h
           by_cases hy : ‖y‖ ≤ r
           · exact Or.inl hy
-          · exact Or.inr ⟨by linarith, by linarith⟩
+          · exact Or.inr ⟨by linarith only [hy], by linarith only [h]⟩
         · rintro (h | h)
-          · linarith
-          · linarith [h.2]
+          · linarith only [h]
+          · linarith only [h.2]
       overlap_eq := by
         rw [hfront0, hK0, htubeeq]
         ext y
@@ -488,9 +490,9 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
           mem_sphere_zero_iff_norm]
         constructor
         · rintro ⟨h1, h2, _⟩
-          linarith
+          linarith only [h1, h2]
         · intro h
-          exact ⟨h.le, by linarith, by linarith⟩
+          exact ⟨h.le, by linarith only [h], by linarith only [h]⟩
       inner_boundary := hsph0.trans hfront0.symm
       outer_boundary := hsph1.trans hfront1.symm
       boundary_eq := by
@@ -501,26 +503,26 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
         rw [hfront0, hfront1, Set.disjoint_left]
         intro y h1 h2
         rw [mem_sphere_zero_iff_norm] at h1 h2
-        linarith
+        linarith only [h1, h2]
       chain := chain
       coreBoundaryMap := fun z => nk1.map (z, 0)
       core_boundary_eq := fun _ => rfl }
   have hh0 : ∀ y, metricDerivNorm 0 g metric metric y ≤ 1 / 10 := fun y =>
-    (hclose 0 (Nat.zero_le _) y).trans (by linarith)
+    (hclose 0 (Nat.zero_le _) y).trans (by linarith only [hη₀small])
   have hcmp := edist_comparison_of_metric_close g hh0
   have hdepth : ∀ y ∈ cap.tube, 10000 / Real.sqrt Q ≤ metricDistance g x y := by
     intro y hy
     change y ∈ nk1.map '' (univ ×ˢ Icc (0 : ℝ) 1) at hy
     rw [htubeeq] at hy
-    have hyr : r ≤ ‖y‖ := by linarith [hy.1]
+    have hyr : r ≤ ‖y‖ := by linarith only [hy.1]
     have h1 := (hcmp x y).2.2
     have h2 := (metric_distance_bounds x y).1
     have h3 : 10000 / Real.sqrt Q ≤ 10000 := div_le_self (by norm_num) hroot1
     change 10000 / Real.sqrt Q ≤ (riemannianEDistOf g x y).toReal
-    nlinarith
+    linarith only [h1, h2, h3, hyr, hx, hr20]
   have hxin : x ∈ interior K1.carrier := by
     rw [hK1, interior_closedBall _ hr10, mem_ball_zero_iff]
-    linarith
+    linarith only [hxr]
   have hball : riemannianBallOf g x ρ ⊆ K1.carrier := by
     intro y hy
     change riemannianEDistOf g x y < ENNReal.ofReal ρ at hy
@@ -528,7 +530,7 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
     rw [hK1, Metric.mem_closedBall, dist_zero_right]
     have h1 := (hcmp x y).2.2
     have h2 := (metric_distance_bounds x y).1
-    nlinarith
+    linarith only [hy, h1, h2, hx, hρdef, hr20]
   have hout : K1.carrier ⊆ riemannianBallOf g x (2 * ρ) := by
     intro y hy
     rw [hK1, Metric.mem_closedBall, dist_zero_right] at hy
@@ -536,12 +538,12 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
     rw [ENNReal.lt_ofReal_iff_toReal_lt (hcmp x y).1]
     have h1 := (hcmp x y).2.1
     have h2 := (metric_distance_bounds x y).2
-    nlinarith [norm_nonneg x]
+    linarith only [h1, h2, hx, hy, hρdef, hr20]
   have hslab : nk1.map '' (univ ×ˢ Icc (-1 : ℝ) 1) ⊆ K1.carrier := by
     rw [himg le_rfl, hK1]
     intro y hy
     rw [Metric.mem_closedBall, dist_zero_right]
-    linarith [hy.2]
+    linarith only [hy.2]
   have hvolume := (hvol nk1 hB1 (hR _).2 (hRm _)).trans (MeasureTheory.measure_mono hslab)
   let W : SpatialCanonicalWitness g eps (ρ * B) C x :=
     { Q_pos := hQ
@@ -552,7 +554,7 @@ theorem exists_uniform_tip_spatialCanonicalWitness_of_metric_close
       radius := ρ
       radius_lower := by
         have : (Real.sqrt Q)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hroot1
-        linarith
+        linarith only [this, hρdef, hr20]
       radius_upper := by
         rw [le_div_iff₀ hroot]
         exact mul_le_mul_of_nonneg_left hrootB (by positivity)

@@ -116,6 +116,33 @@ theorem exists_edge_functional_JN74 (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
 
 end Gaf02ChainE
 
+private theorem rim_tube_neighborhood_JN74
+    {Y B W : Type*} [TopologicalSpace Y] [TopologicalSpace B] [TopologicalSpace W]
+    [T2Space W] [LocallyCompactSpace B] (S : Set Y) (p : S → B) (i : B → W)
+    (q : Y → W) (h : Y → ℝ) (t : ℝ) (O : Set Y)
+    (hO : IsOpen O) (hi : Continuous i) (hq : Continuous q) (hh : Continuous h)
+    (hiq : ∀ y : S, i (p y) = q y.1) (hinj : Function.Injective i)
+    (hproper : ∀ K : Set B, IsCompact K →
+      IsCompact (Subtype.val '' {y : S | p y ∈ K ∧ h y.1 ≤ t}))
+    (x : S) (hfibre : ∀ y : S, p y = p x → h y.1 = t → (y : Y) ∈ O) :
+    ∃ U : Set B, IsOpen U ∧ p x ∈ U ∧
+      ∀ y : S, p y ∈ U → h y.1 = t → (y : Y) ∈ O := by
+  obtain ⟨Kc, hKcc, hKc⟩ := exists_compact_mem_nhds (p x)
+  let Z : Set Y := (Subtype.val '' {y : S | p y ∈ Kc ∧ h y.1 ≤ t}) ∩
+    ({y | h y = t} ∩ Oᶜ)
+  have hZ : IsCompact Z :=
+    (hproper Kc hKcc).inter_right ((isClosed_eq hh continuous_const).inter hO.isClosed_compl)
+  have hW : IsCompact (q '' Z) := hZ.image hq
+  refine ⟨interior Kc ∩ i ⁻¹' (q '' Z)ᶜ,
+    isOpen_interior.inter (hW.isClosed.isOpen_compl.preimage hi),
+    ⟨mem_interior_iff_mem_nhds.mpr hKc, ?_⟩, ?_⟩
+  · rintro ⟨z, ⟨⟨y, ⟨hyK, hyT⟩, rfl⟩, hyEq, hyO⟩, hzy⟩
+    exact hyO (hfibre y (hinj ((hiq y).trans hzy)) hyEq)
+  · rintro y ⟨hyK, hyW⟩ hyT
+    by_contra hnot
+    exact hyW ⟨y.1, ⟨⟨y, ⟨interior_subset hyK, hyT.le⟩, rfl⟩, hyT, hnot⟩,
+      (hiq y).symm⟩
+
 namespace Gaf02ChainEJA
 
 section RimChart
@@ -197,13 +224,16 @@ theorem rim_local_chart_JN74
   intro _ _
   obtain ⟨ℓ, Φ, hΦx, hΦ⟩ := C.rim_chart_JN74 A hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
     x₀ hT hX₁
-  have hπ0 : ∀ w, (gafStageQ P.toLocalChartFamily P.zero 0).starProjection w = w :=
-    gafStageQ_zero_starProjection_BAS P.toLocalChartPackets
   -- the open set of points over the chart domain
   let O₁ : Set X := Subtype.val '' (C.circleProj_EFE ⁻¹' Φ.source)
   have hO₁ : IsOpen O₁ :=
     C.circleDomain_EFE.isOpen.isOpenMap_subtype_val _
       (Φ.open_source.preimage C.circleProj_continuous_EFE)
+  have hX₁' : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x₀.1) ∈
+      C.toChain.circleBase_BAS :=
+    (Set.ext_iff.mp (C.circleDomain_eq_EFE hβ hd) x₀.1).mp hX₁
+  have hrim := C.edp06_rim_eq_whole_fibre_EFE hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
+    (q₀ := x₀.1) (C.toGaf02ChainE.edgeSource_mem_EFE x₀.2).2 hT hX₁'
   have hfibre : ∀ y : C.edgeSource_EFE, C.edgeProj_EFE y = C.edgeProj_EFE x₀ →
       C.edgeHeight_EFE y = 4 * Δ → (y : X) ∈ O₁ := by
     intro y hy1 hy2
@@ -212,84 +242,39 @@ theorem rim_local_chart_JN74
       congrArg (fun v : C.edgeBaseOpens_EFE =>
         ((v : C.toChain.finalBase_BAS 1) : BlockSpace (fun _ : CGPTag P.toLocalChartFamily
           P.zero => ℝ²))) hy1
-    have hX₁' : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x₀.1) ∈
-        C.toChain.circleBase_BAS := by
-      have h := C.circleDomain_eq_EFE hβ hd
-      have hq : (x₀ : X) ∈ (C.circleDomain_EFE : Set X) := hX₁
-      rw [h] at hq
-      exact hq
-    have hrim := C.edp06_rim_eq_whole_fibre_EFE hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
-      (q₀ := x₀.1) (C.toGaf02ChainE.edgeSource_mem_EFE x₀.2).2 hT hX₁'
-    have hy : (y : X) ∈ {x | (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
-          (C.toChain.E x) = (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
-            (C.toChain.E x₀.1) ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-          P.toLocalChartFamily P.zero (C.toChain.E x)) / C.toChain.scale x = 4 * Δ} :=
-      ⟨hq1, hy2⟩
-    rw [hrim] at hy
     have hy0 : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E y.1) =
-        (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x₀.1) := hy
-    have hE : C.toChain.E y.1 = C.toChain.E x₀.1 := by rwa [hπ0, hπ0] at hy0
-    have hyX : (y : X) ∈ C.circleDomain_EFE := by
-      obtain ⟨h1, h2⟩ := C.circleDomain_mem_EFE hX₁
-      refine C.mem_circleDomain_of_EFE ?_ ?_
-      · rw [hE]
-        exact h1
-      · rw [hE]
-        exact h2
-    refine ⟨⟨y.1, hyX⟩, ?_, rfl⟩
-    have : C.circleProj_EFE ⟨y.1, hyX⟩ = C.circleProj_EFE ⟨x₀.1, hX₁⟩ :=
-      Subtype.ext (Subtype.ext (by
-        change (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E y.1) =
-          (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x₀.1)
-        exact hy0))
-    rw [mem_preimage, this]
-    exact hΦx
+        (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x₀.1) :=
+      (Set.ext_iff.mp hrim y.1).mp ⟨hq1, hy2⟩
+    have hyX : (y : X) ∈ C.circleDomain_EFE :=
+      C.mem_circleDomain_of_EFE (hy0.symm ▸ (C.circleDomain_mem_EFE hX₁).1)
+        (hy0.symm ▸ (C.circleDomain_mem_EFE hX₁).2)
+    have hyproj : C.circleProj_EFE ⟨y.1, hyX⟩ = C.circleProj_EFE ⟨x₀.1, hX₁⟩ :=
+      Subtype.ext (Subtype.ext hy0)
+    have hsrc : C.circleProj_EFE ⟨y.1, hyX⟩ ∈ Φ.source := hyproj.symm ▸ hΦx
+    exact ⟨⟨y.1, hyX⟩, hsrc, rfl⟩
   -- tube lemma
   have : LocallyCompactSpace C.edgeBaseOpens_EFE :=
     ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 1)) C.edgeBaseOpens_EFE
-  obtain ⟨Kc, hKcc, hKc⟩ := exists_compact_mem_nhds (C.edgeProj_EFE x₀)
-  have hQ := C.toGaf02ChainE.edge_proper_EFE hΔ2 A Kc hKcc
-  have hZ : IsCompact (Subtype.val '' {x : C.edgeSource_EFE | C.edgeProj_EFE x ∈ Kc ∧
-      C.edgeHeight_EFE x ≤ 4 * Δ} ∩ ({x | C.edgeHeightGlobal_EFE x = 4 * Δ} ∩ O₁ᶜ)) :=
-    hQ.inter_right ((isClosed_eq C.toGaf02ChainE.continuous_edgeHeightGlobal_EFE
-      continuous_const).inter hO₁.isClosed_compl)
-  have hW : IsCompact (C.edgeBlockProj_EFE '' (Subtype.val '' {x : C.edgeSource_EFE |
-      C.edgeProj_EFE x ∈ Kc ∧ C.edgeHeight_EFE x ≤ 4 * Δ} ∩
-        ({x | C.edgeHeightGlobal_EFE x = 4 * Δ} ∩ O₁ᶜ))) :=
-    hZ.image C.toGaf02ChainE.continuous_edgeBlockProj_EFE
-  refine ⟨ℓ, Φ, interior Kc ∩ C.edgeValB_EFE ⁻¹' (C.edgeBlockProj_EFE '' (Subtype.val ''
-    {x : C.edgeSource_EFE | C.edgeProj_EFE x ∈ Kc ∧ C.edgeHeight_EFE x ≤ 4 * Δ} ∩
-      ({x | C.edgeHeightGlobal_EFE x = 4 * Δ} ∩ O₁ᶜ)))ᶜ, ?_, ⟨mem_interior_iff_mem_nhds.mpr hKc,
-    ?_⟩, hΦx, ?_⟩
-  · exact isOpen_interior.inter (hW.isClosed.isOpen_compl.preimage
-      (C.contMDiff_edgeValB_EFE A).continuous)
-  · rintro ⟨z, ⟨⟨z', ⟨hz'K, hz'T⟩, rfl⟩, hzTT, hzO⟩, hzw⟩
-    refine hzO (hfibre z' ?_ hzTT)
-    apply Subtype.ext
-    apply Subtype.ext
-    have h1 := hzw
-    rw [← C.edgeValB_edgeProj_EFE z', C.edgeValB_edgeProj_EFE x₀] at h1
-    change (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E z'.1) =
-      (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (C.toChain.E x₀.1)
-    exact h1
-  · rintro y ⟨hyK, hyW⟩ hyT
-    have hyO : (y : X) ∈ O₁ := by
-      by_contra hnot
-      apply hyW
-      refine ⟨y.1, ⟨⟨y, ⟨interior_subset hyK, hyT.le⟩, rfl⟩, hyT, hnot⟩, ?_⟩
-      exact (C.edgeValB_edgeProj_EFE y).symm
-    obtain ⟨w, hw, hwy⟩ := hyO
-    have hy : (y : X) ∈ C.circleDomain_EFE := hwy ▸ w.2
-    have hyw : C.circleProj_EFE ⟨y.1, hy⟩ = C.circleProj_EFE w :=
-      congrArg C.circleProj_EFE (Subtype.ext hwy.symm)
-    have hsrc : C.circleProj_EFE ⟨y.1, hy⟩ ∈ Φ.source := by
-      rw [hyw]
-      exact hw
-    have hΦy := (hΦ ⟨y.1, hy⟩ hsrc).2
-    refine ⟨hy, hsrc, ?_⟩
-    refine hΦy.trans ?_
-    have hT' : C.edgeHeightGlobal_EFE y.1 = 4 * Δ := hyT
-    rw [hT', sub_self, ← C.edgeValB_edgeProj_EFE y]
+  have hinj : Function.Injective C.edgeValB_EFE :=
+    fun _ _ h => Subtype.ext (Subtype.ext h)
+  obtain ⟨U₀, hU₀, hx₀U, hlocalO⟩ := rim_tube_neighborhood_JN74
+    (C.edgeSource_EFE : Set X) C.edgeProj_EFE C.edgeValB_EFE C.edgeBlockProj_EFE
+    C.edgeHeightGlobal_EFE (4 * Δ) O₁ hO₁ (C.contMDiff_edgeValB_EFE A).continuous
+    C.toGaf02ChainE.continuous_edgeBlockProj_EFE
+    C.toGaf02ChainE.continuous_edgeHeightGlobal_EFE C.edgeValB_edgeProj_EFE hinj
+    (C.toGaf02ChainE.edge_proper_EFE hΔ2 A) x₀ hfibre
+  refine ⟨ℓ, Φ, U₀, hU₀, hx₀U, hΦx, ?_⟩
+  intro y hyU hyT
+  have hyO := hlocalO y hyU hyT
+  obtain ⟨w, hw, hwy⟩ := hyO
+  have hy : (y : X) ∈ C.circleDomain_EFE := hwy ▸ w.2
+  have hyw : C.circleProj_EFE ⟨y.1, hy⟩ = C.circleProj_EFE w :=
+    congrArg C.circleProj_EFE (Subtype.ext hwy.symm)
+  have hsrc : C.circleProj_EFE ⟨y.1, hy⟩ ∈ Φ.source := hyw.symm ▸ hw
+  refine ⟨hy, hsrc, (hΦ ⟨y.1, hy⟩ hsrc).2.trans ?_⟩
+  exact Prod.ext (sub_eq_zero.mpr hyT)
+    (congrArg ℓ (C.edgeValB_edgeProj_EFE y).symm)
+
 
 
 /-- **The rim base is smooth** (chain level, field `rimBase_smooth` of `JunctionRimFacts74` before

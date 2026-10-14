@@ -3181,9 +3181,21 @@ theorem sum_stageRegularizedAction_ge_of_leaves_common_compact_set
   rw [hsum] at hbar
   have hbudget := H.sum_stageRegularizedAction_prefix_le_of_sum_le hu huv hupper hlower α hint hscalar le_rfl k hw hkw
   have hratio : μ * r ^ 2 / (2 * (v - u)) ≤ μ * r ^ 2 / (2 * (w - u)) :=
-    div_le_div_of_nonneg_left (mul_nonneg hμ (sq_nonneg r)) (by positivity) (by linarith [hw.2])
+    div_le_div_of_nonneg_left (mul_nonneg hμ (sq_nonneg r))
+      (mul_pos zero_lt_two (sub_pos.mpr huw))
+      (mul_le_mul_of_nonneg_left (sub_le_sub_right hw.2 u) zero_le_two)
   dsimp only [α', inc] at hbar
-  linarith
+  calc
+    μ * r ^ 2 / (2 * (v - u)) - (2 * B / 3) * (v ^ 3 - u ^ 3) ≤
+        μ * r ^ 2 / (2 * (w - u)) - (2 * B / 3) * (v ^ 3 - u ^ 3) :=
+      sub_le_sub_right hratio _
+    _ = (μ * r ^ 2 / (2 * (w - u)) - (2 * B / 3) * (w ^ 3 - u ^ 3)) -
+        (2 * B / 3) * (v ^ 3 - w ^ 3) := by
+      rw [← sub_add_sub_cancel (v ^ 3) (w ^ 3) (u ^ 3), mul_add,
+        add_comm ((2 * B / 3) * (v ^ 3 - w ^ 3)) ((2 * B / 3) * (w ^ 3 - u ^ 3)),
+        sub_add_eq_sub_sub]
+    _ ≤ _ := sub_le_sub_right hbar _
+    _ ≤ _ := (sub_le_iff_le_add).mpr hbudget
 
 theorem mapsTo_common_compact_set_of_sum_stageRegularizedAction_lt
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

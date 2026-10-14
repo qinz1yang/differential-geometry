@@ -5768,7 +5768,11 @@ private theorem psi_pair_h2
 private theorem twice_scaled_sq_add_scaled_sq_le
     (a b c Q : ℝ) (h : 2 * (a ^ 2 + b ^ 2) ≤ c ^ 2) :
     2 * ((a * Q) ^ 2 + (b * Q) ^ 2) ≤ (c * Q) ^ 2 := by
-  nlinarith [sq_nonneg Q]
+  calc
+    2 * ((a * Q) ^ 2 + (b * Q) ^ 2) =
+        (2 * (a ^ 2 + b ^ 2)) * Q ^ 2 := by ring
+    _ ≤ c ^ 2 * Q ^ 2 := mul_le_mul_of_nonneg_right h (sq_nonneg Q)
+    _ = (c * Q) ^ 2 := (mul_pow c Q 2).symm
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -5992,6 +5996,51 @@ theorem connSec_self_h2
     _ = covariantJetNormSq (I := I) (M := M) g 2
         (metricLoweredConnectionDifference (I := I) (M := M) g gm g) := rfl
 
+private theorem lieFirstOrderPieceSum_sub
+    {V : Type*} [AddCommGroup V]
+    (a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13
+      b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 : V) :
+    (a0 + (a1 + a2 - a3 - a4 - a5 - a6) +
+        (a7 + a8 - a9 - a10 - a11 - a12) + a13) -
+      (b0 + (b1 + b2 - b3 - b4 - b5 - b6) +
+        (b7 + b8 - b9 - b10 - b11 - b12) + b13) =
+      (a0 - b0) +
+        ((a1 - b1) + (a2 - b2) - (a3 - b3) -
+          (a4 - b4) - (a5 - b5) - (a6 - b6)) +
+        ((a7 - b7) + (a8 - b8) - (a9 - b9) -
+          (a10 - b10) - (a11 - b11) - (a12 - b12)) +
+        (a13 - b13) := by
+  abel
+
+private theorem lieConnectionPairingBound_expand
+    (cp tb c0 c1 ch ct hw a d n : ℝ) :
+    cp * (tb * (c0 * d + c1 * (ch * n) + c1 * a * (ch * n)) +
+        (ct * n) * (hw * (1 + a))) =
+      (cp * tb * c0) * d + (cp * (tb * c1 * ch + ct * hw)) * n +
+        (cp * (tb * c1 * ch + ct * hw)) * a * n := by
+  ring
+
+private theorem lieBackgroundPairingBound_expand
+    (cp tb p0 p1 ct pp a d n : ℝ) :
+    cp * (tb * (p0 * d + p1 * n + p1 * a * n) +
+        (ct * n) * (pp * (1 + a))) =
+      (cp * tb * p0) * d + (cp * (tb * p1 + ct * pp)) * n +
+        (cp * (tb * p1 + ct * pp)) * a * n := by
+  ring
+
+private theorem liePairingBound_add
+    (c0 c1 p0 p1 d n a : ℝ) :
+    (c0 * d + c1 * n + c1 * a * n) +
+        (p0 * d + p1 * n + p1 * a * n) =
+      (c0 + p0) * d + (c1 + p1) * n + (c1 + p1) * a * n := by
+  ring
+
+private theorem liePairingBound_scale
+    (k b0 b1 d n a : ℝ) :
+    k * (b0 * d + b1 * n + b1 * a * n) =
+      (k * b0) * d + (k * b1) * n + (k * b1) * a * n := by
+  ring
+
 theorem deTurckLieFirstOrder_pairing_h2_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -6057,7 +6106,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
   have hR0 : 0 ≤ R0 := mul_nonneg hCh hρ.le
   have hHw : 0 ≤ Hw := Real.sqrt_nonneg _
   have hHwsq : Hw ^ 2 = Kw := by
-    simpa only [Hw] using Real.sq_sqrt hKw
+    exact Real.sq_sqrt hKw
   have hLC0 : 0 ≤ LC0 :=
     mul_nonneg (mul_nonneg hCp hTb) (hC0 R0 hR0)
   have hLC1 : 0 ≤ LC1 :=
@@ -6162,8 +6211,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
         lieTrace_eq (I := I) (M := M) g gU σ,
         reindex_sub_c1 (I := I) (M := M) g 4 2]
     rw [heq, reindex_h2_eq (I := I) (M := M)]
-    simpa only [N] using
-      htracePair T U gT gU hTtie hUtie hTHst hUHst
+    exact htracePair T U gT gU hTtie hUtie hTHst hUHst
   have hCT :
       covariantJetNormSq (I := I) (M := M) g 2 CT ≤
         (Hw * (1 + A)) ^ 2 := by
@@ -6183,11 +6231,10 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
       _ ≤ Hw ^ 2 * (1 + A) ^ 2 := by
         exact mul_le_mul_of_nonneg_left
           (one_add_sq_le_sq_one_add hA) (sq_nonneg Hw)
-      _ = (Hw * (1 + A)) ^ 2 := by ring
+      _ = (Hw * (1 + A)) ^ 2 := (mul_pow Hw (1 + A) 2).symm
   have hCD :
       covariantJetNormSq (I := I) (M := M) g 2 (CT - CU) ≤ XC ^ 2 := by
-    simpa only [CT, CU, XC] using
-      hconn gT gU T U hT hU hTtie hUtie
+    exact hconn gT gU T U hT hU hTtie hUtie
         hδ_le hδ0 hδT hδ_le hδ0 hδU
         R0 A (Ch * N) D3 hR0 hA (mul_nonneg hCh hN) hD3
         hU2 hT3 hTU2 hTU3
@@ -6197,10 +6244,10 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
   have hPT :
       covariantJetNormSq (I := I) (M := M) g 2 PT ≤
         (Pp * (1 + A)) ^ 2 := by
-    simpa only [PT] using hPsiRaw.1
+    exact hPsiRaw.1
   have hPD :
       covariantJetNormSq (I := I) (M := M) g 2 (PT - PU) ≤ XP ^ 2 := by
-    simpa only [PT, PU, XP, N] using hPsiRaw.2
+    exact hPsiRaw.2
   have hXC : 0 ≤ XC :=
     add_nonneg
       (add_nonneg (mul_nonneg (hC0 R0 hR0) hD3)
@@ -6216,12 +6263,12 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
     mul_nonneg hCp
       (add_nonneg (mul_nonneg hTb hXC)
         (mul_nonneg (mul_nonneg hCt hN)
-          (mul_nonneg hHw (by linarith))))
+          (mul_nonneg hHw (add_nonneg zero_le_one hA))))
   have hYP : 0 ≤ YP :=
     mul_nonneg hCp
       (add_nonneg (mul_nonneg hTb hXP)
         (mul_nonneg (mul_nonneg hCt hN)
-          (mul_nonneg hPp (by linarith))))
+          (mul_nonneg hPp (add_nonneg zero_le_one hA))))
   have hConnPiece : ∀ (σ : Equiv.Perm (Fin 4))
       (r : Equiv.Perm (Fin 3)),
       covariantJetNormSq (I := I) (M := M) g 2
@@ -6229,11 +6276,10 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
             lieFirstOrderPiece (I := I) (M := M) g gU σ r CU) ≤
         YC ^ 2 := by
     intro σ r
-    simpa only [YC] using
-      hpiece gT gU σ r CT CU
+    exact hpiece gT gU σ r CT CU
         Tb (Ct * N) (Hw * (1 + A)) XC
         hTb (mul_nonneg hCt hN)
-        (mul_nonneg hHw (by linarith)) hXC
+        (mul_nonneg hHw (add_nonneg zero_le_one hA)) hXC
         (hTrU σ) (hTrD σ) hCT hCD
   have hPsiPiece : ∀ (σ : Equiv.Perm (Fin 4))
       (r : Equiv.Perm (Fin 3)),
@@ -6242,11 +6288,10 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
             lieFirstOrderPiece (I := I) (M := M) g gU σ r PU) ≤
         YP ^ 2 := by
     intro σ r
-    simpa only [YP] using
-      hpiece gT gU σ r PT PU
+    exact hpiece gT gU σ r PT PU
         Tb (Ct * N) (Pp * (1 + A)) XP
         hTb (mul_nonneg hCt hN)
-        (mul_nonneg hPp (by linarith)) hXP
+        (mul_nonneg hPp (add_nonneg zero_le_one hA)) hXP
         (hTrU σ) (hTrD σ) hPT hPD
   have hBackgroundPiece : ∀ (σ : Equiv.Perm (Fin 4))
       (r : Equiv.Perm (Fin 3)),
@@ -6334,9 +6379,9 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
   let Q : ℝ := YC + YP
   have hQ : 0 ≤ Q := add_nonneg hYC hYP
   have hCQ : YC ^ 2 ≤ Q ^ 2 :=
-    pow_le_pow_left₀ hYC (by dsimp only [Q]; linarith) 2
+    pow_le_pow_left₀ hYC (le_add_of_nonneg_right hYP) 2
   have hPQ : YP ^ 2 ≤ Q ^ 2 :=
-    pow_le_pow_left₀ hYP (by dsimp only [Q]; linarith) 2
+    pow_le_pow_left₀ hYP (le_add_of_nonneg_left hYC) 2
   have hZ0 :
       covariantJetNormSq (I := I) (M := M) g 2 Z0 ≤ Q ^ 2 :=
     (hBackgroundPiece lieFirstOrderSigmaC lieFirstOrderRhoSlot0).trans hCQ
@@ -6388,17 +6433,17 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
         (I := I) (M := M) g gT g,
       deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum
         (I := I) (M := M) g gU g]
-    dsimp only [Z0, Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9,
-      Z10, Z11, Z12, Z13, CT, CU, PT, PU]
-    module
+    exact lieFirstOrderPieceSum_sub
+      _ _ _ _ _ _ _ _ _ _ _ _ _ _
+      _ _ _ _ _ _ _ _ _ _ _ _ _ _
   have hYCeq :
       YC = LC0 * D3 + LC1 * N + LC1 * A * N := by
-    simp only [YC, XC, LC0, LC1]
-    ring
+    exact lieConnectionPairingBound_expand
+      Cp Tb (C0 R0) (C1 R0) Ch Ct Hw A D3 N
   have hYPeq :
       YP = LP0 * D3 + LP1 * N + LP1 * A * N := by
-    simp only [YP, XP, LP0, LP1]
-    ring
+    exact lieBackgroundPairingBound_expand
+      Cp Tb P0 P1 Ct Pp A D3 N
   rw [hdecomp]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
@@ -6410,15 +6455,12 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
           hZ0 hZ1 hZ2 hZ3 hZ4 hZ5 hZ6 hZ7 hZ8 hZ9 hZ10 hZ11 hZ12 hZ13
     _ = (47 * ((LC0 + LP0) * D3 +
           (LC1 + LP1) * N + (LC1 + LP1) * A * N)) ^ 2 := by
-      rw [show Q = (LC0 + LP0) * D3 +
-          (LC1 + LP1) * N + (LC1 + LP1) * A * N by
-        dsimp only [Q]
-        rw [hYCeq, hYPeq]
-        ring]
+      exact congrArg (fun x : ℝ => (47 * x) ^ 2)
+        ((congrArg₂ (fun x y : ℝ => x + y) hYCeq hYPeq).trans
+          (liePairingBound_add LC0 LC1 LP0 LP1 D3 N A))
     _ = (B0 * D3 + B1 * N + B1 * A * N) ^ 2 := by
-      rw [show B0 = 47 * (LC0 + LP0) by rfl,
-        show B1 = 47 * (LC1 + LP1) by rfl]
-      ring
+      exact congrArg (fun x : ℝ => x ^ 2)
+        (liePairingBound_scale 47 (LC0 + LP0) (LC1 + LP1) D3 N A)
 
 theorem ricciDeTurckRemainderFirstOrderCoefficient_pairing_h2_bound
     (hDim : Module.finrank ℝ E = 3)

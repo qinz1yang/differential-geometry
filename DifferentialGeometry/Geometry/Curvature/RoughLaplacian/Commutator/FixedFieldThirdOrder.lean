@@ -590,6 +590,13 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_expansion
   rw [hT1, hT3, hq2, hq4]
   rw [hL2a, hL2b, sub_apply, rs_sub_apply']
 
+private lemma fixedFieldThirdOrder_additive_identity {A : Type*} [AddCommGroup A]
+    (a b c d e f g h i j k l m n o : A) :
+    (a + (d - e) + b + (f - g) + c) - f - (f - h) - (i - j) - (a - k) =
+      b + c + (d - l - (f - h)) + (k - m - (i - j)) -
+        (n - m - (l - o)) - (e - o) - (g - n) := by
+  abel
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
@@ -790,7 +797,56 @@ private lemma secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_curvature
             (fun z : M => S.toSection z) y) x (V x) from rfl]
     simp only [map_sub]
     simp only [rs_sub_apply']
-    abel
+    let read : TensorRSSpace 0 s I x → Tensor0SSpace s I x := fun T =>
+      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
+        (unitZeroSec (I := I) (M := M) x)
+    exact
+      (fixedFieldThirdOrder_additive_identity (A := Tensor0SSpace s I x)
+        (read ((tensorCov (I := I) g 0 s).toFun
+          (covApply (tensorCov (I := I) g 0 s) V
+            (covApply (tensorCov (I := I) g 0 s) V (fun z : M => S.toSection z))) x
+          (X x)))
+        (read (riemannSec (tensorCov (I := I) g 0 s) V X
+          (covApply (tensorCov (I := I) g 0 s) V (fun z : M => S.toSection z)) x))
+        (read ((tensorCov (I := I) g 0 s).toFun
+          (fun y : M => riemannSec (tensorCov (I := I) g 0 s) V X
+            (fun z : M => S.toSection z) y) x (V x)))
+        (read ((tensorCov (I := I) g 0 s).toFun
+          (covApply (tensorCov (I := I) g 0 s) V (fun z : M => S.toSection z)) x
+          (covApply (LeviCivita (I := I) g) V X x)))
+        (read ((tensorCov (I := I) g 0 s).toFun
+          (covApply (tensorCov (I := I) g 0 s) V (fun z : M => S.toSection z)) x
+          (covApply (LeviCivita (I := I) g) X V x)))
+        (read ((tensorCov (I := I) g 0 s).toFun
+          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V X)
+            (fun z : M => S.toSection z)) x (V x)))
+        (read ((tensorCov (I := I) g 0 s).toFun
+          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) X V)
+            (fun z : M => S.toSection z)) x (V x)))
+        (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
+          ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V X) x
+            (V x))))
+        (read ((tensorCov (I := I) g 0 s).toFun
+          (covApply (tensorCov (I := I) g 0 s) X (fun z : M => S.toSection z)) x
+          (covApply (LeviCivita (I := I) g) V V x)))
+        (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
+          ((LeviCivita (I := I) g).toFun X x
+            (covApply (LeviCivita (I := I) g) V V x))))
+        (read ((tensorCov (I := I) g 0 s).toFun
+          (covApply (tensorCov (I := I) g 0 s) (covApply (LeviCivita (I := I) g) V V)
+            (fun z : M => S.toSection z)) x (X x)))
+        (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
+          ((LeviCivita (I := I) g).toFun V x
+            (covApply (LeviCivita (I := I) g) V X x))))
+        (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
+          ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) V V) x
+            (X x))))
+        (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
+          ((LeviCivita (I := I) g).toFun (covApply (LeviCivita (I := I) g) X V) x
+            (V x))))
+        (read ((tensorCov (I := I) g 0 s).toFun (fun z : M => S.toSection z) x
+          ((LeviCivita (I := I) g).toFun V x
+            (covApply (LeviCivita (I := I) g) X V x)))))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem secondCovDeriv_covGrad_sub_covGrad_secondCovDeriv_slot0_eq

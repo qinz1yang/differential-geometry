@@ -181,48 +181,57 @@ theorem exists_slimSurfaceFactor_orientation (hK : 4 ≤ K) (P : SlimProductMode
             (manifoldOrientationCast (by simp) oN).orientation
               (P.e.symm (toLp 2 (0, Q.ψ s)))) := by
   obtain ⟨Q⟩ := nonempty_slimSurfaceFactor hK P oN
+  have hdim2 : finrank ℝ E2 = 2 := by rw [finrank_euclideanSpace_fin]
+  have hdim3 : finrank ℝ E3 = 3 := by rw [finrank_euclideanSpace_fin]
   let hk : (2 : ℕ∞) ≤ ((K - 2 : ℕ) : ℕ∞) := by
     exact_mod_cast (show 2 ≤ K - 2 by omega)
   let slimZeroCharts := splittingFactorChartedSpace P.G hk P.enorm P.e
   let slimZeroManifold := splittingFactor_isManifold_one P.G hk P.enorm P.e
-  let φ := Q.zeroCarrier P
+  let φ : Q.S → {x : P.N // (P.e x).fst = 0} := Q.zeroCarrier P
   have hφ : ContMDiff (𝓡 2) 𝓘(ℝ, P2) 1 φ := Q.zeroCarrier_contMDiff hK
   have hinj : ∀ s, Injective (mfderiv (𝓡 2) 𝓘(ℝ, P2) φ s) :=
     Q.zeroCarrier_mfderiv_injective hK
-  let oM := smoothOrientationOfManifoldOrientation (𝓡 3)
-    (manifoldOrientationCast (by simp) oN)
-  let oS := splittingCarrierOrientation P.G hk P.enorm P.e
+  let oM : SmoothOrientation (𝓡 3) P.N := smoothOrientationOfManifoldOrientation (𝓡 3)
+    (manifoldOrientationCast hdim3.symm oN)
+  let oS : SmoothOrientation (𝓡 2) Q.S := splittingCarrierOrientation P.G hk P.enorm P.e
     (Basis.singleton (Fin 1) ℝ) lineSurfaceIndex φ hφ hinj oM
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) oS
-  let Q' : SlimSurfaceFactor P := { Q with orientation := manifoldOrientationCast (by simp) O }
-  let L := ambientSplitFrameEquiv (𝓡 3) (𝓡 2) (Subtype.val ∘ φ)
+  let L : (s : Q.S) → (ℝ × E2) ≃L[ℝ] E3 :=
+    ambientSplitFrameEquiv (𝓡 3) (𝓡 2) (Subtype.val ∘ φ)
     (fun s => splittingFrame P.G P.e (φ s).val)
     (bijective_splittingFrame_carrier P.G hk P.enorm P.e
       (Basis.singleton (Fin 1) ℝ) lineSurfaceIndex φ hφ hinj)
-  refine ⟨Q', L, ?_, ?_⟩
-  · intro s v
+  have hL : ∀ (s : Q.S) (v : ℝ × E2), L s v =
+      mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3)
+        (fun q : ℝ × Q.S => P.e.symm (toLp 2 (q.1, Q.ψ q.2))) (0, s) v := by
+    intro s v
     exact congrArg (fun A => A v) (Q.product_frame hK s)
-  · intro s b
-    have hcast : (manifoldOrientationCast (by simp) Q'.orientation).orientation s = oS.val s := by
-      change (manifoldOrientationCast (show 2 = finrank ℝ E2 by simp)
-        (manifoldOrientationCast (show finrank ℝ E2 = 2 by simp) O)).orientation s = oS.val s
-      have hdim : finrank ℝ E2 = 2 := by simp
-      have hround : manifoldOrientationCast hdim.symm
-          (manifoldOrientationCast hdim O) = O :=
-        slimOrientationCast_roundtrip hdim O
-      rw [hround]
-      exact congrFun hO s
-    rw [hcast]
-    have hiff := splittingCarrierOrientation_eq_iff
-      (g := P.G) (hr := hk) (hnorm := P.enorm) (e := P.e)
-      (bF := Basis.singleton (Fin 1) ℝ) (σ := lineSurfaceIndex)
-      (φ := φ) (hφ := hφ) (hinj := hinj) (oM := oM) (s := s) (b := b)
-    have hvalue : (φ s).val = P.e.symm (toLp 2 (0, Q'.ψ s)) :=
+  have hcompat : ∀ (s : Q.S) (b : Basis (Fin (finrank ℝ E2)) ℝ E2),
+      b.orientation = (manifoldOrientationCast hdim2.symm
+        (manifoldOrientationCast hdim2 O)).orientation s ↔
+        (splitFrameBasis (Basis.singleton (Fin 1) ℝ) b lineSurfaceIndex
+          (L s).toLinearEquiv).orientation = oM.val (P.e.symm (toLp 2 (0, Q.ψ s))) := by
+    intro s b
+    have hcast : (manifoldOrientationCast hdim2.symm
+        (manifoldOrientationCast hdim2 O)).orientation s = oS.val s := by
+      exact (congrArg
+        (fun O' : ManifoldOrientation (𝓡 2) Q.S (finrank ℝ E2) => O'.orientation s)
+        (slimOrientationCast_roundtrip hdim2 O)).trans (congrFun hO s)
+    have hiff : b.orientation = oS.val s ↔
+        (splitFrameBasis (Basis.singleton (Fin 1) ℝ) b lineSurfaceIndex
+          (L s).toLinearEquiv).orientation = oM.val (φ s).val :=
+      splittingCarrierOrientation_eq_iff
+        (g := P.G) (hr := hk) (hnorm := P.enorm) (e := P.e)
+        (bF := Basis.singleton (Fin 1) ℝ) (σ := lineSurfaceIndex)
+        (φ := φ) (hφ := hφ) (hinj := hinj) (oM := oM) (s := s) (b := b)
+    have hvalue : (φ s).val = P.e.symm (toLp 2 (0, Q.ψ s)) :=
       Q.zeroCarrier_val P s
-    change b.orientation = oS.val s ↔
-      (splitFrameBasis (Basis.singleton (Fin 1) ℝ) b lineSurfaceIndex
-        (L s).toLinearEquiv).orientation = oM.val (P.e.symm (toLp 2 (0, Q'.ψ s)))
-    rw [← hvalue]
-    exact hiff
+    constructor
+    · intro hb
+      exact (hiff.mp (hb.trans hcast)).trans (congrArg oM.val hvalue)
+    · intro hb
+      exact (hiff.mpr (hb.trans (congrArg oM.val hvalue).symm)).trans hcast.symm
+  let Q' : SlimSurfaceFactor P := { Q with orientation := manifoldOrientationCast hdim2 O }
+  exact ⟨Q', L, hL, hcompat⟩
 
 end DifferentialGeometry.Geometry.Collapse

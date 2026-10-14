@@ -72,9 +72,8 @@ private theorem jet_two
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
-  rw [iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs]
+  rw [iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
   norm_num
-  ring
 
 private theorem sq_sum_four_le (x y z w : ℝ) :
     (x + y + z + w) ^ 2 ≤ 4 * (x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2) := by
@@ -110,7 +109,7 @@ private theorem jet_sum2
       (iteratedCovGrad (I := I) g r s j W)
       (iteratedCovGrad (I := I) g r s j Z)
     have hsq := pow_le_pow_left₀ (norm_nonneg _) htri 2
-    nlinarith [sq_nonneg
+    nlinarith only [hsq, sq_nonneg
       (‖iteratedCovGrad (I := I) g r s j W‖ -
         ‖iteratedCovGrad (I := I) g r s j Z‖)]
   calc
@@ -123,7 +122,8 @@ private theorem jet_sum2
         (∑ j ∈ Finset.range n,
           ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2)) := by
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-    _ ≤ 2 * (A ^ 2 + B ^ 2) := by gcongr
+    _ ≤ 2 * (A ^ 2 + B ^ 2) :=
+      mul_le_mul_of_nonneg_left (add_le_add hW hZ) (by norm_num)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem jet_add4
@@ -2154,6 +2154,10 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
             (lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ gB)‖ ^ 2) ≤
           (B R A) ^ 2 := by
   classical
+  have hscale : ∀ x : ℝ,
+      4 * (2 * (x ^ 2 + x ^ 2)) = (4 * x) ^ 2 := by
+    intro x
+    ring
   obtain ⟨Bt2, hBt2, htr2⟩ := trace_h2 (I := I) (M := M) 2 hDim g₀ hδ₀
   obtain ⟨Bt3, hBt3, htr3⟩ := trace_h2 (I := I) (M := M) 3 hDim g₀ hδ₀
   obtain ⟨Bt4, hBt4, htr4⟩ := trace_h2 (I := I) (M := M) 4 hDim g₀ hδ₀
@@ -2218,56 +2222,56 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
     ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2 T2b Mid
   have hT2a : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 4 2 i T2a‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
-    simpa only [T2a] using htr2 g₁ P htie hδ_le hδ_nonneg hbound
+    exact htr2 g₁ P htie hδ_le hδ_nonneg hbound
       lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne R hR hP2
   have hT2b : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 4 2 i T2b‖ ^ 2) ≤ (Bt2 R) ^ 2 := by
-    simpa only [T2b] using htr2 g₁ P htie hδ_le hδ_nonneg hbound
+    exact htr2 g₁ P htie hδ_le hδ_nonneg hbound
       (lieCorrectionZeroSwapOutPerm * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) R hR hP2
   have hT3 : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 5 3 i T3‖ ^ 2) ≤ (Bt3 R) ^ 2 := by
-    simpa only [T3] using htr3 g₁ P htie hδ_le hδ_nonneg hbound
+    exact htr3 g₁ P htie hδ_le hδ_nonneg hbound
       lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour R hR hP2
   have hT4 : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 6 4 i T4‖ ^ 2) ≤ (Bt4 R) ^ 2 := by
-    simpa only [T4] using htr4 g₁ P htie hδ_le hδ_nonneg hbound
+    exact htr4 g₁ P htie hδ_le hδ_nonneg hbound
       lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne R hR hP2
   have hK0 : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 3 i K0‖ ^ 2) ≤ (4 * A) ^ 2 := by
-    simpa only [K0] using kappaSelf_h2
+    exact kappaSelf_h2
       (I := I) (M := M) g₀ g₁ P htie A hP3
   have hKB : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 0 3 i KB‖ ^ 2) ≤ (BK R) ^ 2 := by
-    simpa only [KB] using hkbg g₁ P htie R hR hP2
+    exact hkbg g₁ P htie R hR hP2
   have hK0s : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 5 i K0s‖ ^ 2) ≤
         (sf 2 * (4 * A)) ^ 2 := by
-    simpa only [K0s, sf] using slotIter_h2b
+    exact slotIter_h2b
       (I := I) (M := M) g₀ 0 3 2 K0 (4 * A) hK0
   have hQ : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 2 3 i Q‖ ^ 2) ≤ (Qb R A) ^ 2 := by
-    simpa only [Q, Qb] using hqprod T3 K0s (Bt3 R) (sf 2 * (4 * A))
+    exact hqprod T3 K0s (Bt3 R) (sf 2 * (4 * A))
       (hBt3 R hR) (mul_nonneg (hsf 2) (mul_nonneg (by norm_num) hA)) hT3 hK0s
   have hKBs : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 3 6 i KBs‖ ^ 2) ≤
         (sf 3 * BK R) ^ 2 := by
-    simpa only [KBs, sf] using slotIter_h1b
+    exact slotIter_h1b
       (I := I) (M := M) g₀ 0 3 3 KB (BK R) hKB
   have hN : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 6 i N‖ ^ 2) ≤ (Nb R A) ^ 2 := by
-    simpa only [N, Nb] using hnprod KBs Q (sf 3 * BK R) (Qb R A)
+    exact hnprod KBs Q (sf 3 * BK R) (Qb R A)
       (mul_nonneg (hsf 3) (hBK R hR)) (hQb R hR A hA) hKBs hQ
   have hMid : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 4 i Mid‖ ^ 2) ≤ (Mb R A) ^ 2 := by
-    simpa only [Mid, Mb] using hmprod T4 N (Bt4 R) (Nb R A)
+    exact hmprod T4 N (Bt4 R) (Nb R A)
       (hBt4 R hR) (hNb R hR A hA) hT4 hN
   have hOa : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i Oa‖ ^ 2) ≤ (Ob R A) ^ 2 := by
-    simpa only [Oa, Ob] using hoprod T2a Mid (Bt2 R) (Mb R A)
+    exact hoprod T2a Mid (Bt2 R) (Mb R A)
       (hBt2 R hR) (hMb R hR A hA) hT2a hMid
   have hOb' : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i Ob'‖ ^ 2) ≤ (Ob R A) ^ 2 := by
-    simpa only [Ob', Ob] using hoprod T2b Mid (Bt2 R) (Mb R A)
+    exact hoprod T2b Mid (Bt2 R) (Mb R A)
       (hBt2 R hR) (hMb R hR A hA) hT2b hMid
   have hQ_field : Q =
       lieCorrectionZeroMixedConnectionInnerField (I := I) (M := M) g₀ g₁ := by
@@ -2299,13 +2303,15 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
   have hsum := jet_sum2 (I := I) (M := M) g₀ 2 2 2 Oa Ob'
     (Ob R A) (Ob R A) hOa hOb'
   have htwo := jet_two (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
-  rw [hfield, htwo]
-  change 4 * (∑ i ∈ Finset.range 2,
-      ‖iteratedCovGrad (I := I) g₀ 2 2 i (Oa + Ob')‖ ^ 2) ≤ (B R A) ^ 2
   calc
+    _ = 4 * (∑ i ∈ Finset.range 2,
+        ‖iteratedCovGrad (I := I) g₀ 2 2 i (Oa + Ob')‖ ^ 2) :=
+      (congrArg (fun W : SmoothCcTensor g₀ 2 2 =>
+        ∑ i ∈ Finset.range 2,
+          ‖iteratedCovGrad (I := I) g₀ 2 2 i W‖ ^ 2) hfield).trans htwo
     _ ≤ 4 * (2 * ((Ob R A) ^ 2 + (Ob R A) ^ 2)) :=
       mul_le_mul_of_nonneg_left hsum (by norm_num)
-    _ = (B R A) ^ 2 := by dsimp only [B]; ring
+    _ = (B R A) ^ 2 := hscale (Ob R A)
 
 theorem lieCorrectionZeroVectorBundle_h1_bound
     (hDim : Module.finrank ℝ E = 3)

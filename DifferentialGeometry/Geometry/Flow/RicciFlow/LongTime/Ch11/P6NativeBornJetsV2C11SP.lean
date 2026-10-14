@@ -153,26 +153,32 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       _ ≤ ENNReal.ofReal (Rwide / Real.sqrt Q) := ENNReal.ofReal_le_ofReal hsum
   have hθQ : θ / Q ≤ (t : ℝ) := by
     have h0 : (0 : ℝ) ≤ a := a.2.1
-    linarith only [h0, ha]
+    rw [ha] at h0
+    exact sub_nonneg.mp h0
   have hθ1Q : θ1 / Q = θ / Q / 2 := by
     change θ / 2 / Q = θ / Q / 2
-    ring
+    exact div_right_comm θ 2 Q
   have hθQpos : 0 < θ / Q := div_pos hθ hQ
+  have hθ1Qpos : 0 < θ1 / Q := div_pos hθ1 hQ
+  have hθ1Qle : θ1 / Q ≤ θ / Q := by
+    rw [hθ1Q]
+    exact half_le_self hθQpos.le
   let a' : Icc (0 : ℝ) H.horizon :=
-    ⟨(t : ℝ) - θ1 / Q, by linarith only [hθQ, hθ1Q, hθQpos],
-      by linarith only [t.2.2, div_pos hθ1 hQ]⟩
+    ⟨(t : ℝ) - θ1 / Q, sub_nonneg.mpr (hθ1Qle.trans hθQ),
+      (sub_le_self _ hθ1Qpos.le).trans t.2.2⟩
   have haa' : a ≤ a' := by
     change (a : ℝ) ≤ (t : ℝ) - θ1 / Q
-    linarith only [ha, hθ1Q, hθQpos]
+    rw [ha]
+    exact sub_le_sub_left hθ1Qle _
   have ha't : a' ≤ t := by
     change (t : ℝ) - θ1 / Q ≤ t
-    linarith only [div_pos hθ1 hQ]
+    exact sub_le_self _ hθ1Qpos.le
   have hlt' : (a' : ℝ) < t := by
     change (t : ℝ) - θ1 / Q < t
-    linarith only [div_pos hθ1 hQ]
+    exact sub_lt_self _ hθ1Qpos
   have hdepth' : (t : ℝ) - (a' : ℝ) = θ1 / Q := by
     change (t : ℝ) - ((t : ℝ) - θ1 / Q) = θ1 / Q
-    ring
+    exact sub_sub_cancel _ _
   have hw0 : w ∈ riemannianClosedBallOf (scaleMetric Q hQ gt) w 0 := by
     change riemannianEDistOf (scaleMetric Q hQ gt) w w ≤ ENNReal.ofReal 0
     rw [riemannianEDistOf_self]
@@ -260,7 +266,7 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       _ = A j * Q ^ (2 + j) := by
           change Cj j ^ 2 * (c * Q) ^ (j + 2) = Cj j ^ 2 * c ^ (j + 2) * Q ^ (2 + j)
           rw [mul_pow, add_comm 2 j]
-          ring
+          exact (mul_assoc _ _ _).symm
   have hddnn : 0 ≤ L0 * (2 * ρ0 / Real.sqrt Q) :=
     mul_nonneg (zero_lt_one.trans_le hL0).le
       (div_nonneg (mul_nonneg (by norm_num) hρ0.le) hsQ.le)
@@ -304,13 +310,13 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       apply Real.exp_le_exp.mpr
       rw [Real.sqrt_sq (mul_pos hK hQ).le, abs_sub_comm, abs_of_pos (sub_pos.mpr hlt)]
       have h1 : K * Q * ((t : ℝ) - us) ≤ K * θ1 := by
-        calc K * Q * ((t : ℝ) - us) = K * (Q * ((t : ℝ) - us)) := by ring
+        calc K * Q * ((t : ℝ) - us) = K * (Q * ((t : ℝ) - us)) := mul_assoc _ _ _
           _ ≤ K * θ1 := mul_le_mul_of_nonneg_left hQt hK.le
       calc (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (K * Q) * ((t : ℝ) - us)
-          = (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (K * Q * ((t : ℝ) - us)) := by ring
+          = (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (K * Q * ((t : ℝ) - us)) := mul_assoc _ _ _
         _ ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * (K * θ1) :=
           mul_le_mul_of_nonneg_left h1 (sq_nonneg _)
-        _ = (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * K * θ1 := by ring
+        _ = (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * K * θ1 := (mul_assoc _ _ _).symm
     have hdt : riemannianEDistOf (Sf.base.metric t) pU xU < ENNReal.ofReal ρ := by
       rw [hterm]
       exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset gt U
@@ -332,10 +338,11 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
           _ ≤ L0 * (ρ0 / Real.sqrt Q) :=
             le_mul_of_one_le_left (div_nonneg hρ0.le hsQ.le) hL0
       have h2 : L0 * (2 * ρ0 / Real.sqrt Q) =
-          L0 * (ρ0 / Real.sqrt Q) + L0 * (ρ0 / Real.sqrt Q) := by ring
+          L0 * (ρ0 / Real.sqrt Q) + L0 * (ρ0 / Real.sqrt Q) := by
+        rw [two_mul, add_div, mul_add]
       rw [h2]
       change L0 * (ρ0 / Real.sqrt Q) + R0 / Real.sqrt Q ≤ _
-      linarith only [h1]
+      exact add_le_add le_rfl h1
     have hinit : ∀ j, 1 ≤ j → j ≤ k → ∀ x : U,
         riemannianEDistOf (Sf.base.metric us) pU x ≤ ENNReal.ofReal (R0 / Real.sqrt Q) →
         curvDerivNormSq j (H.stageMetric (H.activeStage us) us)
@@ -384,7 +391,7 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       refine hUmem x ?_
       change riemannianEDistOf gt w x < ENNReal.ofReal ρ
       have hx' : riemannianEDistOf gt w x ≤ ENNReal.ofReal (ρ / 2) := hx
-      exact hx'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (by linarith only [hρ]))
+      exact hx'.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (half_lt_self hρ))
     have hfit : ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
         Real.sqrt (K ^ 2 * Q ^ 2) * |(us : ℝ) - t|)) * ENNReal.ofReal (R0 / Real.sqrt Q) ≤
         (Rbig : ℝ≥0∞) := by
@@ -392,7 +399,8 @@ theorem hBorn_linked_v2_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric) :
       have hL0ne : L0 ≠ 0 := ne_of_gt (zero_lt_one.trans_le hL0)
       have heqR : L0 * (R0 / Real.sqrt Q) = ρ / 2 := by
         change L0 * (ρ0 / (2 * L0) / Real.sqrt Q) = ρ0 / Real.sqrt Q / 2
-        field_simp
+        rw [← mul_div_assoc, ← mul_div_assoc, mul_comm 2 L0,
+          mul_div_mul_left _ _ hL0ne, div_right_comm]
       calc ENNReal.ofReal (Real.exp ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2 *
             Real.sqrt ((K * Q) ^ 2) * |(us : ℝ) - t|)) * ENNReal.ofReal (R0 / Real.sqrt Q)
           ≤ ENNReal.ofReal L0 * ENNReal.ofReal (R0 / Real.sqrt Q) :=

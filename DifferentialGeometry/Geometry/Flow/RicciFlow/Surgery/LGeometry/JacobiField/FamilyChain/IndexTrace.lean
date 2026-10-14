@@ -228,6 +228,17 @@ private theorem intervalIntegrable_lagrangian {k : ℕ} (hk : k < ch.n) :
     (fun t ht => (ch.W k).mem_carrier (ch.piece k hk ht))
   exact hh.intervalIntegrable_of_Icc (ch.lt k hk).le
 
+private theorem sum_lRegularizedIndex_piece_integrand_algebra (s b A R L : ℝ) :
+    (s / b) ^ 2 * A + 3 / (2 * b ^ 2) - (2 * s ^ 2 / b ^ 2) * R =
+      ((L / 4 + (s ^ 2 * A - 2 * s ^ 2 * R)) - L / 4) / b ^ 2 + 3 / (2 * b ^ 2) := by
+  rw [div_pow]
+  ring
+
+private theorem sum_lRegularizedIndex_piece_derivative_algebra (b D L C : ℝ) (hb : b ≠ 0) :
+    b ^ 2 * (((D - L / 4) / b ^ 2 + C) - C) + L / 4 = D := by
+  rw [add_sub_cancel_right, mul_comm (b ^ 2) ((D - L / 4) / b ^ 2),
+    div_mul_cancel₀ _ (pow_ne_zero 2 hb), sub_add_cancel]
+
 private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {k : ℕ}
     (hk : k < ch.n) {b : ℝ} (hb : 0 < b) :
     ∑ l, lRegularizedIndex (ch.W k).S T (ch.γ k) (fun r => (r / b) • P l k r)
@@ -244,10 +255,10 @@ private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 <
     exact hreg s ⟨ha.trans_le hs.1, hs.2.trans_lt ha'⟩
   have hInt : ∀ l, IntervalIntegrable (lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k)
       (fun r => (r / b) • P l k r) (fun r => (r / b) • P l k r)) MeasureTheory.volume
-      (ch.c k) (ch.c (k + 1)) := fun l =>
-    intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff (ch.W k).S (ch.W k).solution T
-      _ _ (ch.γ k) _ _ ((ch.contMDiff_scaled hP l hk b).of_le (natCast_le_infty 2))
-      ((ch.contMDiff_scaled hP l hk b).of_le (natCast_le_infty 2)) hreg'
+      (ch.c k) (ch.c (k + 1)) := fun l => by
+    have hscaled := (ch.contMDiff_scaled hP l hk b).of_le (natCast_le_infty 2)
+    exact intervalIntegrable_lRegularizedIndexIntegrand_of_contMDiff
+      (ch.W k).S (ch.W k).solution T _ _ (ch.γ k) _ _ hscaled hscaled hreg'
   have hLag := ch.intervalIntegrable_lagrangian hk
   set F : ℝ → ℝ := fun s => ∑ l, lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k)
     (fun r => (r / b) • P l k r) (fun r => (r / b) • P l k r) s with hF
@@ -261,8 +272,9 @@ private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 <
     rw [huIcc] at hs
     simp only [hF, hD']
     rw [ch.sum_integrand_eq hP hn hk hb hs]
-    field_simp
-    ring
+    exact sum_lRegularizedIndex_piece_integrand_algebra s b
+      (∑ l, lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k) (P l k) (P l k) s)
+      ((ch.W k).S.scalar (T - s ^ 2) (ch.γ k s)) (L s)
   have hFint : IntervalIntegrable F MeasureTheory.volume (ch.c k) (ch.c (k + 1)) := by
     have h := IntervalIntegrable.sum Finset.univ fun l _ => hInt l
     rw [Finset.sum_fn] at h
@@ -273,8 +285,8 @@ private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 <
         MeasureTheory.volume (ch.c k) (ch.c (k + 1)))).const_mul (b ^ 2)).add (hLag.div_const 4))
     have h := hpt s (uIoc_subset_uIcc hs)
     rw [h]
-    field_simp
-    ring
+    exact sum_lRegularizedIndex_piece_derivative_algebra b (D' s) (L s)
+      (3 / (2 * b ^ 2)) hb.ne'
   have hFTC : ∫ s in (ch.c k)..(ch.c (k + 1)), D' s =
       ch.energy k (ch.c (k + 1)) - ch.energy k (ch.c k) :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -290,7 +302,8 @@ private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 <
     intervalIntegral.integral_div, intervalIntegral.integral_sub hD'int (hLag.div_const 4),
     intervalIntegral.integral_div, hFTC, intervalIntegral.integral_const, smul_eq_mul]
   simp only [lRegularizedAction, hL]
-  ring
+  rw [← mul_div_assoc (ch.c (k + 1) - ch.c k) (3 : ℝ) (2 * b ^ 2),
+    mul_comm (ch.c (k + 1) - ch.c k) (3 : ℝ)]
 
 private theorem comp_eventuallyEq_node {k : ℕ} (hk : k + 1 < ch.n) :
     (fun r => (ch.W k).f (ch.bottom (Nat.lt_of_succ_lt hk)) (ch.γ k r)) =ᶠ[𝓝 (ch.c (k + 1))]

@@ -87,12 +87,14 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   obtain ⟨a₀, ha₀, ha₀h⟩ := exists_a0_slice_S53 g F
   obtain ⟨Ccmp, hCc, hscale⟩ := capScale_facts_S58 Hp hcompat
   have hr0 := Hp.parameters.neckRadius_pos 0 le_rfl
-  set E : ℝ := min (C₀ / Ccmp) (a₀ / (Ccmp * Hp.parameters.neckRadius 0 ^ 2)) with hE
+  let E : ℝ := min (C₀ / Ccmp) (a₀ / (Ccmp * Hp.parameters.neckRadius 0 ^ 2))
+  have hE : E = min (C₀ / Ccmp) (a₀ / (Ccmp * Hp.parameters.neckRadius 0 ^ 2)) := rfl
   have hE0 : 0 < E := lt_min (by positivity) (by positivity)
   obtain ⟨Tcap, hTcap⟩ := hscale (Real.sqrt E) (Real.sqrt_pos.mpr hE0)
   have hsqE : Real.sqrt E ^ 2 = E := Real.sq_sqrt hE0.le
-  have hsB₂ : 0 < Real.sqrt B₂ := Real.sqrt_pos.mpr (by linarith only [hB₂])
-  set θ : ℝ := min (min η (1 / (4 * c * Real.sqrt B₂))) (1 / Ccmp) with hθdef
+  have hsB₂ : 0 < Real.sqrt B₂ := Real.sqrt_pos.mpr (zero_lt_one.trans_le hB₂)
+  let θ : ℝ := min (min η (1 / (4 * c * Real.sqrt B₂))) (1 / Ccmp)
+  have hθdef : θ = min (min η (1 / (4 * c * Real.sqrt B₂))) (1 / Ccmp) := rfl
   have hθ : 0 < θ := lt_min (lt_min hη (by positivity)) (by positivity)
   have hθ1 : θ ≤ η := (min_le_left _ _).trans (min_le_left _ _)
   have hθ2 : θ ≤ 1 / (4 * c * Real.sqrt B₂) := (min_le_left _ _).trans (min_le_right _ _)
@@ -114,8 +116,10 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   intro s hTs T₀ hT₀ hT₀s p records hrec_ y ρ hρ hZ0 hcap k hk
   obtain ⟨hpd, hpn, hpf, hpc, hrad, hlink⟩ := hrec_
   obtain ⟨j, hj, hl, B, b, x, hxB, hxr, hage⟩ := hcap
-  set R := records j hj with hR
-  set q : ℝ := (R.static b).neck.scale with hqdef
+  let R := records j hj
+  have hR : R = records j hj := rfl
+  let q : ℝ := (R.static b).neck.scale
+  have hqdef : q = (R.static b).neck.scale := rfl
   have hq : 0 < q := (R.static b).neck.scale_pos
   have hTs' : max (max T₁ T₂) Tcap + θ + 1 ≤ T₀ := hT₀
   have htj : max (max T₁ T₂) Tcap + 1 ≤ (sliceHistoryR_O3 F s).time j.succ := by
@@ -149,8 +153,9 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     rwa [mul_inv_cancel₀ ha₀.ne'] at this
   have hqT : q * (s.time - (sliceHistoryR_O3 F s).time j.succ) ≤ θ := by
     have := mul_le_mul_of_nonneg_left hage hq.le
-    have e : q * (θ * q⁻¹) = θ := by field_simp
-    linarith only [this, e]
+    have e : q * (θ * q⁻¹) = θ := by
+      rw [mul_left_comm, mul_inv_cancel₀ hq.ne', mul_one]
+    exact this.trans_eq e
   have hT0 : 0 ≤ q * (s.time - (sliceHistoryR_O3 F s).time j.succ) :=
     mul_nonneg hq.le (sub_nonneg.2 hts)
   let recsTot : ∀ j' : Fin (sliceHistoryR_O3 F s).eventCount,
@@ -203,12 +208,19 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hfin := slice_hfinal_S53 Hp s Ctime (C₀ * q) hP2 hq₀
   have hmarg : 32 * (Dcap + 1) + 1 + 1 ≤ 32 * (Dcap + 1) + 1 + 1 := le_rfl
   -- call N = 2
-  obtain ⟨Ξ, hΞs, -, hΞx, hΞ, gflow, S, -, -, hS, hS0, -, -, h10, h11, -, -⟩ :=
-    hk2 w le_rfl (by omega) (min_le_left _ _) (sliceHistoryR_O3 F s).toHistory j.succ
+  obtain ⟨Ξ, hΞprops⟩ :=
+    hk2 w le_rfl (Nat.add_le_add_right (Nat.le_max_left 2 K) 2) (min_le_left _ _) (sliceHistoryR_O3 F s).toHistory j.succ
       (Fin.last _) hl s.time G L (sliceSlabR_initial_O3 F s) Jbig hJbig q (C₀ * q) a₀ hq
       (mul_pos hC₀ hq) le_rfl h1a hmetric Hp.parameters recsTot (ha₀h s).1 (ha₀h s).2
       (fun j' hj' _ b' => (hrecδ j' hj' b').trans (min_le_left _ _))
       (fun j' _ hjl => hslab j' hjl) hfin (hqT.trans hθ1) z x' B hA
+  have hΞs := hΞprops.1
+  have hΞx := hΞprops.2.2.1
+  obtain ⟨hΞ, gflow, S, hflow⟩ := hΞprops.2.2.2
+  have hS := hflow.2.2.1
+  have hS0 := hflow.2.2.2.1
+  have h10 := hflow.2.2.2.2.2.2.1
+  have h11 := hflow.2.2.2.2.2.2.2.1
   have hΞloc := incoming_comp_isLocalDiffeo_S53 (sliceHistoryR_O3 F s).toHistory j.succ
     (Fin.last _) hl G Ξ hΞs hΞ
   have hzr : ‖z.val‖ ≤ Dcap + 1 := hxr.le
@@ -223,7 +235,8 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
     (by
       change 1 / 2 ≤ metricScalarAt (S.base.metric 0) z
       rw [hS0]
-      exact hinit w _ hDD (min_le_right _ _) (by omega) z hzD)
+      exact hinit w _ hDD (min_le_right _ _)
+        ((Nat.le_max_left 2 K).trans (Nat.le_add_right _ _)) z hzD)
     (fun t ht => h10 2 le_rfl t ht z hzr) L.metric _ hΞloc.1 hΞloc.2
     (fun y' v w' => by
       have := h11 y' v w'
@@ -231,19 +244,20 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hlow : q / 4 ≤ metricScalarAt s.metric y := by
     let U : TopologicalSpace.Opens s.stage.Carrier := G.terminalRegularOpen
     let x'' : U := ⟨y, hyG⟩
-    have e0 : metricScalarAt (I := ThreeModel) (s.metric.restrictOpen U) x'' =
-        metricScalarAt (I := ThreeModel) s.metric y := by
-      have : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
-      exact metricScalarAt_restrictOpen (I := ThreeModel) s.metric U x''
+    have : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
+    have e0 := metricScalarAt_restrictOpen (I := ThreeModel) (M := s.stage.Carrier) s.metric U x''
     rw [Function.comp_apply, hΞx, hLm] at hlow0
     exact hlow0.trans_eq e0
   -- call N = max 2 K (same z, x', trace, witness)
-  obtain ⟨Ξ', -, -, hΞx', -, -, -, -, -, -, -, -, -, -, -, -, h13⟩ :=
-    hkK w le_rfl (by omega) (min_le_left _ _) (sliceHistoryR_O3 F s).toHistory j.succ
+  obtain ⟨Ξ', hΞprops'⟩ :=
+    hkK w le_rfl (Nat.add_le_add_right (max_le (Nat.le_max_left 2 K) le_rfl) 2) (min_le_left _ _) (sliceHistoryR_O3 F s).toHistory j.succ
       (Fin.last _) hl s.time G L (sliceSlabR_initial_O3 F s) Jbig hJbig q (C₀ * q) a₀ hq
       (mul_pos hC₀ hq) le_rfl h1a hmetric Hp.parameters recsTot (ha₀h s).1 (ha₀h s).2
       (fun j' hj' _ b' => (hrecδ j' hj' b').trans (min_le_right _ _))
       (fun j' _ hjl => hslab j' hjl) hfin (hqT.trans hθ1) z x' B hA
+  have hΞx' := hΞprops'.2.2.1
+  have h13 := hΞprops'.2.2.2.elim fun _ hrest =>
+    hrest.elim fun _ hrest => hrest.elim fun _ hrest => hrest.2.2.2.2.2.2.2.2.2
   have hjet := h13 k (le_max_of_le_right hk) z hzr
   rw [hΞx', hLm] at hjet
   let U : TopologicalSpace.Opens s.stage.Carrier := G.terminalRegularOpen
@@ -251,6 +265,6 @@ theorem hZC_S64 (Hp : GC.LongTime.AnalyticSurgeryProfile F δ)
   have hjet' : CheegerGromovCompactness.curvDerivNormSq k s.metric y ≤ q ^ (k + 2) * B_K :=
     e1.symm.le.trans hjet
   exact curvatureDerivativeNorm_le_of_capJets_S44 s.metric y k q ρ C0 B_K hq hρ hC0
-    (by linarith only [hBK]) hjet' (capScale_le_of_scalar_S44 hlow hZ0)
+    (zero_le_one.trans hBK) hjet' (capScale_le_of_scalar_S44 hlow hZ0)
 
 end GC.LongTime.Ch12

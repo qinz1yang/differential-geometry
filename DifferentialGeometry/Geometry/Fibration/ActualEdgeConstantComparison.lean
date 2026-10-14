@@ -632,18 +632,24 @@ theorem edge_derivative_comparison_KA4
   have hbpos : 0 < b := by
     obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split_KA3 P.toLocalChartFamily hj
     exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ f
-  obtain ⟨hσc, -⟩ := edge_component_saturation_KA4 P hi hj hs hx hxj hΔ hb A hA hTR
+  obtain ⟨hσc, w₀, hw₀, h1, h2⟩ :=
+    edge_component_saturation_KA4 P hi hj hs hx hxj hΔ hb A hA hTR
   set ε' := γ + σc + E₀ + b with hε'
-  have hε0 : 0 ≤ ε' := by positivity
-  have hxi : x ∈ ball i (200 * ρ i) := by
-    rw [mem_ball]; linarith only [mem_ball.mp hx, hri]
+  have hε0 : 0 ≤ ε' := add_nonneg (add_nonneg (add_nonneg hγ0 hσc) hE0) hbpos.le
+  have hxi : x ∈ ball i (200 * ρ i) :=
+    mem_ball.mpr ((mem_ball.mp hx).trans_le
+      (mul_le_mul_of_nonneg_right (by norm_num : (10 : ℝ) ≤ 200) hri.le))
   have hx100 : x ∈ ball j (100 * Δ * ρ j) := by
-    rw [mem_ball]; nlinarith only [mem_ball.mp hxj, hΔ, hrj]
-  set f : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ¹ := (ρ j / ρ i) •
-    (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))
-    with hfdef
-  set gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
-    mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x with hgdef
+    exact mem_ball.mpr ((mem_ball.mp hxj).trans_le
+      (mul_le_mul_of_nonneg_right (by linarith only [hΔ]) hrj.le))
+  let edgeDerivative : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ :=
+    mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x
+  let edgeRankOne : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ¹ :=
+    edgeDerivative.smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))
+  let f : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ¹ := (ρ j / ρ i) • edgeRankOne
+  have hfdef : f = (ρ j / ρ i) • edgeRankOne := rfl
+  let gg : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] ℝ² :=
+    mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x
   have hfv : ∀ v, f v = (ρ j / ρ i) • EuclideanSpace.single 0
       (mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x v) := fun v => by
     rw [hfdef, smul_apply, smulRight_single_apply_KA4]
@@ -659,15 +665,21 @@ theorem edge_derivative_comparison_KA4
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
     have hfa : ((EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f) v =
         (ρ j / ρ i) * mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x v := by
-      fin_cases a
+      have ha : a = 0 := Subsingleton.elim _ _
+      subst a
       change (f v) 0 = _
       rw [hfv]
-      simp
+      simp only [PiLp.smul_apply, PiLp.single_apply, ite_true, smul_eq_mul]
     rw [hfa, Real.norm_eq_abs, abs_mul, abs_of_pos (div_pos hrj hri), hnorm v]
     have hsq : (ρ j / ρ i) * ((1 + σc) / ρ j * Real.sqrt (g.inner x v v)) =
         (1 + σc) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := by
       rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_pos.mpr hri).le]
-      field_simp
+      calc (ρ j / ρ i) * ((1 + σc) / ρ j * Real.sqrt (g.inner x v v)) =
+          (ρ j * (ρ j)⁻¹) * ((1 + σc) * ((ρ i)⁻¹ * Real.sqrt (g.inner x v v))) := by
+            simp only [div_eq_mul_inv]
+            ring
+        _ = (1 + σc) * ((ρ i)⁻¹ * Real.sqrt (g.inner x v v)) := by
+            rw [mul_inv_cancel₀ hrj.ne', one_mul]
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x v|
         ≤ ρ j / ρ i * ((1 + σc) / ρ j * Real.sqrt (g.inner x v v)) :=
@@ -690,23 +702,20 @@ theorem edge_derivative_comparison_KA4
   have htests : ∀ a : Fin 1, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
     intro a
-    obtain ⟨-, w₀, hw₀, h1, h2⟩ := edge_component_saturation_KA4 P hi hj hs hx hxj hΔ hb A hA hTR
+    have ha : a = 0 := Subsingleton.elim _ _
+    subst a
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
     · rw [hnorm, gInner_smul_self, hw₀]
-      have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by field_simp
-      rw [this, Real.sqrt_one]
-    · fin_cases a
-      change 1 - ε' ≤ (f (ρ i • w₀)) 0
-      rw [hfv, map_smul, smul_eq_mul]
+      rw [mul_one, ← mul_pow, inv_mul_cancel₀ hri.ne', one_pow, Real.sqrt_one]
+    · rw [hfv, map_smul, smul_eq_mul]
       have he : ((ρ j / ρ i) • EuclideanSpace.single (0 : Fin 1)
           (ρ i * mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x w₀) : ℝ¹) 0 =
           ρ j * mvfderiv 𝓘(ℝ, E3) (P.edge.coord j) x w₀ := by
-        simp
-        field_simp
+        simp only [PiLp.smul_apply, PiLp.single_apply, ite_true, smul_eq_mul]
+        rw [← mul_assoc, div_mul_cancel₀ _ hri.ne']
       rw [he]
       exact h1
-    · fin_cases a
-      have hge : gg (ρ i • w₀) =
+    · have hge : gg (ρ i • w₀) =
           ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀ := map_smul _ _ _
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
       rw [hge]

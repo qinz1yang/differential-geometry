@@ -533,6 +533,29 @@ private def b4PermA : Equiv.Perm (Fin 5) :=
 private def b4PermB : Equiv.Perm (Fin 5) :=
   ⟨![2, 3, 0, 4, 1], ![2, 4, 0, 1, 3], by decide, by decide⟩
 
+private lemma b4PermA_cons_diag {F : Type*} (e : F) (m : Fin 3 → F) :
+    (fun i : Fin 5 => (Fin.cons e (Fin.cons e m) : Fin 5 → F) (b4PermA i)) =
+      ![m 0, m 1, e, e, m 2] := by
+  funext i
+  fin_cases i <;> rfl
+
+private lemma b4PermB_cons_diag {F : Type*} (e : F) (m : Fin 3 → F) :
+    (fun i : Fin 5 => (Fin.cons e (Fin.cons e m) : Fin 5 → F) (b4PermB i)) =
+      ![m 0, m 1, e, m 2, e] := by
+  funext i
+  fin_cases i <;> rfl
+
+private lemma b4_pair_cons_const {F : Type*} (u v : F) :
+    (![u, v] : Fin 2 → F) = Fin.cons u (fun _ : Fin 1 => v) := by
+  funext i
+  fin_cases i <;> rfl
+
+private lemma b4_const_cons_empty {F : Type*} (v : F) :
+    (fun _ : Fin 1 => v) = Fin.cons v (fun i : Fin 0 => i.elim0) := by
+  funext i
+  fin_cases i
+  rfl
+
 private noncomputable def b4Pk3 (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 3 5 :=
   slotExtend (I := I) (M := M) g₀ 2 4
@@ -1225,8 +1248,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
             tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g₀ x c x), m 2] :
               Fin 5 → E) from by
-        funext i
-        fin_cases i <;> rfl]
+        exact b4PermA_cons_diag _ m]
       rw [b4_pk3_toModel (I := I) (M := M) g₀ P x D _ _ _ _ _]
       rw [hD_read ![m 0, m 1, tangentSpaceModelContinuousLinearEquiv (I := I) x
         (smoothOrthoFrame (I := I) g₀ x c x)]]
@@ -1236,8 +1258,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
           Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g₀ x c x))
             (fun _ : Fin 1 => m 2) from by
-        funext k
-        fin_cases k <;> rfl]
+        exact b4_pair_cons_const _ _]
       rfl
     rw [Finset.sum_congr rfl (fun c _ => hterm c)]
     have hVexp : tangentSpaceModelContinuousLinearEquiv (I := I) x V =
@@ -1300,8 +1321,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
             m 2, tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g₀ x c x)] :
               Fin 5 → E) from by
-        funext i
-        fin_cases i <;> rfl]
+        exact b4PermB_cons_diag _ m]
       rw [b4_pk3_toModel (I := I) (M := M) g₀ P x D _ _ _ _ _]
       rw [hD_read ![m 0, m 1, tangentSpaceModelContinuousLinearEquiv (I := I) x
         (smoothOrthoFrame (I := I) g₀ x c x)]]
@@ -1312,8 +1332,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
             (fun _ : Fin 1 =>
               tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₀ x c x)) from by
-        funext k
-        fin_cases k <;> rfl]
+        exact b4_pair_cons_const _ _]
       rfl
     rw [Finset.sum_congr rfl (fun c _ => hterm c)]
     have hVexp : tangentSpaceModelContinuousLinearEquiv (I := I) x V =
@@ -1335,8 +1354,8 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
             (fun i : Fin 0 => i.elim0))) from by
       rw [← hVexp]
       congr 1
-      funext k
-      fin_cases k <;> rfl]
+      exact congrArg (fun tail : Fin 1 → E => (Fin.cons (m 2) tail : Fin 2 → E))
+        (b4_const_cons_empty _)]
     rw [b4_cons1_sum_smul (unitModel (I := I) (M := M) g₀ 2 P x) (m 2)
       (Module.finrank ℝ E)
       (fun c => g₀.inner x V (smoothOrthoFrame (I := I) g₀ x c x))
@@ -1346,8 +1365,8 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
     refine Finset.sum_congr rfl (fun c _ => ?_)
     congr 1
     congr 1
-    funext k
-    fin_cases k <;> rfl
+    exact congrArg (fun tail : Fin 1 → E => (Fin.cons (m 2) tail : Fin 2 → E))
+        (b4_const_cons_empty _)
   rw [hwXi_read, hA, hB]
   have hccb : ∀ v w : TangentSpace I x,
       ccTensorBilin (I := I) g₀ P x v w =
@@ -1360,9 +1379,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from P.toSection x)
           (unitZeroSec (I := I) (M := M) x) from rfl]
     rw [unitModel]
-    refine congrArg _ ?_
-    funext k
-    fin_cases k <;> rfl
+    exact congrArg _ (b4_pair_cons_const _ _)
   rw [ccTensorBilinSymm_apply (I := I) g₀ P x V
     ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2))]
   rw [hccb V ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)),

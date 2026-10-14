@@ -114,8 +114,9 @@ theorem solitonModelCovering_roundThreeSphere_of_quotient_isometry
         MulAction.orbitRel.Quotient G (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))) := by
   let q : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 →
       MulAction.orbitRel.Quotient G (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := Quotient.mk''
-  let hq := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
-    (n := ∞) (G := G) (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) (𝓡 3)
+  have hq : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ q :=
+    MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
+      (n := ∞) (G := G) (M := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) (𝓡 3)
   refine ⟨normalizedGradientRicciSoliton_roundThreeSphere, hsol,
     isLocalDiffeomorph_comp e.isLocalDiffeomorph hq,
     e.surjective.comp Quotient.mk_surjective,
@@ -126,10 +127,11 @@ theorem solitonModelCovering_roundThreeSphere_of_quotient_isometry
         (sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) => k.inner x v w)
       (localPullMetric_solitonModelQuotientMetric roundThreeSphereShrinkerMetric hmetric)
     rw [← he, localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner] at hid
-    rw [mfderiv_comp_apply x (e.contMDiff.mdifferentiableAt (by simp))
-      (hq.contMDiff.mdifferentiableAt (by simp)),
-      mfderiv_comp_apply x (e.contMDiff.mdifferentiableAt (by simp))
-      (hq.contMDiff.mdifferentiableAt (by simp))]
+    have hchain : mfderiv (𝓡 3) I (e ∘ q) x =
+        (mfderiv (𝓡 3) I e (q x)).comp (mfderiv (𝓡 3) (𝓡 3) q x) :=
+      mfderiv_comp x (e.contMDiff.mdifferentiableAt (by simp))
+        (hq.contMDiff.mdifferentiableAt (by simp))
+    rw [hchain]
     exact hid.symm
   · intro x
     rw [hf]

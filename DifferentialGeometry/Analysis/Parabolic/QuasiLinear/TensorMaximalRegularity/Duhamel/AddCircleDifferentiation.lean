@@ -61,25 +61,35 @@ theorem parameterDerivative_duhamel_vector_eq
         (maximalRegularityDuhamelVectorMap (g := g) (r := 0) (s := 0) (a := n) hT 0 G).toFun t =
           D ((maximalRegularityDuhamelVectorMap (g := g) (r := 0) (s := 0)
             (a := ((n + 1 : ℕ) : ℝ)) hT 0 F).toFun t) := by
-  intro D Dh U G
   have hc := DifferentialGeometry.Analysis.Spectral.tensorResolventL2_isCompactOperator
     (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g 0 0
-  exact duhamel_vector_comp_zero_eq (ι := ι) (E := ℝ) (H := ℝ)
+  apply duhamel_vector_comp_zero_eq (ι := ι) (E := ℝ) (H := ℝ)
     (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) (g := g) (r := 0) (s := 0)
-    (a := n) (b := ((n + 1 : ℕ) : ℝ)) hT hc D Dh (by
-      apply ContinuousLinearMap.ext
-      intro f
-      apply PiLp.ext
-      intro i
-      simp only [D, Dh, ContinuousLinearMap.comp_apply, ContinuousLinearMap.piLpMap_apply,
-        AddCircle.parameterDerivativeHsPi_apply]
-      rw [← tensorHsInclusion_trans_apply, ← tensorHsInclusion_trans_apply]
-      have hi := AddCircle.parameterDerivativeHs_tensorHsInclusion g
-        (show n ≤ n + 2 by omega)
+    (a := n) (b := ((n + 1 : ℕ) : ℝ)) hT hc
+  apply ContinuousLinearMap.ext
+  intro f
+  apply PiLp.ext
+  intro i
+  change tensorHsInclusion (g := g) (r := 0) (s := 0)
+      (show (n : ℝ) ≤ (n : ℝ) + 2 by linarith)
+      (tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (by push_cast; rfl : (n : ℝ) + 2 ≤ ((n + 2 : ℕ) : ℝ))
+        (AddCircle.parameterDerivativeHs g (n + 2)
+          (tensorHsInclusion (g := g) (r := 0) (s := 0)
+            (by push_cast; linarith :
+              ((n + 2 : ℕ) : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) + 2) (f i)))) =
+    AddCircle.parameterDerivativeHs g n
+      (tensorHsInclusion (g := g) (r := 0) (s := 0)
+        (by push_cast; rfl : (n : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ))
         (tensorHsInclusion (g := g) (r := 0) (s := 0)
-          (by push_cast; linarith : ((n + 2 : ℕ) : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) + 2) (f i))
-      rw [← tensorHsInclusion_trans_apply] at hi
-      exact hi.symm) F
+          (show ((n + 1 : ℕ) : ℝ) ≤ ((n + 1 : ℕ) : ℝ) + 2 by linarith) (f i)))
+  rw [← tensorHsInclusion_trans_apply, ← tensorHsInclusion_trans_apply]
+  have hi := AddCircle.parameterDerivativeHs_tensorHsInclusion g
+    (show n ≤ n + 2 by omega)
+    (tensorHsInclusion (g := g) (r := 0) (s := 0)
+      (by push_cast; linarith : ((n + 2 : ℕ) : ℝ) + 1 ≤ ((n + 1 : ℕ) : ℝ) + 2) (f i))
+  rw [← tensorHsInclusion_trans_apply] at hi
+  exact hi.symm
 
 
 section

@@ -12,6 +12,47 @@ open scoped ContDiff ENNReal Manifold NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
+private theorem energy_bound_of_coercivity_algebra
+    (lam K C0 C1 Cf Cr e f b d s r u p : ℝ) (hlam : 0 < lam)
+    (he : f ≤ (3 * K / 2) * b + d)
+    (hcoer : lam / 2 * e ≤ f + C0 * u)
+    (hnegative : d ≤ s)
+    (hsource : s ≤ lam / 4 * e + Cf * p + Cr * u)
+    (hmassbound : (3 * K / 2) * b ≤ (3 * K / 2) * (C1 * r)) :
+    e ≤ (4 / lam) * ((3 * K / 2) * C1 * r + (C0 + Cr) * u + Cf * p) := by
+  rw [div_mul_eq_mul_div]
+  apply (le_div_iff₀ hlam).mpr
+  have hb : lam * e ≤ 4 * ((3 * K / 2) * C1 * r + (C0 + Cr) * u + Cf * p) := by
+    nlinarith only [he, hcoer, hnegative, hsource, hmassbound]
+  nlinarith only [hb]
+
+private theorem source_bound_algebra
+    (lam N C s ei e p r u : ℝ)
+    (hs : s ≤ lam / 4 * ei + p + 4 * (lam / 4) * N^2 * r)
+    (hm : lam / 4 * ei ≤ lam / 4 * e)
+    (hr : lam * N^2 * r ≤ lam * N^2 * (C * u)) :
+    s ≤ lam / 4 * e + p + lam * N^2 * C * u := by
+  nlinarith only [hs, hm, hr]
+
+private theorem energy_coefficients_le_max
+    (lam K C0 C1 Cf Cr r u p : ℝ) (hlam : 0 < lam)
+    (hA : 0 ≤ K * r) (hU : 0 ≤ u) (hP : 0 ≤ p) :
+    (4 / lam) * ((3 * K / 2) * C1 * r + (C0 + Cr) * u + Cf * p) ≤
+      ((4 / lam) * max (3 / 2 * C1) (max (C0 + Cr) Cf)) * (K * r + u + p) := by
+  let T := max (3 / 2 * C1) (max (C0 + Cr) Cf)
+  have hb0 := mul_le_mul_of_nonneg_right (le_max_left (3 / 2 * C1) (max (C0 + Cr) Cf)) hA
+  have hb1 := mul_le_mul_of_nonneg_right
+    ((le_max_left (C0 + Cr) Cf).trans (le_max_right (3 / 2 * C1) (max (C0 + Cr) Cf))) hU
+  have hb2 := mul_le_mul_of_nonneg_right
+    ((le_max_right (C0 + Cr) Cf).trans (le_max_right (3 / 2 * C1) (max (C0 + Cr) Cf))) hP
+  have hx : (3 / 2 * C1) * (K * r) + (C0 + Cr) * u + Cf * p ≤ T * (K * r + u + p) := by
+    simpa only [mul_add] using add_le_add (add_le_add hb0 hb1) hb2
+  calc
+    _ = (4 / lam) * ((3 / 2 * C1) * (K * r) + (C0 + Cr) * u + Cf * p) := by ring
+    _ ≤ (4 / lam) * (T * (K * r + u + p)) :=
+      mul_le_mul_of_nonneg_left hx (by positivity)
+    _ = _ := by dsimp only [T]; ring
+
 private theorem integral_time_shift_weight
     (a b : ℝ) (ζ g : ℝ → ℝ) :
     (∫ s, ζ s * g (a + s) ∂timeMeasure (b - a)) =
@@ -136,14 +177,8 @@ private theorem integral_energy_le_of_coercivity
     simpa only [mul_neg, integral_neg] using
       neg_le_abs (∫ t, ζ (t - a) * β t (L (u t)) ∂μ)
   have hmassbound := mul_le_mul_of_nonneg_left hmassI (show 0 ≤ 3 * (K : ℝ) / 2 by positivity)
-  rw [div_mul_eq_mul_div]
-  apply (le_div_iff₀ hlam).mpr
-  have hb : lam * (∫ t, ζ (t - a) * E t ∂μ) ≤
-      4 * ((3 * (K : ℝ) / 2) * C1 * (∫ t, ‖u t‖^2 ∂μ) +
-        (C0 + Cr) * (∫ t, ζ (t - a) * ‖u t‖^2 ∂μ) +
-          Cf * (∫ t, ζ (t - a) * P t ∂μ)) := by
-    nlinarith only [he, hcoerI, hnegative, hsource, hmassbound]
-  nlinarith only [hb]
+  exact energy_bound_of_coercivity_algebra lam (K : ℝ) C0 C1 Cf Cr _ _ _ _ _ _ _ _
+    hlam he hcoerI hnegative hsource hmassbound
 
 end DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
@@ -381,7 +416,7 @@ private theorem exists_abs_integral_mul_chart_source_dual_dirichletNirenbergTest
     (((Lp.memLp v).norm.integrable_sq.mul_of_top_right hζ).const_mul C) (by
       filter_upwards [hζpos] with t ht
       change ζ t * R t ≤ C * (ζ t * ‖v t‖^2)
-      nlinarith only [mul_le_mul_of_nonneg_left (hRbound t) ht])
+      simpa only [mul_left_comm (ζ t) C] using mul_le_mul_of_nonneg_left (hRbound t) ht)
   rw [integral_const_mul] at hRI
   have hs := abs_integral_mul_chart_source_dual_dirichletNirenbergTest_le
     q α hΩ hΩc hΩs φ v f β hβ hη hηc hηb k (hηd k)
@@ -391,7 +426,8 @@ private theorem exists_abs_integral_mul_chart_source_dual_dirichletNirenbergTest
   dsimp only [Ei, R, U, x, Pi.mul_apply] at hsingle hRI hs
   have hm := mul_le_mul_of_nonneg_left hsingle (show 0 ≤ lam / 4 by positivity)
   have hr := mul_le_mul_of_nonneg_left hRI (show 0 ≤ lam * N^2 by positivity)
-  nlinarith only [hs, hm, hr]
+  exact DifferentialGeometry.Analysis.Parabolic.TimeSobolev.source_bound_algebra
+    lam N C _ _ _ _ _ _ hs hm hr
 
 end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
@@ -453,19 +489,9 @@ theorem exists_local_dirichlet_nirenberg_time_energy_bound
   let μ := volume.restrict (Icc a b)
   have he₀ := exists_local_dirichlet_nirenberg_lower_bound
     hG isCompact_Icc hreg q α hΩ hΩc hΩs φ hφ hη hηc hηs hηb hlam hcoer
-  let δ₀ := he₀.choose
-  have hδ₀ := he₀.choose_spec.1
-  let C₀ := he₀.choose_spec.2.choose
-  have hC₀ := he₀.choose_spec.2.choose_spec.1
-  have hroom₀ := he₀.choose_spec.2.choose_spec.2.choose
-  have hc₀ := he₀.choose_spec.2.choose_spec.2.choose_spec
+  obtain ⟨δ₀, hδ₀, C₀, hC₀, hroom₀, hc₀⟩ := he₀
   have he₁ := exists_cutoff_diffQuot_integral_le q α hΩ hΩc hΩs hη.continuous hηc hηs hηb
-  let δ₁ := he₁.choose
-  have hδ₁ := he₁.choose_spec.1
-  let C₁ := he₁.choose_spec.2.choose
-  have hC₁ := he₁.choose_spec.2.choose_spec.1
-  have hroom₁ := he₁.choose_spec.2.choose_spec.2.1
-  have hc₁ := he₁.choose_spec.2.choose_spec.2.2
+  obtain ⟨δ₁, hδ₁, C₁, hC₁, hroom₁, hc₁⟩ := he₁
   obtain ⟨N, hN⟩ := (hηc.fderiv ℝ).exists_bound_of_continuous (hη.continuous_fderiv (by simp))
   have hNbound k z : |fderiv ℝ η z (EuclideanSpace.single k 1)| ≤ N := by
     calc
@@ -475,12 +501,7 @@ theorem exists_local_dirichlet_nirenberg_time_energy_bound
       _ ≤ N := hN z
   have he₂ := exists_abs_integral_mul_chart_source_dual_dirichletNirenbergTest_sum_le
     (μ := μ) q α hΩ hΩc hΩs φ hη hηc hηb hηs hNbound hlam
-  let δ₂ := he₂.choose
-  let C₂ := he₂.choose_spec.choose
-  have hδ₂ := he₂.choose_spec.choose_spec.1
-  have hC₂ := he₂.choose_spec.choose_spec.2.1
-  have hroom₂ := he₂.choose_spec.choose_spec.2.2.1
-  have hc₂ := he₂.choose_spec.choose_spec.2.2.2
+  obtain ⟨δ₂, C₂, hδ₂, hC₂, hroom₂, hc₂⟩ := he₂
   let δ := min δ₀ (min δ₁ δ₂)
   let Cf := (2 / lam) * (Laplacian.phiSupBound q φ)^2
   let Cr := lam * N^2 * C₂
@@ -532,14 +553,11 @@ theorem exists_local_dirichlet_nirenberg_time_energy_bound
     rw [heq]
     exact hc₁ k h hh1 x
   have hexF := exists_local_dirichlet_bilinear_form_family q hG isCompact_Icc hreg α hΩ hΩc hΩs
-  let F := hexF.choose
+  obtain ⟨F, hFspec, hFm, CF, _, hCF⟩ := hexF
   have hF (t) (x z : H1ComplDirichlet q) : F t x z = ∑ i, ∑ j, ∫ y in Ω,
       dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i x y *
         (densityOnEuclid q α y * invGramOnEuclid (G.metric t) α i j y) *
-        dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j z y := hexF.choose_spec.1 t x z
-  have hFm := hexF.choose_spec.2.1
-  let CF := hexF.choose_spec.2.2.choose
-  have hCF := hexF.choose_spec.2.2.choose_spec.2
+        dirichletLocalWeakPartialLp q α hΩ hΩc hΩs j z y := hFspec t x z
   have hpairF (z : Lp (H1ComplDirichlet q) 2 μ) :
       (∫ t, ℓ t (z t) ∂μ) = (∫ t, β t (z t) ∂μ) - ∫ t, F t (v t) (z t) ∂μ := by
     simpa only [hF] using hpair z
@@ -569,14 +587,8 @@ theorem exists_local_dirichlet_nirenberg_time_energy_bound
   have hU : 0 ≤ U := integral_nonneg_of_ae (hχpos.mono fun t ht => mul_nonneg ht (sq_nonneg _))
   have hP : 0 ≤ P := integral_nonneg_of_ae
     (hχpos.mono fun t ht => mul_nonneg ht (integral_nonneg fun _ => sq_nonneg _))
-  have hb0 := mul_le_mul_of_nonneg_right (le_max_left (3/2*C₁) (max (C₀+Cr) Cf)) hA
-  have hb1 := mul_le_mul_of_nonneg_right
-    ((le_max_left (C₀+Cr) Cf).trans (le_max_right (3/2*C₁) (max (C₀+Cr) Cf))) hU
-  have hb2 := mul_le_mul_of_nonneg_right
-    ((le_max_right (C₀+Cr) Cf).trans (le_max_right (3/2*C₁) (max (C₀+Cr) Cf))) hP
   apply he.trans
-  dsimp only [C, A, U, P, Cr, Cf] at hb0 hb1 hb2 ⊢
-  have hx := add_le_add (add_le_add hb0 hb1) hb2
-  nlinarith only [mul_le_mul_of_nonneg_left hx (show 0 ≤ 4 / lam by positivity)]
+  exact energy_coefficients_le_max lam (K : ℝ) C₀ C₁ Cf Cr
+    (∫ t, ‖v t‖^2 ∂μ) U P hlam hA hU hP
 
 end DifferentialGeometry.Analysis.Parabolic.Dirichlet

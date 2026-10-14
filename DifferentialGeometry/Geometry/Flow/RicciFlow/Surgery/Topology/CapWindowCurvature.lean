@@ -106,7 +106,11 @@ theorem exists_uniform_incoming_cap_window_flow_with_uniform_curvature_derivativ
           curvDerivNormSq j L.metric (H.backwardSurvivorIncomingMap first last hle G (Ξ y)) ≤
             q^(j+2)*B := by
   let K₀ := (2 * Real.sqrt 3 * (C₀ + max (2 * C₀) (Real.exp 4))) ^ 2
-  have hrpos : 0 < r := by linarith [StandardCap.transitionEnd_pos, inv_pos.mpr heps]
+  have hrpos : 0 < r := by
+    linarith only [hr, StandardCap.transitionEnd_pos, inv_pos.mpr heps]
+  have hfit32 : 32 * r < D := by
+    linarith only [hfit, hrpos, inv_pos.mpr heps]
+  have hradius : 32 * r / 32 = r := by ring
   obtain ⟨B,hB,hjets⟩ :=
     StandardCap.exists_uniform_window_flow_curvature_derivative_bound_of_local_curvature_bounded_horizon
       N (32*r) 1 K₀ (by positivity)
@@ -136,7 +140,7 @@ theorem exists_uniform_incoming_cap_window_flow_with_uniform_curvature_derivativ
     have hden : 0 < 2 * (C : ℝ) * C₀ + 1 := by positivity
     have hm := (le_div_iff₀ hden).mp (show θ ≤ 1 / (2 * (C : ℝ) * C₀ + 1) from
       by simpa only [one_div] using hh)
-    nlinarith
+    nlinarith only [hm, hθ.le]
   obtain ⟨gflow, hslabs, hlast, S, hS, hSzero, hmetric, hgram, hRm⟩ :=
     exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_bound G L hinit Ξ hΞ J hbirth
       hq₀ hq hq₀Q w.windowMetric hzero haq
@@ -145,12 +149,15 @@ theorem exists_uniform_incoming_cap_window_flow_with_uniform_curvature_derivativ
   have hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ :=
     isLocalDiffeomorph_comp (H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G) hΞ
   let h := scaleMetric q hq L.metric
+  have hclock : H.time first + θ / q = s := by
+    dsimp only [θ]
+    rw [mul_div_cancel_left₀ _ hq.ne']
+    ring
   have hmet : ∀ y (v w : TangentSpace ThreeModel y), (S.base.metric θ).inner y v w =
       h.inner (Φ y) (mfderiv ThreeModel ThreeModel Φ y v) (mfderiv ThreeModel ThreeModel Φ y w) := by
     intro y v w
-    rw [hmetric]
-    have hclock : H.time first + θ / q = s := by dsimp only [θ]; field_simp; ring
-    rw [hclock, hlast s ⟨G.lt.le, le_rfl⟩, H.backwardSurvivorIncomingMetric_terminal]
+    rw [hmetric θ, hclock, hlast s ⟨G.lt.le, le_rfl⟩,
+      H.backwardSurvivorIncomingMetric_terminal]
     rw [localPullMetric_inner, scaleMetric_inner, localPullMetric_inner]
     dsimp only [h]
     rw [scaleMetric_inner]
@@ -159,39 +166,36 @@ theorem exists_uniform_incoming_cap_window_flow_with_uniform_curvature_derivativ
       ((H.backwardSurvivorIncomingMap_isLocalDiffeomorph first last hle G).contMDiff.mdifferentiableAt (by simp))
       (hΞ.contMDiff.mdifferentiableAt (by simp))]
     rfl
-  have hcurv : ∀ t ∈ Icc 0 θ, ∀ y : standardCapWindow D, ‖y.val‖ ≤ 32*r →
+  have hcurv : ∀ t ∈ Icc 0 θ, ∀ y : standardCapWindow D,
       nablaKRm04NormSqIntrinsic S 0 t y ≤ K₀ := by
-    intro t ht y _
+    intro t ht y
     simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hRm t ht y
-  have hjetsS := hjets w (hζ.trans hεhalf) (by omega) (by linarith [inv_pos.mpr heps])
-    _ θ hθ hθone (fun _ ht => ht) (fun _ ht => ht) S hS hSzero hgram hcurv
+  have hmjets : N + 2 ≤ m :=
+    (Nat.add_le_add_right (le_max_right ⌈eps⁻¹⌉₊ N) 2).trans hm
+  have hjetsS := hjets w (hζ.trans hεhalf) hmjets hfit32
+    _ θ hθ hθone (fun _ ht => ht) (fun _ ht => ht) S hS hSzero hgram
+    (fun t ht y _ => hcurv t ht y)
   have hpoint : Φ z = x :=
     H.backwardSurvivorIncomingMap_eq_of_initial_point_eq first last hle G J Ξ hbirth x Atrace z hanchor.symm
   have hmetricControl := hmetricBound w (hζ.trans hεhalf) _ θ hθτ
     (fun _ ht => ht) (fun _ ht => ht) S hS hSzero
-    (fun t ht y _ => by
-      simpa only [nablaKRm04NormSqIntrinsic,nablaKRm04Field_zero,Nat.add_zero] using hRm t ht y)
+    (fun t ht y _ => hcurv t ht y)
     θ ⟨hθ.le,le_rfl⟩
   have halljets : ∀ j ≤ N, ∀ t ∈ Icc 0 θ,
       ∀ y : standardCapWindow D, ‖y.val‖ ≤ r → curvDerivNormSq j (S.base.metric t) y ≤ B := by
     intro j hj t ht y hy
     rw [curvNormSq_eq]
     apply hjetsS j hj t ht y
-    have he : 32*r/32=r := by ring
-    rw [he]
+    rw [hradius]
     exact hy
   refine ⟨Ξ, hΞs, hbirth, hpoint, hΞ, gflow, S, hslabs, hlast, hS, hSzero,
     hmetric, hgram, halljets, hmet, ?_, ?_⟩
   · intro y hy v
     have hb := hmetricControl y hy v
-    rwa [hmet] at hb
+    rwa [hmet y v v] at hb
   intro j hj y hy
-  have hnorm : curvDerivNormSq j (S.base.metric θ) y ≤ B := by
-    rw [curvNormSq_eq]
-    apply hjetsS j hj θ ⟨hθ.le,le_rfl⟩ y
-    have he : 32*r/32=r := by ring
-    rw [he]
-    exact hy
+  have hnorm : curvDerivNormSq j (S.base.metric θ) y ≤ B :=
+    halljets j hj θ ⟨hθ.le, le_rfl⟩ y hy
   apply curvDerivNormSq_le_of_scaled_local_isometry
     (S.base.metric θ) L.metric Φ hΦ hq ?_ rfl hnorm
   intro a v w

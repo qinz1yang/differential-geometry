@@ -262,6 +262,35 @@ private lemma fourTrace_sq_add_tame {u v A D T : ℝ}
     (u + v) ^ 2 ≤ (2 * A + 2 * D) * T := by
   nlinarith [sq_nonneg (u - v)]
 
+private lemma fourTrace_half_four_le {n A B C : ℝ}
+    (hA : A ≤ n + n) (hB : B ≤ A + n) (hC : C ≤ B + n) :
+    (1 / 2 : ℝ) * C ≤ 2 * n := by
+  linarith only [hA, hB, hC]
+
+private lemma fourTrace_quarter_four_le {p A B C S : ℝ}
+    (hA : A ≤ 2 * p + 2 * p) (hB : B ≤ 2 * A + 2 * p)
+    (hC : C ≤ 2 * B + 2 * p) (hp : p ≤ S) (hS : 0 ≤ S) :
+    (1 / 4 : ℝ) * C ≤ 22 * S := by
+  linarith only [hA, hB, hC, hp, hS]
+
+private lemma fourTrace_norm_iterated_reindex (g : SmoothRiemannianMetric I M)
+    (w : SmoothCcTensor g 4 2) (ρ : Equiv.Perm (Fin 4)) (q : ℕ) :
+    ‖iteratedCovGrad (I := I) g 4 2 q
+        (reindexCoefficientInputSlots (I := I) (M := M) g 4 2 w ρ)‖ =
+      ‖iteratedCovGrad (I := I) g 4 2 q w‖ := by
+  rw [iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M) g 4 2 w ρ q]
+  exact norm_reindexCoefficientInputSlots_eq (I := I) (M := M) g 4 (2 + q)
+    (iteratedCovGrad (I := I) g 4 2 q w) ρ
+
+private lemma fourTrace_fiberNormSq_reindex (g : SmoothRiemannianMetric I M)
+    (w : SmoothCcTensor g 4 2) (ρ : Equiv.Perm (Fin 4)) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g 4 2 x
+        ((reindexCoefficientInputSlots (I := I) (M := M) g 4 2 w ρ).toSection x) =
+      riemannianFiberNormSq (I := I) (M := M) g 4 2 x (w.toSection x) := by
+  rw [reindexCoefficientInputSlots_toSection]
+  exact riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (I := I) (M := M) g 4 2 x
+    ρ (w.toSection x)
+
 theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -319,10 +348,12 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
     simp only [hSpure_def]
     have h1 := hSΦ_nn 0
     have h2 : 0 ≤ SΦ 0 * ΛT2 := mul_nonneg (hSΦ_nn 0) hΛT2_nn
-    linarith
-  have h22nn : (0 : ℝ) ≤ 22 * Spure := by linarith
+    exact add_nonneg (mul_nonneg zero_le_two h1) (mul_nonneg zero_le_two h2)
+  have h22nn : (0 : ℝ) ≤ 22 * Spure := mul_nonneg (by norm_num) hSpure_nn
   refine ⟨Real.sqrt (22 * Spure), fun q => 4 * (2 * aL q + 2 * KD q),
-    Real.sqrt_nonneg _, fun q => by linarith [haL_nn q, hKD_nn q], ?_⟩
+    Real.sqrt_nonneg _, fun q => mul_nonneg (by norm_num)
+      (add_nonneg (mul_nonneg zero_le_two (haL_nn q))
+        (mul_nonneg zero_le_two (hKD_nn q))), ?_⟩
   intro g₁ P δ hδ_le hδ htie hPball
   have hwin1_nn : ∀ q : ℕ, 0 ≤ ∑ j ∈ Finset.range (q + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 :=
@@ -351,24 +382,18 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
   have hR1n : ∀ q : ℕ, ‖iteratedCovGrad (I := I) g₀ 4 2 q R1‖ =
       ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖ := by
     intro q
-    rw [hR1_def, iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF
-      fourTraceCyclePerm123 q]
-    exact norm_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 (2 + q)
-      (iteratedCovGrad (I := I) g₀ 4 2 q pureF) fourTraceCyclePerm123
+    rw [hR1_def]
+    exact fourTrace_norm_iterated_reindex (I := I) g₀ pureF fourTraceCyclePerm123 q
   have hR2n : ∀ q : ℕ, ‖iteratedCovGrad (I := I) g₀ 4 2 q R2‖ =
       ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖ := by
     intro q
-    rw [hR2_def, iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF
-      fourTraceSwap13Perm q]
-    exact norm_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 (2 + q)
-      (iteratedCovGrad (I := I) g₀ 4 2 q pureF) fourTraceSwap13Perm
+    rw [hR2_def]
+    exact fourTrace_norm_iterated_reindex (I := I) g₀ pureF fourTraceSwap13Perm q
   have hR3n : ∀ q : ℕ, ‖iteratedCovGrad (I := I) g₀ 4 2 q R3‖ =
       ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖ := by
     intro q
-    rw [hR3_def, iteratedCovGrad_reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 pureF
-      fourTraceDoubleTranspositionPerm q]
-    exact norm_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 (2 + q)
-      (iteratedCovGrad (I := I) g₀ 4 2 q pureF) fourTraceDoubleTranspositionPerm
+    rw [hR3_def]
+    exact fourTrace_norm_iterated_reindex (I := I) g₀ pureF fourTraceDoubleTranspositionPerm q
   have hcast_norm : ∀ q : ℕ,
       ‖iteratedCovGrad (I := I) g₀ 4 2 q (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ≤
         2 * ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖ := by
@@ -385,7 +410,7 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
       (iteratedCovGrad (I := I) g₀ 4 2 q R3)
     rw [hR1n q, hR2n q] at ha
     rw [hR3n q] at hc
-    linarith [ha, hb, hc, norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 q pureF)]
+    exact fourTrace_half_four_le ha hb hc
   by_cases hMne : Nonempty M
   · obtain ⟨x₀⟩ := hMne
     have hδ0 : 0 ≤ δ := by
@@ -405,7 +430,7 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
       have hrhs_neg : δ * Real.sqrt (g₀.inner x₀ v v) * Real.sqrt (g₀.inner x₀ v v) < 0 := by
         have h1 : δ * Real.sqrt (g₀.inner x₀ v v) < 0 := mul_neg_of_neg_of_pos hδc' hsqrt_pos
         exact mul_neg_of_neg_of_pos h1 hsqrt_pos
-      linarith [le_trans habs_nn hbound]
+      exact (not_lt_of_ge (le_trans habs_nn hbound)) hrhs_neg
     set W : SmoothCcTensor g₀ 4 4 :=
       endoSlotZeroCcTensor (I := I) (M := M) g₀ 3 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
       with hW_def
@@ -465,7 +490,8 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
           _ = fr ^ 3 * C_base q *
                 (∑ n ∈ Finset.range (q + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n q,
                   ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                    ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by ring
+                    ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) :=
+              (mul_assoc _ _ _).symm
       have hint : MeasureTheory.Integrable
           (fun x => fr ^ 3 * C_base q *
             (∑ n ∈ Finset.range (q + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n q,
@@ -486,7 +512,8 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
             mul_le_mul_of_nonneg_left hgb (mul_nonneg hfr3_nn (hC_base_nn q))
         _ = KW q * (1 + ∑ j ∈ Finset.range (q + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
-            simp only [hKW_def]; ring
+            simp only [hKW_def]
+            exact (mul_assoc _ _ _).symm
     have hstep3 : ∀ l : ℕ,
         ‖iteratedCovGrad (I := I) g₀ 4 2 l (ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2 Φ W)‖ ^ 2
           ≤
@@ -561,7 +588,7 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
             (Finset.range_mono ?_) (fun j _ _ => sq_nonneg _)
           rw [Finset.mem_range] at hq
           omega
-        linarith
+        exact add_le_add (le_refl 1) hsub
       calc (diagonalGridGrowthFactor (E := E) l * (∑ i' ∈ Finset.range (l + 1), SΦ i')) *
               (∑ q ∈ Finset.range (l + 1), ‖iteratedCovGrad (I := I) g₀ 4 4 q W‖ ^ 2)
           ≤ (diagonalGridGrowthFactor (E := E) l * (∑ i' ∈ Finset.range (l + 1), SΦ i')) *
@@ -572,7 +599,8 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
               (mul_nonneg (operatorFieldApplicationGdiag_nonneg _) (Finset.sum_nonneg (fun i' _ => hSΦ_nn i')))
         _ = KD l * (1 + ∑ j ∈ Finset.range (l + 1),
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
-            simp only [hKD_def]; ring
+            simp only [hKD_def]
+            exact (mul_assoc _ _ _).symm
     have hpure_tame : ∀ l : ℕ,
         ‖iteratedCovGrad (I := I) g₀ 4 2 l pureF‖ ^ 2 ≤
           (2 * aL l + 2 * KD l) * (1 + ∑ j ∈ Finset.range (l + 1),
@@ -613,7 +641,8 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
             (Φ.toSection x) (W.toSection x)) ?_
           exact mul_le_mul hΦ0 (hΛT x) (riemannianFiberNormSq_nonneg _ _ _ _ _) (hSΦ_nn 0)
         simp only [hSpure_def]
-        linarith
+        exact add_le_add (mul_le_mul_of_nonneg_left hΦ0 zero_le_two)
+          (mul_le_mul_of_nonneg_left hD0 zero_le_two)
       have hxcomb : (ricciCometricFourTraceCastG0 (I := I) g₀ g₁).toSection x =
           ((1 : ℝ) / 2) • (R1.toSection x + R2.toSection x
             - pureF.toSection x - R3.toSection x) := by
@@ -625,19 +654,16 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
         show ((1 : ℝ) / 2) ^ 2 = 1 / 4 from by norm_num]
       have hR1x : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (R1.toSection x) =
           riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (pureF.toSection x) := by
-        rw [hR1_def, reindexCoefficientInputSlots_toSection]
-        exact riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (I := I) (M := M) g₀ 4 2 x
-          fourTraceCyclePerm123 (pureF.toSection x)
+        rw [hR1_def]
+        exact fourTrace_fiberNormSq_reindex (I := I) g₀ pureF fourTraceCyclePerm123 x
       have hR2x : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (R2.toSection x) =
           riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (pureF.toSection x) := by
-        rw [hR2_def, reindexCoefficientInputSlots_toSection]
-        exact riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (I := I) (M := M) g₀ 4 2 x
-          fourTraceSwap13Perm (pureF.toSection x)
+        rw [hR2_def]
+        exact fourTrace_fiberNormSq_reindex (I := I) g₀ pureF fourTraceSwap13Perm x
       have hR3x : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (R3.toSection x) =
           riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (pureF.toSection x) := by
-        rw [hR3_def, reindexCoefficientInputSlots_toSection]
-        exact riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (I := I) (M := M) g₀ 4 2 x
-          fourTraceDoubleTranspositionPerm (pureF.toSection x)
+        rw [hR3_def]
+        exact fourTrace_fiberNormSq_reindex (I := I) g₀ pureF fourTraceDoubleTranspositionPerm x
       have hA := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 4 2 x
         (R1.toSection x) (R2.toSection x)
       have hB := riemannianFiberNormSq_sub_le (I := I) (M := M) g₀ 4 2 x
@@ -647,7 +673,7 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
       have hp_nn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 4 2 x (pureF.toSection x)
       rw [hR1x, hR2x] at hA
       rw [hR3x] at hC
-      linarith [hA, hB, hC, hpure0, hSpure_nn, hp_nn]
+      exact fourTrace_quarter_four_le hA hB hC hpure0 hSpure_nn
     · intro q
       have hc := hcast_norm q
       have hp := hpure_tame q
@@ -655,23 +681,25 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
         (ricciCometricFourTraceCastG0 (I := I) g₀ g₁))) hc 2
       have h4 : (2 * ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖) ^ 2 =
           4 * ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖ ^ 2 := by ring
-      have hKq_nn : 0 ≤ 2 * aL q + 2 * KD q := by linarith [haL_nn q, hKD_nn q]
+      have hKq_nn : 0 ≤ 2 * aL q + 2 * KD q :=
+        add_nonneg (mul_nonneg zero_le_two (haL_nn q))
+          (mul_nonneg zero_le_two (hKD_nn q))
       have hmono : (1 + ∑ j ∈ Finset.range (q + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤
           1 + ∑ j ∈ Finset.range (q + 2),
             ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 := by
-        linarith [hwmono q]
+        exact add_le_add (le_refl 1) (hwmono q)
       calc ‖iteratedCovGrad (I := I) g₀ 4 2 q
               (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ^ 2
           ≤ 4 * ‖iteratedCovGrad (I := I) g₀ 4 2 q pureF‖ ^ 2 := by rw [← h4]; exact hsq
         _ ≤ 4 * ((2 * aL q + 2 * KD q) * (1 + ∑ j ∈ Finset.range (q + 1),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) := by linarith [hp]
+              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) :=
+            mul_le_mul_of_nonneg_left hp (by norm_num)
         _ ≤ 4 * ((2 * aL q + 2 * KD q) * (1 + ∑ j ∈ Finset.range (q + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) := by
-            have := mul_le_mul_of_nonneg_left hmono hKq_nn
-            linarith
+              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)) :=
+            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hmono hKq_nn) (by norm_num)
         _ = 4 * (2 * aL q + 2 * KD q) * (1 + ∑ j ∈ Finset.range (q + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by ring
+              ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := (mul_assoc _ _ _).symm
   · have hem : IsEmpty M := not_nonempty_iff.mp hMne
     refine ⟨fun x => (hem.false x).elim, ?_⟩
     intro q
@@ -679,10 +707,12 @@ theorem ricciCometricFourTraceCastG0_order0sup_perOrder_l2_tameEnvelope
         (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ = 0 := by
       rw [SmoothCcTensor.norm_def, tensorL2Norm_def, tensorL2Inner,
         MeasureTheory.integral_of_isEmpty, Real.sqrt_zero]
-    have hKq_nn : 0 ≤ 4 * (2 * aL q + 2 * KD q) := by linarith [haL_nn q, hKD_nn q]
+    have hKq_nn : 0 ≤ 4 * (2 * aL q + 2 * KD q) :=
+      mul_nonneg (by norm_num) (add_nonneg (mul_nonneg zero_le_two (haL_nn q))
+        (mul_nonneg zero_le_two (hKD_nn q)))
     have hprod : 0 ≤ 4 * (2 * aL q + 2 * KD q) * (1 + ∑ j ∈ Finset.range (q + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) :=
-      mul_nonneg hKq_nn (by linarith [hwin2_nn q])
+      mul_nonneg hKq_nn (add_nonneg zero_le_one (hwin2_nn q))
     calc ‖iteratedCovGrad (I := I) g₀ 4 2 q
             (ricciCometricFourTraceCastG0 (I := I) g₀ g₁)‖ ^ 2
         = 0 := by rw [hz]; norm_num

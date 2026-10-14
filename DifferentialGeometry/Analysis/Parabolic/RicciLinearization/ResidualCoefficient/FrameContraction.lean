@@ -159,15 +159,14 @@ private theorem decompositionKernelContractionMonomialFibFixedFrame_apply_sectio
         (curvatureDecompositionMonomialFrameContraction (I := I) (M := M) Gs σ B x (Y x))) := by
   classical
   let _ := Tensor0SBundle.tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) 4
-  set Gσ : Cₛ^∞⟮I; Tensor0SModel 4 ℝ E, fun z : M => Tensor0SSpace 4 I z⟯ :=
-    { toFun := fun x : M => tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x)
-      contMDiff_toFun := by
-        have h := slotPerm4Fib_apply_section_contMDiff (I := I) (M := M) σ
-          ({ toFun := fun x : M => Gs x
-             contMDiff_toFun := hGs } :
-            Cₛ^∞⟮I; Tensor0SModel 4 ℝ E, fun z : M => Tensor0SSpace 4 I z⟯)
-        exact h }
-    with hGσ_def
+  have hperm : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 4 ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel 4 ℝ E)
+        (E := fun z : M => Tensor0SSpace 4 I z) x
+        (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) :=
+    slotPerm4Fib_apply_section_contMDiff (I := I) (M := M) σ
+      ({ toFun := Gs
+         contMDiff_toFun := hGs } :
+        Cₛ^∞⟮I; Tensor0SModel 4 ℝ E, fun z : M => Tensor0SSpace 4 I z⟯)
   have hsummand : ∀ a b : Fin (Module.finrank ℝ E),
       ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
@@ -196,30 +195,26 @@ private theorem decompositionKernelContractionMonomialFibFixedFrame_apply_sectio
         (fun x : M => TotalSpace.mk' (Tensor0SModel 3 ℝ E)
           (E := fun z : M => Tensor0SSpace 3 I z) x
           (Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
-            (fun z => Gσ z) (fun z => B a z) x)) :=
+            (fun z => tensorRank4PermuteCLM (I := I) (M := M) z σ (Gs z)) (B a) x)) :=
       Tensor0SPartialEval.contMDiff_tensor0SPartialEval I M (s := 3)
-        (fun z => Gσ z) Gσ.contMDiff (fun z => B a z) (hB a)
-    set Z3 : Cₛ^∞⟮I; Tensor0SModel 3 ℝ E, fun z : M => Tensor0SSpace 3 I z⟯ :=
-      { toFun := fun x : M => Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
-          (fun z => Gσ z) (fun z => B a z) x
-        contMDiff_toFun := hfeed1 }
-      with hZ3_def
-    have hfeed2 : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
+        (fun z => tensorRank4PermuteCLM (I := I) (M := M) z σ (Gs z)) hperm (B a) (hB a)
+    have hpair : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)
           (E := fun z : M => Tensor0SSpace 2 I z) x
-          (Tensor0SPartialEval.tensor0SPartialEval I M (s := 2)
-            (fun z => Z3 z) (fun z => B b z) x)) :=
+          (tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
+            (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x)))) :=
       Tensor0SPartialEval.contMDiff_tensor0SPartialEval I M (s := 2)
-        (fun z => Z3 z) Z3.contMDiff (fun z => B b z) (hB b)
+        (fun x => Tensor0SPartialEval.tensor0SPartialEval I M (s := 3)
+          (fun z => tensorRank4PermuteCLM (I := I) (M := M) z σ (Gs z)) (B a) x)
+        hfeed1 (B b) (hB b)
     have hsmul := ContMDiff.smul_section
       (f := fun x : M => Tensor0SSpace.toModel (𝕜 := ℝ) (Y x) ![(B a x : E), (B b x : E)])
-      (s := fun x : M => Tensor0SPartialEval.tensor0SPartialEval I M (s := 2)
-        (fun z => Z3 z) (fun z => B b z) x)
-      hscalar hfeed2
+      (s := fun x : M => tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
+        (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) hscalar hpair
     refine hsmul.congr ?_
     intro x
     rfl
-  set S : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
+  let S : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
     fun a b =>
       { toFun := fun x : M =>
@@ -227,41 +222,25 @@ private theorem decompositionKernelContractionMonomialFibFixedFrame_apply_sectio
               ![(B a x : E), (B b x : E)]).smulRight
             (tensorLeadingPairSlotEvalCLM (I := I) (M := M) 2 x (B a x) (B b x)
               (tensorRank4PermuteCLM (I := I) (M := M) x σ (Gs x))) (Y x)
-        contMDiff_toFun := hsummand a b } with hS_def
-  set Stot : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
-    ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b with hStot_def
-  have hStot := Stot.contMDiff
-  refine hStot.congr ?_
+        contMDiff_toFun := hsummand a b }
+  let Stot : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ :=
+    ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b
+  refine Stot.contMDiff.congr ?_
   intro x
   refine congrArg (TotalSpace.mk' (Tensor0SModel 2 ℝ E)
     (E := fun z : M => Tensor0SSpace 2 I z) x) ?_
-  rw [curvatureDecompositionMonomialFrameContraction, hStot_def]
-  have hcoeOuter : ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b :
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-        Π z : M, Tensor0SSpace 2 I z) =
-      ∑ a : Fin (Module.finrank ℝ E),
-        ((∑ b : Fin (Module.finrank ℝ E), S a b :
-          Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-          Π z : M, Tensor0SSpace 2 I z) :=
-    map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
-      (fun z : M => Tensor0SSpace 2 I z))
-      (fun a => ∑ b : Fin (Module.finrank ℝ E), S a b) Finset.univ
-  have hcoeInner : ∀ a : Fin (Module.finrank ℝ E),
-      ((∑ b : Fin (Module.finrank ℝ E), S a b :
-        Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-        Π z : M, Tensor0SSpace 2 I z) =
-      ∑ b : Fin (Module.finrank ℝ E), ((S a b : Π z : M, Tensor0SSpace 2 I z)) := fun a =>
-    map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel 2 ℝ E) ∞
-      (fun z : M => Tensor0SSpace 2 I z)) (fun b => S a b) Finset.univ
-  have hsum : ((∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b :
-      Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯) :
-        Π z : M, Tensor0SSpace 2 I z) x =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (S a b : Π z : M, Tensor0SSpace 2 I z) x := by
-    rw [hcoeOuter, Finset.sum_apply]
+  let ev : Cₛ^∞⟮I; Tensor0SModel 2 ℝ E, fun z : M => Tensor0SSpace 2 I z⟯ →+
+      Tensor0SSpace 2 I x :=
+    { toFun := fun Z => Z x
+      map_zero' := rfl
+      map_add' := fun _ _ => rfl }
+  have hsum : Stot x =
+      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b x := by
+    change ev (∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E), S a b) = _
+    rw [map_sum]
     refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [hcoeInner a, Finset.sum_apply]
-  rw [hsum, sum_apply]
+    exact map_sum ev (fun b => S a b) Finset.univ
+  rw [hsum, curvatureDecompositionMonomialFrameContraction, sum_apply]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [sum_apply]
   rfl

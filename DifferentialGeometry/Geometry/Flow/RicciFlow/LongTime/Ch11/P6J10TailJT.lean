@@ -281,49 +281,100 @@ theorem j10Blk_of_J10ResE_JT {K : ℕ → RetainedCoreHistory.{u}}
   have hys : ∀ n, HEq (ys n) (yG n) := fun n => (hysK n).trans (hyG n)
   have hHs' : ∀ n, Hs n = ((K n).eventPrefix (j n) (σ n) (hjt n) (htj n)).toHistory :=
     fun _ => rfl
-  obtain ⟨Ctime_e, phi_e, hphi_e, D_e, θcap_e, qcan_e, T₀_e, p_e, pF_e, δb_e, records_e, recordsF_e,
-    a₀_e, hHI_e, hcan_e, hδF_e, hqcan_e, hpar_e, hscale_e, hbirthA_e, hθcap_e, hpinch_e,
-    hslab_e, hderG_e, hnot_e, hT₀_e, hRt_e, eps_e, C1'_e, C2'_e, Cg_e, Ctime'_e, Tn_e,
-    aSeed_e, haT_e, hsT_e, has_e, pT_e, seedTrace_e, L_e, hL_e, hgood_e, hwin_e, r_e, hC2_e,
-    hr_e, hsmall_e, hclock_e, a₀X_e, ha₀X_e, hpinX_e, hRa_e, hT₀X_e,
-    hOldX_e, hDmX_e, hfinX_e, -⟩ := hJ j hjt htj yG hyG ys hys
-  have hscalE := ObservedHistory.scal_of_extendAt_P6D2
-    (H := fun n => (K n).prefixAt (j n).castSucc)
-    (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
-    (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
-    Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
-    HEq.rfl hys (fun _ => rfl)
-  have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
-    fun n => (hRdef n).trans ((ObservedHistory.scalar_eq_of_eventPrefix_P6JGH (K n) (j n) (hjt n)
-      (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
-  have hRlim : Tendsto R atTop atTop :=
-    tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
-  have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep_HSX hr_e
-    K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
-  exact ObservedHistory.drvSlots_K_of_J10_sepT_HSX
-    (H := fun n => (K n).prefixAt (j n).castSucc)
-    (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
-    (t := fun n => (σ n : ℝ)) (y := yG)
-    (Ctime := Ctime_e) (phi := phi_e) (hphi := hphi_e) (D := D_e) (θcap := θcap_e) (qcan := qcan_e)
-    (T₀ := T₀_e) (p := p_e) (pF := pF_e) (δb := δb_e) (records := records_e)
-    (recordsF := recordsF_e) (a₀ := a₀_e) (hHI := hHI_e) (hcan := hcan_e) (hδF := hδF_e)
-    (hqcan := hqcan_e) (hpar := hpar_e) (hscale := hscale_e) (hbirthA := hbirthA_e)
-    (hθcap := hθcap_e) (hpinch := hpinch_e) (hslab := hslab_e) (hderG := hderG_e) (hnot := hnot_e)
-    (hT₀ := hT₀_e) (hRt := hRt_e) (eps := eps_e) (C1' := C1'_e) (C2' := C2'_e) (Cg := Cg_e)
-    (Ctime' := Ctime'_e) (Tn := Tn_e) (aSeed := aSeed_e) (haT := haT_e) (hsT := hsT_e)
-    (has := has_e) (pT := pT_e) (seedTrace := seedTrace_e) (L := L_e) (hL := hL_e)
-    (hgood := hgood_e) (hwin := hwin_e) (r := r_e) (hC2 := hC2_e) (hr := hr_e) (hsmall := hsmall_e)
-    (hclock := hclock_e) (a₀X := a₀X_e) (ha₀X := ha₀X_e) (hpinX := hpinX_e) (hRa := hRa_e)
-    (qX := qK) (T₀X := T₀K) (hT₀X := hT₀X_e)
-    (recordsX := fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recK n))
-    (hOldX := hOldX_e)
-    (hcanX := fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recK n) (hcanK n))
-    (hDmX := hDmX_e) (haccX := hacc) (hmX := fun n => (Nat.le_add_left 2 n).trans (hord n))
-    (hsepT := hsepT_b)
-    (hfinX := hfinX_e)
-    (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
-    Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
-    K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
+  exact (hJ j hjt htj yG hyG ys hys).elim fun Ctime_e hJw =>
+    hJw.elim fun phi_e hJw =>
+    hJw.elim fun hphi_e hJw =>
+    hJw.elim fun D_e hJw =>
+    hJw.elim fun θcap_e hJw =>
+    hJw.elim fun qcan_e hJw =>
+    hJw.elim fun T₀_e hJw =>
+    hJw.elim fun p_e hJw =>
+    hJw.elim fun pF_e hJw =>
+    hJw.elim fun δb_e hJw =>
+    hJw.elim fun records_e hJw =>
+    hJw.elim fun recordsF_e hJw =>
+    hJw.elim fun a₀_e hJw =>
+    hJw.elim fun hHI_e hJw =>
+    hJw.elim fun hcan_e hJw =>
+    hJw.elim fun hδF_e hJw =>
+    hJw.elim fun hqcan_e hJw =>
+    hJw.elim fun hpar_e hJw =>
+    hJw.elim fun hscale_e hJw =>
+    hJw.elim fun hbirthA_e hJw =>
+    hJw.elim fun hθcap_e hJw =>
+    hJw.elim fun hpinch_e hJw =>
+    hJw.elim fun hslab_e hJw =>
+    hJw.elim fun hderG_e hJw =>
+    hJw.elim fun hnot_e hJw =>
+    hJw.elim fun hT₀_e hJw =>
+    hJw.elim fun hRt_e hJw =>
+    hJw.elim fun eps_e hJw =>
+    hJw.elim fun C1'_e hJw =>
+    hJw.elim fun C2'_e hJw =>
+    hJw.elim fun Cg_e hJw =>
+    hJw.elim fun Ctime'_e hJw =>
+    hJw.elim fun Tn_e hJw =>
+    hJw.elim fun aSeed_e hJw =>
+    hJw.elim fun haT_e hJw =>
+    hJw.elim fun hsT_e hJw =>
+    hJw.elim fun has_e hJw =>
+    hJw.elim fun pT_e hJw =>
+    hJw.elim fun seedTrace_e hJw =>
+    hJw.elim fun L_e hJw =>
+    hJw.elim fun hL_e hJw =>
+    hJw.elim fun hgood_e hJw =>
+    hJw.elim fun hwin_e hJw =>
+    hJw.elim fun r_e hJw =>
+    hJw.elim fun hC2_e hJw =>
+    hJw.elim fun hr_e hJw =>
+    hJw.elim fun hsmall_e hJw =>
+    hJw.elim fun hclock_e hJw =>
+    hJw.elim fun a₀X_e hJw =>
+    hJw.elim fun ha₀X_e hJw =>
+    hJw.elim fun hpinX_e hJw =>
+    hJw.elim fun hRa_e hJw =>
+    hJw.elim fun hT₀X_e hJw =>
+    hJw.elim fun hOldX_e hJw =>
+    hJw.elim fun hDmX_e hJw =>
+    hJw.elim fun hfinX_e hJw =>
+    by
+      have hscalE := ObservedHistory.scal_of_extendAt_P6D2
+        (H := fun n => (K n).prefixAt (j n).castSucc)
+        (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
+        (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+        Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
+        HEq.rfl hys (fun _ => rfl)
+      have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
+        fun n => (hRdef n).trans ((ObservedHistory.scalar_eq_of_eventPrefix_P6JGH (K n) (j n) (hjt n)
+          (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
+      have hRlim : Tendsto R atTop atTop :=
+        tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
+      have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep_HSX hr_e
+        K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep
+      exact ObservedHistory.drvSlots_K_of_J10_sepT_HSX
+        (H := fun n => (K n).prefixAt (j n).castSucc)
+        (G := fun n => ((K n).toHistory.event (j n)).incoming) (s := fun n => (K n).time (j n).succ)
+        (t := fun n => (σ n : ℝ)) (y := yG)
+        (Ctime := Ctime_e) (phi := phi_e) (hphi := hphi_e) (D := D_e) (θcap := θcap_e) (qcan := qcan_e)
+        (T₀ := T₀_e) (p := p_e) (pF := pF_e) (δb := δb_e) (records := records_e)
+        (recordsF := recordsF_e) (a₀ := a₀_e) (hHI := hHI_e) (hcan := hcan_e) (hδF := hδF_e)
+        (hqcan := hqcan_e) (hpar := hpar_e) (hscale := hscale_e) (hbirthA := hbirthA_e)
+        (hθcap := hθcap_e) (hpinch := hpinch_e) (hslab := hslab_e) (hderG := hderG_e) (hnot := hnot_e)
+        (hT₀ := hT₀_e) (hRt := hRt_e) (eps := eps_e) (C1' := C1'_e) (C2' := C2'_e) (Cg := Cg_e)
+        (Ctime' := Ctime'_e) (Tn := Tn_e) (aSeed := aSeed_e) (haT := haT_e) (hsT := hsT_e)
+        (has := has_e) (pT := pT_e) (seedTrace := seedTrace_e) (L := L_e) (hL := hL_e)
+        (hgood := hgood_e) (hwin := hwin_e) (r := r_e) (hC2 := hC2_e) (hr := hr_e) (hsmall := hsmall_e)
+        (hclock := hclock_e) (a₀X := a₀X_e) (ha₀X := ha₀X_e) (hpinX := hpinX_e) (hRa := hRa_e)
+        (qX := qK) (T₀X := T₀K) (hT₀X := hT₀X_e)
+        (recordsX := fun n => (K n).eventPrefixRecords_C11G2 (j n) (hjt n) (htj n) (recK n))
+        (hOldX := hOldX_e)
+        (hcanX := fun n => (K n).eventPrefixRecords_hcan_C11G2 (j n) (hjt n) (htj n) (recK n) (hcanK n))
+        (hDmX := hDmX_e) (haccX := hacc) (hmX := fun n => (Nat.le_add_left 2 n).trans (hord n))
+        (hsepT := hsepT_b)
+        (hfinX := hfinX_e)
+        (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
+        Hs ts ys R rfl HEq.rfl hys hRn hRpos hRlim
+        K j (fun n => (σ n : ℝ)) hjt htj hHs' σ y hσ' hysK
 
 /-- **J10 块 ⇐ 尾平移（`_JT`，PROVED）**：`j10ResE_of_2_JP` 前提（原族）+ DrvResE 合取 1 + `hev` +
 `J10ResE3_JT` + `0 < a₀K` + `∀ᶠ hT₀X` ⇒ `J10Blk_JT`。取 `N = N₀ + N₁`（`N₀ > transitionEnd + 10`、

@@ -3416,6 +3416,36 @@ private theorem operatorFieldComposition_smul_left_c2
     rfl]
   rw [ContinuousLinearMap.smul_comp]
 
+private lemma ricciRad_composition_sq_factors (a b c n : ℝ) :
+    (a * (b * n) * c) ^ 2 = (a * b * c * n) ^ 2 ∧
+      (a * b * (c * n)) ^ 2 = (a * b * c * n) ^ 2 := by
+  constructor <;> ring
+
+private lemma ricciRad_scaled_sq_bound {J K N : ℝ}
+    (h : J ≤ (2 * K * N) ^ 2) :
+    (-2 : ℝ) ^ 2 * J ≤ (4 * K * N) ^ 2 := by
+  calc
+    (-2 : ℝ) ^ 2 * J ≤ 4 * (2 * K * N) ^ 2 := by
+      have hmul := mul_le_mul_of_nonneg_left h (sq_nonneg (-2 : ℝ))
+      norm_num at hmul ⊢
+      exact hmul
+    _ = (4 * K * N) ^ 2 := by ring
+
+private theorem ricciRad_topOrder_smul
+    (g gm : SmoothRiemannianMetric I M) (s : ℝ)
+    (T : SmoothCcTensor g 0 2) :
+    (-2 * s : ℝ) •
+        RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient
+          (I := I) (M := M) g gm T =
+      (-2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 4 4 2
+        (RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient
+          (I := I) (M := M) g gm (s • T))
+        (RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient
+          (I := I) (M := M) g gm) := by
+  rw [RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient,
+    daTrans_smul (I := I) (M := M) g gm s T,
+    operatorFieldComposition_smul_left_c2, smul_smul]
+
 private theorem ricciRad_pair
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -3494,7 +3524,9 @@ private theorem ricciRad_pair
       ‖s‖ * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤
           1 * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ :=
         mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)
-      _ ≤ ρ := by simpa using hT
+      _ ≤ ρ := by
+        rw [one_mul]
+        exact hT
   have hQρ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρ := by
     rw [show Q = s • U from rfl, ccTensorToHs_smul, norm_smul]
@@ -3502,14 +3534,14 @@ private theorem ricciRad_pair
       ‖s‖ * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤
           1 * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ :=
         mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)
-      _ ≤ ρ := by simpa using hU
+      _ ≤ ρ := by
+        rw [one_mul]
+        exact hU
   have hPQ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (P - Q)‖ ≤ N := by
-    have heq : P - Q = s • (T - U) := by
-      dsimp only [P, Q]
-      module
+    have heq : P - Q = s • (T - U) := (smul_sub s T U).symm
     rw [heq, ccTensorToHs_smul, norm_smul]
-    exact (mul_le_mul_of_nonneg_right hsabs hN).trans (by simp)
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hsabs hN
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) :=
     Icc_subset_metricPerturbationPathDomain hδlt hδlt hs
   have hPtie : ∀ (x : M) (v w : TangentSpace I x),
@@ -3538,8 +3570,7 @@ private theorem ricciRad_pair
       secondOrderCoefficientJetNormSq (I := I) (M := M) g (DT - DU) ≤
         (Cd * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (P - Q)‖) ^ 2 := by
-    simpa only [DT, DU] using
-      hdpair P Q gmT gmU hPtie hQtie
+    exact hdpair P Q gmT gmU hPtie hQtie
         (hPρ.trans hρd') (hQρ.trans hρd')
   have hDT :
       secondOrderCoefficientJetNormSq (I := I) (M := M) g (DT - DU) ≤
@@ -3552,8 +3583,7 @@ private theorem ricciRad_pair
       secondOrderCoefficientJetNormSq (I := I) (M := M) g (GT - GU) ≤
         (Cg * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (P - Q)‖) ^ 2 := by
-    simpa only [GT, GU] using
-      hgpair P Q gmT gmU hPtie hQtie
+    exact hgpair P Q gmT gmU hPtie hQtie
         (hPρ.trans hρg') (hQρ.trans hρg')
   have hGT :
       secondOrderCoefficientJetNormSq (I := I) (M := M) g (GT - GU) ≤
@@ -3564,55 +3594,41 @@ private theorem ricciRad_pair
         (mul_le_mul_of_nonneg_left hPQ hCg) 2)
   have hDU :
       secondOrderCoefficientJetNormSq (I := I) (M := M) g DU ≤ Bd ^ 2 := by
-    simpa only [DU] using
-      hdbdd Q gmU hQtie (hQρ.trans hρdb')
+    exact hdbdd Q gmU hQtie (hQρ.trans hρdb')
   have hGTend :
       secondOrderCoefficientJetNormSq (I := I) (M := M) g GT ≤ Background ^ 2 := by
-    simpa only [GT] using
-      hgbdd P gmT hPtie (hPρ.trans hρgb')
+    exact hgbdd P gmT hPtie (hPρ.trans hρgb')
   have hQ₁ :
       secondOrderCoefficientJetNormSq (I := I) (M := M) g Q₁ ≤
         (K₁ * N) ^ 2 := by
     have hraw := happ (DT - DU) GT (Cd * N) Background
       (mul_nonneg hCd hN) hBackground hDT hGTend
-    simpa only [Q₁] using
-      (show (Ca * (Cd * N) * Background) ^ 2 = (K₁ * N) ^ 2 by
-        dsimp only [K₁]
-        ring ▸ hraw)
+    exact (ricciRad_composition_sq_factors Ca Cd Background N).1 ▸ hraw
   have hQ₂ :
       secondOrderCoefficientJetNormSq (I := I) (M := M) g Q₂ ≤
         (K₂ * N) ^ 2 := by
     have hraw := happ DU (GT - GU) Bd (Cg * N)
       hBd (mul_nonneg hCg hN) hDU hGT
-    simpa only [Q₂] using
-      (show (Ca * Bd * (Cg * N)) ^ 2 = (K₂ * N) ^ 2 by
-        dsimp only [K₂]
-        ring ▸ hraw)
+    exact (ricciRad_composition_sq_factors Ca Bd Cg N).2 ▸ hraw
   have hprod :
       ccOperatorFieldComp (I := I) (M := M) g 4 4 2 DT GT -
           ccOperatorFieldComp (I := I) (M := M) g 4 4 2 DU GU =
         Q₁ + Q₂ := by
     dsimp only [Q₁, Q₂]
     rw [operatorFieldComposition_sub_left, operatorFieldComposition_sub_right]
-    abel
+    exact (sub_add_sub_cancel _ _ _).symm
   have hricT :
       (-2 * s : ℝ) •
           RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gmT T =
         (-2 : ℝ) •
           ccOperatorFieldComp (I := I) (M := M) g 4 4 2 DT GT := by
-    dsimp only [RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient, DT, GT, P]
-    rw [daTrans_smul (I := I) (M := M) g gmT s T]
-    rw [operatorFieldComposition_smul_left_c2]
-    simp only [smul_smul]
+    exact ricciRad_topOrder_smul (I := I) (M := M) g gmT s T
   have hricU :
       (-2 * s : ℝ) •
           RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gmU U =
         (-2 : ℝ) •
           ccOperatorFieldComp (I := I) (M := M) g 4 4 2 DU GU := by
-    dsimp only [RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient, DU, GU, Q]
-    rw [daTrans_smul (I := I) (M := M) g gmU s U]
-    rw [operatorFieldComposition_smul_left_c2]
-    simp only [smul_smul]
+    exact ricciRad_topOrder_smul (I := I) (M := M) g gmU s U
   have hrad :
       (-2 * s : ℝ) •
             RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient (I := I) (M := M) g gmT T -
@@ -3639,16 +3655,7 @@ private theorem ricciRad_pair
         mul_le_mul_of_nonneg_left (add_le_add hQ₁ hQ₂) (by norm_num)
       _ ≤ (2 * (K₁ + K₂) * N) ^ 2 := by
         exact two_mul_mul_sq_add_mul_sq_le hK₁ hK₂ hN
-  calc
-    (-2 : ℝ) ^ 2 * secondOrderCoefficientJetNormSq (I := I) (M := M) g (Q₁ + Q₂) ≤
-        4 * (2 * (K₁ + K₂) * N) ^ 2 :=
-      by
-        have h := mul_le_mul_of_nonneg_left hsum (sq_nonneg (-2 : ℝ))
-        norm_num at h ⊢
-        exact h
-    _ = (C * N) ^ 2 := by
-      dsimp only [C]
-      ring
+  exact ricciRad_scaled_sq_bound hsum
 
 theorem invGeomOp_lip
     (hDim : Module.finrank ℝ E = 3)

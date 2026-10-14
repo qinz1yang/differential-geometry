@@ -217,10 +217,10 @@ theorem verticalOnly_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
       · intro h
         have h' := h _ hvL
         simp only [hcomp] at h'
-        linarith
+        exact sub_nonpos.mp h'
       · intro h f _
         simp only [hcomp]
-        linarith
+        exact sub_nonpos.mpr h
     rw [hval]
     have hpM : p ∈ Kc.M₂ := interior_subset hpint
     constructor

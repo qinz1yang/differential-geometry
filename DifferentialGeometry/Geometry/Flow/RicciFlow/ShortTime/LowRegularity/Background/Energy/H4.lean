@@ -120,6 +120,16 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
     Finset.sum_pair (show (1 : ℕ) ≠ 2 by norm_num), Nat.reduceAdd,
     Nat.reduceSub] at H13 hJ3def
   rw [← hJ3def, ← hJ4def, ← hJ5def, ← hJ6def] at H13
+  have hJ3nn : 0 ≤ J3 := by rw [hJ3def]; positivity
+  have hJ4nn : 0 ≤ J4 := by rw [hJ4def]; positivity
+  have hJ5nn : 0 ≤ J5 := by rw [hJ5def]; positivity
+  have hJ6nn : 0 ≤ J6 := by rw [hJ6def]; positivity
+  have hJ3Z : J3 ≤ Z := by simpa only [hJ3def] using h3
+  have hJ4Y : J4 ≤ Y := by simpa only [hJ4def] using h4
+  have hJ5W : J5 ≤ W := by simpa only [hJ5def] using h5
+  have hJ6X : J6 ≤ X := by simpa only [hJ6def] using h6
+  clear_value J3 J4 J5 J6
+  clear hJ3def hJ4def hJ5def hJ6def
   have H23' :
       ‖iteratedCovGrad (I := I) g 0 2 3
           ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
@@ -143,19 +153,11 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
     calc
       _ ≤ _ := H13
       _ = _ := by ring
-  have hJ3nn : 0 ≤ J3 := by rw [hJ3def]; positivity
-  have hJ4nn : 0 ≤ J4 := by rw [hJ4def]; positivity
-  have hJ5nn : 0 ≤ J5 := by rw [hJ5def]; positivity
-  have hJ6nn : 0 ≤ J6 := by rw [hJ6def]; positivity
-  have hJ3Z : J3 ≤ Z := by simpa only [hJ3def] using h3
-  have hJ4Y : J4 ≤ Y := by simpa only [hJ4def] using h4
-  have hJ5W : J5 ≤ W := by simpa only [hJ5def] using h5
-  have hJ6X : J6 ≤ X := by simpa only [hJ6def] using h6
   let A : ℝ := 1 + Cδ
   let B : ℝ := (1 + Y) ^ 3
   let C : ℝ := (1 + Z) ^ 2
   let D : ℝ := 1 + W
-  let Q : ℝ := A * B * C * D
+  set Q : ℝ := A * B * C * D with hQdef
   have hAnn : 0 ≤ A := by dsimp only [A]; linarith only [hCδ]
   have hBnn : 0 ≤ B := by dsimp only [B]; positivity
   have hCnn : 0 ≤ C := by dsimp only [C]; positivity
@@ -234,8 +236,7 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
     calc
       (1 + J6) * J3 = J3 * J6 + J3 := by ring
       _ ≤ Z * X + Q := add_le_add hprod eJ3
-  clear_value J3 J4 J5 J6
-  clear hJ3def hJ4def hJ5def hJ6def
+  clear_value Q
   have b23 :
       ‖iteratedCovGrad (I := I) g 0 2 3
           ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
@@ -316,10 +317,16 @@ theorem lowerScaleActions_covariantDerivative_three_tame_bound_background (hDim 
           (Cqb 3 * Kb1 2) * Z) * X +
         (Cqa 3 * (Ka 1 + Ka 2 + Ka 3) +
           Cqb 3 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
+            Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3)) * Q := by ring
+    _ = ((Cqa 3) * Cδ + (Cqa 3 * Ka 3) * Z +
+          (Cqb 3 * Kb1 2) * Z) * X +
+        (Cqa 3 * (Ka 1 + Ka 2 + Ka 3) +
+          Cqb 3 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb0 3 +
             Kb1 0 + Kb1 1 + Kb1 2 + Kb1 3)) *
           (1 + Cδ) * ((1 + Y) ^ 3 * (1 + Z) ^ 2) * (1 + W) := by
-      dsimp only [Q, A, B, C, D]
-      ring
+      rw [hQdef]
+      dsimp only [A, B, C, D]
+      simp only [mul_assoc]
 
 theorem exists_galerkin_action_h3_tame_bound_constants_background (hDim : Module.finrank ℝ E = 3)
     (g₀ g_bg : SmoothRiemannianMetric I M) :

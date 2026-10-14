@@ -640,7 +640,7 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
   let gap := rhoBase / 2 - 4 * L.lamInf (alpha.1 : Nat)
   have hgap : 0 < gap := by
     dsimp only [gap, rhoBase]
-    linarith [lamInf_lt_halfMin inp.decay inp.divisor_pos hphys P L
+    linarith only [lamInf_lt_halfMin inp.decay inp.divisor_pos hphys P L
       (alpha.1 : Nat)]
   let rad := min (gap / 12) (eps / 2)
   have hrad : 0 < rad := by
@@ -648,18 +648,17 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
     exact lt_min (div_pos hgap (by norm_num)) (div_pos heps (by norm_num))
   have hradEps : rad < eps := by
     have hle : rad ≤ eps / 2 := min_le_right _ _
-    linarith
+    exact hle.trans_lt (half_lt_self heps)
   have hcageReal : 4 * L.lamInf (alpha.1 : Nat) + 6 * rad <
       rhoBase / 2 := by
     have hradGap : rad ≤ gap / 12 := min_le_left _ _
-    dsimp only [gap] at hradGap
-    nlinarith
+    dsimp only [gap] at hgap hradGap
+    linarith only [hgap, hradGap]
   have hcage : ENNReal.ofReal
         (4 * L.lamInf (alpha.1 : Nat) + 6 * rad) <
       ENNReal.ofReal (rhoBase / 2) := by
     exact (ENNReal.ofReal_lt_ofReal_iff
-      (div_pos (mul_pos haMin (inp.decay.mu_pos _)) (by norm_num))).2 (by
-        simpa only [rhoBase] using hcageReal)
+      (div_pos (mul_pos haMin (inp.decay.mu_pos _)) (by norm_num))).2 hcageReal
   obtain ⟨_hgp, _hradTail⟩ :=
     inp.exponential_scale_tails h8 hradRatio P L r
   have hweightEv := hdata.weightSub_ev inp P L hr phi hphi
@@ -677,11 +676,14 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
     hC01.trans (interior_subset.trans hC1U)
   refine ⟨rad, hrad, hradEps, max (max Nw Np) (max Nb Ns), ?_⟩
   intro k hk l hl z hz
-  have hkW : Nw ≤ k := by omega
-  have hkP : Np ≤ k := by omega
-  have hlP : Np ≤ l := by omega
-  have hlB : Nb ≤ l := by omega
-  have hlS : Ns ≤ l := by omega
+  have hkWNp : max Nw Np ≤ k := (le_max_left _ _).trans hk
+  have hlWNp : max Nw Np ≤ l := (le_max_left _ _).trans hl
+  have hlBNs : max Nb Ns ≤ l := (le_max_right _ _).trans hl
+  have hkW : Nw ≤ k := (le_max_left _ _).trans hkWNp
+  have hkP : Np ≤ k := (le_max_right _ _).trans hkWNp
+  have hlP : Np ≤ l := (le_max_right _ _).trans hlWNp
+  have hlB : Nb ≤ l := (le_max_left _ _).trans hlBNs
+  have hlS : Ns ≤ l := (le_max_right _ _).trans hlBNs
   let Yk := X.obj (Lphi.φ k)
   let Yl := X.obj (Lphi.φ l)
   let : TopologicalSpace Yk.M := Yk.topology
@@ -742,8 +744,7 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
     simpa only [chiL, NormalCoordinates.normalChartAt_target_eq] using hzTarget
   have hzChartSource : z ∈
       (NormalCoordinates.normalChartAt (I := I) Yl.metric x0).symm.source := by
-    change z ∈ (NormalCoordinates.normalChartAt (I := I) Yl.metric x0).target
-    simpa only [NormalCoordinates.normalChartAt_target_eq] using hzExpSource
+    exact hzTarget
   have hchiL : chiL.symm z =
       (c2RadiusNormalChartFamily (I := I) X).hom (L.φ (phi l))
         (seqCenterD inp.decay P L (phi l) (alpha.1 : Nat)) z := by
@@ -771,8 +772,7 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
         (Lphi.φ l) p (stagePoints z gamma))]
     exact hhd
   have hptsFilled : ∀ gamma, dist p (points gamma) < rad := by
-    simpa only [points, p] using
-      centerAverage.activeFill_close
+    exact centerAverage.activeFill_close
         (g := Yl.metric) (μ := mu) (points := stagePoints) (qstar := qstar)
         (x := z) hrad hactive
   have hpHat : p ∈
@@ -785,7 +785,7 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
       (letI : MetricSpace Yl.M := (P (Lphi.φ l)).ms
        dist p x0) < 4 * L.lamInf (alpha.1 : Nat) := by
     have hhat := hat_dist_centerD inp.decay P Lphi inp.pack r hpHat
-    simpa only [x0, Lphi, NetLimitData.subseq_lamInf] using hhat
+    exact hhat
   have hhdCenter : inp.decay.dist (Lphi.φ l) p x0 <
       4 * L.lamInf (alpha.1 : Nat) := by
     rw [← ProperMetricOn.dist_eq inp.decay inp.realizes P (Lphi.φ l) p x0]
@@ -803,12 +803,11 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
   dsimp only [Lphi] at hscaleL
   rcases hscaleL with ⟨hquarter, hρmetric, hρexp⟩
   have hρexp' : rho / 2 ≤ metricCoerciveExpRadius (I := I) Yl.metric x0 := by
-    simpa only [rho, Yl, x0, Lphi, NetLimitData.subseq] using hρexp
+    exact hρexp
   have hfull := hbranch l hlB alpha
   rcases hqdata alpha with ⟨_hq, _hδ, hρ, hρq⟩
   have hstrict : StrictDistanceConvexity (I := I) Yl.metric points join p rad := by
-    simpa only [Yl, x0, rho, points, join, Lphi, NetLimitData.subseq] using
-      HasControlledNormalBranch.strict_distance_convexity (I := I) inp.normalBounds (Lphi.φ l)
+    exact HasControlledNormalBranch.strict_distance_convexity (I := I) inp.normalBounds (Lphi.φ l)
         (hcomplete.complete (Lphi.φ l)) (hconn (Lphi.φ l)) x0 hfull
         (hqAcc alpha) points p rad (4 * L.lamInf (alpha.1 : Nat))
         hquarter hρ hρq hρmetric hρexp hrad hpq hptsFilled hcage
@@ -816,8 +815,7 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
     NetLimitData.sourceComplete (I := I) inp.decay P Lphi l hcomplete
       (hconn (Lphi.φ l))
   have hcm : CenterOfMassConditions (I := I) Yl.metric (mu z) points join p rad := by
-    simpa only [points, p] using
-      centerAverage.inputOfFillSelf (I := I)
+    exact centerAverage.inputOfFillSelf (I := I)
         (g := Yl.metric) (μ := mu) (points := stagePoints) (join := join)
         (r := fun _ => rad) (qstar := qstar) z hcomplete' hrad hactive
         (hmu.nonneg z hzU) (hmu.pos z hzU) hstrict
@@ -825,14 +823,14 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
         (4 * L.lamInf (alpha.1 : Nat) + 2 * rad) <
       ENNReal.ofReal (rhoBase / 2) := by
     apply (ENNReal.ofReal_le_ofReal ?_).trans_lt hcage
-    nlinarith [hrad]
+    linarith only [hrad]
   have hqdataPhi : ∀ gamma : LiveSlot Lphi inp.pack r,
       let rhoGamma := aMin * inp.decay.mu
         (Lphi.rInf (gamma.1 : Nat) + 1)
       0 < q gamma ∧ 0 < δ gamma ∧ 0 < rhoGamma ∧
         2 * rhoGamma < (q gamma : Real) := by
     intro gamma
-    simpa only [Lphi, NetLimitData.subseq] using hqdata gamma
+    exact hqdata gamma
   have hbranchScale : ∀ gamma : LiveSlot Lphi inp.pack r,
       let rhoGamma := aMin * inp.decay.mu
         (Lphi.rInf (gamma.1 : Nat) + 1)
@@ -861,9 +859,9 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
     (mu z) points join p rad hcm (hmu.sum_one z hzU) hpHat hcage2
   let c := centerOfMass (I := I) Yl.metric (mu z) points join p rad hcm
   have hcMem : c ∈ Metric.closedBall p (2 * rad) := by
-    simpa only [c] using centerOfMass.mem hcm
-  have hpc : dist p c ≤ 2 * rad := by
-    simpa only [dist_comm] using Metric.mem_closedBall.mp hcMem
+    exact centerOfMass.mem hcm
+  have hpc : dist p c ≤ 2 * rad :=
+    (dist_comm p c).trans_le (Metric.mem_closedBall.mp hcMem)
   have hjoinDist {t : Real} (ht : 0 ≤ t) :
       dist p (join p c t) ≤ dist p c * t := by
     have hed := minJoin_edist_le (I := I) Yl.metric
@@ -898,9 +896,9 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
       apply htReal.trans_lt
       calc
         4 * L.lamInf (alpha.1 : Nat) + 2 * rad < rhoBase / 2 := by
-          nlinarith [hrad]
+          linarith only [hcageReal, hrad]
         _ ≤ metricCoerciveExpRadius (I := I) Yl.metric x0 := by
-          simpa only [rhoBase] using hρexp'
+          exact hρexp'
     have htControl := inp.normalBounds.raw_chart_mem_norm_le (Lphi.φ l) x0
       (join p c t) ⟨Exponential.riemannianEDist_ne_top (I := I) _ _, htExp⟩
     refine ⟨htControl.1, ?_⟩
@@ -909,10 +907,10 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
     calc
       ‖chiL (join p c t)‖ ≤
           2 * (riemannianEDist I x0 (join p c t)).toReal := by
-        simpa only [chiL, Yl, x0, Lphi] using htControl.2
+        exact htControl.2
       _ ≤ 2 * (4 * L.lamInf (alpha.1 : Nat) + 2 * rad) :=
         mul_le_mul_of_nonneg_left htReal (by norm_num)
-      _ < rhoBase := by nlinarith [hcageReal, hrad]
+      _ < rhoBase := by linarith only [hcageReal, hrad]
   have hEquiv : NormalCoordMetricEquivOn (I := I) Yl x0
       (Metric.ball (0 : E) rhoBase) := by
     intro w hw v
@@ -927,7 +925,7 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
     change chiL (chiL.symm z) = z
     exact chiL.right_inv hzTarget
   have hsqrt : Real.sqrt 2 ≤ 2 := by
-    linarith [Real.sqrt_two_lt_three_halves]
+    linarith only [Real.sqrt_two_lt_three_halves]
   have hcoord : dist (chiL c) z ≤ 4 * rad := by
     rw [← hpDecode, dist_comm]
     calc
@@ -939,7 +937,7 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
       _ = 4 * rad := by ring
   refine ⟨hcm, ?_, ?_⟩
   · exact hout
-  · simpa only [mu, stagePoints, qstar, points, p, join, c] using hcoord
+  · exact hcoord
 
 namespace BoundedGeometryNormalChartData
 

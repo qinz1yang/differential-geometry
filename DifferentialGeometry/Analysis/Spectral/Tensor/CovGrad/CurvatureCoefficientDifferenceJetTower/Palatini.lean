@@ -133,6 +133,159 @@ lemma covectorExtensionSection_self (g₀ : SmoothRiemannianMetric I M) (x : M)
   exact g0FlatCLM_inverseMetricSharpFib (I := I) g₀ x om
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private lemma palatini_covGradQuadratic_toModel
+    (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (om : Tensor0SSpace 1 I x)
+    (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
+  Tensor0SSpace.toModel
+    ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+      ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
+        quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om)
+    (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))
+      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
+        ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)])) =
+  cotangentToDual (I := I) (x := x) om
+      (covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x) +
+    cotangentToDual (I := I) (x := x) om
+      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) (X x)) := by
+  let omSec := covectorExtensionSection (I := I) (M := M) g₀ x om
+  have homx : omSec x = om := covectorExtensionSection_self (I := I) (M := M) g₀ x om
+  have hsplit : ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+      ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
+        quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) =
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) om) +
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        (quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁).toSection x) om) := by
+    rw [SmoothCcTensor.toSection_add]
+    rfl
+  rw [hsplit, Tensor0SSpace.toModel_add, add_apply]
+  have hbridge : Tensor0SSpace.toModel
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) om)
+      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))
+        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
+          ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)])) =
+      cotangentToDual (I := I) (x := x) om
+        (covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x) := by
+    rw [← homx]
+    rw [connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) (M := M) g₁ g₀ omSec X Y Z x]
+    rw [cotangentToDual_apply]
+  rw [hbridge]
+  rw [quadraticConnectionDifferenceCc_toModel (I := I) (M := M) g₀ g₁ x om
+    (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))
+      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
+        ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]))]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
+private lemma palatini_raisedLowered_toModel
+    (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (om : Tensor0SSpace 1 I x)
+    (v : Fin 3 → E) :
+    Tensor0SSpace.toModel
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        (cometricRaiseSlot0Field (I := I) (M := M) g₀ 2
+          (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+            (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁))).toSection x) om) v =
+      g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)))
+        (inverseMetricSharpFib (I := I) g₀ x om) -
+      g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1))
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)))
+        (inverseMetricSharpFib (I := I) g₀ x om) := by
+  let u : TangentSpace I x := inverseMetricSharpFib (I := I) g₀ x om
+  rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        (cometricRaiseSlot0Field (I := I) (M := M) g₀ 2
+          (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+            (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁))).toSection x) om) =
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        cometricRaiseSlot0Fib g₀ 2 x
+          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
+            (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+              (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)).toSection x)
+            (unitTensor (I := I) (M := M) x))) om) from rfl]
+  rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 2 x
+    ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
+      (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+        (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)).toSection x)
+      (unitTensor (I := I) (M := M) x)) om]
+  rw [interiorProduct_toModel_eval_pal (I := I) (M := M) 3 x
+    (inverseMetricSharpFib (I := I) g₀ x om) _ v]
+  rw [show Tensor0SSpace.toModel
+      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
+        (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+          (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)).toSection x)
+        (unitTensor (I := I) (M := M) x)) =
+      unitModel (I := I) (M := M) g₀ 4
+        (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+          (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)) x from rfl]
+  rw [domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
+    (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁) x]
+  rw [ContinuousMultilinearMap.domDomCongr_apply]
+  rw [show (fun i : Fin 4 =>
+      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
+        (inverseMetricSharpFib (I := I) g₀ x om)) v : Fin 4 → E)
+        ((Equiv.swap (0 : Fin 4) 1) i)) =
+    (![v 0, tangentSpaceModelContinuousLinearEquiv (I := I) x u, v 1, v 2] : Fin 4 → E) from by
+    funext i
+    fin_cases i <;> rfl]
+  rw [riemannLoweredBackgroundDifference_unitModel_apply (I := I) (M := M) g₀ g₁ x
+    (![v 0, tangentSpaceModelContinuousLinearEquiv (I := I) x u, v 1, v 2] : Fin 4 → E)]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
+  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+private lemma palatini_sub_toModel
+    (g₀ : SmoothRiemannianMetric I M) (A B : SmoothCcTensor g₀ 1 3)
+    (x : M) (om : Tensor0SSpace 1 I x) (v : Fin 3 → E) :
+    Tensor0SSpace.toModel (((A - B).toSection x) om) v =
+      Tensor0SSpace.toModel ((A.toSection x) om) v -
+        Tensor0SSpace.toModel ((B.toSection x) om) v := by
+  rw [show (((A - B).toSection x) om) = (A.toSection x) om - (B.toSection x) om from by
+    rw [SmoothCcTensor.toSection_sub]
+    rfl]
+  rw [Tensor0SSpace.toModel_sub, sub_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+private lemma palatini_permuted_toModel
+    (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (om : Tensor0SSpace 1 I x)
+    (v : Fin 3 → E) (σ : Equiv.Perm (Fin 3))
+    (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
+    (htup : ((fun i => v (σ i)) : Fin 3 → E) =
+    Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))
+      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
+        ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)])) :
+  Tensor0SSpace.toModel
+    ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 σ
+        (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
+          quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) v =
+  cotangentToDual (I := I) (x := x) om
+      (covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x) +
+    cotangentToDual (I := I) (x := x) om
+      (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
+        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) (X x)) := by
+  rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+      (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 σ
+        (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
+          quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) =
+      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
+        rsDomDomCongr σ
+          ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
+            quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁).toSection x)) om) from by
+    rw [rsDomDomCongrSection_toSection]]
+  rw [toModel_rsDomDomCongr_apply (I := I) (M := M) σ
+    ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
+      quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁).toSection x) om]
+  rw [ContinuousMultilinearMap.domDomCongr_apply]
+  rw [htup]
+  exact palatini_covGradQuadratic_toModel g₀ g₁ x om X Y Z
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem riemannLoweredBackgroundDifference_palatini_repr
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     cometricRaiseSlot0Field (I := I) (M := M) g₀ 2
@@ -164,59 +317,10 @@ theorem riemannLoweredBackgroundDifference_palatini_repr
   have hX0x : X0 x = vt 0 := smoothExtensionTangent_eq (I := I) x (vt 0)
   have hX1x : X1 x = vt 1 := smoothExtensionTangent_eq (I := I) x (vt 1)
   have hX2x : X2 x = vt 2 := smoothExtensionTangent_eq (I := I) x (vt 2)
-  set omSec : Cₛ^∞⟮I; Tensor0SModel 1 ℝ E, (fun y : M => Tensor0SSpace 1 I y)⟯ :=
-    covectorExtensionSection (I := I) (M := M) g₀ x om with homSec_def
-  have homx : omSec x = om := covectorExtensionSection_self (I := I) (M := M) g₀ x om
-  set u : TangentSpace I x := inverseMetricSharpFib (I := I) g₀ x om with hu_def
-  have hpair : ∀ ww : TangentSpace I x,
-      g₀.inner x ww u = cotangentToDual (I := I) (x := x) om ww := by
-    intro ww
-    rw [hu_def]
-    rw [g₀.symm x ww (inverseMetricSharpFib (I := I) g₀ x om)]
-    rw [g0_inner_inverseMetricSharp_mixed (I := I) (M := M) g₀ g₀ x om ww]
-    rw [show metricComparisonEndomorphism (I := I) g₀ g₀ x ww = ww from by
-      rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]]
-  have hDQ : ∀ (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-            quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
-            ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)])) =
-      cotangentToDual (I := I) (x := x) om
-          (covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x) +
-        cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) (X x)) := by
-    intro X Y Z
-    have hsplit : ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-          quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) =
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) om) +
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁).toSection x) om) := by
-      rw [SmoothCcTensor.toSection_add]
-      rfl
-    rw [hsplit, Tensor0SSpace.toModel_add, add_apply]
-    have hbridge : Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) om)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
-            ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)])) =
-        cotangentToDual (I := I) (x := x) om
-          (covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x) := by
-      rw [← homx]
-      rw [connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) (M := M) g₁ g₀ omSec X Y Z x]
-      rw [cotangentToDual_apply]
-    rw [hbridge]
-    rw [quadraticConnectionDifferenceCc_toModel (I := I) (M := M) g₀ g₁ x om
-      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
-          ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]))]
-    rfl
+  have hpair (ww : TangentSpace I x) :
+      g₀.inner x ww (inverseMetricSharpFib (I := I) g₀ x om) =
+        cotangentToDual (I := I) (x := x) om ww :=
+    (cotangentToDual_eq_inner_sharp (I := I) (M := M) g₀ x om ww).symm
   have htor : (LeviCivita (I := I) g₀).torsion = 0 := LeviCivita_torsion_eq_zero (I := I) g₀
   have hpal := riemannSec_difference (LeviCivita (I := I) g₀) (LeviCivita (I := I) g₁)
     (X := fun b => X0 b) (Y := fun b => X1 b) (Z := fun b => X2 b)
@@ -231,164 +335,27 @@ theorem riemannLoweredBackgroundDifference_palatini_repr
     rw [← hX0x, ← hX1x, ← hX2x]
     exact riemannOp_apply_smooth (cov := LeviCivita (I := I) g₀)
       X0.contMDiff X1.contMDiff X2.contMDiff
-  have hLHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (cometricRaiseSlot0Field (I := I) (M := M) g₀ 2
-          (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-            (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁))).toSection x) om) v =
-      g₀.inner x (riemannOp (LeviCivita (I := I) g₁) x (vt 0) (vt 1) (vt 2)) u -
-        g₀.inner x (riemannOp (LeviCivita (I := I) g₀) x (vt 0) (vt 1) (vt 2)) u := by
-    rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 2
-            (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-              (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁))).toSection x) om) =
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          cometricRaiseSlot0Fib g₀ 2 x
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
-              (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-                (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)).toSection x)
-              (unitTensor (I := I) (M := M) x))) om) from rfl]
-    rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 2 x
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
-        (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-          (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)).toSection x)
-        (unitTensor (I := I) (M := M) x)) om]
-    rw [interiorProduct_toModel_eval_pal (I := I) (M := M) 3 x
-      (inverseMetricSharpFib (I := I) g₀ x om) _ v]
-    rw [show Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
-          (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-            (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)).toSection x)
-          (unitTensor (I := I) (M := M) x)) =
-        unitModel (I := I) (M := M) g₀ 4
-          (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-            (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)) x from rfl]
-    rw [domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
-      (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁) x]
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [show (fun i : Fin 4 =>
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (inverseMetricSharpFib (I := I) g₀ x om)) v : Fin 4 → E)
-          ((Equiv.swap (0 : Fin 4) 1) i)) =
-      (![v 0, tangentSpaceModelContinuousLinearEquiv (I := I) x u, v 1, v 2] : Fin 4 → E) from by
-      funext i
-      fin_cases i <;> rfl]
-    rw [riemannLoweredBackgroundDifference_unitModel_apply (I := I) (M := M) g₀ g₁ x
-      (![v 0, tangentSpaceModelContinuousLinearEquiv (I := I) x u, v 1, v 2] : Fin 4 → E)]
-    rfl
+  have hLHS := palatini_raisedLowered_toModel (I := I) (M := M) g₀ g₁ x om v
   rw [hLHS]
-  have hRHSsub : Tensor0SSpace.toModel
-      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (Equiv.swap (1 : Fin 3) 2)
-            (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁) -
-          rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (finRotate 3)
-            (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) v =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (Equiv.swap (1 : Fin 3) 2)
-            (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) v -
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (finRotate 3)
-            (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) v := by
-    rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (Equiv.swap (1 : Fin 3) 2)
-            (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁) -
-          rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (finRotate 3)
-            (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) =
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (Equiv.swap (1 : Fin 3) 2)
-            (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) -
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 (finRotate 3)
-            (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) from by
-      rw [SmoothCcTensor.toSection_sub]
-      rfl]
-    rw [Tensor0SSpace.toModel_sub, sub_apply]
-  rw [hRHSsub]
-  have hterm : ∀ (σ : Equiv.Perm (Fin 3)) (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
-      ((fun i => v (σ i)) : Fin 3 → E) =
-        Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x))
-          (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
-            ![tangentSpaceModelContinuousLinearEquiv (I := I) x (Z x)]) →
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 σ
-            (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) v =
-      cotangentToDual (I := I) (x := x) om
-          (covDerivConnectionDifference (I := I) g₀ g₁ (fun b => X b) (fun b => Z b) (fun b => Y b) x) +
-        cotangentToDual (I := I) (x := x) om
-          (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-            (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (Z x)) (X x)) := by
-    intro σ X Y Z htup
-    rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 σ
-          (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-            quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁)).toSection x) om) =
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          rsDomDomCongr σ
-            ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-              quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁).toSection x)) om) from by
-      rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) σ
-      ((covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀) +
-        quadraticConnectionDifferenceCc (I := I) (M := M) g₀ g₁).toSection x) om]
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [htup]
-    exact hDQ X Y Z
+  rw [palatini_sub_toModel]
   have htup1 : ((fun i => v ((Equiv.swap (1 : Fin 3) 2) i)) : Fin 3 → E) =
       Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X0 x))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X2 x))
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x (X1 x)]) := by
+    rw [hX0x, hX2x, hX1x]
+    simp only [vt, ContinuousLinearEquiv.apply_symm_apply]
     funext k
-    fin_cases k
-    · simp only [Fin.isValue, Fin.zero_eta, Nat.reduceAdd, Matrix.Fin.cons_vecCons,
-        Nat.succ_eq_add_one, Fin.cons_zero, hX0x, vt,
-        ContinuousLinearEquiv.apply_symm_apply]
-      apply congrArg v
-      decide
-    · simp only [Fin.isValue, Fin.mk_one, Nat.reduceAdd, Matrix.Fin.cons_vecCons,
-        Nat.succ_eq_add_one, Fin.cons_one, Matrix.cons_val_zero, hX2x, vt,
-        ContinuousLinearEquiv.apply_symm_apply]
-      apply congrArg v
-      decide
-    · simp only [Fin.isValue, Fin.reduceFinMk, Nat.reduceAdd, Matrix.Fin.cons_vecCons,
-        Nat.succ_eq_add_one, Matrix.cons_val, hX1x, vt,
-        ContinuousLinearEquiv.apply_symm_apply]
-      apply congrArg v
-      decide
+    fin_cases k <;> rfl
   have htup2 : ((fun i => v ((finRotate 3) i)) : Fin 3 → E) =
       Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X1 x))
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (X2 x))
           ![tangentSpaceModelContinuousLinearEquiv (I := I) x (X0 x)]) := by
+    rw [hX1x, hX2x, hX0x]
+    simp only [vt, ContinuousLinearEquiv.apply_symm_apply]
     funext k
-    fin_cases k
-    · simp only [Fin.zero_eta, Fin.isValue, Nat.reduceAdd, Matrix.Fin.cons_vecCons,
-        Nat.succ_eq_add_one, Fin.cons_zero, hX1x, vt,
-        ContinuousLinearEquiv.apply_symm_apply]
-      apply congrArg v
-      decide
-    · simp only [Fin.mk_one, Fin.isValue, Nat.reduceAdd, Matrix.Fin.cons_vecCons,
-        Nat.succ_eq_add_one, Fin.cons_one, Matrix.cons_val_zero, hX2x, vt,
-        ContinuousLinearEquiv.apply_symm_apply]
-      apply congrArg v
-      decide
-    · simp only [Fin.reduceFinMk, Fin.isValue, Nat.reduceAdd, Matrix.Fin.cons_vecCons,
-        Nat.succ_eq_add_one, Matrix.cons_val, hX0x, vt,
-        ContinuousLinearEquiv.apply_symm_apply]
-      apply congrArg v
-      decide
-  rw [hterm (Equiv.swap (1 : Fin 3) 2) X0 X2 X1 htup1]
-  rw [hterm (finRotate 3) X1 X2 X0 htup2]
+    fin_cases k <;> rfl
+  rw [palatini_permuted_toModel g₀ g₁ x om v (Equiv.swap (1 : Fin 3) 2) X0 X2 X1 htup1]
+  rw [palatini_permuted_toModel g₀ g₁ x om v (finRotate 3) X1 X2 X0 htup2]
   rw [hop1, hop0]
   rw [hpal]
   rw [map_add (g₀.inner x), add_apply]

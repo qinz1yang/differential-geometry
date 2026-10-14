@@ -1315,6 +1315,18 @@ variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
   [TopologicalSpace Y] {I : ModelWithCorners ℝ E Y}
   [TopologicalSpace X] [ChartedSpace Y X] [IsManifold I ∞ X] [T2Space X]
 
+private theorem localPullMetric_restrictOpen_comp
+    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M]
+    (g : SmoothRiemannianMetric ThreeModel M) (U : Opens M)
+    (F : X → U) (hF : IsLocalDiffeomorph I ThreeModel ∞ F) :
+    localPullMetric (g.restrictOpen U) F hF =
+      localPullMetric g (Subtype.val ∘ F)
+        (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val U) hF) := by
+  exact (congrArg (fun m => localPullMetric m F hF)
+    (localPullMetric_subtype_val g U).symm).trans
+      (localPullMetric_comp g Subtype.val F _ hF _)
+
 private theorem localPullMetric_slab_before
     (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ last)
     (F : X → H.backwardSurvivorDomain first last hle)
@@ -1326,17 +1338,20 @@ private theorem localPullMetric_slab_before
         (isLocalDiffeomorph_comp
           (H.backwardSurvivorMap_isLocalDiffeomorph first last hle j.castSucc hf
             (j.castSucc_lt_succ.le.trans hl)) hF) := by
-  unfold backwardSurvivorSlabMetric
-  rw [(H.event j).terminal.extendedMetric_before ht,
-    ← localPullMetric_subtype_val]
-  rw [localPullMetric_comp _ _ _ _ _
-    (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _)
-      (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle j hf hl))]
-  rw [localPullMetric_comp _ _ _ _ _
-    (isLocalDiffeomorph_comp
-      (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _)
-        (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle j hf hl)) hF)]
-  rfl
+  change localPullMetric
+    (localPullMetric ((H.event j).terminal.extendedMetric t)
+      (H.backwardSurvivorTerminalMap first last hle j hf hl)
+      (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle j hf hl)) F hF = _
+  refine (congrArg (fun g => localPullMetric
+    (localPullMetric g (H.backwardSurvivorTerminalMap first last hle j hf hl)
+      (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle j hf hl)) F hF)
+    ((H.event j).terminal.extendedMetric_before ht)).trans ?_
+  refine (congrArg (fun g => localPullMetric g F hF)
+    (localPullMetric_restrictOpen_comp ((H.event j).incoming.flow.base.metric t)
+      (H.event j).incoming.terminalRegularOpen
+      (H.backwardSurvivorTerminalMap first last hle j hf hl)
+      (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle j hf hl))).trans ?_
+  exact localPullMetric_comp _ _ F _ hF _
 
 private theorem localPullMetric_terminalFace_before
     (i : Fin H.eventCount) (hf : first ≤ i.castSucc)
@@ -1349,15 +1364,15 @@ private theorem localPullMetric_terminalFace_before
         (isLocalDiffeomorph_comp
           (H.backwardSurvivorMap_isLocalDiffeomorph first i.castSucc hf i.castSucc hf le_rfl)
           (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hF)) := by
-  rw [H.backwardSurvivorTerminalFaceMetric_before first i hf ht,
-    ← localPullMetric_subtype_val, ← localPullMetric_subtype_val]
-  rw [localPullMetric_comp _ _ _ _ _
-    (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _)
-      (isLocalDiffeomorph_subtype_val _))]
-  rw [localPullMetric_comp _ _ _ _ _
-    (isLocalDiffeomorph_comp
-      (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _)
-        (isLocalDiffeomorph_subtype_val _)) hF)]
+  refine (congrArg (fun g => localPullMetric g F hF)
+    (H.backwardSurvivorTerminalFaceMetric_before first i hf ht)).trans ?_
+  refine (localPullMetric_restrictOpen_comp
+    (((H.event i).incoming.flow.base.metric t).restrictOpen
+      (H.backwardSurvivorDomain first i.castSucc hf))
+    (H.backwardSurvivorTerminalFace first i hf) F hF).trans ?_
+  refine (localPullMetric_restrictOpen_comp ((H.event i).incoming.flow.base.metric t)
+    (H.backwardSurvivorDomain first i.castSucc hf) (Subtype.val ∘ F)
+    (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hF)).trans ?_
   congr 1
   funext x
   exact (H.backwardSurvivorMap_last first i.castSucc hf (F x).val).symm
@@ -1396,26 +1411,30 @@ theorem localPullMetric_backwardSurvivorIncoming_eq_terminalFace_of_initial_eq
     {t : ℝ} (ht : t ∈ Icc (H.time first) τ) :
     localPullMetric (gflow₁ t) Ψ hΨ = localPullMetric (gflow₂ t) Ξ hΞ := by
   by_cases hlate : H.time j.castSucc ≤ t
-  · rw [hlast₁ t ⟨hlate, ht.2⟩]
-    rw [H.localPullMetric_backwardSurvivorIncomingMetric_eq_stage_of_initial_eq
-      first j i hfirst hi hji G L hsource hterminal Ψ Ξ hΨ hΞ hbirth ht.2]
+  · refine (congrArg (fun g => localPullMetric g Ψ hΨ)
+      (hlast₁ t ⟨hlate, ht.2⟩)).trans ?_
+    refine (H.localPullMetric_backwardSurvivorIncomingMetric_eq_stage_of_initial_eq
+      first j i hfirst hi hji G L hsource hterminal Ψ Ξ hΨ hΞ hbirth ht.2).trans ?_
     have hbefore : t < H.time j.succ := ht.2.trans_lt hτ.2
     by_cases hji_eq : j = i
-    · subst i
-      rw [hlast₂ t ⟨hlate, hbefore.le⟩]
-      exact (H.localPullMetric_terminalFace_before first j hfirst Ξ hΞ hbefore).symm
+    · clear hslabs₂ hbirth
+      subst i
+      exact (H.localPullMetric_terminalFace_before first j hfirst Ξ hΞ hbefore).symm.trans
+        (congrArg (fun g => localPullMetric g Ξ hΞ)
+          (hlast₂ t ⟨hlate, hbefore.le⟩).symm)
     · have hnext : j.succ ≤ i.castSucc := by
         have hne : j.val ≠ i.val := fun h => hji_eq (Fin.ext h)
         change j.val + 1 ≤ i.val
         have hleval : j.val ≤ i.val := hji
         omega
-      rw [hslabs₂ j hfirst hnext t ⟨hlate, hbefore.le⟩,
-        ← localPullMetric_subtype_val]
-      rw [localPullMetric_comp _ _ _ _ _
-        (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hΞ)]
-      exact (H.localPullMetric_slab_before first i.castSucc hi j hfirst hnext
+      refine (H.localPullMetric_slab_before first i.castSucc hi j hfirst hnext
         (Subtype.val ∘ Ξ) (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hΞ)
-        hbefore).symm
+        hbefore).symm.trans ?_
+      exact (localPullMetric_restrictOpen_comp
+        (H.backwardSurvivorSlabMetric first i.castSucc hi j hfirst hnext t)
+        (H.backwardSurvivorTerminalFace first i hi) Ξ hΞ).symm.trans
+          (congrArg (fun g => localPullMetric g Ξ hΞ)
+            (hslabs₂ j hfirst hnext t ⟨hlate, hbefore.le⟩).symm)
   · have hti : t < H.time j.castSucc := lt_of_not_ge hlate
     let tH : Icc (0 : ℝ) H.horizon :=
       ⟨t, (H.time_nonneg first).trans ht.1,
@@ -1436,17 +1455,21 @@ theorem localPullMetric_backwardSurvivorIncoming_eq_terminalFace_of_initial_eq
     have htl : t ∈ Icc (H.time l.castSucc) (H.time l.succ) :=
       ⟨H.activeStage_time_le tH,
         (H.activeStage_before_next tH (show k.val < H.eventCount from l.isLt)).le⟩
-    rw [hslabs₁ l hkfirst hlnext t htl, hslabs₂ l hkfirst (hlnext.trans hji) t htl,
-      ← localPullMetric_subtype_val, ← localPullMetric_subtype_val]
-    rw [localPullMetric_comp _ _ _ _ _
-      (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hΨ)]
-    rw [localPullMetric_comp _ _ _ _ _
-      (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hΞ)]
-    exact H.localPullMetric_backwardSurvivorSlabMetric_eq_of_initial_eq
+    refine (congrArg (fun g => localPullMetric g Ψ hΨ)
+      (hslabs₁ l hkfirst hlnext t htl)).trans ?_
+    refine (localPullMetric_restrictOpen_comp
+      (H.backwardSurvivorSlabMetric first j.castSucc hfirst l hkfirst hlnext t)
+      (H.backwardSurvivorIncomingDomain first j.castSucc hfirst G) Ψ hΨ).trans ?_
+    refine (H.localPullMetric_backwardSurvivorSlabMetric_eq_of_initial_eq
       first j.castSucc i.castSucc hfirst hi (Subtype.val ∘ Ψ) (Subtype.val ∘ Ξ)
       (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hΨ)
       (isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hΞ)
-      hbirth l hkfirst hlnext (hlnext.trans hji) t
+      hbirth l hkfirst hlnext (hlnext.trans hji) t).trans ?_
+    exact (localPullMetric_restrictOpen_comp
+      (H.backwardSurvivorSlabMetric first i.castSucc hi l hkfirst (hlnext.trans hji) t)
+      (H.backwardSurvivorTerminalFace first i hi) Ξ hΞ).symm.trans
+        (congrArg (fun g => localPullMetric g Ξ hΞ)
+          (hslabs₂ l hkfirst (hlnext.trans hji) t htl).symm)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 

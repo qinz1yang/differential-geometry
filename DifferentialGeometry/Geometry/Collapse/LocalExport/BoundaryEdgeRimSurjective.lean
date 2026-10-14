@@ -464,37 +464,33 @@ theorem rim_surjective_wdeg_BAUGD (hc : c 2 < 1 / 100000)
   obtain ⟨Hd, hHd, hder0⟩ := C.stage_derivative_lt_BAUGD 2
   have hder : ∀ (p : W.Carrier) (v : TangentSpace W.model p),
       ‖mvfderiv W.model C.toChain.E p v - mvfderiv W.model S.boundaryOriginalMap p v‖ ≤
-        Hd * Real.sqrt (g.inner p v v) := hder0
+        Hd * Real.sqrt (g.inner p v v) := fun p v => hder0 p v
   have hrj := S.rho_pos j.1
   have hρq := S.rho_pos q.val
   have hκ : 0 ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ :=
-    mul_nonneg (by linarith [C.scale_edp01_BAUGD.1]) hΛ
+    mul_nonneg (by linarith only [C.scale_edp01_BAUGD.1]) hΛ
   have hΛκ : Λ ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ := by
     have := mul_le_mul_of_nonneg_right (C.scale_edp01_BAUGD.1) hΛ
-    linarith
-  have hηle : |S.edgeEta_BIF j.1 q| ≤ 10 * Δ := by linarith
-  have h1' : Δ / 10 ≤ S.edgeHeightRaw q := by linarith
-  have h2' : S.edgeHeightRaw q ≤ 10 * Δ := by linarith
+    linarith only [this, hΛ]
+  have hηle : |S.edgeEta_BIF j.1 q| ≤ 10 * Δ := by linarith only [hη, hΔ0]
+  have h1' : Δ / 10 ≤ S.edgeHeightRaw q := by linarith only [h39, hΔ0]
+  have h2' : S.edgeHeightRaw q ≤ 10 * Δ := by linarith only [h41, hΔ0]
   have hsph : ∀ u : TangentSpace (𝓡 3) q, S.completion.metric.inner q u u = S.rho j.1 ^ 2 →
-      Real.sqrt (S.completion.metric.inner q u u) = S.rho j.1 := fun u hu => by
-    rw [hu, Real.sqrt_sq hrj.le]
+      Real.sqrt (S.completion.metric.inner q u u) = S.rho j.1 := fun _ hu =>
+    (congrArg Real.sqrt hu).trans (Real.sqrt_sq hrj.le)
   have hsg : ∀ u : TangentSpace (𝓡 3) q, S.completion.metric.inner q u u = S.rho j.1 ^ 2 →
       Real.sqrt (g.inner q.val (mfderiv (𝓡 3) W.model Subtype.val q u)
-        (mfderiv (𝓡 3) W.model Subtype.val q u)) = S.rho j.1 := fun u hu => by
-    rw [S.inner_dval_BAUGD q hD4 u, hsph u hu]
+        (mfderiv (𝓡 3) W.model Subtype.val q u)) = S.rho j.1 := fun u hu =>
+    (congrArg Real.sqrt (S.inner_dval_BAUGD q hD4 u)).trans (hsph u hu)
   have hs := (C.scale_edp01_BAUGD.2 q.val).2.1
   have hS : |C.toChain.scale q.val / S.rho j.1 - S.rho q.val / S.rho j.1| ≤
       100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * (S.rho q.val / S.rho j.1) := by
-    rw [← sub_div, abs_div, abs_of_pos hrj, div_le_iff₀ hrj]
-    calc |C.toChain.scale q.val - S.rho q.val| ≤
-          100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * S.rho q.val := hs
-      _ = 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * (S.rho q.val / S.rho j.1) *
-          S.rho j.1 := by field_simp
+    rw [← sub_div, abs_div, abs_of_pos hrj, ← mul_div_assoc]
+    exact div_le_div_of_nonneg_right hs hrj.le
   have hB : |C.toChain.height q.val / S.rho j.1 - S.edgeSmoothing_BAUGD q / S.rho j.1| <
       c 2 * (S.rho q.val / S.rho j.1) := by
-    rw [← sub_div, abs_div, abs_of_pos hrj, div_lt_iff₀ hrj]
-    calc |C.toChain.height q.val - S.edgeSmoothing_BAUGD q| < c 2 * S.rho q.val := hAP
-      _ = c 2 * (S.rho q.val / S.rho j.1) * S.rho j.1 := by field_simp
+    rw [← sub_div, abs_div, abs_of_pos hrj, ← mul_div_assoc]
+    exact div_lt_div_of_pos_right hAP hrj
   have hnorm : S.edgeSmoothing_BAUGD q / S.rho j.1 / (S.rho q.val / S.rho j.1) =
       S.edgeHeightRaw q := by
     rw [S.edgeHeightRaw_eq_BAUGD]
@@ -518,7 +514,7 @@ theorem rim_surjective_wdeg_BAUGD (hc : c 2 < 1 / 100000)
       TangentSpace (𝓡 3) q →ₗ[ℝ] ℝ)
     (mvfderiv (𝓡 3) (fun z : W.pieceInterior ⊤ => C.toChain.heightRatio z.val) q :
       TangentSpace (𝓡 3) q →ₗ[ℝ] ℝ)
-    hrj hρ99 hS hB ht0 (by rw [hnorm]; linarith) hΔ1 hκ hC hc
+    hrj hρ99 hS hB ht0 (by rw [hnorm]; linarith only [ht, h41, hΔ0]) hΔ1 hκ hC hc
     (fun u => S.dt_quotient_BAUGD j hd hηle h1' h2' u)
     (fun u => C.dT_quotient_BAUGD q u)
     (fun u hu => by
@@ -528,7 +524,7 @@ theorem rim_surjective_wdeg_BAUGD (hc : c 2 < 1 / 100000)
     (fun u hu => by
       have h := abs_drho_le_BAUGD (S := S) hΛ q u
       rw [hsg u hu] at h
-      exact h.trans (by nlinarith [hrj]))
+      exact h.trans (mul_le_mul_of_nonneg_right hΛκ hrj.le))
     (fun u hu => by
       have h := C.abs_dheight_sub_dsmoothing_BAUGD hΔ0 hder j hreg hD4 u
       rw [hsph u hu] at h
@@ -536,12 +532,14 @@ theorem rim_surjective_wdeg_BAUGD (hc : c 2 < 1 / 100000)
     (fun u hu => by
       have h := S.abs_dedgeSmoothing_le_BAUGD hε0 j hd hηle h1' h2' u
       rw [hsph u hu] at h
-      exact h.trans_lt (mul_lt_mul_of_pos_right (by linarith) hrj))
+      exact h.trans_lt (mul_lt_mul_of_pos_right (by linarith only [hε]) hrj))
     (fun u hu => by
       have h := C.abs_dedge_sub_deta_BAUGD hΔ0 hder j hreg hD4 u
       rw [hsph u hu] at h
       refine h.trans_lt ?_
-      calc (S.rho j.1)⁻¹ * (Hd * S.rho j.1) = Hd := by field_simp
+      calc
+        (S.rho j.1)⁻¹ * (Hd * S.rho j.1) = Hd := by
+          rw [mul_left_comm, inv_mul_cancel₀ hrj.ne', mul_one]
         _ < c 2 := hHd)
     hco
   exact hker

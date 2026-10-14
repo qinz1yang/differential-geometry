@@ -36,6 +36,21 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
+private theorem localPullMetric_inner_of_eq_partialDiffeomorph
+    {A B : Type u} [TopologicalSpace A] [ChartedSpace ThreeSpace A] [IsManifold I3 ∞ A]
+    [T2Space A] [TopologicalSpace B] [ChartedSpace ThreeSpace B] [IsManifold I3 ∞ B]
+    [T2Space B] (U : Opens A) (g : SmoothRiemannianMetric I3 B)
+    (e : PartialDiffeomorph I3 I3 A B ∞) (φ : U → B)
+    (hφ : IsLocalDiffeomorph I3 I3 ∞ φ) (hsrc : (U : Set A) ⊆ e.source)
+    (heq : ∀ x : U, e x = φ x) :
+    ∀ (x : U) (v w : TangentSpace I3 x),
+      (localPullMetric g φ hφ).inner x v w =
+        g.inner (e x) (mfderiv I3 I3 e (x : A) v) (mfderiv I3 I3 e (x : A) w) := by
+  intro x v w
+  have hfun : φ = fun z : U => e z := funext fun z => (heq z).symm
+  rw [localPullMetric_inner, hfun, mfderiv_restrict_open_apply _ _ hsrc,
+    mfderiv_restrict_open_apply _ _ hsrc]
+
 theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limit
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11) :
     ∃ C : ℝ, 1 ≤ C ∧
@@ -99,16 +114,16 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
   have hk1 : ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 := by push_cast; ring
   have hk2 : ((k + 2 : ℕ) : ℝ) = (k : ℝ) + 2 := by push_cast; ring
   have hk3 : ((k + 3 : ℕ) : ℝ) = (k : ℝ) + 3 := by push_cast; ring
-  refine ⟨k, by rw [hk3]; linarith, ?_⟩
+  refine ⟨k, by rw [hk3]; linarith only [hk, hrad, hT], ?_⟩
   have hKV : riemannianClosedBallOf P.metric P.basepoint (rad + 1) ⊆ (V k : Set P.M) := by
     rw [hV k]
     intro y hy
     refine lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 ?_)
     rw [hk1]
-    linarith
+    linarith only [hk, hT, hC]
   have hKsub : riemannianClosedBallOf P.metric P.basepoint rad ⊆
       riemannianClosedBallOf P.metric P.basepoint (rad + 1) :=
-    riemannianClosedBallOf_mono _ _ (by linarith)
+    riemannianClosedBallOf_mono _ _ (by linarith only)
   have hcomplete : DifferentialGeometry.RiemannianMetricComplete (I := I3) P.metric :=
     ⟨MetricComplete.complete P hPc⟩
   have hKc : IsCompact (riemannianClosedBallOf P.metric P.basepoint rad) :=
@@ -169,9 +184,9 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
   have hSw : ∀ i, IsSolutionOn (Sw i) := fun i =>
     (isSolutionOn_timeRestrict
       (D' := RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) (hi₀ _ (hm i)).2.1
-      (fun s (hs : s ∈ Icc (-(T + 1)) 0) => (⟨by rw [hk2]; linarith [hs.1], hs.2⟩ :
+      (fun s (hs : s ∈ Icc (-(T + 1)) 0) => (⟨by rw [hk2]; linarith only [hk, hrad, hC, hs.1], hs.2⟩ :
         s ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0))
-      (fun s (hs : s ∈ Ioo (-(T + 1)) 0) => (⟨by rw [hk2]; linarith [hs.1], hs.2⟩ :
+      (fun s (hs : s ∈ Ioo (-(T + 1)) 0) => (⟨by rw [hk2]; linarith only [hk, hrad, hC, hs.1], hs.2⟩ :
         s ∈ Ioo (-((k + 2 : ℕ) : ℝ)) 0))).localPullback _ _
   let Glim : SolutionOn (I := I3) (M := P.M)
       (RealTimeInterval.closed (-(T + 1)) 0 (neg_nonpos.mpr hθ)) :=
@@ -179,16 +194,9 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
   have hGlim : IsSolutionOn Glim :=
     isSolutionOn_timeRestrict hG (fun s hs => (show s ≤ 0 from hs.2))
       (fun s hs => (show s < 0 from hs.2))
-  have hpair : ∀ i s, ∀ x : V k, ∀ v w : TangentSpace I3 x,
-      ((Sw i).base.metric s).inner x v w =
-        (h k (f (m i)) s).inner (E i x) (mfderiv I3 I3 (E i) (x : P.M) v)
-          (mfderiv I3 I3 (E i) (x : P.M) w) := by
-    intro i s x v w
-    have hfun : φ k (m i) (hNk i) = fun z : V k => E i z := funext fun z => (hEφ i z).symm
-    change (localPullMetric (h k (f (m i)) s) (φ k (m i) (hNk i)) (hφ k (m i) (hNk i))).inner
-      x v w = _
-    rw [localPullMetric_inner, hfun, mfderiv_restrict_open_apply _ _ (hsrcE i),
-      mfderiv_restrict_open_apply _ _ (hsrcE i)]
+  have hpair := fun i s =>
+    localPullMetric_inner_of_eq_partialDiffeomorph (V k) (h k (f (m i)) s) (E i)
+      (φ k (m i) (hNk i)) (hφ k (m i) (hNk i)) (hsrcE i) (hEφ i)
   have hconvW : ∀ K : Set (V k), IsCompact K → ∀ r : ℕ, ∀ e : ℝ, 0 < e →
       ∃ N' : ℕ, ∀ i ≥ N', ∀ s ∈ Icc (-T) 0,
         metricDerivNormSupOn K r ((Sw i).base.metric s)
@@ -196,13 +204,13 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
     intro K hK r e he
     obtain ⟨j₀, hj⟩ := hconv k K hK r e he
     refine ⟨j₀, fun i hi s hs => ?_⟩
-    obtain ⟨_, hb⟩ := hj (i + i₀) (by omega)
-    exact hb s ⟨by rw [hk1]; linarith [hs.1], hs.2⟩
+    obtain ⟨_, hb⟩ := hj (i + i₀) (hi.trans (Nat.le_add_right _ _))
+    exact hb s ⟨by rw [hk1]; linarith only [hk, hrad, hC, hs.1], hs.2⟩
   have hcmp := eventually_metricComparisonOn_of_local_flow_convergence (V k) Sw hSw Glim hGlim
-    (a := -(T + 1)) (c := -T) (b := 0) (by linarith) (by linarith) rfl (fun _ hx => hx)
+    (a := -(T + 1)) (c := -T) (b := 0) (by linarith only) (by linarith only [hT]) rfl (fun _ hx => hx)
     (P.metric.restrictOpen (V k)) hconvW (fun i => h k (f (m i)))
     (fun i => (E i : P.M → W k (f (m i)))) hpair
-    (uniqueDiffOn_Icc (show -T < 0 by linarith)) subset_rfl hKc (hKsub.trans hKV)
+    (uniqueDiffOn_Icc (show -T < 0 by linarith only [hT])) subset_rfl hKc (hKsub.trans hKV)
     (modelOrder δ) hδ
   have hwit : ∀ i, Nonempty (MetricComparisonOn Glim.base.metric (h k (f (m i)))
       (E i : P.M → W k (f (m i)))
@@ -219,18 +227,19 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
     have hL : -(((k + 2 : ℕ) : ℝ)) ≤ 0 := neg_nonpos.mpr (Nat.cast_nonneg _)
     have ht0 : t (f (m i)) + 0 / R (f (m i)) ∈ (D (f (m i))).carrier := by
       rw [zero_div, add_zero]
-      exact hηs ⟨by linarith, le_rfl⟩
+      exact hηs ⟨by linarith only [hη], le_rfl⟩
     have h0mem : (0 : ℝ) ∈ Icc (-((k + 2 : ℕ) : ℝ)) 0 := ⟨hL, le_rfl⟩
     have hh0 : h k (f (m i)) 0 = (X.obj (f (m i))).metric.restrictOpen (W k (f (m i))) := by
       rw [hid' 0 h0mem ht0]
       simp only [zero_div, add_zero]
       rw [hX, scaleMetric_restrictOpen_eq]
-    have hQ1 : ({ base.metric := h k (f (m i)) } : SolutionOn (I := I3) (M := W k (f (m i)))
-        (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL)).scalar 0 ⟨_, hyW i⟩ = 1 := by
-      change metricScalarAt (h k (f (m i)) 0) ⟨_, hyW i⟩ = 1
+    have hQ1 : metricScalarAt (h k (f (m i)) 0) ⟨_, hyW i⟩ = 1 := by
       rw [hh0, metricScalarAt_restrictOpen, hX, Geometry.Curvature.metricScalarAt_scaleMetric]
-      change (R (f (m i)))⁻¹ * (S (f (m i))).scalar (t (f (m i))) _ = 1
-      rw [hRdef, inv_mul_cancel₀ hRn.ne']
+      change (R (f (m i)))⁻¹ *
+        metricScalarAt ((S (f (m i))).base.metric (t (f (m i)))) _ = 1
+      have hscalar : metricScalarAt ((S (f (m i))).base.metric (t (f (m i))))
+          (X.obj (f (m i))).basepoint = R (f (m i)) := hRdef (f (m i))
+      rw [hscalar, inv_mul_cancel₀ hRn.ne']
     have hbV : P.basepoint ∈ V k := hKV (by
       change riemannianEDistOf _ _ _ ≤ _
       rw [riemannianEDistOf_self]
@@ -241,7 +250,7 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
       intro w hw
       have hamb := lt_of_le_of_lt (riemannianEDistOf_le_restrictOpen _ _ ⟨_, hyW i⟩ w) hw
       have hwT : (w : (X.obj (f (m i))).M) ∈ (F.partialDiffeomorph (m i)).target :=
-        (hi₀ _ (hm i)).2.2.2 (le_trans hamb.le (ENNReal.ofReal_le_ofReal (by linarith)))
+        (hi₀ _ (hm i)).2.2.2 (le_trans hamb.le (ENNReal.ofReal_le_ofReal (by linarith only)))
       have hzw := (F.partialDiffeomorph (m i)).toPartialEquiv.right_inv hwT
       have hmem : (F.partialDiffeomorph (m i))
           ((F.partialDiffeomorph (m i)).toPartialEquiv.symm w) ∈ W k (f (m i)) := by
@@ -254,22 +263,21 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
       rw [opensInclusion_symm_apply _ _ hmem]
       exact Subtype.ext hzw
     let Wit := windowedModelWitnessOfLimitComparison hL (h k (f (m i)))
-      ⟨_, hyW i⟩ hQ1 (κ := κ) hδ hδ1 (by rw [hk2]; linarith) P G hG hG0 hanc hbase (E i)
+      ⟨_, hyW i⟩ hQ1 (κ := κ) hδ hδ1 (by rw [hk2]; linarith only [hk, hrad, hC]) P G hG hG0 hanc hbase (E i)
       (hKV.trans (hsrcE i))
       ((hEφ i ⟨_, hbV⟩).trans
         (Subtype.ext ((hφF k (m i) (hNk i) ⟨_, hbV⟩).trans (F.basepoint_map (m i))))) cmp hcapW
-    have hregh : Ioo (0 - (δ * ({ base.metric := h k (f (m i)) } :
-        SolutionOn (I := I3) (M := W k (f (m i)))
-          (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL)).scalar 0 ⟨_, hyW i⟩)⁻¹) 0 ⊆
+    have hregh : Ioo (0 - (δ * metricScalarAt (h k (f (m i)) 0) ⟨_, hyW i⟩)⁻¹) 0 ⊆
         (RealTimeInterval.closed (-((k + 2 : ℕ) : ℝ)) 0 hL).regular := by
       rw [hQ1, mul_one]
       intro s hs
-      exact ⟨by rw [hk2]; linarith [hs.1], hs.2⟩
+      exact ⟨by rw [hk2]; linarith only [hk, hrad, hC, hs.1], hs.2⟩
     exact ⟨hyW i, htr κ (W k (f (m i))) _ _ (hi₀ _ (hm i)).2.1 δ _ 0 Wit le_rfl hregh o⟩
   obtain ⟨i₁, hi₁⟩ := eventually_atTop.1 (hcmp.mono fun i hi => hwit i hi)
   refine eventually_atTop.2 ⟨i₁ + i₀, fun i hi => ?_⟩
-  obtain ⟨l, rfl⟩ : ∃ l, i = l + i₀ := ⟨i - i₀, by omega⟩
-  exact hi₁ l (by omega)
+  obtain ⟨l, rfl⟩ : ∃ l, i = l + i₀ :=
+    ⟨i - i₀, (Nat.sub_add_cancel ((Nat.le_add_left i₀ i₁).trans hi)).symm⟩
+  exact hi₁ l (Nat.le_of_add_le_add_right hi)
 
 end Limit
 

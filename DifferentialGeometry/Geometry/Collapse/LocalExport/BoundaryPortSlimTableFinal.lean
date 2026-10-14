@@ -301,7 +301,13 @@ theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
     linarith only [hsgΓ, hΓ]
   intro β₂ hβ₂ hβ₂1 Δ hΔ
   have hΔ1 : 1 ≤ Δ := by linarith only [hΔ]
-  obtain ⟨θs, hθ, hθ1, Lc, η₀, hLc, hη₀, hsup⟩ := slim_row_supply_BPS hΔ1 hβ₂ hβ₂1 heg heg1
+  refine (slim_row_supply_BPS hΔ1 hβ₂ hβ₂1 heg heg1).elim fun θs hθs =>
+    hθs.2.2.elim fun Lc hLcη => hLcη.elim fun η₀ hrow => ?_
+  have hθ := hθs.1
+  have hθ1 := hθs.2.1
+  have hLc := hrow.1
+  have hη₀ := hrow.2.1
+  have hsup := @hrow.2.2
   refine ⟨θs, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
     hΛ _ _ hΛΔ' he hT hΛzT hβ2 hβ1η hLc' hσs hσθ hvθ hζ hζθ hζL hεr _ hΔ0 _ hV hβ1 hb _ _
@@ -324,18 +330,24 @@ theorem port_slim_interior_table_BAUGP {Γ sg eg : ℝ} (hΓ : 0 < Γ)
     obtain ⟨r, -, hr⟩ := x.2
     exact ⟨r, hr⟩
   choose rpre hrpre using hrp
+  have hTableM := S.slimTable_M_BPS sgnf cf zsgnf zcf hΔ1 hΛ hΛΔ' he hT hσs.le hσs1 hsgn hzsgn
+  have hTableOWN := S.slimTable_OWN_BPS sgnf cf zsgnf zcf
+  have hTableQ := S.slimTable_Q_BPS sgnf cf zsgnf zcf
+  have hTableTG := S.slimTable_TG_BPS sgnf cf zsgnf zcf hTG
+  have hTableSEL := S.slimTable_SEL_BPS jref pre hΔ0 hpre
+  have hTableLOC := S.slimTable_LOC_BPS jref pre hΔ1 hR hpre
+  have hTableCOV := S.slimTable_COV_BPS jref pre hΔ1 h2sg hpre
+  have hTablePRE := S.slimTable_PRE_BPS jref pre hΔ0 hpre
+  have hTableMCb := S.slimTable_MCb_BPS hsg.le hΔ1 hΛ hΛΔ' hV hβ1 hb
+  have hTablePP := S.slimTable_PP_BPS sgnf cf zsgnf zcf jref pre hΔ1 hΛ hΛΔ' hV hβ1 hb hpre
+  have hTableSB := S.slimTable_SB_BPS sgnf cf zsgnf zcf hΔ0 hΛ hΛΔ'
+  have hTableFM := S.slimTable_FM_BPS sgnf cf zsgnf zcf jref pre rpre hΔ1 hΛ hΛΔ' hV hβ1 hb heg.le heg1
+    (fun i x h1 h2 => (hTG i x h1 h2).1) hpre hrpre
+  have hTableZB := S.slimTable_ZB_BPS sgnf cf zsgnf zcf jref pre rpre hΔ1 hΛ hΛΔ' hV hβ1 hb hT he hpre hrpre
   exact ⟨S.slimStageModel_BPS sgnf cf zsgnf zcf, fun _ => ContinuousLinearMap.id ℝ _,
     S.slimStageOwn_BPS, rpre, pre, fun x => (jref x).1,
-    S.slimTable_M_BPS sgnf cf zsgnf zcf hΔ1 hΛ hΛΔ' he hT hσs.le hσs1 hsgn hzsgn,
-    S.slimTable_OWN_BPS sgnf cf zsgnf zcf, S.slimTable_Q_BPS sgnf cf zsgnf zcf,
-    S.slimTable_TG_BPS sgnf cf zsgnf zcf hTG, hrpre, S.slimTable_SEL_BPS jref pre hΔ0 hpre,
-    S.slimTable_LOC_BPS jref pre hΔ1 hR hpre, S.slimTable_COV_BPS jref pre hΔ1 h2sg hpre,
-    S.slimTable_PRE_BPS jref pre hΔ0 hpre, S.slimTable_MCb_BPS hsg.le hΔ1 hΛ hΛΔ' hV hβ1 hb,
-    S.slimTable_PP_BPS sgnf cf zsgnf zcf jref pre hΔ1 hΛ hΛΔ' hV hβ1 hb hpre,
-    S.slimTable_SB_BPS sgnf cf zsgnf zcf hΔ0 hΛ hΛΔ',
-    S.slimTable_FM_BPS sgnf cf zsgnf zcf jref pre rpre hΔ1 hΛ hΛΔ' hV hβ1 hb heg.le heg1
-      (fun i x h1 h2 => (hTG i x h1 h2).1) hpre hrpre,
-    S.slimTable_ZB_BPS sgnf cf zsgnf zcf jref pre rpre hΔ1 hΛ hΛΔ' hV hβ1 hb hT he hpre hrpre⟩
+    hTableM, hTableOWN, hTableQ, hTableTG, hrpre, hTableSEL, hTableLOC, hTableCOV, hTablePRE,
+    hTableMCb, hTablePP, hTableSB, hTableFM, hTableZB⟩
 
 open Classical in
 /-- `port_slim_interior_table_BAUGP` in the verbatim frozen form of PortTargets v3.1 (with the three

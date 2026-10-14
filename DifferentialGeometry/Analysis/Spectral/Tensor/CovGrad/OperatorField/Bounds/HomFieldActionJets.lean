@@ -30,6 +30,27 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+private theorem homFieldAction_sum_range_step {A : Type*} [AddCommMonoid A]
+    (a b : ℕ → A) (k : ℕ) :
+    (∑ j ∈ Finset.range ((k + 1) + 1),
+      match j with
+      | 0 => a 0
+      | i + 1 => (if i + 1 < k + 1 then a (i + 1) else 0) + b i) =
+      ∑ i ∈ Finset.range (k + 1), (a i + b i) := by
+  rw [Finset.sum_range_succ' _ (k + 1)]
+  change (∑ i ∈ Finset.range (k + 1),
+    ((if i + 1 < k + 1 then a (i + 1) else 0) + b i)) + a 0 = _
+  rw [Finset.sum_add_distrib]
+  have ha : (∑ i ∈ Finset.range (k + 1),
+      if i + 1 < k + 1 then a (i + 1) else 0) =
+      ∑ i ∈ Finset.range k, a (i + 1) := by
+    rw [Finset.sum_range_succ]
+    rw [ite_eq_right (Nat.lt_irrefl (k + 1)), add_zero]
+    refine Finset.sum_congr rfl (fun i hi => ?_)
+    exact ite_eq_left (Nat.succ_lt_succ (Finset.mem_range.mp hi))
+  rw [ha, Finset.sum_add_distrib, Finset.sum_range_succ' a k]
+  exact add_right_comm _ _ _
+
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem homFieldAction_iteratedCovGrad_expansion (g : SmoothRiemannianMetric I M) (r m c : ℕ)
     (Q : HomTensorRSField (E := E) (M := M) r m c I) (k : ℕ) :
@@ -74,55 +95,54 @@ theorem homFieldAction_iteratedCovGrad_expansion (g : SmoothRiemannianMetric I M
             (iteratedCovGrad g r m i W)]
           rfl)]
       rw [Finset.sum_add_distrib]
-      rw [Finset.sum_range_succ' (fun j =>
-        homTensorRSFieldApply (I := I) (M := M) g r (m + j) (c + (k + 1))
-          ((match j with
-            | 0 => homTensorRSCovGradSec (I := I) (M := M) g r (m + 0) (c + k) (D 0)
-            | (i + 1) =>
-                (if i + 1 < k + 1 then
-                    homTensorRSCovGradSec (I := I) (M := M) g r (m + (i + 1)) (c + k) (D (i + 1))
-                  else 0) +
-                  slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i)))
-          (iteratedCovGrad g r m j W)) (k + 1)]
-      rw [show (∑ i ∈ Finset.range (k + 1),
-            homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
-              ((if i + 1 < k + 1 then
-                  homTensorRSCovGradSec (I := I) (M := M) g r (m + (i + 1)) (c + k) (D (i + 1))
-                else 0) +
-                slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
-              (iteratedCovGrad g r m (i + 1) W)) =
-          (∑ i ∈ Finset.range (k + 1),
-            homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
-              (if i + 1 < k + 1 then
-                  homTensorRSCovGradSec (I := I) (M := M) g r (m + (i + 1)) (c + k) (D (i + 1))
-                else 0)
-              (iteratedCovGrad g r m (i + 1) W)) +
-          (∑ i ∈ Finset.range (k + 1),
-            homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
-              (slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
-              (iteratedCovGrad g r m (i + 1) W)) from by
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl (fun i _ => ?_)
-        rw [homTensorRSFieldApply_add_left]]
-      rw [show (∑ i ∈ Finset.range (k + 1),
-            homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
-              (if i + 1 < k + 1 then
-                  homTensorRSCovGradSec (I := I) (M := M) g r (m + (i + 1)) (c + k) (D (i + 1))
-                else 0)
-              (iteratedCovGrad g r m (i + 1) W)) =
-          ∑ i ∈ Finset.range k,
-            homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
-              (homTensorRSCovGradSec (I := I) (M := M) g r (m + (i + 1)) (c + k) (D (i + 1)))
-              (iteratedCovGrad g r m (i + 1) W) from by
-        rw [Finset.sum_range_succ]
-        rw [ite_eq_right (by omega : ¬ (k + 1 < k + 1)), homTensorRSFieldApply_zero_left, add_zero]
-        refine Finset.sum_congr rfl (fun i hi => ?_)
-        rw [ite_eq_left (by simp only [Finset.mem_range] at hi; omega : i + 1 < k + 1)]]
-      rw [Finset.sum_range_succ' (fun i =>
-        homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + (k + 1))
+      apply SmoothCcTensor.ext
+      apply ContMDiffSection.ext
+      intro x
+      let a : ℕ → TensorRSSpace r (c + (k + 1)) I x := fun i =>
+        (homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + (k + 1))
           (homTensorRSCovGradSec (I := I) (M := M) g r (m + i) (c + k) (D i))
-          (iteratedCovGrad g r m i W)) k]
-      abel
+          (iteratedCovGrad g r m i W)).toSection x
+      let b : ℕ → TensorRSSpace r (c + (k + 1)) I x := fun i =>
+        (homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
+          (slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
+          (iteratedCovGrad g r m (i + 1) W)).toSection x
+      change
+        (∑ i ∈ Finset.range (k + 1),
+          homTensorRSFieldApply (I := I) (M := M) g r (m + i) (c + (k + 1))
+            (homTensorRSCovGradSec (I := I) (M := M) g r (m + i) (c + k) (D i))
+            (iteratedCovGrad g r m i W)).toSection x +
+        (∑ i ∈ Finset.range (k + 1),
+          homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
+            (slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
+            (iteratedCovGrad g r m (i + 1) W)).toSection x = _
+      rw [SmoothCcTensor.toSection_sum_apply, SmoothCcTensor.toSection_sum_apply,
+        SmoothCcTensor.toSection_sum_apply]
+      change (∑ i ∈ Finset.range (k + 1), a i) +
+        (∑ i ∈ Finset.range (k + 1), b i) = _
+      rw [← Finset.sum_add_distrib]
+      calc
+        _ = ∑ j ∈ Finset.range ((k + 1) + 1),
+            match j with
+            | 0 => a 0
+            | i + 1 => (if i + 1 < k + 1 then a (i + 1) else 0) + b i :=
+          (homFieldAction_sum_range_step a b k).symm
+        _ = _ := by
+          refine Finset.sum_congr rfl (fun j _ => ?_)
+          cases j with
+          | zero => rfl
+          | succ i =>
+              change (if i + 1 < k + 1 then a (i + 1) else 0) + b i =
+                (homTensorRSFieldApply (I := I) (M := M) g r (m + (i + 1)) (c + (k + 1))
+                  ((if i + 1 < k + 1 then
+                      homTensorRSCovGradSec (I := I) (M := M) g r (m + (i + 1)) (c + k)
+                        (D (i + 1))
+                    else 0) +
+                    slotInsertHomTensorRSField (I := I) (M := M) r (m + i) (c + k) (D i))
+                  (iteratedCovGrad g r m (i + 1) W)).toSection x
+              rw [homTensorRSFieldApply_add_left]
+              by_cases h : i + 1 < k + 1
+              · simp only [ite_eq_left h] <;> rfl
+              · simp only [ite_eq_right h, homTensorRSFieldApply_zero_left] <;> rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_homTensorRSFieldApply_iteratedCovGrad_window_bound (g : SmoothRiemannianMetric I M)

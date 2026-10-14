@@ -200,7 +200,7 @@ private theorem diagonalProductTerm_integral_le
         exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i)
           ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection)).symm
       rw [heq]
-      nlinarith [hNi, norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 i P), hR]
+      exact pow_le_pow_left₀ (norm_nonneg _) hNi 2
     have hΛZ_nn : 0 ≤ Λ ^ (2 * Zset.card) := pow_nonneg hΛ_nn _
     calc (∫ x, ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) ∂μ)
@@ -224,7 +224,9 @@ private theorem diagonalProductTerm_integral_le
             mul_le_mul e1 e2 (by positivity) (by positivity)
           have e5 : Mbar ^ (7 * i) ≤ (i : ℝ) * Mbar ^ (7 * i) := by
             have : (1 : ℝ) ≤ (i : ℝ) := by exact_mod_cast hi1
-            nlinarith [pow_nonneg hMbar_nn (7 * i)]
+            calc Mbar ^ (7 * i) = 1 * Mbar ^ (7 * i) := (one_mul _).symm
+              _ ≤ (i : ℝ) * Mbar ^ (7 * i) :=
+                mul_le_mul_of_nonneg_right this (pow_nonneg hMbar_nn _)
           calc Λ ^ (2 * Zset.card) * R ^ 2 ≤ Mbar ^ (2 * i) * Mbar ^ 2 := e4
             _ ≤ Mbar ^ (7 * i) := e3
             _ ≤ (i : ℝ) * Mbar ^ (7 * i) := e5
@@ -294,11 +296,18 @@ private theorem diagonalProductTerm_integral_le
       have hθ_nn : 0 ≤ (e m : ℝ) / i := by positivity
       have hθ_le1 : (e m : ℝ) / i ≤ 1 := by
         rw [div_le_one hiR_pos]; exact_mod_cast Nat.le_of_lt hem_lt_i
-      have hexp1_nn : 0 ≤ 2 * (1 - (e m : ℝ) / i) := by nlinarith
-      have hexp1_le : 2 * (1 - (e m : ℝ) / i) ≤ 2 := by nlinarith
+      have hexp1_nn : 0 ≤ 2 * (1 - (e m : ℝ) / i) :=
+        mul_nonneg (by norm_num) (sub_nonneg.mpr hθ_le1)
+      have hexp1_le : 2 * (1 - (e m : ℝ) / i) ≤ 2 := by
+        calc 2 * (1 - (e m : ℝ) / i) ≤ 2 * 1 :=
+              mul_le_mul_of_nonneg_left (sub_le_self 1 hθ_nn) (by norm_num)
+          _ = 2 := mul_one 2
       have hexp2_nn : 0 ≤ 2 * (e m : ℝ) / i := by positivity
       have hexp2_le : 2 * (e m : ℝ) / i ≤ 2 := by
-        rw [mul_div_assoc]; nlinarith
+        rw [mul_div_assoc]
+        calc 2 * ((e m : ℝ) / i) ≤ 2 * 1 :=
+              mul_le_mul_of_nonneg_left hθ_le1 (by norm_num)
+          _ = 2 := mul_one 2
       have hΛpow : Λ ^ (2 * (1 - (e m : ℝ) / i)) ≤ Mbar ^ (2 : ℕ) := by
         calc Λ ^ (2 * (1 - (e m : ℝ) / i)) ≤ Mbar ^ (2 * (1 - (e m : ℝ) / i)) :=
               Real.rpow_le_rpow hΛ_nn hΛ_le hexp1_nn
@@ -429,7 +438,9 @@ private theorem diagonalProductTerm_integral_le
             mul_le_mul_of_nonneg_right e1 (by positivity)
           have e5 : Mbar ^ (7 * i) ≤ (i : ℝ) * Mbar ^ (7 * i) := by
             have : (1 : ℝ) ≤ (i : ℝ) := by exact_mod_cast hi1
-            nlinarith [pow_nonneg hMbar_nn (7 * i)]
+            calc Mbar ^ (7 * i) = 1 * Mbar ^ (7 * i) := (one_mul _).symm
+              _ ≤ (i : ℝ) * Mbar ^ (7 * i) :=
+                mul_le_mul_of_nonneg_right this (pow_nonneg hMbar_nn _)
           calc Λ ^ (2 * Zset.card) * Mbar ^ (5 * i) ≤ Mbar ^ (2 * i) * Mbar ^ (5 * i) := e4
             _ = Mbar ^ (7 * i) := e3
             _ ≤ (i : ℝ) * Mbar ^ (7 * i) := e5

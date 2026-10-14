@@ -566,11 +566,9 @@ theorem closedCellBoundaryInvValue_norm_le_one {n : ℕ} (e : Fin (n + 1) ≃ Fi
     (hpos : 0 < 1 - y (0) - ‖closedCellTail n y‖ ^ 2)
     (ht0 : 0 ≤ y (0)) :
     ‖closedCellBoundaryInvValue n e s y‖ ≤ 1 := by
-  have hsq := closedCellBoundaryInvValue_norm_sq e hs y hpos
-  have hle : ‖closedCellBoundaryInvValue n e s y‖ ^ 2 ≤ 1 ^ 2 := by
-    rw [hsq]
-    nlinarith
-  exact (abs_le.mp (by simpa using sq_le_sq.mp hle)).2
+  refine (sq_le_sq₀ (norm_nonneg _) zero_le_one).mp ?_
+  rw [closedCellBoundaryInvValue_norm_sq e hs y hpos, one_pow]
+  exact sub_le_self 1 ht0
 
 noncomputable def closedCellBoundaryChart (n : ℕ) (i : Fin (n + 1)) (σ : Bool) :
     OpenPartialHomeomorph (ClosedCell (n + 1)) (EuclideanHalfSpace (n + 1)) := by

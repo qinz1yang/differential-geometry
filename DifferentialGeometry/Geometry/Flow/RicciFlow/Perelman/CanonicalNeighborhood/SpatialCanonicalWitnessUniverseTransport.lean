@@ -532,17 +532,12 @@ private theorem axial_fderiv_trans_eq (m₀ m₁ : PartialDiffeomorph IC I3 Cyli
   have hev : (fun a : ℝ => ((m₁.trans e).symm ((m₀.trans e) (z.1, a))).2) =ᶠ[nhds z.2]
       fun a : ℝ => (m₁.symm (m₀ (z.1, a))).2 := by
     have hmem : {a : ℝ | (z.1, a) ∈ m₀.source ∧ m₀ (z.1, a) ∈ e.source} ∈ nhds z.2 := by
-      have hc : ContinuousAt (fun a : ℝ => m₀ (z.1, a)) z.2 :=
-        (m₀.contMDiffOn_toFun.continuousOn.continuousAt
-          (m₀.open_source.mem_nhds hz)).comp
-          (continuous_const.continuousAt.prodMk continuous_id.continuousAt)
-      exact Filter.inter_mem
-        ((m₀.open_source.preimage (continuous_const.prodMk continuous_id)).mem_nhds hz)
-        (hc.preimage_mem_nhds (e.open_source.mem_nhds hzs))
+      exact ((m₀.trans e).open_source.preimage
+        (continuous_const.prodMk continuous_id)).mem_nhds ⟨hz, hzs⟩
     refine Filter.eventually_of_mem hmem ?_
     intro a ha
-    simp only [partialDiffeomorph_trans_apply, PartialDiffeomorph.trans_symm_apply _ _ ha.2]
-  rw [hev.fderiv_eq]
+    simp only [partialDiffeomorph_trans_apply, PartialDiffeomorph.trans_symm_apply m₁ e ha.2]
+  exact congrArg (fun L : ℝ →L[ℝ] ℝ => L 1) hev.fderiv_eq
 
 omit [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [IsManifold I3 ∞ N] [T2Space N]
   [SigmaCompactSpace N] in

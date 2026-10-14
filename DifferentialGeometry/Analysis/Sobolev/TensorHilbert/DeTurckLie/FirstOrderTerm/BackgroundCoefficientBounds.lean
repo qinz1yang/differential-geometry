@@ -900,7 +900,49 @@ private theorem lieFirstOrder_operatorFieldApplication12_normSq_le (g₀ : Smoot
   rw [Real.sq_sqrt hΛΦ, Real.sq_sqrt hΛW]
   have e1 := mul_le_mul_of_nonneg_left hFΦ hΛW
   have e2 := mul_le_mul_of_nonneg_left hFW hΛΦ
-  linarith [e1, e2]
+  exact add_le_add e1 e2
+
+private lemma lieFirstOrder_riemannianFiberNormSq_pbLow_le
+    (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
+    (gA gB : SmoothRiemannianMetric I M) (Ψc : SmoothCcTensor g₀ 1 2)
+    (hΨc : ∀ x : M, Ψc.toSection x = connectionDifferenceFib (I := I) gA gB x)
+    (ΛΨ ΛW : ℝ) (hΛΨ : 0 ≤ ΛΨ)
+    (hΨ0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
+      (Ψc.toSection x) ≤ ΛΨ)
+    (hW0 : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x
+      ((cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
+        (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x) ≤ ΛW)
+    (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
+      ((lieFirstOrderPbLow (I := I) (M := M) g₀ P gA gB).toSection x) ≤ ΛΨ * ΛW := by
+  have h := lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_pbLow_eq
+    (I := I) (M := M) g₀ P gA gB Ψc hΨc 0 x
+  simp only [iteratedCovGrad_zero] at h
+  have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
+      ((lieFirstOrderPbLow (I := I) (M := M) g₀ P gA gB).toSection x) =
+      riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
+        ((ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2 Ψc
+          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
+            (ccTensor02Symm (I := I) (M := M) g₀ P))).toSection x) := h
+  rw [h2, operatorFieldComposition_toSection]
+  refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 1 1 2 x
+    (show TensorRSSpace 1 2 I x from Ψc.toSection x)
+    (show TensorRSSpace 1 1 I x from
+      (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
+        (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x)) ?_
+  exact mul_le_mul (hΨ0 x) (hW0 x)
+    (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 1 x _) hΛΨ
+
+private lemma lieFirstOrder_fourTerm_le {u v w A B C D : ℝ}
+    (h1 : u ≤ 2 * v + 2 * D) (h2 : v ≤ 2 * w + 2 * C)
+    (h3 : w ≤ 2 * A + 2 * B) :
+    u ≤ 8 * A + 8 * B + 4 * C + 2 * D := by
+  linarith only [h1, h2, h3]
+
+private lemma lieFirstOrder_weightedFourTerm_le {A B C D A' B' C' D' : ℝ}
+    (hA : A ≤ A') (hB : B ≤ B') (hC : C ≤ C') (hD : D ≤ D') :
+    8 * A + 8 * B + 4 * C + 2 * D ≤ 8 * A' + 8 * B' + 4 * C' + 2 * D' := by
+  linarith only [hA, hB, hC, hD]
 
 private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -956,16 +998,18 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
         (mul_nonneg hΛfx_nn (by positivity))))
   refine ⟨8 * Λcd + 8 * Λlow + 4 * (Λcd * nQ) + 2 * (Λfx * nQ),
     fun i => 8 * Fcd i + 8 * FB i + 4 * FC i + 2 * FD i,
-    by
-      have e1 := mul_nonneg hΛcd_nn hnQ_nn
-      have e2 := mul_nonneg hΛfx_nn hnQ_nn
-      linarith [hΛcd_nn, hΛlow_nn, e1, e2],
-    fun i => by
-      have := hFcd_nn i
-      have := hFB_nn i
-      have := hFC_nn i
-      have := hFD_nn i
-      linarith, ?_⟩
+    add_nonneg
+      (add_nonneg
+        (add_nonneg (mul_nonneg (by norm_num) hΛcd_nn)
+          (mul_nonneg (by norm_num) hΛlow_nn))
+        (mul_nonneg (by norm_num) (mul_nonneg hΛcd_nn hnQ_nn)))
+      (mul_nonneg (by norm_num) (mul_nonneg hΛfx_nn hnQ_nn)),
+    fun i => add_nonneg
+      (add_nonneg
+        (add_nonneg (mul_nonneg (by norm_num) (hFcd_nn i))
+          (mul_nonneg (by norm_num) (hFB_nn i)))
+        (mul_nonneg (by norm_num) (hFC_nn i)))
+      (mul_nonneg (by norm_num) (hFD_nn i)), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hPball
   obtain ⟨hWB0, hWBL2⟩ :=
     lieFirstOrder_WB_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδ hPball
@@ -982,7 +1026,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
             (ccTensor02Symm (I := I) (M := M) g₀ P))‖ ^ 2 ≤ ((q : ℝ) + 1) * R ^ 2 := by
     intro q hq
     refine le_trans (Finset.sum_le_sum fun l hl =>
-      hWBL2 l (le_trans (by have := Finset.mem_range.mp hl; omega : l ≤ q) hq)) ?_
+      hWBL2 l (Nat.le_trans (Nat.le_of_lt_succ (Finset.mem_range.mp hl)) hq)) ?_
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     push_cast
     exact le_refl _
@@ -1016,45 +1060,14 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
     have hB0 := hΛlow x
     have hC0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
         ((lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀).toSection x) ≤ Λcd * nQ := by
-      have h := lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_pbLow_eq (I := I) (M := M) g₀ P g₁ g₀
-        (connectionDifferenceSection (I := I) g₁ g₀) hΨcC 0 x
-      simp only [iteratedCovGrad_zero] at h
-      have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
-          ((lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀).toSection x) =
-          riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
-            ((ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2 (connectionDifferenceSection (I := I) g₁ g₀)
-              (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-                (ccTensor02Symm (I := I) (M := M) g₀ P))).toSection x) := h
-      rw [h2, operatorFieldComposition_toSection]
-      refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 1 1 2 x
-        (show TensorRSSpace 1 2 I x from (connectionDifferenceSection (I := I) g₁ g₀).toSection x)
-        (show TensorRSSpace 1 1 I x from
-          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-            (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x)) ?_
-      exact mul_le_mul (hcd0 x) (hWB0 x)
-        (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 1 x _) hΛcd_nn
+      exact lieFirstOrder_riemannianFiberNormSq_pbLow_le (I := I) (M := M) g₀ P g₁ g₀
+        (connectionDifferenceSection (I := I) g₁ g₀) hΨcC Λcd nQ hΛcd_nn hcd0 hWB0 x
     have hD0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
         ((lieFirstOrderPbLow (I := I) (M := M) g₀ P g₀ g_bg).toSection x) ≤ Λfx * nQ := by
-      have h := lieFirstOrder_riemannianFiberNormSq_iteratedCovGrad_pbLow_eq (I := I) (M := M) g₀ P g₀ g_bg
-        (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg) hΨcD 0 x
-      simp only [iteratedCovGrad_zero] at h
-      have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
-          ((lieFirstOrderPbLow (I := I) (M := M) g₀ P g₀ g_bg).toSection x) =
-          riemannianFiberNormSq (I := I) (M := M) g₀ 1 2 x
-            ((ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 2
-              (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg)
-              (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-                (ccTensor02Symm (I := I) (M := M) g₀ P))).toSection x) := h
-      rw [h2, operatorFieldComposition_toSection]
-      refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 1 1 2 x
-        (show TensorRSSpace 1 2 I x from
-          (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg).toSection x)
-        (show TensorRSSpace 1 1 I x from
-          (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-            (ccTensor02Symm (I := I) (M := M) g₀ P)).toSection x)) ?_
-      exact mul_le_mul (hΛfx x) (hWB0 x)
-        (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 1 x _) hΛfx_nn
-    linarith [h1, h2, h3, hA0, hB0, hC0, hD0]
+      exact lieFirstOrder_riemannianFiberNormSq_pbLow_le (I := I) (M := M) g₀ P g₀ g_bg
+        (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg) hΨcD Λfx nQ hΛfx_nn hΛfx hWB0 x
+    exact le_trans (lieFirstOrder_fourTerm_le h1 h2 h3)
+      (lieFirstOrder_weightedFourTerm_le hA0 hB0 hC0 hD0)
   · intro i hi
     have hstep : ∀ q ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 3 q
@@ -1083,7 +1096,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
         (lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀)
       have k3 := lieFirstOrder_normSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 3 q
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg)
-      linarith [k1, k2, k3]
+      exact lieFirstOrder_fourTerm_le k1 k2 k3
     refine le_trans (Finset.sum_le_sum hstep) ?_
     have hsplit : ∑ q ∈ Finset.range (i + 1),
         (8 * ‖iteratedCovGrad (I := I) g₀ 0 3 q (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ ^ 2 +
@@ -1118,7 +1131,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
           (lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀)‖ ^ 2 ≤ FC i := by
       rw [hFC_def]
       refine Finset.sum_le_sum fun q hq => ?_
-      have hq_le : q ≤ a := by have := Finset.mem_range.mp hq; omega
+      have hq_le : q ≤ a := Nat.le_trans (Nat.le_of_lt_succ (Finset.mem_range.mp hq)) hi
       rw [lieFirstOrder_normSq_iteratedCovGrad_pbLow_eq (I := I) (M := M) g₀ P g₁ g₀
         (connectionDifferenceSection (I := I) g₁ g₀) hΨcC q]
       exact lieFirstOrder_operatorFieldApplication12_normSq_le (I := I) (M := M) g₀ (connectionDifferenceSection (I := I) g₁ g₀)
@@ -1131,7 +1144,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
           (lieFirstOrderPbLow (I := I) (M := M) g₀ P g₀ g_bg)‖ ^ 2 ≤ FD i := by
       rw [hFD_def]
       refine Finset.sum_le_sum fun q hq => ?_
-      have hq_le : q ≤ a := by have := Finset.mem_range.mp hq; omega
+      have hq_le : q ≤ a := Nat.le_trans (Nat.le_of_lt_succ (Finset.mem_range.mp hq)) hi
       rw [lieFirstOrder_normSq_iteratedCovGrad_pbLow_eq (I := I) (M := M) g₀ P g₀ g_bg
         (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg) hΨcD q]
       refine lieFirstOrder_operatorFieldApplication12_normSq_le (I := I) (M := M) g₀
@@ -1140,7 +1153,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
         (C2b q) Λfx nQ (Ffx q) (((q : ℝ) + 1) * R ^ 2)
         (hC2b_nn q) hΛfx_nn hnQ_nn hΛfx hWB0 le_rfl (hWBsum q hq_le)
         (hC2b q hq_le)
-    linarith [hAsum, hCsum, hDsum, hBsum]
+    exact lieFirstOrder_weightedFourTerm_le hAsum hBsum hCsum hDsum
 
 theorem metricConnectionDifferenceLoweredCoefficient_jetL2_ballUniform
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)

@@ -1512,11 +1512,11 @@ theorem a12EnhancedFull_of_slots_v6a_P6HPC (P : OrientedThreeStage.{u}) (g : P.M
         ∀ᶠ k in atTop, ∃ (pp : CutoffParameters) (Rc : GeometricCutoffRecord (Kh k) (i k) pp),
           (∀ j, Rc.delta j ≤ 1 / 2) ∧
           ∀ j, QA * R k < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale) :
-    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g :=
-  GC.LongTime.Ch11.a12EnhancedFull_of_v7two_collar_contracts_P6HPC P g
-    (GC.LongTime.Ch11.hspineTwoLevelTime_of_hnzero_C11SP P g hnzero)
-    (hP6bTwoLevelTimeCollar_of_slots_P6HPC P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel hgapJ hgapJ8
-        hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep)
+    GC.LongTime.Ch11.A12EnhancedFullConclusion_C11F P g := by
+  apply GC.LongTime.Ch11.a12EnhancedFull_of_v7two_collar_contracts_P6HPC P g
+  · exact GC.LongTime.Ch11.hspineTwoLevelTime_of_hnzero_C11SP P g hnzero
+  · exact hP6bTwoLevelTimeCollar_of_slots_P6HPC P g εP6 hεP6 Csel T₀sel Qtsel hmono Cgsel
+      hgapJ hgapJ8 hgapJF hgapJF8 hmargin hrecords hpinch hderivL hgradL hdistLA hscaleSep
 
 /-- **consumer**：SPINE-C2 的 hspine‴（`hspineTwoLevelTime_of_hnzero_C11SP`）与 collar 合同 `hp` 直接喂 G2
     冻结形。 -/

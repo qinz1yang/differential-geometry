@@ -276,6 +276,15 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
   intro e a slots
   let tail : Fin q -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) := fun r => V (slots r)
+  let frozenNabla (r : Fin q) :=
+    totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      1 (S.family.connection (t : Real))
+      (freezeAllBut0SField (I := I) (M := M) A r tail)
+      (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
+        1 (S.family.connection (t : Real)) (by
+          simpa [SolutionFamily.connection, metricCov] using
+            metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
+        (freezeAllBut0SField (I := I) (M := M) A r tail))
   let leftSlots : Fin (q + 2) -> ContMDiffSection I E (∞ : WithTop ℕ∞)
       (TangentSpace I : M -> Type _) := Fin.cons (V e) (Fin.cons (V a) tail)
   let rightSlots : Fin (q + 2) -> ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -446,19 +455,12 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
             (vec4 (I := I) (basis e) (basis a) (basis (slots r))
               (cotangentSharp (I := I) (S.base.metric (t : Real)) x
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
-                  ((totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-                    1 (S.family.connection (t : Real))
-                    (freezeAllBut0SField (I := I) (M := M) A r tail)
-                    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                      1 (S.family.connection (t : Real)) (by
-                        simpa [SolutionFamily.connection, metricCov] using
-                          metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-                      (freezeAllBut0SField (I := I) (M := M) A r tail))) x)
+                  (frozenNabla r x)
                   (basis e)))) := by
     have h := curvatureActionSummand_mvfderiv (I := I) S t x A r
       (V e) (V e) (V a) tail (hVcov e e) (hVcov a e)
       (fun i => hVcov (slots i) e)
-    simpa [F, tail, hVx] using h
+    simpa only [F, tail, hVx] using h
   have hactionDeriv :
       mvfderiv (I := I)
           (fun y : M =>
@@ -473,14 +475,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
               (vec4 (I := I) (basis e) (basis a) (basis (slots r))
                 (cotangentSharp (I := I) (S.base.metric (t : Real)) x
                   (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
-                    ((totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-                      1 (S.family.connection (t : Real))
-                      (freezeAllBut0SField (I := I) (M := M) A r tail)
-                      (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                        1 (S.family.connection (t : Real)) (by
-                          simpa [SolutionFamily.connection, metricCov] using
-                            metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-                        (freezeAllBut0SField (I := I) (M := M) A r tail))) x)
+                    (frozenNabla r x)
                     (basis e))))) := by
     rw [haction, hderivSum]
     congr 1
@@ -510,14 +505,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     · simp [tail, hVx, hp]
   have hDBcomponent (r : Fin q) (d : Fin n) :
       (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
-          ((totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-            1 (S.family.connection (t : Real))
-            (freezeAllBut0SField (I := I) (M := M) A r tail)
-            (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-              1 (S.family.connection (t : Real)) (by
-                simpa [SolutionFamily.connection, metricCov] using
-                  metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-              (freezeAllBut0SField (I := I) (M := M) A r tail))) x)
+          (frozenNabla r x)
           (basis e)) (fun _ : Fin 1 => basis d) =
         DA x (Fin.cons (basis e)
           (fun p => basis (Function.update slots r d p))) := by
@@ -568,14 +556,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
           (vec4 (I := I) (basis e) (basis a) (basis (slots r))
             (cotangentSharp (I := I) (S.base.metric (t : Real)) x
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
-                ((totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-                  1 (S.family.connection (t : Real))
-                  (freezeAllBut0SField (I := I) (M := M) A r tail)
-                  (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                    1 (S.family.connection (t : Real)) (by
-                      simpa [SolutionFamily.connection, metricCov] using
-                        metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-                    (freezeAllBut0SField (I := I) (M := M) A r tail))) x)
+                (frozenNabla r x)
                 (basis e)))) =
         ∑ d : Fin n,
           DA x (Fin.cons (basis e)
@@ -600,20 +581,13 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     rw [hFirst r, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [hNablaSkewLast e e a (slots r) d]
-    ring
+    rw [mul_neg, neg_neg, mul_comm]
   have hSecondSkew (r : Fin q) :
       -(S.base.rm04 (t : Real) x
           (vec4 (I := I) (basis e) (basis a) (basis (slots r))
             (cotangentSharp (I := I) (S.base.metric (t : Real)) x
               (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
-                ((totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-                  1 (S.family.connection (t : Real))
-                  (freezeAllBut0SField (I := I) (M := M) A r tail)
-                  (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                    1 (S.family.connection (t : Real)) (by
-                      simpa [SolutionFamily.connection, metricCov] using
-                        metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-                    (freezeAllBut0SField (I := I) (M := M) A r tail))) x)
+                (frozenNabla r x)
                 (basis e))))) =
         ∑ d : Fin n,
           S.base.rm04 (t : Real) x
@@ -623,7 +597,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
     rw [hSecond r, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [hSkewLast e a (slots r) d]
-    ring
+    rw [mul_neg, neg_neg, mul_comm]
   have hHalfFirst := half_curvature_skew_action_eq_slots
     (fun i j k l =>
       nablaRm04Field (I := I) S (t : Real) x
@@ -648,14 +622,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
             (vec4 (I := I) (basis e) (basis a) (basis (slots r))
               (cotangentSharp (I := I) (S.base.metric (t : Real)) x
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
-                  ((totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-                    1 (S.family.connection (t : Real))
-                    (freezeAllBut0SField (I := I) (M := M) A r tail)
-                    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                      1 (S.family.connection (t : Real)) (by
-                        simpa [SolutionFamily.connection, metricCov] using
-                          metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-                      (freezeAllBut0SField (I := I) (M := M) A r tail))) x)
+                  (frozenNabla r x)
                   (basis e)))))) =
       ∑ r : Fin q,
         (-(nablaRm04Field (I := I) S (t : Real) x
@@ -666,16 +633,9 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
             (vec4 (I := I) (basis e) (basis a) (basis (slots r))
               (cotangentSharp (I := I) (S.base.metric (t : Real)) x
                 (tensor0SCurry (I := I) (𝕜 := Real) (M := M) 1 x
-                  ((totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-                    1 (S.family.connection (t : Real))
-                    (freezeAllBut0SField (I := I) (M := M) A r tail)
-                    (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-                      1 (S.family.connection (t : Real)) (by
-                        simpa [SolutionFamily.connection, metricCov] using
-                          metricCov_smooth (I := I) (M := M) (S.base.metric (t : Real)))
-                      (freezeAllBut0SField (I := I) (M := M) A r tail))) x)
+                  (frozenNabla r x)
                   (basis e)))))) := by
-        refine Finset.sum_congr rfl fun r _ => by ring
+        refine Finset.sum_congr rfl fun r _ => neg_add _ _
     _ = ∑ r : Fin q,
         ((∑ d : Fin n,
             nablaRm04Field (I := I) S (t : Real) x

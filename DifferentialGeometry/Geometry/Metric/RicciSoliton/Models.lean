@@ -228,48 +228,12 @@ theorem gaussianPotential_normGradSqFun (x : E) :
     normGradSqFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
         (gaussianPotential (E := E)) x = gaussianPotential x := by
   rw [normGradSqFun_def, inner_gradFun, gaussianPotential_mfderiv]
-  have hx := inner_gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-    (gaussianPotential (E := E)) x x
-  have hdx : mfderiv 𝓘(Real, E) 𝓘(Real, Real) (gaussianPotential (E := E)) x
-      (x : TangentSpace 𝓘(Real, E) x) = (1 / 2 : Real) * inner Real x x :=
-    gaussianPotential_mfderiv x x
-  rw [hdx] at hx
-  change (1 / 2 : Real) * inner Real x
+  change (1 / 2 : Real) * @inner Real E _ x
       (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
         (gaussianPotential (E := E)) x) = gaussianPotential x
-  have heuc : (euclideanMetric (E := E)).inner x
-      (x : TangentSpace 𝓘(Real, E) x)
-      (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-        (gaussianPotential (E := E)) x) =
-    inner Real x (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-      (gaussianPotential (E := E)) x) :=
-    DifferentialGeometry.euclideanMetric_inner x x _
-  have hsymm : (euclideanMetric (E := E)).inner x
-      (x : TangentSpace 𝓘(Real, E) x)
-      (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-        (gaussianPotential (E := E)) x) =
-    (euclideanMetric (E := E)).inner x
-      (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-        (gaussianPotential (E := E)) x)
-      (x : TangentSpace 𝓘(Real, E) x) :=
-    (euclideanMetric (E := E)).symm x x _
-  calc
-    (1 / 2 : Real) * inner Real x
-        (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-          (gaussianPotential (E := E)) x) =
-      (1 / 2 : Real) * (euclideanMetric (E := E)).inner x x
-        (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-          (gaussianPotential (E := E)) x) := by
-        rw [heuc]
-    _ = (1 / 2 : Real) * (euclideanMetric (E := E)).inner x
-        (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-          (gaussianPotential (E := E)) x) x := by
-        rw [hsymm]
-    _ = (1 / 2 : Real) * ((1 / 2 : Real) * inner Real x x) := by
-        rw [hx]
-    _ = gaussianPotential x := by
-        rw [gaussianPotential_apply, real_inner_self_eq_norm_sq]
-        ring
+  rw [gaussianPotential_gradFun, real_inner_smul_right,
+    gaussianPotential_apply, real_inner_self_eq_norm_sq]
+  ring
 
 theorem euclideanMetric_scalarCurvature (x : E) :
     metricScalarAt (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x = 0 := by

@@ -1132,6 +1132,29 @@ private theorem orthoFrame_corrections_sum_eq_zero (g₀ : SmoothRiemannianMetri
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [CompleteSpace E] [SigmaCompactSpace M] in
+private theorem orthoFrame_curriedSection_contMDiff (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
+    (w : ∀ y : M, Tensor0SBundle.Tensor0SSpace (s + 1) I y)
+    (hw : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (s + 1) ℝ E)) ∞
+      (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel (s + 1) ℝ E)
+        (E := fun z : M => Tensor0SBundle.Tensor0SSpace (s + 1) I z) y (w y)))
+    (x : M) (i : Fin (Module.finrank ℝ E)) :
+    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel s ℝ E)) ∞
+      (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel s ℝ E)
+        (E := fun z : M => Tensor0SBundle.Tensor0SSpace s I z) y
+        ((Tensor0SNabla.curriedSection I M (fun z' : M => w z') y)
+          (smoothOrthoFrame (I := I) g₀ x i y))) := by
+  have hcurried : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SBundle.Tensor0SModel s ℝ E)) ∞
+      (fun y : M => TotalSpace.mk' (E →L[ℝ] Tensor0SBundle.Tensor0SModel s ℝ E)
+        (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SBundle.Tensor0SSpace s I z) y
+        (Tensor0SNabla.curriedSection I M (fun z' : M => w z') y)) :=
+    fun y => TensorMultilinear.contMDiffAt_curriedSection_of_contMDiffAt_section
+      (I := I) (M := M) (fun z' : M => w z') y (hw y)
+  exact ContMDiff.clm_bundle_apply (b := id) hcurried
+    (smoothOrthoFrame_smooth (I := I) g₀ x i)
+
+
+omit [CompactSpace M] [I.Boundaryless] in
+omit [CompleteSpace E] [SigmaCompactSpace M] in
 private theorem covDeriv_doubleInsert_leibniz (g₀ : SmoothRiemannianMetric I M) (p : ℕ)
     (w : ∀ y : M, Tensor0SBundle.Tensor0SSpace (p + 2) I y)
     (hw : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (p + 2) ℝ E)) ∞
@@ -1168,14 +1191,8 @@ private theorem covDeriv_doubleInsert_leibniz (g₀ : SmoothRiemannianMetric I M
       (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel (p + 1) ℝ E)
         (E := fun z : M => Tensor0SBundle.Tensor0SSpace (p + 1) I z) y
         ((Tensor0SNabla.curriedSection I M (fun z' : M => w z') y)
-          (smoothOrthoFrame (I := I) g₀ x i y))) := by
-    have hcurried : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SBundle.Tensor0SModel (p + 1) ℝ E)) ∞
-        (fun y : M => TotalSpace.mk' (E →L[ℝ] Tensor0SBundle.Tensor0SModel (p + 1) ℝ E)
-          (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SBundle.Tensor0SSpace (p + 1) I z) y
-          (Tensor0SNabla.curriedSection I M (fun z' : M => w z') y)) :=
-      fun y => TensorMultilinear.contMDiffAt_curriedSection_of_contMDiffAt_section
-        (I := I) (M := M) (fun z' : M => w z') y (hw y)
-    exact ContMDiff.clm_bundle_apply (b := id) hcurried Ci.contMDiff
+          (smoothOrthoFrame (I := I) g₀ x i y))) :=
+    orthoFrame_curriedSection_contMDiff (I := I) g₀ (p + 1) w hw x i
   have hu_at : TensorSectionMDiffAt (I := I) (p + 1)
       (fun y : M => (Tensor0SNabla.curriedSection I M (fun z' : M => w z') y)
         (smoothOrthoFrame (I := I) g₀ x i y)) x :=
@@ -1215,6 +1232,148 @@ private theorem covDeriv_doubleInsert_leibniz (g₀ : SmoothRiemannianMetric I M
     add_apply]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
+private theorem covDeriv_cometricDoubleTrace_apply (g₀ : SmoothRiemannianMetric I M) (p : ℕ)
+    (w : ∀ y : M, Tensor0SBundle.Tensor0SSpace (p + 2) I y)
+    (hw : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (p + 2) ℝ E)) ∞
+      (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel (p + 2) ℝ E)
+        (E := fun z : M => Tensor0SBundle.Tensor0SSpace (p + 2) I z) y (w y)))
+    (x : M) (v : TangentSpace I x) :
+    (Tensor0SNabla.tensor0SCovariantDerivative I M p
+        (LeviCivita (I := I) g₀)).toFun
+        (fun y : M =>
+          (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I
+            y from
+            (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y)) x v =
+      (show Tensor0SBundle.Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SBundle.Tensor0SSpace p I x from
+        (cometricDoubleTraceField (I := I) g₀ p).toSection x)
+        ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
+          (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v) := by
+  classical
+  have hu_smooth : ∀ i : Fin (Module.finrank ℝ E),
+      ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (p + 1) ℝ E)) ∞
+        (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel (p + 1) ℝ E)
+          (E := fun z : M => Tensor0SBundle.Tensor0SSpace (p + 1) I z) y
+          ((Tensor0SNabla.curriedSection I M (fun z' : M => w z') y)
+            (smoothOrthoFrame (I := I) g₀ x i y))) :=
+    fun i => orthoFrame_curriedSection_contMDiff (I := I) g₀ (p + 1)
+      (fun y : M => w y) hw x i
+  have ht_smooth : ∀ i : Fin (Module.finrank ℝ E),
+      ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel p ℝ E)) ∞
+        (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel p ℝ E)
+          (E := fun z : M => Tensor0SBundle.Tensor0SSpace p I z) y
+          ((Tensor0SNabla.curriedSection I M
+            (fun z : M => (Tensor0SNabla.curriedSection I M (fun z' : M => w z') z)
+              (smoothOrthoFrame (I := I) g₀ x i z)) y)
+            (smoothOrthoFrame (I := I) g₀ x i y))) :=
+    fun i => orthoFrame_curriedSection_contMDiff (I := I) g₀ p
+      (fun z : M => (Tensor0SNabla.curriedSection I M (fun z' : M => w z') z)
+        (smoothOrthoFrame (I := I) g₀ x i z)) (hu_smooth i) x i
+  let ti : Fin (Module.finrank ℝ E) →
+      Cₛ^∞⟮I; Tensor0SBundle.Tensor0SModel p ℝ E,
+        (fun y : M => Tensor0SBundle.Tensor0SSpace p I y)⟯ := fun i =>
+    ⟨fun y : M => (Tensor0SNabla.curriedSection I M
+        (fun z : M => (Tensor0SNabla.curriedSection I M (fun z' : M => w z') z)
+          (smoothOrthoFrame (I := I) g₀ x i z)) y)
+        (smoothOrthoFrame (I := I) g₀ x i y), ht_smooth i⟩
+  have hP_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel p ℝ E)) ∞
+      (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel p ℝ E)
+        (E := fun z : M => Tensor0SBundle.Tensor0SSpace p I z) y
+        ((show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I
+          y from
+          (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y))) :=
+    ContMDiff.clm_bundle_apply (b := id)
+      (cometricDoubleTraceField (I := I) g₀ p).toSection.contMDiff hw
+  set Q : Cₛ^∞⟮I; Tensor0SBundle.Tensor0SModel p ℝ E,
+      (fun y : M => Tensor0SBundle.Tensor0SSpace p I y)⟯ :=
+    ∑ i : Fin (Module.finrank ℝ E), ti i with hQ_def
+  have hQ_coe : ∀ y : M, Q y = ∑ i : Fin (Module.finrank ℝ E), ti i y := by
+    intro y
+    rw [hQ_def, ContMDiffSection.finset_sum_apply]
+  have hagree : ∀ᶠ y in nhds x,
+      (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I y from
+        (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y) = Q y := by
+    filter_upwards [smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x] with y hy
+    rw [hQ_coe y]
+    rw [show (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ]
+          Tensor0SBundle.Tensor0SSpace p I y from
+        (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y) =
+      cometricDoubleTraceFib (I := I) g₀ p y (w y) from rfl]
+    rw [cometricDoubleTraceFib_eq_orthoFrame_diag (I := I) g₀ p x hy (w y)]
+    rfl
+  have hcongr := (Tensor0SNabla.tensor0SCovariantDerivative I M p
+      (LeviCivita (I := I) g₀)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+    (σ := fun y : M =>
+      (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I y from
+        (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y))
+    (σ' := fun y : M => Q y) (x := x)
+    ((hP_smooth x).mdifferentiableAt (by norm_num))
+    ((Q.contMDiff x).mdifferentiableAt (by norm_num)) Filter.univ_mem hagree
+  calc (Tensor0SNabla.tensor0SCovariantDerivative I M p (LeviCivita (I := I) g₀)).toFun
+        (fun y : M =>
+          (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ]
+              Tensor0SBundle.Tensor0SSpace p I y from
+            (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y)) x v
+      = (Tensor0SNabla.tensor0SCovariantDerivative I M p (LeviCivita (I := I) g₀)).toFun
+          (fun y : M => Q y) x v :=
+        congrArg (fun f : TangentSpace I x →L[ℝ] Tensor0SBundle.Tensor0SSpace p I x => f v)
+          hcongr
+    _ = ((Tensor0SNabla.tensor0SCovariantDerivative I M p
+          (LeviCivita (I := I) g₀)).toFun
+          (fun y : M => ∑ i : Fin (Module.finrank ℝ E), ti i y) x) v :=
+        congrArg
+          (fun σ : ∀ y : M, Tensor0SBundle.Tensor0SSpace p I y =>
+            (Tensor0SNabla.tensor0SCovariantDerivative I M p
+              (LeviCivita (I := I) g₀)).toFun σ x v) (funext hQ_coe)
+    _ = ((∑ i : Fin (Module.finrank ℝ E),
+          (Tensor0SNabla.tensor0SCovariantDerivative I M p
+            (LeviCivita (I := I) g₀)).toFun (fun y : M => ti i y) x) v) :=
+        congrArg
+          (fun f : TangentSpace I x →L[ℝ] Tensor0SBundle.Tensor0SSpace p I x => f v)
+          (tensor0SCovDeriv_finset_sum (I := I) g₀ p Finset.univ ti x)
+    _ = (∑ i : Fin (Module.finrank ℝ E),
+          (Tensor0SNabla.tensor0SCovariantDerivative I M p
+            (LeviCivita (I := I) g₀)).toFun (fun y : M => ti i y) x v) := by
+        rw [sum_apply]
+    _ = (∑ i : Fin (Module.finrank ℝ E),
+          (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) p x
+              (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (p + 1) x
+                ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
+                  (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v)
+                (smoothOrthoFrame (I := I) g₀ x i x))
+              (smoothOrthoFrame (I := I) g₀ x i x)
+            + Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) p x
+                (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (p + 1) x (w x)
+                  ((LeviCivita (I := I) g₀).toFun
+                    (smoothOrthoFrame (I := I) g₀ x i) x v))
+                (smoothOrthoFrame (I := I) g₀ x i x)
+            + Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) p x
+                (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (p + 1) x (w x)
+                  (smoothOrthoFrame (I := I) g₀ x i x))
+                ((LeviCivita (I := I) g₀).toFun
+                  (smoothOrthoFrame (I := I) g₀ x i) x v))) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        exact covDeriv_doubleInsert_leibniz (I := I) g₀ p (fun y : M => w y) hw x i v
+    _ = (∑ i : Fin (Module.finrank ℝ E),
+          Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) p x
+            (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (p + 1) x
+              ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
+                (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v)
+              (smoothOrthoFrame (I := I) g₀ x i x))
+            (smoothOrthoFrame (I := I) g₀ x i x)) := by
+        rw [Finset.sum_add_distrib, Finset.sum_add_distrib, add_assoc,
+          orthoFrame_corrections_sum_eq_zero (I := I) g₀ p x v (w x), add_zero]
+    _ = (show Tensor0SBundle.Tensor0SSpace (p + 2) I x →L[ℝ]
+            Tensor0SBundle.Tensor0SSpace p I x from
+          (cometricDoubleTraceField (I := I) g₀ p).toSection x)
+          ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
+            (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v) :=
+        (cometricDoubleTraceFib_eq_orthoFrame_diag (I := I) g₀ p x
+          (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
+          ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
+            (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v)).symm
+
+
+omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric I M) (p : ℕ) :
     Analysis.Parabolic.TensorSpectral.covGrad (I := I) (M := M) g₀ (p + 2) p
         (cometricDoubleTraceField (I := I) g₀ p) = 0 := by
@@ -1236,153 +1395,7 @@ theorem cometricDoubleTraceField_covGrad_eq_zero (g₀ : SmoothRiemannianMetric 
       (cometricDoubleTraceField (I := I) g₀ p) x vModel, zero_apply, ← hw]
     refine Eq.trans hPR ?_
     rw [sub_eq_zero]
-    have hCi_smooth : ∀ i : Fin (Module.finrank ℝ E),
-        ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-          (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y
-            (smoothOrthoFrame (I := I) g₀ x i y)) :=
-      fun i => smoothOrthoFrame_smooth (I := I) g₀ x i
-    have hu_smooth : ∀ i : Fin (Module.finrank ℝ E),
-        ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel (p + 1) ℝ E)) ∞
-          (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel (p + 1) ℝ E)
-            (E := fun z : M => Tensor0SBundle.Tensor0SSpace (p + 1) I z) y
-            ((Tensor0SNabla.curriedSection I M (fun z' : M => w z') y)
-              (smoothOrthoFrame (I := I) g₀ x i y))) := by
-      intro i
-      have hcurried : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SBundle.Tensor0SModel (p + 1) ℝ E)) ∞
-          (fun y : M => TotalSpace.mk' (E →L[ℝ] Tensor0SBundle.Tensor0SModel (p + 1) ℝ E)
-            (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SBundle.Tensor0SSpace (p + 1) I z) y
-            (Tensor0SNabla.curriedSection I M (fun z' : M => w z') y)) :=
-        fun y => TensorMultilinear.contMDiffAt_curriedSection_of_contMDiffAt_section
-          (I := I) (M := M) (fun z' : M => w z') y (w.contMDiff y)
-      exact ContMDiff.clm_bundle_apply (b := id) hcurried (hCi_smooth i)
-    have ht_smooth : ∀ i : Fin (Module.finrank ℝ E),
-        ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel p ℝ E)) ∞
-          (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel p ℝ E)
-            (E := fun z : M => Tensor0SBundle.Tensor0SSpace p I z) y
-            ((Tensor0SNabla.curriedSection I M
-              (fun z : M => (Tensor0SNabla.curriedSection I M (fun z' : M => w z') z)
-                (smoothOrthoFrame (I := I) g₀ x i z)) y)
-              (smoothOrthoFrame (I := I) g₀ x i y))) := by
-      intro i
-      have hcurried : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SBundle.Tensor0SModel p ℝ E)) ∞
-          (fun y : M => TotalSpace.mk' (E →L[ℝ] Tensor0SBundle.Tensor0SModel p ℝ E)
-            (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SBundle.Tensor0SSpace p I z) y
-            (Tensor0SNabla.curriedSection I M
-              (fun z : M => (Tensor0SNabla.curriedSection I M (fun z' : M => w z') z)
-                (smoothOrthoFrame (I := I) g₀ x i z)) y)) :=
-        fun y => TensorMultilinear.contMDiffAt_curriedSection_of_contMDiffAt_section
-          (I := I) (M := M)
-          (fun z : M => (Tensor0SNabla.curriedSection I M (fun z' : M => w z') z)
-            (smoothOrthoFrame (I := I) g₀ x i z)) y (hu_smooth i y)
-      exact ContMDiff.clm_bundle_apply (b := id) hcurried (hCi_smooth i)
-    let ti : Fin (Module.finrank ℝ E) →
-        Cₛ^∞⟮I; Tensor0SBundle.Tensor0SModel p ℝ E,
-          (fun y : M => Tensor0SBundle.Tensor0SSpace p I y)⟯ := fun i =>
-      ⟨fun y : M => (Tensor0SNabla.curriedSection I M
-          (fun z : M => (Tensor0SNabla.curriedSection I M (fun z' : M => w z') z)
-            (smoothOrthoFrame (I := I) g₀ x i z)) y)
-          (smoothOrthoFrame (I := I) g₀ x i y), ht_smooth i⟩
-    have hP_smooth : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel p ℝ E)) ∞
-        (fun y : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel p ℝ E)
-          (E := fun z : M => Tensor0SBundle.Tensor0SSpace p I z) y
-          ((show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I
-            y from
-            (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y))) :=
-      ContMDiff.clm_bundle_apply (b := id)
-        (cometricDoubleTraceField (I := I) g₀ p).toSection.contMDiff w.contMDiff
-    set Q : Cₛ^∞⟮I; Tensor0SBundle.Tensor0SModel p ℝ E,
-        (fun y : M => Tensor0SBundle.Tensor0SSpace p I y)⟯ :=
-      ∑ i : Fin (Module.finrank ℝ E), ti i with hQ_def
-    have hQ_coe : ∀ y : M, Q y = ∑ i : Fin (Module.finrank ℝ E), ti i y := by
-      intro y
-      rw [hQ_def, ContMDiffSection.finset_sum_apply]
-    have hagree : ∀ᶠ y in nhds x,
-        (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I y from
-          (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y) = Q y := by
-      filter_upwards [smoothOrthoFrameNeighborhood_mem_nhds (I := I) (M := M) x] with y hy
-      rw [hQ_coe y]
-      rw [show (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ]
-            Tensor0SBundle.Tensor0SSpace p I y from
-          (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y) =
-        cometricDoubleTraceFib (I := I) g₀ p y (w y) from rfl]
-      rw [cometricDoubleTraceFib_eq_orthoFrame_diag (I := I) g₀ p x hy (w y)]
-      rfl
-    have hcongr := (Tensor0SNabla.tensor0SCovariantDerivative I M p
-        (LeviCivita (I := I) g₀)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-      (σ := fun y : M =>
-        (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I y from
-          (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y))
-      (σ' := fun y : M => Q y) (x := x)
-      ((hP_smooth x).mdifferentiableAt (by norm_num))
-      ((Q.contMDiff x).mdifferentiableAt (by norm_num)) Filter.univ_mem hagree
-    have hfinal : (Tensor0SNabla.tensor0SCovariantDerivative I M p
-          (LeviCivita (I := I) g₀)).toFun
-          (fun y : M =>
-            (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ] Tensor0SBundle.Tensor0SSpace p I
-              y from
-              (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y)) x v =
-        (show Tensor0SBundle.Tensor0SSpace (p + 2) I x →L[ℝ] Tensor0SBundle.Tensor0SSpace p I x from
-          (cometricDoubleTraceField (I := I) g₀ p).toSection x)
-          ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
-            (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v) := by
-      calc (Tensor0SNabla.tensor0SCovariantDerivative I M p (LeviCivita (I := I) g₀)).toFun
-            (fun y : M =>
-              (show Tensor0SBundle.Tensor0SSpace (p + 2) I y →L[ℝ]
-                  Tensor0SBundle.Tensor0SSpace p I y from
-                (cometricDoubleTraceField (I := I) g₀ p).toSection y) (w y)) x v
-          = (Tensor0SNabla.tensor0SCovariantDerivative I M p (LeviCivita (I := I) g₀)).toFun
-              (fun y : M => Q y) x v := by rw [hcongr]
-        _ = ((Tensor0SNabla.tensor0SCovariantDerivative I M p
-              (LeviCivita (I := I) g₀)).toFun
-              (fun y : M => ∑ i : Fin (Module.finrank ℝ E), ti i y) x) v := by
-            rw [show (fun y : M => Q y) =
-                (fun y : M => ∑ i : Fin (Module.finrank ℝ E), ti i y) from funext hQ_coe]
-        _ = ((∑ i : Fin (Module.finrank ℝ E),
-              (Tensor0SNabla.tensor0SCovariantDerivative I M p
-                (LeviCivita (I := I) g₀)).toFun (fun y : M => ti i y) x) v) := by
-            rw [tensor0SCovDeriv_finset_sum (I := I) g₀ p Finset.univ ti x]
-        _ = (∑ i : Fin (Module.finrank ℝ E),
-              (Tensor0SNabla.tensor0SCovariantDerivative I M p
-                (LeviCivita (I := I) g₀)).toFun (fun y : M => ti i y) x v) := by
-            rw [sum_apply]
-        _ = (∑ i : Fin (Module.finrank ℝ E),
-              (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) p x
-                  (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (p + 1) x
-                    ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
-                      (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v)
-                    (smoothOrthoFrame (I := I) g₀ x i x))
-                  (smoothOrthoFrame (I := I) g₀ x i x)
-                + Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) p x
-                    (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (p + 1) x (w x)
-                      ((LeviCivita (I := I) g₀).toFun
-                        (smoothOrthoFrame (I := I) g₀ x i) x v))
-                    (smoothOrthoFrame (I := I) g₀ x i x)
-                + Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) p x
-                    (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (p + 1) x (w x)
-                      (smoothOrthoFrame (I := I) g₀ x i x))
-                    ((LeviCivita (I := I) g₀).toFun
-                      (smoothOrthoFrame (I := I) g₀ x i) x v))) := by
-            refine Finset.sum_congr rfl fun i _ => ?_
-            exact covDeriv_doubleInsert_leibniz (I := I) g₀ p (fun y : M => w y) w.contMDiff x i v
-        _ = (∑ i : Fin (Module.finrank ℝ E),
-              Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) p x
-                (Tensor0SBundle.tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (p + 1) x
-                  ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
-                    (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v)
-                  (smoothOrthoFrame (I := I) g₀ x i x))
-                (smoothOrthoFrame (I := I) g₀ x i x)) := by
-            rw [Finset.sum_add_distrib, Finset.sum_add_distrib, add_assoc,
-              orthoFrame_corrections_sum_eq_zero (I := I) g₀ p x v (w x), add_zero]
-        _ = (show Tensor0SBundle.Tensor0SSpace (p + 2) I x →L[ℝ]
-                Tensor0SBundle.Tensor0SSpace p I x from
-              (cometricDoubleTraceField (I := I) g₀ p).toSection x)
-              ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
-                (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v) :=
-            (cometricDoubleTraceFib_eq_orthoFrame_diag (I := I) g₀ p x
-              (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-              ((Tensor0SNabla.tensor0SCovariantDerivative I M (p + 2)
-                (LeviCivita (I := I) g₀)).toFun (fun y : M => w y) x v)).symm
-    exact hfinal
+    exact covDeriv_cometricDoubleTrace_apply (I := I) g₀ p (fun y : M => w y) w.contMDiff x v
   apply Integral.L2.SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x

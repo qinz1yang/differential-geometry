@@ -677,17 +677,34 @@ theorem exists_cross_glue_of_isPLHomeomorphOn_disjoint_boundary_arcs_with_source
                 EqOn f₂ (g ∘ f₁) (P ∩ Q) ∧
                 (a' : EuclideanSpace ℝ (Fin 2)) = a ∧
                 (b' : EuclideanSpace ℝ (Fin 2)) = b := by
-  obtain ⟨H, P, Q, f₁, f₂, hP, hQ, -, hHdomain, -, -, -, hf₁, hf₂, hf₂f₁,
-    hf₁seam, hf₂seam, hH₁, hH₂, pH, qH, R₀, T₀, hcutP, hcutQ, hR₀, -, hfrontH,
-    hf₁pH, hf₁qH, hf₂pH, hf₂qH⟩ :=
+  obtain ⟨H, P, Q, f₁, f₂, hglueH⟩ :=
     D₁.exists_glue_of_isPLHomeomorphOn_boundary_arc D₂ hA hcut₁.fst hcut₁.fst_subset hg
       hCfront₂ hcompat₁₂
+  have hP := hglueH.1
+  have hQ := hglueH.2.1
+  have hHdomain := hglueH.2.2.2.1
+  have hf₁ := hglueH.2.2.2.2.2.2.2.1
+  have hf₂ := hglueH.2.2.2.2.2.2.2.2.1
+  have hf₂f₁ := hglueH.2.2.2.2.2.2.2.2.2.1
+  have hf₁seam := hglueH.2.2.2.2.2.2.2.2.2.2.1
+  have hf₂seam := hglueH.2.2.2.2.2.2.2.2.2.2.2.1
+  have hH₁ := hglueH.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hH₂ := hglueH.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨pH, qH, R₀, T₀, hboundaryH⟩ := hglueH.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hcutP := hboundaryH.1
+  have hcutQ := hboundaryH.2.1
+  have hR₀ := hboundaryH.2.2.1
+  have hfrontH := hboundaryH.2.2.2.2.1
+  have hf₁pH := hboundaryH.2.2.2.2.2.1
+  have hf₁qH := hboundaryH.2.2.2.2.2.2.1
+  have hf₂pH := hboundaryH.2.2.2.2.2.2.2.1
+  have hf₂qH := hboundaryH.2.2.2.2.2.2.2.2
   let j := Function.invFunOn f₂ Q
   let A' := j '' A
   have hAD₂ : A ⊆ D₂.domain :=
     hAfront₂.trans D₂.isPLBall_domain.isPolyhedron.isClosed.frontier_subset
-  have hjA : IsPLHomeomorphOn j A A' := by
-    simpa only [j, A'] using hf₂.symm.restrict hA.isPolyhedron hAD₂
+  have hjA : IsPLHomeomorphOn j A A' :=
+    hf₂.symm.restrict hA.isPolyhedron hAD₂
   have hA' : IsPLBall 1 A' := hA.of_isPLHomeomorphOn hjA
   have hA'arc : Schoenflies.IsArcBetween A' (j a₀) (j a₁) := by
     obtain ⟨α, hαc, hαi, hαimage, hα0, hα1⟩ := hcut₁.fst
@@ -747,11 +764,28 @@ theorem exists_cross_glue_of_isPLHomeomorphOn_disjoint_boundary_arcs_with_source
       H x = D₂ (f₂ x) := hH₂ (hA'Q hx)
       _ = D₃ (g (f₂ x)) := hcompat₂₃ (hf₂A'.bijOn.mapsTo hx)
       _ = (D₃ ∘ (g ∘ f₂)) x := rfl
-  obtain ⟨G, P', Q', h, f₃, hP', hQ', -, hGdomain, -, -, -, hh, hf₃, -,
-    hhseam, hf₃seam, hGH, hG₃, a, b, R', T', hcutP', hcutQ', hR', hT',
-    hfrontG, hha, hhb, hf₃a, hf₃b⟩ :=
+  obtain ⟨G, P', Q', h, f₃, hglueG⟩ :=
     H.exists_glue_of_isPLHomeomorphOn_boundary_arc D₃ hA' hA'arc hA'frontH hk
       hcut₃.fst_subset hcompatH₃
+  have hP' := hglueG.1
+  have hQ' := hglueG.2.1
+  have hGdomain := hglueG.2.2.2.1
+  have hh := hglueG.2.2.2.2.2.2.2.1
+  have hf₃ := hglueG.2.2.2.2.2.2.2.2.1
+  have hhseam := hglueG.2.2.2.2.2.2.2.2.2.2.1
+  have hf₃seam := hglueG.2.2.2.2.2.2.2.2.2.2.2.1
+  have hGH := hglueG.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hG₃ := hglueG.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  obtain ⟨a, b, R', T', hboundaryG⟩ := hglueG.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hcutP' := hboundaryG.1
+  have hcutQ' := hboundaryG.2.1
+  have hR' := hboundaryG.2.2.1
+  have hT' := hboundaryG.2.2.2.1
+  have hfrontG := hboundaryG.2.2.2.2.1
+  have hha := hboundaryG.2.2.2.2.2.1
+  have hhb := hboundaryG.2.2.2.2.2.2.1
+  have hf₃a := hboundaryG.2.2.2.2.2.2.2.1
+  have hf₃b := hboundaryG.2.2.2.2.2.2.2.2
   have hCU₂ : C ⊆ D₂.domain := by
     rw [← hinter₂₃]
     exact inter_subset_left
@@ -803,9 +837,9 @@ theorem exists_cross_glue_of_isPLHomeomorphOn_disjoint_boundary_arcs_with_source
     apply Subset.antisymm
     · rintro x ⟨hxR, hxT⟩
       exact hcutP.inter_eq.subset ⟨⟨hR₀P hxR, hT₀Q hxT⟩, hxR⟩
-    · rintro x (rfl | rfl)
-      · exact ⟨hcutP.snd.left_mem, hcutQ.snd.left_mem⟩
-      · exact ⟨hcutP.snd.right_mem, hcutQ.snd.right_mem⟩
+    · exact Set.pair_subset_iff.mpr
+        ⟨⟨hcutP.snd.left_mem, hcutQ.snd.left_mem⟩,
+          ⟨hcutP.snd.right_mem, hcutQ.snd.right_mem⟩⟩
   have hR₀SH : R₀ ⊆ SH := by
     have hsub : R₀ \ {pH, qH} ⊆ SH := by
       intro x hx
@@ -874,14 +908,16 @@ theorem exists_cross_glue_of_isPLHomeomorphOn_disjoint_boundary_arcs_with_source
       H '' R₀ = (D₁ ∘ f₁) '' R₀ := Set.image_congr (hH₁.mono hR₀P)
       _ = D₁ '' (f₁ '' R₀) := image_comp D₁ f₁ R₀
       _ = D₁ '' (D₁.domain ∩ frontier D.domain) := congrArg (D₁ '' ·) hR₀image
-      _ = D '' (D₁.domain ∩ frontier D.domain) := by rw [hfun₁]
+      _ = D '' (D₁.domain ∩ frontier D.domain) :=
+        congrArg (fun f => f '' (D₁.domain ∩ frontier D.domain)) hfun₁
   have hHmid : H '' (SH ∩ T₀) = D '' (D₂.domain ∩ frontier D.domain) := by
     calc
       H '' (SH ∩ T₀) = (D₂ ∘ f₂) '' (SH ∩ T₀) :=
         Set.image_congr (hH₂.mono fun x hx => hT₀Q hx.2)
       _ = D₂ '' (f₂ '' (SH ∩ T₀)) := image_comp D₂ f₂ _
       _ = D₂ '' (D₂.domain ∩ frontier D.domain) := congrArg (D₂ '' ·) hSHT₀image
-      _ = D '' (D₂.domain ∩ frontier D.domain) := by rw [hfun₂]
+      _ = D '' (D₂.domain ∩ frontier D.domain) :=
+        congrArg (fun f => f '' (D₂.domain ∩ frontier D.domain)) hfun₂
   have hSHsplit : SH = R₀ ∪ SH ∩ T₀ := by
     apply Subset.antisymm
     · intro x hx
@@ -907,7 +943,8 @@ theorem exists_cross_glue_of_isPLHomeomorphOn_disjoint_boundary_arcs_with_source
       G '' T' = (D₃ ∘ f₃) '' T' := Set.image_congr (hG₃.mono hT'Q')
       _ = D₃ '' (f₃ '' T') := image_comp D₃ f₃ T'
       _ = D₃ '' (D₃.domain ∩ frontier D.domain) := congrArg (D₃ '' ·) hT'image
-      _ = D '' (D₃.domain ∩ frontier D.domain) := by rw [hfun₃]
+      _ = D '' (D₃.domain ∩ frontier D.domain) :=
+        congrArg (fun f => f '' (D₃.domain ∩ frontier D.domain)) hfun₃
   have hRT : R' ∩ T' = {a, b} := by
     apply Subset.antisymm
     · rintro x ⟨hxR, hxT⟩
@@ -916,40 +953,29 @@ theorem exists_cross_glue_of_isPLHomeomorphOn_disjoint_boundary_arcs_with_source
       have hxQ : x ∈ Q' :=
         hQ'.isPolyhedron.isClosed.frontier_subset (hcutQ'.snd_subset hxT)
       exact hcutP'.inter_eq.subset ⟨⟨hxP, hxQ⟩, hxR⟩
-    · rintro x (rfl | rfl)
-      · exact ⟨hcutP'.snd.left_mem, hcutQ'.snd.left_mem⟩
-      · exact ⟨hcutP'.snd.right_mem, hcutQ'.snd.right_mem⟩
-  obtain ⟨a', b', ρ, κ, e, hρrange, hκrange, he, hρinj, hκinj, ha'val, hb'val⟩ :=
+    · exact Set.pair_subset_iff.mpr
+        ⟨⟨hcutP'.snd.left_mem, hcutQ'.snd.left_mem⟩,
+          ⟨hcutP'.snd.right_mem, hcutQ'.snd.right_mem⟩⟩
+  obtain ⟨a', b', ρ, κ, e, hpaths⟩ :=
     exists_boundaryParam_paths_of_isCutPair_union_with_endpoints
       hcutP'.snd hcutQ'.snd hRT hfrontG
+  have hρrange := hpaths.1
+  have hκrange := hpaths.2.1
+  have he := hpaths.2.2.1
+  have hρinj := hpaths.2.2.2.1
+  have hκinj := hpaths.2.2.2.2.1
+  have ha'val := hpaths.2.2.2.2.2.1
+  have hb'val := hpaths.2.2.2.2.2.2
   let σ : Path (G.boundary a') (G.boundary b') := ρ.map G.boundary.continuous
   let ω : Path (G.boundary b') (G.boundary a') := κ.map G.boundary.continuous
   have hσrange : Set.range σ = G '' R' := by
-    ext z
-    constructor
-    · rintro ⟨t, rfl⟩
-      refine ⟨ρ t, ?_, rfl⟩
-      rw [← hρrange]
-      exact ⟨t, rfl⟩
-    · rintro ⟨w, hwR, rfl⟩
-      rw [← hρrange] at hwR
-      obtain ⟨t, htw⟩ := hwR
-      refine ⟨t, ?_⟩
-      change G (ρ t) = G w
-      exact congrArg G htw
+    change Set.range (G ∘ fun t => ((ρ t : frontier G.domain) :
+      EuclideanSpace ℝ (Fin 2))) = G '' R'
+    rw [Set.range_comp, hρrange]
   have hωrange : Set.range ω = G '' T' := by
-    ext z
-    constructor
-    · rintro ⟨t, rfl⟩
-      refine ⟨κ t, ?_, rfl⟩
-      rw [← hκrange]
-      exact ⟨t, rfl⟩
-    · rintro ⟨w, hwT, rfl⟩
-      rw [← hκrange] at hwT
-      obtain ⟨t, htw⟩ := hwT
-      refine ⟨t, ?_⟩
-      change G (κ t) = G w
-      exact congrArg G htw
+    change Set.range (G ∘ fun t => ((κ t : frontier G.domain) :
+      EuclideanSpace ℝ (Fin 2))) = G '' T'
+    rw [Set.range_comp, hκrange]
   have hboundaryParam : ∀ θ, G (e θ) = pathToCircle (σ.trans ω) θ := by
     intro θ
     rw [he θ]
@@ -957,14 +983,18 @@ theorem exists_cross_glue_of_isPLHomeomorphOn_disjoint_boundary_arcs_with_source
     simp only [pathToCircle_coe]
     change ((ρ.trans κ).map G.boundary.continuous) t = (σ.trans ω) t
     rw [Path.map_trans]
-  exact ⟨H, G, P, Q, P', Q', f₁, f₂, h, f₃, A', hP, hQ, hHdomain,
-    hf₁, hf₂, hf₁seam, hf₂seam, hH₁, hH₂, rfl, hA', hA'seam, hA'frontH, hk,
-    hP', hQ', hGdomain, hh, hf₃, hhseam, hf₃seam, hGH, hG₃,
-    a, b, R', T', hcutP', hcutQ', hR', hT', hfrontG, hha, hhb, hf₃aeq, hf₃beq,
-    G.boundary a', G.boundary b', σ, ω, e, hσrange, hωrange, hboundaryParam,
-    hGR'image, hGT'image, a', b', ρ, κ, hρinj, hκinj, hρrange, hκrange, he,
-    R₀, T₀, SH, pH, qH, hcutP, hcutQ, hcutH, hR₀SH, hSHsplit, hR'image,
-    hR₀image, hSHT₀image, hT'image, hf₁pH, hf₁qH, hf₂pH, hf₂qH, hf₂f₁, ha'val, hb'val⟩
+  refine ⟨H, G, P, Q, P', Q', f₁, f₂, h, f₃, A', ?_⟩
+  refine ⟨hP, hQ, hHdomain, hf₁, hf₂, hf₁seam, hf₂seam, hH₁, hH₂, rfl,
+    hA', hA'seam, hA'frontH, hk, ?_⟩
+  refine ⟨hP', hQ', hGdomain, hh, hf₃, hhseam, hf₃seam, hGH, hG₃, ?_⟩
+  refine ⟨a, b, R', T', hcutP', hcutQ', hR', hT', hfrontG,
+    hha, hhb, hf₃aeq, hf₃beq, ?_⟩
+  refine ⟨G.boundary a', G.boundary b', σ, ω, e, hσrange, hωrange,
+    hboundaryParam, hGR'image, hGT'image, ?_⟩
+  refine ⟨a', b', ρ, κ, hρinj, hκinj, hρrange, hκrange, he, ?_⟩
+  refine ⟨R₀, T₀, SH, pH, qH, hcutP, hcutQ, hcutH, hR₀SH, hSHsplit,
+    hR'image, hR₀image, hSHT₀image, hT'image, ?_⟩
+  exact ⟨hf₁pH, hf₁qH, hf₂pH, hf₂qH, hf₂f₁, ha'val, hb'val⟩
 
 theorem exists_cross_glue_of_isPLHomeomorphOn_disjoint_boundary_arcs
     {M : Type u} [TopologicalSpace M]

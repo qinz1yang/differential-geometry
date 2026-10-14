@@ -4384,7 +4384,6 @@ theorem hamilton_harnack_block_exact_evolution_of_tensor_test_jet
                 (hamiltonTestJetDU clock Ric
                   (fun i j => if i = j then (1 : Real) else 0) Wc)
                 (fun a => (1 / clock.elapsed) * Wc a) Uc Wc := by
-          unfold hamiltonBlockRawProduct
           simp_rw [hKcomp, hPcomp, ← hMcomponent, hLKcomp, hLPcomp,
             hLMcomp, hDKcomp, hDPcomp, hDUcomp, hLWcomp]
         rw [hraw]

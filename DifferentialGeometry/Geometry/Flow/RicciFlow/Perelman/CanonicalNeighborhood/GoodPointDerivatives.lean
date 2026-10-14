@@ -637,19 +637,20 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     rwa [hinv4] at h
   have h4Q : 0 < 4 / Q := by positivity
   have hlow : (0 : ℝ) ≤ t - 4 / Q :=
-    (hwin ⟨le_rfl, by linarith⟩).1
-  have htT : t < T := (hwin ⟨by linarith, le_rfl⟩).2
+    (hwin ⟨le_rfl, by linarith only [h4Q]⟩).1
+  have htT : t < T := (hwin ⟨by linarith only [h4Q], le_rfl⟩).2
   have hQt : (4 : ℝ) ≤ Q * t := by
-    have h : 4 / Q ≤ t := by linarith
+    have h : 4 / Q ≤ t := by linarith only [hlow]
     calc (4 : ℝ) = Q * (4 / Q) := by field_simp
-      _ ≤ Q * t := by nlinarith
+      _ ≤ Q * t := mul_le_mul_of_nonneg_left h hQpos.le
   set tau := t - 2 / Q with htaudef
   have h2Q : 0 < 2 / Q := by positivity
   have h24 : 2 / Q ≤ 4 / Q := by
     have hsum : (2 : ℝ) / Q + 2 / Q = 4 / Q := by ring
-    linarith
+    linarith only [hsum, h2Q]
   have htau_mem : tau ∈ (RealTimeInterval.closedOpen 0 T hT).carrier := by
-    refine hwin ⟨by rw [htaudef]; linarith, by rw [htaudef]; linarith⟩
+    refine hwin ⟨by rw [htaudef]; linarith only [h24],
+      by rw [htaudef]; linarith only [h2Q]⟩
   set P := parabolicSolution (I := I) S tau Q hQpos htau_mem with hPdef
   have hPsol : IsSolutionOn (I := I) P := parabolicSolution_isSolutionOn (I := I) S hS tau Q hQpos htau_mem
   set alpha := -(Q * tau) with halphadef
@@ -657,13 +658,13 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
   have halpha : alpha < 0 := by
     have hqt : Q * tau = Q * t - 2 := by rw [htaudef]; field_simp
     rw [halphadef, hqt]
-    linarith
+    linarith only [hQt]
   have homega : (2 : ℝ) < omega := by
     have h1 : Q * (T - tau) = Q * (T - t) + 2 := by rw [htaudef]; field_simp; ring
-    have h2 : 0 < Q * (T - t) := by nlinarith
+    have h2 : 0 < Q * (T - t) := mul_pos hQpos (sub_pos.mpr htT)
     rw [homegadef, h1]
-    linarith
-  have hao : alpha < omega := by linarith
+    linarith only [h2]
+  have hao : alpha < omega := by linarith only [halpha, homega]
   have hcarrier : (parabolicInterval (RealTimeInterval.closedOpen 0 T hT) tau Q htau_mem).carrier =
       (RealTimeInterval.closedOpen alpha omega hao).carrier := by
     rw [parabolicInterval_closedOpen_carrier hT hQpos htau_mem]
@@ -733,7 +734,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       rw [hzero, hmetric s]
     rw [hconv]
     exact witnessSourceCurvature (I := I) hK0 W hmodelball
-      ⟨by linarith [hs.1], by linarith [hs.2]⟩ hyimg
+      ⟨by linarith only [hs.1], by linarith only [hs.2]⟩ hyimg
   have hxdist : DifferentialGeometry.riemannianEDistOf (I := I) (S'.base.metric 0) x x ≤
       ENNReal.ofReal (Real.sqrt K0 / (2 * Real.sqrt K0)) := by
     rw [riemannianEDistOf_self]
@@ -778,7 +779,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       have h2 : (2 : ℝ) ^ (1 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x =
           2 * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x := by norm_num
       rw [h2] at h
-      linarith
+      linarith only [h, hnn]
     rw [hjet 1]
     have hQ3 : (0 : ℝ) ≤ Q ^ (2 + 1) := by positivity
     calc Q ^ (2 + 1) * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x
@@ -795,7 +796,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       have h2 : (2 : ℝ) ^ (2 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x =
           4 * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x := by norm_num
       rw [h2] at h
-      linarith
+      linarith only [h, hnn]
     rw [hjet 2]
     have hQ4 : (0 : ℝ) ≤ Q ^ (2 + 2) := by positivity
     calc Q ^ (2 + 2) * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x
@@ -812,19 +813,18 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
         have h3 : Q ^ 3 = Q ^ 2 * Q := by ring
         rw [h3, Real.sqrt_mul (by positivity), Real.sqrt_sq hQpos.le]
-      linarith [h1, h2]
+      rw [h2] at h1
+      exact h1
     have hnn : 0 ≤ Real.sqrt ((S.base.metric t).inner x v v) := Real.sqrt_nonneg _
     have hCle : (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * K0) ≤
         2 * goodPointConst (Module.finrank ℝ E) clap C1 C2 K := by
-      have h := le_max_left ((Module.finrank ℝ E : ℝ) ^ 2 * (C1 * sourceCurvatureBound
-        (Module.finrank ℝ E) K))
-        (clap * (C2 * sourceCurvatureBound (Module.finrank ℝ E) K) +
-          2 * (Module.finrank ℝ E : ℝ) ^ 4 * sourceCurvatureBound (Module.finrank ℝ E) K ^ 2)
+      have h : (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * K0) ≤
+          goodPointConst (Module.finrank ℝ E) clap C1 C2 K := by
+        rw [hK0def]
+        exact le_max_left _ _
       have hpos : 0 ≤ goodPointConst (Module.finrank ℝ E) clap C1 C2 K :=
         goodPointConst_nonneg hclap hC10 hC20 hK0
-      unfold goodPointConst at hpos ⊢
-      rw [← hK0def] at h
-      linarith
+      linarith only [h, hpos]
     calc |scalarDifferential (I := I) S t x v|
         ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
             Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 t x) *
@@ -847,7 +847,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
           exact hmul
   · have hreg : t ∈ (RealTimeInterval.closedOpen 0 T hT).regular := by
       refine ⟨?_, htT⟩
-      linarith
+      linarith only [hlow, h4Q]
     have hevol := scalar_curvature_evolution (I := I) S hS ⟨t, hreg⟩ x
     have hnhds : (RealTimeInterval.closedOpen 0 T hT).carrier ∈ nhds t :=
       (RealTimeInterval.closedOpen 0 T hT).regular_mem_nhds hreg
@@ -869,16 +869,12 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)]
         have h3 : Q ^ 4 = (Q ^ 2) ^ 2 := by ring
         rw [h3, Real.sqrt_sq (by positivity)]
-      linarith [h1, h2]
+      rw [h2] at h1
+      exact h1
     have hCle2 : clap * (C2 * K0) + 2 * (Module.finrank ℝ E : ℝ) ^ 4 * K0 ^ 2 ≤
         goodPointConst (Module.finrank ℝ E) clap C1 C2 K := by
-      have h := le_max_right ((Module.finrank ℝ E : ℝ) ^ 2 * (C1 * sourceCurvatureBound
-        (Module.finrank ℝ E) K))
-        (clap * (C2 * sourceCurvatureBound (Module.finrank ℝ E) K) +
-          2 * (Module.finrank ℝ E : ℝ) ^ 4 * sourceCurvatureBound (Module.finrank ℝ E) K ^ 2)
-      unfold goodPointConst
-      rw [← hK0def] at h
-      linarith
+      rw [hK0def]
+      exact le_max_right _ _
     have hQ2 : (0 : ℝ) ≤ Q ^ 2 := by positivity
     have hfr4 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 4 := by positivity
     rw [hderiv]
@@ -896,13 +892,13 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
             normSq0S_nonneg (I := I) _ _ _ _
           have hb2 : |2 * normSq0S (I := I) (S.family.metric t) x 2 (S.ricci t x)| ≤
               2 * ((Module.finrank ℝ E : ℝ) ^ 4 * (Q ^ 2 * K0 ^ 2)) := by
-            rw [abs_of_nonneg (by linarith)]
+            rw [abs_of_nonneg (mul_nonneg (by norm_num) hric0)]
             have h3 : (Module.finrank ℝ E : ℝ) ^ 4 *
                 nablaKRm04NormSqIntrinsic (I := I) S 0 t x ≤
                 (Module.finrank ℝ E : ℝ) ^ 4 * (Q ^ 2 * K0 ^ 2) :=
               mul_le_mul_of_nonneg_left hjet0 hfr4
-            linarith
-          linarith
+            exact mul_le_mul_of_nonneg_left (hric.trans h3) (by norm_num)
+          exact add_le_add hb1 hb2
       _ ≤ goodPointConst (Module.finrank ℝ E) clap C1 C2 K * Q ^ 2 := by
           have e : clap * (Q ^ 2 * (C2 * K0)) +
               2 * ((Module.finrank ℝ E : ℝ) ^ 4 * (Q ^ 2 * K0 ^ 2)) =

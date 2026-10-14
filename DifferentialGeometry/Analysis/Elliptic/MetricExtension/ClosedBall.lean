@@ -107,6 +107,21 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+private theorem bilinear_sum_matrix_congruence
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {n q : ℕ}
+    (B : V →L[ℝ] V →L[ℝ] ℝ) (v : Fin n → V)
+    (C : Matrix (Fin n) (Fin q) ℝ) (i j : Fin q) :
+    B (∑ k, C k i • v k) (∑ l, C l j • v l) =
+      (C.transpose * Matrix.of (fun k l => B (v k) (v l)) * C) i j := by
+  simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul]
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply,
+    Finset.sum_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k _
+  apply Finset.sum_congr rfl
+  intro l _
+  ring
+
 theorem gramOnEuclid_closedCell_chart_pullback
     (g : SmoothRiemannianMetric I M) (α : M) (e : EuN ≃ᴬ[ℝ] E)
     (he : ∀ x : ClosedCell (m + 1), e x.val ∈ interior (extChartAt I α).target)
@@ -145,9 +160,19 @@ theorem gramOnEuclid_closedCell_chart_pullback
     change e.toAffineEquiv.linear (chartModelBasis EuN r) = ∑ k, C k r • chartModelBasis E k
     simpa only [C, LinearMap.toMatrix_apply, LinearEquiv.coe_coe] using
       ((chartModelBasis E).sum_repr (e.toAffineEquiv.linear (chartModelBasis EuN r))).symm
-  unfold gramOnEuclid
-  rw [ContinuousLinearEquiv.symm_apply_apply, chartGramMatrix_apply,
-    SmoothRiemannianMetric.pullback_inner]
+  have hpullvec (r : Fin (Module.finrank ℝ EuN)) :
+      mfderiv (𝓡∂ (m + 1)) I
+        (fun z : ClosedCell (m + 1) => (extChartAt I α).symm (e z.val)) x
+          (chartBasisVecFiber (I := 𝓡∂ (m + 1)) β r x) =
+        ∑ k, C k r • chartBasisVecFiber (I := I) α k ((extChartAt I α).symm (e x.val)) := by
+    rw [mfderiv_extChartAt_symm_comp_affine_closedCell_of_norm_lt_one α e (he x) hx,
+      chartBasisVecFiber_closedCell_of_norm_lt_one hβ hx]
+    change mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm (e x.val)
+      (e.toContinuousAffineMap.contLinear (chartModelBasis EuN r)) = _
+    exact hvec r
+  conv_lhs =>
+    rw [gramOnEuclid, ContinuousLinearEquiv.symm_apply_apply, chartGramMatrix_apply,
+      SmoothRiemannianMetric.pullback_inner]
   change g.inner ((extChartAt I α).symm (e x.val))
     (mfderiv (𝓡∂ (m + 1)) I
       (fun z : ClosedCell (m + 1) => (extChartAt I α).symm (e z.val)) x
@@ -155,24 +180,12 @@ theorem gramOnEuclid_closedCell_chart_pullback
     (mfderiv (𝓡∂ (m + 1)) I
       (fun z : ClosedCell (m + 1) => (extChartAt I α).symm (e z.val)) x
         (chartBasisVecFiber (I := 𝓡∂ (m + 1)) β j x)) = _
-  rw [mfderiv_extChartAt_symm_comp_affine_closedCell_of_norm_lt_one α e (he x) hx,
-    chartBasisVecFiber_closedCell_of_norm_lt_one hβ hx,
-    chartBasisVecFiber_closedCell_of_norm_lt_one hβ hx]
-  change g.inner ((extChartAt I α).symm (e x.val))
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm (e x.val)
-      (e.toContinuousAffineMap.contLinear (chartModelBasis EuN i)))
-    (mfderiv 𝓘(ℝ, E) I (extChartAt I α).symm (e x.val)
-      (e.toContinuousAffineMap.contLinear (chartModelBasis EuN j))) = _
-  rw [hvec i, hvec j]
-  simp only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul]
-  rw [hxval]
-  simp only [ContinuousLinearEquiv.symm_apply_apply, Matrix.mul_apply, Matrix.transpose_apply,
-    Matrix.of_apply, chartGramMatrix_apply, Finset.sum_mul, Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro k _
-  apply Finset.sum_congr rfl
-  intro l _
-  ring
+  rw [hpullvec i, hpullvec j]
+  rw [bilinear_sum_matrix_congruence
+    (g.inner ((extChartAt I α).symm (e x.val)))
+    (fun k => chartBasisVecFiber (I := I) α k ((extChartAt I α).symm (e x.val))) C i j,
+    hxval]
+  simp only [gramOnEuclid, ContinuousLinearEquiv.symm_apply_apply, chartGramMatrix_apply]
 
 theorem densityOnEuclid_closedCell_chart_pullback
     (g : SmoothRiemannianMetric I M) (α : M) (e : EuN ≃ᴬ[ℝ] E)

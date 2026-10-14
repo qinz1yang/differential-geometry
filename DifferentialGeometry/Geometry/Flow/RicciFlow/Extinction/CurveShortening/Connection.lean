@@ -1806,59 +1806,22 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
         (chartLeviCivitaGoodSet (I := I) β) ∈ 𝓝 x :=
       hcont.preimage_mem_nhds ((chartLeviCivitaGoodSet_isOpen (I := I) β).mem_nhds hgood_self)
     filter_upwards [hgood_ev] with u hgood_u
-    have hbase_u : c.lift u t ∈ (trivializationAt E (TangentSpace I) β).baseSet :=
-      chartLeviCivitaGoodSet_mem_baseSet (I := I) hgood_u
-    have hsrc_u : c.lift u t ∈ (chartAt H β).source :=
-      chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hgood_u
     have hVtot_u : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E))
         (fun r : ℝ => (⟨c.lift u r, V u r⟩ : TotalSpace E (TangentSpace I))) J t :=
       (Field.time_slice_contMDiffWithinAt (I := I) c J V hV u t htJ).mdifferentiableWithinAt
         (by norm_num)
     have hγ_u : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I (fun r : ℝ => c.lift u r) J t :=
       (c.time_slice_contMDiffWithinAt (I := I) J hc u t htJ).mdifferentiableWithinAt (by norm_num)
-    have hγc_u : ContinuousWithinAt (fun r : ℝ => c.lift u r) J t :=
-      (c.time_slice_contMDiffWithinAt (I := I) J hc u t htJ).continuousWithinAt
-    have hvel : trivToE (I := I) β (c.lift u t)
-        (mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => c.lift u r) J t
-          ((NormedSpace.fromTangentSpace t).symm 1))
-        = derivWithin (fun r : ℝ => Φ (u, r)) J t := by
-      have h1 : (mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => c.lift u r) J t
-            ((NormedSpace.fromTangentSpace t).symm 1))
-          = ((mfderivWithin 𝓘(ℝ, ℝ) I (fun r : ℝ => c.lift u r) J t : ℝ →L[ℝ] _) 1) :=
-        rfl
-      rw [h1]
-      exact Geometry.Riemannian.MFDerivAlongCurve.chartCoord_mfderivWithin_along_curve_eq_fderivWithin
-        (I := I) (γ := fun r : ℝ => c.lift u r) (J := J) (t₀ := t) (α := β)
-        hγ_u hγc_u (by rw [uniqueMDiffWithinAt_iff_uniqueDiffWithinAt]; exact huniqJt) hsrc_u
-    rw [Dt_eq_derivAlongWithin (I := I) (M := M) B.family.metric c J V u t hγ_u hγc_u
-      (by rw [uniqueMDiffWithinAt_iff_uniqueDiffWithinAt]; exact huniqJt)]
-    rw [CovariantDerivative.derivAlongWithin_coord (I := I) (cov := LeviCivita (B.family.metric t))
-      (e := trivializationAt E (TangentSpace I) β) (γ := fun r : ℝ => c.lift u r)
-      (Z := fun r : ℝ => V u r) (J := J) (t := t) hbase_u hVtot_u]
-    rw [connectionForm_leviCivita_apply_chart (I := I) (M := M) (B.family.metric t) β hgood_u,
-      hvel]
+    exact trivToE_Dt_eq_chart (I := I) (M := M)
+      B.family.metric c V J β u t huniqJt hgood_u hγ_u hVtot_u
   have hA1 : HasDerivWithinAt (fun r : ℝ => deriv (fun y : ℝ => Z (y, r)) x)
-      (deriv (fun u : ℝ => derivWithin (fun r : ℝ => Z (u, r)) J t) x) J t := by
-    have h := hasDerivWithinAt_fderiv_slice_fst_comm (F := Z) (x := x) (t := t) (J := J)
+      (deriv (fun u : ℝ => derivWithin (fun r : ℝ => Z (u, r)) J t) x) J t :=
+    hasDerivWithinAt_fderiv_slice_fst_comm (F := Z) (x := x) (t := t) (J := J)
       huniqJ htJ hcl hZsmooth
-    have hfun : (fun s : ℝ => fderiv ℝ (fun u : ℝ => Z (u, s)) x 1)
-        = fun s : ℝ => deriv (fun u : ℝ => Z (u, s)) x := rfl
-    rw [hfun] at h
-    have hder : (fderiv ℝ (fun u : ℝ => fderivWithin ℝ (fun r : ℝ => Z (u, r)) J t 1) x 1)
-        = deriv (fun u : ℝ => derivWithin (fun r : ℝ => Z (u, r)) J t) x := rfl
-    rw [hder] at h
-    exact h
   have hPc : HasDerivWithinAt (fun r : ℝ => deriv (fun y : ℝ => Φ (y, r)) x)
-      (deriv (fun u : ℝ => derivWithin (fun r : ℝ => Φ (u, r)) J t) x) J t := by
-    have h := hasDerivWithinAt_fderiv_slice_fst_comm (F := Φ) (x := x) (t := t) (J := J)
+      (deriv (fun u : ℝ => derivWithin (fun r : ℝ => Φ (u, r)) J t) x) J t :=
+    hasDerivWithinAt_fderiv_slice_fst_comm (F := Φ) (x := x) (t := t) (J := J)
       huniqJ htJ hcl hΦsmooth
-    have hfun : (fun s : ℝ => fderiv ℝ (fun u : ℝ => Φ (u, s)) x 1)
-        = fun s : ℝ => deriv (fun u : ℝ => Φ (u, s)) x := rfl
-    rw [hfun] at h
-    have hder : (fderiv ℝ (fun u : ℝ => fderivWithin ℝ (fun r : ℝ => Φ (u, r)) J t 1) x 1)
-        = deriv (fun u : ℝ => derivWithin (fun r : ℝ => Φ (u, r)) J t) x := rfl
-    rw [hder] at h
-    exact h
   have hQc : HasDerivWithinAt (fun r : ℝ => Z (x, r))
       (derivWithin (fun r : ℝ => Z (x, r)) J t) J t := by
     have hdiff : DifferentiableWithinAt ℝ (fun r : ℝ => Z (x, r)) J t :=
@@ -2082,13 +2045,33 @@ theorem pullback_commutator {D : RealTimeInterval} {a b s u : ℝ}
     (I := I) (B.family.metric t) β (Uc x) (deriv Sc x) (Yc x)
   have hfd1 := DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.chartChristoffelContraction_fderiv_apply
     (I := I) (B.family.metric t) β (Sc x) hRint' (deriv Sc x) (Yc x) (Uc x)
+  have hScself : Sc x = extChartAt I β β := rfl
+  have hA2short : A2' =
+      chartChristoffelContraction (I := I) (B.family.metric t) β
+        (deriv Uc x) (Yc x) (Sc x)
+      + chartChristoffelContraction (I := I) (B.family.metric t) β
+        (deriv Sc x) (W1 x) (Sc x)
+      + fderiv ℝ (chartChristoffelContraction (I := I) (B.family.metric t) β
+          (deriv Sc x) (Yc x)) (Sc x) (Uc x)
+      + ∑ k : Fin (Module.finrank ℝ E),
+          (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+            (derivWithin (fun r : ℝ => chartChristoffel (I := I) (B.family.metric r) β
+                i j k (Sc x)) J t)
+              * chartCoord (E := E) i (deriv Sc x) * chartCoord (E := E) j (Yc x))
+          • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := hA2'def
+  have hLtshort : trivToE (I := I) β β (c.Dt B.family.metric J (c.Dx B.family.metric V) x t)
+      = (deriv W1 x + A2')
+        + chartChristoffelContraction (I := I) (B.family.metric t) β
+            (Uc x) (deriv Yc x +
+              chartChristoffelContraction (I := I) (B.family.metric t) β
+                (deriv Sc x) (Yc x) (Sc x)) (Sc x) := hLt
   have hkey : trivToE (I := I) β β (c.Dt B.family.metric J (c.Dx B.family.metric V) x t)
       = trivToE (I := I) β β (c.Dx B.family.metric (c.Dt B.family.metric J V) x t)
         + trivToE (I := I) β β (riemannVector B.family t β (c.velocity J x t) (c.X x t) (V x t))
         + trivToE (I := I) β β (connectionVariation B.family J t β (c.X x t) (V x t)) := by
-    rw [hLt, hLx, hRt, hRv, ← hcurv, hA2'def, hW2'def, hfd1]
+    rw [hLtshort, hLx, hRt, hRv, ← hcurv, hA2short, hW2'def, hfd1]
     rw [ChartChristoffel.contraction_add_right, ChartChristoffel.contraction_add_right]
-    simp only [hW1eq, hW2eq, hUceq, hYceq, hSceq, hΦself, chartChristoffelContraction_def,
+    simp only [W2, hScself, chartChristoffelContraction_def,
       Finset.sum_add_distrib, Finset.sum_sub_distrib, add_smul, sub_smul]
     abel_nf
   have hbase_β : β ∈ (trivializationAt E (TangentSpace I) β).baseSet :=

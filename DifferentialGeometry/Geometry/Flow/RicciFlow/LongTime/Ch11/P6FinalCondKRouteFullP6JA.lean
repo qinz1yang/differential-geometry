@@ -313,20 +313,21 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_P6JA :
   refine ⟨epsW, hepsW, fun ε hε hsmall hεW hεX hεN => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW
   refine ⟨C, hC, fun hC1 hC2 hCt => ?_⟩
-  intro Ctime phi hphi K t htl htK G hG D θcap qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF
-    hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hnot hT₀ hRt hanchor0 Kh hKh σ y R hσ
-    hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK C1s C2s Cs Cq Ctr qs qd hqs
-    hqd hwitC hderivKC hbcadC hR hRlim Hs hHs ts hts' ys hys epsG C1G C2G Cg CtG Tn aSeed haT hsT
-    has pT seedTrace L hL hgood hdistC TnE aE haTE hsTE hasE pTE seedE haa hseedC
-    rX hC2G hrX hsmall hclock a₀X ha₀X hpinX hRa qX
-    T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
-    hsel
-  subst hKh
+  intro Ctime phi hphi K t htl htK G hG
   obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl := funext hG
+  intro D θcap qcan T₀ p pF δb records recordsF yG a₀ hHI hcan hδF
+    hqcan hpar hscale hbirthA hθcap hpinch hslab hderG hnot hT₀ hRt hanchor0 Kh hKh
+  subst hKh
+  intro σ y R hσ hyG hRn r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinchK
+    C1s C2s Cs Cq Ctr qs qd hqs hqd hwitC hderivKC hbcadC hR hRlim Hs hHs
   -- E 层（`Hs n` = final 截断 history）的基点对象
   subst hHs
+  intro ts hts'
   obtain rfl := eq_of_heq hts'
+  intro ys hys epsG C1G C2G Cg CtG Tn aSeed haT hsT has pT seedTrace L hL hgood hdistC
+    TnE aE haTE hsTE hasE pTE seedE haa hseedC rX hC2G hrX hsmall hclock a₀X ha₀X hpinX hRa qX
+    T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX hsel
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
       (((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl ((htl n).trans (htK n))
@@ -342,7 +343,8 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_P6JA :
         le_rfl ((htl n).trans (htK n)) le_rfl) ((K n).final_initial ((htl n).trans (htK n)))
       (htl n) (htK n)).toHistory := fun _ => rfl
   -- 1. lateHI kernel 在 E 上给 htraced（E 层 trace-local 前提由 final 桥从 K 层拉回）
-  obtain ⟨ψ, hψ, hall⟩ := kRouteHICond_noJ10_full_P6JA
+  have htraced : ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
+      ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R ψ T := kRouteHICond_noJ10_full_P6JA
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)
@@ -362,11 +364,13 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_P6JA :
       (hsTE := hsTE) (hasE := hasE) hHs' hσ' hysK haa hseedC hdistC)
     hC2G hrX hsmall hclock a₀X ha₀X hpinX hRa qX
     T₀X hT₀X recordsX hOldX hcanX hDmX haccX hmX hsepX hfinX
+  obtain ⟨ψ, hψ, hall⟩ := htraced
   -- 2. htraced 回 K
   have hallK : ∀ T : ℝ, 0 < T → DepthExtendable (fun n => (K n).toHistory) σ y R ψ T :=
     fun T hT => depthExtendable_final_P6M hHs' hσ' hysK (hall T hT)
   -- 3. P6D G2 直接在 K 上
-  have hscalE := scal_of_extendAt_P6D2
+  have hscalE : ∀ n, metricScalarAt ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))
+      (ys n) = R n := scal_of_extendAt_P6D2
     (H := fun n => (K n).prefixAt (Fin.last (K n).eventCount))
     (G := fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
       ((htl n).trans (htK n)) le_rfl)

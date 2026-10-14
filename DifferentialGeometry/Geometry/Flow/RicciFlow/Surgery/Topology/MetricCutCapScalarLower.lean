@@ -487,11 +487,9 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
       fixed.collar_pos
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
   intro M _ _ _ _ _ ι _ precision hδ hδ1 f hf hdisj hs R o hnontrivial t₀ t₁ D ε m
-  let Q := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
+  intro Bidx Q Ret Disc
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel
     finrank_threeSpace_eq_three
-  let Ret := finiteCapRetained transitionEnd_pos hδ f hf hdisj R
-  let Disc := finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
   let : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel
     finrank_threeSpace_eq_three transitionEnd_pos hδ f hf hdisj
   let : IsManifold ThreeModel ∞ Q := finiteCapQuotient_isManifold finrank_threeSpace_eq_three
@@ -502,16 +500,23 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
     hdisj R).1
   let : CompactSpace Disc := (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f
     hf hdisj R).2
-  dsimp only
   intro oQ oRet oDisc E B a hboundary hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec
     d hmap hside w hsmall horder Qmin hscale hOutput
-  have hcap := finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric hδ hδ1 f hf hdisj hs
-    R o hnontrivial
-    oQ oRet oDisc E B a hboundary hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec d
-      hmap hside w Qmin
-    (fun b => hlower (c * precision b.val.1) (d b).precision_pos (hsmall b) (k' b) (horder b)
-      E.terminal.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (d b) D m ε (w b))
-        hscale hOutput
+  have hlowerLocal : ∀ b : Bidx, ∀ x ∈ range (w b).data.capMap,
+      metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) / 2 ≤
+        metricScalarAt (w b).data.outMetric x := fun b =>
+    hlower (c * precision b.val.1) (d b).precision_pos (hsmall b) (k' b) (horder b)
+      (I := ThreeModel) E.terminal.metric
+      ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (d b) D m ε (w b)
+  have hcap : ∀ (b : E.transition.trace.tubes.Boundary) (z : ThreeBall) (q : Ret),
+      E.transition.trace.presentation (E.transition.trace.capping.cap b z) = Sum.inl q →
+        Qmin / 2 ≤ metricScalarAt E.outputMetric q :=
+    finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric
+      (M := M) (ι := ι) (precision := precision) (fixed := fixed)
+      (t₀ := t₀) (t₁ := t₁) (D := D) (ε := ε) (m := m)
+      hδ hδ1 f hf hdisj hs R o hnontrivial oQ oRet oDisc E B a hboundary
+      hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w Qmin
+      hlowerLocal hscale hOutput
   refine ⟨hcap, ?_⟩
   intro hOld q hq
   exact E.exists_regularCrossing_of_scalar_lt hOld (Qmin / 2) (fun b => hcap b.val) q hq

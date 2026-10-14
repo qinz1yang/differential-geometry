@@ -195,14 +195,16 @@ theorem egp06_edge_tag_KC4_BAUGP
               θ := by
   rcases j with ⟨j, hjm⟩
   dsimp only at hji hjl hs hxj hσ hu hdu ⊢
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   have hri := hρ i
   have hrj := hρ j
   have hjc : j ∈ L.edgeB.centres := (Set.Finite.mem_toFinset _).mp hjm
   obtain ⟨sj, hsjdef⟩ : ∃ sj : ℝ, sj = ρ j / ρ i := ⟨_, rfl⟩
   rw [← hsjdef] at hs hu hdu
   have hsj0 : sj ≠ 0 := by rw [hsjdef]; exact (div_pos hrj hri).ne'
-  have hrs : ρ i * sj = ρ j := by rw [hsjdef]; field_simp
+  have hrs : ρ i * sj = ρ j := by
+    rw [hsjdef, mul_comm]
+    exact div_mul_cancel₀ (ρ j) hri.ne'
   have hζd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (L.edgeB.cutoff_BAUGA j) x :=
     (L.edgeB.contMDiff_cutoff_of_margin_BAUGA hΔ0 L.contMDiff_scale.continuous (hmargin j hjc)
       x).mdifferentiableAt (by simp)
@@ -234,7 +236,7 @@ theorem egp06_edge_tag_KC4_BAUGP
     change intervalPlateauProfile (-9) (-8) 8 9 (L.edgeB.coord_BAUGA j y / Δ) *
         descendingIntervalProfile 8 9 (L.edgeB.smoothing y / ρ y / Δ) -
       intervalPlateauProfile (-9) (-8) 8 9 (L.edgeB.coord_BAUGA j y / Δ) ≤ 0
-    nlinarith [h1.1, h1.2, h2.1, h2.2]
+    exact sub_nonpos.mpr (mul_le_of_le_one_right h1.1 h2.2)
   have hdψ := hmax.mvfderiv_eq_zero (I := 𝓘(ℝ, E3)) BoundarylessManifold.isInteriorPoint
   have hW₀ : Differentiable ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) :=
     own_block_bounds_KC3.1.differentiable (by simp)

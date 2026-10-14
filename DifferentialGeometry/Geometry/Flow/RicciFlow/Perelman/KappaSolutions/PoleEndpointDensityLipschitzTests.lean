@@ -1092,23 +1092,11 @@ private theorem poleEndpoint_density_transform_integrable
           S z * (w z.1 * Real.exp (-f z))) * ψ z) ν ∧
       Integrable (fun z => ρ z * (w z.1 * Real.exp (-f z)) *
         deriv (fun t => ψ (t, z.2)) z.1) ν := by
-  dsimp only
+  intro f B ρ S n w ν
   let Ω₀ : Set (ℝ × E) := Ioo a c ×ˢ W
   let Ω : Set (ℝ × E) := Ioo a' c' ×ˢ W
-  let f : ℝ × E → ℝ := fun z => ell ((extChartAt I x).symm z.2, z.1)
-  let B := fun z : ℝ × E => chartGradientBilin (co.gInf (1 - z.1)) x
-    ((extChartAt I x).symm z.2)
-  let ρ := fun z : ℝ × E => chartDensity (co.gInf (1 - z.1)) x
-    ((extChartAt I x).symm z.2)
-  let S := fun z : ℝ × E => metricScalarAt (co.gInf (1 - z.1))
-    ((extChartAt I x).symm z.2)
-  let n : ℝ := Module.finrank ℝ E
-  let w : ℝ → ℝ := fun t => Real.exp (-(n / 2) * Real.log t -
-    (n / 2) * Real.log (4 * Real.pi))
   let u : ℝ × E → ℝ := fun z => w z.1 * Real.exp (-f z)
   let ν₀ : Measure (ℝ × E) := (volume : Measure ℝ).prod (modelHaar (E := E))
-  let ν : Measure (ℝ × E) := (volume.restrict (uIoc a' c')).prod
-    ((modelHaar (E := E)).restrict W)
   have hΩ₀ : IsOpen Ω₀ := isOpen_Ioo.prod hW
   have hΩ : IsOpen Ω := isOpen_Ioo.prod hW
   have hΩΩ₀ : Ω ⊆ Ω₀ := fun _ hz =>

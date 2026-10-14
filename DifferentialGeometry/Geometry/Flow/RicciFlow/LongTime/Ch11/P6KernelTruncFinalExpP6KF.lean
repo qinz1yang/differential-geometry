@@ -808,7 +808,7 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
     filter_upwards [hdistQ D T hD hT, hL.eventually_ge_atTop 0] with n hn hL0
     intro x hx v hav hvs hvT tr
     refine (hn x hx v hav hvs hvT tr).trans (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_))
-    exact div_le_div_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
+    exact div_le_div_of_nonneg_right (by linarith only [hL0]) (Real.sqrt_nonneg _)
   -- slice 环：槽 `hbcadC`（以 kernel 的 slice 专用输入为前提）
   have hbcad := hbcadC hκ hρV hroom hdistσ hκR hclosG hκRF hclosGF
   have hRt := tendsto_scalar_mul_time_of_window_P6LS hσ hRn hRpos hwin
@@ -836,23 +836,20 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
     exact h1.trans (hTnK n)
   have hpreF : ∀ n (i : Fin (K n).eventCount), (K n).time i.succ ≤ tK n := fun n i => by
     have h2 := (K n).time_strictMono.monotone (Fin.le_last i.succ)
-    linarith [htl n, htTK n]
+    exact h2.trans ((htl n).le.trans (htTK n))
   have hq0 (n : ℕ) : 0 < qcan n := by
-    have := hqcan n
-    have : (0 : ℝ) ≤ n := n.cast_nonneg
-    linarith
+    exact (add_pos_of_nonneg_of_pos n.cast_nonneg zero_lt_one).trans_le (hqcan n)
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   have hderG : ∀ n, (G n).DerivativeBoundBefore (2 * Ctime) (2 * qcan n) (t n) :=
     fun n x v hv hR => by
       have hlt : qcan n < (G n).flow.scalar v x := by
-        have := hq0 n
-        linarith
+        linarith only [hq0 n, hR]
       have h := hderF n x v ⟨hv.1, lt_min (hv.2.trans (htK n)) (hv.2.trans_le (htTK n))⟩
         ((hQq n).trans_lt hlt)
       rw [hctime]
       have h0 : 0 ≤ (Ctime : ℝ) * (G n).flow.scalar v x ^ 2 :=
         mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
-      linarith
+      linarith only [h, h0]
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late_P6N (Fin.last (K n).eventCount)
     (recordsK n) (yG n) (hnotK n)
   have hnot' : ∀ n, ¬ ∃ (i : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount)
@@ -914,8 +911,6 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
     (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
   obtain ⟨hwit, hderivK⟩ := hwit_hderiv_of_selection_Cg_P6M3 (fun n => (K n).toHistory) Tn aSeed σ
     haT hsT has pT seedTrace y R L hRpos hL hgood hwin hdist
-  obtain rfl : G = fun n => ((K n).finalSlab ((htl n).trans (htK n))).restrictIncoming le_rfl
-      ((htl n).trans (htK n)) le_rfl := funext hG
   -- E 帧（final 截断 history；J10GEN2A final prefix_full 原式）
   let Hs : ℕ → ObservedHistory.{u} := fun n =>
     (((K n).prefixAt (Fin.last (K n).eventCount)).extendAt ((K n).prefixAt_time_last _)
@@ -959,9 +954,7 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
   have hT₀E : ∀ n, T₀ n ≤ aE n := fun n => (hT₀X n).trans (haa n)
   have hRaE : ∀ n, 1 ≤ R n * aE n := fun n => by
     have h1 : (1 : ℝ) ≤ R n := by
-      have := hRlt n
-      have : (0 : ℝ) ≤ n := n.cast_nonneg
-      linarith
+      exact (le_add_of_nonneg_left n.cast_nonneg).trans (hRlt n).le
     exact one_le_mul_of_one_le_of_one_le h1 ((hRa n).trans (haa n))
   have hsepE : ∀ M : ℝ, ∀ᶠ n in atTop, ∀ (e : Fin (Hs n).eventCount)
       (he : T₀ n ≤ (Hs n).time e.succ) b, (aE n : ℝ) < (Hs n).time e.succ →
@@ -987,7 +980,7 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
   -- hctrl 环：G2a `exists_hctrl_lateHI_final_noJ10_P6JK2`
   obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_noJ10_P6JK2
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
-    hphi htl htK (fun _ => rfl) (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
+    hphi htl htK hG (fun n => (K n).prefixRecords (Fin.last (K n).eventCount)
     (recordsF n)) hHI' hcan hδF' hqcan hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀'
     hRt hanchor0 (fun n => (K n).toHistory) rfl σ y R hσ hyG hRn hRpos hRlim Hs rfl ts HEq.rfl ys
     hys Tn aSeed haT hsT has pT seedTrace L hL hgood ts aE haTE (fun n => le_refl (ts n)) haTE pTE
@@ -995,7 +988,7 @@ theorem hcloseF_rings_core_KFT {ε C : ℝ} (hC : 1 ≤ C)
     recordsX (fun _ _ _ => rfl) hcanX hDmX hacc hmX hsepE hfinE
   have hctrl' := hctrl r₀ hr₀ le_rfl
   -- prefix 环：J10GEN2A `false_of_selection_finalSlab_lateHI_prefix_full_P6JA`
-  exact hB' hC1 hC2 hCt hphi htl htK (fun _ => rfl)
+  exact hB' hC1 hC2 hCt hphi htl htK hG
     (records := fun n => (K n).prefixLateRecords_P6N (Fin.last (K n).eventCount) (recordsK n))
     (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI' hcan hδF' hqcan
     hpar hscale hbirthA' hθcap hpinch hslab hderG hnot' hT₀' hRt hanchor0

@@ -93,42 +93,16 @@ theorem CuspIncompressibility.ConsumerAudit.morrey_regular_collision_elliptic_he
   have hO₁ : O ⊆ e₁.target := hOsub.trans inter_subset_left
   have hO₂ : O ⊆ e₂.target := hOsub.trans inter_subset_right
   with_reducible
-    have hdata := chartLeadingPlaneProjection_two_graphs_height_difference g
+    obtain ⟨hh₁, hh₂, hw, hrecon, _, hA, hbeta, hc, hpde⟩ :=
+      chartLeadingPlaneProjection_two_graphs_height_difference g
       hs hU hconf htension (a := a) (p := p) hchart (b := ξ) N hNN hPN hsplit
       e₁ e₂ he₁s he₂s he₁ he₂ hei₁ hei₂ hOo
       hO₁ hO₂ hsegment
-  let h₁ : ℂ → ℝ := fun y => Q N (X (e₁.symm y) - X a)
-  let h₂ : ℂ → ℝ := fun y => Q N (X (e₂.symm y) - X a)
-  let w : ℂ → ℝ := fun y => h₁ y - h₂ y
-  let dirs : Fin 2 → ℂ := ![1, Complex.I]
-  let duals : Fin 2 → (ℂ →L[ℝ] ℝ) := ![Complex.reCLM, Complex.imCLM]
-  let Jet := ℝ × (ℂ →L[ℝ] ℝ)
-  let J₁ : ℂ → Jet := fun y => (h₁ y, fderiv ℝ h₁ y)
-  let J₂ : ℂ → Jet := fun y => (h₂ y, fderiv ℝ h₂ y)
-  let J : ℂ → ℝ → Jet := fun y t => (1 - t) • J₂ y + t • J₁ y
-  let Y : ℂ → Jet → E := fun y q => X a + lift (y - F a) + q.1 • N
-  let V : (ℂ →L[ℝ] ℝ) → Fin 2 → E := fun l i => lift (dirs i) + l (dirs i) • N
-  let H : ℂ → Jet → Matrix (Fin 2) (Fin 2) ℝ := fun y q i j =>
-    chartGramBilin g p ((extChartAt 𝓘(ℝ, E) p).symm (Y y q)) (V q.2 i) (V q.2 j)
-  let A : ℂ → Jet → Matrix (Fin 2) (Fin 2) ℝ := fun y q =>
-    Analysis.planarConductivity (H y q 0 0) (H y q 1 1) (H y q 0 1)
-  let theta : (ℂ →L[ℝ] ℝ) → E →L[ℝ] ℝ := fun l => Q N - l.comp proj
-  let P : ℂ → Jet → (ℂ →L[ℝ] ℂ →L[ℝ] ℝ) → ℝ := fun y q K =>
-    ∑ i : Fin 2, ∑ j : Fin 2,
-      A y q i j * (K (dirs i) (dirs j) +
-        theta q.2 (chartChristoffelContraction g p (V q.2 i) (V q.2 j) (Y y q)))
-  let R : ℂ → Jet → ℝ := fun y q => P y q (fderiv ℝ (fderiv ℝ h₂) y)
-  let beta : ℂ → Fin 2 → ℝ := fun y i =>
-    ∫ t in (0 : ℝ)..1, fderiv ℝ (R y) (J y t) (0, duals i)
-  let c : ℂ → ℝ := fun y =>
-    ∫ t in (0 : ℝ)..1, fderiv ℝ (R y) (J y t) (1, 0)
-  with_reducible
-    obtain ⟨hh₁, hh₂, hw, hrecon, _, hA, hbeta, hc, hpde⟩ := hdata
   refine ⟨N, e₁, e₂, O, hNN, hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
     hdisj, he₁, he₂, hei₁, hei₂, hOo, haO, hOsub, hh₁, hh₂, hw, ?_,
-    fun y => A y (J₁ y), beta, c, fun i j => (hA i j).1, hbeta, hc, ?_⟩
+    _, _, _, fun i j => (hA i j).1, hbeta, hc, ?_⟩
   · intro y hy
     exact ⟨(hrecon y hy).1.symm, (hrecon y hy).2.1.symm⟩
   · intro y hy
-    obtain ⟨_, _, hpos, _, _, _, _, _, hEq⟩ := hpde y hy
-    exact ⟨hpos, hEq⟩
+    have h := hpde y hy
+    exact ⟨h.2.2.1, h.2.2.2.2.2.2.2.2⟩

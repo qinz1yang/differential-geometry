@@ -284,12 +284,20 @@ private theorem parameterDriftOperator_normalized_compatibility
           (g := g) (r := 0) (s := 0)
             (by norm_num : ((0 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 1)) v) := by
   intro Z
-  have hp := congrArg Z (AddCircle.tensorHsInclusion_parameterDriftOperatorHsPi g a₂ v)
-  refine Eq.trans ?_ hp
-  apply PiLp.ext
-  intro i
-  apply TensorHs.ext
-  rfl
+  have hnormalize (w : PiLp 2 (fun _ : ι => TensorHs g 0 0 ((1 : ℕ) : ℝ))) :
+      (ContinuousLinearMap.piLpMap 2 fun _ : ι => tensorHsInclusion
+        (g := g) (r := 0) (s := 0)
+          (by norm_num : ((0 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ))) w =
+        Z ((ContinuousLinearMap.piLpMap 2 fun _ : ι => tensorHsInclusion
+          (g := g) (r := 0) (s := 0)
+            (by norm_num : (0 : ℝ) ≤ ((1 : ℕ) : ℝ))) w) := by
+    apply PiLp.ext
+    intro i
+    apply TensorHs.ext
+    rfl
+  simp only [ContinuousLinearMap.comp_apply]
+  rw [← AddCircle.tensorHsInclusion_parameterDriftOperatorHsPi g a₂ v]
+  exact hnormalize (AddCircle.parameterDriftOperatorHsPi g a₂ v)
 
 private def lowerCoefficient
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :

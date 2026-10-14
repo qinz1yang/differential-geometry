@@ -63,7 +63,7 @@ private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} (hkapp
   · exact Eventually.of_forall fun t => hB.trans (abs_nonneg _)
   have hBpos : 0 < B := lt_of_not_ge hB
   let d : ℝ := c / Real.sqrt (2 + B)
-  have hd : 0 < d := div_pos hc (Real.sqrt_pos.mpr (by linarith))
+  have hd : 0 < d := div_pos hc (Real.sqrt_pos.mpr (by linarith only [hBpos]))
   have hgap : Tendsto (fun t : Ico 0 rho => rho - (t : ℝ))
       (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) (𝓝 0) := by
     simpa only [sub_self] using ((tendsto_const_nhds (x := rho)).sub
@@ -79,7 +79,7 @@ private theorem abs_scalar_tendsto_atTop_of_escaping_curves {kappa : ℝ} (hkapp
   have hs : ∀ᶠ n in atTop, (0 : ℝ) ∈ Icc (-((X.reindex f hf).depth n / 2)) 0 :=
     Eventually.of_forall fun n => ⟨by
       change -(X.depth (f n) / 2) ≤ 0
-      linarith [X.depth_pos (f n)], le_rfl⟩
+      linarith only [X.depth_pos (f n)], le_rfl⟩
   have hseparation := hsep eps heps hle sigma hsigma Phi hPhi (X.reindex f hf)
     (fun _ => 0) (fun n => γ n t) p (B + 1) hs hA hp
   have hbound : ∀ᶠ n in atTop, ENNReal.ofReal d ≤ ENNReal.ofReal (ell n - t) := by
@@ -193,9 +193,9 @@ private theorem scalar_remaining_length_lower_bound_of_escaping_curves {r : ℝ}
     (fun n => γ n t) p (metricScalarAt L.metric (g t)) (rho - t) (fun n => ell n - t)
     (Eventually.of_forall fun n => ⟨by
       change -(X.depth (f n)) ≤ 0
-      linarith [X.depth_pos (f n)], le_rfl⟩)
+      linarith only [X.depth_pos (f n)], le_rfl⟩)
     hR hscalar hp (hell.sub_const (t : ℝ)) (hdist t)
-  have hRpos : 0 < metricScalarAt L.metric (g t) := by linarith
+  have hRpos : 0 < metricScalarAt L.metric (g t) := by linarith only [hR]
   have hroot : 0 < Real.sqrt (metricScalarAt L.metric (g t)) := Real.sqrt_pos.mpr hRpos
   have hmul := (div_le_iff₀ hroot).mp hbound
   have hsq := pow_le_pow_left₀ hr hmul 2
@@ -275,7 +275,7 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ} (hkappa : 0 <
           (mfderiv I3 I3 (maps.partialDiffeomorph n) x v) ≤ D ^ 2 * L.metric.inner x v v := by
     intro K hK D hD
     obtain ⟨N, hN⟩ := KappaSolutions.exists_pointed_full_ambient_quadratic_control C
-      (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
+      (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v
     have hh := (abs_le.mp ((hN n hn).2 x hx v)).2
@@ -283,7 +283,7 @@ theorem exists_isometric_curve_with_missing_endpoint {kappa : ℝ} (hkappa : 0 <
       (mfderiv I3 I3 (maps.partialDiffeomorph n) x v)
       (mfderiv I3 I3 (maps.partialDiffeomorph n) x v) - L.metric.inner x v v ≤
         (D ^ 2 - 1) * L.metric.inner x v v at hh
-    nlinarith
+    nlinarith only [hh]
   obtain ⟨N, γ, s, hγdata⟩ := exists_geodesic_tail_curves X f hf p hp
     (hgeo eps heps hleGeo sigma hsigma Phi hPhi X)
   let shift : ℕ → ℕ := fun n => N + n

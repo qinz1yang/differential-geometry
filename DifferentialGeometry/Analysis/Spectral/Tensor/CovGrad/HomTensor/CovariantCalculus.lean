@@ -341,81 +341,23 @@ theorem covGrad_homTensorRSApply_eq (g : SmoothRiemannianMetric I M) (r a c : �
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [show ((homTensorRSApply (I := I) (M := M) g r a (c + 1)
-        (fun x : M => homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x)
-        (homTensorRSCovGradField_contMDiff (I := I) (M := M) g r a c Ψ hΨ) W +
-      homTensorRSApply (I := I) (M := M) g r (a + 1) (c + 1)
-        (fun x : M => slotInsertHomTensorRSFib (I := I) (M := M) r a c x (Ψ x))
-        (slotInsertHomTensorRSFib_contMDiff (I := I) (M := M) r a c Ψ hΨ)
-        (covGrad (I := I) (M := M) g r a W)).toSection x) =
-      (homTensorRSApply (I := I) (M := M) g r a (c + 1)
-          (fun x : M => homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x)
-          (homTensorRSCovGradField_contMDiff (I := I) (M := M) g r a c Ψ hΨ) W).toSection x +
-        (homTensorRSApply (I := I) (M := M) g r (a + 1) (c + 1)
-          (fun x : M => slotInsertHomTensorRSFib (I := I) (M := M) r a c x (Ψ x))
-          (slotInsertHomTensorRSFib_contMDiff (I := I) (M := M) r a c Ψ hΨ)
-          (covGrad (I := I) (M := M) g r a W)).toSection x from rfl]
-  apply ContinuousLinearMap.ext
-  intro d
-  rw [add_apply]
-  apply Tensor0SSpace.toModel_injective
-  refine ContinuousMultilinearMap.ext (fun v => ?_)
-  beta_reduce
-  rw [Tensor0SSpace.toModel_add, add_apply]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g r c
-    (homTensorRSApply (I := I) (M := M) g r a c Ψ hΨ W) x
-    d v]
-  have hT1val : Tensor0SSpace.toModel
-        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
-          (homTensorRSApply (I := I) (M := M) g r a (c + 1)
-            (fun y : M => homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ y)
-            (homTensorRSCovGradField_contMDiff (I := I) (M := M) g r a c Ψ hΨ) W).toSection x) d) v
-              =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace c I x from
-          homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x
-            ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
-            (W.toSection x)) d)
-        (Matrix.vecTail v) := by
-    rw [homTensorRSApply_toSection (I := I) (M := M) g r a (c + 1)
-        (fun y : M => homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ y)
-        (homTensorRSCovGradField_contMDiff (I := I) (M := M) g r a c Ψ hΨ) W x]
-    rw [show v = Fin.cons (v 0) (Matrix.vecTail v) from (Fin.cons_self_tail v).symm]
-    rw [homTensorRSCovGradFieldFib_apply_toModel (I := I) (M := M) g r a c Ψ x (W.toSection x) d (v 0)
-      (Matrix.vecTail v)]
-    simp only [Fin.cons_zero, Matrix.vecTail]
-    rw [show (Fin.cons (v 0) (v ∘ Fin.succ) ∘ Fin.succ) = v ∘ Fin.succ from
-      funext (fun j => by simp [Fin.cons_succ])]
-  rw [hT1val]
-  have hT2val : Tensor0SSpace.toModel
-        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
-          (homTensorRSApply (I := I) (M := M) g r (a + 1) (c + 1)
-            (fun y : M => slotInsertHomTensorRSFib (I := I) (M := M) r a c y (Ψ y))
-            (slotInsertHomTensorRSFib_contMDiff (I := I) (M := M) r a c Ψ hΨ)
-            (covGrad (I := I) (M := M) g r a W)).toSection x) d) v =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace c I x from
-          (show TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x from Ψ x)
-            (show TensorRSSpace r a I x from
-              tensorCovDerivAt (I := I) (M := M) g r a W x (v 0))) d)
-        (Matrix.vecTail v) := by
-    rw [homTensorRSApply_toSection (I := I) (M := M) g r (a + 1) (c + 1)
-        (fun y : M => slotInsertHomTensorRSFib (I := I) (M := M) r a c y (Ψ y))
-        (slotInsertHomTensorRSFib_contMDiff (I := I) (M := M) r a c Ψ hΨ)
-        (covGrad (I := I) (M := M) g r a W) x]
-    rw [show v = Fin.cons (v 0) (Matrix.vecTail v) from (Fin.cons_self_tail v).symm]
-    rw [slotInsertHomTensorRSFib_apply_toModel (I := I) (M := M) r a c x (Ψ x)
-      ((covGrad (I := I) (M := M) g r a W).toSection x) d (v 0) (Matrix.vecTail v)]
-    rw [covGradBundleEquiv_symm_covGrad_homTensorRSApply_eq (I := I) (M := M) g r a W x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))]
-    rw [ContinuousLinearEquiv.apply_symm_apply]
-    simp only [Fin.cons_zero, Matrix.vecTail]
-    rw [show (Fin.cons (v 0) (v ∘ Fin.succ) ∘ Fin.succ) = v ∘ Fin.succ from
-      funext (fun j => by simp [Fin.cons_succ])]
-  rw [hT2val]
-  rw [tensorCovDerivAt_homTensorRSApply_eq (I := I) (M := M) g r a c Ψ hΨ W x (v 0)]
-  rw [add_apply, Tensor0SSpace.toModel_add, add_apply,
-    homTensorRSDirCovDeriv]
+  change _ =
+    homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x (W.toSection x) +
+      slotInsertHomTensorRSFib (I := I) (M := M) r a c x (Ψ x)
+        ((covGrad (I := I) (M := M) g r a W).toSection x)
+  have hgrad : homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x (W.toSection x) =
+      covGradBundleEquiv (I := I) (M := M) r c x
+        (homTensorRSCovGradDirCLM (I := I) (M := M) g r a c Ψ x (W.toSection x)) := rfl
+  rw [hgrad, slotInsertHomTensorRSFib_apply]
+  apply (covGradBundleEquiv (I := I) (M := M) r c x).symm.injective
+  rw [map_add, ContinuousLinearEquiv.symm_apply_apply,
+    ContinuousLinearEquiv.symm_apply_apply]
+  refine ContinuousLinearMap.ext (fun v0 => ?_)
+  rw [covGradBundleEquiv_symm_covGrad_homTensorRSApply_eq, add_apply,
+    homTensorRSCovGradDirCLM_apply, ContinuousLinearMap.comp_apply,
+    covGradBundleEquiv_symm_covGrad_homTensorRSApply_eq]
+  rw [tensorCovDerivAt_homTensorRSApply_eq, ContinuousLinearEquiv.symm_apply_apply]
+  rfl
 
 end Connection
 end Geometry

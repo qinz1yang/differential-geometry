@@ -207,6 +207,19 @@ theorem locallyLipschitz_positiveSideQuotientCollapseMap (d : normalizedDatum g 
     (d.positiveSideInsertionMetric hA hAB) (d.positiveSideQuotientCollapseMap hA hAB)).mpr
       (d.positiveSideQuotientCollapseMap_local_intrinsic_bound hA hAB)
 
+private theorem eVariationOn_eq_of_pairwise_edist_eq {X Y : Type*}
+    [TopologicalSpace X] [WeakPseudoEMetricSpace X]
+    [TopologicalSpace Y] [WeakPseudoEMetricSpace Y]
+    (f : ℝ → X) (g : ℝ → Y) (s : Set ℝ)
+    (h : ∀ x y, edist (f x) (f y) = edist (g x) (g y)) :
+    eVariationOn f s = eVariationOn g s := by
+  unfold eVariationOn
+  apply iSup_congr
+  intro p
+  apply Finset.sum_congr rfl
+  intro i _
+  exact h (p.2.1 (i + 1)) (p.2.1 i)
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem positiveSideQuotientCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k)
@@ -232,14 +245,8 @@ theorem positiveSideQuotientCollapseMap_eVariationOn_le (d : normalizedDatum g x
        @PseudoEMetricSpace.toWeakPseudoEMetricSpace (InsertionQuotient hB) targetMetric
      eVariationOn (d.positiveSideQuotientCollapseMap hA hAB ∘ γ) (Icc a b) ≤ eVariationOn γ (Icc a b)) := by
   let hB := inv_pos.mpr d.precision_pos
-  let s := g.restrictOpen d.controlledImage
   let h := d.positiveSideInsertionMetric hA hAB
   let v := d.positiveSideCollapseMetric hA hAB
-  let mi : PseudoEMetricSpace d.controlledImage := by
-    letI : RiemannianBundle (TangentSpace I : d.controlledImage → Type _) := ⟨s.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle E (TangentSpace I : d.controlledImage → Type _) :=
-      ⟨s.inner, s.contMDiff.continuous, fun _ _ _ => rfl⟩
-    exact .ofRiemannianMetric I d.controlledImage
   let mq : PseudoEMetricSpace (InsertionQuotient hB) := by
     letI : RiemannianBundle (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) := ⟨h.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) :=
@@ -250,24 +257,15 @@ theorem positiveSideQuotientCollapseMap_eVariationOn_le (d : normalizedDatum g x
     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
       ⟨v.inner, v.contMDiff.continuous, fun _ _ _ => rfl⟩
     exact .ofRiemannianMetric (𝓡 3) (insertionBall δ⁻¹)
-  have hb := d.positiveSideCollapseMap_eVariationOn_le hA hAB γ a b hγ
-  change @eVariationOn ℝ _ (insertionBall δ⁻¹) mb.toUniformSpace.toTopologicalSpace
+  have he := @eVariationOn_eq_of_pairwise_edist_eq
+    (InsertionQuotient hB) (insertionBall δ⁻¹)
+    mq.toUniformSpace.toTopologicalSpace
+    (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (InsertionQuotient hB) mq)
+    mb.toUniformSpace.toTopologicalSpace
     (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall δ⁻¹) mb)
-    (d.positiveSideCollapseMap hA hAB ∘ γ) (Icc a b) ≤
-      @eVariationOn ℝ _ d.controlledImage mi.toUniformSpace.toTopologicalSpace
-        (@PseudoEMetricSpace.toWeakPseudoEMetricSpace d.controlledImage mi) γ (Icc a b) at hb
-  have he : @eVariationOn ℝ _ (InsertionQuotient hB) mq.toUniformSpace.toTopologicalSpace
-      (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (InsertionQuotient hB) mq)
-      (d.positiveSideQuotientCollapseMap hA hAB ∘ γ) (Icc a b) =
-      @eVariationOn ℝ _ (insertionBall δ⁻¹) mb.toUniformSpace.toTopologicalSpace
-        (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall δ⁻¹) mb)
-        (d.positiveSideCollapseMap hA hAB ∘ γ) (Icc a b) := by
-    unfold eVariationOn
-    apply iSup_congr
-    intro p
-    apply Finset.sum_congr rfl
-    intro i _
-    exact d.positiveSideQuotientCollapseMap_edist hA hAB (γ (p.2.1 (i + 1))) (γ (p.2.1 i))
-  exact he.trans_le hb
+    (d.positiveSideQuotientCollapseMap hA hAB ∘ γ)
+    (d.positiveSideCollapseMap hA hAB ∘ γ) (Icc a b)
+    (fun x y => d.positiveSideQuotientCollapseMap_edist hA hAB (γ x) (γ y))
+  exact he.trans_le (d.positiveSideCollapseMap_eVariationOn_le hA hAB γ a b hγ)
 
 end DifferentialGeometry.Geometry.Neck.normalizedDatum

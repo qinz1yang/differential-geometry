@@ -1080,54 +1080,20 @@ theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M
                 operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0))
           (Module.finrank ℝ E) e (fun k : Fin 0 => k.elim0) J' := by
     intro j0 J'
-    have hL : fiberNormSqComponent (I := I) (M := M) g x 0 (s + 1)
-          ((operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
-            (slotExtend (I := I) (M := M) g r s Φ) W).toSection x)
-          (Module.finrank ℝ E) e (fun k : Fin 0 => k.elim0) (Fin.cons j0 J') =
-        Tensor0SSpace.eval
-          ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
-            ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x)
-              ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from W.toSection x)
-                (coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)))
-              (e j0)))
-          (fun k : Fin s => e (J' k)) := by
-      rw [fiberNormSqComponent_zero_eq_eval (I := I) (M := M) g x (s + 1)
-        ((operatorFieldApply (I := I) (M := M) g (r + 1) (s + 1)
-          (slotExtend (I := I) (M := M) g r s Φ) W).toSection x) e (fun k : Fin 0 => k.elim0)
-        (Fin.cons j0 J')]
-      rw [operatorFieldApplication_toSection, slotExtend_toSection, ContinuousLinearMap.comp_apply]
-      rw [show (fun k => e ((Fin.cons j0 J' : Fin (s + 1) → Fin (Module.finrank ℝ E)) k)) =
-          Fin.cons (e j0) (fun k : Fin s => e (J' k)) from by
-        funext k
-        rcases Fin.eq_zero_or_eq_succ k with rfl | ⟨i, rfl⟩
-        · simp only [Fin.cons_zero]
-        · simp only [Fin.cons_succ]]
-      rw [slotExtendFib_apply_natural (I := I) (M := M) r s x
-        (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from W.toSection x)
-          (coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)))
-        (e j0) (fun k : Fin s => e (J' k))]
-    have hR : fiberNormSqComponent (I := I) (M := M) g x 0 s
-          (show TensorRSSpace 0 s I x from
-            (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x).comp
-              (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
-                operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0))
-          (Module.finrank ℝ E) e (fun k : Fin 0 => k.elim0) J' =
-        Tensor0SSpace.eval
-          ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
-            ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x)
-              ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from W.toSection x)
-                (coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)))
-              (e j0)))
-          (fun k : Fin s => e (J' k)) := by
-      rw [fiberNormSqComponent_zero_eq_eval (I := I) (M := M) g x s
-        (show TensorRSSpace 0 s I x from
-          (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x).comp
-            (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
-              operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0)) e (fun k : Fin 0 => k.elim0) J']
-      rw [ContinuousLinearMap.comp_apply,
-        operatorFieldApplicationSlice_apply_coframe0 (I := I) (M := M) g r x e W j0 (fun k : Fin 0 => k.elim0)]
-    rw [hL, hR]
+    simp only [fiberNormSqComponent_zero_eq_eval, operatorFieldApplication_toSection,
+      slotExtend_toSection, ContinuousLinearMap.comp_apply,
+      operatorFieldApplicationSlice_apply_coframe0]
+    rw [show (fun k => e ((Fin.cons j0 J' : Fin (s + 1) → Fin (Module.finrank ℝ E)) k)) =
+        Fin.cons (e j0) (fun k : Fin s => e (J' k)) from by
+      funext k
+      refine Fin.cases ?_ (fun i => ?_) k
+      · simp only [Fin.cons_zero]
+      · simp only [Fin.cons_succ]]
+    exact slotExtendFib_apply_natural (I := I) (M := M) r s x
+      (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from Φ.toSection x)
+      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from W.toSection x)
+        (coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)))
+      (e j0) (fun k : Fin s => e (J' k))
   have hVW : ∀ (j0 : Fin (Module.finrank ℝ E))
       (P : Fin r → Fin (Module.finrank ℝ E)),
       fiberNormSqComponent (I := I) (M := M) g x 0 r
@@ -1136,32 +1102,11 @@ theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M
         fiberNormSqComponent (I := I) (M := M) g x 0 (r + 1) (W.toSection x)
           (Module.finrank ℝ E) e (fun k : Fin 0 => k.elim0) (Fin.cons j0 P) := by
     intro j0 P
-    have hL : fiberNormSqComponent (I := I) (M := M) g x 0 r
-          (operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0)
-          (Module.finrank ℝ E) e (fun k : Fin 0 => k.elim0) P =
-        Tensor0SSpace.eval
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from W.toSection x)
-            (coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)))
-          (Fin.cons (e j0) (fun k : Fin r => e (P k))) := by
-      rw [fiberNormSqComponent_zero_eq_eval (I := I) (M := M) g x r
-        (operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0) e (fun k : Fin 0 => k.elim0) P]
-      rw [operatorFieldApplicationSlice_apply_coframe0 (I := I) (M := M) g r x e W j0 (fun k : Fin 0 => k.elim0)]
-      rw [TensorMultilinear.tensor0S_curry_apply_eval
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from W.toSection x)
-          (coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)))
-        (e j0) (fun k : Fin r => e (P k))]
-    have hR : fiberNormSqComponent (I := I) (M := M) g x 0 (r + 1) (W.toSection x)
-          (Module.finrank ℝ E) e (fun k : Fin 0 => k.elim0) (Fin.cons j0 P) =
-        Tensor0SSpace.eval
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (r + 1) I x from W.toSection x)
-            (coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)))
-          (fun k => e ((Fin.cons j0 P : Fin (r + 1) → Fin (Module.finrank ℝ E)) k)) :=
-      fiberNormSqComponent_zero_eq_eval (I := I) (M := M) g x (r + 1) (W.toSection x)
-        e (fun k : Fin 0 => k.elim0) (Fin.cons j0 P)
-    rw [hL, hR]
+    simp only [fiberNormSqComponent_zero_eq_eval,
+      operatorFieldApplicationSlice_apply_coframe0, tensor0S_curry_apply_eval]
     congr 1
     funext k
-    rcases Fin.eq_zero_or_eq_succ k with rfl | ⟨i, rfl⟩
+    refine Fin.cases ?_ (fun i => ?_) k
     · simp only [Fin.cons_zero]
     · simp only [Fin.cons_succ]
   have hLHS : riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
@@ -1184,7 +1129,7 @@ theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
             operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0)) e bse rfl hbse horth]
     refine Finset.sum_congr rfl (fun J' _ => ?_)
-    rw [hdiamond j0 J']
+    exact congrArg (fun a : ℝ => a ^ 2) (hdiamond j0 J')
   have hsum : ∑ j0 : Fin (Module.finrank ℝ E),
         riemannianFiberNormSq (I := I) (M := M) g 0 r x
           (operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0) =
@@ -1196,7 +1141,7 @@ theorem riemannianFiberNormSq_comp_slotExtend_le (g : SmoothRiemannianMetric I M
     rw [riemannianFiberNormSq_zero_eq_sum_componentSq (I := I) (M := M) g x r
       (operatorFieldApplicationSlice (I := I) (M := M) g r x e W j0) e bse rfl hbse horth]
     refine Finset.sum_congr rfl (fun P _ => ?_)
-    rw [hVW j0 P]
+    exact congrArg (fun a : ℝ => a ^ 2) (hVW j0 P)
   rw [hLHS]
   calc ∑ j0 : Fin (Module.finrank ℝ E),
           riemannianFiberNormSq (I := I) (M := M) g 0 s x

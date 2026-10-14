@@ -293,6 +293,7 @@ theorem drvDTRX_HNO_at_seq_HND
   obtain ⟨-, -, hall⟩ := Classical.choose_spec (Classical.choose_spec hX)
   obtain ⟨Cb, Rn0, ζ0, δ0, m0, hCb, hRn0, hζ0, hδ0, hprod⟩ :=
     hall Ctd (θ := fun n => 1 - 1 / ((n : ℝ) + 2)) RetainedCoreHistory.thetaCap_lt_one_HNF
+  clear hall e1 e2
   have h' := h (fun n => (Cb n)⁻¹) (fun n => min (ζ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (Rn0 n) ((n : ℝ) + 1)) (fun n => min (δ0 n) (1 / ((n : ℝ) + 1)))
     (fun n => max (m0 n) (n + 2)) (fun n => lt_min (hζ0 n) (by positivity))
@@ -301,24 +302,36 @@ theorem drvDTRX_HNO_at_seq_HND
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock hone hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
-    hcurv, κU, phi, hκ, hphi, a₀K, hHI, hδ, hb, hbA, hPhiA, hrest2⟩ :=
+  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, hout⟩ :=
     h' A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock hone hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
+  clear h' h
+  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, fun n => (hacc n).trans (min_le_right _ _),
+    fun n => (le_max_right _ _).trans (hrad n),
+    fun n => (le_max_right _ _).trans (hord n), hJ, ?_⟩
+  clear hsep hT₀K hJ
+  obtain ⟨r₀, w, hr0, hw, hvol, hout⟩ := hout
+  refine ⟨r₀, w, hr0, hw, hvol, ?_⟩
+  clear hvol hw hr0 w r₀
+  obtain ⟨Phi, hPhi, hcurv, hout⟩ := hout
+  refine ⟨Phi, hPhi, hcurv, ?_⟩
+  clear hcurv hPhi Phi
+  obtain ⟨κU, phi, hκ, hphi, a₀K, hHI, hδ, hb, hbA, hPhiA, hrest2⟩ := hout
   have hQp : ∀ n : ℕ,
       0 < ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
     inv_pos.mpr (pow_pos ((q.rescale_P6N (c n) (hc n)).neckRadius_pos _ (Tn n).2.1) 2)
   have hQm : ∀ n : ℕ, 0 < max ((n : ℝ) + 1)
       ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := fun n =>
     lt_of_lt_of_le (by positivity) (le_max_left _ _)
-  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, fun n => (hacc n).trans (min_le_right _ _),
-    fun n => (le_max_right _ _).trans (hrad n), fun n => (le_max_right _ _).trans (hord n), hJ, r₀,
-    w, hr0, hw, hvol, Phi, hPhi, hcurv, κU, phi, hκ, hphi, a₀K, ?_, hHI,
+  refine ⟨κU, phi, hκ, hphi, a₀K, ?_, hHI,
     fun n i hi => (hδ n i hi).trans (min_le_right _ _),
     fun n i hi b => ((mul_le_mul_of_nonneg_right (le_max_left _ _)
       (le_of_lt (hQm n))).trans (hb n i hi b)),
     Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hPhiA, hrest2⟩
+  clear hrest2 hPhiA hphi hκ phi κU hQm
+  clear hRdef hRpos hRr hQR hL hgood hwin hwin' hRt hradii hRρ hroom hball hdistσ hev hlt
+  clear hclock hone hsm hlate hsmo hvolo hk h2r
   intro j hjt htj yG hyG
   have hslabK := hslabK_of_tds_HND hanti hder ind c hc (fun n => (Tn n : ℝ))
   have hD1 : ∀ n, (K n).EventSlabsDerivative Ctd

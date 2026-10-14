@@ -267,9 +267,6 @@ private theorem contMDiff_tensor0SCov_succ_section {s : ℕ}
         (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y)
         y (curriedSection I M T y)) :=
     (contMDiff_curriedSection_iff_section I M T).mp hT
-  let τ_section : Cₛ^∞⟮I; E →L[ℝ] Tensor0SModel s ℝ E,
-      (fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y)⟯ :=
-    ⟨curriedSection I M T, hCurried⟩
   have h_hom_smooth :
       ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] Tensor0SModel s ℝ E)) ∞
       (fun x => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] Tensor0SModel s ℝ E)
@@ -281,21 +278,13 @@ private theorem contMDiff_tensor0SCov_succ_section {s : ℕ}
     have hτ_plus : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E)) (∞ + 1)
         (fun x => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
           (E := fun y : M => TangentSpace I y →L[ℝ] Tensor0SSpace s I y)
-          x (τ_section x)) := by
+          x (curriedSection I M T x)) := by
       rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from by simp]
-      exact τ_section.contMDiff
-    have : ContMDiffCovariantDerivative
-      (HomConnection.homBundleCovariantDerivative I M E (TangentSpace I)
-        (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x)
-        cov_TM cov_s) ∞ :=
+      exact hCurried
+    have hHom :=
       HomConnection.homBundleCovariantDerivative_contMDiff I M E (TangentSpace I)
         (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x) cov_TM cov_s
-    have h_hom_cov :=
-      (‹ContMDiffCovariantDerivative
-        (HomConnection.homBundleCovariantDerivative I M E (TangentSpace I)
-          (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x)
-          cov_TM cov_s) ∞›).contMDiff.contMDiff hτ_plus.contMDiffOn
-    rwa [← contMDiffOn_univ]
+    exact contMDiffOn_univ.mp (hHom.contMDiff.contMDiff hτ_plus.contMDiffOn)
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (V₁ := TangentSpace I)
     (V₂ := fun x : M => Tensor0SSpace (s+1) I x)
@@ -311,38 +300,16 @@ private theorem contMDiff_tensor0SCov_succ_section {s : ℕ}
     ContMDiff.clm_bundle_apply (b := id) h_hom_smooth Y.contMDiff
   let S : Π x : M, Tensor0SSpace (s+1) I x :=
     fun x => tensor0SCovariantDerivativeSuccFun I M cov_TM cov_s T x (Y x)
-  have h_curried_S :
-      (fun x => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
-        (E := fun x : M => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)
-        x (curriedSection I M S x)) =
-      (fun x => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
-        (E := fun x : M => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)
-        x (HomConnection.homBundleCovariantDerivativeFun I M E (TangentSpace I)
-            (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x)
-            cov_TM cov_s (curriedSection I M T) x (Y x))) := by
-    funext x
-    have h_S_val : tensor0SCurry (I := I) (M := M) s x (S x) =
-      HomConnection.homBundleCovariantDerivativeFun I M E (TangentSpace I)
-        (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x)
-        cov_TM cov_s (curriedSection I M T) x (Y x) := by
-      change tensor0SCurry (I := I) (M := M) s x
-        ((tensor0SCurry (I := I) (M := M) s x).symm
-          (HomConnection.homBundleCovariantDerivativeFun I M E (TangentSpace I)
-            (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x)
-            cov_TM cov_s (curriedSection I M T) x (Y x))) = _
-      exact (tensor0SCurry (I := I) (M := M) s x).apply_symm_apply _
-    change TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
-        (E := fun x : M => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)
-        x (curriedSection I M S x) =
+  refine (contMDiff_curriedSection_iff_section I M S).mpr (h_hom_at_Y.congr ?_)
+  intro x
+  exact congrArg
+    (fun A : TangentSpace I x →L[ℝ] Tensor0SSpace s I x =>
       TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
-        (E := fun x : M => TangentSpace I x →L[ℝ] Tensor0SSpace s I x)
-        x (HomConnection.homBundleCovariantDerivativeFun I M E (TangentSpace I)
-            (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x)
-            cov_TM cov_s (curriedSection I M T) x (Y x))
-    rw [← h_S_val]
-    rfl
-  rw [← h_curried_S] at h_hom_at_Y
-  exact (contMDiff_curriedSection_iff_section I M S).mpr h_hom_at_Y
+        (E := fun x : M => TangentSpace I x →L[ℝ] Tensor0SSpace s I x) x A)
+    ((tensor0SCurry (I := I) (M := M) s x).apply_symm_apply
+      (HomConnection.homBundleCovariantDerivativeFun I M E (TangentSpace I)
+        (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x)
+        cov_TM cov_s (curriedSection I M T) x (Y x)))
 
 noncomputable instance tensor0SCovariantDerivative_succ_contMDiff {s : ℕ}
     (cov_TM : CovariantDerivative I E (TangentSpace I : M → Type _))

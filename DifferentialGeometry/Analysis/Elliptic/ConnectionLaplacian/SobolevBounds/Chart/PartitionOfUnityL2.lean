@@ -379,6 +379,31 @@ private lemma ofReal_weighted_mul_le
     _ = ENNReal.ofReal c * (ENNReal.ofReal b * ENNReal.ofReal d) := by
       rw [ENNReal.ofReal_mul hc, mul_assoc]
 
+private lemma lintegral_ofReal_le_mul_finset_sum
+    {X ι : Type*} [MeasurableSpace X]
+    (μ : Measure X) (S : Finset ι) (N : ℝ) (hN : 0 ≤ N)
+    (f : X → ℝ) (F : ι → X → ℝ)
+    (hF_nonneg : ∀ i ∈ S, ∀ x, 0 ≤ F i x)
+    (hF_meas : ∀ i ∈ S, Measurable (F i))
+    (hbound : ∀ x, f x ≤ N * ∑ i ∈ S, F i x) :
+    ∫⁻ x, ENNReal.ofReal (f x) ∂μ ≤
+      ENNReal.ofReal N * ∑ i ∈ S, ∫⁻ x, ENNReal.ofReal (F i x) ∂μ := by
+  classical
+  calc
+    _ ≤ ∫⁻ x, ENNReal.ofReal (N * ∑ i ∈ S, F i x) ∂μ :=
+      lintegral_mono (fun x => ENNReal.ofReal_le_ofReal (hbound x))
+    _ = ∫⁻ x, ENNReal.ofReal N * (∑ i ∈ S, ENNReal.ofReal (F i x)) ∂μ :=
+      lintegral_congr (fun x => by
+        rw [ENNReal.ofReal_mul hN,
+          ENNReal.ofReal_sum_of_nonneg (fun i hi => hF_nonneg i hi x)])
+    _ = ENNReal.ofReal N * ∫⁻ x, ∑ i ∈ S, ENNReal.ofReal (F i x) ∂μ := by
+      rw [lintegral_const_mul']
+      exact ENNReal.ofReal_ne_top
+    _ = ENNReal.ofReal N * ∑ i ∈ S, ∫⁻ x, ENNReal.ofReal (F i x) ∂μ :=
+      congrArg (ENNReal.ofReal N * ·)
+        (lintegral_finsetSum S
+          (fun i hi => ENNReal.measurable_ofReal.comp (hF_meas i hi)))
+
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rawTensorConnLap_L2NormSq_le_chartSobolevRawNormPou
@@ -400,393 +425,108 @@ theorem rawTensorConnLap_L2NormSq_le_chartSobolevRawNormPou
   refine ⟨chartSobolevRawNormPouBridgeConstant (I := I) (M := M) g,
     chartSobolevRawNormPouBridgeConstant_nonneg (I := I) (M := M) g, ?_⟩
   intro T hraw_meas
-  set T₀ : Π b : M, TensorRSSpace r s I b := fun z : M => T.toSection z with hT₀_def
-  set Sfin : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hSfin_def
-  set N : ℕ := Sfin.card with hN_def
-  set cE : ℝ := (euclideanHaarFactor E : ℝ) with hcE_def
+  let T₀ : Π b : M, TensorRSSpace r s I b := fun z => T.toSection z
+  let Sfin := chartAtlasPOUFinset (I := I) (M := M)
+  let N : ℝ := Sfin.card
+  let μ := riemannianVolumeMeasure (I := I) (M := M) g
+  let L : M → ℝ := fun x => ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2
+  let W : M → M → ℝ := fun α x => ((chartAtlasPOU I M α : M → ℝ) x) ^ 2
+  let F : M → M → ℝ := fun α x => W α x * L x
+  let inv : M → EuclN → M := fun α y =>
+    (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
+  let Q : M → EuclN → ℝ≥0∞ := fun α y =>
+    ENNReal.ofReal (W α (inv α y)) *
+      ENNReal.ofReal (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
+        (fun b => rawTensorConnLap (I := I) g r s T₀ b) y)
+  let J : M → ℝ≥0∞ := fun α =>
+    ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, Q α y ∂(volume : Measure EuclN)
+  let D : M → ℝ := fun α => chartDensitySupPou (I := I) (M := M) g α
+  let cE : ℝ := euclideanHaarFactor E
+  let C_inner : ℝ := cE * ∑ α ∈ Sfin, (D α + 1)
   have hcE_nn : 0 ≤ cE := (euclideanHaarFactor_pos (E := E)).le
-  set Mα : M → ℝ := fun α => chartDensitySupPou (I := I) (M := M) g α with hMα_def
-  have hMα_nn : ∀ α : M, 0 ≤ Mα α := fun α =>
-    chartDensitySupPou_nonneg (I := I) (M := M) g α
-  set C : ℝ := chartSobolevRawNormPouBridgeConstant (I := I) (M := M) g with hC_def
-  have henorm_sq :
-      (fun x : M => (‖rawTensorConnLap (I := I) g r s T₀ x‖ₑ : ℝ≥0∞) ^ 2) =
-        (fun x : M => ENNReal.ofReal (‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)) := by
-    funext x
-    have hen : ‖rawTensorConnLap (I := I) g r s T₀ x‖ₑ =
-        ENNReal.ofReal ‖rawTensorConnLap (I := I) g r s T₀ x‖ :=
-      (ofReal_norm _).symm
-    rw [hen, ← ENNReal.ofReal_pow (norm_nonneg _) 2]
-  rw [henorm_sq]
-  have h_pointwise : ∀ x : M,
-      ENNReal.ofReal (‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2) ≤
-        ENNReal.ofReal ((N : ℝ) *
-          ∑ α ∈ Sfin,
-            ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-              ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2) := by
-    intro x
-    have hle := normSq_le_card_mul_sum_pou_sq_mul_normSq
-      (I := I) (M := M) g (r := r) (s := s) T₀ x
-    refine ENNReal.ofReal_le_ofReal hle
-  have h_int_le :
-      ∫⁻ x, ENNReal.ofReal (‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
-        ∫⁻ x, ENNReal.ofReal ((N : ℝ) *
-            ∑ α ∈ Sfin,
-              ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-    MeasureTheory.lintegral_mono h_pointwise
-  have h_nn_each : ∀ x : M, ∀ α ∈ Sfin,
-      0 ≤ ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-        ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2 := by
-    intro x α _
-    exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
-  have hN_nn : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg _
-  have h_ofReal_factor : ∀ x : M,
-      ENNReal.ofReal ((N : ℝ) *
-          ∑ α ∈ Sfin,
-            ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-              ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2) =
-        ENNReal.ofReal (N : ℝ) *
-          ENNReal.ofReal (∑ α ∈ Sfin,
-            ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-              ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2) := fun x =>
-    ENNReal.ofReal_mul hN_nn
-  have h_ofReal_sum : ∀ x : M,
-      ENNReal.ofReal (∑ α ∈ Sfin,
-          ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-            ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2) =
-        ∑ α ∈ Sfin, ENNReal.ofReal
-          (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-            ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2) := by
-    intro x
-    rw [ENNReal.ofReal_sum_of_nonneg (h_nn_each x)]
-  have h_int_le' :
-      ∫⁻ x, ENNReal.ofReal (‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-          ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
-        ENNReal.ofReal (N : ℝ) *
-          ∑ α ∈ Sfin,
-            ∫⁻ x, ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                  ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-              ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-    calc
-      _ ≤ ∫⁻ x, ENNReal.ofReal ((N : ℝ) *
-              ∑ α ∈ Sfin,
-                ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                  ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) := h_int_le
-      _ = ∫⁻ x, ENNReal.ofReal (N : ℝ) *
-              ENNReal.ofReal (∑ α ∈ Sfin,
-                ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                  ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-            refine lintegral_congr ?_
-            intro x; exact h_ofReal_factor x
-      _ = ENNReal.ofReal (N : ℝ) *
-            ∫⁻ x, ENNReal.ofReal (∑ α ∈ Sfin,
-              ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-              ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-            rw [MeasureTheory.lintegral_const_mul']
-            exact ENNReal.ofReal_ne_top
-      _ = ENNReal.ofReal (N : ℝ) *
-            ∫⁻ x, ∑ α ∈ Sfin, ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-              ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-            congr 1
-            refine lintegral_congr ?_
-            intro x; exact h_ofReal_sum x
-      _ = ENNReal.ofReal (N : ℝ) *
-            ∑ α ∈ Sfin,
-              ∫⁻ x, ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                  ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-                ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-            congr 1
-            exact lintegral_finsetSum _ (fun α _ => by
-              have hρ_cont :
-                  Continuous (fun x : M => (chartAtlasPOU I M α : M → ℝ) x) :=
-                ((chartAtlasPOU I M α)).contMDiff.continuous
-              have hρ_meas :
-                  Measurable (fun x : M => (chartAtlasPOU I M α : M → ℝ) x) :=
-                hρ_cont.measurable
-              exact ENNReal.measurable_ofReal.comp
-                ((hρ_meas.pow_const 2).mul hraw_meas))
+  have hD_nn : ∀ α, 0 ≤ D α :=
+    fun α => chartDensitySupPou_nonneg (I := I) (M := M) g α
+  have h_int : ∫⁻ x, ENNReal.ofReal (L x) ∂μ ≤
+      ENNReal.ofReal N * ∑ α ∈ Sfin, ∫⁻ x, ENNReal.ofReal (F α x) ∂μ :=
+    lintegral_ofReal_le_mul_finset_sum μ Sfin N (Nat.cast_nonneg _) L F
+      (fun _ _ _ => mul_nonneg (sq_nonneg _) (sq_nonneg _))
+      (fun α _ =>
+        (((chartAtlasPOU I M α).contMDiff.continuous.measurable).pow_const 2).mul
+          hraw_meas)
+      (fun x => normSq_le_card_mul_sum_pou_sq_mul_normSq
+        (I := I) (M := M) g T₀ x)
   have h_per_alpha : ∀ α ∈ Sfin,
-      ∫⁻ x, ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-              ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
-        ENNReal.ofReal (cE * (Mα α + 1)) *
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ)
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-              ENNReal.ofReal
-                (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                  (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-            ∂(volume : Measure EuclN) := by
-    intro α hα_mem
+      ∫⁻ x, ENNReal.ofReal (F α x) ∂μ ≤
+        ENNReal.ofReal (cE * (D α + 1)) * J α := by
+    intro α hα
     have h_support_ne : (tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).Nonempty := by
-      rw [chartAtlasPOU_finset_mem] at hα_mem
-      exact hα_mem.mono (subset_tsupport _)
-    rw [manifold_lintegral_pou_sq_normSq_eq_chartTarget
-      (I := I) (M := M) g (r := r) (s := s) T₀ hraw_meas α]
-    have hpt_bound : ∀ y, y ∈ chartTargetEuclid (I := I) (M := M) α →
-        ENNReal.ofReal
-            (chartDensity g α
-              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2 *
-              ‖rawTensorConnLap (I := I) g r s T₀
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ ^ 2)
-          ≤ ENNReal.ofReal (Mα α + 1) *
-              (ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ)
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                ENNReal.ofReal
-                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                    (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)) := by
+        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).Nonempty :=
+      (chartAtlasPOU_finset_mem.mp hα).mono (subset_tsupport _)
+    have hpt : ∀ y, y ∈ chartTargetEuclid (I := I) (M := M) α →
+        ENNReal.ofReal (chartDensity g α (inv α y)) *
+            ENNReal.ofReal (F α (inv α y)) ≤ ENNReal.ofReal (D α + 1) * Q α y := by
       intro y hy
-      have h_pushed := normSq_apply_eq_pushedNormSq
-        (I := I) (M := M) (r := r) (s := s) g T₀ α hy
-      rw [← h_pushed]
-      exact ofReal_weighted_mul_le
-        (Real.sqrt_nonneg _) (sq_nonneg _)
-        (add_nonneg (hMα_nn α) zero_le_one)
+      dsimp only [Q]
+      rw [← normSq_apply_eq_pushedNormSq (I := I) (M := M) g T₀ α hy]
+      exact ofReal_weighted_mul_le (Real.sqrt_nonneg _) (sq_nonneg _)
+        (add_nonneg (hD_nn α) zero_le_one)
         (density_pou_sq_le (I := I) (M := M) g α h_support_ne hy)
-    have hset_int_le :
+    have hchart :
         ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal
-              (chartDensity g α
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2 *
-                ‖rawTensorConnLap (I := I) g r s T₀
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ ^ 2)
-            ∂(volume : Measure EuclN)
-          ≤ ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal (Mα α + 1) *
-                (ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                  ENNReal.ofReal
-                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                      (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y))
-              ∂(volume : Measure EuclN) :=
-      MeasureTheory.setLIntegral_mono_ae'
-        (chartTargetEuclid_measurableSet (I := I) (M := M) α)
-        (Filter.Eventually.of_forall hpt_bound)
-    have hpull :
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal (Mα α + 1) *
-            (ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-              ENNReal.ofReal
-                (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                  (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y))
-            ∂(volume : Measure EuclN)
-          = ENNReal.ofReal (Mα α + 1) *
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                  ENNReal.ofReal
-                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                      (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-                ∂(volume : Measure EuclN) := by
-      rw [MeasureTheory.lintegral_const_mul']
-      exact ENNReal.ofReal_ne_top
-    calc (euclideanHaarFactor E : ℝ≥0∞) *
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal
-                  (chartDensity g α
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2 *
-                    ‖rawTensorConnLap (I := I) g r s T₀
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ ^ 2)
-              ∂(volume : Measure EuclN)
-        ≤ (euclideanHaarFactor E : ℝ≥0∞) *
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal (Mα α + 1) *
-                (ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                  ENNReal.ofReal
-                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                      (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y))
-              ∂(volume : Measure EuclN) :=
-        mul_le_mul_right hset_int_le _
-      _ = (euclideanHaarFactor E : ℝ≥0∞) *
-            (ENNReal.ofReal (Mα α + 1) *
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                  ENNReal.ofReal
-                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                      (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-                ∂(volume : Measure EuclN)) := by rw [hpull]
-      _ = ((euclideanHaarFactor E : ℝ≥0∞) * ENNReal.ofReal (Mα α + 1)) *
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ)
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                ENNReal.ofReal
-                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                    (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-              ∂(volume : Measure EuclN) := (mul_assoc _ _ _).symm
-      _ = ENNReal.ofReal (cE * (Mα α + 1)) *
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ)
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                ENNReal.ofReal
-                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                    (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-              ∂(volume : Measure EuclN) := by
-            congr 1
-            rw [hcE_def]
-            rw [ENNReal.ofReal_mul (NNReal.coe_nonneg _)]
-            congr 1
-            rw [ENNReal.ofReal_coe_nnreal]
-  set Sum_pou : Finset M → ℝ := fun s =>
-    ∑ β ∈ s, (Mα β + 1) with hSum_pou_def
-  set C_inner : ℝ := cE * Sum_pou Sfin with hC_inner_def
-  have hC_eq : C = (N : ℝ) * C_inner := by
-    rw [hC_def, hN_def, hSfin_def, hC_inner_def, hSum_pou_def, hMα_def, hcE_def]
-    rfl
-  have hper_term_le : ∀ α ∈ Sfin,
-      cE * (Mα α + 1) ≤ C_inner := by
-    intro α hα_mem
-    have h_term_le : (Mα α + 1) ≤ Sum_pou Sfin := by
-      have hsum_nn : ∀ β ∈ Sfin, 0 ≤ Mα β + 1 := by
-        intro β _
-        exact add_nonneg (hMα_nn β) zero_le_one
-      exact Finset.single_le_sum (f := fun β => Mα β + 1) hsum_nn hα_mem
-    rw [hC_inner_def]
-    exact mul_le_mul_of_nonneg_left h_term_le hcE_nn
-  have hper_alpha_C_inner : ∀ α ∈ Sfin,
-      ENNReal.ofReal (cE * (Mα α + 1)) *
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ)
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-              ENNReal.ofReal
-                (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                  (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-            ∂(volume : Measure EuclN) ≤
-        ENNReal.ofReal C_inner *
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ)
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-              ENNReal.ofReal
-                (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                  (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-            ∂(volume : Measure EuclN) := by
-    intro α hα_mem
-    refine mul_le_mul_left ?_ _
-    exact ENNReal.ofReal_le_ofReal (hper_term_le α hα_mem)
-  have hsum_per_alpha_le :
-      ∑ α ∈ Sfin,
-          ∫⁻ x, ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                  ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-                ∂(riemannianVolumeMeasure (I := I) (M := M) g)
-        ≤ ∑ α ∈ Sfin,
-            ENNReal.ofReal C_inner *
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                    (((chartAtlasPOU I M α : M → ℝ)
-                        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                  ENNReal.ofReal
-                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                      (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-                ∂(volume : Measure EuclN) := by
-    refine Finset.sum_le_sum ?_
-    intro α hα_mem
-    exact le_trans (h_per_alpha α hα_mem) (hper_alpha_C_inner α hα_mem)
-  have hpull_sum :
-      ∑ α ∈ Sfin,
-          ENNReal.ofReal C_inner *
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                ENNReal.ofReal
-                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                    (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-              ∂(volume : Measure EuclN)
-        = ENNReal.ofReal C_inner *
-            ∑ α ∈ Sfin,
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                    (((chartAtlasPOU I M α : M → ℝ)
-                        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                  ENNReal.ofReal
-                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                      (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-                ∂(volume : Measure EuclN) := by
-    rw [← Finset.mul_sum]
-  have h_combined :
-      ENNReal.ofReal (N : ℝ) *
-        ∑ α ∈ Sfin,
-          ∫⁻ x, ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-              ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
-        ENNReal.ofReal (N : ℝ) *
-          (ENNReal.ofReal C_inner *
-            chartSobolevRawNormPou (I := I) (M := M) g r s T) := by
-    refine mul_le_mul_right ?_ _
-    rw [chartSobolevRawNormPou_def]
+          ENNReal.ofReal (chartDensity g α (inv α y)) *
+            ENNReal.ofReal (F α (inv α y)) ∂(volume : Measure EuclN) ≤
+          ENNReal.ofReal (D α + 1) * J α := by
+      calc
+        _ ≤ ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            ENNReal.ofReal (D α + 1) * Q α y ∂(volume : Measure EuclN) :=
+          setLIntegral_mono_ae' (chartTargetEuclid_measurableSet (I := I) (M := M) α)
+            (Filter.Eventually.of_forall hpt)
+        _ = ENNReal.ofReal (D α + 1) * J α := by
+          rw [lintegral_const_mul']
+          exact ENNReal.ofReal_ne_top
     calc
-      ∑ α ∈ Sfin,
-          ∫⁻ x, ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ) x) ^ 2 *
-                ‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
-              ∂(riemannianVolumeMeasure (I := I) (M := M) g)
-        ≤ ∑ α ∈ Sfin,
-            ENNReal.ofReal C_inner *
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                    (((chartAtlasPOU I M α : M → ℝ)
-                        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                  ENNReal.ofReal
-                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                      (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-                ∂(volume : Measure EuclN) := hsum_per_alpha_le
-      _ = ENNReal.ofReal C_inner *
-            ∑ α ∈ Sfin,
-              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-                ENNReal.ofReal
-                    (((chartAtlasPOU I M α : M → ℝ)
-                        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) *
-                  ENNReal.ofReal
-                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
-                      (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)
-                ∂(volume : Measure EuclN) := hpull_sum
-  have h_NC_eq : ENNReal.ofReal (N : ℝ) * ENNReal.ofReal C_inner =
-      ENNReal.ofReal C := by
-    rw [← ENNReal.ofReal_mul hN_nn, ← hC_eq]
-  have h_final_eq :
-      ENNReal.ofReal (N : ℝ) *
-        (ENNReal.ofReal C_inner *
-          chartSobolevRawNormPou (I := I) (M := M) g r s T) =
-        ENNReal.ofReal C *
-          chartSobolevRawNormPou (I := I) (M := M) g r s T := by
-    rw [← mul_assoc, h_NC_eq]
-  exact le_trans h_int_le' (le_trans h_combined (le_of_eq h_final_eq))
+      _ = (euclideanHaarFactor E : ℝ≥0∞) *
+          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            ENNReal.ofReal (chartDensity g α (inv α y)) *
+              ENNReal.ofReal (F α (inv α y)) ∂(volume : Measure EuclN) :=
+        manifold_lintegral_pou_sq_normSq_eq_chartTarget
+          (I := I) (M := M) g T₀ hraw_meas α
+      _ ≤ (euclideanHaarFactor E : ℝ≥0∞) * (ENNReal.ofReal (D α + 1) * J α) :=
+        mul_le_mul_right hchart _
+      _ = ENNReal.ofReal (cE * (D α + 1)) * J α := by
+        change (euclideanHaarFactor E : ℝ≥0∞) * (ENNReal.ofReal (D α + 1) * J α) =
+          ENNReal.ofReal ((euclideanHaarFactor E : ℝ) * (D α + 1)) * J α
+        rw [ENNReal.ofReal_mul (NNReal.coe_nonneg _),
+          ENNReal.ofReal_coe_nnreal, mul_assoc]
+  have hterm : ∀ α ∈ Sfin, cE * (D α + 1) ≤ C_inner := by
+    intro α hα
+    exact mul_le_mul_of_nonneg_left
+      (Finset.single_le_sum (f := fun β => D β + 1)
+        (fun β _ => add_nonneg (hD_nn β) zero_le_one) hα) hcE_nn
+  have hsum : (∑ α ∈ Sfin, ∫⁻ x, ENNReal.ofReal (F α x) ∂μ) ≤
+      ENNReal.ofReal C_inner * ∑ α ∈ Sfin, J α := by
+    calc
+      _ ≤ ∑ α ∈ Sfin, ENNReal.ofReal C_inner * J α :=
+        Finset.sum_le_sum (fun α hα =>
+          (h_per_alpha α hα).trans
+            (mul_le_mul_left (ENNReal.ofReal_le_ofReal (hterm α hα)) _))
+      _ = ENNReal.ofReal C_inner * ∑ α ∈ Sfin, J α := by rw [Finset.mul_sum]
+  have hconstant : ENNReal.ofReal N * ENNReal.ofReal C_inner =
+      ENNReal.ofReal (chartSobolevRawNormPouBridgeConstant (I := I) (M := M) g) := by
+    rw [← ENNReal.ofReal_mul (show 0 ≤ N from Nat.cast_nonneg _)]
+    rfl
+  calc
+    _ = ∫⁻ x, ENNReal.ofReal (L x) ∂μ := lintegral_congr (fun x => by
+      change (‖rawTensorConnLap (I := I) g r s T₀ x‖ₑ : ℝ≥0∞) ^ 2 =
+        ENNReal.ofReal (‖rawTensorConnLap (I := I) g r s T₀ x‖ ^ 2)
+      rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _) 2])
+    _ ≤ ENNReal.ofReal N * ∑ α ∈ Sfin, ∫⁻ x, ENNReal.ofReal (F α x) ∂μ := h_int
+    _ ≤ ENNReal.ofReal N * (ENNReal.ofReal C_inner * ∑ α ∈ Sfin, J α) :=
+      mul_le_mul_right hsum _
+    _ = ENNReal.ofReal (chartSobolevRawNormPouBridgeConstant (I := I) (M := M) g) *
+        chartSobolevRawNormPou (I := I) (M := M) g r s T := by
+      rw [← mul_assoc, hconstant]
+      rfl
 
 end Elliptic
 end Analysis

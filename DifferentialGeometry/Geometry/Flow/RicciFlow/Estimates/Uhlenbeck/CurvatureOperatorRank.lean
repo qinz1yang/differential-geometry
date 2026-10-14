@@ -334,7 +334,6 @@ private theorem exists_curvature_pullback_evolution
       (∀ t ∈ Set.Ioc 0 T, ∀ x, HasDerivAt (fun s => A s x)
         (rawBundleEndomorphismConnLap (S.family.metric t) (cov t) (fun y => A t y) x +
           (curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap).toContinuousLinearMap) t) := by
-  dsimp only
   classical
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
@@ -342,9 +341,7 @@ private theorem exists_curvature_pullback_evolution
   let _ := Bundle.ExteriorPower.vector_bundle F V 2
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
-  let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
-    ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-    (riemann_pullback_isAlgCurvForm S t x (ι t x))
+  intro R
   have hιslice (t : ℝ) (ht : t ∈ J) : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) ∞
       (fun x => TotalSpace.mk' (F →L[ℝ] E) x (ι t x).toContinuousLinearMap) :=
     hι.comp_contMDiff (contMDiff_const.prodMk contMDiff_id) (fun x => ⟨ht, Set.mem_univ x⟩)
@@ -527,16 +524,13 @@ private theorem curvature_pullback_rank_and_kernel
           (fun x => (ι t x).toLinearEquiv)
           (hιt.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
           (LeviCivita (S.family.metric t))).exteriorPower 2) (fun x => (R t x).ker)) := by
-  dsimp only
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
   let _ := Bundle.ExteriorPower.vector_bundle F V 2
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
-  let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
-    ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-    (riemann_pullback_isAlgCurvForm S t x (ι t x))
+  intro R
   obtain ⟨A, cov, hcovsmooth, hcov, hAeq, hcov_eq, hAspace, hAsymm, hApos, hAcont, hevolA⟩ :=
     exists_curvature_pullback_evolution S hS hdim hJ hJD hT hTJ ι hι hmetric hode hR
   let _ := hcovsmooth
@@ -546,7 +540,7 @@ private theorem curvature_pullback_rank_and_kernel
       Module.finrank ℝ E = Module.finrank ℝ (V x₀) := (ι 0 x₀).toLinearEquiv.finrank_eq.symm
       _ = Module.finrank ℝ F := VectorBundle.finrank_eq ℝ F V x₀
       _ = 3 := hdim
-  let _ : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
+  let _ : NeZero (Module.finrank ℝ E) := ⟨by rw [hE]; decide⟩
   let G : MetricConnectionFamily (I := I) (M := M) ℝ :=
     ⟨S.family.metric, fun t => LeviCivita (S.family.metric t),
       fun t => leviCivitaConnectionOfMetric_isMetricCompatible (S.family.metric t)⟩
@@ -572,35 +566,48 @@ private theorem curvature_pullback_rank_and_kernel
       Module.finrank ℝ (A q x).range = Module.finrank ℝ (R q x).range :=
     congrArg (fun B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) =>
       Module.finrank ℝ B.range) (hAeq' q hq x)
-  have hrank := DifferentialGeometry.Analysis.Parabolic.curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
-    G cov hcov hT A hAsymm hApos hAcont (fun _ _ => 0)
-    hS.smoothMetric (hTJ.trans hJD) hzero hconn hevol
-  have hkernel (t : ℝ) (ht : t ∈ Ioc 0 T) := DifferentialGeometry.Analysis.Parabolic.curvatureOperator_kernel_and_range_locally_constant_from_left
-    G cov hcov hT A hAsymm hApos hAcont hAspace (fun _ _ => 0)
-    hS.smoothMetric (hTJ.trans hJD) hzero hconn hevol ht
-  have hreaction (t : ℝ) (ht : t ∈ Ioc 0 T) := DifferentialGeometry.Analysis.Parabolic.curvatureOperator_reaction_annihilates_kernel_at_positive_time
-    G cov hcov hT A hAsymm hApos hAcont hAspace (fun _ _ => 0)
-    hS.smoothMetric (hTJ.trans hJD) hzero hconn hevol ht
+  have hrank : ∀ t ∈ Ioc 0 T, ∀ x y,
+      Module.finrank ℝ (A t x).range = Module.finrank ℝ (A t y).range :=
+    (DifferentialGeometry.Analysis.Parabolic.curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
+      G cov hcov hT A hAsymm hApos hAcont (fun _ _ => 0)
+      hS.smoothMetric (hTJ.trans hJD) hzero hconn hevol).1
+  have hkernel (t : ℝ) (ht : t ∈ Ioc 0 T) :
+      ∃ ε ∈ Ioc 0 t, ∀ s ∈ Ioc (t - ε) t, ∀ x,
+        (A s x).ker = (A t x).ker ∧ (A s x).range = (A t x).range :=
+    DifferentialGeometry.Analysis.Parabolic.curvatureOperator_kernel_and_range_locally_constant_from_left
+      G cov hcov hT A hAsymm hApos hAcont hAspace (fun _ _ => 0)
+      hS.smoothMetric (hTJ.trans hJD) hzero hconn hevol ht
+  have hreaction (t : ℝ) (ht : t ∈ Ioc 0 T) (x : M) (v : ⋀[ℝ]^2 (V x))
+      (hv : A t x v = 0) :
+      curvatureOperatorReactionEndomorphism3 (A t x).toLinearMap v = 0 :=
+    DifferentialGeometry.Analysis.Parabolic.curvatureOperator_reaction_annihilates_kernel_at_positive_time
+      G cov hcov hT A hAsymm hApos hAcont hAspace (fun _ _ => 0)
+      hS.smoothMetric (hTJ.trans hJD) hzero hconn hevol ht x v hv
   have hF : Module.finrank ℝ (⋀[ℝ]^2 F) = 3 := by
     rw [exteriorPower.finrank_eq, hdim]
     decide
-  have htri (t : ℝ) (ht : t ∈ Ioc 0 T) (x : M) :=
+  have htri (t : ℝ) (ht : t ∈ Ioc 0 T) (x : M) :
+      Module.finrank ℝ (A t x).range = 0 ∨ Module.finrank ℝ (A t x).range = 1 ∨
+        Module.finrank ℝ (A t x).range = 3 :=
     curvatureOperatorEndomorphism_finrank_range_trichotomy
       ((VectorBundle.finrank_eq ℝ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) x).trans hF)
       (A t x).toLinearMap (hApos t ⟨ht.1.le, ht.2⟩ x).toLinearMap
       (hreaction t ht x)
-  have hparallel (t : ℝ) (ht : t ∈ Ioc 0 T) := DifferentialGeometry.Analysis.Parabolic.curvatureOperator_kernel_parallel_at_positive_time
-    G cov hcov hT A hAsymm hApos hAcont hAspace (fun _ _ => 0)
-    hS.smoothMetric (hTJ.trans hJD) hzero hconn hevol ht
+  have hparallel (t : ℝ) (ht : t ∈ Ioc 0 T) :
+      IsCovariantlyInvariantSubmoduleFamily (cov t) (fun x => (A t x).ker) :=
+    DifferentialGeometry.Analysis.Parabolic.curvatureOperator_kernel_parallel_at_positive_time
+      G cov hcov hT A hAsymm hApos hAcont hAspace (fun _ _ => 0)
+      hS.smoothMetric (hTJ.trans hJD) hzero hconn hevol ht
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro t ht x y
     exact (hfinrank_eq t ht x).symm.trans
-      ((hrank.1 t ht x y).trans (hfinrank_eq t ht y))
+      ((hrank t ht x y).trans (hfinrank_eq t ht y))
   · intro t ht
     obtain ⟨ε, hε, hk⟩ := hkernel t ht
     refine ⟨ε, hε, ?_⟩
     intro q hq x
-    have hqT : q ∈ Ioc 0 T := ⟨by linarith [hε.2, hq.1], hq.2.trans ht.2⟩
+    have hqT : q ∈ Ioc 0 T :=
+      ⟨(sub_nonneg.mpr hε.2).trans_lt hq.1, hq.2.trans ht.2⟩
     have h := hk q hq x
     have hqker := congrArg
       (fun B : (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x) => B.ker) (hAeq' q hqT x)

@@ -656,6 +656,8 @@ theorem galerkinTameSolutionOne (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R
       (∀ i, V 0 i = 0) ∧
       (∀ t, ∀ i, i ∉ S → V t i = 0) := by
   classical
+  let field : EuclideanSpace ℝ {i // i ∈ S} → EuclideanSpace ℝ {i // i ∈ S} :=
+    galerkinTameField (I := I) (M := M) g₀ a hR Nfun S
   obtain ⟨K, hK⟩ :=
     tame_lip_balls (X := TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))
       (D := lowerState (I := I) (M := M) g₀ a R) Nfun
@@ -670,24 +672,23 @@ theorem galerkinTameSolutionOne (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R
     galerkinTameField_aff (I := I) (M := M) g₀ a hR Nfun S hκ0 hκ hKball
   set Kmax : ℝ≥0 := max Klip Kaff with hKmax
   have hlip_t : ∀ t ∈ Set.Icc (0 : ℝ) T,
-      LipschitzWith Kmax (galerkinTameField (I := I) (M := M) g₀ a hR Nfun S) :=
+      LipschitzWith Kmax (field) :=
     fun _ _ => hKlip.weaken (le_max_left _ _)
   have hcont_t : ∀ x : EuclideanSpace ℝ {i // i ∈ S},
-      ContinuousOn (fun _ : ℝ => galerkinTameField (I := I) (M := M) g₀ a hR Nfun S x)
+      ContinuousOn (fun _ : ℝ => field x)
         (Set.Icc (0 : ℝ) T) := fun _ => continuousOn_const
   have haff_t : ∀ t ∈ Set.Icc (0 : ℝ) T, ∀ x : EuclideanSpace ℝ {i // i ∈ S},
-      ‖galerkinTameField (I := I) (M := M) g₀ a hR Nfun S x‖ ≤
+      ‖field x‖ ≤
         Cst + (Kmax : ℝ) * ‖x‖ := by
     intro _ _ x
-    have h1 := hAff x
-    have h2 : (Kaff : ℝ) * ‖x‖ ≤ (Kmax : ℝ) * ‖x‖ := by
-      refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg x)
-      exact_mod_cast le_max_right Klip Kaff
-    linarith
+    exact (hAff x).trans (add_le_add le_rfl
+      (mul_le_mul_of_nonneg_right
+        (show (Kaff : ℝ) ≤ (Kmax : ℝ) from
+          NNReal.coe_le_coe.mpr (le_max_right Klip Kaff)) (norm_nonneg x)))
   obtain ⟨γ, hγ0, hγcont, hγderiv⟩ :=
     forward_solution_of_lipschitzWith_affineBound
       (E := EuclideanSpace ℝ {i // i ∈ S})
-      (f := fun _ => galerkinTameField (I := I) (M := M) g₀ a hR Nfun S) hT hCst
+      (f := fun _ => field) hT hCst
       hlip_t hcont_t haff_t (0 : EuclideanSpace ℝ {i // i ∈ S})
   refine ⟨fun t i => if h : i ∈ S then (γ t) ⟨i, h⟩ else 0, ?_, ?_, ?_, ?_⟩
   · intro i hi
@@ -705,7 +706,7 @@ theorem galerkinTameSolutionOne (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R
     have hderiv_proj' :
         HasDerivWithinAt (fun s => (γ s).ofLp ⟨i, hi⟩)
           ((EuclideanSpace.proj (𝕜 := ℝ) ⟨i, hi⟩)
-            (galerkinTameField (I := I) (M := M) g₀ a hR Nfun S (γ t)))
+            (field (γ t)))
           (Set.Ici (0 : ℝ)) t := hderiv_proj
     have hstate : galerkinCoordEmbed (I := I) (M := M) g₀ a S
         (galerkinTameRetr (I := I) (M := M) g₀ a R S (γ t)) =
@@ -713,13 +714,12 @@ theorem galerkinTameSolutionOne (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R
           (fun i => if h : i ∈ S then (γ t) ⟨i, h⟩ else 0) :=
       galerkinTameState_eq (I := I) (M := M) g₀ a R S (γ t)
     have hRHS : (EuclideanSpace.proj (𝕜 := ℝ) ⟨i, hi⟩)
-        (galerkinTameField (I := I) (M := M) g₀ a hR Nfun S (γ t)) =
-        -(TensorEigenIdx.lambda (I := I) (M := M) i) *
-            (if h : i ∈ S then (γ t) ⟨i, h⟩ else 0) +
+        (field (γ t)) =
+        -(TensorEigenIdx.lambda (I := I) (M := M) i) * (γ t) ⟨i, hi⟩ +
           galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S
             (fun i => if h : i ∈ S then (γ t) ⟨i, h⟩ else 0) i := by
       rw [EuclideanSpace.coe_proj]
-      change (galerkinTameField (I := I) (M := M) g₀ a hR Nfun S (γ t)) ⟨i, hi⟩ = _
+      change (field (γ t)) ⟨i, hi⟩ = _
       have hsub : (⟨galerkinCoordEmbed (I := I) (M := M) g₀ a S
             (galerkinTameRetr (I := I) (M := M) g₀ a R S (γ t)),
           galerkinTameRetr_mem (I := I) (M := M) g₀ a hR S (γ t)⟩ :
@@ -729,21 +729,13 @@ theorem galerkinTameSolutionOne (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R
             galerkinTameStateC_mem (I := I) (M := M) g₀ a hR S
               (fun i => if h : i ∈ S then (γ t) ⟨i, h⟩ else 0)⟩ :=
         Subtype.ext hstate
-      rw [galerkinTameField_apply, galerkinTameForce_apply, ite_eq_left hi, dite_eq_left hi, hsub]
-    have hfinal : HasDerivWithinAt (fun s => (γ s).ofLp ⟨i, hi⟩)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) *
-            (if h : i ∈ S then (γ t) ⟨i, h⟩ else 0) +
-          galerkinTameForce (I := I) (M := M) g₀ a hR Nfun S
-            (fun i => if h : i ∈ S then (γ t) ⟨i, h⟩ else 0) i)
-        (Set.Ici (0 : ℝ)) t := hRHS ▸ hderiv_proj'
-    have hIci : HasDerivWithinAt (fun s => (γ s).ofLp ⟨i, hi⟩) _ (Set.Ici t) t :=
-      DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Ici_zero hfinal
-        ht.1
-    have hcongr : (fun r => if h : i ∈ S then (γ r) ⟨i, h⟩ else 0) =
-        (fun r => (γ r).ofLp ⟨i, hi⟩) := by
-      funext r; rw [dite_eq_left hi]
-    rw [hcongr]
-    convert hIci using 2
+      rw [galerkinTameField_apply, galerkinTameForce_apply, ite_eq_left hi, hsub]
+    have hIci :=
+      DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Ici_zero
+        hderiv_proj' ht.1
+    rw [hRHS] at hIci
+    simp only [dite_eq_left hi]
+    exact hIci
   · intro i
     by_cases hi : i ∈ S
     · simp only [dite_eq_left hi, hγ0]

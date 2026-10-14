@@ -73,7 +73,7 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
   obtain ⟨fixed, c, hc, εP, εF, hεP, hεPη, hεF, hεF11, hF⟩ :=
     exists_horn_cutoff_record_of_fineCutNecks_of_le P₀ g₀ eta heta
   intro B εbar hB hεbar
-  refine ⟨c, by linarith, ?_⟩
+  refine ⟨c, by linarith only [hc], ?_⟩
   intro Ctime
   have hε : 0 < min εbar (min εF εcone) := lt_min hεbar (lt_min hεF hεcone)
   have hεεF : min εbar (min εF εcone) ≤ εF := (min_le_right _ _).trans (min_le_left _ _)
@@ -138,10 +138,7 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
   have hderEv : H.EventSlabsDerivative Ctime qcan (Fin.last H.eventCount) :=
     fun j _ y t ht hy => hderH j y t ht hy
   have hs0 : 0 ≤ s := (H.toHistory.time_nonneg _).trans G.lt.le
-  obtain ⟨ρ, hρ, hρle, -, -, -, -, P, -, -, -, -, -, Qout, E, hOld, K', initialK, i, parameters,
-      n, δO, kO, NO, hδO, rot, hmark, side, hord, hδ1, Nrec, eO, -, hEG, hEL, hbfr, -, -, -, -,
-      -, -, hi, -, -, -, -, -, happend, hpδ', -, hpρ', hpf', hpc', hpm', hpD', hpa', -, -, -,
-      -, -, -, hrecord, hvol, -⟩ :=
+  obtain ⟨ρ, hρ, hρdata⟩ :=
     hF p₀ hpD (by rw [hpm]; exact (le_max_right _ _).trans (le_max_left _ _))
       (by rw [hpa]; exact (min_le_left _ _).trans (min_le_left _ _)) H
       initial hend (min (min ρmax 1) ρ₀) hclassF s G L hsing p₀ hG hderH hderG
@@ -153,8 +150,24 @@ theorem uniformDebitSurgeryStepStrong_of_fineCutNeckSupply
           (by rw [hpa]; exact min_le_right _ _) (min_le_right _ _) (min_le_right _ _) H initial
           hend hclass hHI hderEv hgradH hspatH hncH G L hsing (p₀.withNeckRadius ρ' hρ') hG
           (fun y t ht hy => hderG y t ht hy) hgradG hspatG hncG P' hεPη Q hKQ))
+  have hρle := hρdata.1
+  obtain ⟨P, hPdata⟩ := hρdata.2.2.2.2.2
+  obtain ⟨Qout, E, hOld, K', initialK, i, parameters, n, δO, kO, NO, hδO, rot, hmark,
+      side, hord, hδ1, Nrec, eO, hStepData⟩ := hPdata.2.2.2.2.2
+  have hEG := hStepData.2.1
+  have hEL := hStepData.2.2.1
+  have hbfr := hStepData.2.2.2.1
+  have hTail := hStepData.2.2.2.2.2.2.2.2.2.2
+  have hi := hTail.1
+  have happend := hTail.2.2.2.2.2.2.1
+  obtain ⟨hpδ', -, hpρ', hpf', hpc', hpm', hpD', hpa', hRest⟩ :=
+    hTail.2.2.2.2.2.2.2
+  have hrecord := hRest.2.2.2.2.2.2.1
+  have hvol := hRest.2.2.2.2.2.2.2.1
+  clear hρdata hPdata hStepData hTail hRest
   obtain ⟨Record, -, -, -, -, hwin, hstdE, -, -⟩ := hrecord
   obtain ⟨Eappend, hOldAppend, hInitial, hHEq, hK⟩ := happend
+  clear hδO hmark hord hδ1 eO Nrec NO rot side δO kO n initialK hOld P
   have hEE := eq_of_heq hHEq
   subst hEE
   subst hK

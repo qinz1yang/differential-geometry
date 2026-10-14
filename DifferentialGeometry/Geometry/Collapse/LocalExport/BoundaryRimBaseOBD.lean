@@ -75,75 +75,63 @@ theorem rim_whole_fibre_OBD (geom : BoundaryGeometricExports74b C.toChain dec)
   have hy : P.ιedge c.1 ∈ dec.bases.base 1 := P.edge_range ⟨c.1, rfl⟩
   obtain ⟨σ, φ, O, h0, -, -, -, -, -, -, hrange, hf, hT⟩ := dec.fibres.edge_chart _ hy
   let w₁ : ClosedCell 2 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  have hpS : φ (0, w₁) ∈ dec.bases.source 1 := by
-    have : φ (0, w₁) ∈ range φ := mem_range_self _
-    rw [hrange] at this
-    exact this.1
-  have hpf : C.toChain.stageMap 1 (φ (0, w₁)) = P.ιedge c.1 := by rw [hf, h0]
-  have hpT : C.toChain.heightRatio (φ (0, w₁)) = 4 * Δ :=
+  let p : W.Carrier := φ (0, w₁)
+  have hpS : p ∈ dec.bases.source 1 :=
+    ((congrArg (fun s : Set W.Carrier => p ∈ s) hrange).mp
+      (mem_range_self (0, w₁))).1
+  have hpf : C.toChain.stageMap 1 p = P.ιedge c.1 := (hf 0 w₁).trans h0
+  have hpT : C.toChain.heightRatio p = 4 * Δ :=
     (hT 0 w₁).2 (by simp [w₁])
-  have hdr := geom.diskRim _ hy (φ (0, w₁)) ⟨hpS, hpf⟩ hpT
-  have hp0 : φ (0, w₁) ∈ dec.bases.source 0 := hdr.1
-  have hpar : φ (0, w₁) ∈ P.circle.parent := by
-    rw [← SetLike.mem_coe, P.circle_ident.parent_eq]
-    exact hp0
-  let b₀ : P.circle.Base := P.circle.proj ⟨φ (0, w₁), hpar⟩
-  have hb₀ : P.ιcircle b₀ = C.toChain.stageMap 0 (φ (0, w₁)) :=
-    P.circle_ident.proj_eq ⟨φ (0, w₁), hpar⟩
+  have hdr := geom.diskRim _ hy p ⟨hpS, hpf⟩ hpT
+  have hp0 : p ∈ dec.bases.source 0 := hdr.1
+  have hpar : p ∈ P.circle.parent :=
+    (congrArg (fun s : Set W.Carrier => p ∈ s) P.circle_ident.parent_eq).mpr hp0
+  let b₀ : P.circle.Base := P.circle.proj ⟨p, hpar⟩
+  have hb₀ : P.ιcircle b₀ = C.toChain.stageMap 0 p :=
+    P.circle_ident.proj_eq ⟨p, hpar⟩
   -- the point lies in `P_e`, hence in `V_e = P_e ∩ R_c`, hence `b₀ ∈ C₁`
-  have hpe : φ (0, w₁) ∈ dec.slim.edgePiece := by
-    have h1 : P.ιedge c.1 ∈ C.toChain.stageMap 1 '' dec.slim.edgePiece := by
-      rw [← P.cut_C₂]
-      exact ⟨c.1, hc, rfl⟩
-    have hsat : dec.slim.edgePiece = dec.bases.source 1 ∩
-        C.toChain.stageMap 1 ⁻¹' (C.toChain.stageMap 1 '' dec.slim.edgePiece) :=
-      dec.edge.saturated
-    rw [hsat]
-    exact ⟨hpS, by rw [mem_preimage, hpf]; exact h1⟩
-  have hve : φ (0, w₁) ∈ dec.slim.verticalFace := ⟨hpe, hpT⟩
-  have hrem : φ (0, w₁) ∈ dec.slim.remainder := by
-    have h5 : dec.slim.edgePiece ∩ dec.slim.remainder = dec.slim.verticalFace :=
-      geom.pieces.2.2.2.2.1
-    rw [← h5] at hve
-    exact hve.2
+  have h1 : P.ιedge c.1 ∈ C.toChain.stageMap 1 '' dec.slim.edgePiece :=
+    (congrArg (fun s => P.ιedge c.1 ∈ s) P.cut_C₂).mp ⟨c.1, hc, rfl⟩
+  have hpe : p ∈ dec.slim.edgePiece :=
+    (congrArg (fun s : Set W.Carrier => p ∈ s) dec.edge.saturated).mpr
+      ⟨hpS, (show C.toChain.stageMap 1 p ∈ C.toChain.stageMap 1 '' dec.slim.edgePiece from
+        hpf.symm ▸ h1)⟩
+  have hve : p ∈ dec.slim.verticalFace := ⟨hpe, hpT⟩
+  have hrem : p ∈ dec.slim.remainder :=
+    ((congrArg (fun s : Set W.Carrier => p ∈ s) geom.pieces.2.2.2.2.1).mpr hve).2
   have hb₀C : b₀ ∈ P.cut.C₁ := by
-    have : C.toChain.stageMap 0 (φ (0, w₁)) ∈ P.ιcircle '' P.cut.C₁ := by
-      rw [P.cut_C₁]
-      exact ⟨_, hrem, rfl⟩
+    have : C.toChain.stageMap 0 p ∈ P.ιcircle '' P.cut.C₁ :=
+      (congrArg (fun s => C.toChain.stageMap 0 p ∈ s) P.cut_C₁).mpr ⟨p, hrem, rfl⟩
     obtain ⟨b', hb', hbb'⟩ := this
     have : b' = b₀ := P.circle_ident.emb.injective (hbb'.trans hb₀.symm)
-    rwa [← this]
+    exact this ▸ hb'
+  have hbase0 : C.toChain.stageMap 0 p ∈ dec.bases.base 0 :=
+    (congrArg (fun s => C.toChain.stageMap 0 p ∈ s) (dec.bases.image_eq 0)).mp
+      ⟨p, hp0, rfl⟩
   refine ⟨⟨b₀, P.cut.C₁_sub hb₀C⟩, ?_⟩
-  ext y
-  have hbase0 : C.toChain.stageMap 0 (φ (0, w₁)) ∈ dec.bases.base 0 := by
-    rw [← dec.bases.image_eq 0]
-    exact ⟨_, hp0, rfl⟩
+  apply Set.ext
+  intro y
+  change (C.toChain.stageMap 1 y = P.ιedge c.1 ∧
+    C.toChain.heightRatio y = P.stageGeometry.edge.level) ↔
+      C.toChain.stageMap 0 y = P.ιcircle b₀
   constructor
   · rintro ⟨hy2, hyT⟩
-    have hyS : y ∈ dec.bases.source 1 := by
-      rw [dec.bases.edge_source_eq]
-      refine ⟨?_, ?_⟩
-      · rw [mem_preimage, hy2]
-        exact hy
-      · change C.toChain.heightRatio y ≤ 4 * Δ
-        rw [hyT, hlev]
-    have : y ∈ dec.bases.fibre 1 (P.ιedge c.1) ∩ {q | C.toChain.heightRatio q = 4 * Δ} :=
-      ⟨⟨hyS, hy2⟩, by change C.toChain.heightRatio y = 4 * Δ; rw [← hlev]; exact hyT⟩
-    rw [hdr.2] at this
-    change C.toChain.stageMap 0 y = P.ιcircle b₀
-    rw [hb₀]
-    exact this.2
+    have hyT' : C.toChain.heightRatio y = 4 * Δ := hyT.trans hlev
+    have hyS : y ∈ dec.bases.source 1 :=
+      (congrArg (fun s : Set W.Carrier => y ∈ s) dec.bases.edge_source_eq).mpr
+        ⟨(show C.toChain.stageMap 1 y ∈ dec.bases.base 1 from hy2.symm ▸ hy), hyT'.le⟩
+    have hyF : y ∈ dec.bases.fibre 0 (C.toChain.stageMap 0 p) :=
+      (congrArg (fun s : Set W.Carrier => y ∈ s) hdr.2).mp ⟨⟨hyS, hy2⟩, hyT'⟩
+    exact hyF.2.trans hb₀.symm
   · intro hy0
-    have hy0' : C.toChain.stageMap 0 y = C.toChain.stageMap 0 (φ (0, w₁)) := by
-      rw [← hb₀]
-      exact hy0
-    have hyS : y ∈ dec.bases.source 0 := by
-      rw [dec.bases.circle_source_eq]
-      rw [mem_preimage, hy0']
-      exact hbase0
-    have : y ∈ dec.bases.fibre 0 (C.toChain.stageMap 0 (φ (0, w₁))) := ⟨hyS, hy0'⟩
-    rw [← hdr.2] at this
-    exact ⟨this.1.2, by rw [hlev]; exact this.2⟩
+    have hy0' : C.toChain.stageMap 0 y = C.toChain.stageMap 0 p := hy0.trans hb₀
+    have hyS : y ∈ dec.bases.source 0 :=
+      (congrArg (fun s : Set W.Carrier => y ∈ s) dec.bases.circle_source_eq).mpr
+        (show C.toChain.stageMap 0 y ∈ dec.bases.base 0 from hy0'.symm ▸ hbase0)
+    have hyR : y ∈ dec.bases.fibre 1 (P.ιedge c.1) ∩
+        {q | C.toChain.heightRatio q = 4 * Δ} :=
+      (congrArg (fun s : Set W.Carrier => y ∈ s) hdr.2).mpr ⟨hyS, hy0'⟩
+    exact ⟨hyR.1.2, hyR.2.trans hlev.symm⟩
 
 include C in
 /-- **The rim base** (`rimBase`, `rim_fibre` of `JunctionRimFacts74`): a map from the edge base to

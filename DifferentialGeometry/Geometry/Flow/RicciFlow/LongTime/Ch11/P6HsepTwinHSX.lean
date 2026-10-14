@@ -361,7 +361,8 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
       (Tstar + 1 / (32 * (((Ctime' * (max Cg 1).toNNReal : ℝ≥0) : ℝ) + 1) * (M + 1)))  := by
   subst hHs
   obtain rfl := eq_of_heq hts'
-  have hRfun : R = fun n => (G n).flow.scalar (t n) (y n) := funext hRn
+  let scalarR : ℕ → ℝ := R
+  have hRfun := funext hRn
   subst hRfun
   intro φ hφ Tstar M hT hM hext hanc A hA
   -- 常数（只含 selected 侧 `Ctime′, Cg`；不比较 `Ctime` 与 `Ctime′`）
@@ -374,22 +375,25 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
   have hCe0 : 0 ≤ Ce := mul_nonneg hC0 ((zero_le_one).trans hm1)
   set Tg : ℝ := Tstar + 1 / (32 * (Ce + 1) * (M + 1)) with hTg
   set Δ : ℝ := 1 / (8 * (Ce + 1) * (M + 1)) with hΔ
-  have hΔ0 : 0 < Δ := by positivity
+  have hCe1 : 0 < Ce + 1 := add_pos_of_nonneg_of_pos hCe0 zero_lt_one
+  have hM1 : 0 < M + 1 := add_pos_of_nonneg_of_pos hM zero_lt_one
+  have hΔ0 : 0 < Δ := one_div_pos.mpr (mul_pos (mul_pos (by norm_num) hCe1) hM1)
   set T' : ℝ := max (Tstar - Δ / 2) (Tstar / 2) with hT'
   have hT'0 : 0 < T' := lt_max_of_lt_right (half_pos hT)
   have hT'lt : T' < Tstar :=
-    max_lt (by linarith only [hΔ0]) (by linarith only [hT])
+    max_lt (sub_lt_self _ (half_pos hΔ0)) (half_lt_self hT)
   have hTgΔ : Tg = Tstar + Δ / 4 := by
-    rw [hTg, hΔ]
-    field_simp
-    ring
+    rw [hTg, hΔ, div_div,
+      show 8 * (Ce + 1) * (M + 1) * 4 = 32 * (Ce + 1) * (M + 1) by ring]
   have hgap : Tg - T' ≤ 3 * Δ / 4 := by
     have := le_max_left (Tstar - Δ / 2) (Tstar / 2)
     linarith only [this, hTgΔ]
   have hgap0 : 0 ≤ Tg - T' := by
     have : T' < Tstar := hT'lt
     linarith only [this, hTgΔ, hΔ0]
-  have hTg0 : 0 < Tg := by positivity
+  have hTg0 : 0 < Tg := by
+    rw [hTgΔ]
+    exact add_pos hT (div_pos hΔ0 (by norm_num))
   set Qa : ℝ := max (max M Cg) 1 with hQadef
   have hQa1 : 1 ≤ Qa := le_max_right _ _
   have hQaCe : (Ctime' : ℝ) * Qa ≤ (Ce + 1) * (M + 1) := by
@@ -401,13 +405,13 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
       exact mul_le_mul_of_nonneg_left h1 hC0
     nlinarith only [h2, hM, hCe0]
   have hstep : 2 * (Ctime' : ℝ) * Qa * (Tg - T') ≤ 1 := by
-    have hpos : 0 < (Ce + 1) * (M + 1) := by positivity
+    have hpos : 0 < (Ce + 1) * (M + 1) := mul_pos hCe1 hM1
     have e1 : 2 * (Ctime' : ℝ) * Qa * (Tg - T') ≤ 2 * ((Ce + 1) * (M + 1)) * (3 * Δ / 4) := by
       have := mul_le_mul hQaCe hgap hgap0 hpos.le
       nlinarith only [this]
     have e2 : 2 * ((Ce + 1) * (M + 1)) * (3 * Δ / 4) = 3 / 16 := by
       rw [hΔ]
-      field_simp
+      field_simp [ne_of_gt hCe1, ne_of_gt hM1]
       ring
     linarith only [e1, e2]
   obtain ⟨K₁, hK₁, hev1⟩ := hext T' hT'0 hT'lt A hA
@@ -429,36 +433,24 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
   have hεm : 0 < min ε₀ (1 / 2) := lt_min hε₀ (by norm_num)
   have hacc0 : ∀ᶠ n : ℕ in atTop, 1 / ((n : ℝ) + 1) ≤ min ε₀ (1 / 2) :=
     tendsto_one_div_add_atTop_nhds_zero_nat.eventually (ge_mem_nhds hεm)
-  have hevn : ∀ᶠ n : ℕ in atTop, (1 / ((n : ℝ) + 1) ≤ min ε₀ (1 / 2) ∧
-      (aSeed n : ℝ) ≤ t n - Tg / (G n).flow.scalar (t n) (y n)) ∧
-      (1 ≤ (G n).flow.scalar (t n) (y n) ∧ 2 * (A + 8 * Tg / c) < L n) ∧
-      (4 * (localPropagationRadius C2' / Real.sqrt (2 * Qb)) ≤ L n ∧ Tg + 1 ≤ L n) ∧
-      ((∀ (e : Fin (((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory).eventCount)
-        (he : T₀X n ≤ ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory.time
-          e.succ) b,
-        (t n : ℝ) - Tg / (G n).flow.scalar (t n) (y n) <
-          ((H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n)).toHistory.time e.succ →
-        2 * max (3 / r ^ 2) (2 * Qb * (G n).flow.scalar (t n) (y n)) <
-          ((recordsX n e he).static b).neck.scale) ∧
-      Tg < (G n).flow.scalar (t n) (y n) * t n) := by
-    filter_upwards [hacc0, hwin Tg hTg0, hRlim.eventually_ge_atTop 1,
-      hL.eventually_gt_atTop (2 * (A + 8 * Tg / c)),
-      hL.eventually_ge_atTop (4 * (localPropagationRadius C2' / Real.sqrt (2 * Qb))),
-      hL.eventually_ge_atTop (Tg + 1),
-      hsepT Tg hTg0 (2 * Qb) (by linarith only [hQb1]),
-      hRt.eventually_gt_atTop Tg] with n h1 h2 h3 h4 h5 h6 h7 h8
-    exact ⟨⟨h1, h2⟩, ⟨h3, h4⟩, ⟨h5, h6⟩, h7, h8⟩
+  have hevn := (hacc0.and (hwin Tg hTg0)).and
+    (((hRlim.eventually_ge_atTop 1).and
+      (hL.eventually_gt_atTop (2 * (A + 8 * Tg / c)))).and
+      (((hL.eventually_ge_atTop (4 * (localPropagationRadius C2' / Real.sqrt (2 * Qb)))).and
+        (hL.eventually_ge_atTop (Tg + 1))).and
+        ((hsepT Tg hTg0 (2 * Qb) (by linarith only [hQb1])).and
+          (hRt.eventually_gt_atTop Tg))))
   refine ⟨K₀, hK₀, ?_⟩
   filter_upwards [hev1, hev2, hφ.tendsto_atTop.eventually hev3,
     hφ.tendsto_atTop.eventually hevn] with i h1 h2 h3 h4
   generalize φ i = n at h1 h2 h3 h4 ⊢
   obtain ⟨⟨hεn, hwn⟩, ⟨hRn1, hL1⟩, ⟨hL2, hL3⟩, hsc, hRtn⟩ := h4
   set KH := (H n).extendAt (hend n) (G n) (hGi n) (hat n) (hts n) with hKH
-  set Rn : ℝ := (G n).flow.scalar (t n) (y n) with hRndef
-  have hR' : 0 < Rn := by linarith only [hRn1]
+  set Rn : ℝ := scalarR n with hRndef
+  have hR' : 0 < Rn := lt_of_lt_of_le zero_lt_one hRn1
   have hut0 : 0 ≤ t n - Tg / Rn := by
-    rw [sub_nonneg, div_le_iff₀ hR']
-    linarith only [hRtn]
+    rw [sub_nonneg, div_le_iff₀ hR', mul_comm]
+    exact hRtn.le
   let uu : Icc (0 : ℝ) KH.toHistory.horizon :=
     ⟨t n - Tg / Rn, hut0, show t n - Tg / Rn ≤ t n from sub_le_self _ (div_pos hTg0 hR').le⟩
   refine h3 (ys n) (hys n) uu rfl ?_
@@ -474,18 +466,18 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
   obtain ⟨ℓ, K, hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hmarg⟩ :=
     hnum (R := Rn) (L := L n) (D := A) (T := Tg) hRn1 (by linarith only [hL1])
       (by linarith only [hL2])
-  have hL0 : 0 ≤ L n := by linarith only [hL3, hTg0]
-  have hL1' : 1 ≤ L n := by linarith only [hL3, hTg0]
+  have hL1' : 1 ≤ L n := (le_add_of_nonneg_left hTg0.le).trans hL3
+  have hL0 : 0 ≤ L n := zero_le_one.trans hL1'
   have hTL : Tg ≤ L n ^ 2 :=
-    calc Tg ≤ L n := by linarith only [hL3]
-      _ = L n * 1 := by ring
-      _ ≤ L n * L n := mul_le_mul_of_nonneg_left hL1' hL0
-      _ = L n ^ 2 := by ring
-  have haS : aSeed n ≤ w := show (aSeed n : ℝ) ≤ w by linarith only [hwn, huw']
+    calc Tg ≤ Tg + 1 := le_add_of_nonneg_right zero_le_one
+      _ ≤ L n := hL3
+      _ ≤ L n ^ 2 := by
+        simpa only [mul_one, pow_two] using mul_le_mul_of_nonneg_left hL1' hL0
+  have haS : aSeed n ≤ w := show (aSeed n : ℝ) ≤ w from hwn.trans huw'
   have haL : (t n : ℝ) - L n ^ 2 / Rn ≤ w := by
     have h := (div_le_div_iff_of_pos_right hR').2 hTL
-    linarith only [h, huw']
-  have hdepth : (t n : ℝ) - w ≤ Tg / Rn := by linarith only [huw']
+    exact (sub_le_sub_left h (t n)).trans huw'
+  have hdepth : (t n : ℝ) - w ≤ Tg / Rn := sub_le_comm.mp huw'
   have hRa' : 1 ≤ Rn * w := (hRa n).trans (mul_le_mul_of_nonneg_left haS hR'.le)
   have ha₁' : (a₁ : ℝ) = t n - T' / Rn := ha₁
   have hdepthx : (a₁ : ℝ) - w ≤ (Tg - T') / Rn := by
@@ -499,17 +491,11 @@ theorem crossingDepthHI_extend_noJ10_sepT_HSX
     (hsT n) (has n) (ys n) (L n) hR' hL0 (hgood n) hstep hQaQb hK₁9 hK₁ haS hwa' ha₁t haL
     hdepthx B A₁ hA₁ hancB
   -- crossing 条件保护
-  have hnc : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀X n ≤ KH.toHistory.time e.succ)
-      (w' : (KH.toHistory.stage e.succ).Carrier),
-      (∀ b, metricScalarAt (KH.toHistory.event e).outputMetric w' <
-        ((recordsX n e he).static b).neck.scale / 2) →
-      ¬ ∃ (b : (KH.toHistory.event e).RetainedBoundaryIndex)
-        (x' : standardCapWindow (qX n).modelRadius),
-        w' = ((recordsX n e he).static b).window x' ∧ ‖x'.val‖ < (qX n).modelRadius := by
-    intro e he w' hw'
+  have hnc := fun e he w' hw' => by
     have h := hnc0 (recordsX n e he) ((haccX n).trans (hεn.trans (min_le_left _ _))) (hmX n)
       (hcanX n e he) (Dcap := (qX n).modelRadius - 1) (le_of_eq (sub_add_cancel _ _)) w' hw'
-    simpa only [sub_add_cancel] using h
+    simp only [sub_add_cancel] at h
+    exact h
   have hscale' : ∀ (e : Fin KH.toHistory.eventCount) (he : T₀X n ≤ KH.toHistory.time e.succ) b,
       (w : ℝ) < KH.toHistory.time e.succ →
       2 * max (3 / r ^ 2) (2 * (Qb * Rn)) < ((recordsX n e he).static b).neck.scale := by

@@ -505,9 +505,9 @@ theorem covDerivConnectionDifference_g1_le
                         (leviCivitaConnectionOfMetric (I := I) g₂) x)))) *
               (Real.sqrt (g₁.inner x v v) * Real.sqrt (g₁.inner x w w) *
                 Real.sqrt (g₁.inner x u u))) := by
-      nlinarith [hkos, hT1, hT2, hT3, hT4', habs1, habs2, habs3, habs4]
+      linarith only [hkos, hT1, hT2, hT3, hT4', habs1, habs2, habs3, habs4]
     have hdiv := le_of_mul_le_mul_left hmul hSBpos
-    linarith
+    linarith only [hdiv]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem covDerivConnectionDifference_gJet_le

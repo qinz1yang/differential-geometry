@@ -99,8 +99,8 @@ theorem eventually_pointed_zero_order_comparison
     Phi hlimit.carrier_eq hlimit.regular_eq
   let δ : ℝ := ε / 13
   have hδ : 0 < δ := div_pos hε (by norm_num)
-  have hδε : δ ≤ ε := by dsimp only [δ]; linarith
-  have hsmall : 12 * δ ≤ ε := by dsimp only [δ]; linarith
+  have hδε : δ ≤ ε := by dsimp only [δ]; linarith only [hε]
+  have hsmall : 12 * δ ≤ ε := by dsimp only [δ]; linarith only [hε]
   filter_upwards [pointed_metric_quadratic_uniform_on_closed_time Phi hsource
     (hab.trans hb) K hK hconv δ hδ, hG K hK] with i hi hGi
   obtain ⟨U, _hU, hKU, _hUsource, hpair⟩ := hGi
@@ -167,10 +167,15 @@ theorem eventually_pointed_zero_order_comparison
       · exact ((L.S.base.metric t).pos x v hv).le
     change (1 - ε) * (L.S.base.metric t).inner x v v ≤ (G i t).inner x v v ∧
       (G i t).inner x v v ≤ (1 + ε) * (L.S.base.metric t).inner x v v
-    constructor <;> nlinarith [mul_le_mul_of_nonneg_right hδε hnn]
+    have hmul := mul_le_mul_of_nonneg_right hδε hnn
+    constructor
+    · linarith only [h.1, hmul]
+    · linarith only [h.2, hmul]
   · intro p q hpq t ht x hx
-    have hp : p = 0 := by omega
-    have hq : q = 0 := by omega
+    have hp : p = 0 := Nat.eq_zero_of_le_zero ((Nat.le_add_right p (2 * q)).trans hpq)
+    have hqq : q ≤ 2 * q := by simpa only [two_mul] using Nat.le_add_right q q
+    have hq : q = 0 := Nat.eq_zero_of_le_zero
+      ((hqq.trans (Nat.le_add_left (2 * q) p)).trans hpq)
     subst p
     subst q
     rw [hjzero t]

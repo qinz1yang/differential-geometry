@@ -22,6 +22,43 @@ variable {V H M : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ V] [TopologicalSpace H] {I : ModelWithCorners ℝ V H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
+private theorem cylinder_height_mfderiv_snd (γ : ℝ → M × ℝ)
+    (hγ : ContMDiff 𝓘(ℝ) (I.prod 𝓘(ℝ)) 1 γ) (t : ℝ) :
+    mfderiv 𝓘(ℝ) 𝓘(ℝ) (fun s : ℝ => (γ s).2) t 1 =
+      (mfderiv 𝓘(ℝ) (I.prod 𝓘(ℝ)) γ t 1).2 := by
+  change mfderiv 𝓘(ℝ) 𝓘(ℝ) (Prod.snd ∘ γ) t 1 = _
+  rw [mfderiv_comp t mdifferentiableAt_snd (hγ.mdifferentiable (by simp) t),
+    mfderiv_snd]
+  rfl
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+private theorem cylinder_height_enorm_le (g : SmoothRiemannianMetric I M)
+    (q : M × ℝ) (v : TangentSpace (I.prod 𝓘(ℝ)) q) :
+    letI : RiemannianBundle (TangentSpace (I.prod 𝓘(ℝ)) : M × ℝ → Type _) :=
+      ⟨(cylinderMetric g).toRiemannianMetric⟩
+    ‖(v.2 : ℝ)‖ₑ ≤ ‖v‖ₑ := by
+  let : RiemannianBundle (TangentSpace (I.prod 𝓘(ℝ)) : M × ℝ → Type _) :=
+    ⟨(cylinderMetric g).toRiemannianMetric⟩
+  have hnonneg (u : TangentSpace I q.1) : 0 ≤ g.inner q.1 u u := by
+    by_cases hu : u = 0
+    · subst u
+      rw [map_zero (g.inner q.1)]
+      exact le_rfl
+    · exact (g.pos q.1 u hu).le
+  have hg := hnonneg (v.1 : TangentSpace I q.1)
+  calc
+    ‖(v.2 : ℝ)‖ₑ = ENNReal.ofReal |v.2| := by
+      rw [← ofReal_norm, Real.norm_eq_abs]
+    _ ≤ ENNReal.ofReal (Real.sqrt ((cylinderMetric g).inner q v v)) := by
+      apply ENNReal.ofReal_le_ofReal
+      apply Real.le_sqrt_of_sq_le
+      rw [cylinderMetric_inner, sq_abs, pow_two]
+      exact le_add_of_nonneg_left hg
+    _ = ‖v‖ₑ := by
+      rw [← ofReal_norm, norm_eq_sqrt_real_inner]
+      rfl
+
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem cylinder_height_edist_le (g : SmoothRiemannianMetric I M)
@@ -30,47 +67,20 @@ private theorem cylinder_height_edist_le (g : SmoothRiemannianMetric I M)
   let : RiemannianBundle (TangentSpace (I.prod 𝓘(ℝ)) : M × ℝ → Type _) :=
     ⟨(cylinderMetric g).toRiemannianMetric⟩
   have hnorm (q : M × ℝ) (v : TangentSpace (I.prod 𝓘(ℝ)) q) :
-      ‖(v.2 : ℝ)‖ₑ ≤ ‖v‖ₑ := by
-    have hnonneg (u : TangentSpace I q.1) : 0 ≤ g.inner q.1 u u := by
-      by_cases hu : u = 0
-      · subst u
-        rw [map_zero (g.inner q.1)]
-        exact le_rfl
-      · exact (g.pos q.1 u hu).le
-    have hg := hnonneg (v.1 : TangentSpace I q.1)
-    calc
-      ‖(v.2 : ℝ)‖ₑ = ENNReal.ofReal |v.2| := by
-        rw [← ofReal_norm, Real.norm_eq_abs]
-      _ ≤ ENNReal.ofReal (Real.sqrt ((cylinderMetric g).inner q v v)) := by
-        apply ENNReal.ofReal_le_ofReal
-        apply Real.le_sqrt_of_sq_le
-        rw [cylinderMetric_inner]
-        nlinarith [sq_abs v.2]
-      _ = ‖v‖ₑ := by
-        rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-        rfl
+      ‖(v.2 : ℝ)‖ₑ ≤ ‖v‖ₑ := cylinder_height_enorm_le g q v
   change edist x.2 y.2 ≤ riemannianEDist (I.prod 𝓘(ℝ)) x y
   by_contra h
   obtain ⟨γ, hγ0, hγ1, hγ, hlen, _⟩ :=
     exists_lt_locally_constant_of_riemannianEDist_lt (lt_of_not_ge h)
       (a := (0 : ℝ)) (b := 1) zero_lt_one
-  have hη : ContMDiff 𝓘(ℝ) 𝓘(ℝ) 1 (fun t : ℝ => (γ t).2) :=
-    contMDiff_snd.comp hγ
-  have hdiff (t : ℝ) :
-      mfderiv 𝓘(ℝ) 𝓘(ℝ) (fun s : ℝ => (γ s).2) t 1 =
-        (mfderiv 𝓘(ℝ) (I.prod 𝓘(ℝ)) γ t 1).2 := by
-    change mfderiv 𝓘(ℝ) 𝓘(ℝ) (Prod.snd ∘ γ) t 1 = _
-    rw [mfderiv_comp t mdifferentiableAt_snd (hγ.mdifferentiable (by simp) t),
-      mfderiv_snd]
-    rfl
+  have hη : ContMDiff 𝓘(ℝ) 𝓘(ℝ) 1 (fun t : ℝ => (γ t).2) := hγ.snd
   have hproj : pathELength 𝓘(ℝ) (fun t : ℝ => (γ t).2) 0 1 ≤
       pathELength (I.prod 𝓘(ℝ)) γ 0 1 := by
-    rw [pathELength_eq_lintegral_mfderiv_Icc,
-      pathELength_eq_lintegral_mfderiv_Icc]
+    simp only [pathELength_eq_lintegral_mfderiv_Icc]
     apply lintegral_mono
     intro t
     dsimp only
-    rw [enorm_tangentSpace_vectorSpace, hdiff]
+    rw [enorm_tangentSpace_vectorSpace, cylinder_height_mfderiv_snd γ hγ]
     exact hnorm (γ t) _
   have hdist : edist x.2 y.2 ≤
       pathELength 𝓘(ℝ) (fun t : ℝ => (γ t).2) 0 1 := by

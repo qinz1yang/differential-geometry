@@ -131,15 +131,16 @@ theorem register_yields_closed_rows_gate4_OCL (K : ℕ) (hK : 10 ≤ K) (A : ℝ
               ∃ Rw : FC39RowsV2 (Wseq m) (BoundaryTori.empty (Wseq m)),
                 ClosedRowsLinkAtU74 S B (S.goodCut_OCL B N.strategy_below N.eps_lt) Rw ∧
                 Nonempty (StrongCertificate (Wseq m) (BoundaryTori.empty (Wseq m))) := by
-  obtain ⟨T, -, -, -, hR⟩ := register_yields_fdcFacts_RNUM K hK A hA Wseq gseq hf hg
-  refine ⟨T, fun R => ?_⟩
-  obtain ⟨εr, δ, Λz, h0, h14, n, hn⟩ := hR R
-  refine ⟨εr, δ, Λz, h0, h14, n, fun m hm => ?_⟩
-  obtain ⟨M, hne, hS⟩ := hn m hm
-  refine ⟨M, hne, fun x₀ => ?_⟩
-  obtain ⟨S, hx, ⟨N⟩, hB⟩ := hS x₀
-  exact ⟨S, hx, N, hB, fun B Ab X hsat faces rims hdesc hrank =>
-    S.closed_rows_gate4_OCL B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab ((hB B).facts _) X hsat
-      faces rims hdesc hrank⟩
+  exact (register_yields_fdcFacts_RNUM K hK A hA Wseq gseq hf hg).elim fun T hT =>
+    ⟨T, fun R => (hT.2.2.2 R).elim fun εr hεr => hεr.elim fun δ hδ =>
+      hδ.elim fun Λz hΛz => ⟨εr, δ, Λz, hΛz.1, hΛz.2.1,
+        hΛz.2.2.elim fun n hn => ⟨n, fun m hm => (hn m hm).elim fun M hM =>
+          ⟨M, hM.1, fun x₀ => (hM.2 x₀).elim fun S hS =>
+            hS.2.1.elim fun N =>
+              ⟨S, hS.1, N, hS.2.2, fun B Ab X hsat faces rims hdesc hrank =>
+                @ClosedChainEZRowsSource_RGC.closed_rows_gate4_OCL K T R (Wseq m)
+                  (gseq m) M δ εr Λz S B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab
+                  ((hS.2.2 B).facts (S.goodCut_OCL B N.strategy_below N.eps_lt)) X hsat
+                  faces rims hdesc hrank⟩⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

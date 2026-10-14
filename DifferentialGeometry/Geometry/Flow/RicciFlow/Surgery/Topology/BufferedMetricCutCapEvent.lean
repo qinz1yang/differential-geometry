@@ -127,6 +127,7 @@ private theorem exists_metricCutCapEvent_boundaryFrameReversing_of_buffered_fini
   let Φ : C(S, Ret) :=
     ⟨finiteRetainedCoreInclusion hL hδ f hf hdisj R ∘ e,
       (finiteRetainedCoreInclusion_isSmoothEmbedding ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj hs R).contMDiff.continuous.comp e.continuous⟩
+  have hMetric := bufferedRetainedCore_metric_eq hL hδ hδ1 f hf hdisj R hs U hRet gLimit.metric gRet hTensor
   let E : MetricCutCapEvent (OrientedThreeStage.ofSmoothOrientation M o)
       (OrientedThreeStage.ofSmoothOrientation Ret oRet) t₀ t₁ :=
     { discarded := OrientedThreeStage.ofSmoothOrientation Disc oDisc
@@ -151,7 +152,7 @@ private theorem exists_metricCutCapEvent_boundaryFrameReversing_of_buffered_fini
         intro x
         exact finiteCapSelectedDiffeomorph_symm_retained ThreeModel finrank_threeSpace_eq_three hL hδ f hf hdisj R
           (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj (e x).val) (e x).property
-      old_metric_eq := bufferedRetainedCore_metric_eq hL hδ hδ1 f hf hdisj R hs U hRet gLimit.metric gRet hTensor
+      old_metric_eq := hMetric
       old_contains_outside := fun x hx _ => hS ▸ hx
       every_child_meets_old := by
         intro c

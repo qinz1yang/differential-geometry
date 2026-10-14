@@ -195,23 +195,58 @@ private theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCu
   have hεfactory' : εc ≤ εfactory := hεc₀.trans (min_le_left _ _)
   have hεη : 2 * εc ≤ ηstar := by
     have hh := hεc₀.trans ((min_le_right _ _).trans (min_le_left _ _))
-    linarith
+    linarith only [hh]
   have hεm : (mstar : ℝ) + 1 ≤ εc⁻¹ := by
     have hh : εc ≤ ((mstar : ℝ) + 1)⁻¹ :=
       hεc₀.trans ((min_le_right _ _).trans (min_le_right _ _))
     simpa only [inv_inv] using inv_anti₀ hεc hh
   have hmFloor : mstar ≤ ⌊εc⁻¹⌋₊ + 1 :=
-    (Nat.le_floor (by linarith : (mstar : ℝ) ≤ εc⁻¹)).trans (Nat.le_succ _)
+    (Nat.le_floor (by linarith only [hεm] : (mstar : ℝ) ≤ εc⁻¹)).trans (Nat.le_succ _)
   obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
-    hδOriginal, rotation, hmarkN, side, horderN, hδ1', Nrecord, eOriginal,
-    hQ, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC, hpM, hpD,
-    hpAcc,
-    hprotected, hretained, hscale, hsource, hNrecord, hTube, hrecord, hvol, hcapNew⟩ :=
+    hδOriginal, rotation, hmarkN, side, horderN, hδ1', Nrecord, eOriginal, hcutoff⟩ :=
     hmake H initial htime D rfl rfl (heq_of_eq hinit) P hε hεc hεcε hεfactory' hfine Q hQscale
       hQnominal hQc
+  have hQ := hcutoff.1
+  have hG := hcutoff.2.1
+  have hL := hcutoff.2.2.1
+  have hBoundary := hcutoff.2.2.2.1
+  have hprefix := hcutoff.2.2.2.2.1
+  have hhor := hcutoff.2.2.2.2.2.1
+  have hcount := hcutoff.2.2.2.2.2.2.1
+  have hlasttime := hcutoff.2.2.2.2.2.2.2.1
+  have hlaststage := hcutoff.2.2.2.2.2.2.2.2.1
+  have hlastmetric := hcutoff.2.2.2.2.2.2.2.2.2.1
+  have hi := hcutoff.2.2.2.2.2.2.2.2.2.2.1
+  have hsrc := hcutoff.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsrcTime := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hout := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have houtTime := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hEvent := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have happend := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpδ := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpR := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpρ := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpFixed := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpC := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpM := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpD := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpAcc := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hprotected := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hretained := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hscale := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsource := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hNrecord := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hTube := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hrecord := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hvol := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hcapNew := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  clear hcutoff
   have hB : ∀ j, Nonempty (IncomingBackwardNeck K.toHistory i
       (((NOriginal j).monoDelta (hδOriginal j) hδ1').lowerOrder (horderN j)) (Real.sqrt Q⁻¹)) := by
+    clear hrecord hvol hcapNew hTube hNrecord eOriginal Nrecord
+      hmarkN rotation side hEvent hlastmetric hlaststage hlasttime hcount hhor
+      hprefix initialK hsrc hsrcTime hout houtTime hL hBoundary hprotected hretained
+      hpδ hpR hpρ hpFixed hpC hpM hpD hpAcc parameters hOld hQ
     obtain ⟨Eappend, hOldAppend, hInitial, hEappend, hK⟩ := happend
     have hEqE : Eappend = E := eq_of_heq hEappend
     subst Eappend
@@ -704,8 +739,9 @@ theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonica
     exists_neckRadius_terminalCorePresentation_with_radius_lower_bound_of_spatiallyCanonical.{u}
       hεP
   have hεbarTop : εbar ≤ eta := by
-    have hPeta : min εcoarse eta ≤ eta := min_le_right _ _
-    linarith
+    have hbarP : εbar ≤ min εcoarse eta :=
+      (le_mul_of_one_le_left hεbar.le (by norm_num : (1 : ℝ) ≤ 104000)).trans hεbarP
+    exact hbarP.trans (min_le_right _ _)
   refine ⟨fixed, c, hc, min εcoarse eta, εbar, hεP, hεbar, hεbarSmall, ?_⟩
   intro Dtrace Dbig r tol Ctime hmargin htol htolsmall hr hfit
   obtain ⟨εold, δold, hεold, hδold, hfactory⟩ :=
@@ -753,14 +789,45 @@ theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonica
   refine ⟨ρ, hρ, hρle, hmono, hmonoOn, hrecenter, hprotect, P, hradius,
     hqcore, hupper, hlow, hbase, ?_⟩
   obtain ⟨Qout, E, hOld, K, initialK, i, parameters, n, δOriginal, kOriginal, NOriginal,
-    hδOriginal, rotation, hmark, side, horder, hδ1', Nrecord, eOriginal,
-    hQpos, hG, hL, hBoundary, hprefix, hhor, hcount, hlasttime, hlaststage, hlastmetric,
-    hi, hsrc, hsrcTime, hout, houtTime, hEvent, happend, hpδ, hpR, hpρ, hpFixed, hpC,
-    hpM, hpDnew, hpAcc, hprotectedNew, hretained, hNscale, hsource, hNrecord, hTube,
-    hrecord, hvol, hcap⟩ :=
+    hδOriginal, rotation, hmark, side, horder, hδ1', Nrecord, eOriginal, hcutoff⟩ :=
     hmake p₀ hpD hpm hpε H initial htime ρold hInv s G L hsing
       (stepParameters.withNeckRadius ρ hρ) hinit hderiv hfinal P (min_le_left _ _) hεcut
       (min_le_left _ _) (min_le_right _ _) (hfine ρ hρ P hfineP) le_rfl hfloor
+  have hQpos := hcutoff.1
+  have hG := hcutoff.2.1
+  have hL := hcutoff.2.2.1
+  have hBoundary := hcutoff.2.2.2.1
+  have hprefix := hcutoff.2.2.2.2.1
+  have hhor := hcutoff.2.2.2.2.2.1
+  have hcount := hcutoff.2.2.2.2.2.2.1
+  have hlasttime := hcutoff.2.2.2.2.2.2.2.1
+  have hlaststage := hcutoff.2.2.2.2.2.2.2.2.1
+  have hlastmetric := hcutoff.2.2.2.2.2.2.2.2.2.1
+  have hi := hcutoff.2.2.2.2.2.2.2.2.2.2.1
+  have hsrc := hcutoff.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsrcTime := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hout := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have houtTime := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hEvent := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have happend := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpδ := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpR := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpρ := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpFixed := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpC := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpM := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpDnew := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hpAcc := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hprotectedNew := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hretained := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hNscale := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hsource := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hNrecord := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hTube := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hrecord := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hvol := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hcap := hcutoff.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  clear hcutoff
   obtain ⟨Record, hRecordDelta, hRecordOrder, hRecordNeck, hRecordScale, hRecordWindows⟩ :=
     hrecord
   have hcanE : E.incoming.SpatiallyCanonicalBefore εbar C1 C2 qcan D.endTime := by
@@ -769,7 +836,7 @@ theorem exists_horn_cutoff_record_with_uniform_volume_debit_of_spatiallyCanonica
   have hderivE : E.incoming.DerivativeBoundBefore Ctime qcan D.endTime := by
     rw [hG]
     exact hfinal
-  obtain ⟨hstdE, hstdK⟩ := htopology εbar hεbarTop E
+  obtain ⟨hstdE, hstdK⟩ := htopology εbar hεbarTop (H := K) (i := i) E
     hsrc hout hsrcTime houtTime hOld hEvent hBoundary parameters Record C1 C2 qcan
     (P.coreRadius ^ 2)⁻¹ Q hC2 hqcan hqcore hQtop
     (by rw [hpR]) (by intro j; rw [hRecordDelta]; exact hδbar) hRecordScale hcanE Ctime hderivE

@@ -181,22 +181,31 @@ theorem exists_insertedMetric_outer_curvature_gain :
     obtain ⟨hRs, hνs⟩ := curvature_restrict_subset hsub h x
     obtain ⟨hRr, hνr⟩ := curvature_restrict_subset (round_subset hAB)
       (insertedPullbackMetric hA hAB hη h) x
-    rw [rounded_restriction hA hAB hη h] at hRr hνr
+    have hm := rounded_restriction hA hAB hη h
+    have hRround := (congrArg
+      (fun g : SmoothRiemannianMetric IC (roundingCollar A) => metricScalarAt g x) hm).symm.trans hRr
+    have hνround := (congrArg
+      (fun g : SmoothRiemannianMetric IC (roundingCollar A) =>
+        leastCurvatureOperatorEigenvalueAt g x (metricAlgebraicCurvatureTensorAt g x))
+      hm).symm.trans hνr
     obtain ⟨hRp, hνp⟩ := pullback_curvature hA hAB hη h q
-    rw [hRs, hνs, hRr, hνr] at hg
-    have hxq : Opens.inclusion (round_subset hAB) x = q := by
-      apply Subtype.ext
-      rfl
-    have hxo : Opens.inclusion hsub x = Opens.inclusion (old_subset hAB) q := by
-      apply Subtype.ext
-      rfl
-    rw [hxq, hxo] at hg
-    exact ⟨hg.1.trans_eq hRp, hg.2.trans_eq (congrArg (fun t : ℝ => 2 * t) hνp)⟩
+    let d := (-deriv (deriv conformalFactor) q.val.2) / 2
+    exact ⟨(congrArg (fun t : ℝ => t + d) hRs.symm).le.trans
+        (hg.1.trans_eq (hRround.trans hRp)),
+      (congrArg (fun t : ℝ => 2 * t + d) hνs.symm).le.trans
+        (hg.2.trans_eq (congrArg (fun t : ℝ => 2 * t) (hνround.trans hνp)))⟩
   · obtain ⟨hR, hν⟩ := insertedMetric_retained_curvature hA hAB hη h q (le_of_eq hz.symm)
     have hD : deriv (deriv conformalFactor) 0 = 0 := by
       simpa only [show (2 : ℕ) = 1 + 1 from rfl, iteratedDeriv_succ,
         iteratedDeriv_one, iteratedDeriv_zero] using iteratedDeriv_conformalFactor_zero 2
-    rw [hz, hD, neg_zero, zero_div, add_zero, add_zero, hR, hν]
-    exact ⟨le_rfl, le_rfl⟩
+    have hd : (-deriv (deriv conformalFactor) q.val.2) / 2 = 0 := by
+      rw [hz, hD, neg_zero, zero_div]
+    exact ⟨((congrArg (fun t : ℝ =>
+        metricScalarAt h (Opens.inclusion (old_subset hAB) q) + t) hd).trans
+        (add_zero _)).trans hR.symm |>.le,
+      ((congrArg (fun t : ℝ =>
+        2 * leastCurvatureOperatorEigenvalueAt h (Opens.inclusion (old_subset hAB) q)
+          (metricAlgebraicCurvatureTensorAt h (Opens.inclusion (old_subset hAB) q)) + t)
+        hd).trans (add_zero _)).trans (congrArg (fun t : ℝ => 2 * t) hν.symm) |>.le⟩
 
 end DifferentialGeometry.PDE.RicciFlow.StandardCap

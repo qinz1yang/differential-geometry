@@ -1462,6 +1462,23 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe uLocalMin vLocalMin
 
+private theorem lagrangian_eqOn_of_eqOn_Icc
+    {Y : Type uLocalMin} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
+    [IsManifold ThreeModel ∞ Y] {D' : RealTimeInterval}
+    (R : SolutionOn (I := ThreeModel) (M := Y) D') (T : ℝ)
+    (eta zeta : ℝ → Y) (x y : ℝ) (hxy : x ≤ y) (heq : EqOn eta zeta (Icc x y)) :
+    EqOn (lRegularizedLagrangian R T eta) (lRegularizedLagrangian R T zeta) (uIoo x y) := by
+  intro t ht
+  rw [uIoo_of_le hxy] at ht
+  have hn : eta =ᶠ[𝓝 t] zeta := by
+    filter_upwards [Ioo_mem_nhds ht.1 ht.2] with z hz
+    exact heq (Ioo_subset_Icc_self hz)
+  have hv := hn.self_of_nhds
+  have hder := hn.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)
+  unfold lRegularizedLagrangian lVelocity
+  rw [hder, hv]
+  rfl
+
 theorem lRegularizedAction_le_of_minimal_event_competitor
     {P Q : OrientedThreeStage.{uLocalMin}} {a s b : ℝ}
     (E : MetricCutCapEvent P Q a s) (G : Q.IncomingSlab s b)
@@ -1570,21 +1587,6 @@ theorem lRegularizedAction_le_of_minimal_event_competitor
     · subst t
       exact (show beta' d = (f ∘ delta) d from piecewise_eq_of_mem (Iic d) (f ∘ delta) beta (show d ∈ Iic d from le_refl d)).trans hmatchRight
     · exact ite_eq_right (not_le.mpr ht)
-  have hlag {Y : Type uLocalMin} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
-      [IsManifold ThreeModel ∞ Y] {D' : RealTimeInterval}
-      (R : SolutionOn (I := ThreeModel) (M := Y) D')
-      (eta zeta : ℝ → Y) (x y : ℝ) (hxy : x ≤ y) (heq : EqOn eta zeta (Icc x y)) :
-      EqOn (lRegularizedLagrangian R T eta) (lRegularizedLagrangian R T zeta) (uIoo x y) := by
-    intro t ht
-    rw [uIoo_of_le hxy] at ht
-    have hn : eta =ᶠ[𝓝 t] zeta := by
-      filter_upwards [Ioo_mem_nhds ht.1 ht.2] with z hz
-      exact heq (Ioo_subset_Icc_self hz)
-    have hv := hn.self_of_nhds
-    have hder := hn.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel)
-    unfold lRegularizedLagrangian lVelocity
-    rw [hder, hv]
-    rfl
   have halphaIntLeft : IntervalIntegrable (lRegularizedLagrangian G.flow T alpha) volume l c := halphaInt.mono_set (by
     simpa only [uIcc_of_le hlc, uIcc_of_le hlw] using Icc_subset_Icc le_rfl hcw)
   have halphaIntRight : IntervalIntegrable (lRegularizedLagrangian G.flow T alpha) volume c w := halphaInt.mono_set (by
@@ -1596,10 +1598,10 @@ theorem lRegularizedAction_le_of_minimal_event_competitor
   have hgammaInt : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume c d :=
     ((intervalIntegrable_congr_ae hgammaLagLeft).mpr halphaIntRight).trans
       ((intervalIntegrable_congr_ae hgammaLagRight).mpr hbetaIntLeft)
-  have hlagAL := hlag G.flow alpha' alpha l c hlc halphaEqLeft
-  have hlagAR := hlag G.flow alpha' (g ∘ delta) c w hcw halphaEqRight
-  have hlagBL := hlag E.incoming.flow beta' (f ∘ delta) w d hwd hbetaEqLeft
-  have hlagBR := hlag E.incoming.flow beta' beta d r hdr hbetaEqRight
+  have hlagAL := lagrangian_eqOn_of_eqOn_Icc G.flow T alpha' alpha l c hlc halphaEqLeft
+  have hlagAR := lagrangian_eqOn_of_eqOn_Icc G.flow T alpha' (g ∘ delta) c w hcw halphaEqRight
+  have hlagBL := lagrangian_eqOn_of_eqOn_Icc E.incoming.flow T beta' (f ∘ delta) w d hwd hbetaEqLeft
+  have hlagBR := lagrangian_eqOn_of_eqOn_Icc E.incoming.flow T beta' beta d r hdr hbetaEqRight
   have hintAL := halphaIntLeft.congr_uIoo hlagAL.symm
   have hintAR := hgdeltaInt.congr_uIoo hlagAR.symm
   have hintBL := hfdeltaInt.congr_uIoo hlagBL.symm
@@ -1637,7 +1639,11 @@ theorem lRegularizedAction_le_of_minimal_event_competitor
       (intervalIntegral.integral_congr_ae_restrict hdeltaLagLeft)
       (intervalIntegral.integral_congr_ae_restrict hdeltaLagRight)
   rw [hgact, hdact]
-  linarith
+  have hcancel :=
+    (add_le_add_iff_left (lRegularizedAction G.flow T alpha l c)).mp
+      (by simpa only [add_assoc] using hwhole)
+  exact (add_le_add_iff_right (lRegularizedAction E.incoming.flow T beta d r)).mp
+    (by simpa only [add_assoc] using hcancel)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.MetricCutCapEvent
 

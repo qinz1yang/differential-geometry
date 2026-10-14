@@ -391,7 +391,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     by_cases hq : q ∈ Icc 0 T
     · rw [hAeq q hq]
       exact (hApos q hq z).isSymmetric
-    · simp only [A', ite_eq_right hq]
+    · rw [show A' q = 0 from if_neg hq]
       change (0 : V z →ₗ[ℝ] V z).IsSymmetric
       exact LinearMap.IsSymmetric.zero
   have hApos' : ∀ q ∈ Icc 0 T, ∀ z, (A' q z).IsPositive := by
@@ -426,9 +426,11 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
   have hnull : ∀ q z, satisfiesNullEigenvectorCondition (reaction' q z) := by
     intro q z
     by_cases hq : q ∈ Ioo 0 T
-    · simpa only [reaction', ite_eq_left hq] using hreactionNull q hq z
-    · intro B hB v hv
-      simp only [reaction', ite_eq_right hq, zero_apply, inner_zero_left, le_refl]
+    · rw [show reaction' q z = reaction q z from if_pos hq]
+      exact hreactionNull q hq z
+    · rw [show reaction' q z = (fun _ => 0) from if_neg hq]
+      intro B hB v hv
+      simp only [zero_apply, inner_zero_left, le_refl]
   have hlip : ∀ {a b : ℝ}, 0 ≤ a → a < b → b ≤ T →
       ∀ {K : Set M}, IsCompact K → ∀ R, ∃ Klip : NNReal,
         ∀ q ∈ Ioc a b, ∀ z ∈ K, LipschitzOnWith Klip (reaction' q z)
@@ -440,7 +442,7 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     refine ⟨Klip, ?_⟩
     intro q hq z hz
     by_cases hqT : q ∈ Ioo 0 T
-    · simp only [reaction', ite_eq_left hqT]
+    · rw [show reaction' q z = reaction q z from if_pos hqT]
       apply LipschitzOnWith.of_dist_le_mul
       intro B hB C hC
       rw [dist_eq_norm, dist_eq_norm]
@@ -448,8 +450,8 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
       rw [hcoe]
       exact hbound q ⟨hq.1.le, hq.2⟩ z hz B C hB.1.isSymmetric hC.1.isSymmetric
         (hB.2.trans (le_max_left _ _)) (hC.2.trans (le_max_left _ _))
-    · simpa only [reaction', ite_eq_right hqT] using
-        (LipschitzWith.const (0 : V z →L[ℝ] V z)).weaken
+    · rw [show reaction' q z = (fun _ => 0) from if_neg hqT]
+      exact (LipschitzWith.const (0 : V z →L[ℝ] V z)).weaken
           (show (0 : NNReal) ≤ Klip from zero_le) |>.lipschitzOnWith
   have hevol : ∀ q ∈ Ioo 0 T, ∀ z,
       HasDerivAt (fun r => A' r z)
@@ -463,15 +465,17 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     have hev : (fun r => A' r z) =ᶠ[𝓝 q] (fun r => A r z) := by
       filter_upwards [isOpen_Ioo.mem_nhds hq] with r hr
       rw [hAeq r ⟨hr.1.le, hr.2.le⟩]
-    simpa only [G, hAeq q hq', cov', reaction', ite_eq_left hq] using
-      (hevolution q hq z).congr_of_eventuallyEq hev
+    rw [hAeq q hq', show cov' q = cov q from if_pos hq,
+      show reaction' q z = reaction q z from if_pos hq]
+    exact (hevolution q hq z).congr_of_eventuallyEq hev
   have hbound : ∀ {a b : ℝ}, 0 ≤ a → a < b → b ≤ T → ∀ {K : Set M},
       IsCompact K → ∃ R, ∀ q ∈ Icc a b, ∀ z ∈ K, ‖A' q z‖ ≤ R := by
     intro a b ha hab hb K hK
     obtain ⟨R, -, hR⟩ := (isCompact_Icc.prod hK).exists_hom_bundle_opNorm_bound
       (hAcont'.mono fun p hp => ⟨⟨ha.trans hp.1.1, hp.1.2.trans hb⟩, mem_univ p.2⟩)
     exact ⟨R, fun q hq z hz => hR (q, z) ⟨hq, hz⟩⟩
-  have hmain := finrank_range_le_at_later_time_of_interior_evolution
+  rw [← hAeq s ⟨hs, hst.le.trans ht⟩, ← hAeq t ⟨hs.trans hst.le, ht⟩]
+  exact finrank_range_le_at_later_time_of_interior_evolution
     G cov' hcov' hT A' hAsymm' hApos'
     (fun k hk => hAcont'.lowerKyFanSum_bundle (fun p => hAsymm' p.1 p.2) hk)
     hbound X reaction' hnull hlip
@@ -481,8 +485,6 @@ theorem finrank_range_le_at_later_time_of_contMDiffOn_on_Icc
     (fun _ _ => rfl)
     (fun q hq z => (hevol q hq z).differentiableAt)
     (fun q hq z => (hevol q hq z).deriv) hs hst ht x y
-  rw [hAeq s ⟨hs, hst.le.trans ht⟩, hAeq t ⟨hs.trans hst.le, ht⟩] at hmain
-  exact hmain
 
 theorem finrank_range_spatially_constant_and_locally_constant_of_contMDiffOn_on_Icc
     [I.Boundaryless] [ConnectedSpace M]

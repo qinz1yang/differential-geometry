@@ -971,6 +971,67 @@ private lemma pouPull_eq_zero_off_kernelR (α : M) (y : EuclN)
   refine ⟨(extChartAt I α) b, ⟨b, hb_support, rfl⟩, ?_⟩
   rw [h_round]; simp
 
+private lemma reverse_sq_le_of_sum_bound
+    (a b : ℕ → ℝ) (F C N : ℝ) (j J : ℕ)
+    (hF : 0 ≤ F) (hFle : F ≤ C * ∑ i ∈ Finset.range (j + 1), a i)
+    (hN : 0 ≤ N) (hj : j ≤ J)
+    (ha : ∀ i ∈ Finset.range (j + 1), a i ^ 2 ≤ N * b i)
+    (hb : ∀ i, 0 ≤ b i) :
+    F ^ 2 ≤ C ^ 2 * ((J + 1 : ℕ) : ℝ) * N * ∑ i ∈ Finset.range (J + 1), b i := by
+  have hsum : (∑ i ∈ Finset.range (j + 1), a i ^ 2) ≤
+      N * ∑ i ∈ Finset.range (J + 1), b i := by
+    calc
+      (∑ i ∈ Finset.range (j + 1), a i ^ 2)
+          ≤ ∑ i ∈ Finset.range (j + 1), N * b i := Finset.sum_le_sum ha
+      _ = N * ∑ i ∈ Finset.range (j + 1), b i := by rw [Finset.mul_sum]
+      _ ≤ N * ∑ i ∈ Finset.range (J + 1), b i := by
+        apply mul_le_mul_of_nonneg_left _ hN
+        refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun i _ _ => hb i)
+        intro i hi
+        exact Finset.mem_range.mpr
+          (lt_of_lt_of_le (Finset.mem_range.mp hi) (Nat.succ_le_succ hj))
+  have hcs := sq_sum_le_card_mul_sum_sq (s := Finset.range (j + 1)) (f := a)
+  rw [Finset.card_range] at hcs
+  have hcard : ((j + 1 : ℕ) : ℝ) ≤ ((J + 1 : ℕ) : ℝ) := by
+    exact_mod_cast Nat.succ_le_succ hj
+  calc
+    F ^ 2 ≤ (C * ∑ i ∈ Finset.range (j + 1), a i) ^ 2 :=
+      pow_le_pow_left₀ hF hFle 2
+    _ = C ^ 2 * (∑ i ∈ Finset.range (j + 1), a i) ^ 2 := mul_pow _ _ _
+    _ ≤ C ^ 2 * (((j + 1 : ℕ) : ℝ) * ∑ i ∈ Finset.range (j + 1), a i ^ 2) :=
+      mul_le_mul_of_nonneg_left hcs (sq_nonneg C)
+    _ ≤ C ^ 2 * (((J + 1 : ℕ) : ℝ) *
+        (N * ∑ i ∈ Finset.range (J + 1), b i)) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul hcard hsum (Finset.sum_nonneg (fun i _ => sq_nonneg _))
+          (Nat.cast_nonneg _)) (sq_nonneg C)
+    _ = C ^ 2 * ((J + 1 : ℕ) : ℝ) * N * ∑ i ∈ Finset.range (J + 1), b i := by ring
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma reverse_basis_sq_sum_le {j J : ℕ}
+    (f : ContinuousMultilinearMap ℝ (fun _ : Fin j => EuclN) ℝ)
+    (B : ℝ) (hB : ‖f‖ ^ 2 ≤ B) (hn : 1 ≤ Module.finrank ℝ E) (hj : j ≤ J) :
+    (∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
+      |f (fun i => EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2) ≤
+      ((Module.finrank ℝ E : ℕ) : ℝ) ^ J * B := by
+  classical
+  have heval : ∀ bIdx : Fin j → Fin (Module.finrank ℝ E),
+      |f (fun i => EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2 ≤
+        ‖f‖ ^ 2 := by
+    intro bIdx
+    have harg : (fun i => EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ (bIdx i)) =
+        basisTupleE (E := E) bIdx := by
+      funext i
+      simp only [basisTupleE, EuclideanSpace.basisFun_apply]
+    rw [harg]
+    exact pow_le_pow_left₀ (abs_nonneg _) (abs_apply_basisTupleE_le_opNorm (E := E) f bIdx) 2
+  have hcard : (Fintype.card (Fin j → Fin (Module.finrank ℝ E)) : ℝ) ≤
+      ((Module.finrank ℝ E : ℕ) : ℝ) ^ J := by
+    simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
+    exact pow_le_pow_right₀ (by exact_mod_cast hn) hj
+  exact (sum_univ_le_card_mul _ _ heval).trans
+    (mul_le_mul hcard hB (sq_nonneg _) (by positivity))
+
 omit [BoundarylessManifold I M] in
 private lemma reverse_pointwise_integrand_le
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (α : M) :
@@ -997,6 +1058,7 @@ private lemma reverse_pointwise_integrand_le
     iteratedFDeriv_rawPullR_le_zeroContent_sum (I := I) (M := M) g r s α (2 * k)
       (2 * k) (le_refl _)
   set n : ℕ := Module.finrank ℝ E with hn_def
+  have hnNat : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr (NeZero.ne n)
   set NpT : ℝ := (Fintype.card ((Fin r → Fin n) × (Fin s → Fin n)) : ℝ) with hNpT_def
   set Npmax : ℝ := (n : ℝ) ^ (r + (s + 2 * k)) with hNpmax_def
   have hNpT_nn : 0 ≤ NpT := by positivity
@@ -1025,124 +1087,33 @@ private lemma reverse_pointwise_integrand_le
       have hjk : j ≤ 2 * k := by have := Finset.mem_range.mp hj; omega
       set Fop : ℝ := ‖iteratedFDeriv ℝ j
         (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) y‖ with hFop_def
-      have h_eval_le : ∀ bIdx : Fin j → Fin n,
-          |(iteratedFDeriv ℝ j
-              (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) y)
-              (fun i => EuclideanSpace.basisFun (Fin n) ℝ (bIdx i))| ^ 2 ≤ Fop ^ 2 := by
-        intro bIdx
-        have h_le := abs_apply_basisTupleE_le_opNorm (E := E)
-          (iteratedFDeriv ℝ j (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2)
-            y) bIdx
-        have h_abs_nn : 0 ≤ |(iteratedFDeriv ℝ j
-            (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) y)
-            (fun i => EuclideanSpace.basisFun (Fin n) ℝ (bIdx i))| := abs_nonneg _
-        refine pow_le_pow_left₀ h_abs_nn ?_ 2
-        have harg : (fun i => EuclideanSpace.basisFun (Fin n) ℝ (bIdx i)) =
-            basisTupleE (E := E) bIdx := by
-          funext i
-          simp only [basisTupleE, EuclideanSpace.basisFun_apply]
-        rw [harg, hFop_def]
-        exact h_le
       have hFop_le : Fop ≤ Cpeel * ∑ i ∈ Finset.range (j + 1),
           tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
             (iteratedCovGrad g r s (0 + i) T) α y := by
         have := hCpeel T j hjk 0 (by omega) IJ.1 IJ.2 y hyK
-        simpa using this
+        simpa only [Nat.add_zero, iteratedCovGrad_zero] using this
       have hFop_sq : Fop ^ 2 ≤ Cpeel ^ 2 * ((2 * k + 1 : ℕ) : ℝ) * Npmax * Z := by
-        have hFop_nn : 0 ≤ Fop := norm_nonneg _
-        have hsum_nn : 0 ≤ ∑ i ∈ Finset.range (j + 1),
-            tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-              (iteratedCovGrad g r s (0 + i) T) α y :=
-          Finset.sum_nonneg (fun i _ => zeroContentR_nonneg (I := I) (M := M) _ _ _ _ _ _)
-        have h1 : Fop ^ 2 ≤ Cpeel ^ 2 * (∑ i ∈ Finset.range (j + 1),
-            tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-              (iteratedCovGrad g r s (0 + i) T) α y) ^ 2 := by
-          have := pow_le_pow_left₀ hFop_nn hFop_le 2
-          rw [mul_pow] at this; exact this
-        have h2 : (∑ i ∈ Finset.range (j + 1),
-            tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-              (iteratedCovGrad g r s (0 + i) T) α y) ^ 2 ≤
-            ((j + 1 : ℕ) : ℝ) * ∑ i ∈ Finset.range (j + 1),
-              (tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-                (iteratedCovGrad g r s (0 + i) T) α y) ^ 2 := by
-          have := sq_sum_le_card_mul_sum_sq (s := Finset.range (j + 1))
-            (f := fun i => tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-              (iteratedCovGrad g r s (0 + i) T) α y)
-          rwa [Finset.card_range] at this
-        have h3 : (∑ i ∈ Finset.range (j + 1),
-            (tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-              (iteratedCovGrad g r s (0 + i) T) α y) ^ 2) ≤ Npmax * Z := by
-          have hstep : ∀ i ∈ Finset.range (j + 1),
-              (tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-                (iteratedCovGrad g r s (0 + i) T) α y) ^ 2 ≤
-              Npmax * tensorComponentSqSum (I := I) (M := M) g r (s + (0 + i))
-                (iteratedCovGrad g r s (0 + i) T) α y := by
-            intro i hi
-            have hcs := zeroContentR_sq_le_card_mul_hsZeroContentR (I := I) (M := M)
-              g r (s + (0 + i)) (iteratedCovGrad g r s (0 + i) T) α y
-            refine le_trans hcs ?_
-            apply mul_le_mul_of_nonneg_right _
-              (hsZeroContentR_nonneg (I := I) (M := M) _ _ _ _ _ _)
-            rw [show (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
-                (Fin (s + (0 + i)) → Fin (Module.finrank ℝ E)))) =
-                n ^ (r + (s + (0 + i))) by
-              rw [Fintype.card_prod, Fintype.card_fun, Fintype.card_fun,
-                Fintype.card_fin, Fintype.card_fin, Fintype.card_fin, ← pow_add, hn_def]]
-            rw [hNpmax_def]
-            have hexp : r + (s + (0 + i)) ≤ r + (s + 2 * k) := by
-              have := Finset.mem_range.mp hi; omega
-            have hn1 : (1 : ℝ) ≤ (n : ℝ) := by
-              have : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr (NeZero.ne n); exact_mod_cast this
-            exact_mod_cast pow_le_pow_right₀ hn1 hexp
-          calc (∑ i ∈ Finset.range (j + 1),
-                (tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-                  (iteratedCovGrad g r s (0 + i) T) α y) ^ 2)
-              ≤ ∑ i ∈ Finset.range (j + 1),
-                  Npmax * tensorComponentSqSum (I := I) (M := M) g r (s + (0 + i))
-                    (iteratedCovGrad g r s (0 + i) T) α y :=
-                Finset.sum_le_sum hstep
-            _ = Npmax * ∑ i ∈ Finset.range (j + 1),
-                  tensorComponentSqSum (I := I) (M := M) g r (s + (0 + i))
-                    (iteratedCovGrad g r s (0 + i) T) α y := by rw [Finset.mul_sum]
-            _ ≤ Npmax * Z := by
-                apply mul_le_mul_of_nonneg_left _ hNpmax_nn
-                rw [hZ_def]
-                refine Finset.sum_le_sum_of_subset_of_nonneg ?_
-                  (fun i _ _ => hsZeroContentR_nonneg (I := I) (M := M) _ _ _ _ _ _)
-                intro x hx
-                exact Finset.mem_range.mpr
-                  (lt_of_lt_of_le (Finset.mem_range.mp hx)
-                    (Nat.succ_le_succ hjk))
-        calc Fop ^ 2
-            ≤ Cpeel ^ 2 * (∑ i ∈ Finset.range (j + 1),
-                tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-                  (iteratedCovGrad g r s (0 + i) T) α y) ^ 2 := h1
-          _ ≤ Cpeel ^ 2 * (((j + 1 : ℕ) : ℝ) * ∑ i ∈ Finset.range (j + 1),
-              (tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
-                (iteratedCovGrad g r s (0 + i) T) α y) ^ 2) :=
-              mul_le_mul_of_nonneg_left h2 (by positivity)
-          _ ≤ Cpeel ^ 2 * (((2 * k + 1 : ℕ) : ℝ) * (Npmax * Z)) := by
-              apply mul_le_mul_of_nonneg_left _ (by positivity)
-              apply mul_le_mul _ h3 (by positivity) (by positivity)
-              exact_mod_cast Nat.succ_le_succ hjk
-          _ = Cpeel ^ 2 * ((2 * k + 1 : ℕ) : ℝ) * Npmax * Z := by ring
-      calc (∑ bIdx : Fin j → Fin n,
-            |(iteratedFDeriv ℝ j
-                  (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) y)
-                (fun i => EuclideanSpace.basisFun (Fin n) ℝ (bIdx i))| ^ 2)
-          ≤ ∑ _bIdx : Fin j → Fin n, Fop ^ 2 :=
-            Finset.sum_le_sum (fun bIdx _ => h_eval_le bIdx)
-        _ = ((n : ℝ) ^ j) * Fop ^ 2 := by
-            rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-            congr 1
-            rw [show (Fintype.card (Fin j → Fin n)) = n ^ j by
-              rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]]
-            push_cast; ring
-        _ ≤ ((n : ℝ) ^ (2 * k)) * (Cpeel ^ 2 * ((2 * k + 1 : ℕ) : ℝ) * Npmax * Z) := by
-            apply mul_le_mul _ hFop_sq (sq_nonneg _) (by positivity)
-            have hn1 : (1 : ℝ) ≤ (n : ℝ) := by
-              have : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr (NeZero.ne n); exact_mod_cast this
-            exact pow_le_pow_right₀ hn1 hjk
+        refine reverse_sq_le_of_sum_bound
+          (fun i => tensorComponentAbsSum (I := I) (M := M) g r (s + (0 + i))
+            (iteratedCovGrad g r s (0 + i) T) α y)
+          (fun i => tensorComponentSqSum (I := I) (M := M) g r (s + (0 + i))
+            (iteratedCovGrad g r s (0 + i) T) α y)
+          Fop Cpeel Npmax j (2 * k) (norm_nonneg _) hFop_le hNpmax_nn hjk ?_
+          (fun i => hsZeroContentR_nonneg (I := I) (M := M) _ _ _ _ _ _)
+        intro i hi
+        refine (zeroContentR_sq_le_card_mul_hsZeroContentR (I := I) (M := M)
+          g r (s + (0 + i)) (iteratedCovGrad g r s (0 + i) T) α y).trans ?_
+        refine mul_le_mul_of_nonneg_right ?_
+          (hsZeroContentR_nonneg (I := I) (M := M) _ _ _ _ _ _)
+        change (Fintype.card ((Fin r → Fin n) × (Fin (s + (0 + i)) → Fin n)) : ℝ) ≤
+          (n : ℝ) ^ (r + (s + 2 * k))
+        apply card_component_index_le_pow n r s (0 + i) (2 * k) hnNat
+        have hi' := Finset.mem_range.mp hi
+        omega
+      exact reverse_basis_sq_sum_le (E := E)
+        (iteratedFDeriv ℝ j
+          (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) y)
+        (Cpeel ^ 2 * ((2 * k + 1 : ℕ) : ℝ) * Npmax * Z) hFop_sq hnNat hjk
     have hLHS_le : (∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
         ∑ j ∈ Finset.range (2 * k + 1),
           ∑ bIdx : Fin j → Fin n,
@@ -1172,19 +1143,7 @@ private lemma reverse_pointwise_integrand_le
           _ = ((2 * k + 1 : ℕ) : ℝ) * (((n : ℝ) ^ (2 * k)) *
               (Cpeel ^ 2 * ((2 * k + 1 : ℕ) : ℝ) * Npmax * Z)) := by
               rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-      calc (∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
-            ∑ j ∈ Finset.range (2 * k + 1),
-              ∑ bIdx : Fin j → Fin n,
-                |(iteratedFDeriv ℝ j
-                      (tensorComponentEuclideanChart (I := I) (M := M) g r s T α IJ.1 IJ.2) y)
-                    (fun i => EuclideanSpace.basisFun (Fin n) ℝ (bIdx i))| ^ 2)
-          ≤ ∑ _IJ : (Fin r → Fin n) × (Fin s → Fin n),
-              ((2 * k + 1 : ℕ) : ℝ) * (((n : ℝ) ^ (2 * k)) *
-                (Cpeel ^ 2 * ((2 * k + 1 : ℕ) : ℝ) * Npmax * Z)) :=
-            Finset.sum_le_sum (fun IJ _ => hper_IJ IJ)
-        _ = NpT * ((2 * k + 1 : ℕ) : ℝ) * ((n : ℝ) ^ (2 * k)) *
-            (Cpeel ^ 2 * ((2 * k + 1 : ℕ) : ℝ) * Npmax * Z) := by
-            rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hNpT_def]; ring
+      exact (sum_univ_le_card_mul _ _ hper_IJ).trans_eq (by rw [hNpT_def]; ring)
     calc ρ * (∑ IJ : (Fin r → Fin n) × (Fin s → Fin n),
           ∑ j ∈ Finset.range (2 * k + 1),
             ∑ bIdx : Fin j → Fin n,
@@ -1198,7 +1157,8 @@ private lemma reverse_pointwise_integrand_le
             (Cpeel ^ 2 * ((2 * k + 1 : ℕ) : ℝ) * Npmax)) * (ρ * Z) := by ring
   · have hρ0 : ρ = 0 :=
       pouPull_eq_zero_off_kernelR (I := I) (M := M) α y hy hyK
-    rw [hρ0]; simp
+    rw [hρ0]
+    simp only [zero_mul, mul_zero, le_refl]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in

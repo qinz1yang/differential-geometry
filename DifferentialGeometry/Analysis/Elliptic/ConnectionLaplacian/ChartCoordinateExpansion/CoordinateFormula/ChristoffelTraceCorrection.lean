@@ -213,6 +213,28 @@ private lemma wTraceCoordPullback_contDiffOn
   exact (chartInvGramEuclid_contDiffOn (I := I) g α k l).mul
     (chartChristoffelEuclid_contDiffOn (I := I) g α l k m)
 
+private lemma christoffelTrace_regroup_weighted_sum
+    {ι κ μ : Type*} [Fintype ι] [Fintype κ] [Fintype μ]
+    (G : ι → κ → ℝ) (C : ι → κ → μ → ℝ) (U : μ → ℝ) :
+    (∑ k, ∑ l, G k l * ∑ m, C k l m * U m) =
+      ∑ m, (∑ k, ∑ l, G k l * C k l m) * U m := by
+  have hExpand : (∑ k, ∑ l, G k l * ∑ m, C k l m * U m) =
+      ∑ k, ∑ l, ∑ m, G k l * C k l m * U m := by
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    refine Finset.sum_congr rfl (fun l _ => ?_)
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun m _ => (mul_assoc _ _ _).symm)
+  have hReorder : (∑ k, ∑ l, ∑ m, G k l * C k l m * U m) =
+      ∑ m, (∑ k, ∑ l, G k l * C k l m) * U m := by
+    rw [Finset.sum_congr rfl (fun k (_ : k ∈ Finset.univ) =>
+      Finset.sum_comm (f := fun l m => G k l * C k l m * U m))]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun m _ => ?_)
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    rw [Finset.sum_mul]
+  exact hExpand.trans hReorder
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma christoffelTrace_proj_eq_wCoord_sum
@@ -244,96 +266,72 @@ private lemma christoffelTrace_proj_eq_wCoord_sum
                 (fun z : M => T₀.toSection z) b
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) := by
   classical
-  set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-    (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
+  let y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
+    (toEuclidean (E := E)) ((extChartAt I α) b)
   have hb_source : b ∈ (extChartAt I α).source :=
     chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb
-  have hsymm_te : (toEuclidean (E := E)).symm y = (extChartAt I α) b := by
-    rw [hy_def]; exact (toEuclidean (E := E)).symm_apply_apply _
+  have hsymm_te : (toEuclidean (E := E)).symm y = (extChartAt I α) b :=
+    (toEuclidean (E := E)).symm_apply_apply _
   have hleft_inv : (extChartAt I α).symm ((extChartAt I α) b) = b :=
     (extChartAt I α).left_inv hb_source
-  have hb_eq : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) = b := by
-    rw [hsymm_te, hleft_inv]
-  set L : TensorRSSpace r s I b →L[ℝ] ℝ :=
+  let L : TensorRSSpace r s I b →L[ℝ] ℝ :=
     (tensorChartComponentProjection (E := E) r s Idx Jdx).comp
       ((trivializationAt (TensorRSModel r s ℝ E)
           (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ b)
-    with hL_def
-  set Lcov : TangentSpace I b →L[ℝ] TensorRSSpace r s I b :=
+  let Lcov : TangentSpace I b →L[ℝ] TensorRSSpace r s I b :=
     (TensorRSNabla.tensorRSCovariantDerivative I M r s
         (LeviCivita (I := I) g)).toFun
       (fun z : M => T₀.toSection z) b
-    with hLcov_def
+  let G : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+    fun k l => chartInvGramMatrix (I := I) g α b k l
+  let C : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
+      Fin (Module.finrank ℝ E) → ℝ :=
+    fun k l m => chartChristoffel (I := I) g α l k m ((extChartAt I α) b)
+  let U : Fin (Module.finrank ℝ E) → ℝ :=
+    fun m => L (Lcov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))
   have hChristEval : ∀ k l m : Fin (Module.finrank ℝ E),
-      chartChristoffelEuclid (I := I) g α l k m y =
-        chartChristoffel (I := I) g α l k m ((extChartAt I α) b) := by
+      chartChristoffelEuclid (I := I) g α l k m y = C k l m := by
     intro k l m
     rw [chartChristoffelEuclid_def, hsymm_te]
   have hInvGramEval : ∀ k l : Fin (Module.finrank ℝ E),
-      chartInvGramEuclid (I := I) g α k l y = chartInvGramMatrix (I := I) g α b k l := by
+      chartInvGramEuclid (I := I) g α k l y = G k l := by
     intro k l
     rw [chartInvGramEuclid_def, chartInvGramOnE_def, hsymm_te, hleft_inv]
-  have hSummandLHS : ∀ k l : Fin (Module.finrank ℝ E),
+  have hSummand : ∀ k l : Fin (Module.finrank ℝ E),
       L (Lcov ((LeviCivita (I := I) g).toFun
             (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b))) =
-        ∑ m : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α l k m ((extChartAt I α) b) *
-            L (Lcov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)) := by
+        ∑ m : Fin (Module.finrank ℝ E), C k l m * U m := by
     intro k l
     rw [LeviCivita_chartBasisVec_alpha_basis_apply (I := I) (M := M) g α l k hb]
     rw [map_sum, map_sum]
     refine Finset.sum_congr rfl (fun m _ => ?_)
     rw [Lcov.map_smul, L.map_smul, smul_eq_mul]
-  have hExpand : (∑ k : Fin (Module.finrank ℝ E),
-        ∑ l : Fin (Module.finrank ℝ E),
-          chartInvGramMatrix (I := I) g α b k l *
-            L (Lcov ((LeviCivita (I := I) g).toFun
-                (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
-                (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))) =
-      ∑ k : Fin (Module.finrank ℝ E),
-        ∑ l : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g α b k l *
-              chartChristoffel (I := I) g α l k m ((extChartAt I α) b) *
-              L (Lcov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)) := by
+  have hExpand :
+      (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
+        G k l * L (Lcov ((LeviCivita (I := I) g).toFun
+          (fun z : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z) b
+          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l b)))) =
+      ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
+        G k l * ∑ m : Fin (Module.finrank ℝ E), C k l m * U m :=
+    Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl (fun l _ =>
+      congrArg (fun z : ℝ => G k l * z) (hSummand k l)))
+  have hCoeff : ∀ m : Fin (Module.finrank ℝ E),
+      (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
+        G k l * C k l m) = wTraceCoordPullback (I := I) (M := M) g α m y := by
+    intro m
+    unfold wTraceCoordPullback
     refine Finset.sum_congr rfl (fun k _ => ?_)
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [hSummandLHS k l, Finset.mul_sum]
-    refine Finset.sum_congr rfl (fun m _ => ?_)
-    exact (mul_assoc _ _ _).symm
-  have hReorder : (∑ k : Fin (Module.finrank ℝ E),
-        ∑ l : Fin (Module.finrank ℝ E),
-          ∑ m : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g α b k l *
-              chartChristoffel (I := I) g α l k m ((extChartAt I α) b) *
-              L (Lcov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) =
+    rw [hInvGramEval k l, hChristEval k l m]
+  have hCollect :
+      (∑ m : Fin (Module.finrank ℝ E),
+        (∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
+          G k l * C k l m) * U m) =
       ∑ m : Fin (Module.finrank ℝ E),
-        (∑ k : Fin (Module.finrank ℝ E),
-          ∑ l : Fin (Module.finrank ℝ E),
-            chartInvGramMatrix (I := I) g α b k l *
-              chartChristoffel (I := I) g α l k m ((extChartAt I α) b)) *
-          L (Lcov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)) := by
-    rw [Finset.sum_congr rfl (fun k (_ : k ∈ Finset.univ) => Finset.sum_comm
-      (f := fun (l : Fin (Module.finrank ℝ E)) (m : Fin (Module.finrank ℝ E)) =>
-        chartInvGramMatrix (I := I) g α b k l *
-          chartChristoffel (I := I) g α l k m ((extChartAt I α) b) *
-          L (Lcov (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))))]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun m _ => ?_)
-    rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl (fun k _ => ?_)
-    rw [Finset.sum_mul]
-  have hStep := hExpand.trans hReorder
-  rw [hL_def, hLcov_def] at hStep
-  simp only [ContinuousLinearMap.comp_apply] at hStep
-  rw [hStep]
-  refine Finset.sum_congr rfl (fun m _ => ?_)
-  congr 1
-  rw [wTraceCoordPullback]
-  refine Finset.sum_congr rfl (fun k _ => ?_)
-  refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [hInvGramEval k l, hChristEval k l m]
+        wTraceCoordPullback (I := I) (M := M) g α m y * U m :=
+    Finset.sum_congr rfl (fun m _ => congrArg (fun z : ℝ => z * U m) (hCoeff m))
+  exact hExpand.trans ((christoffelTrace_regroup_weighted_sum G C U).trans hCollect)
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -450,6 +448,76 @@ private lemma christoffelTraceZerothCoeff_contDiffOn
   exact (wTraceCoordPullback_contDiffOn (I := I) (M := M) g α m).neg.mul
     (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx I' Jdx J')
 
+private lemma christoffelTrace_neg_weighted_sum_add
+    {κ : Type*} [Fintype κ] (w p q : κ → ℝ) :
+    (- ∑ m, w m * (p m + q m)) =
+      (∑ m, (- w m) * p m) + ∑ m, (- w m) * q m := by
+  rw [← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl (fun m _ => ?_)
+  rw [← neg_mul, mul_add]
+
+private lemma christoffelTrace_diagonal_weighted_sum
+    {ι κ μ : Type*} [Fintype ι] [Fintype κ] [Fintype μ]
+    [DecidableEq ι] [DecidableEq κ]
+    (i₀ : ι) (j₀ : κ) (w : μ → ℝ) (p : ι → κ → μ → ℝ) :
+    (∑ m, w m * p i₀ j₀ m) =
+      ∑ i, ∑ j, ∑ m,
+        ((if i = i₀ ∧ j = j₀ then (1 : ℝ) else 0) * w m) * p i j m := by
+  classical
+  rw [Finset.sum_eq_single i₀]
+  · rw [Finset.sum_eq_single j₀]
+    · refine Finset.sum_congr rfl (fun m _ => ?_)
+      rw [ite_eq_left (show i₀ = i₀ ∧ j₀ = j₀ from ⟨rfl, rfl⟩), one_mul]
+    · intro j _ hj
+      refine Finset.sum_eq_zero (fun m _ => ?_)
+      rw [ite_eq_right (show ¬ (i₀ = i₀ ∧ j = j₀) from fun h => hj h.2),
+        zero_mul, zero_mul]
+    · intro hj
+      exact absurd (Finset.mem_univ _) hj
+  · intro i _ hi
+    refine Finset.sum_eq_zero (fun j _ => ?_)
+    refine Finset.sum_eq_zero (fun m _ => ?_)
+    rw [ite_eq_right (show ¬ (i = i₀ ∧ j = j₀) from fun h => hi h.1),
+      zero_mul, zero_mul]
+  · intro hi
+    exact absurd (Finset.mem_univ _) hi
+
+private lemma christoffelTrace_weighted_component_sum
+    {ι κ μ : Type*} [Fintype ι] [Fintype κ] [Fintype μ]
+    (w : μ → ℝ) (c : μ → ι → κ → ℝ) (u : ι → κ → ℝ) :
+    (∑ m, w m * ∑ i, ∑ j, c m i j * u i j) =
+      ∑ i, ∑ j, (∑ m, w m * c m i j) * u i j := by
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  rw [Finset.sum_mul]
+  exact Finset.sum_congr rfl (fun m _ => (mul_assoc _ _ _).symm)
+
+private lemma christoffelTrace_linear_correction
+    {ι κ μ : Type*} [Fintype ι] [Fintype κ] [Fintype μ]
+    [DecidableEq ι] [DecidableEq κ]
+    (i₀ : ι) (j₀ : κ) (w v q : μ → ℝ)
+    (p : ι → κ → μ → ℝ) (c : μ → ι → κ → ℝ) (u : ι → κ → ℝ)
+    (hv : ∀ m, v m = p i₀ j₀ m + q m)
+    (hq : ∀ m, q m = ∑ i, ∑ j, c m i j * u i j) :
+    (- ∑ m, w m * v m) =
+      (∑ i, ∑ j, ∑ m,
+        ((if i = i₀ ∧ j = j₀ then (1 : ℝ) else 0) * (- w m)) * p i j m) +
+      ∑ i, ∑ j, (∑ m, (- w m) * c m i j) * u i j := by
+  have hV : (∑ m, w m * v m) = ∑ m, w m * (p i₀ j₀ m + q m) :=
+    Finset.sum_congr rfl (fun m _ => congrArg (fun z : ℝ => w m * z) (hv m))
+  have hQ : (∑ m, (- w m) * q m) =
+      ∑ i, ∑ j, (∑ m, (- w m) * c m i j) * u i j :=
+    (Finset.sum_congr rfl (fun m _ =>
+      congrArg (fun z : ℝ => (- w m) * z) (hq m))).trans
+        (christoffelTrace_weighted_component_sum (fun m => - w m) c u)
+  exact (congrArg Neg.neg hV).trans
+    ((christoffelTrace_neg_weighted_sum_add w (p i₀ j₀) q).trans
+      (congrArg₂ (fun x z : ℝ => x + z)
+        (christoffelTrace_diagonal_weighted_sum i₀ j₀ (fun m => - w m) p) hQ))
+
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem christoffelTrace_correction_eq_T₀_linear
@@ -504,132 +572,59 @@ theorem christoffelTrace_correction_eq_T₀_linear
   · intro I' J'
     exact christoffelTraceZerothCoeff_contDiffOn (I := I) (M := M) g r s α Idx Jdx I' J'
   · intro T₀ b hb
-    set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-      (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
+    let y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
+      (toEuclidean (E := E)) ((extChartAt I α) b)
     have hb_source : b ∈ (extChartAt I α).source :=
       chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb
     have hb_target : (extChartAt I α) b ∈ (extChartAt I α).target :=
       (extChartAt I α).map_source hb_source
     have hy_mem : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α := ⟨(extChartAt I α) b, hb_target, rfl⟩
-    rw [christoffelTrace_proj_eq_wCoord_sum (I := I) (M := M) g r s α T₀ Idx Jdx hb]
-    have hStep2 :
-        (∑ m : Fin (Module.finrank ℝ E),
-          wTraceCoordPullback (I := I) (M := M) g α m y *
-            tensorChartComponentProjection (E := E) r s Idx Jdx
-              ((trivializationAt (TensorRSModel r s ℝ E)
-                  (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ b
-                ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-                    (LeviCivita (I := I) g)).toFun
-                  (fun z : M => T₀.toSection z) b
-                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)))) =
-        ∑ m : Fin (Module.finrank ℝ E),
-          wTraceCoordPullback (I := I) (M := M) g α m y *
-            (euclidPartial (E := E) m
-                (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y +
-              covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) := by
-      refine Finset.sum_congr rfl (fun m _ => ?_)
-      rw [chartα_proj_covRS_chartBasis_eq_euclidPartial_plus_lower
-        (I := I) (M := M) g r s α T₀ m Idx Jdx hb]
-    rw [hStep2]
-    have hStep3 :
-        (- ∑ m : Fin (Module.finrank ℝ E),
-            wTraceCoordPullback (I := I) (M := M) g α m y *
-              (euclidPartial (E := E) m
-                  (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y +
-                covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y)) =
-        (∑ m : Fin (Module.finrank ℝ E),
-          (- wTraceCoordPullback (I := I) (M := M) g α m y) *
-            euclidPartial (E := E) m
-              (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y) +
-        (∑ m : Fin (Module.finrank ℝ E),
-          (- wTraceCoordPullback (I := I) (M := M) g α m y) *
-            covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) := by
-      rw [← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
-      refine Finset.sum_congr rfl (fun m _ => ?_)
-      rw [← neg_mul, mul_add]
-    rw [hStep3]
-    have hPrincipal_block_eq :
-        (∑ m : Fin (Module.finrank ℝ E),
-          (- wTraceCoordPullback (I := I) (M := M) g α m y) *
-            euclidPartial (E := E) m
-              (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            ∑ m : Fin (Module.finrank ℝ E),
-              christoffelTracePrincipalCoeff (I := I) (M := M) g r s α Idx Jdx I' J' m y *
-                euclidPartial (E := E) m
-                  (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-                    (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y := by
-      rw [Finset.sum_eq_single Idx]
-      · rw [Finset.sum_eq_single Jdx]
-        · refine Finset.sum_congr rfl (fun m _ => ?_)
-          unfold christoffelTracePrincipalCoeff
-          simp [and_self]
-        · intro J' _ hJne
-          refine Finset.sum_eq_zero (fun m _ => ?_)
-          unfold christoffelTracePrincipalCoeff
-          simp [hJne]
-        · intro hJ; exact absurd (Finset.mem_univ _) hJ
-      · intro I' _ hIne
-        refine Finset.sum_eq_zero (fun J' _ => ?_)
-        refine Finset.sum_eq_zero (fun m _ => ?_)
-        unfold christoffelTracePrincipalCoeff
-        simp [hIne]
-      · intro hI; exact absurd (Finset.mem_univ _) hI
-    have hZeroth_block_eq :
-        (∑ m : Fin (Module.finrank ℝ E),
-          (- wTraceCoordPullback (I := I) (M := M) g α m y) *
-            covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) =
-        ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-          ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-            christoffelTraceZerothCoeff (I := I) (M := M) g r s α Idx Jdx I' J' y *
-              DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-                (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y := by
-      have hLowerEq : ∀ m,
-          covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y =
-          ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-            ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-              covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx I' Jdx J' y *
-                DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-                  (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y := by
-        intro m
-        rw [covDerivComponent_lowerOrder_eq_linearCombination
-          (I := I) (M := M) g r s T₀ α m Idx Jdx y]
-        rw [← Finset.sum_product']
-        refine Finset.sum_congr rfl (fun p _ => ?_)
-        rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
+    let w : Fin (Module.finrank ℝ E) → ℝ :=
+      fun m => wTraceCoordPullback (I := I) (M := M) g α m y
+    let u : (Fin r → Fin (Module.finrank ℝ E)) →
+        (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
+      fun I' J' => DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+        (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y
+    let p : (Fin r → Fin (Module.finrank ℝ E)) →
+        (Fin s → Fin (Module.finrank ℝ E)) → Fin (Module.finrank ℝ E) → ℝ :=
+      fun I' J' m => euclidPartial (E := E) m
+        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
+          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J')) y
+    let c : Fin (Module.finrank ℝ E) →
+        (Fin r → Fin (Module.finrank ℝ E)) →
+        (Fin s → Fin (Module.finrank ℝ E)) → ℝ :=
+      fun m I' J' => covDerivLowerOrderCoeff (I := I) (M := M)
+        g r s α m Idx I' Jdx J' y
+    let v : Fin (Module.finrank ℝ E) → ℝ :=
+      fun m => tensorChartComponentProjection (E := E) r s Idx Jdx
+        ((trivializationAt (TensorRSModel r s ℝ E)
+            (fun z : M => TensorRSSpace r s I z) α).continuousLinearMapAt ℝ b
+          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
+              (LeviCivita (I := I) g)).toFun
+            (fun z : M => T₀.toSection z) b
+            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)))
+    let q : Fin (Module.finrank ℝ E) → ℝ :=
+      fun m => covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y
+    have hCov : ∀ m, v m = p Idx Jdx m + q m :=
+      fun m => chartα_proj_covRS_chartBasis_eq_euclidPartial_plus_lower
+        (I := I) (M := M) g r s α T₀ m Idx Jdx hb
+    have hLower : ∀ m,
+        q m = ∑ I' : Fin r → Fin (Module.finrank ℝ E),
+          ∑ J' : Fin s → Fin (Module.finrank ℝ E), c m I' J' * u I' J' := by
+      intro m
+      dsimp only [q]
+      rw [covDerivComponent_lowerOrder_eq_linearCombination
+        (I := I) (M := M) g r s T₀ α m Idx Jdx y]
+      rw [← Finset.sum_product']
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      exact congrArg (fun z : ℝ => c m a.1 a.2 * z)
+        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
           (I := I) (M := M) α
-          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α p.1 p.2) hy_mem]
-      have hSubst :
-          (∑ m : Fin (Module.finrank ℝ E),
-            (- wTraceCoordPullback (I := I) (M := M) g α m y) *
-              covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) =
-          ∑ m : Fin (Module.finrank ℝ E),
-            ∑ I' : Fin r → Fin (Module.finrank ℝ E),
-              ∑ J' : Fin s → Fin (Module.finrank ℝ E),
-                (- wTraceCoordPullback (I := I) (M := M) g α m y) *
-                  (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx I' Jdx J' y *
-                    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-                      (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y) := by
-        refine Finset.sum_congr rfl (fun m _ => ?_)
-        rw [hLowerEq m, Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun I' _ => ?_)
-        rw [Finset.mul_sum]
-      rw [hSubst]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun I' _ => ?_)
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun J' _ => ?_)
-      unfold christoffelTraceZerothCoeff
-      rw [Finset.sum_mul]
-      refine Finset.sum_congr rfl (fun m _ => ?_)
-      exact (mul_assoc _ _ _).symm
-    rw [hPrincipal_block_eq, hZeroth_block_eq]
+          (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α a.1 a.2) hy_mem).symm
+    exact (congrArg Neg.neg
+      (christoffelTrace_proj_eq_wCoord_sum (I := I) (M := M) g r s α T₀ Idx Jdx hb)).trans
+        (christoffelTrace_linear_correction Idx Jdx w v q p c u hCov hLower)
 
 end Elliptic
 end Analysis

@@ -731,6 +731,38 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad
     exact mul_le_mul_of_nonneg_right hf2 hNw_nn
   exact h3
 
+private lemma abs_add_sub_le_three_mul {a b c G nv nw np : ℝ}
+    (ha : |a| ≤ G * nw * nv * np)
+    (hb : |b| ≤ G * nv * nw * np)
+    (hc : |c| ≤ G * np * nw * nv) :
+    |a + b - c| ≤ 3 * G * nv * nw * np := by
+  calc
+    |a + b - c| ≤ |a + b| + |c| := abs_sub (a + b) c
+    _ ≤ |a| + |b| + |c| := add_le_add (abs_add_le a b) (le_refl |c|)
+    _ ≤ G * nw * nv * np + G * nv * nw * np + G * np * nw * nv :=
+      add_le_add (add_le_add ha hb) hc
+    _ = 3 * G * nv * nw * np := by ring
+
+private lemma le_of_coercive_triple {δ N G nv nw : ℝ}
+    (hδ : δ < 1) (hG : 0 ≤ G) (hnv : 0 ≤ nv) (hnw : 0 ≤ nw)
+    (h : 2 * (1 - δ) * N ^ 2 ≤ 3 * G * nv * nw * N) :
+    N ≤ (1 / (1 - δ)) * ((3 / 2) * G * nv * nw) := by
+  have hc : 0 < 1 - δ := sub_pos.mpr hδ
+  by_cases hN : N ≤ 0
+  · refine hN.trans ?_
+    exact mul_nonneg (div_nonneg (by norm_num) hc.le)
+      (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hG) hnv) hnw)
+  · have hNpos : 0 < N := lt_of_not_ge hN
+    have hlin : 2 * (1 - δ) * N ≤ 3 * G * nv * nw :=
+      (mul_le_mul_iff_right₀ hNpos).mp (by
+        simpa only [pow_two, mul_assoc, mul_comm, mul_left_comm] using h)
+    have hrhs : (1 / (1 - δ)) * ((3 / 2) * G * nv * nw) =
+        (3 * G * nv * nw) / (2 * (1 - δ)) := by
+      field_simp [ne_of_gt hc] <;> ring
+    rw [hrhs]
+    apply (le_div_iff₀ (mul_pos (by norm_num) hc)).2
+    simpa only [mul_comm] using hlin
+
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -755,10 +787,10 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
   let instTens : Bundle.RiemannianBundle
       (fun y : M => Tensor0SBundle.TensorRSSpace 0 3 I y) :=
     Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-  have hceil0 : 0 < 1 - δ₀ := by linarith
+  have hceil0 : 0 < 1 - δ₀ := sub_pos.mpr hδ₀
   refine ⟨(1 / (1 - δ₀)) * (3 / 2), by positivity, ?_⟩
   intro g₁ T h δ hδ hδ0 hbound x v w
-  have hcoeff : 0 < 1 - δ := by linarith
+  have hcoeff : 0 < 1 - δ := sub_pos.mpr (lt_of_le_of_lt hδ hδ₀)
   have hg₁ : ∀ (b : M) (u₁ u₂ : TangentSpace I b),
       g₁.inner b u₁ u₂ = g₀.inner b u₁ u₂ + ccTensorBilinSymm (I := I) g₀ T b u₁ u₂ :=
     fun b u₁ u₂ => h b u₁ u₂
@@ -775,91 +807,51 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
   set u : TangentSpace I x := PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v w with hu_def
   have hu_eq : PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) = u := by
     rw [hXx, hYx]
-  set θ : Tensor0SSpace 1 I x := koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x
-    with hθ_def
-  have hu_sharp : u = inverseMetricSharpFib (I := I) g₁ x θ := by
-    rw [← hu_eq, hθ_def]
-    exact connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ X Y x
-  set p : TangentSpace I x := inverseMetricSharpFib (I := I) g₀ x θ with hp_def
-  have hθ_flat : θ = g0FlatCLM (I := I) g₀ x p := by
-    rw [hp_def, g0FlatCLM_inverseMetricSharpFib (I := I) g₀ x θ]
   set Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-      (F := E) (V := (TangentSpace I : M → Type _)) x p).choose with hZ_def
-  have hZx : Z x = p := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-      (F := E) (V := (TangentSpace I : M → Type _)) x p).choose_spec
+      (F := E) (V := (TangentSpace I : M → Type _)) x u).choose with hZ_def
+  have hZx : Z x = u := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+      (F := E) (V := (TangentSpace I : M → Type _)) x u).choose_spec
   set Nv : ℝ := Real.sqrt (g₀.inner x v v) with hNv_def
   set Nw : ℝ := Real.sqrt (g₀.inner x w w) with hNw_def
-  set Np : ℝ := Real.sqrt (g₀.inner x p p) with hNp_def
+  set Nu : ℝ := Real.sqrt (g₀.inner x u u) with hNu_def
   set Gnorm : ℝ := ‖((covGrad (I := I) (M := M) g₀ 0 2 (ccTensor02Symm (I := I) g₀ T)).toSection x :
       Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hGnorm_def
   have hNv_nn : 0 ≤ Nv := Real.sqrt_nonneg _
   have hNw_nn : 0 ≤ Nw := Real.sqrt_nonneg _
-  have hNp_nn : 0 ≤ Np := Real.sqrt_nonneg _
+  have hNu_nn : 0 ≤ Nu := Real.sqrt_nonneg _
   have hGnorm_nn : 0 ≤ Gnorm := norm_nonneg _
-  have hpp_eq : g₀.inner x p p = g₁.inner x u (Z x) := by
-    have h1 : g₀.inner x p p =
-        cotangentToDualLinear (I := I) θ p := by
-      rw [hp_def, inverseMetricSharpFib_inner (I := I) g₀ x θ p]
-    rw [h1, cotangentToDualLinear_apply]
-    rw [show cotangentToDual (I := I) θ p = cotangentToDual (I := I) θ (Z x) from by
-      rw [hZx]]
-    rw [hθ_def]
-    rw [koszulCovGradCovec_dual_apply (I := I) (M := M) g₀ g₁ X Y x (Z x)]
-    rw [hu_eq]
-  have hkoszul : 2 * g₁.inner x u (Z x) =
+  have hkoszul : 2 * g₁.inner x u u =
       covGrad3Eval (I := I) (M := M) g₀ T X Y Z x
         + covGrad3Eval (I := I) (M := M) g₀ T Y X Z x
         - covGrad3Eval (I := I) (M := M) g₀ T Z X Y x := by
-    have h := connectionDifference_inner_eq_half_covGrad3Eval (I := I) (M := M) g₀ g₁ T hg₁ X Y Z x
-    rw [hu_eq] at h
-    exact h
+    have hk := connectionDifference_inner_eq_half_covGrad3Eval
+      (I := I) (M := M) g₀ g₁ T hg₁ X Y Z x
+    rw [hu_eq, hZx] at hk
+    exact hk
   have hbd1 := abs_covGrad3Eval_le (I := I) (M := M) g₀ T X Y Z x
   have hbd2 := abs_covGrad3Eval_le (I := I) (M := M) g₀ T Y X Z x
   have hbd3 := abs_covGrad3Eval_le (I := I) (M := M) g₀ T Z X Y x
-  rw [hXx, hYx, hZx, ← hGnorm_def, ← hNv_def, ← hNw_def, ← hNp_def] at hbd1 hbd2 hbd3
-  have htriple : |2 * g₀.inner x p p| ≤ 3 * Gnorm * Nv * Nw * Np := by
-    rw [hpp_eq, hkoszul]
-    have hsum : |covGrad3Eval (I := I) (M := M) g₀ T X Y Z x
-          + covGrad3Eval (I := I) (M := M) g₀ T Y X Z x
-          - covGrad3Eval (I := I) (M := M) g₀ T Z X Y x| ≤
-        |covGrad3Eval (I := I) (M := M) g₀ T X Y Z x|
-          + |covGrad3Eval (I := I) (M := M) g₀ T Y X Z x|
-          + |covGrad3Eval (I := I) (M := M) g₀ T Z X Y x| := by
-      have ht1 := abs_sub (covGrad3Eval (I := I) (M := M) g₀ T X Y Z x
-          + covGrad3Eval (I := I) (M := M) g₀ T Y X Z x)
-        (covGrad3Eval (I := I) (M := M) g₀ T Z X Y x)
-      have ht2 := abs_add_le (covGrad3Eval (I := I) (M := M) g₀ T X Y Z x)
-        (covGrad3Eval (I := I) (M := M) g₀ T Y X Z x)
-      linarith [ht1, ht2]
-    refine hsum.trans ?_
-    nlinarith only [hbd1, hbd2, hbd3, hGnorm_nn, hNv_nn, hNw_nn, hNp_nn]
-  have hNp_le : Np ≤ (3 / 2) * Gnorm * Nv * Nw := by
-    have hpp_nn : 0 ≤ g₀.inner x p p := metric_inner_self_nonneg (I := I) (M := M) g₀ x p
-    have hNp_sq : Np ^ 2 = g₀.inner x p p := by
-      rw [hNp_def, Real.sq_sqrt hpp_nn]
-    have htriple' : 2 * g₀.inner x p p ≤ 3 * Gnorm * Nv * Nw * Np := by
-      have := (abs_le.mp htriple).2
-      linarith [this]
-    have hK_nn : 0 ≤ (3 / 2) * Gnorm * Nv * Nw :=
-      mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hGnorm_nn) hNv_nn) hNw_nn
-    apply le_of_two_sq_le_two_mul hK_nn
+  rw [hXx, hYx, hZx, ← hGnorm_def, ← hNv_def, ← hNw_def, ← hNu_def] at hbd1 hbd2 hbd3
+  have htriple : |2 * g₁.inner x u u| ≤ 3 * Gnorm * Nv * Nw * Nu := by
+    rw [hkoszul]
+    exact abs_add_sub_le_three_mul hbd1 hbd2 hbd3
+  have huu_nn : 0 ≤ g₀.inner x u u := metric_inner_self_nonneg (I := I) (M := M) g₀ x u
+  have hNu_sq : Nu ^ 2 = g₀.inner x u u := Real.sq_sqrt huu_nn
+  have hcoercive : (1 - δ) * Nu ^ 2 ≤ g₁.inner x u u := by
+    have hgate := hbound x u u
+    rw [← hNu_def] at hgate
+    have hnegative : -(δ * Nu ^ 2) ≤ ccTensorBilinSymm (I := I) g₀ T x u u := by
+      simpa only [mul_assoc, ← pow_two] using (abs_le.mp hgate).1
+    rw [h x u u, ← hNu_sq]
+    linarith only [hnegative]
+  have hscaled : 2 * (1 - δ) * Nu ^ 2 ≤ 3 * Gnorm * Nv * Nw * Nu := by
     calc
-      2 * Np ^ 2 = 2 * g₀.inner x p p := by rw [hNp_sq]
-      _ ≤ 3 * Gnorm * Nv * Nw * Np := htriple'
-      _ = 2 * ((3 / 2) * Gnorm * Nv * Nw) * Np := by ring
-  have hneumann : Real.sqrt (g₀.inner x u u) ≤ (1 / (1 - δ)) * Np := by
-    have hsfib := norm_inverseMetricSharpFib_g0Flat_le
-      (I := I) (M := M) g₀ g₁ (ccTensorBilinSymm (I := I) g₀ T) hg₁
-      (by linarith : δ < 1) hδ0 hbound x p
-    rw [← hNp_def] at hsfib
-    have huu : g₀.inner x u u =
-        g₀.inner x (inverseMetricSharpFib (I := I) g₁ x
-            (g0FlatCLM (I := I) g₀ x p))
-          (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x p)) := by
-      rw [hu_sharp, ← hθ_flat]
-    rw [huu]
-    exact hsfib
+      2 * (1 - δ) * Nu ^ 2 = 2 * ((1 - δ) * Nu ^ 2) := by ring
+      _ ≤ 2 * g₁.inner x u u := mul_le_mul_of_nonneg_left hcoercive (by norm_num)
+      _ ≤ 3 * Gnorm * Nv * Nw * Nu := (abs_le.mp htriple).2
+  have hNu_le : Nu ≤ (1 / (1 - δ)) * ((3 / 2) * Gnorm * Nv * Nw) :=
+    le_of_coercive_triple (lt_of_le_of_lt hδ hδ₀) hGnorm_nn hNv_nn hNw_nn hscaled
   have hsymmnorm := norm_covGrad_ccTensor02Symm_le (I := I) (M := M) g₀ T x
   rw [← hGnorm_def] at hsymmnorm
   have hiter_norm : ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
@@ -876,11 +868,10 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
   have hGt_nn : 0 ≤ Gt := norm_nonneg _
   have hGle : Gnorm ≤ Gt := hsymmnorm
   have hinv_le : 1 / (1 - δ) ≤ 1 / (1 - δ₀) := by
-    rw [div_le_div_iff₀ hcoeff hceil0]; linarith
-  have hstep : Real.sqrt (g₀.inner x u u) ≤ (1 / (1 - δ)) * ((3 / 2) * Gnorm * Nv * Nw) := by
-    refine hneumann.trans ?_
-    have hinv_nn : 0 ≤ 1 / (1 - δ) := by positivity
-    exact mul_le_mul_of_nonneg_left hNp_le hinv_nn
+    rw [div_le_div_iff₀ hcoeff hceil0]
+    simpa only [one_mul] using sub_le_sub_left hδ 1
+  have hstep : Real.sqrt (g₀.inner x u u) ≤
+      (1 / (1 - δ)) * ((3 / 2) * Gnorm * Nv * Nw) := hNu_le
   refine hstep.trans ?_
   have hbase_nn : 0 ≤ (3 / 2) * Gnorm * Nv * Nw :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hGnorm_nn) hNv_nn) hNw_nn
@@ -890,7 +881,8 @@ theorem connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one
   refine h1.trans ?_
   have hinv₀_nn : 0 ≤ 1 / (1 - δ₀) := by positivity
   have hGmul : (3 / 2) * Gnorm * Nv * Nw ≤ (3 / 2) * Gt * Nv * Nw := by
-    have hf : (3 / 2 : ℝ) * Gnorm ≤ (3 / 2) * Gt := by linarith
+    have hf : (3 / 2 : ℝ) * Gnorm ≤ (3 / 2) * Gt :=
+      mul_le_mul_of_nonneg_left hGle (by norm_num)
     have hf2 : (3 / 2) * Gnorm * Nv ≤ (3 / 2) * Gt * Nv :=
       mul_le_mul_of_nonneg_right hf hNv_nn
     exact mul_le_mul_of_nonneg_right hf2 hNw_nn

@@ -80,8 +80,8 @@ private theorem old_quadratic_bound
   have he : ⟪(traceNormalizedCurvatureOperatorAt h x B - InnerProductSpace.rankOne ℝ v v) c, c⟫_ℝ =
       (⟪traceNormalizedCurvatureOperatorAt h x B c, c⟫_ℝ - (mvfderiv IC u x (bivectorNormalAt x B c)) ^ 2) +
       ((mvfderiv IC u x (bivectorNormalAt x B c)) ^ 2 - ⟪v, c⟫_ℝ ^ 2) := by
-    simp only [sub_apply, inner_sub_left, InnerProductSpace.rankOne_apply, real_inner_smul_left]
-    ring
+    simp only [sub_apply, inner_sub_left, InnerProductSpace.rankOne_apply,
+      real_inner_smul_left, pow_two, sub_add_sub_cancel]
   change |⟪(traceNormalizedCurvatureOperatorAt h x B - InnerProductSpace.rankOne ℝ v v) c, c⟫_ℝ| ≤ _
   rw [he]
   apply (abs_add_le _ _).trans
@@ -259,6 +259,51 @@ private theorem sq_mvfderiv_restricted_height_comp_le
     _ ≤ p ^ 2 * (2 * ‖c‖ ^ 2) := mul_le_mul_of_nonneg_left ha (sq_nonneg p)
     _ = _ := by ring
 
+private theorem conformal_correction_scalar_bound (H L z d p ε s : ℝ)
+    (hs : 0 ≤ s)
+    (hH : |H| ≤ (2 * |d| + 24 * ε * |p|) * s)
+    (hL : |L| ≤ 2 * |d| + 72 * ε * |p|)
+    (hz : z ^ 2 ≤ 2 * p ^ 2 * s) :
+    |H - L * s - z ^ 2| ≤ (4 * |d| + 96 * ε * |p| + 2 * p ^ 2) * s := by
+  calc
+    _ ≤ |H - L * s| + |z ^ 2| := by
+      simpa only [sub_zero, zero_sub, abs_neg] using abs_sub_le (H - L * s) 0 (z ^ 2)
+    _ ≤ (|H| + |L * s|) + |z ^ 2| :=
+      add_le_add (by simpa only [sub_zero, zero_sub, abs_neg] using abs_sub_le H 0 (L * s)) le_rfl
+    _ = |H| + |L| * s + z ^ 2 := by
+      rw [abs_mul, abs_of_nonneg hs, abs_of_nonneg (sq_nonneg z)]
+    _ ≤ (2 * |d| + 24 * ε * |p|) * s +
+        (2 * |d| + 72 * ε * |p|) * s + 2 * p ^ 2 * s :=
+      add_le_add (add_le_add hH (mul_le_mul_of_nonneg_right hL hs)) hz
+    _ = _ := by ring
+
+private theorem conformal_quadratic_scalar_bound (a a' q R t C K s : ℝ)
+    (ht : 0 ≤ t) (hq : 0 ≤ q) (hqs : q ≤ s)
+    (ho : |a - q| ≤ C * s) (hR : |R| ≤ K * s)
+    (hc : a' = t * (a + 2 * R)) :
+    |a' - q| ≤ (t * C + |t - 1| + 2 * t * K) * s := by
+  have he : a' - q = t * (a - q) + (t - 1) * q + 2 * t * R := by
+    rw [hc]
+    ring
+  have ht2 : 0 ≤ 2 * t := mul_nonneg (by norm_num) ht
+  have h1 : |t * (a - q)| ≤ t * (C * s) := by
+    rw [abs_mul, abs_of_nonneg ht]
+    exact mul_le_mul_of_nonneg_left ho ht
+  have h2 : |(t - 1) * q| ≤ |t - 1| * s := by
+    rw [abs_mul, abs_of_nonneg hq]
+    exact mul_le_mul_of_nonneg_left hqs (abs_nonneg _)
+  have h3 : |2 * t * R| ≤ 2 * t * (K * s) := by
+    rw [abs_mul, abs_of_nonneg ht2]
+    exact mul_le_mul_of_nonneg_left hR ht2
+  rw [he]
+  calc
+    _ ≤ |t * (a - q) + (t - 1) * q| + |2 * t * R| := abs_add_le _ _
+    _ ≤ (|t * (a - q)| + |(t - 1) * q|) + |2 * t * R| :=
+      add_le_add (abs_add_le _ _) le_rfl
+    _ ≤ (t * (C * s) + |t - 1| * s) + 2 * t * (K * s) :=
+      add_le_add (add_le_add h1 h2) h3
+    _ = _ := by ring
+
 private theorem conformal_correction_bound
     (U : TopologicalSpace.Opens (Cyl (E := E)))
     (h : SmoothRiemannianMetric IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
@@ -285,14 +330,11 @@ private theorem conformal_correction_bound
   change |laplacian (LeviCivita h) h F x| ≤ 2 * |d| + 72 * ε * |p| at hLC
   have hD := sq_mvfderiv_restricted_height_comp_le U h x ε hε hsmall B hB f hf c
   change (mvfderiv IC F x N) ^ 2 ≤ 2 * p ^ 2 * ‖c‖ ^ 2 at hD
-  rcases abs_le.mp hHC with ⟨hHL, hHU⟩
-  rcases abs_le.mp hLC with ⟨hLL, hLU⟩
-  have hLLk := mul_le_mul_of_nonneg_right hLL (sq_nonneg ‖c‖)
-  have hLUk := mul_le_mul_of_nonneg_right hLU (sq_nonneg ‖c‖)
   change |hessFun h F x N N - laplacian (LeviCivita h) h F x * ‖c‖ ^ 2 - (mvfderiv IC F x N) ^ 2| ≤
     (4 * |d| + 96 * ε * |p| + 2 * p ^ 2) * ‖c‖ ^ 2
-  apply abs_le.mpr
-  constructor <;> nlinarith only [hHL, hHU, hLLk, hLUk, hD, sq_nonneg (mvfderiv IC F x N)]
+  exact conformal_correction_scalar_bound
+    (hessFun h F x N N) (laplacian (LeviCivita h) h F x) (mvfderiv IC F x N)
+    d p ε (‖c‖ ^ 2) (sq_nonneg ‖c‖) hHC hLC hD
 
 theorem norm_conformal_roundCylinder_operator_sub_height_rankOne_le
     (U : TopologicalSpace.Opens (Cyl (E := E)))
@@ -326,7 +368,10 @@ theorem norm_conformal_roundCylinder_operator_sub_height_rankOne_le
   let Q := InnerProductSpace.rankOne ℝ v v
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans (hsmall 0 (by norm_num))
   have ht : 0 < t := Real.exp_pos _
-  have hK : 0 ≤ K := by dsimp only [K]; positivity
+  have hK : 0 ≤ K :=
+    add_nonneg (add_nonneg (mul_nonneg (by norm_num) (abs_nonneg d))
+      (mul_nonneg (mul_nonneg (by norm_num) hε0) (abs_nonneg p)))
+      (mul_nonneg (by norm_num) (sq_nonneg p))
   obtain ⟨hv, hOld⟩ := old_quadratic_bound U h x ε hε hsmall B hB
   change ‖v‖ = 1 at hv
   change ‖A' - Q‖ ≤ t * 7207 * ε + |t - 1| + 2 * t * K
@@ -334,7 +379,9 @@ theorem norm_conformal_roundCylinder_operator_sub_height_rankOne_le
     ((ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp
       (traceNormalizedCurvatureOperatorAt_isSelfAdjoint (conformalMetricOfContDiff h F hF) x
         (conformalBasisAt F x B))).sub (InnerProductSpace.isSymmetric_rankOne_self v))
-    (t * 7207 * ε + |t - 1| + 2 * t * K) (by positivity)
+    (t * 7207 * ε + |t - 1| + 2 * t * K)
+    (add_nonneg (add_nonneg (mul_nonneg (mul_nonneg ht.le (by norm_num)) hε0)
+      (abs_nonneg _)) (mul_nonneg (mul_nonneg (by norm_num) ht.le) hK))
   intro c
   let N := bivectorNormalAt x B c
   let R := hessFun h F x N N - laplacian (LeviCivita h) h F x * ‖c‖ ^ 2 -
@@ -349,28 +396,11 @@ theorem norm_conformal_roundCylinder_operator_sub_height_rankOne_le
     simpa only [sq_abs] using (sq_le_sq₀ (abs_nonneg _) (norm_nonneg _)).mpr hb
   have hc := traceNormalizedCurvatureOperatorAt_conformal_inner_self h F hF x B hB c
   change ⟪A' c, c⟫_ℝ = t * (⟪A c, c⟫_ℝ + 2 * R) at hc
-  have he : ⟪(A' - Q) c, c⟫_ℝ =
-      t * ⟪(A - Q) c, c⟫_ℝ + (t - 1) * ⟪v, c⟫_ℝ ^ 2 + 2 * t * R := by
-    simp only [sub_apply, inner_sub_left, Q, InnerProductSpace.rankOne_apply, real_inner_smul_left]
-    rw [hc]
-    ring
-  have h1 : |t * ⟪(A - Q) c, c⟫_ℝ| ≤ t * (7207 * ε * ‖c‖ ^ 2) := by
-    rw [abs_mul, abs_of_pos ht]
-    exact mul_le_mul_of_nonneg_left ho ht.le
-  have h2 : |(t - 1) * ⟪v, c⟫_ℝ ^ 2| ≤ |t - 1| * ‖c‖ ^ 2 := by
-    rw [abs_mul, abs_of_nonneg (sq_nonneg ⟪v, c⟫_ℝ)]
-    exact mul_le_mul_of_nonneg_left hvc (abs_nonneg _)
-  have h3 : |2 * t * R| ≤ 2 * t * (K * ‖c‖ ^ 2) := by
-    rw [abs_mul, abs_of_pos (mul_pos (by norm_num : (0 : ℝ) < 2) ht)]
-    exact mul_le_mul_of_nonneg_left hR (by positivity)
-  rw [he]
-  calc
-    _ ≤ |t * ⟪(A - Q) c, c⟫_ℝ + (t - 1) * ⟪v, c⟫_ℝ ^ 2| + |2 * t * R| :=
-      abs_add_le _ _
-    _ ≤ (|t * ⟪(A - Q) c, c⟫_ℝ| + |(t - 1) * ⟪v, c⟫_ℝ ^ 2|) + |2 * t * R| :=
-      add_le_add (abs_add_le _ _) le_rfl
-    _ ≤ (t * (7207 * ε * ‖c‖ ^ 2) + |t - 1| * ‖c‖ ^ 2) + 2 * t * (K * ‖c‖ ^ 2) :=
-      add_le_add (add_le_add h1 h2) h3
-    _ = _ := by ring
+  have hQ : ⟪Q c, c⟫_ℝ = ⟪v, c⟫_ℝ ^ 2 := by
+    simp only [Q, InnerProductSpace.rankOne_apply, real_inner_smul_left, pow_two]
+  rw [sub_apply, inner_sub_left, hQ] at ho ⊢
+  simpa only [mul_assoc] using conformal_quadratic_scalar_bound
+    ⟪A c, c⟫_ℝ ⟪A' c, c⟫_ℝ (⟪v, c⟫_ℝ ^ 2) R t (7207 * ε) K (‖c‖ ^ 2)
+    ht.le (sq_nonneg _) hvc ho hR hc
 
 end DifferentialGeometry.Geometry.Curvature

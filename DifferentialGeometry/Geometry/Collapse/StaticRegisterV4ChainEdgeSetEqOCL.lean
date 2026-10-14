@@ -101,6 +101,31 @@ private theorem relInt_inter_boundary_OCL {Y : Type*} [TopologicalSpace Y]
       exact (show y ∈ C \ Subtype.val '' interior
         (Subtype.val ⁻¹' C : Set Bs) from hbd.symm ▸ hyF).2 h.2
 
+private theorem range_subset_of_frontier_saturation_OCL {X Y : Type*}
+    [TopologicalSpace X] [TopologicalSpace Y] [PreconnectedSpace X]
+    {f : X → Y} {s t : Set Y} (hf : Continuous f) (hsub : range f ⊆ t)
+    (hsat : (t ∩ frontier s).Nonempty → t ⊆ s)
+    {x' : Y} (hx' : x' ∈ range f) (hx's : x' ∈ s) : range f ⊆ s := by
+  by_cases hfr : (range f ∩ frontier s).Nonempty
+  · obtain ⟨z, hz, hzf⟩ := hfr
+    exact fun _ hy => hsat ⟨z, hsub hz, hzf⟩ (hsub hy)
+  · intro x hx
+    by_contra hn
+    obtain ⟨a, ha⟩ := hx'
+    obtain ⟨b, hb⟩ := hx
+    letI : Nonempty X := ⟨a⟩
+    have hne : (frontier (f ⁻¹' s)).Nonempty := by
+      refine nonempty_frontier_iff.mpr ⟨⟨a, ?_⟩, fun h => hn ?_⟩
+      · rw [mem_preimage, ha]
+        exact hx's
+      · have hbm : b ∈ f ⁻¹' s := by
+          rw [h]
+          exact mem_univ b
+        rw [← hb]
+        exact hbm
+    obtain ⟨z, hz⟩ := hne
+    exact hfr ⟨f z, mem_range_self z, hf.frontier_preimage_subset _ hz⟩
+
 namespace ClosedChainEZRowsSource_RGC
 
 variable {K : ℕ} {T : ClosedThresholdsV4 (earlyDataSharedV4 K)}
@@ -155,8 +180,7 @@ theorem goodCut_edge_saturated_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_
     (hh : S.toE_RGC.toRowsSource_RGC.height x ≤ R.edgeLevel_R74) :
     x ∈ (S.goodCut_OCL B hT hεr).M₂ := by
   have hreg := S.chain.toGaf02ChainE.edgeRegion_eq_sublevel_R74
-  have hx'2 := hx'.2
-  rw [hreg] at hx'2
+  have hx'2 := (congrArg (fun A : Set M.X => x' ∈ A) hreg).mp hx'.2
   obtain ⟨⟨hW, hrat⟩, hh'⟩ := hx'2
   have hw : S.chain.toGaf02ChainE.cutQ_R74 1 x' ∈ (S.goodCut_OCL B hT hεr).edgeBaseOpen :=
     (S.goodCut_OCL B hT hεr).edgeBaseOpen_sub ⟨x', hx', rfl⟩
@@ -164,43 +188,27 @@ theorem goodCut_edge_saturated_OCL (hNb : T.Nb = maxNb_V4C) (hcw : T.cw = maxCw_
   have hh'' : S.toE_RGC.toRowsSource_RGC.height x' ≤ R.edgeLevel_R74 := by
     rw [S.height_eq_OCL]
     exact hh'
-  have hxs : x ∈ range φ := by
-    rw [hr]
-    exact ⟨hq, hh⟩
-  have hx's : x' ∈ range φ := by
-    rw [hr]
-    exact ⟨rfl, hh''⟩
+  have hxs : x ∈ range φ :=
+    (congrArg (fun A : Set M.X => x ∈ A) hr).mpr ⟨hq, hh⟩
+  have hx's : x' ∈ range φ :=
+    (congrArg (fun A : Set M.X => x' ∈ A) hr).mpr ⟨rfl, hh''⟩
   let cc : S.chain.toGaf02ChainE.edgeBaseOpens_EFE := ⟨⟨_, hW⟩, hrat⟩
   have hsub : range φ ⊆ Subtype.val '' {y : S.chain.toGaf02ChainE.edgeSource_EFE |
       S.chain.toGaf02ChainE.edgeProj_EFE y = cc ∧
         S.chain.toGaf02ChainE.edgeHeight_EFE y ≤ 4 * R.later.excl.Δ} := by
-    rw [S.chain.toGaf02ChainE.edgeDisk_eq_EFE R.two_le_Δ_EDP23 cc, hr]
     intro y hy
-    have h2 := hy.2
+    have hy' := (congrArg (fun A : Set M.X => y ∈ A) hr).mp hy
+    have h2 := hy'.2
     rw [S.height_eq_OCL] at h2
-    exact ⟨hy.1, h2⟩
+    exact (congrArg (fun A : Set M.X => y ∈ A)
+      (S.chain.toGaf02ChainE.edgeDisk_eq_EFE R.two_le_Δ_EDP23 cc)).mpr ⟨hy'.1, h2⟩
   obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec_OCL hεr
   have hsat := S.chain.edgeDisk_face_saturated_EFE hεr R.two_le_Δ_EDP23
     (S.chain.slimK₃_OCL hεr) (S.chain.slimD₃_OCL hεr) hD hKs hKF
     (S.goodCut_D₃_reg_OCL B hT hεr) (S.goodCut_D₃_bdry_OCL B hT hεr) cc
-  by_cases hfr : (range φ ∩ frontier (S.goodCut_OCL B hT hεr).M₂).Nonempty
-  · obtain ⟨z, hz, hzf⟩ := hfr
-    exact hsat ⟨z, hsub hz, hzf⟩ (hsub hxs)
-  · by_contra hn
-    obtain ⟨a, ha⟩ := hx's
-    obtain ⟨b, hb⟩ := hxs
-    have := closedCell_two_preconnectedSpace_OCL
-    have hne : (frontier (φ ⁻¹' (S.goodCut_OCL B hT hεr).M₂)).Nonempty := by
-      refine nonempty_frontier_iff.mpr ⟨⟨a, ?_⟩, fun h => hn ?_⟩
-      · rw [mem_preimage, ha]
-        exact hx'.1
-      · have hbm : b ∈ φ ⁻¹' (S.goodCut_OCL B hT hεr).M₂ := by
-          rw [h]
-          exact mem_univ b
-        rw [← hb]
-        exact hbm
-    obtain ⟨z, hz⟩ := hne
-    exact hfr ⟨φ z, mem_range_self z, hφ.isEmbedding.continuous.frontier_preimage_subset _ hz⟩
+  letI : PreconnectedSpace (ClosedCell 2) := closedCell_two_preconnectedSpace_OCL
+  exact range_subset_of_frontier_saturation_OCL hφ.isEmbedding.continuous
+    hsub hsat hx's hx'.1 hxs
 
 /-- **FDC02's set equality at `D_R`** (the `edgeSet_eq` field of the edge exit):
 `M^edge = U₂ ∩ (q₁⁻¹(C₂) ∩ {A/s ≤ 4Δ})`. -/

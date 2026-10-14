@@ -55,20 +55,14 @@ theorem relInt_slimPiece_of_faces_OBDe {X Y : Type*} [TopologicalSpace X] [Topol
   obtain ⟨q, hq, hqx⟩ := hfx
   obtain ⟨t, hts, hto, hqt⟩ := mem_interior.1 hq
   obtain ⟨U, hU, hUt⟩ := isOpen_induced_iff.1 hto
-  refine mem_relInt_iff_exists_open_JN74.2 ⟨hxA, Xs ∩ f ⁻¹' U, hXs.inter (hU.preimage hf),
-    ⟨hx, ?_⟩, ?_⟩
-  · rw [mem_preimage, ← hqx]
-    have : q ∈ Subtype.val ⁻¹' U := by rw [hUt]; exact hqt
-    exact this
-  · rintro y ⟨⟨hyX, hyU⟩, hyA⟩
-    have hyB : f y ∈ Bs := hmap y hyX
-    have hyK : f y ∈ K := by
-      have : (⟨f y, hyB⟩ : Bs) ∈ t := by rw [← hUt]; exact hyU
-      exact hts this
-    have hyD : f y ∈ D := by
-      have : y ∈ Xs ∩ f ⁻¹' D := by rw [hD]; exact ⟨hyA, hyX⟩
-      exact this.2
-    exact ⟨hyX, hyK, hyD⟩
+  have hqU : q.val ∈ U := (congrArg (fun s : Set Bs => q ∈ s) hUt).mpr hqt
+  refine mem_relInt_iff_exists_open_JN74.2
+    ⟨hxA, Xs ∩ f ⁻¹' U, hXs.inter (hU.preimage hf),
+      ⟨hx, (congrArg (fun z : Y => z ∈ U) hqx).mp hqU⟩, ?_⟩
+  intro y hy
+  have hyT : (⟨f y, hmap y hy.1.1⟩ : Bs) ∈ t := hUt ▸ hy.1.2
+  have hyD : y ∈ Xs ∩ f ⁻¹' D := hD.symm ▸ (show y ∈ A ∩ Xs from ⟨hy.2, hy.1.1⟩)
+  exact ⟨hy.1.1, hts hyT, hyD.2⟩
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}

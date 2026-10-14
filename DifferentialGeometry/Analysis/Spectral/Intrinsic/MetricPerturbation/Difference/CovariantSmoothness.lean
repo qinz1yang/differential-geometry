@@ -95,20 +95,20 @@ theorem tensor03_pairing_contMDiff
   have h1 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) b (S b (Y b))) :=
-    ContMDiff.clm_bundle_apply
+    ContMDiff.clm_bundle_apply (F₁ := E) (F₂ := E →L[ℝ] E →L[ℝ] ℝ)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
       (b := fun b : M => b) (ϕ := fun b => S b) (v := fun b => Y b) hS hY
   have h2 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
       (fun b : M => TotalSpace.mk' (E →L[ℝ] ℝ)
         (E := fun x : M => TangentSpace I x →L[ℝ] ℝ) b (S b (Y b) (Z b))) :=
-    ContMDiff.clm_bundle_apply
+    ContMDiff.clm_bundle_apply (F₁ := E) (F₂ := E →L[ℝ] ℝ)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
       (b := fun b : M => b) (ϕ := fun b => S b (Y b)) (v := fun b => Z b) h1 hZ
   have h3 : ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun b : M => TotalSpace.mk' ℝ (E := fun _ : M => ℝ) b (S b (Y b) (Z b) (W b))) :=
-    ContMDiff.clm_bundle_apply
+    ContMDiff.clm_bundle_apply (F₁ := E) (F₂ := ℝ)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun _ : M => ℝ)
       (b := fun b : M => b) (ϕ := fun b => S b (Y b) (Z b)) (v := fun b => W b) h2 hW
@@ -139,10 +139,11 @@ private theorem tensor03Cov_quad_apply_smooth
     have hZx := (Z.contMDiff x).mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0)
     have hWx := (W.contMDiff x).mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0)
     have hUx := (U.contMDiff x).mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0)
-    have h := tensor03CovAt_apply_of_diff_extend cov hSx
-      (X := fun x => Y x) hZx hWx hUx
-    rw [tensor03Cov_toFun, tensor03CovFun_apply, h]
-    rfl
+    have h := tensor03Cov_pairing (T := S)
+      (Y := fun x => Z x) (Z := fun x => W x) (W := fun x => U x)
+      cov hSx hZx hWx hUx (Y x)
+    rw [h]
+    ring
   have h_pair : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b : M => S b (Z b) (W b) (U b)) :=
     tensor03_pairing_contMDiff hS Z.contMDiff W.contMDiff U.contMDiff
   have h_extDeriv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
@@ -155,7 +156,7 @@ private theorem tensor03Cov_quad_apply_smooth
     have hap : ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
         (fun x => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) x
           (mvfderiv (I := I) (fun b => S b (Z b) (W b) (U b)) x (Y x))) :=
-      ContMDiff.clm_bundle_apply
+      ContMDiff.clm_bundle_apply (F₁ := E) (F₂ := ℝ)
         (E₁ := fun x : M => TangentSpace I x)
         (E₂ := fun x : M => (Bundle.Trivial M ℝ) x)
         (b := fun x : M => x)
@@ -172,7 +173,7 @@ private theorem tensor03Cov_quad_apply_smooth
           (E := fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) x
           (cov.toFun (fun y => V y) x)) :=
       cotangentCov_covApply_smooth cov V.contMDiff
-    exact ContMDiff.clm_bundle_apply
+    exact ContMDiff.clm_bundle_apply (F₁ := E) (F₂ := E)
       (E₁ := fun x : M => TangentSpace I x)
       (E₂ := fun x : M => TangentSpace I x)
       (b := fun x : M => x) (ϕ := fun x => cov.toFun (fun y => V y) x)

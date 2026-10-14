@@ -36,6 +36,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+private lemma cometricCastG0_radiusFree_sq_add_le
+    {x y z A B S : ℝ} (hz : 0 ≤ z) (hxy : z ≤ x + y)
+    (hx : x ^ 2 = A) (hy : y ^ 2 ≤ B * (1 + S))
+    (hA : 0 ≤ A) (hS : 0 ≤ S) :
+    z ^ 2 ≤ (2 * A + 2 * B) * (1 + S) := by
+  have hsq : z ^ 2 ≤ (x + y) ^ 2 := pow_le_pow_left₀ hz hxy 2
+  nlinarith only [hsq, hx, hy, sq_nonneg (x - y), mul_nonneg hA hS]
+
 open DifferentialGeometry.Analysis.Spectral.DeTurck in
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert in
 set_option backward.isDefEq.respectTransparency false in
@@ -89,9 +97,9 @@ theorem cometricCastG0_order0sup_jetL2_radiusFree
   refine ⟨Real.sqrt (2 * SΦ 0 + 2 * (SΦ 0 * ΛT2)),
     fun i => ∑ l ∈ Finset.range (i + 1), (2 * aL l + 2 * kd l), Real.sqrt_nonneg _,
     fun i => Finset.sum_nonneg (fun l _ => by
-      have h1 : 0 ≤ aL l := by simp only [haL_def]; positivity
+      have h1 : 0 ≤ aL l := sq_nonneg _
       have h2 : 0 ≤ kd l := hkd_nn l
-      linarith), ?_⟩
+      exact add_nonneg (mul_nonneg zero_le_two h1) (mul_nonneg zero_le_two h2)), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hsup
   set W : SmoothCcTensor g₀ 3 3 :=
     endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
@@ -150,7 +158,7 @@ theorem cometricCastG0_order0sup_jetL2_radiusFree
         _ = fr ^ 2 * C_base q *
               (∑ n ∈ Finset.range (q + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n q,
                 ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                  ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by ring
+                  ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := (mul_assoc _ _ _).symm
     obtain ⟨hgi, hgb⟩ := hK_rf P hsup q
     have hint : MeasureTheory.Integrable
         (fun x => fr ^ 2 * C_base q *
@@ -170,13 +178,11 @@ theorem cometricCastG0_order0sup_jetL2_radiusFree
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀))
         ≤ fr ^ 2 * C_base q * (K_rf q * (1 + ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2)) :=
           mul_le_mul_of_nonneg_left hgb (mul_nonneg (sq_nonneg fr) (hC_base_nn q))
-      _ = fr ^ 2 * C_base q * K_rf q * (1 + ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2) := by ring
+      _ = fr ^ 2 * C_base q * K_rf q * (1 + ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2) := (mul_assoc _ _ _).symm
   refine ⟨?_, ?_⟩
   · intro x
-    rw [Real.sq_sqrt (by
-      have := hSΦ_nn 0
-      have := mul_nonneg (hSΦ_nn 0) hΛT2_nn
-      linarith : (0 : ℝ) ≤ 2 * SΦ 0 + 2 * (SΦ 0 * ΛT2))]
+    rw [Real.sq_sqrt (add_nonneg (mul_nonneg zero_le_two (hSΦ_nn 0))
+      (mul_nonneg zero_le_two (mul_nonneg (hSΦ_nn 0) hΛT2_nn)))]
     rw [hid, SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
     refine le_trans (riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 3 1 x
       (Φ.toSection x) ((ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W).toSection x)) ?_
@@ -189,7 +195,8 @@ theorem cometricCastG0_order0sup_jetL2_radiusFree
       refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g₀ 3 3 1 x
         (Φ.toSection x) (W.toSection x)) ?_
       exact mul_le_mul hΦ0 (hΛT x) (riemannianFiberNormSq_nonneg _ _ _ _ _) (hSΦ_nn 0)
-    linarith
+    exact add_le_add (mul_le_mul_of_nonneg_left hΦ0 zero_le_two)
+      (mul_le_mul_of_nonneg_left hDIFF0 zero_le_two)
   · intro i hi
     set S : ℝ := ∑ j ∈ Finset.range (i + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hS_def
@@ -261,7 +268,7 @@ theorem cometricCastG0_order0sup_jetL2_radiusFree
               have hjmem : ‖iteratedCovGrad (I := I) g₀ 0 2 q P‖ ^ 2 ≤ S :=
                 Finset.single_le_sum (f := fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)
                   (fun j _ => sq_nonneg _) (Finset.mem_range.mpr (by omega))
-              linarith
+              exact add_le_add le_rfl hjmem
           _ = (∑ q ∈ Finset.range (l + 1), KW_rf q) * (1 + S) := by rw [Finset.sum_mul]
       calc (operatorFieldApplicationGdiag (E := E) l * (∑ i' ∈ Finset.range (l + 1), SΦ i')) *
             (∑ q ∈ Finset.range (l + 1), ‖iteratedCovGrad (I := I) g₀ 3 3 q W‖ ^ 2)
@@ -269,7 +276,9 @@ theorem cometricCastG0_order0sup_jetL2_radiusFree
               ((∑ q ∈ Finset.range (l + 1), KW_rf q) * (1 + S)) :=
             mul_le_mul_of_nonneg_left hWsum
               (mul_nonneg (operatorFieldApplicationGdiag_nonneg _) (Finset.sum_nonneg (fun i' _ => hSΦ_nn i')))
-        _ = kd l * (1 + S) := by rw [hkd_def]; ring
+        _ = kd l * (1 + S) := by
+          rw [hkd_def]
+          exact (mul_assoc _ _ _).symm
     have hterm : ∀ l ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricCastG0 (I := I) g₀ g₁)‖ ^ 2 ≤
           (2 * aL l + 2 * kd l) * (1 + S) := by
@@ -277,17 +286,14 @@ theorem cometricCastG0_order0sup_jetL2_radiusFree
       have hl_i : l ≤ i := Nat.lt_succ_iff.mp (Finset.mem_range.mp hl)
       rw [hid, iteratedCovGrad_add]
       have hKDl := hstep3 l hl_i
-      have haLl : aL l = ‖iteratedCovGrad (I := I) g₀ 3 1 l Φ‖ ^ 2 := by simp only [haL_def]
-      have hkd_l_nn : 0 ≤ kd l := hkd_nn l
-      have haL_l_nn : 0 ≤ aL l := by simp only [haL_def]; positivity
-      have hsq := pow_le_pow_left₀ (norm_nonneg (iteratedCovGrad (I := I) g₀ 3 1 l Φ +
+      have haLl : aL l = ‖iteratedCovGrad (I := I) g₀ 3 1 l Φ‖ ^ 2 := rfl
+      have haL_l_nn : 0 ≤ aL l := sq_nonneg _
+      exact cometricCastG0_radiusFree_sq_add_le
+        (norm_nonneg (iteratedCovGrad (I := I) g₀ 3 1 l Φ +
           iteratedCovGrad (I := I) g₀ 3 1 l (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W)))
         (norm_add_le (iteratedCovGrad (I := I) g₀ 3 1 l Φ)
-          (iteratedCovGrad (I := I) g₀ 3 1 l (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W))) 2
-      nlinarith only [hsq, hKDl, haLl, hS_nn, hkd_l_nn, haL_l_nn,
-        sq_nonneg (‖iteratedCovGrad (I := I) g₀ 3 1 l Φ‖ -
-          ‖iteratedCovGrad (I := I) g₀ 3 1 l (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W)‖),
-        mul_nonneg hkd_l_nn hS_nn, mul_nonneg haL_l_nn hS_nn]
+          (iteratedCovGrad (I := I) g₀ 3 1 l (ccOperatorFieldComp (I := I) (M := M) g₀ 3 3 1 Φ W)))
+        haLl.symm hKDl haL_l_nn hS_nn
     calc ∑ l ∈ Finset.range (i + 1),
           ‖iteratedCovGrad (I := I) g₀ 3 1 l (cometricCastG0 (I := I) g₀ g₁)‖ ^ 2
         ≤ ∑ l ∈ Finset.range (i + 1), (2 * aL l + 2 * kd l) * (1 + S) :=

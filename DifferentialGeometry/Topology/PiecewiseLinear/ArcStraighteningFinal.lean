@@ -76,7 +76,7 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
       (w r).2 = (w s).2 + v ∧ w s + ((0, 0), v) = w r := by
     intro v hv
     have hmem : (w s).2 + v ∈ Icc (w s).2 (w 1).2 :=
-      ⟨by linarith [hv.1], by linarith [hv.2]⟩
+      ⟨le_add_of_nonneg_right hv.1, by linarith only [hv.2, hv'def]⟩
     obtain ⟨r, hr, hνr⟩ := intermediate_value_Icc hs1.le hνc hmem
     simp only at hνr
     refine ⟨r, hr, hνr, ?_⟩
@@ -91,13 +91,13 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
     rw [hw₀eq, hwr, hψw r hr] at heq
     have hmem : Φ ((0, 0), τ - u) ∈ γ '' Icc 0 s := by
       rw [← hΦcore]
-      exact ⟨_, ⟨rfl, by linarith, by linarith⟩, rfl⟩
+      exact ⟨_, ⟨rfl, sub_nonneg.mpr huτ, sub_le_self τ hu.le⟩, rfl⟩
     obtain ⟨r₁, hr₁, hγr₁⟩ := hmem
     have hrr : r₁ = r := hγi ⟨hr₁.1, hr₁.2.trans hs1.le⟩ (hIcc r hr) (hγr₁.trans heq)
     have hrs : r ≠ s := by
       intro hrs
       rw [hrs] at hνr
-      linarith
+      linarith only [hνr, hv]
     exact hrs (le_antisymm (hrr ▸ hr₁.2) hr.1)
   obtain ⟨G, ρ, μ, hρ, hμ, hG, hballN, hGloc, hGX, hGL, hGq₀, hGhom, hGcore⟩ :=
     exists_junction hN hV hΩ hΩ' hΦ hψ
@@ -105,12 +105,12 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
       (fun p hp hp2 => by rw [hD p hp]; exact and_iff_left hp2.le)
       (c := 0) (fun p hp hp2 => by rw [hψZ p hp]; exact and_iff_left hp2.le)
       (fun p hp hp2 => by rw [hψD p hp]; exact and_iff_left hp2.le)
-      hτ hq₀N (by rw [hΦtip]; exact (hγSΩ s hsmem).2) (by rw [hw₀eq]; linarith)
+      hτ hq₀N (by rw [hΦtip]; exact (hγSΩ s hsmem).2) (by rw [hw₀eq, hws]; exact neg_lt_zero.mpr hv')
       hv' hτ hori
   rw [hw₀eq] at hGq₀
   set τ₁ := τ + μ * v' with hτ₁def
   have hμv : 0 < μ * v' := mul_pos hμ hv'
-  have hττ₁ : τ < τ₁ := by rw [hτ₁def]; linarith
+  have hττ₁ : τ < τ₁ := by rw [hτ₁def]; exact lt_add_of_pos_right τ hμv
   have hGq₀' : G ((0, 0), τ) = ((0, 0), -v') := by rw [hGq₀, hweq s hsmem, hws]
   have hGqf : G ((0, 0), τ₁) = 0 := by
     rw [hτ₁def, hGcore (μ * v') hμv.le, hGq₀, mul_div_cancel_left₀ v' hμ.ne', hweq s hsmem,
@@ -162,7 +162,7 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
   have hG'axis : ∀ t, G' ((0, 0), t) = G ((0, 0), t) := fun t => by
     simp only [hG'def, Function.comp_apply, hScdef, verticalClamp_axis hcf0]
   set ρ' := min ρ (μ * v' / 2) with hρ'def
-  have hρ' : 0 < ρ' := lt_min hρ (by positivity)
+  have hρ' : 0 < ρ' := lt_min hρ (half_pos hμv)
   have hball' : ball (((0 : ℝ), (0 : ℝ)), τ) ρ' ⊆ ball ((0, 0), τ) ρ :=
     ball_subset_ball (min_le_left _ _)
   have hScball : ∀ p ∈ ball (((0 : ℝ), (0 : ℝ)), τ) ρ', Sc p = p := by
@@ -173,7 +173,7 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
     have h2 := le_abs_self (p.2 - τ)
     have h3 : ρ' ≤ μ * v' / 2 := min_le_right _ _
     rw [ht₁def]
-    linarith
+    linarith only [h1, h2, h3]
   have hG'loc : ∀ p ∈ ball (((0 : ℝ), (0 : ℝ)), τ) ρ', G' p ∈ V ∧ ψ (G' p) = Φ p := by
     intro p hp
     simp only [hG'def, Function.comp_apply, hScball p hp]
@@ -182,7 +182,7 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
       G' ((0, 0), τ + u) = w r ∧ (w r).2 = (w s).2 + u / μ := by
     intro u hu huv
     have hmem : u / μ ∈ Icc (0 : ℝ) v' :=
-      ⟨div_nonneg hu hμ.le, by rw [div_le_iff₀ hμ]; linarith⟩
+      ⟨div_nonneg hu hμ.le, by rw [div_le_iff₀ hμ]; simpa only [mul_comm] using huv⟩
     obtain ⟨r, hr, hνr, hwr⟩ := hcoreψ (u / μ) hmem
     exact ⟨r, hr, by rw [hG'axis, hGcore u hu, hGq₀, hwr], hνr⟩
   have hGsurj' : Function.Surjective G' := fun y => by
@@ -224,16 +224,16 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
       p ∈ N₃ ∧ ∃ r ∈ Icc s 1, s < r ∧ Φ' p = γ r := by
     rintro p ⟨hp1, hp2, hp3⟩ h
     obtain ⟨r, hr, hGr, hνr⟩ :=
-      hG'core (p.2 - τ) (by linarith) (by rw [hτ₁def] at hp3; linarith)
+      hG'core (p.2 - τ) (sub_nonneg.mpr h.le) (by rw [hτ₁def] at hp3; linarith only [hp3])
     have hGp : G' p = w r := by rw [hpt p hp1, hGr]
     have hrs : s < r := by
       rcases hr.1.eq_or_lt with hrs | hrs
       · exfalso
         rw [← hrs] at hνr
-        have h0 : (p.2 - τ) / μ = 0 := by linarith
+        have h0 : (p.2 - τ) / μ = 0 := by linarith only [hνr]
         rw [div_eq_zero_iff] at h0
         rcases h0 with h' | h'
-        · linarith
+        · exact (sub_pos.mpr h).ne' h'
         · exact hμ.ne' h'
       · exact hrs
     refine ⟨⟨?_, h⟩, r, hr, hrs, ?_⟩
@@ -270,13 +270,13 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
       obtain ⟨-, rq, hrq, hsrq, hrqeq⟩ := hKhigh q hq (not_le.mp hq2)
       obtain ⟨r₁, hr₁, hγr₁⟩ := hlowimg p hp hp2
       have := hγi ⟨hr₁.1, hr₁.2.trans hs1.le⟩ (hIcc rq hrq) (hγr₁.trans (hpq.trans hrqeq))
-      linarith [hr₁.2]
+      linarith only [this, hr₁.2, hsrq]
     · exfalso
       obtain ⟨-, rp, hrp, hsrp, hrpeq⟩ := hKhigh p hp (not_le.mp hp2)
       obtain ⟨r₁, hr₁, hγr₁⟩ := hlowimg q hq hq2
       have := hγi ⟨hr₁.1, hr₁.2.trans hs1.le⟩ (hIcc rp hrp)
         (hγr₁.trans (hpq.symm.trans hrpeq))
-      linarith [hr₁.2]
+      linarith only [this, hr₁.2, hsrp]
     · exact hinj₃ (hKhigh p hp (not_le.mp hp2)).1 (hKhigh q hq (not_le.mp hq2)).1 hpq
   obtain ⟨N'', hN''o, hKN'', hN''sub, hinjN''⟩ :=
     exists_isOpen_injOn_of_isCompact (hN₁o.union hN₃o) hΦ'cont (isCompact_coreSegment τ₁)
@@ -306,19 +306,19 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
         · exact (hG'loc p h1).1
       · exact h1.1
   set δ₀ := μ * v' / 2 with hδ₀def
-  have hδ₀ : 0 < δ₀ := by positivity
+  have hδ₀ : 0 < δ₀ := half_pos hμv
   have hlamc : Continuous lam := continuousOn_univ.mp hlamPA.continuousOn
   obtain ⟨r₁, hr₁, hr₁lam⟩ : ∃ r₁ > 0, ∀ a : ℝ × ℝ, ‖a‖ < r₁ →
       μ * |lam a| < min (δ₀ / 4) (ρf / 4) := by
     have hm : 0 < min (δ₀ / 4) (ρf / 4) / μ :=
-      div_pos (lt_min (by positivity) (by positivity)) hμ
+      div_pos (lt_min (div_pos hδ₀ (by norm_num)) (div_pos hρf (by norm_num))) hμ
     obtain ⟨r, hr, hball⟩ := Metric.continuous_iff.mp hlamc 0 _ hm
     refine ⟨r, hr, fun a ha => ?_⟩
     have h := hball a (by rw [dist_zero_right]; exact ha)
     rw [Real.dist_eq, hlam0, sub_zero, lt_div_iff₀ hμ] at h
-    linarith [mul_comm μ |lam a|]
+    simpa only [mul_comm] using h
   set rT := min (min (δ₀ / 2) (ρf / 2)) r₁ with hrTdef
-  have hrT : 0 < rT := lt_min (lt_min (by positivity) (by positivity)) hr₁
+  have hrT : 0 < rT := lt_min (lt_min (half_pos hδ₀) (half_pos hρf)) hr₁
   have hrTδ : rT ≤ δ₀ / 2 := (min_le_left _ _).trans (min_le_left _ _)
   have hrTρ : rT ≤ ρf / 2 := (min_le_left _ _).trans (min_le_right _ _)
   have hTprop : ∀ p ∈ ball (((0 : ℝ), (0 : ℝ)), τ₁) rT, (G' p).2 = (p.2 - τ₁) / μ := by
@@ -342,23 +342,24 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
       rw [hcfabs, ht₁def]
       have h3 := neg_abs_le (p.2 - τ₁)
       have h4 : τ₁ = τ + 2 * δ₀ := by rw [hτ₁def, hδ₀def]; ring
-      linarith
+      linarith only [hc1, hp2, hrTδ, h3, h4, hδ₀def]
     have hSp : Sc p = (p.1, p.2 + cf p.1) := verticalClamp_of_ge hge
     have hSball : Sc p ∈ ball (((0 : ℝ), (0 : ℝ)), τ₁) ρf := by
       rw [hSp, mem_ball, Prod.dist_eq]
       apply max_lt
       · rw [show ((0 : ℝ), (0 : ℝ)) = (0 : ℝ × ℝ) from rfl, dist_zero_right]
-        linarith
+        exact (hp1.trans_le hrTρ).trans (half_lt_self hρf)
       · rw [Real.dist_eq]
         calc |p.2 + cf p.1 - τ₁| = |(p.2 - τ₁) + cf p.1| := by ring_nf
           _ ≤ |p.2 - τ₁| + |cf p.1| := abs_add_le _ _
-          _ < ρf := by rw [hcfabs]; linarith
+          _ < ρf := by rw [hcfabs]; linarith only [hp2, hrTρ, hc2, hρf]
     have hG'p : G' p = Wf (Sc p) := by
       simp only [hG'def, Function.comp_apply]
       exact (hWfG hSball).symm
     rw [hG'p, hflat (Sc p), hSp, Prod.snd_add]
     change lam p.1 + ((p.2 + -μ * lam p.1 - τ₁) / μ) = (p.2 - τ₁) / μ
-    field_simp
+    apply (eq_div_iff hμ.ne').mpr
+    rw [add_mul, div_mul_cancel₀ _ hμ.ne']
     ring
   set Mset : Set ((ℝ × ℝ) × ℝ) := {p | (G' p).2 < 0 ∧ p.2 < τ₁ - rT / 2} with hMdef
   have hMo : IsOpen Mset := (isOpen_lt (continuous_snd.comp hG'c) continuous_const).inter
@@ -376,33 +377,36 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
     by_cases h2 : p.2 < τ₁ - rT / 2
     · refine Or.inl (Or.inr ⟨?_, h2⟩)
       obtain ⟨r, hr, hGr, hνr⟩ :=
-        hG'core (p.2 - τ) (by linarith) (by rw [hτ₁def] at hp3; linarith)
+        hG'core (p.2 - τ) (sub_nonneg.mpr (not_lt.mp h1))
+          (by rw [hτ₁def] at hp3; linarith only [hp3])
       rw [hpt p hp1, hGr, hνr, hws]
-      have h3 : p.2 - τ < μ * v' := by rw [hτ₁def] at h2; linarith
-      have h4 : (p.2 - τ) / μ < v' := by rw [div_lt_iff₀ hμ]; linarith
-      linarith
+      have h3 : p.2 - τ < μ * v' := by rw [hτ₁def] at h2; linarith only [h2, hrT]
+      have h4 : (p.2 - τ) / μ < v' := by
+        rw [div_lt_iff₀ hμ]
+        simpa only [mul_comm] using h3
+      linarith only [h4]
     · refine Or.inr ?_
       rw [show p = ((0, 0), p.2) from Prod.ext (hp1.trans Prod.mk_zero_zero.symm) rfl,
-        mem_ball, dist_corePoint, abs_sub_comm, abs_of_nonneg (by linarith)]
-      linarith
+        mem_ball, dist_corePoint, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hp3)]
+      linarith only [h2, hrT]
   have hheight : ∀ p ∈ Nf, τ < p.2 →
       ((G' p).2 ≤ 0 ↔ p.2 ≤ τ₁) ∧ ((G' p).2 = 0 ↔ p.2 = τ₁) := by
     rintro p ⟨-, hp⟩ hpτ
     rcases hp with (hp | hp) | hp
     · exact absurd hp (not_lt.mpr hpτ.le)
-    · have h3 : p.2 < τ₁ := by linarith [hp.2]
+    · have h3 : p.2 < τ₁ := hp.2.trans_le (sub_le_self τ₁ (half_pos hrT).le)
       exact ⟨iff_of_true hp.1.le h3.le, iff_of_false hp.1.ne h3.ne⟩
     · rw [hTprop p hp]
       refine ⟨?_, ?_⟩
       · rw [div_le_iff₀ hμ, zero_mul]
-        constructor <;> intro h <;> linarith
+        exact sub_nonpos
       · rw [div_eq_zero_iff, sub_eq_zero]
         exact ⟨fun h => h.resolve_right hμ.ne', Or.inl⟩
   obtain ⟨O₃, hO₃, himg₃⟩ := hΦ'PL.exists_image_eq_inter hNfo
   rw [inter_eq_right.mpr hNfsub] at himg₃
   have hΦ'Nf := hΦ'PL.restrict_of_image_eq_inter hNfo hNfsub hO₃ (by rw [himg₃, inter_assoc])
   rw [inter_assoc] at hΦ'Nf
-  refine ⟨Φ', Nf, Ω'' ∩ O₃, τ₁, hNfo, hΩ''o.inter hO₃, hΦ'Nf, by linarith, hKNf, ?_, ?_, ?_,
+  refine ⟨Φ', Nf, Ω'' ∩ O₃, τ₁, hNfo, hΩ''o.inter hO₃, hΦ'Nf, hτ.trans hττ₁, hKNf, ?_, ?_, ?_,
     ?_, ?_⟩
   · apply Subset.antisymm
     · rintro _ ⟨p, hp, rfl⟩
@@ -423,9 +427,9 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
         have hvle : (w r).2 - (w s).2 ≤ v' := by
           have h1 := hνmono.monotoneOn hrmem h1mem hr.2
           rw [hv'def]
-          linarith
+          linarith only [h1]
         obtain ⟨r', hr', hGr', hνr'⟩ :=
-          hG'core (μ * ((w r).2 - (w s).2)) (by positivity)
+          hG'core (μ * ((w r).2 - (w s).2)) (mul_nonneg hμ.le hv.le)
             (mul_le_mul_of_nonneg_left hvle hμ.le)
         have hr'r : r' = r := by
           apply hνi hr' hrmem
@@ -433,33 +437,36 @@ theorem exists_arcStraightening_final {S Z D W Bd : Set A} {γ : ℝ → A}
           rw [hνr', mul_div_cancel_left₀ _ hμ.ne']
           ring
         have hmem : ((0, 0), τ + μ * ((w r).2 - (w s).2)) ∈ coreSegment τ₁ :=
-          ⟨rfl, by nlinarith, by rw [hτ₁def]; nlinarith⟩
+          ⟨rfl, add_nonneg hτ.le (mul_nonneg hμ.le hv.le), by
+            rw [hτ₁def]
+            exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hvle hμ.le)⟩
         refine ⟨_, hmem, ?_⟩
         change (if τ + μ * ((w r).2 - (w s).2) ≤ τ then Φ _ else ψ (G' _)) = γ r
-        rw [ite_eq_right (by nlinarith), hGr', hr'r, hψw r hrmem]
+        rw [ite_eq_right (not_le.mpr (lt_add_of_pos_right τ (mul_pos hμ hv))),
+          hGr', hr'r, hψw r hrmem]
   · intro p hp
     rcases hcase p (hNfsub hp) with ⟨h, hpN, heq⟩ | ⟨h, hGV, heq⟩
     · rw [heq, hZ p hpN]
-      exact ⟨fun ⟨a, b⟩ => ⟨a, b, by linarith⟩, fun ⟨a, b, _⟩ => ⟨a, b⟩⟩
+      exact ⟨fun ⟨a, b⟩ => ⟨a, b, h.trans hττ₁.le⟩, fun ⟨a, b, _⟩ => ⟨a, b⟩⟩
     · rw [heq, hψZ _ hGV, ← hG'X p, (hheight p hp h).1]
-      exact ⟨fun ⟨a, b⟩ => ⟨a, by linarith, b⟩, fun ⟨a, _, b⟩ => ⟨a, b⟩⟩
+      exact ⟨fun ⟨a, b⟩ => ⟨a, hτ.le.trans h.le, b⟩, fun ⟨a, _, b⟩ => ⟨a, b⟩⟩
   · intro p hp
     rcases hcase p (hNfsub hp) with ⟨h, hpN, heq⟩ | ⟨h, hGV, heq⟩
     · rw [heq, hD p hpN]
-      exact ⟨fun ⟨a, b⟩ => ⟨a, b, by linarith⟩, fun ⟨a, b, _⟩ => ⟨a, b⟩⟩
+      exact ⟨fun ⟨a, b⟩ => ⟨a, b, h.trans hττ₁.le⟩, fun ⟨a, b, _⟩ => ⟨a, b⟩⟩
     · rw [heq, hψD _ hGV, ← hG'L p, (hheight p hp h).1]
-      exact ⟨fun ⟨a, b⟩ => ⟨a, by linarith, b⟩, fun ⟨a, _, b⟩ => ⟨a, b⟩⟩
+      exact ⟨fun ⟨a, b⟩ => ⟨a, hτ.le.trans h.le, b⟩, fun ⟨a, _, b⟩ => ⟨a, b⟩⟩
   · intro p hp
     rcases hcase p (hNfsub hp) with ⟨h, hpN, heq⟩ | ⟨h, hGV, heq⟩
     · rw [heq, hW p hpN]
-      exact ⟨fun a => ⟨a, by linarith⟩, fun ⟨a, _⟩ => a⟩
+      exact ⟨fun a => ⟨a, h.trans hττ₁.le⟩, fun ⟨a, _⟩ => a⟩
     · rw [heq, hψW _ hGV, (hheight p hp h).1]
-      exact ⟨fun b => ⟨by linarith, b⟩, fun ⟨_, b⟩ => b⟩
+      exact ⟨fun b => ⟨hτ.le.trans h.le, b⟩, fun ⟨_, b⟩ => b⟩
   · intro p hp
     rcases hcase p (hNfsub hp) with ⟨h, hpN, heq⟩ | ⟨h, hGV, heq⟩
     · rw [heq, hBd p hpN]
-      exact ⟨Or.inl, fun h' => h'.resolve_right (by linarith)⟩
+      exact ⟨Or.inl, fun h' => h'.resolve_right (h.trans_lt hττ₁).ne⟩
     · rw [heq, hψBd _ hGV, (hheight p hp h).2]
-      exact ⟨Or.inr, fun h' => h'.resolve_left (by linarith)⟩
+      exact ⟨Or.inr, fun h' => h'.resolve_left (hτ.trans h).ne'⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

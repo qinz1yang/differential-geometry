@@ -401,6 +401,85 @@ lemma slotFreeCurvOpFib_apply_eval (g : SmoothRiemannianMetric I M) (s : ℕ) (x
   exact slotCurvSumFib_apply_eval (I := I) (M := M) g s x u w A m
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private theorem curvatureTensorActionFib_contMDiff_apply
+    (g : SmoothRiemannianMetric I M) (s : ℕ)
+    (Y : Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯)
+    (U W : Cₛ^∞⟮I; E, (fun z : M => TangentSpace I z)⟯) :
+    ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (Tensor0SModel s ℝ E)
+        (E := fun z : M => Tensor0SSpace s I z) x
+        (curvatureTensorActionFib (I := I) (M := M) g s x (U x) (W x) (Y x))) := by
+  have hR1 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E)) ∞
+      (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E)
+        (E := fun z : M =>
+          TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] TangentSpace I z) x
+        (riemannOp (LeviCivita (I := I) g) x (U x))) :=
+    ContMDiff.clm_bundle_apply (b := id)
+      (riemannOp_section_contMDiff (I := I) (M := M) g) U.contMDiff
+  have hR2 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
+      (fun x : M => TotalSpace.mk' (E →L[ℝ] E)
+        (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z) x
+        (riemannOp (LeviCivita (I := I) g) x (U x) (W x))) :=
+    ContMDiff.clm_bundle_apply (b := id) hR1 W.contMDiff
+  let T : Fin s → Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯ :=
+    fun k =>
+      { toFun := fun x : M => slotInsertEndoFib (I := I) (M := M) s k x
+          (riemannOp (LeviCivita (I := I) g) x (U x) (W x)) (Y x)
+        contMDiff_toFun := ContMDiff.clm_bundle_apply (b := id)
+          (slotInsertEndoFib_contMDiff (I := I) (M := M) g s k
+            (fun x => riemannOp (LeviCivita (I := I) g) x (U x) (W x)) hR2)
+          Y.contMDiff }
+  refine (-(∑ k : Fin s, T k) :
+    Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯).contMDiff.congr ?_
+  intro x
+  apply congrArg (TotalSpace.mk' (Tensor0SModel s ℝ E)
+    (E := fun z : M => Tensor0SSpace s I z) x)
+  rw [ContMDiffSection.coe_neg, Pi.neg_apply, ContMDiffSection.finset_sum_apply,
+    curvatureTensorActionFib, neg_apply, sum_apply]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private theorem slotFreeCurvWCLM_contMDiff
+    (g : SmoothRiemannianMetric I M) (s : ℕ)
+    (Y : Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯)
+    (U : Cₛ^∞⟮I; E, (fun z : M => TangentSpace I z)⟯) :
+    ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
+        (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace s I z) x
+        (slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x))) := by
+  apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
+    (F₁ := E) (V₁ := fun z : M => TangentSpace I z)
+    (F₂ := Tensor0SModel s ℝ E) (V₂ := fun z : M => Tensor0SSpace s I z)
+    (φ := fun x => slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x))
+  intro W
+  refine (curvatureTensorActionFib_contMDiff_apply (I := I) (M := M) g s Y U W).congr ?_
+  intro x
+  exact congrArg (TotalSpace.mk' (Tensor0SModel s ℝ E)
+    (E := fun z : M => Tensor0SSpace s I z) x)
+    (slotFreeCurvWCLM_apply (I := I) (M := M) g s x (Y x) (U x) (W x)).symm
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+private theorem slotFreeCurvUCLM_contMDiff
+    (g : SmoothRiemannianMetric I M) (s : ℕ)
+    (Y : Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯) :
+    ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel (s + 1) ℝ E)) ∞
+      (fun x : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel (s + 1) ℝ E)
+        (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace (s + 1) I z) x
+        (slotFreeCurvUCLM (I := I) (M := M) g s x (Y x))) := by
+  apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
+    (F₁ := E) (V₁ := fun z : M => TangentSpace I z)
+    (F₂ := Tensor0SModel (s + 1) ℝ E) (V₂ := fun z : M => Tensor0SSpace (s + 1) I z)
+    (φ := fun x => slotFreeCurvUCLM (I := I) (M := M) g s x (Y x))
+  intro U
+  refine (contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
+    (fun x : M => slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x))
+    (slotFreeCurvWCLM_contMDiff (I := I) (M := M) g s Y U)).congr ?_
+  intro x
+  exact congrArg (TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
+    (E := fun z : M => Tensor0SSpace (s + 1) I z) x)
+    (slotFreeCurvUCLM_apply (I := I) (M := M) g s x (Y x) (U x)).symm
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem slotFreeCurvOpFib_contMDiff (g : SmoothRiemannianMetric I M) (s : ℕ) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel s (s + 2) ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (TensorRSModel s (s + 2) ℝ E)
@@ -411,88 +490,13 @@ theorem slotFreeCurvOpFib_contMDiff (g : SmoothRiemannianMetric I M) (s : ℕ) :
     (F₂ := Tensor0SModel (s + 2) ℝ E) (V₂ := fun z : M => Tensor0SSpace (s + 2) I z)
     (φ := fun x => curvatureOperatorOnTensorFib (I := I) (M := M) g s x)
   intro Y
-  have heq : (fun x : M => TotalSpace.mk' (Tensor0SModel (s + 2) ℝ E)
-      (E := fun z : M => Tensor0SSpace (s + 2) I z) x
-      (curvatureOperatorOnTensorFib (I := I) (M := M) g s x (Y x))) =
-      (fun x : M => TotalSpace.mk' (Tensor0SModel (s + 2) ℝ E)
-      (E := fun z : M => Tensor0SSpace (s + 2) I z) x
-      ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) (s + 1) x).symm
-        (slotFreeCurvUCLM (I := I) (M := M) g s x (Y x)))) := by
-    funext x
-    rw [slotFreeCurvOpFib_apply]
-  rw [heq]
-  have hU : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel (s + 1) ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel (s + 1) ℝ E)
-        (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace (s + 1) I z) x
-        (slotFreeCurvUCLM (I := I) (M := M) g s x (Y x))) := by
-    apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
-      (F₁ := E) (V₁ := fun z : M => TangentSpace I z)
-      (F₂ := Tensor0SModel (s + 1) ℝ E) (V₂ := fun z : M => Tensor0SSpace (s + 1) I z)
-      (φ := fun x => slotFreeCurvUCLM (I := I) (M := M) g s x (Y x))
-    intro U
-    have heqU : (fun x : M => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
-        (E := fun z : M => Tensor0SSpace (s + 1) I z) x
-        (slotFreeCurvUCLM (I := I) (M := M) g s x (Y x) (U x))) =
-        (fun x : M => TotalSpace.mk' (Tensor0SModel (s + 1) ℝ E)
-        (E := fun z : M => Tensor0SSpace (s + 1) I z) x
-        ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x).symm
-          (slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x)))) := by
-      funext x
-      rw [slotFreeCurvUCLM_apply]
-    rw [heqU]
-    have hW : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel s ℝ E)) ∞
-        (fun x : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel s ℝ E)
-          (E := fun z : M => TangentSpace I z →L[ℝ] Tensor0SSpace s I z) x
-          (slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x))) := by
-      apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
-        (F₁ := E) (V₁ := fun z : M => TangentSpace I z)
-        (F₂ := Tensor0SModel s ℝ E) (V₂ := fun z : M => Tensor0SSpace s I z)
-        (φ := fun x => slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x))
-      intro W
-      have hR1 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] E)) ∞
-          (fun x : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] E)
-            (E := fun z : M =>
-              TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] TangentSpace I z) x
-            (riemannOp (LeviCivita (I := I) g) x (U x))) :=
-        ContMDiff.clm_bundle_apply (b := id)
-          (riemannOp_section_contMDiff (I := I) (M := M) g) U.contMDiff
-      have hR2 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
-          (fun x : M => TotalSpace.mk' (E →L[ℝ] E)
-            (E := fun z : M => TangentSpace I z →L[ℝ] TangentSpace I z) x
-            (riemannOp (LeviCivita (I := I) g) x (U x) (W x))) :=
-        ContMDiff.clm_bundle_apply (b := id) hR1 W.contMDiff
-      set T : Fin s → Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯ :=
-        fun k =>
-          { toFun := fun x : M => slotInsertEndoFib (I := I) (M := M) s k x
-              (riemannOp (LeviCivita (I := I) g) x (U x) (W x)) (Y x)
-            contMDiff_toFun := ContMDiff.clm_bundle_apply (b := id)
-              (slotInsertEndoFib_contMDiff (I := I) (M := M) g s k
-                (fun x => riemannOp (LeviCivita (I := I) g) x (U x) (W x)) hR2)
-              Y.contMDiff } with hT_def
-      have hsum := (-(∑ k : Fin s, T k) :
-        Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯).contMDiff
-      refine hsum.congr ?_
-      intro x
-      have hcoe : (-(∑ k : Fin s, T k) :
-          Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯) x =
-          -(∑ k : Fin s, T k x) := by
-        have hs : ((∑ k : Fin s, T k :
-            Cₛ^∞⟮I; Tensor0SModel s ℝ E, (fun z : M => Tensor0SSpace s I z)⟯) :
-              Π z : M, Tensor0SSpace s I z) = ∑ k : Fin s, ⇑(T k) :=
-          map_sum (ContMDiffSection.coeAddHom I (Tensor0SModel s ℝ E) ∞
-            (fun z : M => Tensor0SSpace s I z)) T Finset.univ
-        rw [ContMDiffSection.coe_neg, Pi.neg_apply, hs, Finset.sum_apply]
-      rw [hcoe]
-      have hval : slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x) (W x) =
-          -(∑ k : Fin s, T k x) := by
-        rw [slotFreeCurvWCLM_apply, curvatureTensorActionFib, neg_apply,
-          sum_apply]
-        rfl
-      rw [hval]
-    exact contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
-      (fun x : M => slotFreeCurvWCLM (I := I) (M := M) g s x (Y x) (U x)) hW
-  exact contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
-    (fun x : M => slotFreeCurvUCLM (I := I) (M := M) g s x (Y x)) hU
+  refine (contMDiff_uncurriedSection_of_contMDiff_homSection (I := I) (M := M)
+    (fun x : M => slotFreeCurvUCLM (I := I) (M := M) g s x (Y x))
+    (slotFreeCurvUCLM_contMDiff (I := I) (M := M) g s Y)).congr ?_
+  intro x
+  exact congrArg (TotalSpace.mk' (Tensor0SModel (s + 2) ℝ E)
+    (E := fun z : M => Tensor0SSpace (s + 2) I z) x)
+    (slotFreeCurvOpFib_apply (I := I) (M := M) g s x (Y x)).symm
 
 def curvatureOperatorOnTensorHomFib (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M) :
     TensorRSSpace 0 s I x →L[ℝ] TensorRSSpace 0 (s + 2) I x :=

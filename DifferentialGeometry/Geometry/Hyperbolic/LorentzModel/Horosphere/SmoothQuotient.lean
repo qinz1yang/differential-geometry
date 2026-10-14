@@ -44,6 +44,34 @@ theorem quotientBusemann_quotientRay
 
 end
 
+private theorem contMDiff_descend_prod_real
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] (J : ModelWithCorners ℝ E H)
+    {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace H N]
+    {π : M → N} (hπ : IsLocalDiffeomorph J J ω π)
+    (hπs : Function.Surjective π) {f : N × ℝ → N}
+    (hf : ContMDiff (J.prod 𝓘(ℝ, ℝ)) J ω
+      (fun z : M × ℝ => f (π z.1, z.2))) :
+    ContMDiff (J.prod 𝓘(ℝ, ℝ)) J ω f := by
+  rintro ⟨q, t⟩
+  obtain ⟨p, rfl⟩ := hπs q
+  let L := (hπ p).localInverse
+  have hl : ContMDiffAt (J.prod 𝓘(ℝ, ℝ)) J ω
+      (fun z : N × ℝ => L z.1) (π p, t) :=
+    (hπ p).contMDiffAt_localInverse.comp (π p, t) contMDiffAt_fst
+  have hs : ContMDiffAt (J.prod 𝓘(ℝ, ℝ)) J ω
+      (fun z : N × ℝ => f (π (L z.1), z.2)) (π p, t) :=
+    hf.contMDiffAt.comp (π p, t) (hl.prodMk contMDiffAt_snd)
+  apply hs.congr_of_eventuallyEq
+  have he := (hπ p).localInverse_eventuallyEq_right
+  have ht : Filter.Tendsto (Prod.fst : N × ℝ → N) (𝓝 (π p, t)) (𝓝 (π p)) :=
+    continuous_fst.continuousAt
+  filter_upwards [ht he] with z hz
+  change f (z.1, z.2) = f (π (L z.1), z.2)
+  change π (L z.1) = z.1 at hz
+  exact congrArg (fun q => f (q, z.2)) hz.symm
+
 variable {m : ℕ} (P : Subgroup (PO (m + 1) 1))
 
 local instance : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction (by omega) P
@@ -77,23 +105,10 @@ theorem contMDiff_quotientRay
     ContMDiff ((I).prod 𝓘(ℝ, ℝ)) I r
       (fun z : Q × ℝ => quotientRay (by omega) P ξ hfix z.2 z.1) := by
   have hπ := MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
-    (G := P) (M := HUpper (m + 1)) (n := r) I
-  rintro ⟨q, t⟩
-  obtain ⟨p, rfl⟩ := Quotient.mk_surjective q
-  let L := (hπ p).localInverse
-  have hl : ContMDiffAt ((I).prod 𝓘(ℝ, ℝ)) I r
-      (fun z : Q × ℝ => L z.1) (π p, t) :=
-    (hπ p).contMDiffAt_localInverse.comp (π p, t) contMDiffAt_fst
-  have hs := hπ.contMDiff.contMDiffAt.comp (π p, t)
-    ((contMDiff_rayTo ξ r).contMDiffAt.comp (π p, t) (hl.prodMk contMDiffAt_snd))
-  apply hs.congr_of_eventuallyEq
-  have he := (hπ p).localInverse_eventuallyEq_right
-  have ht : Filter.Tendsto (Prod.fst : Q × ℝ → Q) (𝓝 (π p, t)) (𝓝 (π p)) :=
-    continuous_fst.continuousAt
-  filter_upwards [ht he] with z hz
-  change quotientRay (by omega) P ξ hfix z.2 z.1 = π (rayTo (L z.1) ξ z.2)
-  change π (L z.1) = z.1 at hz
-  exact congrArg (quotientRay (by omega) P ξ hfix z.2) hz.symm
+    (G := P) (M := HUpper (m + 1)) (n := ω) I
+  exact (contMDiff_descend_prod_real I hπ Quotient.mk_surjective
+    (f := fun z : Q × ℝ => quotientRay (by omega) P ξ hfix z.2 z.1)
+    (hπ.contMDiff.comp (contMDiff_rayTo ξ ω))).of_le le_top
 
 def quotientRayDiffeomorph
     (hfix : ∀ γ : P, (poBoundaryMulAction (by omega)).smul (γ : PO (m + 1) 1) ξ = ξ)

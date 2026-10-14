@@ -106,6 +106,42 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
     (fun q => riemann_pullback_isAlgCurvForm S q.1 q.2 (ι q.1 q.2))
     (hTpull p hp)).continuousWithinAt
 
+omit [I.Boundaryless] [IsContMDiffRiemannianBundle I ∞ F V] in
+private theorem exists_symmetric_endomorphism_sections_of_slices
+    (R : ℝ → ∀ x, V x →L[ℝ] V x)
+    {J K : Set ℝ} (hKJ : K ⊆ J)
+    (hRslice : ∀ t ∈ J, ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
+      (fun x => TotalSpace.mk' (F →L[ℝ] F) x (R t x)))
+    (hRsym : ∀ t x, (R t x).toLinearMap.IsSymmetric)
+    (hRspace : ContMDiffOnSpacetimeEndomorphism (I := I) (F := F) (V := V) (n := ∞)
+      R (K ×ˢ (Set.univ : Set M)))
+    (hRcont : ContinuousOn (fun p : ℝ × M =>
+      TotalSpace.mk' (F →L[ℝ] F) (E := fun x => V x →L[ℝ] V x) p.2 (R p.1 p.2))
+      (J ×ˢ (Set.univ : Set M))) :
+    ∃ A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯,
+      (∀ t ∈ J, ∀ x, A t x = R t x) ∧
+      (∀ t x, (A t x).toLinearMap.IsSymmetric) ∧
+      ContMDiffOnSpacetimeEndomorphism (I := I) (F := F) (V := V) (n := ∞)
+        (fun t x => A t x) (K ×ˢ (Set.univ : Set M)) ∧
+      ContinuousOn (fun p : ℝ × M =>
+        TotalSpace.mk' (F →L[ℝ] F) (E := fun x => V x →L[ℝ] V x) p.2 (A p.1 p.2))
+        (J ×ˢ (Set.univ : Set M)) := by
+  classical
+  let A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M => V x →L[ℝ] V x)⟯ :=
+    fun t => if ht : t ∈ J then ⟨R t, hRslice t ht⟩ else 0
+  have hAeq (t : ℝ) (ht : t ∈ J) (x : M) : A t x = R t x := by
+    simp only [A, dite_eq_left ht, ContMDiffSection.coeFn_mk]
+  have hAsym (t : ℝ) (x : M) : (A t x).toLinearMap.IsSymmetric := by
+    by_cases ht : t ∈ J
+    · rw [hAeq t ht x]
+      exact hRsym t x
+    · simp only [A, dite_eq_right ht, ContMDiffSection.coe_zero, Pi.zero_apply]
+      exact LinearMap.IsSymmetric.zero
+  refine ⟨A, hAeq, hAsym, ?_, ?_⟩
+  · exact hRspace.congr (fun p hp => hAeq p.1 (hKJ hp.1) p.2)
+  · exact hRcont.congr (fun p hp => congrArg
+      (TotalSpace.mk' (F →L[ℝ] F) p.2) (hAeq p.1 hp.1 p.2))
+
 theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x)
@@ -133,8 +169,6 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
         TotalSpace.mk' ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F)
           (E := fun x => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x)) p.2 (A p.1 p.2))
         (J ×ˢ (Set.univ : Set M)) := by
-  dsimp only
-  classical
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -151,25 +185,12 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
         (fun x => TotalSpace.mk' ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) x (R t x)) := by
     apply Bundle.ExteriorPower.contMDiff_traceNormalizedCurvatureEndomorphism F V ∞ le_rfl
     exact (S.base.rm04 t).contMDiff.multilinear_bundle_comp (fun _ => hιslice t ht)
-  let A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
-      (fun x : M => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x))⟯ :=
-    fun t => if ht : t ∈ J then ⟨R t, hRslice t ht⟩ else 0
-  have hAeq (t : ℝ) (ht : t ∈ J) (x : M) : A t x = R t x := by
-    simp only [A, dite_eq_left ht, ContMDiffSection.coeFn_mk]
-  have hAsym (t : ℝ) (x : M) : (A t x).toLinearMap.IsSymmetric := by
-    by_cases ht : t ∈ J
-    · rw [hAeq t ht x]
-      exact exteriorPower.traceNormalizedCurvatureEndomorphism_isSymmetric _ _
-    · simp only [A, dite_eq_right ht, ContMDiffSection.coe_zero, Pi.zero_apply]
-      exact LinearMap.IsSymmetric.zero
-  have hRspace := traceNormalizedCurvatureEndomorphism_pullback_contMDiffOnSpacetimeEndomorphism
-    S hS ι hKD (hι.mono (Set.prod_mono hKJ Set.Subset.rfl))
-  have hRcont := traceNormalizedCurvatureEndomorphism_pullback_continuousOn
-    S hS ι hJD hι.continuousOn
-  refine ⟨A, hAeq, hAsym, ?_, ?_⟩
-  · exact hRspace.congr (fun p hp => hAeq p.1 (hKJ hp.1) p.2)
-  · exact hRcont.congr (fun p hp => congrArg
-      (TotalSpace.mk' ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) p.2) (hAeq p.1 hp.1 p.2))
+  exact exists_symmetric_endomorphism_sections_of_slices (I := I)
+    (F := ⋀[ℝ]^2 F) (V := fun x => ⋀[ℝ]^2 (V x)) R hKJ hRslice
+    (fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism_isSymmetric _ _)
+    (traceNormalizedCurvatureEndomorphism_pullback_contMDiffOnSpacetimeEndomorphism
+      S hS ι hKD (hι.mono (Set.prod_mono hKJ Set.Subset.rfl)))
+    (traceNormalizedCurvatureEndomorphism_pullback_continuousOn S hS ι hJD hι.continuousOn)
 
 theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

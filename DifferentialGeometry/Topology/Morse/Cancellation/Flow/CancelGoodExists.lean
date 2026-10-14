@@ -351,9 +351,34 @@ theorem G6_arith {ε r₀ ε₂ η δ' τ δ uB νm : ℝ} (hε : 0 < ε)
   subst hε₂
   linarith only [h1, h2, hδ, hη, huB]
 
+private theorem cone_radius_sq_lt {ρ r τ δa : ℝ} (hρ : 0 < ρ) (hr : 0 < r)
+    (hτ : 0 ≤ τ) (hδa : 0 ≤ δa) (hτr : τ ≤ r / (4 * ρ)) (hδar : δa ≤ r / 8) :
+    2 * ρ ^ 2 * τ ^ 2 + 4 * δa ^ 2 < r ^ 2 := by
+  have h3 : τ ^ 2 ≤ (r / (4 * ρ)) ^ 2 := pow_le_pow_left₀ hτ hτr 2
+  have h4 : δa ^ 2 ≤ (r / 8) ^ 2 := pow_le_pow_left₀ hδa hδar 2
+  have h5 : 2 * ρ ^ 2 * (r / (4 * ρ)) ^ 2 = r ^ 2 / 8 := by
+    field_simp [hρ.ne']; ring
+  have h6 : 2 * ρ ^ 2 * τ ^ 2 ≤ r ^ 2 / 8 := by
+    rw [← h5]
+    exact mul_le_mul_of_nonneg_left h3 (mul_nonneg (by norm_num) (sq_nonneg _))
+  nlinarith only [h4, h6, sq_pos_of_pos hr]
+
+private theorem arm_product_sq_le {ρ ν νmax δ : ℝ} (hνmax : 0 < νmax)
+    (hδ0 : 0 ≤ δ) (hδρ : δ ≤ ρ ^ 2 / (4 * νmax)) (hν2 : ν ^ 2 ≤ νmax ^ 2) :
+    16 * δ ^ 2 * ν ^ 2 ≤ ρ ^ 4 := by
+  have h1 : δ ^ 2 ≤ (ρ ^ 2 / (4 * νmax)) ^ 2 := pow_le_pow_left₀ hδ0 hδρ 2
+  have h2 : (ρ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2 = ρ ^ 4 / 16 := by
+    field_simp [hνmax.ne']; ring
+  have h3 : 16 * δ ^ 2 * ν ^ 2 ≤ 16 * ((ρ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2) := by
+    have := mul_le_mul h1 hν2 (sq_nonneg _) (sq_nonneg _)
+    linarith only [this]
+  rw [h2] at h3
+  linarith only [h3]
+
 theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hε := c.hε
   have hr₀q := c.hr₀q
+  have hgap : 0 < 2 * c.ε - c.d.r₀ ^ 2 := by linarith only [hr₀q]
   have hρ := c.ρA_pos
   have hε₂η := c.two_ε₂_sub_η_pos
   have hη0 := c.η_pos
@@ -371,9 +396,8 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hδ''ε : δ'' ^ 2 < c.ε := by
     nlinarith only [hsε, hsε2, hδ''0, hδ''s, hε]
   set cG6 := 21 * (2 * c.ε - c.d.r₀ ^ 2) * (2 * c.ε₂ - c.η) / (384 * c.ε) with hcG6def
-  have hcG6 : 0 < cG6 := by
-    have : 0 < 2 * c.ε - c.d.r₀ ^ 2 := by linarith
-    positivity
+  have hcG6 : 0 < cG6 :=
+    div_pos (mul_pos (mul_pos (by norm_num) hgap) hε₂η) (mul_pos (by norm_num) hε)
   set δ' := min (δ'' / 2) (Real.sqrt cG6 / 2) with hδ'def
   have hδ'0 : 0 < δ' := lt_min (by positivity) (by positivity)
   have hδ'δ'' : δ' < δ'' :=
@@ -401,15 +425,8 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hδaδ' : 2 * δa < δ' := by
     have : δa ≤ δ' / 3 := min_le_left _ _
     linarith only [this, hδ'0]
-  have hsmall : 2 * c.ρA ^ 2 * τ ^ 2 + 4 * δa ^ 2 < r ^ 2 := by
-    have h1 : τ ≤ r / (4 * c.ρA) := min_le_right _ _
-    have h2 : δa ≤ r / 8 := min_le_right _ _
-    have h3 : τ ^ 2 ≤ (r / (4 * c.ρA)) ^ 2 := pow_le_pow_left₀ hτ.le h1 2
-    have h4 : δa ^ 2 ≤ (r / 8) ^ 2 := pow_le_pow_left₀ hδa.le h2 2
-    have h5 : 2 * c.ρA ^ 2 * (r / (4 * c.ρA)) ^ 2 = r ^ 2 / 8 := by field_simp; ring
-    have h6 : 2 * c.ρA ^ 2 * τ ^ 2 ≤ r ^ 2 / 8 := by
-      rw [← h5]; exact mul_le_mul_of_nonneg_left h3 (by positivity)
-    nlinarith only [h4, h6, sq_pos_of_pos hr]
+  have hsmall : 2 * c.ρA ^ 2 * τ ^ 2 + 4 * δa ^ 2 < r ^ 2 :=
+    cone_radius_sq_lt hρ hr hτ.le hδa.le (min_le_right _ _) (min_le_right _ _)
   have hdB' : ∀ y : Fin n → ℝ, morseNorm n y ^ 2 < 3 * c.ε → c.e.χ y ∈ c.orientedChartTube →
       0 < ‖c.ζ (c.e.χ y)‖ → ‖c.ζ (c.e.χ y)‖ < δ' → axialDefectDeriv c.e₁ y (c.pTransverseField y) < 0 :=
     fun y hy hx hζ0 hζδ => hdB y hy hx hζ0 (hζδ.trans hδ'δ₀')
@@ -426,9 +443,7 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
   have hνmax2 : νmax ^ 2 = k₁.νm ^ 2 + τ ^ 2 * c.uB ^ 2 + 2 * δa ^ 2 :=
     Real.sq_sqrt (by positivity)
   set R6 := 21 * (2 * c.ε - c.d.r₀ ^ 2) / 64 with hR6def
-  have hR6 : 0 < R6 := by
-    have : 0 < 2 * c.ε - c.d.r₀ ^ 2 := by linarith
-    positivity
+  have hR6 : 0 < R6 := div_pos (mul_pos (by norm_num) hgap) (by norm_num)
   set δ := min (min δa (mζ / 2)) (min (Real.sqrt R6 / 4) (ρ₁ ^ 2 / (4 * νmax))) with hδdef
   have hδ0 : 0 < δ := lt_min (lt_min hδa (by positivity))
     (lt_min (by positivity) (by positivity))
@@ -479,14 +494,7 @@ theorem exists_good : ∃ k : c.CancelConsts, Nonempty k.Good := by
       have : δ ^ 2 ≤ δa ^ 2 := pow_le_pow_left₀ hδ0.le hδδa 2
       change k₁.νm ^ 2 + τ ^ 2 * c.uB ^ 2 + 2 * δ ^ 2 ≤ k₁.νm ^ 2 + τ ^ 2 * c.uB ^ 2 + 2 * δa ^ 2
       linarith only [this]
-    have h1 : δ ^ 2 ≤ (ρ₁ ^ 2 / (4 * νmax)) ^ 2 := pow_le_pow_left₀ hδ0.le hδρ 2
-    have h2 : (ρ₁ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2 = ρ₁ ^ 4 / 16 := by
-      field_simp; ring
-    have h3 : 16 * δ ^ 2 * k.ν ^ 2 ≤ 16 * ((ρ₁ ^ 2 / (4 * νmax)) ^ 2 * νmax ^ 2) := by
-      have := mul_le_mul h1 hν2 (sq_nonneg _) (sq_nonneg _)
-      linarith only [this]
-    rw [h2] at h3
-    linarith only [h3]
+    exact arm_product_sq_le hνmax hδ0.le hδρ hν2
 
 end IndexZeroCancellingPair
 

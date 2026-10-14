@@ -1747,14 +1747,13 @@ theorem galerkinLim_pde
   let a : Real := t / 2
   let b : Real := (t + tauJ) / 2
   have ha : 0 < a := by
-    dsimp only [a]
-    linarith [ht.1]
+    exact half_pos ht.1
   have hab : a < b := by
     dsimp only [a, b]
-    linarith [htJ]
+    linarith only [htauJ]
   have hb : b < tauJ := by
     dsimp only [b]
-    linarith [htJ]
+    linarith only [htJ]
   obtain ⟨_hcoeff, hmass⟩ := hjet ha hab.le hb
   have hIcc : Icc a b ⊆ Ioo (0 : Real) tau := by
     intro s hs
@@ -1762,13 +1761,12 @@ theorem galerkinLim_pde
     · exact ha.trans_le hs.1
     · exact hs.2.trans_lt (hb.trans_le htauJ_tau)
   have htIcc : t ∈ Icc a b := by
-    constructor <;> dsimp only [a, b] <;> linarith [ht.1, htJ]
+    constructor <;> dsimp only [a, b] <;> linarith only [ht.1, htJ]
   have hat : a < t := by
-    dsimp only [a]
-    linarith [ht.1]
+    exact half_lt_self ht.1
   have htb : t < b := by
     dsimp only [b]
-    linarith [htJ]
+    linarith only [htJ]
   have hmass1 : ∀ j : Nat, j ≤ 1 → ∀ m : Nat,
       ∃ B : TensorEigenIdx (I := I) (M := M) q 0 0 → Real,
         Summable B ∧
@@ -1828,7 +1826,7 @@ theorem galerkinLim_pde
       scalarLapDiff_eq (I := I) (M := M) q h U x,
       DifferentialGeometry.Analysis.Sobolev.scalar0_smul_cc
         (I := I) (M := M) q zeta U x, f]
-    ring
+    rw [← add_sub_assoc, add_sub_cancel_left]
   have hlap :
       laplacianAt (I := I) (flowG (I := I) S) ((T : Real) - t) f x =
         ΔG (I := I) h ⟨_, hf⟩ x := by

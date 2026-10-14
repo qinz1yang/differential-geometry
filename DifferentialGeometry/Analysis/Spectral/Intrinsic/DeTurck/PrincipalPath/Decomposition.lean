@@ -465,33 +465,29 @@ theorem phi_dev_h2
   let K : ℝ := Kpt + Kjet
   let C : ℝ := Real.sqrt K * Cinv
   have hKpt : 0 ≤ Kpt := by
-    dsimp [Kpt]
+    dsimp only [Kpt]
     exact add_nonneg (mul_nonneg (by norm_num) (hCTH_nn 0))
       (mul_nonneg (by norm_num) (hCR_nn 0))
   have hKjet : 0 ≤ Kjet := by
-    dsimp [Kjet]
+    dsimp only [Kjet]
     exact add_nonneg
       (mul_nonneg (by norm_num) (Finset.sum_nonneg fun i _ => hDTH_nn i))
       (mul_nonneg (by norm_num) (Finset.sum_nonneg fun i _ => hDR_nn i))
-  have hK : 0 ≤ K := by
-    dsimp [K]
-    positivity
-  have hC : 0 ≤ C := by
-    dsimp [C]
-    positivity
+  have hK : 0 ≤ K := add_nonneg hKpt hKjet
+  have hC : 0 ≤ C := mul_nonneg (Real.sqrt_nonneg K) hCinv
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro T T' δ hδ_lt hδ δ' hδ'_lt hδ' R hR hRρ hT hT' s hs0 hs1
   let P : SmoothCcTensor g₀ 0 2 := convexPerturbation (I := I) g₀ T T' s
   let g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g₀ T T' hδ hδ' s
   have hP : ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) P‖ ≤ R := by
-    simpa [P] using convex_hs_bound (I := I) (M := M) g₀ T T' hs0 hs1 hT hT'
+    exact convex_hs_bound (I := I) (M := M) g₀ T T' hs0 hs1 hT hT'
   have hs_mem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ') :=
     Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt ⟨hs0, hs1⟩
   have htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w +
         ccTensorBilinSymm (I := I) g₀ P y v w := by
     intro y v w
-    simpa [g₁, P] using metricPerturbationPath_inner_of_mem
+    exact metricPerturbationPath_inner_of_mem
       (I := I) g₀ T T' hδ hδ' hs_mem y v w
   obtain ⟨hinv_pt, hinv_jet⟩ := hinv P g₁ (hP.trans hRρ) htie
   have hinv_scale :
@@ -519,14 +515,14 @@ theorem phi_dev_h2
       reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA +
         reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT -
           (DRs + DRs) := by
-    dsimp [Dev, DTHs, DRs]
+    dsimp only [Dev, DTHs, DRs]
     rw [deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g₀ g₁,
       deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g₀ g₀,
       reindexCoefficientInputSlots_sub g₀ _ _ ρA,
       reindexCoefficientInputSlots_sub g₀ _ _ ρAT]
     abel
   have htarget : (C * R) ^ 2 = K * (Cinv * R) ^ 2 := by
-    dsimp [C]
+    dsimp only [C]
     rw [show (Real.sqrt K * Cinv * R) ^ 2 =
         (Real.sqrt K) ^ 2 * (Cinv * R) ^ 2 by ring,
       Real.sq_sqrt hK]
@@ -536,7 +532,7 @@ theorem phi_dev_h2
       ((inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁).toSection x)
     have hKs : Ks ≤ (Cinv * R) ^ 2 := (hinv_pt x).trans hinv_scale
     have hKs_nn : 0 ≤ Ks := by
-      dsimp [Ks]
+      dsimp only [Ks]
       exact riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x _
     have hTH0 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         (DTHs.toSection x) ≤ CTH 0 * Ks := by
@@ -578,15 +574,18 @@ theorem phi_dev_h2
         ((reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT).toSection x)
       have hadd2 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 4 2 x
         (DRs.toSection x) (DRs.toSection x)
-      linarith
+      linarith only [hsub, hadd1, hadd2]
     rw [hAr, hATr] at h0
     have hraw : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         (Dev.toSection x) ≤ Kpt * (Cinv * R) ^ 2 := by
-      dsimp [Kpt]
-      nlinarith [mul_le_mul_of_nonneg_left hKs hKpt, hCTH_nn 0, hCR_nn 0]
+      have hcoeff_scaled : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
+          (Dev.toSection x) ≤ Kpt * Ks := by
+        dsimp only [Kpt]
+        linarith only [h0, hTH0, hR0]
+      exact hcoeff_scaled.trans (mul_le_mul_of_nonneg_left hKs hKpt)
     rw [htarget]
     exact hraw.trans (mul_le_mul_of_nonneg_right
-      (by dsimp [K]; linarith [hKjet]) (sq_nonneg _))
+      (le_add_of_nonneg_right hKjet) (sq_nonneg _))
   · have hDTHsum : (∑ i ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g₀ 4 2 i DTHs‖ ^ 2) ≤
         (∑ i ∈ Finset.range 3, DTH i) * (Cinv * R) ^ 2 := by
@@ -603,13 +602,13 @@ theorem phi_dev_h2
                     ‖iteratedCovGrad (I := I) g₀ 2 2 j
                       (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 :=
                 Finset.sum_le_sum_of_subset_of_nonneg
-                  (Finset.range_mono (by omega)) (fun j _ _ => sq_nonneg _)
+                  (Finset.range_mono (Nat.succ_le_of_lt hi3)) (fun j _ _ => sq_nonneg _)
               have hcoeff :
                   ‖iteratedCovGrad (I := I) g₀ 4 2 i DTHs‖ ^ 2 ≤
                     DTH i * ∑ j ∈ Finset.range (i + 1),
                       ‖iteratedCovGrad (I := I) g₀ 2 2 j
                         (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 := by
-                simpa [DTHs] using hDTH g₁ i
+                exact hDTH g₁ i
               exact hcoeff.trans
                 (mul_le_mul_of_nonneg_left (hwindow.trans hinv_jet_R) (hDTH_nn i))
         _ = (∑ i ∈ Finset.range 3, DTH i) * (Cinv * R) ^ 2 := by
@@ -630,13 +629,13 @@ theorem phi_dev_h2
                     ‖iteratedCovGrad (I := I) g₀ 2 2 j
                       (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 :=
                 Finset.sum_le_sum_of_subset_of_nonneg
-                  (Finset.range_mono (by omega)) (fun j _ _ => sq_nonneg _)
+                  (Finset.range_mono (Nat.succ_le_of_lt hi3)) (fun j _ _ => sq_nonneg _)
               have hcoeff :
                   ‖iteratedCovGrad (I := I) g₀ 4 2 i DRs‖ ^ 2 ≤
                     DR i * ∑ j ∈ Finset.range (i + 1),
                       ‖iteratedCovGrad (I := I) g₀ 2 2 j
                         (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 := by
-                simpa [DRs] using hDR g₁ i
+                exact hDR g₁ i
               exact hcoeff.trans
                 (mul_le_mul_of_nonneg_left (hwindow.trans hinv_jet_R) (hDR_nn i))
         _ = (∑ i ∈ Finset.range 3, DR i) * (Cinv * R) ^ 2 := by
@@ -647,82 +646,46 @@ theorem phi_dev_h2
           ‖iteratedCovGrad (I := I) g₀ 4 2 i DTHs‖ ^ 2) +
         8 * (∑ i ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g₀ 4 2 i DRs‖ ^ 2) := by
-      have hsub : (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i Dev‖ ^ 2) ≤
-          2 * (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 4 2 i
-              (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA +
-                reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT)‖ ^ 2) +
-          2 * (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 4 2 i (DRs + DRs)‖ ^ 2) := by
-        calc
-          (∑ i ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g₀ 4 2 i Dev‖ ^ 2)
-              ≤ ∑ i ∈ Finset.range 3,
-                (2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-                    (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA +
-                      reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT)‖ ^ 2 +
-                  2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i (DRs + DRs)‖ ^ 2) := by
-                    apply Finset.sum_le_sum
-                    intro i hi
-                    rw [hdev_eq, iteratedCovGrad_sub]
-                    exact norm_sq_sub_le _ _
-          _ = 2 * (∑ i ∈ Finset.range 3,
-                ‖iteratedCovGrad (I := I) g₀ 4 2 i
-                  (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA +
-                    reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT)‖ ^ 2) +
-              2 * (∑ i ∈ Finset.range 3,
-                ‖iteratedCovGrad (I := I) g₀ 4 2 i (DRs + DRs)‖ ^ 2) := by
-                  rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
-      have hAB : (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA +
-              reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT)‖ ^ 2) ≤
-          4 * (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 4 2 i DTHs‖ ^ 2) := by
-        calc
-          _ ≤ ∑ i ∈ Finset.range 3,
-              (2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-                  (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA)‖ ^ 2 +
-                2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-                  (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT)‖ ^ 2) := by
+      calc
+        (∑ i ∈ Finset.range 3, ‖iteratedCovGrad (I := I) g₀ 4 2 i Dev‖ ^ 2)
+            ≤ ∑ i ∈ Finset.range 3,
+              (8 * ‖iteratedCovGrad (I := I) g₀ 4 2 i DTHs‖ ^ 2 +
+                8 * ‖iteratedCovGrad (I := I) g₀ 4 2 i DRs‖ ^ 2) := by
                   apply Finset.sum_le_sum
                   intro i hi
-                  rw [iteratedCovGrad_add]
-                  exact norm_sq_add_le _ _
-          _ = 4 * (∑ i ∈ Finset.range 3,
-              ‖iteratedCovGrad (I := I) g₀ 4 2 i DTHs‖ ^ 2) := by
-                rw [Finset.mul_sum]
-                apply Finset.sum_congr rfl
-                intro i hi
-                simp only [norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2]
-                ring
-      have hCC : (∑ i ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i (DRs + DRs)‖ ^ 2) ≤
-          4 * (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 4 2 i DRs‖ ^ 2) := by
-        calc
-          _ ≤ ∑ i ∈ Finset.range 3,
-              (2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i DRs‖ ^ 2 +
-                2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i DRs‖ ^ 2) := by
-                  apply Finset.sum_le_sum
-                  intro i hi
-                  rw [iteratedCovGrad_add]
-                  exact norm_sq_add_le _ _
-          _ = 4 * (∑ i ∈ Finset.range 3,
+                  rw [hdev_eq, iteratedCovGrad_sub, iteratedCovGrad_add,
+                    iteratedCovGrad_add]
+                  have hsub := norm_sq_sub_le
+                    (iteratedCovGrad (I := I) g₀ 4 2 i
+                        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA) +
+                      iteratedCovGrad (I := I) g₀ 4 2 i
+                        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT))
+                    (iteratedCovGrad (I := I) g₀ 4 2 i DRs +
+                      iteratedCovGrad (I := I) g₀ 4 2 i DRs)
+                  have hAB := norm_sq_add_le
+                    (iteratedCovGrad (I := I) g₀ 4 2 i
+                      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA))
+                    (iteratedCovGrad (I := I) g₀ 4 2 i
+                      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT))
+                  have hCC := norm_sq_add_le
+                    (iteratedCovGrad (I := I) g₀ 4 2 i DRs)
+                    (iteratedCovGrad (I := I) g₀ 4 2 i DRs)
+                  simp only [norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq
+                    (I := I) (M := M) g₀ 4 2] at hAB
+                  linarith only [hsub, hAB, hCC]
+        _ = 8 * (∑ i ∈ Finset.range 3,
+              ‖iteratedCovGrad (I := I) g₀ 4 2 i DTHs‖ ^ 2) +
+            8 * (∑ i ∈ Finset.range 3,
               ‖iteratedCovGrad (I := I) g₀ 4 2 i DRs‖ ^ 2) := by
-                rw [Finset.mul_sum]
-                apply Finset.sum_congr rfl
-                intro i hi
-                ring
-      linarith
+                rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
     have hraw : (∑ i ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g₀ 4 2 i Dev‖ ^ 2) ≤
         Kjet * (Cinv * R) ^ 2 := by
-      dsimp [Kjet]
-      nlinarith
+      dsimp only [Kjet]
+      nlinarith only [hdev_sum, hDTHsum, hDRsum]
     rw [htarget]
     exact hraw.trans (mul_le_mul_of_nonneg_right
-      (by dsimp [K]; linarith [hKpt]) (sq_nonneg _))
+      (le_add_of_nonneg_left hKpt) (sq_nonneg _))
 
 theorem top_path_dev_h2
     (hDim : Module.finrank ℝ E = 3)

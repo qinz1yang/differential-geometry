@@ -957,170 +957,58 @@ private lemma sumIntegrals_eq_integral_sum
                         (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
         ∂(volume : Measure EuclN) := by
   classical
-  have h_bIdx : ∀ (IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-        (Fin s' → Fin (Module.finrank ℝ E))) (j : ℕ),
-      (∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              |(iteratedFDeriv ℝ j
-                    (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                  (fun i => EuclideanSpace.basisFun
-                    (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
-          ∂(volume : Measure EuclN)) =
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-        (∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              |(iteratedFDeriv ℝ j
-                    (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                  (fun i => EuclideanSpace.basisFun
-                    (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-        ∂(volume : Measure EuclN) := by
-    intro IJ j
-    rw [MeasureTheory.lintegral_finsetSum' _
-      (fun bIdx _ => rawPullIntegrand_aemeasurable (I := I) (M := M) g r' s' S α IJ j bIdx)]
-  have h_j : ∀ (IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-        (Fin s' → Fin (Module.finrank ℝ E))),
-      (∑ j ∈ Finset.range K,
-        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          (∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                |(iteratedFDeriv ℝ j
-                      (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-          ∂(volume : Measure EuclN)) =
-      ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-        (∑ j ∈ Finset.range K,
-          ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                |(iteratedFDeriv ℝ j
-                      (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-        ∂(volume : Measure EuclN) := by
-    intro IJ
-    have hmeas : ∀ j ∈ Finset.range K,
-        AEMeasurable (fun y : EuclN =>
-          ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-            ENNReal.ofReal
-              (((chartAtlasPOU I M α : M → ℝ)
-                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                |(iteratedFDeriv ℝ j
-                      (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                    (fun i => EuclideanSpace.basisFun
-                      (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-          ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)) := by
-      intro j _
-      have h := Finset.aemeasurable_sum (Finset.univ : Finset (Fin j → Fin (Module.finrank ℝ E)))
-        (fun bIdx (_ : bIdx ∈ Finset.univ) =>
-          rawPullIntegrand_aemeasurable (I := I) (M := M) g r' s' S α IJ j bIdx)
-      refine h.congr (Filter.EventuallyEq.of_eq (funext (fun y => ?_)))
-      rw [Finset.sum_apply]
-    rw [MeasureTheory.lintegral_finsetSum' _ hmeas]
-  calc (∑ IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-          (Fin s' → Fin (Module.finrank ℝ E)),
-        ∑ j ∈ Finset.range K,
-          ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-              ENNReal.ofReal
-                (((chartAtlasPOU I M α : M → ℝ)
-                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                  |(iteratedFDeriv ℝ j
-                        (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                      (fun i => EuclideanSpace.basisFun
-                        (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
-              ∂(volume : Measure EuclN))
-      = ∑ IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-            (Fin s' → Fin (Module.finrank ℝ E)),
-          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-            (∑ j ∈ Finset.range K,
-              ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                    |(iteratedFDeriv ℝ j
-                          (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                        (fun i => EuclideanSpace.basisFun
-                          (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-            ∂(volume : Measure EuclN) := by
-        refine Finset.sum_congr rfl (fun IJ _ => ?_)
-        rw [← h_j IJ]
-        refine Finset.sum_congr rfl (fun j _ => ?_)
-        rw [← h_bIdx IJ j]
-    _ = ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          (∑ IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-              (Fin s' → Fin (Module.finrank ℝ E)),
-            ∑ j ∈ Finset.range K,
-              ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-                ENNReal.ofReal
-                  (((chartAtlasPOU I M α : M → ℝ)
-                      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                    |(iteratedFDeriv ℝ j
-                          (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                        (fun i => EuclideanSpace.basisFun
-                          (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-          ∂(volume : Measure EuclN) := by
-        have hmeas2 : ∀ IJ ∈ (Finset.univ : Finset ((Fin r' → Fin (Module.finrank ℝ E)) ×
-            (Fin s' → Fin (Module.finrank ℝ E)))),
-            AEMeasurable (fun y : EuclN =>
-              ∑ j ∈ Finset.range K,
-                ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-                  ENNReal.ofReal
-                    (((chartAtlasPOU I M α : M → ℝ)
-                        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-                      |(iteratedFDeriv ℝ j
-                            (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                          (fun i => EuclideanSpace.basisFun
-                            (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-              ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)) := by
-          intro IJ _
-          have h := Finset.aemeasurable_sum (Finset.range K)
-            (fun j (_ : j ∈ Finset.range K) =>
-              (Finset.aemeasurable_sum
-                (Finset.univ : Finset (Fin j → Fin (Module.finrank ℝ E)))
-                (fun bIdx (_ : bIdx ∈ Finset.univ) =>
-                  rawPullIntegrand_aemeasurable (I := I) (M := M) g r' s' S α IJ j bIdx)).congr
-                (Filter.EventuallyEq.of_eq (funext (fun y => by rw [Finset.sum_apply]))))
-          refine h.congr (Filter.EventuallyEq.of_eq (funext (fun y => ?_)))
-          rw [Finset.sum_apply]
-        rw [MeasureTheory.lintegral_finsetSum' _ hmeas2]
-    _ = ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
-          ENNReal.ofReal
-            (((chartAtlasPOU I M α : M → ℝ)
-                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
-              (∑ IJ : (Fin r' → Fin (Module.finrank ℝ E)) ×
-                    (Fin s' → Fin (Module.finrank ℝ E)),
-                ∑ j ∈ Finset.range K,
-                  ∑ bIdx : Fin j → Fin (Module.finrank ℝ E),
-                    |(iteratedFDeriv ℝ j
-                          (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
-                        (fun i => EuclideanSpace.basisFun
-                          (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2))
-          ∂(volume : Measure EuclN) := by
-        refine setLIntegral_congr_fun
-          (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet (fun y _ => ?_)
-        set ρ : ℝ := (chartAtlasPOU I M α : M → ℝ)
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) with hρ_def
-        have hρ_nn : 0 ≤ ρ := (chartAtlasPOU I M).nonneg α _
-        rw [Finset.mul_sum,
-          ENNReal.ofReal_sum_of_nonneg
-            (fun IJ _ => mul_nonneg hρ_nn (Finset.sum_nonneg
-              (fun j _ => Finset.sum_nonneg (fun bIdx _ => sq_nonneg _))))]
-        refine Finset.sum_congr rfl (fun IJ _ => ?_)
-        rw [Finset.mul_sum,
-          ENNReal.ofReal_sum_of_nonneg
-            (fun j _ => mul_nonneg hρ_nn (Finset.sum_nonneg (fun bIdx _ => sq_nonneg _)))]
-        refine Finset.sum_congr rfl (fun j _ => ?_)
-        rw [Finset.mul_sum,
-          ENNReal.ofReal_sum_of_nonneg (fun bIdx _ => mul_nonneg hρ_nn (sq_nonneg _))]
+  let Q := (Fin r' → Fin (Module.finrank ℝ E)) ×
+    (Fin s' → Fin (Module.finrank ℝ E))
+  let B (j : ℕ) := Fin j → Fin (Module.finrank ℝ E)
+  let μ : Measure EuclN :=
+    (volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)
+  let ρ (y : EuclN) : ℝ := (chartAtlasPOU I M α : M → ℝ)
+    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+  let a (IJ : Q) (j : ℕ) (bIdx : B j) (y : EuclN) : ℝ :=
+    |(iteratedFDeriv ℝ j (rawPull (I := I) (M := M) g r' s' S α IJ.1 IJ.2) y)
+      (fun i => EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2
+  let F (IJ : Q) (j : ℕ) (bIdx : B j) (y : EuclN) : ℝ≥0∞ :=
+    ENNReal.ofReal (ρ y * a IJ j bIdx y)
+  have hF (IJ : Q) (j : ℕ) (bIdx : B j) : AEMeasurable (F IJ j bIdx) μ :=
+    rawPullIntegrand_aemeasurable (I := I) (M := M) g r' s' S α IJ j bIdx
+  have hB (IJ : Q) (j : ℕ) :
+      AEMeasurable (fun y => ∑ bIdx : B j, F IJ j bIdx y) μ := by
+    have h := Finset.aemeasurable_sum (Finset.univ : Finset (B j))
+      (fun bIdx _ => hF IJ j bIdx)
+    exact h.congr (Filter.EventuallyEq.of_eq
+      (funext (fun y => by rw [Finset.sum_apply])))
+  have hJ (IJ : Q) :
+      AEMeasurable (fun y => ∑ j ∈ Finset.range K, ∑ bIdx : B j, F IJ j bIdx y) μ := by
+    have h := Finset.aemeasurable_sum (Finset.range K) (fun j _ => hB IJ j)
+    exact h.congr (Filter.EventuallyEq.of_eq
+      (funext (fun y => by rw [Finset.sum_apply])))
+  have hswap :
+      (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, ∫⁻ y, F IJ j bIdx y ∂μ) =
+        ∫⁻ y, ∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, F IJ j bIdx y ∂μ := by
+    rw [MeasureTheory.lintegral_finsetSum' _ (fun IJ _ => hJ IJ)]
+    refine Finset.sum_congr rfl (fun IJ _ => ?_)
+    rw [MeasureTheory.lintegral_finsetSum' _ (fun j _ => hB IJ j)]
+    refine Finset.sum_congr rfl (fun j _ => ?_)
+    exact (MeasureTheory.lintegral_finsetSum' _ (fun bIdx _ => hF IJ j bIdx)).symm
+  change (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, ∫⁻ y, F IJ j bIdx y ∂μ) =
+    ∫⁻ y, ENNReal.ofReal
+      (ρ y * (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, a IJ j bIdx y)) ∂μ
+  refine hswap.trans (MeasureTheory.lintegral_congr (fun y => ?_))
+  have hρ : 0 ≤ ρ y := (chartAtlasPOU I M).nonneg α _
+  have ha (IJ : Q) (j : ℕ) (bIdx : B j) : 0 ≤ a IJ j bIdx y := sq_nonneg _
+  change (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j,
+      ENNReal.ofReal (ρ y * a IJ j bIdx y)) =
+    ENNReal.ofReal (ρ y *
+      (∑ IJ : Q, ∑ j ∈ Finset.range K, ∑ bIdx : B j, a IJ j bIdx y))
+  rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg
+    (fun IJ _ => mul_nonneg hρ
+      (Finset.sum_nonneg (fun j _ => Finset.sum_nonneg (fun bIdx _ => ha IJ j bIdx))))]
+  refine Finset.sum_congr rfl (fun IJ _ => ?_)
+  rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg
+    (fun j _ => mul_nonneg hρ (Finset.sum_nonneg (fun bIdx _ => ha IJ j bIdx)))]
+  refine Finset.sum_congr rfl (fun j _ => ?_)
+  rw [Finset.mul_sum, ENNReal.ofReal_sum_of_nonneg
+    (fun bIdx _ => mul_nonneg hρ (ha IJ j bIdx))]
 
 omit [BoundarylessManifold I M] in
 private lemma covGrad_per_alpha_inner_bound

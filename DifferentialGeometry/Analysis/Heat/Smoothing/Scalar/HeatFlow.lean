@@ -5093,6 +5093,177 @@ private lemma smoothToLp_timeDerivField_continuousOn
     simpa only [sub_add_cancel, zero_add] using this
   exact hmain
 
+private lemma scalarForcedCoeff_convolution_sq_le
+    {cf : ℝ → ℝ} {U : Set ℝ} (hcf_cont : ContinuousOn cf U)
+    {lam_i t T : ℝ} (hlam : 0 ≤ lam_i) (ht0 : 0 ≤ t) (htT : t ≤ T)
+    (hU0t : Set.Icc (0 : ℝ) t ⊆ U) (hTU : Set.Icc (0 : ℝ) T ⊆ U) :
+    (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2 ≤
+      T * ∫ s in (0 : ℝ)..T, cf s ^ 2 := by
+  have hT0 : 0 ≤ T := ht0.trans htT
+  have hcf2_cont : ContinuousOn (fun s : ℝ => cf s ^ 2) U := hcf_cont.pow 2
+  have harg : Continuous (fun s : ℝ => -lam_i * (t - s)) :=
+    continuous_const.mul (continuous_const.sub continuous_id)
+  have hgcont : ContinuousOn (fun s : ℝ => Real.exp (-lam_i * (t - s)) * cf s) U := by
+    exact ((Real.continuous_exp.comp harg).continuousOn).mul hcf_cont
+  have hgcont_Icc : ContinuousOn (fun s : ℝ => Real.exp (-lam_i * (t - s)) * cf s)
+      (Set.Icc (0 : ℝ) t) := hgcont.mono hU0t
+  have hg2b_Icc : ContinuousOn (fun s : ℝ => (Real.exp (-lam_i * (t - s)) * cf s) ^ 2)
+      (Set.Icc (0 : ℝ) t) := hgcont_Icc.pow 2
+  have hCS := DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.weighted_cauchy_schwarz_on
+    (a := (0 : ℝ)) (b := t) ht0
+    (continuous_const.continuousOn : ContinuousOn (fun _ : ℝ => (1 : ℝ)) (Set.Icc (0 : ℝ) t))
+    hgcont_Icc (by intro x hx; simp)
+  have hb3 : (∫ s in (0 : ℝ)..t, (Real.exp (-lam_i * (t - s)) * cf s) ^ 2) ≤
+      ∫ s in (0 : ℝ)..t, cf s ^ 2 := by
+    refine intervalIntegral.integral_mono_on ht0 ?_ ?_ ?_
+    · exact hg2b_Icc.intervalIntegrable_of_Icc ht0
+    · exact (hcf2_cont.mono hU0t).intervalIntegrable_of_Icc ht0
+    · intro s hs
+      have hsI : s ∈ Set.Icc (0 : ℝ) t := by simpa [Set.uIcc_of_le ht0] using hs
+      have hle : Real.exp (-lam_i * (t - s)) ≤ 1 :=
+        Real.exp_le_one_iff.mpr (by
+          have hs_le : s ≤ t := (Set.mem_Icc.mp hsI).2
+          exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hlam)
+            (sub_nonneg.mpr hs_le))
+      have hle2 : (Real.exp (-lam_i * (t - s)) * cf s) ^ 2 ≤ cf s ^ 2 := by
+        calc
+          (Real.exp (-lam_i * (t - s)) * cf s) ^ 2
+              = Real.exp (-lam_i * (t - s)) ^ 2 * cf s ^ 2 := by rw [mul_pow]
+          _ ≤ (1 : ℝ) * cf s ^ 2 := by
+                exact mul_le_mul_of_nonneg_right
+                  (by simpa using (pow_le_pow_left₀ (Real.exp_pos _).le hle 2)) (sq_nonneg _)
+          _ = cf s ^ 2 := by rw [one_mul]
+      exact hle2
+  calc
+    (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2
+        ≤ (∫ s in (0 : ℝ)..t, (1 : ℝ)) *
+            ∫ s in (0 : ℝ)..t, (Real.exp (-lam_i * (t - s)) * cf s) ^ 2 := by
+          simpa using hCS
+    _ = t * ∫ s in (0 : ℝ)..t, (Real.exp (-lam_i * (t - s)) * cf s) ^ 2 := by
+          have hone : (∫ s in (0 : ℝ)..t, (1 : ℝ)) = t := by
+            simp [intervalIntegral.integral_const]
+          rw [hone]
+    _ ≤ t * ∫ s in (0 : ℝ)..t, cf s ^ 2 := by
+          exact mul_le_mul_of_nonneg_left hb3 ht0
+    _ ≤ T * ∫ s in (0 : ℝ)..t, cf s ^ 2 := by
+          exact mul_le_mul_of_nonneg_right htT
+            (intervalIntegral.integral_nonneg ht0 (fun x hx => sq_nonneg _))
+    _ ≤ T * ∫ s in (0 : ℝ)..T, cf s ^ 2 := by
+          have hmono : (∫ s in (0 : ℝ)..t, cf s ^ 2) ≤ (∫ s in (0 : ℝ)..T, cf s ^ 2) :=
+            intervalIntegral.integral_mono_interval (c := (0 : ℝ)) (d := T) (a := (0 : ℝ)) (b := t)
+              le_rfl ht0 htT
+              (by filter_upwards with x; exact sq_nonneg _)
+              ((hcf2_cont.mono hTU).intervalIntegrable_of_Icc hT0)
+          exact mul_le_mul_of_nonneg_left hmono hT0
+
+private lemma scalarForcedCoeff_convolution_weighted_sq_le
+    {cf : ℝ → ℝ} {U : Set ℝ} (hcf_cont : ContinuousOn cf U)
+    {lam_i t T w B : ℝ} (hlam : 0 ≤ lam_i) (ht0 : 0 ≤ t) (htT : t ≤ T)
+    (hU0t : Set.Icc (0 : ℝ) t ⊆ U) (hTU : Set.Icc (0 : ℝ) T ⊆ U)
+    (hw1 : 0 ≤ w) (hbound : ∀ s ∈ Set.Icc (0 : ℝ) T, w * cf s ^ 2 ≤ B) :
+    w * (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2 ≤ T ^ 2 * B := by
+  have hT0 : 0 ≤ T := ht0.trans htT
+  have hcf2_cont : ContinuousOn (fun s : ℝ => cf s ^ 2) U := hcf_cont.pow 2
+  have hcs := scalarForcedCoeff_convolution_sq_le hcf_cont hlam ht0 htT hU0t hTU
+  calc
+    w *
+        (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2
+        ≤ w * (T * ∫ s in (0 : ℝ)..T, cf s ^ 2) := by
+          exact mul_le_mul_of_nonneg_left hcs hw1
+    _ = T * (w * ∫ s in (0 : ℝ)..T, cf s ^ 2) := by ac_rfl
+    _ ≤ T * (T * B) := by
+          have hle : w * ∫ s in (0 : ℝ)..T, cf s ^ 2 ≤
+              T * B := by
+            have hbm : ∀ s ∈ Set.Icc (0 : ℝ) T, w * cf s ^ 2 ≤ B := by
+              intro s hs
+              exact hbound s hs
+            calc
+              w * ∫ s in (0 : ℝ)..T, cf s ^ 2
+                  = ∫ s in (0 : ℝ)..T, w * cf s ^ 2 := by
+                    rw [intervalIntegral.integral_const_mul]
+              _ ≤ ∫ s in (0 : ℝ)..T, B := by
+                    refine intervalIntegral.integral_mono_on hT0 ?_ ?_ ?_
+                    · exact ((continuous_const.continuousOn : ContinuousOn
+                          (fun _ : ℝ => w)
+                          (Set.Icc (0 : ℝ) T)).mul (hcf2_cont.mono hTU)).intervalIntegrable_of_Icc hT0
+                    · exact continuous_const.intervalIntegrable (0 : ℝ) T
+                    · intro s hs
+                      exact hbm s (by simpa [Set.uIcc_of_le hT0] using hs)
+              _ = T * B := by
+                    simp [intervalIntegral.integral_const]
+          exact mul_le_mul_of_nonneg_left hle hT0
+    _ = T ^ 2 * B := by rw [pow_two, mul_assoc]
+
+private lemma scalarForcedCoeff_initial_weighted_sq_le
+    {lam_i ε t Cdec c0 : ℝ} (hlam : 0 ≤ lam_i) (hεt : ε ≤ t) (m q : ℕ)
+    (hdec' : (1 + lam_i) ^ (m + q) * Real.exp (-(2 * ε * lam_i)) ≤ Cdec) :
+    (1 + lam_i) ^ (m : ℝ) * (Real.exp (-lam_i * t) * c0) ^ 2 ≤
+      Cdec * (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2 := by
+  have hE : Real.exp (-(2 * lam_i * t)) ≤ Real.exp (-(2 * ε * lam_i)) :=
+    Real.exp_le_exp.mpr (by
+      nlinarith only [mul_le_mul_of_nonneg_left hεt (mul_nonneg zero_le_two hlam)])
+  have hxpos : 0 < 1 + lam_i :=
+    add_pos_of_pos_of_nonneg zero_lt_one hlam
+  have hwq : (1 + lam_i) ^ (m : ℝ) =
+      (1 + lam_i) ^ ((m + q : ℕ) : ℝ) *
+        (1 + lam_i) ^ (-(q : ℝ)) := by
+    rw [← Real.rpow_add hxpos]
+    congr 1
+    push_cast
+    ring
+  have hexp2 : Real.exp (-lam_i * t) ^ 2 = Real.exp (-(2 * lam_i * t)) := by
+    rw [← Real.exp_nat_mul (x := -lam_i * t) (n := 2)]
+    congr 1
+    ring
+  calc
+    (1 + lam_i) ^ (m : ℝ) *
+        (Real.exp (-lam_i * t) * c0) ^ 2
+        = (1 + lam_i) ^ ((m + q : ℕ) : ℝ) *
+            (1 + lam_i) ^ (-(q : ℝ)) * (Real.exp (-lam_i * t) ^ 2 * c0 ^ 2) := by
+          rw [hwq, mul_pow]
+    _ = (1 + lam_i) ^ ((m + q : ℕ) : ℝ) *
+            (1 + lam_i) ^ (-(q : ℝ)) * (Real.exp (-(2 * lam_i * t)) * c0 ^ 2) := by
+          rw [hexp2]
+    _ ≤ (1 + lam_i) ^ ((m + q : ℕ) : ℝ) *
+            (1 + lam_i) ^ (-(q : ℝ)) * (Real.exp (-(2 * ε * lam_i)) * c0 ^ 2) := by
+          have hE' : Real.exp (-(2 * lam_i * t)) * c0 ^ 2 ≤
+              Real.exp (-(2 * ε * lam_i)) * c0 ^ 2 :=
+            mul_le_mul_of_nonneg_right hE (sq_nonneg c0)
+          have hnn : 0 ≤ (1 + lam_i) ^ ((m + q : ℕ) : ℝ) *
+              (1 + lam_i) ^ (-(q : ℝ)) :=
+            mul_nonneg (Real.rpow_nonneg hxpos.le ((m + q : ℕ) : ℝ))
+              (Real.rpow_nonneg hxpos.le (-(q : ℝ)))
+          exact mul_le_mul_of_nonneg_left hE' hnn
+    _ = (1 + lam_i) ^ ((m + q : ℕ) : ℝ) *
+          (1 + lam_i) ^ (-(q : ℝ)) * Real.exp (-(2 * ε * lam_i)) * c0 ^ 2 := by simp only [mul_assoc]
+    _ ≤ Cdec * (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2 := by
+          have hnn : 0 ≤ (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2 :=
+            mul_nonneg (Real.rpow_nonneg hxpos.le (-(q : ℝ))) (sq_nonneg c0)
+          have hdec'' : (1 + lam_i) ^ ((m + q : ℕ) : ℝ) *
+              Real.exp (-(2 * ε * lam_i)) ≤ Cdec := by
+            rw [Real.rpow_natCast]
+            exact hdec'
+          calc
+            (1 + lam_i) ^ ((m + q : ℕ) : ℝ) *
+                (1 + lam_i) ^ (-(q : ℝ)) * Real.exp (-(2 * ε * lam_i)) * c0 ^ 2
+                = ((1 + lam_i) ^ ((m + q : ℕ) : ℝ) *
+                    Real.exp (-(2 * ε * lam_i))) * ((1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2) := by ac_rfl
+            _ ≤ Cdec * ((1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2) :=
+                  mul_le_mul_of_nonneg_right hdec'' hnn
+            _ = Cdec * (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2 := by rw [mul_assoc]
+
+private lemma scalarForcedCoeff_weighted_add_sq_le
+    {w a b A B : ℝ} (hw : 0 ≤ w) (hA : w * a ^ 2 ≤ A) (hB : w * b ^ 2 ≤ B) :
+    w * (a + b) ^ 2 ≤ 2 * A + 2 * B := by
+  have hsq : (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2) := by
+    nlinarith only [sq_nonneg (a - b)]
+  calc
+    w * (a + b) ^ 2 ≤ w * (2 * (a ^ 2 + b ^ 2)) :=
+      mul_le_mul_of_nonneg_left hsq hw
+    _ = 2 * (w * a ^ 2 + w * b ^ 2) := by ring
+    _ ≤ 2 * (A + B) := mul_le_mul_of_nonneg_left (add_le_add hA hB) zero_le_two
+    _ = 2 * A + 2 * B := by ring
+
 private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
     (g : SmoothRiemannianMetric I M)
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
@@ -5109,19 +5280,8 @@ private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
           (scalarForcedCoeff (I := I) (M := M) g u₀ f i t) ^ 2 ≤ Cm i := by
   classical
-  obtain ⟨p, _hp, htail_s⟩ := scalar_eigen_tail (I := I) (M := M) g
+  obtain ⟨p, _hp, _htail_s⟩ := scalar_eigen_tail (I := I) (M := M) g
   set q : ℕ := Nat.ceil p
-  have hp_le : p ≤ (q : ℝ) := by
-    dsimp [q]
-    exact_mod_cast Nat.le_ceil p
-  have htail_q : Summable (fun i : TensorEigenIdx00 g =>
-      (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ))) := by
-    refine Summable.of_nonneg_of_le
-      (fun i => Real.rpow_nonneg
-        (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (-(q : ℝ))) ?_ htail_s
-    intro i
-    exact Real.rpow_le_rpow_of_exponent_le
-      (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (neg_le_neg hp_le)
   obtain ⟨CmF, hCmF, hbmF⟩ := hspace0 m
   obtain ⟨Cdec, hCdec0, hdec⟩ := exists_pow_add_mul_exp_neg_mul_bddAbove ε hε (m + q)
   have hsum_c0 : Summable (fun i : TensorEigenIdx00 g =>
@@ -5130,26 +5290,26 @@ private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
     have hd2 := summable_scalarEigen_coeff_sq (I := I) (M := M) g u₀
     refine Summable.of_nonneg_of_le
       (fun i => mul_nonneg (mul_nonneg hCdec0
-        (Real.rpow_nonneg (by linarith [tensor_lambda_nonneg (I := I) (M := M) i]) (-(q : ℝ))))
+        (Real.rpow_nonneg (add_nonneg zero_le_one (tensor_lambda_nonneg (I := I) (M := M) i)) (-(q : ℝ))))
         (sq_nonneg _)) ?_ (hd2.mul_left Cdec)
     intro i
     have hx1 : (1 : ℝ) ≤ 1 + TensorEigenIdx.lambda (I := I) (M := M) i := by
-      linarith [tensor_lambda_nonneg (I := I) (M := M) i]
+      exact le_add_of_nonneg_right (tensor_lambda_nonneg (I := I) (M := M) i)
     have hle : (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) ≤ 1 :=
-      Real.rpow_le_one_of_one_le_of_nonpos hx1 (by linarith)
+      Real.rpow_le_one_of_one_le_of_nonpos hx1 (neg_nonpos.mpr (Nat.cast_nonneg q))
     let di : ℝ := ⟪scalarEigenFunctionLp g i, u₀⟫_ℝ
     change Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) * di ^ 2 ≤
       Cdec * di ^ 2
     calc
       Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) *
             di ^ 2
-          = Cdec * ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) * di ^ 2) := by ring
+          = Cdec * ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) * di ^ 2) := by rw [mul_assoc]
       _ ≤ Cdec * ((1 : ℝ) * di ^ 2) := by
             have hle' : (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) * di ^ 2 ≤
                 (1 : ℝ) * di ^ 2 :=
               mul_le_mul_of_nonneg_right hle (sq_nonneg _)
             exact mul_le_mul_of_nonneg_left hle' hCdec0
-      _ = Cdec * di ^ 2 := by ring
+      _ = Cdec * di ^ 2 := by rw [one_mul]
   have hT0 : 0 ≤ T := le_of_lt (lt_trans hε hεT)
   let Cm : TensorEigenIdx00 g → ℝ := fun i =>
     2 * (Cdec * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)) *
@@ -5172,7 +5332,6 @@ private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
     exact (innerSL (𝕜 := ℝ)
       (E := Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
       (scalarEigenFunctionLp g i)).continuous.comp_continuousOn hf
-  have hcf2_cont : ContinuousOn (fun s : ℝ => cf s ^ 2) U := hcf_cont.pow 2
   have hsplit : scalarForcedCoeff (I := I) (M := M) g u₀ f i t =
       Real.exp (-lam_i * t) * c0 +
         ∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s := by
@@ -5190,188 +5349,27 @@ private lemma scalarForcedCoeff_weighted_sq_le_of_hspace_on
       ring
     dsimp
     rw [← mul_assoc, hexp]
-  have hcs : (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2 ≤
-      T * ∫ s in (0 : ℝ)..T, cf s ^ 2 := by
-    have harg : Continuous (fun s : ℝ => -lam_i * (t - s)) := by fun_prop
-    have hgcont : ContinuousOn (fun s : ℝ => Real.exp (-lam_i * (t - s)) * cf s) U := by
-      exact ((Real.continuous_exp.comp harg).continuousOn).mul hcf_cont
-    have hgcont_Icc : ContinuousOn (fun s : ℝ => Real.exp (-lam_i * (t - s)) * cf s)
-        (Set.Icc (0 : ℝ) t) := hgcont.mono hU0t
-    have hg2b_Icc : ContinuousOn (fun s : ℝ => (Real.exp (-lam_i * (t - s)) * cf s) ^ 2)
-        (Set.Icc (0 : ℝ) t) := hgcont_Icc.pow 2
-    have hCS := DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.weighted_cauchy_schwarz_on
-      (a := (0 : ℝ)) (b := t) ht0
-      (continuous_const.continuousOn : ContinuousOn (fun _ : ℝ => (1 : ℝ)) (Set.Icc (0 : ℝ) t))
-      hgcont_Icc (by intro x hx; simp)
-    have hb3 : (∫ s in (0 : ℝ)..t, (Real.exp (-lam_i * (t - s)) * cf s) ^ 2) ≤
-        ∫ s in (0 : ℝ)..t, cf s ^ 2 := by
-      refine intervalIntegral.integral_mono_on (by linarith) ?_ ?_ ?_
-      · exact hg2b_Icc.intervalIntegrable_of_Icc ht0
-      · exact (hcf2_cont.mono hU0t).intervalIntegrable_of_Icc ht0
-      · intro s hs
-        have hsI : s ∈ Set.Icc (0 : ℝ) t := by simpa [Set.uIcc_of_le ht0] using hs
-        have hle : Real.exp (-lam_i * (t - s)) ≤ 1 :=
-          Real.exp_le_one_iff.mpr (by
-            have hlam : 0 ≤ lam_i := by dsimp [lam_i]; exact tensor_lambda_nonneg (I := I) (M := M) i
-            have hs_le : s ≤ t := (Set.mem_Icc.mp hsI).2
-            have hneg : -lam_i * (t - s) ≤ 0 := by nlinarith
-            linarith)
-        have hle2 : (Real.exp (-lam_i * (t - s)) * cf s) ^ 2 ≤ cf s ^ 2 := by
-          calc
-            (Real.exp (-lam_i * (t - s)) * cf s) ^ 2
-                = Real.exp (-lam_i * (t - s)) ^ 2 * cf s ^ 2 := by ring
-            _ ≤ (1 : ℝ) * cf s ^ 2 := by
-                  exact mul_le_mul_of_nonneg_right
-                    (by simpa using (pow_le_pow_left₀ (Real.exp_pos _).le hle 2)) (sq_nonneg _)
-            _ = cf s ^ 2 := by ring
-        exact hle2
-    calc
-      (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2
-          ≤ (∫ s in (0 : ℝ)..t, (1 : ℝ)) *
-              ∫ s in (0 : ℝ)..t, (Real.exp (-lam_i * (t - s)) * cf s) ^ 2 := by
-            simpa using hCS
-      _ = t * ∫ s in (0 : ℝ)..t, (Real.exp (-lam_i * (t - s)) * cf s) ^ 2 := by
-            have hone : (∫ s in (0 : ℝ)..t, (1 : ℝ)) = t := by
-              simp [intervalIntegral.integral_const]
-            rw [hone]
-      _ ≤ t * ∫ s in (0 : ℝ)..t, cf s ^ 2 := by
-            exact mul_le_mul_of_nonneg_left hb3 (by positivity)
-      _ ≤ T * ∫ s in (0 : ℝ)..t, cf s ^ 2 := by
-            exact mul_le_mul_of_nonneg_right htT
-              (intervalIntegral.integral_nonneg ht0 (fun x hx => sq_nonneg _))
-      _ ≤ T * ∫ s in (0 : ℝ)..T, cf s ^ 2 := by
-            have hmono : (∫ s in (0 : ℝ)..t, cf s ^ 2) ≤ (∫ s in (0 : ℝ)..T, cf s ^ 2) :=
-              intervalIntegral.integral_mono_interval (c := (0 : ℝ)) (d := T) (a := (0 : ℝ)) (b := t)
-                (by norm_num) ht0 htT
-                (by filter_upwards with x; exact sq_nonneg _)
-                ((hcf2_cont.mono hTU).intervalIntegrable_of_Icc hT0)
-            exact mul_le_mul_of_nonneg_left hmono (by positivity)
   have hA : tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
         (Real.exp (-lam_i * t) * c0) ^ 2 ≤
       Cdec * (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2 := by
-    have hw : tensorSobolevWeight (I := I) (M := M) i (m : ℝ) = (1 + lam_i) ^ (m : ℝ) := by
-      unfold tensorSobolevWeight
-      rw [Real.rpow_natCast]
-    have hdec' : (1 + lam_i) ^ (m + q : ℕ) * Real.exp (-(2 * ε * lam_i)) ≤ Cdec := by
-      exact hdec lam_i (tensor_lambda_nonneg (I := I) (M := M) i)
-    have hE : Real.exp (-(2 * lam_i * t)) ≤ Real.exp (-(2 * ε * lam_i)) :=
-      Real.exp_le_exp.mpr (by
-        have hlam : 0 ≤ lam_i := tensor_lambda_nonneg (I := I) (M := M) i
-        have hεt : ε ≤ t := (Set.mem_Icc.mp ht).1
-        nlinarith)
-    have hxpos : 0 < 1 + lam_i := by linarith [tensor_lambda_nonneg (I := I) (M := M) i]
-    have hwq : tensorSobolevWeight (I := I) (M := M) i (m : ℝ) =
-        tensorSobolevWeight (I := I) (M := M) i ((m + q : ℕ) : ℝ) *
-          (1 + lam_i) ^ (-(q : ℝ)) := by
-      unfold tensorSobolevWeight
-      rw [← Real.rpow_add hxpos]
-      congr 1
-      push_cast
-      ring
-    have hexp2 : Real.exp (-lam_i * t) ^ 2 = Real.exp (-(2 * lam_i * t)) := by
-      rw [← Real.exp_nat_mul (x := -lam_i * t) (n := 2)]
-      congr 1
-      ring
-    calc
-      tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (Real.exp (-lam_i * t) * c0) ^ 2
-          = tensorSobolevWeight (I := I) (M := M) i ((m + q : ℕ) : ℝ) *
-              (1 + lam_i) ^ (-(q : ℝ)) * (Real.exp (-lam_i * t) ^ 2 * c0 ^ 2) := by
-            rw [hwq, mul_pow]
-      _ = tensorSobolevWeight (I := I) (M := M) i ((m + q : ℕ) : ℝ) *
-              (1 + lam_i) ^ (-(q : ℝ)) * (Real.exp (-(2 * lam_i * t)) * c0 ^ 2) := by
-            rw [hexp2]
-      _ ≤ tensorSobolevWeight (I := I) (M := M) i ((m + q : ℕ) : ℝ) *
-              (1 + lam_i) ^ (-(q : ℝ)) * (Real.exp (-(2 * ε * lam_i)) * c0 ^ 2) := by
-            have hE' : Real.exp (-(2 * lam_i * t)) * c0 ^ 2 ≤
-                Real.exp (-(2 * ε * lam_i)) * c0 ^ 2 :=
-              mul_le_mul_of_nonneg_right hE (sq_nonneg c0)
-            have hnn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i ((m + q : ℕ) : ℝ) *
-                (1 + lam_i) ^ (-(q : ℝ)) :=
-              mul_nonneg (tensorSobolevWeight_nonneg (I := I) (M := M) i ((m + q : ℕ) : ℝ))
-                (Real.rpow_nonneg (by linarith) (-(q : ℝ)))
-            exact mul_le_mul_of_nonneg_left hE' hnn
-      _ = tensorSobolevWeight (I := I) (M := M) i ((m + q : ℕ) : ℝ) *
-            (1 + lam_i) ^ (-(q : ℝ)) * Real.exp (-(2 * ε * lam_i)) * c0 ^ 2 := by ring
-      _ ≤ Cdec * (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2 := by
-            have hnn : 0 ≤ (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2 :=
-              mul_nonneg (Real.rpow_nonneg (by linarith) (-(q : ℝ))) (sq_nonneg c0)
-            have hdec'' : tensorSobolevWeight (I := I) (M := M) i ((m + q : ℕ) : ℝ) *
-                Real.exp (-(2 * ε * lam_i)) ≤ Cdec := by
-              unfold tensorSobolevWeight
-              rw [Real.rpow_natCast]
-              exact hdec'
-            calc
-              tensorSobolevWeight (I := I) (M := M) i ((m + q : ℕ) : ℝ) *
-                  (1 + lam_i) ^ (-(q : ℝ)) * Real.exp (-(2 * ε * lam_i)) * c0 ^ 2
-                  = (tensorSobolevWeight (I := I) (M := M) i ((m + q : ℕ) : ℝ) *
-                      Real.exp (-(2 * ε * lam_i))) * ((1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2) := by ring
-              _ ≤ Cdec * ((1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2) :=
-                    mul_le_mul_of_nonneg_right hdec'' hnn
-              _ = Cdec * (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2 := by ring
+    change (1 + lam_i) ^ (m : ℝ) * (Real.exp (-lam_i * t) * c0) ^ 2 ≤
+      Cdec * (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2
+    exact scalarForcedCoeff_initial_weighted_sq_le
+      (tensor_lambda_nonneg (I := I) (M := M) i) (Set.mem_Icc.mp ht).1 m q
+      (hdec lam_i (tensor_lambda_nonneg (I := I) (M := M) i))
   have hB : tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
         (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2 ≤ T ^ 2 * CmF i := by
-    have hw : tensorSobolevWeight (I := I) (M := M) i (m : ℝ) = (1 + lam_i) ^ (m : ℝ) := by
-      unfold tensorSobolevWeight
-      rw [Real.rpow_natCast]
-    have hw1 : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (m : ℝ) := by
-      exact tensorSobolevWeight_nonneg (I := I) (M := M) i (m : ℝ)
-    calc
-      tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2
-          ≤ tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * (T * ∫ s in (0 : ℝ)..T, cf s ^ 2) := by
-            exact mul_le_mul_of_nonneg_left hcs hw1
-      _ = T * (tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * ∫ s in (0 : ℝ)..T, cf s ^ 2) := by ring
-      _ ≤ T * (T * CmF i) := by
-            have hle : tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * ∫ s in (0 : ℝ)..T, cf s ^ 2 ≤
-                T * CmF i := by
-              have hbm : ∀ s ∈ Set.Icc (0 : ℝ) T, tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * cf s ^ 2 ≤ CmF i := by
-                intro s hs
-                exact hbmF i s hs
-              calc
-                tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * ∫ s in (0 : ℝ)..T, cf s ^ 2
-                    = ∫ s in (0 : ℝ)..T, tensorSobolevWeight (I := I) (M := M) i (m : ℝ) * cf s ^ 2 := by
-                      rw [intervalIntegral.integral_const_mul]
-                _ ≤ ∫ s in (0 : ℝ)..T, CmF i := by
-                      refine intervalIntegral.integral_mono_on hT0 ?_ ?_ ?_
-                      · exact ((continuous_const.continuousOn : ContinuousOn
-                            (fun _ : ℝ => tensorSobolevWeight (I := I) (M := M) i (m : ℝ))
-                            (Set.Icc (0 : ℝ) T)).mul (hcf2_cont.mono hTU)).intervalIntegrable_of_Icc hT0
-                      · exact continuous_const.intervalIntegrable (0 : ℝ) T
-                      · intro s hs
-                        exact hbm s (by simpa [Set.uIcc_of_le hT0] using hs)
-                _ = T * CmF i := by
-                      simp [intervalIntegral.integral_const]
-            exact mul_le_mul_of_nonneg_left hle (by positivity)
-      _ = T ^ 2 * CmF i := by ring
-  have hsq : (Real.exp (-lam_i * t) * c0 +
-        ∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2 ≤
-      2 * ((Real.exp (-lam_i * t) * c0) ^ 2 +
-        (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2) := by
-    nlinarith only [sq_nonneg (Real.exp (-lam_i * t) * c0 -
-      ∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s)]
+    exact scalarForcedCoeff_convolution_weighted_sq_le hcf_cont
+      (tensor_lambda_nonneg (I := I) (M := M) i) ht0 htT hU0t hTU
+      (tensorSobolevWeight_nonneg (I := I) (M := M) i (m : ℝ)) (fun s hs => hbmF i s hs)
   have hw1 : 0 ≤ tensorSobolevWeight (I := I) (M := M) i (m : ℝ) :=
     tensorSobolevWeight_nonneg (I := I) (M := M) i (m : ℝ)
-  calc
-    tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-        (scalarForcedCoeff (I := I) (M := M) g u₀ f i t) ^ 2
-        = tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-            (Real.exp (-lam_i * t) * c0 +
-              ∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2 := by
-          rw [hsplit]
-    _ ≤ tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-          (2 * ((Real.exp (-lam_i * t) * c0) ^ 2 +
-            (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2)) := by
-          exact mul_le_mul_of_nonneg_left hsq hw1
-    _ = 2 * (tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-            (Real.exp (-lam_i * t) * c0) ^ 2 +
-          tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-            (∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2) := by ring
-    _ ≤ 2 * (Cdec * (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2 + T ^ 2 * CmF i) := by
-          exact mul_le_mul_of_nonneg_left (add_le_add hA hB) (by norm_num)
-    _ = Cm i := by
-          dsimp [Cm]
-          ring
+  rw [hsplit]
+  change tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
+      (Real.exp (-lam_i * t) * c0 +
+        ∫ s in (0 : ℝ)..t, Real.exp (-lam_i * (t - s)) * cf s) ^ 2 ≤
+    2 * (Cdec * (1 + lam_i) ^ (-(q : ℝ)) * c0 ^ 2) + 2 * T ^ 2 * CmF i
+  simpa only [mul_assoc] using scalarForcedCoeff_weighted_add_sq_le hw1 hA hB
 
 private lemma scalarForcedCoeff_weighted_deriv_sq_le_of_hspace_on
     (g : SmoothRiemannianMetric I M)

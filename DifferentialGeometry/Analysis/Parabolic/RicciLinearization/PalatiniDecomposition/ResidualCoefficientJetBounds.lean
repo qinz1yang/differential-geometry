@@ -1184,6 +1184,11 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
       mul_nonneg (by norm_num) (mul_nonneg (hC_nn i) (hKflat_nn i))
     nlinarith only [hwin_nn, hK_nn]
 
+private lemma palatiniTwoTermFiberNormSq_le {A B S C W : ℝ}
+    (hS : S ≤ 2 * A + 2 * B) (hA : A ≤ C * W) (hB : B ≤ C * W) :
+    S ≤ (4 * C) * W := by
+  linarith only [hS, hA, hB]
+
 private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (Λ0 : ℝ) (hΛ0 : 0 ≤ Λ0) :
     ∃ C : ℕ → ℝ, (∀ i, 0 ≤ C i) ∧
@@ -1243,7 +1248,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
     rw [hC6_def]
     exact mul_nonneg (operatorFieldApplicationGdiag_nonneg (E := E) m)
       (Finset.sum_nonneg fun m' _ => mul_nonneg (hK5_nn m')
-        (mul_nonneg (Nat.cast_nonneg _) (by linarith)))
+        (mul_nonneg (Nat.cast_nonneg _) (add_nonneg hΛ0 zero_le_one)))
   set C7 : ℕ → ℝ := fun l => diagonalGridGrowthFactor (E := E) l *
     ∑ l' ∈ Finset.range (l + 1),
       K4 l' * ∑ m ∈ Finset.range (l + 1 - l'), C6 m with hC7_def
@@ -1331,7 +1336,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
           intro n hn
           rw [Finset.mem_range] at hn
           refine le_trans (hTcell n) ?_
-          refine mul_le_mul_of_nonneg_left ?_ (by linarith)
+          refine mul_le_mul_of_nonneg_left ?_ (add_nonneg hΛ0 zero_le_one)
           exact Combinatorics.antidiagonalTupleGridWindow_mono b hb (by omega)
         calc (∑ n ∈ Finset.range (m + 1 - m'),
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + n) x
@@ -1341,8 +1346,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
               Finset.sum_le_sum hstep
           _ = (((m + 1 - m' : ℕ) : ℝ) * (Λ0 + 1)) *
                 Combinatorics.antidiagonalTupleGridWindow b (m + 2) := by
-              rw [Finset.sum_const, nsmul_eq_mul, Finset.card_range]
-              ring
+              rw [Finset.sum_const, nsmul_eq_mul, Finset.card_range, mul_assoc]
       have hsum_nn : (0 : ℝ) ≤ ∑ n ∈ Finset.range (m + 1 - m'),
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + n) x
             ((iteratedCovGrad (I := I) g₀ 0 2 n T).toSection x) :=
@@ -1359,7 +1363,8 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
               Combinatorics.antidiagonalTupleGridWindow b (m + 2)) :=
             mul_le_mul hA1 hA2 hsum_nn (hK5_nn m')
         _ = (K5 m' * (((m + 1 - m' : ℕ) : ℝ) * (Λ0 + 1))) *
-              Combinatorics.antidiagonalTupleGridWindow b (m + 2) := by ring
+              Combinatorics.antidiagonalTupleGridWindow b (m + 2) :=
+            (mul_assoc _ _ _).symm
     refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
       (operatorFieldApplicationGdiag_nonneg (E := E) m)) ?_
     rw [hC6_def, ← Finset.sum_mul, ← mul_assoc]
@@ -1459,7 +1464,8 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
               Combinatorics.antidiagonalTupleGridWindow b (l + 2)) :=
             mul_le_mul hA1 hA2 hsum_nn (hK4_nn l')
         _ = (K4 l' * ∑ m ∈ Finset.range (l + 1 - l'), C6 m) *
-              Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by ring
+              Combinatorics.antidiagonalTupleGridWindow b (l + 2) :=
+            (mul_assoc _ _ _).symm
     refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
       (operatorFieldApplicationGdiag_nonneg (E := E) l)) ?_
     rw [hC7_def, ← Finset.sum_mul, ← mul_assoc]
@@ -1524,7 +1530,7 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
             (palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)).toSection x) ≤
           C7 l * Combinatorics.antidiagonalTupleGridWindow b (l + 2) :=
         hWA palatiniRicciContractionWeightBPerm l
-      linarith
+      exact palatiniTwoTermFiberNormSq_le hadd hA' hB'
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + l) x
           ((iteratedCovGrad (I := I) g₀ 2 6 l
             (slotExtendIter (I := I) (M := M) g₀ 0 4 2
@@ -1544,7 +1550,8 @@ private theorem ricciContractionWeightComposite_pointwise_gridWindow (g₀ : Smo
             Combinatorics.antidiagonalTupleGridWindow b (l + 2))) := by
           refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hW4 hfr_nn) hfr_nn
       _ = (fr * (fr * (4 * C7 l))) *
-            Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by ring
+            Combinatorics.antidiagonalTupleGridWindow b (l + 2) := by
+          simp only [mul_assoc]
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
     (I := I) (M := M) g₀ i 2 6 2

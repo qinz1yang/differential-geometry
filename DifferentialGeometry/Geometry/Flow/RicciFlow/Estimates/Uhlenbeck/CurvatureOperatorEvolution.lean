@@ -67,6 +67,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
+private theorem tensor_evolution_const_smul
+    {W : Type*} [AddCommGroup W] [Module ℝ W] (a b : W) :
+    (-2 : ℝ) • a + (4 : ℝ) • b = (-2 : ℝ) • (a - (2 : ℝ) • b) := by
+  module
+
 theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (t : ℝ)
@@ -95,7 +100,6 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolut
     HasDerivWithinAt (fun s => R s x)
       (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
         (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap) J t := by
-  dsimp only
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let := Bundle.ExteriorPower.fiberBundle F V 2
@@ -108,6 +112,9 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolut
     (fun _ => (ι s y).toContinuousLinearMap)
   let hT := fun s y => riemann_pullback_isAlgCurvForm S s y (ι s y)
   let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism (T s y) (hT s y)
+  change HasDerivWithinAt (fun s => R s x)
+    (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
+      (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap) J t
   have hTsmooth := riemann_pullback_contMDiff S t (ι t) hι
   have hRsmooth := Bundle.ExteriorPower.contMDiff_traceNormalizedCurvatureEndomorphism F V
     2 (WithTop.coe_le_coe.mpr le_top) (T t) (hT t)
@@ -155,7 +162,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolut
         exteriorPower.endomorphismTensor 2
           (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap = _
     erw [rawBundleEndomorphismConnLap_def, ← hlap, hreaction]
-    module
+    exact tensor_evolution_const_smul _ _
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_ricci_ode
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

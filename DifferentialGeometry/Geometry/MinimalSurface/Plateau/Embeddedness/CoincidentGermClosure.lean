@@ -254,26 +254,38 @@ theorem morrey_image_germs_eq_of_regular_interior_collision_limit
   let lift : ℂ → E := fun w => (chartModelBasis E).equivFunL.symm
     (fun i => (2 : ℝ) * (w * ξ i).re)
   with_reducible
-    obtain ⟨N, e₁, e₂, O, _hNN, _hPN, hsplit, hae₁, hbe₂, he₁s, he₂s,
-      _hdisj, he₁, he₂, _hOo, _haO, _hOsub, _hw0, _hDw0, _hrecon,
-      A, beta, c, e, lam, _hpdeOriginal, hep, _heO, he0, _he, _hei,
-      _hlam, _hlampos, _hv0, _hDv0, _hv, _hB, _hq, _hpde, hmap, _hzeros,
-      _hZ0, _hZ, _hlinear, _hconjugate, _hsystem, _hzero,
-      T, Cbound, _hTo, _h0T, _hTe, _hCbound, _hbound, R, _hR, _hRT, _hk,
-      K, _hKmeas, _hKeq, _hKbound, _hKzero, P, _hnear, _hunit,
-      _hH0, _hrep, _hPunit, _hweak, _hcontinuous, _hintegral, _hanalytic, halt⟩ :=
+    obtain ⟨N, e₁, e₂, O, hN⟩ :=
       morrey_regular_collision_zero_germ_or_smooth_nodal_arcs hu hd3 ha hb hab hvalue hDa hDb hnot
+  have hsplit : ∀ z : E, z = lift (proj z) + (Q N z) • N := hN.2.2.1
+  have hae₁ : a ∈ e₁.source := hN.2.2.2.1
+  have hbe₂ : b ∈ e₂.source := hN.2.2.2.2.1
+  have he₁s : e₁.source ⊆ s := hN.2.2.2.2.2.1
+  have he₂s : e₂.source ⊆ s := hN.2.2.2.2.2.2.1
+  have he₁ : (e₁ : ℂ → ℂ) = F := hN.2.2.2.2.2.2.2.2.1
+  have he₂ : (e₂ : ℂ → ℂ) = F := hN.2.2.2.2.2.2.2.2.2.1
+  with_reducible
+    obtain ⟨A, beta, c, e, lam, hE⟩ := hN.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hep : F a ∈ e.source := hE.2.1
+  have he0 : e (F a) = 0 := hE.2.2.2.1
+  with_reducible
+    obtain ⟨T, Cbound, hT⟩ := hE.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  obtain ⟨R, hR⟩ := hT.2.2.2.2.2
+  obtain ⟨K, hK⟩ := hR.2.2.2
+  obtain ⟨P, hP⟩ := hK.2.2.2.2
   change (e₁ : ℂ → ℂ) = F at he₁
   change (e₂ : ℂ → ℂ) = F at he₂
   let height : E → ℝ := fun v => Q N (v - X a)
   let w : ℂ → ℝ := fun y => height (X (e₁.symm y)) - height (X (e₂.symm y))
   let v : ℂ → ℝ := w ∘ e.symm
+  have hmap : ∀ y ∈ e.source, v (e y) = w y := hE.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   have halt' : (∀ᶠ z in 𝓝 (0 : ℂ), v z = 0) ∨
       ∃ ρ : ℝ, 0 < ρ ∧ ∀ z ∈ Metric.ball (0 : ℂ) ρ,
         z ≠ 0 → fderiv ℝ v z ≠ 0 := by
+    have halt := hP.2.2.2.2.2.2.2.2.2
     rcases halt with hz | ⟨ρ, hρ, _hsub, hreg, _harcs⟩
     · exact Or.inl hz
     · exact Or.inr ⟨ρ, hρ, hreg⟩
+  clear hN hE hT hR hK hP O A beta c lam T Cbound R K P
   have hvzero : ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0 :=
     fixed_isothermal_zero_germ_of_coincident_pair_limit proj height e₁ e₂ e
       he₁ he₂ hae₁ hbe₂ hep he0 (hX.continuousOn.continuousAt (hs.mem_nhds has))

@@ -12,6 +12,21 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.PDE.DeTurck.DeTurckLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
+private theorem chartRHSD_pou_lip_abs_sub
+    (r₁ r₂ l₁ l₂ A B J : ℝ) (hJ : 0 ≤ J)
+    (hr : |r₁ - r₂| ≤ A * J) (hl : |l₁ - l₂| ≤ B * J) :
+    |((-2 : ℝ) * r₁ + l₁) - ((-2 : ℝ) * r₂ + l₂)| ≤ (2 * A + B + 1) * J := by
+  rw [show ((-2 : ℝ) * r₁ + l₁) - ((-2 : ℝ) * r₂ + l₂) =
+    (-2 : ℝ) * (r₁ - r₂) + (l₁ - l₂) by ring]
+  refine (abs_add_le _ _).trans ?_
+  calc
+    |(-2 : ℝ) * (r₁ - r₂)| + |l₁ - l₂| ≤ 2 * (A * J) + B * J := by
+      rw [abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
+      exact add_le_add (mul_le_mul_of_nonneg_left hr (by norm_num)) hl
+    _ = (2 * A + B) * J := by ring
+    _ ≤ (2 * A + B + 1) * J :=
+      mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hJ
+
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -108,7 +123,7 @@ theorem chartRHSD_pou_lip
         · simpa [gAll] using mul_le_mul_of_nonneg_right
             ((inv_le_one₀ hΛpos).2 hΛ) hnonneg
         · simpa [gAll] using mul_le_mul_of_nonneg_right hΛ hnonneg
-    | some k => simpa [gAll] using hequiv k b v
+    | some k => exact hequiv k b v
   have hQ₁All : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : Option ι, ∀ b ∈ tsupport
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
@@ -117,8 +132,8 @@ theorem chartRHSD_pou_lip
               (extChartAt I α b)| ≤ Q₁ := by
     intro α hα k b hb m a c
     cases k with
-    | none => simpa [gAll] using hQ₁Base α hα b hb m a c
-    | some k => simpa [gAll] using hQ₁ α hα k b hb m a c
+    | none => exact hQ₁Base α hα b hb m a c
+    | some k => exact hQ₁ α hα k b hb m a c
   have hQ₂All : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : Option ι, ∀ b ∈ tsupport
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
@@ -128,8 +143,8 @@ theorem chartRHSD_pou_lip
               (chartGramOnE (I := I) (gAll k) α a c)) (extChartAt I α b)| ≤ Q₂ := by
     intro α hα k b hb d m a c
     cases k with
-    | none => simpa [gAll] using hQ₂Base α hα b hb d m a c
-    | some k => simpa [gAll] using hQ₂ α hα k b hb d m a c
+    | none => exact hQ₂Base α hα b hb d m a c
+    | some k => exact hQ₂ α hα k b hb d m a c
   have hQ₃All : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       ∀ k : Option ι, ∀ b ∈ tsupport
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ),
@@ -140,8 +155,8 @@ theorem chartRHSD_pou_lip
                 (chartGramOnE (I := I) (gAll k) α a c))) (extChartAt I α b)| ≤ Q₃ := by
     intro α hα k b hb e d m a c
     cases k with
-    | none => simpa [gAll] using hQ₃Base α hα b hb e d m a c
-    | some k => simpa [gAll] using hQ₃ α hα k b hb e d m a c
+    | none => exact hQ₃Base α hα b hb e d m a c
+    | some k => exact hQ₃ α hα k b hb e d m a c
   obtain ⟨Mb, hMb, hMbAll⟩ :=
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.chartInvGram_pou_bnd
       (I := I) (M := M) gBase gAll Λ hΛ hequivAll
@@ -198,25 +213,41 @@ theorem chartRHSD_pou_lip
     (((W₁ * Q₁ + DV) + (W₀ * Q₂ + V)) +
       2 * ((W₁ * Q₁ + DV) + (W₂ * Q₀ + D2V)))
   let C : ℝ := 2 * RicL + LieL + 1
-  have hD : 0 ≤ D := by dsimp [D]; positivity
-  have hP : 0 ≤ P := by dsimp [P]; positivity
-  have hR : 0 ≤ R := by dsimp [R]; positivity
-  have hS : 0 ≤ S := by dsimp [S]; positivity
-  have hV : 0 ≤ V := by dsimp [V]; positivity
-  have hDV : 0 ≤ DV := by dsimp [DV]; positivity
-  have hD2V : 0 ≤ D2V := by dsimp [D2V]; positivity
-  have hW₀ : 0 ≤ W₀ := by dsimp [W₀]; positivity
-  have hW₁ : 0 ≤ W₁ := by dsimp [W₁]; positivity
-  have hW₂ : 0 ≤ W₂ := by dsimp [W₂]; positivity
-  have hRicL : 0 ≤ RicL := by dsimp [RicL]; positivity
+  have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg _
+  have hn2 : (0 : ℝ) ≤ n ^ 2 := sq_nonneg n
+  have hD : 0 ≤ D := mul_nonneg (mul_nonneg hn2 (sq_nonneg Mb)) hQ₁_nn
+  have hP : 0 ≤ P := by dsimp only [P]; positivity
+  have hR : 0 ≤ R := by dsimp only [R]; positivity
+  have hS : 0 ≤ S := by dsimp only [S]; positivity
+  have hV : 0 ≤ V := mul_nonneg (mul_nonneg hn2 hMb.le) hP
+  have hDV : 0 ≤ DV :=
+    mul_nonneg hn2 (add_nonneg (mul_nonneg hD hP) (mul_nonneg hMb.le hR))
+  have hD2V : 0 ≤ D2V :=
+    mul_nonneg hn2 (add_nonneg
+      (add_nonneg (mul_nonneg hT hP) (mul_nonneg (mul_nonneg (by norm_num) hD) hR))
+      (mul_nonneg hMb.le hS))
+  have hW₀ : 0 ≤ W₀ :=
+    mul_nonneg hn2 (add_nonneg (mul_nonneg hCinv.le hP) (mul_nonneg hMb.le hG₀.le))
+  have hW₁ : 0 ≤ W₁ :=
+    mul_nonneg hn2 (add_nonneg
+      (add_nonneg (add_nonneg (mul_nonneg hCD.le hP) (mul_nonneg hD hG₀.le))
+        (mul_nonneg hCinv.le hR)) (mul_nonneg hMb.le hG₁.le))
+  have hW₂ : 0 ≤ W₂ :=
+    mul_nonneg hn2 (add_nonneg
+      (add_nonneg (add_nonneg (mul_nonneg hCT.le hP) (mul_nonneg hT hG₀.le))
+        (mul_nonneg (by norm_num)
+          (add_nonneg (mul_nonneg hCD.le hR) (mul_nonneg hD hG₁.le))))
+      (add_nonneg (mul_nonneg hCinv.le hS) (mul_nonneg hMb.le hG₂.le)))
+  have hRicL : 0 ≤ RicL := by dsimp only [RicL]; positivity
   have hLieL : 0 ≤ LieL := by
     dsimp only [LieL]
-    have hn0 : (0 : ℝ) ≤ n := by dsimp only [n]; positivity
     have h1 : 0 ≤ W₁ * Q₁ + DV := add_nonneg (mul_nonneg hW₁ hQ₁_nn) hDV
     have h2 : 0 ≤ W₀ * Q₂ + V := add_nonneg (mul_nonneg hW₀ hQ₂_nn) hV
     have h3 : 0 ≤ W₂ * Q₀ + D2V := add_nonneg (mul_nonneg hW₂ hQ₀_nn) hD2V
-    exact mul_nonneg hn0 (by linarith)
-  refine ⟨C, by dsimp only [C]; linarith, ?_⟩
+    exact mul_nonneg hn (add_nonneg (add_nonneg h1 h2)
+      (mul_nonneg (by norm_num) (add_nonneg h1 h3)))
+  refine ⟨C, add_pos_of_nonneg_of_pos
+    (add_nonneg (mul_nonneg (by norm_num) hRicL) hLieL) zero_lt_one, ?_⟩
   intro α hα k₁ k₂ b hb d i j
   have hbBase : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.pouTsupport_subset_baseSet
@@ -234,12 +265,12 @@ theorem chartRHSD_pou_lip
       |chartInvGramOnE (I := I) (gSeq k₂) α a c (extChartAt I α b)| ≤ Mb := by
     intro a c
     rw [chartInvGramOnE_def, hleft]
-    simpa [gAll] using hMbAll α hα (some k₂) b hb a c
+    exact hMbAll α hα (some k₂) b hb a c
   have hD₂ : ∀ e a c : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (chartInvGramOnE (I := I) (gSeq k₂) α a c) (extChartAt I α b)| ≤ D := by
     intro e a c
-    simpa [D, n] using DeTurckCoefficients.invGramD_abs_le
+    exact DeTurckCoefficients.invGramD_abs_le
       (I := I) (M := M) (gSeq k₂) α hy hMb.le hMb₂
       (hQ₁ α hα k₂ b hb) e a c
   have hT₂ : ∀ e r a c : Fin (Module.finrank ℝ E),
@@ -247,52 +278,52 @@ theorem chartRHSD_pou_lip
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
           (chartInvGramOnE (I := I) (gSeq k₂) α a c)) (extChartAt I α b)| ≤ T := by
     intro e r a c
-    simpa [gAll] using hTAll α hα (some k₂) b hb e r a c
+    exact hTAll α hα (some k₂) b hb e r a c
   have hΓ₁ : ∀ a c l : Fin (Module.finrank ℝ E),
       |chartChristoffel (I := I) (gSeq k₁) α a c l (extChartAt I α b)| ≤ CΓ := by
     intro a c l
-    simpa [gAll] using hΓAll α hα (some k₁) b hb a c l
+    exact hΓAll α hα (some k₁) b hb a c l
   have hΓ₂ : ∀ a c l : Fin (Module.finrank ℝ E),
       |chartChristoffel (I := I) (gSeq k₂) α a c l (extChartAt I α b)| ≤ CΓ := by
     intro a c l
-    simpa [gAll] using hΓAll α hα (some k₂) b hb a c l
+    exact hΓAll α hα (some k₂) b hb a c l
   have hΓBase : ∀ a c l : Fin (Module.finrank ℝ E),
       |chartChristoffel (I := I) gBase α a c l (extChartAt I α b)| ≤ CΓ := by
     intro a c l
-    simpa [gAll] using hΓAll α hα none b hb a c l
+    exact hΓAll α hα none b hb a c l
   have hΓD₁ : ∀ e a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (chartChristoffel (I := I) (gSeq k₁) α a c l) (extChartAt I α b)| ≤ CdΓ := by
     intro e a c l
-    simpa [gAll] using hΓDAll α hα (some k₁) b hb e a c l
+    exact hΓDAll α hα (some k₁) b hb e a c l
   have hΓD₂ : ∀ e a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (chartChristoffel (I := I) (gSeq k₂) α a c l) (extChartAt I α b)| ≤ CdΓ := by
     intro e a c l
-    simpa [gAll] using hΓDAll α hα (some k₂) b hb e a c l
+    exact hΓDAll α hα (some k₂) b hb e a c l
   have hΓDBase : ∀ e a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (chartChristoffel (I := I) gBase α a c l) (extChartAt I α b)| ≤ CdΓ := by
     intro e a c l
-    simpa [gAll] using hΓDAll α hα none b hb e a c l
+    exact hΓDAll α hα none b hb e a c l
   have hΓD2₁ : ∀ e r a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
           (chartChristoffel (I := I) (gSeq k₁) α a c l)) (extChartAt I α b)| ≤ Cd2Γ := by
     intro e r a c l
-    simpa [gAll] using hΓD2All α hα (some k₁) b hb e r a c l
+    exact hΓD2All α hα (some k₁) b hb e r a c l
   have hΓD2₂ : ∀ e r a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
           (chartChristoffel (I := I) (gSeq k₂) α a c l)) (extChartAt I α b)| ≤ Cd2Γ := by
     intro e r a c l
-    simpa [gAll] using hΓD2All α hα (some k₂) b hb e r a c l
+    exact hΓD2All α hα (some k₂) b hb e r a c l
   have hΓD2Base : ∀ e r a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
           (chartChristoffel (I := I) gBase α a c l)) (extChartAt I α b)| ≤ Cd2Γ := by
     intro e r a c l
-    simpa [gAll] using hΓD2All α hα none b hb e r a c l
+    exact hΓD2All α hα none b hb e r a c l
   have hΓBackground₁ : ∀ a c l : Fin (Module.finrank ℝ E),
       |chartChristoffel (I := I) (gSeq k₁) α a c l (extChartAt I α b) -
         chartChristoffel (I := I) gBase α a c l (extChartAt I α b)| ≤ P := by
@@ -300,7 +331,7 @@ theorem chartRHSD_pou_lip
     calc
       |_ - _| ≤ |_| + |_| := abs_sub _ _
       _ ≤ CΓ + CΓ := add_le_add (hΓ₁ a c l) (hΓBase a c l)
-      _ = P := by dsimp [P]; ring
+      _ = P := (two_mul CΓ).symm
   have hΓBackground₂ : ∀ a c l : Fin (Module.finrank ℝ E),
       |chartChristoffel (I := I) (gSeq k₂) α a c l (extChartAt I α b) -
         chartChristoffel (I := I) gBase α a c l (extChartAt I α b)| ≤ P := by
@@ -308,7 +339,7 @@ theorem chartRHSD_pou_lip
     calc
       |_ - _| ≤ |_| + |_| := abs_sub _ _
       _ ≤ CΓ + CΓ := add_le_add (hΓ₂ a c l) (hΓBase a c l)
-      _ = P := by dsimp [P]; ring
+      _ = P := (two_mul CΓ).symm
   have hΓDBackground₁ : ∀ e a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
           (chartChristoffel (I := I) (gSeq k₁) α a c l) (extChartAt I α b) -
@@ -318,7 +349,7 @@ theorem chartRHSD_pou_lip
     calc
       |_ - _| ≤ |_| + |_| := abs_sub _ _
       _ ≤ CdΓ + CdΓ := add_le_add (hΓD₁ e a c l) (hΓDBase e a c l)
-      _ = R := by dsimp [R]; ring
+      _ = R := (two_mul CdΓ).symm
   have hΓDBackground₂ : ∀ e a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
           (chartChristoffel (I := I) (gSeq k₂) α a c l) (extChartAt I α b) -
@@ -328,7 +359,7 @@ theorem chartRHSD_pou_lip
     calc
       |_ - _| ≤ |_| + |_| := abs_sub _ _
       _ ≤ CdΓ + CdΓ := add_le_add (hΓD₂ e a c l) (hΓDBase e a c l)
-      _ = R := by dsimp [R]; ring
+      _ = R := (two_mul CdΓ).symm
   have hΓD2Background₁ : ∀ e r a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
           (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
@@ -340,7 +371,7 @@ theorem chartRHSD_pou_lip
     calc
       |_ - _| ≤ |_| + |_| := abs_sub _ _
       _ ≤ Cd2Γ + Cd2Γ := add_le_add (hΓD2₁ e r a c l) (hΓD2Base e r a c l)
-      _ = S := by dsimp [S]; ring
+      _ = S := (two_mul Cd2Γ).symm
   have hΓD2Background₂ : ∀ e r a c l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
           (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
@@ -352,7 +383,7 @@ theorem chartRHSD_pou_lip
     calc
       |_ - _| ≤ |_| + |_| := abs_sub _ _
       _ ≤ Cd2Γ + Cd2Γ := add_le_add (hΓD2₂ e r a c l) (hΓD2Base e r a c l)
-      _ = S := by dsimp [S]; ring
+      _ = S := (two_mul Cd2Γ).symm
   have hInv : ∀ a c : Fin (Module.finrank ℝ E),
       |chartInvGramOnE (I := I) (gSeq k₁) α a c (extChartAt I α b) -
         chartInvGramOnE (I := I) (gSeq k₂) α a c (extChartAt I α b)| ≤
@@ -473,14 +504,14 @@ theorem chartRHSD_pou_lip
   have hVF₂ : ∀ l : Fin (Module.finrank ℝ E),
       |chartDeTurckVFComp (I := I) (gSeq k₂) gBase α l (extChartAt I α b)| ≤ V := by
     intro l
-    simpa [V, n] using DeTurckCoefficients.deTurckVF_abs_le
+    exact DeTurckCoefficients.deTurckVF_abs_le
       (I := I) (M := M) (gSeq k₂) gBase α (extChartAt I α b) l
       hMb.le hMb₂ (fun a c => hΓBackground₂ a c l)
   have hVFD₂ : ∀ e l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
         (chartDeTurckVFComp (I := I) (gSeq k₂) gBase α l) (extChartAt I α b)| ≤ DV := by
     intro e l
-    simpa [DV, n] using DeTurckCoefficients.deTurckVFD_abs_le
+    exact DeTurckCoefficients.deTurckVFD_abs_le
       (I := I) (M := M) (gSeq k₂) gBase α hy e l hD hMb.le
       (hD₂ e) (fun a c => hΓBackground₂ a c l) hMb₂ (fun a c => hΓDBackground₂ e a c l)
   have hVFD2₂ : ∀ e r l : Fin (Module.finrank ℝ E),
@@ -488,7 +519,7 @@ theorem chartRHSD_pou_lip
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
           (chartDeTurckVFComp (I := I) (gSeq k₂) gBase α l)) (extChartAt I α b)| ≤ D2V := by
     intro e r l
-    simpa [D2V, n] using DeTurckCoefficients.deTurckVFD2_le
+    exact DeTurckCoefficients.deTurckVFD2_le
       (I := I) (M := M) (gSeq k₂) gBase α hy e r l
       hMb.le hD hT hMb₂ hD₂ hT₂
       (fun a c => hΓBackground₂ a c l)
@@ -507,7 +538,7 @@ theorem chartRHSD_pou_lip
         chartDeTurckVFComp (I := I) (gSeq k₂) gBase α l (extChartAt I α b)| ≤
           W₀ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M)
             (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by
-      simpa [W₀, n] using h
+      exact h
     exact h'.trans (mul_le_mul_of_nonneg_left hJ₁_le hW₀)
   have hVFDsub : ∀ e l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
@@ -528,7 +559,7 @@ theorem chartRHSD_pou_lip
           (chartDeTurckVFComp (I := I) (gSeq k₂) gBase α l) (extChartAt I α b)| ≤
           W₁ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M)
             (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by
-      simpa [W₁, n] using h
+      exact h
     exact h'.trans (mul_le_mul_of_nonneg_left hJ₂_le hW₁)
   have hVFD2sub : ∀ e r l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
@@ -540,7 +571,7 @@ theorem chartRHSD_pou_lip
           W₂ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
             (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by
     intro e r l
-    simpa [W₂, n] using DeTurckCoefficients.deTurckVFD2_sub
+    exact DeTurckCoefficients.deTurckVFD2_sub
       (I := I) (M := M) (gSeq k₁) (gSeq k₂) gBase α hy e r l
       hMb.le hD hT hCinv.le hCD.le hCT.le hMb₂ hD₂ hT₂
       (fun a c => hΓBackground₁ a c l)
@@ -553,7 +584,7 @@ theorem chartRHSD_pou_lip
         (chartRicciTensor (I := I) (gSeq k₂) α i j) (extChartAt I α b)| ≤
         RicL * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
           (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by
-    simpa [RicL, n] using DeTurckCoefficients.chartRicciD_sub
+    exact DeTurckCoefficients.chartRicciD_sub
       (I := I) (M := M) (gSeq k₁) (gSeq k₂) α hy d i j
       hCdΓ hG₁.le hΓ₁ hΓD₂ hΓ3 hΓD3 hΓD2
   have hLie : |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
@@ -562,45 +593,16 @@ theorem chartRHSD_pou_lip
         (chartLieDeTurckComp (I := I) (gSeq k₂) gBase α i j) (extChartAt I α b)| ≤
         LieL * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
           (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by
-    simpa [LieL, n] using DeTurckCoefficients.chartLieD_sub
+    exact DeTurckCoefficients.chartLieD_sub
       (I := I) (M := M) (gSeq k₁) (gSeq k₂) gBase α hy d i j
       hV hDV hD2V hW₀ hW₁ hW₂
       (hQ₀ α hα k₁ b hb) (hQ₁ α hα k₁ b hb) (hQ₂ α hα k₁ b hb)
       hVF₂ hVFD₂ hVFD2₂ hVFsub hVFDsub hVFD2sub
   rw [partial_chartRHS (I := I) gBase (gSeq k₁) α d i j hy,
     partial_chartRHS (I := I) gBase (gSeq k₂) α d i j hy]
-  rw [show ((-2 : ℝ) * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (chartRicciTensor (I := I) (gSeq k₁) α i j) (extChartAt I α b) +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (chartLieDeTurckComp (I := I) (gSeq k₁) gBase α i j) (extChartAt I α b)) -
-      ((-2 : ℝ) * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (chartRicciTensor (I := I) (gSeq k₂) α i j) (extChartAt I α b) +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (chartLieDeTurckComp (I := I) (gSeq k₂) gBase α i j) (extChartAt I α b)) =
-      (-2 : ℝ) * (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (chartRicciTensor (I := I) (gSeq k₁) α i j) (extChartAt I α b) -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (chartRicciTensor (I := I) (gSeq k₂) α i j) (extChartAt I α b)) +
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (chartLieDeTurckComp (I := I) (gSeq k₁) gBase α i j) (extChartAt I α b) -
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-          (chartLieDeTurckComp (I := I) (gSeq k₂) gBase α i j) (extChartAt I α b)) by ring]
-  refine (abs_add_le _ _).trans ?_
-  calc
-    |(-2 : ℝ) * (_ - _)| + |_ - _| ≤
-        2 * (RicL * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
-          (gSeq k₁) (gSeq k₂) α (extChartAt I α b)) +
-        LieL * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
-          (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by
-      rw [abs_mul, show |(-2 : ℝ)| = 2 by norm_num]
-      exact add_le_add (mul_le_mul_of_nonneg_left hRic (by norm_num)) hLie
-    _ = (2 * RicL + LieL) * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
-          (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by ring
-    _ ≤ C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
-          (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by
-      exact mul_le_mul_of_nonneg_right (by dsimp [C]; linarith)
-        (DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum_nonneg (I := I) (M := M)
-          (gSeq k₁) (gSeq k₂) α (extChartAt I α b))
+  exact chartRHSD_pou_lip_abs_sub _ _ _ _ RicL LieL _
+    (DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum_nonneg (I := I) (M := M)
+      (gSeq k₁) (gSeq k₂) α (extChartAt I α b)) hRic hLie
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRHSD_pou_bnd

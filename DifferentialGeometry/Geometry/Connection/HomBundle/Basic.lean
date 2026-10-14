@@ -451,18 +451,9 @@ private theorem homBundleCovariantDerivative_section_smooth
       (fun y => TotalSpace.mk' F (E := V) y (τ y (Z y))) :=
     contMDiff_hom_apply_section I M E_U U F V τ Z
   let τZ : Cₛ^∞⟮I; F, V⟯ := ⟨fun y => τ y (Z y), hτZ_section⟩
-  have hcov_V_τZ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
-      (fun x => TotalSpace.mk' (E →L[ℝ] F)
-        (E := fun x : M => (TangentSpace I x →L[ℝ] V x)) x (cov_V τZ x)) := by
-    have hτZ_plus : ContMDiff I (I.prod 𝓘(ℝ, F)) (∞ + 1) (T% fun x => τZ x) := by
-      rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from by simp]
-      exact τZ.contMDiff
-    have hcov_V_smooth :=
-      (‹ContMDiffCovariantDerivative cov_V ∞›).contMDiff.contMDiff hτZ_plus.contMDiffOn
-    rwa [← contMDiffOn_univ]
   have h_first : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun x => TotalSpace.mk' F (E := V) x (cov_V τZ x (Y x))) :=
-    ContMDiff.clm_bundle_apply (b := id) hcov_V_τZ Y.contMDiff
+    contMDiff_cov_U_apply_section I M F V cov_V Y τZ
   have h_covUZY : ContMDiff I (I.prod 𝓘(ℝ, E_U)) ∞
       (fun x => TotalSpace.mk' E_U (E := U) x (cov_U Z x (Y x))) :=
     contMDiff_cov_U_apply_section I M E_U U cov_U Y Z
@@ -476,28 +467,16 @@ private theorem homBundleCovariantDerivative_section_smooth
     have hτ_diff := hom_section_mdiff I M E_U U F V τ x
     have hY_diff := vec_section_mdiff I M Y x
     have hZ_diff := u_section_mdiff I M E_U U Z x
-    rw [homBundleCovariantDerivativeFun_apply I M E_U U F V cov_U cov_V τ
-      hτ_diff hY_diff hZ_diff]
-    rfl
+    exact homBundleCovariantDerivativeFun_apply I M E_U U F V cov_U cov_V τ
+      hτ_diff hY_diff hZ_diff
   have h_diff : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun x => TotalSpace.mk' F (E := V) x
         (cov_V τZ x (Y x) - τ x (cov_U Z x (Y x)))) := by
     let s₁ : Cₛ^∞⟮I; F, V⟯ := ⟨fun x => cov_V τZ x (Y x), h_first⟩
     let s₂ : Cₛ^∞⟮I; F, V⟯ := ⟨fun x => τ x (cov_U Z x (Y x)), h_second⟩
-    have : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
-        (fun x => TotalSpace.mk' F (E := V) x ((s₁ - s₂) x)) := (s₁ - s₂).contMDiff
-    exact this.congr fun x => by
-      change TotalSpace.mk' F (E := V) x
-        (cov_V τZ x (Y x) - τ x (cov_U Z x (Y x))) =
-          TotalSpace.mk' F (E := V) x (s₁ x - s₂ x)
-      rfl
-  intro x₀
-  rw [contMDiffAt_section]
-  have h_diff_at := h_diff x₀
-  rw [contMDiffAt_section] at h_diff_at
-  refine h_diff_at.congr_of_eventuallyEq ?_
-  filter_upwards with x
-  rw [h_eq]
+    exact (s₁ - s₂).contMDiff
+  exact h_diff.congr fun x =>
+    congrArg (fun v : V x => TotalSpace.mk' F (E := V) x v) (h_eq x)
 
 noncomputable instance homBundleCovariantDerivative_contMDiff
     (cov_U : CovariantDerivative I E_U U)

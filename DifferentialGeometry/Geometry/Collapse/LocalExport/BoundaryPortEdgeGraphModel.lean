@@ -337,6 +337,49 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 open Classical in
+private theorem card_le_three_tag_finsets_BPEm {A B C D E : Type}
+    (S : Finset (A ⊕ B ⊕ C ⊕ D ⊕ E)) (SS : Finset B) (SE : Finset C) (SZ : Finset D)
+    (hA : ∀ a, Sum.inl a ∈ S → False)
+    (hS : ∀ j, Sum.inr (Sum.inl j) ∈ S → j ∈ SS)
+    (hE : ∀ j, Sum.inr (Sum.inr (Sum.inl j)) ∈ S → j ∈ SE)
+    (hZ : ∀ k, Sum.inr (Sum.inr (Sum.inr (Sum.inl k))) ∈ S → k ∈ SZ)
+    (hQ : ∀ q, Sum.inr (Sum.inr (Sum.inr (Sum.inr q))) ∈ S → False) :
+    S.card ≤ SS.card + SE.card + SZ.card := by
+  classical
+  let eS : B ↪ A ⊕ B ⊕ C ⊕ D ⊕ E :=
+    ⟨fun j => .inr (.inl j), fun _ _ h => Sum.inl.inj (Sum.inr.inj h)⟩
+  let eE : C ↪ A ⊕ B ⊕ C ⊕ D ⊕ E :=
+    ⟨fun j => .inr (.inr (.inl j)), fun _ _ h => Sum.inl.inj (Sum.inr.inj (Sum.inr.inj h))⟩
+  let eZ : D ↪ A ⊕ B ⊕ C ⊕ D ⊕ E :=
+    ⟨fun k => .inr (.inr (.inr (.inl k))),
+      fun _ _ h => Sum.inl.inj (Sum.inr.inj (Sum.inr.inj (Sum.inr.inj h)))⟩
+  have hsub : S ⊆ (SS.map eS ∪ SE.map eE) ∪ SZ.map eZ := by
+    intro t ht
+    rcases t with j | j | j | k | q
+    · exact (hA j ht).elim
+    · exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_map_of_mem eS (hS j ht)))
+    · exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_map_of_mem eE (hE j ht)))
+    · exact Finset.mem_union_right _ (Finset.mem_map_of_mem eZ (hZ k ht))
+    · exact (hQ q ht).elim
+  have hcard := (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
+    (Nat.add_le_add_right (Finset.card_union_le _ _) _))
+  rw [Finset.card_map, Finset.card_map, Finset.card_map] at hcard
+  exact hcard
+
+open Classical in
+private theorem card_filter_centres_le_ncard_BPEm {α : Type} {s t : Set α}
+    (hs : s.Finite) (ht : t.Finite) :
+    (Finset.univ.filter fun x : hs.toFinset => x.1 ∈ t).card ≤ t.ncard := by
+  classical
+  have h : (Finset.univ.filter fun x : hs.toFinset => x.1 ∈ t).card ≤
+      {y | y ∈ s ∧ y ∈ t}.ncard := by
+    rw [← Set.ncard_coe_finset, Finset.coe_filter]
+    simp only [Finset.mem_univ, true_and]
+    exact ncard_subtype_le_KA2 hs (p := fun y => y ∈ t) (q := fun y => y ∈ t)
+      fun _ _ hy => hy
+  exact h.trans (Set.ncard_le_ncard (fun _ hy => hy.2) ht)
+
+open Classical in
 /-- EGP06's listed tags at an edge reference: at most `N† + 2` (EGP02's count, the own tag, and at
 most one zero support meeting `D_i`). -/
 theorem egpModelListed_card_le_BAUGP
@@ -346,7 +389,7 @@ theorem egpModelListed_card_le_BAUGP
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :
     ((Finset.univ.filter (egpModelListed_BAUGP P.toLocalPacketsOnB P.zero i)).card : ℝ) ≤
       egp02ListBound + 2 := by
-  have hΔ0 : 0 < Δ := by linarith
+  have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   let L := P.toLocalPacketsOnB
   -- the three kinds of listed tags
   let SS := Finset.univ.filter fun j : L.slim.finite_centres.toFinset => j.1 ∈ egpSlimList_BAUGP L i
@@ -354,83 +397,48 @@ theorem egpModelListed_card_le_BAUGP
     j.1 = i ∨ j.1 ∈ egpEdgeList_BAUGP L i
   let SZ := Finset.univ.filter fun k : P.zero.finite_centres.toFinset =>
     k.1 ∈ zeroMeetingList_BPE P.zero i (20 * Δ)
-  let eS : L.slim.finite_centres.toFinset ↪ CGPTag_BAUGP L P.zero :=
-    ⟨fun j => .inr (.inl j), fun _ _ h => by simpa using h⟩
-  let eE : L.edgeB.finite_centres.toFinset ↪ CGPTag_BAUGP L P.zero :=
-    ⟨fun j => .inr (.inr (.inl j)), fun _ _ h => by simpa using h⟩
-  let eZ : P.zero.finite_centres.toFinset ↪ CGPTag_BAUGP L P.zero :=
-    ⟨fun k => .inr (.inr (.inr (.inl k))), fun _ _ h => by simpa using h⟩
-  have hsub : Finset.univ.filter (egpModelListed_BAUGP L P.zero i) ⊆
-      (SS.map eS ∪ SE.map eE) ∪ SZ.map eZ := by
-    intro t ht
-    have hl := (Finset.mem_filter.mp ht).2
-    rcases t with j | j | j | k | q
-    · exact hl.elim
-    · exact Finset.mem_union_left _ (Finset.mem_union_left _
-        (Finset.mem_map_of_mem eS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hl⟩)))
-    · exact Finset.mem_union_left _ (Finset.mem_union_right _
-        (Finset.mem_map_of_mem eE (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hl⟩)))
-    · exact Finset.mem_union_right _
-        (Finset.mem_map_of_mem eZ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hl⟩))
-    · exact hl.elim
-  have hcard := (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
-    (Nat.add_le_add_right (Finset.card_union_le _ _) _))
-  rw [Finset.card_map, Finset.card_map, Finset.card_map] at hcard
+  have hcard : (Finset.univ.filter (egpModelListed_BAUGP L P.zero i)).card ≤
+      SS.card + SE.card + SZ.card :=
+    card_le_three_tag_finsets_BPEm _ SS SE SZ
+      (fun _ ht => (Finset.mem_filter.mp ht).2)
+      (fun _ ht => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp ht).2⟩)
+      (fun _ ht => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp ht).2⟩)
+      (fun _ ht => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp ht).2⟩)
+      (fun _ ht => (Finset.mem_filter.mp ht).2)
   -- slim
-  have hSS : SS.card ≤ (egpSlimList_BAUGP L i).ncard := by
-    have h : SS.card ≤ {y | y ∈ L.slim.centres ∧ y ∈ egpSlimList_BAUGP L i}.ncard := by
-      rw [← Set.ncard_coe_finset, Finset.coe_filter]
-      simp only [Finset.mem_univ, true_and]
-      exact ncard_subtype_le_KA2 L.slim.finite_centres
-        (p := fun y => y ∈ egpSlimList_BAUGP L i) (q := fun y => y ∈ egpSlimList_BAUGP L i) fun _ _
-            hy => hy
-    refine h.trans (Set.ncard_le_ncard (fun y hy => hy.2) ?_)
-    exact L.slim.finite_centres.subset fun y hy => hy.1
+  have hfinS : (egpSlimList_BAUGP L i).Finite :=
+    L.slim.finite_centres.subset fun _ hy => hy.1
+  have hSS : SS.card ≤ (egpSlimList_BAUGP L i).ncard :=
+    card_filter_centres_le_ncard_BPEm L.slim.finite_centres hfinS
   -- edge
   have hfinE : (egpEdgeList_BAUGP L i).Finite := L.edgeB.finite_centres.subset fun y hy => hy.1
   have hSE : SE.card ≤ (egpEdgeList_BAUGP L i).ncard + 1 := by
-    have h : SE.card ≤ {y | y ∈ L.edgeB.centres ∧ (y = i ∨ y ∈ egpEdgeList_BAUGP L i)}.ncard := by
-      rw [← Set.ncard_coe_finset, Finset.coe_filter]
-      simp only [Finset.mem_univ, true_and]
-      exact ncard_subtype_le_KA2 L.edgeB.finite_centres
-        (p := fun y => y = i ∨ y ∈ egpEdgeList_BAUGP L i) (q := fun y => y = i ∨ y ∈
-            egpEdgeList_BAUGP L i)
-        fun _ _ hy => hy
-    refine h.trans ((Set.ncard_le_ncard (t := insert i (egpEdgeList_BAUGP L i))
-      (fun y hy => ?_) (hfinE.insert i)).trans (Set.ncard_insert_le _ _))
-    rcases hy.2 with h1 | h1
-    · exact Or.inl h1
-    · exact Or.inr h1
+    simpa only [Set.mem_insert_iff] using
+      ((card_filter_centres_le_ncard_BPEm L.edgeB.finite_centres (hfinE.insert i)).trans
+        (Set.ncard_insert_le _ _))
   -- zero
-  have hT0 : 0 < T := by have : (0 : ℝ) < 1600 * (1000000 * Δ) := by positivity
-                         linarith
+  have hT0 : 0 < T := lt_of_lt_of_le (by positivity) hT
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   have hsmall : 2 * (20 * Δ / T) + 2 * (20 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ)) ≤ 1 / 40 := by
     rw [hc]
     have h1 : 20 * Δ / T ≤ 1 / 80000 := by
       rw [div_le_iff₀ hT0]
-      linarith
-    have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith
-    linarith
+      linarith only [hT, hΔ0]
+    have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by linarith only [hLΛ]
+    linarith only [h1, h2]
   have hZ1 := ncard_zeroMeetingList_le_one_BPE P.zero P.lipschitz_scale he hT0 i
     (by positivity : (0 : ℝ) < 20 * Δ) hsmall
-  have hSZ : SZ.card ≤ (zeroMeetingList_BPE P.zero i (20 * Δ)).ncard := by
-    have h : SZ.card ≤ {y | y ∈ P.zero.centres ∧ y ∈ zeroMeetingList_BPE P.zero i (20 *
-        Δ)}.ncard := by
-      rw [← Set.ncard_coe_finset, Finset.coe_filter]
-      simp only [Finset.mem_univ, true_and]
-      exact ncard_subtype_le_KA2 P.zero.finite_centres
-        (p := fun y => y ∈ zeroMeetingList_BPE P.zero i (20 * Δ))
-        (q := fun y => y ∈ zeroMeetingList_BPE P.zero i (20 * Δ)) fun _ _ hy => hy
-    refine h.trans (Set.ncard_le_ncard (fun y hy => hy.2) ?_)
-    exact P.zero.finite_centres.subset fun y hy => hy.1
+  have hfinZ : (zeroMeetingList_BPE P.zero i (20 * Δ)).Finite :=
+    P.zero.finite_centres.subset fun _ hy => hy.1
+  have hSZ : SZ.card ≤ (zeroMeetingList_BPE P.zero i (20 * Δ)).ncard :=
+    card_filter_centres_le_ncard_BPEm P.zero.finite_centres hfinZ
   have hlist := egp02_list_count_BAUGP L hΛ hΔ0 hLΛ i
   have hcardR : ((Finset.univ.filter (egpModelListed_BAUGP L P.zero i)).card : ℝ) ≤
       SS.card + SE.card + SZ.card := by exact_mod_cast hcard
   have hSSR : (SS.card : ℝ) ≤ (egpSlimList_BAUGP L i).ncard := by exact_mod_cast hSS
   have hSER : (SE.card : ℝ) ≤ (egpEdgeList_BAUGP L i).ncard + 1 := by exact_mod_cast hSE
   have hSZR : (SZ.card : ℝ) ≤ 1 := by exact_mod_cast hSZ.trans hZ1
-  linarith
+  linarith only [hcardR, hSSR, hSER, hSZR, hlist]
 
 open Classical in
 /-- **EGP06's model on the actual family.** At an edge centre `i`, for signs `|sgn_t| ≤ 1` and any

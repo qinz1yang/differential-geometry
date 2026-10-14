@@ -754,6 +754,51 @@ private theorem covDerivCrossLeft_weight_bound
     _ = (4 * A ^ 2) * c * (((k : ℝ) - 1) ^ 2 * (b ^ (k - 1) * b ^ (k - 1))) := by rw [hb_core]
     _ = ((k : ℝ) - 1) ^ 2 * (4 * A ^ 2) * (b ^ (k - 1) * b ^ (k - 1)) * c := by ring
 
+private theorem regularizedWeightedCross_sqrt_bound
+    (a b c r q ε : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (hq : 0 ≤ q) (hε : 0 < ε)
+    (hr : r ≤ q ^ 2 * ((b + ε) ^ (q - 1)) ^ 2 * (4 * b * c) * a) :
+    Real.sqrt b * Real.sqrt r ≤
+      2 * q * (a ^ (1 / 2 : ℝ) * (b + ε) ^ q * c ^ (1 / 2 : ℝ)) := by
+  have hbε : 0 < b + ε := add_pos_of_nonneg_of_pos hb hε
+  have hF : 0 ≤ a ^ (1 / 2 : ℝ) * (b + ε) ^ q * c ^ (1 / 2 : ℝ) :=
+    mul_nonneg (mul_nonneg (Real.rpow_nonneg ha _) (Real.rpow_nonneg hbε.le _))
+      (Real.rpow_nonneg hc _)
+  have hRHS : 0 ≤ 2 * q * (a ^ (1 / 2 : ℝ) * (b + ε) ^ q * c ^ (1 / 2 : ℝ)) :=
+    mul_nonneg (mul_nonneg (by norm_num) hq) hF
+  rw [← Real.sqrt_mul hb r,
+    show 2 * q * (a ^ (1 / 2 : ℝ) * (b + ε) ^ q * c ^ (1 / 2 : ℝ)) =
+      Real.sqrt ((2 * q * (a ^ (1 / 2 : ℝ) * (b + ε) ^ q * c ^ (1 / 2 : ℝ))) ^ 2) from
+      (Real.sqrt_sq hRHS).symm]
+  refine Real.sqrt_le_sqrt ?_
+  have htarget : (2 * q * (a ^ (1 / 2 : ℝ) * (b + ε) ^ q * c ^ (1 / 2 : ℝ))) ^ 2 =
+      q ^ 2 * (4 * a * c) * ((b + ε) ^ q) ^ 2 := by
+    have hsa : (a ^ (1 / 2 : ℝ)) ^ 2 = a := by
+      rw [← Real.rpow_natCast (a ^ (1 / 2 : ℝ)) 2, ← Real.rpow_mul ha]
+      norm_num
+    have hsc : (c ^ (1 / 2 : ℝ)) ^ 2 = c := by
+      rw [← Real.rpow_natCast (c ^ (1 / 2 : ℝ)) 2, ← Real.rpow_mul hc]
+      norm_num
+    rw [mul_pow, mul_pow, mul_pow, mul_pow, hsa, hsc]
+    ring
+  rw [htarget]
+  have hp2 : 0 ≤ (b + ε) ^ (q - 1) := Real.rpow_nonneg hbε.le _
+  have hfac : b * (b + ε) ^ (q - 1) ≤ (b + ε) ^ q := by
+    have habsorb : (b + ε) ^ q = (b + ε) * (b + ε) ^ (q - 1) := by
+      rw [mul_comm, ← Real.rpow_add_one (ne_of_gt hbε) (q - 1)]
+      congr 1
+      ring
+    rw [habsorb]
+    exact mul_le_mul_of_nonneg_right (le_add_of_nonneg_right hε.le) hp2
+  have hfac0 : 0 ≤ b * (b + ε) ^ (q - 1) := mul_nonneg hb hp2
+  calc b * r
+      ≤ b * (q ^ 2 * ((b + ε) ^ (q - 1)) ^ 2 * (4 * b * c) * a) :=
+        mul_le_mul_of_nonneg_left hr hb
+    _ = q ^ 2 * (4 * a * c) * (b * (b + ε) ^ (q - 1)) ^ 2 := by ring
+    _ ≤ q ^ 2 * (4 * a * c) * ((b + ε) ^ q) ^ 2 :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hfac0 hfac 2)
+        (mul_nonneg (sq_nonneg q) (mul_nonneg (mul_nonneg (by norm_num) ha) hc))
+
 private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
     (g : SmoothRiemannianMetric I M) (k m i : ℕ) (_hk : 1 ≤ k) (_hi : 1 ≤ i) (_hik : i + 1 < k)
     (w : Integral.L2.SmoothCcTensor g 0 m) (ε : ℝ) (_hε : 0 < ε) :
@@ -782,7 +827,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
   have hi1R : (0 : ℝ) < (i : ℝ) + 1 := by positivity
   have hp1 : 1 < p := by
     rw [hp_def, lt_div_iff₀ hi1R, one_mul]; exact_mod_cast _hik
-  have hpm1_pos : 0 < pm1 := by rw [hpm1_def]; linarith
+  have hpm1_pos : 0 < pm1 := sub_pos.mpr hp1
   have hpm1_nn : 0 ≤ pm1 := le_of_lt hpm1_pos
   set gw : Integral.L2.SmoothCcTensor g 0 (m + 1) := covGrad (I := I) (M := M) g 0 m w with hgw
   set ggw : Integral.L2.SmoothCcTensor g 0 (m + 1 + 1) :=
@@ -814,7 +859,8 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
       gw.toSection gw.toSection
   set bε : M → ℝ := fun y => b y + ε with hbε
   have hbε_smooth : ContMDiff I 𝓘(ℝ) ∞ bε := hb_smooth.add contMDiff_const
-  have hbε_pos : ∀ y, 0 < bε y := fun y => by rw [hbε]; linarith [hb_nonneg y]
+  have hbε_pos : ∀ y, 0 < bε y := fun y =>
+    add_pos_of_nonneg_of_pos (hb_nonneg y) _hε
   have hbε_ne : ∀ y, bε y ≠ 0 := fun y => ne_of_gt (hbε_pos y)
   have hbε_nonneg : ∀ y, 0 ≤ bε y := fun y => le_of_lt (hbε_pos y)
   have hζ_smooth : ContMDiff I 𝓘(ℝ) ∞ (fun y => bε y ^ pm1) := by
@@ -906,7 +952,8 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
       (hc_cont.rpow_const (fun x => Or.inr (by norm_num)))
   have hLHS_eq : (∫ x, b x * (b x + ε) ^ pm1 ∂μ) = ∫ x, (ζ : M → ℝ) x * b x ∂μ := by
     refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-    simp only [hζ_apply, hbε]; ring
+    simp only [hζ_apply, hbε]
+    exact mul_comm _ _
   have hLHS_split : (∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g 0 m w v x ∂μ) =
       (∫ x, (ζ : M → ℝ) x * b x ∂μ) +
         ∫ x, tensorCovDerivCrossLeft (I := I) (M := M) g 0 m ζ w w x ∂μ := by
@@ -933,7 +980,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
       (Q.toSection x)
     have hcv_nn : 0 ≤ cv := riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (m + 1 + 1) x _
     have hav_nn : 0 ≤ av := riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 m x (w.toSection x)
-    have hbεx_pos : 0 < bv + ε := by linarith
+    have hbεx_pos : 0 < bv + ε := add_pos_of_nonneg_of_pos hbv_nn _hε
     have hFx : F x = av ^ (1 / 2 : ℝ) * (bv + ε) ^ pm1 * cv ^ (1 / 2 : ℝ) := rfl
     set P : Integral.L2.SmoothCcTensor g 0 (m + 1) :=
       prependCovGradSlot (I := I) (M := M) g 0 m ζ w with hP_def
@@ -972,18 +1019,8 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
             (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame
               (I := I) g x a x)) ^ 2) * av :=
       prependCovGradSlot_fiberNormSq_frame_sum (I := I) (M := M) g m ζ w x
-    have hbfun_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) bfun x := by
-      have hb_eq_scalar : bfun = DifferentialGeometry.Analysis.Elliptic.tensorInnerScalar
-        (I := I) (M := M) g 0 (m + 1)
-          Q.toSection Q.toSection := by
-        funext y
-        simp only [hbfun_def, DifferentialGeometry.Analysis.Elliptic.tensorInnerScalar_apply]
-        rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g 0 (m + 1) y
-          (Q.toSection y)]
-      rw [hb_eq_scalar]
-      exact (DifferentialGeometry.Analysis.Elliptic.tensorInnerScalar_contMDiff (I := I)
-        (M := M) g 0 (m + 1)
-        Q.toSection Q.toSection).mdifferentiableAt (by norm_num)
+    have hbfun_mdiff : MDifferentiableAt I 𝓘(ℝ, ℝ) bfun x :=
+      hb_smooth.mdifferentiableAt (by norm_num)
     have hbεbfun_ne : bfun x + ε ≠ 0 := ne_of_gt hbεx_pos
     have hchain : ∀ v : TangentSpace I x,
         mvfderiv (I := I) (ζ : M → ℝ) x v =
@@ -1009,7 +1046,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
         rw [hcomp.mfderiv]
         change mvfderiv (I := I) bfun x v * (1 * pm1 * (bfun x + ε) ^ (pm1 - 1)) =
           (1 * pm1 * (bfun x + ε) ^ (pm1 - 1)) * mvfderiv (I := I) bfun x v
-        ring
+        exact mul_comm _ _
       rw [hext, hζeq, hCLM, one_mul, hbv_def]
     have hkato : ∑ a : Fin n,
         (mvfderiv (I := I) bfun x (DifferentialGeometry.Geometry.Connection.smoothOrthoFrame
@@ -1043,42 +1080,11 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
                   (I := I) g x a x)) ^ 2) * av
           ≤ (pm1 ^ 2 * ((bv + ε) ^ (pm1 - 1)) ^ 2 * (4 * bv * cv)) * av :=
             mul_le_mul_of_nonneg_right hdζsum hav_nn
-        _ = pm1 ^ 2 * ((bv + ε) ^ (pm1 - 1)) ^ 2 * (4 * bv * cv) * av := by ring
-    have hRHS_nn : (0 : ℝ) ≤ 2 * pm1 * F x := by
-      exact mul_nonneg (mul_nonneg (by norm_num) hpm1_nn) (hF_nonneg x)
+        _ = pm1 ^ 2 * ((bv + ε) ^ (pm1 - 1)) ^ 2 * (4 * bv * cv) * av := rfl
     refine le_trans hCS2 ?_
-    rw [← Real.sqrt_mul hbv_nn rP,
-      show 2 * pm1 * F x = Real.sqrt ((2 * pm1 * F x) ^ 2) from (Real.sqrt_sq hRHS_nn).symm]
-    refine Real.sqrt_le_sqrt ?_
-    have htarget_eq : (2 * pm1 * F x) ^ 2 =
-        pm1 ^ 2 * (4 * av * cv) * ((bv + ε) ^ pm1) ^ 2 := by
-      have hsa : (av ^ (1 / 2 : ℝ)) ^ 2 = av := by
-        rw [← Real.rpow_natCast (av ^ (1 / 2 : ℝ)) 2, ← Real.rpow_mul hav_nn]; norm_num
-      have hsc : (cv ^ (1 / 2 : ℝ)) ^ 2 = cv := by
-        rw [← Real.rpow_natCast (cv ^ (1 / 2 : ℝ)) 2, ← Real.rpow_mul hcv_nn]; norm_num
-      rw [hFx]
-      have hexpand : (2 * pm1 * (av ^ (1 / 2 : ℝ) * (bv + ε) ^ pm1 * cv ^ (1 / 2 : ℝ))) ^ 2 =
-          (2 * pm1) ^ 2 * (av ^ (1 / 2 : ℝ)) ^ 2 * ((bv + ε) ^ pm1) ^ 2 *
-            (cv ^ (1 / 2 : ℝ)) ^ 2 := by ring
-      rw [hexpand, hsa, hsc]; ring
-    rw [htarget_eq]
-    have hp2_nn : (0 : ℝ) ≤ (bv + ε) ^ (pm1 - 1) := Real.rpow_nonneg hbεx_pos.le _
-    have hfac1 : bv * (bv + ε) ^ (pm1 - 1) ≤ (bv + ε) ^ pm1 := by
-      have habsorb : (bv + ε) ^ pm1 = (bv + ε) * (bv + ε) ^ (pm1 - 1) := by
-        rw [mul_comm, ← Real.rpow_add_one (ne_of_gt hbεx_pos) (pm1 - 1)]
-        congr 1; ring
-      rw [habsorb]
-      exact mul_le_mul_of_nonneg_right (by linarith) hp2_nn
-    have hfac0_nn : (0 : ℝ) ≤ bv * (bv + ε) ^ (pm1 - 1) := mul_nonneg hbv_nn hp2_nn
-    calc bv * rP
-        ≤ bv * (pm1 ^ 2 * ((bv + ε) ^ (pm1 - 1)) ^ 2 * (4 * bv * cv) * av) :=
-          mul_le_mul_of_nonneg_left hrP_bound hbv_nn
-      _ = pm1 ^ 2 * (4 * av * cv) * (bv * (bv + ε) ^ (pm1 - 1)) ^ 2 := by ring
-      _ ≤ pm1 ^ 2 * (4 * av * cv) * ((bv + ε) ^ pm1) ^ 2 := by
-          apply mul_le_mul_of_nonneg_left _
-            (mul_nonneg (sq_nonneg pm1)
-              (mul_nonneg (mul_nonneg (by norm_num) hav_nn) hcv_nn))
-          exact pow_le_pow_left₀ hfac0_nn hfac1 2
+    rw [hFx]
+    exact regularizedWeightedCross_sqrt_bound av bv cv rP pm1 ε
+      hav_nn hbv_nn hcv_nn hpm1_nn _hε hrP_bound
   have hA_bound : ∀ x, (ζ : M → ℝ) x * |dw x| ≤
       Real.sqrt (Module.finrank ℝ E : ℝ) * F x := by
     intro x
@@ -1121,7 +1127,7 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
   have hζb_eq : (∫ x, (ζ : M → ℝ) x * b x ∂μ) =
       -(∫ x, (ζ : M → ℝ) x * dw x ∂μ) -
         (∫ x, tensorCovDerivCrossLeft (I := I) (M := M) g 0 m ζ w w x ∂μ) := by
-    have := hmaster; linarith [this]
+    exact eq_sub_of_add_eq hmaster
   have hassembled : (∫ x, (ζ : M → ℝ) x * b x ∂μ) ≤
       (2 * pm1 + Real.sqrt (Module.finrank ℝ E : ℝ)) * ∫ x, F x ∂μ := by
     rw [hζb_eq]
@@ -1129,9 +1135,8 @@ private theorem weightedCovIBP_lpFiberJet_fin_regularityIneq
             (∫ x, tensorCovDerivCrossLeft (I := I) (M := M) g 0 m ζ w w x ∂μ)
         ≤ Real.sqrt (Module.finrank ℝ E : ℝ) * (∫ x, F x ∂μ) +
             2 * pm1 * (∫ x, F x ∂μ) := by
-          have h1 := hLap_int_bound
-          have h2 := hcrossL_int_bound_neg
-          linarith [h1, h2]
+          simpa only [sub_eq_add_neg] using
+            add_le_add hLap_int_bound hcrossL_int_bound_neg
       _ = (2 * pm1 + Real.sqrt (Module.finrank ℝ E : ℝ)) * (∫ x, F x ∂μ) := by ring
   change (∫ x, b x * (b x + ε) ^ pm1 ∂μ) ≤
       (2 * pm1 + Real.sqrt (Module.finrank ℝ E : ℝ)) * ∫ x, F x ∂μ

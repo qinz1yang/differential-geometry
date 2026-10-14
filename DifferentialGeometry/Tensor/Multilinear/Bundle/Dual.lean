@@ -593,95 +593,113 @@ theorem dualLiftFiber_triv_eq {r : ℕ} (x₀ x : B)
         (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
         (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x) x₀
         ⟨x, a⟩).2) := by
-  have : FiniteDimensional 𝕜 (E x) := VectorBundle.finiteDimensional 𝕜 F E x
-  apply (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual
-    (𝕜 := 𝕜) (F := F) r).injective
-  rw [show (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual (𝕜 := 𝕜) (F := F) r)
-        ((Bundle.continuousMultilinearMap.modelDualLiftCLM 𝕜 F r) _) = _ from
-      (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual
-        (𝕜 := 𝕜) (F := F) r).apply_symm_apply _]
-  apply ContinuousMultilinearMap.ext
-  intro β
-  change (ContinuousMultilinearMap.dualMultilinearLinearMap 𝕜 F r
-    (_ : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜)) β = _
-  rw [ContinuousMultilinearMap.dualMultilinearLinearMap_apply]
-  rw [hom_trivializationAt_apply]
-  have hxTriv : x ∈ (trivializationAt 𝕜 (fun _ : B => 𝕜) x₀).baseSet := by
-    change x ∈ Set.univ; trivial
-  have hxMlb : x ∈ (trivializationAt
-    (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
-    (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x) x₀).baseSet := hx
-  rw [ContinuousLinearMap.inCoordinates_eq hxMlb hxTriv]
-  change ((Trivialization.continuousLinearEquivAt 𝕜
-      (trivializationAt 𝕜 (Trivial B 𝕜) x₀) x hxTriv : 𝕜 →L[𝕜] 𝕜).comp
-    ((Bundle.continuousMultilinearMap.dualLiftFiber (F := F) r x a).comp
-      ((Trivialization.continuousLinearEquivAt 𝕜
-        (trivializationAt
-          (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
-          (Bundle.continuousMultilinearMap 𝕜 r F E) x₀) x hxMlb).symm : _ →L[𝕜] _)))
-    (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r β) =
-    (trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
+  let b : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜 :=
+    (trivializationAt
+      (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
       (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x) x₀
-      ⟨x, a⟩).2 β
-  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
-  have h_cle_triv : ∀ (z : 𝕜),
-      ((Trivialization.continuousLinearEquivAt 𝕜
-        (trivializationAt 𝕜 (Trivial B 𝕜) x₀) x hxTriv : 𝕜 →L[𝕜] 𝕜) : 𝕜 → 𝕜) z = z := by
-    intro z; rfl
-  rw [h_cle_triv]
-  rw [Trivialization.symm_continuousLinearEquivAt_eq']
-  change (Bundle.continuousMultilinearMap.dualLiftFiber (F := F) r x a)
-    ((trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
-      (Bundle.continuousMultilinearMap 𝕜 r F E) x₀).symmL 𝕜 x
-      (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r β)) = _
-  rw [Bundle.continuousMultilinearMap.triv_symmL_eq_compContinuousLinearMap x₀ x hx]
-  rw [Bundle.continuousMultilinearMap.dualLiftFiber_apply]
-  conv_lhs =>
-    rw [show Bundle.continuousMultilinearMap.continuousLinearEquivAt
-          (𝕜 := 𝕜) (F := F) (E := E) r x
-          (((ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r) β).compContinuousLinearMap
-            (fun _ => (trivializationAt F E x₀).continuousLinearMapAt 𝕜 x)) =
-        ((ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r) β).compContinuousLinearMap
-          (fun _ => ((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
-            ((trivializationAt F E x).symmL 𝕜 x)) from rfl]
-  rw [Bundle.continuousMultilinearMap.tensorOfDualLinearForms_compContinuousLinearMap_naturality]
-  show (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm
-    (Bundle.continuousMultilinearMap.continuousLinearEquivAt
-      (𝕜 := 𝕜) (F := F →L[𝕜] 𝕜) (E := Bundle.dual 𝕜 E) r x a)
-    (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r
-      (fun i => (β i).comp (((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
-        ((trivializationAt F E x).symmL 𝕜 x)))) = _
-  have h_rt : ∀ (m : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
-      (γ : Fin r → (F →L[𝕜] 𝕜)),
+      ⟨x, a⟩).2
+  let φ : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜 :=
+    (trivializationAt
+      (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜)
+      (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) x₀
+      ⟨x, Bundle.continuousMultilinearMap.dualLiftFiber (F := F) r x a⟩).2
+  have hcoords
+      (φ : Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜)
+      (T : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜) :
+      (trivializationAt
+        (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜)
+        (fun x => Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) x₀
+        ⟨x, φ⟩).2 T =
+      φ ((trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
+        (Bundle.continuousMultilinearMap 𝕜 r F E) x₀).symmL 𝕜 x T) := by
+    have hxTriv : x ∈ (trivializationAt 𝕜 (fun _ : B => 𝕜) x₀).baseSet := by
+      change x ∈ Set.univ
+      trivial
+    have hxMlb : x ∈ (trivializationAt
+        (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
+        (Bundle.continuousMultilinearMap 𝕜 r F E) x₀).baseSet := hx
+    rw [hom_trivializationAt_apply, ContinuousLinearMap.inCoordinates_eq hxMlb hxTriv]
+    change φ (((Trivialization.continuousLinearEquivAt 𝕜
+      (trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
+        (Bundle.continuousMultilinearMap 𝕜 r F E) x₀) x hxMlb).symm :
+        ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜]
+          Bundle.continuousMultilinearMap 𝕜 r F E x) T) = _
+    rw [Trivialization.symm_continuousLinearEquivAt_eq']
+
+  have htensor
+      (β : Fin r → (F →L[𝕜] 𝕜)) :
+      Bundle.continuousMultilinearMap.continuousLinearEquivAt
+        (𝕜 := 𝕜) (F := F) (E := E) r x
+        ((ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r β).compContinuousLinearMap
+          (fun _ => (trivializationAt F E x₀).continuousLinearMapAt 𝕜 x)) =
+      ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r
+        (fun i => (β i).comp (((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
+          ((trivializationAt F E x).symmL 𝕜 x))) := by
+    change (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r β).compContinuousLinearMap
+        (fun _ => ((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
+          ((trivializationAt F E x).symmL 𝕜 x)) = _
+    exact Bundle.continuousMultilinearMap.tensorOfDualLinearForms_compContinuousLinearMap_naturality
+      r _ β
+
+  have hinverse
+      (m : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
+      (β : Fin r → (F →L[𝕜] 𝕜)) :
       (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm m
-        (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r γ) = m γ := by
-    intro m γ
-    have := (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).apply_symm_apply
-      m
-    have h2 := congr_fun (congr_arg DFunLike.coe this) γ
-    exact h2
-  rw [h_rt]
-  change (Bundle.continuousMultilinearMap.continuousLinearEquivAt
-      (𝕜 := 𝕜) (F := F →L[𝕜] 𝕜) (E := Bundle.dual 𝕜 E) r x a)
-    (fun i => (β i).comp (((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
-      ((trivializationAt F E x).symmL 𝕜 x))) = _
-  change a (fun i => (trivializationAt (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x).symmL 𝕜 x
-    ((β i).comp (((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
-      ((trivializationAt F E x).symmL 𝕜 x)))) = _
-  change a (fun i => (trivializationAt (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x).symmL 𝕜 x
-    ((β i).comp (((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
-      ((trivializationAt F E x).symmL 𝕜 x)))) =
-    a (fun i => (trivializationAt (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x₀).symmL 𝕜 x (β i))
-  congr 1
-  funext i
-  apply ContinuousLinearMap.ext
-  intro v
-  rw [Bundle.continuousMultilinearMap.dualBundle_triv_symmL_eq_comp x₀ x hx,
-    Bundle.continuousMultilinearMap.dualBundle_triv_symmL_eq_comp x x
+        (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r β) = m β := by
+    exact congrArg (fun f : ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜 => f β)
+      ((ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).apply_symm_apply m)
+
+  have hdual (β : F →L[𝕜] 𝕜) :
+      (trivializationAt (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x).symmL 𝕜 x
+        (β.comp (((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
+          ((trivializationAt F E x).symmL 𝕜 x))) =
+      (trivializationAt (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x₀).symmL 𝕜 x β := by
+    apply ContinuousLinearMap.ext
+    intro v
+    rw [Bundle.continuousMultilinearMap.dualBundle_triv_symmL_eq_comp x₀ x hx,
+      Bundle.continuousMultilinearMap.dualBundle_triv_symmL_eq_comp x x
+        (mem_baseSet_trivializationAt F E x)]
+    simp only [ContinuousLinearMap.comp_apply]
+    rw [(trivializationAt F E x).symmL_continuousLinearMapAt
       (mem_baseSet_trivializationAt F E x)]
-  simp only [ContinuousLinearMap.comp_apply]
-  rw [(trivializationAt F E x).symmL_continuousLinearMapAt
-    (mem_baseSet_trivializationAt F E x)]
+
+  have hφ : (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r) φ = b := by
+    apply ContinuousMultilinearMap.ext
+    intro β
+    change φ (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r β) = b β
+    calc
+      φ (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r β) =
+          Bundle.continuousMultilinearMap.dualLiftFiber (F := F) r x a
+            ((trivializationAt (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜)
+              (Bundle.continuousMultilinearMap 𝕜 r F E) x₀).symmL 𝕜 x
+              (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r β)) :=
+        hcoords _ _
+      _ = (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm
+          (Bundle.continuousMultilinearMap.continuousLinearEquivAt
+            (𝕜 := 𝕜) (F := F →L[𝕜] 𝕜) (E := Bundle.dual 𝕜 E) r x a)
+          (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 F r
+            (fun i => (β i).comp (((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
+              ((trivializationAt F E x).symmL 𝕜 x)))) := by
+        rw [Bundle.continuousMultilinearMap.triv_symmL_eq_compContinuousLinearMap x₀ x hx,
+          Bundle.continuousMultilinearMap.dualLiftFiber_apply,
+          htensor]
+      _ = (Bundle.continuousMultilinearMap.continuousLinearEquivAt
+          (𝕜 := 𝕜) (F := F →L[𝕜] 𝕜) (E := Bundle.dual 𝕜 E) r x a)
+          (fun i => (β i).comp (((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
+            ((trivializationAt F E x).symmL 𝕜 x))) := hinverse _ _
+      _ = a (fun i => (trivializationAt (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x).symmL 𝕜 x
+          ((β i).comp (((trivializationAt F E x₀).continuousLinearMapAt 𝕜 x).comp
+            ((trivializationAt F E x).symmL 𝕜 x)))) := rfl
+      _ = a (fun i => (trivializationAt (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x₀).symmL 𝕜 x
+          (β i)) := congrArg a (funext fun i => hdual (β i))
+      _ = b β := rfl
+  calc
+    φ = (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm
+        ((ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r) φ) :=
+      ((ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm_apply_apply φ).symm
+    _ = (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm b :=
+      congrArg (ContinuousMultilinearMap.dualMultilinearEquivMultilinearOfDual 𝕜 F r).symm hφ
+
 
 noncomputable def Bundle.continuousMultilinearMap.modelDualUnliftCLM (𝕜 : Type*)
     [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]

@@ -492,6 +492,28 @@ theorem secComp_zero_off
   · unfold secChartComp
     rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ hy]
 
+private lemma tsum_sum_sum_lt_top_of_finite_support
+    {A B C : Type*} [Fintype B] [Fintype C]
+    (t : Finset A) (f : A → B → C → ℝ≥0∞)
+    (hzero : ∀ a ∉ t, ∀ b c, f a b c = 0)
+    (hfinite : ∀ a b c, f a b c < ⊤) :
+    (∑' a, ∑ b, ∑ c, f a b c) < ⊤ := by
+  classical
+  refine lt_of_eq_of_lt (tsum_eq_sum (s := t) ?_) ?_
+  · intro a ha
+    refine Finset.sum_eq_zero ?_
+    intro b _
+    refine Finset.sum_eq_zero ?_
+    intro c _
+    exact hzero a ha b c
+  · refine ENNReal.sum_lt_top.mpr ?_
+    intro a _
+    refine ENNReal.sum_lt_top.mpr ?_
+    intro b _
+    refine ENNReal.sum_lt_top.mpr ?_
+    intro c _
+    exact hfinite a b c
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wkpTensorNorm_lt_top
     {r s k : ℕ}
@@ -500,36 +522,25 @@ theorem wkpTensorNorm_lt_top
     wkpTensorNorm (I := I) (M := M) k p S < ⊤ := by
   classical
   unfold wkpTensorNorm
-  have hcollapse :
-      (∑' α : M,
-        ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-          ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-            iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-              (secChartComp (I := I) (M := M) r s S α Idx Jdx)
-              (chartTargetEuclid (I := I) (M := M) α)) =
-        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-          ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-            ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-              iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
-                (secChartComp (I := I) (M := M) r s S α Idx Jdx)
-                (chartTargetEuclid (I := I) (M := M) α) := by
-    rw [tsum_eq_sum (s := chartAtlasPOUFinset (I := I) (M := M))]
-    intro α hα
-    refine Finset.sum_eq_zero ?_
-    intro Idx _
-    refine Finset.sum_eq_zero ?_
-    intro Jdx _
-    rw [secComp_zero_off (I := I) (M := M) r s S hα Idx Jdx]
-    exact wkpNorm_zero_fun_zero (d := Module.finrank ℝ E) hp
-      (chartTargetEuclid_isOpen (I := I) (M := M) α)
-  rw [hcollapse]
-  refine ENNReal.sum_lt_top.mpr ?_
-  intro α _
-  refine ENNReal.sum_lt_top.mpr ?_
-  intro Idx _
-  refine ENNReal.sum_lt_top.mpr ?_
-  intro Jdx _
-  exact wkpNorm_lt_top_of_memWkp (d := Module.finrank ℝ E) (hS α Idx Jdx)
+  refine tsum_sum_sum_lt_top_of_finite_support
+    (A := M)
+    (B := Fin r → Fin (Module.finrank ℝ E))
+    (C := Fin s → Fin (Module.finrank ℝ E))
+    (chartAtlasPOUFinset (I := I) (M := M))
+    (fun α Idx Jdx =>
+      iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p
+        (secChartComp (I := I) (M := M) r s S α Idx Jdx)
+        (chartTargetEuclid (I := I) (M := M) α)) ?_ ?_
+  · intro α hα Idx Jdx
+    exact (congrArg
+      (fun u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ =>
+        iteratedWeakSobolevNorm (d := Module.finrank ℝ E) k p u
+          (chartTargetEuclid (I := I) (M := M) α))
+      (secComp_zero_off (I := I) (M := M) r s S hα Idx Jdx)).trans
+      (wkpNorm_zero_fun_zero (d := Module.finrank ℝ E) hp
+        (chartTargetEuclid_isOpen (I := I) (M := M) α))
+  · intro α Idx Jdx
+    exact wkpNorm_lt_top_of_memWkp (d := Module.finrank ℝ E) (hS α Idx Jdx)
 
 def TensorAEEq
     {r s : ℕ} (S T : RSTensorSection I M r s) : Prop :=

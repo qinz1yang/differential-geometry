@@ -205,6 +205,29 @@ theorem window_weight_O7 {t c e s₀ s₁' s₂' a b : ℝ} (ht : 0 < t) (hc : 0
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   linarith
 
+private theorem scalar_gap_transfer_O7 {t s s₁ c η a b : ℝ}
+    (ht : 0 < t) (hc : 0 ≤ c) (hη : 0 < η) (hs₁ : 0 < 1 + s₁) (hss : s₁ ≤ s)
+    (hT : 3 * c / (2 * (1 + s₁) ^ 2 * η) ≤ t)
+    (hab : |a - b| < η) (hgap : 4 * η < b + 3 / (2 * (1 + s))) :
+    η ≤ a + 3 * t / (2 * (t * (1 + s) + c)) := by
+  have hs : 0 < 1 + s := lt_of_lt_of_le hs₁ (add_le_add (le_refl (1 : ℝ)) hss)
+  have hshift := shifted_scalar_bound_O7 ht hs hc
+  have herr : 3 * c / (2 * (1 + s) ^ 2 * t) ≤ η := by
+    apply (div_le_iff₀ (mul_pos (mul_pos (by norm_num) (pow_pos hs 2)) ht)).mpr
+    have hnum : 3 * c ≤ t * (2 * (1 + s₁) ^ 2 * η) :=
+      (div_le_iff₀ (mul_pos (mul_pos (by norm_num) (pow_pos hs₁ 2)) hη)).mp hT
+    have hsq : (1 + s₁) ^ 2 ≤ (1 + s) ^ 2 :=
+      pow_le_pow_left₀ hs₁.le (add_le_add (le_refl (1 : ℝ)) hss) 2
+    calc
+      3 * c ≤ t * (2 * (1 + s₁) ^ 2 * η) := hnum
+      _ = (1 + s₁) ^ 2 * (2 * η * t) := by ring
+      _ ≤ (1 + s) ^ 2 * (2 * η * t) :=
+        mul_le_mul_of_nonneg_right hsq
+          (mul_nonneg (mul_nonneg (by norm_num) hη.le) ht.le)
+      _ = η * (2 * (1 + s) ^ 2 * t) := by ring
+  have hdiff := (abs_lt.mp hab).1
+  linarith only [hη, hgap, hshift, herr, hdiff]
+
 end Real
 
 section Slices
@@ -302,7 +325,9 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
     have hmem : Icc (-θ) 0 ×ˢ (univ : Set V) ∈ 𝓝 (s₀, y₀) :=
       prod_mem_nhds (Icc_mem_nhds hs₀.1 hs₀.2) univ_mem
     apply ContinuousAt.add (hsc.continuousAt hmem)
-    apply ContinuousAt.div continuousAt_const (by fun_prop) (by positivity)
+    have hd : ContinuousAt (fun q : ℝ × V => 2 * (1 + q.1)) (s₀, y₀) := by fun_prop
+    exact continuousAt_const.div hd
+      (ne_of_gt (mul_pos (by norm_num : (0 : ℝ) < 2) hs₀1))
   have hΦ0 : 4 * η < Φ (s₀, y₀) := by
     simp only [Φ, hηdef]
     have : -3 / (2 * (1 + s₀)) = -(3 / (2 * (1 + s₀))) := by ring
@@ -358,7 +383,8 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
   obtain ⟨v₀, hv₀⟩ : ∃ x : ℝ, x = (riemannianVolumeMeasure ThreeModel V (g 0) B).toReal /
     Real.sqrt (lam⁻¹ ^ Module.finrank ℝ ThreeSpace) := ⟨_, rfl⟩
   have hv₀pos : 0 < v₀ := by
-    rw [hv₀]; apply div_pos hvB0; apply Real.sqrt_pos.mpr; positivity
+    rw [hv₀]
+    exact div_pos hvB0 (Real.sqrt_pos.mpr (pow_pos (inv_pos.mpr hlam) _))
   have hvol : ∀ n ≥ N₀, ∀ s ∈ Icc (-θ) 0,
       v₀ ≤ (riemannianVolumeMeasure ThreeModel V (L n s) B).toReal := by
     intro n hn s hs
@@ -368,15 +394,15 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
       (L n s) (g 0) (inv_pos.mpr hlam) hBmeas (fun x hx v => by
         have := (hN₀ n hn s hs x (hBK hx) v).1
         rw [inv_mul_eq_div, le_div_iff₀ hlam]
-        linarith only [this])
+        simpa only [mul_comm] using this)
     have hfin : riemannianVolumeMeasure ThreeModel V (L n s) B ≠ ⊤ :=
       ((measure_mono hBK).trans_lt hK.measure_lt_top).ne
     have h2 := (ENNReal.toReal_le_toReal
       ((measure_mono hBK).trans_lt hK.measure_lt_top).ne
       (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin)).mpr hcmp
     rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)] at h2
-    rw [hv₀, div_le_iff₀ (Real.sqrt_pos.mpr (by positivity))]
-    linarith only [h2]
+    rw [hv₀, div_le_iff₀ (Real.sqrt_pos.mpr (pow_pos (inv_pos.mpr hlam) _))]
+    simpa only [mul_comm] using h2
   -- the threshold on `t`
   obtain ⟨s₁', hs₁'def⟩ : ∃ x : ℝ, x = s₀ - r / 2 := ⟨_, rfl⟩
   obtain ⟨s₂', hs₂'def⟩ : ∃ x : ℝ, x = s₀ + r / 2 := ⟨_, rfl⟩
@@ -391,35 +417,24 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
     intro n hn hTn T hT hne
     have htn := htpos n
     obtain ⟨s, hsdef⟩ : ∃ s : ℝ, s = T / t n - 1 := ⟨_, rfl⟩
-    have hTs : t n * (1 + s) = T := by rw [hsdef]; field_simp; ring
+    have hTs : t n * (1 + s) = T := by rw [hsdef]; field_simp [htn.ne']; ring
     have hs : s ∈ Icc s₁ s₂ := by
       constructor
-      · rw [hsdef, le_sub_iff_add_le, le_div_iff₀ htn]; nlinarith only [hT.1]
-      · rw [hsdef, sub_le_iff_le_add, div_le_iff₀ htn]; nlinarith only [hT.2]
+      · rw [hsdef, le_sub_iff_add_le, le_div_iff₀ htn]
+        simpa only [add_comm, mul_comm] using hT.1.le
+      · rw [hsdef, sub_le_iff_le_add, div_le_iff₀ htn]
+        simpa only [add_comm, mul_comm] using hT.2.le
     have hsθ : s ∈ Icc (-θ) 0 :=
       ⟨by linarith only [hs₁θ, hs.1], by linarith only [hs₂0, hs.2]⟩
-    have hs1 : 0 < 1 + s := by linarith only [hs₁1, hs.1]
     have hκ : ∀ y ∈ B, η ≤ metricScalarAt (L n s) y + 3 * t n / (2 * (t n * (1 + s) + c)) := by
       intro y hy
       have h1 := hN₁ n (le_of_max_le_right hn) s hs y (hBK hy)
       have h2 := hwin s hs y (hKU (hBK hy))
-      have h3 := shifted_scalar_bound_O7 htn hs1 hc.le (s := s)
-      have h4 : 3 * c / (2 * (1 + s) ^ 2 * t n) ≤ η := by
-        rw [div_le_iff₀ (by positivity)]
-        have hsq : (1 + s₁) ^ 2 ≤ (1 + s) ^ 2 := by
-          apply pow_le_pow_left₀ hs₁1.le; linarith only [hs.1]
-        have : 3 * c ≤ 2 * (1 + s₁) ^ 2 * η * t n := by
-          rw [hT₁] at hTn
-          have := (div_le_iff₀ (by positivity : (0 : ℝ) < 2 * (1 + s₁) ^ 2 * η)).mp hTn
-          linarith only [this]
-        nlinarith only [this, mul_le_mul_of_nonneg_right hsq (by positivity : (0 : ℝ) ≤ 2 * η * t n)]
-      have h2' : 4 * η < metricScalarAt (g s) y + 3 / (2 * (1 + s)) := h2
-      have := (abs_lt.mp h1).1
-      linarith only [hη, h2', h3, h4, this]
+      exact scalar_gap_transfer_O7 htn hc.le hη hs₁1 hs.1 (hT₁ ▸ hTn) h1 h2
     have h := hreal n s hsθ (by rw [hTs]; exact hne) B hBmeas η hη.le hκ
     rw [hTs] at h
     exact le_trans (mul_le_mul_of_nonneg_left (hvol n (le_of_max_le_left hn) s hsθ)
-      (by positivity)) h
+      (mul_nonneg (Real.sqrt_nonneg _) hη.le)) h
   -- choose the windows
   have hwindow : ∀ n, ∃ sa sb : GC.LongTime.RegularSlice F.observation,
       sa.time ∈ Ioo (t n * (1 + s₁)) (t n * (1 + s₁')) ∧
@@ -466,7 +481,7 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
     ⟨_, rfl⟩
   have hδ₀pos : 0 < δ₀ := by
     rw [hδ₀]
-    apply mul_pos (by positivity)
+    apply mul_pos (mul_pos (by norm_num) (mul_pos hη hv₀pos))
     rw [sub_pos]
     apply one_div_lt_one_div_of_lt (Real.sqrt_pos.mpr hs₀1)
     apply Real.sqrt_lt_sqrt hs₀1.le
@@ -504,11 +519,12 @@ theorem scalar_upper_limit_O7 {F : GC.Interface.RawSurgery P g₀} {δ : ℝ →
       rw [div_le_iff₀ htn]
       linarith only [hT₂le]
     have hw := window_weight_O7 (t := t (ν k)) (c := c) (e := η * v₀) (s₀ := s₀) (s₁' := s₁')
-      (s₂' := s₂') htn hc.le (by positivity) (by linarith only [hs₁1, hr, hs₁def, hs₁'def])
+      (s₂' := s₂') htn hc.le (mul_nonneg hη.le hv₀pos.le) (by linarith only [hs₁1, hr, hs₁def, hs₁'def])
       (by linarith only [hr, hs₁'def, hs₂'def]) (by linarith only [hct, hs₁'def])
       ((sa (ν k)).positive) (hsa (ν k)).2 (hsb (ν k)).1
     rw [hδ₀]
-    have e1 : Real.sqrt (t (ν k)) * η * v₀ = Real.sqrt (t (ν k)) * (η * v₀) := by ring
+    have e1 : Real.sqrt (t (ν k)) * η * v₀ = Real.sqrt (t (ν k)) * (η * v₀) :=
+      mul_assoc _ _ _
     rw [e1]
     exact hw
 

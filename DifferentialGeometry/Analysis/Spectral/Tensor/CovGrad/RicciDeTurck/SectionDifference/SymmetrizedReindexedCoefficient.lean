@@ -604,55 +604,53 @@ theorem palatini_tracedPrincipalDiff_covector_eq_combinedTrace
             (ccTensor02Symm (I := I) (M := M) g₀ T) (ccTensor02Symm (I := I) (M := M) g₀ T') Z Y
               x := by
   classical
-  have hbil : ∀ (b : M) (u w : TangentSpace I b),
-      smoothCcTensorBilinForm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T) b u w =
-        g₁.inner b u w - g₀.inner b u w :=
-    smoothCcTensorBilinForm_ccTensor02Symm_eq_metric_sub (I := I) (M := M) g₀ g₁ T hg₁
-  have hbil' : ∀ (b : M) (u w : TangentSpace I b),
-      smoothCcTensorBilinForm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T') b u w =
-        g₁'.inner b u w - g₀.inner b u w :=
-    smoothCcTensorBilinForm_ccTensor02Symm_eq_metric_sub (I := I) (M := M) g₀ g₁' T' hg₁'
-  rw [palatini_tracedPrincipal_eq_combinedTrace (I := I) (M := M) g₀ g₁
-        (ccTensor02Symm (I := I) (M := M) g₀ T) hbil Z Y x]
-  rw [palatini_tracedPrincipal_cross_eq_combinedTrace (I := I) (M := M) g₀ g₁ g₁'
-        (ccTensor02Symm (I := I) (M := M) g₀ T') hbil' Z Y x]
-  rw [palatiniTracedPrincipalDiffRemainder]
-  rw [ccTensor02Symm_sub (I := I) (M := M) g₀ T T']
-  rw [iteratedCovGrad_sub (I := I) g₀ 0 2 2
-        (ccTensor02Symm (I := I) (M := M) g₀ T) (ccTensor02Symm (I := I) (M := M) g₀ T')]
-  have hoperatorFieldApplication_sub : operatorFieldApply (I := I) (M := M) g₀ 4 2
-    (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁)
-        (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ T)
-          - iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ T')) =
-      operatorFieldApply (I := I) (M := M) g₀ 4 2 (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁)
-          (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ T))
-        - operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁)
-            (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ T')) := by
-    rw [show (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ T)
-          - iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ T')) =
-        iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ T)
-          + (-1 : ℝ) • iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ T')
-            from by
-      rw [neg_one_smul]; abel]
-    rw [operatorFieldApplication_add_right, operatorFieldApplication_smul_right, neg_one_smul]
-    abel
-  rw [hoperatorFieldApplication_sub]
-  have hsub : ∀ (a b : SmoothCcTensor g₀ 0 2),
-      unitModel (I := I) (M := M) g₀ 2 (a - b) x
-          (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![Z x, Y x] i)) =
-        unitModel (I := I) (M := M) g₀ 2 a x
-            (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![Z x, Y x] i))
-          - unitModel (I := I) (M := M) g₀ 2 b x
-            (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![Z x, Y x] i)) := by
-    intro a b
-    rw [show a - b = a + (-1 : ℝ) • b from by rw [neg_one_smul]; abel,
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_smul]
-    rw [add_apply, smul_apply]
-    simp only [smul_eq_mul]
-    ring
-  rw [hsub]
-  ring
+  let S : SmoothCcTensor (I := I) (M := M) g₀ 0 2 := ccTensor02Symm (I := I) (M := M) g₀ T
+  let S' : SmoothCcTensor (I := I) (M := M) g₀ 0 2 := ccTensor02Symm (I := I) (M := M) g₀ T'
+  let Φ : SmoothCcTensor (I := I) (M := M) g₀ 4 2 := ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+  let v : Fin 2 → E := fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (![Z x, Y x] i)
+  let P : SmoothCcTensor (I := I) (M := M) g₀ 0 2 → ℝ := fun U =>
+    unitModel (I := I) (M := M) g₀ 2
+      (operatorFieldApply (I := I) (M := M) g₀ 4 2 Φ
+        (iteratedCovGrad (I := I) g₀ 0 2 2 U)) x v
+  have hsub (a b : SmoothCcTensor (I := I) (M := M) g₀ 0 2) :
+      unitModel (I := I) (M := M) g₀ 2 (a - b) x v =
+        unitModel (I := I) (M := M) g₀ 2 a x v -
+          unitModel (I := I) (M := M) g₀ 2 b x v := by
+    rw [sub_eq_add_neg, ← neg_one_smul ℝ b,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add
+        (I := I) (M := M) g₀ 2 a ((-1 : ℝ) • b) x,
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_smul
+        (I := I) (M := M) g₀ 2 (-1 : ℝ) b x,
+      add_apply, smul_apply, smul_eq_mul, neg_one_mul, sub_eq_add_neg]
+  have hprincipal : P (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) =
+      P S - P S' := by
+    dsimp only [P]
+    rw [ccTensor02Symm_sub (I := I) (M := M) g₀ T T',
+      iteratedCovGrad_sub (I := I) (M := M) g₀ 0 2 2 S S',
+      operatorFieldApplication_sub_right (I := I) (M := M) g₀ 4 2 Φ
+        (iteratedCovGrad (I := I) (M := M) g₀ 0 2 2 S)
+        (iteratedCovGrad (I := I) (M := M) g₀ 0 2 2 S'), hsub]
+  have hbil := smoothCcTensorBilinForm_ccTensor02Symm_eq_metric_sub
+    (I := I) (M := M) g₀ g₁ T hg₁
+  have hbil' := smoothCcTensorBilinForm_ccTensor02Symm_eq_metric_sub
+    (I := I) (M := M) g₀ g₁' T' hg₁'
+  have htrace := palatini_tracedPrincipal_eq_combinedTrace
+    (I := I) (M := M) g₀ g₁ S hbil Z Y x
+  have htrace' := palatini_tracedPrincipal_cross_eq_combinedTrace
+    (I := I) (M := M) g₀ g₁ g₁' S' hbil' Z Y x
+  refine (congrArg₂ (fun a b : ℝ => a - b) htrace htrace').trans ?_
+  change (P S + palatiniTracedPrincipalRemainder (I := I) (M := M) g₀ g₁ S Z Y x) -
+      (P S' + palatiniTracedPrincipalRemainderCrossMetric (I := I) (M := M)
+        g₀ g₁ g₁' S' Z Y x) =
+    P (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) +
+      (palatiniTracedPrincipalRemainder (I := I) (M := M) g₀ g₁ S Z Y x -
+        palatiniTracedPrincipalRemainderCrossMetric (I := I) (M := M) g₀ g₁ g₁' S' Z Y x)
+  exact (add_sub_add_comm _ _ _ _).trans
+    (congrArg (fun a : ℝ => a +
+      (palatiniTracedPrincipalRemainder (I := I) (M := M) g₀ g₁ S Z Y x -
+        palatiniTracedPrincipalRemainderCrossMetric (I := I) (M := M) g₀ g₁ g₁' S' Z Y x))
+      hprincipal.symm)
+
 
 def palatiniTracedPrincipalZRemainderCross (g₀ gop gcov : SmoothRiemannianMetric I M)
     (S' : SmoothCcTensor g₀ 0 2) (V W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) : ℝ :=

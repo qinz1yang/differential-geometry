@@ -22,6 +22,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
 
+private theorem quadratic_upper_bound_of_sub_le {a b D : ℝ}
+    (h : a - b ≤ (D ^ 2 - 1) * b) : a ≤ D ^ 2 * b := by
+  calc
+    a ≤ (D ^ 2 - 1) * b + b := sub_le_iff_le_add.mp h
+    _ = D ^ 2 * b := by rw [sub_mul, one_mul, sub_add_cancel]
+
 theorem exists_standard_terminal_isometric_segment_of_scalar_escape
     (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point y : ℕ → E3)
     {tau rho : ℝ} (htau : 0 < tau) (hrho : 0 < rho)
@@ -129,15 +135,10 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
           (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v) ≤ D ^ 2 * L.metric.inner x v v := by
     intro K hK D hD
     obtain ⟨N, hN⟩ := Perelman.KappaSolutions.exists_pointed_full_ambient_quadratic_control C.metrics
-      (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith)
+      (fun n => by rw [hcanonical n]; rfl) K hK (D ^ 2 - 1) (by nlinarith only [hD])
     filter_upwards [eventually_ge_atTop N] with n hn
     intro x hx v
-    have hh := (abs_le.mp ((hN n hn).2 x hx v)).2
-    change ((S (f n)).metric (time (f n))).inner (maps.partialDiffeomorph n x)
-      (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v)
-      (mfderiv (𝓡 3) (𝓡 3) (maps.partialDiffeomorph n) x v) - L.metric.inner x v v ≤
-        (D ^ 2 - 1) * L.metric.inner x v v at hh
-    nlinarith
+    exact quadratic_upper_bound_of_sub_le (D := D) (abs_le.mp ((hN n hn).2 x hx v)).2
   let _ : EMetricSpace L.M := L.emetricSpace
   let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
     (fun x z => riemannianEDistOf_ne_top L.metric x z)
@@ -197,9 +198,9 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
       (Eventually.of_forall fun n => htime (f (phi n))) rho (ell ∘ phi)
       (hell.comp hphi.tendsto_atTop) (fun n => gamma (phi n)) ?_ hdistend _ hlimit
     have hh := hblowup.comp (hf.comp hphi).tendsto_atTop
-    convert hh using 1
-    funext n
-    exact congrArg (metricScalarAt ((S (f (phi n))).metric (time (f (phi n))))) (hend (phi n))
+    exact hh.congr' (Eventually.of_forall fun n =>
+      (congrArg (metricScalarAt ((S (f (phi n))).metric (time (f (phi n)))))
+        (hend (phi n))).symm)
   refine ⟨f, hf, radius, hradius, hradiusconv, L, hL, maps, C, hcanonical, htargets,
     hradial, hmetrics, hcompact, hsec, phi, (fun n => gamma (phi n)), g,
     hphi, hg, hgbase, (fun n => hgamma (phi n)), hconv, hstay, hlimit,

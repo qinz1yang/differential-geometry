@@ -204,6 +204,10 @@ local instance tensor03CalculusTensor03ContMDiffVectorBundle :
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) I :=
   ContMDiffVectorBundle.continuousLinearMap
 
+private lemma tensor03Cov_pairing_cancel (a b c d : ℝ) :
+    a = (a - b - c - d) + b + c + d := by
+  ring
+
 theorem tensor03Cov_pairing
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
@@ -223,7 +227,7 @@ theorem tensor03Cov_pairing
   rw [tensor03Cov_toFun, tensor03CovFun_apply,
       tensor03CovAt_apply_of_diff_extend cov hT hY hZ hW]
   unfold tensor03Scalar
-  ring
+  exact tensor03Cov_pairing_cancel _ _ _ _
 
 def tensor02CovIterate
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) :

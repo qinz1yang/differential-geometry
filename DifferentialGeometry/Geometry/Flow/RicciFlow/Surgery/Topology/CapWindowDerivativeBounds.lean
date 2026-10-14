@@ -150,6 +150,59 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistor
 
 universe u
 
+private theorem exists_standard_cap_window_jet_scalar_bounds
+    (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
+    ∃ B c ε : ℝ, 0 ≤ B ∧ 0 < c ∧ 0 < ε ∧
+      ∀ (D : ℝ) (g : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
+        (Q : StandardSolution) (T : ℝ), T ∈ Icc 0 Θ →
+      ∀ z : standardCapWindow D,
+        (∀ i ≤ 4, metricDerivNorm i g
+          ((Q.val.metric T).restrictOpen (standardCapWindow D))
+          (StandardCap.metric.restrictOpen (standardCapWindow D)) z ≤ ε) →
+        (∀ i ≤ 2, curvDerivNormSq i g z ≤ B) ∧ c ≤ metricScalarAt g z := by
+  obtain ⟨ε₀, A₀, hε₀, hA₀, hjet₀⟩ :=
+    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+      Θ hΘ.le hΘ1 0
+  obtain ⟨ε₁, A₁, hε₁, hA₁, hjet₁⟩ :=
+    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+      Θ hΘ.le hΘ1 1
+  obtain ⟨ε₂, A₂, hε₂, hA₂, hjet₂⟩ :=
+    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
+      Θ hΘ.le hΘ1 2
+  obtain ⟨eta, heta, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ.le hΘ1
+  obtain ⟨c₀, hc₀, hscalar₀⟩ := exists_standard_scalar_lower_bound
+  set B : ℝ := A₀ + A₁ + A₂ with hBdef
+  have hB : 0 ≤ B := by positivity
+  set c : ℝ := c₀ / 2 with hcdef
+  have hc : 0 < c := by positivity
+  set ε : ℝ := min (min ε₀ ε₁) (min ε₂ eta) with hεdef
+  have hε : 0 < ε := lt_min (lt_min hε₀ hε₁) (lt_min hε₂ heta)
+  refine ⟨B, c, ε, hB, hc, hε, ?_⟩
+  intro D g Q T hTmem z hsmall
+  have hT0 : 0 ≤ T := hTmem.1
+  have hTΘ : T ≤ Θ := hTmem.2
+  refine ⟨?_, ?_⟩
+  · intro i hi
+    interval_cases i
+    · have h := hjet₀ _ g Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
+        ((min_le_left _ _).trans (min_le_left _ _)))
+      linarith only [h, hBdef, hA₁, hA₂]
+    · have h := hjet₁ _ g Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
+        ((min_le_left _ _).trans (min_le_right _ _)))
+      linarith only [h, hBdef, hA₀, hA₂]
+    · have h := hjet₂ _ g Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
+        ((min_le_right _ _).trans (min_le_left _ _)))
+      linarith only [h, hBdef, hA₀, hA₁]
+  · have h := (hlower Q (standardCapWindow D) g T hTmem z (fun i hi =>
+      (hsmall i (by omega)).trans ((min_le_right _ _).trans (min_le_right _ _)))).2
+    rw [metricScalarAt_restrictOpen] at h
+    have hQ := hscalar₀ Q z.val T ⟨hT0, hTΘ.trans_lt hΘ1⟩
+    have hdiv : c₀ ≤ c₀ / (1 - T) := by
+      rw [le_div_iff₀ (by linarith only [hTΘ, hΘ1])]
+      nlinarith only [mul_nonneg hc₀.le hT0]
+    rw [hcdef]
+    linarith only [h, hQ, hdiv]
+
 theorem exists_derivative_gradient_bounds_of_cap_window_trace
     (Θ : ℝ) (C : ℝ≥0) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ Cbirth c C' : ℝ, 0 < Cbirth ∧ 0 < c ∧ 0 < C' ∧
@@ -184,73 +237,40 @@ theorem exists_derivative_gradient_bounds_of_cap_window_trace
             Real.sqrt ((Gk.flow.base.metric t).inner y v v) := by
   obtain ⟨P, Creset, Cbirth, -, -, hCbirth, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} Θ C hΘ hΘ1
-  obtain ⟨ε₀, A₀, hε₀, hA₀, hjet₀⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
-      Θ hΘ.le hΘ1 0
-  obtain ⟨ε₁, A₁, hε₁, hA₁, hjet₁⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
-      Θ hΘ.le hΘ1 1
-  obtain ⟨ε₂, A₂, hε₂, hA₂, hjet₂⟩ :=
-    StandardCap.exists_uniform_curvature_derivative_bound_of_standard_metric_close_on_opens
-      Θ hΘ.le hΘ1 2
-  obtain ⟨eta, heta, hlower⟩ := exists_uniform_standard_metric_scalar_lower_comparison Θ hΘ.le hΘ1
-  obtain ⟨c₀, hc₀, hscalar₀⟩ := exists_standard_scalar_lower_bound
-  set B : ℝ := A₀ + A₁ + A₂ with hBdef
-  have hB : 0 ≤ B := by positivity
-  set c : ℝ := c₀ / 2 with hcdef
-  have hc : 0 < c := by positivity
-  set ε : ℝ := min (min ε₀ ε₁) (min ε₂ eta) with hεdef
-  have hε : 0 < ε := lt_min (lt_min hε₀ hε₁) (lt_min hε₂ heta)
-  refine ⟨Cbirth, c, ((Module.finrank ℝ ThreeSpace : ℝ) ^ 6 * Real.sqrt B +
+  obtain ⟨B, c, ε, hB, hc, hε, hbounds⟩ :=
+    exists_standard_cap_window_jet_scalar_bounds Θ hΘ hΘ1
+  let Cderiv : ℝ := ((Module.finrank ℝ ThreeSpace : ℝ) ^ 6 * Real.sqrt B +
     2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 * B) / c ^ 2 +
-    (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1, hCbirth, hc,
-    by positivity, ?_⟩
+    (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt B / (c * Real.sqrt c) + 1
+  have hCderiv : 0 < Cderiv := by dsimp only [Cderiv]; positivity
+  refine ⟨Cbirth, c, Cderiv, hCbirth, hc, hCderiv, ?_⟩
   intro D hD
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, hwindow⟩ := hbridge D ε ε hD hε hε 4
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, ?_⟩
   intro H p₀ δbound ρbound p records hfam hδb hRp hmp hζp qcan a₀ θcap hqcan hθ hHI hlow
     k s Gk hGk hderiv t hkt hts hcur j hl y A b x hanchor hage hxD hbirth haq
+  set dG : ℝ := |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| with hdGdef
+  set aG := Perelman.CanonicalNeighborhood.scalarDifferential Gk.flow t y with haGdef
+  set rG : ℝ := Gk.flow.scalar t y with hrGdef
+  set gG := Gk.flow.base.metric t with hgGdef
+  set q := ((records j).static b).neck.scale with hqdef
+  have hq : 0 < q := ((records j).static b).neck.scale_pos
   obtain ⟨G, L, -, -, hL, -, -, -, -, -, -, -, z, -, hy, Ξ, -, -, hΞmark, hΞ, gflow, S, -, hS2,
       -, -, hS5, -, -, Q, -, hclose⟩ :=
     hwindow H p₀ δbound ρbound records hfam hδb hRp hmp hζp qcan a₀ θcap hqcan hθ hHI hlow
       k s Gk hGk hderiv t hkt hts hcur j hl y A b x hanchor hage hxD hbirth haq
-  set q := ((records j).static b).neck.scale with hqdef
-  have hq : 0 < q := ((records j).static b).neck.scale_pos
   have hjt : H.time j.succ < t := (H.time_strictMono.monotone hl).trans_lt hkt
   set T := q * (t - H.time j.succ) with hTdef
   have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr hjt.le)
   have hTΘ : T ≤ Θ := by
-    have h1 : q * (t - H.time j.succ) ≤ q * (θcap * q⁻¹) := mul_le_mul_of_nonneg_left hage hq.le
-    have h2 : q * (θcap * q⁻¹) = θcap := by field_simp
-    linarith only [h1, h2, hTdef, hθ]
+    calc
+      T ≤ q * (θcap * q⁻¹) := mul_le_mul_of_nonneg_left hage hq.le
+      _ = θcap := by rw [mul_left_comm, mul_inv_cancel₀ hq.ne', mul_one]
+      _ ≤ Θ := hθ
   have hTmem : T ∈ Icc 0 Θ := ⟨hT0, hTΘ⟩
   have hclT := (hclose T ⟨hT0, le_rfl⟩).1
-  have hsmall : ∀ i ≤ 4, metricDerivNorm i (S.base.metric T)
-      ((Q.val.metric T).restrictOpen (standardCapWindow D))
-      (StandardCap.metric.restrictOpen (standardCapWindow D)) z ≤ ε :=
-    fun i hi => (hclT i hi z).le
-  have hjS : ∀ i ≤ 2, curvDerivNormSq i (S.base.metric T) z ≤ B := by
-    intro i hi
-    interval_cases i
-    · have h := hjet₀ _ (S.base.metric T) Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
-        ((min_le_left _ _).trans (min_le_left _ _)))
-      linarith only [h, hBdef, hA₁, hA₂]
-    · have h := hjet₁ _ (S.base.metric T) Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
-        ((min_le_left _ _).trans (min_le_right _ _)))
-      linarith only [h, hBdef, hA₀, hA₂]
-    · have h := hjet₂ _ (S.base.metric T) Q T hTmem z (fun i hi => (hsmall i (by omega)).trans
-        ((min_le_right _ _).trans (min_le_left _ _)))
-      linarith only [h, hBdef, hA₀, hA₁]
-  have hRS : c ≤ metricScalarAt (S.base.metric T) z := by
-    have h := (hlower Q (standardCapWindow D) (S.base.metric T) T hTmem z (fun i hi =>
-      (hsmall i (by omega)).trans ((min_le_right _ _).trans (min_le_right _ _)))).2
-    rw [metricScalarAt_restrictOpen] at h
-    have hQ := hscalar₀ Q z.val T ⟨hT0, hTΘ.trans_lt hΘ1⟩
-    have hdiv : c₀ ≤ c₀ / (1 - T) := by
-      rw [le_div_iff₀ (by linarith only [hTΘ, hΘ1])]
-      nlinarith only [mul_nonneg hc₀.le hT0]
-    rw [hcdef]
-    linarith only [h, hQ, hdiv]
+  have hsmall := fun (i : ℕ) (hi : i ≤ 4) => (hclT i hi z).le
+  obtain ⟨hjS, hRS⟩ := hbounds D (S.base.metric T) Q T hTmem z hsmall
   have htimeT : H.time j.succ + T / q = t := by
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
@@ -261,29 +281,28 @@ theorem exists_derivative_gradient_bounds_of_cap_window_trace
     hS2 t ⟨hkt.le, le_rfl⟩
   have hpoint : (Ξ z).val.val = y :=
     congrArg Subtype.val hΞmark
-  have hscalarT : metricScalarAt (S.base.metric T) z = q⁻¹ * Gk.flow.scalar t y := by
+  have hscalarT : metricScalarAt (S.base.metric T) z = q⁻¹ * rG := by
     rw [hST, metricScalarAt_localPullMetric_scaleMetric, hgt,
       ObservedHistory.metricScalarAt_backwardSurvivorIncomingMetric_terminal _ _ _ _ _ _
-        (Gk.flow.base.metric t) hL, hpoint]
+        gG hL, hpoint]
     rfl
-  have hjG : ∀ i ≤ 2, curvDerivNormSq i (Gk.flow.base.metric t) y ≤ q ^ (i + 2) * B := by
+  have hjG : ∀ i ≤ 2, curvDerivNormSq i gG y ≤ q ^ (i + 2) * B := by
     intro i hi
     have h := curvDerivNormSq_localPullMetric_scaleMetric (gflow t) Ξ hΞ hq i z
     rw [← hST, hgt, ObservedHistory.curvDerivNormSq_backwardSurvivorIncomingMetric_terminal
-      _ _ _ _ _ _ (Gk.flow.base.metric t) hL, hpoint] at h
-    have h' : curvDerivNormSq i (Gk.flow.base.metric t) y =
+      _ _ _ _ _ _ gG hL, hpoint] at h
+    have h' : curvDerivNormSq i gG y =
         q ^ (i + 2) * curvDerivNormSq i (S.base.metric T) z := by
       rw [h, ← mul_assoc, ← mul_pow, mul_inv_cancel₀ hq.ne', one_pow, one_mul]
     rw [h']
     exact mul_le_mul_of_nonneg_left (hjS i hi) (pow_nonneg hq.le _)
-  have hRG : c * q ≤ Gk.flow.scalar t y := by
-    have h : Gk.flow.scalar t y = q * metricScalarAt (S.base.metric T) z := by
+  have hRG : c * q ≤ rG := by
+    have h : rG = q * metricScalarAt (S.base.metric T) z := by
       rw [hscalarT, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul]
     rw [h, mul_comm c q]
     exact mul_le_mul_of_nonneg_left hRS hq.le
   have hreg : t ∈ (RealTimeInterval.closedOpen (H.time k) s Gk.lt).regular := ⟨hkt, hts⟩
-  obtain ⟨hd, hg⟩ := abs_scalar_derivatives_le_of_scaled_curvature_jets Gk.flow Gk.equation hreg
-    hq hB hc y hjG hRG
-  exact ⟨hRG, hd, hg⟩
+  exact ⟨hRG, abs_scalar_derivatives_le_of_scaled_curvature_jets Gk.flow Gk.equation hreg
+    hq hB hc y hjG hRG⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory

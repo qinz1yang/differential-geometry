@@ -17,12 +17,11 @@ theorem radialPartitionedFace {f : Fin 4} (hf : radialFaces.faceKind f = .partit
   · rfl
 
 theorem radialLoopFace_region : radialFaces.face (3 : Fin 4) ⊆ radialCircleRegion.region := by
-  rw [radialCircleRegion_range]
   intro p hp
-  change height p = -(1 / 2 : ℝ) at hp
-  change -(3 / 4 : ℝ) ≤ height p ∧ height p ≤ -(1 / 2 : ℝ)
-  rw [hp]
-  constructor <;> norm_num
+  have hh : height p = -(1 / 2 : ℝ) := hp
+  have hle : -(3 / 4 : ℝ) ≤ -(1 / 2 : ℝ) := by norm_num
+  exact Eq.mpr (congrArg (fun s => p ∈ s) radialCircleRegion_range)
+    ⟨hh.symm ▸ hle, le_of_eq hh⟩
 
 def radialLoopLayer : ArcLayer carrier radialEdgeLayer radialCircleRegion
     radialFaces radialHandleEnds radialRims where

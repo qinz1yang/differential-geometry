@@ -82,21 +82,21 @@ theorem lowerScaleActions_covariantJetNorm_two_tame_bound_background (hDim : Mod
     have t2 := mul_nonneg (hCqa 2) (hKa 1)
     have t3 := mul_nonneg (hCqa 2) (hKa 2)
     have t4 := mul_nonneg (hCqb 0)
-      (by linarith [hKb0 0, hKb1 0] : (0 : ℝ) ≤ 2 * Kb0 0 + Kb1 0)
+      (by linarith only [hKb0 0, hKb1 0] : (0 : ℝ) ≤ 2 * Kb0 0 + Kb1 0)
     have t5 := mul_nonneg (hCqb 1)
-      (by linarith [hKb0 0, hKb0 1, hKb1 0, hKb1 1] :
+      (by linarith only [hKb0 0, hKb0 1, hKb1 0, hKb1 1] :
         (0 : ℝ) ≤ Kb0 0 + Kb0 1 + Kb1 0 + Kb1 1)
     have t6 := mul_nonneg (hCqb 2)
-      (by linarith [hKb0 0, hKb0 1, hKb0 2, hKb1 0, hKb1 1, hKb1 2] :
+      (by linarith only [hKb0 0, hKb0 1, hKb0 2, hKb1 0, hKb1 1, hKb1 2] :
         (0 : ℝ) ≤ Kb0 0 + Kb0 1 + Kb0 2 + Kb1 0 + Kb1 1 + Kb1 2)
-    linarith
+    linarith only [t1, t2, t3, t4, t5, t6]
   refine ⟨Cqa 2, Cqa 2 * Ka 2, Cqb 2 * Kb1 1,
     Cqa 0 + Cqa 1 + (Cqa 1 * Ka 1 + Cqa 2 * Ka 1 + Cqa 2 * Ka 2 +
       Cqb 0 * (2 * Kb0 0 + Kb1 0) +
       Cqb 1 * (Kb0 0 + Kb0 1 + Kb1 0 + Kb1 1) +
       Cqb 2 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb1 0 + Kb1 1 + Kb1 2)),
     hCqa 2, mul_nonneg (hCqa 2) (hKa 2), mul_nonneg (hCqb 2) (hKb1 1),
-    by linarith [hCqa 0, hCqa 1], ?_⟩
+    by linarith only [hCqa 0, hCqa 1, hRest], ?_⟩
   intro T hT δ hδ0 hδ_le hδg hδZ Cδ hCδ hfib X Y Z hY hZ h5 h4 h3
   have H20 := ha2 T hT hδ0 hδ_le hδg hδZ hCδ hfib 0
   have H21 := ha2 T hT hδ0 hδ_le hδg hδZ hCδ hfib 1
@@ -145,35 +145,44 @@ theorem lowerScaleActions_covariantJetNorm_two_tame_bound_background (hDim : Mod
     quadratic_product_bounds Y Z P hY hZ hPdef
   clear_value J2 J3 J4 J5 P
   clear hJ2def hJ3def hJ4def hJ5def hPdef
+  have h1J2nn : (0 : ℝ) ≤ 1 + J2 := add_nonneg zero_le_one hJ2nn
+  have h1J3nn : (0 : ℝ) ≤ 1 + J3 := add_nonneg zero_le_one hJ3nn
+  have h1J4nn : (0 : ℝ) ≤ 1 + J4 := add_nonneg zero_le_one hJ4nn
+  have h1Ynn : (0 : ℝ) ≤ 1 + Y := add_nonneg zero_le_one hY
+  have h1Znn : (0 : ℝ) ≤ 1 + Z := add_nonneg zero_le_one hZ
+  have h1Xnn : (0 : ℝ) ≤ 1 + X := add_nonneg zero_le_one hXnn
   have eZ : J3 ≤ P := le_trans h3 p1
   have eY : J4 ≤ P := le_trans h4 p2
   have e1 : (1 + J4) * J3 ≤ P :=
-    le_trans (mul_le_mul (by linarith) h3 hJ3nn (by linarith)) p3
+    le_trans (mul_le_mul (add_le_add le_rfl h4) h3 hJ3nn h1Ynn) p3
   have e2 : (1 + J4) * J4 ≤ P :=
-    le_trans (mul_le_mul (by linarith) h4 hJ4nn (by linarith)) p4
+    le_trans (mul_le_mul (add_le_add le_rfl h4) h4 hJ4nn h1Ynn) p4
   have e3 : (1 + J2) * J4 ≤ P :=
-    le_trans (mul_le_mul (by linarith) h4 hJ4nn (by linarith)) p5
+    le_trans (mul_le_mul (add_le_add le_rfl hJ2Z) h4 hJ4nn h1Znn) p5
   have e4 : (1 + J3) * J4 ≤ P :=
-    le_trans (mul_le_mul (by linarith) h4 hJ4nn (by linarith)) p5
+    le_trans (mul_le_mul (add_le_add le_rfl h3) h4 hJ4nn h1Znn) p5
+  have h42 : (1 + J4) * (1 + J2) ≤ (1 + Y) * (1 + Z) :=
+    mul_le_mul (add_le_add le_rfl h4) (add_le_add le_rfl hJ2Z) h1J2nn h1Ynn
+  have h43 : (1 + J4) * (1 + J3) ≤ (1 + Y) * (1 + Z) :=
+    mul_le_mul (add_le_add le_rfl h4) (add_le_add le_rfl h3) h1J3nn h1Ynn
+  have h44 : (1 + J4) * (1 + J4) ≤ (1 + Y) * (1 + Y) :=
+    mul_le_mul (add_le_add le_rfl h4) (add_le_add le_rfl h4) h1J4nn h1Ynn
+  have hYZnn : (0 : ℝ) ≤ (1 + Y) * (1 + Z) := mul_nonneg h1Ynn h1Znn
+  have hYYnn : (0 : ℝ) ≤ (1 + Y) * (1 + Y) := mul_nonneg h1Ynn h1Ynn
   have e5 : (1 + J4) * (1 + J2) * J4 ≤ P :=
-    le_trans (mul_three_le_mul_three (by linarith) hJ4nn (by linarith) (by linarith)
-      (by linarith) (by linarith) h4) p7
+    le_trans (mul_le_mul h42 h4 hJ4nn hYZnn) p7
   have e6 : (1 + J4) * (1 + J2) * J3 ≤ P :=
-    le_trans (mul_three_le_mul_three (by linarith) hJ3nn (by linarith) (by linarith)
-      (by linarith) (by linarith) h3) p8
+    le_trans (mul_le_mul h42 h3 hJ3nn hYZnn) p8
   have e7 : (1 + J4) * (1 + J3) * J3 ≤ P :=
-    le_trans (mul_three_le_mul_three (by linarith) hJ3nn (by linarith) (by linarith)
-      (by linarith) (by linarith) h3) p8
+    le_trans (mul_le_mul h43 h3 hJ3nn hYZnn) p8
   have e8 : (1 + J4) * (1 + J3) * J4 ≤ P :=
-    le_trans (mul_three_le_mul_three (by linarith) hJ4nn (by linarith) (by linarith)
-      (by linarith) (by linarith) h4) p7
+    le_trans (mul_le_mul h43 h4 hJ4nn hYZnn) p7
   have e9 : (1 + J4) * (1 + J4) * J3 ≤ P :=
-    le_trans (mul_three_le_mul_three (by linarith) hJ3nn (by linarith) (by linarith)
-      (by linarith) (by linarith) h3) p6
+    le_trans (mul_le_mul h44 h3 hJ3nn hYYnn) p6
   have e10 : (1 + J5) * J3 ≤ Z * X + P := by
     have hstep : (1 + J5) * J3 ≤ (1 + X) * Z :=
-      mul_le_mul (by linarith) h3 hJ3nn (by linarith)
-    linarith [hstep, p1]
+      mul_le_mul (add_le_add le_rfl h5) h3 hJ3nn h1Xnn
+    linarith only [hstep, p1]
   have b20 : ‖iteratedCovGrad (I := I) g 0 2 0
       ((lowerScaleActionCoefficients (I := I) (M := M) g g_bg T
         (lt_of_le_of_lt hδ_le (by norm_num)) hδg hδZ).secondOrderAction (I := I) (M := M) T)‖ ≤
@@ -191,7 +200,7 @@ theorem lowerScaleActions_covariantJetNorm_two_tame_bound_background (hDim : Mod
       have t1 : Cδ * J4 ≤ Cδ * P := mul_le_mul_of_nonneg_left eY hCδ
       have t2 : Ka 1 * ((1 + J4) * J3) ≤ Ka 1 * P :=
         mul_le_mul_of_nonneg_left e1 (hKa 1)
-      linarith [t1, t2]
+      linarith only [t1, t2]
     calc Cqa 1 * (Cδ * J4 + Ka 1 * (1 + J4) * J3)
         ≤ Cqa 1 * (Cδ * P + Ka 1 * P) := mul_le_mul_of_nonneg_left hin (hCqa 1)
       _ = (Cqa 1 * Cδ + Cqa 1 * Ka 1) * P := by ring
@@ -208,7 +217,7 @@ theorem lowerScaleActions_covariantJetNorm_two_tame_bound_background (hDim : Mod
         mul_le_mul_of_nonneg_left e2 (hKa 1)
       have t3 : Ka 2 * ((1 + J5) * J3) ≤ Ka 2 * (Z * X + P) :=
         mul_le_mul_of_nonneg_left e10 (hKa 2)
-      linarith [t1, t2, t3]
+      linarith only [t1, t2, t3]
     calc Cqa 2 * (Cδ * J5 + (Ka 1 * (1 + J4) * J4 + Ka 2 * (1 + J5) * J3))
         ≤ Cqa 2 * (Cδ * X + (Ka 1 * P + Ka 2 * (Z * X + P))) :=
           mul_le_mul_of_nonneg_left hin (hCqa 2)
@@ -228,7 +237,7 @@ theorem lowerScaleActions_covariantJetNorm_two_tame_bound_background (hDim : Mod
         mul_le_mul_of_nonneg_left e6 (hKb0 0)
       have t3 : Kb1 0 * ((1 + J2) * J4) ≤ Kb1 0 * P :=
         mul_le_mul_of_nonneg_left e3 (hKb1 0)
-      linarith [t1, t2, t3]
+      linarith only [t1, t2, t3]
     calc Cqb 0 * (Kb0 0 * (1 + J4) * (1 + J2) * J4 +
             Kb0 0 * (1 + J4) * (1 + J2) * J3 + Kb1 0 * (1 + J2) * J4)
         ≤ Cqb 0 * (Kb0 0 * P + Kb0 0 * P + Kb1 0 * P) :=
@@ -251,7 +260,7 @@ theorem lowerScaleActions_covariantJetNorm_two_tame_bound_background (hDim : Mod
         mul_le_mul_of_nonneg_left e1 (hKb1 0)
       have t4 : Kb1 1 * ((1 + J3) * J4) ≤ Kb1 1 * P :=
         mul_le_mul_of_nonneg_left e4 (hKb1 1)
-      linarith [t1, t2, t3, t4]
+      linarith only [t1, t2, t3, t4]
     calc Cqb 1 * (Kb0 0 * (1 + J4) * (1 + J2) * J4 +
             Kb0 1 * (1 + J4) * (1 + J3) * J3 +
             (Kb1 0 * (1 + J4) * J3 + Kb1 1 * (1 + J3) * J4))
@@ -283,7 +292,7 @@ theorem lowerScaleActions_covariantJetNorm_two_tame_bound_background (hDim : Mod
         mul_le_mul_of_nonneg_left e10 (hKb1 1)
       have t6 : Kb1 2 * ((1 + J4) * J4) ≤ Kb1 2 * P :=
         mul_le_mul_of_nonneg_left e2 (hKb1 2)
-      linarith [t1, t2, t3, t4, t5, t6]
+      linarith only [t1, t2, t3, t4, t5, t6]
     calc Cqb 2 * (Kb0 0 * (1 + J4) * (1 + J4) * J3 +
             Kb0 1 * (1 + J4) * (1 + J3) * J4 +
             Kb0 2 * (1 + J4) * (1 + J4) * J3 +
@@ -296,7 +305,7 @@ theorem lowerScaleActions_covariantJetNorm_two_tame_bound_background (hDim : Mod
             Cqb 2 * (Kb0 0 + Kb0 1 + Kb0 2 + Kb1 0 + Kb1 1 + Kb1 2) * P := by
           ring
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
-  linarith [b20, b21, b22, b10, b11, b12,
+  linarith only [b20, b21, b22, b10, b11, b12,
     mul_nonneg (add_nonneg (hCqa 0) (hCqa 1)) hPnn,
     mul_nonneg hRest hPnn, mul_nonneg (mul_nonneg hRest hCδ) hPnn]
 

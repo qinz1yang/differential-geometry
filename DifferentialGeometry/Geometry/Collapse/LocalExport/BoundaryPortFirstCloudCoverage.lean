@@ -282,68 +282,61 @@ theorem tcp06_scaled_coverage_KA8_BAUGP
           fderiv ℝ Φ (cgpCircleCoord_BAUGP P i hi p) v) '' (univ : Set ℝ²) ∩
         closedBall ((ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero p) R) ≤
       3 * (2 * eg + Cd * R ^ 2 / 2) := by
-  have hri := hρ i
-  obtain ⟨Pc, hP, hread, hPq⟩ := tcp06_own_coordinate_KA8_BAUGP P hi j hji
+  obtain ⟨j0, hj0⟩ := j
+  change j0 = i at hji
+  subst hji
+  let jtag : P.circle.finite_centres.toFinset := ⟨j0, hj0⟩
+  have hri := hρ j0
+  obtain ⟨Pc, hP, hread, hPq⟩ := tcp06_own_coordinate_KA8_BAUGP P hi jtag rfl
   have hgraph : ∀ u, Pc (Φ u) = u := fun u => hread _ u 1 (hown u)
-  have hp8 : ‖cgpCircleCoord_BAUGP P i hi p‖ ≤ 8 := le_trans hη (by norm_num)
+  have hp8 : ‖cgpCircleCoord_BAUGP P j0 hi p‖ ≤ 8 := le_trans hη (by norm_num)
   have hPx := hPq p hp hp8
-  have hpS : p ∈ fc04Set_BAUGP P P.zero 8 := by
-    refine ⟨j, ?_, ?_⟩
-    · rw [hji]; exact hp
-    · obtain ⟨j', hj'⟩ := j
-      change j' = i at hji
-      subst hji
-      exact hp8
-  have hlocal : ∀ y ∈ (fun q => (ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero q) ''
+  have hpS : p ∈ fc04Set_BAUGP P P.zero 8 := ⟨jtag, hp, hp8⟩
+  have hlocal : ∀ y ∈ (fun q => (ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero q) ''
       fc04Set_BAUGP P P.zero 8 ∩
-      closedBall ((ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero p) R,
-      ∃ q ∈ {q | q ∈ ball i (200 * ρ i) ∧ ‖cgpCircleCoord_BAUGP P i hi q‖ ≤ 8},
-        (ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero q = y ∧
-          Pc y = cgpCircleCoord_BAUGP P i hi q := by
+      closedBall ((ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero p) R,
+      ∃ q ∈ {q | q ∈ ball j0 (200 * ρ j0) ∧ ‖cgpCircleCoord_BAUGP P j0 hi q‖ ≤ 8},
+        (ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero q = y ∧
+          Pc y = cgpCircleCoord_BAUGP P j0 hi q := by
     rintro y ⟨⟨q, -, rfl⟩, hy⟩
     have hdist : dist (cgpGlobalMap_BAUGP P P.zero q)
-        (cgpGlobalMap_BAUGP P P.zero p) ≤ R * ρ i := by
+        (cgpGlobalMap_BAUGP P P.zero p) ≤ R * ρ j0 := by
       rw [mem_closedBall, dist_smul₀, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri),
         inv_mul_le_iff₀ hri] at hy
-      linarith only [hy]
-    obtain ⟨hqb, -, -, hηq⟩ := tcp06_localization_KA8_BAUGP P hi j hji hp hη hR0.le hR1 hdist
+      exact hy.trans_eq (mul_comm _ _)
+    obtain ⟨hqb, -, -, hηq⟩ := tcp06_localization_KA8_BAUGP P hi jtag rfl hp hη hR0.le hR1 hdist
     exact ⟨q, ⟨hqb, hηq.le⟩, rfl, hPq q hqb hηq.le⟩
-  have happrox : ∀ q ∈ {q | q ∈ ball i (200 * ρ i) ∧
-      ‖cgpCircleCoord_BAUGP P i hi q‖ ≤ 8},
-      dist ((ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero q)
-        (Φ (cgpCircleCoord_BAUGP P i hi q)) ≤ eg := by
+  have happrox : ∀ q ∈ {q | q ∈ ball j0 (200 * ρ j0) ∧
+      ‖cgpCircleCoord_BAUGP P j0 hi q‖ ≤ 8},
+      dist ((ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero q)
+        (Φ (cgpCircleCoord_BAUGP P j0 hi q)) ≤ eg := by
     intro q hq
     rw [dist_eq_norm]
     exact (hTG q hq.1 hq.2).le
-  have hcover : ∀ u ∈ closedBall (Pc ((ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero p)) R,
-      ∃ q ∈ {q | q ∈ ball i (200 * ρ i) ∧ ‖cgpCircleCoord_BAUGP P i hi q‖ ≤ 8},
-        cgpCircleCoord_BAUGP P i hi q = u ∧
-          (ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero q ∈
-            (fun q => (ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero q) ''
+  have hcover : ∀ u ∈ closedBall (Pc ((ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero p)) R,
+      ∃ q ∈ {q | q ∈ ball j0 (200 * ρ j0) ∧ ‖cgpCircleCoord_BAUGP P j0 hi q‖ ≤ 8},
+        cgpCircleCoord_BAUGP P j0 hi q = u ∧
+          (ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero q ∈
+            (fun q => (ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero q) ''
               fc04Set_BAUGP P P.zero 8 := by
     intro u hu
     rw [hPx, mem_closedBall, dist_eq_norm] at hu
     have hu8 : ‖u‖ ≤ 8 := by
-      have hnorm := norm_sub_norm_le u (cgpCircleCoord_BAUGP P i hi p)
-      linarith only [hnorm, hu, hη, hR1]
+      have hnorm := norm_sub_norm_le u (cgpCircleCoord_BAUGP P j0 hi p)
+      exact ((sub_le_iff_le_add).mp hnorm).trans
+        ((add_le_add hu hη).trans (by linarith only [hR1]))
     obtain ⟨q, hqb, hqu⟩ := circle_coord_cover_KA8_BAUGP P hi
       (lt_of_le_of_lt hu8 (by norm_num))
-    have hq8 : ‖cgpCircleCoord_BAUGP P i hi q‖ ≤ 8 := by rw [hqu]; exact hu8
-    refine ⟨q, ⟨hqb, hq8⟩, hqu, q, ?_, rfl⟩
-    refine ⟨j, ?_, ?_⟩
-    · rw [hji]; exact hqb
-    · obtain ⟨j', hj'⟩ := j
-      change j' = i at hji
-      subst hji
-      exact hq8
+    have hq8 : ‖cgpCircleCoord_BAUGP P j0 hi q‖ ≤ 8 := by rw [hqu]; exact hu8
+    exact ⟨q, ⟨hqb, hq8⟩, hqu, q, ⟨jtag, hqb, hq8⟩, rfl⟩
   have hk := hausdorffDist_coordinate_graph_coverage_le
-    (fun q => (ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero q)
-    (cgpCircleCoord_BAUGP P i hi)
-    {q | q ∈ ball i (200 * ρ i) ∧ ‖cgpCircleCoord_BAUGP P i hi q‖ ≤ 8}
+    (fun q => (ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero q)
+    (cgpCircleCoord_BAUGP P j0 hi)
+    {q | q ∈ ball j0 (200 * ρ j0) ∧ ‖cgpCircleCoord_BAUGP P j0 hi q‖ ≤ 8}
     Φ Pc hP hgraph
-    ((fun q => (ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero q) ''
+    ((fun q => (ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero q) ''
       fc04Set_BAUGP P P.zero 8)
-    ((ρ i)⁻¹ • cgpGlobalMap_BAUGP P P.zero p) ⟨p, hpS, rfl⟩ hR0 hCd heg
+    ((ρ j0)⁻¹ • cgpGlobalMap_BAUGP P P.zero p) ⟨p, hpS, rfl⟩ hR0 hCd heg
     (fun u _ => hΦ.contDiffAt)
     (fun u _ => by
       have h := norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := Φ) (x := u) (n := 1)

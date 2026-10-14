@@ -268,8 +268,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
       (hradii m) (i m) (hi m) 1 one_pos 1 zero_le_one] with k hk b
     refine hk (i m k) b ?_
     rw [← hi m k]
-    have : 0 < 1 / R m k := one_div_pos.mpr (hRpos m k)
-    linarith only [this]
+    exact sub_lt_self _ (one_div_pos.mpr (hRpos m k))
   -- diagonal pick
   obtain ⟨κ, hκ⟩ := GC.LongTime.Ch11.exists_diag_pick_P6DP4E2 hbad
     (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k ∧
@@ -283,14 +282,15 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
     (fun m T => ((hL m).eventually_ge_atTop (T + 1)).and (((hroom m).eventually_ge_atTop T).and
       (((hradii m).eventually_ge_atTop T).and (hsep1 m))))
   -- the diagonal family satisfies the hTR prefix
-  have hmk : ∀ m : ℕ, (m : ℝ) ≤ (κ m : ℝ) := fun m => by exact_mod_cast (hκ m).2.2.2
+  have hmk : ∀ m : ℕ, (m : ℝ) ≤ (κ m : ℝ) := fun m => Nat.cast_le.mpr (hκ m).2.2.2
   have hRpos' : ∀ m, 0 < R m (κ m) := fun m => hRpos m (κ m)
   have hTc' : ∀ m : ℕ, (m : ℝ) + 1 ≤ c m (κ m) * (Tn m (κ m) : ℝ) := fun m =>
-    le_trans (by linarith only [hmk m]) (hTc m (κ m))
+    le_trans (add_le_add (hmk m) (le_refl (1 : ℝ))) (hTc m (κ m))
   have hRr' : ∀ m : ℕ, (m : ℝ) + 1 ≤ R m (κ m) := fun m =>
-    le_trans (by linarith only [hmk m]) (hRr m (κ m))
+    le_trans (add_le_add (hmk m) (le_refl (1 : ℝ))) (hRr m (κ m))
   have hL' : Tendsto (fun m => L m (κ m)) atTop atTop :=
-    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2 fun m => by linarith only [(hκ m).2.2.1.1]
+    GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2 fun m =>
+      (le_add_of_nonneg_right (zero_le_one : (0 : ℝ) ≤ 1)).trans (hκ m).2.2.1.1
   have hroom' : Tendsto (fun m => R m (κ m) * ((σ m (κ m) : ℝ) -
       ((Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2))) atTop atTop :=
     GC.LongTime.Ch11.tendsto_of_diag_P6DP4E2
@@ -303,23 +303,24 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
       (aSeed m (κ m) : ℝ) ≤ σ m (κ m) - T / R m (κ m) :=
     GC.LongTime.Ch11.eventually_of_diag_P6DP4E2
       (E := fun m T k => (aSeed m k : ℝ) ≤ σ m k - T / R m k)
-      (fun m T T' k hTT' h => le_trans h (by
-        have := div_le_div_of_nonneg_right hTT' (hRpos m k).le
-        linarith only [this])) fun m => (hκ m).2.1.1
+      (fun m T T' k hTT' h =>
+        le_trans h (sub_le_sub_left (div_le_div_of_nonneg_right hTT' (hRpos m k).le) _))
+      fun m => (hκ m).2.1.1
   have hTnS' : ∀ T : ℝ, 0 < T → ∀ᶠ m in atTop,
       (Tn m (κ m) : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m (κ m) : ℝ) - T / R m (κ m) :=
     GC.LongTime.Ch11.eventually_of_diag_P6DP4E2
       (E := fun m T k => (Tn m k : ℝ) - 1 ^ (2 : ℕ) / 2 ≤ (σ m k : ℝ) - T / R m k)
-      (fun m T T' k hTT' h => le_trans h (by
-        have := div_le_div_of_nonneg_right hTT' (hRpos m k).le
-        linarith only [this])) fun m => (hκ m).2.1.2
+      (fun m T T' k hTT' h =>
+        le_trans h (sub_le_sub_left (div_le_div_of_nonneg_right hTT' (hRpos m k).le) _))
+      fun m => (hκ m).2.1.2
   -- E1 environment on the diagonal family
   let K : ℕ → RetainedCoreHistory.{u} := fun m =>
     (F.tower.history (ind m (κ m))).rescale_P6N (c m (κ m)) (hc m (κ m))
   have hasl : ∀ m, (aSeed m (κ m) : ℝ) < σ m (κ m) := fun m => by
     have h1 := (hκ m).2.1.1
-    have h2 : 0 < ((m : ℝ) + 1) / R m (κ m) := div_pos (by positivity) (hRpos m (κ m))
-    linarith only [h1, h2]
+    have h2 : 0 < ((m : ℝ) + 1) / R m (κ m) :=
+      div_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg m) zero_lt_one) (hRpos m (κ m))
+    exact h1.trans_lt (sub_lt_self _ h2)
   have hf : ∀ m, (K m).toHistory.activeStage (aSeed m (κ m)) ≤ (i m (κ m)).castSucc := fun m =>
     ObservedHistory.activeStage_le_castSucc_of_lt_P6ST (K m).toHistory (i m (κ m))
       ((hasl m).trans_eq (hi m (κ m)))
@@ -334,7 +335,11 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
     (fun m => haT m (κ m)) (fun m => hsT m (κ m)) (fun m => has m (κ m))
     (fun m => pT m (κ m)) (fun m => seedTrace m (κ m)) (fun m => y m (κ m))
     (fun m => R m (κ m)) (fun m => L m (κ m)) hRpos'
-    (fun m => by linarith only [(hκ m).2.2.1.1, hmk m, (by positivity : (0 : ℝ) ≤ m)])
+    (fun m => by
+      simpa only [zero_add, one_add_one_eq_two] using
+        (add_le_add (add_le_add (Nat.cast_nonneg m : (0 : ℝ) ≤ m)
+          (le_refl (1 : ℝ))) (le_refl (1 : ℝ))).trans
+          (hκ m).2.2.1.1)
     hasl (fun m => hi m (κ m)) hf hl
     (fun m => ((records (ind m (κ m)) (i m (κ m))).rescale_P6M (c m (κ m))
       (hc m (κ m))).old_eq_retained)
@@ -355,8 +360,7 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
       have h := ObservedHistory.towerScale_eq_output_P6SB2 (K m).toHistory (i m (κ m))
         (σ m (κ m)) (hi m (κ m)) (y m (κ m)) wp hwp
       rw [← hRdef m (κ m)] at h
-      rw [← h]
-      linarith only)
+      exact h.symm.le.trans_eq (one_mul _).symm)
     (fun m => hgood m (κ m))
     (fun m pm' t' =>
       (∃ wp : ((K m).toHistory.stage (i m (κ m)).succ).Carrier, HEq (y m (κ m)) wp ∧
@@ -377,22 +381,19 @@ theorem exists_R4_center_family_of_notTR_P6DP4E2 :
     (fun m => by
       obtain ⟨p', q, hq, hcr, hfr⟩ := (hκ m).1
       refine ⟨p', q, hq, hcr, ?_⟩
+      have hRoutput := ObservedHistory.towerScale_eq_output_P6SB2 (K m).toHistory (i m (κ m))
+        (σ m (κ m)) (hi m (κ m)) (y m (κ m)) q hq
+      rw [← hRdef m (κ m)] at hRoutput
       have hR2 : metricScalarAt ((K m).toHistory.event (i m (κ m))).outputMetric q <
           2 * R m (κ m) := by
-        have h := ObservedHistory.towerScale_eq_output_P6SB2 (K m).toHistory (i m (κ m))
-          (σ m (κ m)) (hi m (κ m)) (y m (κ m)) q hq
-        rw [← hRdef m (κ m)] at h
-        rw [← h]
-        linarith only [hRpos m (κ m)]
+        rw [← hRoutput]
+        exact (lt_add_of_pos_right _ (hRpos m (κ m))).trans_eq (two_mul _).symm
       have hcmp := ObservedHistory.eventually_centerScalar_lt_of_regularCrossing_P6SB2
         (K m).toHistory (i m (κ m)) hcr hR2
       have hR3 : R m (κ m) / 2 <
           metricScalarAt ((K m).toHistory.event (i m (κ m))).outputMetric q := by
-        have h := ObservedHistory.towerScale_eq_output_P6SB2 (K m).toHistory (i m (κ m))
-          (σ m (κ m)) (hi m (κ m)) (y m (κ m)) q hq
-        rw [← hRdef m (κ m)] at h
-        rw [← h]
-        linarith only [hRpos m (κ m)]
+        rw [← hRoutput]
+        exact half_lt_self (hRpos m (κ m))
       have hcmpL := eventually_centerScalar_gt_of_regularCrossing_P6DP4E2
         (K m).toHistory (i m (κ m)) hcr hR3
       have hslab : ∀ᶠ t' in 𝓝[<] (K m).time (i m (κ m)).succ,

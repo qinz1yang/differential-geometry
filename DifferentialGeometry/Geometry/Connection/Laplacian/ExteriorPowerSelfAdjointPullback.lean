@@ -83,7 +83,10 @@ theorem CovariantDerivative.exteriorPowerSelfAdjointLaplacian_eq (k : ℕ)
     letI := P.fiberBundle
     cov.exteriorPowerSelfAdjointLaplacian k hcov g A x =
       DifferentialGeometry.Geometry.Connection.rawBundleConnLap g
-        ((cov.exteriorPower k).selfAdjoint (hcov.exteriorPower k)) A x := rfl
+        ((cov.exteriorPower k).selfAdjoint (hcov.exteriorPower k)) A x :=
+  by
+    delta CovariantDerivative.exteriorPowerSelfAdjointLaplacian exteriorSelfAdjointConnection
+    rfl
 
 private def exteriorSelfAdjointHessian (k : ℕ)
     (cov : CovariantDerivative I F V) (hcov : cov.IsMetricCompatible)

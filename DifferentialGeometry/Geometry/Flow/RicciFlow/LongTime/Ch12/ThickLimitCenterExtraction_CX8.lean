@@ -107,14 +107,15 @@ theorem exists_center_defect_lt_of_survivors_CX8
     simpa using hvol _ (S.slices n).normalizedMetric (S.point n) hb hba
       (hseed n).1 (hseed n).2 (W n) (hW n) (hp n) r hr
       (by linarith only [hrb', hb]) x hx
-  obtain ⟨φ, hφ, Q, top, charts, hman, hT2, hsecond, gQ, V, q, Φ, G,
-      hV, hq, hsource, hbase, -, -, -, -, L, hLS, hmetricL, -, ρ, hρ, g, hgzero, hgsol, hconv⟩ :=
+  have hlimit :=
     exists_local_flow_limit_of_curvature_bound_and_volume_lower_bound X
       (fun n => flowOn_O7 (h n) θ hθ.le) hsol hconn
       (R := b) (r := r) (a := r) (κ := κ) (K := K)
       hr.le hr (by linarith only [hrb', hb]) hκ hK hrK (neg_neg_of_pos hθ)
       (fun _ hs => hs) (fun _ hs => hs) (fun _ => rfl) hcompact
       (Eventually.of_forall fun n s hs x _ => hcurv n s hs x) hvol'
+  obtain ⟨φ, hφ, Q, top, charts, hman, hT2, hsecond, gQ, V, q, Φ, G,
+      hV, hq, hsource, hbase, -, -, -, -, L, hLS, hmetricL, -, ρ, hρ, g, hgzero, hgsol, hconv⟩ := hlimit
   let : TopologicalSpace Q := top
   let : ChartedSpace ThreeSpace Q := charts
   let : IsManifold ThreeModel ∞ Q := hman

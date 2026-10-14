@@ -47,6 +47,151 @@ attribute [local instance] interiorCharted_BDRY1 interiorManifold_BDRY1
 
 namespace BoundaryGaf02ChainE
 
+private theorem contDiff_linear_sub_BG4 {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (ℓ : E →L[ℝ] ℝ) (y : E) :
+    ContDiff ℝ ∞ (fun z : E => ℓ (z - y)) :=
+  ℓ.contDiff.comp (contDiff_id.sub contDiff_const)
+
+private theorem interval_left_sign_BG4 {E : Type*} (arc : ℝ → E)
+    {ta tb δ u : ℝ} {z : E} (hta : 0 ≤ ta) (hab : ta < tb) (htb : tb ≤ 1)
+    (hinj : InjOn arc (Icc (0 : ℝ) 1)) (hδ₀ : δ ≤ tb - ta)
+    (hclass : z = arc ta ∨
+      (∃ t ∈ Icc (0 : ℝ) 1, 0 < |t - ta| ∧ |t - ta| < δ ∧ z = arc t ∧
+        ((t < ta ∧ u < 0) ∨ (ta < t ∧ 0 < u))) ∨
+      (z ∉ arc '' Icc (0 : ℝ) 1 ∧ ((ta = 0 ∧ u < 0) ∨ (ta = 1 ∧ 0 < u))))
+    (hzero : z = arc ta → u = 0) :
+    (-u < 0 ↔ z ∈ arc '' Ioo ta tb) ∧ (-u = 0 ↔ z = arc ta ∨ z = arc tb) := by
+  have hta1 : ta ∈ Icc (0 : ℝ) 1 := ⟨hta, hab.le.trans htb⟩
+  have htb1 : tb ∈ Icc (0 : ℝ) 1 := ⟨hta.trans hab.le, htb⟩
+  have hIcc : ∀ t ∈ Ioo ta tb, t ∈ Icc (0 : ℝ) 1 := fun t ht =>
+    ⟨hta.trans ht.1.le, ht.2.le.trans htb⟩
+  have hnegc : (-u) < 0 → z ∈ arc '' Ioo ta tb → z ≠ arc ta →
+      z ≠ arc tb → ((-u) < 0 ↔ z ∈ arc '' Ioo ta tb) ∧
+        ((-u) = 0 ↔ z = arc ta ∨ z = arc tb) := by
+    intro h1 h2 h3 h4
+    refine ⟨⟨fun _ => h2, fun _ => h1⟩, ⟨fun h => absurd h h1.ne, ?_⟩⟩
+    rintro (h | h)
+    · exact absurd h h3
+    · exact absurd h h4
+  have hposc : 0 < (-u) → z ∉ arc '' Ioo ta tb → z ≠ arc ta →
+      z ≠ arc tb → ((-u) < 0 ↔ z ∈ arc '' Ioo ta tb) ∧
+        ((-u) = 0 ↔ z = arc ta ∨ z = arc tb) := by
+    intro h1 h2 h3 h4
+    refine ⟨⟨fun h => absurd h h1.not_gt, fun h => absurd h h2⟩, ⟨fun h => absurd h h1.ne', ?_⟩⟩
+    rintro (h | h)
+    · exact absurd h h3
+    · exact absurd h h4
+  have hzeroc : (-u) = 0 → z ∉ arc '' Ioo ta tb →
+      (z = arc ta ∨ z = arc tb) → ((-u) < 0 ↔ z ∈ arc '' Ioo ta tb) ∧
+        ((-u) = 0 ↔ z = arc ta ∨ z = arc tb) := by
+    intro h1 h2 h3
+    exact ⟨⟨fun h => absurd h (by rw [h1]; exact lt_irrefl 0), fun h => absurd h h2⟩,
+      ⟨fun _ => h3, fun _ => h1⟩⟩
+  rcases hclass with h1 | ⟨t, ht, hpos, hlt, hzt, hside⟩ | ⟨hoff, hend⟩
+  · refine hzeroc (by rw [hzero h1, neg_zero]) ?_ (Or.inl h1)
+    rintro ⟨t', ht', htt⟩
+    have : t' = ta := hinj (hIcc t' ht') hta1 (htt.trans h1)
+    exact ht'.1.ne' this
+  · have hδ1 : |t - ta| < tb - ta := lt_of_lt_of_le hlt hδ₀
+    have hne_t : t ≠ ta := fun h => by
+      rw [h, sub_self, abs_zero] at hpos
+      exact lt_irrefl 0 hpos
+    have hz_ne_a : z ≠ arc ta := fun h => hne_t (hinj ht hta1 (hzt ▸ h))
+    rcases hside with ⟨htl, hℓ⟩ | ⟨htg, hℓ⟩
+    · refine hposc (neg_pos.mpr hℓ) ?_ hz_ne_a ?_
+      · rintro ⟨t', ht', htt⟩
+        have : t' = t := hinj (hIcc t' ht') ht (htt.trans hzt)
+        exact htl.not_gt (this ▸ ht'.1)
+      · intro h
+        have : t = tb := hinj ht htb1 (hzt ▸ h)
+        exact (htl.trans hab).ne this
+    · have htt : t < tb := (sub_lt_sub_iff_right ta).mp (abs_lt.mp hδ1).2
+      refine hnegc (neg_lt_zero.mpr hℓ)
+        ⟨t, ⟨htg, htt⟩, hzt.symm⟩ hz_ne_a ?_
+      intro h
+      have : t = tb := hinj ht htb1 (hzt ▸ h)
+      exact htt.ne this
+  · rcases hend with ⟨h0, hℓ⟩ | ⟨h1, -⟩
+    · refine hposc (neg_pos.mpr hℓ) ?_ ?_ ?_
+      · rintro ⟨t', ht', htt⟩
+        exact hoff ⟨t', hIcc t' ht', htt⟩
+      · intro h
+        exact hoff ⟨ta, hta1, h.symm⟩
+      · intro h
+        exact hoff ⟨tb, htb1, h.symm⟩
+    · exfalso
+      exact hab.not_ge (h1.symm ▸ htb)
+
+private theorem interval_right_sign_BG4 {E : Type*} (arc : ℝ → E)
+    {ta tb δ u : ℝ} {z : E} (hta : 0 ≤ ta) (hab : ta < tb) (htb : tb ≤ 1)
+    (hinj : InjOn arc (Icc (0 : ℝ) 1)) (hδ₀ : δ ≤ tb - ta)
+    (hclass : z = arc tb ∨
+      (∃ t ∈ Icc (0 : ℝ) 1, 0 < |t - tb| ∧ |t - tb| < δ ∧ z = arc t ∧
+        ((t < tb ∧ u < 0) ∨ (tb < t ∧ 0 < u))) ∨
+      (z ∉ arc '' Icc (0 : ℝ) 1 ∧ ((tb = 0 ∧ u < 0) ∨ (tb = 1 ∧ 0 < u))))
+    (hzero : z = arc tb → u = 0) :
+    (u < 0 ↔ z ∈ arc '' Ioo ta tb) ∧ (u = 0 ↔ z = arc ta ∨ z = arc tb) := by
+  have hta1 : ta ∈ Icc (0 : ℝ) 1 := ⟨hta, hab.le.trans htb⟩
+  have htb1 : tb ∈ Icc (0 : ℝ) 1 := ⟨hta.trans hab.le, htb⟩
+  have hIcc : ∀ t ∈ Ioo ta tb, t ∈ Icc (0 : ℝ) 1 := fun t ht =>
+    ⟨hta.trans ht.1.le, ht.2.le.trans htb⟩
+  have hnegc : u < 0 → z ∈ arc '' Ioo ta tb → z ≠ arc ta →
+      z ≠ arc tb → (u < 0 ↔ z ∈ arc '' Ioo ta tb) ∧
+        (u = 0 ↔ z = arc ta ∨ z = arc tb) := by
+    intro h1 h2 h3 h4
+    refine ⟨⟨fun _ => h2, fun _ => h1⟩, ⟨fun h => absurd h h1.ne, ?_⟩⟩
+    rintro (h | h)
+    · exact absurd h h3
+    · exact absurd h h4
+  have hposc : 0 < u → z ∉ arc '' Ioo ta tb → z ≠ arc ta →
+      z ≠ arc tb → (u < 0 ↔ z ∈ arc '' Ioo ta tb) ∧
+        (u = 0 ↔ z = arc ta ∨ z = arc tb) := by
+    intro h1 h2 h3 h4
+    refine ⟨⟨fun h => absurd h h1.not_gt, fun h => absurd h h2⟩, ⟨fun h => absurd h h1.ne', ?_⟩⟩
+    rintro (h | h)
+    · exact absurd h h3
+    · exact absurd h h4
+  have hzeroc : u = 0 → z ∉ arc '' Ioo ta tb →
+      (z = arc ta ∨ z = arc tb) → (u < 0 ↔ z ∈ arc '' Ioo ta tb) ∧
+        (u = 0 ↔ z = arc ta ∨ z = arc tb) := by
+    intro h1 h2 h3
+    exact ⟨⟨fun h => absurd h (by rw [h1]; exact lt_irrefl 0), fun h => absurd h h2⟩,
+      ⟨fun _ => h3, fun _ => h1⟩⟩
+  rcases hclass with h1 | ⟨t, ht, hpos, hlt, hzt, hside⟩ | ⟨hoff, hend⟩
+  · refine hzeroc (hzero h1) ?_ (Or.inr h1)
+    rintro ⟨t', ht', htt⟩
+    have : t' = tb := hinj (hIcc t' ht') htb1 (htt.trans h1)
+    exact ht'.2.ne this
+  · have hδ1 : |t - tb| < tb - ta := lt_of_lt_of_le hlt hδ₀
+    have hne_t : t ≠ tb := fun h => by
+      rw [h, sub_self, abs_zero] at hpos
+      exact lt_irrefl 0 hpos
+    have hz_ne_b : z ≠ arc tb := fun h => hne_t (hinj ht htb1 (hzt ▸ h))
+    rcases hside with ⟨htl, hℓ⟩ | ⟨htg, hℓ⟩
+    · have hta' : ta < t := (sub_lt_sub_iff_right tb).mp
+        (by simpa only [neg_sub] using (abs_lt.mp hδ1).1)
+      refine hnegc hℓ ⟨t, ⟨hta', htl⟩, hzt.symm⟩ ?_ hz_ne_b
+      intro h
+      have : t = ta := hinj ht hta1 (hzt ▸ h)
+      exact hta'.ne' this
+    · refine hposc hℓ ?_ ?_ hz_ne_b
+      · rintro ⟨t', ht', htt⟩
+        have : t' = t := hinj (hIcc t' ht') ht (htt.trans hzt)
+        exact htg.not_gt (this ▸ ht'.2)
+      · intro h
+        have : t = ta := hinj ht hta1 (hzt ▸ h)
+        exact (hab.trans htg).ne' this
+  · rcases hend with ⟨h0, -⟩ | ⟨h1, hℓ⟩
+    · exfalso
+      exact hab.not_ge (h0.symm ▸ hta)
+    · refine hposc hℓ ?_ ?_ ?_
+      · rintro ⟨t', ht', htt⟩
+        exact hoff ⟨t', hIcc t' ht', htt⟩
+      · intro h
+        exact hoff ⟨ta, hta1, h.symm⟩
+      · intro h
+        exact hoff ⟨tb, htb1, h.symm⟩
+
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
@@ -124,20 +269,21 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
         mfderiv W.model 𝓘(ℝ, ℝ) (fun q => a₀ (C.toChain.stageMap 2 q)) p ≠ 0) := by
   classical
   obtain ⟨G, hG, hBG, hGgood⟩ := C.exists_slim_good_nbhd_BG4 (Bs := Bs)
-  have hta1 : ta ∈ Icc (0 : ℝ) 1 := ⟨hta, by linarith⟩
-  have htb1 : tb ∈ Icc (0 : ℝ) 1 := ⟨by linarith, htb⟩
+  have hta1 : ta ∈ Icc (0 : ℝ) 1 := ⟨hta, hab.le.trans htb⟩
+  have htb1 : tb ∈ Icc (0 : ℝ) 1 := ⟨hta.trans hab.le, htb⟩
   obtain ⟨ℓa, Va, δa, hVa, hya, hδa, hδa₀, hisoa, hclsa, -, hrega⟩ :=
     C.slim_point_datum_BG4 WF Kc j hta1 (δ₀ := tb - ta) (sub_pos.mpr hab)
   obtain ⟨ℓb, Vb, δb, hVb, hyb, hδb, hδb₀, hisob, hclsb, -, hregb⟩ :=
     C.slim_point_datum_BG4 WF Kc j htb1 (δ₀ := tb - ta) (sub_pos.mpr hab)
   have hne : Kc.arc j ta ≠ Kc.arc j tb := fun h =>
     hab.ne (Kc.arc_injOn j hta1 htb1 h)
-  have hr : 0 < dist (Kc.arc j ta) (Kc.arc j tb) / 2 := by
-    have := dist_pos.mpr hne
-    linarith
-  set r : ℝ := dist (Kc.arc j ta) (Kc.arc j tb) / 2 with hrdef
-  set Va' := Va ∩ G ∩ Metric.ball (Kc.arc j ta) r with hVa'
-  set Vb' := Vb ∩ G ∩ Metric.ball (Kc.arc j tb) r with hVb'
+  have hr : 0 < dist (Kc.arc j ta) (Kc.arc j tb) / 2 := half_pos (dist_pos.mpr hne)
+  let r : ℝ := dist (Kc.arc j ta) (Kc.arc j tb) / 2
+  have hrdef : r = dist (Kc.arc j ta) (Kc.arc j tb) / 2 := rfl
+  let Va' := Va ∩ G ∩ Metric.ball (Kc.arc j ta) r
+  have hVa' : Va' = Va ∩ G ∩ Metric.ball (Kc.arc j ta) r := rfl
+  let Vb' := Vb ∩ G ∩ Metric.ball (Kc.arc j tb) r
+  have hVb' : Vb' = Vb ∩ G ∩ Metric.ball (Kc.arc j tb) r := rfl
   have hVa'o : IsOpen Va' := (hVa.inter hG).inter Metric.isOpen_ball
   have hVb'o : IsOpen Vb' := (hVb.inter hG).inter Metric.isOpen_ball
   have hya' : Kc.arc j ta ∈ Va' :=
@@ -148,122 +294,37 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
     refine Set.disjoint_left.mpr fun z hza hzb => ?_
     have h1 : dist z (Kc.arc j ta) < r := hza.2
     have h2 : dist z (Kc.arc j tb) < r := hzb.2
-    have := dist_triangle_left (Kc.arc j ta) (Kc.arc j tb) z
-    linarith
+    have hlt : dist (Kc.arc j ta) (Kc.arc j tb) < r + r :=
+      lt_of_le_of_lt (dist_triangle_left (Kc.arc j ta) (Kc.arc j tb) z) (add_lt_add h1 h2)
+    exact (lt_irrefl _) (by simpa only [hrdef, add_halves] using hlt)
   -- the function `a₀`
   let a₀ : BoundaryAmbient_BIF S.IntTag_BAUGA (Fin S.packet.cusp.count) → ℝ := fun z =>
     if z ∈ Va' then -(ℓa (z - Kc.arc j ta)) else if z ∈ Vb' then ℓb (z - Kc.arc j tb) else 0
   have ha₀a : ∀ z ∈ Va', a₀ z = -(ℓa (z - Kc.arc j ta)) := fun z hz => by
-    simp [a₀, hz]
+    exact if_pos hz
   have ha₀b : ∀ z ∈ Vb', a₀ z = ℓb (z - Kc.arc j tb) := fun z hz => by
     have hnz : z ∉ Va' := fun h => Set.disjoint_left.mp hdisj h hz
-    simp [a₀, hnz, hz]
+    simp only [a₀, if_neg hnz, if_pos hz]
   have hcda : ContDiffOn ℝ ∞ a₀ Va' :=
-    ((ℓa.contDiff.comp (contDiff_id.sub contDiff_const)).neg.contDiffOn).congr ha₀a
+    ((contDiff_linear_sub_BG4 ℓa (Kc.arc j ta)).neg.contDiffOn).congr ha₀a
   have hcdb : ContDiffOn ℝ ∞ a₀ Vb' :=
-    ((ℓb.contDiff.comp (contDiff_id.sub contDiff_const)).contDiffOn).congr ha₀b
+    ((contDiff_linear_sub_BG4 ℓb (Kc.arc j tb)).contDiffOn).congr ha₀b
   have hcd : ContDiffOn ℝ ∞ a₀ (Va' ∪ Vb') := hcda.union_of_isOpen hcdb hVa'o hVb'o
   have hIcc : ∀ t ∈ Ioo ta tb, t ∈ Icc (0 : ℝ) 1 := fun t ht =>
-    ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    ⟨hta.trans ht.1.le, ht.2.le.trans htb⟩
   have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff_BAUGD 2).continuous
   refine ⟨a₀, Va' ∪ Vb', hVa'o.union hVb'o, Or.inl hya', Or.inr hyb', ?_, hcd, ?_, ?_⟩
   · intro q hq
     exact hGgood q (by rcases hq with h | h <;> exact h.1.2)
   · -- the sign of `a₀` on the points of `B₃` near the two ends
-    have hnegc : ∀ z, a₀ z < 0 → z ∈ Kc.arc j '' Ioo ta tb → z ≠ Kc.arc j ta →
-        z ≠ Kc.arc j tb → (a₀ z < 0 ↔ z ∈ Kc.arc j '' Ioo ta tb) ∧
-          (a₀ z = 0 ↔ z = Kc.arc j ta ∨ z = Kc.arc j tb) := by
-      intro z h1 h2 h3 h4
-      refine ⟨⟨fun _ => h2, fun _ => h1⟩, ⟨fun h => absurd h h1.ne, ?_⟩⟩
-      rintro (h | h)
-      · exact absurd h h3
-      · exact absurd h h4
-    have hposc : ∀ z, 0 < a₀ z → z ∉ Kc.arc j '' Ioo ta tb → z ≠ Kc.arc j ta →
-        z ≠ Kc.arc j tb → (a₀ z < 0 ↔ z ∈ Kc.arc j '' Ioo ta tb) ∧
-          (a₀ z = 0 ↔ z = Kc.arc j ta ∨ z = Kc.arc j tb) := by
-      intro z h1 h2 h3 h4
-      refine ⟨⟨fun h => absurd h h1.not_gt, fun h => absurd h h2⟩, ⟨fun h => absurd h h1.ne', ?_⟩⟩
-      rintro (h | h)
-      · exact absurd h h3
-      · exact absurd h h4
-    have hzeroc : ∀ z, a₀ z = 0 → z ∉ Kc.arc j '' Ioo ta tb →
-        (z = Kc.arc j ta ∨ z = Kc.arc j tb) → (a₀ z < 0 ↔ z ∈ Kc.arc j '' Ioo ta tb) ∧
-          (a₀ z = 0 ↔ z = Kc.arc j ta ∨ z = Kc.arc j tb) := by
-      intro z h1 h2 h3
-      exact ⟨⟨fun h => absurd h (by rw [h1]; exact lt_irrefl 0), fun h => absurd h h2⟩,
-        ⟨fun _ => h3, fun _ => h1⟩⟩
     rintro z ⟨hzB, hzΩ⟩
     rcases hzΩ with hza | hzb
-    · have hzVa : z ∈ Va := hza.1.1
-      have hza0 : a₀ z = -(ℓa (z - Kc.arc j ta)) := ha₀a z hza
-      rcases hclsa z ⟨hzB, hzVa⟩ with h1 | ⟨t, ht, hpos, hlt, hzt, hside⟩ | ⟨hoff, hend⟩
-      · refine hzeroc z (by rw [hza0, h1]; simp) ?_ (Or.inl h1)
-        rintro ⟨t', ht', htt⟩
-        have : t' = ta := Kc.arc_injOn j (hIcc t' ht') hta1 (htt.trans h1)
-        linarith [ht'.1]
-      · have hδ1 : |t - ta| < tb - ta := lt_of_lt_of_le hlt hδa₀
-        have hne_t : t ≠ ta := fun h => by
-          rw [h, sub_self, abs_zero] at hpos
-          exact lt_irrefl 0 hpos
-        have hz_ne_a : z ≠ Kc.arc j ta := fun h => hne_t (Kc.arc_injOn j ht hta1 (hzt ▸ h))
-        rcases hside with ⟨htl, hℓ⟩ | ⟨htg, hℓ⟩
-        · refine hposc z (by rw [hza0]; linarith) ?_ hz_ne_a ?_
-          · rintro ⟨t', ht', htt⟩
-            have : t' = t := Kc.arc_injOn j (hIcc t' ht') ht (htt.trans hzt)
-            linarith [ht'.1]
-          · intro h
-            have : t = tb := Kc.arc_injOn j ht htb1 (hzt ▸ h)
-            linarith
-        · have htt : t < tb := by linarith [(abs_lt.mp hδ1).2]
-          refine hnegc z (by rw [hza0]; linarith) ⟨t, ⟨htg, htt⟩, hzt.symm⟩ hz_ne_a ?_
-          intro h
-          have : t = tb := Kc.arc_injOn j ht htb1 (hzt ▸ h)
-          linarith
-      · rcases hend with ⟨h0, hℓ⟩ | ⟨h1, -⟩
-        · refine hposc z (by rw [hza0]; linarith) ?_ ?_ ?_
-          · rintro ⟨t', ht', htt⟩
-            exact hoff ⟨t', hIcc t' ht', htt⟩
-          · intro h
-            exact hoff ⟨ta, hta1, h.symm⟩
-          · intro h
-            exact hoff ⟨tb, htb1, h.symm⟩
-        · exfalso
-          linarith
-    · have hzVb : z ∈ Vb := hzb.1.1
-      have hzb0 : a₀ z = ℓb (z - Kc.arc j tb) := ha₀b z hzb
-      rcases hclsb z ⟨hzB, hzVb⟩ with h1 | ⟨t, ht, hpos, hlt, hzt, hside⟩ | ⟨hoff, hend⟩
-      · refine hzeroc z (by rw [hzb0, h1]; simp) ?_ (Or.inr h1)
-        rintro ⟨t', ht', htt⟩
-        have : t' = tb := Kc.arc_injOn j (hIcc t' ht') htb1 (htt.trans h1)
-        linarith [ht'.2]
-      · have hδ1 : |t - tb| < tb - ta := lt_of_lt_of_le hlt hδb₀
-        have hne_t : t ≠ tb := fun h => by
-          rw [h, sub_self, abs_zero] at hpos
-          exact lt_irrefl 0 hpos
-        have hz_ne_b : z ≠ Kc.arc j tb := fun h => hne_t (Kc.arc_injOn j ht htb1 (hzt ▸ h))
-        rcases hside with ⟨htl, hℓ⟩ | ⟨htg, hℓ⟩
-        · have hta' : ta < t := by linarith [(abs_lt.mp hδ1).1]
-          refine hnegc z (by rw [hzb0]; exact hℓ) ⟨t, ⟨hta', htl⟩, hzt.symm⟩ ?_ hz_ne_b
-          intro h
-          have : t = ta := Kc.arc_injOn j ht hta1 (hzt ▸ h)
-          linarith
-        · refine hposc z (by rw [hzb0]; exact hℓ) ?_ ?_ hz_ne_b
-          · rintro ⟨t', ht', htt⟩
-            have : t' = t := Kc.arc_injOn j (hIcc t' ht') ht (htt.trans hzt)
-            linarith [ht'.2]
-          · intro h
-            have : t = ta := Kc.arc_injOn j ht hta1 (hzt ▸ h)
-            linarith
-      · rcases hend with ⟨h0, -⟩ | ⟨h1, hℓ⟩
-        · exfalso
-          linarith
-        · refine hposc z (by rw [hzb0]; exact hℓ) ?_ ?_ ?_
-          · rintro ⟨t', ht', htt⟩
-            exact hoff ⟨t', hIcc t' ht', htt⟩
-          · intro h
-            exact hoff ⟨ta, hta1, h.symm⟩
-          · intro h
-            exact hoff ⟨tb, htb1, h.symm⟩
+    · rw [ha₀a z hza]
+      exact interval_left_sign_BG4 (Kc.arc j) hta hab htb (Kc.arc_injOn j) hδa₀
+        (hclsa z ⟨hzB, hza.1.1⟩) (fun h => by rw [h, sub_self, map_zero])
+    · rw [ha₀b z hzb]
+      exact interval_right_sign_BG4 (Kc.arc j) hta hab htb (Kc.arc_injOn j) hδb₀
+        (hclsb z ⟨hzB, hzb.1.1⟩) (fun h => by rw [h, sub_self, map_zero])
   · intro p hpX hpe
     rcases hpe with hpa | hpb
     · have hmem : p ∈ C.toChain.stageMap 2 ⁻¹' Va' := by
@@ -275,11 +336,11 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
         rw [ha₀a _ hq, neg_one_mul]
       have hsm : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
           fun q => (-1 : ℝ) * ℓa (C.toChain.stageMap 2 q - Kc.arc j ta) :=
-        (contDiff_const.mul (ℓa.contDiff.comp (contDiff_id.sub contDiff_const))).comp_contMDiff
+        (contDiff_const.mul (contDiff_linear_sub_BG4 ℓa (Kc.arc j ta))).comp_contMDiff
           (C.stageMap_contMDiff_BAUGD 2)
       refine ⟨(hsm p).congr_of_eventuallyEq heq, ?_⟩
       rw [heq.mfderiv_eq]
-      exact hrega p hpX hpa (-1) (by norm_num)
+      exact hrega p hpX hpa (-1) (neg_ne_zero.mpr one_ne_zero)
     · have hmem : p ∈ C.toChain.stageMap 2 ⁻¹' Vb' := by
         rw [mem_preimage, hpb]
         exact hyb'
@@ -289,7 +350,7 @@ theorem slim_interval_data_BG4 {Bs : BoundaryGaf02BasesV2 C.toChain}
         rw [ha₀b _ hq, one_mul]
       have hsm : ContMDiff W.model 𝓘(ℝ, ℝ) ∞
           fun q => (1 : ℝ) * ℓb (C.toChain.stageMap 2 q - Kc.arc j tb) :=
-        (contDiff_const.mul (ℓb.contDiff.comp (contDiff_id.sub contDiff_const))).comp_contMDiff
+        (contDiff_const.mul (contDiff_linear_sub_BG4 ℓb (Kc.arc j tb))).comp_contMDiff
           (C.stageMap_contMDiff_BAUGD 2)
       refine ⟨(hsm p).congr_of_eventuallyEq heq, ?_⟩
       rw [heq.mfderiv_eq]

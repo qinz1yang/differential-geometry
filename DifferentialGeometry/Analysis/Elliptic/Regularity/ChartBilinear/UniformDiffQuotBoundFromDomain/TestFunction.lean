@@ -195,6 +195,42 @@ private lemma nirenberg_product_rule_square_bound
             (DifferentialGeometry.Analysis.Sobolev.diffQuot
               (d := Module.finrank ℝ E) k h g x)^2 := by ring
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma nirenberg_memLp_diffQuot
+    {u : EuclN → ℝ} (hu : MemLp u 2 (volume : Measure EuclN))
+    (k : Fin (Module.finrank ℝ E)) (h : ℝ) (hh : h ≠ 0) :
+    MemLp (DifferentialGeometry.Analysis.Sobolev.diffQuot
+      (d := Module.finrank ℝ E) k h u) 2 (volume : Measure EuclN) := by
+  have h_translate := DifferentialGeometry.Analysis.Sobolev.memLp_translate
+    (d := Module.finrank ℝ E) k h hu
+  have h_eq : DifferentialGeometry.Analysis.Sobolev.diffQuot
+      (d := Module.finrank ℝ E) k h u =
+      fun x : EuclN => h⁻¹ *
+        DifferentialGeometry.Analysis.Sobolev.translate
+          (d := Module.finrank ℝ E) k h u x + (-h⁻¹) * u x := by
+    funext x
+    rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
+      (d := Module.finrank ℝ E) k hh]
+    change (u (x + h • EuclideanSpace.single k 1) - u x) / h =
+      h⁻¹ * u (x + h • EuclideanSpace.single k 1) + (-h⁻¹) * u x
+    rw [div_eq_mul_inv]
+    ring
+  rw [h_eq]
+  exact (h_translate.const_mul h⁻¹).add (hu.const_mul (-h⁻¹))
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
+private lemma nirenberg_memLp_mul_bounded
+    {a u : EuclN → ℝ} {C : ℝ} (hC : 0 ≤ C)
+    (ha : Continuous a) (ha_bound : ∀ x, |a x| ≤ C)
+    (hu : MemLp u 2 (volume : Measure EuclN)) :
+    MemLp (fun x => a x * u x) 2 (volume : Measure EuclN) := by
+  refine MemLp.mono (hu.const_mul C)
+    (ha.aestronglyMeasurable.mul hu.aestronglyMeasurable) ?_
+  refine Filter.Eventually.of_forall ?_
+  intro x
+  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg hC]
+  exact mul_le_mul_of_nonneg_right (ha_bound x) (abs_nonneg _)
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem integral_sq_nirenbergTestFunction_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -454,9 +490,10 @@ theorem integral_sq_nirenbergTestFunction_le
   have hη_sq_nn : ∀ x, 0 ≤ (η x)^2 := fun x => sq_nonneg _
   have hη_sq_le_one : ∀ x, (η x)^2 ≤ 1 := fun x => by
     have h := hη_pt x
-    nlinarith [h.1, h.2]
-  have h_abs_eta_le_one : ∀ x, |η x| ≤ 1 := fun x =>
-    abs_le.mpr ⟨by linarith [hη_nn x], hη_le_one x⟩
+    simpa only [pow_two, one_mul] using mul_le_mul h.2 h.2 h.1 zero_le_one
+  have h_abs_eta_le_one : ∀ x, |η x| ≤ 1 := fun x => by
+    rw [abs_of_nonneg (hη_nn x)]
+    exact hη_le_one x
   have hη_sq_support : HasCompactSupport (fun y : EuclN => (η y)^2) := by
     have heq : (fun y : EuclN => (η y)^2) = (fun y : EuclN => η y * η y) := by
       funext y; ring
@@ -475,117 +512,23 @@ theorem integral_sq_nirenbergTestFunction_le
         apply hx; rw [hη_sq_zero, zero_mul]
       exact hη_x_ne
     exact (closure_mono h_support_subset)
-  have h_translate_u_g_l2 :
-      MemLp
-        (DifferentialGeometry.Analysis.Sobolev.translate
-          (d := Module.finrank ℝ E) k h u_g) 2 (volume : Measure EuclN) :=
-    DifferentialGeometry.Analysis.Sobolev.memLp_translate
-      (d := Module.finrank ℝ E) k h hu_g_l2
   have h_diffQuot_u_g_l2 :
       MemLp
         (DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h u_g) 2 (volume : Measure EuclN) := by
-    have h_eq :
-        DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h u_g =
-        fun x : EuclN =>
-          h⁻¹ * (DifferentialGeometry.Analysis.Sobolev.translate
-              (d := Module.finrank ℝ E) k h u_g x) + (-h⁻¹) * u_g x := by
-      funext x
-      rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
-        (d := Module.finrank ℝ E) k hh]
-      change (u_g (x + h • EuclideanSpace.single k 1) - u_g x) / h =
-        h⁻¹ * u_g (x + h • EuclideanSpace.single k 1) + (-h⁻¹) * u_g x
-      field_simp; ring
-    rw [h_eq]
-    have h1 : MemLp
-        (fun x : EuclN => h⁻¹ *
-          DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h u_g x) 2 (volume : Measure EuclN) := by
-      have h_eq_smul : (fun x : EuclN => h⁻¹ *
-          DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h u_g x) =
-          h⁻¹ • (DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h u_g) := by
-        funext x; rw [Pi.smul_apply, smul_eq_mul]
-      rw [h_eq_smul]
-      exact h_translate_u_g_l2.const_smul h⁻¹
-    have h2 : MemLp (fun x : EuclN => (-h⁻¹) * u_g x) 2
-        (volume : Measure EuclN) := by
-      have h_eq_smul : (fun x : EuclN => (-h⁻¹) * u_g x) = (-h⁻¹) • u_g := by
-        funext x; rw [Pi.smul_apply, smul_eq_mul]
-      rw [h_eq_smul]
-      exact hu_g_l2.const_smul (-h⁻¹)
-    exact h1.add h2
-  have h_translate_G_l2 :
-      MemLp
-        (DifferentialGeometry.Analysis.Sobolev.translate
-          (d := Module.finrank ℝ E) k h (G k)) 2 (volume : Measure EuclN) :=
-    DifferentialGeometry.Analysis.Sobolev.memLp_translate
-      (d := Module.finrank ℝ E) k h (hG_l2 k)
+          (d := Module.finrank ℝ E) k h u_g) 2 (volume : Measure EuclN) :=
+    nirenberg_memLp_diffQuot hu_g_l2 k h hh
   have h_diffQuot_G_l2 :
       MemLp
         (DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h (G k)) 2 (volume : Measure EuclN) := by
-    have h_eq :
-        DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h (G k) =
-        fun x : EuclN =>
-          h⁻¹ * (DifferentialGeometry.Analysis.Sobolev.translate
-              (d := Module.finrank ℝ E) k h (G k) x) + (-h⁻¹) * (G k) x := by
-      funext x
-      rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
-        (d := Module.finrank ℝ E) k hh]
-      change ((G k) (x + h • EuclideanSpace.single k 1) - (G k) x) / h =
-        h⁻¹ * (G k) (x + h • EuclideanSpace.single k 1) + (-h⁻¹) * (G k) x
-      field_simp; ring
-    rw [h_eq]
-    have h1 : MemLp
-        (fun x : EuclN => h⁻¹ *
-          DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h (G k) x) 2
-        (volume : Measure EuclN) := by
-      have h_eq_smul : (fun x : EuclN => h⁻¹ *
-          DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h (G k) x) =
-          h⁻¹ • (DifferentialGeometry.Analysis.Sobolev.translate
-            (d := Module.finrank ℝ E) k h (G k)) := by
-        funext x; rw [Pi.smul_apply, smul_eq_mul]
-      rw [h_eq_smul]
-      exact h_translate_G_l2.const_smul h⁻¹
-    have h2 : MemLp (fun x : EuclN => (-h⁻¹) * (G k) x) 2
-        (volume : Measure EuclN) := by
-      have h_eq_smul : (fun x : EuclN => (-h⁻¹) * (G k) x) = (-h⁻¹) • (G k) := by
-        funext x; rw [Pi.smul_apply, smul_eq_mul]
-      rw [h_eq_smul]
-      exact (hG_l2 k).const_smul (-h⁻¹)
-    exact h1.add h2
-  have hF_l2 : MemLp F 2 (volume : Measure EuclN) := by
-    have h_aesm_F : AEStronglyMeasurable F (volume : Measure EuclN) := by
-      have h_eta_sq_aesm :
-          AEStronglyMeasurable (fun y : EuclN => (η y)^2)
-            (volume : Measure EuclN) := hη_sq_cont.aestronglyMeasurable
-      have h_diffQuot_aesm :
-          AEStronglyMeasurable
-            (DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h u_g) (volume : Measure EuclN) :=
-        h_diffQuot_u_g_l2.aestronglyMeasurable
-      exact h_eta_sq_aesm.mul h_diffQuot_aesm
-    have h_pt_le : ∀ᵐ x ∂(volume : Measure EuclN),
-        ‖F x‖ ≤ ‖DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h u_g x‖ := by
-      refine Filter.Eventually.of_forall ?_
-      intro x
-      change ‖(η x)^2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h u_g x‖ ≤ _
-      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul,
-        abs_of_nonneg (hη_sq_nn x)]
-      have h_le1 : (η x)^2 ≤ 1 := hη_sq_le_one x
-      nlinarith [abs_nonneg
-        (DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h u_g x), hη_sq_nn x]
-    exact MemLp.mono h_diffQuot_u_g_l2 h_aesm_F h_pt_le
+          (d := Module.finrank ℝ E) k h (G k)) 2 (volume : Measure EuclN) :=
+    nirenberg_memLp_diffQuot (hG_l2 k) k h hh
+  have h_eta_sq_abs_le_one : ∀ x : EuclN, |(η x)^2| ≤ 1 := by
+    intro x
+    rw [abs_of_nonneg (hη_sq_nn x)]
+    exact hη_sq_le_one x
+  have hF_l2 : MemLp F 2 (volume : Measure EuclN) :=
+    nirenberg_memLp_mul_bounded (by norm_num) hη_sq_cont
+      h_eta_sq_abs_le_one h_diffQuot_u_g_l2
   have h_eta_sq_fderiv_cont :
       Continuous (fun y : EuclN =>
         (fderiv ℝ (fun z => (η z)^2) y) (EuclideanSpace.single k 1)) := by
@@ -621,60 +564,12 @@ theorem integral_sq_nirenbergTestFunction_le
     have h_2 : |(2 : ℝ)| = 2 := by norm_num
     rw [h_2]
     have h_step1 : 2 * |η y| ≤ 2 := by linarith
-    have h_step2 : 0 ≤ |(fderiv ℝ η y) (EuclideanSpace.single k 1)| :=
-      abs_nonneg _
-    nlinarith [mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (abs_nonneg (η y))]
-  have hG_F_l2 : MemLp G_F 2 (volume : Measure EuclN) := by
-    have h_T1_l2 : MemLp (fun y : EuclN => (η y)^2 *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h (G k) y) 2 (volume : Measure EuclN) := by
-      have h_aesm : AEStronglyMeasurable (fun y : EuclN => (η y)^2 *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (G k) y)
-          (volume : Measure EuclN) :=
-        hη_sq_cont.aestronglyMeasurable.mul
-          h_diffQuot_G_l2.aestronglyMeasurable
-      have h_pt_le : ∀ᵐ x ∂(volume : Measure EuclN),
-          ‖(η x)^2 *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h (G k) x‖ ≤
-            ‖DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h (G k) x‖ := by
-        refine Filter.Eventually.of_forall ?_
-        intro x
-        rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul,
-          abs_of_nonneg (hη_sq_nn x)]
-        have h_le1 : (η x)^2 ≤ 1 := hη_sq_le_one x
-        nlinarith [abs_nonneg
-          (DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h (G k) x), hη_sq_nn x]
-      exact MemLp.mono h_diffQuot_G_l2 h_aesm h_pt_le
-    have h_T2_l2 : MemLp (fun y : EuclN =>
-        ((fderiv ℝ (fun z => (η z)^2) y) (EuclideanSpace.single k 1)) *
-        DifferentialGeometry.Analysis.Sobolev.diffQuot
-          (d := Module.finrank ℝ E) k h u_g y) 2 (volume : Measure EuclN) := by
-      have h_aesm : AEStronglyMeasurable (fun y : EuclN =>
-          ((fderiv ℝ (fun z => (η z)^2) y) (EuclideanSpace.single k 1)) *
-          DifferentialGeometry.Analysis.Sobolev.diffQuot
-            (d := Module.finrank ℝ E) k h u_g y)
-          (volume : Measure EuclN) :=
-        h_eta_sq_fderiv_cont.aestronglyMeasurable.mul
-          h_diffQuot_u_g_l2.aestronglyMeasurable
-      have h_pt_le : ∀ᵐ x ∂(volume : Measure EuclN),
-          ‖((fderiv ℝ (fun z => (η z)^2) x) (EuclideanSpace.single k 1)) *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h u_g x‖ ≤
-            ‖(2 * N) *
-              DifferentialGeometry.Analysis.Sobolev.diffQuot
-                (d := Module.finrank ℝ E) k h u_g x‖ := by
-        refine Filter.Eventually.of_forall ?_
-        intro x
-        rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul]
-        have h_2N_nn : 0 ≤ 2 * N := by linarith
-        rw [abs_of_nonneg h_2N_nn]
-        exact mul_le_mul_of_nonneg_right (h_eta_sq_fderiv_bound x) (abs_nonneg _)
-      exact MemLp.mono (h_diffQuot_u_g_l2.const_mul (2 * N)) h_aesm h_pt_le
-    exact h_T1_l2.add h_T2_l2
+    exact mul_le_mul h_step1 h_eta_partial_abs (abs_nonneg _) (by norm_num)
+  have hG_F_l2 : MemLp G_F 2 (volume : Measure EuclN) :=
+    (nirenberg_memLp_mul_bounded (by norm_num) hη_sq_cont
+      h_eta_sq_abs_le_one h_diffQuot_G_l2).add
+      (nirenberg_memLp_mul_bounded (mul_nonneg (by norm_num) hN)
+        h_eta_sq_fderiv_cont h_eta_sq_fderiv_bound h_diffQuot_u_g_l2)
   set Ω''_fk : Set EuclN := Metric.thickening (R₀ + 1) (tsupport η) with hΩ''_fk_def
   have hΩ''_fk_open : IsOpen Ω''_fk := Metric.isOpen_thickening
   have hΩ''_fk_meas : MeasurableSet Ω''_fk := hΩ''_fk_open.measurableSet

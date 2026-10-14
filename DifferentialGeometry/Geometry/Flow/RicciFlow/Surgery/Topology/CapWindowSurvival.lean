@@ -53,6 +53,57 @@ private theorem terminal_chart_metric
     (hΞ.contMDiff.mdifferentiableAt (by simp))]
   rfl
 
+private theorem terminal_ricci_lower_bound_of_pull_metric
+    {D q : ℝ} {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+    [IsManifold ThreeModel ∞ N] [T2Space N]
+    (hq : 0 < q) (g : SmoothRiemannianMetric ThreeModel N)
+    (g₀ : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
+    (Φ : standardCapWindow D → N) (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ)
+    (tip : standardCapWindow D)
+    (hpull : g₀ = localPullMetric (scaleMetric q hq g) Φ hΦ)
+    (htipRic : ∀ w : TangentSpace ThreeModel tip,
+      (1 / 2 : ℝ) * g₀.inner tip w w ≤ ricciTensor g₀ tip w w) :
+    ∀ v : TangentSpace ThreeModel (Φ tip),
+      (1 / 2 : ℝ) * q * g.inner (Φ tip) v v ≤ ricciTensor g (Φ tip) v v := by
+  intro v
+  obtain ⟨w, hw⟩ := (hΦ.mfderivToContinuousLinearEquiv (by simp) tip).surjective v
+  have hd : mfderiv ThreeModel ThreeModel Φ tip w = v := hw
+  have hh := htipRic w
+  rw [hpull, localPullMetric_inner, ricciTensor_localPull] at hh
+  change (1 / 2 : ℝ) * (scaleMetric q hq g).inner (Φ tip)
+    (mfderiv ThreeModel ThreeModel Φ tip w) (mfderiv ThreeModel ThreeModel Φ tip w) ≤
+    ricciTensor (scaleMetric q hq g) (Φ tip)
+      (mfderiv ThreeModel ThreeModel Φ tip w) (mfderiv ThreeModel ThreeModel Φ tip w) at hh
+  rw [hd, ricciTensor_scaleMetric, scaleMetric_inner] at hh
+  simpa only [mul_assoc] using hh
+
+private theorem scalar_upper_bound_of_pull_metric_curvature
+    {D : ℝ} {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+    [IsManifold ThreeModel ∞ N] [T2Space N]
+    (g₀ : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
+    (g : SmoothRiemannianMetric ThreeModel N)
+    (Φ : standardCapWindow D → N) (hΦ : IsLocalDiffeomorph ThreeModel ThreeModel ∞ Φ)
+    (hΦinj : Injective Φ)
+    (hmet : ∀ x (v w : TangentSpace ThreeModel x),
+      g₀.inner x v w = g.inner (Φ x) (mfderiv ThreeModel ThreeModel Φ x v)
+        (mfderiv ThreeModel ThreeModel Φ x w))
+    (K : ℝ) (hRm : ∀ x, normSq0S g₀ x 4 (metricRm04At g₀ x) ≤ K) :
+    ∀ y ∈ range Φ, metricScalarAt g y ≤ 9 * Real.sqrt K + 1 := by
+  rintro _ ⟨x, rfl⟩
+  have hscal := scalar_abs_le_rm g₀ x
+  have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
+    change Module.finrank ℝ ThreeSpace = 3
+    simp [ThreeSpace]
+  rw [hdim] at hscal
+  have hnorm : Real.sqrt (normSq0S g₀ x 4 (metricRm04At g₀ x)) ≤ Real.sqrt K :=
+    Real.sqrt_le_sqrt (hRm x)
+  have heq := (curvature_of_injective_local_isometry g₀ g Φ hΦ hΦinj hmet x).1
+  rw [← heq]
+  norm_num only [Nat.cast_ofNat, show (3 : ℝ)^2=9 by norm_num] at hscal
+  exact ((le_abs_self (metricScalarAt g₀ x)).trans
+    (hscal.trans (mul_le_mul_of_nonneg_left hnorm (by norm_num)))).trans
+    (le_add_of_nonneg_right (by norm_num))
+
 theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
     (C₀ : ℝ) (C : ℝ≥0) (hC₀ : 0 < C₀) :
     ∃ η ε₀ : ℝ, 0 < η ∧ 0 < ε₀ ∧ ε₀ ≤ 1 / 2 ∧
@@ -101,7 +152,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
   have hη : 0 < η := lt_min hηtip (lt_min hηdist (by positivity))
   refine ⟨η, ε₀, hη, hε₀, hεhalf, ?_⟩
   intro D hD65
-  have hD : 0 < D := by linarith
+  have hD : 0 < D := by linarith only [hD65]
   obtain ⟨δ₀, hδ₀, hprotect⟩ := exists_cutoff_protection_tolerance_of_ricci_lower_bound
     hCs (by positivity : 0 ≤ 4 * (D + 1)) (by norm_num : (0 : ℝ) < 1 / 2)
   refine ⟨δ₀, hδ₀, ?_⟩
@@ -114,7 +165,13 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
     have hm := (le_div_iff₀ hden).mp (show q * (H.time last - H.time first) ≤
       1 / (8 * (C : ℝ) * C₀ + 1) from by simpa only [one_div] using hh)
     have ht0 := H.time_strictMono.monotone hle
-    nlinarith [mul_nonneg hq.le (sub_nonneg.mpr ht0)]
+    calc
+      8 * C * (H.time last - H.time first) * (C₀ * q) =
+          (q * (H.time last - H.time first)) * (8 * (C : ℝ) * C₀) := by ring
+      _ ≤ (q * (H.time last - H.time first)) * (8 * (C : ℝ) * C₀ + 1) :=
+        mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by norm_num))
+          (mul_nonneg hq.le (sub_nonneg.mpr ht0))
+      _ ≤ 1 := hm
   have hsurvive : range J ⊆ range (H.backwardSurvivorMap first last hle first le_rfl hle) := by
     by_contra hnot
     obtain ⟨i, hf, hl, _, Ξ, hΞs, hbirth, xbad, hbad⟩ :=
@@ -131,10 +188,16 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
     have hθdist : θ ≤ ηdist := hθη.trans ((min_le_right _ _).trans (min_le_left _ _))
     have hθ1 : θ ≤ 1 := hθcap.trans hηtip1
     have htime2 : 2 * C * C₀ * θ ≤ 1 := by
-      have ht0 := H.time_strictMono.monotone hl
-      dsimp only [θ]
-      nlinarith [mul_nonneg hq.le (sub_nonneg.mpr (H.time_strictMono.monotone hle)),
-        mul_nonneg C.coe_nonneg hC₀.le]
+      have hθle : θ ≤ q * (H.time last - H.time first) :=
+        mul_le_mul_of_nonneg_left
+          (sub_le_sub_right (H.time_strictMono.monotone hl) _) hq.le
+      have hc : 0 ≤ (C : ℝ) * C₀ := mul_nonneg C.coe_nonneg hC₀.le
+      have hlarge := mul_le_mul_of_nonneg_left hθle hc
+      have hnonneg := mul_nonneg hc hθ.le
+      have hsmall : 2 * C * C₀ * θ ≤
+          8 * C * (H.time last - H.time first) * (C₀ * q) := by
+        nlinarith only [hlarge, hnonneg]
+      exact hsmall.trans htime8
     obtain ⟨G, hslabs, hlast, L, hL, hLzero, hmetric, hgram, hRm⟩ :=
       exists_normalized_backwardSurvivor_chart_solution_curvature_bound Ξ hΞ J hbirth
         hq₀ hq hq₀Q w.windowMetric hzero haq
@@ -151,7 +214,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
       (H.backwardSurvivorTerminalFaceMap_injective first i hf).comp hΞs.isEmbedding.injective
     let h := scaleMetric q hq (H.event i).terminal.metric
     have hmet := terminal_chart_metric H first i hf hq Ξ hΞ G hlast L hmetric
-    let tip : standardCapWindow D := ⟨0, by change ‖(0 : ThreeSpace)‖ < D + 1; simpa using (by linarith : (0 : ℝ) < D + 1)⟩
+    let tip : standardCapWindow D := ⟨0, by change ‖(0 : ThreeSpace)‖ < D + 1; simpa using (by linarith only [hD65] : (0 : ℝ) < D + 1)⟩
     have htipRic := htip w hD65 hm hζ _ θ hθ hθ1 (fun _ ht => ht) (fun _ ht => ht)
       L hL hLzero hgram (fun t ht x _ => hcurv t ht x) θ
       ⟨hθ.le, le_min hθcap le_rfl⟩ tip rfl
@@ -161,18 +224,9 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
       exact (hmet x v w).trans (localPullMetric_inner h Φ hΦ x v w).symm
     have hRic : ∀ v : TangentSpace ThreeModel (Φ tip),
         (1 / 2 : ℝ) * q * (H.event i).terminal.metric.inner (Φ tip) v v ≤
-          ricciTensor (H.event i).terminal.metric (Φ tip) v v := by
-      intro v
-      obtain ⟨w, hw⟩ := (hΦ.mfderivToContinuousLinearEquiv (by simp) tip).surjective v
-      have hd : mfderiv ThreeModel ThreeModel Φ tip w = v := hw
-      have hh := htipRic w
-      rw [hpull, localPullMetric_inner, ricciTensor_localPull] at hh
-      change (1 / 2 : ℝ) * (scaleMetric q hq (H.event i).terminal.metric).inner (Φ tip)
-        (mfderiv ThreeModel ThreeModel Φ tip w) (mfderiv ThreeModel ThreeModel Φ tip w) ≤
-        ricciTensor (scaleMetric q hq (H.event i).terminal.metric) (Φ tip)
-          (mfderiv ThreeModel ThreeModel Φ tip w) (mfderiv ThreeModel ThreeModel Φ tip w) at hh
-      rw [hd, ricciTensor_scaleMetric, scaleMetric_inner] at hh
-      simpa only [mul_assoc] using hh
+          ricciTensor (H.event i).terminal.metric (Φ tip) v v :=
+      terminal_ricci_lower_bound_of_pull_metric hq (H.event i).terminal.metric
+        (L.base.metric θ) Φ hΦ tip hpull htipRic
     have hconnected : IsPreconnected (range Φ) := by
       let : PreconnectedSpace (standardCapWindow D) := by
         apply isPreconnected_iff_preconnectedSpace.mp
@@ -180,20 +234,9 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
         simpa only [Metric.ball, dist_zero_right] using
           (convex_ball (0 : ThreeSpace) (D+1)).isPreconnected
       exact isPreconnected_range hΦ.contMDiff.continuous
-    have hscalarouter : ∀ y ∈ range Φ, metricScalarAt h y ≤ Cs := by
-      rintro _ ⟨x, rfl⟩
-      have hscal := scalar_abs_le_rm (L.base.metric θ) x
-      have hdim : Module.finrank ℝ (TangentSpace ThreeModel x) = 3 := by
-        change Module.finrank ℝ ThreeSpace = 3
-        simp [ThreeSpace]
-      rw [hdim] at hscal
-      have hnorm : Real.sqrt (normSq0S (L.base.metric θ) x 4 (metricRm04At (L.base.metric θ) x)) ≤
-          Real.sqrt K := Real.sqrt_le_sqrt (hRm θ ⟨hθ.le, le_rfl⟩ x)
-      have heq := (curvature_of_injective_local_isometry (L.base.metric θ) h Φ hΦ hΦinj hmet x).1
-      rw [← heq]
-      dsimp only [Cs]
-      norm_num only [Nat.cast_ofNat, show (3 : ℝ)^2=9 by norm_num] at hscal
-      nlinarith [le_abs_self (metricScalarAt (L.base.metric θ) x)]
+    have hscalarouter : ∀ y ∈ range Φ, metricScalarAt h y ≤ Cs :=
+      scalar_upper_bound_of_pull_metric_curvature (L.base.metric θ) h Φ hΦ hΦinj hmet K
+        (hRm θ ⟨hθ.le, le_rfl⟩)
     have hdiam : ∀ x ∈ range Φ, ∀ y ∈ range Φ,
         riemannianEDistOf h x y ≤ ENNReal.ofReal (4 * (D+1)) := by
       rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
@@ -204,7 +247,7 @@ theorem exists_uniform_cap_window_survival_time_of_radius_lower_bound
       have hx : ‖x.val‖ < D+1 := x.property
       have hy : ‖y.val‖ < D+1 := y.property
       simp only [Real.sqrt_one, ENNReal.ofReal_one, one_mul] at hmapdist
-      exact hmapdist.trans (hlocaldist.trans (ENNReal.ofReal_le_ofReal (by linarith)))
+      exact hmapdist.trans (hlocaldist.trans (ENNReal.ofReal_le_ofReal (by linarith only [hx, hy])))
     have hcross := H.exists_regularCrossing_of_backwardSurvivor_initial_eq first last hle J i hf hl
       Ξ hbirth z endpoint Atrace hanchor
     have hscalarraw : ∀ y ∈ range Φ, metricScalarAt (H.event i).terminal.metric y ≤ Cs * q := by

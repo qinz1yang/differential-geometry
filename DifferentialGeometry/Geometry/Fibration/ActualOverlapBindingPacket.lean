@@ -398,19 +398,37 @@ theorem fc23_items12_circle_RFC
         400 * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ∧
         ∃ z : X, dist x z = 400 * ρ i ∧ dist z y = dist x y - 400 * ρ i ∧
           z ∈ ball i (410 * ρ i) ∧ ScaledGeodesicReaches_RFC g hmetric x w₀ z) := by
-  have hΔ1 : 1 ≤ Δ := by linarith only [hΔ]
+  have hΔ1 : 1 ≤ Δ := le_trans (by norm_num) hΔ
   have hγ := circle_quality_nonneg_KA4 P hi
   have h1 := tcp01_row P hΛ hΔ1 hμ hτ hLΛ hLmax he hT hγ hi
-  have hpacket := fc07_input_packet P hΛ hΔ1 hμ hτ hLΛ hLmax he hT i
-  refine ⟨h1, fun j hj hmeet x hx => ?_, fun j hj hmeet x hx => ?_, fun j hj hmeet x hx => ?_⟩
-  · have hC := hpacket.2.1 j hj hmeet
+  refine ⟨h1, ?_⟩
+  have hCratio : ∀ j ∈ P.circle.centres,
+      (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
+      ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) :=
+    fun j hj hmeet => (h1.2.1 j hj hmeet).1
+  have hEratio : ∀ j ∈ P.edge.centres,
+      (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
+      ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) :=
+    fun j hj hmeet => (h1.2.2.2.1 j hj hmeet).1
+  have hSratio : ∀ j ∈ P.slim.centres,
+      (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
+      ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100) :=
+    fun j hj hmeet => (h1.2.2.1 j hj hmeet).1
+  clear h1 hγ
+  obtain ⟨-, hcircle, hslim, hedge, -, -⟩ :=
+    fc07_input_packet P hΛ hΔ1 hμ hτ hLΛ hLmax he hT i
+  refine ⟨?_, ?_, ?_⟩
+  · intro j hj hmeet x hx
+    have hC := hcircle j hj hmeet
     refine ⟨hC.2.2.2.1 (hC.2.2.1 hx), fun ξ hξ => ?_⟩
-    exact fc23_circle_tests_RFC P hi (h1.2.1 j hj hmeet).1
+    exact fc23_circle_tests_RFC P hi (hCratio j hj hmeet)
       (by linarith only [hC.2.1]) hx hβ2 ξ hξ
-  · have hE := hpacket.2.2.2.1 j hj hmeet
-    exact fc23_edge_tests_RFC P hj (h1.2.2.2.1 j hj hmeet).1 hx (hE.2.2.1 hx) hΔ hb
-  · have hS := hpacket.2.2.1 j hj hmeet
-    exact fc23_slim_tests_RFC P hj (h1.2.2.1 j hj hmeet).1 hx (hS.2.2.2.1 hx)
+  · intro j hj hmeet x hx
+    have hE := hedge j hj hmeet
+    exact fc23_edge_tests_RFC P hj (hEratio j hj hmeet) hx (hE.2.2.1 hx) hΔ hb
+  · intro j hj hmeet x hx
+    have hS := hslim j hj hmeet
+    exact fc23_slim_tests_RFC P hj (hSratio j hj hmeet) hx (hS.2.2.2.1 hx)
       hΔ1 hσs hσs12 hβ1
 
 /-- **Consumer: FC22's length data from FC23 item 2** (edge charts): at every circle centre, every

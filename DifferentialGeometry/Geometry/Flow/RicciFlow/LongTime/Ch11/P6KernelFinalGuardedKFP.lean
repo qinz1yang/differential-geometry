@@ -664,11 +664,10 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_KFP :
       ((htl n).trans (htK n)) le_rfl)
     (s := fun n => (K n).horizon) (y := yG) (fun n => (K n).prefixAt_time_last _)
     (fun n => (K n).final_initial ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
-  have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
-      ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
+  have hscal := fun n =>
     (scalar_eq_final_P6JAH (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
       (ys n) (y n) (hysK n)).symm.trans (hscalE n)
-  obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
+  have hgood := (hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
     (fun m => y (ψ m)) (fun m => R (ψ m)) (fun m => hR (ψ m)) (fun m => hscal (ψ m))
     (hRlim.comp hψ.tendsto_atTop) (fun A T hA hT => hallK T hT A hA) hr₀ hw
     (hψ.tendsto_atTop.eventually hseed) hκ (fun m => ρnc (ψ m)) (hradii.comp hψ.tendsto_atTop)
@@ -676,15 +675,15 @@ theorem false_of_selection_finalSlab_lateHI_prefix_full_exp_KFP :
     (fun D T hD hT => hψ.tendsto_atTop.eventually (hpinchK D T hD hT)) (fun m => hqs (ψ m))
     (fun m => hqd (ψ m))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos (show (0 : ℝ) < 2 from zero_lt_two) hD)
       exact Filter.eventually_map.mp (hwitC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
     (fun D T hD hT => by
-      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (by positivity)
+      obtain ⟨Kc, hKc, hev⟩ := hallK T hT (2 * D) (mul_pos (show (0 : ℝ) < 2 from zero_lt_two) hD)
       exact Filter.eventually_map.mp
-        (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))
+        (hderivKC ψ hψ D T Kc hD hT hKc (Filter.eventually_map.mpr hev)))).2
   -- 4. AD-good
   exact false_of_not_good_of_eventually_good_P6L hC1 hC2 hCt (fun m => (K (ψ m)).toHistory)
-    (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) ⟨ψ', hψ', hev⟩
+    (fun m => σ (ψ m)) (fun m => y (ψ m)) (fun m => hsel (ψ m)) hgood
 
 /-- **`false_of_selection_finalSlab_lateHI_prefix_full_dec_P6KF` 的 guarded records-X
 孪生（O-CH11-KFPROD，`_KFP`）**：陈述逐字，只改三行——记录阈值 `T₀X ≤ aE` 换迟窗形 `∀ B, ∀ᶠ n, T₀X n ≤ t_n −

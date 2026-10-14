@@ -174,8 +174,8 @@ theorem isCompact_edgePiece_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   obtain ⟨-, -, -, hR⟩ := bcf02_constants_spec_BCF2K hΔ
-  have hΔ0 : 0 < Δ := by linarith
-  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by nlinarith
+  have hΔ0 : 0 < Δ := by linarith only [hΔ]
+  have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by linarith only [hLΛ]
   have heta : ∀ j (hj : j ∈ S.family.edgeB.centres) (p : W.pieceInterior ⊤),
       S.edgeEta_BIF j p = S.family.edgeB.coord_BAUGA j p := by
     intro j hj p
@@ -216,7 +216,8 @@ theorem isCompact_edgePiece_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
       x ∈ (Subtype.val ⁻¹' Kc.edgePiece : Set (W.pieceInterior ⊤)) := by
     rintro x hxM hxV i hi ⟨hxi, hηi, hti⟩
     have hri := S.rho_pos i
-    have hxi' : dist x i < 100 * Δ * S.rho i := by nlinarith
+    have hxi' : dist x i < 100 * Δ * S.rho i :=
+      hxi.trans_lt (mul_lt_mul_of_pos_right (by linarith only [hΔ0]) hri)
     have h35 : ENNReal.ofReal 35 ≤ distanceToBoundary W g x := Kc.M₂_subset_D35_BCF hxM
     have hS := Kc.slim_exclusion_of_mem_M₂_BCF hΔ0.le hσs x hxM
     have hZ := Kc.zero_exclusion_of_mem_M₂_BCF Z x hxM
@@ -225,9 +226,9 @@ theorem isCompact_edgePiece_BCF (Z : BoundaryActualZeroDomains_BIFc C Bs)
       hμΔ oM S.family i hi x hxi' hηi hti h35 hZ hS
     refine ⟨hxM, Bs.edge_entry x j hj (mem_ball.mp hxj) ?_ ?_ hxV⟩
     · rw [heta j hj]
-      linarith
+      linarith only [hηj, hΔ0]
     · rw [hht]
-      linarith
+      linarith only [hti, hΔ0]
   obtain ⟨-, hcl⟩ := isClosed_of_finite_cover_BCF2K S.family.edgeB.finite_centres hM hV
     (fun i hi => S.family.toLocalPacketsOnB.isClosed_edgeOriginalDomain_BCF2K hi _ _) hbase hre
   have hK := isCompact_le_distanceToBoundary_BDRY1 W g (by norm_num : (0 : ℝ) < 35)

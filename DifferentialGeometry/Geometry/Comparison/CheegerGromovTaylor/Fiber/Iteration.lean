@@ -1772,10 +1772,9 @@ theorem intrinsicIter_injective_of_nonzero_frameLift
       have hnonexp :
           dist ((T^[i]) z₀) ((T^[i]) ((T^[k.val]) z₀)) ≤
             dist z₀ ((T^[k.val]) z₀) := by
-        simpa only [T] using
-          (loopIter_nonexp (I := I) g hEnorm p hR h4aR
-            hL ha hfit hloc hK hsmall hRm c hc hcLen i
-            hxCore hyCore)
+        exact loopIter_nonexp (I := I) g hEnorm p hR h4aR
+          hL ha hfit hloc hK hsmall hRm c hc hcLen i
+          hxCore hyCore
       change
         dist ((T^[i + 0]) z₀) ((T^[i + k.val]) z₀) ≤
           (k.val : Real) * L
@@ -1806,21 +1805,27 @@ theorem intrinsicIter_injective_of_nonzero_frameLift
         exact_mod_cast hnAdd
       have hnMul :
           (n : Real) * L + (i : Real) * L = (j : Real) * L := by
-        nlinarith
+        rw [← add_mul, hnAddReal]
       have htri :
           dist z₀ q ≤ dist z₀ (points 0) + dist (points 0) q :=
         dist_triangle _ _ _
       rw [hzeroDist q] at htri
-      linarith
+      apply (add_lt_add_iff_left (dist z₀ (points 0))).mp
+      calc
+        dist z₀ (points 0) + (n : Real) * L ≤
+            (i : Real) * L + (n : Real) * L :=
+          add_le_add hiDist le_rfl
+        _ = (j : Real) * L := (add_comm _ _).trans hnMul
+        _ < ‖(q : E)‖ := (hjMul.trans_lt hNLa).trans haq
+        _ ≤ dist z₀ (points 0) + dist (points 0) q := htri
     let e : Equiv.Perm (Fin n) := Equiv.addRight (1 : Fin n)
     have hnot :
         ¬ ∀ k : Fin n,
           loopTransport (I := I) g hEnorm p hL ha hfit hloc
             c hc hcLen (points k) (hptsCore k) = points (e k) := by
-      simpa only using
-        (intrinsicCycle_not_fin (I := I) g hEnorm p hR h4aR
-          hL hLpos ha hfit hloc hK hsmall hRm c hc hcLen A hA
-          points hptsCore hgraded hfar e)
+      exact intrinsicCycle_not_fin (I := I) g hEnorm p hR h4aR
+        hL hLpos ha hfit hloc hK hsmall hRm c hc hcLen A hA
+        points hptsCore hgraded hfar e
     apply hnot
     intro k
     rw [← loopTransportExt_eq (I := I) g hEnorm p hL ha hfit hloc

@@ -961,6 +961,171 @@ private theorem prodMatch_intervalCutoff (T : ℝ) (hT : 0 < T) (Φ : ℝ × E �
   exact iteratedFDerivWithin_prod_match hV hΦ.contDiffOn hĥsmooth htjet n hz
 
 
+private theorem interval_ftaylorSeries_contDiffOn
+    (T : ℝ) (hT : 0 < T) {V : Set E} (hVopen : IsOpen V)
+    (gext Lext Mext Rext : ℝ × E → F)
+    (pL pM pR : ℝ × E → FormalMultilinearSeries ℝ (ℝ × E) F)
+    (hTL : HasFTaylorSeriesUpToOn ∞ Lext pL (Set.Iic (0:ℝ) ×ˢ V))
+    (hTM : HasFTaylorSeriesUpToOn ∞ Mext pM (Set.Icc (0:ℝ) T ×ˢ V))
+    (hTR : HasFTaylorSeriesUpToOn ∞ Rext pR (Set.Ici T ×ˢ V))
+    (hLM : ∀ (n : ℕ) (z : E), z ∈ V → pL (0, z) n = pM (0, z) n)
+    (hMR : ∀ (n : ℕ) (z : E), z ∈ V → pM (T, z) n = pR (T, z) n)
+    (hEqL : Set.EqOn gext Lext (Set.Iic (0:ℝ) ×ˢ V))
+    (hEqM : Set.EqOn gext Mext (Set.Icc (0:ℝ) T ×ˢ V))
+    (hEqR : Set.EqOn gext Rext (Set.Ici T ×ˢ V)) :
+    ContDiffOn ℝ ∞ gext (Set.univ ×ˢ V) := by
+  classical
+  set p : ℝ × E → FormalMultilinearSeries ℝ (ℝ × E) F :=
+    fun q => if q.1 < 0 then pL q else if q.1 ≤ T then pM q else pR q with hp_def
+  have hEqpL : ∀ m : ℕ, Set.EqOn (fun q => p q m) (fun q => pL q m) (Set.Iic (0:ℝ) ×ˢ V) := by
+    intro m q hq
+    rcases lt_or_ge q.1 0 with hq0 | hq0
+    · simp only [hp_def, ite_eq_left hq0]
+    · have hq0' : q.1 = 0 := le_antisymm (Set.mem_Iic.mp hq.1) hq0
+      obtain ⟨t, z⟩ := q
+      simp only at hq0'
+      subst hq0'
+      simp only [hp_def, lt_irrefl, ite_false, le_of_lt hT, ite_true]
+      exact (hLM m z hq.2).symm
+  have hEqpM : ∀ m : ℕ, Set.EqOn (fun q => p q m) (fun q => pM q m) (Set.Icc (0:ℝ) T ×ˢ V) := by
+    intro m q hq
+    have ht := Set.mem_Icc.mp hq.1
+    simp only [hp_def, ite_eq_right (not_lt.mpr ht.1), ite_eq_left ht.2]
+  have hEqpR : ∀ m : ℕ, Set.EqOn (fun q => p q m) (fun q => pR q m) (Set.Ici T ×ˢ V) := by
+    intro m q hq
+    rcases eq_or_lt_of_le (Set.mem_Ici.mp hq.1) with hqT | hqT
+    · have hq1 : q.1 = T := hqT.symm
+      simp only [hp_def, hq1, ite_eq_right (not_lt.mpr (le_of_lt hT)), ite_eq_left (le_refl T)]
+      have : q = (T, q.2) := by rw [← hq1]
+      rw [this]; exact hMR m q.2 hq.2
+    · simp only [hp_def, ite_eq_right (not_lt.mpr (le_of_lt (lt_trans hT hqT))), ite_eq_right
+      (not_le.mpr hqT)]
+  have hzero : ∀ q ∈ Set.univ ×ˢ V, (p q 0).curry0 = gext q := by
+    rintro ⟨t, z⟩ ⟨_, hz⟩
+    rcases lt_trichotomy t 0 with ht | ht | ht
+    · have hmem : (t, z) ∈ Set.Iic (0:ℝ) ×ˢ V := ⟨Set.mem_Iic.mpr (le_of_lt ht), hz⟩
+      rw [hp_def]; simp only [ite_eq_left ht]
+      rw [hTL.zero_eq (t, z) hmem, hEqL hmem]
+    · subst ht
+      have hmem : ((0:ℝ), z) ∈ Set.Icc (0:ℝ) T ×ˢ V :=
+        ⟨Set.mem_Icc.mpr ⟨le_refl 0, le_of_lt hT⟩, hz⟩
+      rw [hp_def]; simp only [lt_irrefl, ite_false, le_of_lt hT, ite_true]
+      rw [hTM.zero_eq (0, z) hmem, hEqM hmem]
+    · rcases le_or_gt t T with htT | htT
+      · have hmem : (t, z) ∈ Set.Icc (0:ℝ) T ×ˢ V :=
+          ⟨Set.mem_Icc.mpr ⟨le_of_lt ht, htT⟩, hz⟩
+        rw [hp_def]; simp only [ite_eq_right (not_lt.mpr (le_of_lt ht)), ite_eq_left htT]
+        rw [hTM.zero_eq (t, z) hmem, hEqM hmem]
+      · have hmem : (t, z) ∈ Set.Ici T ×ˢ V := ⟨Set.mem_Ici.mpr (le_of_lt htT), hz⟩
+        rw [hp_def]
+        simp only [ite_eq_right (not_lt.mpr (le_of_lt (lt_trans hT htT))), ite_eq_right (not_le.mpr htT)]
+        rw [hTR.zero_eq (t, z) hmem, hEqR hmem]
+  have hm_lt : ∀ m : ℕ, (m : WithTop ℕ∞) < ∞ := fun m => by
+    exact_mod_cast (Nat.cast_lt.mpr m.lt_succ_self).trans_le le_top
+  have hderiv : ∀ (m : ℕ), ∀ q ∈ Set.univ ×ˢ V,
+      HasFDerivWithinAt (fun y => p y m) (p q m.succ).curryLeft (Set.univ ×ˢ V) q := by
+    intro m q hq
+    obtain ⟨t, z⟩ := q
+    have hz : z ∈ V := hq.2
+    rcases lt_trichotomy t 0 with ht | ht | ht
+    · have hmem : (t, z) ∈ Set.Iic (0:ℝ) ×ˢ V := ⟨Set.mem_Iic.mpr (le_of_lt ht), hz⟩
+      have hdL : HasFDerivWithinAt (fun y => pL y m) (pL (t, z) m.succ).curryLeft
+          (Set.Iic (0:ℝ) ×ˢ V) (t, z) := hTL.fderivWithin m (hm_lt m) (t, z) hmem
+      have hnhds : Set.Iio (0:ℝ) ×ˢ V ∈ nhds (t, z) :=
+        prod_mem_nhds (Iio_mem_nhds ht) (hVopen.mem_nhds hz)
+      have hsub : Set.Iio (0:ℝ) ×ˢ V ⊆ Set.Iic (0:ℝ) ×ˢ V :=
+        Set.prod_mono_left Iio_subset_Iic_self
+      have hfd : HasFDerivAt (fun y => p y m) (pL (t, z) m.succ).curryLeft (t, z) :=
+        ((hdL.mono hsub).hasFDerivAt hnhds).congr_of_eventuallyEq
+          (Filter.eventuallyEq_of_mem hnhds (fun y hy => hEqpL m (hsub hy)))
+      rw [hp_def]; simp only [ite_eq_left ht]
+      exact hfd.hasFDerivWithinAt
+    · subst ht
+      have hu : Set.Iio T ×ˢ V ∈ nhds ((0:ℝ), z) :=
+        prod_mem_nhds (Iio_mem_nhds hT) (hVopen.mem_nhds hz)
+      have hmemL : ((0:ℝ), z) ∈ Set.Iic (0:ℝ) ×ˢ V := ⟨Set.self_mem_Iic, hz⟩
+      have hmemM : ((0:ℝ), z) ∈ Set.Icc (0:ℝ) T ×ˢ V :=
+        ⟨Set.mem_Icc.mpr ⟨le_refl 0, le_of_lt hT⟩, hz⟩
+      have hdL0 : HasFDerivWithinAt (fun y => p y m) (pL (0, z) m.succ).curryLeft
+          (Set.Iic (0:ℝ) ×ˢ V) (0, z) :=
+        (hTL.fderivWithin m (hm_lt m) (0, z) hmemL).congr (hEqpL m) (hEqpL m hmemL)
+      have hdM0 : HasFDerivWithinAt (fun y => p y m) (pL (0, z) m.succ).curryLeft
+          (Set.Icc (0:ℝ) T ×ˢ V) (0, z) := by
+        have hval : (pM (0, z) m.succ).curryLeft = (pL (0, z) m.succ).curryLeft := by
+          rw [hLM m.succ z hz]
+        rw [← hval]
+        exact (hTM.fderivWithin m (hm_lt m) (0, z) hmemM).congr (hEqpM m) (hEqpM m hmemM)
+      have hunion := hdL0.union hdM0
+      rw [← Set.union_prod, Set.Iic_union_Icc_eq_Iic (le_of_lt hT)] at hunion
+      have hmono : HasFDerivWithinAt (fun y => p y m) (pL (0, z) m.succ).curryLeft
+          (Set.Iio T ×ˢ V) (0, z) :=
+        hunion.mono (Set.prod_mono_left Iio_subset_Iic_self)
+      have hinter : (Set.univ ×ˢ V) ∩ (Set.Iio T ×ˢ V) = Set.Iio T ×ˢ V := by
+        rw [Set.prod_inter_prod, Set.univ_inter, Set.inter_self]
+      have hmono' : HasFDerivWithinAt (fun y => p y m) (pL (0, z) m.succ).curryLeft
+          ((Set.univ ×ˢ V) ∩ (Set.Iio T ×ˢ V)) (0, z) := by rw [hinter]; exact hmono
+      have hres := (hasFDerivWithinAt_inter hu).mp hmono'
+      rw [hLM m.succ z hz] at hres
+      rw [hp_def]; simp only [lt_irrefl, ite_false, le_of_lt hT, ite_true]
+      exact hres
+    · rcases lt_trichotomy t T with htT | htT | htT
+      · have hmem : (t, z) ∈ Set.Icc (0:ℝ) T ×ˢ V :=
+          ⟨Set.mem_Icc.mpr ⟨le_of_lt ht, le_of_lt htT⟩, hz⟩
+        have hdM : HasFDerivWithinAt (fun y => pM y m) (pM (t, z) m.succ).curryLeft
+            (Set.Icc (0:ℝ) T ×ˢ V) (t, z) := hTM.fderivWithin m (hm_lt m) (t, z) hmem
+        have hnhds : Set.Ioo (0:ℝ) T ×ˢ V ∈ nhds (t, z) :=
+          prod_mem_nhds (Ioo_mem_nhds ht htT) (hVopen.mem_nhds hz)
+        have hsub : Set.Ioo (0:ℝ) T ×ˢ V ⊆ Set.Icc (0:ℝ) T ×ˢ V :=
+          Set.prod_mono_left Ioo_subset_Icc_self
+        have hfd : HasFDerivAt (fun y => p y m) (pM (t, z) m.succ).curryLeft (t, z) :=
+          ((hdM.mono hsub).hasFDerivAt hnhds).congr_of_eventuallyEq
+            (Filter.eventuallyEq_of_mem hnhds (fun y hy => hEqpM m (hsub hy)))
+        rw [hp_def]; simp only [ite_eq_right (not_lt.mpr (le_of_lt ht)), ite_eq_left (le_of_lt htT)]
+        exact hfd.hasFDerivWithinAt
+      · subst htT
+        have hu : Set.Ioi (0:ℝ) ×ˢ V ∈ nhds (t, z) :=
+          prod_mem_nhds (Ioi_mem_nhds hT) (hVopen.mem_nhds hz)
+        have hmemM : (t, z) ∈ Set.Icc (0:ℝ) t ×ˢ V :=
+          ⟨Set.mem_Icc.mpr ⟨le_of_lt hT, le_refl t⟩, hz⟩
+        have hmemR : (t, z) ∈ Set.Ici t ×ˢ V := ⟨Set.self_mem_Ici, hz⟩
+        have hdM0 : HasFDerivWithinAt (fun y => p y m) (pM (t, z) m.succ).curryLeft
+            (Set.Icc (0:ℝ) t ×ˢ V) (t, z) :=
+          (hTM.fderivWithin m (hm_lt m) (t, z) hmemM).congr (hEqpM m) (hEqpM m hmemM)
+        have hdR0 : HasFDerivWithinAt (fun y => p y m) (pM (t, z) m.succ).curryLeft
+            (Set.Ici t ×ˢ V) (t, z) := by
+          have hval : (pR (t, z) m.succ).curryLeft = (pM (t, z) m.succ).curryLeft := by
+            rw [hMR m.succ z hz]
+          rw [← hval]
+          exact (hTR.fderivWithin m (hm_lt m) (t, z) hmemR).congr (hEqpR m) (hEqpR m hmemR)
+        have hunion := hdM0.union hdR0
+        rw [← Set.union_prod, Set.Icc_union_Ici_eq_Ici (le_of_lt hT)] at hunion
+        have hmono : HasFDerivWithinAt (fun y => p y m) (pM (t, z) m.succ).curryLeft
+            (Set.Ioi (0:ℝ) ×ˢ V) (t, z) :=
+          hunion.mono (Set.prod_mono_left Ioi_subset_Ici_self)
+        rw [hp_def]; simp only [ite_eq_right (not_lt.mpr (le_of_lt hT)), ite_eq_left (le_refl t)]
+        have hinter : (Set.univ ×ˢ V) ∩ (Set.Ioi (0:ℝ) ×ˢ V) = Set.Ioi (0:ℝ) ×ˢ V := by
+          rw [Set.prod_inter_prod, Set.univ_inter, Set.inter_self]
+        have hmono' : HasFDerivWithinAt (fun y => p y m) (pM (t, z) m.succ).curryLeft
+            ((Set.univ ×ˢ V) ∩ (Set.Ioi (0:ℝ) ×ˢ V)) (t, z) := by rw [hinter]; exact hmono
+        have hres := (hasFDerivWithinAt_inter hu).mp hmono'
+        simpa only [hp_def, ite_eq_right (not_lt.mpr (le_of_lt hT)), ite_eq_left (le_refl t)] using hres
+      · have hmem : (t, z) ∈ Set.Ici T ×ˢ V := ⟨Set.mem_Ici.mpr (le_of_lt htT), hz⟩
+        have hdR : HasFDerivWithinAt (fun y => pR y m) (pR (t, z) m.succ).curryLeft
+            (Set.Ici T ×ˢ V) (t, z) := hTR.fderivWithin m (hm_lt m) (t, z) hmem
+        have hnhds : Set.Ioi T ×ˢ V ∈ nhds (t, z) :=
+          prod_mem_nhds (Ioi_mem_nhds htT) (hVopen.mem_nhds hz)
+        have hsub : Set.Ioi T ×ˢ V ⊆ Set.Ici T ×ˢ V :=
+          Set.prod_mono_left Ioi_subset_Ici_self
+        have hfd : HasFDerivAt (fun y => p y m) (pR (t, z) m.succ).curryLeft (t, z) :=
+          ((hdR.mono hsub).hasFDerivAt hnhds).congr_of_eventuallyEq
+            (Filter.eventuallyEq_of_mem hnhds (fun y hy => hEqpR m (hsub hy)))
+        rw [hp_def]
+        simp only [ite_eq_right (not_lt.mpr (le_of_lt (lt_trans hT htT))), ite_eq_right (not_le.mpr htT)]
+        exact hfd.hasFDerivWithinAt
+  have hTaylor : HasFTaylorSeriesUpToOn ∞ (gext) p (Set.univ ×ˢ V) :=
+    (hasFTaylorSeriesUpToOn_top_iff' (le_refl _)).mpr ⟨hzero, hderiv⟩
+  exact hTaylor.contDiffOn
+
 theorem borel_interval_extend_param [FiniteDimensional ℝ E] [CompleteSpace F]
     (g : ℝ → E → F) (T : ℝ) (hT : 0 < T) (K : Set E)
     (z₀ : E) (hz₀ : z₀ ∈ interior K)
@@ -1066,15 +1231,8 @@ theorem borel_interval_extend_param [FiniteDimensional ℝ E] [CompleteSpace F]
       (hsupp : ∀ n, HasCompactSupport (a n)) (w : E),
       (∑' n, paramTerm a ha hsupp n (0, w)) = a 0 w := by
     intro a ha hsupp w
-    have hterm0 : ∀ n, paramTerm a ha hsupp n (0, w) = (if n = 0 then (1:ℝ) else 0) • a n w := by
-      intro n
-      have hp1 : (((0:ℝ), w) : ℝ × E).1 = 0 := rfl
-      rw [paramTerm, hp1, mul_zero]
-      rcases Nat.eq_zero_or_pos n with hn | hn
-      · subst hn; rw [ite_eq_left rfl, hbump0]; simp
-      · rw [ite_eq_right (by omega : ¬ n = 0), borelBumpMono, zero_pow (by omega : n ≠ 0)]; simp
-    rw [tsum_congr hterm0, tsum_eq_single 0 (fun n hn => by rw [ite_eq_right hn, zero_smul]),
-      ite_eq_left rfl, one_smul]
+    simpa only [iteratedDeriv_zero] using
+      paramSeries_slice_iteratedDeriv_zero a ha hsupp 0 w
   have hLext0 : ∀ z ∈ V, Lext (0, z) = g 0 z := by
     intro z hz
     rw [hLext_def]
@@ -1179,8 +1337,6 @@ theorem borel_interval_extend_param [FiniteDimensional ℝ E] [CompleteSpace F]
         hcompeq
       simp only at hcancel
       rwa [hroundtrip, hroundtrip] at hcancel
-    set p : ℝ × E → FormalMultilinearSeries ℝ (ℝ × E) F :=
-      fun q => if q.1 < 0 then pL q else if q.1 ≤ T then pM q else pR q with hp_def
     have hEqL : Set.EqOn (Function.uncurry gext) Lext (Set.Iic (0:ℝ) ×ˢ V) := by
       rintro ⟨t, z⟩ ⟨ht, hz⟩
       simp only [Set.mem_Iic] at ht
@@ -1203,154 +1359,9 @@ theorem borel_interval_extend_param [FiniteDimensional ℝ E] [CompleteSpace F]
         exact (hRextT z hz).symm
       · simp only [Function.uncurry, hgext_def, ite_eq_right (not_lt.mpr (le_of_lt (lt_trans hT htT))),
           ite_eq_right (not_le.mpr htT)]
-    have hEqpL : ∀ m : ℕ, Set.EqOn (fun q => p q m) (fun q => pL q m) (Set.Iic (0:ℝ) ×ˢ V) := by
-      intro m q hq
-      rcases lt_or_ge q.1 0 with hq0 | hq0
-      · simp only [hp_def, ite_eq_left hq0]
-      · have hq0' : q.1 = 0 := le_antisymm (Set.mem_Iic.mp hq.1) hq0
-        obtain ⟨t, z⟩ := q
-        simp only at hq0'
-        subst hq0'
-        simp only [hp_def, lt_irrefl, ite_false, le_of_lt hT, ite_true]
-        exact (hLM m z hq.2).symm
-    have hEqpM : ∀ m : ℕ, Set.EqOn (fun q => p q m) (fun q => pM q m) (Set.Icc (0:ℝ) T ×ˢ V) := by
-      intro m q hq
-      have ht := Set.mem_Icc.mp hq.1
-      simp only [hp_def, ite_eq_right (not_lt.mpr ht.1), ite_eq_left ht.2]
-    have hEqpR : ∀ m : ℕ, Set.EqOn (fun q => p q m) (fun q => pR q m) (Set.Ici T ×ˢ V) := by
-      intro m q hq
-      rcases eq_or_lt_of_le (Set.mem_Ici.mp hq.1) with hqT | hqT
-      · have hq1 : q.1 = T := hqT.symm
-        simp only [hp_def, hq1, ite_eq_right (not_lt.mpr (le_of_lt hT)), ite_eq_left (le_refl T)]
-        have : q = (T, q.2) := by rw [← hq1]
-        rw [this]; exact hMR m q.2 hq.2
-      · simp only [hp_def, ite_eq_right (not_lt.mpr (le_of_lt (lt_trans hT hqT))), ite_eq_right
-        (not_le.mpr hqT)]
-    have hzero : ∀ q ∈ Set.univ ×ˢ V, (p q 0).curry0 = Function.uncurry gext q := by
-      rintro ⟨t, z⟩ ⟨_, hz⟩
-      rcases lt_trichotomy t 0 with ht | ht | ht
-      · have hmem : (t, z) ∈ Set.Iic (0:ℝ) ×ˢ V := ⟨Set.mem_Iic.mpr (le_of_lt ht), hz⟩
-        rw [hp_def]; simp only [ite_eq_left ht]
-        rw [hTL.zero_eq (t, z) hmem, hEqL hmem]
-      · subst ht
-        have hmem : ((0:ℝ), z) ∈ Set.Icc (0:ℝ) T ×ˢ V :=
-          ⟨Set.mem_Icc.mpr ⟨le_refl 0, le_of_lt hT⟩, hz⟩
-        rw [hp_def]; simp only [lt_irrefl, ite_false, le_of_lt hT, ite_true]
-        rw [hTM.zero_eq (0, z) hmem, hEqM hmem]
-      · rcases le_or_gt t T with htT | htT
-        · have hmem : (t, z) ∈ Set.Icc (0:ℝ) T ×ˢ V :=
-            ⟨Set.mem_Icc.mpr ⟨le_of_lt ht, htT⟩, hz⟩
-          rw [hp_def]; simp only [ite_eq_right (not_lt.mpr (le_of_lt ht)), ite_eq_left htT]
-          rw [hTM.zero_eq (t, z) hmem, hEqM hmem]
-        · have hmem : (t, z) ∈ Set.Ici T ×ˢ V := ⟨Set.mem_Ici.mpr (le_of_lt htT), hz⟩
-          rw [hp_def]
-          simp only [ite_eq_right (not_lt.mpr (le_of_lt (lt_trans hT htT))), ite_eq_right (not_le.mpr htT)]
-          rw [hTR.zero_eq (t, z) hmem, hEqR hmem]
-    have hm_lt : ∀ m : ℕ, (m : WithTop ℕ∞) < ∞ := fun m => by
-      exact_mod_cast (Nat.cast_lt.mpr m.lt_succ_self).trans_le le_top
-    have hderiv : ∀ (m : ℕ), ∀ q ∈ Set.univ ×ˢ V,
-        HasFDerivWithinAt (fun y => p y m) (p q m.succ).curryLeft (Set.univ ×ˢ V) q := by
-      intro m q hq
-      obtain ⟨t, z⟩ := q
-      have hz : z ∈ V := hq.2
-      rcases lt_trichotomy t 0 with ht | ht | ht
-      · have hmem : (t, z) ∈ Set.Iic (0:ℝ) ×ˢ V := ⟨Set.mem_Iic.mpr (le_of_lt ht), hz⟩
-        have hdL : HasFDerivWithinAt (fun y => pL y m) (pL (t, z) m.succ).curryLeft
-            (Set.Iic (0:ℝ) ×ˢ V) (t, z) := hTL.fderivWithin m (hm_lt m) (t, z) hmem
-        have hnhds : Set.Iio (0:ℝ) ×ˢ V ∈ nhds (t, z) :=
-          prod_mem_nhds (Iio_mem_nhds ht) (hVopen.mem_nhds hz)
-        have hsub : Set.Iio (0:ℝ) ×ˢ V ⊆ Set.Iic (0:ℝ) ×ˢ V :=
-          Set.prod_mono_left Iio_subset_Iic_self
-        have hfd : HasFDerivAt (fun y => p y m) (pL (t, z) m.succ).curryLeft (t, z) :=
-          ((hdL.mono hsub).hasFDerivAt hnhds).congr_of_eventuallyEq
-            (Filter.eventuallyEq_of_mem hnhds (fun y hy => hEqpL m (hsub hy)))
-        rw [hp_def]; simp only [ite_eq_left ht]
-        exact hfd.hasFDerivWithinAt
-      · subst ht
-        have hu : Set.Iio T ×ˢ V ∈ nhds ((0:ℝ), z) :=
-          prod_mem_nhds (Iio_mem_nhds hT) (hVopen.mem_nhds hz)
-        have hmemL : ((0:ℝ), z) ∈ Set.Iic (0:ℝ) ×ˢ V := ⟨Set.self_mem_Iic, hz⟩
-        have hmemM : ((0:ℝ), z) ∈ Set.Icc (0:ℝ) T ×ˢ V :=
-          ⟨Set.mem_Icc.mpr ⟨le_refl 0, le_of_lt hT⟩, hz⟩
-        have hdL0 : HasFDerivWithinAt (fun y => p y m) (pL (0, z) m.succ).curryLeft
-            (Set.Iic (0:ℝ) ×ˢ V) (0, z) :=
-          (hTL.fderivWithin m (hm_lt m) (0, z) hmemL).congr (hEqpL m) (hEqpL m hmemL)
-        have hdM0 : HasFDerivWithinAt (fun y => p y m) (pL (0, z) m.succ).curryLeft
-            (Set.Icc (0:ℝ) T ×ˢ V) (0, z) := by
-          have hval : (pM (0, z) m.succ).curryLeft = (pL (0, z) m.succ).curryLeft := by
-            rw [hLM m.succ z hz]
-          rw [← hval]
-          exact (hTM.fderivWithin m (hm_lt m) (0, z) hmemM).congr (hEqpM m) (hEqpM m hmemM)
-        have hunion := hdL0.union hdM0
-        rw [← Set.union_prod, Set.Iic_union_Icc_eq_Iic (le_of_lt hT)] at hunion
-        have hmono : HasFDerivWithinAt (fun y => p y m) (pL (0, z) m.succ).curryLeft
-            (Set.Iio T ×ˢ V) (0, z) :=
-          hunion.mono (Set.prod_mono_left Iio_subset_Iic_self)
-        have hinter : (Set.univ ×ˢ V) ∩ (Set.Iio T ×ˢ V) = Set.Iio T ×ˢ V := by
-          rw [Set.prod_inter_prod, Set.univ_inter, Set.inter_self]
-        have hmono' : HasFDerivWithinAt (fun y => p y m) (pL (0, z) m.succ).curryLeft
-            ((Set.univ ×ˢ V) ∩ (Set.Iio T ×ˢ V)) (0, z) := by rw [hinter]; exact hmono
-        have hres := (hasFDerivWithinAt_inter hu).mp hmono'
-        rw [hLM m.succ z hz] at hres
-        rw [hp_def]; simp only [lt_irrefl, ite_false, le_of_lt hT, ite_true]
-        exact hres
-      · rcases lt_trichotomy t T with htT | htT | htT
-        · have hmem : (t, z) ∈ Set.Icc (0:ℝ) T ×ˢ V :=
-            ⟨Set.mem_Icc.mpr ⟨le_of_lt ht, le_of_lt htT⟩, hz⟩
-          have hdM : HasFDerivWithinAt (fun y => pM y m) (pM (t, z) m.succ).curryLeft
-              (Set.Icc (0:ℝ) T ×ˢ V) (t, z) := hTM.fderivWithin m (hm_lt m) (t, z) hmem
-          have hnhds : Set.Ioo (0:ℝ) T ×ˢ V ∈ nhds (t, z) :=
-            prod_mem_nhds (Ioo_mem_nhds ht htT) (hVopen.mem_nhds hz)
-          have hsub : Set.Ioo (0:ℝ) T ×ˢ V ⊆ Set.Icc (0:ℝ) T ×ˢ V :=
-            Set.prod_mono_left Ioo_subset_Icc_self
-          have hfd : HasFDerivAt (fun y => p y m) (pM (t, z) m.succ).curryLeft (t, z) :=
-            ((hdM.mono hsub).hasFDerivAt hnhds).congr_of_eventuallyEq
-              (Filter.eventuallyEq_of_mem hnhds (fun y hy => hEqpM m (hsub hy)))
-          rw [hp_def]; simp only [ite_eq_right (not_lt.mpr (le_of_lt ht)), ite_eq_left (le_of_lt htT)]
-          exact hfd.hasFDerivWithinAt
-        · subst htT
-          have hu : Set.Ioi (0:ℝ) ×ˢ V ∈ nhds (t, z) :=
-            prod_mem_nhds (Ioi_mem_nhds hT) (hVopen.mem_nhds hz)
-          have hmemM : (t, z) ∈ Set.Icc (0:ℝ) t ×ˢ V :=
-            ⟨Set.mem_Icc.mpr ⟨le_of_lt hT, le_refl t⟩, hz⟩
-          have hmemR : (t, z) ∈ Set.Ici t ×ˢ V := ⟨Set.self_mem_Ici, hz⟩
-          have hdM0 : HasFDerivWithinAt (fun y => p y m) (pM (t, z) m.succ).curryLeft
-              (Set.Icc (0:ℝ) t ×ˢ V) (t, z) :=
-            (hTM.fderivWithin m (hm_lt m) (t, z) hmemM).congr (hEqpM m) (hEqpM m hmemM)
-          have hdR0 : HasFDerivWithinAt (fun y => p y m) (pM (t, z) m.succ).curryLeft
-              (Set.Ici t ×ˢ V) (t, z) := by
-            have hval : (pR (t, z) m.succ).curryLeft = (pM (t, z) m.succ).curryLeft := by
-              rw [hMR m.succ z hz]
-            rw [← hval]
-            exact (hTR.fderivWithin m (hm_lt m) (t, z) hmemR).congr (hEqpR m) (hEqpR m hmemR)
-          have hunion := hdM0.union hdR0
-          rw [← Set.union_prod, Set.Icc_union_Ici_eq_Ici (le_of_lt hT)] at hunion
-          have hmono : HasFDerivWithinAt (fun y => p y m) (pM (t, z) m.succ).curryLeft
-              (Set.Ioi (0:ℝ) ×ˢ V) (t, z) :=
-            hunion.mono (Set.prod_mono_left Ioi_subset_Ici_self)
-          rw [hp_def]; simp only [ite_eq_right (not_lt.mpr (le_of_lt hT)), ite_eq_left (le_refl t)]
-          have hinter : (Set.univ ×ˢ V) ∩ (Set.Ioi (0:ℝ) ×ˢ V) = Set.Ioi (0:ℝ) ×ˢ V := by
-            rw [Set.prod_inter_prod, Set.univ_inter, Set.inter_self]
-          have hmono' : HasFDerivWithinAt (fun y => p y m) (pM (t, z) m.succ).curryLeft
-              ((Set.univ ×ˢ V) ∩ (Set.Ioi (0:ℝ) ×ˢ V)) (t, z) := by rw [hinter]; exact hmono
-          have hres := (hasFDerivWithinAt_inter hu).mp hmono'
-          simpa only [hp_def, ite_eq_right (not_lt.mpr (le_of_lt hT)), ite_eq_left (le_refl t)] using hres
-        · have hmem : (t, z) ∈ Set.Ici T ×ˢ V := ⟨Set.mem_Ici.mpr (le_of_lt htT), hz⟩
-          have hdR : HasFDerivWithinAt (fun y => pR y m) (pR (t, z) m.succ).curryLeft
-              (Set.Ici T ×ˢ V) (t, z) := hTR.fderivWithin m (hm_lt m) (t, z) hmem
-          have hnhds : Set.Ioi T ×ˢ V ∈ nhds (t, z) :=
-            prod_mem_nhds (Ioi_mem_nhds htT) (hVopen.mem_nhds hz)
-          have hsub : Set.Ioi T ×ˢ V ⊆ Set.Ici T ×ˢ V :=
-            Set.prod_mono_left Ioi_subset_Ici_self
-          have hfd : HasFDerivAt (fun y => p y m) (pR (t, z) m.succ).curryLeft (t, z) :=
-            ((hdR.mono hsub).hasFDerivAt hnhds).congr_of_eventuallyEq
-              (Filter.eventuallyEq_of_mem hnhds (fun y hy => hEqpR m (hsub hy)))
-          rw [hp_def]
-          simp only [ite_eq_right (not_lt.mpr (le_of_lt (lt_trans hT htT))), ite_eq_right (not_le.mpr htT)]
-          exact hfd.hasFDerivWithinAt
-    have hTaylor : HasFTaylorSeriesUpToOn ∞ (Function.uncurry gext) p (Set.univ ×ˢ V) :=
-      (hasFTaylorSeriesUpToOn_top_iff' (le_refl _)).mpr ⟨hzero, hderiv⟩
-    exact hTaylor.contDiffOn
+    exact interval_ftaylorSeries_contDiffOn T hT hVopen
+      (Function.uncurry gext) Lext (Function.uncurry g) (Function.uncurry Rext)
+      pL pM pR hTL hTM hTR hLM hMR hEqL hEqM hEqR
   · intro t ht z _
     obtain ⟨ht0, htT⟩ := ht
     simp only [hgext_def, ite_eq_right (not_lt.mpr ht0), ite_eq_left htT]

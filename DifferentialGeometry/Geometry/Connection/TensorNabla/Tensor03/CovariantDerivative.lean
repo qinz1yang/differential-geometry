@@ -247,7 +247,11 @@ private lemma tensor03CovFun_add_apply
       rw [hpair_eq, mvfderiv_add hpair_T hpair_T']
     rw [hext_add]
     simp only [Pi.add_apply, add_apply]
-    ring
+    have hscalar (a a' b b' c c' d d' : ℝ) :
+        (a + a') - (b + b') - (c + c') - (d + d') =
+          (a - b - c - d) + (a' - b' - c' - d') := by
+      ring
+    exact hscalar _ _ _ _ _ _ _ _
 
 private lemma tensor03CovFun_add
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

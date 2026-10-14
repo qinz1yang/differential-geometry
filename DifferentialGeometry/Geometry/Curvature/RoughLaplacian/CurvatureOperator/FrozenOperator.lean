@@ -349,27 +349,16 @@ private lemma riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame
     have hweight : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
         (fun k => g.inner x (e ((fun k : Fin 0 => k.elim0) k))) : Tensor0SSpace 0 I x) =
         unitZeroSec (I := I) (M := M) x := by
-      have hcf : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-          (fun k => g.inner x (e ((fun k : Fin 0 => k.elim0) k))) : Tensor0SSpace 0 I x) =
-          coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0) := rfl
-      rw [hcf]
+      change coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0) =
+        unitZeroSec (I := I) (M := M) x
       apply Tensor0SSpace.toModel_injective
       apply ContinuousMultilinearMap.ext
       intro mm
-      have hL : Tensor0SSpace.toModel (coframeS (I := I) (M := M) g x 0 e
-          (fun k : Fin 0 => k.elim0)) mm = 1 := by
-        have h1 : Tensor0SSpace.toModel (coframeS (I := I) (M := M) g x 0 e
-            (fun k : Fin 0 => k.elim0)) mm =
-            coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)
-              (fun k : Fin 0 => k.elim0) := by
-          apply congrArg; funext k; exact k.elim0
-        rw [h1, coframeS_apply (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)
-          (fun k : Fin 0 => k.elim0)]
-        simp
-      have hR : Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) mm = 1 := by
-        rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
-          ContinuousMultilinearMap.constOfIsEmpty_apply]
-      rw [hL, hR]
+      change coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0) mm =
+        Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) mm
+      rw [coframeS_apply (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0) mm,
+        unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
+        ContinuousMultilinearMap.constOfIsEmpty_apply, Fin.prod_univ_zero]
     rw [fiberNormSqComponent, hweight]
     rfl
   · intro K _ hK; exact absurd (Subsingleton.elim K (fun k : Fin 0 => k.elim0)) hK

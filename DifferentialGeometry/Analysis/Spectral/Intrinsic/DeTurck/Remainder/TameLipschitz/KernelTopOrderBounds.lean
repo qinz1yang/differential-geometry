@@ -2565,14 +2565,19 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
       (Combinatorics.windowPairCellCount_nonneg (i - k + 1) (k + 3))
   set Kfun : ℕ → ℝ := fun i => 9 * (144 * fr * d ^ 2 * Qq i
     + 16 * fr ^ 2 * d ^ 2 * (Kc (i + 1) * ((i : ℝ) + 1)) + Clow i) with hKfun_def
+  have hquadCoeff_nn : ∀ i, 0 ≤ 144 * fr * d ^ 2 * Qq i := fun i =>
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hfr) (sq_nonneg d)) (hQq_nn i)
+  have hresCoeff_nn : ∀ i,
+      0 ≤ 16 * fr ^ 2 * d ^ 2 * (Kc (i + 1) * ((i : ℝ) + 1)) := fun i =>
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg fr)) (sq_nonneg d))
+      (mul_nonneg (hKc_nn (i + 1)) (add_nonneg (Nat.cast_nonneg i) zero_le_one))
+  have hcornerCoeff_nn : 0 ≤ 2 * Real.sqrt fr * d :=
+    mul_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg fr)) hd
   have hKfun_nn : ∀ i, 0 ≤ Kfun i := by
     intro i
-    have h1 := hQq_nn i
-    have h2 := hKc_nn (i + 1)
-    have h3 := hClow_nn i
-    have h4 : (0 : ℝ) ≤ (i : ℝ) + 1 := by positivity
     simp only [hKfun_def]
-    positivity
+    exact mul_nonneg (by norm_num)
+      (add_nonneg (add_nonneg (hquadCoeff_nn i) (hresCoeff_nn i)) (hClow_nn i))
   refine ⟨Kfun, hKfun_nn, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound i x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
@@ -2602,7 +2607,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
     intro n hn
     refine le_trans (connectionDifferenceContravariantInsertionField_le (I := I) (M := M) g₀ g₁ n x) ?_
     rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left (hAgrid n (by omega)) (by positivity)
+    exact mul_le_mul_of_nonneg_left (hAgrid n hn) (sq_nonneg fr)
   have hWinner : ∀ m, m ≤ i →
       riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + m) x
         ((iteratedCovGrad (I := I) g₀ 2 3 m
@@ -2612,7 +2617,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
     intro m hm
     refine le_trans (connectionDifferenceContrInsertionInnerField_le (I := I) (M := M) g₀ g₁ m x) ?_
     rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left (hAgrid m (by omega)) hfr
+    exact mul_le_mul_of_nonneg_left (hAgrid m hm) hfr
   have hquad : ∀ W23 : SmoothCcTensor g₀ 2 3,
       (∀ m, m ≤ i → riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + m) x
         ((iteratedCovGrad (I := I) g₀ 2 3 m W23).toSection x) ≤
@@ -2824,6 +2829,26 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
         x := by
     rw [order0KernelField_eq_term_combination (I := I) (M := M) g₀ g₁]
     simp only [iteratedCovGrad_sub, iteratedCovGrad_add, DifferentialGeometry.Analysis.Sobolev.smoothCcTensor_toSection_sub_apply, DifferentialGeometry.Analysis.Sobolev.smoothCcTensor_toSection_add_apply]
+  have hperm24 (F : ℝ → ℝ) (σ : Equiv.Perm (Fin 4))
+      (W : SmoothCcTensor g₀ 2 4) {R : ℝ}
+      (hW : F (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
+        ((iteratedCovGrad (I := I) g₀ 2 4 i W).toSection x)) ≤ R) :
+      F (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
+        ((iteratedCovGrad (I := I) g₀ 2 4 i
+          (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4
+            (slotPermutationCc0 (I := I) (M := M) g₀ σ) W)).toSection x)) ≤ R := by
+    rw [operatorFieldComp24_riemannianFiberNormSq_eq (I := I) (M := M) g₀ σ W i x]
+    exact hW
+  have hswap24 (F : ℝ → ℝ) (W : SmoothCcTensor g₀ 2 4) {R : ℝ}
+      (hW : F (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
+        ((iteratedCovGrad (I := I) g₀ 2 4 i W).toSection x)) ≤ R) :
+      F (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
+        ((iteratedCovGrad (I := I) g₀ 2 4 i
+          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 4 W
+            innerContractionSwapPerm)).toSection x)) ≤ R := by
+    rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
+      (I := I) (M := M) g₀ 2 4 W innerContractionSwapPerm i x]
+    exact hW
   have hq1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 4 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4
@@ -2834,14 +2859,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
         (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelMiddlePermutation102)
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
         (I := I) g₀ g₁))))).toSection x) ≤ Qq i * w := by
-    rw [operatorFieldComp24_riemannianFiberNormSq_eq (I := I) (M := M) g₀ orderZeroKernelOutputPermutation3201
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContravariantInsertionField (I := I)
-        g₀ g₁) (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelMiddlePermutation102)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
-        (I := I) g₀ g₁))) i x]
-    exact hquad _ hWa
+    exact hperm24 id orderZeroKernelOutputPermutation3201 _ (hquad _ hWa)
   have hq2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 4 i
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.reindexCoefficientInputSlots (I := I) (M := M) g₀
@@ -2855,24 +2873,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
         (I := I) g₀ g₁))))
         DifferentialGeometry.Analysis.Parabolic.TensorSpectral.innerContractionSwapPerm)).toSection
         x) ≤ Qq i * w := by
-    rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 2 4
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelOutputPermutation2301)
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContravariantInsertionField (I := I)
-        g₀ g₁) (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelMiddlePermutation102)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
-        (I := I) g₀ g₁))))
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.innerContractionSwapPerm i x]
-    rw [operatorFieldComp24_riemannianFiberNormSq_eq (I := I) (M := M) g₀ orderZeroKernelOutputPermutation2301
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContravariantInsertionField (I := I)
-        g₀ g₁) (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelMiddlePermutation102)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
-        (I := I) g₀ g₁))) i x]
-    exact hquad _ hWa
+    exact hswap24 id _ (hperm24 id orderZeroKernelOutputPermutation2301 _ (hquad _ hWa))
   have hq3 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 4 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4
@@ -2883,14 +2884,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
         (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelMiddlePermutation120)
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
         (I := I) g₀ g₁))))).toSection x) ≤ Qq i * w := by
-    rw [operatorFieldComp24_riemannianFiberNormSq_eq (I := I) (M := M) g₀ orderZeroKernelOutputPermutation3102
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContravariantInsertionField (I := I)
-        g₀ g₁) (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelMiddlePermutation120)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
-        (I := I) g₀ g₁))) i x]
-    exact hquad _ hWb
+    exact hperm24 id orderZeroKernelOutputPermutation3102 _ (hquad _ hWb)
   have hq4 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 4 i
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.reindexCoefficientInputSlots (I := I) (M := M) g₀
@@ -2903,22 +2897,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
         (I := I) g₀ g₁)))
         DifferentialGeometry.Analysis.Parabolic.TensorSpectral.innerContractionSwapPerm)).toSection
         x) ≤ Qq i * w := by
-    rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 2 4
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelOutputPermutation1302)
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContravariantInsertionField (I := I)
-        g₀ g₁)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
-        (I := I) g₀ g₁)))
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.innerContractionSwapPerm i x]
-    rw [operatorFieldComp24_riemannianFiberNormSq_eq (I := I) (M := M) g₀ orderZeroKernelOutputPermutation1302
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContravariantInsertionField (I := I)
-        g₀ g₁)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
-        (I := I) g₀ g₁)) i x]
-    exact hquad _ hWinner
+    exact hswap24 id _ (hperm24 id orderZeroKernelOutputPermutation1302 _ (hquad _ hWinner))
   have hq5 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 4 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4
@@ -2928,13 +2907,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
         g₀ g₁)
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
         (I := I) g₀ g₁)))).toSection x) ≤ Qq i * w := by
-    rw [operatorFieldComp24_riemannianFiberNormSq_eq (I := I) (M := M) g₀ orderZeroKernelOutputPermutation1203
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContravariantInsertionField (I := I)
-        g₀ g₁)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
-        (I := I) g₀ g₁)) i x]
-    exact hquad _ hWinner
+    exact hperm24 id orderZeroKernelOutputPermutation1203 _ (hquad _ hWinner)
   have hq6 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 4 i
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.reindexCoefficientInputSlots (I := I) (M := M) g₀
@@ -2948,24 +2921,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
         (I := I) g₀ g₁))))
         DifferentialGeometry.Analysis.Parabolic.TensorSpectral.innerContractionSwapPerm)).toSection
         x) ≤ Qq i * w := by
-    rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 2 4
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelOutputPermutation2103)
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContravariantInsertionField (I := I)
-        g₀ g₁) (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelMiddlePermutation120)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
-        (I := I) g₀ g₁))))
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.innerContractionSwapPerm i x]
-    rw [operatorFieldComp24_riemannianFiberNormSq_eq (I := I) (M := M) g₀ orderZeroKernelOutputPermutation2103
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 4
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContravariantInsertionField (I := I)
-        g₀ g₁) (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 3
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelMiddlePermutation120)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceContrInsertionInnerField
-        (I := I) g₀ g₁))) i x]
-    exact hquad _ hWb
+    exact hswap24 id _ (hperm24 id orderZeroKernelOutputPermutation2103 _ (hquad _ hWb))
   have hs7 : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 4 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4
@@ -2975,10 +2931,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
       Real.sqrt fr * (d * Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
         ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x))
         + Real.sqrt ((Kc (i + 1) * ((i : ℝ) + 1)) * w)) := by
-    rw [operatorFieldComp24_riemannianFiberNormSq_eq (I := I) (M := M) g₀ orderZeroKernelOutputPermutation3012
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceGradContrInsertionField
-        (I := I) g₀ g₁) i x]
-    exact hgrad_sqrt
+    exact hperm24 Real.sqrt orderZeroKernelOutputPermutation3012 _ hgrad_sqrt
   have hs8 : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 4 i
         (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.reindexCoefficientInputSlots (I := I) (M := M) g₀
@@ -2991,16 +2944,8 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
       Real.sqrt fr * (d * Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
         ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x))
         + Real.sqrt ((Kc (i + 1) * ((i : ℝ) + 1)) * w)) := by
-    rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 2 4
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 4
-        (slotPermutationCc0 (I := I) (M := M) g₀ orderZeroKernelOutputPermutation2013)
-        (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceGradContrInsertionField
-        (I := I) g₀ g₁))
-        DifferentialGeometry.Analysis.Parabolic.TensorSpectral.innerContractionSwapPerm i x]
-    rw [operatorFieldComp24_riemannianFiberNormSq_eq (I := I) (M := M) g₀ orderZeroKernelOutputPermutation2013
-      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceGradContrInsertionField
-        (I := I) g₀ g₁) i x]
-    exact hgrad_sqrt
+    exact hswap24 Real.sqrt _
+      (hperm24 Real.sqrt orderZeroKernelOutputPermutation2013 _ hgrad_sqrt)
   have hWK_sqrt : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (4 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 4 i
         (Analysis.Parabolic.TensorSpectral.linearizedRicciConnectionDifferenceOrder0KernelField
@@ -3018,7 +2963,7 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
     have t4 := Real.sqrt_le_sqrt hq4
     have t5 := Real.sqrt_le_sqrt hq5
     have t6 := Real.sqrt_le_sqrt hq6
-    linarith [t1, t2, t3, t4, t5, t6, hs7, hs8]
+    linarith only [t1, t2, t3, t4, t5, t6, hs7, hs8]
   have hcval : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
       ((ccOperatorFieldComp (I := I) (M := M) g₀ 2 (4 + i) (2 + i)
         (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 4 2
@@ -3160,12 +3105,12 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
   have hself : Real.sqrt fr * Real.sqrt fr = fr := Real.mul_self_sqrt hfr
   have hfold1 : (12 * Real.sqrt fr * d) * Real.sqrt (Qq i * w) =
       Real.sqrt ((144 * fr * d ^ 2 * Qq i) * w) := by
-    rw [coeff_mul_sqrt_eq_sqrt_sq_mul (show (0 : ℝ) ≤ 12 * Real.sqrt fr * d from by positivity),
+    rw [coeff_mul_sqrt_eq_sqrt_sq_mul (mul_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg fr)) hd),
       show (12 * Real.sqrt fr * d) ^ 2 * Qq i = 144 * fr * d ^ 2 * Qq i from by
         rw [mul_pow, mul_pow, Real.sq_sqrt hfr]; ring]
   have hfold2 : (4 * fr * d) * Real.sqrt ((Kc (i + 1) * ((i : ℝ) + 1)) * w) =
       Real.sqrt ((16 * fr ^ 2 * d ^ 2 * (Kc (i + 1) * ((i : ℝ) + 1))) * w) := by
-    rw [coeff_mul_sqrt_eq_sqrt_sq_mul (show (0 : ℝ) ≤ 4 * fr * d from by positivity),
+    rw [coeff_mul_sqrt_eq_sqrt_sq_mul (mul_nonneg (mul_nonneg (by norm_num) hfr) hd),
       show (4 * fr * d) ^ 2 * (Kc (i + 1) * ((i : ℝ) + 1)) = 16 * fr ^ 2 * d ^ 2 *
         (Kc (i + 1) * ((i : ℝ) + 1)) from by ring]
   have htot : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
@@ -3192,8 +3137,8 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
               (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
         ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x))
               + Real.sqrt ((Kc (i + 1) * ((i : ℝ) + 1)) * w)))) :=
-      le_trans (sqrt_le_coeff_mul_sqrt hcval (by positivity))
-        (mul_le_mul_of_nonneg_left hWK_sqrt (by positivity))
+      le_trans (sqrt_le_coeff_mul_sqrt hcval hcornerCoeff_nn)
+        (mul_le_mul_of_nonneg_left hWK_sqrt hcornerCoeff_nn)
     have hls : Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
         ((∑ k ∈ Finset.range i,
           ccOperatorFieldComp (I := I) (M := M) g₀ 2 (4 + k) (2 + i)
@@ -3211,12 +3156,8 @@ private theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSepa
       + 4 * d * Real.sqrt ((Kc (i + 1) * ((i : ℝ) + 1)) * w)) * hself
   have hfin := three_remainder_young_bound
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + (i + 2)) x _) hw_nn
-    (show (0 : ℝ) ≤ 4 * fr * d ^ 2 from by positivity)
-    (show (0 : ℝ) ≤ 144 * fr * d ^ 2 * Qq i from by have h1 := hQq_nn i; positivity)
-    (show (0 : ℝ) ≤ 16 * fr ^ 2 * d ^ 2 * (Kc (i + 1) * ((i : ℝ) + 1)) from by
-      have h1 := hKc_nn (i + 1)
-      have h2 : (0 : ℝ) ≤ (i : ℝ) + 1 := by positivity
-      positivity)
+    (mul_nonneg (mul_nonneg (by norm_num) hfr) (sq_nonneg d))
+    (hquadCoeff_nn i) (hresCoeff_nn i)
     (show (0 : ℝ) ≤ Clow i from hClow_nn i)
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (2 + i) x _) htot
   refine le_trans hfin ?_

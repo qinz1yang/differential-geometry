@@ -223,9 +223,15 @@ theorem circleTable_TG_BPC {eg : ℝ}
   have ha' : a ∈ (letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
       S.family.circle.centres) := ha
-  simp only [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf ha',
-    S.blockRestrict_stageTagsV2_zero_BPC]
-  exact hTG ⟨a, (Set.Finite.mem_toFinset _).mpr ha'⟩ x hx.1 hx.2
+  have h := hTG ⟨a, (Set.Finite.mem_toFinset _).mpr ha'⟩ x hx.1 hx.2
+  constructor
+  · simp only [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf ha',
+      S.blockRestrict_stageTagsV2_zero_BPC]
+    exact h.1
+  · intro w
+    simp only [S.circleStageModel_comp_BPC Acf ccf A1f c1f Bτf cτf ha',
+      S.blockRestrict_stageTagsV2_zero_BPC]
+    exact h.2 w
 
 /-- **(SCL)** the scale block of the derivative of the model is zero. -/
 theorem circleTable_SCL_BPC

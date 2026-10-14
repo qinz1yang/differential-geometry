@@ -598,9 +598,12 @@ theorem false_of_jointPrefix_final_exp_locC_P6FC :
     · refine Eventually.of_forall fun n => ?_
       have h1' : (aSeed n : ℝ) ≤ σ n := has n
       have h2 : B / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hB0 (hRpos n).le
-      linarith [hT₀a n]
-    · filter_upwards [hwin B hB0] with n hn
-      linarith [hT₀a n]
+      calc
+        T₀K n ≤ (aSeed n : ℝ) := hT₀a n
+        _ ≤ (σ n : ℝ) := h1'
+        _ = (σ n : ℝ) - 0 := (sub_zero _).symm
+        _ ≤ (σ n : ℝ) - B / R n := sub_le_sub_left h2 _
+    · exact (hwin B hB0).mono fun n hn => (hT₀a n).trans hn
   exact hB' hC1 hC2 hCt hphi
     (K := K) (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1) (fun n => (hfin n).2)
     (fun n => rfl) (tK := fun n => (Tn n : ℝ)) (recordsK := recordsK)
@@ -1186,15 +1189,17 @@ theorem false_of_jointPrefixV_finalRerun8_locC_P6FC
   have hRn := fun n => (hRdef n).trans (hsc n)
   have hqR : ∀ n : ℕ, (n : ℝ) + 1 < R n := hlt
   have hT₀ : ∀ B : ℝ, ∀ᶠ n in atTop, T₀K n ≤ (σ n : ℝ) - B / R n := by
-    clear hη hC1 hC2 hCt hεW hεX hεN hεcone hC2'
     intro B
     rcases le_or_gt B 0 with hB0 | hB0
     · refine Eventually.of_forall fun n => ?_
       have h1' : (aSeed n : ℝ) ≤ σ n := has n
       have h2 : B / R n ≤ 0 := div_nonpos_of_nonpos_of_nonneg hB0 (hRpos n).le
-      linarith [hT₀a n]
-    · filter_upwards [hwin B hB0] with n hn
-      linarith [hT₀a n]
+      calc
+        T₀K n ≤ (aSeed n : ℝ) := hT₀a n
+        _ ≤ (σ n : ℝ) := h1'
+        _ = (σ n : ℝ) - 0 := (sub_zero _).symm
+        _ ≤ (σ n : ℝ) - B / R n := sub_le_sub_left h2 _
+    · exact (hwin B hB0).mono fun n hn => (hT₀a n).trans hn
   exact hkerF hη hε hεW hεX hεN hεcone hC1 hC2 hCt hC2' hphi
     (K := K) (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1) (fun n => (hfin n).2)
     (fun n => rfl) (tK := fun n => (Tn n : ℝ)) (recordsK := recordsK)

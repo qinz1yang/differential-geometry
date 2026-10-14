@@ -161,6 +161,7 @@ theorem exists_sphericalProductStructure_of_parallelLine
   let J := morseModelThree
   let idJ : M ≃ₘ⟮𝓡 3, J⟯ M := ContinuousLinearEquiv.toTransContinuousLinearEquiv (𝓡 3) M
     morseEquivThree
+  haveI : IsManifold morseModelThree 1 M := inferInstance
   have hg : DifferentialGeometry.RiemannianMetricComplete g :=
     DifferentialGeometry.RiemannianMetricComplete.of_compact g
   let : LocallyPathConnectedSpace E3 := J.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -168,6 +169,7 @@ theorem exists_sphericalProductStructure_of_parallelLine
   let : Riemannian.Topology.SemilocallySimplyConnectedSpace M :=
     Riemannian.Topology.manifold_semilocallySimplyConnectedSpace (I := J)
   let : Inhabited M := ⟨Classical.choice (inferInstance : Nonempty M)⟩
+  haveI : IsManifold J 1 (UniversalCover M) := inferInstance
   obtain ⟨N, topN, csN, mfdN, t2N, σN, h, hconn, hsc, hcompl, F, -, hiso⟩ :=
     exists_global_product_diffeomorph_of_parallel_line (I := J) (M := M) (m := 2) g hg S hS
       hpar
@@ -178,6 +180,12 @@ theorem exists_sphericalProductStructure_of_parallelLine
   let : SigmaCompactSpace N := σN
   let : ConnectedSpace N := hconn
   let : SimplyConnectedSpace N := hsc
+  haveI : IsManifold 𝓘(ℝ, MM2) 1 N := inferInstance
+  haveI : IsManifold (𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ)) 1 (N × ℝ) := inferInstance
+  haveI : IsManifold (𝓡 2) ∞ SpatialNeckSphere := inferInstance
+  haveI : IsManifold CI ∞ SpatialNeckCylinder := inferInstance
+  haveI : T2Space SpatialNeckSphere := inferInstance
+  haveI : T2Space SpatialNeckCylinder := inferInstance
   have hprod : Diffeomorph.pullbackMetricCross (liftedMetric (I := J) g) F =
       h.prod (euclideanMetric (E := ℝ)) := by
     apply SmoothRiemannianMetric.ext_inner
@@ -185,9 +193,7 @@ theorem exists_sphericalProductStructure_of_parallelLine
     rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.prod_inner]
     have hflat : (euclideanMetric (E := ℝ)).inner z.2 u.2 v.2 = u.2 * v.2 := by
       change inner ℝ u.2 v.2 = _
-      rw [RCLike.inner_apply]
-      simp only [conj_trivial]
-      ring
+      exact mul_comm v.2 u.2
     rw [hflat]
     exact hiso z.1 z.2 u.1 v.1 u.2 v.2
   have hdim2 : Module.finrank ℝ MM2 = 2 := by
@@ -225,10 +231,10 @@ theorem exists_sphericalProductStructure_of_parallelLine
       · subst v
         simp
       · exact (h.pos y v hv).le
-    exact mul_le_mul_of_nonneg_right (by linarith) hinner
+    exact mul_le_mul_of_nonneg_right (by linarith only [hlower]) hinner
   let : NeZero (Module.finrank ℝ MM2) := ⟨by rw [hdim2]; norm_num⟩
   let : CompactSpace N := Riemannian.BonnetMyers.bonnet_myers_compactSpace_of_complete_metric h
-    hcompl (by rw [hdim2]) (by linarith [hscal x₁]) hRic
+    hcompl (by rw [hdim2]) (by linarith only [hscal x₁]) hRic
   obtain ⟨h₁, hsec₁, hinv₁⟩ := exists_isometryInvariant_roundMetric h hposN
   obtain ⟨Φ, hΦ⟩ := exists_isometry_round_sphere_of_constant_positive_sectional_curvature
     (I := 𝓘(ℝ, MM2)) (M := N) (n := 2) (by norm_num) hdim2 h₁ 1 one_pos hsec₁
@@ -237,38 +243,39 @@ theorem exists_sphericalProductStructure_of_parallelLine
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [Diffeomorph.pullbackMetricCross_inner]
-    have hx := hΦ x v w
-    rw [one_mul] at hx
-    exact hx
+    simpa only [one_mul] using hΦ x v w
   have hround : Diffeomorph.pullbackMetricCross h₁ Φ'.symm = roundMetric (E := E3) (n := 2) :=
     Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hΦ'
-  let P := h₁.prod (euclideanMetric (E := ℝ))
+  let P : SmoothRiemannianMetric (𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ)) (N × ℝ) :=
+    h₁.prod (euclideanMetric (E := ℝ))
   let gU : SmoothRiemannianMetric J (UniversalCover M) := Diffeomorph.pullbackMetricCross P F.symm
   have hgUF : Diffeomorph.pullbackMetricCross gU F = P := by
     exact (Diffeomorph.pullbackMetricCross_symm_eq_iff.mp rfl :
       Diffeomorph.pullbackMetricCross gU F.symm.symm = P)
   let A : SpatialNeckCylinder ≃ₘ⟮CI, 𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ)⟯ (N × ℝ) :=
     Φ'.symm.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
-  let Ψ := A.trans F
+  let Ψ : SpatialNeckCylinder ≃ₘ⟮CI, J⟯ UniversalCover M := A.trans F
   have hΨ : Diffeomorph.pullbackMetricCross gU Ψ = sphericalProductModelMetric := by
     rw [← Diffeomorph.pullbackMetricCross_trans, hgUF, Diffeomorph.pullbackMetricCross_prodCongr,
       hround, Diffeomorph.pullbackMetricCross_refl, sphericalProductModelMetric_eq_prod]
   have hatlas : HasThurstonAtlas gU .sphericalProduct :=
     ModelAtlas.of_surjective_localDiffeomorph sphericalProductModelMetric gU
       Ψ.isLocalDiffeomorph Ψ.surjective fun x v w => by
-        have hx := congrArg (fun q => q.inner x v w) hΨ
+        have hx := congrArg
+          (fun q : SmoothRiemannianMetric CI SpatialNeckCylinder => q.inner x v w) hΨ
         simpa only [Diffeomorph.pullbackMetricCross_inner] using hx
   have hdeck : ∀ a : FundamentalGroup M (default : M),
       Diffeomorph.pullbackMetric gU (deckDiffeo (I := J) a) = gU := by
     intro a
-    let D := deckDiffeo (I := J) a
+    let D : UniversalCover M ≃ₘ⟮J, J⟯ UniversalCover M := deckDiffeo (I := J) a
     have hD : Diffeomorph.pullbackMetricCross (liftedMetric (I := J) g) D =
         liftedMetric (I := J) g := by
       apply SmoothRiemannianMetric.ext_inner
       intro x v w
       rw [Diffeomorph.pullbackMetricCross_inner]
       exact deck_inner g a x v w
-    let Θ := F.trans (D.trans F.symm)
+    let Θ : (N × ℝ) ≃ₘ⟮𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ),
+        𝓘(ℝ, MM2).prod 𝓘(ℝ, ℝ)⟯ (N × ℝ) := F.trans (D.trans F.symm)
     have hFsym : Diffeomorph.pullbackMetricCross (h.prod (euclideanMetric (E := ℝ))) F.symm =
         liftedMetric (I := J) g :=
       Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hprod
@@ -285,13 +292,15 @@ theorem exists_sphericalProductStructure_of_parallelLine
     have hrel : D.trans F.symm = F.symm.trans Θ := by
       apply Diffeomorph.ext
       intro z
-      simp [Θ]
+      change F.symm (D z) = F.symm (D (F (F.symm z)))
+      rw [F.apply_symm_apply]
     rw [← Diffeomorph.pullbackMetricCross_eq_pullbackMetric]
     change Diffeomorph.pullbackMetricCross (Diffeomorph.pullbackMetricCross P F.symm) D = gU
     rw [Diffeomorph.pullbackMetricCross_trans, hrel, ← Diffeomorph.pullbackMetricCross_trans, hPΘ]
   have hcompat := metricFiberCompatible_proj_of_deck_invariant (I := J) gU hdeck
   let : PathConnectedSpace M := pathConnectedSpace_iff_connectedSpace.mpr inferInstance
-  let G₀ := GeometricStructure.ofFold gU hatlas (by decide) proj (proj_localDiffeo (I := J))
+  let G₀ : GeometricStructure J M :=
+    GeometricStructure.ofFold gU hatlas (by decide) proj (proj_localDiffeo (I := J))
     proj_surjective_of_pathConnected hcompat (foldMetric_complete_of_compact _ _ _ _ _)
   exact ⟨G₀.pullback idJ, rfl⟩
 

@@ -2009,6 +2009,15 @@ def mobiusInteriorBackward (y : mobiusInteriorImage.{u}) : mobiusCutCarrier.{u}.
     ⟨Sum.inl (pantsOf y.val), (isInteriorPoint_inl_iff _).mpr (pantsOf_interior y.2.1
       (far_of_interiorImage y h1 h2).1 (far_of_interiorImage y h1 h2).2)⟩
 
+open Classical in
+private theorem mobiusInteriorBackward_val_eq (y : mobiusInteriorImage.{u}) :
+    (mobiusInteriorBackward y).val =
+      if ‖mobiusBundleBase y.val - 3 / 2‖ < 1 / 2 then solidInto 0 (solidOf y.val)
+      else if ‖mobiusBundleBase y.val + 3 / 2‖ < 1 / 2 then solidInto 1 (solidNegOf y.val)
+      else Sum.inl (pantsOf y.val) := by
+  unfold mobiusInteriorBackward
+  split_ifs <;> rfl
+
 theorem contMDiff_mobiusInteriorBackward_val :
     ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞
       (fun y : mobiusInteriorImage.{u} => (mobiusInteriorBackward y).val) := by
@@ -2023,23 +2032,19 @@ theorem contMDiff_mobiusInteriorBackward_val :
   · have hs : ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞
         (fun z : mobiusInteriorImage.{u} => solidInto 0 (solidOf z.val)) y :=
       (contMDiff_solidInto 0).contMDiffAt.comp y ((contMDiffAt_solidOf h1).comp y hval)
-    apply hs.congr_of_eventuallyEq
-    filter_upwards [(isOpen_lt c1 continuous_const).mem_nhds h1] with z hz
-    have hz' : ‖mobiusBundleBase z.val - 3 / 2‖ < 1 / 2 := hz
-    change (mobiusInteriorBackward z).val = _
-    rw [mobiusInteriorBackward, dite_eq_left hz']
+    exact hs.congr_of_eventuallyEq
+      (Filter.Eventually.mono ((isOpen_lt c1 continuous_const).mem_nhds h1) fun z hz => by
+        simp only [mobiusInteriorBackward_val_eq, if_pos hz])
   · by_cases h2 : ‖mobiusBundleBase y.val + 3 / 2‖ < 1 / 2
     · have hs : ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞
           (fun z : mobiusInteriorImage.{u} => solidInto 1 (solidNegOf z.val)) y :=
         (contMDiff_solidInto 1).contMDiffAt.comp y ((contMDiffAt_solidNegOf h2).comp y hval)
-      apply hs.congr_of_eventuallyEq
-      filter_upwards [(isOpen_lt c2 continuous_const).mem_nhds h2] with z hz
-      have hz' : ‖mobiusBundleBase z.val + 3 / 2‖ < 1 / 2 := hz
-      have hz1 : ¬ ‖mobiusBundleBase z.val - 3 / 2‖ < 1 / 2 := by
-        have := (far_of_near_minus hz').2
-        linarith
-      change (mobiusInteriorBackward z).val = _
-      rw [mobiusInteriorBackward, dite_eq_right hz1, dite_eq_left hz']
+      exact hs.congr_of_eventuallyEq
+        (Filter.Eventually.mono ((isOpen_lt c2 continuous_const).mem_nhds h2) fun z hz => by
+          have hz1 : ¬ ‖mobiusBundleBase z.val - 3 / 2‖ < 1 / 2 :=
+            not_lt.mpr (le_trans (by norm_num : (1 / 2 : ℝ) ≤ 5 / 2)
+              (far_of_near_minus hz).2.le)
+          simp only [mobiusInteriorBackward_val_eq, if_neg hz1, if_pos hz])
     · obtain ⟨g1, g2⟩ := far_of_interiorImage y h1 h2
       have hU : IsOpen {z : mobiusBundleSet.{u} | 1 / 2 < ‖mobiusBundleBase z - 3 / 2‖ ∧
           1 / 2 < ‖mobiusBundleBase z + 3 / 2‖} :=
@@ -2049,12 +2054,11 @@ theorem contMDiff_mobiusInteriorBackward_val :
           (fun z : mobiusInteriorImage.{u} => (Sum.inl (pantsOf z.val) : MobiusCut.{u})) y :=
         ContMDiff.inl.contMDiffAt.comp y ((contMDiffAt_pantsOf hU ⟨g1, g2⟩
           (fun z hz => mem_planarModel_of_far hz.1 hz.2)).comp y hval)
-      apply hs.congr_of_eventuallyEq
-      filter_upwards [(hU.preimage continuous_subtype_val).mem_nhds ⟨g1, g2⟩] with z hz
-      have hz1 : ¬ ‖mobiusBundleBase z.val - 3 / 2‖ < 1 / 2 := not_lt.mpr hz.1.le
-      have hz2 : ¬ ‖mobiusBundleBase z.val + 3 / 2‖ < 1 / 2 := not_lt.mpr hz.2.le
-      change (mobiusInteriorBackward z).val = _
-      rw [mobiusInteriorBackward, dite_eq_right hz1, dite_eq_right hz2]
+      exact hs.congr_of_eventuallyEq
+        (Filter.Eventually.mono ((hU.preimage continuous_subtype_val).mem_nhds ⟨g1, g2⟩) fun z hz => by
+          have hz1 : ¬ ‖mobiusBundleBase z.val - 3 / 2‖ < 1 / 2 := not_lt.mpr hz.1.le
+          have hz2 : ¬ ‖mobiusBundleBase z.val + 3 / 2‖ < 1 / 2 := not_lt.mpr hz.2.le
+          simp only [mobiusInteriorBackward_val_eq, if_neg hz1, if_neg hz2])
 
 def mobiusInteriorForward (x : mobiusCutCarrier.{u}.interior) : mobiusInteriorImage.{u} :=
   ⟨mobiusFold x.val, mobiusFold_mem_interiorImage x⟩

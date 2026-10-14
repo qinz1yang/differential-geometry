@@ -202,7 +202,7 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
           (isOpen_interior.mem_nhds hqi)
         have hq'S : q' ∈ Kc.piece := interior_subset hq'i
         have := (hKN _ ⟨hBX q' hq'X, hq'N⟩).mp hq'S.2.1
-        linarith
+        exact (not_le_of_gt hq'neg) this
       · exact hpos
     · intro hpos
       have hG : IsOpen (U ∩ {x | 0 < χ (C.toChain.stageMap 2 x)}) :=
@@ -283,15 +283,15 @@ theorem slimCorner_localData_G6C {Bs : BoundaryGaf02BasesV2 C.toChain}
         exact this
       · change 4 * Δ - circleHeight_G6C S (C.toChain.stageMap 0 q) ≤ 0
         rw [hcompT]
-        linarith
+        exact sub_nonpos.mpr hT
     · intro h
       have h1 : χ ((actualSlotsV2_BAUGD S).stageProj 2 (C.toChain.stageMap 0 q)) ≤ 0 := h _ hjL
       have h2 : 4 * Δ - circleHeight_G6C S (C.toChain.stageMap 0 q) ≤ 0 := h _ hvL
       rw [hcompχ] at h1
       rw [hcompT] at h2
-      refine ⟨?_, by linarith⟩
+      refine ⟨?_, sub_nonpos.mp h2⟩
       change 0 ≤ -χ (C.toChain.stageMap 2 q)
-      linarith
+      exact neg_nonneg.mpr h1
   · rintro f hf q ⟨hqR, hqU⟩
     rcases hL f hf with rfl | rfl
     · change q ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {a} ↔

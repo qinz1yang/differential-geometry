@@ -2090,10 +2090,11 @@ private theorem mixedComm_le
   have hs2 : Real.sqrt Λ ^ 2 = Λ := Real.sq_sqrt hLnn
   have hCA2nn : (0 : ℝ) ≤ CA2 := by
     rw [hCA2def]
-    have h1 : (0 : ℝ) ≤ Λ ^ 5 * Λ''' := mul_nonneg (by positivity) hL'''nn
-    have h2 : (0 : ℝ) ≤ Λ ^ 6 * Λ' * Λ'' := mul_nonneg (mul_nonneg (by positivity) hL'nn) hL''nn
-    have h3 : (0 : ℝ) ≤ Λ ^ 7 * Λ' ^ 3 := mul_nonneg (by positivity) (pow_nonneg hL'nn 3)
-    nlinarith [h1, h2, h3]
+    exact add_nonneg
+      (add_nonneg
+        (mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hLnn 5)) hL'''nn)
+        (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hLnn 6)) hL'nn) hL''nn))
+      (mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hLnn 7)) (pow_nonneg hL'nn 3))
   have hCA1nn : (0 : ℝ) ≤ CA1 := by
     rw [hCA1def]
     exact mul_nonneg (mul_nonneg (by norm_num) (by positivity))
@@ -2101,6 +2102,8 @@ private theorem mixedComm_le
   have hNAbnn : (0 : ℝ) ≤ NAb := by
     rw [hNAbdef]
     exact mul_nonneg (mul_nonneg (by norm_num) (by positivity)) hL'nn
+  rw [mixedCommC, ← hCA2def, ← hCA1def, ← hNAbdef]
+  clear_value CA2 CA1 NAb
   obtain ⟨basis, hON⟩ :=
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₂ x
   have hbnorm : ∀ i, Real.sqrt (g₂.inner x (basis i) (basis i)) = 1 := by
@@ -2115,6 +2118,7 @@ private theorem mixedComm_le
   have hNSnn : (0 : ℝ) ≤ NS := Real.sqrt_nonneg _
   have hN1nn : (0 : ℝ) ≤ N1 := Real.sqrt_nonneg _
   have hN2nn : (0 : ℝ) ≤ N2 := Real.sqrt_nonneg _
+  clear_value NS N1 N2
   have hA2 := fun (v' v w u : TangentSpace I x) =>
     second_covariant_derivative_connection_difference_norm_le (I := I) hEq hJet1 hJet2 hJet3 hx v' v w u
   have hA1 := fun (v w u : TangentSpace I x) =>
@@ -2230,7 +2234,8 @@ private theorem mixedComm_le
       mul_nonneg (by positivity) (mul_nonneg hN1nn hCA1nn)
     have b3 : (0 : ℝ) ≤ (2 * (s : ℝ) + 1) * (N2 * NAb) :=
       mul_nonneg (by positivity) (mul_nonneg hN2nn hNAbnn)
-    linarith
+    exact add_nonneg (add_nonneg b1 b2) b3
+  clear_value B
   have hcomp : ∀ φ : Fin (s + 3) → Fin (Module.finrank Real (TangentSpace I x)),
       |Tensor0SBundle.component0S (I := I) basis
         (covStep (I := I) g₂ (s + 2)
@@ -2520,7 +2525,7 @@ private theorem mixedComm_le
       have h3 : |A - B' - C' - D'| ≤ |A - B' - C'| + |D'| := habs_sub _ _
       have h4 : |A - B' - C'| ≤ |A - B'| + |C'| := habs_sub _ _
       have h5 : |A - B'| ≤ |A| + |B'| := habs_sub _ _
-      linarith
+      linarith only [h1, h2, h3, h4, h5]
     have esum : ∀ {r : ℕ} (f : Fin r → ℝ) (c : ℝ), (∀ a, |f a| ≤ c) →
         |∑ a, f a| ≤ (r : ℝ) * c := by
       intro r f c hf
@@ -2553,7 +2558,7 @@ private theorem mixedComm_le
     have hc1 : (0 : ℝ) ≤ (s : ℝ) * CA2 := mul_nonneg (by positivity) hCA2nn
     have hc2 : (0 : ℝ) ≤ (3 * (s : ℝ) + 1) * CA1 := mul_nonneg (by positivity) hCA1nn
     have hc3 : (0 : ℝ) ≤ (2 * (s : ℝ) + 1) * NAb := mul_nonneg (by positivity) hNAbnn
-    linarith [mul_nonneg hc1 (add_nonneg hN1nn hN2nn),
+    linarith only [mul_nonneg hc1 (add_nonneg hN1nn hN2nn),
       mul_nonneg hc2 (add_nonneg hNSnn hN2nn),
       mul_nonneg hc3 (add_nonneg hNSnn hN1nn)]
   calc Real.sqrt (normSq0S (I := I) g₂ x (s + 3)

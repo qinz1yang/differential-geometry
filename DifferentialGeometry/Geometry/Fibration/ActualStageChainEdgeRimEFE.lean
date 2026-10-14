@@ -384,26 +384,18 @@ theorem edp06_corner_EFE
   have hH := C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs
     hKF hDreg hdD hcpt
   have hfr : (q₀ : X) ∈ frontier (edgeM2_EFE C K₃) := by
-    have : (q₀ : X) ∈ Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ ∧
+    have hmem : (q₀ : X) ∈ Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ ∧
         C.edgeProj_EFE x ∈ frontier (edgeC2_EFE C K₃)} := ⟨q₀, ⟨hT.le, hq₀c ▸ hc₀⟩, rfl⟩
-    rw [← hH] at this
-    exact this.1
+    exact (Eq.mpr (congrArg (fun s : Set X => (q₀ : X) ∈ s) hH) hmem).1
   obtain ⟨N, hN, hq₀N, hh, hhN, hzero, hdef, hdb⟩ :=
     C.edge_regular_data_EFE A hεr K₃ D₃ hD hKs hKF hDreg hdD q₀ hfr
   have hfib := C.edge_rim_fibre_in_source_EFE hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
     q₀ hT hX₁
   obtain ⟨V, hxV, Tb, hb', hTb, hhb, hdes, hTc, hbc⟩ := C.circle_descent_EFE A hN hhN ⟨q₀.1, hX₁⟩
     hq₀N hfib
-  refine ⟨N, hN, hq₀N, hh, hhN, hzero, hdef, ?_, ?_, V, hxV, Tb, hb', hTb, hhb, hdes, ?_, ?_⟩
-  · rw [← hq₀c]
-    exact hdb
-  · exact C.toGaf02ChainE.edge_corner_rank_raw_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hN hhN q₀
-      hq₀N hT hdb
-  · rw [hTc]
-    change C.edgeHeight_EFE q₀ - 4 * Δ = 0
-    rw [hT, sub_self]
-  · rw [hbc]
-    exact hzero
+  exact ⟨N, hN, hq₀N, hh, hhN, hzero, hdef, hq₀c ▸ hdb,
+    C.toGaf02ChainE.edge_corner_rank_raw_EFE A hΔ2 hc hϑ hε0 hε hγc hγc1 hβc1 hN hhN q₀ hq₀N hT hdb,
+    V, hxV, Tb, hb', hTb, hhb, hdes, hTc.trans (sub_eq_zero.mpr hT), hbc.trans hzero⟩
 
 /-- **EDP06's base coordinates** (B:7124–7131, "`(g_i, T)` are actual local base coordinates",
 D74-14 layer 2, R0 bound to the circle bundle): from the descent data and the rank two of

@@ -7435,6 +7435,15 @@ private lemma mixed_pairing_scale_sq (p a b c d e f : ℝ) :
       (p * (a * b + e * f) * c * d) ^ 2 := by
   ring
 
+private lemma mixed_connection_pairing_group_terms (a b c d e : ℝ) :
+    a * b + c * d + c * e * d = a * b + c * (d + e * d) := by
+  ring
+
+private lemma mixed_connection_pairing_reassociate_terms (p a b c d e f : ℝ) :
+    p * ((a * f) * b + (c * d) * (e * f)) =
+      p * (a * b * f + c * e * d * f) := by
+  ring
+
 theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing_secondOrder_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -7646,7 +7655,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
     calc
       covariantJetNormSq (I := I) (M := M) g 2 PrT ≤
           Cp * covariantJetNormSq (I := I) (M := M) g 2 T := by
-        simpa only [PrT] using hprod T
+        exact hprod T
       _ ≤ Cp * R ^ 2 := mul_le_mul_of_nonneg_left hT2 hCp
       _ ≤ FP ^ 2 * R ^ 2 := mul_le_mul_of_nonneg_right hCp_le (sq_nonneg R)
       _ = (FP * R) ^ 2 := mul_sq_mul_sq FP R
@@ -7654,7 +7663,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
     calc
       covariantJetNormSq (I := I) (M := M) g 2 PrU ≤
           Cp * covariantJetNormSq (I := I) (M := M) g 2 U := by
-        simpa only [PrU] using hprod U
+        exact hprod U
       _ ≤ Cp * R ^ 2 := mul_le_mul_of_nonneg_left hU2 hCp
       _ ≤ FP ^ 2 * R ^ 2 := mul_le_mul_of_nonneg_right hCp_le (sq_nonneg R)
       _ = (FP * R) ^ 2 := mul_sq_mul_sq FP R
@@ -7674,7 +7683,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
             (pow_le_pow_left₀ hD2 hD2le 2) (sq_nonneg FP))
       _ = (FP * D) ^ 2 := mul_sq_mul_sq FP D
   have hMo : covariantJetNormSq (I := I) (M := M) g 2 Mo ≤ M1 ^ 2 := by
-    simpa only [Mo, Jm] using hJm_le
+    exact hJm_le
   have hT2U : covariantJetNormSq (I := I) (M := M) g 2 T2U ≤ Bt2 ^ 2 := by
     dsimp only [T2U]
     rw [covariantJetNormSq_reindexedPureTrace]
@@ -7750,11 +7759,11 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
         pow_le_pow_left₀ (mul_nonneg hCt4 (norm_nonneg _)) hmul 2
   have hMcT : covariantJetNormSq (I := I) (M := M) g 2 McT ≤
       (Bm R * (1 + A)) ^ 2 := by
-    simpa only [McT] using
+    exact
       hmcdb gT T hT hTtie hδ_le hδ0 hδT R A hR hA hT2 hT3
   have hMcU : covariantJetNormSq (I := I) (M := M) g 2 McU ≤
       (Bm R * (1 + A)) ^ 2 := by
-    simpa only [McU] using
+    exact
       hmcdb gU U hU hUtie hδ_le hδ0 hδU R A hR hA hU2 hU3
   let M0 : ℝ := B0m R * D3 + B1m R * D2 + B1m R * A * D2
   have hM0 : 0 ≤ M0 := by
@@ -7772,13 +7781,12 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
       exact middle_le_four_term_sum D3 D2 A N hD3 hN
     calc
       M0 = B0m R * D3 + B1m R * (D2 + A * D2) := by
-        simp only [M0]
-        ring
+        exact mixed_connection_pairing_group_terms (B0m R) D3 (B1m R) D2 A
       _ ≤ B0m R * D + B1m R * D :=
         add_le_add
           (mul_le_mul_of_nonneg_left hD3le (hB0m R hR))
           (mul_le_mul_of_nonneg_left hrestle (hB1m R hR))
-      _ = (B0m R + B1m R) * D := by ring
+      _ = (B0m R + B1m R) * D := (add_mul (B0m R) (B1m R) D).symm
   have hMcD : covariantJetNormSq (I := I) (M := M) g 2 (McT - McU) ≤ M0 ^ 2 := by
     simpa only [McT, McU, M0] using
       hmcdp gT gU T U hT hU hTtie hUtie
@@ -7792,7 +7800,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
     calc
       covariantJetNormSq (I := I) (M := M) g 2 ExT ≤
           fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 McT := by
-        simpa only [ExT, fr] using covariantJetNormSq_slotExtendIter_three_le (I := I) (M := M) g 0 3 McT
+        exact covariantJetNormSq_slotExtendIter_three_le (I := I) (M := M) g 0 3 McT
       _ ≤ fr ^ 3 * (Bm R * (1 + A)) ^ 2 :=
         mul_le_mul_of_nonneg_left hMcT (pow_nonneg hfr 3)
       _ ≤ FM ^ 2 * (Bm R * (1 + A)) ^ 2 :=
@@ -7805,7 +7813,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
     calc
       covariantJetNormSq (I := I) (M := M) g 2 ExU ≤
           fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 McU := by
-        simpa only [ExU, fr] using covariantJetNormSq_slotExtendIter_three_le (I := I) (M := M) g 0 3 McU
+        exact covariantJetNormSq_slotExtendIter_three_le (I := I) (M := M) g 0 3 McU
       _ ≤ fr ^ 3 * (Bm R * (1 + A)) ^ 2 :=
         mul_le_mul_of_nonneg_left hMcU (pow_nonneg hfr 3)
       _ ≤ FM ^ 2 * (Bm R * (1 + A)) ^ 2 :=
@@ -7822,7 +7830,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
         dsimp only [ExT, ExU]
         rw [slotExtendIter_sub]
       _ ≤ fr ^ 3 * covariantJetNormSq (I := I) (M := M) g 2 (McT - McU) := by
-        simpa only [fr] using covariantJetNormSq_slotExtendIter_three_le (I := I) (M := M) g 0 3 (McT - McU)
+        exact covariantJetNormSq_slotExtendIter_three_le (I := I) (M := M) g 0 3 (McT - McU)
       _ ≤ fr ^ 3 * M0 ^ 2 :=
         mul_le_mul_of_nonneg_left hMcD (pow_nonneg hfr 3)
       _ ≤ fr ^ 3 * ((B0m R + B1m R) * D) ^ 2 :=
@@ -7834,7 +7842,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
         simp only [DM]
         simpa only [mul_assoc] using mul_sq_mul_sq FM ((B0m R + B1m R) * D)
   have hZ0T : covariantJetNormSq (I := I) (M := M) g 2 Z0T ≤ (S0 R) ^ 2 := by
-    simpa only [Z0T, S0] using
+    exact
       happ0 PrT Mo (FP * R) M1 (mul_nonneg hFP hR) hM1 hPrT hMo
   have hZ0D : covariantJetNormSq (I := I) (M := M) g 2 (Z0T - Z0U) ≤
       (D0 * D) ^ 2 := by
@@ -7852,7 +7860,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
         simp only [D0]
         exact reassociate_four_factor_sq_left C0 FP M1 D
   have hZ1T : covariantJetNormSq (I := I) (M := M) g 2 Z1T ≤ (S1 R) ^ 2 := by
-    simpa only [Z1T, S1] using
+    exact
       happ1 T3T Z0T Bt3 (S0 R) hBt3 (hS0 R hR) hT3T hZ0T
   have hZ1D : covariantJetNormSq (I := I) (M := M) g 2 (Z1T - Z1U) ≤
       (D1 R * D) ^ 2 := by
@@ -7863,7 +7871,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (Z1T - Z1U) ≤
           (P1 * ((Ct3 * D) * S0 R + Bt3 * (D0 * D))) ^ 2 := by
-        simpa only [Z1T, Z1U] using hraw
+        exact hraw
       _ = (D1 R * D) ^ 2 := by
         simp only [D1]
         simpa only [one_mul, mul_one] using
@@ -7875,7 +7883,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
     calc
       covariantJetNormSq (I := I) (M := M) g 2 Z2T ≤
           (C2 * (SM R * (1 + A)) * S1 R) ^ 2 := by
-        simpa only [Z2T] using hraw
+        exact hraw
       _ = (S2 R * (1 + A)) ^ 2 := by
         simp only [S2]
         exact reassociate_four_factor_sq_left C2 (SM R) (S1 R) (1 + A)
@@ -7893,7 +7901,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
     have huv : u ≤ v := by
       have hbase : DM R * S1 R ≤ DM R * S1 R * (1 + A) := by
         calc
-          DM R * S1 R = DM R * S1 R * 1 := by ring
+          DM R * S1 R = DM R * S1 R * 1 := (mul_one _).symm
           _ ≤ DM R * S1 R * (1 + A) :=
             mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hA)
               (mul_nonneg (hDM R hR) (hS1 R hR))
@@ -7901,8 +7909,8 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
         mul_le_mul_of_nonneg_right hbase hD
       calc
         u = P2 * (DM R * S1 R * D + SM R * D1 R * (1 + A) * D) := by
-          simp only [u]
-          ring
+          exact mixed_connection_pairing_reassociate_terms P2 (DM R) (S1 R)
+            (SM R) (1 + A) (D1 R) D
         _ ≤ P2 * (DM R * S1 R * (1 + A) * D +
             SM R * D1 R * (1 + A) * D) :=
           mul_le_mul_of_nonneg_left (add_le_add hfirst le_rfl) hP2
@@ -7916,7 +7924,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
       hExD hExU hZ1T hZ1D
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (Z2T - Z2U) ≤ u ^ 2 := by
-        simpa only [Z2T, Z2U, u] using hraw
+        exact hraw
       _ ≤ v ^ 2 := pow_le_pow_left₀ hu huv 2
       _ = (D2c R * (1 + A) * D) ^ 2 := rfl
   have hZ3T : covariantJetNormSq (I := I) (M := M) g 2 Z3T ≤
@@ -7930,7 +7938,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
     calc
       covariantJetNormSq (I := I) (M := M) g 2 Z3T ≤
           (C3 * Bt4 * (S2 R * (1 + A))) ^ 2 := by
-        simpa only [Z3T] using hraw
+        exact hraw
       _ = (S3 R * (1 + A)) ^ 2 := by
         simp only [S3]
         exact reassociate_four_factor_sq_left' C3 Bt4 (S2 R) (1 + A)
@@ -7945,7 +7953,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
       covariantJetNormSq (I := I) (M := M) g 2 (Z3T - Z3U) ≤
           (P3 * ((Ct4 * D) * (S2 R * (1 + A)) +
             Bt4 * (D2c R * (1 + A) * D))) ^ 2 := by
-        simpa only [Z3T, Z3U] using hraw
+        exact hraw
       _ = (D3c R * (1 + A) * D) ^ 2 := by
         simp only [D3c]
         exact mixed_pairing_scale_sq P3 Ct4 (S2 R) (1 + A) D Bt4 (D2c R)
@@ -7960,7 +7968,7 @@ theorem exists_lieCorrectionZeroMixedConnectionHalfDerivativeCoefficient_pairing
       covariantJetNormSq (I := I) (M := M) g 2 (Z4T - Z4U) ≤
           (P4 * ((Ct2 * D) * (S3 R * (1 + A)) +
             Bt2 * (D3c R * (1 + A) * D))) ^ 2 := by
-        simpa only [Z4T, Z4U] using hraw
+        exact hraw
       _ = (D4c R * (1 + A) * D) ^ 2 := by
         simp only [D4c]
         exact mixed_pairing_scale_sq P4 Ct2 (S3 R) (1 + A) D Bt2 (D3c R)

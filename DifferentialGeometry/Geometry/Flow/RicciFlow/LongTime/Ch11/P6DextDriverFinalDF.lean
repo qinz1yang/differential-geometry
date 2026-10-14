@@ -332,12 +332,70 @@ theorem hDextJF_of_drvResF_DW {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hevF hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
-    hseed, Phi, hPhi, hpinch, κU, phi, hκU, hphi, Q, a₀K, hHI, hδF, hscaleK, hbirthA, hpinchK0,
-    hslabK, hpinchF, hderF, hκR, hκRF, hpinchK0', hpinchF', θ₀, hθ₀, hsepρ⟩ :=
+  obtain ⟨qK, T₀K, recK, hrec⟩ :=
     hres A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hevF hlt
+  have hsep := hrec.1
+  have hrec := hrec.2
+  have hT₀K := hrec.1
+  have hrec := hrec.2
+  have hcanK := hrec.1
+  have hrec := hrec.2
+  have hacc := hrec.1
+  have hrec := hrec.2
+  have hrad := hrec.1
+  have hrec := hrec.2
+  have hord := hrec.1
+  have hrec := hrec.2
+  obtain ⟨Cst, hdepth⟩ := hrec
+  have hsurv := hdepth.1
+  have hdepth := hdepth.2
+  have hext := hdepth.1
+  have hdepth := hdepth.2
+  obtain ⟨r₀, w, hseedData⟩ := hdepth
+  have hr₀ := hseedData.1
+  have hseedData := hseedData.2
+  have hw := hseedData.1
+  have hseedData := hseedData.2
+  have hseed := hseedData.1
+  have hseedData := hseedData.2
+  obtain ⟨Phi, hpinchData⟩ := hseedData
+  have hPhi := hpinchData.1
+  have hpinchData := hpinchData.2
+  have hpinch := hpinchData.1
+  have hpinchData := hpinchData.2
+  obtain ⟨κU, phi, hlocalData⟩ := hpinchData
+  have hκU := hlocalData.1
+  have hlocalData := hlocalData.2
+  have hphi := hlocalData.1
+  have hlocalData := hlocalData.2
+  obtain ⟨Q, a₀K, hdriverData⟩ := hlocalData
+  have hHI := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hδF := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hscaleK := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hbirthA := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hpinchK0 := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hslabK := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hpinchF := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hderF := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hκR := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hκRF := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hpinchK0' := hdriverData.1
+  have hdriverData := hdriverData.2
+  have hpinchF' := hdriverData.1
+  have hdriverData := hdriverData.2
+  obtain ⟨θ₀, hθ₀, hsepρ⟩ := hdriverData
   have hσH : ∀ k, (σ k : ℝ) < (Kh k).horizon := fun k => (hevF k).2
   have hfin : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon := fun n =>
     (hevF n).1.trans (hevF n).2
@@ -381,7 +439,7 @@ theorem hDextJF_of_drvResF_DW {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun k τ x => ObservedHistory.hpin_rescaled_of_records_P6HI F records ind c hc k τ x)
     qK T₀K recK hsep hT₀K hcanK hacc hrad hord (by linarith only [hA] : (0 : ℝ) < A + 3)
     (fun k w => q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k)) (fun k => Tf / c k)
-    hsupK hTf (fun k => by simpa using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
+    hsupK hTf (fun k => by simpa only [one_pow, mul_one] using (hprep0 k).2.1) (fun k => (hprep0 k).2.2.1)
     (fun k => (hprep0 k).2.2.2)
     hwin hwin' hdσ'
   -- 前缀直接付的 driver 输入

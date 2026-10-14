@@ -108,8 +108,8 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
   have hn : 0 ≤ n := by
     dsimp only [n]
     exact Nat.cast_nonneg _
-  have hKpt : 0 ≤ Kpt := by dsimp only [Kpt]; positivity
-  have hK₀ : 0 ≤ K₀ := by dsimp only [K₀]; positivity
+  have hKpt : 0 ≤ Kpt := sq_nonneg _
+  have hK₀ : 0 ≤ K₀ := mul_nonneg hKpt hvol
   have hK₁ : 0 ≤ K₁ := by
     dsimp only [K₁]
     exact mul_nonneg
@@ -124,7 +124,17 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
         (rank_two_grid_nonneg (E := E) (I := I) (M := M)
           gBase Λ 2 Ch))
       (sq_nonneg Ch)
-  have hK : 0 ≤ K := by dsimp only [K]; positivity
+  have hK : 0 ≤ K :=
+    add_nonneg (add_nonneg (add_nonneg hKpt hK₀) hK₁) hK₂
+  have hKpt_le : Kpt ≤ K := by
+    calc
+      Kpt ≤ Kpt + K₀ := le_add_of_nonneg_right hK₀
+      _ ≤ Kpt + K₀ + K₁ := le_add_of_nonneg_right hK₁
+      _ ≤ K := le_add_of_nonneg_right hK₂
+  have hKsum_le : K₀ + K₁ + K₂ ≤ K := by
+    calc
+      K₀ + K₁ + K₂ ≤ Kpt + (K₀ + K₁ + K₂) := le_add_of_nonneg_left hKpt
+      _ = K := by simp only [K, add_assoc]
   refine ⟨ρ, Real.sqrt K, hρ, Real.sqrt_nonneg _, ?_⟩
   intro g hEq hjet T g₁ hT htie
   have hjet1 := hjet 1 (by norm_num)
@@ -141,7 +151,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
   have hN : 0 ≤ N := norm_nonneg _
   have hNρ : N ≤ ρ := by simpa only [N] using hT
   have hN1 : N ≤ 1 := hNρ.trans (by dsimp only [ρ]; exact min_le_left _ _)
-  have hδ : 0 ≤ δ := by dsimp only [δ]; positivity
+  have hδ : 0 ≤ δ := mul_nonneg hCop.le hN
   have hδfour : δ ≤ 1 / 4 := by
     calc
       δ = Cop * N := rfl
@@ -150,16 +160,18 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
         exact mul_le_mul_of_nonneg_left
           (by dsimp only [ρ]; exact min_le_right _ _) hCop.le
       _ = 1 / 4 := by field_simp [ne_of_gt hCop]
-  have hδhalf : δ < 1 / 2 := by linarith
-  have hδone : δ < 1 := by linarith
+  have hδhalf : δ < 1 / 2 := by linarith only [hδfour]
+  have hδone : δ < 1 := by linarith only [hδfour]
   have hbound : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) δ := by
     simpa only [δ, Cop, N] using
       (hs2_op_bound_action (I := I) (M := M) hDim g hact hCpt' hmor T)
   have hratio : δ / (1 - δ) ≤ 2 * δ := by
-    apply (div_le_iff₀ (by linarith : 0 < 1 - δ)).2
-    nlinarith [mul_nonneg hδ (show 0 ≤ 1 - 2 * δ by linarith)]
-  have hratio_nn : 0 ≤ δ / (1 - δ) := div_nonneg hδ (by linarith)
+    apply (div_le_iff₀ (sub_pos.mpr hδone)).2
+    nlinarith only [mul_nonneg hδ
+      (show 0 ≤ 1 - 2 * δ by linarith only [hδfour])]
+  have hratio_nn : 0 ≤ δ / (1 - δ) :=
+    div_nonneg hδ (sub_nonneg.mpr hδone.le)
   have hjetSum :
       ∑ j ∈ Finset.range 3,
           ‖iteratedCovGrad (I := I) g 0 2 j T‖ ≤ Ch * N := by
@@ -246,7 +258,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
           Cinv i * invJetGrid (I := I) (M := M) g T i x := by
       intro x
       simpa only [invJetGrid] using
-        (hinv g g₁ T htie (show δ ≤ (1 / 2 : ℝ) by linarith)
+        (hinv g g₁ T htie hδhalf.le
           hδ hbound i x)
     have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
       (I := I) (M := M) g 2 (2 + i)
@@ -285,7 +297,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
     have hf₂ : f 2 ≤ K₂ * N ^ 2 := by simpa only [f] using hinv₂
     calc
       ∑ j ∈ Finset.range 3, f j = f 0 + f 1 + f 2 := by
-        norm_num [Finset.sum_range_succ]
+        simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
       _ ≤ K₀ * N ^ 2 + K₁ * N ^ 2 + K₂ * N ^ 2 :=
         add_le_add (add_le_add hf₀ hf₁) hf₂
       _ = (K₀ + K₁ + K₂) * N ^ 2 := by ring
@@ -296,17 +308,11 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
     intro x
     refine (hinv₀_pt x).trans ?_
     rw [mul_pow, Real.sq_sqrt hK]
-    dsimp only [K]
-    nlinarith [mul_nonneg hKpt (sq_nonneg N),
-      mul_nonneg hK₀ (sq_nonneg N), mul_nonneg hK₁ (sq_nonneg N),
-      mul_nonneg hK₂ (sq_nonneg N)]
+    exact mul_le_mul_of_nonneg_right hKpt_le (sq_nonneg N)
   refine ⟨by simpa only [N] using hpt_final, ?_⟩
   refine hsum.trans ?_
   rw [mul_pow, Real.sq_sqrt hK]
-  dsimp only [K]
-  nlinarith [mul_nonneg hKpt (sq_nonneg N),
-    mul_nonneg hK₀ (sq_nonneg N), mul_nonneg hK₁ (sq_nonneg N),
-    mul_nonneg hK₂ (sq_nonneg N)]
+  exact mul_le_mul_of_nonneg_right hKsum_le (sq_nonneg N)
 
 end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
 

@@ -1408,6 +1408,39 @@ private lemma eLpNorm_riemannianMeasure_le_const_mul_wkpNormChart
   rw [show (∑ α ∈ S, ENNReal.ofReal (Cα α)) = ENNReal.ofReal (∑ α ∈ S, Cα α) from ?_]
   refine (ENNReal.ofReal_sum_of_nonneg (fun α _ => (hCα_pos α).le)).symm
 
+private lemma tendsto_one_div_natCast_add_one :
+    Tendsto (fun n : ℕ => 1 / (n + 1 : ℝ)) atTop (nhds 0) := by
+  have hcast : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop :=
+    tendsto_natCast_atTop_atTop
+  have h : Tendsto (fun n : ℕ => (n + 1 : ℝ)) atTop atTop :=
+    hcast.atTop_add tendsto_const_nhds
+  simpa only [zero_div] using (tendsto_const_nhds (x := (1 : ℝ))).div_atTop h
+
+private lemma uniformCauchySeqOn_of_norm_sub_le_reciprocal
+    {X : Type*} (v : ℕ → X → ℝ) (C : ℝ)
+    (hpair : ∀ n m (x : X), ‖v n x - v m x‖ ≤
+      C * (1 / (n + 1 : ℝ) + 1 / (m + 1 : ℝ))) :
+    UniformCauchySeqOn v atTop Set.univ := by
+  have hlimit : Tendsto (fun n : ℕ => C * (1 / (n + 1 : ℝ))) atTop (nhds 0) := by
+    simpa only [mul_zero] using
+      (tendsto_const_nhds (x := C)).mul tendsto_one_div_natCast_add_one
+  rw [Metric.uniformCauchySeqOn_iff]
+  intro ε hε
+  obtain ⟨N, hN⟩ := (Metric.tendsto_atTop.mp hlimit) (ε / 2) (half_pos hε)
+  have htail : ∀ n ≥ N, C * (1 / (n + 1 : ℝ)) < ε / 2 := by
+    intro n hn
+    have h := hN n hn
+    rw [Real.dist_eq, sub_zero] at h
+    exact (le_abs_self _).trans_lt h
+  refine ⟨N, ?_⟩
+  intro n hn m hm x _
+  calc
+    dist (v n x) (v m x) = ‖v n x - v m x‖ := dist_eq_norm _ _
+    _ ≤ C * (1 / (n + 1 : ℝ) + 1 / (m + 1 : ℝ)) := hpair n m x
+    _ = C * (1 / (n + 1 : ℝ)) + C * (1 / (m + 1 : ℝ)) := mul_add _ _ _
+    _ < ε / 2 + ε / 2 := add_lt_add (htail n hn) (htail m hm)
+    _ = ε := add_halves ε
+
 theorem morrey_C0_embedding_of_compact
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1435,7 +1468,7 @@ theorem morrey_C0_embedding_of_compact
     have hd_one_le : (1 : ℝ) ≤ (Module.finrank ℝ E : ℝ) := by
       have : 1 ≤ Module.finrank ℝ E := NeZero.one_le
       exact_mod_cast this
-    linarith
+    exact hd_one_le.trans hp.le
   have hp_enn_one : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
     rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 from by simp]
     exact ENNReal.ofReal_le_ofReal hp_one
@@ -1460,6 +1493,21 @@ theorem morrey_C0_embedding_of_compact
   have hv_mem : ∀ n, MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p) (v n) := fun n =>
     DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
       (I := I) (M := M) hp_enn_one (hv_smooth n)
+  have hv_sub_u_mem : ∀ n, MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p)
+      (fun x => v n x - u x) := fun n =>
+    MemWkpChart_sub (I := I) (M := M) hp_enn_one (hv_mem n) hu
+  have hv_sub_u_norm : ∀ n,
+      wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) (fun x => v n x - u x) =
+        wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) (fun x => u x - v n x) := by
+    intro n
+    have h := wkpNormChart_const_smul (I := I) (M := M) hp_enn_one (-1)
+      (MemWkpChart_sub (I := I) (M := M) hp_enn_one hu (hv_mem n))
+    have h_eq : (fun x : M => -1 * (u x - v n x)) = (fun x => v n x - u x) := by
+      funext x
+      rw [neg_one_mul, neg_sub]
+    rw [h_eq] at h
+    rw [h]
+    simp
   have h_diff_smooth : ∀ n m, ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => v n x - v m x) :=
     fun n m => (hv_smooth n).sub (hv_smooth m)
   have h_pair_sup : ∀ n m (x : M), ‖v n x - v m x‖ ≤
@@ -1473,41 +1521,23 @@ theorem morrey_C0_embedding_of_compact
         ENNReal.ofReal (1 / (n + 1 : ℝ)) + ENNReal.ofReal (1 / (m + 1 : ℝ)) := by
     intro n m
     have h_decomp : (fun x : M => v n x - v m x) =
-        fun x : M => (u x - v m x) + (-(u x - v n x)) := by
-      funext x; ring
+        fun x : M => (v n x - u x) + (u x - v m x) := by
+      funext x
+      exact (sub_add_sub_cancel _ _ _).symm
     rw [h_decomp]
-    have h_diff_n_mem : MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p)
-        (fun x => -(u x - v n x)) :=
-      MemWkpChart_neg (I := I) (M := M) hp_enn_one
-        (MemWkpChart_sub (I := I) (M := M) hp_enn_one hu (hv_mem n))
     have h_diff_m_mem : MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p)
         (fun x => u x - v m x) :=
       MemWkpChart_sub (I := I) (M := M) hp_enn_one hu (hv_mem m)
-    have h_tri := wkpNormChart_add_le (I := I) (M := M) hp_enn_one h_diff_m_mem h_diff_n_mem
+    have h_tri := wkpNormChart_add_le (I := I) (M := M) hp_enn_one
+      (hv_sub_u_mem n) h_diff_m_mem
     refine h_tri.trans ?_
-    have h_neg_eq :
-        wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p)
-          (fun x => -(u x - v n x)) =
-        wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) (fun x => u x - v n x) := by
-      have h := wkpNormChart_const_smul (I := I) (M := M) hp_enn_one (-1)
-        (MemWkpChart_sub (I := I) (M := M) hp_enn_one hu (hv_mem n))
-      have h_eq : (fun x : M => -1 * (u x - v n x)) = (fun x => -(u x - v n x)) := by
-        funext x; ring
-      rw [h_eq] at h
-      rw [h]
-      simp
-    rw [h_neg_eq]
-    rw [add_comm]
+    rw [hv_sub_u_norm n]
     exact add_le_add (hv_close n) (hv_close m)
+  have h_decay_real : Tendsto (fun n : ℕ => 1 / (n + 1 : ℝ)) atTop (nhds 0) :=
+    tendsto_one_div_natCast_add_one
   have h_decay_to_zero : Tendsto (fun n : ℕ => ENNReal.ofReal (1 / (n + 1 : ℝ)))
       atTop (nhds 0) := by
-    have hReal : Tendsto (fun n : ℕ => 1 / (n + 1 : ℝ)) atTop (nhds 0) := by
-      have h1 : Tendsto (fun n : ℕ => (n + 1 : ℝ)) atTop atTop := by
-        have h2 : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop :=
-          tendsto_natCast_atTop_atTop
-        exact h2.atTop_add tendsto_const_nhds
-      simpa using (tendsto_const_nhds (x := (1 : ℝ))).div_atTop h1
-    simpa [ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal hReal
+    simpa only [ENNReal.ofReal_zero] using ENNReal.tendsto_ofReal h_decay_real
   have h_pair_real : ∀ n m (x : M), ‖v n x - v m x‖ ≤
       Cmorrey * ((1 / (n + 1 : ℝ)) + (1 / (m + 1 : ℝ))) := by
     intro n m x
@@ -1525,52 +1555,8 @@ theorem morrey_C0_embedding_of_compact
       rw [ENNReal.toReal_ofReal (by positivity)]
     rw [h_sum_eq] at h_le
     exact h_le
-  have h_uniform_cauchy : UniformCauchySeqOn v atTop Set.univ := by
-    rw [Metric.uniformCauchySeqOn_iff]
-    intro ε hε
-    by_cases hCm_zero : Cmorrey = 0
-    · refine ⟨0, ?_⟩
-      intro n _ m _ x _
-      have := h_pair_real n m x
-      rw [hCm_zero, zero_mul] at this
-      have hpos : 0 < ε := hε
-      have hineq : dist (v n x) (v m x) = ‖v n x - v m x‖ := by
-        rw [dist_eq_norm]
-      rw [hineq]
-      linarith
-    · have hCm_pos : 0 < Cmorrey := lt_of_le_of_ne hCmorrey_nn (Ne.symm hCm_zero)
-      have hε' : 0 < ε / (2 * Cmorrey) := by positivity
-      obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ n ≥ N, (1 / (n + 1 : ℝ)) < ε / (2 * Cmorrey) := by
-        have hReal : Tendsto (fun n : ℕ => 1 / (n + 1 : ℝ)) atTop (nhds 0) := by
-          have h1 : Tendsto (fun n : ℕ => (n + 1 : ℝ)) atTop atTop := by
-            have h2 : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop :=
-              tendsto_natCast_atTop_atTop
-            exact h2.atTop_add tendsto_const_nhds
-          simpa using (tendsto_const_nhds (x := (1 : ℝ))).div_atTop h1
-        rw [Metric.tendsto_atTop] at hReal
-        obtain ⟨N, hN⟩ := hReal _ hε'
-        refine ⟨N, ?_⟩
-        intro n hn
-        have h := hN n hn
-        rw [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)] at h
-        exact h
-      refine ⟨N, ?_⟩
-      intro n hn m hm x _
-      have h_n_lt : (1 / (n + 1 : ℝ)) < ε / (2 * Cmorrey) := hN n hn
-      have h_m_lt : (1 / (m + 1 : ℝ)) < ε / (2 * Cmorrey) := hN m hm
-      have h_sum_lt : (1 / (n + 1 : ℝ)) + (1 / (m + 1 : ℝ)) < ε / Cmorrey := by
-        have : ε / Cmorrey = ε / (2 * Cmorrey) + ε / (2 * Cmorrey) := by
-          field_simp; ring
-        rw [this]
-        linarith
-      have h_dist : dist (v n x) (v m x) = ‖v n x - v m x‖ := by rw [dist_eq_norm]
-      rw [h_dist]
-      have h_bd := h_pair_real n m x
-      have h_step : Cmorrey * ((1 / (n + 1 : ℝ)) + (1 / (m + 1 : ℝ))) < Cmorrey * (ε / Cmorrey) :=
-        mul_lt_mul_of_pos_left h_sum_lt hCm_pos
-      have h_simp : Cmorrey * (ε / Cmorrey) = ε := by
-        field_simp
-      linarith
+  have h_uniform_cauchy : UniformCauchySeqOn v atTop Set.univ :=
+    uniformCauchySeqOn_of_norm_sub_le_reciprocal v Cmorrey h_pair_real
   have h_pw_cauchy : ∀ x : M, CauchySeq (fun n => v n x) := by
     intro x
     rw [Metric.cauchySeq_iff]
@@ -1656,39 +1642,14 @@ theorem morrey_C0_embedding_of_compact
         wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u +
           ENNReal.ofReal (1 / (n + 1 : ℝ)) := by
     intro n
-    have h_decomp : v n = fun x => u x + (v n x - u x) := by funext x; ring
-    have h_diff_n_mem : MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p)
-        (fun x => v n x - u x) := by
-      have hneg : MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p)
-          (fun x => -(u x - v n x)) :=
-        MemWkpChart_neg (I := I) (M := M) hp_enn_one
-          (MemWkpChart_sub (I := I) (M := M) hp_enn_one hu (hv_mem n))
-      have h_eq : (fun x : M => -(u x - v n x)) = (fun x : M => v n x - u x) := by
-        funext x; ring
-      rw [h_eq] at hneg
-      exact hneg
+    have h_decomp : v n = fun x => (v n x - u x) + u x := by
+      funext x
+      exact (sub_add_cancel _ _).symm
     rw [h_decomp]
-    have h_tri := wkpNormChart_add_le (I := I) (M := M) hp_enn_one hu h_diff_n_mem
+    have h_tri := wkpNormChart_add_le (I := I) (M := M) hp_enn_one (hv_sub_u_mem n) hu
     refine h_tri.trans ?_
-    have h_neg_eq : wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p)
-        (fun x => v n x - u x) =
-          wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p)
-            (fun x => u x - v n x) := by
-      have h := wkpNormChart_const_smul (I := I) (M := M) hp_enn_one (-1)
-        (MemWkpChart_sub (I := I) (M := M) hp_enn_one hu (hv_mem n))
-      have h_eq1 : (fun x : M => -1 * (u x - v n x)) = (fun x => -(u x - v n x)) := by
-        funext x; ring
-      have h_eq2 : (fun x : M => -(u x - v n x)) = (fun x => v n x - u x) := by
-        funext x; ring
-      rw [h_eq1] at h
-      have h_smul := h
-      rw [h_eq2] at h_smul
-      have h' := wkpNormChart_const_smul (I := I) (M := M) hp_enn_one (-1) hu
-      have h_eq3 : (fun x : M => -1 * u x) = -u := by funext x; rw [neg_one_mul]; rfl
-      rw [h_smul]; simp
-    rw [h_neg_eq]
-    gcongr
-    exact hv_close n
+    rw [hv_sub_u_norm n, add_comm]
+    exact add_le_add le_rfl (hv_close n)
   have h_wkp_vn_real : ∀ n,
       (wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) (v n)).toReal ≤
         Nu + 1 / (n + 1 : ℝ) := by
@@ -1714,14 +1675,8 @@ theorem morrey_C0_embedding_of_compact
     (continuous_norm.tendsto _).comp (hũ_tendsto x)
   have h_rhs_tendsto : Tendsto (fun n : ℕ => Cmorrey * (Nu + 1 / (n + 1 : ℝ)))
       atTop (nhds (Cmorrey * Nu)) := by
-    have h1 : Tendsto (fun n : ℕ => 1 / (n + 1 : ℝ)) atTop (nhds 0) := by
-      have h2 : Tendsto (fun n : ℕ => (n + 1 : ℝ)) atTop atTop := by
-        have h3 : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop :=
-          tendsto_natCast_atTop_atTop
-        exact h3.atTop_add tendsto_const_nhds
-      simpa using (tendsto_const_nhds (x := (1 : ℝ))).div_atTop h2
     have h2 : Tendsto (fun n : ℕ => Nu + 1 / (n + 1 : ℝ)) atTop (nhds (Nu + 0)) :=
-      tendsto_const_nhds.add h1
+      tendsto_const_nhds.add h_decay_real
     have h3 : Tendsto (fun n : ℕ => Cmorrey * (Nu + 1 / (n + 1 : ℝ)))
         atTop (nhds (Cmorrey * (Nu + 0))) :=
       tendsto_const_nhds.mul h2

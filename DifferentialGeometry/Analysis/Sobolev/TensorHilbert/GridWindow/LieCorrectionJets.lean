@@ -584,10 +584,10 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
     operatorFieldCompositionGridConstant_nonneg (u := 0) (v := 0) hCtr2_nn hKtr4_nn i
   set Kmark : ℕ → ℝ := fun i => (2 : ℝ) ^ 2 * (2 * Khalf i + 2 * Khalf i)
     with hKmark_def
-  have hKmark_nn : ∀ i, 0 ≤ Kmark i := fun i => by
-    have := hKhalf_nn i
-    simp only [hKmark_def]
-    nlinarith
+  have hKmark_nn : ∀ i, 0 ≤ Kmark i := fun i =>
+    mul_nonneg (sq_nonneg (2 : ℝ))
+      (add_nonneg (mul_nonneg zero_le_two (hKhalf_nn i))
+        (mul_nonneg zero_le_two (hKhalf_nn i)))
   refine ⟨fun i => Kmark i * markOneConst i,
     fun i => mul_nonneg (hKmark_nn i) (markOneConst_nn i), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hP0 n x
@@ -595,7 +595,7 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
       (lieCorrectionZeroMixedConnectionBackgroundDifferenceCoefficient (I := I) (M := M) g₀ g₁ gB) 0 Kbg := by
     refine hasMarkedGridWindow_of_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ P _ ?_
     intro i y
-    simpa only [lieCorrectionZeroMixedConnectionBackgroundDifferenceCoefficient] using hbg g₁ P htie hP0 i y
+    exact hbg g₁ P htie hP0 i y
   have hmcdP : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀) 1 Kmcd :=
     hmcd g₁ P htie hδ_le hδ0 hδ hP0
@@ -625,12 +625,10 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
   have hM2 : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2
         (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)) 1 KM2 := by
-    rw [hKM2_def]
     exact hasMarkedGridWindow_slotExtendIter (I := I) (M := M) g₀ P 2 hmcdP
   have hM3 : HasMarkedGridWindow (I := I) (M := M) g₀ P
       (slotExtendIter (I := I) (M := M) g₀ 0 3 3
         (lieCorrectionZeroMixedConnectionBackgroundDifferenceCoefficient (I := I) (M := M) g₀ g₁ gB)) 0 KB3 := by
-    rw [hKB3_def]
     exact hasMarkedGridWindow_slotExtendIter (I := I) (M := M) g₀ P 3 hKappa
   have hhalf : ∀ σ : Equiv.Perm (Fin 4),
       HasMarkedGridWindow (I := I) (M := M) g₀ P
@@ -648,9 +646,7 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
     have htr4' := hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
       (reindexedPureTrace (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne) _
       hCtr4_nn hKmid_nn hT4 hmid
-    simpa only [lieCorrectionZeroMixedConnectionBackgroundDifferenceHalfExpansion,
-      hKhalf_def] using
-      hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
+    exact hasMarkedGridWindow_operatorFieldComp (I := I) (M := M) g₀ P
       (reindexedPureTrace (I := I) (M := M) g₀ g₁ 2 σ) _
       hCtr2_nn hKtr4_nn (hT2 σ) htr4'
   have hmark : HasMarkedGridWindow (I := I) (M := M) g₀ P
@@ -658,8 +654,7 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
         lieCorrectionZeroMixedConnection (I := I) (M := M) g₀ g₁ g₀) 1 Kmark := by
     refine hasMarkedGridWindow_congr (I := I) (M := M) g₀ P
       (lieCorrectionZeroMixedConnection_sub_reference_eq_backgroundDifferenceExpansion (I := I) (M := M) g₀ g₁ gB) ?_
-    simpa only [hKmark_def] using
-      hasMarkedGridWindow_smul (I := I) (M := M) g₀ P (2 : ℝ)
+    exact hasMarkedGridWindow_smul (I := I) (M := M) g₀ P (2 : ℝ)
         (hasMarkedGridWindow_add (I := I) (M := M) g₀ P (hhalf lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
           (hhalf (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)))
   calc
@@ -674,7 +669,8 @@ theorem amixBackgroundAntidiagonalTupleGridWindow (g₀ gB : SmoothRiemannianMet
       mul_le_mul_of_nonneg_left
         (mark_one_antidiagonalTupleGridWindow _ (covariantJetFiberNormSqGrid_nonneg (I := I) (M := M) g₀ P x) n) (hKmark_nn n)
     _ = (Kmark n * markOneConst n) * Combinatorics.antidiagonalTupleGridWindow
-          (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + 2) := by ring
+          (covariantJetFiberNormSqGrid (I := I) (M := M) g₀ P x) (n + 2) :=
+      (mul_assoc _ _ _).symm
 
 theorem lieCorrectionZeroMixedConnectionJet (hDim : Module.finrank ℝ E = 3)
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

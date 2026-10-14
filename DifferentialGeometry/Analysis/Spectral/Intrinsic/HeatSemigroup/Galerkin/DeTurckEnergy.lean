@@ -1065,6 +1065,19 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
     rw [hTs_coeff_off i hi, mul_zero]
   have hzero : (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • (0 : SmoothCcTensor g₀ 0 2) :=
     (zero_smul _ _).symm
+  have hembed0 : (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
+      smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
+        (0 : SmoothCcTensor g₀ 0 2) := by
+    refine TensorHs.ext ?_
+    funext j
+    rw [TensorHs.zero_coeff, smoothCcToTensorHs_coeff,
+      show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _,
+      tensorL2Coeff_eq_inner, inner_zero_right]
+  have hscale0 : radialScaleSmooth (I := I) (M := M) g₀ a R₀
+      (0 : SmoothCcTensor g₀ 0 2) = (0 : SmoothCcTensor g₀ 0 2) := by
+    rw [radialScaleSmooth, smul_zero]
+  have htie0 := htie (0 : SmoothCcTensor g₀ 0 2)
+  simp only [hscale0, ← hembed0] at htie0
   have hLHS_eq : ∀ i,
       (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
             (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) Ts)).coeff i -
@@ -1079,50 +1092,13 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
                   rw [hzero, smoothCcToTensorHs_smul, tensorHs_norm_smul]
                   simpa using hR₀.le)))).coeff i := by
     intro i
-    have hNT : (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-          (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) Ts)).coeff i =
-        (smoothCcToTensorHs (I := I) (M := M) g₀ (σ - 1)
-          (deTurckSmoothRemainder (I := I) g₀ g_bg T₀ hδ_lt (hδ_fibre T₀ hball))).coeff i := by
-      rw [htie Ts, deTurckSmoothN_coeff, smoothCcToTensorHs_coeff]
-    have hN0 : (deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))).coeff i =
-        (smoothCcToTensorHs (I := I) (M := M) g₀ (σ - 1)
-          (deTurckSmoothRemainder (I := I) g₀ g_bg (0 : SmoothCcTensor g₀ 0 2) hδ_lt
-            (hδ_fibre (0 : SmoothCcTensor g₀ 0 2)
-              (by
-                rw [hzero, smoothCcToTensorHs_smul, tensorHs_norm_smul]
-                simpa using hR₀.le)))).coeff i := by
-      have hembed0 : (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) =
-          smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
-            (0 : SmoothCcTensor g₀ 0 2) := by
-        refine TensorHs.ext ?_
-        funext j
-        rw [TensorHs.zero_coeff, smoothCcToTensorHs_coeff,
-          show SmoothCcTensor.toL2 (0 : SmoothCcTensor g₀ 0 2) = 0 from map_zero _,
-          tensorL2Coeff_eq_inner, inner_zero_right]
-      have hscale0 : radialScaleSmooth (I := I) (M := M) g₀ a R₀
-          (0 : SmoothCcTensor g₀ 0 2) = (0 : SmoothCcTensor g₀ 0 2) := by
-        rw [radialScaleSmooth, smul_zero]
-      have hRemEq : ∀ (hp :
-        DifferentialGeometry.Analysis.Spectral.MetricRealization.metricCauchySchwarzBound
-              (I := I) (M := M) g₀
-              (DifferentialGeometry.Analysis.Spectral.MetricRealization.ccTensorBilinSymm
-                (I := I) g₀ (radialScaleSmooth (I := I) (M := M) g₀ a R₀
-                  (0 : SmoothCcTensor g₀ 0 2))) δ)
-            (hp0 :
-              DifferentialGeometry.Analysis.Spectral.MetricRealization.metricCauchySchwarzBound
-              (I := I) (M := M) g₀
-              (DifferentialGeometry.Analysis.Spectral.MetricRealization.ccTensorBilinSymm
-                (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
-            deTurckSmoothRemainder (I := I) g₀ g_bg
-                (radialScaleSmooth (I := I) (M := M) g₀ a R₀ (0 : SmoothCcTensor g₀ 0 2))
-                hδ_lt hp =
-              deTurckSmoothRemainder (I := I) g₀ g_bg (0 : SmoothCcTensor g₀ 0 2) hδ_lt hp0 := by
-        rw [hscale0]; intro hp hp0; rfl
-      conv_lhs => rw [hembed0]
-      rw [htie (0 : SmoothCcTensor g₀ 0 2), deTurckSmoothN_coeff,
-        smoothCcToTensorHs_coeff, hRemEq]
-    rw [hNT, hN0]
+    have hNT := congrArg
+      (fun v : TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) => v.coeff i) (htie Ts)
+    have hN0 := congrArg
+      (fun v : TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ) => v.coeff i) htie0
+    exact congrArg₂ (fun x y : ℝ => x - y)
+      (by simpa only [deTurckSmoothN_coeff, smoothCcToTensorHs_coeff] using hNT)
+      (by simpa only [deTurckSmoothN_coeff, smoothCcToTensorHs_coeff] using hN0)
   have hRHS_scale : ∀ (τ : ℝ) (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2),
       (smoothCcToTensorHs (I := I) (M := M) g₀ τ T₀).coeff i =
         c * (smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i := by
@@ -1153,17 +1129,7 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
       refine Finset.sum_congr rfl (fun i hi => ?_)
       rw [← smoothCcToTensorHs_coeff (I := I) (M := M) g₀ τ Tb i, ← hbridge τ,
         finiteEigenComboHs_coeff, ite_eq_left hi]
-    calc (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
-        ((smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i) ^ 2)
-        = ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
-          (tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-            (SmoothCcTensor.toL2 (ccTensor02Symm (I := I) (M := M) g₀ Tb)) i) ^ 2 := hstep1
-      _ ≤ ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
-          (tensorL2Coeff (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)
-            (SmoothCcTensor.toL2 Tb) i) ^ 2 := hstep2
-      _ = ∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ * (U N t i) ^ 2 := hstep3
+    exact hstep1.le.trans (hstep2.trans hstep3.le)
   have hRHS_le : ∀ (τ : ℝ),
       Real.sqrt (∑ i ∈ S, tensorSobolevWeight (I := I) (M := M) i τ *
         ((smoothCcToTensorHs (I := I) (M := M) g₀ τ T₀).coeff i) ^ 2) ≤
@@ -1194,7 +1160,6 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
               (smoothCcToTensorHs (I := I) (M := M) g₀ τ Ts).coeff i ^ 2 := one_mul _
     exact le_trans hstep (hD2 τ)
   have hkey := hsplit S k T₀ hTsymm hball hsupp
-  rw [← hσ] at hkey
   have hLHS_rw :
       Real.sqrt (∑ i ∈ S,
           tensorSobolevWeight (I := I) (M := M) i (σ - 1) *
@@ -1215,16 +1180,11 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
                       rw [hzero, smoothCcToTensorHs_smul, tensorHs_norm_smul]
                       simpa using hR₀.le)))).coeff i) ^ 2) := by
     refine congrArg Real.sqrt (Finset.sum_congr rfl (fun i _ => ?_))
-    rw [show (smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2)
-        (ccTensor02Symm (I := I) (M := M) g₀
-          (finiteEigenCombo (I := I) (M := M) g₀ S (U N t)))) =
-        smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) Ts from by
-      rw [hTs_def, hTb_def]]
-    rw [hLHS_eq i]
-  rw [hLHS_rw]
-  refine le_trans hkey ?_
-  exact add_le_add (mul_le_mul_of_nonneg_left (hRHS_le (σ + 1)) hCδ₀_nn)
-    (mul_le_mul_of_nonneg_left (hRHS_le σ) (hCrem_nn k))
+    exact congrArg (fun x : ℝ => tensorSobolevWeight (I := I) (M := M) i (σ - 1) * x ^ 2)
+      (hLHS_eq i)
+  exact hLHS_rw.le.trans (hkey.trans
+    (add_le_add (mul_le_mul_of_nonneg_left (hRHS_le (σ + 1)) hCδ₀_nn)
+      (mul_le_mul_of_nonneg_left (hRHS_le σ) (hCrem_nn k))))
 
 set_option backward.isDefEq.respectTransparency false in
 private lemma deTurckSobolevNHa2Symm_finiteEigenComboHs_eq

@@ -665,6 +665,11 @@ def lvlEps (l : Fin 2) : ℝ := if l.val = 1 then -1 else 1
 
 def lvlOf (b : Bool) : Fin 2 := if b then 1 else 0
 
+private theorem eq_lvlOf_of_level_eq (a b : ℝ) (hab : a < b) (l : Fin 2) (d : Bool)
+    (h : (if (lvlOf d).val = 1 then b else a) = (if decide (l.val = 1) then b else a)) :
+    l = lvlOf d := by
+  cases d <;> fin_cases l <;> simp_all [lvlOf, hab.ne, Ne.symm hab.ne]
+
 theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i x₀)
     (c : Fin 2 → PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind)
       (Circle × ℝ) B.Carrier ∞)
@@ -812,13 +817,9 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     have hl' : l' = lvlOf b := by
       have h1 := lc.level l' t₁
       rw [ht₁, hy] at h1
-      have hne := hab.ne
-      revert h1
-      cases b <;> fin_cases l' <;>
-        simp only [lvlOf, Bool.false_eq_true, ↓reduceIte, Fin.isValue, Fin.coe_ofNat_eq_mod,
-          Nat.zero_mod, Nat.mod_succ, zero_ne_one, one_ne_zero, SplitData.levelCircles,
-          Fin.zero_eta, Fin.mk_one, decide_false, decide_true, imp_self, imp_false, lc] <;>
-        intro h1 <;> first | exact hne h1 | exact hne h1.symm
+      change (if (lvlOf b).val = 1 then D.level i.succ else D.level i.castSucc) =
+        (if decide (l'.val = 1) then D.level i.succ else D.level i.castSucc) at h1
+      exact eq_lvlOf_of_level_eq _ _ hab l' b h1
     subst hl'
     obtain ⟨t', ht'⟩ := hcov (lvlOf b) t₁
     have hy' : hc (lvlOf b) (t', halfZero) = sd.e.symm x := by
@@ -838,6 +839,10 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
       (pieceToCore D hab hreg x₀ ha) (isSmoothEmbedding_pieceToCore D hab hreg x₀ ha) sd.e.symm
   let U : Set (slabSet mobiusHeight 0 2) := {y | 0 < mobiusHeight y.val ∧ mobiusHeight y.val < 2}
+  have hbandInterior : ∀ y : slabSet mobiusHeight 0 2,
+      1 / 4 ≤ mobiusHeight y.val ∧ mobiusHeight y.val ≤ 2 - 1 / 4 → y ∈ U := fun y hy =>
+    ⟨lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1 / 4) hy.1,
+      lt_of_le_of_lt hy.2 (by norm_num : (2 : ℝ) - 1 / 4 < 2)⟩
   have hcontH : Continuous fun y : slabSet mobiusHeight 0 2 => mobiusHeight y.val :=
     contMDiff_mobiusHeight.continuous.comp continuous_subtype_val
   have hUo : IsOpen U :=
@@ -883,30 +888,29 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     fun w hw => ⟨⟨w.val, rfl⟩, hw.2, Or.inl hw.1⟩
   have hGU : MapsTo G U V := by
     intro y hy
-    have hw : sd.e.symm y ∈ intS := (hintIff _).mpr (by rw [sd.e.apply_symm_apply]; exact hy)
+    have hw : sd.e.symm y ∈ intS :=
+      (hintIff _).mpr ((sd.e.apply_symm_apply y).symm ▸ hy)
     refine ⟨hlocS _ hw, ?_⟩
     change coreToPiece D hab hreg x₀ z₀ (pieceToCore D hab hreg x₀ ha (sd.e.symm y)) ∈ intS
-    rw [hctp _ (hlocS _ hw)]
-    exact hw
+    exact (hctp _ (hlocS _ hw)).symm ▸ hw
   have hψV : MapsTo ψG V U := fun z hz => (hintIff _).mp hz.2
   have hψG : ∀ y ∈ U, ψG (G y) = y := by
     intro y hy
-    have hw : sd.e.symm y ∈ intS := (hintIff _).mpr (by rw [sd.e.apply_symm_apply]; exact hy)
-    change sd.e (coreToPiece D hab hreg x₀ z₀ (pieceToCore D hab hreg x₀ ha (sd.e.symm y))) = y
-    rw [hctp _ (hlocS _ hw), sd.e.apply_symm_apply]
+    have hw : sd.e.symm y ∈ intS :=
+      (hintIff _).mpr ((sd.e.apply_symm_apply y).symm ▸ hy)
+    exact (congrArg sd.e (hctp _ (hlocS _ hw))).trans (sd.e.apply_symm_apply y)
   have hGψ : ∀ z ∈ V, G (ψG z) = z := by
     intro z hz
-    change pieceToCore D hab hreg x₀ ha (sd.e.symm (sd.e (coreToPiece D hab hreg x₀ z₀ z))) = z
-    rw [sd.e.symm_apply_apply]
-    exact pieceToCore_coreToPiece D hab hreg x₀ ha z₀ hz.1
+    exact (congrArg (pieceToCore D hab hreg x₀ ha)
+      (sd.e.symm_apply_apply (coreToPiece D hab hreg x₀ z₀ z))).trans
+      (pieceToCore_coreToPiece D hab hreg x₀ ha z₀ hz.1)
   have hGsm : ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ G :=
     (contMDiff_pieceToCore_shift D hab hreg x₀ ha).comp sd.e.symm.contMDiff
   have hψGs : ContMDiffOn (𝓡∂ 2) (𝓡∂ 2) ∞ ψG V :=
     sd.e.contMDiff.comp_contMDiffOn
       ((contMDiffOn_coreToPiece_shift D hab hreg x₀ z₀).mono inter_subset_left)
-  have hMU : ∀ x, ιM₀ x ∈ U := fun x => by
-    have h := hband (ιM₀ x) (Or.inr ⟨x, rfl⟩)
-    exact ⟨by linarith only [h.1], by linarith only [h.2]⟩
+  have hMU : ∀ x, ιM₀ x ∈ U := fun x =>
+    hbandInterior _ (hband (ιM₀ x) (Or.inr ⟨x, rfl⟩))
   have hMemb : Manifold.IsSmoothEmbedding (SurfaceModel.model mobiusBase.{u}.surface.kind)
       (𝓡∂ 2) ∞ (G ∘ ιM₀) :=
     isSmoothEmbedding_comp_of_localDiffeo (S' := mobiusBase.{u}.surface) rfl ιM₀ hembM G hG hUo
@@ -939,7 +943,8 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
         D.level i.castSucc + D.κ < D.f (G y).val ∧ D.f (G y).val < D.level i.succ - D.κ := by
     intro y h1 h2
     have hy : sd.e (sd.e.symm y) = y := sd.e.apply_symm_apply y
-    exact hη (sd.e.symm y) (by rw [hy]; exact h1) (by rw [hy]; linarith only [h2])
+    exact hη (sd.e.symm y) (hy.symm ▸ h1)
+      (hy.symm ▸ h2.trans (by norm_num : (2 : ℝ) - 1 / 4 ≤ 7 / 4))
   let cc : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡∂ 2) (Circle × ℝ) D.core.Carrier ∞ :=
     (cK.trans sd.e.symm.toPartialDiffeomorph).trans (pieceToCorePD D i x₀ z₀)
   have hccapp : ∀ p, cc p = G (cK p) := fun p => rfl
@@ -952,9 +957,8 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     · intro hp
       have hpK : p ∈ cK.source := by rw [hcKs]; exact hp
       have hb := hband (cK p) (Or.inl (cK.map_source hpK))
-      have hw : sd.e.symm (cK p) ∈ intS := (hintIff _).mpr (by
-        rw [sd.e.apply_symm_apply]
-        exact ⟨by linarith only [hb.1], by linarith only [hb.2]⟩)
+      have hw : sd.e.symm (cK p) ∈ intS :=
+        (hintIff _).mpr ((sd.e.apply_symm_apply (cK p)).symm ▸ hbandInterior _ hb)
       exact ⟨⟨hpK, mem_univ _⟩, hlocS _ hw⟩
   have hccT : ∀ y ∈ cc.target, ∃ p, p ∈ cc.source ∧ cc p = y := fun y hy =>
     ⟨cc.toPartialEquiv.symm y, cc.toPartialEquiv.map_target hy, cc.toPartialEquiv.right_inv hy⟩
@@ -982,12 +986,8 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
   · intro y hy
     obtain ⟨p, hp, rfl⟩ := hccT y hy
     exact hGK _
-  · intro t s hs hs1
-    change G (ιM₀ _) = G (cK (t, s))
-    rw [hMcol t s hs hs1]
-  · refine ⟨σc, fun t s hs hs1 => ?_⟩
-    change G (ιQ₀ _) = G (cK _)
-    rw [hσc t s hs hs1]
+  · exact fun t s hs hs1 => congrArg G (hMcol t s hs hs1)
+  · exact ⟨σc, fun t s hs hs1 => congrArg G (hσc t s hs hs1)⟩
   · exact fun l => (hjl l).1
   · intro l l' h
     have h1 := (hjl l).2
@@ -1015,11 +1015,12 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     have hk : sd.e (⟨w, hw⟩ : compSet D i x₀) ∈ range ιM₀ ∪ range ιQ₀ := by
       rw [hKcov]
       exact mem_univ _
-    have hGe : (G (sd.e (⟨w, hw⟩ : compSet D i x₀))).val = opensVal _ w := by
-      rw [hGval, sd.e.symm_apply_apply]
+    have hGe : (G (sd.e (⟨w, hw⟩ : compSet D i x₀))).val = opensVal _ w :=
+      congrArg (fun z : compSet D i x₀ => opensVal _ z.val)
+        (sd.e.symm_apply_apply (⟨w, hw⟩ : compSet D i x₀))
     rcases hk with ⟨x, hx⟩ | ⟨x, hx⟩
-    · exact Or.inl ⟨x, by change (G (ιM₀ x)).val = _; rw [hx, hGe]⟩
-    · exact Or.inr ⟨x, by change (G (ιQ₀ x)).val = _; rw [hx, hGe]⟩
+    · exact Or.inl ⟨x, (congrArg (fun z => (G z).val) hx).trans hGe⟩
+    · exact Or.inr ⟨x, (congrArg (fun z => (G z).val) hx).trans hGe⟩
   · intro x
     have hb := hband (ιM₀ x) (Or.inr ⟨x, rfl⟩)
     exact hGf _ hb.1 hb.2
@@ -1041,7 +1042,7 @@ theorem exists_split_pieces (i : Fin D.m) {x₀ : Ambient B} (sd : SplitData D i
     have hinj : ιM₀ x = ιQ₀ x' :=
       sd.e.symm.injective (injective_pieceToCore D hab hreg x₀ ha hxx)
     obtain ⟨t, ht⟩ := hov x x' hinj
-    exact ⟨t, by change G (ιM₀ x) = G (cK (t, 0)); rw [ht]⟩
+    exact ⟨t, congrArg G ht⟩
 
 end SplitPieces
 

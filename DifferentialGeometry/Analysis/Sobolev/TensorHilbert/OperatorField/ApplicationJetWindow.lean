@@ -288,6 +288,74 @@ theorem deTurckPrincipalCometricCoeff_perOrder_l2_ballUniform
     le_trans (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)) hi
   exact hKslot g₁ P hδ_le hδ htie hPball j hj_le
 
+private theorem productGridTerm_scalar_rpow_bound
+    (i j : ℕ) (hi1 : 1 ≤ i) (hjpos : 0 < j) (hji : j < i)
+    {Λ C Rtop Mbar Ival : ℝ}
+    (hΛ_nn : 0 ≤ Λ) (hC_nn : 0 ≤ C) (hRtop_nn : 0 ≤ Rtop)
+    (hMbar1 : 1 ≤ Mbar) (hΛ_le : Λ ≤ Mbar) (hC_le : C ≤ Mbar)
+    (hIval_nn : 0 ≤ Ival)
+    (hgn : Ival ^ ((j : ℝ) / (i : ℝ)) ≤
+      C * Λ ^ (2 * (1 - (j : ℝ) / (i : ℝ))) *
+        Rtop ^ (2 * (j : ℝ) / (i : ℝ))) :
+    Ival ≤ Mbar ^ (3 * i) * Rtop ^ 2 := by
+  have hi_pos : 0 < i := hi1
+  have hiR_pos : (0 : ℝ) < (i : ℝ) := by exact_mod_cast hi_pos
+  have hiR_ne : (i : ℝ) ≠ 0 := ne_of_gt hiR_pos
+  have hemR_pos : (0 : ℝ) < (j : ℝ) := by exact_mod_cast hjpos
+  have hemR_ne : (j : ℝ) ≠ 0 := ne_of_gt hemR_pos
+  have hMbar_nn : 0 ≤ Mbar := le_trans zero_le_one hMbar1
+  have hθ_nn : 0 ≤ (j : ℝ) / i := by positivity
+  have hθ_le1 : (j : ℝ) / i ≤ 1 := by
+    rw [div_le_one hiR_pos]; exact_mod_cast Nat.le_of_lt hji
+  have hexp1_nn : 0 ≤ 2 * (1 - (j : ℝ) / i) := by
+    exact mul_nonneg (by norm_num) (sub_nonneg.mpr hθ_le1)
+  have hexp1_le : 2 * (1 - (j : ℝ) / i) ≤ 2 := by
+    linarith only [hθ_nn]
+  have hΛpow : Λ ^ (2 * (1 - (j : ℝ) / i)) ≤ Mbar ^ (2 : ℕ) := by
+    calc Λ ^ (2 * (1 - (j : ℝ) / i)) ≤ Mbar ^ (2 * (1 - (j : ℝ) / i)) :=
+          Real.rpow_le_rpow hΛ_nn hΛ_le hexp1_nn
+      _ ≤ Mbar ^ (2 : ℝ) := Real.rpow_le_rpow_of_exponent_le hMbar1 hexp1_le
+      _ = Mbar ^ (2 : ℕ) := by rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  have hD_nn : 0 ≤ C * Λ ^ (2 * (1 - (j : ℝ) / i)) :=
+    mul_nonneg hC_nn (Real.rpow_nonneg hΛ_nn _)
+  have hD_le : C * Λ ^ (2 * (1 - (j : ℝ) / i)) ≤ Mbar ^ (3 : ℕ) := by
+    calc C * Λ ^ (2 * (1 - (j : ℝ) / i)) ≤ Mbar * Mbar ^ (2 : ℕ) :=
+          mul_le_mul hC_le hΛpow (Real.rpow_nonneg hΛ_nn _) hMbar_nn
+      _ = Mbar ^ (3 : ℕ) := by ring
+  have hidiv : (i : ℝ) / (j : ℝ) ≤ (i : ℝ) :=
+    div_le_self hiR_pos.le (by exact_mod_cast hjpos)
+  have hidiv_nn : 0 ≤ (i : ℝ) / (j : ℝ) := by positivity
+  have hIval_eq : Ival = (Ival ^ ((j : ℝ) / i)) ^ ((i : ℝ) / (j : ℝ)) := by
+    rw [← Real.rpow_mul hIval_nn]
+    rw [show ((j : ℝ) / i) * ((i : ℝ) / (j : ℝ)) = 1 by field_simp]
+    rw [Real.rpow_one]
+  have hRtoppow : (Rtop ^ (2 * (j : ℝ) / i)) ^ ((i : ℝ) / (j : ℝ)) = Rtop ^ 2 := by
+    rw [← Real.rpow_mul hRtop_nn]
+    rw [show (2 * (j : ℝ) / i) * ((i : ℝ) / (j : ℝ)) = 2 by field_simp]
+    rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  have hM3_one : (1 : ℝ) ≤ Mbar ^ (3 : ℕ) :=
+    le_trans hMbar1 (le_self_pow₀ hMbar1 (by norm_num))
+  have hDpow_le : (C * Λ ^ (2 * (1 - (j : ℝ) / i))) ^ ((i : ℝ) / (j : ℝ)) ≤
+      Mbar ^ (3 * i) := by
+    calc (C * Λ ^ (2 * (1 - (j : ℝ) / i))) ^ ((i : ℝ) / (j : ℝ))
+        ≤ (Mbar ^ (3 : ℕ)) ^ ((i : ℝ) / (j : ℝ)) :=
+          Real.rpow_le_rpow hD_nn hD_le hidiv_nn
+      _ ≤ (Mbar ^ (3 : ℕ)) ^ ((i : ℝ)) :=
+          Real.rpow_le_rpow_of_exponent_le hM3_one hidiv
+      _ = (Mbar ^ (3 : ℕ)) ^ (i : ℕ) := by rw [Real.rpow_natCast]
+      _ = Mbar ^ (3 * i) := by rw [← pow_mul]
+  calc Ival = (Ival ^ ((j : ℝ) / i)) ^ ((i : ℝ) / (j : ℝ)) := hIval_eq
+    _ ≤ (C * Λ ^ (2 * (1 - (j : ℝ) / i)) *
+          Rtop ^ (2 * (j : ℝ) / i)) ^ ((i : ℝ) / (j : ℝ)) :=
+        Real.rpow_le_rpow (Real.rpow_nonneg hIval_nn _) hgn hidiv_nn
+    _ = (C * Λ ^ (2 * (1 - (j : ℝ) / i))) ^ ((i : ℝ) / (j : ℝ)) *
+          (Rtop ^ (2 * (j : ℝ) / i)) ^ ((i : ℝ) / (j : ℝ)) := by
+        rw [Real.mul_rpow hD_nn (Real.rpow_nonneg hRtop_nn _)]
+    _ = (C * Λ ^ (2 * (1 - (j : ℝ) / i))) ^ ((i : ℝ) / (j : ℝ)) * Rtop ^ 2 := by
+        rw [hRtoppow]
+    _ ≤ Mbar ^ (3 * i) * Rtop ^ 2 :=
+        mul_le_mul_of_nonneg_right hDpow_le (sq_nonneg Rtop)
+
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem productGridTerm_integral_le_topOrderJetSq
@@ -324,46 +392,43 @@ private theorem productGridTerm_integral_le_topOrderJetSq
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
   set μ : MeasureTheory.Measure M := riemannianVolumeMeasure (I := I) (M := M) g₀ with hμ
   have : IsFiniteMeasure μ := by rw [hμ]; infer_instance
+  let F : ℕ → M → ℝ := fun j x =>
+    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
+      ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)
   set Rtop : ℝ := ‖iteratedCovGrad (I := I) g₀ 0 2 i P‖ with hRtop_def
   have hRtop_nn : 0 ≤ Rtop := norm_nonneg _
   have hi_pos : 0 < i := hi1
   have hiR_pos : (0 : ℝ) < (i : ℝ) := by exact_mod_cast hi_pos
   have hiR_ne : (i : ℝ) ≠ 0 := ne_of_gt hiR_pos
   have hnn : ∀ (j : ℕ) (x : M),
-      0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x) :=
+      0 ≤ F (j) x :=
     fun j x => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _
-  have hcont : ∀ j : ℕ, Continuous (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-      ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) := by
+  have hcont : ∀ j : ℕ, Continuous (fun x => F (j) x) := by
     intro j
     have hc := Integral.L2.SmoothCcTensor.continuous_inner_self (I := I) (M := M)
       (iteratedCovGrad (I := I) g₀ 0 2 j P)
     refine hc.congr (fun x => ?_)
+    dsimp only [F]
     rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g₀ 0 (2 + j) x
         ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x),
       ← Integral.L2.SmoothCcTensor.toFun_apply (I := I) (M := M)
         (iteratedCovGrad (I := I) g₀ 0 2 j P) x]
   have hint : ∀ j : ℕ, MeasureTheory.Integrable
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) μ := by
+      (fun x => F (j) x) μ := by
     intro j
     rw [hμ]
     exact integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ 0 (2 + j)
       (iteratedCovGrad (I := I) g₀ 0 2 j P)
   have hint_rpow : ∀ (j : ℕ) (p : ℝ), 0 ≤ p → MeasureTheory.Integrable
-      (fun x => (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) ^ p) μ := by
+      (fun x => (F (j) x) ^ p) μ := by
     intro j p hp
-    have hcp : Continuous (fun x => (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) ^ p) :=
+    have hcp : Continuous (fun x => (F (j) x) ^ p) :=
       (hcont j).rpow_const (fun x => Or.inr hp)
     exact hcp.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hint_prod : MeasureTheory.Integrable
-      (fun x => ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) μ := by
+      (fun x => ∏ m : Fin n, F (e m) x) μ := by
     have hcp : Continuous (fun x => ∏ m : Fin n,
-        riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) :=
+        F (e m) x) :=
       continuous_finsetProd Finset.univ (fun m _ => hcont (e m))
     exact hcp.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   refine ⟨hint_prod, ?_⟩
@@ -376,23 +441,17 @@ private theorem productGridTerm_integral_le_topOrderJetSq
   set Sset : Finset (Fin n) := Finset.univ.filter (fun m => 0 < e m) with hSset
   set Zset : Finset (Fin n) := Finset.univ.filter (fun m => ¬ (0 < e m)) with hZset
   have hsplit : ∀ x : M,
-      (∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) =
-        (∏ m ∈ Sset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) *
-          (∏ m ∈ Zset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) := by
+      (∏ m : Fin n, F (e m) x) =
+        (∏ m ∈ Sset, F (e m) x) *
+          (∏ m ∈ Zset, F (e m) x) := by
     intro x
     rw [hSset, hZset]
     exact (Finset.prod_filter_mul_prod_filter_not Finset.univ (fun m => 0 < e m)
-      (fun m => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))).symm
+      (fun m => F (e m) x)).symm
   have hZbound : ∀ x : M,
-      (∏ m ∈ Zset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ≤ Λ ^ (2 * Zset.card) := by
+      (∏ m ∈ Zset, F (e m) x) ≤ Λ ^ (2 * Zset.card) := by
     intro x
-    calc (∏ m ∈ Zset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
+    calc (∏ m ∈ Zset, F (e m) x)
         ≤ ∏ _m ∈ Zset, Λ ^ 2 := by
           apply Finset.prod_le_prod₀ (fun m _ => hnn (e m) x)
           intro m hm
@@ -407,6 +466,12 @@ private theorem productGridTerm_integral_le_topOrderJetSq
     have h := Finset.sum_filter_add_sum_filter_not Finset.univ (fun m => 0 < e m) e
     rw [← hSset, ← hZset, hZsum0, add_zero, he] at h
     exact h
+  have hw_nn : ∀ m ∈ Sset, 0 ≤ (e m : ℝ) / i := fun m _ => by positivity
+  have hw_sum : ∑ m ∈ Sset, (e m : ℝ) / i = 1 := by
+    rw [← Finset.sum_div]
+    rw [show (∑ m ∈ Sset, (e m : ℝ)) = ((i : ℕ) : ℝ) from by
+      rw [← Nat.cast_sum]; exact_mod_cast hSsum]
+    exact div_self hiR_ne
   have hScard_pos : 1 ≤ Sset.card := by
     rcases Nat.eq_zero_or_pos Sset.card with h0 | hp
     · exfalso
@@ -425,39 +490,27 @@ private theorem productGridTerm_integral_le_topOrderJetSq
       have hss : ∑ m ∈ Sset, e m = e m₀ := by rw [hm₀, Finset.sum_singleton]
       rw [hss] at hSsum; exact hSsum
     have hSprod : ∀ x : M,
-        (∏ m ∈ Sset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) =
-          riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x) := by
+        (∏ m ∈ Sset, F (e m) x) =
+          F (i) x := by
       intro x; rw [hm₀, Finset.prod_singleton, hem₀]
     have hpt : ∀ x : M,
-        (∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ≤
-          Λ ^ (2 * Zset.card) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x) := by
+        (∏ m : Fin n, F (e m) x) ≤
+          Λ ^ (2 * Zset.card) * F (i) x := by
       intro x
       rw [hsplit x, hSprod x]
-      calc (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x)) *
-            (∏ m ∈ Zset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
-          ≤ (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x)) * Λ ^ (2 * Zset.card) :=
+      calc (F (i) x) *
+            (∏ m ∈ Zset, F (e m) x)
+          ≤ (F (i) x) * Λ ^ (2 * Zset.card) :=
             mul_le_mul_of_nonneg_left (hZbound x) (hnn i x)
-        _ = Λ ^ (2 * Zset.card) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x) := mul_comm _ _
-    have hintFi : (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-        ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x) ∂μ) = Rtop ^ 2 := by
+        _ = Λ ^ (2 * Zset.card) * F (i) x := mul_comm _ _
+    have hintFi : (∫ x, F (i) x ∂μ) = Rtop ^ 2 := by
       rw [hRtop_def, SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g₀ 0 2 i P), hμ]
       exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i)
         ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection)).symm
-    calc (∫ x, ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) ∂μ)
-        ≤ ∫ x, Λ ^ (2 * Zset.card) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x) ∂μ :=
+    calc (∫ x, ∏ m : Fin n, F (e m) x ∂μ)
+        ≤ ∫ x, Λ ^ (2 * Zset.card) * F (i) x ∂μ :=
           MeasureTheory.integral_mono hint_prod ((hint i).const_mul _) hpt
-      _ = Λ ^ (2 * Zset.card) * ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 i P).toSection x) ∂μ :=
+      _ = Λ ^ (2 * Zset.card) * ∫ x, F (i) x ∂μ :=
           MeasureTheory.integral_const_mul _ _
       _ = Λ ^ (2 * Zset.card) * Rtop ^ 2 := by rw [hintFi]
       _ ≤ Mbar ^ (7 * i) * Rtop ^ 2 := by
@@ -478,30 +531,18 @@ private theorem productGridTerm_integral_le_topOrderJetSq
         Finset.single_le_sum (fun k _ => Nat.zero_le _) hm'
       omega
     have hAMGM : ∀ x : M,
-        (∏ m ∈ Sset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ≤
+        (∏ m ∈ Sset, F (e m) x) ≤
           ∑ m ∈ Sset, ((e m : ℝ) / i) *
-            (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) := by
+            (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) := by
       intro x
-      have hw_nn : ∀ m ∈ Sset, 0 ≤ (e m : ℝ) / i := fun m _ => by positivity
-      have hw_sum : ∑ m ∈ Sset, (e m : ℝ) / i = 1 := by
-        rw [← Finset.sum_div]
-        rw [show (∑ m ∈ Sset, (e m : ℝ)) = ((i : ℕ) : ℝ) from by
-          rw [← Nat.cast_sum]; exact_mod_cast hSsum]
-        exact div_self hiR_ne
-      have hz_nn : ∀ m ∈ Sset, 0 ≤ (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) :=
+      have hz_nn : ∀ m ∈ Sset, 0 ≤ (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) :=
         fun m _ => Real.rpow_nonneg (hnn (e m) x) _
       have hAM := Real.geom_mean_le_arith_mean_weighted Sset (fun m => (e m : ℝ) / i)
-        (fun m => (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)))
+        (fun m => (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)))
         hw_nn hw_sum hz_nn
-      have hLHS : (∏ m ∈ Sset, ((riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)))
+      have hLHS : (∏ m ∈ Sset, ((F (e m) x) ^ ((i : ℝ) / (e m : ℝ)))
             ^ ((e m : ℝ) / i)) =
-          ∏ m ∈ Sset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) := by
+          ∏ m ∈ Sset, F (e m) x := by
         apply Finset.prod_congr rfl
         intro m hm
         have hmpos : 0 < e m := (Finset.mem_filter.mp hm).2
@@ -512,82 +553,23 @@ private theorem productGridTerm_integral_le_topOrderJetSq
       rw [hLHS] at hAM
       exact hAM
     have hfactor : ∀ m ∈ Sset,
-        (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) ∂μ) ≤
+        (∫ x, (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) ∂μ) ≤
           Mbar ^ (3 * i) * Rtop ^ 2 := by
       intro m hm
       have hmpos : 0 < e m := (Finset.mem_filter.mp hm).2
       have hem_lt_i : e m < i := hem_lt m hm
-      have hemR_pos : (0 : ℝ) < (e m : ℝ) := by exact_mod_cast hmpos
-      have hemR_ne : (e m : ℝ) ≠ 0 := ne_of_gt hemR_pos
       have hgn := hGNP (e m) hmpos hem_lt_i
-      set Ival : ℝ := ∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) ∂μ
+      set Ival : ℝ := ∫ x, (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) ∂μ
         with hIval
       have hIval_nn : 0 ≤ Ival := by
         rw [hIval]; exact integral_nonneg (fun x => Real.rpow_nonneg (hnn (e m) x) _)
-      have hθ_nn : 0 ≤ (e m : ℝ) / i := by positivity
-      have hθ_le1 : (e m : ℝ) / i ≤ 1 := by
-        rw [div_le_one hiR_pos]; exact_mod_cast Nat.le_of_lt hem_lt_i
-      have hexp1_nn : 0 ≤ 2 * (1 - (e m : ℝ) / i) := by nlinarith
-      have hexp1_le : 2 * (1 - (e m : ℝ) / i) ≤ 2 := by nlinarith
-      have hΛpow : Λ ^ (2 * (1 - (e m : ℝ) / i)) ≤ Mbar ^ (2 : ℕ) := by
-        calc Λ ^ (2 * (1 - (e m : ℝ) / i)) ≤ Mbar ^ (2 * (1 - (e m : ℝ) / i)) :=
-              Real.rpow_le_rpow hΛ_nn hΛ_le hexp1_nn
-          _ ≤ Mbar ^ (2 : ℝ) := Real.rpow_le_rpow_of_exponent_le hMbar1 hexp1_le
-          _ = Mbar ^ (2 : ℕ) := by rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-      have hD_nn : 0 ≤ C * Λ ^ (2 * (1 - (e m : ℝ) / i)) :=
-        mul_nonneg hC_nn (Real.rpow_nonneg hΛ_nn _)
-      have hD_le : C * Λ ^ (2 * (1 - (e m : ℝ) / i)) ≤ Mbar ^ (3 : ℕ) := by
-        calc C * Λ ^ (2 * (1 - (e m : ℝ) / i)) ≤ Mbar * Mbar ^ (2 : ℕ) :=
-              mul_le_mul hC_le hΛpow (Real.rpow_nonneg hΛ_nn _) hMbar_nn
-          _ = Mbar ^ (3 : ℕ) := by ring
-      have hidiv : (i : ℝ) / (e m : ℝ) ≤ (i : ℝ) :=
-        div_le_self hiR_pos.le (by exact_mod_cast hmpos)
-      have hidiv_nn : 0 ≤ (i : ℝ) / (e m : ℝ) := by positivity
-      have hIval_eq : Ival = (Ival ^ ((e m : ℝ) / i)) ^ ((i : ℝ) / (e m : ℝ)) := by
-        rw [← Real.rpow_mul hIval_nn]
-        rw [show ((e m : ℝ) / i) * ((i : ℝ) / (e m : ℝ)) = 1 by field_simp]
-        rw [Real.rpow_one]
-      have hRtoppow : (Rtop ^ (2 * (e m : ℝ) / i)) ^ ((i : ℝ) / (e m : ℝ)) = Rtop ^ 2 := by
-        rw [← Real.rpow_mul hRtop_nn]
-        rw [show (2 * (e m : ℝ) / i) * ((i : ℝ) / (e m : ℝ)) = 2 by field_simp]
-        rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
-      have hM3_one : (1 : ℝ) ≤ Mbar ^ (3 : ℕ) :=
-        le_trans hMbar1 (le_self_pow₀ hMbar1 (by norm_num))
-      have hDpow_le : (C * Λ ^ (2 * (1 - (e m : ℝ) / i))) ^ ((i : ℝ) / (e m : ℝ)) ≤
-          Mbar ^ (3 * i) := by
-        calc (C * Λ ^ (2 * (1 - (e m : ℝ) / i))) ^ ((i : ℝ) / (e m : ℝ))
-            ≤ (Mbar ^ (3 : ℕ)) ^ ((i : ℝ) / (e m : ℝ)) :=
-              Real.rpow_le_rpow hD_nn hD_le hidiv_nn
-          _ ≤ (Mbar ^ (3 : ℕ)) ^ ((i : ℝ)) :=
-              Real.rpow_le_rpow_of_exponent_le hM3_one hidiv
-          _ = (Mbar ^ (3 : ℕ)) ^ (i : ℕ) := by rw [Real.rpow_natCast]
-          _ = Mbar ^ (3 * i) := by rw [← pow_mul]
-      calc Ival = (Ival ^ ((e m : ℝ) / i)) ^ ((i : ℝ) / (e m : ℝ)) := hIval_eq
-        _ ≤ (C * Λ ^ (2 * (1 - (e m : ℝ) / i)) *
-              Rtop ^ (2 * (e m : ℝ) / i)) ^ ((i : ℝ) / (e m : ℝ)) :=
-            Real.rpow_le_rpow (Real.rpow_nonneg hIval_nn _) hgn hidiv_nn
-        _ = (C * Λ ^ (2 * (1 - (e m : ℝ) / i))) ^ ((i : ℝ) / (e m : ℝ)) *
-              (Rtop ^ (2 * (e m : ℝ) / i)) ^ ((i : ℝ) / (e m : ℝ)) := by
-            rw [Real.mul_rpow hD_nn (Real.rpow_nonneg hRtop_nn _)]
-        _ = (C * Λ ^ (2 * (1 - (e m : ℝ) / i))) ^ ((i : ℝ) / (e m : ℝ)) * Rtop ^ 2 := by
-            rw [hRtoppow]
-        _ ≤ Mbar ^ (3 * i) * Rtop ^ 2 :=
-            mul_le_mul_of_nonneg_right hDpow_le (sq_nonneg Rtop)
+      exact productGridTerm_scalar_rpow_bound i (e m) hi1 hmpos hem_lt_i
+        hΛ_nn hC_nn hRtop_nn hMbar1 hΛ_le hC_le hIval_nn hgn
     have hSsum_factor : ∑ m ∈ Sset, ((e m : ℝ) / i) *
-        (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) ∂μ) ≤
+        (∫ x, (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) ∂μ) ≤
         Mbar ^ (3 * i) * Rtop ^ 2 := by
-      have hw_nn : ∀ m ∈ Sset, 0 ≤ (e m : ℝ) / i := fun m _ => by positivity
-      have hw_sum : ∑ m ∈ Sset, (e m : ℝ) / i = 1 := by
-        rw [← Finset.sum_div]
-        rw [show (∑ m ∈ Sset, (e m : ℝ)) = ((i : ℕ) : ℝ) from by
-          rw [← Nat.cast_sum]; exact_mod_cast hSsum]
-        exact div_self hiR_ne
       calc ∑ m ∈ Sset, ((e m : ℝ) / i) *
-            (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) ∂μ)
+            (∫ x, (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) ∂μ)
           ≤ ∑ m ∈ Sset, ((e m : ℝ) / i) * (Mbar ^ (3 * i) * Rtop ^ 2) := by
             apply Finset.sum_le_sum
             intro m hm
@@ -595,62 +577,48 @@ private theorem productGridTerm_integral_le_topOrderJetSq
         _ = (∑ m ∈ Sset, (e m : ℝ) / i) * (Mbar ^ (3 * i) * Rtop ^ 2) := by rw [Finset.sum_mul]
         _ = Mbar ^ (3 * i) * Rtop ^ 2 := by rw [hw_sum, one_mul]
     have hpt2 : ∀ x : M,
-        (∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ≤
+        (∏ m : Fin n, F (e m) x) ≤
           Λ ^ (2 * Zset.card) * ∑ m ∈ Sset, ((e m : ℝ) / i) *
-            (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) := by
+            (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) := by
       intro x
       rw [hsplit x]
-      have hZnn : 0 ≤ ∏ m ∈ Zset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-          ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) :=
+      have hZnn : 0 ≤ ∏ m ∈ Zset, F (e m) x :=
         Finset.prod_nonneg (fun m _ => hnn (e m) x)
       have hsum_nn : 0 ≤ ∑ m ∈ Sset, ((e m : ℝ) / i) *
-          (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) :=
+          (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) :=
         Finset.sum_nonneg (fun m _ => mul_nonneg (by positivity) (Real.rpow_nonneg (hnn (e m) x) _))
-      calc (∏ m ∈ Sset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) *
-            (∏ m ∈ Zset, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x))
+      calc (∏ m ∈ Sset, F (e m) x) *
+            (∏ m ∈ Zset, F (e m) x)
           ≤ (∑ m ∈ Sset, ((e m : ℝ) / i) *
-              (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ))) *
+              (F (e m) x) ^ ((i : ℝ) / (e m : ℝ))) *
               Λ ^ (2 * Zset.card) :=
             mul_le_mul (hAMGM x) (hZbound x) hZnn hsum_nn
         _ = Λ ^ (2 * Zset.card) * ∑ m ∈ Sset, ((e m : ℝ) / i) *
-              (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) :=
+              (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) :=
             mul_comm _ _
     have hsum_int : MeasureTheory.Integrable
         (fun x => ∑ m ∈ Sset, ((e m : ℝ) / i) *
-          (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)))
+          (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)))
               μ := by
       apply MeasureTheory.integrable_finsetSum
       intro m _
       exact (hint_rpow (e m) ((i : ℝ) / (e m : ℝ)) (by positivity)).const_mul _
     have hint_eq : (∫ x, ∑ m ∈ Sset, ((e m : ℝ) / i) *
-          (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) ∂μ) =
+          (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) ∂μ) =
         ∑ m ∈ Sset, ((e m : ℝ) / i) *
-          (∫ x, (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ))
+          (∫ x, (F (e m) x) ^ ((i : ℝ) / (e m : ℝ))
               ∂μ) := by
       rw [MeasureTheory.integral_finsetSum]
       · apply Finset.sum_congr rfl
         intro m _; rw [MeasureTheory.integral_const_mul]
       · intro m _
         exact (hint_rpow (e m) ((i : ℝ) / (e m : ℝ)) (by positivity)).const_mul _
-    calc (∫ x, ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-            ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x) ∂μ)
+    calc (∫ x, ∏ m : Fin n, F (e m) x ∂μ)
         ≤ ∫ x, Λ ^ (2 * Zset.card) * ∑ m ∈ Sset, ((e m : ℝ) / i) *
-            (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) ∂μ :=
+            (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) ∂μ :=
           MeasureTheory.integral_mono hint_prod (hsum_int.const_mul _) hpt2
       _ = Λ ^ (2 * Zset.card) * ∫ x, ∑ m ∈ Sset, ((e m : ℝ) / i) *
-            (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) P).toSection x)) ^ ((i : ℝ) / (e m : ℝ)) ∂μ :=
+            (F (e m) x) ^ ((i : ℝ) / (e m : ℝ)) ∂μ :=
           MeasureTheory.integral_const_mul _ _
       _ ≤ Λ ^ (2 * Zset.card) * (Mbar ^ (3 * i) * Rtop ^ 2) := by
           rw [hint_eq]
@@ -664,7 +632,11 @@ private theorem productGridTerm_integral_le_topOrderJetSq
               calc Λ ^ (2 * Zset.card) * Mbar ^ (3 * i) ≤ Mbar ^ (2 * i) * Mbar ^ (3 * i) :=
                     mul_le_mul_of_nonneg_right hΛZle (by positivity)
                 _ = Mbar ^ (5 * i) := e3
-            nlinarith [sq_nonneg Rtop, pow_nonneg hMbar_nn (3 * i), hΛZ_nn, h1]
+            calc Λ ^ (2 * Zset.card) * (Mbar ^ (3 * i) * Rtop ^ 2)
+                = (Λ ^ (2 * Zset.card) * Mbar ^ (3 * i)) * Rtop ^ 2 :=
+                  (mul_assoc _ _ _).symm
+              _ ≤ Mbar ^ (5 * i) * Rtop ^ 2 :=
+                  mul_le_mul_of_nonneg_right h1 (sq_nonneg Rtop)
           have e5 : Mbar ^ (5 * i) * Rtop ^ 2 ≤ Mbar ^ (7 * i) * Rtop ^ 2 :=
             mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hMbar1 (by omega)) (sq_nonneg Rtop)
           exact le_trans e4 e5

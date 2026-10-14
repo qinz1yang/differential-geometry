@@ -206,48 +206,26 @@ theorem egp04_slim_saturation_KC3_BAUGP
       hsj.le
     rw [hLw] at h3
     linarith only [h3, hΔ0]
-  obtain ⟨z, hzdef⟩ : ∃ z : X, z = (let hMc : CompleteSpace X := ‹CompleteSpace X›
-      letI := mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)
-      letI := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
-      letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ i)⁻¹ (inv_pos.mpr hri)
-      letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-        radialScaledManifold (m := mX) g hmetric (ρ i)⁻¹ (inv_pos.mpr hri)
-      letI : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr hri)).mpr hMc
-      let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
-        scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g
-      have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-      intrinsicGeodesic gR hnR x v (200 * Δ)) := ⟨_, rfl⟩
+  let rescaledGeodesic (t : ℝ) : X :=
+    let hMc : CompleteSpace X := ‹CompleteSpace X›
+    letI := mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)
+    letI := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
+    letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+      radialScaledContinuous g (ρ i)⁻¹ (inv_pos.mpr hri)
+    letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
+      radialScaledManifold (m := mX) g hmetric (ρ i)⁻¹ (inv_pos.mpr hri)
+    letI : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr hri)).mpr hMc
+    let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
+      scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g
+    have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
+    intrinsicGeodesic gR hnR x v t
+  obtain ⟨z, hzdef⟩ : ∃ z : X, z = rescaledGeodesic (200 * Δ) := ⟨_, rfl⟩
   have hz : (ρ i)⁻¹ * dist x z = 200 * Δ ∧ (ρ i)⁻¹ * dist z y = ℓ - 200 * Δ := by
     rw [hzdef]
     exact geodesic_point_dist_KC2_BAUGP g hmetric hri v hv hgeo (by positivity) hℓ200
   obtain ⟨hz1, hz2⟩ := hz
-  have hgz : (let hMc : CompleteSpace X := ‹CompleteSpace X›
-      letI := mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)
-      letI := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
-      letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ i)⁻¹ (inv_pos.mpr hri)
-      letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-        radialScaledManifold (m := mX) g hmetric (ρ i)⁻¹ (inv_pos.mpr hri)
-      letI : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr hri)).mpr hMc
-      let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
-        scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g
-      have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-      intrinsicGeodesic gR hnR x v (dist x z) = z) := by
-    let hMc : CompleteSpace X := ‹CompleteSpace X›
-    let mR : MetricSpace X := mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)
-    let bR := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
-    let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g (ρ i)⁻¹ (inv_pos.mpr hri)
-    let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-      radialScaledManifold (m := mX) g hmetric (ρ i)⁻¹ (inv_pos.mpr hri)
-    let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr hri)).mpr hMc
-    let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
-      scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g
-    have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-    have hd : dist x z = 200 * Δ := hz1
-    change intrinsicGeodesic gR hnR x v (dist x z) = z
-    rw [hd, hzdef]
+  have hgz : rescaledGeodesic ((ρ i)⁻¹ * dist x z) = z := by
+    rw [hz1, hzdef]
   have hdxz : dist x z = 200 * Δ * ρ i := by
     rw [inv_mul_eq_iff_eq_mul₀ hri.ne'] at hz1
     linarith only [hz1]

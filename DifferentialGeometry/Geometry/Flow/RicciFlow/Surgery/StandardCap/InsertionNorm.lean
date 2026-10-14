@@ -228,13 +228,14 @@ private theorem exists_insertedMetric_error_bound_of_lt (A : ℝ) (hA : 0 < A) (
           (metricDerivENormSupOn (outerBand A D T) k
             (h.restrictOpenOfSubset (fixed_collar_le_old hAB hTB))
             (collarReference A T) (collarReference A T) + ENNReal.ofReal |η - 1|)) :=
-        hr'.trans (by gcongr)
+        hr'.trans (mul_le_mul' (le_refl _) hi')
       _ ≤ ENNReal.ofReal Cr * (ENNReal.ofReal Ci * (N + ENNReal.ofReal |η - 1|)) := by
-        gcongr
-        exact original_error_bound hA hAB hTB h k
+        exact mul_le_mul' (le_refl _)
+          (mul_le_mul' (le_refl _)
+            (add_le_add (original_error_bound (D := D) hA hAB hTB h k) (le_refl _)))
       _ = ENNReal.ofReal (Cr * Ci) * (N + ENNReal.ofReal |η - 1|) := by
         rw [ENNReal.ofReal_mul hCr.le, mul_assoc]
-      _ ≤ _ := by gcongr; exact le_max_left _ _
+      _ ≤ _ := mul_le_mul' (ENNReal.ofReal_le_ofReal (le_max_left _ _)) (le_refl _)
   apply (metricDerivENormSupOn_le_iff _ _ _ _ _ _).mpr
   intro j hj x hx
   by_cases hinner : ‖(x : E3)‖ < conformalRadius (-7 * A / 4)
@@ -242,11 +243,11 @@ private theorem exists_insertedMetric_error_bound_of_lt (A : ℝ) (hA : 0 < A) (
     by_cases hj0 : j = 0
     · rw [ite_eq_left hj0, ENNReal.ofReal_mul (abs_nonneg _), mul_comm]
       exact mul_le_mul' (ENNReal.ofReal_le_ofReal (le_max_right _ _))
-        (le_add_of_nonneg_left (by positivity))
+        (le_add_of_nonneg_left (bot_le : (0 : ℝ≥0∞) ≤ N))
     · rw [ite_eq_right hj0, ENNReal.ofReal_zero]
       exact bot_le
   · have hxlow : conformalRadius (-2 * A) < ‖(x : E3)‖ :=
-      (strictMono_conformalRadius (by linarith : -2 * A < -7 * A / 4)).trans_le (not_lt.mp hinner)
+      (strictMono_conformalRadius (by linarith only [hA] : -2 * A < -7 * A / 4)).trans_le (not_lt.mp hinner)
     have hxhigh : ‖(x : E3)‖ < conformalRadius T :=
       hx.trans_lt (strictMono_conformalRadius hDT)
     let y : insertionAnnulus A T := ⟨x.val, hxlow, hxhigh⟩

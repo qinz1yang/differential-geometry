@@ -2108,7 +2108,11 @@ private theorem riemannianCurveLength_pullbackMetricCross'
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [pullbackMetricCross_riemannianEDistOf]
 
-theorem rfs_nearby_loop_annulus (g : SmoothRiemannianMetric I Q) :
+private theorem nearby_loop_annulus_standardModel_transport
+    {P : Type*} [TopologicalSpace P] [ChartedSpace E P]
+    [IsManifold 𝓘(ℝ, E) ∞ P] [T2Space P] [T3Space P] [CompactSpace P]
+    [ConnectedSpace P]
+    (g : SmoothRiemannianMetric I Q) (Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ P) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧
       ∀ (γ₀ γ₁ : ContinuousFreeLoop Q),
         IsLipschitzLoop g γ₀ → IsLipschitzLoop g γ₁ →
@@ -2124,22 +2128,10 @@ theorem rfs_nearby_loop_annulus (g : SmoothRiemannianMetric I Q) :
           ∀ u : DiskCompetitor g γ₀, ∃ v : DiskCompetitor g γ₁,
             diskArea g v.1.map = diskArea g u.1.map + annulusArea g A.map := by
   classical
-  let c : Geometry.Topology.StandardModelCopy I Q E :=
-    Geometry.Topology.standardModelCopy (I := I) (M := Q)
-      (e := ContinuousLinearEquiv.refl ℝ E)
-  let _ : TopologicalSpace c.Q := c.topos
-  let _ : ChartedSpace E c.Q := c.charted
-  let _ : IsManifold 𝓘(ℝ, E) ∞ c.Q := c.mfld
-  let _ : T2Space c.Q := c.t2
-  have _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
-  have _ : T3Space c.Q := inferInstance
-  have _ : ConnectedSpace c.Q :=
-    c.equiv.toHomeomorph.surjective.connectedSpace c.equiv.toHomeomorph.continuous
-  let Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
-  let g' : SmoothRiemannianMetric 𝓘(ℝ, E) c.Q :=
+  let g' : SmoothRiemannianMetric 𝓘(ℝ, E) P :=
     Diffeomorph.pullbackMetricCross g Φ.symm
-  let Φc : C(Q, c.Q) := ⟨fun x => Φ x, Φ.continuous⟩
-  have hdist (x y : c.Q) :
+  let Φc : C(Q, P) := ⟨fun x => Φ x, Φ.continuous⟩
+  have hdist (x y : P) :
       riemannianEDistOf g' x y = riemannianEDistOf g (Φ.symm x) (Φ.symm y) :=
     pullbackMetricCross_riemannianEDistOf g Φ.symm x y
   have hdict (γ₀ γ₁ : ContinuousFreeLoop Q) :
@@ -2195,7 +2187,7 @@ theorem rfs_nearby_loop_annulus (g : SmoothRiemannianMetric I Q) :
         (Geometry.riemannianEDist_le_loopDistance g' (Φc.comp γ₀) (Φc.comp γ₁) θ)
       rw [Geometry.riemannianLoopDistance_coe]
       exact Geometry.riemannianLoopEDist_ne_top g' (Φc.comp γ₀) (Φc.comp γ₁)
-    let Φgeo : ℝ × Surgery.Topology.Circle → c.Q :=
+    let Φgeo : ℝ × Surgery.Topology.Circle → P :=
       fun p => Geometry.geodesicAnnulus g' (Φc.comp γ₀) (Φc.comp γ₁) p
     have hΦgeo : Continuous Φgeo :=
       Geometry.continuous_of_riemannian_lipschitz g' (fun p q => hK p q)
@@ -2290,6 +2282,36 @@ theorem rfs_nearby_loop_annulus (g : SmoothRiemannianMetric I Q) :
             rw [hdict γ₀ γ₁, hl₀len, hl₁len]
     · intro u
       exact disk_annulus_gluing g γ₀ γ₁ u A h0 h1
+
+theorem rfs_nearby_loop_annulus (g : SmoothRiemannianMetric I Q) :
+    ∃ ρ C : ℝ, 0 < ρ ∧ 0 < C ∧
+      ∀ (γ₀ γ₁ : ContinuousFreeLoop Q),
+        IsLipschitzLoop g γ₀ → IsLipschitzLoop g γ₁ →
+        loopUniformDistance g γ₀ γ₁ < ρ →
+        ∃ A : LipschitzAnnulus g,
+          (∀ θ, A.map (⟨0, by simp⟩, θ) = γ₀ θ) ∧
+          (∀ θ, A.map (⟨1, by simp⟩, θ) = γ₁ θ) ∧
+          (∀ θ (s t : Icc (0 : ℝ) 1),
+            riemannianEDistOf g (A.map (s, θ)) (A.map (t, θ)) =
+              ENNReal.ofReal |(s : ℝ) - t| * riemannianEDistOf g (γ₀ θ) (γ₁ θ)) ∧
+          annulusArea g A.map ≤ C * loopUniformDistance g γ₀ γ₁ *
+            (loopLength g γ₀ + loopLength g γ₁) ∧
+          ∀ u : DiskCompetitor g γ₀, ∃ v : DiskCompetitor g γ₁,
+            diskArea g v.1.map = diskArea g u.1.map + annulusArea g A.map := by
+  classical
+  let c : Geometry.Topology.StandardModelCopy I Q E :=
+    Geometry.Topology.standardModelCopy (I := I) (M := Q)
+      (e := ContinuousLinearEquiv.refl ℝ E)
+  let _ : TopologicalSpace c.Q := c.topos
+  let _ : ChartedSpace E c.Q := c.charted
+  let _ : IsManifold 𝓘(ℝ, E) ∞ c.Q := c.mfld
+  let _ : T2Space c.Q := c.t2
+  have _ : CompactSpace c.Q := c.equiv.toHomeomorph.compactSpace
+  have _ : T3Space c.Q := inferInstance
+  have _ : ConnectedSpace c.Q :=
+    c.equiv.toHomeomorph.surjective.connectedSpace c.equiv.toHomeomorph.continuous
+  let Φ : Q ≃ₘ⟮I, 𝓘(ℝ, E)⟯ c.Q := c.equiv
+  exact nearby_loop_annulus_standardModel_transport g Φ
 
 omit connectedQ in
 theorem rfs_disk_competitor_exists (g : SmoothRiemannianMetric I Q)

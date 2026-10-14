@@ -247,25 +247,7 @@ theorem galerkin_subseq_on
   intro u0
   let Fs : Nat → Finset (TensorEigenIdx (I := I) (M := M) q 0 0) :=
     eigenFinset (I := I) (M := M) q 0 0
-  obtain ⟨V, hcontE, hderivE, hinit, hsupp, henergyE⟩ := hsolve u0 Fs
-  have hcont : ∀ N i, i ∈ Fs N →
-      ContinuousOn (fun t => V N t i) (Icc (0 : Real) tau) := by
-    intro N i hi
-    exact hcontE N i hi
-  have hderiv : ∀ N t, t ∈ Ico (0 : Real) tau → ∀ i, i ∈ Fs N →
-      HasDerivWithinAt (fun r => V N r i)
-        (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
-          (scalarGalerkinPert (I := I) (M := M) S T t
-            (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i)
-        (Ici t) t := by
-    intro N t ht i hi
-    exact hderivE N t ht i hi
-  have henergy : ∀ k : Nat, ∃ Bound : Real, ∀ N t,
-      t ∈ Icc (0 : Real) tau →
-        galerkinEnergy (I := I) (M := M) (Fs N) (V N) (k : Real) t ≤ Bound := by
-    intro k
-    obtain ⟨Bound, hBound⟩ := henergyE k
-    exact ⟨Bound, hBound⟩
+  obtain ⟨V, hcont, hderiv, hinit, hsupp, henergy⟩ := hsolve u0 Fs
   obtain ⟨B0, hB0⟩ := henergy 0
   obtain ⟨B2, hB2⟩ := henergy 2
   have htau0 : (0 : Real) ∈ Icc (0 : Real) tau := ⟨le_rfl, htau.le⟩
@@ -290,7 +272,7 @@ theorem galerkin_subseq_on
         _ ≤ galerkinEnergy (I := I) (M := M) (Fs N) (V N) 0 t := hterm
         _ ≤ B0 := by simpa only [Nat.cast_zero] using hB0 N t ht
     · rw [hsupp N t i hi]
-      simpa only [zero_pow (by norm_num : 2 ≠ 0)] using hB0_nonneg
+      simpa only [zero_pow (by decide : 2 ≠ 0)] using hB0_nonneg
   have hcoord (N : Nat) (t : Real) (ht : t ∈ Icc (0 : Real) tau)
       (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
       |V N t i| ≤ Real.sqrt B0 := by
@@ -301,25 +283,21 @@ theorem galerkin_subseq_on
   obtain ⟨Cp, hCp⟩ :=
     scalar_galerkin_perturbation_uniform_bound_on (I := I) (M := M) S T hpert_cont
   let Kpert : Real := Cp
-  have hKpert : 0 ≤ Kpert := by
-    dsimp only [Kpert]
-    exact Cp.property
+  have hKpert : 0 ≤ Kpert := Cp.property
   have hvec_norm (N : Nat) (t : Real) (ht : t ∈ Icc (0 : Real) tau) :
       ‖scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2‖ ≤
         Real.sqrt B2 := by
     have hsq :
         ‖scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2‖ ^ 2 ≤ B2 := by
       rw [galerkinVec_norm_sq (I := I) (M := M)]
-      convert hB2 N t ht using 1
-      norm_num [galerkinEnergy]
+      simpa only [Nat.cast_ofNat, galerkinEnergy] using hB2 N t ht
     have hsqrt := Real.sqrt_le_sqrt hsq
     rwa [Real.sqrt_sq (norm_nonneg _)] at hsqrt
   have hpert_apply (t : Real) (ht : t ∈ Icc (0 : Real) tau)
       (v : TensorHs (I := I) (M := M) q 0 0 2) :
       ‖scalarGalerkinPert (I := I) (M := M) S T t v‖ ≤ Kpert * ‖v‖ := by
     exact ((scalarGalerkinPert (I := I) (M := M) S T t).le_opNorm v).trans
-      (mul_le_mul_of_nonneg_right (by
-        simpa only [Kpert] using hCp t ht) (norm_nonneg v))
+      (mul_le_mul_of_nonneg_right (hCp t ht) (norm_nonneg v))
   have hforce (N : Nat) (t : Real) (ht : t ∈ Icc (0 : Real) tau)
       (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
       |(scalarGalerkinPert (I := I) (M := M) S T t
@@ -361,10 +339,7 @@ theorem galerkin_subseq_on
     rw [hL]
     simpa only [Real.norm_eq_abs, rhs] using h
   have hlip := support_right_lip (tau := tau) Fs V rhs L hcont
-    (by
-      intro N t ht i hi
-      simpa only [rhs] using hderiv N t ht i hi)
-    hsupp hrhs_bound
+    hderiv hsupp hrhs_bound
   have hC : ∀ _ : TensorEigenIdx (I := I) (M := M) q 0 0,
       0 ≤ Real.sqrt B0 := fun _ => Real.sqrt_nonneg B0
   let Kq := tensorResolventL2_isCompactOperator (I := I) (M := M) q 0 0
@@ -373,9 +348,9 @@ theorem galerkin_subseq_on
       (I := I) (M := M) (g := q) (r := 0) (s := 0) Kq
   obtain ⟨phi, hphi, ulim, hulim_cont, hconv⟩ :=
     galerkin_subseq (hτ := htau.le) V (fun _ => Real.sqrt B0) hC L
-      (fun N t ht i => hcoord N t ht i) hlip
-  have hFs : Tendsto Fs atTop atTop := by
-    simpa only [Fs] using eigenFinset_tendsto (I := I) (M := M) q 0 0
+      hcoord hlip
+  have hFs : Tendsto Fs atTop atTop :=
+    eigenFinset_tendsto (I := I) (M := M) q 0 0
   have hFs_phi : Tendsto (fun n => Fs (phi n)) atTop atTop :=
     hFs.comp hphi.tendsto_atTop
   have hlim_initial := galerkin_lim_initial (tau := tau) Fs phi V ulim
@@ -386,17 +361,17 @@ theorem galerkin_subseq_on
   have hlim_mass := galerkin_lim_mass (I := I) (M := M) (tau := tau)
     q Fs phi V ulim hFs_phi hconv henergy
   refine ⟨V, phi, ulim, {
-    cont := by simpa only [Fs] using hcont
-    deriv := by simpa only [Fs, q] using hderiv
-    initial := by simpa only [Fs, q] using hinit
-    support := by simpa only [Fs, q] using hsupp
+    cont := hcont
+    deriv := hderiv
+    initial := hinit
+    support := hsupp
     pert_cont := hpert_cont
-    energy := by simpa only [Fs, q] using henergy
+    energy := henergy
     mono := hphi
     lim_cont := hulim_cont
     convergence := hconv
-    lim_initial := by simpa only [q] using hlim_initial
-    lim_mass := by simpa only [q] using hlim_mass
+    lim_initial := hlim_initial
+    lim_mass := hlim_mass
   }⟩
 
 theorem scalar_galerkin_subseq

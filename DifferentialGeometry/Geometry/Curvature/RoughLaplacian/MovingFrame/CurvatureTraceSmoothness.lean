@@ -603,79 +603,47 @@ private theorem genuineCurvTraceFixedFramePureR_frame_independent
   classical
   have : T2Space (TangentSpace I y) := inferInstanceAs (T2Space E)
   have : FiniteDimensional ℝ (TangentSpace I y) := inferInstanceAs (FiniteDimensional ℝ E)
+  let A : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] TensorRSSpace 0 s I y :=
+    pureRValuedBilinAt (I := I) (M := M) g s S W y
+  have hframe (F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
+      (hF : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (F i))) :
+      genuineCurvTraceFixedFrameCurvatureOnly (I := I) g s W F
+        (fun b : M => S.toSection b) y =
+        ∑ i : Fin (Module.finrank ℝ E), A (F i y) (F i y) := by
+    unfold genuineCurvTraceFixedFrameCurvatureOnly
+    exact Finset.sum_congr rfl (fun i _ =>
+      (pureRValuedBilinAt_frame_summand (I := I) (M := M) g s S hW hF i y).symm)
+  rw [hframe B hB, hframe C hC]
   refine ContinuousLinearMap.ext (fun D => ?_)
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  have : T2Space (TensorRSSpace 0 s I y) :=
-    inferInstanceAs (T2Space (Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y))
-  have : FiniteDimensional ℝ (TensorRSSpace 0 s I y) :=
-    inferInstanceAs (FiniteDimensional ℝ (Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y))
-  set scalarize : TensorRSSpace 0 s I y →L[ℝ] ℝ :=
+  let scalarize : TensorRSSpace 0 s I y →ₗ[ℝ] ℝ :=
+    { toFun := fun T => Tensor0SSpace.toModel
+        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from T) D) m
+      map_add' := fun T T' => by
+        change Tensor0SSpace.toModel ((T + T') D) m =
+          Tensor0SSpace.toModel (T D) m + Tensor0SSpace.toModel (T' D) m
+        rw [add_apply, Tensor0SSpace.toModel_add, add_apply]
+      map_smul' := fun c T => by
+        change Tensor0SSpace.toModel ((c • T) D) m = c • Tensor0SSpace.toModel (T D) m
+        rw [smul_apply, Tensor0SSpace.toModel_smul, smul_apply] }
+  let Hb : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
     LinearMap.toContinuousLinearMap
-      { toFun := fun T => Tensor0SSpace.toModel
-          ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from T) D) m
-        map_add' := fun T T' => by
-          change Tensor0SSpace.toModel ((T + T') D) m =
-            Tensor0SSpace.toModel (T D) m + Tensor0SSpace.toModel (T' D) m
-          rw [add_apply, Tensor0SSpace.toModel_add,
-            add_apply]
-        map_smul' := fun c T => by
-          change Tensor0SSpace.toModel ((c • T) D) m = c • Tensor0SSpace.toModel (T D) m
-          rw [smul_apply, Tensor0SSpace.toModel_smul,
-            smul_apply] }
-    with hscalarize_def
-  have hscalarize_apply : ∀ T : TensorRSSpace 0 s I y,
-      scalarize T = Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from T) D) m := by
-    intro T
-    rw [hscalarize_def, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
-  set Hb : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
-    LinearMap.toContinuousLinearMap
-      { toFun := fun X => scalarize.comp (pureRValuedBilinAt (I := I) (M := M) g s S W y X)
+      { toFun := fun X => LinearMap.toContinuousLinearMap (scalarize.comp (A X).toLinearMap)
         map_add' := fun X X' => by
           ext Y
-          change scalarize (pureRValuedBilinAt (I := I) (M := M) g s S W y (X + X') Y) =
-            scalarize (pureRValuedBilinAt (I := I) (M := M) g s S W y X Y) +
-              scalarize (pureRValuedBilinAt (I := I) (M := M) g s S W y X' Y)
-          rw [map_add (pureRValuedBilinAt (I := I) (M := M) g s S W y) X X',
-            add_apply, map_add scalarize]
+          change scalarize (A (X + X') Y) = scalarize (A X Y) + scalarize (A X' Y)
+          rw [map_add A, add_apply, map_add scalarize]
         map_smul' := fun c X => by
           ext Y
-          change scalarize (pureRValuedBilinAt (I := I) (M := M) g s S W y (c • X) Y) =
-            c • scalarize (pureRValuedBilinAt (I := I) (M := M) g s S W y X Y)
-          rw [map_smul (pureRValuedBilinAt (I := I) (M := M) g s S W y) c X,
-            smul_apply, map_smul scalarize] }
-    with hHb_def
-  have hHb_apply : ∀ X Y : TangentSpace I y,
-      Hb X Y = Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from
-          pureRValuedBilinAt (I := I) (M := M) g s S W y X Y) D) m := by
-    intro X Y
-    rw [hHb_def, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-      ContinuousLinearMap.comp_apply, hscalarize_apply]
-  have hframe : ∀ (F : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b),
-      (∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (F i))) →
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from
-          genuineCurvTraceFixedFrameCurvatureOnly (I := I) g s W F (fun b : M => S.toSection b) y)
-            D) m =
-      ∑ i : Fin (Module.finrank ℝ E), Hb (F i y) (F i y) := by
-    intro F hF
-    have hsum_apply :
-        (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from
-          genuineCurvTraceFixedFrameCurvatureOnly (I := I) g s W F (fun b : M => S.toSection b) y) D
-            =
-        ∑ i : Fin (Module.finrank ℝ E),
-          (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from
-            riemannSec (tensorCov (I := I) g 0 s) (F i) W
-              (covApply (tensorCov (I := I) g 0 s) (F i) (fun b : M => S.toSection b)) y) D := by
-      rw [genuineCurvTraceFixedFrameCurvatureOnly, sum_apply]
-    rw [hsum_apply, ← Tensor0SSpace.toModelL_apply, map_sum, sum_apply]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [Tensor0SSpace.toModelL_apply, hHb_apply (F i y) (F i y),
-      pureRValuedBilinAt_frame_summand (I := I) (M := M) g s S hW hF i y]
-  rw [hframe B hB, hframe C hC]
+          change scalarize (A (c • X) Y) = c • scalarize (A X Y)
+          rw [map_smul A, smul_apply, map_smul scalarize] }
+  change scalarize (∑ i : Fin (Module.finrank ℝ E), A (B i y) (B i y)) =
+    scalarize (∑ i : Fin (Module.finrank ℝ E), A (C i y) (C i y))
+  rw [map_sum, map_sum]
+  change (∑ i : Fin (Module.finrank ℝ E), Hb (B i y) (B i y)) =
+    ∑ i : Fin (Module.finrank ℝ E), Hb (C i y) (C i y)
   rw [orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => B i y) hB_orth,
     orthonormal_basis_bilin_trace (I := I) (M := M) g (x := y) Hb (fun i => C i y) hC_orth]
 

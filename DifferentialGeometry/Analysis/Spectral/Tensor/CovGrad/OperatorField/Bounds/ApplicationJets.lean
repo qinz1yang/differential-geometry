@@ -55,6 +55,17 @@ private lemma sum_range_shift_le_drop (n : ℕ) (f : ℕ → ℝ) (hf : ∀ i, 0
   rw [Finset.sum_range_succ' f n]
   exact le_add_of_nonneg_right (hf 0)
 
+private lemma two_mul_pow_four_add_le_drop (j : ℕ) {a b t : ℝ}
+    (ha : a ≤ t) (hb : b ≤ t) :
+    2 * ((4 : ℝ) ^ j * a) + 2 * ((4 : ℝ) ^ j * b) ≤ (4 : ℝ) ^ (j + 1) * t := by
+  have hpow : (0 : ℝ) ≤ (4 : ℝ) ^ j := pow_nonneg (by norm_num) j
+  calc
+    _ ≤ 2 * ((4 : ℝ) ^ j * t) + 2 * ((4 : ℝ) ^ j * t) :=
+      add_le_add
+        (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ha hpow) (by norm_num))
+        (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hb hpow) (by norm_num))
+    _ = _ := by rw [pow_succ]; ring
+
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm (g : SmoothRiemannianMetric I M)
@@ -627,18 +638,8 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
           ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x) with hS_def
       have hK_nn : 0 ≤ K :=
         gridWindowSum_nonneg (dropKappa_nonneg (I := I) (M := M) g b₀ s₀ C) p w (j + 1)
-      have hS_nn : 0 ≤ S := Finset.sum_nonneg fun q _ =>
-        riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 ((b₀ + w) + q) x _
-      have hpow_nn : (0 : ℝ) ≤ (4 : ℝ) ^ j := by positivity
-      rw [show riemannianFiberNormSq (I := I) (M := M) g 0 (((s₀ + w) + p) + (j + 1)) x
-            ((iteratedCovGrad g 0 ((s₀ + w) + p) (j + 1)
-              (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W)).toSection x) =
-          riemannianFiberNormSq (I := I) (M := M) g 0 ((((s₀ + w) + p) + 1) + j) x
-            ((iteratedCovGrad g 0 (((s₀ + w) + p) + 1) j
-              (covGrad g 0 ((s₀ + w) + p)
-                (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W))).toSection x) from
-        (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop g ((s₀ + w) + p) j
-          (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) x).symm]
+      rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop g ((s₀ + w) + p) j
+        (operatorFieldApplicationLeibnizTower (I := I) (M := M) g b₀ s₀ C p w W) x]
       rw [DropTower_covGrad_op (I := I) (M := M) g b₀ s₀ C p w W, iteratedCovGrad_add]
       refine (riemannianFiberNormSq_add_le (I := I) (M := M) g 0 ((((s₀ + w) + p) + 1) + j) x
           ((iteratedCovGrad g 0 (((s₀ + w) + p) + 1) j
@@ -700,10 +701,6 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
         exact le_of_eq (Finset.sum_congr
           (by rw [show (p + j + 1) + 1 = p + (j + 1) + 1 from by omega])
           (fun _ _ => rfl))
-      have hkA_nn : 0 ≤ kA :=
-        gridWindowSum_nonneg (dropKappa_nonneg (I := I) (M := M) g b₀ s₀ C) (p + 1) w j
-      have hkB_nn : 0 ≤ kB :=
-        gridWindowSum_nonneg (dropKappa_nonneg (I := I) (M := M) g b₀ s₀ C) p (w + 1) j
       have hsA_nn : 0 ≤ sA :=
         Finset.sum_nonneg fun q _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0
                                        ((b₀ + w) + q) x _
@@ -712,14 +709,7 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
           riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 ((b₀ + w) + (q + 1)) x _
       have hprodA : kA * sA ≤ K * S := mul_le_mul hkA_le hsA_le hsA_nn hK_nn
       have hprodB : kB * sB ≤ K * S := mul_le_mul hkB_le hsB_le hsB_nn hK_nn
-      have hgoal : (2 : ℝ) * ((4 : ℝ) ^ j * (kA * sA)) +
-            (2 : ℝ) * ((4 : ℝ) ^ j * (kB * sB)) ≤
-          (4 : ℝ) ^ (j + 1) * (K * S) := by
-        have h4 : (4 : ℝ) ^ (j + 1) = 4 * (4 : ℝ) ^ j := by rw [pow_succ]; ring
-        rw [h4]
-        nlinarith [hprodA, hprodB, hpow_nn,
-          mul_le_mul_of_nonneg_left hprodA hpow_nn,
-          mul_le_mul_of_nonneg_left hprodB hpow_nn]
+      have hgoal := two_mul_pow_four_add_le_drop j hprodA hprodB
       have htarget : (4 : ℝ) ^ (j + 1) * (K * S) =
           (4 : ℝ) ^ (j + 1) * gridWindowSum (dropKappa (I := I) (M := M) g b₀ s₀ C) p w (j + 1) *
             ∑ q ∈ Finset.range (p + (j + 1) + 1),

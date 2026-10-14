@@ -439,33 +439,25 @@ theorem mixedToTensor_triv_eq_bundle {r s : ℕ} (x₀ x : B)
         f ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
           (𝕜 := 𝕜) (F := F) (E := E) s x) N))
       (multilinearTrivTransition (s := s) x₀ x hx Φ hΦ_def)
-    change (trivializationAt
+    have h_cancel := congrArg
+      ((trivializationAt
         (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
         (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)
-        x₀).continuousLinearMapAt 𝕜 x
-        ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
-          (𝕜 := 𝕜) (F := F) (E := E) s x).symm
+        x₀).continuousLinearMapAt 𝕜 x)
+      ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
+        (𝕜 := 𝕜) (F := F) (E := E) s x).symm_apply_apply N)
+    exact (h_cancel.symm.trans h_output).trans (congrArg
+      (fun P : Bundle.continuousMultilinearMap 𝕜 r F E x =>
+        (ContinuousMultilinearMap.compContinuousLinearMapL
+          (fun _ : Fin s => Φ.symm.toContinuousLinearMap))
           ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
-            (𝕜 := 𝕜) (F := F) (E := E) s x) N)) = _ at h_output
-    rw [ContinuousLinearEquiv.symm_apply_apply] at h_output
-    change (trivializationAt
-        (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
-        (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)
-        x₀).continuousLinearMapAt 𝕜 x N =
-      (ContinuousMultilinearMap.compContinuousLinearMapL
-        (fun _ : Fin s => Φ.symm.toContinuousLinearMap))
-        ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
-          (𝕜 := 𝕜) (F := F) (E := E) s x)
-          (T ((Bundle.continuousMultilinearMap.continuousLinearEquivAt
-            (𝕜 := 𝕜) (F := F) (E := E) r x).symm
-            ((ContinuousMultilinearMap.compContinuousLinearMapL
-              (fun _ : Fin r => Φ.toContinuousLinearMap)) M))))
-    rw [← h_input]
-    exact h_output
-  rw [hLHS, hRHS]
-  exact (ContinuousMultilinearMap.multilinearHomEquivDualMultilinearTensor_naturality
-    r s Φ ((Bundle.continuousMultilinearMap.mixedContinuousLinearEquivAt
-      (𝕜 := 𝕜) (F := F) (E := E) r s x) T)).symm
+            (𝕜 := 𝕜) (F := F) (E := E) s x) (T P)))
+      h_input)
+  exact hLHS.trans
+    ((ContinuousMultilinearMap.multilinearHomEquivDualMultilinearTensor_naturality
+      r s Φ ((Bundle.continuousMultilinearMap.mixedContinuousLinearEquivAt
+        (𝕜 := 𝕜) (F := F) (E := E) r s x) T)).symm.trans
+      (congrArg (modelMixedToTensorCLM 𝕜 F r s) hRHS).symm)
 
 theorem tensorToMixed_triv_eq_bundle {r s : ℕ} (x₀ x : B)
     (hx : x ∈ (trivializationAt F E x₀).baseSet)

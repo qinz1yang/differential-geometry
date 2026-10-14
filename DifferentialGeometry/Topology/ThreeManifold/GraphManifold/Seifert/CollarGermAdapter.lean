@@ -1380,6 +1380,54 @@ namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}}
 
+private theorem exists_torus_diffeomorph_of_zero_section
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+    (c d : PartialDiffeomorph halfCollarModel J (Torus × EuclideanHalfSpace 1) N ∞)
+    (hc : ∀ t : Torus, (t, halfZero) ∈ c.source)
+    (hd : ∀ t : Torus, (t, halfZero) ∈ d.source)
+    (K1 : ∀ t : Torus, ∃ t', d (t, halfZero) = c (t', halfZero))
+    (K2 : ∀ t' : Torus, ∃ t, c (t', halfZero) = d (t, halfZero)) :
+    ∃ φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus,
+      ∀ t, c (φ t, halfZero) = d (t, halfZero) := by
+  let f : Torus → Torus := fun t => (c.symm (d (t, halfZero))).1
+  let finv : Torus → Torus := fun t' => (d.symm (c (t', halfZero))).1
+  have hf (t : Torus) : c (f t, halfZero) = d (t, halfZero) := by
+    obtain ⟨t', ht'⟩ := K1 t
+    have h : c.symm (d (t, halfZero)) = (t', halfZero) :=
+      (congrArg c.symm ht').trans (c.symm_apply_apply (hc t'))
+    exact (congrArg (fun p : Torus × EuclideanHalfSpace 1 => c (p.1, halfZero)) h).trans
+      ht'.symm
+  have hinv (t' : Torus) : d (finv t', halfZero) = c (t', halfZero) := by
+    obtain ⟨t, ht⟩ := K2 t'
+    have h : d.symm (c (t', halfZero)) = (t, halfZero) :=
+      (congrArg d.symm ht).trans (d.symm_apply_apply (hd t))
+    exact (congrArg (fun p : Torus × EuclideanHalfSpace 1 => d (p.1, halfZero)) h).trans
+      ht.symm
+  have hleft (t : Torus) : finv (f t) = t :=
+    (congrArg (fun y : N => (d.symm y).1) (hf t)).trans
+      (congrArg Prod.fst (d.symm_apply_apply (hd t)))
+  have hright (t' : Torus) : f (finv t') = t' :=
+    (congrArg (fun y : N => (c.symm y).1) (hinv t')).trans
+      (congrArg Prod.fst (c.symm_apply_apply (hc t')))
+  have hds : ContMDiff torusModel J ∞ (fun t : Torus => d (t, halfZero)) :=
+    d.contMDiffOn.comp_contMDiff (contMDiff_id.prodMk contMDiff_const) hd
+  have hcs : ContMDiff torusModel J ∞ (fun t : Torus => c (t, halfZero)) :=
+    c.contMDiffOn.comp_contMDiff (contMDiff_id.prodMk contMDiff_const) hc
+  have hfs : ContMDiff torusModel torusModel ∞ f :=
+    contMDiff_fst.comp (c.symm.contMDiffOn.comp_contMDiff hds
+      fun t => hf t ▸ c.map_source' (hc (f t)))
+  have hfinv : ContMDiff torusModel torusModel ∞ finv :=
+    contMDiff_fst.comp (d.symm.contMDiffOn.comp_contMDiff hcs
+      fun t' => hinv t' ▸ d.map_source' (hd (finv t')))
+  exact ⟨{ toFun := f
+           invFun := finv
+           left_inv := hleft
+           right_inv := hright
+           contMDiff_toFun := hfs
+           contMDiff_invFun := hfinv }, hf⟩
+
 theorem exists_port_of_diffeomorph (T : TorusPresentation W) (i : Fin T.components.count)
     {k : ℕ} (B : PlanarBase.{u} k) (hcard : Fintype.card (T.OwnedSide i) = k)
     (e : (B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
@@ -1393,15 +1441,18 @@ theorem exists_port_of_diffeomorph (T : TorusPresentation W) (i : Fin T.componen
   have hsrc (j : Fin k) (c : Circle) : (c, halfZero) ∈ (B.collar j).source := by
     rw [B.source_eq]
     change (0 : ℝ) < 1
-    norm_num
+    exact zero_lt_one
   have hBsrc (r : Fin (Fintype.card (T.OwnedSide i))) (t : Torus) :
       (t, halfZero) ∈ (BT.collar r).source := by
     rw [BT.source_eq]
     exact zero_mem_halfCollarSource t
   have hg (j : Fin k) : ContMDiff torusModel ((SurfaceModel.model B.surface.kind).prod (𝓡 1)) ∞
       (g j) :=
-    ((B.collar j).contMDiffOn.comp_contMDiff (contMDiff_fst.prodMk contMDiff_const)
-      fun t => hsrc j t.1).prodMk contMDiff_snd
+    ((B.collar j).contMDiffOn.comp_contMDiff
+      ((contMDiff_fst : ContMDiff torusModel (𝓡 1) ∞ (Prod.fst : Torus → Circle)).prodMk
+        (contMDiff_const : ContMDiff torusModel (𝓡∂ 1) ∞ (fun _ : Torus => halfZero)))
+      fun t => hsrc j t.1).prodMk
+        (contMDiff_snd : ContMDiff torusModel (𝓡 1) ∞ (Prod.snd : Torus → Circle))
   have heg (j : Fin k) : Continuous (e ∘ g j) := e.continuous.comp (hg j).continuous
   let Ej : Fin k → Set (T.components.piece i) := fun j => range (e ∘ g j)
   let Fr : Fin (Fintype.card (T.OwnedSide i)) → Set (T.components.piece i) :=
@@ -1470,7 +1521,7 @@ theorem exists_port_of_diffeomorph (T : TorusPresentation W) (i : Fin T.componen
     have h1 : Ej j ⊆ Ej j' := (hsub1 j).trans (h ▸ hsub2 j')
     exact (hEd hne).le_bot ⟨⟨(1, 1), rfl⟩, h1 ⟨(1, 1), rfl⟩⟩
   have hbij : Function.Bijective rj :=
-    (Fintype.bijective_iff_injective_and_card rj).mpr ⟨hinj, by simp [hcard]⟩
+    (Fintype.bijective_iff_injective_and_card rj).mpr ⟨hinj, by simpa only [Fintype.card_fin] using hcard.symm⟩
   let port : Fin k ≃ T.OwnedSide i :=
     (Equiv.ofBijective rj hbij).trans (Fintype.equivFin _).symm
   have K1 (j : Fin k) (t : Torus) : ∃ t', e (g j t) = BT.collar (rj j) (t', halfZero) := by
@@ -1482,67 +1533,11 @@ theorem exists_port_of_diffeomorph (T : TorusPresentation W) (i : Fin T.componen
   have hψ : ∀ j : Fin k, ∃ φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus,
       ∀ t, BT.collar (rj j) (φ t, halfZero) = e (g j t) := by
     intro j
-    let c := BT.collar (rj j)
-    let f : Torus → Torus := fun t => (c.symm (e (g j t))).1
-    let finv : Torus → Torus := fun t' =>
-      (((B.collar j).symm (e.symm (c (t', halfZero))).1).1, (e.symm (c (t', halfZero))).2)
-    have hf (t : Torus) : c (f t, halfZero) = e (g j t) := by
-      obtain ⟨t', ht'⟩ := K1 j t
-      have h1 : c.symm (e (g j t)) = (t', halfZero) := by
-        rw [ht']
-        exact c.symm_apply_apply (hBsrc _ t')
-      change c ((c.symm (e (g j t))).1, halfZero) = e (g j t)
-      rw [h1]
-      exact ht'.symm
-    have hyz (t' : Torus) : ∃ t, e.symm (c (t', halfZero)) = g j t := by
-      obtain ⟨t, ht⟩ := K2 j t'
-      refine ⟨t, ?_⟩
-      rw [ht]
-      exact e.symm_apply_apply _
-    have hback (t : Torus) : (((B.collar j).symm (g j t).1).1, (g j t).2) = t := by
-      change (((B.collar j).symm (B.collar j (t.1, halfZero))).1, t.2) = t
-      rw [(B.collar j).symm_apply_apply (hsrc j t.1)]
-    have hleft (t : Torus) : finv (f t) = t := by
-      have h1 : e.symm (c (f t, halfZero)) = g j t := by
-        rw [hf t]
-        exact e.symm_apply_apply _
-      change (((B.collar j).symm (e.symm (c (f t, halfZero))).1).1,
-        (e.symm (c (f t, halfZero))).2) = t
-      rw [h1]
-      exact hback t
-    have hright (t' : Torus) : f (finv t') = t' := by
-      obtain ⟨t, ht⟩ := hyz t'
-      have h2 : finv t' = t := by
-        change (((B.collar j).symm (e.symm (c (t', halfZero))).1).1,
-          (e.symm (c (t', halfZero))).2) = t
-        rw [ht]
-        exact hback t
-      have h3 : e (g j t) = c (t', halfZero) := by
-        rw [← ht]
-        exact e.apply_symm_apply _
-      rw [h2]
-      change (c.symm (e (g j t))).1 = t'
-      rw [h3, c.symm_apply_apply (hBsrc _ t')]
-    have hfs : ContMDiff torusModel torusModel ∞ f :=
-      contMDiff_fst.comp (c.symm.contMDiffOn.comp_contMDiff (e.contMDiff.comp (hg j))
-        fun t => hf t ▸ c.map_source' (hBsrc _ _))
-    have hy : ContMDiff torusModel ((SurfaceModel.model B.surface.kind).prod (𝓡 1)) ∞
-        (fun t' => e.symm (c (t', halfZero))) :=
-      e.symm.contMDiff.comp (c.contMDiffOn.comp_contMDiff (contMDiff_id.prodMk contMDiff_const)
-        fun t' => hBsrc _ t')
-    have hmem (t' : Torus) : (e.symm (c (t', halfZero))).1 ∈ (B.collar j).symm.source := by
-      obtain ⟨t, ht⟩ := hyz t'
-      rw [ht]
-      exact (B.collar j).map_source' (hsrc j t.1)
-    have hfinv : ContMDiff torusModel torusModel ∞ finv :=
-      (contMDiff_fst.comp ((B.collar j).symm.contMDiffOn.comp_contMDiff
-        (contMDiff_fst.comp hy) hmem)).prodMk (contMDiff_snd.comp hy)
-    refine ⟨{ toFun := f
-              invFun := finv
-              left_inv := hleft
-              right_inv := hright
-              contMDiff_toFun := hfs
-              contMDiff_invFun := hfinv }, hf⟩
+    have hd (t : Torus) : (t, halfZero) ∈ (trivCollar (B.collar j) e).source := by
+      rw [trivCollar_source (B.source_eq j) e]
+      exact zero_mem_halfCollarSource t
+    exact exists_torus_diffeomorph_of_zero_section (BT.collar (rj j))
+      (trivCollar (B.collar j) e) (hBsrc (rj j)) hd (K1 j) (K2 j)
   choose ψ hψ using hψ
   exact ⟨port, ψ, fun j t => hψ j t⟩
 

@@ -173,137 +173,91 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrier
   obtain ⟨C, mC, o, ⟨Hc⟩, hCp, -, -, hcone⟩ :=
     exists_finite_cone_package_of_limit (by omega : 3 ≤ K) G hRiem hsecG q
   obtain ⟨Hb, hHb, hsecM⟩ := exists_curvature_scale_along_of_eventual g hmetric p hη hL hsec hφ
-  have h3 : ∃ (Ns : Type) (_ : TopologicalSpace Ns) (_ : ChartedSpace E3 Ns)
-      (_ : IsManifold I3 ∞ Ns) (_ : Ns ≃ₜ N), ∃ R₀ : ℝ, 0 < R₀ ∧
-      (∀ R : ℝ, R₀ ≤ R → ∀ᶠ j in atTop, ∀ ρ' ∈ Icc (1 / 5 : ℝ) 2,
-        ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ j)) Ns ∞,
-          Ψ.source = Metric.ball (p (φ j)) (ρ' * R) ∧ Ψ.target = univ) ∧
-      ((CompactSpace Ns ∧ ∀ᶠ j in atTop, ∀ x : X (φ j), dist (p (φ j)) x < R₀) ∨
-       ∃ u : Ns → ℝ,
-        (∀ R : ℝ, ∀ hR : 0 < R, R₀ ≤ R → ∀ᶠ j in atTop,
-          ∀ (ηs : X (φ j) → ℝ) (eη : ℝ), eη < 1 / 40 →
-          (letI := (mX (φ j)).rescale R⁻¹ (inv_pos.mpr hR)
-          (∀ x, |ηs x - dist (p (φ j)) x| < eη) ∧
-            LipschitzWith (1 / 64 : ℝ≥0) (fun x => ηs x - dist (p (φ j)) x) ∧
-            ∃ Wi : Set (X (φ j)), IsOpen Wi ∧
-              (∀ x, 1 / 10 ≤ dist (p (φ j)) x → dist (p (φ j)) x ≤ 10 → x ∈ Wi) ∧
-              ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ ηs Wi) →
-          ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∃ T : ℝ, 0 < T ∧
-            ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ j)) Ns ∞,
-              {y | ηs y ≤ ρ} ⊆ Ψ.source ∧ Ψ '' {y | ηs y ≤ ρ} = {x | u x ≤ T}) ∧
-        ((∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
-            (_ : FiniteDimensional ℝ F) (V : (Fin 0 → ℝ) → Type)
-            (_ : ∀ s, NormedAddCommGroup (V s)) (_ : ∀ s, InnerProductSpace ℝ (V s))
-            (_ : TopologicalSpace (TotalSpace F V)) (_ : FiberBundle F V)
-            (_ : VectorBundle ℝ F V) (_ : ContMDiffVectorBundle ∞ F V 𝓘(ℝ, Fin 0 → ℝ))
-            (_ : IsContMDiffRiemannianBundle 𝓘(ℝ, Fin 0 → ℝ) ∞ F V)
-            (D : Diffeomorph (𝓘(ℝ, Fin 0 → ℝ).prod 𝓘(ℝ, F)) I3 (TotalSpace F V) Ns ∞),
-            Module.finrank ℝ F = 3 ∧ ∀ x, u x = ‖(D.symm x).2‖) ∨
-         (∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
-            (_ : FiniteDimensional ℝ F) (V : AddCircle (1 : ℝ) → Type)
-            (_ : ∀ s, NormedAddCommGroup (V s)) (_ : ∀ s, InnerProductSpace ℝ (V s))
-            (_ : TopologicalSpace (TotalSpace F V)) (_ : FiberBundle F V)
-            (_ : VectorBundle ℝ F V) (_ : ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ))
-            (_ : IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V)
-            (D : Diffeomorph (𝓘(ℝ, ℝ).prod 𝓘(ℝ, F)) I3 (TotalSpace F V) Ns ∞),
-            Module.finrank ℝ F = 2 ∧ ∀ x, u x = ‖(D.symm x).2‖) ∨
-         ∃ (B : Type) (_ : TopologicalSpace B) (_ : ChartedSpace E2 B)
-            (_ : IsManifold (𝓡 2) ∞ B) (_ : CompactSpace B) (_ : T2Space B)
-            (_ : ConnectedSpace B)
-            (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
-            (_ : FiniteDimensional ℝ F) (V : B → Type)
-            (_ : ∀ s, NormedAddCommGroup (V s)) (_ : ∀ s, InnerProductSpace ℝ (V s))
-            (_ : TopologicalSpace (TotalSpace F V)) (_ : FiberBundle F V)
-            (_ : VectorBundle ℝ F V) (_ : ContMDiffVectorBundle ∞ F V (𝓡 2))
-            (_ : IsContMDiffRiemannianBundle (𝓡 2) ∞ F V)
-            (D : Diffeomorph ((𝓡 2).prod 𝓘(ℝ, F)) I3 (TotalSpace F V) Ns ∞),
-            Module.finrank ℝ F = 1 ∧ (∀ x, u x = ‖(D.symm x).2‖) ∧
-            ∃ nB : ℕ∞ω, 2 ≤ nB ∧
-              ∃ kB : ContMDiffRiemannianMetric (𝓡 2) nB E2 (TangentSpace (𝓡 2) : B → Type _),
-                ∀ (x : B) (u₁ u₂ : TangentSpace (𝓡 2) x),
-                  0 ≤ kB.sectionalCurvature x u₁ u₂)) := by
-    by_cases hc : CompactSpace N
-    · obtain ⟨R₃, hR₃, h3⟩ := exists_scale_eventually_compact_model_type_of_finite_limit
-        (X := fun i => X (φ i)) (by omega : 1 ≤ K) (fun i => g (φ i)) (fun i => hmetric (φ i))
-        (fun i => p (φ i)) G q j hpt hexh hconv hdist
-      refine ⟨N, inferInstance, cN, hMN, Homeomorph.refl N, R₃, hR₃, h3, Or.inl ⟨hc, ?_⟩⟩
-      filter_upwards [h3 R₃ le_rfl] with i hi x
-      obtain ⟨Ψ, hΨs, hΨt⟩ := hi (1 / 5) ⟨le_rfl, by norm_num⟩
-      have hsrc : Ψ.toPartialEquiv.symm '' Ψ.target = Ψ.source :=
-        Ψ.toPartialEquiv.symm_image_target_eq_source
-      have hcpt : IsCompact Ψ.source := by
-        rw [← hsrc, hΨt]
-        refine isCompact_univ.image_of_continuousOn ?_
-        have h := Ψ.symm.contMDiffOn.continuousOn
-        rw [PartialDiffeomorph.symm_source, hΨt] at h
-        exact h
-      have hne : Ψ.source.Nonempty := ⟨p (φ i), by
-        rw [hΨs]; exact mem_ball_self (by positivity)⟩
-      have huniv := (IsClopen.eq_univ ⟨hcpt.isClosed, Ψ.open_source⟩ hne)
-      have hx : x ∈ Ψ.source := huniv ▸ mem_univ x
-      rw [hΨs, mem_ball, dist_comm] at hx
-      linarith
-    · have hnc : NoncompactSpace N := not_compactSpace_iff.mp hc
-      let rbN_LPA02 : RiemannianBundle (fun x : N => TangentSpace I3 x) := ⟨G.toRiemannianMetric⟩
-      have instRM_LPA02 : IsRiemannianManifold I3 N := hRiem
-      have hGnorm : ∀ (z : N) (w : TangentSpace I3 z),
-          ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner z w w)) := by
-        intro z w
-        rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-        rfl
-      obtain ⟨m, rfl⟩ : ∃ m, K = m + 10 := ⟨K - 10, by omega⟩
-      have hr8 : (3 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) := by exact_mod_cast (show 3 ≤ m + 8 by omega)
-      have hr2 : (2 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) := by exact_mod_cast (show 2 ≤ m + 8 by omega)
-      let G8 : ContMDiffRiemannianMetric I3 ((((m + 8 : ℕ) : ℕ∞) : ℕ∞ω) + 1) E3
-          (TangentSpace I3 : N → Type _) := G
-      have hGnorm8 : ∀ (z : N) (w : TangentSpace I3 z),
-          ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G8.inner z w w)) := hGnorm
-      have hsec8 : ∀ (x : N) (v w : TangentSpace I3 x), 0 ≤ G8.sectionalCurvature x v w := hsecG
-      -- LFR48 on the limit
-      obtain ⟨jN, hjNpt, -, -, hjNexh, hjNconv, hjNdist, -⟩ :=
-        exists_smooth_comparison_maps_of_finite_limit (X := fun i => X (φ i)) (by omega)
-          (fun i => g (φ i)) (fun i => hmetric (φ i)) (fun i => p (φ i)) G q j hpt hexh hconv
-          hdist
-      -- LFR45: the soul and its tube
-      obtain ⟨S, hSne, hSc, hSconn, -, hslice, -, hd3, htg, hout, ε₀, hε₀, ψ, hψs, hψ, hψexp, -,
-          hdS, -, -⟩ := exists_finite_soul_strict_outward_tube_data G8 hr8 hGnorm8 hsec8
-      -- the common finishing step over a soul base
-      have finish : ∀ {d : ℕ} (_ : IsEmbeddedSliceOfOrder I3 ((((m + 8 : ℕ) : ℕ∞)) : ℕ∞ω) d S)
-          (_ : d ≤ 3)
-          {EB : Type} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
-          (_ : Module.finrank ℝ EB = d)
-          {B : Type} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]
-          [CompactSpace B] [T2Space B]
-          (b : B → N) (_ : ContMDiff 𝓘(ℝ, EB) I3 ((((m + 8 : ℕ) : ℕ∞) - 1 : ℕ∞) : ℕ∞ω) b)
-          (_ : Injective b) (_ : range b = S)
-          (_ : ∃ R : N → B, (∀ s, R (b s) = s) ∧
-            ∀ x ∈ S, ContMDiffAt I3 𝓘(ℝ, EB) ((((m + 8 : ℕ) : ℕ∞) - 1 : ℕ∞) : ℕ∞ω) R x),
-          ∃ (N' : Type) (mN' : MetricSpace N') (cN' : ChartedSpace E3 N')
-            (_ : IsManifold I3 ∞ N') (_ : N' ≃ᵢ N)
-            (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
-            (_ : FiniteDimensional ℝ F) (V : B → Type)
-            (_ : ∀ s, NormedAddCommGroup (V s)) (_ : ∀ s, InnerProductSpace ℝ (V s))
-            (_ : TopologicalSpace (TotalSpace F V)) (_ : FiberBundle F V)
-            (_ : VectorBundle ℝ F V) (_ : ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB))
-            (_ : IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V)
-            (D : Diffeomorph (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N' ∞),
-            Module.finrank ℝ EB + Module.finrank ℝ F = 3 ∧
-            ∃ R₃ : ℝ, 0 < R₃ ∧
-              (∀ R : ℝ, R₃ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
+  refine ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hCp,
+    hcone, ?_⟩
+  by_cases hc : CompactSpace N
+  · obtain ⟨R₃, hR₃, h3⟩ := exists_scale_eventually_compact_model_type_of_finite_limit
+      (X := fun i => X (φ i)) (by omega : 1 ≤ K) (fun i => g (φ i)) (fun i => hmetric (φ i))
+      (fun i => p (φ i)) G q j hpt hexh hconv hdist
+    refine ⟨N, inferInstance, cN, hMN, Homeomorph.refl N, R₃, hR₃, h3, Or.inl ⟨hc, ?_⟩⟩
+    filter_upwards [h3 R₃ le_rfl] with i hi x
+    obtain ⟨Ψ, hΨs, hΨt⟩ := hi (1 / 5) ⟨le_rfl, by norm_num⟩
+    have hsrc : Ψ.toPartialEquiv.symm '' Ψ.target = Ψ.source :=
+      Ψ.toPartialEquiv.symm_image_target_eq_source
+    have hcpt : IsCompact Ψ.source := by
+      rw [← hsrc, hΨt]
+      refine isCompact_univ.image_of_continuousOn ?_
+      have h := Ψ.symm.contMDiffOn.continuousOn
+      rw [PartialDiffeomorph.symm_source, hΨt] at h
+      exact h
+    have hne : Ψ.source.Nonempty := ⟨p (φ i), by
+      rw [hΨs]; exact mem_ball_self (by positivity)⟩
+    have huniv := (IsClopen.eq_univ ⟨hcpt.isClosed, Ψ.open_source⟩ hne)
+    have hx : x ∈ Ψ.source := huniv ▸ mem_univ x
+    rw [hΨs, mem_ball, dist_comm] at hx
+    linarith only [hx, hR₃]
+  · have hnc : NoncompactSpace N := not_compactSpace_iff.mp hc
+    let rbN_LPA02 : RiemannianBundle (fun x : N => TangentSpace I3 x) := ⟨G.toRiemannianMetric⟩
+    have instRM_LPA02 : IsRiemannianManifold I3 N := hRiem
+    have hGnorm : ∀ (z : N) (w : TangentSpace I3 z),
+        ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner z w w)) := by
+      intro z w
+      rw [← ofReal_norm, norm_eq_sqrt_real_inner]
+      rfl
+    obtain ⟨m, rfl⟩ : ∃ m, K = m + 10 := ⟨K - 10, (Nat.sub_add_cancel hK).symm⟩
+    have hr8 : (3 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) := by exact_mod_cast (show 3 ≤ m + 8 by omega)
+    have hr2 : (2 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) := by exact_mod_cast (show 2 ≤ m + 8 by omega)
+    let G8 : ContMDiffRiemannianMetric I3 ((((m + 8 : ℕ) : ℕ∞) : ℕ∞ω) + 1) E3
+        (TangentSpace I3 : N → Type _) := G
+    have hGnorm8 : ∀ (z : N) (w : TangentSpace I3 z),
+        ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (G8.inner z w w)) := hGnorm
+    have hsec8 : ∀ (x : N) (v w : TangentSpace I3 x), 0 ≤ G8.sectionalCurvature x v w := hsecG
+    -- LFR48 on the limit
+    obtain ⟨jN, hjNpt, -, -, hjNexh, hjNconv, hjNdist, -⟩ :=
+      exists_smooth_comparison_maps_of_finite_limit (X := fun i => X (φ i)) (by omega)
+        (fun i => g (φ i)) (fun i => hmetric (φ i)) (fun i => p (φ i)) G q j hpt hexh hconv
+        hdist
+    -- LFR45: the soul and its tube
+    obtain ⟨S, hSne, hSc, hSconn, -, hslice, -, hd3, htg, hout, ε₀, hε₀, ψ, hψs, hψ, hψexp, -,
+        hdS, -, -⟩ := exists_finite_soul_strict_outward_tube_data G8 hr8 hGnorm8 hsec8
+    -- the common finishing step over a soul base
+    have finish : ∀ {d : ℕ} (_ : IsEmbeddedSliceOfOrder I3 ((((m + 8 : ℕ) : ℕ∞)) : ℕ∞ω) d S)
+        (_ : d ≤ 3)
+        {EB : Type} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimensional ℝ EB]
+        (_ : Module.finrank ℝ EB = d)
+        {B : Type} [TopologicalSpace B] [ChartedSpace EB B] [IsManifold 𝓘(ℝ, EB) ∞ B]
+        [CompactSpace B] [T2Space B]
+        (b : B → N) (_ : ContMDiff 𝓘(ℝ, EB) I3 ((((m + 8 : ℕ) : ℕ∞) - 1 : ℕ∞) : ℕ∞ω) b)
+        (_ : Injective b) (_ : range b = S)
+        (_ : ∃ R : N → B, (∀ s, R (b s) = s) ∧
+          ∀ x ∈ S, ContMDiffAt I3 𝓘(ℝ, EB) ((((m + 8 : ℕ) : ℕ∞) - 1 : ℕ∞) : ℕ∞ω) R x),
+        ∃ (N' : Type) (mN' : MetricSpace N') (cN' : ChartedSpace E3 N')
+          (_ : IsManifold I3 ∞ N') (_ : N' ≃ᵢ N)
+          (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F)
+          (_ : FiniteDimensional ℝ F) (V : B → Type)
+          (_ : ∀ s, NormedAddCommGroup (V s)) (_ : ∀ s, InnerProductSpace ℝ (V s))
+          (_ : TopologicalSpace (TotalSpace F V)) (_ : FiberBundle F V)
+          (_ : VectorBundle ℝ F V) (_ : ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB))
+          (_ : IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ F V)
+          (D : Diffeomorph (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) I3 (TotalSpace F V) N' ∞),
+          Module.finrank ℝ EB + Module.finrank ℝ F = 3 ∧
+          ∃ R₃ : ℝ, 0 < R₃ ∧
+            (∀ R : ℝ, R₃ ≤ R → ∀ᶠ i in atTop, ∀ ρ ∈ Icc (1 / 5 : ℝ) 2,
+              ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) N' ∞,
+                Ψ.source = Metric.ball (p (φ i)) (ρ * R) ∧ Ψ.target = univ) ∧
+            (∀ R : ℝ, ∀ hR : 0 < R, R₃ ≤ R → ∀ᶠ i in atTop,
+              ∀ (ηs : X (φ i) → ℝ) (eη : ℝ), eη < 1 / 40 →
+              (letI := (mX (φ i)).rescale R⁻¹ (inv_pos.mpr hR)
+              (∀ x, |ηs x - dist (p (φ i)) x| < eη) ∧
+                LipschitzWith (1 / 64 : ℝ≥0) (fun x => ηs x - dist (p (φ i)) x) ∧
+                ∃ Wi : Set (X (φ i)), IsOpen Wi ∧
+                  (∀ x, 1 / 10 ≤ dist (p (φ i)) x → dist (p (φ i)) x ≤ 10 → x ∈ Wi) ∧
+                  ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ ηs Wi) →
+              ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∃ T : ℝ, 0 < T ∧
                 ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) N' ∞,
-                  Ψ.source = Metric.ball (p (φ i)) (ρ * R) ∧ Ψ.target = univ) ∧
-              (∀ R : ℝ, ∀ hR : 0 < R, R₃ ≤ R → ∀ᶠ i in atTop,
-                ∀ (ηs : X (φ i) → ℝ) (eη : ℝ), eη < 1 / 40 →
-                (letI := (mX (φ i)).rescale R⁻¹ (inv_pos.mpr hR)
-                (∀ x, |ηs x - dist (p (φ i)) x| < eη) ∧
-                  LipschitzWith (1 / 64 : ℝ≥0) (fun x => ηs x - dist (p (φ i)) x) ∧
-                  ∃ Wi : Set (X (φ i)), IsOpen Wi ∧
-                    (∀ x, 1 / 10 ≤ dist (p (φ i)) x → dist (p (φ i)) x ≤ 10 → x ∈ Wi) ∧
-                    ContMDiffOn I3 𝓘(ℝ, ℝ) ∞ ηs Wi) →
-                ∀ ρ ∈ Icc (1 / 5 : ℝ) 2, ∃ T : ℝ, 0 < T ∧
-                  ∃ Ψ : PartialDiffeomorph I3 I3 (X (φ i)) N' ∞,
-                    {y | ηs y ≤ ρ} ⊆ Ψ.source ∧
-                      Ψ '' {y | ηs y ≤ ρ} = {x | ‖(D.symm x).2‖ ≤ T}) := by
+                  {y | ηs y ≤ ρ} ⊆ Ψ.source ∧
+                    Ψ '' {y | ηs y ≤ ρ} = {x | ‖(D.symm x).2‖ ≤ T}) := by
+      as_aux_lemma =>
         intro d hS hd3' EB instEB1_LPA02 instEB2_LPA02 instEB3_LPA02 hEB B instB1_LPA02
           instB2_LPA02 instB3_LPA02 instB4_LPA02 instB5_LPA02 b hb hbinj hbS hbinv
         obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, ι, hdimP, hι, hιb, hιlin, hιnorm,
@@ -391,83 +345,82 @@ theorem lfr49_finite_model_ball_type_all_scales_withCarrier
           rw [← hjtp i] at h1 h2 h4
           obtain ⟨T, hT, Ψ, hΨs, hΨi, -⟩ := hi ηs eη heη ⟨h1, h2, Wi, h3, h4, h5⟩ ρ hρ
           exact ⟨T, hT, Ψ, hΨs, hΨi⟩
-      -- the case split on the soul dimension
-      set d := maxSliceDimOfOrder I3 ((((m + 8 : ℕ) : ℕ∞)) : ℕ∞ω) S with hddef
-      have hd : d < 3 := by rw [finrank_euclideanSpace_fin] at hd3; exact hd3
-      rcases (by omega : d = 0 ∨ d = 1 ∨ d = 2) with h0 | h1 | h2
-      · -- point soul
-        rw [h0] at hslice
-        obtain ⟨x, hx⟩ := hSne
-        have hSx : S = {x} := eq_singleton_of_isEmbeddedSliceOfOrder_zero hslice
-          hSconn.isPreconnected hx
-        obtain ⟨b, hb, hbinj, hbS, R, hRb, hR⟩ := soulBase_point_finite (I := I3) x
-          ((((m + 8 : ℕ) : ℕ∞) - 1 : ℕ∞) : ℕ∞ω)
-        obtain ⟨N', mN', cN', hMN', κ, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D', hdimFD,
-            R₃, hR₃, hballs, hclosed⟩ := finish hslice (by norm_num) (EB := Fin 0 → ℝ)
-          (Module.finrank_fin_fun ℝ) b hb hbinj (hbS.trans hSx.symm) ⟨R, hRb, hSx ▸ hR⟩
-        refine ⟨N', mN'.toUniformSpace.toTopologicalSpace, cN', hMN', κ.toHomeomorph, R₃, hR₃,
-          hballs, Or.inr ⟨fun x => ‖(D'.symm x).2‖, hclosed, Or.inl ⟨F, i1, i2, i3, V, j1, j2, j3,
-          j4, j5, j6, j7, D', ?_, fun _ => rfl⟩⟩⟩
-        rw [Module.finrank_fin_fun] at hdimFD
+    -- the case split on the soul dimension
+    set d := maxSliceDimOfOrder I3 ((((m + 8 : ℕ) : ℕ∞)) : ℕ∞ω) S with hddef
+    have hd : d < 3 := by rw [finrank_euclideanSpace_fin] at hd3; exact hd3
+    rcases (by omega : d = 0 ∨ d = 1 ∨ d = 2) with h0 | h1 | h2
+    · -- point soul
+      rw [h0] at hslice
+      obtain ⟨x, hx⟩ := hSne
+      have hSx : S = {x} := eq_singleton_of_isEmbeddedSliceOfOrder_zero hslice
+        hSconn.isPreconnected hx
+      obtain ⟨b, hb, hbinj, hbS, R, hRb, hR⟩ := soulBase_point_finite (I := I3) x
+        ((((m + 8 : ℕ) : ℕ∞) - 1 : ℕ∞) : ℕ∞ω)
+      obtain ⟨N', mN', cN', hMN', κ, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D', hdimFD,
+          R₃, hR₃, hballs, hclosed⟩ := finish hslice (by norm_num) (EB := Fin 0 → ℝ)
+        (Module.finrank_fin_fun ℝ) b hb hbinj (hbS.trans hSx.symm) ⟨R, hRb, hSx ▸ hR⟩
+      refine ⟨N', mN'.toUniformSpace.toTopologicalSpace, cN', hMN', κ.toHomeomorph, R₃, hR₃,
+        hballs, Or.inr ⟨fun x => ‖(D'.symm x).2‖, hclosed, Or.inl ⟨F, i1, i2, i3, V, j1, j2, j3,
+        j4, j5, j6, j7, D', ?_, fun _ => rfl⟩⟩⟩
+      rw [Module.finrank_fin_fun] at hdimFD
+      omega
+    · -- closed geodesic soul
+      rw [h1] at hslice
+      obtain ⟨p0, ℓ0, hℓ0, hunit, hper, hinj, hSrange⟩ :=
+        exists_closedGeodesic_of_slice_dim_one G8 hr2 hGnorm8 hSc hSconn hslice htg
+      obtain ⟨b, -, hb, hbinj, hbS, R, hRb, hR⟩ :=
+        soulBase_closedGeodesic G8 hr2 hGnorm8 p0 hℓ0 hunit hper hinj
+      obtain ⟨N', mN', cN', hMN', κ, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D', hdimFD,
+          R₃, hR₃, hballs, hclosed⟩ := finish hslice (by norm_num) (EB := ℝ)
+        (Module.finrank_self ℝ) b hb hbinj (hbS.trans hSrange.symm)
+        ⟨R, hRb, fun x hx => hR x (hSrange ▸ hx)⟩
+      refine ⟨N', mN'.toUniformSpace.toTopologicalSpace, cN', hMN', κ.toHomeomorph, R₃, hR₃,
+        hballs, Or.inr ⟨fun x => ‖(D'.symm x).2‖, hclosed, Or.inr (Or.inl ⟨F, i1, i2, i3, V, j1,
+        j2, j3, j4, j5, j6, j7, D', ?_, fun _ => rfl⟩)⟩⟩
+      rw [Module.finrank_self] at hdimFD
+      omega
+    · -- surface soul
+      rw [h2] at hslice
+      obtain ⟨Shat, hShat, hrest⟩ := soulBase_surface_carrier G8 hr2 hGnorm8
+        (finrank_euclideanSpace_fin) hSc ⟨hSne.some, hSne.some_mem⟩ hslice
+      let csOld_LPA02 := DifferentialGeometry.Geometry.Topology.embeddedSliceChartedSpace hShat
+      obtain ⟨hcS, htS, hmS, b, hb, hbinj, hbS, R, hRb, hR⟩ := hrest
+      have instC_LPA02 : CompactSpace Shat := hcS
+      have instT_LPA02 : T2Space Shat := htS
+      have instM_LPA02 : IsManifold 𝓘(ℝ, Fin 2 → ℝ) ∞ Shat := hmS
+      -- (b): the base model `𝓡 2`
+      obtain ⟨csNew_LPA02, instMNew_LPA02, hb', hR'⟩ :=
+        exists_euclidean_plane_base_of_fin_two (IM := I3) b hb R S hR
+      -- the base is connected: it is the image of the connected soul under `R`
+      have instConn_LPA02 : ConnectedSpace Shat := by
+        have himg : R '' S = univ := by
+          apply eq_univ_of_forall
+          intro s
+          exact ⟨b s, hbS ▸ mem_range_self s, hRb s⟩
+        have hRc : ContinuousOn R S := fun x hx => (hR x hx).continuousAt.continuousWithinAt
+        have hcon := hSconn.image R hRc
+        rw [himg] at hcon
+        exact connectedSpace_iff_univ.mpr hcon
+      -- EXIT-51: the induced metric on the base has `sec ≥ 0`
+      obtain ⟨gS, -, hgS⟩ := exists_inducedMetric_sectional_eq (B := Shat) G8
+        (show (4 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) by exact_mod_cast (show 4 ≤ m + 8 by omega))
+        hGnorm8 hslice htg b hb' hbS ⟨R, hRb, hR'⟩
+      obtain ⟨N', mN', cN', hMN', κ, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D', hdimFD,
+          R₃, hR₃, hballs, hclosed⟩ := finish hslice (by norm_num) (EB := E2)
+        (finrank_euclideanSpace_fin) b hb' hbinj hbS ⟨R, hRb, hR'⟩
+      refine ⟨N', mN'.toUniformSpace.toTopologicalSpace, cN', hMN', κ.toHomeomorph, R₃, hR₃,
+        hballs, Or.inr ⟨fun x => ‖(D'.symm x).2‖, hclosed, Or.inr (Or.inr ⟨Shat, inferInstance,
+        csNew_LPA02, instMNew_LPA02, instC_LPA02, instT_LPA02, instConn_LPA02, F, i1, i2, i3, V,
+        j1, j2, j3, j4, j5, j6, j7, D', ?_, fun _ => rfl, _, ?_, gS, fun s u₁ u₂ => ?_⟩)⟩⟩
+      · rw [finrank_euclideanSpace_fin] at hdimFD
         omega
-      · -- closed geodesic soul
-        rw [h1] at hslice
-        obtain ⟨p0, ℓ0, hℓ0, hunit, hper, hinj, hSrange⟩ :=
-          exists_closedGeodesic_of_slice_dim_one G8 hr2 hGnorm8 hSc hSconn hslice htg
-        obtain ⟨b, -, hb, hbinj, hbS, R, hRb, hR⟩ :=
-          soulBase_closedGeodesic G8 hr2 hGnorm8 p0 hℓ0 hunit hper hinj
-        obtain ⟨N', mN', cN', hMN', κ, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D', hdimFD,
-            R₃, hR₃, hballs, hclosed⟩ := finish hslice (by norm_num) (EB := ℝ)
-          (Module.finrank_self ℝ) b hb hbinj (hbS.trans hSrange.symm)
-          ⟨R, hRb, fun x hx => hR x (hSrange ▸ hx)⟩
-        refine ⟨N', mN'.toUniformSpace.toTopologicalSpace, cN', hMN', κ.toHomeomorph, R₃, hR₃,
-          hballs, Or.inr ⟨fun x => ‖(D'.symm x).2‖, hclosed, Or.inr (Or.inl ⟨F, i1, i2, i3, V, j1,
-          j2, j3, j4, j5, j6, j7, D', ?_, fun _ => rfl⟩)⟩⟩
-        rw [Module.finrank_self] at hdimFD
-        omega
-      · -- surface soul
-        rw [h2] at hslice
-        obtain ⟨Shat, hShat, hrest⟩ := soulBase_surface_carrier G8 hr2 hGnorm8
-          (finrank_euclideanSpace_fin) hSc ⟨hSne.some, hSne.some_mem⟩ hslice
-        let csOld_LPA02 := DifferentialGeometry.Geometry.Topology.embeddedSliceChartedSpace hShat
-        obtain ⟨hcS, htS, hmS, b, hb, hbinj, hbS, R, hRb, hR⟩ := hrest
-        have instC_LPA02 : CompactSpace Shat := hcS
-        have instT_LPA02 : T2Space Shat := htS
-        have instM_LPA02 : IsManifold 𝓘(ℝ, Fin 2 → ℝ) ∞ Shat := hmS
-        -- (b): the base model `𝓡 2`
-        obtain ⟨csNew_LPA02, instMNew_LPA02, hb', hR'⟩ :=
-          exists_euclidean_plane_base_of_fin_two (IM := I3) b hb R S hR
-        -- the base is connected: it is the image of the connected soul under `R`
-        have instConn_LPA02 : ConnectedSpace Shat := by
-          have himg : R '' S = univ := by
-            apply eq_univ_of_forall
-            intro s
-            exact ⟨b s, hbS ▸ mem_range_self s, hRb s⟩
-          have hRc : ContinuousOn R S := fun x hx => (hR x hx).continuousAt.continuousWithinAt
-          have hcon := hSconn.image R hRc
-          rw [himg] at hcon
-          exact connectedSpace_iff_univ.mpr hcon
-        -- EXIT-51: the induced metric on the base has `sec ≥ 0`
-        obtain ⟨gS, -, hgS⟩ := exists_inducedMetric_sectional_eq (B := Shat) G8
-          (show (4 : ℕ∞) ≤ ((m + 8 : ℕ) : ℕ∞) by exact_mod_cast (show 4 ≤ m + 8 by omega))
-          hGnorm8 hslice htg b hb' hbS ⟨R, hRb, hR'⟩
-        obtain ⟨N', mN', cN', hMN', κ, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D', hdimFD,
-            R₃, hR₃, hballs, hclosed⟩ := finish hslice (by norm_num) (EB := E2)
-          (finrank_euclideanSpace_fin) b hb' hbinj hbS ⟨R, hRb, hR'⟩
-        refine ⟨N', mN'.toUniformSpace.toTopologicalSpace, cN', hMN', κ.toHomeomorph, R₃, hR₃,
-          hballs, Or.inr ⟨fun x => ‖(D'.symm x).2‖, hclosed, Or.inr (Or.inr ⟨Shat, inferInstance,
-          csNew_LPA02, instMNew_LPA02, instC_LPA02, instT_LPA02, instConn_LPA02, F, i1, i2, i3, V,
-          j1, j2, j3, j4, j5, j6, j7, D', ?_, fun _ => rfl, _, ?_, gS, fun s u₁ u₂ => ?_⟩)⟩⟩
-        · rw [finrank_euclideanSpace_fin] at hdimFD
-          omega
-        · have h46 : ((m + 8 : ℕ) : ℕ∞) - 2 = ((m + 6 : ℕ) : ℕ∞) := by
-            rw [show (2 : ℕ∞) = ((2 : ℕ) : ℕ∞) from rfl, ← ENat.natCast_sub]
-            exact congrArg _ (by omega)
-          rw [h46]
-          exact WithTop.coe_le_coe.mpr (by exact_mod_cast (show 2 ≤ m + 6 by omega))
-        · rw [hgS s u₁ u₂]
-          exact hsec8 _ _ _
-  refine ⟨φ, hφ, N, mN, cN, hMN, G, q, hprop, hconn, hRiem, hsecG, hGH, C, mC, o, ⟨Hc⟩, hCp,
-    hcone, h3⟩
+      · have h46 : ((m + 8 : ℕ) : ℕ∞) - 2 = ((m + 6 : ℕ) : ℕ∞) := by
+          rw [show (2 : ℕ∞) = ((2 : ℕ) : ℕ∞) from rfl, ← ENat.natCast_sub]
+          exact congrArg _ (by omega)
+        rw [h46]
+        exact WithTop.coe_le_coe.mpr (by exact_mod_cast (show 2 ≤ m + 6 by omega))
+      · rw [hgS s u₁ u₂]
+        exact hsec8 _ _ _
+
 
 end DifferentialGeometry.Geometry.Collapse

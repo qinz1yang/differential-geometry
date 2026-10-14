@@ -550,26 +550,46 @@ theorem markedGridWindow_monomial_bound (g₀ : SmoothRiemannianMetric I M) :
     fun m => by
       have h1 : (0 : ℝ) ≤ ∑ s ∈ Finset.range (m + 1), KU s :=
         Finset.sum_nonneg (fun s _ => hKU_nn s)
-      have := hKP_nn m; have := hKG_nn m; have := hKH_nn m; linarith, ?_⟩
+      exact add_nonneg (add_nonneg (add_nonneg h1 (hKP_nn m)) (hKG_nn m))
+        (hKH_nn m), ?_⟩
   intro P Λ₀ Λ₁ hΛ₀0 hΛ₀1 hΛ₁0 hsup hcap m c₁ c₂ k n e hc₁ hc₂ hnk he hsum
   set Kmon : ℝ := (∑ s ∈ Finset.range (m + 1), KU s) + KP m + KG m + KH m with hKmon_def
   set JS : ℝ := 1 + ∑ j ∈ Finset.range (m + 1),
     ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hJS_def
   have hKUsum_nn : (0 : ℝ) ≤ ∑ s ∈ Finset.range (m + 1), KU s :=
     Finset.sum_nonneg (fun s _ => hKU_nn s)
-  have hKmon_nn : (0 : ℝ) ≤ Kmon := by
-    have := hKP_nn m; have := hKG_nn m; have := hKH_nn m
-    simp only [hKmon_def]; linarith
-  have hL1 : (1 : ℝ) ≤ 1 + Λ₁ ^ 2 := by nlinarith [sq_nonneg Λ₁]
-  have hKL0 : (0 : ℝ) ≤ Kmon * (1 + Λ₁ ^ 2) := mul_nonneg hKmon_nn (by linarith)
+  have hKmon_nn : (0 : ℝ) ≤ Kmon :=
+    add_nonneg (add_nonneg (add_nonneg hKUsum_nn (hKP_nn m)) (hKG_nn m)) (hKH_nn m)
+  have hKUsum_le : (∑ s ∈ Finset.range (m + 1), KU s) ≤ Kmon :=
+    ((le_add_of_nonneg_right (hKP_nn m)).trans
+      (le_add_of_nonneg_right (hKG_nn m))).trans (le_add_of_nonneg_right (hKH_nn m))
+  have hKP_le : KP m ≤ Kmon :=
+    ((le_add_of_nonneg_left hKUsum_nn).trans
+      (le_add_of_nonneg_right (hKG_nn m))).trans (le_add_of_nonneg_right (hKH_nn m))
+  have hL1 : (1 : ℝ) ≤ 1 + Λ₁ ^ 2 := le_add_of_nonneg_right (sq_nonneg Λ₁)
+  have hL0 : (0 : ℝ) ≤ 1 + Λ₁ ^ 2 := add_nonneg zero_le_one (sq_nonneg Λ₁)
+  have hKL0 : (0 : ℝ) ≤ Kmon * (1 + Λ₁ ^ 2) := mul_nonneg hKmon_nn hL0
   have hjet : ∀ s : ℕ, s ≤ m →
       ‖iteratedCovGrad (I := I) g₀ 0 2 s P‖ ^ 2 ≤ JS := by
     intro s hs
     have hmem : s ∈ Finset.range (m + 1) := Finset.mem_range.mpr (by omega)
-    have := Finset.single_le_sum
+    exact (Finset.single_le_sum
       (f := fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2)
-      (fun j _ => sq_nonneg _) hmem
-    simp only [hJS_def]; linarith
+      (fun j _ => sq_nonneg _) hmem).trans (le_add_of_nonneg_left zero_le_one)
+  have hPullCoeff : Λ₁ ^ 2 * KP m ≤ Kmon * (1 + Λ₁ ^ 2) := by
+    calc Λ₁ ^ 2 * KP m ≤ Λ₁ ^ 2 * Kmon :=
+          mul_le_mul_of_nonneg_left hKP_le (sq_nonneg Λ₁)
+      _ ≤ (1 + Λ₁ ^ 2) * Kmon :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) hKmon_nn
+      _ = Kmon * (1 + Λ₁ ^ 2) := mul_comm _ _
+  have hPull_tame :
+      Λ₁ ^ 2 * (KP m * ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ ^ 2) ≤
+        Kmon * (1 + Λ₁ ^ 2) * JS := by
+    calc Λ₁ ^ 2 * (KP m * ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ ^ 2)
+        = (Λ₁ ^ 2 * KP m) * ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ ^ 2 :=
+          (mul_assoc _ _ _).symm
+      _ ≤ Kmon * (1 + Λ₁ ^ 2) * JS :=
+          leTame hPullCoeff hKL0 (sq_nonneg _) (hjet m (le_refl _))
   by_cases hlt : c₁ + c₂ + k ≤ m
   · set f : Fin (n + 2) → ℕ := Fin.cons c₁ (Fin.cons c₂ e) with hf_def
     have hfsum : (∑ q, f q) = c₁ + c₂ + k := by
@@ -592,9 +612,7 @@ theorem markedGridWindow_monomial_bound (g₀ : SmoothRiemannianMetric I M) :
     refine le_trans hres (leTame ?_ hKL0 (sq_nonneg _) (hjet _ (by omega)))
     have hmem : c₁ + c₂ + k ∈ Finset.range (m + 1) := Finset.mem_range.mpr (by omega)
     have hle := Finset.single_le_sum (f := KU) (fun s _ => hKU_nn s) hmem
-    have := hKP_nn m; have := hKG_nn m; have := hKH_nn m
-    have hK : KU (c₁ + c₂ + k) ≤ Kmon := by simp only [hKmon_def]; linarith
-    nlinarith [hK, hKmon_nn, hL1]
+    exact (hle.trans hKUsum_le).trans (le_mul_of_one_le_right hKmon_nn hL1)
   · have htop : c₁ + c₂ + k = m + 1 := by omega
     have hm1 : 1 ≤ m := by omega
     by_cases h1 : c₁ = 1
@@ -616,14 +634,7 @@ theorem markedGridWindow_monomial_bound (g₀ : SmoothRiemannianMetric I M) :
         rfl
       rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hpt)]
       have hres := hPull P hΛ₀0 hΛ₀1 hsup hcap m hm1 (n + 1) (by omega) f hfsum
-      refine le_trans hres ?_
-      have hrw : Λ₁ ^ 2 * (KP m * ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ ^ 2) =
-          (Λ₁ ^ 2 * KP m) * ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ ^ 2 := by ring
-      rw [hrw]
-      refine leTame ?_ hKL0 (sq_nonneg _) (hjet m (le_refl _))
-      have hKP : KP m ≤ Kmon := by
-        have := hKG_nn m; have := hKH_nn m; simp only [hKmon_def]; linarith
-      nlinarith [hKP, hKP_nn m, hKmon_nn, sq_nonneg Λ₁]
+      exact hres.trans hPull_tame
     · by_cases h2 : c₂ = 1
       · subst h2
         set f : Fin (n + 1) → ℕ := Fin.cons c₁ e with hf_def
@@ -644,14 +655,7 @@ theorem markedGridWindow_monomial_bound (g₀ : SmoothRiemannianMetric I M) :
           rfl
         rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hpt)]
         have hres := hPull P hΛ₀0 hΛ₀1 hsup hcap m hm1 (n + 1) (by omega) f hfsum
-        refine le_trans hres ?_
-        have hrw : Λ₁ ^ 2 * (KP m * ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ ^ 2) =
-            (Λ₁ ^ 2 * KP m) * ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ ^ 2 := by ring
-        rw [hrw]
-        refine leTame ?_ hKL0 (sq_nonneg _) (hjet m (le_refl _))
-        have hKP : KP m ≤ Kmon := by
-          have := hKG_nn m; have := hKH_nn m; simp only [hKmon_def]; linarith
-        nlinarith [hKP, hKP_nn m, hKmon_nn, sq_nonneg Λ₁]
+        exact hres.trans hPull_tame
       · have hc₁2 : 2 ≤ c₁ := by omega
         have hc₂2 : 2 ≤ c₂ := by omega
         by_cases hk0 : k = 0
@@ -672,9 +676,10 @@ theorem markedGridWindow_monomial_bound (g₀ : SmoothRiemannianMetric I M) :
           have hres := hGrad P hΛ₁0 hcap m c₁ c₂ (by omega) (by omega) (by omega)
           refine le_trans hres ?_
           refine leTame ?_ hKL0 (sq_nonneg _) (hjet m (le_refl _))
-          have hKG : KG m ≤ Kmon := by
-            have := hKP_nn m; have := hKH_nn m; simp only [hKmon_def]; linarith
-          nlinarith [hKG, hKG_nn m, hKmon_nn, sq_nonneg Λ₁]
+          have hKG : KG m ≤ Kmon :=
+            (le_add_of_nonneg_left (add_nonneg hKUsum_nn (hKP_nn m))).trans
+              (le_add_of_nonneg_right (hKH_nn m))
+          exact mul_le_mul_of_nonneg_right hKG hL0
         · have hk1 : 1 ≤ k := by omega
           by_cases hone : ∃ q : Fin n, e q = 1
           · obtain ⟨q₀, hq₀⟩ := hone
@@ -715,22 +720,15 @@ theorem markedGridWindow_monomial_bound (g₀ : SmoothRiemannianMetric I M) :
               rfl
             rw [MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall hpt)]
             have hres := hPull P hΛ₀0 hΛ₀1 hsup hcap m hm1 (n' + 2) (by omega) f hfsum
-            refine le_trans hres ?_
-            have hrw : Λ₁ ^ 2 * (KP m * ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ ^ 2) =
-                (Λ₁ ^ 2 * KP m) * ‖iteratedCovGrad (I := I) g₀ 0 2 m P‖ ^ 2 := by ring
-            rw [hrw]
-            refine leTame ?_ hKL0 (sq_nonneg _) (hjet m (le_refl _))
-            have hKP : KP m ≤ Kmon := by
-              have := hKG_nn m; have := hKH_nn m; simp only [hKmon_def]; linarith
-            nlinarith [hKP, hKP_nn m, hKmon_nn, sq_nonneg Λ₁]
+            exact hres.trans hPull_tame
           · simp only [not_exists] at hone
             have hres := hHigh P hΛ₀0 hΛ₀1 hΛ₁0 hsup hcap m c₁ c₂ k n e
               hc₁2 hc₂2 hk1 hnk he hone htop
             refine le_trans hres ?_
             refine leTame ?_ hKL0 (sq_nonneg _) (hjet m (le_refl _))
-            have hKH : KH m ≤ Kmon := by
-              have := hKP_nn m; have := hKG_nn m; simp only [hKmon_def]; linarith
-            nlinarith [hKH, hKH_nn m, hKmon_nn, sq_nonneg Λ₁]
+            have hKH : KH m ≤ Kmon :=
+              le_add_of_nonneg_left (add_nonneg (add_nonneg hKUsum_nn (hKP_nn m)) (hKG_nn m))
+            exact mul_le_mul_of_nonneg_right hKH hL0
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [CompactSpace M]
     [SigmaCompactSpace M] in

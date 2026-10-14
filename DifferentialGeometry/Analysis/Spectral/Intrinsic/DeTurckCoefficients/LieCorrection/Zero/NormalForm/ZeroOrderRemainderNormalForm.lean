@@ -165,9 +165,9 @@ private lemma rz1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ig b0 b6 * ig b7 b1 * dg j b6 b7) * f b1 b2 * gb b3 b4 b5 * ig b2 b5 * ig b3 b4) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j i a * f b c * gb d e r * ig a b * ig c r * ig d
         e)) := by
-    linear_combination - rz1_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
+    exact congrArg Neg.neg (rz1_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
       hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j
+      hdige hgbe hdgbe i j)
   exact (h1.trans h2).trans h3
 private lemma rz2_h1' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -282,7 +282,7 @@ private lemma rz2 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, cg i b0 * dig j b1 b2 * f b1 b3 *
     ((1 / 2 : ℝ) * (ig b0 b5 * gb b2 b4 b5)) * ig b3 b4 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig j a b * f a c * gb b d i * ig c d)) := by
-    linear_combination rz2_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz2_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -386,9 +386,9 @@ private lemma rz3 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     * f b1 b3 * gbg b2 b4 b0 * ig b3 b4) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * dg j b c * f d e * gbg r s a * ig b d * ig c r
         * ig e s)) := by
-    linear_combination - rz3_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
+    exact congrArg Neg.neg (rz3_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
       hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j
+      hdige hgbe hdgbe i j)
   exact (h1.trans h2).trans h3
 private lemma rz4_h1' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -523,7 +523,7 @@ private lemma rz4 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b0 b6 * gb j b3 b6)) * ga1 b4 b5 b3 * ig b1 b4 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * ga1 c d e * gb j e i * ig a c * ig b
         d)) := by
-    linear_combination rz4_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz4_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -655,7 +655,7 @@ private lemma rz5 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b0 b6 * gb j b3 b6)) * gbg b4 b5 b3 * ig b1 b4 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * gb j c i * gbg d e c * ig a d * ig b
         e)) := by
-    linear_combination rz5_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz5_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -742,7 +742,7 @@ private lemma rz6 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b1 b6 * gb j b3 b6)) * ga1 b4 b5 b0 * ig b2 b4 * ig b3 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * f b c * ga1 d e a * gb j r s * ig
         b d * ig c s * ig e r)) := by
-    linear_combination rz6_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz6_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -829,7 +829,7 @@ private lemma rz7 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b1 b6 * gb j b3 b6)) * gbg b4 b5 b0 * ig b2 b4 * ig b3 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * f b c * gb j d e * gbg r s a * ig
         b e * ig c r * ig d s)) := by
-    linear_combination rz7_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz7_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -920,7 +920,7 @@ private lemma rz8 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b4 b6 * gb j b3 b6)) * ga1 b4 b5 b0 * ig b1 b3 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * f b c * ga1 d e a * gb j r s * ig
         b d * ig c r * ig e s)) := by
-    linear_combination rz8_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz8_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -1013,7 +1013,7 @@ private lemma rz9 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b4 b6 * gb j b3 b6)) * gbg b4 b5 b0 * ig b1 b3 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * f b c * gb j d e * gbg r s a * ig
         b d * ig c r * ig e s)) := by
-    linear_combination rz9_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz9_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -1172,7 +1172,7 @@ private lemma rz10 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b0 b7 * gb b3 b4 b7)) * gb j b5 b6 * ig b1 b3 * ig b2 b5 * ig b4 b6 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb j c d * gb e r i * ig a c * ig b e *
         ig d r)) := by
-    linear_combination rz10_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz10_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -1331,7 +1331,7 @@ private lemma rz11 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b0 b7 * gb b3 b4 b7)) * gb j b5 b6 * ig b1 b3 * ig b2 b6 * ig b4 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb j c d * gb e r i * ig a d * ig b e *
         ig c r)) := by
-    linear_combination rz11_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz11_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -1531,13 +1531,18 @@ private lemma rz12 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
         * ig e s)
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * dg b j c * f d e * gbg r s a * ig b r * ig c
         d * ig e s)) := by
-    linear_combination rz12_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz12_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz12_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz12_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz12_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz12_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz13_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -1738,13 +1743,18 @@ private lemma rz13 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
         r * ig e s))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg i a * dg b j c * f d e * gbg r s a * ig b r * ig c d
         * ig e s) := by
-    linear_combination rz13_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz13_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz13_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz13_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz13_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz13_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz14_h1' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -1896,9 +1906,9 @@ private lemma rz14 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ig b0 b6 * ig b7 b1 * dg i b6 b7) * f b1 b2 * gb b3 b4 b5 * ig b2 b5 * ig b3 b4) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i j a * f b c * gb d e r * ig a b * ig c r * ig d
         e)) := by
-    linear_combination - rz14_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
+    exact congrArg Neg.neg (rz14_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
       hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j
+      hdige hgbe hdgbe i j)
   exact (h1.trans h2).trans h3
 private lemma rz15_h1' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -2013,7 +2023,7 @@ private lemma rz15 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5, cg j b0 * dig i b1 b2 * f b1 b3 *
     ((1 / 2 : ℝ) * (ig b0 b5 * gb b2 b4 b5)) * ig b3 b4 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig i a b * f a c * gb b d j * ig c d)) := by
-    linear_combination rz15_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz15_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -2117,9 +2127,9 @@ private lemma rz16 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     * f b1 b3 * gbg b2 b4 b0 * ig b3 b4) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * dg i b c * f d e * gbg r s a * ig b d * ig c r
         * ig e s)) := by
-    linear_combination - rz16_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
+    exact congrArg Neg.neg (rz16_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
       hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j
+      hdige hgbe hdgbe i j)
   exact (h1.trans h2).trans h3
 private lemma rz17_h1' {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -2254,7 +2264,7 @@ private lemma rz17 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b0 b6 * gb i b3 b6)) * ga1 b4 b5 b3 * ig b1 b4 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * ga1 c d e * gb i e j * ig a c * ig b
         d)) := by
-    linear_combination rz17_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz17_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -2386,7 +2396,7 @@ private lemma rz18 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b0 b6 * gb i b3 b6)) * gbg b4 b5 b3 * ig b1 b4 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * gb i c j * gbg d e c * ig a d * ig b
         e)) := by
-    linear_combination rz18_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz18_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -2473,7 +2483,7 @@ private lemma rz19 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b1 b6 * gb i b3 b6)) * ga1 b4 b5 b0 * ig b2 b4 * ig b3 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * f b c * ga1 d e a * gb i r s * ig
         b d * ig c s * ig e r)) := by
-    linear_combination rz19_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz19_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -2560,7 +2570,7 @@ private lemma rz20 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b1 b6 * gb i b3 b6)) * gbg b4 b5 b0 * ig b2 b4 * ig b3 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * f b c * gb i d e * gbg r s a * ig
         b e * ig c r * ig d s)) := by
-    linear_combination rz20_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz20_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -2651,7 +2661,7 @@ private lemma rz21 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b4 b6 * gb i b3 b6)) * ga1 b4 b5 b0 * ig b1 b3 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * f b c * ga1 d e a * gb i r s * ig
         b d * ig c r * ig e s)) := by
-    linear_combination rz21_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz21_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -2744,7 +2754,7 @@ private lemma rz22 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b4 b6 * gb i b3 b6)) * gbg b4 b5 b0 * ig b1 b3 * ig b2 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * f b c * gb i d e * gbg r s a * ig
         b d * ig c r * ig e s)) := by
-    linear_combination rz22_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz22_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -2903,7 +2913,7 @@ private lemma rz23 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b0 b7 * gb b3 b4 b7)) * gb i b5 b6 * ig b1 b3 * ig b2 b5 * ig b4 b6 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb i c d * gb e r j * ig a c * ig b e *
         ig d r)) := by
-    linear_combination rz23_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz23_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -3062,7 +3072,7 @@ private lemma rz24 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b0 b7 * gb b3 b4 b7)) * gb i b5 b6 * ig b1 b3 * ig b2 b6 * ig b4 b5 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb i c d * gb e r j * ig a d * ig b e *
         ig c r)) := by
-    linear_combination rz24_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz24_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -3262,13 +3272,18 @@ private lemma rz25 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
         * ig e s)
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * dg b i c * f d e * gbg r s a * ig b r * ig c
         d * ig e s)) := by
-    linear_combination rz25_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz25_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz25_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz25_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz25_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz25_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz26_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -3469,13 +3484,18 @@ private lemma rz26 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
         r * ig e s))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s, cg j a * dg b i c * f d e * gbg r s a * ig b r * ig c d
         * ig e s) := by
-    linear_combination rz26_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz26_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz26_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz26_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz26_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz26_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz27_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -3671,13 +3691,18 @@ private lemma rz27 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
         r))
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i j a * dg b c d * f e r * ig a e * ig b r * ig c
         d)) := by
-    linear_combination rz27_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz27_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz27_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz27_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz27_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz27_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz28_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -3873,13 +3898,18 @@ private lemma rz28 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
         r))
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j i a * dg b c d * f e r * ig a e * ig b r * ig c
         d)) := by
-    linear_combination rz28_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz28_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz28_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz28_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz28_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz28_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz29_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -3952,7 +3982,7 @@ private lemma rz29 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b0 b5 * gb b3 b4 b5)) * ig b1 b3 * ig b2 b4 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i j * f b c * gb d e r * ig a r * ig b d *
         ig c e)) := by
-    linear_combination rz29_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz29_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -4150,13 +4180,18 @@ private lemma rz30 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
         r))
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i j * dg b c d * f e r * ig a e * ig b r * ig c
         d)) := by
-    linear_combination rz30_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz30_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz30_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz30_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz30_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz30_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz31_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -4362,13 +4397,18 @@ private lemma rz31 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i j * dg b c d * f e r * ig a b * ig c e * ig d r))
       + ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i j * dg b c d * f e r * ig a c * ig b e * ig
         d r)) := by
-    linear_combination rz31_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz31_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz31_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz31_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz31_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz31_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz32_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -4470,11 +4510,14 @@ private lemma rz32 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, (1 / 2 : ℝ) * (ig b2 b3 * dgb i b0 b1 b3) * f j b2 * ig b0 b1) =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dgb i a b c * f j d * ig a b * ig c d))
       + ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig i a b * f j a * gb c d b * ig c d)) := by
-    linear_combination rz32_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x + y)
+      (rz32_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz32_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+      (rz32_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j
+      hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ac_rfl
   exact (h1.trans h2).trans h3
 private lemma rz33_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -4576,11 +4619,14 @@ private lemma rz33 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, (1 / 2 : ℝ) * (ig b2 b3 * dgb j b0 b1 b3) * f i b2 * ig b0 b1) =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dgb j a b c * f i d * ig a b * ig c d))
       + ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig j a b * f i a * gb c d b * ig c d)) := by
-    linear_combination rz33_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x + y)
+      (rz33_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz33_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+      (rz33_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j
+      hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ac_rfl
   exact (h1.trans h2).trans h3
 private lemma rz34_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -4659,9 +4705,9 @@ private lemma rz34 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ig b0 b3 * ig b4 b1 * dg i b3 b4 * f j b2 * ga0 b0 b1
     b2) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg i a b * f j c * ga0 d e c * ig a d * ig b e)) := by
-    linear_combination - rz34_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
+    exact congrArg Neg.neg (rz34_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
       hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j
+      hdige hgbe hdgbe i j)
   exact (h1.trans h2).trans h3
 private lemma rz35_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -4723,7 +4769,7 @@ private lemma rz35 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, dig i b0 b1 * f j b2 * ((1 / 2 : ℝ) * (ig b2 b3 * gb b0 b1 b3))
     =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig i a b * f j c * gb a b d * ig c d)) := by
-    linear_combination rz35_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz35_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -4816,9 +4862,9 @@ private lemma rz36 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     b3 j * ig b2 b3) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i a b * f c d * gb e r j * ig a c * ig b e * ig d
         r)) := by
-    linear_combination - rz36_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
+    exact congrArg Neg.neg (rz36_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
       hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j
+      hdige hgbe hdgbe i j)
   exact (h1.trans h2).trans h3
 private lemma rz37_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -5000,13 +5046,18 @@ private lemma rz37 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i a b * dg j c d * f e r * ig a c * ig b e * ig d r))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i a b * dg c j d * f e r * ig a c * ig b e * ig d r)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i a b * dg c j d * f e r * ig a d * ig b e * ig c r) := by
-    linear_combination rz37_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz37_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz37_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz37_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz37_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz37_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz38_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -5085,9 +5136,9 @@ private lemma rz38 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   have h3 : -(∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ig b0 b3 * ig b4 b1 * dg j b3 b4 * f i b2 * ga0 b0 b1
     b2) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg j a b * f i c * ga0 d e c * ig a d * ig b e)) := by
-    linear_combination - rz38_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
+    exact congrArg Neg.neg (rz38_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
       hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j
+      hdige hgbe hdgbe i j)
   exact (h1.trans h2).trans h3
 private lemma rz39_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -5149,7 +5200,7 @@ private lemma rz39 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   have h3 : ∑ b0, ∑ b1, ∑ b2, ∑ b3, dig j b0 b1 * f i b2 * ((1 / 2 : ℝ) * (ig b2 b3 * gb b0 b1 b3))
     =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, dig j a b * f i c * gb a b d * ig c d)) := by
-    linear_combination rz39_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz39_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -5242,9 +5293,9 @@ private lemma rz40 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     b3 i * ig b2 b3) =
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j a b * f c d * gb e r i * ig a c * ig b e * ig d
         r)) := by
-    linear_combination - rz40_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
+    exact congrArg Neg.neg (rz40_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs
       hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j
+      hdige hgbe hdgbe i j)
   exact (h1.trans h2).trans h3
 private lemma rz41_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -5436,13 +5487,18 @@ private lemma rz41 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i a b * dg j c d * f e r * ig a c * ig b e * ig d r))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j a b * dg c i d * f e r * ig a c * ig b e * ig d r)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j a b * dg c i d * f e r * ig a d * ig b e * ig c r) := by
-    linear_combination rz41_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz41_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz41_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz41_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz41_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz41_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz42_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -5514,7 +5570,7 @@ private lemma rz42 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b1 b4 * gb j b3 b4)) * ig b2 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f i a * ga0 b c a * gb j d e * ig b d * ig c
         e)) := by
-    linear_combination rz42_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz42_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -5677,13 +5733,18 @@ private lemma rz43 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f i b0 * ga0 b1 b2 b0 * dg b3 b4 j * ig b1 b3 * ig b2 b4) -
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f i b0 * ga0 b1 b2 b0 * dg b4 j b3 * ig b1 b3 * ig b2 b4) =
       (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg j a b * f i c * ga0 d e c * ig a d * ig b e) := by
-    linear_combination rz43_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz43_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz43_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz43_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz43_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz43_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz44_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -5755,7 +5816,7 @@ private lemma rz44 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     ((1 / 2 : ℝ) * (ig b1 b4 * gb i b3 b4)) * ig b2 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f j a * ga0 b c a * gb i d e * ig b d * ig c
         e)) := by
-    linear_combination rz44_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz44_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -5918,13 +5979,18 @@ private lemma rz45 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     + (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f j b0 * ga0 b1 b2 b0 * dg b3 b4 i * ig b1 b3 * ig b2 b4) -
     (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, f j b0 * ga0 b1 b2 b0 * dg b4 i b3 * ig b1 b3 * ig b2 b4) =
       (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg i a b * f j c * ga0 d e c * ig a d * ig b e) := by
-    linear_combination rz45_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz45_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz45_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz45_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz45_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz45_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz46_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -5996,7 +6062,7 @@ private lemma rz46 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     b3 b1 * ig b2 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b * ga1 c d a * gb i j e * ig b e * ig c
         d)) := by
-    linear_combination rz46_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz46_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -6078,7 +6144,7 @@ private lemma rz47 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     gb i j b4 * ig b1 b4 * ig b2 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb i j c * gb d e r * ig a c * ig b r *
         ig d e)) := by
-    linear_combination rz47_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz47_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -6158,7 +6224,7 @@ private lemma rz48 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     gb i b4 j * ig b0 b2 * ig b1 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb i c j * gb d e r * ig a d * ig b e *
         ig c r)) := by
-    linear_combination rz48_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz48_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -6238,7 +6304,7 @@ private lemma rz49 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     gb j b4 i * ig b0 b2 * ig b1 b3 =
       ((1 / 2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, f a b * gb j c i * gb d e r * ig a d * ig b e *
         ig c r)) := by
-    linear_combination rz49_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    exact rz49_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
       hdige hgbe hdgbe i j
   exact (h1.trans h2).trans h3
@@ -6387,13 +6453,18 @@ private lemma rz50 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j i a * f b c * gb d e r * ig a b * ig c r * ig d e)
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i j * f b c * gb d e r * ig a b * ig c r * ig d
         e)) := by
-    linear_combination rz50_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz50_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz50_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz50_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz50_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz50_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz51_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -6536,13 +6607,18 @@ private lemma rz51 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i j a * f b c * gb d e r * ig a r * ig b d * ig c e)
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j i a * f b c * gb d e r * ig a r * ig b d * ig c e))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i j * f b c * gb d e r * ig a r * ig b d * ig c e) := by
-    linear_combination rz51_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz51_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz51_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz51_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz51_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz51_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz52_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -6748,13 +6824,18 @@ private lemma rz52 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i j a * dg b c d * f e r * ig a b * ig c e * ig d r))
       + ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i j a * dg b c d * f e r * ig a c * ig b e * ig
         d r)) := by
-    linear_combination rz52_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz52_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz52_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz52_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz52_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz52_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz53_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -6960,13 +7041,18 @@ private lemma rz53 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j i a * dg b c d * f e r * ig a b * ig c e * ig d r))
       + ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j i a * dg b c d * f e r * ig a c * ig b e * ig
         d r)) := by
-    linear_combination rz53_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz53_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz53_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz53_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz53_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz53_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz54_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -7099,13 +7185,18 @@ private lemma rz54 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg i j a * f b c * gbg d e a * ig b d * ig c e)
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg j i a * f b c * gbg d e a * ig b d * ig c e))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg a i j * f b c * gbg d e a * ig b d * ig c e) := by
-    linear_combination rz54_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz54_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz54_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz54_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz54_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz54_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz55_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -7275,13 +7366,18 @@ private lemma rz55 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * f c d * gb e r j * ig a c * ig b e * ig d r)
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * f c d * gb e r j * ig a e * ig b c * ig d
         r)) := by
-    linear_combination rz55_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz55_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz55_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz55_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz55_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz55_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz56_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -7469,13 +7565,18 @@ private lemma rz56 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j a b * dg c i d * f e r * ig a d * ig b e * ig c r))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * dg c j d * f e r * ig a e * ig b c * ig d r)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * dg c j d * f e r * ig a e * ig b d * ig c r) := by
-    linear_combination rz56_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz56_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz56_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz56_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz56_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz56_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz57_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -7663,13 +7764,18 @@ private lemma rz57 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j a b * dg c i d * f e r * ig a c * ig b e * ig d r))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * dg c j d * f e r * ig a c * ig b e * ig d r)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * dg c j d * f e r * ig a d * ig b e * ig c r) := by
-    linear_combination rz57_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz57_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz57_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz57_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz57_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz57_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz58_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -7839,13 +7945,18 @@ private lemma rz58 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i a b * f c d * gb e r j * ig a c * ig b e * ig d r)
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * f c d * gb e r j * ig a c * ig b e * ig d r))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * f c d * gb e r j * ig a e * ig b c * ig d r) := by
-    linear_combination rz58_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz58_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz58_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz58_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz58_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz58_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz59_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -7987,13 +8098,18 @@ private lemma rz59 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i j a * f b c * gb d e r * ig a r * ig b d * ig c e))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j i a * f b c * gb d e r * ig a r * ig b d * ig c e)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i j * f b c * gb d e r * ig a r * ig b d * ig c e) := by
-    linear_combination rz59_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz59_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz59_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz59_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz59_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz59_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz60_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -8125,13 +8241,18 @@ private lemma rz60 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg i j a * f b c * gbg d e a * ig b d * ig c e))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg j i a * f b c * gbg d e a * ig b d * ig c e)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, dg a i j * f b c * gbg d e a * ig b d * ig c e) := by
-    linear_combination rz60_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz60_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz60_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz60_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz60_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz60_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz61_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -8301,13 +8422,18 @@ private lemma rz61 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a j b * f c d * gb e r i * ig a c * ig b e * ig d r)
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a j b * f c d * gb e r i * ig a e * ig b c * ig d
         r)) := by
-    linear_combination rz61_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz61_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz61_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz61_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz61_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz61_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz62_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -8513,13 +8639,18 @@ private lemma rz62 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i a b * dg c j d * f e r * ig a d * ig b e * ig c r))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * dg c j d * f e r * ig a d * ig b e * ig c r)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * dg c j d * f e r * ig a e * ig b d * ig c r) := by
-    linear_combination rz62_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz62_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz62_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz62_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz62_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz62_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz63_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -8725,13 +8856,18 @@ private lemma rz63 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg i a b * dg c j d * f e r * ig a c * ig b e * ig d r))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * dg c j d * f e r * ig a c * ig b e * ig d r)
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a i b * dg c j d * f e r * ig a e * ig b c * ig d r) := by
-    linear_combination rz63_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz63_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz63_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz63_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz63_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz63_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 private lemma rz64_h1 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (dg dig ga0 ga1 gbg gb f3 : Fin n → Fin n → Fin n → ℝ)
@@ -8901,13 +9037,18 @@ private lemma rz64 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg j a b * f c d * gb e r i * ig a c * ig b e * ig d r)
       + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a j b * f c d * gb e r i * ig a c * ig b e * ig d r))
       + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, dg a j b * f c d * gb e r i * ig a e * ig b c * ig d r) := by
-    linear_combination rz64_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
+    refine (congrArg₂ (fun x y : ℝ => x - y)
+      (congrArg₂ (fun x y : ℝ => x + y)
+        (rz64_h1 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs hcgs hfs
       hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e hdga1e
-      hdige hgbe hdgbe i j + rz64_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
+      hdige hgbe hdgbe i j)
+        (rz64_h2 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb higs
       hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol hga1e
-      hdga1e hdige hgbe hdgbe i j - rz64_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
+      hdga1e hdige hgbe hdgbe i j))
+      (rz64_h3 ig cg f dg dig ga0 ga1 gbg gb f3 ddg dga0 dga1 dgbg dgb
       higs hcgs hfs hdgs2 hga0s hga1s hgbgs hdga0s hdga1s hdgbgs hddgs hf3s hgbs hdgbs hdigs hcol
-      hga1e hdga1e hdige hgbe hdgbe i j
+      hga1e hdga1e hdige hgbe hdgbe i j)).trans ?_
+    ring
   exact (h1.trans h2).trans h3
 
 theorem lie_correction_zero_normal_form {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)

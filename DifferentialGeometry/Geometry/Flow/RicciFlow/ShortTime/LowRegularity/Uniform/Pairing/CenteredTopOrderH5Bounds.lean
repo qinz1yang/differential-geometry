@@ -38,18 +38,17 @@ private theorem abs_add_sub_sub_sub_sub_le
     |a + b - c - d - e - f| ≤ |a| + |b| + |c| + |d| + |e| + |f| := by
   calc
     |a + b - c - d - e - f| ≤ |a + b - c - d - e| + |f| := abs_sub _ _
-    _ ≤ (|a + b - c - d| + |e|) + |f| := by
-      gcongr
-      exact abs_sub _ _
-    _ ≤ ((|a + b - c| + |d|) + |e|) + |f| := by
-      gcongr
-      exact abs_sub _ _
-    _ ≤ (((|a + b| + |c|) + |d|) + |e|) + |f| := by
-      gcongr
-      exact abs_sub _ _
-    _ ≤ (((|a| + |b| + |c|) + |d|) + |e|) + |f| := by
-      gcongr
-      exact abs_add_le a b
+    _ ≤ (|a + b - c - d| + |e|) + |f| :=
+      add_le_add (abs_sub _ _) (le_refl |f|)
+    _ ≤ ((|a + b - c| + |d|) + |e|) + |f| :=
+      add_le_add (add_le_add (abs_sub _ _) (le_refl |e|)) (le_refl |f|)
+    _ ≤ (((|a + b| + |c|) + |d|) + |e|) + |f| :=
+      add_le_add (add_le_add (add_le_add (abs_sub _ _) (le_refl |d|))
+        (le_refl |e|)) (le_refl |f|)
+    _ ≤ (((|a| + |b| + |c|) + |d|) + |e|) + |f| :=
+      add_le_add (add_le_add (add_le_add
+        (add_le_add (abs_add_le a b) (le_refl |c|)) (le_refl |d|))
+        (le_refl |e|)) (le_refl |f|)
 
 private theorem two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
     2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
@@ -61,7 +60,7 @@ private theorem two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
     field_simp [ne_of_gt heta]
     ring
   rw [hexpand] at hs
-  linarith
+  linarith only [hs]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] in
@@ -126,15 +125,15 @@ private theorem center_sum_h5
     _ ≤ (e * z ^ 2 + Lc) +
         (C4 * q ^ 2 + 2 * e * z ^ 2 + Gmix * y ^ 2 * q ^ 2) +
         (e * z ^ 2 + Gd * y ^ 4) +
-        (e * z ^ 2 + Gcorner * y ^ 2 * q ^ 2) := by
-      gcongr
+        (e * z ^ 2 + Gcorner * y ^ 2 * q ^ 2) :=
+      add_le_add (add_le_add (add_le_add hc hp) hd) hk
     _ ≤ eta * z ^ 2 + Lc + G * (q ^ 2 + y ^ 2 * q ^ 2 + y ^ 4) := by
       have hlower :
           C4 * q ^ 2 + Gmix * y ^ 2 * q ^ 2 + Gd * y ^ 4 +
               Gcorner * y ^ 2 * q ^ 2 ≤
             (C4 + Gmix + Gcorner + Gd) *
               (q ^ 2 + y ^ 2 * q ^ 2 + y ^ 4) := by
-        nlinarith [mul_nonneg hC4 (mul_nonneg (sq_nonneg y) (sq_nonneg q)),
+        nlinarith only [mul_nonneg hC4 (mul_nonneg (sq_nonneg y) (sq_nonneg q)),
           mul_nonneg hC4 (sq_nonneg (y ^ 2)),
           mul_nonneg hGmix (sq_nonneg q),
           mul_nonneg hGmix (sq_nonneg (y ^ 2)),
@@ -235,7 +234,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
   obtain ⟨rhoK, hrhoK, hcorner⟩ :=
     mixed_derivative_action_pairing_h5_uniform_bound (I := I) (M := M) hDim gBase hLambda
   let delta2 : ℝ := min (1 / 4 : ℝ) (e / (4 * (C5 + 1)))
-  have hC5p : 0 < C5 + 1 := by linarith
+  have hC5p : 0 < C5 + 1 := by linarith only [hC5]
   have hdelta2 : 0 < delta2 := lt_min (by norm_num)
     (div_pos he (mul_pos (by norm_num) hC5p))
   have hdelta2third : delta2 ≤ 1 / 3 :=
@@ -329,14 +328,14 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
   have hdelta_quarter : delta ≤ 1 / 4 :=
     hdelta_le.trans (min_le_left _ _)
   have hdelta_third : delta ≤ 1 / 3 := hdelta_le.trans hdelta2third
-  have hbase : 0 < 1 - delta := by linarith
+  have hbase : 0 < 1 - delta := by linarith only [hdelta_quarter]
   have hsquare : (1 / 2 : ℝ) ≤ (1 - delta) ^ 2 := by
-    nlinarith [sq_nonneg delta]
+    nlinarith only [hdelta_quarter, sq_nonneg delta]
   let rate : ℝ := delta / (1 - delta) ^ 2
   have hrate : rate ≤ 2 * delta := by
     dsimp only [rate]
     rw [div_le_iff₀ (sq_pos_of_pos hbase)]
-    nlinarith [mul_le_mul_of_nonneg_left hsquare hdelta0]
+    nlinarith only [mul_le_mul_of_nonneg_left hsquare hdelta0]
   have hdelta_frac : delta ≤ e / (4 * (C5 + 1)) :=
     hdelta_le.trans (min_le_right _ _)
   have hdelta_scaled : delta * (4 * (C5 + 1)) ≤ e :=
@@ -351,8 +350,8 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
       calc
         4 * C5 * delta ≤ 4 * (C5 + 1) * delta := by
           apply mul_le_mul_of_nonneg_right _ hdelta0
-          nlinarith
-        _ ≤ e := by nlinarith
+          linarith only []
+        _ ≤ e := by nlinarith only [hdelta_scaled]
     exact h1.trans h2
   have hRrhoP : R ≤ rhoP :=
     hRle.trans ((min_le_right _ _).trans (min_le_left _ _))
@@ -407,7 +406,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
         congr 1
         module
       rw [hYp]
-      simpa only [V, LT, HLT, gs, rate, y, q, z] using hp
+      exact hp
     calc
       2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun Yp.toFun| ≤
           2 * (C4 * rate * q ^ 2 + Cmix * y * z * q +
@@ -421,7 +420,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
   have hdefect' :
       2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun Yd.toFun| ≤
         e * z ^ 2 + Gd * y ^ 4 := by
-    simpa only [Yd, B, C, Gcurv, V, LT, gs, y, z] using hd
+    exact hd
   have hcorner' :
       2 * (|tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P20.toFun| +
           |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
@@ -432,7 +431,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
             |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
             |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun|) ≤
           Gk * y * q * z := by
-      simpa only [P20, P11L, P11R, Tr, HT, B, gs, V, LT, y, q, z] using hk
+      exact hk
     calc
       _ ≤ Gk * y * q * z := hk'
       _ = 2 * z * ((Gk * y * q) / 2) := by ring
@@ -459,11 +458,11 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
       Tr, PairComm, Z, Q, HLT, HT, LT, K0, R0, gs] using hpeel
   have hnf : J + Cross = Yc + Yp - Yd - P20 - P11L - P11R := by
     rw [hpeel']
-    module
+    exact sub_add_cancel _ _
   have hcarrier' :
       2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun Yc.toFun| ≤
         e * z ^ 2 + Lc := by
-    simpa only [Yc, V, A, LT, e, z] using hcarrier
+    exact hcarrier
   have hfinal := center_sum_h5 (I := I) (M := M) g V J Cross Yc Yp Yd
     P20 P11L P11R eta e Lc C4 Gmix Gd Gcorner G y q z rfl rfl
     hC4 hGmix hGd hGcorner hnf hcarrier' hprincipal' hdefect' hcorner'

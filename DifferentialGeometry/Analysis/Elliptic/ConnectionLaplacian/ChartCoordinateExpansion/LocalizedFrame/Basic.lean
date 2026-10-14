@@ -102,14 +102,8 @@ private lemma exists_globalBump_data (α : M) :
   set t : Set M := closure V₁
   have hs_closed : IsClosed s := isClosed_compl_iff.mpr hV₂_open
   have ht_closed : IsClosed t := isClosed_closure
-  have hdisjoint : Disjoint s t := by
-    rw [Set.disjoint_iff_inter_eq_empty]
-    ext x
-    refine ⟨?_, fun hx => (Set.notMem_empty x hx).elim⟩
-    rintro ⟨hx_s, hx_t⟩
-    have hx_V₂ : x ∈ V₂ := hclos_V₁_V₂ hx_t
-    have hx_notV₂ : x ∉ V₂ := hx_s
-    exact (hx_notV₂ hx_V₂).elim
+  have hdisjoint : Disjoint s t :=
+    Set.disjoint_left.mpr (fun x hx_s hx_t => hx_s (hclos_V₁_V₂ hx_t))
   have h_urysohn :
       ∃ f : M → ℝ,
         ContMDiff I 𝓘(ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) f ∧
@@ -119,10 +113,7 @@ private lemma exists_globalBump_data (α : M) :
     exists_contMDiff_zero_iff_one_iff_of_isClosed (n := (⊤ : ℕ∞)) I
       hs_closed ht_closed hdisjoint
   obtain ⟨ψ, hψ_smooth, hψ_range, hψ_s, hψ_t⟩ := h_urysohn
-  have hψ_smooth' : ContMDiff I 𝓘(ℝ) ∞ ψ := by
-    have : ((⊤ : ℕ∞) : WithTop ℕ∞) = (∞ : WithTop ℕ∞) := rfl
-    rw [this] at hψ_smooth
-    exact hψ_smooth
+  have hψ_smooth' : ContMDiff I 𝓘(ℝ) ∞ ψ := hψ_smooth
   exact ⟨V₁, V₂, ψ, hV₁_open, hV₂_open, hKV₁, hclos_V₁_V₂, hclos_V₂_source,
     hψ_smooth', hψ_range, hψ_t, hψ_s⟩
 

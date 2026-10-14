@@ -61,24 +61,21 @@ theorem ricci_trace_pinching_pullback_iff
         ricciTensor (Diffeomorph.pullbackMetric g Phi) x v v) ↔
     ∀ y : N, ∀ v : TangentSpace I y,
       c * metricScalarAt g y * g.inner y v v ≤ ricciTensor g y v v := by
+  simp only [metricScalarAt_pullback, Diffeomorph.pullbackMetric_inner,
+    DifferentialGeometry.CheegerGromovCompactness.ricciTensor_pullback]
   constructor
-  · intro h y
-    obtain ⟨x, rfl⟩ := Phi.surjective y
-    intro v
-    let L := Diffeomorph.mfderivToContinuousLinearEquiv Phi (by decide : (∞ : WithTop ℕ∞) ≠ 0) x
-    have hL : mfderiv I I (Phi : M → N) x (L.symm v) = v := by
-      have hcoe := Diffeomorph.mfderivToContinuousLinearEquiv_coe
-        (Φ := Phi) (x := x) (by decide : (∞ : WithTop ℕ∞) ≠ 0)
-      have heval := congrArg
-        (fun f : TangentSpace I x →L[ℝ] TangentSpace I (Phi x) => f (L.symm v)) hcoe
-      exact heval.symm.trans (L.apply_symm_apply v)
-    have hx := h x (L.symm v)
-    rw [metricScalarAt_pullback, Diffeomorph.pullbackMetric_inner,
-      DifferentialGeometry.CheegerGromovCompactness.ricciTensor_pullback, hL] at hx
-    exact hx
+  · intro h
+    refine (Phi.surjective.forall (p := fun y : N =>
+      ∀ v : TangentSpace I y,
+        c * metricScalarAt g y * g.inner y v v ≤ ricciTensor g y v v)).mpr ?_
+    intro x
+    have hsurj : Function.Surjective (mfderiv I I (Phi : M → N) x) := by
+      rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe
+        (Φ := Phi) (x := x) (by decide : (∞ : WithTop ℕ∞) ≠ 0)]
+      exact (Diffeomorph.mfderivToContinuousLinearEquiv Phi
+        (by decide : (∞ : WithTop ℕ∞) ≠ 0) x).surjective
+    exact hsurj.forall.mpr (h x)
   · intro h x v
-    rw [metricScalarAt_pullback, Diffeomorph.pullbackMetric_inner,
-      DifferentialGeometry.CheegerGromovCompactness.ricciTensor_pullback]
     exact h (Phi x) (mfderiv I I (Phi : M → N) x v)
 
 

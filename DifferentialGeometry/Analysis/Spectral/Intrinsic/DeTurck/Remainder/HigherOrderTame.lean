@@ -205,7 +205,7 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
     rw [hCbig]
     have : (0 : ℝ) ≤ ∑ m ∈ Finset.range (k + 1), CSf m * CTf m :=
       Finset.sum_nonneg (fun m _ => mul_nonneg (hCSf_nn m) (hCTf_nn m))
-    linarith
+    exact le_add_of_nonneg_right this
   have hCbig_nn : (0 : ℝ) ≤ Cbig := le_trans zero_le_one hCbig1
   have hCSCT_le : ∀ m, m ≤ k → CSf m * CTf m ≤ Cbig := by
     intro m hm
@@ -213,8 +213,8 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
     have hmem : m ∈ Finset.range (k + 1) := Finset.mem_range.mpr (by omega)
     have hterm : CSf m * CTf m ≤ ∑ m' ∈ Finset.range (k + 1), CSf m' * CTf m' :=
       Finset.single_le_sum (fun m' _ => mul_nonneg (hCSf_nn m') (hCTf_nn m')) hmem
-    linarith
-  refine ⟨(k + 1) ^ 2 * Cbig, by positivity, ?_⟩
+    exact le_trans hterm (le_add_of_nonneg_left zero_le_one)
+  refine ⟨(k + 1) ^ 2 * Cbig, mul_nonneg (sq_nonneg _) hCbig_nn, ?_⟩
   intro S T ΛS ΛT hΛS hΛT hSsup hTsup
   set μ : Measure M := riemannianVolumeMeasure (I := I) (M := M) g with hμ
   set Sj : ℕ → M → ℝ := fun a x =>
@@ -226,35 +226,15 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
   have hSnorm : ∀ a, ∫ x, Sj a x ∂μ =
       ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 := by
     intro a
-    rw [hSj, hμ,
-      ← (show Integral.L2.tensorL2Norm (I := I) (M := M) g r (s₁ + a)
-            (iteratedCovGrad (I := I) g r s₁ a S).toFun ^ 2 =
-          ∫ x, riemannianFiberNormSq (I := I) (M := M) g r (s₁ + a) x
-            ((iteratedCovGrad (I := I) g r s₁ a S).toSection x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) from by
-        have hfun : (iteratedCovGrad (I := I) g r s₁ a S).toFun =
-            fun x => Tensor0SBundle.TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I)
-              (M := M) (r := r) (s := s₁ + a) (x := x)
-              ((iteratedCovGrad (I := I) g r s₁ a S).toSection x) := rfl
-        rw [hfun]
-        exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r (s₁ + a) _),
-      ← Integral.L2.SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g r s₁ a S)]
+    rw [hSj, hμ, Integral.L2.SmoothCcTensor.norm_def]
+    exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
+      (I := I) (M := M) g r (s₁ + a) _).symm
   have hTnorm : ∀ b, ∫ x, Tj b x ∂μ =
       ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 := by
     intro b
-    rw [hTj, hμ,
-      ← (show Integral.L2.tensorL2Norm (I := I) (M := M) g 0 (s₂ + b)
-            (iteratedCovGrad (I := I) g 0 s₂ b T).toFun ^ 2 =
-          ∫ x, riemannianFiberNormSq (I := I) (M := M) g 0 (s₂ + b) x
-            ((iteratedCovGrad (I := I) g 0 s₂ b T).toSection x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g) from by
-        have hfun : (iteratedCovGrad (I := I) g 0 s₂ b T).toFun =
-            fun x => Tensor0SBundle.TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I)
-              (M := M) (r := 0) (s := s₂ + b) (x := x)
-              ((iteratedCovGrad (I := I) g 0 s₂ b T).toSection x) := rfl
-        rw [hfun]
-        exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g 0 (s₂ + b) _),
-      ← Integral.L2.SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g 0 s₂ b T)]
+    rw [hTj, hμ, Integral.L2.SmoothCcTensor.norm_def]
+    exact (tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
+      (I := I) (M := M) g 0 (s₂ + b) _).symm
   have hSj_cont : ∀ a, Continuous (Sj a) := fun a => by
     rw [hSj]; exact mixed_continuous_riemannianFiberNormSq g r (s₁ + a) _
   have hTj_cont : ∀ b, Continuous (Tj b) := fun b => by
@@ -282,9 +262,11 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
     rw [iteratedCovGrad_zero (I := I) g 0 s₂ T]
     exact hTsup x
   have hAS_nn : 0 ≤ ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-      ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 := by positivity
+      ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 :=
+    mul_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
   have hAT_nn : 0 ≤ ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-      ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 := by positivity
+      ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 :=
+    mul_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
   have hcell : ∀ i, i ≤ k → ∀ l, i + l ≤ k →
       ∫ x, Sj i x * Tj l x ∂μ ≤ Cbig *
         ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
@@ -321,13 +303,13 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
               rw [← mul_assoc, mul_comm (Cbig) (ΛS ^ 2), mul_assoc]
               exact mul_le_mul_of_nonneg_left
                 (le_trans hTl_in (le_mul_of_one_le_left (Finset.sum_nonneg
-                  (fun b _ => sq_nonneg _)) hCbig1)) (by positivity)
+                  (fun b _ => sq_nonneg _)) hCbig1)) (sq_nonneg _)
         _ ≤ Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
               ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
             + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
               ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)) := by
               apply mul_le_mul_of_nonneg_left _ hCbig_nn
-              linarith [hAS_nn]
+              exact le_add_of_nonneg_left hAS_nn
     · rcases Nat.eq_zero_or_pos l with hl0 | hlpos
       · subst hl0
         have hbound : ∫ x, Sj i x * Tj 0 x ∂μ ≤ ΛT ^ 2 * ∫ x, Sj i x ∂μ := by
@@ -347,13 +329,13 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
                 rw [← mul_assoc, mul_comm (Cbig) (ΛT ^ 2), mul_assoc]
                 exact mul_le_mul_of_nonneg_left
                   (le_trans hSi_in (le_mul_of_one_le_left (Finset.sum_nonneg
-                    (fun a _ => sq_nonneg _)) hCbig1)) (by positivity)
+                    (fun a _ => sq_nonneg _)) hCbig1)) (sq_nonneg _)
           _ ≤ Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
                 ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
               + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
                 ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)) := by
                 apply mul_le_mul_of_nonneg_left _ hCbig_nn
-                linarith [hAT_nn]
+                exact le_add_of_nonneg_right hAT_nn
       · set m : ℕ := i + l with hm
         have hmk : m ≤ k := by rw [hm]; exact hilk
         have hm1 : 1 ≤ m := by omega
@@ -365,7 +347,7 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
         have hwi_nn : 0 ≤ wi := by rw [hwi]; positivity
         have hwl_nn : 0 ≤ wl := by rw [hwl]; positivity
         have hwsum : wi + wl = 1 := by
-          rw [hwi, hwl, ← add_div, show (i : ℝ) + l = (m : ℝ) by push_cast [hm]; ring]
+          rw [hwi, hwl, ← add_div, show (i : ℝ) + l = (m : ℝ) by rw [hm, Nat.cast_add]]
           exact div_self (ne_of_gt hm_posR)
         have hi_posR : 0 < (i : ℝ) := by exact_mod_cast hipos
         have hl_posR : 0 < (l : ℝ) := by exact_mod_cast hlpos
@@ -376,7 +358,7 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
           rw [Real.holderConjugate_iff]
           refine ⟨hp_one, ?_⟩
           rw [hp, hq, inv_div, inv_div, ← add_div,
-            show (i : ℝ) + l = (m : ℝ) by push_cast [hm]; ring]
+            show (i : ℝ) + l = (m : ℝ) by rw [hm, Nat.cast_add]]
           exact div_self (ne_of_gt hm_posR)
         have hHolder := mixed_real_holder_two_nonneg g (Sj i) (Tj l)
           (hSj_cont i) (hTj_cont l) (hSj_nn i) (hTj_nn l) hpq
@@ -430,8 +412,12 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
           Finset.single_le_sum
             (f := fun b => ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)
             (fun b _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hmk))
-        have hwi_le1 : wi ≤ 1 := by rw [← hwsum]; linarith
-        have hwl_le1 : wl ≤ 1 := by rw [← hwsum]; linarith
+        have hwi_le1 : wi ≤ 1 := by
+          rw [← hwsum]
+          exact le_add_of_nonneg_right hwl_nn
+        have hwl_le1 : wl ≤ 1 := by
+          rw [← hwsum]
+          exact le_add_of_nonneg_left hwi_nn
         calc ∫ x, Sj i x * Tj l x ∂μ
             ≤ Iφp ^ wi * Iψq ^ wl := hHolder
           _ ≤ CSf m * CTf m * (wi * (ΛT ^ 2 *
@@ -457,12 +443,12 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
                         ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2)
                       ≤ 1 * (ΛT ^ 2 *
                         ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2) :=
-                        mul_le_mul_of_nonneg_right hwi_le1 (by positivity)
+                        mul_le_mul_of_nonneg_right hwi_le1 (mul_nonneg (sq_nonneg _) (sq_nonneg _))
                     _ = ΛT ^ 2 *
                         ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2 := one_mul _
                     _ ≤ ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
                           ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 :=
-                        mul_le_mul_of_nonneg_left hNS_sum (by positivity)
+                        mul_le_mul_of_nonneg_left hNS_sum (sq_nonneg _)
                 have harm2 : wl * (ΛS ^ 2 *
                     ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2) ≤
                     ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
@@ -471,13 +457,13 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
                         ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2)
                       ≤ 1 * (ΛS ^ 2 *
                         ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2) :=
-                        mul_le_mul_of_nonneg_right hwl_le1 (by positivity)
+                        mul_le_mul_of_nonneg_right hwl_le1 (mul_nonneg (sq_nonneg _) (sq_nonneg _))
                     _ = ΛS ^ 2 *
                         ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2 := one_mul _
                     _ ≤ ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
                           ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 :=
-                        mul_le_mul_of_nonneg_left hNT_sum (by positivity)
-                linarith
+                        mul_le_mul_of_nonneg_left hNT_sum (sq_nonneg _)
+                exact add_le_add harm1 harm2
   have hrw : (∫ x, ∑ i ∈ Finset.range (k + 1), Sj i x *
         ∑ l ∈ Finset.range (k + 1 - i), Tj l x ∂μ)
       = ∑ i ∈ Finset.range (k + 1), ∑ l ∈ Finset.range (k + 1 - i),
@@ -512,7 +498,7 @@ private theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
     + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
       ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)) with hc
   have hc_nn : 0 ≤ c := by
-    rw [hc]; exact mul_nonneg hCbig_nn (by linarith [hAS_nn, hAT_nn])
+    rw [hc]; exact mul_nonneg hCbig_nn (add_nonneg hAS_nn hAT_nn)
   have hinner : ∀ i ∈ Finset.range (k + 1),
       (∑ _l ∈ Finset.range (k + 1 - i), c) ≤ (k + 1 : ℝ) * c := by
     intro i _

@@ -333,18 +333,20 @@ theorem cloudy_at_point_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 
   have hC := (stageDomain_BIF_bounds_BAUGC hΔ1 st).2
   have hrat := S.rho_ratio_of_dist_lt_BAUGC hΛ hΔ1 hΛΔ hC hsel
   have hrlo : 3 * sg / 4 ≤ sg * S.rho selx / S.rho a := by
-    rw [le_div_iff₀ hρa]; nlinarith [hrat.1]
+    rw [le_div_iff₀ hρa]
+    nlinarith only [mul_le_mul_of_nonneg_left hrat.1 hsg.le]
   have hrhi : sg * S.rho selx / S.rho a ≤ 5 * sg / 4 := by
-    rw [div_le_iff₀ hρa]; nlinarith [hrat.2]
+    rw [div_le_iff₀ hρa]
+    nlinarith only [mul_le_mul_of_nonneg_left hrat.2 hsg.le]
   have hrloc : sg * S.rho selx / Γ ≤ 5 / 4 * sg * S.rho a / Γ := by
     apply div_le_div_of_nonneg_right _ hΓ.le
-    nlinarith [hrat.2]
+    nlinarith only [mul_le_mul_of_nonneg_left hrat.2 hsg.le]
   have hrcov : sg * S.rho selx / S.rho a / Γ ≤ 2 * (5 / 4 * sg) / Γ := by
     apply div_le_div_of_nonneg_right _ hΓ.le
-    linarith
+    linarith only [hrhi, hsg]
   have hsgC' : sg < Γ ^ 3 / (100 * (Cj + 2 * bmConst_BAUGC)) :=
     lt_of_lt_of_le hsgC (div_le_div_of_nonneg_left (by positivity) (by positivity)
-      (by nlinarith))
+      (by linarith only [hCj, hP1]))
   subst hK
   rw [← hz]
   refine augmented_bm_cloud_test_list_BAUGC
@@ -352,7 +354,8 @@ theorem cloudy_at_point_BAUGC (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hβ1 : 0 < β 
     {q : W.pieceInterior ⊤ | core q ∧
       (letI := inducedMetricSpace S.completion.metric; dist q a < stageDomain_BIF Δ st * S.rho a)}
     Ψa _ hfacts.1 (fun i => S.packet.height i a) hρa (fun ⟨i, hi⟩ => (hfacts.2 i hi).1) (row a)
-    (eta a a) (fun i _ => hrow a i) Pca hPc hgraph _ hxT hΓ hΓ1 hsg (by linarith) hCj hsgC' heg' hθ
+    (eta a a) (fun i _ => hrow a i) Pca hPc hgraph _ hxT hΓ hΓ1 hsg
+    (by linarith only [hsgΓ, hΓ]) hCj hsgC' heg' hθ
     heΓ hrlo hrhi (fun u _ => hΨa.contDiffAt) (fun u _ => ?_)
     (cloud_local_BAUGC Φ st (eta a) a core Pca hOWN x hLOC hrloc) (fun q hq i hi => ?_)
     (fun q hq => ?_) (fun i q => S.packet.toBoundaryCollarPacket.height i q.val)

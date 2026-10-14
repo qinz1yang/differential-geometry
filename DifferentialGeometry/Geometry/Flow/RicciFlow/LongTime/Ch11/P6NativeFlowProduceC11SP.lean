@@ -235,7 +235,7 @@ theorem hflowNRay_of_NJ_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hacc₂ : pBase.modelAccuracy ≤ ε₂ := hacc.trans (min_le_right _ _)
   obtain ⟨Hbase, hHbase, hproduce⟩ :=
     hguardEscape S F q hTower hdiag hacc₀ hradM hord hb A hA
-  have hHb : 0 < Hbase := by linarith only [hHbase]
+  have hHb : 0 < Hbase := lt_of_lt_of_le (by norm_num) hHbase
   intro idx H t _s _hs p x r htime hsmall hvol hx htlim hbad hnat _hzero hratio
   obtain ⟨N, hrest⟩ := hproduce idx t p x r htime hsmall hvol hx htlim hbad hnat
   let φ : ℕ → ℕ := fun i => i + N
@@ -297,9 +297,8 @@ theorem hflowNRay_of_NJ_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
         (1 - eta) * Pl.metric.inner y v v ≤
           (scaleMetric (Q' (f n)) (hQ' (f n)) (metric (f n))).inner (maps0.map n y)
             (mfderiv ThreeModel ThreeModel (maps0.map n) y v)
-            (mfderiv ThreeModel ThreeModel (maps0.map n) y v) := by
-    filter_upwards [hmetric eta heta] with n hn y hy v
-    exact (hn y hy v).1
+            (mfderiv ThreeModel ThreeModel (maps0.map n) y v) :=
+    (hmetric eta heta).mono (fun n hn y hy v => (hn y hy v).1)
   let _ : EMetricSpace Pl.M := Pl.emetricSpace
   obtain ⟨ell, γ, _hellEq, helllim, hends, hmin, hsegment,
     ψ, ray, hψ, hray, hrayBase, hconv, _hstay, hscalar, hrayEscape, hmissing, hblow⟩ :=
@@ -315,10 +314,9 @@ theorem hflowNRay_of_NJ_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     rw [hcanonical (ψ n)]
     rfl
   have hhighSegment : Tendsto (fun n =>
-      metricScalarAt (metric (f n)) (γ n (ell n)) / Q' (f n)) atTop atTop := by
-    convert hhigh using 1
-    funext n
-    rw [(hends n).2.1]
+      metricScalarAt (metric (f n)) (γ n (ell n)) / Q' (f n)) atTop atTop :=
+    hhigh.congr' (Eventually.of_forall fun n =>
+      congrArg (fun y => metricScalarAt (metric (f n)) y / Q' (f n)) (hends n).2.1.symm)
   have hnecks := eventually_stage_ray_necks_of_timeCore_CXSP hb hε
     Awork hAwork idx' t' p' anchor' r' htime' hsmall' hvol' htlim'
     Hbase hHb Q' hQ' hscaleMul (fun i => hanchorR (ind i)) rho hrho
@@ -335,13 +333,13 @@ theorem hflowNRay_of_NJ_C11SP (P : OrientedThreeStage.{u}) (g : P.Metric)
     t' p' anchor' r' (fun i => (hsmall' i).1) htlim' htime' hsmall' (fun i => hvol (φ (ind i)))
     (fun i => hanchorDist (ind i)) Q' hQ' (fun i => hscale (ind i)) f hf Pl maps0 M hcanonical
     hradial W xW R₀ hR₀ hQW hQWlim hcompactW ?_
-  filter_upwards [hG4 S F q hTower hdiag hacc₂ hradM hord hb A hA Hbase hHbase rho hrho
+  refine (hG4 S F q hTower hdiag hacc₂ hradM hord hb A hA Hbase hHbase rho hrho
     hrhoBound idx' t' p' anchor' r' (fun i => (hsmall' i).1) htlim' htime' hsmall'
     (fun i => hvol (φ (ind i))) (fun i => hnat (φ (ind i))) (fun i => hanchorDist (ind i))
     Q' hQ' (fun i => hscale (ind i)) f hf Pl maps0 M hcanonical hradial ray hray hblow times
-    htimes] with m hm
-  rw [hxt m]
-  exact hm
+    htimes).mono ?_
+  intro m hm
+  exact (hxt m).symm ▸ hm
 
 /-- **G4′（PROVISIONAL[hSL1, hBorn, hneckRay]）**：`hnzero` ⇐ hSL1 ∧ hBorn ∧ hneckRay
 （G2b ⇒ hNJ，G2d ⇒ hflowN′，G3b ⇒ hnzero）。 -/

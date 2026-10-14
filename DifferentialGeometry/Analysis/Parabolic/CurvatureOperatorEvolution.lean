@@ -53,22 +53,18 @@ theorem IsMetricCompatible.hasDerivWithinAt_traceNormalizedCurvatureSelfAdjoint
       (rawBundleConnLap (F := Fin P.rank → ℝ) (V := fun y => P.fiber y) g
         ((cov.exteriorPower 2).selfAdjoint (F := ⋀[ℝ]^2 F)
           (V := fun y => ⋀[ℝ]^2 (V y)) (hc.exteriorPower 2)) (R t) x + Q) J t := by
-  dsimp only
+  intros P A R Q h
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let := Bundle.ExteriorPower.fiberBundle F V 2
   let := Bundle.ExteriorPower.vector_bundle F V 2
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
-  let P := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
-    (V := fun y => ⋀[ℝ]^2 (V y)) (n := ∞)
   let := P.totalSpaceTopology
   let := P.fiberBundle
-  intro h
-  let A := Bundle.ExteriorPower.traceNormalizedCurvatureSelfAdjointSection F V (T t) (hT t) hTsmooth
+  let S := Bundle.ExteriorPower.traceNormalizedCurvatureSelfAdjointSection F V
+    (T t) (hT t) hTsmooth
   exact hc.hasDerivWithinAt_exteriorPower_selfAdjoint (F := F) (V := V)
-    g 2 (fun s y => exteriorPower.traceNormalizedCurvatureSelfAdjoint (T s y) (hT s y)) t
-    A.contMDiff x (curvatureOperatorReactionSelfAdjoint3 (exteriorPower.traceNormalizedCurvatureSelfAdjoint
-      (T t x) (hT t x))) J h
+    g 2 R t S.contMDiff x Q J h
 
 end CovariantDerivative

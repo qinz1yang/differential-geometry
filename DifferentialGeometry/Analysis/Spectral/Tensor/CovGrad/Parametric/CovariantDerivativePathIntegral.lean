@@ -62,6 +62,26 @@ private theorem finset_sum_eq_intervalIntegral_sum_local
   · exact Finset.sum_congr rfl (fun i _ => hcomm i)
   · exact fun i _ => hf i
 
+private theorem intervalIntegral_add_sum_sub_sum_local
+    {ι κ V : Type*} [Fintype ι] [Fintype κ]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (d : V) (a : ι → V) (b : κ → V)
+    (f : ℝ → V) (g : ι → ℝ → V) (h : κ → ℝ → V)
+    (hd : d = ∫ t in (0 : ℝ)..1, f t)
+    (ha : ∀ i, a i = ∫ t in (0 : ℝ)..1, g i t)
+    (hb : ∀ j, b j = ∫ t in (0 : ℝ)..1, h j t)
+    (hf : IntervalIntegrable f volume 0 1)
+    (hg : ∀ i, IntervalIntegrable (g i) volume 0 1)
+    (hh : ∀ j, IntervalIntegrable (h j) volume 0 1) :
+    d + (∑ i, a i) - ∑ j, b j =
+      ∫ t in (0 : ℝ)..1, f t + (∑ i, g i t) - ∑ j, h j t := by
+  have hgsum := intervalIntegrable_finset_sum_local g hg
+  have hhsum := intervalIntegrable_finset_sum_local h hh
+  rw [hd, finset_sum_eq_intervalIntegral_sum_local a g ha hg,
+    finset_sum_eq_intervalIntegral_sum_local b h hb hh,
+    ← intervalIntegral.integral_add hf hgsum,
+    ← intervalIntegral.integral_sub (hf.add hgsum) hhsum]
+
 section PathIntegralComm
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
@@ -607,194 +627,68 @@ private theorem covApply_chartE_pathIntegral_comm
           (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
             B.toFun (fun z : M => (Φ t).toSection z)) x := by
   classical
-  set α : M := x with hα
-  set φ := extChartAt I α with hφ
-  have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) α :=
-    DifferentialGeometry.Geometry.Connection.self_mem_chartLeviCivitaGoodSet (I := I) α
-  have hx_source : x ∈ (chartAt H α).source :=
-    DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet_mem_chartAt_source
-      (I := I) hx_good
-  have hx_target : φ x ∈ φ.target := φ.map_source (by rw [hφ, extChartAt_source]; exact hx_source)
-  have hx_round : φ.symm (φ x) = x := φ.left_inv (by rw [hφ, extChartAt_source]; exact hx_source)
-  have hx_int : φ x ∈ interior ((φ).target : Set E) := by
-    rw [hφ, (isOpen_extChartAt_target (I := I) α).interior_eq]
-    exact hx_target
-  set W : SmoothCcTensor g₀ r s :=
-    pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint with hW
-  have hform_W := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
-    g₀ r s α W B hx_target (by rw [hx_round]; exact hx_good)
-  have hform_Φ : ∀ t : ℝ,
-      (DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-          (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
-            B.toFun (fun z : M => (Φ t).toSection z)) ∘ φ.symm) (φ x) =
-        fderiv ℝ
-          (DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-            (fun z : M => (Φ t).toSection z) ∘ φ.symm) (φ x)
-          (DifferentialGeometry.Geometry.Connection.trivToE (I := I) α (φ.symm (φ x))
-            (B.toFun (φ.symm (φ x))))
-        + ∑ k : Fin r,
-            (trivializationAt (TensorRSModel r s ℝ E)
-                (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ (φ.symm (φ x))
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) r
-                s g₀ α
-                (fun z : M => (Φ t).toSection z) B.toFun (φ.symm (φ x)) k)
-        - ∑ l : Fin s,
-            (trivializationAt (TensorRSModel r s ℝ E)
-                (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ (φ.symm (φ x))
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) r
-                s g₀ α
-                (fun z : M => (Φ t).toSection z) B.toFun (φ.symm (φ x)) l) := fun t =>
-    chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
-      g₀ r s α (Φ t) B hx_target (by rw [hx_round]; exact hx_good)
-  set dir : E := DifferentialGeometry.Geometry.Connection.trivToE (I := I) α x (B.toFun x) with hdir
-  set Wchart : E → TensorRSModel r s ℝ E :=
-    fun y => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-      (fun z : M => W.toSection z) (φ.symm y) with hWchart
-  set Φchart : ℝ → E → TensorRSModel r s ℝ E :=
-    fun t y => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s α
-      (fun z : M => (Φ t).toSection z) (φ.symm y) with hΦchart
-  have hfderiv_data :=
-    fderiv_chartRepr_pathIntegral_apply_data (I := I) g₀ r s Φ S hS hSI hjoint α hx_int dir
-  have hfderiv_comm :
-      fderiv ℝ Wchart (φ x) dir =
-        ∫ t in (0 : ℝ)..1, fderiv ℝ (Φchart t) (φ x) dir := by
-    rw [hWchart, hΦchart, hW, hφ]
-    exact hfderiv_data.1
-  have hWchart_eq : ∀ y : E, Wchart y =
-      ∫ t in (0 : ℝ)..1, Φchart t y := by
-    intro y
-    rw [hWchart, hΦchart]
-    exact chartRepr_pathIntegralCoeffField_eq (I := I) g₀ r s Φ S hS hSI hjoint α (φ.symm y)
-  have hinput_comm : ∀ k : Fin r,
-      (trivializationAt (TensorRSModel r s ℝ E)
-          (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-        (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) r s g₀ α
-          (fun z : M => W.toSection z) B.toFun x k) =
-      ∫ t in (0 : ℝ)..1,
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) r s g₀
-            α
-            (fun z : M => (Φ t).toSection z) B.toFun x k) := by
-    intro k
-    rw [hW, hα]
-    exact inputSlotCorrection_pathIntegral_comm (I := I) g₀ r s Φ S hS hSI hjoint B x k
-  have houtput_comm : ∀ l : Fin s,
-      (trivializationAt (TensorRSModel r s ℝ E)
-          (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-        (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) r s g₀
-          α
-          (fun z : M => W.toSection z) B.toFun x l) =
-      ∫ t in (0 : ℝ)..1,
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) r s
-            g₀ α
-            (fun z : M => (Φ t).toSection z) B.toFun x l) := by
-    intro l
-    rw [hW, hα]
-    exact outputSlotCorrection_pathIntegral_comm (I := I) g₀ r s Φ S hS hSI hjoint B x l
-  have hLHS_eq : DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
-          B.toFun (fun z : M => W.toSection z)) x =
-      fderiv ℝ Wchart (φ x) dir
-        + (∑ k : Fin r,
-            (trivializationAt (TensorRSModel r s ℝ E)
-                (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) r
-                s g₀ α
-                (fun z : M => W.toSection z) B.toFun x k))
-        - (∑ l : Fin s,
-            (trivializationAt (TensorRSModel r s ℝ E)
-                (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) r
-                s g₀ α
-                (fun z : M => W.toSection z) B.toFun x l)) := by
-    have h := hform_W
-    rw [← hφ] at h
-    simp only [Function.comp_apply] at h
-    rw [hx_round] at h
-    rw [hWchart, hdir]
-    exact h
-  have hRHS_eq : ∀ t : ℝ,
+  let W : SmoothCcTensor g₀ r s :=
+    pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint
+  let dir : E := DifferentialGeometry.Geometry.Connection.trivToE (I := I) x x (B.toFun x)
+  let d : SmoothCcTensor g₀ r s → TensorRSModel r s ℝ E := fun T =>
+    fderiv ℝ (fun y : E =>
       DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
-          B.toFun (fun z : M => (Φ t).toSection z)) x =
-      fderiv ℝ (Φchart t) (φ x) dir
-        + (∑ k : Fin r,
-            (trivializationAt (TensorRSModel r s ℝ E)
-                (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) r
-                s g₀ α
-                (fun z : M => (Φ t).toSection z) B.toFun x k))
-        - (∑ l : Fin s,
-            (trivializationAt (TensorRSModel r s ℝ E)
-                (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-              (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) r
-                s g₀ α
-                (fun z : M => (Φ t).toSection z) B.toFun x l)) := by
-    intro t
-    have h := hform_Φ t
+        (fun z : M => T.toSection z) ((extChartAt I x).symm y)) ((extChartAt I x) x) dir
+  let a : SmoothCcTensor g₀ r s → Fin r → TensorRSModel r s ℝ E := fun T k =>
+    (trivializationAt (TensorRSModel r s ℝ E)
+        (fun y : M => TensorRSSpace r s I y) x).continuousLinearMapAt ℝ x
+      (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) r s g₀ x
+        (fun z : M => T.toSection z) B.toFun x k)
+  let b : SmoothCcTensor g₀ r s → Fin s → TensorRSModel r s ℝ E := fun T l =>
+    (trivializationAt (TensorRSModel r s ℝ E)
+        (fun y : M => TensorRSSpace r s I y) x).continuousLinearMapAt ℝ x
+      (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) r s g₀ x
+        (fun z : M => T.toSection z) B.toFun x l)
+  let F : SmoothCcTensor g₀ r s → TensorRSModel r s ℝ E := fun T =>
+    DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr (I := I) r s x
+      (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g₀))
+        B.toFun (fun z : M => T.toSection z)) x
+  have hx_source : x ∈ (chartAt H x).source := mem_chart_source H x
+  have hx_ext_source : x ∈ (extChartAt I x).source := by
+    rw [extChartAt_source]
+    exact hx_source
+  have hx_target : (extChartAt I x) x ∈ (extChartAt I x).target :=
+    (extChartAt I x).map_source hx_ext_source
+  have hx_round : (extChartAt I x).symm ((extChartAt I x) x) = x :=
+    (extChartAt I x).left_inv hx_ext_source
+  have hx_int : (extChartAt I x) x ∈ interior ((extChartAt I x).target : Set E) := by
+    rw [(isOpen_extChartAt_target (I := I) x).interior_eq]
+    exact hx_target
+  have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) x :=
+    DifferentialGeometry.Geometry.Connection.self_mem_chartLeviCivitaGoodSet (I := I) x
+  have hformula (T : SmoothCcTensor g₀ r s) :
+      F T = d T + (∑ k : Fin r, a T k) - ∑ l : Fin s, b T l := by
+    have h := chart_pulled_covApply_explicit_formula_target_smoothCc (I := I) (M := M)
+      g₀ r s x T B hx_target (by rw [hx_round]; exact hx_good)
     simp only [Function.comp_apply] at h
     rw [hx_round] at h
-    rw [hΦchart, hdir]
     exact h
-  rw [hLHS_eq, hfderiv_comm]
-  have hsum_input : (∑ k : Fin r,
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) r s g₀
-            α
-            (fun z : M => W.toSection z) B.toFun x k)) =
-      ∫ t in (0 : ℝ)..1, ∑ k : Fin r,
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) r s g₀
-            α
-            (fun z : M => (Φ t).toSection z) B.toFun x k) := by
-    refine finset_sum_eq_intervalIntegral_sum_local _ _ hinput_comm ?_
-    exact fun k => intervalIntegrable_slotInput (I := I) g₀ r s Φ S hjoint B x hSI hx_source k
-  have hsum_output : (∑ l : Fin s,
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) r s
-            g₀ α
-            (fun z : M => W.toSection z) B.toFun x l)) =
-      ∫ t in (0 : ℝ)..1, ∑ l : Fin s,
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) r s
-            g₀ α
-            (fun z : M => (Φ t).toSection z) B.toFun x l) := by
-    refine finset_sum_eq_intervalIntegral_sum_local _ _ houtput_comm ?_
-    exact fun l => intervalIntegrable_slotOutput (I := I) g₀ r s Φ S hjoint B x hSI hx_source l
-  rw [hsum_input, hsum_output]
-  have hII_fderivApply : IntervalIntegrable
-      (fun t : ℝ => fderiv ℝ (Φchart t) (φ x) dir) volume 0 1 := by
-    rw [hΦchart, hφ]
-    exact hfderiv_data.2
-  have hII_inputSum : IntervalIntegrable
-      (fun t : ℝ => ∑ k : Fin r,
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSInputSlotCorrection (I := I) r s g₀
-            α
-            (fun z : M => (Φ t).toSection z) B.toFun x k)) volume 0 1 := by
-    refine intervalIntegrable_finset_sum_local _ ?_
-    exact fun k => intervalIntegrable_slotInput (I := I) g₀ r s Φ S hjoint B x hSI hx_source k
-  have hII_outputSum : IntervalIntegrable
-      (fun t : ℝ => ∑ l : Fin s,
-        (trivializationAt (TensorRSModel r s ℝ E)
-            (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt ℝ x
-          (DifferentialGeometry.Geometry.Connection.chartTensorRSOutputSlotCorrection (I := I) r s
-            g₀ α
-            (fun z : M => (Φ t).toSection z) B.toFun x l)) volume 0 1 := by
-    refine intervalIntegrable_finset_sum_local _ ?_
-    exact fun l => intervalIntegrable_slotOutput (I := I) g₀ r s Φ S hjoint B x hSI hx_source l
-  rw [← intervalIntegral.integral_add hII_fderivApply hII_inputSum,
-    ← intervalIntegral.integral_sub (hII_fderivApply.add hII_inputSum) hII_outputSum]
-  refine intervalIntegral.integral_congr (fun t _ => ?_)
-  rw [hRHS_eq t]
+  have hderiv :=
+    fderiv_chartRepr_pathIntegral_apply_data (I := I) g₀ r s Φ S hS hSI hjoint x hx_int dir
+  have hd : d W = ∫ t in (0 : ℝ)..1, d (Φ t) := hderiv.1
+  have hf : IntervalIntegrable (fun t : ℝ => d (Φ t)) volume 0 1 := hderiv.2
+  have ha : ∀ k : Fin r, a W k = ∫ t in (0 : ℝ)..1, a (Φ t) k := fun k =>
+    inputSlotCorrection_pathIntegral_comm (I := I) g₀ r s Φ S hS hSI hjoint B x k
+  have hb : ∀ l : Fin s, b W l = ∫ t in (0 : ℝ)..1, b (Φ t) l := fun l =>
+    outputSlotCorrection_pathIntegral_comm (I := I) g₀ r s Φ S hS hSI hjoint B x l
+  have hg : ∀ k : Fin r, IntervalIntegrable (fun t : ℝ => a (Φ t) k) volume 0 1 := fun k =>
+    intervalIntegrable_slotInput (I := I) g₀ r s Φ S hjoint B x hSI hx_source k
+  have hh : ∀ l : Fin s, IntervalIntegrable (fun t : ℝ => b (Φ t) l) volume 0 1 := fun l =>
+    intervalIntegrable_slotOutput (I := I) g₀ r s Φ S hjoint B x hSI hx_source l
+  calc
+    F W = d W + (∑ k : Fin r, a W k) - ∑ l : Fin s, b W l := hformula W
+    _ = ∫ t in (0 : ℝ)..1,
+        d (Φ t) + (∑ k : Fin r, a (Φ t) k) - ∑ l : Fin s, b (Φ t) l :=
+      intervalIntegral_add_sum_sub_sum_local (d W) (a W) (b W)
+        (fun t => d (Φ t)) (fun k t => a (Φ t) k) (fun l t => b (Φ t) l)
+        hd ha hb hf hg hh
+    _ = ∫ t in (0 : ℝ)..1, F (Φ t) :=
+      intervalIntegral.integral_congr (fun t _ => (hformula (Φ t)).symm)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

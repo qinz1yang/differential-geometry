@@ -323,6 +323,34 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
   linarith
 
 
+private lemma sum_integral_add_separated
+    {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {ι : Type*} [Fintype ι] (F G : ι → X → ℝ)
+    (hF : ∀ i, Integrable (F i) μ) (hG : ∀ i, Integrable (G i) μ) :
+    ∑ i, ∑ j, ∫ x, (F j x + G i x) ∂μ =
+      (Fintype.card ι : ℝ) * (∑ j, ∫ x, F j x ∂μ) +
+      (Fintype.card ι : ℝ) * (∑ i, ∫ x, G i x ∂μ) := by
+  classical
+  have h_split (i j : ι) : ∫ x, (F j x + G i x) ∂μ =
+      (∫ x, F j x ∂μ) + ∫ x, G i x ∂μ := integral_add (hF j) (hG i)
+  simp_rw [h_split, Finset.sum_add_distrib]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  rw [← Finset.mul_sum]
+
+private lemma sum_integral_weighted
+    {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {ι : Type*} [Fintype ι] (c : ℝ) (w : X → ℝ) (F : ι → X → ℝ)
+    (hF : ∀ i, Integrable (fun x => w x * F i x) μ) :
+    ∑ i, ∫ x, c * w x * F i x ∂μ =
+      c * ∫ x, w x * ∑ i, F i x ∂μ := by
+  classical
+  simp_rw [mul_assoc, integral_const_mul]
+  rw [← Finset.mul_sum, ← integral_finsetSum _ (fun i _ => hF i)]
+  congr 1
+  exact integral_congr_ae (Filter.Eventually.of_forall
+    (fun x => (Finset.mul_sum _ _ _).symm))
+
+
 theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
@@ -361,9 +389,8 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
   set C : ℝ := (M^2 / (4 * (ε / d_real))) * d_real^2 with hC_def
   have hC_nn : 0 ≤ C := by
     rw [hC_def]
-    refine mul_nonneg ?_ (sq_nonneg _)
-    refine mul_nonneg (sq_nonneg _) ?_
-    refine inv_nonneg.mpr (by linarith [hε'_pos])
+    exact mul_nonneg
+      (div_nonneg (sq_nonneg _) (mul_pos (by norm_num) hε'_pos).le) (sq_nonneg _)
   refine ⟨C, hC_nn, ?_⟩
   intro u hu h hh hh_le
   have h_thick_in_Ω' : Metric.cthickening |h| (tsupport η) ⊆ Ω' := hh_support_in_Ω' hh_le
@@ -452,6 +479,16 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
             ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) ∂(volume : Measure E) :=
     Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => h_per_pair_bound i j))
   refine h_outer_sum.trans ?_
+  have h_unscaled_first_int : ∀ j : Fin d, Integrable (fun x : E =>
+      (η x)^2 * (diffQuot k h
+        (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2) volume :=
+    fun j => integrable_eta_sq_diffQuot_partial_sq (d := d) hu hη hη_support j k hh
+  have h_unscaled_second_int : ∀ i : Fin d, Integrable (fun x : E =>
+      (η x)^2 * ((Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+        ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2)) volume := by
+    intro i
+    simpa only [one_mul, mul_assoc] using
+      integrable_const_eta_sq_indicator_partial_sq (d := d) hu hη hη_support i 1
   have h_total_eq :
       ∑ i : Fin d, ∑ j : Fin d,
         ∫ x, ((ε / d_real) * (η x)^2 *
@@ -469,194 +506,37 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
             ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
               ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2
           ∂(volume : Measure E)) := by
-    have h_per_ij : ∀ i j : Fin d,
-        ∫ x, ((ε / d_real) * (η x)^2 *
-            (diffQuot k h
-              (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2 +
-          (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) ∂(volume : Measure E) =
-        ∫ x, (ε / d_real) * (η x)^2 *
-            (diffQuot k h
-              (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-          ∂(volume : Measure E) +
-        ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E) := by
-      intro i j
-      rw [integral_add (h_first_int j) (h_second_int i)]
-    rw [show (∑ i : Fin d, ∑ j : Fin d,
-          ∫ x, ((ε / d_real) * (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2 +
-            (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) ∂(volume : Measure E)) =
-        ∑ i : Fin d, ∑ j : Fin d,
-          (∫ x, (ε / d_real) * (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-            ∂(volume : Measure E) +
-          ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E)) from
-          Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => h_per_ij i j))]
-    have h_inner_step : ∀ i : Fin d, ∑ j : Fin d,
-          (∫ x, (ε / d_real) * (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-            ∂(volume : Measure E) +
-          ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E)) =
-        (∑ j : Fin d, ∫ x, (ε / d_real) * (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-            ∂(volume : Measure E)) +
-        d_real * ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E) := by
-      intro i
-      rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    rw [show (∑ i : Fin d, ∑ j : Fin d,
-            (∫ x, (ε / d_real) * (η x)^2 *
-                (diffQuot k h
-                  (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-              ∂(volume : Measure E) +
-            ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-                (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-                ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E))) =
-        ∑ i : Fin d,
-          ((∑ j : Fin d, ∫ x, (ε / d_real) * (η x)^2 *
-                (diffQuot k h
-                  (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-              ∂(volume : Measure E)) +
-          d_real * ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E)) from
-        Finset.sum_congr rfl (fun i _ => h_inner_step i)]
-    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-    have h_first_eq : d_real * (∑ j : Fin d, ∫ x, (ε / d_real) * (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-            ∂(volume : Measure E)) =
-        ε * ∫ x, (η x)^2 *
-            ∑ j : Fin d, (diffQuot k h
-              (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-          ∂(volume : Measure E) := by
-      have h_pull_const : ∀ j : Fin d,
-          ∫ x, (ε / d_real) * (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-            ∂(volume : Measure E) =
-          (ε / d_real) * ∫ x, (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-            ∂(volume : Measure E) := by
-        intro j
-        rw [show (fun x : E => (ε / d_real) * (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2) =
-            fun x : E => (ε / d_real) * ((η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2) from
-            by funext x; ring]
-        rw [integral_const_mul]
-      rw [show (∑ j : Fin d, ∫ x, (ε / d_real) * (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-            ∂(volume : Measure E)) =
-          ∑ j : Fin d, (ε / d_real) * ∫ x, (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-            ∂(volume : Measure E) from
-          Finset.sum_congr rfl (fun j _ => h_pull_const j)]
-      rw [← Finset.mul_sum]
-      have h_eta_sq_diffQuot_int : ∀ j : Fin d, Integrable (fun x : E =>
-          (η x)^2 * (diffQuot k h
-            (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2) volume :=
-        fun j => integrable_eta_sq_diffQuot_partial_sq (d := d) hu hη hη_support j k hh
-      rw [show (∑ j : Fin d, ∫ x, (η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2
-            ∂(volume : Measure E)) =
-          ∫ x, ∑ j : Fin d, ((η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2)
-            ∂(volume : Measure E)
-          from (integral_finsetSum _ (fun j _ => h_eta_sq_diffQuot_int j)).symm]
-      have h_swap : (fun x : E => ∑ j : Fin d, ((η x)^2 *
-              (diffQuot k h
-                (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2)) =
-          fun x : E => (η x)^2 * ∑ j : Fin d, (diffQuot k h
-              (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2 := by
-        funext x; rw [Finset.mul_sum]
-      rw [h_swap, ← mul_assoc, mul_div_cancel₀ _ (ne_of_gt hd_pos)]
-    rw [h_first_eq]
+    rw [sum_integral_add_separated
+      (fun j (x : E) => (ε / d_real) * (η x)^2 *
+        (diffQuot k h (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2)
+      (fun i (x : E) => (M^2 / (4 * (ε / d_real))) * (η x)^2 *
+        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+        ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2)
+      h_first_int h_second_int]
+    have h_first_eq := sum_integral_weighted (μ := (volume : Measure E))
+      (ε / d_real) (fun x : E => (η x)^2)
+      (fun j (x : E) => (diffQuot k h
+        (fun y => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x)^2)
+      h_unscaled_first_int
     have h_second_eq :
-        (∑ i : Fin d, d_real * ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E)) =
-        d_real * (∑ i : Fin d, ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E)) :=
-      (Finset.mul_sum _ _ _).symm
-    rw [h_second_eq]
-    have h_pull_const_2 : ∀ i : Fin d, ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E) =
+        (∑ i : Fin d, ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
+          (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+          ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E)) =
         (M^2 / (4 * (ε / d_real))) * ∫ x, (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E) := by
-      intro i
-      rw [show (fun x : E => (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) =
-          fun x : E => (M^2 / (4 * (ε / d_real))) * ((η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) from by funext x; ring]
-      rw [integral_const_mul]
-    rw [show (∑ i : Fin d, ∫ x, (M^2 / (4 * (ε / d_real))) * (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E)) =
-        ∑ i : Fin d, (M^2 / (4 * (ε / d_real))) * ∫ x, (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E) from
-        Finset.sum_congr rfl (fun i _ => h_pull_const_2 i)]
-    rw [← Finset.mul_sum]
-    have h_inner_int : ∀ i : Fin d, Integrable (fun x : E =>
-        (η x)^2 * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-        ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) volume := by
-      intro i
-      have h := integrable_const_eta_sq_indicator_partial_sq (d := d) hu hη hη_support i 1
-      have h_eq : (fun x : E => (1 : ℝ) * (η x)^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) =
-          (fun x : E => (η x)^2 *
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) := by
-        funext x; ring
-      rw [h_eq] at h; exact h
-    rw [show (∑ i : Fin d, ∫ x, (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E)) =
-        ∫ x, ∑ i : Fin d, ((η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) ∂(volume : Measure E) from
-        (integral_finsetSum _ (fun i _ => h_inner_int i)).symm]
-    have h_swap : (fun x : E => ∑ i : Fin d, ((η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2)) =
-        fun x : E => (η x)^2 *
-            ∑ i : Fin d, ((Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) := by
-      funext x; rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro i _; ring
-    rw [h_swap]
+          ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ∂(volume : Measure E) := by
+      simpa only [mul_assoc] using
+        sum_integral_weighted (μ := (volume : Measure E))
+          (M^2 / (4 * (ε / d_real))) (fun x : E => (η x)^2)
+          (fun i (x : E) => (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
+            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2)
+          h_unscaled_second_int
+    rw [h_first_eq, h_second_eq]
+    change d_real * ((ε / d_real) * _) + d_real * _ = _
+    rw [← mul_assoc, mul_div_cancel₀ _ (ne_of_gt hd_pos)]
   rw [h_total_eq]
   have h_M_factor_nn : 0 ≤ M^2 / (4 * (ε / d_real)) := by
-    refine div_nonneg (sq_nonneg _) (by linarith)
+    exact div_nonneg (sq_nonneg _) (mul_pos (by norm_num) hε'_pos).le
   have h_d_real_ge_one : 1 ≤ d_real := by
     rw [hd_real]
     have hd_natpos : 0 < Fintype.card (Fin d) := Fintype.card_pos
@@ -676,54 +556,14 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
       by_cases hx : x ∈ tsupport η
       · have hx_Ω' : x ∈ Ω' :=
           h_thick_in_Ω' (self_subset_cthickening _ hx)
-        rw [Set.indicator_of_mem hx_Ω']
+        simp only [Set.indicator_of_mem hx_Ω', Set.indicator_of_mem hx, one_mul]
         have h_η_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
         have h_η_sq_le : (η x)^2 ≤ 1 := by
-          have h_η_le : η x ≤ 1 := h_η_in.2
-          have h_η_nn : 0 ≤ η x := h_η_in.1
-          calc (η x)^2 ≤ (1 : ℝ)^2 := by
-                  refine pow_le_pow_left₀ h_η_nn h_η_le 2
+          calc (η x)^2 ≤ (1 : ℝ)^2 := pow_le_pow_left₀ h_η_in.1 h_η_in.2 2
             _ = 1 := one_pow _
-        have h_η_sq_nn : 0 ≤ (η x)^2 := sq_nonneg _
-        have h_indicator_le_one : ∀ y : E,
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) y) ≤ 1 := by
-          intro y
-          by_cases hy : y ∈ tsupport η
-          · rw [Set.indicator_of_mem hy]
-          · rw [Set.indicator_of_notMem hy]; norm_num
-        have h_sum_le : ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ≤
-            ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 := by
-          refine Finset.sum_le_sum ?_
-          intro i _
-          have h_le := h_indicator_le_one x
-          have h_sq_nn : 0 ≤ ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 := sq_nonneg _
-          have h_step : (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-                ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 ≤
-              1 * ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 :=
-            mul_le_mul_of_nonneg_right h_le h_sq_nn
-          linarith
-        have h_sum_nn : 0 ≤ ∑ i : Fin d,
-            (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 := by
-          refine Finset.sum_nonneg ?_
-          intro i _
-          have h_ind_nn : 0 ≤ Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x := by
-            by_cases hxx : x ∈ tsupport η
-            · rw [Set.indicator_of_mem hxx]; norm_num
-            · rw [Set.indicator_of_notMem hxx]
-          exact mul_nonneg h_ind_nn (sq_nonneg _)
-        calc (η x)^2 * (∑ i : Fin d,
-                (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-                  ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) ≤
-            1 * (∑ i : Fin d,
-                (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-                  ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) :=
-              mul_le_mul_of_nonneg_right h_η_sq_le h_sum_nn
-          _ = ∑ i : Fin d,
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-                ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 := by ring
-          _ ≤ ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 := h_sum_le
+        simpa only [one_mul] using mul_le_mul_of_nonneg_right h_η_sq_le
+          (Finset.sum_nonneg (fun i _ =>
+            sq_nonneg ((fderiv ℝ u x) (EuclideanSpace.single i 1))))
       · have h_η_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
         rw [h_η_zero]
         simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul, ge_iff_le]
@@ -734,31 +574,9 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
     have h_lhs_int : Integrable (fun x : E =>
         (η x)^2 * ∑ i : Fin d, (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
           ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) volume := by
-      have h_each_int : ∀ i : Fin d, Integrable (fun x : E =>
-          (η x)^2 * ((Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2)) volume := by
-        intro i
-        have h := integrable_const_eta_sq_indicator_partial_sq (d := d) hu hη hη_support i 1
-        have h_eq : (fun x : E => (1 : ℝ) * (η x)^2 *
-              (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) =
-            (fun x : E => (η x)^2 *
-              ((Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-              ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2)) := by
-          funext x; ring
-        rw [h_eq] at h; exact h
-      have h_sum_int : Integrable (fun x : E => ∑ i : Fin d, (η x)^2 *
-            ((Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2)) volume :=
-        integrable_finsetSum (Finset.univ : Finset (Fin d)) (fun i _ => h_each_int i)
-      have h_eq : (fun x : E => ∑ i : Fin d, (η x)^2 *
-            ((Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2)) =
-          (fun x : E => (η x)^2 * ∑ i : Fin d,
-            ((Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-            ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2)) := by
-        funext x; rw [Finset.mul_sum]
-      rw [h_eq] at h_sum_int; exact h_sum_int
+      simpa only [Finset.mul_sum] using
+        integrable_finsetSum (Finset.univ : Finset (Fin d))
+          (fun i _ => h_unscaled_second_int i)
     have h_rhs_int : Integrable (fun y : E =>
         Set.indicator Ω' (fun z : E => ∑ i : Fin d,
           ((fderiv ℝ u z) (EuclideanSpace.single i 1))^2) y) volume := by
@@ -819,20 +637,20 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
               ∂(volume : Measure E) :=
         mul_nonneg h_M_factor_nn h_J_nn
       have h_d_le_d_sq : d_real ≤ d_real^2 := by
-        have h := h_d_real_ge_one
-        nlinarith
+        simpa only [pow_two, one_mul] using
+          mul_le_mul_of_nonneg_right h_d_real_ge_one hd_nn
       exact mul_le_mul_of_nonneg_right h_d_le_d_sq h_factor_nn
     refine h_step2.trans ?_
     have h_C_eq : C = d_real^2 * (M^2 / (4 * (ε / d_real))) := by
-      rw [hC_def]; ring
+      rw [hC_def]; exact mul_comm _ _
     rw [show d_real^2 * ((M^2 / (4 * (ε / d_real))) *
         ∫ x in Ω', ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2
           ∂(volume : Measure E)) =
       (d_real^2 * (M^2 / (4 * (ε / d_real)))) *
         ∫ x in Ω', ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2
-          ∂(volume : Measure E) from by ring]
+          ∂(volume : Measure E) from (mul_assoc _ _ _).symm]
     rw [← h_C_eq]
-  linarith
+  exact add_le_add le_rfl h_combine
 
 
 theorem coeff_diffQuot_cutoff_deriv_cross_bound

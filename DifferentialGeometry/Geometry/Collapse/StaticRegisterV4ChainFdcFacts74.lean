@@ -109,9 +109,7 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   -- numerics from the register and the FDC caps (all read BEFORE the member)
   have hΔ100 : 100 ≤ R.later.excl.Δ := R.later.hundred_lt_Δ_VAL6.le
   have hβ₂1 : R.later.excl.β₂ < 1 / 1000000 := by
-    have := R.later.β₂_lt_audit_VAL6
-    norm_num at this ⊢
-    exact this
+    exact R.later.β₂_lt_audit_VAL6.trans_le (by norm_num)
   have hcond : 100 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 / 1000000 ∧
       0 < R.later.scale.Λ := ⟨hΔ100, R.later.β₂_pos, hβ₂1, R.later.Λ_pos⟩
   have hη₀p : 0 < min (η₂ R.later.excl.Δ R.later.excl.β₂ R.later.scale.Λ)
@@ -155,9 +153,9 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   obtain ⟨C, hCx⟩ := hchain T hTU'.below_VAL6 R F.family.toLocalChartPacketsC14 hεr0.le hεrε₀
     hΛz x₀
   refine ⟨⟨F, C⟩, hCx, ⟨closedRowsNumerics_of_register_RNUM hT0.below_VAL6 hT0.Nb_eq hT0.cw_eq
-    (by linarith only [hεr14]) ⟨F, C⟩⟩, fun B => ⟨fun D => ?_⟩⟩
+    (hεr14.trans (by norm_num)) ⟨F, C⟩⟩, fun B => ⟨fun D => ?_⟩⟩
   -- the register values entering the FDC premises
-  have hεr2 : εr < 1 / 2 := by linarith only [hεr14]
+  have hεr2 : εr < 1 / 2 := hεr14.trans (by norm_num)
   have he : R.later.err.co.e₀ ≤ 1 / 1000 := (R.later.e₀_lt.trans_le (min_le_left _ _)).le
   have hwin : ∀ p, firstVolumeScale (M' m).gX p R.later.scale.w / 2 ≤ F.ρ p ∧
       F.ρ p ≤ 2 * firstVolumeScale (M' m).gX p
@@ -170,19 +168,21 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     rw [R.β_two_VAL6]
     exact hβ₂1
   have hb6 : R.later.split.b < 1 / 1000000 := by
-    have := R.later.b_lt_audit_VAL6
-    norm_num at this ⊢
-    exact this
+    exact R.later.b_lt_audit_VAL6.trans_le (by norm_num)
   have hs6 : R.later.err.s < 1 / 1000000 := by
-    have := R.later.s_lt_audit_VAL6
-    norm_num at this ⊢
-    exact this
+    exact R.later.s_lt_audit_VAL6.trans_le (by norm_num)
   have hLmax : max (Lc₂ R.later.excl.Δ R.later.excl.β₂ R.later.scale.Λ)
       (Lc₄ R.later.excl.Δ R.later.excl.β₂ R.later.scale.Λ) ≤ R.later.Lmax := by
     have h1 := R.later.T₀_le_V_VAL6
     have h2 := R.later.Lmax_gt_VAL6
     have h3 := R.later.T₀_pos_VAL6
-    linarith only [hLcT, h1, h2, h3]
+    have hVL : R.later.split.V ≤ R.later.Lmax := by
+      calc
+        R.later.split.V = 1 * R.later.split.V := (one_mul _).symm
+        _ ≤ 400 * R.later.split.V :=
+          mul_le_mul_of_nonneg_right (by norm_num) (h3.trans_le h1).le
+        _ ≤ R.later.Lmax := h2.le
+    exact hLcT.trans (h1.trans hVL)
   have hσc : R.later.err.co.qe ≤ 1 / 10 ^ 12 := by
     have h1 : R.later.err.co.qe < R.later.circle.θe ^ 2 / 10 ^ 8 :=
       R.later.qe_lt.trans_le ((min_le_left _ _).trans (min_le_left _ _))
@@ -190,7 +190,10 @@ theorem register_yields_fdcFacts_RNUM (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     have h3 := R.later.θe_pos
     have h4 : R.later.circle.θe ^ 2 / 10 ^ 8 ≤ 1 / 10 ^ 12 := by
       rw [div_le_iff₀ (by norm_num)]
-      nlinarith only [h2, h3]
+      calc
+        R.later.circle.θe ^ 2 ≤ (1 / 100 : ℝ) ^ 2 := by
+          simpa only [pow_two] using mul_self_le_mul_self h3.le h2.le
+        _ = (1 / 10 ^ 12 : ℝ) * 10 ^ 8 := by norm_num
     exact h1.le.trans h4
   -- ZSP05's slim facts for THIS cut choice (every cut choice has them)
   obtain ⟨hSeq, -, hSreg, hScollar, -⟩ :=

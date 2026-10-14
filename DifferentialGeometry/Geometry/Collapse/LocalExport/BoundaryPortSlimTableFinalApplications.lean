@@ -167,10 +167,12 @@ theorem port_slim_interior_table_transfer_BPS {Γ sg eg : ℝ} (hΓ : 0 < Γ) (h
                 then rpre ⟨_, hpT⟩ else x₀)))).Nonempty →
           S.zeroBlockCLM_BAUGC k y = 0 ∧
           ∀ v : ℝ, (fderiv ℝ (Kint (ref ⟨y, hy⟩) ∘ Ψ (ref ⟨y, hy⟩))
-            (S.slimEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.zeroTag_BAUGC k) = 0) :=
-  port_slim_interior_table_BAUGP (Γ := Γ) (sg := 5 / 4 * sg) (eg := eg / 2)
-    hΓ (by linarith only [hsg]) (by linarith only [hsgΓ])
-    (by linarith only [heg]) (by linarith only [heg1])
+            (S.slimEta_BIF (ref ⟨y, hy⟩) (pre ⟨y, hy⟩)) v) (S.zeroTag_BAUGC k) = 0) := by
+  apply port_slim_interior_table_BAUGP (Γ := Γ) (sg := 5 / 4 * sg) (eg := eg / 2) hΓ
+  · exact mul_pos (by norm_num) hsg
+  · linarith only [hsgΓ]
+  · exact div_pos heg (by norm_num)
+  · linarith only [heg1]
 
 /-- **(PRE~) on the core cloud, both directions**: two preimages in `W°` of one point of `S₂` have
 comparable scales, `ρ q₁ ≤ 5/3·ρ q₂` and `ρ q₂ ≤ 5/3·ρ q₁` (`S₂ ⊆ S̃₂`). -/

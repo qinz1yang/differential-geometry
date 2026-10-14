@@ -49,6 +49,18 @@ theorem ricciTensor_restricted_roundCylinder_eq_metric_sub_height
       v.2 * w.2) / 2
   ring
 
+private theorem curvature_error_bound {s q g r rg z δ : ℝ}
+    (hR : rg = (g - z) / 2)
+    (hs : |s - q| ≤ 4323 * δ)
+    (hm : |q - g| ≤ 2 * δ)
+    (hr : |r - rg| ≤ 1440 * δ) :
+    |s - 2 * r - z| ≤ 7205 * δ := by
+  rcases abs_le.mp hs with ⟨hsL, hsU⟩
+  rcases abs_le.mp hm with ⟨hmL, hmU⟩
+  rcases abs_le.mp hr with ⟨hrL, hrU⟩
+  apply abs_le.mpr
+  constructor <;> linarith only [hR, hsL, hsU, hmL, hmU, hrL, hrU]
+
 theorem abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le
     (U : TopologicalSpace.Opens (Cyl (E := E)))
     (h : SmoothRiemannianMetric IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
@@ -74,8 +86,10 @@ theorem abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le
   have hg : g.inner x N N ≤ 2 * ‖c‖ ^ 2 := by
     simpa only [hn] using ((metricUniformEquivalentOn_symm heq).2 x (Set.mem_singleton x) N).2
   have hεg : ε * g.inner x N N ≤ 2 * ε * ‖c‖ ^ 2 := by
-    have hb := mul_le_mul_of_nonneg_left hg hε0
-    nlinarith only [hb]
+    calc
+      ε * g.inner x N N ≤ ε * (2 * ‖c‖ ^ 2) := mul_le_mul_of_nonneg_left hg hε0
+      _ = 2 * ε * ‖c‖ ^ 2 :=
+        (mul_left_comm ε 2 (‖c‖ ^ 2)).trans (mul_assoc 2 ε (‖c‖ ^ 2)).symm
   have hm : |‖c‖ ^ 2 - g.inner x N N| ≤ 2 * ε * ‖c‖ ^ 2 := by
     have hb := metricDifference_abs_le h g g x N N
     rw [mul_assoc, Real.mul_self_sqrt hg0, hn] at hb
@@ -96,10 +110,8 @@ theorem abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le
   rw [inner_traceNormalizedCurvatureOperatorAt_eq_scalar_sub_two_ricci h x B hB c]
   change |metricScalarAt h x * ‖c‖ ^ 2 - 2 * ricciTensor h x N N -
     (mvfderiv IC (fun y : U => (y : Cyl (E := E)).2) x N) ^ 2| ≤ _
-  rcases abs_le.mp hs with ⟨hsL, hsU⟩
-  rcases abs_le.mp hm with ⟨hmL, hmU⟩
-  rcases abs_le.mp hr with ⟨hrL, hrU⟩
-  apply abs_le.mpr
-  constructor <;> nlinarith only [hR, hsL, hsU, hmL, hmU, hrL, hrU]
+  simp only [mul_assoc] at hs hm hr ⊢
+  exact curvature_error_bound (q := ‖c‖ ^ 2) (by simpa only [pow_two] using hR)
+    (by simpa only [sub_mul, one_mul] using hs) hm hr
 
 end DifferentialGeometry.Geometry.Curvature

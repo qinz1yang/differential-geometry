@@ -310,21 +310,21 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
   have hCK : 0 ≤ CK := mul_nonneg hCb hCh
   have hsf2 : 0 ≤ sf2 := Real.sqrt_nonneg _
   have hsf3 : 0 ≤ sf3 := Real.sqrt_nonneg _
-  have hA5 : 0 ≤ A5 := by dsimp only [A5]; positivity
-  have hD5 : 0 ≤ D5 := by dsimp only [D5]; positivity
-  have hA4 : 0 ≤ A4 := by dsimp only [A4]; positivity
-  have hD40 : 0 ≤ D40 := by dsimp only [D40]; positivity
-  have hD41 : 0 ≤ D41 := by dsimp only [D41]; positivity
-  have hAK : 0 ≤ AK := by dsimp only [AK]; positivity
-  have hDK : 0 ≤ DK := by dsimp only [DK]; positivity
-  have hA3 : 0 ≤ A3 := by dsimp only [A3]; positivity
-  have hD30 : 0 ≤ D30 := by dsimp only [D30]; positivity
-  have hD31 : 0 ≤ D31 := by dsimp only [D31]; positivity
-  have hA2 : 0 ≤ A2 := by dsimp only [A2]; positivity
-  have hD20 : 0 ≤ D20 := by dsimp only [D20]; positivity
-  have hD21 : 0 ≤ D21 := by dsimp only [D21]; positivity
-  have hB0 : 0 ≤ B0 := by dsimp only [B0]; positivity
-  have hB1 : 0 ≤ B1 := by dsimp only [B1]; positivity
+  have hA5 : 0 ≤ A5 := mul_nonneg hsf2 (by norm_num)
+  have hD5 : 0 ≤ D5 := mul_nonneg hsf2 (by norm_num)
+  have hA4 : 0 ≤ A4 := mul_nonneg (mul_nonneg hO3 hBt3) hA5
+  have hD40 : 0 ≤ D40 := mul_nonneg (mul_nonneg hP3 hBt3) hD5
+  have hD41 : 0 ≤ D41 := mul_nonneg (mul_nonneg hP3 hCt3) hA5
+  have hAK : 0 ≤ AK := mul_nonneg hsf3 hBK
+  have hDK : 0 ≤ DK := mul_nonneg hsf3 hCK
+  have hA3 : 0 ≤ A3 := mul_nonneg (mul_nonneg hOk hAK) hA4
+  have hD30 : 0 ≤ D30 := mul_nonneg (mul_nonneg hPk hAK) hD40
+  have hD31 : 0 ≤ D31 := mul_nonneg hPk (add_nonneg (mul_nonneg hDK hA4) (mul_nonneg hAK hD41))
+  have hA2 : 0 ≤ A2 := mul_nonneg (mul_nonneg hO4 hBt4) hA3
+  have hD20 : 0 ≤ D20 := mul_nonneg (mul_nonneg hP4 hBt4) hD30
+  have hD21 : 0 ≤ D21 := mul_nonneg hP4 (add_nonneg (mul_nonneg hCt4 hA3) (mul_nonneg hBt4 hD31))
+  have hB0 : 0 ≤ B0 := mul_nonneg (mul_nonneg hP2 hBt2) hD20
+  have hB1 : 0 ≤ B1 := mul_nonneg hP2 (add_nonneg (mul_nonneg hCt2 hA2) (mul_nonneg hBt2 hD21))
   refine ⟨ρ, B0, B1, hρ, hB0, hB1, ?_⟩
   intro σ T U gT gU hTtie hUtie hTHs hUHs A D3 hA hD3 hT3 hTU3
   let N : ℝ :=
@@ -386,22 +386,19 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
     hUHs.trans hρ1
   have hT2 : covariantJetNormSq (I := I) (M := M) g 2 T ≤ Ch ^ 2 := by
     calc
-      _ ≤ (Ch * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := by
-        simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs T
+      _ ≤ (Ch * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := hhs T
       _ ≤ (Ch * 1) ^ 2 := pow_le_pow_left₀
         (mul_nonneg hCh (norm_nonneg _))
         (mul_le_mul_of_nonneg_left hTHs1 hCh) 2
       _ = Ch ^ 2 := by rw [mul_one]
   have hU2 : covariantJetNormSq (I := I) (M := M) g 2 U ≤ Ch ^ 2 := by
     calc
-      _ ≤ (Ch * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖) ^ 2 := by
-        simpa only [covariantJetNormSq, Nat.reduceAdd] using hhs U
+      _ ≤ (Ch * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖) ^ 2 := hhs U
       _ ≤ (Ch * 1) ^ 2 := pow_le_pow_left₀
         (mul_nonneg hCh (norm_nonneg _))
         (mul_le_mul_of_nonneg_left hUHs1 hCh) 2
       _ = Ch ^ 2 := by rw [mul_one]
-  have hTU2 : covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ (Ch * N) ^ 2 := by
-    simpa only [covariantJetNormSq, Nat.reduceAdd, N] using hhs (T - U)
+  have hTU2 : covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ (Ch * N) ^ 2 := hhs (T - U)
   have hTHs2p := hTHs.trans hρ2p'
   have hUHs2p := hUHs.trans hρ2p'
   have hTHs2b := hTHs.trans hρ2b'
@@ -485,23 +482,18 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
           lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne by rfl, reindexedPureTrace_sub, covariantJetNormSq_reindexCoefficientInputSlots]
     simpa only [N] using hp4 T U gT gU hTtie hUtie hTHs4p hUHs4p
   have hK0T : covariantJetNormSq (I := I) (M := M) g 2 K0T ≤ (4 * A) ^ 2 := by
-    simpa only [K0T, covariantJetNormSq, Nat.reduceAdd] using
-      kappaSelf_h2 (I := I) (M := M) g gT T hTtie A
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hT3)
+    exact kappaSelf_h2 (I := I) (M := M) g gT T hTtie A hT3
   have hK0D : covariantJetNormSq (I := I) (M := M) g 2 (K0T - K0U) ≤
       (4 * D3) ^ 2 := by
     have hk := kappa_self_pair_h2 (I := I) (M := M) g gT gU T U hTtie hUtie
     have hk' : covariantJetNormSq (I := I) (M := M) g 2 (K0T - K0U) ≤
-        10 * covariantJetNormSq (I := I) (M := M) g 3 (T - U) := by
-      simpa only [K0T, K0U, covariantJetNormSq, Nat.reduceAdd] using hk
+        10 * covariantJetNormSq (I := I) (M := M) g 3 (T - U) := hk
     calc
       _ ≤ 10 * covariantJetNormSq (I := I) (M := M) g 3 (T - U) := hk'
       _ ≤ 10 * D3 ^ 2 := mul_le_mul_of_nonneg_left hTU3 (by norm_num)
       _ ≤ (4 * D3) ^ 2 := ten_mul_sq_le_four_mul_sq D3
-  have hKbT : covariantJetNormSq (I := I) (M := M) g 2 KbT ≤ BK ^ 2 := by
-    simpa only [KbT, BK] using hkOne gT T hTtie Ch hCh hT2
-  have hKbU : covariantJetNormSq (I := I) (M := M) g 2 KbU ≤ BK ^ 2 := by
-    simpa only [KbU, BK] using hkOne gU U hUtie Ch hCh hU2
+  have hKbT : covariantJetNormSq (I := I) (M := M) g 2 KbT ≤ BK ^ 2 := hkOne gT T hTtie Ch hCh hT2
+  have hKbU : covariantJetNormSq (I := I) (M := M) g 2 KbU ≤ BK ^ 2 := hkOne gU U hUtie Ch hCh hU2
   have hKbD : covariantJetNormSq (I := I) (M := M) g 2 (KbT - KbU) ≤
       (CK * N) ^ 2 := by
     have hk := hkPair gT gU T U hTtie hUtie (Ch * N)
@@ -509,7 +501,7 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
     simpa only [KbT, KbU, CK, mul_assoc] using hk
   have hS5T : covariantJetNormSq (I := I) (M := M) g 2 S5T ≤ (A5 * A) ^ 2 := by
     have hs := slotIter_h2b (I := I) (M := M) g 0 3 2 K0T (4 * A)
-      (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hK0T)
+      (by exact hK0T)
     simpa only [S5T, covariantJetNormSq, Nat.reduceAdd, A5, sf2, mul_assoc] using hs
   have hS5D : covariantJetNormSq (I := I) (M := M) g 2 (S5T - S5U) ≤
       (D5 * D3) ^ 2 := by
@@ -519,16 +511,12 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
       rw [slotExtendIter_sub]]
     have hs := slotIter_h2b (I := I) (M := M) g 0 3 2
       (K0T - K0U) (4 * D3)
-      (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hK0D)
+      (by exact hK0D)
     simpa only [covariantJetNormSq, Nat.reduceAdd, D5, sf2, mul_assoc] using hs
   have hE3T : covariantJetNormSq (I := I) (M := M) g 2 E3T ≤ AK ^ 2 := by
-    simpa only [E3T, AK, sf3, covariantJetNormSq, Nat.reduceAdd] using
-      slotIter_h2b (I := I) (M := M) g 0 3 3 KbT BK
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hKbT)
+    exact slotIter_h2b (I := I) (M := M) g 0 3 3 KbT BK hKbT
   have hE3U : covariantJetNormSq (I := I) (M := M) g 2 E3U ≤ AK ^ 2 := by
-    simpa only [E3U, AK, sf3, covariantJetNormSq, Nat.reduceAdd] using
-      slotIter_h2b (I := I) (M := M) g 0 3 3 KbU BK
-        (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hKbU)
+    exact slotIter_h2b (I := I) (M := M) g 0 3 3 KbU BK hKbU
   have hE3D : covariantJetNormSq (I := I) (M := M) g 2 (E3T - E3U) ≤
       (DK * N) ^ 2 := by
     rw [show E3T - E3U =
@@ -537,15 +525,15 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
       rw [slotExtendIter_sub]]
     have hs := slotIter_h2b (I := I) (M := M) g 0 3 3
       (KbT - KbU) (CK * N)
-      (by simpa only [covariantJetNormSq, Nat.reduceAdd] using hKbD)
+      (by exact hKbD)
     simpa only [covariantJetNormSq, Nat.reduceAdd, DK, sf3, mul_assoc] using hs
   have hS4T : covariantJetNormSq (I := I) (M := M) g 2 S4T ≤ (A4 * A) ^ 2 := by
     have hs := hone3 Tr3T S5T Bt3 (A5 * A) hBt3
       (mul_nonneg hA5 hA) hTr3T hS5T
     calc
-      _ ≤ (O3 * Bt3 * (A5 * A)) ^ 2 := by simpa only [S4T] using hs
+      _ ≤ (O3 * Bt3 * (A5 * A)) ^ 2 := hs
       _ = (A4 * A) ^ 2 := by
-        rw [pairing_single_stage_factorization]
+        exact congrArg (fun x : ℝ => x ^ 2) (pairing_single_stage_factorization O3 Bt3 A5 A)
   have hS4D : covariantJetNormSq (I := I) (M := M) g 2 (S4T - S4U) ≤
       (D40 * D3 + D41 * A * N) ^ 2 := by
     have hp := hpair3 Tr3T Tr3U S5T S5U (Ct3 * N) Bt3
@@ -553,17 +541,17 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
       (mul_nonneg hA5 hA) (mul_nonneg hD5 hD3)
       hTr3D hTr3U hS5T hS5D
     calc
-      _ ≤ (P3 * ((Ct3 * N) * (A5 * A) + Bt3 * (D5 * D3))) ^ 2 := by
-        simpa only [S4T, S4U] using hp
+      _ ≤ (P3 * ((Ct3 * N) * (A5 * A) + Bt3 * (D5 * D3))) ^ 2 := hp
       _ = (D40 * D3 + D41 * A * N) ^ 2 := by
-        rw [pairing_base_stage_factorization]
+        exact congrArg (fun x : ℝ => x ^ 2)
+          (pairing_base_stage_factorization P3 Ct3 Bt3 A5 D5 N A D3)
   have hS3T : covariantJetNormSq (I := I) (M := M) g 2 S3T ≤ (A3 * A) ^ 2 := by
     have hs := honek E3T S4T AK (A4 * A) hAK
       (mul_nonneg hA4 hA) hE3T hS4T
     calc
-      _ ≤ (Ok * AK * (A4 * A)) ^ 2 := by simpa only [S3T] using hs
+      _ ≤ (Ok * AK * (A4 * A)) ^ 2 := hs
       _ = (A3 * A) ^ 2 := by
-        rw [pairing_single_stage_factorization]
+        exact congrArg (fun x : ℝ => x ^ 2) (pairing_single_stage_factorization Ok AK A4 A)
   have hS3D : covariantJetNormSq (I := I) (M := M) g 2 (S3T - S3U) ≤
       (D30 * D3 + D31 * A * N) ^ 2 := by
     have hp := hpairk E3T E3U S4T S4U (DK * N) AK
@@ -574,17 +562,17 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
       hE3D hE3U hS4T hS4D
     calc
       _ ≤ (Pk * ((DK * N) * (A4 * A) +
-          AK * (D40 * D3 + D41 * A * N))) ^ 2 := by
-        simpa only [S3T, S3U] using hp
+          AK * (D40 * D3 + D41 * A * N))) ^ 2 := hp
       _ = (D30 * D3 + D31 * A * N) ^ 2 := by
-        rw [pairing_difference_stage_factorization]
+        exact congrArg (fun x : ℝ => x ^ 2)
+          (pairing_difference_stage_factorization Pk DK AK A4 D40 D41 N A D3)
   have hS2T : covariantJetNormSq (I := I) (M := M) g 2 S2T ≤ (A2 * A) ^ 2 := by
     have hs := hone4 Tr4T S3T Bt4 (A3 * A) hBt4
       (mul_nonneg hA3 hA) hTr4T hS3T
     calc
-      _ ≤ (O4 * Bt4 * (A3 * A)) ^ 2 := by simpa only [S2T] using hs
+      _ ≤ (O4 * Bt4 * (A3 * A)) ^ 2 := hs
       _ = (A2 * A) ^ 2 := by
-        rw [pairing_single_stage_factorization]
+        exact congrArg (fun x : ℝ => x ^ 2) (pairing_single_stage_factorization O4 Bt4 A3 A)
   have hS2D : covariantJetNormSq (I := I) (M := M) g 2 (S2T - S2U) ≤
       (D20 * D3 + D21 * A * N) ^ 2 := by
     have hp := hpair4 Tr4T Tr4U S3T S3U (Ct4 * N) Bt4
@@ -595,10 +583,10 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
       hTr4D hTr4U hS3T hS3D
     calc
       _ ≤ (P4 * ((Ct4 * N) * (A3 * A) +
-          Bt4 * (D30 * D3 + D31 * A * N))) ^ 2 := by
-        simpa only [S2T, S2U] using hp
+          Bt4 * (D30 * D3 + D31 * A * N))) ^ 2 := hp
       _ = (D20 * D3 + D21 * A * N) ^ 2 := by
-        rw [pairing_difference_stage_factorization]
+        exact congrArg (fun x : ℝ => x ^ 2)
+          (pairing_difference_stage_factorization P4 Ct4 Bt4 A3 D30 D31 N A D3)
   have hp := hpair2 Tr2T Tr2U S2T S2U (Ct2 * N) Bt2
     (A2 * A) (D20 * D3 + D21 * A * N)
     (mul_nonneg hCt2 hN) hBt2 (mul_nonneg hA2 hA)
@@ -614,7 +602,8 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
     _ ≤ (P2 * ((Ct2 * N) * (A2 * A) +
         Bt2 * (D20 * D3 + D21 * A * N))) ^ 2 := hp
     _ = (B0 * D3 + B1 * A * N) ^ 2 := by
-      rw [pairing_difference_stage_factorization]
+      exact congrArg (fun x : ℝ => x ^ 2)
+        (pairing_difference_stage_factorization P2 Ct2 Bt2 A2 D20 D21 N A D3)
 
 theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)

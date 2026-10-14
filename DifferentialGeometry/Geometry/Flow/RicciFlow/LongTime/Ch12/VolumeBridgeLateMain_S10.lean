@@ -78,17 +78,18 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
       (HS.stageMetric (Fin.last HS.eventCount) B1) univ).toReal with hW0
   have hM1nn : 0 ≤ M1 := by
     rw [hM1]
-    have : 0 ≤ HS.horizon := HS.horizon_nonneg
     have h1 : 0 ≤ ∑ k : Fin (HS.eventCount + 1),
         (riemannianVolumeMeasure ThreeModel (HS.stage k).Carrier (HS.initialMetric k) univ).toReal :=
       Finset.sum_nonneg (fun _ _ => ENNReal.toReal_nonneg)
-    exact mul_nonneg h1 (div_nonneg (Real.rpow_nonneg (by linarith) _) (Real.rpow_nonneg hc.le _))
+    exact mul_nonneg h1 (div_nonneg (Real.rpow_nonneg (add_nonneg HS.horizon_nonneg hc.le) _) (Real.rpow_nonneg hc.le _))
   have hW0nn : 0 ≤ W0 := ENNReal.toReal_nonneg
   set D : ℝ := W0 / (B1 + c) ^ (3 / 2 : ℝ) * (1 + c) ^ (3 / 2 : ℝ) with hD
   have hDnn : 0 ≤ D := by
     rw [hD]
-    exact mul_nonneg (div_nonneg hW0nn (Real.rpow_nonneg (by linarith) _)) (Real.rpow_nonneg (by linarith) _)
-  refine ⟨M1 + D + 1, by linarith, ?_⟩
+    exact mul_nonneg (div_nonneg hW0nn
+      (Real.rpow_nonneg (add_nonneg hB1pos.le hc.le) _))
+      (Real.rpow_nonneg (add_nonneg zero_le_one hc.le) _)
+  refine ⟨M1 + D + 1, by linarith only [hM1nn, hDnn], ?_⟩
   intro s hs
   have ht : 0 < s.time := s.positive
   have hp : ∀ x : ℝ, 0 ≤ x → x ^ (3 / 2 : ℝ) = (Real.sqrt x) ^ 3 := by
@@ -115,9 +116,9 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
           have hv : (HS.activeStage ⟨s.time, ht.le, hcase⟩).val < HS.eventCount := by
             rw [hi]; exact i.isLt
           have h3 := this hv
-          have : (⟨(HS.activeStage ⟨s.time, ht.le, hcase⟩).val + 1, by omega⟩ : Fin (HS.eventCount + 1)) = i.succ := by
+          have : (⟨(HS.activeStage ⟨s.time, ht.le, hcase⟩).val + 1, Nat.succ_lt_succ hv⟩ : Fin (HS.eventCount + 1)) = i.succ := by
             apply Fin.ext
-            simp [hi]
+            exact congrArg (fun j : Fin (HS.eventCount + 1) => j.val + 1) hi
           rw [this] at h3
           exact h3)
       exact h1 ▸ h2
@@ -126,12 +127,12 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
       exact ENNReal.ofReal_le_ofReal hbound
     calc ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s
         ≤ ENNReal.ofReal 1 * ENNReal.ofReal M1 := by
-          gcongr
+          refine mul_le_mul' ?_ hle
           rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
           exact ENNReal.ofReal_le_ofReal hsq
       _ ≤ ENNReal.ofReal (M1 + D + 1) := by
           rw [← ENNReal.ofReal_mul zero_le_one]
-          exact ENNReal.ofReal_le_ofReal (by linarith)
+          exact ENNReal.ofReal_le_ofReal (by linarith only [hDnn])
   · -- late slice: chain from time `B1`
     have hlt : s.history.time (Fin.last s.history.eventCount) < s.history.horizon := s.preceding
     obtain ⟨hRev, hRfin⟩ := observed_history_scalar_lower_S10 Hp s.time ht.le
@@ -154,19 +155,21 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
       rw [hmet]
       rfl
     rw [← hvolS, ← h1] at hchain
-    have hpt : 0 < (s.time + c) ^ (3 / 2 : ℝ) := Real.rpow_pos_of_pos (by linarith) _
+    have hpt : 0 < (s.time + c) ^ (3 / 2 : ℝ) := Real.rpow_pos_of_pos (add_pos ht hc) _
     have hb1 : (sliceTotalVolume_S10 s).toReal ≤ W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ) := by
       have := (div_le_iff₀ hpt).mp hchain
       exact this
     have hreal : (Real.sqrt s.time⁻¹) ^ 3 * (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) ≤ D := by
-      rw [hD, hp (s.time + c) (by linarith), hp (1 + c) (by linarith)]
+      rw [hD, hp (s.time + c) (add_nonneg ht.le hc.le),
+        hp (1 + c) (add_nonneg zero_le_one hc.le)]
       have h1 : (Real.sqrt s.time⁻¹) ^ 3 * (Real.sqrt (s.time + c)) ^ 3 ≤ (Real.sqrt (1 + c)) ^ 3 := by
         rw [← mul_pow, ← Real.sqrt_mul (inv_pos.mpr ht).le]
         apply pow_le_pow_left₀ (Real.sqrt_nonneg _)
         apply Real.sqrt_le_sqrt
         rw [inv_mul_le_iff₀ ht]
-        nlinarith
-      have h0 : 0 ≤ W0 / (B1 + c) ^ (3 / 2 : ℝ) := div_nonneg hW0nn (Real.rpow_nonneg (by linarith) _)
+        nlinarith only [mul_le_mul_of_nonneg_left hs hc.le]
+      have h0 : 0 ≤ W0 / (B1 + c) ^ (3 / 2 : ℝ) := div_nonneg hW0nn
+        (Real.rpow_nonneg (add_nonneg hB1pos.le hc.le) _)
       calc _ = W0 / (B1 + c) ^ (3 / 2 : ℝ) * ((Real.sqrt s.time⁻¹) ^ 3 * (Real.sqrt (s.time + c)) ^ 3) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left h1 h0
     have hle : sliceTotalVolume_S10 s ≤ ENNReal.ofReal (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) := by
@@ -174,9 +177,9 @@ theorem normalized_volume_bounded_of_lateEventBound_S10 {F : GC.Interface.RawSur
       exact ENNReal.ofReal_le_ofReal hb1
     calc ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 * sliceTotalVolume_S10 s
         ≤ ENNReal.ofReal (Real.sqrt s.time⁻¹) ^ 3 *
-          ENNReal.ofReal (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) := by gcongr
+          ENNReal.ofReal (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ)) := mul_le_mul' le_rfl hle
       _ = ENNReal.ofReal ((Real.sqrt s.time⁻¹) ^ 3 * (W0 / (B1 + c) ^ (3 / 2 : ℝ) * (s.time + c) ^ (3 / 2 : ℝ))) := by
           rw [ENNReal.ofReal_mul (pow_nonneg (Real.sqrt_nonneg _) _), ENNReal.ofReal_pow (Real.sqrt_nonneg _)]
-      _ ≤ ENNReal.ofReal (M1 + D + 1) := ENNReal.ofReal_le_ofReal (by linarith)
+      _ ≤ ENNReal.ofReal (M1 + D + 1) := ENNReal.ofReal_le_ofReal (by linarith only [hreal, hM1nn])
 
 end GC.LongTime.Ch12

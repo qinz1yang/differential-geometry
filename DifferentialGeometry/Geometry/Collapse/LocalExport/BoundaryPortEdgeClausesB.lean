@@ -207,31 +207,28 @@ theorem edge_full_marker_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   -- (FD): the contributor is within `ρ_i/50`
   have hFD : dist ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap q.val))
       ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap p.val)) < S.rho i.1 / 50 := by
-    have h := contributor_dist_lt_fiftieth_of_full_marker
-      (P := {z : W.pieceInterior ⊤ // (actualSlotsV2_BAUGD S).stageProj 1
-        (S.boundaryOriginalMap z.val) ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 1})
-      (fun z => (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap z.1.val))
-      (fun z => S.rho z.1.val) (fun j : S.EdgeIdx_BAUGD => S.edgeMarker_BAUGD j)
-      (fun j : S.EdgeIdx_BAUGD => S.rho j.1) (fun j => S.rho_pos j.1)
-      (fun j => S.lipschitzWith_edgeMarker_BPE j) (fun z => S.edge_full_marker_BPE hΔ z.2)
-      (fun j z h => S.edge_marker_scale_BPE hΛ hΔ1 hΛΔ hV hβ1 hb j z.1 h) hε hσ hσε
-      ⟨rx, by rw [hrx]; exact hp8⟩ ⟨ry, by rw [hry]; exact hq8⟩ i
-      (by
-        change S.edgeMarker_BAUGD i ((actualSlotsV2_BAUGD S).stageProj 1
-          (S.boundaryOriginalMap rx.val)) = S.rho i.1
-        rw [hrx, S.edgeMarker_stageOne_BPE i p, hcp, mul_one])
-      (by
-        obtain ⟨z, hz1, hz2⟩ := hmeet
-        refine ⟨z, ?_, ?_⟩
-        · change z ∈ closedBall ((actualSlotsV2_BAUGD S).stageProj 1
-            (S.boundaryOriginalMap ry.val)) (80 * εc⁻¹ * (σ' * S.rho ry.val))
-          rw [hry]
-          exact hz1
-        · change z ∈ ball ((actualSlotsV2_BAUGD S).stageProj 1
-            (S.boundaryOriginalMap rx.val)) (8 * εc⁻¹ * (σ' * S.rho rx.val))
-          rw [hrx]
-          exact hz2)
-    beta_reduce at h
+    have h : dist ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap ry.val))
+        ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap rx.val)) < S.rho i.1 / 50 :=
+      contributor_dist_lt_fiftieth_of_full_marker
+        (P := {z : W.pieceInterior ⊤ // (actualSlotsV2_BAUGD S).stageProj 1
+          (S.boundaryOriginalMap z.val) ∈ (actualSlotsV2_BAUGD S).stageCloudEnlarged 1})
+        (fun z => (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap z.1.val))
+        (fun z => S.rho z.1.val) (fun j : S.EdgeIdx_BAUGD => S.edgeMarker_BAUGD j)
+        (fun j : S.EdgeIdx_BAUGD => S.rho j.1) (fun j => S.rho_pos j.1)
+        (fun j => S.lipschitzWith_edgeMarker_BPE j) (fun z => S.edge_full_marker_BPE hΔ z.2)
+        (fun j z h => S.edge_marker_scale_BPE hΛ hΔ1 hΛΔ hV hβ1 hb j z.1 h) hε hσ hσε
+        ⟨rx, by rw [hrx]; exact hp8⟩ ⟨ry, by rw [hry]; exact hq8⟩ i
+        (by
+          change S.edgeMarker_BAUGD i ((actualSlotsV2_BAUGD S).stageProj 1
+            (S.boundaryOriginalMap rx.val)) = S.rho i.1
+          rw [hrx, S.edgeMarker_stageOne_BPE i p, hcp, mul_one])
+        (by
+          change (closedBall ((actualSlotsV2_BAUGD S).stageProj 1
+              (S.boundaryOriginalMap ry.val)) (80 * εc⁻¹ * (σ' * S.rho ry.val)) ∩
+            ball ((actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap rx.val))
+              (8 * εc⁻¹ * (σ' * S.rho rx.val))).Nonempty
+          rw [hry, hrx]
+          exact hmeet)
     rw [hry, hrx] at h
     exact h
   -- the `i`-block of `f(q)` is near the full block of `f(p)`
@@ -240,7 +237,7 @@ theorem edge_full_marker_point_BPE (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       WithLp.toLp 2 ((S.rho i.1 * 1) • planeAxis (S.edgeEta_BIF i.1 p), S.rho i.1 * 1) := by
     rw [S.edgeBlock_stageOne_BPE i p, hcp]
   have hblk := dist_block_lt_of_eq_BPS (S.edgeBlock_stageOne_BPE i q) hxb hFD
-  have hfv := fv_of_block_dist_GAF hri hΔ1 (by rw [norm_planeAxis]; linarith only [hpη]) hblk
+  have hfv := fv_of_block_dist_GAF hri hΔ1 (by rw [norm_planeAxis]; exact hpη) hblk
   have hζ := hfv.1
   have hv := hfv.2
   rw [norm_planeAxis] at hv

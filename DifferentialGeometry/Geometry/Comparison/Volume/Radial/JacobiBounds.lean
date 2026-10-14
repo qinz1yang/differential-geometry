@@ -1357,27 +1357,10 @@ theorem radialJacobi_fin_le_of_initial_bound_at
   refine radialJacobi_fin_le_at (I := I) g p x hK hb h1b hγ hcard F hpar hON
     hFdiff hJdiff hDJdiff hODE ?_
   intro k
-  set vnorm : ℝ :=
-    Real.sqrt (g.inner (radialCurve (I := I) g p x 0)
-      (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) 0)
-      (covDerivAlong (I := I) g (radialCurve (I := I) g p x)
-        (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) 0))
-  have hvA : vnorm ≤ A := by
-    simpa [vnorm] using hinit k
-  have heps :
-      K * (b * vnorm) ≤ K * (b * A) := by
-    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hvA hb) hK
-  have hmax : 0 ≤ max K 1 := le_max_of_le_right (by norm_num : (0 : ℝ) ≤ 1)
-  have hgb :
-      gronwallBound 0 (max K 1) (K * (b * vnorm)) 1 ≤
-        gronwallBound 0 (max K 1) (K * (b * A)) 1 :=
-    gronwallBound_zero_mono_eps hmax (by norm_num) heps
-  calc
-    vnorm + gronwallBound 0 (max K 1) (K * (b * vnorm)) 1
-        ≤ A + gronwallBound 0 (max K 1) (K * (b * A)) 1 :=
-          add_le_add hvA hgb
-    _ ≤ B := hmodel
+  exact (add_le_add (hinit k)
+    (gronwallBound_zero_mono_eps (le_max_of_le_left hK) zero_le_one
+      (mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left (hinit k) hb) hK))).trans hmodel
 
 omit [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

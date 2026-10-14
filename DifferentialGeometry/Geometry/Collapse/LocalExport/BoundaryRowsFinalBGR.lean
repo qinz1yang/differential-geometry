@@ -250,18 +250,42 @@ theorem bcg04_05_06_rows_final_BGR (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     fun β₂ hβ₂ hβ₂' Δ hΔ => ?_⟩
   obtain ⟨η₁, θs, Lc, η₀, hη₁, hθs, hθs1, hLc, hη₀, hP'⟩ := hP β₂ hβ₂ hβ₂' Δ hΔ
   refine ⟨η₁, θs, Lc, η₀, hη₁, hθs, hθs1, hLc, hη₀, ?_⟩
-  intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
+  intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W hconn g δn n B oM S
     r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18
     c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26
     c27 c28 c29 c30 c31 c32 c33 c34 c35 c36
     d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15
     f1 f2 f3 f4 f5 f6 hθ0 h1 hsep rd hrd hrd4 hrdc hprem hθ
-  obtain ⟨DP, C, hact⟩ := hP' S r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18
+  obtain ⟨DP, C, hact⟩ := @hP' K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W hconn g δn n B oM S r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 r14 r15 r16 r17 r18
     c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c22 c23 c24 c25 c26
     c27 c28 c29 c30 c31 c32 c33 c34 c35 c36
     d1 d2 d3 d4 d5 d6 d7 d8 d9 d10 d11 d12 d13 d14 d15
     f1 f2 f3 f4 f5 f6 hθ0 h1 hsep
-  exact ⟨DP, C, hact, C.bcg04_rowAll_BGR hrd hprem, C.bcg05_rowAll_BGR hrd hrd4 hprem hθ,
-    C.bcg06_rowAll_BGR hrd hrd4 hrdc hprem hθ⟩
+  exact ⟨DP, C, hact, C.bcg04_rowAll_BGR (K := K) (A := A) (β := β)
+      (βd := βd) (εN := εN) (Λ := Λ) (w := w) (Δ := Δ) (σs := σs) (σc := σc)
+      (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε) (γc := γc) (βc := βc)
+      (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ) (εr := εr) (e := e) (T := T) (V := V)
+      (vs := vs) (ζ := ζ) (Λz := Λz) (θ := θ) (W := W) (g := g) (δn := δn) (n := n)
+      (B := B) (oM := oM) (S := S) (Γ := Γ) (Sg := Sg) (eg := eg) (DP := DP)
+      (Kj := Kj) (Ξ := Ξ) (c := c) (cw := cw)
+      (bcut := boundaryChainCutoffConst_BAUGD) (bder := boundaryDerivBound_BDFB)
+      (κ := cutoffKappa_BAUGP2) (cadj := cadj) (rd := rd) hrd hprem, C.bcg05_rowAll_BGR (K := K) (A := A) (β := β)
+      (βd := βd) (εN := εN) (Λ := Λ) (w := w) (Δ := Δ) (σs := σs) (σc := σc)
+      (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε) (γc := γc) (βc := βc)
+      (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ) (εr := εr) (e := e) (T := T) (V := V)
+      (vs := vs) (ζ := ζ) (Λz := Λz) (θ := θ) (W := W) (g := g) (δn := δn) (n := n)
+      (B := B) (oM := oM) (S := S) (Γ := Γ) (Sg := Sg) (eg := eg) (DP := DP)
+      (Kj := Kj) (Ξ := Ξ) (c := c) (cw := cw)
+      (bcut := boundaryChainCutoffConst_BAUGD) (bder := boundaryDerivBound_BDFB)
+      (κ := cutoffKappa_BAUGP2) (cadj := cadj) (rd := rd) hrd hrd4 hprem hθ,
+    C.bcg06_rowAll_BGR (K := K) (A := A) (β := β)
+      (βd := βd) (εN := εN) (Λ := Λ) (w := w) (Δ := Δ) (σs := σs) (σc := σc)
+      (μ := μ) (b := b) (s := s) (b' := b') (s' := s') (ε := ε) (γc := γc) (βc := βc)
+      (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ) (εr := εr) (e := e) (T := T) (V := V)
+      (vs := vs) (ζ := ζ) (Λz := Λz) (θ := θ) (W := W) (g := g) (δn := δn) (n := n)
+      (B := B) (oM := oM) (S := S) (Γ := Γ) (Sg := Sg) (eg := eg) (DP := DP)
+      (Kj := Kj) (Ξ := Ξ) (c := c) (cw := cw)
+      (bcut := boundaryChainCutoffConst_BAUGD) (bder := boundaryDerivBound_BDFB)
+      (κ := cutoffKappa_BAUGP2) (cadj := cadj) (rd := rd) hrd hrd4 hrdc hprem hθ⟩
 
 end DifferentialGeometry.Geometry.Collapse

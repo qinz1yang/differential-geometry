@@ -364,13 +364,7 @@ private lemma divergence_dirichletVFRS_summand_eq
             (covDerivAlongVFSectionRS (I := I) (M := M) g r s T.toSection B b))
           (TensorRSSpace.toModel
             (covDerivAlongVFSectionRS (I := I) (M := M) g r s v.toSection B b)) := by
-    rw [show tangentSectionAction (I := I) B
-            (fun y : M => g.inner y (Z y) (B y)) =
-          tangentSectionAction (I := I) B
-            (tensorInnerScalar (I := I) (M := M) g r s
-              (covDerivAlongVFSectionRS (I := I) (M := M) g r s T.toSection B) v.toSection) from by
-      rw [hfun]]
-    rw [tangentSectionAction_tensorInnerScalar (I := I) (M := M) g r s
+    rw [hfun, tangentSectionAction_tensorInnerScalar (I := I) (M := M) g r s
       (covDerivAlongVFSectionRS (I := I) (M := M) g r s T.toSection B) v.toSection B b]
     congr 1
     · rw [tensorInnerPointwise_eq_liftedTensorSection_inner (I := I) (M := M) g r s
@@ -407,7 +401,7 @@ private lemma divergence_dirichletVFRS_summand_eq
           ((LeviCivita (I := I) g).toFun (fun y : M => B y) b
             ((B : ∀ y, TangentSpace I y) b)) := by
     rw [tangentSectionAction_def]
-    rw [hleib]; ring
+    exact eq_sub_of_add_eq hleib.symm
   change g.inner b
       ((LeviCivita (I := I) g).toFun (fun y : M => Z y) b
         ((B : ∀ y, TangentSpace I y) b))
@@ -429,7 +423,8 @@ private lemma divergence_dirichletVFRS_summand_eq
   rw [hBb]
   rw [show (fun y : M => (B : ∀ z : M, TangentSpace I z) y) =
         (fun y : M => smoothOrthoFrame (I := I) g b i y) from rfl]
-  ring
+  have hcancel (a c d : ℝ) : (a + c) + d - c = a + d := by abel
+  exact hcancel _ _ _
 
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [SigmaCompactSpace M] in

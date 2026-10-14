@@ -1430,7 +1430,9 @@ lemma exists_radialFrameFamily_of_contMDiffAt
         exists_radialFrame (I := I) g p w hb (radialCurve_contMDiffAt2 w hw)
       exact ⟨F, fun _ => ⟨frame_cardinality, frameRepresentation_differentiable, frame_parallel, frame_orthonormal⟩⟩
     · exact ⟨fun _ t => 0, fun h => False.elim (hw h)⟩
-  choose F hF using hframe
+  let F := fun w : E => Classical.choose (hframe w)
+  have hF (w : E) (hw : w ∈ Metric.ball (0 : E) R) :=
+    Classical.choose_spec (hframe w) hw
   let D : RadialFrameFamily (I := I) g p R b := {
     ι := ULift (Fin (Module.finrank ℝ E))
     fintype := inferInstance
@@ -1439,13 +1441,14 @@ lemma exists_radialFrameFamily_of_contMDiffAt
     frame := fun w i => F w i.down }
   refine ⟨D, ?_, ?_, ?_, ?_⟩
   · intro w hw t
-    rw [show Module.finrank ℝ (TangentSpace I (radialCurve (I := I) g p w t)) =
-      Module.finrank ℝ E from rfl]
-    simp [D]
+    change Fintype.card (ULift (Fin (Module.finrank ℝ E))) = Module.finrank ℝ E
+    simp only [Fintype.card_ulift, Fintype.card_fin]
   · intro w hw i t ht
     exact (hF w hw).2.2.1 i.down t ht
   · intro w hw t ht i j
-    simpa [D] using (hF w hw).2.2.2 t ht i.down j.down
+    change g.inner (radialCurve (I := I) g p w t) (F w i.down t) (F w j.down t) =
+      if i = j then (1 : ℝ) else 0
+    simpa only [ULift.down_inj] using (hF w hw).2.2.2 t ht i.down j.down
   · intro w hw i t ht
     exact (hF w hw).2.1 i.down t ht
 

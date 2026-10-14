@@ -168,8 +168,8 @@ theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
   let w : Real → M → Real := fun t x => u t x - v t x
   have hv_cont : ContinuousOn (fun p : Real × M => v p.1 p.2)
       (spacetimeSlab (M := M) T) := by
-    have hexp : Continuous (fun p : Real × M => Real.exp (-(a + C) * p.1)) := by
-      fun_prop
+    have hexp : Continuous (fun p : Real × M => Real.exp (-(a + C) * p.1)) :=
+      Real.continuous_exp.comp (continuous_const.mul continuous_fst)
     have hbcomp : Continuous (fun p : Real × M => b p.2) :=
       hb.continuous.comp continuous_snd
     change ContinuousOn
@@ -188,19 +188,25 @@ theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
     rw [hu_boundary t ht p, zero_sub]
     exact neg_nonneg.mpr (mul_nonpos_of_nonneg_of_nonpos
       (Real.exp_pos _).le (hb_boundary p))
+  have hexp_time (t : Real) : DifferentiableWithinAt Real
+      (fun s : Real => Real.exp (-(a + C) * s)) (Set.Icc 0 T) t :=
+    ((differentiableWithinAt_fun_id (𝕜 := Real)
+      (s := Set.Icc 0 T) (x := t)).const_mul (-(a + C))).exp
   have hv_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       DifferentiableWithinAt Real (fun s => v s x) (Set.Icc 0 T) t := by
     intro t ht htpos x
-    exact (by fun_prop : DifferentiableAt Real (fun s => v s x) t).differentiableWithinAt
+    exact (hexp_time t).mul_const (b x)
+  have hv_smooth (t : Real) : ContMDiff I 𝓘(Real, Real) ∞ (v t) :=
+    contMDiff_const.mul hb
   have hv_mdiff : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       MDifferentiableAt I 𝓘(Real, Real) (v t) x := by
     intro t ht htpos x
-    exact (contMDiff_const.mul hb).mdifferentiable (by simp) x
+    exact (hv_smooth t).mdifferentiable (by simp) x
   have hv_grad : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x : M,
       MDiffAt (T% fun y : M =>
         gradientFun (I := I) (G.metric t) (v t) y) x := by
     intro t ht htpos x
-    exact gradientFun_mdiffAt (I := I) (G.metric t) (contMDiff_const.mul hb) x
+    exact gradientFun_mdiffAt (I := I) (G.metric t) (hv_smooth t) x
   have hv_operator : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ I.interior M,
       0 < b x →
         parabolicOperatorWithDrift (I := I) G T X v t x ≤ -a * v t x := by
@@ -218,8 +224,8 @@ theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
         gradientFun (I := I) (G.metric t) (btime t) y) x :=
       gradientFun_mdiffAt (I := I) (G.metric t) hb x
     have hscale : DifferentiableWithinAt Real
-        (fun s => Real.exp (-(a + C) * s)) (Set.Icc 0 T) t := by
-      fun_prop
+        (fun s => Real.exp (-(a + C) * s)) (Set.Icc 0 T) t :=
+      hexp_time t
     have hbase : parabolicOperatorWithDrift (I := I) G T X btime t x =
         -heatOperatorWithDrift (I := I) G t (X t) b x := by
       unfold parabolicOperatorWithDrift
@@ -233,8 +239,15 @@ theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
         (fun s y => Real.exp (-(a + C) * s) * btime s y) t x ≤
       -a * (Real.exp (-(a + C) * t) * b x)
     rw [hrescale, hbase]
-    have hheat := hb_heat t ht x hx hbx
-    nlinarith [Real.exp_pos (-(a + C) * t)]
+    change Real.exp (-(a + C) * t) *
+        (-heatOperatorWithDrift (I := I) G t (X t) b x - (a + C) * b x) ≤
+      -a * (Real.exp (-(a + C) * t) * b x)
+    calc
+      _ ≤ Real.exp (-(a + C) * t) * (-(-C * b x) - (a + C) * b x) :=
+        mul_le_mul_of_nonneg_left
+          (sub_le_sub_right (neg_le_neg (hb_heat t ht x hx hbx)) _)
+          (Real.exp_pos _).le
+      _ = _ := by ring
   have hw_time : ∀ t ∈ Set.Icc 0 T, 0 < t → ∀ x ∈ I.interior M,
       DifferentiableWithinAt Real (fun s => w s x) (Set.Icc 0 T) t := by
     intro t ht htpos x hx
@@ -286,12 +299,16 @@ theorem scalar_dirichlet_solution_lower_bound_of_spatial_barrier
       have hb0 : b x ≤ 0 := le_of_not_gt hnot
       have hscaled : Real.exp (-(a + C) * t) * b x ≤ 0 :=
         mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le hb0
-      linarith
+      exact (not_lt_of_ge (sub_nonneg.mpr (hscaled.trans hu0))) hwneg
     have hvP := hv_operator t ht htpos x hx hbx
     have hnonneg : 0 ≤ -a * w t x :=
       mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.mpr ha) hwneg.le
     change 0 ≤ -a * (u t x - v t x) at hnonneg
-    linarith
+    calc
+      0 ≤ -a * (u t x - v t x) := hnonneg
+      _ = -a * u t x - (-a * v t x) := by ring
+      _ ≤ -a * u t x - parabolicOperatorWithDrift (I := I) G T X v t x :=
+        sub_le_sub_left hvP _
   have hw_nonneg := strict_barrier_on_compact_manifold_with_boundary
     (I := I) G T X w hw_cont hw0 hw_boundary hw_time hw_mdiff hw_grad hnegative
   intro t ht x

@@ -34,9 +34,8 @@ open ObservedHistory (DepthExtendable)
 
 /-- **(1) 组合引理（`_JT`，PROVED）**：引擎级 `0 < a₀`（DRV-HI 登记）+ 同元组 `a₀K = a₀ / c` ⇒ `0 < a₀K`。 -/
 theorem a0K_pos_JT {a₀ : ℝ} {c a₀K : ℕ → ℝ} (ha₀ : 0 < a₀) (hc : ∀ n, 0 < c n)
-    (h : ∀ n, a₀K n = a₀ / c n) : ∀ n, 0 < a₀K n := fun n => by
-  rw [h n]
-  exact div_pos ha₀ (hc n)
+    (h : ∀ n, a₀K n = a₀ / c n) : ∀ n, 0 < a₀K n :=
+  fun n => (h n).symm ▸ div_pos ha₀ (hc n)
 
 /-- **`DrvResE_DJ2_JP` 的尾平移孪生（`_JT`，逐字缩写 def，非合同 Prop）**：`DrvResE_DJ2_JP` 逐字，改动：
 (i) 参数 `a₀`（引擎级，DRV-HI 同元组）与合取 `∀ n, a₀K n = a₀ / c n`；(ii) J10 槽 `J10ResE2_DJ` 换成
@@ -434,9 +433,14 @@ theorem drvResE_DW_of_DJ3_JT
         ((K n).toHistory.activeStage_mono (has n)) ((K n).toHistory.activeStage_mono (hsT n)))
       (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
   have hhalf := ObservedHistory.hhalf_of_room_one_A6K σ Tn R L hRpos hroom
-  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2
-    hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ hphi
-    hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
+  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT
+    (K := K) (σ := σ) (yK := y) (R := R) (Ctime := Ctime)
+    (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2
+    (qK := qK) (T₀K := T₀K) (recordsK := recK) hcanK hacc hrad hord hT₀K
+    (pF := fun n => q.rescale_P6N (c n) (hc n))
+    (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ (phi := phi) hphi
+    (Q := Q) (a₀K := a₀K) hHI hscale hbirth hpinchK
+    Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf (L := L) hL
     hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos_JT ha₀ hc ha₀K) hT₀X hJ3
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
     hvol, Phi, hPhi, hPhiK, κU, phi, hκU, hphi, Q, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
@@ -471,19 +475,25 @@ theorem drvResE_DT_of_DJ3_JT
   have hslabT : ∀ n (i : Fin (K n).eventCount),
       ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime
         ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
-        (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i => by
-    have h := hslab0 n i
-    beta_reduce at h
-    rwa [hQe n, hTc n] at h
+        (min ((K n).time i.succ) (Tn n : ℝ)) := fun n i =>
+    Eq.mp (congrArg₂ (fun (Qn tn : ℝ) =>
+      ((K n).toHistory.event i).incoming.DerivativeBoundBefore Ctime Qn
+        (min ((K n).time i.succ) tn)) (hQe n) (hTc n)) (hslab0 n i)
   have hfinK : ∀ n, riemannianEDistOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n))
       ((seedTrace n).point ((K n).toHistory.activeStage (σ n))
         ((K n).toHistory.activeStage_mono (has n)) ((K n).toHistory.activeStage_mono (hsT n)))
       (y n) ≠ ⊤ := fun n => ne_top_of_lt (hball n)
   have hhalf := ObservedHistory.hhalf_of_room_one_A6K σ Tn R L hRpos hroom
-  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2
-    hcanK hacc hrad hord hT₀K (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ hphi
-    hHI hscale hbirth hpinchK Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf hL
+  obtain ⟨Cst, hsurv, hext⟩ := j10Blk_of_tail_JT
+    (K := K) (σ := σ) (yK := y) (R := R) (Ctime := Ctime)
+    (Cg := 4) (ε := ε) (C1 := C1) (C2 := C2) hC2
+    (qK := qK) (T₀K := T₀K) (recordsK := recK) hcanK hacc hrad hord hT₀K
+    (pF := fun n => q.rescale_P6N (c n) (hc n))
+    (fun n i => (records (ind n) i).rescale_P6M (c n) (hc n)) hδ (phi := phi) hphi
+    (Q := fun n => ((q.rescale_P6N (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹)
+    (a₀K := a₀K) hHI hscale hbirth hpinchK
+    Tn aSeed haT hsT has pT seedTrace hslabT hclock h1 hsm hhalf (L := L) hL
     hgood hRdef hRpos hRr hfinK hsep hev (a0K_pos_JT ha₀ hc ha₀K) hT₀X hJ3
   exact ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, Cst, hsurv, hext, r₀, w, hr₀, hw,
     hvol, Phi, hPhi, hPhiK, κU, phi, hκU, hphi, a₀K, hHI, hδ, hscale, hbirth, hpinchK, hrest⟩
@@ -583,8 +593,10 @@ theorem hDrvJ_of_drvRes_DJ3_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DW hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResE_DW_of_DJ3_JT ha₀ hC2 hres)
+  hDrvJ_of_drvRes_DW (F := F) (q := q) (ε := ε) (C1 := C1) (C2 := C2)
+    (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (drvResE_DW_of_DJ3_JT (F := F) (q := q) (records := records) (ε := ε)
+      (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) (a₀ := a₀) ha₀ hC2 hres)
 
 /-- **桥孪生（`_JT`）**：`hDext_of_drvRes_RX_HSX_JP` 陈述逐字，`hres` 换 `_DJ3_JT` 版 + 引擎级 `ha₀`；
 证明 = 既有全局核桥 `hDext_of_drvRes_DW` ∘ 尾平移转换。 -/
@@ -668,8 +680,10 @@ theorem hDext_of_drvRes_DJ3_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_DW hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResE_DW_of_DJ3_JT ha₀ hC2 hres)
+  hDext_of_drvRes_DW (F := F) (q := q) (ε := ε) (C1 := C1) (C2 := C2)
+    (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (drvResE_DW_of_DJ3_JT (F := F) (q := q) (records := records) (ε := ε)
+      (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) (a₀ := a₀) ha₀ hC2 hres)
 
 /-- **桥孪生（`_JT`）**：`hDrvJ_of_drvRes_DT_RX_HSX_JP` 陈述逐字，`hres` 换 `_DJ3_JT` 版 + 引擎级 `ha₀`；
 证明 = 既有全局核桥 `hDrvJ_of_drvRes_DT` ∘ 尾平移转换。 -/
@@ -766,8 +780,11 @@ theorem hDrvJ_of_drvRes_DT_DJ3_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ n : ℕ, n + 2 ≤ (qK n).modelOrder) ∧
           ∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → ObservedHistory.DepthExtendable Kh σ y R (φ ∘ ψ) T :=
-  hDrvJ_of_drvRes_DT hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResE_DT_of_DJ3_JT hder hanti ha₀ hC2 hres)
+  hDrvJ_of_drvRes_DT (F := F) (q := q) (ε := ε) (C1 := C1) (C2 := C2)
+    (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (drvResE_DT_of_DJ3_JT (F := F) (q := q) (records := records) (ε := ε)
+      (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) (a₀ := a₀)
+      hder hanti ha₀ hC2 hres)
 
 /-- **桥孪生（`_JT`）**：`hDext_of_drvRes_DT_RX_HSX_JP` 陈述逐字，`hres` 换 `_DJ3_JT` 版 + 引擎级 `ha₀`；
 证明 = 既有全局核桥 `hDext_of_drvRes_DT` ∘ 尾平移转换。 -/
@@ -851,7 +868,10 @@ theorem hDext_of_drvRes_DT_DJ3_JT {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ k : ℕ, (k : ℝ) + 1 < R k) →
         (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T) :=
-  hDext_of_drvRes_DT hε hεX hεN hεle hC2 hanti hder hfresh records hfine
-    (drvResE_DT_of_DJ3_JT hder hanti ha₀ hC2 hres)
+  hDext_of_drvRes_DT (F := F) (q := q) (ε := ε) (C1 := C1) (C2 := C2)
+    (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) hε hεX hεN hεle hC2 hanti hder hfresh records hfine
+    (drvResE_DT_of_DJ3_JT (F := F) (q := q) (records := records) (ε := ε)
+      (C1 := C1) (C2 := C2) (Ctime := Ctime) (T₀ := T₀) (Qt := Qt) (a₀ := a₀)
+      hder hanti ha₀ hC2 hres)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -306,6 +306,42 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+omit [SigmaCompactSpace M] in
+private theorem riemannianFiberNormSq_covGrad_endoSlotZeroCcTensor_le_of_unit_bound
+    (g₀ : SmoothRiemannianMetric I M)
+    (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
+      (fun y : M => TangentSpace I y →L[ℝ] TangentSpace I y))
+    (x : M) (B : ℝ)
+    (hbound : ∀ (v : TangentSpace I x), g₀.inner x v v = 1 →
+      ∀ (a : TangentSpace I x), g₀.inner x a a = 1 →
+        g₀.inner x
+          (((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) a)
+          (((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) a) ≤ B) :
+    riemannianFiberNormSq (I := I) (M := M) g₀ 2 3 x
+        ((covGrad (I := I) (M := M) g₀ 2 2
+          (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ)).toSection x) ≤
+      (Module.finrank ℝ E : ℝ) ^ 3 * B := by
+  classical
+  rw [covGrad_toSection_apply (I := I) (M := M) g₀ 2 2
+    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ) x]
+  refine le_trans
+    (Analysis.Sobolev.Tensor.riemannianFiberNormSq_covGradBundleEquiv_le_card_mul_rs
+      (I := I) (M := M) g₀ 2 2 x _ ((Module.finrank ℝ E : ℝ) ^ 2 * B) ?_) ?_
+  · intro v hv
+    have hΦ :
+        tensorRSCovariantDerivative I M 2 2 (LeviCivita (I := I) g₀)
+            (fun y : M => (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ).toSection y) x v =
+          slotInsertEndoFib (I := I) (M := M) 2 0 x
+            ((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) := by
+      simpa only [tensorCovDerivAt_def, ContinuousLinearEquiv.symm_apply_apply] using
+        (tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g₀ 1 Λ x
+          (tangentSpaceModelContinuousLinearEquiv (I := I) x v))
+    rw [hΦ]
+    exact riemannianFiberNormSq_slotInsertEndoFib_le_card_mul_two (I := I) g₀ x
+      ((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) B (hbound v hv)
+  · apply le_of_eq
+    ring
+
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
@@ -340,27 +376,10 @@ theorem riemannianFiberNormSq_covGrad_inverseMetricDifferenceSlotCoefficient_le
     metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ with hΛ_def
   set G : ℝ := ‖((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x :
       Tensor0SBundle.TensorRSSpace 0 3 I x)‖ with hG_def
-  have hG_nn : 0 ≤ G := norm_nonneg _
   rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g₀ g₁, ← hΛ_def]
-  rw [covGrad_toSection_apply (I := I) (M := M) g₀ 2 2
-    (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ) x]
-  refine le_trans
-    (Analysis.Sobolev.Tensor.riemannianFiberNormSq_covGradBundleEquiv_le_card_mul_rs
-    (I := I) (M := M)
-    g₀ 2 2 x _ ((Module.finrank ℝ E : ℝ) ^ 2 * (4 * C₀ * G) ^ 2) ?_) ?_
-  · intro v hv
-    have hΦ :
-        tensorRSCovariantDerivative I M 2 2 (LeviCivita (I := I) g₀)
-            (fun y : M => (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 Λ).toSection y) x v =
-          slotInsertEndoFib (I := I) (M := M) 2 0 x
-            ((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) := by
-      simpa [tensorCovDerivAt_def] using
-        (tensorCovDerivAt_slotInsertEndoCc_eq (I := I) (M := M) g₀ 1 Λ x
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x v))
-    rw [hΦ]
-    refine riemannianFiberNormSq_slotInsertEndoFib_le_card_mul_two (I := I) g₀ x
-      ((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) ((4 * C₀ * G) ^ 2) ?_
-    intro a ha
+  refine (riemannianFiberNormSq_covGrad_endoSlotZeroCcTensor_le_of_unit_bound
+    (I := I) (M := M) g₀ Λ x ((4 * C₀ * G) ^ 2) ?_).trans ?_
+  · intro v hv a ha
     obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
       (F := E) (V := (TangentSpace I : M → Type _)) x a
     have hbd := hpw g₁ T h hδ hδ0 hbound Y x v
@@ -372,19 +391,18 @@ theorem riemannianFiberNormSq_covGrad_inverseMetricDifferenceSlotCoefficient_le
         (((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) a)
         (((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) a) :=
       metric_inner_self_nonneg (I := I) (M := M) g₀ x _
-    have hsq := Real.sq_sqrt haa_nn
-    nlinarith only [hbd, Real.sqrt_nonneg (g₀.inner x
-      (((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) a)
-      (((endoCovariantDerivative (I := I) (M := M) g₀) Λ x v) a)), hsq,
-      mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 4) hC₀0) hG_nn]
+    have hscale : C₀ * G ≤ 4 * C₀ * G := by
+      simpa only [one_mul, mul_assoc] using
+        (mul_le_mul_of_nonneg_right (by norm_num : (1 : ℝ) ≤ 4)
+          ((Real.sqrt_nonneg _).trans hbd))
+    exact (Real.sq_sqrt haa_nn).symm.trans_le
+      (pow_le_pow_left₀ (Real.sqrt_nonneg _) (hbd.trans hscale) 2)
   · have hsq3 : Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 3) ^ 2 = (Module.finrank ℝ E : ℝ) ^ 3 :=
       Real.sq_sqrt (by positivity)
     have hrhs : (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 3) * (4 * C₀)) ^ 2 * G ^ 2 =
         (Module.finrank ℝ E : ℝ) ^ 3 * (4 * C₀ * G) ^ 2 := by
       rw [mul_pow, hsq3]; ring
-    have hlhs : (Module.finrank ℝ E : ℝ) * ((Module.finrank ℝ E : ℝ) ^ 2 * (4 * C₀ * G) ^ 2) =
-        (Module.finrank ℝ E : ℝ) ^ 3 * (4 * C₀ * G) ^ 2 := by ring
-    rw [hlhs, hrhs]
+    exact le_of_eq hrhs.symm
 
 end HilbertFirstDerivativeBound
 

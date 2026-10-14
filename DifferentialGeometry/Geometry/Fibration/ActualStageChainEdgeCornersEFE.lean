@@ -301,23 +301,23 @@ theorem edge_disk_in_face_EFE
   obtain ⟨x₁, hx₁c, hx₁T, hx₁F⟩ := C.toGaf02ChainE.edgeBase_frontier_facePoint_EFE hΔ2 hdisk
     hproj.continuous hcpt hc₀
   have hblk : ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ →
-      C.edgeBlockProj_EFE x.1 = C.edgeBlockProj_EFE x₁.1 := fun x hx => by
-    rw [← C.toGaf02ChainE.edgeValB_edgeProj_EFE x, ← C.toGaf02ChainE.edgeValB_edgeProj_EFE x₁,
-      hx, hx₁c]
+      C.edgeBlockProj_EFE x.1 = C.edgeBlockProj_EFE x₁.1 := fun x hx =>
+    (C.toGaf02ChainE.edgeValB_edgeProj_EFE x).symm.trans
+      ((congrArg C.edgeValB_EFE (hx.trans hx₁c.symm)).trans
+        (C.toGaf02ChainE.edgeValB_edgeProj_EFE x₁))
   have hsl : ∀ z : X, C.slimMap_ZSP35 z = (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
       (C.edgeBlockProj_EFE z) := fun z =>
     (gafStageQ_two_starProjection_one_EFE P.toLocalChartFamily P.zero _).symm
   have hslx : ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ →
-      C.slimMap_ZSP35 x.1 = C.slimMap_ZSP35 x₁.1 := fun x hx => by
-    rw [hsl, hsl, hblk x hx]
+      C.slimMap_ZSP35 x.1 = C.slimMap_ZSP35 x₁.1 := fun x hx =>
+    (hsl x.1).trans
+      ((congrArg (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (hblk x hx)).trans
+        (hsl x₁.1).symm)
+  have hH := C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs
+    hKF hDreg hdD hcpt
   have hfr : ∀ x : C.edgeSource_EFE, C.edgeProj_EFE x = c₀ → C.edgeHeight_EFE x ≤ 4 * Δ →
-      (x : X) ∈ frontier (edgeM2_EFE C K₃) := fun x hx hxT => by
-    have hH := C.edge_frontier_H_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs
-      hKF hDreg hdD hcpt
-    have : (x : X) ∈ Subtype.val '' {x : C.edgeSource_EFE | C.edgeHeight_EFE x ≤ 4 * Δ ∧
-        C.edgeProj_EFE x ∈ frontier (edgeC2_EFE C K₃)} := ⟨x, ⟨hxT, hx ▸ hc₀⟩, rfl⟩
-    rw [← hH] at this
-    exact this.1
+      (x : X) ∈ frontier (edgeM2_EFE C K₃) := fun x hx hxT =>
+    (hH.symm.subset ⟨x, ⟨hxT, hx ▸ hc₀⟩, rfl⟩).1
   refine ⟨?_, hfr⟩
   rcases C.frontier_cutM2_cases_EFE hεr K₃ D₃ hD hKs hKF hDreg hdD hx₁F with
     ⟨k, hk, hK⟩ | ⟨y, hy, hyC, hxy⟩
@@ -325,8 +325,7 @@ theorem edge_disk_in_face_EFE
     refine ⟨k, fun x hx hxT => ⟨?_, ?_⟩⟩
     · exact (C.toGaf02ChainE.edge_zero_fibre_subset_M2_EFE hεr K₃.carrier k hk hK
         (hblk x hx)).1
-    · rw [hslx x hx]
-      exact hK
+    · exact fun hxK => hK ((hslx x hx) ▸ hxK)
   · right
     exact ⟨y, hy, hyC, fun x hx hxT => (hslx x hx).trans hxy⟩
 

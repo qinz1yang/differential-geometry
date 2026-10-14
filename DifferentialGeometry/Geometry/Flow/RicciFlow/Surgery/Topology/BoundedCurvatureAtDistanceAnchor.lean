@@ -53,9 +53,11 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
     metricScalarAt g x ≤ A * (QB + 2 * Cup + 1) * Rn := by
   set R := metricScalarAt g with hRdef
   have hA0 : 0 < A := zero_lt_one.trans_le hA
+  have hRAn : Rn ≤ A * Rn := by
+    simpa only [one_mul] using mul_le_mul_of_nonneg_right hA hRn.le
   have hbound : A * Rn ≤ A * (QB + 2 * Cup + 1) * Rn := by
     have : A * 1 * Rn ≤ A * (QB + 2 * Cup + 1) * Rn :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by linarith) hA0.le) hRn.le
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by linarith only [hQB, hCup]) hA0.le) hRn.le
     simpa using this
   by_cases hx : R x ≤ A * Rn
   · exact hx.trans hbound
@@ -70,7 +72,7 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
     · push Not at hzR
       have hcont : Continuous R := (metricScalar_smooth g).continuous
       have hK : IsCompact {w | R w ≤ Rn} := (isClosed_le hcont continuous_const).isCompact
-      have hRxn : Rn ≤ R x := by nlinarith
+      have hRxn : Rn ≤ R x := hRAn.trans hx.le
       obtain ⟨w, -, hw, -, hwz, -⟩ :=
         Geometry.exists_minimizing_segment_to_level_of_isCompact_sublevel g R hcont hK z x hzR
           hRxn (ne_top_of_lt hzx)
@@ -79,7 +81,7 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
   have hLn : Rn ≤ L := by rw [hRw]; exact le_max_left _ _
   have hLA : L ≤ A * Rn := by
     rw [hRw]
-    exact max_le (by nlinarith) hz
+    exact max_le hRAn hz
   have hL : 0 < L := hRn.trans_le hLn
   have hsL : 0 < Real.sqrt L := Real.sqrt_pos.mpr hL
   have hwx : riemannianEDistOf g w x < ENNReal.ofReal (2 * D / Real.sqrt Rn) := by
@@ -107,14 +109,15 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
       rw [hRz₀] at h
       have h' : lam * (1 / 2) ≤ lam * (lam⁻¹ * L) := mul_le_mul_of_nonneg_left h hlam.le
       rw [← mul_assoc, mul_inv_cancel₀ hlam.ne', one_mul] at h'
-      linarith
-    have hroom : ‖z₀.val‖ + r < D₂ + 1 := by linarith
+      linarith only [h']
+    have hlamA : lam ≤ 2 * A * Rn := by linarith only [hlamL, hLA]
+    have hroom : ‖z₀.val‖ + r < D₂ + 1 := by linarith only [hnorm, hD₂]
     have hr0 : 0 < r := lt_of_le_of_lt (by positivity) hr
     have hcap := ball_subset_image_capWindow_of_scaled_lower g Ξ hΞ hinj z₀ hr0 hlam hLc hroom
       fun u v => (hP3u u).2.2 v
     have hslam : Real.sqrt lam ≤ Real.sqrt (2 * A) * Real.sqrt Rn := by
       rw [← Real.sqrt_mul (by positivity)]
-      exact Real.sqrt_le_sqrt (by nlinarith)
+      exact Real.sqrt_le_sqrt hlamA
     have hsl : 0 < Real.sqrt lam := Real.sqrt_pos.mpr hlam
     have hxball : x ∈ riemannianBallOf g (Ξ z₀) (r / (Lc * Real.sqrt lam)) := by
       change riemannianEDistOf g (Ξ z₀) x < ENNReal.ofReal (r / (Lc * Real.sqrt lam))
@@ -123,9 +126,9 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
       rw [div_le_div_iff₀ hsRn (mul_pos hLc hsl)]
       have h1 : 2 * D * (Lc * Real.sqrt lam) ≤ 2 * D * Lc * Real.sqrt (2 * A) * Real.sqrt Rn := by
         have := mul_le_mul_of_nonneg_left hslam (by positivity : (0 : ℝ) ≤ 2 * D * Lc)
-        linarith
+        linarith only [this]
       have h2 := mul_le_mul_of_nonneg_right hr.le hsRn.le
-      linarith
+      linarith only [h1, h2]
     obtain ⟨u, -, rfl⟩ := hcap hxball
     have hRu : metricScalarAt gt u = lam⁻¹ * R (Ξ u) := by
       rw [hgt, metricScalarAt_localPullMetric_scaleMetric]
@@ -134,17 +137,25 @@ private theorem scalar_le_of_rebase_capWindow_dichotomy {M : Type*} [Topological
     have hRx : R (Ξ u) ≤ lam * Cup := by
       have h' := mul_le_mul_of_nonneg_left hup hlam.le
       rwa [← mul_assoc, mul_inv_cancel₀ hlam.ne', one_mul] at h'
-    have : lam * Cup ≤ 2 * A * Cup * Rn := by nlinarith
-    nlinarith
+    have hlamCup : lam * Cup ≤ 2 * A * Cup * Rn := by
+      have h := mul_le_mul_of_nonneg_right hlamA hCup.le
+      linarith only [h]
+    have hcoef : 2 * Cup ≤ QB + 2 * Cup + 1 := by linarith only [hQB]
+    have hupper := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hcoef hA0.le) hRn.le
+    linarith only [hRx, hlamCup, hupper]
   · have hxw : riemannianEDistOf g w x < ENNReal.ofReal (AB / Real.sqrt L) := by
       refine hwx.trans_le (ENNReal.ofReal_le_ofReal ?_)
       rw [div_le_div_iff₀ hsRn hsL]
       have h1 := mul_le_mul_of_nonneg_left hsqL (by positivity : (0 : ℝ) ≤ 2 * D)
       have h2 := mul_le_mul_of_nonneg_right hAB hsRn.le
-      nlinarith
+      linarith only [h1, h2]
     have h := hB3e w hcw hLn x hxw
-    have : QB * L ≤ QB * (A * Rn) := mul_le_mul_of_nonneg_left hLA hQB
-    nlinarith
+    have hQL : QB * L ≤ QB * (A * Rn) := mul_le_mul_of_nonneg_left hLA hQB
+    have hcoef : QB ≤ QB + 2 * Cup + 1 := by linarith only [hCup]
+    have hupper := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left hcoef hA0.le) hRn.le
+    linarith only [h, hQL, hupper]
 
 variable {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
   {B ε C1 C2 τmin θ κ C1s C2s Cs : ℝ} {Ctime Cgrad : ℝ≥0} {phi : ℝ → ℝ}
@@ -213,17 +224,24 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
   obtain ⟨Cbirth, hCbirth, hP1⟩ :=
     RetainedCoreHistory.exists_capWindow_embedding_standard_close.{u} Ctime
   obtain ⟨RP, -, m₀, -, ζ₁, δ₀, hζ₁, hδ₀, hP1'⟩ :=
-    hP1 Dcap D₂ η₃ hDcap0 (by linarith) hη₃
+    hP1 Dcap D₂ η₃ hDcap0 (by linarith only [hD₂def, hr0]) hη₃
   obtain ⟨a₀, -, hinit, hev⟩ := exists_capWindow_persistence_inputs_eventually
     (fun n => (hH n).1) hrec (fun n => (hG n).2) (fun n => (hslabs n).2.1)
     (fun n => ⟨(hbefore n).1, (hbefore n).2.2.1⟩) (fun n => (hq n).1) hpar hscale
+  have hQB0 : 0 ≤ QB := by linarith only [hQB]
+  have hABle : 2 * Dd * Real.sqrt A ≤ AB := by
+    rw [hABdef]
+    exact (lt_add_one _).le
+  have hrle : 2 * Dd * Lc * Real.sqrt (2 * A) < r := by
+    rw [hrdef]
+    exact lt_add_one _
   refine ⟨A * (QB + 2 * Cup + 1), Λ, zero_lt_one.trans_le hΛ, ?_⟩
   have hRbig : ∀ c : ℝ, ∀ᶠ n : ℕ in atTop, c ≤ (G n).flow.scalar (t n) (y n) := by
     intro c
     obtain ⟨N, hN⟩ := exists_nat_gt c
     filter_upwards [eventually_ge_atTop N] with n hn
     have hn' : (N : ℝ) ≤ n := by exact_mod_cast hn
-    linarith [(hq n).1, hbad n]
+    exact ((hN.trans_le hn').trans ((lt_add_one _).trans_le (hq n).1)).le.trans (hbad n).le
   filter_upwards [hev (max RP Rrad) (min ζ₁ ζB) δ₀ Cbirth m₀ (lt_min hζ₁ hζB) hδ₀ hCbirth,
     hRbig Λ, hRbig ((Λ / ε) ^ 2)] with n hP1s hΛR hΛε
   obtain ⟨hδn, hRn', hmn, hζn, hbirth, -⟩ := hP1s
@@ -235,12 +253,12 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
   have hCs0 : 0 ≤ Cs := by
     by_contra hneg
     push Not at hneg
-    have := (hq n).2.2
-    nlinarith
+    exact (not_lt_of_ge (hqs0.le.trans (hq n).2.2))
+      (mul_neg_of_neg_of_pos hneg hqcan0)
   have hΛε' : Λ ≤ ε * Real.sqrt Rn := by
     have h1 : Real.sqrt ((Λ / ε) ^ 2) ≤ Real.sqrt Rn := Real.sqrt_le_sqrt hΛε
     rw [Real.sqrt_sq (div_pos (zero_lt_one.trans_le hΛ) hε).le, div_le_iff₀ hε] at h1
-    linarith
+    simpa only [mul_comm] using h1
   have hgates : ∀ Rw τ : ℝ, Rn ≤ Rw → Λ ≤ Rn * τ →
       qs n ≤ Cs * Rw ∧ Λ ≤ Rw ∧ Λ ≤ Rw * τ ∧ Λ ≤ ε * Real.sqrt Rw := by
     intro Rw τ hRw hΛτ
@@ -248,7 +266,7 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
       by_contra hneg
       push Not at hneg
       have : Rn * τ < 0 := mul_neg_of_pos_of_neg hRn0 hneg
-      linarith [zero_lt_one.trans_le hΛ]
+      exact (not_lt_of_ge ((zero_lt_one.trans_le hΛ).le.trans hΛτ)) this
     refine ⟨(hq n).2.2.trans (mul_le_mul_of_nonneg_left (hRn.le.trans hRw) hCs0),
       hΛR.trans hRw, hΛτ.trans (mul_le_mul_of_nonneg_right hRw hτ0),
       hΛε'.trans (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hRw) hε.le)⟩
@@ -277,8 +295,8 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
     refine scalar_le_of_rebase_capWindow_dichotomy ((G n).flow.base.metric τ)
       (fun w => (H n).CapWindowPoint (records n) (Fin.last _) w τ Dcap (1 / 2))
       (Rn := Rn) (A := A) (D := Dd) (QB := QB) (AB := AB) (D₁ := Dcap) (D₂ := D₂) (r := r)
-      (η₃ := η₃) (Cup := Cup) (Lc := Lc) hRn0 hA hD (by linarith) hCup hLc (by linarith)
-      (by linarith) le_rfl ?_ ?_ hP3 z x hz hzx
+      (η₃ := η₃) (Cup := Cup) (Lc := Lc) hRn0 hA hD hQB0 hCup hLc hABle
+      hrle le_rfl ?_ ?_ hP3 z x hz hzx
     · intro w hnot hRw x' hx'
       obtain ⟨g1, g2, g3, g4⟩ := hgates _ τ hRw hΛτ
       exact hB3e (H n) (hH n).2.1 (G n) (hG n).2 (p₀ n) (δb n) (ρb n) (records n) (hrec n)
@@ -298,8 +316,8 @@ private theorem eventually_slab_scalar_le_at_normalized_distance
       (((H n).toHistory.event j).incoming.flow.base.metric τ)
       (fun w => (H n).CapWindowPoint (records n) j.castSucc w τ Dcap (1 / 2))
       (Rn := Rn) (A := A) (D := Dd) (QB := QB) (AB := AB) (D₁ := Dcap) (D₂ := D₂) (r := r)
-      (η₃ := η₃) (Cup := Cup) (Lc := Lc) hRn0 hA hD (by linarith) hCup hLc (by linarith)
-      (by linarith) le_rfl ?_ ?_ hP3 z x hz hzx
+      (η₃ := η₃) (Cup := Cup) (Lc := Lc) hRn0 hA hD hQB0 hCup hLc hABle
+      hrle le_rfl ?_ ?_ hP3 z x hz hzx
     · intro w hnot hRw x' hx'
       obtain ⟨g1, g2, g3, g4⟩ := hgates _ τ hRw hΛτ
       exact hB3e ((H n).prefixAt j.castSucc) rfl ((H n).toHistory.event j).incoming

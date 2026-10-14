@@ -177,6 +177,16 @@ theorem slimModelOf_bounds_BPS (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000
     (fun k₁ hk₁ k₂ hk₂ h₁ h₂ => hs01.2.2.2.1 k₁ hk₁ k₂ hk₂ h₁ h₂) u
   ⟨h.1, h.2.1⟩
 
+private theorem slimModelOf_eq_BPS :
+    S.slimModelOf_BPS a sgn c zsgn zc =
+      (letI := inducedMetricSpace S.completion.metric
+       letI := S.completion.complete
+       letI := S.family.instMetricN
+       letI := S.family.instChartedN
+       letI := S.family.instMetricC
+       sgpFullGraph_BAUGP S.family.toLocalPacketsOnB S.family.zero a sgn c zsgn zc) :=
+  rfl
+
 end BoundarySupply
 
 /-- **SGP04 (SG) on every boundary supply, in the frozen form** (consumer of `sgp04_row_BAUGP`): for
@@ -242,13 +252,8 @@ theorem slim_row_supply_BPS {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
     linarith only [hη]
   have h5 := h4.2.2 x hx' hη'
   have hfun := funext S.cgpProjMap_Q3_eq_BPS
-  refine ⟨?_, fun w => ?_⟩
-  · have hv := h5.1
-    rw [S.cgpProjMap_Q3_eq_BPS x] at hv
-    rw [S.slimEta_BIF_of_mem_BPS hi]
-    exact hv
-  · have hd := h5.2 w
-    simp only [hfun, ← S.slimEta_BIF_of_mem_BPS hi] at hd
-    exact hd
+  simp only [hfun, ← S.slimEta_BIF_of_mem_BPS hi,
+    ← S.slimModelOf_eq_BPS i sgn c zsgn zc] at h5
+  exact h5
 
 end DifferentialGeometry.Geometry.Collapse

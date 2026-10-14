@@ -198,8 +198,7 @@ private theorem galerkin_closure
   have hforce (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
       (scalarGalerkinPert (I := I) (M := M) S T t
         (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i = R i := by
-    simpa only [R, q, v, hv] using
-      galerkinPert_fin_of (I := I) (M := M) S T t
+    exact galerkinPert_fin_of (I := I) (M := M) S T t
         (hcore t (Set.Ico_subset_Icc_self ht)) (Fs N) (V N t) i
   have hcritR :
       2 * ∑ i ∈ Fs N,
@@ -212,14 +211,14 @@ private theorem galerkin_closure
           Cmid k * ∑ i ∈ Fs N,
             tensorSobolevWeight (I := I) (M := M) i (k : Real) *
               (v.coeff i) ^ 2 := by
-    simpa only [R, q] using hcrit'
+    exact hcrit'
   have hnf := galerkin_crit_nf (I := I) (M := M) q (Fs N)
     (V N t)
     (fun i =>
       (scalarGalerkinPert (I := I) (M := M) S T t
         (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i)
-    R k (Cmid k) hforce (by simpa only [v] using hcritR)
-  simpa only [galerkinEnergy, q] using hnf
+    R k (Cmid k) hforce hcritR
+  exact hnf
 
 open scoped Classical in
 private theorem galerkin_initial_energy_bound
@@ -322,7 +321,7 @@ theorem galerkin_bound_on
   intro u0 Fs
   let uInitial : TensorHs (I := I) (M := M) q 0 0 0 :=
     ccTensorToHs (I := I) (M := M) q 0 0 u0
-  choose V hV using fun N => hG.exists_solution uInitial (Fs N)
+  obtain ⟨V, hV⟩ := Classical.axiomOfChoice (fun N => hG.exists_solution uInitial (Fs N))
   let Fseq : Nat → Real → TensorEigenIdx (I := I) (M := M) q 0 0 → Real :=
     fun N t i =>
       (scalarGalerkinPert (I := I) (M := M) S T t
@@ -336,7 +335,7 @@ theorem galerkin_bound_on
         (-(TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i + Fseq N t i)
         (Set.Ici t) t := by
     intro N t ht i hi
-    simpa only [Fseq, scalarGalerkinRhs] using (hV N).deriv t ht i hi
+    exact (hV N).deriv t ht i hi
   have hinit : ∀ N i, i ∈ Fs N →
       V N 0 i =
         tensorL2Coeff (I := I) (M := M)
@@ -357,8 +356,7 @@ theorem galerkin_bound_on
             galerkinEnergy (I := I) (M := M) (Fs N) (V N) ((k : Real) + 1) t +
           Cmid k * galerkinEnergy (I := I) (M := M) (Fs N) (V N) (k : Real) t := by
     intro N k t ht
-    simpa only [Fseq, q] using
-      galerkin_closure (I := I) (M := M) S T Cmid hcrit hcore Fs V N k t ht
+    exact galerkin_closure (I := I) (M := M) S T Cmid hcrit hcore Fs V N k t ht
   have hinitEnergy : ∀ (N k : Nat),
       galerkinEnergy (I := I) (M := M) (Fs N) (V N) (k : Real) 0 ≤
         ‖ccTensorToHs (I := I) (M := M) q 0 (k : Real) u0‖ ^ 2 := by
@@ -377,7 +375,7 @@ theorem galerkin_bound_on
       simpa only [zero_add] using hinitEnergy N k)
   refine ⟨V, hcont, ?_, hinit, hsupp, ?_⟩
   · intro N t ht i hi
-    simpa only [Fseq] using hderiv N t ht i hi
+    exact hderiv N t ht i hi
   · simpa only [zero_add] using hbounds
 
 open scoped Classical in

@@ -227,20 +227,30 @@ theorem drvDTRX_of_HNR {P : OrientedThreeStage.{u}} {g : P.Metric}
     {records : GC.LongTime.Ch11.CutoffRecords_C11S F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} (h : DrvResE_DT_RX_HSX_HNR F q records ε C1 C2 Ctime T₀ Qt) :
     DrvResE_DT_RX_HSX F q records ε C1 C2 Ctime T₀ Qt := by
+  have max_self_mul_le {x y z : ℝ} (hx : max x x * y ≤ z) : x * y ≤ z := by
+    simpa only [max_self] using hx
   have h' := h (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1)) (fun n => (n : ℝ) + 1)
     (fun n => 1 / ((n : ℝ) + 1)) (fun n => n + 2) (fun n => by positivity) (fun n => by positivity)
     (fun _ => le_rfl) (fun _ => le_rfl) (fun _ => le_rfl) (fun _ => le_rfl)
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
-    hcurv, κU, phi, hκ, hphi, a₀K, hHI, hδ, hb, hbA, hrest⟩ :=
+  obtain ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, hpayload⟩ :=
     h' A hA ind Tno pTo r hr hk h2r hsmo hvolo aSeed haT hclock h1 hsm hlate
       seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
       hball hdistσ hev hlt
-  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, r₀, w, hr0, hw, hvol, Phi, hPhi,
-    hcurv, κU, phi, hκ, hphi, a₀K, hHI, hδ, fun n i hi b => ?_,
-    Filter.Eventually.of_forall fun n i hi b => hbA n i hi b, hrest⟩
-  simpa only [max_self] using hb n i hi b
+  refine ⟨qK, T₀K, recK, hsep, hT₀K, hcanK, hacc, hrad, hord, hJ, ?_⟩
+  refine Exists.imp (fun r₀ => Exists.imp (fun w => ?_)) hpayload
+  refine And.imp_right (And.imp_right (And.imp_right ?_))
+  refine Exists.imp (fun Phi => ?_)
+  refine And.imp_right (And.imp_right ?_)
+  refine Exists.imp (fun κU => Exists.imp (fun phi => ?_))
+  refine And.imp_right (And.imp_right ?_)
+  refine Exists.imp (fun a₀K => ?_)
+  refine And.imp_right (And.imp_right ?_)
+  rintro ⟨hb, hbA, hrest⟩
+  refine ⟨?_, Filter.Eventually.of_forall hbA, hrest⟩
+  intro n i hi b
+  exact max_self_mul_le (hb n i hi b)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

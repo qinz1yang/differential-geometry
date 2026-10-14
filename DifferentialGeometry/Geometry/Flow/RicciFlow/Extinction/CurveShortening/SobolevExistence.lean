@@ -76,8 +76,9 @@ private theorem ambient_sobolev_solution_exists_with_reparametrization [I.Bounda
   obtain ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, hsmooth⟩ :=
     ambient_sobolev_solution_exists_with_smooth_chart c₀ g ht he hr hEU hleft β hG
   refine ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, ?_⟩
-  exact ambient_retraction_exists_reparametrization_of_contDiffOn
-    c₀ g ht he hr hEU hleft β hG hg hT hTρ hρC u gforce hfacts hlift hsmooth
+  with_reducible
+    exact ambient_retraction_exists_reparametrization_of_contDiffOn
+      c₀ g ht he hr hEU hleft β hG hg hT hTρ hρC u gforce hfacts hlift hsmooth
 
 include ht he hr hEU hleft β hG in
 private theorem exists_solution_of_smooth_retraction [I.Boundaryless]
@@ -177,7 +178,7 @@ theorem curveShorteningParabolicGaugeLocalExistence_of_compact
   intro x t ht
   have hpar := parabolic_gauge_velocity (I := I) B.family.metric c
     hc.smooth hc.immersed x t ht
-  rw [hc.equation x t ht, hpar.2, add_sub_cancel_right]
+  exact (hc.equation x t ht).trans (eq_sub_iff_add_eq.mpr hpar.2.symm)
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
 end

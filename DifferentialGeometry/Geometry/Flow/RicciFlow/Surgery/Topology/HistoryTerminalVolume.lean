@@ -32,6 +32,15 @@ private theorem stage_norm_transport {H : ObservedHistory.{u}}
   subst k
   rfl
 
+private theorem rm_bound_of_metric_point_eq
+    {P : OrientedThreeStage.{u}} {g h : P.Metric} {x y : P.Carrier} {r : ℝ}
+    (hgh : g = h) (hxy : x = y)
+    (hb : r ^ 4 * normSq0S h y 4 (metricRm04At h y) ≤ 1) :
+    r ^ 4 * normSq0S g x 4 (metricRm04At g x) ≤ 1 := by
+  subst h
+  subst y
+  exact hb
+
 private theorem test_of_stage_index
     (A : ObservedHistory.{u}) (t : Icc (0 : ℝ) A.horizon)
     (last : Fin (A.eventCount + 1)) (hlast : A.activeStage t = last)
@@ -111,8 +120,7 @@ theorem RetainedCoreHistory.isParabolicallyRmControlledBall_extendHorizon_of_inc
     (Fin.le_last first)
   intro x hx
   change x ∈ riemannianBallOf (A.toHistory.stageMetric (Fin.last H.eventCount) t) p r at hx
-  rw [hmetric] at hx
-  obtain ⟨z,hz,rfl⟩ := hball hx
+  obtain ⟨z,hz,rfl⟩ := hball (hmetric t ▸ hx)
   let B₀ : BackwardPointTrace H.toHistory first (Fin.last H.eventCount) (Fin.le_last first)
       (H.toHistory.backwardSurvivorIncomingFootprintMap first (Fin.last H.eventCount)
         (Fin.le_last first) G K z).val := Classical.choice z.val.val.property
@@ -130,30 +138,15 @@ theorem RetainedCoreHistory.isParabolicallyRmControlledBall_extendHorizon_of_inc
     · have hvlast : H.time (Fin.last H.eventCount) ≤ (v : ℝ) := by
         rw [← he]
         exact A.toHistory.activeStage_time_le v
-      rw [hlast v ⟨hvlast,hvs.le⟩,
-        ObservedHistory.rmNormSq_incomingFootprint_last H.toHistory first (Fin.last H.eventCount)
+      have hb := hlast v ⟨hvlast,hvs.le⟩ ▸ hb
+      rw [ObservedHistory.rmNormSq_incomingFootprint_last H.toHistory first (Fin.last H.eventCount)
           (Fin.le_last first) G L K,
         L.extendedMetric_before hvs,Perelman.CanonicalNeighborhood.rmNormSq_restrictOpen] at hb
-      calc
-        r ^ 4 * normSq0S (A.toHistory.stageMetric (A.toHistory.activeStage v) v)
-            (B.point (A.toHistory.activeStage v) hfv ((A.toHistory.activeStage_mono hvt).trans hactive.le)) 4
-            (metricRm04At (A.toHistory.stageMetric (A.toHistory.activeStage v) v)
-              (B.point (A.toHistory.activeStage v) hfv ((A.toHistory.activeStage_mono hvt).trans hactive.le))) =
-          r ^ 4 * normSq0S (A.toHistory.stageMetric (Fin.last H.eventCount) v)
-            (B.point (Fin.last H.eventCount) (Fin.le_last first) le_rfl) 4
-            (metricRm04At (A.toHistory.stageMetric (Fin.last H.eventCount) v)
-              (B.point (Fin.last H.eventCount) (Fin.le_last first) le_rfl)) := by
-                rw [stage_norm_transport B he hfv hvl (Fin.le_last first) le_rfl
-                  (fun j => A.toHistory.stageMetric j v)]
-        _ = r ^ 4 * normSq0S (G.flow.base.metric v)
-            ((H.toHistory.backwardSurvivorIncomingFootprintMap first (Fin.last H.eventCount)
-              (Fin.le_last first) G K z).val) 4
-            (metricRm04At (G.flow.base.metric v)
-              ((H.toHistory.backwardSurvivorIncomingFootprintMap first (Fin.last H.eventCount)
-                (Fin.le_last first) G K z).val)) := by
-              rw [B.endpoint_eq, hmetric]
-              rfl
-        _ ≤ 1 := hb
+      refine (congrArg (fun q : ℝ => r ^ 4 * q)
+        (stage_norm_transport B he hfv hvl (Fin.le_last first) le_rfl
+          (fun j => A.toHistory.stageMetric j v))).le.trans ?_
+      exact rm_bound_of_metric_point_eq (P := H.stage (Fin.last H.eventCount))
+        (hmetric v) B.endpoint_eq hb
     · have hlt : (A.toHistory.activeStage v).val < H.eventCount := by
         have hh := (A.toHistory.activeStage v).isLt
         have hn : (A.toHistory.activeStage v).val ≠ H.eventCount := fun h => he (Fin.ext h)
@@ -166,17 +159,14 @@ theorem RetainedCoreHistory.isParabolicallyRmControlledBall_extendHorizon_of_inc
       rw [ObservedHistory.rmNormSq_incomingFootprint_slab_before H.toHistory first (Fin.last H.eventCount)
         (Fin.le_last first) G K gflow j hfj (Fin.le_last _) v hvj.2
           (hslabs j hfj v ⟨hvj.1,hvj.2.le⟩) z B₀] at hb
-      rw [stage_norm_transport B hj.symm hfv hvl hfj (by simpa only [hj] using hvl) (fun k => A.toHistory.stageMetric k v)]
+      refine (congrArg (fun q : ℝ => r ^ 4 * q)
+        (stage_norm_transport B hj.symm hfv hvl hfj
+          (by simpa only [hj] using hvl) (fun k => A.toHistory.stageMetric k v))).le.trans ?_
       have hmetricj : A.toHistory.stageMetric j.castSucc v =
           H.toHistory.stageMetric j.castSucc v := by
         exact (ObservedHistory.stageMetric_castSucc_apply (H := A.toHistory) j v).trans
           (ObservedHistory.stageMetric_castSucc_apply (H := H.toHistory) j v).symm
-      rw [hmetricj]
-      change r ^ 4 * normSq0S (H.toHistory.stageMetric j.castSucc v)
-        (B₀.point j.castSucc hfj (Fin.le_last _)) 4
-        (metricRm04At (H.toHistory.stageMetric j.castSucc v)
-          (B₀.point j.castSucc hfj (Fin.le_last _))) ≤ 1
-      exact hb
+      exact rm_bound_of_metric_point_eq (P := H.stage j.castSucc) hmetricj rfl hb
   · intro j hj hjl y
     let jH : Fin H.eventCount := ⟨j.val, j.isLt⟩
     have hjcast : jH.castSucc = j.castSucc := by
@@ -187,9 +177,9 @@ theorem RetainedCoreHistory.isParabolicallyRmControlledBall_extendHorizon_of_inc
     have hcross := (A.toHistory.crossed_event_iff_mem_Ioc a time j).mp
       ⟨hj, by simpa only [hactive] using hjl⟩
     have hb := hbound (H.time jH.succ) ⟨hcross.1.le, hcross.2⟩ z hz
-    rw [hslabs jH hfjH (H.time jH.succ)
-        ⟨(H.time_strictMono jH.castSucc_lt_succ).le, le_rfl⟩,
-      ObservedHistory.rmNormSq_incomingFootprint_slab H.toHistory first (Fin.last H.eventCount)
+    have hb := hslabs jH hfjH (H.time jH.succ)
+      ⟨(H.time_strictMono jH.castSucc_lt_succ).le, le_rfl⟩ ▸ hb
+    rw [ObservedHistory.rmNormSq_incomingFootprint_slab H.toHistory first (Fin.last H.eventCount)
         (Fin.le_last first) G K,
       (H.toHistory.event jH).terminal.extendedMetric_terminal] at hb
     have hy : H.toHistory.backwardSurvivorTerminalMap first (Fin.last H.eventCount)
@@ -197,10 +187,9 @@ theorem RetainedCoreHistory.isParabolicallyRmControlledBall_extendHorizon_of_inc
       apply Subtype.ext
       exact H.toHistory.backwardSurvivorMap_eq_point first (Fin.last H.eventCount)
         (Fin.le_last first) jH.castSucc hfjH (Fin.le_last _) z.val.val B₀
-    rw [hy] at hb
     change r ^ 4 * normSq0S (H.coreEvent jH).toMetricCutCapEvent.terminal.metric y 4
       (metricRm04At (H.coreEvent jH).toMetricCutCapEvent.terminal.metric y) ≤ 1
-    exact hb
+    exact hy ▸ hb
 
 open private OrientedThreeStage.IncomingSlab.TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalVolume

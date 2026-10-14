@@ -719,6 +719,81 @@ private lemma sum_rect_le_sum_triangle (a : ℕ → ℝ) (ha : ∀ j, 0 ≤ a j)
         intro j _ _
         exact Finset.sum_nonneg fun j₂ _ => mul_nonneg (ha j) (ha j₂)
 
+private lemma sum_range_le_const_mul (a b : ℕ → ℝ) (c : ℝ)
+    (ha : ∀ j, 0 ≤ a j) (hc : 0 ≤ c) (hb : ∀ j, b j ≤ c * a j)
+    {m n : ℕ} (hmn : m ≤ n) :
+    ∑ j ∈ Finset.range m, b j ≤ c * ∑ j ∈ Finset.range n, a j := by
+  calc
+    ∑ j ∈ Finset.range m, b j ≤ ∑ j ∈ Finset.range m, c * a j :=
+      Finset.sum_le_sum fun j _ => hb j
+    _ = c * ∑ j ∈ Finset.range m, a j := by rw [Finset.mul_sum]
+    _ ≤ c * ∑ j ∈ Finset.range n, a j :=
+      mul_le_mul_of_nonneg_left (sum_range_mono_of_nonneg a ha hmn) hc
+
+private lemma sum_range_le_weighted_prefix (a b C : ℕ → ℝ)
+    (ha : ∀ j, 0 ≤ a j) (hC : ∀ j, 0 ≤ C j)
+    (hb : ∀ j, b j ≤ C j * ∑ v ∈ Finset.range (j + 1), a v)
+    {m n : ℕ} (hmn : m ≤ n) :
+    ∑ j ∈ Finset.range m, b j ≤
+      (∑ j ∈ Finset.range n, C j) * ∑ v ∈ Finset.range n, a v := by
+  calc
+    ∑ j ∈ Finset.range m, b j ≤
+        ∑ j ∈ Finset.range m, C j * ∑ v ∈ Finset.range n, a v := by
+      refine Finset.sum_le_sum fun j hj => le_trans (hb j) ?_
+      refine mul_le_mul_of_nonneg_left (sum_range_mono_of_nonneg a ha ?_) (hC j)
+      have hj' := Finset.mem_range.mp hj
+      omega
+    _ = (∑ j ∈ Finset.range m, C j) * ∑ v ∈ Finset.range n, a v :=
+      by rw [Finset.sum_mul]
+    _ ≤ (∑ j ∈ Finset.range n, C j) * ∑ v ∈ Finset.range n, a v :=
+      mul_le_mul_of_nonneg_right (sum_range_mono_of_nonneg C hC hmn)
+        (Finset.sum_nonneg fun v _ => ha v)
+
+private lemma sum_diagonal_mul_le_bound (d b D : ℕ → ℝ) (B : ℝ) (n : ℕ)
+    (hD : ∀ u, d u ≤ D u) (hDnn : ∀ u, 0 ≤ D u)
+    (hbnn : ∀ w, 0 ≤ b w)
+    (hB : ∀ m, m ≤ n + 1 → ∑ w ∈ Finset.range m, b w ≤ B) :
+    ∑ u ∈ Finset.range (n + 1), d u * ∑ w ∈ Finset.range (n + 1 - u), b w ≤
+      (∑ u ∈ Finset.range (n + 1), D u) * B := by
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum fun u _ => ?_
+  exact mul_le_mul (hD u) (hB _ (Nat.sub_le _ _))
+    (Finset.sum_nonneg fun w _ => hbnn w) (hDnn u)
+
+private lemma sum_diagonal_prefix_products_le_triangle (a C D : ℕ → ℝ)
+    (ha : ∀ j, 0 ≤ a j) (hC : ∀ j, 0 ≤ C j) (hD : ∀ j, 0 ≤ D j) (i : ℕ) :
+    (∑ k ∈ Finset.range (i + 1), (C k * ∑ w ∈ Finset.range (k + 1), a w) *
+      ∑ l ∈ Finset.range (i + 1 - k), D l * ∑ w ∈ Finset.range (l + 1), a w) ≤
+    (∑ k ∈ Finset.range (i + 1), C k * ∑ l ∈ Finset.range (i + 1 - k), D l) *
+      ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂ := by
+  rw [Finset.sum_mul]
+  refine Finset.sum_le_sum fun k hk => ?_
+  calc
+    (C k * ∑ w ∈ Finset.range (k + 1), a w) *
+        ∑ l ∈ Finset.range (i + 1 - k), D l * ∑ w ∈ Finset.range (l + 1), a w =
+      ∑ l ∈ Finset.range (i + 1 - k),
+        (C k * ∑ w ∈ Finset.range (k + 1), a w) *
+          (D l * ∑ w ∈ Finset.range (l + 1), a w) := by rw [Finset.mul_sum]
+    _ ≤ ∑ l ∈ Finset.range (i + 1 - k), (C k * D l) *
+        ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂ := by
+      refine Finset.sum_le_sum fun l hl => ?_
+      have hkl : k + l ≤ i := by
+        have hk' := Finset.mem_range.mp hk
+        have hl' := Finset.mem_range.mp hl
+        omega
+      calc
+        (C k * ∑ w ∈ Finset.range (k + 1), a w) *
+            (D l * ∑ w ∈ Finset.range (l + 1), a w) =
+          (C k * D l) * ((∑ w ∈ Finset.range (k + 1), a w) *
+            ∑ w ∈ Finset.range (l + 1), a w) := by ring
+        _ ≤ (C k * D l) *
+            ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂ :=
+          mul_le_mul_of_nonneg_left (sum_rect_le_sum_triangle a ha hkl)
+            (mul_nonneg (hC k) (hD l))
+    _ = (C k * ∑ l ∈ Finset.range (i + 1 - k), D l) *
+        ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂ := by
+      rw [← Finset.sum_mul, ← Finset.mul_sum]
+
 end helpers
 
 theorem gInvDiffQuadResidualField_jet_norm_sq_le_connectionDifferenceSection
@@ -738,32 +813,32 @@ theorem gInvDiffQuadResidualField_jet_norm_sq_le_connectionDifferenceSection
   classical
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
+  have hKd2_exists := fun u : ℕ =>
+    exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (2 + u)
+      (iteratedCovGrad (I := I) g₀ 4 2 u (cometricDoubleTraceField (I := I) g₀ 2))
   set Kd2 : ℕ → ℝ := fun u =>
-    (exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (2 + u)
-      (iteratedCovGrad (I := I) g₀ 4 2 u (cometricDoubleTraceField (I := I) g₀ 2))).choose
+    (hKd2_exists u).choose
     with hKd2_def
   have hKd2_nn : ∀ u, 0 ≤ Kd2 u := fun u =>
-    (exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (2 + u)
-      (iteratedCovGrad (I := I) g₀ 4 2 u (cometricDoubleTraceField (I := I) g₀ 2))).choose_spec.1
+    (hKd2_exists u).choose_spec.1
   have hKd2_bound : ∀ u (b : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + u) b
           ((iteratedCovGrad (I := I) g₀ 4 2 u
             (cometricDoubleTraceField (I := I) g₀ 2)).toSection b) ≤ Kd2 u := fun u =>
-    (exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 4 (2 + u)
-      (iteratedCovGrad (I := I) g₀ 4 2 u (cometricDoubleTraceField (I := I) g₀ 2))).choose_spec.2
+    (hKd2_exists u).choose_spec.2
+  have hKd1_exists := fun u : ℕ =>
+    exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (1 + u)
+      (iteratedCovGrad (I := I) g₀ 3 1 u (cometricDoubleTraceField (I := I) g₀ 1))
   set Kd1 : ℕ → ℝ := fun u =>
-    (exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (1 + u)
-      (iteratedCovGrad (I := I) g₀ 3 1 u (cometricDoubleTraceField (I := I) g₀ 1))).choose
+    (hKd1_exists u).choose
     with hKd1_def
   have hKd1_nn : ∀ u, 0 ≤ Kd1 u := fun u =>
-    (exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (1 + u)
-      (iteratedCovGrad (I := I) g₀ 3 1 u (cometricDoubleTraceField (I := I) g₀ 1))).choose_spec.1
+    (hKd1_exists u).choose_spec.1
   have hKd1_bound : ∀ u (b : M),
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + u) b
           ((iteratedCovGrad (I := I) g₀ 3 1 u
             (cometricDoubleTraceField (I := I) g₀ 1)).toSection b) ≤ Kd1 u := fun u =>
-    (exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ 3 (1 + u)
-      (iteratedCovGrad (I := I) g₀ 3 1 u (cometricDoubleTraceField (I := I) g₀ 1))).choose_spec.2
+    (hKd1_exists u).choose_spec.2
   set C1 : ℕ → ℝ := fun k =>
     diagonalGridGrowthFactor (E := E) k * ((∑ u ∈ Finset.range (k + 1), Kd2 u) * fr) with hC1_def
   have hG_nn : ∀ j, 0 ≤ diagonalGridGrowthFactor (E := E) j := fun j => by
@@ -785,322 +860,135 @@ theorem gInvDiffQuadResidualField_jet_norm_sq_le_connectionDifferenceSection
     fun i => mul_nonneg (hG_nn i) (Finset.sum_nonneg fun k _ =>
       mul_nonneg (hC1_nn k) (Finset.sum_nonneg fun l _ => hC2_nn l)), ?_⟩
   intro g₁ i x
-  have ha_nn : ∀ j : ℕ, 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
-      ((iteratedCovGrad (I := I) g₀ 1 2 j (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) :=
-    fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (2 + j) x _
-  have hT_nn : ∀ k : ℕ, 0 ≤ ∑ w ∈ Finset.range (k + 1),
-      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-        ((iteratedCovGrad (I := I) g₀ 1 2 w (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) :=
+  let a : ℕ → ℝ := fun j =>
+    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
+      ((iteratedCovGrad (I := I) g₀ 1 2 j
+        (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
+  let sel : ℕ → ℝ := fun j =>
+    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (4 + j) x
+      ((iteratedCovGrad (I := I) g₀ 1 4 j
+        (slotExtend (I := I) (M := M) g₀ 0 3
+          (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))).toSection x)
+  let term : ℕ → ℝ := fun j =>
+    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
+      ((iteratedCovGrad (I := I) g₀ 1 2 j
+        (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁)).toSection x)
+  let core : ℕ → ℝ := fun j =>
+    riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + j) x
+      ((iteratedCovGrad (I := I) g₀ 2 3 j
+        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
+          (slotExtend (I := I) (M := M) g₀ 1 2
+            (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁))
+          (Equiv.swap (0 : Fin 2) 1))).toSection x)
+  let weight : ℕ → ℝ := fun j =>
+    riemannianFiberNormSq (I := I) (M := M) g₀ 2 (1 + j) x
+      ((iteratedCovGrad (I := I) g₀ 2 1 j
+        (gInvQuadDecompositionWeight (I := I) (M := M) g₀ g₁)).toSection x)
+  let d₂ : ℕ → ℝ := fun j =>
+    riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + j) x
+      ((iteratedCovGrad (I := I) g₀ 4 2 j
+        (cometricDoubleTraceField (I := I) g₀ 2)).toSection x)
+  let d₁ : ℕ → ℝ := fun j =>
+    riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + j) x
+      ((iteratedCovGrad (I := I) g₀ 3 1 j
+        (cometricDoubleTraceField (I := I) g₀ 1)).toSection x)
+  have ha_nn : ∀ j, 0 ≤ a j := fun j =>
+    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (2 + j) x _
+  have hsel_nn : ∀ j, 0 ≤ sel j := fun j =>
+    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (4 + j) x _
+  have hcore_nn : ∀ j, 0 ≤ core j := fun j =>
+    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (3 + j) x _
+  have hweight_nn : ∀ j, 0 ≤ weight j := fun j =>
+    riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (1 + j) x _
+  have hT_nn : ∀ k, 0 ≤ ∑ w ∈ Finset.range (k + 1), a w :=
     fun k => Finset.sum_nonneg fun w _ => ha_nn w
-  have hSEL : ∀ w : ℕ,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (4 + w) x
-          ((iteratedCovGrad (I := I) g₀ 1 4 w
-            (slotExtend (I := I) (M := M) g₀ 0 3
-              (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))).toSection x) ≤
-        fr * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 w
-            (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
+  have hSEL : ∀ w, sel w ≤ fr * a w := by
     intro w
     have h := riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) w x
-    rw [riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceLowered_eq_connectionDifferenceSection (I := I) (M := M) g₀ g₁ w x] at h
+    rw [riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceLowered_eq_connectionDifferenceSection
+      (I := I) (M := M) g₀ g₁ w x] at h
     exact h
-  have hTerm : ∀ k : ℕ,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + k) x
-          ((iteratedCovGrad (I := I) g₀ 1 2 k
-            (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁)).toSection x) ≤
-        C1 k * ∑ w ∈ Finset.range (k + 1),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-            ((iteratedCovGrad (I := I) g₀ 1 2 w
-              (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
+  have hTerm : ∀ k, term k ≤ C1 k * ∑ w ∈ Finset.range (k + 1), a w := by
     intro k
-    refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
-      (I := I)
-      (M := M) g₀ k 1 4 2 (cometricDoubleTraceField (I := I) g₀ 2)
-      (slotExtend (I := I) (M := M) g₀ 0 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) x) ?_
-    calc diagonalGridGrowthFactor (E := E) k *
-          ∑ u ∈ Finset.range (k + 1),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + u) x
-                ((iteratedCovGrad (I := I) g₀ 4 2 u
-                  (cometricDoubleTraceField (I := I) g₀ 2)).toSection x) *
-              ∑ w ∈ Finset.range (k + 1 - u),
-                riemannianFiberNormSq (I := I) (M := M) g₀ 1 (4 + w) x
-                  ((iteratedCovGrad (I := I) g₀ 1 4 w
-                    (slotExtend (I := I) (M := M) g₀ 0 3
-                      (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))).toSection x)
-        ≤ diagonalGridGrowthFactor (E := E) k *
-            ∑ u ∈ Finset.range (k + 1), Kd2 u *
-              (fr * ∑ w ∈ Finset.range (k + 1),
-                riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                  ((iteratedCovGrad (I := I) g₀ 1 2 w
-                    (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) := by
-          refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun u _ => ?_) (hG_nn k)
-          refine mul_le_mul (hKd2_bound u x) ?_
-            (Finset.sum_nonneg fun w _ =>
-              riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 (4 + w) x _)
-            (hKd2_nn u)
-          calc ∑ w ∈ Finset.range (k + 1 - u),
-              riemannianFiberNormSq (I := I) (M := M) g₀ 1 (4 + w) x
-                ((iteratedCovGrad (I := I) g₀ 1 4 w
-                  (slotExtend (I := I) (M := M) g₀ 0 3
-                    (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁))).toSection x)
-              ≤ ∑ w ∈ Finset.range (k + 1 - u),
-                  fr * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                    ((iteratedCovGrad (I := I) g₀ 1 2 w
-                      (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) :=
-                Finset.sum_le_sum fun w _ => hSEL w
-            _ = fr * ∑ w ∈ Finset.range (k + 1 - u),
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                    ((iteratedCovGrad (I := I) g₀ 1 2 w
-                      (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-                rw [Finset.mul_sum]
-            _ ≤ fr * ∑ w ∈ Finset.range (k + 1),
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                    ((iteratedCovGrad (I := I) g₀ 1 2 w
-                      (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) :=
-                mul_le_mul_of_nonneg_left
-                  (sum_range_mono_of_nonneg _ ha_nn (by omega)) hfr_nn
-      _ = C1 k * ∑ w ∈ Finset.range (k + 1),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-              ((iteratedCovGrad (I := I) g₀ 1 2 w
-                (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-          rw [← Finset.sum_mul, hC1_def]
-          beta_reduce
-          ring
-  have hcore : ∀ w : ℕ,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + w) x
-          ((iteratedCovGrad (I := I) g₀ 2 3 w
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
-              (slotExtend (I := I) (M := M) g₀ 1 2
-                (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁))
-              (Equiv.swap (0 : Fin 2) 1))).toSection x) ≤
-        (fr * C1 w) * ∑ u ∈ Finset.range (w + 1),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + u) x
-            ((iteratedCovGrad (I := I) g₀ 1 2 u
-              (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
+    have hcomp : term k ≤ diagonalGridGrowthFactor (E := E) k *
+        ∑ u ∈ Finset.range (k + 1), d₂ u * ∑ w ∈ Finset.range (k + 1 - u), sel w :=
+      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (I := I) (M := M) g₀ k 1 4 2 (cometricDoubleTraceField (I := I) g₀ 2)
+        (slotExtend (I := I) (M := M) g₀ 0 3
+          (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) x
+    have hsum := sum_diagonal_mul_le_bound d₂ sel Kd2
+      (fr * ∑ w ∈ Finset.range (k + 1), a w) k
+      (fun u => hKd2_bound u x) hKd2_nn hsel_nn
+      (fun m hm => sum_range_le_const_mul a sel fr ha_nn hfr_nn hSEL hm)
+    calc
+      term k ≤ diagonalGridGrowthFactor (E := E) k *
+          ∑ u ∈ Finset.range (k + 1), d₂ u * ∑ w ∈ Finset.range (k + 1 - u), sel w := hcomp
+      _ ≤ diagonalGridGrowthFactor (E := E) k *
+          ((∑ u ∈ Finset.range (k + 1), Kd2 u) *
+            (fr * ∑ w ∈ Finset.range (k + 1), a w)) :=
+        mul_le_mul_of_nonneg_left hsum (hG_nn k)
+      _ = C1 k * ∑ w ∈ Finset.range (k + 1), a w := by
+        simp only [hC1_def, mul_assoc]
+  have hcore : ∀ w, core w ≤ (fr * C1 w) * ∑ u ∈ Finset.range (w + 1), a u := by
     intro w
-    rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 2 3
+    dsimp only [core]
+    rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
+      (I := I) (M := M) g₀ 2 3
       (slotExtend (I := I) (M := M) g₀ 1 2
         (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁))
       (Equiv.swap (0 : Fin 2) 1) w x]
-    refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 1 2
-      (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁) w x) ?_
+    refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotExtend_le
+      (I := I) (M := M) g₀ 1 2 (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁) w x) ?_
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left (hTerm w) hfr_nn
-  have hW : ∀ l : ℕ,
-      riemannianFiberNormSq (I := I) (M := M) g₀ 2 (1 + l) x
-          ((iteratedCovGrad (I := I) g₀ 2 1 l
-            (gInvQuadDecompositionWeight (I := I) (M := M) g₀ g₁)).toSection x) ≤
-        C2 l * ∑ w ∈ Finset.range (l + 1),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-            ((iteratedCovGrad (I := I) g₀ 1 2 w
-              (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
+  have hW : ∀ l, weight l ≤ C2 l * ∑ w ∈ Finset.range (l + 1), a w := by
     intro l
-    refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
-      (I := I)
-      (M := M) g₀ l 2 3 1 (cometricDoubleTraceField (I := I) g₀ 1)
-      (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
-        (slotExtend (I := I) (M := M) g₀ 1 2
-          (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁))
-        (Equiv.swap (0 : Fin 2) 1)) x) ?_
-    calc diagonalGridGrowthFactor (E := E) l *
-          ∑ u ∈ Finset.range (l + 1),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + u) x
-                ((iteratedCovGrad (I := I) g₀ 3 1 u
-                  (cometricDoubleTraceField (I := I) g₀ 1)).toSection x) *
-              ∑ w ∈ Finset.range (l + 1 - u),
-                riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + w) x
-                  ((iteratedCovGrad (I := I) g₀ 2 3 w
-                    (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
-                      (slotExtend (I := I) (M := M) g₀ 1 2
-                        (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁))
-                      (Equiv.swap (0 : Fin 2) 1))).toSection x)
-        ≤ diagonalGridGrowthFactor (E := E) l *
-            ∑ u ∈ Finset.range (l + 1), Kd1 u *
-              ((fr * ∑ w ∈ Finset.range (l + 1), C1 w) *
-                ∑ w ∈ Finset.range (l + 1),
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                    ((iteratedCovGrad (I := I) g₀ 1 2 w
-                      (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) := by
-          refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun u _ => ?_) (hG_nn l)
-          refine mul_le_mul (hKd1_bound u x) ?_
-            (Finset.sum_nonneg fun w _ =>
-              riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (3 + w) x _)
-            (hKd1_nn u)
-          calc ∑ w ∈ Finset.range (l + 1 - u),
-              riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + w) x
-                ((iteratedCovGrad (I := I) g₀ 2 3 w
-                  (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
-                    (slotExtend (I := I) (M := M) g₀ 1 2
-                      (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁))
-                    (Equiv.swap (0 : Fin 2) 1))).toSection x)
-              ≤ ∑ w ∈ Finset.range (l + 1 - u),
-                  (fr * C1 w) * ∑ v ∈ Finset.range (l + 1),
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + v) x
-                      ((iteratedCovGrad (I := I) g₀ 1 2 v
-                        (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-                refine Finset.sum_le_sum fun w hw => ?_
-                refine le_trans (hcore w) ?_
-                refine mul_le_mul_of_nonneg_left ?_
-                  (mul_nonneg hfr_nn (hC1_nn w))
-                refine sum_range_mono_of_nonneg _ ha_nn ?_
-                simp only [Finset.mem_range] at hw
-                omega
-            _ = (∑ w ∈ Finset.range (l + 1 - u), fr * C1 w) *
-                  ∑ v ∈ Finset.range (l + 1),
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + v) x
-                      ((iteratedCovGrad (I := I) g₀ 1 2 v
-                        (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-                rw [Finset.sum_mul]
-            _ ≤ (∑ w ∈ Finset.range (l + 1), fr * C1 w) *
-                  ∑ v ∈ Finset.range (l + 1),
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + v) x
-                      ((iteratedCovGrad (I := I) g₀ 1 2 v
-                        (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-                refine mul_le_mul_of_nonneg_right ?_ (hT_nn l)
-                refine sum_range_mono_of_nonneg _
-                  (fun w => mul_nonneg hfr_nn (hC1_nn w)) (by omega)
-            _ = (fr * ∑ w ∈ Finset.range (l + 1), C1 w) *
-                  ∑ v ∈ Finset.range (l + 1),
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + v) x
-                      ((iteratedCovGrad (I := I) g₀ 1 2 v
-                        (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-                rw [← Finset.mul_sum]
-      _ = C2 l * ∑ w ∈ Finset.range (l + 1),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-              ((iteratedCovGrad (I := I) g₀ 1 2 w
-                (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-          rw [← Finset.sum_mul, hC2_def]
-          beta_reduce
-          ring
+    have hcomp : weight l ≤ diagonalGridGrowthFactor (E := E) l *
+        ∑ u ∈ Finset.range (l + 1), d₁ u * ∑ w ∈ Finset.range (l + 1 - u), core w :=
+      riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+        (I := I) (M := M) g₀ l 2 3 1 (cometricDoubleTraceField (I := I) g₀ 1)
+        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 3
+          (slotExtend (I := I) (M := M) g₀ 1 2
+            (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁))
+          (Equiv.swap (0 : Fin 2) 1)) x
+    have hprefix : ∀ m, m ≤ l + 1 → ∑ w ∈ Finset.range m, core w ≤
+        (fr * ∑ w ∈ Finset.range (l + 1), C1 w) *
+          ∑ w ∈ Finset.range (l + 1), a w := by
+      intro m hm
+      have h := sum_range_le_weighted_prefix a core (fun w => fr * C1 w)
+        ha_nn (fun w => mul_nonneg hfr_nn (hC1_nn w)) hcore hm
+      rwa [← Finset.mul_sum] at h
+    have hsum := sum_diagonal_mul_le_bound d₁ core Kd1
+      ((fr * ∑ w ∈ Finset.range (l + 1), C1 w) *
+        ∑ w ∈ Finset.range (l + 1), a w) l
+      (fun u => hKd1_bound u x) hKd1_nn hcore_nn hprefix
+    calc
+      weight l ≤ diagonalGridGrowthFactor (E := E) l *
+          ∑ u ∈ Finset.range (l + 1), d₁ u * ∑ w ∈ Finset.range (l + 1 - u), core w := hcomp
+      _ ≤ diagonalGridGrowthFactor (E := E) l *
+          ((∑ u ∈ Finset.range (l + 1), Kd1 u) *
+            ((fr * ∑ w ∈ Finset.range (l + 1), C1 w) *
+              ∑ w ∈ Finset.range (l + 1), a w)) :=
+        mul_le_mul_of_nonneg_left hsum (hG_nn l)
+      _ = C2 l * ∑ w ∈ Finset.range (l + 1), a w := by
+        simp only [hC2_def, mul_assoc]
   rw [gInvDiffQuadResidualField_eq_decomposition (I := I) (M := M) g₀ g₁]
-  refine le_trans
-    (riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
-    (I := I)
-    (M := M) g₀ i 2 1 2 (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁)
-    (gInvQuadDecompositionWeight (I := I) (M := M) g₀ g₁) x) ?_
-  calc diagonalGridGrowthFactor (E := E) i *
-        ∑ k ∈ Finset.range (i + 1),
-          riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + k) x
-              ((iteratedCovGrad (I := I) g₀ 1 2 k
-                (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁)).toSection x) *
-            ∑ l ∈ Finset.range (i + 1 - k),
-              riemannianFiberNormSq (I := I) (M := M) g₀ 2 (1 + l) x
-                ((iteratedCovGrad (I := I) g₀ 2 1 l
-                  (gInvQuadDecompositionWeight (I := I) (M := M) g₀ g₁)).toSection x)
-      ≤ diagonalGridGrowthFactor (E := E) i *
-          ∑ k ∈ Finset.range (i + 1),
-            (C1 k * ∑ w ∈ Finset.range (k + 1),
-              riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                ((iteratedCovGrad (I := I) g₀ 1 2 w
-                  (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) *
-            ∑ l ∈ Finset.range (i + 1 - k),
-              (C2 l * ∑ w ∈ Finset.range (l + 1),
-                riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                  ((iteratedCovGrad (I := I) g₀ 1 2 w
-                    (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) := by
-        refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ => ?_) (hG_nn i)
-        refine mul_le_mul (hTerm k) (Finset.sum_le_sum fun l _ => hW l) ?_ ?_
-        · exact Finset.sum_nonneg fun l _ =>
-            riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (1 + l) x _
-        · exact mul_nonneg (hC1_nn k) (hT_nn k)
-    _ ≤ diagonalGridGrowthFactor (E := E) i *
-          ((∑ k ∈ Finset.range (i + 1), C1 k * ∑ l ∈ Finset.range (i + 1 - k), C2 l) *
-            ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁),
-              riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₁) x
-                  ((iteratedCovGrad (I := I) g₀ 1 2 j₁
-                    (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) *
-                riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₂) x
-                  ((iteratedCovGrad (I := I) g₀ 1 2 j₂
-                    (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) := by
-        refine mul_le_mul_of_nonneg_left ?_ (hG_nn i)
-        rw [Finset.sum_mul]
-        refine Finset.sum_le_sum fun k hk => ?_
-        calc (C1 k * ∑ w ∈ Finset.range (k + 1),
-                riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                  ((iteratedCovGrad (I := I) g₀ 1 2 w
-                    (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) *
-              ∑ l ∈ Finset.range (i + 1 - k),
-                (C2 l * ∑ w ∈ Finset.range (l + 1),
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                    ((iteratedCovGrad (I := I) g₀ 1 2 w
-                      (connectionDifferenceSection (I := I) g₁ g₀)).toSection x))
-            = ∑ l ∈ Finset.range (i + 1 - k),
-                (C1 k * ∑ w ∈ Finset.range (k + 1),
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                    ((iteratedCovGrad (I := I) g₀ 1 2 w
-                      (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) *
-                (C2 l * ∑ w ∈ Finset.range (l + 1),
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                    ((iteratedCovGrad (I := I) g₀ 1 2 w
-                      (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) := by
-              rw [Finset.mul_sum]
-          _ ≤ ∑ l ∈ Finset.range (i + 1 - k),
-                (C1 k * C2 l) *
-                  ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁),
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₁) x
-                        ((iteratedCovGrad (I := I) g₀ 1 2 j₁
-                          (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) *
-                      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₂) x
-                        ((iteratedCovGrad (I := I) g₀ 1 2 j₂
-                          (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-              refine Finset.sum_le_sum fun l hl => ?_
-              have hkl : k + l ≤ i := by
-                simp only [Finset.mem_range] at hk hl
-                omega
-              calc (C1 k * ∑ w ∈ Finset.range (k + 1),
-                      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                        ((iteratedCovGrad (I := I) g₀ 1 2 w
-                          (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) *
-                    (C2 l * ∑ w ∈ Finset.range (l + 1),
-                      riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                        ((iteratedCovGrad (I := I) g₀ 1 2 w
-                          (connectionDifferenceSection (I := I) g₁ g₀)).toSection x))
-                  = (C1 k * C2 l) *
-                      ((∑ w ∈ Finset.range (k + 1),
-                        riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                          ((iteratedCovGrad (I := I) g₀ 1 2 w
-                            (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) *
-                       ∑ w ∈ Finset.range (l + 1),
-                        riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + w) x
-                          ((iteratedCovGrad (I := I) g₀ 1 2 w
-                            (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) := by
-                    ring
-                _ ≤ (C1 k * C2 l) *
-                      ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁),
-                        riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₁) x
-                            ((iteratedCovGrad (I := I) g₀ 1 2 j₁
-                              (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) *
-                          riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₂) x
-                            ((iteratedCovGrad (I := I) g₀ 1 2 j₂
-                              (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-                    refine mul_le_mul_of_nonneg_left ?_
-                      (mul_nonneg (hC1_nn k) (hC2_nn l))
-                    exact sum_rect_le_sum_triangle
-                      (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
-                        ((iteratedCovGrad (I := I) g₀ 1 2 j
-                          (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) ha_nn hkl
-          _ = (C1 k * ∑ l ∈ Finset.range (i + 1 - k), C2 l) *
-                ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁),
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₁) x
-                      ((iteratedCovGrad (I := I) g₀ 1 2 j₁
-                        (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) *
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₂) x
-                      ((iteratedCovGrad (I := I) g₀ 1 2 j₂
-                        (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-              rw [← Finset.sum_mul, ← Finset.mul_sum]
-    _ = (diagonalGridGrowthFactor (E := E) i *
-          ∑ k ∈ Finset.range (i + 1), C1 k * ∑ l ∈ Finset.range (i + 1 - k), C2 l) *
-          ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁),
-            riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₁) x
-                ((iteratedCovGrad (I := I) g₀ 1 2 j₁
-                  (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) *
-              riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j₂) x
-                ((iteratedCovGrad (I := I) g₀ 1 2 j₂
-                  (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-        rw [mul_assoc]
+  have hcomp := riemannianFiberNormSq_iteratedCovGrad_ccTensorCompose_diagonalProductGrid_leftFactor_le
+    (I := I) (M := M) g₀ i 2 1 2 (gInvQuadDecompositionTerm (I := I) (M := M) g₀ g₁)
+    (gInvQuadDecompositionWeight (I := I) (M := M) g₀ g₁) x
+  refine le_trans hcomp ?_
+  change diagonalGridGrowthFactor (E := E) i *
+      ∑ k ∈ Finset.range (i + 1), term k * ∑ l ∈ Finset.range (i + 1 - k), weight l ≤
+    (diagonalGridGrowthFactor (E := E) i *
+      ∑ k ∈ Finset.range (i + 1), C1 k * ∑ l ∈ Finset.range (i + 1 - k), C2 l) *
+      ∑ j₁ ∈ Finset.range (i + 1), ∑ j₂ ∈ Finset.range (i + 1 - j₁), a j₁ * a j₂
+  rw [mul_assoc]
+  refine mul_le_mul_of_nonneg_left (le_trans ?_
+    (sum_diagonal_prefix_products_le_triangle a C1 C2 ha_nn hC1_nn hC2_nn i)) (hG_nn i)
+  refine Finset.sum_le_sum fun k _ => ?_
+  exact mul_le_mul (hTerm k) (Finset.sum_le_sum fun l _ => hW l)
+    (Finset.sum_nonneg fun l _ => hweight_nn l) (mul_nonneg (hC1_nn k) (hT_nn k))
 
 theorem riemannianFiberNormSq_iteratedCovGrad_gInvDiffQuadResidualInputSymm_gridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :

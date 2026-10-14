@@ -1288,66 +1288,38 @@ private lemma outwardDirAt_section_contMDiffAt
       (fun b : BoundaryManifold I M =>
         TotalSpace.mk' E (b : M) (outwardDirAt (M := M) g α₀ b)) α₀ := by
   classical
-  set T_amb := trivializationAt E (TangentSpace I) (α₀ : M) with hT_amb_def
-  have hα_amb : (α₀ : M) ∈ T_amb.baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt' (α₀ : M)
-  refine (T_amb.contMDiffAt_iff (n := ∞)
-    (f := fun b : BoundaryManifold I M =>
-      TotalSpace.mk' E (b : M) (outwardDirAt (M := M) g α₀ b))
-    (IM := hI.boundaryI) (x₀ := α₀) ?_).mpr ?_
-  · change (TotalSpace.mk' E (α₀ : M)
-      (outwardDirAt (M := M) g α₀ α₀)) ∈ T_amb.source
-    rw [Trivialization.mem_source]
-    change (α₀ : M) ∈ T_amb.baseSet
-    simp only [hT_amb_def]
-    exact FiberBundle.mem_baseSet_trivializationAt' (α₀ : M)
+  let T := trivializationAt E (TangentSpace I) (α₀ : M)
+  rw [Bundle.contMDiffAt_totalSpace]
   refine ⟨?_, ?_⟩
   · convert (boundaryInclusion_contMDiff (I := I) (M := M)).contMDiffAt using 1
     funext b
     exact (boundaryInclusion_apply (I := I) (M := M) b).symm
-  · have h_inwardTangChart_at : ContMDiffAt hI.boundaryI 𝓘(ℝ, E) ∞
-        (fun b : BoundaryManifold I M =>
-          dinclITC (M := M) α₀ b (boundaryComponentOfInwardAtCharted (M := M) g α₀ b)) α₀ :=
-      inwardTangentialPartAtCharted_contMDiffAt (M := M) g α₀
-    have h_const : ContMDiffAt hI.boundaryI 𝓘(ℝ, E) ∞
-        (fun _ : BoundaryManifold I M => hI.inwardCoordE) α₀ := contMDiffAt_const
-    have h_sub : ContMDiffAt hI.boundaryI 𝓘(ℝ, E) ∞
+  · have ht := inwardTangentialPartAtCharted_contMDiffAt (M := M) g α₀
+    have hs : ContMDiffAt hI.boundaryI 𝓘(ℝ, E) ∞
         (fun b : BoundaryManifold I M =>
           dinclITC (M := M) α₀ b (boundaryComponentOfInwardAtCharted (M := M) g α₀ b) -
-            hI.inwardCoordE) α₀ :=
-      h_inwardTangChart_at.sub h_const
-    refine h_sub.congr_of_eventuallyEq ?_
-    have h_nhds_amb : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀,
-        (b : M) ∈ (chartAt H (α₀ : M)).source := by
-      have h_continuous : Continuous (fun b : BoundaryManifold I M => (b : M)) :=
-        continuous_subtype_val
-      exact h_continuous.continuousAt.preimage_mem_nhds
-        ((chartAt H (α₀ : M)).open_source.mem_nhds (mem_chart_source H _))
-    have h_nhds_bdy : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀,
+            hI.inwardCoordE) α₀ := ht.sub contMDiffAt_const
+    refine hs.congr_of_eventuallyEq ?_
+    have hamb : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀, (b : M) ∈ T.baseSet :=
+      continuous_subtype_val.continuousAt.preimage_mem_nhds
+        (T.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' (α₀ : M)))
+    have hbdy : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀,
         b ∈ (chartAt hI.boundaryH α₀).source :=
       (chartAt hI.boundaryH α₀).open_source.mem_nhds (mem_chart_source _ _)
-    filter_upwards [h_nhds_amb, h_nhds_bdy] with b hb_amb hb_bdy
-    have hb_amb_baseSet : (b : M) ∈ T_amb.baseSet := by
-      simp only [hT_amb_def]
-      rw [trivializationAt_baseSet_eq_chartAt_source]
-      exact hb_amb
-    rw [show (T_amb ⟨(b : M), outwardDirAt (M := M) g α₀ b⟩).2 =
-        T_amb.continuousLinearMapAt ℝ (b : M) (outwardDirAt (M := M) g α₀ b) from ?_]
-    swap
-    · rw [Trivialization.continuousLinearMapAt_apply]
-      rw [T_amb.coe_linearMapAt_of_mem hb_amb_baseSet]
-    rw [outwardDirAt_def, map_sub]
-    rw [← inwardTangentialPartAtCharted_eq (M := M) g α₀ hb_amb hb_bdy]
-    have h_inwardCoord_chartTriv :
-        T_amb.continuousLinearMapAt ℝ (b : M) (inwardCoordAt (M := M) α₀ b) =
-          hI.inwardCoordE := by
-      rw [show T_amb.continuousLinearMapAt ℝ (b : M) (inwardCoordAt (M := M) α₀ b) =
-          (T_amb ⟨(b : M), inwardCoordAt (M := M) α₀ b⟩).2 from ?_]
-      · simp only [hT_amb_def]
-        exact chart_triv_second_inwardCoordAt (M := M) α₀ hb_amb_baseSet
-      · rw [Trivialization.continuousLinearMapAt_apply]
-        rw [T_amb.coe_linearMapAt_of_mem hb_amb_baseSet]
-    rw [h_inwardCoord_chartTriv]
+    filter_upwards [hamb, hbdy] with b hbbase hbbdy
+    have hbamb : (b : M) ∈ (chartAt H (α₀ : M)).source := by
+      simpa only [T, trivializationAt_baseSet_eq_chartAt_source] using hbbase
+    change (T ⟨(b : M), outwardDirAt (M := M) g α₀ b⟩).2 =
+      dinclITC (M := M) α₀ b (boundaryComponentOfInwardAtCharted (M := M) g α₀ b) -
+        hI.inwardCoordE
+    rw [← T.continuousLinearMapAt_apply_of_mem (R := ℝ) hbbase,
+      outwardDirAt_def, map_sub,
+      ← inwardTangentialPartAtCharted_eq (M := M) g α₀ hbamb hbbdy]
+    have hinward : T.continuousLinearMapAt ℝ (b : M)
+        (inwardCoordAt (M := M) α₀ b) = hI.inwardCoordE := by
+      rw [T.continuousLinearMapAt_apply_of_mem (R := ℝ) hbbase]
+      exact chart_triv_second_inwardCoordAt (M := M) α₀ hbbase
+    rw [hinward]
 omit [FiniteDimensional ℝ E] in
 private lemma outwardDirAt_norm_squared_contMDiffAt
     (α₀ : BoundaryManifold I M) :
@@ -1356,34 +1328,18 @@ private lemma outwardDirAt_norm_squared_contMDiffAt
         g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
           (outwardDirAt (M := M) g α₀ b)) α₀ := by
   classical
-  have h_outwardDir_section : ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : BoundaryManifold I M =>
-        TotalSpace.mk' E (b : M) (outwardDirAt (M := M) g α₀ b)) α₀ :=
-    outwardDirAt_section_contMDiffAt (M := M) g α₀
-  have h_inclusion_at : ContMDiffAt hI.boundaryI I ∞ (boundaryInclusion I M) α₀ :=
+  have hdir := outwardDirAt_section_contMDiffAt (M := M) g α₀
+  have hinc : ContMDiffAt hI.boundaryI I ∞ (boundaryInclusion I M) α₀ :=
     boundaryInclusion_contMDiff.contMDiffAt
-  have h_g_section : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun y : M =>
-        TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
-          (E := fun y : M =>
-            TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
-          y (g.inner y)) := g.contMDiff
-  have h_g_at : ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun b : BoundaryManifold I M =>
-        TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
-          (E := fun y : M =>
-            TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
-          (b : M) (g.inner (b : M))) α₀ :=
-    h_g_section.contMDiffAt.comp α₀ h_inclusion_at
-  have h_apply : ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, ℝ)) ∞
+  have hg := g.contMDiff.contMDiffAt.comp α₀ hinc
+  have happly : ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun b : BoundaryManifold I M =>
         TotalSpace.mk' ℝ (E := fun y : M => ℝ)
-          (b : M)
-          (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
+          (b : M) (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
             (outwardDirAt (M := M) g α₀ b))) α₀ :=
-    h_g_at.clm_bundle_apply₂ h_outwardDir_section h_outwardDir_section
-  rw [Bundle.contMDiffAt_totalSpace] at h_apply
-  exact h_apply.2
+    hg.clm_bundle_apply₂ hdir hdir
+  rw [Bundle.contMDiffAt_totalSpace] at happly
+  exact happly.2
 omit [FiniteDimensional ℝ E] in
 private lemma outwardDirAt_norm_squared_pos_basepoint
     (α₀ : BoundaryManifold I M) :
@@ -1398,101 +1354,34 @@ theorem outwardNormalAt_section_contMDiffAt
       (fun b : BoundaryManifold I M =>
         TotalSpace.mk' E (b : M) (outwardNormalAt (M := M) g α₀ b)) α₀ := by
   classical
-  have h_q_smooth : ContMDiffAt hI.boundaryI 𝓘(ℝ) ∞
-      (fun b : BoundaryManifold I M =>
-        g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
-          (outwardDirAt (M := M) g α₀ b)) α₀ :=
+  let q : BoundaryManifold I M → ℝ := fun b =>
+    g.inner (b : M) (outwardDirAt (M := M) g α₀ b) (outwardDirAt (M := M) g α₀ b)
+  have hq : ContMDiffAt hI.boundaryI 𝓘(ℝ) ∞ q α₀ :=
     outwardDirAt_norm_squared_contMDiffAt (M := M) g α₀
-  have h_q_pos_at : 0 < g.inner (α₀ : M) (outwardDirAt (M := M) g α₀ α₀)
-      (outwardDirAt (M := M) g α₀ α₀) :=
-    outwardDirAt_norm_squared_pos_basepoint (M := M) g α₀
-  have h_q_ne : g.inner (α₀ : M) (outwardDirAt (M := M) g α₀ α₀)
-      (outwardDirAt (M := M) g α₀ α₀) ≠ 0 := ne_of_gt h_q_pos_at
-  have h_q_sqrt_at : ContMDiffAt hI.boundaryI 𝓘(ℝ) ∞
-      (fun b : BoundaryManifold I M =>
-        Real.sqrt (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
-          (outwardDirAt (M := M) g α₀ b))) α₀ := by
-    have h_sqrt_at : ContDiffAt ℝ ∞ Real.sqrt
-        (g.inner (α₀ : M) (outwardDirAt (M := M) g α₀ α₀)
-          (outwardDirAt (M := M) g α₀ α₀)) := Real.contDiffAt_sqrt h_q_ne
-    exact h_sqrt_at.contMDiffAt.comp α₀ h_q_smooth
-  have h_sqrt_pos : 0 < Real.sqrt (g.inner (α₀ : M)
-      (outwardDirAt (M := M) g α₀ α₀)
-      (outwardDirAt (M := M) g α₀ α₀)) := Real.sqrt_pos.mpr h_q_pos_at
-  have h_sqrt_ne : Real.sqrt (g.inner (α₀ : M) (outwardDirAt (M := M) g α₀ α₀)
-      (outwardDirAt (M := M) g α₀ α₀)) ≠ 0 := ne_of_gt h_sqrt_pos
-  have h_sqrt_inv_at : ContMDiffAt hI.boundaryI 𝓘(ℝ) ∞
-      (fun b : BoundaryManifold I M =>
-        (Real.sqrt (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
-          (outwardDirAt (M := M) g α₀ b)))⁻¹) α₀ :=
-    h_q_sqrt_at.inv₀ h_sqrt_ne
-  have h_outwardDir_section : ContMDiffAt hI.boundaryI (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : BoundaryManifold I M =>
-        TotalSpace.mk' E (b : M) (outwardDirAt (M := M) g α₀ b)) α₀ :=
-    outwardDirAt_section_contMDiffAt (M := M) g α₀
-  set T_amb := trivializationAt E (TangentSpace I) (α₀ : M) with hT_amb_def
-  have hα_amb : (α₀ : M) ∈ T_amb.baseSet :=
-    FiberBundle.mem_baseSet_trivializationAt' (α₀ : M)
-  refine (T_amb.contMDiffAt_iff (n := ∞)
-    (f := fun b : BoundaryManifold I M =>
-      TotalSpace.mk' E (b : M) (outwardNormalAt (M := M) g α₀ b))
-    (IM := hI.boundaryI) (x₀ := α₀) ?_).mpr ?_
-  · change (TotalSpace.mk' E (α₀ : M)
-      (outwardNormalAt (M := M) g α₀ α₀)) ∈ T_amb.source
-    rw [Trivialization.mem_source]
-    change (α₀ : M) ∈ T_amb.baseSet
-    simp only [hT_amb_def]
-    exact FiberBundle.mem_baseSet_trivializationAt' (α₀ : M)
-  refine ⟨?_, ?_⟩
-  · convert (boundaryInclusion_contMDiff (I := I) (M := M)).contMDiffAt using 1
-    funext b
-    exact (boundaryInclusion_apply (I := I) (M := M) b).symm
-  · have h_outwardDirCharted_at : ContMDiffAt hI.boundaryI 𝓘(ℝ, E) ∞
-        (fun b : BoundaryManifold I M =>
-          (T_amb ⟨(b : M), outwardDirAt (M := M) g α₀ b⟩).2) α₀ := by
-      rw [Bundle.contMDiffAt_totalSpace] at h_outwardDir_section
-      exact h_outwardDir_section.2
-    have h_smul_smooth : ContMDiffAt hI.boundaryI 𝓘(ℝ, E) ∞
-        (fun b : BoundaryManifold I M =>
-          (Real.sqrt (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
-            (outwardDirAt (M := M) g α₀ b)))⁻¹ •
-            (T_amb ⟨(b : M), outwardDirAt (M := M) g α₀ b⟩).2) α₀ :=
-      h_sqrt_inv_at.smul h_outwardDirCharted_at
-    refine h_smul_smooth.congr_of_eventuallyEq ?_
-    have h_q_continuous : ContinuousAt
-        (fun b : BoundaryManifold I M =>
-          g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
-            (outwardDirAt (M := M) g α₀ b)) α₀ := h_q_smooth.continuousAt
-    have h_q_pos_nhds : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀,
-        0 < g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
-          (outwardDirAt (M := M) g α₀ b) := by
-      filter_upwards [h_q_continuous (eventually_gt_nhds h_q_pos_at)] with b hb
-      exact hb
-    have h_nhds_amb : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀,
-        (b : M) ∈ T_amb.baseSet := by
-      have h_continuous : Continuous (fun b : BoundaryManifold I M => (b : M)) :=
-        continuous_subtype_val
-      exact h_continuous.continuousAt.preimage_mem_nhds (T_amb.open_baseSet.mem_nhds hα_amb)
-    filter_upwards [h_q_pos_nhds, h_nhds_amb] with b hb_q_pos hb_amb_baseSet
-    have h_norm_formula : outwardNormalAt (M := M) g α₀ b =
-        (Real.sqrt (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
-            (outwardDirAt (M := M) g α₀ b)))⁻¹ • outwardDirAt (M := M) g α₀ b := by
-      unfold outwardNormalAt
-      rw [dite_eq_left hb_q_pos]
-    rw [h_norm_formula]
-    rw [show (T_amb ⟨(b : M), (Real.sqrt (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
-          (outwardDirAt (M := M) g α₀ b)))⁻¹ • outwardDirAt (M := M) g α₀ b⟩).2 =
-        T_amb.continuousLinearMapAt ℝ (b : M)
-          ((Real.sqrt (g.inner (b : M) (outwardDirAt (M := M) g α₀ b)
-            (outwardDirAt (M := M) g α₀ b)))⁻¹ • outwardDirAt (M := M) g α₀ b) from ?_]
-    swap
-    · rw [Trivialization.continuousLinearMapAt_apply]
-      rw [T_amb.coe_linearMapAt_of_mem hb_amb_baseSet]
-    rw [map_smul]
-    rw [show (T_amb ⟨(b : M), outwardDirAt (M := M) g α₀ b⟩).2 =
-        T_amb.continuousLinearMapAt ℝ (b : M) (outwardDirAt (M := M) g α₀ b) from ?_]
-    · rw [Trivialization.continuousLinearMapAt_apply]
-      rw [T_amb.coe_linearMapAt_of_mem hb_amb_baseSet]
+  have hpos : 0 < q α₀ := outwardDirAt_norm_squared_pos_basepoint (M := M) g α₀
+  have hsqrt : ContMDiffAt hI.boundaryI 𝓘(ℝ) ∞ (fun b => Real.sqrt (q b)) α₀ :=
+    (Real.contDiffAt_sqrt (ne_of_gt hpos)).contMDiffAt.comp α₀ hq
+  have hscale : ContMDiffAt hI.boundaryI 𝓘(ℝ) ∞ (fun b => (Real.sqrt (q b))⁻¹) α₀ :=
+    hsqrt.inv₀ (ne_of_gt (Real.sqrt_pos.mpr hpos))
+  have hdir := outwardDirAt_section_contMDiffAt (M := M) g α₀
+  rw [Bundle.contMDiffAt_totalSpace] at hdir ⊢
+  refine ⟨hdir.1, ?_⟩
+  refine (hscale.smul hdir.2).congr_of_eventuallyEq ?_
+  have hpos_nhds : ∀ᶠ b in 𝓝 α₀, 0 < q b :=
+    hq.continuousAt (eventually_gt_nhds hpos)
+  let T := trivializationAt E (TangentSpace I) (α₀ : M)
+  have hbase_nhds : ∀ᶠ b : BoundaryManifold I M in 𝓝 α₀, (b : M) ∈ T.baseSet :=
+    continuous_subtype_val.continuousAt.preimage_mem_nhds
+      (T.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' (α₀ : M)))
+  filter_upwards [hpos_nhds, hbase_nhds] with b hbpos hbbase
+  change (T ⟨(b : M), outwardNormalAt (M := M) g α₀ b⟩).2 =
+    (Real.sqrt (q b))⁻¹ • (T ⟨(b : M), outwardDirAt (M := M) g α₀ b⟩).2
+  have hnormal : outwardNormalAt (M := M) g α₀ b =
+      (Real.sqrt (q b))⁻¹ • outwardDirAt (M := M) g α₀ b := by
+    unfold outwardNormalAt
+    rw [dite_eq_left hbpos]
+  rw [hnormal, ← T.continuousLinearMapAt_apply_of_mem (R := ℝ) hbbase,
+    map_smul, T.continuousLinearMapAt_apply_of_mem (R := ℝ) hbbase]
 omit [FiniteDimensional ℝ E] in
 private lemma metricPullback_surjective
     (g : SmoothRiemannianMetric I M) (y : BoundaryManifold I M) :

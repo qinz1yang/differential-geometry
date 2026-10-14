@@ -101,22 +101,22 @@ private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.tim
     have hb : 0 < W.b := ha ▸ W.lt
     have hcs : H.time i.castSucc < T := hT ▸ H.time_strictMono i.castSucc_lt_succ
     set c := min W.b (Real.sqrt (T - H.time i.castSucc)) with hcdef
-    have hc0 : 0 < c := lt_min hb (Real.sqrt_pos.2 (by linarith))
+    have hc0 : 0 < c := lt_min hb (Real.sqrt_pos.2 (sub_pos.mpr hcs))
     have hcT' : c ^ 2 ≤ T - H.time i.castSucc := by
       calc c ^ 2 ≤ Real.sqrt (T - H.time i.castSucc) ^ 2 :=
             pow_le_pow_left₀ hc0.le (min_le_right _ _) 2
-        _ = T - H.time i.castSucc := Real.sq_sqrt (by linarith)
+        _ = T - H.time i.castSucc := Real.sq_sqrt (sub_nonneg.mpr hcs.le)
     have hstart : H.regularizedStageStart T W.a i.castSucc = 0 := by
       rw [W.regularizedStageStart_castSucc_eq, hT, sub_self, Real.sqrt_zero]
     have hend : H.regularizedStageEnd T W.b i.castSucc = W.b := W.regularizedStageEnd_castSucc_eq
     have hsq : ∀ t ∈ Ioo (T - c ^ 2) T, 0 < Real.sqrt (T - t) ∧ Real.sqrt (T - t) < W.b ∧
         T - Real.sqrt (T - t) ^ 2 = t := by
       intro t ht
-      have h1 : Real.sqrt (T - t) ^ 2 = T - t := Real.sq_sqrt (by linarith [ht.2])
-      refine ⟨Real.sqrt_pos.2 (by linarith [ht.2]), ?_, by rw [h1]; ring⟩
+      have h1 : Real.sqrt (T - t) ^ 2 = T - t := Real.sq_sqrt (sub_nonneg.mpr ht.2.le)
+      refine ⟨Real.sqrt_pos.2 (sub_pos.mpr ht.2), ?_, by rw [h1]; ring⟩
       have h2 : Real.sqrt (T - t) < c := by
         rw [Real.sqrt_lt' hc0]
-        linarith [ht.1]
+        linarith only [ht.1]
       exact h2.trans_le (min_le_left _ _)
     have key : ∀ t ∈ Ioo (T - c ^ 2) T, (W.S.base.metric t).inner z u w =
         ((H.event i).incoming.flow.base.metric t).inner y.val a b := by
@@ -140,8 +140,10 @@ private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.tim
       (W.solution.smoothMetric.coeff_cont z u w T hTc).mono hsub
     set L := (H.event i).terminal
     set c' : ℝ := T - c ^ 2 with hc'def
-    have hac : H.time i.castSucc ≤ c' := by linarith
-    have hcs' : c' < H.time i.succ := by rw [hT]; linarith [pow_pos hc0 2]
+    have hac : H.time i.castSucc ≤ c' := by linarith only [hcT', hc'def]
+    have hcs' : c' < H.time i.succ := by
+      rw [hT]
+      exact sub_lt_self T (pow_pos hc0 2)
     have hsol := L.closedSolution_isSolutionOn ⊤ hac hcs'
     have hR0 := hsol.smoothMetric.coeff_cont (⟨y, trivial⟩ : (⊤ : TopologicalSpace.Opens _))
       a b (H.time i.succ) ⟨hcs'.le, le_rfl⟩
@@ -151,7 +153,7 @@ private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.tim
       rw [← hT]
       refine hR0.mono fun t ht => ⟨?_, ht.2.le⟩
       change c' ≤ t
-      linarith [ht.1, hc'def, hT]
+      linarith only [ht.1, hc'def, hT]
     have hvalR : ((L.extendedMetric T).restrictOpen ⊤).inner
         (⟨y, trivial⟩ : (⊤ : TopologicalSpace.Opens _)) a b = L.metric.inner y a b := by
       rw [← hT, L.extendedMetric_terminal]
@@ -162,7 +164,7 @@ private theorem metric_eq_localPullMetric_of_seamBase (ha : W.a = 0) (hT : H.tim
       intro t ht
       rw [L.extendedMetric_before (ht.2.trans_eq hT.symm)]
       rfl
-    have := right_nhdsWithin_Ioo_neBot (show T - c ^ 2 < T by linarith [pow_pos hc0 2])
+    have := right_nhdsWithin_Ioo_neBot (sub_lt_self T (pow_pos hc0 2))
     rw [← hvalR]
     exact tendsto_nhds_unique_of_eventuallyEq hL.tendsto hR.tendsto
       (eventually_nhdsWithin_of_forall fun t ht => (key t ht).trans (hevR t ht).symm)
@@ -178,7 +180,7 @@ private theorem sub_sq_mem_stageDomain_castSucc {v : ℝ} (hv : 0 < v) (hvb : v 
   have hlow := H.time_le_of_mem_stageDomain W.lower
   have h1 : v ^ 2 ≤ W.b ^ 2 := pow_le_pow_left₀ hv.le hvb 2
   simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico]
-  exact ⟨by linarith, by rw [hT]; linarith [pow_pos hv 2]⟩
+  exact ⟨hlow.trans (sub_le_sub_left h1 T), by rw [hT]; exact sub_lt_self T (pow_pos hv 2)⟩
 
 omit hdom hT in
 include ha in
@@ -204,7 +206,9 @@ omit hdom in
 include hT in
 private theorem regularizedStageEnd_succ {v : ℝ} :
     H.regularizedStageEnd T v i.succ = 0 := by
-  have : T - v ^ 2 ≤ H.time i.succ := by rw [hT]; nlinarith
+  have : T - v ^ 2 ≤ H.time i.succ := by
+    rw [hT]
+    exact sub_le_self T (sq_nonneg v)
   unfold regularizedStageEnd
   rw [max_eq_right this, hT, sub_self, Real.sqrt_zero]
 
@@ -538,6 +542,64 @@ private theorem historyReducedJacobian_eq_of_seamWindow
     historyLJacobianDensity_div_eq_seam W ha hT hdom hx hv hvb ⟨Z, hZv⟩ hZ,
     historyLAction_eq_seamWindow W ha hT hdom hx hv hvb ⟨Z, hZv⟩ hZ]
 
+include ha hT hdom in
+private theorem historyReducedJacobian_le_gaussian_of_seamWindow
+    {p : (H.stage i.succ).Carrier} (hx : W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩ x = p)
+    {Z : TangentSpace ThreeModel p}
+    (hZ : mfderiv ThreeModel ThreeModel (W.f ⟨i.succ, i.castSucc_lt_succ.le, le_rfl⟩) x Zx = Z)
+    {c v : ℝ} (hcb : c < W.b) (hmin : (Zx, c ^ 2) ∈ lMinDomain W.S T x)
+    (hbdd : BddBelow {r : ℝ | ∃ α : ℝ → W.X, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 α ∧
+      α 0 = x ∧
+      α (Real.sqrt (c ^ 2)) = lExp W.S T x Zx (c ^ 2) ∧
+      lRegularizedAction W.S T α 0 (Real.sqrt (c ^ 2)) = r})
+    (hv : v ∈ Ioo 0 c) (hZv : Z ∈ H.historyLExpDomain i.castSucc_lt_succ.le T v p) :
+    H.historyReducedJacobian i.castSucc_lt_succ.le T v p ⟨Z, hZv⟩ ≤
+      (Real.pi ^ ((3 : ℝ) / 2))⁻¹ * Real.exp (-(H.stageMetric i.succ T).inner p Z Z) := by
+  have hvb : v < W.b := hv.2.trans hcb
+  have hvc2 : v ^ 2 < c ^ 2 := pow_lt_pow_left₀ hv.2 hv.1.le two_ne_zero
+  rw [historyReducedJacobian_eq_of_seamWindow W ha hT hdom hx hZ hv.1 hvb hZv]
+  let _ : TopologicalSpace.MetrizableSpace W.X := Manifold.metrizableSpace ThreeModel W.X
+  let _ : MetricSpace W.X := TopologicalSpace.metrizableSpaceMetric W.X
+  have hv2 : 0 < v ^ 2 := pow_pos hv.1 2
+  have hsq : Real.sqrt (v ^ 2) = v := Real.sqrt_sq hv.1.le
+  have hle := lReducedJacobian_le_gaussian_of_bdd W.S W.solution T x hmin hv2 hvc2 hbdd
+  have hdomv : (Zx, v ^ 2) ∈ lExpPosDom W.S T x := ⟨hv2, by
+    change Real.sqrt (v ^ 2) ∈ lRegularizedDomain W.S T x Zx
+    rw [hsq]
+    exact lRegularizedDomain_segment W.S T x Zx hdom hv.1.le hvb.le⟩
+  have hnc := lMinVec_nconj_lt_of_bdd W.S W.solution T x hmin hvc2 hbdd
+  have hmv := lMinDomain_down_of_bdd W.S W.solution T x Zx hmin hv2 hvc2.le
+    (lRegularizedCosts_prefix_bdd_of_min W.S W.solution T x Zx hmin hv2 hvc2.le hbdd) hbdd
+  have hA : lCost W.S T x (lExp W.S T x Zx (v ^ 2)) (v ^ 2) =
+      lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 v := by
+    rw [← ((mem_lMinDomain W.S T x Zx (v ^ 2)).1 hmv).2]
+    change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S T x Zx)) 0 (v ^ 2) = _
+    rw [lLength_squareRootReparametrization_eq_lRegularizedAction W.S T _ (v ^ 2) hv2.le, hsq]
+  have hsrc : 0 < lSourceDensity W.S T x := lSourceDensity_pos W.S T x
+  have hfun : (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) =
+      fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v :=
+    funext fun Z => by
+      change lRegularizedCurve W.S T x Z (Real.sqrt (v ^ 2)) = _
+      rw [hsq]
+  have hPE : lExpDensity W.S T x Zx (v ^ 2) = paramDensity (W.S.base.metric (T - v ^ 2))
+      (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) Zx := rfl
+  rw [hfun] at hPE
+  have hRJ := lRedJac_mul_src_of_nonconj W.S T x Zx (v ^ 2) hdomv hnc
+  rw [← eq_div_iff hsrc.ne'] at hRJ
+  unfold redDensity redLength at hRJ
+  rw [hA, hsq, hPE, finrank_euclideanSpace_fin] at hRJ
+  have hgauss : (W.S.base.metric T).inner x Zx Zx =
+      (H.stageMetric i.succ T).inner p Z Z := by
+    rw [metric_eq_localPullMetric_of_seamBase W ha hT]
+    refine (localPullMetric_inner (H.stageMetric i.succ T) _ _ x Zx Zx).trans ?_
+    subst hx
+    exact congrArg (fun V => (H.stageMetric i.succ T).inner _ V V) hZ
+  have h3 : ((3 : ℕ) : ℝ) / 2 = 3 / 2 := by norm_num
+  rw [hRJ, finrank_euclideanSpace_fin, hgauss, h3, ← neg_div] at hle
+  change _ / lSourceDensity W.S T x * _ ≤ _
+  rwa [div_mul_eq_mul_div]
+
+
 end SeamBaseWindow
 
 section SeamBaseLimit
@@ -565,13 +627,13 @@ theorem exists_pos_historyReducedJacobian_le_gaussian_of_time_eq (hT : H.time la
     have h := H.time_le_of_mem_stageDomain W₀.lower
     refine H.time_strictMono.lt_iff_lt.1 ?_
     rw [hT]
-    linarith [pow_pos hb₀ 2]
+    linarith only [h, pow_pos hb₀ 2]
   obtain ⟨i, rfl⟩ : ∃ i : Fin H.eventCount, i.succ = last :=
     Fin.exists_succ_eq.2 (ne_of_gt ((Fin.zero_le lo).trans_lt hlolast))
   have hloc : lo ≤ i.castSucc := Fin.le_castSucc_iff.2 hlolast
   have hcs : H.time i.castSucc < T := hT ▸ H.time_strictMono i.castSucc_lt_succ
   have hm0 : 0 < min W₀.b (min v₂ (Real.sqrt (T - H.time i.castSucc))) :=
-    lt_min hb₀ (lt_min hv₂ (Real.sqrt_pos.2 (by linarith)))
+    lt_min hb₀ (lt_min hv₂ (Real.sqrt_pos.2 (sub_pos.mpr hcs)))
   set b := min W₀.b (min v₂ (Real.sqrt (T - H.time i.castSucc))) / 2 with hbdef
   have hb : 0 < b := half_pos hm0
   have hbm : b < min W₀.b (min v₂ (Real.sqrt (T - H.time i.castSucc))) := half_lt_self hm0
@@ -581,7 +643,7 @@ theorem exists_pos_historyReducedJacobian_le_gaussian_of_time_eq (hT : H.time la
     (Real.lt_sqrt hb.le).1 (hbm.trans_le ((min_le_right _ _).trans (min_le_right _ _)))
   have hdown : T - b ^ 2 ∈ H.stageDomain i.castSucc := by
     simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico]
-    exact ⟨by linarith, by rw [hT]; linarith [pow_pos hb 2]⟩
+    exact ⟨by linarith only [hbcs], by rw [hT]; exact sub_lt_self T (pow_pos hb 2)⟩
   have hup : T - (0 : ℝ) ^ 2 ∈ H.stageDomain i.succ := by
     have h := W₀.upper
     rwa [ha] at h
@@ -604,49 +666,8 @@ theorem exists_pos_historyReducedJacobian_le_gaussian_of_time_eq (hT : H.time la
     hWZ hc hcb hminc
   refine ⟨i.castSucc, i.castSucc_lt_succ.le, c, hc, hcv₂, fun v hv =>
     ⟨sub_sq_mem_stageDomain_castSucc W hT hv.1 (hv.2.trans hcb).le, fun hZv => ?_⟩⟩
-  have hvb : v < W.b := hv.2.trans hcb
-  have hvc2 : v ^ 2 < c ^ 2 := pow_lt_pow_left₀ hv.2 hv.1.le two_ne_zero
-  rw [historyReducedJacobian_eq_of_seamWindow W hWa hT hWdom hWx hWZ hv.1 hvb hZv]
-  let _ : TopologicalSpace.MetrizableSpace W.X := Manifold.metrizableSpace ThreeModel W.X
-  let _ : MetricSpace W.X := TopologicalSpace.metrizableSpaceMetric W.X
-  have hv2 : 0 < v ^ 2 := pow_pos hv.1 2
-  have hsq : Real.sqrt (v ^ 2) = v := Real.sqrt_sq hv.1.le
-  have hle := lReducedJacobian_le_gaussian_of_bdd W.S W.solution T x hmin hv2 hvc2 hbdd
-  have hdomv : (Zx, v ^ 2) ∈ lExpPosDom W.S T x := ⟨hv2, by
-    change Real.sqrt (v ^ 2) ∈ lRegularizedDomain W.S T x Zx
-    rw [hsq]
-    exact lRegularizedDomain_segment W.S T x Zx hWdom hv.1.le hvb.le⟩
-  have hnc := lMinVec_nconj_lt_of_bdd W.S W.solution T x hmin hvc2 hbdd
-  have hmv := lMinDomain_down_of_bdd W.S W.solution T x Zx hmin hv2 hvc2.le
-    (lRegularizedCosts_prefix_bdd_of_min W.S W.solution T x Zx hmin hv2 hvc2.le hbdd) hbdd
-  have hA : lCost W.S T x (lExp W.S T x Zx (v ^ 2)) (v ^ 2) =
-      lRegularizedAction W.S T (lRegularizedCurve W.S T x Zx) 0 v := by
-    rw [← ((mem_lMinDomain W.S T x Zx (v ^ 2)).1 hmv).2]
-    change lLength W.S T (squareRootReparametrization (lRegularizedCurve W.S T x Zx)) 0 (v ^ 2) = _
-    rw [lLength_squareRootReparametrization_eq_lRegularizedAction W.S T _ (v ^ 2) hv2.le, hsq]
-  have hsrc : 0 < lSourceDensity W.S T x := lSourceDensity_pos W.S T x
-  have hfun : (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) =
-      fun Z : ThreeSpace => lRegularizedCurve W.S T x Z v :=
-    funext fun Z => by
-      change lRegularizedCurve W.S T x Z (Real.sqrt (v ^ 2)) = _
-      rw [hsq]
-  have hPE : lExpDensity W.S T x Zx (v ^ 2) = paramDensity (W.S.base.metric (T - v ^ 2))
-      (fun Z : ThreeSpace => lExp W.S T x Z (v ^ 2)) Zx := rfl
-  rw [hfun] at hPE
-  have hRJ := lRedJac_mul_src_of_nonconj W.S T x Zx (v ^ 2) hdomv hnc
-  rw [← eq_div_iff hsrc.ne'] at hRJ
-  unfold redDensity redLength at hRJ
-  rw [hA, hsq, hPE, finrank_euclideanSpace_fin] at hRJ
-  have hgauss : (W.S.base.metric T).inner x Zx Zx =
-      (H.stageMetric i.succ T).inner p Z₀ Z₀ := by
-    rw [metric_eq_localPullMetric_of_seamBase W hWa hT]
-    refine (localPullMetric_inner (H.stageMetric i.succ T) _ _ x Zx Zx).trans ?_
-    subst hWx
-    exact congrArg (fun V => (H.stageMetric i.succ T).inner _ V V) hWZ
-  have h3 : ((3 : ℕ) : ℝ) / 2 = 3 / 2 := by norm_num
-  rw [hRJ, finrank_euclideanSpace_fin, hgauss, h3, ← neg_div] at hle
-  change _ / lSourceDensity W.S T x * _ ≤ _
-  rwa [div_mul_eq_mul_div]
+  exact historyReducedJacobian_le_gaussian_of_seamWindow W hWa hT hWdom hWx hWZ hcb
+    hmin hbdd hv hZv
 
 end SeamBaseLimit
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

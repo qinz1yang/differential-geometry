@@ -82,7 +82,7 @@ theorem scalar_linear_reaction_bound_support [I.Boundaryless]
     (fun s hs y hy => by
       have hp := mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos (-a * s)).le (hout s hs y hy)
       dsimp only [w]
-      linarith [mul_nonneg hb hs.1])
+      exact sub_nonneg.mpr (hp.trans (add_nonneg hA (mul_nonneg hb hs.1))))
     (((continuous_const.add (continuous_const.mul continuous_fst)).continuousOn).sub
       (((Real.continuous_exp.comp (continuous_const.mul continuous_fst)).continuousOn).mul hcont))
     (fun y => by simpa only [w, mul_zero, add_zero, Real.exp_zero, one_mul] using sub_nonneg.mpr (hinit y))
@@ -91,7 +91,10 @@ theorem scalar_linear_reaction_bound_support [I.Boundaryless]
         have hb0 : 0 ≤ A + b * s := add_nonneg hA (mul_nonneg hb hs.1)
         have hexp := Real.exp_pos (-a * s)
         dsimp only [w] at hneg
-        nlinarith
+        have hmul : 0 < Real.exp (-a * s) * u s y :=
+          lt_of_le_of_lt hb0 (sub_neg.mp hneg)
+        exact ((mul_pos_iff.mp hmul).resolve_right
+          (fun h => not_lt_of_ge hexp.le h.1)).2
       let v := Classical.choose (hsupport s hs hspos y hpositive)
       have hv := Classical.choose_spec (hsupport s hs hspos y hpositive)
       rcases hv with ⟨heq, hle, htime, hspace, hgrad, hP⟩
@@ -106,9 +109,11 @@ theorem scalar_linear_reaction_bound_support [I.Boundaryless]
         simpa only [zero_add] using gradient_affine_local (G.metric s) (v s) y 0 (Real.exp (-a * s)) hspace hgrad
       have hPV : parabolicOperatorWithDrift G T X V s y ≤ b := by
         rw [parabolic_exp_rescale_local G T X v s y htime hspace hgrad a ((uniqueDiffOn_Icc hT) s hs)]
-        have hh := mul_le_mul_of_nonneg_left (show parabolicOperatorWithDrift G T X v s y - a * v s y ≤ b by linarith)
+        have hh := mul_le_mul_of_nonneg_left
+          (sub_le_iff_le_add.mpr (hP.trans_eq (add_comm _ _)))
           (Real.exp_pos (-a * s)).le
-        have he : Real.exp (-a * s) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith only [ha, hs.1])
+        have he : Real.exp (-a * s) ≤ 1 := Real.exp_le_one_iff.mpr
+          (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ha) hs.1)
         exact hh.trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right he hb)
       refine { upperSupport := fun r z => A + b * r - V r z
                eq_at := by simp only [V, w, heq]
@@ -127,10 +132,9 @@ theorem scalar_linear_reaction_bound_support [I.Boundaryless]
       · rw [affine_sub_local G T X V s y A b ((uniqueDiffOn_Icc hT) s hs) hVtime hVspace hVgrad]
         exact sub_nonneg.mpr hPV)
   intro t ht x
-  have hh := mul_le_mul_of_nonneg_left (show Real.exp (-a * t) * u t x ≤ A + b * t by
-    have hw := hnonneg t ht x
-    dsimp only [w] at hw
-    linarith) (Real.exp_pos (a * t)).le
+  have hw := hnonneg t ht x
+  dsimp only [w] at hw
+  have hh := mul_le_mul_of_nonneg_left (sub_nonneg.mp hw) (Real.exp_pos (a * t)).le
   have he : Real.exp (a * t) * (Real.exp (-a * t) * u t x) = u t x := by
     rw [← mul_assoc, ← Real.exp_add]
     simp only [neg_mul, add_neg_cancel, Real.exp_zero, one_mul]

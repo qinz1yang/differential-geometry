@@ -222,7 +222,7 @@ private lemma normSq0S_rm04_continuousOn_local
       constructor
       · intro h
         apply Fin.ext
-        simpa using (congrArg (fun i : Fin (Module.finrank ℝ E) => i.val) h)
+        exact congrArg (fun i : Fin (Module.finrank ℝ E) => i.val) h
       · intro h
         rw [h]
     change (S.base.metric q.1).inner q.2
@@ -238,47 +238,50 @@ private lemma normSq0S_rm04_continuousOn_local
         tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
           (e a q) (e b q) (e c q) (e d q))
         (Set.Icc 0 T ×ˢ U) := by
-    intro a b c d
-    have hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 (Set.Icc 0 T)
-        (fun t x => S.base.rm04 t x) := by
-      exact tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
-        hS.rm04Cont (by intro s hs; exact hs)
-    rw [continuousOn_iff_continuous_domRestrict]
-    let P := {q : ℝ × M // q ∈ Set.Icc 0 T ×ˢ U}
-    have heval := tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 4)
-      (K := Set.Icc 0 T) (A := fun t x => S.base.rm04 t x) hA
-      (P := P) (τ := fun p : P => p.1.1) (b := fun p : P => p.1.2)
-      (continuous_fst.comp continuous_subtype_val) (fun p : P => p.2.1)
-      (continuous_snd.comp continuous_subtype_val)
-      (v := fun i : Fin 4 => fun p : P =>
-        if i = 0 then e a p.1 else if i = 1 then e b p.1 else if i = 2 then e c p.1 else e d p.1)
-      (by
-        intro i
-        fin_cases i
-        · simp only [Fin.zero_eta, Fin.isValue, ↓reduceIte]
-          change Continuous ((Set.Icc 0 T ×ˢ U).domRestrict fun q : ℝ × M =>
-            TotalSpace.mk' E q.2 (e a q))
-          exact continuousOn_iff_continuous_domRestrict.mp (he_cont a)
-        · simp only [Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte]
-          change Continuous ((Set.Icc 0 T ×ˢ U).domRestrict fun q : ℝ × M =>
-            TotalSpace.mk' E q.2 (e b q))
-          exact continuousOn_iff_continuous_domRestrict.mp (he_cont b)
-        · simp only [Fin.reduceFinMk, Fin.isValue, Fin.reduceEq, ↓reduceIte]
-          change Continuous ((Set.Icc 0 T ×ˢ U).domRestrict fun q : ℝ × M =>
-            TotalSpace.mk' E q.2 (e c q))
-          exact continuousOn_iff_continuous_domRestrict.mp (he_cont c)
-        · simp only [Fin.reduceFinMk, Fin.isValue, Fin.reduceEq, ↓reduceIte]
-          change Continuous ((Set.Icc 0 T ×ˢ U).domRestrict fun q : ℝ × M =>
-            TotalSpace.mk' E q.2 (e d q))
-          exact continuousOn_iff_continuous_domRestrict.mp (he_cont d))
-    refine heval.congr (fun p => ?_)
-    change (S.base.rm04 p.1.1 p.1.2)
-        (fun i : Fin 4 => if i = 0 then e a p.1 else if i = 1 then e b p.1 else if i = 2 then e c
-          p.1 else e d p.1) =
-      tensor04StandardAt (I := I) (M := M) (S.base.rm04 p.1.1 p.1.2)
-        (e a p.1) (e b p.1) (e c p.1) (e d p.1)
-    rw [tensor04StandardAt]
-    congr 1
+    have hgeneric
+        (f : (a : Fin 3) → (q : ℝ × M) → TangentSpace I q.2)
+        (hf : ∀ a : Fin 3,
+          ContinuousOn (fun q : ℝ × M =>
+            TotalSpace.mk' E (E := fun y : M => TangentSpace I y) q.2 (f a q))
+            (Set.Icc 0 T ×ˢ U))
+        (a b c d : Fin 3) :
+        ContinuousOn (fun q : ℝ × M =>
+          tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
+            (f a q) (f b q) (f c q) (f d q))
+          (Set.Icc 0 T ×ˢ U) := by
+      have hA : tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 (Set.Icc 0 T)
+          (fun t x => S.base.rm04 t x) := by
+        exact tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
+          hS.rm04Cont (by intro s hs; exact hs)
+      rw [continuousOn_iff_continuous_domRestrict]
+      let P := {q : ℝ × M // q ∈ Set.Icc 0 T ×ˢ U}
+      have heval := tensor0SFamilyContinuousOnSet.eval_continuous (I := I) (M := M) (s := 4)
+        (K := Set.Icc 0 T) (A := fun t x => S.base.rm04 t x) hA
+        (P := P) (τ := fun p : P => p.1.1) (b := fun p : P => p.1.2)
+        (continuous_fst.comp continuous_subtype_val) (fun p : P => p.2.1)
+        (continuous_snd.comp continuous_subtype_val)
+        (v := fun i : Fin 4 => fun p : P =>
+          if i = 0 then f a p.1 else if i = 1 then f b p.1 else if i = 2 then f c p.1 else f d p.1)
+        (by
+          intro i
+          change Continuous (fun p : P =>
+            TotalSpace.mk' E p.1.2
+              (if i = 0 then f a p.1 else if i = 1 then f b p.1
+                else if i = 2 then f c p.1 else f d p.1))
+          split_ifs with hi0 hi1 hi2
+          · exact continuousOn_iff_continuous_domRestrict.mp (hf a)
+          · exact continuousOn_iff_continuous_domRestrict.mp (hf b)
+          · exact continuousOn_iff_continuous_domRestrict.mp (hf c)
+          · exact continuousOn_iff_continuous_domRestrict.mp (hf d))
+      refine heval.congr (fun p => ?_)
+      change (S.base.rm04 p.1.1 p.1.2)
+          (fun i : Fin 4 => if i = 0 then f a p.1 else if i = 1 then f b p.1 else if i = 2 then f c
+            p.1 else f d p.1) =
+        tensor04StandardAt (I := I) (M := M) (S.base.rm04 p.1.1 p.1.2)
+          (f a p.1) (f b p.1) (f c p.1) (f d p.1)
+      rw [tensor04StandardAt]
+      congr 1
+    exact fun a b c d => hgeneric e he_cont a b c d
   have hentry : ∀ a b : Fin 3,
       ContinuousOn (fun q : ℝ × M =>
         tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
@@ -288,82 +291,41 @@ private lemma normSq0S_rm04_continuousOn_local
     intro a b
     exact hentry4 (bivectorIndex3 a).1 (bivectorIndex3 a).2 (bivectorIndex3 b).2 (bivectorIndex3
       b).1
-  have hsum_cont : ContinuousOn (fun q : ℝ × M =>
-      4 * (∑ a : Fin 3, ∑ b : Fin 3,
-        (tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 a).1 q) (e (bivectorIndex3 a).2 q)
-          (e (bivectorIndex3 b).2 q) (e (bivectorIndex3 b).1 q)) ^ 2))
+  have hmat : ContinuousOn (fun q : ℝ × M =>
+      matrixToEuclidean (fun i j : Fin 3 =>
+        tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
+          (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
+          (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q)))
       (Set.Icc 0 T ×ˢ U) := by
-    have hsum : ContinuousOn (fun q : ℝ × M =>
-        ∑ a : Fin 3, ∑ b : Fin 3,
-          (tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-            (e (bivectorIndex3 a).1 q) (e (bivectorIndex3 a).2 q)
-            (e (bivectorIndex3 b).2 q) (e (bivectorIndex3 b).1 q)) ^ 2)
+    have hfun : ContinuousOn (fun q : ℝ × M =>
+        fun ij : Fin 3 × Fin 3 =>
+        tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
+          (e (bivectorIndex3 ij.1).1 q) (e (bivectorIndex3 ij.1).2 q)
+          (e (bivectorIndex3 ij.2).2 q) (e (bivectorIndex3 ij.2).1 q))
         (Set.Icc 0 T ×ˢ U) := by
-      refine continuousOn_finsetSum Finset.univ ?_
-      intro a _
-      refine continuousOn_finsetSum Finset.univ ?_
-      intro b _
-      exact (hentry a b).pow 2
-    exact (continuousOn_const.mul hsum)
-  refine hsum_cont.congr ?_
+      rw [continuousOn_iff_continuous_domRestrict]
+      exact continuous_pi (by
+        intro ij
+        change Continuous ((Set.Icc 0 T ×ˢ U).domRestrict fun q : ℝ × M =>
+          tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
+            (e (bivectorIndex3 ij.1).1 q) (e (bivectorIndex3 ij.1).2 q)
+            (e (bivectorIndex3 ij.2).2 q) (e (bivectorIndex3 ij.2).1 q))
+        exact continuousOn_iff_continuous_domRestrict.mp (hentry ij.1 ij.2))
+    exact (PiLp.continuous_toLp (p := 2) (β := fun _ : Fin 3 × Fin 3 => ℝ)).comp_continuousOn hfun
+  have hnorm_cont : ContinuousOn (fun q : ℝ × M =>
+      4 * ‖matrixToEuclidean (fun i j : Fin 3 =>
+        tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
+          (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
+          (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q))‖ ^ 2)
+      (Set.Icc 0 T ×ˢ U) :=
+    continuousOn_const.mul (hmat.norm.pow 2)
+  refine hnorm_cont.congr ?_
   intro q hq
-  change normSq0S (I := I) (S.base.metric q.1) q.2 4
-      ((⟨S.base.rm04 q.1 q.2, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.base.metric q.1) q.2⟩ :
-        algebraicCurvatureTensorSubmodule (I := I) (M := M) q.2) :
-        Tensor04At (I := I) (M := M) q.2) =
-    4 * (∑ a : Fin 3, ∑ b : Fin 3,
-        (tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 a).1 q) (e (bivectorIndex3 a).2 q)
-          (e (bivectorIndex3 b).2 q) (e (bivectorIndex3 b).1 q)) ^ 2)
-  have hframe := normSq0S_eq_four_mul_matrixNormSq_of_frame (I := I) (M := M)
+  exact normSq0S_eq_four_mul_matrixNormSq_of_frame (I := I) (M := M)
     (S.base.metric q.1) q.2 (hdim q.2) (fun a => e a q)
     (by intro a b; exact he_orth a b q hq)
     ⟨S.base.rm04 q.1 q.2, metricRm04At_mem_algebraicCurvatureTensorSubmodule
       (I := I) (S.base.metric q.1) q.2⟩
-  have hnorm : ‖matrixToEuclidean (fun i j : Fin 3 =>
-        tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-          (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q))‖ ^ 2 =
-      ∑ a : Fin 3, ∑ b : Fin 3,
-        (tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 a).1 q) (e (bivectorIndex3 a).2 q)
-          (e (bivectorIndex3 b).2 q) (e (bivectorIndex3 b).1 q)) ^ 2 := by
-    have hsum := inner_matrixToEuclidean
-      (matrixToEuclidean (fun i j : Fin 3 =>
-        tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-          (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-          (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q)))
-      (fun i j : Fin 3 => tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-        (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-        (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q))
-    calc
-      ‖matrixToEuclidean (fun i j : Fin 3 =>
-          tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-            (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-            (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q))‖ ^ 2
-          = inner ℝ (matrixToEuclidean (fun i j : Fin 3 =>
-              tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-                (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-                (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q)))
-              (matrixToEuclidean (fun i j : Fin 3 =>
-              tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-                (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-                (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q))) := by
-            rw [norm_sq_eq_re_inner (𝕜 := ℝ) (matrixToEuclidean (fun i j : Fin 3 =>
-              tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-                (e (bivectorIndex3 i).1 q) (e (bivectorIndex3 i).2 q)
-                (e (bivectorIndex3 j).2 q) (e (bivectorIndex3 j).1 q)))]
-            simp
-      _ = ∑ a : Fin 3, ∑ b : Fin 3,
-            (tensor04StandardAt (I := I) (M := M) (S.base.rm04 q.1 q.2)
-              (e (bivectorIndex3 a).1 q) (e (bivectorIndex3 a).2 q)
-              (e (bivectorIndex3 b).2 q) (e (bivectorIndex3 b).1 q)) ^ 2 := by
-            rw [hsum, Fintype.sum_prod_type]
-            simp [matrixToEuclidean, pow_two]
-  rw [hframe]
-  rw [hnorm]
 
 omit [SigmaCompactSpace M] in
 private theorem tensor04FiberNorm_rm04_continuousOn

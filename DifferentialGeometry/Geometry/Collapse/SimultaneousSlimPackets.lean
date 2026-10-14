@@ -290,8 +290,22 @@ theorem eventually_simultaneous_local_cover_with_slim_and_edge_packets
   filter_upwards [h w hw hww hwc T V hT hTΛ hTV X g hmetric α hα hstand,
     eventually_simultaneous_analytic_data hdim g hmetric hα hstand K A hA hder hΛ hw hwc,
     hα.eventually_gt_atTop (2 * (β 1)⁻¹)] with i hi han hαβ
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hsecL, -, -, -, -, -, -, -, -, -, -, -, Js, Je, hJsfin, hJsS,
-    hJsdisj, hJscov, hJsmult, hJefin, hJeE, -, hJecovE, -, -, hcollar, -⟩ := hi
+  obtain ⟨ρ, hρpos, hρ⟩ := hi
+  have hρsm := hρ.1
+  have hρlip := hρ.2.1
+  have hρb := hρ.2.2.1
+  have hsecL := hρ.2.2.2.1
+  obtain ⟨J, hJ⟩ := hρ.2.2.2.2.2.2.2.2.2
+  obtain ⟨Js, Je, hfamilies⟩ := hJ.2.2.2.2.2
+  have hJsfin := hfamilies.1
+  have hJsS := hfamilies.2.1
+  have hJsdisj := hfamilies.2.2.1
+  have hJscov := hfamilies.2.2.2.1
+  have hJsmult := hfamilies.2.2.2.2.1
+  have hJefin := hfamilies.2.2.2.2.2.1
+  have hJeE := hfamilies.2.2.2.2.2.2.1
+  have hJecovE := hfamilies.2.2.2.2.2.2.2.2.1
+  have hcollar := hfamilies.2.2.2.2.2.2.2.2.2.2.2.1
   obtain ⟨-, -, -, hdata⟩ := han
   obtain ⟨F, hF0, hFL, hF⟩ := hcollar
   refine ⟨ρ, hρpos, hρsm, hρlip, hρb, fun p => hdata p (ρ p) (hρpos p) (hρb p).2.le, Js, hJsfin,

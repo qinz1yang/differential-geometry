@@ -158,6 +158,17 @@ theorem circleTable_ZB_BPC (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 *
 
 end BoundarySupply
 
+private theorem circleTable_choose_six_BPC
+    {ι α₁ α₂ α₃ α₄ α₅ α₆ : Type*}
+    {P : ι → α₁ → α₂ → α₃ → α₄ → α₅ → α₆ → Prop}
+    (h : ∀ i, ∃ a₁ a₂ a₃ a₄ a₅ a₆, P i a₁ a₂ a₃ a₄ a₅ a₆) :
+    ∃ (f₁ : ι → α₁) (f₂ : ι → α₂) (f₃ : ι → α₃)
+      (f₄ : ι → α₄) (f₅ : ι → α₅) (f₆ : ι → α₆),
+      ∀ i, P i (f₁ i) (f₂ i) (f₃ i) (f₄ i) (f₅ i) (f₆ i) := by
+  classical
+  choose f₁ f₂ f₃ f₄ f₅ f₆ hf using h
+  exact ⟨f₁, f₂, f₃, f₄, f₅, f₆, hf⟩
+
 open Classical in
 /-- **PORT TARGET (CIRCLE (TCP03–TCP06), stage `0`)**: the interior stage table of the actual slot
 (PortTargets v3.1), STRENGTHENED: the frozen premises `Γ < 1`, `sg < Γ³/(100·tcpGraphConst)` and
@@ -316,9 +327,13 @@ theorem port_circle_interior_table_BAUGP {ν Γ sg eg : ℝ} (hΓ : 0 < Γ)
   have e5 : (10 : ℝ) ^ 5 = 100000 := by norm_num
   rw [e6, e5] at h4
   have hΔ1 : 1 ≤ Δ := by linarith only [hΔ]
-  choose Acf ccf A1f c1f Bτf cτf hprops hTG hscl using fun a : S.CircleIdx_BAUGD =>
-    hrowΔ S h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23
-      h24 h25 h26 h27 h28 h29 h30 h31 a
+  obtain ⟨Acf, ccf, A1f, c1f, Bτf, cτf, hdata⟩ :=
+    circleTable_choose_six_BPC (fun a : S.CircleIdx_BAUGD =>
+      hrowΔ S h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23
+        h24 h25 h26 h27 h28 h29 h30 h31 a)
+  have hprops := fun i => (hdata i).1
+  have hTG := fun i => (hdata i).2.1
+  have hscl := fun i => (hdata i).2.2
   choose jref pre hpre using fun x : (actualSlotsV2_BAUGD S).stageCloud 0 =>
     S.exists_core_of_mem_stageCloud_zero_BPC x.2
   have hrp : ∀ x : (actualSlotsV2_BAUGD S).stageCloudEnlarged 0, ∃ r : W.pieceInterior ⊤,

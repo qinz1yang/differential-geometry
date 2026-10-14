@@ -393,6 +393,62 @@ theorem norm_le_of_tagWeight_SGP4_BAUGP
 
 end TagBounds
 
+/-- The own scalar model agrees to first order with the affine block on its plateau. -/
+private theorem own_tag_plateau_bounds_SGP4_BAUGP {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (ι : WithLp 2 (ℝ × ℝ) →ₗᵢ[ℝ] F) {ℓ a d r M1 M2 : ℝ} {v dv : F}
+    (hℓ : 0 < ℓ) (ha : |a| ≤ 8 * ℓ)
+    (hv : ‖r⁻¹ • v - ι (sgpModelBlock ℓ 1 a)‖ ≤ 0)
+    (hdv : ‖r⁻¹ • dv - ι (fderiv ℝ (sgpModelBlock ℓ 1) a d)‖ ≤ 0)
+    (hM1 : 0 ≤ M1) (hM2 : 0 ≤ M2) :
+    ‖r⁻¹ • v - ι (WithLp.toLp 2 (a, (1 : ℝ)))‖ ≤ M1 ∧
+      ‖r⁻¹ • dv - fderiv ℝ (fun y : ℝ => ι (WithLp.toLp 2 (y, (1 : ℝ)))) a d‖ ≤ M2 := by
+  have hW : sgpModelBlock ℓ 1 a = WithLp.toLp 2 (a, (1 : ℝ)) := by
+    have hp := sgpProfile_eq_one hℓ ha
+    unfold sgpProfile at hp
+    simp only [sgpModelBlock_apply, one_mul, hp]
+  have hG : DifferentiableAt ℝ
+      (fun y : ℝ => (WithLp.toLp 2 (y, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) a :=
+    ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.differentiableAt).comp a
+      (differentiableAt_id.prodMk (differentiableAt_const _))
+  have hd := fderiv_isometry_comp_apply_SGP4 ι hG d
+  rw [fderiv_ownScalar_apply_SGP4, ← fderiv_sgpModelBlock_one_apply_SGP3 hℓ ha d] at hd
+  rw [hW] at hv
+  rw [hd]
+  exact ⟨hv.trans hM1, hdv.trans hM2⟩
+
+/-- Transfer an actual block through the plateau model using its local formula and coordinate. -/
+private theorem own_tag_block_plateau_bounds_SGP4_BAUGP
+    {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
+    [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
+    [ChartedSpace HM M] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (ι : WithLp 2 (ℝ × ℝ) →ₗᵢ[ℝ] F) {Bk : M → F} {U : M → ℝ} {x : M}
+    {r ℓ M1 M2 : ℝ} (hr : r ≠ 0) (hℓ : 0 < ℓ) (ha : |U x| ≤ 8 * ℓ)
+    (heq : Bk =ᶠ[𝓝 x] fun y => r • ι (sgpModelBlock ℓ 1 (U y)))
+    (hU : MDifferentiableAt I 𝓘(ℝ, ℝ) U x) (w : TangentSpace I x)
+    (hM1 : 0 ≤ M1) (hM2 : 0 ≤ M2) :
+    ‖r⁻¹ • Bk x - ι (WithLp.toLp 2 (U x, (1 : ℝ)))‖ ≤ M1 ∧
+      ‖r⁻¹ • mvfderiv I Bk x w -
+        fderiv ℝ (fun y : ℝ => ι (WithLp.toLp 2 (y, (1 : ℝ)))) (U x)
+          (mvfderiv I U x w)‖ ≤ M2 := by
+  have hWd : Differentiable ℝ (sgpModelBlock ℓ 1) :=
+    (contDiff_sgpModelBlock _ _).differentiable (by simp)
+  have hBx : Bk x = r • ι (sgpModelBlock ℓ 1 (U x)) := heq.eq_of_nhds
+  have hDx : mvfderiv I Bk x w =
+      r • ι (fderiv ℝ (sgpModelBlock ℓ 1) (U x) (mvfderiv I U x w)) := by
+    have hG : DifferentiableAt ℝ (fun u => r • ι (sgpModelBlock ℓ 1 u)) (U x) :=
+      ((r • ι.toContinuousLinearMap).differentiableAt).comp (U x) (hWd (U x))
+    have hm := (hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt).congr_of_eventuallyEq heq
+    rw [mvfderiv_apply_LC, hm.mfderiv]
+    change fderiv ℝ (fun u => r • ι (sgpModelBlock ℓ 1 u)) (U x) (mvfderiv I U x w) = _
+    exact fderiv_clm_comp_apply_SGP4 (r • ι.toContinuousLinearMap) (hWd (U x))
+      (mvfderiv I U x w)
+  have hrr : ∀ v : F, r⁻¹ • r • v = v := fun v => by
+    rw [smul_smul, inv_mul_cancel₀ hr, one_smul]
+  refine own_tag_plateau_bounds_SGP4_BAUGP ι hℓ ha ?_ ?_ hM1 hM2
+  · simp only [hBx, hrr, sub_self, norm_zero, le_refl]
+  · simp only [hDx, hrr, sub_self, norm_zero, le_refl]
+
 section AllTags
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -456,9 +512,10 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
   have hΔ0 : 0 < Δ := lt_of_lt_of_le one_pos hΔ
   have hri := hρ i.1
   have hB := one_le_sgpBlockBound
-  have hκ : 0 ≤ 4 * sgpBlockBound * θ := by positivity
-  have hκν : 0 ≤ 4 * sgpBlockBound * θ * ν := by positivity
-  have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := by positivity
+  have hκ : 0 ≤ 4 * sgpBlockBound * θ :=
+    mul_nonneg (mul_nonneg (by norm_num) (zero_le_one.trans hB)) hθ0
+  have hκν : 0 ≤ 4 * sgpBlockBound * θ * ν := mul_nonneg hκ hν
+  have hℓ : (0 : ℝ) < 10 ^ 5 * Δ := mul_pos (by norm_num) hΔ0
   set Fq := blockMap (cgpRadius_BAUGP Q Z) (sgpQ3Cutoff_BAUGP Q Z)
     (cgpCoord_BAUGP Q Z) with hFq
   -- `|σ dη_i(w)| ≤ 2ν` for a sign of size at most one
@@ -491,6 +548,47 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
     intro t hz
     rw [hz]
     simp [tsupport]
+  -- Prove the own tag without substituting through the dependent comparison inputs.
+  have hown :
+    ‖(ρ i.1)⁻¹ • blockMap (cgpRadius_BAUGP Q Z) (sgpQ3Cutoff_BAUGP Q Z)
+        (cgpCoord_BAUGP Q Z) x (.inr (.inl i)) -
+      sgpFullTag_BAUGP Q Z i sgn c zsgn zc (.inr (.inl i))
+        ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord_BCG2 x)‖ ≤
+        4 * sgpBlockBound * θ * sgpTagWeight_BAUGP Q Z i (.inr (.inl i)) ∧
+    ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (cgpRadius_BAUGP Q Z)
+        (sgpQ3Cutoff_BAUGP Q Z) (cgpCoord_BAUGP Q Z) y (.inr (.inl i))) x w -
+      fderiv ℝ (sgpFullTag_BAUGP Q Z i sgn c zsgn zc (.inr (.inl i)))
+        ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord_BCG2 x)
+        (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord_BCG2 x w)‖ ≤
+        4 * sgpBlockBound * θ * ν * sgpTagWeight_BAUGP Q Z i (.inr (.inl i)) := by
+    have hfull : sgpFullTag_BAUGP Q Z i sgn c zsgn zc (.inr (.inl i)) =
+        sgpSlimModelBlock_BAUGP Q i sgn c i := rfl
+    rw [hfull]
+    have hw : sgpTagWeight_BAUGP Q Z i (.inr (.inl i)) = 1 := by
+      change (if i = i ∨ i.1 ∈ sgpSlimList_BAUGP Q.slim i.1 then (1 : ℝ) else 0) = 1
+      exact ite_eq_left (Or.inl rfl)
+    rw [hw, mul_one, mul_one]
+    have hi := (Set.Finite.mem_toFinset _).mp i.2
+    have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (Q.slim.centre i.1 hi).coord_BCG2 x :=
+      ((Q.slim.centre i.1 hi).contMDiffOn_coord_BAUGA.contMDiffAt
+        (isOpen_ball.mem_nhds hxL)).mdifferentiableAt (by simp)
+    have heq : (fun y => blockMap (cgpRadius_BAUGP Q Z)
+        (sgpQ3Cutoff_BAUGP Q Z) (cgpCoord_BAUGP Q Z) y (.inr (.inl i))) =ᶠ[𝓝 x]
+        fun y => ρ i.1 • sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) 1
+          ((Q.slim.centre i.1 hi).coord_BCG2 y)) := by
+      filter_upwards [slim_cutoff_eventuallyEq_KA2_BAUGP Q hi hxL] with y hy
+      change WithLp.toLp 2 ((ρ i.1 * Q.slim.cutoff_BCNT i.1 y) •
+        planeAxis ((Q.slim.centre i.1 hi).coord_BCG2 y), ρ i.1 * Q.slim.cutoff_BCNT i.1 y) = _
+      simpa only [div_self hri.ne', one_mul] using (slim_block_eq_SGP4 hri hri hy)
+    have hmodel : sgpSlimModelBlock_BAUGP Q i sgn c i =
+        fun y => sgpBlockEmbed (WithLp.toLp 2 (y, (1 : ℝ))) := by
+      funext y
+      unfold sgpSlimModelBlock_BAUGP
+      rw [ite_eq_left rfl]
+      rfl
+    rw [hmodel]
+    exact own_tag_block_plateau_bounds_SGP4_BAUGP sgpBlockEmbed hri.ne' hℓ
+      (by simpa only [mul_assoc] using hη) heq hηd w hκ hκν
   rcases t with j | j | j | k | bb
   · exact hnull _ (hempty _ rfl) rfl
   · -- slim tags
@@ -498,57 +596,13 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
     have hfull : sgpFullTag_BAUGP Q Z i sgn c zsgn zc (.inr (.inl j)) =
         sgpSlimModelBlock_BAUGP Q i sgn c j := rfl
     by_cases hji : j = i
-    · -- the own tag: error zero
-      subst hji
-      rw [hfull]
-      have hw : sgpTagWeight_BAUGP Q Z j (.inr (.inl j)) = 1 := by
-        simp [sgpTagWeight_BAUGP]
-      rw [hw, mul_one, mul_one]
-      have hss : ρ j.1 / ρ j.1 = 1 := div_self hri.ne'
-      have ha8 : |1 * (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x + 0| ≤
-          8 * (10 ^ 5 * Δ) := by rw [one_mul, add_zero]; linarith only [hη]
-      obtain ⟨h1, h2⟩ := sgp04_slim_tag_SGP4_BAUGP Q Z hΔ j j hxL (by rw [hss]; norm_num)
-        (σ := 1) (c := 0) (θ := 0)
-        (a := (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x)
-        (dη := mvfderiv 𝓘(ℝ, E3) (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2
-          x w) zero_le_one w hν
-        (by rw [hss]; simp) (by rw [hss]; simp) (hdv 1 (by norm_num))
-      have hmodel : sgpSlimModelBlock_BAUGP Q j sgn c j =
-          fun y => sgpBlockEmbed (WithLp.toLp 2 (y, (1 : ℝ))) := by
-        funext y
-        simp [sgpSlimModelBlock_BAUGP, sgpBlockEmbed_apply]
-      rw [hss] at h1 h2
-      have hW : sgpModelBlock (10 ^ 5 * Δ) 1
-          (1 * (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x + 0) =
-          WithLp.toLp 2 ((Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x,
-            (1 : ℝ)) := by
-        rw [sgpModelBlock_apply, one_mul, add_zero, one_mul]
-        have hp := sgpProfile_eq_one hℓ (by rw [one_mul, add_zero] at ha8; exact ha8)
-        unfold sgpProfile at hp
-        rw [hp, one_mul, mul_one]
-      have hdW : fderiv ℝ (sgpModelBlock (10 ^ 5 * Δ) 1)
-          (1 * (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x + 0)
-          (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2
-            x w) = WithLp.toLp 2 (mvfderiv 𝓘(ℝ, E3)
-              (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x w, (0 : ℝ)) :=
-        fderiv_sgpModelBlock_one_apply_SGP3 hℓ ha8 _
-      rw [hW] at h1
-      rw [one_mul (mvfderiv 𝓘(ℝ, E3) _ x w), hdW] at h2
-      have hG : ∀ y : ℝ,
-          DifferentiableAt ℝ (fun y : ℝ => (WithLp.toLp 2 (y, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) y :=
-        fun y => ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.differentiableAt).comp y
-          (differentiableAt_id.prodMk (differentiableAt_const _))
-      have hd := fderiv_isometry_comp_apply_SGP4 sgpBlockEmbed
-        (hG ((Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x))
-        (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord_BCG2 x w)
-      rw [fderiv_ownScalar_apply_SGP4] at hd
-      rw [hmodel, hd]
-      simp only [mul_zero, zero_mul] at h1 h2
-      exact ⟨h1.trans hκ, h2.trans hκν⟩
+    · -- the own tag
+      simpa only [hji] using hown
     rw [hfull]
     by_cases hjl : j.1 ∈ sgpSlimList_BAUGP Q.slim i.1
     · have hw : sgpTagWeight_BAUGP Q Z i (.inr (.inl j)) = 1 := by
-        simp [sgpTagWeight_BAUGP, hjl]
+        change (if j = i ∨ j.1 ∈ sgpSlimList_BAUGP Q.slim i.1 then (1 : ℝ) else 0) = 1
+        exact ite_eq_left (Or.inr hjl)
       rw [hw, mul_one, mul_one]
       have hs := (sgpSlimList_bounds_BAUGP Q hΔ0 hΛ hLΛ hjl).2.1
       have hWd : Differentiable ℝ (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1)) :=
@@ -556,7 +610,7 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
       have hmodel : sgpSlimModelBlock_BAUGP Q i sgn c j = fun y =>
           sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (sgn j.1 * y + c j.1)) := by
         funext y
-        simp [sgpSlimModelBlock_BAUGP, hji, hjl]
+        simp only [sgpSlimModelBlock_BAUGP, ite_eq_right hji, ite_eq_left hjl]
       have hd := fderiv_isometry_comp_apply_SGP4 sgpBlockEmbed
         (G := fun y => sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1) (sgn j.1 * y + c j.1))
         (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord_BCG2 x)
@@ -588,7 +642,7 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
         exact hjl ⟨hj, x, hx, hxD⟩
       refine hnull _ hx ?_
       funext y
-      simp [sgpFullTag_BAUGP, sgpSlimModelBlock_BAUGP, hji, hjl]
+      simp only [sgpFullTag_BAUGP, sgpSlimModelBlock_BAUGP, ite_eq_right hji, ite_eq_right hjl]
   · exact hnull _ (hempty _ rfl) rfl
   · -- zero tags
     have hk := (Set.Finite.mem_toFinset _).mp k.2
@@ -597,7 +651,8 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
     rw [hfull]
     by_cases hm : sgpZeroMeets_BAUGP Z (Δ := Δ) (ρ := ρ) i.1 k.1 hk
     · have hw : sgpTagWeight_BAUGP Q Z i (.inr (.inr (.inr (.inl k)))) = 1 := by
-        simp [sgpTagWeight_BAUGP, hm]
+        change (if sgpZeroMeets_BAUGP Z (Δ := Δ) (ρ := ρ) i.1 k.1 hk then (1 : ℝ) else 0) = 1
+        exact ite_eq_left hm
       rw [hw, mul_one, mul_one]
       obtain ⟨hs0, hrad, hv, hder⟩ := hzero k.1 hk hm
       have hWd : Differentiable ℝ (zeroModelBlock ((Z.zero k.1 hk).radius / ρ i.1)) :=
@@ -606,7 +661,7 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
           sgpBlockEmbed (zeroModelBlock ((Z.zero k.1 hk).radius / ρ i.1)
             (zsgn k.1 * y + zc k.1)) := by
         funext y
-        simp [sgpZeroModelBlock_BAUGP, hm]
+        simp only [sgpZeroModelBlock_BAUGP, ite_eq_left hm]
       have hd := fderiv_isometry_comp_apply_SGP4 sgpBlockEmbed
         (G := fun y => zeroModelBlock ((Z.zero k.1 hk).radius / ρ i.1) (zsgn k.1 * y + zc k.1))
         (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord_BCG2 x)
@@ -621,7 +676,7 @@ theorem sgp04_tag_bounds_SGP4_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 10
         exact hm ⟨x, hx, hxD⟩
       refine hnull _ hx ?_
       funext y
-      simp [sgpFullTag_BAUGP, sgpZeroModelBlock_BAUGP, hm]
+      simp only [sgpFullTag_BAUGP, sgpZeroModelBlock_BAUGP, ite_eq_right hm]
   · exact hnull _ (hempty _ rfl) rfl
 
 

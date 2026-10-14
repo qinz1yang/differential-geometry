@@ -247,7 +247,7 @@ theorem edge_chart_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
   have : LocallyCompactSpace (W.pieceInterior ⊤) :=
     Manifold.locallyCompact_of_finiteDimensional (𝓡 3)
   obtain ⟨-, hΔ, -⟩ := C.std
-  have hσ : σc ≤ 1 / 4 := by linarith
+  have hσ : σc ≤ 1 / 4 := le_trans hσc (by norm_num)
   have hy' := hy
   obtain ⟨p₀, hp₀, hfp₀⟩ := hy'
   obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hp₀.1
@@ -259,7 +259,8 @@ theorem edge_chart_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
   obtain ⟨O, hO⟩ := C.exists_active_of_source_OWF 1 hp₀
   obtain ⟨hd₀, hη₀, ht₀⟩ := hq₀Y
   obtain ⟨V, δ, ζ, hV, hmem, hδ, hζs, -, hl⟩ :=
-    C.edge_localInverse_OWF hσ hb O hO j hd₀ (by linarith) (by linarith)
+    C.edge_localInverse_OWF hσ hb O hO j hd₀
+      (by linarith only [hη₀, hΔ]) (by linarith only [ht₀, hΔ])
   -- the open mapping at `q₀`
   have hq₀piece : C.toChain.stageMap 1 q₀.val ∈
       ratioPiece_BBP (S.edgeKappa_BBP j) (S.edgeMarker_BAUGD j) (S.rho j.1) Δ := by
@@ -292,7 +293,8 @@ theorem edge_chart_OWF (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     obtain ⟨j', hj'⟩ := Set.mem_iUnion.mp hp.1
     obtain ⟨q, rfl, ⟨hd, hη, ht⟩, -⟩ := C.edge_loc41_OWF hc hC j' hj' hp.2
     exact C.toChain.native_scope_V2_BAUGD 1 O hO q.val
-      (C.edge_plateau_cutoff_BBP j' hd (by linarith) (by linarith))
+      (C.edge_plateau_cutoff_BBP j' hd
+        (by linarith only [hη, hΔ]) (by linarith only [ht, hΔ]))
   have hq₀U : q₀.val ∈ C.edgeParentSet_OWF :=
     (C.baseSource_one_eq_edgeParent_OWF ▸ hq₀X : q₀.val ∈ C.edgeParentSet_OWF ∩ _).1
   obtain ⟨σ₀, Mk, Dset, hMk, hDo, hyMk, -, hσs, hσb, hσc'⟩ :=

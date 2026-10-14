@@ -406,7 +406,7 @@ theorem exists_boundaryEdgeSpec_of_port_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (h
       S.edgeRow_BIF, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
   obtain ⟨Ψ, Kint, Pc, rpre, pre, ref, hM, hOWN, hQ, hTG, hSEL1, hSEL2, hLOC, hCOV, hPRE, hMCb, hPP,
     hSB, hFM, hZB⟩ := hport
-  rw [← actualSlotsV2_stageTags_BAUGD] at hOWN hQ hTG
+  rw [← actualSlotsV2_stageTags_BAUGD S] at hOWN hQ hTG
   have href : ∀ x, ref x ∈ S.stageCentres_BIF 1 := fun x => (hSEL2 x).1
   have hpre : ∀ x, (actualSlotsV2_BAUGD S).stageProj 1 (S.boundaryOriginalMap (pre x).val) = x.1 ∧
       (letI := inducedMetricSpace S.completion.metric
@@ -416,28 +416,19 @@ theorem exists_boundaryEdgeSpec_of_port_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (h
   have hM' : ∀ a ∈ S.stageCentres_BIF 1, ContDiff ℝ 2 (Kint a ∘ Ψ a) := fun a ha => (hM a ha).1
   have hin := S.edge_normal_inputs_BAUGC
   have hΔ0 : (0 : ℝ) ≤ Δ := zero_le_one.trans hΔ1
-  refine ⟨portTable_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre
-    pre ref href hSEL1 hpre, ?_⟩
-  refine
-    { prune_slot := ?_
-      cloud_subset := ?_
-      radius_mcb := ?_
-      preimage_comparable := ?_
-      dimension := ?_
-      cloudy := ?_
-      normal := ?_
-      small_pp := ?_
-      scale_zero := ?_
-      small_block := ?_
-      full_marker := ?_
-      zero_block := ?_ }
-  · exact portTable_prune_slot_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre
+  refine ⟨portTable_BAUGC (S := S) (E := ℝ) (actualSlotsV2_BAUGD S) 1
+    S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact portTable_prune_slot_BAUGC (S := S) (E := ℝ)
+      (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre
   · exact actualSlotsV2_cloud_subset_BAUGD S hΔ0 1
-  · exact radius_mcb_of_port_BAUGC hMCb
+  · exact radius_mcb_of_port_BAUGC (S := S) (Φ := actualSlotsV2_BAUGD S) (st := 1) (sg := sg) hMCb
   · exact hPREt
-  · exact portTable_dimension_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre
+  · exact portTable_dimension_BAUGC (S := S) (E := ℝ)
+      (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre
       (by rw [Module.finrank_self]; rfl) Pc hM' (fun a ha => (hOWN a ha).2.1) hQ
-  · exact portTable_cloudy_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre
+  · exact portTable_cloudy_BAUGC (S := S) (E := ℝ) (Cj := egpGraphConst) (eg' := eg / 2) (Γ := Γ) (sg := sg)
+      (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre
       hΛ hΔ1 hβ1 hΛΔ hreq hsep hθ egpGraphConst_pos_BAUGC hΓ hΓ1 hsg hsgΓ hsgC hnum.2.2.2.2.2 hnum.2.2.2.1
       (fun a y => (letI := inducedMetricSpace S.completion.metric; dist y a < 100 * Δ * S.rho a) ∧
           |S.edgeEta_BIF a y| ≤ 8 * Δ ∧ S.edgeHeightRaw y ≤ 8 * Δ) Pc
@@ -447,17 +438,24 @@ theorem exists_boundaryEdgeSpec_of_port_BAUGC {Γ sg eg : ℝ} (hΓ : 0 < Γ) (h
         (hSEL2 x).2.1.2.2.trans (mul_le_mul_of_nonneg_right (by norm_num) hΔ0)⟩) hLOC hCOV
       (fun x hx q hq => (hPRE x hx q hq).2.1)
       (actualSlotsV2_stageCloud_subset_BAUGD S hΔ0 1) hin.2.1 hin.2.2.1
-  · exact portTable_normal_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre
+  · exact portTable_normal_BAUGC (S := S) (E := ℝ) (eg := eg) (eg' := eg / 2)
+      (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre
       hΛ hΔ1 hμ hτ hΔΛ hV hβ1 hb he hΛΔ hreq hsep hθ hnum.2.2.2.2.1 hin.1 hin.2.1 hin.2.2.1
       hin.2.2.2 hM' (fun x hx q hq => ⟨(hPRE x hx q hq).2.1, (hPRE x hx q hq).2.2⟩)
-      (fun x hx q hq w => (hTG _ (href _) q (hPRE x hx q hq).1).2 w)
-      (fun x hx q hq u => S.edgeEta_deriv_le_BAUGC hσc0 hσc1 (href _) (hPRE x hx q hq).1.1 u)
-  · exact portTable_small_pp_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hPP
-  · exact portTable_scale_zero_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM'
+      (fun x hx q hq w => (hTG (ref ⟨x, hx⟩) (href ⟨x, hx⟩) q (hPRE x hx q hq).1).2 w)
+      (fun x hx q hq u => S.edgeEta_deriv_le_BAUGC hσc0 hσc1 (a := ref ⟨x, hx⟩) (q := q)
+        (href ⟨x, hx⟩) (hPRE x hx q hq).1.1 u)
+  · exact portTable_small_pp_BAUGC (S := S) (E := ℝ)
+      (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hPP
+  · exact portTable_scale_zero_BAUGC (S := S) (E := ℝ)
+      (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM'
       (fun h => absurd h (by decide))
-  · exact portTable_small_block_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hSB
-  · exact portTable_full_marker_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hFM
-  · exact portTable_zero_block_BAUGC (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hZB
+  · exact portTable_small_block_BAUGC (S := S) (E := ℝ)
+      (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hSB
+  · exact portTable_full_marker_BAUGC (S := S) (E := ℝ)
+      (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hFM
+  · exact portTable_zero_block_BAUGC (S := S) (E := ℝ)
+      (actualSlotsV2_BAUGD S) 1 S.edgeEta_BIF S.edgeRow_BIF Ψ Kint rpre pre ref href hSEL1 hpre hM' hZB
 
 open Classical in
 /-- **The slim stage of the actual slot v2 with its spec V3, from the slim port output** (the

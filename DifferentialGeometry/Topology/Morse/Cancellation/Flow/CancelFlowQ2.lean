@@ -259,9 +259,16 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
   have hε := c.hε
   have hrm := c.hrmq
   have hδε := k.δ_sq_lt
+  have hprod_bound : 4 * (4 * k.δ ^ 2 * ‖posPart c.d.hk y‖ ^ 2) ≤ hk.ρ₁ ^ 4 := by
+    calc
+      4 * (4 * k.δ ^ 2 * ‖posPart c.d.hk y‖ ^ 2) =
+          16 * k.δ ^ 2 * ‖posPart c.d.hk y‖ ^ 2 := by ring
+      _ ≤ 16 * k.δ ^ 2 * k.ν ^ 2 :=
+        mul_le_mul_of_nonneg_left hv2 (mul_nonneg (by norm_num) (sq_nonneg k.δ))
+      _ ≤ hk.ρ₁ ^ 4 := hk.hδarm
   set x := c.d.χ y with hxdef
   obtain ⟨t₁, ht₁, hft, hstay, -⟩ := exists_exit_mem_leftTube (D := c.D) c.hfs c.hq c.hε (y := y)
-    (by nlinarith) (by
+    (by linarith only [hv2, hν, hrm, hε]) (by
       intro h
       have hzero := congrArg (fun z => ‖z‖ ^ 2) h
       simp only [norm_zero, zero_pow two_ne_zero] at hzero
@@ -270,15 +277,15 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
       exact hpos.ne' hzero)
     (by
       rw [morseNormalForm_split, hneg2]
-      nlinarith [sq_nonneg ‖posPart c.d.hk y‖])
-    (ρ := hk.ρ₁) (by rw [hneg2]; nlinarith [hk.hδarm, k.ν_sq])
+      nlinarith only [hδε, hv2, hν, hε, sq_nonneg ‖posPart c.d.hk y‖])
+    (ρ := hk.ρ₁) (by rw [hneg2]; exact hprod_bound)
   have hmodel : ∀ s ∈ Icc 0 t₁, c.D.flow s x ∈ c.d.χ '' {z | morseNorm n z < c.D.rm q c.hq} := by
     intro s hs
     refine image_mono (fun z hz => ?_) (hstay s hs)
     change morseNorm n z < c.D.rm q c.hq
     have hz' : morseNorm n z ^ 2 ≤ 2 * c.ε + 2 * ‖posPart c.d.hk y‖ ^ 2 := hz
     exact (pow_lt_pow_iff_left₀ (ModelField.morseNorm_nonneg z) c.rmq_pos.le two_ne_zero).1
-      (by nlinarith)
+      (by nlinarith only [hz', hv2, hν, hrm])
   set γ : ℝ → Fin n → ℝ := fun s => c.d.χ.symm (c.D.flow s x) with hγ
   have hγ' : ∀ s ∈ Icc 0 t₁, HasDerivAt γ (ModelField.modelField c.d.k c.d.r₀ (γ s)) s :=
     hasDerivAt_symm_flow_Icc (D := c.D) c.hq hmodel
@@ -327,12 +334,7 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
     have e : (c.σ * uq c.d.hk c.hkq (γ s)) * (c.σ * uq c.d.hk c.hkq y) =
         uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s x)) * uq c.d.hk c.hkq y := by
       change (c.σ * uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s x))) * (c.σ * uq c.d.hk c.hkq y) = _
-      calc
-        (c.σ * uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s x))) *
-            (c.σ * uq c.d.hk c.hkq y) =
-          c.σ ^ 2 * (uq c.d.hk c.hkq (c.d.χ.symm (c.D.flow s x)) *
-            uq c.d.hk c.hkq y) := by ring
-        _ = _ := by rw [pow_two c.σ, hσ2, one_mul]
+      rw [mul_mul_mul_comm, hσ2, one_mul]
     have hpos : 0 < (c.σ * uq c.d.hk c.hkq (γ s)) * (c.σ * uq c.d.hk c.hkq y) := by
       rw [e]; exact hprod
     exact neg_of_mul_pos_left hpos hneg.le
@@ -361,7 +363,7 @@ theorem exists_f_le_a'_of_face (hk : k.Good) {y : Fin n → ℝ} (hy : y ∈ k.q
   have hprod := ModelField.normSq_negPart_mul_posPart_const c.d.hk hγ' t₁ (right_mem_Icc.2 ht₁)
   rw [hγ0, hneg2] at hprod
   have hharm := hk.harm (γ t₁) hnf (hsign t₁ (right_mem_Icc.2 ht₁))
-    (by rw [hprod]; nlinarith [hk.hδarm, k.ν_sq])
+    (by rw [hprod]; exact hprod_bound)
   rw [hz'γ] at hharm
   obtain ⟨havoid₂, hfT₂⟩ := hharm
   have hz'basin : z' ∉ c.D.basin p c.hp := c.notMem_basin_of_f_lt hfT₂

@@ -226,24 +226,12 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
   refine ContinuousMultilinearMap.ext (fun v => ?_)
   rw [unitModel_operatorFieldApplication_cometricDoubleTrace_eq_dualTrace (I := I) g₀ s
     (covGrad (I := I) (M := M) g₀ 0 (s + 1) V) x v]
-  rw [show ∑ k : Fin (Module.finrank ℝ E),
-      unitModel (I := I) (M := M) g₀ (s + 2) (covGrad (I := I) (M := M) g₀ 0 (s + 1) V) x
-        (Fin.cons (cometricLmodel (I := I) g₀ x
-            (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-              ((Module.finBasis ℝ E).cDualBasis k)))
-          (Fin.cons ((Module.finBasis ℝ E) k) v)) =
-      ∑ i : Fin (Module.finrank ℝ E),
-        unitModel (I := I) (M := M) g₀ (s + 2) (covGrad (I := I) (M := M) g₀ 0 (s + 1) V) x
-          (Fin.cons
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₀ x i x))
-            (Fin.cons
-              (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                (smoothOrthoFrame (I := I) g₀ x i x)) v)) from
-    cometric_dualTrace_eq_orthoFrame_diag
+  refine Eq.trans ?_
+    (cometric_dualTrace_eq_orthoFrame_diag
       (I := I) g₀ (s := s) x
       (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-      (unitModel (I := I) (M := M) g₀ (s + 2) (covGrad (I := I) (M := M) g₀ 0 (s + 1) V) x) v]
+      (unitModel (I := I) (M := M) g₀ (s + 2)
+        (covGrad (I := I) (M := M) g₀ 0 (s + 1) V) x) v).symm
   rw [unitModel_eq_toModel_unitEval_gen]
   have hsec : (covDivergence (I := I) (M := M) g₀ s V).toSection x =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -277,46 +265,16 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
         (LeviCivita (I := I) g₀)).toFun (fun z : M => V.toSection z) x
       (smoothOrthoFrame (I := I) g₀ x i x))
     (unitZeroSec (I := I) (M := M) x) v]
-  rw [show unitModel (I := I) (M := M) g₀ (s + 2)
-      (covGrad (I := I) (M := M) g₀ 0 (s + 1) V) x
+  have hcov := covGrad_toSection_apply_eval (I := I) (M := M) g₀ 0 (s + 1) V x
+    (unitZeroSec (I := I) (M := M) x)
+    (Fin.cons
+      (tangentSpaceModelContinuousLinearEquiv (I := I) x
+        (smoothOrthoFrame (I := I) g₀ x i x))
       (Fin.cons
         (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (smoothOrthoFrame (I := I) g₀ x i x))
-        (Fin.cons
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₀ x i x)) v)) =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-          (covGrad (I := I) (M := M) g₀ 0 (s + 1) V).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
-        (Fin.cons
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (smoothOrthoFrame (I := I) g₀ x i x))
-          (Fin.cons
-            (tangentSpaceModelContinuousLinearEquiv (I := I) x
-              (smoothOrthoFrame (I := I) g₀ x i x)) v)) from rfl]
-  rw [Tensor0SSpace.toModel_apply_model_vector,
-    Tensor0SSpace.toModel_apply_model_vector]
-  change Tensor0SSpace.eval
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-        (TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
-          (LeviCivita (I := I) g₀)).toFun (fun z : M => V.toSection z) x
-            (smoothOrthoFrame (I := I) g₀ x i x))
-        (unitZeroSec (I := I) (M := M) x))
-      (Fin.cons (smoothOrthoFrame (I := I) g₀ x i x)
-        (fun j => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v j))) =
-    Tensor0SSpace.eval
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-        (covGrad (I := I) (M := M) g₀ 0 (s + 1) V).toSection x)
-        (unitZeroSec (I := I) (M := M) x))
-      (Fin.cons (smoothOrthoFrame (I := I) g₀ x i x)
-        (Fin.cons (smoothOrthoFrame (I := I) g₀ x i x)
-          (fun j => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v j))))
-  have hcov := covGrad_apply_unit_eval (I := I) (M := M) g₀ (s + 1) V x
-    (Fin.cons (smoothOrthoFrame (I := I) g₀ x i x)
-      (Fin.cons (smoothOrthoFrame (I := I) g₀ x i x)
-        (fun j => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v j))))
+          (smoothOrthoFrame (I := I) g₀ x i x)) v))
   rw [tensorCovDerivAt_def] at hcov
+  rw [unitModel_eq_toModel_unitEval_gen]
   simpa only [ContinuousLinearEquiv.symm_apply_apply, vecTail_cons_eq,
     Fin.cons_zero] using hcov.symm
 

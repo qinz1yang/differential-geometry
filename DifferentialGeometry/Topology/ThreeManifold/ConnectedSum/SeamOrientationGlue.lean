@@ -1627,6 +1627,80 @@ theorem mem_qS_of_not_mem_qL_qR
   · exact absurd h2 hR
   · exact h3
 
+omit hRq hS in
+private theorem leftSmoothOrientation_reindex_apply_image (x : c.toBallChart.interior) :
+    Orientation.reindex ℝ csModel csIdx.symm
+        ((leftSmoothOrientation c d aD hLq).val
+          ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩)
+      = Orientation.map (Fin 3)
+        ((interiorLeft_isLocalDiffeomorph c.toBallChart d.toBallChart aD hLq).mfderivToContinuousLinearEquiv
+          (by simp) x).toLinearEquiv (M.orientation.orientation x) := by
+  have hgL : gL c d aD hLq
+      ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩ = x := gL_apply c d aD hLq x
+  have hval : (leftSmoothOrientation c d aD hLq).val
+      ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩
+      = Orientation.map (Fin (Module.finrank ℝ csModel))
+          (leftDifferential c d aD hLq
+            ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩).symm.toLinearEquiv
+          (Orientation.reindex ℝ csModel csIdx (M.orientation.orientation x)) := by
+    rw [leftSmoothOrientation_apply_map, hgL, leftDifferentialEquiv_eq]
+    rfl
+  have hleft : (leftDifferential c d aD hLq
+        ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩).symm.toLinearEquiv
+      = ((interiorLeft_isLocalDiffeomorph c.toBallChart d.toBallChart aD hLq).mfderivToContinuousLinearEquiv
+          (by simp) x).toLinearEquiv := by
+    apply LinearEquiv.ext
+    intro v
+    change (mfderiv (𝓡 3) (𝓡 3) (interiorLeft c.toBallChart d.toBallChart aD)
+        (gL c d aD hLq ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩)) v
+      = (mfderiv (𝓡 3) (𝓡 3) (interiorLeft c.toBallChart d.toBallChart aD) x) v
+    rw [hgL]
+  have hmap := congrArg
+    (fun e : csModel ≃ₗ[ℝ] csModel =>
+      Orientation.map (Fin (Module.finrank ℝ csModel)) e
+        (Orientation.reindex ℝ csModel csIdx (M.orientation.orientation x))) hleft
+  exact (congrArg (Orientation.reindex ℝ csModel csIdx.symm) (hval.trans hmap)).trans
+    (reindex_symm_map_reindex (E := csModel) csIdx
+      ((interiorLeft_isLocalDiffeomorph c.toBallChart d.toBallChart aD hLq).mfderivToContinuousLinearEquiv
+          (by simp) x).toLinearEquiv (M.orientation.orientation x))
+
+omit hLq hS in
+private theorem rightSmoothOrientation_reindex_apply_image (x : d.toBallChart.interior) :
+    Orientation.reindex ℝ csModel csIdx.symm
+        ((rightSmoothOrientation c d aD hRq).val
+          ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩)
+      = Orientation.map (Fin 3)
+        ((interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq).mfderivToContinuousLinearEquiv
+          (by simp) x).toLinearEquiv (N.orientation.orientation x) := by
+  have hgR : gR c d aD hRq
+      ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩ = x := gR_apply c d aD hRq x
+  have hval : (rightSmoothOrientation c d aD hRq).val
+      ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩
+      = Orientation.map (Fin (Module.finrank ℝ csModel))
+          (rightDifferential c d aD hRq
+            ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩).symm.toLinearEquiv
+          (Orientation.reindex ℝ csModel csIdx (N.orientation.orientation x)) := by
+    rw [rightSmoothOrientation_apply_map, hgR, rightDifferentialEquiv_eq]
+    rfl
+  have hright : (rightDifferential c d aD hRq
+        ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩).symm.toLinearEquiv
+      = ((interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq).mfderivToContinuousLinearEquiv
+          (by simp) x).toLinearEquiv := by
+    apply LinearEquiv.ext
+    intro v
+    change (mfderiv (𝓡 3) (𝓡 3) (interiorRight c.toBallChart d.toBallChart aD)
+        (gR c d aD hRq ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩)) v
+      = (mfderiv (𝓡 3) (𝓡 3) (interiorRight c.toBallChart d.toBallChart aD) x) v
+    rw [hgR]
+  have hmap := congrArg
+    (fun e : csModel ≃ₗ[ℝ] csModel =>
+      Orientation.map (Fin (Module.finrank ℝ csModel)) e
+        (Orientation.reindex ℝ csModel csIdx (N.orientation.orientation x))) hright
+  exact (congrArg (Orientation.reindex ℝ csModel csIdx.symm) (hval.trans hmap)).trans
+    (reindex_symm_map_reindex (E := csModel) csIdx
+      ((interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq).mfderivToContinuousLinearEquiv
+          (by simp) x).toLinearEquiv (N.orientation.orientation x))
+
 theorem exists_manifoldOrientation_of_pieces
     (ha : aD.preservesOrientation (DifferentialGeometry.sphereOrientation 2 (by decide))
       (DifferentialGeometry.sphereOrientation 2 (by decide)).opposite) :
@@ -1663,8 +1737,7 @@ theorem exists_manifoldOrientation_of_pieces
   have heq : ∀ (i j : Option Bool) (p : ConnectedSumQuotient c.toBallChart d.toBallChart
         aD.toHomeomorph) (hi : p ∈ U i) (hj : p ∈ U j),
       (piece i).val ⟨p, hi⟩ = (piece j).val ⟨p, hj⟩ := by
-    intro i j p hi hj
-    rcases i with _ | (b | b) <;> rcases j with _ | (b' | b')
+    rintro (_ | (_ | _)) (_ | (_ | _)) p hi hj
     · rfl
     · exact absurd hj (Set.disjoint_left.mp
         (range_interiorLeft_disjoint_range_interiorRight c d aD) hi)
@@ -1687,76 +1760,36 @@ theorem exists_manifoldOrientation_of_pieces
             ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩ :=
       glueSmoothOrientations_apply (𝓡 3) U piece hcover heq none
         ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩
-    have hgL : gL c d aD hLq
-        ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩ = x := gL_apply c d aD hLq x
-    have hval : (leftSmoothOrientation c d aD hLq).val
-        ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩
-        = Orientation.map (Fin (Module.finrank ℝ csModel))
-            (leftDifferential c d aD hLq
-              ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩).symm.toLinearEquiv
-            (Orientation.reindex ℝ csModel csIdx (M.orientation.orientation x)) := by
-      rw [leftSmoothOrientation_apply_map, hgL, leftDifferentialEquiv_eq]
-      rfl
-    have hleft : (leftDifferential c d aD hLq
-          ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩).symm.toLinearEquiv
-        = ((interiorLeft_isLocalDiffeomorph c.toBallChart d.toBallChart aD hLq).mfderivToContinuousLinearEquiv
-            (by simp) x).toLinearEquiv := by
-      apply LinearEquiv.ext
-      intro v
-      change (mfderiv (𝓡 3) (𝓡 3) (interiorLeft c.toBallChart d.toBallChart aD)
-          (gL c d aD hLq ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩)) v
-        = (mfderiv (𝓡 3) (𝓡 3) (interiorLeft c.toBallChart d.toBallChart aD) x) v
-      rw [hgL]
+    have hO : O'.orientation (interiorLeft c.toBallChart d.toBallChart aD x)
+        = (leftSmoothOrientation c d aD hLq).val
+            ⟨interiorLeft c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩ := by
+      rw [hO']
+      exact hSO
     change Orientation.map (Fin 3)
         ((interiorLeft_isLocalDiffeomorph c.toBallChart d.toBallChart aD hLq).mfderivToContinuousLinearEquiv
           (by simp) x).toLinearEquiv (M.orientation.orientation x)
       = Orientation.reindex ℝ csModel csIdx.symm
           (O'.orientation (interiorLeft c.toBallChart d.toBallChart aD x))
-    rw [hO']
-    rw [hSO]
-    rw [hval]
-    rw [hleft]
-    exact (reindex_symm_map_reindex (E := csModel) csIdx
-      ((interiorLeft_isLocalDiffeomorph c.toBallChart d.toBallChart aD hLq).mfderivToContinuousLinearEquiv
-        (by simp) x).toLinearEquiv (M.orientation.orientation x)).symm
+    exact (leftSmoothOrientation_reindex_apply_image c d aD hLq x).symm.trans
+      (congrArg (Orientation.reindex ℝ csModel csIdx.symm) hO).symm
   · intro x
     have hSO : SO.val (interiorRight c.toBallChart d.toBallChart aD x)
         = (rightSmoothOrientation c d aD hRq).val
             ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩ :=
       glueSmoothOrientations_apply (𝓡 3) U piece hcover heq (some false)
         ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩
-    have hgR : gR c d aD hRq
-        ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩ = x := gR_apply c d aD hRq x
-    have hval : (rightSmoothOrientation c d aD hRq).val
-        ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩
-        = Orientation.map (Fin (Module.finrank ℝ csModel))
-            (rightDifferential c d aD hRq
-              ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩).symm.toLinearEquiv
-            (Orientation.reindex ℝ csModel csIdx (N.orientation.orientation x)) := by
-      rw [rightSmoothOrientation_apply_map, hgR, rightDifferentialEquiv_eq]
-      rfl
-    have hright : (rightDifferential c d aD hRq
-          ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩).symm.toLinearEquiv
-        = ((interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq).mfderivToContinuousLinearEquiv
-            (by simp) x).toLinearEquiv := by
-      apply LinearEquiv.ext
-      intro v
-      change (mfderiv (𝓡 3) (𝓡 3) (interiorRight c.toBallChart d.toBallChart aD)
-          (gR c d aD hRq ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩)) v
-        = (mfderiv (𝓡 3) (𝓡 3) (interiorRight c.toBallChart d.toBallChart aD) x) v
-      rw [hgR]
+    have hO : O'.orientation (interiorRight c.toBallChart d.toBallChart aD x)
+        = (rightSmoothOrientation c d aD hRq).val
+            ⟨interiorRight c.toBallChart d.toBallChart aD x, ⟨x, rfl⟩⟩ := by
+      rw [hO']
+      exact hSO
     change Orientation.map (Fin 3)
         ((interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq).mfderivToContinuousLinearEquiv
           (by simp) x).toLinearEquiv (N.orientation.orientation x)
       = Orientation.reindex ℝ csModel csIdx.symm
           (O'.orientation (interiorRight c.toBallChart d.toBallChart aD x))
-    rw [hO']
-    rw [hSO]
-    rw [hval]
-    rw [hright]
-    exact (reindex_symm_map_reindex (E := csModel) csIdx
-      ((interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq).mfderivToContinuousLinearEquiv
-        (by simp) x).toLinearEquiv (N.orientation.orientation x)).symm
+    exact (rightSmoothOrientation_reindex_apply_image c d aD hRq x).symm.trans
+      (congrArg (Orientation.reindex ℝ csModel csIdx.symm) hO).symm
 
 end Assembly
 

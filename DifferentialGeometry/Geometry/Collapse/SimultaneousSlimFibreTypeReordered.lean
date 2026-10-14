@@ -205,52 +205,164 @@ theorem eventually_simultaneous_slim_packets_with_models_reordered
     refine intervalIntegral.intervalIntegral_pos_of_pos_on
       ((Real.continuous_sinh.pow 2).intervalIntegrable _ _) (fun x hx => ?_) zero_lt_one
     exact pow_pos (Real.sinh_pos_iff.mpr hx.1) 2
-  obtain ⟨a₂, ha₂, h⟩ :=
+  have hsplit_data :=
     eventually_simultaneous_local_cover_with_regular_edge_slabs_reordered.{0, 0, u}
       (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hdim hσs hσs1 K A hA
+  cases hsplit_data
+  rename_i a₂ hsplit_rest1
+  cases hsplit_rest1
+  rename_i ha₂ h
   refine ⟨a₂, ha₂, fun γ hγ hγ1 => ?_⟩
-  obtain ⟨β₀, hβ₀, hβ₀a, h⟩ := h γ hγ hγ1
+  have hsplit_data := h γ hγ hγ1
+  cases hsplit_data
+  rename_i β₀ hsplit_rest1
+  cases hsplit_rest1
+  rename_i hβ₀ hsplit_rest2
+  cases hsplit_rest2
+  rename_i hβ₀a h
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩
-  obtain ⟨σ₀, hσ₀, Δ₀, hΔ₀, h⟩ := h βc γc hβc hβγ hγc hγc1
+  have hsplit_data := h βc γc hβc hβγ hγc hγc1
+  cases hsplit_data
+  rename_i σ₀ hsplit_rest1
+  cases hsplit_rest1
+  rename_i hσ₀ hsplit_rest2
+  cases hsplit_rest2
+  rename_i Δ₀ hsplit_rest3
+  cases hsplit_rest3
+  rename_i hΔ₀ h
   refine ⟨σ₀, hσ₀, Δ₀, hΔ₀, fun β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ => ?_⟩
   have hΔ1 : 1 ≤ Δ := by
-    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith)
-    linarith
-  obtain ⟨τ₀, hτ₀, bc₀, hbc₀, h⟩ := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+    have h100 : 100 < 100 / β₂ := (lt_div_iff₀ hβ₂).mpr (by linarith only [hβ₂small])
+    linarith only [h100, hΔ]
+  have hsplit_data := h β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
+  cases hsplit_data
+  rename_i τ₀ hsplit_rest1
+  cases hsplit_rest1
+  rename_i hτ₀ hsplit_rest2
+  cases hsplit_rest2
+  rename_i bc₀ hsplit_rest3
+  cases hsplit_rest3
+  rename_i hbc₀ h
   refine ⟨τ₀, hτ₀, bc₀, hbc₀, fun σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e => ?_⟩
-  obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
+  have hsplit_data := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ s b' s' hs
     hssmall hsb' hss' hb'd hs'd hb'e hs'e
+  cases hsplit_data
+  rename_i a₀ hsplit_rest1
+  cases hsplit_rest1
+  rename_i b₁ hsplit_rest2
+  cases hsplit_rest2
+  rename_i ha₀ hsplit_rest3
+  cases hsplit_rest3
+  rename_i hb₁ h
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend => ?_⟩
-  obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
+  have hsplit_data := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend
+  cases hsplit_data
+  rename_i w₀ hsplit_rest1
+  cases hsplit_rest1
+  rename_i hw₀ h
   refine ⟨w₀, hw₀, fun w hw hww hwc b hb hbs hbc hbb₁ hsource => ?_⟩
   -- LPA01's `v_*` and `𝒜` for this `w` (A:30301–30306), fixed BEFORE `b₀`
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by
-    have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith [inv_pos.mpr hΛ]) (n := 3)
-    linarith
+    have h := one_le_pow₀ (show 1 ≤ 1 + 2 * Λ⁻¹ by linarith only [inv_pos.mpr hΛ]) (n := 3)
+    linarith only [h]
   have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
-    div_pos (div_pos hw (by linarith)) (by positivity)
-  obtain ⟨βf, hβf, hfib⟩ := exists_slimPacket_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos hv
+    div_pos (div_pos hw (by linarith only [hden])) (mul_pos (by norm_num) hI)
+  have hsplit_data := exists_slimPacket_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos hv
     (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
-  obtain ⟨βm, hβm, hmod⟩ := slimChart_model_embedding_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos
+  cases hsplit_data
+  rename_i βf hsplit_rest1
+  cases hsplit_rest1
+  rename_i hβf hfib
+  have hsplit_data := slimChart_model_embedding_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos
     hv (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
-  obtain ⟨b₀, hb₀, h⟩ := h w hw hww hwc b hb hbs hbc hbb₁ hsource
+  cases hsplit_data
+  rename_i βm hsplit_rest1
+  cases hsplit_rest1
+  rename_i hβm hmod
+  have hsplit_data := h w hw hww hwc b hb hbs hbc hbb₁ hsource
+  cases hsplit_data
+  rename_i b₀ hsplit_rest1
+  cases hsplit_rest1
+  rename_i hb₀ h
   refine ⟨min b₀ (min βf βm), lt_min hb₀ (lt_min hβf hβm),
     fun β hβ2 hβ1 hβ1b hβone hβ3 ζ hβζ hζone => ?_⟩
   have hβf1 : β 1 < βf := hβ1b.trans_le ((min_le_right _ _).trans (min_le_left _ _))
   have hβm1 : β 1 < βm := hβ1b.trans_le ((min_le_right _ _).trans (min_le_right _ _))
-  obtain ⟨εz, δ', Λ', hεz, hδ', hΛ', h⟩ :=
+  have hsplit_data :=
     h β hβ2 hβ1 (hβ1b.trans_le (min_le_left _ _)) hβone hβ3 ζ hβζ hζone
+  cases hsplit_data
+  rename_i εz hsplit_rest1
+  cases hsplit_rest1
+  rename_i δ' hsplit_rest2
+  cases hsplit_rest2
+  rename_i Λ' hsplit_rest3
+  cases hsplit_rest3
+  rename_i hεz hsplit_rest4
+  cases hsplit_rest4
+  rename_i hδ' hsplit_rest5
+  cases hsplit_rest5
+  rename_i hΛ' h
   refine ⟨εz, δ', Λ', hεz, hδ', hΛ',
     fun T V hT hTΛ hTV X mX _ _ _ g hmetric α hα hstand hder o => ?_⟩
   filter_upwards [h T V hT hTΛ hTV X g hmetric α hα hstand hder,
     hα.eventually_gt_atTop (4 * (β 1)⁻¹ + 4)] with i hi hαβ
-  obtain ⟨ρ, hρpos, hρsm, hρlip, hρb, hdata, Js, hJsfin, hJsS, hJsdisj, hJscov, hJsmult, hslim, Je,
-    hJefin, hJeE, hJecovE, F, hF0, hFL, hedge⟩ := hi
+  have hsplit_data := hi
+  cases hsplit_data
+  rename_i ρ hsplit_rest1
+  cases hsplit_rest1
+  rename_i hρpos hsplit_rest2
+  cases hsplit_rest2
+  rename_i hρsm hsplit_rest3
+  cases hsplit_rest3
+  rename_i hρlip hsplit_rest4
+  cases hsplit_rest4
+  rename_i hρb hsplit_rest5
+  cases hsplit_rest5
+  rename_i hdata hsplit_rest6
+  cases hsplit_rest6
+  rename_i Js hsplit_rest7
+  cases hsplit_rest7
+  rename_i hJsfin hsplit_rest8
+  cases hsplit_rest8
+  rename_i hJsS hsplit_rest9
+  cases hsplit_rest9
+  rename_i hJsdisj hsplit_rest10
+  cases hsplit_rest10
+  rename_i hJscov hsplit_rest11
+  cases hsplit_rest11
+  rename_i hJsmult hsplit_rest12
+  cases hsplit_rest12
+  rename_i hslim hedge_data
   refine ⟨ρ, hρpos, hρsm, hρlip, hρb, hdata, Js, hJsfin, hJsS, hJsdisj, hJscov, hJsmult,
-    fun j hj => ?_, Je, hJefin, hJeE, hJecovE, F, hF0, hFL, hedge⟩
-  obtain ⟨Z, mZ, z, hD, αs, c, hc1, hc2, hc3, hc4⟩ := hslim j hj
-  obtain ⟨-, hvol0, hsec0, hder0⟩ := hdata j
+    fun j hj => ?_, hedge_data⟩
+  have hsplit_data := hslim j hj
+  cases hsplit_data
+  rename_i Z hsplit_rest1
+  cases hsplit_rest1
+  rename_i mZ hsplit_rest2
+  cases hsplit_rest2
+  rename_i z hsplit_rest3
+  cases hsplit_rest3
+  rename_i hD hsplit_rest4
+  cases hsplit_rest4
+  rename_i αs hsplit_rest5
+  cases hsplit_rest5
+  rename_i c hsplit_rest6
+  cases hsplit_rest6
+  rename_i hc1 hsplit_rest7
+  cases hsplit_rest7
+  rename_i hc2 hsplit_rest8
+  cases hsplit_rest8
+  rename_i hc3 hc4
+  have hsplit_data := hdata j
+  cases hsplit_data
+  rename_i hsplit_unused hsplit_rest1
+  clear hsplit_unused
+  cases hsplit_rest1
+  rename_i hvol0 hsplit_rest2
+  cases hsplit_rest2
+  rename_i hsec0 hder0
   have hconn0 : ConnectedSpace (X i) := connectedSpace_of_aligned_metric (g i) (hmetric i) j
   let hMc : CompleteSpace (X i) := complete_of_compact
   let mR : MetricSpace (X i) := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
@@ -284,7 +396,7 @@ theorem eventually_simultaneous_slim_packets_with_models_reordered
     exact (ENNReal.ofReal_le_ofReal hvol0).trans ENNReal.ofReal_toReal_le
   have hsec : ∀ y ∈ ball j (β 1)⁻¹, SectionalBoundedBelowAt gR y (-β 1 ^ 2) := by
     intro y hy
-    have hq : (β 1)⁻¹ ≤ α i / 4 := by linarith
+    have hq : (β 1)⁻¹ ≤ α i / 4 := by linarith only [hαβ]
     have hy' : y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ j) (hρpos j)) j (α i / 4) := by
       rw [hmeq, hball]
       exact ball_subset_ball hq hy
@@ -303,10 +415,13 @@ theorem eventually_simultaneous_slim_packets_with_models_reordered
     have hy' : y ∈ riemannianBallOf (normalizedCenterMetric (g i) (ρ j) (hρpos j)) j R := by
       rw [hmeq, hball]
       exact hy
-    have hd := hder0 R hR (by linarith) k hk y hy'
+    have hd := hder0 R hR (by linarith only [hR, hRβ, hαβ]) k hk y hy'
     rw [hmeq, curvatureDerivativeNorm_eq_curvDerivNorm] at hd
     exact hd
-  obtain ⟨-, hP⟩ := hfib (β 1) hβ1 hβf1 (X i) gR hnR (o i) j hvol hcurv hsec Z z αs hD
+  have hsplit_data := hfib (β 1) hβ1 hβf1 (X i) gR hnR (o i) j hvol hcurv hsec Z z αs hD
+  cases hsplit_data
+  rename_i hsplit_unused hP
+  clear hsplit_unused
   exact ⟨Z, mZ, z, hD, αs, c, hc1, hc2, hc3, hc4, hP c,
     hmod (β 1) hβ1 hβm1 (X i) gR hnR (o i) j hvol hcurv hsec Z z αs hD c⟩
 

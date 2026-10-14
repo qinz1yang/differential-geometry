@@ -190,6 +190,14 @@ noncomputable def swapTwoCurryFib (r t : ℕ) (x : M)
     (tangentBilinFlip (I := I) (M := M)
       (curryLastTwoTensorSlots (I := I) (M := M) r t x T))
 
+private lemma continuousLinearEquiv_comp_apply {A B C : Type*}
+    [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
+    [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
+    [Module ℝ A] [Module ℝ B] [Module ℝ C]
+    (e : B ≃L[ℝ] C) (f : A →L[ℝ] B) (v : A) :
+    ((e : B →L[ℝ] C).comp f) v = e (f v) :=
+  ContinuousLinearMap.comp_apply _ _ v
+
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma swapTwoCurryFib_apply (r t : ℕ) (x : M)
@@ -197,7 +205,11 @@ lemma swapTwoCurryFib_apply (r t : ℕ) (x : M)
     swapTwoCurryFib (I := I) (M := M) r t x T v =
       covGradBundleEquiv (I := I) (M := M) r t x
         (tangentBilinFlip (I := I) (M := M)
-          (curryLastTwoTensorSlots (I := I) (M := M) r t x T) v) := rfl
+          (curryLastTwoTensorSlots (I := I) (M := M) r t x T) v) := by
+  exact continuousLinearEquiv_comp_apply
+    (covGradBundleEquiv (I := I) (M := M) r t x)
+    (tangentBilinFlip (I := I) (M := M)
+      (curryLastTwoTensorSlots (I := I) (M := M) r t x T)) v
 
 noncomputable def swapTwoFib (r t : ℕ) (x : M) :
     TensorRSSpace r (t + 2) I x →L[ℝ] TensorRSSpace r (t + 2) I x :=
@@ -240,10 +252,7 @@ lemma swapTwoFib_eval (r t : ℕ) (x : M) (T : TensorRSSpace r (t + 2) I x)
     (Fin.cons a (Fin.cons b m))]
   simp only [Fin.cons_zero]
   rw [vecTail_cons a (Fin.cons b m)]
-  rw [show swapTwoCurryFib (I := I) (M := M) r t x T a =
-    covGradBundleEquiv (I := I) (M := M) r t x
-      (tangentBilinFlip (I := I) (M := M) (curryLastTwoTensorSlots (I := I) (M := M) r t x T) a)
-    from rfl]
+  rw [swapTwoCurryFib_apply]
   rw [covGradBundleEquiv_apply_eval (I := I) (M := M) r t x _ D (Fin.cons b m)]
   simp only [Fin.cons_zero]
   rw [vecTail_cons b m]

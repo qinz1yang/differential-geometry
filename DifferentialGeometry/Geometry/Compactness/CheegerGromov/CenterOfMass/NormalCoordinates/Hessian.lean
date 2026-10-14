@@ -2702,13 +2702,15 @@ theorem hess_pos
     ⟨hyFin, hyReal.trans_le hρexp⟩
   have hptControl := hb.raw_chart_mem_norm_le k x pt
     ⟨hptFin, hptReal.trans_le hρexp⟩
-  let z : E := NormalCoordinates.normalChartAt
-    (I := I) (X.obj k).metric x y
-  let xi : E := NormalCoordinates.normalChartAt
-    (I := I) (X.obj k).metric x pt
+  generalize hz : NormalCoordinates.normalChartAt
+    (I := I) (X.obj k).metric x y = z
+  generalize hxi : NormalCoordinates.normalChartAt
+    (I := I) (X.obj k).metric x pt = xi
   have hzρ : ‖z‖ < ρ := by
     calc
-      ‖z‖ ≤ 2 * (riemannianEDist I x y).toReal := hyControl.2
+      ‖z‖ ≤ 2 * (riemannianEDist I x y).toReal := by
+        rw [← hz]
+        exact hyControl.2
       _ < 2 * (ρ / 2) := mul_lt_mul_of_pos_left hyReal (by norm_num)
       _ = ρ := by ring
   have hzBall : z ∈ Metric.ball (0 : E) ρ := by
@@ -2720,21 +2722,29 @@ theorem hess_pos
   have hdom := (IsNormalDiag.inv_is_min (I := I) hb k hcomplete hconn x
     hq he hf hρ hρq hρmetric hρexp hpairs).choose_spec.1
   have hw : (z, xi) ∈ e.target := by
-    simpa only [z, xi] using
-      IsNormalDiag.target_of_chart_dom (I := I) (X.obj k) hcomplete hconn x
-        hq he hf hyControl.1 hptControl.1 hdom
+    rw [← hz, ← hxi]
+    exact IsNormalDiag.target_of_chart_dom (I := I) (X.obj k) hcomplete hconn x
+      hq he hf hyControl.1 hptControl.1 hdom
   have hzSource : z ∈
       (expMapDiffeo (I := I) (X.obj k).metric x).source := by
     change z ∈ (NormalCoordinates.normalChartAt
       (I := I) (X.obj k).metric x).target
-    simpa only [z] using
-      (NormalCoordinates.normalChartAt
-        (I := I) (X.obj k).metric x).map_source hyControl.1
+    rw [← hz]
+    exact (NormalCoordinates.normalChartAt
+      (I := I) (X.obj k).metric x).map_source hyControl.1
   have hyDecode : expMapDiffeo (I := I) (X.obj k).metric x z = y := by
     change (NormalCoordinates.normalChartAt
       (I := I) (X.obj k).metric x).symm z = y
-    simpa only [z] using NormalCoordinates.normalChartAt_left_inv
+    rw [← hz]
+    exact NormalCoordinates.normalChartAt_left_inv
       (I := I) (X.obj k).metric x hyControl.1
+  have hptDecode : expMapDiffeo (I := I) (X.obj k).metric x xi = pt := by
+    change (NormalCoordinates.normalChartAt
+      (I := I) (X.obj k).metric x).symm xi = pt
+    rw [← hxi]
+    exact NormalCoordinates.normalChartAt_left_inv
+      (I := I) (X.obj k).metric x hptControl.1
+  subst y pt
   let hloc : IsLocalDiffeomorphAt 𝓘(Real, E) I 1
       (expMapDiffeo (I := I) (X.obj k).metric x) z :=
     PartialDiffeomorph.isLocalDiffeomorphAt
@@ -2743,77 +2753,29 @@ theorem hess_pos
   let dExpEquiv : E ≃L[Real] TangentSpace I
       (expMapDiffeo (I := I) (X.obj k).metric x z) :=
     hloc.mfderivToContinuousLinearEquiv (by norm_num)
-  let vExp : TangentSpace I
-      (expMapDiffeo (I := I) (X.obj k).metric x z) :=
-    (tangentSpaceModelContinuousLinearEquiv (I := I)
-      (expMapDiffeo (I := I) (X.obj k).metric x z)).symm
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) y) v)
-  have hvExp : vExp ≠ 0 := by
-    intro hvExp0
-    have hmodel := congrArg
-      (tangentSpaceModelContinuousLinearEquiv (I := I)
-        (expMapDiffeo (I := I) (X.obj k).metric x z)) hvExp0
-    apply hv
-    apply (tangentSpaceModelContinuousLinearEquiv (I := I) y).injective
-    simpa only [vExp, ContinuousLinearEquiv.apply_symm_apply, map_zero] using hmodel
-  let u : E := dExpEquiv.symm vExp
+  let u : E := dExpEquiv.symm v
   have hu : u ≠ 0 := by
     intro hu0
-    apply hvExp
-    change dExpEquiv.symm vExp = 0 at hu0
+    apply hv
+    change dExpEquiv.symm v = 0 at hu0
     have hzero := congrArg dExpEquiv hu0
     simpa only [map_zero, dExpEquiv.apply_symm_apply] using hzero
   have hdExp : mfderiv 𝓘(Real, E) I
-      (fun w : E ↦ expMapDiffeo (I := I) (X.obj k).metric x w) z u = vExp := by
+      (fun w : E ↦ expMapDiffeo (I := I) (X.obj k).metric x w) z u = v := by
     have hcoe := hloc.mfderivToContinuousLinearEquiv_coe (by norm_num)
     change (mfderiv 𝓘(Real, E) I
-      (expMapDiffeo (I := I) (X.obj k).metric x) z) u = vExp
+      (expMapDiffeo (I := I) (X.obj k).metric x) z) u = v
     rw [← hcoe, ContinuousLinearEquiv.coe_coe]
-    change dExpEquiv (dExpEquiv.symm vExp) = vExp
-    exact dExpEquiv.apply_symm_apply vExp
-  have hptDecode : expMapDiffeo (I := I) (X.obj k).metric x xi = pt := by
-    change (NormalCoordinates.normalChartAt
-      (I := I) (X.obj k).metric x).symm xi = pt
-    simpa only [xi] using NormalCoordinates.normalChartAt_left_inv
-      (I := I) (X.obj k).metric x hptControl.1
+    change dExpEquiv (dExpEquiv.symm v) = v
+    exact dExpEquiv.apply_symm_apply v
   have hmetric := hb.metric_equiv k x z hzMetric u
   have hnorm : 0 < ‖u‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hu)
-  have hgpos : 0 < normalCoordMetric (I := I) (X.obj k) x z u u := by
-    nlinarith [hmetric.1]
-  have hpairs' : max
-      (riemannianEDist I x
-        (expMapDiffeo (I := I) (X.obj k).metric x z))
-      (riemannianEDist I x
-        (expMapDiffeo (I := I) (X.obj k).metric x xi)) <
-        ENNReal.ofReal (ρ / 2) := by
-    simpa only [hyDecode, hptDecode] using hpairs
+  have hgpos : 0 < normalCoordMetric (I := I) (X.obj k) x z u u :=
+    (mul_pos (by norm_num : (0 : Real) < 1 / 2) hnorm).trans_le hmetric.1
   have hhess := IsNormalDiag.hess_inv_sixth (I := I) hb k hcomplete hconn x
-    hq he hf happrox heta hqAcc hw hzQ hzMetric u hρ hρq hρmetric hρexp hpairs'
-  have hdExp' : mfderiv 𝓘(Real, E) I
-      (fun w : E ↦ expMapDiffeo (I := I) (X.obj k).metric x w) z u = vExp :=
-    hdExp
-  rw [hdExp'] at hhess
-  rw [hyDecode] at hhess
-  rw [hptDecode] at hhess
-  let vY : TangentSpace I y :=
-    (tangentSpaceModelContinuousLinearEquiv (I := I) y).symm
-      ((tangentSpaceModelContinuousLinearEquiv (I := I)
-        (expMapDiffeo (I := I) (X.obj k).metric x z)) vExp)
-  have hvY : vY = v := by
-    with_unfolding_all
-      exact (tangentSpaceModelContinuousLinearEquiv (I := I) y).apply_symm_apply v
-  have hhessY : (1 / 6 : Real) *
-        normalCoordMetric (I := I) (X.obj k) x z u u ≤
-      hessFun (I := I) (X.obj k).metric
-        (CenterOfMass.halfSqDist pt) y vY vY := by
-    with_unfolding_all
-      exact hhess
-  have hhess' : (1 / 6 : Real) *
-        normalCoordMetric (I := I) (X.obj k) x z u u ≤
-      hessFun (I := I) (X.obj k).metric
-        (CenterOfMass.halfSqDist pt) y v v := by
-    simpa only [hvY] using hhessY
-  nlinarith
+    hq he hf happrox heta hqAcc hw hzQ hzMetric u hρ hρq hρmetric hρexp hpairs
+  rw [hdExp] at hhess
+  exact (mul_pos (by norm_num : (0 : Real) < 1 / 6) hgpos).trans_le hhess
 
 end HasControlledNormalBranch
 

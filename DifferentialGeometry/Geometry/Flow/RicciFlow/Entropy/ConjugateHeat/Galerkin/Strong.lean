@@ -204,6 +204,321 @@ theorem galerkinLimVelocity_cont
         (S.family.metric (T : Real))).continuous.comp_continuousOn hU).add
       (hlim.pert_cont.clm_apply hU)
 
+private theorem galerkinLimVelocity_lift_norm
+    {D : RealTimeInterval}
+    {S : SolutionOn (I := I) (M := M) D}
+    {T : D.RegularTime} {tau : Real}
+    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
+      (S.family.metric (T : Real)) 0 0 → Real}
+    {phi : Nat → Nat}
+    {ulim : Real → TensorEigenIdx (I := I) (M := M)
+      (S.family.metric (T : Real)) 0 0 → Real}
+    (hτ : 0 ≤ tau)
+    (hlim : IsConjGalerkinSubseq (I := I) (M := M)
+      S T tau u0 V phi ulim) (m : Nat) (t : Real)
+    {B C₂ C₁ : Real} (hC₂_nn : 0 ≤ C₂) (hC₁_nn : 0 ≤ C₁)
+    (hExtSq : ‖galerkinLimExt hτ hlim (m + 1 + 2) t‖ ^ 2 ≤ B)
+    (hDiffNorm : ‖lapDiffHs (I := I) (M := M)
+      (S.family.metric (T : Real))
+      (S.family.metric ((T : Real) - t)) (m + 1)‖ ≤ C₂)
+    (hPotNorm : ‖scalarPotHs (I := I) (M := M)
+      (S.family.metric (T : Real))
+      (conjCoeff (I := I) (M := M) S ((T : Real) - t)) (m + 1)‖ ≤ C₁) :
+    ‖galerkinLimVelocityHs hτ hlim (m + 1) t‖ ≤
+      (1 + C₂ + C₁) * Real.sqrt B := by
+  classical
+  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let zeta : Real → C^∞⟮I, M; Real⟯ := fun s =>
+    conjCoeff (I := I) (M := M) S ((T : Real) - s)
+  have hfac : 0 ≤ 1 + C₂ + C₁ := by positivity
+  let C : Real := (1 + C₂ + C₁) * Real.sqrt B
+  let U : TensorHs (I := I) (M := M) q 0 0
+      (((m + 1 : Nat) : Real) + 2) :=
+    TensorHs.castEquiv (I := I) (M := M)
+      (g := q) (r := 0) (s := 0)
+      (by norm_num : ((m + 1 + 2 : Nat) : Real) =
+        ((m + 1 : Nat) : Real) + 2)
+      (galerkinLimExt hτ hlim (m + 1 + 2) t)
+  have hincU : ((m + 1 : Nat) : Real) ≤
+      ((m + 1 : Nat) : Real) + 2 := by norm_num
+  let Um : TensorHs (I := I) (M := M) q 0 0
+      ((m + 1 : Nat) : Real) :=
+    tensorHsInclusion (I := I) (M := M)
+      (g := q) (r := 0) (s := 0) hincU U
+  have hUnorm : ‖U‖ = ‖galerkinLimExt hτ hlim (m + 1 + 2) t‖ := by
+    dsimp only [U]
+    exact (TensorHs.castEquiv (I := I) (M := M)
+      (g := q) (r := 0) (s := 0)
+      (by norm_num : ((m + 1 + 2 : Nat) : Real) =
+        ((m + 1 : Nat) : Real) + 2)).norm_map _
+  have hUSq : ‖U‖ ^ 2 ≤ B := by
+    rw [hUnorm]
+    exact hExtSq
+  have hU : ‖U‖ ≤ Real.sqrt B := by
+    have hsqrt := Real.sqrt_le_sqrt hUSq
+    rwa [Real.sqrt_sq (norm_nonneg _)] at hsqrt
+  have hUm : ‖Um‖ ≤ ‖U‖ := by
+    dsimp only [Um]
+    exact tensorHsInclusion_norm_le (I := I) (M := M) hincU U
+  have hLap :
+      ‖tensorScaleLaplacian (I := I) (M := M)
+        (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U‖ ≤ ‖U‖ := by
+    simpa only [tensorScaleLaplacian_apply] using
+      norm_scaleLaplacianFun_le (I := I) (M := M) U
+  have hDiff :
+      ‖lapDiffHs (I := I) (M := M) q
+        (S.family.metric ((T : Real) - t)) (m + 1) U‖ ≤ C₂ * ‖U‖ := by
+    calc
+      _ ≤ ‖lapDiffHs (I := I) (M := M) q
+            (S.family.metric ((T : Real) - t)) (m + 1)‖ * ‖U‖ :=
+        (lapDiffHs (I := I) (M := M) q
+          (S.family.metric ((T : Real) - t)) (m + 1)).le_opNorm U
+      _ ≤ C₂ * ‖U‖ :=
+        mul_le_mul_of_nonneg_right hDiffNorm (norm_nonneg U)
+  have hPot :
+      ‖scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um‖ ≤
+        C₁ * ‖Um‖ := by
+    calc
+      _ ≤ ‖scalarPotHs (I := I) (M := M) q
+            (zeta t) (m + 1)‖ * ‖Um‖ :=
+        (scalarPotHs (I := I) (M := M) q
+          (zeta t) (m + 1)).le_opNorm Um
+      _ ≤ C₁ * ‖Um‖ :=
+        mul_le_mul_of_nonneg_right
+          hPotNorm (norm_nonneg Um)
+  change ‖
+    tensorScaleLaplacian (I := I) (M := M)
+        (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U +
+      lapDiffHs (I := I) (M := M) q
+        (S.family.metric ((T : Real) - t)) (m + 1) U +
+      scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um‖ ≤ C
+  calc
+    _ ≤ ‖tensorScaleLaplacian (I := I) (M := M)
+            (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U +
+          lapDiffHs (I := I) (M := M) q
+            (S.family.metric ((T : Real) - t)) (m + 1) U‖ +
+        ‖scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um‖ :=
+      norm_add_le _ _
+    _ ≤ (‖tensorScaleLaplacian (I := I) (M := M)
+            (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U‖ +
+          ‖lapDiffHs (I := I) (M := M) q
+            (S.family.metric ((T : Real) - t)) (m + 1) U‖) +
+        ‖scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um‖ :=
+      add_le_add (norm_add_le _ _) le_rfl
+    _ ≤ (‖U‖ + C₂ * ‖U‖) + C₁ * ‖Um‖ :=
+      add_le_add (add_le_add hLap hDiff) hPot
+    _ ≤ (‖U‖ + C₂ * ‖U‖) + C₁ * ‖U‖ :=
+      add_le_add le_rfl (mul_le_mul_of_nonneg_left hUm hC₁_nn)
+    _ = (1 + C₂ + C₁) * ‖U‖ := by
+      simp only [add_mul, one_mul]
+    _ ≤ (1 + C₂ + C₁) * Real.sqrt B :=
+      mul_le_mul_of_nonneg_left hU hfac
+    _ = C := rfl
+
+private theorem galerkinLimVelocity_lift_project
+    {D : RealTimeInterval}
+    {S : SolutionOn (I := I) (M := M) D}
+    {T : D.RegularTime} {tau : Real}
+    {u0 : SmoothCcTensor (S.family.metric (T : Real)) 0 0}
+    {V : Nat → Real → TensorEigenIdx (I := I) (M := M)
+      (S.family.metric (T : Real)) 0 0 → Real}
+    {phi : Nat → Nat}
+    {ulim : Real → TensorEigenIdx (I := I) (M := M)
+      (S.family.metric (T : Real)) 0 0 → Real}
+    (hτ : 0 ≤ tau)
+    (hlim : IsConjGalerkinSubseq (I := I) (M := M)
+      S T tau u0 V phi ulim) (m : Nat) (t : Real)
+    (htTau : t ∈ Icc (0 : Real) tau)
+    (hcomm :
+      (tensorHsInclusion (I := I) (M := M)
+        (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+        (by exact_mod_cast Nat.zero_le (m + 1) :
+          ((0 : Nat) : Real) ≤ ((m + 1 : Nat) : Real))).comp
+          (lapDiffHs (I := I) (M := M) (S.family.metric (T : Real))
+            (S.family.metric ((T : Real) - t)) (m + 1)) =
+      (lapDiffHs (I := I) (M := M) (S.family.metric (T : Real))
+        (S.family.metric ((T : Real) - t)) 0).comp
+          (tensorHsInclusion (I := I) (M := M)
+            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+            (by exact_mod_cast Nat.add_le_add_right (Nat.zero_le (m + 1)) 2 :
+              ((0 : Nat) : Real) + 2 ≤
+              ((m + 1 : Nat) : Real) + 2)))
+    (hEq : ∀ U₂ : TensorHs (I := I) (M := M)
+        (S.family.metric (T : Real)) 0 0 2,
+      TensorHs.castEquiv (I := I) (M := M)
+        (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+        (by norm_num : ((0 : Nat) : Real) = 0)
+        (lapDiffHs (I := I) (M := M) (S.family.metric (T : Real))
+          (S.family.metric ((T : Real) - t)) 0
+          (TensorHs.castEquiv (I := I) (M := M)
+            (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+            (by norm_num : (2 : Real) = ((0 : Nat) : Real) + 2) U₂)) =
+        lapDiffA20 (I := I) (M := M) S.family.metric T t U₂) :
+    tensorHsInclusion (I := I) (M := M)
+        (g := S.family.metric (T : Real)) (r := 0) (s := 0)
+        (by positivity : (0 : Real) ≤ ((m + 1 : Nat) : Real))
+        (galerkinLimVelocityHs hτ hlim (m + 1) t) =
+      galerkinLimVelocity hτ hlim t := by
+  classical
+  let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)
+  let zeta : Real → C^∞⟮I, M; Real⟯ := fun s =>
+    conjCoeff (I := I) (M := M) S ((T : Real) - s)
+  have hk : (1 : Real) ≤ ((m + 1 : Nat) : Real) := by
+    exact_mod_cast Nat.succ_le_succ (Nat.zero_le m)
+  have h0k : (0 : Real) ≤ ((m + 1 : Nat) : Real) :=
+    zero_le_one.trans hk
+  have hk2 : ((m + 1 : Nat) : Real) ≤
+      ((m + 1 : Nat) : Real) + 2 := by norm_num
+  have h2k2 : (2 : Real) ≤ ((m + 1 : Nat) : Real) + 2 :=
+    le_add_of_nonneg_left h0k
+  have h12 : (1 : Real) ≤ 2 := by norm_num
+  have h02k : ((0 : Nat) : Real) + 2 ≤
+      ((m + 1 : Nat) : Real) + 2 := by
+    simpa only [Nat.cast_zero, zero_add] using h2k2
+  have h20 : (2 : Real) = ((0 : Nat) : Real) + 2 := by norm_num
+  have hzero : ((0 : Nat) : Real) = 0 := by norm_num
+  let U₂ : TensorHs (I := I) (M := M) q 0 0 2 :=
+    galerkinLimExt hτ hlim 2 t
+  let U : TensorHs (I := I) (M := M) q 0 0
+      (((m + 1 : Nat) : Real) + 2) :=
+    TensorHs.castEquiv (I := I) (M := M)
+      (g := q) (r := 0) (s := 0)
+      (by norm_num : ((m + 1 + 2 : Nat) : Real) =
+        ((m + 1 : Nat) : Real) + 2)
+      (galerkinLimExt hτ hlim (m + 1 + 2) t)
+  let Um : TensorHs (I := I) (M := M) q 0 0
+      ((m + 1 : Nat) : Real) :=
+    tensorHsInclusion (I := I) (M := M)
+      (g := q) (r := 0) (s := 0) hk2 U
+  have hU2 :
+      tensorHsInclusion (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) h2k2 U = U₂ := by
+    apply TensorHs.ext
+    funext i
+    have hi := congrArg
+      (fun v : TensorHs (I := I) (M := M) q 0 0 (2 : Real) =>
+        v.coeff i)
+      (galerkinLimExt_inc hτ hlim
+        (show 2 ≤ m + 1 + 2 by omega) htTau)
+    simpa only [U, U₂, tensorHsInclusion_coeff_apply,
+      TensorHs.castEquiv_coeff] using hi
+  have hUm1 :
+      tensorHsInclusion (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) hk Um =
+        tensorHsInclusion (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) h12 U₂ := by
+    apply TensorHs.ext
+    funext i
+    have hi := congrArg
+      (fun v : TensorHs (I := I) (M := M) q 0 0 (2 : Real) =>
+        v.coeff i) hU2
+    simpa only [Um, tensorHsInclusion_coeff_apply] using hi
+  have hLap :
+      tensorHsInclusion (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) h0k
+          (tensorScaleLaplacian (I := I) (M := M)
+            (g := q) (r := 0) (s := 0)
+            ((m + 1 : Nat) : Real) U) =
+        scalarScaleLap (I := I) (M := M) q U₂ := by
+    apply TensorHs.ext
+    funext i
+    have hi := congrArg
+      (fun v : TensorHs (I := I) (M := M) q 0 0 (2 : Real) =>
+        v.coeff i) hU2
+    simp only [tensorHsInclusion_coeff_apply] at hi
+    simp only [tensorHsInclusion_coeff_apply,
+      tensorScaleLaplacian_coeff, scalarScaleLap_coeff]
+    rw [hi]
+  have hU0 :
+      tensorHsInclusion (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) h02k U =
+        TensorHs.castEquiv (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) h20 U₂ := by
+    apply TensorHs.ext
+    funext i
+    have hi := congrArg
+      (fun v : TensorHs (I := I) (M := M) q 0 0 (2 : Real) =>
+        v.coeff i) hU2
+    simpa only [tensorHsInclusion_coeff_apply,
+      TensorHs.castEquiv_coeff] using hi
+  have happ := congrArg (fun L => L U) hcomm
+  simp only [ContinuousLinearMap.comp_apply] at happ
+  have hleft :
+      tensorHsInclusion (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) h0k
+          (lapDiffHs (I := I) (M := M) q
+            (S.family.metric ((T : Real) - t)) (m + 1) U) =
+        TensorHs.castEquiv (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) hzero
+          (lapDiffHs (I := I) (M := M) q
+            (S.family.metric ((T : Real) - t)) 0
+            (tensorHsInclusion (I := I) (M := M)
+              (g := q) (r := 0) (s := 0) h02k U)) := by
+    apply TensorHs.ext
+    funext i
+    have hi := congrArg
+      (fun v : TensorHs (I := I) (M := M) q 0 0
+        ((0 : Nat) : Real) => v.coeff i) happ
+    simpa only [tensorHsInclusion_coeff_apply,
+      TensorHs.castEquiv_coeff] using hi
+  have hDiff :
+      tensorHsInclusion (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) h0k
+          (lapDiffHs (I := I) (M := M) q
+            (S.family.metric ((T : Real) - t)) (m + 1) U) =
+        lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ := by
+    calc
+      _ = TensorHs.castEquiv (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) hzero
+          (lapDiffHs (I := I) (M := M) q
+            (S.family.metric ((T : Real) - t)) 0
+            (tensorHsInclusion (I := I) (M := M)
+              (g := q) (r := 0) (s := 0) h02k U)) := hleft
+      _ = TensorHs.castEquiv (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) hzero
+          (lapDiffHs (I := I) (M := M) q
+            (S.family.metric ((T : Real) - t)) 0
+            (TensorHs.castEquiv (I := I) (M := M)
+              (g := q) (r := 0) (s := 0) h20 U₂)) := by rw [hU0]
+      _ = lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ :=
+        hEq U₂
+  have hPot :
+      tensorHsInclusion (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) h0k
+          (scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um) =
+        scalarPotH0 (I := I) (M := M) q (zeta t)
+          (tensorHsInclusion (I := I) (M := M)
+            (g := q) (r := 0) (s := 0) h12 U₂) := by
+    calc
+      _ = scalarPotH0 (I := I) (M := M) q (zeta t)
+          (tensorHsInclusion (I := I) (M := M)
+            (g := q) (r := 0) (s := 0) hk Um) :=
+        scalarPotHs_inc (I := I) (M := M) q (zeta t)
+          (m + 1) hk Um
+      _ = _ := by rw [hUm1]
+  change tensorHsInclusion (I := I) (M := M)
+    (g := q) (r := 0) (s := 0) h0k
+    (tensorScaleLaplacian (I := I) (M := M)
+        (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U +
+      lapDiffHs (I := I) (M := M) q
+        (S.family.metric ((T : Real) - t)) (m + 1) U +
+      scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um) =
+    galerkinLimVelocity hτ hlim t
+  rw [map_add, map_add, hLap, hDiff, hPot]
+  change
+    (scalarScaleLap (I := I) (M := M) q U₂ +
+        lapDiffA20 (I := I) (M := M) S.family.metric T t U₂) +
+      scalarPotH0 (I := I) (M := M) q (zeta t)
+        (tensorHsInclusion (I := I) (M := M)
+          (g := q) (r := 0) (s := 0) h12 U₂) =
+    scalarScaleLap (I := I) (M := M) q U₂ +
+      (lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ +
+        scalarPotH0 (I := I) (M := M) q (zeta t)
+          (tensorHsInclusion (I := I) (M := M)
+            (g := q) (r := 0) (s := 0) h12 U₂))
+  exact add_assoc _ _ _
+
 theorem galerkinLimVelocity_lift
     {D : RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -300,245 +615,20 @@ theorem galerkinLimVelocity_lift
     fun t => galerkinLimVelocityHs hτ.le hlim (m + 1) t
   have hW_bound (t : Icc (0 : Real) tau') : ‖W t‖ ≤ C := by
     have htTau : (t : Real) ∈ Icc (0 : Real) tau := hsubTau t.2
-    have htN : (t : Real) ∈ Icc (0 : Real) tauN := hsubN t.2
-    let U : TensorHs (I := I) (M := M) q 0 0
-        (((m + 1 : Nat) : Real) + 2) :=
-      TensorHs.castEquiv (I := I) (M := M)
-        (g := q) (r := 0) (s := 0)
-        (by norm_num : ((m + 1 + 2 : Nat) : Real) =
-          ((m + 1 : Nat) : Real) + 2)
-        (galerkinLimExt hτ.le hlim (m + 1 + 2) t)
-    have hincU : ((m + 1 : Nat) : Real) ≤
-        ((m + 1 : Nat) : Real) + 2 := by norm_num
-    let Um : TensorHs (I := I) (M := M) q 0 0
-        ((m + 1 : Nat) : Real) :=
-      tensorHsInclusion (I := I) (M := M)
-        (g := q) (r := 0) (s := 0) hincU U
     have hExtSq : ‖galerkinLimExt hτ.le hlim (m + 1 + 2) t‖ ^ 2 ≤ B := by
       rw [galerkinLimExt_mem hτ.le hlim (m + 1 + 2) htTau,
         TensorHs.norm_sq_eq_tsum]
       simpa only [galerkinLimHs] using (hB t htTau).2
-    have hUnorm : ‖U‖ = ‖galerkinLimExt hτ.le hlim (m + 1 + 2) t‖ := by
-      dsimp only [U]
-      exact (TensorHs.castEquiv (I := I) (M := M)
-        (g := q) (r := 0) (s := 0)
-        (by norm_num : ((m + 1 + 2 : Nat) : Real) =
-          ((m + 1 : Nat) : Real) + 2)).norm_map _
-    have hUSq : ‖U‖ ^ 2 ≤ B := by
-      rw [hUnorm]
-      exact hExtSq
-    have hU : ‖U‖ ≤ Real.sqrt B := by
-      have hsqrt := Real.sqrt_le_sqrt hUSq
-      rwa [Real.sqrt_sq (norm_nonneg _)] at hsqrt
-    have hUm : ‖Um‖ ≤ ‖U‖ := by
-      dsimp only [Um]
-      exact tensorHsInclusion_norm_le (I := I) (M := M) hincU U
-    have hLap :
-        ‖tensorScaleLaplacian (I := I) (M := M)
-          (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U‖ ≤ ‖U‖ := by
-      simpa only [tensorScaleLaplacian_apply] using
-        norm_scaleLaplacianFun_le (I := I) (M := M) U
-    have hDiff :
-        ‖lapDiffHs (I := I) (M := M) q
-          (S.family.metric ((T : Real) - t)) (m + 1) U‖ ≤ C₂ * ‖U‖ := by
-      calc
-        _ ≤ ‖lapDiffHs (I := I) (M := M) q
-              (S.family.metric ((T : Real) - t)) (m + 1)‖ * ‖U‖ :=
-          (lapDiffHs (I := I) (M := M) q
-            (S.family.metric ((T : Real) - t)) (m + 1)).le_opNorm U
-        _ ≤ C₂ * ‖U‖ :=
-          mul_le_mul_of_nonneg_right (hC₂ t htN) (norm_nonneg U)
-    have hPot :
-        ‖scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um‖ ≤
-          C₁ * ‖Um‖ := by
-      calc
-        _ ≤ ‖scalarPotHs (I := I) (M := M) q
-              (zeta t) (m + 1)‖ * ‖Um‖ :=
-          (scalarPotHs (I := I) (M := M) q
-            (zeta t) (m + 1)).le_opNorm Um
-        _ ≤ C₁ * ‖Um‖ :=
-          mul_le_mul_of_nonneg_right
-            (hC₁ t (by simpa only [K] using t.2)) (norm_nonneg Um)
-    change ‖
-      tensorScaleLaplacian (I := I) (M := M)
-          (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U +
-        lapDiffHs (I := I) (M := M) q
-          (S.family.metric ((T : Real) - t)) (m + 1) U +
-        scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um‖ ≤ C
-    calc
-      _ ≤ ‖tensorScaleLaplacian (I := I) (M := M)
-              (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U +
-            lapDiffHs (I := I) (M := M) q
-              (S.family.metric ((T : Real) - t)) (m + 1) U‖ +
-          ‖scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um‖ :=
-        norm_add_le _ _
-      _ ≤ (‖tensorScaleLaplacian (I := I) (M := M)
-              (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U‖ +
-            ‖lapDiffHs (I := I) (M := M) q
-              (S.family.metric ((T : Real) - t)) (m + 1) U‖) +
-          ‖scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um‖ :=
-        add_le_add (norm_add_le _ _) le_rfl
-      _ ≤ (‖U‖ + C₂ * ‖U‖) + C₁ * ‖Um‖ :=
-        add_le_add (add_le_add hLap hDiff) hPot
-      _ ≤ (‖U‖ + C₂ * ‖U‖) + C₁ * ‖U‖ :=
-        add_le_add le_rfl (mul_le_mul_of_nonneg_left hUm hC₁_nn)
-      _ = (1 + C₂ + C₁) * ‖U‖ := by ring
-      _ ≤ (1 + C₂ + C₁) * Real.sqrt B :=
-        mul_le_mul_of_nonneg_left hU hfac
-      _ = C := rfl
+    exact galerkinLimVelocity_lift_norm hτ.le hlim m t hC₂_nn hC₁_nn
+      hExtSq (hC₂ t (hsubN t.2)) (hC₁ t t.2)
   have hW0 (t : Icc (0 : Real) tau') :
       tensorHsInclusion (I := I) (M := M)
           (g := q) (r := 0) (s := 0)
           (by positivity : (0 : Real) ≤ ((m + 1 : Nat) : Real)) (W t) =
         galerkinLimVelocity hτ.le hlim (t : Real) := by
-    have htTau : (t : Real) ∈ Icc (0 : Real) tau := hsubTau t.2
-    have hk : (1 : Real) ≤ ((m + 1 : Nat) : Real) := by
-      exact_mod_cast Nat.succ_le_succ (Nat.zero_le m)
-    have h0k : (0 : Real) ≤ ((m + 1 : Nat) : Real) :=
-      zero_le_one.trans hk
-    have hk2 : ((m + 1 : Nat) : Real) ≤
-        ((m + 1 : Nat) : Real) + 2 := by norm_num
-    have h2k2 : (2 : Real) ≤ ((m + 1 : Nat) : Real) + 2 := by
-      linarith
-    have h12 : (1 : Real) ≤ 2 := by norm_num
-    have h02k : ((0 : Nat) : Real) + 2 ≤
-        ((m + 1 : Nat) : Real) + 2 := by
-      simpa only [Nat.cast_zero, zero_add] using h2k2
-    have h20 : (2 : Real) = ((0 : Nat) : Real) + 2 := by norm_num
-    have hzero : ((0 : Nat) : Real) = 0 := by norm_num
-    let U₂ : TensorHs (I := I) (M := M) q 0 0 2 :=
-      galerkinLimExt hτ.le hlim 2 t
-    let U : TensorHs (I := I) (M := M) q 0 0
-        (((m + 1 : Nat) : Real) + 2) :=
-      TensorHs.castEquiv (I := I) (M := M)
-        (g := q) (r := 0) (s := 0)
-        (by norm_num : ((m + 1 + 2 : Nat) : Real) =
-          ((m + 1 : Nat) : Real) + 2)
-        (galerkinLimExt hτ.le hlim (m + 1 + 2) t)
-    let Um : TensorHs (I := I) (M := M) q 0 0
-        ((m + 1 : Nat) : Real) :=
-      tensorHsInclusion (I := I) (M := M)
-        (g := q) (r := 0) (s := 0) hk2 U
-    have hU2 :
-        tensorHsInclusion (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) h2k2 U = U₂ := by
-      apply TensorHs.ext
-      funext i
-      have hi := congrArg
-        (fun v : TensorHs (I := I) (M := M) q 0 0 (2 : Real) =>
-          v.coeff i)
-        (galerkinLimExt_inc hτ.le hlim
-          (show 2 ≤ m + 1 + 2 by omega) htTau)
-      simpa only [U, U₂, tensorHsInclusion_coeff_apply,
-        TensorHs.castEquiv_coeff] using hi
-    have hUm1 :
-        tensorHsInclusion (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) hk Um =
-          tensorHsInclusion (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) h12 U₂ := by
-      apply TensorHs.ext
-      funext i
-      have hi := congrArg
-        (fun v : TensorHs (I := I) (M := M) q 0 0 (2 : Real) =>
-          v.coeff i) hU2
-      simpa only [Um, tensorHsInclusion_coeff_apply] using hi
-    have hLap :
-        tensorHsInclusion (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) h0k
-            (tensorScaleLaplacian (I := I) (M := M)
-              (g := q) (r := 0) (s := 0)
-              ((m + 1 : Nat) : Real) U) =
-          scalarScaleLap (I := I) (M := M) q U₂ := by
-      apply TensorHs.ext
-      funext i
-      have hi := congrArg
-        (fun v : TensorHs (I := I) (M := M) q 0 0 (2 : Real) =>
-          v.coeff i) hU2
-      simp only [tensorHsInclusion_coeff_apply] at hi
-      simp only [tensorHsInclusion_coeff_apply,
-        tensorScaleLaplacian_coeff, scalarScaleLap_coeff]
-      rw [hi]
-    have hU0 :
-        tensorHsInclusion (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) h02k U =
-          TensorHs.castEquiv (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) h20 U₂ := by
-      apply TensorHs.ext
-      funext i
-      have hi := congrArg
-        (fun v : TensorHs (I := I) (M := M) q 0 0 (2 : Real) =>
-          v.coeff i) hU2
-      simpa only [tensorHsInclusion_coeff_apply,
-        TensorHs.castEquiv_coeff] using hi
-    have hinc0 := hinc (n := 0) (m := m + 1) (Nat.zero_le _)
-      (t : Real) (hsubI t.2)
-    have happ := congrArg (fun L => L U) hinc0
-    simp only [ContinuousLinearMap.comp_apply] at happ
-    have hleft :
-        tensorHsInclusion (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) h0k
-            (lapDiffHs (I := I) (M := M) q
-              (S.family.metric ((T : Real) - t)) (m + 1) U) =
-          TensorHs.castEquiv (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) hzero
-            (lapDiffHs (I := I) (M := M) q
-              (S.family.metric ((T : Real) - t)) 0
-              (tensorHsInclusion (I := I) (M := M)
-                (g := q) (r := 0) (s := 0) h02k U)) := by
-      apply TensorHs.ext
-      funext i
-      have hi := congrArg
-        (fun v : TensorHs (I := I) (M := M) q 0 0
-          ((0 : Nat) : Real) => v.coeff i) happ
-      simpa only [tensorHsInclusion_coeff_apply,
-        TensorHs.castEquiv_coeff] using hi
-    have hDiff :
-        tensorHsInclusion (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) h0k
-            (lapDiffHs (I := I) (M := M) q
-              (S.family.metric ((T : Real) - t)) (m + 1) U) =
-          lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ := by
-      calc
-        _ = TensorHs.castEquiv (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) hzero
-            (lapDiffHs (I := I) (M := M) q
-              (S.family.metric ((T : Real) - t)) 0
-              (tensorHsInclusion (I := I) (M := M)
-                (g := q) (r := 0) (s := 0) h02k U)) := hleft
-        _ = TensorHs.castEquiv (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) hzero
-            (lapDiffHs (I := I) (M := M) q
-              (S.family.metric ((T : Real) - t)) 0
-              (TensorHs.castEquiv (I := I) (M := M)
-                (g := q) (r := 0) (s := 0) h20 U₂)) := by rw [hU0]
-        _ = lapDiffA20 (I := I) (M := M) S.family.metric T t U₂ :=
-          hEq (hsubE t.2) U₂
-    have hPot :
-        tensorHsInclusion (I := I) (M := M)
-            (g := q) (r := 0) (s := 0) h0k
-            (scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um) =
-          scalarPotH0 (I := I) (M := M) q (zeta t)
-            (tensorHsInclusion (I := I) (M := M)
-              (g := q) (r := 0) (s := 0) h12 U₂) := by
-      calc
-        _ = scalarPotH0 (I := I) (M := M) q (zeta t)
-            (tensorHsInclusion (I := I) (M := M)
-              (g := q) (r := 0) (s := 0) hk Um) :=
-          scalarPotHs_inc (I := I) (M := M) q (zeta t)
-            (m + 1) hk Um
-        _ = _ := by rw [hUm1]
-    change tensorHsInclusion (I := I) (M := M)
-      (g := q) (r := 0) (s := 0) h0k
-      (tensorScaleLaplacian (I := I) (M := M)
-          (g := q) (r := 0) (s := 0) ((m + 1 : Nat) : Real) U +
-        lapDiffHs (I := I) (M := M) q
-          (S.family.metric ((T : Real) - t)) (m + 1) U +
-        scalarPotHs (I := I) (M := M) q (zeta t) (m + 1) Um) =
-      galerkinLimVelocity hτ.le hlim t
-    rw [map_add, map_add, hLap, hDiff, hPot]
-    simp only [galerkinLimVelocity, scalarGalerkinPert, conjA1, zeta, q,
-      add_apply, ContinuousLinearMap.comp_apply]
-    rw [add_assoc]
+    exact galerkinLimVelocity_lift_project hτ.le hlim m t (hsubTau t.2)
+      (hinc (n := 0) (m := m + 1) (Nat.zero_le _) t (hsubI t.2))
+      (hEq (hsubE t.2))
   have hm : (m : Real) < ((m + 1 : Nat) : Real) := by
     exact_mod_cast Nat.lt_succ_self m
   have hvelCoeffOn
@@ -569,7 +659,7 @@ theorem galerkinLimVelocity_lift
     tensorHsInclusion (I := I) (M := M)
       (g := q) (r := 0) (s := 0) hm.le (W t)
   refine ⟨w, ?_, ?_, ?_⟩
-  · simpa only [w] using hdown
+  · exact hdown
   · intro t
     apply TensorHs.ext
     funext i
@@ -578,7 +668,7 @@ theorem galerkinLimVelocity_lift
       (hW0 t)
     simpa only [w, tensorHsInclusion_coeff_apply] using hi
   · intro t
-    simp only [w, W, galerkinLimVelocityCan, q]
+    rfl
 
 theorem galerkinLimVelocity_coeff
     {D : RealTimeInterval}

@@ -300,7 +300,9 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
   obtain ⟨c₀, hc₀, hQlow⟩ := exists_standard_scalar_lower_bound
   set Θ₃ := 2 * τQ / (c₀ + 2 * τQ) with hΘ₃def
   have hΘ₃ : 0 < Θ₃ := by positivity
-  have hΘ₃1 : Θ₃ < 1 := by rw [hΘ₃def, div_lt_one (by positivity)]; linarith
+  have hΘ₃1 : Θ₃ < 1 := by
+    rw [hΘ₃def, div_lt_one (by positivity)]
+    linarith only [hc₀]
   obtain ⟨cB, CB, -, hCB, hyoung⟩ :=
     exists_uniform_derivative_gradient_bounds_of_cap_window_trace.{u} Θ₃ hΘ₃ hΘ₃1
   refine ⟨Cε, max τQ δ⁻¹ + 1, ⟨max CA CB, le_max_of_le_left hCA.le⟩, hCε, by positivity, ?_⟩
@@ -311,16 +313,16 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
   have hΘ1 : Θ < 1 := max_lt hθcap (by norm_num)
   have hΘ0 : 1 / 2 ≤ Θ := le_max_right _ _
   set μ := (1 - Θ) / 2 with hμdef
-  have hμ : 0 < μ := by rw [hμdef]; linarith
-  have hΘ'1 : Θ + μ < 1 := by rw [hμdef]; linarith
-  have hΘ'0 : 0 < Θ + μ := by linarith
+  have hμ : 0 < μ := by rw [hμdef]; linarith only [hΘ1]
+  have hΘ'1 : Θ + μ < 1 := by rw [hμdef]; linarith only [hΘ1]
+  have hΘ'0 : 0 < Θ + μ := by linarith only [hΘ0, hμ]
   obtain ⟨eta, heta, hlower⟩ :=
     exists_uniform_standard_metric_scalar_lower_comparison (Θ + μ) hΘ'0.le hΘ'1
   obtain ⟨DW, NW, eW, hDW, heW, hwit⟩ := hL6 (Θ + μ) (Dcap + 1) μ hΘ'1 hμ
   obtain ⟨Pb, Creset, Cb1, -, -, hCb1, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} (Θ + μ) (2 * Ctime) hΘ'0 hΘ'1
   obtain ⟨R1, hR1, m1, -, ζ1, δ1, hζ1, -, hδ1', hbr⟩ :=
-    hbridge DW eW eta (by linarith) heW heta NW
+    hbridge DW eW eta (by linarith only [hDcap, hDW]) heW heta NW
   obtain ⟨Cb2, hCb2, hy2⟩ := hyoung (2 * Ctime)
   obtain ⟨R2, hR2, m2, -, ζ2, δ2, hζ2, -, hδ2, hyc⟩ := hy2 Dcap hDcap
   refine ⟨max R1 R2, μ, max m1 m2, hR2.trans_le (le_max_right _ _), hμ, ?_⟩
@@ -352,27 +354,30 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
       rw [inv_lt_comm₀ hq (by positivity)]
       exact h
     have h3 : ρbound ^ 2 ≤ ρmax ^ 2 := pow_le_pow_left₀ hρbpos.le hρb 2
-    linarith
+    exact h2.trans_le (mul_le_mul_of_nonneg_left h3 (by norm_num))
   set t' := t + μ / q with ht'def
   have hμq : μ / q < 2 * ρmax ^ 2 * μ := by
     rw [div_eq_mul_inv, mul_comm μ]
     exact mul_lt_mul_of_pos_right hinvq hμ
-  have ht't : t ≤ t' := by rw [ht'def]; have := div_pos hμ hq; linarith
-  have ht's : t' < s := by rw [ht'def]; linarith
+  have ht't : t ≤ t' := le_add_of_nonneg_right (div_nonneg hμ.le hq.le)
+  have ht'room : t' < t + 2 * ρmax ^ 2 * μ := by
+    rw [ht'def]
+    linarith only [hμq]
+  have ht's : t' < s := ht'room.trans hroom
   have hts : t < s := ht't.trans_lt ht's
   have hkt' : H.time k < t' := hkt.trans_le ht't
   have hba : H.time j.succ ≤ H.time k := H.time_strictMono.monotone hl
   have hderiv2 := eventSlabsDerivative_two_mul hqcan hderiv
   have hcur' : Gk.DerivativeBoundBefore (2 * Ctime) (2 * qcan) t' :=
-    fun y' τ hτ hR' => hcur y' τ ⟨hτ.1, hτ.2.trans (by linarith)⟩ hR'
+    fun y' τ hτ hR' => hcur y' τ ⟨hτ.1, hτ.2.trans ht'room⟩ hR'
   have hcurt : Gk.DerivativeBoundBefore (2 * Ctime) (2 * qcan) t :=
     fun y' τ hτ hR' => hcur' y' τ ⟨hτ.1, hτ.2.trans_le ht't⟩ hR'
   have hθΘ : θcap ≤ Θ := le_max_left _ _
   have hage' : t' - H.time j.succ ≤ (Θ + μ) * q⁻¹ := by
     have h1 : θcap * q⁻¹ ≤ Θ * q⁻¹ := mul_le_mul_of_nonneg_right hθΘ (inv_nonneg.mpr hq.le)
     rw [ht'def, add_mul, div_eq_mul_inv]
-    linarith
-  have hxD' : ‖x.val‖ < DW + 1 := by linarith
+    linarith only [hage, h1]
+  have hxD' : ‖x.val‖ < DW + 1 := by linarith only [hxD, hDW]
   have hbirth1 : 2 * qcan ≤ Cb1 * q :=
     hbirth.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hq.le)
   have hbirth2 : 2 * qcan ≤ Cb2 * q :=
@@ -386,19 +391,19 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
   have hyz : (Ξ z).val.val = y := congrArg Subtype.val hΞmark
   set T := q * (t - H.time j.succ) with hTdef
   have hjt : H.time j.succ < t := hba.trans_lt hkt
-  have hT0 : 0 ≤ T := mul_nonneg hq.le (by linarith)
+  have hT0 : 0 ≤ T := mul_nonneg hq.le (sub_nonneg.mpr hjt.le)
   have hTθ : T ≤ θcap := by
     have h1 := mul_le_mul_of_nonneg_left hage hq.le
     rwa [mul_comm θcap, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
   have hTT' : T + μ = q * (t' - H.time j.succ) := by
-    rw [hTdef, ht'def]
-    field_simp
-    ring
-  have hTmem : T ∈ Icc 0 (q * (t' - H.time j.succ)) := ⟨hT0, by linarith⟩
+    rw [hTdef, ht'def, add_sub_right_comm, mul_add, mul_div_cancel₀ _ hq.ne']
+  have hTmem : T ∈ Icc 0 (q * (t' - H.time j.succ)) :=
+    ⟨hT0, hTT' ▸ le_add_of_nonneg_right hμ.le⟩
   have htT : H.time j.succ + T / q = t := by
     rw [hTdef, mul_div_cancel_left₀ _ hq.ne']
     ring
-  have hST := H.capWindow_flow_metric_eq Gk hl hΞ hq hG hL hS2 hS5 T hTmem (by rw [htT]; linarith)
+  have hST := H.capWindow_flow_metric_eq Gk hl hΞ hq hG hL hS2 hS5 T hTmem
+    (by rw [htT]; exact hkt.le)
   rw [htT] at hST
   have hRS : S.scalar T z = q⁻¹ * Gk.flow.scalar t y := by
     change metricScalarAt (S.base.metric T) z = _
@@ -406,13 +411,13 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
     rfl
   have hRpos : 0 < Gk.flow.scalar t y := hqcan.trans hR
   have hTRS : T * S.scalar T z = Gk.flow.scalar t y * (t - H.time j.succ) := by
-    rw [hRS, hTdef]
-    field_simp
+    rw [hRS, hTdef, mul_mul_mul_comm, mul_inv_cancel₀ hq.ne', one_mul, mul_comm]
   have hwit' : τQ ≤ T * S.scalar T z →
       ∀ o, OrientedWitness S o δ standardModelKappa z T := by
     intro hτ o
-    exact hwit Q T (q * (t' - H.time j.succ)) _ hT0 hTT'.le (by linarith) S hS3
-      (fun τ hτ' => (hclose τ hτ').1) o z (by rw [hzx]; linarith) hτ
+    exact hwit Q T (q * (t' - H.time j.succ)) _ hT0 hTT'.le
+      (by linarith only [hTT', hTθ, hθΘ, hΘ'1]) S hS3
+      (fun τ hτ' => (hclose τ hτ').1) o z (by rw [hzx]; linarith only [hxD, hDW]) hτ
   have hΦ := H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ
   have hderivClause : |derivWithin (fun v => Gk.flow.scalar v y) (Iic t) t| ≤
         Ctime * Gk.flow.scalar t y ^ 2 ∧
@@ -428,7 +433,9 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
       have hCBt : CB ≤ (Ctime : ℝ) := (le_max_right _ _).trans hCt'
       have hCBg : CB ≤ (Cgrad : ℝ) := (le_max_right _ _).trans hCg'
       refine ⟨hd.trans (mul_le_mul_of_nonneg_right hCBt (sq_nonneg _)), fun v => (hg v).trans ?_⟩
-      gcongr
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCBg hRpos.le)
+          (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
     · have hTΘ₃ : Θ₃ ≤ T := by
         have h1 := mul_le_mul_of_nonneg_left (not_le.mp hyng).le hq.le
         rwa [mul_comm Θ₃, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
@@ -440,13 +447,12 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
         (hQlow Q z.val T ⟨hT0, hT1⟩) hlow hTΘ₃
       have h := hA Gk S hS3 hΦ hq hkt hts (by linarith only [hTT', hμ]) hST (hwit' hτ) hδ4
         Ctime Cgrad ((le_max_left _ _).trans hCt') ((le_max_left _ _).trans hCg')
-      subst hyz
-      exact h
+      exact hyz ▸ h
   refine ⟨fun hageC => ?_, hderivClause⟩
   have hτmin' : max τQ δ⁻¹ + 1 ≤ τmin := hτmin
   have hmono : Gk.flow.scalar t y * (t - H.time k) ≤
       Gk.flow.scalar t y * (t - H.time j.succ) :=
-    mul_le_mul_of_nonneg_left (by linarith) hRpos.le
+    mul_le_mul_of_nonneg_left (sub_le_sub_left hba t) hRpos.le
   have hτ : τQ ≤ T * S.scalar T z := by
     rw [hTRS]
     linarith only [hmono, hageC, hτmin', le_max_left τQ δ⁻¹]
@@ -464,7 +470,7 @@ theorem exists_capWindowPoint_bounds_of_room (P₀ : OrientedThreeStage.{u}) (g�
     (hwit' hτ) hage2
   refine hpipe Gk (H.stage k).orientation (min_le_left _ _) ?_ hOW C1 C2 hC1 hC2
   intro σ hσ
-  exact ⟨by linarith [hσ.1], hσ.2.trans hts⟩
+  exact ⟨by linarith only [hage2, hσ.1], hσ.2.trans hts⟩
 
 end RetainedCoreHistory
 
